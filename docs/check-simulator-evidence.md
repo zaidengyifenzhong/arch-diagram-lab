@@ -51,3 +51,16 @@
 | [F4 p5](https://people.csail.mit.edu/sanchez/papers/2026.lotus.isca.pdf#page=5)、[§III-D p6](https://people.csail.mit.edu/sanchez/papers/2026.lotus.isca.pdf#page=6) → [F12 p10](https://people.csail.mit.edu/sanchez/papers/2026.lotus.isca.pdf#page=10) | 对照选择性执行启用／禁用及执行模拟的 Lotus 核周期拆解；不是被模拟目标核的周期分布，少执行指令也不自动等于同比加速。 |
 | [F11 p9](https://people.csail.mit.edu/sanchez/papers/2026.lotus.isca.pdf#page=9) → [F15 p11](https://people.csail.mit.edu/sanchez/papers/2026.lotus.isca.pdf#page=11)、[§VII-E p12](https://people.csail.mit.edu/sanchez/papers/2026.lotus.isca.pdf#page=12) | 比较时间展开及其支持的任务合并与不展开。Multicore 未采用展开，因为跨周期合并会增大任务并增加指令；不能归纳所有负载都受益。 |
 | [F2 p4](https://people.csail.mit.edu/sanchez/papers/2026.lotus.isca.pdf#page=4)、[F10 p8](https://people.csail.mit.edu/sanchez/papers/2026.lotus.isca.pdf#page=8) → [F16 p12](https://people.csail.mit.edu/sanchez/papers/2026.lotus.isca.pdf#page=12) | 比较映射性能与通信字节在本 tile、同 FPGA 其他 tile、跨 FPGA 的比例。支持所测映射方案的局部性分析，不能据此宣称对任意拓扑最优。 |
+
+
+<a id="ossim-time-axes"></a>
+
+## Ossim：先确认时间属于谁
+
+这是样本外的纯链接练习，固定使用 **arXiv:2611.29173v1 的14页扩展版**，不混用短版。依据[官方 HTML 正文及图注](https://arxiv.org/html/2611.29173v1)核对机制与指标，物理页深链沿用该版定位；本轮未下载原图、未新做逐图视觉审核，不据文字推断版式。
+
+沿 [F1（物理p4）](https://arxiv.org/pdf/2611.29173v1#page=4) → [F2（p5）](https://arxiv.org/pdf/2611.29173v1#page=5) 读：VM 客体直接执行，软件组件建模设备或网络，宿主 OS 协调调度、客体可见时钟和资源。F2 的两个 VM 与 ns-3 例子同时涉及模拟时间和实际执行时间；skew bound 限制成员可独立前进的模拟时间差，不是规定宿主运行多久。例如，一个成员模拟进度领先过多时，即使宿主 CPU 有空，也可能暂不具备调度资格。
+
+**问题：** [F6(b)（p11）](https://arxiv.org/pdf/2611.29173v1#page=11) 中，目标网络 RTT 与“每模拟一秒所花的宿主秒数”各回答什么？前者检查被模拟网络的往返时延，后者衡量执行模拟的成本；降低后者不能自动证明前者更准确。该评估图仅链接，不进入图库。
+
+可对照 [Virtuoso F4/F5 导读](reading-virtuoso-figures.md)：问谁执行客体行为、谁为其建模时序，而不是只看是否写着“运行”。再回 [Bodega 练习](../catalog/README.md#reading-guide-osdi2026-bodega)，给机制等待条件、被测请求延迟、处理后的绘图轴分别命名；不要把三者压成同一条时钟。本练习不增加论文或原图覆盖，也不涉及 LLMServingSim 分析。

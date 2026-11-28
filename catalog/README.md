@@ -1222,6 +1222,10 @@ Revelator · arXiv v2固定版本；不独立断言正式会议身份或出版�
 
 可复用的读图方法：分类图回答“方案处于什么位置”，基础时序图解释“承诺怎样建立与解除”，多副本工作例再展示“承诺怎样组合”。本次只发布原文链接与原创说明，不附图片或 PDF，不增加图库图数；arXiv v1 的许可不延伸到正式会议版，也不代表本次完成原图裁剪验收。
 
+可选练习：机制等待与绘图时间轴。以下另用 **USENIX OSDI 2026正式版**：[F4（物理p6）](https://www.usenix.org/system/files/osdi26-hu-guanzhou.pdf#page=6) → [F6(e)（p9）](https://www.usenix.org/system/files/osdi26-hu-guanzhou.pdf#page=9) → [F12（p13）](https://www.usenix.org/system/files/osdi26-hu-guanzhou.pdf#page=13)。在稳定 roster 下，非 leader 响应者若尚不能确认相关写会提交，就在本地保留依赖该写的读，待获得提交信息再释放；可选 early accept 通知帮助更早获得所需信息。先找等待结束的条件，再看特定 WAN 设置中单次干扰写周围的读延迟；F12 不是协议在所有环境中的通用效果，图注把横轴说明为读完成时间。
+
+只读对照[作者固定提交中的绘图脚本](https://github.com/josehu07/summerset/blob/16c6f352c6597bbf532198ec906a718321f9abcc/scripts/bodega/bench_rlats_on_write.py#L332)：数据先相对基准时间平移，合并客户端记录后排序，另建 time_list 并作对齐与延迟序列处理。练习：为什么不能用图上横坐标直接回答“读客户端启动几秒后触发写”？因为绘图轴基于处理、对齐后的数据，不是启动至触发的原始计时。这里不调和论文与脚本的具体秒数，也未证明此固定脚本就是论文数据的精确来源；未运行 artifact。可接着做 [Ossim 的模拟时间／宿主时间练习](../docs/check-simulator-evidence.md#ossim-time-axes)，区分机制顺序、被测系统时间与画图坐标。本段核对正文、图注和脚本文本，不声称本轮重新完成视觉审核。
+
 <a id="reading-guide-osdi2026-delfs"></a>
 
 ## DeLFS: A Decentralized Log-Structured File System for Manycores
