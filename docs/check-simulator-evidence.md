@@ -4,6 +4,20 @@
 
 先给证据链中的每幅图分配职责：它是在说明为什么需要某种抽象、检查一个部件，还是把最终输出与参考对照？一处接近不能替整条链作证。本练习只讨论这些验证环节；单位、分母和测量阶段的逐项检查见[跨图前先核对基线](check-baselines-across-figures.md)，不在这里重复。
 
+<a id="simulator-figure-sequences"></a>
+
+## 模拟器论文里，下一张图该补什么证据？
+
+下一张图应补上当前结论尚未验证的一环。以下是三个已有导读中的选例，不是统一作图模板或文献频率判断；物理页沿用各自精确版本的既有核对记录，不表示本轮新增视觉审阅。实验图、表仅作原文链接。
+
+| 已有图回答什么 | 下一步补什么证据 | 能支持到哪里 |
+|---|---|---|
+| **[TraceRTL](reading-tracertl-figures.md)**，15页 HPCA 2026版：[F7 p8](https://tutorial.xiangshan.cc/hpca26/slides/tracertl_hpca2026.pdf#page=8)定位工作流，[F9 p10](https://tutorial.xiangshan.cc/hpca26/slides/tracertl_hpca2026.pdf#page=10)把固定设计的性能与香山原 RTL 对照。 | [F16 p12](https://tutorial.xiangshan.cc/hpca26/slides/tracertl_hpca2026.pdf#page=12)分别改变 BTB、FMA 数和 L2 Best-Offset 预取，检查预测变化是否跟随 RTL 参考。 | 原配置误差小不保证改设计后趋势一致；三项是独立改动，不能读成同时修改的一次实验。 |
+| **[OmniSim](reading-omnisim-figures.md)**，arXiv:2508.19299v1：[F4例5 p4](https://arxiv.org/pdf/2508.19299v1#page=4)中 FIFO 深度影响非阻塞写与执行路径；[F7 p9](https://arxiv.org/pdf/2508.19299v1#page=9)说明功能线程如何向性能模拟器查询。 | [§7.2 p10](https://arxiv.org/pdf/2508.19299v1#page=10)与[表6 p12](https://arxiv.org/pdf/2508.19299v1#page=12)检查复用条件：从 (2,2) 改为 (2,100) 可复用图；改为 (100,2) 不能复用图，但可复用已编译产物。 | 要验证缓存的查询结果前提仍成立，而不只是“新容量更大”。图复用和编译复用是两层判断；F4 与 F7 不应强行拼成同一次执行。 |
+| **[Virtuoso](reading-virtuoso-figures.md)**，arXiv:2403.04635v2：[F17 p14](https://arxiv.org/pdf/2403.04635v2#page=14)显示 BC 的前端地址转换延迟占比异常。 | 同页 F18 保留 BC 工作负载，改看 VMA 大小与数量分布；再读 §7.6.1 对覆盖和命中的解释。 | F18 补充异常工作负载的结构，不测命中率。覆盖是否有效与实际命中表现需结合正文，不能由大小分布单独证明因果。 |
+
+**一句话选择题：** 想知道“改 FIFO 深度后能否沿用旧模拟图”，应补 A 原配置误差、B 改设计趋势、C 缓存前提、D 异常负载解释中的哪类证据？选 C；其余三类各有用途，不能替代复用条件检查。
+
 <a id="workload-control-topology"></a>
 
 ## 可选预读：先分清工作图、运行控制与硬件拓扑
