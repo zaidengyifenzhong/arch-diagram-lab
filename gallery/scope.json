@@ -205,7 +205,10 @@
     "asplos-2026-crest-F5-63832b623bf1967b",
     "asplos-2026-crest-F6-076281c78a2ca002",
     "todaes-2026-redon-F2-c604ae5143df274d",
-    "todaes-2026-redon-F5-0355ff0c7c3ab802"
+    "todaes-2026-redon-F5-0355ff0c7c3ab802",
+    "asplos-2026-pipm-F6-4ba81c7e9fa7bba7",
+    "asplos-2026-pipm-F7-cb0a679d1a400975",
+    "asplos-2026-pipm-F9-1fae487e6e262bc9"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -236,9 +239,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 50,
-    "entries": 205,
-    "original_figure_entries": 203,
+    "papers": 51,
+    "entries": 208,
+    "original_figure_entries": 206,
     "mechanism_subregions": 2
   },
   "supplemental_papers": [
@@ -328,6 +331,15 @@
       "figure_numbers": [
         2,
         5
+      ]
+    },
+    {
+      "paper_id": "asplos-2026-pipm",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        6,
+        7,
+        9
       ]
     }
   ]

@@ -1,0 +1,57 @@
+# PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory
+
+[返回图集](../README.md) · PIPM · ASPLOS 2026 · 样本外补充
+
+研究对象：缓存、地址转换与DRAM系统 / 多主机CXL共享内存的部分与增量页迁移（样本外补充）
+
+16页作者发布ASPLOS 2026排版稿，固定Git版本；只收F6/F7/F9。样本外补充，不改变固定100篇。
+
+读图路径：F6 → F7 → F9。先确定哪台主机、哪个本地地址，再问映射选定后，哪一个真实访存事件才让一条缓存线迁移。映射按页维护，不代表立刻搬完一页。
+
+对照 [vCXLGen F6](asplos-2026-vcxlgen.md#f6)：PIPM 要同时追踪目录状态、内存位和数据物理落点；vCXLGen 从同一初态与请求展开不同消息分支。练习：图里的一个状态究竟编码了什么，触发转换的条件在哪里？两篇解决的问题不同，不据此推导协议等价。
+
+评估另读 [§5.1（物理p9）](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=9)与 [F10–F12（p10）](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=10)，仅链接原文，不复制实验图或结果。
+
+版本与许可：[作者固定Git文件](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf)，839,164字节、16个物理页。首页可见 CC BY 4.0、作者版权声明及 DOI 10.1145/3779212.3790203。Git commit：`5cc00b78573fa90cf6e87abdd66969aadda36d8d`；blob：`0613485dc778d47325872ccf5c4749283fbc7060`；源PDF SHA-256：`890b258e08f6fca92c656e0180d9f2a7ab93bc5c9818b33fcb51cd5bf4055853`。本轮实取文件与给定精确摘要一致；不另下载第二作者副本，不声称独立比对了两个发布渠道。已目视核对首页、p5/p6/p8整页、图注和三张最终裁图，并核对 §4.1–4.3.3；未见三图的第三方署名或单图许可例外。不上传PDF，不将其余图视为已审核。
+
+## F6
+
+**非实验图 · 主机与CXL节点的目录和重映射**
+
+![PIPM F6，作者会议稿物理p5：先分清目录与重映射表：Global Remapping Table 记录每个 CXL-DSM 页的迁移目的主机 ID；该主机的 Local Remapping Table 给出对应本地 DRAM 的物理页地址。图中缓存这些表的 remapping cache 不等同于存放应用数据的 DRAM。练习：先找“去哪台主机”，再找“该主机哪个地址”。](../assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png)
+
+[原文物理页5](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=5) · [许可证 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+先分清目录与重映射表：Global Remapping Table 记录每个 CXL-DSM 页的迁移目的主机 ID；该主机的 Local Remapping Table 给出对应本地 DRAM 的物理页地址。图中缓存这些表的 remapping cache 不等同于存放应用数据的 DRAM。练习：先找“去哪台主机”，再找“该主机哪个地址”。 样本外补充，不计入固定100篇覆盖。
+
+署名：Gangqi Huang, Heiner Litz, and Yuanchao Xu. PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790203. Copyright 2026 held by the owner/author(s). Source: https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf. Version: 16-page author-hosted ASPLOS 2026 conference-layout PDF, Git commit 5cc00b78573fa90cf6e87abdd66969aadda36d8d, blob 0613485dc778d47325872ccf5c4749283fbc7060; publisher-byte identity not independently asserted. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted PDF and rasterized at 400 dpi; caption and adjacent figures/text excluded, all diagram labels, tables and state transitions retained; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Whole figure cropped from the exact author-hosted PDF and rasterized at 400 dpi; caption and adjacent figures/text excluded, all diagram labels, tables and state transitions retained; no redrawing or recoloring.
+
+## F7
+
+**非实验图 · 目的主机选择与部分迁移策略**
+
+![PIPM F7，作者会议稿物理p6：沿访问计数追踪候选主机选择和全局／局部映射更新。§4.2 明确，启动部分迁移只确定目的主机并更新表，不立即搬走整页，也不要求页表更新或 TLB 失效。撤销迁移是另一操作，可把已迁入的线送回 CXL；不要把启动与撤销混成同一步。](../assets/asplos-2026-pipm-F7-cb0a679d1a400975.png)
+
+[原文物理页6](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=6) · [许可证 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+沿访问计数追踪候选主机选择和全局／局部映射更新。§4.2 明确，启动部分迁移只确定目的主机并更新表，不立即搬走整页，也不要求页表更新或 TLB 失效。撤销迁移是另一操作，可把已迁入的线送回 CXL；不要把启动与撤销混成同一步。 样本外补充，不计入固定100篇覆盖。
+
+署名：Gangqi Huang, Heiner Litz, and Yuanchao Xu. PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790203. Copyright 2026 held by the owner/author(s). Source: https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf. Version: 16-page author-hosted ASPLOS 2026 conference-layout PDF, Git commit 5cc00b78573fa90cf6e87abdd66969aadda36d8d, blob 0613485dc778d47325872ccf5c4749283fbc7060; publisher-byte identity not independently asserted. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted PDF and rasterized at 400 dpi; caption and adjacent figures/text excluded, all diagram labels, tables and state transitions retained; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Whole figure cropped from the exact author-hosted PDF and rasterized at 400 dpi; caption and adjacent figures/text excluded, all diagram labels, tables and state transitions retained; no redrawing or recoloring.
+
+## F9
+
+**非实验图 · 目录状态与逐线增量迁移**
+
+![PIPM F9，作者会议稿物理p8：结合 §4.3.2–4.3.3，把目录状态、每线的内存位和数据物理落点分开。Case 1：已选择部分迁移目的主机后，符合条件、尚未迁入本地内存且本地目录为 M 的线，在本地 writeback 时增量迁入主机 DRAM。Case 2：线已迁入本地、两侧为 I′ 且没有有效缓存副本时，另一主机的读／写请求可触发其回到 CXL。用这两个例子追踪条件与落点；图及这段导读不是完整协议枚举，也不是性能测量。](../assets/asplos-2026-pipm-F9-1fae487e6e262bc9.png)
+
+[原文物理页8](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=8) · [许可证 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+结合 §4.3.2–4.3.3，把目录状态、每线的内存位和数据物理落点分开。Case 1：已选择部分迁移目的主机后，符合条件、尚未迁入本地内存且本地目录为 M 的线，在本地 writeback 时增量迁入主机 DRAM。Case 2：线已迁入本地、两侧为 I′ 且没有有效缓存副本时，另一主机的读／写请求可触发其回到 CXL。用这两个例子追踪条件与落点；图及这段导读不是完整协议枚举，也不是性能测量。 样本外补充，不计入固定100篇覆盖。
+
+署名：Gangqi Huang, Heiner Litz, and Yuanchao Xu. PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790203. Copyright 2026 held by the owner/author(s). Source: https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf. Version: 16-page author-hosted ASPLOS 2026 conference-layout PDF, Git commit 5cc00b78573fa90cf6e87abdd66969aadda36d8d, blob 0613485dc778d47325872ccf5c4749283fbc7060; publisher-byte identity not independently asserted. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted PDF and rasterized at 400 dpi; caption and adjacent figures/text excluded, all diagram labels, tables and state transitions retained; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Whole figure cropped from the exact author-hosted PDF and rasterized at 400 dpi; caption and adjacent figures/text excluded, all diagram labels, tables and state transitions retained; no redrawing or recoloring.

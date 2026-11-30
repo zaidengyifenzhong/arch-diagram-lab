@@ -4555,6 +4555,72 @@
       "attribution": "Ziang Yin, Qi Jing, Raktim Sarma, Zhaoran Rena Huang, Yu Yao, and Jiaqi Gu. ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity. ACM TODAES 2026. DOI: https://doi.org/10.1145/3840398. Copyright 2026 held by the owner/author(s). Source: https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf. Version: 18-page author-hosted ACM TODAES journal manuscript, August 2026, Git commit f5836099359bb3f1341c54efbd1751620590049f, blob 783f30764d3fb3da83fd5ed28996beb2ecc22c82; not the arXiv version; publisher-byte identity not asserted. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted journal PDF and rasterized at 300 dpi; caption and adjacent figures/text excluded, all diagram labels and panels retained; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "ReDON F5，作者期刊稿物理p8：F5(a) 把调制平面的像素划为组，组内共享 Ψ 的系数；F5(b) 则让多个被调制层共享系数，区别空间组内共享与跨层共享。结合 §3.4，练习：两种共享分别减少哪一个维度上的独立参数？底部参数表达式是结构计数，不是性能实测，也不说明所有共享设置效果相同。",
       "source_note": "F5(a) 把调制平面的像素划为组，组内共享 Ψ 的系数；F5(b) 则让多个被调制层共享系数，区别空间组内共享与跨层共享。结合 §3.4，练习：两种共享分别减少哪一个维度上的独立参数？底部参数表达式是结构计数，不是性能实测，也不说明所有共享设置效果相同。 样本外补充，不计入固定100篇覆盖。"
+    },
+    {
+      "id": "asplos-2026-pipm-F6-4ba81c7e9fa7bba7",
+      "asset": "assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png",
+      "paper_id": "asplos-2026-pipm",
+      "paper_short": "PIPM · ASPLOS 2026 · 样本外补充",
+      "paper_title": "PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "主机与CXL节点的目录和重映射",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1345,
+      "height": 290,
+      "source_url": "https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Whole figure cropped from the exact author-hosted PDF and rasterized at 400 dpi; caption and adjacent figures/text excluded, all diagram labels, tables and state transitions retained; no redrawing or recoloring.",
+      "attribution": "Gangqi Huang, Heiner Litz, and Yuanchao Xu. PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790203. Copyright 2026 held by the owner/author(s). Source: https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf. Version: 16-page author-hosted ASPLOS 2026 conference-layout PDF, Git commit 5cc00b78573fa90cf6e87abdd66969aadda36d8d, blob 0613485dc778d47325872ccf5c4749283fbc7060; publisher-byte identity not independently asserted. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted PDF and rasterized at 400 dpi; caption and adjacent figures/text excluded, all diagram labels, tables and state transitions retained; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "PIPM F6，作者会议稿物理p5：先分清目录与重映射表：Global Remapping Table 记录每个 CXL-DSM 页的迁移目的主机 ID；该主机的 Local Remapping Table 给出对应本地 DRAM 的物理页地址。图中缓存这些表的 remapping cache 不等同于存放应用数据的 DRAM。练习：先找“去哪台主机”，再找“该主机哪个地址”。",
+      "source_note": "先分清目录与重映射表：Global Remapping Table 记录每个 CXL-DSM 页的迁移目的主机 ID；该主机的 Local Remapping Table 给出对应本地 DRAM 的物理页地址。图中缓存这些表的 remapping cache 不等同于存放应用数据的 DRAM。练习：先找“去哪台主机”，再找“该主机哪个地址”。 样本外补充，不计入固定100篇覆盖。"
+    },
+    {
+      "id": "asplos-2026-pipm-F7-cb0a679d1a400975",
+      "asset": "assets/asplos-2026-pipm-F7-cb0a679d1a400975.png",
+      "paper_id": "asplos-2026-pipm",
+      "paper_short": "PIPM · ASPLOS 2026 · 样本外补充",
+      "paper_title": "PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory",
+      "figure_number": 7,
+      "figure_title": "图 7",
+      "figure_type": "目的主机选择与部分迁移策略",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 1345,
+      "height": 356,
+      "source_url": "https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=6",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Whole figure cropped from the exact author-hosted PDF and rasterized at 400 dpi; caption and adjacent figures/text excluded, all diagram labels, tables and state transitions retained; no redrawing or recoloring.",
+      "attribution": "Gangqi Huang, Heiner Litz, and Yuanchao Xu. PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790203. Copyright 2026 held by the owner/author(s). Source: https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf. Version: 16-page author-hosted ASPLOS 2026 conference-layout PDF, Git commit 5cc00b78573fa90cf6e87abdd66969aadda36d8d, blob 0613485dc778d47325872ccf5c4749283fbc7060; publisher-byte identity not independently asserted. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted PDF and rasterized at 400 dpi; caption and adjacent figures/text excluded, all diagram labels, tables and state transitions retained; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "PIPM F7，作者会议稿物理p6：沿访问计数追踪候选主机选择和全局／局部映射更新。§4.2 明确，启动部分迁移只确定目的主机并更新表，不立即搬走整页，也不要求页表更新或 TLB 失效。撤销迁移是另一操作，可把已迁入的线送回 CXL；不要把启动与撤销混成同一步。",
+      "source_note": "沿访问计数追踪候选主机选择和全局／局部映射更新。§4.2 明确，启动部分迁移只确定目的主机并更新表，不立即搬走整页，也不要求页表更新或 TLB 失效。撤销迁移是另一操作，可把已迁入的线送回 CXL；不要把启动与撤销混成同一步。 样本外补充，不计入固定100篇覆盖。"
+    },
+    {
+      "id": "asplos-2026-pipm-F9-1fae487e6e262bc9",
+      "asset": "assets/asplos-2026-pipm-F9-1fae487e6e262bc9.png",
+      "paper_id": "asplos-2026-pipm",
+      "paper_short": "PIPM · ASPLOS 2026 · 样本外补充",
+      "paper_title": "PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory",
+      "figure_number": 9,
+      "figure_title": "图 9",
+      "figure_type": "目录状态与逐线增量迁移",
+      "category": "非实验图",
+      "pdf_page": 8,
+      "width": 2784,
+      "height": 817,
+      "source_url": "https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=8",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Whole figure cropped from the exact author-hosted PDF and rasterized at 400 dpi; caption and adjacent figures/text excluded, all diagram labels, tables and state transitions retained; no redrawing or recoloring.",
+      "attribution": "Gangqi Huang, Heiner Litz, and Yuanchao Xu. PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790203. Copyright 2026 held by the owner/author(s). Source: https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf. Version: 16-page author-hosted ASPLOS 2026 conference-layout PDF, Git commit 5cc00b78573fa90cf6e87abdd66969aadda36d8d, blob 0613485dc778d47325872ccf5c4749283fbc7060; publisher-byte identity not independently asserted. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted PDF and rasterized at 400 dpi; caption and adjacent figures/text excluded, all diagram labels, tables and state transitions retained; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "PIPM F9，作者会议稿物理p8：结合 §4.3.2–4.3.3，把目录状态、每线的内存位和数据物理落点分开。Case 1：已选择部分迁移目的主机后，符合条件、尚未迁入本地内存且本地目录为 M 的线，在本地 writeback 时增量迁入主机 DRAM。Case 2：线已迁入本地、两侧为 I′ 且没有有效缓存副本时，另一主机的读／写请求可触发其回到 CXL。用这两个例子追踪条件与落点；图及这段导读不是完整协议枚举，也不是性能测量。",
+      "source_note": "结合 §4.3.2–4.3.3，把目录状态、每线的内存位和数据物理落点分开。Case 1：已选择部分迁移目的主机后，符合条件、尚未迁入本地内存且本地目录为 M 的线，在本地 writeback 时增量迁入主机 DRAM。Case 2：线已迁入本地、两侧为 I′ 且没有有效缓存副本时，另一主机的读／写请求可触发其回到 CXL。用这两个例子追踪条件与落点；图及这段导读不是完整协议枚举，也不是性能测量。 样本外补充，不计入固定100篇覆盖。"
     }
   ],
   "paper_objects": [
@@ -4807,6 +4873,11 @@
       "paper_id": "todaes-2026-redon",
       "object_group": "专用加速器与可重构/存内计算平台",
       "specific_object": "ReDON循环衍射光学神经处理器（样本外补充）"
+    },
+    {
+      "paper_id": "asplos-2026-pipm",
+      "object_group": "缓存、地址转换与DRAM系统",
+      "specific_object": "多主机CXL共享内存的部分与增量页迁移（样本外补充）"
     }
   ],
   "reading_guides": [
@@ -6744,7 +6815,38 @@
           "url": "https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=8"
         }
       ]
+    },
+    {
+      "paper_id": "asplos-2026-pipm",
+      "primary_object": "缓存、地址转换与DRAM系统",
+      "specific_object": "多主机CXL共享内存的部分与增量页迁移（样本外补充）",
+      "conditional_design_advice": "先区分选定映射与实际逐线迁移，再对照目录状态、内存位与物理位置；不把状态图当成完整协议或性能结论。",
+      "this_paper_figure_sequence": "F6（物理p5）目录与重映射 → F7（p6）选主机及更新映射 → F9（p8）逐线迁移条件。",
+      "source_ambiguity_or_scope": "16页作者发布ASPLOS 2026排版稿，固定Git版本；只收F6/F7/F9。样本外补充，不改变固定100篇。",
+      "source_examples": [
+        {
+          "figure_id": "F6",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=5"
+        },
+        {
+          "figure_id": "F7",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=6"
+        },
+        {
+          "figure_id": "F9",
+          "pdf_pages": [
+            8
+          ],
+          "url": "https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=8"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录50篇论文的205个非实验图示条目（203个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON 共11篇／22张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的208个非实验图示条目（206个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／25张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
