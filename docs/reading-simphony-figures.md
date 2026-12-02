@@ -10,6 +10,10 @@
 
 打开 [F2／F3（p3）](https://scopex-asu.github.io/files/publications/ONN_DAC2025_Gu_SimPhony.pdf#page=3)，先把光学连接和模型权重分开：有向边描述连接及信号方向，损耗权重用于累计插入损耗。从激光源到光探测器找“关键路径”时，优化量是**累计插入损耗最大**，不是延迟最长；它服务于链路预算和激光功率需求。不要看到 DAG 就套用软件任务的最长执行时间解释。
 
+<a id="redon-device-dag-check"></a>
+
+**双向自测：器件实现与分析表示各保留什么？** 先沿 [ReDON F2](../gallery/papers/todaes-2026-redon.md#f2) 的分光、传感、电子变换回到光调制，回答算子如何落到器件；再看本版 F2 的 TeMPO 节点示例如何把光路连通性与方向保留为 DAG、以插入损耗作边权。结合 [§III-C4](https://arxiv.org/html/2411.13715v1#S3.SS3.SSS4)，累计损耗最大的路径为激光功率预算提供输入，不是执行时间最长的路径。两图的对象不同，此对照不表示 SimPhony 模拟了 ReDON。
+
 再读 [F4（p4）](https://scopex-asu.github.io/files/publications/ONN_DAC2025_Gu_SimPhony.pdf#page=4)：沿一个分块 GEMM 的部分和，依次辨认波长并行求和、核间光电流聚合、模拟时间积分和数字累加。问每一层“结果在哪个域累积、哪些工作并行、哪些要等后续周期”。这里建模的是目标系统的执行周期，不是运行 SimPhony 的宿主耗时。
 
 <a id="loss-power-cycles-exercise"></a>

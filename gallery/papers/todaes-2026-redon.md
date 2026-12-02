@@ -28,6 +28,8 @@
 
 修改说明：Whole figure cropped from the exact author-hosted journal PDF and rasterized at 300 dpi; caption and adjacent figures/text excluded, all diagram labels and panels retained; no redrawing or recoloring.
 
+**短自测：** 沿本图分光 → 传感 → 电子变换 → 光调制，指出算子实现跨过哪些物理环节；再去 [SimPhony F2 对照练习](../../docs/reading-simphony-figures.md#redon-device-dag-check)，辨认光路被抽象为带损耗权重的 DAG 后保留了什么。ReDON 解释算子到器件，SimPhony 的 TeMPO 示例服务于光路分析；两者不是同一设计或已验证的模拟对应关系。
+
 ## F5
 
 **非实验图 · 组内与跨层参数共享**
