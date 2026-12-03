@@ -26,6 +26,14 @@
 
 **练习：增加波长后，能否只凭更高并行度断言所有部件能耗都会下降？** 不能。先列出同时增多的器件和保持不变的器件，再分开看功率需求、执行周期与累计能量。也不能用 F2 的损耗路径直接代替 F4 的周期模型。
 
+<a id="skylight-target-check"></a>
+
+## 后续建模目标：SKYLIGHT 的光路怎样进入功率预算？
+
+[SKYLIGHT arXiv:2602.19031v2](https://arxiv.org/html/2602.19031v2) 的 §3.1／§3.1.2 明确使用 SimPhony 建模光子存内张量核。这是实际采用该工具的研究对象，区别于上述 TeMPO 框架示例和 ReDON 的编辑性对照；这里沿用 v2 图号，不作实物验证或已运行工件的声明。
+
+**练习：沿 [F1(b)](https://arxiv.org/html/2602.19031v2/Architecture3.png) 的分光路径找到最远列，为什么它进入最坏路径预算？** 该列经过最多级联分光器。回到同版正文 §3.1.2「Power Budget」，用 Table 4 的器件参数读 Eqs. (1)–(2)：先累计损耗，再结合探测器灵敏度、输出精度与消光比估算所需光功率，最后经壁插效率换算激光器电功率。再看 [F4](https://arxiv.org/html/2602.19031v2/CrossBarDiagram.png)：平面内的推理光与从上方写入相变权重的光承担不同任务；权重编程能耗不能当成这个推理激光功率。本补充核对可读正文与图注，不新增逐图视觉审核声明。
+
 ## 第二条路径：F6 → F10(a)，另读 F7／F8 与 F10(b)
 
 [F6（p5）](https://scopex-asu.github.io/files/publications/ONN_DAC2025_Gu_SimPhony.pdf#page=5)给出考虑信号流的面积估算方法；接到 [F10(a)（p6）](https://scopex-asu.github.io/files/publications/ONN_DAC2025_Gu_SimPhony.pdf#page=6)，问拓扑和间距进入估算后，与实际布局面积如何对照。器件面积相加与布局占地是不同口径，不能把连线拓扑本身当作已完成物理布局。

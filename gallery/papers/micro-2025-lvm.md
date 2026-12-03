@@ -36,6 +36,8 @@
 
 修改说明：Cropped from the paper and rasterized at 240 dpi; captions excluded and diagram content unchanged.
 
+从 F4 的转换例子继续到 [F7／F8 的纸图—正文检查](#lvm-entry-text-check)，区分模型获取路径与缓存条目预算。
+
 ## F5
 
 **非实验图 · 插入操作前后对比图**
@@ -84,3 +86,8 @@
 
 修改说明：Cropped from the paper and rasterized at 240 dpi; captions excluded and diagram content unchanged.
 
+<a id="lvm-entry-text-check"></a>
+
+**纸图—正文检查：两条取模型路径，还是连续两步？144 位是完整条目吗？** 对照本页 [F7](#f7) 与同一份 MICRO 2025 作者正式排版 PDF 的[物理 p9、§4.6.2](https://www.pdl.cmu.edu/PDL-FTP/BigLearning/kzhao-MICRO25.pdf#page=9)：同一模型请求的 ① 是 LVM Walk Cache 命中，② 是未命中时从主存按需取模型，两者是备选路径；③ 是到达叶节点后取 PTE。PTE 可进入处理器数据缓存，但不存入 LWC。
+
+再看 [F8](#f8)：图中 Level、Offset、Slope、Intercept 分别标 2、14、64、64 位，合计 144 位；正文却另说明每条还存 ASID，图没有给出其位置或位宽。因此 144 位只是这些已画字段的和，不能当作完整条目预算。练习答案须同时依据图和正文，不移用演讲稿的数字。
