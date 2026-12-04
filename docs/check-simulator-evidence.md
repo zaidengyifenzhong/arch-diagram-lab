@@ -78,3 +78,15 @@
 **问题：** [F6(b)（p11）](https://arxiv.org/pdf/2611.29173v1#page=11) 中，目标网络 RTT 与“每模拟一秒所花的宿主秒数”各回答什么？前者检查被模拟网络的往返时延，后者衡量执行模拟的成本；降低后者不能自动证明前者更准确。该评估图仅链接，不进入图库。
 
 可对照 [Virtuoso F4/F5 导读](reading-virtuoso-figures.md)：问谁执行客体行为、谁为其建模时序，而不是只看是否写着“运行”。再回 [Bodega 练习](../catalog/README.md#reading-guide-osdi2026-bodega)，给机制等待条件、被测请求延迟、处理后的绘图轴分别命名；不要把三者压成同一条时钟。本练习不增加论文或原图覆盖，也不涉及 LLMServingSim 分析。
+
+<a id="accelsim-gpower-events"></a>
+
+## Accel-Sim 2.0 与 G-Power：访问路径怎样变成模型输入？
+
+**问题：** 一次归属远端 HBM 的读，能否仅因“L2 命中”就断言没有互连流量？另一篇功耗论文里的 L2 读未命中次数，能否直接当功率？
+
+**先查路径。** 固定使用 Accel-Sim 2.0 的 **arXiv:2608.22602v1**：从 [F1（物理 p2）](https://arxiv.org/pdf/2608.22602v1#page=2)区分 uGPU 组织与 warp 时序，再到 [F2（p4）](https://arxiv.org/pdf/2608.22602v1#page=4)的目标硬件 L2／HBM 拓扑，并读 [§II-C 的后半与 Table I（p5）](https://arxiv.org/pdf/2608.22602v1#page=5)。远端归属读先做本地 L2 标签检查 C：已有副本就不走跨 uGPU 互连；未命中才经过 D。远端 L2 的 E 命中免去 HBM 读取，却仍须经互连返回；远端缓存也未命中才访问远端 HBM。这是该文的建模条件，不是所有 GPU 的统一行为，也不是实测带宽。
+
+**再查输入与标签。** G-Power 固定为 **arXiv:2608.06870v1**：[Table 1 与 Eq. (1)（p2）](https://arxiv.org/pdf/2608.06870v1#page=2)将 `L2Cache Read Miss` 列为架构事件，计数按执行时间归一化后作为 `e_i`，与模型系数相乘、和其他事件项及空闲功率相加；计数本身不是瓦数。[F2（p3）](https://arxiv.org/pdf/2608.06870v1#page=3)展示预训练、聚合与微调流程。[§4.1（p5）](https://arxiv.org/pdf/2608.06870v1#page=5)说明实验事件由 Nsight Compute 在实际 GPU 上采集，功耗标签由 NVML 测量；复用 65 个 AccelWattch 微基准不证明它与 Accel-Sim 2.0 存在数据管线。两篇分别帮助读者追踪“请求走了哪里”和“模型输入及标签从哪里来”，不能把某个标签检查直接等同于另一篇事件计数的完整口径。
+
+以上只核对固定版本正文、图注与文本页定位，不作新增视觉审核声明；两篇仅作链接式练习，不新增论文、图片或覆盖统计。
