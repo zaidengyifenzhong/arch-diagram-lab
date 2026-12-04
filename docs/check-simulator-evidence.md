@@ -90,3 +90,19 @@
 **再查输入与标签。** G-Power 固定为 **arXiv:2608.06870v1**：[Table 1 与 Eq. (1)（p2）](https://arxiv.org/pdf/2608.06870v1#page=2)将 `L2Cache Read Miss` 列为架构事件，计数按执行时间归一化后作为 `e_i`，与模型系数相乘、和其他事件项及空闲功率相加；计数本身不是瓦数。[F2（p3）](https://arxiv.org/pdf/2608.06870v1#page=3)展示预训练、聚合与微调流程。[§4.1（p5）](https://arxiv.org/pdf/2608.06870v1#page=5)说明实验事件由 Nsight Compute 在实际 GPU 上采集，功耗标签由 NVML 测量；复用 65 个 AccelWattch 微基准不证明它与 Accel-Sim 2.0 存在数据管线。两篇分别帮助读者追踪“请求走了哪里”和“模型输入及标签从哪里来”，不能把某个标签检查直接等同于另一篇事件计数的完整口径。
 
 以上只核对固定版本正文、图注与文本页定位，不作新增视觉审核声明；两篇仅作链接式练习，不新增论文、图片或覆盖统计。
+
+<a id="simthesizer-cxl-model-boundaries"></a>
+
+## Simthesizer 与 CXL 推理模拟器：框架、执行层还是目标硬件？
+
+**先读后答：两台主机共享权重时，[CAL 作者公开 PDF 的 F1（物理 p2）](https://jongse-park.github.io/files/paper/2026-cal-cxlsim.pdf#page=2)和 [F2（p3）](https://jongse-park.github.io/files/paper/2026-cal-cxlsim.pdf#page=3)各自能回答什么？若换成 prefill／decode 分离，传输依赖又该放在哪里？**
+
+先用 **Simthesizer arXiv:2608.24650v2** 的[官方 HTML 正文与图注](https://arxiv.org/html/2608.24650v2)辨认三个层次：
+
+- [F3／F4（PDF p4）](https://arxiv.org/pdf/2608.24650v2#page=4)：F3 是框架总览；F4 展开模拟器，控制层通过模块构建、修改图，执行层处理统一动态 DAG。计算、通信和逻辑节点共同表达服务流程，边约束执行先后，不是硬件连线。
+- [§IV-B／Table I（p5）](https://arxiv.org/pdf/2608.24650v2#page=5)：当 decode 被分配到另一台机器，原有 prefill → decode 依赖需要插入 KV-cache 传输。`pop_edges` 分离原出边，再接入传输及后继；decode 要等传输完成，不能只把两个计算阶段画在不同主机就算完成建模。
+- [F6（p7）](https://arxiv.org/pdf/2608.24650v2#page=7)：展示代理驱动的功能扩展，从需求说明到实现映射与开发验证；它不是被模拟硬件的架构图。
+
+**参考答案：** IEEE CAL 论文 [A Simulator for LLM Inference Systems Exploiting CXL Memory Pools](https://doi.org/10.1109/LCA.2026.3691007) 的 F1 回答“数据放在哪里、主机如何访问”：AMX 服务器经交换机访问池中的共享只读权重，激活与 KV-cache 留在各自本机。F2 回答“这些访问怎样计时”：它直接扩展 LLMServingSim，交换机模型处理映射、路由和争用，Mess 为随流量变化的内存访问提供延迟模型。该文物理验证平台至多双主机；同页 F3 是实测与模拟的评估图，仅作原文证据，不入图库。这个对照区分目标系统与模拟器责任，不表示 Simthesizer 已模拟该 CXL 方案，也不替代用户自己的 LLMServingSim 分析。
+
+**来源与未完成项：** 本轮指定 Simthesizer v2 PDF 的正常下载返回 403，未取得文件字节，因而没有 PDF SHA-256、单图权利审查或裁图验收，也未收录 F3／F4／F6 原图；未改取 HTML 图片。上面图号与机制用可读 HTML 核对，PDF 物理页深链沿用候选定位，未宣称重新目视核实。只标预印本身份，不断言 HPCA 正式版或接收状态。CAL 的四页作者公开文件仅作正文与页码对照，不复制 IEEE 图片。两篇均为样本外链接练习，原图与固定样本覆盖数字不变。
