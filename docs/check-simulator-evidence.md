@@ -106,3 +106,28 @@
 **参考答案：** IEEE CAL 论文 [A Simulator for LLM Inference Systems Exploiting CXL Memory Pools](https://doi.org/10.1109/LCA.2026.3691007) 的 F1 回答“数据放在哪里、主机如何访问”：AMX 服务器经交换机访问池中的共享只读权重，激活与 KV-cache 留在各自本机。F2 回答“这些访问怎样计时”：它直接扩展 LLMServingSim，交换机模型处理映射、路由和争用，Mess 为随流量变化的内存访问提供延迟模型。该文物理验证平台至多双主机；同页 F3 是实测与模拟的评估图，仅作原文证据，不入图库。这个对照区分目标系统与模拟器责任，不表示 Simthesizer 已模拟该 CXL 方案，也不替代用户自己的 LLMServingSim 分析。
 
 **来源与未完成项：** 本轮指定 Simthesizer v2 PDF 的正常下载返回 403，未取得文件字节，因而没有 PDF SHA-256、单图权利审查或裁图验收，也未收录 F3／F4／F6 原图；未改取 HTML 图片。上面图号与机制用可读 HTML 核对，PDF 物理页深链沿用候选定位，未宣称重新目视核实。只标预印本身份，不断言 HPCA 正式版或接收状态。CAL 的四页作者公开文件仅作正文与页码对照，不复制 IEEE 图片。两篇均为样本外链接练习，原图与固定样本覆盖数字不变。
+
+<a id="bandwidth-layer-evidence"></a>
+
+## 三论文练习：带宽在哪一层，数字来自哪里？
+
+接着上面的 CXL 模拟器例子，先为下列三行各填三栏：**带宽属于哪一层／是实测、仿真输入还是模拟输出／单位与比较分母是什么？** 再判断：单请求时延吻合，是否足以证明多跳并发争用也准确？下面均为指定 PDF 的物理页，只链接原文，不复制实验图或表，也不作跨论文性能排名。
+
+| 回原文检查 | 先看什么 |
+|---|---|
+| Huang 等 IEEE CAL，4页作者公开版：[F3 p3](https://jongse-park.github.io/files/paper/2026-cal-cxlsim.pdf#page=3) → [F4／F5 p4](https://jongse-park.github.io/files/paper/2026-cal-cxlsim.pdf#page=4) | 内存路径验证、端到端验证与带宽扫描是否承担同一种证据角色？ |
+| Xerxes，18页 FAST 2026 正式版：[F3 p6](https://www.usenix.org/system/files/fast26-an.pdf#page=6) → [F6–F8 p9](https://www.usenix.org/system/files/fast26-an.pdf#page=9) → [F9／F10 p10](https://www.usenix.org/system/files/fast26-an.pdf#page=10) | 模拟器、验证对象、目标拓扑与归一化输出怎样区分？ |
+| Raptor，16页 ISCA 2026 作者公开版：[F4 p4](https://prashantnair.bitbucket.io/assets/pdf/nair2026raptor.pdf#page=4) → [F5／F6 p5](https://prashantnair.bitbucket.io/assets/pdf/nair2026raptor.pdf#page=5) → [F9 p6](https://prashantnair.bitbucket.io/assets/pdf/nair2026raptor.pdf#page=6) | 从堆叠到 slice、从 bank 到 flit，最后汇总的是哪一级带宽？ |
+
+<details>
+<summary>展开参考答案与一个后续验证建议</summary>
+
+- **CAL：** F3 将单／双主机访问 CXL 内存路径的实测与模拟相对照；F4 在同一实体平台上检验端到端推理。F5 则把有效交换机带宽从 100 Gbps 扫到 64 Tbps，带宽是模拟输入、推理时延是模拟输出，输入／输出长度分别为 32／64 tokens。文中时延降幅以各模型自己的模拟 100 Gbps 端点作分母，不是光 CXL 硬件实测，也不是以另一模型为基线。
+- **Xerxes：** F3 是仿真框架。F9 给出 chain、tree、ring、spine-leaf、fully-connected 五种目标拓扑；F10 的模拟聚合带宽除以单个交换机端口的最大带宽，不能将无量纲比值当作 GB/s。该实验有 N 个请求者与 N 个内存设备，系统规模记为 2N，请求者向全部设备发随机内存请求。F6／F7 包含真实 CXL 2.0 扩展器对照；F8 的 PBR 路由验证是单请求模拟时延对理论路径和，不能据此证明多跳并发争用；DMC 的反向失效开销是另一个验证对象。
+- **Raptor：** F4 定位堆叠内的 slice；F5／F6 解释三 bank 各读 32 B 得到 96 B，怎样组成 128 B flit。F6(b) 缓存相邻 flit 的 32 B 片段，再与对应 96 B 主体拼接。F9(b) 是每卡本地 3D-DRAM 聚合带宽（TB/s），不是 CXL 网络吞吐或推理吞吐；“每卡”界定汇总范围，不是相对基线。图注虽称 measured，四 bank 曲线在图例与正文明确为 hypothetical，不能把整图都当实测；须逐条曲线判断来源。
+
+**读者建议，非论文已报告实验：** 固定拓扑、路由、请求大小和读写比，以多个请求者逐级提高注入率；让共享链路与不共享链路的路径作对照，同时记录吞吐、排队时延和尾延迟，并与可用的独立参考比较。这样才有机会检验竞争出现后的模型行为；单请求路径和只检查无竞争时的一环。
+
+</details>
+
+本节核对正文、图注和文本页定位，不宣称新增完整视觉审核；三个选例不代表普遍频率，所有评估图只作原文证据，图库资产、许可和覆盖计数不变。
