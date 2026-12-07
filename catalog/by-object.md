@@ -4,7 +4,7 @@
 
 GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build_object_navigation` 生成；分类与具体对象取自 catalog/papers.json，入口复用覆盖报告的数据。
 
-固定样本 100 个唯一 ID、19 个原始研究对象组：39 篇有原图（183 条），63 篇有专门图号导读，重叠 4 篇，至少一种入口 98 篇。
+固定样本 100 个唯一 ID、19 个原始研究对象组：39 篇有原图（183 条），64 篇有专门图号导读，重叠 5 篇，至少一种入口 98 篇。
 
 原图链接在 GitHub 图页直接展示已发布资产；专门导读链接提供原文图号／页码及解读，不等于已收图或全篇完成。样本外补充不进入本页计数。
 
@@ -71,7 +71,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 ## 模拟器与仿真平台
 
-12 篇；有入口 12/12；原图 5 篇／29 条；专门导读 11 篇；重叠 4 篇。
+12 篇；有入口 12/12；原图 5 篇／29 条；专门导读 12 篇；重叠 5 篇。
 
 | 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
 |---|---|---|---|
@@ -83,7 +83,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | TraceRTL: Agile Performance Evaluation for Microarchitecture Exploration<br>`hpca-2026-tracertl` | TraceRTL trace驱动RTL性能模型与加速评估平台 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-hpca-2026-tracertl) |
 | I Like To Move It – Computation Instead of Data in the Brain<br>`ipdps2026-move-brain` | MSP分布式脑结构可塑性模拟器 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-ipdps2026-move-brain) |
 | High-performance Vector-length Agnostic Quantum Circuit Simulations on ARM Processors<br>`ipdps2026-vla-quantum` | Qsim-SVE量子状态向量模拟器 | [F1](../gallery/papers/ipdps2026-vla-quantum.md#f1) · [F3](../gallery/papers/ipdps2026-vla-quantum.md#f3) · [F4](../gallery/papers/ipdps2026-vla-quantum.md#f4) · [F5](../gallery/papers/ipdps2026-vla-quantum.md#f5) | [图号级导读](../docs/tracing-data-across-figures.md) |
-| DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation<br>`isca-2026-dicephy` | 芯粒互连PHY运行时模型 | [F1](../gallery/papers/isca-2026-dicephy.md#f1) · [F2](../gallery/papers/isca-2026-dicephy.md#f2) · [F4](../gallery/papers/isca-2026-dicephy.md#f4) · [F6](../gallery/papers/isca-2026-dicephy.md#f6) · [F11](../gallery/papers/isca-2026-dicephy.md#f11) | 无独立导读 |
+| DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation<br>`isca-2026-dicephy` | 芯粒互连PHY运行时模型 | [F1](../gallery/papers/isca-2026-dicephy.md#f1) · [F2](../gallery/papers/isca-2026-dicephy.md#f2) · [F4](../gallery/papers/isca-2026-dicephy.md#f4) · [F6](../gallery/papers/isca-2026-dicephy.md#f6) · [F11](../gallery/papers/isca-2026-dicephy.md#f11) | [图号级导读](../docs/reading-dicephy-figures.md) |
 | Lotus: A Multi-FPGA Task Dataflow Architecture to Accelerate Cycle-Level Simulation<br>`isca-2026-lotus` | 多FPGA周期级模拟执行平台 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-isca-2026-lotus) |
 | TUSQ: Tracking, Uncomputation, and Sampling for Noisy Quantum Simulation<br>`isca-2026-tusq` | 含噪量子电路经典模拟器 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-isca-2026-tusq) |
 | OmniSim: Simulating Hardware with C Speed and RTL Accuracy for High-Level Synthesis Designs<br>`micro-2025-omnisim` | HLS功能与周期联合模拟器 | [F2](../gallery/papers/micro-2025-omnisim.md#f2) · [F3](../gallery/papers/micro-2025-omnisim.md#f3) · [F4](../gallery/papers/micro-2025-omnisim.md#f4) · [F5](../gallery/papers/micro-2025-omnisim.md#f5) · [F7](../gallery/papers/micro-2025-omnisim.md#f7) | [图号级导读](../catalog/README.md#reading-guide-micro-2025-omnisim) |

@@ -9,9 +9,9 @@
 | 口径 | 篇数 |
 |---|---:|
 | 至少一个原图条目 A | 39 |
-| 至少一个图号级专门导读 B | 63 |
-| 两者重叠 A∩B | 4 |
-| 只有原图 | 35 |
+| 至少一个图号级专门导读 B | 64 |
+| 两者重叠 A∩B | 5 |
+| 只有原图 | 34 |
 | 只有导读 | 59 |
 | 至少一种入口 A∪B | 98 |
 | 两者均无 | 2 |
@@ -122,7 +122,7 @@
 | `isca-2026-dcc` | [已发布](../gallery/papers/isca-2026-dcc.md) | — |
 | `isca-2026-dejavu` | — | — |
 | `isca-2026-dice` | — | [图号级导读](../catalog/README.md#reading-guide-isca-2026-dice) |
-| `isca-2026-dicephy` | [已发布](../gallery/papers/isca-2026-dicephy.md) | — |
+| `isca-2026-dicephy` | [已发布](../gallery/papers/isca-2026-dicephy.md) | [图号级导读](../docs/reading-dicephy-figures.md) |
 | `isca-2026-grains` | [已发布](../gallery/papers/isca-2026-grains.md) | — |
 | `isca-2026-hartbreaker` | — | [图号级导读](../catalog/README.md#reading-guide-isca-2026-hartbreaker) |
 | `isca-2026-iroknight` | — | [图号级导读](../catalog/README.md#reading-guide-isca-2026-iroknight) |

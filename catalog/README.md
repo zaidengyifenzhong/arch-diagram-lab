@@ -895,6 +895,9 @@ CHIME · arXiv v2固定版本；不独立断言正式会议身份或出版商版
 来源链接用于定位；不据此声称与出版社版本字节、图号或排版一致。
 
 ## DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation
+
+[独立图号导读：64 B／108 B 与目标／宿主时间](../docs/reading-dicephy-figures.md)
+
 研究对象：模拟器与仿真平台 / 芯粒互连PHY运行时模型
 
 [原文来源](https://arxiv.org/pdf/2607.24221v2)

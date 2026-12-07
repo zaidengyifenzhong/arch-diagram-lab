@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 # Existing cross-paper/standalone guides not marked by the catalog prefix.
 EXTRA_GUIDES = {
+    'isca-2026-dicephy': 'docs/reading-dicephy-figures.md',
     'hpca-2025-concord': 'docs/reading-storage-figures.md',
     'atc2025-hotrap': 'docs/reading-storage-figures.md',
     'atc2025-solfs': 'docs/reading-storage-figures.md',

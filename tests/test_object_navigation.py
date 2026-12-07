@@ -18,13 +18,13 @@ class ObjectNavigationTests(unittest.TestCase):
         for group in groups:
             self.assertEqual(text.count(f'id="{anchor(group)}"'), 1)
         a, b = data['originals'], data['guided']
-        self.assertEqual((len(a), len(b), len(a & b), len(a | b), len(data['fixed_entries'])), (39, 63, 4, 98, 183))
+        self.assertEqual((len(a), len(b), len(a & b), len(a | b), len(data['fixed_entries'])), (39, 64, 5, 98, 183))
         sim = {p['paper_id'] for p in data['papers'] if p['object_group'] == '模拟器与仿真平台'}
-        self.assertEqual((len(sim), len(sim & a), len(sim & b), len(sim & a & b), len(sim & (a | b))), (12, 5, 11, 4, 12))
+        self.assertEqual((len(sim), len(sim & a), len(sim & b), len(sim & a & b), len(sim & (a | b))), (12, 5, 12, 5, 12))
         self.assertEqual(sum(f['paper_id'] in sim for f in data['fixed_entries']), 29)
         dice = next(pid for pid in sim if 'dice' in pid)
         self.assertIn(dice, a)
-        self.assertNotIn(dice, b)
+        self.assertIn(dice, b)
         self.assertEqual(data['missing'], {'dac-2025-chord', 'isca-2026-dejavu'})
 
     def test_relative_links_and_anchors(self):
