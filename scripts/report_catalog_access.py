@@ -22,7 +22,7 @@ MISSING_REASONS = {
 }
 
 
-def render():
+def load_access():
     papers = json.loads((ROOT / 'catalog/papers.json').read_text())['papers']
     by_id = {p['paper_id']: p for p in papers}
     assert len(by_id) == len(papers) == 100
@@ -42,6 +42,18 @@ def render():
         assert pid in by_id and (ROOT / path.split('#')[0]).is_file()
     guided = set(guides)
     missing = set(by_id) - originals - guided
+    return dict(papers=papers, by_id=by_id, assets=assets, originals=originals,
+                fixed_entries=fixed_entries, supplemental=supplemental,
+                supplemental_ids=supplemental_ids, guides=guides, guided=guided,
+                missing=missing, license_counts=license_counts)
+
+
+def render():
+    data = load_access()
+    papers, by_id, assets = (data[k] for k in ('papers', 'by_id', 'assets'))
+    originals, fixed_entries, supplemental = (data[k] for k in ('originals', 'fixed_entries', 'supplemental'))
+    supplemental_ids, guides, guided, missing, license_counts = (
+        data[k] for k in ('supplemental_ids', 'guides', 'guided', 'missing', 'license_counts'))
     lines = ['# 固定100篇：原图与图号级导读入口盘点', '',
              '由 `python scripts/report_catalog_access.py` 按唯一 paper_id 生成；可用 `--check` 检查。', '',
              '原图口径：gallery/figures.json 中至少有一个已发布条目（沿用项目条目口径，含明确标注的机制子区域）。导读口径：有图号及物理页／官方图锚点的专门原文指南，或下表明确登记的独立／跨论文练习。原图页自身的常规图注不重复算成专门导读。仅有论文首页链接、初读数量或题名不算导读。', '',

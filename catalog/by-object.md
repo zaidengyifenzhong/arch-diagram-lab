@@ -1,0 +1,304 @@
+# 按研究对象找论文和图
+
+[返回主页](../README.md) · [完整来源目录](README.md) · [覆盖口径与缺口](../docs/catalog-access-coverage.md)
+
+GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build_object_navigation` 生成；分类与具体对象取自 catalog/papers.json，入口复用覆盖报告的数据。
+
+固定样本 100 个唯一 ID、19 个原始研究对象组：39 篇有原图（183 条），63 篇有专门图号导读，重叠 4 篇，至少一种入口 98 篇。
+
+原图链接在 GitHub 图页直接展示已发布资产；专门导读链接提供原文图号／页码及解读，不等于已收图或全篇完成。样本外补充不进入本页计数。
+
+## 选择研究对象
+
+- [编译器、语言与中间表示（11 篇）](#object-编译器、语言与中间表示)
+- [运行时与调度系统（8 篇）](#object-运行时与调度系统)
+- [模拟器与仿真平台（12 篇）](#object-模拟器与仿真平台)
+- [RTL验证、生成与修复工具（6 篇）](#object-RTL验证、生成与修复工具)
+- [操作系统、内存分配与硬件管理层（3 篇）](#object-操作系统、内存分配与硬件管理层)
+- [并发与故障语义模型（1 篇）](#object-并发与故障语义模型)
+- [专用加速器与可重构/存内计算平台（11 篇）](#object-专用加速器与可重构-存内计算平台)
+- [内存保护与资源隔离构件（3 篇）](#object-内存保护与资源隔离构件)
+- [分布式协议与协调构件（3 篇）](#object-分布式协议与协调构件)
+- [文件、存储与缓存软件（4 篇）](#object-文件、存储与缓存软件)
+- [程序与网络分析、测试、追踪工具（6 篇）](#object-程序与网络分析、测试、追踪工具)
+- [矩阵与张量计算内核（1 篇）](#object-矩阵与张量计算内核)
+- [EDA工具与电路设计表示（4 篇）](#object-EDA工具与电路设计表示)
+- [CPU/GPU处理器与执行构件（9 篇）](#object-CPU-GPU处理器与执行构件)
+- [机器学习训练与推理系统（2 篇）](#object-机器学习训练与推理系统)
+- [光学模型训练与逆设计系统（1 篇）](#object-光学模型训练与逆设计系统)
+- [互连、网络接口与数据通路（4 篇）](#object-互连、网络接口与数据通路)
+- [缓存、地址转换与DRAM系统（10 篇）](#object-缓存、地址转换与DRAM系统)
+- [量子纠错解码算法与软件（1 篇）](#object-量子纠错解码算法与软件)
+
+<a id="object-编译器、语言与中间表示"></a>
+
+## 编译器、语言与中间表示
+
+11 篇；有入口 11/11；原图 6 篇／42 条；专门导读 5 篇；重叠 0 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| Target-Aware Implementation of Real Expressions<br>`asplos-2025-chassis` | Chassis目标感知数值表达式编译器 | [F1](../gallery/papers/asplos-2025-chassis.md#f1) · [F2](../gallery/papers/asplos-2025-chassis.md#f2) · [F3](../gallery/papers/asplos-2025-chassis.md#f3) · [F4](../gallery/papers/asplos-2025-chassis.md#f4) · [F5](../gallery/papers/asplos-2025-chassis.md#f5) · [F6](../gallery/papers/asplos-2025-chassis.md#f6) | 无独立导读 |
+| Composing Distributed Computations Through Task and Kernel Fusion<br>`asplos-2025-fusion` | Diffuse分布式任务与内核融合IR及编译系统 | [F1](../gallery/papers/asplos-2025-fusion.md#f1) · [F2](../gallery/papers/asplos-2025-fusion.md#f2) · [F3](../gallery/papers/asplos-2025-fusion.md#f3) · [F4](../gallery/papers/asplos-2025-fusion.md#f4) · [F5](../gallery/papers/asplos-2025-fusion.md#f5) · [F6](../gallery/papers/asplos-2025-fusion.md#f6) · [F7](../gallery/papers/asplos-2025-fusion.md#f7) · [F8](../gallery/papers/asplos-2025-fusion.md#f8) | 无独立导读 |
+| Parameterized Hardware Design with Latency-Abstract Interfaces<br>`asplos-2026-lilac` | Lilac参数化硬件描述语言与接口类型系统 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-asplos-2026-lilac) |
+| Streaming Tensor Programs: A Streaming Abstraction for Dynamic Parallelism<br>`asplos-2026-step` | STeP动态张量程序流式语言抽象 | [F2](../gallery/papers/asplos-2026-step.md#f2) · [F3](../gallery/papers/asplos-2026-step.md#f3) · [F4](../gallery/papers/asplos-2026-step.md#f4) · [F5](../gallery/papers/asplos-2026-step.md#f5) · [F6](../gallery/papers/asplos-2026-step.md#f6) · [F7](../gallery/papers/asplos-2026-step.md#f7) · [F11](../gallery/papers/asplos-2026-step.md#f11) · [F16](../gallery/papers/asplos-2026-step.md#f16) | 无独立导读 |
+| Sequential Specifications for Precise Hardware Exceptions<br>`asplos-2026-xpdl` | XPDL精确异常硬件描述语言 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-asplos-2026-xpdl) |
+| Q-Pilot: Field Programmable Qubit Array Compilation with Flying Ancillas<br>`dac-2024-qpilot` | Q-Pilot可移动中性原子阵列量子编译器 | [F1](../gallery/papers/dac-2024-qpilot.md#f1) · [F2](../gallery/papers/dac-2024-qpilot.md#f2) · [F3](../gallery/papers/dac-2024-qpilot.md#f3) · [F4](../gallery/papers/dac-2024-qpilot.md#f4) · [F5](../gallery/papers/dac-2024-qpilot.md#f5) · [F6](../gallery/papers/dac-2024-qpilot.md#f6) · [F7](../gallery/papers/dac-2024-qpilot.md#f7) · [F8](../gallery/papers/dac-2024-qpilot.md#f8) | 无独立导读 |
+| QuCLEAR: Clifford Extraction and Absorption for Quantum Circuit Optimization<br>`hpca-2025-quclear` | QuCLEAR量子电路编译工具链 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-hpca-2025-quclear) |
+| Leveraging Compilation Statistics for Compiler Phase Ordering<br>`ipdps2025-citroen` | CITROEN编译遍序调优工具 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-ipdps2025-citroen) |
+| DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures<br>`isca-2026-dcc` | DCC PIM内核编译器 | [F1](../gallery/papers/isca-2026-dcc.md#f1) · [F3](../gallery/papers/isca-2026-dcc.md#f3) · [F4](../gallery/papers/isca-2026-dcc.md#f4) · [F5](../gallery/papers/isca-2026-dcc.md#f5) | 无独立导读 |
+| StreamTensor: Make Tensors Stream in Dataflow Accelerators for LLMs<br>`micro-2025-streamtensor` | 流式张量编译器与itensor IR | [F1](../gallery/papers/micro-2025-streamtensor.md#f1) · [F2](../gallery/papers/micro-2025-streamtensor.md#f2) · [F3](../gallery/papers/micro-2025-streamtensor.md#f3) · [F4](../gallery/papers/micro-2025-streamtensor.md#f4) · [F5](../gallery/papers/micro-2025-streamtensor.md#f5) · [F6](../gallery/papers/micro-2025-streamtensor.md#f6) · [F7](../gallery/papers/micro-2025-streamtensor.md#f7) · [F8](../gallery/papers/micro-2025-streamtensor.md#f8) | 无独立导读 |
+| VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination<br>`osdi2026-vtc` | 虚拟张量DNN编译器 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-vtc) |
+
+<a id="object-运行时与调度系统"></a>
+
+## 运行时与调度系统
+
+8 篇；有入口 8/8；原图 3 篇／12 条；专门导读 5 篇；重叠 0 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| PCcheck: Persistent Concurrent Checkpointing for ML<br>`asplos-2025-pccheck` | PCcheck持久并发检查点运行时 | [F3](../gallery/papers/asplos-2025-pccheck.md#f3) · [F4](../gallery/papers/asplos-2025-pccheck.md#f4) · [F5](../gallery/papers/asplos-2025-pccheck.md#f5) · [F6](../gallery/papers/asplos-2025-pccheck.md#f6) · [F7](../gallery/papers/asplos-2025-pccheck.md#f7) | 无独立导读 |
+| Tally: Non-Intrusive Performance Isolation for Concurrent Deep Learning Workloads<br>`asplos-2025-tally` | Tally GPU共享与优先级调度运行时 | [F1](../gallery/papers/asplos-2025-tally.md#f1) · [F3](../gallery/papers/asplos-2025-tally.md#f3) · [F4](../gallery/papers/asplos-2025-tally.md#f4) | 无独立导读 |
+| Radshield: Software Radiation Protection for Commodity Hardware in Space<br>`asplos-2026-radshield` | Radshield软件辐射容错运行时 | [F3](../gallery/papers/asplos-2026-radshield.md#f3) · [F4](../gallery/papers/asplos-2026-radshield.md#f4) · [F7](../gallery/papers/asplos-2026-radshield.md#f7) · [F8](../gallery/papers/asplos-2026-radshield.md#f8) | 无独立导读 |
+| XRT: An Accelerator-Aware Runtime for Accelerated Chip Multiprocessors<br>`atc2025-xrt` | XRT加速器感知请求调度运行时 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-atc2025-xrt) |
+| Optimizing Fine-Grained Parallelism Through Dynamic Load Balancing on Multi-Socket Many-Core Systems<br>`ipdps2025-xtask` | XTask/XGOMP OpenMP任务运行时 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-ipdps2025-xtask) |
+| Continuation-Centric Computing with Arca<br>`osdi2026-arca` | continuation中心的隔离执行运行时 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-arca) |
+| hS: Speculative Script Reordering at Subprocess Granularity<br>`osdi2026-hs` | 子进程粒度投机脚本运行时 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-hs) |
+| SBB: Eliminating Centralized Bottlenecks in Userspace Network Runtime<br>`osdi2026-sbb` | 去中心化用户态网络运行时 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-sbb) |
+
+<a id="object-模拟器与仿真平台"></a>
+
+## 模拟器与仿真平台
+
+12 篇；有入口 12/12；原图 5 篇／29 条；专门导读 11 篇；重叠 4 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology<br>`asplos-2025-virtuoso` | Virtuoso操作系统与体系结构协同仿真平台 | [F4](../gallery/papers/asplos-2025-virtuoso.md#f4) · [F5](../gallery/papers/asplos-2025-virtuoso.md#f5) · [F6](../gallery/papers/asplos-2025-virtuoso.md#f6) · [F7](../gallery/papers/asplos-2025-virtuoso.md#f7) | [图号级导读](../docs/reading-virtuoso-figures.md) |
+| RTeAAL Sim: Using Tensor Algebra to Represent and Accelerate RTL Simulation<br>`asplos-2026-rteaal` | RTeAAL Sim张量表示RTL仿真器 | [F1](../gallery/papers/asplos-2026-rteaal.md#f1) · [F2](../gallery/papers/asplos-2026-rteaal.md#f2) · [F3](../gallery/papers/asplos-2026-rteaal.md#f3) · [F4](../gallery/papers/asplos-2026-rteaal.md#f4) · [F6](../gallery/papers/asplos-2026-rteaal.md#f6) · [F9](../gallery/papers/asplos-2026-rteaal.md#f9) · [F10](../gallery/papers/asplos-2026-rteaal.md#f10) · [F11](../gallery/papers/asplos-2026-rteaal.md#f11) · [F12](../gallery/papers/asplos-2026-rteaal.md#f12) · [F13](../gallery/papers/asplos-2026-rteaal.md#f13) · [F14](../gallery/papers/asplos-2026-rteaal.md#f14) | [图号级导读](../docs/tracing-data-across-figures.md) |
+| Emulating Space Computing Networks with RHONE<br>`atc2025-rhone` | RHONE空间计算网络仿真平台 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-atc2025-rhone) |
+| GEM: GPU-Accelerated Emulator-Inspired RTL Simulation<br>`dac-2025-gem` | GEM GPU宿主RTL逻辑仿真器 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-dac-2025-gem) |
+| SimPhony: A Device-Circuit-Architecture Cross-Layer Modeling and Simulation Framework for Heterogeneous Electronic-Photonic AI System<br>`dac-2025-simphony` | SimPhony电子-光子系统建模平台 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-dac-2025-simphony) |
+| TraceRTL: Agile Performance Evaluation for Microarchitecture Exploration<br>`hpca-2026-tracertl` | TraceRTL trace驱动RTL性能模型与加速评估平台 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-hpca-2026-tracertl) |
+| I Like To Move It – Computation Instead of Data in the Brain<br>`ipdps2026-move-brain` | MSP分布式脑结构可塑性模拟器 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-ipdps2026-move-brain) |
+| High-performance Vector-length Agnostic Quantum Circuit Simulations on ARM Processors<br>`ipdps2026-vla-quantum` | Qsim-SVE量子状态向量模拟器 | [F1](../gallery/papers/ipdps2026-vla-quantum.md#f1) · [F3](../gallery/papers/ipdps2026-vla-quantum.md#f3) · [F4](../gallery/papers/ipdps2026-vla-quantum.md#f4) · [F5](../gallery/papers/ipdps2026-vla-quantum.md#f5) | [图号级导读](../docs/tracing-data-across-figures.md) |
+| DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation<br>`isca-2026-dicephy` | 芯粒互连PHY运行时模型 | [F1](../gallery/papers/isca-2026-dicephy.md#f1) · [F2](../gallery/papers/isca-2026-dicephy.md#f2) · [F4](../gallery/papers/isca-2026-dicephy.md#f4) · [F6](../gallery/papers/isca-2026-dicephy.md#f6) · [F11](../gallery/papers/isca-2026-dicephy.md#f11) | 无独立导读 |
+| Lotus: A Multi-FPGA Task Dataflow Architecture to Accelerate Cycle-Level Simulation<br>`isca-2026-lotus` | 多FPGA周期级模拟执行平台 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-isca-2026-lotus) |
+| TUSQ: Tracking, Uncomputation, and Sampling for Noisy Quantum Simulation<br>`isca-2026-tusq` | 含噪量子电路经典模拟器 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-isca-2026-tusq) |
+| OmniSim: Simulating Hardware with C Speed and RTL Accuracy for High-Level Synthesis Designs<br>`micro-2025-omnisim` | HLS功能与周期联合模拟器 | [F2](../gallery/papers/micro-2025-omnisim.md#f2) · [F3](../gallery/papers/micro-2025-omnisim.md#f3) · [F4](../gallery/papers/micro-2025-omnisim.md#f4) · [F5](../gallery/papers/micro-2025-omnisim.md#f5) · [F7](../gallery/papers/micro-2025-omnisim.md#f7) | [图号级导读](../catalog/README.md#reading-guide-micro-2025-omnisim) |
+
+<a id="object-RTL验证、生成与修复工具"></a>
+
+## RTL验证、生成与修复工具
+
+6 篇；有入口 6/6；原图 3 篇／7 条；专门导读 3 篇；重叠 0 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| Compass: Navigating the Design Space of Taint Schemes for RTL Security Verification<br>`asplos-2026-compass` | Compass RTL信息流污点验证工具 | [F1](../gallery/papers/asplos-2026-compass.md#f1) · [F2](../gallery/papers/asplos-2026-compass.md#f2) · [F3](../gallery/papers/asplos-2026-compass.md#f3) · [F4](../gallery/papers/asplos-2026-compass.md#f4) | 无独立导读 |
+| FastPath: A Hybrid Approach for Efficient Hardware Security Verification<br>`dac-2025-fastpath` | FastPath RTL硬件安全验证工具链 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-dac-2025-fastpath) |
+| MAGE: A Multi-Agent Engine for Automated RTL Code Generation<br>`dac-2025-mage` | MAGE多代理RTL代码生成与调试系统 | [F1](../gallery/papers/dac-2025-mage.md#f1) · [F3](../gallery/papers/dac-2025-mage.md#f3) | 无独立导读 |
+| ReChisel: Effective Automatic Chisel Code Generation by LLM with Reflection<br>`dac-2025-rechisel` | ReChisel Chisel代码生成与反思修复工具 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-dac-2025-rechisel) |
+| Insights from Rights and Wrongs: A Large Language Model for Solving Assertion Failures in RTL Design<br>`dac-2025-rights` | AssertSolver RTL断言修复模型与工具链 | [F1](../gallery/papers/dac-2025-rights.md#f1) | 无独立导读 |
+| HartBreaker: Deterministic Fuzzing of Multi-Hart RISC-V CPUs with Non-Deterministic Programs<br>`isca-2026-hartbreaker` | 多hart RISC-V RTL模糊测试框架 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-isca-2026-hartbreaker) |
+
+<a id="object-操作系统、内存分配与硬件管理层"></a>
+
+## 操作系统、内存分配与硬件管理层
+
+3 篇；有入口 3/3；原图 1 篇／6 条；专门导读 2 篇；重叠 0 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| Cxlalloc: Safe and Efficient Memory Allocation for a CXL Pod<br>`asplos-2026-cxlalloc` | cxlalloc CXL共享内存分配器 | [F1](../gallery/papers/asplos-2026-cxlalloc.md#f1) · [F2](../gallery/papers/asplos-2026-cxlalloc.md#f2) · [F3](../gallery/papers/asplos-2026-cxlalloc.md#f3) · [F4](../gallery/papers/asplos-2026-cxlalloc.md#f4) · [F5](../gallery/papers/asplos-2026-cxlalloc.md#f5) · [F6](../gallery/papers/asplos-2026-cxlalloc.md#f6) | 无独立导读 |
+| ASTERINAS: A Linux ABI-Compatible, Rust-Based Framekernel OS with a Small and Sound TCB<br>`atc2025-asterinas` | Asterinas Rust framekernel操作系统 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-atc2025-asterinas) |
+| μShell: A Microkernel-based FPGA Shell Architecture<br>`osdi2026-mushell` | 模块化FPGA shell及其管理层 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-mushell) |
+
+<a id="object-并发与故障语义模型"></a>
+
+## 并发与故障语义模型
+
+1 篇；有入口 1/1；原图 1 篇／4 条；专门导读 0 篇；重叠 0 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| A Programming Model for Disaggregated Memory over CXL<br>`asplos-2026-cxlmodel` | CXL0并发与故障编程语义模型 | [F1](../gallery/papers/asplos-2026-cxlmodel.md#f1) · [F2](../gallery/papers/asplos-2026-cxlmodel.md#f2) · [F3](../gallery/papers/asplos-2026-cxlmodel.md#f3) · [F4](../gallery/papers/asplos-2026-cxlmodel.md#f4) | 无独立导读 |
+
+<a id="object-专用加速器与可重构-存内计算平台"></a>
+
+## 专用加速器与可重构/存内计算平台
+
+11 篇；有入口 10/11；原图 5 篇／22 条；专门导读 5 篇；重叠 0 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| DARTH-PUM: A Hybrid Processing-Using-Memory Architecture<br>`asplos-2026-darth` | DARTH-PUM模拟/数字混合存内计算平台 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-asplos-2026-darth) |
+| CHORD: Composable Hybrid Optical Reconfigurable Diffractive Framework For Optical Neural Network<br>`dac-2025-chord` | MDR-HDONN可重构混合衍射光学计算系统（CHORD目录的前身来源） | 未收录 | 无独立导读 |
+| ↳ 来源状态：既有链接是 MDR-HDONN 前身稿，尚不能核定为 CHORD 的相应图。[正式 DOI](https://doi.org/10.1109/DAC63849.2025.11133168)提供检索入口；同作者的[DAC 2025 会议议程](https://62dac.conference-program.com/presentation/?id=RESEARCH147&sess=sess110)沿用 MDR-HDONN 标题，仅作演讲别名（talk alias），不能证明 arXiv 前序版与正式论文图相同，不转用前身图号。 | — | — | — |
+| ZK-Flex: A Flexible and Scalable Framework for Accelerating Zero-Knowledge Proofs<br>`dac-2026-zkflex` | ZK-Flex可重构证明生成加速器 | [F4](../gallery/papers/dac-2026-zkflex.md#f4) · [F6](../gallery/papers/dac-2026-zkflex.md#f6) · [F7](../gallery/papers/dac-2026-zkflex.md#f7) · [F2](../gallery/papers/dac-2026-zkflex.md#f2) · [F3](../gallery/papers/dac-2026-zkflex.md#f3) | 无独立导读 |
+| AccelFlow: Orchestrating an On-Package Ensemble of Fine-Grained Accelerators for Microservices<br>`hpca-2026-accelflow` | AccelFlow封装内加速器编排平台 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-hpca-2026-accelflow) |
+| SAGe: A Lightweight Algorithm-Architecture Co-Design for Mitigating the Data Preparation Bottleneck in Large-Scale Genome Sequence Analysis<br>`hpca-2026-sage` | SAGe基因组数据解压加速平台 | [F5](../gallery/papers/hpca-2026-sage.md#f5) · [F11](../gallery/papers/hpca-2026-sage.md#f11) · [F12](../gallery/papers/hpca-2026-sage.md#f12) | 无独立导读 |
+| CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM<br>`isca-2026-chime` | CHIME GPU–DIMM-PIM推理平台 | [F6](../gallery/papers/isca-2026-chime.md#f6) · [F7](../gallery/papers/isca-2026-chime.md#f7) | 无独立导读 |
+| DICE: Enabling Efficient General-Purpose SIMT Execution with Statically Scheduled Coarse-Grained Reconfigurable Arrays<br>`isca-2026-dice` | DICE通用SIMT CGRA执行平台 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-isca-2026-dice) |
+| GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis<br>`isca-2026-grains` | 基因图查询计算型SSD | [F6](../gallery/papers/isca-2026-grains.md#f6) | 无独立导读 |
+| IroKnight: Ownership-Preserving Neural Acceleration for Inference Serving<br>`isca-2026-iroknight` | 保密推理NPU | 未收录 | [图号级导读](../catalog/README.md#reading-guide-isca-2026-iroknight) |
+| Quartz: A Reconfigurable, Distributed-Memory Accelerator for Sparse Applications<br>`micro-2025-quartz` | 分布式SRAM可重构稀疏加速器 | [F2](../gallery/papers/micro-2025-quartz.md#f2) · [F3](../gallery/papers/micro-2025-quartz.md#f3) · [F4](../gallery/papers/micro-2025-quartz.md#f4) · [F5](../gallery/papers/micro-2025-quartz.md#f5) · [F6](../gallery/papers/micro-2025-quartz.md#f6) · [F7](../gallery/papers/micro-2025-quartz.md#f7) · [F8](../gallery/papers/micro-2025-quartz.md#f8) · [F9](../gallery/papers/micro-2025-quartz.md#f9) · [F10](../gallery/papers/micro-2025-quartz.md#f10) · [F11](../gallery/papers/micro-2025-quartz.md#f11) · [F12](../gallery/papers/micro-2025-quartz.md#f12) | 无独立导读 |
+| SMX: Heterogeneous Architecture for Universal Sequence Alignment Acceleration<br>`micro-2025-smx` | 序列比对ISA扩展与协处理器 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-micro-2025-smx) |
+
+<a id="object-内存保护与资源隔离构件"></a>
+
+## 内存保护与资源隔离构件
+
+3 篇；有入口 3/3；原图 1 篇／5 条；专门导读 2 篇；重叠 0 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| CHERI-SIMT: Implementing Capability Memory Protection in GPUs<br>`asplos-2026-naylor` | CHERI-SIMT GPU能力内存保护构件 | [F1](../gallery/papers/asplos-2026-naylor.md#f1) · [F3](../gallery/papers/asplos-2026-naylor.md#f3) · [F4](../gallery/papers/asplos-2026-naylor.md#f4) · [F8](../gallery/papers/asplos-2026-naylor.md#f8) · [F9](../gallery/papers/asplos-2026-naylor.md#f9) | 无独立导读 |
+| Let-Me-In: (Still) Employing In-pointer Bounds Metadata for Fine-grained GPU Memory Safety<br>`hpca-2025-lmi` | LMI GPU指针边界保护构件 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-hpca-2025-lmi) |
+| DSAssassin: Cross-VM Side-Channel Attacks by Exploiting Intel Data Streaming Accelerator<br>`hpca-2026-dsassassin` | DSA共享资源隔离边界 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-hpca-2026-dsassassin) |
+
+<a id="object-分布式协议与协调构件"></a>
+
+## 分布式协议与协调构件
+
+3 篇；有入口 3/3；原图 0 篇／0 条；专门导读 3 篇；重叠 0 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| FiDe: Reliable and Fast Crash Failure Detection to Boost Datacenter Coordination<br>`atc2025-fide` | FiDe数据中心崩溃故障检测协议构件 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-atc2025-fide) |
+| Bodega: Localized Linearizable Reads at Anywhere Anytime via Roster Leases<br>`osdi2026-bodega` | roster lease复制一致性协议 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-bodega) |
+| FARLock: Asymmetric RDMA Locking Made Fair<br>`osdi2026-farlock` | 非对称RDMA分布式锁 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-farlock) |
+
+<a id="object-文件、存储与缓存软件"></a>
+
+## 文件、存储与缓存软件
+
+4 篇；有入口 4/4；原图 0 篇／0 条；专门导读 4 篇；重叠 0 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| HotRAP: Hot Record Retention and Promotion for LSM-trees with Tiered Storage<br>`atc2025-hotrap` | HotRAP分层存储LSM键值引擎 | 未收录 | [图号级导读](../docs/reading-storage-figures.md) |
+| SolFS: An Operation-Log Versioning File System for Hash-free Efficient Mobile Cloud Backup<br>`atc2025-solfs` | SolFS操作日志版本化文件系统 | 未收录 | [图号级导读](../docs/reading-storage-figures.md) |
+| Concord: Rethinking Distributed Coherence for Software Caches in Serverless Environments<br>`hpca-2025-concord` | Concord分布式软件缓存 | 未收录 | [图号级导读](../docs/reading-storage-figures.md) |
+| DeLFS: A Decentralized Log-Structured File System for Manycores<br>`osdi2026-delfs` | 多核日志结构文件系统 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-delfs) |
+
+<a id="object-程序与网络分析、测试、追踪工具"></a>
+
+## 程序与网络分析、测试、追踪工具
+
+6 篇；有入口 6/6；原图 1 篇／2 条；专门导读 5 篇；重叠 0 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| LEOCraft: Towards Designing Performant LEO Networks<br>`atc2025-leocraft` | LEOCraft LEO星座网络设计与分析平台 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-atc2025-leocraft) |
+| Nugget: Portable Program Snippets<br>`hpca-2026-nugget` | Nugget可移植程序片段工具链 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-hpca-2026-nugget) |
+| EvalNet: A Practical Toolchain for Generation and Analysis of Extreme-Scale Interconnects<br>`ipdps2026-evalnet` | EvalNet网络拓扑生成与分析工具链 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-ipdps2026-evalnet) |
+| ucTrace: A Multi-Layer Profiling Tool for UCX-driven Communication<br>`ipdps2026-uctrace` | ucTrace UCX通信剖析工具 | [F1](../gallery/papers/ipdps2026-uctrace.md#f1) · [F2](../gallery/papers/ipdps2026-uctrace.md#f2) | 无独立导读 |
+| BulletTime: Time Dilation for High-Fidelity Tracing<br>`isca-2026-bullettime` | BulletTime行为保真追踪框架 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-isca-2026-bullettime) |
+| Mimesys: Generating Realistic Executable Testing Environments from Resource Usage Traces<br>`osdi2026-mimesys` | 资源轨迹驱动的可执行负载生成器 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-mimesys) |
+
+<a id="object-矩阵与张量计算内核"></a>
+
+## 矩阵与张量计算内核
+
+1 篇；有入口 1/1；原图 0 篇／0 条；专门导读 1 篇；重叠 0 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| Voltrix: Sparse Matrix-Matrix Multiplication on Tensor Cores with Asynchronous and Balanced Kernel Optimization<br>`atc2025-voltrix` | Voltrix GPU稀疏矩阵乘法内核 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-atc2025-voltrix) |
+
+<a id="object-EDA工具与电路设计表示"></a>
+
+## EDA工具与电路设计表示
+
+4 篇；有入口 4/4；原图 1 篇／3 条；专门导读 3 篇；重叠 0 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| DCO-3D: Differentiable Congestion Optimization in 3D ICs<br>`dac-2025-dco` | DCO-3D三维芯片拥塞预测与布局工具 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-dac-2025-dco) |
+| RUPlace: Optimizing Routability via Unified Placement and Routing Formulation<br>`dac-2025-ruplace` | RUPlace芯片全局布局工具 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-dac-2025-ruplace) |
+| TRACE: Learning to Compute on Circuit Graphs<br>`dac-2026-trace` | TRACE电路图表示学习模型 | [F1](../gallery/papers/dac-2026-trace.md#f1) · [F2](../gallery/papers/dac-2026-trace.md#f2) · [F3](../gallery/papers/dac-2026-trace.md#f3) | 无独立导读 |
+| RHODES: Robust Optimization for Uncertainty-Aware Design of CO2-Efficient Computing Systems<br>`isca-2026-rhodes` | 异构SoC设计空间优化工具 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-isca-2026-rhodes) |
+
+<a id="object-CPU-GPU处理器与执行构件"></a>
+
+## CPU/GPU处理器与执行构件
+
+9 篇；有入口 9/9；原图 3 篇／13 条；专门导读 6 篇；重叠 0 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| PacQ: A SIMT Microarchitecture for Efficient Dataflow in Hyper-asymmetric GEMMs<br>`dac-2025-pacq` | PacQ低比特GEMM SIMT微架构 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-dac-2025-pacq) |
+| MASCOT: Predicting Memory Dependencies and Opportunities for Speculative Memory Bypassing<br>`hpca-2025-mascot` | MASCOT CPU内存依赖预测器 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-hpca-2025-mascot) |
+| No Rush in Executing Atomic Instructions<br>`hpca-2025-row` | CPU原子RMW执行与竞争预测构件 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-hpca-2025-row) |
+| VR-Pipe: Streamlining Hardware Graphics Pipeline for Volume Rendering<br>`hpca-2025-vrpipe` | VR-Pipe GPU固定功能图形流水线 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-hpca-2025-vrpipe) |
+| ATR: Out-of-Order Register Release Exploiting Atomic Regions<br>`micro-2025-atr` | 乱序CPU物理寄存器管理单元 | [F2](../gallery/papers/micro-2025-atr.md#f2) · [F3](../gallery/papers/micro-2025-atr.md#f3) · [F5](../gallery/papers/micro-2025-atr.md#f5) · [F7](../gallery/papers/micro-2025-atr.md#f7) · [F8](../gallery/papers/micro-2025-atr.md#f8) · [F9](../gallery/papers/micro-2025-atr.md#f9) | 无独立导读 |
+| LoopFrog: In-Core Hint-Based Loop Parallelization<br>`micro-2025-loopfrog` | 支持threadlet的单核乱序处理器 | [F2](../gallery/papers/micro-2025-loopfrog.md#f2) · [F3](../gallery/papers/micro-2025-loopfrog.md#f3) · [F4](../gallery/papers/micro-2025-loopfrog.md#f4) · [F5](../gallery/papers/micro-2025-loopfrog.md#f5) | 无独立导读 |
+| Dissecting and Modeling the Architecture of Modern GPU Cores<br>`micro-2025-modern-gpu` | 现代NVIDIA GPU核心及其Accel-sim微架构模型 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-micro-2025-modern-gpu) |
+| SHADOW: Simultaneous Multi-Threading Architecture with Asymmetric Threads<br>`micro-2025-shadow` | 非对称SMT处理器核心 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-micro-2025-shadow) |
+| One Flew over the Stack Engine’s Nest: Practical Microarchitectural Attacks on the Stack Engine<br>`micro-2025-stackengine` | 商用CPU栈引擎及其隐藏状态 | [F1](../gallery/papers/micro-2025-stackengine.md#f1) · [F5](../gallery/papers/micro-2025-stackengine.md#f5) · [F6](../gallery/papers/micro-2025-stackengine.md#f6) | 无独立导读 |
+
+<a id="object-机器学习训练与推理系统"></a>
+
+## 机器学习训练与推理系统
+
+2 篇；有入口 2/2；原图 1 篇／3 条；专门导读 1 篇；重叠 0 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| Sandwich: Joint Configuration Search and Hot-Switching for Efficient CPU LLM Serving<br>`dac-2026-sandwich` | Sandwich CPU LLM推理服务系统（联合配置搜索、动态形状内核生成与阶段热切换） | [F1](../gallery/papers/dac-2026-sandwich.md#f1) · [F5](../gallery/papers/dac-2026-sandwich.md#f5) · [F6](../gallery/papers/dac-2026-sandwich.md#f6) | 无独立导读 |
+| Accelerating Tensor-train Decomposition on Graph Neural Networks<br>`ipdps2025-falcon` | FALCON张量分解GNN训练框架 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-ipdps2025-falcon) |
+
+<a id="object-光学模型训练与逆设计系统"></a>
+
+## 光学模型训练与逆设计系统
+
+1 篇；有入口 1/1；原图 0 篇／0 条；专门导读 1 篇；重叠 0 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| SP2RINT: Spatially-Decoupled Physics-Constrained Progressive Inverse Optimization for Diffractive Optical Neural Network Training<br>`dac-2026-sp2rint` | SP2RINT衍射光学模型训练与逆设计框架 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-dac-2026-sp2rint) |
+
+<a id="object-互连、网络接口与数据通路"></a>
+
+## 互连、网络接口与数据通路
+
+4 篇；有入口 4/4；原图 2 篇／16 条；专门导读 2 篇；重叠 0 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| PIMnet: A Domain-Specific Network for Efficient Collective Communication in Scalable PIM<br>`hpca-2025-pimnet` | PIMnet分层片内/封装互连 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-hpca-2025-pimnet) |
+| Re-architecting End-host Networking with CXL: Coherence, Memory, and Offloading<br>`micro-2025-cxlnic` | CXL一致性网络接口与端主机数据通路 | [F1](../gallery/papers/micro-2025-cxlnic.md#f1) · [F2](../gallery/papers/micro-2025-cxlnic.md#f2) · [F5](../gallery/papers/micro-2025-cxlnic.md#f5) · [F6](../gallery/papers/micro-2025-cxlnic.md#f6) · [F8](../gallery/papers/micro-2025-cxlnic.md#f8) · [F9](../gallery/papers/micro-2025-cxlnic.md#f9) | 无独立导读 |
+| NetSparse: In-Network Acceleration of Distributed Sparse Kernels<br>`micro-2025-netsparse` | SNIC与交换机协同的稀疏通信数据通路 | [F1](../gallery/papers/micro-2025-netsparse.md#f1) · [F2](../gallery/papers/micro-2025-netsparse.md#f2) · [F3](../gallery/papers/micro-2025-netsparse.md#f3) · [F4](../gallery/papers/micro-2025-netsparse.md#f4) · [F5](../gallery/papers/micro-2025-netsparse.md#f5) · [F6](../gallery/papers/micro-2025-netsparse.md#f6) · [F7](../gallery/papers/micro-2025-netsparse.md#f7) · [F8](../gallery/papers/micro-2025-netsparse.md#f8) · [F9](../gallery/papers/micro-2025-netsparse.md#f9) · [F11](../gallery/papers/micro-2025-netsparse.md#f11) | 无独立导读 |
+| RoCE BALBOA: Service-Enhanced RDMA Offload Engine for Data Center SmartNICs<br>`osdi2026-balboa` | 可扩展RoCE RDMA卸载引擎 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-balboa) |
+
+<a id="object-缓存、地址转换与DRAM系统"></a>
+
+## 缓存、地址转换与DRAM系统
+
+10 篇；有入口 9/10；原图 5 篇／17 条；专门导读 4 篇；重叠 0 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| BARD: Reducing Write Latency of DDR5 Memory by Exploiting Bank-Parallelism<br>`hpca-2026-bard` | BARD LLC写回管理构件 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-hpca-2026-bard) |
+| SALT: Track-and-Mitigate Subarrays, Not Rows, for Blast-Radius-Free Rowhammer Defense<br>`hpca-2026-salt` | SALT DRAM子阵列刷新构件 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-hpca-2026-salt) |
+| Bumper: Hinting Instruction Usefulness for Robust Unified Caches<br>`isca-2026-bumper` | Bumper统一L2指令行管理构件 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-isca-2026-bumper) |
+| DejaVu: Why You Should Write to Your DRAM Rows Twice, Carefully<br>`isca-2026-dejavu` | DRAM写入历史相关物理行为 | 未收录 | 无独立导读 |
+| ↳ 来源状态：此前正式论文网页读取因文件长度16087357字节超过工具上限而失败，未换路线获取。[作者 ISCA 演讲物理p5](https://people.inf.ethz.ch/omutlu/pub/DejaVu-isca26-talk.pdf#page=5)介绍普通 DRAM 单元与行，[演讲p6](https://people.inf.ethz.ch/omutlu/pub/DejaVu-isca26-talk.pdf#page=6)介绍访问命令及时序背景；只作背景检索入口，不涉及攻击细节，也不计为正式论文图号级导读或补齐覆盖。 | — | — | — |
+| Loaded Dice: Solving the Non-Selection Problem for Scalable Probabilistic RowHammer Defense<br>`isca-2026-loadeddice` | PrISM DRAM行扰动防护构件 | [F3](../gallery/papers/isca-2026-loadeddice.md#f3) · [F4](../gallery/papers/isca-2026-loadeddice.md#f4) | 无独立导读 |
+| Revelator: Rapid Data Fetching via System-Software-Guided Hash-based Speculative Address Translation<br>`isca-2026-revelator` | 软硬协同虚拟地址翻译子系统 | [F1](../gallery/papers/isca-2026-revelator.md#f1) · [F4](../gallery/papers/isca-2026-revelator.md#f4) · [F5](../gallery/papers/isca-2026-revelator.md#f5) · [F6](../gallery/papers/isca-2026-revelator.md#f6) · [F8](../gallery/papers/isca-2026-revelator.md#f8) · [F9](../gallery/papers/isca-2026-revelator.md#f9) | 无独立导读 |
+| ColumnDisturb: Understanding Column-based Read Disturbance in Real DRAM Chips and Implications for Future Systems<br>`micro-2025-columndisturb` | 真实DRAM芯片及列方向读扰动 | [F1](../gallery/papers/micro-2025-columndisturb.md#f1) · [F3](../gallery/papers/micro-2025-columndisturb.md#f3) | 无独立导读 |
+| Drishti: Do Not Forget Slicing While Designing Last-Level Cache Replacement Policies for Many-Core Systems<br>`micro-2025-drishti` | 多核切片LLC替换预测子系统 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-micro-2025-drishti) |
+| Understanding and Mitigating Covert Channel and Side Channel Vulnerabilities Introduced by RowHammer Defenses<br>`micro-2025-leakyhammer` | DRAM RowHammer防护构件及其时间泄漏 | [F1](../gallery/papers/micro-2025-leakyhammer.md#f1) | 无独立导读 |
+| Learning to Walk: Architecting Learned Virtual Memory Translation<br>`micro-2025-lvm` | 学习式虚拟内存翻译子系统 | [F1](../gallery/papers/micro-2025-lvm.md#f1) · [F4](../gallery/papers/micro-2025-lvm.md#f4) · [F5](../gallery/papers/micro-2025-lvm.md#f5) · [F6](../gallery/papers/micro-2025-lvm.md#f6) · [F7](../gallery/papers/micro-2025-lvm.md#f7) · [F8](../gallery/papers/micro-2025-lvm.md#f8) | 无独立导读 |
+
+<a id="object-量子纠错解码算法与软件"></a>
+
+## 量子纠错解码算法与软件
+
+1 篇；有入口 1/1；原图 1 篇／2 条；专门导读 0 篇；重叠 0 篇。
+
+| 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
+|---|---|---|---|
+| Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD<br>`hpca-2026-bpsf` | BP-SF量子LDPC解码器 | [F1](../gallery/papers/hpca-2026-bpsf.md#f1) · [F4](../gallery/papers/hpca-2026-bpsf.md#f4) | 无独立导读 |
