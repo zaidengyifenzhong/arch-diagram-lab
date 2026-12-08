@@ -1,6 +1,6 @@
 # 怎样判断模拟器的抽象经得住检验？
 
-[返回问题导航](../README.md#从一个问题开始)
+[返回问题导航](../README.md#从一个问题开始) · [并行模拟的拆分与时间](#parallel-simulation-time)
 
 先给证据链中的每幅图分配职责：它是在说明为什么需要某种抽象、检查一个部件，还是把最终输出与参考对照？一处接近不能替整条链作证。本练习只讨论这些验证环节；单位、分母和测量阶段的逐项检查见[跨图前先核对基线](check-baselines-across-figures.md)，不在这里重复。
 
@@ -131,3 +131,29 @@
 </details>
 
 本节核对正文、图注和文本页定位，不宣称新增完整视觉审核；三个选例不代表普遍频率，所有评估图只作原文证据，图库资产、许可和覆盖计数不变。
+
+<a id="parallel-simulation-time"></a>
+## 并行模拟器把什么拆开，代价算进哪种时间？
+
+**先问：** 三例各拆开目标组件、模型精度还是记录的执行片段？同步等待影响的是宿主耗时还是目标时间？看到“更快”时，参照与计时边界是什么？先沿下表原文图号作答，再展开答案；这些样本外来源只作链接，不增加图库或固定样本覆盖。
+
+| 精确版本与入口 | 先在图中找什么 |
+|---|---|
+| parti-gem5，出版社 vOR，[F4](https://link.springer.com/article/10.1007/s10766-026-00819-5/figures/4) → [F5](https://link.springer.com/article/10.1007/s10766-026-00819-5/figures/5) | 两个目标 CPU 的私有 EQ 与共享 EQ0，以及共享锁。 |
+| SplitSim，CoNEXT 2025 作者版，[F3 p7](https://www.comp.nus.edu.sg/~lijl/papers/splitsim-conext25.pdf#page=7) → [F4 p8](https://www.comp.nus.edu.sg/~lijl/papers/splitsim-conext25.pdf#page=8) | 哪些详细模型被替换，哪些目标组件保留而转入不同宿主进程。 |
+| GIPSim，arXiv:2611.32397v1，[F4 p5](https://arxiv.org/pdf/2611.32397v1#page=5) | 独立回放得到的片段时长，怎样沿依赖图合成为目标时间。 |
+
+<details>
+<summary>展开答案：拆分对象、时间与验证参照分别记账</summary>
+
+**parti-gem5：拆事件域，也要检查目标时序扰动。** F4 有两个私有事件队列和共享 EQ0，共三个事件域；蓝／黑表示 Ruby／gem5 timing 协议，不表示宿主线程归属。F5(a) 的红虚线表示共享锁。[F1(b)](https://link.springer.com/article/10.1007/s10766-026-00819-5/figures/1)中跨域事件应在模拟 6 ns 到达、却到下次 8 ns 屏障才处理，增加的是 **2 个模拟 ns**，这是机制例子而非测量数据。宿主并行加速与目标时序误差须分别读 [F7](https://link.springer.com/article/10.1007/s10766-026-00819-5/figures/7)／[F8](https://link.springer.com/article/10.1007/s10766-026-00819-5/figures/8)；后者参照单线程 gem5，不是硅片实测。
+
+**SplitSim：降低模型精度与拆分执行进程是两件事。** F3 以 ns-3 协议端替换客户端的详细 guest host 与 NIC 模型，保留详细服务器。只问服务器峰值吞吐时，可在协议、格式和流量充分的条件下简化；问端到端请求延迟时，测量端的细节可能仍须保留。F4 则保留图示 CPU/cache/memory 目标组件，加入适配器并拆到不同宿主进程；不能由结构图断言所有划分的数值结果相同。[F9／§4.3 p14](https://www.comp.nus.edu.sg/~lijl/papers/splitsim-conext25.pdf#page=14)用 64 个模拟主机、32 对 TCP，检查 10%／50% detailed 相对全 detailed 仿真的客户端吞吐偏差，是模型间对照，不是物理验证。
+
+**GIPSim：拆记录的执行，重建目标时间。** F4 先独立回放片段，再以程序序和成功交接边组成依赖图，通过关键路径合成目标周期；失败的获取尝试不建立这种交接边。宿主 worker 不必按目标顺序回放。文中 **1,010 MIPS** 是 96 个宿主 worker、48 组工作负载／硬件组合的算术均值，包含初始化、回放和后处理，不含 trace 采集；采集与存储成本另见 [Table 5 p9](https://arxiv.org/pdf/2611.32397v1#page=9)。这不是目标 CPU 的执行速度，也不能直接拿来给三篇排名。
+
+**自测：** “事件晚到 2 ns”“回放更快”“吞吐偏离全详细模型”分别填哪栏？依次是目标时序扰动、宿主成本、相对模型参考的输出误差。可接 [DICE／TraceRTL 的固定延迟练习](reading-dicephy-figures.md#fixed-latency-evidence)，继续判断是在检验近似还是探索新设计。
+
+</details>
+
+核验范围：parti-gem5 与 SplitSim 复用已核对记录，未声称本轮重新目视；本轮出版社图页正常获取返回 403，停止该原图路线，SplitSim 未重试已拒 PDF。GIPSim 核对可读正文、图注和物理页；未执行任何 artifact。F1 改编图及所有结果图、表仅链接，不复制或嵌入。
