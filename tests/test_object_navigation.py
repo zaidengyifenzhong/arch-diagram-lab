@@ -1,7 +1,7 @@
 import re
 import unittest
 from pathlib import Path
-from scripts.build_object_navigation import ROOT, render, anchor
+from scripts.build_object_navigation import ROOT, render, anchor, SUPPLEMENTAL_LINKS
 from scripts.report_catalog_access import load_access
 
 
@@ -38,3 +38,17 @@ class ObjectNavigationTests(unittest.TestCase):
                 text = path.read_text()
                 headings = [re.sub(r'[^\w\- ]', '', h.lower()).replace(' ', '-') for h in re.findall(r'^#+ (.+)$', text, re.M)]
                 self.assertTrue(fragment in headings or f'id="{fragment}"' in text, target)
+
+    def test_supplemental_links_stay_outside_fixed_rows(self):
+        data = load_access()
+        text = render()
+        self.assertEqual(text.count('### 样本外原图（不计入固定样本统计）'), 3)
+        selected = {pid for papers in SUPPLEMENTAL_LINKS.values() for pid in papers}
+        self.assertEqual(selected, {'ics-2025-fused3s', 'socc-2025-hmfs', 'eurosys-2026-ldc', 'taco-2026-looppoint'})
+        self.assertTrue(selected <= data['supplemental_ids'])
+        self.assertFalse(selected & data['by_id'].keys())
+        for group, papers in SUPPLEMENTAL_LINKS.items():
+            section = text.split(f'## {group}\n', 1)[1].split('\n## ', 1)[0]
+            for pid, figures in papers.items():
+                for number in figures:
+                    self.assertIn(f'../gallery/papers/{pid}.md#f{number}', section)

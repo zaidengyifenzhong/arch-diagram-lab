@@ -5,6 +5,14 @@ from pathlib import Path
 from scripts.report_catalog_access import ROOT, load_access, MISSING_REASONS
 
 
+# Selected supplemental reading links only; never part of fixed-sample coverage.
+SUPPLEMENTAL_LINKS = {
+    '矩阵与张量计算内核': {'ics-2025-fused3s': (3, 4)},
+    '文件、存储与缓存软件': {'socc-2025-hmfs': (1, 3), 'eurosys-2026-ldc': (1, 4)},
+    '模拟器与仿真平台': {'taco-2026-looppoint': (2, 4)},
+}
+
+
 def anchor(group):
     return 'object-' + group.replace('/', '-')
 
@@ -43,6 +51,15 @@ def render():
             lines.append(f"| {cell(p['title'])}<br>`{pid}` | {cell(p.get('specific_object') or '目录未提供')} | {image_links} | {guide} |")
             if pid in data['missing']:
                 lines += [f"| ↳ 来源状态：{cell(MISSING_REASONS[pid])} | — | — | — |"]
+        selected = SUPPLEMENTAL_LINKS.get(group, {})
+        if selected:
+            lines += ['', '### 样本外原图（不计入固定样本统计）', '']
+            for pid, numbers in selected.items():
+                assert pid in data['supplemental_ids'] and pid not in data['by_id'], pid
+                entries = {f['figure_number']: f for f in data['supplemental'] if f['paper_id'] == pid}
+                assert set(numbers) <= entries.keys(), pid
+                links = ' · '.join(f'[F{number}](../gallery/papers/{pid}.md#f{number})' for number in numbers)
+                lines.append(f"- **{cell(entries[numbers[0]]['paper_short'])}**：{links}")
     return '\n'.join(lines) + '\n'
 
 

@@ -88,6 +88,10 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | TUSQ: Tracking, Uncomputation, and Sampling for Noisy Quantum Simulation<br>`isca-2026-tusq` | 含噪量子电路经典模拟器 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-isca-2026-tusq) |
 | OmniSim: Simulating Hardware with C Speed and RTL Accuracy for High-Level Synthesis Designs<br>`micro-2025-omnisim` | HLS功能与周期联合模拟器 | [F2](../gallery/papers/micro-2025-omnisim.md#f2) · [F3](../gallery/papers/micro-2025-omnisim.md#f3) · [F4](../gallery/papers/micro-2025-omnisim.md#f4) · [F5](../gallery/papers/micro-2025-omnisim.md#f5) · [F7](../gallery/papers/micro-2025-omnisim.md#f7) | [图号级导读](../catalog/README.md#reading-guide-micro-2025-omnisim) |
 
+### 样本外原图（不计入固定样本统计）
+
+- **LoopPoint · TACO 2026 · 样本外补充**：[F2](../gallery/papers/taco-2026-looppoint.md#f2) · [F4](../gallery/papers/taco-2026-looppoint.md#f4)
+
 <a id="object-RTL验证、生成与修复工具"></a>
 
 ## RTL验证、生成与修复工具
@@ -183,6 +187,11 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | Concord: Rethinking Distributed Coherence for Software Caches in Serverless Environments<br>`hpca-2025-concord` | Concord分布式软件缓存 | 未收录 | [图号级导读](../docs/reading-storage-figures.md) |
 | DeLFS: A Decentralized Log-Structured File System for Manycores<br>`osdi2026-delfs` | 多核日志结构文件系统 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-delfs) |
 
+### 样本外原图（不计入固定样本统计）
+
+- **HMFS · SoCC 2025 · 样本外补充**：[F1](../gallery/papers/socc-2025-hmfs.md#f1) · [F3](../gallery/papers/socc-2025-hmfs.md#f3)
+- **LDC · EuroSys 2026 · 样本外补充**：[F1](../gallery/papers/eurosys-2026-ldc.md#f1) · [F4](../gallery/papers/eurosys-2026-ldc.md#f4)
+
 <a id="object-程序与网络分析、测试、追踪工具"></a>
 
 ## 程序与网络分析、测试、追踪工具
@@ -207,6 +216,10 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
 |---|---|---|---|
 | Voltrix: Sparse Matrix-Matrix Multiplication on Tensor Cores with Asynchronous and Balanced Kernel Optimization<br>`atc2025-voltrix` | Voltrix GPU稀疏矩阵乘法内核 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-atc2025-voltrix) |
+
+### 样本外原图（不计入固定样本统计）
+
+- **Fused3S · ICS 2025 · 样本外补充**：[F3](../gallery/papers/ics-2025-fused3s.md#f3) · [F4](../gallery/papers/ics-2025-fused3s.md#f4)
 
 <a id="object-EDA工具与电路设计表示"></a>
 
