@@ -157,3 +157,17 @@
 </details>
 
 核验范围：parti-gem5 与 SplitSim 复用已核对记录，未声称本轮重新目视；本轮出版社图页正常获取返回 403，停止该原图路线，SplitSim 未重试已拒 PDF。GIPSim 核对可读正文、图注和物理页；未执行任何 artifact。F1 改编图及所有结果图、表仅链接，不复制或嵌入。
+
+<a id="cxl-data-and-compute"></a>
+## CXL 上搬什么，谁算，哪一步等返回？
+
+**先问：** 对照 [CAL CXL-Sim F1（作者版物理 p2）](https://jongse-park.github.io/files/paper/2026-cal-cxlsim.pdf#page=2)与 [LongSight F2(b)（MICRO 2025 作者版物理 p5）](https://derrickquinn.github.io/LongSight.pdf#page=5)，跨链的是权重还是 query／注意力结果？计算在哪里发生，哪一步必须等远端返回？
+
+<details>
+<summary>展开答案：共享权重与远端注意力计算的不同边界</summary>
+
+CAL 的目标系统经 CXL 读取共享只读权重，激活与 KV 留在服务器本地，由本地 AMX 执行计算。LongSight 则由 GPU 保存近期 KV 并计算窗口内注意力，同时把 query 发给 DReX；DReX 返回 top-k 分数和对应 V，GPU 才能对本地与远端分数合并做 softmax，随后完成混合注意力。等待远端结果不表示全部本地计算都停下，也不表示两篇采用相同计算划分。
+
+LongSight [§8.2（p11–12）](https://derrickquinn.github.io/LongSight.pdf#page=11)的端到端结果结合 DRAM／RTL 模型与 GPU 执行、传输、轮询等组件测量，不是集成 DReX 实机的整机测量；[F7（p12）](https://derrickquinn.github.io/LongSight.pdf#page=12)中超过 128K 的部分明确是 projections。只链接这些评估证据，不收入图库；F5 为前作图片，也不复制。本轮核对可读正文与图注，未新增逐图视觉审核或运行 artifact。
+
+</details>

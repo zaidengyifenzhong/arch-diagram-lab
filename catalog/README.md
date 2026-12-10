@@ -157,6 +157,15 @@
 
 来源链接用于定位；不据此声称与出版社版本字节、图号或排版一致。
 
+**免安装练习：模拟部分积为什么还要进入数字阵列？片内通路能否给出整机带宽？** 先看 [ISCA 2024 PUM 教程 slide 18](https://pumtooltorial.web.illinois.edu/wp-content/uploads/2024/06/PUMTooltorial-ISCA2024.pdf#page=18) 的模拟 MVM，再沿本作者 ASPLOS 排版稿 [F8（物理p6）](https://ghose.cs.illinois.edu/papers/26asplos_darthpum.pdf#page=6) → [F9（p7）](https://ghose.cs.illinois.edu/papers/26asplos_darthpum.pdf#page=7) → [§6（p12）](https://ghose.cs.illinois.edu/papers/26asplos_darthpum.pdf#page=12) 找计算、传输与评估依据。
+
+<details>
+<summary>展开答案：部分积的对齐与累加，以及局部速率的边界</summary>
+
+F9 是非优化例子：模拟阵列按输入位片产生部分积，数字阵列再移位、累加；优化把位对齐移到传输路径，不能把 F9 的移位序列当作优化后的全部执行步骤。F8 连接 ACE 与 DCE 的通路为 8 B/cycle，结合 §6 的模型 1 GHz，仅得该局部通路名义 8 GB/s，不是整机带宽、实测吞吐或运行模拟器的宿主速度。§6 使用改版 MASTODON 与 CrossSim；教程只作预读，不是实验版本，也不能据教程含 SST 内容推断本论文使用 SST。此处沿作者 DOI-bearing 文件的页码，不移用 arXiv 页码或许可。
+
+</details>
+
 <a id="reading-guide-asplos-2026-lilac"></a>
 
 ## Parameterized Hardware Design with Latency-Abstract Interfaces

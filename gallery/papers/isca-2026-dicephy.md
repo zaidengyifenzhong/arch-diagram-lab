@@ -10,7 +10,7 @@
 
 版本许可依据：[来源](https://arxiv.org/abs/2607.24221v2)。源PDF SHA256：`51b4500eacf8b0183f528ebd0ce3b18a1510472c892548f51944459883862992`。PDF不随库分发。
 
-[独立读图练习：64 B 为什么发成 108 B？](../../docs/reading-dicephy-figures.md)
+[独立读图练习：从 flit 追到封包，再辨认时间口径](../../docs/reading-dicephy-figures.md)
 
 ## 图号导航
 
@@ -54,6 +54,12 @@
 
 ## F6
 
+<!-- dice-reading-f6:start -->
+
+只知道单个 flit，能否推出整个缓存行上链的字节数？先到 [F11](#f11) 找封包组成，再自行核算。
+
+<!-- dice-reading-f6:end -->
+
 **非实验图 · FEC编码示例**
 
 ![图 6：FEC编码示例。原论文 DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation，PDF 第 5 页。](../assets/isca-2026-dicephy-F6-ca588d40980f68f8.png)
@@ -65,6 +71,12 @@
 修改说明：Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.
 
 ## F11
+
+<!-- dice-reading-f11:start -->
+
+回到 [F6](#f6) 核对每个 flit 的组成，再做[封包字节与时间口径练习](../../docs/reading-dicephy-figures.md)。封包字节账不等于吞吐：还须区分反馈、空闲与重传等条件。
+
+<!-- dice-reading-f11:end -->
 
 **非实验图 · PHY路由器微架构**
 
