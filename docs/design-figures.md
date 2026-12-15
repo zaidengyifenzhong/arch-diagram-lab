@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 17 个案例、22 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
+先选读者要追踪的对象，再决定框和箭头。下面 18 个案例、24 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -74,6 +74,8 @@
 | **先选样本，还是先确定测量边界？**<br>[<img src="../gallery/assets/taco-2026-looppoint-F2-b5924a78d7c491e0.png" alt="LoopPoint F2：抽样选择与模拟执行的工作流" width="240">](../gallery/papers/taco-2026-looppoint.md#f2)<br>[LoopPoint F2 · 完整图与署名](../gallery/papers/taco-2026-looppoint.md#f2) · [读法](#workflow) | **生成的仿真器怎样调度与提交？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F9-23bf8e60dca171d9.png" alt="Assassyn F9：生成的 Rust 周期精确仿真器的调度与提交机制" width="240">](../gallery/papers/isca-2025-assassyn.md#f9)<br>[Assassyn F9 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f9) · [读法](#simulator-vs-rtl) |
 
 | **功能请求与计时指令为什么分通道？**<br>[<img src="../gallery/assets/asplos-2025-virtuoso-F4-1c9aadaf5c76870f.png" alt="Virtuoso F4：功能通道与指令流通道跨越 MimicOS 和体系结构模拟器" width="240">](../gallery/papers/asplos-2025-virtuoso.md#f4)<br>[F4 · 完整图与署名](../gallery/papers/asplos-2025-virtuoso.md#f4) · [读法](#fault-channels) | **一次缺页怎样沿两条通道往返？**<br>[<img src="../gallery/assets/asplos-2025-virtuoso-F5-e9cfc1306307cdbe.png" alt="Virtuoso F5：A 处理缺页及恢复遍历，B 将处理程序指令送入核心模型" width="240">](../gallery/papers/asplos-2025-virtuoso.md#f5)<br>[F5 · 完整图与署名](../gallery/papers/asplos-2025-virtuoso.md#f5) · [读法](#fault-channels) |
+
+| [<img src="../gallery/assets/micro-2025-omnisim-F2-c44d751e21643ef7.png" alt="OmniSim F2：目标 FIFO 时序与宿主线程调度" width="240">](../gallery/papers/micro-2025-omnisim.md#f2)<br>[F2 · 完整图与署名](../gallery/papers/micro-2025-omnisim.md#f2) · [读法](#target-vs-scheduling) | [<img src="../gallery/assets/micro-2025-omnisim-F7-c8fbf52ba9a2f5f8.png" alt="OmniSim F7：功能线程暂停、查询与性能线程反馈" width="240">](../gallery/papers/micro-2025-omnisim.md#f7)<br>[F7 · 完整图与署名](../gallery/papers/micro-2025-omnisim.md#f7) · [读法](#target-vs-scheduling) |
 
 按名称找：[CREST](#cell-conflict) · [Fix](#software-boundaries) · [Quartz](#hardware-vs-tool) · [PIPM](#overview) · [DICE PHY](#pipeline) · [vCXLGen](#protocol) · [LVM](#representation) · [Assassyn](#simulator-vs-rtl) · [LoopPoint](#workflow) · [LDC](#cache-placement) · [HMFS](#metadata-structure) · [ReDON](#optical-mapping) · [XTRA](#xtra-coordination)。更多论文见[19类研究对象索引](../catalog/by-object.md)。
 
@@ -402,3 +404,20 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 **读图边界：** 这是内存块的管理生命周期，不是每个对象的完整执行轨迹、物理内存拓扑或实测时延；边长、颜色和布局都不能用来比较性能。与[协议消息泳道](#protocol)对照时，先区分状态转换条件和参与者之间的消息顺序。
 
 [返回缩略图](#browse-state)
+
+<a id="target-vs-scheduling"></a>
+## 18. 目标时序与宿主调度：同叫线程，别共用时间轴
+
+[![OmniSim F2：目标 FIFO 时序与宿主线程调度](../gallery/assets/micro-2025-omnisim-F2-c44d751e21643ef7.png)](../gallery/papers/micro-2025-omnisim.md#f2)
+
+*固定样本既有原图 · arXiv:2508.19299v1，物理 p2 · CC BY 4.0 · [署名、源哈希与裁切说明](../gallery/papers/micro-2025-omnisim.md#f2) · [原文页](https://arxiv.org/pdf/2508.19299v1#page=2)*
+
+**借鉴标注：** F2 把 Real HW behavior 与 C simulation 分区，突出 FIFO 写入与轮询的位置；上方 toy timer 输出 `cycles=3`，下方两种宿主调度可产生 4 或 0，提醒读者软件执行先后不能代替目标硬件时序。这个输出是例子的功能结果，不是完整设计的总延迟，也不是宿主耗时。
+
+[![OmniSim F7：功能线程暂停、查询与性能线程反馈](../gallery/assets/micro-2025-omnisim-F7-c8fbf52ba9a2f5f8.png)](../gallery/papers/micro-2025-omnisim.md#f7)
+
+*固定样本既有原图 · arXiv:2508.19299v1，物理 p9 · CC BY 4.0 · [署名、源哈希与裁切说明](../gallery/papers/micro-2025-omnisim.md#f7) · [原文页](https://arxiv.org/pdf/2508.19299v1#page=9)*
+
+**借鉴标注：** F7 用 Func Sim Threads／Perf Sim Thread 分区，再以 B／NB、暂停、查询 Q1/Q2 和恢复箭头说明接口协作；这是模拟器执行机制，不是芯片里的线程互连。它解释如何获取时序反馈，但不能当作 F2 同一输入的逐步回放，箭头长度也不代表实测延迟。
+
+[返回缩略入口](#browse-simulation) · [OmniSim 八图专题：功能输出、目标周期与宿主时间](reading-omnisim-figures.md)
