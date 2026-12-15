@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 2 篇、3 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的两份作者稿，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 3 篇、4 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的三份作者稿，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -38,3 +38,16 @@
 Copyright 2026 held by owner/authors；首页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本轮核对首页、p11 图与图注、§5.1/§5.4.2：未发现 F15 的第三方图材署名或例外；正文引用建模参数不等于图中复制第三方图片。本次判断仅覆盖 F15，不代替其余图的审核，无作者背书含义。
 
 修改：完整裁图并以 360 dpi 栅格化，保留图例、坐标、全部负载与 Avg.；排除 F14、图注和正文，不重绘、不改色。裁图目视检查与源像素比对通过；源 PDF 不分发，未运行实验。
+
+<a id="crest-f14"></a>
+## CREST F14：平均时延分解
+
+[原文物理 p12（印刷 p521）](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=12) · [读图练习](../docs/experimental-figures.md#crest-f14)
+
+![CREST F14 完整平均时延分解图](assets/asplos-2026-crest-F14.png)
+
+署名：Qihan Kang、Mi Zhang、Patrick P. C. Lee、Yongkang Hu。*CREST: High-Performance Contention Resolution for Disaggregated Transactions*，ASPLOS 2026，[DOI 10.1145/3779212.3790148](https://doi.org/10.1145/3779212.3790148)。[固定作者 Git PDF](https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf)，18 个物理页（ACM 封面加 17 页正文），2,974,646 字节；blob `58431c04f1616ff0ef59373d12551f7a9ad89be0`，SHA-256 `8959c95983881113fa914d9ef6afae5b50ad462b15b307d323b755578dd5eb03`。
+
+Copyright 2026 held by owner/authors；物理 p2 印刷通知为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本轮核对版权页、p12、图注及实验方法，未发现 F14 的第三方署名或图级许可例外；比较其他系统不等于复制其原图。此记录不替其他图作授权判断，无作者背书含义。
+
+修改：360 dpi 完整裁出两个面板、共享图例、坐标及标签；排除图注、正文和相邻 F15/F16，不重画、不改色。最终裁图已目视核验。PDF 不上传，未复现实验。

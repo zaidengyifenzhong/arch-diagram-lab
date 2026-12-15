@@ -58,6 +58,25 @@
       "dpi": 360,
       "license": "CC-BY-4.0",
       "review": "Page 1 license and page 11 figure/caption/section 5.4.2 reviewed. No third-party figure credit or exception found; cited modeling inputs are not copied third-party panels. Complete legend, workload labels and axes retained; neighboring F14 and prose excluded."
+    },
+    {
+      "id": "asplos-2026-crest-f14",
+      "source_id": "asplos-2026-crest",
+      "figure": "F14",
+      "physical_page": 12,
+      "asset": "assets/asplos-2026-crest-F14.png",
+      "sha256": "326ac811906977775c2308e4eeb6ab5ad8140ac2b3a56c68ac9c686f27d5e197",
+      "width": 1215,
+      "height": 535,
+      "crop_box_pdf_points": [
+        54,
+        71,
+        297,
+        178
+      ],
+      "dpi": 360,
+      "license": "CC-BY-4.0",
+      "review": "Copyright page, full physical page 12, caption, evaluation methodology and final crop visually/textually checked. No third-party figure attribution or license exception found for F14. Both panels, shared legend, axes and workload/system labels retained. F15/F16 and prose excluded."
     }
   ],
   "sources": {
@@ -97,6 +116,24 @@
       "sha256": "890b258e08f6fca92c656e0180d9f2a7ab93bc5c9818b33fcb51cd5bf4055853",
       "license_evidence": "Printed CC BY 4.0 notice on physical page 1; copyright 2026 owner/authors.",
       "modifications": "Complete figure cropped at 360 dpi; caption and adjacent text excluded; no redrawing or recoloring.",
+      "provenance_type": "pdf_crop"
+    },
+    "asplos-2026-crest": {
+      "title": "CREST: High-Performance Contention Resolution for Disaggregated Transactions",
+      "authors": [
+        "Qihan Kang",
+        "Mi Zhang",
+        "Patrick P. C. Lee",
+        "Yongkang Hu"
+      ],
+      "version": "18 physical pages: ACM cover plus 17-page ASPLOS 2026 proceedings author Git PDF",
+      "doi": "10.1145/3779212.3790148",
+      "url": "https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf",
+      "git_blob": "58431c04f1616ff0ef59373d12551f7a9ad89be0",
+      "bytes": 2974646,
+      "sha256": "8959c95983881113fa914d9ef6afae5b50ad462b15b307d323b755578dd5eb03",
+      "license_evidence": "Printed CC BY 4.0 on physical page 2; copyright 2026 owner/authors.",
+      "modifications": "Whole figure cropped at 360 dpi; caption, neighboring figures and prose excluded; no redrawing or recoloring.",
       "provenance_type": "pdf_crop"
     }
   }

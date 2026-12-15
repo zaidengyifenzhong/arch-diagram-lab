@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **3 张实验原图（LoopPoint F5/F8、PIPM F15）**，另保留 **7 个原文链接案例**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **4 张实验原图（LoopPoint F5/F8、PIPM F15、CREST F14）**，另保留 **7 个原文链接案例**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／208 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -43,7 +43,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 | 同一批工作负载，谁偏离基线？ | 按工作负载对齐的分组点／柱，明确误差零线 | [TraceRTL F9](#baseline) |
 | 一个参数变化时，输出怎样变化？ | 有序横轴的曲线或分面 | [PIPM F15 原图](#pipm-f15)／[CAL CXL-Sim F5 原文](#sweep) |
 | 均值相近，慢请求是否不同？ | 分布图；另标均值、分位数与样本量 | [DICE F22](#distribution) |
-| 时间花在哪里？ | 同口径堆叠分解，必要时另列绝对总量 | [DICE F21](#breakdown) |
+| 时间花在哪里？ | 同口径堆叠分解，必要时另列绝对总量 | [CREST F14 原图](#crest-f14)／[DICE F21 原文](#breakdown) |
 | 去掉一个机制会怎样？ | 固定条件的有／无对照 | [TraceRTL F8](#ablation) |
 | 差异出现在哪个空间位置？ | 同坐标、同色标的热图 | [RUPlace F5](#heatmap) |
 | 两张百分比能否接起来？ | 分开标分母；无法统一时用表格并列 | [Virtuoso F19/F20](#normalization) |
@@ -94,6 +94,23 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 <a id="breakdown"></a>
 ## 4. 时间分解：份额变化不一定是总时间变化
+
+<a id="crest-f14"></a>
+### 已收原图：总时延与阶段构成一起读
+
+![CREST F14：高低倾斜两个面板，FORD、Motor、CREST 的 Exec、Validate、Commit、Others 平均时延堆叠](../experimental/assets/asplos-2026-crest-F14.png)
+
+**CREST，ASPLOS 2026 作者 Git 版，物理 p12（印刷 p521），F14。** [原页、署名与许可](../experimental/README.md#crest-f14)。该版包含 ACM 封面，不能使用去封面后的物理页码。§8.2 的实验平台为五机集群（三个计算节点、两个内存节点）；这里是系统实验的平均时延，不是模拟目标周期，也不是尾延迟分布。
+
+**先问：** 图中 15 表示 15 μs 吗？蓝段变矮，能否只凭这张图证明某一机制的独立收益？
+
+<details><summary>答案与可复用画法</summary>
+
+纵轴明确标注 Latency (10 us)，刻度 15 对应 150 μs；这不是 100% 堆叠。每组三根柱 F/M/C 分别为 FORD/Motor/CREST，堆叠高度给平均总时延，各色段给 Exec、Validate、Commit、Others。比较高低倾斜面板时先固定工作负载和系统，再看总高与各段的绝对差，不能只看占比。蓝段较短是阶段差异的证据，但不同系统同时有多项实现差异，不能凭此隔离某一机制的因果作用；作者的因素分析另见 [F15／Exp#5 同页](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=12)，其中 localized execution 与 parallel commits 也不能单独拆开。
+
+</details>
+
+可复用画法：需要同时回答“总共多久”和“花在哪里”时，用带绝对单位的堆叠，并给所有面板一致的图例与系统顺序。若只展示阶段占比，还须另给总量；没有分布数据就不能从均值补写 p99。机制背景见 [CREST F5/F6](../gallery/papers/asplos-2026-crest.md#f5)。
 
 **案例：** 同一 DICE v2，[F21 物理 p12](https://arxiv.org/pdf/2607.24221v2#page=12)是宿主 gem5 的归一化运行时间分解；[F16 p11](https://arxiv.org/pdf/2607.24221v2#page=11)却是目标程序执行时间，不能共用一个“加速”结论。
 
