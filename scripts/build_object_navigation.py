@@ -86,7 +86,22 @@ def render():
              f"固定样本 {len(data['by_id'])} 个唯一 ID、{len(groups)} 个原始研究对象组：{len(a)} 篇有原图（{len(data['fixed_entries'])} 条），{len(b)} 篇有专门图号导读，重叠 {len(a & b)} 篇，至少一种入口 {len(a | b)} 篇。", '',
              '原图链接在 GitHub 图页直接展示已发布资产；专门导读链接提供原文图号／页码及解读，不等于已收图或全篇完成。样本外补充不进入本页计数。', '',
              '实验原图按精确论文 ID 和版本接入各组下方，图号直达含图片的读法与署名。样本外实验图单列；不计入上方固定样本原图／导读数字，也不收录仅有原文链接的案例。', '',
-             '## 选择研究对象', '']
+             ]
+    # Direct experimental entry: skip the fixed-sample tables, reuse the same
+    # exact-ID groups and image-backed cards rendered below.
+    lines += ['<a id="experimental-by-object"></a>', '## 按研究对象直达实验原图', '',
+              '只列已发布图片，链接直接进入对应图卡；固定样本与样本外分别计数，不计入上方非实验覆盖。', '',
+              '| 研究对象 | 固定样本：篇／图 | 样本外：篇／图 | 第一张真实图卡 |',
+              '|---|---|---|---|']
+    for group in groups:
+        rows = experiments.get(group, {})
+        if not rows:
+            continue
+        fixed = [r for pid, r in rows.items() if pid in data['by_id']]
+        extra = [r for pid, r in rows.items() if pid not in data['by_id']]
+        first = next(iter(rows.values()))
+        lines.append(f"| [{group}](#experimental-{anchor(group)}) | {len(fixed)}／{sum(len(r['links']) for r in fixed)} | {len(extra)}／{sum(len(r['links']) for r in extra)} | {cell(first['source']['title'])} · {first['links'][0]} |")
+    lines += ['', '## 全部固定样本与双轨入口', '']
     for group, papers in groups.items():
         suffix = ' · 含实验原图' if group in experiments else ''
         lines.append(f'- [{group}（{len(papers)} 篇）](#{anchor(group)}){suffix}')
@@ -112,6 +127,8 @@ def render():
                 assert set(numbers) <= entries.keys(), pid
                 links = ' · '.join(f'[F{number}](../gallery/papers/{pid}.md#f{number})' for number in numbers)
                 lines.append(f"- **{cell(entries[numbers[0]]['paper_short'])}**：{links}")
+        if group in experiments:
+            lines += ['', f'<a id="experimental-{anchor(group)}"></a>']
         for is_fixed, label in ((True, '固定样本实验原图（独立轨道，不改变覆盖口径）'),
                                 (False, '样本外实验原图（不计入固定样本统计）')):
             rows = {pid: row for pid, row in experiments.get(group, {}).items()

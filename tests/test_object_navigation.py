@@ -81,3 +81,26 @@ class ObjectNavigationTests(unittest.TestCase):
                 self.assertTrue(expected)
                 actual = set(re.findall(r'\]\(([^)]+)\)', mechanism_cell))
                 self.assertEqual(actual, expected)
+
+    def test_direct_experimental_group_navigation(self):
+        data = load_access()
+        groups = experimental_links(data)
+        text = render()
+        top = text.split('<a id="experimental-by-object"></a>')[1].split('## 全部固定样本与双轨入口')[0]
+        self.assertEqual(top.count('](#experimental-object-'), len(groups))
+        total = 0
+        for group, rows in groups.items():
+            target = 'experimental-' + anchor(group)
+            self.assertEqual(text.count(f'id="{target}"'), 1)
+            section = text.split(f'<a id="{target}"></a>')[1].split('\n## ', 1)[0]
+            for row in rows.values():
+                for link in row['links']:
+                    self.assertIn(link, section)
+            fixed = [r for pid, r in rows.items() if pid in data['by_id']]
+            extra = [r for pid, r in rows.items() if pid not in data['by_id']]
+            counts = f"| {len(fixed)}／{sum(len(r['links']) for r in fixed)} | {len(extra)}／{sum(len(r['links']) for r in extra)} |"
+            line = next(line for line in top.splitlines() if f'](#{target})' in line)
+            self.assertIn(counts, line)
+            total += sum(len(row['links']) for row in rows.values())
+        manifest = json.loads((ROOT / 'experimental/figures.json').read_text())
+        self.assertEqual(total, len(manifest['figures']))

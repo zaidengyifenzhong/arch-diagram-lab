@@ -10,7 +10,23 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 实验原图按精确论文 ID 和版本接入各组下方，图号直达含图片的读法与署名。样本外实验图单列；不计入上方固定样本原图／导读数字，也不收录仅有原文链接的案例。
 
-## 选择研究对象
+<a id="experimental-by-object"></a>
+## 按研究对象直达实验原图
+
+只列已发布图片，链接直接进入对应图卡；固定样本与样本外分别计数，不计入上方非实验覆盖。
+
+| 研究对象 | 固定样本：篇／图 | 样本外：篇／图 | 第一张真实图卡 |
+|---|---|---|---|
+| [运行时与调度系统](#experimental-object-运行时与调度系统) | 0／0 | 1／3 | Fix: externalizing network I/O in serverless computing · [F7](../docs/experimental-figures.md#fix-f7) |
+| [模拟器与仿真平台](#experimental-object-模拟器与仿真平台) | 0／0 | 2／7 | Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints · [F5](../docs/experimental-figures.md#looppoint-f5) |
+| [RTL验证、生成与修复工具](#experimental-object-RTL验证、生成与修复工具) | 0／0 | 1／3 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-figures.md#vcxlgen-f13) |
+| [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 0／0 | 1／1 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-figures.md#redon-f11) |
+| [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 0／0 | 2／3 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-figures.md#crest-f14) |
+| [文件、存储与缓存软件](#experimental-object-文件、存储与缓存软件) | 0／0 | 2／4 | A Logically Disaggregated Cache for Replicated Storage Systems · [F10](../docs/experimental-figures.md#ldc-f10) |
+| [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／2 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-figures.md#fused3s-f7) |
+| [缓存、地址转换与DRAM系统](#experimental-object-缓存、地址转换与DRAM系统) | 0／0 | 1／3 | PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory · [F15](../docs/experimental-figures.md#pipm-f15) |
+
+## 全部固定样本与双轨入口
 
 - [编译器、语言与中间表示（11 篇）](#object-编译器、语言与中间表示)
 - [运行时与调度系统（8 篇）](#object-运行时与调度系统) · 含实验原图
@@ -69,6 +85,8 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | hS: Speculative Script Reordering at Subprocess Granularity<br>`osdi2026-hs` | 子进程粒度投机脚本运行时 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-hs) |
 | SBB: Eliminating Centralized Bottlenecks in Userspace Network Runtime<br>`osdi2026-sbb` | 去中心化用户态网络运行时 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-sbb) |
 
+<a id="experimental-object-运行时与调度系统"></a>
+
 ### 样本外实验原图（不计入固定样本统计）
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
@@ -100,6 +118,8 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 - **LoopPoint · TACO 2026 · 样本外补充**：[F2](../gallery/papers/taco-2026-looppoint.md#f2) · [F4](../gallery/papers/taco-2026-looppoint.md#f4)
 
+<a id="experimental-object-模拟器与仿真平台"></a>
+
 ### 样本外实验原图（不计入固定样本统计）
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
@@ -121,6 +141,8 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | ReChisel: Effective Automatic Chisel Code Generation by LLM with Reflection<br>`dac-2025-rechisel` | ReChisel Chisel代码生成与反思修复工具 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-dac-2025-rechisel) |
 | Insights from Rights and Wrongs: A Large Language Model for Solving Assertion Failures in RTL Design<br>`dac-2025-rights` | AssertSolver RTL断言修复模型与工具链 | [F1](../gallery/papers/dac-2025-rights.md#f1) | 无独立导读 |
 | HartBreaker: Deterministic Fuzzing of Multi-Hart RISC-V CPUs with Non-Deterministic Programs<br>`isca-2026-hartbreaker` | 多hart RISC-V RTL模糊测试框架 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-isca-2026-hartbreaker) |
+
+<a id="experimental-object-RTL验证、生成与修复工具"></a>
 
 ### 样本外实验原图（不计入固定样本统计）
 
@@ -171,6 +193,8 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | Quartz: A Reconfigurable, Distributed-Memory Accelerator for Sparse Applications<br>`micro-2025-quartz` | 分布式SRAM可重构稀疏加速器 | [F2](../gallery/papers/micro-2025-quartz.md#f2) · [F3](../gallery/papers/micro-2025-quartz.md#f3) · [F4](../gallery/papers/micro-2025-quartz.md#f4) · [F5](../gallery/papers/micro-2025-quartz.md#f5) · [F6](../gallery/papers/micro-2025-quartz.md#f6) · [F7](../gallery/papers/micro-2025-quartz.md#f7) · [F8](../gallery/papers/micro-2025-quartz.md#f8) · [F9](../gallery/papers/micro-2025-quartz.md#f9) · [F10](../gallery/papers/micro-2025-quartz.md#f10) · [F11](../gallery/papers/micro-2025-quartz.md#f11) · [F12](../gallery/papers/micro-2025-quartz.md#f12) | 无独立导读 |
 | SMX: Heterogeneous Architecture for Universal Sequence Alignment Acceleration<br>`micro-2025-smx` | 序列比对ISA扩展与协处理器 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-micro-2025-smx) |
 
+<a id="experimental-object-专用加速器与可重构-存内计算平台"></a>
+
 ### 样本外实验原图（不计入固定样本统计）
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
@@ -201,6 +225,8 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | Bodega: Localized Linearizable Reads at Anywhere Anytime via Roster Leases<br>`osdi2026-bodega` | roster lease复制一致性协议 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-bodega) |
 | FARLock: Asymmetric RDMA Locking Made Fair<br>`osdi2026-farlock` | 非对称RDMA分布式锁 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-farlock) |
 
+<a id="experimental-object-分布式协议与协调构件"></a>
+
 ### 样本外实验原图（不计入固定样本统计）
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
@@ -225,6 +251,8 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 - **HMFS · SoCC 2025 · 样本外补充**：[F1](../gallery/papers/socc-2025-hmfs.md#f1) · [F3](../gallery/papers/socc-2025-hmfs.md#f3) · [F6](../gallery/papers/socc-2025-hmfs.md#f6)
 - **LDC · EuroSys 2026 · 样本外补充**：[F1](../gallery/papers/eurosys-2026-ldc.md#f1) · [F4](../gallery/papers/eurosys-2026-ldc.md#f4)
+
+<a id="experimental-object-文件、存储与缓存软件"></a>
 
 ### 样本外实验原图（不计入固定样本统计）
 
@@ -261,6 +289,8 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 ### 样本外原图（不计入固定样本统计）
 
 - **Fused3S · ICS 2025 · 样本外补充**：[F2](../gallery/papers/ics-2025-fused3s.md#f2) · [F3](../gallery/papers/ics-2025-fused3s.md#f3) · [F4](../gallery/papers/ics-2025-fused3s.md#f4)
+
+<a id="experimental-object-矩阵与张量计算内核"></a>
 
 ### 样本外实验原图（不计入固定样本统计）
 
@@ -352,6 +382,8 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | Drishti: Do Not Forget Slicing While Designing Last-Level Cache Replacement Policies for Many-Core Systems<br>`micro-2025-drishti` | 多核切片LLC替换预测子系统 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-micro-2025-drishti) |
 | Understanding and Mitigating Covert Channel and Side Channel Vulnerabilities Introduced by RowHammer Defenses<br>`micro-2025-leakyhammer` | DRAM RowHammer防护构件及其时间泄漏 | [F1](../gallery/papers/micro-2025-leakyhammer.md#f1) | 无独立导读 |
 | Learning to Walk: Architecting Learned Virtual Memory Translation<br>`micro-2025-lvm` | 学习式虚拟内存翻译子系统 | [F1](../gallery/papers/micro-2025-lvm.md#f1) · [F4](../gallery/papers/micro-2025-lvm.md#f4) · [F5](../gallery/papers/micro-2025-lvm.md#f5) · [F6](../gallery/papers/micro-2025-lvm.md#f6) · [F7](../gallery/papers/micro-2025-lvm.md#f7) · [F8](../gallery/papers/micro-2025-lvm.md#f8) | 无独立导读 |
+
+<a id="experimental-object-缓存、地址转换与DRAM系统"></a>
 
 ### 样本外实验原图（不计入固定样本统计）
 
