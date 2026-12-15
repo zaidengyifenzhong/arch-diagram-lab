@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 9 个案例、11 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
+先选读者要追踪的对象，再决定框和箭头。下面 10 个案例、12 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -15,9 +15,9 @@
 | **数据与反馈走哪条路？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F4-25eb5384717827f2.png" alt="DICE PHY F4：正向数据通路与反向 ACK/NACK" width="240">](../gallery/papers/isca-2026-dicephy.md#f4)<br>[DICE PHY F4 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f4) · [读法](#pipeline) | **一个表项到底存什么？**<br>[<img src="../gallery/assets/micro-2025-lvm-F8-78b813d9e61ee061.png" alt="LVM F8：可见字段与位宽，不是完整存储预算" width="240">](../gallery/papers/micro-2025-lvm.md#f8)<br>[LVM F8 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f8) · [读法](#representation) |
 | **这是仿真软件还是生成的硬件？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F10-78eb47fb1dd25852.png" alt="Assassyn F10：stage、寄存器与 FIFO 的 RTL 支持结构" width="240">](../gallery/papers/isca-2025-assassyn.md#f10)<br>[Assassyn F10 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f10) · [读法](#simulator-vs-rtl) | **先选样本，还是先确定测量边界？**<br>[<img src="../gallery/assets/taco-2026-looppoint-F2-b5924a78d7c491e0.png" alt="LoopPoint F2：抽样选择与模拟执行的工作流" width="240">](../gallery/papers/taco-2026-looppoint.md#f2)<br>[LoopPoint F2 · 完整图与署名](../gallery/papers/taco-2026-looppoint.md#f2) · [读法](#workflow) |
 | **逻辑共享的数据实际在哪里？**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F4-22562e616ccd60b3.png" alt="LDC F4：本地命中、远程命中与写入分流" width="240">](../gallery/papers/eurosys-2026-ldc.md#f4)<br>[LDC F4 · 完整图与署名](../gallery/papers/eurosys-2026-ldc.md#f4) · [读法与实验](#cache-placement) | **文件内容与元数据结构怎么分开？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F3-746a3cf5aea89e93.png" alt="HMFS F3：数据服务器、元数据服务器与局部索引展开" width="240">](../gallery/papers/socc-2025-hmfs.md#f3)<br>[HMFS F3 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f3) · [读法与实验](#metadata-structure) |
-| **软件算子怎样落到光电器件？**<br>[<img src="../gallery/assets/todaes-2026-redon-F2-c604ae5143df274d.png" alt="ReDON F2：软件模型与光学传播、传感、电子调制的对应" width="240">](../gallery/papers/todaes-2026-redon.md#f2)<br>[ReDON F2 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f2) · [读法](#optical-mapping) | **比较前先辨别关系**<br>[ReDON：算子映到器件](#optical-mapping)<br>[Assassyn：生成仿真器与 RTL](#simulator-vs-rtl)<br>[SimPhony：光路抽象为损耗分析图](reading-simphony-figures.md#redon-device-dag-check) |
+| **软件算子怎样落到光电器件？**<br>[<img src="../gallery/assets/todaes-2026-redon-F2-c604ae5143df274d.png" alt="ReDON F2：软件模型与光学传播、传感、电子调制的对应" width="240">](../gallery/papers/todaes-2026-redon.md#f2)<br>[ReDON F2 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f2) · [读法](#optical-mapping) | **共享池中的哪些内容需要协调？**<br>[<img src="../gallery/assets/sosp-2026-xtra-F3-8a43d513a34f2413.png" alt="XTRA F3：协调目录的锁与版本，以及分离的应用数据、索引和日志" width="240">](../gallery/papers/sosp-2026-xtra.md#f3)<br>[XTRA F3 · 完整图与署名](../gallery/papers/sosp-2026-xtra.md#f3) · [读法与实验](#xtra-coordination) |
 
-按名称找：[PIPM](#overview) · [DICE PHY](#pipeline) · [vCXLGen](#protocol) · [LVM](#representation) · [Assassyn](#simulator-vs-rtl) · [LoopPoint](#workflow) · [LDC](#cache-placement) · [HMFS](#metadata-structure) · [ReDON](#optical-mapping)。更多论文见[19类研究对象索引](../catalog/by-object.md)。
+按名称找：[PIPM](#overview) · [DICE PHY](#pipeline) · [vCXLGen](#protocol) · [LVM](#representation) · [Assassyn](#simulator-vs-rtl) · [LoopPoint](#workflow) · [LDC](#cache-placement) · [HMFS](#metadata-structure) · [ReDON](#optical-mapping) · [XTRA](#xtra-coordination)。更多论文见[19类研究对象索引](../catalog/by-object.md)。
 
 <a id="overview"></a>
 ## 1. 架构总览：位置、映射、搬运分开画
@@ -190,6 +190,25 @@ F9 回答执行顺序，F10 回答实现连接；`wait_until` 为假时 F9 保�
 **画法：** 把算子关系和器件实现放在有标题的两个层次，用明确的映射图例连接；光传播、电子变换与循环路径分别保留标签，避免所有线都叫“数据流”。参数共享维度需要另画 [F5](../gallery/papers/todaes-2026-redon.md#f5)，不能由总览中的一根回箭头推断。
 
 对照 [Assassyn 的两个实现视角](#simulator-vs-rtl)：那里是软件仿真调度与生成 RTL，这里是算法到光电器件的映射；共同可借鉴的是先命名抽象层，再解释跨层对应。若转到 [SimPhony 的 TeMPO 光路分析练习](reading-simphony-figures.md#redon-device-dag-check)，累计损耗最大的路径服务于激光功率预算，不是最长执行时间，也不说明 SimPhony 已模拟此 ReDON 设计。此图不是实物验证或能效测量。
+
+</details>
+
+<a id="xtra-coordination"></a>
+## 10. 共享内存：协调元数据与应用数据分开
+
+[![XTRA F3：主机上的并发控制与缓存一致性，共享池中的 Coordination Directory 与非硬件一致性数据区](../gallery/assets/sosp-2026-xtra-F3-8a43d513a34f2413.png)](../gallery/papers/sosp-2026-xtra.md#f3)
+
+*既有原图 · SOSP 2026，17 页作者固定 Git 稿，物理 p5 · CC BY 4.0 · [完整署名、精确版本与裁切说明](../gallery/papers/sosp-2026-xtra.md#f3) · 样本外补充。*
+
+**先问：** `Lock & Version` 与 `Data Table` 放在同一个一致性区域吗？F9 的 P99 曲线能证明图中的整套目标硬件已在八台实体主机上验证吗？
+
+<details><summary>先认存储边界，再看验证平台</summary>
+
+F3 将同步元数据集中到 Coordination Directory；应用数据、索引与 redo log 则放在标为 `Non-hardware-cache-coherent memory` 的区域。主机上的版本变化分别用于识别读写冲突与过期缓存，不能把共享池一概画成由硬件保持一致的内存。这里描述目标系统的组织与访问边界，不是实验机器清单。
+
+再看 [XTRA F9 实验原图与平台条件](experimental-figures.md#xtra-f9)：吞吐与 P99 分别回答处理能力和一个尾部分位数，P99 曲线不是 CDF。该实验在一台实体机器上用八个 VM 模拟八主机 pod，共享 CXL 2.0 设备并借助机器内一致性；不能据此称已验证实体八主机 CXL 3.0 系统，也不能从结果单独归因于目录分离。
+
+**画法：** 先画主机与共享池边界，再将协调状态和应用数据分区，箭头旁写清版本变化服务的不同目的。部署数量、设备代际和资源匹配另列实验设置；不要把测试平台框直接替换成设计总览的主机框。若要解释消息先后与等待条件，转到 [vCXLGen 的时序／状态对读](#protocol)，不能用 F3 的双向关联箭头推断完整协议。
 
 </details>
 
