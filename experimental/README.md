@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 9 篇、18 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的九份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 10 篇、19 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -219,3 +219,16 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 首页可见 Copyright 2026 held by owner/authors 和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本次核对首页、p14 整页与 §9.5，未发现 F13 图内、图注或相邻正文的第三方图材署名／许可例外；这是作者模拟工作负载的绘图，没有转载基准图片。本判断不扩展到数据集或其他图，无作者背书含义。
 
 修改：完整裁切并以 432 dpi 栅格化，保留三个图例、全部分组及坐标；排除相邻 F12、图注和正文，不重绘、不改色。最终裁图目视核查；不上传 PDF、不运行实验。
+
+<a id="assassyn-f17"></a>
+## Assassyn F17：设计收益与面积成本
+
+[原文物理 p12，§7 Q6](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=12) · [读图练习](../docs/experimental-figures.md#assassyn-f17)
+
+![Assassyn F17 完整双面板：CPU 配置性能与顺序／组合逻辑面积组成](assets/isca-2025-assassyn-F17.png)
+
+署名：Jian Weng、Boyang Han、Derui Gao、Ruijie Gao、Wanning Zhang、An Zhong、Ceyu Xu、Jihao Xin、Yangzhixin Luo、Lisa Wu Wills、Marco Canini。*Assassyn: A Unified Abstraction for Architectural Simulation and Implementation*，ISCA 2025，[DOI 10.1145/3695053.3731004](https://doi.org/10.1145/3695053.3731004)。[作者固定 Git 文件](https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf)，16 页、4,179,633 字节；blob `8623bdf88f94c8b9584042b4c60eb7fd713d5f9c`；SHA-256 `25f4c9c011703b3bcb557a231860bedb3d9aa4c930fbe0530c7df598e0a66ee2`。
+
+首页可见 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，Copyright 2025 owner/authors。核对首页、物理 p12 全页、F17 图注与 Q6、p9 方法：未见本图第三方图材署名或许可例外。基准与综合工具的引用不是图中转载外部图片；不据此授予工具或输入数据许可，无作者背书含义。
+
+修改：432 dpi 完整裁切栅格化，保留双面板、轴、图例、数值和标签；排除图注与正文，不重绘、不改色。最终裁图目视核对；不上传 PDF、不运行实验。

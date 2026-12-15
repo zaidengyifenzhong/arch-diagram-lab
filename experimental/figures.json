@@ -343,6 +343,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact source hash/blob, copyright page, full p14 and section 9.5 on pp13–14 checked. Complete plot, three legends and all labels retained. No figure-specific third-party credit or exception found; author gem5 measurements of benchmark workloads, not copied benchmark illustrations. Caption direction discrepancy noted in reading guide. Binned accumulated cycles are neither request probabilities nor CDF; final crop visually checked."
+    },
+    {
+      "id": "isca-2025-assassyn-f17",
+      "source_id": "isca-2025-assassyn",
+      "figure": "F17",
+      "physical_page": 12,
+      "asset": "assets/isca-2025-assassyn-F17.png",
+      "sha256": "8327707fe5680d16e58933f2d75237af62a3be65c49b5b57cd0cafa13c938c3e",
+      "width": 1494,
+      "height": 762,
+      "crop_box_pdf_points": [
+        50,
+        80,
+        299,
+        207
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact source SHA-256 and Git blob verified. Visible copyright page, full physical page 12, caption, Q6 and methodology on p9 inspected. No figure-specific third-party credit or exception found; benchmark/tool citations do not reproduce external graphics. Both performance and area panels, labels and legends retained, with margins checked in final crop. Simulated target performance and synthesized area estimates, not fabricated-chip measurements."
     }
   ],
   "sources": {
@@ -518,6 +537,31 @@
       "sha256": "7b94d57e9f5e67e92cf3acf554c45b77e9877838ada07aeaad484acf32228113",
       "license_evidence": "Visible CC BY 4.0 copyright notice on physical page 1, copyright 2026 owner/authors.",
       "modifications": "Complete F13 cropped and rasterized at 432 dpi; caption, neighboring F12 and prose excluded; no redrawing or recoloring.",
+      "provenance_type": "pdf_crop"
+    },
+    "isca-2025-assassyn": {
+      "title": "Assassyn: A Unified Abstraction for Architectural Simulation and Implementation",
+      "authors": [
+        "Jian Weng",
+        "Boyang Han",
+        "Derui Gao",
+        "Ruijie Gao",
+        "Wanning Zhang",
+        "An Zhong",
+        "Ceyu Xu",
+        "Jihao Xin",
+        "Yangzhixin Luo",
+        "Lisa Wu Wills",
+        "Marco Canini"
+      ],
+      "version": "16-page ISCA 2025 author Git proceedings manuscript",
+      "doi": "10.1145/3695053.3731004",
+      "url": "https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf",
+      "git_blob": "8623bdf88f94c8b9584042b4c60eb7fd713d5f9c",
+      "bytes": 4179633,
+      "sha256": "25f4c9c011703b3bcb557a231860bedb3d9aa4c930fbe0530c7df598e0a66ee2",
+      "license_evidence": "Visible CC BY 4.0 notice on physical page 1; copyright 2025 owner/authors.",
+      "modifications": "Complete F17 cropped and rasterized at 432 dpi; caption and prose excluded; no redrawing or recoloring.",
       "provenance_type": "pdf_crop"
     }
   }

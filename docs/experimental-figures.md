@@ -2,12 +2,12 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **18 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F9、XTRA F9、vCXLGen F13）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **19 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F9、XTRA F9、vCXLGen F13、Assassyn F17）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／208 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
 <a id="browse-experiments"></a>
-## 先看图：十八张已收录原图
+## 先看图：十九张已收录原图
 
 点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。缩略图只用于选图，密集坐标请打开原图放大。这里均为真实已收图片；[仅有原文链接的七类练习](#source-only-cases)放在全部原图之后。
 
@@ -23,6 +23,8 @@
 | **同样高的柱，耗时也相同吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F10.png" alt="HMFS F10：三个目录规模、不同轴范围及超轴时延标注" width="260">](../experimental/assets/socc-2025-hmfs-F10.png)<br>[读法](#hmfs-f10) · [署名](../experimental/README.md#hmfs-f10) | **吞吐与 P99 怎样同时变化？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F9.png" alt="XTRA F9：三个工作负载条件扫描下的吞吐和 P99" width="260">](../experimental/assets/sosp-2026-xtra-F9.png)<br>[读法](#xtra-f9) · [署名](../experimental/README.md#xtra-f9) |
 
 | **绝对耗时下降，比值也一定下降吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F9.png" alt="Fix F9：同一扇出扫描的对数执行时间和相对 Fixpoint 的 slowdown" width="260">](../experimental/assets/eurosys-2026-fix-F9.png)<br>[读法](#fix-f9) · [署名](../experimental/README.md#fix-f9) | **时延分桶，堆叠的是概率吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F13.png" alt="vCXLGen F13：按时延区间和读写类型分解归一化 LLC 累积周期" width="260">](../experimental/assets/asplos-2026-vcxlgen-F13.png)<br>[读法](#vcxlgen-f13) · [署名](../experimental/README.md#vcxlgen-f13) |
+
+| **加速值得增加面积吗？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F17.png" alt="Assassyn F17：逐负载性能收益与配置面积组成、总面积倍数" width="260">](../experimental/assets/isca-2025-assassyn-F17.png)<br>[读法](#assassyn-f17) · [署名](../experimental/README.md#assassyn-f17) | [按已有数据选择图形](#choose-by-data)：比较收益时同时核对成本及其分母。 |
 
 [先判断横轴是不是时间](#parameter-or-time) · [从配对误差开始](#looppoint-f5) · [参数敏感性](#pipm-f15) · [时延分解](#crest-f14) · [因素分析](#crest-f15) · [逐 SM 对比](#fused3s-f7) · [端到端与局部](#fused3s-f8)
 
@@ -40,6 +42,7 @@
 | 资源扫描曲线与固定目标值 | 达到同一吞吐要多少资源？曲线与目标线求交 | [LDC F10：缓存容量需求](#ldc-f10) |
 | 扩服务器与扩数据集的两组测量 | 是资源扩展还是数据规模？不同横轴分面 | [HMFS F9：两种扩展性](#hmfs-f9) |
 | 按时延区间分类的事务累积周期 | 分桶贡献而非概率？标明累积量、参照和区间阈值 | [vCXLGen F13：LLC 周期分桶](#vcxlgen-f13) |
+| 同一设计配置的性能与硬件成本 | 收益是否值得成本？性能分组，成本组成与总量分开标注 | [Assassyn F17：CPU 配置取舍](#assassyn-f17) |
 | 同一总时延中的各阶段耗时 | 时间花在哪里？同口径可加的部分堆叠 | [CREST F14：时延分解](#crest-f14) |
 | 逐步加入机制后的配置结果 | 哪一步改变结果？明确累加配置，勿称独立消融 | [CREST F15：因素分析](#crest-f15) |
 | 每个 SM 的活动时间 | 工作分配是否均衡？保留实例编号逐项比较 | [Fused3S F7：逐 SM 对照](#fused3s-f7) |
@@ -446,6 +449,27 @@ SmallBank 中 Motor 在高偏斜处缺点；§5.3 报告其在 θ 超过 0.9 时
 三个图例分别回答时延类别、Load／Store、协议 O／E／X，先解码再比较同一组的总高度。**原文图注的 under/outperforms 顺序与图及正文分析不一致**：图中 fluidanimate 的 E/X 低于 O，histogram 的 E/X 高于 O；本页按柱和正文读取，不沿用那句方向判断，也不将累积周期直接换算成整程序加速。
 
 **画法：** 若要解释成本集中在哪类事务，可用这种累积量堆叠并明确参照；若要问“多少请求在某阈值内”，须另画频数或 CDF，不能只改纵轴标题。协议原因还需结合正文的状态、消息与独立分析；可回 [F4/F6 消息时序与状态分支](design-figures.md#protocol)，不能仅由堆叠柱证明某条消息是唯一原因。
+
+</details>
+
+<a id="assassyn-f17"></a>
+## 原图卡：面积柱一样高，为什么成本仍不同？
+
+**可直接看原图** · [返回选图索引](#按问题选图)
+
+![Assassyn F17：左侧按负载比较 CPU 加速，右侧按配置分解面积并标总面积倍数](../experimental/assets/isca-2025-assassyn-F17.png)
+
+**Assassyn，16 页 ISCA 2025 作者固定 Git 稿，F17，物理 p12，§7 Q6。** [来源与署名](../experimental/README.md#assassyn-f17)。**问题／数据 → 选图：** 同一 CPU 设计迭代同时有性能与面积数据，用并排面板比较收益和成本，不把两个指标合成一条模糊的“提升”。
+
+**先问：** (b) 的三根柱都到 1，是否表示总面积一样？(a) 的 `g-mean` 是又一个程序吗？
+
+<details><summary>答案与读图边界</summary>
+
+(b) 堆叠展示各配置内部 seq／comb 的组成；柱内数值与下方 1.00×、1.03×、1.43× 才保留总量差异。不能把等高读成等面积，或把组成比例当相对 Base 的面积比。(a) 是每个负载相对 base 的性能倍数，`g-mean` 是几何平均汇总，不是一次运行或一个额外负载。
+
+`bp.f`／`bp.t` 分别为总不跳转／总跳转预测；OoO 版本包含总跳转预测。右侧 Br. Pred 只报告总跳转方案，因此两面板不是逐柱一一对应的四配置矩阵。基线为五级、单发射、顺序 CPU；不能将配置增量视为每个机制的独立消融。
+
+性能来自目标设计的模拟，面积来自生成 RTL 的 Yosys＋ASAP7 综合估算，方法中排除了内存相关模块；不是实体芯片测量或完整芯片面积预算。想辨认生成模拟器与 RTL 的关系，可回 [F9/F10 设计原图](design-figures.md#simulator-vs-rtl)。此图不提供能耗、尾延迟或所有应用上的收益保证。
 
 </details>
 
