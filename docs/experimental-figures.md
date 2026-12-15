@@ -2,12 +2,12 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **14 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9、Fix F7）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **15 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／208 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
 <a id="browse-experiments"></a>
-## 先看图：十四张已收录原图
+## 先看图：十五张已收录原图
 
 点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。缩略图只用于选图，密集坐标请打开原图放大。这里均为真实已收图片；[仅有原文链接的七类练习](#source-only-cases)放在全部原图之后。
 
@@ -20,6 +20,7 @@
 | **模拟与真机验证，比较的是哪种误差？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F12.png" alt="LoopPoint F12：模拟与 Broadwell、Skylake 上的 ROI 抽样预测误差" width="260">](../experimental/assets/taco-2026-looppoint-F12.png)<br>[读法](#looppoint-f12) · [署名](../experimental/README.md#looppoint-f12) | **有限容量离理想缓存还有多远？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F16.png" alt="PIPM F16：三档本地重映射缓存相对无限容量的性能" width="260">](../experimental/assets/asplos-2026-pipm-F16.png)<br>[读法](#pipm-f16) · [署名](../experimental/README.md#pipm-f16) |
 | **达到相同吞吐，需要多少缓存？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F10.png" alt="LDC F10：OrigCache 容量曲线与 LDC 固定容量的吞吐目标" width="260">](../experimental/assets/eurosys-2026-ldc-F10.png)<br>[读法](#ldc-f10) · [署名](../experimental/README.md#ldc-f10) | **扩服务器，还是扩数据量？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F9.png" alt="HMFS F9：服务器数量与文件总量两种扩展性" width="260">](../experimental/assets/socc-2025-hmfs-F9.png)<br>[读法](#hmfs-f9) · [署名](../experimental/README.md#hmfs-f9) |
 | **跨数量级的时间，比较范围一样吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F7.png" alt="Fix F7：单次调用、近端与远端 500 次调用链的对数时间轴" width="260">](../experimental/assets/eurosys-2026-fix-F7.png)<br>[读法](#fix-f7) · [署名](../experimental/README.md#fix-f7) | **缓存覆盖相近，吞吐为何不同？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F8.png" alt="LDC F8：覆盖、吞吐、命中率及固定写比例下的读写时延" width="260">](../experimental/assets/eurosys-2026-ldc-F8.png)<br>[读法](#ldc-f8) · [署名](../experimental/README.md#ldc-f8) |
+| **同样高的柱，耗时也相同吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F10.png" alt="HMFS F10：三个目录规模、不同轴范围及超轴时延标注" width="260">](../experimental/assets/socc-2025-hmfs-F10.png)<br>[读法](#hmfs-f10) · [署名](../experimental/README.md#hmfs-f10) | **尚待补图**<br>CDF／尾部、热图与时间序列尚无直接展示的原图；[原文链接练习](#source-only-cases)不计为图片。 |
 
 [从配对误差开始](#looppoint-f5) · [参数敏感性](#pipm-f15) · [时延分解](#crest-f14) · [因素分析](#crest-f15) · [逐 SM 对比](#fused3s-f7) · [端到端与局部](#fused3s-f8)
 
@@ -42,6 +43,7 @@
 | 端到端比值与局部时间占比 | 局部变快为何不等于整体变快？分开分母和 OOM | [Fused3S F8：整体与局部](#fused3s-f8) |
 | 跨数量级的单次与整链耗时 | 单位、计时范围相同吗？对数轴＋条件分面 | [Fix F7：调用与编排](#fix-f7) |
 | 覆盖、吞吐、命中与读写时延 | 中间指标和结果怎样对照？各面板保留分母与条件 | [LDC F8：混合读写](#ldc-f8) |
+| 同一操作在多种输入规模下的时延与优化配置 | 如何读不同轴范围和超轴标注？分面后仍须统一单位 | [HMFS F10：目录枚举](#hmfs-f10) |
 
 | 我有什么数据／还想回答什么 | 原文链接（未内嵌图片） |
 |---|---|
@@ -332,6 +334,27 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 (a)–(c) 扫描 1%、5%、50% 写入，(d) 则固定 **50% 写入**，横轴改为 write／read，单位 μs。后者不是时间序列、CDF 或 p99，不能据两根时延柱补造尾部分布。Twig-kv 的异步复制及内存吸收写入也意味着较低的 write 柱不能解释成等待所有副本持久化的成本。
 
 **画法：** 用共同系统图例连接多指标，但每个面板保留自己的单位和分母；条件发生变化时像 (d) 一样另列面板，并在图注写明固定条件。可回 [LDC F4 设计图卡](design-figures.md#cache-placement) 找远程读及 tiny queue 的落点；机制路径与本实验的对照配置一起支持解释，单看一根柱不证明完整因果链。
+
+</details>
+
+<a id="hmfs-f10"></a>
+## 原图卡：同样高的柱，可能相差多少时间？
+
+**可直接看原图** · [返回选图索引](#按问题选图)
+
+![HMFS F10 完整三面板：16、4K、1M 文件目录枚举，保留各轴范围和超轴数值](../experimental/assets/socc-2025-hmfs-F10.png)
+
+**HMFS，14 页 SoCC 2025 作者发布稿，F10，物理 p9；§5.5 延续到 p10。** [精确来源与署名](../experimental/README.md#hmfs-f10)。测量包含 opendir、遍历全部 readdir 和 closedir；正文另报告含客户端文件名排序的实验，不能将其耗时当成本图柱值。
+
+**先问：** 左图的 30 与右图的 300k 同属哪个单位？超过轴顶的 CephFS 柱能否按轴顶读数？每加一个优化是否都让小目录更快？
+
+<details><summary>先读轴，再读累加配置</summary>
+
+三面板纵轴统一是 μs，但范围不同：左图约几十 μs，右图到数十万 μs。同样的像素高度不等于同样的耗时。超过轴顶的柱保留文字数值，其中有 ms，例如 1M 目录的 4430 ms；先换算单位，再与轴内柱比较，不能把截到轴顶的高度当作实测值或上界。
+
+HMFS-Basic 后的 +Pipeline、+Parallel、+Cache、+Compress 是依次加入的配置，不是四个各自独立打开的开关。小目录面板中收益有限，不能把大目录的收益比例搬过去，也不能假定每一步都严格下降。比较前还须注意 Ext4-DAX 是本地文件系统，实验设置没有网络路径；图中系统并非只有一个组件不同。
+
+**画法：** 多规模分面可让细节可读，但共享单位不代表共享轴范围；图例要保持配置次序，超轴值用明确单位补标。若要检验某一组件的独立贡献，另设计固定其他条件的有／无对照。可回 [HMFS F3 设计图卡](design-figures.md#metadata-structure) 找 parallel ls 与元数据结构，但不能单凭本图证明整个实现的单一因果。
 
 </details>
 

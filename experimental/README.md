@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 7 篇、14 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的七份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 7 篇、15 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的七份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -169,3 +169,14 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 署名：Kiran Hombal、Henry Zhu、Shreesha G. Bhat、Neil Kaushikkar、Ramnatthan Alagappan、Aishwarya Ganesan。*A Logically Disaggregated Cache for Replicated Storage Systems*，EuroSys 2026，DOI 10.1145/3767295.3803608。与 [F10 来源记录](#ldc-f10)为同一 18 页作者固定 Git PDF，沿用同一 commit、blob 与 SHA-256。Copyright 2026 owner/authors；首页 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，无作者背书含义。
 
 本轮重核精确源哈希，并查看 p10 全页、F8 图注、§5.2（含 p11）及最终裁图；未见 F8 第三方图材署名或图级许可例外。修改：432 dpi 完整裁出四面板，保留各自坐标、双重命中率图例和倍数标注，排除 F7、图注与正文；不重绘、不改色。图级 DPI 以独立清单为准。PDF 不上传，未复现实验。
+
+<a id="hmfs-f10"></a>
+## HMFS F10：目录规模、轴范围与累加优化
+
+[原文物理 p9](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=9) · [读图练习](../docs/experimental-figures.md#hmfs-f10)
+
+![HMFS F10 完整三面板](assets/socc-2025-hmfs-F10.png)
+
+署名：Wenhao Lv、Hao Guo、Qing Wang、Youyou Lu、Jiwu Shu。*Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing*，SoCC 2025，DOI 10.1145/3772052.3772237。与 [F9 来源记录](#hmfs-f9)使用同一 14 页作者固定 Git PDF、blob 及 SHA-256。Copyright 2025 owner/authors；首页 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，无作者背书含义。
+
+本轮核对精确源哈希、F10 完整图与图注、§5.5（含 p10）和最终裁图，未见图级第三方署名或许可例外。修改：432 dpi 裁出完整三面板和共享图例，保留全部轴刻度及超轴数值，排除 F8/F9、图注与正文；不重绘、不改色。PDF 不上传，实验未复现。

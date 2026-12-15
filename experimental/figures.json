@@ -267,6 +267,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact previously verified author PDF hash rechecked. Full physical page 10, F8 caption, setup and section 5.2 continuing on page 11 reviewed. No figure-specific third-party credit or license exception found. Complete four panels, dual legend in panel c, axes and annotations retained; F7 and caption/prose excluded. Final crop visually checked. Figure-specific rasterization is 432 dpi."
+    },
+    {
+      "id": "socc-2025-hmfs-f10",
+      "source_id": "socc-2025-hmfs",
+      "figure": "F10",
+      "physical_page": 9,
+      "asset": "assets/socc-2025-hmfs-F10.png",
+      "sha256": "f42c1534ff8f7a98200fda290548b6213e7aa6c9f104053bb06826af2221ed7b",
+      "width": 1440,
+      "height": 522,
+      "crop_box_pdf_points": [
+        317,
+        81,
+        557,
+        168
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact previously verified SoCC author source hash rechecked. Physical page 9, F10 caption, section 5.5 continuing on page 10 and final crop checked. No figure-specific third-party credit or license exception found. Complete three panels, shared legend, all numeric annotations and axes retained; F8/F9 and caption/prose excluded."
     }
   ],
   "sources": {
