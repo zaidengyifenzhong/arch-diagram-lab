@@ -208,7 +208,8 @@
     "todaes-2026-redon-F5-0355ff0c7c3ab802",
     "asplos-2026-pipm-F6-4ba81c7e9fa7bba7",
     "asplos-2026-pipm-F7-cb0a679d1a400975",
-    "asplos-2026-pipm-F9-1fae487e6e262bc9"
+    "asplos-2026-pipm-F9-1fae487e6e262bc9",
+    "isca-2025-assassyn-F3-4c249b7e781d32ba"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -240,8 +241,8 @@
   ],
   "coverage": {
     "papers": 51,
-    "entries": 208,
-    "original_figure_entries": 206,
+    "entries": 209,
+    "original_figure_entries": 207,
     "mechanism_subregions": 2
   },
   "supplemental_papers": [
@@ -249,6 +250,7 @@
       "paper_id": "isca-2025-assassyn",
       "fixed_100_sample": false,
       "figure_numbers": [
+        3,
         9,
         10
       ]

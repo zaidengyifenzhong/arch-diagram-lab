@@ -1,14 +1,14 @@
 # Assassyn: A Unified Abstraction for Architectural Simulation and Implementation
 
-[返回图集](../README.md) · Assassyn · ISCA 2025 · 2张非实验图
+[返回图集](../README.md) · Assassyn · ISCA 2025 · 3张非实验图
 
 研究对象：编译器、语言与中间表示 / Assassyn统一硬件抽象与仿真／RTL代码生成工具链
 
 固定100篇样本外补充，不增加该样本完成数。
 
-F9 先读一个周期内的 stage 执行与寄存器提交；F10 再找事件计数器、寄存器和 FIFO 的 RTL 实现。
+F3（物理p3）先看语言、编译与双后端生成工作流；F9（p8）读一个周期内的 stage 执行与寄存器提交，F10（p8）再找事件计数器、寄存器和 FIFO 的 RTL 实现。
 
-固定100篇样本外补充；仅收录精确作者仓库版本的 F9/F10（物理第8页）。F9 是生成的 Rust 仿真器，F10 是生成的 SystemVerilog RTL，后者不是运行前者的平台。
+固定100篇样本外补充；收录精确作者仓库版本的 F3（物理p3）及 F9/F10（物理p8）。F9 是生成的 Rust 仿真器，F10 是生成的 SystemVerilog RTL，后者不是运行前者的平台。
 
 读图练习：F9 在 wait_until 为假时为何保留事件？在 F10(b) 中，哪条条件路径会令事件计数减一？对照事件消费条件，不把软件队列和硬件计数器视为同一结构。
 
@@ -16,7 +16,21 @@ F9 先读一个周期内的 stage 执行与寄存器提交；F10 再找事件计
 
 ## 图号导航
 
-[F9](#f9) · [F10](#f10)
+[F3](#f3) · [F9](#f9) · [F10](#f10)
+
+## F3
+
+**非实验图 · 工具工作流，不是目标硬件拓扑**
+
+![Assassyn F3，作者稿物理p3：F3 是工具工作流：语言前端经程序 IR 与编译重写，分别生成事件仿真器和 RTL 实现。Sim／Impl 是两个输出方向，不是目标芯片上的两条数据通路；Naturally aligned 是设计目标，仍须正文的对齐验证，不是此示意图自身证明。](../assets/isca-2025-assassyn-F3-4c249b7e781d32ba.png)
+
+[原文物理 p3](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+F3 是工具工作流：语言前端经程序 IR 与编译重写，分别生成事件仿真器和 RTL 实现。Sim／Impl 是两个输出方向，不是目标芯片上的两条数据通路；Naturally aligned 是设计目标，仍须正文的对齐验证，不是此示意图自身证明。
+
+署名：Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F3 cropped from the exact author Git PDF and rasterized at 360 dpi; all labels and boundary arrows retained, caption and neighboring F2 excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Complete F3 cropped from the exact author Git PDF and rasterized at 360 dpi; all labels and boundary arrows retained, caption and neighboring F2 excluded; no redrawing or recoloring. 完整页、图注及裁图已目视核对，未见单图第三方署名或许可例外。
 
 ## F9
 

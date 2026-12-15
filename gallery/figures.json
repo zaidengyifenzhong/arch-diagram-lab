@@ -4621,6 +4621,28 @@
       "attribution": "Gangqi Huang, Heiner Litz, and Yuanchao Xu. PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790203. Copyright 2026 held by the owner/author(s). Source: https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf. Version: 16-page author-hosted ASPLOS 2026 conference-layout PDF, Git commit 5cc00b78573fa90cf6e87abdd66969aadda36d8d, blob 0613485dc778d47325872ccf5c4749283fbc7060; publisher-byte identity not independently asserted. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted PDF and rasterized at 400 dpi; caption and adjacent figures/text excluded, all diagram labels, tables and state transitions retained; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "PIPM F9，作者会议稿物理p8：结合 §4.3.2–4.3.3，把目录状态、每线的内存位和数据物理落点分开。Case 1：已选择部分迁移目的主机后，符合条件、尚未迁入本地内存且本地目录为 M 的线，在本地 writeback 时增量迁入主机 DRAM。Case 2：线已迁入本地、两侧为 I′ 且没有有效缓存副本时，另一主机的读／写请求可触发其回到 CXL。用这两个例子追踪条件与落点；图及这段导读不是完整协议枚举，也不是性能测量。",
       "source_note": "结合 §4.3.2–4.3.3，把目录状态、每线的内存位和数据物理落点分开。Case 1：已选择部分迁移目的主机后，符合条件、尚未迁入本地内存且本地目录为 M 的线，在本地 writeback 时增量迁入主机 DRAM。Case 2：线已迁入本地、两侧为 I′ 且没有有效缓存副本时，另一主机的读／写请求可触发其回到 CXL。用这两个例子追踪条件与落点；图及这段导读不是完整协议枚举，也不是性能测量。 样本外补充，不计入固定100篇覆盖。"
+    },
+    {
+      "id": "isca-2025-assassyn-F3-4c249b7e781d32ba",
+      "asset": "assets/isca-2025-assassyn-F3-4c249b7e781d32ba.png",
+      "paper_id": "isca-2025-assassyn",
+      "paper_short": "Assassyn · ISCA 2025",
+      "paper_title": "Assassyn: A Unified Abstraction for Architectural Simulation and Implementation",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "语言、编译与双后端生成工作流",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1220,
+      "height": 958,
+      "source_url": "https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=3",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete F3 cropped from the exact author Git PDF and rasterized at 360 dpi; all labels and boundary arrows retained, caption and neighboring F2 excluded; no redrawing or recoloring.",
+      "attribution": "Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F3 cropped from the exact author Git PDF and rasterized at 360 dpi; all labels and boundary arrows retained, caption and neighboring F2 excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "Assassyn F3，作者稿物理p3：F3 是工具工作流：语言前端经程序 IR 与编译重写，分别生成事件仿真器和 RTL 实现。Sim／Impl 是两个输出方向，不是目标芯片上的两条数据通路；Naturally aligned 是设计目标，仍须正文的对齐验证，不是此示意图自身证明。",
+      "source_note": "F3 是工具工作流：语言前端经程序 IR 与编译重写，分别生成事件仿真器和 RTL 实现。Sim／Impl 是两个输出方向，不是目标芯片上的两条数据通路；Naturally aligned 是设计目标，仍须正文的对齐验证，不是此示意图自身证明。"
     }
   ],
   "paper_objects": [
@@ -6557,9 +6579,16 @@
       "primary_object": "编译器、语言与中间表示",
       "specific_object": "Assassyn统一硬件抽象与仿真／RTL代码生成工具链",
       "conditional_design_advice": "同一硬件语义有软件仿真和RTL实现时，可分别追踪事件何时消费、寄存器何时生效及缓冲如何保存数据，不把两种执行载体混为一谈。",
-      "this_paper_figure_sequence": "F9 先读一个周期内的 stage 执行与寄存器提交；F10 再找事件计数器、寄存器和 FIFO 的 RTL 实现。",
-      "source_ambiguity_or_scope": "固定100篇样本外补充；仅收录精确作者仓库版本的 F9/F10（物理第8页）。F9 是生成的 Rust 仿真器，F10 是生成的 SystemVerilog RTL，后者不是运行前者的平台。",
+      "this_paper_figure_sequence": "F3（p3）先区分前端、编译和两个生成后端；F9/F10（p8）再分别展开仿真调度与RTL支持结构。",
+      "source_ambiguity_or_scope": "固定100篇样本外补充；精确16页作者Git稿，F3是工具工作流，F9是生成的Rust仿真器，F10是生成的SystemVerilog RTL。不是宿主硬件与目标硬件的对应拓扑。",
       "source_examples": [
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=3"
+        },
         {
           "figure_id": "F9",
           "pdf_pages": [
@@ -6848,5 +6877,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的208个非实验图示条目（206个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／25张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的209个非实验图示条目（207个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／25张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
