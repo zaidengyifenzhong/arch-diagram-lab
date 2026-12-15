@@ -42,7 +42,7 @@ def check():
     assert len(re.findall(r'!\[', before)) == len(figures)
     assert not re.search(r'!\[|<img ', after), 'Source-only cases must not imply local images'
     thumbnails = re.findall(r'<img src="([^"]+)" alt="([^"]+)" width="(\d+)">', design)
-    assert len(thumbnails) == 6
+    assert len(thumbnails) == 8
     from PIL import Image
     for src, alt, width in thumbnails:
         assert alt.strip() and int(width) == 240
@@ -51,10 +51,10 @@ def check():
         assert f']({src})' in design, 'Thumbnail must reuse a full card image'
         with Image.open(dest) as im:
             im.verify()
-    assert len(re.findall(r'!\[', design)) == 8
+    assert len(re.findall(r'!\[', design)) == 10
     assert len(re.findall(r'^## \d+\.', exp, re.M)) == 7
-    assert len(re.findall(r'^## \d+\.', design, re.M)) == 6
-    print(f'Reading tracks: {links} local links/anchors valid; {len(figures)} experimental images + 7 source-only cases; 8 existing-image design cards across 6 cases; 6 decodable linked thumbnails.')
+    assert len(re.findall(r'^## \d+\.', design, re.M)) == 8
+    print(f'Reading tracks: {links} local links/anchors valid; {len(figures)} experimental images + 7 source-only cases; 10 existing-image design cards across 8 cases; 8 decodable linked thumbnails.')
 
 
 if __name__ == '__main__':

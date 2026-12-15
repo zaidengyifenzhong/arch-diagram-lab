@@ -213,7 +213,7 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 
 这种“扫描曲线＋固定目标线”适合回答达到同一服务目标的资源需求。画图时在图例里写清目标线的固定配置，并将容量倍数标在横轴方向；不能把水平线解读为 LDC 在所有容量下性能不变，或把本实验直接推广成所有数据分布的内存节省保证。图没有给时延分位数。
 
-想追机制可回到 [LDC F4 的本地／远程缓存路径](../gallery/papers/eurosys-2026-ldc.md#f4)；该机制图中的箭头不是此图的吞吐测量。
+可先扫览 [LDC 设计图卡](design-figures.md#cache-placement)，再追机制原图 [LDC F4 的本地／远程缓存路径](../gallery/papers/eurosys-2026-ldc.md#f4)；该机制图中的箭头不是此图的吞吐测量。
 
 </details>
 
@@ -232,7 +232,7 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 
 复用这种双面板时，保持操作的颜色／标记一致，把改变的变量写在各自横轴，并在图注写出右图固定的资源配置。不要把两张线连成同一次参数扫描，或仅凭平坦曲线证明某一种索引是唯一原因。原文 §5.4 的左图端点叙述与图例对 Create／Stat 的数值归属有冲突；这里依图例辨认曲线，不转载那组端点及倍数。
 
-可先看 [HMFS F1 的目录枚举与单项查找](../gallery/papers/socc-2025-hmfs.md#f1)，再到 [F3 的元数据服务结构](../gallery/papers/socc-2025-hmfs.md#f3)。这些机制图说明设计，F9 则在指定条件下检验扩展性；两者不能互相代替。
+可先扫览 [HMFS 设计图卡](design-figures.md#metadata-structure)，再看 [HMFS F1 的目录枚举与单项查找](../gallery/papers/socc-2025-hmfs.md#f1)，再到 [F3 的元数据服务结构](../gallery/papers/socc-2025-hmfs.md#f3)。这些机制图说明设计，F9 则在指定条件下检验扩展性；两者不能互相代替。
 
 </details>
 

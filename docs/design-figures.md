@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 6 个案例、8 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
+先选读者要追踪的对象，再决定框和箭头。下面 8 个案例、10 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -14,8 +14,9 @@
 | **系统有哪些部件，数据在哪里？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png" alt="PIPM F6：主机、CXL 节点与映射表；查询不等于搬运" width="240">](../gallery/papers/asplos-2026-pipm.md#f6)<br>[PIPM F6 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f6) · [读法](#overview) | **谁必须等谁？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F4-59777761ef8bdad6.png" alt="vCXLGen F4：参与者泳道、消息名称与先后关系" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f4)<br>[vCXLGen F4 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [读法](#protocol) |
 | **数据与反馈走哪条路？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F4-25eb5384717827f2.png" alt="DICE PHY F4：正向数据通路与反向 ACK/NACK" width="240">](../gallery/papers/isca-2026-dicephy.md#f4)<br>[DICE PHY F4 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f4) · [读法](#pipeline) | **一个表项到底存什么？**<br>[<img src="../gallery/assets/micro-2025-lvm-F8-78b813d9e61ee061.png" alt="LVM F8：可见字段与位宽，不是完整存储预算" width="240">](../gallery/papers/micro-2025-lvm.md#f8)<br>[LVM F8 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f8) · [读法](#representation) |
 | **这是仿真软件还是生成的硬件？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F10-78eb47fb1dd25852.png" alt="Assassyn F10：stage、寄存器与 FIFO 的 RTL 支持结构" width="240">](../gallery/papers/isca-2025-assassyn.md#f10)<br>[Assassyn F10 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f10) · [读法](#simulator-vs-rtl) | **先选样本，还是先确定测量边界？**<br>[<img src="../gallery/assets/taco-2026-looppoint-F2-b5924a78d7c491e0.png" alt="LoopPoint F2：抽样选择与模拟执行的工作流" width="240">](../gallery/papers/taco-2026-looppoint.md#f2)<br>[LoopPoint F2 · 完整图与署名](../gallery/papers/taco-2026-looppoint.md#f2) · [读法](#workflow) |
+| **逻辑共享的数据实际在哪里？**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F4-22562e616ccd60b3.png" alt="LDC F4：本地命中、远程命中与写入分流" width="240">](../gallery/papers/eurosys-2026-ldc.md#f4)<br>[LDC F4 · 完整图与署名](../gallery/papers/eurosys-2026-ldc.md#f4) · [读法与实验](#cache-placement) | **文件内容与元数据结构怎么分开？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F3-746a3cf5aea89e93.png" alt="HMFS F3：数据服务器、元数据服务器与局部索引展开" width="240">](../gallery/papers/socc-2025-hmfs.md#f3)<br>[HMFS F3 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f3) · [读法与实验](#metadata-structure) |
 
-按名称找：[PIPM](#overview) · [DICE PHY](#pipeline) · [vCXLGen](#protocol) · [LVM](#representation) · [Assassyn](#simulator-vs-rtl) · [LoopPoint](#workflow)。更多论文见[19类研究对象索引](../catalog/by-object.md)。
+按名称找：[PIPM](#overview) · [DICE PHY](#pipeline) · [vCXLGen](#protocol) · [LVM](#representation) · [Assassyn](#simulator-vs-rtl) · [LoopPoint](#workflow) · [LDC](#cache-placement) · [HMFS](#metadata-structure)。更多论文见[19类研究对象索引](../catalog/by-object.md)。
 
 <a id="overview"></a>
 ## 1. 架构总览：位置、映射、搬运分开画
@@ -135,6 +136,40 @@ F9 回答执行顺序，F10 回答实现连接；`wait_until` 为假时 F9 保�
 </details>
 
 **避免误读：** F9 的两个阶段不是宿主耗时测量；F10 也不是整台目标芯片的完整拓扑。跨图比较应保持同一问题，不能用“细节多／少”直接评判图的优劣。
+
+<a id="cache-placement"></a>
+## 7. 缓存分层：逻辑池与物理落点分开
+
+[![LDC F4：三个副本上的本地读、RDMA 读与主缓存／tiny queue 写路径](../gallery/assets/eurosys-2026-ldc-F4-22562e616ccd60b3.png)](../gallery/papers/eurosys-2026-ldc.md#f4)
+
+*既有原图 · EuroSys 2026，18 页作者固定 Git 稿，物理 p6 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/eurosys-2026-ldc.md#f4) · 样本外补充。*
+
+**先问：** 橙色范围是否表示缓存集中在一台机器？写 F 的绿色路径为何分成两类？
+
+<details><summary>追落点，再选验证问题</summary>
+
+逻辑池仍分布在 R1–R3。A 从 R1 本地缓存读，E 经 RDMA 从 R3 读；图例区分这两种读箭头。写前 F 已在 R3 主缓存中，所以更新该副本主缓存；R1/R2 没有 F，写入各自 tiny queue。箭头说明数据路径，不能把几何长度当时延，也不能仅凭橙色范围推断缓存永远无冗余。
+
+**画法：** 先保留副本边界，再叠加逻辑共享范围；箭头标读／写及目的存储层，状态条件放在旁注。若要比较“相同吞吐需要多少缓存”，另看 [LDC F10 实验原图](experimental-figures.md#ldc-f10)：它扫描 OrigCache 的容量，对照固定 20% 缓存的 LDC 吞吐。F10 不能单独分离 tiny queue 或 RDMA 各自的贡献，也不是 F4 的一次请求回放。
+
+</details>
+
+<a id="metadata-structure"></a>
+## 8. 元数据服务：系统分工与局部结构分两层
+
+[![HMFS F3：左侧客户端、数据服务器与元数据服务器；右侧展开哈希表和元数据对象](../gallery/assets/socc-2025-hmfs-F3-746a3cf5aea89e93.png)](../gallery/papers/socc-2025-hmfs.md#f3)
+
+*既有原图 · SoCC 2025，14 页作者固定 Git 稿，物理 p4 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/socc-2025-hmfs.md#f3) · 样本外补充。*
+
+**先问：** 哪个框负责文件数据？右侧的 Hash Table 和 Meta Object 是否代表整份文件内容？
+
+<details><summary>追结构，再选规模实验</summary>
+
+左侧 Data Servers 与 Metadata Server 分工不同；右侧是元数据服务的局部展开，哈希表定位元数据对象，对象之间另有链接。可回 [F1](../gallery/papers/socc-2025-hmfs.md#f1) 区分单项查找与目录枚举；不能把元数据索引画成文件内容仓库，或把右侧两个 CPU 当成左侧两个服务器的对应展开。
+
+**画法：** 总览保留客户端、分区与服务边界，放大框只展开要解释的结构；图中章节标签可以引向并行枚举、分配器和并发控制，避免将全部实现细节挤进总览。随后看 [HMFS F9 实验原图](experimental-figures.md#hmfs-f9)：一幅增加服务器，另一幅固定四服务器增加文件总量。二者检验不同扩展性问题；近线性或平坦曲线都不能单独证明哈希表是唯一原因，更不能替代崩溃一致性证据。
+
+</details>
 
 ## 从草稿到可审阅的图组
 
