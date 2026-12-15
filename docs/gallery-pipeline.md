@@ -73,7 +73,7 @@ python scripts/gallery_pipeline.py export \
 
 ## 非实验范围门控
 
-本项目只接受 `category="非实验图"`，结果图及混合图验证失败。公开批准还须显式 `nonexperimental_clearance=true`，表示独立确认图的解释性作用和混合子图边界；仅改标签不能代替目视审查。暂缓混合图须分离机制子图、重新核对像素/署名/许可后才可加入。
+当前原图资产导出器只接受 `category="非实验图"`，结果图及混合图验证失败。公开批准还须显式 `nonexperimental_clearance=true`，表示独立确认图的解释性作用和混合子图边界；仅改标签不能代替目视审查。暂缓混合图须分离机制子图、重新核对像素/署名/许可后才可加入。
 
 ## CC BY-NC-SA 4.0 单图门控
 

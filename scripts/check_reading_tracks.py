@@ -1,0 +1,35 @@
+"""Check GitHub reading entry links and image-backed vs source-only track boundaries."""
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FILES = ['README.md', 'CONTRIBUTING.md', 'docs/experimental-figures.md', 'docs/design-figures.md']
+
+
+def check():
+    links = 0
+    for name in FILES:
+        path = ROOT / name
+        text = path.read_text()
+        for target in re.findall(r'\]\(([^)]+)\)', text):
+            if '://' in target:
+                continue
+            rel, _, fragment = target.partition('#')
+            dest = (path.parent / rel) if rel else path
+            assert dest.exists(), (name, target)
+            if fragment:
+                content = dest.read_text()
+                headings = [re.sub(r'[^\w\- ]', '', h.lower()).replace(' ', '-') for h in re.findall(r'^#+ (.+)$', content, re.M)]
+                assert fragment in headings or f'id="{fragment}"' in content, (name, target)
+            links += 1
+    exp = (ROOT / FILES[2]).read_text()
+    design = (ROOT / FILES[3]).read_text()
+    assert not re.search(r'!\[', exp), 'Experimental track is source-only'
+    assert len(re.findall(r'!\[', design)) == 5
+    assert len(re.findall(r'^## \d+\.', exp, re.M)) == 7
+    assert len(re.findall(r'^## \d+\.', design, re.M)) == 5
+    print(f'Reading tracks: {links} local links/anchors valid; 7 source-only experimental cases; 5 existing-image design cards.')
+
+
+if __name__ == '__main__':
+    check()
