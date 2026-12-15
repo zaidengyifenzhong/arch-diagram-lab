@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 7 篇、13 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的七份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 7 篇、14 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的七份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -158,3 +158,14 @@ Copyright 2025 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 通知，无作者背书含义。本轮独立核对精确字节、首页、p10、图注及 §5.1/§5.2，未见 F7 图级第三方署名或许可例外；比较系统的名称不表示搬用第三方图。此判断不替其他图授权。
 
 修改：360 dpi 完整裁切，保留 (a)/(b)、两种客户端条件、所有数值和坐标、core 计时标记及 RTT 线，排除图注和正文；不重画、不改色。最终裁图已目视核验。PDF 不上传，实验未复现。
+
+<a id="ldc-f8"></a>
+## LDC F8：混合读写的多指标对照
+
+[原文物理 p10](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=10) · [读图练习](../docs/experimental-figures.md#ldc-f8)
+
+![LDC F8 完整四面板](assets/eurosys-2026-ldc-F8.png)
+
+署名：Kiran Hombal、Henry Zhu、Shreesha G. Bhat、Neil Kaushikkar、Ramnatthan Alagappan、Aishwarya Ganesan。*A Logically Disaggregated Cache for Replicated Storage Systems*，EuroSys 2026，DOI 10.1145/3767295.3803608。与 [F10 来源记录](#ldc-f10)为同一 18 页作者固定 Git PDF，沿用同一 commit、blob 与 SHA-256。Copyright 2026 owner/authors；首页 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，无作者背书含义。
+
+本轮重核精确源哈希，并查看 p10 全页、F8 图注、§5.2（含 p11）及最终裁图；未见 F8 第三方图材署名或图级许可例外。修改：432 dpi 完整裁出四面板，保留各自坐标、双重命中率图例和倍数标注，排除 F7、图注与正文；不重绘、不改色。图级 DPI 以独立清单为准。PDF 不上传，未复现实验。

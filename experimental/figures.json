@@ -248,6 +248,25 @@
       "dpi": 360,
       "license": "CC-BY-4.0",
       "review": "Exact source SHA-256 and Git blob verified; copyright page, full physical page 10, caption and sections 5.1/5.2.1/5.2.2 checked. No figure-specific third-party credit or license exception found; named comparators are measured by paper authors, not copied panels. All panels, logarithmic axes, core-time markings, RTT line and annotations retained. Final crop visually checked."
+    },
+    {
+      "id": "eurosys-2026-ldc-f8",
+      "source_id": "eurosys-2026-ldc",
+      "figure": "F8",
+      "physical_page": 10,
+      "asset": "assets/eurosys-2026-ldc-F8.png",
+      "sha256": "5d014c554792ba49fc6edbe1e915d9868297abe021a7776ab5cdafead163f618",
+      "width": 3006,
+      "height": 462,
+      "crop_box_pdf_points": [
+        54,
+        185,
+        555,
+        262
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact previously verified author PDF hash rechecked. Full physical page 10, F8 caption, setup and section 5.2 continuing on page 11 reviewed. No figure-specific third-party credit or license exception found. Complete four panels, dual legend in panel c, axes and annotations retained; F7 and caption/prose excluded. Final crop visually checked. Figure-specific rasterization is 432 dpi."
     }
   ],
   "sources": {
