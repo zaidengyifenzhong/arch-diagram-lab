@@ -2,12 +2,12 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **12 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F10、HMFS F9）**，另保留 **7 个原文链接案例**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **13 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F10、HMFS F9、Fix F7）**，另保留 **7 个原文链接案例**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／208 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
 <a id="browse-experiments"></a>
-## 先看图：十二张已收录原图
+## 先看图：十三张已收录原图
 
 点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。缩略图只用于选图，密集坐标请打开原图放大。这里均为真实已收图片；[仅有原文链接的七例](#source-only-cases)放在全部原图之后。
 
@@ -19,6 +19,7 @@
 | **局部加速为何不等于整模型加速？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F8.png" alt="Fused3S F8：端到端比值与内核时间占比" width="260">](../experimental/assets/ics-2025-fused3s-F8.png)<br>[读法](#fused3s-f8) · [署名](../experimental/README.md#fused3s-f8) | **误差与模拟加速能否互相替代？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F11.png" alt="LoopPoint F11：预测误差、串行与并行指令缩减加速三个面板" width="260">](../experimental/assets/taco-2026-looppoint-F11.png)<br>[读法](#looppoint-f11) · [署名](../experimental/README.md#looppoint-f11) |
 | **模拟与真机验证，比较的是哪种误差？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F12.png" alt="LoopPoint F12：模拟与 Broadwell、Skylake 上的 ROI 抽样预测误差" width="260">](../experimental/assets/taco-2026-looppoint-F12.png)<br>[读法](#looppoint-f12) · [署名](../experimental/README.md#looppoint-f12) | **有限容量离理想缓存还有多远？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F16.png" alt="PIPM F16：三档本地重映射缓存相对无限容量的性能" width="260">](../experimental/assets/asplos-2026-pipm-F16.png)<br>[读法](#pipm-f16) · [署名](../experimental/README.md#pipm-f16) |
 | **达到相同吞吐，需要多少缓存？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F10.png" alt="LDC F10：OrigCache 容量曲线与 LDC 固定容量的吞吐目标" width="260">](../experimental/assets/eurosys-2026-ldc-F10.png)<br>[读法](#ldc-f10) · [署名](../experimental/README.md#ldc-f10) | **扩服务器，还是扩数据量？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F9.png" alt="HMFS F9：服务器数量与文件总量两种扩展性" width="260">](../experimental/assets/socc-2025-hmfs-F9.png)<br>[读法](#hmfs-f9) · [署名](../experimental/README.md#hmfs-f9) |
+| **跨数量级的时间，比较范围一样吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F7.png" alt="Fix F7：单次调用、近端与远端 500 次调用链的对数时间轴" width="260">](../experimental/assets/eurosys-2026-fix-F7.png)<br>[读法](#fix-f7) · [署名](../experimental/README.md#fix-f7) | **尚待补图**<br>请求时延 CDF／尾部与热图仍是[原文链接案例](#source-only-cases)，不计入直接原图。 |
 
 [从配对误差开始](#looppoint-f5) · [参数敏感性](#pipm-f15) · [时延分解](#crest-f14) · [因素分析](#crest-f15) · [逐 SM 对比](#fused3s-f7) · [端到端与局部](#fused3s-f8)
 
@@ -233,6 +234,25 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 复用这种双面板时，保持操作的颜色／标记一致，把改变的变量写在各自横轴，并在图注写出右图固定的资源配置。不要把两张线连成同一次参数扫描，或仅凭平坦曲线证明某一种索引是唯一原因。原文 §5.4 的左图端点叙述与图例对 Create／Stat 的数值归属有冲突；这里依图例辨认曲线，不转载那组端点及倍数。
 
 可先扫览 [HMFS 设计图卡](design-figures.md#metadata-structure)，再看 [HMFS F1 的目录枚举与单项查找](../gallery/papers/socc-2025-hmfs.md#f1)，再到 [F3 的元数据服务结构](../gallery/papers/socc-2025-hmfs.md#f3)。这些机制图说明设计，F9 则在指定条件下检验扩展性；两者不能互相代替。
+
+</details>
+
+<a id="fix-f7"></a>
+## 原图卡：对数时间轴，先看单位还是先比柱高？
+
+![Fix F7 完整原图：单次调用耗时以及 nearby／remote client 的 500 次调用链耗时](../experimental/assets/eurosys-2026-fix-F7.png)
+
+**Fix，16 页 EuroSys 2026 作者发布稿，F7，物理 p10，§5.2。** [精确来源与署名](../experimental/README.md#fix-f7)。这是作者在 EC2 平台运行的微基准；(a) 为单次平凡函数调用，(b) 为 500 次串联调用，后者分 nearby 与 remote client，远端标注 RTT 21.3 ms。
+
+**先问：** 图中相同的垂直距离表示相同的时间差吗？(a) 柱内的虚线与 (b) 的 RTT 虚线是不是同一指标？
+
+<details><summary>答案与可复用画法</summary>
+
+不是。坐标使用对数尺度，垂直距离表达比值关系；(a) 刻度跨 ns、μs、ms，(b) 纵轴以 ms 标记，但最高柱注写成 11.7 s，计算前必须统一单位。柱的视觉长度不能解释为线性时间占比。(a) 部分系统柱内虚线表示其内部计时器报告的 core 执行时间，通常排除编排和清理；(b) 的红虚线则是远端 RTT，不是函数自身执行时间。
+
+§5.2.1 先运行一次以排除函数设置，再平均重复调用；static／virtual 不提供同样的隔离，不能据最短柱宣称它们可直接替代容器化运行。§5.2.2 也先调用一次排除加载时间，报告五次运行的平均链耗时；近端／远端分别比较，不能拿 (b) 整链时间直接除以 (a) 单次时间推导唯一网络开销。均值柱不提供 p99 或请求分布。
+
+**画法：** 数量级跨度大时可以用对数轴，但同时保留单位、数值标签、计时范围和客户端条件。像这里一样将单次与整链分面，给每条参考线写清含义；若要比较时间组成比例，应另用共同计时边界的数据，不能按这张对数柱的面积分解。想追设计，回 [Fix F6 的调度器与网络工作者](../gallery/papers/eurosys-2026-fix.md#f6)，不能从本图独立证明某个模块是唯一原因。
 
 </details>
 

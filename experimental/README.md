@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 6 篇、12 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的六份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 7 篇、13 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的七份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -145,3 +145,16 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 Copyright 2025 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 通知，无作者背书含义。本轮独立核对精确字节、首页、p9、图注及 §5.1/§5.4，未见 F9 的第三方图材署名或图级许可例外。仅本图入实验清单，不延伸到其他图或代码。
 
 修改：432 dpi 完整裁切，保留两个面板、共享图例、单位、全部横轴与子图标签，排除相邻 F8/F10、图注与正文；不重绘、不改色。最终裁图已目视核验。图例与正文数值归属的冲突在导读中注明，不改原图。PDF 不上传，实验未复现。
+
+<a id="fix-f7"></a>
+## Fix F7：单次调用与调用链的对数时间轴
+
+[原文物理 p10](https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=10) · [读图练习](../docs/experimental-figures.md#fix-f7)
+
+![Fix F7 完整单次调用和调用链对照](assets/eurosys-2026-fix-F7.png)
+
+署名：Yuhan Deng、Akshay Srivatsan、Sebastian Ingino、Francis Chua、Yasmine Mitchell、Matthew Vilaysack、Keith Winstein。*Fix: externalizing network I/O in serverless computing*，EuroSys 2026，[DOI 10.1145/3767295.3769387](https://doi.org/10.1145/3767295.3769387)。[固定作者 Git PDF](https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf)，16 页、1,086,084 字节；blob `e0850a798517208e74c585615359abaa15a5480c`，SHA-256 `e873108d7db61e45fbf9b2510e8aabdd8db100e23edb74645adfe09642486464`。
+
+Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 通知，无作者背书含义。本轮独立核对精确字节、首页、p10、图注及 §5.1/§5.2，未见 F7 图级第三方署名或许可例外；比较系统的名称不表示搬用第三方图。此判断不替其他图授权。
+
+修改：360 dpi 完整裁切，保留 (a)/(b)、两种客户端条件、所有数值和坐标、core 计时标记及 RTT 线，排除图注和正文；不重画、不改色。最终裁图已目视核验。PDF 不上传，实验未复现。

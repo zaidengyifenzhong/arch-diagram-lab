@@ -229,6 +229,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact source SHA-256 and Git blob verified. Copyright page, physical page 9, F9 caption, setup and section 5.4 reviewed. No third-party figure credit or exception found. Both panels, legend, axes and labels retained; F8/F10 and caption/prose excluded. Final crop visually checked. Guide follows legend for Stat/Create; notes conflicting association in adjacent prose."
+    },
+    {
+      "id": "eurosys-2026-fix-f7",
+      "source_id": "eurosys-2026-fix",
+      "figure": "F7",
+      "physical_page": 10,
+      "asset": "assets/eurosys-2026-fix-F7.png",
+      "sha256": "cf9274e49a1207c34722ca04797843d08ed017f7b0cc02af19df27204eb7dbf8",
+      "width": 2500,
+      "height": 560,
+      "crop_box_pdf_points": [
+        55,
+        69,
+        555,
+        181
+      ],
+      "dpi": 360,
+      "license": "CC-BY-4.0",
+      "review": "Exact source SHA-256 and Git blob verified; copyright page, full physical page 10, caption and sections 5.1/5.2.1/5.2.2 checked. No figure-specific third-party credit or license exception found; named comparators are measured by paper authors, not copied panels. All panels, logarithmic axes, core-time markings, RTT line and annotations retained. Final crop visually checked."
     }
   ],
   "sources": {
@@ -341,6 +360,27 @@
       "sha256": "8ad56c6daa64712f821649fb456ac6c4a371aa8b83dceb910f5112a9b96260b5",
       "license_evidence": "Printed CC BY 4.0 notice on physical page 1; copyright 2025 owner/authors.",
       "modifications": "Complete figure cropped and rasterized at 432 dpi; caption and adjacent prose/figures excluded; no redrawing or recoloring.",
+      "provenance_type": "pdf_crop"
+    },
+    "eurosys-2026-fix": {
+      "title": "Fix: externalizing network I/O in serverless computing",
+      "authors": [
+        "Yuhan Deng",
+        "Akshay Srivatsan",
+        "Sebastian Ingino",
+        "Francis Chua",
+        "Yasmine Mitchell",
+        "Matthew Vilaysack",
+        "Keith Winstein"
+      ],
+      "version": "16-page EuroSys 2026 author-published proceedings PDF",
+      "doi": "10.1145/3767295.3769387",
+      "url": "https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf",
+      "git_blob": "e0850a798517208e74c585615359abaa15a5480c",
+      "bytes": 1086084,
+      "sha256": "e873108d7db61e45fbf9b2510e8aabdd8db100e23edb74645adfe09642486464",
+      "license_evidence": "Printed CC BY 4.0 notice on physical page 1; copyright 2026 owner/authors.",
+      "modifications": "Complete figure cropped and rasterized at 360 dpi; caption and adjacent prose excluded; no redrawing or recoloring.",
       "provenance_type": "pdf_crop"
     }
   }
