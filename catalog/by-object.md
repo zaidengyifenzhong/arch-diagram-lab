@@ -8,26 +8,28 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 原图链接在 GitHub 图页直接展示已发布资产；专门导读链接提供原文图号／页码及解读，不等于已收图或全篇完成。样本外补充不进入本页计数。
 
+实验原图按精确论文 ID 和版本接入各组下方，图号直达含图片的读法与署名。样本外实验图单列；不计入上方固定样本原图／导读数字，也不收录仅有原文链接的案例。
+
 ## 选择研究对象
 
 - [编译器、语言与中间表示（11 篇）](#object-编译器、语言与中间表示)
-- [运行时与调度系统（8 篇）](#object-运行时与调度系统)
-- [模拟器与仿真平台（12 篇）](#object-模拟器与仿真平台)
+- [运行时与调度系统（8 篇）](#object-运行时与调度系统) · 含实验原图
+- [模拟器与仿真平台（12 篇）](#object-模拟器与仿真平台) · 含实验原图
 - [RTL验证、生成与修复工具（6 篇）](#object-RTL验证、生成与修复工具)
 - [操作系统、内存分配与硬件管理层（3 篇）](#object-操作系统、内存分配与硬件管理层)
 - [并发与故障语义模型（1 篇）](#object-并发与故障语义模型)
 - [专用加速器与可重构/存内计算平台（11 篇）](#object-专用加速器与可重构-存内计算平台)
 - [内存保护与资源隔离构件（3 篇）](#object-内存保护与资源隔离构件)
-- [分布式协议与协调构件（3 篇）](#object-分布式协议与协调构件)
-- [文件、存储与缓存软件（4 篇）](#object-文件、存储与缓存软件)
+- [分布式协议与协调构件（3 篇）](#object-分布式协议与协调构件) · 含实验原图
+- [文件、存储与缓存软件（4 篇）](#object-文件、存储与缓存软件) · 含实验原图
 - [程序与网络分析、测试、追踪工具（6 篇）](#object-程序与网络分析、测试、追踪工具)
-- [矩阵与张量计算内核（1 篇）](#object-矩阵与张量计算内核)
+- [矩阵与张量计算内核（1 篇）](#object-矩阵与张量计算内核) · 含实验原图
 - [EDA工具与电路设计表示（4 篇）](#object-EDA工具与电路设计表示)
 - [CPU/GPU处理器与执行构件（9 篇）](#object-CPU-GPU处理器与执行构件)
 - [机器学习训练与推理系统（2 篇）](#object-机器学习训练与推理系统)
 - [光学模型训练与逆设计系统（1 篇）](#object-光学模型训练与逆设计系统)
 - [互连、网络接口与数据通路（4 篇）](#object-互连、网络接口与数据通路)
-- [缓存、地址转换与DRAM系统（10 篇）](#object-缓存、地址转换与DRAM系统)
+- [缓存、地址转换与DRAM系统（10 篇）](#object-缓存、地址转换与DRAM系统) · 含实验原图
 - [量子纠错解码算法与软件（1 篇）](#object-量子纠错解码算法与软件)
 
 <a id="object-编译器、语言与中间表示"></a>
@@ -67,6 +69,12 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | hS: Speculative Script Reordering at Subprocess Granularity<br>`osdi2026-hs` | 子进程粒度投机脚本运行时 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-hs) |
 | SBB: Eliminating Centralized Bottlenecks in Userspace Network Runtime<br>`osdi2026-sbb` | 去中心化用户态网络运行时 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-sbb) |
 
+### 样本外实验原图（不计入固定样本统计）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **Fix: externalizing network I/O in serverless computing**<br>唯一 ID：`eurosys-2026-fix`<br>16-page EuroSys 2026 author-published proceedings PDF | [F7](../docs/experimental-figures.md#fix-f7) · [F9](../docs/experimental-figures.md#fix-f9) | [已发布机制图](../gallery/papers/eurosys-2026-fix.md) |
+
 <a id="object-模拟器与仿真平台"></a>
 
 ## 模拟器与仿真平台
@@ -91,6 +99,12 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 ### 样本外原图（不计入固定样本统计）
 
 - **LoopPoint · TACO 2026 · 样本外补充**：[F2](../gallery/papers/taco-2026-looppoint.md#f2) · [F4](../gallery/papers/taco-2026-looppoint.md#f4)
+
+### 样本外实验原图（不计入固定样本统计）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints**<br>唯一 ID：`taco-2026-looppoint`<br>25-page ACM TACO 23(1), Article 37, March 2026 extended author manuscript | [F5](../docs/experimental-figures.md#looppoint-f5) · [F8](../docs/experimental-figures.md#looppoint-f8) · [F11](../docs/experimental-figures.md#looppoint-f11) · [F12](../docs/experimental-figures.md#looppoint-f12) | [已发布机制图](../gallery/papers/taco-2026-looppoint.md) |
 
 <a id="object-RTL验证、生成与修复工具"></a>
 
@@ -174,6 +188,13 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | Bodega: Localized Linearizable Reads at Anywhere Anytime via Roster Leases<br>`osdi2026-bodega` | roster lease复制一致性协议 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-bodega) |
 | FARLock: Asymmetric RDMA Locking Made Fair<br>`osdi2026-farlock` | 非对称RDMA分布式锁 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-farlock) |
 
+### 样本外实验原图（不计入固定样本统计）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **CREST: High-Performance Contention Resolution for Disaggregated Transactions**<br>唯一 ID：`asplos-2026-crest`<br>18 physical pages: ACM cover plus 17-page ASPLOS 2026 proceedings author Git PDF | [F14](../docs/experimental-figures.md#crest-f14) · [F15](../docs/experimental-figures.md#crest-f15) | [已发布机制图](../gallery/papers/asplos-2026-crest.md) |
+| **XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod**<br>唯一 ID：`sosp-2026-xtra`<br>17-page SOSP 2026 author-published proceedings PDF | [F9](../docs/experimental-figures.md#xtra-f9) | [已发布机制图](../gallery/papers/sosp-2026-xtra.md) |
+
 <a id="object-文件、存储与缓存软件"></a>
 
 ## 文件、存储与缓存软件
@@ -191,6 +212,13 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 - **HMFS · SoCC 2025 · 样本外补充**：[F1](../gallery/papers/socc-2025-hmfs.md#f1) · [F3](../gallery/papers/socc-2025-hmfs.md#f3)
 - **LDC · EuroSys 2026 · 样本外补充**：[F1](../gallery/papers/eurosys-2026-ldc.md#f1) · [F4](../gallery/papers/eurosys-2026-ldc.md#f4)
+
+### 样本外实验原图（不计入固定样本统计）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **A Logically Disaggregated Cache for Replicated Storage Systems**<br>唯一 ID：`eurosys-2026-ldc`<br>18-page EuroSys 2026 author-published proceedings PDF | [F10](../docs/experimental-figures.md#ldc-f10) · [F8](../docs/experimental-figures.md#ldc-f8) | [已发布机制图](../gallery/papers/eurosys-2026-ldc.md) |
+| **Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing**<br>唯一 ID：`socc-2025-hmfs`<br>14-page SoCC 2025 author-published proceedings PDF | [F9](../docs/experimental-figures.md#hmfs-f9) · [F10](../docs/experimental-figures.md#hmfs-f10) | [已发布机制图](../gallery/papers/socc-2025-hmfs.md) |
 
 <a id="object-程序与网络分析、测试、追踪工具"></a>
 
@@ -220,6 +248,12 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 ### 样本外原图（不计入固定样本统计）
 
 - **Fused3S · ICS 2025 · 样本外补充**：[F3](../gallery/papers/ics-2025-fused3s.md#f3) · [F4](../gallery/papers/ics-2025-fused3s.md#f4)
+
+### 样本外实验原图（不计入固定样本统计）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **Fused3S: Fast Sparse Attention on Tensor Cores**<br>唯一 ID：`ics-2025-fused3s`<br>15-page ICS 2025 proceedings PDF from fixed official conference Git commit | [F7](../docs/experimental-figures.md#fused3s-f7) · [F8](../docs/experimental-figures.md#fused3s-f8) | [已发布机制图](../gallery/papers/ics-2025-fused3s.md) |
 
 <a id="object-EDA工具与电路设计表示"></a>
 
@@ -305,6 +339,12 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | Drishti: Do Not Forget Slicing While Designing Last-Level Cache Replacement Policies for Many-Core Systems<br>`micro-2025-drishti` | 多核切片LLC替换预测子系统 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-micro-2025-drishti) |
 | Understanding and Mitigating Covert Channel and Side Channel Vulnerabilities Introduced by RowHammer Defenses<br>`micro-2025-leakyhammer` | DRAM RowHammer防护构件及其时间泄漏 | [F1](../gallery/papers/micro-2025-leakyhammer.md#f1) | 无独立导读 |
 | Learning to Walk: Architecting Learned Virtual Memory Translation<br>`micro-2025-lvm` | 学习式虚拟内存翻译子系统 | [F1](../gallery/papers/micro-2025-lvm.md#f1) · [F4](../gallery/papers/micro-2025-lvm.md#f4) · [F5](../gallery/papers/micro-2025-lvm.md#f5) · [F6](../gallery/papers/micro-2025-lvm.md#f6) · [F7](../gallery/papers/micro-2025-lvm.md#f7) · [F8](../gallery/papers/micro-2025-lvm.md#f8) | 无独立导读 |
+
+### 样本外实验原图（不计入固定样本统计）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory**<br>唯一 ID：`asplos-2026-pipm`<br>16-page ASPLOS 2026 author-published proceedings PDF | [F15](../docs/experimental-figures.md#pipm-f15) · [F16](../docs/experimental-figures.md#pipm-f16) | [已发布机制图](../gallery/papers/asplos-2026-pipm.md) |
 
 <a id="object-量子纠错解码算法与软件"></a>
 

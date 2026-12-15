@@ -1,7 +1,8 @@
 import re
+import json
 import unittest
 from pathlib import Path
-from scripts.build_object_navigation import ROOT, render, anchor, SUPPLEMENTAL_LINKS
+from scripts.build_object_navigation import ROOT, render, anchor, SUPPLEMENTAL_LINKS, experimental_links
 from scripts.report_catalog_access import load_access
 
 
@@ -52,3 +53,22 @@ class ObjectNavigationTests(unittest.TestCase):
             for pid, figures in papers.items():
                 for number in figures:
                     self.assertIn(f'../gallery/papers/{pid}.md#f{number}', section)
+
+    def test_experiments_use_published_exact_ids_and_versions(self):
+        data = load_access()
+        manifest = json.loads((ROOT / 'experimental/figures.json').read_text())
+        indexed = experimental_links(data)
+        rows = {pid: row for group in indexed.values() for pid, row in group.items()}
+        self.assertEqual(set(rows), {f['source_id'] for f in manifest['figures']})
+        self.assertEqual(sum(len(row['links']) for row in rows.values()), len(manifest['figures']))
+        self.assertFalse(set(rows) & data['by_id'].keys())
+        text = render()
+        self.assertEqual(text.count('### 样本外实验原图（不计入固定样本统计）'), len(indexed))
+        for group, papers in indexed.items():
+            section = text.split(f'## {group}\n', 1)[1].split('\n## ', 1)[0]
+            for pid, row in papers.items():
+                self.assertIn(row['source']['version'], section)
+                self.assertIn(f'唯一 ID：`{pid}`', section)
+                for link in row['links']:
+                    self.assertIn(link, section)
+                self.assertIn(f'../gallery/papers/{pid}.md', section)

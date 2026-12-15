@@ -1,5 +1,7 @@
 """Generate GitHub-native navigation from canonical catalog groups and access data."""
 import argparse
+import json
+import re
 from collections import defaultdict
 from pathlib import Path
 from scripts.report_catalog_access import ROOT, load_access, MISSING_REASONS
@@ -11,6 +13,50 @@ SUPPLEMENTAL_LINKS = {
     '文件、存储与缓存软件': {'socc-2025-hmfs': (1, 3), 'eurosys-2026-ldc': (1, 4)},
     '模拟器与仿真平台': {'taco-2026-looppoint': (2, 4)},
 }
+
+
+# Supplemental IDs have no canonical fixed-sample row. These are browsing
+# associations only, not additions to catalog/papers.json or coverage totals.
+EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
+    'taco-2026-looppoint': '模拟器与仿真平台',
+    'asplos-2026-pipm': '缓存、地址转换与DRAM系统',
+    'asplos-2026-crest': '分布式协议与协调构件',
+    'ics-2025-fused3s': '矩阵与张量计算内核',
+    'eurosys-2026-ldc': '文件、存储与缓存软件',
+    'socc-2025-hmfs': '文件、存储与缓存软件',
+    'eurosys-2026-fix': '运行时与调度系统',
+    'sosp-2026-xtra': '分布式协议与协调构件',
+}
+
+
+def experimental_links(data):
+    manifest = json.loads((ROOT / 'experimental/figures.json').read_text())
+    cards = (ROOT / 'docs/experimental-figures.md').read_text()
+    targets = {}
+    for fragment, body in re.findall(r'<a id="([^"]+)"></a>\n## 原图卡：(.*?)(?=<a id=|\Z)', cards, re.S):
+        assets = re.findall(r'!\[[^\]]*\]\(../experimental/([^)]*)\)', body)
+        for asset in assets:
+            assert asset not in targets, asset
+            targets[asset] = fragment
+    groups = {p['object_group'] for p in data['papers']}
+    result = defaultdict(dict)
+    for figure in manifest['figures']:
+        pid = figure['source_id']
+        source = manifest['sources'][pid]
+        if pid in data['by_id']:
+            group = data['by_id'][pid]['object_group']
+        else:
+            assert pid in data['supplemental_ids'], pid
+            group = EXPERIMENTAL_SUPPLEMENTAL_GROUPS[pid]
+        assert group in groups, group
+        # Match exact published version, never a title alias or another edition.
+        entries = [f for f in data['assets'] if f['paper_id'] == pid]
+        assert any(f['source_url'] == source['url'] for f in entries), pid
+        assert (ROOT / 'experimental' / figure['asset']).is_file()
+        target = targets[figure['asset']]
+        row = result[group].setdefault(pid, dict(source=source, links=[]))
+        row['links'].append(f"[{figure['figure']}](../docs/experimental-figures.md#{target})")
+    return result
 
 
 def anchor(group):
@@ -29,15 +75,18 @@ def render():
         groups[paper['object_group']].append(paper)
     for figure in data['fixed_entries']:
         figures[figure['paper_id']].append(figure)
+    experiments = experimental_links(data)
     a, b = data['originals'], data['guided']
     lines = ['# 按研究对象找论文和图', '',
              '[返回主页](../README.md) · [完整来源目录](README.md) · [覆盖口径与缺口](../docs/catalog-access-coverage.md)', '',
              'GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build_object_navigation` 生成；分类与具体对象取自 catalog/papers.json，入口复用覆盖报告的数据。', '',
              f"固定样本 {len(data['by_id'])} 个唯一 ID、{len(groups)} 个原始研究对象组：{len(a)} 篇有原图（{len(data['fixed_entries'])} 条），{len(b)} 篇有专门图号导读，重叠 {len(a & b)} 篇，至少一种入口 {len(a | b)} 篇。", '',
              '原图链接在 GitHub 图页直接展示已发布资产；专门导读链接提供原文图号／页码及解读，不等于已收图或全篇完成。样本外补充不进入本页计数。', '',
+             '实验原图按精确论文 ID 和版本接入各组下方，图号直达含图片的读法与署名。样本外实验图单列；不计入上方固定样本原图／导读数字，也不收录仅有原文链接的案例。', '',
              '## 选择研究对象', '']
     for group, papers in groups.items():
-        lines.append(f'- [{group}（{len(papers)} 篇）](#{anchor(group)})')
+        suffix = ' · 含实验原图' if group in experiments else ''
+        lines.append(f'- [{group}（{len(papers)} 篇）](#{anchor(group)}){suffix}')
     for group, papers in groups.items():
         ids = {p['paper_id'] for p in papers}
         n = sum(len(figures[pid]) for pid in ids)
@@ -60,6 +109,19 @@ def render():
                 assert set(numbers) <= entries.keys(), pid
                 links = ' · '.join(f'[F{number}](../gallery/papers/{pid}.md#f{number})' for number in numbers)
                 lines.append(f"- **{cell(entries[numbers[0]]['paper_short'])}**：{links}")
+        for is_fixed, label in ((True, '固定样本实验原图（独立轨道，不改变覆盖口径）'),
+                                (False, '样本外实验原图（不计入固定样本统计）')):
+            rows = {pid: row for pid, row in experiments.get(group, {}).items()
+                    if (pid in data['by_id']) == is_fixed}
+            if not rows:
+                continue
+            lines += ['', '### ' + label, '',
+                      '| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |',
+                      '|---|---|---|']
+            for pid, row in rows.items():
+                source = row['source']
+                links = ' · '.join(row['links'])
+                lines.append(f"| **{cell(source['title'])}**<br>唯一 ID：`{pid}`<br>{cell(source['version'])} | {links} | [已发布机制图](../gallery/papers/{pid}.md) |")
     return '\n'.join(lines) + '\n'
 
 
