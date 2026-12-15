@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ['README.md', 'CONTRIBUTING.md', 'docs/experimental-figures.md', 'docs/design-figures.md']
+FILES = ['README.md', 'CONTRIBUTING.md', 'docs/experimental-figures.md', 'docs/design-figures.md', 'experimental/README.md']
 
 
 def check():
@@ -24,11 +24,15 @@ def check():
             links += 1
     exp = (ROOT / FILES[2]).read_text()
     design = (ROOT / FILES[3]).read_text()
-    assert not re.search(r'!\[', exp), 'Experimental track is source-only'
+    assert len(re.findall(r'!\[', exp)) == 2
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from scripts.validate_experimental_gallery import check as check_experiments
+    check_experiments()
     assert len(re.findall(r'!\[', design)) == 5
     assert len(re.findall(r'^## \d+\.', exp, re.M)) == 7
     assert len(re.findall(r'^## \d+\.', design, re.M)) == 5
-    print(f'Reading tracks: {links} local links/anchors valid; 7 source-only experimental cases; 5 existing-image design cards.')
+    print(f'Reading tracks: {links} local links/anchors valid; 2 experimental images + 7 source-only cases; 5 existing-image design cards.')
 
 
 if __name__ == '__main__':

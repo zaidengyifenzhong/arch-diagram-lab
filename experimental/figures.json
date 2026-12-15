@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "scope": "Experimental figures; excluded from nonexperimental gallery and fixed-sample coverage",
+  "source": {
+    "title": "Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints",
+    "authors": [
+      "Alen Sabu",
+      "Zhantong Qiu",
+      "Harish Patil",
+      "Changxi Liu",
+      "Wim Heirman",
+      "Jason Lowe-Power",
+      "Trevor E. Carlson"
+    ],
+    "version": "25-page ACM TACO 23(1), Article 37, March 2026 extended author manuscript",
+    "doi": "10.1145/3799430",
+    "url": "https://github.com/alenks/alenks.github.io/blob/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf",
+    "git_blob": "571fa9ff4d9abcd7455bc3fd79555f1ed1fe4a24",
+    "bytes": 2321166,
+    "sha256": "3fd534206680a9e1772b708d84bf5e5b2b66e1902150cd1fa9a340eb9e9e36bc",
+    "license_evidence": "Printed CC BY 4.0 notice on physical page 1; copyright 2026 owner/authors.",
+    "modifications": "Whole figure cropped and rasterized at 400 dpi; caption excluded; no redrawing or recoloring.",
+    "provenance_type": "pdf_crop"
+  },
+  "figures": [
+    {
+      "id": "taco-2026-looppoint-f5",
+      "figure": "F5",
+      "physical_page": 17,
+      "asset": "assets/taco-2026-looppoint-F5.png",
+      "sha256": "160191e5d7dbc619749bbfd748659d1c4248021b1209ea91e75f29c2c60c9b2d",
+      "width": 2218,
+      "height": 734,
+      "crop_box_pdf_points": [
+        44,
+        76,
+        443,
+        208
+      ],
+      "dpi": 400,
+      "license": "CC-BY-4.0",
+      "review": "Full panels, axes, legends and panel labels retained; caption and adjacent figures excluded. Page, caption and cropped image reviewed; no figure-specific third-party credit or license exception found."
+    },
+    {
+      "id": "taco-2026-looppoint-f8",
+      "figure": "F8",
+      "physical_page": 18,
+      "asset": "assets/taco-2026-looppoint-F8.png",
+      "sha256": "27b6c058515a78a8fe044511dc40516ec86d50c996fcd114910a0c3bab440266",
+      "width": 2218,
+      "height": 540,
+      "crop_box_pdf_points": [
+        44,
+        76,
+        443,
+        173
+      ],
+      "dpi": 400,
+      "license": "CC-BY-4.0",
+      "review": "Full panels, axes, legends and panel labels retained; caption and adjacent figures excluded. Page, caption and cropped image reviewed; no figure-specific third-party credit or license exception found."
+    }
+  ]
+}
