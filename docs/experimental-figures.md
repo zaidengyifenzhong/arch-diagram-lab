@@ -24,7 +24,7 @@
 
 | **绝对耗时下降，比值也一定下降吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F9.png" alt="Fix F9：同一扇出扫描的对数执行时间和相对 Fixpoint 的 slowdown" width="260">](../experimental/assets/eurosys-2026-fix-F9.png)<br>[读法](#fix-f9) · [署名](../experimental/README.md#fix-f9) | **时延分桶，堆叠的是概率吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F13.png" alt="vCXLGen F13：按时延区间和读写类型分解归一化 LLC 累积周期" width="260">](../experimental/assets/asplos-2026-vcxlgen-F13.png)<br>[读法](#vcxlgen-f13) · [署名](../experimental/README.md#vcxlgen-f13) |
 
-[从配对误差开始](#looppoint-f5) · [参数敏感性](#pipm-f15) · [时延分解](#crest-f14) · [因素分析](#crest-f15) · [逐 SM 对比](#fused3s-f7) · [端到端与局部](#fused3s-f8)
+[先判断横轴是不是时间](#parameter-or-time) · [从配对误差开始](#looppoint-f5) · [参数敏感性](#pipm-f15) · [时延分解](#crest-f14) · [因素分析](#crest-f15) · [逐 SM 对比](#fused3s-f7) · [端到端与局部](#fused3s-f8)
 
 <a id="按问题选图"></a>
 <a id="choose-by-data"></a>
@@ -61,6 +61,25 @@
 | 两个百分比能否连接 | [Virtuoso F19/F20：不同分母](#normalization) |
 
 **尚无直接原图示例：** 请求尾延迟 CDF／箱线／小提琴、热图和以时间为横轴的时间序列。单个分位数、样本最大值、逐 SM 柱或文件规模曲线均不能替代这些类型；不会为填分类而重绘或改名。
+
+<a id="parameter-or-time"></a>
+### 选图练习：多个参数结果，还是一次运行随时间变化？
+
+先打开本页已有的 **[LDC F8 完整图](#ldc-f8)** 与 **[F10 完整图](#ldc-f10)**（同一 18 页作者稿，物理 p10／p11）。不看答案，分别找出横轴改变的量，再判断能否回答“系统启动后多久稳定”。
+
+| 原图中的轴 | 一项观测表示什么 | 适合回答的问题 |
+|---|---|---|
+| F8(a–c)：Write Percentage (%) | 指定写入比例下，各系统的覆盖率、吞吐或命中率；三个纵轴口径不同 | 改变读写混合后，系统表现如何？ |
+| F8(d)：write／read | 固定 50% 写入条件下，两类操作的时延（μs） | 同一条件下，读与写的代价是否相同？ |
+| F10：Cache size (%) | 指定每副本缓存容量下的吞吐（Mops/s）；LDC 线是固定 20% 缓存的参照 | 要达到相同吞吐，需要多少缓存？ |
+
+<details><summary>答案：画折线，并不会让横轴变成时间</summary>
+
+这两图都不能回答“启动后多久稳定”。F8 的 1%、5%、50% 是实验条件，不是同一次运行的三个时刻；F10 的连线组织容量扫描结果，不表示运行中按这些点逐步扩容。也不能用 F8 的写入比例与 F10 的缓存比例对齐——单位同为百分比，分母却不同。
+
+如果你的数据实际是同一次运行按时间采集的吞吐，另画时间序列：横轴注明相对哪个事件的经过时间，纵轴说明每个采样窗口内的操作数／秒，并标出窗口长度、预热和负载切换。若是多次运行，保留运行编号或说明聚合方法，不能把不同配置的均值拼成一条时间轨迹。这里是读者的数据组织建议，**不是论文已报告的新实验**。
+
+</details>
 
 <a id="looppoint-f5"></a>
 ## 原图卡：同一工作负载，如何配对误差？
@@ -265,6 +284,8 @@ Exp#5 明确 localized execution 与 parallel commits 为正确性必须一起�
 
 ![LDC F10：zipf 与 hotspot 工作负载下 OrigCache 缓存容量曲线，与 LDC 20% 缓存的吞吐水平线相交](../experimental/assets/eurosys-2026-ldc-F10.png)
 
+[与 F8 对照：先辨认横轴](#parameter-or-time)。
+
 **LDC，18 页 EuroSys 2026 作者发布稿，F10，物理 p11，§5.3.2。** [精确来源、署名与许可](../experimental/README.md#ldc-f10)。Twig-kv、5 个副本，横轴是**每个副本缓存大小占数据集的百分比**，纵轴是吞吐 Mops/s。§5 的系统实验平台与后文真实 trace 的模拟器不同；这里不是模拟吞吐曲线。
 
 **先问：** 两条 LDC 水平线为什么没有随横轴增加？图中 3.5× 和 4.35× 是吞吐加速比吗？
@@ -327,6 +348,8 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 **可直接看原图** · [返回选图索引](#按问题选图)
 
 ![LDC F8 完整四面板：覆盖率、吞吐、本地及远程命中率、读写时延](../experimental/assets/eurosys-2026-ldc-F8.png)
+
+[与 F10 对照：先辨认横轴](#parameter-or-time)。
 
 **LDC，18 页 EuroSys 2026 作者发布稿，F8，物理 p10；§5.2 延续到 p11。** [精确来源与署名](../experimental/README.md#ldc-f8)。Twig-kv 的 zipfian 混合读写实验，每副本缓存为数据集的 33.3%；比较 OrigCache、移除 tiny queue 的 LDC-no-tq 与 LDC。LDC 从缓存中划出 0.01% 给 tiny queue，主缓存因此略小，并非额外免费空间。
 
