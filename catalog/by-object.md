@@ -73,7 +73,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **Fix: externalizing network I/O in serverless computing**<br>唯一 ID：`eurosys-2026-fix`<br>16-page EuroSys 2026 author-published proceedings PDF | [F7](../docs/experimental-figures.md#fix-f7) · [F9](../docs/experimental-figures.md#fix-f9) | [已发布机制图](../gallery/papers/eurosys-2026-fix.md) |
+| **Fix: externalizing network I/O in serverless computing**<br>唯一 ID：`eurosys-2026-fix`<br>16-page EuroSys 2026 author-published proceedings PDF | [F7](../docs/experimental-figures.md#fix-f7) · [F9](../docs/experimental-figures.md#fix-f9) · [F8](../docs/experimental-figures.md#fix-f8) | [已发布机制图](../gallery/papers/eurosys-2026-fix.md) |
 
 <a id="object-模拟器与仿真平台"></a>
 

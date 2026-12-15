@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **20 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F9、XTRA F9、vCXLGen F13、Assassyn F17、ReDON F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **21 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F8/F9、XTRA F9、vCXLGen F13、Assassyn F17、ReDON F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／209 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -48,6 +48,7 @@
 | **总时延花在哪些阶段？**<br>[<img src="../experimental/assets/asplos-2026-crest-F14.png" alt="CREST F14：平均时延堆叠" width="260">](../experimental/assets/asplos-2026-crest-F14.png)<br>[读法](#crest-f14) · [署名](../experimental/README.md#crest-f14) | **逐步加入机制，是否都受益？**<br>[<img src="../experimental/assets/asplos-2026-crest-F15.png" alt="CREST F15：增量配置因素分析" width="260">](../experimental/assets/asplos-2026-crest-F15.png)<br>[读法](#crest-f15) · [署名](../experimental/README.md#crest-f15) |
 | **工作在各个 SM 上均衡吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F7.png" alt="Fused3S F7：逐 SM 活动时间前后对照" width="260">](../experimental/assets/ics-2025-fused3s-F7.png)<br>[读法](#fused3s-f7) · [署名](../experimental/README.md#fused3s-f7) | **局部加速为何不等于整模型加速？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F8.png" alt="Fused3S F8：端到端比值与内核时间占比" width="260">](../experimental/assets/ics-2025-fused3s-F8.png)<br>[读法](#fused3s-f8) · [署名](../experimental/README.md#fused3s-f8) |
 | **缓存覆盖相近，吞吐为何不同？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F8.png" alt="LDC F8：覆盖、吞吐、命中率及固定写比例下的读写时延" width="260">](../experimental/assets/eurosys-2026-ldc-F8.png)<br>[读法](#ldc-f8) · [署名](../experimental/README.md#ldc-f8) | **时延分桶，堆叠的是概率吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F13.png" alt="vCXLGen F13：按时延区间和读写类型分解归一化 LLC 累积周期" width="260">](../experimental/assets/asplos-2026-vcxlgen-F13.png)<br>[读法](#vcxlgen-f13) · [署名](../experimental/README.md#vcxlgen-f13) |
+| **较短的柱，完成了同样的工作吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F8.png" alt="Fix F8：单机 I/O 外置对照与集群任务时间分解，Pheromone 仅含 map 阶段" width="260">](../experimental/assets/eurosys-2026-fix-F8.png)<br>[读法](#fix-f8) · [署名](../experimental/README.md#fix-f8) | 比较前先确认每根柱的任务边界；没有分解不表示某阶段耗时为零。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -79,6 +80,7 @@
 | 按时延区间分类的事务累积周期 | 分桶贡献而非概率？标明累积量、参照和区间阈值 | [vCXLGen F13：LLC 周期分桶](#vcxlgen-f13) |
 | 分组配置的参数量与训练／测试准确率 | 两种单位怎样同图对照？先认双轴与对数刻度 | [ReDON F11：参数共享取舍](#redon-f11) |
 | 同一设计配置的性能与硬件成本 | 收益是否值得成本？性能分组，成本组成与总量分开标注 | [Assassyn F17：CPU 配置取舍](#assassyn-f17) |
+| 带阶段缺失标注的多系统执行时间 | 较短是否因为少计了工作？保留完成范围与缺测说明 | [Fix F8：完整任务与 map-only](#fix-f8) |
 | 同一总时延中的各阶段耗时 | 时间花在哪里？同口径可加的部分堆叠 | [CREST F14：时延分解](#crest-f14) |
 | 逐步加入机制后的配置结果 | 哪一步改变结果？明确累加配置，勿称独立消融 | [CREST F15：因素分析](#crest-f15) |
 | 每个 SM 的活动时间 | 工作分配是否均衡？保留实例编号逐项比较 | [Fused3S F7：逐 SM 对照](#fused3s-f7) |
@@ -527,6 +529,27 @@ SmallBank 中 Motor 在高偏斜处缺点；§5.3 报告其在 θ 超过 0.9 时
 横轴按共享组 p×q 分区，每区再比较感知层到调制层的设置。它是不同配置的对照，不是同一次执行的时间，也不是训练轮次。图注将层设置关联到 F9；不将连接线读作配置之间的实际演化或因果。
 
 画自己的图时，若双轴会遮蔽单位，可将成本与准确率拆成共享配置轴的上下两图；训练与测试应保留独立图例，不能只展示更高的训练准确率。此图不提供尾延迟、误差区间或实体光学芯片的运行速度。机制背景可回 [ReDON F5 参数共享原图](../gallery/papers/todaes-2026-redon.md#f5)。
+
+</details>
+
+<a id="fix-f8"></a>
+## 原图卡：同图中的柱，是否都完成了同一任务？
+
+**可直接看原图** · [返回选图索引](#按问题选图)
+
+![Fix F8：左侧单机请求批次，右侧不同系统的集群任务时间及组成；Pheromone 明示仅 map 阶段](../experimental/assets/eurosys-2026-fix-F8.png)
+
+**Fix，16 页 EuroSys 2026 作者固定会议稿，F8，物理 p12；方法见 p11。** [来源与署名](../experimental/README.md#fix-f8)。**问题／数据 → 选图：** 比较 I/O 外置与数据局部性的作用，既保留整任务时间，也分解 user、system、I/O and waiting；对无法完整测量的系统，直接标出缺失的阶段。
+
+**先问：** 灰色 Pheromone 柱可以直接与其他完整任务时间排快慢吗？没有彩色分解是否表示不等待 I/O？
+
+<details><summary>答案与比较边界</summary>
+
+不能。F8(b) 是统计 984 个 100 MiB 分片中三字符片段出现次数的任务，横轴是系统／配置，纵轴是执行秒数，不是一次运行的时间序列。Pheromone 的柱明确标为 `map phase only`；正文说明 reduce 阶段未能运行，且其组件的 CPU 活动使作者无法准确记录分解。灰柱不等于没有等待，也不能把 map-only 当作完整 map＋reduce 的端到端结果。其他配置的端到端结果平均 16 次，Pheromone 的 map 阶段平均 5 次。
+
+F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，网络存储响应时间设为 150 ms；表中的毫秒与 tasks/s 不能直接接到 (b) 的秒数。两面板用于解释相关机制，但不是同一实验的两种单位。
+
+**可复用画法：** 对缺阶段或缺分解的对照，保留醒目的文字标注并说明测量边界；不要补零、伪造堆叠或把该柱并入完整任务的排名。此图不是延迟分布，也不能从柱高单独推出某一个机制的普遍收益。
 
 </details>
 

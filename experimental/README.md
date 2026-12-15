@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、20 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、21 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -245,3 +245,16 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 首页可见 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，Copyright 2026 owner/authors。核查首页、物理 p11–12、F11 图注及 §4.2.4，未发现此图的第三方图材或单图许可例外；本记录不授予训练数据许可，不表示作者背书。
 
 修改：432 dpi 完整裁切栅格化，保留四组配置、双轴、图例与全部标签；去除图注和正文，不重绘、不改色。最终裁图已目视核查；不上传 PDF，不运行实验。
+
+<a id="fix-f8"></a>
+## Fix F8：时间分解与不完整比较范围
+
+[原文物理 p12](https://raw.githubusercontent.com/yhdengh/yhdengh.github.ioa9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=12) · [读法](../docs/experimental-figures.md#fix-f8)
+
+![Fix F8 完整双面板](assets/eurosys-2026-fix-F8.png)
+
+署名：Yuhan Deng、Akshay Srivatsan、Sebastian Ingino、Francis Chua、Yasmine Mitchell、Matthew Vilaysack、Keith Winstein。*Fix: externalizing network I/O in serverless computing*，EuroSys 2026，[DOI 10.1145/3767295.3769387](https://doi.org/10.1145/3767295.3769387)。[作者固定 Git 稿](https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf)，16 页、1,086,084 字节；blob `e0850a798517208e74c585615359abaa15a5480c`；源 SHA-256 `e873108d7db61e45fbf9b2510e8aabdd8db100e23edb74645adfe09642486464`。
+
+首页印有 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，2026 owner/authors。核查首页、p11 方法、p12 图注及最终裁图，未发现 F8 的第三方图材署名或单图许可例外；基准输入的来源不表示本项目分发其数据，无作者背书含义。
+
+修改：360 dpi 完整裁切栅格化，保留 (a)/(b)、坐标、图例、全部系统名称与 map-only 标注，去除图注、邻近 Table 2 与 F9，不重绘不改色；未上传 PDF，未执行实验。

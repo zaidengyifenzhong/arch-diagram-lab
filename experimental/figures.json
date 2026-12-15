@@ -381,6 +381,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact source hash, size and existing Git provenance match. Copyright page, p11 section 4.2.4, p12 caption and final crop inspected. No figure-specific third-party credit, external image or license exception found. Complete grouped labels, both axes and legends retained. Accuracy and parameter counts, not a time series or physical power measurement."
+    },
+    {
+      "id": "eurosys-2026-fix-f8",
+      "source_id": "eurosys-2026-fix",
+      "figure": "F8",
+      "physical_page": 12,
+      "asset": "assets/eurosys-2026-fix-F8.png",
+      "sha256": "a401f69b52cae6087c1cb4ddfd19aec0e8ccf9822d658116aed107c5772c779c",
+      "width": 2630,
+      "height": 585,
+      "crop_box_pdf_points": [
+        54,
+        68,
+        580,
+        185
+      ],
+      "dpi": 360,
+      "license": "CC-BY-4.0",
+      "review": "Exact source hash matches existing verified author Git PDF. Copyright page, p11 methodology, p12 caption and final crop visually inspected. No third-party graphics credit or figure-specific exception found; benchmark input provenance does not imply redistribution of its data. Both panels, labels, legends and map-phase-only qualification retained; caption and adjacent Table 2/F9 excluded."
     }
   ],
   "sources": {
