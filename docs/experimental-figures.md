@@ -2,12 +2,12 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **7 张实验原图（LoopPoint F5/F8、PIPM F15、CREST F14/F15、Fused3S F7/F8）**，另保留 **7 个原文链接案例**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **8 张实验原图（LoopPoint F5/F8/F11、PIPM F15、CREST F14/F15、Fused3S F7/F8）**，另保留 **7 个原文链接案例**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／208 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
 <a id="browse-experiments"></a>
-## 先看图：七张已收录原图
+## 先看图：八张已收录原图
 
 点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。缩略图只用于选图，密集坐标请打开原图放大。这里均为真实已收图片；[仅有原文链接的七例](#source-only-cases)放在全部原图之后。
 
@@ -16,7 +16,7 @@
 | **同一负载，误差怎样配对？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F5.png" alt="LoopPoint F5：两个核模型下的绝对百分比误差" width="260">](../experimental/assets/taco-2026-looppoint-F5.png)<br>[读法](#looppoint-f5) · [署名](../experimental/README.md#f5) | **三个指标为何用不同单位？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F8.png" alt="LoopPoint F8：周期百分比误差与 MPKI 绝对差" width="260">](../experimental/assets/taco-2026-looppoint-F8.png)<br>[读法](#looppoint-f8) · [署名](../experimental/README.md#f8) |
 | **带宽变化，收益怎样变化？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F15.png" alt="PIPM F15：三档带宽下归一化 IPC" width="260">](../experimental/assets/asplos-2026-pipm-F15.png)<br>[读法](#pipm-f15) · [署名](../experimental/README.md#pipm-f15) | **总时延花在哪些阶段？**<br>[<img src="../experimental/assets/asplos-2026-crest-F14.png" alt="CREST F14：平均时延堆叠" width="260">](../experimental/assets/asplos-2026-crest-F14.png)<br>[读法](#crest-f14) · [署名](../experimental/README.md#crest-f14) |
 | **逐步加入机制，是否都受益？**<br>[<img src="../experimental/assets/asplos-2026-crest-F15.png" alt="CREST F15：增量配置因素分析" width="260">](../experimental/assets/asplos-2026-crest-F15.png)<br>[读法](#crest-f15) · [署名](../experimental/README.md#crest-f15) | **工作在各个 SM 上均衡吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F7.png" alt="Fused3S F7：逐 SM 活动时间前后对照" width="260">](../experimental/assets/ics-2025-fused3s-F7.png)<br>[读法](#fused3s-f7) · [署名](../experimental/README.md#fused3s-f7) |
-| **局部加速为何不等于整模型加速？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F8.png" alt="Fused3S F8：端到端比值与内核时间占比" width="260">](../experimental/assets/ics-2025-fused3s-F8.png)<br>[读法](#fused3s-f8) · [署名](../experimental/README.md#fused3s-f8) | **尚待补图的类型**<br>请求时延 CDF／尾部、热图目前只有[原文案例](#source-only-cases)，不把逐 SM 柱图当作请求分布。 |
+| **局部加速为何不等于整模型加速？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F8.png" alt="Fused3S F8：端到端比值与内核时间占比" width="260">](../experimental/assets/ics-2025-fused3s-F8.png)<br>[读法](#fused3s-f8) · [署名](../experimental/README.md#fused3s-f8) | **误差与模拟加速能否互相替代？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F11.png" alt="LoopPoint F11：预测误差、串行与并行指令缩减加速三个面板" width="260">](../experimental/assets/taco-2026-looppoint-F11.png)<br>[读法](#looppoint-f11) · [署名](../experimental/README.md#looppoint-f11) |
 
 [从配对误差开始](#looppoint-f5) · [参数敏感性](#pipm-f15) · [时延分解](#crest-f14) · [因素分析](#crest-f15) · [逐 SM 对比](#fused3s-f7) · [端到端与局部](#fused3s-f8)
 
@@ -140,6 +140,25 @@ Exp#5 明确 localized execution 与 parallel commits 为正确性必须一起�
 </details>
 
 **可复用建议：** 逐步加入机制时明确依赖关系和累积配置，并同时报告退步的条件；需要独立贡献时才设计可成立的单项对照。原图误差棒完整保留，但本轮在图注和可检索正文中未定位其统计定义，不能擅称标准差或置信区间，也不能仅凭重叠判断显著性。
+
+<a id="looppoint-f11"></a>
+## 原图卡：预测得准，是否就模拟得快？
+
+[![LoopPoint F11：NPB class A 八线程 full-system 的误差、串行与并行加速三个面板](../experimental/assets/taco-2026-looppoint-F11.png)](../experimental/assets/taco-2026-looppoint-F11.png)
+
+**LoopPoint，25 页 TACO 2026 扩展作者稿，F11，物理 p20，§7.3 跨 p19–20。** [精确原页与署名](../experimental/README.md#looppoint-f11)。同一组 NPB class A、8线程 full-system 实验；图例区分 arm/x86 模拟配置，不是两台实体机器的性能排名。
+
+**先问：** (a) 柱越低与 (c) 柱越高是在改善同一指标吗？并行加速的 100 倍可以写成“实测墙钟缩短100倍”吗？
+
+<details><summary>答案与可复用画法</summary>
+
+(a) 是相对完整基线模拟的绝对运行时间预测误差（%）；(b)/(c) 是详细模拟指令量减少所形成的串行／并行加速口径。正文对本实验明确按需详细模拟的指令数缩减计算，不能把它改写为实测宿主墙钟加速，也不是目标 CPU 的 IPC 提升。§7.2 的并行定义假设足够资源同时执行各代表区间；图中没有给出包含准备、预热和调度开销的端到端耗时账。
+
+三个面板共享负载名称，却不共享单位或尺度：(a) 百分比，(b) 线性加速倍数，(c) 对数加速轴。不能跨面板按像素高度比较。误差小不自动意味着采样少；§7.3 解释 class A 可发现的区间较少，部分负载代表区间数有限，因此准确性和加速都需要单独报告。
+
+</details>
+
+**可复用建议：** 把“准确性”和“工作量／时间收益”并列，逐面板写出参照和是否实测。需要证明实际节省时间时另测宿主端到端耗时，不能让误差图或理论加速代替。这里不是把已有 [F5](#looppoint-f5) 的 SPEC CPU2017 train 实验换个画法；工作负载与模拟模式不同。
 
 <a id="按问题选图"></a>
 <a id="source-only-cases"></a>

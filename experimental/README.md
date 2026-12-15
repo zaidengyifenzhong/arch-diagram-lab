@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 4 篇、7 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的四份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 4 篇、8 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的四份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -86,3 +86,14 @@ Copyright 2025 held by owner/authors；物理 p1 为 [CC BY 4.0](https://creativ
 署名：Zitong Li、Aparna Chandramowlishwaran，*Fused3S: Fast Sparse Attention on Tensor Cores*，ICS 2025，DOI 10.1145/3721145.3730430。与 [F7 来源记录](#fused3s-f7)为同一精确 15 页会议 Git PDF（同一 commit、blob 和 SHA-256）。Copyright 2025 owner/authors；首页 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 通知，无作者背书含义。
 
 本轮独立查看 p13 四面板、图注和 §4.4，未发现 F8 的第三方图材信用或图级许可例外。修改：360 dpi 完整裁切，保留所有子图、子图说明、OOM、运行时间标注及图例；排除主图注与下方正文，不重绘、不改色。最终裁图已目视核验。源 PDF 不上传，不声称复现；图片哈希与裁框记入独立清单。
+
+<a id="looppoint-f11"></a>
+## LoopPoint F11：预测误差与模拟工作量加速
+
+[原文物理 p20](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=20) · [读图练习](../docs/experimental-figures.md#looppoint-f11)
+
+![LoopPoint F11 完整三面板](assets/taco-2026-looppoint-F11.png)
+
+署名：Alen Sabu、Zhantong Qiu、Harish Patil、Changxi Liu、Wim Heirman、Jason Lowe-Power、Trevor E. Carlson。*Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints*，ACM TACO 23(1)，Article 37，2026，DOI 10.1145/3799430。与本页 [F5/F8](#f5) 使用同一固定作者 Git 文件与源哈希，25 页扩展版。Copyright 2026 owner/authors；首页 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，无作者背书含义。
+
+本轮核对 p20 全页、F11 图注、§7.3 及最终裁图，未见 F11 图级第三方署名或许可例外。修改：432 dpi 裁出完整三面板，保留全部坐标、图例及子图标签，排除图注、F12与正文，不重绘、不改色；该图独立 DPI 以清单记录为准。PDF 不上传，实验未复现。

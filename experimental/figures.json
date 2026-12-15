@@ -134,6 +134,25 @@
       "dpi": 360,
       "license": "CC-BY-4.0",
       "review": "Exact previously verified ICS proceedings source. Physical page 13, all four panels, main caption and section 4.4 reviewed; no figure-specific third-party credit/exception found. Complete axes, OOM labels, runtime labels, legends and panel explanations preserved; main caption and adjacent prose excluded."
+    },
+    {
+      "id": "taco-2026-looppoint-f11",
+      "source_id": "taco-2026-looppoint",
+      "figure": "F11",
+      "physical_page": 20,
+      "asset": "assets/taco-2026-looppoint-F11.png",
+      "sha256": "ca99d5ebaf8e9db56138fbcf67e497ec0557d2b1d766c7b12159f4a335f6c797",
+      "width": 2382,
+      "height": 402,
+      "crop_box_pdf_points": [
+        45,
+        78,
+        442,
+        145
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact TACO author PDF; full physical page 20, figure/caption and section 7.3 reviewed. No third-party figure credit or exception found for F11. All three panels, legends, axis labels and panel labels retained; neighboring F12 and prose excluded. Figure-specific rasterization is 432 dpi."
     }
   ],
   "sources": {
