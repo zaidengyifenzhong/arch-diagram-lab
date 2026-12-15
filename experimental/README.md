@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 4 篇、9 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的四份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 4 篇、10 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的四份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -108,3 +108,14 @@ Copyright 2025 held by owner/authors；物理 p1 为 [CC BY 4.0](https://creativ
 署名：Alen Sabu、Zhantong Qiu、Harish Patil、Changxi Liu、Wim Heirman、Jason Lowe-Power、Trevor E. Carlson。*Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints*，TACO 23(1)，Article 37，2026，DOI 10.1145/3799430。使用 [F5/F8 来源记录](#f5)的同一固定作者 Git 文件、blob 与 SHA-256，25页扩展版。Copyright 2026 owner/authors；[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 印刷通知在首页，无作者背书含义。
 
 本轮核对图、图注、§7.4.1和最终裁图，未见 F12 图级第三方署名或许可例外。修改：432 dpi 裁出完整图，保留全部系列、坐标、负载和 geomean，排除相邻 F11、图注与正文，不重绘、不改色。正文的模拟 runtime 与硬件 CPI 计算说明分别保留；不主张已经复现实验。PDF 不上传。
+
+<a id="pipm-f16"></a>
+## PIPM F16：本地重映射缓存容量敏感性
+
+[原文物理 p12](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=12) · [读图练习](../docs/experimental-figures.md#pipm-f16)
+
+![PIPM F16 完整容量敏感性图](assets/asplos-2026-pipm-F16.png)
+
+署名：Gangqi Huang、Heiner Litz、Yuanchao Xu，*PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory*，ASPLOS 2026，DOI 10.1145/3779212.3790203。与 [F15 来源记录](#pipm-f15)使用同一精确 16 页作者 Git PDF、blob 和 SHA-256。Copyright 2026 owner/authors；首页 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 通知，无作者背书含义。
+
+本轮核对源哈希、首页许可、p12 全页、图注、§5.4.3 和最终裁图，未见 F16 的第三方图材署名或图级许可例外。修改：360 dpi 完整裁切，保留三组图例、全部负载、Avg. 和截断纵轴，排除 F17、图注及正文；不重画、不改色。PDF 不上传，实验未复现。裁框和图片哈希见独立清单。

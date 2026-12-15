@@ -2,12 +2,12 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **9 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15、CREST F14/F15、Fused3S F7/F8）**，另保留 **7 个原文链接案例**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **10 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8）**，另保留 **7 个原文链接案例**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／208 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
 <a id="browse-experiments"></a>
-## 先看图：九张已收录原图
+## 先看图：十张已收录原图
 
 点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。缩略图只用于选图，密集坐标请打开原图放大。这里均为真实已收图片；[仅有原文链接的七例](#source-only-cases)放在全部原图之后。
 
@@ -17,7 +17,7 @@
 | **带宽变化，收益怎样变化？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F15.png" alt="PIPM F15：三档带宽下归一化 IPC" width="260">](../experimental/assets/asplos-2026-pipm-F15.png)<br>[读法](#pipm-f15) · [署名](../experimental/README.md#pipm-f15) | **总时延花在哪些阶段？**<br>[<img src="../experimental/assets/asplos-2026-crest-F14.png" alt="CREST F14：平均时延堆叠" width="260">](../experimental/assets/asplos-2026-crest-F14.png)<br>[读法](#crest-f14) · [署名](../experimental/README.md#crest-f14) |
 | **逐步加入机制，是否都受益？**<br>[<img src="../experimental/assets/asplos-2026-crest-F15.png" alt="CREST F15：增量配置因素分析" width="260">](../experimental/assets/asplos-2026-crest-F15.png)<br>[读法](#crest-f15) · [署名](../experimental/README.md#crest-f15) | **工作在各个 SM 上均衡吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F7.png" alt="Fused3S F7：逐 SM 活动时间前后对照" width="260">](../experimental/assets/ics-2025-fused3s-F7.png)<br>[读法](#fused3s-f7) · [署名](../experimental/README.md#fused3s-f7) |
 | **局部加速为何不等于整模型加速？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F8.png" alt="Fused3S F8：端到端比值与内核时间占比" width="260">](../experimental/assets/ics-2025-fused3s-F8.png)<br>[读法](#fused3s-f8) · [署名](../experimental/README.md#fused3s-f8) | **误差与模拟加速能否互相替代？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F11.png" alt="LoopPoint F11：预测误差、串行与并行指令缩减加速三个面板" width="260">](../experimental/assets/taco-2026-looppoint-F11.png)<br>[读法](#looppoint-f11) · [署名](../experimental/README.md#looppoint-f11) |
-| **模拟与真机验证，比较的是哪种误差？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F12.png" alt="LoopPoint F12：模拟与 Broadwell、Skylake 上的 ROI 抽样预测误差" width="260">](../experimental/assets/taco-2026-looppoint-F12.png)<br>[读法](#looppoint-f12) · [署名](../experimental/README.md#looppoint-f12) | **尚待补图**<br>请求时延 CDF／尾部与热图目前仍是[原文链接案例](#source-only-cases)，不计入直接原图。 |
+| **模拟与真机验证，比较的是哪种误差？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F12.png" alt="LoopPoint F12：模拟与 Broadwell、Skylake 上的 ROI 抽样预测误差" width="260">](../experimental/assets/taco-2026-looppoint-F12.png)<br>[读法](#looppoint-f12) · [署名](../experimental/README.md#looppoint-f12) | **有限容量离理想缓存还有多远？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F16.png" alt="PIPM F16：三档本地重映射缓存相对无限容量的性能" width="260">](../experimental/assets/asplos-2026-pipm-F16.png)<br>[读法](#pipm-f16) · [署名](../experimental/README.md#pipm-f16) |
 
 [从配对误差开始](#looppoint-f5) · [参数敏感性](#pipm-f15) · [时延分解](#crest-f14) · [因素分析](#crest-f15) · [逐 SM 对比](#fused3s-f7) · [端到端与局部](#fused3s-f8)
 
@@ -179,6 +179,23 @@ Exp#5 明确 localized execution 与 parallel commits 为正确性必须一起�
 </details>
 
 **可复用建议：** 同一任务的两种验证方法可按负载并列，但图例必须同时标方法和平台，正文列出各自参照。误差相近仅支持该问题下的验证结果，不能替代性能、精度或速度的另一种评价。与 [F11](#looppoint-f11) 的 NPB full-system 实验也不是同一组样本。
+
+<a id="pipm-f16"></a>
+## 原图卡：有限缓存离理想性能还有多远？
+
+![PIPM F16：256KB、512KB、1MB 本地重映射缓存，以无限容量为参照的逐工作负载性能](../experimental/assets/asplos-2026-pipm-F16.png)
+
+**PIPM，16 页 ASPLOS 2026 作者发布稿，F16，物理 p12，§5.4.3。** [精确来源与署名](../experimental/README.md#pipm-f16)。这是论文模拟方法下的容量敏感性，不是真机吞吐测量；横轴是工作负载，三组柱表示每台主机的 local remapping cache 容量。
+
+**先问：** 柱达到 0.9 意味着什么？它是否与 [F15](#pipm-f15) 的 0.9 使用同一个分母？能按可见柱长算性能比例吗？
+
+<details><summary>答案与可复用画法</summary>
+
+这里每个负载都以其无限本地重映射缓存的理想性能归一化，0.9 表示该参照的 90%；F15 的参照是 Native CXL-DSM，两图不能直接串接比值。三档容量在同一负载内比较，末尾 Avg. 不替代逐项差异。正文指出本地表查找在本地内存访问的关键路径上，因此缓存容量是有意义的设计参数；此图没有给出硅面积测量。
+
+纵轴从 0.5 开始，标出的 0.5→0.8 跨度大于 0.8→0.9，不能按印刷刻度标签的个数或从图底起的柱长算百分比。复用这种图形时，应明确理想基线与截断轴；若问题是“还损失多少”，可另用文字报告距 1 的差值，避免将柱长误当性能本身。此图也不是请求时延分布。
+
+</details>
 
 <a id="按问题选图"></a>
 <a id="source-only-cases"></a>
