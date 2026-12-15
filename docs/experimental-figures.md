@@ -102,6 +102,7 @@
 | 同一设计配置的性能与硬件成本 | 收益是否值得成本？性能分组，成本组成与总量分开标注 | [Assassyn F17：CPU 配置取舍](#assassyn-f17) |
 | 带阶段缺失标注的多系统执行时间 | 较短是否因为少计了工作？保留完成范围与缺测说明 | [Fix F8：完整任务与 map-only](#fix-f8) |
 | 同一总时延中的各阶段耗时 | 时间花在哪里？同口径可加的部分堆叠 | [CREST F14：时延分解](#crest-f14) |
+| 同一系统移除一个组件的配置对照 | 固定负载与总资源，说明移除如何改变行为及资源划分 | [LDC F8：tiny queue 对照](#component-controls) |
 | 逐步加入机制后的配置结果 | 哪一步改变结果？明确累加配置，勿称独立消融 | [CREST F15：因素分析](#crest-f15) |
 | 每个 SM 的活动时间 | 工作分配是否均衡？保留实例编号逐项比较 | [Fused3S F7：逐 SM 对照](#fused3s-f7) |
 | 端到端比值与局部时间占比 | 局部变快为何不等于整体变快？分开分母和 OOM | [Fused3S F8：整体与局部](#fused3s-f8) |
@@ -122,7 +123,7 @@
 | 空间位置上的数值差异 | [RUPlace F5：热图](#heatmap) |
 | 两个百分比能否连接 | [Virtuoso F19/F20：不同分母](#normalization) |
 
-**尚无直接原图示例：** 请求尾延迟 CDF／箱线／小提琴、热图和以时间为横轴的时间序列。单个分位数、样本最大值、逐 SM 柱或文件规模曲线均不能替代这些类型；不会为填分类而重绘或改名。
+**尚无直接原图示例：** 请求尾延迟 CDF／箱线／小提琴、热图。已有 [LoopPoint F3 时间序列](#looppoint-f3)，不是请求时延分布。单个分位数、样本最大值、逐 SM 柱或文件规模曲线均不能替代这些类型；不会为填分类而重绘或改名。
 
 <a id="parameter-or-time"></a>
 ### 选图练习：多个参数结果，还是一次运行随时间变化？
@@ -161,6 +162,18 @@
 </details>
 
 [返回选图索引](#choose-by-data)
+
+<a id="component-controls"></a>
+### 已有原图：组件移除与逐步添加，别混成一个“消融”标签
+
+[直接打开 LDC F8](../experimental/assets/eurosys-2026-ldc-F8.png) · [F8 图卡与署名](#ldc-f8) · [直接打开 CREST F15](../experimental/assets/asplos-2026-crest-F15.png) · [F15 图卡与署名](#crest-f15)
+
+| 对照 | 要固定／交代的条件 | 可支持的解释边界 |
+|---|---|---|
+| LDC 与 LDC-no-tq（F8） | 同一写入比例内比较；§5.2 使用 Zipfian 负载，每副本缓存占数据集 33.3%。LDC 从缓存划出 0.01% 作 tiny queue，因此主缓存略小 | no-tq 移除 tiny queue，写入会影响主缓存；比较的是这一组件及其资源划分带来的整体效果，不是保持所有内部行为不变。OrigCache 是额外基线，不是“只关 tiny queue” |
+| CREST Base → +Cell-Level → +Localized（F15） | 固定工作负载和倾斜面板，按配置累加比较；localized execution 与 parallel commits 需一起启用 | 支持这些配置组合的因素分析，不能拆出两个独立机制各自的收益；MOTOR 不是累加链的下一步 |
+
+**怎么选：** 想检验移除一个组件，先标清组件缺失时系统实际执行什么；想展示逐步构建，则保留依赖组合。两者已有完整原图可看，不需要用参数扫描替代。LDC §5.3 另述的零尺寸 tiny queue／write-around 是未画出的另一变体，不要把它当作 F8 的 LDC-no-tq。
 
 <a id="looppoint-f5"></a>
 ## 原图卡：同一工作负载，如何配对误差？
@@ -304,7 +317,7 @@ HW-static 未画在图中不代表零：正文说明其固定映射对应每主�
 
 <details><summary>答案与可复用画法</summary>
 
-纵轴明确标注 Latency (10 us)，刻度 15 对应 150 μs；这不是 100% 堆叠。每组三根柱 F/M/C 分别为 FORD/Motor/CREST，堆叠高度给平均总时延，各色段给 Exec、Validate、Commit、Others。比较高低倾斜面板时先固定工作负载和系统，再看总高与各段的绝对差，不能只看占比。蓝段较短是阶段差异的证据，但不同系统同时有多项实现差异，不能凭此隔离某一机制的因果作用；作者的因素分析另见 [F15／Exp#5 同页](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=12)，其中 localized execution 与 parallel commits 也不能单独拆开。
+纵轴明确标注 Latency (10 us)，刻度 15 对应 150 μs；这不是 100% 堆叠。每组三根柱 F/M/C 分别为 FORD/Motor/CREST，堆叠高度给平均总时延，各色段给 Exec、Validate、Commit、Others。比较高低倾斜面板时先固定工作负载和系统，再看总高与各段的绝对差，不能只看占比。蓝段较短是阶段差异的证据，但不同系统同时有多项实现差异，不能凭此隔离某一机制的因果作用；作者的因素分析另见 [已收录 F15／Exp#5](#crest-f15)，其中 localized execution 与 parallel commits 也不能单独拆开。
 
 </details>
 
@@ -759,6 +772,8 @@ DICE F22(b) 是模拟 flit 时延直方图，柱表示区间中的样本，而�
 
 <a id="ablation"></a>
 ## 5. 消融：把改动和筛选条件一起交代
+
+已有完整原图的[组件移除／逐步添加对照](#component-controls)见上方；以下 TraceRTL 仍仅链接原文。
 
 **原文链接案例：** TraceRTL HPCA 版，[F8 物理 p9](https://tutorial.xiangshan.cc/hpca26/slides/tracertl_hpca2026.pdf#page=9)比较有无错路模拟，以原执行驱动 XiangShan RTL 为参考。原文对展示子项有筛选，展示集合不能替代完整评估集合；详见[证据链练习](check-simulator-evidence.md)。
 
