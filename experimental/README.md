@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 5 篇、11 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的五份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 6 篇、12 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的六份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -132,3 +132,16 @@ Copyright 2025 held by owner/authors；物理 p1 为 [CC BY 4.0](https://creativ
 Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 通知，无作者背书含义。本轮核对本地精确文件哈希、版权页、p11、图注及 §5/§5.3.2，未见 F10 第三方图材署名或图级许可例外。本文比较已有系统，不等于复制其图片；本记录不替其他图授权。
 
 修改：576 dpi 完整裁切，保留图例、两轴、水平目标线及交点容量标注，排除相邻 F9/F11/F12、图注和正文；不重画、不改色。最终裁图已目视核验。PDF 不上传，实验未复现；图片哈希、尺寸及裁框见独立清单。
+
+<a id="hmfs-f9"></a>
+## HMFS F9：资源规模与元数据规模
+
+[原文物理 p9](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=9) · [读图练习](../docs/experimental-figures.md#hmfs-f9)
+
+![HMFS F9 完整扩展性双面板](assets/socc-2025-hmfs-F9.png)
+
+署名：Wenhao Lv、Hao Guo、Qing Wang、Youyou Lu、Jiwu Shu。*Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing*，SoCC 2025，[DOI 10.1145/3772052.3772237](https://doi.org/10.1145/3772052.3772237)。[固定作者 Git PDF](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf)，14 页、1,120,816 字节；blob `a49547cfe340c49fc6ad139a4c152bf3d96ab138`，SHA-256 `8ad56c6daa64712f821649fb456ac6c4a371aa8b83dceb910f5112a9b96260b5`。
+
+Copyright 2025 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 通知，无作者背书含义。本轮独立核对精确字节、首页、p9、图注及 §5.1/§5.4，未见 F9 的第三方图材署名或图级许可例外。仅本图入实验清单，不延伸到其他图或代码。
+
+修改：432 dpi 完整裁切，保留两个面板、共享图例、单位、全部横轴与子图标签，排除相邻 F8/F10、图注与正文；不重绘、不改色。最终裁图已目视核验。图例与正文数值归属的冲突在导读中注明，不改原图。PDF 不上传，实验未复现。

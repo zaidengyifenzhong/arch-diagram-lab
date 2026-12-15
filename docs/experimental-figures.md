@@ -2,12 +2,12 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **11 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F10）**，另保留 **7 个原文链接案例**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **12 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F10、HMFS F9）**，另保留 **7 个原文链接案例**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／208 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
 <a id="browse-experiments"></a>
-## 先看图：十一张已收录原图
+## 先看图：十二张已收录原图
 
 点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。缩略图只用于选图，密集坐标请打开原图放大。这里均为真实已收图片；[仅有原文链接的七例](#source-only-cases)放在全部原图之后。
 
@@ -18,7 +18,7 @@
 | **逐步加入机制，是否都受益？**<br>[<img src="../experimental/assets/asplos-2026-crest-F15.png" alt="CREST F15：增量配置因素分析" width="260">](../experimental/assets/asplos-2026-crest-F15.png)<br>[读法](#crest-f15) · [署名](../experimental/README.md#crest-f15) | **工作在各个 SM 上均衡吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F7.png" alt="Fused3S F7：逐 SM 活动时间前后对照" width="260">](../experimental/assets/ics-2025-fused3s-F7.png)<br>[读法](#fused3s-f7) · [署名](../experimental/README.md#fused3s-f7) |
 | **局部加速为何不等于整模型加速？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F8.png" alt="Fused3S F8：端到端比值与内核时间占比" width="260">](../experimental/assets/ics-2025-fused3s-F8.png)<br>[读法](#fused3s-f8) · [署名](../experimental/README.md#fused3s-f8) | **误差与模拟加速能否互相替代？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F11.png" alt="LoopPoint F11：预测误差、串行与并行指令缩减加速三个面板" width="260">](../experimental/assets/taco-2026-looppoint-F11.png)<br>[读法](#looppoint-f11) · [署名](../experimental/README.md#looppoint-f11) |
 | **模拟与真机验证，比较的是哪种误差？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F12.png" alt="LoopPoint F12：模拟与 Broadwell、Skylake 上的 ROI 抽样预测误差" width="260">](../experimental/assets/taco-2026-looppoint-F12.png)<br>[读法](#looppoint-f12) · [署名](../experimental/README.md#looppoint-f12) | **有限容量离理想缓存还有多远？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F16.png" alt="PIPM F16：三档本地重映射缓存相对无限容量的性能" width="260">](../experimental/assets/asplos-2026-pipm-F16.png)<br>[读法](#pipm-f16) · [署名](../experimental/README.md#pipm-f16) |
-| **达到相同吞吐，需要多少缓存？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F10.png" alt="LDC F10：OrigCache 容量曲线与 LDC 固定容量的吞吐目标" width="260">](../experimental/assets/eurosys-2026-ldc-F10.png)<br>[读法](#ldc-f10) · [署名](../experimental/README.md#ldc-f10) | **尚待补图**<br>请求时延 CDF／尾部和热图仍为[原文链接案例](#source-only-cases)，不计入直接原图。 |
+| **达到相同吞吐，需要多少缓存？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F10.png" alt="LDC F10：OrigCache 容量曲线与 LDC 固定容量的吞吐目标" width="260">](../experimental/assets/eurosys-2026-ldc-F10.png)<br>[读法](#ldc-f10) · [署名](../experimental/README.md#ldc-f10) | **扩服务器，还是扩数据量？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F9.png" alt="HMFS F9：服务器数量与文件总量两种扩展性" width="260">](../experimental/assets/socc-2025-hmfs-F9.png)<br>[读法](#hmfs-f9) · [署名](../experimental/README.md#hmfs-f9) |
 
 [从配对误差开始](#looppoint-f5) · [参数敏感性](#pipm-f15) · [时延分解](#crest-f14) · [因素分析](#crest-f15) · [逐 SM 对比](#fused3s-f7) · [端到端与局部](#fused3s-f8)
 
@@ -214,6 +214,25 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 这种“扫描曲线＋固定目标线”适合回答达到同一服务目标的资源需求。画图时在图例里写清目标线的固定配置，并将容量倍数标在横轴方向；不能把水平线解读为 LDC 在所有容量下性能不变，或把本实验直接推广成所有数据分布的内存节省保证。图没有给时延分位数。
 
 想追机制可回到 [LDC F4 的本地／远程缓存路径](../gallery/papers/eurosys-2026-ldc.md#f4)；该机制图中的箭头不是此图的吞吐测量。
+
+</details>
+
+<a id="hmfs-f9"></a>
+## 原图卡：扩展性曲线的横轴到底在增加什么？
+
+![HMFS F9：左图随服务器数量变化的吞吐，右图固定四服务器随文件总量变化的吞吐](../experimental/assets/socc-2025-hmfs-F9.png)
+
+**HMFS，14 页 SoCC 2025 作者发布稿，F9，物理 p9，§5.4。** [精确来源与署名](../experimental/README.md#hmfs-f9)。两面板纵轴都是 Throughput (Op/s)，图例以方形标记 Stat、三角形标记 Create。它们是系统实验结果，不是请求延迟分布。
+
+**先问：** 右图的曲线比较平，能说明加服务器没有作用吗？它是左图之后的一段运行时间吗？
+
+<details><summary>答案与可复用画法</summary>
+
+都不能。左图把元数据服务器从 1 增至 4，考察增加服务资源时的峰值吞吐；§5.4 使用最多 288 个 mdtest 客户端，每个保持 8 个在途请求。右图固定 4 个服务器（总计 3 TB PM），反复新增并 stat 每批 2 亿个文件，横轴记录文件总量，直到百亿规模。右图回答的是已有资源下、元数据规模增长时性能是否稳定，不是增加服务器的收益，也不是以秒为轴的时间序列。
+
+复用这种双面板时，保持操作的颜色／标记一致，把改变的变量写在各自横轴，并在图注写出右图固定的资源配置。不要把两张线连成同一次参数扫描，或仅凭平坦曲线证明某一种索引是唯一原因。原文 §5.4 的左图端点叙述与图例对 Create／Stat 的数值归属有冲突；这里依图例辨认曲线，不转载那组端点及倍数。
+
+可先看 [HMFS F1 的目录枚举与单项查找](../gallery/papers/socc-2025-hmfs.md#f1)，再到 [F3 的元数据服务结构](../gallery/papers/socc-2025-hmfs.md#f3)。这些机制图说明设计，F9 则在指定条件下检验扩展性；两者不能互相代替。
 
 </details>
 

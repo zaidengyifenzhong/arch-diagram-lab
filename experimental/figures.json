@@ -210,6 +210,25 @@
       "dpi": 576,
       "license": "CC-BY-4.0",
       "review": "Exact source hash, copyright page, full physical page 11, F10/caption and sections 5 setup/5.3.2 checked. No figure-specific third-party image credit or license exception found. Complete legend, axes, matching-size arrows and numeric annotations retained; F9/F11/F12, caption and prose excluded. Final crop visually checked."
+    },
+    {
+      "id": "socc-2025-hmfs-f9",
+      "source_id": "socc-2025-hmfs",
+      "figure": "F9",
+      "physical_page": 9,
+      "asset": "assets/socc-2025-hmfs-F9.png",
+      "sha256": "62c17ac17402ac9ca9327247bdf4486a399de58338a0fac5c52b6d7511b93a74",
+      "width": 1350,
+      "height": 546,
+      "crop_box_pdf_points": [
+        62,
+        207,
+        287,
+        298
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact source SHA-256 and Git blob verified. Copyright page, physical page 9, F9 caption, setup and section 5.4 reviewed. No third-party figure credit or exception found. Both panels, legend, axes and labels retained; F8/F10 and caption/prose excluded. Final crop visually checked. Guide follows legend for Stat/Create; notes conflicting association in adjacent prose."
     }
   ],
   "sources": {
@@ -303,6 +322,25 @@
       "sha256": "0c18f5368823618b8bab286120632092092080fc047d8675863add7538c4b01d",
       "license_evidence": "Printed CC BY 4.0 notice on physical page 1; copyright 2026 owner/authors.",
       "modifications": "Complete figure cropped and rasterized at 576 dpi; caption, neighbors and prose excluded; no redrawing or recoloring.",
+      "provenance_type": "pdf_crop"
+    },
+    "socc-2025-hmfs": {
+      "title": "Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing",
+      "authors": [
+        "Wenhao Lv",
+        "Hao Guo",
+        "Qing Wang",
+        "Youyou Lu",
+        "Jiwu Shu"
+      ],
+      "version": "14-page SoCC 2025 author-published proceedings PDF",
+      "doi": "10.1145/3772052.3772237",
+      "url": "https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf",
+      "git_blob": "a49547cfe340c49fc6ad139a4c152bf3d96ab138",
+      "bytes": 1120816,
+      "sha256": "8ad56c6daa64712f821649fb456ac6c4a371aa8b83dceb910f5112a9b96260b5",
+      "license_evidence": "Printed CC BY 4.0 notice on physical page 1; copyright 2025 owner/authors.",
+      "modifications": "Complete figure cropped and rasterized at 432 dpi; caption and adjacent prose/figures excluded; no redrawing or recoloring.",
       "provenance_type": "pdf_crop"
     }
   }
