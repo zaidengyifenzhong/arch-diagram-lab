@@ -4,9 +4,9 @@
 
 研究对象：并发与故障语义模型 / CREST分离式内存事务系统的cell级并发控制（样本外补充）
 
-18个物理页的作者Git版本，含一页ACM封面，正文版权页为物理p2；仅收完整非实验F5/F6。样本外补充，不计入固定100篇；不混用去封面后的页码。
+18个物理页的作者Git版本，含一页ACM封面，正文版权页为物理p2；收录完整非实验F5/F6/F7。样本外补充，不计入固定100篇；不混用去封面后的页码。
 
-读图路径：F5 → F6。先找谁发起 RDMA 访问、记录和 redo log 放在哪里，再看记录头的汇集元数据与各 cell 的 EN、提交时间戳和值如何分开。这里的 cell 是记录中的列字段，不是计算核心。
+读图路径：[F5](#f5) → [F6](#f6) → [F7](#f7)。先找谁发起 RDMA 访问、记录和 redo log 放在哪里，再看记录头的汇集元数据与各 cell 的 EN、提交时间戳和值如何分开。这里的 cell 是记录中的列字段，不是计算核心。
 
 对照 [XTRA F3](sosp-2026-xtra.md#f3)：XTRA 在共享 CXL 池中设置独立的 Coordination Directory 存锁与版本；CREST 在记录头聚合 Lock 与 EN Array，并在各 cell 中保留版本和值。练习：分别圈出协调者取得同步状态需要访问的区域。比较的是布局与访问边界，不说明两者协议等价，也不能据图推导性能优劣。
 
@@ -39,3 +39,19 @@
 署名：Qihan Kang, Mi Zhang, Patrick P. C. Lee, and Yongkang Hu. CREST: High-Performance Contention Resolution for Disaggregated Transactions. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790148. Copyright 2026 held by the owner/author(s). Source: https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf. Version: 18-physical-page author-hosted ASPLOS 2026 PDF (one ACM cover plus 17 article pages), Git commit e912ce27ad0908808186bdd3156081217e56853b, blob 58431c04f1616ff0ef59373d12551f7a9ad89be0; not independently asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted PDF and rasterized at 300 dpi; caption and adjacent figures/text excluded, all diagram labels and boundaries retained; no redrawing or recoloring. No endorsement implied.
 
 修改说明：Whole figure cropped from the exact author-hosted PDF and rasterized at 300 dpi; caption and adjacent figures/text excluded, all diagram labels and boundaries retained; no redrawing or recoloring.
+
+## F7
+
+**非实验图 · 冲突事件与一致性检查**
+
+![CREST F7，物理p6：左侧 Txn2 先读 C1 的旧值、后读 C2 的新值，展示跨 cell 的不一致快照；右侧将记录头中的锁和 epoch 快照与 cell 快照对照。§4.3 的检查同时要求相关锁未被其他事务持有且 epoch 匹配，不能只比较一个版本号。编号是示例事件顺序，不是实测时间。样本外补充，不计入固定100篇。](../assets/asplos-2026-crest-F7-fed5dc9c4c6aac98.png)
+
+[原文物理 p6](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=6) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+左侧 Txn2 先读 C1 的旧值、后读 C2 的新值，展示跨 cell 的不一致快照；右侧将记录头中的锁和 epoch 快照与 cell 快照对照。§4.3 的检查同时要求相关锁未被其他事务持有且 epoch 匹配，不能只比较一个版本号。编号是示例事件顺序，不是实测时间。样本外补充，不计入固定100篇。
+
+先在 [F6](#f6) 找到 Lock、EN Array 与 cell 版本，再对照本图的两种快照。图示不代替正确性论证，也不能由箭头长度推断 RDMA 时延。
+
+署名：Qihan Kang, Mi Zhang, Patrick P. C. Lee, and Yongkang Hu. CREST: High-Performance Contention Resolution for Disaggregated Transactions. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790148. Copyright 2026 held by the owner/author(s). Source: https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf. Version: 18-physical-page author-hosted ASPLOS 2026 PDF (one ACM cover plus 17 article pages), Git commit e912ce27ad0908808186bdd3156081217e56853b, blob 58431c04f1616ff0ef59373d12551f7a9ad89be0; not independently asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F7 cropped from exact author Git PDF at 432 dpi; both panels, event numbers, cacheline boundaries and snapshot labels retained; caption and adjacent F6 excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Complete F7 cropped from exact author Git PDF at 432 dpi; both panels, event numbers, cacheline boundaries and snapshot labels retained; caption and adjacent F6 excluded; no redrawing or recoloring. 已核查图注、§4.3 和最终裁图，未见本图第三方署名或许可例外。

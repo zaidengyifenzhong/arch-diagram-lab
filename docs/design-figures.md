@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 12 个案例、16 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
+先选读者要追踪的对象，再决定框和箭头。下面 13 个案例、17 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -48,6 +48,7 @@
 | 原图 | 原图 |
 |---|---|
 | **谁必须等谁？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F4-59777761ef8bdad6.png" alt="vCXLGen F4：参与者泳道、消息名称与先后关系" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f4)<br>[vCXLGen F4 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [读法](#protocol) | **一个表项到底存什么？**<br>[<img src="../gallery/assets/micro-2025-lvm-F8-78b813d9e61ee061.png" alt="LVM F8：可见字段与位宽，不是完整存储预算" width="240">](../gallery/papers/micro-2025-lvm.md#f8)<br>[LVM F8 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f8) · [读法](#representation) |
+| **字段如何用于跨cell一致性检查？**<br>[<img src="../gallery/assets/asplos-2026-crest-F7-fed5dc9c4c6aac98.png" alt="CREST F7：新旧值混合的冲突与记录头、cell 快照检查" width="240">](../gallery/papers/asplos-2026-crest.md#f7)<br>[CREST F7 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f7) · [读法](#cell-conflict) | 先看同文 F6 的字段，再追 F7 的事件与检查条件。 |
 
 <a id="browse-simulation"></a>
 ### 仿真工具与执行工作流
@@ -58,7 +59,7 @@
 |---|---|
 | **这是仿真软件还是生成的硬件？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F10-78eb47fb1dd25852.png" alt="Assassyn F10：stage、寄存器与 FIFO 的 RTL 支持结构" width="240">](../gallery/papers/isca-2025-assassyn.md#f10)<br>[Assassyn F10 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f10) · [读法](#simulator-vs-rtl) | **先选样本，还是先确定测量边界？**<br>[<img src="../gallery/assets/taco-2026-looppoint-F2-b5924a78d7c491e0.png" alt="LoopPoint F2：抽样选择与模拟执行的工作流" width="240">](../gallery/papers/taco-2026-looppoint.md#f2)<br>[LoopPoint F2 · 完整图与署名](../gallery/papers/taco-2026-looppoint.md#f2) · [读法](#workflow) |
 
-按名称找：[Fix](#software-boundaries) · [Quartz](#hardware-vs-tool) · [PIPM](#overview) · [DICE PHY](#pipeline) · [vCXLGen](#protocol) · [LVM](#representation) · [Assassyn](#simulator-vs-rtl) · [LoopPoint](#workflow) · [LDC](#cache-placement) · [HMFS](#metadata-structure) · [ReDON](#optical-mapping) · [XTRA](#xtra-coordination)。更多论文见[19类研究对象索引](../catalog/by-object.md)。
+按名称找：[CREST](#cell-conflict) · [Fix](#software-boundaries) · [Quartz](#hardware-vs-tool) · [PIPM](#overview) · [DICE PHY](#pipeline) · [vCXLGen](#protocol) · [LVM](#representation) · [Assassyn](#simulator-vs-rtl) · [LoopPoint](#workflow) · [LDC](#cache-placement) · [HMFS](#metadata-structure) · [ReDON](#optical-mapping) · [XTRA](#xtra-coordination)。更多论文见[19类研究对象索引](../catalog/by-object.md)。
 
 <a id="overview"></a>
 ## 1. 架构总览：位置、映射、搬运分开画
@@ -311,6 +312,19 @@ Quartz F3 将 Tile 放在 Chiplet 边界内，并放大显示 PE、Router、Scra
 先在图中找 POSIX/C、WASI 和 Fixpoint API 三个接口标注。§4.1.4 说明 Flatware 用 Fixpoint API 实现 WASI 接口，将 Thunk 参数视作 Unix 式文件系统；这是一条软件适配路径，不是芯片资源归属或调用的定时轨迹。图中的 if／fib 也不必经过 CPython 那条路径。
 
 **画法：** 用不同层列出调用方、适配库和运行时，给边界写接口名；需要解释调度与网络工作者时转到[同文 F6](../gallery/papers/eurosys-2026-fix.md#f6)，不要将它们全塞进接口栈。性能证据另看[实验 F8](experimental-figures.md#fix-f8)，不能由层数直接推出耗时或性能收益。
+
+<a id="cell-conflict"></a>
+## 13. 字段与事件：新旧值为什么不能混读？
+
+[![CREST F7：跨 cell 读写冲突及快照一致性检查](../gallery/assets/asplos-2026-crest-F7-fed5dc9c4c6aac98.png)](../gallery/papers/asplos-2026-crest.md#f7)
+
+*新增原图 · 作者 Git 稿物理 p6（含 ACM 封面） · CC BY 4.0 · [署名与裁切记录](../gallery/papers/asplos-2026-crest.md#f7)*
+
+左侧 Txn2 先读 C1 的旧值、后读 C2 的新值，展示跨 cell 的不一致快照；右侧将记录头中的锁和 epoch 快照与 cell 快照对照。§4.3 的检查同时要求相关锁未被其他事务持有且 epoch 匹配，不能只比较一个版本号。编号是示例事件顺序，不是实测时间。样本外补充，不计入固定100篇。
+
+**画法：** 左边用一个最小的交错事件例子说明问题；右边换成检查所需的数据结构，以同名 cell 对齐。回到[同文 F6](../gallery/papers/asplos-2026-crest.md#f6)找 Lock 与 EN Array，再读 §4.3 的两个条件；不要把示例序号复制成实现中的固定流水阶段，或把单个 cell 的原子读取当作跨 cell 快照已经一致。
+
+结果另看[CREST F14 时延分解](experimental-figures.md#crest-f14)，该评估不能单独证明此检查规则正确。
 
 ## 从草稿到可审阅的图组
 

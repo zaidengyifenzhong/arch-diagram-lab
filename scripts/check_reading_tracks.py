@@ -66,12 +66,12 @@ def check():
     assert len(re.findall(r'!\[', before)) == len(figures)
     assert not re.search(r'!\[|<img ', after), 'Source-only cases must not imply local images'
     thumbnails = re.findall(r'<img src="([^"]+)" alt="([^"]+)" width="(\d+)">', design)
-    assert len(thumbnails) == 13
+    assert len(thumbnails) == 14
     purpose_groups = {
         'browse-hardware-tool': ('micro-2025-quartz-F3', 'isca-2025-assassyn-F3'),
         'browse-structure': ('asplos-2026-pipm-F6', 'eurosys-2026-ldc-F4', 'socc-2025-hmfs-F3', 'sosp-2026-xtra-F3'),
         'browse-flow': ('isca-2026-dicephy-F4', 'todaes-2026-redon-F2', 'eurosys-2026-fix-F5'),
-        'browse-state': ('asplos-2026-vcxlgen-F4', 'micro-2025-lvm-F8'),
+        'browse-state': ('asplos-2026-vcxlgen-F4', 'micro-2025-lvm-F8', 'asplos-2026-crest-F7'),
         'browse-simulation': ('isca-2025-assassyn-F10', 'taco-2026-looppoint-F2'),
     }
     browse = design.split('<a id="browse-design"></a>')[1].split('按名称找：')[0]
@@ -89,10 +89,10 @@ def check():
         assert f']({src})' in design, 'Thumbnail must reuse a full card image'
         with Image.open(dest) as im:
             im.verify()
-    assert len(re.findall(r'!\[', design)) == 16
+    assert len(re.findall(r'!\[', design)) == 17
     assert len(re.findall(r'^## \d+\.', exp, re.M)) == 7
-    assert len(re.findall(r'^## \d+\.', design, re.M)) == 12
-    print(f'Reading tracks: {links} local links/anchors valid; {len(figures)} experimental images + 7 source-only cases; 16 published-image design cards across 12 cases; 13 decodable linked thumbnails.')
+    assert len(re.findall(r'^## \d+\.', design, re.M)) == 13
+    print(f'Reading tracks: {links} local links/anchors valid; {len(figures)} experimental images + 7 source-only cases; 17 published-image design cards across 13 cases; 14 decodable linked thumbnails.')
 
 
 if __name__ == '__main__':
