@@ -38,6 +38,13 @@ def check():
     assert {x[0] for x in experimental_thumbnails} == expected
     assert len(experimental_thumbnails) == len(expected)
     assert all(alt.strip() and width == '260' for _, alt, width in experimental_thumbnails)
+    navigation = exp.split('<a id="choose-by-data"></a>')[1].split('<a id="looppoint-f5"></a>')[0]
+    assert exp.index('<a id="browse-experiments"></a>') < exp.index('<a id="choose-by-data"></a>') < exp.index('## 原图卡：')
+    assert exp.count('<a id="按问题选图"></a>') == 1
+    card_anchors = re.findall(r'<a id="([^"]+)"></a>\n## 原图卡：', exp)
+    assert len(card_anchors) == len(figures)
+    assert all(f'](#{anchor})' in navigation for anchor in card_anchors), 'Data index must reach every displayed figure card'
+    assert exp.count('**可直接看原图** · [返回选图索引]') == len(figures)
     before, after = exp.split('<a id="source-only-cases"></a>')
     assert len(re.findall(r'!\[', before)) == len(figures)
     assert not re.search(r'!\[|<img ', after), 'Source-only cases must not imply local images'

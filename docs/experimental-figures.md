@@ -23,8 +23,42 @@
 
 [从配对误差开始](#looppoint-f5) · [参数敏感性](#pipm-f15) · [时延分解](#crest-f14) · [因素分析](#crest-f15) · [逐 SM 对比](#fused3s-f7) · [端到端与局部](#fused3s-f8)
 
+<a id="按问题选图"></a>
+<a id="choose-by-data"></a>
+## 我有什么数据，要回答什么？
+
+**可直接看原图**表示本页有完整图片和署名；**原文链接**表示须打开论文，本页没有该图。先选数据与问题，再进入图卡核对版本、单位和实验条件；图形相同不等于数据可比较。
+
+| 我有什么数据 | 我要回答什么／先尝试什么表达 | 可直接看原图 |
+|---|---|---|
+| 同一批负载的预测值与参照值 | 哪些负载偏离？按同一负载配对；不同量纲分面 | [LoopPoint F5：配对误差](#looppoint-f5) · [F8：百分比与 MPKI 差](#looppoint-f8) |
+| 两种验证环境，或误差与成本两组数 | 参考是谁、代价算什么？保留不同指标与计时边界 | [LoopPoint F12：模拟／硬件 ROI 验证](#looppoint-f12) · [F11：误差与模拟工作量](#looppoint-f11) |
+| 同一负载在多档资源配置下的结果 | 输入改变后怎样变化？按配置分组；写清理想参照 | [PIPM F15：带宽](#pipm-f15) · [F16：缓存容量](#pipm-f16) |
+| 资源扫描曲线与固定目标值 | 达到同一吞吐要多少资源？曲线与目标线求交 | [LDC F10：缓存容量需求](#ldc-f10) |
+| 扩服务器与扩数据集的两组测量 | 是资源扩展还是数据规模？不同横轴分面 | [HMFS F9：两种扩展性](#hmfs-f9) |
+| 同一总时延中的各阶段耗时 | 时间花在哪里？同口径可加的部分堆叠 | [CREST F14：时延分解](#crest-f14) |
+| 逐步加入机制后的配置结果 | 哪一步改变结果？明确累加配置，勿称独立消融 | [CREST F15：因素分析](#crest-f15) |
+| 每个 SM 的活动时间 | 工作分配是否均衡？保留实例编号逐项比较 | [Fused3S F7：逐 SM 对照](#fused3s-f7) |
+| 端到端比值与局部时间占比 | 局部变快为何不等于整体变快？分开分母和 OOM | [Fused3S F8：整体与局部](#fused3s-f8) |
+| 跨数量级的单次与整链耗时 | 单位、计时范围相同吗？对数轴＋条件分面 | [Fix F7：调用与编排](#fix-f7) |
+| 覆盖、吞吐、命中与读写时延 | 中间指标和结果怎样对照？各面板保留分母与条件 | [LDC F8：混合读写](#ldc-f8) |
+
+| 我有什么数据／还想回答什么 | 原文链接（未内嵌图片） |
+|---|---|
+| 固定目标设计的跨工作负载误差 | [TraceRTL F9](#baseline) |
+| 模拟带宽参数扫描 | [CAL CXL-Sim F5](#sweep) |
+| 阈值内的累计比例，或区间内样本频数 | [SupMario F3：CDF](#supmario-cdf) · [DICE F22(b)：模拟 flit 直方图](#distribution)；二者不是同一实验 |
+| 宿主模拟时间由哪些阶段组成 | [DICE F21](#breakdown) |
+| 关闭一个机制后的性能变化 | [TraceRTL F8](#ablation) |
+| 空间位置上的数值差异 | [RUPlace F5：热图](#heatmap) |
+| 两个百分比能否连接 | [Virtuoso F19/F20：不同分母](#normalization) |
+
+**尚无直接原图示例：** 请求尾延迟 CDF／箱线／小提琴、热图和以时间为横轴的时间序列。单个分位数、样本最大值、逐 SM 柱或文件规模曲线均不能替代这些类型；不会为填分类而重绘或改名。
+
 <a id="looppoint-f5"></a>
 ## 原图卡：同一工作负载，如何配对误差？
+
+**可直接看原图** · [返回选图索引](#按问题选图)
 
 ![LoopPoint TACO 2026 F5：Gainestown 与 Inorder 两面板，active/passive 等待策略的运行时间绝对百分比误差](../experimental/assets/taco-2026-looppoint-F5.png)
 
@@ -41,6 +75,8 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 <a id="looppoint-f8"></a>
 ## 原图卡：三个面板为什么不能共用百分比轴？
 
+**可直接看原图** · [返回选图索引](#按问题选图)
+
 ![LoopPoint TACO 2026 F8：周期绝对百分比误差、Branch MPKI 绝对差、L2 MPKI 绝对差三个完整面板](../experimental/assets/taco-2026-looppoint-F8.png)
 
 **同一版本，F8，物理 p18。** [原页、作者与许可](../experimental/README.md#f8)。这里比较模拟预测指标；与上图一样保留 active/passive 的配对和工作负载标签。
@@ -55,6 +91,8 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 <a id="fused3s-f7"></a>
 ## 原图卡：均值变化小，工作分配就没有改善吗？
+
+**可直接看原图** · [返回选图索引](#按问题选图)
 
 ![Fused3S F7：Reddit 和 Pubmed 各自对照重排前后 A30 每个 SM 的 active time，保留四张子图与均值线](../experimental/assets/ics-2025-fused3s-F7.png)
 
@@ -75,6 +113,8 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 <a id="fused3s-f8"></a>
 ## 原图卡：相对加速、时间占比和 OOM，分别读什么？
 
+**可直接看原图** · [返回选图索引](#按问题选图)
+
 [![Fused3S F8 完整四面板：A30/H100 端到端推理加速比和 attention 时间占比，含 OOM 与毫秒标注](../experimental/assets/ics-2025-fused3s-F8.png)](../experimental/assets/ics-2025-fused3s-F8.png)
 
 **Fused3S，15 页 ICS 2025 会议稿，F8，物理 p13，§4.4 在 p10。** [原页与逐图署名](../experimental/README.md#fused3s-f8)。图较密，点击图片查看完整分辨率。横轴先按图数据集分组，组内为 embedding dimension；(a)/(b) 是 A30，(c)/(d) 是 H100。不是请求分位数或时间序列。
@@ -94,6 +134,8 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 <a id="pipm-f15"></a>
 ## 原图卡：同一负载的三档带宽
 
+**可直接看原图** · [返回选图索引](#按问题选图)
+
 ![PIPM F15：按工作负载分组，比较 x8、x16、x32 lanes 设置下相对 Native CXL-DSM 的 IPC 加速比](../experimental/assets/asplos-2026-pipm-F15.png)
 
 **PIPM，16 页 ASPLOS 2026 作者发布稿，F15，物理 p11。** [原页、许可与署名](../experimental/README.md#pipm-f15)。这是 §5.1 的周期级、trace-based 模拟评估；§5.4.2 使用缩放配置，不能把图例的 lane 数直接换成真实机器的实测 GB/s。
@@ -111,6 +153,8 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 <a id="crest-f14"></a>
 ## 原图卡：总时延与阶段构成一起读
 
+**可直接看原图** · [返回选图索引](#按问题选图)
+
 ![CREST F14：高低倾斜两个面板，FORD、Motor、CREST 的 Exec、Validate、Commit、Others 平均时延堆叠](../experimental/assets/asplos-2026-crest-F14.png)
 
 **CREST，ASPLOS 2026 作者 Git 版，物理 p12（印刷 p521），F14。** [原页、署名与许可](../experimental/README.md#crest-f14)。该版包含 ACM 封面，不能使用去封面后的物理页码。§8.2 的实验平台为五机集群（三个计算节点、两个内存节点）；这里是系统实验的平均时延，不是模拟目标周期，也不是尾延迟分布。
@@ -127,6 +171,8 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 <a id="crest-f15"></a>
 ## 原图卡：逐步加入机制，不等于独立开关
+
+**可直接看原图** · [返回选图索引](#按问题选图)
 
 ![CREST F15：高低倾斜两个面板，Base、加 Cell-Level、加 Localized 与 MOTOR 的归一化吞吐量比较](../experimental/assets/asplos-2026-crest-F15.png)
 
@@ -147,6 +193,8 @@ Exp#5 明确 localized execution 与 parallel commits 为正确性必须一起�
 <a id="looppoint-f11"></a>
 ## 原图卡：预测得准，是否就模拟得快？
 
+**可直接看原图** · [返回选图索引](#按问题选图)
+
 [![LoopPoint F11：NPB class A 八线程 full-system 的误差、串行与并行加速三个面板](../experimental/assets/taco-2026-looppoint-F11.png)](../experimental/assets/taco-2026-looppoint-F11.png)
 
 **LoopPoint，25 页 TACO 2026 扩展作者稿，F11，物理 p20，§7.3 跨 p19–20。** [精确原页与署名](../experimental/README.md#looppoint-f11)。同一组 NPB class A、8线程 full-system 实验；图例区分 arm/x86 模拟配置，不是两台实体机器的性能排名。
@@ -165,6 +213,8 @@ Exp#5 明确 localized execution 与 parallel commits 为正确性必须一起�
 
 <a id="looppoint-f12"></a>
 ## 原图卡：两种验证途径，不等于模拟器对真机的误差
+
+**可直接看原图** · [返回选图索引](#按问题选图)
 
 [![LoopPoint F12：sim gainestown 与 ROIperf Broadwell、Skylake 的逐负载绝对预测误差](../experimental/assets/taco-2026-looppoint-F12.png)](../experimental/assets/taco-2026-looppoint-F12.png)
 
@@ -185,6 +235,8 @@ Exp#5 明确 localized execution 与 parallel commits 为正确性必须一起�
 <a id="pipm-f16"></a>
 ## 原图卡：有限缓存离理想性能还有多远？
 
+**可直接看原图** · [返回选图索引](#按问题选图)
+
 ![PIPM F16：256KB、512KB、1MB 本地重映射缓存，以无限容量为参照的逐工作负载性能](../experimental/assets/asplos-2026-pipm-F16.png)
 
 **PIPM，16 页 ASPLOS 2026 作者发布稿，F16，物理 p12，§5.4.3。** [精确来源与署名](../experimental/README.md#pipm-f16)。这是论文模拟方法下的容量敏感性，不是真机吞吐测量；横轴是工作负载，三组柱表示每台主机的 local remapping cache 容量。
@@ -201,6 +253,8 @@ Exp#5 明确 localized execution 与 parallel commits 为正确性必须一起�
 
 <a id="ldc-f10"></a>
 ## 原图卡：达到相同吞吐，需要多大缓存？
+
+**可直接看原图** · [返回选图索引](#按问题选图)
 
 ![LDC F10：zipf 与 hotspot 工作负载下 OrigCache 缓存容量曲线，与 LDC 20% 缓存的吞吐水平线相交](../experimental/assets/eurosys-2026-ldc-F10.png)
 
@@ -221,6 +275,8 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 <a id="hmfs-f9"></a>
 ## 原图卡：扩展性曲线的横轴到底在增加什么？
 
+**可直接看原图** · [返回选图索引](#按问题选图)
+
 ![HMFS F9：左图随服务器数量变化的吞吐，右图固定四服务器随文件总量变化的吞吐](../experimental/assets/socc-2025-hmfs-F9.png)
 
 **HMFS，14 页 SoCC 2025 作者发布稿，F9，物理 p9，§5.4。** [精确来源与署名](../experimental/README.md#hmfs-f9)。两面板纵轴都是 Throughput (Op/s)，图例以方形标记 Stat、三角形标记 Create。它们是系统实验结果，不是请求延迟分布。
@@ -239,6 +295,8 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 
 <a id="fix-f7"></a>
 ## 原图卡：对数时间轴，先看单位还是先比柱高？
+
+**可直接看原图** · [返回选图索引](#按问题选图)
 
 ![Fix F7 完整原图：单次调用耗时以及 nearby／remote client 的 500 次调用链耗时](../experimental/assets/eurosys-2026-fix-F7.png)
 
@@ -259,6 +317,8 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 <a id="ldc-f8"></a>
 ## 原图卡：缓存覆盖相近，为什么吞吐仍不同？
 
+**可直接看原图** · [返回选图索引](#按问题选图)
+
 ![LDC F8 完整四面板：覆盖率、吞吐、本地及远程命中率、读写时延](../experimental/assets/eurosys-2026-ldc-F8.png)
 
 **LDC，18 页 EuroSys 2026 作者发布稿，F8，物理 p10；§5.2 延续到 p11。** [精确来源与署名](../experimental/README.md#ldc-f8)。Twig-kv 的 zipfian 混合读写实验，每副本缓存为数据集的 33.3%；比较 OrigCache、移除 tiny queue 的 LDC-no-tq 与 LDC。LDC 从缓存中划出 0.01% 给 tiny queue，主缓存因此略小，并非额外免费空间。
@@ -275,26 +335,17 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 
 </details>
 
-<a id="按问题选图"></a>
 <a id="source-only-cases"></a>
-## 仅链接原文的七个案例
+## 仅链接原文的七类练习
 
 以下按七类问题提供原文链接练习；这些图号链接打开原论文，不代表已收录或直接展示图片。
 
-| 要回答什么 | 适合先尝试的表达 | 精确案例 |
-|---|---|---|
-| 同一批工作负载，谁偏离基线？ | 按工作负载对齐的分组点／柱，明确误差零线 | [TraceRTL F9](#baseline) |
-| 一个参数变化时，输出怎样变化？ | 有序横轴的曲线或分面 | [PIPM F15 原图](#pipm-f15)／[CAL CXL-Sim F5 原文](#sweep) |
-| 均值相近，慢请求是否不同？ | 分布图；另标均值、分位数与样本量 | [DICE F22 直方图](#distribution)／[SupMario F3 CDF](#supmario-cdf) |
-| 时间花在哪里？ | 同口径堆叠分解，必要时另列绝对总量 | [CREST F14 原图](#crest-f14)／[DICE F21 原文](#breakdown) |
-| 去掉一个机制会怎样？ | 固定条件的有／无对照 | [CREST F15 原图](#crest-f15)／[TraceRTL F8 原文](#ablation) |
-| 差异出现在哪个空间位置？ | 同坐标、同色标的热图 | [RUPlace F5](#heatmap) |
-| 两张百分比能否接起来？ | 分开标分母；无法统一时用表格并列 | [Virtuoso F19/F20](#normalization) |
+[返回按数据与问题选图](#按问题选图)。下列章节均为原文链接，图片未在本页展示。
 
 <a id="baseline"></a>
 ## 1. 跨工作负载：先配对，再谈排序
 
-**案例：** TraceRTL，15页 HPCA 2026 版，[F9 物理 p10](https://tutorial.xiangshan.cc/hpca26/slides/tracertl_hpca2026.pdf#page=10)。参考是 XiangShan 原 RTL，TraceRTL 与校准后的 XS-gem5 是两个待比较模型；这是模型性能误差，不是真机吞吐。见[完整解读](reading-tracertl-figures.md)。
+**原文链接案例：** TraceRTL，15页 HPCA 2026 版，[F9 物理 p10](https://tutorial.xiangshan.cc/hpca26/slides/tracertl_hpca2026.pdf#page=10)。参考是 XiangShan 原 RTL，TraceRTL 与校准后的 XS-gem5 是两个待比较模型；这是模型性能误差，不是真机吞吐。见[完整解读](reading-tracertl-figures.md)。
 
 **怎么画：** 每个工作负载保留一个固定位置，用相邻标记比较方法；误差轴明确正负含义和参考。若排序，用共同基线或预先指定的统计量给所有方法同一顺序；报告汇总时说明算术／几何平均等定义。
 
@@ -303,7 +354,7 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 <a id="sweep"></a>
 ## 2. 参数扫描：横轴是输入，不是测量结果
 
-**案例：** Huang 等 IEEE CAL 作者版，[F5 物理 p4](https://jongse-park.github.io/files/paper/2026-cal-cxlsim.pdf#page=4)，扫描有效交换机带宽 100 Gbps–64 Tbps，输入为 32 tokens、输出为 64 tokens。文中比较时延降幅时，各模型使用自己的模拟 100 Gbps 端点作计算参照；这不表示图中纵轴已经归一化。见[带宽证据对照](check-simulator-evidence.md)。
+**原文链接案例：** Huang 等 IEEE CAL 作者版，[F5 物理 p4](https://jongse-park.github.io/files/paper/2026-cal-cxlsim.pdf#page=4)，扫描有效交换机带宽 100 Gbps–64 Tbps，输入为 32 tokens、输出为 64 tokens。文中比较时延降幅时，各模型使用自己的模拟 100 Gbps 端点作计算参照；这不表示图中纵轴已经归一化。见[带宽证据对照](check-simulator-evidence.md)。
 
 **怎么画：** 让带宽值按数值排列，跨度大时可用标明刻度的对数轴；不同模型分别给曲线，并在图注明确固定的输入／输出 token 数及纵轴单位。计算相对降幅时另写参照端点，不能因为正文报告降幅，就把原图时延轴称作归一化轴。
 
@@ -312,7 +363,7 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 <a id="distribution"></a>
 ## 3. 时延分布：均值不能替代尾部
 
-**案例：** DICE arXiv:2607.24221v2，[F22(a/b) 物理 p13](https://arxiv.org/pdf/2607.24221v2#page=13)。35 dB SNRbase 下 bfs 的 HG、HG+、DICE 图标签均值分别为 32.99、38.25、39.26 cycles，样本最大值为 61、79、104；正文有均值名称对调，见[已标注冲突的导读](reading-dicephy-figures.md#fixed-latency-evidence)。
+**原文链接案例：** DICE arXiv:2607.24221v2，[F22(a/b) 物理 p13](https://arxiv.org/pdf/2607.24221v2#page=13)。35 dB SNRbase 下 bfs 的 HG、HG+、DICE 图标签均值分别为 32.99、38.25、39.26 cycles，样本最大值为 61、79、104；正文有均值名称对调，见[已标注冲突的导读](reading-dicephy-figures.md#fixed-latency-evidence)。
 
 <a id="supmario-cdf"></a>
 **CDF 对读（仅原文链接，未收录图片）：** *Dissecting CXL Memory Performance at Scale: Analysis, Modeling, and Optimization*（SupMario），锁定 [arXiv:2409.14317v1 记录](https://arxiv.org/abs/2409.14317v1)与 [F3、§3.3，物理 p5](https://arxiv.org/pdf/2409.14317v1#page=5)。这是样本外预印本；不混作异名且作者列表不同的 ASPLOS 2025 正式版。版本记录的 CC BY 4.0 不替代本项目对具体图稿的入库检查：本轮正常下载精确 PDF 被 HTTP 403 拒绝，未取得字节、未完成本轮裁图与图级版权核验，因此没有内嵌图。
@@ -334,7 +385,7 @@ DICE F22(b) 是模拟 flit 时延直方图，柱表示区间中的样本，而�
 <a id="breakdown"></a>
 ## 4. 时间分解：份额变化不一定是总时间变化
 
-**案例：** 同一 DICE v2，[F21 物理 p12](https://arxiv.org/pdf/2607.24221v2#page=12)是宿主 gem5 的归一化运行时间分解；[F16 p11](https://arxiv.org/pdf/2607.24221v2#page=11)却是目标程序执行时间，不能共用一个“加速”结论。
+**原文链接案例：** 同一 DICE v2，[F21 物理 p12](https://arxiv.org/pdf/2607.24221v2#page=12)是宿主 gem5 的归一化运行时间分解；[F16 p11](https://arxiv.org/pdf/2607.24221v2#page=11)却是目标程序执行时间，不能共用一个“加速”结论。
 
 **怎么画：** 只堆叠同一总量中互斥、可加的部分；100% 堆叠回答份额，若还要回答快慢，就另给绝对总时间。重叠执行阶段不能未经处理直接相加，宜用时间线或单独说明重叠。
 
@@ -343,7 +394,7 @@ DICE F22(b) 是模拟 flit 时延直方图，柱表示区间中的样本，而�
 <a id="ablation"></a>
 ## 5. 消融：把改动和筛选条件一起交代
 
-**案例：** TraceRTL HPCA 版，[F8 物理 p9](https://tutorial.xiangshan.cc/hpca26/slides/tracertl_hpca2026.pdf#page=9)比较有无错路模拟，以原执行驱动 XiangShan RTL 为参考。原文对展示子项有筛选，展示集合不能替代完整评估集合；详见[证据链练习](check-simulator-evidence.md)。
+**原文链接案例：** TraceRTL HPCA 版，[F8 物理 p9](https://tutorial.xiangshan.cc/hpca26/slides/tracertl_hpca2026.pdf#page=9)比较有无错路模拟，以原执行驱动 XiangShan RTL 为参考。原文对展示子项有筛选，展示集合不能替代完整评估集合；详见[证据链练习](check-simulator-evidence.md)。
 
 **怎么画：** 用相同负载顺序配对“有／无”，保持其他设置一致；标出筛选规则与汇总范围。若多个改动一起移除，应称组合消融，或再做分项对照。
 
@@ -352,7 +403,7 @@ DICE F22(b) 是模拟 flit 时延直方图，柱表示区间中的样本，而�
 <a id="heatmap"></a>
 ## 6. 热图：颜色是数值编码，不是好坏的通用符号
 
-**案例：** RUPlace，DAC 2025 作者版，[F5 物理 p6](https://magic3007.github.io/data/publications/PLACE_DAC2025_Chen/PLACE_DAC2025_Chen.pdf#page=6)，同一 VORTEX_S 比较工具，自己的 demand-minus-capacity 图例是蓝低、白高。版本与机制背景见[目录导读](../catalog/README.md#reading-guide-dac-2025-ruplace)。
+**原文链接案例：** RUPlace，DAC 2025 作者版，[F5 物理 p6](https://magic3007.github.io/data/publications/PLACE_DAC2025_Chen/PLACE_DAC2025_Chen.pdf#page=6)，同一 VORTEX_S 比较工具，自己的 demand-minus-capacity 图例是蓝低、白高。版本与机制背景见[目录导读](../catalog/README.md#reading-guide-dac-2025-ruplace)。
 
 **怎么画：** 同一设计对齐空间坐标与范围；跨方案共用色标、单位、上下限并说明饱和截断。若各图单独拉伸色域，应明确写出，不能用相似颜色判断相等。
 
@@ -361,7 +412,7 @@ DICE F22(b) 是模拟 flit 时延直方图，柱表示区间中的样本，而�
 <a id="normalization"></a>
 ## 7. 归一化：每个比值都需要自己的分母
 
-**案例：** Virtuoso，22页 arXiv:2403.04635v2，[F19/F20 物理 p14](https://arxiv.org/pdf/2403.04635v2#page=14)。F19 为翻译延迟相对 Utopia 的 8 GB RestSeg；F20 为模拟交换周期相对 Radix，横轴也从 GB 改为主内存覆盖比例。
+**原文链接案例：** Virtuoso，22页 arXiv:2403.04635v2，[F19/F20 物理 p14](https://arxiv.org/pdf/2403.04635v2#page=14)。F19 为翻译延迟相对 Utopia 的 8 GB RestSeg；F20 为模拟交换周期相对 Radix，横轴也从 GB 改为主内存覆盖比例。
 
 **怎么画：** 图注写“量／参照”，保留无量纲比值与原始单位的区别；不同基线用分面或表格分列。若没有共同分母和可加绝对量，就不画“总节省”。
 
