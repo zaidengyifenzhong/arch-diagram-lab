@@ -9,7 +9,7 @@
 
 点击缩略图直接打开完整图页（含作者、版本、许可与修改说明）；“读法”跳到本页解释。以下是同一批已发布资产的缩小展示，不是新增图片；小图看不清的字段请进入原图查看。
 
-**按用途直接看图：** [硬件连接还是工具流程？](#browse-hardware-tool) · [硬件资源与系统边界](#browse-structure) · [流水线与跨层数据流](#browse-flow) · [协议事件与状态表示](#browse-state) · [仿真工具与执行工作流](#browse-simulation)
+**按用途直接看图：** [硬件连接还是工具流程？](#browse-hardware-tool) · [硬件资源与系统边界](#browse-structure) · [流水线与跨层数据流](#browse-flow) · [软件接口与运行时](#browse-software) · [协议事件与状态表示](#browse-state) · [仿真工具与执行工作流](#browse-simulation)
 
 <a id="browse-hardware-tool"></a>
 ### 硬件连接还是工具流程？先看框里装什么
@@ -21,14 +21,15 @@
 左图找资源归属与连通关系；右图沿 ProgIR、Sim、Impl 找表示变换和产物。两篇不是同一硬件设计，也不是同一流程的前后步骤。
 
 <a id="browse-structure"></a>
-### 硬件资源与系统边界
+### 硬件资源、实现结构与系统边界
 
-找主机、存储层、目录和数据落点。
+找主机、存储层、目录和数据落点；生成 RTL 的局部实现另标明，不与整机拓扑混为一张图。
 
 | 原图 | 原图 |
 |---|---|
 | **系统有哪些部件，数据在哪里？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png" alt="PIPM F6：主机、CXL 节点与映射表；查询不等于搬运" width="240">](../gallery/papers/asplos-2026-pipm.md#f6)<br>[PIPM F6 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f6) · [读法](#overview) · [F6/F9 对读](#pipm-resource-events) | **逻辑共享的数据实际在哪里？**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F4-22562e616ccd60b3.png" alt="LDC F4：本地命中、远程命中与写入分流" width="240">](../gallery/papers/eurosys-2026-ldc.md#f4)<br>[LDC F4 · 完整图与署名](../gallery/papers/eurosys-2026-ldc.md#f4) · [读法与实验](#cache-placement) |
 | **文件内容与元数据结构怎么分开？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F3-746a3cf5aea89e93.png" alt="HMFS F3：数据服务器、元数据服务器与局部索引展开" width="240">](../gallery/papers/socc-2025-hmfs.md#f3)<br>[HMFS F3 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f3) · [读法与实验](#metadata-structure) | **共享池中的哪些内容需要协调？**<br>[<img src="../gallery/assets/sosp-2026-xtra-F3-8a43d513a34f2413.png" alt="XTRA F3：协调目录的锁与版本，以及分离的应用数据、索引和日志" width="240">](../gallery/papers/sosp-2026-xtra.md#f3)<br>[XTRA F3 · 完整图与署名](../gallery/papers/sosp-2026-xtra.md#f3) · [读法与实验](#xtra-coordination) |
+| **生成 RTL 怎样实现 stage、寄存器和 FIFO？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F10-78eb47fb1dd25852.png" alt="Assassyn F10：stage、寄存器与 FIFO 的 RTL 支持结构" width="240">](../gallery/papers/isca-2025-assassyn.md#f10)<br>[Assassyn F10 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f10) · [读法](#simulator-vs-rtl) | 这是工具生成的硬件支持结构，不是宿主模拟器进程；同文 F9 才展开软件调度。 |
 
 <a id="browse-flow"></a>
 ### 流水线与跨层数据流
@@ -38,8 +39,16 @@
 | 原图 | 原图 |
 |---|---|
 | **数据与反馈走哪条路？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F4-25eb5384717827f2.png" alt="DICE PHY F4：正向数据通路与反向 ACK/NACK" width="240">](../gallery/papers/isca-2026-dicephy.md#f4)<br>[DICE PHY F4 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f4) · [读法](#pipeline) | **软件算子怎样落到光电器件？**<br>[<img src="../gallery/assets/todaes-2026-redon-F2-c604ae5143df274d.png" alt="ReDON F2：软件模型与光学传播、传感、电子调制的对应" width="240">](../gallery/papers/todaes-2026-redon.md#f2)<br>[ReDON F2 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f2) · [读法](#optical-mapping) |
-| **传统程序如何接上运行时？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F5-ddd4b5a650504c29.png" alt="Fix F5：POSIX/C、WASI 与 Fixpoint API 的软件边界" width="240">](../gallery/papers/eurosys-2026-fix.md#f5)<br>[Fix F5 · 完整图与署名](../gallery/papers/eurosys-2026-fix.md#f5) · [读法](#software-boundaries) | 接口层不是物理互连；函数调用示意也不是实测时间线。 |
 | **同一行由几个线程块负责？**<br>[<img src="../gallery/assets/ics-2025-fused3s-F2-7e2e1166c3d4aee1.png" alt="Fused3S F2：node-parallel 与 edge-parallel 数据归属" width="240">](../gallery/papers/ics-2025-fused3s.md#f2)<br>[Fused3S F2 · 完整图与署名](../gallery/papers/ics-2025-fused3s.md#f2) · [读法](#thread-block-ownership) | 先分清线程块间数据归属，再看线程块内的 warp 分工。 |
+
+<a id="browse-software"></a>
+### 软件接口与运行时
+
+找 API、语言适配与调用边界；接口连线不是物理数据通路或周期时序。
+
+| 原图 | 读图边界 |
+|---|---|
+| **传统程序如何接上运行时？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F5-ddd4b5a650504c29.png" alt="Fix F5：POSIX/C、WASI 与 Fixpoint API 的软件边界" width="240">](../gallery/papers/eurosys-2026-fix.md#f5)<br>[Fix F5 · 完整图与署名](../gallery/papers/eurosys-2026-fix.md#f5) · [读法](#software-boundaries) | 接口层不是物理互连；函数调用示意也不是实测时间线。 |
 
 <a id="browse-state"></a>
 ### 协议事件与状态表示
@@ -56,12 +65,11 @@
 <a id="browse-simulation"></a>
 ### 仿真工具与执行工作流
 
-找生成的实现、抽样与执行步骤；不要当作目标芯片拓扑。
+找抽样、模拟执行与软件调度步骤；目标周期由软件建模，不是宿主执行这些步骤所花的时间。生成 RTL 的结构见上方[资源与实现边界](#browse-structure)。
 
 | 原图 | 原图 |
 |---|---|
-| **这是仿真软件还是生成的硬件？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F10-78eb47fb1dd25852.png" alt="Assassyn F10：stage、寄存器与 FIFO 的 RTL 支持结构" width="240">](../gallery/papers/isca-2025-assassyn.md#f10)<br>[Assassyn F10 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f10) · [读法](#simulator-vs-rtl) | **先选样本，还是先确定测量边界？**<br>[<img src="../gallery/assets/taco-2026-looppoint-F2-b5924a78d7c491e0.png" alt="LoopPoint F2：抽样选择与模拟执行的工作流" width="240">](../gallery/papers/taco-2026-looppoint.md#f2)<br>[LoopPoint F2 · 完整图与署名](../gallery/papers/taco-2026-looppoint.md#f2) · [读法](#workflow) |
-| **生成的仿真器怎样调度与提交？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F9-23bf8e60dca171d9.png" alt="Assassyn F9：生成的 Rust 周期精确仿真器的调度与提交机制" width="240">](../gallery/papers/isca-2025-assassyn.md#f9)<br>[Assassyn F9 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f9) · [读法](#simulator-vs-rtl) | 与同文 F10 的生成 RTL 分开读：软件调度和硬件实现不是同一种执行载体。 |
+| **先选样本，还是先确定测量边界？**<br>[<img src="../gallery/assets/taco-2026-looppoint-F2-b5924a78d7c491e0.png" alt="LoopPoint F2：抽样选择与模拟执行的工作流" width="240">](../gallery/papers/taco-2026-looppoint.md#f2)<br>[LoopPoint F2 · 完整图与署名](../gallery/papers/taco-2026-looppoint.md#f2) · [读法](#workflow) | **生成的仿真器怎样调度与提交？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F9-23bf8e60dca171d9.png" alt="Assassyn F9：生成的 Rust 周期精确仿真器的调度与提交机制" width="240">](../gallery/papers/isca-2025-assassyn.md#f9)<br>[Assassyn F9 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f9) · [读法](#simulator-vs-rtl) |
 
 按名称找：[CREST](#cell-conflict) · [Fix](#software-boundaries) · [Quartz](#hardware-vs-tool) · [PIPM](#overview) · [DICE PHY](#pipeline) · [vCXLGen](#protocol) · [LVM](#representation) · [Assassyn](#simulator-vs-rtl) · [LoopPoint](#workflow) · [LDC](#cache-placement) · [HMFS](#metadata-structure) · [ReDON](#optical-mapping) · [XTRA](#xtra-coordination)。更多论文见[19类研究对象索引](../catalog/by-object.md)。
 
