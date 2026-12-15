@@ -9,13 +9,44 @@
 
 点击缩略图直接打开完整图页（含作者、版本、许可与修改说明）；“读法”跳到本页解释。以下是同一批已发布资产的缩小展示，不是新增图片；小图看不清的字段请进入原图查看。
 
-| 架构、通路与表示 | 时序、实现与工作流 |
+**按用途直接看图：** [硬件资源与系统边界](#browse-structure) · [流水线与跨层数据流](#browse-flow) · [协议事件与状态表示](#browse-state) · [仿真工具与执行工作流](#browse-simulation)
+
+<a id="browse-structure"></a>
+### 硬件资源与系统边界
+
+找主机、存储层、目录和数据落点。
+
+| 原图 | 原图 |
 |---|---|
-| **系统有哪些部件，数据在哪里？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png" alt="PIPM F6：主机、CXL 节点与映射表；查询不等于搬运" width="240">](../gallery/papers/asplos-2026-pipm.md#f6)<br>[PIPM F6 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f6) · [读法](#overview) · [F6/F9 对读](#pipm-resource-events) | **谁必须等谁？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F4-59777761ef8bdad6.png" alt="vCXLGen F4：参与者泳道、消息名称与先后关系" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f4)<br>[vCXLGen F4 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [读法](#protocol) |
-| **数据与反馈走哪条路？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F4-25eb5384717827f2.png" alt="DICE PHY F4：正向数据通路与反向 ACK/NACK" width="240">](../gallery/papers/isca-2026-dicephy.md#f4)<br>[DICE PHY F4 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f4) · [读法](#pipeline) | **一个表项到底存什么？**<br>[<img src="../gallery/assets/micro-2025-lvm-F8-78b813d9e61ee061.png" alt="LVM F8：可见字段与位宽，不是完整存储预算" width="240">](../gallery/papers/micro-2025-lvm.md#f8)<br>[LVM F8 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f8) · [读法](#representation) |
+| **系统有哪些部件，数据在哪里？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png" alt="PIPM F6：主机、CXL 节点与映射表；查询不等于搬运" width="240">](../gallery/papers/asplos-2026-pipm.md#f6)<br>[PIPM F6 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f6) · [读法](#overview) · [F6/F9 对读](#pipm-resource-events) | **逻辑共享的数据实际在哪里？**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F4-22562e616ccd60b3.png" alt="LDC F4：本地命中、远程命中与写入分流" width="240">](../gallery/papers/eurosys-2026-ldc.md#f4)<br>[LDC F4 · 完整图与署名](../gallery/papers/eurosys-2026-ldc.md#f4) · [读法与实验](#cache-placement) |
+| **文件内容与元数据结构怎么分开？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F3-746a3cf5aea89e93.png" alt="HMFS F3：数据服务器、元数据服务器与局部索引展开" width="240">](../gallery/papers/socc-2025-hmfs.md#f3)<br>[HMFS F3 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f3) · [读法与实验](#metadata-structure) | **共享池中的哪些内容需要协调？**<br>[<img src="../gallery/assets/sosp-2026-xtra-F3-8a43d513a34f2413.png" alt="XTRA F3：协调目录的锁与版本，以及分离的应用数据、索引和日志" width="240">](../gallery/papers/sosp-2026-xtra.md#f3)<br>[XTRA F3 · 完整图与署名](../gallery/papers/sosp-2026-xtra.md#f3) · [读法与实验](#xtra-coordination) |
+
+<a id="browse-flow"></a>
+### 流水线与跨层数据流
+
+找数据通路、反馈和算子到器件的对应。
+
+| 原图 | 原图 |
+|---|---|
+| **数据与反馈走哪条路？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F4-25eb5384717827f2.png" alt="DICE PHY F4：正向数据通路与反向 ACK/NACK" width="240">](../gallery/papers/isca-2026-dicephy.md#f4)<br>[DICE PHY F4 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f4) · [读法](#pipeline) | **软件算子怎样落到光电器件？**<br>[<img src="../gallery/assets/todaes-2026-redon-F2-c604ae5143df274d.png" alt="ReDON F2：软件模型与光学传播、传感、电子调制的对应" width="240">](../gallery/papers/todaes-2026-redon.md#f2)<br>[ReDON F2 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f2) · [读法](#optical-mapping) |
+
+<a id="browse-state"></a>
+### 协议事件与状态表示
+
+找消息等待、状态分支与表项字段；字段图不表达事件顺序。
+
+| 原图 | 原图 |
+|---|---|
+| **谁必须等谁？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F4-59777761ef8bdad6.png" alt="vCXLGen F4：参与者泳道、消息名称与先后关系" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f4)<br>[vCXLGen F4 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [读法](#protocol) | **一个表项到底存什么？**<br>[<img src="../gallery/assets/micro-2025-lvm-F8-78b813d9e61ee061.png" alt="LVM F8：可见字段与位宽，不是完整存储预算" width="240">](../gallery/papers/micro-2025-lvm.md#f8)<br>[LVM F8 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f8) · [读法](#representation) |
+
+<a id="browse-simulation"></a>
+### 仿真工具与执行工作流
+
+找生成的实现、抽样与执行步骤；不要当作目标芯片拓扑。
+
+| 原图 | 原图 |
+|---|---|
 | **这是仿真软件还是生成的硬件？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F10-78eb47fb1dd25852.png" alt="Assassyn F10：stage、寄存器与 FIFO 的 RTL 支持结构" width="240">](../gallery/papers/isca-2025-assassyn.md#f10)<br>[Assassyn F10 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f10) · [读法](#simulator-vs-rtl) | **先选样本，还是先确定测量边界？**<br>[<img src="../gallery/assets/taco-2026-looppoint-F2-b5924a78d7c491e0.png" alt="LoopPoint F2：抽样选择与模拟执行的工作流" width="240">](../gallery/papers/taco-2026-looppoint.md#f2)<br>[LoopPoint F2 · 完整图与署名](../gallery/papers/taco-2026-looppoint.md#f2) · [读法](#workflow) |
-| **逻辑共享的数据实际在哪里？**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F4-22562e616ccd60b3.png" alt="LDC F4：本地命中、远程命中与写入分流" width="240">](../gallery/papers/eurosys-2026-ldc.md#f4)<br>[LDC F4 · 完整图与署名](../gallery/papers/eurosys-2026-ldc.md#f4) · [读法与实验](#cache-placement) | **文件内容与元数据结构怎么分开？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F3-746a3cf5aea89e93.png" alt="HMFS F3：数据服务器、元数据服务器与局部索引展开" width="240">](../gallery/papers/socc-2025-hmfs.md#f3)<br>[HMFS F3 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f3) · [读法与实验](#metadata-structure) |
-| **软件算子怎样落到光电器件？**<br>[<img src="../gallery/assets/todaes-2026-redon-F2-c604ae5143df274d.png" alt="ReDON F2：软件模型与光学传播、传感、电子调制的对应" width="240">](../gallery/papers/todaes-2026-redon.md#f2)<br>[ReDON F2 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f2) · [读法](#optical-mapping) | **共享池中的哪些内容需要协调？**<br>[<img src="../gallery/assets/sosp-2026-xtra-F3-8a43d513a34f2413.png" alt="XTRA F3：协调目录的锁与版本，以及分离的应用数据、索引和日志" width="240">](../gallery/papers/sosp-2026-xtra.md#f3)<br>[XTRA F3 · 完整图与署名](../gallery/papers/sosp-2026-xtra.md#f3) · [读法与实验](#xtra-coordination) |
 
 按名称找：[PIPM](#overview) · [DICE PHY](#pipeline) · [vCXLGen](#protocol) · [LVM](#representation) · [Assassyn](#simulator-vs-rtl) · [LoopPoint](#workflow) · [LDC](#cache-placement) · [HMFS](#metadata-structure) · [ReDON](#optical-mapping) · [XTRA](#xtra-coordination)。更多论文见[19类研究对象索引](../catalog/by-object.md)。
 

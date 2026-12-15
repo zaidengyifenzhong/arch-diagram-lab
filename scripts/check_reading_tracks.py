@@ -50,6 +50,19 @@ def check():
     assert not re.search(r'!\[|<img ', after), 'Source-only cases must not imply local images'
     thumbnails = re.findall(r'<img src="([^"]+)" alt="([^"]+)" width="(\d+)">', design)
     assert len(thumbnails) == 10
+    purpose_groups = {
+        'browse-structure': ('asplos-2026-pipm-F6', 'eurosys-2026-ldc-F4', 'socc-2025-hmfs-F3', 'sosp-2026-xtra-F3'),
+        'browse-flow': ('isca-2026-dicephy-F4', 'todaes-2026-redon-F2'),
+        'browse-state': ('asplos-2026-vcxlgen-F4', 'micro-2025-lvm-F8'),
+        'browse-simulation': ('isca-2025-assassyn-F10', 'taco-2026-looppoint-F2'),
+    }
+    browse = design.split('<a id="browse-design"></a>')[1].split('按名称找：')[0]
+    for fragment, assets in purpose_groups.items():
+        assert f'](#{fragment})' in browse
+        section = browse.split(f'<a id="{fragment}"></a>')[1].split('<a id=')[0]
+        assert section.count('<img ') == len(assets)
+        assert all(f'/assets/{asset}-' in section for asset in assets)
+
     from PIL import Image
     for src, alt, width in thumbnails:
         assert alt.strip() and int(width) == 240
