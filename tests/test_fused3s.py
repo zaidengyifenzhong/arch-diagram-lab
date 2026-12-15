@@ -5,7 +5,7 @@ class Fused3STests(unittest.TestCase):
  def test_source_scope_and_pages(self):
   data=json.loads((R/'gallery/figures.json').read_text());pid='ics-2025-fused3s'
   fs=[f for f in data['items'] if f['paper_id']==pid]
-  self.assertEqual([(f['figure_number'],f['pdf_page']) for f in fs],[(3,7),(4,8)])
+  self.assertEqual([(f['figure_number'],f['pdf_page']) for f in fs],[(3,7),(4,8),(2,6)])
   catalog=json.loads((R/'catalog/papers.json').read_text())['papers']
   self.assertEqual(len(catalog),100);self.assertNotIn(pid,{p['paper_id'] for p in catalog})
   self.assertEqual(sum(p['public_gallery']['figure_count'] for p in catalog),183)
@@ -18,4 +18,4 @@ class Fused3STests(unittest.TestCase):
    self.assertIn('94c712ec96716e25cdea168e8e1a6e81a16dc547',f['source_page_url'])
    self.assertTrue(r['license_evidence_url'].endswith('#page=1'))
   scope=json.loads((R/'gallery/scope.json').read_text())
-  self.assertIn({'paper_id':pid,'fixed_100_sample':False,'figure_numbers':[3,4]},scope['supplemental_papers'])
+  self.assertIn({'paper_id':pid,'fixed_100_sample':False,'figure_numbers':[2,3,4]},scope['supplemental_papers'])

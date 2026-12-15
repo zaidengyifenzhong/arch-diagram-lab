@@ -260,7 +260,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 ### 样本外原图（不计入固定样本统计）
 
-- **Fused3S · ICS 2025 · 样本外补充**：[F3](../gallery/papers/ics-2025-fused3s.md#f3) · [F4](../gallery/papers/ics-2025-fused3s.md#f4)
+- **Fused3S · ICS 2025 · 样本外补充**：[F2](../gallery/papers/ics-2025-fused3s.md#f2) · [F3](../gallery/papers/ics-2025-fused3s.md#f3) · [F4](../gallery/papers/ics-2025-fused3s.md#f4)
 
 ### 样本外实验原图（不计入固定样本统计）
 

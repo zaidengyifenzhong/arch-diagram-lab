@@ -4687,6 +4687,28 @@
       "attribution": "Qihan Kang, Mi Zhang, Patrick P. C. Lee, and Yongkang Hu. CREST: High-Performance Contention Resolution for Disaggregated Transactions. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790148. Copyright 2026 held by the owner/author(s). Source: https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf. Version: 18-physical-page author-hosted ASPLOS 2026 PDF (one ACM cover plus 17 article pages), Git commit e912ce27ad0908808186bdd3156081217e56853b, blob 58431c04f1616ff0ef59373d12551f7a9ad89be0; not independently asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F7 cropped from exact author Git PDF at 432 dpi; both panels, event numbers, cacheline boundaries and snapshot labels retained; caption and adjacent F6 excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "CREST F7，物理p6：左侧 Txn2 先读 C1 的旧值、后读 C2 的新值，展示跨 cell 的不一致快照；右侧将记录头中的锁和 epoch 快照与 cell 快照对照。§4.3 的检查同时要求相关锁未被其他事务持有且 epoch 匹配，不能只比较一个版本号。编号是示例事件顺序，不是实测时间。样本外补充，不计入固定100篇。",
       "source_note": "左侧 Txn2 先读 C1 的旧值、后读 C2 的新值，展示跨 cell 的不一致快照；右侧将记录头中的锁和 epoch 快照与 cell 快照对照。§4.3 的检查同时要求相关锁未被其他事务持有且 epoch 匹配，不能只比较一个版本号。编号是示例事件顺序，不是实测时间。样本外补充，不计入固定100篇。"
+    },
+    {
+      "id": "ics-2025-fused3s-F2-7e2e1166c3d4aee1",
+      "asset": "assets/ics-2025-fused3s-F2-7e2e1166c3d4aee1.png",
+      "paper_id": "ics-2025-fused3s",
+      "paper_short": "Fused3S · ICS 2025 · 样本外补充",
+      "paper_title": "Fused3S: Fast Sparse Attention on Tensor Cores",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "线程块间数据归属与三阶段融合",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 976,
+      "height": 792,
+      "source_url": "https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=6",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Whole F2 cropped from exact conference Git PDF at 288 dpi; both strategies, all data labels and stage arrows retained; caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Zitong Li, Aparna Chandramowlishwaran. Fused3S: Fast Sparse Attention on Tensor Cores. ICS 2025. DOI: https://doi.org/10.1145/3721145.3730430. Copyright 2025 held by the owner/authors. Source: https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf. Version: 15-page ICS 2025 PDF in conference repository commit 94c712ec96716e25cdea168e8e1a6e81a16dc547, blob 1ba1d4710ea0c6500912e8eecba36230b1880e72. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole F2 cropped from exact conference Git PDF at 288 dpi; both strategies, all data labels and stage arrows retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "Fused3S F2：上排 node-parallel、下排 edge-parallel，颜色表示 thread block 对数据块的归属；多色 Q/O 块表示多个线程块共享。沿 SDDMM → softmax → SpMM 追踪同一行，下面的拆分可能需要跨线程块协调。这里是工作划分而非 GPU 硬件拓扑或实测负载；样本外补充，不计入固定100篇。",
+      "source_note": "上排 node-parallel、下排 edge-parallel，颜色表示 thread block 对数据块的归属；多色 Q/O 块表示多个线程块共享。沿 SDDMM → softmax → SpMM 追踪同一行，下面的拆分可能需要跨线程块协调。这里是工作划分而非 GPU 硬件拓扑或实测负载；样本外补充，不计入固定100篇。"
     }
   ],
   "paper_objects": [
@@ -6709,9 +6731,16 @@
       "primary_object": "矩阵与张量计算内核",
       "specific_object": "Fused3S稀疏注意力融合GPU内核（ICS 2025样本外补充）",
       "conditional_design_advice": "先区分跨CTA/SM的工作分配、同一线程块内warp的协作及寄存器布局三个层次，再追踪任务和数据；不要把不同论文的输入和分工视为相同。",
-      "this_paper_figure_sequence": "先读固定样本 Voltrix F4/F8 的均衡目标与SM分工，再读本篇 F3（物理第7页）的warp分工与 F4（物理第8页）的寄存器布局。",
+      "this_paper_figure_sequence": "先看 F2（p6）的线程块间归属，再看 F3/F4 的线程块内 warp 分工与寄存器布局。",
       "source_ambiguity_or_scope": "ICS 2025样本外补充，仅收F3/F4；不增加固定100篇样本或其分类覆盖完成量。Voltrix是SpMM内核，本篇融合SDDMM、softmax和SpMM，不能据机制图比较性能或假定输入一致。",
       "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=6"
+        },
         {
           "figure_id": "F3",
           "pdf_pages": [
@@ -6935,5 +6964,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的211个非实验图示条目（209个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／28张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的212个非实验图示条目（210个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／29张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录51篇论文的211个非实验图示条目（209个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／28张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录51篇论文的212个非实验图示条目（210个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／29张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -4772,6 +4772,44 @@
       ],
       "dpi": 432,
       "review_note": "Exact 18-page author Git source hash verified. Visible CC BY 4.0 on physical p2; full p6, F7 caption, section 4.3 and final crop visually checked. Both complete mechanism panels retained, no neighboring F6 or prose. No experimental data or third-party image credits/license exceptions found. Event order and snapshot checks are not timing measurements or a standalone correctness proof."
+    },
+    {
+      "id": "ics-2025-fused3s-F2-7e2e1166c3d4aee1",
+      "asset": "assets/ics-2025-fused3s-F2-7e2e1166c3d4aee1.png",
+      "paper_id": "ics-2025-fused3s",
+      "paper_short": "Fused3S · ICS 2025 · 样本外补充",
+      "paper_title": "Fused3S: Fast Sparse Attention on Tensor Cores",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "线程块间数据归属与三阶段融合",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 976,
+      "height": 792,
+      "source_url": "https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=6",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Whole F2 cropped from exact conference Git PDF at 288 dpi; both strategies, all data labels and stage arrows retained; caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Zitong Li, Aparna Chandramowlishwaran. Fused3S: Fast Sparse Attention on Tensor Cores. ICS 2025. DOI: https://doi.org/10.1145/3721145.3730430. Copyright 2025 held by the owner/authors. Source: https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf. Version: 15-page ICS 2025 PDF in conference repository commit 94c712ec96716e25cdea168e8e1a6e81a16dc547, blob 1ba1d4710ea0c6500912e8eecba36230b1880e72. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole F2 cropped from exact conference Git PDF at 288 dpi; both strategies, all data labels and stage arrows retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "Fused3S F2：上排 node-parallel、下排 edge-parallel，颜色表示 thread block 对数据块的归属；多色 Q/O 块表示多个线程块共享。沿 SDDMM → softmax → SpMM 追踪同一行，下面的拆分可能需要跨线程块协调。这里是工作划分而非 GPU 硬件拓扑或实测负载；样本外补充，不计入固定100篇。",
+      "source_note": "上排 node-parallel、下排 edge-parallel，颜色表示 thread block 对数据块的归属；多色 Q/O 块表示多个线程块共享。沿 SDDMM → softmax → SpMM 追踪同一行，下面的拆分可能需要跨线程块协调。这里是工作划分而非 GPU 硬件拓扑或实测负载；样本外补充，不计入固定100篇。",
+      "sha256": "7e2e1166c3d4aee10597afd622da4eb772d7ae4c0467850016fdfd95d5527fb8",
+      "source_pdf_sha256": "ae75894a4490a20d41a5d3d6132bb55c20c5dc798acf7ffafffc4dc7796c0ef8",
+      "license_evidence_url": "https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=1",
+      "size_bytes": 65464,
+      "git_blob_sha": "6dcda19d27f6288e44376e77fdff4be35d77b750",
+      "source_version": "15-page ICS 2025 PDF in conference repository commit 94c712ec96716e25cdea168e8e1a6e81a16dc547, blob 1ba1d4710ea0c6500912e8eecba36230b1880e72",
+      "source_git_commit": "94c712ec96716e25cdea168e8e1a6e81a16dc547",
+      "source_git_blob": "1ba1d4710ea0c6500912e8eecba36230b1880e72",
+      "crop_box_pdf_points": [
+        52,
+        80,
+        296,
+        278
+      ],
+      "dpi": 288,
+      "review_note": "Verified exact 15-page conference Git PDF SHA-256 and blob. Visually checked p1 CC BY 4.0, full p6, F2 caption/body and final crop. Complete two mechanism panels; no experimental values or third-party figure credits/exceptions identified. Colors denote thread-block ownership, not measured utilization."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."

@@ -9,7 +9,7 @@ from scripts.report_catalog_access import ROOT, load_access, MISSING_REASONS
 
 # Selected supplemental reading links only; never part of fixed-sample coverage.
 SUPPLEMENTAL_LINKS = {
-    '矩阵与张量计算内核': {'ics-2025-fused3s': (3, 4)},
+    '矩阵与张量计算内核': {'ics-2025-fused3s': (2, 3, 4)},
     '文件、存储与缓存软件': {'socc-2025-hmfs': (1, 3), 'eurosys-2026-ldc': (1, 4)},
     '模拟器与仿真平台': {'taco-2026-looppoint': (2, 4)},
 }

@@ -1,10 +1,10 @@
 # Fused3S: Fast Sparse Attention on Tensor Cores
 
-[返回图集](../README.md) · Fused3S · ICS 2025 · 2张非实验图
+[返回图集](../README.md) · Fused3S · ICS 2025 · 3张非实验图
 
 研究对象：矩阵与张量计算内核 / Fused3S稀疏注意力融合GPU内核（ICS 2025样本外补充）
 
-ICS 2025样本外补充，仅收F3/F4；不增加固定100篇样本或其分类覆盖完成量。Voltrix是SpMM内核，本篇融合SDDMM、softmax和SpMM，不能据机制图比较性能或假定输入一致。
+ICS 2025样本外补充，收录F2/F3/F4；不增加固定100篇样本或其分类覆盖完成量。Voltrix是SpMM内核，本篇融合SDDMM、softmax和SpMM，不能据机制图比较性能或假定输入一致。
 
 先读固定样本 Voltrix F4/F8 的均衡目标与SM分工，再读本篇 F3（物理第7页）的warp分工与 F4（物理第8页）的寄存器布局。
 
@@ -16,7 +16,21 @@ ICS 2025样本外补充，仅收F3/F4；不增加固定100篇样本或其分类�
 
 ## 图号导航
 
-[F3](#f3) · [F4](#f4)
+[F2](#f2) · [F3](#f3) · [F4](#f4)
+
+## F2
+
+![Fused3S F2：线程块间数据归属](../assets/ics-2025-fused3s-F2-7e2e1166c3d4aee1.png)
+
+[原文物理 p6](https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=6) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+上排 node-parallel、下排 edge-parallel，颜色表示 thread block 对数据块的归属；多色 Q/O 块表示多个线程块共享。沿 SDDMM → softmax → SpMM 追踪同一行，下面的拆分可能需要跨线程块协调。这里是工作划分而非 GPU 硬件拓扑或实测负载；样本外补充，不计入固定100篇。
+
+先问：一行由几个线程块负责？再到 [F3](#f3) 看同一线程块内部的 warp 分工。§3.2 采用 node-parallel 融合并通过行窗口重排缓解负载不均；[实验 F7](../../docs/experimental-figures.md#fused3s-f7) 比较逐 SM 活动时间，不能把本图颜色当作该测量值。
+
+署名：Zitong Li, Aparna Chandramowlishwaran. Fused3S: Fast Sparse Attention on Tensor Cores. ICS 2025. DOI: https://doi.org/10.1145/3721145.3730430. Copyright 2025 held by the owner/authors. Source: https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf. Version: 15-page ICS 2025 PDF in conference repository commit 94c712ec96716e25cdea168e8e1a6e81a16dc547, blob 1ba1d4710ea0c6500912e8eecba36230b1880e72. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole F2 cropped from exact conference Git PDF at 288 dpi; both strategies, all data labels and stage arrows retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Whole F2 cropped from exact conference Git PDF at 288 dpi; both strategies, all data labels and stage arrows retained; caption and prose excluded; no redrawing or recoloring. 图注与正文未见本图第三方署名或许可例外。
 
 ## F3
 
