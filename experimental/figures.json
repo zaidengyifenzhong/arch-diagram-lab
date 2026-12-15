@@ -419,6 +419,25 @@
       "dpi": 400,
       "license": "CC-BY-4.0",
       "review": "Exact source SHA-256 matches author Git manuscript. Visible copyright p1, complete p8, caption, sections 3.3-3.5 and final crop inspected. No figure-specific external graphics credit or license exception found; application identity is not redistribution of benchmark data. Both IPC timelines, axes, zoom connectors and PC/count boundary labels retained; caption and prose excluded. Cycles, not host wall-clock time; color identity and physical measurement provenance are not inferred."
+    },
+    {
+      "id": "asplos-2026-pipm-f13",
+      "source_id": "asplos-2026-pipm",
+      "figure": "F13",
+      "physical_page": 11,
+      "asset": "assets/asplos-2026-pipm-F13.png",
+      "sha256": "d9772d4b91b3eb9bf719331eeaf5baf1b674b8ddc3d634d1b4094e4cc2f918ed",
+      "width": 1215,
+      "height": 380,
+      "crop_box_pdf_points": [
+        53,
+        476,
+        296,
+        552
+      ],
+      "dpi": 360,
+      "license": "CC-BY-4.0",
+      "review": "Exact 16-page author Git PDF SHA-256, bytes and blob verified. Visually checked p1 CC BY 4.0, full p11, F13 caption, section 5.3.2 and final crop. Complete legend, workload/Avg labels and axes retained, caption and neighboring prose excluded. No figure-specific third-party credit or license exception found. Ratios are simulation results, not measured migration duration; PIPM-page allocation and PIPM-line actual cache-line footprint are distinct quantities."
     }
   ],
   "sources": {

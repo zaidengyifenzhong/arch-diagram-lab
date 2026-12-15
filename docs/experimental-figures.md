@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **22 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F8/F9、XTRA F9、vCXLGen F13、Assassyn F17、ReDON F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **23 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F8/F9、XTRA F9、vCXLGen F13、Assassyn F17、ReDON F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／213 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -59,7 +59,7 @@
 | **总时延花在哪些阶段？**<br>[<img src="../experimental/assets/asplos-2026-crest-F14.png" alt="CREST F14：平均时延堆叠" width="260">](../experimental/assets/asplos-2026-crest-F14.png)<br>[读法](#crest-f14) · [署名](../experimental/README.md#crest-f14) | **逐步加入机制，是否都受益？**<br>[<img src="../experimental/assets/asplos-2026-crest-F15.png" alt="CREST F15：增量配置因素分析" width="260">](../experimental/assets/asplos-2026-crest-F15.png)<br>[读法](#crest-f15) · [署名](../experimental/README.md#crest-f15) |
 | **工作在各个 SM 上均衡吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F7.png" alt="Fused3S F7：逐 SM 活动时间前后对照" width="260">](../experimental/assets/ics-2025-fused3s-F7.png)<br>[读法](#fused3s-f7) · [署名](../experimental/README.md#fused3s-f7) | **局部加速为何不等于整模型加速？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F8.png" alt="Fused3S F8：端到端比值与内核时间占比" width="260">](../experimental/assets/ics-2025-fused3s-F8.png)<br>[读法](#fused3s-f8) · [署名](../experimental/README.md#fused3s-f8) |
 | **缓存覆盖相近，吞吐为何不同？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F8.png" alt="LDC F8：覆盖、吞吐、命中率及固定写比例下的读写时延" width="260">](../experimental/assets/eurosys-2026-ldc-F8.png)<br>[读法](#ldc-f8) · [署名](../experimental/README.md#ldc-f8) | **时延分桶，堆叠的是概率吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F13.png" alt="vCXLGen F13：按时延区间和读写类型分解归一化 LLC 累积周期" width="260">](../experimental/assets/asplos-2026-vcxlgen-F13.png)<br>[读法](#vcxlgen-f13) · [署名](../experimental/README.md#vcxlgen-f13) |
-| **较短的柱，完成了同样的工作吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F8.png" alt="Fix F8：单机 I/O 外置对照与集群任务时间分解，Pheromone 仅含 map 阶段" width="260">](../experimental/assets/eurosys-2026-fix-F8.png)<br>[读法](#fix-f8) · [署名](../experimental/README.md#fix-f8) | 比较前先确认每根柱的任务边界；没有分解不表示某阶段耗时为零。 |
+| **较短的柱，完成了同样的工作吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F8.png" alt="Fix F8：单机 I/O 外置对照与集群任务时间分解，Pheromone 仅含 map 阶段" width="260">](../experimental/assets/eurosys-2026-fix-F8.png)<br>[读法](#fix-f8) · [署名](../experimental/README.md#fix-f8) | **分配了多少，实际迁移了多少？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F13.png" alt="PIPM F13：页级分配与实际缓存行迁移的本地占用比例" width="260">](../experimental/assets/asplos-2026-pipm-F13.png)<br>[读法](#pipm-f13) · [署名](../experimental/README.md#pipm-f13) |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -87,6 +87,7 @@
 | 对照没有完整结果 | OOM 保留项目位置并标原因；未完成测试的折线止于最后观测点，不补零或插值；仅完成部分阶段的数值保留范围标注，不参加完整任务排名 | [Fused3S F8(a/c)：OOM](#fused3s-f8) · [XTRA F9 SmallBank：活锁后无结果](#xtra-f9) · [Fix F8(b)：map-only，缺少分解另说](#fix-f8) |
 | 同一批负载的预测值与参照值 | 哪些负载偏离？按同一负载配对；不同量纲分面 | [LoopPoint F5：配对误差](#looppoint-f5) · [F8：百分比与 MPKI 差](#looppoint-f8) |
 | 两种验证环境，或误差与成本两组数 | 参考是谁、代价算什么？保留不同指标与计时边界 | [LoopPoint F12：模拟／硬件 ROI 验证](#looppoint-f12) · [F11：误差与模拟工作量](#looppoint-f11) |
+| 同一分母下两种占用口径 | 分配量与实际迁移量分组并列，不当作耗时 | [PIPM F13：页与缓存行](#pipm-f13) |
 | 同一负载在多档资源配置下的结果 | 输入改变后怎样变化？按配置分组；写清理想参照 | [PIPM F15：带宽](#pipm-f15) · [F16：缓存容量](#pipm-f16) |
 | 资源扫描曲线与固定目标值 | 达到同一吞吐要多少资源？曲线与目标线求交 | [LDC F10：缓存容量需求](#ldc-f10) |
 | 扩服务器与扩数据集的两组测量 | 是资源扩展还是数据规模？不同横轴分面 | [HMFS F9：两种扩展性](#hmfs-f9) |
@@ -212,6 +213,27 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 </details>
 
 **可复用建议：** 对同一横轴并列画“端到端性能”和“局部时间占比”，保持 GPU、数据集、维度与方法对应；显式编码失败原因。跨 GPU 的归一化基线各自重新定义，不能用同样的柱高推断相同绝对运行时间。该图支持本配置的比较，不是所有模型或数据集的一般保证；实验未在本项目复现。
+
+<a id="pipm-f13"></a>
+## 原图卡：分配了多少，实际迁移了多少？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+![PIPM F13：各工作负载的本地内存占用比例与 Avg，区分 PIPM-page 和 PIPM-line](../experimental/assets/asplos-2026-pipm-F13.png)
+
+**PIPM，16 页 ASPLOS 2026 作者稿，F13，物理 p11、§5.3.2。** [精确来源、许可与署名](../experimental/README.md#pipm-f13)。这是 §5.1 模拟评估的占用统计，不是真机测量。
+
+**先问：** 绿色 PIPM-page 与黄色 PIPM-line 的分母相同，为什么不能都叫“搬走的页”？
+
+<details><summary>区分分配与迁移，再读平均值</summary>
+
+纵轴 Local Memory Footprint Ratio 是每主机本地内存占用相对总占用的平均比例。PIPM-page 表示页级分配，PIPM-line 表示实际缓存行迁移的占用；不是迁移耗时、流量速率或累计搬运字节数。横轴是工作负载，末尾 Avg 是汇总，不是另一项工作负载。§5.3.2 报告平均 7.3% 与 5.5%，不能把这两个汇总值套给每个负载。
+
+HW-static 未画在图中不代表零：正文说明其固定映射对应每主机 25% 本地分配。回到 [PIPM F6/F7/F9 设计图卡](design-figures.md#overview)，区分映射、分配与符合条件的单条缓存行迁移；本图不展示协议事件先后，也不能直接推出性能收益。
+
+**选图：** 同一组工作负载、同一分母但不同统计对象，用相邻分组柱并明确图例；不要把两种量堆叠成总量。
+
+</details>
 
 <a id="pipm-f15"></a>
 ## 原图卡：同一负载的三档带宽

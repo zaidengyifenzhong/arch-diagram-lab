@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、22 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、23 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -271,3 +271,16 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 首页印有 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，2026 owner/authors。已核查版权页、p8 全页与图注、§3.3–3.5 及最终裁图；未见本图第三方图材署名或许可例外。基准名称不代表本项目分发基准数据，不表示作者背书。
 
 修改：400 dpi 完整裁切栅格化，保留上下图、全部坐标、放大连线和 PC/count 标记，去除图注与正文，不改色、不重绘。未上传 PDF、未运行实验。
+
+<a id="pipm-f13"></a>
+## PIPM F13：分配占用与实际迁移占用
+
+署名：Gangqi Huang、Heiner Litz、Yuanchao Xu。*PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory*，ASPLOS 2026，DOI [10.1145/3779212.3790203](https://doi.org/10.1145/3779212.3790203)。沿用上方 PIPM 的精确 16 页作者 Git 稿，源 SHA-256 `890b258e08f6fca92c656e0180d9f2a7ab93bc5c9818b33fcb51cd5bf4055853`；未替换版本。
+
+[原文物理 p11、§5.3.2](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=11) · [读法](../docs/experimental-figures.md#pipm-f13)
+
+![PIPM F13 完整图：每主机本地内存占用比例，区分页级分配和缓存行迁移](assets/asplos-2026-pipm-F13.png)
+
+许可：Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。逐图核对 F13、图注及 §5.3.2，未见第三方图像署名或许可例外；不表示作者背书。
+
+修改：360 dpi 裁出完整图，保留所有方案、工作负载、Avg、纵轴和图例；排除正文与图注，不重绘、不改色。裁框、尺寸及图片 SHA-256 见清单。

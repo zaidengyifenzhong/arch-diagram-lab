@@ -42,7 +42,7 @@ def check():
         'browse-time': ('looppoint-f3',),
         'browse-validation': ('looppoint-f5', 'looppoint-f8', 'looppoint-f11', 'looppoint-f12'),
         'browse-sensitivity': ('pipm-f15', 'pipm-f16', 'ldc-f10', 'hmfs-f9', 'xtra-f9', 'fix-f9'),
-        'browse-components': ('crest-f14', 'crest-f15', 'fused3s-f7', 'fused3s-f8', 'ldc-f8', 'vcxlgen-f13', 'fix-f8'),
+        'browse-components': ('crest-f14', 'crest-f15', 'fused3s-f7', 'fused3s-f8', 'ldc-f8', 'vcxlgen-f13', 'fix-f8', 'pipm-f13'),
         'browse-cost': ('fix-f7', 'hmfs-f10', 'assassyn-f17', 'redon-f11'),
     }
     for fragment, anchors in thumbnail_groups.items():
