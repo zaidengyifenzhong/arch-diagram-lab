@@ -58,10 +58,10 @@ def check():
         assert f']({src})' in design, 'Thumbnail must reuse a full card image'
         with Image.open(dest) as im:
             im.verify()
-    assert len(re.findall(r'!\[', design)) == 12
+    assert len(re.findall(r'!\[', design)) == 13
     assert len(re.findall(r'^## \d+\.', exp, re.M)) == 7
     assert len(re.findall(r'^## \d+\.', design, re.M)) == 10
-    print(f'Reading tracks: {links} local links/anchors valid; {len(figures)} experimental images + 7 source-only cases; 12 existing-image design cards across 10 cases; 10 decodable linked thumbnails.')
+    print(f'Reading tracks: {links} local links/anchors valid; {len(figures)} experimental images + 7 source-only cases; 13 existing-image design cards across 10 cases; 10 decodable linked thumbnails.')
 
 
 if __name__ == '__main__':

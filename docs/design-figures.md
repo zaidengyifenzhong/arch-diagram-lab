@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 10 个案例、12 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
+先选读者要追踪的对象，再决定框和箭头。下面 10 个案例、13 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -11,7 +11,7 @@
 
 | 架构、通路与表示 | 时序、实现与工作流 |
 |---|---|
-| **系统有哪些部件，数据在哪里？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png" alt="PIPM F6：主机、CXL 节点与映射表；查询不等于搬运" width="240">](../gallery/papers/asplos-2026-pipm.md#f6)<br>[PIPM F6 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f6) · [读法](#overview) | **谁必须等谁？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F4-59777761ef8bdad6.png" alt="vCXLGen F4：参与者泳道、消息名称与先后关系" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f4)<br>[vCXLGen F4 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [读法](#protocol) |
+| **系统有哪些部件，数据在哪里？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png" alt="PIPM F6：主机、CXL 节点与映射表；查询不等于搬运" width="240">](../gallery/papers/asplos-2026-pipm.md#f6)<br>[PIPM F6 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f6) · [读法](#overview) · [F6/F9 对读](#pipm-resource-events) | **谁必须等谁？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F4-59777761ef8bdad6.png" alt="vCXLGen F4：参与者泳道、消息名称与先后关系" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f4)<br>[vCXLGen F4 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [读法](#protocol) |
 | **数据与反馈走哪条路？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F4-25eb5384717827f2.png" alt="DICE PHY F4：正向数据通路与反向 ACK/NACK" width="240">](../gallery/papers/isca-2026-dicephy.md#f4)<br>[DICE PHY F4 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f4) · [读法](#pipeline) | **一个表项到底存什么？**<br>[<img src="../gallery/assets/micro-2025-lvm-F8-78b813d9e61ee061.png" alt="LVM F8：可见字段与位宽，不是完整存储预算" width="240">](../gallery/papers/micro-2025-lvm.md#f8)<br>[LVM F8 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f8) · [读法](#representation) |
 | **这是仿真软件还是生成的硬件？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F10-78eb47fb1dd25852.png" alt="Assassyn F10：stage、寄存器与 FIFO 的 RTL 支持结构" width="240">](../gallery/papers/isca-2025-assassyn.md#f10)<br>[Assassyn F10 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f10) · [读法](#simulator-vs-rtl) | **先选样本，还是先确定测量边界？**<br>[<img src="../gallery/assets/taco-2026-looppoint-F2-b5924a78d7c491e0.png" alt="LoopPoint F2：抽样选择与模拟执行的工作流" width="240">](../gallery/papers/taco-2026-looppoint.md#f2)<br>[LoopPoint F2 · 完整图与署名](../gallery/papers/taco-2026-looppoint.md#f2) · [读法](#workflow) |
 | **逻辑共享的数据实际在哪里？**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F4-22562e616ccd60b3.png" alt="LDC F4：本地命中、远程命中与写入分流" width="240">](../gallery/papers/eurosys-2026-ldc.md#f4)<br>[LDC F4 · 完整图与署名](../gallery/papers/eurosys-2026-ldc.md#f4) · [读法与实验](#cache-placement) | **文件内容与元数据结构怎么分开？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F3-746a3cf5aea89e93.png" alt="HMFS F3：数据服务器、元数据服务器与局部索引展开" width="240">](../gallery/papers/socc-2025-hmfs.md#f3)<br>[HMFS F3 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f3) · [读法与实验](#metadata-structure) |
@@ -31,6 +31,31 @@
 **画法：** 先圈主机与 CXL 节点的归属，给表项和应用数据不同的名称；为查询、映射更新、实际迁移标不同动词。总览只保留跨边界接口，具体条件放到 F9 式局部机制图；大量字段用表格，不把每一位挤进总览。
 
 **反例：** 把更新目录的箭头画成整页传输，会误导读者以为选择主机就立即迁移。框是目标系统组件，不应混入运行模拟器的宿主进程。
+
+<a id="pipm-resource-events"></a>
+### 对读原图：资源位置与迁移事件不能共用一种箭头
+
+[![PIPM F9：主机与设备两侧的目录、内存位、状态编码和事件触发的转换](../gallery/assets/asplos-2026-pipm-F9-1fae487e6e262bc9.png)](../gallery/papers/asplos-2026-pipm.md#f9)
+
+*已显示既有原图 · 16 页 ASPLOS 2026 作者固定 Git 稿，物理 p8 · CC BY 4.0 · [完整署名、来源及裁切说明](../gallery/papers/asplos-2026-pipm.md#f9)。与上方 F6（物理 p5）配对，不是新增收录。*
+
+**先问：** F6 已经指出目的主机与本地地址，为什么还需要 F9？沿 Case 1 的本地 writeback，哪一个事件才让一条缓存线真正进入主机 DRAM？
+
+| 读者要找什么 | F6：资源与边界 | F9：状态与事件 |
+|---|---|---|
+| 两端是谁 | Compute node 与 CXL memory node；各有目录、控制器和 DRAM | 左侧展开 Local／Device Coherence Directory；右侧分别画主机与设备状态转换 |
+| 映射与数据在哪里 | Global Remapping Table 选主机，Local Remapping Table 给本地地址；remapping cache 不是应用数据存储 | Mem. State 位与目录状态共同解释迁移后的状态，不能只看一个 M/S/I 字母 |
+| 箭头能回答什么 | 组件之间的连接与访问边界，不给出完整执行先后 | 标号指向正文的事件条件与转换，不表示固定时间间隔，也不是必须依次执行的步骤 1→6 |
+
+<details><summary>跟一条线核对，而不是把整页搬运想当然</summary>
+
+先在 F6 找到目的主机 DRAM，再回 F9 的 Case 1。按 [§4.3.2–4.3.3，物理 p7](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=7)，在已经选定迁移目的主机、该线尚未迁入本地内存且本地目录为 M 的条件下，本地 writeback 才触发增量迁移；相关缓存／目录项失效、内存位更新，完成后两端的 PIPM 状态为 I′。这里移动的是符合条件的一条线，不是 F6 映射一更新就搬完整页。
+
+随后若出现 Case 2 的另一主机请求，还必须满足该线已迁入、两侧为 I′ 且无有效缓存副本等条件，才沿正文追踪回迁。Case 2 不是 Case 1 后必然紧接的一步；不能将图中的编号读成一条全协议执行轨迹。
+
+**选图建议：** 说明“谁拥有哪块资源”先画 F6 式结构；说明“遇到什么会改变状态”另画 F9 式转换，并用同名目录与 DRAM 对齐两图。如果问题是具体消息谁先发、谁等谁，应另外选一条合法路径画泳道或列事件表，不能用状态节点间的距离推导等待时间。只讲一个简单访问路径时可以在结构图上加有名箭头；一旦有状态条件和分支，就不要把所有转移塞进总览。
+
+</details>
 
 <a id="pipeline"></a>
 ## 2. Pipeline：数据与反馈不共用一个模糊箭头
