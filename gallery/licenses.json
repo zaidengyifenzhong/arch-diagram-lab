@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录51篇论文的209个非实验图示条目（207个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／25张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录51篇论文的210个非实验图示条目（208个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／27张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -4696,6 +4696,44 @@
       ],
       "dpi": 360,
       "review_note": "Exact author Git blob and PDF SHA-256 verified; visible CC BY 4.0 on p1. Full p3 and final crop visually checked: entire F3, including a/b/c labels, Sim/Impl branches and bottom alignment arrow; neighboring F2 and caption excluded. No experiments or third-party credits/exceptions found in F3 or caption. Figure is tool workflow, not target hardware topology."
+    },
+    {
+      "id": "eurosys-2026-fix-F5-ddd4b5a650504c29",
+      "asset": "assets/eurosys-2026-fix-F5-ddd4b5a650504c29.png",
+      "paper_id": "eurosys-2026-fix",
+      "paper_short": "Fix · EuroSys 2026 · 样本外补充",
+      "paper_title": "Fix: externalizing network I/O in serverless computing",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "软件接口与运行时分层",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 1010,
+      "height": 465,
+      "source_url": "https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=7",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete F5 cropped from exact author Git proceedings PDF and rasterized at 360 dpi; all API labels retained; caption, Listing 1 and neighboring F6 excluded; no redrawing or recoloring.",
+      "attribution": "Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. Fix: externalizing network I/O in serverless computing. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3769387. Copyright 2026 held by the owner/authors. Source: https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf. Version: 16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F5 cropped from exact author Git proceedings PDF and rasterized at 360 dpi; all API labels retained; caption, Listing 1 and neighboring F6 excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "Fix F5，物理p7：F5 展示软件接口分层：CPython／add_posix 经 wasi-libc 的 POSIX/C 接口与 Flatware 的 WASI 适配，最终使用 Fixpoint API；if／fib 是直接使用底层接口的例子。箭头标注接口位置，不是事件时间线或芯片互连。样本外补充，不计入固定100篇。",
+      "source_note": "F5 展示软件接口分层：CPython／add_posix 经 wasi-libc 的 POSIX/C 接口与 Flatware 的 WASI 适配，最终使用 Fixpoint API；if／fib 是直接使用底层接口的例子。箭头标注接口位置，不是事件时间线或芯片互连。样本外补充，不计入固定100篇。",
+      "sha256": "ddd4b5a650504c2921cc0242c4d0439e1b8c11518bfe6db64a77e0f0839bf59c",
+      "source_pdf_sha256": "e873108d7db61e45fbf9b2510e8aabdd8db100e23edb74645adfe09642486464",
+      "license_evidence_url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=1",
+      "size_bytes": 44688,
+      "git_blob_sha": "2fce2527a5fbd759c70e0aded99ce83188df6c22",
+      "source_version": "16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c",
+      "source_git_commit": "a9ee71a85c58eb48c635725d2128188649144872",
+      "source_git_blob": "e0850a798517208e74c585615359abaa15a5480c",
+      "crop_box_pdf_points": [
+        338,
+        200,
+        540,
+        293
+      ],
+      "dpi": 360,
+      "review_note": "Exact 16-page author Git source hash and visible p1 CC BY 4.0 verified. Physical p7 F5, caption, section 4.1.4 and final crop visually checked. All API labels and software boxes retained, neighboring listing and F6 excluded. No experimental data or third-party image credits/exceptions found. Software names are labels, not copied logos; software license is not used as image permission."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."

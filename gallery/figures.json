@@ -4643,6 +4643,28 @@
       "attribution": "Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F3 cropped from the exact author Git PDF and rasterized at 360 dpi; all labels and boundary arrows retained, caption and neighboring F2 excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "Assassyn F3，作者稿物理p3：F3 是工具工作流：语言前端经程序 IR 与编译重写，分别生成事件仿真器和 RTL 实现。Sim／Impl 是两个输出方向，不是目标芯片上的两条数据通路；Naturally aligned 是设计目标，仍须正文的对齐验证，不是此示意图自身证明。",
       "source_note": "F3 是工具工作流：语言前端经程序 IR 与编译重写，分别生成事件仿真器和 RTL 实现。Sim／Impl 是两个输出方向，不是目标芯片上的两条数据通路；Naturally aligned 是设计目标，仍须正文的对齐验证，不是此示意图自身证明。"
+    },
+    {
+      "id": "eurosys-2026-fix-F5-ddd4b5a650504c29",
+      "asset": "assets/eurosys-2026-fix-F5-ddd4b5a650504c29.png",
+      "paper_id": "eurosys-2026-fix",
+      "paper_short": "Fix · EuroSys 2026 · 样本外补充",
+      "paper_title": "Fix: externalizing network I/O in serverless computing",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "软件接口与运行时分层",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 1010,
+      "height": 465,
+      "source_url": "https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=7",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete F5 cropped from exact author Git proceedings PDF and rasterized at 360 dpi; all API labels retained; caption, Listing 1 and neighboring F6 excluded; no redrawing or recoloring.",
+      "attribution": "Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. Fix: externalizing network I/O in serverless computing. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3769387. Copyright 2026 held by the owner/authors. Source: https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf. Version: 16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F5 cropped from exact author Git proceedings PDF and rasterized at 360 dpi; all API labels retained; caption, Listing 1 and neighboring F6 excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "Fix F5，物理p7：F5 展示软件接口分层：CPython／add_posix 经 wasi-libc 的 POSIX/C 接口与 Flatware 的 WASI 适配，最终使用 Fixpoint API；if／fib 是直接使用底层接口的例子。箭头标注接口位置，不是事件时间线或芯片互连。样本外补充，不计入固定100篇。",
+      "source_note": "F5 展示软件接口分层：CPython／add_posix 经 wasi-libc 的 POSIX/C 接口与 Flatware 的 WASI 适配，最终使用 Fixpoint API；if／fib 是直接使用底层接口的例子。箭头标注接口位置，不是事件时间线或芯片互连。样本外补充，不计入固定100篇。"
     }
   ],
   "paper_objects": [
@@ -6634,8 +6656,8 @@
       "primary_object": "运行时与调度系统",
       "specific_object": "Fix无服务器计算模型与Fixpoint运行时（样本外补充）",
       "conditional_design_advice": "先找调用及数据依赖如何表示，再找谁解释这些对象并安排 I/O；区分表示图与运行时结构图，不从箭头推断性能。",
-      "this_paper_figure_sequence": "F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）定位解释这些对象的调度器及网络工作者。",
-      "source_ambiguity_or_scope": "固定100篇样本外补充，不计入样本或其分类覆盖完成量。仅收 F1/F6，F7 等实验图不收。Arca 的 effects 接口与 Fix 的依赖表示可对照阅读，但不是同一实现。",
+      "this_paper_figure_sequence": "F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）定位解释这些对象的调度器及网络工作者。 F5（物理p7）补充 POSIX/C、WASI 与 Fixpoint API 的软件接口边界。",
+      "source_ambiguity_or_scope": "固定100篇样本外补充，不计入样本或其分类覆盖完成量。仅收 F1/F5/F6，F7 等实验图不收。Arca 的 effects 接口与 Fix 的依赖表示可对照阅读，但不是同一实现。",
       "source_examples": [
         {
           "figure_id": "F1",
@@ -6646,6 +6668,13 @@
         },
         {
           "figure_id": "F6",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=7"
+        },
+        {
+          "figure_id": "F5",
           "pdf_pages": [
             7
           ],
@@ -6877,5 +6906,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的209个非实验图示条目（207个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／25张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的210个非实验图示条目（208个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／27张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

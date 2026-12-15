@@ -5,7 +5,7 @@ class FixTests(unittest.TestCase):
  def test_source_scope_and_pages(self):
   data=json.loads((R/'gallery/figures.json').read_text());pid='eurosys-2026-fix'
   fs=[f for f in data['items'] if f['paper_id']==pid]
-  self.assertEqual([(f['figure_number'],f['pdf_page']) for f in fs],[(1,5),(6,7)])
+  self.assertEqual([(f['figure_number'],f['pdf_page']) for f in fs],[(1,5),(6,7),(5,7)])
   catalog=json.loads((R/'catalog/papers.json').read_text())['papers']
   self.assertEqual(len(catalog),100);self.assertNotIn(pid,{p['paper_id'] for p in catalog})
   self.assertEqual(sum(p['public_gallery']['figure_count'] for p in catalog),183)
@@ -18,4 +18,4 @@ class FixTests(unittest.TestCase):
    self.assertIn('a9ee71a85c58eb48c635725d2128188649144872',f['source_page_url'])
    self.assertTrue(r['license_evidence_url'].endswith('#page=1'))
   scope=json.loads((R/'gallery/scope.json').read_text())
-  self.assertIn({'paper_id':pid,'fixed_100_sample':False,'figure_numbers':[1,6]},scope['supplemental_papers'])
+  self.assertIn({'paper_id':pid,'fixed_100_sample':False,'figure_numbers':[1,6,5]},scope['supplemental_papers'])

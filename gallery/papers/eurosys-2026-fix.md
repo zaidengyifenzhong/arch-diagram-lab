@@ -1,10 +1,10 @@
 # Fix: externalizing network I/O in serverless computing
 
-[返回图集](../README.md) · Fix · EuroSys 2026 · 2张非实验图
+[返回图集](../README.md) · Fix · EuroSys 2026 · 3张非实验图
 
 研究对象：运行时与调度系统 / Fix无服务器计算模型与Fixpoint运行时（样本外补充）
 
-固定100篇样本外补充，不计入样本或其分类覆盖完成量。仅收 F1/F6，F7 等实验图不收。Arca 的 effects 接口与 Fix 的依赖表示可对照阅读，但不是同一实现。
+固定100篇样本外补充，不计入样本或其分类覆盖完成量。本页收 F1/F5/F6，实验图另见[独立实验轨](../../docs/experimental-figures.md#fix-f8)。Arca 的 effects 接口与 Fix 的依赖表示可对照阅读，但不是同一实现。
 
 F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）定位解释这些对象的调度器及网络工作者。
 
@@ -16,7 +16,7 @@ F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）�
 
 ## 图号导航
 
-[F1](#f1) · [F6](#f6)
+[F1](#f1) · [F5](#f5) · [F6](#f6)
 
 ## F1
 
@@ -31,6 +31,20 @@ F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）�
 署名：Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. Fix: externalizing network I/O in serverless computing. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3769387. Copyright 2026 held by the owner/authors. Source: https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf. Version: 16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted PDF and rasterized at 240 dpi; main caption excluded, all diagram boundaries and labels retained; no redrawing. No endorsement implied.
 
 修改说明：Whole figure cropped from the exact author-hosted PDF and rasterized at 240 dpi; main caption excluded, all diagram boundaries and labels retained; no redrawing.
+
+## F5
+
+**非实验图 · 软件接口分层，不是硬件拓扑**
+
+![Fix F5，物理p7：F5 展示软件接口分层：CPython／add_posix 经 wasi-libc 的 POSIX/C 接口与 Flatware 的 WASI 适配，最终使用 Fixpoint API；if／fib 是直接使用底层接口的例子。箭头标注接口位置，不是事件时间线或芯片互连。样本外补充，不计入固定100篇。](../assets/eurosys-2026-fix-F5-ddd4b5a650504c29.png)
+
+[原文物理 p7](https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+F5 展示软件接口分层：CPython／add_posix 经 wasi-libc 的 POSIX/C 接口与 Flatware 的 WASI 适配，最终使用 Fixpoint API；if／fib 是直接使用底层接口的例子。箭头标注接口位置，不是事件时间线或芯片互连。样本外补充，不计入固定100篇。
+
+署名：Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. Fix: externalizing network I/O in serverless computing. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3769387. Copyright 2026 held by the owner/authors. Source: https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf. Version: 16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F5 cropped from exact author Git proceedings PDF and rasterized at 360 dpi; all API labels retained; caption, Listing 1 and neighboring F6 excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Complete F5 cropped from exact author Git proceedings PDF and rasterized at 360 dpi; all API labels retained; caption, Listing 1 and neighboring F6 excluded; no redrawing or recoloring. 已目视核对图注、§4.1.4 及最终裁图，未见单图第三方署名或许可例外。
 
 ## F6
 
