@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、23 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、24 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -284,3 +284,16 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 许可：Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。逐图核对 F13、图注及 §5.3.2，未见第三方图像署名或许可例外；不表示作者背书。
 
 修改：360 dpi 裁出完整图，保留所有方案、工作负载、Avg、纵轴和图例；排除正文与图注，不重绘、不改色。裁框、尺寸及图片 SHA-256 见清单。
+
+<a id="assassyn-f16"></a>
+## Assassyn F16：模拟器运行速度
+
+署名：Jian Weng、Boyang Han、Derui Gao、Ruijie Gao、Wanning Zhang、An Zhong、Ceyu Xu、Jihao Xin、Yangzhixin Luo、Lisa Wu Wills、Marco Canini。*Assassyn: A Unified Abstraction for Architectural Simulation and Implementation*，ISCA 2025，DOI [10.1145/3695053.3731004](https://doi.org/10.1145/3695053.3731004)。与本页 F17 使用同一 16 页作者固定 Git 稿；源 SHA-256 `25f4c9c011703b3bcb557a231860bedb3d9aa4c930fbe0530c7df598e0a66ee2`。
+
+[原文物理 p11、§7 Q5](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=11) · [读法](../docs/experimental-figures.md#assassyn-f16)
+
+![Assassyn F16：CPU 与 HLS 两面板的模拟吞吐率](assets/isca-2025-assassyn-F16.png)
+
+许可：Copyright 2025 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。核对图内、图注、Q5 与 §6，未发现图级第三方图片署名或许可例外；工具和基准引用不代表转载其图像。无作者背书含义。
+
+修改：432 dpi 裁出完整两面板，保留所有标签、共享对数刻度、图例和超轴数值，排除正文及图注；不重绘、不改色。裁框、尺寸和图片哈希见清单。

@@ -438,6 +438,25 @@
       "dpi": 360,
       "license": "CC-BY-4.0",
       "review": "Exact 16-page author Git PDF SHA-256, bytes and blob verified. Visually checked p1 CC BY 4.0, full p11, F13 caption, section 5.3.2 and final crop. Complete legend, workload/Avg labels and axes retained, caption and neighboring prose excluded. No figure-specific third-party credit or license exception found. Ratios are simulation results, not measured migration duration; PIPM-page allocation and PIPM-line actual cache-line footprint are distinct quantities."
+    },
+    {
+      "id": "isca-2025-assassyn-f16",
+      "source_id": "isca-2025-assassyn",
+      "figure": "F16",
+      "physical_page": 11,
+      "asset": "assets/isca-2025-assassyn-F16.png",
+      "sha256": "acd20f3e3906ab71f35198ef0e971b06b7d1f75cb3c2a50d08f49b88c924ebad",
+      "width": 1452,
+      "height": 750,
+      "crop_box_pdf_points": [
+        318,
+        79,
+        560,
+        204
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact 16-page author Git PDF bytes, SHA-256 and Git blob verified. Page 1 license, full p11, F16 caption, Q5 and p9 methodology checked. No figure-specific third-party image credits or license exceptions found; tool/benchmark references do not reproduce third-party graphics. Both CPU and HLS panels, all workload labels, log ticks, legends and above-axis values retained; prose/caption excluded. Final crop visually inspected including full stencil-2d label. Host simulation throughput, not target IPC or clock."
     }
   ],
   "sources": {
@@ -637,7 +656,7 @@
       "bytes": 4179633,
       "sha256": "25f4c9c011703b3bcb557a231860bedb3d9aa4c930fbe0530c7df598e0a66ee2",
       "license_evidence": "Visible CC BY 4.0 notice on physical page 1; copyright 2025 owner/authors.",
-      "modifications": "Complete F17 cropped and rasterized at 432 dpi; caption and prose excluded; no redrawing or recoloring.",
+      "modifications": "Complete F16/F17 cropped and rasterized at 432 dpi; caption and prose excluded; no redrawing or recoloring.",
       "provenance_type": "pdf_crop"
     },
     "todaes-2026-redon": {

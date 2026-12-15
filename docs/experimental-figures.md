@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **23 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F8/F9、XTRA F9、vCXLGen F13、Assassyn F17、ReDON F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **24 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F8/F9、XTRA F9、vCXLGen F13、Assassyn F16/F17、ReDON F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／213 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -72,6 +72,7 @@
 |---|---|
 | **跨数量级的时间，比较范围一样吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F7.png" alt="Fix F7：单次调用、近端与远端 500 次调用链的对数时间轴" width="260">](../experimental/assets/eurosys-2026-fix-F7.png)<br>[读法](#fix-f7) · [署名](../experimental/README.md#fix-f7) | **同样高的柱，耗时也相同吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F10.png" alt="HMFS F10：三个目录规模、不同轴范围及超轴时延标注" width="260">](../experimental/assets/socc-2025-hmfs-F10.png)<br>[读法](#hmfs-f10) · [署名](../experimental/README.md#hmfs-f10) |
 | **加速值得增加面积吗？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F17.png" alt="Assassyn F17：逐负载性能收益与配置面积组成、总面积倍数" width="260">](../experimental/assets/isca-2025-assassyn-F17.png)<br>[读法](#assassyn-f17) · [署名](../experimental/README.md#assassyn-f17) | **参数更少，准确率怎样变？**<br>[<img src="../experimental/assets/todaes-2026-redon-F11.png" alt="ReDON F11：分组配置的参数数量与训练、测试准确率双轴对照" width="260">](../experimental/assets/todaes-2026-redon-F11.png)<br>[读法](#redon-f11) · [署名](../experimental/README.md#redon-f11) |
+| **每秒模拟多少目标周期？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F16.png" alt="Assassyn F16：CPU 与 HLS 模拟器吞吐，对数刻度和超轴读数" width="260">](../experimental/assets/isca-2025-assassyn-F16.png)<br>[读法](#assassyn-f16) · [署名](../experimental/README.md#assassyn-f16) | 工具运行速度与目标设计 IPC 分开比较；短负载还受初始化影响。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -87,6 +88,7 @@
 | 对照没有完整结果 | OOM 保留项目位置并标原因；未完成测试的折线止于最后观测点，不补零或插值；仅完成部分阶段的数值保留范围标注，不参加完整任务排名 | [Fused3S F8(a/c)：OOM](#fused3s-f8) · [XTRA F9 SmallBank：活锁后无结果](#xtra-f9) · [Fix F8(b)：map-only，缺少分解另说](#fix-f8) |
 | 同一批负载的预测值与参照值 | 哪些负载偏离？按同一负载配对；不同量纲分面 | [LoopPoint F5：配对误差](#looppoint-f5) · [F8：百分比与 MPKI 差](#looppoint-f8) |
 | 两种验证环境，或误差与成本两组数 | 参考是谁、代价算什么？保留不同指标与计时边界 | [LoopPoint F12：模拟／硬件 ROI 验证](#looppoint-f12) · [F11：误差与模拟工作量](#looppoint-f11) |
+| 工具在多种负载上的模拟吞吐 | 数量级跨度大时标明对数刻度；别读作目标硬件频率 | [Assassyn F16：模拟 k-cycles/s](#assassyn-f16) |
 | 同一分母下两种占用口径 | 分配量与实际迁移量分组并列，不当作耗时 | [PIPM F13：页与缓存行](#pipm-f13) |
 | 同一负载在多档资源配置下的结果 | 输入改变后怎样变化？按配置分组；写清理想参照 | [PIPM F15：带宽](#pipm-f15) · [F16：缓存容量](#pipm-f16) |
 | 资源扫描曲线与固定目标值 | 达到同一吞吐要多少资源？曲线与目标线求交 | [LDC F10：缓存容量需求](#ldc-f10) |
@@ -526,6 +528,25 @@ SmallBank 中 Motor 在高偏斜处缺点；§5.3 报告其在 θ 超过 0.9 时
 三个图例分别回答时延类别、Load／Store、协议 O／E／X，先解码再比较同一组的总高度。**原文图注的 under/outperforms 顺序与图及正文分析不一致**：图中 fluidanimate 的 E/X 低于 O，histogram 的 E/X 高于 O；本页按柱和正文读取，不沿用那句方向判断，也不将累积周期直接换算成整程序加速。
 
 **画法：** 若要解释成本集中在哪类事务，可用这种累积量堆叠并明确参照；若要问“多少请求在某阈值内”，须另画频数或 CDF，不能只改纵轴标题。协议原因还需结合正文的状态、消息与独立分析；可回 [F4/F6 消息时序与状态分支](design-figures.md#protocol)，不能仅由堆叠柱证明某条消息是唯一原因。
+
+</details>
+
+<a id="assassyn-f16"></a>
+## 原图卡：工具每秒模拟多少目标周期？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+![Assassyn F16 完整两面板：CPU 和 HLS 工作负载的模拟速度](../experimental/assets/isca-2025-assassyn-F16.png)
+
+**Assassyn，16 页 ISCA 2025 作者 Git 稿，F16，物理 p11、§7 Q5；方法见 p9。** [精确来源与署名](../experimental/README.md#assassyn-f16)。单线程模拟器在 AMD EPYC-7763 上运行；纵轴是每秒模拟的千个目标周期，不是目标 CPU IPC 或晶体管时钟频率。
+
+**先问：** 同样标作 ref，两面板模拟的参考设计相同吗？超出轴顶的 408 能读成 320 吗？
+
+<details><summary>先认参考设计，再读速度</summary>
+
+CPU 面板的 ref 对应 Sodor 参考 RTL，HLS 面板对应 Bambu 生成的参考 RTL；斜线标识 Verilator 模拟。asyn 的实心柱是生成的 Rust 模拟器，斜线柱是其生成 RTL 的 Verilator 模拟，gem5 只在 CPU 面板出现。两面板共用 10、20、40、80、160、320 的对数刻度；超轴数字仍以 k-cycles/s 为单位，不是倍率，柱从 10 起也不能按可见长度算速度比。
+
+横轴为工作负载，avg 是汇总。Q5 指出 gem5 在短负载中受初始化开销影响，长负载会摊薄这部分成本；不能把差异全归因于目标核心快慢。另看 [F17](#assassyn-f17) 的目标性能与综合面积：它回答设计选择的效果，不是宿主工具速度。
 
 </details>
 
