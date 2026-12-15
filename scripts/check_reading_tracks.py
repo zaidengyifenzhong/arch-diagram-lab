@@ -33,10 +33,10 @@ def check():
     sys.path.insert(0, str(ROOT))
     from scripts.validate_experimental_gallery import check as check_experiments
     check_experiments()
-    assert len(re.findall(r'!\[', design)) == 5
+    assert len(re.findall(r'!\[', design)) == 7
     assert len(re.findall(r'^## \d+\.', exp, re.M)) == 7
-    assert len(re.findall(r'^## \d+\.', design, re.M)) == 5
-    print(f'Reading tracks: {links} local links/anchors valid; {len(figures)} experimental images + 7 source-only cases; 5 existing-image design cards.')
+    assert len(re.findall(r'^## \d+\.', design, re.M)) == 6
+    print(f'Reading tracks: {links} local links/anchors valid; {len(figures)} experimental images + 7 source-only cases; 7 existing-image design cards across 6 cases.')
 
 
 if __name__ == '__main__':
