@@ -7,26 +7,61 @@
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／209 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
 <a id="browse-experiments"></a>
-## 先看图：十九张已收录原图
+## 先看图：按数据问题浏览已收录原图
 
-点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。缩略图只用于选图，密集坐标请打开原图放大。这里均为真实已收图片；[仅有原文链接的七类练习](#source-only-cases)放在全部原图之后。
+点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。以下全部是已显示原图；[仅有原文链接的七类练习](#source-only-cases)仍放在完整图卡之后。
 
-| 比较对象与条件 | 拆解指标与机制 |
+[预测是否准确，参照是谁？](#browse-validation) · [输入或资源改变后，结果怎样变？](#browse-sensitivity) · [总量由什么组成，机制改变什么？](#browse-components) · [成本与效果用什么单位比较？](#browse-cost)
+
+<a id="browse-validation"></a>
+### 预测是否准确，参照是谁？
+
+同一负载配对误差；模拟、硬件抽样与模拟成本分别看。
+
+| 原图与读法 | 原图与读法 |
 |---|---|
 | **同一负载，误差怎样配对？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F5.png" alt="LoopPoint F5：两个核模型下的绝对百分比误差" width="260">](../experimental/assets/taco-2026-looppoint-F5.png)<br>[读法](#looppoint-f5) · [署名](../experimental/README.md#f5) | **三个指标为何用不同单位？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F8.png" alt="LoopPoint F8：周期百分比误差与 MPKI 绝对差" width="260">](../experimental/assets/taco-2026-looppoint-F8.png)<br>[读法](#looppoint-f8) · [署名](../experimental/README.md#f8) |
-| **带宽变化，收益怎样变化？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F15.png" alt="PIPM F15：三档带宽下归一化 IPC" width="260">](../experimental/assets/asplos-2026-pipm-F15.png)<br>[读法](#pipm-f15) · [署名](../experimental/README.md#pipm-f15) | **总时延花在哪些阶段？**<br>[<img src="../experimental/assets/asplos-2026-crest-F14.png" alt="CREST F14：平均时延堆叠" width="260">](../experimental/assets/asplos-2026-crest-F14.png)<br>[读法](#crest-f14) · [署名](../experimental/README.md#crest-f14) |
-| **逐步加入机制，是否都受益？**<br>[<img src="../experimental/assets/asplos-2026-crest-F15.png" alt="CREST F15：增量配置因素分析" width="260">](../experimental/assets/asplos-2026-crest-F15.png)<br>[读法](#crest-f15) · [署名](../experimental/README.md#crest-f15) | **工作在各个 SM 上均衡吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F7.png" alt="Fused3S F7：逐 SM 活动时间前后对照" width="260">](../experimental/assets/ics-2025-fused3s-F7.png)<br>[读法](#fused3s-f7) · [署名](../experimental/README.md#fused3s-f7) |
-| **局部加速为何不等于整模型加速？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F8.png" alt="Fused3S F8：端到端比值与内核时间占比" width="260">](../experimental/assets/ics-2025-fused3s-F8.png)<br>[读法](#fused3s-f8) · [署名](../experimental/README.md#fused3s-f8) | **误差与模拟加速能否互相替代？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F11.png" alt="LoopPoint F11：预测误差、串行与并行指令缩减加速三个面板" width="260">](../experimental/assets/taco-2026-looppoint-F11.png)<br>[读法](#looppoint-f11) · [署名](../experimental/README.md#looppoint-f11) |
-| **模拟与真机验证，比较的是哪种误差？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F12.png" alt="LoopPoint F12：模拟与 Broadwell、Skylake 上的 ROI 抽样预测误差" width="260">](../experimental/assets/taco-2026-looppoint-F12.png)<br>[读法](#looppoint-f12) · [署名](../experimental/README.md#looppoint-f12) | **有限容量离理想缓存还有多远？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F16.png" alt="PIPM F16：三档本地重映射缓存相对无限容量的性能" width="260">](../experimental/assets/asplos-2026-pipm-F16.png)<br>[读法](#pipm-f16) · [署名](../experimental/README.md#pipm-f16) |
+| **误差与模拟加速能否互相替代？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F11.png" alt="LoopPoint F11：预测误差、串行与并行指令缩减加速三个面板" width="260">](../experimental/assets/taco-2026-looppoint-F11.png)<br>[读法](#looppoint-f11) · [署名](../experimental/README.md#looppoint-f11) | **模拟与真机验证，比较的是哪种误差？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F12.png" alt="LoopPoint F12：模拟与 Broadwell、Skylake 上的 ROI 抽样预测误差" width="260">](../experimental/assets/taco-2026-looppoint-F12.png)<br>[读法](#looppoint-f12) · [署名](../experimental/README.md#looppoint-f12) |
+
+[返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
+
+<a id="browse-sensitivity"></a>
+### 输入或资源改变后，结果怎样变？
+
+横轴是配置或规模，不是一次执行的时间。P99 是分位数，不是 CDF。
+
+| 原图与读法 | 原图与读法 |
+|---|---|
+| **带宽变化，收益怎样变化？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F15.png" alt="PIPM F15：三档带宽下归一化 IPC" width="260">](../experimental/assets/asplos-2026-pipm-F15.png)<br>[读法](#pipm-f15) · [署名](../experimental/README.md#pipm-f15) | **有限容量离理想缓存还有多远？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F16.png" alt="PIPM F16：三档本地重映射缓存相对无限容量的性能" width="260">](../experimental/assets/asplos-2026-pipm-F16.png)<br>[读法](#pipm-f16) · [署名](../experimental/README.md#pipm-f16) |
 | **达到相同吞吐，需要多少缓存？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F10.png" alt="LDC F10：OrigCache 容量曲线与 LDC 固定容量的吞吐目标" width="260">](../experimental/assets/eurosys-2026-ldc-F10.png)<br>[读法](#ldc-f10) · [署名](../experimental/README.md#ldc-f10) | **扩服务器，还是扩数据量？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F9.png" alt="HMFS F9：服务器数量与文件总量两种扩展性" width="260">](../experimental/assets/socc-2025-hmfs-F9.png)<br>[读法](#hmfs-f9) · [署名](../experimental/README.md#hmfs-f9) |
-| **跨数量级的时间，比较范围一样吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F7.png" alt="Fix F7：单次调用、近端与远端 500 次调用链的对数时间轴" width="260">](../experimental/assets/eurosys-2026-fix-F7.png)<br>[读法](#fix-f7) · [署名](../experimental/README.md#fix-f7) | **缓存覆盖相近，吞吐为何不同？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F8.png" alt="LDC F8：覆盖、吞吐、命中率及固定写比例下的读写时延" width="260">](../experimental/assets/eurosys-2026-ldc-F8.png)<br>[读法](#ldc-f8) · [署名](../experimental/README.md#ldc-f8) |
-| **同样高的柱，耗时也相同吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F10.png" alt="HMFS F10：三个目录规模、不同轴范围及超轴时延标注" width="260">](../experimental/assets/socc-2025-hmfs-F10.png)<br>[读法](#hmfs-f10) · [署名](../experimental/README.md#hmfs-f10) | **吞吐与 P99 怎样同时变化？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F9.png" alt="XTRA F9：三个工作负载条件扫描下的吞吐和 P99" width="260">](../experimental/assets/sosp-2026-xtra-F9.png)<br>[读法](#xtra-f9) · [署名](../experimental/README.md#xtra-f9) |
+| **吞吐与 P99 怎样同时变化？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F9.png" alt="XTRA F9：三个工作负载条件扫描下的吞吐和 P99" width="260">](../experimental/assets/sosp-2026-xtra-F9.png)<br>[读法](#xtra-f9) · [署名](../experimental/README.md#xtra-f9) | **绝对耗时下降，比值也一定下降吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F9.png" alt="Fix F9：同一扇出扫描的对数执行时间和相对 Fixpoint 的 slowdown" width="260">](../experimental/assets/eurosys-2026-fix-F9.png)<br>[读法](#fix-f9) · [署名](../experimental/README.md#fix-f9) |
 
-| **绝对耗时下降，比值也一定下降吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F9.png" alt="Fix F9：同一扇出扫描的对数执行时间和相对 Fixpoint 的 slowdown" width="260">](../experimental/assets/eurosys-2026-fix-F9.png)<br>[读法](#fix-f9) · [署名](../experimental/README.md#fix-f9) | **时延分桶，堆叠的是概率吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F13.png" alt="vCXLGen F13：按时延区间和读写类型分解归一化 LLC 累积周期" width="260">](../experimental/assets/asplos-2026-vcxlgen-F13.png)<br>[读法](#vcxlgen-f13) · [署名](../experimental/README.md#vcxlgen-f13) |
+[返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
+<a id="browse-components"></a>
+### 总量由什么组成，机制改变什么？
+
+分清阶段分解、增量配置、逐实例对照和分桶贡献；分桶累积周期不是概率。
+
+| 原图与读法 | 原图与读法 |
+|---|---|
+| **总时延花在哪些阶段？**<br>[<img src="../experimental/assets/asplos-2026-crest-F14.png" alt="CREST F14：平均时延堆叠" width="260">](../experimental/assets/asplos-2026-crest-F14.png)<br>[读法](#crest-f14) · [署名](../experimental/README.md#crest-f14) | **逐步加入机制，是否都受益？**<br>[<img src="../experimental/assets/asplos-2026-crest-F15.png" alt="CREST F15：增量配置因素分析" width="260">](../experimental/assets/asplos-2026-crest-F15.png)<br>[读法](#crest-f15) · [署名](../experimental/README.md#crest-f15) |
+| **工作在各个 SM 上均衡吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F7.png" alt="Fused3S F7：逐 SM 活动时间前后对照" width="260">](../experimental/assets/ics-2025-fused3s-F7.png)<br>[读法](#fused3s-f7) · [署名](../experimental/README.md#fused3s-f7) | **局部加速为何不等于整模型加速？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F8.png" alt="Fused3S F8：端到端比值与内核时间占比" width="260">](../experimental/assets/ics-2025-fused3s-F8.png)<br>[读法](#fused3s-f8) · [署名](../experimental/README.md#fused3s-f8) |
+| **缓存覆盖相近，吞吐为何不同？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F8.png" alt="LDC F8：覆盖、吞吐、命中率及固定写比例下的读写时延" width="260">](../experimental/assets/eurosys-2026-ldc-F8.png)<br>[读法](#ldc-f8) · [署名](../experimental/README.md#ldc-f8) | **时延分桶，堆叠的是概率吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F13.png" alt="vCXLGen F13：按时延区间和读写类型分解归一化 LLC 累积周期" width="260">](../experimental/assets/asplos-2026-vcxlgen-F13.png)<br>[读法](#vcxlgen-f13) · [署名](../experimental/README.md#vcxlgen-f13) |
+
+[返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
+
+<a id="browse-cost"></a>
+### 成本与效果用什么单位比较？
+
+核对计时范围、不同面板轴范围、归一化参照和双轴单位。
+
+| 原图与读法 | 原图与读法 |
+|---|---|
+| **跨数量级的时间，比较范围一样吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F7.png" alt="Fix F7：单次调用、近端与远端 500 次调用链的对数时间轴" width="260">](../experimental/assets/eurosys-2026-fix-F7.png)<br>[读法](#fix-f7) · [署名](../experimental/README.md#fix-f7) | **同样高的柱，耗时也相同吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F10.png" alt="HMFS F10：三个目录规模、不同轴范围及超轴时延标注" width="260">](../experimental/assets/socc-2025-hmfs-F10.png)<br>[读法](#hmfs-f10) · [署名](../experimental/README.md#hmfs-f10) |
 | **加速值得增加面积吗？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F17.png" alt="Assassyn F17：逐负载性能收益与配置面积组成、总面积倍数" width="260">](../experimental/assets/isca-2025-assassyn-F17.png)<br>[读法](#assassyn-f17) · [署名](../experimental/README.md#assassyn-f17) | **参数更少，准确率怎样变？**<br>[<img src="../experimental/assets/todaes-2026-redon-F11.png" alt="ReDON F11：分组配置的参数数量与训练、测试准确率双轴对照" width="260">](../experimental/assets/todaes-2026-redon-F11.png)<br>[读法](#redon-f11) · [署名](../experimental/README.md#redon-f11) |
 
-[先判断横轴是不是时间](#parameter-or-time) · [从配对误差开始](#looppoint-f5) · [参数敏感性](#pipm-f15) · [时延分解](#crest-f14) · [因素分析](#crest-f15) · [逐 SM 对比](#fused3s-f7) · [端到端与局部](#fused3s-f8)
+[返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
 <a id="按问题选图"></a>
 <a id="choose-by-data"></a>

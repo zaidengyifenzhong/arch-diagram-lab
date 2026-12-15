@@ -38,6 +38,23 @@ def check():
     assert {x[0] for x in experimental_thumbnails} == expected
     assert len(experimental_thumbnails) == len(expected)
     assert all(alt.strip() and width == '260' for _, alt, width in experimental_thumbnails)
+    thumbnail_groups = {
+        'browse-validation': ('looppoint-f5', 'looppoint-f8', 'looppoint-f11', 'looppoint-f12'),
+        'browse-sensitivity': ('pipm-f15', 'pipm-f16', 'ldc-f10', 'hmfs-f9', 'xtra-f9', 'fix-f9'),
+        'browse-components': ('crest-f14', 'crest-f15', 'fused3s-f7', 'fused3s-f8', 'ldc-f8', 'vcxlgen-f13'),
+        'browse-cost': ('fix-f7', 'hmfs-f10', 'assassyn-f17', 'redon-f11'),
+    }
+    for fragment, anchors in thumbnail_groups.items():
+        assert f'](#{fragment})' in exp
+        group = exp.split(f'<a id="{fragment}"></a>')[1].split('<a id=')[0]
+        assert group.count('<img ') == len(anchors)
+        assert all(f'[读法](#{anchor})' in group for anchor in anchors)
+        rows = group.splitlines()
+        header = rows.index('|---|---|')
+        # Blank lines must not detach image rows from the Markdown table.
+        assert all('<img ' in row and row.startswith('| ') and row.endswith(' |')
+                   for row in rows[header + 1:header + 1 + len(anchors) // 2])
+        assert '[返回图册分组](#browse-experiments)' in group
     navigation = exp.split('<a id="choose-by-data"></a>')[1].split('<a id="looppoint-f5"></a>')[0]
     assert exp.index('<a id="browse-experiments"></a>') < exp.index('<a id="choose-by-data"></a>') < exp.index('## 原图卡：')
     assert exp.count('<a id="按问题选图"></a>') == 1
