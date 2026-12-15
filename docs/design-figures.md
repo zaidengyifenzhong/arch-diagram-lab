@@ -4,14 +4,18 @@
 
 先选读者要追踪的对象，再决定框和箭头。下面 6 个案例、8 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
 
-| 读者的问题 | 案例 | 画法起点 |
-|---|---|---|
-| 系统有哪些部件、数据在哪里？ | [PIPM F6/F7](#overview) | 先画归属边界，再画映射与动作 |
-| 数据和控制怎样通过流水线？ | [DICE F4/F11](#pipeline) | 沿一个包追数据，反向反馈单独编码 |
-| 谁必须等谁？ | [vCXLGen F4/F6](#protocol) | 参与者泳道＋消息；分支另画状态图 |
-| 一个抽象项落在哪种表示？ | [LVM F7/F8](#representation) | 路径图与字段图分开，保留对应名称 |
-| 画的是仿真器执行，还是生成的硬件？ | [Assassyn F9/F10](#simulator-vs-rtl) | 并列两种实现视角，逐条核对状态与信号 |
-| 一套方法在哪一步测量或模拟？ | [LoopPoint F2/F4](#workflow) | 工作流与测量边界分两层 |
+<a id="browse-design"></a>
+## 按问题扫图
+
+点击缩略图直接打开完整图页（含作者、版本、许可与修改说明）；“读法”跳到本页解释。以下是同一批已发布资产的缩小展示，不是新增图片；小图看不清的字段请进入原图查看。
+
+| 架构、通路与表示 | 时序、实现与工作流 |
+|---|---|
+| **系统有哪些部件，数据在哪里？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png" alt="PIPM F6：主机、CXL 节点与映射表；查询不等于搬运" width="240">](../gallery/papers/asplos-2026-pipm.md#f6)<br>[PIPM F6 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f6) · [读法](#overview) | **谁必须等谁？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F4-59777761ef8bdad6.png" alt="vCXLGen F4：参与者泳道、消息名称与先后关系" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f4)<br>[vCXLGen F4 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [读法](#protocol) |
+| **数据与反馈走哪条路？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F4-25eb5384717827f2.png" alt="DICE PHY F4：正向数据通路与反向 ACK/NACK" width="240">](../gallery/papers/isca-2026-dicephy.md#f4)<br>[DICE PHY F4 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f4) · [读法](#pipeline) | **一个表项到底存什么？**<br>[<img src="../gallery/assets/micro-2025-lvm-F8-78b813d9e61ee061.png" alt="LVM F8：可见字段与位宽，不是完整存储预算" width="240">](../gallery/papers/micro-2025-lvm.md#f8)<br>[LVM F8 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f8) · [读法](#representation) |
+| **这是仿真软件还是生成的硬件？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F10-78eb47fb1dd25852.png" alt="Assassyn F10：stage、寄存器与 FIFO 的 RTL 支持结构" width="240">](../gallery/papers/isca-2025-assassyn.md#f10)<br>[Assassyn F10 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f10) · [读法](#simulator-vs-rtl) | **先选样本，还是先确定测量边界？**<br>[<img src="../gallery/assets/taco-2026-looppoint-F2-b5924a78d7c491e0.png" alt="LoopPoint F2：抽样选择与模拟执行的工作流" width="240">](../gallery/papers/taco-2026-looppoint.md#f2)<br>[LoopPoint F2 · 完整图与署名](../gallery/papers/taco-2026-looppoint.md#f2) · [读法](#workflow) |
+
+按名称找：[PIPM](#overview) · [DICE PHY](#pipeline) · [vCXLGen](#protocol) · [LVM](#representation) · [Assassyn](#simulator-vs-rtl) · [LoopPoint](#workflow)。更多论文见[19类研究对象索引](../catalog/by-object.md)。
 
 <a id="overview"></a>
 ## 1. 架构总览：位置、映射、搬运分开画
