@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **24 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F8/F9、XTRA F9、vCXLGen F13、Assassyn F16/F17、ReDON F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **25 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F8/F9、XTRA F9、vCXLGen F12/F13、Assassyn F16/F17、ReDON F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／213 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -33,6 +33,7 @@
 |---|---|
 | **同一负载，误差怎样配对？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F5.png" alt="LoopPoint F5：两个核模型下的绝对百分比误差" width="260">](../experimental/assets/taco-2026-looppoint-F5.png)<br>[读法](#looppoint-f5) · [署名](../experimental/README.md#f5) | **三个指标为何用不同单位？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F8.png" alt="LoopPoint F8：周期百分比误差与 MPKI 绝对差" width="260">](../experimental/assets/taco-2026-looppoint-F8.png)<br>[读法](#looppoint-f8) · [署名](../experimental/README.md#f8) |
 | **误差与模拟加速能否互相替代？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F11.png" alt="LoopPoint F11：预测误差、串行与并行指令缩减加速三个面板" width="260">](../experimental/assets/taco-2026-looppoint-F11.png)<br>[读法](#looppoint-f11) · [署名](../experimental/README.md#looppoint-f11) | **模拟与真机验证，比较的是哪种误差？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F12.png" alt="LoopPoint F12：模拟与 Broadwell、Skylake 上的 ROI 抽样预测误差" width="260">](../experimental/assets/taco-2026-looppoint-F12.png)<br>[读法](#looppoint-f12) · [署名](../experimental/README.md#looppoint-f12) |
+| **均值接近，个例也接近吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F12.png" alt="vCXLGen F12：三套基准均值与两个代表应用，相对 MOESI 的目标运行时间" width="260">](../experimental/assets/asplos-2026-vcxlgen-F12.png)<br>[读法](#vcxlgen-f12) · [署名](../experimental/README.md#vcxlgen-f12) | 汇总与个例分区，不把五组柱读成 35 个应用的分布。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -89,6 +90,7 @@
 | 同一批负载的预测值与参照值 | 哪些负载偏离？按同一负载配对；不同量纲分面 | [LoopPoint F5：配对误差](#looppoint-f5) · [F8：百分比与 MPKI 差](#looppoint-f8) |
 | 两种验证环境，或误差与成本两组数 | 参考是谁、代价算什么？保留不同指标与计时边界 | [LoopPoint F12：模拟／硬件 ROI 验证](#looppoint-f12) · [F11：误差与模拟工作量](#looppoint-f11) |
 | 工具在多种负载上的模拟吞吐 | 数量级跨度大时标明对数刻度；别读作目标硬件频率 | [Assassyn F16：模拟 k-cycles/s](#assassyn-f16) |
+| 多套基准的均值与代表个例 | 汇总和个例分区，保留样本数与共同参照 | [vCXLGen F12：目标运行时间](#vcxlgen-f12) |
 | 同一分母下两种占用口径 | 分配量与实际迁移量分组并列，不当作耗时 | [PIPM F13：页与缓存行](#pipm-f13) |
 | 同一负载在多档资源配置下的结果 | 输入改变后怎样变化？按配置分组；写清理想参照 | [PIPM F15：带宽](#pipm-f15) · [F16：缓存容量](#pipm-f16) |
 | 资源扫描曲线与固定目标值 | 达到同一吞吐要多少资源？曲线与目标线求交 | [LDC F10：缓存容量需求](#ldc-f10) |
@@ -510,12 +512,27 @@ SmallBank 中 Motor 在高偏斜处缺点；§5.3 报告其在 θ 超过 0.9 时
 
 </details>
 
+<a id="vcxlgen-f12"></a>
+## 原图卡：均值接近，个例也接近吗？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+![vCXLGen F12 完整原图：套件均值与两个代表性应用](../experimental/assets/asplos-2026-vcxlgen-F12.png)
+
+**vCXLGen，20 页 ASPLOS 2026 作者 Git 稿，F12，物理 p14；§9.5 从 p13 开始。** [精确来源与署名](../experimental/README.md#vcxlgen-f12)。纵轴是目标程序运行时间相对 MOESI 的比值；高于 1 表示比该参照慢，不是模拟器宿主耗时。
+
+**读法：** 左区是 PARSEC 13、PHOENIX 7、SPLASH 15 个应用各自的套件均值；右区是 fluidanimate、histogram 两个代表性个例，不是额外两个套件，也不呈现全部 35 个样本的分布。MOESI 是论文修改后的 gem5 协议基线；结果来自 §9.5 的模型与配置，不能当作实体 CXL 系统测量。
+
+再看 [F13](#vcxlgen-f13) 的 LLC 事务累积周期分解，它为个例差异提供部分解释，但既不是总运行时间，也不是分位数。**选图：** 汇总柱和个例柱共用参照时仍应分区标明层级；不能仅凭均值相近断言所有负载都接近。
+
 <a id="vcxlgen-f13"></a>
 ## 原图卡：分了时延区间，为什么还不是分布图？
 
 **可直接看原图** · [返回选图索引](#按问题选图)
 
 ![vCXLGen F13：三种协议的 LLC 累积周期，按时延区间和 Load／Store 堆叠](../experimental/assets/asplos-2026-vcxlgen-F13.png)
+
+[先看 F12 的目标运行时间](#vcxlgen-f12)：再用下方分桶累积周期解释部分差异，二者不是同一个总量。
 
 **vCXLGen，20 页 ASPLOS 2026 作者固定 Git 稿，F13，物理 p14，§9.5。** [精确署名与许可](../experimental/README.md#vcxlgen-f13)。这是 gem5 SE 模式下的协议比较；Garnet 模拟跨主机通信，不能称为完整 PCIe 传输或实体 CXL 平台测量。
 

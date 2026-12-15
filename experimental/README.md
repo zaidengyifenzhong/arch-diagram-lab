@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、24 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、25 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -297,3 +297,16 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 许可：Copyright 2025 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。核对图内、图注、Q5 与 §6，未发现图级第三方图片署名或许可例外；工具和基准引用不代表转载其图像。无作者背书含义。
 
 修改：432 dpi 裁出完整两面板，保留所有标签、共享对数刻度、图例和超轴数值，排除正文及图注；不重绘、不改色。裁框、尺寸和图片哈希见清单。
+
+<a id="vcxlgen-f12"></a>
+## vCXLGen F12：套件均值与代表个例
+
+署名：Anatole Lefort、Julian Pritzi、Nicolò Carpentieri、David Schall、Simon Dittrich、Soham Chakraborty、Nicolai Oswald、Pramod Bhatotia。*vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures*，ASPLOS 2026，DOI [10.1145/3779212.3790245](https://doi.org/10.1145/3779212.3790245)。与 F13 同一 20 页作者固定 Git 稿，源 SHA-256 `7b94d57e9f5e67e92cf3acf554c45b77e9877838ada07aeaad484acf32228113`。
+
+[原文物理 p14](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=14) · [读法](../docs/experimental-figures.md#vcxlgen-f12)
+
+![vCXLGen F12：三套基准的均值和两个应用的归一化运行时间](assets/asplos-2026-vcxlgen-F12.png)
+
+许可：Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。检查 F12 图内、图注及 §9.5，未见本图第三方图片署名或许可例外；不表示作者背书。
+
+修改：432 dpi 裁出完整原图，保留两个区块标题、套件应用数、图例、坐标及应用标签；排除相邻 F13、图注和正文。不重绘、不改色，裁框和图片哈希见清单。

@@ -126,7 +126,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures**<br>唯一 ID：`asplos-2026-vcxlgen`<br>20-page ASPLOS 2026 author Git manuscript | [F13](../docs/experimental-figures.md#vcxlgen-f13) | [F4](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [F6](../gallery/papers/asplos-2026-vcxlgen.md#f6) |
+| **vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures**<br>唯一 ID：`asplos-2026-vcxlgen`<br>20-page ASPLOS 2026 author Git manuscript | [F13](../docs/experimental-figures.md#vcxlgen-f13) · [F12](../docs/experimental-figures.md#vcxlgen-f12) | [F4](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [F6](../gallery/papers/asplos-2026-vcxlgen.md#f6) |
 
 <a id="object-操作系统、内存分配与硬件管理层"></a>
 

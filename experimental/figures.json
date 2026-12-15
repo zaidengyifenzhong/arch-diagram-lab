@@ -457,6 +457,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact 16-page author Git PDF bytes, SHA-256 and Git blob verified. Page 1 license, full p11, F16 caption, Q5 and p9 methodology checked. No figure-specific third-party image credits or license exceptions found; tool/benchmark references do not reproduce third-party graphics. Both CPU and HLS panels, all workload labels, log ticks, legends and above-axis values retained; prose/caption excluded. Final crop visually inspected including full stencil-2d label. Host simulation throughput, not target IPC or clock."
+    },
+    {
+      "id": "asplos-2026-vcxlgen-f12",
+      "source_id": "asplos-2026-vcxlgen",
+      "figure": "F12",
+      "physical_page": 14,
+      "asset": "assets/asplos-2026-vcxlgen-F12.png",
+      "sha256": "e1895cc79a785396e9c2b470abbc8b9447919473c18e12ece477a91b69f762e0",
+      "width": 1458,
+      "height": 486,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        296,
+        151
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact 20-page author Git PDF bytes, SHA-256 and blob verified. Visually checked p1 CC BY 4.0, full p14, F12 caption, p13 section 9.5 and final crop. Complete suite/selected-application headings, counts, legend, axes and labels retained; neighboring F13 and caption/prose excluded. No figure-specific third-party image credits or license exceptions found. Target normalized runtime in gem5, not host runtime or sample distribution."
     }
   ],
   "sources": {
@@ -631,7 +650,7 @@
       "bytes": 1634841,
       "sha256": "7b94d57e9f5e67e92cf3acf554c45b77e9877838ada07aeaad484acf32228113",
       "license_evidence": "Visible CC BY 4.0 copyright notice on physical page 1, copyright 2026 owner/authors.",
-      "modifications": "Complete F13 cropped and rasterized at 432 dpi; caption, neighboring F12 and prose excluded; no redrawing or recoloring.",
+      "modifications": "Complete F12/F13 cropped and rasterized at 432 dpi; caption, neighboring figures and prose excluded; no redrawing or recoloring.",
       "provenance_type": "pdf_crop"
     },
     "isca-2025-assassyn": {
