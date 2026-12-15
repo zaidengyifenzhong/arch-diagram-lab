@@ -24,7 +24,11 @@ def check():
             links += 1
     exp = (ROOT / FILES[2]).read_text()
     design = (ROOT / FILES[3]).read_text()
-    assert len(re.findall(r'!\[', exp)) == 2
+    import json
+    figures = json.loads((ROOT / 'experimental/figures.json').read_text())['figures']
+    assert len(re.findall(r'!\[', exp)) == len(figures)
+    for figure in figures:
+        assert '../experimental/' + figure['asset'] in exp
     import sys
     sys.path.insert(0, str(ROOT))
     from scripts.validate_experimental_gallery import check as check_experiments
@@ -32,7 +36,7 @@ def check():
     assert len(re.findall(r'!\[', design)) == 5
     assert len(re.findall(r'^## \d+\.', exp, re.M)) == 7
     assert len(re.findall(r'^## \d+\.', design, re.M)) == 5
-    print(f'Reading tracks: {links} local links/anchors valid; 2 experimental images + 7 source-only cases; 5 existing-image design cards.')
+    print(f'Reading tracks: {links} local links/anchors valid; {len(figures)} experimental images + 7 source-only cases; 5 existing-image design cards.')
 
 
 if __name__ == '__main__':

@@ -1,27 +1,6 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "scope": "Experimental figures; excluded from nonexperimental gallery and fixed-sample coverage",
-  "source": {
-    "title": "Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints",
-    "authors": [
-      "Alen Sabu",
-      "Zhantong Qiu",
-      "Harish Patil",
-      "Changxi Liu",
-      "Wim Heirman",
-      "Jason Lowe-Power",
-      "Trevor E. Carlson"
-    ],
-    "version": "25-page ACM TACO 23(1), Article 37, March 2026 extended author manuscript",
-    "doi": "10.1145/3799430",
-    "url": "https://github.com/alenks/alenks.github.io/blob/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf",
-    "git_blob": "571fa9ff4d9abcd7455bc3fd79555f1ed1fe4a24",
-    "bytes": 2321166,
-    "sha256": "3fd534206680a9e1772b708d84bf5e5b2b66e1902150cd1fa9a340eb9e9e36bc",
-    "license_evidence": "Printed CC BY 4.0 notice on physical page 1; copyright 2026 owner/authors.",
-    "modifications": "Whole figure cropped and rasterized at 400 dpi; caption excluded; no redrawing or recoloring.",
-    "provenance_type": "pdf_crop"
-  },
   "figures": [
     {
       "id": "taco-2026-looppoint-f5",
@@ -39,7 +18,8 @@
       ],
       "dpi": 400,
       "license": "CC-BY-4.0",
-      "review": "Full panels, axes, legends and panel labels retained; caption and adjacent figures excluded. Page, caption and cropped image reviewed; no figure-specific third-party credit or license exception found."
+      "review": "Full panels, axes, legends and panel labels retained; caption and adjacent figures excluded. Page, caption and cropped image reviewed; no figure-specific third-party credit or license exception found.",
+      "source_id": "taco-2026-looppoint"
     },
     {
       "id": "taco-2026-looppoint-f8",
@@ -57,7 +37,67 @@
       ],
       "dpi": 400,
       "license": "CC-BY-4.0",
-      "review": "Full panels, axes, legends and panel labels retained; caption and adjacent figures excluded. Page, caption and cropped image reviewed; no figure-specific third-party credit or license exception found."
+      "review": "Full panels, axes, legends and panel labels retained; caption and adjacent figures excluded. Page, caption and cropped image reviewed; no figure-specific third-party credit or license exception found.",
+      "source_id": "taco-2026-looppoint"
+    },
+    {
+      "id": "asplos-2026-pipm-f15",
+      "source_id": "asplos-2026-pipm",
+      "figure": "F15",
+      "physical_page": 11,
+      "asset": "assets/asplos-2026-pipm-F15.png",
+      "sha256": "899bb0defcc1228582b951205ff14b309fd90b1cd8d2c2a2d76afe7425f6eeff",
+      "width": 1210,
+      "height": 385,
+      "crop_box_pdf_points": [
+        317,
+        421,
+        559,
+        498
+      ],
+      "dpi": 360,
+      "license": "CC-BY-4.0",
+      "review": "Page 1 license and page 11 figure/caption/section 5.4.2 reviewed. No third-party figure credit or exception found; cited modeling inputs are not copied third-party panels. Complete legend, workload labels and axes retained; neighboring F14 and prose excluded."
     }
-  ]
+  ],
+  "sources": {
+    "taco-2026-looppoint": {
+      "title": "Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints",
+      "authors": [
+        "Alen Sabu",
+        "Zhantong Qiu",
+        "Harish Patil",
+        "Changxi Liu",
+        "Wim Heirman",
+        "Jason Lowe-Power",
+        "Trevor E. Carlson"
+      ],
+      "version": "25-page ACM TACO 23(1), Article 37, March 2026 extended author manuscript",
+      "doi": "10.1145/3799430",
+      "url": "https://github.com/alenks/alenks.github.io/blob/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf",
+      "git_blob": "571fa9ff4d9abcd7455bc3fd79555f1ed1fe4a24",
+      "bytes": 2321166,
+      "sha256": "3fd534206680a9e1772b708d84bf5e5b2b66e1902150cd1fa9a340eb9e9e36bc",
+      "license_evidence": "Printed CC BY 4.0 notice on physical page 1; copyright 2026 owner/authors.",
+      "modifications": "Whole figure cropped and rasterized at 400 dpi; caption excluded; no redrawing or recoloring.",
+      "provenance_type": "pdf_crop"
+    },
+    "asplos-2026-pipm": {
+      "title": "PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory",
+      "authors": [
+        "Gangqi Huang",
+        "Heiner Litz",
+        "Yuanchao Xu"
+      ],
+      "version": "16-page ASPLOS 2026 author-published proceedings PDF",
+      "doi": "10.1145/3779212.3790203",
+      "url": "https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf",
+      "git_blob": "0613485dc778d47325872ccf5c4749283fbc7060",
+      "bytes": 839164,
+      "sha256": "890b258e08f6fca92c656e0180d9f2a7ab93bc5c9818b33fcb51cd5bf4055853",
+      "license_evidence": "Printed CC BY 4.0 notice on physical page 1; copyright 2026 owner/authors.",
+      "modifications": "Complete figure cropped at 360 dpi; caption and adjacent text excluded; no redrawing or recoloring.",
+      "provenance_type": "pdf_crop"
+    }
+  }
 }

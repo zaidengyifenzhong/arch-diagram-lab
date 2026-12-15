@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **2 张实验原图（LoopPoint F5/F8）**，另保留 **7 个原文链接案例**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **3 张实验原图（LoopPoint F5/F8、PIPM F15）**，另保留 **7 个原文链接案例**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／208 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -41,7 +41,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 | 要回答什么 | 适合先尝试的表达 | 精确案例 |
 |---|---|---|
 | 同一批工作负载，谁偏离基线？ | 按工作负载对齐的分组点／柱，明确误差零线 | [TraceRTL F9](#baseline) |
-| 一个参数变化时，输出怎样变化？ | 有序横轴的曲线或分面 | [CAL CXL-Sim F5](#sweep) |
+| 一个参数变化时，输出怎样变化？ | 有序横轴的曲线或分面 | [PIPM F15 原图](#pipm-f15)／[CAL CXL-Sim F5 原文](#sweep) |
 | 均值相近，慢请求是否不同？ | 分布图；另标均值、分位数与样本量 | [DICE F22](#distribution) |
 | 时间花在哪里？ | 同口径堆叠分解，必要时另列绝对总量 | [DICE F21](#breakdown) |
 | 去掉一个机制会怎样？ | 固定条件的有／无对照 | [TraceRTL F8](#ablation) |
@@ -59,6 +59,23 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 <a id="sweep"></a>
 ## 2. 参数扫描：横轴是输入，不是测量结果
+
+<a id="pipm-f15"></a>
+### 已收原图：同一负载的三档带宽
+
+![PIPM F15：按工作负载分组，比较 x8、x16、x32 lanes 设置下相对 Native CXL-DSM 的 IPC 加速比](../experimental/assets/asplos-2026-pipm-F15.png)
+
+**PIPM，16 页 ASPLOS 2026 作者发布稿，F15，物理 p11。** [原页、许可与署名](../experimental/README.md#pipm-f15)。这是 §5.1 的周期级、trace-based 模拟评估；§5.4.2 使用缩放配置，不能把图例的 lane 数直接换成真实机器的实测 GB/s。
+
+**先问：** x8 的柱子比 x16 高，能否说带宽减半使程序绝对 IPC 更高？
+
+<details><summary>答案与可复用画法</summary>
+
+不能。纵轴是相对 Native CXL-DSM 的 IPC 加速比，不是绝对 IPC；图在回答不同带宽条件下迁移方案的相对收益。先写出每组参照，再比较比值，不能把相对收益上升解释成绝对性能上升。这里横轴保留工作负载，三个参数值由图例编码；若要突出单个负载随带宽的趋势，可把有序参数放横轴并分面，但不能据这张图补画未测点或绝对量。Avg. 是汇总项，不是额外工作负载。
+
+</details>
+
+机制背景可回到 [PIPM F6/F7/F9](../gallery/papers/asplos-2026-pipm.md#f6)：映射策略和缓存行迁移解释设计，F15 则检查带宽条件改变后的相对收益。
 
 **案例：** Huang 等 IEEE CAL 作者版，[F5 物理 p4](https://jongse-park.github.io/files/paper/2026-cal-cxlsim.pdf#page=4)，扫描有效交换机带宽 100 Gbps–64 Tbps，输入／输出各 32 tokens，各模型以自己的模拟 100 Gbps 端点为基线。见[带宽证据对照](check-simulator-evidence.md)。
 

@@ -2,7 +2,9 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 1 篇、2 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。两图来自此前已取得的同一份作者稿，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 2 篇、3 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的两份作者稿，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+
+## LoopPoint：F5 / F8
 
 署名：Alen Sabu、Zhantong Qiu、Harish Patil、Changxi Liu、Wim Heirman、Jason Lowe-Power、Trevor E. Carlson。*Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints*，ACM TACO 23(1)，Article 37，March 2026，[DOI 10.1145/3799430](https://doi.org/10.1145/3799430)。25 页扩展作者稿，不混用早期会议版本。
 
@@ -23,3 +25,16 @@
 [原文物理 p18](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18) · [读图练习](../docs/experimental-figures.md#looppoint-f8)
 
 ![LoopPoint F8 完整实验图](assets/taco-2026-looppoint-F8.png)
+
+<a id="pipm-f15"></a>
+## PIPM F15：带宽敏感性
+
+[原文物理 p11](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=11) · [读图练习](../docs/experimental-figures.md#pipm-f15)
+
+![PIPM F15 完整带宽敏感性实验图](assets/asplos-2026-pipm-F15.png)
+
+署名：Gangqi Huang、Heiner Litz、Yuanchao Xu。*PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory*，ASPLOS 2026，[DOI 10.1145/3779212.3790203](https://doi.org/10.1145/3779212.3790203)。16 页作者发布的会议排版 PDF；[固定 Git 文件](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf)。839,164 字节，blob `0613485dc778d47325872ccf5c4749283fbc7060`，SHA-256 `890b258e08f6fca92c656e0180d9f2a7ab93bc5c9818b33fcb51cd5bf4055853`。
+
+Copyright 2026 held by owner/authors；首页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本轮核对首页、p11 图与图注、§5.1/§5.4.2：未发现 F15 的第三方图材署名或例外；正文引用建模参数不等于图中复制第三方图片。本次判断仅覆盖 F15，不代替其余图的审核，无作者背书含义。
+
+修改：完整裁图并以 360 dpi 栅格化，保留图例、坐标、全部负载与 Avg.；排除 F14、图注和正文，不重绘、不改色。裁图目视检查与源像素比对通过；源 PDF 不分发，未运行实验。

@@ -9,14 +9,15 @@ ROOT = Path(__file__).resolve().parents[1]
 def check():
     folder = ROOT / 'experimental'
     data = json.loads((folder / 'figures.json').read_text())
-    assert data['schema_version'] == 1
-    source = data['source']
-    for key in ('authors', 'version', 'doi', 'url', 'git_blob', 'bytes', 'sha256', 'license_evidence', 'modifications'):
-        assert source[key], key
-    assert len(source['sha256']) == 64 and len(source['git_blob']) == 40
+    assert data['schema_version'] == 2
+    for source in data['sources'].values():
+        for key in ('authors', 'version', 'doi', 'url', 'git_blob', 'bytes', 'sha256', 'license_evidence', 'modifications'):
+            assert source[key], key
+        assert len(source['sha256']) == 64 and len(source['git_blob']) == 40
     seen = set()
     paths = set()
     for f in data['figures']:
+        assert f['source_id'] in data['sources']
         assert f['id'] not in seen
         seen.add(f['id'])
         path = (folder / f['asset']).resolve()
