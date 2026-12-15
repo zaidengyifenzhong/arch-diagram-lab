@@ -49,6 +49,7 @@
 |---|---|
 | **谁必须等谁？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F4-59777761ef8bdad6.png" alt="vCXLGen F4：参与者泳道、消息名称与先后关系" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f4)<br>[vCXLGen F4 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [读法](#protocol) | **一个表项到底存什么？**<br>[<img src="../gallery/assets/micro-2025-lvm-F8-78b813d9e61ee061.png" alt="LVM F8：可见字段与位宽，不是完整存储预算" width="240">](../gallery/papers/micro-2025-lvm.md#f8)<br>[LVM F8 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f8) · [读法](#representation) |
 | **字段如何用于跨cell一致性检查？**<br>[<img src="../gallery/assets/asplos-2026-crest-F7-fed5dc9c4c6aac98.png" alt="CREST F7：新旧值混合的冲突与记录头、cell 快照检查" width="240">](../gallery/papers/asplos-2026-crest.md#f7)<br>[CREST F7 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f7) · [读法](#cell-conflict) | 先看同文 F6 的字段，再追 F7 的事件与检查条件。 |
+| **同一请求有哪些状态分支？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F6-098feee83088faff.png" alt="vCXLGen F6：从同一初态与 GetM 请求展开不同消息和状态分支" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f6)<br>[vCXLGen F6 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f6) · [读法](#protocol) | **何时真的移动一条缓存线？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F9-1fae487e6e262bc9.png" alt="PIPM F9：目录状态、内存位与条件化缓存线迁移" width="240">](../gallery/papers/asplos-2026-pipm.md#f9)<br>[PIPM F9 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f9) · [读法](#pipm-resource-events) |
 
 <a id="browse-simulation"></a>
 ### 仿真工具与执行工作流
@@ -58,6 +59,7 @@
 | 原图 | 原图 |
 |---|---|
 | **这是仿真软件还是生成的硬件？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F10-78eb47fb1dd25852.png" alt="Assassyn F10：stage、寄存器与 FIFO 的 RTL 支持结构" width="240">](../gallery/papers/isca-2025-assassyn.md#f10)<br>[Assassyn F10 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f10) · [读法](#simulator-vs-rtl) | **先选样本，还是先确定测量边界？**<br>[<img src="../gallery/assets/taco-2026-looppoint-F2-b5924a78d7c491e0.png" alt="LoopPoint F2：抽样选择与模拟执行的工作流" width="240">](../gallery/papers/taco-2026-looppoint.md#f2)<br>[LoopPoint F2 · 完整图与署名](../gallery/papers/taco-2026-looppoint.md#f2) · [读法](#workflow) |
+| **生成的仿真器怎样调度与提交？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F9-23bf8e60dca171d9.png" alt="Assassyn F9：生成的 Rust 周期精确仿真器的调度与提交机制" width="240">](../gallery/papers/isca-2025-assassyn.md#f9)<br>[Assassyn F9 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f9) · [读法](#simulator-vs-rtl) | 与同文 F10 的生成 RTL 分开读：软件调度和硬件实现不是同一种执行载体。 |
 
 按名称找：[CREST](#cell-conflict) · [Fix](#software-boundaries) · [Quartz](#hardware-vs-tool) · [PIPM](#overview) · [DICE PHY](#pipeline) · [vCXLGen](#protocol) · [LVM](#representation) · [Assassyn](#simulator-vs-rtl) · [LoopPoint](#workflow) · [LDC](#cache-placement) · [HMFS](#metadata-structure) · [ReDON](#optical-mapping) · [XTRA](#xtra-coordination)。更多论文见[19类研究对象索引](../catalog/by-object.md)。
 
