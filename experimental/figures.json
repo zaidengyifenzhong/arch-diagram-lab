@@ -96,6 +96,25 @@
       "dpi": 360,
       "license": "CC-BY-4.0",
       "review": "Exact previously verified author PDF. Both factor-analysis panels, axes, error bars, shared legend, Base numeric labels and panel titles reviewed; no figure-specific third-party credit or exception found in figure/caption/Exp#5. Neighboring F14/F16 and prose excluded. Error-bar statistical definition not established."
+    },
+    {
+      "id": "ics-2025-fused3s-f7",
+      "source_id": "ics-2025-fused3s",
+      "figure": "F7",
+      "physical_page": 12,
+      "asset": "assets/ics-2025-fused3s-F7.png",
+      "sha256": "fc6fec72a043183152f1c9fd6bf35a557b7d74e8ccdc6cc125174b8f3a9a29f8",
+      "width": 1210,
+      "height": 1155,
+      "crop_box_pdf_points": [
+        54,
+        81,
+        296,
+        312
+      ],
+      "dpi": 360,
+      "license": "CC-BY-4.0",
+      "review": "License page, full physical page 12, figure/caption and sections 3.2/4.3 reviewed. No third-party image credit or license exception found for F7; named input datasets are not copied dataset images. Both dataset panels, four plots, axes, mean legends and labels retained; final crop visually checked."
     }
   ],
   "sources": {
@@ -153,6 +172,22 @@
       "sha256": "8959c95983881113fa914d9ef6afae5b50ad462b15b307d323b755578dd5eb03",
       "license_evidence": "Printed CC BY 4.0 on physical page 2; copyright 2026 owner/authors.",
       "modifications": "Whole figure cropped at 360 dpi; caption, neighboring figures and prose excluded; no redrawing or recoloring.",
+      "provenance_type": "pdf_crop"
+    },
+    "ics-2025-fused3s": {
+      "title": "Fused3S: Fast Sparse Attention on Tensor Cores",
+      "authors": [
+        "Zitong Li",
+        "Aparna Chandramowlishwaran"
+      ],
+      "version": "15-page ICS 2025 proceedings PDF from fixed official conference Git commit",
+      "doi": "10.1145/3721145.3730430",
+      "url": "https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf",
+      "git_blob": "1ba1d4710ea0c6500912e8eecba36230b1880e72",
+      "bytes": 3978590,
+      "sha256": "ae75894a4490a20d41a5d3d6132bb55c20c5dc798acf7ffafffc4dc7796c0ef8",
+      "license_evidence": "Printed CC BY 4.0 on physical page 1; copyright 2025 owner/authors.",
+      "modifications": "Whole figure cropped at 360 dpi; caption and adjacent prose excluded; no redrawing or recoloring.",
       "provenance_type": "pdf_crop"
     }
   }

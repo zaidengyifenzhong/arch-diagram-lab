@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 3 篇、5 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的三份作者稿，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 4 篇、6 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的四份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -62,3 +62,16 @@ Copyright 2026 held by owner/authors；物理 p2 印刷通知为 [CC BY 4.0](htt
 署名：Qihan Kang、Mi Zhang、Patrick P. C. Lee、Yongkang Hu，*CREST: High-Performance Contention Resolution for Disaggregated Transactions*，ASPLOS 2026，DOI 10.1145/3779212.3790148。来源为[上述同一精确作者 Git 文件与哈希记录](#crest-f14)，含 ACM 封面的 18 页版。Copyright 2026 owner/authors，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 通知在物理 p2；无作者背书含义。
 
 本轮独立核对 F15 图内、图注与 Exp#5，无所见第三方图材信用或图级许可例外。360 dpi 裁出完整双面板，保留全部误差棒、Base 数字、图例、坐标及标题，排除相邻图和正文；不重绘、不改色。误差棒统计定义未确认，不据此添加置信区间解释。源 PDF 不上传，未运行实验。图片哈希、尺寸与裁框见独立清单。
+
+<a id="fused3s-f7"></a>
+## Fused3S F7：逐 SM 活动时间对照
+
+[原文物理 p12](https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=12) · [读图练习](../docs/experimental-figures.md#fused3s-f7)
+
+![Fused3S F7 完整双数据集、四子图对照](assets/ics-2025-fused3s-F7.png)
+
+署名：Zitong Li、Aparna Chandramowlishwaran。*Fused3S: Fast Sparse Attention on Tensor Cores*，ICS 2025，[DOI 10.1145/3721145.3730430](https://doi.org/10.1145/3721145.3730430)。[会议固定 Git 文件](https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf)，15 页、3,978,590 字节，blob `1ba1d4710ea0c6500912e8eecba36230b1880e72`，SHA-256 `ae75894a4490a20d41a5d3d6132bb55c20c5dc798acf7ffafffc4dc7796c0ef8`。
+
+Copyright 2025 held by owner/authors；物理 p1 为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 印刷通知。独立核对 F7、图注与 §3.2/§4.3，未发现图级第三方署名或例外；图中为作者实验绘图，没有复制输入数据集的图片。此判断不替其他图或数据集授予许可，无作者背书含义。
+
+修改：360 dpi 完整裁切，保留两数据集、四张子图、均值线及数字、所有坐标和标签；排除图注及相邻正文，不重绘、不改色。最终图片目视核验。源 PDF 不上传，未运行论文实验。
