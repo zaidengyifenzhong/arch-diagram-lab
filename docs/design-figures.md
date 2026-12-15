@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 14 个案例、18 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
+先选读者要追踪的对象，再决定框和箭头。下面 15 个案例、19 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -51,6 +51,7 @@
 | **谁必须等谁？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F4-59777761ef8bdad6.png" alt="vCXLGen F4：参与者泳道、消息名称与先后关系" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f4)<br>[vCXLGen F4 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [读法](#protocol) | **一个表项到底存什么？**<br>[<img src="../gallery/assets/micro-2025-lvm-F8-78b813d9e61ee061.png" alt="LVM F8：可见字段与位宽，不是完整存储预算" width="240">](../gallery/papers/micro-2025-lvm.md#f8)<br>[LVM F8 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f8) · [读法](#representation) |
 | **字段如何用于跨cell一致性检查？**<br>[<img src="../gallery/assets/asplos-2026-crest-F7-fed5dc9c4c6aac98.png" alt="CREST F7：新旧值混合的冲突与记录头、cell 快照检查" width="240">](../gallery/papers/asplos-2026-crest.md#f7)<br>[CREST F7 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f7) · [读法](#cell-conflict) | 先看同文 F6 的字段，再追 F7 的事件与检查条件。 |
 | **同一请求有哪些状态分支？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F6-098feee83088faff.png" alt="vCXLGen F6：从同一初态与 GetM 请求展开不同消息和状态分支" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f6)<br>[vCXLGen F6 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f6) · [读法](#protocol) | **何时真的移动一条缓存线？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F9-1fae487e6e262bc9.png" alt="PIPM F9：目录状态、内存位与条件化缓存线迁移" width="240">](../gallery/papers/asplos-2026-pipm.md#f9)<br>[PIPM F9 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f9) · [读法](#pipm-resource-events) |
+| **目录枚举怎样重叠请求与读取？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F6-3b57a34746c5213a.png" alt="HMFS F6：五种配置的请求、PM 与 DRAM 读取时序" width="240">](../gallery/papers/socc-2025-hmfs.md#f6)<br>[HMFS F6 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f6) · [读法](#directory-listing-timeline) | 同文 F3 定位资源，F6 展开时序；横轴没有实测刻度。 |
 
 <a id="browse-simulation"></a>
 ### 仿真工具与执行工作流
@@ -339,6 +340,17 @@ Quartz F3 将 Tile 放在 Chiplet 边界内，并放大显示 PE、Router、Scra
 上排 node-parallel、下排 edge-parallel，颜色表示 thread block 对数据块的归属；多色 Q/O 块表示多个线程块共享。沿 SDDMM → softmax → SpMM 追踪同一行，下面的拆分可能需要跨线程块协调。这里是工作划分而非 GPU 硬件拓扑或实测负载；样本外补充，不计入固定100篇。
 
 **画法：** 保留同一组算子列和数据标签，用上下两排改变任务归属，让读者看到跨线程块共享出现在哪里。另画 [F3](../gallery/papers/ics-2025-fused3s.md#f3) 才能展开线程块内的 warp；不要把两级分工混成同一种颜色含义。[实验 F7](experimental-figures.md#fused3s-f7) 检查行窗口重排前后的逐 SM 活动时间，本图本身不证明性能收益。
+
+<a id="directory-listing-timeline"></a>
+## 15. 增量优化：目录枚举在哪里重叠工作？
+
+[![HMFS F6：Basic 到压缩的五种目录枚举配置](../gallery/assets/socc-2025-hmfs-F6-3b57a34746c5213a.png)](../gallery/papers/socc-2025-hmfs.md#f6)
+
+*SoCC 2025，14 页作者固定 Git 稿物理 p6 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/socc-2025-hmfs.md#f6) · 样本外。*
+
+沿 Basic、+Pipeline、+Parallel、+Cache、+Compress 比较客户端请求和服务器读取。预取将 PM 读取与后续请求重叠，并行预取拆分链表；缓存命中改由 DRAM 服务，压缩减少传输数据。横轴是机制示意时间，没有测量刻度；图注省略了初始 opendir。样本外补充，不计入固定100篇。
+
+**画法：** 保留 Client/Server 两条泳道与统一图例，每次只展开新增优化改变的请求或读取关系。先从[同文 F3](#metadata-structure)定位资源，再沿本图看重叠；不要把示意线段当作实验数据。量化收益另看[同文实验 F10](experimental-figures.md#hmfs-f10)，其横轴是目录大小，不是同一次枚举的时间。
 
 ## 从草稿到可审阅的图组
 

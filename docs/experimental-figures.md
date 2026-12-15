@@ -4,7 +4,7 @@
 
 先写一句要检验的结论，再选图。本页直接展示 **22 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F8/F9、XTRA F9、vCXLGen F13、Assassyn F17、ReDON F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
-实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／212 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
+实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／213 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
 <a id="browse-experiments"></a>
 ## 先看图：按数据问题浏览已收录原图

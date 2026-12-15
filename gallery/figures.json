@@ -4709,6 +4709,28 @@
       "attribution": "Zitong Li, Aparna Chandramowlishwaran. Fused3S: Fast Sparse Attention on Tensor Cores. ICS 2025. DOI: https://doi.org/10.1145/3721145.3730430. Copyright 2025 held by the owner/authors. Source: https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf. Version: 15-page ICS 2025 PDF in conference repository commit 94c712ec96716e25cdea168e8e1a6e81a16dc547, blob 1ba1d4710ea0c6500912e8eecba36230b1880e72. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole F2 cropped from exact conference Git PDF at 288 dpi; both strategies, all data labels and stage arrows retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "Fused3S F2：上排 node-parallel、下排 edge-parallel，颜色表示 thread block 对数据块的归属；多色 Q/O 块表示多个线程块共享。沿 SDDMM → softmax → SpMM 追踪同一行，下面的拆分可能需要跨线程块协调。这里是工作划分而非 GPU 硬件拓扑或实测负载；样本外补充，不计入固定100篇。",
       "source_note": "上排 node-parallel、下排 edge-parallel，颜色表示 thread block 对数据块的归属；多色 Q/O 块表示多个线程块共享。沿 SDDMM → softmax → SpMM 追踪同一行，下面的拆分可能需要跨线程块协调。这里是工作划分而非 GPU 硬件拓扑或实测负载；样本外补充，不计入固定100篇。"
+    },
+    {
+      "id": "socc-2025-hmfs-F6-3b57a34746c5213a",
+      "asset": "assets/socc-2025-hmfs-F6-3b57a34746c5213a.png",
+      "paper_id": "socc-2025-hmfs",
+      "paper_short": "HMFS · SoCC 2025 · 样本外补充",
+      "paper_title": "Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "目录枚举的增量优化时序示意",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 972,
+      "height": 464,
+      "source_url": "https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=6",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete F6 cropped from exact first-author Git PDF at 288 dpi; all five configurations, client/server lanes, time arrows and legend retained; adjacent F5, caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Wenhao Lv, Hao Guo, Qing Wang, Youyou Lu, Jiwu Shu. Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing. SoCC 2025. DOI: https://doi.org/10.1145/3772052.3772237. Copyright 2025 held by the owner/authors. Source: https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf. Version: 14-page SoCC 2025 PDF in first-author repository commit f9b0759f32aaa4b0f64c3667eb25a4134c754492, blob a49547cfe340c49fc6ad139a4c152bf3d96ab138. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F6 cropped from exact first-author Git PDF at 288 dpi; all five configurations, client/server lanes, time arrows and legend retained; adjacent F5, caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "HMFS F6：沿 Basic、+Pipeline、+Parallel、+Cache、+Compress 比较客户端请求和服务器读取。预取将 PM 读取与后续请求重叠，并行预取拆分链表；缓存命中改由 DRAM 服务，压缩减少传输数据。横轴是机制示意时间，没有测量刻度；图注省略了初始 opendir。样本外补充，不计入固定100篇。",
+      "source_note": "沿 Basic、+Pipeline、+Parallel、+Cache、+Compress 比较客户端请求和服务器读取。预取将 PM 读取与后续请求重叠，并行预取拆分链表；缓存命中改由 DRAM 服务，压缩减少传输数据。横轴是机制示意时间，没有测量刻度；图注省略了初始 opendir。样本外补充，不计入固定100篇。"
     }
   ],
   "paper_objects": [
@@ -6676,7 +6698,7 @@
       "primary_object": "文件、存储与缓存软件",
       "specific_object": "HMFS分布式文件系统元数据服务（SoCC 2025样本外补充）",
       "conditional_design_advice": "索引承担单项查找而另一结构保存目录关系时，可先沿同一组文件追踪两类操作，再把结构定位到整体服务中；示意箭头不说明实测延迟。",
-      "this_paper_figure_sequence": "F1（物理第3页）对照目录枚举 ls 与元数据单项查找 stat；F3（物理第4页）定位元数据服务器内的哈希表和对象链接。",
+      "this_paper_figure_sequence": "F1（物理第3页）对照目录枚举 ls 与元数据单项查找 stat；F3（物理第4页）定位元数据服务器内的哈希表和对象链接。 F6（p6）再以客户端与服务器时序展开目录枚举的增量优化。",
       "source_ambiguity_or_scope": "SoCC 2025并非固定样本会议；本篇仅作100篇之外的补充，不计入该样本或其分类覆盖完成量。只收录 F1/F3，实验 F2 排除。",
       "source_examples": [
         {
@@ -6692,6 +6714,13 @@
             4
           ],
           "url": "https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=4"
+        },
+        {
+          "figure_id": "F6",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=6"
         }
       ]
     },
@@ -6964,5 +6993,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的212个非实验图示条目（210个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／29张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的213个非实验图示条目（211个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／30张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
