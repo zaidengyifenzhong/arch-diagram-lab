@@ -6,19 +6,19 @@
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／208 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
-## 已显示的原图，按表达类型浏览
+<a id="browse-experiments"></a>
+## 先看图：七张已收录原图
 
-| 类型 | 直接看图 | 能回答什么 |
-|---|---|---|
-| 配对误差柱图 | [LoopPoint F5](#looppoint-f5) | 同一工作负载在不同等待策略下偏离多少 |
-| 按硬件实例的前后对照 | [Fused3S F7](#fused3s-f7) | 每个 SM 的 active time 是否更均衡 |
-| 性能与瓶颈占比联读 | [Fused3S F8](#fused3s-f8) | 局部优化如何反映到端到端，缺柱是否失败 |
-| 不同单位的分面 | [LoopPoint F8](#looppoint-f8) | 百分比误差与 MPKI 绝对差如何分开 |
-| 参数敏感性 | [PIPM F15](#pipm-f15) | 三档带宽下的相对收益 |
-| 绝对时延堆叠 | [CREST F14](#crest-f14) | 总时延与阶段构成 |
-| 逐步加入机制的因素分析 | [CREST F15](#crest-f15) | 哪一步改善，哪一步未改善 |
+点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。缩略图只用于选图，密集坐标请打开原图放大。这里均为真实已收图片；[仅有原文链接的七例](#source-only-cases)放在全部原图之后。
 
-以上均已嵌入本页。分布、热图等尚只有下方原文链接，不算已显示图片。
+| 比较对象与条件 | 拆解指标与机制 |
+|---|---|
+| **同一负载，误差怎样配对？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F5.png" alt="LoopPoint F5：两个核模型下的绝对百分比误差" width="260">](../experimental/assets/taco-2026-looppoint-F5.png)<br>[读法](#looppoint-f5) · [署名](../experimental/README.md#f5) | **三个指标为何用不同单位？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F8.png" alt="LoopPoint F8：周期百分比误差与 MPKI 绝对差" width="260">](../experimental/assets/taco-2026-looppoint-F8.png)<br>[读法](#looppoint-f8) · [署名](../experimental/README.md#f8) |
+| **带宽变化，收益怎样变化？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F15.png" alt="PIPM F15：三档带宽下归一化 IPC" width="260">](../experimental/assets/asplos-2026-pipm-F15.png)<br>[读法](#pipm-f15) · [署名](../experimental/README.md#pipm-f15) | **总时延花在哪些阶段？**<br>[<img src="../experimental/assets/asplos-2026-crest-F14.png" alt="CREST F14：平均时延堆叠" width="260">](../experimental/assets/asplos-2026-crest-F14.png)<br>[读法](#crest-f14) · [署名](../experimental/README.md#crest-f14) |
+| **逐步加入机制，是否都受益？**<br>[<img src="../experimental/assets/asplos-2026-crest-F15.png" alt="CREST F15：增量配置因素分析" width="260">](../experimental/assets/asplos-2026-crest-F15.png)<br>[读法](#crest-f15) · [署名](../experimental/README.md#crest-f15) | **工作在各个 SM 上均衡吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F7.png" alt="Fused3S F7：逐 SM 活动时间前后对照" width="260">](../experimental/assets/ics-2025-fused3s-F7.png)<br>[读法](#fused3s-f7) · [署名](../experimental/README.md#fused3s-f7) |
+| **局部加速为何不等于整模型加速？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F8.png" alt="Fused3S F8：端到端比值与内核时间占比" width="260">](../experimental/assets/ics-2025-fused3s-F8.png)<br>[读法](#fused3s-f8) · [署名](../experimental/README.md#fused3s-f8) | **尚待补图的类型**<br>请求时延 CDF／尾部、热图目前只有[原文案例](#source-only-cases)，不把逐 SM 柱图当作请求分布。 |
+
+[从配对误差开始](#looppoint-f5) · [参数敏感性](#pipm-f15) · [时延分解](#crest-f14) · [因素分析](#crest-f15) · [逐 SM 对比](#fused3s-f7) · [端到端与局部](#fused3s-f8)
 
 <a id="looppoint-f5"></a>
 ## 原图卡：同一工作负载，如何配对误差？
@@ -88,7 +88,64 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 **可复用建议：** 对同一横轴并列画“端到端性能”和“局部时间占比”，保持 GPU、数据集、维度与方法对应；显式编码失败原因。跨 GPU 的归一化基线各自重新定义，不能用同样的柱高推断相同绝对运行时间。该图支持本配置的比较，不是所有模型或数据集的一般保证；实验未在本项目复现。
 
-## 按问题选图
+<a id="pipm-f15"></a>
+## 原图卡：同一负载的三档带宽
+
+![PIPM F15：按工作负载分组，比较 x8、x16、x32 lanes 设置下相对 Native CXL-DSM 的 IPC 加速比](../experimental/assets/asplos-2026-pipm-F15.png)
+
+**PIPM，16 页 ASPLOS 2026 作者发布稿，F15，物理 p11。** [原页、许可与署名](../experimental/README.md#pipm-f15)。这是 §5.1 的周期级、trace-based 模拟评估；§5.4.2 使用缩放配置，不能把图例的 lane 数直接换成真实机器的实测 GB/s。
+
+**先问：** x8 的柱子比 x16 高，能否说带宽减半使程序绝对 IPC 更高？
+
+<details><summary>答案与可复用画法</summary>
+
+不能。纵轴是相对 Native CXL-DSM 的 IPC 加速比，不是绝对 IPC；图在回答不同带宽条件下迁移方案的相对收益。先写出每组参照，再比较比值，不能把相对收益上升解释成绝对性能上升。这里横轴保留工作负载，三个参数值由图例编码；若要突出单个负载随带宽的趋势，可把有序参数放横轴并分面，但不能据这张图补画未测点或绝对量。Avg. 是汇总项，不是额外工作负载。
+
+</details>
+
+机制背景可回到 [PIPM F6/F7/F9](../gallery/papers/asplos-2026-pipm.md#f6)：映射策略和缓存行迁移解释设计，F15 则检查带宽条件改变后的相对收益。
+
+<a id="crest-f14"></a>
+## 原图卡：总时延与阶段构成一起读
+
+![CREST F14：高低倾斜两个面板，FORD、Motor、CREST 的 Exec、Validate、Commit、Others 平均时延堆叠](../experimental/assets/asplos-2026-crest-F14.png)
+
+**CREST，ASPLOS 2026 作者 Git 版，物理 p12（印刷 p521），F14。** [原页、署名与许可](../experimental/README.md#crest-f14)。该版包含 ACM 封面，不能使用去封面后的物理页码。§8.2 的实验平台为五机集群（三个计算节点、两个内存节点）；这里是系统实验的平均时延，不是模拟目标周期，也不是尾延迟分布。
+
+**先问：** 图中 15 表示 15 μs 吗？蓝段变矮，能否只凭这张图证明某一机制的独立收益？
+
+<details><summary>答案与可复用画法</summary>
+
+纵轴明确标注 Latency (10 us)，刻度 15 对应 150 μs；这不是 100% 堆叠。每组三根柱 F/M/C 分别为 FORD/Motor/CREST，堆叠高度给平均总时延，各色段给 Exec、Validate、Commit、Others。比较高低倾斜面板时先固定工作负载和系统，再看总高与各段的绝对差，不能只看占比。蓝段较短是阶段差异的证据，但不同系统同时有多项实现差异，不能凭此隔离某一机制的因果作用；作者的因素分析另见 [F15／Exp#5 同页](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=12)，其中 localized execution 与 parallel commits 也不能单独拆开。
+
+</details>
+
+可复用画法：需要同时回答“总共多久”和“花在哪里”时，用带绝对单位的堆叠，并给所有面板一致的图例与系统顺序。若只展示阶段占比，还须另给总量；没有分布数据就不能从均值补写 p99。机制背景见 [CREST F5/F6](../gallery/papers/asplos-2026-crest.md#f5)。
+
+<a id="crest-f15"></a>
+## 原图卡：逐步加入机制，不等于独立开关
+
+![CREST F15：高低倾斜两个面板，Base、加 Cell-Level、加 Localized 与 MOTOR 的归一化吞吐量比较](../experimental/assets/asplos-2026-crest-F15.png)
+
+**CREST，18 个物理页的 ASPLOS 2026 作者 Git 版，F15，物理 p12（印刷 p521）。** [原页、署名与许可](../experimental/README.md#crest-f15)。延续 [F14 时延分解](#crest-f14)，这次问设计中哪些组合带来吞吐变化；是五机集群上的系统实验，不是仿真结果。
+
+**先问：** 深红柱一定更高吗？图注的 Base 数字与纵轴是否同一单位？`+ Localized` 能否单独证明 parallel commits 的贡献？
+
+<details><summary>答案与可复用画法</summary>
+
+低倾斜的 YCSB 中，加入 localized execution 的柱低于此前的 cell-level 配置；正文解释其额外缓存管理开销，不能只选高倾斜面板来概括所有条件。纵轴是相对各自 Base 的吞吐比；Base 柱旁数字才是绝对吞吐量，单位 KOPS，因此跨负载不能按归一化柱高排名绝对吞吐。两面板纵轴上限也不同，须读刻度而非像素高度。
+
+Exp#5 明确 localized execution 与 parallel commits 为正确性必须一起启用，故不能把它们的效果拆成两个独立因果贡献。MOTOR 是另一个系统，不是增量加入的下一步。图例与柱的排列次序并不相同，应按颜色与标签识别；保留全部图例和面板比只截某一组柱更可靠。
+
+</details>
+
+**可复用建议：** 逐步加入机制时明确依赖关系和累积配置，并同时报告退步的条件；需要独立贡献时才设计可成立的单项对照。原图误差棒完整保留，但本轮在图注和可检索正文中未定位其统计定义，不能擅称标准差或置信区间，也不能仅凭重叠判断显著性。
+
+<a id="按问题选图"></a>
+<a id="source-only-cases"></a>
+## 仅链接原文的七个案例
+
+以下七例尚未收录实验图片；图号链接打开原论文，不计入上方七张原图。
 
 | 要回答什么 | 适合先尝试的表达 | 精确案例 |
 |---|---|---|
@@ -112,23 +169,6 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 <a id="sweep"></a>
 ## 2. 参数扫描：横轴是输入，不是测量结果
 
-<a id="pipm-f15"></a>
-### 已收原图：同一负载的三档带宽
-
-![PIPM F15：按工作负载分组，比较 x8、x16、x32 lanes 设置下相对 Native CXL-DSM 的 IPC 加速比](../experimental/assets/asplos-2026-pipm-F15.png)
-
-**PIPM，16 页 ASPLOS 2026 作者发布稿，F15，物理 p11。** [原页、许可与署名](../experimental/README.md#pipm-f15)。这是 §5.1 的周期级、trace-based 模拟评估；§5.4.2 使用缩放配置，不能把图例的 lane 数直接换成真实机器的实测 GB/s。
-
-**先问：** x8 的柱子比 x16 高，能否说带宽减半使程序绝对 IPC 更高？
-
-<details><summary>答案与可复用画法</summary>
-
-不能。纵轴是相对 Native CXL-DSM 的 IPC 加速比，不是绝对 IPC；图在回答不同带宽条件下迁移方案的相对收益。先写出每组参照，再比较比值，不能把相对收益上升解释成绝对性能上升。这里横轴保留工作负载，三个参数值由图例编码；若要突出单个负载随带宽的趋势，可把有序参数放横轴并分面，但不能据这张图补画未测点或绝对量。Avg. 是汇总项，不是额外工作负载。
-
-</details>
-
-机制背景可回到 [PIPM F6/F7/F9](../gallery/papers/asplos-2026-pipm.md#f6)：映射策略和缓存行迁移解释设计，F15 则检查带宽条件改变后的相对收益。
-
 **案例：** Huang 等 IEEE CAL 作者版，[F5 物理 p4](https://jongse-park.github.io/files/paper/2026-cal-cxlsim.pdf#page=4)，扫描有效交换机带宽 100 Gbps–64 Tbps，输入／输出各 32 tokens，各模型以自己的模拟 100 Gbps 端点为基线。见[带宽证据对照](check-simulator-evidence.md)。
 
 **怎么画：** 让带宽值按数值排列，跨度大时可用标明刻度的对数轴；不同模型分别给曲线，并在图注明确固定的 token 长度、输出量与归一化端点。拟比较绝对时延时另给毫秒轴，别把相对降幅当绝对量。
@@ -147,23 +187,6 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 <a id="breakdown"></a>
 ## 4. 时间分解：份额变化不一定是总时间变化
 
-<a id="crest-f14"></a>
-### 已收原图：总时延与阶段构成一起读
-
-![CREST F14：高低倾斜两个面板，FORD、Motor、CREST 的 Exec、Validate、Commit、Others 平均时延堆叠](../experimental/assets/asplos-2026-crest-F14.png)
-
-**CREST，ASPLOS 2026 作者 Git 版，物理 p12（印刷 p521），F14。** [原页、署名与许可](../experimental/README.md#crest-f14)。该版包含 ACM 封面，不能使用去封面后的物理页码。§8.2 的实验平台为五机集群（三个计算节点、两个内存节点）；这里是系统实验的平均时延，不是模拟目标周期，也不是尾延迟分布。
-
-**先问：** 图中 15 表示 15 μs 吗？蓝段变矮，能否只凭这张图证明某一机制的独立收益？
-
-<details><summary>答案与可复用画法</summary>
-
-纵轴明确标注 Latency (10 us)，刻度 15 对应 150 μs；这不是 100% 堆叠。每组三根柱 F/M/C 分别为 FORD/Motor/CREST，堆叠高度给平均总时延，各色段给 Exec、Validate、Commit、Others。比较高低倾斜面板时先固定工作负载和系统，再看总高与各段的绝对差，不能只看占比。蓝段较短是阶段差异的证据，但不同系统同时有多项实现差异，不能凭此隔离某一机制的因果作用；作者的因素分析另见 [F15／Exp#5 同页](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=12)，其中 localized execution 与 parallel commits 也不能单独拆开。
-
-</details>
-
-可复用画法：需要同时回答“总共多久”和“花在哪里”时，用带绝对单位的堆叠，并给所有面板一致的图例与系统顺序。若只展示阶段占比，还须另给总量；没有分布数据就不能从均值补写 p99。机制背景见 [CREST F5/F6](../gallery/papers/asplos-2026-crest.md#f5)。
-
 **案例：** 同一 DICE v2，[F21 物理 p12](https://arxiv.org/pdf/2607.24221v2#page=12)是宿主 gem5 的归一化运行时间分解；[F16 p11](https://arxiv.org/pdf/2607.24221v2#page=11)却是目标程序执行时间，不能共用一个“加速”结论。
 
 **怎么画：** 只堆叠同一总量中互斥、可加的部分；100% 堆叠回答份额，若还要回答快慢，就另给绝对总时间。重叠执行阶段不能未经处理直接相加，宜用时间线或单独说明重叠。
@@ -172,25 +195,6 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 <a id="ablation"></a>
 ## 5. 消融：把改动和筛选条件一起交代
-
-<a id="crest-f15"></a>
-### 已收原图：逐步加入机制，不等于独立开关
-
-![CREST F15：高低倾斜两个面板，Base、加 Cell-Level、加 Localized 与 MOTOR 的归一化吞吐量比较](../experimental/assets/asplos-2026-crest-F15.png)
-
-**CREST，18 个物理页的 ASPLOS 2026 作者 Git 版，F15，物理 p12（印刷 p521）。** [原页、署名与许可](../experimental/README.md#crest-f15)。延续 [F14 时延分解](#crest-f14)，这次问设计中哪些组合带来吞吐变化；是五机集群上的系统实验，不是仿真结果。
-
-**先问：** 深红柱一定更高吗？图注的 Base 数字与纵轴是否同一单位？`+ Localized` 能否单独证明 parallel commits 的贡献？
-
-<details><summary>答案与可复用画法</summary>
-
-低倾斜的 YCSB 中，加入 localized execution 的柱低于此前的 cell-level 配置；正文解释其额外缓存管理开销，不能只选高倾斜面板来概括所有条件。纵轴是相对各自 Base 的吞吐比；Base 柱旁数字才是绝对吞吐量，单位 KOPS，因此跨负载不能按归一化柱高排名绝对吞吐。两面板纵轴上限也不同，须读刻度而非像素高度。
-
-Exp#5 明确 localized execution 与 parallel commits 为正确性必须一起启用，故不能把它们的效果拆成两个独立因果贡献。MOTOR 是另一个系统，不是增量加入的下一步。图例与柱的排列次序并不相同，应按颜色与标签识别；保留全部图例和面板比只截某一组柱更可靠。
-
-</details>
-
-**可复用建议：** 逐步加入机制时明确依赖关系和累积配置，并同时报告退步的条件；需要独立贡献时才设计可成立的单项对照。原图误差棒完整保留，但本轮在图注和可检索正文中未定位其统计定义，不能擅称标准差或置信区间，也不能仅凭重叠判断显著性。
 
 **案例：** TraceRTL HPCA 版，[F8 物理 p9](https://tutorial.xiangshan.cc/hpca26/slides/tracertl_hpca2026.pdf#page=9)比较有无错路模拟，以原执行驱动 XiangShan RTL 为参考。原文对展示子项有筛选，展示集合不能替代完整评估集合；详见[证据链练习](check-simulator-evidence.md)。
 

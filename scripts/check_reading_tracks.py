@@ -33,6 +33,14 @@ def check():
     sys.path.insert(0, str(ROOT))
     from scripts.validate_experimental_gallery import check as check_experiments
     check_experiments()
+    experimental_thumbnails = re.findall(r'<img src="([^"]+)" alt="([^"]+)" width="(\d+)">', exp)
+    expected = {'../experimental/' + f['asset'] for f in figures}
+    assert {x[0] for x in experimental_thumbnails} == expected
+    assert len(experimental_thumbnails) == len(expected)
+    assert all(alt.strip() and width == '260' for _, alt, width in experimental_thumbnails)
+    before, after = exp.split('<a id="source-only-cases"></a>')
+    assert len(re.findall(r'!\[', before)) == len(figures)
+    assert not re.search(r'!\[|<img ', after), 'Source-only cases must not imply local images'
     thumbnails = re.findall(r'<img src="([^"]+)" alt="([^"]+)" width="(\d+)">', design)
     assert len(thumbnails) == 6
     from PIL import Image
