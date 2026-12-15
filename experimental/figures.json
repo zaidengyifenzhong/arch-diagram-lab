@@ -305,6 +305,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact SHA-256 and Git blob verified; copyright page, full page 11, caption, setup on page 10 and section 5.3 continuing on page 12 checked. No figure-specific third-party credit or exception found; comparator results are author evaluation, not copied panels. Complete six plots, shared legend, axis units and subfigure labels retained. Final crop visually checked. P99 is not a full distribution; CXL pod is VM-emulated."
+    },
+    {
+      "id": "eurosys-2026-fix-f9",
+      "source_id": "eurosys-2026-fix",
+      "figure": "F9",
+      "physical_page": 12,
+      "asset": "assets/eurosys-2026-fix-F9.png",
+      "sha256": "4a38512f46984362558069a38a235c5f77ec72ad8643c9d15d78bec2717e0807",
+      "width": 1210,
+      "height": 810,
+      "crop_box_pdf_points": [
+        54,
+        385,
+        296,
+        547
+      ],
+      "dpi": 360,
+      "license": "CC-BY-4.0",
+      "review": "Verified exact PDF SHA-256, byte count and Git blob; visible copyright page and full physical page 12, caption and section 5.4 on pages 11–12 inspected. Complete two-panel figure, direct curve labels, axes and units retained; adjacent Table 2, caption and prose excluded. No figure-specific third-party credit or exception found. Author measurements use Wikipedia titles as workload, not reproduced Wikipedia content. Absolute execution time and slowdown have different scales; neither is a time series or latency distribution. Final crop visually reviewed."
     }
   ],
   "sources": {

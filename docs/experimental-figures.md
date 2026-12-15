@@ -2,12 +2,12 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **16 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7、XTRA F9）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **17 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F9、XTRA F9）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／208 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
 <a id="browse-experiments"></a>
-## 先看图：十六张已收录原图
+## 先看图：十七张已收录原图
 
 点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。缩略图只用于选图，密集坐标请打开原图放大。这里均为真实已收图片；[仅有原文链接的七类练习](#source-only-cases)放在全部原图之后。
 
@@ -21,6 +21,8 @@
 | **达到相同吞吐，需要多少缓存？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F10.png" alt="LDC F10：OrigCache 容量曲线与 LDC 固定容量的吞吐目标" width="260">](../experimental/assets/eurosys-2026-ldc-F10.png)<br>[读法](#ldc-f10) · [署名](../experimental/README.md#ldc-f10) | **扩服务器，还是扩数据量？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F9.png" alt="HMFS F9：服务器数量与文件总量两种扩展性" width="260">](../experimental/assets/socc-2025-hmfs-F9.png)<br>[读法](#hmfs-f9) · [署名](../experimental/README.md#hmfs-f9) |
 | **跨数量级的时间，比较范围一样吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F7.png" alt="Fix F7：单次调用、近端与远端 500 次调用链的对数时间轴" width="260">](../experimental/assets/eurosys-2026-fix-F7.png)<br>[读法](#fix-f7) · [署名](../experimental/README.md#fix-f7) | **缓存覆盖相近，吞吐为何不同？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F8.png" alt="LDC F8：覆盖、吞吐、命中率及固定写比例下的读写时延" width="260">](../experimental/assets/eurosys-2026-ldc-F8.png)<br>[读法](#ldc-f8) · [署名](../experimental/README.md#ldc-f8) |
 | **同样高的柱，耗时也相同吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F10.png" alt="HMFS F10：三个目录规模、不同轴范围及超轴时延标注" width="260">](../experimental/assets/socc-2025-hmfs-F10.png)<br>[读法](#hmfs-f10) · [署名](../experimental/README.md#hmfs-f10) | **吞吐与 P99 怎样同时变化？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F9.png" alt="XTRA F9：三个工作负载条件扫描下的吞吐和 P99" width="260">](../experimental/assets/sosp-2026-xtra-F9.png)<br>[读法](#xtra-f9) · [署名](../experimental/README.md#xtra-f9) |
+
+| **绝对耗时下降，比值也一定下降吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F9.png" alt="Fix F9：同一扇出扫描的对数执行时间和相对 Fixpoint 的 slowdown" width="260">](../experimental/assets/eurosys-2026-fix-F9.png)<br>[读法](#fix-f9) · [署名](../experimental/README.md#fix-f9) | 想找尚未内嵌的图形？看下方选图索引中的[原文链接案例](#source-only-cases)，它们不计入这批图片。 |
 
 [从配对误差开始](#looppoint-f5) · [参数敏感性](#pipm-f15) · [时延分解](#crest-f14) · [因素分析](#crest-f15) · [逐 SM 对比](#fused3s-f7) · [端到端与局部](#fused3s-f8)
 
@@ -41,6 +43,7 @@
 | 逐步加入机制后的配置结果 | 哪一步改变结果？明确累加配置，勿称独立消融 | [CREST F15：因素分析](#crest-f15) |
 | 每个 SM 的活动时间 | 工作分配是否均衡？保留实例编号逐项比较 | [Fused3S F7：逐 SM 对照](#fused3s-f7) |
 | 端到端比值与局部时间占比 | 局部变快为何不等于整体变快？分开分母和 OOM | [Fused3S F8：整体与局部](#fused3s-f8) |
+| 同一输入参数扫描的绝对时间与逐点比值 | 参照是否随输入变化？绝对量与比值成对保留 | [Fix F9：树扇出与 slowdown](#fix-f9) |
 | 跨数量级的单次与整链耗时 | 单位、计时范围相同吗？对数轴＋条件分面 | [Fix F7：调用与编排](#fix-f7) |
 | 覆盖、吞吐、命中与读写时延 | 中间指标和结果怎样对照？各面板保留分母与条件 | [LDC F8：混合读写](#ldc-f8) |
 | 同一操作在多种输入规模下的时延与优化配置 | 如何读不同轴范围和超轴标注？分面后仍须统一单位 | [HMFS F10：目录枚举](#hmfs-f10) |
@@ -377,6 +380,27 @@ HMFS-Basic 后的 +Pipeline、+Parallel、+Cache、+Compress 是依次加入的�
 SmallBank 中 Motor 在高偏斜处缺点；§5.3 报告其在 θ 超过 0.9 时因观察到活锁未完成测试，不能补成零或拿截断曲线推算结果。正文指出局部性与写冲突可能产生相反影响，所以要在同一条件下同时看吞吐和 P99；本图不单独证明某个组件是唯一原因。
 
 **画法：** 把不同工作负载的参数分组，把同条件的吞吐／分位数成对放置，共享系统图例但分别标单位、轴尺度与缺失原因。§5.1 还有预热 10 s、测量 30 s 及资源匹配设置；复用结论前必须带上这些条件。设计入口可回 [XTRA F3 图卡：目录分离与验证平台](design-figures.md#xtra-coordination)（[完整原图与署名](../gallery/papers/sosp-2026-xtra.md#f3)），不要把图中共享池直接当完整硬件一致性池。
+
+</details>
+
+<a id="fix-f9"></a>
+## 原图卡：绝对耗时下降，为什么相对差距仍会扩大？
+
+**可直接看原图** · [返回选图索引](#按问题选图)
+
+![Fix F9 完整双面板：左为执行时间，右为相同扇出下相对 Fixpoint 的 slowdown](../experimental/assets/eurosys-2026-fix-F9.png)
+
+**Fix，16 页 EuroSys 2026 作者稿，F9，物理 p12，§5.4。** [精确来源、署名与裁切说明](../experimental/README.md#fix-f9)。单节点、单 worker，数据位于同一节点；约 600 万标题构成 B+ 树，横轴从左到右是递减的扇出，不是时间推进或请求分布。
+
+**先问：** 从扇出 2¹² 到 2⁸，Ray blocking 的左图耗时略降，右图 slowdown 为什么反而上升？右图的参照是否是一条固定秒数？
+
+<details><summary>答案与可复用画法</summary>
+
+右图按每个扇出分别以 Fixpoint 为参照；参照本身也在变化，因此 Ray 的绝对耗时下降并不保证比值下降。左图使用对数时间轴，单位跨 ms 与 s；右图是相对同配置 Fixpoint 的倍数，不是吞吐量。不能直接比较两面板线段的斜率或垂直距离。
+
+正文记录每组十次顺序随机键查询，五组之间重置状态并平均整组端到端耗时；2²⁴ 配置重复两次，其余配置重复十六次。不要把曲线当单个请求的延迟分布。树扇出还会改变深度、访问量和函数调用次数；图中的趋势不能独立证明某一个因素的因果贡献。
+
+**画法：** 若读者既要判断等待多久，又要判断相对差距，用同一参数顺序并排展示绝对量与逐点比值，标出参照名称及各自尺度。只留右图会藏掉绝对成本，只留左图则不易观察配置相关的差距；这种对读与 [F7 的单次／整链计时](#fix-f7) 是不同问题。
 
 </details>
 

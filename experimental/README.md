@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 8 篇、16 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的八份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 8 篇、17 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -193,3 +193,16 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 通知，无作者背书含义。本轮核对源字节、版权页、p11 全页、图注、§5.1/§5.3（含 p12）和最终裁图，未见 F9 第三方图材署名或图级许可例外。命名的比较系统是本文实验对象，不是复制其图。
 
 修改：432 dpi 完整裁出六张子图、共享图例、轴单位、子图标签，排除 F8、主图注和正文；不重绘、不改色。PDF 不上传，实验未复现；作者的 artifact 徽章未复制，也不替代本项目验证。
+
+<a id="fix-f9"></a>
+## Fix F9：绝对时间与逐配置 slowdown
+
+[原文物理 p12，§5.4](https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=12) · [读图练习](../docs/experimental-figures.md#fix-f9)
+
+![Fix F9 完整双面板：B+ 树扇出扫描的执行时间与相对 Fixpoint 的 slowdown](assets/eurosys-2026-fix-F9.png)
+
+署名：Yuhan Deng、Akshay Srivatsan、Sebastian Ingino、Francis Chua、Yasmine Mitchell、Matthew Vilaysack、Keith Winstein。*Fix: externalizing network I/O in serverless computing*，EuroSys 2026，[DOI 10.1145/3767295.3769387](https://doi.org/10.1145/3767295.3769387)。沿用 [F7 的精确作者 Git 文件与完整来源记录](#fix-f7)：16 页、1,086,084 字节，blob `e0850a798517208e74c585615359abaa15a5480c`，SHA-256 `e873108d7db61e45fbf9b2510e8aabdd8db100e23edb74645adfe09642486464`。
+
+首页印刷通知为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，Copyright 2026 held by owner/authors。本次核对首页、物理 p12 整页、F9 图注与 p11–12 §5.4，未发现本图第三方图材署名或许可例外；Wikipedia 标题作为作者测量的工作负载，图中没有转载标题内容。此核验不授予数据集或其他图片许可，无作者背书含义。
+
+修改：以 360 dpi 裁切栅格化完整双面板，保留直接曲线标签、单位、两种纵轴及全部扇出刻度；排除 Table 2、图注和正文，不重绘、不改色。裁框及图片哈希见清单。已目视核对最终裁图；未运行实验，不上传 PDF。
