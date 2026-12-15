@@ -27,6 +27,25 @@
 
 现有导出器仅接受非实验图。实验图片放入 `experimental/assets/`，在 `experimental/figures.json` 记录精确版本、源文件与图片哈希、逐图许可检查、裁框和尺寸，在 `experimental/README.md` 署名，并运行 `python scripts/validate_experimental_gallery.py`。不能将实验图标成非实验图，也不计入非实验总数或固定样本覆盖。原生 PNG 与 PDF 裁切来源必须如实区分；首批清单为 PDF 裁切，其他来源类型须先补验证支持。
 
+<a id="publish-image-entry"></a>
+## 让新增原图出现在读者入口
+
+资产与署名入库后，还要完成以下入口；可参照 [LoopPoint F3](docs/experimental-figures.md#looppoint-f3) 的实际结构：
+
+1. **实验图卡：** 在 `docs/experimental-figures.md` 的 `source-only-cases` 之前放完整图，使用独占的 `<a id="paper-fn"></a>`，下一行标题为 `## 原图卡：…`。在数据问题缩略组中复用同一 PNG（有 alt、宽度 260），链接原图、读法和 `experimental/README.md` 署名；在 `choose-by-data` 表加入口。仅链接案例留在原文链接区域，不添加图片标签。
+2. **设计图卡：** 在 `docs/design-figures.md` 展示已有 `gallery/assets/` 资产，并在对应用途组加同图缩略入口（有 alt、宽度 240），链接 `gallery/papers/` 的图号及署名。两轨都同步 `scripts/check_reading_tracks.py` 中相应分组登记；该检查要求完整图卡与缩略图对应，不能仅改数量断言掩盖漏图。
+3. **对象索引：** `experimental/figures.json` 的 `source_id` 使用准确论文 ID。当前生成器要求同 ID 已有非实验图库记录，且 `sources[source_id].url` 与该记录的 `source_url` 完全一致；样本外论文还须在 `scripts/build_object_navigation.py` 的 `EXPERIMENTAL_SUPPLEMENTAL_GROUPS` 登记既有对象组。若新论文或不同版本不满足这一条件，应先补明确的版本登记支持和测试，不能借用相似标题的 ID、伪填 URL 或把实验图塞进非实验清单。
+4. **再生并核查：** 从仓库根目录运行下面的命令。对象页是生成物，不手改；确认首页展示数量与两份实际清单一致，且没有把仅链接案例计为原图。
+
+```sh
+python -m scripts.build_object_navigation
+python -m scripts.build_object_navigation --check
+python scripts/validate_experimental_gallery.py
+python scripts/check_reading_tracks.py
+```
+
+实验清单当前的 PDF 裁切条目按 `sources` 保存精确文件版本与许可证据、按 `figures` 保存单图裁框、页码、哈希和审核记录；新增来源类型或许可类型前先检查验证器支持。上面的命令验证结构与资产，不能替代逐图信用、第三方例外和整图视觉审核。
+
 ## 在本地检查，再提交
 
 Python 3.10+、Pillow；筛选测试使用 Node.js。修改生成源后先运行相应命令去掉 `--check` 再生成，不要只改生成产物。
@@ -40,9 +59,9 @@ python -m scripts.build_object_navigation --check
 python scripts/build_gallery_fallback.py --check
 python scripts/build_dice_reading_links.py --check
 python scripts/check_reading_tracks.py
- git diff --check
+git diff --check
 ```
 
-若改图像，另执行 `python scripts/gallery_pipeline.py validate --metadata gallery/figures.json --asset-root gallery` 并逐图目视；技术校验不批准许可。检查 diff，确认没有论文 PDF、秘密或无关改动。通过 PR 提交，并写清修改文件、证据、运行的检查及未完成的验证；维护者再审核发布。
+若改非实验图像，另执行 `python scripts/gallery_pipeline.py validate --metadata gallery/figures.json --asset-root gallery` 并逐图目视；技术校验不批准许可。检查 diff，确认没有论文 PDF、秘密或无关改动。通过 PR 提交，并写清修改文件、证据、运行的检查及未完成的验证；维护者再审核发布。
 
 最后从 **GitHub README** 点进两条轨道、图号与原文页，检查图片和折叠内容；本地路径测试不等于浏览器显示测试。若没做后一项，明确写明。代码和原创内容尚无统一许可证，贡献不自动赋予整个项目新的开源许可。
