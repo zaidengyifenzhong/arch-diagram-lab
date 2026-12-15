@@ -350,7 +350,7 @@ Quartz F3 将 Tile 放在 Chiplet 边界内，并放大显示 PE、Router、Scra
 
 沿 Basic、+Pipeline、+Parallel、+Cache、+Compress 比较客户端请求和服务器读取。预取将 PM 读取与后续请求重叠，并行预取拆分链表；缓存命中改由 DRAM 服务，压缩减少传输数据。横轴是机制示意时间，没有测量刻度；图注省略了初始 opendir。样本外补充，不计入固定100篇。
 
-**画法：** 保留 Client/Server 两条泳道与统一图例，每次只展开新增优化改变的请求或读取关系。先从[同文 F3](#metadata-structure)定位资源，再沿本图看重叠；不要把示意线段当作实验数据。量化收益另看[同文实验 F10](experimental-figures.md#hmfs-f10)，其横轴是目录大小，不是同一次枚举的时间。
+**画法：** 保留 Client/Server 两条泳道与统一图例，每次只展开新增优化改变的请求或读取关系。先从[同文 F3](#metadata-structure)定位资源，再沿本图看重叠；不要把示意线段当作实验数据。量化收益另看[同文实验 F10](experimental-figures.md#hmfs-f10)，三个面板分别固定目录大小，各柱比较系统或累加优化配置，纵轴为测得的枚举耗时；不是同一次枚举随时间变化的轨迹。
 
 ## 从草稿到可审阅的图组
 

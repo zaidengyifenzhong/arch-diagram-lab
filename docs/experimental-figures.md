@@ -428,6 +428,8 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 
 ![HMFS F10 完整三面板：16、4K、1M 文件目录枚举，保留各轴范围和超轴数值](../experimental/assets/socc-2025-hmfs-F10.png)
 
+[对读 HMFS F6：事件先后与工作重叠](design-figures.md#directory-listing-timeline)。F6 是无实测刻度的机制时序；本图按目录大小分成三个面板，各柱对应系统或累加优化配置，纵轴才是测得的枚举耗时，不是一次执行随时间变化的轨迹。
+
 **HMFS，14 页 SoCC 2025 作者发布稿，F10，物理 p9；§5.5 延续到 p10。** [精确来源与署名](../experimental/README.md#hmfs-f10)。测量包含 opendir、遍历全部 readdir 和 closedir；正文另报告含客户端文件名排序的实验，不能将其耗时当成本图柱值。
 
 **先问：** 左图的 30 与右图的 300k 同属哪个单位？超过轴顶的 CephFS 柱能否按轴顶读数？每加一个优化是否都让小目录更快？
