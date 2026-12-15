@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 4 篇、6 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的四份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 4 篇、7 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的四份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -75,3 +75,14 @@ Copyright 2026 held by owner/authors；物理 p2 印刷通知为 [CC BY 4.0](htt
 Copyright 2025 held by owner/authors；物理 p1 为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 印刷通知。独立核对 F7、图注与 §3.2/§4.3，未发现图级第三方署名或例外；图中为作者实验绘图，没有复制输入数据集的图片。此判断不替其他图或数据集授予许可，无作者背书含义。
 
 修改：360 dpi 完整裁切，保留两数据集、四张子图、均值线及数字、所有坐标和标签；排除图注及相邻正文，不重绘、不改色。最终图片目视核验。源 PDF 不上传，未运行论文实验。
+
+<a id="fused3s-f8"></a>
+## Fused3S F8：端到端性能与内核占比
+
+[原文物理 p13](https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=13) · [读图练习](../docs/experimental-figures.md#fused3s-f8)
+
+![Fused3S F8 完整四面板](assets/ics-2025-fused3s-F8.png)
+
+署名：Zitong Li、Aparna Chandramowlishwaran，*Fused3S: Fast Sparse Attention on Tensor Cores*，ICS 2025，DOI 10.1145/3721145.3730430。与 [F7 来源记录](#fused3s-f7)为同一精确 15 页会议 Git PDF（同一 commit、blob 和 SHA-256）。Copyright 2025 owner/authors；首页 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 通知，无作者背书含义。
+
+本轮独立查看 p13 四面板、图注和 §4.4，未发现 F8 的第三方图材信用或图级许可例外。修改：360 dpi 完整裁切，保留所有子图、子图说明、OOM、运行时间标注及图例；排除主图注与下方正文，不重绘、不改色。最终裁图已目视核验。源 PDF 不上传，不声称复现；图片哈希与裁框记入独立清单。

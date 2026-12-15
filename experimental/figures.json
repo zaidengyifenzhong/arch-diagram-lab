@@ -115,6 +115,25 @@
       "dpi": 360,
       "license": "CC-BY-4.0",
       "review": "License page, full physical page 12, figure/caption and sections 3.2/4.3 reviewed. No third-party image credit or license exception found for F7; named input datasets are not copied dataset images. Both dataset panels, four plots, axes, mean legends and labels retained; final crop visually checked."
+    },
+    {
+      "id": "ics-2025-fused3s-f8",
+      "source_id": "ics-2025-fused3s",
+      "figure": "F8",
+      "physical_page": 13,
+      "asset": "assets/ics-2025-fused3s-F8.png",
+      "sha256": "d4a6cef0572bbbf8faa0206b18993c09ab587715655f1852934e9eec7e9f308c",
+      "width": 2530,
+      "height": 2490,
+      "crop_box_pdf_points": [
+        53,
+        83,
+        559,
+        581
+      ],
+      "dpi": 360,
+      "license": "CC-BY-4.0",
+      "review": "Exact previously verified ICS proceedings source. Physical page 13, all four panels, main caption and section 4.4 reviewed; no figure-specific third-party credit/exception found. Complete axes, OOM labels, runtime labels, legends and panel explanations preserved; main caption and adjacent prose excluded."
     }
   ],
   "sources": {
