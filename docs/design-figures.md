@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 8 个案例、10 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
+先选读者要追踪的对象，再决定框和箭头。下面 9 个案例、11 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -15,8 +15,9 @@
 | **数据与反馈走哪条路？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F4-25eb5384717827f2.png" alt="DICE PHY F4：正向数据通路与反向 ACK/NACK" width="240">](../gallery/papers/isca-2026-dicephy.md#f4)<br>[DICE PHY F4 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f4) · [读法](#pipeline) | **一个表项到底存什么？**<br>[<img src="../gallery/assets/micro-2025-lvm-F8-78b813d9e61ee061.png" alt="LVM F8：可见字段与位宽，不是完整存储预算" width="240">](../gallery/papers/micro-2025-lvm.md#f8)<br>[LVM F8 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f8) · [读法](#representation) |
 | **这是仿真软件还是生成的硬件？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F10-78eb47fb1dd25852.png" alt="Assassyn F10：stage、寄存器与 FIFO 的 RTL 支持结构" width="240">](../gallery/papers/isca-2025-assassyn.md#f10)<br>[Assassyn F10 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f10) · [读法](#simulator-vs-rtl) | **先选样本，还是先确定测量边界？**<br>[<img src="../gallery/assets/taco-2026-looppoint-F2-b5924a78d7c491e0.png" alt="LoopPoint F2：抽样选择与模拟执行的工作流" width="240">](../gallery/papers/taco-2026-looppoint.md#f2)<br>[LoopPoint F2 · 完整图与署名](../gallery/papers/taco-2026-looppoint.md#f2) · [读法](#workflow) |
 | **逻辑共享的数据实际在哪里？**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F4-22562e616ccd60b3.png" alt="LDC F4：本地命中、远程命中与写入分流" width="240">](../gallery/papers/eurosys-2026-ldc.md#f4)<br>[LDC F4 · 完整图与署名](../gallery/papers/eurosys-2026-ldc.md#f4) · [读法与实验](#cache-placement) | **文件内容与元数据结构怎么分开？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F3-746a3cf5aea89e93.png" alt="HMFS F3：数据服务器、元数据服务器与局部索引展开" width="240">](../gallery/papers/socc-2025-hmfs.md#f3)<br>[HMFS F3 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f3) · [读法与实验](#metadata-structure) |
+| **软件算子怎样落到光电器件？**<br>[<img src="../gallery/assets/todaes-2026-redon-F2-c604ae5143df274d.png" alt="ReDON F2：软件模型与光学传播、传感、电子调制的对应" width="240">](../gallery/papers/todaes-2026-redon.md#f2)<br>[ReDON F2 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f2) · [读法](#optical-mapping) | **比较前先辨别关系**<br>[ReDON：算子映到器件](#optical-mapping)<br>[Assassyn：生成仿真器与 RTL](#simulator-vs-rtl)<br>[SimPhony：光路抽象为损耗分析图](reading-simphony-figures.md#redon-device-dag-check) |
 
-按名称找：[PIPM](#overview) · [DICE PHY](#pipeline) · [vCXLGen](#protocol) · [LVM](#representation) · [Assassyn](#simulator-vs-rtl) · [LoopPoint](#workflow) · [LDC](#cache-placement) · [HMFS](#metadata-structure)。更多论文见[19类研究对象索引](../catalog/by-object.md)。
+按名称找：[PIPM](#overview) · [DICE PHY](#pipeline) · [vCXLGen](#protocol) · [LVM](#representation) · [Assassyn](#simulator-vs-rtl) · [LoopPoint](#workflow) · [LDC](#cache-placement) · [HMFS](#metadata-structure) · [ReDON](#optical-mapping)。更多论文见[19类研究对象索引](../catalog/by-object.md)。
 
 <a id="overview"></a>
 ## 1. 架构总览：位置、映射、搬运分开画
@@ -135,6 +136,8 @@ F9 回答执行顺序，F10 回答实现连接；`wait_until` 为假时 F9 保�
 
 </details>
 
+**换一种软硬件关系对读：** [ReDON F2](#optical-mapping) 将神经算子映到光电器件；这里则比较生成的软件仿真器与 RTL。两例可对照标题和映射标签的画法，不能视作同一种执行实现。
+
 **避免误读：** F9 的两个阶段不是宿主耗时测量；F10 也不是整台目标芯片的完整拓扑。跨图比较应保持同一问题，不能用“细节多／少”直接评判图的优劣。
 
 <a id="cache-placement"></a>
@@ -168,6 +171,25 @@ F9 回答执行顺序，F10 回答实现连接；`wait_until` 为假时 F9 保�
 左侧 Data Servers 与 Metadata Server 分工不同；右侧是元数据服务的局部展开，哈希表定位元数据对象，对象之间另有链接。可回 [F1](../gallery/papers/socc-2025-hmfs.md#f1) 区分单项查找与目录枚举；不能把元数据索引画成文件内容仓库，或把右侧两个 CPU 当成左侧两个服务器的对应展开。
 
 **画法：** 总览保留客户端、分区与服务边界，放大框只展开要解释的结构；图中章节标签可以引向并行枚举、分配器和并发控制，避免将全部实现细节挤进总览。随后看 [HMFS F9 实验原图](experimental-figures.md#hmfs-f9)：一幅增加服务器，另一幅固定四服务器增加文件总量。二者检验不同扩展性问题；近线性或平坦曲线都不能单独证明哈希表是唯一原因，更不能替代崩溃一致性证据。
+
+</details>
+
+<a id="optical-mapping"></a>
+## 9. 光电计算：算子映射与物理反馈分层表达
+
+[![ReDON F2：上方软件模型与下方光电硬件，保留算子映射图例、感知调制和循环路径](../gallery/assets/todaes-2026-redon-F2-c604ae5143df274d.png)](../gallery/papers/todaes-2026-redon.md#f2)
+
+*既有原图 · 18 页 ACM TODAES 2026 作者期刊稿，物理 p4 · CC BY 4.0 · [作者、固定 Git 版本及裁切说明](../gallery/papers/todaes-2026-redon.md#f2) · 样本外补充；不混用同名 arXiv 版。*
+
+**先问：** 上方的 recurrence 与下方的器件连线处在同一抽象层吗？看到 Shared Φ，是否意味着每轮都重新加工光学元件？
+
+<details><summary>从算子追到器件</summary>
+
+上方先表达软件模型及哪些部分映到 ReDON、哪些映到后端处理器；下方才展开光电实现。沿分光、Sensor、电子变换 Ψ 到 LC-SLM 的路径，识别感知结果怎样参与调制。结合正文 §3/§3.3，加工后的超表面相位 Φ 在推理迭代间固定共享，调制参数 Θ 可随通道和迭代变化；不能把训练时可优化的 Φ 读成每轮重新加工。
+
+**画法：** 把算子关系和器件实现放在有标题的两个层次，用明确的映射图例连接；光传播、电子变换与循环路径分别保留标签，避免所有线都叫“数据流”。参数共享维度需要另画 [F5](../gallery/papers/todaes-2026-redon.md#f5)，不能由总览中的一根回箭头推断。
+
+对照 [Assassyn 的两个实现视角](#simulator-vs-rtl)：那里是软件仿真调度与生成 RTL，这里是算法到光电器件的映射；共同可借鉴的是先命名抽象层，再解释跨层对应。若转到 [SimPhony 的 TeMPO 光路分析练习](reading-simphony-figures.md#redon-device-dag-check)，累计损耗最大的路径服务于激光功率预算，不是最长执行时间，也不说明 SimPhony 已模拟此 ReDON 设计。此图不是实物验证或能效测量。
 
 </details>
 
