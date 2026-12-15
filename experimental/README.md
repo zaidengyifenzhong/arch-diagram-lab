@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、21 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、22 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -258,3 +258,16 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 首页印有 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，2026 owner/authors。核查首页、p11 方法、p12 图注及最终裁图，未发现 F8 的第三方图材署名或单图许可例外；基准输入的来源不表示本项目分发其数据，无作者背书含义。
 
 修改：360 dpi 完整裁切栅格化，保留 (a)/(b)、坐标、图例、全部系统名称与 map-only 标注，去除图注、邻近 Table 2 与 F9，不重绘不改色；未上传 PDF，未执行实验。
+
+<a id="looppoint-f3"></a>
+## LoopPoint F3：IPC 全程与区域放大
+
+[原文物理 p8](https://raw.githubusercontent.com/alenks/alenks.github.io027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=8) · [读法](../docs/experimental-figures.md#looppoint-f3)
+
+![LoopPoint F3 完整双图](assets/taco-2026-looppoint-F3.png)
+
+署名：Alen Sabu、Zhantong Qiu、Harish Patil、Changxi Liu、Wim Heirman、Jason Lowe-Power、Trevor E. Carlson。*Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints*，ACM TACO 23(1), Article 37, March 2026，[DOI 10.1145/3799430](https://doi.org/10.1145/3799430)。[固定作者 Git 稿](https://github.com/alenks/alenks.github.io/blob/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf)，25 页、2,321,166 字节；blob `571fa9ff4d9abcd7455bc3fd79555f1ed1fe4a24`；SHA-256 `3fd534206680a9e1772b708d84bf5e5b2b66e1902150cd1fa9a340eb9e9e36bc`。
+
+首页印有 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，2026 owner/authors。已核查版权页、p8 全页与图注、§3.3–3.5 及最终裁图；未见本图第三方图材署名或许可例外。基准名称不代表本项目分发基准数据，不表示作者背书。
+
+修改：400 dpi 完整裁切栅格化，保留上下图、全部坐标、放大连线和 PC/count 标记，去除图注与正文，不改色、不重绘。未上传 PDF、未运行实验。

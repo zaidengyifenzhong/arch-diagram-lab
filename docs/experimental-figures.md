@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **21 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F8/F9、XTRA F9、vCXLGen F13、Assassyn F17、ReDON F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **22 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F8/F9、XTRA F9、vCXLGen F13、Assassyn F17、ReDON F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／211 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -11,7 +11,18 @@
 
 点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。以下全部是已显示原图；[仅有原文链接的七类练习](#source-only-cases)仍放在完整图卡之后。
 
-[预测是否准确，参照是谁？](#browse-validation) · [输入或资源改变后，结果怎样变？](#browse-sensitivity) · [总量由什么组成，机制改变什么？](#browse-components) · [成本与效果用什么单位比较？](#browse-cost)
+[运行期间何时出现变化？](#browse-time) · [预测是否准确，参照是谁？](#browse-validation) · [输入或资源改变后，结果怎样变？](#browse-sensitivity) · [总量由什么组成，机制改变什么？](#browse-components) · [成本与效果用什么单位比较？](#browse-cost)
+
+<a id="browse-time"></a>
+### 运行期间何时出现变化？
+
+横轴确实为周期的全程与局部视图；不等于宿主秒数，也不是参数扫描。
+
+| 原图与读法 | 比较边界 |
+|---|---|
+| **整段运行中，抽样区域在哪里？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F3.png" alt="LoopPoint F3：完整运行 IPC 周期序列与选中区域放大，保留 PC/count 边界" width="260">](../experimental/assets/taco-2026-looppoint-F3.png)<br>[读法](#looppoint-f3) · [署名](../experimental/README.md#looppoint-f3) | 全程与放大图的横轴尺度不同；局部形状不证明整体预测准确。 |
+
+[返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
 <a id="browse-validation"></a>
 ### 预测是否准确，参照是谁？
@@ -72,6 +83,7 @@
 
 | 我有什么数据 | 我要回答什么／先尝试什么表达 | 可直接看原图 |
 |---|---|---|
+| 同一应用运行中随周期变化的 IPC | 如何同时看到全程与局部？用时间序列＋范围明确的放大图，保留不同刻度 | [LoopPoint F3：全程与选中区域](#looppoint-f3) |
 | 对照没有完整结果 | OOM 保留项目位置并标原因；未完成测试的折线止于最后观测点，不补零或插值；仅完成部分阶段的数值保留范围标注，不参加完整任务排名 | [Fused3S F8(a/c)：OOM](#fused3s-f8) · [XTRA F9 SmallBank：活锁后无结果](#xtra-f9) · [Fix F8(b)：map-only，缺少分解另说](#fix-f8) |
 | 同一批负载的预测值与参照值 | 哪些负载偏离？按同一负载配对；不同量纲分面 | [LoopPoint F5：配对误差](#looppoint-f5) · [F8：百分比与 MPKI 差](#looppoint-f8) |
 | 两种验证环境，或误差与成本两组数 | 参考是谁、代价算什么？保留不同指标与计时边界 | [LoopPoint F12：模拟／硬件 ROI 验证](#looppoint-f12) · [F11：误差与模拟工作量](#looppoint-f11) |
@@ -551,6 +563,27 @@ SmallBank 中 Motor 在高偏斜处缺点；§5.3 报告其在 θ 超过 0.9 时
 F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，网络存储响应时间设为 150 ms；表中的毫秒与 tasks/s 不能直接接到 (b) 的秒数。两面板用于解释相关机制，但不是同一实验的两种单位。
 
 **可复用画法：** 对缺阶段或缺分解的对照，保留醒目的文字标注并说明测量边界；不要补零、伪造堆叠或把该柱并入完整任务的排名。此图不是延迟分布，也不能从柱高单独推出某一个机制的普遍收益。
+
+</details>
+
+<a id="looppoint-f3"></a>
+## 原图卡：放大后像完整运行，就足以代表它吗？
+
+**可直接看原图** · [返回选图索引](#按问题选图)
+
+![LoopPoint F3：上方全运行 IPC 时间序列，下方代表区域放大；横轴均为 cycles，边界为 PC/count](../experimental/assets/taco-2026-looppoint-F3.png)
+
+**LoopPoint，25 页 ACM TACO 2026 扩展作者稿，F3，物理 p8，§3.3–3.5。** [来源与署名](../experimental/README.md#looppoint-f3)。**问题／数据 → 选图：** 要同时看一次应用运行的阶段变化和抽样边界，给出全程曲线与局部放大，并用连接线标清放大范围。
+
+**先问：** 下图 5M 与上图 500M 是否同一时间跨度？局部波形相似能否证明最终误差小？
+
+<details><summary>答案与计时边界</summary>
+
+两幅横轴都标 `Time (cycles)`，但尺度不同；纵轴是 IPC。上图是完整应用运行，下图是所选区域，不是两个资源配置的扫描。正文明确这是 `638.imagick_s.1`、train 输入、8 线程的例子；本图不将周期换算为宿主秒数，也不提供请求时延分布。
+
+区域边界用 `(PC, count)` 标记：PC 是边界标记指令地址，count 是该标记的执行计数，不是横轴周期数。图中的放大关联有助于定位区域，但不能代替聚类、区域权重和预测误差验证；可继续看 [F5 的配对误差](#looppoint-f5)。不凭图中颜色推断线程身份，也不将这幅示例称为已核验的实体硬件测量。
+
+**可复用画法：** 明示两套横轴刻度、放大范围和边界定义；保留完整运行背景，不只截取“好看”的局部。两图可以共享指标名，但不要复制相同横轴数值造成同尺度错觉。
 
 </details>
 

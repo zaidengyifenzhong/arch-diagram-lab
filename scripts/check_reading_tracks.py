@@ -39,6 +39,7 @@ def check():
     assert len(experimental_thumbnails) == len(expected)
     assert all(alt.strip() and width == '260' for _, alt, width in experimental_thumbnails)
     thumbnail_groups = {
+        'browse-time': ('looppoint-f3',),
         'browse-validation': ('looppoint-f5', 'looppoint-f8', 'looppoint-f11', 'looppoint-f12'),
         'browse-sensitivity': ('pipm-f15', 'pipm-f16', 'ldc-f10', 'hmfs-f9', 'xtra-f9', 'fix-f9'),
         'browse-components': ('crest-f14', 'crest-f15', 'fused3s-f7', 'fused3s-f8', 'ldc-f8', 'vcxlgen-f13', 'fix-f8'),

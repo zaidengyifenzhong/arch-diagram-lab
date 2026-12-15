@@ -400,6 +400,25 @@
       "dpi": 360,
       "license": "CC-BY-4.0",
       "review": "Exact source hash matches existing verified author Git PDF. Copyright page, p11 methodology, p12 caption and final crop visually inspected. No third-party graphics credit or figure-specific exception found; benchmark input provenance does not imply redistribution of its data. Both panels, labels, legends and map-phase-only qualification retained; caption and adjacent Table 2/F9 excluded."
+    },
+    {
+      "id": "taco-2026-looppoint-f3",
+      "source_id": "taco-2026-looppoint",
+      "figure": "F3",
+      "physical_page": 8,
+      "asset": "assets/taco-2026-looppoint-F3.png",
+      "sha256": "002ef61aece583b3938c607f3f512cfe1364a4c1171d12c74c01b749aabc1d40",
+      "width": 1306,
+      "height": 745,
+      "crop_box_pdf_points": [
+        125,
+        83,
+        360,
+        217
+      ],
+      "dpi": 400,
+      "license": "CC-BY-4.0",
+      "review": "Exact source SHA-256 matches author Git manuscript. Visible copyright p1, complete p8, caption, sections 3.3-3.5 and final crop inspected. No figure-specific external graphics credit or license exception found; application identity is not redistribution of benchmark data. Both IPC timelines, axes, zoom connectors and PC/count boundary labels retained; caption and prose excluded. Cycles, not host wall-clock time; color identity and physical measurement provenance are not inferred."
     }
   ],
   "sources": {
