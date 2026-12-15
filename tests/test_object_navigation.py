@@ -71,4 +71,13 @@ class ObjectNavigationTests(unittest.TestCase):
                 self.assertIn(f'唯一 ID：`{pid}`', section)
                 for link in row['links']:
                     self.assertIn(link, section)
-                self.assertIn(f'../gallery/papers/{pid}.md', section)
+                table_row = next(line for line in section.splitlines()
+                                 if f'唯一 ID：`{pid}`' in line)
+                mechanism_cell = table_row.split(' | ')[-1].removesuffix(' |')
+                expected = {
+                    f"../gallery/papers/{pid}.md#f{str(f['figure_number']).lower()}"
+                    for f in data['assets']
+                    if f['paper_id'] == pid and f['source_url'] == row['source']['url']}
+                self.assertTrue(expected)
+                actual = set(re.findall(r'\]\(([^)]+)\)', mechanism_cell))
+                self.assertEqual(actual, expected)

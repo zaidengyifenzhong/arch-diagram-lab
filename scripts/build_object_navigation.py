@@ -124,7 +124,17 @@ def render():
             for pid, row in rows.items():
                 source = row['source']
                 links = ' · '.join(row['links'])
-                lines.append(f"| **{cell(source['title'])}**<br>唯一 ID：`{pid}`<br>{cell(source['version'])} | {links} | [已发布机制图](../gallery/papers/{pid}.md) |")
+                # Derive figure-level links from the same published source version.
+                # New mechanism assets become discoverable without another number list.
+                mechanisms = sorted(
+                    (f for f in data['assets']
+                     if f['paper_id'] == pid and f['source_url'] == source['url']),
+                    key=lambda f: f['figure_number'])
+                mechanism_links = ' · '.join(
+                    f"[F{f['figure_number']}](../gallery/papers/{pid}.md#f{str(f['figure_number']).lower()})"
+                    for f in mechanisms)
+                assert mechanism_links, pid
+                lines.append(f"| **{cell(source['title'])}**<br>唯一 ID：`{pid}`<br>{cell(source['version'])} | {links} | {mechanism_links} |")
     return '\n'.join(lines) + '\n'
 
 

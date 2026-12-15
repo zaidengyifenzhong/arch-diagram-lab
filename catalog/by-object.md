@@ -73,7 +73,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **Fix: externalizing network I/O in serverless computing**<br>唯一 ID：`eurosys-2026-fix`<br>16-page EuroSys 2026 author-published proceedings PDF | [F7](../docs/experimental-figures.md#fix-f7) · [F9](../docs/experimental-figures.md#fix-f9) · [F8](../docs/experimental-figures.md#fix-f8) | [已发布机制图](../gallery/papers/eurosys-2026-fix.md) |
+| **Fix: externalizing network I/O in serverless computing**<br>唯一 ID：`eurosys-2026-fix`<br>16-page EuroSys 2026 author-published proceedings PDF | [F7](../docs/experimental-figures.md#fix-f7) · [F9](../docs/experimental-figures.md#fix-f9) · [F8](../docs/experimental-figures.md#fix-f8) | [F1](../gallery/papers/eurosys-2026-fix.md#f1) · [F5](../gallery/papers/eurosys-2026-fix.md#f5) · [F6](../gallery/papers/eurosys-2026-fix.md#f6) |
 
 <a id="object-模拟器与仿真平台"></a>
 
@@ -104,8 +104,8 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints**<br>唯一 ID：`taco-2026-looppoint`<br>25-page ACM TACO 23(1), Article 37, March 2026 extended author manuscript | [F5](../docs/experimental-figures.md#looppoint-f5) · [F8](../docs/experimental-figures.md#looppoint-f8) · [F11](../docs/experimental-figures.md#looppoint-f11) · [F12](../docs/experimental-figures.md#looppoint-f12) · [F3](../docs/experimental-figures.md#looppoint-f3) | [已发布机制图](../gallery/papers/taco-2026-looppoint.md) |
-| **Assassyn: A Unified Abstraction for Architectural Simulation and Implementation**<br>唯一 ID：`isca-2025-assassyn`<br>16-page ISCA 2025 author Git proceedings manuscript | [F17](../docs/experimental-figures.md#assassyn-f17) | [已发布机制图](../gallery/papers/isca-2025-assassyn.md) |
+| **Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints**<br>唯一 ID：`taco-2026-looppoint`<br>25-page ACM TACO 23(1), Article 37, March 2026 extended author manuscript | [F5](../docs/experimental-figures.md#looppoint-f5) · [F8](../docs/experimental-figures.md#looppoint-f8) · [F11](../docs/experimental-figures.md#looppoint-f11) · [F12](../docs/experimental-figures.md#looppoint-f12) · [F3](../docs/experimental-figures.md#looppoint-f3) | [F2](../gallery/papers/taco-2026-looppoint.md#f2) · [F4](../gallery/papers/taco-2026-looppoint.md#f4) |
+| **Assassyn: A Unified Abstraction for Architectural Simulation and Implementation**<br>唯一 ID：`isca-2025-assassyn`<br>16-page ISCA 2025 author Git proceedings manuscript | [F17](../docs/experimental-figures.md#assassyn-f17) | [F3](../gallery/papers/isca-2025-assassyn.md#f3) · [F9](../gallery/papers/isca-2025-assassyn.md#f9) · [F10](../gallery/papers/isca-2025-assassyn.md#f10) |
 
 <a id="object-RTL验证、生成与修复工具"></a>
 
@@ -126,7 +126,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures**<br>唯一 ID：`asplos-2026-vcxlgen`<br>20-page ASPLOS 2026 author Git manuscript | [F13](../docs/experimental-figures.md#vcxlgen-f13) | [已发布机制图](../gallery/papers/asplos-2026-vcxlgen.md) |
+| **vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures**<br>唯一 ID：`asplos-2026-vcxlgen`<br>20-page ASPLOS 2026 author Git manuscript | [F13](../docs/experimental-figures.md#vcxlgen-f13) | [F4](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [F6](../gallery/papers/asplos-2026-vcxlgen.md#f6) |
 
 <a id="object-操作系统、内存分配与硬件管理层"></a>
 
@@ -175,7 +175,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity**<br>唯一 ID：`todaes-2026-redon`<br>18-page author-hosted ACM TODAES journal manuscript, August 2026; publication fields include placeholders; not the arXiv version | [F11](../docs/experimental-figures.md#redon-f11) | [已发布机制图](../gallery/papers/todaes-2026-redon.md) |
+| **ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity**<br>唯一 ID：`todaes-2026-redon`<br>18-page author-hosted ACM TODAES journal manuscript, August 2026; publication fields include placeholders; not the arXiv version | [F11](../docs/experimental-figures.md#redon-f11) | [F2](../gallery/papers/todaes-2026-redon.md#f2) · [F5](../gallery/papers/todaes-2026-redon.md#f5) |
 
 <a id="object-内存保护与资源隔离构件"></a>
 
@@ -205,8 +205,8 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **CREST: High-Performance Contention Resolution for Disaggregated Transactions**<br>唯一 ID：`asplos-2026-crest`<br>18 physical pages: ACM cover plus 17-page ASPLOS 2026 proceedings author Git PDF | [F14](../docs/experimental-figures.md#crest-f14) · [F15](../docs/experimental-figures.md#crest-f15) | [已发布机制图](../gallery/papers/asplos-2026-crest.md) |
-| **XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod**<br>唯一 ID：`sosp-2026-xtra`<br>17-page SOSP 2026 author-published proceedings PDF | [F9](../docs/experimental-figures.md#xtra-f9) | [已发布机制图](../gallery/papers/sosp-2026-xtra.md) |
+| **CREST: High-Performance Contention Resolution for Disaggregated Transactions**<br>唯一 ID：`asplos-2026-crest`<br>18 physical pages: ACM cover plus 17-page ASPLOS 2026 proceedings author Git PDF | [F14](../docs/experimental-figures.md#crest-f14) · [F15](../docs/experimental-figures.md#crest-f15) | [F5](../gallery/papers/asplos-2026-crest.md#f5) · [F6](../gallery/papers/asplos-2026-crest.md#f6) · [F7](../gallery/papers/asplos-2026-crest.md#f7) |
+| **XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod**<br>唯一 ID：`sosp-2026-xtra`<br>17-page SOSP 2026 author-published proceedings PDF | [F9](../docs/experimental-figures.md#xtra-f9) | [F3](../gallery/papers/sosp-2026-xtra.md#f3) |
 
 <a id="object-文件、存储与缓存软件"></a>
 
@@ -230,8 +230,8 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **A Logically Disaggregated Cache for Replicated Storage Systems**<br>唯一 ID：`eurosys-2026-ldc`<br>18-page EuroSys 2026 author-published proceedings PDF | [F10](../docs/experimental-figures.md#ldc-f10) · [F8](../docs/experimental-figures.md#ldc-f8) | [已发布机制图](../gallery/papers/eurosys-2026-ldc.md) |
-| **Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing**<br>唯一 ID：`socc-2025-hmfs`<br>14-page SoCC 2025 author-published proceedings PDF | [F9](../docs/experimental-figures.md#hmfs-f9) · [F10](../docs/experimental-figures.md#hmfs-f10) | [已发布机制图](../gallery/papers/socc-2025-hmfs.md) |
+| **A Logically Disaggregated Cache for Replicated Storage Systems**<br>唯一 ID：`eurosys-2026-ldc`<br>18-page EuroSys 2026 author-published proceedings PDF | [F10](../docs/experimental-figures.md#ldc-f10) · [F8](../docs/experimental-figures.md#ldc-f8) | [F1](../gallery/papers/eurosys-2026-ldc.md#f1) · [F4](../gallery/papers/eurosys-2026-ldc.md#f4) |
+| **Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing**<br>唯一 ID：`socc-2025-hmfs`<br>14-page SoCC 2025 author-published proceedings PDF | [F9](../docs/experimental-figures.md#hmfs-f9) · [F10](../docs/experimental-figures.md#hmfs-f10) | [F1](../gallery/papers/socc-2025-hmfs.md#f1) · [F3](../gallery/papers/socc-2025-hmfs.md#f3) · [F6](../gallery/papers/socc-2025-hmfs.md#f6) |
 
 <a id="object-程序与网络分析、测试、追踪工具"></a>
 
@@ -266,7 +266,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **Fused3S: Fast Sparse Attention on Tensor Cores**<br>唯一 ID：`ics-2025-fused3s`<br>15-page ICS 2025 proceedings PDF from fixed official conference Git commit | [F7](../docs/experimental-figures.md#fused3s-f7) · [F8](../docs/experimental-figures.md#fused3s-f8) | [已发布机制图](../gallery/papers/ics-2025-fused3s.md) |
+| **Fused3S: Fast Sparse Attention on Tensor Cores**<br>唯一 ID：`ics-2025-fused3s`<br>15-page ICS 2025 proceedings PDF from fixed official conference Git commit | [F7](../docs/experimental-figures.md#fused3s-f7) · [F8](../docs/experimental-figures.md#fused3s-f8) | [F2](../gallery/papers/ics-2025-fused3s.md#f2) · [F3](../gallery/papers/ics-2025-fused3s.md#f3) · [F4](../gallery/papers/ics-2025-fused3s.md#f4) |
 
 <a id="object-EDA工具与电路设计表示"></a>
 
@@ -357,7 +357,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory**<br>唯一 ID：`asplos-2026-pipm`<br>16-page ASPLOS 2026 author-published proceedings PDF | [F15](../docs/experimental-figures.md#pipm-f15) · [F16](../docs/experimental-figures.md#pipm-f16) | [已发布机制图](../gallery/papers/asplos-2026-pipm.md) |
+| **PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory**<br>唯一 ID：`asplos-2026-pipm`<br>16-page ASPLOS 2026 author-published proceedings PDF | [F15](../docs/experimental-figures.md#pipm-f15) · [F16](../docs/experimental-figures.md#pipm-f16) | [F6](../gallery/papers/asplos-2026-pipm.md#f6) · [F7](../gallery/papers/asplos-2026-pipm.md#f7) · [F9](../gallery/papers/asplos-2026-pipm.md#f9) |
 
 <a id="object-量子纠错解码算法与软件"></a>
 
