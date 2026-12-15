@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **19 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F9、XTRA F9、vCXLGen F13、Assassyn F17）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **20 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F9、XTRA F9、vCXLGen F13、Assassyn F17、ReDON F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／209 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -24,7 +24,7 @@
 
 | **绝对耗时下降，比值也一定下降吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F9.png" alt="Fix F9：同一扇出扫描的对数执行时间和相对 Fixpoint 的 slowdown" width="260">](../experimental/assets/eurosys-2026-fix-F9.png)<br>[读法](#fix-f9) · [署名](../experimental/README.md#fix-f9) | **时延分桶，堆叠的是概率吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F13.png" alt="vCXLGen F13：按时延区间和读写类型分解归一化 LLC 累积周期" width="260">](../experimental/assets/asplos-2026-vcxlgen-F13.png)<br>[读法](#vcxlgen-f13) · [署名](../experimental/README.md#vcxlgen-f13) |
 
-| **加速值得增加面积吗？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F17.png" alt="Assassyn F17：逐负载性能收益与配置面积组成、总面积倍数" width="260">](../experimental/assets/isca-2025-assassyn-F17.png)<br>[读法](#assassyn-f17) · [署名](../experimental/README.md#assassyn-f17) | [按已有数据选择图形](#choose-by-data)：比较收益时同时核对成本及其分母。 |
+| **加速值得增加面积吗？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F17.png" alt="Assassyn F17：逐负载性能收益与配置面积组成、总面积倍数" width="260">](../experimental/assets/isca-2025-assassyn-F17.png)<br>[读法](#assassyn-f17) · [署名](../experimental/README.md#assassyn-f17) | **参数更少，准确率怎样变？**<br>[<img src="../experimental/assets/todaes-2026-redon-F11.png" alt="ReDON F11：分组配置的参数数量与训练、测试准确率双轴对照" width="260">](../experimental/assets/todaes-2026-redon-F11.png)<br>[读法](#redon-f11) · [署名](../experimental/README.md#redon-f11) |
 
 [先判断横轴是不是时间](#parameter-or-time) · [从配对误差开始](#looppoint-f5) · [参数敏感性](#pipm-f15) · [时延分解](#crest-f14) · [因素分析](#crest-f15) · [逐 SM 对比](#fused3s-f7) · [端到端与局部](#fused3s-f8)
 
@@ -42,6 +42,7 @@
 | 资源扫描曲线与固定目标值 | 达到同一吞吐要多少资源？曲线与目标线求交 | [LDC F10：缓存容量需求](#ldc-f10) |
 | 扩服务器与扩数据集的两组测量 | 是资源扩展还是数据规模？不同横轴分面 | [HMFS F9：两种扩展性](#hmfs-f9) |
 | 按时延区间分类的事务累积周期 | 分桶贡献而非概率？标明累积量、参照和区间阈值 | [vCXLGen F13：LLC 周期分桶](#vcxlgen-f13) |
+| 分组配置的参数量与训练／测试准确率 | 两种单位怎样同图对照？先认双轴与对数刻度 | [ReDON F11：参数共享取舍](#redon-f11) |
 | 同一设计配置的性能与硬件成本 | 收益是否值得成本？性能分组，成本组成与总量分开标注 | [Assassyn F17：CPU 配置取舍](#assassyn-f17) |
 | 同一总时延中的各阶段耗时 | 时间花在哪里？同口径可加的部分堆叠 | [CREST F14：时延分解](#crest-f14) |
 | 逐步加入机制后的配置结果 | 哪一步改变结果？明确累加配置，勿称独立消融 | [CREST F15：因素分析](#crest-f15) |
@@ -470,6 +471,27 @@ SmallBank 中 Motor 在高偏斜处缺点；§5.3 报告其在 θ 超过 0.9 时
 `bp.f`／`bp.t` 分别为总不跳转／总跳转预测；OoO 版本包含总跳转预测。右侧 Br. Pred 只报告总跳转方案，因此两面板不是逐柱一一对应的四配置矩阵。基线为五级、单发射、顺序 CPU；不能将配置增量视为每个机制的独立消融。
 
 性能来自目标设计的模拟，面积来自生成 RTL 的 Yosys＋ASAP7 综合估算，方法中排除了内存相关模块；不是实体芯片测量或完整芯片面积预算。想辨认生成模拟器与 RTL 的关系，可回 [F9/F10 设计原图](design-figures.md#simulator-vs-rtl)。此图不提供能耗、尾延迟或所有应用上的收益保证。
+
+</details>
+
+<a id="redon-f11"></a>
+## 原图卡：双轴同一高度，是否表示同一种收益？
+
+**可直接看原图** · [返回选图索引](#按问题选图)
+
+![ReDON F11：四组参数共享配置，灰柱读右侧对数参数轴，训练与测试准确率读左侧百分比轴](../experimental/assets/todaes-2026-redon-F11.png)
+
+**ReDON，18 页 ACM TODAES 作者固定稿，F11，物理 p12，§4.2.4 跨 p11–12。** [来源与署名](../experimental/README.md#redon-f11)。**问题／数据 → 选图：** 同一组配置既有参数数量又有准确率，用分组双轴图保留成本与效果；读者必须分别读两套刻度。
+
+**先问：** 灰柱比测试准确率曲线高，能说“成本超过收益”吗？连接相邻配置的线是不是训练过程？
+
+<details><summary>答案与读图边界</summary>
+
+不能。灰柱是 Ψ 的参数数量，读右侧对数轴（1 到 100000）；蓝、红虚线分别是训练、测试准确率，读左侧 70%–95% 的截断轴。不同单位的高度和交点没有直接比较意义；参数量相差十倍也不表示功耗或延迟相差十倍。
+
+横轴按共享组 p×q 分区，每区再比较感知层到调制层的设置。它是不同配置的对照，不是同一次执行的时间，也不是训练轮次。图注将层设置关联到 F9；不将连接线读作配置之间的实际演化或因果。
+
+画自己的图时，若双轴会遮蔽单位，可将成本与准确率拆成共享配置轴的上下两图；训练与测试应保留独立图例，不能只展示更高的训练准确率。此图不提供尾延迟、误差区间或实体光学芯片的运行速度。机制背景可回 [ReDON F5 参数共享原图](../gallery/papers/todaes-2026-redon.md#f5)。
 
 </details>
 

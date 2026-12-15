@@ -18,6 +18,7 @@ SUPPLEMENTAL_LINKS = {
 # Supplemental IDs have no canonical fixed-sample row. These are browsing
 # associations only, not additions to catalog/papers.json or coverage totals.
 EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
+    'todaes-2026-redon': '专用加速器与可重构/存内计算平台',
     'isca-2025-assassyn': '模拟器与仿真平台',
     'asplos-2026-vcxlgen': 'RTL验证、生成与修复工具',
     'taco-2026-looppoint': '模拟器与仿真平台',

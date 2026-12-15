@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 10 篇、19 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、20 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -232,3 +232,16 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 首页可见 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，Copyright 2025 owner/authors。核对首页、物理 p12 全页、F17 图注与 Q6、p9 方法：未见本图第三方图材署名或许可例外。基准与综合工具的引用不是图中转载外部图片；不据此授予工具或输入数据许可，无作者背书含义。
 
 修改：432 dpi 完整裁切栅格化，保留双面板、轴、图例、数值和标签；排除图注与正文，不重绘、不改色。最终裁图目视核对；不上传 PDF、不运行实验。
+
+<a id="redon-f11"></a>
+## ReDON F11：参数共享与准确率的双轴对照
+
+[原文物理 p12](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.iof5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=12) · [读图练习](../docs/experimental-figures.md#redon-f11)
+
+![ReDON F11 完整分组双轴图](assets/todaes-2026-redon-F11.png)
+
+署名：Ziang Yin、Qi Jing、Raktim Sarma、Zhaoran Rena Huang、Yu Yao、Jiaqi Gu。*ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity*，ACM TODAES 作者稿，[DOI 10.1145/3840398](https://doi.org/10.1145/3840398)。[固定 Git 文件](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf)，18 页、3,902,637 字节；blob `783f30764d3fb3da83fd5ed28996beb2ecc22c82`；SHA-256 `fd66071bbd88a0cb536552c8330f371b40377bc49d970b33f707ef826e97af69`。出版字段仍含占位信息，不断言与出版社最终字节相同，不混用 arXiv 版本。
+
+首页可见 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，Copyright 2026 owner/authors。核查首页、物理 p11–12、F11 图注及 §4.2.4，未发现此图的第三方图材或单图许可例外；本记录不授予训练数据许可，不表示作者背书。
+
+修改：432 dpi 完整裁切栅格化，保留四组配置、双轴、图例与全部标签；去除图注和正文，不重绘、不改色。最终裁图已目视核查；不上传 PDF，不运行实验。

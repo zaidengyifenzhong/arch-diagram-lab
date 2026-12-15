@@ -18,7 +18,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 - [RTL验证、生成与修复工具（6 篇）](#object-RTL验证、生成与修复工具) · 含实验原图
 - [操作系统、内存分配与硬件管理层（3 篇）](#object-操作系统、内存分配与硬件管理层)
 - [并发与故障语义模型（1 篇）](#object-并发与故障语义模型)
-- [专用加速器与可重构/存内计算平台（11 篇）](#object-专用加速器与可重构-存内计算平台)
+- [专用加速器与可重构/存内计算平台（11 篇）](#object-专用加速器与可重构-存内计算平台) · 含实验原图
 - [内存保护与资源隔离构件（3 篇）](#object-内存保护与资源隔离构件)
 - [分布式协议与协调构件（3 篇）](#object-分布式协议与协调构件) · 含实验原图
 - [文件、存储与缓存软件（4 篇）](#object-文件、存储与缓存软件) · 含实验原图
@@ -170,6 +170,12 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | IroKnight: Ownership-Preserving Neural Acceleration for Inference Serving<br>`isca-2026-iroknight` | 保密推理NPU | 未收录 | [图号级导读](../catalog/README.md#reading-guide-isca-2026-iroknight) |
 | Quartz: A Reconfigurable, Distributed-Memory Accelerator for Sparse Applications<br>`micro-2025-quartz` | 分布式SRAM可重构稀疏加速器 | [F2](../gallery/papers/micro-2025-quartz.md#f2) · [F3](../gallery/papers/micro-2025-quartz.md#f3) · [F4](../gallery/papers/micro-2025-quartz.md#f4) · [F5](../gallery/papers/micro-2025-quartz.md#f5) · [F6](../gallery/papers/micro-2025-quartz.md#f6) · [F7](../gallery/papers/micro-2025-quartz.md#f7) · [F8](../gallery/papers/micro-2025-quartz.md#f8) · [F9](../gallery/papers/micro-2025-quartz.md#f9) · [F10](../gallery/papers/micro-2025-quartz.md#f10) · [F11](../gallery/papers/micro-2025-quartz.md#f11) · [F12](../gallery/papers/micro-2025-quartz.md#f12) | 无独立导读 |
 | SMX: Heterogeneous Architecture for Universal Sequence Alignment Acceleration<br>`micro-2025-smx` | 序列比对ISA扩展与协处理器 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-micro-2025-smx) |
+
+### 样本外实验原图（不计入固定样本统计）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity**<br>唯一 ID：`todaes-2026-redon`<br>18-page author-hosted ACM TODAES journal manuscript, August 2026; publication fields include placeholders; not the arXiv version | [F11](../docs/experimental-figures.md#redon-f11) | [已发布机制图](../gallery/papers/todaes-2026-redon.md) |
 
 <a id="object-内存保护与资源隔离构件"></a>
 
