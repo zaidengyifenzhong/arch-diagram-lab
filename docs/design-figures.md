@@ -2,14 +2,23 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 10 个案例、14 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
+先选读者要追踪的对象，再决定框和箭头。下面 11 个案例、15 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
 
 <a id="browse-design"></a>
 ## 按问题扫图
 
 点击缩略图直接打开完整图页（含作者、版本、许可与修改说明）；“读法”跳到本页解释。以下是同一批已发布资产的缩小展示，不是新增图片；小图看不清的字段请进入原图查看。
 
-**按用途直接看图：** [硬件资源与系统边界](#browse-structure) · [流水线与跨层数据流](#browse-flow) · [协议事件与状态表示](#browse-state) · [仿真工具与执行工作流](#browse-simulation)
+**按用途直接看图：** [硬件连接还是工具流程？](#browse-hardware-tool) · [硬件资源与系统边界](#browse-structure) · [流水线与跨层数据流](#browse-flow) · [协议事件与状态表示](#browse-state) · [仿真工具与执行工作流](#browse-simulation)
+
+<a id="browse-hardware-tool"></a>
+### 硬件连接还是工具流程？先看框里装什么
+
+| 目标硬件的组件与互连 | 生成模拟器与 RTL 的工具流程 |
+|---|---|
+| [<img src="../gallery/assets/micro-2025-quartz-F3-970b96e1e742e25f.png" alt="Quartz F3：chiplet 内的 tile 与互连，局部展开 PE、Router 和 Scratchpad" width="240">](../gallery/papers/micro-2025-quartz.md#f3)<br>[Quartz F3 · p4 · 来源与许可](../gallery/papers/micro-2025-quartz.md#f3) · [读法](#hardware-vs-tool) | [<img src="../gallery/assets/isca-2025-assassyn-F3-4c249b7e781d32ba.png" alt="Assassyn F3：语言前端经编译与改写生成模拟器和 RTL 两种后端" width="240">](../gallery/papers/isca-2025-assassyn.md#f3)<br>[Assassyn F3 · p3 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f3) · [已有完整图与读法](#simulator-vs-rtl) |
+
+左图找资源归属与连通关系；右图沿 ProgIR、Sim、Impl 找表示变换和产物。两篇不是同一硬件设计，也不是同一流程的前后步骤。
 
 <a id="browse-structure"></a>
 ### 硬件资源与系统边界
@@ -48,7 +57,7 @@
 |---|---|
 | **这是仿真软件还是生成的硬件？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F10-78eb47fb1dd25852.png" alt="Assassyn F10：stage、寄存器与 FIFO 的 RTL 支持结构" width="240">](../gallery/papers/isca-2025-assassyn.md#f10)<br>[Assassyn F10 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f10) · [读法](#simulator-vs-rtl) | **先选样本，还是先确定测量边界？**<br>[<img src="../gallery/assets/taco-2026-looppoint-F2-b5924a78d7c491e0.png" alt="LoopPoint F2：抽样选择与模拟执行的工作流" width="240">](../gallery/papers/taco-2026-looppoint.md#f2)<br>[LoopPoint F2 · 完整图与署名](../gallery/papers/taco-2026-looppoint.md#f2) · [读法](#workflow) |
 
-按名称找：[PIPM](#overview) · [DICE PHY](#pipeline) · [vCXLGen](#protocol) · [LVM](#representation) · [Assassyn](#simulator-vs-rtl) · [LoopPoint](#workflow) · [LDC](#cache-placement) · [HMFS](#metadata-structure) · [ReDON](#optical-mapping) · [XTRA](#xtra-coordination)。更多论文见[19类研究对象索引](../catalog/by-object.md)。
+按名称找：[Quartz](#hardware-vs-tool) · [PIPM](#overview) · [DICE PHY](#pipeline) · [vCXLGen](#protocol) · [LVM](#representation) · [Assassyn](#simulator-vs-rtl) · [LoopPoint](#workflow) · [LDC](#cache-placement) · [HMFS](#metadata-structure) · [ReDON](#optical-mapping) · [XTRA](#xtra-coordination)。更多论文见[19类研究对象索引](../catalog/by-object.md)。
 
 <a id="overview"></a>
 ## 1. 架构总览：位置、映射、搬运分开画
@@ -275,6 +284,21 @@ F3 将同步元数据集中到 Coordination Directory；应用数据、索引与
 **画法：** 先画主机与共享池边界，再将协调状态和应用数据分区，箭头旁写清版本变化服务的不同目的。部署数量、设备代际和资源匹配另列实验设置；不要把测试平台框直接替换成设计总览的主机框。若要解释消息先后与等待条件，转到 [vCXLGen 的时序／状态对读](#protocol)，不能用 F3 的双向关联箭头推断完整协议。
 
 </details>
+
+<a id="hardware-vs-tool"></a>
+## 11. 硬件拓扑：先画资源与连接，不借工具流程当芯片图
+
+[![Quartz F3：分布式加速器 chiplet、tile 及 PE、Router、Scratchpad 局部展开](../gallery/assets/micro-2025-quartz-F3-970b96e1e742e25f.png)](../gallery/papers/micro-2025-quartz.md#f3)
+
+*复用既有原图 · MICRO 2025 精确作者会议排版稿，物理 p4 · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/micro-2025-quartz.md#f3)。固定样本已有资产，本轮未重新取得 PDF 或新增原图。*
+
+**先问：** 哪些框表示目标硬件资源，哪些线能回答“连到谁”？
+
+Quartz F3 将 Tile 放在 Chiplet 边界内，并放大显示 PE、Router、Scratchpad；连接回答组件的组织关系，不给出一项任务的完整执行顺序。放大框的引线用于定位局部结构，不能与 tile 间的连接混读。
+
+对照[上方并排原图](#browse-hardware-tool)中的 Assassyn F3：Language Frontend → Compiler Opt. & Rewrite → 两个后端，箭头描述表示变换与生成的产物。图中出现 stage 和模拟器引擎，不代表这些软件步骤是 Quartz 的硬件组件，也不意味着 RTL 运行在模拟器上。
+
+**选图建议：** 想解释计算和存储位于哪里，保留层级边界、组件名称及互连；想解释设计怎样变成可运行的模拟器，另画输入表示、转换步骤与输出。需要说明一次访问先后时，再加有名的事件路径；不要从静态拓扑的距离推算延迟，也不要把芯粒数量直接当作性能证据。
 
 ## 从草稿到可审阅的图组
 
