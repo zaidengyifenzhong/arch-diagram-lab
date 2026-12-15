@@ -2,12 +2,12 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **15 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **16 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7、XTRA F9）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／208 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
 <a id="browse-experiments"></a>
-## 先看图：十五张已收录原图
+## 先看图：十六张已收录原图
 
 点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。缩略图只用于选图，密集坐标请打开原图放大。这里均为真实已收图片；[仅有原文链接的七类练习](#source-only-cases)放在全部原图之后。
 
@@ -20,7 +20,7 @@
 | **模拟与真机验证，比较的是哪种误差？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F12.png" alt="LoopPoint F12：模拟与 Broadwell、Skylake 上的 ROI 抽样预测误差" width="260">](../experimental/assets/taco-2026-looppoint-F12.png)<br>[读法](#looppoint-f12) · [署名](../experimental/README.md#looppoint-f12) | **有限容量离理想缓存还有多远？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F16.png" alt="PIPM F16：三档本地重映射缓存相对无限容量的性能" width="260">](../experimental/assets/asplos-2026-pipm-F16.png)<br>[读法](#pipm-f16) · [署名](../experimental/README.md#pipm-f16) |
 | **达到相同吞吐，需要多少缓存？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F10.png" alt="LDC F10：OrigCache 容量曲线与 LDC 固定容量的吞吐目标" width="260">](../experimental/assets/eurosys-2026-ldc-F10.png)<br>[读法](#ldc-f10) · [署名](../experimental/README.md#ldc-f10) | **扩服务器，还是扩数据量？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F9.png" alt="HMFS F9：服务器数量与文件总量两种扩展性" width="260">](../experimental/assets/socc-2025-hmfs-F9.png)<br>[读法](#hmfs-f9) · [署名](../experimental/README.md#hmfs-f9) |
 | **跨数量级的时间，比较范围一样吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F7.png" alt="Fix F7：单次调用、近端与远端 500 次调用链的对数时间轴" width="260">](../experimental/assets/eurosys-2026-fix-F7.png)<br>[读法](#fix-f7) · [署名](../experimental/README.md#fix-f7) | **缓存覆盖相近，吞吐为何不同？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F8.png" alt="LDC F8：覆盖、吞吐、命中率及固定写比例下的读写时延" width="260">](../experimental/assets/eurosys-2026-ldc-F8.png)<br>[读法](#ldc-f8) · [署名](../experimental/README.md#ldc-f8) |
-| **同样高的柱，耗时也相同吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F10.png" alt="HMFS F10：三个目录规模、不同轴范围及超轴时延标注" width="260">](../experimental/assets/socc-2025-hmfs-F10.png)<br>[读法](#hmfs-f10) · [署名](../experimental/README.md#hmfs-f10) | **尚待补图**<br>CDF／尾部、热图与时间序列尚无直接展示的原图；[原文链接练习](#source-only-cases)不计为图片。 |
+| **同样高的柱，耗时也相同吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F10.png" alt="HMFS F10：三个目录规模、不同轴范围及超轴时延标注" width="260">](../experimental/assets/socc-2025-hmfs-F10.png)<br>[读法](#hmfs-f10) · [署名](../experimental/README.md#hmfs-f10) | **吞吐与 P99 怎样同时变化？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F9.png" alt="XTRA F9：三个工作负载条件扫描下的吞吐和 P99" width="260">](../experimental/assets/sosp-2026-xtra-F9.png)<br>[读法](#xtra-f9) · [署名](../experimental/README.md#xtra-f9) |
 
 [从配对误差开始](#looppoint-f5) · [参数敏感性](#pipm-f15) · [时延分解](#crest-f14) · [因素分析](#crest-f15) · [逐 SM 对比](#fused3s-f7) · [端到端与局部](#fused3s-f8)
 
@@ -44,6 +44,7 @@
 | 跨数量级的单次与整链耗时 | 单位、计时范围相同吗？对数轴＋条件分面 | [Fix F7：调用与编排](#fix-f7) |
 | 覆盖、吞吐、命中与读写时延 | 中间指标和结果怎样对照？各面板保留分母与条件 | [LDC F8：混合读写](#ldc-f8) |
 | 同一操作在多种输入规模下的时延与优化配置 | 如何读不同轴范围和超轴标注？分面后仍须统一单位 | [HMFS F10：目录枚举](#hmfs-f10) |
+| 不同访问条件下的吞吐与 P99 | 是否同时改善？同条件配对，分位数不等于完整分布 | [XTRA F9：事务负载敏感性](#xtra-f9) |
 
 | 我有什么数据／还想回答什么 | 原文链接（未内嵌图片） |
 |---|---|
@@ -355,6 +356,27 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 HMFS-Basic 后的 +Pipeline、+Parallel、+Cache、+Compress 是依次加入的配置，不是四个各自独立打开的开关。小目录面板中收益有限，不能把大目录的收益比例搬过去，也不能假定每一步都严格下降。比较前还须注意 Ext4-DAX 是本地文件系统，实验设置没有网络路径；图中系统并非只有一个组件不同。
 
 **画法：** 多规模分面可让细节可读，但共享单位不代表共享轴范围；图例要保持配置次序，超轴值用明确单位补标。若要检验某一组件的独立贡献，另设计固定其他条件的有／无对照。可回 [HMFS F3 设计图卡](design-figures.md#metadata-structure) 找 parallel ls 与元数据结构，但不能单凭本图证明整个实现的单一因果。
+
+</details>
+
+<a id="xtra-f9"></a>
+## 原图卡：吞吐提高时，P99 一定降低吗？
+
+**可直接看原图** · [返回选图索引](#按问题选图)
+
+![XTRA F9 完整六图：KVS 事务长度、SmallBank 偏斜、TPCC 跨仓库概率分别对应吞吐与 P99](../experimental/assets/sosp-2026-xtra-F9.png)
+
+**XTRA，17 页 SOSP 2026 作者固定 Git 稿，F9，物理 p11；§5.3 延续到 p12。** [精确来源与署名](../experimental/README.md#xtra-f9)。数据集固定 M 规模。CXL 系统在同一真实 CXL 2.0 设备上用八个 VM 模拟主机 pod；跨 VM 一致性由物理机器提供，不是八台真实 CXL 3.0 主机验证。Motor 则在独立的四台物理机 RDMA 环境运行，不能假定所有曲线只换了软件。
+
+**先问：** 每对图的横轴相同，纵轴是否可直接相除？SmallBank 缺少的 Motor 高偏斜点是否表示零时延？
+
+<details><summary>配对条件，再区分指标与缺失</summary>
+
+每对左图是吞吐 K txn/s，右图是 P99 时延 μs，右轴用 2 的幂刻度；同一颜色／标记才对应同一系统。P99 是每个实验条件的一个分位数，不能恢复 CDF、均值或最大值。KVS 改每事务访问的键数（写比例 50%），SmallBank 改 Zipfian θ，TPCC 的成对横轴值分别是 NewOrder／Payment 的跨仓库概率。尤其 θ 的刻度间隔数值不等，不能按画面上的线段斜率推导连续参数导数。
+
+SmallBank 中 Motor 在高偏斜处缺点；§5.3 报告其在 θ 超过 0.9 时因观察到活锁未完成测试，不能补成零或拿截断曲线推算结果。正文指出局部性与写冲突可能产生相反影响，所以要在同一条件下同时看吞吐和 P99；本图不单独证明某个组件是唯一原因。
+
+**画法：** 把不同工作负载的参数分组，把同条件的吞吐／分位数成对放置，共享系统图例但分别标单位、轴尺度与缺失原因。§5.1 还有预热 10 s、测量 30 s 及资源匹配设置；复用结论前必须带上这些条件。设计入口可回 [XTRA F3 的目录与应用数据分离](../gallery/papers/sosp-2026-xtra.md#f3)，不要把图中共享池直接当完整硬件一致性池。
 
 </details>
 

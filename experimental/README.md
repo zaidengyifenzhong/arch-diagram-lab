@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 7 篇、15 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的七份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 8 篇、16 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的八份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -180,3 +180,16 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 署名：Wenhao Lv、Hao Guo、Qing Wang、Youyou Lu、Jiwu Shu。*Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing*，SoCC 2025，DOI 10.1145/3772052.3772237。与 [F9 来源记录](#hmfs-f9)使用同一 14 页作者固定 Git PDF、blob 及 SHA-256。Copyright 2025 owner/authors；首页 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，无作者背书含义。
 
 本轮核对精确源哈希、F10 完整图与图注、§5.5（含 p10）和最终裁图，未见图级第三方署名或许可例外。修改：432 dpi 裁出完整三面板和共享图例，保留全部轴刻度及超轴数值，排除 F8/F9、图注与正文；不重绘、不改色。PDF 不上传，实验未复现。
+
+<a id="xtra-f9"></a>
+## XTRA F9：吞吐与 P99 的条件扫描
+
+[原文物理 p11](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=11) · [读图练习](../docs/experimental-figures.md#xtra-f9)
+
+![XTRA F9 完整六图](assets/sosp-2026-xtra-F9.png)
+
+署名：Zhijun Yang、Yu Hua、Ming Zhang、Menglei Chen、Xumin Chen、Aoyang Tong。*XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod*，SOSP 2026，[DOI 10.1145/3830418.3843888](https://doi.org/10.1145/3830418.3843888)。[固定作者 Git PDF](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf)，17 页、1,666,791 字节；blob `aa0c709a68468b07bcfb868ceaa3f4b4046976f0`，SHA-256 `40b34fa1dd59b318df3de14a9dc97e355f928618b9fcc96b3a5a7325d89b5ddb`。
+
+Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 通知，无作者背书含义。本轮核对源字节、版权页、p11 全页、图注、§5.1/§5.3（含 p12）和最终裁图，未见 F9 第三方图材署名或图级许可例外。命名的比较系统是本文实验对象，不是复制其图。
+
+修改：432 dpi 完整裁出六张子图、共享图例、轴单位、子图标签，排除 F8、主图注和正文；不重绘、不改色。PDF 不上传，实验未复现；作者的 artifact 徽章未复制，也不替代本项目验证。

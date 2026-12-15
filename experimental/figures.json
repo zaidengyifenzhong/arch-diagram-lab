@@ -286,6 +286,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact previously verified SoCC author source hash rechecked. Physical page 9, F10 caption, section 5.5 continuing on page 10 and final crop checked. No figure-specific third-party credit or license exception found. Complete three panels, shared legend, all numeric annotations and axes retained; F8/F9 and caption/prose excluded."
+    },
+    {
+      "id": "sosp-2026-xtra-f9",
+      "source_id": "sosp-2026-xtra",
+      "figure": "F9",
+      "physical_page": 11,
+      "asset": "assets/sosp-2026-xtra-F9.png",
+      "sha256": "4754151d72d77e41ee7feb0239a866f0fa212b740cdefcf94240b1d75c9db84c",
+      "width": 3066,
+      "height": 588,
+      "crop_box_pdf_points": [
+        51,
+        201,
+        562,
+        299
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact SHA-256 and Git blob verified; copyright page, full page 11, caption, setup on page 10 and section 5.3 continuing on page 12 checked. No figure-specific third-party credit or exception found; comparator results are author evaluation, not copied panels. Complete six plots, shared legend, axis units and subfigure labels retained. Final crop visually checked. P99 is not a full distribution; CXL pod is VM-emulated."
     }
   ],
   "sources": {
@@ -419,6 +438,26 @@
       "sha256": "e873108d7db61e45fbf9b2510e8aabdd8db100e23edb74645adfe09642486464",
       "license_evidence": "Printed CC BY 4.0 notice on physical page 1; copyright 2026 owner/authors.",
       "modifications": "Complete figure cropped and rasterized at 360 dpi; caption and adjacent prose excluded; no redrawing or recoloring.",
+      "provenance_type": "pdf_crop"
+    },
+    "sosp-2026-xtra": {
+      "title": "XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod",
+      "authors": [
+        "Zhijun Yang",
+        "Yu Hua",
+        "Ming Zhang",
+        "Menglei Chen",
+        "Xumin Chen",
+        "Aoyang Tong"
+      ],
+      "version": "17-page SOSP 2026 author-published proceedings PDF",
+      "doi": "10.1145/3830418.3843888",
+      "url": "https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf",
+      "git_blob": "aa0c709a68468b07bcfb868ceaa3f4b4046976f0",
+      "bytes": 1666791,
+      "sha256": "40b34fa1dd59b318df3de14a9dc97e355f928618b9fcc96b3a5a7325d89b5ddb",
+      "license_evidence": "Printed CC BY 4.0 notice on physical page 1; copyright 2026 owner/authors.",
+      "modifications": "Complete figure cropped and rasterized at 432 dpi; main caption and adjacent prose/figures excluded; no redrawing or recoloring.",
       "provenance_type": "pdf_crop"
     }
   }
