@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 4 篇、8 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的四份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 4 篇、9 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的四份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -97,3 +97,14 @@ Copyright 2025 held by owner/authors；物理 p1 为 [CC BY 4.0](https://creativ
 署名：Alen Sabu、Zhantong Qiu、Harish Patil、Changxi Liu、Wim Heirman、Jason Lowe-Power、Trevor E. Carlson。*Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints*，ACM TACO 23(1)，Article 37，2026，DOI 10.1145/3799430。与本页 [F5/F8](#f5) 使用同一固定作者 Git 文件与源哈希，25 页扩展版。Copyright 2026 owner/authors；首页 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，无作者背书含义。
 
 本轮核对 p20 全页、F11 图注、§7.3 及最终裁图，未见 F11 图级第三方署名或许可例外。修改：432 dpi 裁出完整三面板，保留全部坐标、图例及子图标签，排除图注、F12与正文，不重绘、不改色；该图独立 DPI 以清单记录为准。PDF 不上传，实验未复现。
+
+<a id="looppoint-f12"></a>
+## LoopPoint F12：模拟与硬件的 ROI 验证对照
+
+[原文物理 p20](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=20) · [读图练习](../docs/experimental-figures.md#looppoint-f12)
+
+![LoopPoint F12 完整三系列对照图](assets/taco-2026-looppoint-F12.png)
+
+署名：Alen Sabu、Zhantong Qiu、Harish Patil、Changxi Liu、Wim Heirman、Jason Lowe-Power、Trevor E. Carlson。*Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints*，TACO 23(1)，Article 37，2026，DOI 10.1145/3799430。使用 [F5/F8 来源记录](#f5)的同一固定作者 Git 文件、blob 与 SHA-256，25页扩展版。Copyright 2026 owner/authors；[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 印刷通知在首页，无作者背书含义。
+
+本轮核对图、图注、§7.4.1和最终裁图，未见 F12 图级第三方署名或许可例外。修改：432 dpi 裁出完整图，保留全部系列、坐标、负载和 geomean，排除相邻 F11、图注与正文，不重绘、不改色。正文的模拟 runtime 与硬件 CPI 计算说明分别保留；不主张已经复现实验。PDF 不上传。

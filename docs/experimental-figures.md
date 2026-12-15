@@ -2,12 +2,12 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **8 张实验原图（LoopPoint F5/F8/F11、PIPM F15、CREST F14/F15、Fused3S F7/F8）**，另保留 **7 个原文链接案例**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **9 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15、CREST F14/F15、Fused3S F7/F8）**，另保留 **7 个原文链接案例**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／208 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
 <a id="browse-experiments"></a>
-## 先看图：八张已收录原图
+## 先看图：九张已收录原图
 
 点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。缩略图只用于选图，密集坐标请打开原图放大。这里均为真实已收图片；[仅有原文链接的七例](#source-only-cases)放在全部原图之后。
 
@@ -17,6 +17,7 @@
 | **带宽变化，收益怎样变化？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F15.png" alt="PIPM F15：三档带宽下归一化 IPC" width="260">](../experimental/assets/asplos-2026-pipm-F15.png)<br>[读法](#pipm-f15) · [署名](../experimental/README.md#pipm-f15) | **总时延花在哪些阶段？**<br>[<img src="../experimental/assets/asplos-2026-crest-F14.png" alt="CREST F14：平均时延堆叠" width="260">](../experimental/assets/asplos-2026-crest-F14.png)<br>[读法](#crest-f14) · [署名](../experimental/README.md#crest-f14) |
 | **逐步加入机制，是否都受益？**<br>[<img src="../experimental/assets/asplos-2026-crest-F15.png" alt="CREST F15：增量配置因素分析" width="260">](../experimental/assets/asplos-2026-crest-F15.png)<br>[读法](#crest-f15) · [署名](../experimental/README.md#crest-f15) | **工作在各个 SM 上均衡吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F7.png" alt="Fused3S F7：逐 SM 活动时间前后对照" width="260">](../experimental/assets/ics-2025-fused3s-F7.png)<br>[读法](#fused3s-f7) · [署名](../experimental/README.md#fused3s-f7) |
 | **局部加速为何不等于整模型加速？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F8.png" alt="Fused3S F8：端到端比值与内核时间占比" width="260">](../experimental/assets/ics-2025-fused3s-F8.png)<br>[读法](#fused3s-f8) · [署名](../experimental/README.md#fused3s-f8) | **误差与模拟加速能否互相替代？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F11.png" alt="LoopPoint F11：预测误差、串行与并行指令缩减加速三个面板" width="260">](../experimental/assets/taco-2026-looppoint-F11.png)<br>[读法](#looppoint-f11) · [署名](../experimental/README.md#looppoint-f11) |
+| **模拟与真机验证，比较的是哪种误差？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F12.png" alt="LoopPoint F12：模拟与 Broadwell、Skylake 上的 ROI 抽样预测误差" width="260">](../experimental/assets/taco-2026-looppoint-F12.png)<br>[读法](#looppoint-f12) · [署名](../experimental/README.md#looppoint-f12) | **尚待补图**<br>请求时延 CDF／尾部与热图目前仍是[原文链接案例](#source-only-cases)，不计入直接原图。 |
 
 [从配对误差开始](#looppoint-f5) · [参数敏感性](#pipm-f15) · [时延分解](#crest-f14) · [因素分析](#crest-f15) · [逐 SM 对比](#fused3s-f7) · [端到端与局部](#fused3s-f8)
 
@@ -159,6 +160,25 @@ Exp#5 明确 localized execution 与 parallel commits 为正确性必须一起�
 </details>
 
 **可复用建议：** 把“准确性”和“工作量／时间收益”并列，逐面板写出参照和是否实测。需要证明实际节省时间时另测宿主端到端耗时，不能让误差图或理论加速代替。这里不是把已有 [F5](#looppoint-f5) 的 SPEC CPU2017 train 实验换个画法；工作负载与模拟模式不同。
+
+<a id="looppoint-f12"></a>
+## 原图卡：两种验证途径，不等于模拟器对真机的误差
+
+[![LoopPoint F12：sim gainestown 与 ROIperf Broadwell、Skylake 的逐负载绝对预测误差](../experimental/assets/taco-2026-looppoint-F12.png)](../experimental/assets/taco-2026-looppoint-F12.png)
+
+**LoopPoint，25 页 TACO 2026 扩展作者稿，F12，物理 p20，§7.4.1。** [原页与署名](../experimental/README.md#looppoint-f12)。单线程 SPEC CPU2017 train；图例是 `sim:gainestown`、`roiperf:broadwell`、`roiperf:skylake`，纵轴标 `Abs. CPI Error%`。
+
+**先问：** 某负载的模拟柱比 Broadwell 柱高，能否说“模拟器比真实 Broadwell 慢”，或“模拟器预测 Broadwell 不准”？
+
+<details><summary>答案与参照检查</summary>
+
+都不能。这里比较抽样区间外推与完整程序的偏差，不是直接将模拟器输出减去真机值。§7.4.1 先用 CoreSim 分别模拟完整程序和 PinPoints 选出的 ROI，正文把这一误差计算描述为模拟运行时间；随后沿用完全相同的 ROI 规格，在 Broadwell 与 Skylake 上用 ROIperf 比较完整程序和各区间的 CPI，并以多次测量的平均值分析。图轴统一写 CPI error，阅读时仍须保留正文给出的计算途径，不自行补出一个跨机器共同分母。
+
+共同的是工作负载和 ROI 规格，各系列的完整运行参照属于其自身平台／途径。柱高是绝对百分比误差，不是 CPI 本身、速度或误差正负。作者据此讨论硬件 ROI 验证作为较快的替代路径；这张图不能证明所有模拟配置与真机相同，也不能扩展到未展示的 ref 输入或多线程情景。
+
+</details>
+
+**可复用建议：** 同一任务的两种验证方法可按负载并列，但图例必须同时标方法和平台，正文列出各自参照。误差相近仅支持该问题下的验证结果，不能替代性能、精度或速度的另一种评价。与 [F11](#looppoint-f11) 的 NPB full-system 实验也不是同一组样本。
 
 <a id="按问题选图"></a>
 <a id="source-only-cases"></a>

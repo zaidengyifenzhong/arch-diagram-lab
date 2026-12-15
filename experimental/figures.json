@@ -153,6 +153,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact TACO author PDF; full physical page 20, figure/caption and section 7.3 reviewed. No third-party figure credit or exception found for F11. All three panels, legends, axis labels and panel labels retained; neighboring F12 and prose excluded. Figure-specific rasterization is 432 dpi."
+    },
+    {
+      "id": "taco-2026-looppoint-f12",
+      "source_id": "taco-2026-looppoint",
+      "figure": "F12",
+      "physical_page": 20,
+      "asset": "assets/taco-2026-looppoint-F12.png",
+      "sha256": "4b2b7ecd41fb2c7d0dd963dc0fbe4141b03d066c63062c4417268eb0f7238720",
+      "width": 1950,
+      "height": 576,
+      "crop_box_pdf_points": [
+        80,
+        186,
+        405,
+        282
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact TACO author PDF; physical page 20, caption, section 7.4.1 and complete crop checked. No figure-specific third-party credit or license exception found. All three series, axis unit, workloads and geomean retained; F11, main caption and prose excluded. Figure-specific rasterization 432 dpi."
     }
   ],
   "sources": {
