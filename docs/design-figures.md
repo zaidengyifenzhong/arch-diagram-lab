@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 16 个案例、21 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
+先选读者要追踪的对象，再决定框和箭头。下面 17 个案例、22 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -61,6 +61,8 @@
 | **字段如何用于跨cell一致性检查？**<br>[<img src="../gallery/assets/asplos-2026-crest-F7-fed5dc9c4c6aac98.png" alt="CREST F7：新旧值混合的冲突与记录头、cell 快照检查" width="240">](../gallery/papers/asplos-2026-crest.md#f7)<br>[CREST F7 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f7) · [读法](#cell-conflict) | 先看同文 F6 的字段，再追 F7 的事件与检查条件。 |
 | **同一请求有哪些状态分支？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F6-098feee83088faff.png" alt="vCXLGen F6：从同一初态与 GetM 请求展开不同消息和状态分支" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f6)<br>[vCXLGen F6 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f6) · [读法](#protocol) | **何时真的移动一条缓存线？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F9-1fae487e6e262bc9.png" alt="PIPM F9：目录状态、内存位与条件化缓存线迁移" width="240">](../gallery/papers/asplos-2026-pipm.md#f9)<br>[PIPM F9 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f9) · [读法](#pipm-resource-events) |
 | **目录枚举怎样重叠请求与读取？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F6-3b57a34746c5213a.png" alt="HMFS F6：五种配置的请求、PM 与 DRAM 读取时序" width="240">](../gallery/papers/socc-2025-hmfs.md#f6)<br>[HMFS F6 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f6) · [读法](#directory-listing-timeline) | 同文 F3 定位资源，F6 展开时序；横轴没有实测刻度。 |
+
+| **内存块满了以后归谁管？**<br>[<img src="../gallery/assets/asplos-2026-cxlalloc-F4-65ce4d6ec2841890.png" alt="Cxlalloc F4：TL sized 按 full 与 remote 条件进入 Detached 或 Disowned" width="240">](../gallery/papers/asplos-2026-cxlalloc.md#f4)<br>[Cxlalloc F4 · 完整图与署名](../gallery/papers/asplos-2026-cxlalloc.md#f4) · [读法](#allocator-lifecycle) | 状态框描述管理状态，边标签同时写触发操作和条件；不是物理搬运路线。 |
 
 <a id="browse-simulation"></a>
 ### 仿真工具与执行工作流
@@ -387,3 +389,16 @@ Quartz F3 将 Tile 放在 Chiplet 边界内，并放大显示 PE、Router、Scra
 F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B 注入 handler 指令以体现目标核心执行代价；编号用于追踪事件，不是耗时刻度，也不单凭此图证明模型精度。
 
 [返回缩略入口](#browse-simulation) · [整篇证据与计时层次](reading-virtuoso-figures.md)
+
+<a id="allocator-lifecycle"></a>
+## 17. 生命周期：把触发操作与分支条件写在边上
+
+[![Cxlalloc F4：内存块管理状态与分配、释放条件](../gallery/assets/asplos-2026-cxlalloc-F4-65ce4d6ec2841890.png)](../gallery/papers/asplos-2026-cxlalloc.md#f4)
+
+*固定样本既有原图 · 冻结的 ASPLOS 2026 作者排版稿，物理 p5 · CC BY 4.0 · [署名、精确源哈希与裁切说明](../gallery/papers/asplos-2026-cxlalloc.md#f4) · [原文页](https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf#page=5)。不声明与出版社文件字节相同。*
+
+**借鉴画法：** 从 TL sized 出发，两个标有 `alloc, full` 的分支还用 `remote=#block` 与 `remote<#block` 区分去向；把操作与条件并写在边上，让读者能判断为什么进入 Detached 或 Disowned，再沿 `local free, non-full` 找返回路径。
+
+**读图边界：** 这是内存块的管理生命周期，不是每个对象的完整执行轨迹、物理内存拓扑或实测时延；边长、颜色和布局都不能用来比较性能。与[协议消息泳道](#protocol)对照时，先区分状态转换条件和参与者之间的消息顺序。
+
+[返回缩略图](#browse-state)
