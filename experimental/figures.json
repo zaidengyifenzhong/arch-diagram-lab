@@ -324,6 +324,25 @@
       "dpi": 360,
       "license": "CC-BY-4.0",
       "review": "Verified exact PDF SHA-256, byte count and Git blob; visible copyright page and full physical page 12, caption and section 5.4 on pages 11–12 inspected. Complete two-panel figure, direct curve labels, axes and units retained; adjacent Table 2, caption and prose excluded. No figure-specific third-party credit or exception found. Author measurements use Wikipedia titles as workload, not reproduced Wikipedia content. Absolute execution time and slowdown have different scales; neither is a time series or latency distribution. Final crop visually reviewed."
+    },
+    {
+      "id": "asplos-2026-vcxlgen-f13",
+      "source_id": "asplos-2026-vcxlgen",
+      "figure": "F13",
+      "physical_page": 14,
+      "asset": "assets/asplos-2026-vcxlgen-F13.png",
+      "sha256": "a3f48e05bea98dfa6cea129f1a02be26650cfebed75e09f44f29c3dd180a7721",
+      "width": 1470,
+      "height": 534,
+      "crop_box_pdf_points": [
+        317,
+        71,
+        562,
+        160
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact source hash/blob, copyright page, full p14 and section 9.5 on pp13–14 checked. Complete plot, three legends and all labels retained. No figure-specific third-party credit or exception found; author gem5 measurements of benchmark workloads, not copied benchmark illustrations. Caption direction discrepancy noted in reading guide. Binned accumulated cycles are neither request probabilities nor CDF; final crop visually checked."
     }
   ],
   "sources": {
@@ -477,6 +496,28 @@
       "sha256": "40b34fa1dd59b318df3de14a9dc97e355f928618b9fcc96b3a5a7325d89b5ddb",
       "license_evidence": "Printed CC BY 4.0 notice on physical page 1; copyright 2026 owner/authors.",
       "modifications": "Complete figure cropped and rasterized at 432 dpi; main caption and adjacent prose/figures excluded; no redrawing or recoloring.",
+      "provenance_type": "pdf_crop"
+    },
+    "asplos-2026-vcxlgen": {
+      "title": "vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures",
+      "authors": [
+        "Anatole Lefort",
+        "Julian Pritzi",
+        "Nicolò Carpentieri",
+        "David Schall",
+        "Simon Dittrich",
+        "Soham Chakraborty",
+        "Nicolai Oswald",
+        "Pramod Bhatotia"
+      ],
+      "version": "20-page ASPLOS 2026 author Git manuscript",
+      "doi": "10.1145/3779212.3790245",
+      "url": "https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf",
+      "git_blob": "155054ad656dec2d65d69f81d3c4b57b7660d60c",
+      "bytes": 1634841,
+      "sha256": "7b94d57e9f5e67e92cf3acf554c45b77e9877838ada07aeaad484acf32228113",
+      "license_evidence": "Visible CC BY 4.0 copyright notice on physical page 1, copyright 2026 owner/authors.",
+      "modifications": "Complete F13 cropped and rasterized at 432 dpi; caption, neighboring F12 and prose excluded; no redrawing or recoloring.",
       "provenance_type": "pdf_crop"
     }
   }

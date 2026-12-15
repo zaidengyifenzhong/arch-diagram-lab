@@ -15,7 +15,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 - [编译器、语言与中间表示（11 篇）](#object-编译器、语言与中间表示)
 - [运行时与调度系统（8 篇）](#object-运行时与调度系统) · 含实验原图
 - [模拟器与仿真平台（12 篇）](#object-模拟器与仿真平台) · 含实验原图
-- [RTL验证、生成与修复工具（6 篇）](#object-RTL验证、生成与修复工具)
+- [RTL验证、生成与修复工具（6 篇）](#object-RTL验证、生成与修复工具) · 含实验原图
 - [操作系统、内存分配与硬件管理层（3 篇）](#object-操作系统、内存分配与硬件管理层)
 - [并发与故障语义模型（1 篇）](#object-并发与故障语义模型)
 - [专用加速器与可重构/存内计算平台（11 篇）](#object-专用加速器与可重构-存内计算平台)
@@ -120,6 +120,12 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | ReChisel: Effective Automatic Chisel Code Generation by LLM with Reflection<br>`dac-2025-rechisel` | ReChisel Chisel代码生成与反思修复工具 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-dac-2025-rechisel) |
 | Insights from Rights and Wrongs: A Large Language Model for Solving Assertion Failures in RTL Design<br>`dac-2025-rights` | AssertSolver RTL断言修复模型与工具链 | [F1](../gallery/papers/dac-2025-rights.md#f1) | 无独立导读 |
 | HartBreaker: Deterministic Fuzzing of Multi-Hart RISC-V CPUs with Non-Deterministic Programs<br>`isca-2026-hartbreaker` | 多hart RISC-V RTL模糊测试框架 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-isca-2026-hartbreaker) |
+
+### 样本外实验原图（不计入固定样本统计）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures**<br>唯一 ID：`asplos-2026-vcxlgen`<br>20-page ASPLOS 2026 author Git manuscript | [F13](../docs/experimental-figures.md#vcxlgen-f13) | [已发布机制图](../gallery/papers/asplos-2026-vcxlgen.md) |
 
 <a id="object-操作系统、内存分配与硬件管理层"></a>
 

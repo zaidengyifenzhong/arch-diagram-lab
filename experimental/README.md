@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 8 篇、17 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 9 篇、18 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的九份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -206,3 +206,16 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 首页印刷通知为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，Copyright 2026 held by owner/authors。本次核对首页、物理 p12 整页、F9 图注与 p11–12 §5.4，未发现本图第三方图材署名或许可例外；Wikipedia 标题作为作者测量的工作负载，图中没有转载标题内容。此核验不授予数据集或其他图片许可，无作者背书含义。
 
 修改：以 360 dpi 裁切栅格化完整双面板，保留直接曲线标签、单位、两种纵轴及全部扇出刻度；排除 Table 2、图注和正文，不重绘、不改色。裁框及图片哈希见清单。已目视核对最终裁图；未运行实验，不上传 PDF。
+
+<a id="vcxlgen-f13"></a>
+## vCXLGen F13：时延分桶中的累积周期
+
+[原文物理 p14，§9.5](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=14) · [读图练习](../docs/experimental-figures.md#vcxlgen-f13)
+
+![vCXLGen F13 完整原图：时延分桶、读写类型和三协议的归一化累积周期](assets/asplos-2026-vcxlgen-F13.png)
+
+署名：Anatole Lefort、Julian Pritzi、Nicolò Carpentieri、David Schall、Simon Dittrich、Soham Chakraborty、Nicolai Oswald、Pramod Bhatotia。*vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures*，ASPLOS 2026，[DOI 10.1145/3779212.3790245](https://doi.org/10.1145/3779212.3790245)。[作者固定 Git 文件](https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf)，20 页，1,634,841 字节；blob `155054ad656dec2d65d69f81d3c4b57b7660d60c`；SHA-256 `7b94d57e9f5e67e92cf3acf554c45b77e9877838ada07aeaad484acf32228113`。不声称与出版社下载字节相同。
+
+首页可见 Copyright 2026 held by owner/authors 和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本次核对首页、p14 整页与 §9.5，未发现 F13 图内、图注或相邻正文的第三方图材署名／许可例外；这是作者模拟工作负载的绘图，没有转载基准图片。本判断不扩展到数据集或其他图，无作者背书含义。
+
+修改：完整裁切并以 432 dpi 栅格化，保留三个图例、全部分组及坐标；排除相邻 F12、图注和正文，不重绘、不改色。最终裁图目视核查；不上传 PDF、不运行实验。

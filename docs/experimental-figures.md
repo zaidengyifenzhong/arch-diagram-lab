@@ -2,12 +2,12 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **17 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F9、XTRA F9）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **18 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F9、XTRA F9、vCXLGen F13）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／208 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
 <a id="browse-experiments"></a>
-## 先看图：十七张已收录原图
+## 先看图：十八张已收录原图
 
 点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。缩略图只用于选图，密集坐标请打开原图放大。这里均为真实已收图片；[仅有原文链接的七类练习](#source-only-cases)放在全部原图之后。
 
@@ -22,7 +22,7 @@
 | **跨数量级的时间，比较范围一样吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F7.png" alt="Fix F7：单次调用、近端与远端 500 次调用链的对数时间轴" width="260">](../experimental/assets/eurosys-2026-fix-F7.png)<br>[读法](#fix-f7) · [署名](../experimental/README.md#fix-f7) | **缓存覆盖相近，吞吐为何不同？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F8.png" alt="LDC F8：覆盖、吞吐、命中率及固定写比例下的读写时延" width="260">](../experimental/assets/eurosys-2026-ldc-F8.png)<br>[读法](#ldc-f8) · [署名](../experimental/README.md#ldc-f8) |
 | **同样高的柱，耗时也相同吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F10.png" alt="HMFS F10：三个目录规模、不同轴范围及超轴时延标注" width="260">](../experimental/assets/socc-2025-hmfs-F10.png)<br>[读法](#hmfs-f10) · [署名](../experimental/README.md#hmfs-f10) | **吞吐与 P99 怎样同时变化？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F9.png" alt="XTRA F9：三个工作负载条件扫描下的吞吐和 P99" width="260">](../experimental/assets/sosp-2026-xtra-F9.png)<br>[读法](#xtra-f9) · [署名](../experimental/README.md#xtra-f9) |
 
-| **绝对耗时下降，比值也一定下降吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F9.png" alt="Fix F9：同一扇出扫描的对数执行时间和相对 Fixpoint 的 slowdown" width="260">](../experimental/assets/eurosys-2026-fix-F9.png)<br>[读法](#fix-f9) · [署名](../experimental/README.md#fix-f9) | 想找尚未内嵌的图形？看下方选图索引中的[原文链接案例](#source-only-cases)，它们不计入这批图片。 |
+| **绝对耗时下降，比值也一定下降吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F9.png" alt="Fix F9：同一扇出扫描的对数执行时间和相对 Fixpoint 的 slowdown" width="260">](../experimental/assets/eurosys-2026-fix-F9.png)<br>[读法](#fix-f9) · [署名](../experimental/README.md#fix-f9) | **时延分桶，堆叠的是概率吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F13.png" alt="vCXLGen F13：按时延区间和读写类型分解归一化 LLC 累积周期" width="260">](../experimental/assets/asplos-2026-vcxlgen-F13.png)<br>[读法](#vcxlgen-f13) · [署名](../experimental/README.md#vcxlgen-f13) |
 
 [从配对误差开始](#looppoint-f5) · [参数敏感性](#pipm-f15) · [时延分解](#crest-f14) · [因素分析](#crest-f15) · [逐 SM 对比](#fused3s-f7) · [端到端与局部](#fused3s-f8)
 
@@ -39,6 +39,7 @@
 | 同一负载在多档资源配置下的结果 | 输入改变后怎样变化？按配置分组；写清理想参照 | [PIPM F15：带宽](#pipm-f15) · [F16：缓存容量](#pipm-f16) |
 | 资源扫描曲线与固定目标值 | 达到同一吞吐要多少资源？曲线与目标线求交 | [LDC F10：缓存容量需求](#ldc-f10) |
 | 扩服务器与扩数据集的两组测量 | 是资源扩展还是数据规模？不同横轴分面 | [HMFS F9：两种扩展性](#hmfs-f9) |
+| 按时延区间分类的事务累积周期 | 分桶贡献而非概率？标明累积量、参照和区间阈值 | [vCXLGen F13：LLC 周期分桶](#vcxlgen-f13) |
 | 同一总时延中的各阶段耗时 | 时间花在哪里？同口径可加的部分堆叠 | [CREST F14：时延分解](#crest-f14) |
 | 逐步加入机制后的配置结果 | 哪一步改变结果？明确累加配置，勿称独立消融 | [CREST F15：因素分析](#crest-f15) |
 | 每个 SM 的活动时间 | 工作分配是否均衡？保留实例编号逐项比较 | [Fused3S F7：逐 SM 对照](#fused3s-f7) |
@@ -401,6 +402,27 @@ SmallBank 中 Motor 在高偏斜处缺点；§5.3 报告其在 θ 超过 0.9 时
 正文记录每组十次顺序随机键查询，五组之间重置状态并平均整组端到端耗时；2²⁴ 配置重复两次，其余配置重复十六次。不要把曲线当单个请求的延迟分布。树扇出还会改变深度、访问量和函数调用次数；图中的趋势不能独立证明某一个因素的因果贡献。
 
 **画法：** 若读者既要判断等待多久，又要判断相对差距，用同一参数顺序并排展示绝对量与逐点比值，标出参照名称及各自尺度。只留右图会藏掉绝对成本，只留左图则不易观察配置相关的差距；这种对读与 [F7 的单次／整链计时](#fix-f7) 是不同问题。
+
+</details>
+
+<a id="vcxlgen-f13"></a>
+## 原图卡：分了时延区间，为什么还不是分布图？
+
+**可直接看原图** · [返回选图索引](#按问题选图)
+
+![vCXLGen F13：三种协议的 LLC 累积周期，按时延区间和 Load／Store 堆叠](../experimental/assets/asplos-2026-vcxlgen-F13.png)
+
+**vCXLGen，20 页 ASPLOS 2026 作者固定 Git 稿，F13，物理 p14，§9.5。** [精确署名与许可](../experimental/README.md#vcxlgen-f13)。这是 gem5 SE 模式下的协议比较；Garnet 模拟跨主机通信，不能称为完整 PCIe 传输或实体 CXL 平台测量。
+
+**先问：** 高时延部分变高，是否说明同样比例的请求超过 450 ns？横轴的 `histogram` 是图形类型吗？
+
+<details><summary>答案与可复用画法</summary>
+
+不是。纵轴是相对 MOESI 归一化的 LLC 累积周期，不是请求数量或概率；低／中／高区间分别按图例的 <75 ns、75–450 ns、>450 ns 分类，450 ns 对应该模拟设置的名义内存往返时间。按耗费周期累计会让较慢事务贡献更多，不能由色块面积读出请求占比或 P99。`histogram` 在这里是应用名称，不是直方图；`mean` 汇总 35 个应用，另外两组是选择出的案例，不能当全部工作负载。
+
+三个图例分别回答时延类别、Load／Store、协议 O／E／X，先解码再比较同一组的总高度。**原文图注的 under/outperforms 顺序与图及正文分析不一致**：图中 fluidanimate 的 E/X 低于 O，histogram 的 E/X 高于 O；本页按柱和正文读取，不沿用那句方向判断，也不将累积周期直接换算成整程序加速。
+
+**画法：** 若要解释成本集中在哪类事务，可用这种累积量堆叠并明确参照；若要问“多少请求在某阈值内”，须另画频数或 CDF，不能只改纵轴标题。协议原因还需结合正文的状态、消息与独立分析；可回 [F4/F6 消息时序与状态分支](design-figures.md#protocol)，不能仅由堆叠柱证明某条消息是唯一原因。
 
 </details>
 

@@ -18,6 +18,7 @@ SUPPLEMENTAL_LINKS = {
 # Supplemental IDs have no canonical fixed-sample row. These are browsing
 # associations only, not additions to catalog/papers.json or coverage totals.
 EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
+    'asplos-2026-vcxlgen': 'RTL验证、生成与修复工具',
     'taco-2026-looppoint': '模拟器与仿真平台',
     'asplos-2026-pipm': '缓存、地址转换与DRAM系统',
     'asplos-2026-crest': '分布式协议与协调构件',
