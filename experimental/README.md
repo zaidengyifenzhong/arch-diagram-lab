@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 3 篇、4 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的三份作者稿，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 3 篇、5 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的三份作者稿，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -51,3 +51,14 @@ Copyright 2026 held by owner/authors；首页明确 [CC BY 4.0](https://creative
 Copyright 2026 held by owner/authors；物理 p2 印刷通知为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本轮核对版权页、p12、图注及实验方法，未发现 F14 的第三方署名或图级许可例外；比较其他系统不等于复制其原图。此记录不替其他图作授权判断，无作者背书含义。
 
 修改：360 dpi 完整裁出两个面板、共享图例、坐标及标签；排除图注、正文和相邻 F15/F16，不重画、不改色。最终裁图已目视核验。PDF 不上传，未复现实验。
+
+<a id="crest-f15"></a>
+## CREST F15：因素分析
+
+[原文物理 p12](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=12) · [读图练习](../docs/experimental-figures.md#crest-f15)
+
+![CREST F15 完整因素分析双面板](assets/asplos-2026-crest-F15.png)
+
+署名：Qihan Kang、Mi Zhang、Patrick P. C. Lee、Yongkang Hu，*CREST: High-Performance Contention Resolution for Disaggregated Transactions*，ASPLOS 2026，DOI 10.1145/3779212.3790148。来源为[上述同一精确作者 Git 文件与哈希记录](#crest-f14)，含 ACM 封面的 18 页版。Copyright 2026 owner/authors，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 通知在物理 p2；无作者背书含义。
+
+本轮独立核对 F15 图内、图注与 Exp#5，无所见第三方图材信用或图级许可例外。360 dpi 裁出完整双面板，保留全部误差棒、Base 数字、图例、坐标及标题，排除相邻图和正文；不重绘、不改色。误差棒统计定义未确认，不据此添加置信区间解释。源 PDF 不上传，未运行实验。图片哈希、尺寸与裁框见独立清单。

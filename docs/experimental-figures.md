@@ -2,9 +2,21 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **4 张实验原图（LoopPoint F5/F8、PIPM F15、CREST F14）**，另保留 **7 个原文链接案例**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **5 张实验原图（LoopPoint F5/F8、PIPM F15、CREST F14/F15）**，另保留 **7 个原文链接案例**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／208 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
+
+## 已显示的原图，按表达类型浏览
+
+| 类型 | 直接看图 | 能回答什么 |
+|---|---|---|
+| 配对误差柱图 | [LoopPoint F5](#looppoint-f5) | 同一工作负载在不同等待策略下偏离多少 |
+| 不同单位的分面 | [LoopPoint F8](#looppoint-f8) | 百分比误差与 MPKI 绝对差如何分开 |
+| 参数敏感性 | [PIPM F15](#pipm-f15) | 三档带宽下的相对收益 |
+| 绝对时延堆叠 | [CREST F14](#crest-f14) | 总时延与阶段构成 |
+| 逐步加入机制的因素分析 | [CREST F15](#crest-f15) | 哪一步改善，哪一步未改善 |
+
+以上均已嵌入本页。分布、热图等尚只有下方原文链接，不算已显示图片。
 
 <a id="looppoint-f5"></a>
 ## 原图卡：同一工作负载，如何配对误差？
@@ -44,7 +56,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 | 一个参数变化时，输出怎样变化？ | 有序横轴的曲线或分面 | [PIPM F15 原图](#pipm-f15)／[CAL CXL-Sim F5 原文](#sweep) |
 | 均值相近，慢请求是否不同？ | 分布图；另标均值、分位数与样本量 | [DICE F22](#distribution) |
 | 时间花在哪里？ | 同口径堆叠分解，必要时另列绝对总量 | [CREST F14 原图](#crest-f14)／[DICE F21 原文](#breakdown) |
-| 去掉一个机制会怎样？ | 固定条件的有／无对照 | [TraceRTL F8](#ablation) |
+| 去掉一个机制会怎样？ | 固定条件的有／无对照 | [CREST F15 原图](#crest-f15)／[TraceRTL F8 原文](#ablation) |
 | 差异出现在哪个空间位置？ | 同坐标、同色标的热图 | [RUPlace F5](#heatmap) |
 | 两张百分比能否接起来？ | 分开标分母；无法统一时用表格并列 | [Virtuoso F19/F20](#normalization) |
 
@@ -120,6 +132,25 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 <a id="ablation"></a>
 ## 5. 消融：把改动和筛选条件一起交代
+
+<a id="crest-f15"></a>
+### 已收原图：逐步加入机制，不等于独立开关
+
+![CREST F15：高低倾斜两个面板，Base、加 Cell-Level、加 Localized 与 MOTOR 的归一化吞吐量比较](../experimental/assets/asplos-2026-crest-F15.png)
+
+**CREST，18 个物理页的 ASPLOS 2026 作者 Git 版，F15，物理 p12（印刷 p521）。** [原页、署名与许可](../experimental/README.md#crest-f15)。延续 [F14 时延分解](#crest-f14)，这次问设计中哪些组合带来吞吐变化；是五机集群上的系统实验，不是仿真结果。
+
+**先问：** 深红柱一定更高吗？图注的 Base 数字与纵轴是否同一单位？`+ Localized` 能否单独证明 parallel commits 的贡献？
+
+<details><summary>答案与可复用画法</summary>
+
+低倾斜的 YCSB 中，加入 localized execution 的柱低于此前的 cell-level 配置；正文解释其额外缓存管理开销，不能只选高倾斜面板来概括所有条件。纵轴是相对各自 Base 的吞吐比；Base 柱旁数字才是绝对吞吐量，单位 KOPS，因此跨负载不能按归一化柱高排名绝对吞吐。两面板纵轴上限也不同，须读刻度而非像素高度。
+
+Exp#5 明确 localized execution 与 parallel commits 为正确性必须一起启用，故不能把它们的效果拆成两个独立因果贡献。MOTOR 是另一个系统，不是增量加入的下一步。图例与柱的排列次序并不相同，应按颜色与标签识别；保留全部图例和面板比只截某一组柱更可靠。
+
+</details>
+
+**可复用建议：** 逐步加入机制时明确依赖关系和累积配置，并同时报告退步的条件；需要独立贡献时才设计可成立的单项对照。原图误差棒完整保留，但本轮在图注和可检索正文中未定位其统计定义，不能擅称标准差或置信区间，也不能仅凭重叠判断显著性。
 
 **案例：** TraceRTL HPCA 版，[F8 物理 p9](https://tutorial.xiangshan.cc/hpca26/slides/tracertl_hpca2026.pdf#page=9)比较有无错路模拟，以原执行驱动 XiangShan RTL 为参考。原文对展示子项有筛选，展示集合不能替代完整评估集合；详见[证据链练习](check-simulator-evidence.md)。
 

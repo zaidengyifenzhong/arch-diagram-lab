@@ -77,6 +77,25 @@
       "dpi": 360,
       "license": "CC-BY-4.0",
       "review": "Copyright page, full physical page 12, caption, evaluation methodology and final crop visually/textually checked. No third-party figure attribution or license exception found for F14. Both panels, shared legend, axes and workload/system labels retained. F15/F16 and prose excluded."
+    },
+    {
+      "id": "asplos-2026-crest-f15",
+      "source_id": "asplos-2026-crest",
+      "figure": "F15",
+      "physical_page": 12,
+      "asset": "assets/asplos-2026-crest-F15.png",
+      "sha256": "673b82ee289a8004d1adf3104a04b48a720b1fb5e28732b7cf3492ac957a02f8",
+      "width": 1215,
+      "height": 490,
+      "crop_box_pdf_points": [
+        54,
+        214,
+        297,
+        312
+      ],
+      "dpi": 360,
+      "license": "CC-BY-4.0",
+      "review": "Exact previously verified author PDF. Both factor-analysis panels, axes, error bars, shared legend, Base numeric labels and panel titles reviewed; no figure-specific third-party credit or exception found in figure/caption/Exp#5. Neighboring F14/F16 and prose excluded. Error-bar statistical definition not established."
     }
   ],
   "sources": {
