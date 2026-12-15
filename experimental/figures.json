@@ -191,6 +191,25 @@
       "dpi": 360,
       "license": "CC-BY-4.0",
       "review": "Exact 16-page author PDF hash verified; page 1 license, page 12 figure/caption and section 5.4.3 checked. No figure-specific third-party credit or exception found. Complete legend, workload labels and truncated axis retained; F17 and caption/prose excluded. Final crop visually reviewed."
+    },
+    {
+      "id": "eurosys-2026-ldc-f10",
+      "source_id": "eurosys-2026-ldc",
+      "figure": "F10",
+      "physical_page": 11,
+      "asset": "assets/eurosys-2026-ldc-F10.png",
+      "sha256": "9930e2651f8abc8a941b142870eaba20e8c30890792999fa3fb776e53c63c5f1",
+      "width": 1024,
+      "height": 560,
+      "crop_box_pdf_points": [
+        425,
+        72,
+        553,
+        142
+      ],
+      "dpi": 576,
+      "license": "CC-BY-4.0",
+      "review": "Exact source hash, copyright page, full physical page 11, F10/caption and sections 5 setup/5.3.2 checked. No figure-specific third-party image credit or license exception found. Complete legend, axes, matching-size arrows and numeric annotations retained; F9/F11/F12, caption and prose excluded. Final crop visually checked."
     }
   ],
   "sources": {
@@ -264,6 +283,26 @@
       "sha256": "ae75894a4490a20d41a5d3d6132bb55c20c5dc798acf7ffafffc4dc7796c0ef8",
       "license_evidence": "Printed CC BY 4.0 on physical page 1; copyright 2025 owner/authors.",
       "modifications": "Whole figure cropped at 360 dpi; caption and adjacent prose excluded; no redrawing or recoloring.",
+      "provenance_type": "pdf_crop"
+    },
+    "eurosys-2026-ldc": {
+      "title": "A Logically Disaggregated Cache for Replicated Storage Systems",
+      "authors": [
+        "Kiran Hombal",
+        "Henry Zhu",
+        "Shreesha G. Bhat",
+        "Neil Kaushikkar",
+        "Ramnatthan Alagappan",
+        "Aishwarya Ganesan"
+      ],
+      "version": "18-page EuroSys 2026 author-published proceedings PDF",
+      "doi": "10.1145/3767295.3803608",
+      "url": "https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf",
+      "git_blob": "237975d1776e471c120c094009c3327fb0bd253c",
+      "bytes": 1314150,
+      "sha256": "0c18f5368823618b8bab286120632092092080fc047d8675863add7538c4b01d",
+      "license_evidence": "Printed CC BY 4.0 notice on physical page 1; copyright 2026 owner/authors.",
+      "modifications": "Complete figure cropped and rasterized at 576 dpi; caption, neighbors and prose excluded; no redrawing or recoloring.",
       "provenance_type": "pdf_crop"
     }
   }

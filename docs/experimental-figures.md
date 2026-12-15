@@ -2,12 +2,12 @@
 
 [首页](../README.md) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **10 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8）**，另保留 **7 个原文链接案例**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **11 张实验原图（LoopPoint F5/F8/F11/F12、PIPM F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F10）**，另保留 **7 个原文链接案例**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／208 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
 <a id="browse-experiments"></a>
-## 先看图：十张已收录原图
+## 先看图：十一张已收录原图
 
 点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。缩略图只用于选图，密集坐标请打开原图放大。这里均为真实已收图片；[仅有原文链接的七例](#source-only-cases)放在全部原图之后。
 
@@ -18,6 +18,7 @@
 | **逐步加入机制，是否都受益？**<br>[<img src="../experimental/assets/asplos-2026-crest-F15.png" alt="CREST F15：增量配置因素分析" width="260">](../experimental/assets/asplos-2026-crest-F15.png)<br>[读法](#crest-f15) · [署名](../experimental/README.md#crest-f15) | **工作在各个 SM 上均衡吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F7.png" alt="Fused3S F7：逐 SM 活动时间前后对照" width="260">](../experimental/assets/ics-2025-fused3s-F7.png)<br>[读法](#fused3s-f7) · [署名](../experimental/README.md#fused3s-f7) |
 | **局部加速为何不等于整模型加速？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F8.png" alt="Fused3S F8：端到端比值与内核时间占比" width="260">](../experimental/assets/ics-2025-fused3s-F8.png)<br>[读法](#fused3s-f8) · [署名](../experimental/README.md#fused3s-f8) | **误差与模拟加速能否互相替代？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F11.png" alt="LoopPoint F11：预测误差、串行与并行指令缩减加速三个面板" width="260">](../experimental/assets/taco-2026-looppoint-F11.png)<br>[读法](#looppoint-f11) · [署名](../experimental/README.md#looppoint-f11) |
 | **模拟与真机验证，比较的是哪种误差？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F12.png" alt="LoopPoint F12：模拟与 Broadwell、Skylake 上的 ROI 抽样预测误差" width="260">](../experimental/assets/taco-2026-looppoint-F12.png)<br>[读法](#looppoint-f12) · [署名](../experimental/README.md#looppoint-f12) | **有限容量离理想缓存还有多远？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F16.png" alt="PIPM F16：三档本地重映射缓存相对无限容量的性能" width="260">](../experimental/assets/asplos-2026-pipm-F16.png)<br>[读法](#pipm-f16) · [署名](../experimental/README.md#pipm-f16) |
+| **达到相同吞吐，需要多少缓存？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F10.png" alt="LDC F10：OrigCache 容量曲线与 LDC 固定容量的吞吐目标" width="260">](../experimental/assets/eurosys-2026-ldc-F10.png)<br>[读法](#ldc-f10) · [署名](../experimental/README.md#ldc-f10) | **尚待补图**<br>请求时延 CDF／尾部和热图仍为[原文链接案例](#source-only-cases)，不计入直接原图。 |
 
 [从配对误差开始](#looppoint-f5) · [参数敏感性](#pipm-f15) · [时延分解](#crest-f14) · [因素分析](#crest-f15) · [逐 SM 对比](#fused3s-f7) · [端到端与局部](#fused3s-f8)
 
@@ -194,6 +195,25 @@ Exp#5 明确 localized execution 与 parallel commits 为正确性必须一起�
 这里每个负载都以其无限本地重映射缓存的理想性能归一化，0.9 表示该参照的 90%；F15 的参照是 Native CXL-DSM，两图不能直接串接比值。三档容量在同一负载内比较，末尾 Avg. 不替代逐项差异。正文指出本地表查找在本地内存访问的关键路径上，因此缓存容量是有意义的设计参数；此图没有给出硅面积测量。
 
 纵轴从 0.5 开始，标出的 0.5→0.8 跨度大于 0.8→0.9，不能按印刷刻度标签的个数或从图底起的柱长算百分比。复用这种图形时，应明确理想基线与截断轴；若问题是“还损失多少”，可另用文字报告距 1 的差值，避免将柱长误当性能本身。此图也不是请求时延分布。
+
+</details>
+
+<a id="ldc-f10"></a>
+## 原图卡：达到相同吞吐，需要多大缓存？
+
+![LDC F10：zipf 与 hotspot 工作负载下 OrigCache 缓存容量曲线，与 LDC 20% 缓存的吞吐水平线相交](../experimental/assets/eurosys-2026-ldc-F10.png)
+
+**LDC，18 页 EuroSys 2026 作者发布稿，F10，物理 p11，§5.3.2。** [精确来源、署名与许可](../experimental/README.md#ldc-f10)。Twig-kv、5 个副本，横轴是**每个副本缓存大小占数据集的百分比**，纵轴是吞吐 Mops/s。§5 的系统实验平台与后文真实 trace 的模拟器不同；这里不是模拟吞吐曲线。
+
+**先问：** 两条 LDC 水平线为什么没有随横轴增加？图中 3.5× 和 4.35× 是吞吐加速比吗？
+
+<details><summary>答案与可复用画法</summary>
+
+OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定 **20%** 缓存时，在各自 zipf／hotspot 工作负载下得到的目标吞吐。只在同一种负载内寻找曲线与对应水平线的交点，再向横轴读所需容量。作者标出的 hotspot 3.5×、zipf 4.35×，是 OrigCache 所需缓存与 LDC 的 20% 缓存之比，不是纵轴吞吐比，也不是整个集群仅有 20% 缓存。
+
+这种“扫描曲线＋固定目标线”适合回答达到同一服务目标的资源需求。画图时在图例里写清目标线的固定配置，并将容量倍数标在横轴方向；不能把水平线解读为 LDC 在所有容量下性能不变，或把本实验直接推广成所有数据分布的内存节省保证。图没有给时延分位数。
+
+想追机制可回到 [LDC F4 的本地／远程缓存路径](../gallery/papers/eurosys-2026-ldc.md#f4)；该机制图中的箭头不是此图的吞吐测量。
 
 </details>
 

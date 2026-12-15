@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 4 篇、10 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的四份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 5 篇、11 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的五份精确论文文件，本轮重新核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -119,3 +119,16 @@ Copyright 2025 held by owner/authors；物理 p1 为 [CC BY 4.0](https://creativ
 署名：Gangqi Huang、Heiner Litz、Yuanchao Xu，*PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory*，ASPLOS 2026，DOI 10.1145/3779212.3790203。与 [F15 来源记录](#pipm-f15)使用同一精确 16 页作者 Git PDF、blob 和 SHA-256。Copyright 2026 owner/authors；首页 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 通知，无作者背书含义。
 
 本轮核对源哈希、首页许可、p12 全页、图注、§5.4.3 和最终裁图，未见 F16 的第三方图材署名或图级许可例外。修改：360 dpi 完整裁切，保留三组图例、全部负载、Avg. 和截断纵轴，排除 F17、图注及正文；不重画、不改色。PDF 不上传，实验未复现。裁框和图片哈希见独立清单。
+
+<a id="ldc-f10"></a>
+## LDC F10：达到目标吞吐的缓存容量
+
+[原文物理 p11](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=11) · [读图练习](../docs/experimental-figures.md#ldc-f10)
+
+![LDC F10 完整缓存容量与吞吐对照](assets/eurosys-2026-ldc-F10.png)
+
+署名：Kiran Hombal、Henry Zhu、Shreesha G. Bhat、Neil Kaushikkar、Ramnatthan Alagappan、Aishwarya Ganesan。*A Logically Disaggregated Cache for Replicated Storage Systems*，EuroSys 2026，[DOI 10.1145/3767295.3803608](https://doi.org/10.1145/3767295.3803608)。[固定作者 Git PDF](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf)，18 页，1,314,150 字节；blob `237975d1776e471c120c094009c3327fb0bd253c`，SHA-256 `0c18f5368823618b8bab286120632092092080fc047d8675863add7538c4b01d`。
+
+Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 通知，无作者背书含义。本轮核对本地精确文件哈希、版权页、p11、图注及 §5/§5.3.2，未见 F10 第三方图材署名或图级许可例外。本文比较已有系统，不等于复制其图片；本记录不替其他图授权。
+
+修改：576 dpi 完整裁切，保留图例、两轴、水平目标线及交点容量标注，排除相邻 F9/F11/F12、图注和正文；不重画、不改色。最终裁图已目视核验。PDF 不上传，实验未复现；图片哈希、尺寸及裁框见独立清单。
