@@ -1,6 +1,6 @@
 # 架构与机制图：怎样把系统讲清楚？
 
-[首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [贡献案例](../CONTRIBUTING.md)
+[首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
 先选读者要追踪的对象，再决定框和箭头。下面 18 个案例、24 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
 

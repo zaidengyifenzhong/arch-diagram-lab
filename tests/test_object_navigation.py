@@ -2,7 +2,7 @@ import re
 import json
 import unittest
 from pathlib import Path
-from scripts.build_object_navigation import ROOT, render, anchor, SUPPLEMENTAL_LINKS, experimental_links
+from scripts.build_object_navigation import ROOT, render, anchor, SUPPLEMENTAL_LINKS, experimental_links, design_links
 from scripts.report_catalog_access import load_access
 
 
@@ -104,3 +104,18 @@ class ObjectNavigationTests(unittest.TestCase):
             total += sum(len(row['links']) for row in rows.values())
         manifest = json.loads((ROOT / 'experimental/figures.json').read_text())
         self.assertEqual(total, len(manifest['figures']))
+
+
+class DesignSelectionTests(unittest.TestCase):
+    def test_selection_exactly_matches_cards(self):
+        data = load_access()
+        groups = design_links(data)
+        rows = [row for group in groups.values() for row in group]
+        self.assertEqual(len(rows), 24)
+        self.assertEqual(len({f['id'] for f, _, _ in rows}), 24)
+        rendered = render().split('<a id="design-by-object"></a>')[1].split('<a id="experimental-by-object"></a>')[0]
+        self.assertEqual(rendered.count('<img '), len(groups))
+        for f, target, fixed in rows:
+            self.assertIn(f"{f['paper_short']} F{f['figure_number']}](../docs/design-figures.md#{target})", rendered)
+            self.assertEqual(fixed, f['paper_id'] in data['by_id'])
+            self.assertIn(f'id="{target}"', (ROOT / 'docs/design-figures.md').read_text())

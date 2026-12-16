@@ -62,6 +62,25 @@ def experimental_links(data):
     return result
 
 
+def design_links(data):
+    """Derive selections from actual full cards, not a second curated list."""
+    text = (ROOT / 'docs/design-figures.md').read_text()
+    assets = {f['asset']: f for f in data['assets']}
+    result = defaultdict(list)
+    seen = set()
+    for match in re.finditer(r'!\[[^\]]*\]\(../gallery/([^)]*)\)', text):
+        asset = match[1]
+        assert asset not in seen, asset
+        seen.add(asset)
+        figure = assets[asset]
+        pid = figure['paper_id']
+        group = (data['by_id'][pid]['object_group'] if pid in data['by_id']
+                 else EXPERIMENTAL_SUPPLEMENTAL_GROUPS[pid])
+        fragment = re.findall(r'<a id="([^"]+)"></a>', text[:match.start()])[-1]
+        result[group].append((figure, fragment, pid in data['by_id']))
+    return result
+
+
 def anchor(group):
     return 'object-' + group.replace('/', '-')
 
@@ -87,6 +106,22 @@ def render():
              '原图链接在 GitHub 图页直接展示已发布资产；专门导读链接提供原文图号／页码及解读，不等于已收图或全篇完成。样本外补充不进入本页计数。', '',
              '实验原图按精确论文 ID 和版本接入各组下方，图号直达含图片的读法与署名。样本外实验图单列；不计入上方固定样本原图／导读数字，也不收录仅有原文链接的案例。', '',
              ]
+    designs = design_links(data)
+    lines += ['<a id="design-by-object"></a>', '## 按研究对象直达设计精选', '',
+              f"精选 {sum(map(len, designs.values()))} 张既有原图，不是全库 {len(data['assets'])} 条的完整列表，也不新增覆盖。缩略图打开原图页（含来源许可），图号链接进入精选读法；固定样本与样本外逐项标明。", '',
+              '| 研究对象／一张精选预览 | 本类全部精选图卡 |', '|---|---|']
+    for group in groups:
+        rows = designs.get(group, [])
+        if not rows:
+            continue
+        first = rows[0][0]
+        preview = (f"[<img src=\"../gallery/{first['asset']}\" alt=\"{cell(first['paper_short'])} F{first['figure_number']}\" width=\"180\">]"
+                   f"(../gallery/papers/{first['paper_id']}.md#f{first['figure_number']})")
+        links = ' · '.join(
+            f"[{cell(f['paper_short'])} F{f['figure_number']}](../docs/design-figures.md#{target})（{'固定样本' if fixed else '样本外'}）"
+            for f, target, fixed in rows)
+        lines.append(f"| **{group}**<br>{preview} | {links} |")
+    lines += ['']
     # Direct experimental entry: skip the fixed-sample tables, reuse the same
     # exact-ID groups and image-backed cards rendered below.
     lines += ['<a id="experimental-by-object"></a>', '## 按研究对象直达实验原图', '',
