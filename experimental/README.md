@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、33 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、34 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -422,3 +422,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 [原文物理 p12](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=12) · [读图卡](../docs/experimental-figures.md#xtra-f11)
 
 ![XTRA F11 完整实验原图](assets/sosp-2026-xtra-F11.png)
+
+
+<a id="crest-f12"></a>
+## CREST F12：平均时延与 P50 配对
+
+署名：Qihan Kang、Mi Zhang、Patrick P. C. Lee、Yongkang Hu。*CREST: High-Performance Contention Resolution for Disaggregated Transactions*，ASPLOS 2026，DOI 10.1145/3779212.3790148。来源为[同一精确作者 Git 文件与哈希记录](#crest-f14)，18 个物理页（ACM 封面加 17 页正文）。Copyright 2026 owner/authors；物理 p2 印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；无作者背书含义。
+
+本轮核验 F12 物理 p11、图注、§8.2/§8.3 与最终裁图，未见该图第三方信用或授权例外；比较 FORD／Motor 不等于复制其原图。360 dpi 裁出完整六面板、两组图例、单位与标签，排除相邻 F11/F13、主图注和正文；未重绘、改色或上传 PDF，未复现实验。图片哈希、尺寸及裁框见[逐图清单](figures.json)。
+
+[原文物理 p11](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=11) · [图卡](../docs/experimental-figures.md#crest-f12)
+
+![CREST F12 完整平均时延与 P50 六面板](assets/asplos-2026-crest-F12.png)

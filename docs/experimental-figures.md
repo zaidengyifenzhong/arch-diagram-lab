@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **33 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F14/F15、Fused3S F5/F7/F8、LDC F8/F10、HMFS F2/F9/F10/F12、Fix F7/F8/F9/F10、XTRA F9/F10/F11、vCXLGen F11/F12/F13、Assassyn F16/F17、ReDON F9/F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **34 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F12/F14/F15、Fused3S F5/F7/F8、LDC F8/F10、HMFS F2/F9/F10/F12、Fix F7/F8/F9/F10、XTRA F9/F10/F11、vCXLGen F11/F12/F13、Assassyn F16/F17、ReDON F9/F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -52,6 +52,7 @@
 | **换一个输入，策略仍比基线快吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F5.png" alt="Fused3S F5：各单图数据集在 H100 与 A30 上相对 DF-GNN_tiling 的 kernel 加速比" width="260">](../experimental/assets/ics-2025-fused3s-F5.png)<br>[读法](#fused3s-f5) · [署名](../experimental/README.md#fused3s-f5) | **均值接近，个例也接近吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F12.png" alt="vCXLGen F12：三套基准均值与两个代表应用，相对 MOESI 的目标运行时间" width="260">](../experimental/assets/asplos-2026-vcxlgen-F12.png)<br>[读法](#vcxlgen-f12) · [署名](../experimental/README.md#vcxlgen-f12) |
 | **同叫 rename，路径差异藏在哪里？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F12.png" alt="HMFS F12：同目录与跨目录 rename 的吞吐和单客户端时延" width="260">](../experimental/assets/socc-2025-hmfs-F12.png)<br>[读法](#hmfs-f12) · [署名](../experimental/README.md#hmfs-f12) | 按操作路径分组，不能由两组柱恢复请求分布；两面板并发条件不同。 |
 | **一致性容量用尽，还是同步机制也变了？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F11.png" alt="XTRA F11：固定 S 规模，三种工作负载的吞吐随 HCC 容量变化" width="260">](../experimental/assets/sosp-2026-xtra-F11.png)<br>[读法](#xtra-f11) · [署名](../experimental/README.md#xtra-f11) | 以工作负载分面；0 MB 点须另注明同步机制回退。 |
+| **平均更低，中位数也更低吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F12.png" alt="CREST F12：相同工作负载与协调者数量下的平均时延和 P50" width="260">](../experimental/assets/asplos-2026-crest-F12.png)<br>[读法](#crest-f12) · [署名](../experimental/README.md#crest-f12) | 上下按负载配对；不同统计量不是不同重复试验。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -98,6 +99,7 @@
 | 同一批负载的预测值与参照值 | 哪些负载偏离？按同一负载配对；不同量纲分面 | [LoopPoint F5：配对误差](#looppoint-f5) · [F8：百分比与 MPKI 差](#looppoint-f8) |
 | 两种验证环境，或误差与成本两组数 | 参考是谁、代价算什么？保留不同指标与计时边界 | [LoopPoint F12：模拟／硬件 ROI 验证](#looppoint-f12) · [F11：误差与模拟工作量](#looppoint-f11) |
 | 工具在多种负载上的模拟吞吐 | 数量级跨度大时标明对数刻度；别读作目标硬件频率 | [Assassyn F16：模拟 k-cycles/s](#assassyn-f16) |
+| 同一配置的平均时延与中位数 | 按负载对齐面板；保留统计量和各自纵轴，不用 P50 代表全部请求 | [CREST F12：Avg 与 P50](#crest-f12) |
 | 同配置重复运行的平均值与离散度 | 均值柱加定义明确的误差条，写出次数与计时范围 | [Fix F10：五次运行标准差](#fix-f10) |
 | 同一验证任务的内存与时间，含未完成项 | 不同单位分面，资源上限和估计单独标记 | [vCXLGen F11：验证成本](#vcxlgen-f11) |
 | 多套基准的均值与代表个例 | 汇总和个例分区，保留样本数与共同参照 | [vCXLGen F12：目标运行时间](#vcxlgen-f12) |
@@ -872,6 +874,21 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 **关键边界：** 0 MB 时 XTRA 回退为 XTRA-NHCC，将 200 MB 的 Coordination Directory 放在 NHCC 区并改用软件互斥；不是把同一个 HCC 配置无条件缩到零。Tigon 和 Sundial-CXL 依赖 HCC 原子操作，正文说它们在 0 MB 无法运行，图中没有点，不能补零。`XTRA w/o OCC` 是使用 2PL 的对照；不能把所有曲线差异只归因于容量。
 
 [返回 F10／F11 控制变量对照](#xtra-scale-vs-capacity) · [设计 F3：目录与应用数据的边界](../gallery/papers/sosp-2026-xtra.md#f3) · [F10：主机数与总数据量共同变化](#xtra-f10)。F11 固定数据规模，回答的问题不同；下降本身不证明某条链路已带宽饱和。
+
+<a id="crest-f12"></a>
+## 原图卡：平均更低，典型请求也一定更快吗？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+![CREST F12：三种负载的平均时延与 P50，横轴为协调者数量](../experimental/assets/asplos-2026-crest-F12.png)
+
+**CREST，18 物理页作者 Git 稿，F12，物理 p11，§8.3 Exp#2。** [精确来源、许可与署名](../experimental/README.md#crest-f12)。这是原型系统测量；三个计算节点的协调者总数从 24 增至 240，每工作负载每计算节点生成 1000 万事务，比较 FORD、Motor、CREST。
+
+**数据 → 选图：** 同一工作负载和协调者配置的两个摘要统计上下对齐：上排 Avg，下排 P50，纵轴均为微秒，但面板范围不同；横轴不是时间，曲线不是 CDF，P50 也不是平均值的误差条。
+
+TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延更高；正文将这一现象联系到更多事务中止与重试，不能仅凭这六个摘要面板重建时延分布或证明唯一原因。只在同负载、同协调者数下配对读数，不能把不同纵轴上相同图高当作相同时延。
+
+[另看 F14 的阶段分解](#crest-f14)：统计量配对回答“如何概括延迟”，阶段分解回答“时间花在哪里”。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习
