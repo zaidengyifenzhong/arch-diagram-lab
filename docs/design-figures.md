@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 18 个案例、24 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
+先选读者要追踪的对象，再决定框和箭头。下面 18 个案例、25 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -30,6 +30,7 @@
 | **系统有哪些部件，数据在哪里？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png" alt="PIPM F6：主机、CXL 节点与映射表；查询不等于搬运" width="240">](../gallery/papers/asplos-2026-pipm.md#f6)<br>[PIPM F6 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f6) · [读法](#overview) · [F6/F9 对读](#pipm-resource-events) | **逻辑共享的数据实际在哪里？**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F4-22562e616ccd60b3.png" alt="LDC F4：本地命中、远程命中与写入分流" width="240">](../gallery/papers/eurosys-2026-ldc.md#f4)<br>[LDC F4 · 完整图与署名](../gallery/papers/eurosys-2026-ldc.md#f4) · [读法与实验](#cache-placement) |
 | **文件内容与元数据结构怎么分开？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F3-746a3cf5aea89e93.png" alt="HMFS F3：数据服务器、元数据服务器与局部索引展开" width="240">](../gallery/papers/socc-2025-hmfs.md#f3)<br>[HMFS F3 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f3) · [读法与实验](#metadata-structure) | **共享池中的哪些内容需要协调？**<br>[<img src="../gallery/assets/sosp-2026-xtra-F3-8a43d513a34f2413.png" alt="XTRA F3：协调目录的锁与版本，以及分离的应用数据、索引和日志" width="240">](../gallery/papers/sosp-2026-xtra.md#f3)<br>[XTRA F3 · 完整图与署名](../gallery/papers/sosp-2026-xtra.md#f3) · [读法与实验](#xtra-coordination) |
 | **生成 RTL 怎样实现 stage、寄存器和 FIFO？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F10-78eb47fb1dd25852.png" alt="Assassyn F10：stage、寄存器与 FIFO 的 RTL 支持结构" width="240">](../gallery/papers/isca-2025-assassyn.md#f10)<br>[Assassyn F10 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f10) · [读法](#simulator-vs-rtl) | 这是工具生成的硬件支持结构，不是宿主模拟器进程；同文 F9 才展开软件调度。 |
+| **连线是部署关系，还是一次访问？**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F1-fb0a7d432fae664f.png" alt="LDC F1：副本内缓存与磁盘，跨副本 RDMA 逻辑池" width="240">](../gallery/papers/eurosys-2026-ldc.md#f1)<br>[F1 · 完整图与署名](../gallery/papers/eurosys-2026-ldc.md#f1) · [与 F4 对读](#cache-placement) | 副本边界不等于网络布线；F4 再标具体读写路径。 |
 
 <a id="browse-flow"></a>
 ### 流水线与跨层数据流
@@ -235,6 +236,12 @@ F9 回答执行顺序，F10 回答实现连接；`wait_until` 为假时 F9 保�
 
 <a id="cache-placement"></a>
 ## 7. 缓存分层：逻辑池与物理落点分开
+
+[![LDC F1：独立缓存与经 RDMA 访问的逻辑缓存池，保留三个副本的边界](../gallery/assets/eurosys-2026-ldc-F1-fb0a7d432fae664f.png)](../gallery/papers/eurosys-2026-ldc.md#f1)
+
+*既有原图 · EuroSys 2026，18 页作者固定 Git 稿，物理 p2 · CC BY 4.0 · [完整署名、来源与裁切说明](../gallery/papers/eurosys-2026-ldc.md#f1)。*
+
+**借鉴标注：** F1 用副本外框保留缓存与磁盘的部署边界，RDMA 标记跨副本访问关系；下方 F4 再用图例和对象名 A／E／F 区分一次读写的路径。画自己的图时，把“资源连接”与“本次传输”分开标注；橙色逻辑池不能读成单台硬件，RDMA 虚线也没有给出网卡、交换机或端口布线，不能据它推断物理网络拓扑。
 
 [![LDC F4：三个副本上的本地读、RDMA 读与主缓存／tiny queue 写路径](../gallery/assets/eurosys-2026-ldc-F4-22562e616ccd60b3.png)](../gallery/papers/eurosys-2026-ldc.md#f4)
 
