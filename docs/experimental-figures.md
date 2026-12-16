@@ -695,6 +695,8 @@ CPU 面板的 ref 对应 Sodor 参考 RTL，HLS 面板对应 Bambu 生成的参�
 
 </details>
 
+[先看共享结构：ReDON F5 的组内与跨层两面板](design-figures.md#parameter-sharing)，结构中的参数减少不直接证明本图的准确率收益。
+
 <a id="fix-f8"></a>
 ## 原图卡：同图中的柱，是否都完成了同一任务？
 
