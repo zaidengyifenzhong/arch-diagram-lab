@@ -723,6 +723,25 @@
       "dpi": 360,
       "license": "CC-BY-4.0",
       "review": "Exact local 16-page author proceedings PDF SHA-256 matches source record. Rechecked p1 visible CC BY 4.0, DOI and three authors; p4 full page, F4 caption and section 3.2.2. Complete workload groups, Avg., six policy/interval hatches, three component colors, 1.0 baseline and truncated y-axis preserved. Caption, F5 and prose excluded. No figure-specific third-party credit or exception found; Nomad/Memtis evaluated by these authors in Championship four-host CXL-DSM simulation. Not measured hardware time or a 100-percent stacked chart. Final crop visually inspected."
+    },
+    {
+      "id": "socc-2025-hmfs-f11",
+      "source_id": "socc-2025-hmfs",
+      "figure": "F11",
+      "physical_page": 10,
+      "asset": "assets/socc-2025-hmfs-F11.png",
+      "sha256": "ceedfb54443b862f9614e49f32574b56a870695d42ae6ef9e6b39743c5b133ea",
+      "width": 2250,
+      "height": 606,
+      "crop_box_pdf_points": [
+        118,
+        82,
+        493,
+        183
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact local 14-page proceedings PDF hash matches existing source; rechecked p1 CC BY 4.0, authors and DOI. Reviewed physical p10 F11 full page, caption and section 5.6, and p8 section 5.1 measurement setup. All three panels, shared six-system legend, axes and markers retained; F12 and prose excluded. No figure-specific third-party credit or exception found. Authors measured aggregate mdtest throughput with increasing clients in a shared directory; not simulation, server-count scaling, fixed-total-work scaling or a time series. Final full crop visually reviewed."
     }
   ],
   "sources": {

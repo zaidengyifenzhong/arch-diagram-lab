@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **38 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **39 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -56,6 +56,7 @@
 | **平均更低，中位数也更低吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F12.png" alt="CREST F12：相同工作负载与协调者数量下的平均时延和 P50" width="260">](../experimental/assets/asplos-2026-crest-F12.png)<br>[读法](#crest-f12) · [署名](../experimental/README.md#crest-f12) | 上下按负载配对；不同统计量不是不同重复试验。 |
 | **中位数低，尾部也低吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F13.png" alt="CREST F13：240 个协调者下各负载的 P99 与 P99.9" width="260">](../experimental/assets/asplos-2026-crest-F13.png)<br>[读法](#crest-f13) · [署名](../experimental/README.md#crest-f13) | 同配置再看尾部分位数；不是完整 CDF。 |
 | **同图两个面板用了同一种评估吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F14.png" alt="LDC F14：实测吞吐与模拟 CSF，各自保留基线和单位" width="260">](../experimental/assets/eurosys-2026-ldc-F14.png)<br>[读法](#ldc-f14) · [署名](../experimental/README.md#ldc-f14) | 不把实测与模拟的不同指标拼成配对样本。 |
+| **更多客户端为何不再增加吞吐？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F11.png" alt="HMFS F11：共享目录中 create、delete、stat 随客户端数变化的吞吐" width="260">](../experimental/assets/socc-2025-hmfs-F11.png)<br>[读法](#hmfs-f11) · [署名](../experimental/README.md#hmfs-f11) | 固定服务器配置，改变并发客户端；每客户端文件量固定，总量不固定。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -98,6 +99,7 @@
 
 | 我有什么数据 | 我要回答什么／先尝试什么表达 | 可直接看原图 |
 |---|---|---|
+| 共享对象上增加并发客户端，各操作的聚合吞吐 | 操作分面，区分争用平台期与继续增长；写清服务器和总工作量 | [HMFS F11：共享目录并发](#hmfs-f11) |
 | 每个负载的执行时间及开销分解，相对自己的基线 | 共享分母保留总量变化；不把堆叠误读成各自百分比 | [PIPM F4：迁移间隔与开销](#pipm-f4) |
 | 同一输入下的目标函数与拟合输出 | 叠加曲线查看局部偏离，保留各面板输出刻度；不是累计比例 | [ReDON F4：非线性表达能力](#redon-f4) |
 | 同一应用运行中随周期变化的 IPC | 如何同时看到全程与局部？用时间序列＋范围明确的放大图，保留不同刻度 | [LoopPoint F3：全程与选中区域](#looppoint-f3) |
@@ -960,6 +962,23 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 这种画法能同时保留同一负载的成本构成和相对得失，却隐藏不迁移的绝对秒数：不同负载等高不表示同样耗时，也不能从 Avg. 反推出整个任务集的总时间。这里仅比较三个已测试间隔，不据柱形推断未测间隔的最优值。
 
 [机制对读 F6/F9：PIPM 的资源边界与实际迁移事件](design-figures.md#pipm-resource-events)
+
+<a id="hmfs-f11"></a>
+## 原图卡：增加客户端，哪个操作先不再增长？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+![HMFS F11：完整 create、delete、stat 三面板，六系统图例及客户端数和吞吐坐标](../experimental/assets/socc-2025-hmfs-F11.png)
+
+**HMFS，14 页 SoCC 2025 作者会议稿，F11，物理 p10，§5.6；设置见物理 p8 §5.1。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#hmfs-f11)。这是 Intel Optane PM 集群上的 mdtest 实测，按通用设置取三轮平均；不是模拟结果。
+
+**问题／数据 → 选图：** 同一共享目录上逐步增加客户端，把 create、delete、stat 分成三面板，用相同图例保持系统身份。横轴是客户端数，纵轴是聚合 Op/s；三个面板纵轴范围不同，不按线条像素高度比较吞吐。每客户端处理 100 万个不同文件，通常保持一个请求在途，所以既不是固定总工作量的强扩展，也不是指定外部到达率的负载扫描。
+
+分布式系统沿用单 NUMA 节点、36 worker 的单元数据服务器配置；Ext4-DAX 是同 NUMA 节点内、不经过网络的本地对照。HMFS 的 create／delete 曲线分别在约 1.2／2.3 Mops/s 附近变平，而 stat 继续上升；正文将前两者限制归因于共享目录元数据的更新与持久化争用。HMFS-Batch 每次最多合并四个请求，把多次更新摊到一次 CAS／flush，提供相关机制对照，但不能据曲线独立分离锁、缓存行和持久化各自的耗时。
+
+只在已测客户端范围内讨论平台期，不从最后一点外推更多客户端的吞吐或精确临界点；线连接的是不同并发配置，并非一次运行的时间序列。
+
+[机制 F5：创建文件的更新与提交路径](../gallery/papers/socc-2025-hmfs.md#f5) · [F9：增加服务器数或数据量是另一种扩展实验](#hmfs-f9)
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

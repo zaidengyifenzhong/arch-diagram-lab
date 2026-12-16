@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、38 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、39 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -488,3 +488,18 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 [原文物理 p4](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=4) · [读图卡](../docs/experimental-figures.md#pipm-f4)
 
 ![PIPM F4 完整实验图](assets/asplos-2026-pipm-F4.png)
+
+<a id="hmfs-f11"></a>
+## HMFS F11：共享目录中的并发客户端扩展
+
+署名：Wenhao Lv, Hao Guo, Qing Wang, Youyou Lu, Jiwu Shu. *Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing*. SoCC 2025，DOI 10.1145/3772052.3772237。14 页作者会议稿。
+
+[精确作者 Git PDF](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf)；Git blob `a49547cfe340c49fc6ad139a4c152bf3d96ab138`，1120816 字节，SHA-256 `8ad56c6daa64712f821649fb456ac6c4a371aa8b83dceb910f5112a9b96260b5`。
+
+许可：首页印刷 CC BY 4.0，©2025 owner/authors。[许可全文](https://creativecommons.org/licenses/by/4.0/)。本轮复核首页、物理 p10 整页 F11、图注及 §5.6、p8 §5.1；未见单图第三方署名或许可例外。比较系统的数据由本论文作者测量，并非复制其他论文图。
+
+修改：完整保留三个面板、共享图例、坐标及全部曲线标记；排除 F12、图注和正文，432 dpi 裁切栅格化，不重绘、不改色。裁框及 PNG 哈希见[清单](figures.json)。
+
+[原文物理 p10](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=10) · [读图卡](../docs/experimental-figures.md#hmfs-f11)
+
+![HMFS F11 完整实验图](assets/socc-2025-hmfs-F11.png)
