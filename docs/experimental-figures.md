@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **28 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F8/F9/F10、XTRA F9/F10、vCXLGen F11/F12/F13、Assassyn F16/F17、ReDON F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **29 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F8/F9/F10、XTRA F9/F10、vCXLGen F11/F12/F13、Assassyn F16/F17、ReDON F9/F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／213 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -76,6 +76,7 @@
 | **加速值得增加面积吗？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F17.png" alt="Assassyn F17：逐负载性能收益与配置面积组成、总面积倍数" width="260">](../experimental/assets/isca-2025-assassyn-F17.png)<br>[读法](#assassyn-f17) · [署名](../experimental/README.md#assassyn-f17) | **参数更少，准确率怎样变？**<br>[<img src="../experimental/assets/todaes-2026-redon-F11.png" alt="ReDON F11：分组配置的参数数量与训练、测试准确率双轴对照" width="260">](../experimental/assets/todaes-2026-redon-F11.png)<br>[读法](#redon-f11) · [署名](../experimental/README.md#redon-f11) |
 | **每秒模拟多少目标周期？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F16.png" alt="Assassyn F16：CPU 与 HLS 模拟器吞吐，对数刻度和超轴读数" width="260">](../experimental/assets/isca-2025-assassyn-F16.png)<br>[读法](#assassyn-f16) · [署名](../experimental/README.md#assassyn-f16) | **验证本身花多少内存与时间？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F11.png" alt="vCXLGen F11：验证内存 GB 与时间分钟，保留 OOM 和估计标记" width="260">](../experimental/assets/asplos-2026-vcxlgen-F11.png)<br>[读法](#vcxlgen-f11) · [署名](../experimental/README.md#vcxlgen-f11) |
 | **均值之外，要不要画运行波动？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F10.png" alt="Fix F10：五次运行的平均编译时间与标准差" width="260">](../experimental/assets/eurosys-2026-fix-F10.png)<br>[读法](#fix-f10) · [署名](../experimental/README.md#fix-f10) | 标明重复次数及误差条定义，不把标准差叫置信区间。 |
+| **参数预算相近，层配置仍重要吗？**<br>[<img src="../experimental/assets/todaes-2026-redon-F9.png" alt="ReDON F9：强度与相位调制的参数数目和训练准确率" width="260">](../experimental/assets/todaes-2026-redon-F9.png)<br>[读法](#redon-f9) · [署名](../experimental/README.md#redon-f9) | 同一列对应同一层配置；参数个数不是物理存储字节。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -102,6 +103,7 @@
 | 主机数增加且每主机数据量固定 | 扩展时总负载是否也变？同系统连线、工作负载分面并标总量规则 | [XTRA F10：主机规模](#xtra-f10) |
 | 扩服务器与扩数据集的两组测量 | 是资源扩展还是数据规模？不同横轴分面 | [HMFS F9：两种扩展性](#hmfs-f9) |
 | 按时延区间分类的事务累积周期 | 分桶贡献而非概率？标明累积量、参照和区间阈值 | [vCXLGen F13：LLC 周期分桶](#vcxlgen-f13) |
+| 层选择的参数量与训练准确率 | 固定配置列对齐两种量纲；同参数预算内找质量差异 | [ReDON F9：调制层选择](#redon-f9) |
 | 分组配置的参数量与训练／测试准确率 | 两种单位怎样同图对照？先认双轴与对数刻度 | [ReDON F11：参数共享取舍](#redon-f11) |
 | 同一设计配置的性能与硬件成本 | 收益是否值得成本？性能分组，成本组成与总量分开标注 | [Assassyn F17：CPU 配置取舍](#assassyn-f17) |
 | 带阶段缺失标注的多系统执行时间 | 较短是否因为少计了工作？保留完成范围与缺测说明 | [Fix F8：完整任务与 map-only](#fix-f8) |
@@ -761,6 +763,27 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 </details>
 
 [对读 F3：先定位共享点，再判断 F10 的规模证据](design-figures.md#xtra-structure-scaling)
+
+<a id="redon-f9"></a>
+## 原图卡：参数数量相近，层配置仍重要吗？
+
+**可直接看原图** · [返回选图索引](#按问题选图)
+
+![ReDON F9：完整强度／相位面板，左轴参数数量、右轴训练准确率、i 与 j 层配置](../experimental/assets/todaes-2026-redon-F9.png)
+
+**ReDON，18 页作者托管 ACM TODAES 稿，F9，物理 p11；§4.2.3 见 p10–11。** [精确来源与署名](../experimental/README.md#redon-f9)。沿用带出版字段占位符的此稿，不混用 arXiv。上排 Intensity、下排 Phase；横向按感测层 i 分组，j 标签标被调制的层集合，不是执行时间。
+
+**先问：** 同一 i 组内，参数柱一样高，训练准确率也必须一样吗？
+
+<details><summary>固定配置列，再在同一预算内比较</summary>
+
+不必须。每列的柱和线点对应同一 i→j 配置：左轴是参数个数，右轴是训练准确率（%），不是同一单位。比如 Phase 的 i=1 组内可先比较 j=1 与 j=5，参数柱相同而准确率不同；这说明在本次探索中，选择哪些层也影响表达能力，不能只按参数个数排序质量。蓝色标记是图注指出的不同被调制层数量下的优选设置，不是置信区间或普遍最优证明。
+
+**问题／数据 → 选图：** 每个候选配置同时有成本代理量与质量指标时，保持配置列对齐、明确双轴；若关注相同预算，先在等高参数柱间比较质量。参数数量不是 SRAM 字节、总面积或实测能耗，训练准确率也不是测试泛化保证；上下面板不能只看线的像素高度而忽略刻度。若要作部署决策，还需具体精度、存储实现和测试数据证据。
+
+</details>
+
+[对照 F11：固定层设置后改变参数共享粒度](#redon-f11) · [原图 F2：算子到器件的对应](../gallery/papers/todaes-2026-redon.md#f2)
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

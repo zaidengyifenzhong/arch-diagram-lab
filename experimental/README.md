@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、28 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、29 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -353,3 +353,18 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 [原文物理 p12](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=12) · [读图卡](../docs/experimental-figures.md#xtra-f10)
 
 ![XTRA F10 完整实验原图](assets/sosp-2026-xtra-F10.png)
+
+<a id="redon-f9"></a>
+## ReDON F9：参数预算与调制层选择
+
+署名：Ziang Yin, Qi Jing, Raktim Sarma, Zhaoran Rena Huang, Yu Yao, Jiaqi Gu. *ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity*. DOI 10.1145/3840398。18 页作者托管 ACM TODAES 稿（2026年8月，仍有出版字段占位符），不是 arXiv 版。
+
+[精确作者 PDF](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf)；Git blob `783f30764d3fb3da83fd5ed28996beb2ecc22c82`，3902637 字节，SHA-256 `fd66071bbd88a0cb536552c8330f371b40377bc49d970b33f707ef826e97af69`。
+
+许可：首页印刷 CC BY 4.0，©2026 owner/authors。[许可全文](https://creativecommons.org/licenses/by/4.0/)。本轮查看首页、p11 整页 F9、图注及 §4.2.3，未见单图第三方署名或例外。
+
+修改：完整保留上下两面板、双轴、图例、全部层标签与蓝色标记，排除 F10、图注和正文；432 dpi 栅格化，未重绘或改色。裁框及图片哈希见[清单](figures.json)。
+
+[原文物理 p11](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=11) · [读图卡](../docs/experimental-figures.md#redon-f9)
+
+![ReDON F9 完整实验图](assets/todaes-2026-redon-F9.png)

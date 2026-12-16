@@ -533,6 +533,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact 17-page author Git PDF SHA-256 and blob matched. Printed p1 CC BY 4.0, p12 full page, Figure 10 caption and section 5.4, and full crop visually checked. All three panels, legend, axes, units and labels retained; Figure 11 and prose excluded. No figure-specific third-party credits or exceptions found. Hosts and aggregate data volume increase together; not fixed-total-work strong scaling, not measured on eight physical CXL3 hosts."
+    },
+    {
+      "id": "todaes-2026-redon-f9",
+      "source_id": "todaes-2026-redon",
+      "figure": "F9",
+      "physical_page": 11,
+      "asset": "assets/todaes-2026-redon-F9.png",
+      "sha256": "88cc8d5e1ab49caeed71f05806b848763500af38d5d9b74c19f34b5f7d3cdb5d",
+      "width": 2406,
+      "height": 594,
+      "crop_box_pdf_points": [
+        44,
+        82,
+        445,
+        181
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact 18-page author journal PDF hash matched; p1 visible CC BY 4.0 and DOI, full p11, F9 caption and section 4.2.3 p10-11 inspected. Complete intensity/phase panels, both axes, layer indices, legend and blue highlights retained. F10, caption and prose excluded. No figure-specific third-party credit or exception found. Training accuracy vs parameter count across layer choices, not measured chip power or test accuracy."
     }
   ],
   "sources": {
@@ -752,7 +771,7 @@
       "bytes": 3902637,
       "sha256": "fd66071bbd88a0cb536552c8330f371b40377bc49d970b33f707ef826e97af69",
       "license_evidence": "Visible CC BY 4.0 notice and author copyright on physical page 1.",
-      "modifications": "Complete F11 cropped and rasterized at 432 dpi; caption and prose excluded; no redrawing or recoloring.",
+      "modifications": "Complete figures cropped and rasterized at 432 dpi; captions and prose excluded; no redrawing or recoloring.",
       "provenance_type": "pdf_crop"
     }
   }
