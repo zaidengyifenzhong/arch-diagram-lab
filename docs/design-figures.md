@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 19 个案例、27 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
+先选读者要追踪的对象，再决定框和箭头。下面 20 个案例、28 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -65,6 +65,8 @@
 | **目录枚举怎样重叠请求与读取？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F6-3b57a34746c5213a.png" alt="HMFS F6：五种配置的请求、PM 与 DRAM 读取时序" width="240">](../gallery/papers/socc-2025-hmfs.md#f6)<br>[HMFS F6 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f6) · [读法](#directory-listing-timeline) | 同文 F3 定位资源，F6 展开时序；横轴没有实测刻度。 |
 
 | **内存块满了以后归谁管？**<br>[<img src="../gallery/assets/asplos-2026-cxlalloc-F4-65ce4d6ec2841890.png" alt="Cxlalloc F4：TL sized 按 full 与 remote 条件进入 Detached 或 Disowned" width="240">](../gallery/papers/asplos-2026-cxlalloc.md#f4)<br>[Cxlalloc F4 · 完整图与署名](../gallery/papers/asplos-2026-cxlalloc.md#f4) · [读法](#allocator-lifecycle) | 状态框描述管理状态，边标签同时写触发操作和条件；不是物理搬运路线。 |
+| **初始尝试失败后，进入哪一批并行补救？**<br>[<img src="../gallery/assets/arxiv-2507.00254v3-bpsf-F4-919d277f6fa24f4c.png" alt="BP-SF F4：初始 BP 成功直接返回，失败后并行探索修改校验子" width="240">](../gallery/papers/hpca-2026-bpsf.md#f4)<br>[BP-SF F4 · 完整图与署名](../gallery/papers/hpca-2026-bpsf.md#f4) · [读法](#success-and-fallback) | 两个判定点界定初始尝试与并行补救；分支长短不表示耗时。 |
+
 
 <a id="browse-simulation"></a>
 ### 仿真工具与执行工作流
@@ -455,3 +457,17 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 **读图边界：** 状态向量表示被模拟的量子状态，内存与向量寄存器属于执行模拟器的 ARM 宿主；方格不是量子处理器，箭头也不是物理互连拓扑或测得的传输时间。代码对应另看 [F3](../gallery/papers/ipdps2026-vla-quantum.md#f3)；[F5](../gallery/papers/ipdps2026-vla-quantum.md#f5)是另一布局方案，不能接成同一次加载的下一步。
 
 [返回缩略图](#browse-flow) · [沿同名数据跨图追踪](tracing-data-across-figures.md)
+
+
+<a id="success-and-fallback"></a>
+## 20. 直接返回与失败后补救：把分支条件留在图上
+
+[![BP-SF F4：两次成功判定区分初始 BP 与失败后的并行校验子翻转尝试](../gallery/assets/arxiv-2507.00254v3-bpsf-F4-919d277f6fa24f4c.png)](../gallery/papers/hpca-2026-bpsf.md#f4)
+
+*固定样本既有原图 · arXiv:2507.00254v3，物理 p5 · CC BY 4.0 · [署名、精确版本与裁切说明](../gallery/papers/hpca-2026-bpsf.md#f4) · [原文页](https://arxiv.org/pdf/2507.00254v3#page=5) · [§IV／Algorithm 1](https://arxiv.org/html/2507.00254v3#S4)。不将此版图号冒充其他版本。*
+
+**借鉴画法：** 用 `success?` 的 Y/N 将初始 BP 的直接返回与失败后的修改校验子分开，再用 `parallel` 框和 `any success?` 标出这一批补救尝试的边界，分别通向还原输出或 Fail。
+
+**不能证明：** 这是简化算法流程，不是硬件时序或实测快慢路径，不能从箭头长度推出耗时、从并行框推出实际处理器数量，也不表示失败后必然恢复成功。
+
+[返回缩略图](#browse-state)

@@ -76,7 +76,7 @@ def check():
         'browse-structure': ('asplos-2026-pipm-F6', 'eurosys-2026-ldc-F4', 'socc-2025-hmfs-F3', 'sosp-2026-xtra-F3', 'isca-2025-assassyn-F10', 'eurosys-2026-ldc-F1'),
         'browse-flow': ('isca-2026-dicephy-F4', 'todaes-2026-redon-F2', 'ics-2025-fused3s-F2', 'ipdps2026-vla-quantum-F4'),
         'browse-software': ('eurosys-2026-fix-F5',),
-        'browse-state': ('asplos-2026-vcxlgen-F4', 'micro-2025-lvm-F8', 'asplos-2026-crest-F7', 'socc-2025-hmfs-F6', 'asplos-2026-vcxlgen-F6', 'asplos-2026-pipm-F9', 'asplos-2026-cxlalloc-F4'),
+        'browse-state': ('asplos-2026-vcxlgen-F4', 'micro-2025-lvm-F8', 'asplos-2026-crest-F7', 'socc-2025-hmfs-F6', 'asplos-2026-vcxlgen-F6', 'asplos-2026-pipm-F9', 'asplos-2026-cxlalloc-F4', 'arxiv-2507.00254v3-bpsf-F4'),
         'browse-simulation': ('taco-2026-looppoint-F2', 'isca-2025-assassyn-F9', 'asplos-2025-virtuoso-F4', 'asplos-2025-virtuoso-F5', 'micro-2025-omnisim-F2', 'micro-2025-omnisim-F7'),
     }
     browse = design.split('<a id="browse-design"></a>')[1].split('按名称找：')[0]
@@ -94,10 +94,10 @@ def check():
         assert f']({src})' in design, 'Thumbnail must reuse a full card image'
         with Image.open(dest) as im:
             im.verify()
-    assert len(re.findall(r'!\[', design)) == 27
+    assert len(re.findall(r'!\[', design)) == 28
     assert len(re.findall(r'^## \d+\.', exp, re.M)) == 7
-    assert len(re.findall(r'^## \d+\.', design, re.M)) == 19
-    print(f'Reading tracks: {links} local links/anchors valid; {len(figures)} experimental images + 7 source-only cases; 27 published-image design cards across 19 cases; 27 decodable linked thumbnails.')
+    assert len(re.findall(r'^## \d+\.', design, re.M)) == 20
+    print(f'Reading tracks: {links} local links/anchors valid; {len(figures)} experimental images + 7 source-only cases; 28 published-image design cards across 20 cases; 28 decodable linked thumbnails.')
 
 
 if __name__ == '__main__':
