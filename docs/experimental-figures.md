@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **30 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F2/F9/F10、Fix F7/F8/F9/F10、XTRA F9/F10、vCXLGen F11/F12/F13、Assassyn F16/F17、ReDON F9/F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **31 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F14/F15、Fused3S F5/F7/F8、LDC F8/F10、HMFS F2/F9/F10、Fix F7/F8/F9/F10、XTRA F9/F10、vCXLGen F11/F12/F13、Assassyn F16/F17、ReDON F9/F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／213 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -48,6 +48,7 @@
 | **达到相同吞吐，需要多少缓存？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F10.png" alt="LDC F10：OrigCache 容量曲线与 LDC 固定容量的吞吐目标" width="260">](../experimental/assets/eurosys-2026-ldc-F10.png)<br>[读法](#ldc-f10) · [署名](../experimental/README.md#ldc-f10) | **扩服务器，还是扩数据量？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F9.png" alt="HMFS F9：服务器数量与文件总量两种扩展性" width="260">](../experimental/assets/socc-2025-hmfs-F9.png)<br>[读法](#hmfs-f9) · [署名](../experimental/README.md#hmfs-f9) |
 | **吞吐与 P99 怎样同时变化？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F9.png" alt="XTRA F9：三个工作负载条件扫描下的吞吐和 P99" width="260">](../experimental/assets/sosp-2026-xtra-F9.png)<br>[读法](#xtra-f9) · [署名](../experimental/README.md#xtra-f9) | **绝对耗时下降，比值也一定下降吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F9.png" alt="Fix F9：同一扇出扫描的对数执行时间和相对 Fixpoint 的 slowdown" width="260">](../experimental/assets/eurosys-2026-fix-F9.png)<br>[读法](#fix-f9) · [署名](../experimental/README.md#fix-f9) |
 | **增加主机，吞吐为何反而下降？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F10.png" alt="XTRA F10：主机与总数据量同时增加的吞吐曲线" width="260">](../experimental/assets/sosp-2026-xtra-F10.png)<br>[读法](#xtra-f10) · [署名](../experimental/README.md#xtra-f10) | 分清每主机固定数据量与固定总负载；不外推未测规模。 |
+| **换一个输入，策略仍比基线快吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F5.png" alt="Fused3S F5：各单图数据集在 H100 与 A30 上相对 DF-GNN_tiling 的 kernel 加速比" width="260">](../experimental/assets/ics-2025-fused3s-F5.png)<br>[读法](#fused3s-f5) · [署名](../experimental/README.md#fused3s-f5) | 对数轴的 1× 线给出逐输入参照；离散图数据集不是连续阈值扫描。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -105,6 +106,7 @@
 | 扩服务器与扩数据集的两组测量 | 是资源扩展还是数据规模？不同横轴分面 | [HMFS F9：两种扩展性](#hmfs-f9) |
 | 按时延区间分类的事务累积周期 | 分桶贡献而非概率？标明累积量、参照和区间阈值 | [vCXLGen F13：LLC 周期分桶](#vcxlgen-f13) |
 | 层选择的参数量与训练准确率 | 固定配置列对齐两种量纲；同参数预算内找质量差异 | [ReDON F9：调制层选择](#redon-f9) |
+| 多个输入上，同一策略相对基线有快有慢 | 分组柱保留每个输入的 1× 参照；不要只展示跨输入均值 | [Fused3S F5：跨输入的基线两侧](#fused3s-f5) |
 | 同一操作总延迟及互斥开销类别 | 用堆叠柱保留总量；只把同一计时边界内的部分相加 | [HMFS F2(a)：KV 存储 + 其余开销](#hmfs-f2) |
 | 分组配置的参数量与训练／测试准确率 | 两种单位怎样同图对照？先认双轴与对数刻度 | [ReDON F11：参数共享取舍](#redon-f11) |
 | 同一设计配置的性能与硬件成本 | 收益是否值得成本？性能分组，成本组成与总量分开标注 | [Assassyn F17：CPU 配置取舍](#assassyn-f17) |
@@ -801,6 +803,21 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 保留完整 (b/c) 是为了区分两种数据：(b) 横轴文件数量，(c) 横轴文件名长度 B，纵轴均为 Op/s；它们是另行改变条件的吞吐实验，不能与 (a) 的微秒相加或直接取倒数对应。KV 占比较大也不等于删除 KV 后就能获得同等比例的端到端提速。
 
 [同文 F6：更新协议的事件顺序](../gallery/papers/socc-2025-hmfs.md#f6) · [同文 F10：规模与完成时间](#hmfs-f10)
+
+<a id="fused3s-f5"></a>
+## 原图卡：Fused3S F5——换输入后，还在基线的同一侧吗？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+![Fused3S F5 完整两面板：H100 与 A30 的单图 3S kernel 性能，保留共享图例及对数轴](../experimental/assets/ics-2025-fused3s-F5.png)
+
+**ICS 2025，15 页正式会议 Git 稿，F5 物理 p11；§4.1–4.3 见 p8–10。** [来源、署名及许可](../experimental/README.md#fused3s-f5)。这是 GPU 上的 kernel 测量，不是端到端模型推理速度。
+
+**问题／数据 → 选图：**逐输入保留分组柱和 1× 虚线，比只给几何均值更容易发现策略失效的条件。横轴是按边数递增排列的单图数据集；纵轴为同一 GPU、同一数据集上相对 DF-GNN_tiling 的加速比（基线耗时／该实现耗时），两面板均用对数刻度。H100 上 `F3S_splitR` 在 Citeseer 高于 1×，在 Blog、AmazonProducts 低于 1×；`F3S_splitC` 在这些点都高于 1×。§4.3 中两者改变 SDDMM 的 split-row／split-column 分工，SpMM 都用 split-column；可回到[机制 F3](../gallery/papers/ics-2025-fused3s.md#f3)找 warp 的责任边界。
+
+**不能推出：**这些图的节点、边数与行窗口不均衡程度同时变化，不是控制其他条件后的稀疏度扫描；只能说已测数据集落在基线哪一侧，不能在相邻类别间插值出切换阈值，也不能直接比较两块 GPU 的绝对耗时。图中 naive softmax 的较高柱不等于可无条件选它：§4.2 明示其溢出风险。完整保留 OOM 标记，但不把无结果当零；本卡关注的是有结果的柱如何跨越基线。
+
+[同文 F7：SM 活动时间](#fused3s-f7) · [同文 F8：端到端推理](#fused3s-f8)
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

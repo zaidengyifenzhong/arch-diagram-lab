@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、30 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、31 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -381,3 +381,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![HMFS F2 完整原图](assets/socc-2025-hmfs-F2.png)
 
 [读图卡](../docs/experimental-figures.md#hmfs-f2) · [原文物理 p3](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=3)
+
+<a id="fused3s-f5"></a>
+## Fused3S F5：单图输入下的 kernel 策略比较
+
+署名：Zitong Li、Aparna Chandramowlishwaran。*Fused3S: Fast Sparse Attention on Tensor Cores*，ICS 2025，DOI 10.1145/3721145.3730430。[固定会议 Git PDF](https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf)，15 页，3978590 字节；blob `1ba1d4710ea0c6500912e8eecba36230b1880e72`；SHA-256 `ae75894a4490a20d41a5d3d6132bb55c20c5dc798acf7ffafffc4dc7796c0ef8`。
+
+Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本次核对首页、p11 整页、F5 图注及 §4.1–4.3；图中及图注未见第三方署名或许可例外。数据集与对照实现的引用不被当作外来插图授权；无作者背书含义。
+
+修改：物理 p11 完整 F5，两面板及面板说明保留，主图注、相邻 F6 排除；PDF 点坐标 `[52,83,560,347]`，432 dpi，3048×1584 PNG；不重绘、不改色。完整保留共享图例、对数轴、数据集标签和 OOM。图 SHA-256 `1e244bb092a38f7e993b3f722183f6897469f399d566443f6788e3b2d0ca0b77`。本图采用上述逐图裁切参数，区别于早先 F7/F8 的裁切参数。
+
+![Fused3S F5 完整原图](assets/ics-2025-fused3s-F5.png)
+
+[读图卡](../docs/experimental-figures.md#fused3s-f5) · [原文物理 p11](https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=11)

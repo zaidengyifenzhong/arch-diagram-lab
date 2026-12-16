@@ -571,6 +571,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact 14-page author Git PDF SHA-256 and blob verified; p1 CC BY 4.0 and DOI visually inspected. Full p3, caption and section 2.3 inspected; complete F2 panels a-c, legends, units and labels retained; F1, caption and prose excluded. No figure-specific third-party credit or exception found. Panel a partitions create latency into KV store and all other overheads; b/c are separate throughput experiments, not additive latency stages."
+    },
+    {
+      "id": "ics-2025-fused3s-f5",
+      "source_id": "ics-2025-fused3s",
+      "figure": "F5",
+      "physical_page": 11,
+      "asset": "assets/ics-2025-fused3s-F5.png",
+      "sha256": "1e244bb092a38f7e993b3f722183f6897469f399d566443f6788e3b2d0ca0b77",
+      "width": 3048,
+      "height": 1584,
+      "crop_box_pdf_points": [
+        52,
+        83,
+        560,
+        347
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact 15-page conference Git PDF SHA-256 and blob matched; p1 CC BY 4.0, full p11 and sections 4.1-4.3 inspected. Complete H100/A30 panels, shared legend, logarithmic axes, OOM annotations and panel captions retained; main caption and F6 excluded. No figure-specific third-party credit or exception found. Dataset categories do not constitute a single-variable sparsity sweep; naive softmax has a numerical stability limitation."
     }
   ],
   "sources": {
