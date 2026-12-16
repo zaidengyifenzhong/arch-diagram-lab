@@ -13,6 +13,8 @@
 
 [运行期间何时出现变化？](#browse-time) · [预测是否准确，参照是谁？](#browse-validation) · [输入或资源改变后，结果怎样变？](#browse-sensitivity) · [总量由什么组成，机制改变什么？](#browse-components) · [成本与效果用什么单位比较？](#browse-cost)
 
+**已想好图形？直接看原图：** [堆叠分解 · CREST F14](#crest-f14) · [时间序列 · LoopPoint F3](#looppoint-f3) · [均值＋误差条 · Fix F10](#fix-f10) · [扩展曲线 · HMFS F9](#hmfs-f9)。图卡内保留各自的单位、统计定义和控制条件。
+
 <a id="browse-time"></a>
 ### 运行期间何时出现变化？
 
