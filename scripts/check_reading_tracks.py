@@ -72,7 +72,7 @@ def check():
     assert len(thumbnail_assets) == len(set(thumbnail_assets)), 'Duplicate design thumbnail'
     assert set(thumbnail_assets) == set(full_design_assets), 'Every full design card needs a thumbnail, and vice versa'
     purpose_groups = {
-        'browse-hardware-tool': ('micro-2025-quartz-F3', 'isca-2025-assassyn-F3'),
+        'browse-hardware-tool': ('micro-2025-quartz-F3', 'isca-2025-assassyn-F3', 'isca-2026-dicephy-F1'),
         'browse-structure': ('asplos-2026-pipm-F6', 'eurosys-2026-ldc-F4', 'socc-2025-hmfs-F3', 'sosp-2026-xtra-F3', 'isca-2025-assassyn-F10', 'eurosys-2026-ldc-F1'),
         'browse-flow': ('isca-2026-dicephy-F4', 'todaes-2026-redon-F2', 'ics-2025-fused3s-F2'),
         'browse-software': ('eurosys-2026-fix-F5',),
@@ -94,10 +94,10 @@ def check():
         assert f']({src})' in design, 'Thumbnail must reuse a full card image'
         with Image.open(dest) as im:
             im.verify()
-    assert len(re.findall(r'!\[', design)) == 25
+    assert len(re.findall(r'!\[', design)) == 26
     assert len(re.findall(r'^## \d+\.', exp, re.M)) == 7
     assert len(re.findall(r'^## \d+\.', design, re.M)) == 18
-    print(f'Reading tracks: {links} local links/anchors valid; {len(figures)} experimental images + 7 source-only cases; 25 published-image design cards across 18 cases; 25 decodable linked thumbnails.')
+    print(f'Reading tracks: {links} local links/anchors valid; {len(figures)} experimental images + 7 source-only cases; 26 published-image design cards across 18 cases; 26 decodable linked thumbnails.')
 
 
 if __name__ == '__main__':

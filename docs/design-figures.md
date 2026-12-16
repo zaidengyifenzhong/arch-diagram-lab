@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 18 个案例、25 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
+先选读者要追踪的对象，再决定框和箭头。下面 18 个案例、26 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -17,6 +17,7 @@
 | 目标硬件的组件与互连 | 生成模拟器与 RTL 的工具流程 |
 |---|---|
 | [<img src="../gallery/assets/micro-2025-quartz-F3-970b96e1e742e25f.png" alt="Quartz F3：chiplet 内的 tile 与互连，局部展开 PE、Router 和 Scratchpad" width="240">](../gallery/papers/micro-2025-quartz.md#f3)<br>[Quartz F3 · p4 · 来源与许可](../gallery/papers/micro-2025-quartz.md#f3) · [读法](#hardware-vs-tool) | [<img src="../gallery/assets/isca-2025-assassyn-F3-4c249b7e781d32ba.png" alt="Assassyn F3：语言前端经编译与改写生成模拟器和 RTL 两种后端" width="240">](../gallery/papers/isca-2025-assassyn.md#f3)<br>[Assassyn F3 · p3 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f3) · [已有完整图与读法](#simulator-vs-rtl) |
+| **计算芯粒怎样接到 I/O die？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F1-d575c7e9879a13b4.png" alt="DICE PHY F1：四个 CCD 经 PHY 连接 IOD，区分芯粒内缓存与内存控制器" width="240">](../gallery/papers/isca-2026-dicephy.md#f1)<br>[F1 · p1 · 来源与许可](../gallery/papers/isca-2026-dicephy.md#f1) · [边界与数据通路对读](#chiplet-boundaries) | 先看组件归属，再从 F4 看数据与反馈；不是模拟器宿主结构。 |
 
 左图找资源归属与连通关系；右图沿 ProgIR、Sim、Impl 找表示变换和产物。两篇不是同一硬件设计，也不是同一流程的前后步骤。
 
@@ -120,6 +121,13 @@
 
 <a id="pipeline"></a>
 ## 2. Pipeline：数据与反馈不共用一个模糊箭头
+
+<a id="chiplet-boundaries"></a>
+[![DICE PHY F1：封装视图放大为 CCD、IOD、PHY 与 Mem Ctrl 的连接](../gallery/assets/isca-2026-dicephy-F1-d575c7e9879a13b4.png)](../gallery/papers/isca-2026-dicephy.md#f1)
+
+*固定样本既有原图 · arXiv:2607.24221v2，物理 p1 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/isca-2026-dicephy.md#f1) · [原文页](https://arxiv.org/pdf/2607.24221v2#page=1)。*
+
+**可借鉴的标注：** 先画封装范围，再放大 CCD 内的核心／缓存、IOD 上的 Mem Ctrl，并在两端都标 PHY，让资源归属与跨芯粒边界一眼可查。F1 的连接说明目标体系结构，不是宿主 gem5 的线程或进程；线长不表示延迟，四个 CCD 也不是性能验证。下方 F4 再展开一次传输的数据与反馈，避免在总览里堆满逐拍步骤。
 
 [![DICE PHY · ISCA 2026 / arXiv v2 F4：点击查看完整图、来源和许可](../gallery/assets/isca-2026-dicephy-F4-25eb5384717827f2.png)](../gallery/papers/isca-2026-dicephy.md#f4)
 
