@@ -550,6 +550,14 @@ SmallBank 中 Motor 在高偏斜处缺点；§5.3 报告其在 θ 超过 0.9 时
 
 </details>
 
+<details><summary>静态练习：跑通快速例子，就得到 F9(a) 的一个点了吗？</summary>
+
+不是。按作者提交 `7afcc3a73f12e3200dcc3a3f644fb7a3ca5416ce` 的 [README](https://github.com/cszjyang/xtra/blob/7afcc3a73f12e3200dcc3a3f644fb7a3ca5416ce/README.md#kick-the-tires-example)，快速例子共 240 万记录、每事务 10 次访问、5% 写；同提交的 [F9(a) 脚本](https://github.com/cszjyang/xtra/blob/7afcc3a73f12e3200dcc3a3f644fb7a3ca5416ce/scripts/fig9_ycsb.py#L25-L43)则为 8 VM × 125 万＝1000 万记录，访问次数扫描 1/3/5/7/9，50% 写。快速例子不对应其中任何一点。
+
+README 说明 `summary.csv` 每行是成功配置的吞吐与 P50/P99（分别为 txn/s、μs），可画配置扫描点，不能恢复完整 CDF；加入另测的 Motor 参考行也不证明平台相同。本段只静态读文件，未运行程序；这是核查时 `main` 的固定提交，不称为归档 `sosp26-ae`。
+
+</details>
+
 <a id="fix-f9"></a>
 ## 原图卡：绝对耗时下降，为什么相对差距仍会扩大？
 
