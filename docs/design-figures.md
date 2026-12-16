@@ -324,6 +324,8 @@ F9 回答执行顺序，F10 回答实现连接；`wait_until` 为假时 F9 保�
 
 F3 将同步元数据集中到 Coordination Directory；应用数据、索引与 redo log 则放在标为 `Non-hardware-cache-coherent memory` 的区域。主机上的版本变化分别用于识别读写冲突与过期缓存，不能把共享池一概画成由硬件保持一致的内存。这里描述目标系统的组织与访问边界，不是实验机器清单。
 
+[同文 F5：执行、验证、提交的完整机制原图](../gallery/papers/sosp-2026-xtra.md#f5)把 F3 的资源位置展开为事务事件；圆形目录槽与方形数据分开编码，图中间距不表示耗时。
+
 再看 [XTRA F9 实验原图与平台条件](experimental-figures.md#xtra-f9)：吞吐与 P99 分别回答处理能力和一个尾部分位数，P99 曲线不是 CDF。该实验在一台实体机器上用八个 VM 模拟八主机 pod，共享 CXL 2.0 设备并借助机器内一致性；不能据此称已验证实体八主机 CXL 3.0 系统，也不能从结果单独归因于目录分离。
 
 <a id="xtra-structure-scaling"></a>

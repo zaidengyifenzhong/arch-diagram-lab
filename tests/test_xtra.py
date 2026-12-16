@@ -5,7 +5,7 @@ class XTRATests(unittest.TestCase):
  def test_exact_source_and_supplemental_scope(self):
   pid='sosp-2026-xtra'
   fs=[f for f in json.loads((R/'gallery/figures.json').read_text())['items'] if f['paper_id']==pid]
-  self.assertEqual([(f['figure_number'],f['pdf_page']) for f in fs],[(3,5)])
+  self.assertEqual([(f['figure_number'],f['pdf_page']) for f in fs],[(3,5),(5,6)])
   ls={f['id']:f for f in json.loads((R/'gallery/licenses.json').read_text())['items']}
   for f in fs:
    r=ls[f['id']]
@@ -19,7 +19,7 @@ class XTRATests(unittest.TestCase):
   self.assertEqual(len(catalog),100);self.assertNotIn(pid,{p['paper_id'] for p in catalog})
   self.assertEqual(sum(p['public_gallery']['figure_count'] for p in catalog),183)
   scope=json.loads((R/'gallery/scope.json').read_text())
-  self.assertIn({'paper_id':pid,'fixed_100_sample':False,'figure_numbers':[3]},scope['supplemental_papers'])
+  self.assertIn({'paper_id':pid,'fixed_100_sample':False,'figure_numbers':[3,5]},scope['supplemental_papers'])
 
  def test_canonical_summary_link(self):
   self.assertIn('../docs/catalog-access-coverage.md#gallery-summary',(R/'catalog/README.md').read_text())

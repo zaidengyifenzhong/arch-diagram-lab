@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录51篇论文的215个非实验图示条目（213个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／32张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录51篇论文的216个非实验图示条目（214个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／33张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -4392,6 +4392,44 @@
       ],
       "dpi": 300,
       "review_note": "Exact Git blob, 1666791 bytes and PDF SHA-256 verified. First page visibly states CC BY 4.0 and DOI 10.1145/3830418.3843888. Physical page 5, Figure 3, caption, section 3 and final crop visually inspected; architecture only, no experimental panels, third-party credits or license exceptions identified in this figure. First-page artifact badges are not included. PDF not distributed."
+    },
+    {
+      "id": "sosp-2026-xtra-F5-f074d5f522d8a5eb",
+      "asset": "assets/sosp-2026-xtra-F5-f074d5f522d8a5eb.png",
+      "paper_id": "sosp-2026-xtra",
+      "paper_short": "XTRA · SOSP 2026 · 样本外补充",
+      "paper_title": "XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "事务跨主机缓存与CXL目录的执行验证提交流程",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 972,
+      "height": 296,
+      "source_url": "https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=6",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from the exact 17-page author Git PDF and rasterized at 288 dpi; all three phases, Host/CXL boundaries, transaction example and symbol legend retained; caption and surrounding prose excluded; no redrawing or recoloring.",
+      "attribution": "Zhijun Yang, Yu Hua, Ming Zhang, Menglei Chen, Xumin Chen, Aoyang Tong. XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod. SOSP 2026. DOI: https://doi.org/10.1145/3830418.3843888. Copyright 2026 held by the owner/authors. Source: https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf. Version: 17-page SOSP 2026 author-hosted PDF, Git commit 0e6058eb31c7321ad89b619a6b7bc3ff02622b8f, blob aa0c709a68468b07bcfb868ceaa3f4b4046976f0; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from the exact 17-page author Git PDF and rasterized at 288 dpi; all three phases, Host/CXL boundaries, transaction example and symbol legend retained; caption and surrounding prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "XTRA F5：执行、验证、提交三阶段与主机/CXL边界、目录槽、数据和日志。",
+      "source_note": "按 Execution、Validation、Commit 追踪一次事务：圆形是 Coordination Directory 槽，菱形是一致性检查，方形是数据，六边形是 redo 日志，锁图标标明锁定与释放。§4.2 中先锁写集合对应槽并验证读集合，成功后写入并刷出 redo 日志、应用更新，最后释放锁并推进版本。Host/CXL 是位置边界，箭头是操作联系与先后，不是延迟刻度；图未展开冲突中止、重试或故障恢复的全部分支。样本外补充，不计入固定100篇。",
+      "sha256": "f074d5f522d8a5ebbb248a0eb5d99efefe19dc2a2258ab97f505c50567dfc7d6",
+      "source_pdf_sha256": "40b34fa1dd59b318df3de14a9dc97e355f928618b9fcc96b3a5a7325d89b5ddb",
+      "license_evidence_url": "https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=1",
+      "size_bytes": 75742,
+      "git_blob_sha": "8c256c4adb927baefb9432fed66a0e7d7d7ba076",
+      "source_version": "17-page SOSP 2026 author-hosted PDF, Git commit 0e6058eb31c7321ad89b619a6b7bc3ff02622b8f, blob aa0c709a68468b07bcfb868ceaa3f4b4046976f0; not asserted publisher-byte-identical",
+      "source_git_commit": "0e6058eb31c7321ad89b619a6b7bc3ff02622b8f",
+      "source_git_blob": "aa0c709a68468b07bcfb868ceaa3f4b4046976f0",
+      "crop_box_pdf_points": [
+        317,
+        69,
+        560,
+        143
+      ],
+      "dpi": 288,
+      "review_note": "Local exact 17-page PDF SHA-256 and source Git blob verified. First-page authors, DOI and printed CC BY 4.0 visually checked; physical p6 Figure 5, section 4.2, complete page and final crop inspected. Mechanism only; no experimental result panel or figure-specific third-party credit/license exception found. Artifact badges and prose excluded. PDF not distributed."
     },
     {
       "id": "asplos-2026-crest-F5-63832b623bf1967b",
