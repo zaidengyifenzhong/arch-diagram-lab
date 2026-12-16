@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **31 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F14/F15、Fused3S F5/F7/F8、LDC F8/F10、HMFS F2/F9/F10、Fix F7/F8/F9/F10、XTRA F9/F10、vCXLGen F11/F12/F13、Assassyn F16/F17、ReDON F9/F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **32 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F14/F15、Fused3S F5/F7/F8、LDC F8/F10、HMFS F2/F9/F10/F12、Fix F7/F8/F9/F10、XTRA F9/F10、vCXLGen F11/F12/F13、Assassyn F16/F17、ReDON F9/F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／213 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -48,6 +48,7 @@
 | **吞吐与 P99 怎样同时变化？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F9.png" alt="XTRA F9：三个工作负载条件扫描下的吞吐和 P99" width="260">](../experimental/assets/sosp-2026-xtra-F9.png)<br>[读法](#xtra-f9) · [署名](../experimental/README.md#xtra-f9) | **绝对耗时下降，比值也一定下降吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F9.png" alt="Fix F9：同一扇出扫描的对数执行时间和相对 Fixpoint 的 slowdown" width="260">](../experimental/assets/eurosys-2026-fix-F9.png)<br>[读法](#fix-f9) · [署名](../experimental/README.md#fix-f9) |
 | **增加主机，吞吐为何反而下降？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F10.png" alt="XTRA F10：主机与总数据量同时增加的吞吐曲线" width="260">](../experimental/assets/sosp-2026-xtra-F10.png)<br>[读法](#xtra-f10) · [署名](../experimental/README.md#xtra-f10) | 分清每主机固定数据量与固定总负载；不外推未测规模。 |
 | **换一个输入，策略仍比基线快吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F5.png" alt="Fused3S F5：各单图数据集在 H100 与 A30 上相对 DF-GNN_tiling 的 kernel 加速比" width="260">](../experimental/assets/ics-2025-fused3s-F5.png)<br>[读法](#fused3s-f5) · [署名](../experimental/README.md#fused3s-f5) | **均值接近，个例也接近吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F12.png" alt="vCXLGen F12：三套基准均值与两个代表应用，相对 MOESI 的目标运行时间" width="260">](../experimental/assets/asplos-2026-vcxlgen-F12.png)<br>[读法](#vcxlgen-f12) · [署名](../experimental/README.md#vcxlgen-f12) |
+| **同叫 rename，路径差异藏在哪里？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F12.png" alt="HMFS F12：同目录与跨目录 rename 的吞吐和单客户端时延" width="260">](../experimental/assets/socc-2025-hmfs-F12.png)<br>[读法](#hmfs-f12) · [署名](../experimental/README.md#hmfs-f12) | 按操作路径分组，不能由两组柱恢复请求分布；两面板并发条件不同。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -105,6 +106,7 @@
 | 扩服务器与扩数据集的两组测量 | 是资源扩展还是数据规模？不同横轴分面 | [HMFS F9：两种扩展性](#hmfs-f9) |
 | 按时延区间分类的事务累积周期 | 分桶贡献而非概率？标明累积量、参照和区间阈值 | [vCXLGen F13：LLC 周期分桶](#vcxlgen-f13) |
 | 层选择的参数量与训练准确率 | 固定配置列对齐两种量纲；同参数预算内找质量差异 | [ReDON F9：调制层选择](#redon-f9) |
+| 同一操作的不同路径／请求类别 | 分组报告同单位结果，避免单一汇总掩盖类别差异 | [HMFS F12：同目录与跨目录 rename](#hmfs-f12) |
 | 多个输入上，同一策略相对基线有快有慢 | 分组柱保留每个输入的 1× 参照；不要只展示跨输入均值 | [Fused3S F5：跨输入的基线两侧](#fused3s-f5) |
 | 同一操作总延迟及互斥开销类别 | 用堆叠柱保留总量；只把同一计时边界内的部分相加 | [HMFS F2(a)：KV 存储 + 其余开销](#hmfs-f2) |
 | 分组配置的参数量与训练／测试准确率 | 两种单位怎样同图对照？先认双轴与对数刻度 | [ReDON F11：参数共享取舍](#redon-f11) |
@@ -817,6 +819,21 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 **不能推出：**这些图的节点、边数与行窗口不均衡程度同时变化，不是控制其他条件后的稀疏度扫描；只能说已测数据集落在基线哪一侧，不能在相邻类别间插值出切换阈值，也不能直接比较两块 GPU 的绝对耗时。图中 naive softmax 的较高柱不等于可无条件选它：§4.2 明示其溢出风险。完整保留 OOM 标记，但不把无结果当零；本卡关注的是有结果的柱如何跨越基线。
 
 [同文 F7：SM 活动时间](#fused3s-f7) · [同文 F8：端到端推理](#fused3s-f8)
+
+<a id="hmfs-f12"></a>
+## 原图卡：HMFS F12——同叫 rename，为什么要按路径分组？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+![HMFS F12 完整原图：五个系统的同目录及跨目录 rename，左吞吐 Op/s，右时延 μs](../experimental/assets/socc-2025-hmfs-F12.png)
+
+**SoCC 2025，14 页作者会议稿，F12 物理 p10，§5.7 p10–11。** [精确来源、署名与许可](../experimental/README.md#hmfs-f12)。本图是系统测量；Ext4-DAX 是本地文件系统对照，不是另一个分布式 HMFS 配置。
+
+**问题／数据 → 选图：**同一操作名称可能包含不同路径。将 Intra-dir 与 Inter-dir 分组，读者能看到 HMFS 的跨目录吞吐更低、时延更高；若只给混合结果，就无法判断差异来自哪一类。左轴为 Op/s，72 个客户端各重命名 100 万文件；右轴为 μs，单客户端测量。每种纹理／颜色对应同一个系统，但两个面板不是同一并发条件，不能把时延的倒数当左边吞吐。
+
+§5.7 解释跨目录需要新的间接元数据对象并更新目标目录链表；源、目标目录位于不同服务器时还需要两阶段提交。本图没有再按是否跨服务器分层，不能据两组柱分离各机制的代价，或反推出实际请求混合比例。它是按操作路径的分组结果，**不是 CDF、尾部或逐请求离散度**；也没有一个可供还原分布的“所有 rename 平均值”。
+
+[同文 F3：元数据服务的位置](../gallery/papers/socc-2025-hmfs.md#f3) · [F5 是 create，不能替代 rename 流程](../gallery/papers/socc-2025-hmfs.md#f5)
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习
