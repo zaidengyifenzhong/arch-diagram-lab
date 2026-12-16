@@ -85,6 +85,12 @@ def check():
         section = browse.split(f'<a id="{fragment}"></a>')[1].split('<a id=')[0]
         assert section.count('<img ') == len(assets)
         assert all(f'/assets/{asset}-' in section for asset in assets)
+        rows = section.splitlines()
+        header = rows.index('|---|---|')
+        last_image = max(i for i, row in enumerate(rows) if '<img ' in row)
+        assert all(row.startswith('| ') and row.endswith(' |')
+                   for row in rows[header + 1:last_image + 1]), 'Design thumbnails must remain in one Markdown table'
+
 
     from PIL import Image
     for src, alt, width in thumbnails:
