@@ -1,6 +1,8 @@
 """Validate the independent experimental image collection, never gallery counts."""
 import hashlib
 import json
+import re
+from urllib.parse import urlsplit
 from pathlib import Path
 from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +16,9 @@ def check():
         for key in ('authors', 'version', 'doi', 'url', 'git_blob', 'bytes', 'sha256', 'license_evidence', 'modifications'):
             assert source[key], key
         assert len(source['sha256']) == 64 and len(source['git_blob']) == 40
+    readme = (folder / 'README.md').read_text()
+    # Bind each public source-page link to the section containing its image.
+    sections = re.split(r'^## ', readme, flags=re.M)
     seen = set()
     paths = set()
     for f in data['figures']:
@@ -31,7 +36,14 @@ def check():
         assert f['physical_page'] > 0 and f['dpi'] > 0
         x0, y0, x1, y1 = f['crop_box_pdf_points']
         assert 0 <= x0 < x1 and 0 <= y0 < y1
-        assert f['asset'] in (folder / 'README.md').read_text()
+        image_pattern = r'!\[[^\]]*\]\(' + re.escape(f['asset']) + r'\)'
+        cards = [section for section in sections if re.search(image_pattern, section)]
+        assert len(cards) == 1, f"{f['id']}: expected one public image section"
+        urls = re.findall(r'\]\((https://[^)]+)\)', cards[0])
+        page_links = [url for url in urls if urlsplit(url).fragment.startswith('page=')]
+        assert page_links and all(
+            urlsplit(url).fragment == f"page={f['physical_page']}" for url in page_links
+        ), f"{f['id']}: public source page must match physical_page"
     assert paths == set((folder / 'assets').glob('*.png'))
     print(f'Experimental gallery: {len(seen)} images; hashes, decode, dimensions, attribution and isolated asset paths valid.')
 
