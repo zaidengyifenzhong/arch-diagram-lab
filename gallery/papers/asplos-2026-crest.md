@@ -28,6 +28,8 @@
 
 ## F6
 
+[对读 F6/F7：先画状态，再画事件](../../docs/design-figures.md#cell-conflict)
+
 **非实验图 · 记录头与 cell 的元数据布局**
 
 ![CREST F6，作者Git版物理p6：把 F5 的记录放大：记录头含 TableId、Key、Lock 和 EN Array；Lock 聚合各 cell 的锁位，EN Array 汇集各 cell 的 epoch number。每个 cell 自身含 EN、提交时间戳 TScommit 与值；结合 §4.1–4.2，版本和值在 cacheline 内协同访问，记录头的汇集元数据支持多 cell 锁定与验证。图中字段宽度标签是布局信息，不是耗时。](../assets/asplos-2026-crest-F6-076281c78a2ca002.png)

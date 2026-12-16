@@ -118,8 +118,8 @@ class DesignSelectionTests(unittest.TestCase):
         data = load_access()
         groups = design_links(data)
         rows = [row for group in groups.values() for row in group]
-        self.assertEqual(len(rows), 32)
-        self.assertEqual(len({f['id'] for f, _, _ in rows}), 32)
+        self.assertEqual(len(rows), 33)
+        self.assertEqual(len({f['id'] for f, _, _ in rows}), 33)
         rendered = render().split('<a id="design-by-object"></a>')[1].split('<a id="experimental-by-object"></a>')[0]
         self.assertEqual(rendered.count('<img '), len(groups))
         for f, target, fixed in rows:
