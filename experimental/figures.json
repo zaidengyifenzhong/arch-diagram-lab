@@ -742,6 +742,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact local 14-page proceedings PDF hash matches existing source; rechecked p1 CC BY 4.0, authors and DOI. Reviewed physical p10 F11 full page, caption and section 5.6, and p8 section 5.1 measurement setup. All three panels, shared six-system legend, axes and markers retained; F12 and prose excluded. No figure-specific third-party credit or exception found. Authors measured aggregate mdtest throughput with increasing clients in a shared directory; not simulation, server-count scaling, fixed-total-work scaling or a time series. Final full crop visually reviewed."
+    },
+    {
+      "id": "isca-2025-assassyn-f11",
+      "source_id": "isca-2025-assassyn",
+      "figure": "F11",
+      "physical_page": 9,
+      "asset": "assets/isca-2025-assassyn-F11.png",
+      "sha256": "b875e5afba148d50d895b532169b52922bf8d29c1ce6c1d1623cc51feed677bd",
+      "width": 1122,
+      "height": 678,
+      "crop_box_pdf_points": [
+        343,
+        81,
+        530,
+        194
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact local 16-page author Git PDF hash matched. P1 CC BY 4.0, DOI and eleven authors rechecked; physical p9 F11 full page and section 6, p10 Q2 inspected. Both panels, all absolute LoC labels, hatches, legend and differing percent axes retained. Tables, caption and prose excluded. No figure-specific third-party image credit or exception found; reference implementation code counts are author evaluation data, not reproduced third-party figures. cloc-based counts with manual functional categories and stated common-module exclusions, not developer-time measurements. Final crop visually checked."
     }
   ],
   "sources": {
@@ -941,7 +960,7 @@
       "bytes": 4179633,
       "sha256": "25f4c9c011703b3bcb557a231860bedb3d9aa4c930fbe0530c7df598e0a66ee2",
       "license_evidence": "Visible CC BY 4.0 notice on physical page 1; copyright 2025 owner/authors.",
-      "modifications": "Complete F16/F17 cropped and rasterized at 432 dpi; caption and prose excluded; no redrawing or recoloring.",
+      "modifications": "Complete figures cropped and rasterized at 432 dpi; caption and prose excluded; no redrawing or recoloring.",
       "provenance_type": "pdf_crop"
     },
     "todaes-2026-redon": {

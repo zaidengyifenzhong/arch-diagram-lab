@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **39 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **40 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -88,6 +88,7 @@
 | **每秒模拟多少目标周期？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F16.png" alt="Assassyn F16：CPU 与 HLS 模拟器吞吐，对数刻度和超轴读数" width="260">](../experimental/assets/isca-2025-assassyn-F16.png)<br>[读法](#assassyn-f16) · [署名](../experimental/README.md#assassyn-f16) | **验证本身花多少内存与时间？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F11.png" alt="vCXLGen F11：验证内存 GB 与时间分钟，保留 OOM 和估计标记" width="260">](../experimental/assets/asplos-2026-vcxlgen-F11.png)<br>[读法](#vcxlgen-f11) · [署名](../experimental/README.md#vcxlgen-f11) |
 | **均值之外，要不要画运行波动？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F10.png" alt="Fix F10：五次运行的平均编译时间与标准差" width="260">](../experimental/assets/eurosys-2026-fix-F10.png)<br>[读法](#fix-f10) · [署名](../experimental/README.md#fix-f10) | 标明重复次数及误差条定义，不把标准差叫置信区间。 |
 | **参数预算相近，层配置仍重要吗？**<br>[<img src="../experimental/assets/todaes-2026-redon-F9.png" alt="ReDON F9：强度与相位调制的参数数目和训练准确率" width="260">](../experimental/assets/todaes-2026-redon-F9.png)<br>[读法](#redon-f9) · [署名](../experimental/README.md#redon-f9) | 同一列对应同一层配置；参数个数不是物理存储字节。 |
+| **更短的代码，参照和计数范围相同吗？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F11.png" alt="Assassyn F11：两组代码量对照，绝对行数、相对比例和组成" width="260">](../experimental/assets/isca-2025-assassyn-F11.png)<br>[读法](#assassyn-f11) · [署名](../experimental/README.md#assassyn-f11) | 左侧参考 RTL，右侧 HLS 输入 C；行数不是开发时间。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -99,6 +100,7 @@
 
 | 我有什么数据 | 我要回答什么／先尝试什么表达 | 可直接看原图 |
 |---|---|---|
+| 不同语言实现的代码量及组成 | 同设计配对并保留绝对行数，写明参照语言和排除项 | [Assassyn F11：表达成本代理量](#assassyn-f11) |
 | 共享对象上增加并发客户端，各操作的聚合吞吐 | 操作分面，区分争用平台期与继续增长；写清服务器和总工作量 | [HMFS F11：共享目录并发](#hmfs-f11) |
 | 每个负载的执行时间及开销分解，相对自己的基线 | 共享分母保留总量变化；不把堆叠误读成各自百分比 | [PIPM F4：迁移间隔与开销](#pipm-f4) |
 | 同一输入下的目标函数与拟合输出 | 叠加曲线查看局部偏离，保留各面板输出刻度；不是累计比例 | [ReDON F4：非线性表达能力](#redon-f4) |
@@ -979,6 +981,23 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 只在已测客户端范围内讨论平台期，不从最后一点外推更多客户端的吞吐或精确临界点；线连接的是不同并发配置，并非一次运行的时间序列。
 
 [机制 F5：创建文件的更新与提交路径](../gallery/papers/socc-2025-hmfs.md#f5) · [F9：增加服务器数或数据量是另一种扩展实验](#hmfs-f9)
+
+<a id="assassyn-f11"></a>
+## 原图卡：代码更短，究竟相对哪一种实现？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+![Assassyn F11：完整 CPU／组件和 HLS 工作负载两面板、绝对行数与 tb/top/func 分解](../experimental/assets/isca-2025-assassyn-F11.png)
+
+**Assassyn，16 页 ISCA 2025 作者固定 Git 稿，F11，物理 p9；§6 与 Q2（p10）。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#assassyn-f11)。作者用 cloc 计数，再人工划分代码功能；这是代码量评估，不是模拟硬件性能或开发者用时实验。
+
+**问题／数据 → 选图：** 对同一设计成对放置参考柱（无斜纹）与 Assassyn 柱（斜纹），按 func、top、tb 分解，并在上方标绝对行数。每组以自身参考实现的总行数为 100%；两面板刻度上限不同，不能凭像素高度跨面板比较，超出绘图区时仍应读上方总行数。
+
+左侧 cpu／sys-pe／pq 对照参考 RTL；Chipyard 相关参考设计排除了正文所述通用模块，不能当成整个仓库规模。右侧 Q2 明确与 MachSuite 的 C 代码（含测试框架）比较，**不是与生成后的 RTL 行数比较**。例如 spmv 的 85 与 186 是该组两份实现的绝对总行数；堆叠成分共用参考总行数作分母，并非分别对每个成分归一化。
+
+行数说明在这个计数范围内表达所需的代码量，不能单独证明开发更快、更容易维护或功能更完整；语言、抽象层与被排除模块都会影响结论。
+
+[工具结构 F3：高层描述生成模拟器与 RTL](../gallery/papers/isca-2025-assassyn.md#f3) · [F16：模拟速率是另一种指标](#assassyn-f16)
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

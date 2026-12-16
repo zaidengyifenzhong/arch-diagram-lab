@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、39 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、40 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -503,3 +503,18 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 [原文物理 p10](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=10) · [读图卡](../docs/experimental-figures.md#hmfs-f11)
 
 ![HMFS F11 完整实验图](assets/socc-2025-hmfs-F11.png)
+
+<a id="assassyn-f11"></a>
+## Assassyn F11：代码量、参照语言与计数边界
+
+署名：Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. *Assassyn: A Unified Abstraction for Architectural Simulation and Implementation*. ISCA 2025，DOI 10.1145/3695053.3731004。16 页作者会议稿。
+
+[精确作者 Git PDF](https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf)；Git blob `8623bdf88f94c8b9584042b4c60eb7fd713d5f9c`，4179633 字节，SHA-256 `25f4c9c011703b3bcb557a231860bedb3d9aa4c930fbe0530c7df598e0a66ee2`。
+
+许可：首页可见 CC BY 4.0，©2025 owner/authors。[许可全文](https://creativecommons.org/licenses/by/4.0/)。本轮复核首页、物理 p9 F11、图注、§6 与 p10 Q2，未见单图第三方图片署名或许可例外。图是作者统计参考实现代码量的评估，非复制第三方论文图。
+
+修改：完整保留两面板、绝对行数、相对百分比、纹理、分类与所有标签；排除邻近表格、图注与正文，432 dpi 栅格化，不重绘、不改色。裁框及 PNG 哈希见[清单](figures.json)。
+
+[原文物理 p9](https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=9) · [读图卡](../docs/experimental-figures.md#assassyn-f11)
+
+![Assassyn F11 完整实验图](assets/isca-2025-assassyn-F11.png)
