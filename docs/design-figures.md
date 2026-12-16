@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 18 个案例、26 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
+先选读者要追踪的对象，再决定框和箭头。下面 19 个案例、27 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -41,7 +41,7 @@
 | 原图 | 原图 |
 |---|---|
 | **数据与反馈走哪条路？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F4-25eb5384717827f2.png" alt="DICE PHY F4：正向数据通路与反向 ACK/NACK" width="240">](../gallery/papers/isca-2026-dicephy.md#f4)<br>[DICE PHY F4 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f4) · [读法](#pipeline) | **软件算子怎样落到光电器件？**<br>[<img src="../gallery/assets/todaes-2026-redon-F2-c604ae5143df274d.png" alt="ReDON F2：软件模型与光学传播、传感、电子调制的对应" width="240">](../gallery/papers/todaes-2026-redon.md#f2)<br>[ReDON F2 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f2) · [读法](#optical-mapping) |
-| **同一行由几个线程块负责？**<br>[<img src="../gallery/assets/ics-2025-fused3s-F2-7e2e1166c3d4aee1.png" alt="Fused3S F2：node-parallel 与 edge-parallel 数据归属" width="240">](../gallery/papers/ics-2025-fused3s.md#f2)<br>[Fused3S F2 · 完整图与署名](../gallery/papers/ics-2025-fused3s.md#f2) · [读法](#thread-block-ownership) | 先分清线程块间数据归属，再看线程块内的 warp 分工。 |
+| **同一行由几个线程块负责？**<br>[<img src="../gallery/assets/ics-2025-fused3s-F2-7e2e1166c3d4aee1.png" alt="Fused3S F2：node-parallel 与 edge-parallel 数据归属" width="240">](../gallery/papers/ics-2025-fused3s.md#f2)<br>[Fused3S F2 · 完整图与署名](../gallery/papers/ics-2025-fused3s.md#f2) · [读法](#thread-block-ownership) | **逻辑状态怎样装入宿主寄存器？**<br>[<img src="../gallery/assets/ipdps2026-vla-quantum-F4-43f0b9e0fd3d6e69.png" alt="VLA Quantum F4：交错复数状态向量从内存拆到 v0/v1" width="240">](../gallery/papers/ipdps2026-vla-quantum.md#f4)<br>[VLA Quantum F4 · 完整图与署名](../gallery/papers/ipdps2026-vla-quantum.md#f4) · [读法](#vector-register-mapping) |
 
 <a id="browse-software"></a>
 ### 软件接口与运行时
@@ -441,3 +441,17 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 **借鉴标注：** F7 用 Func Sim Threads／Perf Sim Thread 分区，再以 B／NB、暂停、查询 Q1/Q2 和恢复箭头说明接口协作；这是模拟器执行机制，不是芯片里的线程互连。它解释如何获取时序反馈，但不能当作 F2 同一输入的逐步回放，箭头长度也不代表实测延迟。
 
 [返回缩略入口](#browse-simulation) · [OmniSim 八图专题：功能输出、目标周期与宿主时间](reading-omnisim-figures.md)
+
+
+<a id="vector-register-mapping"></a>
+## 19. 逻辑状态到寄存器：同名数据跨越存储边界
+
+[![VLA Quantum F4：内存中交错的实部和虚部分别进入向量寄存器 v0 与 v1](../gallery/assets/ipdps2026-vla-quantum-F4-43f0b9e0fd3d6e69.png)](../gallery/papers/ipdps2026-vla-quantum.md#f4)
+
+*固定样本既有原图 · arXiv:2602.09604v3，物理 p4 · CC BY 4.0 · [完整署名、版本与裁切说明](../gallery/papers/ipdps2026-vla-quantum.md#f4) · [原文页](https://arxiv.org/pdf/2602.09604v3#page=4)。*
+
+**借鉴画法：** 把 `state vector in [mem]` 与 `v0`／`v1` 分区，跨区重复 `s[i].re`／`s[i].im` 等下标标签，让箭头说明同一个数据项如何从交错内存布局进入实、虚部分离的寄存器；`threadID` 标记起始地址的归属，而不是另一条硬件连线。
+
+**读图边界：** 状态向量表示被模拟的量子状态，内存与向量寄存器属于执行模拟器的 ARM 宿主；方格不是量子处理器，箭头也不是物理互连拓扑或测得的传输时间。代码对应另看 [F3](../gallery/papers/ipdps2026-vla-quantum.md#f3)；[F5](../gallery/papers/ipdps2026-vla-quantum.md#f5)是另一布局方案，不能接成同一次加载的下一步。
+
+[返回缩略图](#browse-flow) · [沿同名数据跨图追踪](tracing-data-across-figures.md)
