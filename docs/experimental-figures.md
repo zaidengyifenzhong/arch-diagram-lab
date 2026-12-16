@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **27 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F8/F9/F10、XTRA F9、vCXLGen F11/F12/F13、Assassyn F16/F17、ReDON F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **28 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F8/F9/F10、XTRA F9/F10、vCXLGen F11/F12/F13、Assassyn F16/F17、ReDON F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／213 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -47,6 +47,7 @@
 | **带宽变化，收益怎样变化？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F15.png" alt="PIPM F15：三档带宽下归一化 IPC" width="260">](../experimental/assets/asplos-2026-pipm-F15.png)<br>[读法](#pipm-f15) · [署名](../experimental/README.md#pipm-f15) | **有限容量离理想缓存还有多远？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F16.png" alt="PIPM F16：三档本地重映射缓存相对无限容量的性能" width="260">](../experimental/assets/asplos-2026-pipm-F16.png)<br>[读法](#pipm-f16) · [署名](../experimental/README.md#pipm-f16) |
 | **达到相同吞吐，需要多少缓存？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F10.png" alt="LDC F10：OrigCache 容量曲线与 LDC 固定容量的吞吐目标" width="260">](../experimental/assets/eurosys-2026-ldc-F10.png)<br>[读法](#ldc-f10) · [署名](../experimental/README.md#ldc-f10) | **扩服务器，还是扩数据量？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F9.png" alt="HMFS F9：服务器数量与文件总量两种扩展性" width="260">](../experimental/assets/socc-2025-hmfs-F9.png)<br>[读法](#hmfs-f9) · [署名](../experimental/README.md#hmfs-f9) |
 | **吞吐与 P99 怎样同时变化？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F9.png" alt="XTRA F9：三个工作负载条件扫描下的吞吐和 P99" width="260">](../experimental/assets/sosp-2026-xtra-F9.png)<br>[读法](#xtra-f9) · [署名](../experimental/README.md#xtra-f9) | **绝对耗时下降，比值也一定下降吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F9.png" alt="Fix F9：同一扇出扫描的对数执行时间和相对 Fixpoint 的 slowdown" width="260">](../experimental/assets/eurosys-2026-fix-F9.png)<br>[读法](#fix-f9) · [署名](../experimental/README.md#fix-f9) |
+| **增加主机，吞吐为何反而下降？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F10.png" alt="XTRA F10：主机与总数据量同时增加的吞吐曲线" width="260">](../experimental/assets/sosp-2026-xtra-F10.png)<br>[读法](#xtra-f10) · [署名](../experimental/README.md#xtra-f10) | 分清每主机固定数据量与固定总负载；不外推未测规模。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -98,6 +99,7 @@
 | 真机输入、模拟输出与协议检查并存 | 哪一步真的测量了图中指标？分开证据用途，不以 trace 来源代替性能校准 | [PIPM F15：证据边界](#pipm-evidence-boundary) |
 | 同一负载在多档资源配置下的结果 | 输入改变后怎样变化？按配置分组；写清理想参照 | [PIPM F15：带宽](#pipm-f15) · [F16：缓存容量](#pipm-f16) |
 | 资源扫描曲线与固定目标值 | 达到同一吞吐要多少资源？曲线与目标线求交 | [LDC F10：缓存容量需求](#ldc-f10) |
+| 主机数增加且每主机数据量固定 | 扩展时总负载是否也变？同系统连线、工作负载分面并标总量规则 | [XTRA F10：主机规模](#xtra-f10) |
 | 扩服务器与扩数据集的两组测量 | 是资源扩展还是数据规模？不同横轴分面 | [HMFS F9：两种扩展性](#hmfs-f9) |
 | 按时延区间分类的事务累积周期 | 分桶贡献而非概率？标明累积量、参照和区间阈值 | [vCXLGen F13：LLC 周期分桶](#vcxlgen-f13) |
 | 分组配置的参数量与训练／测试准确率 | 两种单位怎样同图对照？先认双轴与对数刻度 | [ReDON F11：参数共享取舍](#redon-f11) |
@@ -736,6 +738,29 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 </details>
 
 [软件接口背景](design-figures.md#software-boundaries) · [已有 Fix F7：单次调用与整链计时范围](#fix-f7)
+
+<a id="xtra-f10"></a>
+## 原图卡：增加主机，吞吐为何反而下降？
+
+**可直接看原图** · [返回选图索引](#按问题选图)
+
+![XTRA F10：KVS、SmallBank、TPCC 的主机数与吞吐关系，完整三面板](../experimental/assets/sosp-2026-xtra-F10.png)
+
+**XTRA，17 页 SOSP 2026 作者固定 Git 稿，F10，物理 p12，§5.4。** [来源、许可与署名](../experimental/README.md#xtra-f10)。横轴是 1、2、4、6、8 个主机，纵轴为 K txn/s；各面板纵轴范围不同。每主机数据量固定，总数据量到 8 主机时达到 M 规模，不是固定总工作量的强扩展时间曲线。
+
+**先问：** KVS 中 Tigon 从 2 到 4 主机吞吐下降，能说“更多主机总会更慢”吗？
+
+<details><summary>先保留负载增长规则，再找拐点</summary>
+
+不能。§5.4 将 KVS／SmallBank 中的下降联系到总工作集增长后同步元数据超出 200 MB HCC，导致迁移；TPCC 大量访问保持仓库私有，曲线不同。图呈现这些设置下的现象，单凭曲线不能独立证明全部瓶颈成因，也不能预测 16 主机的吞吐或饱和位置。
+
+**问题／数据 → 选图：** 同一系统在多个并行规模测吞吐时用折线，多个工作负载分面；写清每节点固定的是数据量还是总任务量。这里有序点的间隔数值并不全相等，不能用视觉斜率代替每新增主机的收益；想比较扩展效率，还需显式定义同系统单主机参照及负载增长规则，不能把不同工作负载柱高混成一个比值。
+
+这是 §5.1 的真实 CXL 2.0 设备加八个 VM 的主机 pod 实验，跨 VM 一致性由物理机器提供，不是八台真实 CXL 3.0 主机的测量，也不是模拟器宿主加速。对读 [F9 的固定 M 数据集参数扫描](#xtra-f9)，不要将两图不同实验条件拼成一次扩展过程。
+
+</details>
+
+[设计背景：XTRA 协调目录与平台边界](design-figures.md#xtra-coordination)
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

@@ -514,6 +514,25 @@
       "dpi": 360,
       "license": "CC-BY-4.0",
       "review": "Exact 16-page author Git PDF SHA-256 matched existing source. Printed p1 CC BY 4.0 and DOI, p13 full page, Figure 10 caption and section 5.5, and final crop visually checked. All bars, error bars, axes, units and system labels retained. Caption and prose excluded. No figure-specific third-party credits or exceptions found. Mean end-to-end compilation time; caption defines error bars as standard deviation of five runs. Not confidence intervals or per-request percentiles."
+    },
+    {
+      "id": "sosp-2026-xtra-f10",
+      "source_id": "sosp-2026-xtra",
+      "figure": "F10",
+      "physical_page": 12,
+      "asset": "assets/sosp-2026-xtra-F10.png",
+      "sha256": "d5e935b7e55b1f02b92790ae18fec80ef6edfa63ffb6e1ff656965c28a305282",
+      "width": 1464,
+      "height": 666,
+      "crop_box_pdf_points": [
+        52,
+        70,
+        296,
+        181
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact 17-page author Git PDF SHA-256 and blob matched. Printed p1 CC BY 4.0, p12 full page, Figure 10 caption and section 5.4, and full crop visually checked. All three panels, legend, axes, units and labels retained; Figure 11 and prose excluded. No figure-specific third-party credits or exceptions found. Hosts and aggregate data volume increase together; not fixed-total-work strong scaling, not measured on eight physical CXL3 hosts."
     }
   ],
   "sources": {

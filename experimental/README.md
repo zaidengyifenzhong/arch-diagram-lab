@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、27 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、28 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -338,3 +338,18 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 [原文物理 p13](https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=13) · [读图卡](../docs/experimental-figures.md#fix-f10)
 
 ![Fix F10 完整实验原图](assets/eurosys-2026-fix-F10.png)
+
+<a id="xtra-f10"></a>
+## XTRA F10：主机与数据量共同扩展
+
+署名：Zhijun Yang, Yu Hua, Ming Zhang, Menglei Chen, Xumin Chen, Aoyang Tong. *XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod*. SOSP 2026，DOI 10.1145/3830418.3843888。17 页作者固定 Git 稿。
+
+[精确作者 PDF](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf)；Git blob `aa0c709a68468b07bcfb868ceaa3f4b4046976f0`，1666791 字节，SHA-256 `40b34fa1dd59b318df3de14a9dc97e355f928618b9fcc96b3a5a7325d89b5ddb`。
+
+许可：首页印刷 CC BY 4.0，©2026 owner/authors。[许可全文](https://creativecommons.org/licenses/by/4.0/)。本轮核对首页、物理 p12 图10及图注、§5.4 和裁图，未见该图第三方署名或例外；不扩展到其他图。
+
+修改：完整三面板裁出，保留坐标、单位、图例与标签，排除邻近 F11、图注和正文；432 dpi 栅格化，未重绘或改色。裁框与图片 SHA 见 [逐图清单](figures.json)。
+
+[原文物理 p12](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=12) · [读图卡](../docs/experimental-figures.md#xtra-f10)
+
+![XTRA F10 完整实验原图](assets/sosp-2026-xtra-F10.png)
