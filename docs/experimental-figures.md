@@ -760,7 +760,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 </details>
 
-[设计背景：XTRA 协调目录与平台边界](design-figures.md#xtra-coordination)
+[对读 F3：先定位共享点，再判断 F10 的规模证据](design-figures.md#xtra-structure-scaling)
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习
