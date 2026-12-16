@@ -2,9 +2,9 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **32 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F14/F15、Fused3S F5/F7/F8、LDC F8/F10、HMFS F2/F9/F10/F12、Fix F7/F8/F9/F10、XTRA F9/F10、vCXLGen F11/F12/F13、Assassyn F16/F17、ReDON F9/F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **33 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F14/F15、Fused3S F5/F7/F8、LDC F8/F10、HMFS F2/F9/F10/F12、Fix F7/F8/F9/F10、XTRA F9/F10/F11、vCXLGen F11/F12/F13、Assassyn F16/F17、ReDON F9/F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
-实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／213 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
+实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
 <a id="browse-experiments"></a>
 ## 先看图：按数据问题浏览已收录原图
@@ -49,6 +49,7 @@
 | **增加主机，吞吐为何反而下降？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F10.png" alt="XTRA F10：主机与总数据量同时增加的吞吐曲线" width="260">](../experimental/assets/sosp-2026-xtra-F10.png)<br>[读法](#xtra-f10) · [署名](../experimental/README.md#xtra-f10) | 分清每主机固定数据量与固定总负载；不外推未测规模。 |
 | **换一个输入，策略仍比基线快吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F5.png" alt="Fused3S F5：各单图数据集在 H100 与 A30 上相对 DF-GNN_tiling 的 kernel 加速比" width="260">](../experimental/assets/ics-2025-fused3s-F5.png)<br>[读法](#fused3s-f5) · [署名](../experimental/README.md#fused3s-f5) | **均值接近，个例也接近吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F12.png" alt="vCXLGen F12：三套基准均值与两个代表应用，相对 MOESI 的目标运行时间" width="260">](../experimental/assets/asplos-2026-vcxlgen-F12.png)<br>[读法](#vcxlgen-f12) · [署名](../experimental/README.md#vcxlgen-f12) |
 | **同叫 rename，路径差异藏在哪里？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F12.png" alt="HMFS F12：同目录与跨目录 rename 的吞吐和单客户端时延" width="260">](../experimental/assets/socc-2025-hmfs-F12.png)<br>[读法](#hmfs-f12) · [署名](../experimental/README.md#hmfs-f12) | 按操作路径分组，不能由两组柱恢复请求分布；两面板并发条件不同。 |
+| **一致性容量用尽，还是同步机制也变了？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F11.png" alt="XTRA F11：固定 S 规模，三种工作负载的吞吐随 HCC 容量变化" width="260">](../experimental/assets/sosp-2026-xtra-F11.png)<br>[读法](#xtra-f11) · [署名](../experimental/README.md#xtra-f11) | 以工作负载分面；0 MB 点须另注明同步机制回退。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -101,6 +102,7 @@
 | 同一分母下两种占用口径 | 分配量与实际迁移量分组并列，不当作耗时 | [PIPM F13：页与缓存行](#pipm-f13) |
 | 真机输入、模拟输出与协议检查并存 | 哪一步真的测量了图中指标？分开证据用途，不以 trace 来源代替性能校准 | [PIPM F15：证据边界](#pipm-evidence-boundary) |
 | 同一负载在多档资源配置下的结果 | 输入改变后怎样变化？按配置分组；写清理想参照 | [PIPM F15：带宽](#pipm-f15) · [F16：缓存容量](#pipm-f16) |
+| 固定数据规模，减少硬件一致性区域 | 吞吐随容量变化；机制切换点不能当连续缩容 | [XTRA F11：HCC 容量](#xtra-f11) |
 | 资源扫描曲线与固定目标值 | 达到同一吞吐要多少资源？曲线与目标线求交 | [LDC F10：缓存容量需求](#ldc-f10) |
 | 主机数增加且每主机数据量固定 | 扩展时总负载是否也变？同系统连线、工作负载分面并标总量规则 | [XTRA F10：主机规模](#xtra-f10) |
 | 扩服务器与扩数据集的两组测量 | 是资源扩展还是数据规模？不同横轴分面 | [HMFS F9：两种扩展性](#hmfs-f9) |
@@ -842,6 +844,21 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 §5.7 解释跨目录需要新的间接元数据对象并更新目标目录链表；源、目标目录位于不同服务器时还需要两阶段提交。本图没有再按是否跨服务器分层，不能据两组柱分离各机制的代价，或反推出实际请求混合比例。它是按操作路径的分组结果，**不是 CDF、尾部或逐请求离散度**；也没有一个可供还原分布的“所有 rename 平均值”。
 
 [同文 F3：元数据服务的位置](../gallery/papers/socc-2025-hmfs.md#f3) · [F5 是 create，不能替代 rename 流程](../gallery/papers/socc-2025-hmfs.md#f5)
+
+<a id="xtra-f11"></a>
+## 原图卡：缩小一致性区域，吞吐在哪些条件下改变？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+![XTRA F11：KVS、SmallBank、TPCC 在不同 HCC 容量下的吞吐](../experimental/assets/sosp-2026-xtra-F11.png)
+
+**XTRA，17 页 SOSP 2026 作者固定 Git 稿，F11，物理 p12，§5.5。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#xtra-f11)。固定 S 规模数据集，沿用 §5.2 设置；§5.1 在共享实体 CXL 2.0 设备的 8 个 VM 上仿真 CXL pod 并测量吞吐，不是原生跨主机 CXL 3.0 硬件验证。
+
+**数据 → 选图：** 同一工作负载在不同容量预算下比较方案，用分面折线保留每个观测配置。纵轴为 `Throughput (K txn/s)`，即千事务／秒；三面板分别是 KVS、SmallBank、TPCC，纵轴范围不同。横轴 `HCC capacity (×10 MB)` 的 20、10、5、1、0 对应 200、100、50、10、0 MB；刻度等距但数值不等差，不能按线段斜率外推未测容量。
+
+**关键边界：** 0 MB 时 XTRA 回退为 XTRA-NHCC，将 200 MB 的 Coordination Directory 放在 NHCC 区并改用软件互斥；不是把同一个 HCC 配置无条件缩到零。Tigon 和 Sundial-CXL 依赖 HCC 原子操作，正文说它们在 0 MB 无法运行，图中没有点，不能补零。`XTRA w/o OCC` 是使用 2PL 的对照；不能把所有曲线差异只归因于容量。
+
+[设计 F3：目录与应用数据的边界](../gallery/papers/sosp-2026-xtra.md#f3) · [F10：主机数与总数据量共同变化](#xtra-f10)。F11 固定数据规模，回答的问题不同；下降本身不证明某条链路已带宽饱和。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

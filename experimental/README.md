@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、32 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、33 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -407,3 +407,18 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![HMFS F12 完整实验原图](assets/socc-2025-hmfs-F12.png)
 
 [读图卡](../docs/experimental-figures.md#hmfs-f12) · [原文物理 p10](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=10)
+
+<a id="xtra-f11"></a>
+## XTRA F11：固定数据规模下的 HCC 容量限制
+
+署名：Zhijun Yang, Yu Hua, Ming Zhang, Menglei Chen, Xumin Chen, Aoyang Tong. *XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod*. SOSP 2026，DOI 10.1145/3830418.3843888。17 页作者固定 Git 稿。
+
+[精确作者 PDF](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf)；Git blob `aa0c709a68468b07bcfb868ceaa3f4b4046976f0`，1666791 字节，SHA-256 `40b34fa1dd59b318df3de14a9dc97e355f928618b9fcc96b3a5a7325d89b5ddb`。
+
+许可：首页印刷 CC BY 4.0，©2026 owner/authors。[许可全文](https://creativecommons.org/licenses/by/4.0/)。本轮核对首页、物理 p12 图11及图注、§5.1/§5.5 和裁图，未见该图第三方署名或例外；不扩展到其他图。
+
+修改：完整三面板裁出，保留坐标、单位、图例与标签，排除邻近 F10、图注和正文；432 dpi 栅格化，未重绘或改色。裁框与图片 SHA 见 [逐图清单](figures.json)。
+
+[原文物理 p12](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=12) · [读图卡](../docs/experimental-figures.md#xtra-f11)
+
+![XTRA F11 完整实验原图](assets/sosp-2026-xtra-F11.png)

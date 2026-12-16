@@ -609,6 +609,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact 14-page first-author Git PDF hash/blob matched. Printed p1 CC BY 4.0 previously visually verified; full p10, F12 caption, section 5.7 p10-11 and final crop inspected. Complete throughput/latency panels, intra/inter-directory groups, units and shared legend retained. F11, caption and prose excluded. No figure-specific third-party credits or exceptions identified. Throughput uses 72 clients; latency uses one client; grouped measurements are not a request distribution."
+    },
+    {
+      "id": "sosp-2026-xtra-f11",
+      "source_id": "sosp-2026-xtra",
+      "figure": "F11",
+      "physical_page": 12,
+      "asset": "assets/sosp-2026-xtra-F11.png",
+      "sha256": "21431f168642e99891ce56e2c2b4981b0e74b10e003e5cf02410724436c03fa2",
+      "width": 1470,
+      "height": 672,
+      "crop_box_pdf_points": [
+        315,
+        69,
+        560,
+        181
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact source bytes, Git blob and SHA-256 match existing source record. Printed page-1 license, physical page 12 F11/caption, sections 5.1 and 5.5 and final crop visually reviewed. No figure-specific third-party credit or exception found. All three panels, legend, axes, units and labels retained; adjacent F10, caption and prose excluded."
     }
   ],
   "sources": {

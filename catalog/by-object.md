@@ -38,7 +38,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [模拟器与仿真平台](#experimental-object-模拟器与仿真平台) | 0／0 | 2／7 | Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints · [F5](../docs/experimental-figures.md#looppoint-f5) |
 | [RTL验证、生成与修复工具](#experimental-object-RTL验证、生成与修复工具) | 0／0 | 1／3 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-figures.md#vcxlgen-f13) |
 | [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 0／0 | 1／2 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-figures.md#redon-f11) |
-| [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 0／0 | 2／4 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-figures.md#crest-f14) |
+| [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 0／0 | 2／5 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-figures.md#crest-f14) |
 | [文件、存储与缓存软件](#experimental-object-文件、存储与缓存软件) | 0／0 | 2／6 | A Logically Disaggregated Cache for Replicated Storage Systems · [F10](../docs/experimental-figures.md#ldc-f10) |
 | [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／3 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-figures.md#fused3s-f7) |
 | [缓存、地址转换与DRAM系统](#experimental-object-缓存、地址转换与DRAM系统) | 0／0 | 1／3 | PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory · [F15](../docs/experimental-figures.md#pipm-f15) |
@@ -249,7 +249,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
 | **CREST: High-Performance Contention Resolution for Disaggregated Transactions**<br>唯一 ID：`asplos-2026-crest`<br>18 physical pages: ACM cover plus 17-page ASPLOS 2026 proceedings author Git PDF | [F14](../docs/experimental-figures.md#crest-f14) · [F15](../docs/experimental-figures.md#crest-f15) | [F5](../gallery/papers/asplos-2026-crest.md#f5) · [F6](../gallery/papers/asplos-2026-crest.md#f6) · [F7](../gallery/papers/asplos-2026-crest.md#f7) |
-| **XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod**<br>唯一 ID：`sosp-2026-xtra`<br>17-page SOSP 2026 author-published proceedings PDF | [F9](../docs/experimental-figures.md#xtra-f9) · [F10](../docs/experimental-figures.md#xtra-f10) | [F3](../gallery/papers/sosp-2026-xtra.md#f3) |
+| **XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod**<br>唯一 ID：`sosp-2026-xtra`<br>17-page SOSP 2026 author-published proceedings PDF | [F9](../docs/experimental-figures.md#xtra-f9) · [F10](../docs/experimental-figures.md#xtra-f10) · [F11](../docs/experimental-figures.md#xtra-f11) | [F3](../gallery/papers/sosp-2026-xtra.md#f3) |
 
 <a id="object-文件、存储与缓存软件"></a>
 
