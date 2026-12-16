@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 25 个案例、34 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 26 个案例、35 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -45,6 +45,7 @@
 | **同一行由几个线程块负责？**<br>[<img src="../gallery/assets/ics-2025-fused3s-F2-7e2e1166c3d4aee1.png" alt="Fused3S F2：node-parallel 与 edge-parallel 数据归属" width="240">](../gallery/papers/ics-2025-fused3s.md#f2)<br>[Fused3S F2 · 完整图与署名](../gallery/papers/ics-2025-fused3s.md#f2) · [读法](#thread-block-ownership) | **逻辑状态怎样装入宿主寄存器？**<br>[<img src="../gallery/assets/ipdps2026-vla-quantum-F4-43f0b9e0fd3d6e69.png" alt="VLA Quantum F4：交错复数状态向量从内存拆到 v0/v1" width="240">](../gallery/papers/ipdps2026-vla-quantum.md#f4)<br>[VLA Quantum F4 · 完整图与署名](../gallery/papers/ipdps2026-vla-quantum.md#f4) · [读法](#vector-register-mapping) |
 | **等待怎样变成执行块重叠？**<br>[<img src="../gallery/assets/asplos-2026-crest-F9-f4e21793853d19ca.png" alt="CREST F9：键依赖、等待与事务执行块重叠" width="240">](../gallery/papers/asplos-2026-crest.md#f9)<br>[CREST F9 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f9) · [读法](#transaction-block-overlap) | 软件事务的执行块，不是硬件流水级或实测时间轴。 |
 | **减少的是组内参数还是跨层参数？**<br>[<img src="../gallery/assets/todaes-2026-redon-F5-0355ff0c7c3ab802.png" alt="ReDON F5：组内共享与跨层共享的两种参数归属" width="240">](../gallery/papers/todaes-2026-redon.md#f5)<br>[ReDON F5 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f5) · [读法](#parameter-sharing) | 对齐共享前后结构与参数表达式；实验另看同文 F11。 |
+| **同一张量为何还需要布局转换？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F5-eaf9a6c1af1ded62.png" alt="StreamTensor F5：同一张量的三种迭代布局与生产消费接口匹配" width="240">](../gallery/papers/micro-2025-streamtensor.md#f5)<br>[StreamTensor F5 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f5) · [读法](#tensor-layout-contract) | 先固定逻辑张量，再比较迭代映射；下一张 F6 展开编译变换。 |
 
 <a id="browse-software"></a>
 ### 软件接口与运行时
@@ -548,3 +549,16 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 **可借鉴与边界：** 用同一张结构图保留主机侧、片内连接和网络侧三种位置，并给相反方向的操作各自命名；适合解释新增处理模块接在什么路径上。这里的连线不是按比例的延迟，也不显示每次请求的全部事件顺序或整个集群拓扑；不能由模块数推断吞吐。
 
 [返回硬件缩略图](#browse-structure)
+
+<a id="tensor-layout-contract"></a>
+## 26. 编译表示：同一张量不等于同一流接口
+
+[![StreamTensor F5：三种 itensor 布局、相同与不同接口及布局转换器](../gallery/assets/micro-2025-streamtensor-F5-eaf9a6c1af1ded62.png)](../gallery/papers/micro-2025-streamtensor.md#f5)
+
+*固定样本既有原图 · MICRO 2025 作者会议排版稿，物理 p4 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/micro-2025-streamtensor.md#f5) · [原文页](https://hanchenye.com/assets/pdfs/MICRO25_StreamTensor.pdf#page=4)*
+
+**何时先用这张图：** 论文要引入新的张量／流表示时，先固定底部的 `tensor<8x8xf32>`，再沿 (a)–(c) 的编号、箭头和 `iter_map` 比较布局。右侧保持生产者 S、消费者 T 不变：`itensor(b)` 对 `itensor(b)` 可直接匹配；对 `itensor(c)` 则插入 Layout Converter。让“逻辑数据相同”和“接口布局相同”成为两个可检查的问题。
+
+**何时还需下一张：** [F6（物理 p7）](../gallery/papers/micro-2025-streamtensor.md#f6)才把分块、转为 dataflow、融合以及 pack/widen 放回编译流程；沿 Kernel 0/1 与张量类型继续追踪。F5 的数字与箭头不是硬件时钟、实测传输时长或吞吐保证，不能仅凭转换器方框估算面积与延迟。
+
+[返回数据流缩略图](#browse-flow)

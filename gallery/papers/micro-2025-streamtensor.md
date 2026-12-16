@@ -62,6 +62,8 @@
 
 ## F5
 
+[精选：同一张量与流接口布局](../../docs/design-figures.md#tensor-layout-contract) · [下一张：编译变换 F6](#f6)
+
 **非实验图 · 迭代张量布局与转换示意图**
 
 ![图 5：迭代张量布局与转换示意图。原论文 StreamTensor: Make Tensors Stream in Dataflow Accelerators for LLMs，PDF 第 4 页。](../assets/micro-2025-streamtensor-F5-eaf9a6c1af1ded62.png)
