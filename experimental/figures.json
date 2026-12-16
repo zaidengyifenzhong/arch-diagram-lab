@@ -647,6 +647,25 @@
       "dpi": 360,
       "license": "CC-BY-4.0",
       "review": "Exact source bytes, SHA-256 and Git blob checked. Printed CC BY 4.0 on physical p2; F12 on p11 and sections 8.2/8.3 reviewed. No figure-specific third-party credit or exception found. Complete six panels, both legends, units, axes and panel captions retained; adjacent F11/F13, main caption and prose excluded. No redraw or recoloring."
+    },
+    {
+      "id": "asplos-2026-crest-f13",
+      "source_id": "asplos-2026-crest",
+      "figure": "F13",
+      "physical_page": 11,
+      "asset": "assets/asplos-2026-crest-F13.png",
+      "sha256": "26a75d4787e894e862e2114e6cf24b40eb077ed95fde42fe06da892aae3ede2a",
+      "width": 1225,
+      "height": 500,
+      "crop_box_pdf_points": [
+        315,
+        274,
+        560,
+        374
+      ],
+      "dpi": 360,
+      "license": "CC-BY-4.0",
+      "review": "Exact source SHA-256, bytes and Git blob verified against existing record. Printed CC BY 4.0 on physical p2; F13 on p11 and section 8.3 Exp#3 checked. Full two panels, legend, axes, units, panel labels and error bars retained; neighboring F12, caption and prose excluded. No third-party figure credit or license exception found. Error-bar definition is not established by the inspected text; do not infer confidence intervals or repeated-run counts. No redrawing or recoloring."
     }
   ],
   "sources": {

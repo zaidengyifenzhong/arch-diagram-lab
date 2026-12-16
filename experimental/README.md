@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、34 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、35 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -434,3 +434,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 [原文物理 p11](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=11) · [图卡](../docs/experimental-figures.md#crest-f12)
 
 ![CREST F12 完整平均时延与 P50 六面板](assets/asplos-2026-crest-F12.png)
+
+
+<a id="crest-f13"></a>
+## CREST F13：固定并发配置下的尾延迟
+
+署名：Qihan Kang、Mi Zhang、Patrick P. C. Lee、Yongkang Hu。*CREST: High-Performance Contention Resolution for Disaggregated Transactions*，ASPLOS 2026，DOI 10.1145/3779212.3790148。[精确作者 Git 版本及源哈希](#crest-f14)，18 个物理页。Copyright 2026 owner/authors；物理 p2 印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。不表示作者背书。
+
+核对 F13 物理 p11、图注与 §8.3 Exp#3，无本图第三方信用或许可例外。360 dpi 裁切完整两面板，保留图例、坐标、单位、面板标签和误差线，排除相邻 F12、主图注及正文；无重绘或改色。未从已检查正文确认误差线定义，不据此声称置信区间或重复次数。未复现实验，不上传 PDF。哈希和裁框见[清单](figures.json)。
+
+[原文物理 p11](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=11) · [图卡](../docs/experimental-figures.md#crest-f13)
+
+![CREST F13：P99 和 P99.9 两面板](assets/asplos-2026-crest-F13.png)

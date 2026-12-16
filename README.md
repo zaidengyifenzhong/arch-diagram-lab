@@ -8,7 +8,7 @@
 | **[按问题扫览实验原图](docs/experimental-figures.md#browse-experiments)** · [按研究对象](catalog/by-object.md#experimental-by-object) | **[按问题扫览架构与机制原图](docs/design-figures.md#browse-design)** |
 | 基线比较、参数扫描、时延分布、分解、消融、热图与归一化 | 架构总览、pipeline、数据与控制流、时序协议、局部表示 |
 | 从 [LoopPoint F5：同一工作负载怎样比较误差？](docs/experimental-figures.md#looppoint-f5) 开始 | 从 [PIPM：映射更新何时变成数据搬运？](docs/design-figures.md#overview) 开始 |
-| 当前展示 **34 张实验原图（11 篇论文）**，另有 **7 类精确原文链接练习** | 当前入口展示 **33 张原图卡（24 个案例）**，可继续浏览完整图库 |
+| 当前展示 **35 张实验原图（11 篇论文）**，另有 **7 类精确原文链接练习** | 当前入口展示 **33 张原图卡（24 个案例）**，可继续浏览完整图库 |
 
 ## 直接看图
 
