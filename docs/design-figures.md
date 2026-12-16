@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 20 个案例、28 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
+先选读者要追踪的对象，再决定框和箭头。下面 21 个案例、29 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -65,6 +65,8 @@
 | **目录枚举怎样重叠请求与读取？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F6-3b57a34746c5213a.png" alt="HMFS F6：五种配置的请求、PM 与 DRAM 读取时序" width="240">](../gallery/papers/socc-2025-hmfs.md#f6)<br>[HMFS F6 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f6) · [读法](#directory-listing-timeline) | 同文 F3 定位资源，F6 展开时序；横轴没有实测刻度。 |
 | **内存块满了以后归谁管？**<br>[<img src="../gallery/assets/asplos-2026-cxlalloc-F4-65ce4d6ec2841890.png" alt="Cxlalloc F4：TL sized 按 full 与 remote 条件进入 Detached 或 Disowned" width="240">](../gallery/papers/asplos-2026-cxlalloc.md#f4)<br>[Cxlalloc F4 · 完整图与署名](../gallery/papers/asplos-2026-cxlalloc.md#f4) · [读法](#allocator-lifecycle) | 状态框描述管理状态，边标签同时写触发操作和条件；不是物理搬运路线。 |
 | **初始尝试失败后，进入哪一批并行补救？**<br>[<img src="../gallery/assets/arxiv-2507.00254v3-bpsf-F4-919d277f6fa24f4c.png" alt="BP-SF F4：初始 BP 成功直接返回，失败后并行探索修改校验子" width="240">](../gallery/papers/hpca-2026-bpsf.md#f4)<br>[BP-SF F4 · 完整图与署名](../gallery/papers/hpca-2026-bpsf.md#f4) · [读法](#success-and-fallback) | 两个判定点界定初始尝试与并行补救；分支长短不表示耗时。 |
+| **同一逻辑树，哪些数组必须存？**<br>[<img src="../gallery/assets/asplos-2026-rteaal-F13-b7a160010e40204d.png" alt="RTeAAL Sim F13：OIM 纤维树与坐标、载荷数组对应" width="240">](../gallery/papers/asplos-2026-rteaal.md#f13)<br>[RTeAAL Sim F13 · 完整图与署名](../gallery/papers/asplos-2026-rteaal.md#f13) · [读法](#logical-tree-to-arrays) | 逻辑层次不等于指针或物理存储层级；红框只标保留数组。 |
+
 
 
 <a id="browse-simulation"></a>
@@ -468,3 +470,17 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 **不能证明：** 这是简化算法流程，不是硬件时序或实测快慢路径，不能从箭头长度推出耗时、从并行框推出实际处理器数量，也不表示失败后必然恢复成功。
 
 [返回缩略图](#browse-state)
+
+
+<a id="logical-tree-to-arrays"></a>
+## 21. 逻辑树到数组：同一对象，不同存储表示
+
+[![RTeAAL Sim F13：五级 OIM 纤维树与坐标和载荷数组，红虚线框标出优化后保留项](../gallery/assets/asplos-2026-rteaal-F13-b7a160010e40204d.png)](../gallery/papers/asplos-2026-rteaal.md#f13)
+
+*固定样本既有原图 · arXiv:2601.18140v1 扩展版，物理 p8 · CC BY 4.0 · [署名、版本与裁切说明](../gallery/papers/asplos-2026-rteaal.md#f13) · [原文页](https://arxiv.org/pdf/2601.18140v1#page=8) · [§5.1](https://arxiv.org/html/2601.18140v1#S5.SS1)。不混用出版社图号。*
+
+**借鉴画法：** 把同一 OIM 的逻辑纤维树与具体数组并列，保留 I/S/N/O/R 的层次标签和 coordinate／payload 列名，让读者从 S 层的 1、2、5 找到 `[1, 2, 5]`，再用红虚线框标出优化后仍需存储的数组。
+
+**读图边界：** 右侧展示未优化表示的全部数组，红框才是此例优化后保留项；树边不是硬件互连或实际指针，I/O 的显式坐标及部分载荷可由结构隐含，省去数组不等于删掉逻辑运算，也不能由本图推断缓存命中或运行加速。
+
+[返回缩略图](#browse-state) · [F12：格式优化规则](../gallery/papers/asplos-2026-rteaal.md#f12)
