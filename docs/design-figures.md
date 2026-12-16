@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 32 个案例、41 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 32 个案例、42 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -77,6 +77,7 @@
 | **创建文件在哪一步提交？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F5-75b2e6c621de6087.png" alt="HMFS F5：插入 Creating 元数据、更新父目录提交、转为 Normal" width="240">](../gallery/papers/socc-2025-hmfs.md#f5)<br>[HMFS F5 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f5) · [读法](#create-commit-boundary) | 操作编号标顺序，指针标引用；不是目录枚举或实测时间线。 |
 | **并发语义：箭头终点保证写到了哪里？**<br>[<img src="../gallery/assets/asplos-2026-cxlmodel-F1-e11614782937136f.png" alt="并发语义：箭头终点保证写到了哪里？" width="240">](../gallery/papers/asplos-2026-cxlmodel.md#f1)<br>[CXL0 F1 · 完整图与署名](../gallery/papers/asplos-2026-cxlmodel.md#f1) · [读法](#store-flush-semantics) | 箭头终点标传播保证，线型区分操作与非确定传播。 |
 | **值已不用，为什么还不能等同于确认可释放？**<br>[<img src="../gallery/assets/micro-2025-atr-F3-270df22dfb060390.png" alt="ATR F3：In-use、Unused、Verified-unused 与指令事件" width="240">](../gallery/papers/micro-2025-atr.md#f3)<br>[ATR F3 · 完整图与署名](../gallery/papers/micro-2025-atr.md#f3) · [读法](#register-lifetime) | 先用最小指令序列说明生命周期，再去 F7 找硬件跟踪位置。 |
+| **一次事务何时进入提交？**<br>[<img src="../gallery/assets/sosp-2026-xtra-F5-f074d5f522d8a5eb.png" alt="XTRA F5：执行、验证与提交跨越主机缓存和CXL目录" width="240">](../gallery/papers/sosp-2026-xtra.md#f5)<br>[XTRA F5 · 完整图与署名](../gallery/papers/sosp-2026-xtra.md#f5) · [三图读法](#xtra-coordination) | F3 先定位资源，F5 展开事务事件；F9 另测工作负载下的结果。 |
 
 <a id="browse-simulation"></a>
 ### 仿真工具与执行工作流
@@ -318,13 +319,17 @@ F9 回答执行顺序，F10 回答实现连接；`wait_until` 为假时 F9 保�
 
 *既有原图 · SOSP 2026，17 页作者固定 Git 稿，物理 p5 · CC BY 4.0 · [完整署名、精确版本与裁切说明](../gallery/papers/sosp-2026-xtra.md#f3) · 样本外补充。*
 
+[![XTRA F5：同一事务在主机缓存、目录槽与数据区之间执行、验证和提交](../gallery/assets/sosp-2026-xtra-F5-f074d5f522d8a5eb.png)](../gallery/papers/sosp-2026-xtra.md#f5)
+
+*既有原图 · 同版物理 p6 · CC BY 4.0 · [完整署名、来源与裁切说明](../gallery/papers/sosp-2026-xtra.md#f5)。*
+
+**F3 → F5 → [F9 结果原图](experimental-figures.md#xtra-f9)：** F3 回答资源放在哪里；F5 用 Execution／Validation／Commit 展开事务生命周期，圆形目录槽与方形数据分开编码，箭头间距不是耗时。F9 则在工作负载条件变化时量吞吐与 P99，不能由这些汇总结果反推某一次事务走了哪条路径。
+
 **先问：** `Lock & Version` 与 `Data Table` 放在同一个一致性区域吗？F9 的 P99 曲线能证明图中的整套目标硬件已在八台实体主机上验证吗？
 
 <details><summary>先认存储边界，再看验证平台</summary>
 
 F3 将同步元数据集中到 Coordination Directory；应用数据、索引与 redo log 则放在标为 `Non-hardware-cache-coherent memory` 的区域。主机上的版本变化分别用于识别读写冲突与过期缓存，不能把共享池一概画成由硬件保持一致的内存。这里描述目标系统的组织与访问边界，不是实验机器清单。
-
-[同文 F5：执行、验证、提交的完整机制原图](../gallery/papers/sosp-2026-xtra.md#f5)把 F3 的资源位置展开为事务事件；圆形目录槽与方形数据分开编码，图中间距不表示耗时。
 
 再看 [XTRA F9 实验原图与平台条件](experimental-figures.md#xtra-f9)：吞吐与 P99 分别回答处理能力和一个尾部分位数，P99 曲线不是 CDF。该实验在一台实体机器上用八个 VM 模拟八主机 pod，共享 CXL 2.0 设备并借助机器内一致性；不能据此称已验证实体八主机 CXL 3.0 系统，也不能从结果单独归因于目录分离。
 
