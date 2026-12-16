@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **37 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **38 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -71,6 +71,7 @@
 | **缓存覆盖相近，吞吐为何不同？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F8.png" alt="LDC F8：覆盖、吞吐、命中率及固定写比例下的读写时延" width="260">](../experimental/assets/eurosys-2026-ldc-F8.png)<br>[读法](#ldc-f8) · [署名](../experimental/README.md#ldc-f8) | **时延分桶，堆叠的是概率吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F13.png" alt="vCXLGen F13：按时延区间和读写类型分解归一化 LLC 累积周期" width="260">](../experimental/assets/asplos-2026-vcxlgen-F13.png)<br>[读法](#vcxlgen-f13) · [署名](../experimental/README.md#vcxlgen-f13) |
 | **较短的柱，完成了同样的工作吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F8.png" alt="Fix F8：单机 I/O 外置对照与集群任务时间分解，Pheromone 仅含 map 阶段" width="260">](../experimental/assets/eurosys-2026-fix-F8.png)<br>[读法](#fix-f8) · [署名](../experimental/README.md#fix-f8) | **分配了多少，实际迁移了多少？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F13.png" alt="PIPM F13：页级分配与实际缓存行迁移的本地占用比例" width="260">](../experimental/assets/asplos-2026-pipm-F13.png)<br>[读法](#pipm-f13) · [署名](../experimental/README.md#pipm-f13) |
 | **一次 create 的延迟花在哪里？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F2.png" alt="HMFS F2：create 延迟的 KV 与其他开销分解，及两个独立吞吐实验" width="260">](../experimental/assets/socc-2025-hmfs-F2.png)<br>[读法](#hmfs-f2) · [署名](../experimental/README.md#hmfs-f2) | (a) 同一计时范围、共同微秒单位；(b/c) 不能加进这根柱。 |
+| **堆叠柱为什么不加到 100%？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F4.png" alt="PIPM F4：两种迁移策略和三个间隔的归一化时间分解" width="260">](../experimental/assets/asplos-2026-pipm-F4.png)<br>[读法](#pipm-f4) · [署名](../experimental/README.md#pipm-f4) | 所有部分除以该负载的不迁移时间；纵轴从 0.5 起。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -97,6 +98,7 @@
 
 | 我有什么数据 | 我要回答什么／先尝试什么表达 | 可直接看原图 |
 |---|---|---|
+| 每个负载的执行时间及开销分解，相对自己的基线 | 共享分母保留总量变化；不把堆叠误读成各自百分比 | [PIPM F4：迁移间隔与开销](#pipm-f4) |
 | 同一输入下的目标函数与拟合输出 | 叠加曲线查看局部偏离，保留各面板输出刻度；不是累计比例 | [ReDON F4：非线性表达能力](#redon-f4) |
 | 同一应用运行中随周期变化的 IPC | 如何同时看到全程与局部？用时间序列＋范围明确的放大图，保留不同刻度 | [LoopPoint F3：全程与选中区域](#looppoint-f3) |
 | 对照没有完整结果 | OOM 保留项目位置并标原因；未完成测试的折线止于最后观测点，不补零或插值；仅完成部分阶段的数值保留范围标注，不参加完整任务排名 | [Fused3S F8(a/c)：OOM](#fused3s-f8) · [XTRA F9 SmallBank：活锁后无结果](#xtra-f9) · [Fix F8(b)：map-only，缺少分解另说](#fix-f8) |
@@ -941,6 +943,23 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 右侧保留比较设置：模拟 3×3 输入，只有中心相位变化，其余输入固定；读取中心探测器的归一化强度，ReDON 用二阶多项式调制与残差读出 x−ηF(x) 拟合目标。曲线相近支持这项受控模拟中的函数表达能力，不能据此声称实体器件已校准、分类精度有保证或所有输入空间都拟合良好；图中像素阵列是设置示意，不是相机照片。
 
 [对照机制 F2：软件算子怎样落到光学／电子环节](../gallery/papers/todaes-2026-redon.md#f2) · [F9：层配置与训练准确率是另一项实验](#redon-f9)
+
+<a id="pipm-f4"></a>
+## 原图卡：归一化的时间分解，为什么不是百分比堆叠？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+![PIPM F4：完整工作负载与 Avg.，六种策略和间隔、三类分解、1.0 基线与纵轴](../experimental/assets/asplos-2026-pipm-F4.png)
+
+**PIPM，16 页 ASPLOS 2026 作者会议稿，F4，物理 p4，§3.2.2。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#pipm-f4)。这是作者用 Championship 模拟四主机 CXL-DSM、每主机单插槽 CPU 的动机实验，比较 Nomad 与 Memtis；不是 PIPM 方案的性能柱，也不是硬件实测。
+
+**问题／数据 → 选图：** 每个工作负载有两种策略、100／10／1 ms 三种迁移间隔和同一组开销时，用纹理标配置、颜色标组成。纵轴是执行时间／该负载的不迁移执行时间，1.0 表示与不迁移相同，低于 1 才是总时间减少；图中的 ms 是迁移间隔，不是纵轴单位。
+
+管理开销、页传输开销与 Others 共用这个分母，相加是该配置的总时间比值，**不是每根柱都归一到 100%**。例如 cc 组中 1 ms 柱的迁移相关部分明显增大，不能只看 Others 较低就认定总时间更短。纵轴从 0.5 起，不能按可见色块面积估计各部分的百分比。
+
+这种画法能同时保留同一负载的成本构成和相对得失，却隐藏不迁移的绝对秒数：不同负载等高不表示同样耗时，也不能从 Avg. 反推出整个任务集的总时间。这里仅比较三个已测试间隔，不据柱形推断未测间隔的最优值。
+
+[机制对读 F6/F9：PIPM 的资源边界与实际迁移事件](design-figures.md#pipm-resource-events)
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

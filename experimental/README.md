@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、37 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、38 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -473,3 +473,18 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 [原文物理 p6](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=6) · [读图卡](../docs/experimental-figures.md#redon-f4)
 
 ![ReDON F4 完整实验图](assets/todaes-2026-redon-F4.png)
+
+<a id="pipm-f4"></a>
+## PIPM F4：相对不迁移基线的时间分解
+
+署名：Gangqi Huang, Heiner Litz, Yuanchao Xu. *PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory*. ASPLOS 2026，DOI 10.1145/3779212.3790203。16 页作者会议稿。
+
+[精确作者 Git PDF](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf)；Git blob `0613485dc778d47325872ccf5c4749283fbc7060`，839164 字节，SHA-256 `890b258e08f6fca92c656e0180d9f2a7ab93bc5c9818b33fcb51cd5bf4055853`。
+
+许可：首页印刷 CC BY 4.0，©2026 owner/authors。[许可全文](https://creativecommons.org/licenses/by/4.0/)。本轮复核首页、物理 p4 整页 F4、图注和 §3.2.2；未见图级第三方信用或许可例外。图为作者对 Nomad/Memtis 的模拟评估，不是复制其论文图片。
+
+修改：完整保留工作负载、Avg.、两套图例、纵轴、1.0 基线与六种配置；排除 F5、图注和正文，360 dpi 裁切栅格化，不重绘、不改色。裁框及 PNG 哈希见[清单](figures.json)。
+
+[原文物理 p4](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=4) · [读图卡](../docs/experimental-figures.md#pipm-f4)
+
+![PIPM F4 完整实验图](assets/asplos-2026-pipm-F4.png)

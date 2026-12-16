@@ -704,6 +704,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Local exact 18-page author journal PDF SHA-256 matched existing source. Visible p1 CC BY 4.0, DOI and all six authors rechecked. Physical p6 complete page, F4 and section 3.2 p6-7 reviewed. Full four activation-fit panels and both optical setup diagrams, axes, legends and sensor labels preserved; adjacent F3, caption and prose excluded. No figure-specific third-party credit or exception found. Simulated 3x3 phase-encoded input with center-phase sweep and center detector readout, not measured device validation or a probability distribution. Final 432-dpi crop visually checked."
+    },
+    {
+      "id": "asplos-2026-pipm-f4",
+      "source_id": "asplos-2026-pipm",
+      "figure": "F4",
+      "physical_page": 4,
+      "asset": "assets/asplos-2026-pipm-F4.png",
+      "sha256": "c5aa07afaa239a536feabd595f0a76ef53ae2fc4fbea6f963316c2c07c08bbc3",
+      "width": 2525,
+      "height": 520,
+      "crop_box_pdf_points": [
+        53,
+        73,
+        558,
+        177
+      ],
+      "dpi": 360,
+      "license": "CC-BY-4.0",
+      "review": "Exact local 16-page author proceedings PDF SHA-256 matches source record. Rechecked p1 visible CC BY 4.0, DOI and three authors; p4 full page, F4 caption and section 3.2.2. Complete workload groups, Avg., six policy/interval hatches, three component colors, 1.0 baseline and truncated y-axis preserved. Caption, F5 and prose excluded. No figure-specific third-party credit or exception found; Nomad/Memtis evaluated by these authors in Championship four-host CXL-DSM simulation. Not measured hardware time or a 100-percent stacked chart. Final crop visually inspected."
     }
   ],
   "sources": {
