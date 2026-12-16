@@ -26,6 +26,8 @@
 
 ## F3
 
+[精选：寄存器生命周期与机制动机](../../docs/design-figures.md#register-lifetime) · [下一张：硬件实现 F7](#f7)
+
 **非实验图 · 寄存器生命周期时序**
 
 ![图 3：寄存器生命周期时序。原论文 ATR: Out-of-Order Register Release Exploiting Atomic Regions，PDF 第 3 页。](../assets/micro-2025-atr-F3-270df22dfb060390.png)

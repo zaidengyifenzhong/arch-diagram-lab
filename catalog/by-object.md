@@ -13,7 +13,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 <a id="design-by-object"></a>
 ## 按研究对象直达设计精选
 
-精选 35 张既有原图，不是全库 215 条的完整列表，也不新增覆盖。缩略图打开原图页（含来源许可），图号链接进入精选读法；固定样本与样本外逐项标明。
+精选 36 张既有原图，不是全库 215 条的完整列表，也不新增覆盖。缩略图打开原图页（含来源许可），图号链接进入精选读法；固定样本与样本外逐项标明。
 
 | 研究对象／一张精选预览 | 本类全部精选图卡 |
 |---|---|
@@ -26,6 +26,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | **分布式协议与协调构件**<br>[<img src="../gallery/assets/sosp-2026-xtra-F3-8a43d513a34f2413.png" alt="XTRA · SOSP 2026 · 样本外补充 F3" width="180">](../gallery/papers/sosp-2026-xtra.md#f3) | [XTRA · SOSP 2026 · 样本外补充 F3](../docs/design-figures.md#xtra-coordination)（样本外） · [CREST · ASPLOS 2026 · 样本外补充 F6](../docs/design-figures.md#cell-conflict)（样本外） · [CREST · ASPLOS 2026 · 样本外补充 F7](../docs/design-figures.md#cell-conflict)（样本外） · [CREST · ASPLOS 2026 · 样本外补充 F9](../docs/design-figures.md#transaction-block-overlap)（样本外） |
 | **文件、存储与缓存软件**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F1-fb0a7d432fae664f.png" alt="LDC · EuroSys 2026 · 样本外补充 F1" width="180">](../gallery/papers/eurosys-2026-ldc.md#f1) | [LDC · EuroSys 2026 · 样本外补充 F1](../docs/design-figures.md#cache-placement)（样本外） · [LDC · EuroSys 2026 · 样本外补充 F4](../docs/design-figures.md#cache-placement)（样本外） · [HMFS · SoCC 2025 · 样本外补充 F3](../docs/design-figures.md#metadata-structure)（样本外） · [HMFS · SoCC 2025 · 样本外补充 F6](../docs/design-figures.md#directory-listing-timeline)（样本外） · [HMFS · SoCC 2025 · 样本外补充 F5](../docs/design-figures.md#create-commit-boundary)（样本外） |
 | **矩阵与张量计算内核**<br>[<img src="../gallery/assets/ics-2025-fused3s-F2-7e2e1166c3d4aee1.png" alt="Fused3S · ICS 2025 · 样本外补充 F2" width="180">](../gallery/papers/ics-2025-fused3s.md#f2) | [Fused3S · ICS 2025 · 样本外补充 F2](../docs/design-figures.md#thread-block-ownership)（样本外） |
+| **CPU/GPU处理器与执行构件**<br>[<img src="../gallery/assets/micro-2025-atr-F3-270df22dfb060390.png" alt="ATR · MICRO 2025 F3" width="180">](../gallery/papers/micro-2025-atr.md#f3) | [ATR · MICRO 2025 F3](../docs/design-figures.md#register-lifetime)（固定样本） |
 | **互连、网络接口与数据通路**<br>[<img src="../gallery/assets/micro-2025-netsparse-F4-1fc3e7b46551bd57.png" alt="NetSparse · MICRO 2025 F4" width="180">](../gallery/papers/micro-2025-netsparse.md#f4) | [NetSparse · MICRO 2025 F4](../docs/design-figures.md#nic-boundaries)（固定样本） |
 | **缓存、地址转换与DRAM系统**<br>[<img src="../gallery/assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png" alt="PIPM · ASPLOS 2026 · 样本外补充 F6" width="180">](../gallery/papers/asplos-2026-pipm.md#f6) | [PIPM · ASPLOS 2026 · 样本外补充 F6](../docs/design-figures.md#overview)（样本外） · [PIPM · ASPLOS 2026 · 样本外补充 F9](../docs/design-figures.md#pipm-resource-events)（样本外） · [LVM · MICRO 2025 F8](../docs/design-figures.md#representation)（固定样本） |
 | **量子纠错解码算法与软件**<br>[<img src="../gallery/assets/arxiv-2507.00254v3-bpsf-F4-919d277f6fa24f4c.png" alt="BP-SF · arXiv v3 F4" width="180">](../gallery/papers/hpca-2026-bpsf.md#f4) | [BP-SF · arXiv v3 F4](../docs/design-figures.md#success-and-fallback)（固定样本） |

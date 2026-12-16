@@ -118,12 +118,14 @@ class DesignSelectionTests(unittest.TestCase):
         data = load_access()
         groups = design_links(data)
         rows = [row for group in groups.values() for row in group]
+        self.assertTrue(any(f['paper_id'] == 'micro-2025-atr' and f['figure_number'] == 3 and fixed
+                            for f, _, fixed in groups['CPU/GPU处理器与执行构件']))
         self.assertTrue(any(f['paper_id'] == 'micro-2025-streamtensor' and f['figure_number'] == 5 and fixed
                             for f, _, fixed in groups['编译器、语言与中间表示']))
         self.assertTrue(any(f['paper_id'] == 'micro-2025-netsparse' and f['figure_number'] == 4 and fixed
                             for f, _, fixed in groups['互连、网络接口与数据通路']))
-        self.assertEqual(len(rows), 35)
-        self.assertEqual(len({f['id'] for f, _, _ in rows}), 35)
+        self.assertEqual(len(rows), 36)
+        self.assertEqual(len({f['id'] for f, _, _ in rows}), 36)
         rendered = render().split('<a id="design-by-object"></a>')[1].split('<a id="experimental-by-object"></a>')[0]
         self.assertEqual(rendered.count('<img '), len(groups))
         for f, target, fixed in rows:

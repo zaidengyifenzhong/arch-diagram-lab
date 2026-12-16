@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 26 个案例、35 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 27 个案例、36 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -71,9 +71,7 @@
 | **初始尝试失败后，进入哪一批并行补救？**<br>[<img src="../gallery/assets/arxiv-2507.00254v3-bpsf-F4-919d277f6fa24f4c.png" alt="BP-SF F4：初始 BP 成功直接返回，失败后并行探索修改校验子" width="240">](../gallery/papers/hpca-2026-bpsf.md#f4)<br>[BP-SF F4 · 完整图与署名](../gallery/papers/hpca-2026-bpsf.md#f4) · [读法](#success-and-fallback) | 两个判定点界定初始尝试与并行补救；分支长短不表示耗时。 |
 | **同一逻辑树，哪些数组必须存？**<br>[<img src="../gallery/assets/asplos-2026-rteaal-F13-b7a160010e40204d.png" alt="RTeAAL Sim F13：OIM 纤维树与坐标、载荷数组对应" width="240">](../gallery/papers/asplos-2026-rteaal.md#f13)<br>[RTeAAL Sim F13 · 完整图与署名](../gallery/papers/asplos-2026-rteaal.md#f13) · [读法](#logical-tree-to-arrays) | 逻辑层次不等于指针或物理存储层级；红框只标保留数组。 |
 | **创建文件在哪一步提交？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F5-75b2e6c621de6087.png" alt="HMFS F5：插入 Creating 元数据、更新父目录提交、转为 Normal" width="240">](../gallery/papers/socc-2025-hmfs.md#f5)<br>[HMFS F5 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f5) · [读法](#create-commit-boundary) | 操作编号标顺序，指针标引用；不是目录枚举或实测时间线。 |
-
-
-
+| **值已不用，为什么还不能等同于确认可释放？**<br>[<img src="../gallery/assets/micro-2025-atr-F3-270df22dfb060390.png" alt="ATR F3：In-use、Unused、Verified-unused 与指令事件" width="240">](../gallery/papers/micro-2025-atr.md#f3)<br>[ATR F3 · 完整图与署名](../gallery/papers/micro-2025-atr.md#f3) · [读法](#register-lifetime) | 先用最小指令序列说明生命周期，再去 F7 找硬件跟踪位置。 |
 
 <a id="browse-simulation"></a>
 ### 仿真工具与执行工作流
@@ -562,3 +560,16 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 **何时还需下一张：** [F6（物理 p7）](../gallery/papers/micro-2025-streamtensor.md#f6)才把分块、转为 dataflow、融合以及 pack/widen 放回编译流程；沿 Kernel 0/1 与张量类型继续追踪。F5 的数字与箭头不是硬件时钟、实测传输时长或吞吐保证，不能仅凭转换器方框估算面积与延迟。
 
 [返回数据流缩略图](#browse-flow)
+
+<a id="register-lifetime"></a>
+## 27. 处理器机制动机：不用了与确认不用了分开画
+
+[![ATR F3：三条指令及寄存器值的使用、空闲与确认空闲阶段](../gallery/assets/micro-2025-atr-F3-270df22dfb060390.png)](../gallery/papers/micro-2025-atr.md#f3)
+
+*固定样本既有原图 · 14 页 MICRO 2025 作者会议稿，物理 p3 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/micro-2025-atr.md#f3) · [原文页](https://hlitz.github.io/papers/atr.pdf#page=3)*
+
+**第一张机制图先回答什么：** 左侧 I1 定义 r1、I2 使用它、I3 再定义 r1；右侧将 Renamed、Consumed/Redefined、Precommitted、Committed 事件与上方 In-use、Unused、Verified-unused 区间对齐。适合先解释“值不再被使用”与“能够确认这一点”之间的区别，而不是立即堆出所有硬件表项。
+
+**下一张才回答在哪里实现：** [F7（物理 p6）](../gallery/papers/micro-2025-atr.md#f7)用 Original Design／ATR Modification 图例，把 Consumer Count、Consumed Tracking 等放回寄存器文件、执行单元及相关结构。F3 是生命周期示意，没有周期刻度；区间长度不是实测延迟、寄存器节省比例或加速比，也不能把 Unused 起点直接当成任意实现都安全的释放点。
+
+[返回状态与事件缩略图](#browse-state)
