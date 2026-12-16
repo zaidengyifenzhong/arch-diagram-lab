@@ -30,6 +30,8 @@
 
 ## F2
 
+[精选：剖析工具：记录事件与事后归因分开画](../../docs/design-figures.md#trace-attribution)
+
 **非实验图 · 框图、流程图**
 
 ![图 2：框图、流程图。原论文 ucTrace: A Multi-Layer Profiling Tool for UCX-driven Communication，PDF 第 2 页。](../assets/ipdps2026-uctrace-F2-aca82ef147801b81.png)

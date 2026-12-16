@@ -30,6 +30,8 @@ MUX示例对照普通聚合与位置/算子敏感表示，不是测量结果。
 
 ## F2
 
+[精选：电路表示：同一节点何时从算子变为中间值？](../../docs/design-figures.md#circuit-node-roles)
+
 **非实验图 · 电路图、节点连线图**
 
 ![图 2：电路图、节点连线图。原论文 TRACE: Learning to Compute on Circuit Graphs，PDF 第 2 页。](../assets/dac-2026-trace-F2-e2992a6a6cc7635d.png)

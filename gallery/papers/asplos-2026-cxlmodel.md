@@ -14,6 +14,8 @@
 
 ## F1
 
+[精选：并发语义：箭头终点保证写到了哪里？](../../docs/design-figures.md#store-flush-semantics)
+
 **非实验图 · CXL存储与刷新语义示意图**
 
 ![图 1：CXL存储与刷新语义示意图。原论文 A Programming Model for Disaggregated Memory over CXL，PDF 第 5 页。](../assets/asplos-2026-cxlmodel-F1-e11614782937136f.png)

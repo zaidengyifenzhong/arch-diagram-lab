@@ -74,9 +74,9 @@ def check():
     purpose_groups = {
         'browse-hardware-tool': ('micro-2025-quartz-F3', 'isca-2025-assassyn-F3', 'isca-2026-dicephy-F1'),
         'browse-structure': ('asplos-2026-pipm-F6', 'eurosys-2026-ldc-F4', 'socc-2025-hmfs-F3', 'sosp-2026-xtra-F3', 'isca-2025-assassyn-F10', 'eurosys-2026-ldc-F1', 'micro-2025-netsparse-F4'),
-        'browse-flow': ('isca-2026-dicephy-F4', 'todaes-2026-redon-F2', 'ics-2025-fused3s-F2', 'ipdps2026-vla-quantum-F4', 'asplos-2026-crest-F9', 'todaes-2026-redon-F5', 'micro-2025-streamtensor-F5'),
-        'browse-software': ('eurosys-2026-fix-F5',),
-        'browse-state': ('asplos-2026-vcxlgen-F4', 'micro-2025-lvm-F8', 'asplos-2026-crest-F7', 'asplos-2026-crest-F6', 'socc-2025-hmfs-F6', 'asplos-2026-vcxlgen-F6', 'asplos-2026-pipm-F9', 'asplos-2026-cxlalloc-F4', 'arxiv-2507.00254v3-bpsf-F4', 'asplos-2026-rteaal-F13', 'socc-2025-hmfs-F5', 'micro-2025-atr-F3'),
+        'browse-flow': ('asplos-2026-naylor-F8', 'dac-2026-trace-F2', 'isca-2026-dicephy-F4', 'todaes-2026-redon-F2', 'ics-2025-fused3s-F2', 'ipdps2026-vla-quantum-F4', 'asplos-2026-crest-F9', 'todaes-2026-redon-F5', 'micro-2025-streamtensor-F5'),
+        'browse-software': ('ipdps2026-uctrace-F2', 'dac-2026-sandwich-F5', 'eurosys-2026-fix-F5',),
+        'browse-state': ('asplos-2026-cxlmodel-F1', 'asplos-2026-vcxlgen-F4', 'micro-2025-lvm-F8', 'asplos-2026-crest-F7', 'asplos-2026-crest-F6', 'socc-2025-hmfs-F6', 'asplos-2026-vcxlgen-F6', 'asplos-2026-pipm-F9', 'asplos-2026-cxlalloc-F4', 'arxiv-2507.00254v3-bpsf-F4', 'asplos-2026-rteaal-F13', 'socc-2025-hmfs-F5', 'micro-2025-atr-F3'),
         'browse-simulation': ('taco-2026-looppoint-F2', 'isca-2025-assassyn-F9', 'asplos-2025-virtuoso-F4', 'asplos-2025-virtuoso-F5', 'micro-2025-omnisim-F2', 'micro-2025-omnisim-F7'),
     }
     browse = design.split('<a id="browse-design"></a>')[1].split('按名称找：')[0]
@@ -100,10 +100,10 @@ def check():
         assert f']({src})' in design, 'Thumbnail must reuse a full card image'
         with Image.open(dest) as im:
             im.verify()
-    assert len(re.findall(r'!\[', design)) == 36
+    assert len(re.findall(r'!\[', design)) == 41
     assert len(re.findall(r'^## \d+\.', exp, re.M)) == 7
-    assert len(re.findall(r'^## \d+\.', design, re.M)) == 27
-    print(f'Reading tracks: {links} local links/anchors valid; {len(figures)} experimental images + 7 source-only cases; 36 published-image design cards across 27 cases; 36 decodable linked thumbnails.')
+    assert len(re.findall(r'^## \d+\.', design, re.M)) == 32
+    print(f'Reading tracks: {links} local links/anchors valid; {len(figures)} experimental images + 7 source-only cases; 41 published-image design cards across 32 cases; 41 decodable linked thumbnails.')
 
 
 if __name__ == '__main__':

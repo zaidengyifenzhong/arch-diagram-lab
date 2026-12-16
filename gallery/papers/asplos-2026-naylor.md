@@ -52,6 +52,8 @@
 
 ## F8
 
+[精选：内存保护：检查放进哪一级数据通路？](../../docs/design-figures.md#capability-pipeline)
+
 **非实验图 · 能力检查流水线扩展图**
 
 ![图 8：能力检查流水线扩展图。原论文 CHERI-SIMT: Implementing Capability Memory Protection in GPUs，PDF 第 9 页。](../assets/asplos-2026-naylor-F8-abbb5d79fa7137c6.png)

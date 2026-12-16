@@ -28,6 +28,8 @@
 
 ## F5
 
+[精选：推理系统：离线生成与运行时切换分开画](../../docs/design-figures.md#serving-plan-runtime)
+
 **非实验图 · 离线生成与在线运行流程**
 
 ![图 5：离线生成与在线运行流程。原论文 Sandwich: Joint Configuration Search and Hot-Switching for Efficient CPU LLM Serving，PDF 第 3 页。](../assets/dac-2026-sandwich-F5-bf41e80e4cbcb698.png)

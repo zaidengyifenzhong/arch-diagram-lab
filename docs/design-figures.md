@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 27 个案例、36 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 32 个案例、41 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -45,6 +45,8 @@
 | **同一行由几个线程块负责？**<br>[<img src="../gallery/assets/ics-2025-fused3s-F2-7e2e1166c3d4aee1.png" alt="Fused3S F2：node-parallel 与 edge-parallel 数据归属" width="240">](../gallery/papers/ics-2025-fused3s.md#f2)<br>[Fused3S F2 · 完整图与署名](../gallery/papers/ics-2025-fused3s.md#f2) · [读法](#thread-block-ownership) | **逻辑状态怎样装入宿主寄存器？**<br>[<img src="../gallery/assets/ipdps2026-vla-quantum-F4-43f0b9e0fd3d6e69.png" alt="VLA Quantum F4：交错复数状态向量从内存拆到 v0/v1" width="240">](../gallery/papers/ipdps2026-vla-quantum.md#f4)<br>[VLA Quantum F4 · 完整图与署名](../gallery/papers/ipdps2026-vla-quantum.md#f4) · [读法](#vector-register-mapping) |
 | **等待怎样变成执行块重叠？**<br>[<img src="../gallery/assets/asplos-2026-crest-F9-f4e21793853d19ca.png" alt="CREST F9：键依赖、等待与事务执行块重叠" width="240">](../gallery/papers/asplos-2026-crest.md#f9)<br>[CREST F9 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f9) · [读法](#transaction-block-overlap) | 软件事务的执行块，不是硬件流水级或实测时间轴。 |
 | **减少的是组内参数还是跨层参数？**<br>[<img src="../gallery/assets/todaes-2026-redon-F5-0355ff0c7c3ab802.png" alt="ReDON F5：组内共享与跨层共享的两种参数归属" width="240">](../gallery/papers/todaes-2026-redon.md#f5)<br>[ReDON F5 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f5) · [读法](#parameter-sharing) | 对齐共享前后结构与参数表达式；实验另看同文 F11。 |
+| **电路表示：同一节点何时从算子变为中间值？**<br>[<img src="../gallery/assets/dac-2026-trace-F2-e2992a6a6cc7635d.png" alt="电路表示：同一节点何时从算子变为中间值？" width="240">](../gallery/papers/dac-2026-trace.md#f2)<br>[TRACE F2 · 完整图与署名](../gallery/papers/dac-2026-trace.md#f2) · [读法](#circuit-node-roles) | 固定节点编号，改变算子与中间值角色；步骤不是时钟。 |
+| **内存保护：检查放进哪一级数据通路？**<br>[<img src="../gallery/assets/asplos-2026-naylor-F8-abbb5d79fa7137c6.png" alt="内存保护：检查放进哪一级数据通路？" width="240">](../gallery/papers/asplos-2026-naylor.md#f8)<br>[CHERI-SIMT F8 · 完整图与署名](../gallery/papers/asplos-2026-naylor.md#f8) · [读法](#capability-pipeline) | 沿地址计算找能力检查；共享功能单元单独接出。 |
 | **同一张量为何还需要布局转换？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F5-eaf9a6c1af1ded62.png" alt="StreamTensor F5：同一张量的三种迭代布局与生产消费接口匹配" width="240">](../gallery/papers/micro-2025-streamtensor.md#f5)<br>[StreamTensor F5 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f5) · [读法](#tensor-layout-contract) | 先固定逻辑张量，再比较迭代映射；下一张 F6 展开编译变换。 |
 
 <a id="browse-software"></a>
@@ -54,6 +56,8 @@
 
 | 原图 | 读图边界 |
 |---|---|
+| **推理系统：离线生成与运行时切换分开画**<br>[<img src="../gallery/assets/dac-2026-sandwich-F5-bf41e80e4cbcb698.png" alt="推理系统：离线生成与运行时切换分开画" width="240">](../gallery/papers/dac-2026-sandwich.md#f5)<br>[Sandwich F5 · 完整图与署名](../gallery/papers/dac-2026-sandwich.md#f5) · [读法](#serving-plan-runtime) | 离线生成配置与运行时切换各有边界。 |
+| **剖析工具：记录事件与事后归因分开画**<br>[<img src="../gallery/assets/ipdps2026-uctrace-F2-aca82ef147801b81.png" alt="剖析工具：记录事件与事后归因分开画" width="240">](../gallery/papers/ipdps2026-uctrace.md#f2)<br>[ucTrace F2 · 完整图与署名](../gallery/papers/ipdps2026-uctrace.md#f2) · [读法](#trace-attribution) | 运行时采集与事后日志处理分开；不是网络拓扑。 |
 | **传统程序如何接上运行时？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F5-ddd4b5a650504c29.png" alt="Fix F5：POSIX/C、WASI 与 Fixpoint API 的软件边界" width="240">](../gallery/papers/eurosys-2026-fix.md#f5)<br>[Fix F5 · 完整图与署名](../gallery/papers/eurosys-2026-fix.md#f5) · [读法](#software-boundaries) | 接口层不是物理互连；函数调用示意也不是实测时间线。 |
 
 <a id="browse-state"></a>
@@ -71,6 +75,7 @@
 | **初始尝试失败后，进入哪一批并行补救？**<br>[<img src="../gallery/assets/arxiv-2507.00254v3-bpsf-F4-919d277f6fa24f4c.png" alt="BP-SF F4：初始 BP 成功直接返回，失败后并行探索修改校验子" width="240">](../gallery/papers/hpca-2026-bpsf.md#f4)<br>[BP-SF F4 · 完整图与署名](../gallery/papers/hpca-2026-bpsf.md#f4) · [读法](#success-and-fallback) | 两个判定点界定初始尝试与并行补救；分支长短不表示耗时。 |
 | **同一逻辑树，哪些数组必须存？**<br>[<img src="../gallery/assets/asplos-2026-rteaal-F13-b7a160010e40204d.png" alt="RTeAAL Sim F13：OIM 纤维树与坐标、载荷数组对应" width="240">](../gallery/papers/asplos-2026-rteaal.md#f13)<br>[RTeAAL Sim F13 · 完整图与署名](../gallery/papers/asplos-2026-rteaal.md#f13) · [读法](#logical-tree-to-arrays) | 逻辑层次不等于指针或物理存储层级；红框只标保留数组。 |
 | **创建文件在哪一步提交？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F5-75b2e6c621de6087.png" alt="HMFS F5：插入 Creating 元数据、更新父目录提交、转为 Normal" width="240">](../gallery/papers/socc-2025-hmfs.md#f5)<br>[HMFS F5 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f5) · [读法](#create-commit-boundary) | 操作编号标顺序，指针标引用；不是目录枚举或实测时间线。 |
+| **并发语义：箭头终点保证写到了哪里？**<br>[<img src="../gallery/assets/asplos-2026-cxlmodel-F1-e11614782937136f.png" alt="并发语义：箭头终点保证写到了哪里？" width="240">](../gallery/papers/asplos-2026-cxlmodel.md#f1)<br>[CXL0 F1 · 完整图与署名](../gallery/papers/asplos-2026-cxlmodel.md#f1) · [读法](#store-flush-semantics) | 箭头终点标传播保证，线型区分操作与非确定传播。 |
 | **值已不用，为什么还不能等同于确认可释放？**<br>[<img src="../gallery/assets/micro-2025-atr-F3-270df22dfb060390.png" alt="ATR F3：In-use、Unused、Verified-unused 与指令事件" width="240">](../gallery/papers/micro-2025-atr.md#f3)<br>[ATR F3 · 完整图与署名](../gallery/papers/micro-2025-atr.md#f3) · [读法](#register-lifetime) | 先用最小指令序列说明生命周期，再去 F7 找硬件跟踪位置。 |
 
 <a id="browse-simulation"></a>
@@ -573,3 +578,58 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 **下一张才回答在哪里实现：** [F7（物理 p6）](../gallery/papers/micro-2025-atr.md#f7)用 Original Design／ATR Modification 图例，把 Consumer Count、Consumed Tracking 等放回寄存器文件、执行单元及相关结构。F3 是生命周期示意，没有周期刻度；区间长度不是实测延迟、寄存器节省比例或加速比，也不能把 Unused 起点直接当成任意实现都安全的释放点。
 
 [返回状态与事件缩略图](#browse-state)
+
+<a id="circuit-node-roles"></a>
+## 28. 电路表示：同一节点何时从算子变为中间值？
+
+[![电路表示：同一节点何时从算子变为中间值？](../gallery/assets/dac-2026-trace-F2-e2992a6a6cc7635d.png)](../gallery/papers/dac-2026-trace.md#f2)
+
+*固定样本既有原图 · 8 页 arXiv:2509.21886v3 作者预印本，物理 p2 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/dac-2026-trace.md#f2) · [原文页](https://arxiv.org/pdf/2509.21886v3#page=2)*
+
+介绍电路图表示时，保留节点编号、用颜色区分输入／算子／中间变量：Step 1 的节点 1、2 执行运算，Step 2 把结果交给后续算子，边表示数据依赖；这两步不是两个实测时钟周期，也不能把预印本的会议占位信息当正式出版证明。
+
+[返回缩略图](#browse-flow)
+
+<a id="capability-pipeline"></a>
+## 29. 内存保护：检查放进哪一级数据通路？
+
+[![内存保护：检查放进哪一级数据通路？](../gallery/assets/asplos-2026-naylor-F8-abbb5d79fa7137c6.png)](../gallery/papers/asplos-2026-naylor.md#f8)
+
+*固定样本既有原图 · 17 页 ASPLOS 2026 作者会议稿，物理 p9 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/asplos-2026-naylor.md#f8) · [原文页](https://www.cl.cam.ac.uk/~tmj32/papers/docs/naylor26-asplos.pdf#page=9)*
+
+解释能力检查如何加入现有流水线时，沿 Operand Fetch → Execute / Suspend → Writeback 追踪地址加法到 setAddr、isAccessInBounds 的连线，并用独立 SFU 请求／响应口区分共享功能与每 lane 数据通路；这是流水级和位宽标注，不是整颗 GPU 拓扑或实测检查开销。
+
+[返回缩略图](#browse-flow)
+
+<a id="store-flush-semantics"></a>
+## 30. 并发语义：箭头终点保证写到了哪里？
+
+[![并发语义：箭头终点保证写到了哪里？](../gallery/assets/asplos-2026-cxlmodel-F1-e11614782937136f.png)](../gallery/papers/asplos-2026-cxlmodel.md#f1)
+
+*固定样本既有原图 · 18 页 ASPLOS 2026 作者会议稿，物理 p5 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/asplos-2026-cxlmodel.md#f1) · [原文页](https://www.cs.tau.ac.il/~orilahav/papers/asplos26.pdf#page=5)*
+
+定义存储／刷新原语时，先固定两侧缓存与内存的位置，再用实线、双线和点线分别表示 store、flush 与非确定传播，箭头终点表示该操作或传播步骤保证到达的位置；编号是不同原语示例，均由左节点发出，不是必须依次执行的七步协议，也不描述完整一致性协议。
+
+[返回缩略图](#browse-state)
+
+<a id="serving-plan-runtime"></a>
+## 31. 推理系统：离线生成与运行时切换分开画
+
+[![推理系统：离线生成与运行时切换分开画](../gallery/assets/dac-2026-sandwich-F5-bf41e80e4cbcb698.png)](../gallery/papers/dac-2026-sandwich.md#f5)
+
+*固定样本既有原图 · 7 页 DAC 2026 作者会议稿，物理 p3 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/dac-2026-sandwich.md#f5) · [原文页](https://i.cs.hku.hk/~cwu/papers/jtzhao-dac26.pdf#page=3)*
+
+解释服务系统怎样把硬件信息变成运行配置时，用 S1/S2/S3 边界隔开配置生成、张量程序生成和 Runtime，先追 TopoTree → Service Configuration，再看 prefill／decode 的 Hot Switch；S1/S2 在离线执行，箭头不是每次请求都重新搜索的时间线，图也不能给出切换代价。
+
+[返回缩略图](#browse-software)
+
+<a id="trace-attribution"></a>
+## 32. 剖析工具：记录事件与事后归因分开画
+
+[![剖析工具：记录事件与事后归因分开画](../gallery/assets/ipdps2026-uctrace-F2-aca82ef147801b81.png)](../gallery/papers/ipdps2026-uctrace.md#f2)
+
+*固定样本既有原图 · 13 页 arXiv:2602.19084v1 作者稿，物理 p2 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/ipdps2026-uctrace.md#f2) · [原文页](https://arxiv.org/pdf/2602.19084v1#page=2)*
+
+介绍多层剖析工具时，用 UCX／ucTrace 边界定位调用拦截与 completion 跟踪，再沿日志箭头到运行结束后的 Log Processing 和 Visualizer；把 MPI rank、设备归因分别接入，便于说明证据来源，但这里是采集与处理流程，连线不是物理网络拓扑，编号也不是请求的实测时长。
+
+[返回缩略图](#browse-software)
