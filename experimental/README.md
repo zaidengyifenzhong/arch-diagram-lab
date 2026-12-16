@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、35 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、36 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -446,3 +446,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 [原文物理 p11](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=11) · [图卡](../docs/experimental-figures.md#crest-f13)
 
 ![CREST F13：P99 和 P99.9 两面板](assets/asplos-2026-crest-F13.png)
+
+
+<a id="ldc-f14"></a>
+## LDC F14：原型吞吐与模拟缓存相似度
+
+署名：Kiran Hombal、Henry Zhu、Shreesha G. Bhat、Neil Kaushikkar、Ramnatthan Alagappan、Aishwarya Ganesan。*A Logically Disaggregated Cache for Replicated Storage Systems*，EuroSys 2026，DOI 10.1145/3767295.3803608。使用[已核验的 18 页作者 Git 版本](#ldc-f10)；Copyright 2026 owner/authors，物理 p1 印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，不表示作者背书。
+
+核验 F14 物理 p13、§5.7（p12）和 §2.2（p3），未见本图第三方信用或许可例外。576 dpi 裁切完整两面板，保留各自图例、坐标、单位与面板标题；排除主图注、邻图与正文，未重绘改色，未上传 PDF 或复现实验。精确源与图片哈希、尺寸、裁框见[逐图清单](figures.json)。
+
+[原文 p13](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=13) · [图卡](../docs/experimental-figures.md#ldc-f14)
+
+![LDC F14：原型吞吐与模拟缓存相似度完整两面板](assets/eurosys-2026-ldc-F14.png)

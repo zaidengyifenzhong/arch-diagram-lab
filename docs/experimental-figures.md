@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **35 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F12/F13/F14/F15、Fused3S F5/F7/F8、LDC F8/F10、HMFS F2/F9/F10/F12、Fix F7/F8/F9/F10、XTRA F9/F10/F11、vCXLGen F11/F12/F13、Assassyn F16/F17、ReDON F9/F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **36 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F12/F13/F14/F15、Fused3S F5/F7/F8、LDC F8/F10/F14、HMFS F2/F9/F10/F12、Fix F7/F8/F9/F10、XTRA F9/F10/F11、vCXLGen F11/F12/F13、Assassyn F16/F17、ReDON F9/F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -54,6 +54,7 @@
 | **一致性容量用尽，还是同步机制也变了？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F11.png" alt="XTRA F11：固定 S 规模，三种工作负载的吞吐随 HCC 容量变化" width="260">](../experimental/assets/sosp-2026-xtra-F11.png)<br>[读法](#xtra-f11) · [署名](../experimental/README.md#xtra-f11) | 以工作负载分面；0 MB 点须另注明同步机制回退。 |
 | **平均更低，中位数也更低吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F12.png" alt="CREST F12：相同工作负载与协调者数量下的平均时延和 P50" width="260">](../experimental/assets/asplos-2026-crest-F12.png)<br>[读法](#crest-f12) · [署名](../experimental/README.md#crest-f12) | 上下按负载配对；不同统计量不是不同重复试验。 |
 | **中位数低，尾部也低吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F13.png" alt="CREST F13：240 个协调者下各负载的 P99 与 P99.9" width="260">](../experimental/assets/asplos-2026-crest-F13.png)<br>[读法](#crest-f13) · [署名](../experimental/README.md#crest-f13) | 同配置再看尾部分位数；不是完整 CDF。 |
+| **同图两个面板用了同一种评估吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F14.png" alt="LDC F14：实测吞吐与模拟 CSF，各自保留基线和单位" width="260">](../experimental/assets/eurosys-2026-ldc-F14.png)<br>[读法](#ldc-f14) · [署名](../experimental/README.md#ldc-f14) | 不把实测与模拟的不同指标拼成配对样本。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -100,6 +101,7 @@
 | 同一批负载的预测值与参照值 | 哪些负载偏离？按同一负载配对；不同量纲分面 | [LoopPoint F5：配对误差](#looppoint-f5) · [F8：百分比与 MPKI 差](#looppoint-f8) |
 | 两种验证环境，或误差与成本两组数 | 参考是谁、代价算什么？保留不同指标与计时边界 | [LoopPoint F12：模拟／硬件 ROI 验证](#looppoint-f12) · [F11：误差与模拟工作量](#looppoint-f11) |
 | 工具在多种负载上的模拟吞吐 | 数量级跨度大时标明对数刻度；别读作目标硬件频率 | [Assassyn F16：模拟 k-cycles/s](#assassyn-f16) |
+| 同图含原型测量与模拟指标 | 分面保留方法、横轴和各自基线；相邻面板不自动构成配对证据 | [LDC F14](#ldc-f14) |
 | 同一配置的平均时延与中位数 | 按负载对齐面板；保留统计量和各自纵轴，不用 P50 代表全部请求 | [CREST F12：Avg 与 P50](#crest-f12) → [F13：固定 240 协调者的 P99/P99.9](#crest-f13) |
 | 同配置重复运行的平均值与离散度 | 均值柱加定义明确的误差条，写出次数与计时范围 | [Fix F10：五次运行标准差](#fix-f10) |
 | 同一验证任务的内存与时间，含未完成项 | 不同单位分面，资源上限和估计单独标记 | [vCXLGen F11：验证成本](#vcxlgen-f11) |
@@ -907,6 +909,21 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 **数据 → 选图：** [F12 的 240 协调者点](#crest-f12)中，TPC-C 的 Motor P50 较低，均值却更高；本图再看尾部，用并列分位数避免只报“典型值”。每个柱是一个系统/负载配置的分位数，不是分位区间内耗时总和，也不能据两柱恢复完整分布。YCSB 不能照搬 TPC-C 的排序结论。
 
 本图没有时间窗或随时间变化的拐点，不据此推断过载后的恢复过程。原图误差线完整保留，但已检查的图注和正文未明确其定义，不猜置信水平、重复次数或样本数。与 [XTRA F9](#xtra-f9) 都能讨论尾部摘要的读法，但不是同一平台或同场实验。
+
+<a id="ldc-f14"></a>
+## 原图卡：两面板在比较同一种“更好”吗？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+![LDC F14：左为吞吐 Mops/s，右为无量纲 CSF](../experimental/assets/eurosys-2026-ldc-F14.png)
+
+**LDC，18 页 EuroSys 作者稿，F14，物理 p13；方法见 p12 §5.7。** [精确来源与许可](../experimental/README.md#ldc-f14)。左侧是 Twig-kv 原型比较：横轴只读／50% 写，纵轴吞吐 Mops/s；CC-WI 写磁盘并失效缓存，CC-WB 改用 OrigCache 式写路径，两者均以 n-chance 协同缓存处理读，并支持 RDMA 远程访问。
+
+右侧用模拟器比较 OrigCache 的 LRU、S3-FIFO 与 LDC：横轴为 YCSB A/B/C/D/F，纵轴为无量纲缓存相似因子 CSF。§2.2 将各缓存对象集合的并集大小相对总容量计算并按副本数缩放；0 表示完全不同，1 表示完全相同。它不是命中率、吞吐或百分比延迟。
+
+**数据 → 选图：** 不同问题需要不同评估方法时，分面并各留图例、单位和方法说明。本图不能按左右相同柱高比较效果，也不能把右侧的 CSF 降幅换算成左侧吞吐增幅：工作负载、对照方法和指标均不同；右侧不是用模拟预测左侧原型的校准图。
+
+[同文 F4 机制原图](../gallery/papers/eurosys-2026-ldc.md#f4)解释本地／远程缓存访问与写路径；机制示意本身不能证明这里的吞吐收益。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

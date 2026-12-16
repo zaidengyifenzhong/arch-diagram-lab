@@ -666,6 +666,25 @@
       "dpi": 360,
       "license": "CC-BY-4.0",
       "review": "Exact source SHA-256, bytes and Git blob verified against existing record. Printed CC BY 4.0 on physical p2; F13 on p11 and section 8.3 Exp#3 checked. Full two panels, legend, axes, units, panel labels and error bars retained; neighboring F12, caption and prose excluded. No third-party figure credit or license exception found. Error-bar definition is not established by the inspected text; do not infer confidence intervals or repeated-run counts. No redrawing or recoloring."
+    },
+    {
+      "id": "eurosys-2026-ldc-f14",
+      "source_id": "eurosys-2026-ldc",
+      "figure": "F14",
+      "physical_page": 13,
+      "asset": "assets/eurosys-2026-ldc-F14.png",
+      "sha256": "da0762823873d23cd40ba4d2cbc54c0c9b64c3464373f9a40502dad67219a72f",
+      "width": 2672,
+      "height": 736,
+      "crop_box_pdf_points": [
+        139,
+        86,
+        473,
+        178
+      ],
+      "dpi": 576,
+      "license": "CC-BY-4.0",
+      "review": "Exact source bytes, Git blob and SHA-256 match existing approved source. Printed CC BY 4.0 on physical p1; F14 p13, section 5.7 p12, CSF definition section 2.2 p3 reviewed. Complete two panels, separate legends, axes, units and panel labels retained; caption, neighboring figures and prose excluded. No third-party figure credit or license exception found; comparisons to other policies are authors own evaluation. Panel a is prototype throughput; panel b is simulator CSF, not a paired performance prediction or hardware validation. No redraw or recoloring."
     }
   ],
   "sources": {
