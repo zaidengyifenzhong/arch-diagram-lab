@@ -27,6 +27,17 @@ def check():
     import json
     figures = json.loads((ROOT / 'experimental/figures.json').read_text())['figures']
     assert len(re.findall(r'!\[', exp)) == len(figures)
+    # Reader-facing totals must follow manifests/cards, not a second figure list.
+    readme = (ROOT / 'README.md').read_text()
+    credits = (ROOT / 'experimental/README.md').read_text()
+    papers = len({f['source_id'] for f in figures})
+    summary = f"{len(figures)} 张实验原图（{papers} 篇论文）"
+    assert summary in readme and summary in exp, 'Experimental entry totals drifted'
+    assert f"{papers} 篇、{len(figures)} 张实验原图" in credits
+    design_cards = len(re.findall(r'!\[', design))
+    design_cases = len(re.findall(r'^## \d+\.', design, re.M))
+    assert f"{design_cards} 张原图卡（{design_cases} 个案例）" in readme
+    assert f"{design_cases} 个案例、{design_cards} 张原图卡" in design
     for figure in figures:
         assert '../experimental/' + figure['asset'] in exp
     import sys
