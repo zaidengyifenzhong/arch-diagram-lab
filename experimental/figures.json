@@ -685,6 +685,25 @@
       "dpi": 576,
       "license": "CC-BY-4.0",
       "review": "Exact source bytes, Git blob and SHA-256 match existing approved source. Printed CC BY 4.0 on physical p1; F14 p13, section 5.7 p12, CSF definition section 2.2 p3 reviewed. Complete two panels, separate legends, axes, units and panel labels retained; caption, neighboring figures and prose excluded. No third-party figure credit or license exception found; comparisons to other policies are authors own evaluation. Panel a is prototype throughput; panel b is simulator CSF, not a paired performance prediction or hardware validation. No redraw or recoloring."
+    },
+    {
+      "id": "todaes-2026-redon-f4",
+      "source_id": "todaes-2026-redon",
+      "figure": "F4",
+      "physical_page": 6,
+      "asset": "assets/todaes-2026-redon-F4.png",
+      "sha256": "2caaf6ead8c3683e82069319c0d44104777c4f4834e611c92bb7ecdc664124d5",
+      "width": 2382,
+      "height": 1032,
+      "crop_box_pdf_points": [
+        45,
+        258,
+        442,
+        430
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Local exact 18-page author journal PDF SHA-256 matched existing source. Visible p1 CC BY 4.0, DOI and all six authors rechecked. Physical p6 complete page, F4 and section 3.2 p6-7 reviewed. Full four activation-fit panels and both optical setup diagrams, axes, legends and sensor labels preserved; adjacent F3, caption and prose excluded. No figure-specific third-party credit or exception found. Simulated 3x3 phase-encoded input with center-phase sweep and center detector readout, not measured device validation or a probability distribution. Final 432-dpi crop visually checked."
     }
   ],
   "sources": {

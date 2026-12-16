@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **36 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F12/F13/F14/F15、Fused3S F5/F7/F8、LDC F8/F10/F14、HMFS F2/F9/F10/F12、Fix F7/F8/F9/F10、XTRA F9/F10/F11、vCXLGen F11/F12/F13、Assassyn F16/F17、ReDON F9/F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **37 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F12/F13/F14/F15、Fused3S F5/F7/F8、LDC F8/F10/F14、HMFS F2/F9/F10/F12、Fix F7/F8/F9/F10、XTRA F9/F10/F11、vCXLGen F11/F12/F13、Assassyn F16/F17、ReDON F9/F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -29,12 +29,13 @@
 <a id="browse-validation"></a>
 ### 预测是否准确，参照是谁？
 
-先确认“预测值与哪个参考值配对”。下列原图验证抽样预测相对完整运行的偏差：F5／F8／F11 用模拟完整运行作参考；F12 的模拟与硬件系列各用自身平台的完整运行作参考，**不是模拟器输出与真机值直接配对**。当前这里没有已收录的实测值—模型预测值散点与 `y=x` 图。
+先确认“预测值与哪个参考值配对”。LoopPoint 原图验证抽样预测相对完整运行的偏差：F5／F8／F11 用模拟完整运行作参考；F12 的模拟与硬件系列各用自身平台的完整运行作参考，**不是模拟器输出与真机值直接配对**。ReDON F4 则以数学激活函数为目标，比较模拟输出的拟合形状；它不是硬件实测校准。当前这里没有已收录的实测值—模型预测值散点与 `y=x` 图。
 
 | 原图与读法 | 原图与读法 |
 |---|---|
 | **同一负载，误差怎样配对？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F5.png" alt="LoopPoint F5：两个核模型下的绝对百分比误差" width="260">](../experimental/assets/taco-2026-looppoint-F5.png)<br>[读法](#looppoint-f5) · [署名](../experimental/README.md#f5) | **三个指标为何用不同单位？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F8.png" alt="LoopPoint F8：周期百分比误差与 MPKI 绝对差" width="260">](../experimental/assets/taco-2026-looppoint-F8.png)<br>[读法](#looppoint-f8) · [署名](../experimental/README.md#f8) |
 | **误差与模拟加速能否互相替代？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F11.png" alt="LoopPoint F11：预测误差、串行与并行指令缩减加速三个面板" width="260">](../experimental/assets/taco-2026-looppoint-F11.png)<br>[读法](#looppoint-f11) · [署名](../experimental/README.md#looppoint-f11) | **模拟与真机验证，比较的是哪种误差？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F12.png" alt="LoopPoint F12：模拟与 Broadwell、Skylake 上的 ROI 抽样预测误差" width="260">](../experimental/assets/taco-2026-looppoint-F12.png)<br>[读法](#looppoint-f12) · [署名](../experimental/README.md#looppoint-f12) |
+| **输出曲线是否贴近目标函数？**<br>[<img src="../experimental/assets/todaes-2026-redon-F4.png" alt="ReDON F4：四种激活函数拟合曲线与两种模拟设置" width="260">](../experimental/assets/todaes-2026-redon-F4.png)<br>[读法](#redon-f4) · [署名](../experimental/README.md#redon-f4) | 共享输入坐标比较目标与拟合输出；不是实测预测校准或 CDF。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -96,6 +97,7 @@
 
 | 我有什么数据 | 我要回答什么／先尝试什么表达 | 可直接看原图 |
 |---|---|---|
+| 同一输入下的目标函数与拟合输出 | 叠加曲线查看局部偏离，保留各面板输出刻度；不是累计比例 | [ReDON F4：非线性表达能力](#redon-f4) |
 | 同一应用运行中随周期变化的 IPC | 如何同时看到全程与局部？用时间序列＋范围明确的放大图，保留不同刻度 | [LoopPoint F3：全程与选中区域](#looppoint-f3) |
 | 对照没有完整结果 | OOM 保留项目位置并标原因；未完成测试的折线止于最后观测点，不补零或插值；仅完成部分阶段的数值保留范围标注，不参加完整任务排名 | [Fused3S F8(a/c)：OOM](#fused3s-f8) · [XTRA F9 SmallBank：活锁后无结果](#xtra-f9) · [Fix F8(b)：map-only，缺少分解另说](#fix-f8) |
 | 同一批负载的预测值与参照值 | 哪些负载偏离？按同一负载配对；不同量纲分面 | [LoopPoint F5：配对误差](#looppoint-f5) · [F8：百分比与 MPKI 差](#looppoint-f8) |
@@ -924,6 +926,21 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 **数据 → 选图：** 不同问题需要不同评估方法时，分面并各留图例、单位和方法说明。本图不能按左右相同柱高比较效果，也不能把右侧的 CSF 降幅换算成左侧吞吐增幅：工作负载、对照方法和指标均不同；右侧不是用模拟预测左侧原型的校准图。
 
 [同文 F4 机制原图](../gallery/papers/eurosys-2026-ldc.md#f4)解释本地／远程缓存访问与写路径；机制示意本身不能证明这里的吞吐收益。
+
+<a id="redon-f4"></a>
+## 原图卡：同一输入下，输出能否贴近目标函数？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+![ReDON F4：GELU、ReLU、Tanh、Swish 四组目标与拟合曲线，完整保留模拟设置和图例](../experimental/assets/todaes-2026-redon-F4.png)
+
+**ReDON，18 页作者托管 ACM TODAES 稿，F4，物理 p6，§3.2 见 p6–7。** [精确版本、署名与 CC BY 4.0](../experimental/README.md#redon-f4)。沿用本库带出版字段占位符的作者稿，不混用 arXiv。
+
+**问题／数据 → 选图：** 同一个输入 x 对应目标函数、线性 DONN 与 ReDON 的输出时，把三条曲线叠在同一坐标中；四个目标分面，能看到单个平均误差掩盖的局部偏离。横轴 x 从 0 到 1，是中心输入的相位参数（光场为 exp(jπx)），不是时间或请求排名；纵轴是标量输出 y，不是概率，Swish 面板的上限也与其余不同。
+
+右侧保留比较设置：模拟 3×3 输入，只有中心相位变化，其余输入固定；读取中心探测器的归一化强度，ReDON 用二阶多项式调制与残差读出 x−ηF(x) 拟合目标。曲线相近支持这项受控模拟中的函数表达能力，不能据此声称实体器件已校准、分类精度有保证或所有输入空间都拟合良好；图中像素阵列是设置示意，不是相机照片。
+
+[对照机制 F2：软件算子怎样落到光学／电子环节](../gallery/papers/todaes-2026-redon.md#f2) · [F9：层配置与训练准确率是另一项实验](#redon-f9)
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习
