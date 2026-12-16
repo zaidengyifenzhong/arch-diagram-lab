@@ -50,6 +50,8 @@
 
 ## F4
 
+[精选读法：网络接口边界与收发方向](../../docs/design-figures.md#nic-boundaries)
+
 **非实验图 · 智能网卡架构**
 
 ![图 4：智能网卡架构。原论文 NetSparse: In-Network Acceleration of Distributed Sparse Kernels，PDF 第 5 页。](../assets/micro-2025-netsparse-F4-1fc3e7b46551bd57.png)

@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 24 个案例、33 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 25 个案例、34 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -32,6 +32,7 @@
 | **文件内容与元数据结构怎么分开？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F3-746a3cf5aea89e93.png" alt="HMFS F3：数据服务器、元数据服务器与局部索引展开" width="240">](../gallery/papers/socc-2025-hmfs.md#f3)<br>[HMFS F3 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f3) · [读法与实验](#metadata-structure) | **共享池中的哪些内容需要协调？**<br>[<img src="../gallery/assets/sosp-2026-xtra-F3-8a43d513a34f2413.png" alt="XTRA F3：协调目录的锁与版本，以及分离的应用数据、索引和日志" width="240">](../gallery/papers/sosp-2026-xtra.md#f3)<br>[XTRA F3 · 完整图与署名](../gallery/papers/sosp-2026-xtra.md#f3) · [读法与实验](#xtra-coordination) |
 | **生成 RTL 怎样实现 stage、寄存器和 FIFO？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F10-78eb47fb1dd25852.png" alt="Assassyn F10：stage、寄存器与 FIFO 的 RTL 支持结构" width="240">](../gallery/papers/isca-2025-assassyn.md#f10)<br>[Assassyn F10 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f10) · [读法](#simulator-vs-rtl) | 这是工具生成的硬件支持结构，不是宿主模拟器进程；同文 F9 才展开软件调度。 |
 | **连线是部署关系，还是一次访问？**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F1-fb0a7d432fae664f.png" alt="LDC F1：副本内缓存与磁盘，跨副本 RDMA 逻辑池" width="240">](../gallery/papers/eurosys-2026-ldc.md#f1)<br>[F1 · 完整图与署名](../gallery/papers/eurosys-2026-ldc.md#f1) · [与 F4 对读](#cache-placement) | 副本边界不等于网络布线；F4 再标具体读写路径。 |
+| **主机接口与网络收发在哪里相接？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F4-1fc3e7b46551bd57.png" alt="NetSparse F4：Host、PCIe、NoC 与 Concat/Deconcat 收发通路" width="240">](../gallery/papers/micro-2025-netsparse.md#f4)<br>[NetSparse F4 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f4) · [读法](#nic-boundaries) | 先认硬件边界，再按箭头区分出站拼接与入站拆分。 |
 
 <a id="browse-flow"></a>
 ### 流水线与跨层数据流
@@ -534,3 +535,16 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 **到实验核查：** [同文 F11](experimental-figures.md#redon-f11)在固定层设置后改变共享粒度，查看成本代理量与准确率；[F9](experimental-figures.md#redon-f9)则改变层配置，不能当成 F5 两种共享方式的直接消融。结构公式不是存储字节、实测能耗或精度保证，图中的光路也不是测量时间轴。
 
 [返回缩略图](#browse-flow)
+
+<a id="nic-boundaries"></a>
+## 25. 网络接口：先定位边界，再追收发方向
+
+[![NetSparse F4：主机接口、网卡内存、NoC 与网络收发模块](../gallery/assets/micro-2025-netsparse-F4-1fc3e7b46551bd57.png)](../gallery/papers/micro-2025-netsparse.md#f4)
+
+*固定样本既有原图 · MICRO 2025 作者 17 页会议排版稿，物理 p5 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/micro-2025-netsparse.md#f4) · [原文页](https://gergerog.github.io/files/micro25-3.pdf#page=5)*
+
+**先看哪条路：** 从 Host、PCIe 到 NoC 找主机边界，再沿 Q Control → Concat → Packet Buffer／Flow Control／Traffic Manager 找出站方向；入站从后者指向 Deconcat。Tx Q／Rx Q、RIG Unit 与 NIC DRAM 单独标出，让队列、处理单元和存储不会混成同一个“网卡”盒子。
+
+**可借鉴与边界：** 用同一张结构图保留主机侧、片内连接和网络侧三种位置，并给相反方向的操作各自命名；适合解释新增处理模块接在什么路径上。这里的连线不是按比例的延迟，也不显示每次请求的全部事件顺序或整个集群拓扑；不能由模块数推断吞吐。
+
+[返回硬件缩略图](#browse-structure)
