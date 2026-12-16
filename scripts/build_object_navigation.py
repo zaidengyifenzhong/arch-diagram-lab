@@ -45,16 +45,15 @@ def experimental_links(data):
     result = defaultdict(dict)
     for figure in manifest['figures']:
         pid = figure['source_id']
+        assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', pid), pid
         source = manifest['sources'][pid]
         if pid in data['by_id']:
             group = data['by_id'][pid]['object_group']
         else:
-            assert pid in data['supplemental_ids'], pid
+            # An experimental-only paper need not occur in the mechanism library.
+            assert pid in EXPERIMENTAL_SUPPLEMENTAL_GROUPS, pid
             group = EXPERIMENTAL_SUPPLEMENTAL_GROUPS[pid]
         assert group in groups, group
-        # Match exact published version, never a title alias or another edition.
-        entries = [f for f in data['assets'] if f['paper_id'] == pid]
-        assert any(f['source_url'] == source['url'] for f in entries), pid
         assert (ROOT / 'experimental' / figure['asset']).is_file()
         target = targets[figure['asset']]
         row = result[group].setdefault(pid, dict(source=source, links=[]))
@@ -185,7 +184,7 @@ def render():
                 mechanism_links = ' · '.join(
                     f"[F{f['figure_number']}](../gallery/papers/{pid}.md#f{str(f['figure_number']).lower()})"
                     for f in mechanisms)
-                assert mechanism_links, pid
+                mechanism_links = mechanism_links or '未收录同版机制原图'
                 lines.append(f"| **{cell(source['title'])}**<br>唯一 ID：`{pid}`<br>{cell(source['version'])} | {links} | {mechanism_links} |")
     return '\n'.join(lines) + '\n'
 

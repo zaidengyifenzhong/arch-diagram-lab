@@ -1,6 +1,9 @@
 import re
 import json
 import unittest
+import tempfile
+from unittest.mock import patch
+from copy import deepcopy
 from pathlib import Path
 from scripts.build_object_navigation import ROOT, render, anchor, SUPPLEMENTAL_LINKS, experimental_links, design_links
 from scripts.report_catalog_access import load_access
@@ -142,3 +145,57 @@ class DesignSelectionTests(unittest.TestCase):
             self.assertIn(f"{f['paper_short']} F{f['figure_number']}](../docs/design-figures.md#{target})", rendered)
             self.assertEqual(fixed, f['paper_id'] in data['by_id'])
             self.assertIn(f'id="{target}"', (ROOT / 'docs/design-figures.md').read_text())
+
+
+class IndependentExperimentalNavigationTests(unittest.TestCase):
+    """Fixtures never enter the published manifests or asset directories."""
+
+    def fixture_render(self, *, standalone=False, different_source=False, group=None):
+        import scripts.build_object_navigation as nav
+        data = load_access()
+        designs = design_links(data)
+        manifest = json.loads((ROOT / 'experimental/figures.json').read_text())
+        pid = 'asplos-2026-pipm'
+        source = deepcopy(manifest['sources'][pid])
+        figure = deepcopy(next(f for f in manifest['figures'] if f['source_id'] == pid))
+        if standalone:
+            pid = 'test-2026-independent'
+            figure['source_id'] = pid
+        if different_source:
+            source['url'] = 'https://example.org/another-exact-version.pdf'
+        manifest = dict(sources={pid: source}, figures=[figure])
+        mapping = dict(nav.EXPERIMENTAL_SUPPLEMENTAL_GROUPS)
+        mapping[pid] = group or '缓存、地址转换与DRAM系统'
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'experimental').mkdir()
+            (root / 'experimental/assets').symlink_to(ROOT / 'experimental/assets', target_is_directory=True)
+            (root / 'experimental/figures.json').write_text(json.dumps(manifest))
+            (root / 'docs').mkdir()
+            (root / 'docs/experimental-figures.md').write_text((ROOT / 'docs/experimental-figures.md').read_text())
+            with patch.object(nav, 'ROOT', root), patch.object(nav, 'load_access', return_value=data), patch.object(nav, 'design_links', return_value=designs), patch.object(nav, 'EXPERIMENTAL_SUPPLEMENTAL_GROUPS', mapping):
+                text = nav.render()
+        return next(line for line in text.splitlines() if f'唯一 ID：`{pid}`' in line)
+
+    def test_standalone_experiment_without_mechanism(self):
+        row = self.fixture_render(standalone=True)
+        self.assertIn('../docs/experimental-figures.md#pipm-f15', row)
+        self.assertIn('未收录同版机制原图', row)
+        self.assertNotIn('../gallery/papers/', row)
+
+    def test_same_id_different_source_does_not_link(self):
+        row = self.fixture_render(different_source=True)
+        self.assertIn('未收录同版机制原图', row)
+        self.assertNotIn('../gallery/papers/', row)
+
+    def test_same_id_and_source_still_link(self):
+        row = self.fixture_render()
+        self.assertIn('../gallery/papers/asplos-2026-pipm.md#f6', row)
+        self.assertNotIn('未收录同版机制原图', row)
+
+    def test_unknown_object_rejected(self):
+        with self.assertRaises(AssertionError):
+            self.fixture_render(standalone=True, group='unknown-object')
+
+    def test_published_index_unchanged(self):
+        self.assertEqual(render(), (ROOT / 'catalog/by-object.md').read_text())

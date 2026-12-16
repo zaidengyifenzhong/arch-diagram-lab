@@ -25,7 +25,12 @@
 
 先按[逐图审核流程](docs/gallery-pipeline.md)核查精确源字节、授权、第三方例外、图边界与可读性。来源许可不明时只做路线一。图卡可复用已发布资产，不要复制第二份 PNG；使用相对路径并链接到包含署名和许可的图页。
 
-现有导出器仅接受非实验图。实验图片放入 `experimental/assets/`，在 `experimental/figures.json` 记录精确版本、源文件与图片哈希、逐图许可检查、裁框和尺寸，在 `experimental/README.md` 署名，并运行 `python scripts/validate_experimental_gallery.py`。不能将实验图标成非实验图，也不计入非实验总数或固定样本覆盖。原生 PNG 与 PDF 裁切来源必须如实区分；首批清单为 PDF 裁切，其他来源类型须先补验证支持。
+两条原图提交路径相互独立，无需为实验图另收一张机制图：
+
+- **设计／机制原图：** 使用[非实验图库流程](docs/gallery-pipeline.md)，资产与元数据进入 `gallery/assets/` 和 `gallery/figures.json`，生成 `gallery/papers/` 的署名图页。现有导出器仅接受非实验图。
+- **实验原图：** 图片放入 `experimental/assets/`，在 `experimental/figures.json` 记录精确版本、源文件与图片哈希、逐图许可检查、裁框和尺寸，在 `experimental/README.md` 署名，并运行 `python scripts/validate_experimental_gallery.py`。不需要非实验图库中已有该论文。
+
+不能将实验图标成非实验图，也不计入非实验总数或固定样本覆盖。原生 PNG 与 PDF 裁切来源必须如实区分；实验清单当前为 PDF 裁切，其他来源类型须先补验证支持。
 
 <a id="publish-image-entry"></a>
 ## 让新增原图出现在读者入口
@@ -34,7 +39,7 @@
 
 1. **实验图卡：** 在 `docs/experimental-figures.md` 的 `source-only-cases` 之前放完整图，使用独占的 `<a id="paper-fn"></a>`，下一行标题为 `## 原图卡：…`。在数据问题缩略组中复用同一 PNG（有 alt、宽度 260），链接原图、读法和 `experimental/README.md` 署名；在 `choose-by-data` 表加入口。仅链接案例留在原文链接区域，不添加图片标签。
 2. **设计图卡：** 在 `docs/design-figures.md` 展示已有 `gallery/assets/` 资产，并在对应用途组加同图缩略入口（有 alt、宽度 240），链接 `gallery/papers/` 的图号及署名。两轨都同步 `scripts/check_reading_tracks.py` 中相应分组登记；该检查要求完整图卡与缩略图对应，不能仅改数量断言掩盖漏图。
-3. **对象索引：** `experimental/figures.json` 的 `source_id` 使用准确论文 ID。当前生成器要求同 ID 已有非实验图库记录，且 `sources[source_id].url` 与该记录的 `source_url` 完全一致；样本外论文还须在 `scripts/build_object_navigation.py` 的 `EXPERIMENTAL_SUPPLEMENTAL_GROUPS` 登记既有对象组。若新论文或不同版本不满足这一条件，应先补明确的版本登记支持和测试，不能借用相似标题的 ID、伪填 URL 或把实验图塞进非实验清单。
+3. **对象索引：** `experimental/figures.json` 的 `source_id` 使用稳定、准确的论文 ID（小写字母、数字和连字符），`sources[source_id]` 独立登记精确版本及来源。固定样本复用 `catalog/papers.json` 的 ID 和对象分类；样本外论文在 `scripts/build_object_navigation.py` 的 `EXPERIMENTAL_SUPPLEMENTAL_GROUPS` 显式登记一个已有研究对象组，不必加入非实验清单或固定 100 篇。仅当论文 ID 和来源 URL 都与非实验记录完全一致时，索引才显示机制跳转；否则显示“未收录同版机制原图”，实验图仍可独立浏览。不得借用相似标题的 ID、伪填 URL 或把不同版本误配。
 4. **再生并核查：** 从仓库根目录运行下面的命令。对象页是生成物，不手改；确认首页展示数量与两份实际清单一致，且没有把仅链接案例计为原图。
 
 ```sh
