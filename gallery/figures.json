@@ -4753,6 +4753,28 @@
       "attribution": "Wenhao Lv, Hao Guo, Qing Wang, Youyou Lu, Jiwu Shu. Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing. SoCC 2025. DOI: https://doi.org/10.1145/3772052.3772237. Copyright 2025 held by the owner/authors. Source: https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf. Version: 14-page SoCC 2025 PDF in first-author repository commit f9b0759f32aaa4b0f64c3667eb25a4134c754492, blob a49547cfe340c49fc6ad139a4c152bf3d96ab138. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F6 cropped from exact first-author Git PDF at 288 dpi; all five configurations, client/server lanes, time arrows and legend retained; adjacent F5, caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "HMFS F6：沿 Basic、+Pipeline、+Parallel、+Cache、+Compress 比较客户端请求和服务器读取。预取将 PM 读取与后续请求重叠，并行预取拆分链表；缓存命中改由 DRAM 服务，压缩减少传输数据。横轴是机制示意时间，没有测量刻度；图注省略了初始 opendir。样本外补充，不计入固定100篇。",
       "source_note": "沿 Basic、+Pipeline、+Parallel、+Cache、+Compress 比较客户端请求和服务器读取。预取将 PM 读取与后续请求重叠，并行预取拆分链表；缓存命中改由 DRAM 服务，压缩减少传输数据。横轴是机制示意时间，没有测量刻度；图注省略了初始 opendir。样本外补充，不计入固定100篇。"
+    },
+    {
+      "id": "asplos-2026-crest-F9-f4e21793853d19ca",
+      "asset": "assets/asplos-2026-crest-F9-f4e21793853d19ca.png",
+      "paper_id": "asplos-2026-crest",
+      "paper_short": "CREST · ASPLOS 2026 · 样本外补充",
+      "paper_title": "CREST: High-Performance Contention Resolution for Disaggregated Transactions",
+      "figure_number": 9,
+      "figure_title": "图 9",
+      "figure_type": "事务执行块的流水化重叠示意",
+      "category": "非实验图",
+      "pdf_page": 8,
+      "width": 1572,
+      "height": 534,
+      "source_url": "https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=8",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete F9 cropped from exact author Git PDF at 432 dpi; transaction listing, both execution comparisons, labels and local-lock release annotation retained; caption and adjacent F10 excluded; no redrawing or recoloring.",
+      "attribution": "Qihan Kang, Mi Zhang, Patrick P. C. Lee, and Yongkang Hu. CREST: High-Performance Contention Resolution for Disaggregated Transactions. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790148. Copyright 2026 held by the owner/author(s). Source: https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf. Version: 18-physical-page author-hosted ASPLOS 2026 PDF (one ACM cover plus 17 article pages), Git commit e912ce27ad0908808186bdd3156081217e56853b, blob 58431c04f1616ff0ef59373d12551f7a9ad89be0; not independently asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F9 cropped from exact author Git PDF at 432 dpi; transaction listing, both execution comparisons, labels and local-lock release annotation retained; caption and adjacent F10 excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "CREST F9：键依赖与两个事务的执行块重叠。左侧用 key(R2)=R1.v 标出键依赖，R1 更新后才能取得 R2；右侧对照整段等待与执行块流水化，让不同事务的块重叠。§5.2 说明块结束后释放本地锁并取下一块记录；释放锁不等于事务已提交，§6 另述提交。这里是软件事务执行，不是硬件流水级；方框宽度不是实测时长。",
+      "source_note": "左侧用 key(R2)=R1.v 标出键依赖，R1 更新后才能取得 R2；右侧对照整段等待与执行块流水化，让不同事务的块重叠。§5.2 说明块结束后释放本地锁并取下一块记录；释放锁不等于事务已提交，§6 另述提交。这里是软件事务执行，不是硬件流水级；方框宽度不是实测时长。"
     }
   ],
   "paper_objects": [
@@ -6940,8 +6962,8 @@
       "primary_object": "并发与故障语义模型",
       "specific_object": "CREST分离式内存事务系统的cell级并发控制（样本外补充）",
       "conditional_design_advice": "从计算与存储的访问边界读到记录内部的元数据布局；比较机制如何取得状态，不据布局推导性能或协议等价。",
-      "this_paper_figure_sequence": "F5（物理p5）协调器、记录与redo log → F6（物理p6）记录头汇集元数据与各cell的版本和值。 F7（物理p6）追踪跨cell读写冲突及锁／epoch快照检查。",
-      "source_ambiguity_or_scope": "18个物理页的作者Git版本，含一页ACM封面，正文版权页为物理p2；仅收完整非实验F5/F6/F7。样本外补充，不计入固定100篇；不混用去封面后的页码。",
+      "this_paper_figure_sequence": "F5（物理p5）协调器、记录与redo log → F6（物理p6）记录头汇集元数据与各cell的版本和值。 F7（物理p6）追踪跨cell读写冲突及锁／epoch快照检查。 F9（物理p8）对照等待与执行块重叠，区分本地锁释放和事务提交。",
+      "source_ambiguity_or_scope": "18个物理页的作者Git版本，含一页ACM封面，正文版权页为物理p2；仅收完整非实验F5/F6/F7/F9。样本外补充，不计入固定100篇；不混用去封面后的页码。",
       "source_examples": [
         {
           "figure_id": "F5",
@@ -6963,6 +6985,13 @@
             6
           ],
           "url": "https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=6"
+        },
+        {
+          "figure_id": "F9",
+          "pdf_pages": [
+            8
+          ],
+          "url": "https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=8"
         }
       ]
     },
@@ -7022,5 +7051,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的214个非实验图示条目（212个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／31张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的215个非实验图示条目（213个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／32张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
