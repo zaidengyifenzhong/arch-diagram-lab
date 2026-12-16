@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **29 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F9/F10、Fix F7/F8/F9/F10、XTRA F9/F10、vCXLGen F11/F12/F13、Assassyn F16/F17、ReDON F9/F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **30 张实验原图（LoopPoint F3/F5/F8/F11/F12、PIPM F13/F15/F16、CREST F14/F15、Fused3S F7/F8、LDC F8/F10、HMFS F2/F9/F10、Fix F7/F8/F9/F10、XTRA F9/F10、vCXLGen F11/F12/F13、Assassyn F16/F17、ReDON F9/F11）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入 51 篇／213 条非实验图库或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -62,6 +62,7 @@
 | **工作在各个 SM 上均衡吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F7.png" alt="Fused3S F7：逐 SM 活动时间前后对照" width="260">](../experimental/assets/ics-2025-fused3s-F7.png)<br>[读法](#fused3s-f7) · [署名](../experimental/README.md#fused3s-f7) | **局部加速为何不等于整模型加速？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F8.png" alt="Fused3S F8：端到端比值与内核时间占比" width="260">](../experimental/assets/ics-2025-fused3s-F8.png)<br>[读法](#fused3s-f8) · [署名](../experimental/README.md#fused3s-f8) |
 | **缓存覆盖相近，吞吐为何不同？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F8.png" alt="LDC F8：覆盖、吞吐、命中率及固定写比例下的读写时延" width="260">](../experimental/assets/eurosys-2026-ldc-F8.png)<br>[读法](#ldc-f8) · [署名](../experimental/README.md#ldc-f8) | **时延分桶，堆叠的是概率吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F13.png" alt="vCXLGen F13：按时延区间和读写类型分解归一化 LLC 累积周期" width="260">](../experimental/assets/asplos-2026-vcxlgen-F13.png)<br>[读法](#vcxlgen-f13) · [署名](../experimental/README.md#vcxlgen-f13) |
 | **较短的柱，完成了同样的工作吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F8.png" alt="Fix F8：单机 I/O 外置对照与集群任务时间分解，Pheromone 仅含 map 阶段" width="260">](../experimental/assets/eurosys-2026-fix-F8.png)<br>[读法](#fix-f8) · [署名](../experimental/README.md#fix-f8) | **分配了多少，实际迁移了多少？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F13.png" alt="PIPM F13：页级分配与实际缓存行迁移的本地占用比例" width="260">](../experimental/assets/asplos-2026-pipm-F13.png)<br>[读法](#pipm-f13) · [署名](../experimental/README.md#pipm-f13) |
+| **一次 create 的延迟花在哪里？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F2.png" alt="HMFS F2：create 延迟的 KV 与其他开销分解，及两个独立吞吐实验" width="260">](../experimental/assets/socc-2025-hmfs-F2.png)<br>[读法](#hmfs-f2) · [署名](../experimental/README.md#hmfs-f2) | (a) 同一计时范围、共同微秒单位；(b/c) 不能加进这根柱。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -104,6 +105,7 @@
 | 扩服务器与扩数据集的两组测量 | 是资源扩展还是数据规模？不同横轴分面 | [HMFS F9：两种扩展性](#hmfs-f9) |
 | 按时延区间分类的事务累积周期 | 分桶贡献而非概率？标明累积量、参照和区间阈值 | [vCXLGen F13：LLC 周期分桶](#vcxlgen-f13) |
 | 层选择的参数量与训练准确率 | 固定配置列对齐两种量纲；同参数预算内找质量差异 | [ReDON F9：调制层选择](#redon-f9) |
+| 同一操作总延迟及互斥开销类别 | 用堆叠柱保留总量；只把同一计时边界内的部分相加 | [HMFS F2(a)：KV 存储 + 其余开销](#hmfs-f2) |
 | 分组配置的参数量与训练／测试准确率 | 两种单位怎样同图对照？先认双轴与对数刻度 | [ReDON F11：参数共享取舍](#redon-f11) |
 | 同一设计配置的性能与硬件成本 | 收益是否值得成本？性能分组，成本组成与总量分开标注 | [Assassyn F17：CPU 配置取舍](#assassyn-f17) |
 | 带阶段缺失标注的多系统执行时间 | 较短是否因为少计了工作？保留完成范围与缺测说明 | [Fix F8：完整任务与 map-only](#fix-f8) |
@@ -784,6 +786,21 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 </details>
 
 [对照 F11：固定层设置后改变参数共享粒度](#redon-f11) · [原图 F2：算子到器件的对应](../gallery/papers/todaes-2026-redon.md#f2)
+
+<a id="hmfs-f2"></a>
+## 原图卡：HMFS F2——同一操作的延迟由什么组成？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+![HMFS F2 完整三面板：create 延迟分解、文件数与文件名长度的吞吐比较](../experimental/assets/socc-2025-hmfs-F2.png)
+
+**SoCC 2025，14 页作者会议稿，F2，物理 p3，§2.3。** [精确来源、许可与裁切记录](../experimental/README.md#hmfs-f2)。这是作者在 Optane PM 与 ConnectX-5 平台上对 InfiniFS、SingularFS 的测量，不是 HMFS 自身的性能结果。
+
+**问题／数据 → 选图：**想同时看到一次 create 的总延迟与成本组成，用 (a) 的堆叠柱：预装 1.28 亿文件，纵轴为 μs，KV Store 与 Others 分割同一操作计时范围；后者包含解析、RPC、并发控制等其余开销。每根柱内部可相加，不把两套系统的柱相加。图不展示这些内部活动的执行先后或重叠，不能把色块读成串行阶段时间线，也未给出逐请求分布。
+
+保留完整 (b/c) 是为了区分两种数据：(b) 横轴文件数量，(c) 横轴文件名长度 B，纵轴均为 Op/s；它们是另行改变条件的吞吐实验，不能与 (a) 的微秒相加或直接取倒数对应。KV 占比较大也不等于删除 KV 后就能获得同等比例的端到端提速。
+
+[同文 F6：更新协议的事件顺序](../gallery/papers/socc-2025-hmfs.md#f6) · [同文 F10：规模与完成时间](#hmfs-f10)
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

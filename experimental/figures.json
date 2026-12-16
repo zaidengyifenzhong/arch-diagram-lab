@@ -552,6 +552,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact 18-page author journal PDF hash matched; p1 visible CC BY 4.0 and DOI, full p11, F9 caption and section 4.2.3 p10-11 inspected. Complete intensity/phase panels, both axes, layer indices, legend and blue highlights retained. F10, caption and prose excluded. No figure-specific third-party credit or exception found. Training accuracy vs parameter count across layer choices, not measured chip power or test accuracy."
+    },
+    {
+      "id": "socc-2025-hmfs-f2",
+      "source_id": "socc-2025-hmfs",
+      "figure": "F2",
+      "physical_page": 3,
+      "asset": "assets/socc-2025-hmfs-F2.png",
+      "sha256": "ac5407b0beef301395bb352a8da734098cabbfce4670d346b3bc260f50d68901",
+      "width": 1464,
+      "height": 588,
+      "crop_box_pdf_points": [
+        316,
+        82,
+        560,
+        180
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact 14-page author Git PDF SHA-256 and blob verified; p1 CC BY 4.0 and DOI visually inspected. Full p3, caption and section 2.3 inspected; complete F2 panels a-c, legends, units and labels retained; F1, caption and prose excluded. No figure-specific third-party credit or exception found. Panel a partitions create latency into KV store and all other overheads; b/c are separate throughput experiments, not additive latency stages."
     }
   ],
   "sources": {
