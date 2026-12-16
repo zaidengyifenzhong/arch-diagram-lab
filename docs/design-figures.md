@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 21 个案例、29 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
+先选读者要追踪的对象，再决定框和箭头。下面 22 个案例、30 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，复用既有版本与审核记录，不新增图或声称本轮重新审完论文。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -66,6 +66,8 @@
 | **内存块满了以后归谁管？**<br>[<img src="../gallery/assets/asplos-2026-cxlalloc-F4-65ce4d6ec2841890.png" alt="Cxlalloc F4：TL sized 按 full 与 remote 条件进入 Detached 或 Disowned" width="240">](../gallery/papers/asplos-2026-cxlalloc.md#f4)<br>[Cxlalloc F4 · 完整图与署名](../gallery/papers/asplos-2026-cxlalloc.md#f4) · [读法](#allocator-lifecycle) | 状态框描述管理状态，边标签同时写触发操作和条件；不是物理搬运路线。 |
 | **初始尝试失败后，进入哪一批并行补救？**<br>[<img src="../gallery/assets/arxiv-2507.00254v3-bpsf-F4-919d277f6fa24f4c.png" alt="BP-SF F4：初始 BP 成功直接返回，失败后并行探索修改校验子" width="240">](../gallery/papers/hpca-2026-bpsf.md#f4)<br>[BP-SF F4 · 完整图与署名](../gallery/papers/hpca-2026-bpsf.md#f4) · [读法](#success-and-fallback) | 两个判定点界定初始尝试与并行补救；分支长短不表示耗时。 |
 | **同一逻辑树，哪些数组必须存？**<br>[<img src="../gallery/assets/asplos-2026-rteaal-F13-b7a160010e40204d.png" alt="RTeAAL Sim F13：OIM 纤维树与坐标、载荷数组对应" width="240">](../gallery/papers/asplos-2026-rteaal.md#f13)<br>[RTeAAL Sim F13 · 完整图与署名](../gallery/papers/asplos-2026-rteaal.md#f13) · [读法](#logical-tree-to-arrays) | 逻辑层次不等于指针或物理存储层级；红框只标保留数组。 |
+| **创建文件在哪一步提交？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F5-75b2e6c621de6087.png" alt="HMFS F5：插入 Creating 元数据、更新父目录提交、转为 Normal" width="240">](../gallery/papers/socc-2025-hmfs.md#f5)<br>[HMFS F5 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f5) · [读法](#create-commit-boundary) | 操作编号标顺序，指针标引用；不是目录枚举或实测时间线。 |
+
 
 
 
@@ -484,3 +486,17 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 **读图边界：** 右侧展示未优化表示的全部数组，红框才是此例优化后保留项；树边不是硬件互连或实际指针，I/O 的显式坐标及部分载荷可由结构隐含，省去数组不等于删掉逻辑运算，也不能由本图推断缓存命中或运行加速。
 
 [返回缩略图](#browse-state) · [F12：格式优化规则](../gallery/papers/asplos-2026-rteaal.md#f12)
+
+
+<a id="create-commit-boundary"></a>
+## 22. 写入到提交：用编号连接状态与指针变化
+
+[![HMFS F5：创建 F2 的三个元数据更新步骤及提交前后引用关系](../gallery/assets/socc-2025-hmfs-F5-75b2e6c621de6087.png)](../gallery/papers/socc-2025-hmfs.md#f5)
+
+*样本外既有原图 · 14 页 SoCC 2025 作者固定 Git 稿，物理 p6 · CC BY 4.0 · [署名、精确来源、裁切及原文页](../gallery/papers/socc-2025-hmfs.md#f5)。*
+
+**借鉴画法：** 保留同名字段与前后引用，用①插入 `StatusCreating` 元数据、②更新父目录 `child` 指针和 `mtime`（正文的 Commit Point）、③改为 `StatusNormal` 串起操作顺序，让提交点落在具体更新上。
+
+**读图边界：** 线是元数据引用，编号不是实测时长；[F2(a) 的 InfiniFS／SingularFS create 基线](experimental-figures.md#hmfs-f2)只说明设计动机，不是 F5 的性能验证，F6 的目录枚举也不是这里的 create 操作。
+
+[返回缩略图](#browse-state)

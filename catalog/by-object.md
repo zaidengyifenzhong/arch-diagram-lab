@@ -13,7 +13,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 <a id="design-by-object"></a>
 ## 按研究对象直达设计精选
 
-精选 29 张既有原图，不是全库 214 条的完整列表，也不新增覆盖。缩略图打开原图页（含来源许可），图号链接进入精选读法；固定样本与样本外逐项标明。
+精选 30 张既有原图，不是全库 214 条的完整列表，也不新增覆盖。缩略图打开原图页（含来源许可），图号链接进入精选读法；固定样本与样本外逐项标明。
 
 | 研究对象／一张精选预览 | 本类全部精选图卡 |
 |---|---|
@@ -23,7 +23,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | **操作系统、内存分配与硬件管理层**<br>[<img src="../gallery/assets/asplos-2026-cxlalloc-F4-65ce4d6ec2841890.png" alt="Cxlalloc · ASPLOS 2026 F4" width="180">](../gallery/papers/asplos-2026-cxlalloc.md#f4) | [Cxlalloc · ASPLOS 2026 F4](../docs/design-figures.md#allocator-lifecycle)（固定样本） |
 | **专用加速器与可重构/存内计算平台**<br>[<img src="../gallery/assets/todaes-2026-redon-F2-c604ae5143df274d.png" alt="ReDON · ACM TODAES 2026 · 样本外补充 F2" width="180">](../gallery/papers/todaes-2026-redon.md#f2) | [ReDON · ACM TODAES 2026 · 样本外补充 F2](../docs/design-figures.md#optical-mapping)（样本外） · [Quartz · MICRO 2025 F3](../docs/design-figures.md#hardware-vs-tool)（固定样本） |
 | **分布式协议与协调构件**<br>[<img src="../gallery/assets/sosp-2026-xtra-F3-8a43d513a34f2413.png" alt="XTRA · SOSP 2026 · 样本外补充 F3" width="180">](../gallery/papers/sosp-2026-xtra.md#f3) | [XTRA · SOSP 2026 · 样本外补充 F3](../docs/design-figures.md#xtra-coordination)（样本外） · [CREST · ASPLOS 2026 · 样本外补充 F7](../docs/design-figures.md#cell-conflict)（样本外） |
-| **文件、存储与缓存软件**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F1-fb0a7d432fae664f.png" alt="LDC · EuroSys 2026 · 样本外补充 F1" width="180">](../gallery/papers/eurosys-2026-ldc.md#f1) | [LDC · EuroSys 2026 · 样本外补充 F1](../docs/design-figures.md#cache-placement)（样本外） · [LDC · EuroSys 2026 · 样本外补充 F4](../docs/design-figures.md#cache-placement)（样本外） · [HMFS · SoCC 2025 · 样本外补充 F3](../docs/design-figures.md#metadata-structure)（样本外） · [HMFS · SoCC 2025 · 样本外补充 F6](../docs/design-figures.md#directory-listing-timeline)（样本外） |
+| **文件、存储与缓存软件**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F1-fb0a7d432fae664f.png" alt="LDC · EuroSys 2026 · 样本外补充 F1" width="180">](../gallery/papers/eurosys-2026-ldc.md#f1) | [LDC · EuroSys 2026 · 样本外补充 F1](../docs/design-figures.md#cache-placement)（样本外） · [LDC · EuroSys 2026 · 样本外补充 F4](../docs/design-figures.md#cache-placement)（样本外） · [HMFS · SoCC 2025 · 样本外补充 F3](../docs/design-figures.md#metadata-structure)（样本外） · [HMFS · SoCC 2025 · 样本外补充 F6](../docs/design-figures.md#directory-listing-timeline)（样本外） · [HMFS · SoCC 2025 · 样本外补充 F5](../docs/design-figures.md#create-commit-boundary)（样本外） |
 | **矩阵与张量计算内核**<br>[<img src="../gallery/assets/ics-2025-fused3s-F2-7e2e1166c3d4aee1.png" alt="Fused3S · ICS 2025 · 样本外补充 F2" width="180">](../gallery/papers/ics-2025-fused3s.md#f2) | [Fused3S · ICS 2025 · 样本外补充 F2](../docs/design-figures.md#thread-block-ownership)（样本外） |
 | **缓存、地址转换与DRAM系统**<br>[<img src="../gallery/assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png" alt="PIPM · ASPLOS 2026 · 样本外补充 F6" width="180">](../gallery/papers/asplos-2026-pipm.md#f6) | [PIPM · ASPLOS 2026 · 样本外补充 F6](../docs/design-figures.md#overview)（样本外） · [PIPM · ASPLOS 2026 · 样本外补充 F9](../docs/design-figures.md#pipm-resource-events)（样本外） · [LVM · MICRO 2025 F8](../docs/design-figures.md#representation)（固定样本） |
 | **量子纠错解码算法与软件**<br>[<img src="../gallery/assets/arxiv-2507.00254v3-bpsf-F4-919d277f6fa24f4c.png" alt="BP-SF · arXiv v3 F4" width="180">](../gallery/papers/hpca-2026-bpsf.md#f4) | [BP-SF · arXiv v3 F4](../docs/design-figures.md#success-and-fallback)（固定样本） |
