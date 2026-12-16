@@ -266,7 +266,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 ### 样本外原图（不计入固定样本统计）
 
-- **HMFS · SoCC 2025 · 样本外补充**：[F1](../gallery/papers/socc-2025-hmfs.md#f1) · [F3](../gallery/papers/socc-2025-hmfs.md#f3) · [F6](../gallery/papers/socc-2025-hmfs.md#f6)
+- **HMFS · SoCC 2025 · 样本外补充**：[F1](../gallery/papers/socc-2025-hmfs.md#f1) · [F3](../gallery/papers/socc-2025-hmfs.md#f3) · [F5](../gallery/papers/socc-2025-hmfs.md#f5) · [F6](../gallery/papers/socc-2025-hmfs.md#f6)
 - **LDC · EuroSys 2026 · 样本外补充**：[F1](../gallery/papers/eurosys-2026-ldc.md#f1) · [F4](../gallery/papers/eurosys-2026-ldc.md#f4)
 
 <a id="experimental-object-文件、存储与缓存软件"></a>

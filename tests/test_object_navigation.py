@@ -48,6 +48,13 @@ class ObjectNavigationTests(unittest.TestCase):
         self.assertEqual(selected, {'ics-2025-fused3s', 'socc-2025-hmfs', 'eurosys-2026-ldc', 'taco-2026-looppoint'})
         self.assertTrue(selected <= data['supplemental_ids'])
         self.assertFalse(selected & data['by_id'].keys())
+        # These four supplemental paper entries enumerate their published
+        # mechanism figures; additions must not vanish from the direct entry.
+        for papers in SUPPLEMENTAL_LINKS.values():
+            for pid, numbers in papers.items():
+                self.assertEqual(set(numbers), {
+                    f['figure_number'] for f in data['assets']
+                    if f['paper_id'] == pid}, pid)
         for group, papers in SUPPLEMENTAL_LINKS.items():
             section = text.split(f'## {group}\n', 1)[1].split('\n## ', 1)[0]
             for pid, figures in papers.items():
