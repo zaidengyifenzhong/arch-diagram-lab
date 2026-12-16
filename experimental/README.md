@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、26 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、27 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -323,3 +323,18 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 许可：Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。检查图、图注及 §9.4，未见图级第三方图片署名或许可例外；不表示作者背书。
 
 修改：288 dpi 裁出完整 F11，保留两种模型、全部内存/时间面板、图例、单位、OOM 和估计标注；排除图注、相邻表及正文，不重绘、不改色。裁框与图片哈希见清单。
+
+<a id="fix-f10"></a>
+## Fix F10：五次运行的标准差
+
+署名：Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. *Fix: externalizing network I/O in serverless computing*. EuroSys 2026，DOI 10.1145/3767295.3769387。16 页作者固定 Git 版本，不声明其他版本字节相同。
+
+[精确作者 PDF](https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf)；Git blob `e0850a798517208e74c585615359abaa15a5480c`，1086084 字节，SHA-256 `e873108d7db61e45fbf9b2510e8aabdd8db100e23edb74645adfe09642486464`。
+
+许可：首页印刷 CC BY 4.0，©2026 owner/authors。[许可全文](https://creativecommons.org/licenses/by/4.0/)。本轮查看首页、物理 p13 图10及图注、§5.5 与最终裁图，未见该图第三方署名或例外；不将此判断扩展到其他图。
+
+修改：完整裁出图形，保留三根柱、误差条、全部坐标和系统名称，去除图注与正文；360 dpi 栅格化，未重绘或改色。裁框及图片哈希见 [逐图清单](figures.json)。
+
+[原文物理 p13](https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=13) · [读图卡](../docs/experimental-figures.md#fix-f10)
+
+![Fix F10 完整实验原图](assets/eurosys-2026-fix-F10.png)

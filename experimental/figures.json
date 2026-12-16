@@ -495,6 +495,25 @@
       "dpi": 288,
       "license": "CC-BY-4.0",
       "review": "Exact 20-page author Git PDF bytes, SHA-256 and blob verified. Printed p1 CC BY 4.0 record, full p13, F11 caption, section 9.4 on p12-13 and final crop checked. Both large/medium models, memory/time panels, all legend components, OOM and estimated-time markers retained; caption, Table 5 and prose excluded. No figure-specific third-party credits or license exceptions found. Verification/compilation resource costs, not generated-bridge runtime; DF and DF+EL coverage differ."
+    },
+    {
+      "id": "eurosys-2026-fix-f10",
+      "source_id": "eurosys-2026-fix",
+      "figure": "F10",
+      "physical_page": 13,
+      "asset": "assets/eurosys-2026-fix-F10.png",
+      "sha256": "37387845dadb43ff33f93ff644ae587f0df9d882131977245e9cc158b05ad94d",
+      "width": 880,
+      "height": 530,
+      "crop_box_pdf_points": [
+        85,
+        68,
+        261,
+        174
+      ],
+      "dpi": 360,
+      "license": "CC-BY-4.0",
+      "review": "Exact 16-page author Git PDF SHA-256 matched existing source. Printed p1 CC BY 4.0 and DOI, p13 full page, Figure 10 caption and section 5.5, and final crop visually checked. All bars, error bars, axes, units and system labels retained. Caption and prose excluded. No figure-specific third-party credits or exceptions found. Mean end-to-end compilation time; caption defines error bars as standard deviation of five runs. Not confidence intervals or per-request percentiles."
     }
   ],
   "sources": {

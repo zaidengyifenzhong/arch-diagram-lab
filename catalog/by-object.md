@@ -34,7 +34,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 研究对象 | 固定样本：篇／图 | 样本外：篇／图 | 第一张真实图卡 |
 |---|---|---|---|
-| [运行时与调度系统](#experimental-object-运行时与调度系统) | 0／0 | 1／3 | Fix: externalizing network I/O in serverless computing · [F7](../docs/experimental-figures.md#fix-f7) |
+| [运行时与调度系统](#experimental-object-运行时与调度系统) | 0／0 | 1／4 | Fix: externalizing network I/O in serverless computing · [F7](../docs/experimental-figures.md#fix-f7) |
 | [模拟器与仿真平台](#experimental-object-模拟器与仿真平台) | 0／0 | 2／7 | Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints · [F5](../docs/experimental-figures.md#looppoint-f5) |
 | [RTL验证、生成与修复工具](#experimental-object-RTL验证、生成与修复工具) | 0／0 | 1／3 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-figures.md#vcxlgen-f13) |
 | [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 0／0 | 1／1 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-figures.md#redon-f11) |
@@ -108,7 +108,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **Fix: externalizing network I/O in serverless computing**<br>唯一 ID：`eurosys-2026-fix`<br>16-page EuroSys 2026 author-published proceedings PDF | [F7](../docs/experimental-figures.md#fix-f7) · [F9](../docs/experimental-figures.md#fix-f9) · [F8](../docs/experimental-figures.md#fix-f8) | [F1](../gallery/papers/eurosys-2026-fix.md#f1) · [F5](../gallery/papers/eurosys-2026-fix.md#f5) · [F6](../gallery/papers/eurosys-2026-fix.md#f6) |
+| **Fix: externalizing network I/O in serverless computing**<br>唯一 ID：`eurosys-2026-fix`<br>16-page EuroSys 2026 author-published proceedings PDF | [F7](../docs/experimental-figures.md#fix-f7) · [F9](../docs/experimental-figures.md#fix-f9) · [F8](../docs/experimental-figures.md#fix-f8) · [F10](../docs/experimental-figures.md#fix-f10) | [F1](../gallery/papers/eurosys-2026-fix.md#f1) · [F5](../gallery/papers/eurosys-2026-fix.md#f5) · [F6](../gallery/papers/eurosys-2026-fix.md#f6) |
 
 <a id="object-模拟器与仿真平台"></a>
 
