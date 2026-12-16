@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录51篇论文的213个非实验图示条目（211个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／30张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录51篇论文的214个非实验图示条目（212个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／31张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -4810,6 +4810,44 @@
       ],
       "dpi": 288,
       "review_note": "Verified exact 15-page conference Git PDF SHA-256 and blob. Visually checked p1 CC BY 4.0, full p6, F2 caption/body and final crop. Complete two mechanism panels; no experimental values or third-party figure credits/exceptions identified. Colors denote thread-block ownership, not measured utilization."
+    },
+    {
+      "id": "socc-2025-hmfs-F5-75b2e6c621de6087",
+      "asset": "assets/socc-2025-hmfs-F5-75b2e6c621de6087.png",
+      "paper_id": "socc-2025-hmfs",
+      "paper_short": "HMFS · SoCC 2025 · 样本外补充",
+      "paper_title": "Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "create 操作的元数据状态与更新步骤",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 988,
+      "height": 476,
+      "source_url": "https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=6",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete F5 cropped from the exact first-author Git PDF at 288 dpi; both metadata states, numbered operations, pointers, field names and legend retained; adjacent F6, caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Wenhao Lv, Hao Guo, Qing Wang, Youyou Lu, Jiwu Shu. Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing. SoCC 2025. DOI: https://doi.org/10.1145/3772052.3772237. Copyright 2025 held by the owner/authors. Source: https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf. Version: 14-page SoCC 2025 PDF in first-author repository commit f9b0759f32aaa4b0f64c3667eb25a4134c754492, blob a49547cfe340c49fc6ad139a4c152bf3d96ab138. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F5 cropped from the exact first-author Git PDF at 288 dpi; both metadata states, numbered operations, pointers, field names and legend retained; adjacent F6, caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "HMFS F5：在目录 ID=1 下创建文件 F2：先将新文件元数据插入哈希表并标为 StatusCreating；提交点更新父目录的 child 指针与 mtime；最后将新元数据状态改为 StatusNormal。编号是操作顺序，连线是元数据引用，不是实测延迟或物理网络。样本外补充，不计入固定100篇。",
+      "source_note": "在目录 ID=1 下创建文件 F2：先将新文件元数据插入哈希表并标为 StatusCreating；提交点更新父目录的 child 指针与 mtime；最后将新元数据状态改为 StatusNormal。编号是操作顺序，连线是元数据引用，不是实测延迟或物理网络。样本外补充，不计入固定100篇。",
+      "sha256": "75b2e6c621de60879115049775588877d74184e2261b37c6a825548e2cdb4690",
+      "source_pdf_sha256": "8ad56c6daa64712f821649fb456ac6c4a371aa8b83dceb910f5112a9b96260b5",
+      "license_evidence_url": "https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=1",
+      "size_bytes": 66137,
+      "git_blob_sha": "6afdf3bad2735b5e216e1941499e6573e1592652",
+      "source_version": "14-page SoCC 2025 PDF in first-author repository commit f9b0759f32aaa4b0f64c3667eb25a4134c754492, blob a49547cfe340c49fc6ad139a4c152bf3d96ab138",
+      "source_git_commit": "f9b0759f32aaa4b0f64c3667eb25a4134c754492",
+      "source_git_blob": "a49547cfe340c49fc6ad139a4c152bf3d96ab138",
+      "crop_box_pdf_points": [
+        52,
+        80,
+        299,
+        199
+      ],
+      "dpi": 288,
+      "review_note": "Exact 14-page first-author Git PDF SHA-256 and blob matched; printed CC BY 4.0 on p1 previously visually verified. Full p6, F5 caption, section 3.3.2 p5-6 and final crop inspected. Complete mechanism only; F6 and prose excluded; no figure-specific third-party credits or exceptions identified."
     },
     {
       "id": "socc-2025-hmfs-F6-3b57a34746c5213a",

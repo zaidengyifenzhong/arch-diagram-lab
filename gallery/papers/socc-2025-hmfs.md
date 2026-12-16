@@ -1,10 +1,10 @@
 # Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing
 
-[返回图集](../README.md) · HMFS · SoCC 2025 · 3张非实验图
+[返回图集](../README.md) · HMFS · SoCC 2025 · 4张非实验图
 
 研究对象：文件、存储与缓存软件 / HMFS分布式文件系统元数据服务（SoCC 2025样本外补充）
 
-SoCC 2025并非固定样本会议；本篇仅作100篇之外的补充，不计入该样本或其分类覆盖完成量。收录 F1/F3/F6，实验 F2 排除。
+SoCC 2025并非固定样本会议；本篇仅作100篇之外的补充，不计入该样本或其分类覆盖完成量。非实验轨收录 F1/F3/F5/F6；实验 F2 在独立实验轨，不计入这里的四张。
 
 F1（物理第3页）对照目录枚举 ls 与元数据单项查找 stat；F3（物理第4页）定位元数据服务器内的哈希表和对象链接。
 
@@ -14,7 +14,7 @@ F1（物理第3页）对照目录枚举 ls 与元数据单项查找 stat；F3（
 
 ## 图号导航
 
-[F1](#f1) · [F3](#f3) · [F6](#f6)
+[F1](#f1) · [F3](#f3) · [F5](#f5) · [F6](#f6)
 
 ## F1
 
@@ -43,6 +43,22 @@ F1（物理第3页）对照目录枚举 ls 与元数据单项查找 stat；F3（
 署名：Wenhao Lv, Hao Guo, Qing Wang, Youyou Lu, Jiwu Shu. Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing. SoCC 2025. DOI: https://doi.org/10.1145/3772052.3772237. Copyright 2025 held by the owner/authors. Source: https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf. Version: 14-page SoCC 2025 PDF in first-author repository commit f9b0759f32aaa4b0f64c3667eb25a4134c754492, blob a49547cfe340c49fc6ad139a4c152bf3d96ab138. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted PDF and rasterized at 240 dpi; main caption excluded, all diagram content and subfigure labels retained; no redrawing. No endorsement implied.
 
 修改说明：Whole figure cropped from the exact author-hosted PDF and rasterized at 240 dpi; main caption excluded, all diagram content and subfigure labels retained; no redrawing.
+
+## F5
+
+**非实验图 · create 的元数据状态与更新步骤**
+
+![HMFS F5：在目录 ID=1 下创建文件 F2：先将新文件元数据插入哈希表并标为 StatusCreating；提交点更新父目录的 child 指针与 mtime；最后将新元数据状态改为 StatusNormal。编号是操作顺序，连线是元数据引用，不是实测延迟或物理网络。样本外补充，不计入固定100篇。](../assets/socc-2025-hmfs-F5-75b2e6c621de6087.png)
+
+[原文物理 p6](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=6) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+在目录 ID=1 下创建文件 F2：先将新文件元数据插入哈希表并标为 StatusCreating；提交点更新父目录的 child 指针与 mtime；最后将新元数据状态改为 StatusNormal。编号是操作顺序，连线是元数据引用，不是实测延迟或物理网络。样本外补充，不计入固定100篇。
+
+**先分清证据：** [F1](#f1)解释目录语义与索引如何解耦；[实验 F2(a)](../../docs/experimental-figures.md#hmfs-f2)是预装 1.28 亿文件的 InfiniFS／SingularFS create 基线，用于说明动机，不是 HMFS 的测量。这里 F5 展示 HMFS 的设计路径，不能据此证明性能收益。目录枚举另走 [F6](#f6) → [实验 F10](../../docs/experimental-figures.md#hmfs-f10)，不是同一 create 操作。
+
+署名：Wenhao Lv, Hao Guo, Qing Wang, Youyou Lu, Jiwu Shu. Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing. SoCC 2025. DOI: https://doi.org/10.1145/3772052.3772237. Copyright 2025 held by the owner/authors. Source: https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf. Version: 14-page SoCC 2025 PDF in first-author repository commit f9b0759f32aaa4b0f64c3667eb25a4134c754492, blob a49547cfe340c49fc6ad139a4c152bf3d96ab138. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F5 cropped from the exact first-author Git PDF at 288 dpi; both metadata states, numbered operations, pointers, field names and legend retained; adjacent F6, caption and prose excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Complete F5 cropped from the exact first-author Git PDF at 288 dpi; both metadata states, numbered operations, pointers, field names and legend retained; adjacent F6, caption and prose excluded; no redrawing or recoloring. 源 SHA-256 `8ad56c6daa64712f821649fb456ac6c4a371aa8b83dceb910f5112a9b96260b5`；图 SHA-256 `75b2e6c621de60879115049775588877d74184e2261b37c6a825548e2cdb4690`。
 
 ## F6
 

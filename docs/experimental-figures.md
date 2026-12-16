@@ -801,7 +801,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 保留完整 (b/c) 是为了区分两种数据：(b) 横轴文件数量，(c) 横轴文件名长度 B，纵轴均为 Op/s；它们是另行改变条件的吞吐实验，不能与 (a) 的微秒相加或直接取倒数对应。KV 占比较大也不等于删除 KV 后就能获得同等比例的端到端提速。
 
-[同文 F6：更新协议的事件顺序](../gallery/papers/socc-2025-hmfs.md#f6) · [同文 F10：规模与完成时间](#hmfs-f10)
+[F1：索引与目录语义解耦的设计动机](../gallery/papers/socc-2025-hmfs.md#f1) → [F5：HMFS create 的更新机制](../gallery/papers/socc-2025-hmfs.md#f5)。F2(a) 的基线测量不等于 F5 的性能验证；另一个操作是 [F6：readdir 目录枚举](../gallery/papers/socc-2025-hmfs.md#f6) → [F10：目录枚举规模与完成时间](#hmfs-f10)。
 
 <a id="fused3s-f5"></a>
 ## 原图卡：Fused3S F5——换输入后，还在基线的同一侧吗？
