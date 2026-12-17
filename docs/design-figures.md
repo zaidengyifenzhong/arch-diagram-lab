@@ -159,6 +159,8 @@
 
 *已显示原图 · CC BY 4.0 · [署名、来源与修改说明](../gallery/papers/asplos-2026-vcxlgen.md#f4)*
 
+先看新收录的 [F3 目标系统与协议域原图](../gallery/papers/asplos-2026-vcxlgen.md#f3)：编号箭头追跨域请求，节点框不是运行生成器的宿主进程。再以 F4 展开事件先后、F6 展开状态分支。
+
 **原图：** vCXLGen，20页 ASPLOS 2026 作者固定 Git 稿，[F4 p5](../gallery/papers/asplos-2026-vcxlgen.md#f4) → [F6 p7](../gallery/papers/asplos-2026-vcxlgen.md#f6)。先问本地 Ack 等哪条跨域响应，再从 `(S,S)+GetM` 找消息分支与后果。
 
 **画法：** 以参与者为泳道，以有方向、带消息名的箭头表示发送与接收，标出等待结束条件。时序示例只讲一条具体路径；状态图补其他合法分支，边标触发／动作，节点注明状态属于谁。

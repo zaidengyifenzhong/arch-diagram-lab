@@ -4,7 +4,7 @@
 
 研究对象：RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自动合成与验证（样本外补充）
 
-20页作者Git稿，样本外补充，不计入固定100篇；仅收完整非实验F4/F6，不上传PDF，不声称与出版社文件字节一致。
+20页作者Git稿，样本外补充，不计入固定100篇；收录完整非实验F3/F4/F6，不上传PDF，不声称与出版社文件字节一致。
 
 F4（物理p5）追一次跨域事务 → 原文F5（物理p7，仅链接）看桥合成过程 → F6（物理p7）追 (S,S)+GetM 的状态分支。
 
@@ -22,11 +22,25 @@ SYNAPSE（MICRO 2026）是另一个控制器合成工作；以下只链接 TUM �
 
 分开看三层证据：控制器 FSM 合成产生状态机；Murφ 检查生成的有限系统模型中的安全性与活性；SLICC 后端让控制器进入 gem5 模拟。后两者不等于 RTL 生成或真实硬件实测，也不把有限模型检查推广为任意规模系统的保证。此处核对正文、图注与页码，未新作视觉审核；不描述字体、画法或布局，不复制图，不据代码许可证推断图的转载权。
 
-来源：[精确作者Git文件](https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf)。首页可见 CC BY 4.0、DOI 10.1145/3779212.3790245；20页作者稿，不推定与正式出版社文件字节相同。源PDF SHA-256：`7b94d57e9f5e67e92cf3acf554c45b77e9877838ada07aeaad484acf32228113`；Git blob：`155054ad656dec2d65d69f81d3c4b57b7660d60c`。已目视核对首页、图页、图注和最终裁图，未发现这两图的第三方署名或许可例外。PDF不随库分发。
+来源：[精确作者Git文件](https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf)。首页可见 CC BY 4.0、DOI 10.1145/3779212.3790245；20页作者稿，不推定与正式出版社文件字节相同。源PDF SHA-256：`7b94d57e9f5e67e92cf3acf554c45b77e9877838ada07aeaad484acf32228113`；Git blob：`155054ad656dec2d65d69f81d3c4b57b7660d60c`。已目视核对首页、图页、图注和最终裁图，未发现这些图的第三方署名或许可例外。PDF不随库分发。
 
 ## 图号导航
 
-[F4](#f4) · [F6](#f6)
+[F3](#f3) · [F4](#f4) · [F6](#f6)
+
+## F3
+
+**非实验图 · 目标一致性系统与跨协议域请求路径**
+
+![vCXLGen F3：Intel、Arm 与 CXL 内存扩展节点的协议域、缓存目录和编号请求路径。](../assets/asplos-2026-vcxlgen-F3-268516eb2f782bc2.png)
+
+§5.1–5.2 的目标一致性系统模型：Intel 与 Arm 主机内有私有缓存、LLC 和本地目录，CXL 内存扩展节点维护全局目录。颜色区分协议域，蓝色桥区域表示本地目录与全局一致性客户端的耦合；编号箭头追跨域请求与响应，不是仿真器宿主进程连线、物理布线图或耗时。先借节点边界定位参与者，再用 F4 展开一次事务先后、F6 展开状态分支；本图不能独立证明协议正确性或性能。
+
+[原文物理 p5](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=5) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [下一步：F4 事务时序](#f4)
+
+署名：Anatole Lefort, Julian Pritzi, Nicolò Carpentieri, David Schall, Simon Dittrich, Soham Chakraborty, Nicolai Oswald, Pramod Bhatotia. vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790245. Copyright 2026 held by the owner/authors. Source: https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf. Version: 20-page ASPLOS 2026 author preprint in Git commit 7d759dda2b5628601d8338c563449a7fbd31edeb, blob 155054ad656dec2d65d69f81d3c4b57b7660d60c; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from the exact 20-page author preprint and rasterized at 432 dpi; all node/domain boundaries, numbered flows, bridge region and protocol legend retained; caption and adjacent Figure 4 excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 3 cropped from the exact 20-page author preprint and rasterized at 432 dpi; all node/domain boundaries, numbered flows, bridge region and protocol legend retained; caption and adjacent Figure 4 excluded; no redrawing or recoloring. PNG SHA-256：`268516eb2f782bc258bb8884b41668ed68176699f7915bc508b4da48e817443f`。源 PDF SHA-256 与本页精确版本记录一致。
 
 ## F4
 
