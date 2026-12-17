@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **48 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **49 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -61,6 +61,7 @@
 | **同图两个面板用了同一种评估吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F14.png" alt="LDC F14：实测吞吐与模拟 CSF，各自保留基线和单位" width="260">](../experimental/assets/eurosys-2026-ldc-F14.png)<br>[读法](#ldc-f14) · [署名](../experimental/README.md#ldc-f14) | 不把实测与模拟的不同指标拼成配对样本。 |
 | **更多客户端为何不再增加吞吐？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F11.png" alt="HMFS F11：共享目录中 create、delete、stat 随客户端数变化的吞吐" width="260">](../experimental/assets/socc-2025-hmfs-F11.png)<br>[读法](#hmfs-f11) · [署名](../experimental/README.md#hmfs-f11) | 固定服务器配置，改变并发客户端；每客户端文件量固定，总量不固定。 |
 | **大图与批处理小图能混成一个输入条件吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F6.png" alt="Fused3S F6：固定 batch 1024，H100/A30 的相对 kernel 加速比" width="260">](../experimental/assets/ics-2025-fused3s-F6.png)<br>[读法](#fused3s-f6) · [署名](../experimental/README.md#fused3s-f6) | 每组以同一 GPU、同一输入的 DF-GNN_tiling 为参照；不是每请求时延。 |
+| **读写组成改变后，领先方案会换吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F18.png" alt="CREST F18：两种固定偏斜度下扫描写比例的原型吞吐" width="260">](../experimental/assets/asplos-2026-crest-F18.png)<br>[读法](#crest-f18) · [署名](../experimental/README.md#crest-f18) | 横轴从全写走向全读；两个面板纵轴上限不同。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -120,6 +121,7 @@
 | 工具在多种负载上的模拟吞吐 | 数量级跨度大时标明对数刻度；别读作目标硬件频率 | [Assassyn F16：模拟 k-cycles/s](#assassyn-f16) |
 | 同一对方案，任务与指标同时变化 | 按任务分面，保留各自单位与执行位置，不拼总量或比较柱高 | [LDC F13：吞吐／嵌套时延／连接耗时](#ldc-f13) |
 | 同一事件的本地命中比例，未命中有多个目的地 | 按工作负载分组保留百分比；未分类的余数不能自动命名为某一种访问 | [PIPM F11：本地内存命中率](#pipm-f11) |
+| 改变操作组成，同时比较两种访问偏斜 | 将偏斜度分面、面板内扫描写比例；保留各自刻度与同条件基线 | [CREST F18：写比例下的排名切换](#crest-f18) |
 | 同图含原型测量与模拟指标 | 分面保留方法、横轴和各自基线；相邻面板不自动构成配对证据 | [LDC F14](#ldc-f14) |
 | 同一配置的平均时延与中位数 | 按负载对齐面板；保留统计量和各自纵轴，不用 P50 代表全部请求 | [CREST F12：Avg 与 P50](#crest-f12) → [F13：固定 240 协调者的 P99/P99.9](#crest-f13) |
 | 同配置重复运行的平均值与离散度 | 均值柱加定义明确的误差条，写出次数与计时范围 | [Fix F10：五次运行标准差](#fix-f10) |
@@ -1123,6 +1125,19 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 **数据 → 选图：** 当平均值不足以展示输入差异时，保留逐工作负载分组，再把 Avg. 单列；每个百分比针对该方案和负载的访问，图未给出跨配置相同的访问总次数。正文明确未命中可去 **CXL 内存或另一主机内存**，所以不能将 100% 减去柱高直接标为 CXL 访问比例，更不能据此推算字节流量、时延分布或整体加速比。不同方案同时改变迁移策略和实现，柱高差异不能单独归因于一个机制。
 
 [设计 F9](../gallery/papers/asplos-2026-pipm.md#f9)追踪符合条件的缓存行何时移动；[实验 F13](#pipm-f13)数的是内存占用比例。命中率与占用率的分母不同，不能互相替代。
+
+<a id="crest-f18"></a>
+## 原图卡：保持偏斜与资源条件，扫描读写组成
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![CREST F18：FORD、Motor 与 CREST 随写比例变化的吞吐](../experimental/assets/asplos-2026-crest-F18.png)](../experimental/assets/asplos-2026-crest-F18.png)
+
+**ASPLOS 2026，18 个物理页作者稿，F18 物理 p13，Exp#8；§8.2 方法见 p10–11。** [精确来源、署名与许可](../experimental/README.md#crest-f18)。横轴 Write ratio (%) 从 **100% 写到 0% 写（全读）**，纵轴是绝对吞吐 MOPS，不是相对某系统归一化的比值。左、右面板分别固定 Zipf θ=0.99／0.1；纵轴上限分别为 6／8，不能按相同像素高度比较吞吐。
+
+**数据 → 选图：** 保留相同的 FORD／Motor／CREST 图例，在每个写比例下就地比较；变化的是读写组成，不是逐项添加机制。默认 YCSB 为 100 万记录、每事务访问 4 条记录，三台计算节点与两台内存节点，合计 240 个协调者，每计算节点生成 1000 万事务。这里是该集群上的原型评估，不是模拟预测；记录总量与默认并发资源不随写比例横轴增加。
+
+高偏斜面板在全读点出现 Motor 高于 CREST，正文将其联系到 Motor 省去只读验证以及 CREST 的本地缓存管理开销；本图本身没有分别隔离这两项代价，不能量化单因素因果，也不能推断采样点之间的精确切换阈值。图中误差线予以保留，但原文未明确其统计定义，不将其称为标准差或置信区间。与 [F15 累加机制配置](#crest-f15) 区分；[机制 F8](../gallery/papers/asplos-2026-crest.md#f8)定位本地执行路径，不能据结构图推出这里的吞吐。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

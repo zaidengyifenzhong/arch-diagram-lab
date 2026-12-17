@@ -913,6 +913,25 @@
       "dpi": 288,
       "license": "CC-BY-4.0",
       "review": "Exact 16-page proceedings author PDF SHA-256 verified; first-page CC BY 4.0 and authors checked. Complete physical p10 Figure 11, p9 simulation methodology and p11 section 5.3.1 reviewed. All workloads, Avg., six-scheme legend and percentage axis retained; neighboring F10/F12, caption and prose excluded. Authors’ simulator results from collected workload traces; no reproduced third-party imagery or figure-specific license exception identified. Local-memory hit rates are neither cache hit rates nor latency distributions; misses may access CXL or another host."
+    },
+    {
+      "id": "asplos-2026-crest-f18",
+      "source_id": "asplos-2026-crest",
+      "figure": "F18",
+      "physical_page": 13,
+      "asset": "assets/asplos-2026-crest-F18.png",
+      "sha256": "01af1f506f6ce8ce203e414e67952a54e785d64bbbcb39779f2fcdd940cff5eb",
+      "width": 1446,
+      "height": 534,
+      "crop_box_pdf_points": [
+        53,
+        291,
+        294,
+        380
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact 18-physical-page author Git PDF SHA-256 verified; CC BY 4.0 notice on physical p2. Physical p13 F18 and Exp#8, methodology p10–11 checked. Both skew panels, all write ratios, shared legend, error marks and units retained; main caption, F17 and prose excluded. Authors’ prototype measurements; no third-party image credit or figure-level exception found. Error-bar statistic not defined in reviewed text; no assumed confidence interval."
     }
   ],
   "sources": {

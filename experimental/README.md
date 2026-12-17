@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、48 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、49 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -622,3 +622,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![PIPM F11：六种方案逐工作负载的本地主机内存命中率](assets/asplos-2026-pipm-F11.png)
 
 [原文物理 p10](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=10) · [读法](../docs/experimental-figures.md#pipm-f11)。修改：完整 F11 以 288 dpi 裁切栅格化，保留六方案图例、百分比轴、全部工作负载与 Avg.，排除图注、相邻 F10/F12 和正文，不重绘、不改色。PNG SHA-256 `5b9952e35c3505edbf0521675b908c849b49dbfa23666bfc843d0aa8f3dc5e8a`。
+
+<a id="crest-f18"></a>
+## CREST：F18 写比例与偏斜度的分面比较
+
+署名：Qihan Kang, Mi Zhang, Patrick P. C. Lee, Yongkang Hu。*CREST: High-Performance Contention Resolution for Disaggregated Transactions*，ASPLOS 2026，[DOI 10.1145/3779212.3790148](https://doi.org/10.1145/3779212.3790148)。精确作者 Git 稿，共 18 个物理页（含封面）。
+
+[精确来源](https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf)；2974646 字节，PDF SHA-256 `8959c95983881113fa914d9ef6afae5b50ad462b15b307d323b755578dd5eb03`。
+
+许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，物理 p2 印刷许可。F18 为作者原型测量图，未发现第三方转载图像信用或单图许可例外；未运行作者代码。
+
+![CREST F18：高低偏斜下随写比例变化的吞吐](assets/asplos-2026-crest-F18.png)
+
+[原文物理 p13，Exp#8](https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=13) · [读法](../docs/experimental-figures.md#crest-f18)。修改：完整两面板以 432 dpi 裁切栅格化，保留图例、单位、全部写比例、误差线与偏斜度标签，排除主图注、F17 和正文；不重绘、不改色。PNG SHA-256 `01af1f506f6ce8ce203e414e67952a54e785d64bbbcb39779f2fcdd940cff5eb`。
