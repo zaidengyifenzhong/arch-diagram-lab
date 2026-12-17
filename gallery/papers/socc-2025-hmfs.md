@@ -73,3 +73,19 @@ F1（物理第3页）对照目录枚举 ls 与元数据单项查找 stat；F3（
 署名：Wenhao Lv, Hao Guo, Qing Wang, Youyou Lu, Jiwu Shu. Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing. SoCC 2025. DOI: https://doi.org/10.1145/3772052.3772237. Copyright 2025 held by the owner/authors. Source: https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf. Version: 14-page SoCC 2025 PDF in first-author repository commit f9b0759f32aaa4b0f64c3667eb25a4134c754492, blob a49547cfe340c49fc6ad139a4c152bf3d96ab138. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F6 cropped from exact first-author Git PDF at 288 dpi; all five configurations, client/server lanes, time arrows and legend retained; adjacent F5, caption and prose excluded; no redrawing or recoloring. No endorsement implied.
 
 修改说明：Complete F6 cropped from exact first-author Git PDF at 288 dpi; all five configurations, client/server lanes, time arrows and legend retained; adjacent F5, caption and prose excluded; no redrawing or recoloring. 已检查图注、§3.4 与完整裁图，未见本图第三方署名或许可例外。
+
+## F4
+
+**非实验图 · 文件与目录元数据的复用布局**
+
+![HMFS F4：文件和目录元数据的字段复用、字节偏移及相邻索引键。](../assets/socc-2025-hmfs-F4-4bf70ec29ee8fd84.png)
+
+§3.2 的元数据布局：红色对应文件字段，蓝色对应目录字段，同一位置按元数据类型解释，例如 size/child_ptr。FileM/DirAM 用 `〈pID,name〉` 作键，DirCM 用 `〈ID〉` 作键；灰区展示键与元数据的相邻存放，而非额外执行阶段。左侧 0–64B 是字节偏移，不是时间轴；mtime 与 child_ptr 相邻为正文所述共同更新提供布局基础，但不能仅凭本图证明原子持久化或崩溃一致性。具体创建事件另看 F5，目录枚举另看 F6。样本外补充，不计入固定100篇。
+
+画法：用同一偏移网格对齐两类对象，把复用字段并列标名、键区域单独着色；这适合回答“哪些位代表什么”，操作先后应另画。
+
+[F1 索引与目录语义](#f1) → 本图字段布局 → [F5 创建过程](#f5)／[F6 目录枚举](#f6)。[原文物理 p5，§3.2–3.3](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=5) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+署名：Wenhao Lv, Hao Guo, Qing Wang, Youyou Lu, Jiwu Shu. Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing. SoCC 2025. DOI: https://doi.org/10.1145/3772052.3772237. Copyright 2025 held by the owner/authors. Source: https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf. Version: 14-page SoCC 2025 PDF in first-author repository commit f9b0759f32aaa4b0f64c3667eb25a4134c754492, blob a49547cfe340c49fc6ad139a4c152bf3d96ab138. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from the exact 14-page SoCC 2025 author Git PDF and rasterized at 432 dpi; all layout fields, byte offsets, file/directory labels and key regions retained; caption, neighboring table and prose excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 4 cropped from the exact 14-page SoCC 2025 author Git PDF and rasterized at 432 dpi; all layout fields, byte offsets, file/directory labels and key regions retained; caption, neighboring table and prose excluded; no redrawing or recoloring. PNG SHA-256：`4bf70ec29ee8fd8478fb1b80125ea52f51a1c600dbd7914e067f98259c687827`。

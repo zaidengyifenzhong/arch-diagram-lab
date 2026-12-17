@@ -319,6 +319,9 @@ F9 回答执行顺序，F10 回答实现连接；`wait_until` 为假时 F9 保�
 </details>
 
 <a id="metadata-structure"></a>
+
+[新增 HMFS F4 原图：字段和索引键如何摆放](../gallery/papers/socc-2025-hmfs.md#f4)补足创建流程 F5 的布局依据；字节偏移不是时间轴，布局本身不证明崩溃一致性。
+
 ## 8. 元数据服务：系统分工与局部结构分两层
 
 [![HMFS F3：左侧客户端、数据服务器与元数据服务器；右侧展开哈希表和元数据对象](../gallery/assets/socc-2025-hmfs-F3-746a3cf5aea89e93.png)](../gallery/papers/socc-2025-hmfs.md#f3)
