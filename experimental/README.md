@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、41 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、42 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -531,3 +531,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![LDC F9：3 与 5 副本在每副本缓存固定为数据集 20% 时的吞吐](assets/eurosys-2026-ldc-F9.png)
 
 [原文物理 p11／§5.3.1](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=11) · [读法](../docs/experimental-figures.md#ldc-f9)。修改：完整 F9 以 576 dpi 裁切栅格化，保留坐标、图例、四根柱和比值标注，排除图注、邻图 F10 和正文；不重绘、不改色。PNG SHA-256 `d6b032b9b3938fa1cfe4f2aca061521ed416a6181c5142d1392787d5df47f65b`。
+
+<a id="hmfs-f8"></a>
+## HMFS：F8 同单位不等于同一系统边界
+
+署名：Wenhao Lv, Hao Guo, Qing Wang, Youyou Lu, Jiwu Shu。*Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing*，SoCC 2025，[DOI 10.1145/3772052.3772237](https://doi.org/10.1145/3772052.3772237)。14 页作者发布的正式排版稿。
+
+[精确作者 Git PDF](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf)；Git blob `a49547cfe340c49fc6ad139a4c152bf3d96ab138`，1120816 字节，PDF SHA-256 `8ad56c6daa64712f821649fb456ac6c4a371aa8b83dceb910f5112a9b96260b5`。
+
+许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，首页印刷许可，Copyright 2025 owner/authors。F8 未见单图第三方署名或许可例外；已核对原页、正文和裁图，未运行实验。
+
+![HMFS F8：单客户端六种元数据操作的平均延迟](assets/socc-2025-hmfs-F8.png)
+
+[原文物理 p9／§5.3](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=9) · [读法](../docs/experimental-figures.md#hmfs-f8)。修改：完整 F8 以 432 dpi 裁切栅格化，保留五项图例、六组操作、坐标和原图上沿截断的柱；排除图注、相邻图及正文，不重绘、不改色。PNG SHA-256 `314f2b17860f63ae215c11341487542d1b79269f9c9124eadd87dcf9efca1575`。

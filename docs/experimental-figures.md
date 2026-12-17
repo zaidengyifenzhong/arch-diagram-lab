@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **41 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **42 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -84,6 +84,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **同样是微秒，测量边界一样吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F8.png" alt="HMFS F8：分布式系统与无网络开销的本地 Ext4-DAX 平均延迟" width="260">](../experimental/assets/socc-2025-hmfs-F8.png)<br>[读法](#hmfs-f8) · [署名](../experimental/README.md#hmfs-f8) | 单客户端平均值；本地参考不等于去掉网络后的同一实现。 |
 | **跨数量级的时间，比较范围一样吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F7.png" alt="Fix F7：单次调用、近端与远端 500 次调用链的对数时间轴" width="260">](../experimental/assets/eurosys-2026-fix-F7.png)<br>[读法](#fix-f7) · [署名](../experimental/README.md#fix-f7) | **同样高的柱，耗时也相同吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F10.png" alt="HMFS F10：三个目录规模、不同轴范围及超轴时延标注" width="260">](../experimental/assets/socc-2025-hmfs-F10.png)<br>[读法](#hmfs-f10) · [署名](../experimental/README.md#hmfs-f10) |
 | **加速值得增加面积吗？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F17.png" alt="Assassyn F17：逐负载性能收益与配置面积组成、总面积倍数" width="260">](../experimental/assets/isca-2025-assassyn-F17.png)<br>[读法](#assassyn-f17) · [署名](../experimental/README.md#assassyn-f17) | **参数更少，准确率怎样变？**<br>[<img src="../experimental/assets/todaes-2026-redon-F11.png" alt="ReDON F11：分组配置的参数数量与训练、测试准确率双轴对照" width="260">](../experimental/assets/todaes-2026-redon-F11.png)<br>[读法](#redon-f11) · [署名](../experimental/README.md#redon-f11) |
 | **每秒模拟多少目标周期？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F16.png" alt="Assassyn F16：CPU 与 HLS 模拟器吞吐，对数刻度和超轴读数" width="260">](../experimental/assets/isca-2025-assassyn-F16.png)<br>[读法](#assassyn-f16) · [署名](../experimental/README.md#assassyn-f16) | **验证本身花多少内存与时间？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F11.png" alt="vCXLGen F11：验证内存 GB 与时间分钟，保留 OOM 和估计标记" width="260">](../experimental/assets/asplos-2026-vcxlgen-F11.png)<br>[读法](#vcxlgen-f11) · [署名](../experimental/README.md#vcxlgen-f11) |
@@ -141,6 +142,7 @@
 | 跨数量级的单次与整链耗时 | 单位、计时范围相同吗？对数轴＋条件分面 | [Fix F7：调用与编排](#fix-f7) |
 | 同一吞吐数据的绝对量与相对增益 | 要容量预算还是相对提升？保留 Mops/s 柱高，倍数作同组基线标注 | [LDC F8(b)：一套数据，两种读数](#throughput-and-ratio) |
 | 覆盖、吞吐、命中与读写时延 | 中间指标和结果怎样对照？各面板保留分母与条件 | [LDC F8：混合读写](#ldc-f8) |
+| 同单位但系统边界不同的参考值 | 分组柱保留原单位，并显式标出本地／分布式条件；不能直接相减归因 | [HMFS F8：平均元数据延迟](#hmfs-f8) |
 | 同一操作在多种输入规模下的时延与优化配置 | 如何读不同轴范围和超轴标注？分面后仍须统一单位 | [HMFS F10：目录枚举](#hmfs-f10) |
 | 不同访问条件下的吞吐与 P99 | 是否同时改善？同条件配对，分位数不等于完整分布 | [XTRA F9：事务负载敏感性](#xtra-f9) |
 
@@ -475,6 +477,17 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 可先扫览 [LDC 设计图卡](design-figures.md#cache-placement)，再追机制原图 [LDC F4 的本地／远程缓存路径](../gallery/papers/eurosys-2026-ldc.md#f4)；该机制图中的箭头不是此图的吞吐测量。
 
 </details>
+
+<a id="hmfs-f8"></a>
+## 原图卡：同样是微秒，测量边界一样吗？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![HMFS F8：六种元数据操作、五种系统的平均延迟](../experimental/assets/socc-2025-hmfs-F8.png)](../experimental/assets/socc-2025-hmfs-F8.png)
+
+**HMFS，14 页 SoCC 2025 作者稿，F8，物理 p9，§5.3（从 p8 开始）。** [精确来源、署名与许可](../experimental/README.md#hmfs-f8)。单个 mdtest 客户端测量：横轴是六种元数据操作，纵轴为平均延迟 μs，图例区分五个系统。Ext4-DAX 在本地节点测量、不含网络开销；其余为分布式文件系统。
+
+**数据 → 选图：** 同一操作内用分组柱保留绝对延迟，但把本地参考的不同边界写在图旁。它不是 P99 或请求分布；不同实现之间的差值也不能直接当作网络成本。CephFS 柱在原图上沿截断，不能把上沿读作其精确值。已有 [F5 create 机制](../gallery/papers/socc-2025-hmfs.md#f5)说明更新步骤，本图并不逐阶段计时或单独归因。
 
 <a id="hmfs-f9"></a>
 ## 原图卡：扩展性曲线的横轴到底在增加什么？
