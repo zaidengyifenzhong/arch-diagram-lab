@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、54 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、55 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -700,3 +700,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![HMFS F14：文件名长度、共享前缀模式与 create/stat 吞吐](assets/socc-2025-hmfs-F14.png)
 
 [原文物理 p11，§5.8](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=11) · [读法](../docs/experimental-figures.md#hmfs-f14)。修改：整图以 432 dpi 裁切栅格化，保留两面板、九项图例、坐标及全部曲线，排除图注与相邻 F13，不重绘、不改色。PNG SHA-256 `2f5003c1952881c87a13618f165714af6bcd3f055b8b03f47925a263a7be12db`。
+
+<a id="pipm-f12"></a>
+## PIPM：F12 跨主机访问停顿周期
+
+署名：Gangqi Huang, Heiner Litz, Yuanchao Xu。*PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory*，[DOI 10.1145/3779212.3790203](https://doi.org/10.1145/3779212.3790203)。16 页 ASPLOS 2026 作者稿，沿用清单固定版本。
+
+[精确来源](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf)；839164 字节，PDF SHA-256 `890b258e08f6fca92c656e0180d9f2a7ab93bc5c9818b33fcb51cd5bf4055853`。
+
+许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，物理 p1 印刷许可。作者模拟评估图，未发现第三方转载图像信用或单图许可例外。
+
+![PIPM F12：各工作负载的跨主机访问停顿周期，归一到原生基线总执行时间](assets/asplos-2026-pipm-F12.png)
+
+[原文物理 p10 图12；§5.3.1 见 p11](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=10) · [读法](../docs/experimental-figures.md#pipm-f12)。修改：整图以 432 dpi 裁切栅格化，保留全部工作负载、Avg、六方案图例与百分比轴，排除图注与正文，不重绘、不改色。PNG SHA-256 `8d26361184a292e3ba6b6de21c60ce703fb750f521de0c0f23321b9d0cb5197c`。

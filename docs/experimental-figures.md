@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **54 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **55 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -81,6 +81,7 @@
 | **堆叠柱为什么不加到 100%？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F4.png" alt="PIPM F4：两种迁移策略和三个间隔的归一化时间分解" width="260">](../experimental/assets/asplos-2026-pipm-F4.png)<br>[读法](#pipm-f4) · [署名](../experimental/README.md#pipm-f4) | 所有部分除以该负载的不迁移时间；纵轴从 0.5 起。 |
 | **本地未命中，就一定访问 CXL 吗？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F11.png" alt="PIPM F11：逐工作负载本地主机内存命中率百分比" width="260">](../experimental/assets/asplos-2026-pipm-F11.png)<br>[读法](#pipm-f11) · [署名](../experimental/README.md#pipm-f11) | 未命中还可能去另一主机；不能从余数拆出两个目的地。 |
 | **有害迁移占三成，就是慢三成吗？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F5.png" alt="PIPM F5：各工作负载两种策略的有害页迁移百分比" width="260">](../experimental/assets/asplos-2026-pipm-F5.png)<br>[读法](#pipm-f5) · [署名](../experimental/README.md#pipm-f5) | 分母是迁移事件，不能读成执行时间或请求失败率。 |
+| **命中更多，就能算出少等多久吗？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F12.png" alt="PIPM F12：跨主机访问停顿周期相对原生基线总时间" width="260">](../experimental/assets/asplos-2026-pipm-F12.png)<br>[读法](#pipm-f12) · [署名](../experimental/README.md#pipm-f12) | 周期损失与访问命中率分母不同，不能相加。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -121,6 +122,7 @@
 | 同一输入下的目标函数与拟合输出 | 叠加曲线查看局部偏离，保留各面板输出刻度；不是累计比例 | [ReDON F4：非线性表达能力](#redon-f4) |
 | 同一应用运行中随周期变化的 IPC | 如何同时看到全程与局部？用时间序列＋范围明确的放大图，保留不同刻度 | [LoopPoint F3：全程与选中区域](#looppoint-f3) |
 | 对照没有完整结果 | OOM 保留项目位置并标原因；未完成测试的折线止于最后观测点，不补零或插值；仅完成部分阶段的数值保留范围标注，不参加完整任务排名 | [Fused3S F8(a/c)：OOM](#fused3s-f8) · [XTRA F9 SmallBank：活锁后无结果](#xtra-f9) · [Fix F8(b)：map-only，缺少分解另说](#fix-f8) |
+| 命中事件与等待周期是否讲同一件事 | 分开计数与时间分母，不把基线归一化损失当自身占比 | [PIPM F11 命中率](#pipm-f11) ↔ [F12 停顿周期](#pipm-f12) |
 | 同一批负载的预测值与参照值 | 哪些负载偏离？按同一负载配对；不同量纲分面 | [LoopPoint F5：配对误差](#looppoint-f5) · [F8：百分比与 MPKI 差](#looppoint-f8) |
 | 两种验证环境，或误差与成本两组数 | 参考是谁、代价算什么？保留不同指标与计时边界 | [LoopPoint F12：模拟／硬件 ROI 验证](#looppoint-f12) · [F11：误差与模拟工作量](#looppoint-f11) |
 | 工具在多种负载上的模拟吞吐 | 数量级跨度大时标明对数刻度；别读作目标硬件频率 | [Assassyn F16：模拟 k-cycles/s](#assassyn-f16) |
@@ -1219,6 +1221,19 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 **数据 → 选图：** 输入长度放横轴，系统及命名模式用曲线，create/stat 用分面。两面板单位相同但刻度范围不同，不能直接比较曲线的像素高度；同长度下换一条曲线可能已换了系统或命名模式。
 
 **保留原文口径差异：** 正文称长度扫描固定每 16 个文件共享前缀，但图例同时列出 4／16／64，因此不将整图概括为严格单变量实验。正文把长文件名后的 HMFS 降幅解释为占用更多缓存行；图本身没有缓存行访问测量，不能独立证明此因果或外推未测长度。[F4 元数据布局](../gallery/papers/socc-2025-hmfs.md#f4)帮助定位字段与键，不是本实验的性能证明。
+
+<a id="pipm-f12"></a>
+## 原图卡：命中事件与等待周期，要读两个分母
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![PIPM F12：跨主机访问停顿周期相对原生基线总执行时间](../experimental/assets/asplos-2026-pipm-F12.png)](../experimental/assets/asplos-2026-pipm-F12.png)
+
+**16 页 ASPLOS 2026 作者稿，F12 物理 p10，§5.3.1 见 p11。** [精确来源、署名与许可](../experimental/README.md#pipm-f12)。横轴按工作负载分组，Avg 是汇总组；纵轴是跨主机内存访问停顿周期的百分比。按图注，分母是该负载 **Native CXL-DSM 的总执行时间**，不是各方案自己的运行时间；这是论文模拟评估，不是真机硬件计数器读数。
+
+**数据 → 选图：** 比较特定等待来源时，用同负载共享基线的分组柱，显式写出分母。柱较低只说明这项归一化等待较少，不能直接换算成总加速比，也不能把不同负载的百分比当相同绝对周期。
+
+与 [F11 本地内存命中率](#pipm-f11) 对读：命中率统计访问事件，F12 统计周期损失，两者不是互补比例、不能相加。正文指出 HW-static 的跨主机停顿较低却也有较低本地命中率，因而单一指标不足以评判整个迁移方案；本图也不是完整执行时间分解或请求时延分布。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习
