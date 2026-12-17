@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **45 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **46 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -60,6 +60,7 @@
 | **中位数低，尾部也低吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F13.png" alt="CREST F13：240 个协调者下各负载的 P99 与 P99.9" width="260">](../experimental/assets/asplos-2026-crest-F13.png)<br>[读法](#crest-f13) · [署名](../experimental/README.md#crest-f13) | 同配置再看尾部分位数；不是完整 CDF。 |
 | **同图两个面板用了同一种评估吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F14.png" alt="LDC F14：实测吞吐与模拟 CSF，各自保留基线和单位" width="260">](../experimental/assets/eurosys-2026-ldc-F14.png)<br>[读法](#ldc-f14) · [署名](../experimental/README.md#ldc-f14) | 不把实测与模拟的不同指标拼成配对样本。 |
 | **更多客户端为何不再增加吞吐？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F11.png" alt="HMFS F11：共享目录中 create、delete、stat 随客户端数变化的吞吐" width="260">](../experimental/assets/socc-2025-hmfs-F11.png)<br>[读法](#hmfs-f11) · [署名](../experimental/README.md#hmfs-f11) | 固定服务器配置，改变并发客户端；每客户端文件量固定，总量不固定。 |
+| **大图与批处理小图能混成一个输入条件吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F6.png" alt="Fused3S F6：固定 batch 1024，H100/A30 的相对 kernel 加速比" width="260">](../experimental/assets/ics-2025-fused3s-F6.png)<br>[读法](#fused3s-f6) · [署名](../experimental/README.md#fused3s-f6) | 每组以同一 GPU、同一输入的 DF-GNN_tiling 为参照；不是每请求时延。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -130,6 +131,7 @@
 | 按时延区间分类的事务累积周期 | 分桶贡献而非概率？标明累积量、参照和区间阈值 | [vCXLGen F13：LLC 周期分桶](#vcxlgen-f13) |
 | 层选择的参数量与训练准确率 | 固定配置列对齐两种量纲；同参数预算内找质量差异 | [ReDON F9：调制层选择](#redon-f9) |
 | 同一操作的不同路径／请求类别 | 分组报告同单位结果，避免单一汇总掩盖类别差异 | [HMFS F12：同目录与跨目录 rename](#hmfs-f12) |
+| 输入由单个大对象换成多个小对象组成的批次 | 保留输入组织方式和批大小，按平台分面；相同比值不等于相同耗时 | [Fused3S F6：小图 batch 1024](#fused3s-f6) · [F5：单图输入](#fused3s-f5) |
 | 多个输入上，同一策略相对基线有快有慢 | 分组柱保留每个输入的 1× 参照；不要只展示跨输入均值 | [Fused3S F5：跨输入的基线两侧](#fused3s-f5) |
 | 同一操作总延迟及互斥开销类别 | 用堆叠柱保留总量；只把同一计时边界内的部分相加 | [HMFS F2(a)：KV 存储 + 其余开销](#hmfs-f2) |
 | 分组配置的参数量与训练／测试准确率 | 两种单位怎样同图对照？先认双轴与对数刻度 | [ReDON F11：参数共享取舍](#redon-f11) |
@@ -1078,6 +1080,19 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 行数说明在这个计数范围内表达所需的代码量，不能单独证明开发更快、更容易维护或功能更完整；语言、抽象层与被排除模块都会影响结论。
 
 [工具结构 F3：高层描述生成模拟器与 RTL](../gallery/papers/isca-2025-assassyn.md#f3) · [F16：模拟速率是另一种指标](#assassyn-f16)
+
+<a id="fused3s-f6"></a>
+## 原图卡：批处理小图与单图，不是同一输入条件
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![Fused3S F6：H100/A30 的批处理图 kernel 相对速度](../experimental/assets/ics-2025-fused3s-F6.png)](../experimental/assets/ics-2025-fused3s-F6.png)
+
+**ICS 2025，15 页会议 Git 稿，F6 物理 p11，§4.1–4.3 见 p9–10。** [精确来源、署名与许可](../experimental/README.md#fused3s-f6)。输入是 LRGB/OGB 的小图集合，固定 batch size 1024；横轴是数据集，不是批大小扫描或并发请求数。上 H100、下 A30，纵轴为对数刻度的 kernel speedup，每个输入相对同 GPU 的 DF-GNN_tiling，虚线是 1×。
+
+**数据 → 选图：** 要比较输入组织变化时，保留批次定义并按硬件分面。与 [F5 单图原图](#fused3s-f5) 相比，正文指出批处理输入的连通分量与稀疏结构不同；不能将两图的差异全归因于“批处理”一个因素，也不能用两块 GPU 上相同的加速比推算相同绝对耗时。蓝色系列逐步改变 kernel 设计；FlashSparse 的 naive/stable softmax 条件须按图例区分，不把数值稳定性不同的实现当作完全等价算法。
+
+这里是 GPU kernel 测量，不是模型端到端推理、请求延迟分布或理论峰值。模型级代价另看 [F8](#fused3s-f8)；[机制 F2](../gallery/papers/ics-2025-fused3s.md#f2)展示工作分配，不能单凭该结构图预测本图柱高。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

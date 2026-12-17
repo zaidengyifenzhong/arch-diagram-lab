@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、45 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、46 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -583,3 +583,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![LoopPoint F9：串行及并行的实际和理论模拟加速比](assets/taco-2026-looppoint-F9.png)
 
 [原文物理 p18／§7.2](https://github.com/alenks/alenks.github.io/blob/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18) · [读法](../docs/experimental-figures.md#looppoint-f9)。修改：完整 F9 以 576 dpi 裁切栅格化，保留四项图例、对数坐标、所有工作负载及 geomean；排除图注、F8/F10 和正文，不重绘、不改色。PNG SHA-256 `2a70b62642311d9b0d4eb099498a0350d67fd2f49b4bacbd8ae4a8ed707f3ec3`。
+
+<a id="fused3s-f6"></a>
+## Fused3S：F6 小图批处理下的 kernel 比较
+
+署名：Zitong Li, Aparna Chandramowlishwaran。*Fused3S: Fast Sparse Attention on Tensor Cores*，ICS 2025，[DOI 10.1145/3721145.3730430](https://doi.org/10.1145/3721145.3730430)。15 页正式会议 Git 稿。
+
+[精确会议 Git PDF](https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf)；Git blob `1ba1d4710ea0c6500912e8eecba36230b1880e72`，3978590 字节，PDF SHA-256 `ae75894a4490a20d41a5d3d6132bb55c20c5dc798acf7ffafffc4dc7796c0ef8`。
+
+许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，物理 p1 印刷许可，Copyright 2025 owner/authors。F6 是作者基于 LRGB/OGB 数据集的测量图，未发现第三方转载图像信用或单图许可例外；未运行作者代码。
+
+![Fused3S F6：H100 与 A30 上小图批处理的相对 kernel 加速比](assets/ics-2025-fused3s-F6.png)
+
+[原文物理 p11](https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=11) · [读法](../docs/experimental-figures.md#fused3s-f6)。修改：完整 F6 以 288 dpi 裁切栅格化，保留两个面板、共用图例、对数轴、全部输入标签、1× 基线及面板说明；排除主图注和相邻 F5，不重绘、不改色。PNG SHA-256 `2080df4759c3f4c16f88a47dc399576f345a3c3d1745d176e0488fbe1e5b780e`。

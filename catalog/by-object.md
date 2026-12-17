@@ -49,7 +49,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 0／0 | 1／4 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-figures.md#redon-f11) |
 | [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 0／0 | 2／7 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-figures.md#crest-f14) |
 | [文件、存储与缓存软件](#experimental-object-文件、存储与缓存软件) | 0／0 | 2／10 | A Logically Disaggregated Cache for Replicated Storage Systems · [F10](../docs/experimental-figures.md#ldc-f10) |
-| [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／3 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-figures.md#fused3s-f7) |
+| [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／4 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-figures.md#fused3s-f7) |
 | [缓存、地址转换与DRAM系统](#experimental-object-缓存、地址转换与DRAM系统) | 0／0 | 1／4 | PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory · [F15](../docs/experimental-figures.md#pipm-f15) |
 
 ## 全部固定样本与双轨入口
@@ -322,7 +322,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **Fused3S: Fast Sparse Attention on Tensor Cores**<br>唯一 ID：`ics-2025-fused3s`<br>15-page ICS 2025 proceedings PDF from fixed official conference Git commit | [F7](../docs/experimental-figures.md#fused3s-f7) · [F8](../docs/experimental-figures.md#fused3s-f8) · [F5](../docs/experimental-figures.md#fused3s-f5) | [F1](../gallery/papers/ics-2025-fused3s.md#f1) · [F2](../gallery/papers/ics-2025-fused3s.md#f2) · [F3](../gallery/papers/ics-2025-fused3s.md#f3) · [F4](../gallery/papers/ics-2025-fused3s.md#f4) |
+| **Fused3S: Fast Sparse Attention on Tensor Cores**<br>唯一 ID：`ics-2025-fused3s`<br>15-page ICS 2025 proceedings PDF from fixed official conference Git commit | [F7](../docs/experimental-figures.md#fused3s-f7) · [F8](../docs/experimental-figures.md#fused3s-f8) · [F5](../docs/experimental-figures.md#fused3s-f5) · [F6](../docs/experimental-figures.md#fused3s-f6) | [F1](../gallery/papers/ics-2025-fused3s.md#f1) · [F2](../gallery/papers/ics-2025-fused3s.md#f2) · [F3](../gallery/papers/ics-2025-fused3s.md#f3) · [F4](../gallery/papers/ics-2025-fused3s.md#f4) |
 
 <a id="object-EDA工具与电路设计表示"></a>
 

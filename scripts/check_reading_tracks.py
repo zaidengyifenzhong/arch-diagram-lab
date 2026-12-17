@@ -52,7 +52,7 @@ def check():
     thumbnail_groups = {
         'browse-time': ('looppoint-f3',),
         'browse-validation': ('looppoint-f9', 'assassyn-f15', 'looppoint-f5', 'looppoint-f8', 'looppoint-f11', 'looppoint-f12', 'redon-f4'),
-        'browse-sensitivity': ('ldc-f9', 'pipm-f15', 'pipm-f16', 'ldc-f10', 'hmfs-f9', 'xtra-f9', 'fix-f9', 'xtra-f10', 'fused3s-f5', 'vcxlgen-f12', 'hmfs-f12', 'xtra-f11', 'crest-f12', 'crest-f13', 'ldc-f14', 'hmfs-f11'),
+        'browse-sensitivity': ('fused3s-f6', 'ldc-f9', 'pipm-f15', 'pipm-f16', 'ldc-f10', 'hmfs-f9', 'xtra-f9', 'fix-f9', 'xtra-f10', 'fused3s-f5', 'vcxlgen-f12', 'hmfs-f12', 'xtra-f11', 'crest-f12', 'crest-f13', 'ldc-f14', 'hmfs-f11'),
         'browse-components': ('crest-f14', 'crest-f15', 'fused3s-f7', 'fused3s-f8', 'ldc-f8', 'vcxlgen-f13', 'fix-f8', 'pipm-f13', 'hmfs-f2', 'pipm-f4'),
         'browse-cost': ('redon-f8', 'hmfs-f8', 'fix-f7', 'hmfs-f10', 'assassyn-f17', 'redon-f11', 'assassyn-f16', 'vcxlgen-f11', 'fix-f10', 'redon-f9', 'assassyn-f11'),
     }

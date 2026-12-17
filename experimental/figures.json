@@ -856,6 +856,25 @@
       "dpi": 576,
       "license": "CC-BY-4.0",
       "review": "Registered exact 25-page TACO author manuscript SHA-256 and Git blob verified. Page-1 CC BY 4.0, physical p18 F9 and section 7.2 on p18/p19 checked. Complete four-series serial/parallel actual/theoretical legend, logarithmic speedup axis and all workload/geomean labels retained; adjacent F8/F10, caption and prose excluded. No figure-specific third-party credit or license exception found. Simulation acceleration, not target hardware speedup; theoretical is instruction-count reduction and parallel assumes sufficient resources."
+    },
+    {
+      "id": "ics-2025-fused3s-f6",
+      "source_id": "ics-2025-fused3s",
+      "figure": "F6",
+      "physical_page": 11,
+      "asset": "assets/ics-2025-fused3s-F6.png",
+      "sha256": "2080df4759c3f4c16f88a47dc399576f345a3c3d1745d176e0488fbe1e5b780e",
+      "width": 2028,
+      "height": 1068,
+      "crop_box_pdf_points": [
+        53,
+        390,
+        560,
+        657
+      ],
+      "dpi": 288,
+      "license": "CC-BY-4.0",
+      "review": "Exact 15-page conference Git PDF SHA-256 and blob verified; first-page CC BY 4.0 inspected. Physical p11 F6 and sections 4.1–4.3 checked. Complete H100/A30 panels, shared legend, log axes, all datasets, baseline lines and panel captions retained; main caption and adjacent F5 excluded. Authors’ kernel measurements on cited LRGB/OGB datasets, not third-party reproduced imagery; no figure-specific credit or license exception identified. Batch size 1024; no claim of per-request latency, CDF or model end-to-end performance."
     }
   ],
   "sources": {
