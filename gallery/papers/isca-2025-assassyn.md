@@ -1,6 +1,6 @@
 # Assassyn: A Unified Abstraction for Architectural Simulation and Implementation
 
-[返回图集](../README.md) · Assassyn · ISCA 2025 · 3张非实验图
+[返回图集](../README.md) · Assassyn · ISCA 2025 · 4张非实验图
 
 研究对象：编译器、语言与中间表示 / Assassyn统一硬件抽象与仿真／RTL代码生成工具链
 
@@ -8,7 +8,7 @@
 
 F3（物理p3）先看语言、编译与双后端生成工作流；F9（p8）读一个周期内的 stage 执行与寄存器提交，F10（p8）再找事件计数器、寄存器和 FIFO 的 RTL 实现。
 
-固定100篇样本外补充；收录精确作者仓库版本的 F3（物理p3）及 F9/F10（物理p8）。F9 是生成的 Rust 仿真器，F10 是生成的 SystemVerilog RTL，后者不是运行前者的平台。
+固定100篇样本外补充；收录精确作者仓库版本的 F3（物理p3）、F8（物理p7）及 F9/F10（物理p8）。F9 是生成的 Rust 仿真器，F10 是生成的 SystemVerilog RTL，后者不是运行前者的平台。
 
 读图练习：F9 在 wait_until 为假时为何保留事件？在 F10(b) 中，哪条条件路径会令事件计数减一？对照事件消费条件，不把软件队列和硬件计数器视为同一结构。
 
@@ -16,7 +16,7 @@ F3（物理p3）先看语言、编译与双后端生成工作流；F9（p8）读
 
 ## 图号导航
 
-[F3](#f3) · [F9](#f9) · [F10](#f10)
+[F3](#f3) · [F8](#f8) · [F9](#f9) · [F10](#f10)
 
 ## F3
 
@@ -31,6 +31,20 @@ F3 是工具工作流：语言前端经程序 IR 与编译重写，分别生成�
 署名：Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F3 cropped from the exact author Git PDF and rasterized at 360 dpi; all labels and boundary arrows retained, caption and neighboring F2 excluded; no redrawing or recoloring. No endorsement implied.
 
 修改说明：Complete F3 cropped from the exact author Git PDF and rasterized at 360 dpi; all labels and boundary arrows retained, caption and neighboring F2 excluded; no redrawing or recoloring. 完整页、图注及裁图已目视核对，未见单图第三方署名或许可例外。
+
+## F8
+
+**非实验图 · 共享写回阶段的硬件通路与编译器仲裁改写**
+
+![Assassyn F8：EX 与 MA 共享 WB，硬件通路、原始调用和仲裁器改写三面板。](../assets/isca-2025-assassyn-F8-2caa9b9c001e7371.png)
+
+§4.2 的编译器仲裁示例：(a) 画 EX、MA 到 WB 的数据通路及阶段寄存器，虚线框标出编译器改写部分；(b) 两个上游都可能调用 write_back，(c) 改为分别写入不同的操作数槽，再由仲裁器选择提交。例中 MA 对应更早的指令，因此优先于 EX。适合用同名阶段和同色 reg-id/result 将硬件资源与编译变换对应；这不是宿主线程调度，也不能由示意图推出吞吐、等待周期或一般性的公平保证。
+
+[原文物理 p7](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [F10：阶段寄存器与 RTL 支持](#f10)
+
+署名：Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from the exact 16-page ISCA 2025 author Git PDF and rasterized at 432 dpi; all three panels, stage registers, compiler-rewritten legend, colored operand pairs and priority annotation retained; caption and surrounding prose excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 8 cropped from the exact 16-page ISCA 2025 author Git PDF and rasterized at 432 dpi; all three panels, stage registers, compiler-rewritten legend, colored operand pairs and priority annotation retained; caption and surrounding prose excluded; no redrawing or recoloring. PNG SHA-256：`2caa9b9c001e7371932b0e7d00caf96c90d619035126d0b87ff0b38df8ff38ea`。源 PDF SHA-256 与本页精确版本记录一致。
 
 ## F9
 

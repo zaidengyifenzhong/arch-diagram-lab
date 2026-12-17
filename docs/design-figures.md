@@ -237,6 +237,8 @@
 
 *已显示原图 · CC BY 4.0 · [完整署名、来源与裁切说明](../gallery/papers/isca-2025-assassyn.md#f10)*
 
+新增 [F8：共享 WB 的硬件路径与仲裁改写](../gallery/papers/isca-2025-assassyn.md#f8)（物理 p7）：用同色操作数和同名阶段对齐三个面板，区分“原始调用可能冲突”与“编译器如何插入仲裁”；它不报告仲裁等待时间。
+
 **精确版本：** Assassyn，16 页 ISCA 2025 作者固定 Git 稿，两图均为[物理 p8、§5](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=8)。复用已发布资产，本轮核对两张图片和该页正文；样本外补充，不增加固定样本覆盖。
 
 | 要追踪什么 | F9：软件仿真调度 | F10：RTL 支持结构 |

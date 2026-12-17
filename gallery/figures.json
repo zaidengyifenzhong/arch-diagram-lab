@@ -4075,6 +4075,28 @@
       "source_note": "并列展示独立总线设备、与分析系统同芯片以及 SSD 内部集成三种 SAGe 部署。 不同系统边界体现设备之间的数据流和硬件放置选择。 机制或架构示意，非实测性能结果；具体效果需阅读论文评估部分。 固定arXiv版本，不声称与出版社版一致；仅收录指定图，不代表其余图已审核或可再分发。"
     },
     {
+      "id": "isca-2025-assassyn-F8-2caa9b9c001e7371",
+      "asset": "assets/isca-2025-assassyn-F8-2caa9b9c001e7371.png",
+      "paper_id": "isca-2025-assassyn",
+      "paper_short": "Assassyn · ISCA 2025",
+      "paper_title": "Assassyn: A Unified Abstraction for Architectural Simulation and Implementation",
+      "figure_number": 8,
+      "figure_title": "图 8",
+      "figure_type": "共享写回阶段的硬件通路与编译器仲裁改写",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 1224,
+      "height": 2154,
+      "source_url": "https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=7",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 8 cropped from the exact 16-page ISCA 2025 author Git PDF and rasterized at 432 dpi; all three panels, stage registers, compiler-rewritten legend, colored operand pairs and priority annotation retained; caption and surrounding prose excluded; no redrawing or recoloring.",
+      "attribution": "Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from the exact 16-page ISCA 2025 author Git PDF and rasterized at 432 dpi; all three panels, stage registers, compiler-rewritten legend, colored operand pairs and priority annotation retained; caption and surrounding prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "Assassyn F8：EX 与 MA 共享 WB，硬件通路、原始调用和仲裁器改写三面板。",
+      "source_note": "§4.2 的编译器仲裁示例：(a) 画 EX、MA 到 WB 的数据通路及阶段寄存器，虚线框标出编译器改写部分；(b) 两个上游都可能调用 write_back，(c) 改为分别写入不同的操作数槽，再由仲裁器选择提交。例中 MA 对应更早的指令，因此优先于 EX。适合用同名阶段和同色 reg-id/result 将硬件资源与编译变换对应；这不是宿主线程调度，也不能由示意图推出吞吐、等待周期或一般性的公平保证。"
+    },
+    {
       "id": "isca-2025-assassyn-F9-23bf8e60dca171d9",
       "asset": "assets/isca-2025-assassyn-F9-23bf8e60dca171d9.png",
       "paper_id": "isca-2025-assassyn",
@@ -6779,7 +6801,7 @@
       "primary_object": "编译器、语言与中间表示",
       "specific_object": "Assassyn统一硬件抽象与仿真／RTL代码生成工具链",
       "conditional_design_advice": "同一硬件语义有软件仿真和RTL实现时，可分别追踪事件何时消费、寄存器何时生效及缓冲如何保存数据，不把两种执行载体混为一谈。",
-      "this_paper_figure_sequence": "F3（p3）先区分前端、编译和两个生成后端；F9/F10（p8）再分别展开仿真调度与RTL支持结构。",
+      "this_paper_figure_sequence": "F3（p3）先区分前端、编译和两个生成后端；F9/F10（p8）再分别展开仿真调度与RTL支持结构。 F8（p7）补充共享写回阶段如何经编译器插入仲裁。",
       "source_ambiguity_or_scope": "固定100篇样本外补充；精确16页作者Git稿，F3是工具工作流，F9是生成的Rust仿真器，F10是生成的SystemVerilog RTL。不是宿主硬件与目标硬件的对应拓扑。",
       "source_examples": [
         {
@@ -6802,6 +6824,13 @@
             8
           ],
           "url": "https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=8"
+        },
+        {
+          "figure_id": "F8",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=7"
         }
       ]
     },
@@ -7140,5 +7169,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的218个非实验图示条目（216个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／35张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的219个非实验图示条目（217个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／36张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
