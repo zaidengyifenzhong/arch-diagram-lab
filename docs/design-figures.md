@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 32 个案例、44 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 32 个案例、45 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -45,7 +45,7 @@
 |---|---|
 | **数据与反馈走哪条路？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F4-25eb5384717827f2.png" alt="DICE PHY F4：正向数据通路与反向 ACK/NACK" width="240">](../gallery/papers/isca-2026-dicephy.md#f4)<br>[DICE PHY F4 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f4) · [读法](#pipeline) | **软件算子怎样落到光电器件？**<br>[<img src="../gallery/assets/todaes-2026-redon-F2-c604ae5143df274d.png" alt="ReDON F2：软件模型与光学传播、传感、电子调制的对应" width="240">](../gallery/papers/todaes-2026-redon.md#f2)<br>[ReDON F2 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f2) · [读法](#optical-mapping) |
 | **同一行由几个线程块负责？**<br>[<img src="../gallery/assets/ics-2025-fused3s-F2-7e2e1166c3d4aee1.png" alt="Fused3S F2：node-parallel 与 edge-parallel 数据归属" width="240">](../gallery/papers/ics-2025-fused3s.md#f2)<br>[Fused3S F2 · 完整图与署名](../gallery/papers/ics-2025-fused3s.md#f2) · [读法](#thread-block-ownership) | **逻辑状态怎样装入宿主寄存器？**<br>[<img src="../gallery/assets/ipdps2026-vla-quantum-F4-43f0b9e0fd3d6e69.png" alt="VLA Quantum F4：交错复数状态向量从内存拆到 v0/v1" width="240">](../gallery/papers/ipdps2026-vla-quantum.md#f4)<br>[VLA Quantum F4 · 完整图与署名](../gallery/papers/ipdps2026-vla-quantum.md#f4) · [读法](#vector-register-mapping) |
-| **等待怎样变成执行块重叠？**<br>[<img src="../gallery/assets/asplos-2026-crest-F9-f4e21793853d19ca.png" alt="CREST F9：键依赖、等待与事务执行块重叠" width="240">](../gallery/papers/asplos-2026-crest.md#f9)<br>[CREST F9 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f9) · [读法](#transaction-block-overlap) | 软件事务的执行块，不是硬件流水级或实测时间轴。 |
+| **等待怎样变成执行块重叠？**<br>[<img src="../gallery/assets/asplos-2026-crest-F9-f4e21793853d19ca.png" alt="CREST F9：键依赖、等待与事务执行块重叠" width="240">](../gallery/papers/asplos-2026-crest.md#f9)<br>[CREST F9 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f9) · [读法](#transaction-block-overlap) | **依赖声明能当作执行时间线吗？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F4-410a92b0d6dabeda.png" alt="Fix F4：目录引用与递归调用的立即及后续依赖" width="240">](../gallery/papers/eurosys-2026-fix.md#f4)<br>[Fix F4 · 完整图与署名](../gallery/papers/eurosys-2026-fix.md#f4) · [与 CREST F9 对读](#dependency-vs-order) |
 | **减少的是组内参数还是跨层参数？**<br>[<img src="../gallery/assets/todaes-2026-redon-F5-0355ff0c7c3ab802.png" alt="ReDON F5：组内共享与跨层共享的两种参数归属" width="240">](../gallery/papers/todaes-2026-redon.md#f5)<br>[ReDON F5 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f5) · [读法](#parameter-sharing) | 对齐共享前后结构与参数表达式；实验另看同文 F11。 |
 | **电路表示：同一节点何时从算子变为中间值？**<br>[<img src="../gallery/assets/dac-2026-trace-F2-e2992a6a6cc7635d.png" alt="电路表示：同一节点何时从算子变为中间值？" width="240">](../gallery/papers/dac-2026-trace.md#f2)<br>[TRACE F2 · 完整图与署名](../gallery/papers/dac-2026-trace.md#f2) · [读法](#circuit-node-roles) | 固定节点编号，改变算子与中间值角色；步骤不是时钟。 |
 | **内存保护：检查放进哪一级数据通路？**<br>[<img src="../gallery/assets/asplos-2026-naylor-F8-abbb5d79fa7137c6.png" alt="内存保护：检查放进哪一级数据通路？" width="240">](../gallery/papers/asplos-2026-naylor.md#f8)<br>[CHERI-SIMT F8 · 完整图与署名](../gallery/papers/asplos-2026-naylor.md#f8) · [读法](#capability-pipeline) | 沿地址计算找能力检查；共享功能单元单独接出。 |
@@ -386,7 +386,21 @@ Quartz F3 将 Tile 放在 Chiplet 边界内，并放大显示 PE、Router、Scra
 
 *新增原图 · EuroSys 2026 精确作者稿，物理 p7 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/eurosys-2026-fix.md#f5)*
 
-新增 [F4：目录递归与 Strict/Shallow 依赖原图](../gallery/papers/eurosys-2026-fix.md#f4)（物理 p6）：把“立即要读的信息”和“留给下一步的引用”显式分开；它不是网络传输时间线。
+<a id="dependency-vs-order"></a>
+### 依赖表示与执行先后：先看箭头连的是什么
+
+[![Fix F4：嵌套目录 Tree、引用选择及递归调用的依赖声明](../gallery/assets/eurosys-2026-fix-F4-410a92b0d6dabeda.png)](../gallery/papers/eurosys-2026-fix.md#f4)
+
+*复用已发布原图 · EuroSys 2026 精确作者稿，物理 p6 · CC BY 4.0 · [署名、来源与完整图](../gallery/papers/eurosys-2026-fix.md#f4)*
+
+先对照[上方并排缩略图](#browse-flow)和 [CREST F9 完整图](#transaction-block-overlap)：哪张告诉你下一次调用需要哪些对象，哪张显示另一个事务何时可以继续？
+
+<details>
+<summary>核对答案与画法</summary>
+
+Fix F4 用 TreeRef、选择操作与路径缩短表达递归推进；Strict/Shallow 分开立即需要的信息和后续引用。它不是纯静态全程序依赖图，也没有为箭头分配执行时长。CREST F9（同文物理 p8）则保留 Txn1/Txn2 泳道，标出键依赖造成的 Block1/Block2 边界、等待及释放本地锁后的重叠。前者适合画“对象与调用怎样生成”，后者适合画“有依赖时谁先继续”；两图均不能由线长或框距算出网络延迟、宿主耗时或性能收益，也不是同一系统的前后两步。
+
+</details>
 
 先在图中找 POSIX/C、WASI 和 Fixpoint API 三个接口标注。§4.1.4 说明 Flatware 用 Fixpoint API 实现 WASI 接口，将 Thunk 参数视作 Unix 式文件系统；这是一条软件适配路径，不是芯片资源归属或调用的定时轨迹。图中的 if／fib 也不必经过 CPython 那条路径。
 
