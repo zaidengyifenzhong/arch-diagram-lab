@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 32 个案例、46 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 32 个案例、47 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -34,6 +34,7 @@
 | **文件内容与元数据结构怎么分开？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F3-746a3cf5aea89e93.png" alt="HMFS F3：数据服务器、元数据服务器与局部索引展开" width="240">](../gallery/papers/socc-2025-hmfs.md#f3)<br>[HMFS F3 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f3) · [读法与实验](#metadata-structure) | **共享池中的哪些内容需要协调？**<br>[<img src="../gallery/assets/sosp-2026-xtra-F3-8a43d513a34f2413.png" alt="XTRA F3：协调目录的锁与版本，以及分离的应用数据、索引和日志" width="240">](../gallery/papers/sosp-2026-xtra.md#f3)<br>[XTRA F3 · 完整图与署名](../gallery/papers/sosp-2026-xtra.md#f3) · [读法与实验](#xtra-coordination) |
 | **生成 RTL 怎样实现 stage、寄存器和 FIFO？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F10-78eb47fb1dd25852.png" alt="Assassyn F10：stage、寄存器与 FIFO 的 RTL 支持结构" width="240">](../gallery/papers/isca-2025-assassyn.md#f10)<br>[Assassyn F10 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f10) · [读法](#simulator-vs-rtl) | 这是工具生成的硬件支持结构，不是宿主模拟器进程；同文 F9 才展开软件调度。 |
 | **连线是部署关系，还是一次访问？**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F1-fb0a7d432fae664f.png" alt="LDC F1：副本内缓存与磁盘，跨副本 RDMA 逻辑池" width="240">](../gallery/papers/eurosys-2026-ldc.md#f1)<br>[F1 · 完整图与署名](../gallery/papers/eurosys-2026-ldc.md#f1) · [与 F4 对读](#cache-placement) | 副本边界不等于网络布线；F4 再标具体读写路径。 |
+| **对象关联到哪个同步槽，槽里存什么？**<br>[<img src="../gallery/assets/sosp-2026-xtra-F4-34e7fed99bb5a5df.png" alt="XTRA F4：共享对象映射与 64 位同步槽字段" width="240">](../gallery/papers/sosp-2026-xtra.md#f4)<br>[XTRA F4 · 完整图与署名](../gallery/papers/sosp-2026-xtra.md#f4) · [F3→F4→F5 读法](#xtra-coordination) | 映射箭头与字段放大表达静态关系；事务先后另看 F5。 |
 | **主机接口与网络收发在哪里相接？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F4-1fc3e7b46551bd57.png" alt="NetSparse F4：Host、PCIe、NoC 与 Concat/Deconcat 收发通路" width="240">](../gallery/papers/micro-2025-netsparse.md#f4)<br>[NetSparse F4 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f4) · [读法](#nic-boundaries) | 先认硬件边界，再按箭头区分出站拼接与入站拆分。 |
 | **本地在哪里，百分比数的又是什么？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F1-fd20fca07ac1a5b5.png" alt="PIPM F1：主机本地 DRAM 与 CXL 共享池的拓扑边界" width="240">](../gallery/papers/asplos-2026-pipm.md#f1)<br>[F1 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f1) · [拓扑与 F5/F11 对读](#pipm-topology-evidence) | 区分迁移次数、访问命中与时间损失，不能由链路推出比例。 |
 
@@ -368,8 +369,6 @@ F9 回答执行顺序，F10 回答实现连接；`wait_until` 为假时 F9 保�
 
 <a id="xtra-coordination"></a>
 
-[F4 原图：对象映射与 64 位槽字段](../gallery/papers/sosp-2026-xtra.md#f4)补足总览和事务流程之间的数据表示；粉色箭头是映射，虚线是字段放大，均不能读作耗时。
-
 ## 10. 共享内存：协调元数据与应用数据分开
 
 [![XTRA F3：主机上的并发控制与缓存一致性，共享池中的 Coordination Directory 与非硬件一致性数据区](../gallery/assets/sosp-2026-xtra-F3-8a43d513a34f2413.png)](../gallery/papers/sosp-2026-xtra.md#f3)
@@ -378,11 +377,15 @@ F9 回答执行顺序，F10 回答实现连接；`wait_until` 为假时 F9 保�
 
 新增 [F6：Shadow Directory 与三类访问分支完整原图](../gallery/papers/sosp-2026-xtra.md#f6)（物理 p8）：用槽布局放大图补足缓存校验条件，不能由容器位置或箭头长度推断硬件拓扑和延迟。
 
+[![XTRA F4：共享对象到协调目录槽的映射与 64 位字段展开](../gallery/assets/sosp-2026-xtra-F4-34e7fed99bb5a5df.png)](../gallery/papers/sosp-2026-xtra.md#f4)
+
+*既有原图 · 同版物理 p5 · CC BY 4.0 · [完整署名、来源与裁切说明](../gallery/papers/sosp-2026-xtra.md#f4)。*
+
 [![XTRA F5：同一事务在主机缓存、目录槽与数据区之间执行、验证和提交](../gallery/assets/sosp-2026-xtra-F5-f074d5f522d8a5eb.png)](../gallery/papers/sosp-2026-xtra.md#f5)
 
 *既有原图 · 同版物理 p6 · CC BY 4.0 · [完整署名、来源与裁切说明](../gallery/papers/sosp-2026-xtra.md#f5)。*
 
-**F3 → F5 → [F9 结果原图](experimental-figures.md#xtra-f9)：** F3 回答资源放在哪里；F5 用 Execution／Validation／Commit 展开事务生命周期，圆形目录槽与方形数据分开编码，箭头间距不是耗时。F9 则在工作负载条件变化时量吞吐与 P99，不能由这些汇总结果反推某一次事务走了哪条路径。
+**F3 → F4 → F5 → [F9 结果原图](experimental-figures.md#xtra-f9)：** F3 回答资源放在哪里；F4 的粉色箭头表示对象到槽的确定性映射，虚线放大槽内字段，不是消息或时间轴；F5 用 Execution／Validation／Commit 展开事务生命周期，圆形目录槽与方形数据分开编码，箭头间距不是耗时。F9 则在工作负载条件变化时量吞吐与 P99，不能由这些汇总结果反推某一次事务走了哪条路径。
 
 **先问：** `Lock & Version` 与 `Data Table` 放在同一个一致性区域吗？F9 的 P99 曲线能证明图中的整套目标硬件已在八台实体主机上验证吗？
 
