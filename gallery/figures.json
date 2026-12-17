@@ -4603,6 +4603,28 @@
       "source_note": "按 Execution、Validation、Commit 追踪一次事务：圆形是 Coordination Directory 槽，菱形是一致性检查，方形是数据，六边形是 redo 日志，锁图标标明锁定与释放。§4.2 中先锁写集合对应槽并验证读集合，成功后写入并刷出 redo 日志、应用更新，最后释放锁并推进版本。Host/CXL 是位置边界，箭头是操作联系与先后，不是延迟刻度；图未展开冲突中止、重试或故障恢复的全部分支。样本外补充，不计入固定100篇。"
     },
     {
+      "id": "asplos-2026-crest-F10-6cfa756fcf68a21d",
+      "asset": "assets/asplos-2026-crest-F10-6cfa756fcf68a21d.png",
+      "paper_id": "asplos-2026-crest",
+      "paper_short": "CREST · ASPLOS 2026 · 样本外补充",
+      "paper_title": "CREST: High-Performance Contention Resolution for Disaggregated Transactions",
+      "figure_number": 10,
+      "figure_title": "图 10",
+      "figure_type": "跨执行块逆序与执行时间戳检测",
+      "category": "非实验图",
+      "pdf_page": 8,
+      "width": 1920,
+      "height": 552,
+      "source_url": "https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=8",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 10 cropped from the exact 18-physical-page ASPLOS 2026 author Git PDF and rasterized at 576 dpi; both transaction-order examples, execution timestamps, red detection box and time-order arrows retained; caption, adjacent F9 and prose excluded; no redrawing or recoloring.",
+      "attribution": "Qihan Kang, Mi Zhang, Patrick P. C. Lee, and Yongkang Hu. CREST: High-Performance Contention Resolution for Disaggregated Transactions. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790148. Copyright 2026 held by the owner/author(s). Source: https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf. Version: 18-physical-page author-hosted ASPLOS 2026 PDF (one ACM cover plus 17 article pages), Git commit e912ce27ad0908808186bdd3156081217e56853b, blob 58431c04f1616ff0ef59373d12551f7a9ad89be0; not independently asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 10 cropped from the exact 18-physical-page ASPLOS 2026 author Git PDF and rasterized at 576 dpi; both transaction-order examples, execution timestamps, red detection box and time-order arrows retained; caption, adjacent F9 and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "CREST F10：两事务跨执行块逆序，右侧用执行时间戳检测较晚版本。",
+      "source_note": "左侧两条事务泳道显示跨执行块的次序冲突：Txn2 在 A 上依赖 Txn1，Txn1 却在 B 上读到 Txn2 写出的版本。右侧为同一情形加上执行时间戳；Txn1 看到 B 的版本标记 t2 大于自己的 t1，检测到逆序。§5.2 说明协调器此时中止该事务，而不是修复顺序。Time Order 箭头只表示先后，横向间距不是实测延迟，执行时间戳也不是提交时间或墙钟。适合先画最小冲突，再保持泳道与对象名，叠加检测所需元数据；图本身不能给出冲突频率或性能收益。样本外补充，不计入固定100篇。"
+    },
+    {
       "id": "asplos-2026-crest-F8-772f5d07f35be051",
       "asset": "assets/asplos-2026-crest-F8-772f5d07f35be051.png",
       "paper_id": "asplos-2026-crest",
@@ -7182,7 +7204,7 @@
       "primary_object": "并发与故障语义模型",
       "specific_object": "CREST分离式内存事务系统的cell级并发控制（样本外补充）",
       "conditional_design_advice": "从计算与存储的访问边界读到记录内部的元数据布局；比较机制如何取得状态，不据布局推导性能或协议等价。",
-      "this_paper_figure_sequence": "F5（物理p5）协调器、记录与redo log → F6（物理p6）记录头汇集元数据与各cell的版本和值。 F7（物理p6）追踪跨cell读写冲突及锁／epoch快照检查。 F9（物理p8）对照等待与执行块重叠，区分本地锁释放和事务提交。 F8（p7）区分本地缓存与远端取入，再读 F9 的执行块事件。",
+      "this_paper_figure_sequence": "F5（物理p5）协调器、记录与redo log → F6（物理p6）记录头汇集元数据与各cell的版本和值。 F7（物理p6）追踪跨cell读写冲突及锁／epoch快照检查。 F9（物理p8）对照等待与执行块重叠，区分本地锁释放和事务提交。 F8（p7）区分本地缓存与远端取入，再读 F9 的执行块事件。 F10（p8）展示跨执行块逆序与执行时间戳检测。",
       "source_ambiguity_or_scope": "18个物理页的作者Git版本，含一页ACM封面，正文版权页为物理p2；仅收完整非实验F5/F6/F7/F9。样本外补充，不计入固定100篇；不混用去封面后的页码。",
       "source_examples": [
         {
@@ -7219,6 +7241,13 @@
             7
           ],
           "url": "https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=7"
+        },
+        {
+          "figure_id": "F10",
+          "pdf_pages": [
+            8
+          ],
+          "url": "https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=8"
         }
       ]
     },
@@ -7285,5 +7314,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的223个非实验图示条目（221个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／40张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的224个非实验图示条目（222个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／41张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
