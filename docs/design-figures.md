@@ -155,6 +155,9 @@
 **反例：** 一根无标签回箭头无法区分重传、确认与循环处理；等宽框也不代表等时延。读者若需要精确条件，用短表列出 ACK/NACK 的触发与后续动作，而不是加更多装饰箭头。
 
 <a id="protocol"></a>
+
+[新增 F8：完整系统模型与组合验证抽象](../gallery/papers/asplos-2026-vcxlgen.md#f8)保留协议边界，下面 F4/F6 则展开消息先后与状态分支；模型替代不等于硬件拓扑改造。
+
 ## 3. 时序／协议：消息顺序与状态分支分两张
 
 [![vCXLGen F3：目标节点边界、协议域与跨域请求路径](../gallery/assets/asplos-2026-vcxlgen-F3-268516eb2f782bc2.png)](../gallery/papers/asplos-2026-vcxlgen.md#f3)

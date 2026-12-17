@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录51篇论文的225个非实验图示条目（223个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／42张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录51篇论文的226个非实验图示条目（224个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／43张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -5304,6 +5304,44 @@
       ],
       "dpi": 432,
       "review_note": "Exact 18-page author Git PDF SHA-256 verified. Visible CC BY 4.0 on physical p2. Physical p8, F9 caption, section 5.2 and final crop visually checked. Complete transaction listing and both execution comparisons retained, without F10 or prose. No third-party figure credits or license exceptions found. This is a mechanism illustration, not measured timing; block-local lock release is not transaction commit."
+    },
+    {
+      "id": "asplos-2026-vcxlgen-F8-4f80438ac629497d",
+      "asset": "assets/asplos-2026-vcxlgen-F8-4f80438ac629497d.png",
+      "paper_id": "asplos-2026-vcxlgen",
+      "paper_short": "vCXLGen · ASPLOS 2026 · 样本外补充",
+      "paper_title": "vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures",
+      "figure_number": 8,
+      "figure_title": "图 8",
+      "figure_type": "完整系统与组合验证模型的抽象边界",
+      "category": "非实验图",
+      "pdf_page": 10,
+      "width": 1356,
+      "height": 426,
+      "source_url": "https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=10",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 8 cropped from the exact 20-page ASPLOS 2026 author Git PDF and rasterized at 432 dpi; both model panels, cluster legend, labels and dashed boundaries retained; caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Anatole Lefort, Julian Pritzi, Nicolò Carpentieri, David Schall, Simon Dittrich, Soham Chakraborty, Nicolai Oswald, Pramod Bhatotia. vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790245. Copyright 2026 held by the owner/authors. Source: https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf. Version: 20-page ASPLOS 2026 author preprint in Git commit 7d759dda2b5628601d8338c563449a7fbd31edeb, blob 155054ad656dec2d65d69f81d3c4b57b7660d60c; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from the exact 20-page ASPLOS 2026 author Git PDF and rasterized at 432 dpi; both model panels, cluster legend, labels and dashed boundaries retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "vCXLGen F8：完整系统模型与用 CXL 控制器抽象 RCC 子簇的组合 MESI 模型。",
+      "source_note": "左图是含 MESI、RCC 子簇与 CXL 目录的完整系统验证模型，右图保留 MESI 子簇，以 a_RCC=cc_CXL 抽象另一子簇。按 §8.2–8.3，请求由模型中的缓存控制器发出，经桥在本地与全局协议域间交换消息；图中重叠色块表示所属协议簇，不是芯片面积，虚线框限定模型范围，并未画出请求箭头或时间轴。抽象只要求匹配被替代簇的全局协议（GP）行为，需通过双向 GP 等价检查；不能据此声称内部时序、性能或真实硬件结构完全相同。样本外补充，不计入固定100篇。",
+      "sha256": "4f80438ac629497dfad5118fa94b9eedd155bcd7eb131eccc48c4e122ff111d4",
+      "source_pdf_sha256": "7b94d57e9f5e67e92cf3acf554c45b77e9877838ada07aeaad484acf32228113",
+      "license_evidence_url": "https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=1",
+      "size_bytes": 118974,
+      "git_blob_sha": "873072418192b4f5f06e002c59327170ac95ff52",
+      "source_version": "20-page ASPLOS 2026 author preprint in Git commit 7d759dda2b5628601d8338c563449a7fbd31edeb, blob 155054ad656dec2d65d69f81d3c4b57b7660d60c; not asserted publisher-byte-identical",
+      "source_git_commit": "7d759dda2b5628601d8338c563449a7fbd31edeb",
+      "source_git_blob": "155054ad656dec2d65d69f81d3c4b57b7660d60c",
+      "crop_box_pdf_points": [
+        324,
+        70,
+        550,
+        141
+      ],
+      "dpi": 432,
+      "review_note": "Exact 20-page author PDF SHA-256 matched registered source; p1 CC BY 4.0 and authors checked. Physical p10 F8 and sections 8.2–8.3 p10–11 reviewed, full page and crop visually inspected. Nonexperimental model abstraction diagram; no third-party image credit or figure-level exception identified. No adjacent F9 or prose included. PDF not distributed."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."

@@ -73,3 +73,19 @@ SYNAPSE（MICRO 2026）是另一个控制器合成工作；以下只链接 TUM �
 署名：Anatole Lefort, Julian Pritzi, Nicolò Carpentieri, David Schall, Simon Dittrich, Soham Chakraborty, Nicolai Oswald, Pramod Bhatotia. vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790245. Copyright 2026 held by the owner/authors. Source: https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf. Version: 20-page ASPLOS 2026 author preprint in Git commit 7d759dda2b5628601d8338c563449a7fbd31edeb, blob 155054ad656dec2d65d69f81d3c4b57b7660d60c; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author preprint and rasterized at 300 dpi; caption excluded, all protocol labels, states, message arrows and action annotations retained; no redrawing or recoloring. No endorsement implied.
 
 修改说明：Whole figure cropped from the exact author preprint and rasterized at 300 dpi; caption excluded, all protocol labels, states, message arrows and action annotations retained; no redrawing or recoloring.
+
+## F8
+
+**非实验图 · 完整系统与组合验证模型的抽象边界**
+
+![vCXLGen F8：完整系统模型与用 CXL 控制器抽象 RCC 子簇的组合 MESI 模型。](../assets/asplos-2026-vcxlgen-F8-4f80438ac629497d.png)
+
+左图是含 MESI、RCC 子簇与 CXL 目录的完整系统验证模型，右图保留 MESI 子簇，以 a_RCC=cc_CXL 抽象另一子簇。按 §8.2–8.3，请求由模型中的缓存控制器发出，经桥在本地与全局协议域间交换消息；图中重叠色块表示所属协议簇，不是芯片面积，虚线框限定模型范围，并未画出请求箭头或时间轴。抽象只要求匹配被替代簇的全局协议（GP）行为，需通过双向 GP 等价检查；不能据此声称内部时序、性能或真实硬件结构完全相同。样本外补充，不计入固定100篇。
+
+画法：并排保留未变化的子簇，给替代块写出等式和保留的接口语义；若要讲消息先后，另看 [F4](#f4)，不能从位置和色块读延迟。[验证资源开销 F11](../../docs/experimental-figures.md#vcxlgen-f11)是另一项证据，不由本图直接推出加速或节省比例。
+
+[原文物理 p10；§8.3 延至 p11](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=10) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+署名：Anatole Lefort, Julian Pritzi, Nicolò Carpentieri, David Schall, Simon Dittrich, Soham Chakraborty, Nicolai Oswald, Pramod Bhatotia. vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790245. Copyright 2026 held by the owner/authors. Source: https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf. Version: 20-page ASPLOS 2026 author preprint in Git commit 7d759dda2b5628601d8338c563449a7fbd31edeb, blob 155054ad656dec2d65d69f81d3c4b57b7660d60c; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from the exact 20-page ASPLOS 2026 author Git PDF and rasterized at 432 dpi; both model panels, cluster legend, labels and dashed boundaries retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 8 cropped from the exact 20-page ASPLOS 2026 author Git PDF and rasterized at 432 dpi; both model panels, cluster legend, labels and dashed boundaries retained; caption and prose excluded; no redrawing or recoloring. PNG SHA-256：`4f80438ac629497dfad5118fa94b9eedd155bcd7eb131eccc48c4e122ff111d4`。
