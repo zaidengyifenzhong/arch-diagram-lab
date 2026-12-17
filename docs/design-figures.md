@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 32 个案例、43 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 32 个案例、44 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -18,8 +18,9 @@
 |---|---|
 | [<img src="../gallery/assets/micro-2025-quartz-F3-970b96e1e742e25f.png" alt="Quartz F3：chiplet 内的 tile 与互连，局部展开 PE、Router 和 Scratchpad" width="240">](../gallery/papers/micro-2025-quartz.md#f3)<br>[Quartz F3 · p4 · 来源与许可](../gallery/papers/micro-2025-quartz.md#f3) · [读法](#hardware-vs-tool) | [<img src="../gallery/assets/isca-2025-assassyn-F3-4c249b7e781d32ba.png" alt="Assassyn F3：语言前端经编译与改写生成模拟器和 RTL 两种后端" width="240">](../gallery/papers/isca-2025-assassyn.md#f3)<br>[Assassyn F3 · p3 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f3) · [已有完整图与读法](#simulator-vs-rtl) |
 | **计算芯粒怎样接到 I/O die？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F1-d575c7e9879a13b4.png" alt="DICE PHY F1：四个 CCD 经 PHY 连接 IOD，区分芯粒内缓存与内存控制器" width="240">](../gallery/papers/isca-2026-dicephy.md#f1)<br>[F1 · p1 · 来源与许可](../gallery/papers/isca-2026-dicephy.md#f1) · [边界与数据通路对读](#chiplet-boundaries) | 先看组件归属，再从 F4 看数据与反馈；不是模拟器宿主结构。 |
+| **同一流水线，事件与 RTL 如何对应？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F2-f8f1595bc593dab5.png" alt="Assassyn F2：目标流水线、FIFO 数据握手、事件模型、RTL 与周期轨迹" width="240">](../gallery/papers/isca-2025-assassyn.md#f2)<br>[F2 · p3 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f2) · [与 F3 对读](#simulator-vs-rtl) | F2 对齐目标流水线的不同表达；上方同文 F3 才画工具怎样生成两种后端。 |
 
-左图找资源归属与连通关系；右图沿 ProgIR、Sim、Impl 找表示变换和产物。两篇不是同一硬件设计，也不是同一流程的前后步骤。
+首行 Quartz 找资源归属与连通关系，Assassyn F3 沿 ProgIR、Sim、Impl 找表示变换和产物；两篇不是同一硬件设计。Assassyn F2/F3 则可同文对读，区分目标系统的表达与工具生成流程。
 
 <a id="browse-structure"></a>
 ### 硬件资源、实现结构与系统边界
@@ -222,11 +223,17 @@
 
 **先看图回答：** 哪一张解释“这一周期先做什么”，哪一张解释“信号连到哪里”？`wait_until` 未满足时，事件是否已被消费？
 
-### 先看 F3：从语言到两个后端
+### 先看 F2：目标流水线怎样对应到两种表达
+
+[![Assassyn F2：目标五级流水线与事件模型、RTL、周期轨迹的对应](../gallery/assets/isca-2025-assassyn-F2-f8f1595bc593dab5.png)](../gallery/papers/isca-2025-assassyn.md#f2)
+
+*复用已发布原图 · 16 页 ISCA 2025 作者固定 Git 稿，物理 p3 · CC BY 4.0 · [完整署名、来源与裁切说明](../gallery/papers/isca-2025-assassyn.md#f2)*
+
+(a)/(a.1) 先固定 IF→ID→EX→MA→WB 的目标流水线，分别标 `data` 与 `valid/ready`；(b)/(c) 用同名 stage 对齐事件推进和 RTL 事件监听，(d) 再按周期对应轨迹与波形。借鉴的是保留对象名、将硬件路径与执行表达分面，而不是把每种箭头都画成数据传输；RTL 面板明确省略 FIFO 实现及握手细节，示意周期也不是宿主耗时。
+
+### 再看 F3：从语言到两个后端
 
 [![Assassyn F3：语言前端、编译重写与仿真／RTL 双后端工作流](../gallery/assets/isca-2025-assassyn-F3-4c249b7e781d32ba.png)](../gallery/papers/isca-2025-assassyn.md#f3)
-
-先用 [F2 完整原图](../gallery/papers/isca-2025-assassyn.md#f2)（同版物理 p3）认出五级目标流水线、数据与握手边界，再回本图看双后端工具流程；F2 的周期轨迹不是宿主运行时间，F3 的箭头也不是芯片数据通路。
 
 *新增原图 · 作者固定 Git 稿物理 p3 · CC BY 4.0 · [署名与完整来源](../gallery/papers/isca-2025-assassyn.md#f3)*
 
