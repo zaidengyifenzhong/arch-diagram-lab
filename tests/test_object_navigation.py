@@ -137,8 +137,8 @@ class DesignSelectionTests(unittest.TestCase):
                             for f, _, fixed in groups['机器学习训练与推理系统']))
         self.assertTrue(any(f['paper_id'] == 'ipdps2026-uctrace' and f['figure_number'] == 2 and fixed
                             for f, _, fixed in groups['程序与网络分析、测试、追踪工具']))
-        self.assertEqual(len(rows), 42)
-        self.assertEqual(len({f['id'] for f, _, _ in rows}), 42)
+        self.assertEqual(len(rows), 43)
+        self.assertEqual(len({f['id'] for f, _, _ in rows}), 43)
         rendered = render().split('<a id="design-by-object"></a>')[1].split('<a id="experimental-by-object"></a>')[0]
         self.assertEqual(rendered.count('<img '), len(groups))
         for f, target, fixed in rows:

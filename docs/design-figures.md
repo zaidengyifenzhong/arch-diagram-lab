@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 32 个案例、42 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 32 个案例、43 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -28,6 +28,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **请求跨过哪些硬件节点与协议域？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F3-268516eb2f782bc2.png" alt="vCXLGen F3：Intel/Arm 主机与 CXL 内存节点、协议域和编号请求路径" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f3)<br>[F3 · p5 · 完整原图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f3) · [边界→时序](#protocol) | 颜色区分协议域，编号箭头追请求与响应；不是物理布线或延迟坐标。 |
 | **系统有哪些部件，数据在哪里？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png" alt="PIPM F6：主机、CXL 节点与映射表；查询不等于搬运" width="240">](../gallery/papers/asplos-2026-pipm.md#f6)<br>[PIPM F6 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f6) · [读法](#overview) · [F6/F9 对读](#pipm-resource-events) | **逻辑共享的数据实际在哪里？**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F4-22562e616ccd60b3.png" alt="LDC F4：本地命中、远程命中与写入分流" width="240">](../gallery/papers/eurosys-2026-ldc.md#f4)<br>[LDC F4 · 完整图与署名](../gallery/papers/eurosys-2026-ldc.md#f4) · [读法与实验](#cache-placement) |
 | **文件内容与元数据结构怎么分开？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F3-746a3cf5aea89e93.png" alt="HMFS F3：数据服务器、元数据服务器与局部索引展开" width="240">](../gallery/papers/socc-2025-hmfs.md#f3)<br>[HMFS F3 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f3) · [读法与实验](#metadata-structure) | **共享池中的哪些内容需要协调？**<br>[<img src="../gallery/assets/sosp-2026-xtra-F3-8a43d513a34f2413.png" alt="XTRA F3：协调目录的锁与版本，以及分离的应用数据、索引和日志" width="240">](../gallery/papers/sosp-2026-xtra.md#f3)<br>[XTRA F3 · 完整图与署名](../gallery/papers/sosp-2026-xtra.md#f3) · [读法与实验](#xtra-coordination) |
 | **生成 RTL 怎样实现 stage、寄存器和 FIFO？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F10-78eb47fb1dd25852.png" alt="Assassyn F10：stage、寄存器与 FIFO 的 RTL 支持结构" width="240">](../gallery/papers/isca-2025-assassyn.md#f10)<br>[Assassyn F10 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f10) · [读法](#simulator-vs-rtl) | 这是工具生成的硬件支持结构，不是宿主模拟器进程；同文 F9 才展开软件调度。 |
@@ -155,11 +156,15 @@
 <a id="protocol"></a>
 ## 3. 时序／协议：消息顺序与状态分支分两张
 
+[![vCXLGen F3：目标节点边界、协议域与跨域请求路径](../gallery/assets/asplos-2026-vcxlgen-F3-268516eb2f782bc2.png)](../gallery/papers/asplos-2026-vcxlgen.md#f3)
+
+*复用既有原图 · 20页作者固定 Git 稿物理 p5 · CC BY 4.0 · [作者、精确来源与裁切说明](../gallery/papers/asplos-2026-vcxlgen.md#f3)*
+
+**先认边界：** 从 Intel 节点的 ld/st 追到本地目录、CXL 全局目录及 Arm 节点；颜色表示协议域，蓝色桥区连接本地目录与全局一致性客户端。画概览时保留节点容器、协议图例和请求编号；编号箭头是一次路径，不是物理线缆或耗时。下面 F4 才用参与者泳道展开消息先后，F6 则展开合法状态分支；三图都不是运行生成器的宿主进程图。
+
 [![vCXLGen · ASPLOS 2026 · 样本外补充 F4：点击查看完整图、来源和许可](../gallery/assets/asplos-2026-vcxlgen-F4-59777761ef8bdad6.png)](../gallery/papers/asplos-2026-vcxlgen.md#f4)
 
 *已显示原图 · CC BY 4.0 · [署名、来源与修改说明](../gallery/papers/asplos-2026-vcxlgen.md#f4)*
-
-先看新收录的 [F3 目标系统与协议域原图](../gallery/papers/asplos-2026-vcxlgen.md#f3)：编号箭头追跨域请求，节点框不是运行生成器的宿主进程。再以 F4 展开事件先后、F6 展开状态分支。
 
 **原图：** vCXLGen，20页 ASPLOS 2026 作者固定 Git 稿，[F4 p5](../gallery/papers/asplos-2026-vcxlgen.md#f4) → [F6 p7](../gallery/papers/asplos-2026-vcxlgen.md#f6)。先问本地 Ack 等哪条跨域响应，再从 `(S,S)+GetM` 找消息分支与后果。
 
