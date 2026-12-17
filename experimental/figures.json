@@ -932,6 +932,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact 18-physical-page author Git PDF SHA-256 verified; CC BY 4.0 notice on physical p2. Physical p13 F18 and Exp#8, methodology p10–11 checked. Both skew panels, all write ratios, shared legend, error marks and units retained; main caption, F17 and prose excluded. Authors’ prototype measurements; no third-party image credit or figure-level exception found. Error-bar statistic not defined in reviewed text; no assumed confidence interval."
+    },
+    {
+      "id": "sosp-2026-xtra-f12",
+      "source_id": "sosp-2026-xtra",
+      "figure": "F12",
+      "physical_page": 13,
+      "asset": "assets/sosp-2026-xtra-F12.png",
+      "sha256": "bea0886f0adaef13110d9c783235d8a304c18d559de682a27f891e5614cbb365",
+      "width": 1729,
+      "height": 616,
+      "crop_box_pdf_points": [
+        52,
+        70,
+        299,
+        158
+      ],
+      "dpi": 504,
+      "license": "CC-BY-4.0",
+      "review": "Exact 17-page author PDF SHA-256 matched registered source; first-page CC BY 4.0 checked. Physical p13 F12 and section 5.6, p10 sections 5.1–5.2 inspected. Complete KVS/SmallBank/TPCC panels, shared legends, throughput and latency axes retained; caption and prose excluded. Authors’ prototype evaluation with 8 VMs emulating a pod on one physical CXL 2.0 machine; no figure-level third-party image credit or license exception identified. P50/P99 markers are percentile estimates, not error bars or CDF."
     }
   ],
   "sources": {

@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、49 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、50 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -635,3 +635,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![CREST F18：高低偏斜下随写比例变化的吞吐](assets/asplos-2026-crest-F18.png)
 
 [原文物理 p13，Exp#8](https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=13) · [读法](../docs/experimental-figures.md#crest-f18)。修改：完整两面板以 432 dpi 裁切栅格化，保留图例、单位、全部写比例、误差线与偏斜度标签，排除主图注、F17 和正文；不重绘、不改色。PNG SHA-256 `01af1f506f6ce8ce203e414e67952a54e785d64bbbcb39779f2fcdd940cff5eb`。
+
+<a id="xtra-f12"></a>
+## XTRA：F12 一致性方案的吞吐与分位时延
+
+署名：Zhijun Yang, Yu Hua, Ming Zhang, Menglei Chen, Xumin Chen, Aoyang Tong。*XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod*，[DOI 10.1145/3830418.3843888](https://doi.org/10.1145/3830418.3843888)。17 页作者稿，沿用本清单固定版本。
+
+[精确来源](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf)；1666791 字节，PDF SHA-256 `40b34fa1dd59b318df3de14a9dc97e355f928618b9fcc96b3a5a7325d89b5ddb`。
+
+许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，物理 p1 印刷许可。F12 为作者原型评估图，未发现第三方转载图像信用或单图许可例外；未运行作者代码。
+
+![XTRA F12：三种方案的吞吐柱与 P50/P99 时延标记](assets/sosp-2026-xtra-F12.png)
+
+[原文物理 p13，§5.6](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=13) · [读法](../docs/experimental-figures.md#xtra-f12)。修改：完整三面板以 504 dpi 裁切栅格化，保留双纵轴、单位、全部图例和分位数标记，排除图注和正文，不重绘、不改色。PNG SHA-256 `bea0886f0adaef13110d9c783235d8a304c18d559de682a27f891e5614cbb365`。
