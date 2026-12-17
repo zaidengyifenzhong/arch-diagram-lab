@@ -2474,7 +2474,7 @@
     {
       "alt_text": "图 1：处理器流水线概览。原论文 One Flew over the Stack Engine’s Nest: Practical Microarchitectural Attacks on the Stack Engine，PDF 第 3 页。",
       "asset": "assets/micro-2025-stackengine-F1-170949b73328587d.png",
-      "attribution": "Silvan Niederer, Sandro Rüegge, Ali Hajiabadi, Kaveh Razavi. One Flew over the Stack Engine’s Nest: Practical Microarchitectural Attacks on the Stack Engine. MICRO 2025. DOI: https://doi.org/10.1145/3725843.3756058. Version: Exact preserved 14-page conference-layout author PDF. Source: https://comsec-files.ethz.ch/papers/stackengine_micro25.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; captions excluded, all figure content unchanged. No endorsement implied.",
+      "attribution": "Silvan Niederer, Sandro Rüegge, Ali Hajiabadi, Kaveh Razavi. One Flew over the Stack Engine’s Nest: Practical Microarchitectural Attacks on the Stack Engine. MICRO 2025. DOI: https://doi.org/10.1145/3725843.3756058. Version: Exact preserved 17-page conference-layout author PDF. Source: https://comsec-files.ethz.ch/papers/stackengine_micro25.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; captions excluded, all figure content unchanged. No endorsement implied.",
       "category": "非实验图",
       "figure_number": 1,
       "figure_title": "图 1",
@@ -2495,7 +2495,7 @@
     {
       "alt_text": "图 5：逆向机制结构图。原论文 One Flew over the Stack Engine’s Nest: Practical Microarchitectural Attacks on the Stack Engine，PDF 第 8 页。",
       "asset": "assets/micro-2025-stackengine-F5-3c29bf34e37e4092.png",
-      "attribution": "Silvan Niederer, Sandro Rüegge, Ali Hajiabadi, Kaveh Razavi. One Flew over the Stack Engine’s Nest: Practical Microarchitectural Attacks on the Stack Engine. MICRO 2025. DOI: https://doi.org/10.1145/3725843.3756058. Version: Exact preserved 14-page conference-layout author PDF. Source: https://comsec-files.ethz.ch/papers/stackengine_micro25.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; captions excluded, all figure content unchanged. No endorsement implied.",
+      "attribution": "Silvan Niederer, Sandro Rüegge, Ali Hajiabadi, Kaveh Razavi. One Flew over the Stack Engine’s Nest: Practical Microarchitectural Attacks on the Stack Engine. MICRO 2025. DOI: https://doi.org/10.1145/3725843.3756058. Version: Exact preserved 17-page conference-layout author PDF. Source: https://comsec-files.ethz.ch/papers/stackengine_micro25.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; captions excluded, all figure content unchanged. No endorsement implied.",
       "category": "非实验图",
       "figure_number": 5,
       "figure_title": "图 5",
@@ -2517,7 +2517,7 @@
     {
       "alt_text": "图 6：状态探测时序示意。原论文 One Flew over the Stack Engine’s Nest: Practical Microarchitectural Attacks on the Stack Engine，PDF 第 9 页。",
       "asset": "assets/micro-2025-stackengine-F6-bac6b6ae23a27b2b.png",
-      "attribution": "Silvan Niederer, Sandro Rüegge, Ali Hajiabadi, Kaveh Razavi. One Flew over the Stack Engine’s Nest: Practical Microarchitectural Attacks on the Stack Engine. MICRO 2025. DOI: https://doi.org/10.1145/3725843.3756058. Version: Exact preserved 14-page conference-layout author PDF. Source: https://comsec-files.ethz.ch/papers/stackengine_micro25.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; captions excluded, all figure content unchanged. No endorsement implied.",
+      "attribution": "Silvan Niederer, Sandro Rüegge, Ali Hajiabadi, Kaveh Razavi. One Flew over the Stack Engine’s Nest: Practical Microarchitectural Attacks on the Stack Engine. MICRO 2025. DOI: https://doi.org/10.1145/3725843.3756058. Version: Exact preserved 17-page conference-layout author PDF. Source: https://comsec-files.ethz.ch/papers/stackengine_micro25.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; captions excluded, all figure content unchanged. No endorsement implied.",
       "category": "非实验图",
       "figure_number": 6,
       "figure_title": "图 6",

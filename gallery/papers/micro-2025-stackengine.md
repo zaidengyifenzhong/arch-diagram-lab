@@ -20,7 +20,7 @@
 
 [原文物理页 3](https://comsec-files.ethz.ch/papers/stackengine_micro25.pdf#page=3) · [许可证 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-署名：Silvan Niederer, Sandro Rüegge, Ali Hajiabadi, Kaveh Razavi. One Flew over the Stack Engine’s Nest: Practical Microarchitectural Attacks on the Stack Engine. MICRO 2025. DOI: https://doi.org/10.1145/3725843.3756058. Version: Exact preserved 14-page conference-layout author PDF. Source: https://comsec-files.ethz.ch/papers/stackengine_micro25.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; captions excluded, all figure content unchanged. No endorsement implied.
+署名：Silvan Niederer, Sandro Rüegge, Ali Hajiabadi, Kaveh Razavi. One Flew over the Stack Engine’s Nest: Practical Microarchitectural Attacks on the Stack Engine. MICRO 2025. DOI: https://doi.org/10.1145/3725843.3756058. Version: Exact preserved 17-page conference-layout author PDF. Source: https://comsec-files.ethz.ch/papers/stackengine_micro25.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; captions excluded, all figure content unchanged. No endorsement implied.
 
 修改说明：Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.
 
@@ -34,7 +34,7 @@
 
 从实验归纳的 Zen 5 结构示意，含结构参数。
 
-署名：Silvan Niederer, Sandro Rüegge, Ali Hajiabadi, Kaveh Razavi. One Flew over the Stack Engine’s Nest: Practical Microarchitectural Attacks on the Stack Engine. MICRO 2025. DOI: https://doi.org/10.1145/3725843.3756058. Version: Exact preserved 14-page conference-layout author PDF. Source: https://comsec-files.ethz.ch/papers/stackengine_micro25.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; captions excluded, all figure content unchanged. No endorsement implied.
+署名：Silvan Niederer, Sandro Rüegge, Ali Hajiabadi, Kaveh Razavi. One Flew over the Stack Engine’s Nest: Practical Microarchitectural Attacks on the Stack Engine. MICRO 2025. DOI: https://doi.org/10.1145/3725843.3756058. Version: Exact preserved 17-page conference-layout author PDF. Source: https://comsec-files.ethz.ch/papers/stackengine_micro25.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; captions excluded, all figure content unchanged. No endorsement implied.
 
 修改说明：Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.
 
@@ -46,7 +46,7 @@
 
 [原文物理页 9](https://comsec-files.ethz.ch/papers/stackengine_micro25.pdf#page=9) · [许可证 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-署名：Silvan Niederer, Sandro Rüegge, Ali Hajiabadi, Kaveh Razavi. One Flew over the Stack Engine’s Nest: Practical Microarchitectural Attacks on the Stack Engine. MICRO 2025. DOI: https://doi.org/10.1145/3725843.3756058. Version: Exact preserved 14-page conference-layout author PDF. Source: https://comsec-files.ethz.ch/papers/stackengine_micro25.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; captions excluded, all figure content unchanged. No endorsement implied.
+署名：Silvan Niederer, Sandro Rüegge, Ali Hajiabadi, Kaveh Razavi. One Flew over the Stack Engine’s Nest: Practical Microarchitectural Attacks on the Stack Engine. MICRO 2025. DOI: https://doi.org/10.1145/3725843.3756058. Version: Exact preserved 17-page conference-layout author PDF. Source: https://comsec-files.ethz.ch/papers/stackengine_micro25.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; captions excluded, all figure content unchanged. No endorsement implied.
 
 修改说明：Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.
 
