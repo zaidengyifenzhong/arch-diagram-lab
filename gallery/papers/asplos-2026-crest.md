@@ -4,9 +4,9 @@
 
 研究对象：并发与故障语义模型 / CREST分离式内存事务系统的cell级并发控制（样本外补充）
 
-18个物理页的作者Git版本，含一页ACM封面，正文版权页为物理p2；收录完整非实验F5/F6/F7/F9。样本外补充，不计入固定100篇；不混用去封面后的页码。
+18个物理页的作者Git版本，含一页ACM封面，正文版权页为物理p2；收录完整非实验F5/F6/F7/F8/F9。样本外补充，不计入固定100篇；不混用去封面后的页码。
 
-读图路径：[F5](#f5) → [F6](#f6) → [F7](#f7) → [F9](#f9)。先找谁发起 RDMA 访问、记录和 redo log 放在哪里，再看记录头的汇集元数据与各 cell 的 EN、提交时间戳和值如何分开。这里的 cell 是记录中的列字段，不是计算核心。
+读图路径：[F5](#f5) → [F6](#f6) → [F7](#f7) → [F8](#f8) → [F9](#f9)。先找谁发起 RDMA 访问、记录和 redo log 放在哪里，再看记录头的汇集元数据与各 cell 的 EN、提交时间戳和值如何分开。这里的 cell 是记录中的列字段，不是计算核心。
 
 对照 [XTRA F3](sosp-2026-xtra.md#f3)：XTRA 在共享 CXL 池中设置独立的 Coordination Directory 存锁与版本；CREST 在记录头聚合 Lock 与 EN Array，并在各 cell 中保留版本和值。练习：分别圈出协调者取得同步状态需要访问的区域。比较的是布局与访问边界，不说明两者协议等价，也不能据图推导性能优劣。
 
@@ -58,7 +58,25 @@
 
 修改说明：Complete F7 cropped from exact author Git PDF at 432 dpi; both panels, event numbers, cacheline boundaries and snapshot labels retained; caption and adjacent F6 excluded; no redrawing or recoloring. 已核查图注、§4.3 和最终裁图，未见本图第三方署名或许可例外。
 
+## F8
+
+**非实验图 · 本地记录缓存与远端访问的执行边界**
+
+![CREST F8：CN 本地记录缓存、MN 远端记录及流水化执行的访问边界。](../assets/asplos-2026-crest-F8-772f5d07f35be051.png)
+
+输入是协调器的事务逻辑（图示 Update B）。先沿 CNs/MNs 分界找本地 Record Cache 与内存池 Remote Records：§5.1 规定先查缓存，未缓存的记录才经 Admission 取入；本地对象保留引用计数、EN Array 和未提交版本列表，同一计算节点的协调器可操作这些版本。Txn Logic、Cache Management 箭头表示逻辑与缓存管理路径，Admission 表示远端记录入缓存，2PL 标出本地并发控制；这些箭头不是实测延迟。右上 RDMA 段与本地执行块可重叠，不表示每次请求都远端执行，也没有画出完整提交规则。样本外补充，不计入固定100篇。
+
+[原文物理 p7 · §5.1–5.2](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [F6：远端记录的字段布局](#f6) · [F9：本地执行块的事件顺序](#f9)
+
+画法：用一条节点边界线区分驻留位置，再给跨边界的 Admission 单独标名；执行块的先后另交给 F9，避免把位置图当完整时间线。
+
+署名：Qihan Kang, Mi Zhang, Patrick P. C. Lee, and Yongkang Hu. CREST: High-Performance Contention Resolution for Disaggregated Transactions. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790148. Copyright 2026 held by the owner/author(s). Source: https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf. Version: 18-physical-page author-hosted ASPLOS 2026 PDF (one ACM cover plus 17 article pages), Git commit e912ce27ad0908808186bdd3156081217e56853b, blob 58431c04f1616ff0ef59373d12551f7a9ad89be0; not independently asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from the exact 18-physical-page ASPLOS 2026 author Git PDF and rasterized at 432 dpi; CN/MN boundary, coordinators, record cache, remote records, pipeline, arrows and all labels retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 8 cropped from the exact 18-physical-page ASPLOS 2026 author Git PDF and rasterized at 432 dpi; CN/MN boundary, coordinators, record cache, remote records, pipeline, arrows and all labels retained; caption and prose excluded; no redrawing or recoloring. PNG SHA-256：`772f5d07f35be051b338bf53565545d3af7e8761f2ec05c8109acf36f7fb4768`。源 PDF SHA-256 与本页精确版本记录一致。
+
 ## F9
+
+先回 [F8](#f8) 定位本地版本列表与远端取入；下面展开执行块的等待与重叠，不是另一套存储布局。
 
 **非实验图 · 执行块的流水化重叠**
 

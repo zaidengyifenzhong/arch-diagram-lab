@@ -16,5 +16,5 @@ class ChimeGrainsTests(unittest.TestCase):
      s=(R/path).read_text();self.assertIn(f['attribution'],s);self.assertIn(f['source_note'],s)
  def test_coverage_presentations(self):
   for f in ['README.md','index.html','gallery/README.md','gallery/index.html','docs/catalog-access-coverage.md']:
-   s=(R/f).read_text();self.assertIn('221',s);self.assertIn('51',s)
-  d=json.loads((R/'gallery/scope.json').read_text());self.assertEqual(d['coverage'],{'papers':51,'entries':221,'original_figure_entries':219,'mechanism_subregions':2})
+   s=(R/f).read_text();self.assertIn('222',s);self.assertIn('51',s)
+  d=json.loads((R/'gallery/scope.json').read_text());self.assertEqual(d['coverage'],{'papers':51,'entries':222,'original_figure_entries':220,'mechanism_subregions':2})
