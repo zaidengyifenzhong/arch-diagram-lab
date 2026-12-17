@@ -8,7 +8,7 @@
 
 F3（物理p3）先看语言、编译与双后端生成工作流；F9（p8）读一个周期内的 stage 执行与寄存器提交，F10（p8）再找事件计数器、寄存器和 FIFO 的 RTL 实现。
 
-固定100篇样本外补充；收录精确作者仓库版本的 F3（物理p3）、F8（物理p7）及 F9/F10（物理p8）。F9 是生成的 Rust 仿真器，F10 是生成的 SystemVerilog RTL，后者不是运行前者的平台。
+固定100篇样本外补充；收录精确作者仓库版本的 F2/F3（物理p3）、F8（物理p7）及 F9/F10（物理p8）。F9 是生成的 Rust 仿真器，F10 是生成的 SystemVerilog RTL，后者不是运行前者的平台。
 
 读图练习：F9 在 wait_until 为假时为何保留事件？在 F10(b) 中，哪条条件路径会令事件计数减一？对照事件消费条件，不把软件队列和硬件计数器视为同一结构。
 
@@ -16,7 +16,7 @@ F3（物理p3）先看语言、编译与双后端生成工作流；F9（p8）读
 
 ## 图号导航
 
-[F3](#f3) · [F8](#f8) · [F9](#f9) · [F10](#f10)
+[F2](#f2) · [F3](#f3) · [F8](#f8) · [F9](#f9) · [F10](#f10)
 
 ## F3
 
@@ -73,3 +73,17 @@ F10 展示生成的 SystemVerilog RTL：stage 执行逻辑配合事件计数器�
 署名：Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted PDF and rasterized at 240 dpi; main caption excluded, all subfigure labels and annotations retained; figure content unchanged. No endorsement implied.
 
 修改说明：Whole figure cropped from the exact author-hosted PDF and rasterized at 240 dpi; main caption excluded, all subfigure labels and annotations retained; figure content unchanged.
+
+## F2
+
+**非实验图 · 目标流水线、事件模型与RTL周期对应**
+
+![Assassyn F2：五级CPU、FIFO握手边界、事件驱动模型、RTL与周期轨迹。](../assets/isca-2025-assassyn-F2-f8f1595bc593dab5.png)
+
+先看 (a) 的五级目标流水线，再放大 (a.1)：push.data/pop.data 是数据，valid/ready 是握手信号，反向 ready 不能读成反向数据传输。(b) 用事件队列推动 stage，(c) 是 RTL 的事件监听表达，并明确省略 FIFO 实现与 valid/ready；(d) 将事件轨迹与波形按周期对应。适合在工具工作流 F3 之前说明被描述的硬件与两种表达为何需要对齐；示意周期不是宿主执行耗时，也不是本图独立证明所有生成电路等价。样本外补充，不计入固定100篇。
+
+[原文物理 p3，§2.1 延续至 p4](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [F3：工具总览](#f3) · [F9：生成仿真器](#f9)
+
+署名：Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from the exact 16-page ISCA 2025 author Git PDF and rasterized at 360 dpi; panels a–d including the generalized FIFO boundary, code, event trace and waveform retained; caption, neighboring Figure 3 and prose excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 2 cropped from the exact 16-page ISCA 2025 author Git PDF and rasterized at 360 dpi; panels a–d including the generalized FIFO boundary, code, event trace and waveform retained; caption, neighboring Figure 3 and prose excluded; no redrawing or recoloring. PNG SHA-256：`f8f1595bc593dab52d3222a9ad743812747d6b9fc3ae39721fc8b6505b958468`。源 PDF SHA-256 与本页精确版本记录一致。

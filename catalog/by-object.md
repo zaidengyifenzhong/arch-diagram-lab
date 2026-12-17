@@ -13,7 +13,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 <a id="design-by-object"></a>
 ## 按研究对象直达设计精选
 
-精选 43 张既有原图，不是全库 224 条的完整列表，也不新增覆盖。缩略图打开原图页（含来源许可），图号链接进入精选读法；固定样本与样本外逐项标明。
+精选 43 张既有原图，不是全库 225 条的完整列表，也不新增覆盖。缩略图打开原图页（含来源许可），图号链接进入精选读法；固定样本与样本外逐项标明。
 
 | 研究对象／一张精选预览 | 本类全部精选图卡 |
 |---|---|
@@ -151,7 +151,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
 | **Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints**<br>唯一 ID：`taco-2026-looppoint`<br>25-page ACM TACO 23(1), Article 37, March 2026 extended author manuscript | [F5](../docs/experimental-figures.md#looppoint-f5) · [F8](../docs/experimental-figures.md#looppoint-f8) · [F11](../docs/experimental-figures.md#looppoint-f11) · [F12](../docs/experimental-figures.md#looppoint-f12) · [F3](../docs/experimental-figures.md#looppoint-f3) · [F9](../docs/experimental-figures.md#looppoint-f9) | [F2](../gallery/papers/taco-2026-looppoint.md#f2) · [F4](../gallery/papers/taco-2026-looppoint.md#f4) |
-| **Assassyn: A Unified Abstraction for Architectural Simulation and Implementation**<br>唯一 ID：`isca-2025-assassyn`<br>16-page ISCA 2025 author Git proceedings manuscript | [F17](../docs/experimental-figures.md#assassyn-f17) · [F16](../docs/experimental-figures.md#assassyn-f16) · [F11](../docs/experimental-figures.md#assassyn-f11) · [F15](../docs/experimental-figures.md#assassyn-f15) | [F3](../gallery/papers/isca-2025-assassyn.md#f3) · [F8](../gallery/papers/isca-2025-assassyn.md#f8) · [F9](../gallery/papers/isca-2025-assassyn.md#f9) · [F10](../gallery/papers/isca-2025-assassyn.md#f10) |
+| **Assassyn: A Unified Abstraction for Architectural Simulation and Implementation**<br>唯一 ID：`isca-2025-assassyn`<br>16-page ISCA 2025 author Git proceedings manuscript | [F17](../docs/experimental-figures.md#assassyn-f17) · [F16](../docs/experimental-figures.md#assassyn-f16) · [F11](../docs/experimental-figures.md#assassyn-f11) · [F15](../docs/experimental-figures.md#assassyn-f15) | [F2](../gallery/papers/isca-2025-assassyn.md#f2) · [F3](../gallery/papers/isca-2025-assassyn.md#f3) · [F8](../gallery/papers/isca-2025-assassyn.md#f8) · [F9](../gallery/papers/isca-2025-assassyn.md#f9) · [F10](../gallery/papers/isca-2025-assassyn.md#f10) |
 
 <a id="object-RTL验证、生成与修复工具"></a>
 

@@ -226,6 +226,8 @@
 
 [![Assassyn F3：语言前端、编译重写与仿真／RTL 双后端工作流](../gallery/assets/isca-2025-assassyn-F3-4c249b7e781d32ba.png)](../gallery/papers/isca-2025-assassyn.md#f3)
 
+先用 [F2 完整原图](../gallery/papers/isca-2025-assassyn.md#f2)（同版物理 p3）认出五级目标流水线、数据与握手边界，再回本图看双后端工具流程；F2 的周期轨迹不是宿主运行时间，F3 的箭头也不是芯片数据通路。
+
 *新增原图 · 作者固定 Git 稿物理 p3 · CC BY 4.0 · [署名与完整来源](../gallery/papers/isca-2025-assassyn.md#f3)*
 
 先追 `Prog IR` 到 `Sim`／`Impl`：这里是工具生成流程，不是芯片内数据通路。下方 F9/F10 分别展开输出的仿真调度与 RTL 支持；[F17 实验原图](experimental-figures.md#assassyn-f17)另回答 CPU 配置收益与综合面积成本，不能从流程箭头直接推出性能。
