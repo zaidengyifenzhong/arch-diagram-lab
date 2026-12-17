@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **50 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **51 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -99,6 +99,7 @@
 | **更短的代码，参照和计数范围相同吗？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F11.png" alt="Assassyn F11：两组代码量对照，绝对行数、相对比例和组成" width="260">](../experimental/assets/isca-2025-assassyn-F11.png)<br>[读法](#assassyn-f11) · [署名](../experimental/README.md#assassyn-f11) | 左侧参考 RTL，右侧 HLS 输入 C；行数不是开发时间。 |
 | **同一对方案，三个面板能共用纵轴吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F13.png" alt="LDC F13：吞吐 MOps/s、嵌套查询微秒、连接查询秒" width="260">](../experimental/assets/eurosys-2026-ldc-F13.png)<br>[读法](#ldc-f13) · [署名](../experimental/README.md#ldc-f13) | 保留任务、单位和执行位置；不是一次运行的三段开销。 |
 | **柱与折线高度相近，就表示效果相近吗？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F12.png" alt="XTRA F12：左轴吞吐柱、右轴 P50/P99 时延，三工作负载分别定刻度" width="260">](../experimental/assets/sosp-2026-xtra-F12.png)<br>[读法](#xtra-f12) · [署名](../experimental/README.md#xtra-f12) | 双轴单位不同；P50/P99 标记不是误差区间。 |
+| **功耗可接受，就能达到目标帧率吗？**<br>[<img src="../experimental/assets/todaes-2026-redon-F10.png" alt="ReDON F10：参数共享散点与功耗、所需 SLM 频率双轴图" width="260">](../experimental/assets/todaes-2026-redon-F10.png)<br>[读法](#redon-f10) · [署名](../experimental/README.md#redon-f10) | 频率限制线读右轴；功耗估算不等于硬件已实现。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -123,6 +124,7 @@
 | 同一对方案，任务与指标同时变化 | 按任务分面，保留各自单位与执行位置，不拼总量或比较柱高 | [LDC F13：吞吐／嵌套时延／连接耗时](#ldc-f13) |
 | 同一事件的本地命中比例，未命中有多个目的地 | 按工作负载分组保留百分比；未分类的余数不能自动命名为某一种访问 | [PIPM F11：本地内存命中率](#pipm-f11) |
 | 改变操作组成，同时比较两种访问偏斜 | 将偏斜度分面、面板内扫描写比例；保留各自刻度与同条件基线 | [CREST F18：写比例下的排名切换](#crest-f18) |
+| 目标速率同时受资源成本和器件频率约束 | 分开标成本与需求量的轴，给限制线注明所属单位 | [ReDON F10(b)：mW 与 kHz](#redon-f10) |
 | 同组配置同时报告吞吐与分位时延 | 明示柱／线各对应的纵轴及单位；跨轴高度和交点不具有数值意义 | [XTRA F12：双纵轴与三工作负载](#xtra-f12) |
 | 同图含原型测量与模拟指标 | 分面保留方法、横轴和各自基线；相邻面板不自动构成配对证据 | [LDC F14](#ldc-f14) |
 | 同一配置的平均时延与中位数 | 按负载对齐面板；保留统计量和各自纵轴，不用 P50 代表全部请求 | [CREST F12：Avg 与 P50](#crest-f12) → [F13：固定 240 协调者的 P99/P99.9](#crest-f13) |
@@ -1153,6 +1155,21 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 **数据 → 选图：** 要在同一配置上并列收益与时延，保留不同图形编码、左右轴单位和工作负载分面。本实验固定 L 规模（KVS 4000 万记录、SmallBank 2000 万账户、TPCC 960 仓库），其余遵循 §5.2；它不是工作集或主机数扫描。NonTemporal 绕过 CPU cache，UnifiedCoherence 允许通过版本验证复用 CPU cache，DRAMCache 再加入可选本地 DRAM 缓存。后者在 KVS／SmallBank 未带来收益，而 TPCC 改善；不能把“增加缓存”概括为普遍增益，或仅凭本图量化管理开销的独立贡献。
 
 平台是单台真实 CXL 2.0 机器上的 8 VM，用来模拟多主机 pod，物理机提供 VM 间一致性；不是八台实体主机的 CXL 3.0 实测。吞吐／时延为原型测量，不是理论峰值。[机制 F6](../gallery/papers/sosp-2026-xtra.md#f6)定位版本与本地副本的检查路径；[F11](#xtra-f11)改变 HCC 容量，控制变量不同，不能接成同一实验。
+
+<a id="redon-f10"></a>
+## 原图卡：成本之外，还要画可行性约束
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![ReDON F10：共享组的训练准确率和目标帧率下的功耗、调制频率](../experimental/assets/todaes-2026-redon-F10.png)](../experimental/assets/todaes-2026-redon-F10.png)
+
+**18 页 ACM TODAES 作者稿，F10 物理 p11；§4.2.4–4.2.5，p11–13。** [精确版本、署名与许可](../experimental/README.md#redon-f10)。**数据 → 选图：** 若同一目标速率既有成本又有器件约束，像 (b) 一样给柱、线分别注明单位，并把限制线归到正确的轴：横轴 Desired FPS，堆叠柱读左轴电功耗 **mW**，紫线读右轴所需 SLM 调制频率 **kHz**；灰虚线是商用 LC-SLM 的 **10 kHz** 参照，不是功耗上限。横轴各点并非等间隔数值，不能按画面距离估算斜率。
+
+(b) 是 §4.2.5 的器件与数字运算模型估算：图示电功耗开销不等于含激光器的整机总功耗，所需频率超过参照线也不证明现有器件已达到该 FPS。不同单位的柱线高度不能直接比较。
+
+(a) 是共享组大小与训练准确率的取舍，横轴参数数目为反向对数刻度，纵轴为训练准确率；不是测试集泛化或存储字节。**版本内有冲突：** 图内与 §4.2.4 标 `i=3,j=5`，图注却写 `i=1,j=1,2,3,4,5`；保留原图并提示，不据此合并配置或推算其他实验。两面板也不是同一批点的两个坐标投影。
+
+[机制 F5：共享哪些参数](../gallery/papers/todaes-2026-redon.md#f5) · [F9：另一组层配置与参数预算](#redon-f9)。机制图解释共享对象，不独立验证本图功耗估计。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

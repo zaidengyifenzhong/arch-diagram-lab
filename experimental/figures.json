@@ -951,6 +951,25 @@
       "dpi": 504,
       "license": "CC-BY-4.0",
       "review": "Exact 17-page author PDF SHA-256 matched registered source; first-page CC BY 4.0 checked. Physical p13 F12 and section 5.6, p10 sections 5.1–5.2 inspected. Complete KVS/SmallBank/TPCC panels, shared legends, throughput and latency axes retained; caption and prose excluded. Authors’ prototype evaluation with 8 VMs emulating a pod on one physical CXL 2.0 machine; no figure-level third-party image credit or license exception identified. P50/P99 markers are percentile estimates, not error bars or CDF."
+    },
+    {
+      "id": "todaes-2026-redon-f10",
+      "source_id": "todaes-2026-redon",
+      "figure": "F10",
+      "physical_page": 11,
+      "asset": "assets/todaes-2026-redon-F10.png",
+      "sha256": "6c9121255b5200b2e83a3ffe209018c4ec929d03ad15a59ddef9383ea1a1e844",
+      "width": 1604,
+      "height": 604,
+      "crop_box_pdf_points": [
+        44,
+        242,
+        445,
+        393
+      ],
+      "dpi": 288,
+      "license": "CC-BY-4.0",
+      "review": "Exact 18-page journal author manuscript hash and p1 CC BY 4.0 checked. Physical p11 F10 and sections 4.2.4–4.2.5 p11–13 reviewed. Complete two panels, axes, group labels, legends and frequency limit retained; adjacent F9, caption and prose excluded. Authors’ numerical evaluation and power model; no third-party image credit or figure-level exception identified. Panel a configuration conflicts between caption and plot/body, explicitly disclosed. Panel b electrical overhead is modeled, not measured total system power."
     }
   ],
   "sources": {

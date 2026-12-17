@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、50 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、51 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -648,3 +648,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![XTRA F12：三种方案的吞吐柱与 P50/P99 时延标记](assets/sosp-2026-xtra-F12.png)
 
 [原文物理 p13，§5.6](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=13) · [读法](../docs/experimental-figures.md#xtra-f12)。修改：完整三面板以 504 dpi 裁切栅格化，保留双纵轴、单位、全部图例和分位数标记，排除图注和正文，不重绘、不改色。PNG SHA-256 `bea0886f0adaef13110d9c783235d8a304c18d559de682a27f891e5614cbb365`。
+
+<a id="redon-f10"></a>
+## ReDON：F10 参数共享与调制频率约束
+
+署名：Ziang Yin, Qi Jing, Raktim Sarma, Zhaoran Rena Huang, Yu Yao, Jiaqi Gu。*ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity*，[DOI 10.1145/3840398](https://doi.org/10.1145/3840398)。18 页作者托管 ACM TODAES 期刊稿（August 2026，出版字段含占位符），不是 arXiv 版。
+
+[精确来源](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf)；3902637 字节，PDF SHA-256 `fd66071bbd88a0cb536552c8330f371b40377bc49d970b33f707ef826e97af69`。
+
+许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，物理 p1 印刷许可。F10 为作者数值评估与功耗模型图，未发现第三方转载图像信用或单图许可例外；未运行作者代码。
+
+![ReDON F10：参数共享的准确率与目标 FPS 下的功耗、调制频率](assets/todaes-2026-redon-F10.png)
+
+[原文物理 p11，§4.2.4–4.2.5 延至 p13](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=11) · [读法及图注冲突](../docs/experimental-figures.md#redon-f10)。修改：完整双面板以 288 dpi 裁切栅格化，保留轴、全部图例、共享组标签及频率限制线，排除邻图、图注与正文，不重绘、不改色。PNG SHA-256 `6c9121255b5200b2e83a3ffe209018c4ec929d03ad15a59ddef9383ea1a1e844`。
