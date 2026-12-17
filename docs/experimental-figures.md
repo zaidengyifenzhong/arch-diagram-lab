@@ -259,6 +259,8 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 **机制与适用边界：** §3.2/§4.3 说明 row windows 按 TCB 数量递减排序，在预处理时让重任务较早获得调度；正文同时指出收益取决于图结构，某些图收益有限。该图是两个示例，不能代表所有工作负载。可对照[既有 F3 warp 分工原图](../gallery/papers/ics-2025-fused3s.md#f3)，但 F3 是线程块内部工作划分，F7 是跨 SM 的活动时间观测，二者层级不同。
 
+**作者脚本编号提示：** 固定提交的 [README「Reproduce Figure 6」](https://github.com/HPCForge/Fused3S/blob/65d43a9cf212d6f18d8931de8e1c66a728756d7d/README.md#L105-L110) 给的是 Reddit 重排前／后的逐 SM 示例；[同提交脚本](https://github.com/HPCForge/Fused3S/blob/65d43a9cf212d6f18d8931de8e1c66a728756d7d/scripts/baseline_comp/baseline_comp_kernel_only.py#L458-L472)将 `check_sm_active_time` 传给这两个变体。正式稿这里是 F7（p12），还包括 Pubmed，不能把两条 Reddit 示例当作四面板完整复现。这里只静态核对，未运行作者代码。
+
 <a id="fused3s-f8"></a>
 ## 原图卡：相对加速、时间占比和 OOM，分别读什么？
 
@@ -279,6 +281,8 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 </details>
 
 **可复用建议：** 对同一横轴并列画“端到端性能”和“局部时间占比”，保持 GPU、数据集、维度与方法对应；显式编码失败原因。跨 GPU 的归一化基线各自重新定义，不能用同样的柱高推断相同绝对运行时间。该图支持本配置的比较，不是所有模型或数据集的一般保证；实验未在本项目复现。
+
+**编号与可运行范围：** 同一作者提交的 [README「Reproduce Figure 7」](https://github.com/HPCForge/Fused3S/blob/65d43a9cf212d6f18d8931de8e1c66a728756d7d/README.md#L112-L116) 指向 Graph Transformer；正式稿对应主题是本图 F8（p13），不是上一张逐 SM 的 F7。该提交未包含所写路径 `baselines/graphtransformer/eval.py`，因此此入口不能证明完整复现实验可直接运行。
 
 <a id="pipm-f13"></a>
 ## 原图卡：分配了多少，实际迁移了多少？
