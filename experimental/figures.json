@@ -875,6 +875,25 @@
       "dpi": 288,
       "license": "CC-BY-4.0",
       "review": "Exact 15-page conference Git PDF SHA-256 and blob verified; first-page CC BY 4.0 inspected. Physical p11 F6 and sections 4.1–4.3 checked. Complete H100/A30 panels, shared legend, log axes, all datasets, baseline lines and panel captions retained; main caption and adjacent F5 excluded. Authors’ kernel measurements on cited LRGB/OGB datasets, not third-party reproduced imagery; no figure-specific credit or license exception identified. Batch size 1024; no claim of per-request latency, CDF or model end-to-end performance."
+    },
+    {
+      "id": "eurosys-2026-ldc-f13",
+      "source_id": "eurosys-2026-ldc",
+      "figure": "F13",
+      "physical_page": 12,
+      "asset": "assets/eurosys-2026-ldc-F13.png",
+      "sha256": "83b73565c5fed0f3fb7d3f082536ae4427b8e914c327b7cf9570ae52b18954b1",
+      "width": 1912,
+      "height": 536,
+      "crop_box_pdf_points": [
+        54,
+        72,
+        293,
+        139
+      ],
+      "dpi": 576,
+      "license": "CC-BY-4.0",
+      "review": "Verified exact 18-page author proceedings PDF SHA-256, first-page CC BY 4.0, physical p12 Figure 13 and section 5.6. Authors’ Twig-kv routing comparison; no figure-specific third-party image credit or license exception found. Complete three panels, shared legend, axes, units and panel captions retained; main caption and prose excluded. Throughput, nested-query latency and join execution time are different tasks and units, not additive stages or a latency distribution."
     }
   ],
   "sources": {

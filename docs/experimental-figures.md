@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **46 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **47 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -95,6 +95,7 @@
 | **均值之外，要不要画运行波动？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F10.png" alt="Fix F10：五次运行的平均编译时间与标准差" width="260">](../experimental/assets/eurosys-2026-fix-F10.png)<br>[读法](#fix-f10) · [署名](../experimental/README.md#fix-f10) | 标明重复次数及误差条定义，不把标准差叫置信区间。 |
 | **参数预算相近，层配置仍重要吗？**<br>[<img src="../experimental/assets/todaes-2026-redon-F9.png" alt="ReDON F9：强度与相位调制的参数数目和训练准确率" width="260">](../experimental/assets/todaes-2026-redon-F9.png)<br>[读法](#redon-f9) · [署名](../experimental/README.md#redon-f9) | 同一列对应同一层配置；参数个数不是物理存储字节。 |
 | **更短的代码，参照和计数范围相同吗？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F11.png" alt="Assassyn F11：两组代码量对照，绝对行数、相对比例和组成" width="260">](../experimental/assets/isca-2025-assassyn-F11.png)<br>[读法](#assassyn-f11) · [署名](../experimental/README.md#assassyn-f11) | 左侧参考 RTL，右侧 HLS 输入 C；行数不是开发时间。 |
+| **同一对方案，三个面板能共用纵轴吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F13.png" alt="LDC F13：吞吐 MOps/s、嵌套查询微秒、连接查询秒" width="260">](../experimental/assets/eurosys-2026-ldc-F13.png)<br>[读法](#ldc-f13) · [署名](../experimental/README.md#ldc-f13) | 保留任务、单位和执行位置；不是一次运行的三段开销。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -116,6 +117,7 @@
 | 同一批负载的预测值与参照值 | 哪些负载偏离？按同一负载配对；不同量纲分面 | [LoopPoint F5：配对误差](#looppoint-f5) · [F8：百分比与 MPKI 差](#looppoint-f8) |
 | 两种验证环境，或误差与成本两组数 | 参考是谁、代价算什么？保留不同指标与计时边界 | [LoopPoint F12：模拟／硬件 ROI 验证](#looppoint-f12) · [F11：误差与模拟工作量](#looppoint-f11) |
 | 工具在多种负载上的模拟吞吐 | 数量级跨度大时标明对数刻度；别读作目标硬件频率 | [Assassyn F16：模拟 k-cycles/s](#assassyn-f16) |
+| 同一对方案，任务与指标同时变化 | 按任务分面，保留各自单位与执行位置，不拼总量或比较柱高 | [LDC F13：吞吐／嵌套时延／连接耗时](#ldc-f13) |
 | 同图含原型测量与模拟指标 | 分面保留方法、横轴和各自基线；相邻面板不自动构成配对证据 | [LDC F14](#ldc-f14) |
 | 同一配置的平均时延与中位数 | 按负载对齐面板；保留统计量和各自纵轴，不用 P50 代表全部请求 | [CREST F12：Avg 与 P50](#crest-f12) → [F13：固定 240 协调者的 P99/P99.9](#crest-f13) |
 | 同配置重复运行的平均值与离散度 | 均值柱加定义明确的误差条，写出次数与计时范围 | [Fix F10：五次运行标准差](#fix-f10) |
@@ -1093,6 +1095,19 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 **数据 → 选图：** 要比较输入组织变化时，保留批次定义并按硬件分面。与 [F5 单图原图](#fused3s-f5) 相比，正文指出批处理输入的连通分量与稀疏结构不同；不能将两图的差异全归因于“批处理”一个因素，也不能用两块 GPU 上相同的加速比推算相同绝对耗时。蓝色系列逐步改变 kernel 设计；FlashSparse 的 naive/stable softmax 条件须按图例区分，不把数值稳定性不同的实现当作完全等价算法。
 
 这里是 GPU kernel 测量，不是模型端到端推理、请求延迟分布或理论峰值。模型级代价另看 [F8](#fused3s-f8)；[机制 F2](../gallery/papers/ics-2025-fused3s.md#f2)展示工作分配，不能单凭该结构图预测本图柱高。
+
+<a id="ldc-f13"></a>
+## 原图卡：同一对方案，也不一定在测同一种成本
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![LDC F13：三种任务分别报告吞吐、时延和时间](../experimental/assets/eurosys-2026-ldc-F13.png)](../experimental/assets/eurosys-2026-ldc-F13.png)
+
+**EuroSys 2026，18 页作者稿，F13 物理 p12，§5.6。** [精确来源、署名与许可](../experimental/README.md#ldc-f13)。这是 Twig-kv 的系统评估，不是理论峰值或模拟曲线。(a) 横轴为 95% 读／5% 写和 50% 读／50% 写，纵轴吞吐 **MOps/s**；(b) 是 `read(read(key))` 嵌套查询的 **微秒时延**；(c) 是两个各含 100 万键的表做连接查询的 **秒数**。图没有给出完整时延分布，也没有把 (b) 标为某个分位数。
+
+**数据 → 选图：** 同一对方案面对不同任务时，用分面保留各自单位和任务名，不能把三根柱高相加或跨面板比较高低。尤其 (c) 的 Routing 在客户端执行连接并发出两次查找，LDC 在接收副本执行并从本地／远程缓存取键；它同时改变了执行位置与访问路径，不能把差距全部归因于单一缓存策略。(b) 的最终键事先未知，也不是普通单键查找的同一条件。
+
+[机制 F4：逻辑缓存池](../gallery/papers/eurosys-2026-ldc.md#f4)帮助定位远程缓存边界；本图才报告这些特定任务的结果，不能从结构图直接推出柱高。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习
