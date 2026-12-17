@@ -364,6 +364,9 @@ F9 回答执行顺序，F10 回答实现连接；`wait_until` 为假时 F9 保�
 </details>
 
 <a id="xtra-coordination"></a>
+
+[F4 原图：对象映射与 64 位槽字段](../gallery/papers/sosp-2026-xtra.md#f4)补足总览和事务流程之间的数据表示；粉色箭头是映射，虚线是字段放大，均不能读作耗时。
+
 ## 10. 共享内存：协调元数据与应用数据分开
 
 [![XTRA F3：主机上的并发控制与缓存一致性，共享池中的 Coordination Directory 与非硬件一致性数据区](../gallery/assets/sosp-2026-xtra-F3-8a43d513a34f2413.png)](../gallery/papers/sosp-2026-xtra.md#f3)

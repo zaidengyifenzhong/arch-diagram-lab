@@ -65,3 +65,20 @@
 署名：Zhijun Yang, Yu Hua, Ming Zhang, Menglei Chen, Xumin Chen, Aoyang Tong. XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod. SOSP 2026. DOI: https://doi.org/10.1145/3830418.3843888. Copyright 2026 held by the owner/authors. Source: https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf. Version: 17-page SOSP 2026 author-hosted PDF, Git commit 0e6058eb31c7321ad89b619a6b7bc3ff02622b8f, blob aa0c709a68468b07bcfb868ceaa3f4b4046976f0; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from the exact 17-page SOSP 2026 author Git PDF and rasterized at 504 dpi; CXL memory pool, host layers, expanded shadow slot, all three access branches and bit-width labels retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.
 
 修改说明：Complete Figure 6 cropped from the exact 17-page SOSP 2026 author Git PDF and rasterized at 504 dpi; CXL memory pool, host layers, expanded shadow slot, all three access branches and bit-width labels retained; caption and prose excluded; no redrawing or recoloring. PNG SHA-256：`f3b457430bd8ecbe95dc5a1a1fba4f728297b2968ab2cf2dbd58acbc2784fe50`。源 PDF SHA-256 与本页精确版本记录一致。
+
+## F4
+
+**非实验图 · 共享对象映射与同步槽字段**
+
+![XTRA F4：共享对象到协调目录的映射与 64 位同步槽。](../assets/sosp-2026-xtra-F4-34e7fed99bb5a5df.png)
+
+图中 NHCC 区的索引节点和数据记录映射到协调目录 CD 的槽；粉色箭头是确定性映射，不是对象数据迁移或请求消息。右侧虚线把一个 64-bit 槽放大为 Lock 1b、Host ID 5b、Thread ID 8b 与 Version 50b。§4.1 用对象在共享池中的偏移计算 Hash(offset) mod N，各主机因而为同一对象找到同一槽；锁位设置时，主机与线程字段标识持锁者。图不表示对象与槽一一对应，也没有给出映射冲突率或访问延迟。样本外补充，不计入固定100篇。
+
+画法：先画对象与目录的关联，再用虚线放大槽内字段，给箭头直接写“映射”；静态布局无需伪装成执行步骤。[F3 系统总览](#f3)定位 CD，[F5 事务生命周期](#f5)另画何时读取、验证和提交，不能从本图的上下位置读出执行先后。
+
+[原文物理 p5，图 4 与 §4.1](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=5) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+
+署名：Zhijun Yang, Yu Hua, Ming Zhang, Menglei Chen, Xumin Chen, Aoyang Tong. XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod. SOSP 2026. DOI: https://doi.org/10.1145/3830418.3843888. Copyright 2026 held by the owner/authors. Source: https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf. Version: 17-page SOSP 2026 author-hosted PDF, Git commit 0e6058eb31c7321ad89b619a6b7bc3ff02622b8f, blob aa0c709a68468b07bcfb868ceaa3f4b4046976f0; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from the exact 17-page SOSP 2026 author Git PDF and rasterized at 432 dpi; shared-object region, deterministic-mapping arrows, directory slots and all four bit fields retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 4 cropped from the exact 17-page SOSP 2026 author Git PDF and rasterized at 432 dpi; shared-object region, deterministic-mapping arrows, directory slots and all four bit fields retained; caption and prose excluded; no redrawing or recoloring. PNG SHA-256：`34e7fed99bb5a5dfc4f16610a1b8eaa9f1a6421210c685360457c98df79e9a25`。
