@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录51篇论文的229个非实验图示条目（227个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／46张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录51篇论文的230个非实验图示条目（228个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／47张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -5456,6 +5456,44 @@
       ],
       "dpi": 432,
       "review_note": "Exact 14-page author PDF SHA-256 matched registered source; p1 CC BY 4.0 and authors checked. Physical p5 Figure 4 and sections 3.2–3.3 reviewed; full page and crop visually inspected. Complete metadata layout, labels, offsets and keys retained. Nonexperimental author diagram; no third-party image credit or figure-level exception identified. Layout alone is not a proof of atomic persistence or crash consistency."
+    },
+    {
+      "id": "asplos-2026-vcxlgen-F2-3d543c9f21558638",
+      "asset": "assets/asplos-2026-vcxlgen-F2-3d543c9f21558638.png",
+      "paper_id": "asplos-2026-vcxlgen",
+      "paper_short": "vCXLGen · ASPLOS 2026 · 样本外补充",
+      "paper_title": "vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "协议规格、生成模型与双后端工具流程",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 3048,
+      "height": 732,
+      "source_url": "https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=4",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from the exact 20-page ASPLOS 2026 author Git PDF and rasterized at 432 dpi; both local-protocol pipelines, input/output boundaries, numbered stages and complete legend retained; caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Anatole Lefort, Julian Pritzi, Nicolò Carpentieri, David Schall, Simon Dittrich, Soham Chakraborty, Nicolai Oswald, Pramod Bhatotia. vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790245. Copyright 2026 held by the owner/authors. Source: https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf. Version: 20-page ASPLOS 2026 author preprint in Git commit 7d759dda2b5628601d8338c563449a7fbd31edeb, blob 155054ad656dec2d65d69f81d3c4b57b7660d60c; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from the exact 20-page ASPLOS 2026 author Git PDF and rasterized at 432 dpi; both local-protocol pipelines, input/output boundaries, numbered stages and complete legend retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "vCXLGen F2：两条本地协议合成支路与 SLICC、Murphi 双后端。",
+      "source_note": "输入是本地协议 LP 与全局协议 GP 的原子 SSP 规格；每种 LP 各走解析与桥合成支路，生成的 FSM 中间表示汇合到完整系统模型，再分别导出 gem5 SLICC 控制器实现与 Murphi 验证模型。主流程箭头表示工具的表示转换与导出，不是主机间的数据包或目标硬件时序；色块区分协议，斜线填充区分生成的 IR，不能按框宽读取延迟或把两条工具支路当两个物理核心。样本外补充，不计入固定100篇。",
+      "sha256": "3d543c9f2155863858a6a8060a657229c6155a11ff521b2c9b6e3137ccb70dba",
+      "source_pdf_sha256": "7b94d57e9f5e67e92cf3acf554c45b77e9877838ada07aeaad484acf32228113",
+      "license_evidence_url": "https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=1",
+      "size_bytes": 376368,
+      "git_blob_sha": "481c85fb0c571391a52739d2e147158eda5c0af5",
+      "source_version": "20-page ASPLOS 2026 author preprint in Git commit 7d759dda2b5628601d8338c563449a7fbd31edeb, blob 155054ad656dec2d65d69f81d3c4b57b7660d60c; not asserted publisher-byte-identical",
+      "source_git_commit": "7d759dda2b5628601d8338c563449a7fbd31edeb",
+      "source_git_blob": "155054ad656dec2d65d69f81d3c4b57b7660d60c",
+      "crop_box_pdf_points": [
+        53,
+        67,
+        561,
+        189
+      ],
+      "dpi": 432,
+      "review_note": "Exact 20-page author PDF hash matched registered source; p1 CC BY 4.0 and authors checked. Physical p4 Figure 2 caption and section 4 reviewed; complete page and crop visually inspected. Author workflow diagram; no third-party image credit or figure-level exception identified. All inputs, outputs and legend preserved. PDF not distributed."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."
