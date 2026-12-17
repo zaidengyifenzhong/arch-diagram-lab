@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **51 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **52 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -79,6 +79,7 @@
 | **一次 create 的延迟花在哪里？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F2.png" alt="HMFS F2：create 延迟的 KV 与其他开销分解，及两个独立吞吐实验" width="260">](../experimental/assets/socc-2025-hmfs-F2.png)<br>[读法](#hmfs-f2) · [署名](../experimental/README.md#hmfs-f2) | (a) 同一计时范围、共同微秒单位；(b/c) 不能加进这根柱。 |
 | **堆叠柱为什么不加到 100%？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F4.png" alt="PIPM F4：两种迁移策略和三个间隔的归一化时间分解" width="260">](../experimental/assets/asplos-2026-pipm-F4.png)<br>[读法](#pipm-f4) · [署名](../experimental/README.md#pipm-f4) | 所有部分除以该负载的不迁移时间；纵轴从 0.5 起。 |
 | **本地未命中，就一定访问 CXL 吗？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F11.png" alt="PIPM F11：逐工作负载本地主机内存命中率百分比" width="260">](../experimental/assets/asplos-2026-pipm-F11.png)<br>[读法](#pipm-f11) · [署名](../experimental/README.md#pipm-f11) | 未命中还可能去另一主机；不能从余数拆出两个目的地。 |
+| **有害迁移占三成，就是慢三成吗？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F5.png" alt="PIPM F5：各工作负载两种策略的有害页迁移百分比" width="260">](../experimental/assets/asplos-2026-pipm-F5.png)<br>[读法](#pipm-f5) · [署名](../experimental/README.md#pipm-f5) | 分母是迁移事件，不能读成执行时间或请求失败率。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -125,6 +126,7 @@
 | 同一事件的本地命中比例，未命中有多个目的地 | 按工作负载分组保留百分比；未分类的余数不能自动命名为某一种访问 | [PIPM F11：本地内存命中率](#pipm-f11) |
 | 改变操作组成，同时比较两种访问偏斜 | 将偏斜度分面、面板内扫描写比例；保留各自刻度与同条件基线 | [CREST F18：写比例下的排名切换](#crest-f18) |
 | 目标速率同时受资源成本和器件频率约束 | 分开标成本与需求量的轴，给限制线注明所属单位 | [ReDON F10(b)：mW 与 kHz](#redon-f10) |
+| 事件被判为有害的比例，而非损失有多大 | 用成对百分比柱比较各工作负载；耗时幅度另画，不能把事件率当减速比 | [PIPM F5 → F4](#pipm-f5) |
 | 同组配置同时报告吞吐与分位时延 | 明示柱／线各对应的纵轴及单位；跨轴高度和交点不具有数值意义 | [XTRA F12：双纵轴与三工作负载](#xtra-f12) |
 | 同图含原型测量与模拟指标 | 分面保留方法、横轴和各自基线；相邻面板不自动构成配对证据 | [LDC F14](#ldc-f14) |
 | 同一配置的平均时延与中位数 | 按负载对齐面板；保留统计量和各自纵轴，不用 P50 代表全部请求 | [CREST F12：Avg 与 P50](#crest-f12) → [F13：固定 240 协调者的 P99/P99.9](#crest-f13) |
@@ -1170,6 +1172,19 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 (a) 是共享组大小与训练准确率的取舍，横轴参数数目为反向对数刻度，纵轴为训练准确率；不是测试集泛化或存储字节。**版本内有冲突：** 图内与 §4.2.4 标 `i=3,j=5`，图注却写 `i=1,j=1,2,3,4,5`；保留原图并提示，不据此合并配置或推算其他实验。两面板也不是同一批点的两个坐标投影。
 
 [机制 F5：共享哪些参数](../gallery/papers/todaes-2026-redon.md#f5) · [F9：另一组层配置与参数预算](#redon-f9)。机制图解释共享对象，不独立验证本图功耗估计。
+
+<a id="pipm-f5"></a>
+## 原图卡：事件占比不等于性能损失幅度
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![PIPM F5：Nomad 与 Memtis 的有害页迁移比例](../experimental/assets/asplos-2026-pipm-F5.png)](../experimental/assets/asplos-2026-pipm-F5.png)
+
+**16 页 ASPLOS 2026 作者稿，F5 物理 p4，§3.2–3.2.1。** [精确版本、署名与许可](../experimental/README.md#pipm-f5)。横轴是工作负载，末项 Avg. 是汇总；每组比较 Nomad（recency）和 Memtis（frequency），纵轴是 **有害页迁移占比（%）**。正文将“有害”定义为迁移增加整体执行时间：迁入主机的本地访问获益，可能被其他主机访问的代价抵消。
+
+**数据 → 选图：** 要比较被判为有害的事件频率，可用同一百分比轴上的成对柱；若要报告慢了多少，则另看 [F4 的归一化执行时间](#pipm-f4)。34%／29% 的平均有害迁移不能读成慢 34%／29%，也不是失败请求、迁移字节或尾延迟占比。图未给出各组迁移总次数，不能由百分比恢复事件数，也不能把 Avg. 当所有迁移混合后的加权比例。
+
+这是四主机、每主机单插槽 CPU 的 CXL-DSM **模拟分析**，不是实机观测，更不是 PIPM 策略自身的失败率。F5 没有把 F4 的三个迁移间隔分组展开，勿将某根柱擅自配给某个间隔。[设计 F6](../gallery/papers/asplos-2026-pipm.md#f6)展示提出方案的目录与映射位置；本图提供设计动机，不验证该机制的收益。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

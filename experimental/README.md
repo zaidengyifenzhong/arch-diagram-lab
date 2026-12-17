@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、51 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、52 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -661,3 +661,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![ReDON F10：参数共享的准确率与目标 FPS 下的功耗、调制频率](assets/todaes-2026-redon-F10.png)
 
 [原文物理 p11，§4.2.4–4.2.5 延至 p13](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=11) · [读法及图注冲突](../docs/experimental-figures.md#redon-f10)。修改：完整双面板以 288 dpi 裁切栅格化，保留轴、全部图例、共享组标签及频率限制线，排除邻图、图注与正文，不重绘、不改色。PNG SHA-256 `6c9121255b5200b2e83a3ffe209018c4ec929d03ad15a59ddef9383ea1a1e844`。
+
+<a id="pipm-f5"></a>
+## PIPM：F5 有害迁移占比与执行时间不是同一指标
+
+署名：Gangqi Huang, Heiner Litz, Yuanchao Xu。*PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory*，[DOI 10.1145/3779212.3790203](https://doi.org/10.1145/3779212.3790203)。16 页 ASPLOS 2026 作者稿，沿用本清单固定版本。
+
+[精确来源](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf)；839164 字节，PDF SHA-256 `890b258e08f6fca92c656e0180d9f2a7ab93bc5c9818b33fcb51cd5bf4055853`。
+
+许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，物理 p1 印刷许可。F5 为作者对既有迁移策略的模拟分析图，未发现第三方转载图像信用或单图许可例外；未运行作者代码。
+
+![PIPM F5：按工作负载比较 Nomad 与 Memtis 的有害页迁移占比](assets/asplos-2026-pipm-F5.png)
+
+[原文物理 p4，§3.2.1](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=4) · [读法](../docs/experimental-figures.md#pipm-f5)。修改：完整图以 504 dpi 裁切栅格化，保留双方案图例、百分比轴、所有工作负载及 Avg.，排除邻图、图注和正文，不重绘、不改色。PNG SHA-256 `5db0bec03c86bd749b1e49a20f823aa33f3b4a141723427e03aca91e591207b3`。

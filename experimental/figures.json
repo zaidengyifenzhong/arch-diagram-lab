@@ -970,6 +970,25 @@
       "dpi": 288,
       "license": "CC-BY-4.0",
       "review": "Exact 18-page journal author manuscript hash and p1 CC BY 4.0 checked. Physical p11 F10 and sections 4.2.4–4.2.5 p11–13 reviewed. Complete two panels, axes, group labels, legends and frequency limit retained; adjacent F9, caption and prose excluded. Authors’ numerical evaluation and power model; no third-party image credit or figure-level exception identified. Panel a configuration conflicts between caption and plot/body, explicitly disclosed. Panel b electrical overhead is modeled, not measured total system power."
+    },
+    {
+      "id": "asplos-2026-pipm-f5",
+      "source_id": "asplos-2026-pipm",
+      "figure": "F5",
+      "physical_page": 4,
+      "asset": "assets/asplos-2026-pipm-F5.png",
+      "sha256": "5db0bec03c86bd749b1e49a20f823aa33f3b4a141723427e03aca91e591207b3",
+      "width": 1680,
+      "height": 511,
+      "crop_box_pdf_points": [
+        54,
+        384,
+        294,
+        457
+      ],
+      "dpi": 504,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 16-page author PDF SHA-256 and p1 CC BY 4.0 checked. Physical p4 Figure 5, section 3.2 and 3.2.1 inspected with full page and crop. Complete paired bars, legend, percent axis, workload labels and Avg. retained; adjacent Figure 4, caption and prose excluded. Authors’ simulation analysis of existing migration policies, no third-party image credit or figure-level exception identified. Harmful-migration percentage is not execution-time slowdown or request failure rate; no unreported sample counts inferred."
     }
   ],
   "sources": {
