@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 32 个案例、45 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 32 个案例、46 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -35,6 +35,7 @@
 | **生成 RTL 怎样实现 stage、寄存器和 FIFO？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F10-78eb47fb1dd25852.png" alt="Assassyn F10：stage、寄存器与 FIFO 的 RTL 支持结构" width="240">](../gallery/papers/isca-2025-assassyn.md#f10)<br>[Assassyn F10 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f10) · [读法](#simulator-vs-rtl) | 这是工具生成的硬件支持结构，不是宿主模拟器进程；同文 F9 才展开软件调度。 |
 | **连线是部署关系，还是一次访问？**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F1-fb0a7d432fae664f.png" alt="LDC F1：副本内缓存与磁盘，跨副本 RDMA 逻辑池" width="240">](../gallery/papers/eurosys-2026-ldc.md#f1)<br>[F1 · 完整图与署名](../gallery/papers/eurosys-2026-ldc.md#f1) · [与 F4 对读](#cache-placement) | 副本边界不等于网络布线；F4 再标具体读写路径。 |
 | **主机接口与网络收发在哪里相接？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F4-1fc3e7b46551bd57.png" alt="NetSparse F4：Host、PCIe、NoC 与 Concat/Deconcat 收发通路" width="240">](../gallery/papers/micro-2025-netsparse.md#f4)<br>[NetSparse F4 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f4) · [读法](#nic-boundaries) | 先认硬件边界，再按箭头区分出站拼接与入站拆分。 |
+| **本地在哪里，百分比数的又是什么？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F1-fd20fca07ac1a5b5.png" alt="PIPM F1：主机本地 DRAM 与 CXL 共享池的拓扑边界" width="240">](../gallery/papers/asplos-2026-pipm.md#f1)<br>[F1 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f1) · [拓扑与 F5/F11 对读](#pipm-topology-evidence) | 区分迁移次数、访问命中与时间损失，不能由链路推出比例。 |
 
 <a id="browse-flow"></a>
 ### 流水线与跨层数据流
@@ -101,7 +102,22 @@
 
 *已显示原图 · CC BY 4.0 · [署名、来源与修改说明](../gallery/papers/asplos-2026-pipm.md#f6)*
 
-先看 [PIPM F1 目标硬件原图](../gallery/papers/asplos-2026-pipm.md#f1)：分清主机本地 DRAM 与 CXL 共享池，链路箭头不表示一次请求的事件先后。
+<a id="pipm-topology-evidence"></a>
+### 先定位内存，再选择要数的事件
+
+[![PIPM F1：主机本地 DRAM 与 CXL 共享内存节点的硬件边界](../gallery/assets/asplos-2026-pipm-F1-fd20fca07ac1a5b5.png)](../gallery/papers/asplos-2026-pipm.md#f1)
+
+*复用原图 · 16 页 ASPLOS 2026 作者稿，物理 p2 · CC BY 4.0 · [署名、精确来源与裁切说明](../gallery/papers/asplos-2026-pipm.md#f1)*
+
+F1 先区分主机本地 DRAM 与 CXL 共享池；双向箭头表示链路，不是一次请求的先后或实测带宽。画这类论文时，先给资源命名，再用下列不同数据图回答不同问题：
+
+| 想知道什么 | 直接看原图 | 不能混读 |
+|---|---|---|
+| 多少迁移反而增加整体执行时间？ | [F5：有害迁移占比，p4](experimental-figures.md#pipm-f5) | 分母是迁移事件，不是耗时或请求数 |
+| 访问有多少命中本地主机内存？ | [F11：模拟本地命中率，p10](experimental-figures.md#pipm-f11) | 未命中还可能去另一主机；不是 F5 的互补比例 |
+| 总时间及其组成怎样变化？ | [F4：归一化执行时间，p4](experimental-figures.md#pipm-f4) | 不能由上面两个百分比推算时间损失 |
+
+F5 与 F11 比较的方案和统计事件不同；同名工作负载不保证访问量、迁移量或配置相同，不能逐柱相减。
 
 **原图：** PIPM，16页 ASPLOS 2026 作者固定 Git 稿，[F6 p5](../gallery/papers/asplos-2026-pipm.md#f6) → [F7 p6](../gallery/papers/asplos-2026-pipm.md#f7) → [F9 p8](../gallery/papers/asplos-2026-pipm.md#f9)。F6 全局表选目的主机，局部表给本地地址；F7 更新映射不等于搬完一页，F9 才以条件化事件解释缓存行移动。
 
