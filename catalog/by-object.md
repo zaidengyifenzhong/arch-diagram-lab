@@ -13,7 +13,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 <a id="design-by-object"></a>
 ## 按研究对象直达设计精选
 
-精选 46 张既有原图，不是全库 230 条的完整列表，也不新增覆盖。缩略图打开原图页（含来源许可），图号链接进入精选读法；固定样本与样本外逐项标明。
+精选 46 张既有原图，不是全库 231 条的完整列表，也不新增覆盖。缩略图打开原图页（含来源许可），图号链接进入精选读法；固定样本与样本外逐项标明。
 
 | 研究对象／一张精选预览 | 本类全部精选图卡 |
 |---|---|
@@ -174,7 +174,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures**<br>唯一 ID：`asplos-2026-vcxlgen`<br>20-page ASPLOS 2026 author Git manuscript | [F13](../docs/experimental-figures.md#vcxlgen-f13) · [F12](../docs/experimental-figures.md#vcxlgen-f12) · [F11](../docs/experimental-figures.md#vcxlgen-f11) | [F2](../gallery/papers/asplos-2026-vcxlgen.md#f2) · [F3](../gallery/papers/asplos-2026-vcxlgen.md#f3) · [F4](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [F6](../gallery/papers/asplos-2026-vcxlgen.md#f6) · [F8](../gallery/papers/asplos-2026-vcxlgen.md#f8) |
+| **vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures**<br>唯一 ID：`asplos-2026-vcxlgen`<br>20-page ASPLOS 2026 author Git manuscript | [F13](../docs/experimental-figures.md#vcxlgen-f13) · [F12](../docs/experimental-figures.md#vcxlgen-f12) · [F11](../docs/experimental-figures.md#vcxlgen-f11) | [F2](../gallery/papers/asplos-2026-vcxlgen.md#f2) · [F3](../gallery/papers/asplos-2026-vcxlgen.md#f3) · [F4](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [F5](../gallery/papers/asplos-2026-vcxlgen.md#f5) · [F6](../gallery/papers/asplos-2026-vcxlgen.md#f6) · [F8](../gallery/papers/asplos-2026-vcxlgen.md#f8) |
 
 <a id="object-操作系统、内存分配与硬件管理层"></a>
 

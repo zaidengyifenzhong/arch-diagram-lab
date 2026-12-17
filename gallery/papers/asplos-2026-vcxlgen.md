@@ -105,3 +105,19 @@ SYNAPSE（MICRO 2026）是另一个控制器合成工作；以下只链接 TUM �
 署名：Anatole Lefort, Julian Pritzi, Nicolò Carpentieri, David Schall, Simon Dittrich, Soham Chakraborty, Nicolai Oswald, Pramod Bhatotia. vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790245. Copyright 2026 held by the owner/authors. Source: https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf. Version: 20-page ASPLOS 2026 author preprint in Git commit 7d759dda2b5628601d8338c563449a7fbd31edeb, blob 155054ad656dec2d65d69f81d3c4b57b7660d60c; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from the exact 20-page ASPLOS 2026 author Git PDF and rasterized at 432 dpi; both local-protocol pipelines, input/output boundaries, numbered stages and complete legend retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.
 
 修改说明：Complete Figure 2 cropped from the exact 20-page ASPLOS 2026 author Git PDF and rasterized at 432 dpi; both local-protocol pipelines, input/output boundaries, numbered stages and complete legend retained; caption and prose excluded; no redrawing or recoloring. PNG SHA-256：`3d543c9f2155863858a6a8060a657229c6155a11ff521b2c9b6e3137ccb70dba`。
+
+## F5
+
+**非实验图 · 桥合成步骤与原始／合成事务流**
+
+![vCXLGen F5：两遍桥合成步骤、合成 MESI-CXL 事务及两种原始协议事务流。](../assets/asplos-2026-vcxlgen-F5-152dd5bffb882c66.png)
+
+(a) 是生成桥 FSM 的两遍工具处理：①推导流翻译规则，②生成复合稳定状态空间，③识别需要跨域传播的事务，④嵌套匹配的远端流；这里的箭头是合成步骤，不是一次缓存请求。(b) 是从 (S,S) 发起 store miss 的合成事务示例；(c)/(d) 则分别给出原始 MESI 与 CXL.mem 事务流，消息箭头与状态框显示协议事件。四面板不是按 a→b→c→d 连续执行的时间轴；事件纵向排列也没有时间刻度，不能据此读取延迟或覆盖所有并发分支。样本外补充，不计入固定100篇。
+
+画法：给工具处理步骤单独一个面板，再把合成事务和输入协议事务并列，保留域配色与状态标签。[F2 工具总览](#f2)回答产物从哪里来，[F3 硬件域](#f3)回答连接哪些部件，[F4 消息时序](#f4)展开协议交互；不能用合成步骤替代目标请求时序。
+
+[原文物理 p7 图 5；§6.1–6.5 见 p6–7](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+署名：Anatole Lefort, Julian Pritzi, Nicolò Carpentieri, David Schall, Simon Dittrich, Soham Chakraborty, Nicolai Oswald, Pramod Bhatotia. vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790245. Copyright 2026 held by the owner/authors. Source: https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf. Version: 20-page ASPLOS 2026 author preprint in Git commit 7d759dda2b5628601d8338c563449a7fbd31edeb, blob 155054ad656dec2d65d69f81d3c4b57b7660d60c; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from the exact 20-page ASPLOS 2026 author Git PDF and rasterized at 432 dpi; all four panels, two-pass synthesis stages, protocol domains, messages and state labels retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 5 cropped from the exact 20-page ASPLOS 2026 author Git PDF and rasterized at 432 dpi; all four panels, two-pass synthesis stages, protocol domains, messages and state labels retained; caption and prose excluded; no redrawing or recoloring. PNG SHA-256：`152dd5bffb882c668c6f103441dae1a1de425028c5fce4a658e304b426e25e03`。

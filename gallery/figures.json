@@ -5107,6 +5107,28 @@
       "attribution": "Anatole Lefort, Julian Pritzi, Nicolò Carpentieri, David Schall, Simon Dittrich, Soham Chakraborty, Nicolai Oswald, Pramod Bhatotia. vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790245. Copyright 2026 held by the owner/authors. Source: https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf. Version: 20-page ASPLOS 2026 author preprint in Git commit 7d759dda2b5628601d8338c563449a7fbd31edeb, blob 155054ad656dec2d65d69f81d3c4b57b7660d60c; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from the exact 20-page ASPLOS 2026 author Git PDF and rasterized at 432 dpi; both local-protocol pipelines, input/output boundaries, numbered stages and complete legend retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "vCXLGen F2：两条本地协议合成支路与 SLICC、Murphi 双后端。",
       "source_note": "输入是本地协议 LP 与全局协议 GP 的原子 SSP 规格；每种 LP 各走解析与桥合成支路，生成的 FSM 中间表示汇合到完整系统模型，再分别导出 gem5 SLICC 控制器实现与 Murphi 验证模型。主流程箭头表示工具的表示转换与导出，不是主机间的数据包或目标硬件时序；色块区分协议，斜线填充区分生成的 IR，不能按框宽读取延迟或把两条工具支路当两个物理核心。样本外补充，不计入固定100篇。"
+    },
+    {
+      "id": "asplos-2026-vcxlgen-F5-152dd5bffb882c66",
+      "asset": "assets/asplos-2026-vcxlgen-F5-152dd5bffb882c66.png",
+      "paper_id": "asplos-2026-vcxlgen",
+      "paper_short": "vCXLGen · ASPLOS 2026 · 样本外补充",
+      "paper_title": "vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "桥合成步骤与原始／合成事务流",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 3042,
+      "height": 558,
+      "source_url": "https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=7",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from the exact 20-page ASPLOS 2026 author Git PDF and rasterized at 432 dpi; all four panels, two-pass synthesis stages, protocol domains, messages and state labels retained; caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Anatole Lefort, Julian Pritzi, Nicolò Carpentieri, David Schall, Simon Dittrich, Soham Chakraborty, Nicolai Oswald, Pramod Bhatotia. vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790245. Copyright 2026 held by the owner/authors. Source: https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf. Version: 20-page ASPLOS 2026 author preprint in Git commit 7d759dda2b5628601d8338c563449a7fbd31edeb, blob 155054ad656dec2d65d69f81d3c4b57b7660d60c; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from the exact 20-page ASPLOS 2026 author Git PDF and rasterized at 432 dpi; all four panels, two-pass synthesis stages, protocol domains, messages and state labels retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "vCXLGen F5：两遍桥合成步骤、合成 MESI-CXL 事务及两种原始协议事务流。",
+      "source_note": "(a) 是生成桥 FSM 的两遍工具处理：①推导流翻译规则，②生成复合稳定状态空间，③识别需要跨域传播的事务，④嵌套匹配的远端流；这里的箭头是合成步骤，不是一次缓存请求。(b) 是从 (S,S) 发起 store miss 的合成事务示例；(c)/(d) 则分别给出原始 MESI 与 CXL.mem 事务流，消息箭头与状态框显示协议事件。四面板不是按 a→b→c→d 连续执行的时间轴；事件纵向排列也没有时间刻度，不能据此读取延迟或覆盖所有并发分支。样本外补充，不计入固定100篇。"
     }
   ],
   "paper_objects": [
@@ -7278,7 +7300,7 @@
       "primary_object": "RTL验证、生成与修复工具",
       "specific_object": "vCXLGen异构缓存一致性协议桥的自动合成与验证（样本外补充）",
       "conditional_design_advice": "把一次事务的消息交互与协议状态转换分开读，再用相同请求标签连接两者；状态图的分支不是时间线上的并发执行。",
-      "this_paper_figure_sequence": "F3（p5）先定位目标系统与协议域边界；F4（物理p5）追一次跨域事务 → 原文F5（物理p7，仅链接）看桥合成过程 → F6（物理p7）追 (S,S)+GetM 的状态分支。 F8（p10）区分完整系统模型与组合验证抽象。 F2（p4）区分协议规格、模型生成与双后端。",
+      "this_paper_figure_sequence": "F3（p5）先定位目标系统与协议域边界；F4（物理p5）追一次跨域事务 → 原文F5（物理p7，仅链接）看桥合成过程 → F6（物理p7）追 (S,S)+GetM 的状态分支。 F8（p10）区分完整系统模型与组合验证抽象。 F2（p4）区分协议规格、模型生成与双后端。 F5（p7）区分桥合成步骤与事务流示例。",
       "source_ambiguity_or_scope": "20页作者Git稿，样本外补充，不计入固定100篇；仅收完整非实验F4/F6，不上传PDF，不声称与出版社文件字节一致。",
       "source_examples": [
         {
@@ -7315,6 +7337,13 @@
             4
           ],
           "url": "https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=4"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=7"
         }
       ]
     },
@@ -7488,5 +7517,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的230个非实验图示条目（228个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／47张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的231个非实验图示条目（229个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／48张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

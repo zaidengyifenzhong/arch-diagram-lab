@@ -172,6 +172,9 @@ F5 与 F11 比较的方案和统计事件不同；同名工作负载不保证访
 
 <a id="protocol"></a>
 
+[F5 完整四面板原图](../gallery/papers/asplos-2026-vcxlgen.md#f5)把桥合成步骤与原始／合成事务并列；面板次序不是目标请求的时间轴。
+
+
 [F2 工具总览原图](../gallery/papers/asplos-2026-vcxlgen.md#f2)展示规格如何导出控制器和验证模型；与 F3 的硬件连接、F4/F6 的协议事件分开读。
 
 
