@@ -989,6 +989,25 @@
       "dpi": 504,
       "license": "CC-BY-4.0",
       "review": "Exact registered 16-page author PDF SHA-256 and p1 CC BY 4.0 checked. Physical p4 Figure 5, section 3.2 and 3.2.1 inspected with full page and crop. Complete paired bars, legend, percent axis, workload labels and Avg. retained; adjacent Figure 4, caption and prose excluded. Authors’ simulation analysis of existing migration policies, no third-party image credit or figure-level exception identified. Harmful-migration percentage is not execution-time slowdown or request failure rate; no unreported sample counts inferred."
+    },
+    {
+      "id": "eurosys-2026-ldc-f11",
+      "source_id": "eurosys-2026-ldc",
+      "figure": "F11",
+      "physical_page": 11,
+      "asset": "assets/eurosys-2026-ldc-F11.png",
+      "sha256": "613ecbdc49511afb23953c16e883c1495299883e8c72e0719cb1b201ec2a7941",
+      "width": 721,
+      "height": 546,
+      "crop_box_pdf_points": [
+        317,
+        183,
+        420,
+        261
+      ],
+      "dpi": 504,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 18-page author PDF hash, p1 CC BY 4.0 and authors checked. Physical p11 F11, full page and crop plus section 5.4 reviewed. Complete YCSB A/C groups, absolute MOps/s axis, legends and ratio annotations retained, neighboring F9/F10/F12 and captions excluded. Authors’ Twig-kv evaluation with NVMe, not standalone SSD bandwidth. No figure-level third-party image credit or exception identified; no artifact executed."
     }
   ],
   "sources": {

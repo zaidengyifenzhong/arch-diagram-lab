@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **52 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **53 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -101,6 +101,7 @@
 | **同一对方案，三个面板能共用纵轴吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F13.png" alt="LDC F13：吞吐 MOps/s、嵌套查询微秒、连接查询秒" width="260">](../experimental/assets/eurosys-2026-ldc-F13.png)<br>[读法](#ldc-f13) · [署名](../experimental/README.md#ldc-f13) | 保留任务、单位和执行位置；不是一次运行的三段开销。 |
 | **柱与折线高度相近，就表示效果相近吗？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F12.png" alt="XTRA F12：左轴吞吐柱、右轴 P50/P99 时延，三工作负载分别定刻度" width="260">](../experimental/assets/sosp-2026-xtra-F12.png)<br>[读法](#xtra-f12) · [署名](../experimental/README.md#xtra-f12) | 双轴单位不同；P50/P99 标记不是误差区间。 |
 | **功耗可接受，就能达到目标帧率吗？**<br>[<img src="../experimental/assets/todaes-2026-redon-F10.png" alt="ReDON F10：参数共享散点与功耗、所需 SLM 频率双轴图" width="260">](../experimental/assets/todaes-2026-redon-F10.png)<br>[读法](#redon-f10) · [署名](../experimental/README.md#redon-f10) | 频率限制线读右轴；功耗估算不等于硬件已实现。 |
+| **倍数更大，绝对吞吐也更高吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F11.png" alt="LDC F11：NVMe 下两种工作负载的 MOps/s 柱与组内倍数" width="260">](../experimental/assets/eurosys-2026-ldc-F11.png)<br>[读法](#ldc-f11) · [署名](../experimental/README.md#ldc-f11) | 2.5× 与 2.2× 各有基线；图测系统操作，不是设备 GB/s。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -127,6 +128,7 @@
 | 改变操作组成，同时比较两种访问偏斜 | 将偏斜度分面、面板内扫描写比例；保留各自刻度与同条件基线 | [CREST F18：写比例下的排名切换](#crest-f18) |
 | 目标速率同时受资源成本和器件频率约束 | 分开标成本与需求量的轴，给限制线注明所属单位 | [ReDON F10(b)：mW 与 kHz](#redon-f10) |
 | 事件被判为有害的比例，而非损失有多大 | 用成对百分比柱比较各工作负载；耗时幅度另画，不能把事件率当减速比 | [PIPM F5 → F4](#pipm-f5) |
+| 相对收益与绝对处理量可能给出不同排序 | 保留原单位柱高，再将倍数标在各自基线组内 | [LDC F11：MOps/s 与组内倍数](#ldc-f11) |
 | 同组配置同时报告吞吐与分位时延 | 明示柱／线各对应的纵轴及单位；跨轴高度和交点不具有数值意义 | [XTRA F12：双纵轴与三工作负载](#xtra-f12) |
 | 同图含原型测量与模拟指标 | 分面保留方法、横轴和各自基线；相邻面板不自动构成配对证据 | [LDC F14](#ldc-f14) |
 | 同一配置的平均时延与中位数 | 按负载对齐面板；保留统计量和各自纵轴，不用 P50 代表全部请求 | [CREST F12：Avg 与 P50](#crest-f12) → [F13：固定 240 协调者的 P99/P99.9](#crest-f13) |
@@ -1189,6 +1191,19 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 这是四主机、每主机单插槽 CPU 的 CXL-DSM **模拟分析**，不是实机观测，更不是 PIPM 策略自身的失败率。F5 没有把 F4 的三个迁移间隔分组展开，勿将某根柱擅自配给某个间隔。[设计 F6](../gallery/papers/asplos-2026-pipm.md#f6)展示提出方案的目录与映射位置；本图提供设计动机，不验证该机制的收益。
 
 [先看 F1：内存边界与三种统计口径](design-figures.md#pipm-topology-evidence)。
+
+<a id="ldc-f11"></a>
+## 原图卡：设备名称不等于测量层级，倍数不等于绝对量
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![LDC F11：NVMe 配置下 YCSB A/C 的系统吞吐与组内增益](../experimental/assets/eurosys-2026-ldc-F11.png)](../experimental/assets/eurosys-2026-ldc-F11.png)
+
+**18 页 EuroSys 2026 作者稿，F11 物理 p11，§5.4。** [精确来源、署名与许可](../experimental/README.md#ldc-f11)。图注虽为 “NVMe SSD Throughput”，正文测的是使用 NVMe SSD 的 **Twig-kv 系统吞吐（MOps/s）**，不是单盘 GB/s、峰值 IOPS 或模拟输出。YCSB A 含 50% 写，YCSB C 为 100% 读，每副本缓存设为 33.3%。
+
+**数据 → 选图：** 同时关心实际处理量与相对收益时，保留绝对量柱高，再标组内倍数：2.5× 以 YCSB A 的 OrigCache 为分母，2.2× 以 YCSB C 的 OrigCache 为分母。A 的倍数较大，但图中 LDC 的 C 吞吐更高；不能仅按倍数排名绝对吞吐，也不能把不同读写组成视为同一种操作成本。
+
+此图说明这些 NVMe 条件下仍有收益，没有同面板的 SATA 配对，不能单靠它量化换盘收益或把差距归给某一个组件。[机制 F4](../gallery/papers/eurosys-2026-ldc.md#f4)定位逻辑缓存池；[F10](#ldc-f10)另问需要多大缓存才能匹配性能，条件与分母不同。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习
