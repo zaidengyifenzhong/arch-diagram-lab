@@ -5041,6 +5041,28 @@
       "attribution": "Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 7 cropped from the exact 16-page ISCA 2025 author PDF and rasterized at 360 dpi; all five code panels, transformation arrows, labels and annotations retained; adjacent Figure 8, caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "Assassyn F7：inc/adder 代码经有效性等待、bind 与 FIFO push/pop、事件订阅的编译变换。",
       "source_note": "输入是 (a) 的 inc/adder 阶段代码。左支 (b.1) 为 adder 加入操作数有效性检查与 wait_until，(b.2) 展开 FIFO pop；右支 (c.1) 把调用拆成 bind，(c.2) 再展开 FIFO push 与事件订阅。§4.2–4.3 说明编译器隐藏输入到达时序与阶段缓冲的实现细节；粗箭头标 transform/lower，表示编译改写，不是硬件数据线、消息发送或每箭头一个时钟周期。图中代码是原文示例，保留变量与省略注记，不当作已经运行的工件；最终硬件结构另看 F10。样本外补充，不计入固定100篇。"
+    },
+    {
+      "id": "eurosys-2026-fix-F11-f7f9219caacc812d",
+      "asset": "assets/eurosys-2026-fix-F11-f7f9219caacc812d.png",
+      "paper_id": "eurosys-2026-fix",
+      "paper_short": "Fix · EuroSys 2026 · 样本外补充",
+      "paper_title": "Fix: externalizing network I/O in serverless computing",
+      "figure_number": 11,
+      "figure_title": "图 11",
+      "figure_type": "程序调用与文件依赖的对象封装",
+      "category": "非实验图",
+      "pdf_page": 13,
+      "width": 1165,
+      "height": 310,
+      "source_url": "https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=13",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 11 cropped from the exact 16-page EuroSys 2026 author Git PDF and rasterized at 360 dpi; invocation object, program, dependency filesystem, command-line fields and annotations retained; adjacent Figure 10, caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. Fix: externalizing network I/O in serverless computing. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3769387. Copyright 2026 held by the owner/authors. Source: https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf. Version: 16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 11 cropped from the exact 16-page EuroSys 2026 author Git PDF and rasterized at 360 dpi; invocation object, program, dependency filesystem, command-line fields and annotations retained; adjacent Figure 10, caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "Fix F11：Python/Flatware 程序、文件系统依赖和命令行参数构成一次 dynamic-html 调用。",
+      "source_note": "§5.6 把 dynamic-html 的一次调用表示为 Fix 对象：Python 3.12 与 Flatware 提供程序运行入口，模板、jinja2、markupsafe 和脚本按 Flatware 文件系统格式封装，右侧是传给 CPython 的命令行参数。虚线箭头是字段说明，粗箭头指向调用表示，不是网络传输或时间刻度。正文说明先适配输入/文件访问并识别依赖，不能据此说任意未修改程序都可直接运行；图未画出客户端、网络链路或生成 HTML 的返回出口。样本外补充，不计入固定100篇。"
     }
   ],
   "paper_objects": [
@@ -7067,7 +7089,7 @@
       "primary_object": "运行时与调度系统",
       "specific_object": "Fix无服务器计算模型与Fixpoint运行时（样本外补充）",
       "conditional_design_advice": "先找调用及数据依赖如何表示，再找谁解释这些对象并安排 I/O；区分表示图与运行时结构图，不从箭头推断性能。",
-      "this_paper_figure_sequence": "F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）定位解释这些对象的调度器及网络工作者。 F5（物理p7）补充 POSIX/C、WASI 与 Fixpoint API 的软件接口边界。 F4（p6）用目录递归区分立即和后续数据依赖。",
+      "this_paper_figure_sequence": "F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）定位解释这些对象的调度器及网络工作者。 F5（物理p7）补充 POSIX/C、WASI 与 Fixpoint API 的软件接口边界。 F4（p6）用目录递归区分立即和后续数据依赖。 F11（p13）看程序、依赖与参数如何封装一次调用。",
       "source_ambiguity_or_scope": "固定100篇样本外补充，不计入样本或其分类覆盖完成量。仅收 F1/F5/F6，F7 等实验图不收。Arca 的 effects 接口与 Fix 的依赖表示可对照阅读，但不是同一实现。",
       "source_examples": [
         {
@@ -7097,6 +7119,13 @@
             6
           ],
           "url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=6"
+        },
+        {
+          "figure_id": "F11",
+          "pdf_pages": [
+            13
+          ],
+          "url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=13"
         }
       ]
     },
@@ -7401,5 +7430,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的227个非实验图示条目（225个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／44张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的228个非实验图示条目（226个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／45张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

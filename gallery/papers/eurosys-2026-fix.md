@@ -73,3 +73,19 @@ F5 展示软件接口分层：CPython／add_posix 经 wasi-libc 的 POSIX/C 接�
 署名：Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. Fix: externalizing network I/O in serverless computing. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3769387. Copyright 2026 held by the owner/authors. Source: https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf. Version: 16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted PDF and rasterized at 240 dpi; main caption excluded, all diagram boundaries and labels retained; no redrawing. No endorsement implied.
 
 修改说明：Whole figure cropped from the exact author-hosted PDF and rasterized at 240 dpi; main caption excluded, all diagram boundaries and labels retained; no redrawing.
+
+## F11
+
+**非实验图 · 程序调用与文件依赖的对象封装**
+
+![Fix F11：Python/Flatware 程序、文件系统依赖和命令行参数构成一次 dynamic-html 调用。](../assets/eurosys-2026-fix-F11-f7f9219caacc812d.png)
+
+§5.6 把 dynamic-html 的一次调用表示为 Fix 对象：Python 3.12 与 Flatware 提供程序运行入口，模板、jinja2、markupsafe 和脚本按 Flatware 文件系统格式封装，右侧是传给 CPython 的命令行参数。虚线箭头是字段说明，粗箭头指向调用表示，不是网络传输或时间刻度。正文说明先适配输入/文件访问并识别依赖，不能据此说任意未修改程序都可直接运行；图未画出客户端、网络链路或生成 HTML 的返回出口。样本外补充，不计入固定100篇。
+
+画法：把可执行程序、依赖树和参数分区，并用引线直接标明各字段角色；若要说明输入来自哪里、输出送往哪里，需要另画调用者与返回路径，不能用封装图代替。
+
+[F1 对象与句柄表示](#f1) → 本图具体调用实例 → [F5 程序接口](#f5)。[原文物理 p13，§5.6](https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=13) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+署名：Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. Fix: externalizing network I/O in serverless computing. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3769387. Copyright 2026 held by the owner/authors. Source: https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf. Version: 16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 11 cropped from the exact 16-page EuroSys 2026 author Git PDF and rasterized at 360 dpi; invocation object, program, dependency filesystem, command-line fields and annotations retained; adjacent Figure 10, caption and prose excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 11 cropped from the exact 16-page EuroSys 2026 author Git PDF and rasterized at 360 dpi; invocation object, program, dependency filesystem, command-line fields and annotations retained; adjacent Figure 10, caption and prose excluded; no redrawing or recoloring. PNG SHA-256：`f7f9219caacc812dc7dccc80691feae6a9161d4d825c32e933fdc97d5cbd32b3`。

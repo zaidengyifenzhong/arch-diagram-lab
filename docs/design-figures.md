@@ -402,6 +402,9 @@ Quartz F3 将 Tile 放在 Chiplet 边界内，并放大显示 PE、Router、Scra
 **选图建议：** 想解释计算和存储位于哪里，保留层级边界、组件名称及互连；想解释设计怎样变成可运行的模拟器，另画输入表示、转换步骤与输出。需要说明一次访问先后时，再加有名的事件路径；不要从静态拓扑的距离推算延迟，也不要把芯粒数量直接当作性能证据。
 
 <a id="software-boundaries"></a>
+
+[新增 Fix F11 原图：一次 Python 调用封装哪些输入](../gallery/papers/eurosys-2026-fix.md#f11)将程序、文件依赖和命令行参数分区；它不是网络客户端到返回 HTML 的时序图。
+
 ## 12. 软件分层：接口边界不要画成硬件连接
 
 [![Fix F5：传统程序与直接调用分别进入 Fixpoint API](../gallery/assets/eurosys-2026-fix-F5-ddd4b5a650504c29.png)](../gallery/papers/eurosys-2026-fix.md#f5)

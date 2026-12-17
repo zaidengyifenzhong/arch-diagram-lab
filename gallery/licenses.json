@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录51篇论文的227个非实验图示条目（225个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／44张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录51篇论文的228个非实验图示条目（226个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／45张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -5380,6 +5380,44 @@
       ],
       "dpi": 360,
       "review_note": "Exact 16-page author PDF SHA-256 matched registered source; p1 CC BY 4.0 and authors checked. Physical p7 Figure 7 and sections 4.2–4.3 reviewed; full page and crop visually inspected. All five panels retained. Compiler transformation illustration only; no experimental results or figure-level third-party image credit/exception identified. Original pseudo-code and omitted wait annotation retained, not executed."
+    },
+    {
+      "id": "eurosys-2026-fix-F11-f7f9219caacc812d",
+      "asset": "assets/eurosys-2026-fix-F11-f7f9219caacc812d.png",
+      "paper_id": "eurosys-2026-fix",
+      "paper_short": "Fix · EuroSys 2026 · 样本外补充",
+      "paper_title": "Fix: externalizing network I/O in serverless computing",
+      "figure_number": 11,
+      "figure_title": "图 11",
+      "figure_type": "程序调用与文件依赖的对象封装",
+      "category": "非实验图",
+      "pdf_page": 13,
+      "width": 1165,
+      "height": 310,
+      "source_url": "https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=13",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 11 cropped from the exact 16-page EuroSys 2026 author Git PDF and rasterized at 360 dpi; invocation object, program, dependency filesystem, command-line fields and annotations retained; adjacent Figure 10, caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. Fix: externalizing network I/O in serverless computing. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3769387. Copyright 2026 held by the owner/authors. Source: https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf. Version: 16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 11 cropped from the exact 16-page EuroSys 2026 author Git PDF and rasterized at 360 dpi; invocation object, program, dependency filesystem, command-line fields and annotations retained; adjacent Figure 10, caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "Fix F11：Python/Flatware 程序、文件系统依赖和命令行参数构成一次 dynamic-html 调用。",
+      "source_note": "§5.6 把 dynamic-html 的一次调用表示为 Fix 对象：Python 3.12 与 Flatware 提供程序运行入口，模板、jinja2、markupsafe 和脚本按 Flatware 文件系统格式封装，右侧是传给 CPython 的命令行参数。虚线箭头是字段说明，粗箭头指向调用表示，不是网络传输或时间刻度。正文说明先适配输入/文件访问并识别依赖，不能据此说任意未修改程序都可直接运行；图未画出客户端、网络链路或生成 HTML 的返回出口。样本外补充，不计入固定100篇。",
+      "sha256": "f7f9219caacc812dc7dccc80691feae6a9161d4d825c32e933fdc97d5cbd32b3",
+      "source_pdf_sha256": "e873108d7db61e45fbf9b2510e8aabdd8db100e23edb74645adfe09642486464",
+      "license_evidence_url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=1",
+      "size_bytes": 56336,
+      "git_blob_sha": "bee96077a9d8cfe69b0cb8e761333b22b29cf99c",
+      "source_version": "16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c",
+      "source_git_commit": "a9ee71a85c58eb48c635725d2128188649144872",
+      "source_git_blob": "e0850a798517208e74c585615359abaa15a5480c",
+      "crop_box_pdf_points": [
+        322,
+        519,
+        555,
+        581
+      ],
+      "dpi": 360,
+      "review_note": "Exact 16-page author PDF SHA-256 matched registered source; p1 CC BY 4.0 and authors checked. Physical p13 Figure 11 and section 5.6 reviewed, full page and crop visually inspected. Complete invocation representation, dependency and argument labels retained. Nonexperimental author diagram; no third-party image credit or figure-level exception identified. Named software dependencies are text labels, not reproduced logos or external images; code not executed."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."
