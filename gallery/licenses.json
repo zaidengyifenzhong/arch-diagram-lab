@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录51篇论文的232个非实验图示条目（230个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／49张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录51篇论文的233个非实验图示条目（231个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／50张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -5570,6 +5570,44 @@
       ],
       "dpi": 432,
       "review_note": "Exact registered 17-page author PDF hash and p1 CC BY 4.0 checked. Physical p5 Figure 4 and section 4.1 reviewed, complete page and crop visually inspected. Authors metadata-mapping diagram; no third-party image credit or figure-level exception identified. Full region labels, arrows and bit fields retained; adjacent Figure 3 excluded. PDF not distributed."
+    },
+    {
+      "id": "isca-2025-assassyn-F5-ec7810a7283415a1",
+      "asset": "assets/isca-2025-assassyn-F5-ec7810a7283415a1.png",
+      "paper_id": "isca-2025-assassyn",
+      "paper_short": "Assassyn · ISCA 2025",
+      "paper_title": "Assassyn: A Unified Abstraction for Architectural Simulation and Implementation",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "脉动阵列、阶段函数与层级实例化",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 812,
+      "height": 1192,
+      "source_url": "https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=6",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from the exact 16-page ISCA 2025 author Git PDF and rasterized at 288 dpi; architecture and PE detail, higher-order stage function, top-level instantiation, legend and all code lines retained; caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from the exact 16-page ISCA 2025 author Git PDF and rasterized at 288 dpi; architecture and PE detail, higher-order stage function, top-level instantiation, legend and all code lines retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "Assassyn F5：脉动阵列与 PE 数据通路、高阶阶段函数及顶层连接。",
+      "source_note": "(a) 画脉动阵列与单个 PE：north、west 两路输入送入乘加，acc 保存累加值，输入沿 south、east 传给邻居；箭头表示数据通路，不是宿主调用栈或带刻度的时间轴。(b) 用阶段函数表示 PE，以邻居作为高阶参数，并用 bind 与 async_call 表达多来源输入的衔接；(c) 声明实例、连接邻居并设置输入 FIFO 深度。§3.6–3.10 解释这种表示与层级构造，图本身不证明吞吐、资源面积或所有执行时序。原代码含 I/i 等大小写差异，保持原样，未执行或声称可直接运行。样本外补充，不计入固定100篇。",
+      "sha256": "ec7810a7283415a1f975a91ed15a24cb151ffc03292e909b010a066422e26285",
+      "source_pdf_sha256": "25f4c9c011703b3bcb557a231860bedb3d9aa4c930fbe0530c7df598e0a66ee2",
+      "license_evidence_url": "https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=1",
+      "size_bytes": 138800,
+      "git_blob_sha": "332c986599a26819cf3f5c58bf1e13e14db912ea",
+      "source_version": "16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c",
+      "source_git_commit": "2b510990e04d5a7ba213af6c21049b303869dd56",
+      "source_git_blob": "8623bdf88f94c8b9584042b4c60eb7fd713d5f9c",
+      "crop_box_pdf_points": [
+        73,
+        83,
+        276,
+        381
+      ],
+      "dpi": 288,
+      "review_note": "Exact registered 16-page author PDF hash and p1 CC BY 4.0 checked. Physical p6 Figure 5 and sections 3.6–3.10 on p5–6 reviewed; full page and crop visually inspected. All three author diagram/code panels retained, no third-party image credit or figure-level exception identified. Neighboring F6 excluded. Original code spelling retained; not executed. PDF not distributed."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."

@@ -103,3 +103,20 @@ F10 展示生成的 SystemVerilog RTL：stage 执行逻辑配合事件计数器�
 署名：Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 7 cropped from the exact 16-page ISCA 2025 author PDF and rasterized at 360 dpi; all five code panels, transformation arrows, labels and annotations retained; adjacent Figure 8, caption and prose excluded; no redrawing or recoloring. No endorsement implied.
 
 修改说明：Complete Figure 7 cropped from the exact 16-page ISCA 2025 author PDF and rasterized at 360 dpi; all five code panels, transformation arrows, labels and annotations retained; adjacent Figure 8, caption and prose excluded; no redrawing or recoloring. PNG SHA-256：`93b62c9d8ab8083d36f856878b5ff93bf00907f0c6ba4362892848ff29d67a9c`。
+
+## F5
+
+**非实验图 · 脉动阵列、阶段函数与层级实例化**
+
+![Assassyn F5：脉动阵列与 PE 数据通路、高阶阶段函数及顶层连接。](../assets/isca-2025-assassyn-F5-ec7810a7283415a1.png)
+
+(a) 画脉动阵列与单个 PE：north、west 两路输入送入乘加，acc 保存累加值，输入沿 south、east 传给邻居；箭头表示数据通路，不是宿主调用栈或带刻度的时间轴。(b) 用阶段函数表示 PE，以邻居作为高阶参数，并用 bind 与 async_call 表达多来源输入的衔接；(c) 声明实例、连接邻居并设置输入 FIFO 深度。§3.6–3.10 解释这种表示与层级构造，图本身不证明吞吐、资源面积或所有执行时序。原代码含 I/i 等大小写差异，保持原样，未执行或声称可直接运行。样本外补充，不计入固定100篇。
+
+画法：先放阵列，再局部放大一个 PE，并用相同端口名对照函数参数和顶层连接；这比只列编译阶段更适合解释“硬件对象如何写进表示”。[F3 工具总览](#f3)另讲生成产物，[F7 编译变换](#f7)另讲表示如何降低，不能把三种图都当成硬件流水级。
+
+[原文物理 p6，图 5；§3.6–3.10 见 p5–6](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=6) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+
+署名：Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from the exact 16-page ISCA 2025 author Git PDF and rasterized at 288 dpi; architecture and PE detail, higher-order stage function, top-level instantiation, legend and all code lines retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 5 cropped from the exact 16-page ISCA 2025 author Git PDF and rasterized at 288 dpi; architecture and PE detail, higher-order stage function, top-level instantiation, legend and all code lines retained; caption and prose excluded; no redrawing or recoloring. PNG SHA-256：`ec7810a7283415a1f975a91ed15a24cb151ffc03292e909b010a066422e26285`。

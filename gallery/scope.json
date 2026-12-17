@@ -232,7 +232,8 @@
     "socc-2025-hmfs-F4-4bf70ec29ee8fd84",
     "asplos-2026-vcxlgen-F2-3d543c9f21558638",
     "asplos-2026-vcxlgen-F5-152dd5bffb882c66",
-    "sosp-2026-xtra-F4-34e7fed99bb5a5df"
+    "sosp-2026-xtra-F4-34e7fed99bb5a5df",
+    "isca-2025-assassyn-F5-ec7810a7283415a1"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -264,8 +265,8 @@
   ],
   "coverage": {
     "papers": 51,
-    "entries": 232,
-    "original_figure_entries": 230,
+    "entries": 233,
+    "original_figure_entries": 231,
     "mechanism_subregions": 2
   },
   "supplemental_papers": [
@@ -275,6 +276,7 @@
       "figure_numbers": [
         2,
         3,
+        5,
         7,
         8,
         9,

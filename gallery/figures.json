@@ -5151,6 +5151,28 @@
       "attribution": "Zhijun Yang, Yu Hua, Ming Zhang, Menglei Chen, Xumin Chen, Aoyang Tong. XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod. SOSP 2026. DOI: https://doi.org/10.1145/3830418.3843888. Copyright 2026 held by the owner/authors. Source: https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf. Version: 17-page SOSP 2026 author-hosted PDF, Git commit 0e6058eb31c7321ad89b619a6b7bc3ff02622b8f, blob aa0c709a68468b07bcfb868ceaa3f4b4046976f0; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from the exact 17-page SOSP 2026 author Git PDF and rasterized at 432 dpi; shared-object region, deterministic-mapping arrows, directory slots and all four bit fields retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "XTRA F4：共享对象到协调目录的映射与 64 位同步槽。",
       "source_note": "图中 NHCC 区的索引节点和数据记录映射到协调目录 CD 的槽；粉色箭头是确定性映射，不是对象数据迁移或请求消息。右侧虚线把一个 64-bit 槽放大为 Lock 1b、Host ID 5b、Thread ID 8b 与 Version 50b。§4.1 用对象在共享池中的偏移计算 Hash(offset) mod N，各主机因而为同一对象找到同一槽；锁位设置时，主机与线程字段标识持锁者。图不表示对象与槽一一对应，也没有给出映射冲突率或访问延迟。样本外补充，不计入固定100篇。"
+    },
+    {
+      "id": "isca-2025-assassyn-F5-ec7810a7283415a1",
+      "asset": "assets/isca-2025-assassyn-F5-ec7810a7283415a1.png",
+      "paper_id": "isca-2025-assassyn",
+      "paper_short": "Assassyn · ISCA 2025",
+      "paper_title": "Assassyn: A Unified Abstraction for Architectural Simulation and Implementation",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "脉动阵列、阶段函数与层级实例化",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 812,
+      "height": 1192,
+      "source_url": "https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=6",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from the exact 16-page ISCA 2025 author Git PDF and rasterized at 288 dpi; architecture and PE detail, higher-order stage function, top-level instantiation, legend and all code lines retained; caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from the exact 16-page ISCA 2025 author Git PDF and rasterized at 288 dpi; architecture and PE detail, higher-order stage function, top-level instantiation, legend and all code lines retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "Assassyn F5：脉动阵列与 PE 数据通路、高阶阶段函数及顶层连接。",
+      "source_note": "(a) 画脉动阵列与单个 PE：north、west 两路输入送入乘加，acc 保存累加值，输入沿 south、east 传给邻居；箭头表示数据通路，不是宿主调用栈或带刻度的时间轴。(b) 用阶段函数表示 PE，以邻居作为高阶参数，并用 bind 与 async_call 表达多来源输入的衔接；(c) 声明实例、连接邻居并设置输入 FIFO 深度。§3.6–3.10 解释这种表示与层级构造，图本身不证明吞吐、资源面积或所有执行时序。原代码含 I/i 等大小写差异，保持原样，未执行或声称可直接运行。样本外补充，不计入固定100篇。"
     }
   ],
   "paper_objects": [
@@ -7087,7 +7109,7 @@
       "primary_object": "编译器、语言与中间表示",
       "specific_object": "Assassyn统一硬件抽象与仿真／RTL代码生成工具链",
       "conditional_design_advice": "同一硬件语义有软件仿真和RTL实现时，可分别追踪事件何时消费、寄存器何时生效及缓冲如何保存数据，不把两种执行载体混为一谈。",
-      "this_paper_figure_sequence": "先读 F2（p3）的目标流水线与事件/RTL对应，再读工具总览。F3（p3）先区分前端、编译和两个生成后端；F9/F10（p8）再分别展开仿真调度与RTL支持结构。 F8（p7）补充共享写回阶段如何经编译器插入仲裁。 F7（p7）将阶段调用展开为等待、FIFO 操作与事件订阅。",
+      "this_paper_figure_sequence": "先读 F2（p3）的目标流水线与事件/RTL对应，再读工具总览。F3（p3）先区分前端、编译和两个生成后端；F9/F10（p8）再分别展开仿真调度与RTL支持结构。 F8（p7）补充共享写回阶段如何经编译器插入仲裁。 F7（p7）将阶段调用展开为等待、FIFO 操作与事件订阅。 F4（p5）把脉动阵列、阶段函数与层级实例化分层展示。",
       "source_ambiguity_or_scope": "固定100篇样本外补充；精确16页作者Git稿，F3是工具工作流，F9是生成的Rust仿真器，F10是生成的SystemVerilog RTL。不是宿主硬件与目标硬件的对应拓扑。",
       "source_examples": [
         {
@@ -7131,6 +7153,13 @@
             7
           ],
           "url": "https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=7"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=6"
         }
       ]
     },
@@ -7546,5 +7575,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的232个非实验图示条目（230个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／49张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的233个非实验图示条目（231个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／50张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
