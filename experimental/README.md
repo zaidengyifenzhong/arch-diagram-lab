@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、47 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、48 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -609,3 +609,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![LDC F13：混合读写吞吐、嵌套查询时延与连接查询时间](assets/eurosys-2026-ldc-F13.png)
 
 [原文物理 p12，§5.6](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=12) · [读法](../docs/experimental-figures.md#ldc-f13)。修改：完整三面板以 576 dpi 裁切栅格化，保留共用图例、全部坐标单位与面板标题，排除主图注和正文，不重绘、不改色。PNG SHA-256 `83b73565c5fed0f3fb7d3f082536ae4427b8e914c327b7cf9570ae52b18954b1`。
+
+<a id="pipm-f11"></a>
+## PIPM：F11 本地主机内存命中率
+
+署名：Gangqi Huang, Heiner Litz, Yuanchao Xu。*PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory*，ASPLOS 2026，[DOI 10.1145/3779212.3790203](https://doi.org/10.1145/3779212.3790203)。16 页正式排版作者稿。
+
+[精确作者 Git PDF](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf)；Git blob `0613485dc778d47325872ccf5c4749283fbc7060`，839164 字节，PDF SHA-256 `890b258e08f6fca92c656e0180d9f2a7ab93bc5c9818b33fcb51cd5bf4055853`。
+
+许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，物理 p1 印刷许可，Copyright 2026 owner/authors。F11 为作者模拟评估，未发现第三方转载图像信用或单图许可例外；未运行作者代码。
+
+![PIPM F11：六种方案逐工作负载的本地主机内存命中率](assets/asplos-2026-pipm-F11.png)
+
+[原文物理 p10](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=10) · [读法](../docs/experimental-figures.md#pipm-f11)。修改：完整 F11 以 288 dpi 裁切栅格化，保留六方案图例、百分比轴、全部工作负载与 Avg.，排除图注、相邻 F10/F12 和正文，不重绘、不改色。PNG SHA-256 `5b9952e35c3505edbf0521675b908c849b49dbfa23666bfc843d0aa8f3dc5e8a`。

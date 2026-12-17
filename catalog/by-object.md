@@ -50,7 +50,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 0／0 | 2／7 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-figures.md#crest-f14) |
 | [文件、存储与缓存软件](#experimental-object-文件、存储与缓存软件) | 0／0 | 2／11 | A Logically Disaggregated Cache for Replicated Storage Systems · [F10](../docs/experimental-figures.md#ldc-f10) |
 | [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／4 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-figures.md#fused3s-f7) |
-| [缓存、地址转换与DRAM系统](#experimental-object-缓存、地址转换与DRAM系统) | 0／0 | 1／4 | PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory · [F15](../docs/experimental-figures.md#pipm-f15) |
+| [缓存、地址转换与DRAM系统](#experimental-object-缓存、地址转换与DRAM系统) | 0／0 | 1／5 | PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory · [F15](../docs/experimental-figures.md#pipm-f15) |
 
 ## 全部固定样本与双轨入口
 
@@ -415,7 +415,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory**<br>唯一 ID：`asplos-2026-pipm`<br>16-page ASPLOS 2026 author-published proceedings PDF | [F15](../docs/experimental-figures.md#pipm-f15) · [F16](../docs/experimental-figures.md#pipm-f16) · [F13](../docs/experimental-figures.md#pipm-f13) · [F4](../docs/experimental-figures.md#pipm-f4) | [F1](../gallery/papers/asplos-2026-pipm.md#f1) · [F6](../gallery/papers/asplos-2026-pipm.md#f6) · [F7](../gallery/papers/asplos-2026-pipm.md#f7) · [F9](../gallery/papers/asplos-2026-pipm.md#f9) |
+| **PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory**<br>唯一 ID：`asplos-2026-pipm`<br>16-page ASPLOS 2026 author-published proceedings PDF | [F15](../docs/experimental-figures.md#pipm-f15) · [F16](../docs/experimental-figures.md#pipm-f16) · [F13](../docs/experimental-figures.md#pipm-f13) · [F4](../docs/experimental-figures.md#pipm-f4) · [F11](../docs/experimental-figures.md#pipm-f11) | [F1](../gallery/papers/asplos-2026-pipm.md#f1) · [F6](../gallery/papers/asplos-2026-pipm.md#f6) · [F7](../gallery/papers/asplos-2026-pipm.md#f7) · [F9](../gallery/papers/asplos-2026-pipm.md#f9) |
 
 <a id="object-量子纠错解码算法与软件"></a>
 

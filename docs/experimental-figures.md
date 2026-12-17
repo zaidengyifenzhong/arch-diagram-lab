@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **47 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **48 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -77,6 +77,7 @@
 | **较短的柱，完成了同样的工作吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F8.png" alt="Fix F8：单机 I/O 外置对照与集群任务时间分解，Pheromone 仅含 map 阶段" width="260">](../experimental/assets/eurosys-2026-fix-F8.png)<br>[读法](#fix-f8) · [署名](../experimental/README.md#fix-f8) | **分配了多少，实际迁移了多少？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F13.png" alt="PIPM F13：页级分配与实际缓存行迁移的本地占用比例" width="260">](../experimental/assets/asplos-2026-pipm-F13.png)<br>[读法](#pipm-f13) · [署名](../experimental/README.md#pipm-f13) |
 | **一次 create 的延迟花在哪里？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F2.png" alt="HMFS F2：create 延迟的 KV 与其他开销分解，及两个独立吞吐实验" width="260">](../experimental/assets/socc-2025-hmfs-F2.png)<br>[读法](#hmfs-f2) · [署名](../experimental/README.md#hmfs-f2) | (a) 同一计时范围、共同微秒单位；(b/c) 不能加进这根柱。 |
 | **堆叠柱为什么不加到 100%？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F4.png" alt="PIPM F4：两种迁移策略和三个间隔的归一化时间分解" width="260">](../experimental/assets/asplos-2026-pipm-F4.png)<br>[读法](#pipm-f4) · [署名](../experimental/README.md#pipm-f4) | 所有部分除以该负载的不迁移时间；纵轴从 0.5 起。 |
+| **本地未命中，就一定访问 CXL 吗？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F11.png" alt="PIPM F11：逐工作负载本地主机内存命中率百分比" width="260">](../experimental/assets/asplos-2026-pipm-F11.png)<br>[读法](#pipm-f11) · [署名](../experimental/README.md#pipm-f11) | 未命中还可能去另一主机；不能从余数拆出两个目的地。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -118,6 +119,7 @@
 | 两种验证环境，或误差与成本两组数 | 参考是谁、代价算什么？保留不同指标与计时边界 | [LoopPoint F12：模拟／硬件 ROI 验证](#looppoint-f12) · [F11：误差与模拟工作量](#looppoint-f11) |
 | 工具在多种负载上的模拟吞吐 | 数量级跨度大时标明对数刻度；别读作目标硬件频率 | [Assassyn F16：模拟 k-cycles/s](#assassyn-f16) |
 | 同一对方案，任务与指标同时变化 | 按任务分面，保留各自单位与执行位置，不拼总量或比较柱高 | [LDC F13：吞吐／嵌套时延／连接耗时](#ldc-f13) |
+| 同一事件的本地命中比例，未命中有多个目的地 | 按工作负载分组保留百分比；未分类的余数不能自动命名为某一种访问 | [PIPM F11：本地内存命中率](#pipm-f11) |
 | 同图含原型测量与模拟指标 | 分面保留方法、横轴和各自基线；相邻面板不自动构成配对证据 | [LDC F14](#ldc-f14) |
 | 同一配置的平均时延与中位数 | 按负载对齐面板；保留统计量和各自纵轴，不用 P50 代表全部请求 | [CREST F12：Avg 与 P50](#crest-f12) → [F13：固定 240 协调者的 P99/P99.9](#crest-f13) |
 | 同配置重复运行的平均值与离散度 | 均值柱加定义明确的误差条，写出次数与计时范围 | [Fix F10：五次运行标准差](#fix-f10) |
@@ -1108,6 +1110,19 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 **数据 → 选图：** 同一对方案面对不同任务时，用分面保留各自单位和任务名，不能把三根柱高相加或跨面板比较高低。尤其 (c) 的 Routing 在客户端执行连接并发出两次查找，LDC 在接收副本执行并从本地／远程缓存取键；它同时改变了执行位置与访问路径，不能把差距全部归因于单一缓存策略。(b) 的最终键事先未知，也不是普通单键查找的同一条件。
 
 [机制 F4：逻辑缓存池](../gallery/papers/eurosys-2026-ldc.md#f4)帮助定位远程缓存边界；本图才报告这些特定任务的结果，不能从结构图直接推出柱高。
+
+<a id="pipm-f11"></a>
+## 原图卡：命中率的补集，未必只有一个目的地
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![PIPM F11：六种方案的本地主机内存命中率](../experimental/assets/asplos-2026-pipm-F11.png)](../experimental/assets/asplos-2026-pipm-F11.png)
+
+**ASPLOS 2026，16 页作者稿，F11 物理 p10；§5.1 方法在 p9，§5.3.1 解释在 p11。** [精确来源、署名与许可](../experimental/README.md#pipm-f11)。横轴是工作负载及 Avg.，六种方案用颜色和纹理区分；纵轴是 **Local Memory Hit Rates (%)**，表示本地主机内存命中率，不是片上缓存命中率或相对某一方案的加速比。它来自周期级、基于轨迹的模拟；真机采集输入轨迹不等于图中比例是真机 CXL 测量。
+
+**数据 → 选图：** 当平均值不足以展示输入差异时，保留逐工作负载分组，再把 Avg. 单列；每个百分比针对该方案和负载的访问，图未给出跨配置相同的访问总次数。正文明确未命中可去 **CXL 内存或另一主机内存**，所以不能将 100% 减去柱高直接标为 CXL 访问比例，更不能据此推算字节流量、时延分布或整体加速比。不同方案同时改变迁移策略和实现，柱高差异不能单独归因于一个机制。
+
+[设计 F9](../gallery/papers/asplos-2026-pipm.md#f9)追踪符合条件的缓存行何时移动；[实验 F13](#pipm-f13)数的是内存占用比例。命中率与占用率的分母不同，不能互相替代。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

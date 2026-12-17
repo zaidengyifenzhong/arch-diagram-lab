@@ -894,6 +894,25 @@
       "dpi": 576,
       "license": "CC-BY-4.0",
       "review": "Verified exact 18-page author proceedings PDF SHA-256, first-page CC BY 4.0, physical p12 Figure 13 and section 5.6. Authors’ Twig-kv routing comparison; no figure-specific third-party image credit or license exception found. Complete three panels, shared legend, axes, units and panel captions retained; main caption and prose excluded. Throughput, nested-query latency and join execution time are different tasks and units, not additive stages or a latency distribution."
+    },
+    {
+      "id": "asplos-2026-pipm-f11",
+      "source_id": "asplos-2026-pipm",
+      "figure": "F11",
+      "physical_page": 10,
+      "asset": "assets/asplos-2026-pipm-F11.png",
+      "sha256": "5b9952e35c3505edbf0521675b908c849b49dbfa23666bfc843d0aa8f3dc5e8a",
+      "width": 2016,
+      "height": 352,
+      "crop_box_pdf_points": [
+        53,
+        191,
+        557,
+        279
+      ],
+      "dpi": 288,
+      "license": "CC-BY-4.0",
+      "review": "Exact 16-page proceedings author PDF SHA-256 verified; first-page CC BY 4.0 and authors checked. Complete physical p10 Figure 11, p9 simulation methodology and p11 section 5.3.1 reviewed. All workloads, Avg., six-scheme legend and percentage axis retained; neighboring F10/F12, caption and prose excluded. Authors’ simulator results from collected workload traces; no reproduced third-party imagery or figure-specific license exception identified. Local-memory hit rates are neither cache hit rates nor latency distributions; misses may access CXL or another host."
     }
   ],
   "sources": {
