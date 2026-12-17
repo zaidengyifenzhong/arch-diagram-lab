@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录51篇论文的222个非实验图示条目（220个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／39张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录51篇论文的223个非实验图示条目（221个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／40张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -4506,6 +4506,44 @@
       ],
       "dpi": 300,
       "review_note": "Exact Git blob, 2321166 bytes and PDF SHA-256 verified. First page visibly states CC BY 4.0 and DOI 10.1145/3799430. Physical pages 5/13, captions, accompanying text and final crops visually inspected; F2 workflow and F4 ROIperf measurement-boundary schematic contain no result panels or identified third-party credits/exceptions. PDF not distributed."
+    },
+    {
+      "id": "sosp-2026-xtra-F6-f3b457430bd8ecbe",
+      "asset": "assets/sosp-2026-xtra-F6-f3b457430bd8ecbe.png",
+      "paper_id": "sosp-2026-xtra",
+      "paper_short": "XTRA · SOSP 2026 · 样本外补充",
+      "paper_title": "XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "Shadow Directory 槽布局与惰性一致性访问分支",
+      "category": "非实验图",
+      "pdf_page": 8,
+      "width": 1694,
+      "height": 742,
+      "source_url": "https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=8",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 6 cropped from the exact 17-page SOSP 2026 author Git PDF and rasterized at 504 dpi; CXL memory pool, host layers, expanded shadow slot, all three access branches and bit-width labels retained; caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Zhijun Yang, Yu Hua, Ming Zhang, Menglei Chen, Xumin Chen, Aoyang Tong. XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod. SOSP 2026. DOI: https://doi.org/10.1145/3830418.3843888. Copyright 2026 held by the owner/authors. Source: https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf. Version: 17-page SOSP 2026 author-hosted PDF, Git commit 0e6058eb31c7321ad89b619a6b7bc3ff02622b8f, blob aa0c709a68468b07bcfb868ceaa3f4b4046976f0; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from the exact 17-page SOSP 2026 author Git PDF and rasterized at 504 dpi; CXL memory pool, host layers, expanded shadow slot, all three access branches and bit-width labels retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "XTRA F6：共享 CD 与主机 Shadow Directory，放大单槽并区分已跟踪、未跟踪和过期版本。",
+      "source_note": "输入是线程对 NHCC 对象的一次访问。先区分共享池中的 Coordination Directory 与主机本地 Shadow Directory，再沿虚线看单个 shadow slot 的展开。§4.3 的前提是先读 CD 槽：槽被锁则中止；版本相同且对象已跟踪时可直接访问，版本相同但未跟踪时先 CLFLUSH 再加入条目；版本过期时先清空该槽的跟踪条目，再走未跟踪路径。图中的箭头和分支标签表示校验及访问动作，虚线是局部放大，不是物理拓扑或时间刻度；清空跟踪条目也不等于已逐一刷新所有对象。图不证明命中率、访问延迟或整个 NHCC 区域具有硬件一致性。样本外补充，不计入固定100篇。",
+      "sha256": "f3b457430bd8ecbe95dc5a1a1fba4f728297b2968ab2cf2dbd58acbc2784fe50",
+      "source_pdf_sha256": "40b34fa1dd59b318df3de14a9dc97e355f928618b9fcc96b3a5a7325d89b5ddb",
+      "license_evidence_url": "https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=1",
+      "size_bytes": 143656,
+      "git_blob_sha": "07b17485ac9b095f4e451c8752522c950bc866ab",
+      "source_version": "17-page SOSP 2026 author-hosted PDF, Git commit 0e6058eb31c7321ad89b619a6b7bc3ff02622b8f, blob aa0c709a68468b07bcfb868ceaa3f4b4046976f0; not asserted publisher-byte-identical",
+      "source_git_commit": "0e6058eb31c7321ad89b619a6b7bc3ff02622b8f",
+      "source_git_blob": "aa0c709a68468b07bcfb868ceaa3f4b4046976f0",
+      "crop_box_pdf_points": [
+        53,
+        71,
+        295,
+        177
+      ],
+      "dpi": 504,
+      "review_note": "Exact local PDF SHA-256 and Git blob verified; 17 pages. First-page authors, DOI and CC BY 4.0 visually inspected. Physical p8 F6, caption, section 4.3 and final full crop reviewed. Mechanism only; no experimental results, third-party credit or figure-level license exception identified. All boundaries, branch labels and slot metadata retained; PDF not distributed."
     },
     {
       "id": "sosp-2026-xtra-F3-8a43d513a34f2413",

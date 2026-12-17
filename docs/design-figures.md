@@ -325,6 +325,8 @@ F9 回答执行顺序，F10 回答实现连接；`wait_until` 为假时 F9 保�
 
 *既有原图 · SOSP 2026，17 页作者固定 Git 稿，物理 p5 · CC BY 4.0 · [完整署名、精确版本与裁切说明](../gallery/papers/sosp-2026-xtra.md#f3) · 样本外补充。*
 
+新增 [F6：Shadow Directory 与三类访问分支完整原图](../gallery/papers/sosp-2026-xtra.md#f6)（物理 p8）：用槽布局放大图补足缓存校验条件，不能由容器位置或箭头长度推断硬件拓扑和延迟。
+
 [![XTRA F5：同一事务在主机缓存、目录槽与数据区之间执行、验证和提交](../gallery/assets/sosp-2026-xtra-F5-f074d5f522d8a5eb.png)](../gallery/papers/sosp-2026-xtra.md#f5)
 
 *既有原图 · 同版物理 p6 · CC BY 4.0 · [完整署名、来源与裁切说明](../gallery/papers/sosp-2026-xtra.md#f5)。*

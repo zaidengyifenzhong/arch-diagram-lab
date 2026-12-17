@@ -4,7 +4,7 @@
 
 研究对象：并发与故障语义模型 / XTRA CXL内存池中的分布式事务同步与缓存一致性（SOSP 2026，样本外）
 
-17页作者Git版本，收录F3架构图和F5事务流程图；样本外补充，不计入固定100篇。其余图未因本次收录而获审核。
+17页作者Git版本，收录F3架构图、F5事务流程图和F6惰性一致性分支图；样本外补充，不计入固定100篇。其余图未因本次收录而获审核。
 
 读图练习：锁与版本是否必须跟每条数据放在一起？先在 F3 中找到目录与数据表的位置，再用 §3 解释版本变化怎样同时服务于事务冲突检测和过期缓存识别。不同 CXL 版本下目录同步的实现有区别，不能从图中的共享池推断整个池都具备跨主机硬件缓存一致性。
 
@@ -12,7 +12,7 @@
 
 版本与许可：[精确作者Git文件](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf)，17页，首页可见 CC BY 4.0 与 DOI 10.1145/3830418.3843888。源PDF SHA-256：`40b34fa1dd59b318df3de14a9dc97e355f928618b9fcc96b3a5a7325d89b5ddb`；Git blob：`aa0c709a68468b07bcfb868ceaa3f4b4046976f0`；大小1,666,791字节。已目视检查首页、物理p5、F3图注与§3及最终裁图，未发现本图的第三方署名或许可例外。首页artifact徽章不在裁图内，PDF不随库分发。
 
-读图路径：[F3 资源边界](#f3) → [F5 事务事件](#f5) → [F9 实验的吞吐与P99](../../docs/experimental-figures.md#xtra-f9)。设计路径本身不能证明性能收益。
+读图路径：[F3 资源边界](#f3) → [F5 事务事件](#f5) → [F6 缓存校验分支](#f6) → [F9 实验的吞吐与P99](../../docs/experimental-figures.md#xtra-f9)。设计路径本身不能证明性能收益。
 
 ## F3
 
@@ -49,3 +49,19 @@
 修改说明：Complete Figure 5 cropped from the exact 17-page author Git PDF and rasterized at 288 dpi; all three phases, Host/CXL boundaries, transaction example and symbol legend retained; caption and surrounding prose excluded; no redrawing or recoloring.
 
 源 PDF SHA-256：`40b34fa1dd59b318df3de14a9dc97e355f928618b9fcc96b3a5a7325d89b5ddb`；图 SHA-256：`f074d5f522d8a5ebbb248a0eb5d99efefe19dc2a2258ab97f505c50567dfc7d6`。已目视复核首页、p6 与最终裁图，未发现本图的第三方署名或许可例外。
+
+## F6
+
+**非实验图 · Shadow Directory 槽布局与惰性一致性访问分支**
+
+![XTRA F6：共享 CD 与主机 Shadow Directory，放大单槽并区分已跟踪、未跟踪和过期版本。](../assets/sosp-2026-xtra-F6-f3b457430bd8ecbe.png)
+
+输入是线程对 NHCC 对象的一次访问。先区分共享池中的 Coordination Directory 与主机本地 Shadow Directory，再沿虚线看单个 shadow slot 的展开。§4.3 的前提是先读 CD 槽：槽被锁则中止；版本相同且对象已跟踪时可直接访问，版本相同但未跟踪时先 CLFLUSH 再加入条目；版本过期时先清空该槽的跟踪条目，再走未跟踪路径。图中的箭头和分支标签表示校验及访问动作，虚线是局部放大，不是物理拓扑或时间刻度；清空跟踪条目也不等于已逐一刷新所有对象。图不证明命中率、访问延迟或整个 NHCC 区域具有硬件一致性。样本外补充，不计入固定100篇。
+
+[原文物理 p8 · §4.3](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=8) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [F3：系统边界](#f3) · [F5：事务生命周期](#f5)
+
+画法：先用容器边界标明共享与本地状态，再放大一个槽；把分支条件写在箭头旁，而非让读者仅凭颜色猜动作。F5 给出事务阶段，F6 补足其中缓存校验的分支。
+
+署名：Zhijun Yang, Yu Hua, Ming Zhang, Menglei Chen, Xumin Chen, Aoyang Tong. XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod. SOSP 2026. DOI: https://doi.org/10.1145/3830418.3843888. Copyright 2026 held by the owner/authors. Source: https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf. Version: 17-page SOSP 2026 author-hosted PDF, Git commit 0e6058eb31c7321ad89b619a6b7bc3ff02622b8f, blob aa0c709a68468b07bcfb868ceaa3f4b4046976f0; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from the exact 17-page SOSP 2026 author Git PDF and rasterized at 504 dpi; CXL memory pool, host layers, expanded shadow slot, all three access branches and bit-width labels retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 6 cropped from the exact 17-page SOSP 2026 author Git PDF and rasterized at 504 dpi; CXL memory pool, host layers, expanded shadow slot, all three access branches and bit-width labels retained; caption and prose excluded; no redrawing or recoloring. PNG SHA-256：`f3b457430bd8ecbe95dc5a1a1fba4f728297b2968ab2cf2dbd58acbc2784fe50`。源 PDF SHA-256 与本页精确版本记录一致。

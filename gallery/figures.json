@@ -4537,6 +4537,28 @@
       "source_note": "区分程序起止与 ROI 起止：counter_start、counter_end 用 icount 或 (PC,count) 标记感兴趣区间，用户指定计数器提供测量内容。横向位置是边界示意，不是实测时间比例；结合正文，ROIperf 的计数器监测围绕主线程所在处理器，不能把图读成自动逐一测量全部子线程。 样本外补充，不计入固定100篇或其分类覆盖完成量。"
     },
     {
+      "id": "sosp-2026-xtra-F6-f3b457430bd8ecbe",
+      "asset": "assets/sosp-2026-xtra-F6-f3b457430bd8ecbe.png",
+      "paper_id": "sosp-2026-xtra",
+      "paper_short": "XTRA · SOSP 2026 · 样本外补充",
+      "paper_title": "XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "Shadow Directory 槽布局与惰性一致性访问分支",
+      "category": "非实验图",
+      "pdf_page": 8,
+      "width": 1694,
+      "height": 742,
+      "source_url": "https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=8",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 6 cropped from the exact 17-page SOSP 2026 author Git PDF and rasterized at 504 dpi; CXL memory pool, host layers, expanded shadow slot, all three access branches and bit-width labels retained; caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Zhijun Yang, Yu Hua, Ming Zhang, Menglei Chen, Xumin Chen, Aoyang Tong. XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod. SOSP 2026. DOI: https://doi.org/10.1145/3830418.3843888. Copyright 2026 held by the owner/authors. Source: https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf. Version: 17-page SOSP 2026 author-hosted PDF, Git commit 0e6058eb31c7321ad89b619a6b7bc3ff02622b8f, blob aa0c709a68468b07bcfb868ceaa3f4b4046976f0; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from the exact 17-page SOSP 2026 author Git PDF and rasterized at 504 dpi; CXL memory pool, host layers, expanded shadow slot, all three access branches and bit-width labels retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "XTRA F6：共享 CD 与主机 Shadow Directory，放大单槽并区分已跟踪、未跟踪和过期版本。",
+      "source_note": "输入是线程对 NHCC 对象的一次访问。先区分共享池中的 Coordination Directory 与主机本地 Shadow Directory，再沿虚线看单个 shadow slot 的展开。§4.3 的前提是先读 CD 槽：槽被锁则中止；版本相同且对象已跟踪时可直接访问，版本相同但未跟踪时先 CLFLUSH 再加入条目；版本过期时先清空该槽的跟踪条目，再走未跟踪路径。图中的箭头和分支标签表示校验及访问动作，虚线是局部放大，不是物理拓扑或时间刻度；清空跟踪条目也不等于已逐一刷新所有对象。图不证明命中率、访问延迟或整个 NHCC 区域具有硬件一致性。样本外补充，不计入固定100篇。"
+    },
+    {
       "id": "sosp-2026-xtra-F3-8a43d513a34f2413",
       "asset": "assets/sosp-2026-xtra-F3-8a43d513a34f2413.png",
       "paper_id": "sosp-2026-xtra",
@@ -7129,7 +7151,7 @@
       "primary_object": "并发与故障语义模型",
       "specific_object": "XTRA CXL内存池中的分布式事务同步与缓存一致性（SOSP 2026，样本外）",
       "conditional_design_advice": "先追同步状态与应用数据分别放在哪里，再问版本变化如何被不同机制解释；不要将数据池与目录的硬件能力混为一谈。",
-      "this_paper_figure_sequence": "F3（物理p5）从主机缓存与事务控制追到共享池中的目录和数据区域。 F5（物理p6）展开一次事务的执行、验证与提交。",
+      "this_paper_figure_sequence": "F3（物理p5）从主机缓存与事务控制追到共享池中的目录和数据区域。 F5（物理p6）展开一次事务的执行、验证与提交。 F6（p8）展开主机 shadow slot 与三类惰性一致性访问分支。",
       "source_ambiguity_or_scope": "17页作者Git版本，收录F3架构图和F5事务流程图；样本外补充，不计入固定100篇。其余图未因本次收录而获审核。",
       "source_examples": [
         {
@@ -7145,6 +7167,13 @@
             6
           ],
           "url": "https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=6"
+        },
+        {
+          "figure_id": "F6",
+          "pdf_pages": [
+            8
+          ],
+          "url": "https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=8"
         }
       ]
     },
@@ -7256,5 +7285,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的222个非实验图示条目（220个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／39张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的223个非实验图示条目（221个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／40张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
