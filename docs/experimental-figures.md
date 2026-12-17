@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **53 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **54 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -62,6 +62,7 @@
 | **更多客户端为何不再增加吞吐？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F11.png" alt="HMFS F11：共享目录中 create、delete、stat 随客户端数变化的吞吐" width="260">](../experimental/assets/socc-2025-hmfs-F11.png)<br>[读法](#hmfs-f11) · [署名](../experimental/README.md#hmfs-f11) | 固定服务器配置，改变并发客户端；每客户端文件量固定，总量不固定。 |
 | **大图与批处理小图能混成一个输入条件吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F6.png" alt="Fused3S F6：固定 batch 1024，H100/A30 的相对 kernel 加速比" width="260">](../experimental/assets/ics-2025-fused3s-F6.png)<br>[读法](#fused3s-f6) · [署名](../experimental/README.md#fused3s-f6) | 每组以同一 GPU、同一输入的 DF-GNN_tiling 为参照；不是每请求时延。 |
 | **读写组成改变后，领先方案会换吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F18.png" alt="CREST F18：两种固定偏斜度下扫描写比例的原型吞吐" width="260">](../experimental/assets/asplos-2026-crest-F18.png)<br>[读法](#crest-f18) · [署名](../experimental/README.md#crest-f18) | 横轴从全写走向全读；两个面板纵轴上限不同。 |
+| **横轴变了，曲线还改变了什么？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F14.png" alt="HMFS F14：文件名长度与公共前缀模式，两面板纵轴范围不同" width="260">](../experimental/assets/socc-2025-hmfs-F14.png)<br>[读法](#hmfs-f14) · [署名](../experimental/README.md#hmfs-f14) | 长度用横轴、命名模式用曲线；create/stat 各自读刻度。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -129,6 +130,7 @@
 | 目标速率同时受资源成本和器件频率约束 | 分开标成本与需求量的轴，给限制线注明所属单位 | [ReDON F10(b)：mW 与 kHz](#redon-f10) |
 | 事件被判为有害的比例，而非损失有多大 | 用成对百分比柱比较各工作负载；耗时幅度另画，不能把事件率当减速比 | [PIPM F5 → F4](#pipm-f5) |
 | 相对收益与绝对处理量可能给出不同排序 | 保留原单位柱高，再将倍数标在各自基线组内 | [LDC F11：MOps/s 与组内倍数](#ldc-f11) |
+| 横轴与曲线分别编码两个输入因素 | 用分面区分操作，明示图例参数与各面板刻度 | [HMFS F14：长度与前缀模式](#hmfs-f14) |
 | 同组配置同时报告吞吐与分位时延 | 明示柱／线各对应的纵轴及单位；跨轴高度和交点不具有数值意义 | [XTRA F12：双纵轴与三工作负载](#xtra-f12) |
 | 同图含原型测量与模拟指标 | 分面保留方法、横轴和各自基线；相邻面板不自动构成配对证据 | [LDC F14](#ldc-f14) |
 | 同一配置的平均时延与中位数 | 按负载对齐面板；保留统计量和各自纵轴，不用 P50 代表全部请求 | [CREST F12：Avg 与 P50](#crest-f12) → [F13：固定 240 协调者的 P99/P99.9](#crest-f13) |
@@ -1204,6 +1206,19 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 **数据 → 选图：** 同时关心实际处理量与相对收益时，保留绝对量柱高，再标组内倍数：2.5× 以 YCSB A 的 OrigCache 为分母，2.2× 以 YCSB C 的 OrigCache 为分母。A 的倍数较大，但图中 LDC 的 C 吞吐更高；不能仅按倍数排名绝对吞吐，也不能把不同读写组成视为同一种操作成本。
 
 此图说明这些 NVMe 条件下仍有收益，没有同面板的 SATA 配对，不能单靠它量化换盘收益或把差距归给某一个组件。[机制 F4](../gallery/papers/eurosys-2026-ldc.md#f4)定位逻辑缓存池；[F10](#ldc-f10)另问需要多大缓存才能匹配性能，条件与分母不同。
+
+<a id="hmfs-f14"></a>
+## 原图卡：横轴是长度，曲线还编码命名模式
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![HMFS F14：文件名长度与命名模式对 create/stat 吞吐的影响](../experimental/assets/socc-2025-hmfs-F14.png)](../experimental/assets/socc-2025-hmfs-F14.png)
+
+**14 页 SoCC 2025 作者会议稿，F14 物理 p11，§5.8。** [精确来源、署名与许可](../experimental/README.md#hmfs-f14)。扩展 mdtest 的文件系统实测使用 **144 个客户端**测吞吐；横轴是文件名长度（B），纵轴是操作吞吐（Op/s），不是带宽或单次请求延迟。图例后缀 4／16／64 对应每多少个文件共享公共前缀，不是线程数。
+
+**数据 → 选图：** 输入长度放横轴，系统及命名模式用曲线，create/stat 用分面。两面板单位相同但刻度范围不同，不能直接比较曲线的像素高度；同长度下换一条曲线可能已换了系统或命名模式。
+
+**保留原文口径差异：** 正文称长度扫描固定每 16 个文件共享前缀，但图例同时列出 4／16／64，因此不将整图概括为严格单变量实验。正文把长文件名后的 HMFS 降幅解释为占用更多缓存行；图本身没有缓存行访问测量，不能独立证明此因果或外推未测长度。[F4 元数据布局](../gallery/papers/socc-2025-hmfs.md#f4)帮助定位字段与键，不是本实验的性能证明。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

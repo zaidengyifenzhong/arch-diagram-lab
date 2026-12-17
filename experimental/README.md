@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、53 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、54 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -687,3 +687,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![LDC F11：YCSB A/C 下 OrigCache 与 LDC 的绝对吞吐及组内比值](assets/eurosys-2026-ldc-F11.png)
 
 [原文物理 p11，§5.4](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=11) · [读法](../docs/experimental-figures.md#ldc-f11)。修改：整图以 504 dpi 裁切栅格化，保留两组柱、MOps/s 轴、图例和倍数注记，排除邻图、图注和正文，不重绘、不改色。PNG SHA-256 `613ecbdc49511afb23953c16e883c1495299883e8c72e0719cb1b201ec2a7941`。
+
+<a id="hmfs-f14"></a>
+## HMFS：F14 文件名长度与公共前缀模式
+
+署名：Wenhao Lv, Hao Guo, Qing Wang, Youyou Lu, Jiwu Shu。*Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing*，[DOI 10.1145/3772052.3772237](https://doi.org/10.1145/3772052.3772237)。14 页 SoCC 2025 作者会议稿，沿用清单固定版本。
+
+[精确来源](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf)；1120816 字节，PDF SHA-256 `8ad56c6daa64712f821649fb456ac6c4a371aa8b83dceb910f5112a9b96260b5`。
+
+许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，物理 p1 印刷许可。作者文件系统评估图，未发现第三方转载图像信用或单图许可例外。
+
+![HMFS F14：文件名长度、共享前缀模式与 create/stat 吞吐](assets/socc-2025-hmfs-F14.png)
+
+[原文物理 p11，§5.8](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=11) · [读法](../docs/experimental-figures.md#hmfs-f14)。修改：整图以 432 dpi 裁切栅格化，保留两面板、九项图例、坐标及全部曲线，排除图注与相邻 F13，不重绘、不改色。PNG SHA-256 `2f5003c1952881c87a13618f165714af6bcd3f055b8b03f47925a263a7be12db`。

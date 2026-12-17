@@ -1008,6 +1008,25 @@
       "dpi": 504,
       "license": "CC-BY-4.0",
       "review": "Exact registered 18-page author PDF hash, p1 CC BY 4.0 and authors checked. Physical p11 F11, full page and crop plus section 5.4 reviewed. Complete YCSB A/C groups, absolute MOps/s axis, legends and ratio annotations retained, neighboring F9/F10/F12 and captions excluded. Authors’ Twig-kv evaluation with NVMe, not standalone SSD bandwidth. No figure-level third-party image credit or exception identified; no artifact executed."
+    },
+    {
+      "id": "socc-2025-hmfs-f14",
+      "source_id": "socc-2025-hmfs",
+      "figure": "F14",
+      "physical_page": 11,
+      "asset": "assets/socc-2025-hmfs-F14.png",
+      "sha256": "2f5003c1952881c87a13618f165714af6bcd3f055b8b03f47925a263a7be12db",
+      "width": 1338,
+      "height": 576,
+      "crop_box_pdf_points": [
+        62,
+        207,
+        285,
+        303
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 14-page author proceedings PDF hash and p1 CC BY 4.0 checked. Physical p11 Figure 14, section 5.8, full page and complete crop visually reviewed. Both create/stat panels, nine legend entries, filename-byte axes and distinct Op/s scales retained. Authors own filesystem evaluation; no third-party image credit or figure-level exception identified. Text says length sweep fixes prefix sharing at 16 whereas legend includes 4/16/64; retained and disclosed, not reconciled. No code executed."
     }
   ],
   "sources": {
