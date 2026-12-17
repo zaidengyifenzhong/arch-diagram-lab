@@ -370,6 +370,8 @@ Quartz F3 将 Tile 放在 Chiplet 边界内，并放大显示 PE、Router、Scra
 
 *新增原图 · EuroSys 2026 精确作者稿，物理 p7 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/eurosys-2026-fix.md#f5)*
 
+新增 [F4：目录递归与 Strict/Shallow 依赖原图](../gallery/papers/eurosys-2026-fix.md#f4)（物理 p6）：把“立即要读的信息”和“留给下一步的引用”显式分开；它不是网络传输时间线。
+
 先在图中找 POSIX/C、WASI 和 Fixpoint API 三个接口标注。§4.1.4 说明 Flatware 用 Fixpoint API 实现 WASI 接口，将 Thunk 参数视作 Unix 式文件系统；这是一条软件适配路径，不是芯片资源归属或调用的定时轨迹。图中的 if／fib 也不必经过 CPython 那条路径。
 
 **画法：** 用不同层列出调用方、适配库和运行时，给边界写接口名；需要解释调度与网络工作者时转到[同文 F6](../gallery/papers/eurosys-2026-fix.md#f6)，不要将它们全塞进接口栈。性能证据另看[实验 F8](experimental-figures.md#fix-f8)，不能由层数直接推出耗时或性能收益。

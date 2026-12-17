@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录51篇论文的219个非实验图示条目（217个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／36张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录51篇论文的220个非实验图示条目（218个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／37张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -3898,6 +3898,44 @@
       ],
       "dpi": 240,
       "review_note": "Exact git blob and PDF SHA-256 verified. Page 1 explicitly CC BY 4.0. Full physical pages 3/4, captions, body and final crops visually checked: mechanism only, no third-party credit or material identified; all labels retained. Experimental F2 excluded."
+    },
+    {
+      "id": "eurosys-2026-fix-F4-410a92b0d6dabeda",
+      "asset": "assets/eurosys-2026-fix-F4-410a92b0d6dabeda.png",
+      "paper_id": "eurosys-2026-fix",
+      "paper_short": "Fix · EuroSys 2026 · 样本外补充",
+      "paper_title": "Fix: externalizing network I/O in serverless computing",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "目录递归与立即／后续数据依赖表示",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 1476,
+      "height": 936,
+      "source_url": "https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=6",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 diagram cropped from the exact 16-page EuroSys 2026 author Git PDF and rasterized at 432 dpi; nested Tree representation, selection objects, Strict/Shallow labels and recursive invocation retained; separate Algorithm 3 on the left, caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. Fix: externalizing network I/O in serverless computing. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3769387. Copyright 2026 held by the owner/authors. Source: https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf. Version: 16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 diagram cropped from the exact 16-page EuroSys 2026 author Git PDF and rasterized at 432 dpi; nested Tree representation, selection objects, Strict/Shallow labels and recursive invocation retained; separate Algorithm 3 on the left, caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "Fix F4：嵌套目录 Tree、子目录选择与 Strict/Shallow 依赖的递归调用。",
+      "source_note": "图注及 §3 的目录查找例子：先由路径名和 inode 信息找到 dir0 的索引，再产生下一层 get_file 调用。Strict 声明下一次调用立即需要的 inode 信息，Shallow 保留目录的 TreeRef 供后续使用，而非把目录子项全部作为立即依赖。适合用重复的输入布局、路径缩短和显式依赖标签画递归推进；箭头不是网络包走向或时间刻度，本图也不能量化传输量、内存节省或运行速度。",
+      "sha256": "410a92b0d6dabeda25c3a5182c6e78caeb95e2506a7977aa578b7a18683b450f",
+      "source_pdf_sha256": "e873108d7db61e45fbf9b2510e8aabdd8db100e23edb74645adfe09642486464",
+      "license_evidence_url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=1",
+      "size_bytes": 148213,
+      "git_blob_sha": "f948993e10dde0896c82a6c7d62560d3a464e029",
+      "source_version": "16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c",
+      "source_git_commit": "a9ee71a85c58eb48c635725d2128188649144872",
+      "source_git_blob": "e0850a798517208e74c585615359abaa15a5480c",
+      "crop_box_pdf_points": [
+        304,
+        70,
+        550,
+        226
+      ],
+      "dpi": 432,
+      "review_note": "Exact local PDF SHA-256 and source Git blob verified; 16 pages. First-page authors, DOI and CC BY 4.0 inspected. Physical p6 F4, caption, directory-traversal explanation and full crop visually checked. No result panels, third-party credit or figure-level license exception found; entire diagram retained; separate Algorithm 3 excluded. PDF not distributed."
     },
     {
       "id": "eurosys-2026-fix-F1-3fe29338bdc030bc",

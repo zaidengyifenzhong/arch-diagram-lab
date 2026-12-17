@@ -1,10 +1,10 @@
 # Fix: externalizing network I/O in serverless computing
 
-[返回图集](../README.md) · Fix · EuroSys 2026 · 3张非实验图
+[返回图集](../README.md) · Fix · EuroSys 2026 · 4张非实验图
 
 研究对象：运行时与调度系统 / Fix无服务器计算模型与Fixpoint运行时（样本外补充）
 
-固定100篇样本外补充，不计入样本或其分类覆盖完成量。本页收 F1/F5/F6，实验图另见[独立实验轨](../../docs/experimental-figures.md#fix-f8)。Arca 的 effects 接口与 Fix 的依赖表示可对照阅读，但不是同一实现。
+固定100篇样本外补充，不计入样本或其分类覆盖完成量。本页收 F1/F4/F5/F6，实验图另见[独立实验轨](../../docs/experimental-figures.md#fix-f8)。Arca 的 effects 接口与 Fix 的依赖表示可对照阅读，但不是同一实现。
 
 F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）定位解释这些对象的调度器及网络工作者。
 
@@ -16,7 +16,7 @@ F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）�
 
 ## 图号导航
 
-[F1](#f1) · [F5](#f5) · [F6](#f6)
+[F1](#f1) · [F4](#f4) · [F5](#f5) · [F6](#f6)
 
 ## F1
 
@@ -31,6 +31,20 @@ F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）�
 署名：Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. Fix: externalizing network I/O in serverless computing. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3769387. Copyright 2026 held by the owner/authors. Source: https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf. Version: 16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted PDF and rasterized at 240 dpi; main caption excluded, all diagram boundaries and labels retained; no redrawing. No endorsement implied.
 
 修改说明：Whole figure cropped from the exact author-hosted PDF and rasterized at 240 dpi; main caption excluded, all diagram boundaries and labels retained; no redrawing.
+
+## F4
+
+**非实验图 · 目录递归与立即／后续数据依赖表示**
+
+![Fix F4：嵌套目录 Tree、子目录选择与 Strict/Shallow 依赖的递归调用。](../assets/eurosys-2026-fix-F4-410a92b0d6dabeda.png)
+
+图注及 §3 的目录查找例子：先由路径名和 inode 信息找到 dir0 的索引，再产生下一层 get_file 调用。Strict 声明下一次调用立即需要的 inode 信息，Shallow 保留目录的 TreeRef 供后续使用，而非把目录子项全部作为立即依赖。适合用重复的输入布局、路径缩短和显式依赖标签画递归推进；箭头不是网络包走向或时间刻度，本图也不能量化传输量、内存节省或运行速度。
+
+[原文物理 p6](https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=6) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [F6：运行时组件](#f6)
+
+署名：Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. Fix: externalizing network I/O in serverless computing. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3769387. Copyright 2026 held by the owner/authors. Source: https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf. Version: 16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 diagram cropped from the exact 16-page EuroSys 2026 author Git PDF and rasterized at 432 dpi; nested Tree representation, selection objects, Strict/Shallow labels and recursive invocation retained; separate Algorithm 3 on the left, caption and prose excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 4 diagram cropped from the exact 16-page EuroSys 2026 author Git PDF and rasterized at 432 dpi; nested Tree representation, selection objects, Strict/Shallow labels and recursive invocation retained; separate Algorithm 3 on the left, caption and prose excluded; no redrawing or recoloring. PNG SHA-256：`410a92b0d6dabeda25c3a5182c6e78caeb95e2506a7977aa578b7a18683b450f`。源 PDF SHA-256 与本页精确版本记录一致。
 
 ## F5
 

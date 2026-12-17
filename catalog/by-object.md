@@ -13,7 +13,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 <a id="design-by-object"></a>
 ## 按研究对象直达设计精选
 
-精选 42 张既有原图，不是全库 219 条的完整列表，也不新增覆盖。缩略图打开原图页（含来源许可），图号链接进入精选读法；固定样本与样本外逐项标明。
+精选 42 张既有原图，不是全库 220 条的完整列表，也不新增覆盖。缩略图打开原图页（含来源许可），图号链接进入精选读法；固定样本与样本外逐项标明。
 
 | 研究对象／一张精选预览 | 本类全部精选图卡 |
 |---|---|
@@ -117,7 +117,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **Fix: externalizing network I/O in serverless computing**<br>唯一 ID：`eurosys-2026-fix`<br>16-page EuroSys 2026 author-published proceedings PDF | [F7](../docs/experimental-figures.md#fix-f7) · [F9](../docs/experimental-figures.md#fix-f9) · [F8](../docs/experimental-figures.md#fix-f8) · [F10](../docs/experimental-figures.md#fix-f10) | [F1](../gallery/papers/eurosys-2026-fix.md#f1) · [F5](../gallery/papers/eurosys-2026-fix.md#f5) · [F6](../gallery/papers/eurosys-2026-fix.md#f6) |
+| **Fix: externalizing network I/O in serverless computing**<br>唯一 ID：`eurosys-2026-fix`<br>16-page EuroSys 2026 author-published proceedings PDF | [F7](../docs/experimental-figures.md#fix-f7) · [F9](../docs/experimental-figures.md#fix-f9) · [F8](../docs/experimental-figures.md#fix-f8) · [F10](../docs/experimental-figures.md#fix-f10) | [F1](../gallery/papers/eurosys-2026-fix.md#f1) · [F4](../gallery/papers/eurosys-2026-fix.md#f4) · [F5](../gallery/papers/eurosys-2026-fix.md#f5) · [F6](../gallery/papers/eurosys-2026-fix.md#f6) |
 
 <a id="object-模拟器与仿真平台"></a>
 

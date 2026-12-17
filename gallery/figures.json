@@ -4185,6 +4185,28 @@
       "source_note": "从客户端与元数据分区进入元数据服务器，在展开区域找到 Hash Table 与 Meta Object，对照 F1 的查找和链接结构；再辨认并行 ls、分配器与并发控制。数据服务器承担文件数据，不能把元数据索引当作文件内容存储。 SoCC 2025样本外补充，不计入固定100篇样本或其分类覆盖完成量。"
     },
     {
+      "id": "eurosys-2026-fix-F4-410a92b0d6dabeda",
+      "asset": "assets/eurosys-2026-fix-F4-410a92b0d6dabeda.png",
+      "paper_id": "eurosys-2026-fix",
+      "paper_short": "Fix · EuroSys 2026 · 样本外补充",
+      "paper_title": "Fix: externalizing network I/O in serverless computing",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "目录递归与立即／后续数据依赖表示",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 1476,
+      "height": 936,
+      "source_url": "https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=6",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 diagram cropped from the exact 16-page EuroSys 2026 author Git PDF and rasterized at 432 dpi; nested Tree representation, selection objects, Strict/Shallow labels and recursive invocation retained; separate Algorithm 3 on the left, caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. Fix: externalizing network I/O in serverless computing. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3769387. Copyright 2026 held by the owner/authors. Source: https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf. Version: 16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 diagram cropped from the exact 16-page EuroSys 2026 author Git PDF and rasterized at 432 dpi; nested Tree representation, selection objects, Strict/Shallow labels and recursive invocation retained; separate Algorithm 3 on the left, caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "Fix F4：嵌套目录 Tree、子目录选择与 Strict/Shallow 依赖的递归调用。",
+      "source_note": "图注及 §3 的目录查找例子：先由路径名和 inode 信息找到 dir0 的索引，再产生下一层 get_file 调用。Strict 声明下一次调用立即需要的 inode 信息，Shallow 保留目录的 TreeRef 供后续使用，而非把目录子项全部作为立即依赖。适合用重复的输入布局、路径缩短和显式依赖标签画递归推进；箭头不是网络包走向或时间刻度，本图也不能量化传输量、内存节省或运行速度。"
+    },
+    {
       "id": "eurosys-2026-fix-F1-3fe29338bdc030bc",
       "asset": "assets/eurosys-2026-fix-F1-3fe29338bdc030bc.png",
       "paper_id": "eurosys-2026-fix",
@@ -6877,7 +6899,7 @@
       "primary_object": "运行时与调度系统",
       "specific_object": "Fix无服务器计算模型与Fixpoint运行时（样本外补充）",
       "conditional_design_advice": "先找调用及数据依赖如何表示，再找谁解释这些对象并安排 I/O；区分表示图与运行时结构图，不从箭头推断性能。",
-      "this_paper_figure_sequence": "F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）定位解释这些对象的调度器及网络工作者。 F5（物理p7）补充 POSIX/C、WASI 与 Fixpoint API 的软件接口边界。",
+      "this_paper_figure_sequence": "F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）定位解释这些对象的调度器及网络工作者。 F5（物理p7）补充 POSIX/C、WASI 与 Fixpoint API 的软件接口边界。 F4（p6）用目录递归区分立即和后续数据依赖。",
       "source_ambiguity_or_scope": "固定100篇样本外补充，不计入样本或其分类覆盖完成量。仅收 F1/F5/F6，F7 等实验图不收。Arca 的 effects 接口与 Fix 的依赖表示可对照阅读，但不是同一实现。",
       "source_examples": [
         {
@@ -6900,6 +6922,13 @@
             7
           ],
           "url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=7"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=6"
         }
       ]
     },
@@ -7169,5 +7198,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的219个非实验图示条目（217个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／36张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的220个非实验图示条目（218个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／37张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
