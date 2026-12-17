@@ -50,27 +50,31 @@
 
 ## F4
 
-**非实验图 · 内存块状态转换图**
+**非实验图 · 小对象堆 slab 状态转换图**
 
-![图 4：内存块状态转换图。原论文 Cxlalloc: Safe and Efficient Memory Allocation for a CXL Pod，PDF 第 5 页。](../assets/asplos-2026-cxlalloc-F4-65ce4d6ec2841890.png)
+![图 4：小对象堆中一个 slab 的管理状态转换（slab 含多个可分配块）。原论文 Cxlalloc，PDF 第 5 页。](../assets/asplos-2026-cxlalloc-F4-65ce4d6ec2841890.png)
 
 [原文物理页 5](https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf#page=5) · [许可证 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 署名：Newton Ni, Yan Sun, Zhiting Zhu, Emmett Witchel. Cxlalloc: Safe and Efficient Memory Allocation for a CXL Pod. ASPLOS 2026, Volume 2. DOI: https://doi.org/10.1145/3779212.3790149. Version: Exact frozen author-hosted ACM-layout PDF; publisher equivalence and version date not asserted. Source: https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; captions excluded, all figure content unchanged. No endorsement implied.
 
 修改说明：Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.
+
+读图说明：状态对象是小对象堆中的一个 slab，包含多个可分配块。绿色表示有拥有者，红色表示无拥有者；虚线框表示不在任何空闲链表。Detached 仍有拥有者，因此 full 不等于无拥有者。边标签是操作与转换条件，不是搬运路径或耗时。
 
 ## F5
 
-**非实验图 · 大对象堆类型定义图**
+**非实验图 · 超大对象堆（huge heap）类型定义图**
 
-![图 5：大对象堆类型定义图。原论文 Cxlalloc: Safe and Efficient Memory Allocation for a CXL Pod，PDF 第 5 页。](../assets/asplos-2026-cxlalloc-F5-aee7943812f17cf7.png)
+![图 5：超大对象堆（huge heap）的类型定义。原论文 Cxlalloc，PDF 第 5 页。](../assets/asplos-2026-cxlalloc-F5-aee7943812f17cf7.png)
 
 [原文物理页 5](https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf#page=5) · [许可证 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 署名：Newton Ni, Yan Sun, Zhiting Zhu, Emmett Witchel. Cxlalloc: Safe and Efficient Memory Allocation for a CXL Pod. ASPLOS 2026, Volume 2. DOI: https://doi.org/10.1145/3779212.3790149. Version: Exact frozen author-hosted ACM-layout PDF; publisher equivalence and version date not asserted. Source: https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; captions excluded, all figure content unchanged. No endorsement implied.
 
 修改说明：Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.
+
+读图说明：HugeHeap、HugeGlobal、HugeLocal 与 HugeDesc 是超大对象堆的类型定义；不是另一套基于 slab 的 large heap，也不是状态转换序列。
 
 ## F6
 

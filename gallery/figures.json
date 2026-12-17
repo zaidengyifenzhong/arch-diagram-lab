@@ -852,13 +852,13 @@
       "width": 816
     },
     {
-      "alt_text": "图 4：内存块状态转换图。原论文 Cxlalloc: Safe and Efficient Memory Allocation for a CXL Pod，PDF 第 5 页。",
+      "alt_text": "图 4：小对象堆中一个 slab 的管理状态转换（slab 含多个可分配块）。原论文 Cxlalloc，PDF 第 5 页。",
       "asset": "assets/asplos-2026-cxlalloc-F4-65ce4d6ec2841890.png",
       "attribution": "Newton Ni, Yan Sun, Zhiting Zhu, Emmett Witchel. Cxlalloc: Safe and Efficient Memory Allocation for a CXL Pod. ASPLOS 2026, Volume 2. DOI: https://doi.org/10.1145/3779212.3790149. Version: Exact frozen author-hosted ACM-layout PDF; publisher equivalence and version date not asserted. Source: https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; captions excluded, all figure content unchanged. No endorsement implied.",
       "category": "非实验图",
       "figure_number": 4,
       "figure_title": "图 4",
-      "figure_type": "内存块状态转换图",
+      "figure_type": "小对象堆 slab 状态转换图",
       "height": 264,
       "id": "asplos-2026-cxlalloc-F4-65ce4d6ec2841890",
       "license_name": "CC BY 4.0",
@@ -870,16 +870,17 @@
       "pdf_page": 5,
       "source_page_url": "https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf#page=5",
       "source_url": "https://doi.org/10.1145/3779212.3790149",
-      "width": 720
+      "width": 720,
+      "source_note": "状态对象是小对象堆中的一个 slab，包含多个可分配块。绿色表示有拥有者，红色表示无拥有者；虚线框表示不在任何空闲链表。Detached 仍有拥有者，因此 full 不等于无拥有者。边标签是操作与转换条件，不是搬运路径或耗时。"
     },
     {
-      "alt_text": "图 5：大对象堆类型定义图。原论文 Cxlalloc: Safe and Efficient Memory Allocation for a CXL Pod，PDF 第 5 页。",
+      "alt_text": "图 5：超大对象堆（huge heap）的类型定义。原论文 Cxlalloc，PDF 第 5 页。",
       "asset": "assets/asplos-2026-cxlalloc-F5-aee7943812f17cf7.png",
       "attribution": "Newton Ni, Yan Sun, Zhiting Zhu, Emmett Witchel. Cxlalloc: Safe and Efficient Memory Allocation for a CXL Pod. ASPLOS 2026, Volume 2. DOI: https://doi.org/10.1145/3779212.3790149. Version: Exact frozen author-hosted ACM-layout PDF; publisher equivalence and version date not asserted. Source: https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; captions excluded, all figure content unchanged. No endorsement implied.",
       "category": "非实验图",
       "figure_number": 5,
       "figure_title": "图 5",
-      "figure_type": "大对象堆类型定义图",
+      "figure_type": "超大对象堆（huge heap）类型定义图",
       "height": 491,
       "id": "asplos-2026-cxlalloc-F5-aee7943812f17cf7",
       "license_name": "CC BY 4.0",
@@ -891,7 +892,8 @@
       "pdf_page": 5,
       "source_page_url": "https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf#page=5",
       "source_url": "https://doi.org/10.1145/3779212.3790149",
-      "width": 816
+      "width": 816,
+      "source_note": "HugeHeap、HugeGlobal、HugeLocal 与 HugeDesc 是超大对象堆的类型定义；不是另一套基于 slab 的 large heap，也不是状态转换序列。"
     },
     {
       "alt_text": "图 6：内存原子比较交换时序图。原论文 Cxlalloc: Safe and Efficient Memory Allocation for a CXL Pod，PDF 第 9 页。",

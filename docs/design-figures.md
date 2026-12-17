@@ -71,7 +71,7 @@
 | **字段如何用于跨cell一致性检查？**<br>[<img src="../gallery/assets/asplos-2026-crest-F7-fed5dc9c4c6aac98.png" alt="CREST F7：新旧值混合的冲突与记录头、cell 快照检查" width="240">](../gallery/papers/asplos-2026-crest.md#f7)<br>[CREST F7 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f7) · [读法](#cell-conflict) | **检查所需状态存在哪里？**<br>[<img src="../gallery/assets/asplos-2026-crest-F6-076281c78a2ca002.png" alt="CREST F6：记录头汇集锁与 epoch，cell 保留版本和值" width="240">](../gallery/papers/asplos-2026-crest.md#f6)<br>[CREST F6 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f6) · [与 F7 对读](#cell-conflict) |
 | **同一请求有哪些状态分支？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F6-098feee83088faff.png" alt="vCXLGen F6：从同一初态与 GetM 请求展开不同消息和状态分支" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f6)<br>[vCXLGen F6 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f6) · [读法](#protocol) | **何时真的移动一条缓存线？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F9-1fae487e6e262bc9.png" alt="PIPM F9：目录状态、内存位与条件化缓存线迁移" width="240">](../gallery/papers/asplos-2026-pipm.md#f9)<br>[PIPM F9 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f9) · [读法](#pipm-resource-events) |
 | **目录枚举怎样重叠请求与读取？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F6-3b57a34746c5213a.png" alt="HMFS F6：五种配置的请求、PM 与 DRAM 读取时序" width="240">](../gallery/papers/socc-2025-hmfs.md#f6)<br>[HMFS F6 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f6) · [读法](#directory-listing-timeline) | 同文 F3 定位资源，F6 展开时序；横轴没有实测刻度。 |
-| **内存块满了以后归谁管？**<br>[<img src="../gallery/assets/asplos-2026-cxlalloc-F4-65ce4d6ec2841890.png" alt="Cxlalloc F4：TL sized 按 full 与 remote 条件进入 Detached 或 Disowned" width="240">](../gallery/papers/asplos-2026-cxlalloc.md#f4)<br>[Cxlalloc F4 · 完整图与署名](../gallery/papers/asplos-2026-cxlalloc.md#f4) · [读法](#allocator-lifecycle) | 状态框描述管理状态，边标签同时写触发操作和条件；不是物理搬运路线。 |
+| **slab 满了以后还归谁管？**<br>[<img src="../gallery/assets/asplos-2026-cxlalloc-F4-65ce4d6ec2841890.png" alt="Cxlalloc F4：TL sized 按 full 与 remote 条件进入 Detached 或 Disowned" width="240">](../gallery/papers/asplos-2026-cxlalloc.md#f4)<br>[Cxlalloc F4 · 完整图与署名](../gallery/papers/asplos-2026-cxlalloc.md#f4) · [读法](#allocator-lifecycle) | 状态框描述管理状态，边标签同时写触发操作和条件；不是物理搬运路线。 |
 | **初始尝试失败后，进入哪一批并行补救？**<br>[<img src="../gallery/assets/arxiv-2507.00254v3-bpsf-F4-919d277f6fa24f4c.png" alt="BP-SF F4：初始 BP 成功直接返回，失败后并行探索修改校验子" width="240">](../gallery/papers/hpca-2026-bpsf.md#f4)<br>[BP-SF F4 · 完整图与署名](../gallery/papers/hpca-2026-bpsf.md#f4) · [读法](#success-and-fallback) | 两个判定点界定初始尝试与并行补救；分支长短不表示耗时。 |
 | **同一逻辑树，哪些数组必须存？**<br>[<img src="../gallery/assets/asplos-2026-rteaal-F13-b7a160010e40204d.png" alt="RTeAAL Sim F13：OIM 纤维树与坐标、载荷数组对应" width="240">](../gallery/papers/asplos-2026-rteaal.md#f13)<br>[RTeAAL Sim F13 · 完整图与署名](../gallery/papers/asplos-2026-rteaal.md#f13) · [读法](#logical-tree-to-arrays) | 逻辑层次不等于指针或物理存储层级；红框只标保留数组。 |
 | **创建文件在哪一步提交？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F5-75b2e6c621de6087.png" alt="HMFS F5：插入 Creating 元数据、更新父目录提交、转为 Normal" width="240">](../gallery/papers/socc-2025-hmfs.md#f5)<br>[HMFS F5 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f5) · [读法](#create-commit-boundary) | 操作编号标顺序，指针标引用；不是目录枚举或实测时间线。 |
@@ -451,13 +451,13 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 <a id="allocator-lifecycle"></a>
 ## 17. 生命周期：把触发操作与分支条件写在边上
 
-[![Cxlalloc F4：内存块管理状态与分配、释放条件](../gallery/assets/asplos-2026-cxlalloc-F4-65ce4d6ec2841890.png)](../gallery/papers/asplos-2026-cxlalloc.md#f4)
+[![Cxlalloc F4：小对象堆 slab 的管理状态与分配、释放条件](../gallery/assets/asplos-2026-cxlalloc-F4-65ce4d6ec2841890.png)](../gallery/papers/asplos-2026-cxlalloc.md#f4)
 
 *固定样本既有原图 · 冻结的 ASPLOS 2026 作者排版稿，物理 p5 · CC BY 4.0 · [署名、精确源哈希与裁切说明](../gallery/papers/asplos-2026-cxlalloc.md#f4) · [原文页](https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf#page=5)。不声明与出版社文件字节相同。*
 
-**借鉴画法：** 从 TL sized 出发，两个标有 `alloc, full` 的分支还用 `remote=#block` 与 `remote<#block` 区分去向；把操作与条件并写在边上，让读者能判断为什么进入 Detached 或 Disowned，再沿 `local free, non-full` 找返回路径。
+**借鉴画法：** 绿色／红色分别表示有／无拥有者，虚线框表示不在任何空闲链表；满的 Detached 仍有拥有者。从 TL sized 出发，两个标有 `alloc, full` 的分支还用 `remote=#block` 与 `remote≠#block` 区分去向；把操作与条件并写在边上，让读者能判断为什么进入 Detached 或 Disowned，再沿 `local free, non-full` 找返回路径。
 
-**读图边界：** 这是内存块的管理生命周期，不是每个对象的完整执行轨迹、物理内存拓扑或实测时延；边长、颜色和布局都不能用来比较性能。与[协议消息泳道](#protocol)对照时，先区分状态转换条件和参与者之间的消息顺序。
+**读图边界：** 这是小对象堆中一个 slab（含多个可分配块）的管理生命周期，不是每个对象的完整执行轨迹、物理内存拓扑或实测时延；边长、颜色和布局都不能用来比较性能。与[协议消息泳道](#protocol)对照时，先区分状态转换条件和参与者之间的消息顺序。
 
 [返回缩略图](#browse-state)
 
