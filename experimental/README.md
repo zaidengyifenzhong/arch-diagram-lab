@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、44 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、45 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -570,3 +570,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![Assassyn F15：逐工作负载 CPU IPC 与加速器相对 HLS 加速比](assets/isca-2025-assassyn-F15.png)
 
 [原文物理 p10／Q3；p11／Q5](https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=10) · [读法](../docs/experimental-figures.md#assassyn-f15)。修改：完整 F15 以 432 dpi 裁切栅格化，保留两个面板、坐标、图例、全部工作负载、几何均值及原始柱内数值；包括超过纵轴上限的 kmp 原始标注。排除图注及邻图，不重绘、不改色。PNG SHA-256 `be971355ab498c8bfad43c8a13332be783f64e0f657dcbf72e011af870a0e9f4`。
+
+<a id="looppoint-f9"></a>
+## LoopPoint：F9 理论工作量缩减与实际模拟加速
+
+署名：Alen Sabu, Zhantong Qiu, Harish Patil, Changxi Liu, Wim Heirman, Jason Lowe-Power, Trevor E. Carlson。*Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints*，ACM TACO 23(1), Article 37, March 2026，[DOI 10.1145/3799430](https://doi.org/10.1145/3799430)。25 页扩展版作者稿。
+
+[精确作者 Git PDF](https://github.com/alenks/alenks.github.io/blob/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf)；Git blob `571fa9ff4d9abcd7455bc3fd79555f1ed1fe4a24`，2321166 字节，PDF SHA-256 `3fd534206680a9e1772b708d84bf5e5b2b66e1902150cd1fa9a340eb9e9e36bc`。
+
+许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，首页印刷许可，Copyright 2026 owner/authors。F9 未见单图第三方图片署名或许可例外；核对原页、正文与最终裁图，未运行模拟器。
+
+![LoopPoint F9：串行及并行的实际和理论模拟加速比](assets/taco-2026-looppoint-F9.png)
+
+[原文物理 p18／§7.2](https://github.com/alenks/alenks.github.io/blob/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18) · [读法](../docs/experimental-figures.md#looppoint-f9)。修改：完整 F9 以 576 dpi 裁切栅格化，保留四项图例、对数坐标、所有工作负载及 geomean；排除图注、F8/F10 和正文，不重绘、不改色。PNG SHA-256 `2a70b62642311d9b0d4eb099498a0350d67fd2f49b4bacbd8ae4a8ed707f3ec3`。

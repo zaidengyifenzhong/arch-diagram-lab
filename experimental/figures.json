@@ -837,6 +837,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 16-page author Git PDF SHA-256 and Git blob verified. Page-1 CC BY 4.0, physical p10 F15 and Q3/Q5 on p10/p11 checked. Complete CPU IPC and HLS speedup panels, all workload labels, g-mean groups, legend and original numeric annotations retained; caption and adjacent F14 excluded. No figure-specific third-party credit or license exception found. Target design performance in simulation, not silicon measurements or host simulator throughput. Original kmp bar exceeds plotted 3.0 range; 4.78 annotation retained."
+    },
+    {
+      "id": "taco-2026-looppoint-f9",
+      "source_id": "taco-2026-looppoint",
+      "figure": "F9",
+      "physical_page": 18,
+      "asset": "assets/taco-2026-looppoint-F9.png",
+      "sha256": "2a70b62642311d9b0d4eb099498a0350d67fd2f49b4bacbd8ae4a8ed707f3ec3",
+      "width": 1512,
+      "height": 840,
+      "crop_box_pdf_points": [
+        45,
+        221,
+        234,
+        326
+      ],
+      "dpi": 576,
+      "license": "CC-BY-4.0",
+      "review": "Registered exact 25-page TACO author manuscript SHA-256 and Git blob verified. Page-1 CC BY 4.0, physical p18 F9 and section 7.2 on p18/p19 checked. Complete four-series serial/parallel actual/theoretical legend, logarithmic speedup axis and all workload/geomean labels retained; adjacent F8/F10, caption and prose excluded. No figure-specific third-party credit or license exception found. Simulation acceleration, not target hardware speedup; theoretical is instruction-count reduction and parallel assumes sufficient resources."
     }
   ],
   "sources": {
