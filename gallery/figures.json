@@ -4251,6 +4251,28 @@
       "source_note": "在 Fixpoint 节点中找到作业队列、工作线程内的 Scheduler、用户函数与 Fixpoint API。调度器依据 Fix 语义决定求值所需的 I/O 和计算；运行时存储保存数据，网络工作者连接节点。对照 F1，问显式依赖如何成为平台可检查的对象，而非把结构框理解为实测性能。 样本外补充，不计入固定100篇样本或其分类覆盖完成量。"
     },
     {
+      "id": "ics-2025-fused3s-F1-502c7e88b228d317",
+      "asset": "assets/ics-2025-fused3s-F1-502c7e88b228d317.png",
+      "paper_id": "ics-2025-fused3s",
+      "paper_short": "Fused3S · ICS 2025 · 样本外补充",
+      "paper_title": "Fused3S: Fast Sparse Attention on Tensor Cores",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "稀疏掩码压缩与 BSB 元数据表示",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1960,
+      "height": 1472,
+      "source_url": "https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=4",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from the exact 15-page ICS 2025 conference Git PDF and rasterized at 576 dpi; input matrix, compacted blocks, all three metadata arrays, arrows and red correspondence boxes retained; caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Zitong Li, Aparna Chandramowlishwaran. Fused3S: Fast Sparse Attention on Tensor Cores. ICS 2025. DOI: https://doi.org/10.1145/3721145.3730430. Copyright 2025 held by the owner/authors. Source: https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf. Version: 15-page ICS 2025 PDF in conference repository commit 94c712ec96716e25cdea168e8e1a6e81a16dc547, blob 1ba1d4710ea0c6500912e8eecba36230b1880e72. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact 15-page ICS 2025 conference Git PDF and rasterized at 576 dpi; input matrix, compacted blocks, all three metadata arrays, arrows and red correspondence boxes retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "Fused3S F1：行窗口列压缩、tensor core blocks 与三组 BSB 元数据的对应。",
+      "source_note": "输入是二值稀疏掩码。沿 Compaction 箭头看每个 row window 去掉全零列，再分成 tensor core blocks；下方 tcb_row_offset、col_sparse_to_dense 和 bitmap 保存块定位、列对应和块内非零模式。红框让同一行窗口跨表示可追踪；箭头表示压缩与编码转换，不是物理连线、控制通知或带时钟的流水级。图例采用 4×2 块，正文实际示例为 16×8；未画 GPU 内的数据搬运或同步，也不能据此量化加速。样本外补充，不计入固定100篇。"
+    },
+    {
       "id": "ics-2025-fused3s-F3-7fcdc00083f32567",
       "asset": "assets/ics-2025-fused3s-F3-7fcdc00083f32567.png",
       "paper_id": "ics-2025-fused3s",
@@ -6937,7 +6959,7 @@
       "primary_object": "矩阵与张量计算内核",
       "specific_object": "Fused3S稀疏注意力融合GPU内核（ICS 2025样本外补充）",
       "conditional_design_advice": "先区分跨CTA/SM的工作分配、同一线程块内warp的协作及寄存器布局三个层次，再追踪任务和数据；不要把不同论文的输入和分工视为相同。",
-      "this_paper_figure_sequence": "先看 F2（p6）的线程块间归属，再看 F3/F4 的线程块内 warp 分工与寄存器布局。",
+      "this_paper_figure_sequence": "先看 F2（p6）的线程块间归属，再看 F3/F4 的线程块内 warp 分工与寄存器布局。 F1（p4）先看稀疏掩码怎样压缩并编码为 BSB，再回 F2/F3 的线程块与 warp 分工。",
       "source_ambiguity_or_scope": "ICS 2025样本外补充，仅收F3/F4；不增加固定100篇样本或其分类覆盖完成量。Voltrix是SpMM内核，本篇融合SDDMM、softmax和SpMM，不能据机制图比较性能或假定输入一致。",
       "source_examples": [
         {
@@ -6960,6 +6982,13 @@
             8
           ],
           "url": "https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=8"
+        },
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=4"
         }
       ]
     },
@@ -7198,5 +7227,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的220个非实验图示条目（218个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／37张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的221个非实验图示条目（219个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／38张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录51篇论文的220个非实验图示条目（218个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／37张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录51篇论文的221个非实验图示条目（219个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／38张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -4012,6 +4012,44 @@
       ],
       "dpi": 240,
       "review_note": "Exact git blob and PDF SHA-256 verified. First page explicitly CC BY 4.0. Full physical pages 5/7, captions, body and final crops visually checked: mechanism only, no third-party material or credits identified; full boundaries and labels retained. Experimental figures excluded."
+    },
+    {
+      "id": "ics-2025-fused3s-F1-502c7e88b228d317",
+      "asset": "assets/ics-2025-fused3s-F1-502c7e88b228d317.png",
+      "paper_id": "ics-2025-fused3s",
+      "paper_short": "Fused3S · ICS 2025 · 样本外补充",
+      "paper_title": "Fused3S: Fast Sparse Attention on Tensor Cores",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "稀疏掩码压缩与 BSB 元数据表示",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1960,
+      "height": 1472,
+      "source_url": "https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=4",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from the exact 15-page ICS 2025 conference Git PDF and rasterized at 576 dpi; input matrix, compacted blocks, all three metadata arrays, arrows and red correspondence boxes retained; caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Zitong Li, Aparna Chandramowlishwaran. Fused3S: Fast Sparse Attention on Tensor Cores. ICS 2025. DOI: https://doi.org/10.1145/3721145.3730430. Copyright 2025 held by the owner/authors. Source: https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf. Version: 15-page ICS 2025 PDF in conference repository commit 94c712ec96716e25cdea168e8e1a6e81a16dc547, blob 1ba1d4710ea0c6500912e8eecba36230b1880e72. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact 15-page ICS 2025 conference Git PDF and rasterized at 576 dpi; input matrix, compacted blocks, all three metadata arrays, arrows and red correspondence boxes retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "Fused3S F1：行窗口列压缩、tensor core blocks 与三组 BSB 元数据的对应。",
+      "source_note": "输入是二值稀疏掩码。沿 Compaction 箭头看每个 row window 去掉全零列，再分成 tensor core blocks；下方 tcb_row_offset、col_sparse_to_dense 和 bitmap 保存块定位、列对应和块内非零模式。红框让同一行窗口跨表示可追踪；箭头表示压缩与编码转换，不是物理连线、控制通知或带时钟的流水级。图例采用 4×2 块，正文实际示例为 16×8；未画 GPU 内的数据搬运或同步，也不能据此量化加速。样本外补充，不计入固定100篇。",
+      "sha256": "502c7e88b228d3178b1adaf8ee8f83125f32beab48da05637dcf4ebbaf673477",
+      "source_pdf_sha256": "ae75894a4490a20d41a5d3d6132bb55c20c5dc798acf7ffafffc4dc7796c0ef8",
+      "license_evidence_url": "https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=1",
+      "size_bytes": 244365,
+      "git_blob_sha": "45a36b4a80f0984514d75adaebd63ab49f7dc949",
+      "source_version": "15-page ICS 2025 PDF in conference repository commit 94c712ec96716e25cdea168e8e1a6e81a16dc547, blob 1ba1d4710ea0c6500912e8eecba36230b1880e72",
+      "source_git_commit": "94c712ec96716e25cdea168e8e1a6e81a16dc547",
+      "source_git_blob": "1ba1d4710ea0c6500912e8eecba36230b1880e72",
+      "crop_box_pdf_points": [
+        53,
+        337,
+        298,
+        521
+      ],
+      "dpi": 576,
+      "review_note": "Exact local PDF SHA-256 and Git blob verified; 15 pages. First-page authors, DOI and CC BY 4.0 inspected. Physical p4 Figure 1, caption, section 3.1 and complete crop visually reviewed. BSB authors’ example; cited predecessor formats in prose are not credited image components. No figure-level third-party material, license exception or experimental results identified. Diagram boundaries and metadata retained; PDF not distributed."
     },
     {
       "id": "ics-2025-fused3s-F3-7fcdc00083f32567",

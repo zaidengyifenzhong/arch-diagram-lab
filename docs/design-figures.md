@@ -404,6 +404,8 @@ Quartz F3 将 Tile 放在 Chiplet 边界内，并放大显示 PE、Router、Scra
 
 上排 node-parallel、下排 edge-parallel，颜色表示 thread block 对数据块的归属；多色 Q/O 块表示多个线程块共享。沿 SDDMM → softmax → SpMM 追踪同一行，下面的拆分可能需要跨线程块协调。这里是工作划分而非 GPU 硬件拓扑或实测负载；样本外补充，不计入固定100篇。
 
+先看 [F1：稀疏掩码到 BSB 存储编码的完整原图](../gallery/papers/ics-2025-fused3s.md#f1)（物理 p4）：用红框跨表示保留同一行窗口的对应，压缩箭头不是 GPU 传输或时钟。再看下面的任务归属。
+
 **画法：** 保留同一组算子列和数据标签，用上下两排改变任务归属，让读者看到跨线程块共享出现在哪里。另画 [F3](../gallery/papers/ics-2025-fused3s.md#f3) 才能展开线程块内的 warp；不要把两级分工混成同一种颜色含义。[实验 F7](experimental-figures.md#fused3s-f7) 检查行窗口重排前后的逐 SM 活动时间，本图本身不证明性能收益。
 
 <a id="directory-listing-timeline"></a>

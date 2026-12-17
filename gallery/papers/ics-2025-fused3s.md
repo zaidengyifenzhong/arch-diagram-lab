@@ -1,10 +1,10 @@
 # Fused3S: Fast Sparse Attention on Tensor Cores
 
-[返回图集](../README.md) · Fused3S · ICS 2025 · 3张非实验图
+[返回图集](../README.md) · Fused3S · ICS 2025 · 4张非实验图
 
 研究对象：矩阵与张量计算内核 / Fused3S稀疏注意力融合GPU内核（ICS 2025样本外补充）
 
-ICS 2025样本外补充，收录F2/F3/F4；不增加固定100篇样本或其分类覆盖完成量。Voltrix是SpMM内核，本篇融合SDDMM、softmax和SpMM，不能据机制图比较性能或假定输入一致。
+ICS 2025样本外补充，收录F1/F2/F3/F4；不增加固定100篇样本或其分类覆盖完成量。Voltrix是SpMM内核，本篇融合SDDMM、softmax和SpMM，不能据机制图比较性能或假定输入一致。
 
 先读固定样本 Voltrix F4/F8 的均衡目标与SM分工，再读本篇 F3（物理第7页）的warp分工与 F4（物理第8页）的寄存器布局。
 
@@ -16,7 +16,21 @@ ICS 2025样本外补充，收录F2/F3/F4；不增加固定100篇样本或其分�
 
 ## 图号导航
 
-[F2](#f2) · [F3](#f3) · [F4](#f4)
+[F1](#f1) · [F2](#f2) · [F3](#f3) · [F4](#f4)
+
+## F1
+
+**非实验图 · 稀疏掩码压缩与 BSB 元数据表示**
+
+![Fused3S F1：行窗口列压缩、tensor core blocks 与三组 BSB 元数据的对应。](../assets/ics-2025-fused3s-F1-502c7e88b228d317.png)
+
+输入是二值稀疏掩码。沿 Compaction 箭头看每个 row window 去掉全零列，再分成 tensor core blocks；下方 tcb_row_offset、col_sparse_to_dense 和 bitmap 保存块定位、列对应和块内非零模式。红框让同一行窗口跨表示可追踪；箭头表示压缩与编码转换，不是物理连线、控制通知或带时钟的流水级。图例采用 4×2 块，正文实际示例为 16×8；未画 GPU 内的数据搬运或同步，也不能据此量化加速。样本外补充，不计入固定100篇。
+
+[原文物理 p4](https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=4) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [F2：线程块数据归属](#f2) · [F3：warp 分工](#f3)
+
+署名：Zitong Li, Aparna Chandramowlishwaran. Fused3S: Fast Sparse Attention on Tensor Cores. ICS 2025. DOI: https://doi.org/10.1145/3721145.3730430. Copyright 2025 held by the owner/authors. Source: https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf. Version: 15-page ICS 2025 PDF in conference repository commit 94c712ec96716e25cdea168e8e1a6e81a16dc547, blob 1ba1d4710ea0c6500912e8eecba36230b1880e72. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact 15-page ICS 2025 conference Git PDF and rasterized at 576 dpi; input matrix, compacted blocks, all three metadata arrays, arrows and red correspondence boxes retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 1 cropped from the exact 15-page ICS 2025 conference Git PDF and rasterized at 576 dpi; input matrix, compacted blocks, all three metadata arrays, arrows and red correspondence boxes retained; caption and prose excluded; no redrawing or recoloring. PNG SHA-256：`502c7e88b228d3178b1adaf8ee8f83125f32beab48da05637dcf4ebbaf673477`。源 PDF SHA-256 与本页精确版本记录一致。
 
 ## F2
 
