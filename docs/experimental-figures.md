@@ -282,7 +282,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 **可复用建议：** 对同一横轴并列画“端到端性能”和“局部时间占比”，保持 GPU、数据集、维度与方法对应；显式编码失败原因。跨 GPU 的归一化基线各自重新定义，不能用同样的柱高推断相同绝对运行时间。该图支持本配置的比较，不是所有模型或数据集的一般保证；实验未在本项目复现。
 
-**编号与可运行范围：** 同一作者提交的 [README「Reproduce Figure 7」](https://github.com/HPCForge/Fused3S/blob/65d43a9cf212d6f18d8931de8e1c66a728756d7d/README.md#L112-L116) 指向 Graph Transformer；正式稿对应主题是本图 F8（p13），不是上一张逐 SM 的 F7。该提交未包含所写路径 `baselines/graphtransformer/eval.py`，因此此入口不能证明完整复现实验可直接运行。
+**编号与可运行范围：** 同一作者提交的 [README「Reproduce Figure 7」](https://github.com/HPCForge/Fused3S/blob/65d43a9cf212d6f18d8931de8e1c66a728756d7d/README.md#L112-L116) 指向 Graph Transformer；正式稿对应主题是本图 F8（p13），不是上一张逐 SM 的 F7。该路径属于 [Graph Transformer 子模块](https://github.com/zli96/graphtransformer/tree/1ff9bc27b32ffedab42ef1f8282b62d3630b21c9)，不能按主仓库未展开的文件列表判为缺失；这里只确认 README 的指向，未核验子模块的完整运行条件。
 
 <a id="pipm-f13"></a>
 ## 原图卡：分配了多少，实际迁移了多少？
