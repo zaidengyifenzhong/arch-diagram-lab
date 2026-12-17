@@ -87,3 +87,19 @@ F10 展示生成的 SystemVerilog RTL：stage 执行逻辑配合事件计数器�
 署名：Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from the exact 16-page ISCA 2025 author Git PDF and rasterized at 360 dpi; panels a–d including the generalized FIFO boundary, code, event trace and waveform retained; caption, neighboring Figure 3 and prose excluded; no redrawing or recoloring. No endorsement implied.
 
 修改说明：Complete Figure 2 cropped from the exact 16-page ISCA 2025 author Git PDF and rasterized at 360 dpi; panels a–d including the generalized FIFO boundary, code, event trace and waveform retained; caption, neighboring Figure 3 and prose excluded; no redrawing or recoloring. PNG SHA-256：`f8f1595bc593dab52d3222a9ad743812747d6b9fc3ae39721fc8b6505b958468`。源 PDF SHA-256 与本页精确版本记录一致。
+
+## F7
+
+**非实验图 · 阶段调用的时序变换与 FIFO 降低**
+
+![Assassyn F7：inc/adder 代码经有效性等待、bind 与 FIFO push/pop、事件订阅的编译变换。](../assets/isca-2025-assassyn-F7-93b62c9d8ab8083d.png)
+
+输入是 (a) 的 inc/adder 阶段代码。左支 (b.1) 为 adder 加入操作数有效性检查与 wait_until，(b.2) 展开 FIFO pop；右支 (c.1) 把调用拆成 bind，(c.2) 再展开 FIFO push 与事件订阅。§4.2–4.3 说明编译器隐藏输入到达时序与阶段缓冲的实现细节；粗箭头标 transform/lower，表示编译改写，不是硬件数据线、消息发送或每箭头一个时钟周期。图中代码是原文示例，保留变量与省略注记，不当作已经运行的工件；最终硬件结构另看 F10。样本外补充，不计入固定100篇。
+
+画法：对同一个小例子并列展开生产者和消费者，给改写箭头命名，并高亮新增等待；阶段激活的运行次序另画，不能从这张编译图读吞吐或延迟。
+
+[F3 工具总览](#f3) → 本图编译变换 → [F9 软件调度](#f9)／[F10 RTL 支持结构](#f10)。[原文物理 p7，§4.2–4.3](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+署名：Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 7 cropped from the exact 16-page ISCA 2025 author PDF and rasterized at 360 dpi; all five code panels, transformation arrows, labels and annotations retained; adjacent Figure 8, caption and prose excluded; no redrawing or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 7 cropped from the exact 16-page ISCA 2025 author PDF and rasterized at 360 dpi; all five code panels, transformation arrows, labels and annotations retained; adjacent Figure 8, caption and prose excluded; no redrawing or recoloring. PNG SHA-256：`93b62c9d8ab8083d36f856878b5ff93bf00907f0c6ba4362892848ff29d67a9c`。

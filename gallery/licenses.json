@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录51篇论文的226个非实验图示条目（224个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／43张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录51篇论文的227个非实验图示条目（225个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／44张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -5342,6 +5342,44 @@
       ],
       "dpi": 432,
       "review_note": "Exact 20-page author PDF SHA-256 matched registered source; p1 CC BY 4.0 and authors checked. Physical p10 F8 and sections 8.2–8.3 p10–11 reviewed, full page and crop visually inspected. Nonexperimental model abstraction diagram; no third-party image credit or figure-level exception identified. No adjacent F9 or prose included. PDF not distributed."
+    },
+    {
+      "id": "isca-2025-assassyn-F7-93b62c9d8ab8083d",
+      "asset": "assets/isca-2025-assassyn-F7-93b62c9d8ab8083d.png",
+      "paper_id": "isca-2025-assassyn",
+      "paper_short": "Assassyn · ISCA 2025",
+      "paper_title": "Assassyn: A Unified Abstraction for Architectural Simulation and Implementation",
+      "figure_number": 7,
+      "figure_title": "图 7",
+      "figure_type": "阶段调用的时序变换与 FIFO 降低",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 1200,
+      "height": 1000,
+      "source_url": "https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=7",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 7 cropped from the exact 16-page ISCA 2025 author PDF and rasterized at 360 dpi; all five code panels, transformation arrows, labels and annotations retained; adjacent Figure 8, caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 7 cropped from the exact 16-page ISCA 2025 author PDF and rasterized at 360 dpi; all five code panels, transformation arrows, labels and annotations retained; adjacent Figure 8, caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "Assassyn F7：inc/adder 代码经有效性等待、bind 与 FIFO push/pop、事件订阅的编译变换。",
+      "source_note": "输入是 (a) 的 inc/adder 阶段代码。左支 (b.1) 为 adder 加入操作数有效性检查与 wait_until，(b.2) 展开 FIFO pop；右支 (c.1) 把调用拆成 bind，(c.2) 再展开 FIFO push 与事件订阅。§4.2–4.3 说明编译器隐藏输入到达时序与阶段缓冲的实现细节；粗箭头标 transform/lower，表示编译改写，不是硬件数据线、消息发送或每箭头一个时钟周期。图中代码是原文示例，保留变量与省略注记，不当作已经运行的工件；最终硬件结构另看 F10。样本外补充，不计入固定100篇。",
+      "sha256": "93b62c9d8ab8083d36f856878b5ff93bf00907f0c6ba4362892848ff29d67a9c",
+      "source_pdf_sha256": "25f4c9c011703b3bcb557a231860bedb3d9aa4c930fbe0530c7df598e0a66ee2",
+      "license_evidence_url": "https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=1",
+      "size_bytes": 151021,
+      "git_blob_sha": "1e1dd565bc4b97ec197820dfea78ffd07b2bed6b",
+      "source_version": "16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c",
+      "source_git_commit": "2b510990e04d5a7ba213af6c21049b303869dd56",
+      "source_git_blob": "8623bdf88f94c8b9584042b4c60eb7fd713d5f9c",
+      "crop_box_pdf_points": [
+        55,
+        84,
+        295,
+        284
+      ],
+      "dpi": 360,
+      "review_note": "Exact 16-page author PDF SHA-256 matched registered source; p1 CC BY 4.0 and authors checked. Physical p7 Figure 7 and sections 4.2–4.3 reviewed; full page and crop visually inspected. All five panels retained. Compiler transformation illustration only; no experimental results or figure-level third-party image credit/exception identified. Original pseudo-code and omitted wait annotation retained, not executed."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."
