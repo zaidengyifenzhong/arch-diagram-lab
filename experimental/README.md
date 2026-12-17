@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、43 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、44 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -557,3 +557,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![ReDON F8：相位与强度自调制候选函数的训练及测试准确率](assets/todaes-2026-redon-F8.png)
 
 [原文物理 p10／§4.2.2](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=10) · [读法](../docs/experimental-figures.md#redon-f8)。修改：完整 F8 以 432 dpi 裁切栅格化，保留两面板、函数标签、复杂度箭头、突出显示、全部坐标和图例；排除图注及正文，不重绘、不改色。PNG SHA-256 `45bc753586bd667eb73f410d62a5b40a45e4690c0b37ed6039949da3ee35adbe`。
+
+<a id="assassyn-f15"></a>
+## Assassyn：F15 汇总相近不等于逐项对齐
+
+署名：Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini。*Assassyn: A Unified Abstraction for Architectural Simulation and Implementation*，ISCA 2025，[DOI 10.1145/3695053.3731004](https://doi.org/10.1145/3695053.3731004)。16 页作者 Git 会议稿。
+
+[精确作者 Git PDF](https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf)；Git blob `8623bdf88f94c8b9584042b4c60eb7fd713d5f9c`，4179633 字节，PDF SHA-256 `25f4c9c011703b3bcb557a231860bedb3d9aa4c930fbe0530c7df598e0a66ee2`。
+
+许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，首页印刷许可，Copyright 2025 owner/authors。F15 未见单图第三方图片署名或许可例外；核对原页、正文和裁图，未运行作者代码。
+
+![Assassyn F15：逐工作负载 CPU IPC 与加速器相对 HLS 加速比](assets/isca-2025-assassyn-F15.png)
+
+[原文物理 p10／Q3；p11／Q5](https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=10) · [读法](../docs/experimental-figures.md#assassyn-f15)。修改：完整 F15 以 432 dpi 裁切栅格化，保留两个面板、坐标、图例、全部工作负载、几何均值及原始柱内数值；包括超过纵轴上限的 kmp 原始标注。排除图注及邻图，不重绘、不改色。PNG SHA-256 `be971355ab498c8bfad43c8a13332be783f64e0f657dcbf72e011af870a0e9f4`。

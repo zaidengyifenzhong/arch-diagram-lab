@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **43 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **44 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -36,6 +36,7 @@
 | **同一负载，误差怎样配对？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F5.png" alt="LoopPoint F5：两个核模型下的绝对百分比误差" width="260">](../experimental/assets/taco-2026-looppoint-F5.png)<br>[读法](#looppoint-f5) · [署名](../experimental/README.md#f5) | **三个指标为何用不同单位？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F8.png" alt="LoopPoint F8：周期百分比误差与 MPKI 绝对差" width="260">](../experimental/assets/taco-2026-looppoint-F8.png)<br>[读法](#looppoint-f8) · [署名](../experimental/README.md#f8) |
 | **误差与模拟加速能否互相替代？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F11.png" alt="LoopPoint F11：预测误差、串行与并行指令缩减加速三个面板" width="260">](../experimental/assets/taco-2026-looppoint-F11.png)<br>[读法](#looppoint-f11) · [署名](../experimental/README.md#looppoint-f11) | **模拟与真机验证，比较的是哪种误差？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F12.png" alt="LoopPoint F12：模拟与 Broadwell、Skylake 上的 ROI 抽样预测误差" width="260">](../experimental/assets/taco-2026-looppoint-F12.png)<br>[读法](#looppoint-f12) · [署名](../experimental/README.md#looppoint-f12) |
 | **输出曲线是否贴近目标函数？**<br>[<img src="../experimental/assets/todaes-2026-redon-F4.png" alt="ReDON F4：四种激活函数拟合曲线与两种模拟设置" width="260">](../experimental/assets/todaes-2026-redon-F4.png)<br>[读法](#redon-f4) · [署名](../experimental/README.md#redon-f4) | 共享输入坐标比较目标与拟合输出；不是实测预测校准或 CDF。 |
+| **汇总接近，逐项也对齐吗？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F15.png" alt="Assassyn F15：逐工作负载 IPC 与几何均值，另列加速器相对 HLS 的加速比" width="260">](../experimental/assets/isca-2025-assassyn-F15.png)<br>[读法](#assassyn-f15) · [署名](../experimental/README.md#assassyn-f15) | 配对看同一工作负载；均值接近不等于模拟行为一致，更不是硅片验证。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
 
@@ -145,6 +146,7 @@
 | 覆盖、吞吐、命中与读写时延 | 中间指标和结果怎样对照？各面板保留分母与条件 | [LDC F8：混合读写](#ldc-f8) |
 | 同单位但系统边界不同的参考值 | 分组柱保留原单位，并显式标出本地／分布式条件；不能直接相减归因 | [HMFS F8：平均元数据延迟](#hmfs-f8) |
 | 每个模型候选的训练与测试准确率 | 配对横条避免只显示训练结果；按候选名称对齐不同面板，明示截断坐标 | [ReDON F8：训练／测试](#redon-f8) |
+| 每个工作负载的模型与参考结果，以及一个汇总值 | 保留逐项配对，检查偏差是否相互抵消；面板换指标须另标单位 | [Assassyn F15：IPC 与几何均值](#assassyn-f15) |
 | 同一操作在多种输入规模下的时延与优化配置 | 如何读不同轴范围和超轴标注？分面后仍须统一单位 | [HMFS F10：目录枚举](#hmfs-f10) |
 | 不同访问条件下的吞吐与 P99 | 是否同时改善？同条件配对，分位数不等于完整分布 | [XTRA F9：事务负载敏感性](#xtra-f9) |
 
@@ -681,6 +683,19 @@ README 说明 `summary.csv` 每行是成功配置的吞吐与 P50/P99（分别�
 **画法：** 若要解释成本集中在哪类事务，可用这种累积量堆叠并明确参照；若要问“多少请求在某阈值内”，须另画频数或 CDF，不能只改纵轴标题。协议原因还需结合正文的状态、消息与独立分析；可回 [F4/F6 消息时序与状态分支](design-figures.md#protocol)，不能仅由堆叠柱证明某条消息是唯一原因。
 
 </details>
+
+<a id="assassyn-f15"></a>
+## 原图卡：汇总接近，逐项也对齐吗？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![Assassyn F15：CPU 的逐工作负载 IPC 与加速器相对 HLS 的加速比](../experimental/assets/isca-2025-assassyn-F15.png)](../experimental/assets/isca-2025-assassyn-F15.png)
+
+**Assassyn，16 页 ISCA 2025 作者稿，F15，物理 p10，Q3；对齐分析见 p11 Q5。** [精确来源、署名与许可](../experimental/README.md#assassyn-f15)。左面板纵轴是目标 CPU 的 Instructions per Cycle，按六个工作负载配对 sodor、gem5、ours，末组 g-mean 是汇总，不是第七个运行样本。正文配置 gem5 为最小化的顺序单发射、单周期访存 CPU；Sodor 与 ours 也非逐项完全相同的设计，作者指出分支预测差异。
+
+**数据 → 选图：** 比较模型与参考时保留逐工作负载柱，不能只给几何均值。gem5 在部分任务较高、部分较低，汇总接近不能证明行为对齐；具体原因来自正文的执行轨迹分析，柱图本身不能定位流水线错误。这里不是硅片实测。作者另报告生成 Rust 仿真器与对应 RTL 仿真的周期数一致，那项结论也不能由这组三系统柱直接推出。
+
+右面板是各加速器相对 HLS 的速度比，不是 IPC；kmp 的 4.78 标注超过 3.0 轴顶，保留原图，不把顶端读成 3 倍。它比较不同实现的目标性能，不能与左面板作同单位误差计算。若关心宿主每秒能模拟多少周期，转看 [F16](#assassyn-f16)；[机制 F9](../gallery/papers/isca-2025-assassyn.md#f9)解释生成仿真器的阶段执行与提交。
 
 <a id="assassyn-f16"></a>
 ## 原图卡：工具每秒模拟多少目标周期？

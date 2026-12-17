@@ -818,6 +818,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 18-page author-hosted TODAES manuscript SHA-256 and Git blob matched. Page-1 authors/DOI/CC BY 4.0, physical p10 Figure 8, caption and section 4.2.2 checked. Complete phase/intensity panels, all function labels, complexity arrows, highlighted rows, 70%-100% axes and shared train/test legend retained; caption/prose excluded. No figure-specific third-party image credit or license exception found. Model classification evaluation, not hardware timing or energy measurement; no run-to-run dispersion specified."
+    },
+    {
+      "id": "isca-2025-assassyn-f15",
+      "source_id": "isca-2025-assassyn",
+      "figure": "F15",
+      "physical_page": 10,
+      "asset": "assets/isca-2025-assassyn-F15.png",
+      "sha256": "be971355ab498c8bfad43c8a13332be783f64e0f657dcbf72e011af870a0e9f4",
+      "width": 1464,
+      "height": 774,
+      "crop_box_pdf_points": [
+        316,
+        378,
+        560,
+        507
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 16-page author Git PDF SHA-256 and Git blob verified. Page-1 CC BY 4.0, physical p10 F15 and Q3/Q5 on p10/p11 checked. Complete CPU IPC and HLS speedup panels, all workload labels, g-mean groups, legend and original numeric annotations retained; caption and adjacent F14 excluded. No figure-specific third-party credit or license exception found. Target design performance in simulation, not silicon measurements or host simulator throughput. Original kmp bar exceeds plotted 3.0 range; 4.78 annotation retained."
     }
   ],
   "sources": {
