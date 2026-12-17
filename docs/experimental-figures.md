@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **40 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **41 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -47,6 +47,7 @@
 | 原图与读法 | 原图与读法 |
 |---|---|
 | **带宽变化，收益怎样变化？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F15.png" alt="PIPM F15：三档带宽下归一化 IPC" width="260">](../experimental/assets/asplos-2026-pipm-F15.png)<br>[读法](#pipm-f15) · [署名](../experimental/README.md#pipm-f15) | **有限容量离理想缓存还有多远？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F16.png" alt="PIPM F16：三档本地重映射缓存相对无限容量的性能" width="260">](../experimental/assets/asplos-2026-pipm-F16.png)<br>[读法](#pipm-f16) · [署名](../experimental/README.md#pipm-f16) |
+| **副本更多，总缓存也更多吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F9.png" alt="LDC F9：固定每副本缓存比例的 3/5 副本吞吐比较" width="260">](../experimental/assets/eurosys-2026-ldc-F9.png)<br>[读法](#ldc-f9) · [署名](../experimental/README.md#ldc-f9) | 每副本缓存固定为数据集的 20%，不是固定集群缓存总量；柱顶倍率各除以本系统的 3 副本结果。 |
 | **达到相同吞吐，需要多少缓存？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F10.png" alt="LDC F10：OrigCache 容量曲线与 LDC 固定容量的吞吐目标" width="260">](../experimental/assets/eurosys-2026-ldc-F10.png)<br>[读法](#ldc-f10) · [署名](../experimental/README.md#ldc-f10) | **扩服务器，还是扩数据量？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F9.png" alt="HMFS F9：服务器数量与文件总量两种扩展性" width="260">](../experimental/assets/socc-2025-hmfs-F9.png)<br>[读法](#hmfs-f9) · [署名](../experimental/README.md#hmfs-f9) |
 | **吞吐与 P99 怎样同时变化？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F9.png" alt="XTRA F9：三个工作负载条件扫描下的吞吐和 P99" width="260">](../experimental/assets/sosp-2026-xtra-F9.png)<br>[读法](#xtra-f9) · [署名](../experimental/README.md#xtra-f9) | **绝对耗时下降，比值也一定下降吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F9.png" alt="Fix F9：同一扇出扫描的对数执行时间和相对 Fixpoint 的 slowdown" width="260">](../experimental/assets/eurosys-2026-fix-F9.png)<br>[读法](#fix-f9) · [署名](../experimental/README.md#fix-f9) |
 | **增加主机，吞吐为何反而下降？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F10.png" alt="XTRA F10：主机与总数据量同时增加的吞吐曲线" width="260">](../experimental/assets/sosp-2026-xtra-F10.png)<br>[读法](#xtra-f10) · [署名](../experimental/README.md#xtra-f10) | 分清每主机固定数据量与固定总负载；不外推未测规模。 |
@@ -133,6 +134,7 @@
 | 同一总时延中的各阶段耗时 | 时间花在哪里？同口径可加的部分堆叠 | [CREST F14：时延分解](#crest-f14) |
 | 同一系统移除一个组件的配置对照 | 固定负载与总资源，说明移除如何改变行为及资源划分 | [LDC F8：tiny queue 对照](#component-controls) |
 | 逐步加入机制后的配置结果 | 哪一步改变结果？明确累加配置，勿称独立消融 | [CREST F15：因素分析](#crest-f15) |
+| 固定每节点资源、改变节点数 | 总资源也在增长吗？分开绝对量和各自基线倍率 | [LDC F9：副本数与总缓存](#ldc-f9) |
 | 每个 SM 的活动时间 | 工作分配是否均衡？保留实例编号逐项比较 | [Fused3S F7：逐 SM 对照](#fused3s-f7) |
 | 端到端比值与局部时间占比 | 局部变快为何不等于整体变快？分开分母和 OOM | [Fused3S F8：整体与局部](#fused3s-f8) |
 | 同一输入参数扫描的绝对时间与逐点比值 | 参照是否随输入变化？绝对量与比值成对保留 | [Fix F9：树扇出与 slowdown](#fix-f9) |
@@ -437,6 +439,19 @@ Exp#5 明确 localized execution 与 parallel commits 为正确性必须一起�
 纵轴从 0.5 开始，标出的 0.5→0.8 跨度大于 0.8→0.9，不能按印刷刻度标签的个数或从图底起的柱长算百分比。复用这种图形时，应明确理想基线与截断轴；若问题是“还损失多少”，可另用文字报告距 1 的差值，避免将柱长误当性能本身。此图也不是请求时延分布。
 
 </details>
+
+<a id="ldc-f9"></a>
+## 原图卡：扩副本时，什么资源也跟着增加？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![LDC F9：OrigCache 与 LDC 的 3/5 副本吞吐及各自增长倍率](../experimental/assets/eurosys-2026-ldc-F9.png)](../experimental/assets/eurosys-2026-ldc-F9.png)
+
+**LDC，18 页 EuroSys 2026 作者稿，F9，物理 p11，§5.3.1。** [精确来源、署名与许可](../experimental/README.md#ldc-f9)。Twig-kv 系统测量，均匀只读负载；横轴是 OrigCache／LDC，图例区分 3／5 副本，纵轴为吞吐 MOps/s。数据集不随本图副本数变化，每副本缓存固定为数据集的 20%，因此增加副本也增加集群缓存总量。
+
+**数据 → 选图：** 用分组柱同时保留吞吐绝对量与副本配置；柱顶 1.3×／3.3× 分别相对各自系统的 3 副本结果，不是两系统之间的倍率。它回答这一资源配置下扩副本带来的结果，不能单独拆出并行度与缓存容量的贡献，也不能外推更多副本或称为固定总缓存的扩展效率。
+
+[机制 F4](../gallery/papers/eurosys-2026-ldc.md#f4)解释逻辑缓存池；[实验 F10](#ldc-f10)则固定 5 副本扫描每副本缓存，负载也不同，不能把两图当成同一控制实验。
 
 <a id="ldc-f10"></a>
 ## 原图卡：达到相同吞吐，需要多大缓存？

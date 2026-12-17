@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、40 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、41 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -518,3 +518,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 [原文物理 p9](https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=9) · [读图卡](../docs/experimental-figures.md#assassyn-f11)
 
 ![Assassyn F11 完整实验图](assets/isca-2025-assassyn-F11.png)
+
+<a id="ldc-f9"></a>
+## LDC：F9 副本扩展与缓存总量
+
+署名：Kiran Hombal, Henry Zhu, Shreesha G. Bhat, Neil Kaushikkar, Ramnatthan Alagappan, Aishwarya Ganesan。*A Logically Disaggregated Cache for Replicated Storage Systems*，EuroSys 2026，[DOI 10.1145/3767295.3803608](https://doi.org/10.1145/3767295.3803608)。18 页作者发布的正式排版稿。
+
+[精确作者 Git PDF](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf)；Git blob `237975d1776e471c120c094009c3327fb0bd253c`，1314150 字节，PDF SHA-256 `0c18f5368823618b8bab286120632092092080fc047d8675863add7538c4b01d`。
+
+许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，首页印刷许可，Copyright 2026 owner/authors。F9 未见单图第三方署名或许可例外；引用系统方法不等于复制外部图片。来源、整页及裁图逐项核对，未运行论文实验。
+
+![LDC F9：3 与 5 副本在每副本缓存固定为数据集 20% 时的吞吐](assets/eurosys-2026-ldc-F9.png)
+
+[原文物理 p11／§5.3.1](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=11) · [读法](../docs/experimental-figures.md#ldc-f9)。修改：完整 F9 以 576 dpi 裁切栅格化，保留坐标、图例、四根柱和比值标注，排除图注、邻图 F10 和正文；不重绘、不改色。PNG SHA-256 `d6b032b9b3938fa1cfe4f2aca061521ed416a6181c5142d1392787d5df47f65b`。

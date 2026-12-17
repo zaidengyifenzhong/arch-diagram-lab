@@ -761,6 +761,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact local 16-page author Git PDF hash matched. P1 CC BY 4.0, DOI and eleven authors rechecked; physical p9 F11 full page and section 6, p10 Q2 inspected. Both panels, all absolute LoC labels, hatches, legend and differing percent axes retained. Tables, caption and prose excluded. No figure-specific third-party image credit or exception found; reference implementation code counts are author evaluation data, not reproduced third-party figures. cloc-based counts with manual functional categories and stated common-module exclusions, not developer-time measurements. Final crop visually checked."
+    },
+    {
+      "id": "eurosys-2026-ldc-f9",
+      "source_id": "eurosys-2026-ldc",
+      "figure": "F9",
+      "physical_page": 11,
+      "asset": "assets/eurosys-2026-ldc-F9.png",
+      "sha256": "d6b032b9b3938fa1cfe4f2aca061521ed416a6181c5142d1392787d5df47f65b",
+      "width": 832,
+      "height": 560,
+      "crop_box_pdf_points": [
+        320,
+        70,
+        424,
+        140
+      ],
+      "dpi": 576,
+      "license": "CC-BY-4.0",
+      "review": "Exact local 18-page author PDF SHA-256 matched the registered source. Printed page-1 CC BY 4.0 and physical p11 Figure 9 with section 5.3.1 checked. Complete plot, axis units, both replica-count legend entries and all ratio annotations retained; adjacent F10, caption and prose excluded. No figure-specific third-party credit or license exception found. Hardware system measurement, not simulation; fixed per-replica cache fraction, not fixed aggregate cache."
     }
   ],
   "sources": {
