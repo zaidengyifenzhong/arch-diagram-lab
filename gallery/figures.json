@@ -4581,6 +4581,28 @@
       "source_note": "F5(a) 把调制平面的像素划为组，组内共享 Ψ 的系数；F5(b) 则让多个被调制层共享系数，区别空间组内共享与跨层共享。结合 §3.4，练习：两种共享分别减少哪一个维度上的独立参数？底部参数表达式是结构计数，不是性能实测，也不说明所有共享设置效果相同。 样本外补充，不计入固定100篇覆盖。"
     },
     {
+      "id": "asplos-2026-pipm-F1-fd20fca07ac1a5b5",
+      "asset": "assets/asplos-2026-pipm-F1-fd20fca07ac1a5b5.png",
+      "paper_id": "asplos-2026-pipm",
+      "paper_short": "PIPM · ASPLOS 2026 · 样本外补充",
+      "paper_title": "PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "多主机CXL共享内存的目标硬件边界",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 990,
+      "height": 385,
+      "source_url": "https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=2",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from the exact 16-page author PDF and rasterized at 360 dpi; all host layers, local/shared DRAM boundaries, controllers and CXL-link label retained; caption and surrounding prose excluded; no redrawing or recoloring.",
+      "attribution": "Gangqi Huang, Heiner Litz, and Yuanchao Xu. PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790203. Copyright 2026 held by the owner/author(s). Source: https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf. Version: 16-page author-hosted ASPLOS 2026 conference-layout PDF, Git commit 5cc00b78573fa90cf6e87abdd66969aadda36d8d, blob 0613485dc778d47325872ccf5c4749283fbc7060; publisher-byte identity not independently asserted. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact 16-page author PDF and rasterized at 360 dpi; all host layers, local/shared DRAM boundaries, controllers and CXL-link label retained; caption and surrounding prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "PIPM F1：多主机本地 DRAM 与 CXL 共享内存节点、root complex 和 CXL 链路。",
+      "source_note": "§2.1 的目标硬件抽象：每台主机有 CPU、内存控制器、本地 DRAM 和 CXL/PCIe root complex；右侧共享内存节点含 CXL 控制器和自己的 DRAM。双向箭头表示 CXL 链路，不是消息时序或测得的带宽。共享的是 CXL 内存池，不能据此把主机本地 DRAM 当作其他主机可直接共享的池；正文允许的可选交换机未画出。F6 再展开目录与重映射机制，F9 才给出条件化的缓存行迁移事件。"
+    },
+    {
       "id": "asplos-2026-pipm-F6-4ba81c7e9fa7bba7",
       "asset": "assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png",
       "paper_id": "asplos-2026-pipm",
@@ -7055,9 +7077,16 @@
       "primary_object": "缓存、地址转换与DRAM系统",
       "specific_object": "多主机CXL共享内存的部分与增量页迁移（样本外补充）",
       "conditional_design_advice": "先区分选定映射与实际逐线迁移，再对照目录状态、内存位与物理位置；不把状态图当成完整协议或性能结论。",
-      "this_paper_figure_sequence": "F6（物理p5）目录与重映射 → F7（p6）选主机及更新映射 → F9（p8）逐线迁移条件。",
+      "this_paper_figure_sequence": "F1（p2）先定位目标硬件与本地／共享内存边界；F6（物理p5）目录与重映射 → F7（p6）选主机及更新映射 → F9（p8）逐线迁移条件。",
       "source_ambiguity_or_scope": "16页作者发布ASPLOS 2026排版稿，固定Git版本；只收F6/F7/F9。样本外补充，不改变固定100篇。",
       "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            2
+          ],
+          "url": "https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=2"
+        },
         {
           "figure_id": "F6",
           "pdf_pages": [
@@ -7082,5 +7111,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的216个非实验图示条目（214个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／33张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的217个非实验图示条目（215个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／34张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

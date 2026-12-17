@@ -99,6 +99,8 @@
 
 *已显示原图 · CC BY 4.0 · [署名、来源与修改说明](../gallery/papers/asplos-2026-pipm.md#f6)*
 
+先看 [PIPM F1 目标硬件原图](../gallery/papers/asplos-2026-pipm.md#f1)：分清主机本地 DRAM 与 CXL 共享池，链路箭头不表示一次请求的事件先后。
+
 **原图：** PIPM，16页 ASPLOS 2026 作者固定 Git 稿，[F6 p5](../gallery/papers/asplos-2026-pipm.md#f6) → [F7 p6](../gallery/papers/asplos-2026-pipm.md#f7) → [F9 p8](../gallery/papers/asplos-2026-pipm.md#f9)。F6 全局表选目的主机，局部表给本地地址；F7 更新映射不等于搬完一页，F9 才以条件化事件解释缓存行移动。
 
 **画法：** 先圈主机与 CXL 节点的归属，给表项和应用数据不同的名称；为查询、映射更新、实际迁移标不同动词。总览只保留跨边界接口，具体条件放到 F9 式局部机制图；大量字段用表格，不把每一位挤进总览。
