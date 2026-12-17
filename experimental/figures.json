@@ -799,6 +799,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Registered exact 14-page author Git PDF SHA-256 and blob matched local bytes. Printed page-1 CC BY 4.0, physical p9 F8 and section 5.3 checked. Complete five-system legend, six operation groups and microsecond axis retained; caption, adjacent F9/F10 and prose excluded. No figure-specific third-party credit or license exception found. Single mdtest client average latency; Ext4-DAX local without network overhead. Bars meeting the plot upper boundary preserved as printed."
+    },
+    {
+      "id": "todaes-2026-redon-f8",
+      "source_id": "todaes-2026-redon",
+      "figure": "F8",
+      "physical_page": 10,
+      "asset": "assets/todaes-2026-redon-F8.png",
+      "sha256": "45bc753586bd667eb73f410d62a5b40a45e4690c0b37ed6039949da3ee35adbe",
+      "width": 1572,
+      "height": 1500,
+      "crop_box_pdf_points": [
+        110,
+        82,
+        372,
+        332
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 18-page author-hosted TODAES manuscript SHA-256 and Git blob matched. Page-1 authors/DOI/CC BY 4.0, physical p10 Figure 8, caption and section 4.2.2 checked. Complete phase/intensity panels, all function labels, complexity arrows, highlighted rows, 70%-100% axes and shared train/test legend retained; caption/prose excluded. No figure-specific third-party image credit or license exception found. Model classification evaluation, not hardware timing or energy measurement; no run-to-run dispersion specified."
     }
   ],
   "sources": {

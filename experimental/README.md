@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、42 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、43 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -544,3 +544,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![HMFS F8：单客户端六种元数据操作的平均延迟](assets/socc-2025-hmfs-F8.png)
 
 [原文物理 p9／§5.3](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=9) · [读法](../docs/experimental-figures.md#hmfs-f8)。修改：完整 F8 以 432 dpi 裁切栅格化，保留五项图例、六组操作、坐标和原图上沿截断的柱；排除图注、相邻图及正文，不重绘、不改色。PNG SHA-256 `314f2b17860f63ae215c11341487542d1b79269f9c9124eadd87dcf9efca1575`。
+
+<a id="redon-f8"></a>
+## ReDON：F8 训练与测试准确率须并列
+
+署名：Ziang Yin, Qi Jing, Raktim Sarma, Zhaoran Rena Huang, Yu Yao, Jiaqi Gu。*ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity*，[DOI 10.1145/3840398](https://doi.org/10.1145/3840398)。18 页作者托管 ACM TODAES 期刊稿（August 2026，出版字段仍含占位符），不是 arXiv 版。
+
+[精确作者 Git PDF](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf)；Git blob `783f30764d3fb3da83fd5ed28996beb2ecc22c82`，3902637 字节，PDF SHA-256 `fd66071bbd88a0cb536552c8330f371b40377bc49d970b33f707ef826e97af69`。
+
+许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，首页印刷许可，Copyright 2026 owner/authors。F8 未见单图第三方图片署名或许可例外；核对原页、正文和最终裁图，未运行模型或作者代码。
+
+![ReDON F8：相位与强度自调制候选函数的训练及测试准确率](assets/todaes-2026-redon-F8.png)
+
+[原文物理 p10／§4.2.2](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=10) · [读法](../docs/experimental-figures.md#redon-f8)。修改：完整 F8 以 432 dpi 裁切栅格化，保留两面板、函数标签、复杂度箭头、突出显示、全部坐标和图例；排除图注及正文，不重绘、不改色。PNG SHA-256 `45bc753586bd667eb73f410d62a5b40a45e4690c0b37ed6039949da3ee35adbe`。

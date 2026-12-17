@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **42 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **43 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -85,6 +85,7 @@
 | 原图与读法 | 原图与读法 |
 |---|---|
 | **同样是微秒，测量边界一样吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F8.png" alt="HMFS F8：分布式系统与无网络开销的本地 Ext4-DAX 平均延迟" width="260">](../experimental/assets/socc-2025-hmfs-F8.png)<br>[读法](#hmfs-f8) · [署名](../experimental/README.md#hmfs-f8) | 单客户端平均值；本地参考不等于去掉网络后的同一实现。 |
+| **训练好，测试也一样好吗？**<br>[<img src="../experimental/assets/todaes-2026-redon-F8.png" alt="ReDON F8：两种自调制方式下的训练与测试准确率，横轴从 70% 开始" width="260">](../experimental/assets/todaes-2026-redon-F8.png)<br>[读法](#redon-f8) · [署名](../experimental/README.md#redon-f8) | 同一候选保留两根柱；复杂度是顺序，不是时间或能耗轴。 |
 | **跨数量级的时间，比较范围一样吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F7.png" alt="Fix F7：单次调用、近端与远端 500 次调用链的对数时间轴" width="260">](../experimental/assets/eurosys-2026-fix-F7.png)<br>[读法](#fix-f7) · [署名](../experimental/README.md#fix-f7) | **同样高的柱，耗时也相同吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F10.png" alt="HMFS F10：三个目录规模、不同轴范围及超轴时延标注" width="260">](../experimental/assets/socc-2025-hmfs-F10.png)<br>[读法](#hmfs-f10) · [署名](../experimental/README.md#hmfs-f10) |
 | **加速值得增加面积吗？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F17.png" alt="Assassyn F17：逐负载性能收益与配置面积组成、总面积倍数" width="260">](../experimental/assets/isca-2025-assassyn-F17.png)<br>[读法](#assassyn-f17) · [署名](../experimental/README.md#assassyn-f17) | **参数更少，准确率怎样变？**<br>[<img src="../experimental/assets/todaes-2026-redon-F11.png" alt="ReDON F11：分组配置的参数数量与训练、测试准确率双轴对照" width="260">](../experimental/assets/todaes-2026-redon-F11.png)<br>[读法](#redon-f11) · [署名](../experimental/README.md#redon-f11) |
 | **每秒模拟多少目标周期？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F16.png" alt="Assassyn F16：CPU 与 HLS 模拟器吞吐，对数刻度和超轴读数" width="260">](../experimental/assets/isca-2025-assassyn-F16.png)<br>[读法](#assassyn-f16) · [署名](../experimental/README.md#assassyn-f16) | **验证本身花多少内存与时间？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F11.png" alt="vCXLGen F11：验证内存 GB 与时间分钟，保留 OOM 和估计标记" width="260">](../experimental/assets/asplos-2026-vcxlgen-F11.png)<br>[读法](#vcxlgen-f11) · [署名](../experimental/README.md#vcxlgen-f11) |
@@ -143,6 +144,7 @@
 | 同一吞吐数据的绝对量与相对增益 | 要容量预算还是相对提升？保留 Mops/s 柱高，倍数作同组基线标注 | [LDC F8(b)：一套数据，两种读数](#throughput-and-ratio) |
 | 覆盖、吞吐、命中与读写时延 | 中间指标和结果怎样对照？各面板保留分母与条件 | [LDC F8：混合读写](#ldc-f8) |
 | 同单位但系统边界不同的参考值 | 分组柱保留原单位，并显式标出本地／分布式条件；不能直接相减归因 | [HMFS F8：平均元数据延迟](#hmfs-f8) |
+| 每个模型候选的训练与测试准确率 | 配对横条避免只显示训练结果；按候选名称对齐不同面板，明示截断坐标 | [ReDON F8：训练／测试](#redon-f8) |
 | 同一操作在多种输入规模下的时延与优化配置 | 如何读不同轴范围和超轴标注？分面后仍须统一单位 | [HMFS F10：目录枚举](#hmfs-f10) |
 | 不同访问条件下的吞吐与 P99 | 是否同时改善？同条件配对，分位数不等于完整分布 | [XTRA F9：事务负载敏感性](#xtra-f9) |
 
@@ -841,6 +843,19 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 两者沿用 §5.1 的实体 CXL 2.0 设备与 VM pod 方法，不是两套独立的跨主机 CXL 3.0 实测。工作集和资源预算的控制方式不同，不能把横轴接成一次运行，也不能拿 F11 独立证明 F10 的全部瓶颈；[F11 图卡](#xtra-f11)另列 0 MB 的 NHCC／软件互斥边界。
 
+
+<a id="redon-f8"></a>
+## 原图卡：训练好，测试也一样好吗？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![ReDON F8：相位与强度自调制下各候选函数的训练和测试准确率](../experimental/assets/todaes-2026-redon-F8.png)](../experimental/assets/todaes-2026-redon-F8.png)
+
+**ReDON，18 页作者托管 TODAES 期刊稿，F8，物理 p10，§4.2.2（从 p9 开始）。** [精确版次、署名与许可](../experimental/README.md#redon-f8)。上下两面板分别为 phase／intensity self-modulation；每行一个 Ψ 函数，青色 Train acc、红色 Test acc，横轴为各自数据划分上的分类准确率（%）。这是模型评估，不是光学硬件实测。
+
+**数据 → 选图：** 同一候选并列训练／测试条，避免只凭训练准确率选择模型。两面板同为 70%–100% 范围，但刻度密度、函数排列并不完全相同，须按函数名匹配；柱长从 70% 起，不能用可见长度之比解释准确率倍数。复杂度箭头和蓝色突出显示用于候选排序与选择，不提供时间、能耗或重复运行误差；训练／测试差距也不是置信区间。图注与该小节未单独明确 F8 的数据集名称和各划分样本数，不借相邻图补推。
+
+[机制 F2](../gallery/papers/todaes-2026-redon.md#f2)定位电子变换与光调制；[F9 参数量／准确率](#redon-f9)是另一组调制层选择，不能把两个图拼成同一配置的成本曲线。
 
 <a id="redon-f9"></a>
 ## 原图卡：参数数量相近，层配置仍重要吗？
