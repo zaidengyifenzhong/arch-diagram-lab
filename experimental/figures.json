@@ -1065,6 +1065,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 18-page author PDF hash and p2 CC BY 4.0 checked. Physical p4 Figure 3 and section 2.3 reviewed; full page and crop visually inspected. Both panels, legends, percent axes and warehouse labels retained. Authors motivating measurements, no third-party image credit or exception identified. Left panel denominator is all transactions, right is aborts. Prose attribution of FORD/Motor rates at 20 warehouses conflicts with plot legend; disclosed without altering figure. No code executed."
+    },
+    {
+      "id": "sosp-2026-xtra-f2",
+      "source_id": "sosp-2026-xtra",
+      "figure": "F2",
+      "physical_page": 4,
+      "asset": "assets/sosp-2026-xtra-F2.png",
+      "sha256": "54102e46f2cf618b1125410d4f95c3092868e232b0b96194063c9784bdc8caea",
+      "width": 1476,
+      "height": 684,
+      "crop_box_pdf_points": [
+        316,
+        68,
+        562,
+        182
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Registered 17-page author Git PDF SHA matched; p1 CC BY 4.0 and p4 F2 reviewed with sections 2.2 (p3–4) and 5.1 (p10). Complete two panels, dual percentage axes, all three legend entries and panel labels retained; caption and neighboring F1 excluded. Authors evaluation of Tigon, no third-party figure credit or license exception found. Eight-VM CXL pod emulation on physical CXL 2.0 testbed; not a physical eight-host CXL 3.0 deployment. No code executed."
     }
   ],
   "sources": {

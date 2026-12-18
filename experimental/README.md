@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、56 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、57 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -726,3 +726,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![CREST F3：TPC-C 下总中止率和中止中由假冲突导致的比例](assets/asplos-2026-crest-F3.png)
 
 [原文物理 p4，§2.3](https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=4) · [读法](../docs/experimental-figures.md#crest-f3)。修改：整图以 432 dpi 裁切栅格化，保留两面板、全部图例、轴和条件，排除图注和正文，不重绘、不改色。PNG SHA-256 `beae86f78f0b6ec30340cfe14e92aff83f12c1222b91705298f4162b5709c7f5`。
+
+
+<a id="xtra-f2"></a>
+## XTRA F2：逐键命中与整笔事务无需迁移
+
+署名：Zhijun Yang、Yu Hua、Ming Zhang、Menglei Chen、Xumin Chen、Aoyang Tong。*XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod*，SOSP 2026，DOI 10.1145/3830418.3843888。沿用[固定作者 Git 稿](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf)，17 页；源 SHA-256 `40b34fa1dd59b318df3de14a9dc97e355f928618b9fcc96b3a5a7325d89b5ddb`。样本外补充。
+
+首页印有 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。核对物理 p4 F2、p3–4 §2.2 与 p10 §5.1；这是作者对 Tigon 的评估图，未见第三方图材信用或本图许可例外，不表示作者背书。
+
+![XTRA F2：完整双面板、停顿时间占比和两种命中比例](assets/sosp-2026-xtra-F2.png)
+
+[原文物理 p4](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=4) · [读法](../docs/experimental-figures.md#xtra-f2)。修改：432 dpi 整图裁切栅格化，保留两面板、双轴、百分比单位、图例和面板标签，排除图注及邻图；未重绘、改色或上传 PDF。PNG 哈希、尺寸与裁框见[逐图清单](figures.json)。

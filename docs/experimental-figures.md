@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **56 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **57 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -82,6 +82,7 @@
 | **本地未命中，就一定访问 CXL 吗？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F11.png" alt="PIPM F11：逐工作负载本地主机内存命中率百分比" width="260">](../experimental/assets/asplos-2026-pipm-F11.png)<br>[读法](#pipm-f11) · [署名](../experimental/README.md#pipm-f11) | 未命中还可能去另一主机；不能从余数拆出两个目的地。 |
 | **有害迁移占三成，就是慢三成吗？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F5.png" alt="PIPM F5：各工作负载两种策略的有害页迁移百分比" width="260">](../experimental/assets/asplos-2026-pipm-F5.png)<br>[读法](#pipm-f5) · [署名](../experimental/README.md#pipm-f5) | 分母是迁移事件，不能读成执行时间或请求失败率。 |
 | **命中更多，就能算出少等多久吗？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F12.png" alt="PIPM F12：跨主机访问停顿周期相对原生基线总时间" width="260">](../experimental/assets/asplos-2026-pipm-F12.png)<br>[读法](#pipm-f12) · [署名](../experimental/README.md#pipm-f12) | 周期损失与访问命中率分母不同，不能相加。 |
+| **逐键命中率能代表整笔事务吗？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F2.png" alt="XTRA F2：Tigon 的逐键命中、Perfect Hit 与停顿占比" width="260">](../experimental/assets/sosp-2026-xtra-F2.png)<br>[读法](#xtra-f2) · [署名](../experimental/README.md#xtra-f2) | 同为百分比，统计对象分别是访问、事务和时间，不是三个可加阶段。 |
 | **两个百分比能相加吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F3.png" alt="CREST F3：总中止率与中止原因比例，分母不同" width="260">](../experimental/assets/asplos-2026-crest-F3.png)<br>[读法](#crest-f3) · [署名](../experimental/README.md#crest-f3) | 左图以全部事务为分母，右图以中止为分母。 |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](#choose-by-data)
@@ -123,6 +124,7 @@
 | 同一输入下的目标函数与拟合输出 | 叠加曲线查看局部偏离，保留各面板输出刻度；不是累计比例 | [ReDON F4：非线性表达能力](#redon-f4) |
 | 同一应用运行中随周期变化的 IPC | 如何同时看到全程与局部？用时间序列＋范围明确的放大图，保留不同刻度 | [LoopPoint F3：全程与选中区域](#looppoint-f3) |
 | 对照没有完整结果 | OOM 保留项目位置并标原因；未完成测试的折线止于最后观测点，不补零或插值；仅完成部分阶段的数值保留范围标注，不参加完整任务排名 | [Fused3S F8(a/c)：OOM](#fused3s-f8) · [XTRA F9 SmallBank：活锁后无结果](#xtra-f9) · [Fix F8(b)：map-only，缺少分解另说](#fix-f8) |
+| 每次访问常命中，整笔事务也无需等待吗？ | 分开逐键命中、事务全部远程访问命中与停顿时间占比，百分比不能相加；用不同图例和轴标出统计对象 | [XTRA F2：同一 Tigon 实验的三种百分比](#xtra-f2) |
 | 命中事件与等待周期是否讲同一件事 | 分开计数与时间分母，不把基线归一化损失当自身占比 | [PIPM F11 命中率](#pipm-f11) ↔ [F12 停顿周期](#pipm-f12) |
 | 总体事件比例与事件内部原因比例 | 分面明确总体与条件分母，不拼成百分比堆叠 | [CREST F3：中止率与假冲突占比](#crest-f3) |
 | 同一批负载的预测值与参照值 | 哪些负载偏离？按同一负载配对；不同量纲分面 | [LoopPoint F5：配对误差](#looppoint-f5) · [F8：百分比与 MPKI 差](#looppoint-f8) |
@@ -1253,6 +1255,21 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 **数据 → 选图：** (a) 是全部中止执行数／总事务数；(b) 是中止中由假冲突造成的比例。假冲突指访问同一记录的不同列，却被记录级并发控制当作冲突。用两面板分别标清分母，不把两项相加或画成互补堆叠：右图比例下降不等于总体中止率下降，两图刻度和采样点也不完全相同。
 
 **原文不一致：** §2.3 将 20 仓库处的 75.9%／85.2% 分别归给 FORD／Motor，但 (a) 图例对应的曲线高低相反。这里保留图和矛盾，不据此宣布该点哪个系统更好，也不把两图相乘得出未经核验的全体假中止率。[F7 单元级冲突机制](../gallery/papers/asplos-2026-crest.md#f7)解释设计针对什么粒度，不能单凭它证明消除了这些实测中止。
+
+<a id="xtra-f2"></a>
+## 原图卡：单次命中率不变，为什么整笔事务仍可能等待？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![XTRA F2：Tigon 内部指标的完整两面板](../experimental/assets/sosp-2026-xtra-F2.png)](../experimental/assets/sosp-2026-xtra-F2.png)
+
+**17 页 XTRA 作者稿，F2 物理 p4，§2.2；平台见 p10 §5.1。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#xtra-f2)。本图测的是 Tigon 基线，不是 XTRA 的性能；平台以单机上的 8 个 VM 共享真实 CXL 2.0 设备来模拟八主机 pod，跨 VM 一致性由物理机提供，不是八台物理主机的 CXL 3.0 部署。
+
+(a) 改变总键数（百万），每事务访问 10 个键；(b) 固定 1000 万键，改变每事务访问键数。§2.2 给出 Zipf θ=0.7、HCC 200 MB。柱读左轴停顿时间占事务时延的比例，两条线读右轴：Hit Ratio 是逐键命中率，Perfect Hit 是事务的全部远程键访问均命中 HCC、无需迁移的比例。
+
+**数据 → 选图：** 要说明局部命中不能代替事务级完成条件，可在相同配置点并列三种统计对象，而非堆叠百分比。(b) 中逐键命中约 70% 不变，Perfect Hit 随事务变长从约 70% 降至 6%；不能只报一个平均命中率。两轴虽均为百分比，事件分母和时间分母不同，不能相加或由其恢复绝对等待时长。停顿原因的解释来自正文，图线本身不能给出每次迁移的代价，也不据此假设各键独立并用概率乘积补画数据。
+
+[已有 F9：工作负载变化下的吞吐／P99](#xtra-f9)回答结果表现，本图则展示 Tigon 的内部统计口径；不是同一条件下对 XTRA 机制的验证。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习
