@@ -50,7 +50,7 @@
 
 ## F4
 
-[精选读法：网络接口边界与收发方向](../../docs/design-figures.md#nic-boundaries)
+[精选读法：网络接口边界与收发方向](../../docs/design-figures.md#nic-boundaries) · [接着看 F7：请求队列的放行条件](#f7)
 
 **非实验图 · 智能网卡架构**
 
@@ -87,6 +87,8 @@
 修改说明：Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.
 
 ## F7
+
+[回看 F4：系统结构与收发路径](#f4) · [结构与队列条件对读](../../docs/design-figures.md#nic-boundaries)；放行条件不是等待时间测量，也不是存储回收流程。
 
 **非实验图 · 请求拼接队列机制**
 
