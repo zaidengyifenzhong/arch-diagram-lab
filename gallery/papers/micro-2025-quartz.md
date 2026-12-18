@@ -26,6 +26,8 @@
 
 ## F3
 
+[继续看 F7 Tile 内部连接](#f7) · [F3→F7 对读：层级与局部放大](../../docs/design-figures.md#hardware-vs-tool)
+
 **非实验图 · 分布式加速器芯粒架构图**
 
 ![图 3：分布式加速器芯粒架构图。原论文 Quartz: A Reconfigurable, Distributed-Memory Accelerator for Sparse Applications，PDF 第 4 页。](../assets/micro-2025-quartz-F3-970b96e1e742e25f.png)
@@ -73,6 +75,8 @@
 修改说明：Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.
 
 ## F7
+
+[回看 F3 硬件层级](#f3) · [F3→F7 对读：层级与局部放大](../../docs/design-figures.md#hardware-vs-tool)
 
 **非实验图 · 计算瓦片微架构图**
 

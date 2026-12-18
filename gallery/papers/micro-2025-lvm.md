@@ -26,6 +26,8 @@
 
 ## F4
 
+[继续看 F8 字段编码](#f8) · [F4→F8 对读：表示与条目预算](../../docs/design-figures.md#representation)
+
 **非实验图 · LVM 地址转换示例图**
 
 ![图 4：LVM 地址转换示例图。原论文 Learning to Walk: Architecting Learned Virtual Memory Translation，PDF 第 5 页。](../assets/micro-2025-lvm-F4-119ad67382ce1697.png)
@@ -75,6 +77,8 @@
 修改说明：Cropped from the paper and rasterized at 240 dpi; captions excluded and diagram content unchanged.
 
 ## F8
+
+[回看 F4 地址转换示例](#f4) · [F4→F8 对读：表示与条目预算](../../docs/design-figures.md#representation)
 
 **非实验图 · 页表遍历缓存条目布局图**
 
