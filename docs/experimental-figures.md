@@ -182,6 +182,7 @@
 | 阈值内的累计比例，或区间内样本频数 | [SupMario F3：CDF](#supmario-cdf) · [DICE F22(b)：模拟 flit 直方图](#distribution)；二者不是同一实验 |
 | 宿主模拟时间由哪些阶段组成 | [DICE F21](#breakdown) |
 | 关闭一个机制后的性能变化 | [TraceRTL F8](#ablation) |
+| 两个配置因素交叉，颜色表示同一统计量 | [ModServe F18，作者预印本 arXiv:2502.00937v2，物理 p11、§5.3](https://haoran-qiu.com/pdf/modserve-preprint.pdf#page=11)（**原文链接，未转载／未收录原图**）：横轴是 Text:Image 实例分配，纵轴是图文请求比例，格内数值与色条为 P99 TTFT（秒）；两个模型分面。总预算固定 64 GPU，Text 实例 TP4、Image 实例 TP1，实例数量不能直接相加当 GPU 数。它是配置矩阵，不是芯片空间温度或请求 CDF；按每面板色条读值，不能凭颜色推断未测组合 |
 | 空间位置上的数值差异 | [RUPlace F5：热图](#heatmap) |
 | 两个百分比能否连接 | [Virtuoso F19/F20：不同分母](#normalization) |
 
