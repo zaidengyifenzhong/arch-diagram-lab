@@ -38,6 +38,8 @@
 
 ## F3
 
+[精选读法：一对多分块与多对一逻辑别名](../../docs/design-figures.md#domain-to-store)；这些映射不等于物理放置或数据复制。
+
 **非实验图 · 数据分块映射**
 
 ![图 3：数据分块映射。原论文 Composing Distributed Computations Through Task and Kernel Fusion，PDF 第 4 页。](../assets/asplos-2025-fusion-F3-200df24065a82b45.png)
