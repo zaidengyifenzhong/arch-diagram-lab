@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 39 个案例、63 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 39 个案例、64 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -111,6 +111,7 @@
 | **功能请求与计时指令为什么分通道？**<br>[<img src="../gallery/assets/asplos-2025-virtuoso-F4-1c9aadaf5c76870f.png" alt="Virtuoso F4：功能通道与指令流通道跨越 MimicOS 和体系结构模拟器" width="240">](../gallery/papers/asplos-2025-virtuoso.md#f4)<br>[F4 · 完整图与署名](../gallery/papers/asplos-2025-virtuoso.md#f4) · [读法](#fault-channels) | **一次缺页怎样沿两条通道往返？**<br>[<img src="../gallery/assets/asplos-2025-virtuoso-F5-e9cfc1306307cdbe.png" alt="Virtuoso F5：A 处理缺页及恢复遍历，B 将处理程序指令送入核心模型" width="240">](../gallery/papers/asplos-2025-virtuoso.md#f5)<br>[F5 · 完整图与署名](../gallery/papers/asplos-2025-virtuoso.md#f5) · [读法](#fault-channels) |
 | [<img src="../gallery/assets/micro-2025-omnisim-F2-c44d751e21643ef7.png" alt="OmniSim F2：目标 FIFO 时序与宿主线程调度" width="240">](../gallery/papers/micro-2025-omnisim.md#f2)<br>[F2 · 完整图与署名](../gallery/papers/micro-2025-omnisim.md#f2) · [读法](#target-vs-scheduling) | [<img src="../gallery/assets/micro-2025-omnisim-F7-c8fbf52ba9a2f5f8.png" alt="OmniSim F7：功能线程暂停、查询与性能线程反馈" width="240">](../gallery/papers/micro-2025-omnisim.md#f7)<br>[F7 · 完整图与署名](../gallery/papers/micro-2025-omnisim.md#f7) · [读法](#target-vs-scheduling) |
 | **构造模型的步骤，也是请求执行步骤吗？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F5-152dd5bffb882c66.png" alt="vCXLGen F5：两遍桥合成与原始、合成协议事务四面板" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f5)<br>[F5 · p7 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f5) · [读法](#bridge-synthesis-panels) | 将构造步骤与输入／输出事务分面；四面板不是连续时间轴。 |
+| **验证时怎样缩小模型？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F8-4f80438ac629497d.png" alt="vCXLGen F8：全系统与组合 MESI 验证模型" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f8)<br>[F8 · p10 · 来源与许可](../gallery/papers/asplos-2026-vcxlgen.md#f8) · [读法](#vcxlgen-verification-abstraction) | 保留全局协议行为，不宣称定时或性能等价。 |
 
 按名称找：[CREST](#cell-conflict) · [Fix](#software-boundaries) · [Quartz](#hardware-vs-tool) · [PIPM](#overview) · [DICE PHY](#pipeline) · [vCXLGen](#protocol) · [LVM](#representation) · [Assassyn](#simulator-vs-rtl) · [LoopPoint](#workflow) · [LDC](#cache-placement) · [HMFS](#metadata-structure) · [ReDON](#optical-mapping) · [XTRA](#xtra-coordination)。更多论文见[19类研究对象索引](../catalog/by-object.md)。
 
@@ -197,7 +198,7 @@ F5 与 F11 比较的方案和统计事件不同；同名工作负载不保证访
 [F2 工具总览原图](../gallery/papers/asplos-2026-vcxlgen.md#f2)展示规格如何导出控制器和验证模型；与 F3 的硬件连接、F4/F6 的协议事件分开读。
 
 
-[新增 F8：完整系统模型与组合验证抽象](../gallery/papers/asplos-2026-vcxlgen.md#f8)保留协议边界，下面 F4/F6 则展开消息先后与状态分支；模型替代不等于硬件拓扑改造。
+[F8 验证抽象对读](#vcxlgen-verification-abstraction)说明模型如何缩小；下面 F4/F6 则展开消息先后与状态分支。
 
 ## 3. 时序／协议：消息顺序与状态分支分两张
 
@@ -209,6 +210,15 @@ F5 与 F11 比较的方案和统计事件不同；同名工作负载不保证访
 *样本外 · 20 页 ASPLOS 2026 作者固定 Git 稿，物理 p7 · CC BY 4.0 · [完整署名、来源和裁切记录](../gallery/papers/asplos-2026-vcxlgen.md#f5)*
 
 (a) 用两遍处理、四个编号步骤说明如何生成桥 FSM；(b) 展示合成的 store-miss 事务，(c)/(d) 是输入的 MESI／CXL.mem 事务。借鉴这种分面时，把**构造步骤**与**协议消息／状态**分别命名，保留输入与结果的对应；不能把 a→b→c→d 当作一次请求时间轴，或从排列距离读延迟。[F2 工具总览](../gallery/papers/asplos-2026-vcxlgen.md#f2)给出输入输出边界，下方 F3/F4 再定位硬件域和消息先后。
+
+<a id="vcxlgen-verification-abstraction"></a>
+**验证用什么抽象？**
+
+[![vCXLGen F8：保留 MESI 子簇，以 CXL 控制器抽象 RCC 子簇](../gallery/assets/asplos-2026-vcxlgen-F8-4f80438ac629497d.png)](../gallery/papers/asplos-2026-vcxlgen.md#f8)
+
+*既有原图 · 作者固定 Git 稿物理 p10 · CC BY 4.0 · [署名、精确来源及 §8.2–8.3](../gallery/papers/asplos-2026-vcxlgen.md#f8)*
+
+F2 交代工具输入输出，F5 展开桥的构造，F8 才缩小验证模型：两面板保留 MESI 子簇，将 RCC 子簇替换为 `a_RCC = cc_CXL`。借鉴时给替代块命名，并写明保留的是全局协议（GP）可见消息与阻塞行为；正文要求双向 GP 等价检查，不是内部细粒度定时或性能等价，色块也不是物理面积。
 
 [![vCXLGen F3：目标节点边界、协议域与跨域请求路径](../gallery/assets/asplos-2026-vcxlgen-F3-268516eb2f782bc2.png)](../gallery/papers/asplos-2026-vcxlgen.md#f3)
 
