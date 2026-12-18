@@ -1046,6 +1046,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 16-page author PDF hash and p1 CC BY 4.0 checked. Physical p10 F12, p11 section 5.3.1 and full page/crop reviewed. All workload groups, Avg, six-scheme legend and percentage axis retained. Authors simulation results, no third-party image credit or figure-level exception identified. Caption denominator is native CXL-DSM total execution time, not each scheme runtime. No code executed."
+    },
+    {
+      "id": "asplos-2026-crest-f3",
+      "source_id": "asplos-2026-crest",
+      "figure": "F3",
+      "physical_page": 4,
+      "asset": "assets/asplos-2026-crest-F3.png",
+      "sha256": "beae86f78f0b6ec30340cfe14e92aff83f12c1222b91705298f4162b5709c7f5",
+      "width": 1440,
+      "height": 546,
+      "crop_box_pdf_points": [
+        319,
+        70,
+        559,
+        161
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 18-page author PDF hash and p2 CC BY 4.0 checked. Physical p4 Figure 3 and section 2.3 reviewed; full page and crop visually inspected. Both panels, legends, percent axes and warehouse labels retained. Authors motivating measurements, no third-party image credit or exception identified. Left panel denominator is all transactions, right is aborts. Prose attribution of FORD/Motor rates at 20 warehouses conflicts with plot legend; disclosed without altering figure. No code executed."
     }
   ],
   "sources": {

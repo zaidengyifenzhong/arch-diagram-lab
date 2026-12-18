@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、55 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、56 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -713,3 +713,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![PIPM F12：各工作负载的跨主机访问停顿周期，归一到原生基线总执行时间](assets/asplos-2026-pipm-F12.png)
 
 [原文物理 p10 图12；§5.3.1 见 p11](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=10) · [读法](../docs/experimental-figures.md#pipm-f12)。修改：整图以 432 dpi 裁切栅格化，保留全部工作负载、Avg、六方案图例与百分比轴，排除图注与正文，不重绘、不改色。PNG SHA-256 `8d26361184a292e3ba6b6de21c60ce703fb750f521de0c0f23321b9d0cb5197c`。
+
+<a id="crest-f3"></a>
+## CREST：F3 总中止率与中止原因比例
+
+署名：Qihan Kang, Mi Zhang, Patrick P. C. Lee, Yongkang Hu。*CREST: High-Performance Contention Resolution for Disaggregated Transactions*，[DOI 10.1145/3779212.3790148](https://doi.org/10.1145/3779212.3790148)。18 页 ASPLOS 2026 作者稿，沿用清单固定版本。
+
+[精确来源](https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf)；2974646 字节，PDF SHA-256 `8959c95983881113fa914d9ef6afae5b50ad462b15b307d323b755578dd5eb03`。
+
+许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，物理 p2 印刷许可。作者动机实验图，未发现第三方转载图像信用或单图许可例外。
+
+![CREST F3：TPC-C 下总中止率和中止中由假冲突导致的比例](assets/asplos-2026-crest-F3.png)
+
+[原文物理 p4，§2.3](https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=4) · [读法](../docs/experimental-figures.md#crest-f3)。修改：整图以 432 dpi 裁切栅格化，保留两面板、全部图例、轴和条件，排除图注和正文，不重绘、不改色。PNG SHA-256 `beae86f78f0b6ec30340cfe14e92aff83f12c1222b91705298f4162b5709c7f5`。
