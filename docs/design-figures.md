@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 39 个案例、65 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 39 个案例、66 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -110,6 +110,7 @@
 |---|---|
 | **先选样本，还是先确定测量边界？**<br>[<img src="../gallery/assets/taco-2026-looppoint-F2-b5924a78d7c491e0.png" alt="LoopPoint F2：抽样选择与模拟执行的工作流" width="240">](../gallery/papers/taco-2026-looppoint.md#f2)<br>[LoopPoint F2 · 完整图与署名](../gallery/papers/taco-2026-looppoint.md#f2) · [读法](#workflow) | **生成的仿真器怎样调度与提交？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F9-23bf8e60dca171d9.png" alt="Assassyn F9：生成的 Rust 周期精确仿真器的调度与提交机制" width="240">](../gallery/papers/isca-2025-assassyn.md#f9)<br>[Assassyn F9 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f9) · [读法](#simulator-vs-rtl) |
 | **功能请求与计时指令为什么分通道？**<br>[<img src="../gallery/assets/asplos-2025-virtuoso-F4-1c9aadaf5c76870f.png" alt="Virtuoso F4：功能通道与指令流通道跨越 MimicOS 和体系结构模拟器" width="240">](../gallery/papers/asplos-2025-virtuoso.md#f4)<br>[F4 · 完整图与署名](../gallery/papers/asplos-2025-virtuoso.md#f4) · [读法](#fault-channels) | **一次缺页怎样沿两条通道往返？**<br>[<img src="../gallery/assets/asplos-2025-virtuoso-F5-e9cfc1306307cdbe.png" alt="Virtuoso F5：A 处理缺页及恢复遍历，B 将处理程序指令送入核心模型" width="240">](../gallery/papers/asplos-2025-virtuoso.md#f5)<br>[F5 · 完整图与署名](../gallery/papers/asplos-2025-virtuoso.md#f5) · [读法](#fault-channels) |
+| **处理缺页时，哪些步骤取决于条件？**<br>[<img src="../gallery/assets/asplos-2025-virtuoso-F6-c0e41ecf7916d5fd.png" alt="Virtuoso F6：页表层级检查、Yes/No 分支与不同分配路径" width="240">](../gallery/papers/asplos-2025-virtuoso.md#f6)<br>[F6 · p8 · 署名与 CC0](../gallery/papers/asplos-2025-virtuoso.md#f6) · [与通道图对读](#fault-channels) | F4/F5 交代跨模型交互，F6 展开条件选择；不是每次缺页都遍历所有框。 |
 | [<img src="../gallery/assets/micro-2025-omnisim-F2-c44d751e21643ef7.png" alt="OmniSim F2：目标 FIFO 时序与宿主线程调度" width="240">](../gallery/papers/micro-2025-omnisim.md#f2)<br>[F2 · 完整图与署名](../gallery/papers/micro-2025-omnisim.md#f2) · [读法](#target-vs-scheduling) | [<img src="../gallery/assets/micro-2025-omnisim-F7-c8fbf52ba9a2f5f8.png" alt="OmniSim F7：功能线程暂停、查询与性能线程反馈" width="240">](../gallery/papers/micro-2025-omnisim.md#f7)<br>[F7 · 完整图与署名](../gallery/papers/micro-2025-omnisim.md#f7) · [读法](#target-vs-scheduling) |
 | **构造模型的步骤，也是请求执行步骤吗？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F5-152dd5bffb882c66.png" alt="vCXLGen F5：两遍桥合成与原始、合成协议事务四面板" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f5)<br>[F5 · p7 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f5) · [读法](#bridge-synthesis-panels) | 将构造步骤与输入／输出事务分面；四面板不是连续时间轴。 |
 | **验证时怎样缩小模型？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F8-4f80438ac629497d.png" alt="vCXLGen F8：全系统与组合 MESI 验证模型" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f8)<br>[F8 · p10 · 来源与许可](../gallery/papers/asplos-2026-vcxlgen.md#f8) · [读法](#vcxlgen-verification-abstraction) | 保留全局协议行为，不宣称定时或性能等价。 |
@@ -587,6 +588,12 @@ Fix F4 用 TreeRef、选择操作与路径缩短表达递归推进；Strict/Shal
 *固定样本既有原图 · arXiv:2403.04635v2，物理 p8 · CC0 1.0 · [完整署名与裁切说明](../gallery/papers/asplos-2025-virtuoso.md#f5) · [原文页](https://arxiv.org/pdf/2403.04635v2#page=8)*
 
 F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B 注入 handler 指令以体现目标核心执行代价；编号用于追踪事件，不是耗时刻度，也不单凭此图证明模型精度。
+
+[![Virtuoso F6：用条件分支区分页表检查与分配路径](../gallery/assets/asplos-2025-virtuoso-F6-c0e41ecf7916d5fd.png)](../gallery/papers/asplos-2025-virtuoso.md#f6)
+
+*固定样本既有原图 · arXiv:2403.04635v2，物理 p8 · CC0 1.0 · [完整署名与裁切说明](../gallery/papers/asplos-2025-virtuoso.md#f6) · [原文页](https://arxiv.org/pdf/2403.04635v2#page=8)*
+
+画条件选择时，可借 F6 把页表层级检查、分配操作与 Yes／No 分支分开标注，再用 F4/F5 交代跨模型通道。图中不同页大小与分配路径不是每次缺页必经的统一步骤；箭头及编号不能读出真实故障耗时或分支发生概率。
 
 [返回缩略入口](#browse-simulation) · [整篇证据与计时层次](reading-virtuoso-figures.md)
 
