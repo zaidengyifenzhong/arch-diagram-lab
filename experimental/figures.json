@@ -1103,6 +1103,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Matched registered 18-physical-page author Git PDF SHA; CC BY 4.0 on p2. Reviewed complete F16 on physical p12 (printed 521), caption and section 8.5 Exp#6, with methodology pp10–11. All three panels, legend, axes, unit multipliers and labels retained; caption and neighboring F14 excluded. No third-party figure credit or license exception found. Prototype cluster measurements, not simulation; warehouse count and Zipf theta are different workload controls. No interpretation of unspecified error bars."
+    },
+    {
+      "id": "socc-2025-hmfs-f13",
+      "source_id": "socc-2025-hmfs",
+      "figure": "F13",
+      "physical_page": 11,
+      "asset": "assets/socc-2025-hmfs-F13.png",
+      "sha256": "b3d3eb7ff3cefaf6aba4b0a3088e71854b79a544dfee24811416312aada7fd9c",
+      "width": 1338,
+      "height": 522,
+      "crop_box_pdf_points": [
+        60,
+        84,
+        283,
+        171
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Matched registered 14-page author proceedings PDF hash; reviewed p1 CC BY 4.0, p11 complete F13 and section 5.8, p8 section 5.1 methodology. Complete two panels, shared three-system legend, units and axes preserved; caption, F14 and table excluded. No third-party figure credit or exception found. Measured create throughput and latency versus metadata volume with fixed 16-byte random filenames; section 5.8 specifies 144 clients for throughput but does not separately specify latency-panel client count. Not a distribution or fixed-work scaling result."
     }
   ],
   "sources": {

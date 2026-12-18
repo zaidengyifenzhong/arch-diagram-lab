@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、58 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、59 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -750,3 +750,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![CREST F16：仓库数和 Zipf 参数扫描的完整三面板](assets/asplos-2026-crest-F16.png)
 
 [原文物理 p12](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=12) · [读法](../docs/experimental-figures.md#crest-f16)。修改：432 dpi 完整图框裁切栅格化，保留三面板、图例、轴、单位倍率及标签，排除图注、邻图与正文；未重绘、改色或上传 PDF。PNG 哈希、尺寸与裁框见[逐图清单](figures.json)。
+
+
+<a id="hmfs-f13"></a>
+## HMFS F13：元数据总量增长时的吞吐与延迟
+
+署名：Wenhao Lv、Hao Guo、Qing Wang、Youyou Lu、Jiwu Shu。*Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing*，SoCC 2025，DOI 10.1145/3772052.3772237。样本外补充，沿用[14 页精确作者会议稿](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf)，源 SHA-256 `8ad56c6daa64712f821649fb456ac6c4a371aa8b83dceb910f5112a9b96260b5`。
+
+物理 p1 印有 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。复核 p11 F13、§5.8 及 p8 §5.1，未见本图第三方信用或许可例外；不表示作者背书。
+
+![HMFS F13 完整双面板](assets/socc-2025-hmfs-F13.png)
+
+[原文物理 p11](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=11) · [读法](../docs/experimental-figures.md#hmfs-f13)。修改：432 dpi 整图裁切栅格化，保留共享图例、两个面板、坐标、单位及所有标记，排除图注、邻图和表格；不重绘、不改色、不上传 PDF。PNG 哈希、尺寸和裁框见[逐图清单](figures.json)。
