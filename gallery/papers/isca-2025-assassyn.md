@@ -30,6 +30,14 @@ F3（物理p3）先看语言、编译与双后端生成工作流；F9（p8）读
 
 F3 是工具工作流：语言前端经程序 IR 与编译重写，分别生成事件仿真器和 RTL 实现。Sim／Impl 是两个输出方向，不是目标芯片上的两条数据通路；Naturally aligned 是设计目标，仍须正文的对齐验证，不是此示意图自身证明。
 
+**先自行判断：** 对照 [F2(a.1)](#f2) 与本图，①反向 `ready` 表示数据倒流吗？②`Sim`／`Impl` 是芯片上的两条路径吗？③`Naturally aligned` 是否已证明生成结果按周期一致？哪些能从标签判断，哪些必须另找证据？
+
+<details><summary>展开答案与证据位置</summary>
+
+① `data` 与 `valid/ready` 分别标数据和握手，反向 `ready` 不是数据逆行。② F3 的两路是工具生成的仿真器与 RTL 产物，不是目标芯片路径；两图的箭头也不是宿主耗时刻度。③ 该标签是主张，不能单凭总览证明：先看[同版 §2.1–2.2（物理 p3–4）](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=3)的表达对应，再查[§7 Q5 Alignment（物理 p11）](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=11)：作者报告所测目标设计中 Verilator RTL 与生成的 Rust 仿真器周期数一致；这是所测范围的证据，不是任意设计逐周期行为等价的普遍证明。
+
+</details>
+
 署名：Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F3 cropped from the exact author Git PDF and rasterized at 360 dpi; all labels and boundary arrows retained, caption and neighboring F2 excluded; no redrawing or recoloring. No endorsement implied.
 
 修改说明：Complete F3 cropped from the exact author Git PDF and rasterized at 360 dpi; all labels and boundary arrows retained, caption and neighboring F2 excluded; no redrawing or recoloring. 完整页、图注及裁图已目视核对，未见单图第三方署名或许可例外。
