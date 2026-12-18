@@ -31,6 +31,12 @@ class ObjectNavigationTests(unittest.TestCase):
         self.assertIn(dice, b)
         self.assertEqual(data['missing'], {'dac-2025-chord', 'isca-2026-dejavu'})
 
+    def test_object_fragment_matches_github_case(self):
+        rendered = render()
+        for fragment in re.findall(r'\]\(#((?:experimental-)?object-[^)]+)\)', rendered):
+            self.assertEqual(fragment, fragment.lower())
+        self.assertIn('](#experimental-object-缓存、地址转换与dram系统)', rendered)
+
     def test_relative_links_and_anchors(self):
         for target in re.findall(r'\]\(([^)]+)\)', render()):
             if '://' in target:

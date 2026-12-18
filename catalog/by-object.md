@@ -45,19 +45,19 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 |---|---|---|---|
 | [运行时与调度系统](#experimental-object-运行时与调度系统) | 0／0 | 1／4 | Fix: externalizing network I/O in serverless computing · [F7](../docs/experimental-figures.md#fix-f7) |
 | [模拟器与仿真平台](#experimental-object-模拟器与仿真平台) | 0／0 | 2／10 | Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints · [F5](../docs/experimental-figures.md#looppoint-f5) |
-| [RTL验证、生成与修复工具](#experimental-object-RTL验证、生成与修复工具) | 0／0 | 1／3 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-figures.md#vcxlgen-f13) |
+| [RTL验证、生成与修复工具](#experimental-object-rtl验证、生成与修复工具) | 0／0 | 1／3 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-figures.md#vcxlgen-f13) |
 | [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 0／0 | 1／5 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-figures.md#redon-f11) |
 | [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 0／0 | 2／10 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-figures.md#crest-f14) |
 | [文件、存储与缓存软件](#experimental-object-文件、存储与缓存软件) | 0／0 | 2／13 | A Logically Disaggregated Cache for Replicated Storage Systems · [F10](../docs/experimental-figures.md#ldc-f10) |
 | [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／4 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-figures.md#fused3s-f7) |
-| [缓存、地址转换与DRAM系统](#experimental-object-缓存、地址转换与DRAM系统) | 0／0 | 1／7 | PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory · [F15](../docs/experimental-figures.md#pipm-f15) |
+| [缓存、地址转换与DRAM系统](#experimental-object-缓存、地址转换与dram系统) | 0／0 | 1／7 | PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory · [F15](../docs/experimental-figures.md#pipm-f15) |
 
 ## 全部固定样本与双轨入口
 
 - [编译器、语言与中间表示（11 篇）](#object-编译器、语言与中间表示)
 - [运行时与调度系统（8 篇）](#object-运行时与调度系统) · 含实验原图
 - [模拟器与仿真平台（12 篇）](#object-模拟器与仿真平台) · 含实验原图
-- [RTL验证、生成与修复工具（6 篇）](#object-RTL验证、生成与修复工具) · 含实验原图
+- [RTL验证、生成与修复工具（6 篇）](#object-rtl验证、生成与修复工具) · 含实验原图
 - [操作系统、内存分配与硬件管理层（3 篇）](#object-操作系统、内存分配与硬件管理层)
 - [并发与故障语义模型（1 篇）](#object-并发与故障语义模型)
 - [专用加速器与可重构/存内计算平台（11 篇）](#object-专用加速器与可重构-存内计算平台) · 含实验原图
@@ -66,12 +66,12 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 - [文件、存储与缓存软件（4 篇）](#object-文件、存储与缓存软件) · 含实验原图
 - [程序与网络分析、测试、追踪工具（6 篇）](#object-程序与网络分析、测试、追踪工具)
 - [矩阵与张量计算内核（1 篇）](#object-矩阵与张量计算内核) · 含实验原图
-- [EDA工具与电路设计表示（4 篇）](#object-EDA工具与电路设计表示)
-- [CPU/GPU处理器与执行构件（9 篇）](#object-CPU-GPU处理器与执行构件)
+- [EDA工具与电路设计表示（4 篇）](#object-eda工具与电路设计表示)
+- [CPU/GPU处理器与执行构件（9 篇）](#object-cpu-gpu处理器与执行构件)
 - [机器学习训练与推理系统（2 篇）](#object-机器学习训练与推理系统)
 - [光学模型训练与逆设计系统（1 篇）](#object-光学模型训练与逆设计系统)
 - [互连、网络接口与数据通路（4 篇）](#object-互连、网络接口与数据通路)
-- [缓存、地址转换与DRAM系统（10 篇）](#object-缓存、地址转换与DRAM系统) · 含实验原图
+- [缓存、地址转换与DRAM系统（10 篇）](#object-缓存、地址转换与dram系统) · 含实验原图
 - [量子纠错解码算法与软件（1 篇）](#object-量子纠错解码算法与软件)
 
 <a id="object-编译器、语言与中间表示"></a>
@@ -153,7 +153,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | **Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints**<br>唯一 ID：`taco-2026-looppoint`<br>25-page ACM TACO 23(1), Article 37, March 2026 extended author manuscript | [F5](../docs/experimental-figures.md#looppoint-f5) · [F8](../docs/experimental-figures.md#looppoint-f8) · [F11](../docs/experimental-figures.md#looppoint-f11) · [F12](../docs/experimental-figures.md#looppoint-f12) · [F3](../docs/experimental-figures.md#looppoint-f3) · [F9](../docs/experimental-figures.md#looppoint-f9) | [F2](../gallery/papers/taco-2026-looppoint.md#f2) · [F4](../gallery/papers/taco-2026-looppoint.md#f4) |
 | **Assassyn: A Unified Abstraction for Architectural Simulation and Implementation**<br>唯一 ID：`isca-2025-assassyn`<br>16-page ISCA 2025 author Git proceedings manuscript | [F17](../docs/experimental-figures.md#assassyn-f17) · [F16](../docs/experimental-figures.md#assassyn-f16) · [F11](../docs/experimental-figures.md#assassyn-f11) · [F15](../docs/experimental-figures.md#assassyn-f15) | [F2](../gallery/papers/isca-2025-assassyn.md#f2) · [F3](../gallery/papers/isca-2025-assassyn.md#f3) · [F5](../gallery/papers/isca-2025-assassyn.md#f5) · [F7](../gallery/papers/isca-2025-assassyn.md#f7) · [F8](../gallery/papers/isca-2025-assassyn.md#f8) · [F9](../gallery/papers/isca-2025-assassyn.md#f9) · [F10](../gallery/papers/isca-2025-assassyn.md#f10) |
 
-<a id="object-RTL验证、生成与修复工具"></a>
+<a id="object-rtl验证、生成与修复工具"></a>
 
 ## RTL验证、生成与修复工具
 
@@ -168,7 +168,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | Insights from Rights and Wrongs: A Large Language Model for Solving Assertion Failures in RTL Design<br>`dac-2025-rights` | AssertSolver RTL断言修复模型与工具链 | [F1](../gallery/papers/dac-2025-rights.md#f1) | 无独立导读 |
 | HartBreaker: Deterministic Fuzzing of Multi-Hart RISC-V CPUs with Non-Deterministic Programs<br>`isca-2026-hartbreaker` | 多hart RISC-V RTL模糊测试框架 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-isca-2026-hartbreaker) |
 
-<a id="experimental-object-RTL验证、生成与修复工具"></a>
+<a id="experimental-object-rtl验证、生成与修复工具"></a>
 
 ### 样本外实验原图（不计入固定样本统计）
 
@@ -324,7 +324,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 |---|---|---|
 | **Fused3S: Fast Sparse Attention on Tensor Cores**<br>唯一 ID：`ics-2025-fused3s`<br>15-page ICS 2025 proceedings PDF from fixed official conference Git commit | [F7](../docs/experimental-figures.md#fused3s-f7) · [F8](../docs/experimental-figures.md#fused3s-f8) · [F5](../docs/experimental-figures.md#fused3s-f5) · [F6](../docs/experimental-figures.md#fused3s-f6) | [F1](../gallery/papers/ics-2025-fused3s.md#f1) · [F2](../gallery/papers/ics-2025-fused3s.md#f2) · [F3](../gallery/papers/ics-2025-fused3s.md#f3) · [F4](../gallery/papers/ics-2025-fused3s.md#f4) |
 
-<a id="object-EDA工具与电路设计表示"></a>
+<a id="object-eda工具与电路设计表示"></a>
 
 ## EDA工具与电路设计表示
 
@@ -337,7 +337,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | TRACE: Learning to Compute on Circuit Graphs<br>`dac-2026-trace` | TRACE电路图表示学习模型 | [F1](../gallery/papers/dac-2026-trace.md#f1) · [F2](../gallery/papers/dac-2026-trace.md#f2) · [F3](../gallery/papers/dac-2026-trace.md#f3) | 无独立导读 |
 | RHODES: Robust Optimization for Uncertainty-Aware Design of CO2-Efficient Computing Systems<br>`isca-2026-rhodes` | 异构SoC设计空间优化工具 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-isca-2026-rhodes) |
 
-<a id="object-CPU-GPU处理器与执行构件"></a>
+<a id="object-cpu-gpu处理器与执行构件"></a>
 
 ## CPU/GPU处理器与执行构件
 
@@ -389,7 +389,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | NetSparse: In-Network Acceleration of Distributed Sparse Kernels<br>`micro-2025-netsparse` | SNIC与交换机协同的稀疏通信数据通路 | [F1](../gallery/papers/micro-2025-netsparse.md#f1) · [F2](../gallery/papers/micro-2025-netsparse.md#f2) · [F3](../gallery/papers/micro-2025-netsparse.md#f3) · [F4](../gallery/papers/micro-2025-netsparse.md#f4) · [F5](../gallery/papers/micro-2025-netsparse.md#f5) · [F6](../gallery/papers/micro-2025-netsparse.md#f6) · [F7](../gallery/papers/micro-2025-netsparse.md#f7) · [F8](../gallery/papers/micro-2025-netsparse.md#f8) · [F9](../gallery/papers/micro-2025-netsparse.md#f9) · [F11](../gallery/papers/micro-2025-netsparse.md#f11) | 无独立导读 |
 | RoCE BALBOA: Service-Enhanced RDMA Offload Engine for Data Center SmartNICs<br>`osdi2026-balboa` | 可扩展RoCE RDMA卸载引擎 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-balboa) |
 
-<a id="object-缓存、地址转换与DRAM系统"></a>
+<a id="object-缓存、地址转换与dram系统"></a>
 
 ## 缓存、地址转换与DRAM系统
 
@@ -409,7 +409,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | Understanding and Mitigating Covert Channel and Side Channel Vulnerabilities Introduced by RowHammer Defenses<br>`micro-2025-leakyhammer` | DRAM RowHammer防护构件及其时间泄漏 | [F1](../gallery/papers/micro-2025-leakyhammer.md#f1) | 无独立导读 |
 | Learning to Walk: Architecting Learned Virtual Memory Translation<br>`micro-2025-lvm` | 学习式虚拟内存翻译子系统 | [F1](../gallery/papers/micro-2025-lvm.md#f1) · [F4](../gallery/papers/micro-2025-lvm.md#f4) · [F5](../gallery/papers/micro-2025-lvm.md#f5) · [F6](../gallery/papers/micro-2025-lvm.md#f6) · [F7](../gallery/papers/micro-2025-lvm.md#f7) · [F8](../gallery/papers/micro-2025-lvm.md#f8) | 无独立导读 |
 
-<a id="experimental-object-缓存、地址转换与DRAM系统"></a>
+<a id="experimental-object-缓存、地址转换与dram系统"></a>
 
 ### 样本外实验原图（不计入固定样本统计）
 

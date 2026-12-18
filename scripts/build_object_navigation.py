@@ -81,7 +81,7 @@ def design_links(data):
 
 
 def anchor(group):
-    return 'object-' + group.replace('/', '-')
+    return 'object-' + group.replace('/', '-').lower()
 
 
 def cell(value):
