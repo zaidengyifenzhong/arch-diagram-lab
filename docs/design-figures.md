@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 36 个案例、58 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 37 个案例、59 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -68,6 +68,8 @@
 | **推理系统：离线生成与运行时切换分开画**<br>[<img src="../gallery/assets/dac-2026-sandwich-F5-bf41e80e4cbcb698.png" alt="推理系统：离线生成与运行时切换分开画" width="240">](../gallery/papers/dac-2026-sandwich.md#f5)<br>[Sandwich F5 · 完整图与署名](../gallery/papers/dac-2026-sandwich.md#f5) · [读法](#serving-plan-runtime) | 离线生成配置与运行时切换各有边界。 |
 | **剖析工具：记录事件与事后归因分开画**<br>[<img src="../gallery/assets/ipdps2026-uctrace-F2-aca82ef147801b81.png" alt="剖析工具：记录事件与事后归因分开画" width="240">](../gallery/papers/ipdps2026-uctrace.md#f2)<br>[ucTrace F2 · 完整图与署名](../gallery/papers/ipdps2026-uctrace.md#f2) · [读法](#trace-attribution) | 运行时采集与事后日志处理分开；不是网络拓扑。 |
 | **传统程序如何接上运行时？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F5-ddd4b5a650504c29.png" alt="Fix F5：POSIX/C、WASI 与 Fixpoint API 的软件边界" width="240">](../gallery/papers/eurosys-2026-fix.md#f5)<br>[Fix F5 · 完整图与署名](../gallery/papers/eurosys-2026-fix.md#f5) · [读法](#software-boundaries) | 接口层不是物理互连；函数调用示意也不是实测时间线。 |
+| **目标算子的语义和成本怎样交代？**<br>[<img src="../gallery/assets/asplos-2025-chassis-F3-eb49cea66f3cc170.png" alt="Chassis F3：算子类型、approx/link/cost 字段与目标定义" width="240">](../gallery/papers/asplos-2025-chassis.md#f3)<br>[F3 · p5 · 来源与许可](../gallery/papers/asplos-2025-chassis.md#f3) · [读法](#chassis-target-description) | 代码图把接口字段放在一起；cost 数字不能直接当作实测周期或纳秒。 |
+
 
 <a id="browse-state"></a>
 ### 协议事件与状态表示
@@ -837,3 +839,17 @@ F4 保留 Host Memory Space／Host XPU 边界，并列三个设备实例，以 T
 F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与右侧 CO-read，在 N → N+1 更新旁保留 invalidation 标记。借鉴时让结构图回答“有哪些端点”，另用事件图回答“更新前后交换什么”；F6 是尾指针轮询示意，不是完整网络包传输过程，箭头间距不能读作等间隔周期或测得时延，HMC 也不能擅自等同于 F5 的某个内部框。
 
 [返回缩略图](#browse-state)
+
+
+<a id="chassis-target-description"></a>
+## 37. 目标描述：类型、近似语义与成本分开标
+
+[![Chassis F3：目标算子及 avx 目标定义中的不同字段](../gallery/assets/asplos-2025-chassis-F3-eb49cea66f3cc170.png)](../gallery/papers/asplos-2025-chassis.md#f3)
+
+*固定样本既有原图 · 14 页 arXiv:2410.14025v3 作者稿，物理 p5，非出版社 PDF · CC BY 4.0 · [完整署名、来源与裁切说明](../gallery/papers/asplos-2025-chassis.md#f3)*
+
+论文需要说明编译器接受什么目标信息时，可以用这种短代码图：`binary32` 标类型，`#:approx` 给出表达式，`#:link` 指明链接项，`#:cost` 单列数值，下面的 `define-target avx` 再列目标配置。这样不会让“算什么”“接到哪里”“如何描述成本”挤在同一条箭头上；图中 4.0／10.0 没有周期或纳秒单位，不能当作硬件实测时间或完整程序加速比。
+
+[同文 F1 编译流程原图](../gallery/papers/asplos-2025-chassis.md#f1)展示 FPCore 经 Sample、Variants、Regimes 到 C 的路径；F3 是目标描述实例，不能把其每个字段想象成 F1 中一个独立硬件模块。
+
+[返回缩略图](#browse-software)
