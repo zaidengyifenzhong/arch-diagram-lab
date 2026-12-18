@@ -14,6 +14,10 @@
 
 ## F1
 
+[接着看 F5：张量布局与流接口匹配](#f5) · [两图精选对读](../../docs/design-figures.md#tensor-layout-contract)
+
+F1(a)/(b) 先交代处理单元连接，F1(c) 再画多批数据的调度重叠；F5 接着解释流接口的布局匹配，不把连接箭头或布局编号当成时间轴。
+
 **非实验图 · 数据流加速器计算与调度图**
 
 ![图 1：数据流加速器计算与调度图。原论文 StreamTensor: Make Tensors Stream in Dataflow Accelerators for LLMs，PDF 第 1 页。](../assets/micro-2025-streamtensor-F1-d25ec9d1420051dd.png)
@@ -62,7 +66,7 @@
 
 ## F5
 
-[精选：同一张量与流接口布局](../../docs/design-figures.md#tensor-layout-contract) · [下一张：编译变换 F6](#f6)
+[回看 F1：连接与调度](#f1) · [精选：同一张量与流接口布局](../../docs/design-figures.md#tensor-layout-contract) · [下一张：编译变换 F6](#f6)
 
 **非实验图 · 迭代张量布局与转换示意图**
 
