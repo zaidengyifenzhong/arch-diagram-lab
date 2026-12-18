@@ -20,6 +20,8 @@ F3（物理p3）先看语言、编译与双后端生成工作流；F9（p8）读
 
 ## F3
 
+[先看 F2：目标流水线及两种表达](#f2) · [F2/F3 精选对读](../../docs/design-figures.md#assassyn-target-and-tool)
+
 **非实验图 · 工具工作流，不是目标硬件拓扑**
 
 ![Assassyn F3，作者稿物理p3：F3 是工具工作流：语言前端经程序 IR 与编译重写，分别生成事件仿真器和 RTL 实现。Sim／Impl 是两个输出方向，不是目标芯片上的两条数据通路；Naturally aligned 是设计目标，仍须正文的对齐验证，不是此示意图自身证明。](../assets/isca-2025-assassyn-F3-4c249b7e781d32ba.png)
@@ -82,7 +84,7 @@ F10 展示生成的 SystemVerilog RTL：stage 执行逻辑配合事件计数器�
 
 先看 (a) 的五级目标流水线，再放大 (a.1)：push.data/pop.data 是数据，valid/ready 是握手信号，反向 ready 不能读成反向数据传输。(b) 用事件队列推动 stage，(c) 是 RTL 的事件监听表达，并明确省略 FIFO 实现与 valid/ready；(d) 将事件轨迹与波形按周期对应。适合在工具工作流 F3 之前说明被描述的硬件与两种表达为何需要对齐；示意周期不是宿主执行耗时，也不是本图独立证明所有生成电路等价。样本外补充，不计入固定100篇。
 
-[原文物理 p3，§2.1 延续至 p4](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [F3：工具总览](#f3) · [F9：生成仿真器](#f9)
+[原文物理 p3，§2.1 延续至 p4](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [F3：工具总览](#f3) · [F9：生成仿真器](#f9) · [F2/F3 精选对读](../../docs/design-figures.md#assassyn-target-and-tool)
 
 署名：Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from the exact 16-page ISCA 2025 author Git PDF and rasterized at 360 dpi; panels a–d including the generalized FIFO boundary, code, event trace and waveform retained; caption, neighboring Figure 3 and prose excluded; no redrawing or recoloring. No endorsement implied.
 
