@@ -38,6 +38,17 @@ F3 是工具工作流：语言前端经程序 IR 与编译重写，分别生成�
 
 </details>
 
+<a id="target-ipc-vs-simulation-rate"></a>
+**再判断一次：** 对照 [F15(a) 的 CPU IPC](../../docs/experimental-figures.md#assassyn-f15) 与 [F16 的 Simulated k-cycles/s](../../docs/experimental-figures.md#assassyn-f16)，各是谁的速度？F16 的柱更高，能否说目标芯片更快？F15 的均值接近，是否已证明与 RTL 行为一致？
+
+<details><summary>展开：目标行为、工具速度与对齐证据</summary>
+
+F15(a) 是目标 CPU 每周期完成的指令数；F16 是宿主每秒模拟的千个目标周期，柱更高只说明该条件下工具推进模拟更快。IPC 也不包含芯片时钟频率，不能单凭它断言实物每秒执行更快。F16 的斜线柱是 Verilator 执行 RTL 的速度，不是 RTL 电路的运行频率；实验为单线程、宿主 AMD EPYC-7763，见[同版方法（物理 p9）](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=9)。
+
+[F15 的 Q3（物理 p10）](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=10)比较目标实现；[Q5 Alignment／Performance（物理 p11）](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=11)另报告生成 Rust 仿真器与对应 RTL 仿真的周期数一致，不能用三系统 IPC 均值接近替代这项证据。Q5 还指出短任务的 gem5 初始化开销会被长任务摊薄，因此 F16 的短任务速率不能当作稳态速率或目标核心快慢。
+
+</details>
+
 署名：Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F3 cropped from the exact author Git PDF and rasterized at 360 dpi; all labels and boundary arrows retained, caption and neighboring F2 excluded; no redrawing or recoloring. No endorsement implied.
 
 修改说明：Complete F3 cropped from the exact author Git PDF and rasterized at 360 dpi; all labels and boundary arrows retained, caption and neighboring F2 excluded; no redrawing or recoloring. 完整页、图注及裁图已目视核对，未见单图第三方署名或许可例外。
