@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 32 个案例、49 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 32 个案例、50 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -83,6 +83,7 @@
 | **并发语义：箭头终点保证写到了哪里？**<br>[<img src="../gallery/assets/asplos-2026-cxlmodel-F1-e11614782937136f.png" alt="并发语义：箭头终点保证写到了哪里？" width="240">](../gallery/papers/asplos-2026-cxlmodel.md#f1)<br>[CXL0 F1 · 完整图与署名](../gallery/papers/asplos-2026-cxlmodel.md#f1) · [读法](#store-flush-semantics) | 箭头终点标传播保证，线型区分操作与非确定传播。 |
 | **值已不用，为什么还不能等同于确认可释放？**<br>[<img src="../gallery/assets/micro-2025-atr-F3-270df22dfb060390.png" alt="ATR F3：In-use、Unused、Verified-unused 与指令事件" width="240">](../gallery/papers/micro-2025-atr.md#f3)<br>[ATR F3 · 完整图与署名](../gallery/papers/micro-2025-atr.md#f3) · [读法](#register-lifetime) | 先用最小指令序列说明生命周期，再去 F7 找硬件跟踪位置。 |
 | **一次事务何时进入提交？**<br>[<img src="../gallery/assets/sosp-2026-xtra-F5-f074d5f522d8a5eb.png" alt="XTRA F5：执行、验证与提交跨越主机缓存和CXL目录" width="240">](../gallery/papers/sosp-2026-xtra.md#f5)<br>[XTRA F5 · 完整图与署名](../gallery/papers/sosp-2026-xtra.md#f5) · [三图读法](#xtra-coordination) | F3 先定位资源，F5 展开事务事件；F9 另测工作负载下的结果。 |
+| **公式输出的是最终物理页号吗？**<br>[<img src="../gallery/assets/micro-2025-lvm-F4-119ad67382ce1697.png" alt="LVM F4：同一 VPN 在地址关系、分段模型与树形查找中的对应" width="240">](../gallery/papers/micro-2025-lvm.md#f4)<br>[F4 · p5 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f4) · [与字段图对读](#representation) | 先画一个贯穿多种表示的输入，再区分 PTE 地址和 PTE 内的 PPN。 |
 
 <a id="browse-simulation"></a>
 ### 仿真工具与执行工作流
@@ -231,6 +232,12 @@ F5 与 F11 比较的方案和统计事件不同；同名工作负载不保证访
 
 <a id="representation"></a>
 ## 4. 局部机制与表示：不要让字段图冒充完整预算
+
+[![LVM F4：从虚拟页号经模型定位 PTE，再读取物理页号](../gallery/assets/micro-2025-lvm-F4-119ad67382ce1697.png)](../gallery/papers/micro-2025-lvm.md#f4)
+
+*固定样本既有原图 · MICRO 2025 作者会议排版稿，物理 p5 · CC BY 4.0 · [完整署名、精确来源与裁切说明](../gallery/papers/micro-2025-lvm.md#f4)*
+
+F4 用同一个橙色 VPN=139 贯穿 (a) 地址关系、(b) 分段映射与 (c) 模型树，直到 PTE 中标出的 PPN=0xff。适合借鉴的是**同一输入在不同表示间保持颜色和名称**：模型定位 PTE 与读取其中的物理页号是不同层次，不能把中间地址直接当作最终页号。下方 F8 再回答缓存条目怎样编码；F4 的曲线是映射示意，不是训练误差或性能测量。
 
 [![LVM · MICRO 2025 F8：点击查看完整图、来源和许可](../gallery/assets/micro-2025-lvm-F8-78b813d9e61ee061.png)](../gallery/papers/micro-2025-lvm.md#f8)
 
