@@ -1084,6 +1084,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Registered 17-page author Git PDF SHA matched; p1 CC BY 4.0 and p4 F2 reviewed with sections 2.2 (p3–4) and 5.1 (p10). Complete two panels, dual percentage axes, all three legend entries and panel labels retained; caption and neighboring F1 excluded. Authors evaluation of Tigon, no third-party figure credit or license exception found. Eight-VM CXL pod emulation on physical CXL 2.0 testbed; not a physical eight-host CXL 3.0 deployment. No code executed."
+    },
+    {
+      "id": "asplos-2026-crest-f16",
+      "source_id": "asplos-2026-crest",
+      "figure": "F16",
+      "physical_page": 12,
+      "asset": "assets/asplos-2026-crest-F16.png",
+      "sha256": "06a528c4da2fa74eb6874b070a032082286b7597dc4cb05339c2032495c05f1f",
+      "width": 1494,
+      "height": 624,
+      "crop_box_pdf_points": [
+        315,
+        70,
+        564,
+        174
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Matched registered 18-physical-page author Git PDF SHA; CC BY 4.0 on p2. Reviewed complete F16 on physical p12 (printed 521), caption and section 8.5 Exp#6, with methodology pp10–11. All three panels, legend, axes, unit multipliers and labels retained; caption and neighboring F14 excluded. No third-party figure credit or license exception found. Prototype cluster measurements, not simulation; warehouse count and Zipf theta are different workload controls. No interpretation of unspecified error bars."
     }
   ],
   "sources": {

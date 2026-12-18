@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、57 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 11 篇、58 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -738,3 +738,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![XTRA F2：完整双面板、停顿时间占比和两种命中比例](assets/sosp-2026-xtra-F2.png)
 
 [原文物理 p4](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=4) · [读法](../docs/experimental-figures.md#xtra-f2)。修改：432 dpi 整图裁切栅格化，保留两面板、双轴、百分比单位、图例和面板标签，排除图注及邻图；未重绘、改色或上传 PDF。PNG 哈希、尺寸与裁框见[逐图清单](figures.json)。
+
+
+<a id="crest-f16"></a>
+## CREST F16：不同工作负载如何增加争用
+
+署名：Qihan Kang、Mi Zhang、Patrick P. C. Lee、Yongkang Hu。*CREST: High-Performance Contention Resolution for Disaggregated Transactions*，ASPLOS 2026，DOI 10.1145/3779212.3790148。沿用[固定作者 Git 稿](https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf)，18 个物理页（ACM 封面及 17 页论文）；源 SHA-256 `8959c95983881113fa914d9ef6afae5b50ad462b15b307d323b755578dd5eb03`。样本外补充。
+
+物理 p2 印有 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。核对 p12（印刷 521）F16、§8.5 Exp#6 与 p10–11 §8.2；未见本图第三方信用或许可例外，不表示作者背书。
+
+![CREST F16：仓库数和 Zipf 参数扫描的完整三面板](assets/asplos-2026-crest-F16.png)
+
+[原文物理 p12](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=12) · [读法](../docs/experimental-figures.md#crest-f16)。修改：432 dpi 完整图框裁切栅格化，保留三面板、图例、轴、单位倍率及标签，排除图注、邻图与正文；未重绘、改色或上传 PDF。PNG 哈希、尺寸与裁框见[逐图清单](figures.json)。

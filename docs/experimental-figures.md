@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **57 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **58 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -61,6 +61,7 @@
 | **同图两个面板用了同一种评估吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F14.png" alt="LDC F14：实测吞吐与模拟 CSF，各自保留基线和单位" width="260">](../experimental/assets/eurosys-2026-ldc-F14.png)<br>[读法](#ldc-f14) · [署名](../experimental/README.md#ldc-f14) | 不把实测与模拟的不同指标拼成配对样本。 |
 | **更多客户端为何不再增加吞吐？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F11.png" alt="HMFS F11：共享目录中 create、delete、stat 随客户端数变化的吞吐" width="260">](../experimental/assets/socc-2025-hmfs-F11.png)<br>[读法](#hmfs-f11) · [署名](../experimental/README.md#hmfs-f11) | 固定服务器配置，改变并发客户端；每客户端文件量固定，总量不固定。 |
 | **大图与批处理小图能混成一个输入条件吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F6.png" alt="Fused3S F6：固定 batch 1024，H100/A30 的相对 kernel 加速比" width="260">](../experimental/assets/ics-2025-fused3s-F6.png)<br>[读法](#fused3s-f6) · [署名](../experimental/README.md#fused3s-f6) | 每组以同一 GPU、同一输入的 DF-GNN_tiling 为参照；不是每请求时延。 |
+| **同样增加争用，横轴能共用吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F16.png" alt="CREST F16：三种工作负载各自的偏斜控制与吞吐" width="260">](../experimental/assets/asplos-2026-crest-F16.png)<br>[读法](#crest-f16) · [署名](../experimental/README.md#crest-f16) | 仓库数递减与 Zipf 参数递增分别分面，吞吐轴的倍率也不同。 |
 | **读写组成改变后，领先方案会换吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F18.png" alt="CREST F18：两种固定偏斜度下扫描写比例的原型吞吐" width="260">](../experimental/assets/asplos-2026-crest-F18.png)<br>[读法](#crest-f18) · [署名](../experimental/README.md#crest-f18) | 横轴从全写走向全读；两个面板纵轴上限不同。 |
 | **横轴变了，曲线还改变了什么？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F14.png" alt="HMFS F14：文件名长度与公共前缀模式，两面板纵轴范围不同" width="260">](../experimental/assets/socc-2025-hmfs-F14.png)<br>[读法](#hmfs-f14) · [署名](../experimental/README.md#hmfs-f14) | 长度用横轴、命名模式用曲线；create/stat 各自读刻度。 |
 
@@ -132,6 +133,7 @@
 | 工具在多种负载上的模拟吞吐 | 数量级跨度大时标明对数刻度；别读作目标硬件频率 | [Assassyn F16：模拟 k-cycles/s](#assassyn-f16) |
 | 同一对方案，任务与指标同时变化 | 按任务分面，保留各自单位与执行位置，不拼总量或比较柱高 | [LDC F13：吞吐／嵌套时延／连接耗时](#ldc-f13) |
 | 同一事件的本地命中比例，未命中有多个目的地 | 按工作负载分组保留百分比；未分类的余数不能自动命名为某一种访问 | [PIPM F11：本地内存命中率](#pipm-f11) |
+| 同一个压力概念由不同参数控制 | 按工作负载分面，保留各自自变量、方向和单位倍率；不要拼成共同数轴或比较线条斜率 | [CREST F16：仓库数与 Zipf 参数](#crest-f16) |
 | 改变操作组成，同时比较两种访问偏斜 | 将偏斜度分面、面板内扫描写比例；保留各自刻度与同条件基线 | [CREST F18：写比例下的排名切换](#crest-f18) |
 | 目标速率同时受资源成本和器件频率约束 | 分开标成本与需求量的轴，给限制线注明所属单位 | [ReDON F10(b)：mW 与 kHz](#redon-f10) |
 | 事件被判为有害的比例，而非损失有多大 | 用成对百分比柱比较各工作负载；耗时幅度另画，不能把事件率当减速比 | [PIPM F5 → F4](#pipm-f5) |
@@ -1270,6 +1272,21 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 **数据 → 选图：** 要说明局部命中不能代替事务级完成条件，可在相同配置点并列三种统计对象，而非堆叠百分比。(b) 中逐键命中约 70% 不变，Perfect Hit 随事务变长从约 70% 降至 6%；不能只报一个平均命中率。两轴虽均为百分比，事件分母和时间分母不同，不能相加或由其恢复绝对等待时长。停顿原因的解释来自正文，图线本身不能给出每次迁移的代价，也不据此假设各键独立并用概率乘积补画数据。
 
 [已有 F9：工作负载变化下的吞吐／P99](#xtra-f9)回答结果表现，本图则展示 Tigon 的内部统计口径；不是同一条件下对 XTRA 机制的验证。
+
+<a id="crest-f16"></a>
+## 原图卡：都在增加争用，为什么要用不同横轴？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![CREST F16：完整三面板吞吐与偏斜扫描](../experimental/assets/asplos-2026-crest-F16.png)](../experimental/assets/asplos-2026-crest-F16.png)
+
+**18 个物理页作者稿，F16 物理 p12（印刷 521），§8.5 Exp#6。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#crest-f16)；[§8.2 方法 p10–11](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=10)。这是五台机器（3 个计算节点、2 个内存节点）、100 Gbps InfiniBand 上的原型实验，不是模拟预测。默认共 240 个协调者，每计算节点生成 1000 万笔事务。
+
+(a) TPC-C 将仓库数从 100 减到 20；(b)(c) SmallBank／YCSB 将 Zipf θ 从 0.1 增到 1.11。纵轴是绝对吞吐：TPC-C 每刻度单位为 **100 KOPS**，其余为 **1000 KOPS**，没有相对某系统归一化的分母。图例分别为 FORD、Motor、CREST，应在同一工作负载、同一横轴设置下比较。
+
+**数据 → 画法：** 同样研究热点集中程度，控制参数和变化方向不同就分面，并就地标注单位倍率。不能把仓库数和 θ 拼成一个压力数轴，也不能跨面板按高度或斜率排名。减少仓库同时改变了 TPC-C 的数据规模，不是只改变访问分布而保持数据量不变的实验；图中下降不能单独分解为冲突、回滚或等待各占多少。其原因解释属于正文，本卡不为未定义的误差线赋予统计含义。
+
+[F18：固定偏斜后改变写比例](#crest-f18)改变的是操作组成；[F15：逐步加入优化](#crest-f15)改变的是系统配置，与本图的工作负载偏斜扫描分开读。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习
