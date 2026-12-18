@@ -11,6 +11,8 @@
 
 **按用途直接看图：** [硬件连接还是工具流程？](#browse-hardware-tool) · [硬件资源与系统边界](#browse-structure) · [流水线与跨层数据流](#browse-flow) · [软件接口与运行时](#browse-software) · [协议事件与状态表示](#browse-state) · [仿真工具与执行工作流](#browse-simulation)
 
+**连线代表什么？** [Quartz F3／F7 的层级与局部结构](#hardware-vs-tool)、[DCC F3 的编译产物](../gallery/papers/isca-2026-dcc.md#f3)、[CXL-NIC F6 的轮询事件顺序](../gallery/papers/micro-2025-cxlnic.md#f6)不能共用一种无标签箭头。画图时在图例或箭头旁注明结构连接、数据、事件或产物；结构与先后关系都要讲时分面，局部放大引线不当作传输，事件间距不当作实测时间。
+
 <a id="browse-hardware-tool"></a>
 ### 硬件连接还是工具流程？先看框里装什么
 
