@@ -32,6 +32,8 @@
 
 [原文物理页 5](https://www.cl.cam.ac.uk/~tmj32/papers/docs/erdos25-micro.pdf#page=5) · [许可证 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
+[同文对读：F4：缓冲区内部状态](#f4) · [返回精选对读](../../docs/design-figures.md#loopfrog-buffer-boundary)
+
 署名：Márton Erdős, Utpal Bora, Akshay Bhosale, Bob Lytton, Ali M. Zaidi, Alexandra W. Chadwick, Yuxin Guo, Giacomo Gabrielli, Timothy M. Jones. LoopFrog: In-Core Hint-Based Loop Parallelization. MICRO 2025. DOI: https://doi.org/10.1145/3725843.3756051. Version: Frozen 14-page MICRO 2025 author manuscript, numbered 1–14. Source: https://www.cl.cam.ac.uk/~tmj32/papers/docs/erdos25-micro.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; captions excluded, all figure content unchanged. No endorsement implied.
 
 修改说明：Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.
@@ -43,6 +45,8 @@
 ![图 4：推测状态缓冲区架构。原论文 LoopFrog: In-Core Hint-Based Loop Parallelization，PDF 第 6 页。](../assets/micro-2025-loopfrog-F4-34807b550c7a3b1a.png)
 
 [原文物理页 6](https://www.cl.cam.ac.uk/~tmj32/papers/docs/erdos25-micro.pdf#page=6) · [许可证 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[同文对读：F3：处理器中的位置](#f3) · [返回精选对读](../../docs/design-figures.md#loopfrog-buffer-boundary)
 
 署名：Márton Erdős, Utpal Bora, Akshay Bhosale, Bob Lytton, Ali M. Zaidi, Alexandra W. Chadwick, Yuxin Guo, Giacomo Gabrielli, Timothy M. Jones. LoopFrog: In-Core Hint-Based Loop Parallelization. MICRO 2025. DOI: https://doi.org/10.1145/3725843.3756051. Version: Frozen 14-page MICRO 2025 author manuscript, numbered 1–14. Source: https://www.cl.cam.ac.uk/~tmj32/papers/docs/erdos25-micro.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; captions excluded, all figure content unchanged. No endorsement implied.
 
