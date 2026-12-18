@@ -1,10 +1,10 @@
 # Fix: externalizing network I/O in serverless computing
 
-[返回图集](../README.md) · Fix · EuroSys 2026 · 4张非实验图
+[返回图集](../README.md) · Fix · EuroSys 2026 · 5张非实验图
 
 研究对象：运行时与调度系统 / Fix无服务器计算模型与Fixpoint运行时（样本外补充）
 
-固定100篇样本外补充，不计入样本或其分类覆盖完成量。本页收 F1/F4/F5/F6，实验图另见[独立实验轨](../../docs/experimental-figures.md#fix-f8)。Arca 的 effects 接口与 Fix 的依赖表示可对照阅读，但不是同一实现。
+固定100篇样本外补充，不计入样本或其分类覆盖完成量。本页收录范围以以下原图卡为准，实验图另见[独立实验轨](../../docs/experimental-figures.md#fix-f8)。Arca 的 effects 接口与 Fix 的依赖表示可对照阅读，但不是同一实现。
 
 F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）定位解释这些对象的调度器及网络工作者。
 
@@ -16,7 +16,7 @@ F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）�
 
 ## 图号导航
 
-[F1](#f1) · [F4](#f4) · [F5](#f5) · [F6](#f6)
+[F1](#f1) · [F4](#f4) · [F5](#f5) · [F6](#f6) · [F11](#f11)
 
 ## F1
 

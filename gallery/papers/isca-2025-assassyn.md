@@ -1,6 +1,6 @@
 # Assassyn: A Unified Abstraction for Architectural Simulation and Implementation
 
-[返回图集](../README.md) · Assassyn · ISCA 2025 · 4张非实验图
+[返回图集](../README.md) · Assassyn · ISCA 2025 · 7张非实验图
 
 研究对象：编译器、语言与中间表示 / Assassyn统一硬件抽象与仿真／RTL代码生成工具链
 
@@ -8,7 +8,7 @@
 
 F3（物理p3）先看语言、编译与双后端生成工作流；F9（p8）读一个周期内的 stage 执行与寄存器提交，F10（p8）再找事件计数器、寄存器和 FIFO 的 RTL 实现。
 
-固定100篇样本外补充；收录精确作者仓库版本的 F2/F3（物理p3）、F8（物理p7）及 F9/F10（物理p8）。F9 是生成的 Rust 仿真器，F10 是生成的 SystemVerilog RTL，后者不是运行前者的平台。
+固定100篇样本外补充；收录范围与物理页以以下原图卡为准。F9 是生成的 Rust 仿真器，F10 是生成的 SystemVerilog RTL，后者不是运行前者的平台。
 
 读图练习：F9 在 wait_until 为假时为何保留事件？在 F10(b) 中，哪条条件路径会令事件计数减一？对照事件消费条件，不把软件队列和硬件计数器视为同一结构。
 
@@ -16,7 +16,7 @@ F3（物理p3）先看语言、编译与双后端生成工作流；F9（p8）读
 
 ## 图号导航
 
-[F2](#f2) · [F3](#f3) · [F8](#f8) · [F9](#f9) · [F10](#f10)
+[F2](#f2) · [F3](#f3) · [F5](#f5) · [F7](#f7) · [F8](#f8) · [F9](#f9) · [F10](#f10)
 
 ## F3
 

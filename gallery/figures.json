@@ -7214,7 +7214,7 @@
       "specific_object": "Fix无服务器计算模型与Fixpoint运行时（样本外补充）",
       "conditional_design_advice": "先找调用及数据依赖如何表示，再找谁解释这些对象并安排 I/O；区分表示图与运行时结构图，不从箭头推断性能。",
       "this_paper_figure_sequence": "F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）定位解释这些对象的调度器及网络工作者。 F5（物理p7）补充 POSIX/C、WASI 与 Fixpoint API 的软件接口边界。 F4（p6）用目录递归区分立即和后续数据依赖。 F11（p13）看程序、依赖与参数如何封装一次调用。",
-      "source_ambiguity_or_scope": "固定100篇样本外补充，不计入样本或其分类覆盖完成量。仅收 F1/F5/F6，F7 等实验图不收。Arca 的 effects 接口与 Fix 的依赖表示可对照阅读，但不是同一实现。",
+      "source_ambiguity_or_scope": "固定100篇样本外补充，不计入样本或其分类覆盖完成量。非实验收录范围以论文页实际图卡为准；实验图另列于独立实验轨。Arca 的 effects 接口与 Fix 的依赖表示可对照阅读，但不是同一实现。",
       "source_examples": [
         {
           "figure_id": "F1",
@@ -7428,7 +7428,7 @@
       "specific_object": "XTRA CXL内存池中的分布式事务同步与缓存一致性（SOSP 2026，样本外）",
       "conditional_design_advice": "先追同步状态与应用数据分别放在哪里，再问版本变化如何被不同机制解释；不要将数据池与目录的硬件能力混为一谈。",
       "this_paper_figure_sequence": "F3（物理p5）从主机缓存与事务控制追到共享池中的目录和数据区域。 F5（物理p6）展开一次事务的执行、验证与提交。 F6（p8）展开主机 shadow slot 与三类惰性一致性访问分支。 F4（p5）把共享对象映射与同步槽字段分层展示。",
-      "source_ambiguity_or_scope": "17页作者Git版本，收录F3架构图和F5事务流程图；样本外补充，不计入固定100篇。其余图未因本次收录而获审核。",
+      "source_ambiguity_or_scope": "17页作者Git版本，非实验收录范围以论文页实际图卡为准；样本外补充，不计入固定100篇。其余图未因本次收录而获审核。",
       "source_examples": [
         {
           "figure_id": "F3",
@@ -7466,7 +7466,7 @@
       "specific_object": "CREST分离式内存事务系统的cell级并发控制（样本外补充）",
       "conditional_design_advice": "从计算与存储的访问边界读到记录内部的元数据布局；比较机制如何取得状态，不据布局推导性能或协议等价。",
       "this_paper_figure_sequence": "F5（物理p5）协调器、记录与redo log → F6（物理p6）记录头汇集元数据与各cell的版本和值。 F7（物理p6）追踪跨cell读写冲突及锁／epoch快照检查。 F9（物理p8）对照等待与执行块重叠，区分本地锁释放和事务提交。 F8（p7）区分本地缓存与远端取入，再读 F9 的执行块事件。 F10（p8）展示跨执行块逆序与执行时间戳检测。",
-      "source_ambiguity_or_scope": "18个物理页的作者Git版本，含一页ACM封面，正文版权页为物理p2；仅收完整非实验F5/F6/F7/F9。样本外补充，不计入固定100篇；不混用去封面后的页码。",
+      "source_ambiguity_or_scope": "18个物理页的作者Git版本，含一页ACM封面，正文版权页为物理p2；非实验收录范围以论文页实际图卡为准。样本外补充，不计入固定100篇；不混用去封面后的页码。",
       "source_examples": [
         {
           "figure_id": "F5",
@@ -7542,7 +7542,7 @@
       "specific_object": "多主机CXL共享内存的部分与增量页迁移（样本外补充）",
       "conditional_design_advice": "先区分选定映射与实际逐线迁移，再对照目录状态、内存位与物理位置；不把状态图当成完整协议或性能结论。",
       "this_paper_figure_sequence": "F1（p2）先定位目标硬件与本地／共享内存边界；F6（物理p5）目录与重映射 → F7（p6）选主机及更新映射 → F9（p8）逐线迁移条件。",
-      "source_ambiguity_or_scope": "16页作者发布ASPLOS 2026排版稿，固定Git版本；只收F6/F7/F9。样本外补充，不改变固定100篇。",
+      "source_ambiguity_or_scope": "16页作者发布ASPLOS 2026排版稿，固定Git版本；非实验收录范围以论文页实际图卡为准。样本外补充，不改变固定100篇。",
       "source_examples": [
         {
           "figure_id": "F1",
