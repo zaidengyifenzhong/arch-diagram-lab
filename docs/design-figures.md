@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 34 个案例、54 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 35 个案例、56 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -20,6 +20,7 @@
 | **计算芯粒怎样接到 I/O die？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F1-d575c7e9879a13b4.png" alt="DICE PHY F1：四个 CCD 经 PHY 连接 IOD，区分芯粒内缓存与内存控制器" width="240">](../gallery/papers/isca-2026-dicephy.md#f1)<br>[F1 · p1 · 来源与许可](../gallery/papers/isca-2026-dicephy.md#f1) · [边界与数据通路对读](#chiplet-boundaries) | 先看组件归属，再从 F4 看数据与反馈；不是模拟器宿主结构。 |
 | **同一流水线，事件与 RTL 如何对应？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F2-f8f1595bc593dab5.png" alt="Assassyn F2：目标流水线、FIFO 数据握手、事件模型、RTL 与周期轨迹" width="240">](../gallery/papers/isca-2025-assassyn.md#f2)<br>[F2 · p3 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f2) · [与 F3 对读](#simulator-vs-rtl) | F2 对齐目标流水线的不同表达；上方同文 F3 才画工具怎样生成两种后端。 |
 | **Tile 内部怎样接到存储与网络？**<br>[<img src="../gallery/assets/micro-2025-quartz-F7-0233a726699a8692.png" alt="Quartz F7：SRAM、合并器、PE 内两类任务结构和 Router 的连接" width="240">](../gallery/papers/micro-2025-quartz.md#f7)<br>[F7 · p7 · 完整图与署名](../gallery/papers/micro-2025-quartz.md#f7) · [与总览对读](#hardware-vs-tool) | F3 给层级位置，F7 放大内部连接；框的大小不是物理面积。 |
+| **编译时传递的是什么？**<br>[<img src="../gallery/assets/arxiv-2511.15503v5-dcc-F3-fd89211ea5ca3324.png" alt="DCC F3：内核经调度生成、代码优化与预测形成配置和 IR" width="240">](../gallery/papers/isca-2026-dcc.md#f3)<br>[F3 · p4 · 来源与许可](../gallery/papers/isca-2026-dcc.md#f3) · [对读](#dcc-workflow-backends) | **配置面向什么硬件层级？**<br>[<img src="../gallery/assets/arxiv-2511.15503v5-dcc-F4-e4433ec2827f2ad1.png" alt="DCC F4：主机内存与 XPU，三个 PIM 后端的组、通道和 bank 层级" width="240">](../gallery/papers/isca-2026-dcc.md#f4)<br>[F4 · p5 · 来源与许可](../gallery/papers/isca-2026-dcc.md#f4) · [对读](#dcc-workflow-backends) |
 
 首行 Quartz 找资源归属与连通关系，Assassyn F3 沿 ProgIR、Sim、Impl 找表示变换和产物；两篇不是同一硬件设计。Assassyn F2/F3 则可同文对读，区分目标系统的表达与工具生成流程。
 
@@ -798,3 +799,21 @@ F4 将这个部件展开为 Slice 0–3，在 Slice 0 中列出 Tags、Valid、D
 介绍近存储计算时，先沿 Host System 的 Input Query Preparation 找到 SSD 入口与 Send Results 返回，再区分 Internal DRAM 中两类 Metadata、SSD Controller 内的 FTL／调度器／ISP PE，以及 NAND die 内的 PE。借鉴这张图的嵌套边界与具名箭头，能把“谁发起查询”和“哪些部件在设备内部”同时说清；元数据框不是查询数据本身，不能据此断言所有数据始终原地不动。编号标出处理环节，不给出硬件周期、实际布线或各环节耗时；这些需另有时序或实验依据。
 
 [返回缩略图](#browse-structure)
+
+
+<a id="dcc-workflow-backends"></a>
+## 35. 编译流程到后端层级：工具产物不是硬件通道
+
+[![DCC F3：编译模块、草案与预测配置](../gallery/assets/arxiv-2511.15503v5-dcc-F3-fd89211ea5ca3324.png)](../gallery/papers/isca-2026-dcc.md#f3)
+
+*固定样本既有原图 · arXiv:2511.15503v5，物理 p4 · CC BY 4.0 · [完整署名、精确来源与裁切说明](../gallery/papers/isca-2026-dcc.md#f3)；不声称与出版社版一致。*
+
+介绍多后端编译器时，先用 F3 标出 ML Kernel with DCC API 的入口，以及箭头上传递的 core-level tiling drafts、optimized drafts 和 predicted best configurations；这些是编译阶段的产物，不是芯片之间的数据包。底部 Multi-Layer Abstraction 连向不同后端，下一张才解释它们的硬件层级。
+
+[![DCC F4：HBM-PIM、AttAcc 与 SK Hynix AiM 的硬件抽象实例](../gallery/assets/arxiv-2511.15503v5-dcc-F4-e4433ec2827f2ad1.png)](../gallery/papers/isca-2026-dcc.md#f4)
+
+*同版既有原图，物理 p5 · CC BY 4.0 · [完整署名、精确来源与裁切说明](../gallery/papers/isca-2026-dcc.md#f4)*
+
+F4 保留 Host Memory Space／Host XPU 边界，并列三个设备实例，以 TG／pCH、BK 和 FPU／GEMV Unit／MAC Tree 展开资源。借鉴这种“共同抽象＋不同实例”的分图方式，可避免把 F3 的优化器画成 F4 的计算单元；三个 Example 不是一条依次经过的流水线，双向连接也没有给出请求顺序、带宽或实测耗时。
+
+[返回缩略图](#browse-hardware-tool)
