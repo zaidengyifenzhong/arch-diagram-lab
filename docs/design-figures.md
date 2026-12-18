@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 37 个案例、61 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 38 个案例、62 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -82,6 +82,7 @@
 | **谁必须等谁？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F4-59777761ef8bdad6.png" alt="vCXLGen F4：参与者泳道、消息名称与先后关系" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f4)<br>[vCXLGen F4 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [读法](#protocol) | **一个表项到底存什么？**<br>[<img src="../gallery/assets/micro-2025-lvm-F8-78b813d9e61ee061.png" alt="LVM F8：可见字段与位宽，不是完整存储预算" width="240">](../gallery/papers/micro-2025-lvm.md#f8)<br>[LVM F8 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f8) · [读法](#representation) |
 | **字段如何用于跨cell一致性检查？**<br>[<img src="../gallery/assets/asplos-2026-crest-F7-fed5dc9c4c6aac98.png" alt="CREST F7：新旧值混合的冲突与记录头、cell 快照检查" width="240">](../gallery/papers/asplos-2026-crest.md#f7)<br>[CREST F7 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f7) · [读法](#cell-conflict) | **检查所需状态存在哪里？**<br>[<img src="../gallery/assets/asplos-2026-crest-F6-076281c78a2ca002.png" alt="CREST F6：记录头汇集锁与 epoch，cell 保留版本和值" width="240">](../gallery/papers/asplos-2026-crest.md#f6)<br>[CREST F6 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f6) · [与 F7 对读](#cell-conflict) |
 | **同一请求有哪些状态分支？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F6-098feee83088faff.png" alt="vCXLGen F6：从同一初态与 GetM 请求展开不同消息和状态分支" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f6)<br>[vCXLGen F6 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f6) · [读法](#protocol) | **何时真的移动一条缓存线？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F9-1fae487e6e262bc9.png" alt="PIPM F9：目录状态、内存位与条件化缓存线迁移" width="240">](../gallery/papers/asplos-2026-pipm.md#f9)<br>[PIPM F9 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f9) · [读法](#pipm-resource-events) |
+| **开篇怎样让旧路径与新路径可比？**<br>[<img src="../gallery/assets/arxiv-2508.02007v2-revelator-F1-73854cf4cb16f63f.png" alt="Revelator F1：同一虚拟地址入口，传统转换与预测地址提前取数的示意对照" width="240">](../gallery/papers/isca-2026-revelator.md#f1)<br>[F1 · p3 · 署名与 CC0 1.0](../gallery/papers/isca-2026-revelator.md#f1) · [读法](#same-input-new-path) | 保留共同阶段名，只突出新增预测支路；Saved Cycles 不是实测值。 |
 | **队列何时停止等待、送往下一阶段？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F7-c03ba56f285289d9.png" alt="NetSparse F7：拼接队列、到期时间队列与满队列或到期放行条件" width="240">](../gallery/papers/micro-2025-netsparse.md#f7)<br>[F7 · p7 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f7) · [与系统边界对读](#nic-boundaries) | 分开画请求存放位置与到期记录，再把放行条件写在出口；不是拥塞测量图。 |
 | **目录枚举怎样重叠请求与读取？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F6-3b57a34746c5213a.png" alt="HMFS F6：五种配置的请求、PM 与 DRAM 读取时序" width="240">](../gallery/papers/socc-2025-hmfs.md#f6)<br>[HMFS F6 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f6) · [读法](#directory-listing-timeline) | 同文 F3 定位资源，F6 展开时序；横轴没有实测刻度。 |
 | **slab 满了以后还归谁管？**<br>[<img src="../gallery/assets/asplos-2026-cxlalloc-F4-65ce4d6ec2841890.png" alt="Cxlalloc F4：TL sized 按 full 与 remote 条件进入 Detached 或 Disowned" width="240">](../gallery/papers/asplos-2026-cxlalloc.md#f4)<br>[Cxlalloc F4 · 完整图与署名](../gallery/papers/asplos-2026-cxlalloc.md#f4) · [读法](#allocator-lifecycle) | 状态框描述管理状态，边标签同时写触发操作和条件；不是物理搬运路线。 |
@@ -867,3 +868,15 @@ F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与�
 [同文 F1 编译流程原图](../gallery/papers/asplos-2025-chassis.md#f1)展示 FPCore 经 Sample、Variants、Regimes 到 C 的路径；F3 是目标描述实例，不能把其每个字段想象成 F1 中一个独立硬件模块。
 
 [返回缩略图](#browse-software)
+
+
+<a id="same-input-new-path"></a>
+## 38. 开篇对照：固定同一入口，突出新增路径
+
+[![Revelator F1：传统与推测地址转换的共同阶段及新增取数支路](../gallery/assets/arxiv-2508.02007v2-revelator-F1-73854cf4cb16f63f.png)](../gallery/papers/isca-2026-revelator.md#f1)
+
+*固定样本既有原图 · Konstantinos Kanellopoulos 等 · 精确 arXiv:2508.02007v2，物理 p3 · CC0 1.0 · [完整署名、来源与裁切说明](../gallery/papers/isca-2026-revelator.md#f1) · [原文页](https://arxiv.org/pdf/2508.02007v2#page=3)；不声称与出版社版一致。*
+
+开篇要解释“改变了哪一步”时，像本图一样让两面板都从 Virtual Address 进入，保留 TLB Lookup、Page Table Walk、Data Fetch，并用 TLB Miss 的虚线对齐；下方单独加 PA Predicted → Speculative Data Fetch，读者无需重新辨认一套模块。这里的 Saved Cycles、Likely DRAM access／Likely cache hit 表达设计动机，不是测量值或每次访问的保证；条块长度不能换算为时延，也没有展示预测失败后的完整处理路径。后续可看[同版 F4 的硬件／OS 总览](../gallery/papers/isca-2026-revelator.md#f4)，再定位负责这些动作的部件。
+
+[返回事件缩略图](#browse-state)
