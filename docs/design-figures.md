@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 39 个案例、64 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 39 个案例、65 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -92,6 +92,7 @@
 | **初始尝试失败后，进入哪一批并行补救？**<br>[<img src="../gallery/assets/arxiv-2507.00254v3-bpsf-F4-919d277f6fa24f4c.png" alt="BP-SF F4：初始 BP 成功直接返回，失败后并行探索修改校验子" width="240">](../gallery/papers/hpca-2026-bpsf.md#f4)<br>[BP-SF F4 · 完整图与署名](../gallery/papers/hpca-2026-bpsf.md#f4) · [读法](#success-and-fallback) | 两个判定点界定初始尝试与并行补救；分支长短不表示耗时。 |
 | **返回失败，就画出了回退吗？**<br>[<img src="../gallery/assets/asplos-2026-cxlalloc-F6-ca77477ec8b188c2.png" alt="Cxlalloc F6：mCAS 匹配与不匹配返回、两线程竞争" width="240">](../gallery/papers/asplos-2026-cxlalloc.md#f6)<br>[Cxlalloc F6 · 完整图与署名](../gallery/papers/asplos-2026-cxlalloc.md#f6) · [与 BP-SF 对读](#success-and-fallback) | 区分成功／失败返回与失败之后的路径；消息顺序不是硬件周期。 |
 | **同一逻辑树，哪些数组必须存？**<br>[<img src="../gallery/assets/asplos-2026-rteaal-F13-b7a160010e40204d.png" alt="RTeAAL Sim F13：OIM 纤维树与坐标、载荷数组对应" width="240">](../gallery/papers/asplos-2026-rteaal.md#f13)<br>[RTeAAL Sim F13 · 完整图与署名](../gallery/papers/asplos-2026-rteaal.md#f13) · [读法](#logical-tree-to-arrays) | 逻辑层次不等于指针或物理存储层级；红框只标保留数组。 |
+| **字段排列怎样接到创建步骤？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F4-4bf70ec29ee8fd84.png" alt="HMFS F4：文件与目录字段复用及字节偏移" width="240">](../gallery/papers/socc-2025-hmfs.md#f4)<br>[F4 · p5 · 来源与许可](../gallery/papers/socc-2025-hmfs.md#f4) · [与 F5 对读](#create-commit-boundary) | 布局标存放位置，编号标操作；持久化要求另核正文。 |
 | **创建文件在哪一步提交？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F5-75b2e6c621de6087.png" alt="HMFS F5：插入 Creating 元数据、更新父目录提交、转为 Normal" width="240">](../gallery/papers/socc-2025-hmfs.md#f5)<br>[HMFS F5 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f5) · [读法](#create-commit-boundary) | 操作编号标顺序，指针标引用；不是目录枚举或实测时间线。 |
 | **并发语义：箭头终点保证写到了哪里？**<br>[<img src="../gallery/assets/asplos-2026-cxlmodel-F1-e11614782937136f.png" alt="并发语义：箭头终点保证写到了哪里？" width="240">](../gallery/papers/asplos-2026-cxlmodel.md#f1)<br>[CXL0 F1 · 完整图与署名](../gallery/papers/asplos-2026-cxlmodel.md#f1) · [读法](#store-flush-semantics) | 箭头终点标传播保证，线型区分操作与非确定传播。 |
 | **值已不用，为什么还不能等同于确认可释放？**<br>[<img src="../gallery/assets/micro-2025-atr-F3-270df22dfb060390.png" alt="ATR F3：In-use、Unused、Verified-unused 与指令事件" width="240">](../gallery/papers/micro-2025-atr.md#f3)<br>[ATR F3 · 完整图与署名](../gallery/papers/micro-2025-atr.md#f3) · [读法](#register-lifetime) | 先用最小指令序列说明生命周期，再去 F7 找硬件跟踪位置。 |
@@ -668,6 +669,12 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 
 <a id="create-commit-boundary"></a>
 ## 22. 写入到提交：用编号连接状态与指针变化
+
+[![HMFS F4：同一字节网格中的文件／目录字段与索引键](../gallery/assets/socc-2025-hmfs-F4-4bf70ec29ee8fd84.png)](../gallery/papers/socc-2025-hmfs.md#f4)
+
+*既有原图 · 同版物理 p5，§3.2–3.3 · CC BY 4.0 · [署名、来源及正文页](../gallery/papers/socc-2025-hmfs.md#f4)*
+
+先用 F4 的字节偏移和红／蓝字段名解释“存在哪里”，再在 F5 沿同名 `mtime`／子指针追踪“怎样更新”。相邻字段不表示先后执行；持久化与原子更新条件须查 §3.3，不能由字节排列或流程示意单独证明崩溃一致性或性能。[F6 枚举路径](#directory-listing-timeline)是另一操作，不是创建的下一阶段。
 
 [![HMFS F5：创建 F2 的三个元数据更新步骤及提交前后引用关系](../gallery/assets/socc-2025-hmfs-F5-75b2e6c621de6087.png)](../gallery/papers/socc-2025-hmfs.md#f5)
 
