@@ -1,10 +1,10 @@
 # Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing
 
-[返回图集](../README.md) · HMFS · SoCC 2025 · 4张非实验图
+[返回图集](../README.md) · HMFS · SoCC 2025 · 5张非实验图
 
 研究对象：文件、存储与缓存软件 / HMFS分布式文件系统元数据服务（SoCC 2025样本外补充）
 
-SoCC 2025并非固定样本会议；本篇仅作100篇之外的补充，不计入该样本或其分类覆盖完成量。非实验轨收录 F1/F3/F5/F6；实验 F2 在独立实验轨，不计入这里的四张。
+SoCC 2025并非固定样本会议；本篇仅作100篇之外的补充，不计入该样本或其分类覆盖完成量。非实验轨收录 F1/F3/F4/F5/F6；实验图在独立实验轨，不计入这里的五张。
 
 F1（物理第3页）对照目录枚举 ls 与元数据单项查找 stat；F3（物理第4页）定位元数据服务器内的哈希表和对象链接。
 
@@ -14,7 +14,7 @@ F1（物理第3页）对照目录枚举 ls 与元数据单项查找 stat；F3（
 
 ## 图号导航
 
-[F1](#f1) · [F3](#f3) · [F5](#f5) · [F6](#f6)
+[F1](#f1) · [F3](#f3) · [F4](#f4) · [F5](#f5) · [F6](#f6)
 
 ## F1
 
