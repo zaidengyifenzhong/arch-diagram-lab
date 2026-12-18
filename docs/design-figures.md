@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 32 个案例、48 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 32 个案例、49 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -19,6 +19,7 @@
 | [<img src="../gallery/assets/micro-2025-quartz-F3-970b96e1e742e25f.png" alt="Quartz F3：chiplet 内的 tile 与互连，局部展开 PE、Router 和 Scratchpad" width="240">](../gallery/papers/micro-2025-quartz.md#f3)<br>[Quartz F3 · p4 · 来源与许可](../gallery/papers/micro-2025-quartz.md#f3) · [读法](#hardware-vs-tool) | [<img src="../gallery/assets/isca-2025-assassyn-F3-4c249b7e781d32ba.png" alt="Assassyn F3：语言前端经编译与改写生成模拟器和 RTL 两种后端" width="240">](../gallery/papers/isca-2025-assassyn.md#f3)<br>[Assassyn F3 · p3 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f3) · [已有完整图与读法](#simulator-vs-rtl) |
 | **计算芯粒怎样接到 I/O die？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F1-d575c7e9879a13b4.png" alt="DICE PHY F1：四个 CCD 经 PHY 连接 IOD，区分芯粒内缓存与内存控制器" width="240">](../gallery/papers/isca-2026-dicephy.md#f1)<br>[F1 · p1 · 来源与许可](../gallery/papers/isca-2026-dicephy.md#f1) · [边界与数据通路对读](#chiplet-boundaries) | 先看组件归属，再从 F4 看数据与反馈；不是模拟器宿主结构。 |
 | **同一流水线，事件与 RTL 如何对应？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F2-f8f1595bc593dab5.png" alt="Assassyn F2：目标流水线、FIFO 数据握手、事件模型、RTL 与周期轨迹" width="240">](../gallery/papers/isca-2025-assassyn.md#f2)<br>[F2 · p3 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f2) · [与 F3 对读](#simulator-vs-rtl) | F2 对齐目标流水线的不同表达；上方同文 F3 才画工具怎样生成两种后端。 |
+| **Tile 内部怎样接到存储与网络？**<br>[<img src="../gallery/assets/micro-2025-quartz-F7-0233a726699a8692.png" alt="Quartz F7：SRAM、合并器、PE 内两类任务结构和 Router 的连接" width="240">](../gallery/papers/micro-2025-quartz.md#f7)<br>[F7 · p7 · 完整图与署名](../gallery/papers/micro-2025-quartz.md#f7) · [与总览对读](#hardware-vs-tool) | F3 给层级位置，F7 放大内部连接；框的大小不是物理面积。 |
 
 首行 Quartz 找资源归属与连通关系，Assassyn F3 沿 ProgIR、Sim、Impl 找表示变换和产物；两篇不是同一硬件设计。Assassyn F2/F3 则可同文对读，区分目标系统的表达与工具生成流程。
 
@@ -424,6 +425,14 @@ F3 将同步元数据集中到 Coordination Directory；应用数据、索引与
 **先问：** 哪些框表示目标硬件资源，哪些线能回答“连到谁”？
 
 Quartz F3 将 Tile 放在 Chiplet 边界内，并放大显示 PE、Router、Scratchpad；连接回答组件的组织关系，不给出一项任务的完整执行顺序。放大框的引线用于定位局部结构，不能与 tile 间的连接混读。
+
+### 从 F3 的 Tile 放大到 F7 的部件连接
+
+[![Quartz F7：计算 Tile 内的存储、任务执行结构与网络入口](../gallery/assets/micro-2025-quartz-F7-0233a726699a8692.png)](../gallery/papers/micro-2025-quartz.md#f7)
+
+*固定样本既有原图 · MICRO 2025 精确作者会议排版稿，物理 p7 · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/micro-2025-quartz.md#f7)*
+
+先从左侧 Router 看 Send & Receive Logic，再沿图中连线找 Update／Send Task Fabric；上方 Load/Store Coalescer 连接 SRAM 与执行结构。画局部放大图时沿用总览的 PE、Router、SRAM 名称，并把不同任务结构放进明确的容器，读者才能从 F3 的层级定位到 F7 的内部路径。这是微架构连接图，不是按比例的芯片布局；箭头不提供时钟、访问延迟或一次任务的完整先后顺序。
 
 对照[上方并排原图](#browse-hardware-tool)中的 Assassyn F3：Language Frontend → Compiler Opt. & Rewrite → 两个后端，箭头描述表示变换与生成的产物。图中出现 stage 和模拟器引擎，不代表这些软件步骤是 Quartz 的硬件组件，也不意味着 RTL 运行在模拟器上。
 
