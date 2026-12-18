@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 37 个案例、59 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 37 个案例、60 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -56,6 +56,7 @@
 | **减少的是组内参数还是跨层参数？**<br>[<img src="../gallery/assets/todaes-2026-redon-F5-0355ff0c7c3ab802.png" alt="ReDON F5：组内共享与跨层共享的两种参数归属" width="240">](../gallery/papers/todaes-2026-redon.md#f5)<br>[ReDON F5 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f5) · [读法](#parameter-sharing) | 对齐共享前后结构与参数表达式；实验另看同文 F11。 |
 | **电路表示：同一节点何时从算子变为中间值？**<br>[<img src="../gallery/assets/dac-2026-trace-F2-e2992a6a6cc7635d.png" alt="电路表示：同一节点何时从算子变为中间值？" width="240">](../gallery/papers/dac-2026-trace.md#f2)<br>[TRACE F2 · 完整图与署名](../gallery/papers/dac-2026-trace.md#f2) · [读法](#circuit-node-roles) | 固定节点编号，改变算子与中间值角色；步骤不是时钟。 |
 | **内存保护：检查放进哪一级数据通路？**<br>[<img src="../gallery/assets/asplos-2026-naylor-F8-abbb5d79fa7137c6.png" alt="内存保护：检查放进哪一级数据通路？" width="240">](../gallery/papers/asplos-2026-naylor.md#f8)<br>[CHERI-SIMT F8 · 完整图与署名](../gallery/papers/asplos-2026-naylor.md#f8) · [读法](#capability-pipeline) | 沿地址计算找能力检查；共享功能单元单独接出。 |
+| **融合前后，哪些连接改变了？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F1-d25ec9d1420051dd.png" alt="StreamTensor F1：经外存连接、FIFO 流连接及多批数据的重叠调度" width="240">](../gallery/papers/micro-2025-streamtensor.md#f1)<br>[F1 · p1 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f1) · [与接口布局对读](#tensor-layout-contract) | 保留 Kernel0–2 名称追踪连接变化；调度面板另画 Data 0/1/2，不把连线当时间轴。 |
 | **同一张量为何还需要布局转换？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F5-eaf9a6c1af1ded62.png" alt="StreamTensor F5：同一张量的三种迭代布局与生产消费接口匹配" width="240">](../gallery/papers/micro-2025-streamtensor.md#f5)<br>[StreamTensor F5 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f5) · [读法](#tensor-layout-contract) | 先固定逻辑张量，再比较迭代映射；下一张 F6 展开编译变换。 |
 
 <a id="browse-software"></a>
@@ -693,6 +694,12 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 
 <a id="tensor-layout-contract"></a>
 ## 26. 编译表示：同一张量不等于同一流接口
+
+[![StreamTensor F1：融合前后的连接与流式调度三个面板](../gallery/assets/micro-2025-streamtensor-F1-d25ec9d1420051dd.png)](../gallery/papers/micro-2025-streamtensor.md#f1)
+
+*固定样本既有原图 · Hanchen Ye、Deming Chen · MICRO 2025 作者会议排版稿，物理 p1 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/micro-2025-streamtensor.md#f1) · [原文页](https://hanchenye.com/assets/pdfs/MICRO25_StreamTensor.pdf#page=1)*
+
+**先画连接变化，再画重叠：** F1(a)/(b) 保留 Kernel0–2 名称，让读者对照经 External Memory 的连接与融合后的 FIFO、Converter0；(c) 再按模块排开 Data 0/1/2，表达多批数据的调度重叠。适合用同名部件贯穿变换前后，而不是让读者猜两幅图的对应关系；(a)/(b) 的箭头不是时间轴，(c) 没有量化刻度，不能据此读出实测延迟或加速比。下面 F5 再解释流接口为何仍需布局匹配。
 
 [![StreamTensor F5：三种 itensor 布局、相同与不同接口及布局转换器](../gallery/assets/micro-2025-streamtensor-F5-eaf9a6c1af1ded62.png)](../gallery/papers/micro-2025-streamtensor.md#f5)
 
