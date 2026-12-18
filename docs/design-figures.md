@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 33 个案例、53 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 34 个案例、54 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -39,6 +39,7 @@
 | **主机接口与网络收发在哪里相接？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F4-1fc3e7b46551bd57.png" alt="NetSparse F4：Host、PCIe、NoC 与 Concat/Deconcat 收发通路" width="240">](../gallery/papers/micro-2025-netsparse.md#f4)<br>[NetSparse F4 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f4) · [读法](#nic-boundaries) | 先认硬件边界，再按箭头区分出站拼接与入站拆分。 |
 | **本地在哪里，百分比数的又是什么？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F1-fd20fca07ac1a5b5.png" alt="PIPM F1：主机本地 DRAM 与 CXL 共享池的拓扑边界" width="240">](../gallery/papers/asplos-2026-pipm.md#f1)<br>[F1 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f1) · [拓扑与 F5/F11 对读](#pipm-topology-evidence) | 区分迁移次数、访问命中与时间损失，不能由链路推出比例。 |
 | **新增部件放在哪里？**<br>[<img src="../gallery/assets/micro-2025-loopfrog-F3-12f4d67c0e11b787.png" alt="LoopFrog F3：共享、分区、复制和新增的处理器结构" width="240">](../gallery/papers/micro-2025-loopfrog.md#f3)<br>[F3 · 完整图与署名](../gallery/papers/micro-2025-loopfrog.md#f3) · [对读](#loopfrog-buffer-boundary) | **该部件内部保存什么？**<br>[<img src="../gallery/assets/micro-2025-loopfrog-F4-34807b550c7a3b1a.png" alt="LoopFrog F4：推测状态缓冲区的切片、字段及读写接口" width="240">](../gallery/papers/micro-2025-loopfrog.md#f4)<br>[F4 · 完整图与署名](../gallery/papers/micro-2025-loopfrog.md#f4) · [对读](#loopfrog-buffer-boundary) |
+| **查询在哪里进入计算型 SSD？**<br>[<img src="../gallery/assets/arxiv-2606.26468v1-grains-F6-f5465aed3651a526.png" alt="GRAINS F6：主机、SSD 控制器、内部 DRAM 元数据与 NAND die 内 PE" width="240">](../gallery/papers/isca-2026-grains.md#f6)<br>[F6 · p7 · 完整图与署名](../gallery/papers/isca-2026-grains.md#f6) · [读法](#grains-host-device) | 用嵌套边界区分主机、控制器和闪存内部；编号路径不是延迟刻度。 |
 
 
 <a id="browse-flow"></a>
@@ -783,5 +784,17 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 *同版既有原图，物理 p6 · CC BY 4.0 · [完整署名、精确来源与裁切说明](../gallery/papers/micro-2025-loopfrog.md#f4)*
 
 F4 将这个部件展开为 Slice 0–3，在 Slice 0 中列出 Tags、Valid、Data，并用不同颜色分开 Writes、Reads 与 To/From Memory System。画局部状态时保留外部接口，再列内部字段；这里的“状态”是保存的数据，不是状态转换图，箭头不能给出冲突后的回退步骤或周期数。Read Logic 明确指向同文 [F5 读取示例](../gallery/papers/micro-2025-loopfrog.md#f5)，不要把整个读选择过程想象成 F4 已完整画出。
+
+[返回缩略图](#browse-structure)
+
+
+<a id="grains-host-device"></a>
+## 34. 计算型 SSD：请求跨边界，数据与元数据分别定位
+
+[![GRAINS F6：主机查询入口、SSD 内部元数据和 NAND die 中的处理单元](../gallery/assets/arxiv-2606.26468v1-grains-F6-f5465aed3651a526.png)](../gallery/papers/isca-2026-grains.md#f6)
+
+*固定样本既有原图 · arXiv:2606.26468v1，物理 p7 · CC BY 4.0 · [完整署名、版本与裁切说明](../gallery/papers/isca-2026-grains.md#f6) · [同版原文页](https://arxiv.org/pdf/2606.26468v1#page=7)；不声称与出版社版本相同。*
+
+介绍近存储计算时，先沿 Host System 的 Input Query Preparation 找到 SSD 入口与 Send Results 返回，再区分 Internal DRAM 中两类 Metadata、SSD Controller 内的 FTL／调度器／ISP PE，以及 NAND die 内的 PE。借鉴这张图的嵌套边界与具名箭头，能把“谁发起查询”和“哪些部件在设备内部”同时说清；元数据框不是查询数据本身，不能据此断言所有数据始终原地不动。编号标出处理环节，不给出硬件周期、实际布线或各环节耗时；这些需另有时序或实验依据。
 
 [返回缩略图](#browse-structure)
