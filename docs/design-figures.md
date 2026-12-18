@@ -276,6 +276,7 @@ F4 用同一个橙色 VPN=139 贯穿 (a) 地址关系、(b) 分段映射与 (c) 
 
 **先看图回答：** 哪一张解释“这一周期先做什么”，哪一张解释“信号连到哪里”？`wait_until` 未满足时，事件是否已被消费？
 
+<a id="assassyn-target-and-tool"></a>
 ### 先看 F2：目标流水线怎样对应到两种表达
 
 [![Assassyn F2：目标五级流水线与事件模型、RTL、周期轨迹的对应](../gallery/assets/isca-2025-assassyn-F2-f8f1595bc593dab5.png)](../gallery/papers/isca-2025-assassyn.md#f2)
