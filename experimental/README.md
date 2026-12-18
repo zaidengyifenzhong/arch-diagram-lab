@@ -236,7 +236,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 <a id="redon-f11"></a>
 ## ReDON F11：参数共享与准确率的双轴对照
 
-[原文物理 p12](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.iof5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=12) · [读图练习](../docs/experimental-figures.md#redon-f11)
+[原文物理 p12](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=12) · [读图练习](../docs/experimental-figures.md#redon-f11)
 
 ![ReDON F11 完整分组双轴图](assets/todaes-2026-redon-F11.png)
 
@@ -249,7 +249,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 <a id="fix-f8"></a>
 ## Fix F8：时间分解与不完整比较范围
 
-[原文物理 p12](https://raw.githubusercontent.com/yhdengh/yhdengh.github.ioa9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=12) · [读法](../docs/experimental-figures.md#fix-f8)
+[原文物理 p12](https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=12) · [读法](../docs/experimental-figures.md#fix-f8)
 
 ![Fix F8 完整双面板](assets/eurosys-2026-fix-F8.png)
 
@@ -262,7 +262,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 <a id="looppoint-f3"></a>
 ## LoopPoint F3：IPC 全程与区域放大
 
-[原文物理 p8](https://raw.githubusercontent.com/alenks/alenks.github.io027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=8) · [读法](../docs/experimental-figures.md#looppoint-f3)
+[原文物理 p8](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=8) · [读法](../docs/experimental-figures.md#looppoint-f3)
 
 ![LoopPoint F3 完整双图](assets/taco-2026-looppoint-F3.png)
 
