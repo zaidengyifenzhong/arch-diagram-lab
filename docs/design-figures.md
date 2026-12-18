@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 32 个案例、51 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 33 个案例、53 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -38,6 +38,8 @@
 | **对象关联到哪个同步槽，槽里存什么？**<br>[<img src="../gallery/assets/sosp-2026-xtra-F4-34e7fed99bb5a5df.png" alt="XTRA F4：共享对象映射与 64 位同步槽字段" width="240">](../gallery/papers/sosp-2026-xtra.md#f4)<br>[XTRA F4 · 完整图与署名](../gallery/papers/sosp-2026-xtra.md#f4) · [F3→F4→F5 读法](#xtra-coordination) | 映射箭头与字段放大表达静态关系；事务先后另看 F5。 |
 | **主机接口与网络收发在哪里相接？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F4-1fc3e7b46551bd57.png" alt="NetSparse F4：Host、PCIe、NoC 与 Concat/Deconcat 收发通路" width="240">](../gallery/papers/micro-2025-netsparse.md#f4)<br>[NetSparse F4 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f4) · [读法](#nic-boundaries) | 先认硬件边界，再按箭头区分出站拼接与入站拆分。 |
 | **本地在哪里，百分比数的又是什么？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F1-fd20fca07ac1a5b5.png" alt="PIPM F1：主机本地 DRAM 与 CXL 共享池的拓扑边界" width="240">](../gallery/papers/asplos-2026-pipm.md#f1)<br>[F1 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f1) · [拓扑与 F5/F11 对读](#pipm-topology-evidence) | 区分迁移次数、访问命中与时间损失，不能由链路推出比例。 |
+| **新增部件放在哪里？**<br>[<img src="../gallery/assets/micro-2025-loopfrog-F3-12f4d67c0e11b787.png" alt="LoopFrog F3：共享、分区、复制和新增的处理器结构" width="240">](../gallery/papers/micro-2025-loopfrog.md#f3)<br>[F3 · 完整图与署名](../gallery/papers/micro-2025-loopfrog.md#f3) · [对读](#loopfrog-buffer-boundary) | **该部件内部保存什么？**<br>[<img src="../gallery/assets/micro-2025-loopfrog-F4-34807b550c7a3b1a.png" alt="LoopFrog F4：推测状态缓冲区的切片、字段及读写接口" width="240">](../gallery/papers/micro-2025-loopfrog.md#f4)<br>[F4 · 完整图与署名](../gallery/papers/micro-2025-loopfrog.md#f4) · [对读](#loopfrog-buffer-boundary) |
+
 
 <a id="browse-flow"></a>
 ### 流水线与跨层数据流
@@ -764,3 +766,21 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 介绍多层剖析工具时，用 UCX／ucTrace 边界定位调用拦截与 completion 跟踪，再沿日志箭头到运行结束后的 Log Processing 和 Visualizer；把 MPI rank、设备归因分别接入，便于说明证据来源，但这里是采集与处理流程，连线不是物理网络拓扑，编号也不是请求的实测时长。
 
 [返回缩略图](#browse-software)
+
+
+<a id="loopfrog-buffer-boundary"></a>
+## 33. 系统新增部件到内部状态：先定位，再展开
+
+[![LoopFrog F3：处理器流水线中的共享、分区、复制和新增结构](../gallery/assets/micro-2025-loopfrog-F3-12f4d67c0e11b787.png)](../gallery/papers/micro-2025-loopfrog.md#f3)
+
+*固定样本既有原图 · MICRO 2025 冻结 14 页作者稿，物理 p5 · CC BY 4.0 · [完整署名、精确来源与裁切说明](../gallery/papers/micro-2025-loopfrog.md#f3)*
+
+先按图例区分 Shared structure、Partitioned、Duplicated、New，再在右侧定位 Speculative State Buffer 与 Conflict Detector、L1 Data Cache 的连接。适合借鉴的是用颜色和纹理区分改造类别，并保留部件名称供下一张图定位；这是结构关系，不是芯片物理布局或流水级耗时。
+
+[![LoopFrog F4：推测状态缓冲区的 Slice、Tags/Valid/Data 与读写接口](../gallery/assets/micro-2025-loopfrog-F4-34807b550c7a3b1a.png)](../gallery/papers/micro-2025-loopfrog.md#f4)
+
+*同版既有原图，物理 p6 · CC BY 4.0 · [完整署名、精确来源与裁切说明](../gallery/papers/micro-2025-loopfrog.md#f4)*
+
+F4 将这个部件展开为 Slice 0–3，在 Slice 0 中列出 Tags、Valid、Data，并用不同颜色分开 Writes、Reads 与 To/From Memory System。画局部状态时保留外部接口，再列内部字段；这里的“状态”是保存的数据，不是状态转换图，箭头不能给出冲突后的回退步骤或周期数。Read Logic 明确指向同文 [F5 读取示例](../gallery/papers/micro-2025-loopfrog.md#f5)，不要把整个读选择过程想象成 F4 已完整画出。
+
+[返回缩略图](#browse-structure)
