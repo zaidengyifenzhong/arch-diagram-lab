@@ -1029,7 +1029,7 @@
       "review": "Exact registered 14-page author proceedings PDF hash and p1 CC BY 4.0 checked. Physical p11 Figure 14, section 5.8, full page and complete crop visually reviewed. Both create/stat panels, nine legend entries, filename-byte axes and distinct Op/s scales retained. Authors own filesystem evaluation; no third-party image credit or figure-level exception identified. Text says length sweep fixes prefix sharing at 16 whereas legend includes 4/16/64; retained and disclosed, not reconciled. No code executed."
     },
     {
-      "id": "asplos-2026-pipm-f14",
+      "id": "asplos-2026-pipm-f12",
       "source_id": "asplos-2026-pipm",
       "figure": "F12",
       "physical_page": 10,
