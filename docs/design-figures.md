@@ -439,7 +439,7 @@ Quartz F3 将 Tile 放在 Chiplet 边界内，并放大显示 PE、Router、Scra
 
 *固定样本既有原图 · MICRO 2025 精确作者会议排版稿，物理 p7 · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/micro-2025-quartz.md#f7)*
 
-先从左侧 Router 看 Send & Receive Logic，再沿图中连线找 Update／Send Task Fabric；上方 Load/Store Coalescer 连接 SRAM 与执行结构。画局部放大图时沿用总览的 PE、Router、SRAM 名称，并把不同任务结构放进明确的容器，读者才能从 F3 的层级定位到 F7 的内部路径。这是微架构连接图，不是按比例的芯片布局；箭头不提供时钟、访问延迟或一次任务的完整先后顺序。
+先从左侧 Router 看 Send & Receive Logic，再沿图中连线找 Update／Send Task Fabric；上方 Load/Store Coalescer 连接 SRAM 与执行结构。F3 的 Scratchpad 对应 F7 的 SRAM（§4 称 scratchpad SRAM）；PE、Router 沿用原名。画局部放大图时说明名称对应关系，并把不同任务结构放进明确的容器，读者才能从 F3 的层级定位到 F7 的内部路径。这是微架构连接图，不是按比例的芯片布局；箭头不提供时钟、访问延迟或一次任务的完整先后顺序。
 
 对照[上方并排原图](#browse-hardware-tool)中的 Assassyn F3：Language Frontend → Compiler Opt. & Rewrite → 两个后端，箭头描述表示变换与生成的产物。图中出现 stage 和模拟器引擎，不代表这些软件步骤是 Quartz 的硬件组件，也不意味着 RTL 运行在模拟器上。
 
