@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 35 个案例、56 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 36 个案例、58 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -89,6 +89,8 @@
 | **值已不用，为什么还不能等同于确认可释放？**<br>[<img src="../gallery/assets/micro-2025-atr-F3-270df22dfb060390.png" alt="ATR F3：In-use、Unused、Verified-unused 与指令事件" width="240">](../gallery/papers/micro-2025-atr.md#f3)<br>[ATR F3 · 完整图与署名](../gallery/papers/micro-2025-atr.md#f3) · [读法](#register-lifetime) | 先用最小指令序列说明生命周期，再去 F7 找硬件跟踪位置。 |
 | **一次事务何时进入提交？**<br>[<img src="../gallery/assets/sosp-2026-xtra-F5-f074d5f522d8a5eb.png" alt="XTRA F5：执行、验证与提交跨越主机缓存和CXL目录" width="240">](../gallery/papers/sosp-2026-xtra.md#f5)<br>[XTRA F5 · 完整图与署名](../gallery/papers/sosp-2026-xtra.md#f5) · [三图读法](#xtra-coordination) | F3 先定位资源，F5 展开事务事件；F9 另测工作负载下的结果。 |
 | **公式输出的是最终物理页号吗？**<br>[<img src="../gallery/assets/micro-2025-lvm-F4-119ad67382ce1697.png" alt="LVM F4：同一 VPN 在地址关系、分段模型与树形查找中的对应" width="240">](../gallery/papers/micro-2025-lvm.md#f4)<br>[F4 · p5 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f4) · [与字段图对读](#representation) | 先画一个贯穿多种表示的输入，再区分 PTE 地址和 PTE 内的 PPN。 |
+| **主机怎样连到网络接口？**<br>[<img src="../gallery/assets/micro-2025-cxlnic-F5-a255a4638b7a3451.png" alt="CXL-NIC F5：CXL 控制器、用户设计和 Tx/Rx 边界" width="240">](../gallery/papers/micro-2025-cxlnic.md#f5)<br>[F5 · p6 · 署名与 CC BY-NC-SA 4.0](../gallery/papers/micro-2025-cxlnic.md#f5) · [对读](#cxlnic-structure-polling) | **指针更新后发生哪些消息？**<br>[<img src="../gallery/assets/micro-2025-cxlnic-F6-ea664375c511a518.png" alt="CXL-NIC F6：NC-read 与 CO-read 的尾指针轮询和失效事件" width="240">](../gallery/papers/micro-2025-cxlnic.md#f6)<br>[F6 · p6 · 署名与 CC BY-NC-SA 4.0](../gallery/papers/micro-2025-cxlnic.md#f6) · [对读](#cxlnic-structure-polling) |
+
 
 <a id="browse-simulation"></a>
 ### 仿真工具与执行工作流
@@ -817,3 +819,21 @@ F4 将这个部件展开为 Slice 0–3，在 Slice 0 中列出 Tags、Valid、D
 F4 保留 Host Memory Space／Host XPU 边界，并列三个设备实例，以 TG／pCH、BK 和 FPU／GEMV Unit／MAC Tree 展开资源。借鉴这种“共同抽象＋不同实例”的分图方式，可避免把 F3 的优化器画成 F4 的计算单元；三个 Example 不是一条依次经过的流水线，双向连接也没有给出请求顺序、带宽或实测耗时。
 
 [返回缩略图](#browse-hardware-tool)
+
+
+<a id="cxlnic-structure-polling"></a>
+## 36. 网络接口：部件连接与轮询事件分开画
+
+[![CXL-NIC F5：主机、CXL 控制器、用户设计及网络 Tx/Rx](../gallery/assets/micro-2025-cxlnic-F5-a255a4638b7a3451.png)](../gallery/papers/micro-2025-cxlnic.md#f5)
+
+*固定样本既有原图 · 15 页 MICRO 2025 作者托管 ACM 排版稿，物理 p6；不声称与出版社字节一致 · [完整署名与修改说明](../gallery/papers/micro-2025-cxlnic.md#f5) · CC BY-NC-SA 4.0：仅限非商业使用，改编须相同许可共享。*
+
+介绍接口结构时，沿 Host CPU → PCIe PHY → CXL controller 找主机侧入口，再定位 User design 中的 DMU、PFU 与 Network interface 的 Tx/Rx。F5 将粉色 Config. 虚线与部件连接分开标记；这是组件关系，不是物理版图，也没有展开一次轮询的消息顺序。
+
+[![CXL-NIC F6：主机内存更新前后的非一致性与一致性读取事件](../gallery/assets/micro-2025-cxlnic-F6-ea664375c511a518.png)](../gallery/papers/micro-2025-cxlnic.md#f6)
+
+*同版原图，物理 p6 · [完整署名、来源与修改说明](../gallery/papers/micro-2025-cxlnic.md#f6) · CC BY-NC-SA 4.0：仅限非商业使用，改编须相同许可共享。*
+
+F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与右侧 CO-read，在 N → N+1 更新旁保留 invalidation 标记。借鉴时让结构图回答“有哪些端点”，另用事件图回答“更新前后交换什么”；F6 是尾指针轮询示意，不是完整网络包传输过程，箭头间距不能读作等间隔周期或测得时延，HMC 也不能擅自等同于 F5 的某个内部框。
+
+[返回缩略图](#browse-state)
