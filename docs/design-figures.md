@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 37 个案例、60 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 37 个案例、61 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -82,6 +82,7 @@
 | **谁必须等谁？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F4-59777761ef8bdad6.png" alt="vCXLGen F4：参与者泳道、消息名称与先后关系" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f4)<br>[vCXLGen F4 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [读法](#protocol) | **一个表项到底存什么？**<br>[<img src="../gallery/assets/micro-2025-lvm-F8-78b813d9e61ee061.png" alt="LVM F8：可见字段与位宽，不是完整存储预算" width="240">](../gallery/papers/micro-2025-lvm.md#f8)<br>[LVM F8 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f8) · [读法](#representation) |
 | **字段如何用于跨cell一致性检查？**<br>[<img src="../gallery/assets/asplos-2026-crest-F7-fed5dc9c4c6aac98.png" alt="CREST F7：新旧值混合的冲突与记录头、cell 快照检查" width="240">](../gallery/papers/asplos-2026-crest.md#f7)<br>[CREST F7 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f7) · [读法](#cell-conflict) | **检查所需状态存在哪里？**<br>[<img src="../gallery/assets/asplos-2026-crest-F6-076281c78a2ca002.png" alt="CREST F6：记录头汇集锁与 epoch，cell 保留版本和值" width="240">](../gallery/papers/asplos-2026-crest.md#f6)<br>[CREST F6 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f6) · [与 F7 对读](#cell-conflict) |
 | **同一请求有哪些状态分支？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F6-098feee83088faff.png" alt="vCXLGen F6：从同一初态与 GetM 请求展开不同消息和状态分支" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f6)<br>[vCXLGen F6 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f6) · [读法](#protocol) | **何时真的移动一条缓存线？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F9-1fae487e6e262bc9.png" alt="PIPM F9：目录状态、内存位与条件化缓存线迁移" width="240">](../gallery/papers/asplos-2026-pipm.md#f9)<br>[PIPM F9 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f9) · [读法](#pipm-resource-events) |
+| **队列何时停止等待、送往下一阶段？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F7-c03ba56f285289d9.png" alt="NetSparse F7：拼接队列、到期时间队列与满队列或到期放行条件" width="240">](../gallery/papers/micro-2025-netsparse.md#f7)<br>[F7 · p7 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f7) · [与系统边界对读](#nic-boundaries) | 分开画请求存放位置与到期记录，再把放行条件写在出口；不是拥塞测量图。 |
 | **目录枚举怎样重叠请求与读取？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F6-3b57a34746c5213a.png" alt="HMFS F6：五种配置的请求、PM 与 DRAM 读取时序" width="240">](../gallery/papers/socc-2025-hmfs.md#f6)<br>[HMFS F6 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f6) · [读法](#directory-listing-timeline) | 同文 F3 定位资源，F6 展开时序；横轴没有实测刻度。 |
 | **slab 满了以后还归谁管？**<br>[<img src="../gallery/assets/asplos-2026-cxlalloc-F4-65ce4d6ec2841890.png" alt="Cxlalloc F4：TL sized 按 full 与 remote 条件进入 Detached 或 Disowned" width="240">](../gallery/papers/asplos-2026-cxlalloc.md#f4)<br>[Cxlalloc F4 · 完整图与署名](../gallery/papers/asplos-2026-cxlalloc.md#f4) · [读法](#allocator-lifecycle) | 状态框描述管理状态，边标签同时写触发操作和条件；不是物理搬运路线。 |
 | **初始尝试失败后，进入哪一批并行补救？**<br>[<img src="../gallery/assets/arxiv-2507.00254v3-bpsf-F4-919d277f6fa24f4c.png" alt="BP-SF F4：初始 BP 成功直接返回，失败后并行探索修改校验子" width="240">](../gallery/papers/hpca-2026-bpsf.md#f4)<br>[BP-SF F4 · 完整图与署名](../gallery/papers/hpca-2026-bpsf.md#f4) · [读法](#success-and-fallback) | 两个判定点界定初始尝试与并行补救；分支长短不表示耗时。 |
@@ -689,6 +690,12 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 **可借鉴与边界：** 用同一张结构图保留主机侧、片内连接和网络侧三种位置，并给相反方向的操作各自命名；适合解释新增处理模块接在什么路径上。这里的连线不是按比例的延迟，也不显示每次请求的全部事件顺序或整个集群拓扑；不能由模块数推断吞吐。
 
 **下一张看事件：** [同文 F3：一次属性请求跨 Host、SNIC 与交换机的过程](../gallery/papers/micro-2025-netsparse.md#f3)（同版物理 p5）。F4 先交代模块接在哪里，F3 再用编号追踪过滤、缓存命中／未命中与响应回写；画网络接口论文时，可用这对图分开回答“接在哪”和“请求怎样走”，但编号不是耗时刻度，正文还说明有图中未画出的请求合并检查。
+
+[![NetSparse F7：请求拼接队列与到期时间队列的关联和放行条件](../gallery/assets/micro-2025-netsparse-F7-c03ba56f285289d9.png)](../gallery/papers/micro-2025-netsparse.md#f7)
+
+*固定样本既有原图 · Gerasimos Gerogiannis 等 · 同一 MICRO 2025 作者 17 页会议排版稿，物理 p7 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/micro-2025-netsparse.md#f7) · [原文页](https://gergerog.github.io/files/micro25-3.pdf#page=7)*
+
+**再把等待与放行条件画在出口：** F7 将 CQ 内的请求、公共头字段和 EQ index，与上方 EQ 的到期记录分开；新请求遇空 CQ 时登记 ET，出口注明“位于 EQ 队首且 Time > ET”或“CQ Full”才送往下一流水级。可借鉴这种“存在哪里＋何时放行”的画法来补足 F4 的模块连线；箭头不是周期轴，画出的槽数不应当作实际容量，也不能单凭此图判断等待时长、队列公平性或拥塞下的吞吐。
 
 [返回硬件缩略图](#browse-structure)
 
