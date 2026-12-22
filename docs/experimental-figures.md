@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **65 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **66 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -77,6 +77,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **都是时延堆叠，单位倍率相同吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F4.png" alt="CREST F4：Motor 已提交事务，TPC-C 轴为 100 us，SmallBank 为 us" width="260">](../experimental/assets/asplos-2026-crest-F4.png)<br>[读法](#crest-f4) · [署名](../experimental/README.md#crest-f4) | 左右是不同负载、不同自变量；先换算单位，不凭柱高跨面板比较。 |
 | **总时延花在哪些阶段？**<br>[<img src="../experimental/assets/asplos-2026-crest-F14.png" alt="CREST F14：平均时延堆叠" width="260">](../experimental/assets/asplos-2026-crest-F14.png)<br>[读法](#crest-f14) · [署名](../experimental/README.md#crest-f14) | **逐步加入机制，是否都受益？**<br>[<img src="../experimental/assets/asplos-2026-crest-F15.png" alt="CREST F15：增量配置因素分析" width="260">](../experimental/assets/asplos-2026-crest-F15.png)<br>[读法](#crest-f15) · [署名](../experimental/README.md#crest-f15) |
 | **工作在各个 SM 上均衡吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F7.png" alt="Fused3S F7：逐 SM 活动时间前后对照" width="260">](../experimental/assets/ics-2025-fused3s-F7.png)<br>[读法](#fused3s-f7) · [署名](../experimental/README.md#fused3s-f7) | **局部加速为何不等于整模型加速？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F8.png" alt="Fused3S F8：端到端比值与内核时间占比" width="260">](../experimental/assets/ics-2025-fused3s-F8.png)<br>[读法](#fused3s-f8) · [署名](../experimental/README.md#fused3s-f8) |
 | **缓存覆盖相近，吞吐为何不同？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F8.png" alt="LDC F8：覆盖、吞吐、命中率及固定写比例下的读写时延" width="260">](../experimental/assets/eurosys-2026-ldc-F8.png)<br>[读法](#ldc-f8) · [署名](../experimental/README.md#ldc-f8) | **时延分桶，堆叠的是概率吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F13.png" alt="vCXLGen F13：按时延区间和读写类型分解归一化 LLC 累积周期" width="260">](../experimental/assets/asplos-2026-vcxlgen-F13.png)<br>[读法](#vcxlgen-f13) · [署名](../experimental/README.md#vcxlgen-f13) |
@@ -169,6 +170,7 @@
 | 扩服务器与扩数据集的两组测量 | 是资源扩展还是数据规模？不同横轴分面 | [HMFS F9：两种扩展性](#hmfs-f9) |
 | 固定并发下比较不同操作组合 | 分组柱配就地的操作比例；类别不连成连续趋势，不把不同操作的吞吐倒数当延迟 | [vCXLGen F14：YCSB 配比](#vcxlgen-f14) |
 | 线程扫描同时调整硬件资源 | 按工作负载分面，协议共用轴；必须注明随横轴改变的资源，不能仅凭曲线称固定资源扩展 | [vCXLGen F15：资源随规模调整](#vcxlgen-f15) |
+| 同为时延分解，但各面板带不同单位倍率 | 完整保留轴上的倍率并说明样本口径；分面柱高和刻度数字都不能直接横比 | [CREST F4：100 µs 与 µs](#crest-f4) |
 | 按时延区间分类的事务累积周期 | 分桶贡献而非概率？标明累积量、参照和区间阈值 | [vCXLGen F13：LLC 周期分桶](#vcxlgen-f13) |
 | 层选择的参数量与训练准确率 | 固定配置列对齐两种量纲；同参数预算内找质量差异 | [ReDON F9：调制层选择](#redon-f9) |
 | 同一操作的不同路径／请求类别 | 分组报告同单位结果，避免单一汇总掩盖类别差异 | [HMFS F12：同目录与跨目录 rename](#hmfs-f12) |
@@ -1408,6 +1410,23 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 **数据 → 画法：** 类别用分组柱，并在组旁解释操作配比，读者才能按同一负载比较协议；A 到 F 不是等距的负载强度，不能连成“压力越大”的趋势。吞吐也不能简单取倒数作操作延迟。
 
 **跨图先核设置：** §9.5 的 [F12 运行时间](#vcxlgen-f12)和 [F13 LLC 累积周期](#vcxlgen-f13)采用所有内存访问指向远端 CXL 内存的条件；§9.6 的 KVS 使用混合内存，允许共享对象驻留远端，其他线程私有数据保持本地。因此不能把这些图的协议差异拼成同一设置下的因果分解。[F15](#vcxlgen-f15)只取 A/B 扫描 1–32 线程，并调整核、L1 与 LLC bank；也不能把它的任意点默认为本图固定配置的重复测量。
+
+<a id="crest-f4"></a>
+## 原图卡：同样写 Latency，为什么不能直接比刻度数字？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![CREST F4：完整 Motor 阶段耗时双面板](../experimental/assets/asplos-2026-crest-F4.png)](../experimental/assets/asplos-2026-crest-F4.png)
+
+**F4，物理 p5／印刷 p514，18 物理页 ASPLOS 作者固定稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#crest-f4) · [§2.3 设置和统计对象，p4](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=4) · [图及解释，p5](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=5)。
+
+这是 Motor 的实测已提交事务耗时分解，不是 CREST 的性能图，也不是所有尝试的时延分布。两台计算节点各运行 60 个 coordinators，配两台内存节点；每柱分为 Exec、Validate、Commit，正文说明后两者共同构成提交阶段。
+
+左图 TPC-C 将仓库数从 80 减到 20，纵轴单位为 **100 µs**，例如刻度 2 表示 200 µs；右图 SmallBank 将 Zipf 参数 θ 从 0.1 增至 1.22，纵轴直接以 **µs** 计。两种自变量都用于增加争用，却不是同一连续尺度。
+
+**数据 → 画法：** 用堆叠展示阶段组成、用分面区分负载时，单位倍率和统计对象必须贴近图。不能把左图刻度 6 与右图刻度 64 按数字大小比较，也不能把等高柱当相同耗时。已提交事务的汇总不包含完整失败／重试分布；本图也未给分位数或运行间波动。
+
+[F3](#crest-f3)另报中止率及假冲突比例，不可与这些阶段时间相加；[F14](#crest-f14)才是 CREST／FORD／Motor 的评估分解，不能把本图 Motor 动机实验当作 CREST 改进已获验证。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

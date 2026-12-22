@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、65 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、66 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -834,3 +834,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![vCXLGen F14：固定 8 线程、2 集群的 YCSB 模拟吞吐](assets/asplos-2026-vcxlgen-F14.png)
 
 [原文物理 p15](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=15) · [读法](../docs/experimental-figures.md#vcxlgen-f14)。修改：360 dpi 完整图框裁切栅格化，保留五组操作配比、三种协议图例、轴与单位，排除图注及相邻 F15；不重绘、不改色。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
+
+
+<a id="crest-f4"></a>
+## CREST F4：Motor 已提交事务的阶段耗时与单位倍率
+
+署名：Qihan Kang、Mi Zhang、Patrick P. C. Lee、Yongkang Hu。*CREST: High-Performance Contention Resolution for Disaggregated Transactions*，ASPLOS 2026，DOI 10.1145/3779212.3790148。来源：[18 物理页精确作者 Git 稿（含 ACM 封面）](https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf)，Git blob `58431c04f1616ff0ef59373d12551f7a9ad89be0`，源 SHA-256 `8959c95983881113fa914d9ef6afae5b50ad462b15b307d323b755578dd5eb03`。样本外补充，不增加固定样本覆盖。
+
+物理 p2 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，Copyright 2026 held by owner/authors；核对 F4 物理 p5、§2.3 p4–5，未见本图第三方信用或许可例外。无作者背书含义。
+
+![CREST F4：Motor 在 TPC-C 与 SmallBank 下的阶段耗时](assets/asplos-2026-crest-F4.png)
+
+[原文物理 p5](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=5) · [读法](../docs/experimental-figures.md#crest-f4)。修改：360 dpi 完整双面板裁切栅格化，保留所有图例、轴、倍率单位及面板标签，排除图注及相邻 F5；不重绘、不改色。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。

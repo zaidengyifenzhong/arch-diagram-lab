@@ -1236,6 +1236,25 @@
       "dpi": 360,
       "license": "CC-BY-4.0",
       "review": "Exact registered 20-page author Git PDF SHA verified; p1 CC BY 4.0, complete F14 p15 and sections 9.5-9.6 pp13-15 checked. No third-party credit or figure-specific exception. All five YCSB groups, operation proportions, three protocol legends, full axes and Kops/s units retained. Caption and adjacent F15 excluded. gem5 SE/Garnet simulation, 8 threads across 2 clusters; KVS shared objects may reside remotely while thread-private data remain local, unlike the all-remote assumptions in section 9.5. Supplemental outside fixed100."
+    },
+    {
+      "id": "asplos-2026-crest-f4",
+      "source_id": "asplos-2026-crest",
+      "figure": "F4",
+      "physical_page": 5,
+      "asset": "assets/asplos-2026-crest-F4.png",
+      "sha256": "2b2bfbadb1d1f7b1d5ebe69e97e54bed979fba78e18533198ad173b76681cbb0",
+      "width": 1180,
+      "height": 450,
+      "crop_box_pdf_points": [
+        58,
+        70,
+        294,
+        160
+      ],
+      "dpi": 360,
+      "license": "CC-BY-4.0",
+      "review": "Exact 18-physical-page registered author Git PDF SHA verified. Printed CC BY 4.0 p2; complete F4 p5 and section 2.3 pp4-5 checked, no figure-specific third-party credit or exception. Full TPC-C and SmallBank panels, all labels/legends retained; caption and neighboring F5 excluded. Measured Motor committed transactions, not CREST nor distribution of all attempts. Left axis in 100 microseconds, right in microseconds; warehouse count decreases while Zipf theta increases. Two compute nodes with 60 coordinators each and two memory nodes. Supplemental outside fixed100."
     }
   ],
   "sources": {
