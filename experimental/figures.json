@@ -1198,6 +1198,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 16-page ISCA author Git PDF SHA verified. P1 CC BY 4.0; complete F12 p10, section 6 p9 and Q3 pp10-11 checked. No third-party image credit or exception at F12. Both Handcrafted and HLS-generated panels, log2 ticks, axis label, all designs/gmean and clipped-bar 32/20 annotations retained; caption and F13 excluded, no redrawing/recoloring. Performance per normalized synthesis area relative to respective references, not raw speedup or silicon measurement; priority queue and systolic PE performance assumed equal from identical desired II. Supplemental outside fixed100."
+    },
+    {
+      "id": "asplos-2026-vcxlgen-f15",
+      "source_id": "asplos-2026-vcxlgen",
+      "figure": "F15",
+      "physical_page": 15,
+      "asset": "assets/asplos-2026-vcxlgen-F15.png",
+      "sha256": "6456c1a70ba581ad4fd075347fefc2fa7f85a264c84c4e8d8f7de16c93fd570c",
+      "width": 1220,
+      "height": 345,
+      "crop_box_pdf_points": [
+        316,
+        72,
+        560,
+        141
+      ],
+      "dpi": 360,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 20-page author Git PDF SHA verified; p1 CC BY 4.0, full F15 p15 and sections 9.5-9.6 pp13-15 checked. No figure-specific third-party credit or exception. Both YCSB-A/B panels, shared throughput Kops/s scale, thread axes, three protocol legends and all markers retained. Caption and adjacent F14 excluded. gem5 SE/Garnet simulation, not physical CXL measurement. Cores, L1s and LLC banks adjusted with 1-32 threads; not fixed-hardware scaling or strong-scaling proof. Supplemental outside fixed100."
     }
   ],
   "sources": {
@@ -1372,7 +1391,7 @@
       "bytes": 1634841,
       "sha256": "7b94d57e9f5e67e92cf3acf554c45b77e9877838ada07aeaad484acf32228113",
       "license_evidence": "Visible CC BY 4.0 copyright notice on physical page 1, copyright 2026 owner/authors.",
-      "modifications": "Complete F11/F12/F13 cropped; per-figure DPI recorded in manifest; caption, neighboring figures and prose excluded; no redrawing or recoloring.",
+      "modifications": "Complete F11/F12/F13/F15 cropped; per-figure DPI recorded in manifest; caption, neighboring figures and prose excluded; no redrawing or recoloring.",
       "provenance_type": "pdf_crop"
     },
     "isca-2025-assassyn": {

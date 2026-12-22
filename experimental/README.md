@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、63 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、64 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -810,3 +810,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![Assassyn F12：Handcrafted 与 HLS-generated 两面板的面积归一性能比](assets/isca-2025-assassyn-F12.png)
 
 [原文物理 p10](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=10) · [读法](../docs/experimental-figures.md#assassyn-f12)。修改：432 dpi 完整双面板裁切栅格化，保留纵轴、全部设计标签、gmean、对数刻度及越界柱的 32／20 数值；排除图注和相邻 F13，不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
+
+
+<a id="vcxlgen-f15"></a>
+## vCXLGen F15：随线程数调整资源的吞吐扩展
+
+署名：Anatole Lefort、Julian Pritzi、Nicolò Carpentieri、David Schall、Simon Dittrich、Soham Chakraborty、Nicolai Oswald、Pramod Bhatotia。*vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures*，ASPLOS 2026，DOI 10.1145/3779212.3790245。来源：[20 页精确作者 Git 稿](https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf)，Git blob `155054ad656dec2d65d69f81d3c4b57b7660d60c`，源 SHA-256 `7b94d57e9f5e67e92cf3acf554c45b77e9877838ada07aeaad484acf32228113`。样本外补充，不增加固定样本覆盖。
+
+首页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，Copyright 2026 held by owner/authors；核对 F15 物理 p15、§9.5–9.6 p13–15，未见本图第三方信用或许可例外。无作者背书含义。
+
+![vCXLGen F15：YCSB-A/B 的线程数与模拟吞吐](assets/asplos-2026-vcxlgen-F15.png)
+
+[原文物理 p15](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=15) · [读法](../docs/experimental-figures.md#vcxlgen-f15)。修改：360 dpi 完整双面板裁切栅格化，保留全部图例、轴、单位与标记，排除图注及相邻 F14；不重绘、不改色。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。

@@ -24,6 +24,8 @@ SYNAPSE（MICRO 2026）是另一个控制器合成工作；以下只链接 TUM �
 
 来源：[精确作者Git文件](https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf)。首页可见 CC BY 4.0、DOI 10.1145/3779212.3790245；20页作者稿，不推定与正式出版社文件字节相同。源PDF SHA-256：`7b94d57e9f5e67e92cf3acf554c45b77e9877838ada07aeaad484acf32228113`；Git blob：`155054ad656dec2d65d69f81d3c4b57b7660d60c`。已目视核对首页、图页、图注和最终裁图，未发现这些图的第三方署名或许可例外。PDF不随库分发。
 
+[实验 F15：线程与资源同时扩展时的模拟吞吐](../../docs/experimental-figures.md#vcxlgen-f15)，不同于固定硬件只增加线程。
+
 ## 图号导航
 
 [F3](#f3) · [F4](#f4) · [F6](#f6)

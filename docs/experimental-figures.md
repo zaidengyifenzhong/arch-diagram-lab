@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **63 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **64 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -48,6 +48,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **线程增加时，硬件资源也跟着变吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F15.png" alt="vCXLGen F15：YCSB-A/B 在 1 至 32 线程下的吞吐，单位 Kops/s" width="260">](../experimental/assets/asplos-2026-vcxlgen-F15.png)<br>[读法](#vcxlgen-f15) · [署名](../experimental/README.md#vcxlgen-f15) | 核、L1 与 LLC bank 同步调整；这是 gem5 模拟，不是固定机器只加线程。 |
 | **带宽变化，收益怎样变化？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F15.png" alt="PIPM F15：三档带宽下归一化 IPC" width="260">](../experimental/assets/asplos-2026-pipm-F15.png)<br>[读法](#pipm-f15) · [署名](../experimental/README.md#pipm-f15) | **有限容量离理想缓存还有多远？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F16.png" alt="PIPM F16：三档本地重映射缓存相对无限容量的性能" width="260">](../experimental/assets/asplos-2026-pipm-F16.png)<br>[读法](#pipm-f16) · [署名](../experimental/README.md#pipm-f16) |
 | **副本更多，总缓存也更多吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F9.png" alt="LDC F9：固定每副本缓存比例的 3/5 副本吞吐比较" width="260">](../experimental/assets/eurosys-2026-ldc-F9.png)<br>[读法](#ldc-f9) · [署名](../experimental/README.md#ldc-f9) | 每副本缓存固定为数据集的 20%，不是固定集群缓存总量；柱顶倍率各除以本系统的 3 副本结果。 |
 | **达到相同吞吐，需要多少缓存？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F10.png" alt="LDC F10：OrigCache 容量曲线与 LDC 固定容量的吞吐目标" width="260">](../experimental/assets/eurosys-2026-ldc-F10.png)<br>[读法](#ldc-f10) · [署名](../experimental/README.md#ldc-f10) | **扩服务器，还是扩数据量？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F9.png" alt="HMFS F9：服务器数量与文件总量两种扩展性" width="260">](../experimental/assets/socc-2025-hmfs-F9.png)<br>[读法](#hmfs-f9) · [署名](../experimental/README.md#hmfs-f9) |
@@ -165,6 +166,7 @@
 | 资源扫描曲线与固定目标值 | 达到同一吞吐要多少资源？曲线与目标线求交 | [LDC F10：缓存容量需求](#ldc-f10) |
 | 加机器，是固定总工作量还是随规模增加数据？ | XTRA 固定每主机数据量，1→8 主机时总数据量增长；HMFS F9(a) 测峰值吞吐，都不能据此读出强缩放加速比。测强缩放应固定总任务量与任务组成，比较完成时间；仅固定数据集不等于固定请求压力，还须交代客户端并发／到达规则 | [XTRA F10：数据随主机增长](#xtra-f10) · [HMFS F9：峰值吞吐与数据规模](#hmfs-f9) |
 | 扩服务器与扩数据集的两组测量 | 是资源扩展还是数据规模？不同横轴分面 | [HMFS F9：两种扩展性](#hmfs-f9) |
+| 线程扫描同时调整硬件资源 | 按工作负载分面，协议共用轴；必须注明随横轴改变的资源，不能仅凭曲线称固定资源扩展 | [vCXLGen F15：资源随规模调整](#vcxlgen-f15) |
 | 按时延区间分类的事务累积周期 | 分桶贡献而非概率？标明累积量、参照和区间阈值 | [vCXLGen F13：LLC 周期分桶](#vcxlgen-f13) |
 | 层选择的参数量与训练准确率 | 固定配置列对齐两种量纲；同参数预算内找质量差异 | [ReDON F9：调制层选择](#redon-f9) |
 | 同一操作的不同路径／请求类别 | 分组报告同单位结果，避免单一汇总掩盖类别差异 | [HMFS F12：同目录与跨目录 rename](#hmfs-f12) |
@@ -1372,6 +1374,21 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 **数据 → 画法：** 合成指标用于比较性能／面积的相对效率，轴名必须保留分母；要判断改善来自速度还是面积，还需分别查看 [F15 性能原图](#assassyn-f15)及[同页 F14 面积原文（未收录原图）](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=10)。轴采用 2 的幂刻度，显示顶端为 8；`kmp` 的 32、`spmv` 的 20 是原图保留的越界值，不能按可见柱顶读成 8，也不能把 32 解释为运行快 32 倍。
 
 Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假定性能相同；CPU 与 HLS 加速器的性能来自模拟。面积用 Yosys＋ASAP7 综合估算，并排除内存相关模块；不是全部设计都经同一种性能测量，更不是实物芯片结果。正文还说明 systolic PE 的参考 Gemmini 支持更多数据流灵活性，因此不能把面积差全归给语言本身。
+
+<a id="vcxlgen-f15"></a>
+## 原图卡：线程扩展曲线，哪些资源也在变化？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![vCXLGen F15：完整 YCSB-A/B 吞吐扩展双面板](../experimental/assets/asplos-2026-vcxlgen-F15.png)](../experimental/assets/asplos-2026-vcxlgen-F15.png)
+
+**F15，物理 p15，20 页 ASPLOS 2026 作者固定稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#vcxlgen-f15) · [§9.5 与表5，p13](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=13) · [§9.6 方法，p14](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=14) · [F15 与扩展设置，p15](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=15)。
+
+横轴为 1–32 个线程，纵轴是吞吐 Kops/s，不是归一化加速比。A 为 50% read／50% update，B 为 95% read／5% update；两面板共用吞吐刻度，三条线比较 MOESI、MESI-Br、CXL-Br。§9.5–9.6 使用 gem5 SE 与 Garnet 模拟，KVS 的共享对象可放在远端 CXL 内存、线程私有数据保留本地；不是实体 CXL 机器的吞吐测量，也没有完整建模 PCIe 传输开销。
+
+**数据 → 画法：** 同一指标按负载分面、同一面板按协议画多条线，但横轴旁必须交代联动配置。正文明确随线程数调整 cores、L1s 和 LLC banks，曲线在所测 16 线程之后趋平；不能把它描述为固定硬件只加线程，或据此证明固定总工作量的强缩放。图没有拆出平台、锁竞争等因素的独立贡献，不能仅凭趋平区间判定哪个部件成为瓶颈。
+
+与 [F12 的逐应用归一化运行时间](#vcxlgen-f12)不同，这里读的是同一 KVS 的绝对吞吐与资源扩展条件；原单位、工作负载和参照不能互换。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习
