@@ -76,6 +76,8 @@
 
 ## F6
 
+[精选对读：包内字段与队列放行条件](../../docs/design-figures.md#netsparse-packet-fields) · [F7：队列条件](#f7)。
+
 **非实验图 · 网络协议字段**
 
 ![图 6：网络协议字段。原论文 NetSparse: In-Network Acceleration of Distributed Sparse Kernels，PDF 第 7 页。](../assets/micro-2025-netsparse-F6-96942c06a22e11fa.png)

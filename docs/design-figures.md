@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、97 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、98 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -39,6 +39,7 @@
 | **请求分配到哪个设备，设备内部又在哪里计算？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F6-1ef61890f453e99e.png" alt="CHIME F6：GPU–DIMM-PIM系统总览图" width="240">](../gallery/papers/isca-2026-chime.md#f6)<br>[F6 · p6 · 署名与许可](../gallery/papers/isca-2026-chime.md#f6) · [对读](#chime-placement-pipeline) | 请求映射、PCIe 路径与部件放大分别读；不是宿主运行流程。 |
 | **可重构阵列中，哪些对象移动、哪些保持原位？**<br>[<img src="../gallery/assets/dac-2024-qpilot-F2-196d27fc2b2fe887.png" alt="Q-Pilot F2：固定 SLM 原子、可移动 AOD 网格与 Rydberg 范围" width="240">](../gallery/papers/dac-2024-qpilot.md#f2)<br>[F2 · p1 · 署名与许可](../gallery/papers/dac-2024-qpilot.md#f2) · [读法](#qpilot-movable-grid) | 用编号追踪前后位置，图例分开网格、作用范围与有效 CZ；不是连续运动轨迹或时延图。 |
 | **配对连接与共享池怎样并排交代？**<br>[<img src="../gallery/assets/asplos-2026-cxlmodel-F4-91b77ebbe8e73c88.png" alt="CXL0 F4：Host-Device Pairing 与 Memory Pool 两种组织" width="240">](../gallery/papers/asplos-2026-cxlmodel.md#f4)<br>[F4 · p9 · 署名与许可](../gallery/papers/asplos-2026-cxlmodel.md#f4) · [读法](#cxl-topology-contrast) | 保留相同 Host／Cache 标记，以协议标签区分连接；不是访问时间线。 |
+| **包内格式怎样区别于队列放行条件？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F6-96942c06a22e11fa.png" alt="NetSparse F6：分层协议字段、字节宽度与重复 PR 记录" width="240">](../gallery/papers/micro-2025-netsparse.md#f6)<br>[F6 · p7 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f6) · [读法](#netsparse-packet-fields) | 用层名、字段宽度和重复记录画格式；等待条件另用队列图表达。 |
 | **局部单元怎样同时交代主机、内存与网络出口？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F5-b1f5b94d3f5b8955.png" alt="NetSparse F5：RIG 单元内部缓冲、逻辑引擎与主机、内存、网络接口" width="240">](../gallery/papers/micro-2025-netsparse.md#f5)<br>[F5 · p6 · 署名与许可](../gallery/papers/micro-2025-netsparse.md#f5) · [读法](#netsparse-rig-ports) | 保留单元外框，让内部状态与外部收发接口分别可见。 |
 | **硬件共享层次怎样变成可搜索配置？**<br>[<img src="../gallery/assets/dac-2026-sandwich-F6-3795d05b686a339c.png" alt="Sandwich F6：资源层次、TopoTree 变换与配置解释双面板" width="240">](../gallery/papers/dac-2026-sandwich.md#f6)<br>[F6 · p5 · 署名与许可](../gallery/papers/dac-2026-sandwich.md#f6) · [读法](#sandwich-resource-tree) | 树边是共享层次；Group／Remove 改变搜索表示与用核方案，不改造芯片。 |
 | **事务阶段和存储区域怎样放在一张总览中？**<br>[<img src="../gallery/assets/asplos-2026-crest-F5-63832b623bf1967b.png" alt="CREST F5：计算池的事务工作流与内存池的记录、日志分区" width="240">](../gallery/papers/asplos-2026-crest.md#f5)<br>[F5 · p5 · 署名与许可](../gallery/papers/asplos-2026-crest.md#f5) · [读法](#crest-pools-workflow) | 用池边界分位置，用内部框分职责；两列不是两条时间轴。 |
@@ -873,6 +874,15 @@ F4 定位整张网卡，F5 才展开 RIG Unit：外框内分开 Logic Engine、I
 *固定样本既有原图 · Gerasimos Gerogiannis 等 · 同一 MICRO 2025 作者 17 页会议排版稿，物理 p7 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/micro-2025-netsparse.md#f7) · [原文页](https://gergerog.github.io/files/micro25-3.pdf#page=7)*
 
 **再把等待与放行条件画在出口：** F7 将 CQ 内的请求、公共头字段和 EQ index，与上方 EQ 的到期记录分开；新请求遇空 CQ 时登记 ET，出口注明“位于 EQ 队首且 Time > ET”或“CQ Full”才送往下一流水级。可借鉴这种“存在哪里＋何时放行”的画法来补足 F4 的模块连线；箭头不是周期轴，画出的槽数不应当作实际容量，也不能单凭此图判断等待时长、队列公平性或拥塞下的吞吐。
+
+<a id="netsparse-packet-fields"></a>
+### 包内字段与队列条件分开画
+
+[![NetSparse F6：协议层、公共字段与重复 PR 记录](../gallery/assets/micro-2025-netsparse-F6-96942c06a22e11fa.png)](../gallery/papers/micro-2025-netsparse.md#f6)
+
+*固定样本既有原图 · Gerasimos Gerogiannis 等 · 同一 17 页 MICRO 2025 作者会议排版稿，物理 p7 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/micro-2025-netsparse.md#f6) · [同版原文页](https://gergerog.github.io/files/micro25-3.pdf#page=7)*
+
+F6 用 Upper Layers、Concatenation Layer、PR Layer 分开层次：Type／Dest／Len／#PRs 在公共部分，右侧两行重复 Src、Src tid、Idx、ID、Payload，并保留字段上方的字节宽度。需要解释“一个包里怎样容纳多条记录”时，可用这种公共部分＋重复记录的布局，再与上方 F7 的队列和放行条件分图表达。两行记录不是两个发送周期，字段左右排列也不是处理流水线；Payload 未标宽度，不能按框宽补算固定包长或有效载荷比例。这里只按原图可见字段读格式，不从格式推断等待时长、传输带宽或协议执行顺序。
 
 [返回硬件缩略图](#browse-structure)
 
