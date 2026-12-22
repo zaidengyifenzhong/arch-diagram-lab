@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **60 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **61 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -96,6 +96,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **权重变了，评分还表示同一种收益吗？**<br>[<img src="../experimental/assets/dac-2026-hypas-F6.png" alt="HyPAS F6：同一基准的六组权重与加权改善分数" width="260">](../experimental/assets/dac-2026-hypas-F6.png)<br>[读法](#hypas-f6)（含图例入口） · [署名](../experimental/README.md#hypas-f6) | 加权质量分数不是运行秒数，也不是单项性能增益。 |
 | **运行工具需要多久，是否已碰时间预算？**<br>[<img src="../experimental/assets/dac-2026-hypas-F5.png" alt="HyPAS F5：布局工具运行秒数的对数柱图" width="260">](../experimental/assets/dac-2026-hypas-F5.png)<br>[读法](#hypas-f5) · [署名](../experimental/README.md#hypas-f5) | 样本外实验；7200 秒为图注上限，不是目标电路时延。 |
 | **同样是微秒，测量边界一样吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F8.png" alt="HMFS F8：分布式系统与无网络开销的本地 Ext4-DAX 平均延迟" width="260">](../experimental/assets/socc-2025-hmfs-F8.png)<br>[读法](#hmfs-f8) · [署名](../experimental/README.md#hmfs-f8) | 单客户端平均值；本地参考不等于去掉网络后的同一实现。 |
 | **训练好，测试也一样好吗？**<br>[<img src="../experimental/assets/todaes-2026-redon-F8.png" alt="ReDON F8：两种自调制方式下的训练与测试准确率，横轴从 70% 开始" width="260">](../experimental/assets/todaes-2026-redon-F8.png)<br>[读法](#redon-f8) · [署名](../experimental/README.md#redon-f8) | 同一候选保留两根柱；复杂度是顺序，不是时间或能耗轴。 |
@@ -132,6 +133,7 @@
 | 总体事件比例与事件内部原因比例 | 分面明确总体与条件分母，不拼成百分比堆叠 | [CREST F3：中止率与假冲突占比](#crest-f3) |
 | 同一批负载的预测值与参照值 | 哪些负载偏离？按同一负载配对；不同量纲分面 | [LoopPoint F5：配对误差](#looppoint-f5) · [F8：百分比与 MPKI 差](#looppoint-f8) |
 | 两种验证环境，或误差与成本两组数 | 参考是谁、代价算什么？保留不同指标与计时边界 | [LoopPoint F12：模拟／硬件 ROI 验证](#looppoint-f12) · [F11：误差与模拟工作量](#looppoint-f11) |
+| 同一输入在不同目标权重下的结果质量 | 分组写出权重与评分公式，保留正负方向；跨组改变了评价尺度，不能按柱高直接称性能提升 | [HyPAS F6：加权质量](#hypas-f6) ↔ [F5：工具成本](#hypas-f5) |
 | 优化工具在不同基准上的运行成本 | 保留绝对秒数、对数刻度和时间上限；质量另查，不能把更快运行当作更好的电路 | [HyPAS F5：工具运行时间](#hypas-f5) |
 | 工具在多种负载上的模拟吞吐 | 数量级跨度大时标明对数刻度；别读作目标硬件频率。整体速率与每 FPGA 速率也须分开 | [Assassyn F16：模拟 k-cycles/s](#assassyn-f16)；[Lotus／FireAxe：资源分母（仅原文链接）](#lotus-resource-normalization) |
 | 同一对方案，任务与指标同时变化 | 按任务分面，保留各自单位与执行位置，不拼总量或比较柱高 | [LDC F13：吞吐／嵌套时延／连接耗时](#ldc-f13) |
@@ -1321,6 +1323,21 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 §4 描述 i7-14700K、RTX 4090、128 GB RAM 的工作站与 ASAP7／NLDM 评估，§4.1 同时说明前三名使用竞赛参考数据。因此不能把所有柱当作同一硬件现场重测。这里是布局优化运行成本，不是目标芯片实测时延；更短运行时间不独立证明更高 PPA，质量指标另见同页及前页表格。
 
 **数据 → 画法：** 跨数量级的绝对成本可用对数轴分组柱，但应同时写明运行上限与来源条件；柱高差不是秒数差。先从[同文机制 F2](../gallery/papers/dac-2026-hypas.md#f2)辨认优化流程，再用本图比较成本，不能从流程阶段数推算耗时。
+
+<a id="hypas-f6"></a>
+## 原图卡：为什么加权质量能超过 100%，却不等于硬件加速？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![HyPAS F6：完整权重扫描与正负质量评分](../experimental/assets/dac-2026-hypas-F6.png)](../experimental/assets/dac-2026-hypas-F6.png)
+
+**F6 物理 p6，7 页 DAC 2026 作者固定稿，样本外。** [精确署名与 CC BY 4.0](../experimental/README.md#hypas-f6) · [§4.2，p5–6](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=5)。原 F6 未单列图例；请连同[同页 F5 的六系列图例](#hypas-f5)看，不从此裁图单独猜颜色对应方案。
+
+本图仅使用 `aes` 基准，横轴六个 `(α, β, γ)` 配置分别对 TNS、总功耗、HPWL 的改善率加权。各改善率参照原始输入布局，纵轴 `Imp. Δ (×10³ %)` 是 `Δtotal = α·ΔTNS + β·Δpower + γ·ΔHPWL`，**不是除以权重和的平均值**。999 倍权重放大了评分；例如正文给 `(1,999,999)` 的 HyPAS 分数 30132%，不表示芯片性能提高 30132%。
+
+**数据 → 画法：** 在同一权重组内比较方案，保留零线和负值；跨组先看评价函数怎样改变，而不是把六组当成同一性能指标的趋势。图不拆出各分量的独立改善，更不能据总分断言三项目标都改善。这是布局工具的评估结果，不是实物芯片测量。
+
+与 [F5 工具运行时间](#hypas-f5)分开读：F5 的多基准耗时对应 §4.1 的默认 `α=β=γ=1`；F6 的六组权重没有给出配对运行时间，不能将两图拼成同配置的成本—质量散点或 Pareto 曲线。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

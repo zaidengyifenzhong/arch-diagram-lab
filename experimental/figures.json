@@ -1141,6 +1141,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Matched registered 7-page author Git PDF SHA; p1 CC BY 4.0 and full Figure 5 p6 visually checked against crop. No third-party figure credit found. Section 4 and 4.1 p5 distinguish workstation tool runtime from circuit timing; reference contest team data do not establish common measured hardware. Log seconds, maximum limit 7200s; do not infer completion or zero from absent/ceiling bars. Supplemental paper outside the fixed 100, independent experimental track."
+    },
+    {
+      "id": "dac-2026-hypas-f6",
+      "source_id": "dac-2026-hypas",
+      "figure": "F6",
+      "physical_page": 6,
+      "asset": "assets/dac-2026-hypas-F6.png",
+      "sha256": "bb640e4bfe216fc4e0c253bf4573eae5127b9d63d210794866e4e1069b2301fe",
+      "width": 1518,
+      "height": 480,
+      "crop_box_pdf_points": [
+        51,
+        551,
+        304,
+        631
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 7-page author Git PDF SHA verified. P1 CC BY 4.0; F6 p6 and section 4.2 pp5-6 checked. No third-party credit or exception at F6. Complete original plot, all six configuration labels, signed bars, axis multiplier and zero line retained; caption and adjacent prose excluded. F6 has no standalone legend in the original; do not invent or append one, link the original same-page F5 legend. Weighted improvement score, not hardware speed or measured silicon. Supplemental paper outside fixed100."
     }
   ],
   "sources": {
