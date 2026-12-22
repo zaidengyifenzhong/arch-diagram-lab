@@ -233,7 +233,8 @@
     "asplos-2026-vcxlgen-F2-3d543c9f21558638",
     "asplos-2026-vcxlgen-F5-152dd5bffb882c66",
     "sosp-2026-xtra-F4-34e7fed99bb5a5df",
-    "isca-2025-assassyn-F5-ec7810a7283415a1"
+    "isca-2025-assassyn-F5-ec7810a7283415a1",
+    "eurosys-2026-ldc-F5-62066a4a89b03d12"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
