@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 39 个案例、71 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 39 个案例、72 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -33,6 +33,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **本地执行用哪个版本，何时跨节点取入？**<br>[<img src="../gallery/assets/asplos-2026-crest-F8-772f5d07f35be051.png" alt="CREST F8：CN 本地记录缓存、MN 远端记录与执行区域" width="240">](../gallery/papers/asplos-2026-crest.md#f8)<br>[F8 · p7 · 署名与许可](../gallery/papers/asplos-2026-crest.md#f8) · [读法](#crest-local-remote) | 先画存放边界，再展开执行块；取入箭头不是每次请求的必经路径。 |
 | **请求跨过哪些硬件节点与协议域？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F3-268516eb2f782bc2.png" alt="vCXLGen F3：Intel/Arm 主机与 CXL 内存节点、协议域和编号请求路径" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f3)<br>[F3 · p5 · 完整原图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f3) · [边界→时序](#protocol) | 颜色区分协议域，编号箭头追请求与响应；不是物理布线或延迟坐标。 |
 | **系统有哪些部件，数据在哪里？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png" alt="PIPM F6：主机、CXL 节点与映射表；查询不等于搬运" width="240">](../gallery/papers/asplos-2026-pipm.md#f6)<br>[PIPM F6 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f6) · [读法](#overview) · [F6/F9 对读](#pipm-resource-events) | **逻辑共享的数据实际在哪里？**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F4-22562e616ccd60b3.png" alt="LDC F4：本地命中、远程命中与写入分流" width="240">](../gallery/papers/eurosys-2026-ldc.md#f4)<br>[LDC F4 · 完整图与署名](../gallery/papers/eurosys-2026-ldc.md#f4) · [读法与实验](#cache-placement) |
 | **文件内容与元数据结构怎么分开？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F3-746a3cf5aea89e93.png" alt="HMFS F3：数据服务器、元数据服务器与局部索引展开" width="240">](../gallery/papers/socc-2025-hmfs.md#f3)<br>[HMFS F3 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f3) · [读法与实验](#metadata-structure) | **共享池中的哪些内容需要协调？**<br>[<img src="../gallery/assets/sosp-2026-xtra-F3-8a43d513a34f2413.png" alt="XTRA F3：协调目录的锁与版本，以及分离的应用数据、索引和日志" width="240">](../gallery/papers/sosp-2026-xtra.md#f3)<br>[XTRA F3 · 完整图与署名](../gallery/papers/sosp-2026-xtra.md#f3) · [读法与实验](#xtra-coordination) |
@@ -600,7 +601,14 @@ Fix F4 用 TreeRef、选择操作与路径缩短表达递归推进；Strict/Shal
 
 *作者固定 Git 稿 · 物理 p8 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/asplos-2026-crest.md#f9) · [原文 §5.2](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=8)*
 
-先看新增 [F8：本地缓存与远端取入完整原图](../gallery/papers/asplos-2026-crest.md#f8)（物理 p7），确定执行所用版本驻留在哪里；F9 再展开等待与执行块重叠。
+<a id="crest-local-remote"></a>
+### 先定位版本，再展开等待
+
+[![CREST F8：本地记录缓存与远端访问边界](../gallery/assets/asplos-2026-crest-F8-772f5d07f35be051.png)](../gallery/papers/asplos-2026-crest.md#f8)
+
+*18 物理页作者 Git 稿（含 ACM 封面），物理 p7 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/asplos-2026-crest.md#f8) · [同版 §5.1](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=7)*
+
+画“执行所用的数据在哪里”时，像 F8 一样先用 CNs／MNs 分界隔开本地 Record Cache 与 Remote Records，再把 Txn Logic、Cache Management 和 Admission 分别标在箭头旁。§5.1 说明先查本地缓存，未缓存的记录才从内存池取入；本地 Version List 保存未提交版本，不是每次操作都远端执行。随后用上方 F9 单独展开等待与执行块重叠，避免把存放位置与先后顺序混成一条路径。F8 的小流水示意不提供实测时长，也没有完整画出提交规则，不能由重叠方框证明事务已经提交。
 
 <a id="crest-order-detection"></a>
 
