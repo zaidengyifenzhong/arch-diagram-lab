@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **61 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **62 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -96,6 +96,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **组件比例的分母来自怎样的面积估计？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F13.png" alt="Assassyn F13：八个设计的功能、FIFO 与状态机面积百分比" width="260">](../experimental/assets/isca-2025-assassyn-F13.png)<br>[读法](#assassyn-f13) · [署名](../experimental/README.md#assassyn-f13) | 单独综合后相加，不能当作整体优化后的实物芯片面积。 |
 | **权重变了，评分还表示同一种收益吗？**<br>[<img src="../experimental/assets/dac-2026-hypas-F6.png" alt="HyPAS F6：同一基准的六组权重与加权改善分数" width="260">](../experimental/assets/dac-2026-hypas-F6.png)<br>[读法](#hypas-f6)（含图例入口） · [署名](../experimental/README.md#hypas-f6) | 加权质量分数不是运行秒数，也不是单项性能增益。 |
 | **运行工具需要多久，是否已碰时间预算？**<br>[<img src="../experimental/assets/dac-2026-hypas-F5.png" alt="HyPAS F5：布局工具运行秒数的对数柱图" width="260">](../experimental/assets/dac-2026-hypas-F5.png)<br>[读法](#hypas-f5) · [署名](../experimental/README.md#hypas-f5) | 样本外实验；7200 秒为图注上限，不是目标电路时延。 |
 | **同样是微秒，测量边界一样吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F8.png" alt="HMFS F8：分布式系统与无网络开销的本地 Ext4-DAX 平均延迟" width="260">](../experimental/assets/socc-2025-hmfs-F8.png)<br>[读法](#hmfs-f8) · [署名](../experimental/README.md#hmfs-f8) | 单客户端平均值；本地参考不等于去掉网络后的同一实现。 |
@@ -133,6 +134,7 @@
 | 总体事件比例与事件内部原因比例 | 分面明确总体与条件分母，不拼成百分比堆叠 | [CREST F3：中止率与假冲突占比](#crest-f3) |
 | 同一批负载的预测值与参照值 | 哪些负载偏离？按同一负载配对；不同量纲分面 | [LoopPoint F5：配对误差](#looppoint-f5) · [F8：百分比与 MPKI 差](#looppoint-f8) |
 | 两种验证环境，或误差与成本两组数 | 参考是谁、代价算什么？保留不同指标与计时边界 | [LoopPoint F12：模拟／硬件 ROI 验证](#looppoint-f12) · [F11：误差与模拟工作量](#looppoint-f11) |
+| 估算组件如何组成每个设计的面积 | 100% 堆叠比较组成；就地说明分母的取得方法，单独综合之和不等于整体综合面积 | [Assassyn F13：组件面积估计](#assassyn-f13) |
 | 同一输入在不同目标权重下的结果质量 | 分组写出权重与评分公式，保留正负方向；跨组改变了评价尺度，不能按柱高直接称性能提升 | [HyPAS F6：加权质量](#hypas-f6) ↔ [F5：工具成本](#hypas-f5) |
 | 优化工具在不同基准上的运行成本 | 保留绝对秒数、对数刻度和时间上限；质量另查，不能把更快运行当作更好的电路 | [HyPAS F5：工具运行时间](#hypas-f5) |
 | 工具在多种负载上的模拟吞吐 | 数量级跨度大时标明对数刻度；别读作目标硬件频率。整体速率与每 FPGA 速率也须分开 | [Assassyn F16：模拟 k-cycles/s](#assassyn-f16)；[Lotus／FireAxe：资源分母（仅原文链接）](#lotus-resource-normalization) |
@@ -1338,6 +1340,21 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 **数据 → 画法：** 在同一权重组内比较方案，保留零线和负值；跨组先看评价函数怎样改变，而不是把六组当成同一性能指标的趋势。图不拆出各分量的独立改善，更不能据总分断言三项目标都改善。这是布局工具的评估结果，不是实物芯片测量。
 
 与 [F5 工具运行时间](#hypas-f5)分开读：F5 的多基准耗时对应 §4.1 的默认 `α=β=γ=1`；F6 的六组权重没有给出配对运行时间，不能将两图拼成同配置的成本—质量散点或 Pareto 曲线。
+
+<a id="assassyn-f13"></a>
+## 原图卡：组件面积相加，为什么仍不等于最终芯片面积？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![Assassyn F13：完整八设计面积组成图](../experimental/assets/isca-2025-assassyn-F13.png)](../experimental/assets/isca-2025-assassyn-F13.png)
+
+**F13 物理 p10，16 页 ISCA 2025 作者固定稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#assassyn-f13) · [§6 综合方法，p9](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=9) · [§7 Q4，p11](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=11)。
+
+横轴是八个目标设计，不是八次运行；纵轴为各设计内部的面积百分比。`func` 是功能逻辑，`fifo` 是承担阶段寄存的 FIFO，`sm` 是阶段执行记账的计数状态机。方法用 Yosys＋ASAP7 综合 RTL，内存相关模块被 blackbox 排除；这是综合估算，不是硬件面积实测。
+
+**数据 → 画法：** 比较组成可用 100% 堆叠，但必须交代分母从哪里来。Q4 说明，为避免整体综合扁平化后丢失层级，作者对各组件单独综合再相加，并提示这可能略增各组件面积。因此每柱的 100% 是该设计按此方法汇总的组件面积，不是完整芯片面积；等高柱也不表示绝对面积相同。`kmp` 的状态机占比大不能单独证明它的绝对开销最大，原图未给绝对面积值。
+
+与 [F17 的 CPU 配置取舍](#assassyn-f17)不同，本图按功能／FIFO／状态机拆分多个设计，不提供同一设计的性能收益，也不是 seq／comb 分解。想定位被计入的结构，查看[同文 F10 的 FIFO 与事件记账原图](../gallery/papers/isca-2025-assassyn.md#f10)；结构图本身不能验证这些比例。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

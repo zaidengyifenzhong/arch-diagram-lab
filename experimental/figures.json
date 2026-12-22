@@ -1160,6 +1160,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 7-page author Git PDF SHA verified. P1 CC BY 4.0; F6 p6 and section 4.2 pp5-6 checked. No third-party credit or exception at F6. Complete original plot, all six configuration labels, signed bars, axis multiplier and zero line retained; caption and adjacent prose excluded. F6 has no standalone legend in the original; do not invent or append one, link the original same-page F5 legend. Weighted improvement score, not hardware speed or measured silicon. Supplemental paper outside fixed100."
+    },
+    {
+      "id": "isca-2025-assassyn-f13",
+      "source_id": "isca-2025-assassyn",
+      "figure": "F13",
+      "physical_page": 10,
+      "asset": "assets/isca-2025-assassyn-F13.png",
+      "sha256": "5efe3ba1420dbc345eb3ef34130a90b712117b7e72a5fe00439443cd1f0b8d11",
+      "width": 618,
+      "height": 684,
+      "crop_box_pdf_points": [
+        459,
+        93,
+        562,
+        207
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 16-page ISCA author Git PDF SHA verified. P1 CC BY 4.0; complete F13 p10, section 6 p9 and section 7 Q4 p11 checked. No third-party image credit or exception at F13. Full eight-design 100-percent stacked plot, func/fifo/sm legend and all labels retained; caption and adjacent F12 excluded, no redrawing/recoloring. Areas estimated by standalone component synthesis and summed; not physical chip measurements or final flattened area, memory modules blackboxed. Supplemental outside fixed100."
     }
   ],
   "sources": {

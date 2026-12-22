@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、61 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、62 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -786,3 +786,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![HyPAS F6：六组目标权重与带正负号的加权改善评分](assets/dac-2026-hypas-F6.png)
 
 [原文物理 p6](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=6) · [读法](../docs/experimental-figures.md#hypas-f6)。修改：432 dpi 完整图框裁切栅格化，保留六组标签、正负柱、零线与倍率；排除图注和邻近正文。原 F6 无独立图例，参见[同页 F5 的图例](#hypas-f5)，未拼接、补画或改色。PNG 哈希、尺寸与裁框见[清单](figures.json)。
+
+
+<a id="assassyn-f13"></a>
+## Assassyn F13：单独综合组件的面积组成
+
+署名：Jian Weng、Boyang Han、Derui Gao、Ruijie Gao、Wanning Zhang、An Zhong、Ceyu Xu、Jihao Xin、Yangzhixin Luo、Lisa Wu Wills、Marco Canini。*Assassyn: A Unified Abstraction for Architectural Simulation and Implementation*，ISCA 2025，DOI 10.1145/3695053.3731004。来源：[16 页精确作者 Git 稿](https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf)，Git blob `8623bdf88f94c8b9584042b4c60eb7fd713d5f9c`，源 SHA-256 `25f4c9c011703b3bcb557a231860bedb3d9aa4c930fbe0530c7df598e0a66ee2`。样本外补充，不增加固定样本覆盖。
+
+首页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，Copyright 2025 held by owner/authors；核对 F13 物理 p10、§6 p9 与 §7 Q4 p11，未见本图第三方图像信用或许可例外。无作者背书含义。
+
+![Assassyn F13：八个设计的 func、fifo、sm 面积组成](assets/isca-2025-assassyn-F13.png)
+
+[原文物理 p10](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=10) · [读法](../docs/experimental-figures.md#assassyn-f13)。修改：432 dpi 完整图框裁切栅格化，保留三个图例、八个设计标签及百分比轴，排除图注和相邻 F12；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
