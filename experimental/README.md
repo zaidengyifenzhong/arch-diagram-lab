@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、71 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、72 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -906,3 +906,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![LDC F3：随机与按键路由的缓存相似度和 miss rate](assets/eurosys-2026-ldc-F3.png)
 
 [原文物理 p4](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=4) · [读法](../docs/experimental-figures.md#ldc-f3)。修改：432 dpi 完整图裁切，保留两个面板、两组图例、横轴标签、各自纵轴及显式 0；排除图注和相邻 F2。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
+
+
+<a id="looppoint-f1"></a>
+## LoopPoint F1：无限仿真资源假设下的预计周转时间
+
+署名：Alen Sabu、Zhantong Qiu、Harish Patil、Changxi Liu、Wim Heirman、Jason Lowe-Power、Trevor E. Carlson。*Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints*，ACM TACO 23(1), Article 37, March 2026，DOI 10.1145/3799430。来源：[25 页扩展作者稿](https://github.com/alenks/alenks.github.io/blob/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf)，Git blob `571fa9ff4d9abcd7455bc3fd79555f1ed1fe4a24`，源 SHA-256 `3fd534206680a9e1772b708d84bf5e5b2b66e1902150cd1fa9a340eb9e9e36bc`。样本外补充，不增加固定样本覆盖。
+
+物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；核对 F1、图注（p3）及 §2（p5），未见本图第三方信用或许可例外。无作者背书含义。
+
+![LoopPoint F1：四种方法的预计仿真小时数与时间参照](assets/taco-2026-looppoint-F1.png)
+
+[原文物理 p3](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=3) · [读法](../docs/experimental-figures.md#looppoint-f1)。修改：432 dpi 完整图裁切，保留四组图例、五类输入、对数轴、全部误差线及右侧小时至十年的时间参照；排除图注。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。

@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **71 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **72 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -104,6 +104,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **有小时单位，就是真实跑了这么久吗？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F1.png" alt="LoopPoint F1：100 KIPS、无限资源假设下的预计仿真时间" width="260">](../experimental/assets/taco-2026-looppoint-F1.png)<br>[读法](#looppoint-f1) · [署名](../experimental/README.md#looppoint-f1) | 对数轴展示数量级，先写出速度与资源假设；右侧时间参照不是第二个性能指标。 |
 | **性能除以面积后，还能叫加速比吗？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F12.png" alt="Assassyn F12：两类参考实现的面积归一性能比，保留 32 和 20 标注" width="260">](../experimental/assets/isca-2025-assassyn-F12.png)<br>[读法](#assassyn-f12) · [署名](../experimental/README.md#assassyn-f12) | 复合指标按每个设计自己的参考实现归一，不能直接读作耗时减少倍数。 |
 | **组件比例的分母来自怎样的面积估计？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F13.png" alt="Assassyn F13：八个设计的功能、FIFO 与状态机面积百分比" width="260">](../experimental/assets/isca-2025-assassyn-F13.png)<br>[读法](#assassyn-f13) · [署名](../experimental/README.md#assassyn-f13) | 单独综合后相加，不能当作整体优化后的实物芯片面积。 |
 | **权重变了，评分还表示同一种收益吗？**<br>[<img src="../experimental/assets/dac-2026-hypas-F6.png" alt="HyPAS F6：同一基准的六组权重与加权改善分数" width="260">](../experimental/assets/dac-2026-hypas-F6.png)<br>[读法](#hypas-f6)（含图例入口） · [署名](../experimental/README.md#hypas-f6) | 加权质量分数不是运行秒数，也不是单项性能增益。 |
@@ -177,6 +178,7 @@
 | 线程扫描同时调整硬件资源 | 按工作负载分面，协议共用轴；必须注明随横轴改变的资源，不能仅凭曲线称固定资源扩展 | [vCXLGen F15：资源随规模调整](#vcxlgen-f15) |
 | 不同配置各自重新取样后的预测误差 | 逐负载配对并列，注明参照和重新 profiling；不能称作同样本跨配置验证 | [LoopPoint F6：线程配置](#looppoint-f6) |
 | 柱子消失时需要区分零值与缺测 | 零值可显式标 0 并保留图例，缺测或失败另用明确标记；不能仅凭没有柱子判断 | [LDC F3：正文确认的零](#ldc-f3)，不同于 [Fused3S F8 的 OOM](#fused3s-f8) |
+| 预计周转时间跨越小时到年份 | 对数时间轴配同单位参照，并明示资源与速度假设；估计小时不等于实测小时 | [LoopPoint F1：最长区间决定完成时间](#looppoint-f1) |
 | 配置的形态示意与同配置下的评估指标 | 示意图与数据图分层、按列对齐；不能把形态点当作测量样本 | [ReDON F3：输入编码与准确率](#redon-f3) |
 | 按公开操作比例生成的混合工作负载 | 分组柱保留绝对吞吐，配置表给组成；生产标签不等于真实 trace 回放 | [HMFS F15：合成比例负载](#hmfs-f15) |
 | 同为时延分解，但各面板带不同单位倍率 | 完整保留轴上的倍率并说明样本口径；分面柱高和刻度数字都不能直接横比 | [CREST F4：100 µs 与 µs](#crest-f4) |
@@ -1518,6 +1520,21 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 [§2.2，p3](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=3)定义 CSF 为 `(1−不同缓存对象总数／各副本缓存容量之和)×N/(N−1)`，容量以对象数计；它描述副本缓存冗余，不是请求命中率。右图报告 miss rate，§2.3 未另给该图的采样窗口与计数细分，不把它扩写为整个任务失败率或时延。
 
 **数据 → 画法：** 只读 key-based 的右柱明确标 **0**，§2.3 同时确认零 CSF 和 misses；这不是未绘制配置或 OOM。到 YCSB-A，两种路由的 CSF 接近，miss rate 仍不同：保留两个面板，才能避免把“冗余相似”误写成“访问结果相同”。这是论文的路由动机实验，不是 [F4 的 LDC 机制](../gallery/papers/eurosys-2026-ldc.md#f4)性能验证，也不凭该图断言吞吐提升或复用其他实验的配置。
+
+<a id="looppoint-f1"></a>
+## 原图卡：仿真要多久——估计的小时数依赖什么假设？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![LoopPoint F1：完整预计仿真时间图](../experimental/assets/taco-2026-looppoint-F1.png)](../experimental/assets/taco-2026-looppoint-F1.png)
+
+**F1，物理 p3／印刷 37:3，25 页 TACO 扩展作者稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#looppoint-f1) · [完整图注，p3](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=3) · [§2：区间大小与采样方法，p5](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=5)。
+
+横轴为 NPB.B／C／D 与 SPEC.Train／Ref 五类套件输入；图例为 Detailed Sim、Time-based Sampling、BarrierPoint、LoopPoint。纵轴 **Sim. Time (in hours)** 使用对数刻度，右侧 1 hour／day／month／year／decade 是同一时间量的参照，不是另一组测量。不能把柱高的像素差当作节省小时数。
+
+图注明确这是**预计**仿真时间：8 threads、passive OpenMP wait，假设总仿真速度 **100 KIPS**，并有**无限仿真资源**，因而最长仿真区间决定总体完成时间。它不是目标应用运行时间，也不是部署有限机器后实际等候多久；不能按此图计算实际资源账单。各组柱与误差线覆盖对应套件和输入下的基准，作者称平均结果，但未明确误差线的统计定义，不标作标准差、置信区间或重复运行波动。
+
+**数据 → 画法：** 数量级跨度很大时，可用对数轴与易读的同单位参考线；同时把估算假设写在图旁。需要核对实际仿真加速时另看 [F9](#looppoint-f9)，不能用本图的资源假设替代 F9 的执行条件；[F2 的流程](../gallery/papers/taco-2026-looppoint.md#f2)解释哪里选区间，不证明这些小时数已经实测。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

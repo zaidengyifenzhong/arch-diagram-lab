@@ -1350,6 +1350,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Matched exact registered 18-page author Git PDF SHA. Physical p1 CC BY 4.0; full Figure 3 p4 and section 2.3 p4–5, CSF definition section 2.2 p3 reviewed. Full two panels, legends, labels, axes and explicit zero retained; caption excluded. No figure-specific third-party credit or license exception identified. Key-based versus random read routing with writes applied through caches at all replicas, not an LDC throughput comparison. Distinct CSF and miss rate scales; zero confirmed in section 2.3, not missing data. Supplemental outside fixed100."
+    },
+    {
+      "id": "taco-2026-looppoint-f1",
+      "source_id": "taco-2026-looppoint",
+      "figure": "F1",
+      "physical_page": 3,
+      "asset": "assets/taco-2026-looppoint-F1.png",
+      "sha256": "d2222501f2963a39820d21225c73d97f7db1752691021eb701bafbb768c00bf7",
+      "width": 1674,
+      "height": 792,
+      "crop_box_pdf_points": [
+        102,
+        82,
+        381,
+        214
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Matched exact registered 25-page extended TACO author PDF SHA. Physical p1 CC BY 4.0; full p3 Figure 1/caption and section 2 p5 checked. Full four-series legend, five input groups, log hours axis, error bars and right-side duration guides retained. No figure-specific third-party credit or license exception identified. Estimated simulation time assumes 100 KIPS total speed, infinite simulation resources and longest-region makespan, 8 threads and passive OpenMP wait; not observed wall time or target execution time. Error-bar statistic not specified, no CI/SD claim. Supplemental outside fixed100."
     }
   ],
   "sources": {
