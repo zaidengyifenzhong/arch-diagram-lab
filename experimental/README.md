@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、69 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、70 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -882,3 +882,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![ReDON F3：四类输入编码与训练测试准确率](assets/todaes-2026-redon-F3.png)
 
 [原文物理 p6](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=6) · [读法](../docs/experimental-figures.md#redon-f3)。修改：432 dpi 完整图裁切栅格化，保留上方四幅编码示意、全部柱、数值、图例和轴；排除主图注及相邻 F4。不重绘、不改色；未改正图注与图面选择名称的冲突。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
+
+
+<a id="looppoint-f6"></a>
+## LoopPoint F6：分别 profiling 后的线程配置误差
+
+署名：Alen Sabu、Zhantong Qiu、Harish Patil、Changxi Liu、Wim Heirman、Jason Lowe-Power、Trevor E. Carlson。*Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints*，ACM TACO 23(1), Article 37, March 2026，DOI 10.1145/3799430。来源：[25 页扩展作者稿](https://github.com/alenks/alenks.github.io/blob/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf)，Git blob `571fa9ff4d9abcd7455bc3fd79555f1ed1fe4a24`，源 SHA-256 `3fd534206680a9e1772b708d84bf5e5b2b66e1902150cd1fa9a340eb9e9e36bc`。样本外补充，不增加固定样本覆盖。
+
+物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，Copyright 2026 held by owner/authors；核对 F6、图注及 §7.1（物理 p16–17），未见本图第三方信用或许可例外。无作者背书含义。
+
+![LoopPoint F6：NPB 两种配置的绝对运行时间预测误差](assets/taco-2026-looppoint-F6.png)
+
+[原文物理 p17](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=17) · [读法](../docs/experimental-figures.md#looppoint-f6)。修改：432 dpi 完整图裁切栅格化，保留 8/16 cores 图例、全部基准、geomean 和百分比轴；排除图注及相邻 F5/F7。不重绘、不改色，保留图例与正文的配置措辞。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。

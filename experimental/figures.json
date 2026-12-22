@@ -1312,6 +1312,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 18-page author TODAES PDF SHA verified. CC BY 4.0 physical p1; full p6 Figure 3, caption, section 3.2 p5 and evaluation setup p9 checked. No figure-specific third-party image credit or exception identified. Complete four encoding illustrations and train/test accuracy bars retained, all labels and truncated 60–95% axis intact; caption and neighboring F4 excluded. Model evaluation on QuickDraw-10, not measured optical hardware. Caption says phase and intensity whereas highlighted Phase/Amplitude and printed values differ; preserve discrepancy, no inferred encoding formula for unspecified candidates or training-variance claims. Supplemental outside fixed100."
+    },
+    {
+      "id": "taco-2026-looppoint-f6",
+      "source_id": "taco-2026-looppoint",
+      "figure": "F6",
+      "physical_page": 17,
+      "asset": "assets/taco-2026-looppoint-F6.png",
+      "sha256": "6fb1d3540490530279f55460431b4d47618c4286c31c3ba7b9964fb0f38159fd",
+      "width": 1134,
+      "height": 516,
+      "crop_box_pdf_points": [
+        46,
+        255,
+        235,
+        341
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Matched exact 25-page TACO extended author PDF SHA. CC BY 4.0 physical p1; Figure 6 full page/caption, section 7.1 pp16–17 reviewed. No figure-specific third-party credit or exception identified. Full legend, nine NPB benchmarks, geomean and absolute runtime error percent axis retained; neighboring Figures 5/7 and caption excluded. Class C inputs and passive wait, 8/16 threads in caption/body versus cores in legend. Different thread counts require separate profiling; errors compare extrapolated to whole-application simulation, not hardware speed or repeat-run uncertainty. Supplemental outside fixed100."
     }
   ],
   "sources": {

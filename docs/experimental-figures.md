@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **69 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **70 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -33,6 +33,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **配置变了，样本还是同一套吗？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F6.png" alt="LoopPoint F6：NPB 8/16 配置分别 profiling 后的绝对运行时间误差" width="260">](../experimental/assets/taco-2026-looppoint-F6.png)<br>[读法](#looppoint-f6) · [署名](../experimental/README.md#looppoint-f6) | 配对柱比较误差，须明示每个配置重新 profiling；geomean 是汇总而非新负载。 |
 | **同一负载，误差怎样配对？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F5.png" alt="LoopPoint F5：两个核模型下的绝对百分比误差" width="260">](../experimental/assets/taco-2026-looppoint-F5.png)<br>[读法](#looppoint-f5) · [署名](../experimental/README.md#f5) | **三个指标为何用不同单位？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F8.png" alt="LoopPoint F8：周期百分比误差与 MPKI 绝对差" width="260">](../experimental/assets/taco-2026-looppoint-F8.png)<br>[读法](#looppoint-f8) · [署名](../experimental/README.md#f8) |
 | **误差与模拟加速能否互相替代？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F11.png" alt="LoopPoint F11：预测误差、串行与并行指令缩减加速三个面板" width="260">](../experimental/assets/taco-2026-looppoint-F11.png)<br>[读法](#looppoint-f11) · [署名](../experimental/README.md#looppoint-f11) | **模拟与真机验证，比较的是哪种误差？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F12.png" alt="LoopPoint F12：模拟与 Broadwell、Skylake 上的 ROI 抽样预测误差" width="260">](../experimental/assets/taco-2026-looppoint-F12.png)<br>[读法](#looppoint-f12) · [署名](../experimental/README.md#looppoint-f12) |
 | **输出曲线是否贴近目标函数？**<br>[<img src="../experimental/assets/todaes-2026-redon-F4.png" alt="ReDON F4：四种激活函数拟合曲线与两种模拟设置" width="260">](../experimental/assets/todaes-2026-redon-F4.png)<br>[读法](#redon-f4) · [署名](../experimental/README.md#redon-f4) | 共享输入坐标比较目标与拟合输出；不是实测预测校准或 CDF。 |
@@ -173,6 +174,7 @@
 | 扩服务器与扩数据集的两组测量 | 是资源扩展还是数据规模？不同横轴分面 | [HMFS F9：两种扩展性](#hmfs-f9) |
 | 固定并发下比较不同操作组合 | 分组柱配就地的操作比例；类别不连成连续趋势，不把不同操作的吞吐倒数当延迟 | [vCXLGen F14：YCSB 配比](#vcxlgen-f14) |
 | 线程扫描同时调整硬件资源 | 按工作负载分面，协议共用轴；必须注明随横轴改变的资源，不能仅凭曲线称固定资源扩展 | [vCXLGen F15：资源随规模调整](#vcxlgen-f15) |
+| 不同配置各自重新取样后的预测误差 | 逐负载配对并列，注明参照和重新 profiling；不能称作同样本跨配置验证 | [LoopPoint F6：线程配置](#looppoint-f6) |
 | 配置的形态示意与同配置下的评估指标 | 示意图与数据图分层、按列对齐；不能把形态点当作测量样本 | [ReDON F3：输入编码与准确率](#redon-f3) |
 | 按公开操作比例生成的混合工作负载 | 分组柱保留绝对吞吐，配置表给组成；生产标签不等于真实 trace 回放 | [HMFS F15：合成比例负载](#hmfs-f15) |
 | 同为时延分解，但各面板带不同单位倍率 | 完整保留轴上的倍率并说明样本口径；分面柱高和刻度数字都不能直接横比 | [CREST F4：100 µs 与 µs](#crest-f4) |
@@ -1482,6 +1484,23 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 **来源内的不一致：** 图注写“Phase and intensity”较好；图内高亮却是 Phase、Amplitude，二者测试准确率分别为 74.87%、73.73%，Intensity 为 68.88%。§3.2 说明后续实验采用 phase。这里保留原图与冲突，不擅自修正图注；静态准确率柱也不足以独立证明正文所述的训练稳定性。
 
 与 [F8](#redon-f8)区分：本图改变输入编码，F8 改变自调制中的 Ψ 函数；不能把不同实验的柱按名称拼成同一组控制变量。机制背景见 [F2 软件与光电环节对应](../gallery/papers/todaes-2026-redon.md#f2)。
+
+<a id="looppoint-f6"></a>
+## 原图卡：误差更小，是否说明同一组样本可直接迁移？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![LoopPoint F6：完整 NPB 预测误差比较](../experimental/assets/taco-2026-looppoint-F6.png)](../experimental/assets/taco-2026-looppoint-F6.png)
+
+**F6，物理 p17／印刷 37:17，25 页 TACO 扩展作者稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#looppoint-f6) · [§7.1 误差参照，p16](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=16) · [图及 Varying the number of threads，p17](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=17)。
+
+横轴是九个 NPB 基准，最后的 **geomean** 是汇总，不是第十个负载。纵轴 **Abs. Runtime Error%** 是代表区间外推运行时间相对完整应用仿真参照的绝对百分比误差，不是模拟器加速、目标硬件减速或重复运行的标准差；绝对值也不保留高估／低估方向。
+
+图例写 **8 cores／16 cores**，图注与正文描述 **8／16 threads**，使用 class C 输入和 passive wait。关键条件是作者明确要求不同线程数的应用**分别 profiling**；因此小误差不能证明同一批代表区间无需重选即可跨线程配置使用。两配置也各有其完整应用参照，不能由误差柱比较绝对运行时间。
+
+**数据 → 画法：** 让同一负载的配置并列，用颜色标明配置；在图旁写出取样是否重做，并把汇总柱独立命名。不要只留下 geomean：图中 lu、sp、ua 的 16 配置误差高于 8 配置，不能将总体汇总改写成“每个负载都更准确”。
+
+与 [F5 微架构变化](#looppoint-f5)分开读：F5 是相同应用配置下更换核心模型的证据，F6 则明确涉及重新 profiling；[F9](#looppoint-f9)另报加速，误差百分比不能替代速度指标。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

@@ -18,6 +18,8 @@ F2（物理p5）区间选择与模拟流程 → F4（物理p13）ROIperf真机�
 
 [F2](#f2) · [F4](#f4)
 
+实验对读：[F6：不同线程配置分别 profiling 后的预测误差](../../docs/experimental-figures.md#looppoint-f6)，不是同一批代表区间跨线程数迁移的验证。
+
 ## F2
 
 **非实验图 · 区间选择与模拟工作流**
