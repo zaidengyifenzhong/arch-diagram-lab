@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 11 篇、59 张实验原图，独立于非实验图库及固定样本覆盖。PDF 不随仓库发布。图片来自此前已取得的十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、60 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -762,3 +762,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![HMFS F13 完整双面板](assets/socc-2025-hmfs-F13.png)
 
 [原文物理 p11](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=11) · [读法](../docs/experimental-figures.md#hmfs-f13)。修改：432 dpi 整图裁切栅格化，保留共享图例、两个面板、坐标、单位及所有标记，排除图注、邻图和表格；不重绘、不改色、不上传 PDF。PNG 哈希、尺寸和裁框见[逐图清单](figures.json)。
+
+
+<a id="hypas-f5"></a>
+## HyPAS F5：布局优化工具的运行时间
+
+署名：Fangzhou Liu、Wuqian Tang、Bo-Ying Wang、An-Chieh Shen、Han-Wen Tsao、Yuyang Ye、Yun Shao、Chun-Yao Wang、Bei Yu。*HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization*，DAC 2026，[DOI](https://doi.org/10.1145/3770743.3804137)。[精确作者 Git 稿](https://github.com/wuqian-tang/wuqian-tang.github.io/blob/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf)，7 个物理页，1977926 字节，blob `f93e5c110325d6d0029b5e8542f5cf77fab633f0`，SHA-256 `d843ea04b2746e449c7ded65ab06bb5f5d9d11f969251962c6feec7bdb930ca0`。样本外补充；本张只计实验轨，不增加固定样本或非实验覆盖。
+
+物理 p1 明示 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，p6 F5 图注及图内未见第三方信用或例外；不表示作者背书。核对 §4–4.1 与完整裁图。
+
+![HyPAS F5：逐基准的对数秒轴运行时间比较](assets/dac-2026-hypas-F5.png)
+
+[原文物理 p6](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=6) · [读法](../docs/experimental-figures.md#hypas-f5)。修改：432 dpi 完整图框裁切栅格化；保留全部图例、基准、Average、坐标与刻度，排除图注、相邻表及 F6；未改色或重绘。图注的 7200 秒上限见读法；哈希、尺寸、裁框见[清单](figures.json)。

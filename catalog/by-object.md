@@ -51,6 +51,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 0／0 | 2／12 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-figures.md#crest-f14) |
 | [文件、存储与缓存软件](#experimental-object-文件、存储与缓存软件) | 0／0 | 2／14 | A Logically Disaggregated Cache for Replicated Storage Systems · [F10](../docs/experimental-figures.md#ldc-f10) |
 | [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／4 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-figures.md#fused3s-f7) |
+| [EDA工具与电路设计表示](#experimental-object-eda工具与电路设计表示) | 0／0 | 1／1 | HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization · [F5](../docs/experimental-figures.md#hypas-f5) |
 | [缓存、地址转换与DRAM系统](#experimental-object-缓存、地址转换与dram系统) | 0／0 | 1／7 | PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory · [F15](../docs/experimental-figures.md#pipm-f15) |
 
 ## 全部固定样本与双轨入口
@@ -67,7 +68,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 - [文件、存储与缓存软件（4 篇）](#object-文件、存储与缓存软件) · 含实验原图
 - [程序与网络分析、测试、追踪工具（6 篇）](#object-程序与网络分析、测试、追踪工具)
 - [矩阵与张量计算内核（1 篇）](#object-矩阵与张量计算内核) · 含实验原图
-- [EDA工具与电路设计表示（4 篇）](#object-eda工具与电路设计表示)
+- [EDA工具与电路设计表示（4 篇）](#object-eda工具与电路设计表示) · 含实验原图
 - [CPU/GPU处理器与执行构件（9 篇）](#object-cpu-gpu处理器与执行构件)
 - [机器学习训练与推理系统（2 篇）](#object-机器学习训练与推理系统)
 - [光学模型训练与逆设计系统（1 篇）](#object-光学模型训练与逆设计系统)
@@ -344,6 +345,14 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | RUPlace: Optimizing Routability via Unified Placement and Routing Formulation<br>`dac-2025-ruplace` | RUPlace芯片全局布局工具 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-dac-2025-ruplace) |
 | TRACE: Learning to Compute on Circuit Graphs<br>`dac-2026-trace` | TRACE电路图表示学习模型 | [F1](../gallery/papers/dac-2026-trace.md#f1) · [F2](../gallery/papers/dac-2026-trace.md#f2) · [F3](../gallery/papers/dac-2026-trace.md#f3) | 无独立导读 |
 | RHODES: Robust Optimization for Uncertainty-Aware Design of CO2-Efficient Computing Systems<br>`isca-2026-rhodes` | 异构SoC设计空间优化工具 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-isca-2026-rhodes) |
+
+<a id="experimental-object-eda工具与电路设计表示"></a>
+
+### 样本外实验原图（不计入固定样本统计）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization**<br>唯一 ID：`dac-2026-hypas`<br>7-page DAC 2026 author Git proceedings PDF | [F5](../docs/experimental-figures.md#hypas-f5) | [F1](../gallery/papers/dac-2026-hypas.md#f1) · [F2](../gallery/papers/dac-2026-hypas.md#f2) · [F3](../gallery/papers/dac-2026-hypas.md#f3) |
 
 <a id="object-cpu-gpu处理器与执行构件"></a>
 

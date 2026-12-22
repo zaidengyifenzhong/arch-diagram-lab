@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **59 张实验原图（11 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **60 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -96,6 +96,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **运行工具需要多久，是否已碰时间预算？**<br>[<img src="../experimental/assets/dac-2026-hypas-F5.png" alt="HyPAS F5：布局工具运行秒数的对数柱图" width="260">](../experimental/assets/dac-2026-hypas-F5.png)<br>[读法](#hypas-f5) · [署名](../experimental/README.md#hypas-f5) | 样本外实验；7200 秒为图注上限，不是目标电路时延。 |
 | **同样是微秒，测量边界一样吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F8.png" alt="HMFS F8：分布式系统与无网络开销的本地 Ext4-DAX 平均延迟" width="260">](../experimental/assets/socc-2025-hmfs-F8.png)<br>[读法](#hmfs-f8) · [署名](../experimental/README.md#hmfs-f8) | 单客户端平均值；本地参考不等于去掉网络后的同一实现。 |
 | **训练好，测试也一样好吗？**<br>[<img src="../experimental/assets/todaes-2026-redon-F8.png" alt="ReDON F8：两种自调制方式下的训练与测试准确率，横轴从 70% 开始" width="260">](../experimental/assets/todaes-2026-redon-F8.png)<br>[读法](#redon-f8) · [署名](../experimental/README.md#redon-f8) | 同一候选保留两根柱；复杂度是顺序，不是时间或能耗轴。 |
 | **跨数量级的时间，比较范围一样吗？**<br>[<img src="../experimental/assets/eurosys-2026-fix-F7.png" alt="Fix F7：单次调用、近端与远端 500 次调用链的对数时间轴" width="260">](../experimental/assets/eurosys-2026-fix-F7.png)<br>[读法](#fix-f7) · [署名](../experimental/README.md#fix-f7) | **同样高的柱，耗时也相同吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F10.png" alt="HMFS F10：三个目录规模、不同轴范围及超轴时延标注" width="260">](../experimental/assets/socc-2025-hmfs-F10.png)<br>[读法](#hmfs-f10) · [署名](../experimental/README.md#hmfs-f10) |
@@ -131,6 +132,7 @@
 | 总体事件比例与事件内部原因比例 | 分面明确总体与条件分母，不拼成百分比堆叠 | [CREST F3：中止率与假冲突占比](#crest-f3) |
 | 同一批负载的预测值与参照值 | 哪些负载偏离？按同一负载配对；不同量纲分面 | [LoopPoint F5：配对误差](#looppoint-f5) · [F8：百分比与 MPKI 差](#looppoint-f8) |
 | 两种验证环境，或误差与成本两组数 | 参考是谁、代价算什么？保留不同指标与计时边界 | [LoopPoint F12：模拟／硬件 ROI 验证](#looppoint-f12) · [F11：误差与模拟工作量](#looppoint-f11) |
+| 优化工具在不同基准上的运行成本 | 保留绝对秒数、对数刻度和时间上限；质量另查，不能把更快运行当作更好的电路 | [HyPAS F5：工具运行时间](#hypas-f5) |
 | 工具在多种负载上的模拟吞吐 | 数量级跨度大时标明对数刻度；别读作目标硬件频率。整体速率与每 FPGA 速率也须分开 | [Assassyn F16：模拟 k-cycles/s](#assassyn-f16)；[Lotus／FireAxe：资源分母（仅原文链接）](#lotus-resource-normalization) |
 | 同一对方案，任务与指标同时变化 | 按任务分面，保留各自单位与执行位置，不拼总量或比较柱高 | [LDC F13：吞吐／嵌套时延／连接耗时](#ldc-f13) |
 | 同一事件的本地命中比例，未命中有多个目的地 | 按工作负载分组保留百分比；未分类的余数不能自动命名为某一种访问 | [PIPM F11：本地内存命中率](#pipm-f11) |
@@ -1304,6 +1306,21 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 **数据 → 画法：** 共用自变量和系统图例，将系统吞吐与操作延迟分面，保留各自单位。图中 SingularFS 随元数据增多吞吐下降、延迟上升，而 HMFS 较平稳；它不是延迟分布，不能恢复 P99，也不能据曲线独立量化索引维护的因果贡献。正文将差异联系到索引结构，不把这一解释当成图中隔离测得的分量。
 
 [F9：HMFS 的服务器／超大规模扩展](#hmfs-f9)使用另一套资源与请求设置；[F14：文件名长度与前缀模式](#hmfs-f14)改变键的形态。本图固定文件名设置，比较三系统对元数据总量的敏感性，不能把三个实验拼成一条扫描。
+
+<a id="hypas-f5"></a>
+## 原图卡：优化工具耗时跨数量级，怎样保留时间预算？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![HyPAS F5：全部基准、图例与对数运行时间轴](../experimental/assets/dac-2026-hypas-F5.png)](../experimental/assets/dac-2026-hypas-F5.png)
+
+**7 页 DAC 2026 作者固定 Git 稿，F5 物理 p6。** [署名、同版来源与 CC BY 4.0](../experimental/README.md#hypas-f5) · [§4–4.1 方法，p5](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=5)。本篇是样本外补充，实验图独立计数，不改变固定 100 篇覆盖。
+
+横轴是基准及 Average，纵轴为工具 **Runtime (s)**、以 10 为底的对数刻度；没有相对系统归一化分母。六组分别为竞赛前三名、OpenROAD、文献 [28]（DREAMPlace4.0）和 HyPAS。图注注明最大时间限制 **7200 s**：贴近上限的柱不能自动读作已收敛完成，缺柱也不补零；文中未为 Average 另给聚合公式，本卡不推定均值类型。
+
+§4 描述 i7-14700K、RTX 4090、128 GB RAM 的工作站与 ASAP7／NLDM 评估，§4.1 同时说明前三名使用竞赛参考数据。因此不能把所有柱当作同一硬件现场重测。这里是布局优化运行成本，不是目标芯片实测时延；更短运行时间不独立证明更高 PPA，质量指标另见同页及前页表格。
+
+**数据 → 画法：** 跨数量级的绝对成本可用对数轴分组柱，但应同时写明运行上限与来源条件；柱高差不是秒数差。先从[同文机制 F2](../gallery/papers/dac-2026-hypas.md#f2)辨认优化流程，再用本图比较成本，不能从流程阶段数推算耗时。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

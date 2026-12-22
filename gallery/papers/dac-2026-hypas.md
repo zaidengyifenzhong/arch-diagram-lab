@@ -12,6 +12,8 @@ F1（物理第1页）比较优化范式 → F2（物理第2页）展开离散选
 
 版本许可依据：[精确作者 Git 文件](https://github.com/wuqian-tang/wuqian-tang.github.io/blob/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf)，7页 PDF 首页明确 CC BY 4.0，DOI 10.1145/3770743.3804137。源 PDF SHA-256：`d843ea04b2746e449c7ded65ab06bb5f5d9d11f969251962c6feec7bdb930ca0`；git blob：`f93e5c110325d6d0029b5e8542f5cf77fab633f0`。PDF不随库分发。
 
+[实验 F5：优化工具运行成本](../../docs/experimental-figures.md#hypas-f5)与本页机制原图分轨展示；运行秒数不是目标电路时延。
+
 ## 图号导航
 
 [F1](#f1) · [F2](#f2) · [F3](#f3)

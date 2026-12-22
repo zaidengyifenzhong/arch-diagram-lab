@@ -1122,6 +1122,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Matched registered 14-page author proceedings PDF hash; reviewed p1 CC BY 4.0, p11 complete F13 and section 5.8, p8 section 5.1 methodology. Complete two panels, shared three-system legend, units and axes preserved; caption, F14 and table excluded. No third-party figure credit or exception found. Measured create throughput and latency versus metadata volume with fixed 16-byte random filenames; section 5.8 specifies 144 clients for throughput but does not separately specify latency-panel client count. Not a distribution or fixed-work scaling result."
+    },
+    {
+      "id": "dac-2026-hypas-f5",
+      "source_id": "dac-2026-hypas",
+      "figure": "F5",
+      "physical_page": 6,
+      "asset": "assets/dac-2026-hypas-F5.png",
+      "sha256": "2e934434a49bbc3801a6e892fd0283bb6ef08e02604b118b5af7d7449543e45f",
+      "width": 2856,
+      "height": 528,
+      "crop_box_pdf_points": [
+        70,
+        438,
+        546,
+        526
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Matched registered 7-page author Git PDF SHA; p1 CC BY 4.0 and full Figure 5 p6 visually checked against crop. No third-party figure credit found. Section 4 and 4.1 p5 distinguish workstation tool runtime from circuit timing; reference contest team data do not establish common measured hardware. Log seconds, maximum limit 7200s; do not infer completion or zero from absent/ceiling bars. Supplemental paper outside the fixed 100, independent experimental track."
     }
   ],
   "sources": {
@@ -1342,6 +1361,29 @@
       "sha256": "fd66071bbd88a0cb536552c8330f371b40377bc49d970b33f707ef826e97af69",
       "license_evidence": "Visible CC BY 4.0 notice and author copyright on physical page 1.",
       "modifications": "Complete figures cropped and rasterized at 432 dpi; captions and prose excluded; no redrawing or recoloring.",
+      "provenance_type": "pdf_crop"
+    },
+    "dac-2026-hypas": {
+      "title": "HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization",
+      "authors": [
+        "Fangzhou Liu",
+        "Wuqian Tang",
+        "Bo-Ying Wang",
+        "An-Chieh Shen",
+        "Han-Wen Tsao",
+        "Yuyang Ye",
+        "Yun Shao",
+        "Chun-Yao Wang",
+        "Bei Yu"
+      ],
+      "version": "7-page DAC 2026 author Git proceedings PDF",
+      "doi": "10.1145/3770743.3804137",
+      "url": "https://github.com/wuqian-tang/wuqian-tang.github.io/blob/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf",
+      "git_blob": "f93e5c110325d6d0029b5e8542f5cf77fab633f0",
+      "bytes": 1977926,
+      "sha256": "d843ea04b2746e449c7ded65ab06bb5f5d9d11f969251962c6feec7bdb930ca0",
+      "license_evidence": "Physical p1 explicitly states CC BY 4.0; no third-party credit or exception at complete Figure 5 and caption on p6.",
+      "modifications": "Complete Figure 5 cropped at 432 dpi; legend, all bars and axes retained, caption and adjacent tables/F6 excluded; no redrawing.",
       "provenance_type": "pdf_crop"
     }
   }
