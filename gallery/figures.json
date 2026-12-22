@@ -5349,6 +5349,28 @@
       "attribution": "Gangqi Huang, Heiner Litz, and Yuanchao Xu. PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790203. Copyright 2026 held by the owner/author(s). Source: https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf. Version: 16-page author-hosted ASPLOS 2026 conference-layout PDF, Git commit 5cc00b78573fa90cf6e87abdd66969aadda36d8d, blob 0613485dc778d47325872ccf5c4749283fbc7060; publisher-byte identity not independently asserted. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; both compute nodes, CXL memory node, numbered 1-5 path, A/B local path, unified PA and uncacheable block labels retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "PIPM F3：①–⑤跨主机访问已迁移页面，A/B为拥有者本地访问。",
       "source_note": "§3.1（物理p3）的迁移后页面访问动机图，不是 PIPM 部分迁移方案。①–⑤追踪 compute node 0 经 CXL memory node 访问 node 1 本地已迁移页面，并将不可缓存的数据块返回请求核心；A/B 另示拥有者的本地访问。正文说明拥有者先查本地一致性目录确定最新副本在缓存还是内存，跨主机读回块在请求方不可缓存。五个步骤标记不等于五跳：正文称该跨主机访问四跳，不能按编号或箭头长度换算延迟。页迁移本身涉及的页表更新和 TLB 失效是同页另述过程，不是图中这次访问的全部内容。"
+    },
+    {
+      "id": "eurosys-2026-fix-F3-a6c3c8f514ec0ca1",
+      "asset": "assets/eurosys-2026-fix-F3-a6c3c8f514ec0ca1.png",
+      "paper_id": "eurosys-2026-fix",
+      "paper_short": "Fix · EuroSys 2026 · 样本外补充",
+      "paper_title": "Fix: externalizing network I/O in serverless computing",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "递归计算描述与严格求值依赖对应图",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1470,
+      "height": 882,
+      "source_url": "https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; full Algorithm 2 and adjacent Fibonacci/Strict Thunk object diagram retained, including base case, both recursive inputs, return expression and all arrows; caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. Fix: externalizing network I/O in serverless computing. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3769387. Copyright 2026 held by the owner/authors. Source: https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf. Version: 16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; full Algorithm 2 and adjacent Fibonacci/Strict Thunk object diagram retained, including base case, both recursive inputs, return expression and all arrows; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "Fix F3：Fibonacci 伪代码与返回的求和 Thunk、两个 Strict 递归依赖。",
+      "source_note": "左侧完整 Algorithm 2 用 create_tree、application、strict 构造两项递归计算及求和调用；右侧以输入 3 展示 fib.elf 描述转为 add.elf 描述，并保留通往输入 1、2 的两个 Strict Thunk。§3.4（同页）明确：函数通过返回 Thunk 表达递归或调用，两个递归 Thunk 外的 Strict Encodes 表示求和需要已求值结果。箭头连接计算描述与数据依赖，不是直接函数调用栈、网络传输时序或任务实际并行调度；图中 1、2、3 是示例输入，不是时间、服务器编号或性能数据。"
     }
   ],
   "paper_objects": [
@@ -7396,7 +7418,7 @@
       "primary_object": "运行时与调度系统",
       "specific_object": "Fix无服务器计算模型与Fixpoint运行时（样本外补充）",
       "conditional_design_advice": "先找调用及数据依赖如何表示，再找谁解释这些对象并安排 I/O；区分表示图与运行时结构图，不从箭头推断性能。",
-      "this_paper_figure_sequence": "F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）定位解释这些对象的调度器及网络工作者。 F5（物理p7）补充 POSIX/C、WASI 与 Fixpoint API 的软件接口边界。 F4（p6）用目录递归区分立即和后续数据依赖。 F11（p13）看程序、依赖与参数如何封装一次调用。 F2（物理p5）用同色 Thunk 对应条件选择与返回对象。",
+      "this_paper_figure_sequence": "F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）定位解释这些对象的调度器及网络工作者。 F5（物理p7）补充 POSIX/C、WASI 与 Fixpoint API 的软件接口边界。 F4（p6）用目录递归区分立即和后续数据依赖。 F11（p13）看程序、依赖与参数如何封装一次调用。 F2（物理p5）用同色 Thunk 对应条件选择与返回对象。 F3（物理p5）把递归伪代码与返回的 Thunk、Strict 求值依赖并排，不作为执行时间线。",
       "source_ambiguity_or_scope": "固定100篇样本外补充，不计入样本或其分类覆盖完成量。非实验收录范围以论文页实际图卡为准；实验图另列于独立实验轨。Arca 的 effects 接口与 Fix 的依赖表示可对照阅读，但不是同一实现。",
       "source_examples": [
         {
@@ -7436,6 +7458,13 @@
         },
         {
           "figure_id": "F2",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=5"
+        },
+        {
+          "figure_id": "F3",
           "pdf_pages": [
             5
           ],
@@ -7807,5 +7836,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的241个非实验图示条目（239个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／58张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的242个非实验图示条目（240个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／59张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
