@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 41 个案例、81 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 42 个案例、82 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -33,6 +33,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **可重构阵列中，哪些对象移动、哪些保持原位？**<br>[<img src="../gallery/assets/dac-2024-qpilot-F2-196d27fc2b2fe887.png" alt="Q-Pilot F2：固定 SLM 原子、可移动 AOD 网格与 Rydberg 范围" width="240">](../gallery/papers/dac-2024-qpilot.md#f2)<br>[F2 · p1 · 署名与许可](../gallery/papers/dac-2024-qpilot.md#f2) · [读法](#qpilot-movable-grid) | 用编号追踪前后位置，图例分开网格、作用范围与有效 CZ；不是连续运动轨迹或时延图。 |
 | **配对连接与共享池怎样并排交代？**<br>[<img src="../gallery/assets/asplos-2026-cxlmodel-F4-91b77ebbe8e73c88.png" alt="CXL0 F4：Host-Device Pairing 与 Memory Pool 两种组织" width="240">](../gallery/papers/asplos-2026-cxlmodel.md#f4)<br>[F4 · p9 · 署名与许可](../gallery/papers/asplos-2026-cxlmodel.md#f4) · [读法](#cxl-topology-contrast) | 保留相同 Host／Cache 标记，以协议标签区分连接；不是访问时间线。 |
 | **局部单元怎样同时交代主机、内存与网络出口？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F5-b1f5b94d3f5b8955.png" alt="NetSparse F5：RIG 单元内部缓冲、逻辑引擎与主机、内存、网络接口" width="240">](../gallery/papers/micro-2025-netsparse.md#f5)<br>[F5 · p6 · 署名与许可](../gallery/papers/micro-2025-netsparse.md#f5) · [读法](#netsparse-rig-ports) | 保留单元外框，让内部状态与外部收发接口分别可见。 |
 | **硬件共享层次怎样变成可搜索配置？**<br>[<img src="../gallery/assets/dac-2026-sandwich-F6-3795d05b686a339c.png" alt="Sandwich F6：资源层次、TopoTree 变换与配置解释双面板" width="240">](../gallery/papers/dac-2026-sandwich.md#f6)<br>[F6 · p5 · 署名与许可](../gallery/papers/dac-2026-sandwich.md#f6) · [读法](#sandwich-resource-tree) | 树边是共享层次；Group／Remove 改变搜索表示与用核方案，不改造芯片。 |
@@ -1094,3 +1095,17 @@ F1 比较三种范式，F2 才展开一次工具流程：从 Input Layout 经候
 这些箭头表示变换与注释对应，不是 GPU 物理连线、执行时间轴或抢占延迟测量；图中的两个 worker 也不能据此认作两个 SM。需要理解 block 的层级先看[同版 F1（p3）](../gallery/papers/asplos-2025-tally.md#f1)，调度决策另看[F4 伪代码（p7）](../gallery/papers/asplos-2025-tally.md#f4)，不能仅由改写图推出优先级隔离效果。
 
 [返回软件接口与运行时缩略图](#browse-software)
+
+
+<a id="qpilot-movable-grid"></a>
+## 42. 可重构硬件：保留实体编号，分开位置与作用范围
+
+[![Q-Pilot F2：移动 AOD 网格前后的原子位置与有效 CZ 配对](../gallery/assets/dac-2024-qpilot-F2-196d27fc2b2fe887.png)](../gallery/papers/dac-2024-qpilot.md#f2)
+
+*固定样本既有原图 · Hanrui Wang 等 · 10 页 arXiv:2311.16190v3 扩展作者稿，物理 p1；不是六页 DAC 正式版 · CC BY 4.0 · [完整署名、源哈希与裁切说明](../gallery/papers/dac-2024-qpilot.md#f2) · [同版原文 p1](https://scopex-asu.github.io/files/publications/Quant_DAC2024_Gu.pdf#page=1)*
+
+解释可重构硬件时，先像本图一样用蓝色标固定 SLM 原子、黄色标可移动 AOD 原子，再用相同编号连接左右两种布局。虚线表示 AOD Grid，粉色区域表示 Rydberg Range，红色轮廓表示 Valid CZ Gates；把位置、作用范围与可执行配对分别列入图例，读者才能看出移动网格后哪些配对改变，而不是误以为全部原子都移动。
+
+中间的 Move AOD Grid 箭头连接两种布局，不给出连续轨迹、移动耗时或物理尺度；图中“同时执行”也不等于展示了完整调度周期或实测门保真度。要从硬件约束转到编译器怎样安排工作，再读[同版 F4 的编译与路由流程（p3）](../gallery/papers/dac-2024-qpilot.md#f4)，不要用本图的空间布局代替工具流程。
+
+[返回硬件资源缩略图](#browse-structure)
