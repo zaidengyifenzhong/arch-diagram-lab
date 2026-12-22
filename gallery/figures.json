@@ -5261,6 +5261,28 @@
       "attribution": "Fangzhou Liu, Wuqian Tang, Bo-Ying Wang, An-Chieh Shen, Han-Wen Tsao, Yuyang Ye, Yun Shao, Chun-Yao Wang, Bei Yu. HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization. DAC 2026. DOI: https://doi.org/10.1145/3770743.3804137. Copyright 2026 held by the owner/authors. Source: https://github.com/wuqian-tang/wuqian-tang.github.io/blob/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf. Version: 7-page DAC 2026 PDF in author repository commit 2338615840ae4671ca06729e955f175c700e68f2, blob f93e5c110325d6d0029b5e8542f5cf77fab633f0. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from the exact author Git PDF and rasterized at 432 dpi; all six schematic plots, axes, symbols, arrows and both panel labels retained; Algorithm 1, main caption and surrounding prose excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "HyPAS 图 4，物理第4页：按箭头先从上排左到右读 Forward Pass：连续 s-logits 经 Softmax 得到候选概率，再量化为离散选择；下排 Backward Pass 从右到左读梯度传播与参数更新。横轴 k 是候选编号，各小图纵轴分别表示 logits、概率、离散选择或梯度，不能作为同一指标横比。结合 §3.5 和 Algorithm 1，前向评估采用硬选择，反向经连续松弛传递梯度。曲线和数值用于解释 STE，不是实测分布、迭代耗时或收敛证据；本例 Update 降低选中项的示意不保证每次更新都如此或最终获得最优电路。",
       "source_note": "按箭头先从上排左到右读 Forward Pass：连续 s-logits 经 Softmax 得到候选概率，再量化为离散选择；下排 Backward Pass 从右到左读梯度传播与参数更新。横轴 k 是候选编号，各小图纵轴分别表示 logits、概率、离散选择或梯度，不能作为同一指标横比。结合 §3.5 和 Algorithm 1，前向评估采用硬选择，反向经连续松弛传递梯度。曲线和数值用于解释 STE，不是实测分布、迭代耗时或收敛证据；本例 Update 降低选中项的示意不保证每次更新都如此或最终获得最优电路。 样本外补充，不计入固定100篇。"
+    },
+    {
+      "id": "eurosys-2026-fix-F2-a12962f6762b4908",
+      "asset": "assets/eurosys-2026-fix-F2-a12962f6762b4908.png",
+      "paper_id": "eurosys-2026-fix",
+      "paper_short": "Fix · EuroSys 2026 · 样本外补充",
+      "paper_title": "Fix: externalizing network I/O in serverless computing",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "条件选择伪代码与惰性计算对象对应图",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1275,
+      "height": 645,
+      "source_url": "https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from the exact author Git PDF and rasterized at 360 dpi; Algorithm 1 pseudocode and full adjacent object diagram, arrow, colored Thunks and predicate labels retained; main caption, Figure 1 and Figure 3 excluded; no redrawing or recoloring.",
+      "attribution": "Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. Fix: externalizing network I/O in serverless computing. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3769387. Copyright 2026 held by the owner/authors. Source: https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf. Version: 16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from the exact author Git PDF and rasterized at 360 dpi; Algorithm 1 pseudocode and full adjacent object diagram, arrow, colored Thunks and predicate labels retained; main caption, Figure 1 and Figure 3 excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "Fix 图 2，物理p5（印刷p2264）：左侧 if 伪代码读取 predicate 后返回 a 或 b；右侧用蓝、红星形保持两个 Thunk 在输入与返回结果中的身份对应，并明确标出 true／false 条件。星形的类型含义参照 F1，不能把它们看成处理器或已算好的结果。§3.4（同页）说明 Thunk 默认惰性，未选分支及其数据依赖无需加载或执行；这是正文给出的求值语义，不是图中箭头长度证明的耗时节省。此图展示条件选择而非两个分支同时执行，也不提供网络传输量或性能测量。",
+      "source_note": "左侧 if 伪代码读取 predicate 后返回 a 或 b；右侧用蓝、红星形保持两个 Thunk 在输入与返回结果中的身份对应，并明确标出 true／false 条件。星形的类型含义参照 F1，不能把它们看成处理器或已算好的结果。§3.4（同页）说明 Thunk 默认惰性，未选分支及其数据依赖无需加载或执行；这是正文给出的求值语义，不是图中箭头长度证明的耗时节省。此图展示条件选择而非两个分支同时执行，也不提供网络传输量或性能测量。 样本外补充，不计入固定100篇。"
     }
   ],
   "paper_objects": [
@@ -7301,7 +7323,7 @@
       "primary_object": "运行时与调度系统",
       "specific_object": "Fix无服务器计算模型与Fixpoint运行时（样本外补充）",
       "conditional_design_advice": "先找调用及数据依赖如何表示，再找谁解释这些对象并安排 I/O；区分表示图与运行时结构图，不从箭头推断性能。",
-      "this_paper_figure_sequence": "F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）定位解释这些对象的调度器及网络工作者。 F5（物理p7）补充 POSIX/C、WASI 与 Fixpoint API 的软件接口边界。 F4（p6）用目录递归区分立即和后续数据依赖。 F11（p13）看程序、依赖与参数如何封装一次调用。",
+      "this_paper_figure_sequence": "F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）定位解释这些对象的调度器及网络工作者。 F5（物理p7）补充 POSIX/C、WASI 与 Fixpoint API 的软件接口边界。 F4（p6）用目录递归区分立即和后续数据依赖。 F11（p13）看程序、依赖与参数如何封装一次调用。 F2（物理p5）用同色 Thunk 对应条件选择与返回对象。",
       "source_ambiguity_or_scope": "固定100篇样本外补充，不计入样本或其分类覆盖完成量。非实验收录范围以论文页实际图卡为准；实验图另列于独立实验轨。Arca 的 effects 接口与 Fix 的依赖表示可对照阅读，但不是同一实现。",
       "source_examples": [
         {
@@ -7338,6 +7360,13 @@
             13
           ],
           "url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=13"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=5"
         }
       ]
     },
@@ -7691,5 +7720,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的237个非实验图示条目（235个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／54张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的238个非实验图示条目（236个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／55张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

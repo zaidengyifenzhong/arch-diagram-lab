@@ -1,6 +1,6 @@
 # Fix: externalizing network I/O in serverless computing
 
-[返回图集](../README.md) · Fix · EuroSys 2026 · 5张非实验图
+[返回图集](../README.md) · Fix · EuroSys 2026 · 6张非实验图
 
 研究对象：运行时与调度系统 / Fix无服务器计算模型与Fixpoint运行时（样本外补充）
 
@@ -16,7 +16,7 @@ F1（物理第5页）读可序列化的调用和依赖；F6（物理第7页）�
 
 ## 图号导航
 
-[F1](#f1) · [F4](#f4) · [F5](#f5) · [F6](#f6) · [F11](#f11)
+[F1](#f1) · [F2](#f2) · [F4](#f4) · [F5](#f5) · [F6](#f6) · [F11](#f11)
 
 ## F1
 
@@ -89,3 +89,19 @@ F5 展示软件接口分层：CPython／add_posix 经 wasi-libc 的 POSIX/C 接�
 署名：Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. Fix: externalizing network I/O in serverless computing. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3769387. Copyright 2026 held by the owner/authors. Source: https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf. Version: 16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 11 cropped from the exact 16-page EuroSys 2026 author Git PDF and rasterized at 360 dpi; invocation object, program, dependency filesystem, command-line fields and annotations retained; adjacent Figure 10, caption and prose excluded; no redrawing or recoloring. No endorsement implied.
 
 修改说明：Complete Figure 11 cropped from the exact 16-page EuroSys 2026 author Git PDF and rasterized at 360 dpi; invocation object, program, dependency filesystem, command-line fields and annotations retained; adjacent Figure 10, caption and prose excluded; no redrawing or recoloring. PNG SHA-256：`f7f9219caacc812dc7dccc80691feae6a9161d4d825c32e933fdc97d5cbd32b3`。
+
+## F2
+
+**非实验图 · 条件选择与返回对象的同色对应**
+
+左侧 if 伪代码读取 predicate 后返回 a 或 b；右侧用蓝、红星形保持两个 Thunk 在输入与返回结果中的身份对应，并明确标出 true／false 条件。星形的类型含义参照 F1，不能把它们看成处理器或已算好的结果。§3.4（同页）说明 Thunk 默认惰性，未选分支及其数据依赖无需加载或执行；这是正文给出的求值语义，不是图中箭头长度证明的耗时节省。此图展示条件选择而非两个分支同时执行，也不提供网络传输量或性能测量。
+
+![Fix 图 2，物理p5（印刷p2264）：左侧 if 伪代码读取 predicate 后返回 a 或 b；右侧用蓝、红星形保持两个 Thunk 在输入与返回结果中的身份对应，并明确标出 true／false 条件。星形的类型含义参照 F1，不能把它们看成处理器或已算好的结果。§3.4（同页）说明 Thunk 默认惰性，未选分支及其数据依赖无需加载或执行；这是正文给出的求值语义，不是图中箭头长度证明的耗时节省。此图展示条件选择而非两个分支同时执行，也不提供网络传输量或性能测量。](../assets/eurosys-2026-fix-F2-a12962f6762b4908.png)
+
+[原文物理页5及 §3.4](https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=5) · [许可证 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+画法提示：解释分支选择时，把代码条件与同色返回对象并排，保留未选对象而不画成两条都执行的路径。先看 [F1 的对象与 Thunk 图例](#f1)，再看本图如何组合这些表示；[F4 的目录选择](#f4)处理另一种数据访问情形，不能把它的依赖结构当作本图的执行轨迹。
+
+修改：Complete Figure 2 cropped from the exact author Git PDF and rasterized at 360 dpi; Algorithm 1 pseudocode and full adjacent object diagram, arrow, colored Thunks and predicate labels retained; main caption, Figure 1 and Figure 3 excluded; no redrawing or recoloring.
+
+署名：Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. Fix: externalizing network I/O in serverless computing. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3769387. Copyright 2026 held by the owner/authors. Source: https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf. Version: 16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from the exact author Git PDF and rasterized at 360 dpi; Algorithm 1 pseudocode and full adjacent object diagram, arrow, colored Thunks and predicate labels retained; main caption, Figure 1 and Figure 3 excluded; no redrawing or recoloring. No endorsement implied.

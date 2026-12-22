@@ -237,7 +237,8 @@
     "eurosys-2026-ldc-F5-62066a4a89b03d12",
     "asplos-2026-crest-F1-aecfd41715684eca",
     "sosp-2026-xtra-F7-6f3ad0919e531f5e",
-    "dac-2026-hypas-F4-6366d6321f00c5b1"
+    "dac-2026-hypas-F4-6366d6321f00c5b1",
+    "eurosys-2026-fix-F2-a12962f6762b4908"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -269,8 +270,8 @@
   ],
   "coverage": {
     "papers": 51,
-    "entries": 237,
-    "original_figure_entries": 235,
+    "entries": 238,
+    "original_figure_entries": 236,
     "mechanism_subregions": 2
   },
   "supplemental_papers": [
@@ -303,6 +304,7 @@
       "fixed_100_sample": false,
       "figure_numbers": [
         1,
+        2,
         4,
         5,
         6,
