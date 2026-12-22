@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **67 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **68 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -48,6 +48,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **生产名称代表原始 trace 吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F15.png" alt="HMFS F15：按三家生产系统公开操作比例生成合成负载的吞吐" width="260">](../experimental/assets/socc-2025-hmfs-F15.png)<br>[读法](#hmfs-f15) · [署名](../experimental/README.md#hmfs-f15) | 分组柱比较系统；用同页配置表交代操作组成，不能由比例恢复原始到达顺序。 |
 | **曲线最优点是实测选出，还是模型估计？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F6.png" alt="LDC F6：六面板 P_est 曲线及 R_opt，R 按每副本缓存归一" width="260">](../experimental/assets/eurosys-2026-ldc-F6.png)<br>[读法](#ldc-f6) · [署名](../experimental/README.md#ldc-f6) | 实测访问时延是模型输入；不能把估计曲线当逐点实测吞吐或准确性验证。 |
 | **字母负载标签背后的操作配比是什么？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F14.png" alt="vCXLGen F14：五种 YCSB 配比下三种协议的吞吐，Kops/s" width="260">](../experimental/assets/asplos-2026-vcxlgen-F14.png)<br>[读法](#vcxlgen-f14) · [署名](../experimental/README.md#vcxlgen-f14) | 固定 8 线程、2 集群；就地标出 read/update/insert/RMW，而非把 A 到 F 当连续自变量。 |
 | **线程增加时，硬件资源也跟着变吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F15.png" alt="vCXLGen F15：YCSB-A/B 在 1 至 32 线程下的吞吐，单位 Kops/s" width="260">](../experimental/assets/asplos-2026-vcxlgen-F15.png)<br>[读法](#vcxlgen-f15) · [署名](../experimental/README.md#vcxlgen-f15) | 核、L1 与 LLC bank 同步调整；这是 gem5 模拟，不是固定机器只加线程。 |
@@ -171,6 +172,7 @@
 | 扩服务器与扩数据集的两组测量 | 是资源扩展还是数据规模？不同横轴分面 | [HMFS F9：两种扩展性](#hmfs-f9) |
 | 固定并发下比较不同操作组合 | 分组柱配就地的操作比例；类别不连成连续趋势，不把不同操作的吞吐倒数当延迟 | [vCXLGen F14：YCSB 配比](#vcxlgen-f14) |
 | 线程扫描同时调整硬件资源 | 按工作负载分面，协议共用轴；必须注明随横轴改变的资源，不能仅凭曲线称固定资源扩展 | [vCXLGen F15：资源随规模调整](#vcxlgen-f15) |
+| 按公开操作比例生成的混合工作负载 | 分组柱保留绝对吞吐，配置表给组成；生产标签不等于真实 trace 回放 | [HMFS F15：合成比例负载](#hmfs-f15) |
 | 同为时延分解，但各面板带不同单位倍率 | 完整保留轴上的倍率并说明样本口径；分面柱高和刻度数字都不能直接横比 | [CREST F4：100 µs 与 µs](#crest-f4) |
 | 模型如何随配置选择最优点 | 负载×容量分面，曲线与选择标记分开；交代模型输入和横轴分母，不把估计当测量 | [LDC F6：CBA 估计曲线](#ldc-f6) |
 | 按时延区间分类的事务累积周期 | 分桶贡献而非概率？标明累积量、参照和区间阈值 | [vCXLGen F13：LLC 周期分桶](#vcxlgen-f13) |
@@ -1444,6 +1446,23 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 纵轴为估计性能 P_est，正文定义为估计访问时延 L_est 的倒数，并说明实现使用上一窗口测得的本地缓存、RDMA 与磁盘访问时延。那些测量是模型输入，图中曲线并非每个 R 的实测吞吐，更不是与实测配对的模型误差验证。原图没有标出纵轴物理单位或展示刻度的归一化分母，因此不补写 Kops/s，也不从 0–1 刻度推断各面板绝对性能相同。
 
 **数据 → 画法：** 用行列同时交代容量与负载，用虚线区分“曲线”与“所选配置”。本例 skewed-30% 两行的选择点不同，说明结论依赖容量；不能把某一最优 R 推广到所有负载。需要理解覆盖与冗余的机制，可看[同文 F5 模型分区原图（p7）](../gallery/papers/eurosys-2026-ldc.md#f5)；实际应用比较另见 [F8](#ldc-f8)，不能把不同条件的数据当本图逐点验证。
+
+<a id="hmfs-f15"></a>
+## 原图卡：横轴写生产系统，是否就是生产 trace 回放？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![HMFS F15：三组操作混合负载的总吞吐](../experimental/assets/socc-2025-hmfs-F15.png)](../experimental/assets/socc-2025-hmfs-F15.png)
+
+**F15，物理 p12，14 页 SoCC 2025 作者固定稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hmfs-f15) · [§5.10、Table 5 与脚注 2，p12](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=12) · [§5.1 平台与统计设置，p8](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=8)。
+
+不是原始 trace 回放：作者按 Baidu AI Cloud、Alibaba Cloud、Spotify 已发表的元数据操作比例生成合成负载，脚注明确未获得这些生产系统的公开原始 trace。横轴是三种操作组合，不是时间或请求率；纵轴是实测总吞吐 **Op/s**，M 表示百万。每组五根柱对应五个系统，不是五种操作的可加分量。
+
+§5.10 使用 1 台元数据服务器、144 个客户端，每客户端操作 100 万文件。§5.1 的默认口径为每客户端一条在途请求、每测试三次取平均；Ext4-DAX 在同一 NUMA 节点本地运行、不含网络，不能将所有柱理解成相同远程访问路径。图未展示运行间波动或逐请求时延。
+
+**数据 → 画法：** 当不同操作组合构成测试条件，用分组柱回答“该组合下哪个系统总吞吐更高”，把比例留给可核对的配置表。例如 Table 5 的 stat 比例分别为 93.05%、64.95%、81.91%；这不能单独解释跨组吞吐变化，也不能恢复到达间隔、访问局部性或请求顺序。不要把合成混合负载写成线上部署性能。
+
+对照 [F11 客户端数扫描](#hmfs-f11)：本图固定客户端数、改变操作组合，不能沿三个生产名称推导扩展曲线；[F8](#hmfs-f8)的单操作时延也不能作为本图总吞吐的倒数。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

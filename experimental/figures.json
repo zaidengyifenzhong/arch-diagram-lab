@@ -1274,6 +1274,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 18-page author proceedings PDF SHA verified; p1 CC BY 4.0, F6 p8 and CBA explanation checked. No third-party figure credit or exception. Full six panels, C labels, workload names, axes and dashed R_opt annotations retained; caption/prose excluded. Model-estimated P_est=1/L_est, not measured throughput at each R or prediction-error validation. R axis normalized by per-replica cache size; three replicas, total C=0.3 or 1.0 of dataset. No y-axis physical unit or unspecified normalization inferred. Supplemental outside fixed100."
+    },
+    {
+      "id": "socc-2025-hmfs-f15",
+      "source_id": "socc-2025-hmfs",
+      "figure": "F15",
+      "physical_page": 12,
+      "asset": "assets/socc-2025-hmfs-F15.png",
+      "sha256": "4c452a4594f5557c703f7c0a65a2026d1b9478c196e74cfb2747b49a76eaba1e",
+      "width": 1338,
+      "height": 564,
+      "crop_box_pdf_points": [
+        62,
+        80,
+        285,
+        174
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 14-page author Git PDF SHA verified. CC BY 4.0 physical p1; complete Figure 15, Table 5, section 5.10 and footnote 2 on p12, setup section 5.1 on p8 reviewed. No figure-specific third-party credit or exception identified. All five-system legend, workload labels, axes and bars retained; caption and adjacent Table 5 excluded from image and linked separately. Measured aggregate metadata operations/s under synthetic mixes matching published production ratios, not production trace replay or online deployments. One metadata server, 144 clients, one million files per client; Ext4-DAX is local without network per setup. Supplemental outside fixed100."
     }
   ],
   "sources": {

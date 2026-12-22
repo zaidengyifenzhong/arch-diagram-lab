@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、67 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、68 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -858,3 +858,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![LDC F6：两种缓存容量、三种负载的估计性能与最优冗余点](assets/eurosys-2026-ldc-F6.png)
 
 [原文物理 p8](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=8) · [读法](../docs/experimental-figures.md#ldc-f6)。修改：432 dpi 完整六面板裁切栅格化，保留负载名、容量、坐标与虚线最优点，排除图注和正文；不重绘、不改色。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
+
+
+<a id="hmfs-f15"></a>
+## HMFS F15：按生产操作比例构造的合成混合负载
+
+署名：Wenhao Lv、Hao Guo、Qing Wang、Youyou Lu、Jiwu Shu。*Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing*，SoCC 2025，DOI 10.1145/3772052.3772237。来源：[14 页精确作者 Git 稿](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf)，Git blob `a49547cfe340c49fc6ad139a4c152bf3d96ab138`，源 SHA-256 `8ad56c6daa64712f821649fb456ac6c4a371aa8b83dceb910f5112a9b96260b5`。样本外补充，不增加固定样本覆盖。
+
+物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，Copyright 2025 held by owner/authors；核对 F15、Table 5、§5.10 和脚注 2（p12），以及 §5.1（p8），未见本图第三方信用或许可例外。无作者背书含义。
+
+![HMFS F15：三类合成操作组合下五系统的总吞吐](assets/socc-2025-hmfs-F15.png)
+
+[原文物理 p12](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=12) · [读法](../docs/experimental-figures.md#hmfs-f15)。修改：432 dpi 完整图裁切栅格化，保留全部五系统图例、三组负载、坐标和单位；图注、相邻 Table 5 与正文不在裁图内。不重绘、不改色。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
