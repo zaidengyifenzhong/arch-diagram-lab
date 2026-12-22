@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**51篇 / 236个非实验图示条目（234个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**51篇 / 237个非实验图示条目（235个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -242,9 +242,11 @@ EDA工具与电路设计表示 · TRACE电路图表示学习模型 · 3张
 [![Fused3S F3 warp分工](assets/ics-2025-fused3s-F3-7fcdc00083f32567.png)](papers/ics-2025-fused3s.md)
 
 ## [HyPAS · DAC 2026 · 样本外补充](papers/dac-2026-hypas.md)
-EDA工具与电路设计表示 · HyPAS增量布局与单元尺寸协同优化（DAC 2026样本外补充） · 3张，不计入固定100篇或其分类覆盖完成量。
+EDA工具与电路设计表示 · HyPAS增量布局与单元尺寸协同优化（DAC 2026样本外补充） · 4张，不计入固定100篇或其分类覆盖完成量。
 
 [![HyPAS F1 优化范式对比](assets/dac-2026-hypas-F1-7df1a442d4ec7b09.png)](papers/dac-2026-hypas.md)
+
+[![HyPAS F4 硬选择与梯度更新](assets/dac-2026-hypas-F4-6366d6321f00c5b1.png)](papers/dac-2026-hypas.md#f4)
 
 ## [LDC · EuroSys 2026 · 样本外补充](papers/eurosys-2026-ldc.md)
 文件、存储与缓存软件 · LDC复制存储系统中的逻辑分离缓存（EuroSys 2026样本外补充） · 3张，不计入固定100篇或其分类覆盖完成量。

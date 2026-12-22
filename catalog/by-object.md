@@ -13,7 +13,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 <a id="design-by-object"></a>
 ## 按研究对象直达设计精选
 
-精选 87 张既有原图，不是全库 236 条的完整列表，也不新增覆盖。缩略图打开原图页（含来源许可），图号链接进入精选读法；固定样本与样本外逐项标明。
+精选 87 张既有原图，不是全库 237 条的完整列表，也不新增覆盖。缩略图打开原图页（含来源许可），图号链接进入精选读法；固定样本与样本外逐项标明。
 
 | 研究对象／一张精选预览 | 本类全部精选图卡 |
 |---|---|
@@ -352,7 +352,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization**<br>唯一 ID：`dac-2026-hypas`<br>7-page DAC 2026 author Git proceedings PDF | [F5](../docs/experimental-figures.md#hypas-f5) · [F6](../docs/experimental-figures.md#hypas-f6) | [F1](../gallery/papers/dac-2026-hypas.md#f1) · [F2](../gallery/papers/dac-2026-hypas.md#f2) · [F3](../gallery/papers/dac-2026-hypas.md#f3) |
+| **HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization**<br>唯一 ID：`dac-2026-hypas`<br>7-page DAC 2026 author Git proceedings PDF | [F5](../docs/experimental-figures.md#hypas-f5) · [F6](../docs/experimental-figures.md#hypas-f6) | [F1](../gallery/papers/dac-2026-hypas.md#f1) · [F2](../gallery/papers/dac-2026-hypas.md#f2) · [F3](../gallery/papers/dac-2026-hypas.md#f3) · [F4](../gallery/papers/dac-2026-hypas.md#f4) |
 
 <a id="object-cpu-gpu处理器与执行构件"></a>
 

@@ -5239,6 +5239,28 @@
       "attribution": "Zhijun Yang, Yu Hua, Ming Zhang, Menglei Chen, Xumin Chen, Aoyang Tong. XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod. SOSP 2026. DOI: https://doi.org/10.1145/3830418.3843888. Copyright 2026 held by the owner/authors. Source: https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf. Version: 17-page SOSP 2026 author-hosted PDF, Git commit 0e6058eb31c7321ad89b619a6b7bc3ff02622b8f, blob aa0c709a68468b07bcfb868ceaa3f4b4046976f0; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete three-panel Figure 7 cropped from the exact author Git PDF and rasterized at 576 dpi; full pseudocode, branch labels, layout comparison, host boundaries, arrows and panel captions retained; main caption and surrounding prose excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "XTRA 图 7，物理p9（印刷p277）：(a) 用 Fast、Slow 与 Crit. Sec. 区分软件 latch 的竞争分支及短临界区；latch 只保护目录槽取得锁的状态转换，不覆盖整笔事务。(b) 对照逐对象锁的填充与按目录槽分配、按列组织的元数据：结合 §4.4，同一主机写入的相邻槽标志放在一起，避免跨主机写者共享缓存行。(c) 各主机先用本地硬件原子操作竞争，只有 Local Winner 再参与 CXL 共享软件 latch。三面板分别表达算法、布局与参与层级，不是三个等时阶段；箭头和紧凑布局不证明耗时、吞吐或整个 CXL 池的硬件一致性。",
       "source_note": "(a) 用 Fast、Slow 与 Crit. Sec. 区分软件 latch 的竞争分支及短临界区；latch 只保护目录槽取得锁的状态转换，不覆盖整笔事务。(b) 对照逐对象锁的填充与按目录槽分配、按列组织的元数据：结合 §4.4，同一主机写入的相邻槽标志放在一起，避免跨主机写者共享缓存行。(c) 各主机先用本地硬件原子操作竞争，只有 Local Winner 再参与 CXL 共享软件 latch。三面板分别表达算法、布局与参与层级，不是三个等时阶段；箭头和紧凑布局不证明耗时、吞吐或整个 CXL 池的硬件一致性。 样本外补充，不改变固定100篇口径。"
+    },
+    {
+      "id": "dac-2026-hypas-F4-6366d6321f00c5b1",
+      "asset": "assets/dac-2026-hypas-F4-6366d6321f00c5b1.png",
+      "paper_id": "dac-2026-hypas",
+      "paper_short": "HyPAS · DAC 2026 · 样本外补充",
+      "paper_title": "HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "离散选择与连续梯度的正反向机制示意",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1530,
+      "height": 834,
+      "source_url": "https://github.com/wuqian-tang/wuqian-tang.github.io/blob/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=4",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from the exact author Git PDF and rasterized at 432 dpi; all six schematic plots, axes, symbols, arrows and both panel labels retained; Algorithm 1, main caption and surrounding prose excluded; no redrawing or recoloring.",
+      "attribution": "Fangzhou Liu, Wuqian Tang, Bo-Ying Wang, An-Chieh Shen, Han-Wen Tsao, Yuyang Ye, Yun Shao, Chun-Yao Wang, Bei Yu. HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization. DAC 2026. DOI: https://doi.org/10.1145/3770743.3804137. Copyright 2026 held by the owner/authors. Source: https://github.com/wuqian-tang/wuqian-tang.github.io/blob/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf. Version: 7-page DAC 2026 PDF in author repository commit 2338615840ae4671ca06729e955f175c700e68f2, blob f93e5c110325d6d0029b5e8542f5cf77fab633f0. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from the exact author Git PDF and rasterized at 432 dpi; all six schematic plots, axes, symbols, arrows and both panel labels retained; Algorithm 1, main caption and surrounding prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "HyPAS 图 4，物理第4页：按箭头先从上排左到右读 Forward Pass：连续 s-logits 经 Softmax 得到候选概率，再量化为离散选择；下排 Backward Pass 从右到左读梯度传播与参数更新。横轴 k 是候选编号，各小图纵轴分别表示 logits、概率、离散选择或梯度，不能作为同一指标横比。结合 §3.5 和 Algorithm 1，前向评估采用硬选择，反向经连续松弛传递梯度。曲线和数值用于解释 STE，不是实测分布、迭代耗时或收敛证据；本例 Update 降低选中项的示意不保证每次更新都如此或最终获得最优电路。",
+      "source_note": "按箭头先从上排左到右读 Forward Pass：连续 s-logits 经 Softmax 得到候选概率，再量化为离散选择；下排 Backward Pass 从右到左读梯度传播与参数更新。横轴 k 是候选编号，各小图纵轴分别表示 logits、概率、离散选择或梯度，不能作为同一指标横比。结合 §3.5 和 Algorithm 1，前向评估采用硬选择，反向经连续松弛传递梯度。曲线和数值用于解释 STE，不是实测分布、迭代耗时或收敛证据；本例 Update 降低选中项的示意不保证每次更新都如此或最终获得最优电路。 样本外补充，不计入固定100篇。"
     }
   ],
   "paper_objects": [
@@ -7362,8 +7384,8 @@
       "primary_object": "EDA工具与电路设计表示",
       "specific_object": "HyPAS增量布局与单元尺寸协同优化（DAC 2026样本外补充）",
       "conditional_design_advice": "先区分被优化的电路、优化工作流和代理模型，再问每种预测对应什么目标、梯度实际更新哪些变量。",
-      "this_paper_figure_sequence": "F1（物理第1页）比较优化范式 → F2（物理第2页）展开离散选择、可微细化与合法化 → F3（物理第3页）追踪时序/功耗代理模型及梯度。",
-      "source_ambiguity_or_scope": "DAC 2026作者Git版本，7页；样本外补充，仅收F1–F3，不计入固定100篇或其分类覆盖完成量。F5测量图排除；机制图不是性能或收敛保证。",
+      "this_paper_figure_sequence": "F1（物理第1页）比较优化范式 → F2（物理第2页）展开离散选择、可微细化与合法化 → F3（物理第3页）追踪时序/功耗代理模型及梯度。 F4（物理第4页）将硬选择与反向梯度更新分排表达。",
+      "source_ambiguity_or_scope": "DAC 2026作者Git版本，7页；样本外补充，非实验收录范围以下方图卡为准，不计入固定100篇或其分类覆盖完成量。实验结果另列实验轨；机制图不是性能或收敛保证。",
       "source_examples": [
         {
           "figure_id": "F1",
@@ -7385,6 +7407,13 @@
             3
           ],
           "url": "https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=3"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=4"
         }
       ]
     },
@@ -7662,5 +7691,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的236个非实验图示条目（234个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／53张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的237个非实验图示条目（235个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／54张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
