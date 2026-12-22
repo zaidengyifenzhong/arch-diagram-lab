@@ -6,7 +6,7 @@
 
 16页作者发布ASPLOS 2026排版稿，固定Git版本；收录范围以下方完整图卡为准。样本外补充，不改变固定100篇。
 
-读图路径：[F1 目标硬件](#f1) → [F3 迁移后的访问动机](#f3) → [F6 映射](#f6) → [F7 策略](#f7) → [F9 事件](#f9)。先确定哪台主机、哪个本地地址，再问映射选定后，哪一个真实访存事件才让一条缓存线迁移。映射按页维护，不代表立刻搬完一页。
+读图路径：[F1 目标硬件](#f1) → [F2 目录与供数分支](#f2) → [F3 迁移后的访问动机](#f3) → [F6 映射](#f6) → [F7 策略](#f7) → [F9 事件](#f9)。先确定哪台主机、哪个本地地址，再问映射选定后，哪一个真实访存事件才让一条缓存线迁移。映射按页维护，不代表立刻搬完一页。
 
 对照 [vCXLGen F6](asplos-2026-vcxlgen.md#f6)：PIPM 要同时追踪目录状态、内存位和数据物理落点；vCXLGen 从同一初态与请求展开不同消息分支。练习：图里的一个状态究竟编码了什么，触发转换的条件在哪里？两篇解决的问题不同，不据此推导协议等价。
 
@@ -87,3 +87,19 @@
 修改：Complete Figure 3 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; both compute nodes, CXL memory node, numbered 1-5 path, A/B local path, unified PA and uncacheable block labels retained; caption and prose excluded; no redrawing or recoloring.
 
 署名：Gangqi Huang, Heiner Litz, and Yuanchao Xu. PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790203. Copyright 2026 held by the owner/author(s). Source: https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf. Version: 16-page author-hosted ASPLOS 2026 conference-layout PDF, Git commit 5cc00b78573fa90cf6e87abdd66969aadda36d8d, blob 0613485dc778d47325872ccf5c4749283fbc7060; publisher-byte identity not independently asserted. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; both compute nodes, CXL memory node, numbered 1-5 path, A/B local path, unified PA and uncacheable block labels retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.
+
+## F2
+
+**非实验图 · 同一目录结构上的条件供数路径**
+
+先按两个 Compute node 与 CXL memory node 外框定位本地目录和设备目录。§2.2（物理 p2–3）说明：请求先查本地目录（1），本地 miss 才到设备目录（2）；若最新数据在另一处理器的 M 状态副本，走（3–6）取回并更新目录；若可由 CXL 内存供数，则走（7）。因此 1–7 不是每次访问必经的七个阶段。箭头叠加在部件连接上表示访问与返回关系，不是等间隔硬件周期或物理布线。此图为简化的 CXL-DSM 背景一致性设计，每主机一个处理器是正文假定，不是 PIPM 新迁移机制或实测性能。
+
+![PIPM F2：两主机的本地目录、CXL 设备目录及按缓存状态选择的供数路径。](../assets/asplos-2026-pipm-F2-f32d0f78200150a8.png)
+
+[原文物理页3：F2 与 §2.2](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=3) · [§2.2 起始页2](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+画法提示：需要解释同一系统中为何向不同位置取数时，保留共享部件边界，将分支条件写在路径旁，再用编号与正文对应。先看 [F1 的硬件总览](#f1)，再比较 [F3 的迁移后访问](#f3)；后者涉及另一主机本地内存中的页，不要把两张背景图的缓存条件混成同一次请求。
+
+修改：Complete Figure 2 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; both compute nodes, CXL memory node, directories, DRAM, all numbered arrows and branch labels retained; caption and prose excluded; no redrawing or recoloring.
+
+署名：Gangqi Huang, Heiner Litz, and Yuanchao Xu. PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790203. Copyright 2026 held by the owner/author(s). Source: https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf. Version: 16-page author-hosted ASPLOS 2026 conference-layout PDF, Git commit 5cc00b78573fa90cf6e87abdd66969aadda36d8d, blob 0613485dc778d47325872ccf5c4749283fbc7060; publisher-byte identity not independently asserted. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; both compute nodes, CXL memory node, directories, DRAM, all numbered arrows and branch labels retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.

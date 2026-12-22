@@ -13,7 +13,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 <a id="design-by-object"></a>
 ## 按研究对象直达设计精选
 
-精选 90 张既有原图，不是全库 242 条的完整列表，也不新增覆盖。缩略图打开原图页（含来源许可），图号链接进入精选读法；固定样本与样本外逐项标明。
+精选 90 张既有原图，不是全库 243 条的完整列表，也不新增覆盖。缩略图打开原图页（含来源许可），图号链接进入精选读法；固定样本与样本外逐项标明。
 
 | 研究对象／一张精选预览 | 本类全部精选图卡 |
 |---|---|
@@ -432,7 +432,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory**<br>唯一 ID：`asplos-2026-pipm`<br>16-page ASPLOS 2026 author-published proceedings PDF | [F15](../docs/experimental-figures.md#pipm-f15) · [F16](../docs/experimental-figures.md#pipm-f16) · [F13](../docs/experimental-figures.md#pipm-f13) · [F4](../docs/experimental-figures.md#pipm-f4) · [F11](../docs/experimental-figures.md#pipm-f11) · [F5](../docs/experimental-figures.md#pipm-f5) · [F12](../docs/experimental-figures.md#pipm-f12) | [F1](../gallery/papers/asplos-2026-pipm.md#f1) · [F3](../gallery/papers/asplos-2026-pipm.md#f3) · [F6](../gallery/papers/asplos-2026-pipm.md#f6) · [F7](../gallery/papers/asplos-2026-pipm.md#f7) · [F9](../gallery/papers/asplos-2026-pipm.md#f9) |
+| **PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory**<br>唯一 ID：`asplos-2026-pipm`<br>16-page ASPLOS 2026 author-published proceedings PDF | [F15](../docs/experimental-figures.md#pipm-f15) · [F16](../docs/experimental-figures.md#pipm-f16) · [F13](../docs/experimental-figures.md#pipm-f13) · [F4](../docs/experimental-figures.md#pipm-f4) · [F11](../docs/experimental-figures.md#pipm-f11) · [F5](../docs/experimental-figures.md#pipm-f5) · [F12](../docs/experimental-figures.md#pipm-f12) | [F1](../gallery/papers/asplos-2026-pipm.md#f1) · [F2](../gallery/papers/asplos-2026-pipm.md#f2) · [F3](../gallery/papers/asplos-2026-pipm.md#f3) · [F6](../gallery/papers/asplos-2026-pipm.md#f6) · [F7](../gallery/papers/asplos-2026-pipm.md#f7) · [F9](../gallery/papers/asplos-2026-pipm.md#f9) |
 
 <a id="object-量子纠错解码算法与软件"></a>
 

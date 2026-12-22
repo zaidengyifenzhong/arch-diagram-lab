@@ -5371,6 +5371,28 @@
       "attribution": "Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. Fix: externalizing network I/O in serverless computing. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3769387. Copyright 2026 held by the owner/authors. Source: https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf. Version: 16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; full Algorithm 2 and adjacent Fibonacci/Strict Thunk object diagram retained, including base case, both recursive inputs, return expression and all arrows; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "Fix F3：Fibonacci 伪代码与返回的求和 Thunk、两个 Strict 递归依赖。",
       "source_note": "左侧完整 Algorithm 2 用 create_tree、application、strict 构造两项递归计算及求和调用；右侧以输入 3 展示 fib.elf 描述转为 add.elf 描述，并保留通往输入 1、2 的两个 Strict Thunk。§3.4（同页）明确：函数通过返回 Thunk 表达递归或调用，两个递归 Thunk 外的 Strict Encodes 表示求和需要已求值结果。箭头连接计算描述与数据依赖，不是直接函数调用栈、网络传输时序或任务实际并行调度；图中 1、2、3 是示例输入，不是时间、服务器编号或性能数据。"
+    },
+    {
+      "id": "asplos-2026-pipm-F2-f32d0f78200150a8",
+      "asset": "assets/asplos-2026-pipm-F2-f32d0f78200150a8.png",
+      "paper_id": "asplos-2026-pipm",
+      "paper_short": "PIPM · ASPLOS 2026 · 样本外补充",
+      "paper_title": "PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "分层一致性目录与条件供数路径",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1464,
+      "height": 720,
+      "source_url": "https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=3",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; both compute nodes, CXL memory node, directories, DRAM, all numbered arrows and branch labels retained; caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Gangqi Huang, Heiner Litz, and Yuanchao Xu. PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790203. Copyright 2026 held by the owner/author(s). Source: https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf. Version: 16-page author-hosted ASPLOS 2026 conference-layout PDF, Git commit 5cc00b78573fa90cf6e87abdd66969aadda36d8d, blob 0613485dc778d47325872ccf5c4749283fbc7060; publisher-byte identity not independently asserted. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; both compute nodes, CXL memory node, directories, DRAM, all numbered arrows and branch labels retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "PIPM F2：两主机的本地目录、CXL 设备目录及按缓存状态选择的供数路径。",
+      "source_note": "先按两个 Compute node 与 CXL memory node 外框定位本地目录和设备目录。§2.2（物理 p2–3）说明：请求先查本地目录（1），本地 miss 才到设备目录（2）；若最新数据在另一处理器的 M 状态副本，走（3–6）取回并更新目录；若可由 CXL 内存供数，则走（7）。因此 1–7 不是每次访问必经的七个阶段。箭头叠加在部件连接上表示访问与返回关系，不是等间隔硬件周期或物理布线。此图为简化的 CXL-DSM 背景一致性设计，每主机一个处理器是正文假定，不是 PIPM 新迁移机制或实测性能。"
     }
   ],
   "paper_objects": [
@@ -7795,7 +7817,7 @@
       "primary_object": "缓存、地址转换与DRAM系统",
       "specific_object": "多主机CXL共享内存的部分与增量页迁移（样本外补充）",
       "conditional_design_advice": "先区分选定映射与实际逐线迁移，再对照目录状态、内存位与物理位置；不把状态图当成完整协议或性能结论。",
-      "this_paper_figure_sequence": "F1（p2）先定位目标硬件与本地／共享内存边界；F6（物理p5）目录与重映射 → F7（p6）选主机及更新映射 → F9（p8）逐线迁移条件。 F3（物理p3）先读迁移后页面的跨主机与本地访问动机，再与 F6/F7/F9 的部分迁移方案区分。",
+      "this_paper_figure_sequence": "F1（p2）先定位目标硬件与本地／共享内存边界；F6（物理p5）目录与重映射 → F7（p6）选主机及更新映射 → F9（p8）逐线迁移条件。 F3（物理p3）先读迁移后页面的跨主机与本地访问动机，再与 F6/F7/F9 的部分迁移方案区分。 F2（物理p3）在背景目录结构上叠加条件供数路径，编号不是七个必经阶段。",
       "source_ambiguity_or_scope": "16页作者发布ASPLOS 2026排版稿，固定Git版本；非实验收录范围以论文页实际图卡为准。样本外补充，不改变固定100篇。",
       "source_examples": [
         {
@@ -7832,9 +7854,16 @@
             3
           ],
           "url": "https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=3"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=3"
         }
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的242个非实验图示条目（240个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／59张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的243个非实验图示条目（241个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／60张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
