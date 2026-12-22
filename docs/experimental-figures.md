@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **70 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **71 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -80,6 +80,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **没有柱，是零还是没测？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F3.png" alt="LDC F3：路由对照，key-based 只读 miss rate 明确标零" width="260">](../experimental/assets/eurosys-2026-ldc-F3.png)<br>[读法](#ldc-f3) · [署名](../experimental/README.md#ldc-f3) | 以图内 0 和正文确认零值；两面板分别读 CSF 与 miss rate，不把不同指标相加。 |
 | **配置长什么样，结果怎样对应？**<br>[<img src="../experimental/assets/todaes-2026-redon-F3.png" alt="ReDON F3：上方四类编码示意与下方训练测试准确率按列对应" width="260">](../experimental/assets/todaes-2026-redon-F3.png)<br>[读法](#redon-f3) · [署名](../experimental/README.md#redon-f3) | 编码示意和评估数据分层，保留同列关系；图注与高亮名称有冲突。 |
 | **都是时延堆叠，单位倍率相同吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F4.png" alt="CREST F4：Motor 已提交事务，TPC-C 轴为 100 us，SmallBank 为 us" width="260">](../experimental/assets/asplos-2026-crest-F4.png)<br>[读法](#crest-f4) · [署名](../experimental/README.md#crest-f4) | 左右是不同负载、不同自变量；先换算单位，不凭柱高跨面板比较。 |
 | **总时延花在哪些阶段？**<br>[<img src="../experimental/assets/asplos-2026-crest-F14.png" alt="CREST F14：平均时延堆叠" width="260">](../experimental/assets/asplos-2026-crest-F14.png)<br>[读法](#crest-f14) · [署名](../experimental/README.md#crest-f14) | **逐步加入机制，是否都受益？**<br>[<img src="../experimental/assets/asplos-2026-crest-F15.png" alt="CREST F15：增量配置因素分析" width="260">](../experimental/assets/asplos-2026-crest-F15.png)<br>[读法](#crest-f15) · [署名](../experimental/README.md#crest-f15) |
@@ -175,6 +176,7 @@
 | 固定并发下比较不同操作组合 | 分组柱配就地的操作比例；类别不连成连续趋势，不把不同操作的吞吐倒数当延迟 | [vCXLGen F14：YCSB 配比](#vcxlgen-f14) |
 | 线程扫描同时调整硬件资源 | 按工作负载分面，协议共用轴；必须注明随横轴改变的资源，不能仅凭曲线称固定资源扩展 | [vCXLGen F15：资源随规模调整](#vcxlgen-f15) |
 | 不同配置各自重新取样后的预测误差 | 逐负载配对并列，注明参照和重新 profiling；不能称作同样本跨配置验证 | [LoopPoint F6：线程配置](#looppoint-f6) |
+| 柱子消失时需要区分零值与缺测 | 零值可显式标 0 并保留图例，缺测或失败另用明确标记；不能仅凭没有柱子判断 | [LDC F3：正文确认的零](#ldc-f3)，不同于 [Fused3S F8 的 OOM](#fused3s-f8) |
 | 配置的形态示意与同配置下的评估指标 | 示意图与数据图分层、按列对齐；不能把形态点当作测量样本 | [ReDON F3：输入编码与准确率](#redon-f3) |
 | 按公开操作比例生成的混合工作负载 | 分组柱保留绝对吞吐，配置表给组成；生产标签不等于真实 trace 回放 | [HMFS F15：合成比例负载](#hmfs-f15) |
 | 同为时延分解，但各面板带不同单位倍率 | 完整保留轴上的倍率并说明样本口径；分面柱高和刻度数字都不能直接横比 | [CREST F4：100 µs 与 µs](#crest-f4) |
@@ -1501,6 +1503,21 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 **数据 → 画法：** 让同一负载的配置并列，用颜色标明配置；在图旁写出取样是否重做，并把汇总柱独立命名。不要只留下 geomean：图中 lu、sp、ua 的 16 配置误差高于 8 配置，不能将总体汇总改写成“每个负载都更准确”。
 
 与 [F5 微架构变化](#looppoint-f5)分开读：F5 是相同应用配置下更换核心模型的证据，F6 则明确涉及重新 profiling；[F9](#looppoint-f9)另报加速，误差百分比不能替代速度指标。
+
+<a id="ldc-f3"></a>
+## 原图卡：零 miss rate 与低缓存冗余是同一指标吗？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![LDC F3：完整双面板路由比较](../experimental/assets/eurosys-2026-ldc-F3.png)](../experimental/assets/eurosys-2026-ldc-F3.png)
+
+**F3，物理 p4／印刷 p1384，18 页作者 Git 稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#ldc-f3) · [图及上下文，p4](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=4) · [§2.3 解释，p5](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=5)。
+
+横轴为 YCSB-C／B／A，分别只读、5% 写、50% 写；图例对比 random 与 key-based 读路由，两者的写入都经所有副本的缓存。左轴 **Cache Similarity** 为 0–1，右轴 **Miss Rate** 为 0–0.4，均为无量纲比率，但统计对象不同、不可相加，也不能按跨面板柱高比较。
+
+[§2.2，p3](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=3)定义 CSF 为 `(1−不同缓存对象总数／各副本缓存容量之和)×N/(N−1)`，容量以对象数计；它描述副本缓存冗余，不是请求命中率。右图报告 miss rate，§2.3 未另给该图的采样窗口与计数细分，不把它扩写为整个任务失败率或时延。
+
+**数据 → 画法：** 只读 key-based 的右柱明确标 **0**，§2.3 同时确认零 CSF 和 misses；这不是未绘制配置或 OOM。到 YCSB-A，两种路由的 CSF 接近，miss rate 仍不同：保留两个面板，才能避免把“冗余相似”误写成“访问结果相同”。这是论文的路由动机实验，不是 [F4 的 LDC 机制](../gallery/papers/eurosys-2026-ldc.md#f4)性能验证，也不凭该图断言吞吐提升或复用其他实验的配置。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

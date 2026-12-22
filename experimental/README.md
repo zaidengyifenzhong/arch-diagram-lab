@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、70 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、71 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -894,3 +894,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![LoopPoint F6：NPB 两种配置的绝对运行时间预测误差](assets/taco-2026-looppoint-F6.png)
 
 [原文物理 p17](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=17) · [读法](../docs/experimental-figures.md#looppoint-f6)。修改：432 dpi 完整图裁切栅格化，保留 8/16 cores 图例、全部基准、geomean 和百分比轴；排除图注及相邻 F5/F7。不重绘、不改色，保留图例与正文的配置措辞。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
+
+
+<a id="ldc-f3"></a>
+## LDC F3：key-based 路由的零值与写入边界
+
+署名：Kiran Hombal、Henry Zhu、Shreesha G. Bhat、Neil Kaushikkar、Ramnatthan Alagappan、Aishwarya Ganesan。*A Logically Disaggregated Cache for Replicated Storage Systems*，EuroSys 2026，DOI 10.1145/3767295.3803608。来源：[18 页精确作者 Git 稿](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf)，Git blob `237975d1776e471c120c094009c3327fb0bd253c`，源 SHA-256 `0c18f5368823618b8bab286120632092092080fc047d8675863add7538c4b01d`。样本外补充，不增加固定样本覆盖。
+
+物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；核对 F3、图注及 §2.2–2.3（物理 p3–5），未见本图第三方信用或许可例外。无作者背书含义。
+
+![LDC F3：随机与按键路由的缓存相似度和 miss rate](assets/eurosys-2026-ldc-F3.png)
+
+[原文物理 p4](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=4) · [读法](../docs/experimental-figures.md#ldc-f3)。修改：432 dpi 完整图裁切，保留两个面板、两组图例、横轴标签、各自纵轴及显式 0；排除图注和相邻 F2。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。

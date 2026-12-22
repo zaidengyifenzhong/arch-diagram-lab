@@ -1331,6 +1331,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Matched exact 25-page TACO extended author PDF SHA. CC BY 4.0 physical p1; Figure 6 full page/caption, section 7.1 pp16–17 reviewed. No figure-specific third-party credit or exception identified. Full legend, nine NPB benchmarks, geomean and absolute runtime error percent axis retained; neighboring Figures 5/7 and caption excluded. Class C inputs and passive wait, 8/16 threads in caption/body versus cores in legend. Different thread counts require separate profiling; errors compare extrapolated to whole-application simulation, not hardware speed or repeat-run uncertainty. Supplemental outside fixed100."
+    },
+    {
+      "id": "eurosys-2026-ldc-f3",
+      "source_id": "eurosys-2026-ldc",
+      "figure": "F3",
+      "physical_page": 4,
+      "asset": "assets/eurosys-2026-ldc-F3.png",
+      "sha256": "2547601233389dfbf7adc327fea43f4e1572025e4464f72c92c410e3f37ad5fc",
+      "width": 1452,
+      "height": 438,
+      "crop_box_pdf_points": [
+        317,
+        69,
+        559,
+        142
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Matched exact registered 18-page author Git PDF SHA. Physical p1 CC BY 4.0; full Figure 3 p4 and section 2.3 p4–5, CSF definition section 2.2 p3 reviewed. Full two panels, legends, labels, axes and explicit zero retained; caption excluded. No figure-specific third-party credit or license exception identified. Key-based versus random read routing with writes applied through caches at all replicas, not an LDC throughput comparison. Distinct CSF and miss rate scales; zero confirmed in section 2.3, not missing data. Supplemental outside fixed100."
     }
   ],
   "sources": {
