@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**51篇 / 245个非实验图示条目（243个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**51篇 / 246个非实验图示条目（244个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -301,10 +301,12 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 
 ## [PIPM · ASPLOS 2026 · 样本外补充](papers/asplos-2026-pipm.md)
 
-缓存、地址转换与DRAM系统 / 多主机CXL共享内存的部分与增量页迁移（样本外补充） · 6张非实验图；[完整图号与读图路径](papers/asplos-2026-pipm.md)，不计入固定100篇。
+缓存、地址转换与DRAM系统 / 多主机CXL共享内存的部分与增量页迁移（样本外补充） · 7张非实验图；[完整图号与读图路径](papers/asplos-2026-pipm.md)，不计入固定100篇。
 
 [![PIPM F6 目录与重映射](assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png)](papers/asplos-2026-pipm.md#f6)
 
 [![PIPM F3 迁移后页面的两类访问](assets/asplos-2026-pipm-F3-d710c6f7e8e6cda6.png)](papers/asplos-2026-pipm.md#f3)
 
 [![PIPM F2 分层目录与条件供数](assets/asplos-2026-pipm-F2-f32d0f78200150a8.png)](papers/asplos-2026-pipm.md#f2)
+
+[![PIPM F8 朴素方案的本地访问绕行](assets/asplos-2026-pipm-F8-9d848ffd776bf861.png)](papers/asplos-2026-pipm.md#f8)
