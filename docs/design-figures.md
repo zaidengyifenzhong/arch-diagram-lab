@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 43 个案例、84 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、85 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -33,6 +33,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **同一加速功能放在不同边界内，怎样并列？**<br>[<img src="../gallery/assets/arxiv-2504.03732v4-sage-F12-92c826d14ac38d59.png" alt="SAGe F12：独立设备、分析加速器内与 SSD 内的三种集成方案" width="240">](../gallery/papers/hpca-2026-sage.md#f12)<br>[F12 · p10 · 署名与许可](../gallery/papers/hpca-2026-sage.md#f12) · [读法](#sage-integration-boundaries) | 用面板与外框表示替代部署；编号不是执行步骤，位置不表示时延。 |
 | **请求分配到哪个设备，设备内部又在哪里计算？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F6-1ef61890f453e99e.png" alt="CHIME F6：GPU–DIMM-PIM系统总览图" width="240">](../gallery/papers/isca-2026-chime.md#f6)<br>[F6 · p6 · 署名与许可](../gallery/papers/isca-2026-chime.md#f6) · [对读](#chime-placement-pipeline) | 请求映射、PCIe 路径与部件放大分别读；不是宿主运行流程。 |
 | **可重构阵列中，哪些对象移动、哪些保持原位？**<br>[<img src="../gallery/assets/dac-2024-qpilot-F2-196d27fc2b2fe887.png" alt="Q-Pilot F2：固定 SLM 原子、可移动 AOD 网格与 Rydberg 范围" width="240">](../gallery/papers/dac-2024-qpilot.md#f2)<br>[F2 · p1 · 署名与许可](../gallery/papers/dac-2024-qpilot.md#f2) · [读法](#qpilot-movable-grid) | 用编号追踪前后位置，图例分开网格、作用范围与有效 CZ；不是连续运动轨迹或时延图。 |
 | **配对连接与共享池怎样并排交代？**<br>[<img src="../gallery/assets/asplos-2026-cxlmodel-F4-91b77ebbe8e73c88.png" alt="CXL0 F4：Host-Device Pairing 与 Memory Pool 两种组织" width="240">](../gallery/papers/asplos-2026-cxlmodel.md#f4)<br>[F4 · p9 · 署名与许可](../gallery/papers/asplos-2026-cxlmodel.md#f4) · [读法](#cxl-topology-contrast) | 保留相同 Host／Cache 标记，以协议标签区分连接；不是访问时间线。 |
@@ -1129,3 +1130,17 @@ F1 比较三种范式，F2 才展开一次工具流程：从 Input Layout 经候
 需要展开“怎样组织内部计算”时，再用 F7 的两面板分工：(a) 将 CPU MC side、DRAM Chip side、Buffer Chip side 分开，标出 PIM CMDs、数据与共享缓冲；(b) 从 Rank／Bank PU 转到 External／Internal Buses 及 Chunk Softmax、Score、Context 的流水关系。结构和时间关系分面，可避免读者把软件队列与 DRAM bank 当同层部件。图内的 `T_comm ≤ T_comp` 是该流水示意的条件，不是实测耗时、所有输入下无气泡的保证或性能提升证据。
 
 [返回硬件资源缩略图](#browse-structure) · [返回流水与数据流缩略图](#browse-flow)
+
+
+<a id="sage-integration-boundaries"></a>
+## 44. 集成选择：保持功能名称，改变它所属的系统边界
+
+[![SAGe F12：三种基因分析加速器集成边界](../gallery/assets/arxiv-2504.03732v4-sage-F12-92c826d14ac38d59.png)](../gallery/papers/hpca-2026-sage.md#f12)
+
+*固定样本既有原图 · Nika Mansouri Ghiasi 等 · 精确 arXiv:2504.03732v4，物理 p10 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/hpca-2026-sage.md#f12) · [同版原文 p10](https://arxiv.org/pdf/2504.03732v4#page=10)；不声称与出版社版本一致。*
+
+比较同一加速功能的集成位置时，可像本图一样保留 SAGe HW、Genome Analysis ACC 和 SSD 的名称，只改变所属边界：① SAGe HW 为独立设备；② 嵌入分析加速器；③ 放入 SSD 内部，并展开通道、Flash Ctrl.、Double-Reg. 与内部 DRAM 中的元数据。用分面和外框让读者先判断“放在哪里”，再追数据通路，而不是为每个方案重新发明一套符号。
+
+①②③ 是替代部署，不是一次请求的三个阶段；外框与箭头不能给出物理距离、带宽、延迟或哪个方案更优。需要解释进入这些设备的数据如何准备，可继续看[同版 F5 的压缩／数据准备流程（p6）](../gallery/papers/hpca-2026-sage.md#f5)；部署图本身不证明性能提升，也不能代替流程图说明操作顺序。
+
+[返回硬件资源缩略图](#browse-structure)
