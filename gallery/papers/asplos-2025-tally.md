@@ -16,6 +16,8 @@
 
 ## F1
 
+[精选对读：先认线程层级，再看 F3 的执行改写](../../docs/design-figures.md#tally-thread-hierarchy)。嵌套框不表示 SM 部署或执行时序。
+
 **非实验图 · GPU线程层级示意图**
 
 ![图 1：GPU线程层级示意图。原论文 Tally: Non-Intrusive Performance Isolation for Concurrent Deep Learning Workloads，PDF 第 3 页。](../assets/asplos-2025-tally-F1-3dedb561c6b1006f.png)

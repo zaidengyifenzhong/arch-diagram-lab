@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、88 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、89 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -82,6 +82,7 @@
 
 | 原图 | 读图边界 |
 |---|---|
+| **逻辑线程层级就是物理部署吗？**<br>[<img src="../gallery/assets/asplos-2025-tally-F1-3dedb561c6b1006f.png" alt="Tally F1：Kernel、Thread Block、Warp 与32线程的嵌套放大" width="240">](../gallery/papers/asplos-2025-tally.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/asplos-2025-tally.md#f1) · [读法](#tally-thread-hierarchy) | 嵌套框与放大线解释对象层级；SM 位置、调度顺序和占用率需另给证据。 |
 | **同一 kernel 的两种执行改写怎样并列？**<br>[<img src="../gallery/assets/asplos-2025-tally-F3-af27362904bcfa39.png" alt="Tally F3：内核切分、可抢占执行及同步指令改写" width="240">](../gallery/papers/asplos-2025-tally.md#f3)<br>[F3 · p6 · 署名与许可](../gallery/papers/asplos-2025-tally.md#f3) · [读法](#tally-kernel-transform) | 共享原始 block 编号，分开画切分结果与 worker/队列；右侧是代码改写，不是硬件连线。 |
 | **阶段内部职责如何展开，又怎样回到合法布局？**<br>[<img src="../gallery/assets/dac-2026-hypas-F2-8a2ef3073199dfd2.png" alt="HyPAS F2：左侧处理流程与右侧离散、连续阶段职责展开" width="240">](../gallery/papers/dac-2026-hypas.md#f2)<br>[F2 · p2 · 署名与许可](../gallery/papers/dac-2026-hypas.md#f2) · [读法](#hypas-stage-handoff) | 实线箭头表处理顺序，虚线展开阶段职责；不是目标芯片数据通路。 |
 | **三个优化范式怎样共享同一输入输出？**<br>[<img src="../gallery/assets/dac-2026-hypas-F1-7df1a442d4ec7b09.png" alt="HyPAS F1：共享布局输入输出的离散、可微及混合路径" width="240">](../gallery/papers/dac-2026-hypas.md#f1)<br>[F1 · p1 · 署名与许可](../gallery/papers/dac-2026-hypas.md#f1) · [读法](#hypas-paradigm-paths) | 颜色配合编号对齐方法路径，不把方法编号当步骤编号。 |
@@ -1120,6 +1121,14 @@ F1 比较三种范式，F2 才展开一次工具流程：从 Input Layout 经候
 
 <a id="tally-kernel-transform"></a>
 ## 41. 执行改写：共享原始对象，并列两种变换
+
+<a id="tally-thread-hierarchy"></a>
+
+[![Tally F1：线程组织的嵌套层级与局部放大](../gallery/assets/asplos-2025-tally-F1-3dedb561c6b1006f.png)](../gallery/papers/asplos-2025-tally.md#f1)
+
+*固定样本既有原图 · Wei Zhao、Anand Jayarajan、Gennady Pekhimenko · 精确 arXiv:2410.07381v3，2025-02-28 会议排版作者稿，物理 p3 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/asplos-2025-tally.md#f1) · [同版原文页](https://arxiv.org/pdf/2410.07381v3#page=3)*
+
+先按图中嵌套边界认 Kernel、Thread Block、Warp，再看标为 32 Threads 的局部展开；gridDim、blockDim、blockIdx、threadIdx 标在对应层级。虚线把 B 与 W 的局部展开接回父对象，并非数据通信或执行先后。介绍执行变换前，可先用这种嵌套与放大画法定义“改的是哪一级对象”，再看下方 F3 的 block 切分与 worker 队列。F1 没有画 SM 分配、同时驻留数量或时钟，不能将矩形位置当作芯片布局，亦不能由图中块数推算占用率。
 
 [![Tally F3：同一 kernel 的 slicing、preemption 与同步／返回指令改写](../gallery/assets/asplos-2025-tally-F3-af27362904bcfa39.png)](../gallery/papers/asplos-2025-tally.md#f3)
 
