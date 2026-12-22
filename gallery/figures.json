@@ -5305,6 +5305,28 @@
       "attribution": "Anatole Lefort, Julian Pritzi, Nicolò Carpentieri, David Schall, Simon Dittrich, Soham Chakraborty, Nicolai Oswald, Pramod Bhatotia. vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790245. Copyright 2026 held by the owner/authors. Source: https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf. Version: 20-page ASPLOS 2026 author preprint in Git commit 7d759dda2b5628601d8338c563449a7fbd31edeb, blob 155054ad656dec2d65d69f81d3c4b57b7660d60c; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact 20-page author preprint and rasterized at 432 dpi; all memory regions, host boundaries, mappings, protocol labels, question callout and thread labels retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "vCXLGen F1：共享 Region 2 映射至 Intel 与 Arm 主机，本地协议和全局协议间以问号标出互操作问题。",
       "source_note": "上方 CXL Memory Expander 的 Region 2 与两侧主机的 CXL Mapping 用蓝色区域对应，黑色连线给出 CXL Interconnect 连接。中间 LPa／LPb 分别标注 MESI／MOESI，GP 标注全局协议；蓝色提问引线指向本地与全局协议之间的问号，而不是数据传输或已完成的桥实现。图注与 §3–3.1（物理p3）把它作为异构主机共享一致性内存的互操作问题：映射同一内存区域不等于已解释两套协议如何衔接。此图不是地址复制、物理版图、事务消息顺序或性能测量。"
+    },
+    {
+      "id": "isca-2025-assassyn-F4-2c6cc5901f7b5974",
+      "asset": "assets/isca-2025-assassyn-F4-2c6cc5901f7b5974.png",
+      "paper_id": "isca-2025-assassyn",
+      "paper_short": "Assassyn · ISCA 2025",
+      "paper_title": "Assassyn: A Unified Abstraction for Architectural Simulation and Implementation",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "代码着色与跨阶段调用／组合引用对应图",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1308,
+      "height": 708,
+      "source_url": "https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=4",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; both stage code blocks, all three legend colors, numbered relation arrows and full cross-stage reference retained; caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; both stage code blocks, all three legend colors, numbered relation arrows and full cross-stage reference retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "Assassyn F4：fetcher 与 decoder 的端口、组合和时序逻辑着色，以及异步调用和跨 stage 引用。",
+      "source_note": "完整 fetcher／decoder 代码旁保留三色图例：黄色 Function Args (Ports)、绿色 Combinational Logic、红色 Sequential Logic。③ Sequential async call 指向 decoder 的输入；④ Cross-stage combinational reference 从 decoder.on_br 返回 fetcher 的条件表达式。两条箭头表达不同语言关系，不能都当成硬件数据反向传输或等间隔时序。§3.2–3.4（物理p5）解释同步组合计算、下一周期生效的副作用与跨 stage 引用；F7 才进一步展开编译改写。图中 wait_until decoder.on_br 与 §3.5 关于检测分支时等待的例句需并读，不从这段示例自行确定停顿信号极性、分支正确性或运行性能。"
     }
   ],
   "paper_objects": [
@@ -7241,7 +7263,7 @@
       "primary_object": "编译器、语言与中间表示",
       "specific_object": "Assassyn统一硬件抽象与仿真／RTL代码生成工具链",
       "conditional_design_advice": "同一硬件语义有软件仿真和RTL实现时，可分别追踪事件何时消费、寄存器何时生效及缓冲如何保存数据，不把两种执行载体混为一谈。",
-      "this_paper_figure_sequence": "先读 F2（p3）的目标流水线与事件/RTL对应，再读工具总览。F3（p3）先区分前端、编译和两个生成后端；F9/F10（p8）再分别展开仿真调度与RTL支持结构。 F8（p7）补充共享写回阶段如何经编译器插入仲裁。 F7（p7）将阶段调用展开为等待、FIFO 操作与事件订阅。 F4（p5）把脉动阵列、阶段函数与层级实例化分层展示。",
+      "this_paper_figure_sequence": "先读 F2（p3）的目标流水线与事件/RTL对应，再读工具总览。F3（p3）先区分前端、编译和两个生成后端；F9/F10（p8）再分别展开仿真调度与RTL支持结构。 F8（p7）补充共享写回阶段如何经编译器插入仲裁。 F7（p7）将阶段调用展开为等待、FIFO 操作与事件订阅。 F4（p5）把脉动阵列、阶段函数与层级实例化分层展示。 F4（物理p4）以代码着色和两种带名称的连线区分异步调用与跨 stage 组合引用，F7 再解释编译改写。",
       "source_ambiguity_or_scope": "固定100篇样本外补充；精确16页作者Git稿，F3是工具工作流，F9是生成的Rust仿真器，F10是生成的SystemVerilog RTL。不是宿主硬件与目标硬件的对应拓扑。",
       "source_examples": [
         {
@@ -7292,6 +7314,13 @@
             6
           ],
           "url": "https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=6"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=4"
         }
       ]
     },
@@ -7749,5 +7778,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的239个非实验图示条目（237个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／56张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的240个非实验图示条目（238个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／57张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

@@ -1,6 +1,6 @@
 # Assassyn: A Unified Abstraction for Architectural Simulation and Implementation
 
-[返回图集](../README.md) · Assassyn · ISCA 2025 · 7张非实验图
+[返回图集](../README.md) · Assassyn · ISCA 2025 · 8张非实验图
 
 研究对象：编译器、语言与中间表示 / Assassyn统一硬件抽象与仿真／RTL代码生成工具链
 
@@ -15,6 +15,8 @@ F3（物理p3）先看语言、编译与双后端生成工作流；F9（p8）读
 版本许可依据：[精确作者仓库版本](https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf)，16页 PDF 首页明确 CC BY 4.0。源 PDF SHA-256：`25f4c9c011703b3bcb557a231860bedb3d9aa4c930fbe0530c7df598e0a66ee2`；git blob：`8623bdf88f94c8b9584042b4c60eb7fd713d5f9c`。PDF不随库分发。
 
 [实验 F12：面积归一性能](../../docs/experimental-figures.md#assassyn-f12) · [实验 F13：组件面积组成](../../docs/experimental-figures.md#assassyn-f13)解释 F10 中 FIFO 与事件记账结构的估算成本；单独综合组件之和不等于完整芯片面积。
+
+[F4：代码着色、异步调用与跨 stage 引用](#f4) → [F7：编译改写](#f7)。
 
 ## 图号导航
 
@@ -143,3 +145,19 @@ F10 展示生成的 SystemVerilog RTL：stage 执行逻辑配合事件计数器�
 署名：Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from the exact 16-page ISCA 2025 author Git PDF and rasterized at 288 dpi; architecture and PE detail, higher-order stage function, top-level instantiation, legend and all code lines retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.
 
 修改说明：Complete Figure 5 cropped from the exact 16-page ISCA 2025 author Git PDF and rasterized at 288 dpi; architecture and PE detail, higher-order stage function, top-level instantiation, legend and all code lines retained; caption and prose excluded; no redrawing or recoloring. PNG SHA-256：`ec7810a7283415a1f975a91ed15a24cb151ffc03292e909b010a066422e26285`。
+
+## F4
+
+**非实验图 · 先区分代码类别，再给连线命名**
+
+完整 fetcher／decoder 代码旁保留三色图例：黄色 Function Args (Ports)、绿色 Combinational Logic、红色 Sequential Logic。③ Sequential async call 指向 decoder 的输入；④ Cross-stage combinational reference 从 decoder.on_br 返回 fetcher 的条件表达式。两条箭头表达不同语言关系，不能都当成硬件数据反向传输或等间隔时序。§3.2–3.4（物理p5）解释同步组合计算、下一周期生效的副作用与跨 stage 引用；F7 才进一步展开编译改写。图中 wait_until decoder.on_br 与 §3.5 关于检测分支时等待的例句需并读，不从这段示例自行确定停顿信号极性、分支正确性或运行性能。
+
+![Assassyn F4：fetcher 与 decoder 的端口、组合和时序逻辑着色，以及异步调用和跨 stage 引用。](../assets/isca-2025-assassyn-F4-2c6cc5901f7b5974.png)
+
+[原文物理页4：F4](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=4) · [§3.2–3.5，物理页5](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=5) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+画法提示：语言与硬件语义需要对应时，可直接给代码片段着色，再用不同名称标调用与引用；不要仅凭箭头方向判断数据流。回看 [F2 的目标流水线](#f2)，再到 [F7 的 FIFO／事件改写](#f7)，分开语言表示、目标硬件和编译过程。
+
+修改：Complete Figure 4 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; both stage code blocks, all three legend colors, numbered relation arrows and full cross-stage reference retained; caption and prose excluded; no redrawing or recoloring.
+
+署名：Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; both stage code blocks, all three legend colors, numbered relation arrows and full cross-stage reference retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.
