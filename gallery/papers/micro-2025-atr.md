@@ -78,6 +78,8 @@
 
 ## F9
 
+[精选对读：从 F7 的修改位置到 F9 的局部流水线](../../docs/design-figures.md#atr-bulk-marking-pipeline) · [返回 F7](#f7)。
+
 **非实验图 · 批量标记流水线**
 
 ![图 9：批量标记流水线。原论文 ATR: Out-of-Order Register Release Exploiting Atomic Regions，PDF 第 7 页。](../assets/micro-2025-atr-F9-5675b3fae584c031.png)

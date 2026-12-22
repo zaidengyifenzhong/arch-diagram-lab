@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、96 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、97 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -33,6 +33,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **阶段名称怎样变成明确的局部流水线？**<br>[<img src="../gallery/assets/micro-2025-atr-F9-5675b3fae584c031.png" alt="ATR F9：SRT 与译码输入、Cycle 1/2 及两路输出" width="240">](../gallery/papers/micro-2025-atr.md#f9)<br>[F9 · p7 · 完整图与署名](../gallery/papers/micro-2025-atr.md#f9) · [读法](#atr-bulk-marking-pipeline) | 保留级间结构、显式周期标签与输出名；不从框距推断端到端耗时。 |
 | **新增跟踪逻辑落在原处理器的哪里？**<br>[<img src="../gallery/assets/micro-2025-atr-F7-0cc41160a0a87ffa.png" alt="ATR F7：原处理器结构、蓝色修改标记与 Consumer Count 字段放大" width="240">](../gallery/papers/micro-2025-atr.md#f7)<br>[F7 · p6 · 署名与许可](../gallery/papers/micro-2025-atr.md#f7) · [对读](#atr-hardware-modifications) | 保留原结构，颜色只标修改；字段放大和流水阶段不混作时间线。 |
 | **同一加速功能放在不同边界内，怎样并列？**<br>[<img src="../gallery/assets/arxiv-2504.03732v4-sage-F12-92c826d14ac38d59.png" alt="SAGe F12：独立设备、分析加速器内与 SSD 内的三种集成方案" width="240">](../gallery/papers/hpca-2026-sage.md#f12)<br>[F12 · p10 · 署名与许可](../gallery/papers/hpca-2026-sage.md#f12) · [读法](#sage-integration-boundaries) | 用面板与外框表示替代部署；编号不是执行步骤，位置不表示时延。 |
 | **请求分配到哪个设备，设备内部又在哪里计算？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F6-1ef61890f453e99e.png" alt="CHIME F6：GPU–DIMM-PIM系统总览图" width="240">](../gallery/papers/isca-2026-chime.md#f6)<br>[F6 · p6 · 署名与许可](../gallery/papers/isca-2026-chime.md#f6) · [对读](#chime-placement-pipeline) | 请求映射、PCIe 路径与部件放大分别读；不是宿主运行流程。 |
@@ -925,6 +926,14 @@ F4 定位整张网卡，F5 才展开 RIG Unit：外框内分开 Logic Engine、I
 
 先用[上方 F3](#register-lifetime)区分 In-use、Unused、Verified-unused，再到此图找相应硬件位置，不能从字段宽度或块面积推算实现开销。
 
+
+<a id="atr-bulk-marking-pipeline"></a>
+
+[![ATR F9：批量标记的局部两周期流水线](../gallery/assets/micro-2025-atr-F9-5675b3fae584c031.png)](../gallery/papers/micro-2025-atr.md#f9)
+
+*固定样本既有原图 · Yinyuan Zhao、Surim Oh、Mingsheng Xu、Heiner Litz · 冻结的 14 页 MICRO 2025 作者会议排版稿，物理 p7 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/micro-2025-atr.md#f9) · [同版原文页](https://hlitz.github.io/papers/atr.pdf#page=7)*
+
+F7 定位新增逻辑，F9 再展开批量标记：左侧 SRT 明列 arch_id／ptag，Per-way decoder 接入选择结构；中间的 ATR Cycle 1、ATR Cycle 2 由级间结构分开，右侧分别标 Bulk marking 与 SRT pipelined。需要交代某个局部逻辑怎样分级时，保留输入选择、级间边界与各输出名称，比只画“标记模块”更清楚。这里的 Cycle 标签是图中明确给出的；不能把 F7 的所有阶段也按同样方式计时，更不能由本图两个标签推出一条指令从发起到释放的完整延迟、工作频率或性能收益。图中的 SRT 字段与输出路径也不能移植为其他论文的同名机制。
 
 [返回状态与事件缩略图](#browse-state)
 
