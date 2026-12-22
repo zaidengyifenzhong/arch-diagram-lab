@@ -16,6 +16,8 @@
 
 ## F1
 
+[精选对读：分层关系与剖析流程分开画](../../docs/design-figures.md#uctrace-layer-paths) · [F2：采集与日志处理](#f2)。
+
 **非实验图 · 框图**
 
 ![图 1：框图。原论文 ucTrace: A Multi-Layer Profiling Tool for UCX-driven Communication，PDF 第 2 页。](../assets/ipdps2026-uctrace-F1-c08b5a7f0b595400.png)

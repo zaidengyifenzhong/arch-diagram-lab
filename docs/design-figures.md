@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、94 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、95 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -92,6 +92,7 @@
 | **三个优化范式怎样共享同一输入输出？**<br>[<img src="../gallery/assets/dac-2026-hypas-F1-7df1a442d4ec7b09.png" alt="HyPAS F1：共享布局输入输出的离散、可微及混合路径" width="240">](../gallery/papers/dac-2026-hypas.md#f1)<br>[F1 · p1 · 署名与许可](../gallery/papers/dac-2026-hypas.md#f1) · [读法](#hypas-paradigm-paths) | 颜色配合编号对齐方法路径，不把方法编号当步骤编号。 |
 | **推理系统：离线生成与运行时切换分开画**<br>[<img src="../gallery/assets/dac-2026-sandwich-F5-bf41e80e4cbcb698.png" alt="推理系统：离线生成与运行时切换分开画" width="240">](../gallery/papers/dac-2026-sandwich.md#f5)<br>[Sandwich F5 · 完整图与署名](../gallery/papers/dac-2026-sandwich.md#f5) · [读法](#serving-plan-runtime) | 离线生成配置与运行时切换各有边界。 |
 | **输入名称相同，表示是否保留了角色？**<br>[<img src="../gallery/assets/dac-2026-trace-F1-d9b0de97a8a317d7.png" alt="TRACE F1：MUX 输入的独立消息聚合，对照算子、输入与位置编码" width="240">](../gallery/papers/dac-2026-trace.md#f1)<br>[F1 · p1 · 来源与许可](../gallery/papers/dac-2026-trace.md#f1) · [读法](#trace-input-roles) | 保留同一最小例子，分别标算子、输入及编码；示意优势不等于准确率验证。 |
+| **分层框图是否意味着每层都必经？**<br>[<img src="../gallery/assets/ipdps2026-uctrace-F1-c08b5a7f0b595400.png" alt="ucTrace F1：应用经通信库或直达 UCP/UCT 的分层关系" width="240">](../gallery/papers/ipdps2026-uctrace.md#f1)<br>[F1 · p2 · 完整图与署名](../gallery/papers/ipdps2026-uctrace.md#f1) · [读法](#uctrace-layer-paths) | 保留跨层入口与传输类别；不能将上下层级读成固定调用序列。 |
 | **剖析工具：记录事件与事后归因分开画**<br>[<img src="../gallery/assets/ipdps2026-uctrace-F2-aca82ef147801b81.png" alt="剖析工具：记录事件与事后归因分开画" width="240">](../gallery/papers/ipdps2026-uctrace.md#f2)<br>[ucTrace F2 · 完整图与署名](../gallery/papers/ipdps2026-uctrace.md#f2) · [读法](#trace-attribution) | 运行时采集与事后日志处理分开；不是网络拓扑。 |
 | **传统程序如何接上运行时？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F5-ddd4b5a650504c29.png" alt="Fix F5：POSIX/C、WASI 与 Fixpoint API 的软件边界" width="240">](../gallery/papers/eurosys-2026-fix.md#f5)<br>[Fix F5 · 完整图与署名](../gallery/papers/eurosys-2026-fix.md#f5) · [读法](#software-boundaries) | 接口层不是物理互连；函数调用示意也不是实测时间线。 |
 | **形式定义怎样落到一个可追踪的例子？**<br>[<img src="../gallery/assets/asplos-2025-fusion-F2-ba5a763eb98908aa.png" alt="Diffuse F2：IR 语法与同色数据分区、Point Tasks 对应" width="240">](../gallery/papers/asplos-2025-fusion.md#f2)<br>[F2 · p3 · 完整图与署名](../gallery/papers/asplos-2025-fusion.md#f2) · [读法](#diffuse-ir-example) | 先用语法表定义对象，再用同色子区域和任务对应解释关系；不是设备放置图。 |
@@ -1021,6 +1022,16 @@ F1 的远程位置示例中，LFlush 保证传播至所属机器的缓存，RFlu
 
 <a id="trace-attribution"></a>
 ## 32. 剖析工具：记录事件与事后归因分开画
+
+<a id="uctrace-layer-paths"></a>
+
+[![ucTrace F1：通信软件层级与跨层入口](../gallery/assets/ipdps2026-uctrace-F1-c08b5a7f0b595400.png)](../gallery/papers/ipdps2026-uctrace.md#f1)
+
+*固定样本既有原图 · Emir Gencer、Mohammad Kefah Taha Issa、Ilyas Turimbetov、James D. Trotter、Didem Unat · 13 页 arXiv:2602.19084v1 作者稿，物理 p2 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/ipdps2026-uctrace.md#f1) · [同版原文页](https://arxiv.org/pdf/2602.19084v1#page=2)*
+
+先看 F1 的软件关系，再看 F2 的剖析流程。F1 将 UCP／UCT 放在同一虚线区域，上方分别画 OpenMPI/MPICH、OpenSHMEM 和 Runtime Systems，同时保留从 User Application 直达 UCP 与 UCT 的箭头；下方区分 InfiniBand、主机共享内存与设备传输。画分层接口时保留这些跨层入口，才不会把“依赖哪些接口”误画成“每次必经哪些阶段”。这些类别不是三台机器，箭头不报告调用次数、耗时，也不证明每个应用同时使用全部路径。F2 再单独解释记录、完成事件跟踪和日志处理，不把工具的数据处理流程混入被观察的软件层级。
+
+<a id="uctrace-recording-flow"></a>
 
 [![剖析工具：记录事件与事后归因分开画](../gallery/assets/ipdps2026-uctrace-F2-aca82ef147801b81.png)](../gallery/papers/ipdps2026-uctrace.md#f2)
 
