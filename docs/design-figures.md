@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、89 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、90 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -40,6 +40,7 @@
 | **配对连接与共享池怎样并排交代？**<br>[<img src="../gallery/assets/asplos-2026-cxlmodel-F4-91b77ebbe8e73c88.png" alt="CXL0 F4：Host-Device Pairing 与 Memory Pool 两种组织" width="240">](../gallery/papers/asplos-2026-cxlmodel.md#f4)<br>[F4 · p9 · 署名与许可](../gallery/papers/asplos-2026-cxlmodel.md#f4) · [读法](#cxl-topology-contrast) | 保留相同 Host／Cache 标记，以协议标签区分连接；不是访问时间线。 |
 | **局部单元怎样同时交代主机、内存与网络出口？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F5-b1f5b94d3f5b8955.png" alt="NetSparse F5：RIG 单元内部缓冲、逻辑引擎与主机、内存、网络接口" width="240">](../gallery/papers/micro-2025-netsparse.md#f5)<br>[F5 · p6 · 署名与许可](../gallery/papers/micro-2025-netsparse.md#f5) · [读法](#netsparse-rig-ports) | 保留单元外框，让内部状态与外部收发接口分别可见。 |
 | **硬件共享层次怎样变成可搜索配置？**<br>[<img src="../gallery/assets/dac-2026-sandwich-F6-3795d05b686a339c.png" alt="Sandwich F6：资源层次、TopoTree 变换与配置解释双面板" width="240">](../gallery/papers/dac-2026-sandwich.md#f6)<br>[F6 · p5 · 署名与许可](../gallery/papers/dac-2026-sandwich.md#f6) · [读法](#sandwich-resource-tree) | 树边是共享层次；Group／Remove 改变搜索表示与用核方案，不改造芯片。 |
+| **事务阶段和存储区域怎样放在一张总览中？**<br>[<img src="../gallery/assets/asplos-2026-crest-F5-63832b623bf1967b.png" alt="CREST F5：计算池的事务工作流与内存池的记录、日志分区" width="240">](../gallery/papers/asplos-2026-crest.md#f5)<br>[F5 · p5 · 署名与许可](../gallery/papers/asplos-2026-crest.md#f5) · [读法](#crest-pools-workflow) | 用池边界分位置，用内部框分职责；两列不是两条时间轴。 |
 | **本地执行用哪个版本，何时跨节点取入？**<br>[<img src="../gallery/assets/asplos-2026-crest-F8-772f5d07f35be051.png" alt="CREST F8：CN 本地记录缓存、MN 远端记录与执行区域" width="240">](../gallery/papers/asplos-2026-crest.md#f8)<br>[F8 · p7 · 署名与许可](../gallery/papers/asplos-2026-crest.md#f8) · [读法](#crest-local-remote) | 先画存放边界，再展开执行块；取入箭头不是每次请求的必经路径。 |
 | **请求跨过哪些硬件节点与协议域？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F3-268516eb2f782bc2.png" alt="vCXLGen F3：Intel/Arm 主机与 CXL 内存节点、协议域和编号请求路径" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f3)<br>[F3 · p5 · 完整原图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f3) · [边界→时序](#protocol) | 颜色区分协议域，编号箭头追请求与响应；不是物理布线或延迟坐标。 |
 | **系统有哪些部件，数据在哪里？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png" alt="PIPM F6：主机、CXL 节点与映射表；查询不等于搬运" width="240">](../gallery/papers/asplos-2026-pipm.md#f6)<br>[PIPM F6 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f6) · [读法](#overview) · [F6/F9 对读](#pipm-resource-events) | **逻辑共享的数据实际在哪里？**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F4-22562e616ccd60b3.png" alt="LDC F4：本地命中、远程命中与写入分流" width="240">](../gallery/papers/eurosys-2026-ldc.md#f4)<br>[LDC F4 · 完整图与署名](../gallery/papers/eurosys-2026-ldc.md#f4) · [读法与实验](#cache-placement) |
@@ -629,8 +630,18 @@ Fix F4 用 TreeRef、选择操作与路径缩短表达递归推进；Strict/Shal
 
 **画法：** 保留 Client/Server 两条泳道与统一图例，每次只展开新增优化改变的请求或读取关系。先从[同文 F3](#metadata-structure)定位资源，再沿本图看重叠；不要把示意线段当作实验数据。量化收益另看[同文实验 F10](experimental-figures.md#hmfs-f10)，三个面板分别固定目录大小，各柱比较系统或累加优化配置，纵轴为测得的枚举耗时；不是同一次枚举随时间变化的轨迹。
 
-<a id="transaction-block-overlap"></a>
 ## 23. 流水化：画出谁在等、谁能先继续
+
+<a id="crest-pools-workflow"></a>
+### 先分清资源边界与事务阶段
+
+[![CREST F5：计算池的事务工作流与内存池的记录、日志](../gallery/assets/asplos-2026-crest-F5-63832b623bf1967b.png)](../gallery/papers/asplos-2026-crest.md#f5)
+
+*Qihan Kang、Mi Zhang、Patrick P. C. Lee、Yongkang Hu · ASPLOS 2026 作者固定 Git 稿，18 物理页（含 ACM 封面），物理 p5 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/asplos-2026-crest.md#f5) · [同版 §3](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=5) · 样本外。*
+
+需要同时交代“在哪里”和“做什么”时，先画 Compute Pool／Memory Pool 两个外框，再把左侧 Txn Workflow 与右侧 In-Memory Store／Redo Log 分开：Localized Execution、Parallel Commits 是事务阶段，记录与日志是存储区域，不能按上下对齐把它们读成同步流水级。跨池箭头分别标 Cell-Level Access、Updates Apply，表达交互关系，没有耗时刻度。§3 说明未提交结果先写同计算节点的 Record Cache，提交使用依赖跟踪 redo logging；具体访问条件看下方 F8，等待与重叠再看 F9。总览不画完整提交顺序，也不证明持久化正确性或性能收益。
+
+<a id="transaction-block-overlap"></a>
 
 [![CREST F9：左侧键依赖，右侧等待与执行块重叠对照](../gallery/assets/asplos-2026-crest-F9-f4e21793853d19ca.png)](../gallery/papers/asplos-2026-crest.md#f9)
 
