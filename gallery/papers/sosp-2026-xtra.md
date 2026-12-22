@@ -12,7 +12,7 @@
 
 版本与许可：[精确作者Git文件](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf)，17页，首页可见 CC BY 4.0 与 DOI 10.1145/3830418.3843888。源PDF SHA-256：`40b34fa1dd59b318df3de14a9dc97e355f928618b9fcc96b3a5a7325d89b5ddb`；Git blob：`aa0c709a68468b07bcfb868ceaa3f4b4046976f0`；大小1,666,791字节。已目视检查首页、物理p5、F3图注与§3及最终裁图，未发现本图的第三方署名或许可例外。首页artifact徽章不在裁图内，PDF不随库分发。
 
-读图路径：[F3 资源边界](#f3) → [F4 字段与对象](#f4) → [F5 事务事件](#f5) → [F6 缓存校验分支](#f6) → [F9 实验的吞吐与P99](../../docs/experimental-figures.md#xtra-f9)。设计路径本身不能证明性能收益。
+读图路径：[F3 资源边界](#f3) → [F4 字段与对象](#f4) → [F5 事务事件](#f5) → [F6 缓存校验分支](#f6) → [F7 软件互斥与布局](#f7) → [F9 实验的吞吐与P99](../../docs/experimental-figures.md#xtra-f9)。设计路径本身不能证明性能收益。
 
 动机另看[已收录实验 F2：Tigon 的内部指标](../../docs/experimental-figures.md#xtra-f2)，再回 [F3 系统边界](#f3)／[F4 对象与目录槽](#f4)读 XTRA 的设计回应。F2 不是 XTRA 机制的性能验证；逐键命中率、整笔事务全部远程访问命中的比例与停顿时间占比，统计对象不同，不能混成一项。
 
@@ -84,3 +84,19 @@
 署名：Zhijun Yang, Yu Hua, Ming Zhang, Menglei Chen, Xumin Chen, Aoyang Tong. XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod. SOSP 2026. DOI: https://doi.org/10.1145/3830418.3843888. Copyright 2026 held by the owner/authors. Source: https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf. Version: 17-page SOSP 2026 author-hosted PDF, Git commit 0e6058eb31c7321ad89b619a6b7bc3ff02622b8f, blob aa0c709a68468b07bcfb868ceaa3f4b4046976f0; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from the exact 17-page SOSP 2026 author Git PDF and rasterized at 432 dpi; shared-object region, deterministic-mapping arrows, directory slots and all four bit fields retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.
 
 修改说明：Complete Figure 4 cropped from the exact 17-page SOSP 2026 author Git PDF and rasterized at 432 dpi; shared-object region, deterministic-mapping arrows, directory slots and all four bit fields retained; caption and prose excluded; no redrawing or recoloring. PNG SHA-256：`34e7fed99bb5a5dfc4f16610a1b8eaa9f1a6421210c685360457c98df79e9a25`。
+
+## F7
+
+**非实验图 · 软件互斥的分支、布局与同步层级**
+
+(a) 用 Fast、Slow 与 Crit. Sec. 区分软件 latch 的竞争分支及短临界区；latch 只保护目录槽取得锁的状态转换，不覆盖整笔事务。(b) 对照逐对象锁的填充与按目录槽分配、按列组织的元数据：结合 §4.4，同一主机写入的相邻槽标志放在一起，避免跨主机写者共享缓存行。(c) 各主机先用本地硬件原子操作竞争，只有 Local Winner 再参与 CXL 共享软件 latch。三面板分别表达算法、布局与参与层级，不是三个等时阶段；箭头和紧凑布局不证明耗时、吞吐或整个 CXL 池的硬件一致性。
+
+![XTRA 图 7，物理p9（印刷p277）：(a) 用 Fast、Slow 与 Crit. Sec. 区分软件 latch 的竞争分支及短临界区；latch 只保护目录槽取得锁的状态转换，不覆盖整笔事务。(b) 对照逐对象锁的填充与按目录槽分配、按列组织的元数据：结合 §4.4，同一主机写入的相邻槽标志放在一起，避免跨主机写者共享缓存行。(c) 各主机先用本地硬件原子操作竞争，只有 Local Winner 再参与 CXL 共享软件 latch。三面板分别表达算法、布局与参与层级，不是三个等时阶段；箭头和紧凑布局不证明耗时、吞吐或整个 CXL 池的硬件一致性。](../assets/sosp-2026-xtra-F7-6f3ad0919e531f5e.png)
+
+[原文物理页9及 §4.4](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=9) · [许可证 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+画法提示：实现涉及不同抽象时，用分面分开“执行条件”“状态放在哪里”和“谁参与竞争”。先看 [F4 目录字段与槽位](#f4)，再回 [F5 事务事件](#f5)定位锁操作；本图不是 F5 的逐请求耗时分解。
+
+修改：Complete three-panel Figure 7 cropped from the exact author Git PDF and rasterized at 576 dpi; full pseudocode, branch labels, layout comparison, host boundaries, arrows and panel captions retained; main caption and surrounding prose excluded; no redrawing or recoloring.
+
+署名：Zhijun Yang, Yu Hua, Ming Zhang, Menglei Chen, Xumin Chen, Aoyang Tong. XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod. SOSP 2026. DOI: https://doi.org/10.1145/3830418.3843888. Copyright 2026 held by the owner/authors. Source: https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf. Version: 17-page SOSP 2026 author-hosted PDF, Git commit 0e6058eb31c7321ad89b619a6b7bc3ff02622b8f, blob aa0c709a68468b07bcfb868ceaa3f4b4046976f0; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete three-panel Figure 7 cropped from the exact author Git PDF and rasterized at 576 dpi; full pseudocode, branch labels, layout comparison, host boundaries, arrows and panel captions retained; main caption and surrounding prose excluded; no redrawing or recoloring. No endorsement implied.

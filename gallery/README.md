@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**51篇 / 235个非实验图示条目（233个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**51篇 / 236个非实验图示条目（234个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -268,6 +268,8 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 并发与故障语义模型 / XTRA CXL内存池中的分布式事务同步与缓存一致性（SOSP 2026，样本外） · [F3（p5）](papers/sosp-2026-xtra.md#f3)／[F5（p6）](papers/sosp-2026-xtra.md#f5)；不计入固定100篇。
 
 [![XTRA F3 同步与数据分离架构](assets/sosp-2026-xtra-F3-8a43d513a34f2413.png)](papers/sosp-2026-xtra.md)
+
+[![XTRA F7 软件互斥、布局与同步层级](assets/sosp-2026-xtra-F7-6f3ad0919e531f5e.png)](papers/sosp-2026-xtra.md#f7)
 
 ## [CREST · ASPLOS 2026 · 样本外补充](papers/asplos-2026-crest.md)
 
