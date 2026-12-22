@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 40 个案例、75 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 40 个案例、76 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -33,6 +33,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **硬件共享层次怎样变成可搜索配置？**<br>[<img src="../gallery/assets/dac-2026-sandwich-F6-3795d05b686a339c.png" alt="Sandwich F6：资源层次、TopoTree 变换与配置解释双面板" width="240">](../gallery/papers/dac-2026-sandwich.md#f6)<br>[F6 · p5 · 署名与许可](../gallery/papers/dac-2026-sandwich.md#f6) · [读法](#sandwich-resource-tree) | 树边是共享层次；Group／Remove 改变搜索表示与用核方案，不改造芯片。 |
 | **本地执行用哪个版本，何时跨节点取入？**<br>[<img src="../gallery/assets/asplos-2026-crest-F8-772f5d07f35be051.png" alt="CREST F8：CN 本地记录缓存、MN 远端记录与执行区域" width="240">](../gallery/papers/asplos-2026-crest.md#f8)<br>[F8 · p7 · 署名与许可](../gallery/papers/asplos-2026-crest.md#f8) · [读法](#crest-local-remote) | 先画存放边界，再展开执行块；取入箭头不是每次请求的必经路径。 |
 | **请求跨过哪些硬件节点与协议域？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F3-268516eb2f782bc2.png" alt="vCXLGen F3：Intel/Arm 主机与 CXL 内存节点、协议域和编号请求路径" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f3)<br>[F3 · p5 · 完整原图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f3) · [边界→时序](#protocol) | 颜色区分协议域，编号箭头追请求与响应；不是物理布线或延迟坐标。 |
 | **系统有哪些部件，数据在哪里？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png" alt="PIPM F6：主机、CXL 节点与映射表；查询不等于搬运" width="240">](../gallery/papers/asplos-2026-pipm.md#f6)<br>[PIPM F6 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f6) · [读法](#overview) · [F6/F9 对读](#pipm-resource-events) | **逻辑共享的数据实际在哪里？**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F4-22562e616ccd60b3.png" alt="LDC F4：本地命中、远程命中与写入分流" width="240">](../gallery/papers/eurosys-2026-ldc.md#f4)<br>[LDC F4 · 完整图与署名](../gallery/papers/eurosys-2026-ldc.md#f4) · [读法与实验](#cache-placement) |
@@ -886,6 +887,17 @@ F1 的远程位置示例中，LFlush 保证传播至所属机器的缓存，RFlu
 解释服务系统怎样把硬件信息变成运行配置时，用 S1/S2/S3 边界隔开配置生成、张量程序生成和 Runtime，先追 TopoTree → Service Configuration，再看 prefill／decode 的 Hot Switch；S1/S2 在离线执行，箭头不是每次请求都重新搜索的时间线，图也不能给出切换代价。
 
 [返回缩略图](#browse-software)
+
+<a id="sandwich-resource-tree"></a>
+### 从资源层次到配置截面
+
+[![Sandwich F6：硬件层次到 TopoTree 及进程配置](../gallery/assets/dac-2026-sandwich-F6-3795d05b686a339c.png)](../gallery/papers/dac-2026-sandwich.md#f6)
+
+*固定样本既有原图 · 7 页 DAC 2026 作者会议稿，物理 p5 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/dac-2026-sandwich.md#f6) · [原文页](https://i.cs.hku.hk/~cwu/papers/jtzhao-dac26.pdf#page=5)*
+
+解释“软件搜索的对象怎样对应硬件”时，像 F6 一样保留三层表达：左侧资源框图、中间 TopoTree 变换、右侧配置解释。沿同名 NUMA／LLC／PU 和重复倍数核对层级；Group 补入共享层，Remove 示例将每组 PU 从 4 变 3，右面板用不同截面示例 8 与 48 个进程配置。树边表示归属与共享，不是数据流或完整芯片布线；删除树节点表示用核配置变化，不是物理切除核心，也不能据树形推断哪种配置更快。
+
+回到[上方 F5](#serving-plan-runtime)，这张图展开的是 S1 怎样得到服务配置，不是 S3 的运行时切换时间线。可借鉴同名节点、乘数和截面配套标注，让读者区分硬件资源、搜索表示与配置输出。
 
 <a id="trace-attribution"></a>
 ## 32. 剖析工具：记录事件与事后归因分开画
