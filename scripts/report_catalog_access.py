@@ -2,6 +2,7 @@
 from collections import Counter
 import argparse
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,6 +56,8 @@ def render():
     originals, fixed_entries, supplemental = (data[k] for k in ('originals', 'fixed_entries', 'supplemental'))
     supplemental_ids, guides, guided, missing, license_counts = (
         data[k] for k in ('supplemental_ids', 'guides', 'guided', 'missing', 'license_counts'))
+    years = Counter(int(re.search(r'20\d{2}', pid).group()) for pid in by_id)
+    usenix = {pid for pid in by_id if pid.startswith(('osdi', 'atc'))}
     lines = ['# 固定100篇：原图与图号级导读入口盘点', '',
              '由 `python scripts/report_catalog_access.py` 按唯一 paper_id 生成；可用 `--check` 检查。', '',
              '本报告的非实验原图口径：gallery/figures.json 中至少有一个已发布条目（沿用项目条目口径，含明确标注的机制子区域）。导读口径：有图号及物理页／官方图锚点的专门原文指南，或下表明确登记的独立／跨论文练习。原图页自身的常规图注不重复算成专门导读。仅有论文首页链接、初读数量或题名不算导读。', '',
@@ -67,7 +70,14 @@ def render():
              f'| 只有导读 | {len(guided - originals)} |',
              f'| 至少一种入口 A∪B | {len(originals | guided)} |',
              f'| 两者均无 | {len(missing)} |', '',
+             '## 样本构成与解读边界', '',
+             '目录名义范围为 2022–2026；按固定样本唯一 paper_id 的年份核算（不是下载或预印本上传年份）：', '',
+             '| 样本年份 | 篇数 |', '|---|---:|',
+             *[f'| {year} | {years[year]} |' for year in range(2022, 2027)], '',
+             f'样本集中在 2025–2026，不能据此概括五年演化规律。{len(originals | guided)}/100 表示至少有一种入口，不表示完成读图或取得全篇／全部图像授权。', '',
+             f'OSDI＋ATC 的固定样本共 {len(usenix)} 篇，其中 {len(usenix & guided)} 篇有专门导读、{len(usenix & originals)} 篇有本报告口径的非实验原图。入口和可再分发素材的选择会影响读者看到的图，不能据这组覆盖数字推断会议论文的图形特征或图型比例。固定样本保持不变。', '',
              '<a id="gallery-summary"></a>', '',
+
              '## 非实验图库数量与许可汇总', '',
              '数量按 gallery/figures.json 的唯一条目及论文ID核算，许可分布取自 gallery/licenses.json；两份清单的条目ID和许可必须一致。这里统计图示条目，包含明确标注的机制子区域，不表示全篇完成。', '',
              '| 范围 | 论文数 | 图示条目数 |', '|---|---:|---:|',
