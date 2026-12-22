@@ -102,6 +102,8 @@
 
 ## F9
 
+[精选对读：从硬件边界落到局部数据条目](../../docs/design-figures.md#quartz-data-dependencies)；再看 [F10](#f10) 的分区着色，不将依赖线当物理链路或时间轴。
+
 **非实验图 · 广度优先搜索数据依赖图**
 
 ![图 9：广度优先搜索数据依赖图。原论文 Quartz: A Reconfigurable, Distributed-Memory Accelerator for Sparse Applications，PDF 第 8 页。](../assets/micro-2025-quartz-F9-495ebc4e86bb9b47.png)
