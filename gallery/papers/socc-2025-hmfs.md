@@ -12,6 +12,8 @@ F1（物理第3页）对照目录枚举 ls 与元数据单项查找 stat；F3（
 
 版本许可依据：[精确作者 Git 文件](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf)，14页 PDF 首页明确 CC BY 4.0，DOI 10.1145/3772052.3772237。源 PDF SHA-256：`8ad56c6daa64712f821649fb456ac6c4a371aa8b83dceb910f5112a9b96260b5`；git blob：`a49547cfe340c49fc6ad139a4c152bf3d96ab138`。PDF不随库分发。
 
+同版实验对读：[F11：增加并发客户端](../../docs/experimental-figures.md#hmfs-f11) · [F13：增加文件总量](../../docs/experimental-figures.md#hmfs-f13)。F11 固定每客户端的文件量；F13 分面报告创建吞吐和操作延迟，正文仅明确吞吐使用 144 个客户端，不将两面板视为同一次测量，吞吐与延迟不能取倒数互推。
+
 ## 图号导航
 
 [F1](#f1) · [F3](#f3) · [F4](#f4) · [F5](#f5) · [F6](#f6)
