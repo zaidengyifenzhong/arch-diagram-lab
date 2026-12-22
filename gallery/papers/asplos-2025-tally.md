@@ -42,6 +42,8 @@
 
 ## F4
 
+[精选对读：F3 的改写能力与 F4 的调度条件](../../docs/design-figures.md#tally-scheduling-conditions) · [返回 F3](#f3)。
+
 **非实验图 · 优先级调度伪代码图**
 
 ![图 4：优先级调度伪代码图。原论文 Tally: Non-Intrusive Performance Isolation for Concurrent Deep Learning Workloads，PDF 第 7 页。](../assets/asplos-2025-tally-F4-c34e55d9aae733a1.png)

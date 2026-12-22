@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、95 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、96 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -92,6 +92,7 @@
 | **三个优化范式怎样共享同一输入输出？**<br>[<img src="../gallery/assets/dac-2026-hypas-F1-7df1a442d4ec7b09.png" alt="HyPAS F1：共享布局输入输出的离散、可微及混合路径" width="240">](../gallery/papers/dac-2026-hypas.md#f1)<br>[F1 · p1 · 署名与许可](../gallery/papers/dac-2026-hypas.md#f1) · [读法](#hypas-paradigm-paths) | 颜色配合编号对齐方法路径，不把方法编号当步骤编号。 |
 | **推理系统：离线生成与运行时切换分开画**<br>[<img src="../gallery/assets/dac-2026-sandwich-F5-bf41e80e4cbcb698.png" alt="推理系统：离线生成与运行时切换分开画" width="240">](../gallery/papers/dac-2026-sandwich.md#f5)<br>[Sandwich F5 · 完整图与署名](../gallery/papers/dac-2026-sandwich.md#f5) · [读法](#serving-plan-runtime) | 离线生成配置与运行时切换各有边界。 |
 | **输入名称相同，表示是否保留了角色？**<br>[<img src="../gallery/assets/dac-2026-trace-F1-d9b0de97a8a317d7.png" alt="TRACE F1：MUX 输入的独立消息聚合，对照算子、输入与位置编码" width="240">](../gallery/papers/dac-2026-trace.md#f1)<br>[F1 · p1 · 来源与许可](../gallery/papers/dac-2026-trace.md#f1) · [读法](#trace-input-roles) | 保留同一最小例子，分别标算子、输入及编码；示意优势不等于准确率验证。 |
+| **改写能做什么，调度器何时选择它？**<br>[<img src="../gallery/assets/asplos-2025-tally-F4-c34e55d9aae733a1.png" alt="Tally F4：用条件、缩进和退出语句表达优先级调度" width="240">](../gallery/papers/asplos-2025-tally.md#f4)<br>[F4 · p7 · 完整图与署名](../gallery/papers/asplos-2025-tally.md#f4) · [读法](#tally-scheduling-conditions) | 条件复杂时保留伪代码，勿将互斥分支压成一条串行流水线。 |
 | **分层框图是否意味着每层都必经？**<br>[<img src="../gallery/assets/ipdps2026-uctrace-F1-c08b5a7f0b595400.png" alt="ucTrace F1：应用经通信库或直达 UCP/UCT 的分层关系" width="240">](../gallery/papers/ipdps2026-uctrace.md#f1)<br>[F1 · p2 · 完整图与署名](../gallery/papers/ipdps2026-uctrace.md#f1) · [读法](#uctrace-layer-paths) | 保留跨层入口与传输类别；不能将上下层级读成固定调用序列。 |
 | **剖析工具：记录事件与事后归因分开画**<br>[<img src="../gallery/assets/ipdps2026-uctrace-F2-aca82ef147801b81.png" alt="剖析工具：记录事件与事后归因分开画" width="240">](../gallery/papers/ipdps2026-uctrace.md#f2)<br>[ucTrace F2 · 完整图与署名](../gallery/papers/ipdps2026-uctrace.md#f2) · [读法](#trace-attribution) | 运行时采集与事后日志处理分开；不是网络拓扑。 |
 | **传统程序如何接上运行时？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F5-ddd4b5a650504c29.png" alt="Fix F5：POSIX/C、WASI 与 Fixpoint API 的软件边界" width="240">](../gallery/papers/eurosys-2026-fix.md#f5)<br>[Fix F5 · 完整图与署名](../gallery/papers/eurosys-2026-fix.md#f5) · [读法](#software-boundaries) | 接口层不是物理互连；函数调用示意也不是实测时间线。 |
@@ -1196,6 +1197,15 @@ F1 比较三种范式，F2 才展开一次工具流程：从 Input Layout 经候
 要解释同一工作怎样改变执行组织时，可像本图一样保留 Original Kernel 的 block 编号，再分支画 slicing 与 preemption：上方用 Block Offset 标明四个子 kernel，下方用颜色区分 Worker 1、Worker 2 与 In Queue，并单列 Next block 和 Preempt Flag。右侧再将原始同步／返回指令与改写代码并排，用虚线指向对应解释，避免把代码细节塞进左侧执行组织图。
 
 这些箭头表示变换与注释对应，不是 GPU 物理连线、执行时间轴或抢占延迟测量；图中的两个 worker 也不能据此认作两个 SM。需要理解 block 的层级先看[同版 F1（p3）](../gallery/papers/asplos-2025-tally.md#f1)，调度决策另看[F4 伪代码（p7）](../gallery/papers/asplos-2025-tally.md#f4)，不能仅由改写图推出优先级隔离效果。
+
+<a id="tally-scheduling-conditions"></a>
+
+[![Tally F4：候选配置选择与优先级调度的条件结构](../gallery/assets/asplos-2025-tally-F4-c34e55d9aae733a1.png)](../gallery/papers/asplos-2025-tally.md#f4)
+
+*固定样本既有原图 · Wei Zhao、Anand Jayarajan、Gennady Pekhimenko · 精确 arXiv:2410.07381v3，2025-02-28 会议排版作者稿，物理 p7 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/asplos-2025-tally.md#f4) · [同版图与正文页](https://arxiv.org/pdf/2410.07381v3#page=7)*
+
+F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_and_profile` 先查询候选配置的测量记录，缺失才调用 profiling，并保留提前 `return`；`scheduler` 按优先级遍历客户端，高优先级分支在有待发 kernel 时抢占 best-effort kernel 后以默认配置启动，随后按是否仍有运行 kernel 决定 `break`。另一个分支区分配置已知、需要 profiling、正在运行和已停止后的 resume。适合表达条件与退出位置比模块连接更重要的机制：保留缩进、行号与分支，不把它们改读成每个请求都经历的阶段。此处只按完整伪代码的可见控制结构阅读，不由 `preempt` 的一个调用推算抢占延迟，也不把配置约束名称当作已测得或形式证明的时延上界。
+
 
 [返回软件接口与运行时缩略图](#browse-software)
 
