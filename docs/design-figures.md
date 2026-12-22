@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 42 个案例、82 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 43 个案例、84 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -33,6 +33,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **请求分配到哪个设备，设备内部又在哪里计算？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F6-1ef61890f453e99e.png" alt="CHIME F6：GPU–DIMM-PIM系统总览图" width="240">](../gallery/papers/isca-2026-chime.md#f6)<br>[F6 · p6 · 署名与许可](../gallery/papers/isca-2026-chime.md#f6) · [对读](#chime-placement-pipeline) | 请求映射、PCIe 路径与部件放大分别读；不是宿主运行流程。 |
 | **可重构阵列中，哪些对象移动、哪些保持原位？**<br>[<img src="../gallery/assets/dac-2024-qpilot-F2-196d27fc2b2fe887.png" alt="Q-Pilot F2：固定 SLM 原子、可移动 AOD 网格与 Rydberg 范围" width="240">](../gallery/papers/dac-2024-qpilot.md#f2)<br>[F2 · p1 · 署名与许可](../gallery/papers/dac-2024-qpilot.md#f2) · [读法](#qpilot-movable-grid) | 用编号追踪前后位置，图例分开网格、作用范围与有效 CZ；不是连续运动轨迹或时延图。 |
 | **配对连接与共享池怎样并排交代？**<br>[<img src="../gallery/assets/asplos-2026-cxlmodel-F4-91b77ebbe8e73c88.png" alt="CXL0 F4：Host-Device Pairing 与 Memory Pool 两种组织" width="240">](../gallery/papers/asplos-2026-cxlmodel.md#f4)<br>[F4 · p9 · 署名与许可](../gallery/papers/asplos-2026-cxlmodel.md#f4) · [读法](#cxl-topology-contrast) | 保留相同 Host／Cache 标记，以协议标签区分连接；不是访问时间线。 |
 | **局部单元怎样同时交代主机、内存与网络出口？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F5-b1f5b94d3f5b8955.png" alt="NetSparse F5：RIG 单元内部缓冲、逻辑引擎与主机、内存、网络接口" width="240">](../gallery/papers/micro-2025-netsparse.md#f5)<br>[F5 · p6 · 署名与许可](../gallery/papers/micro-2025-netsparse.md#f5) · [读法](#netsparse-rig-ports) | 保留单元外框，让内部状态与外部收发接口分别可见。 |
@@ -57,6 +58,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **部件连接和通信／计算重叠怎样分面？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F7-15d3ad473023bbc0.png" alt="CHIME F7：PIM处理单元设计与无气泡流水机制图" width="240">](../gallery/papers/isca-2026-chime.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2026-chime.md#f7) · [对读](#chime-placement-pipeline) | 左侧放硬件边界，右侧放流水关系；示意不等于测量时间线。 |
 | **同一计算怎样在图表示和序列表示间对齐？**<br>[<img src="../gallery/assets/dac-2026-trace-F3-7d4e6e8d53241921.png" alt="TRACE F3：Graph View、Sequence View 与分层编码及函数差异学习" width="240">](../gallery/papers/dac-2026-trace.md#f3)<br>[F3 · p3 · 署名与许可](../gallery/papers/dac-2026-trace.md#f3) · [读法](#trace-graph-sequence) | 同名算子和变量跨列对齐；层次变化不是芯片流水周期。 |
 | **调用怎样改写为 FIFO 与事件订阅？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F7-93b62c9d8ab8083d.png" alt="Assassyn F7：inc/adder 的等待、bind 与 FIFO 降低五面板" width="240">](../gallery/papers/isca-2025-assassyn.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2025-assassyn.md#f7) · [读法](#assassyn-call-lowering) | 变换箭头标出编译动作；不是消息顺序或硬件连线。 |
 | **数据与反馈走哪条路？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F4-25eb5384717827f2.png" alt="DICE PHY F4：正向数据通路与反向 ACK/NACK" width="240">](../gallery/papers/isca-2026-dicephy.md#f4)<br>[DICE PHY F4 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f4) · [读法](#pipeline) | **软件算子怎样落到光电器件？**<br>[<img src="../gallery/assets/todaes-2026-redon-F2-c604ae5143df274d.png" alt="ReDON F2：软件模型与光学传播、传感、电子调制的对应" width="240">](../gallery/papers/todaes-2026-redon.md#f2)<br>[ReDON F2 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f2) · [读法](#optical-mapping) |
@@ -1109,3 +1111,21 @@ F1 比较三种范式，F2 才展开一次工具流程：从 Input Layout 经候
 中间的 Move AOD Grid 箭头连接两种布局，不给出连续轨迹、移动耗时或物理尺度；图中“同时执行”也不等于展示了完整调度周期或实测门保真度。要从硬件约束转到编译器怎样安排工作，再读[同版 F4 的编译与路由流程（p3）](../gallery/papers/dac-2024-qpilot.md#f4)，不要用本图的空间布局代替工具流程。
 
 [返回硬件资源缩略图](#browse-structure)
+
+
+<a id="chime-placement-pipeline"></a>
+## 43. 异构推理：先画设备分工，再展开部件与流水
+
+[![CHIME F6：请求队列、映射与 GPU–DIMM-PIM 系统边界](../gallery/assets/arxiv-2504.17584v2-chime-F6-1ef61890f453e99e.png)](../gallery/papers/isca-2026-chime.md#f6)
+
+*固定样本既有原图 · Qingyuan Liu 等 · 精确 arXiv:2504.17584v2，物理 p6 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/isca-2026-chime.md#f6) · [同版原文 p6](https://arxiv.org/pdf/2504.17584v2#page=6)；不声称与出版社版本一致。*
+
+要先解释“谁做哪部分计算”，可借鉴 F6：左上保留 Decoding／Prefill Queue、Scheduler 和 Mapping，右侧用 CPU、DIMM-PIM、xPU 边界承接任务。棕色标注将 Dec. Attn 与 FC／Prefill Attn 分配到不同设备；蓝色 PCIe 路径与左下 DIMM 部件放大承担另外两种信息。不要把任务映射、设备连接和放大引线统一解释成逐请求的执行顺序，也不能从箭头长度推算传输耗时。
+
+[![CHIME F7：rank/bank PU 硬件结构与单头计算流水双面板](../gallery/assets/arxiv-2504.17584v2-chime-F7-15d3ad473023bbc0.png)](../gallery/papers/isca-2026-chime.md#f7)
+
+*同一固定版本，物理 p7 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/isca-2026-chime.md#f7) · [同版原文 p7](https://arxiv.org/pdf/2504.17584v2#page=7)*
+
+需要展开“怎样组织内部计算”时，再用 F7 的两面板分工：(a) 将 CPU MC side、DRAM Chip side、Buffer Chip side 分开，标出 PIM CMDs、数据与共享缓冲；(b) 从 Rank／Bank PU 转到 External／Internal Buses 及 Chunk Softmax、Score、Context 的流水关系。结构和时间关系分面，可避免读者把软件队列与 DRAM bank 当同层部件。图内的 `T_comm ≤ T_comp` 是该流水示意的条件，不是实测耗时、所有输入下无气泡的保证或性能提升证据。
+
+[返回硬件资源缩略图](#browse-structure) · [返回流水与数据流缩略图](#browse-flow)
