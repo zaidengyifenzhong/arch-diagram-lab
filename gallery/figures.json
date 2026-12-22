@@ -5195,6 +5195,28 @@
       "attribution": "Kiran Hombal, Henry Zhu, Shreesha G. Bhat, Neil Kaushikkar, Ramnatthan Alagappan, Aishwarya Ganesan. A Logically Disaggregated Cache for Replicated Storage Systems. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3803608. Copyright 2026 held by the owner/authors. Source: https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf. Version: 18-page EuroSys 2026 PDF in author repository commit 9541333a7c61ead35ae2af0d5ad12de6d7e01f60, blob 237975d1776e471c120c094009c3327fb0bd253c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted PDF and rasterized at 360 dpi; main caption excluded, all subfigures, legends, labels and replica boundaries retained; no redrawing. No endorsement implied.",
       "alt_text": "LDC 图 5，物理第7页：对照 (a) 无冗余与 (b) 将最热门 R 个对象缓存于全部 N 个副本。横向按访问频率递减排列对象，彩色区段区分冗余缓存、唯一缓存和磁盘访问；C 是所有副本的总缓存容量，D 是数据集大小。冗余后唯一缓存段为 C−N×R，整体缓存覆盖减少 (N−1)×R。曲线是成本收益分析的示意，不是实测频率分布、时间轴或物理布局。",
       "source_note": "对照 (a) 无冗余与 (b) 将最热门 R 个对象缓存于全部 N 个副本。横向按访问频率递减排列对象，彩色区段区分冗余缓存、唯一缓存和磁盘访问；C 是所有副本的总缓存容量，D 是数据集大小。冗余后唯一缓存段为 C−N×R，整体缓存覆盖减少 (N−1)×R。曲线是成本收益分析的示意，不是实测频率分布、时间轴或物理布局。 样本外补充，不改变固定100篇口径。"
+    },
+    {
+      "id": "asplos-2026-crest-F1-aecfd41715684eca",
+      "asset": "assets/asplos-2026-crest-F1-aecfd41715684eca.png",
+      "paper_id": "asplos-2026-crest",
+      "paper_short": "CREST · ASPLOS 2026 · 样本外补充",
+      "paper_title": "CREST: High-Performance Contention Resolution for Disaggregated Transactions",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "分离式事务的资源边界与操作顺序对照",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1210,
+      "height": 855,
+      "source_url": "https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=3",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from the exact author Git PDF and rasterized at 360 dpi; compute/memory pools, transaction logic and entire CN/MN operation sequence retained; caption and surrounding prose excluded; no redrawing or recoloring.",
+      "attribution": "Qihan Kang, Mi Zhang, Patrick P. C. Lee, and Yongkang Hu. CREST: High-Performance Contention Resolution for Disaggregated Transactions. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790148. Copyright 2026 held by the owner/author(s). Source: https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf. Version: 18-physical-page author-hosted ASPLOS 2026 PDF (one ACM cover plus 17 article pages), Git commit e912ce27ad0908808186bdd3156081217e56853b, blob 58431c04f1616ff0ef59373d12551f7a9ad89be0; not independently asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact author Git PDF and rasterized at 360 dpi; compute/memory pools, transaction logic and entire CN/MN operation sequence retained; caption and surrounding prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "CREST 图 1，物理p3（印刷p512）：上半部把协调器、元数据和事务协议放在计算池，把索引和数据库记录放在内存池；One-Sided 连线表示单边 RDMA 访问关系。下半部将同一 A/B/C 事务展开为 CN 与 MN 间的操作顺序：执行阶段锁 A/B、读 A/B/C 并本地执行；提交阶段读 C 验证并写回 A/B。上下两层分别回答资源在哪里、事务怎样跨边界，不能把连接图当时序，也不能从箭头长度读出周期或延迟。此图是 §2.2 的背景事务处理示例，不是 CREST 的专属新流程或测量结果。",
+      "source_note": "上半部把协调器、元数据和事务协议放在计算池，把索引和数据库记录放在内存池；One-Sided 连线表示单边 RDMA 访问关系。下半部将同一 A/B/C 事务展开为 CN 与 MN 间的操作顺序：执行阶段锁 A/B、读 A/B/C 并本地执行；提交阶段读 C 验证并写回 A/B。上下两层分别回答资源在哪里、事务怎样跨边界，不能把连接图当时序，也不能从箭头长度读出周期或延迟。此图是 §2.2 的背景事务处理示例，不是 CREST 的专属新流程或测量结果。 样本外补充，不计入固定100篇。"
     }
   ],
   "paper_objects": [
@@ -7494,9 +7516,16 @@
       "primary_object": "并发与故障语义模型",
       "specific_object": "CREST分离式内存事务系统的cell级并发控制（样本外补充）",
       "conditional_design_advice": "从计算与存储的访问边界读到记录内部的元数据布局；比较机制如何取得状态，不据布局推导性能或协议等价。",
-      "this_paper_figure_sequence": "F5（物理p5）协调器、记录与redo log → F6（物理p6）记录头汇集元数据与各cell的版本和值。 F7（物理p6）追踪跨cell读写冲突及锁／epoch快照检查。 F9（物理p8）对照等待与执行块重叠，区分本地锁释放和事务提交。 F8（p7）区分本地缓存与远端取入，再读 F9 的执行块事件。 F10（p8）展示跨执行块逆序与执行时间戳检测。",
+      "this_paper_figure_sequence": "F1（物理p3）背景系统的资源边界与事务顺序 → F5（物理p5）协调器、记录与redo log → F6（物理p6）记录头汇集元数据与各cell的版本和值。 F7（物理p6）追踪跨cell读写冲突及锁／epoch快照检查。 F9（物理p8）对照等待与执行块重叠，区分本地锁释放和事务提交。 F8（p7）区分本地缓存与远端取入，再读 F9 的执行块事件。 F10（p8）展示跨执行块逆序与执行时间戳检测。",
       "source_ambiguity_or_scope": "18个物理页的作者Git版本，含一页ACM封面，正文版权页为物理p2；非实验收录范围以论文页实际图卡为准。样本外补充，不计入固定100篇；不混用去封面后的页码。",
       "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=3"
+        },
         {
           "figure_id": "F5",
           "pdf_pages": [
@@ -7604,5 +7633,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的234个非实验图示条目（232个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／51张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的235个非实验图示条目（233个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／52张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

@@ -4,9 +4,9 @@
 
 研究对象：并发与故障语义模型 / CREST分离式内存事务系统的cell级并发控制（样本外补充）
 
-18个物理页的作者Git版本，含一页ACM封面，正文版权页为物理p2；收录完整非实验F5/F6/F7/F8/F9/F10。样本外补充，不计入固定100篇；不混用去封面后的页码。
+18个物理页的作者Git版本，含一页ACM封面，正文版权页为物理p2；非实验收录范围以下方完整图卡为准。样本外补充，不计入固定100篇；不混用去封面后的页码。
 
-读图路径：[F5](#f5) → [F6](#f6) → [F7](#f7) → [F8](#f8) → [F9](#f9) → [F10](#f10)。先找谁发起 RDMA 访问、记录和 redo log 放在哪里，再看记录头的汇集元数据与各 cell 的 EN、提交时间戳和值如何分开。这里的 cell 是记录中的列字段，不是计算核心。
+读图路径：[F1](#f1) → [F5](#f5) → [F6](#f6) → [F7](#f7) → [F8](#f8) → [F9](#f9) → [F10](#f10)。先找谁发起 RDMA 访问、记录和 redo log 放在哪里，再看记录头的汇集元数据与各 cell 的 EN、提交时间戳和值如何分开。这里的 cell 是记录中的列字段，不是计算核心。
 
 同版实验原图：[F16：改变热点集中程度](../../docs/experimental-figures.md#crest-f16) ↔ [F18：固定偏斜后扫描写比例](../../docs/experimental-figures.md#crest-f18)。F16 分别减少 TPC-C 仓库数、增大 SmallBank／YCSB 的 Zipf θ；F18 在两种固定 θ 下改变 YCSB 读写组成，是不同的控制变量（§8.5，物理 p12–13）。
 
@@ -14,9 +14,27 @@
 
 版本与许可：[固定作者Git文件](https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf)，2,974,646字节、18个物理页（ACM封面加17页正文）。物理第2页可见 CC BY 4.0、作者版权声明及 DOI 10.1145/3779212.3790148。Git blob：`58431c04f1616ff0ef59373d12551f7a9ad89be0`；源PDF SHA-256：`8959c95983881113fa914d9ef6afae5b50ad462b15b307d323b755578dd5eb03`。已目视核对版权页、物理p5/p6整页、图注和最终裁图，并核对 §3、§4.1–4.2；未发现F5/F6中的第三方署名或单图许可例外。不上传PDF，不声称已对其余图完成审核。
 
+## F1
+
+**非实验图 · 资源分工与同一事务的跨边界操作**
+
+上半部把协调器、元数据和事务协议放在计算池，把索引和数据库记录放在内存池；One-Sided 连线表示单边 RDMA 访问关系。下半部将同一 A/B/C 事务展开为 CN 与 MN 间的操作顺序：执行阶段锁 A/B、读 A/B/C 并本地执行；提交阶段读 C 验证并写回 A/B。上下两层分别回答资源在哪里、事务怎样跨边界，不能把连接图当时序，也不能从箭头长度读出周期或延迟。此图是 §2.2 的背景事务处理示例，不是 CREST 的专属新流程或测量结果。
+
+![CREST 图 1，物理p3（印刷p512）：上半部把协调器、元数据和事务协议放在计算池，把索引和数据库记录放在内存池；One-Sided 连线表示单边 RDMA 访问关系。下半部将同一 A/B/C 事务展开为 CN 与 MN 间的操作顺序：执行阶段锁 A/B、读 A/B/C 并本地执行；提交阶段读 C 验证并写回 A/B。上下两层分别回答资源在哪里、事务怎样跨边界，不能把连接图当时序，也不能从箭头长度读出周期或延迟。此图是 §2.2 的背景事务处理示例，不是 CREST 的专属新流程或测量结果。](../assets/asplos-2026-crest-F1-aecfd41715684eca.png)
+
+[原文物理页3及 §2.1–2.2](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=3) · [许可证 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+画法提示：用上下两层分开“在哪里”和“按什么顺序”，以 CN/MN 名称保持对象对应。再看 [F5 的 CREST 架构](#f5)，辨认新增加的记录缓存与 redo log；不能据背景示意推出优化收益。
+
+修改：Complete Figure 1 cropped from the exact author Git PDF and rasterized at 360 dpi; compute/memory pools, transaction logic and entire CN/MN operation sequence retained; caption and surrounding prose excluded; no redrawing or recoloring.
+
+署名：Qihan Kang, Mi Zhang, Patrick P. C. Lee, and Yongkang Hu. CREST: High-Performance Contention Resolution for Disaggregated Transactions. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790148. Copyright 2026 held by the owner/author(s). Source: https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf. Version: 18-physical-page author-hosted ASPLOS 2026 PDF (one ACM cover plus 17 article pages), Git commit e912ce27ad0908808186bdd3156081217e56853b, blob 58431c04f1616ff0ef59373d12551f7a9ad89be0; not independently asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact author Git PDF and rasterized at 360 dpi; compute/memory pools, transaction logic and entire CN/MN operation sequence retained; caption and surrounding prose excluded; no redrawing or recoloring. No endorsement implied.
+
 ## F5
 
 **非实验图 · 计算池与内存池的事务架构**
+
+[先看 F1 的背景系统与事务顺序](#f1)，再区分本图 CREST 的组件分工。
 
 ![CREST F5，作者Git版物理p5：先在计算池找协调器、记录缓存、索引缓存与时间戳，再沿跨池访问追到内存池中的 cell-oriented records 和 redo log。结合 §3：本地执行把未提交结果写到本节点记录缓存，平行提交使用跟踪依赖的 redo logging；图中的工作流与存储区域是职责分工，不是性能测量。](../assets/asplos-2026-crest-F5-63832b623bf1967b.png)
 
