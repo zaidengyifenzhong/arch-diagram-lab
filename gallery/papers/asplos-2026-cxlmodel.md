@@ -40,6 +40,8 @@
 
 ## F3
 
+[对读 F1／F3：先判断刷新终点与允许结果，再展开答案](../../docs/design-figures.md#store-flush-semantics) · [返回 F1 原语示意](#f1)
+
 **非实验图 · 崩溃一致性判例图**
 
 ![图 3：崩溃一致性判例图。原论文 A Programming Model for Disaggregated Memory over CXL，PDF 第 8 页。](../assets/asplos-2026-cxlmodel-F3-e240af3ca2e5db1b.png)
