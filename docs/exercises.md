@@ -1,8 +1,35 @@
 # 动手练习：从机制文字到能被别人读懂的图
 
-配套阅读：[learning-path.md](learning-path.md)。你可以全程用纸笔完成。建议每题先独立做，再看答案；下面的答案是**原创 AsterSim 教学设定**，不是论文结论，也不代表唯一合法布局。
+配套阅读：[learning-path.md](learning-path.md)。先用下面两张论文原图做 5 分钟读图练习；后面的 AsterSim 是可选的原创教学设定，不是论文结论，也不代表唯一合法布局。
 
 每次修订保留前一版，用一句话写明“改了什么，防止哪种误读”。不要只记录“更美观”。
+
+<a id="assassyn-first-look"></a>
+## 5 分钟原图入门：画目标硬件，还是画工具？
+
+先看同版 Assassyn 的 [F2：目标流水线与表示](../gallery/papers/isca-2025-assassyn.md#f2) 和 [F3：工具输入、转换与产物](../gallery/papers/isca-2025-assassyn.md#f3)（物理 p3，原图、署名及许可在图卡）。
+
+| F2：目标系统 | F3：工具流程 |
+|---|---|
+| [<img src="../gallery/assets/isca-2025-assassyn-F2-f8f1595bc593dab5.png" alt="Assassyn F2：目标流水线、FIFO握手和多种表示" width="280">](../gallery/papers/isca-2025-assassyn.md#f2) | [<img src="../gallery/assets/isca-2025-assassyn-F3-4c249b7e781d32ba.png" alt="Assassyn F3：语言前端、IR与Sim和Impl后端" width="280">](../gallery/papers/isca-2025-assassyn.md#f3) |
+
+先写两句话，再展开答案：
+
+1. **图内可见：** F2(a.1) 的 `ready` 反向箭头与数据箭头是什么关系？F3 的 Sim／Impl 两路各在工具图的哪一侧？
+2. **需要查正文：** 两张图是否足以证明生成的仿真执行与 RTL 按周期一致？到哪里找这一主张的证据？
+
+<details>
+<summary>展开答案与证据位置</summary>
+
+F2(a.1) 将 FIFO 数据与反向 ready 握手分开；ready 反向不表示数据逆行。F3 的 Sim／Impl 是工具的两个输出方向，不是芯片上的两条数据路径。画图时先给箭头命名，再明确方框属于目标系统还是生成工具。
+
+图上的对应关系和 Naturally aligned 标注不等于一致性证明。[§2.1（物理 p3–4）](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=3)说明抽象；生成执行的对齐还需核对 [§7 Q5 Alignment（物理 p11）](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=11) 的方法和验证范围，不能仅凭箭头或性能均值作结论。可继续已有的 [F2／F3 自测](../gallery/papers/isca-2025-assassyn.md#f3)。
+
+</details>
+
+## 可选：AsterSim 文字到图练习
+
+以下保留原有练习与编号，AsterSim 部分用于语义整理与布局训练；无需完成它们才能浏览真实论文图。
 
 ## 练习 1：不画图，先划清知道与不知道（15–20 分钟）
 
