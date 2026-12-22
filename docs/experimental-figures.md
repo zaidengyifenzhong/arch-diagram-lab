@@ -209,7 +209,7 @@
 |---|---|
 | 固定目标设计的跨工作负载误差 | [TraceRTL F9](#baseline) |
 | 模拟带宽参数扫描 | [CAL CXL-Sim F5](#sweep) |
-| 阈值内的累计比例，或区间内样本频数 | [SupMario F3：CDF](#supmario-cdf) · [DICE F22(b)：模拟 flit 直方图](#distribution)；二者不是同一实验 |
+| 阈值内的累计比例，或区间内样本频数 | [ServerlessLLM F8：请求延迟 CDF 与超时边界](#serverlessllm-cdf) · [SupMario F3：CDF](#supmario-cdf) · [DICE F22(b)：模拟 flit 直方图](#distribution)；二者不是同一实验 |
 | 宿主模拟时间由哪些阶段组成 | [DICE F21](#breakdown) |
 | 关闭一个机制后的性能变化 | [TraceRTL F8](#ablation) |
 | 两个配置因素交叉，颜色表示同一统计量 | [ModServe F18，作者预印本 arXiv:2502.00937v2，物理 p11、§5.3](https://haoran-qiu.com/pdf/modserve-preprint.pdf#page=11)（**原文链接，未转载／未收录原图**）：横轴是 Text:Image 实例分配，纵轴是图文请求比例，格内数值与色条为 P99 TTFT（秒）；两个模型分面。总预算固定 64 GPU，Text 实例 TP4、Image 实例 TP1，实例数量不能直接相加当 GPU 数。它是配置矩阵，不是芯片空间温度或请求 CDF；按每面板色条读值，不能凭颜色推断未测组合 |
@@ -1538,6 +1538,11 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 ## 3. 时延分布：均值不能替代尾部
 
 **原文链接案例：** DICE arXiv:2607.24221v2，[F22(a/b) 物理 p13](https://arxiv.org/pdf/2607.24221v2#page=13)。35 dB SNRbase 下 bfs 的 HG、HG+、DICE 图标签均值分别为 32.99、38.25、39.26 cycles，样本最大值为 61、79、104；正文有均值名称对调，见[已标注冲突的导读](reading-dicephy-figures.md#fixed-latency-evidence)。
+
+<a id="serverlessllm-cdf"></a>
+**请求延迟与超时边界（样本外原文链接，未收录原图）：** ServerlessLLM 的 [19页 arXiv:2401.14351v2 记录](https://arxiv.org/abs/2401.14351v2)链接 **CC BY-SA 4.0**，不是 CC BY 4.0；以下锁定该预印本，不替换为 OSDI 出版文件。[F8 与 §7.3，物理 p11](https://arxiv.org/pdf/2401.14351v2#page=11)以 OPT-6.7B 比较 GSM8K／ShareGPT 在 0.2／0.8／1.4 RPS 下的请求延迟 CDF，共六面板。横轴为延迟秒，纵轴为累计比例；各面板横轴范围不同，尾部 inset 要按自身刻度读，不能比较曲线的像素位置。固定延迟阈值读比例，或固定比例读分位延迟，都只针对对应面板的观测集合。
+
+**先检查谁进入了曲线：** 最重负载 ShareGPT 1.4 RPS 有超时，CDF 是否包含超时请求未明确，不能把曲线高度直接称为所有提交请求的成功比例。Shepherd* 共享选 GPU 的加载时间估计，却通过 preemption 而非 live migration 处理争用；相对随机调度的分布更集中，不能单独证明迁移耗时或各机制步骤的贡献。机制背景可回看 [F4，物理 p7](https://arxiv.org/pdf/2401.14351v2#page=7)，机制图不替代这个实验边界。此处依据已核对的同版图注与 §7.3 记录提供阅读指引；尚未取得可供逐图权利、完整边界和哈希审核的 PDF 字节，不复制图片、不增加原图计数。
 
 <a id="supmario-cdf"></a>
 **CDF 对读（仅原文链接，未收录图片）：** *Dissecting CXL Memory Performance at Scale: Analysis, Modeling, and Optimization*（SupMario），锁定 [arXiv:2409.14317v1 记录](https://arxiv.org/abs/2409.14317v1)与 [F3、§3.3，物理 p5](https://arxiv.org/pdf/2409.14317v1#page=5)。这是样本外预印本；不混作异名且作者列表不同的 ASPLOS 2025 正式版。版本记录的 CC BY 4.0 不替代本项目对具体图稿的入库检查：本轮正常下载精确 PDF 被 HTTP 403 拒绝，未取得字节、未完成本轮裁图与图级版权核验，因此没有内嵌图。
