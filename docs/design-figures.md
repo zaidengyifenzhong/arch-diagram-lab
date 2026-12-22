@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 40 个案例、80 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 41 个案例、81 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -76,6 +76,7 @@
 
 | 原图 | 读图边界 |
 |---|---|
+| **同一 kernel 的两种执行改写怎样并列？**<br>[<img src="../gallery/assets/asplos-2025-tally-F3-af27362904bcfa39.png" alt="Tally F3：内核切分、可抢占执行及同步指令改写" width="240">](../gallery/papers/asplos-2025-tally.md#f3)<br>[F3 · p6 · 署名与许可](../gallery/papers/asplos-2025-tally.md#f3) · [读法](#tally-kernel-transform) | 共享原始 block 编号，分开画切分结果与 worker/队列；右侧是代码改写，不是硬件连线。 |
 | **阶段内部职责如何展开，又怎样回到合法布局？**<br>[<img src="../gallery/assets/dac-2026-hypas-F2-8a2ef3073199dfd2.png" alt="HyPAS F2：左侧处理流程与右侧离散、连续阶段职责展开" width="240">](../gallery/papers/dac-2026-hypas.md#f2)<br>[F2 · p2 · 署名与许可](../gallery/papers/dac-2026-hypas.md#f2) · [读法](#hypas-stage-handoff) | 实线箭头表处理顺序，虚线展开阶段职责；不是目标芯片数据通路。 |
 | **三个优化范式怎样共享同一输入输出？**<br>[<img src="../gallery/assets/dac-2026-hypas-F1-7df1a442d4ec7b09.png" alt="HyPAS F1：共享布局输入输出的离散、可微及混合路径" width="240">](../gallery/papers/dac-2026-hypas.md#f1)<br>[F1 · p1 · 署名与许可](../gallery/papers/dac-2026-hypas.md#f1) · [读法](#hypas-paradigm-paths) | 颜色配合编号对齐方法路径，不把方法编号当步骤编号。 |
 | **推理系统：离线生成与运行时切换分开画**<br>[<img src="../gallery/assets/dac-2026-sandwich-F5-bf41e80e4cbcb698.png" alt="推理系统：离线生成与运行时切换分开画" width="240">](../gallery/papers/dac-2026-sandwich.md#f5)<br>[Sandwich F5 · 完整图与署名](../gallery/papers/dac-2026-sandwich.md#f5) · [读法](#serving-plan-runtime) | 离线生成配置与运行时切换各有边界。 |
@@ -1079,3 +1080,17 @@ F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与�
 F1 比较三种范式，F2 才展开一次工具流程：从 Input Layout 经候选单元分组、离散优化、可微细化，再经过 Legalization and Detailed Placement 输出布局。可借鉴左侧保留交接顺序、右侧用同色区域及虚线展开职责的画法；虚线不是数据传输，右侧列表也不是目标电路的硬件流水级。连续细化结果不能跳过最后的合法化而直接称为完成布局。
 
 图中的模型处理电路表示，不是电路运行本身；§3.4（[物理 p3](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=3)）明确当前梯度更新尺寸选择的 s-logits，单元位置仍由 DREAMPlace 优化。评估分别看 [F5 工具运行秒数](experimental-figures.md#hypas-f5)与 [F6 不同权重下的质量评分](experimental-figures.md#hypas-f6)：两者不是目标芯片时延，也不能拼成同配置的成本—质量配对。
+
+
+<a id="tally-kernel-transform"></a>
+## 41. 执行改写：共享原始对象，并列两种变换
+
+[![Tally F3：同一 kernel 的 slicing、preemption 与同步／返回指令改写](../gallery/assets/asplos-2025-tally-F3-af27362904bcfa39.png)](../gallery/papers/asplos-2025-tally.md#f3)
+
+*固定样本既有原图 · Wei Zhao、Anand Jayarajan、Gennady Pekhimenko · 精确 arXiv:2410.07381v3，会议排版作者稿，物理 p6 · CC BY 4.0 · [完整署名、来源与裁切说明](../gallery/papers/asplos-2025-tally.md#f3) · [同版图注及相邻正文](https://arxiv.org/pdf/2410.07381v3#page=6)*
+
+要解释同一工作怎样改变执行组织时，可像本图一样保留 Original Kernel 的 block 编号，再分支画 slicing 与 preemption：上方用 Block Offset 标明四个子 kernel，下方用颜色区分 Worker 1、Worker 2 与 In Queue，并单列 Next block 和 Preempt Flag。右侧再将原始同步／返回指令与改写代码并排，用虚线指向对应解释，避免把代码细节塞进左侧执行组织图。
+
+这些箭头表示变换与注释对应，不是 GPU 物理连线、执行时间轴或抢占延迟测量；图中的两个 worker 也不能据此认作两个 SM。需要理解 block 的层级先看[同版 F1（p3）](../gallery/papers/asplos-2025-tally.md#f1)，调度决策另看[F4 伪代码（p7）](../gallery/papers/asplos-2025-tally.md#f4)，不能仅由改写图推出优先级隔离效果。
+
+[返回软件接口与运行时缩略图](#browse-software)
