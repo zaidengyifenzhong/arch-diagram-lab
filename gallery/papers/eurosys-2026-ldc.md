@@ -14,6 +14,8 @@ F1（物理第2页）比较独立缓存与逻辑池 → F4（物理第6页）追
 
 版本许可依据：[精确作者 Git 文件](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf)，18页 PDF 首页明确 CC BY 4.0，DOI 10.1145/3767295.3803608。源 PDF SHA-256：`0c18f5368823618b8bab286120632092092080fc047d8675863add7538c4b01d`；git blob：`237975d1776e471c120c094009c3327fb0bd253c`。PDF不随库分发。
 
+实验原图：[F2：跨系统缓存相似度](../../docs/experimental-figures.md#ldc-f2)，按工作负载分组比较；同预算不等于同缓存粒度或写入路径。
+
 ## 图号导航
 
 [F1](#f1) · [F4](#f4) · [F5](#f5)

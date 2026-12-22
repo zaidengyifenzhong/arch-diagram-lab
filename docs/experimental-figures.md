@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **74 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **75 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -80,6 +80,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **同一指标，能把系统差异当单因素吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F2.png" alt="LDC F2：同缓存预算下，五种系统按工作负载分组比较 CSF" width="260">](../experimental/assets/eurosys-2026-ldc-F2.png)<br>[读法](#ldc-f2) · [署名](../experimental/README.md#ldc-f2) | 分组柱比较缓存重复程度；缓存粒度、路由与写入路径不同，不能按柱高排名系统性能。 |
 | **去掉模块以后，会不会比原系统还差？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F19.png" alt="LDC F19：保留 OrigCache 的 CBA 消融，排名随 trace 改变" width="260">](../experimental/assets/eurosys-2026-ldc-F19.png)<br>[读法](#ldc-f19) · [署名](../experimental/README.md#ldc-f19) | 分组柱保留原系统、消融与完整方案；不是可加总的阶段或逐步累加配置。 |
 | **汇总改善能代表每个工作负载吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F18.png" alt="LDC F18：汇总表与逐 Twitter trace 散点，100% 原基线" width="260">](../experimental/assets/eurosys-2026-ldc-F18.png)<br>[读法](#ldc-f18) · [署名](../experimental/README.md#ldc-f18) | 表给集合概况，散点保留逐 trace 差异；编号不是时间轴，也不是请求分布。 |
 | **没有柱，是零还是没测？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F3.png" alt="LDC F3：路由对照，key-based 只读 miss rate 明确标零" width="260">](../experimental/assets/eurosys-2026-ldc-F3.png)<br>[读法](#ldc-f3) · [署名](../experimental/README.md#ldc-f3) | 以图内 0 和正文确认零值；两面板分别读 CSF 与 miss rate，不把不同指标相加。 |
@@ -182,6 +183,7 @@
 | 柱子消失时需要区分零值与缺测 | 零值可显式标 0 并保留图例，缺测或失败另用明确标记；不能仅凭没有柱子判断 | [LDC F3：正文确认的零](#ldc-f3)，不同于 [Fused3S F8 的 OOM](#fused3s-f8) |
 | 预计周转时间跨越小时到年份 | 对数时间轴配同单位参照，并明示资源与速度假设；估计小时不等于实测小时 | [LoopPoint F1：最长区间决定完成时间](#looppoint-f1) |
 | 汇总值可能掩盖逐工作负载差异 | 汇总表旁保留逐项散点与基线；编号只定位对象，不连成时间趋势 | [LDC F18：表与散点](#ldc-f18)，模拟访问计数结合实机访问时延计算 |
+| 相同指标的跨系统比较 | 按工作负载分组、固定图例；就地列共同预算，并链接系统配置差异，避免误当单因素消融 | [LDC F2：缓存相似度不是命中率或性能排名](#ldc-f2) |
 | 消融效果是否依赖工作负载 | 分组柱同时保留原系统、消融与完整方案，显示排名变化；不要仅报跨负载平均收益 | [LDC F19：关闭 CBA 在偏斜只读为主的 trace 上可能更差](#ldc-f19) |
 | 配置的形态示意与同配置下的评估指标 | 示意图与数据图分层、按列对齐；不能把形态点当作测量样本 | [ReDON F3：输入编码与准确率](#redon-f3) |
 | 按公开操作比例生成的混合工作负载 | 分组柱保留绝对吞吐，配置表给组成；生产标签不等于真实 trace 回放 | [HMFS F15：合成比例负载](#hmfs-f15) |
@@ -1569,6 +1571,21 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 §5.12 沿用前节的 trace 分析：模拟缓存命中与磁盘访问，再结合实机访问时延计算平均时延。图不是这些 trace 的硬件回放测量，也不给请求分位数或置信区间。正文说明 17／28 是高度偏斜、以读为主的 trace，禁用 CBA 后不能冗余缓存热门对象，可能比 OrigCache 更慢；26／48 不偏斜，增加覆盖更有利。它们是选取的子集，不能把此排序外推到所有工作负载。
 
 **数据 → 画法：** 用分组柱并保留原系统，才能看见“拿掉模块”的代价是否会越过原基线；三根柱不应堆叠，也不能用它们分解出模块的独立运行成本。先看 [F5 的覆盖与冗余示意](../gallery/papers/eurosys-2026-ldc.md#f5)，再看本图的工作负载条件；[F18](#ldc-f18)则展示更大 trace 集合的汇总与逐项差异，不能把它与本图当作重复运行误差。
+
+<a id="ldc-f2"></a>
+## 原图卡：同一纵轴，比较的系统条件也相同吗？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![LDC F2：五种系统的缓存相似度分组柱图](../experimental/assets/eurosys-2026-ldc-F2.png)](../experimental/assets/eurosys-2026-ldc-F2.png)
+
+**F2，物理 p4／印刷 p1384，18 页作者 Git 稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#ldc-f2) · [图与 §2.2 设置、解释](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=4) · [Table 1 与 CSF 定义，p3](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=3)。
+
+横轴是 YCSB **C、B、D、A、F** 五种工作负载，分别归入只读、读为主、写为主；不是等间隔写比例或时间轴。每组五根柱对应 RethinkDB、RQLite、SplinterDB、Cassandra、HBase，纵轴 **Cache Similarity** 是无量纲 CSF（0–1）。它按各缓存对象集合的并集、总缓存对象容量及副本数归一：完全重复为 1，完全不重叠为 0；不是缓存命中率、重复请求比例或吞吐。
+
+§2.2 测量这些系统的缓存内容，SplinterDB 是作者加上 Raft 的复制版本；不是 LDC 的模拟收益曲线。共同设置为三个副本、每副本缓存占数据集 **33.3%**、24-byte 键和 1KB 值。但 Table 1 的缓存粒度不同：前三者按页、HBase 按块、Cassandra 按行；路由与写入行为也不同。正文对 Cassandra 只测 row cache，写入走 OS page cache 并使行缓存失效。因此不能把某根较低的柱归因于唯一机制，或据此断言该系统更快。
+
+**数据 → 画法：** 比较多个系统在离散工作负载下的同一指标，用分组柱和贯穿各组的固定图例；将共同预算与关键配置差异放在图旁，配置细节交给表。需要隔离路由策略时再看 [F3 的 random／key-based 对照](#ldc-f3)，不能把它当本图五个系统的性能验证。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

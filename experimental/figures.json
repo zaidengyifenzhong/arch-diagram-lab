@@ -1407,6 +1407,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 18-page author Git PDF SHA matched; p1 CC BY 4.0 and authors, full p13 Figure 19 and sections 5.11–5.12 p13–14 checked. All three legend entries, all five trace groups, complete axes and labels retained; caption and neighboring F18 excluded. No figure-specific third-party image credit or license exception identified. Same trace-analysis setting: simulated cache hits and disk accesses combined with real-system access latencies to calculate average latency, not hardware trace replay or per-request distribution. CBA-disabled variant never admits remotely accessed objects locally; retain original-system control and workload-dependent ranking. Supplemental outside fixed100."
+    },
+    {
+      "id": "eurosys-2026-ldc-f2",
+      "source_id": "eurosys-2026-ldc",
+      "figure": "F2",
+      "physical_page": 4,
+      "asset": "assets/eurosys-2026-ldc-F2.png",
+      "sha256": "b7faf29a3531810f0e7ae41009f20904f79c885dd245e62657d6dc9e3baf739c",
+      "width": 1476,
+      "height": 570,
+      "crop_box_pdf_points": [
+        52,
+        70,
+        298,
+        165
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 18-page author Git PDF SHA matched. Page 1 CC BY 4.0 and authors, complete Figure 2 on physical p4 / printed p1384, Table 1 and CSF definition p3, section 2.2 p3–4 checked. All five system legends, five workload groups, axes, units and caption retained; neighboring Figure 3 excluded. No figure-specific third-party image credit or license exception identified. Measurements of existing replicated stores, including authors replicated SplinterDB, not LDC speedup or a controlled single-factor comparison: caching granularity, routing and write behavior differ. Three replicas, each cache 33.3% of dataset, 24-byte keys and 1KB values. CSF is dimensionless cache redundancy, not hit rate or latency. Supplemental outside fixed100."
     }
   ],
   "sources": {
