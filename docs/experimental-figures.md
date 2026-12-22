@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **66 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **67 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -48,6 +48,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **曲线最优点是实测选出，还是模型估计？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F6.png" alt="LDC F6：六面板 P_est 曲线及 R_opt，R 按每副本缓存归一" width="260">](../experimental/assets/eurosys-2026-ldc-F6.png)<br>[读法](#ldc-f6) · [署名](../experimental/README.md#ldc-f6) | 实测访问时延是模型输入；不能把估计曲线当逐点实测吞吐或准确性验证。 |
 | **字母负载标签背后的操作配比是什么？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F14.png" alt="vCXLGen F14：五种 YCSB 配比下三种协议的吞吐，Kops/s" width="260">](../experimental/assets/asplos-2026-vcxlgen-F14.png)<br>[读法](#vcxlgen-f14) · [署名](../experimental/README.md#vcxlgen-f14) | 固定 8 线程、2 集群；就地标出 read/update/insert/RMW，而非把 A 到 F 当连续自变量。 |
 | **线程增加时，硬件资源也跟着变吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F15.png" alt="vCXLGen F15：YCSB-A/B 在 1 至 32 线程下的吞吐，单位 Kops/s" width="260">](../experimental/assets/asplos-2026-vcxlgen-F15.png)<br>[读法](#vcxlgen-f15) · [署名](../experimental/README.md#vcxlgen-f15) | 核、L1 与 LLC bank 同步调整；这是 gem5 模拟，不是固定机器只加线程。 |
 | **带宽变化，收益怎样变化？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F15.png" alt="PIPM F15：三档带宽下归一化 IPC" width="260">](../experimental/assets/asplos-2026-pipm-F15.png)<br>[读法](#pipm-f15) · [署名](../experimental/README.md#pipm-f15) | **有限容量离理想缓存还有多远？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F16.png" alt="PIPM F16：三档本地重映射缓存相对无限容量的性能" width="260">](../experimental/assets/asplos-2026-pipm-F16.png)<br>[读法](#pipm-f16) · [署名](../experimental/README.md#pipm-f16) |
@@ -171,6 +172,7 @@
 | 固定并发下比较不同操作组合 | 分组柱配就地的操作比例；类别不连成连续趋势，不把不同操作的吞吐倒数当延迟 | [vCXLGen F14：YCSB 配比](#vcxlgen-f14) |
 | 线程扫描同时调整硬件资源 | 按工作负载分面，协议共用轴；必须注明随横轴改变的资源，不能仅凭曲线称固定资源扩展 | [vCXLGen F15：资源随规模调整](#vcxlgen-f15) |
 | 同为时延分解，但各面板带不同单位倍率 | 完整保留轴上的倍率并说明样本口径；分面柱高和刻度数字都不能直接横比 | [CREST F4：100 µs 与 µs](#crest-f4) |
+| 模型如何随配置选择最优点 | 负载×容量分面，曲线与选择标记分开；交代模型输入和横轴分母，不把估计当测量 | [LDC F6：CBA 估计曲线](#ldc-f6) |
 | 按时延区间分类的事务累积周期 | 分桶贡献而非概率？标明累积量、参照和区间阈值 | [vCXLGen F13：LLC 周期分桶](#vcxlgen-f13) |
 | 层选择的参数量与训练准确率 | 固定配置列对齐两种量纲；同参数预算内找质量差异 | [ReDON F9：调制层选择](#redon-f9) |
 | 同一操作的不同路径／请求类别 | 分组报告同单位结果，避免单一汇总掩盖类别差异 | [HMFS F12：同目录与跨目录 rename](#hmfs-f12) |
@@ -1427,6 +1429,21 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 **数据 → 画法：** 用堆叠展示阶段组成、用分面区分负载时，单位倍率和统计对象必须贴近图。不能把左图刻度 6 与右图刻度 64 按数字大小比较，也不能把等高柱当相同耗时。已提交事务的汇总不包含完整失败／重试分布；本图也未给分位数或运行间波动。
 
 [F3](#crest-f3)另报中止率及假冲突比例，不可与这些阶段时间相加；[F14](#crest-f14)才是 CREST／FORD／Motor 的评估分解，不能把本图 Motor 动机实验当作 CREST 改进已获验证。
+
+<a id="ldc-f6"></a>
+## 原图卡：模型曲线上的最佳点，不等于逐点测出的最快配置
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![LDC F6：完整六面板估计性能与冗余选择图](../experimental/assets/eurosys-2026-ldc-F6.png)](../experimental/assets/eurosys-2026-ldc-F6.png)
+
+**F6，物理 p8／印刷 p1388，18 页 EuroSys 作者固定稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#ldc-f6) · [图注、公式及 CBA 解释](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=8)。
+
+三列为 uniform、zipfian、skewed-30%，两行为总缓存容量 C=0.3／1.0，即数据集的 30%／100%。正文采用三个副本，每副本分别为数据集的 10%／33.3%；横轴 R 则按**每副本缓存容量**归一，不是按总缓存或数据集归一。虚线和 R_opt 标注指出模型选择的冗余点；右下的 0.9 不能解释成缓存了整个数据集的 90%。
+
+纵轴为估计性能 P_est，正文定义为估计访问时延 L_est 的倒数，并说明实现使用上一窗口测得的本地缓存、RDMA 与磁盘访问时延。那些测量是模型输入，图中曲线并非每个 R 的实测吞吐，更不是与实测配对的模型误差验证。原图没有标出纵轴物理单位或展示刻度的归一化分母，因此不补写 Kops/s，也不从 0–1 刻度推断各面板绝对性能相同。
+
+**数据 → 画法：** 用行列同时交代容量与负载，用虚线区分“曲线”与“所选配置”。本例 skewed-30% 两行的选择点不同，说明结论依赖容量；不能把某一最优 R 推广到所有负载。需要理解覆盖与冗余的机制，可看[同文 F5 原文链接（未收录原图，p7）](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=7)；实际应用比较另见 [F8](#ldc-f8)，不能把不同条件的数据当本图逐点验证。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

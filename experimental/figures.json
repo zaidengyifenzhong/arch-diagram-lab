@@ -1255,6 +1255,25 @@
       "dpi": 360,
       "license": "CC-BY-4.0",
       "review": "Exact 18-physical-page registered author Git PDF SHA verified. Printed CC BY 4.0 p2; complete F4 p5 and section 2.3 pp4-5 checked, no figure-specific third-party credit or exception. Full TPC-C and SmallBank panels, all labels/legends retained; caption and neighboring F5 excluded. Measured Motor committed transactions, not CREST nor distribution of all attempts. Left axis in 100 microseconds, right in microseconds; warehouse count decreases while Zipf theta increases. Two compute nodes with 60 coordinators each and two memory nodes. Supplemental outside fixed100."
+    },
+    {
+      "id": "eurosys-2026-ldc-f6",
+      "source_id": "eurosys-2026-ldc",
+      "figure": "F6",
+      "physical_page": 8,
+      "asset": "assets/eurosys-2026-ldc-F6.png",
+      "sha256": "e98f78dd8d4ab9e00692443c97261bc1f234588e5eaa96a24f6b42ae1b488c40",
+      "width": 1146,
+      "height": 642,
+      "crop_box_pdf_points": [
+        76,
+        70,
+        267,
+        177
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 18-page author proceedings PDF SHA verified; p1 CC BY 4.0, F6 p8 and CBA explanation checked. No third-party figure credit or exception. Full six panels, C labels, workload names, axes and dashed R_opt annotations retained; caption/prose excluded. Model-estimated P_est=1/L_est, not measured throughput at each R or prediction-error validation. R axis normalized by per-replica cache size; three replicas, total C=0.3 or 1.0 of dataset. No y-axis physical unit or unspecified normalization inferred. Supplemental outside fixed100."
     }
   ],
   "sources": {

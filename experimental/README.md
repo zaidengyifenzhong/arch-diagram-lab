@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、66 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、67 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -846,3 +846,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![CREST F4：Motor 在 TPC-C 与 SmallBank 下的阶段耗时](assets/asplos-2026-crest-F4.png)
 
 [原文物理 p5](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=5) · [读法](../docs/experimental-figures.md#crest-f4)。修改：360 dpi 完整双面板裁切栅格化，保留所有图例、轴、倍率单位及面板标签，排除图注及相邻 F5；不重绘、不改色。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
+
+
+<a id="ldc-f6"></a>
+## LDC F6：代价收益模型的冗余选择曲线
+
+署名：Kiran Hombal、Henry Zhu、Shreesha G. Bhat、Neil Kaushikkar、Ramnatthan Alagappan、Aishwarya Ganesan。*A Logically Disaggregated Cache for Replicated Storage Systems*，EuroSys 2026，DOI 10.1145/3767295.3803608。来源：[18 页精确作者 Git 稿](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf)，Git blob `237975d1776e471c120c094009c3327fb0bd253c`，源 SHA-256 `0c18f5368823618b8bab286120632092092080fc047d8675863add7538c4b01d`。样本外补充，不增加固定样本覆盖。
+
+物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，Copyright 2026 held by owner/authors；核对 F6 物理 p8 与 CBA 正文，未见本图第三方信用或许可例外。无作者背书含义。
+
+![LDC F6：两种缓存容量、三种负载的估计性能与最优冗余点](assets/eurosys-2026-ldc-F6.png)
+
+[原文物理 p8](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=8) · [读法](../docs/experimental-figures.md#ldc-f6)。修改：432 dpi 完整六面板裁切栅格化，保留负载名、容量、坐标与虚线最优点，排除图注和正文；不重绘、不改色。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
