@@ -54,9 +54,11 @@
 
 ## F6
 
+[精选对读：部件连接与矩阵／数据分段的表示不同](../../docs/design-figures.md#dice-encoding-layout)。
+
 <!-- dice-reading-f6:start -->
 
-只知道单个 flit，能否推出整个缓存行上链的字节数？先到 [F11](#f11) 找封包组成，再自行核算。
+只知道单个 flit，能否推出整个缓存行上链的字节数？结合 [F11 的路由器边界](#f11)及[同版 §III-H（p8）](https://arxiv.org/pdf/2607.24221v2#page=8)核对封包组成，再自行核算；不能只由部件连线推导字节数。
 
 <!-- dice-reading-f6:end -->
 

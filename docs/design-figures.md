@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、92 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、93 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -65,6 +65,7 @@
 | **部件连接和通信／计算重叠怎样分面？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F7-15d3ad473023bbc0.png" alt="CHIME F7：PIM处理单元设计与无气泡流水机制图" width="240">](../gallery/papers/isca-2026-chime.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2026-chime.md#f7) · [对读](#chime-placement-pipeline) | 左侧放硬件边界，右侧放流水关系；示意不等于测量时间线。 |
 | **同一计算怎样在图表示和序列表示间对齐？**<br>[<img src="../gallery/assets/dac-2026-trace-F3-7d4e6e8d53241921.png" alt="TRACE F3：Graph View、Sequence View 与分层编码及函数差异学习" width="240">](../gallery/papers/dac-2026-trace.md#f3)<br>[F3 · p3 · 署名与许可](../gallery/papers/dac-2026-trace.md#f3) · [读法](#trace-graph-sequence) | 同名算子和变量跨列对齐；层次变化不是芯片流水周期。 |
 | **调用怎样改写为 FIFO 与事件订阅？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F7-93b62c9d8ab8083d.png" alt="Assassyn F7：inc/adder 的等待、bind 与 FIFO 降低五面板" width="240">](../gallery/papers/isca-2025-assassyn.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2025-assassyn.md#f7) · [读法](#assassyn-call-lowering) | 变换箭头标出编译动作；不是消息顺序或硬件连线。 |
+| **矩阵块怎样对应数据分段和校验输出？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F6-ca588d40980f68f8.png" alt="DICE PHY F6：同色矩阵块与 flit 分段对应，展开校验计算" width="240">](../gallery/papers/isca-2026-dicephy.md#f6)<br>[F6 · p5 · 来源与许可](../gallery/papers/isca-2026-dicephy.md#f6) · [读法](#dice-encoding-layout) | 颜色保持对象对应，运算树交代组合关系；不是芯粒拓扑或周期序列。 |
 | **数据与反馈走哪条路？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F4-25eb5384717827f2.png" alt="DICE PHY F4：正向数据通路与反向 ACK/NACK" width="240">](../gallery/papers/isca-2026-dicephy.md#f4)<br>[DICE PHY F4 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f4) · [读法](#pipeline) | **软件算子怎样落到光电器件？**<br>[<img src="../gallery/assets/todaes-2026-redon-F2-c604ae5143df274d.png" alt="ReDON F2：软件模型与光学传播、传感、电子调制的对应" width="240">](../gallery/papers/todaes-2026-redon.md#f2)<br>[ReDON F2 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f2) · [读法](#optical-mapping) |
 | **同一行由几个线程块负责？**<br>[<img src="../gallery/assets/ics-2025-fused3s-F2-7e2e1166c3d4aee1.png" alt="Fused3S F2：node-parallel 与 edge-parallel 数据归属" width="240">](../gallery/papers/ics-2025-fused3s.md#f2)<br>[Fused3S F2 · 完整图与署名](../gallery/papers/ics-2025-fused3s.md#f2) · [读法](#thread-block-ownership) | **逻辑状态怎样装入宿主寄存器？**<br>[<img src="../gallery/assets/ipdps2026-vla-quantum-F4-43f0b9e0fd3d6e69.png" alt="VLA Quantum F4：交错复数状态向量从内存拆到 v0/v1" width="240">](../gallery/papers/ipdps2026-vla-quantum.md#f4)<br>[VLA Quantum F4 · 完整图与署名](../gallery/papers/ipdps2026-vla-quantum.md#f4) · [读法](#vector-register-mapping) |
 | **等待怎样变成执行块重叠？**<br>[<img src="../gallery/assets/asplos-2026-crest-F9-f4e21793853d19ca.png" alt="CREST F9：键依赖、等待与事务执行块重叠" width="240">](../gallery/papers/asplos-2026-crest.md#f9)<br>[CREST F9 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f9) · [读法](#transaction-block-overlap) | **依赖声明能当作执行时间线吗？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F4-410a92b0d6dabeda.png" alt="Fix F4：目录引用与递归调用的立即及后续依赖" width="240">](../gallery/papers/eurosys-2026-fix.md#f4)<br>[Fix F4 · 完整图与署名](../gallery/papers/eurosys-2026-fix.md#f4) · [与 CREST F9 对读](#dependency-vs-order) |
@@ -219,6 +220,14 @@ F5 与 F11 比较的方案和统计事件不同；同名工作负载不保证访
 *固定样本既有原图 · Rashid Aligholipour、Stefanos Kaxiras、Yuan Yao · arXiv:2607.24221v2，15 页作者稿，物理 p8 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/isca-2026-dicephy.md#f11) · [同版 §III-H](https://arxiv.org/pdf/2607.24221v2#page=8)*
 
 F4 分开正向数据与反馈后，F11 再把处理部件放回 Router A／B 边界：沿 Send buffer、Mod Arbiter、PAM4 + AWGN、Serial Link 找到 Receive Buffer，再看 LLR Compute Logic 与 FEC De-code。红色 NACK 与绿色 ACK 明确回到发送侧的缓冲位置，绿色线还通向接收侧 VA；这些是图上不同的控制连接，不能合并成一条无标签“返回”。画这种图时保留边界、缓冲条目及反馈终点，比只画一串处理框更能说明机制放在哪里。图中的 CCD／IOD 只是标注的例子，框距、缓冲格数和连线长度均不能给出实际时延、占用率或重传频率；具体触发规则须查正文，不能从颜色自行补全。
+
+<a id="dice-encoding-layout"></a>
+
+[![DICE PHY F6：矩阵表示、flit 分段与校验计算的对应](../gallery/assets/isca-2026-dicephy-F6-ca588d40980f68f8.png)](../gallery/papers/isca-2026-dicephy.md#f6)
+
+*固定样本既有原图 · Rashid Aligholipour、Stefanos Kaxiras、Yuan Yao · arXiv:2607.24221v2，15 页作者稿，物理 p5 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/isca-2026-dicephy.md#f6) · [同版 §III-C](https://arxiv.org/pdf/2607.24221v2#page=5)*
+
+F4／F11 画部件和反馈位置，F6 则回答“部件处理的数据怎样表示”：上部把 B 中的值与 H 的同色 P 块对应，并用 RotateRight 3 展开 P(3)；中部将 128-bit flit 的 u₀…u₇ 对齐到各块；下部以运算节点汇集为校验 p，再画输出 flit。适合需要同时解释数学表示、数据分段和组合计算的论文：保留同色、同名及对齐关系，而不要把三层都画成无区别模块框。这里的箭头与运算树不能读成物理布线、流水级数或等间隔周期；示例 Z=16 也不能自行推广为所有实验配置，具体参数差异见[已有字节账练习](reading-dicephy-figures.md)。
 
 **原图：** DICE PHY，arXiv:2607.24221v2，[F4 p4](../gallery/papers/isca-2026-dicephy.md#f4)与[F11 p8](../gallery/papers/isca-2026-dicephy.md#f11)，必要时回到[F6 p5](../gallery/papers/isca-2026-dicephy.md#f6)。F4 展示串并边界及 ACK/NACK，F11 展开路由器内的缓冲与数据／控制连接；F6 才解释编码后的 flit 组成。
 
