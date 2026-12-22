@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 40 个案例、76 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 40 个案例、77 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -33,6 +33,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **局部单元怎样同时交代主机、内存与网络出口？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F5-b1f5b94d3f5b8955.png" alt="NetSparse F5：RIG 单元内部缓冲、逻辑引擎与主机、内存、网络接口" width="240">](../gallery/papers/micro-2025-netsparse.md#f5)<br>[F5 · p6 · 署名与许可](../gallery/papers/micro-2025-netsparse.md#f5) · [读法](#netsparse-rig-ports) | 保留单元外框，让内部状态与外部收发接口分别可见。 |
 | **硬件共享层次怎样变成可搜索配置？**<br>[<img src="../gallery/assets/dac-2026-sandwich-F6-3795d05b686a339c.png" alt="Sandwich F6：资源层次、TopoTree 变换与配置解释双面板" width="240">](../gallery/papers/dac-2026-sandwich.md#f6)<br>[F6 · p5 · 署名与许可](../gallery/papers/dac-2026-sandwich.md#f6) · [读法](#sandwich-resource-tree) | 树边是共享层次；Group／Remove 改变搜索表示与用核方案，不改造芯片。 |
 | **本地执行用哪个版本，何时跨节点取入？**<br>[<img src="../gallery/assets/asplos-2026-crest-F8-772f5d07f35be051.png" alt="CREST F8：CN 本地记录缓存、MN 远端记录与执行区域" width="240">](../gallery/papers/asplos-2026-crest.md#f8)<br>[F8 · p7 · 署名与许可](../gallery/papers/asplos-2026-crest.md#f8) · [读法](#crest-local-remote) | 先画存放边界，再展开执行块；取入箭头不是每次请求的必经路径。 |
 | **请求跨过哪些硬件节点与协议域？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F3-268516eb2f782bc2.png" alt="vCXLGen F3：Intel/Arm 主机与 CXL 内存节点、协议域和编号请求路径" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f3)<br>[F3 · p5 · 完整原图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f3) · [边界→时序](#protocol) | 颜色区分协议域，编号箭头追请求与响应；不是物理布线或延迟坐标。 |
@@ -792,6 +793,17 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 **可借鉴与边界：** 用同一张结构图保留主机侧、片内连接和网络侧三种位置，并给相反方向的操作各自命名；适合解释新增处理模块接在什么路径上。这里的连线不是按比例的延迟，也不显示每次请求的全部事件顺序或整个集群拓扑；不能由模块数推断吞吐。
 
 **下一张看事件：** [同文 F3：一次属性请求跨 Host、SNIC 与交换机的过程](../gallery/papers/micro-2025-netsparse.md#f3)（同版物理 p5）。F4 先交代模块接在哪里，F3 再用编号追踪过滤、缓存命中／未命中与响应回写；画网络接口论文时，可用这对图分开回答“接在哪”和“请求怎样走”，但编号不是耗时刻度，正文还说明有图中未画出的请求合并检查。
+
+<a id="netsparse-rig-ports"></a>
+### 局部放大时保留三个方向的接口
+
+[![NetSparse F5：RIG 单元微架构及接口](../gallery/assets/micro-2025-netsparse-F5-b1f5b94d3f5b8955.png)](../gallery/papers/micro-2025-netsparse.md#f5)
+
+*固定样本既有原图 · MICRO 2025 作者 17 页会议排版稿，物理 p6 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/micro-2025-netsparse.md#f5) · [原文页](https://gergerog.github.io/files/micro25-3.pdf#page=6)*
+
+F4 定位整张网卡，F5 才展开 RIG Unit：外框内分开 Logic Engine、Idx Buffer、Pending PR Table 和 Rx Property Buffer，外框外保留右侧 DMA／Host、左侧 L1／L2／SNIC DRAM，以及下方 Tx／Rx Queue。读图先沿 `Read PR` 向下到发送队列，再沿 `Resp PR` 从接收队列向上，不将请求和响应混成同一箭头。
+
+可借鉴这种“局部内部结构＋边界外端点”的画法，让放大图仍能接回系统总览；Logic Engine 内列出的功能框不自动构成定时流水级。图没有时钟或延迟刻度，编号、虚线长度和缓冲框大小都不能用来推算周期、容量或吞吐。请求拼接后的等待与放行条件另看下方 F7。
 
 [![NetSparse F7：请求拼接队列与到期时间队列的关联和放行条件](../gallery/assets/micro-2025-netsparse-F7-c03ba56f285289d9.png)](../gallery/papers/micro-2025-netsparse.md#f7)
 
