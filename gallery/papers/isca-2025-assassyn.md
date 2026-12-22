@@ -1,12 +1,12 @@
 # Assassyn: A Unified Abstraction for Architectural Simulation and Implementation
 
-[返回图集](../README.md) · Assassyn · ISCA 2025 · 8张非实验图
+[返回图集](../README.md) · Assassyn · ISCA 2025 · 9张非实验图
 
 研究对象：编译器、语言与中间表示 / Assassyn统一硬件抽象与仿真／RTL代码生成工具链
 
 固定100篇样本外补充，不增加该样本完成数。
 
-F3（物理p3）先看语言、编译与双后端生成工作流；F9（p8）读一个周期内的 stage 执行与寄存器提交，F10（p8）再找事件计数器、寄存器和 FIFO 的 RTL 实现。
+[F1（物理p2）](#f1)先看为什么改变开发流程，再用 F3（物理p3）看语言、编译与双后端生成工作流；F9（p8）读一个周期内的 stage 执行与寄存器提交，F10（p8）再找事件计数器、寄存器和 FIFO 的 RTL 实现。
 
 固定100篇样本外补充；收录范围与物理页以以下原图卡为准。F9 是生成的 Rust 仿真器，F10 是生成的 SystemVerilog RTL，后者不是运行前者的平台。
 
@@ -161,3 +161,19 @@ F10 展示生成的 SystemVerilog RTL：stage 执行逻辑配合事件计数器�
 修改：Complete Figure 4 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; both stage code blocks, all three legend colors, numbered relation arrows and full cross-stage reference retained; caption and prose excluded; no redrawing or recoloring.
 
 署名：Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; both stage code blocks, all three legend colors, numbered relation arrows and full cross-stage reference retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.
+
+## F1
+
+**非实验图 · 同一设计决策，两种开发与生成流程**
+
+(a) 从 Design Idea & Decisions 分别走向 Performance Modeling 与 RTL Implementation，再用双向箭头表示迭代对齐；(b) 保留设计决策，以 Assassyn Lang. 作为共同输入生成 Simulator 与 RTL Impl.。两排比较的是开发流程与代码组织，人物符号表示团队，不是处理核心；箭头表示实现、生成和迭代关系，不是芯片数据通路或硬件周期。§1（同页）的 Our Goal 将统一、高层接口与模型／RTL 对齐表述为目标；图中的笑脸及 Naturally aligned 标签不是测量结果或等价性证明，实际生成机制另看 F3，评估另看实验 F15/F16。
+
+![Assassyn F1：分别开发性能模型与 RTL，对照统一语言生成模拟器和 RTL 的目标流程。](../assets/isca-2025-assassyn-F1-f59495cb09b7b81d.png)
+
+[原文物理页2：F1、图注与 §1](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+画法提示：提出工具的动机时，保留同名输入与产物，用上下两排显示协作关系如何变化；别用流程图上的优势标签代替验证。继续看 [F3 的编译与双后端](#f3)，或 [F2 的目标硬件](#f2)，把“构建工具”与“被工具建模的系统”分开；[F15/F16 实验读法](../../docs/experimental-figures.md#assassyn-f15)另分目标行为与工具速度。
+
+修改：Complete Figure 1 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; both workflow panels, team icons, annotations, all arrows, panel headings and dashed alignment link retained; caption and prose excluded; no redrawing or recoloring.
+
+署名：Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; both workflow panels, team icons, annotations, all arrows, panel headings and dashed alignment link retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.

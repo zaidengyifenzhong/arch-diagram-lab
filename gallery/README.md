@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**51篇 / 243个非实验图示条目（241个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**51篇 / 244个非实验图示条目（242个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -220,11 +220,13 @@ EDA工具与电路设计表示 · TRACE电路图表示学习模型 · 3张
 ## [Assassyn · ISCA 2025](papers/isca-2025-assassyn.md)
 
 [F8：共享写回阶段的仲裁改写](papers/isca-2025-assassyn.md#f8)
-编译器、语言与中间表示 · Assassyn统一硬件抽象与仿真／RTL代码生成工具链 · 4张（固定100篇样本外补充）
+编译器、语言与中间表示 · Assassyn统一硬件抽象与仿真／RTL代码生成工具链 · 9张非实验图（固定100篇样本外补充）
 
 [![Assassyn F9 周期精确仿真机制](assets/isca-2025-assassyn-F9-23bf8e60dca171d9.png)](papers/isca-2025-assassyn.md)
 
 [![Assassyn F4 代码类别与跨阶段关系](assets/isca-2025-assassyn-F4-2c6cc5901f7b5974.png)](papers/isca-2025-assassyn.md#f4)
+
+[![Assassyn F1 分离开发与统一生成流程](assets/isca-2025-assassyn-F1-f59495cb09b7b81d.png)](papers/isca-2025-assassyn.md#f1)
 
 ## [HMFS · SoCC 2025 · 样本外补充](papers/socc-2025-hmfs.md)
 文件、存储与缓存软件 · HMFS分布式文件系统元数据服务（SoCC 2025样本外补充） · 4张，不计入固定100篇或其分类覆盖完成量。
