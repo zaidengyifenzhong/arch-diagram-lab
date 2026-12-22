@@ -265,8 +265,8 @@
   ],
   "coverage": {
     "papers": 51,
-    "entries": 233,
-    "original_figure_entries": 231,
+    "entries": 234,
+    "original_figure_entries": 232,
     "mechanism_subregions": 2
   },
   "supplemental_papers": [
@@ -329,7 +329,8 @@
       "fixed_100_sample": false,
       "figure_numbers": [
         1,
-        4
+        4,
+        5
       ]
     },
     {

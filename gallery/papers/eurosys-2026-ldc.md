@@ -1,10 +1,10 @@
 # A Logically Disaggregated Cache for Replicated Storage Systems
 
-[返回图集](../README.md) · LDC · EuroSys 2026 · 2张非实验图
+[返回图集](../README.md) · LDC · EuroSys 2026 · 3张非实验图
 
 研究对象：文件、存储与缓存软件 / LDC复制存储系统中的逻辑分离缓存（EuroSys 2026样本外补充）
 
-18页作者Git版，样本外补充，不计入固定100篇或其分类覆盖完成量。仅收F1/F4；F2/F3等实验图排除。逻辑池不等于物理集中，也不承诺所有对象始终无冗余。
+18页作者Git版，样本外补充，不计入固定100篇或其分类覆盖完成量。非实验收录范围以下方图卡为准；实验结果另列实验轨。逻辑池不等于物理集中，也不承诺所有对象始终无冗余。
 
 F1（物理第2页）比较独立缓存与逻辑池 → F4（物理第6页）追 A 本地命中、E 远程命中和 F 写入。
 
@@ -16,7 +16,7 @@ F1（物理第2页）比较独立缓存与逻辑池 → F4（物理第6页）追
 
 ## 图号导航
 
-[F1](#f1) · [F4](#f4)
+[F1](#f1) · [F4](#f4) · [F5](#f5)
 
 ## F1
 
@@ -45,3 +45,17 @@ F1（物理第2页）比较独立缓存与逻辑池 → F4（物理第6页）追
 署名：Kiran Hombal, Henry Zhu, Shreesha G. Bhat, Neil Kaushikkar, Ramnatthan Alagappan, Aishwarya Ganesan. A Logically Disaggregated Cache for Replicated Storage Systems. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3803608. Copyright 2026 held by the owner/authors. Source: https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf. Version: 18-page EuroSys 2026 PDF in author repository commit 9541333a7c61ead35ae2af0d5ad12de6d7e01f60, blob 237975d1776e471c120c094009c3327fb0bd253c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted PDF and rasterized at 240 dpi; main caption excluded, all subfigures, legends, labels and replica boundaries retained; no redrawing. No endorsement implied.
 
 修改说明：Whole figure cropped from the exact author-hosted PDF and rasterized at 240 dpi; main caption excluded, all subfigures, legends, labels and replica boundaries retained; no redrawing.
+
+## F5
+
+对照 (a) 无冗余与 (b) 将最热门 R 个对象缓存于全部 N 个副本。横向按访问频率递减排列对象，彩色区段区分冗余缓存、唯一缓存和磁盘访问；C 是所有副本的总缓存容量，D 是数据集大小。冗余后唯一缓存段为 C−N×R，整体缓存覆盖减少 (N−1)×R。曲线是成本收益分析的示意，不是实测频率分布、时间轴或物理布局。
+
+![LDC 图 5，物理第7页：对照 (a) 无冗余与 (b) 将最热门 R 个对象缓存于全部 N 个副本。横向按访问频率递减排列对象，彩色区段区分冗余缓存、唯一缓存和磁盘访问；C 是所有副本的总缓存容量，D 是数据集大小。冗余后唯一缓存段为 C−N×R，整体缓存覆盖减少 (N−1)×R。曲线是成本收益分析的示意，不是实测频率分布、时间轴或物理布局。](../assets/eurosys-2026-ldc-F5-62066a4a89b03d12.png)
+
+[原文物理页 7](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=7) · [许可证 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+可借鉴：用同一排序和分区边界解释资源取舍，再另画模型输出。对读 [F6 估计性能曲线](../../docs/experimental-figures.md#ldc-f6)：F5 给出建模分区，F6 扫冗余量估计性能；两者都不是该系统实测性能的逐点验证。
+
+修改：Whole figure cropped from the exact author-hosted PDF and rasterized at 360 dpi; main caption excluded, all subfigures, legends, labels and replica boundaries retained; no redrawing.
+
+署名：Kiran Hombal, Henry Zhu, Shreesha G. Bhat, Neil Kaushikkar, Ramnatthan Alagappan, Aishwarya Ganesan. A Logically Disaggregated Cache for Replicated Storage Systems. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3803608. Copyright 2026 held by the owner/authors. Source: https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf. Version: 18-page EuroSys 2026 PDF in author repository commit 9541333a7c61ead35ae2af0d5ad12de6d7e01f60, blob 237975d1776e471c120c094009c3327fb0bd253c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted PDF and rasterized at 360 dpi; main caption excluded, all subfigures, legends, labels and replica boundaries retained; no redrawing. No endorsement implied.

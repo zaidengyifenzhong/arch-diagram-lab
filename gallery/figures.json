@@ -5173,6 +5173,28 @@
       "attribution": "Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from the exact 16-page ISCA 2025 author Git PDF and rasterized at 288 dpi; architecture and PE detail, higher-order stage function, top-level instantiation, legend and all code lines retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "Assassyn F5：脉动阵列与 PE 数据通路、高阶阶段函数及顶层连接。",
       "source_note": "(a) 画脉动阵列与单个 PE：north、west 两路输入送入乘加，acc 保存累加值，输入沿 south、east 传给邻居；箭头表示数据通路，不是宿主调用栈或带刻度的时间轴。(b) 用阶段函数表示 PE，以邻居作为高阶参数，并用 bind 与 async_call 表达多来源输入的衔接；(c) 声明实例、连接邻居并设置输入 FIFO 深度。§3.6–3.10 解释这种表示与层级构造，图本身不证明吞吐、资源面积或所有执行时序。原代码含 I/i 等大小写差异，保持原样，未执行或声称可直接运行。样本外补充，不计入固定100篇。"
+    },
+    {
+      "id": "eurosys-2026-ldc-F5-62066a4a89b03d12",
+      "asset": "assets/eurosys-2026-ldc-F5-62066a4a89b03d12.png",
+      "paper_id": "eurosys-2026-ldc",
+      "paper_short": "LDC · EuroSys 2026 · 样本外补充",
+      "paper_title": "A Logically Disaggregated Cache for Replicated Storage Systems",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "缓存覆盖与冗余的成本收益模型示意",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 900,
+      "height": 475,
+      "source_url": "https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=7",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Whole figure cropped from the exact author-hosted PDF and rasterized at 360 dpi; main caption excluded, all subfigures, legends, labels and replica boundaries retained; no redrawing.",
+      "attribution": "Kiran Hombal, Henry Zhu, Shreesha G. Bhat, Neil Kaushikkar, Ramnatthan Alagappan, Aishwarya Ganesan. A Logically Disaggregated Cache for Replicated Storage Systems. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3803608. Copyright 2026 held by the owner/authors. Source: https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf. Version: 18-page EuroSys 2026 PDF in author repository commit 9541333a7c61ead35ae2af0d5ad12de6d7e01f60, blob 237975d1776e471c120c094009c3327fb0bd253c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted PDF and rasterized at 360 dpi; main caption excluded, all subfigures, legends, labels and replica boundaries retained; no redrawing. No endorsement implied.",
+      "alt_text": "LDC 图 5，物理第7页：对照 (a) 无冗余与 (b) 将最热门 R 个对象缓存于全部 N 个副本。横向按访问频率递减排列对象，彩色区段区分冗余缓存、唯一缓存和磁盘访问；C 是所有副本的总缓存容量，D 是数据集大小。冗余后唯一缓存段为 C−N×R，整体缓存覆盖减少 (N−1)×R。曲线是成本收益分析的示意，不是实测频率分布、时间轴或物理布局。",
+      "source_note": "对照 (a) 无冗余与 (b) 将最热门 R 个对象缓存于全部 N 个副本。横向按访问频率递减排列对象，彩色区段区分冗余缓存、唯一缓存和磁盘访问；C 是所有副本的总缓存容量，D 是数据集大小。冗余后唯一缓存段为 C−N×R，整体缓存覆盖减少 (N−1)×R。曲线是成本收益分析的示意，不是实测频率分布、时间轴或物理布局。 样本外补充，不改变固定100篇口径。"
     }
   ],
   "paper_objects": [
@@ -7327,8 +7349,8 @@
       "primary_object": "文件、存储与缓存软件",
       "specific_object": "LDC复制存储系统中的逻辑分离缓存（EuroSys 2026样本外补充）",
       "conditional_design_advice": "先区分逻辑共享范围与物理位置，再沿读写路径检查对象的旧缓存状态如何决定去向。",
-      "this_paper_figure_sequence": "F1（物理第2页）比较独立缓存与逻辑池 → F4（物理第6页）追 A 本地命中、E 远程命中和 F 写入。",
-      "source_ambiguity_or_scope": "18页作者Git版，样本外补充，不计入固定100篇或其分类覆盖完成量。仅收F1/F4；F2/F3等实验图排除。逻辑池不等于物理集中，也不承诺所有对象始终无冗余。",
+      "this_paper_figure_sequence": "F1（物理第2页）比较独立缓存与逻辑池 → F4（物理第6页）追 A 本地命中、E 远程命中和 F 写入。 F5（物理第7页）区分冗余与覆盖的模型分区。",
+      "source_ambiguity_or_scope": "18页作者Git版，样本外补充，不计入固定100篇或其分类覆盖完成量。非实验收录范围以下方图卡为准；实验结果另列实验轨。逻辑池不等于物理集中，也不承诺所有对象始终无冗余。",
       "source_examples": [
         {
           "figure_id": "F1",
@@ -7343,6 +7365,13 @@
             6
           ],
           "url": "https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=6"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=7"
         }
       ]
     },
@@ -7575,5 +7604,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的233个非实验图示条目（231个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／50张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的234个非实验图示条目（232个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／51张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
