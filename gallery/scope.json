@@ -238,7 +238,8 @@
     "asplos-2026-crest-F1-aecfd41715684eca",
     "sosp-2026-xtra-F7-6f3ad0919e531f5e",
     "dac-2026-hypas-F4-6366d6321f00c5b1",
-    "eurosys-2026-fix-F2-a12962f6762b4908"
+    "eurosys-2026-fix-F2-a12962f6762b4908",
+    "asplos-2026-vcxlgen-F1-74980d7cc820b5c6"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -270,8 +271,8 @@
   ],
   "coverage": {
     "papers": 51,
-    "entries": 238,
-    "original_figure_entries": 236,
+    "entries": 239,
+    "original_figure_entries": 237,
     "mechanism_subregions": 2
   },
   "supplemental_papers": [
@@ -344,6 +345,7 @@
       "paper_id": "asplos-2026-vcxlgen",
       "fixed_100_sample": false,
       "figure_numbers": [
+        1,
         2,
         3,
         4,

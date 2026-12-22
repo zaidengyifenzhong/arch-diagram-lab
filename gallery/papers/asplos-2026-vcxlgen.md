@@ -6,7 +6,7 @@
 
 20页作者Git稿，样本外补充，不计入固定100篇；已收录的完整非实验原图以本论文页下方图号导航和图卡为准。不上传PDF，不声称与出版社文件字节一致。
 
-目标系统：[F3：硬件协议域](#f3) → [F4：一次事务的消息顺序](#f4) → [F6：状态分支](#f6)。
+目标系统：[F1：共享区域映射与互操作问题](#f1) → [F3：硬件协议域](#f3) → [F4：一次事务的消息顺序](#f4) → [F6：状态分支](#f6)。
 
 工具与验证：[F2：协议规格与生成产物](#f2) → [F5：桥合成及协议事件](#f5) → [F8：组合验证抽象](#f8)。合成步骤不是目标请求的时间轴，验证抽象也不表示细粒度定时或性能等价。
 
@@ -30,7 +30,7 @@ SYNAPSE（MICRO 2026）是另一个控制器合成工作；以下只链接 TUM �
 
 ## 图号导航
 
-[F3](#f3) · [F4](#f4) · [F6](#f6)
+[F1](#f1) · [F2](#f2) · [F3](#f3) · [F4](#f4) · [F5](#f5) · [F6](#f6) · [F8](#f8)
 
 ## F3
 
@@ -125,3 +125,19 @@ SYNAPSE（MICRO 2026）是另一个控制器合成工作；以下只链接 TUM �
 署名：Anatole Lefort, Julian Pritzi, Nicolò Carpentieri, David Schall, Simon Dittrich, Soham Chakraborty, Nicolai Oswald, Pramod Bhatotia. vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790245. Copyright 2026 held by the owner/authors. Source: https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf. Version: 20-page ASPLOS 2026 author preprint in Git commit 7d759dda2b5628601d8338c563449a7fbd31edeb, blob 155054ad656dec2d65d69f81d3c4b57b7660d60c; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from the exact 20-page ASPLOS 2026 author Git PDF and rasterized at 432 dpi; all four panels, two-pass synthesis stages, protocol domains, messages and state labels retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.
 
 修改说明：Complete Figure 5 cropped from the exact 20-page ASPLOS 2026 author Git PDF and rasterized at 432 dpi; all four panels, two-pass synthesis stages, protocol domains, messages and state labels retained; caption and prose excluded; no redrawing or recoloring. PNG SHA-256：`152dd5bffb882c668c6f103441dae1a1de425028c5fce4a658e304b426e25e03`。
+
+## F1
+
+**非实验图 · 共享区域已经映射，协议如何衔接仍待解释**
+
+上方 CXL Memory Expander 的 Region 2 与两侧主机的 CXL Mapping 用蓝色区域对应，黑色连线给出 CXL Interconnect 连接。中间 LPa／LPb 分别标注 MESI／MOESI，GP 标注全局协议；蓝色提问引线指向本地与全局协议之间的问号，而不是数据传输或已完成的桥实现。图注与 §3–3.1（物理p3）把它作为异构主机共享一致性内存的互操作问题：映射同一内存区域不等于已解释两套协议如何衔接。此图不是地址复制、物理版图、事务消息顺序或性能测量。
+
+![vCXLGen F1：共享 Region 2 映射至 Intel 与 Arm 主机，本地协议和全局协议间以问号标出互操作问题。](../assets/asplos-2026-vcxlgen-F1-74980d7cc820b5c6.png)
+
+[原文物理页3：F1、图注及 §3–3.1](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+画法提示：开篇同时涉及资源共享和语义差异时，用同色区域标映射，用单独的协议标签与问号标待解决的接口。随后看 [F3 的目录、桥与请求路径](#f3)，不要把开篇的问题引线当作实现消息。
+
+修改：Complete Figure 1 cropped from the exact 20-page author preprint and rasterized at 432 dpi; all memory regions, host boundaries, mappings, protocol labels, question callout and thread labels retained; caption and prose excluded; no redrawing or recoloring.
+
+署名：Anatole Lefort, Julian Pritzi, Nicolò Carpentieri, David Schall, Simon Dittrich, Soham Chakraborty, Nicolai Oswald, Pramod Bhatotia. vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790245. Copyright 2026 held by the owner/authors. Source: https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf. Version: 20-page ASPLOS 2026 author preprint in Git commit 7d759dda2b5628601d8338c563449a7fbd31edeb, blob 155054ad656dec2d65d69f81d3c4b57b7660d60c; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact 20-page author preprint and rasterized at 432 dpi; all memory regions, host boundaries, mappings, protocol labels, question callout and thread labels retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.

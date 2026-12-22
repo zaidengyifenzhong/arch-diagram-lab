@@ -5283,6 +5283,28 @@
       "attribution": "Yuhan Deng, Akshay Srivatsan, Sebastian Ingino, Francis Chua, Yasmine Mitchell, Matthew Vilaysack, Keith Winstein. Fix: externalizing network I/O in serverless computing. EuroSys 2026. DOI: https://doi.org/10.1145/3767295.3769387. Copyright 2026 held by the owner/authors. Source: https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf. Version: 16-page EuroSys 2026 PDF in author repository commit a9ee71a85c58eb48c635725d2128188649144872, blob e0850a798517208e74c585615359abaa15a5480c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from the exact author Git PDF and rasterized at 360 dpi; Algorithm 1 pseudocode and full adjacent object diagram, arrow, colored Thunks and predicate labels retained; main caption, Figure 1 and Figure 3 excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "Fix 图 2，物理p5（印刷p2264）：左侧 if 伪代码读取 predicate 后返回 a 或 b；右侧用蓝、红星形保持两个 Thunk 在输入与返回结果中的身份对应，并明确标出 true／false 条件。星形的类型含义参照 F1，不能把它们看成处理器或已算好的结果。§3.4（同页）说明 Thunk 默认惰性，未选分支及其数据依赖无需加载或执行；这是正文给出的求值语义，不是图中箭头长度证明的耗时节省。此图展示条件选择而非两个分支同时执行，也不提供网络传输量或性能测量。",
       "source_note": "左侧 if 伪代码读取 predicate 后返回 a 或 b；右侧用蓝、红星形保持两个 Thunk 在输入与返回结果中的身份对应，并明确标出 true／false 条件。星形的类型含义参照 F1，不能把它们看成处理器或已算好的结果。§3.4（同页）说明 Thunk 默认惰性，未选分支及其数据依赖无需加载或执行；这是正文给出的求值语义，不是图中箭头长度证明的耗时节省。此图展示条件选择而非两个分支同时执行，也不提供网络传输量或性能测量。 样本外补充，不计入固定100篇。"
+    },
+    {
+      "id": "asplos-2026-vcxlgen-F1-74980d7cc820b5c6",
+      "asset": "assets/asplos-2026-vcxlgen-F1-74980d7cc820b5c6.png",
+      "paper_id": "asplos-2026-vcxlgen",
+      "paper_short": "vCXLGen · ASPLOS 2026 · 样本外补充",
+      "paper_title": "vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "共享内存映射与异构协议互操作问题图",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1470,
+      "height": 774,
+      "source_url": "https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=3",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from the exact 20-page author preprint and rasterized at 432 dpi; all memory regions, host boundaries, mappings, protocol labels, question callout and thread labels retained; caption and prose excluded; no redrawing or recoloring.",
+      "attribution": "Anatole Lefort, Julian Pritzi, Nicolò Carpentieri, David Schall, Simon Dittrich, Soham Chakraborty, Nicolai Oswald, Pramod Bhatotia. vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790245. Copyright 2026 held by the owner/authors. Source: https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf. Version: 20-page ASPLOS 2026 author preprint in Git commit 7d759dda2b5628601d8338c563449a7fbd31edeb, blob 155054ad656dec2d65d69f81d3c4b57b7660d60c; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact 20-page author preprint and rasterized at 432 dpi; all memory regions, host boundaries, mappings, protocol labels, question callout and thread labels retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "vCXLGen F1：共享 Region 2 映射至 Intel 与 Arm 主机，本地协议和全局协议间以问号标出互操作问题。",
+      "source_note": "上方 CXL Memory Expander 的 Region 2 与两侧主机的 CXL Mapping 用蓝色区域对应，黑色连线给出 CXL Interconnect 连接。中间 LPa／LPb 分别标注 MESI／MOESI，GP 标注全局协议；蓝色提问引线指向本地与全局协议之间的问号，而不是数据传输或已完成的桥实现。图注与 §3–3.1（物理p3）把它作为异构主机共享一致性内存的互操作问题：映射同一内存区域不等于已解释两套协议如何衔接。此图不是地址复制、物理版图、事务消息顺序或性能测量。"
     }
   ],
   "paper_objects": [
@@ -7482,7 +7504,7 @@
       "primary_object": "RTL验证、生成与修复工具",
       "specific_object": "vCXLGen异构缓存一致性协议桥的自动合成与验证（样本外补充）",
       "conditional_design_advice": "把一次事务的消息交互与协议状态转换分开读，再用相同请求标签连接两者；状态图的分支不是时间线上的并发执行。",
-      "this_paper_figure_sequence": "F3（p5）先定位目标系统与协议域边界；F4（物理p5）追一次跨域事务 → F5（物理p7，已收录完整原图）看桥合成过程 → F6（物理p7）追 (S,S)+GetM 的状态分支。 F8（p10）区分完整系统模型与组合验证抽象。 F2（p4）区分协议规格、模型生成与双后端。 F5（p7）区分桥合成步骤与事务流示例。",
+      "this_paper_figure_sequence": "F3（p5）先定位目标系统与协议域边界；F4（物理p5）追一次跨域事务 → F5（物理p7，已收录完整原图）看桥合成过程 → F6（物理p7）追 (S,S)+GetM 的状态分支。 F8（p10）区分完整系统模型与组合验证抽象。 F2（p4）区分协议规格、模型生成与双后端。 F5（p7）区分桥合成步骤与事务流示例。 F1（物理p3）先并列共享区域映射与协议互操作问题，再由 F3 展开目录和桥的目标系统模型。",
       "source_ambiguity_or_scope": "20页作者Git稿，样本外补充，不计入固定100篇；已收录的完整非实验原图以本论文页下方图号导航和图卡为准。不上传PDF，不声称与出版社文件字节一致。",
       "source_examples": [
         {
@@ -7526,6 +7548,13 @@
             7
           ],
           "url": "https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=7"
+        },
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=3"
         }
       ]
     },
@@ -7720,5 +7749,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的238个非实验图示条目（236个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／55张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的239个非实验图示条目（237个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／56张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
