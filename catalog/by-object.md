@@ -47,7 +47,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [运行时与调度系统](#experimental-object-运行时与调度系统) | 0／0 | 1／4 | Fix: externalizing network I/O in serverless computing · [F7](../docs/experimental-figures.md#fix-f7) |
 | [模拟器与仿真平台](#experimental-object-模拟器与仿真平台) | 0／0 | 1／6 | Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints · [F5](../docs/experimental-figures.md#looppoint-f5) |
 | [RTL验证、生成与修复工具](#experimental-object-rtl验证、生成与修复工具) | 0／0 | 1／5 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-figures.md#vcxlgen-f13) |
-| [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 0／0 | 1／5 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-figures.md#redon-f11) |
+| [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 0／0 | 1／6 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-figures.md#redon-f11) |
 | [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 0／0 | 2／13 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-figures.md#crest-f14) |
 | [文件、存储与缓存软件](#experimental-object-文件、存储与缓存软件) | 0／0 | 2／16 | A Logically Disaggregated Cache for Replicated Storage Systems · [F10](../docs/experimental-figures.md#ldc-f10) |
 | [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／4 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-figures.md#fused3s-f7) |
@@ -234,7 +234,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity**<br>唯一 ID：`todaes-2026-redon`<br>18-page author-hosted ACM TODAES journal manuscript, August 2026; publication fields include placeholders; not the arXiv version | [F11](../docs/experimental-figures.md#redon-f11) · [F9](../docs/experimental-figures.md#redon-f9) · [F4](../docs/experimental-figures.md#redon-f4) · [F8](../docs/experimental-figures.md#redon-f8) · [F10](../docs/experimental-figures.md#redon-f10) | [F2](../gallery/papers/todaes-2026-redon.md#f2) · [F5](../gallery/papers/todaes-2026-redon.md#f5) |
+| **ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity**<br>唯一 ID：`todaes-2026-redon`<br>18-page author-hosted ACM TODAES journal manuscript, August 2026; publication fields include placeholders; not the arXiv version | [F11](../docs/experimental-figures.md#redon-f11) · [F9](../docs/experimental-figures.md#redon-f9) · [F4](../docs/experimental-figures.md#redon-f4) · [F8](../docs/experimental-figures.md#redon-f8) · [F10](../docs/experimental-figures.md#redon-f10) · [F3](../docs/experimental-figures.md#redon-f3) | [F2](../gallery/papers/todaes-2026-redon.md#f2) · [F5](../gallery/papers/todaes-2026-redon.md#f5) |
 
 <a id="object-内存保护与资源隔离构件"></a>
 

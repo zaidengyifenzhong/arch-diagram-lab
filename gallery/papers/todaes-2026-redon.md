@@ -14,6 +14,8 @@
 
 版本与许可：[作者发布文件及固定版本](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf)，3,902,637字节、18个物理页。物理第1页可见 CC BY 4.0、作者版权声明和 DOI 10.1145/3840398。文内出版信息标 August 2026，卷期与文章号仍含占位信息；不声称与出版社最终字节相同，也不使用同名arXiv版替代。Git commit：`f5836099359bb3f1341c54efbd1751620590049f`；blob：`783f30764d3fb3da83fd5ed28996beb2ecc22c82`；源PDF SHA-256：`fd66071bbd88a0cb536552c8330f371b40377bc49d970b33f707ef826e97af69`。已目视核对首页、p4/p8整页和最终裁图，并核对图注及 §3–3.4；未发现这两图的第三方署名或单图许可例外。未审核其余图，不上传PDF。
 
+实验对读：[F3 输入编码形态与分类准确率](../../docs/experimental-figures.md#redon-f3)。上方是编码示意，下方是模型评估；图注与高亮候选名称的冲突保留在图卡中。
+
 ## F2
 
 [实验对读 F4：受控模拟的激活函数拟合，非器件实测校准](../../docs/experimental-figures.md#redon-f4)

@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、68 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、69 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -870,3 +870,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![HMFS F15：三类合成操作组合下五系统的总吞吐](assets/socc-2025-hmfs-F15.png)
 
 [原文物理 p12](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=12) · [读法](../docs/experimental-figures.md#hmfs-f15)。修改：432 dpi 完整图裁切栅格化，保留全部五系统图例、三组负载、坐标和单位；图注、相邻 Table 5 与正文不在裁图内。不重绘、不改色。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
+
+
+<a id="redon-f3"></a>
+## ReDON F3：编码示意与分类准确率按列对齐
+
+署名：Ziang Yin、Qi Jing、Raktim Sarma、Zhaoran Rena Huang、Yu Yao、Jiaqi Gu。*ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity*，TODAES，DOI 10.1145/3840398。来源：[18 页精确作者 Git 期刊稿](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf)，Git blob `783f30764d3fb3da83fd5ed28996beb2ecc22c82`，源 SHA-256 `fd66071bbd88a0cb536552c8330f371b40377bc49d970b33f707ef826e97af69`。样本外补充，不增加固定样本覆盖。
+
+物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，Copyright 2026 held by owner/authors；核对 F3、图注（p6）、§3.2（p5）与评估设置（p9），未见本图第三方信用或许可例外。无作者背书含义。
+
+![ReDON F3：四类输入编码与训练测试准确率](assets/todaes-2026-redon-F3.png)
+
+[原文物理 p6](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=6) · [读法](../docs/experimental-figures.md#redon-f3)。修改：432 dpi 完整图裁切栅格化，保留上方四幅编码示意、全部柱、数值、图例和轴；排除主图注及相邻 F4。不重绘、不改色；未改正图注与图面选择名称的冲突。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。

@@ -1293,6 +1293,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 14-page author Git PDF SHA verified. CC BY 4.0 physical p1; complete Figure 15, Table 5, section 5.10 and footnote 2 on p12, setup section 5.1 on p8 reviewed. No figure-specific third-party credit or exception identified. All five-system legend, workload labels, axes and bars retained; caption and adjacent Table 5 excluded from image and linked separately. Measured aggregate metadata operations/s under synthetic mixes matching published production ratios, not production trace replay or online deployments. One metadata server, 144 clients, one million files per client; Ext4-DAX is local without network per setup. Supplemental outside fixed100."
+    },
+    {
+      "id": "todaes-2026-redon-f3",
+      "source_id": "todaes-2026-redon",
+      "figure": "F3",
+      "physical_page": 6,
+      "asset": "assets/todaes-2026-redon-F3.png",
+      "sha256": "73d55aa0d0d791e839df5fcf8c1bd551166c84536014ceb07ba7e4f1739ee448",
+      "width": 1344,
+      "height": 876,
+      "crop_box_pdf_points": [
+        130,
+        81,
+        354,
+        227
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 18-page author TODAES PDF SHA verified. CC BY 4.0 physical p1; full p6 Figure 3, caption, section 3.2 p5 and evaluation setup p9 checked. No figure-specific third-party image credit or exception identified. Complete four encoding illustrations and train/test accuracy bars retained, all labels and truncated 60–95% axis intact; caption and neighboring F4 excluded. Model evaluation on QuickDraw-10, not measured optical hardware. Caption says phase and intensity whereas highlighted Phase/Amplitude and printed values differ; preserve discrepancy, no inferred encoding formula for unspecified candidates or training-variance claims. Supplemental outside fixed100."
     }
   ],
   "sources": {

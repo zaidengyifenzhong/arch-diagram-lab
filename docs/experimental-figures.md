@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **68 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **69 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -79,6 +79,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **配置长什么样，结果怎样对应？**<br>[<img src="../experimental/assets/todaes-2026-redon-F3.png" alt="ReDON F3：上方四类编码示意与下方训练测试准确率按列对应" width="260">](../experimental/assets/todaes-2026-redon-F3.png)<br>[读法](#redon-f3) · [署名](../experimental/README.md#redon-f3) | 编码示意和评估数据分层，保留同列关系；图注与高亮名称有冲突。 |
 | **都是时延堆叠，单位倍率相同吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F4.png" alt="CREST F4：Motor 已提交事务，TPC-C 轴为 100 us，SmallBank 为 us" width="260">](../experimental/assets/asplos-2026-crest-F4.png)<br>[读法](#crest-f4) · [署名](../experimental/README.md#crest-f4) | 左右是不同负载、不同自变量；先换算单位，不凭柱高跨面板比较。 |
 | **总时延花在哪些阶段？**<br>[<img src="../experimental/assets/asplos-2026-crest-F14.png" alt="CREST F14：平均时延堆叠" width="260">](../experimental/assets/asplos-2026-crest-F14.png)<br>[读法](#crest-f14) · [署名](../experimental/README.md#crest-f14) | **逐步加入机制，是否都受益？**<br>[<img src="../experimental/assets/asplos-2026-crest-F15.png" alt="CREST F15：增量配置因素分析" width="260">](../experimental/assets/asplos-2026-crest-F15.png)<br>[读法](#crest-f15) · [署名](../experimental/README.md#crest-f15) |
 | **工作在各个 SM 上均衡吗？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F7.png" alt="Fused3S F7：逐 SM 活动时间前后对照" width="260">](../experimental/assets/ics-2025-fused3s-F7.png)<br>[读法](#fused3s-f7) · [署名](../experimental/README.md#fused3s-f7) | **局部加速为何不等于整模型加速？**<br>[<img src="../experimental/assets/ics-2025-fused3s-F8.png" alt="Fused3S F8：端到端比值与内核时间占比" width="260">](../experimental/assets/ics-2025-fused3s-F8.png)<br>[读法](#fused3s-f8) · [署名](../experimental/README.md#fused3s-f8) |
@@ -172,6 +173,7 @@
 | 扩服务器与扩数据集的两组测量 | 是资源扩展还是数据规模？不同横轴分面 | [HMFS F9：两种扩展性](#hmfs-f9) |
 | 固定并发下比较不同操作组合 | 分组柱配就地的操作比例；类别不连成连续趋势，不把不同操作的吞吐倒数当延迟 | [vCXLGen F14：YCSB 配比](#vcxlgen-f14) |
 | 线程扫描同时调整硬件资源 | 按工作负载分面，协议共用轴；必须注明随横轴改变的资源，不能仅凭曲线称固定资源扩展 | [vCXLGen F15：资源随规模调整](#vcxlgen-f15) |
+| 配置的形态示意与同配置下的评估指标 | 示意图与数据图分层、按列对齐；不能把形态点当作测量样本 | [ReDON F3：输入编码与准确率](#redon-f3) |
 | 按公开操作比例生成的混合工作负载 | 分组柱保留绝对吞吐，配置表给组成；生产标签不等于真实 trace 回放 | [HMFS F15：合成比例负载](#hmfs-f15) |
 | 同为时延分解，但各面板带不同单位倍率 | 完整保留轴上的倍率并说明样本口径；分面柱高和刻度数字都不能直接横比 | [CREST F4：100 µs 与 µs](#crest-f4) |
 | 模型如何随配置选择最优点 | 负载×容量分面，曲线与选择标记分开；交代模型输入和横轴分母，不把估计当测量 | [LDC F6：CBA 估计曲线](#ldc-f6) |
@@ -1463,6 +1465,23 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 **数据 → 画法：** 当不同操作组合构成测试条件，用分组柱回答“该组合下哪个系统总吞吐更高”，把比例留给可核对的配置表。例如 Table 5 的 stat 比例分别为 93.05%、64.95%、81.91%；这不能单独解释跨组吞吐变化，也不能恢复到达间隔、访问局部性或请求顺序。不要把合成混合负载写成线上部署性能。
 
 对照 [F11 客户端数扫描](#hmfs-f11)：本图固定客户端数、改变操作组合，不能沿三个生产名称推导扩展曲线；[F8](#hmfs-f8)的单操作时延也不能作为本图总吞吐的倒数。
+
+<a id="redon-f3"></a>
+## 原图卡：上方是配置示意，下方才是评估数据
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![ReDON F3：完整输入编码示意与准确率组合图](../experimental/assets/todaes-2026-redon-F3.png)](../experimental/assets/todaes-2026-redon-F3.png)
+
+**F3，物理 p6，18 页作者托管 TODAES 精确稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#redon-f3) · [§3.2 输入编码，p5](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=5) · [图及图注，p6](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=6) · [§4.1 评估设置，p9](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=9)。
+
+四列分别是 Phase、Amplitude、Intensity、Complex 输入编码。上方点形示意与下方类别对齐，不是四组实测光学噪声或延迟分布；下方纵轴是 QuickDraw-10 分类准确率（%），青色和红色分别使用训练集与测试集作为统计对象。这是模型评估，不是实体光学芯片实测。
+
+**数据 → 画法：** 当候选名称不足以说明配置差异，可将形态示意放在对应数据列上方，同时保留独立图例和轴。纵轴从 **60%** 开始，不能把可见柱长之比当准确率倍数；训练／测试两根柱也不是重复运行误差范围。§3.1 给出 phase 与 amplitude 的输入公式，但不要由图形补写其余未明确的公式。
+
+**来源内的不一致：** 图注写“Phase and intensity”较好；图内高亮却是 Phase、Amplitude，二者测试准确率分别为 74.87%、73.73%，Intensity 为 68.88%。§3.2 说明后续实验采用 phase。这里保留原图与冲突，不擅自修正图注；静态准确率柱也不足以独立证明正文所述的训练稳定性。
+
+与 [F8](#redon-f8)区分：本图改变输入编码，F8 改变自调制中的 Ψ 函数；不能把不同实验的柱按名称拼成同一组控制变量。机制背景见 [F2 软件与光电环节对应](../gallery/papers/todaes-2026-redon.md#f2)。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习
