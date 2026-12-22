@@ -1388,6 +1388,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 18-page author Git PDF SHA matched; p1 CC BY 4.0 and authors, p13 Figure 18 and section 5.11 p13–14 reviewed. Complete table and scatter panels with labels, reference line, axes and trace citations retained; caption and neighboring F19 excluded. No figure-specific third-party image credit or license exception identified; cited datasets are inputs to the authors analysis. Simulator counts cache hits and disk accesses; average latency calculated using real-system access latencies, not hardware replay latency measurements. Workload numbers are trace identifiers, not time or requests. Preserve percent axis and 100% OrigCache reference; do not interpret as percent latency reduction or a request distribution. Supplemental outside fixed100."
+    },
+    {
+      "id": "eurosys-2026-ldc-f19",
+      "source_id": "eurosys-2026-ldc",
+      "figure": "F19",
+      "physical_page": 13,
+      "asset": "assets/eurosys-2026-ldc-F19.png",
+      "sha256": "139e3427f6a3dc6d282a4a81eaffc9bcf0c4607b53c3389b6de94be907a1dc07",
+      "width": 900,
+      "height": 576,
+      "crop_box_pdf_points": [
+        408,
+        309,
+        558,
+        405
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 18-page author Git PDF SHA matched; p1 CC BY 4.0 and authors, full p13 Figure 19 and sections 5.11–5.12 p13–14 checked. All three legend entries, all five trace groups, complete axes and labels retained; caption and neighboring F18 excluded. No figure-specific third-party image credit or license exception identified. Same trace-analysis setting: simulated cache hits and disk accesses combined with real-system access latencies to calculate average latency, not hardware trace replay or per-request distribution. CBA-disabled variant never admits remotely accessed objects locally; retain original-system control and workload-dependent ranking. Supplemental outside fixed100."
     }
   ],
   "sources": {

@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、73 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、74 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -930,3 +930,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![LDC F18：真实 trace 的汇总统计和模拟平均时延改善散点](assets/eurosys-2026-ldc-F18.png)
 
 [原文物理 p13](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=13) · [读法](../docs/experimental-figures.md#ldc-f18)。修改：432 dpi 完整图裁切，保留表格、散点、两个面板标签、坐标轴、OrigCache 参考线、图例及数据集引用；排除图注和邻近 F19。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
+
+
+<a id="ldc-f19"></a>
+## LDC F19：保留原系统对照的 CBA 消融
+
+署名：Kiran Hombal、Henry Zhu、Shreesha G. Bhat、Neil Kaushikkar、Ramnatthan Alagappan、Aishwarya Ganesan。*A Logically Disaggregated Cache for Replicated Storage Systems*，EuroSys 2026，DOI 10.1145/3767295.3803608。来源：[18 页精确作者 Git 稿](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf)，Git blob `237975d1776e471c120c094009c3327fb0bd253c`，源 SHA-256 `0c18f5368823618b8bab286120632092092080fc047d8675863add7538c4b01d`。样本外补充，不增加固定样本覆盖。
+
+物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；核对 F19、图注与 §5.11–5.12（物理 p13–14），未见本图第三方图像信用或许可例外。无作者背书含义。
+
+![LDC F19：OrigCache、关闭 CBA 与完整 LDC 的五个 trace 时延比较](assets/eurosys-2026-ldc-F19.png)
+
+[原文物理 p13](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=13) · [读法](../docs/experimental-figures.md#ldc-f19)。修改：432 dpi 完整图裁切，保留全部五组柱、三项图例、横轴编号和完整纵轴单位；排除图注及邻近 F18。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。

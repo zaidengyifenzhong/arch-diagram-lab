@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **73 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **74 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -80,6 +80,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **去掉模块以后，会不会比原系统还差？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F19.png" alt="LDC F19：保留 OrigCache 的 CBA 消融，排名随 trace 改变" width="260">](../experimental/assets/eurosys-2026-ldc-F19.png)<br>[读法](#ldc-f19) · [署名](../experimental/README.md#ldc-f19) | 分组柱保留原系统、消融与完整方案；不是可加总的阶段或逐步累加配置。 |
 | **汇总改善能代表每个工作负载吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F18.png" alt="LDC F18：汇总表与逐 Twitter trace 散点，100% 原基线" width="260">](../experimental/assets/eurosys-2026-ldc-F18.png)<br>[读法](#ldc-f18) · [署名](../experimental/README.md#ldc-f18) | 表给集合概况，散点保留逐 trace 差异；编号不是时间轴，也不是请求分布。 |
 | **没有柱，是零还是没测？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F3.png" alt="LDC F3：路由对照，key-based 只读 miss rate 明确标零" width="260">](../experimental/assets/eurosys-2026-ldc-F3.png)<br>[读法](#ldc-f3) · [署名](../experimental/README.md#ldc-f3) | 以图内 0 和正文确认零值；两面板分别读 CSF 与 miss rate，不把不同指标相加。 |
 | **配置长什么样，结果怎样对应？**<br>[<img src="../experimental/assets/todaes-2026-redon-F3.png" alt="ReDON F3：上方四类编码示意与下方训练测试准确率按列对应" width="260">](../experimental/assets/todaes-2026-redon-F3.png)<br>[读法](#redon-f3) · [署名](../experimental/README.md#redon-f3) | 编码示意和评估数据分层，保留同列关系；图注与高亮名称有冲突。 |
@@ -181,6 +182,7 @@
 | 柱子消失时需要区分零值与缺测 | 零值可显式标 0 并保留图例，缺测或失败另用明确标记；不能仅凭没有柱子判断 | [LDC F3：正文确认的零](#ldc-f3)，不同于 [Fused3S F8 的 OOM](#fused3s-f8) |
 | 预计周转时间跨越小时到年份 | 对数时间轴配同单位参照，并明示资源与速度假设；估计小时不等于实测小时 | [LoopPoint F1：最长区间决定完成时间](#looppoint-f1) |
 | 汇总值可能掩盖逐工作负载差异 | 汇总表旁保留逐项散点与基线；编号只定位对象，不连成时间趋势 | [LDC F18：表与散点](#ldc-f18)，模拟访问计数结合实机访问时延计算 |
+| 消融效果是否依赖工作负载 | 分组柱同时保留原系统、消融与完整方案，显示排名变化；不要仅报跨负载平均收益 | [LDC F19：关闭 CBA 在偏斜只读为主的 trace 上可能更差](#ldc-f19) |
 | 配置的形态示意与同配置下的评估指标 | 示意图与数据图分层、按列对齐；不能把形态点当作测量样本 | [ReDON F3：输入编码与准确率](#redon-f3) |
 | 按公开操作比例生成的混合工作负载 | 分组柱保留绝对吞吐，配置表给组成；生产标签不等于真实 trace 回放 | [HMFS F15：合成比例负载](#hmfs-f15) |
 | 同为时延分解，但各面板带不同单位倍率 | 完整保留轴上的倍率并说明样本口径；分面柱高和刻度数字都不能直接横比 | [CREST F4：100 µs 与 µs](#crest-f4) |
@@ -1552,6 +1554,21 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 **证据口径：** §5.11 说明模拟 OrigCache 与 LDC 的 Twig-kv，统计本地／远端命中和磁盘访问，再结合这些操作的实机时延计算平均时延。这不是对 50 条 trace 的硬件端到端时延实测，也不是 CDF、分位数或重复运行误差。表的 `Max lat improve` 不应改称最大请求时延；正文未在此细化汇总加权方法，不自行补定义。
 
 **数据 → 画法：** 用表保留集合与精确摘要，用未连线的散点展示逐 trace 的差异，并保留原基线。图中有点低于 100% 参考线，不能把汇总收益扩写成每条 trace 都改善；§5.11 的概括与图面应分别读。若要解释缓存覆盖与冗余如何权衡，可先看 [F5 的分析示意](../gallery/papers/eurosys-2026-ldc.md#f5)和 [F6 的估计性能](#ldc-f6)，不将这些不同条件的图逐点配对成验证实验。
+
+<a id="ldc-f19"></a>
+## 原图卡：消融为什么还要保留原系统？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![LDC F19：CBA 消融与原系统的完整对照](../experimental/assets/eurosys-2026-ldc-F19.png)](../experimental/assets/eurosys-2026-ldc-F19.png)
+
+**F19，物理 p13／印刷 p1393，18 页作者 Git 稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#ldc-f19) · [图所在页](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=13) · [§5.11–5.12 方法与解释，p14](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=14)。
+
+横轴为选取的 Twitter trace **8、17、28、26、48**，不是递增负载或时间；纵轴 **Latency (us)** 是平均时延的绝对微秒值，越低越好，不用不同归一化分母。三组柱为 OrigCache、LDC w/o CBA、LDC；关闭 CBA 的版本不将远端访问的对象接纳进本地缓存，并非简单删掉一段可相加的执行耗时。
+
+§5.12 沿用前节的 trace 分析：模拟缓存命中与磁盘访问，再结合实机访问时延计算平均时延。图不是这些 trace 的硬件回放测量，也不给请求分位数或置信区间。正文说明 17／28 是高度偏斜、以读为主的 trace，禁用 CBA 后不能冗余缓存热门对象，可能比 OrigCache 更慢；26／48 不偏斜，增加覆盖更有利。它们是选取的子集，不能把此排序外推到所有工作负载。
+
+**数据 → 画法：** 用分组柱并保留原系统，才能看见“拿掉模块”的代价是否会越过原基线；三根柱不应堆叠，也不能用它们分解出模块的独立运行成本。先看 [F5 的覆盖与冗余示意](../gallery/papers/eurosys-2026-ldc.md#f5)，再看本图的工作负载条件；[F18](#ldc-f18)则展示更大 trace 集合的汇总与逐项差异，不能把它与本图当作重复运行误差。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习
