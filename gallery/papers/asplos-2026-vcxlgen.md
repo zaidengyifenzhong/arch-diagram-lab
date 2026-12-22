@@ -26,6 +26,8 @@ SYNAPSE（MICRO 2026）是另一个控制器合成工作；以下只链接 TUM �
 
 [实验 F15：线程与资源同时扩展时的模拟吞吐](../../docs/experimental-figures.md#vcxlgen-f15)，不同于固定硬件只增加线程。
 
+[实验 F14：固定 8 线程的 YCSB 配比比较](../../docs/experimental-figures.md#vcxlgen-f14)，与 F15 的资源联动扫描分开读。
+
 ## 图号导航
 
 [F3](#f3) · [F4](#f4) · [F6](#f6)

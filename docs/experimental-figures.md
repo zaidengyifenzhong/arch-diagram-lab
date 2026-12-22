@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **64 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **65 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -48,6 +48,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **字母负载标签背后的操作配比是什么？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F14.png" alt="vCXLGen F14：五种 YCSB 配比下三种协议的吞吐，Kops/s" width="260">](../experimental/assets/asplos-2026-vcxlgen-F14.png)<br>[读法](#vcxlgen-f14) · [署名](../experimental/README.md#vcxlgen-f14) | 固定 8 线程、2 集群；就地标出 read/update/insert/RMW，而非把 A 到 F 当连续自变量。 |
 | **线程增加时，硬件资源也跟着变吗？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F15.png" alt="vCXLGen F15：YCSB-A/B 在 1 至 32 线程下的吞吐，单位 Kops/s" width="260">](../experimental/assets/asplos-2026-vcxlgen-F15.png)<br>[读法](#vcxlgen-f15) · [署名](../experimental/README.md#vcxlgen-f15) | 核、L1 与 LLC bank 同步调整；这是 gem5 模拟，不是固定机器只加线程。 |
 | **带宽变化，收益怎样变化？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F15.png" alt="PIPM F15：三档带宽下归一化 IPC" width="260">](../experimental/assets/asplos-2026-pipm-F15.png)<br>[读法](#pipm-f15) · [署名](../experimental/README.md#pipm-f15) | **有限容量离理想缓存还有多远？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F16.png" alt="PIPM F16：三档本地重映射缓存相对无限容量的性能" width="260">](../experimental/assets/asplos-2026-pipm-F16.png)<br>[读法](#pipm-f16) · [署名](../experimental/README.md#pipm-f16) |
 | **副本更多，总缓存也更多吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F9.png" alt="LDC F9：固定每副本缓存比例的 3/5 副本吞吐比较" width="260">](../experimental/assets/eurosys-2026-ldc-F9.png)<br>[读法](#ldc-f9) · [署名](../experimental/README.md#ldc-f9) | 每副本缓存固定为数据集的 20%，不是固定集群缓存总量；柱顶倍率各除以本系统的 3 副本结果。 |
@@ -166,6 +167,7 @@
 | 资源扫描曲线与固定目标值 | 达到同一吞吐要多少资源？曲线与目标线求交 | [LDC F10：缓存容量需求](#ldc-f10) |
 | 加机器，是固定总工作量还是随规模增加数据？ | XTRA 固定每主机数据量，1→8 主机时总数据量增长；HMFS F9(a) 测峰值吞吐，都不能据此读出强缩放加速比。测强缩放应固定总任务量与任务组成，比较完成时间；仅固定数据集不等于固定请求压力，还须交代客户端并发／到达规则 | [XTRA F10：数据随主机增长](#xtra-f10) · [HMFS F9：峰值吞吐与数据规模](#hmfs-f9) |
 | 扩服务器与扩数据集的两组测量 | 是资源扩展还是数据规模？不同横轴分面 | [HMFS F9：两种扩展性](#hmfs-f9) |
+| 固定并发下比较不同操作组合 | 分组柱配就地的操作比例；类别不连成连续趋势，不把不同操作的吞吐倒数当延迟 | [vCXLGen F14：YCSB 配比](#vcxlgen-f14) |
 | 线程扫描同时调整硬件资源 | 按工作负载分面，协议共用轴；必须注明随横轴改变的资源，不能仅凭曲线称固定资源扩展 | [vCXLGen F15：资源随规模调整](#vcxlgen-f15) |
 | 按时延区间分类的事务累积周期 | 分桶贡献而非概率？标明累积量、参照和区间阈值 | [vCXLGen F13：LLC 周期分桶](#vcxlgen-f13) |
 | 层选择的参数量与训练准确率 | 固定配置列对齐两种量纲；同参数预算内找质量差异 | [ReDON F9：调制层选择](#redon-f9) |
@@ -1388,7 +1390,24 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 
 **数据 → 画法：** 同一指标按负载分面、同一面板按协议画多条线，但横轴旁必须交代联动配置。正文明确随线程数调整 cores、L1s 和 LLC banks，曲线在所测 16 线程之后趋平；不能把它描述为固定硬件只加线程，或据此证明固定总工作量的强缩放。图没有拆出平台、锁竞争等因素的独立贡献，不能仅凭趋平区间判定哪个部件成为瓶颈。
 
+固定 8 线程、2 集群的五种操作配比另见 [F14](#vcxlgen-f14)，不要假定本图扫描点与它的资源设置完全相同。
+
 与 [F12 的逐应用归一化运行时间](#vcxlgen-f12)不同，这里读的是同一 KVS 的绝对吞吐与资源扩展条件；原单位、工作负载和参照不能互换。
+
+<a id="vcxlgen-f14"></a>
+## 原图卡：工作负载是类别，怎样让配比直接可见？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![vCXLGen F14：完整五组 YCSB 配比与吞吐柱图](../experimental/assets/asplos-2026-vcxlgen-F14.png)](../experimental/assets/asplos-2026-vcxlgen-F14.png)
+
+**F14，物理 p15，20 页 ASPLOS 2026 作者固定稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#vcxlgen-f14) · [§9.5 与表5，p13](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=13) · [§9.6 方法，p14](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=14) · [图注，p15](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=15)。
+
+横轴 A/B/C/D/F 是五种 YCSB 工作负载，图内分别标明 read/update、纯读、read/insert 和 read/RMW 的比例；纵轴为绝对吞吐 Kops/s，三柱分别为 MOESI、MESI-Br、CXL-Br。图注明确固定 8 线程、2 个集群。这是 gem5 SE／Garnet 的协议模拟，不是实体 CXL 硬件测量或完整 PCIe 传输模型。
+
+**数据 → 画法：** 类别用分组柱，并在组旁解释操作配比，读者才能按同一负载比较协议；A 到 F 不是等距的负载强度，不能连成“压力越大”的趋势。吞吐也不能简单取倒数作操作延迟。
+
+**跨图先核设置：** §9.5 的 [F12 运行时间](#vcxlgen-f12)和 [F13 LLC 累积周期](#vcxlgen-f13)采用所有内存访问指向远端 CXL 内存的条件；§9.6 的 KVS 使用混合内存，允许共享对象驻留远端，其他线程私有数据保持本地。因此不能把这些图的协议差异拼成同一设置下的因果分解。[F15](#vcxlgen-f15)只取 A/B 扫描 1–32 线程，并调整核、L1 与 LLC bank；也不能把它的任意点默认为本图固定配置的重复测量。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

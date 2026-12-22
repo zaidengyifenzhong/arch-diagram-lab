@@ -46,7 +46,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [编译器、语言与中间表示](#experimental-object-编译器、语言与中间表示) | 0／0 | 1／6 | Assassyn: A Unified Abstraction for Architectural Simulation and Implementation · [F17](../docs/experimental-figures.md#assassyn-f17) |
 | [运行时与调度系统](#experimental-object-运行时与调度系统) | 0／0 | 1／4 | Fix: externalizing network I/O in serverless computing · [F7](../docs/experimental-figures.md#fix-f7) |
 | [模拟器与仿真平台](#experimental-object-模拟器与仿真平台) | 0／0 | 1／6 | Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints · [F5](../docs/experimental-figures.md#looppoint-f5) |
-| [RTL验证、生成与修复工具](#experimental-object-rtl验证、生成与修复工具) | 0／0 | 1／4 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-figures.md#vcxlgen-f13) |
+| [RTL验证、生成与修复工具](#experimental-object-rtl验证、生成与修复工具) | 0／0 | 1／5 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-figures.md#vcxlgen-f13) |
 | [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 0／0 | 1／5 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-figures.md#redon-f11) |
 | [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 0／0 | 2／12 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-figures.md#crest-f14) |
 | [文件、存储与缓存软件](#experimental-object-文件、存储与缓存软件) | 0／0 | 2／14 | A Logically Disaggregated Cache for Replicated Storage Systems · [F10](../docs/experimental-figures.md#ldc-f10) |
@@ -183,7 +183,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures**<br>唯一 ID：`asplos-2026-vcxlgen`<br>20-page ASPLOS 2026 author Git manuscript | [F13](../docs/experimental-figures.md#vcxlgen-f13) · [F12](../docs/experimental-figures.md#vcxlgen-f12) · [F11](../docs/experimental-figures.md#vcxlgen-f11) · [F15](../docs/experimental-figures.md#vcxlgen-f15) | [F2](../gallery/papers/asplos-2026-vcxlgen.md#f2) · [F3](../gallery/papers/asplos-2026-vcxlgen.md#f3) · [F4](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [F5](../gallery/papers/asplos-2026-vcxlgen.md#f5) · [F6](../gallery/papers/asplos-2026-vcxlgen.md#f6) · [F8](../gallery/papers/asplos-2026-vcxlgen.md#f8) |
+| **vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures**<br>唯一 ID：`asplos-2026-vcxlgen`<br>20-page ASPLOS 2026 author Git manuscript | [F13](../docs/experimental-figures.md#vcxlgen-f13) · [F12](../docs/experimental-figures.md#vcxlgen-f12) · [F11](../docs/experimental-figures.md#vcxlgen-f11) · [F15](../docs/experimental-figures.md#vcxlgen-f15) · [F14](../docs/experimental-figures.md#vcxlgen-f14) | [F2](../gallery/papers/asplos-2026-vcxlgen.md#f2) · [F3](../gallery/papers/asplos-2026-vcxlgen.md#f3) · [F4](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [F5](../gallery/papers/asplos-2026-vcxlgen.md#f5) · [F6](../gallery/papers/asplos-2026-vcxlgen.md#f6) · [F8](../gallery/papers/asplos-2026-vcxlgen.md#f8) |
 
 <a id="object-操作系统、内存分配与硬件管理层"></a>
 
