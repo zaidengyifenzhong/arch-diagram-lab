@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、87 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、88 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -73,6 +73,7 @@
 | **同一张量为何还需要布局转换？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F5-eaf9a6c1af1ded62.png" alt="StreamTensor F5：同一张量的三种迭代布局与生产消费接口匹配" width="240">](../gallery/papers/micro-2025-streamtensor.md#f5)<br>[StreamTensor F5 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f5) · [读法](#tensor-layout-contract) | 先固定逻辑张量，再比较迭代映射；下一张 F6 展开编译变换。 |
 | **阵列、单元与代码怎样保持对应？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F5-ec7810a7283415a1.png" alt="Assassyn F5：阵列层级与代码映射" width="240">](../gallery/papers/isca-2025-assassyn.md#f5)<br>[F5 · p6 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f5) · [读法](#assassyn-array-mapping) | 先保持端口名，再分开单元内部与实例连接。 |
 | **多来源写回怎样对应仲裁改写？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F8-2caa9b9c001e7371.png" alt="Assassyn F8：共享资源与编译改写" width="240">](../gallery/papers/isca-2025-assassyn.md#f8)<br>[F8 · p7 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f8) · [读法](#assassyn-arbiter-rewrite) | 先标共享资源，再用颜色追踪改写前后的操作数。 |
+| **改变分区，还是改变输入数据？**<br>[<img src="../gallery/assets/micro-2025-quartz-F10-f4845980471b0dcd.png" alt="Quartz F10：相同稀疏矩阵的按行与轮转分区着色对照" width="240">](../gallery/papers/micro-2025-quartz.md#f10)<br>[F10 · p8 · 完整图与署名](../gallery/papers/micro-2025-quartz.md#f10) · [读法](#quartz-partition-colors) | 保留相同非零位置和输入／输出向量，只改变分配着色；分区示意不是物理布局或性能测量。 |
 
 <a id="browse-software"></a>
 ### 软件接口与运行时
@@ -526,6 +527,15 @@ Quartz F3 将 Tile 放在 Chiplet 边界内，并放大显示 PE、Router、Scra
 对照[上方并排原图](#browse-hardware-tool)中的 Assassyn F3：Language Frontend → Compiler Opt. & Rewrite → 两个后端，箭头描述表示变换与生成的产物。图中出现 stage 和模拟器引擎，不代表这些软件步骤是 Quartz 的硬件组件，也不意味着 RTL 运行在模拟器上。
 
 **选图建议：** 想解释计算和存储位于哪里，保留层级边界、组件名称及互连；想解释设计怎样变成可运行的模拟器，另画输入表示、转换步骤与输出。需要说明一次访问先后时，再加有名的事件路径；不要从静态拓扑的距离推算延迟，也不要把芯粒数量直接当作性能证据。
+
+<a id="quartz-partition-colors"></a>
+### 同一输入的两种分配：保持位置，改变颜色
+
+[![Quartz F10：Row-Based 与 Round Robin 分区，保留矩阵及两侧向量](../gallery/assets/micro-2025-quartz-F10-f4845980471b0dcd.png)](../gallery/papers/micro-2025-quartz.md#f10)
+
+*固定样本既有原图 · Courtney Golden、Axel Feldmann、Joel S. Emer、Daniel Sanchez · 同一 MICRO 2025 作者会议排版稿，物理 p8 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/micro-2025-quartz.md#f10) · [原文图页](https://people.csail.mit.edu/emer/media/papers/2020s/2025/2025.10.micro.quartz.pdf#page=8)*
+
+与 F3／F7 的硬件容器不同，F10 固定矩阵 A 的非零位置和两侧向量，左右分别标 Row-Based Partitioning、Round Robin Partitioning。左图同一行的非零格保持同色，右图同一行可出现多种颜色；TraverseEdges 与 UpdateFrontier 保留相同方向。比较分配策略时，这种并排画法能让读者直接看到“输入没变，分配变了”，不必再画两套芯片。这里只按完整图可见标签与对应位置读分区；颜色不是热度、耗时或实测负载，箭头间距不是周期，也不能由这张示意图断言哪种方案更快。
 
 <a id="software-boundaries"></a>
 
@@ -1164,5 +1174,6 @@ F1 比较三种范式，F2 才展开一次工具流程：从 Input Layout 经候
 比较同一加速功能的集成位置时，可像本图一样保留 SAGe HW、Genome Analysis ACC 和 SSD 的名称，只改变所属边界：① SAGe HW 为独立设备；② 嵌入分析加速器；③ 放入 SSD 内部，并展开通道、Flash Ctrl.、Double-Reg. 与内部 DRAM 中的元数据。用分面和外框让读者先判断“放在哪里”，再追数据通路，而不是为每个方案重新发明一套符号。
 
 ①②③ 是替代部署，不是一次请求的三个阶段；外框与箭头不能给出物理距离、带宽、延迟或哪个方案更优。需要解释进入这些设备的数据如何准备，可继续看[同版 F5 的压缩／数据准备流程（p6）](../gallery/papers/hpca-2026-sage.md#f5)；部署图本身不证明性能提升，也不能代替流程图说明操作顺序。
+
 
 [返回硬件资源缩略图](#browse-structure)

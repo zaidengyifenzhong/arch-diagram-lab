@@ -114,6 +114,8 @@
 
 ## F10
 
+[精选对读：保持输入位置、改变分配着色](../../docs/design-figures.md#quartz-partition-colors)；与 [F3 的硬件层级](#f3)、[F7 的部件连接](#f7)区分。
+
 **非实验图 · 行分区与轮转分区对比图**
 
 ![图 10：行分区与轮转分区对比图。原论文 Quartz: A Reconfigurable, Distributed-Memory Accelerator for Sparse Applications，PDF 第 8 页。](../assets/micro-2025-quartz-F10-f4845980471b0dcd.png)
