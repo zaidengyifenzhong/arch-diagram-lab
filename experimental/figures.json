@@ -1369,6 +1369,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Matched exact registered 25-page extended TACO author PDF SHA. Physical p1 CC BY 4.0; full p3 Figure 1/caption and section 2 p5 checked. Full four-series legend, five input groups, log hours axis, error bars and right-side duration guides retained. No figure-specific third-party credit or license exception identified. Estimated simulation time assumes 100 KIPS total speed, infinite simulation resources and longest-region makespan, 8 threads and passive OpenMP wait; not observed wall time or target execution time. Error-bar statistic not specified, no CI/SD claim. Supplemental outside fixed100."
+    },
+    {
+      "id": "eurosys-2026-ldc-f18",
+      "source_id": "eurosys-2026-ldc",
+      "figure": "F18",
+      "physical_page": 13,
+      "asset": "assets/eurosys-2026-ldc-F18.png",
+      "sha256": "e55d981c192288b9420d6a0b4cb4f0ee95e971c5e66733a4466f08e6aa762dc3",
+      "width": 2112,
+      "height": 594,
+      "crop_box_pdf_points": [
+        52,
+        310,
+        404,
+        409
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 18-page author Git PDF SHA matched; p1 CC BY 4.0 and authors, p13 Figure 18 and section 5.11 p13–14 reviewed. Complete table and scatter panels with labels, reference line, axes and trace citations retained; caption and neighboring F19 excluded. No figure-specific third-party image credit or license exception identified; cited datasets are inputs to the authors analysis. Simulator counts cache hits and disk accesses; average latency calculated using real-system access latencies, not hardware replay latency measurements. Workload numbers are trace identifiers, not time or requests. Preserve percent axis and 100% OrigCache reference; do not interpret as percent latency reduction or a request distribution. Supplemental outside fixed100."
     }
   ],
   "sources": {

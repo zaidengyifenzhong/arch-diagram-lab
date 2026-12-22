@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **72 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **73 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -80,6 +80,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **汇总改善能代表每个工作负载吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F18.png" alt="LDC F18：汇总表与逐 Twitter trace 散点，100% 原基线" width="260">](../experimental/assets/eurosys-2026-ldc-F18.png)<br>[读法](#ldc-f18) · [署名](../experimental/README.md#ldc-f18) | 表给集合概况，散点保留逐 trace 差异；编号不是时间轴，也不是请求分布。 |
 | **没有柱，是零还是没测？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F3.png" alt="LDC F3：路由对照，key-based 只读 miss rate 明确标零" width="260">](../experimental/assets/eurosys-2026-ldc-F3.png)<br>[读法](#ldc-f3) · [署名](../experimental/README.md#ldc-f3) | 以图内 0 和正文确认零值；两面板分别读 CSF 与 miss rate，不把不同指标相加。 |
 | **配置长什么样，结果怎样对应？**<br>[<img src="../experimental/assets/todaes-2026-redon-F3.png" alt="ReDON F3：上方四类编码示意与下方训练测试准确率按列对应" width="260">](../experimental/assets/todaes-2026-redon-F3.png)<br>[读法](#redon-f3) · [署名](../experimental/README.md#redon-f3) | 编码示意和评估数据分层，保留同列关系；图注与高亮名称有冲突。 |
 | **都是时延堆叠，单位倍率相同吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F4.png" alt="CREST F4：Motor 已提交事务，TPC-C 轴为 100 us，SmallBank 为 us" width="260">](../experimental/assets/asplos-2026-crest-F4.png)<br>[读法](#crest-f4) · [署名](../experimental/README.md#crest-f4) | 左右是不同负载、不同自变量；先换算单位，不凭柱高跨面板比较。 |
@@ -179,6 +180,7 @@
 | 不同配置各自重新取样后的预测误差 | 逐负载配对并列，注明参照和重新 profiling；不能称作同样本跨配置验证 | [LoopPoint F6：线程配置](#looppoint-f6) |
 | 柱子消失时需要区分零值与缺测 | 零值可显式标 0 并保留图例，缺测或失败另用明确标记；不能仅凭没有柱子判断 | [LDC F3：正文确认的零](#ldc-f3)，不同于 [Fused3S F8 的 OOM](#fused3s-f8) |
 | 预计周转时间跨越小时到年份 | 对数时间轴配同单位参照，并明示资源与速度假设；估计小时不等于实测小时 | [LoopPoint F1：最长区间决定完成时间](#looppoint-f1) |
+| 汇总值可能掩盖逐工作负载差异 | 汇总表旁保留逐项散点与基线；编号只定位对象，不连成时间趋势 | [LDC F18：表与散点](#ldc-f18)，模拟访问计数结合实机访问时延计算 |
 | 配置的形态示意与同配置下的评估指标 | 示意图与数据图分层、按列对齐；不能把形态点当作测量样本 | [ReDON F3：输入编码与准确率](#redon-f3) |
 | 按公开操作比例生成的混合工作负载 | 分组柱保留绝对吞吐，配置表给组成；生产标签不等于真实 trace 回放 | [HMFS F15：合成比例负载](#hmfs-f15) |
 | 同为时延分解，但各面板带不同单位倍率 | 完整保留轴上的倍率并说明样本口径；分面柱高和刻度数字都不能直接横比 | [CREST F4：100 µs 与 µs](#crest-f4) |
@@ -1535,6 +1537,21 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 图注明确这是**预计**仿真时间：8 threads、passive OpenMP wait，假设总仿真速度 **100 KIPS**，并有**无限仿真资源**，因而最长仿真区间决定总体完成时间。它不是目标应用运行时间，也不是部署有限机器后实际等候多久；不能按此图计算实际资源账单。各组柱与误差线覆盖对应套件和输入下的基准，作者称平均结果，但未明确误差线的统计定义，不标作标准差、置信区间或重复运行波动。
 
 **数据 → 画法：** 数量级跨度很大时，可用对数轴与易读的同单位参考线；同时把估算假设写在图旁。需要核对实际仿真加速时另看 [F9](#looppoint-f9)，不能用本图的资源假设替代 F9 的执行条件；[F2 的流程](../gallery/papers/taco-2026-looppoint.md#f2)解释哪里选区间，不证明这些小时数已经实测。
+
+<a id="ldc-f18"></a>
+## 原图卡：跨 trace 的汇总与逐项差异
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![LDC F18：完整汇总表与 Twitter trace 散点](../experimental/assets/eurosys-2026-ldc-F18.png)](../experimental/assets/eurosys-2026-ldc-F18.png)
+
+**F18，物理 p13／印刷 p1393，18 页作者 Git 稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#ldc-f18) · [图与 §5.11，p13](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=13) · [模拟方法，p14](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=14)。
+
+(a) 按 Twitter／Meta／Alibaba 汇总 47／2／1 条 trace，分别列出 `Avg. lat improve`、`Max lat improve` 倍数及 disk access reduction 百分比，三列不是可加总的阶段。(b) 横轴 **Workload Number** 是 Twitter trace 编号，纵轴保留原标 **Latency improvement (%)**；红虚线 OrigCache 在 100%，不是零改善线。每点对应一个工作负载的平均时延比较，不是一次请求；不能把 200% 写成“时延减少 200%”，也不能从编号跨度反推 trace 数量。
+
+**证据口径：** §5.11 说明模拟 OrigCache 与 LDC 的 Twig-kv，统计本地／远端命中和磁盘访问，再结合这些操作的实机时延计算平均时延。这不是对 50 条 trace 的硬件端到端时延实测，也不是 CDF、分位数或重复运行误差。表的 `Max lat improve` 不应改称最大请求时延；正文未在此细化汇总加权方法，不自行补定义。
+
+**数据 → 画法：** 用表保留集合与精确摘要，用未连线的散点展示逐 trace 的差异，并保留原基线。图中有点低于 100% 参考线，不能把汇总收益扩写成每条 trace 都改善；§5.11 的概括与图面应分别读。若要解释缓存覆盖与冗余如何权衡，可先看 [F5 的分析示意](../gallery/papers/eurosys-2026-ldc.md#f5)和 [F6 的估计性能](#ldc-f6)，不将这些不同条件的图逐点配对成验证实验。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习
