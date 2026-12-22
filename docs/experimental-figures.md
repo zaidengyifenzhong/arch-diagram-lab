@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **76 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **77 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -49,6 +49,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **扫描终点能代表峰值吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F11.png" alt="CREST F11：协调者增加时的吞吐曲线，TPC-C 峰值不在终点" width="260">](../experimental/assets/asplos-2026-crest-F11.png)<br>[读法](#crest-f11) · [署名](../experimental/README.md#crest-f11) | 保留完整曲线才能区分终点收益与峰值；三面板同单位但纵轴范围不同。 |
 | **生产名称代表原始 trace 吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F15.png" alt="HMFS F15：按三家生产系统公开操作比例生成合成负载的吞吐" width="260">](../experimental/assets/socc-2025-hmfs-F15.png)<br>[读法](#hmfs-f15) · [署名](../experimental/README.md#hmfs-f15) | 分组柱比较系统；用同页配置表交代操作组成，不能由比例恢复原始到达顺序。 |
 | **曲线最优点是实测选出，还是模型估计？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F6.png" alt="LDC F6：六面板 P_est 曲线及 R_opt，R 按每副本缓存归一" width="260">](../experimental/assets/eurosys-2026-ldc-F6.png)<br>[读法](#ldc-f6) · [署名](../experimental/README.md#ldc-f6) | 实测访问时延是模型输入；不能把估计曲线当逐点实测吞吐或准确性验证。 |
 | **字母负载标签背后的操作配比是什么？**<br>[<img src="../experimental/assets/asplos-2026-vcxlgen-F14.png" alt="vCXLGen F14：五种 YCSB 配比下三种协议的吞吐，Kops/s" width="260">](../experimental/assets/asplos-2026-vcxlgen-F14.png)<br>[读法](#vcxlgen-f14) · [署名](../experimental/README.md#vcxlgen-f14) | 固定 8 线程、2 集群；就地标出 read/update/insert/RMW，而非把 A 到 F 当连续自变量。 |
@@ -209,6 +210,7 @@
 | 跨数量级的单次与整链耗时 | 单位、计时范围相同吗？对数轴＋条件分面 | [Fix F7：调用与编排](#fix-f7) |
 | 同一吞吐数据的绝对量与相对增益 | 要容量预算还是相对提升？保留 Mops/s 柱高，倍数作同组基线标注 | [LDC F8(b)：一套数据，两种读数](#throughput-and-ratio) |
 | 覆盖、吞吐、命中与读写时延 | 中间指标和结果怎样对照？各面板保留分母与条件 | [LDC F8：混合读写](#ldc-f8) |
+| 最多资源是否得到最高结果 | 画完整扫描曲线，不只给终点或最大值；横轴是配置而非时间，回落不单独证明原因 | [CREST F11：峰值与终点](#crest-f11) |
 | 扫描后只保留每项最优结果 | 分组柱必须标明选取规则；要比较达到峰值所需资源，另画扫描曲线，不能将最优柱当固定配置结果 | [HMFS F7：峰值聚合吞吐](#hmfs-f7) · [F8：单客户端平均时延](#hmfs-f8) |
 | 同单位但系统边界不同的参考值 | 分组柱保留原单位，并显式标出本地／分布式条件；不能直接相减归因 | [HMFS F8：平均元数据延迟](#hmfs-f8) |
 | 每个模型候选的训练与测试准确率 | 配对横条避免只显示训练结果；按候选名称对齐不同面板，明示截断坐标 | [ReDON F8：训练／测试](#redon-f8) |
@@ -1603,6 +1605,23 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 §5.1 的默认分布式配置为一个 NUMA 节点上的单元数据服务器、36 个工作线程；Ext4-DAX 在本地 NUMA 节点运行，不涉及网络。每个 mdtest 客户端独占一个超线程、保持一个在途请求，并在自己的目录操作 100 万文件；每项测试运行三次取平均。柱图没有给出三次运行的离散程度，不能据此读出误差区间，也不能把细小或不可辨认的柱当成零。
 
 **数据 → 画法：** 想比较扫描所得的峰值，用分组柱并写明选取规则；想比较达到峰值需要多少并发，应展示客户端数扫描曲线，单靠本图无法回答。对读 [F8](#hmfs-f8)：它用单个客户端测平均操作时延，不能由本图峰值吞吐取倒数得到；[F11](#hmfs-f11)虽有客户端扫描，但测共享目录的争用，不能替本图补出各自峰值配置。
+
+<a id="crest-f11"></a>
+## 原图卡：最多协调者，并不总是最高吞吐
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![CREST F11：完整三面板吞吐扫描](../experimental/assets/asplos-2026-crest-F11.png)](../experimental/assets/asplos-2026-crest-F11.png)
+
+**F11，18 页含 ACM 封面的正式稿，物理 p11／印刷 p520，样本外。** [署名与 CC BY 4.0](../experimental/README.md#crest-f11) · [图与 §8.3](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=11) · [§8.1–8.2 原型与配置](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=10)。
+
+三面板为 TPC-C、SmallBank、YCSB；横轴 **# of coordinators**（图示 24–240）是三台计算节点上的协调者总数，不是机器数或经过时间。纵轴 **Thpt (100 KOPS)** 是各计算节点相加的吞吐，刻度 1 为 10 万次操作／秒，无归一化分母。SmallBank 纵轴到 24，另两图到 8，不能直接按跨面板的曲线高度比较吞吐。
+
+这是五台机器（3 计算、2 内存）、100 Gbps InfiniBand 的实机原型评估，不是模拟或纯模型。默认 TPC-C 为 40 仓库，SmallBank 为 10 万账户、Zipf θ=0.99，YCSB 为 100 万记录、θ=0.99；每种负载每计算节点生成 1000 万事务。§8.3 写每线程两个协调者、每节点线程数从 1 到 40，同时称总协调者从 24 到 240；两种范围的起点不能直接算成一致，此处保留图示范围，不补造线程映射。
+
+**数据 → 画法：** TPC-C 曲线显示吞吐先升后回落，因此“240 协调者时的相对收益”不等于“各自峰值之比”。保留中间点和完整扫描范围，读者才能看到这个区别；若只画峰值柱，还须另交代对应配置。正文将扩展性优势归于字段级并发，曲线本身不能隔离这个原因，也不证明持续运行时的饱和或方差。
+
+同页 [F12](#crest-f12)补平均／P50 时延，[F13](#crest-f13)只在 240 协调者比较尾分位，不能把它当成本图所有横轴点的尾时延。跨论文的 [HMFS F7](#hmfs-f7)则只保留扫描所得峰值，是另一种呈现目的；两篇的操作与系统条件不同，不比较绝对性能。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

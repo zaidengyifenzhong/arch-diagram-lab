@@ -1445,6 +1445,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 14-page author-published SoCC proceedings PDF SHA matched. Physical p1 license and author credit, complete F7 on p8 and sections 5.1–5.3 p8 checked against full-page rendering. Five system legend entries, all six operation groups, complete axes and Op/s unit retained; caption and prose excluded. No figure-specific third-party image credit or license exception identified. Real-system peak aggregate throughput selected by increasing clients up to 360, not a fixed-client comparison or reciprocal of F8 single-client average latency. Default distributed setup one metadata server on one NUMA node, 36 workers; Ext4-DAX local with no network. Each default client has one request in flight and one million files in its own directory; tests run three iterations for average performance. Figure does not show peak-achieving client counts or variability. Supplemental outside fixed100."
+    },
+    {
+      "id": "asplos-2026-crest-f11",
+      "source_id": "asplos-2026-crest",
+      "figure": "F11",
+      "physical_page": 11,
+      "asset": "assets/asplos-2026-crest-F11.png",
+      "sha256": "dc241a083211e4f3a3e730effd494b3a9a4910cc35b58c618fdba978475c1bd7",
+      "width": 1470,
+      "height": 504,
+      "crop_box_pdf_points": [
+        53,
+        73,
+        298,
+        157
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 18-page ACM-cover-plus-article PDF SHA matched. Physical p2 CC BY 4.0, complete Figure 11 p11 / printed p520, sections 8.1–8.3 p10–11 checked. Three complete workload panels, shared legend, all axes and labels retained; neighboring Figures 12/13 and caption excluded. No figure-specific third-party image credit or license exception identified. Real five-machine RDMA prototype testbed, aggregate compute-node throughput, coordinators not physical machines. SmallBank y range differs despite same 100 KOPS unit. Preserve source inconsistency: text says 1–40 threads per node and two coordinators per thread across three nodes while stating total 24–240, matching plotted range; do not silently infer thread-count mapping. Nonmonotonic throughput is not steady-state saturation proof; endpoint gain differs from peak comparison. Supplemental outside fixed100."
     }
   ],
   "sources": {

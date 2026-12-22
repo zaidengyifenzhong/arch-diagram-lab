@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、76 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、77 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -966,3 +966,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![HMFS F7：六种元数据操作的峰值聚合吞吐](assets/socc-2025-hmfs-F7.png)
 
 [原文物理 p8](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=8) · [读法](../docs/experimental-figures.md#hmfs-f7)。修改：432 dpi 完整图裁切，保留五项图例、六种操作、完整纵轴与单位，排除图注和邻近正文。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
+
+
+<a id="crest-f11"></a>
+## CREST F11：保留峰值与扫描终点的区别
+
+署名：Qihan Kang、Mi Zhang、Patrick P. C. Lee、Yongkang Hu。*CREST: High-Performance Contention Resolution for Disaggregated Transactions*，ASPLOS 2026，DOI 10.1145/3779212.3790148。来源：[18 页精确作者 Git 文件](https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf)，Git blob `58431c04f1616ff0ef59373d12551f7a9ad89be0`，源 SHA-256 `8959c95983881113fa914d9ef6afae5b50ad462b15b307d323b755578dd5eb03`。样本外补充，不增加固定样本覆盖。
+
+本版含 ACM 封面，物理 p2 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；核对 F11、图注及 §8.1–8.3（物理 p10–11），未见本图第三方图像信用或许可例外。无作者背书含义。
+
+![CREST F11：三种工作负载的吞吐与协调者数量曲线](assets/asplos-2026-crest-F11.png)
+
+[原文物理 p11](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=11) · [读法](../docs/experimental-figures.md#crest-f11)。修改：432 dpi 完整三面板裁切，保留共享图例、全部轴、单位与分面标签，排除图注和邻近 F12／F13。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
