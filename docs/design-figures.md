@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 39 个案例、70 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 39 个案例、71 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -76,6 +76,7 @@
 | **不同域点一定对应不同数据块吗？**<br>[<img src="../gallery/assets/asplos-2025-fusion-F3-200df24065a82b45.png" alt="Diffuse F3：分块形状、偏移及投影导致的别名分块，保留全部五面板" width="240">](../gallery/papers/asplos-2025-fusion.md#f3)<br>[F3 · p4 · 完整图与署名](../gallery/papers/asplos-2025-fusion.md#f3) · [读法](#domain-to-store) | 对照域点与 store 子区域；不同颜色不保证独立存储，投影可能让域点别名。 |
 | **目标算子的语义和成本怎样交代？**<br>[<img src="../gallery/assets/asplos-2025-chassis-F3-eb49cea66f3cc170.png" alt="Chassis F3：算子类型、approx/link/cost 字段与目标定义" width="240">](../gallery/papers/asplos-2025-chassis.md#f3)<br>[F3 · p5 · 来源与许可](../gallery/papers/asplos-2025-chassis.md#f3) · [读法](#chassis-target-description) | 代码图把接口字段放在一起；cost 数字不能直接当作实测周期或纳秒。 |
 | **数据、引用与待执行调用怎样区分？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F1-3fe29338bdc030bc.png" alt="Fix 图 1，PDF物理第5页：先区分数据 Blob/Tree 与引用它们的 Handle，再读 Object、Ref、Thunk 和 Encode。调用及数据依赖用统一可序列化格式表达；Thunk 表示延迟计算，Strict/Shallow Encode 分别要求以求值结果的 Object/Ref 替换 Thunk。图是表示规则与示例，不是执行时间线。" width="240">](../gallery/papers/eurosys-2026-fix.md#f1)<br>[F1 · p5 · 署名与许可](../gallery/papers/eurosys-2026-fix.md#f1) · [读法](#fix-representation-vocabulary) | 用分区与形状先定义对象词汇，再读同文 F4 的递归依赖。 |
+| **调用交给谁，数据由谁保存？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F6-055dbfa5f1582b84.png" alt="Fix F6：节点边界、共享队列与存储、工作线程及网络工作者" width="240">](../gallery/papers/eurosys-2026-fix.md#f6)<br>[F6 · p7 · 署名与许可](../gallery/papers/eurosys-2026-fix.md#f6) · [读法](#fix-runtime-boundaries) | 软件节点内外分层；线程不是 CPU 核，连接不是耗时轴。 |
 
 
 <a id="browse-state"></a>
@@ -538,7 +539,16 @@ Fix F4 用 TreeRef、选择操作与路径缩短表达递归推进；Strict/Shal
 
 先在图中找 POSIX/C、WASI 和 Fixpoint API 三个接口标注。§4.1.4 说明 Flatware 用 Fixpoint API 实现 WASI 接口，将 Thunk 参数视作 Unix 式文件系统；这是一条软件适配路径，不是芯片资源归属或调用的定时轨迹。图中的 if／fib 也不必经过 CPython 那条路径。
 
-**画法：** 用不同层列出调用方、适配库和运行时，给边界写接口名；需要解释调度与网络工作者时转到[同文 F6](../gallery/papers/eurosys-2026-fix.md#f6)，不要将它们全塞进接口栈。性能证据另看[实验 F8](experimental-figures.md#fix-f8)，不能由层数直接推出耗时或性能收益。
+**画法：** 用不同层列出调用方、适配库和运行时，给边界写接口名；调度与网络工作者另见下方 F6，不要将它们全塞进接口栈。性能证据另看[实验 F8](experimental-figures.md#fix-f8)，不能由层数直接推出耗时或性能收益。
+
+<a id="fix-runtime-boundaries"></a>
+### 从接口分层转到运行时职责
+
+[![Fix F6：Fixpoint 节点内的调度、存储和网络连接](../gallery/assets/eurosys-2026-fix-F6-055dbfa5f1582b84.png)](../gallery/papers/eurosys-2026-fix.md#f6)
+
+*精确作者 Git 稿，物理 p7 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/eurosys-2026-fix.md#f6) · [§4.2.1，物理 p7](https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=7)*
+
+需要解释运行时由谁负责求值时，像 F6 一样先画 Fixpoint node 边界，将共享作业队列、存储与线程内 Scheduler 分开，并给跨节点路径写明 Jobs as Fix Objects；再用 Handles→Data 与 Handles→linked programs 区分数据和程序登记。对照[同文 F1 的表示词汇](#fix-representation-vocabulary)与上方 F5 接口栈：这里是软件职责及连接，不是物理芯片拓扑，不能把每个 Worker Thread 当作一颗核，或由 Send job 箭头读出网络时延。
 
 <a id="cell-conflict"></a>
 ## 13. 字段与事件：新旧值为什么不能混读？
