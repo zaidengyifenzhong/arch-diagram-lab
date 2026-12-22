@@ -13,7 +13,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 <a id="design-by-object"></a>
 ## 按研究对象直达设计精选
 
-精选 90 张既有原图，不是全库 244 条的完整列表，也不新增覆盖。缩略图打开原图页（含来源许可），图号链接进入精选读法；固定样本与样本外逐项标明。
+精选 90 张既有原图，不是全库 245 条的完整列表，也不新增覆盖。缩略图打开原图页（含来源许可），图号链接进入精选读法；固定样本与样本外逐项标明。
 
 | 研究对象／一张精选预览 | 本类全部精选图卡 |
 |---|---|
@@ -234,7 +234,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity**<br>唯一 ID：`todaes-2026-redon`<br>18-page author-hosted ACM TODAES journal manuscript, August 2026; publication fields include placeholders; not the arXiv version | [F11](../docs/experimental-figures.md#redon-f11) · [F9](../docs/experimental-figures.md#redon-f9) · [F4](../docs/experimental-figures.md#redon-f4) · [F8](../docs/experimental-figures.md#redon-f8) · [F10](../docs/experimental-figures.md#redon-f10) · [F3](../docs/experimental-figures.md#redon-f3) | [F2](../gallery/papers/todaes-2026-redon.md#f2) · [F5](../gallery/papers/todaes-2026-redon.md#f5) |
+| **ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity**<br>唯一 ID：`todaes-2026-redon`<br>18-page author-hosted ACM TODAES journal manuscript, August 2026; publication fields include placeholders; not the arXiv version | [F11](../docs/experimental-figures.md#redon-f11) · [F9](../docs/experimental-figures.md#redon-f9) · [F4](../docs/experimental-figures.md#redon-f4) · [F8](../docs/experimental-figures.md#redon-f8) · [F10](../docs/experimental-figures.md#redon-f10) · [F3](../docs/experimental-figures.md#redon-f3) | [F2](../gallery/papers/todaes-2026-redon.md#f2) · [F5](../gallery/papers/todaes-2026-redon.md#f5) · [F13](../gallery/papers/todaes-2026-redon.md#f13) |
 
 <a id="object-内存保护与资源隔离构件"></a>
 

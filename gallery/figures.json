@@ -5415,6 +5415,28 @@
       "attribution": "Jian Weng, Boyang Han, Derui Gao, Ruijie Gao, Wanning Zhang, An Zhong, Ceyu Xu, Jihao Xin, Yangzhixin Luo, Lisa Wu Wills, Marco Canini. Assassyn: A Unified Abstraction for Architectural Simulation and Implementation. ISCA 2025. DOI: https://doi.org/10.1145/3695053.3731004. Source: https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf. Version: 16-page ISCA 2025 PDF in author repository commit 2b510990e04d5a7ba213af6c21049b303869dd56, blob 8623bdf88f94c8b9584042b4c60eb7fd713d5f9c. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; both workflow panels, team icons, annotations, all arrows, panel headings and dashed alignment link retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "Assassyn F1：分别开发性能模型与 RTL，对照统一语言生成模拟器和 RTL 的目标流程。",
       "source_note": "(a) 从 Design Idea & Decisions 分别走向 Performance Modeling 与 RTL Implementation，再用双向箭头表示迭代对齐；(b) 保留设计决策，以 Assassyn Lang. 作为共同输入生成 Simulator 与 RTL Impl.。两排比较的是开发流程与代码组织，人物符号表示团队，不是处理核心；箭头表示实现、生成和迭代关系，不是芯片数据通路或硬件周期。§1（同页）的 Our Goal 将统一、高层接口与模型／RTL 对齐表述为目标；图中的笑脸及 Naturally aligned 标签不是测量结果或等价性证明，实际生成机制另看 F3，评估另看实验 F15/F16。"
+    },
+    {
+      "id": "todaes-2026-redon-F13-de39ca94e106c8f5",
+      "asset": "assets/todaes-2026-redon-F13-de39ca94e106c8f5.png",
+      "paper_id": "todaes-2026-redon",
+      "paper_short": "ReDON · ACM TODAES 2026 · 样本外补充",
+      "paper_title": "ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity",
+      "figure_number": 13,
+      "figure_title": "图 13",
+      "figure_type": "错位、读出与制造误差的三面板模型示意",
+      "category": "非实验图",
+      "pdf_page": 15,
+      "width": 1818,
+      "height": 882,
+      "source_url": "https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=15",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 13 cropped from the exact 18-page author Git journal manuscript and rasterized at 432 dpi; all three schematic panels, frames, direction arrows, waveforms, Designed/Fabricated comparison and bottom labels retained; caption, adjacent Figure 12 and prose excluded; no redrawing or recoloring.",
+      "attribution": "Ziang Yin, Qi Jing, Raktim Sarma, Zhaoran Rena Huang, Yu Yao, and Jiaqi Gu. ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity. ACM TODAES 2026. DOI: https://doi.org/10.1145/3840398. Copyright 2026 held by the owner/author(s). Source: https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf. Version: 18-page author-hosted ACM TODAES journal manuscript, August 2026, Git commit f5836099359bb3f1341c54efbd1751620590049f, blob 783f30764d3fb3da83fd5ed28996beb2ecc22c82; not the arXiv version; publisher-byte identity not asserted. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 13 cropped from the exact 18-page author Git journal manuscript and rasterized at 432 dpi; all three schematic panels, frames, direction arrows, waveforms, Designed/Fabricated comparison and bottom labels retained; caption, adjacent Figure 12 and prose excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "ReDON F13：层间错位、读出噪声、元表面制造误差的三种建模位置。",
+      "source_note": "左面板以平面错位和方向箭头表示水平／垂直偏移；中面板把传感器与输入等系统噪声定位到读出链路，波形是无测量坐标的示意；右面板用 Designed／Fabricated 对照表示元原子尺寸变化与相位响应扰动。正文（物理p14–15）将三者分别建模为随机横向位移、感知光强上的独立同分布高斯噪声、元原子相位上的高斯扰动，用于五层、无 recurrence 的鲁棒性评估。这里画误差来源与注入位置，不是加工实物、训练流程或精度结果；不能从位移箭头长度或波形幅度读出实测误差。图注的示意强度与 Table 3 的评估档位分别保留，不把两者视为同一配置。"
     }
   ],
   "paper_objects": [
@@ -7822,7 +7844,7 @@
       "primary_object": "专用加速器与可重构/存内计算平台",
       "specific_object": "ReDON循环衍射光学神经处理器（样本外补充）",
       "conditional_design_advice": "先对照软件算子与光电执行环节，再区分空间组内与跨层共享；机制图不直接证明性能。",
-      "this_paper_figure_sequence": "F2（物理p4）软件与光电硬件对应 → F5（物理p8）组内与跨层参数共享。",
+      "this_paper_figure_sequence": "F2（物理p4）软件与光电硬件对应 → F5（物理p8）组内与跨层参数共享。 F13（物理p15）区分三种非理想因素及注入位置，结果另在 Table 3，不把示意波形当测量曲线。",
       "source_ambiguity_or_scope": "18页作者发布的ACM TODAES期刊稿，DOI 10.1145/3840398；不是arXiv版，也不是CHORD。样本外补充，不计入固定100篇。仅收F2/F5，实验图不入库。",
       "source_examples": [
         {
@@ -7838,6 +7860,13 @@
             8
           ],
           "url": "https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=8"
+        },
+        {
+          "figure_id": "F13",
+          "pdf_pages": [
+            15
+          ],
+          "url": "https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=15"
         }
       ]
     },
@@ -7894,5 +7923,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的244个非实验图示条目（242个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／61张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录51篇论文的245个非实验图示条目（243个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／62张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

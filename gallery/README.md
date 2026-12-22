@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**51篇 / 244个非实验图示条目（242个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**51篇 / 245个非实验图示条目（243个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -293,9 +293,11 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 
 ## [ReDON · ACM TODAES 2026 · 样本外补充](papers/todaes-2026-redon.md)
 
-专用加速器与可重构/存内计算平台 / ReDON循环衍射光学神经处理器（样本外补充） · F2（p4）、F5（p8）；不计入固定100篇。
+专用加速器与可重构/存内计算平台 / ReDON循环衍射光学神经处理器（样本外补充） · 3张非实验图，范围与页码见论文图卡；不计入固定100篇。
 
 [![ReDON F2 软件与光电硬件对应](assets/todaes-2026-redon-F2-c604ae5143df274d.png)](papers/todaes-2026-redon.md#f2)
+
+[![ReDON F13 三类误差模型](assets/todaes-2026-redon-F13-de39ca94e106c8f5.png)](papers/todaes-2026-redon.md#f13)
 
 ## [PIPM · ASPLOS 2026 · 样本外补充](papers/asplos-2026-pipm.md)
 
