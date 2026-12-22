@@ -72,6 +72,8 @@
 
 ## F11
 
+[精选对读：从 F4 的数据／反馈，到 F11 的缓冲与路由器边界](../../docs/design-figures.md#dice-router-feedback)。
+
 <!-- dice-reading-f11:start -->
 
 回到 [F6](#f6) 核对每个 flit 的组成，再做[封包字节与时间口径练习](../../docs/reading-dicephy-figures.md)。封包字节账不等于吞吐：还须区分反馈、空闲与重传等条件。
