@@ -16,6 +16,8 @@
 
 ## F1
 
+[精选对读：先用 MUX 对比输入表示，再读 F2/F3 的节点与图／序列](../../docs/design-figures.md#trace-input-roles)。
+
 **非实验图 · 节点连线图、模型框图**
 
 ![图 1：节点连线图、模型框图。原论文 TRACE: Learning to Compute on Circuit Graphs，PDF 第 1 页。](../assets/dac-2026-trace-F1-d9b0de97a8a317d7.png)

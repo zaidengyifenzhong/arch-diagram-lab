@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、91 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、92 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -89,6 +89,7 @@
 | **阶段内部职责如何展开，又怎样回到合法布局？**<br>[<img src="../gallery/assets/dac-2026-hypas-F2-8a2ef3073199dfd2.png" alt="HyPAS F2：左侧处理流程与右侧离散、连续阶段职责展开" width="240">](../gallery/papers/dac-2026-hypas.md#f2)<br>[F2 · p2 · 署名与许可](../gallery/papers/dac-2026-hypas.md#f2) · [读法](#hypas-stage-handoff) | 实线箭头表处理顺序，虚线展开阶段职责；不是目标芯片数据通路。 |
 | **三个优化范式怎样共享同一输入输出？**<br>[<img src="../gallery/assets/dac-2026-hypas-F1-7df1a442d4ec7b09.png" alt="HyPAS F1：共享布局输入输出的离散、可微及混合路径" width="240">](../gallery/papers/dac-2026-hypas.md#f1)<br>[F1 · p1 · 署名与许可](../gallery/papers/dac-2026-hypas.md#f1) · [读法](#hypas-paradigm-paths) | 颜色配合编号对齐方法路径，不把方法编号当步骤编号。 |
 | **推理系统：离线生成与运行时切换分开画**<br>[<img src="../gallery/assets/dac-2026-sandwich-F5-bf41e80e4cbcb698.png" alt="推理系统：离线生成与运行时切换分开画" width="240">](../gallery/papers/dac-2026-sandwich.md#f5)<br>[Sandwich F5 · 完整图与署名](../gallery/papers/dac-2026-sandwich.md#f5) · [读法](#serving-plan-runtime) | 离线生成配置与运行时切换各有边界。 |
+| **输入名称相同，表示是否保留了角色？**<br>[<img src="../gallery/assets/dac-2026-trace-F1-d9b0de97a8a317d7.png" alt="TRACE F1：MUX 输入的独立消息聚合，对照算子、输入与位置编码" width="240">](../gallery/papers/dac-2026-trace.md#f1)<br>[F1 · p1 · 来源与许可](../gallery/papers/dac-2026-trace.md#f1) · [读法](#trace-input-roles) | 保留同一最小例子，分别标算子、输入及编码；示意优势不等于准确率验证。 |
 | **剖析工具：记录事件与事后归因分开画**<br>[<img src="../gallery/assets/ipdps2026-uctrace-F2-aca82ef147801b81.png" alt="剖析工具：记录事件与事后归因分开画" width="240">](../gallery/papers/ipdps2026-uctrace.md#f2)<br>[ucTrace F2 · 完整图与署名](../gallery/papers/ipdps2026-uctrace.md#f2) · [读法](#trace-attribution) | 运行时采集与事后日志处理分开；不是网络拓扑。 |
 | **传统程序如何接上运行时？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F5-ddd4b5a650504c29.png" alt="Fix F5：POSIX/C、WASI 与 Fixpoint API 的软件边界" width="240">](../gallery/papers/eurosys-2026-fix.md#f5)<br>[Fix F5 · 完整图与署名](../gallery/papers/eurosys-2026-fix.md#f5) · [读法](#software-boundaries) | 接口层不是物理互连；函数调用示意也不是实测时间线。 |
 | **形式定义怎样落到一个可追踪的例子？**<br>[<img src="../gallery/assets/asplos-2025-fusion-F2-ba5a763eb98908aa.png" alt="Diffuse F2：IR 语法与同色数据分区、Point Tasks 对应" width="240">](../gallery/papers/asplos-2025-fusion.md#f2)<br>[F2 · p3 · 完整图与署名](../gallery/papers/asplos-2025-fusion.md#f2) · [读法](#diffuse-ir-example) | 先用语法表定义对象，再用同色子区域和任务对应解释关系；不是设备放置图。 |
@@ -907,8 +908,17 @@ F4 定位整张网卡，F5 才展开 RIG Unit：外框内分开 Logic Engine、I
 
 [返回状态与事件缩略图](#browse-state)
 
-<a id="circuit-node-roles"></a>
 ## 28. 电路表示：同一节点何时从算子变为中间值？
+
+<a id="trace-input-roles"></a>
+
+[![TRACE F1：同一个 MUX，比较消息聚合与带位置的输入表示](../gallery/assets/dac-2026-trace-F1-d9b0de97a8a317d7.png)](../gallery/papers/dac-2026-trace.md#f1)
+
+*固定样本既有原图 · Ziyang Zheng、Jiaying Zhu、Jingyi Zhou、Qiang Xu · arXiv:2509.21886v3，2026-06-16，8 页作者预印本，物理 p1；不是已确认的 DAC 正式版 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/dac-2026-trace.md#f1) · [同版原文页](https://arxiv.org/pdf/2509.21886v3#page=1)*
+
+上排重复同名 S／A／B 与 MUX，每次突出一条输入边，将三个消息送入标着 Sum、Mean、Max 的 Naïve Aggr.；这是分解消息的画法，不是三段硬件流水。下排仍用这组符号，把橙色 Operator 与蓝色 Input Variable 分开，再加 Positional Encoding 送入 Transformer Encoder。解释“为什么要换表示”时，用同一最小例子、明确角色标签和前后对照，读者才知道改了什么；随后 F2/F3 再展开节点角色与图／序列处理。图中勾叉陈述的是作者的设计动机，不能据此断言模型已学会完整电路功能或精度更高，也不要把编码箭头当成芯片物理连接。
+
+<a id="circuit-node-roles"></a>
 
 [![电路表示：同一节点何时从算子变为中间值？](../gallery/assets/dac-2026-trace-F2-e2992a6a6cc7635d.png)](../gallery/papers/dac-2026-trace.md#f2)
 
