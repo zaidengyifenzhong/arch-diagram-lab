@@ -1179,6 +1179,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 16-page ISCA author Git PDF SHA verified. P1 CC BY 4.0; complete F13 p10, section 6 p9 and section 7 Q4 p11 checked. No third-party image credit or exception at F13. Full eight-design 100-percent stacked plot, func/fifo/sm legend and all labels retained; caption and adjacent F12 excluded, no redrawing/recoloring. Areas estimated by standalone component synthesis and summed; not physical chip measurements or final flattened area, memory modules blackboxed. Supplemental outside fixed100."
+    },
+    {
+      "id": "isca-2025-assassyn-f12",
+      "source_id": "isca-2025-assassyn",
+      "figure": "F12",
+      "physical_page": 10,
+      "asset": "assets/isca-2025-assassyn-F12.png",
+      "sha256": "2b2882057fbc182935ce03aaf290ab71adc727e05aac4f54b5e225a1f03fe9a8",
+      "width": 882,
+      "height": 774,
+      "crop_box_pdf_points": [
+        312,
+        78,
+        459,
+        207
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 16-page ISCA author Git PDF SHA verified. P1 CC BY 4.0; complete F12 p10, section 6 p9 and Q3 pp10-11 checked. No third-party image credit or exception at F12. Both Handcrafted and HLS-generated panels, log2 ticks, axis label, all designs/gmean and clipped-bar 32/20 annotations retained; caption and F13 excluded, no redrawing/recoloring. Performance per normalized synthesis area relative to respective references, not raw speedup or silicon measurement; priority queue and systolic PE performance assumed equal from identical desired II. Supplemental outside fixed100."
     }
   ],
   "sources": {

@@ -14,7 +14,7 @@ F3（物理p3）先看语言、编译与双后端生成工作流；F9（p8）读
 
 版本许可依据：[精确作者仓库版本](https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf)，16页 PDF 首页明确 CC BY 4.0。源 PDF SHA-256：`25f4c9c011703b3bcb557a231860bedb3d9aa4c930fbe0530c7df598e0a66ee2`；git blob：`8623bdf88f94c8b9584042b4c60eb7fd713d5f9c`。PDF不随库分发。
 
-[实验 F13：组件面积组成](../../docs/experimental-figures.md#assassyn-f13)解释 F10 中 FIFO 与事件记账结构的估算成本；单独综合组件之和不等于完整芯片面积。
+[实验 F12：面积归一性能](../../docs/experimental-figures.md#assassyn-f12) · [实验 F13：组件面积组成](../../docs/experimental-figures.md#assassyn-f13)解释 F10 中 FIFO 与事件记账结构的估算成本；单独综合组件之和不等于完整芯片面积。
 
 ## 图号导航
 
