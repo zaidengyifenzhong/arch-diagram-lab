@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 39 个案例、68 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 39 个案例、70 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -60,6 +60,8 @@
 | **内存保护：检查放进哪一级数据通路？**<br>[<img src="../gallery/assets/asplos-2026-naylor-F8-abbb5d79fa7137c6.png" alt="内存保护：检查放进哪一级数据通路？" width="240">](../gallery/papers/asplos-2026-naylor.md#f8)<br>[CHERI-SIMT F8 · 完整图与署名](../gallery/papers/asplos-2026-naylor.md#f8) · [读法](#capability-pipeline) | 沿地址计算找能力检查；共享功能单元单独接出。 |
 | **融合前后，哪些连接改变了？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F1-d25ec9d1420051dd.png" alt="StreamTensor F1：经外存连接、FIFO 流连接及多批数据的重叠调度" width="240">](../gallery/papers/micro-2025-streamtensor.md#f1)<br>[F1 · p1 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f1) · [与接口布局对读](#tensor-layout-contract) | 保留 Kernel0–2 名称追踪连接变化；调度面板另画 Data 0/1/2，不把连线当时间轴。 |
 | **同一张量为何还需要布局转换？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F5-eaf9a6c1af1ded62.png" alt="StreamTensor F5：同一张量的三种迭代布局与生产消费接口匹配" width="240">](../gallery/papers/micro-2025-streamtensor.md#f5)<br>[StreamTensor F5 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f5) · [读法](#tensor-layout-contract) | 先固定逻辑张量，再比较迭代映射；下一张 F6 展开编译变换。 |
+| **阵列、单元与代码怎样保持对应？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F5-ec7810a7283415a1.png" alt="Assassyn F5：阵列层级与代码映射" width="240">](../gallery/papers/isca-2025-assassyn.md#f5)<br>[F5 · p6 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f5) · [读法](#assassyn-array-mapping) | 先保持端口名，再分开单元内部与实例连接。 |
+| **多来源写回怎样对应仲裁改写？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F8-2caa9b9c001e7371.png" alt="Assassyn F8：共享资源与编译改写" width="240">](../gallery/papers/isca-2025-assassyn.md#f8)<br>[F8 · p7 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f8) · [读法](#assassyn-arbiter-rewrite) | 先标共享资源，再用颜色追踪改写前后的操作数。 |
 
 <a id="browse-software"></a>
 ### 软件接口与运行时
@@ -335,7 +337,7 @@ F4 用同一个橙色 VPN=139 贯穿 (a) 地址关系、(b) 分段映射与 (c) 
 
 *已显示原图 · CC BY 4.0 · [完整署名、来源与裁切说明](../gallery/papers/isca-2025-assassyn.md#f10)*
 
-新增 [F8：共享 WB 的硬件路径与仲裁改写](../gallery/papers/isca-2025-assassyn.md#f8)（物理 p7）：用同色操作数和同名阶段对齐三个面板，区分“原始调用可能冲突”与“编译器如何插入仲裁”；它不报告仲裁等待时间。
+
 
 **精确版本：** Assassyn，16 页 ISCA 2025 作者固定 Git 稿，两图均为[物理 p8、§5](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=8)。复用已发布资产，本轮核对两张图片和该页正文；样本外补充，不增加固定样本覆盖。
 
@@ -356,6 +358,26 @@ F9 回答执行顺序，F10 回答实现连接；`wait_until` 为假时 F9 保�
 **换一种软硬件关系对读：** [ReDON F2](#optical-mapping) 将神经算子映到光电器件；这里则比较生成的软件仿真器与 RTL。两例可对照标题和映射标签的画法，不能视作同一种执行实现。
 
 **避免误读：** F9 的两个阶段不是宿主耗时测量；F10 也不是整台目标芯片的完整拓扑。跨图比较应保持同一问题，不能用“细节多／少”直接评判图的优劣。
+
+<a id="assassyn-array-mapping"></a>
+### F5：阵列层级与代码映射
+
+[![Assassyn F5：阵列层级与代码映射](../gallery/assets/isca-2025-assassyn-F5-ec7810a7283415a1.png)](../gallery/papers/isca-2025-assassyn.md#f5)
+
+*复用已发布原图 · 16 页精确作者稿，物理 p6 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/isca-2025-assassyn.md#f5) · [正文 §3.6–3.10，物理 p5–6](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=5)*
+
+以相同的 north／west／east／south 名称把阵列、单个 PE 数据通路、阶段函数与顶层实例连接起来；需要解释重复单元如何由代码生成时，这种分面比只放一张代码截图清楚。数据箭头与局部放大引线各有用途，不是调用耗时；图没有测量吞吐或面积，保留原代码大小写，不把示例当作已执行程序。
+
+<a id="assassyn-arbiter-rewrite"></a>
+### F8：共享资源与编译改写
+
+[![Assassyn F8：共享资源与编译改写](../gallery/assets/isca-2025-assassyn-F8-2caa9b9c001e7371.png)](../gallery/papers/isca-2025-assassyn.md#f8)
+
+*复用已发布原图 · 16 页精确作者稿，物理 p7 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/isca-2025-assassyn.md#f8) · [正文 §4.2，物理 p7](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=7)*
+
+保留 EX／MA／WB 名称，用同色 reg-id/result 对齐硬件路径、原始调用与改写后的操作数槽；虚线边界单独标出 Compiler Rewritten，适合说明工具增加了什么。§4.2 说明两路可能在同周期激活 WB，需仲裁；图中 MA 优先是本例策略，不是通用公平保证，也不能从箭头长度读等待周期。
+
+F5 画多来源输入怎样绑定到各 PE，F8 画多调用者争用同一阶段怎样被改写；二者不是同一电路的前后步骤。回看 [F3 工具总览](#assassyn-target-and-tool)定位这些构造与变换，不把后端流程当作硬件数据通路。
 
 <a id="cache-placement"></a>
 ## 7. 缓存分层：逻辑池与物理落点分开
