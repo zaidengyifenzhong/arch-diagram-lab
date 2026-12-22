@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、85 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、86 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -33,6 +33,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **新增跟踪逻辑落在原处理器的哪里？**<br>[<img src="../gallery/assets/micro-2025-atr-F7-0cc41160a0a87ffa.png" alt="ATR F7：原处理器结构、蓝色修改标记与 Consumer Count 字段放大" width="240">](../gallery/papers/micro-2025-atr.md#f7)<br>[F7 · p6 · 署名与许可](../gallery/papers/micro-2025-atr.md#f7) · [对读](#atr-hardware-modifications) | 保留原结构，颜色只标修改；字段放大和流水阶段不混作时间线。 |
 | **同一加速功能放在不同边界内，怎样并列？**<br>[<img src="../gallery/assets/arxiv-2504.03732v4-sage-F12-92c826d14ac38d59.png" alt="SAGe F12：独立设备、分析加速器内与 SSD 内的三种集成方案" width="240">](../gallery/papers/hpca-2026-sage.md#f12)<br>[F12 · p10 · 署名与许可](../gallery/papers/hpca-2026-sage.md#f12) · [读法](#sage-integration-boundaries) | 用面板与外框表示替代部署；编号不是执行步骤，位置不表示时延。 |
 | **请求分配到哪个设备，设备内部又在哪里计算？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F6-1ef61890f453e99e.png" alt="CHIME F6：GPU–DIMM-PIM系统总览图" width="240">](../gallery/papers/isca-2026-chime.md#f6)<br>[F6 · p6 · 署名与许可](../gallery/papers/isca-2026-chime.md#f6) · [对读](#chime-placement-pipeline) | 请求映射、PCIe 路径与部件放大分别读；不是宿主运行流程。 |
 | **可重构阵列中，哪些对象移动、哪些保持原位？**<br>[<img src="../gallery/assets/dac-2024-qpilot-F2-196d27fc2b2fe887.png" alt="Q-Pilot F2：固定 SLM 原子、可移动 AOD 网格与 Rydberg 范围" width="240">](../gallery/papers/dac-2024-qpilot.md#f2)<br>[F2 · p1 · 署名与许可](../gallery/papers/dac-2024-qpilot.md#f2) · [读法](#qpilot-movable-grid) | 用编号追踪前后位置，图例分开网格、作用范围与有效 CZ；不是连续运动轨迹或时延图。 |
@@ -859,6 +860,18 @@ F4 定位整张网卡，F5 才展开 RIG Unit：外框内分开 Logic Engine、I
 **第一张机制图先回答什么：** 左侧 I1 定义 r1、I2 使用它、I3 再定义 r1；右侧将 Renamed、Consumed/Redefined、Precommitted、Committed 事件与上方 In-use、Unused、Verified-unused 区间对齐。适合先解释“值不再被使用”与“能够确认这一点”之间的区别，而不是立即堆出所有硬件表项。
 
 **下一张才回答在哪里实现：** [F7（物理 p6）](../gallery/papers/micro-2025-atr.md#f7)用 Original Design／ATR Modification 图例，把 Consumer Count、Consumed Tracking 等放回寄存器文件、执行单元及相关结构。F3 是生命周期示意，没有周期刻度；区间长度不是实测延迟、寄存器节省比例或加速比，也不能把 Unused 起点直接当成任意实现都安全的释放点。
+
+<a id="atr-hardware-modifications"></a>
+### 将生命周期概念放回硬件结构
+
+[![ATR F7：蓝色修改标记与寄存器字段放大](../gallery/assets/micro-2025-atr-F7-0cc41160a0a87ffa.png)](../gallery/papers/micro-2025-atr.md#f7)
+
+*同一 14 页 MICRO 2025 作者会议稿，物理 p6 · Yinyuan Zhao、Surim Oh、Mingsheng Xu、Heiner Litz · CC BY 4.0 · [完整署名、来源与裁切说明](../gallery/papers/micro-2025-atr.md#f7) · [同版原文 p6](https://hlitz.github.io/papers/atr.pdf#page=6)*
+
+要交代“原机器改了哪里”，可保留 Register File、Reorder Buffer、Issue Queue 与 Functional Units 的外框，再用 Original Design／ATR Modification 图例区分原结构和新增信息。底部放大把 3-bit Consumer Count 与 64/256-bit Value 并排，蓝色虚线定位 ATR Identify、Consumed Tracking；顶部另列 Renaming 到 Commit 的阶段。放大引线不是额外数据总线，阶段排列也不表示每段各耗一拍；本图没有给出面积、时延或寄存器释放正确性的证明。
+
+先用[上方 F3](#register-lifetime)区分 In-use、Unused、Verified-unused，再到此图找相应硬件位置，不能从字段宽度或块面积推算实现开销。
+
 
 [返回状态与事件缩略图](#browse-state)
 
