@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 39 个案例、66 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 39 个案例、68 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -73,6 +73,7 @@
 | **传统程序如何接上运行时？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F5-ddd4b5a650504c29.png" alt="Fix F5：POSIX/C、WASI 与 Fixpoint API 的软件边界" width="240">](../gallery/papers/eurosys-2026-fix.md#f5)<br>[Fix F5 · 完整图与署名](../gallery/papers/eurosys-2026-fix.md#f5) · [读法](#software-boundaries) | 接口层不是物理互连；函数调用示意也不是实测时间线。 |
 | **不同域点一定对应不同数据块吗？**<br>[<img src="../gallery/assets/asplos-2025-fusion-F3-200df24065a82b45.png" alt="Diffuse F3：分块形状、偏移及投影导致的别名分块，保留全部五面板" width="240">](../gallery/papers/asplos-2025-fusion.md#f3)<br>[F3 · p4 · 完整图与署名](../gallery/papers/asplos-2025-fusion.md#f3) · [读法](#domain-to-store) | 对照域点与 store 子区域；不同颜色不保证独立存储，投影可能让域点别名。 |
 | **目标算子的语义和成本怎样交代？**<br>[<img src="../gallery/assets/asplos-2025-chassis-F3-eb49cea66f3cc170.png" alt="Chassis F3：算子类型、approx/link/cost 字段与目标定义" width="240">](../gallery/papers/asplos-2025-chassis.md#f3)<br>[F3 · p5 · 来源与许可](../gallery/papers/asplos-2025-chassis.md#f3) · [读法](#chassis-target-description) | 代码图把接口字段放在一起；cost 数字不能直接当作实测周期或纳秒。 |
+| **数据、引用与待执行调用怎样区分？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F1-3fe29338bdc030bc.png" alt="Fix 图 1，PDF物理第5页：先区分数据 Blob/Tree 与引用它们的 Handle，再读 Object、Ref、Thunk 和 Encode。调用及数据依赖用统一可序列化格式表达；Thunk 表示延迟计算，Strict/Shallow Encode 分别要求以求值结果的 Object/Ref 替换 Thunk。图是表示规则与示例，不是执行时间线。" width="240">](../gallery/papers/eurosys-2026-fix.md#f1)<br>[F1 · p5 · 署名与许可](../gallery/papers/eurosys-2026-fix.md#f1) · [读法](#fix-representation-vocabulary) | 用分区与形状先定义对象词汇，再读同文 F4 的递归依赖。 |
 
 
 <a id="browse-state"></a>
@@ -99,6 +100,7 @@
 | **一次事务何时进入提交？**<br>[<img src="../gallery/assets/sosp-2026-xtra-F5-f074d5f522d8a5eb.png" alt="XTRA F5：执行、验证与提交跨越主机缓存和CXL目录" width="240">](../gallery/papers/sosp-2026-xtra.md#f5)<br>[XTRA F5 · 完整图与署名](../gallery/papers/sosp-2026-xtra.md#f5) · [三图读法](#xtra-coordination) | F3 先定位资源，F5 展开事务事件；F9 另测工作负载下的结果。 |
 | **公式输出的是最终物理页号吗？**<br>[<img src="../gallery/assets/micro-2025-lvm-F4-119ad67382ce1697.png" alt="LVM F4：同一 VPN 在地址关系、分段模型与树形查找中的对应" width="240">](../gallery/papers/micro-2025-lvm.md#f4)<br>[F4 · p5 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f4) · [与字段图对读](#representation) | 先画一个贯穿多种表示的输入，再区分 PTE 地址和 PTE 内的 PPN。 |
 | **主机怎样连到网络接口？**<br>[<img src="../gallery/assets/micro-2025-cxlnic-F5-a255a4638b7a3451.png" alt="CXL-NIC F5：CXL 控制器、用户设计和 Tx/Rx 边界" width="240">](../gallery/papers/micro-2025-cxlnic.md#f5)<br>[F5 · p6 · 署名与 CC BY-NC-SA 4.0](../gallery/papers/micro-2025-cxlnic.md#f5) · [对读](#cxlnic-structure-polling) | **指针更新后发生哪些消息？**<br>[<img src="../gallery/assets/micro-2025-cxlnic-F6-ea664375c511a518.png" alt="CXL-NIC F6：NC-read 与 CO-read 的尾指针轮询和失效事件" width="240">](../gallery/papers/micro-2025-cxlnic.md#f6)<br>[F6 · p6 · 署名与 CC BY-NC-SA 4.0](../gallery/papers/micro-2025-cxlnic.md#f6) · [对读](#cxlnic-structure-polling) |
+| **怎样在同一事件图上加检测信息？**<br>[<img src="../gallery/assets/asplos-2026-crest-F10-6cfa756fcf68a21d.png" alt="CREST F10：两事务跨执行块逆序，右侧用执行时间戳检测较晚版本。" width="240">](../gallery/papers/asplos-2026-crest.md#f10)<br>[F10 · p8 · 署名与许可](../gallery/papers/asplos-2026-crest.md#f10) · [读法](#crest-order-detection) | 保留泳道和对象，叠加检测字段；时间先后不等于耗时。 |
 
 
 <a id="browse-simulation"></a>
@@ -487,6 +489,15 @@ Quartz F3 将 Tile 放在 Chiplet 边界内，并放大显示 PE、Router、Scra
 
 *新增原图 · EuroSys 2026 精确作者稿，物理 p7 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/eurosys-2026-fix.md#f5)*
 
+<a id="fix-representation-vocabulary"></a>
+### 先定义表示词汇，再展开依赖
+
+[![Fix F1：Data 与 Handle 分区，Object、Ref、Thunk 和 Encode 的表示](../gallery/assets/eurosys-2026-fix-F1-3fe29338bdc030bc.png)](../gallery/papers/eurosys-2026-fix.md#f1)
+
+*物理 p5 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/eurosys-2026-fix.md#f1) · [同版图注与 §3.4](https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=5)*
+
+需要介绍一套数据表示时，先用分区和固定形状区分 Data、可访问的 Object、不可直接访问的 Ref 与延迟计算 Thunk，再用 Strict／Shallow 标明求值结果的表示；这些是语义类别，不是内存字节布局或执行阶段。接着看下方 F4 怎样用这套词汇表达递归依赖，不从图中对象的左右排列推断调用时间。
+
 <a id="dependency-vs-order"></a>
 ### 依赖表示与执行先后：先看箭头连的是什么
 
@@ -559,7 +570,13 @@ Fix F4 用 TreeRef、选择操作与路径缩短表达递归推进；Strict/Shal
 
 先看新增 [F8：本地缓存与远端取入完整原图](../gallery/papers/asplos-2026-crest.md#f8)（物理 p7），确定执行所用版本驻留在哪里；F9 再展开等待与执行块重叠。
 
-再看 [F10：跨块逆序与时间戳检测原图](../gallery/papers/asplos-2026-crest.md#f10)（物理 p8）：块内互斥并不自动保证跨块次序；保留同名对象和泳道，另加检测标记，不把时间戳读作实测耗时。
+<a id="crest-order-detection"></a>
+
+[![CREST F10：同一跨块逆序事件，加上执行时间戳检测](../gallery/assets/asplos-2026-crest-F10-6cfa756fcf68a21d.png)](../gallery/papers/asplos-2026-crest.md#f10)
+
+*物理 p8 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/asplos-2026-crest.md#f10) · [同版 §5.2](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=8)*
+
+F9 画出块重叠后，F10 用同名事务、对象和泳道保留最小逆序情形，右侧只叠加执行时间戳与红框，让读者看见检测依据 `TS(B)=t2 > t1`。正文规定检测后中止而非修复顺序；Time Order 是先后，时间戳不是提交时间或墙钟，图也不给出冲突频率。
 
 **可借鉴：** 左侧把代码依赖对应到 Block1/Block2，右侧保持 Txn1/Txn2 两条泳道，对照阻塞与重叠；比只列执行阶段更容易看出谁能先继续。[同文 F5 概览](../gallery/papers/asplos-2026-crest.md#f5)定位协调器与远端记录，本图才展开本地执行事件。
 
