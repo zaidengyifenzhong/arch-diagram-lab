@@ -26,6 +26,8 @@
 
 ## F2
 
+[精选对读：形式定义怎样对应同色数据区域与 Point Tasks](../../docs/design-figures.md#diffuse-ir-example)，再看 [F3 分块映射](#f3)；不将展开关系当成设备放置或时间顺序。
+
 **非实验图 · 中间表示与数据模型**
 
 ![图 2：中间表示与数据模型。原论文 Composing Distributed Computations Through Task and Kernel Fusion，PDF 第 3 页。](../assets/asplos-2025-fusion-F2-ba5a763eb98908aa.png)
