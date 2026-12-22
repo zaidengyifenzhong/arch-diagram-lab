@@ -19,7 +19,7 @@ SUPPLEMENTAL_LINKS = {
 # associations only, not additions to catalog/papers.json or coverage totals.
 EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'todaes-2026-redon': '专用加速器与可重构/存内计算平台',
-    'isca-2025-assassyn': '模拟器与仿真平台',
+    'isca-2025-assassyn': '编译器、语言与中间表示',
     'asplos-2026-vcxlgen': 'RTL验证、生成与修复工具',
     'taco-2026-looppoint': '模拟器与仿真平台',
     'asplos-2026-pipm': '缓存、地址转换与DRAM系统',
