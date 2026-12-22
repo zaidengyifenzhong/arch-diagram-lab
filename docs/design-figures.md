@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 40 个案例、77 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 40 个案例、79 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -33,6 +33,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **配对连接与共享池怎样并排交代？**<br>[<img src="../gallery/assets/asplos-2026-cxlmodel-F4-91b77ebbe8e73c88.png" alt="CXL0 F4：Host-Device Pairing 与 Memory Pool 两种组织" width="240">](../gallery/papers/asplos-2026-cxlmodel.md#f4)<br>[F4 · p9 · 署名与许可](../gallery/papers/asplos-2026-cxlmodel.md#f4) · [读法](#cxl-topology-contrast) | 保留相同 Host／Cache 标记，以协议标签区分连接；不是访问时间线。 |
 | **局部单元怎样同时交代主机、内存与网络出口？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F5-b1f5b94d3f5b8955.png" alt="NetSparse F5：RIG 单元内部缓冲、逻辑引擎与主机、内存、网络接口" width="240">](../gallery/papers/micro-2025-netsparse.md#f5)<br>[F5 · p6 · 署名与许可](../gallery/papers/micro-2025-netsparse.md#f5) · [读法](#netsparse-rig-ports) | 保留单元外框，让内部状态与外部收发接口分别可见。 |
 | **硬件共享层次怎样变成可搜索配置？**<br>[<img src="../gallery/assets/dac-2026-sandwich-F6-3795d05b686a339c.png" alt="Sandwich F6：资源层次、TopoTree 变换与配置解释双面板" width="240">](../gallery/papers/dac-2026-sandwich.md#f6)<br>[F6 · p5 · 署名与许可](../gallery/papers/dac-2026-sandwich.md#f6) · [读法](#sandwich-resource-tree) | 树边是共享层次；Group／Remove 改变搜索表示与用核方案，不改造芯片。 |
 | **本地执行用哪个版本，何时跨节点取入？**<br>[<img src="../gallery/assets/asplos-2026-crest-F8-772f5d07f35be051.png" alt="CREST F8：CN 本地记录缓存、MN 远端记录与执行区域" width="240">](../gallery/papers/asplos-2026-crest.md#f8)<br>[F8 · p7 · 署名与许可](../gallery/papers/asplos-2026-crest.md#f8) · [读法](#crest-local-remote) | 先画存放边界，再展开执行块；取入箭头不是每次请求的必经路径。 |
@@ -92,6 +93,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **位段怎样控制存储段的选择？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F9-6ed90615dabc0ae4.png" alt="NetSparse F9：Property index 位段、Segment Selector、模式与段使能" width="240">](../gallery/papers/micro-2025-netsparse.md#f9)<br>[F9 · p9 · 署名与许可](../gallery/papers/micro-2025-netsparse.md#f9) · [读法](#netsparse-segment-selection) | 用字段切分、选择逻辑和存储阵列三层交代映射，不给箭头虚构周期。 |
 | **谁必须等谁？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F4-59777761ef8bdad6.png" alt="vCXLGen F4：参与者泳道、消息名称与先后关系" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f4)<br>[vCXLGen F4 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [读法](#protocol) | **一个表项到底存什么？**<br>[<img src="../gallery/assets/micro-2025-lvm-F8-78b813d9e61ee061.png" alt="LVM F8：可见字段与位宽，不是完整存储预算" width="240">](../gallery/papers/micro-2025-lvm.md#f8)<br>[LVM F8 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f8) · [读法](#representation) |
 | **字段如何用于跨cell一致性检查？**<br>[<img src="../gallery/assets/asplos-2026-crest-F7-fed5dc9c4c6aac98.png" alt="CREST F7：新旧值混合的冲突与记录头、cell 快照检查" width="240">](../gallery/papers/asplos-2026-crest.md#f7)<br>[CREST F7 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f7) · [读法](#cell-conflict) | **检查所需状态存在哪里？**<br>[<img src="../gallery/assets/asplos-2026-crest-F6-076281c78a2ca002.png" alt="CREST F6：记录头汇集锁与 epoch，cell 保留版本和值" width="240">](../gallery/papers/asplos-2026-crest.md#f6)<br>[CREST F6 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f6) · [与 F7 对读](#cell-conflict) |
 | **同一请求有哪些状态分支？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F6-098feee83088faff.png" alt="vCXLGen F6：从同一初态与 GetM 请求展开不同消息和状态分支" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f6)<br>[vCXLGen F6 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f6) · [读法](#protocol) | **何时真的移动一条缓存线？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F9-1fae487e6e262bc9.png" alt="PIPM F9：目录状态、内存位与条件化缓存线迁移" width="240">](../gallery/papers/asplos-2026-pipm.md#f9)<br>[PIPM F9 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f9) · [读法](#pipm-resource-events) |
@@ -813,6 +815,15 @@ F4 定位整张网卡，F5 才展开 RIG Unit：外框内分开 Logic Engine、I
 
 [返回硬件缩略图](#browse-structure)
 
+<a id="netsparse-segment-selection"></a>
+### 字段、选择逻辑与存储段分层画
+
+[![NetSparse F9：分段属性缓存结构](../gallery/assets/micro-2025-netsparse-F9-6ed90615dabc0ae4.png)](../gallery/papers/micro-2025-netsparse.md#f9)
+
+*固定样本既有原图 · MICRO 2025 作者 17 页会议排版稿，物理 p9 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/micro-2025-netsparse.md#f9) · [原文页](https://gergerog.github.io/files/micro25-3.pdf#page=9)*
+
+要解释可变粒度的存储组织，可借鉴 F9 的三层排列：顶层把 Property idx 拆成 Tag／Segment／Set bits，中层让 Segment bits 与 Mode 接入 Segment Selector，下层将 Enable 连到各段，再汇到 Property 输出。这样读者能分别找到字段、选择条件和被选择的数据，而不把位字段本身当作一个存储块。图中 16B–512B 标在 Mode 旁，不是延迟；箭头不给出访问周期、冲突策略或命中率。对照[同文 F5 的单元接口](#netsparse-rig-ports)，本图关注存储内部选择，不是另一次请求的事件顺序。
+
 <a id="tensor-layout-contract"></a>
 ## 26. 编译表示：同一张量不等于同一流接口
 
@@ -888,6 +899,15 @@ F1 的远程位置示例中，LFlush 保证传播至所属机器的缓存，RFlu
 </details>
 
 [返回缩略图](#browse-state)
+
+<a id="cxl-topology-contrast"></a>
+### 先比连接组织，再读操作语义
+
+[![CXL0 F4：主机设备配对与内存池组织对比](../gallery/assets/asplos-2026-cxlmodel-F4-91b77ebbe8e73c88.png)](../gallery/papers/asplos-2026-cxlmodel.md#f4)
+
+*固定样本既有原图 · ASPLOS 2026 精确冻结作者会议排版稿，物理 p9 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/asplos-2026-cxlmodel.md#f4) · [原文页](https://www.cs.tau.ac.il/~orilahav/papers/asplos26.pdf#page=9)*
+
+比较系统组织时，像 F4 一样保留 Host／Cache 的相同图形，让 (a) 的 Host—Device 配对与 (b) 的 Host₁…Hostₙ 内存池并排：前者分别写 CXL.mem、CXL.cache，后者在共享连接上标 CXL.mem，并用 OR 明示备选组织。适合先回答“哪些端点连在一起”，再转[上方 F1 的 store／flush 语义](#store-flush-semantics)回答操作保证；两张图不能互相替代。F4 不是物理版图或访问时序，不能由连线长度、缓存框大小推出带宽、延迟或持久化保证。
 
 <a id="serving-plan-runtime"></a>
 ## 31. 推理系统：离线生成与运行时切换分开画
