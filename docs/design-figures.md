@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 39 个案例、72 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 40 个案例、74 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -53,6 +53,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **调用怎样改写为 FIFO 与事件订阅？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F7-93b62c9d8ab8083d.png" alt="Assassyn F7：inc/adder 的等待、bind 与 FIFO 降低五面板" width="240">](../gallery/papers/isca-2025-assassyn.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2025-assassyn.md#f7) · [读法](#assassyn-call-lowering) | 变换箭头标出编译动作；不是消息顺序或硬件连线。 |
 | **数据与反馈走哪条路？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F4-25eb5384717827f2.png" alt="DICE PHY F4：正向数据通路与反向 ACK/NACK" width="240">](../gallery/papers/isca-2026-dicephy.md#f4)<br>[DICE PHY F4 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f4) · [读法](#pipeline) | **软件算子怎样落到光电器件？**<br>[<img src="../gallery/assets/todaes-2026-redon-F2-c604ae5143df274d.png" alt="ReDON F2：软件模型与光学传播、传感、电子调制的对应" width="240">](../gallery/papers/todaes-2026-redon.md#f2)<br>[ReDON F2 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f2) · [读法](#optical-mapping) |
 | **同一行由几个线程块负责？**<br>[<img src="../gallery/assets/ics-2025-fused3s-F2-7e2e1166c3d4aee1.png" alt="Fused3S F2：node-parallel 与 edge-parallel 数据归属" width="240">](../gallery/papers/ics-2025-fused3s.md#f2)<br>[Fused3S F2 · 完整图与署名](../gallery/papers/ics-2025-fused3s.md#f2) · [读法](#thread-block-ownership) | **逻辑状态怎样装入宿主寄存器？**<br>[<img src="../gallery/assets/ipdps2026-vla-quantum-F4-43f0b9e0fd3d6e69.png" alt="VLA Quantum F4：交错复数状态向量从内存拆到 v0/v1" width="240">](../gallery/papers/ipdps2026-vla-quantum.md#f4)<br>[VLA Quantum F4 · 完整图与署名](../gallery/papers/ipdps2026-vla-quantum.md#f4) · [读法](#vector-register-mapping) |
 | **等待怎样变成执行块重叠？**<br>[<img src="../gallery/assets/asplos-2026-crest-F9-f4e21793853d19ca.png" alt="CREST F9：键依赖、等待与事务执行块重叠" width="240">](../gallery/papers/asplos-2026-crest.md#f9)<br>[CREST F9 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f9) · [读法](#transaction-block-overlap) | **依赖声明能当作执行时间线吗？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F4-410a92b0d6dabeda.png" alt="Fix F4：目录引用与递归调用的立即及后续依赖" width="240">](../gallery/papers/eurosys-2026-fix.md#f4)<br>[Fix F4 · 完整图与署名](../gallery/papers/eurosys-2026-fix.md#f4) · [与 CREST F9 对读](#dependency-vs-order) |
@@ -71,6 +72,7 @@
 
 | 原图 | 读图边界 |
 |---|---|
+| **三个优化范式怎样共享同一输入输出？**<br>[<img src="../gallery/assets/dac-2026-hypas-F1-7df1a442d4ec7b09.png" alt="HyPAS F1：共享布局输入输出的离散、可微及混合路径" width="240">](../gallery/papers/dac-2026-hypas.md#f1)<br>[F1 · p1 · 署名与许可](../gallery/papers/dac-2026-hypas.md#f1) · [读法](#hypas-paradigm-paths) | 颜色配合编号对齐方法路径，不把方法编号当步骤编号。 |
 | **推理系统：离线生成与运行时切换分开画**<br>[<img src="../gallery/assets/dac-2026-sandwich-F5-bf41e80e4cbcb698.png" alt="推理系统：离线生成与运行时切换分开画" width="240">](../gallery/papers/dac-2026-sandwich.md#f5)<br>[Sandwich F5 · 完整图与署名](../gallery/papers/dac-2026-sandwich.md#f5) · [读法](#serving-plan-runtime) | 离线生成配置与运行时切换各有边界。 |
 | **剖析工具：记录事件与事后归因分开画**<br>[<img src="../gallery/assets/ipdps2026-uctrace-F2-aca82ef147801b81.png" alt="剖析工具：记录事件与事后归因分开画" width="240">](../gallery/papers/ipdps2026-uctrace.md#f2)<br>[ucTrace F2 · 完整图与署名](../gallery/papers/ipdps2026-uctrace.md#f2) · [读法](#trace-attribution) | 运行时采集与事后日志处理分开；不是网络拓扑。 |
 | **传统程序如何接上运行时？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F5-ddd4b5a650504c29.png" alt="Fix F5：POSIX/C、WASI 与 Fixpoint API 的软件边界" width="240">](../gallery/papers/eurosys-2026-fix.md#f5)<br>[Fix F5 · 完整图与署名](../gallery/papers/eurosys-2026-fix.md#f5) · [读法](#software-boundaries) | 接口层不是物理互连；函数调用示意也不是实测时间线。 |
@@ -369,6 +371,15 @@ F9 回答执行顺序，F10 回答实现连接；`wait_until` 为假时 F9 保�
 *复用已发布原图 · 16 页精确作者稿，物理 p6 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/isca-2025-assassyn.md#f5) · [正文 §3.6–3.10，物理 p5–6](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=5)*
 
 以相同的 north／west／east／south 名称把阵列、单个 PE 数据通路、阶段函数与顶层实例连接起来；需要解释重复单元如何由代码生成时，这种分面比只放一张代码截图清楚。数据箭头与局部放大引线各有用途，不是调用耗时；图没有测量吞吐或面积，保留原代码大小写，不把示例当作已执行程序。
+
+<a id="assassyn-call-lowering"></a>
+### 同一小例子，逐步显露隐藏的实现
+
+[![Assassyn F7：阶段调用到 FIFO 与事件订阅的编译变换](../gallery/assets/isca-2025-assassyn-F7-93b62c9d8ab8083d.png)](../gallery/papers/isca-2025-assassyn.md#f7)
+
+*16 页 ISCA 2025 作者 Git 稿，物理 p7 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/isca-2025-assassyn.md#f7) · [§4.2–4.3](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=7)*
+
+需要解释抽象如何落到实现时，像 F7 一样固定 inc/adder 例子，左右分开消费者的有效性等待与 FIFO pop、生产者的 bind 与 FIFO push／subscribe；在粗箭头上写 transform／lower，并保留省略注记。箭头表示编译改写，不是硬件连线、运行时消息或每步一个周期；(b.2) 的 `wait_until omitted` 也不表示等待被取消。对照 [F5 的阵列及阶段映射](#assassyn-array-mapping)，本图展开隐藏的实现动作；下方 F8 则针对多个调用者增加仲裁，不是这一例子的下一时刻。
 
 <a id="assassyn-arbiter-rewrite"></a>
 ### F8：共享资源与编译改写
@@ -989,3 +1000,15 @@ F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与�
 解释任务域如何对应数据区域时，保留本图的 Domain、shape、offset、proj 和全部面板，而不只用颜色表示“分好了”：(a) 一个域点对应 2×2 元素；(b) 改为整行分块；(c) 用偏移定位内部单元。(d) 明标 Aliased blocking，投影 `p → (p[0],)` 忽略第二坐标，因此 `(0,0)` 与 `(0,1)` 对应同一子区域；(e) 的边界公式让这个多对一关系可核算。它描述 store 内的逻辑区域，不给出物理地址、设备放置或复制次数，也不能由色块面积读出通信成本。需要先认 store、partition 和 point task 时，可对照[同版 F2](../gallery/papers/asplos-2025-fusion.md#f2)。
 
 [返回软件接口缩略图](#browse-software)
+
+
+<a id="hypas-paradigm-paths"></a>
+## 40. 方法对照：共享输入输出，按路径区分范式
+
+[![HyPAS F1：离散、可微与混合优化范式](../gallery/assets/dac-2026-hypas-F1-7df1a442d4ec7b09.png)](../gallery/papers/dac-2026-hypas.md#f1)
+
+*7 页 DAC 2026 作者 Git 稿，物理 p1 · 样本外 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/dac-2026-hypas.md#f1) · [同版引言](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=1)*
+
+开篇要对照方法组成时，像 F1 一样共用 Input／Output Layout，将离散优化与可微细化画成两个阶段，再用颜色加 ①②③ 标明只离散、只可微、混合三条方法路径。编号表示范式，不是三次执行的先后；下方连线表示优化流程，上方 Sizing/Buffering 与 Cell Relocation 交代问题范围，都不是芯片互连。
+
+图示不证明混合方法更快、收敛或结果总是更优；具体阶段交接继续看[同文 F2 完整机制图](../gallery/papers/dac-2026-hypas.md#f2)，工具耗时另看[实验 F5](experimental-figures.md#hypas-f5)，不要将布局示意里的门尺寸当作测得的数据点。
