@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、75 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、76 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -954,3 +954,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![LDC F2：五种系统在五类 YCSB 工作负载下的缓存相似度](assets/eurosys-2026-ldc-F2.png)
 
 [原文物理 p4](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=4) · [读法](../docs/experimental-figures.md#ldc-f2)。修改：432 dpi 完整图裁切，保留五项图例、全部工作负载标签、纵轴和图注，排除邻近 F3。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
+
+
+<a id="hmfs-f7"></a>
+## HMFS F7：扫描客户端数后选取的峰值吞吐
+
+署名：Wenhao Lv、Hao Guo、Qing Wang、Youyou Lu、Jiwu Shu。*Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing*，SoCC 2025，DOI 10.1145/3772052.3772237。来源：[14 页精确作者发布正式稿](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf)，Git blob `a49547cfe340c49fc6ad139a4c152bf3d96ab138`，源 SHA-256 `8ad56c6daa64712f821649fb456ac6c4a371aa8b83dceb910f5112a9b96260b5`。样本外补充，不增加固定样本覆盖。
+
+物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；核对 F7、图注与 §5.1–5.3（物理 p8），未见本图第三方图像信用或许可例外。无作者背书含义。
+
+![HMFS F7：六种元数据操作的峰值聚合吞吐](assets/socc-2025-hmfs-F7.png)
+
+[原文物理 p8](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=8) · [读法](../docs/experimental-figures.md#hmfs-f7)。修改：432 dpi 完整图裁切，保留五项图例、六种操作、完整纵轴与单位，排除图注和邻近正文。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。

@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **75 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **76 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -107,6 +107,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **柱顶是同一并发，还是各自峰值？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F7.png" alt="HMFS F7：扫描客户端数后选最高聚合吞吐，未显示达到峰值的并发" width="260">](../experimental/assets/socc-2025-hmfs-F7.png)<br>[读法](#hmfs-f7) · [署名](../experimental/README.md#hmfs-f7) | 峰值柱比较本次扫描内的最高吞吐；并发需求仍须看扫描曲线，不能取倒数当 F8 单客户端时延。 |
 | **有小时单位，就是真实跑了这么久吗？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F1.png" alt="LoopPoint F1：100 KIPS、无限资源假设下的预计仿真时间" width="260">](../experimental/assets/taco-2026-looppoint-F1.png)<br>[读法](#looppoint-f1) · [署名](../experimental/README.md#looppoint-f1) | 对数轴展示数量级，先写出速度与资源假设；右侧时间参照不是第二个性能指标。 |
 | **性能除以面积后，还能叫加速比吗？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F12.png" alt="Assassyn F12：两类参考实现的面积归一性能比，保留 32 和 20 标注" width="260">](../experimental/assets/isca-2025-assassyn-F12.png)<br>[读法](#assassyn-f12) · [署名](../experimental/README.md#assassyn-f12) | 复合指标按每个设计自己的参考实现归一，不能直接读作耗时减少倍数。 |
 | **组件比例的分母来自怎样的面积估计？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F13.png" alt="Assassyn F13：八个设计的功能、FIFO 与状态机面积百分比" width="260">](../experimental/assets/isca-2025-assassyn-F13.png)<br>[读法](#assassyn-f13) · [署名](../experimental/README.md#assassyn-f13) | 单独综合后相加，不能当作整体优化后的实物芯片面积。 |
@@ -208,6 +209,7 @@
 | 跨数量级的单次与整链耗时 | 单位、计时范围相同吗？对数轴＋条件分面 | [Fix F7：调用与编排](#fix-f7) |
 | 同一吞吐数据的绝对量与相对增益 | 要容量预算还是相对提升？保留 Mops/s 柱高，倍数作同组基线标注 | [LDC F8(b)：一套数据，两种读数](#throughput-and-ratio) |
 | 覆盖、吞吐、命中与读写时延 | 中间指标和结果怎样对照？各面板保留分母与条件 | [LDC F8：混合读写](#ldc-f8) |
+| 扫描后只保留每项最优结果 | 分组柱必须标明选取规则；要比较达到峰值所需资源，另画扫描曲线，不能将最优柱当固定配置结果 | [HMFS F7：峰值聚合吞吐](#hmfs-f7) · [F8：单客户端平均时延](#hmfs-f8) |
 | 同单位但系统边界不同的参考值 | 分组柱保留原单位，并显式标出本地／分布式条件；不能直接相减归因 | [HMFS F8：平均元数据延迟](#hmfs-f8) |
 | 每个模型候选的训练与测试准确率 | 配对横条避免只显示训练结果；按候选名称对齐不同面板，明示截断坐标 | [ReDON F8：训练／测试](#redon-f8) |
 | 每个工作负载的模型与参考结果，以及一个汇总值 | 保留逐项配对，检查偏差是否相互抵消；面板换指标须另标单位 | [Assassyn F15：IPC 与几何均值](#assassyn-f15) |
@@ -1586,6 +1588,21 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 §2.2 测量这些系统的缓存内容，SplinterDB 是作者加上 Raft 的复制版本；不是 LDC 的模拟收益曲线。共同设置为三个副本、每副本缓存占数据集 **33.3%**、24-byte 键和 1KB 值。但 Table 1 的缓存粒度不同：前三者按页、HBase 按块、Cassandra 按行；路由与写入行为也不同。正文对 Cassandra 只测 row cache，写入走 OS page cache 并使行缓存失效。因此不能把某根较低的柱归因于唯一机制，或据此断言该系统更快。
 
 **数据 → 画法：** 比较多个系统在离散工作负载下的同一指标，用分组柱和贯穿各组的固定图例；将共同预算与关键配置差异放在图旁，配置细节交给表。需要隔离路由策略时再看 [F3 的 random／key-based 对照](#ldc-f3)，不能把它当本图五个系统的性能验证。
+
+<a id="hmfs-f7"></a>
+## 原图卡：峰值柱图省略了哪个配置维度？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![HMFS F7：五种文件系统的峰值元数据吞吐](../experimental/assets/socc-2025-hmfs-F7.png)](../experimental/assets/socc-2025-hmfs-F7.png)
+
+**F7，14 页 SoCC 2025 作者发布正式稿，物理 p8，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hmfs-f7) · [图、§5.1 设置与 §5.2–5.3](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=8)。
+
+横轴为 **Create、Stat、Delete、Mkdir、Statdir、Rmdir** 六类操作，纵轴 **Throughput (Op/s)** 为每秒操作数，M 表示百万；五种颜色／纹理对应五个系统，不是同一次请求的可加总阶段。这里是实机评估的绝对吞吐，没有归一化基线。§5.2 对每个文件系统增加客户端数，最多 360（5 台机器 × 72 超线程），报告测得的最高聚合吞吐。因此柱高不是在一个共同客户端数下比较，图也未标明各柱在哪个客户端数达到峰值。
+
+§5.1 的默认分布式配置为一个 NUMA 节点上的单元数据服务器、36 个工作线程；Ext4-DAX 在本地 NUMA 节点运行，不涉及网络。每个 mdtest 客户端独占一个超线程、保持一个在途请求，并在自己的目录操作 100 万文件；每项测试运行三次取平均。柱图没有给出三次运行的离散程度，不能据此读出误差区间，也不能把细小或不可辨认的柱当成零。
+
+**数据 → 画法：** 想比较扫描所得的峰值，用分组柱并写明选取规则；想比较达到峰值需要多少并发，应展示客户端数扫描曲线，单靠本图无法回答。对读 [F8](#hmfs-f8)：它用单个客户端测平均操作时延，不能由本图峰值吞吐取倒数得到；[F11](#hmfs-f11)虽有客户端扫描，但测共享目录的争用，不能替本图补出各自峰值配置。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

@@ -16,6 +16,8 @@ F1（物理第3页）对照目录枚举 ls 与元数据单项查找 stat；F3（
 
 同版实验 [F15：按生产操作比例构造的合成负载](../../docs/experimental-figures.md#hmfs-f15)：固定客户端数比较混合操作总吞吐，配置见同页 Table 5；不是生产 trace 回放。
 
+实验对读：[F7：扫描后选峰值吞吐](../../docs/experimental-figures.md#hmfs-f7) · [F8：单客户端平均时延](../../docs/experimental-figures.md#hmfs-f8)。两图并发条件不同，不由吞吐倒数互推时延。
+
 ## 图号导航
 
 [F1](#f1) · [F3](#f3) · [F4](#f4) · [F5](#f5) · [F6](#f6)

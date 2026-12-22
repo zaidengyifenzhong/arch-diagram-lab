@@ -1426,6 +1426,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 18-page author Git PDF SHA matched. Page 1 CC BY 4.0 and authors, complete Figure 2 on physical p4 / printed p1384, Table 1 and CSF definition p3, section 2.2 p3–4 checked. All five system legends, five workload groups, axes, units and caption retained; neighboring Figure 3 excluded. No figure-specific third-party image credit or license exception identified. Measurements of existing replicated stores, including authors replicated SplinterDB, not LDC speedup or a controlled single-factor comparison: caching granularity, routing and write behavior differ. Three replicas, each cache 33.3% of dataset, 24-byte keys and 1KB values. CSF is dimensionless cache redundancy, not hit rate or latency. Supplemental outside fixed100."
+    },
+    {
+      "id": "socc-2025-hmfs-f7",
+      "source_id": "socc-2025-hmfs",
+      "figure": "F7",
+      "physical_page": 8,
+      "asset": "assets/socc-2025-hmfs-F7.png",
+      "sha256": "f0c411ff7c0d70832af95474a13d9647266181f1ebd6adf5129e87f4e5163a28",
+      "width": 1344,
+      "height": 552,
+      "crop_box_pdf_points": [
+        326,
+        82,
+        550,
+        174
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 14-page author-published SoCC proceedings PDF SHA matched. Physical p1 license and author credit, complete F7 on p8 and sections 5.1–5.3 p8 checked against full-page rendering. Five system legend entries, all six operation groups, complete axes and Op/s unit retained; caption and prose excluded. No figure-specific third-party image credit or license exception identified. Real-system peak aggregate throughput selected by increasing clients up to 360, not a fixed-client comparison or reciprocal of F8 single-client average latency. Default distributed setup one metadata server on one NUMA node, 36 workers; Ext4-DAX local with no network. Each default client has one request in flight and one million files in its own directory; tests run three iterations for average performance. Figure does not show peak-achieving client counts or variability. Supplemental outside fixed100."
     }
   ],
   "sources": {
