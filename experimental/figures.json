@@ -1616,6 +1616,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 17-page author proceedings PDF SHA matched. CC BY4 p1; full F1/caption and section2.2 pp3–4 plus setup section5.1 p10 checked. No figure-specific third-party credit or exception identified. Both panels including common legend, all axes/units/ticks and panel labels retained; caption and adjacent F2 excluded. Tigon motivating experiment only, not XTRA performance evaluation. Dataset scan uses10 keys/transaction; transaction length scan fixes10M keys; Zipf theta0.7 and200MB HCC. Eight-VM emulated pod on real CXL2 device, not physical8-host CXL3 measurement. Left linear throughput Ktxn/s with different ranges; right logarithmic P99 latency microseconds. P99 is not CDF; throughput inverse not request latency. Supplemental outside fixed100."
+    },
+    {
+      "id": "asplos-2026-pipm-f10",
+      "source_id": "asplos-2026-pipm",
+      "figure": "F10",
+      "physical_page": 10,
+      "asset": "assets/asplos-2026-pipm-F10.png",
+      "sha256": "79f4253f6b03e07bb8617394b8ec27d308c90b17d6a01303eccdf5c3b1ecf88d",
+      "width": 3024,
+      "height": 474,
+      "crop_box_pdf_points": [
+        54,
+        74,
+        558,
+        153
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 16-page author proceedings SHA matched. P1 CC BY4, full F10/caption and sections5.2.1–5.2.2 p10 plus schemes/simulation methodology p9 checked. No figure-specific third-party credit or exception identified. All eight scheme legend entries, workload/Avg labels and normalized axis retained; caption and adjacent F11 excluded. Cycle-level trace-driven simulation, not hardware deployment. OS-skew and HW-static are distinct policy/mechanism ablations, not additive stages. Local-only is single-socket sufficiently-large-DRAM upper-bound estimate, not same-resource deployed configuration; body calls it Ideal. Native CXL-DSM per-workload normalization. Supplemental outside fixed100."
     }
   ],
   "sources": {

@@ -16,6 +16,8 @@
 
 实验原图：[F14：单向链路延迟与相对 IPC](../../docs/experimental-figures.md#pipm-f14) · [F15：带宽扫描](../../docs/experimental-figures.md#pipm-f15)。较高相对收益不表示较慢链路下绝对性能更高；F16 另用无限缓存作参照。
 
+实验原图：[F10：完整方案、消融与 Local-only 上界](../../docs/experimental-figures.md#pipm-f10)。OS-skew 与 HW-static 不代表可相加的阶段收益，Local-only 另有资源假设。
+
 ## F1
 
 **非实验图 · 多主机CXL共享内存的目标硬件边界**

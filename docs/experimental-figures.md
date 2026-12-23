@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **85 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **86 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -50,6 +50,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **同图中的方案、消融和理想上界能直接当成同类吗？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F10.png" alt="PIPM F10：整体归一化性能，OS-skew/HW-static消融与Local-only上界" width="260">](../experimental/assets/asplos-2026-pipm-F10.png)<br>[读法](#pipm-f10) · [署名](../experimental/README.md#pipm-f10) | 标清每个比较项的作用与资源条件；两种消融收益不能相加。 |
 | **数据集变大，还是每笔事务访问更多键？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F1.png" alt="XTRA F1：Tigon数据规模和事务长度扫描，线性吞吐与对数P99双轴" width="260">](../experimental/assets/sosp-2026-xtra-F1.png)<br>[读法](#xtra-f1) · [署名](../experimental/README.md#xtra-f1) | 两种自变量分别分面；吞吐和 P99 各读自己的轴，不把访问键数叫并发数。 |
 | **缓存冗余更低，是否在所有分布下都更好？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F7.png" alt="LDC F7：不同只读分布下的CSF与系统吞吐四子图" width="260">](../experimental/assets/eurosys-2026-ldc-F7.png)<br>[读法](#ldc-f7) · [署名](../experimental/README.md#ldc-f7) | 冗余指标与性能分面；热点副本有取舍，不用一个内部指标替代吞吐。 |
 | **同样提高争用，为何两面板横轴方向不同？**<br>[<img src="../experimental/assets/asplos-2026-crest-F2.png" alt="CREST F2：仓库数递减和Zipf偏斜递增，分别报告FORD/Motor吞吐" width="260">](../experimental/assets/asplos-2026-crest-F2.png)<br>[读法](#crest-f2) · [署名](../experimental/README.md#crest-f2) | 分面保留各负载的控制变量、方向和刻度；动机实验没有 CREST 曲线。 |
@@ -225,6 +226,7 @@
 | 不同负载通过不同变量提高争用 | 分面并逐面板保留原变量与方向；不要合成一个通用争用横轴，也不按不同范围的曲线高度跨面板排名 | [CREST F2：既有系统动机实验](#crest-f2) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](#ldc-f7) |
 | 总数据规模与单笔事务工作量的不同影响 | 两种自变量分面并写清各自固定量；双轴逐指标读数，线性吞吐不与对数尾延迟按高度比较 | [XTRA F1：Tigon 动机实验](#xtra-f1) |
+| 同图混合完整方案、消融和上界 | 图例保留全部对照，并就地交代各自假设；归一到同名基线不等于资源条件完全相同 | [PIPM F10：策略与机制消融](#pipm-f10) |
 | 固定资源下扩大工作集 | 分组显示规模与系统，容量和数据量分别标明；多指标保留各自单位、刻度及断轴 | [XTRA F8：固定 HCC、扩大数据集](#xtra-f8) |
 | 最多资源是否得到最高结果 | 画完整扫描曲线，不只给终点或最大值；横轴是配置而非时间，回落不单独证明原因 | [CREST F11：峰值与终点](#crest-f11) |
 | 扫描后只保留每项最优结果 | 分组柱必须标明选取规则；要比较达到峰值所需资源，另画扫描曲线，不能将最优柱当固定配置结果 | [HMFS F7：峰值聚合吞吐](#hmfs-f7) · [F8：单客户端平均时延](#hmfs-f8) |
@@ -1773,6 +1775,23 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 **数据 → 画法：** 把“数据集扩大”和“每笔工作增加”作为独立分面，固定条件在旁边写清；同一面板兼有吞吐和尾延迟时，保留两侧单位与刻度，而不是合成一个性能数。本图只评估 **Tigon**，没有 XTRA 曲线，不能当成 XTRA 获得改善的直接证据。
 
 测试平台用实际 CXL 2.0 设备，八个 VM 模拟八主机 CXL pod；不是八台物理机器上的 CXL 3.0 跨主机 HCC 实测。接看同页 [F2](#xtra-f2) 的逐键命中、整笔 Perfect Hit 和停顿占比解释动机，三种统计量不能混用；后续 [F8](#xtra-f8) 才含 XTRA 的系统比较，配置与比较对象另行核对。
+
+<a id="pipm-f10"></a>
+## 原图卡：消融收益不相加，理想上界不当同资源方案
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![PIPM F10：完整八项图例及各工作负载性能](../experimental/assets/asplos-2026-pipm-F10.png)](../experimental/assets/asplos-2026-pipm-F10.png)
+
+**F10，16 页作者会议排版稿，物理 p10，样本外。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#pipm-f10) · [图注与 §5.2](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=10) · [§5.1 方案及模拟条件](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=9)。
+
+横轴是工作负载及 Avg.；纵轴 **Norm. Performance** 相对各工作负载的 **Native CXL-DSM**。同为 1 倍只表示回到各自基线，不能按不同负载的柱高排名绝对运行速度。Native、Nomad、Memtis、HeMem、OS-skew、HW-static、PIPM、Local-only 都要保留，不能将图例最后一项默认当作普通部署方案。
+
+**数据 → 画法：** 完整方案、消融与上界在同一图比较时，图例之外还需说明“删改了什么”。§5.1／§5.2 明确 **OS-skew** 使用 PIPM 的迁移策略、配传统内核页迁移机制；**HW-static** 使用增量缓存块迁移机制、配静态映射。它们不是依次累加的两个优化阶段，不能把各自相对 Native 的收益相加，或把差值当成与上下文无关的独立贡献。
+
+**Local-only** 在 §5.1 定义为单插槽 CPU 配足够大 DRAM、全部数据可本地容纳的上界估计；§5.2 正文比较时称 Ideal。保留图内 Local-only 名称，不据此假设它与多主机方案资源相同或已实际部署。图给出的都是周期级、trace 驱动模拟评估；真实硬件采集 trace 不等于这些配置的实机性能测量。图没有重复运行区间，Avg. 的汇总也不能代替逐负载结论。
+
+进一步解释性能需分别看 [F11 本地命中率](#pipm-f11)、[F12 跨主机停顿](#pipm-f12)和 [F13 本地内存占用](#pipm-f13)，它们统计对象与分母不同，不是把本图柱子拆成可相加的几段。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

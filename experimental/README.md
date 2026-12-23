@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、85 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、86 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1074,3 +1074,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![XTRA F1：Tigon两种扫描的吞吐与P99双轴完整图](assets/sosp-2026-xtra-F1.png)
 
 [原文物理 p4／印刷 p272](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=4) · [读法](../docs/experimental-figures.md#xtra-f1)。修改：432 dpi 完整双面板裁切，保留共享图例、左右轴、单位、全部刻度与面板名，排除图注及相邻 F2；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
+
+
+<a id="pipm-f10"></a>
+## PIPM F10：方案、消融与理想上界分开读
+
+署名：Gangqi Huang、Heiner Litz、Yuanchao Xu。*PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory*，DOI 10.1145/3779212.3790203。[16 页精确作者会议排版稿](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf)，Git blob `0613485dc778d47325872ccf5c4749283fbc7060`，源 SHA-256 `890b258e08f6fca92c656e0180d9f2a7ab93bc5c9818b33fcb51cd5bf4055853`；样本外补充。
+
+物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；核对 p10 F10、图注、§5.2 及 p9 §5.1，未见本图第三方信用或许可例外。无作者背书含义。
+
+![PIPM F10：八种方案的归一化性能，含消融与Local-only上界](assets/asplos-2026-pipm-F10.png)
+
+[原文物理 p10](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=10) · [读法](../docs/experimental-figures.md#pipm-f10)。修改：432 dpi 完整裁切，保留八项图例、全部工作负载及 Avg.、归一化轴，排除图注与相邻 F11；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
