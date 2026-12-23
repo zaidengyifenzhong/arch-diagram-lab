@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、144 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、145 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -94,6 +94,7 @@
 | **矩阵块怎样对应数据分段和校验输出？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F6-ca588d40980f68f8.png" alt="DICE PHY F6：同色矩阵块与 flit 分段对应，展开校验计算" width="240">](../gallery/papers/isca-2026-dicephy.md#f6)<br>[F6 · p5 · 来源与许可](../gallery/papers/isca-2026-dicephy.md#f6) · [读法](#dice-encoding-layout) | 颜色保持对象对应，运算树交代组合关系；不是芯粒拓扑或周期序列。 |
 | **模型中的数据流与参数影响怎样分开？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F2-c53bd0bbd36d3519.png" alt="DICE PHY F2：实线数据变换与虚线参数输入" width="240">](../gallery/papers/isca-2026-dicephy.md#f2)<br>[F2 · p1 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f2) · [读法](#dice-model-parameters) | 在线旁标信息位、编码位和符号，在另一类线旁标参数；模型依赖不等于硬件连线或测量结果。 |
 | **数据与反馈走哪条路？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F4-25eb5384717827f2.png" alt="DICE PHY F4：正向数据通路与反向 ACK/NACK" width="240">](../gallery/papers/isca-2026-dicephy.md#f4)<br>[DICE PHY F4 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f4) · [读法](#pipeline) | **软件算子怎样落到光电器件？**<br>[<img src="../gallery/assets/todaes-2026-redon-F2-c604ae5143df274d.png" alt="ReDON F2：软件模型与光学传播、传感、电子调制的对应" width="240">](../gallery/papers/todaes-2026-redon.md#f2)<br>[ReDON F2 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f2) · [读法](#optical-mapping) |
+| **一个条件怎样对应多个数据位置？**<br>[<img src="../gallery/assets/ipdps2026-vla-quantum-F1-233c6d5be3f5b3e9.png" alt="VLA Quantum F1：条件数组、T/F 谓词与逐位置中间结果" width="240">](../gallery/papers/ipdps2026-vla-quantum.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/ipdps2026-vla-quantum.md#f1) · [读法](#vector-predicate-example) | 将代码条件与数据列对齐，保留谓词行和中间结果；未画写回时不从中间零值推断输出被清零。 |
 | **四面板是四步，还是两条比较维度？**<br>[<img src="../gallery/assets/ics-2025-fused3s-F4-36d1adeafdee3fdb.png" alt="Fused3S F4：左右 SDDMM 与 SpMM，上下原始与置换布局" width="240">](../gallery/papers/ics-2025-fused3s.md#f4)<br>[F4 · p8 · 完整图与署名](../gallery/papers/ics-2025-fused3s.md#f4) · [读法](#fused3s-layout-comparison) | 算子分列、布局分行，固定一列比较变换前后；输入与输出布局分别跟踪，不把四格连成执行顺序。 |
 | **同色跨图还代表同一级任务吗？**<br>[<img src="../gallery/assets/ics-2025-fused3s-F3-7fcdc00083f32567.png" alt="Fused3S F3：各warp寄存器与共享内存的四面板划分" width="240">](../gallery/papers/ics-2025-fused3s.md#f3)<br>[F3 · p7 · 完整图与署名](../gallery/papers/ics-2025-fused3s.md#f3) · [读法](#fused3s-warp-storage) | 从线程块进入warp层级时重新读图例；用同名矩阵和尺寸对齐分工，不把颜色当利用率。 |
 | **同一行由几个线程块负责？**<br>[<img src="../gallery/assets/ics-2025-fused3s-F2-7e2e1166c3d4aee1.png" alt="Fused3S F2：node-parallel 与 edge-parallel 数据归属" width="240">](../gallery/papers/ics-2025-fused3s.md#f2)<br>[Fused3S F2 · 完整图与署名](../gallery/papers/ics-2025-fused3s.md#f2) · [读法](#thread-block-ownership) | **逻辑状态怎样装入宿主寄存器？**<br>[<img src="../gallery/assets/ipdps2026-vla-quantum-F4-43f0b9e0fd3d6e69.png" alt="VLA Quantum F4：交错复数状态向量从内存拆到 v0/v1" width="240">](../gallery/papers/ipdps2026-vla-quantum.md#f4)<br>[VLA Quantum F4 · 完整图与署名](../gallery/papers/ipdps2026-vla-quantum.md#f4) · [读法](#vector-register-mapping) |
@@ -975,6 +976,21 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 
 [返回缩略图](#browse-flow) · [沿同名数据跨图追踪](tracing-data-across-figures.md)
 
+
+<a id="vector-predicate-example"></a>
+### 从条件语句到逐位置示例：保留谓词这一行
+
+[![VLA Quantum F1：condi 大于零的条件与四列谓词、加载和乘二结果](../gallery/assets/ipdps2026-vla-quantum-F1-233c6d5be3f5b3e9.png)](../gallery/papers/ipdps2026-vla-quantum.md#f1)
+
+*固定样本既有原图 · Ruimin Shi、Gabin Schieffer、Pei-Hung Lin、Maya Gokhale、Andreas Herten、Ivy Peng · arXiv:2602.09604v3，2026-03-12，14 页作者稿，物理 p3；不称出版社正式版 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/ipdps2026-vla-quantum.md#f1) · [同版原图页](https://arxiv.org/pdf/2602.09604v3#page=3)*
+
+上方代码只在 `condi[i] > 0` 时赋值 `a[i] = b[i] * 2`。下方四列以 `1、−2、−4、3` 为输入，经过 `cmpgt condi,0` 对齐到 `p0` 的 `T、F、F、T`；再分别列出 `load b[i]` 与乘二的中间结果。左右两列保留 `b[0]`、`b[3]`，中间两列用斜纹与 0 表示示例中的中间值。
+
+**画法：** 解释条件如何作用于一组数据时，将同一位置竖直对齐，分别写输入、判断结果和运算结果，比只画一条“向量化”箭头更便于逐列核对。[F4 的存储布局](#vector-register-mapping)回答数据放在哪里，本图回答示例条件选中哪些位置；不是量子门线路或硬件周期图。
+
+**读图边界：** 图没有单独画出向 `a` 写回的步骤。不能把中间列的 0 当成 `a[1]`、`a[2]` 被写零，也不能由四列推断实际固定向量长度、吞吐或所有指令的未激活位置语义。本卡只解释图示代码与四列数据，不扩展未显示的指令规则。
+
+[返回数据映射缩略图](#browse-flow)
 
 <a id="success-and-fallback"></a>
 ## 20. 直接返回与失败后补救：把分支条件留在图上

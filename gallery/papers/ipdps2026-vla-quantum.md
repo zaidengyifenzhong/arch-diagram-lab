@@ -14,6 +14,8 @@
 
 ## F1
 
+[精选：条件、谓词与中间结果逐列对齐](../../docs/design-figures.md#vector-predicate-example) · [F4：内存与寄存器布局](#f4)。
+
 **非实验图 · 谓词向量化示例**
 
 ![图 1：谓词向量化示例。原论文 High-performance Vector-length Agnostic Quantum Circuit Simulations on ARM Processors，PDF 第 3 页。](../assets/ipdps2026-vla-quantum-F1-233c6d5be3f5b3e9.png)
