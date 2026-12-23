@@ -57,7 +57,7 @@
 | **链路更慢，相对收益更大，是否代表绝对性能更好？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F14.png" alt="PIPM F14：50ns和100ns单向链路延迟的归一化IPC收益" width="260">](../experimental/assets/asplos-2026-pipm-F14.png)<br>[读法](#pipm-f14) · [署名](../experimental/README.md#pipm-f14) | 按负载配对参数条件；保留 Native CXL-DSM 基线，不用相对收益代替绝对 IPC。 |
 | **数据变大，缓存也跟着变大了吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F12.png" alt="LDC F12：保持每副本33.3%缓存占比时的数据规模与吞吐" width="260">](../experimental/assets/eurosys-2026-ldc-F12.png)<br>[读法](#ldc-f12) · [署名](../experimental/README.md#ldc-f12) | 绝对吞吐配组内收益倍数；固定占比不等于固定容量。 |
 | **训练提高，测试也同样提高吗？**<br>[<img src="../experimental/assets/todaes-2026-redon-F7.png" alt="ReDON F7：四种读出公式的训练与测试准确率，纵轴从50%起" width="260">](../experimental/assets/todaes-2026-redon-F7.png)<br>[读法](#redon-f7) · [署名](../experimental/README.md#redon-f7) | 分开训练与测试样本；截断轴的柱长不能用于算倍数。 |
-| **数据集扩大，固定缓存容量是否仍够用？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F8.png" alt="XTRA F8：S/M/L 数据集规模下吞吐柱与 P50/P99 时延，保留双轴和断轴" width="260">](../experimental/assets/sosp-2026-xtra-F8.png)<br>[读法](#xtra-f8) · [署名](../experimental/README.md#xtra-f8) | 固定资源容量，明确每个负载的规模定义；柱读左轴，分位点读右轴。 |
+| **数据集扩大，固定缓存容量是否仍够用？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F8.png" alt="XTRA F8：S/M/L 数据集规模下吞吐柱与 P50/P99 时延，保留双轴和断轴" width="260">](../experimental/assets/sosp-2026-xtra-F8.png)<br>[读法](#xtra-f8) · [署名](../experimental/README.md#xtra-f8) | 固定 HCC 容量，明确每个负载的规模定义；柱读左轴，分位点读右轴。 |
 | **扫描终点能代表峰值吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F11.png" alt="CREST F11：协调者增加时的吞吐曲线，TPC-C 峰值不在终点" width="260">](../experimental/assets/asplos-2026-crest-F11.png)<br>[读法](#crest-f11) · [署名](../experimental/README.md#crest-f11) | 保留完整曲线才能区分终点收益与峰值；三面板同单位但纵轴范围不同。 |
 | **生产名称代表原始 trace 吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F15.png" alt="HMFS F15：按三家生产系统公开操作比例生成合成负载的吞吐" width="260">](../experimental/assets/socc-2025-hmfs-F15.png)<br>[读法](#hmfs-f15) · [署名](../experimental/README.md#hmfs-f15) | 分组柱比较系统；用同页配置表交代操作组成，不能由比例恢复原始到达顺序。 |
 | **曲线最优点是实测选出，还是模型估计？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F6.png" alt="LDC F6：六面板 P_est 曲线及 R_opt，R 按每副本缓存归一" width="260">](../experimental/assets/eurosys-2026-ldc-F6.png)<br>[读法](#ldc-f6) · [署名](../experimental/README.md#ldc-f6) | 实测访问时延是模型输入；不能把估计曲线当逐点实测吞吐或准确性验证。 |
@@ -221,13 +221,13 @@
 | 同一吞吐数据的绝对量与相对增益 | 要容量预算还是相对提升？保留 Mops/s 柱高，倍数作同组基线标注 | [LDC F8(b)：一套数据，两种读数](#throughput-and-ratio) |
 | 覆盖、吞吐、命中与读写时延 | 中间指标和结果怎样对照？各面板保留分母与条件 | [LDC F8：混合读写](#ldc-f8) |
 | 同一配置在训练集与测试集上的结果 | 并列分组柱保留样本身份与实际数值，不堆叠；截断轴需直接标明范围 | [ReDON F7：读出公式与泛化差距](#redon-f7) |
-| 扩大数据集但保持资源占比 | 按规模分组画绝对量，并就地标明资源也同比增大；组内相对基线不等于跨规模加速 | [LDC F12：固定缓存占比](#ldc-f12) |
+| 扩大数据集但保持资源占比 | 按规模分组画绝对量，并就地标明资源也同比增大；组内相对基线不等于跨规模加速 | [LDC F12：固定缓存占比](#ldc-f12) · [与固定 HCC 的对读](#dataset-cache-budget) |
 | 硬件延迟参数改变后的相对收益 | 按负载配对柱，图例标清参数单位，纵轴写出归一基线；更高倍数不能代替绝对性能比较 | [PIPM F14：单向链路延迟](#pipm-f14) |
 | 不同负载通过不同变量提高争用 | 分面并逐面板保留原变量与方向；不要合成一个通用争用横轴，也不按不同范围的曲线高度跨面板排名 | [CREST F2：既有系统动机实验](#crest-f2) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](#ldc-f7) |
 | 总数据规模与单笔事务工作量的不同影响 | 两种自变量分面并写清各自固定量；双轴逐指标读数，线性吞吐不与对数尾延迟按高度比较 | [XTRA F1：Tigon 动机实验](#xtra-f1) |
 | 同图混合完整方案、消融和上界 | 图例保留全部对照，并就地交代各自假设；归一到同名基线不等于资源条件完全相同 | [PIPM F10：策略与机制消融](#pipm-f10) |
-| 固定资源下扩大工作集 | 分组显示规模与系统，容量和数据量分别标明；多指标保留各自单位、刻度及断轴 | [XTRA F8：固定 HCC、扩大数据集](#xtra-f8) |
+| 固定 HCC 容量下扩大工作集 | 分组显示规模与系统，HCC 容量和数据量分别标明；不泛化为所有系统的总内存预算相同 | [XTRA F8：固定 HCC、扩大数据集](#xtra-f8) · [与固定缓存占比的对读](#dataset-cache-budget) |
 | 最多资源是否得到最高结果 | 画完整扫描曲线，不只给终点或最大值；横轴是配置而非时间，回落不单独证明原因 | [CREST F11：峰值与终点](#crest-f11) |
 | 扫描后只保留每项最优结果 | 分组柱必须标明选取规则；要比较达到峰值所需资源，另画扫描曲线，不能将最优柱当固定配置结果 | [HMFS F7：峰值聚合吞吐](#hmfs-f7) · [F8：单客户端平均时延](#hmfs-f8) |
 | 同单位但系统边界不同的参考值 | 分组柱保留原单位，并显式标出本地／分布式条件；不能直接相减归因 | [HMFS F8：平均元数据延迟](#hmfs-f8) |
@@ -250,6 +250,22 @@
 | 两个百分比能否连接 | [Virtuoso F19/F20：不同分母](#normalization) |
 
 **尚无直接原图示例：** 请求尾延迟 CDF／箱线／小提琴、热图。已有 [LoopPoint F3 时间序列](#looppoint-f3)，不是请求时延分布。单个分位数、样本最大值、逐 SM 柱或文件规模曲线均不能替代这些类型；不会为填分类而重绘或改名。
+
+<a id="dataset-cache-budget"></a>
+### 先看原图：数据变大，资源也变大了吗？
+
+先打开 [XTRA F8 完整 PNG](../experimental/assets/sosp-2026-xtra-F8.png) 和 [LDC F12 完整 PNG](../experimental/assets/eurosys-2026-ldc-F12.png)，暂不看答案：**只看两张原图，哪张能回答“不加缓存，数据再大还能撑住吗”？需要补查什么设置？** 两图都按数据集规模分组画吞吐柱，但横轴相似并不保证资源规则相同。
+
+<details>
+<summary>展开答案：先明确“不加”的是哪一种资源</summary>
+
+只看 PNG 还不能确认资源增长规则。查 [XTRA 同版 §5.1–5.2／Table 1（物理 p10）](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=10)，F8 才能用于考察 **HCC 固定 200 MB** 时 S/M/L 数据规模下的吞吐与分位时延；这不等于所有缓存、各系统总内存或部署环境都使用同一预算。Table 1 定义各负载的记录／账户／仓库数量，不能把 S/M/L 当共同字节量，也不能外推到未测规模。
+
+查 [LDC 同版 §5.5（物理 p11）](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=11)及[续文 p12](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=12)，F12 的 10M／25M／50M 数据集同时配有同比增大的缓存，每个副本保持 **33.3% 数据容量**，不是 33.3% 命中率。因此它不能回答固定缓存容量的问题；2.7×／2.6×／2.7× 各相对同组 OrigCache，不是跨规模加速。
+
+**画图建议：** 把“固定 HCC 200 MB”或“缓存随数据同比增长”紧靠图注，详细 workload size 放配置表；需要测固定容量时，保持所考察的缓存容量不变再扫数据规模。两篇的统计对象、单位和系统条件不同，不按柱高跨系统排名。回到 [XTRA F8 图卡](#xtra-f8)／[LDC F12 图卡](#ldc-f12)核对各自完整边界。
+
+</details>
 
 <a id="parameter-or-time"></a>
 ### 选图练习：多个参数结果，还是一次运行随时间变化？
@@ -1647,7 +1663,7 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 <a id="xtra-f8"></a>
 ## 原图卡：固定 HCC 容量，数据集扩大后怎样读吞吐与分位数？
 
-**可直接看原图** · [返回选图索引](#choose-by-data)
+**可直接看原图** · [返回选图索引](#choose-by-data) · [对读练习：固定容量还是固定占比？](#dataset-cache-budget)
 
 [![XTRA F8：完整三面板、系统图例与双轴](../experimental/assets/sosp-2026-xtra-F8.png)](../experimental/assets/sosp-2026-xtra-F8.png)
 
@@ -1694,7 +1710,7 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 <a id="ldc-f12"></a>
 ## 原图卡：数据规模增加，固定的是缓存占比而非容量
 
-**可直接看原图** · [返回选图索引](#choose-by-data)
+**可直接看原图** · [返回选图索引](#choose-by-data) · [对读练习：固定容量还是固定占比？](#dataset-cache-budget)
 
 [![LDC F12：完整数据规模、吞吐与组内收益标注](../experimental/assets/eurosys-2026-ldc-F12.png)](../experimental/assets/eurosys-2026-ldc-F12.png)
 
