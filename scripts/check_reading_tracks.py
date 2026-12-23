@@ -86,7 +86,7 @@ def check():
         'browse-hardware-tool': ('arxiv-2511.15503v5-dcc-F3', 'arxiv-2511.15503v5-dcc-F4', 'micro-2025-quartz-F7', 'isca-2025-assassyn-F2', 'micro-2025-quartz-F3', 'isca-2025-assassyn-F3', 'isca-2026-dicephy-F1'),
         'browse-structure': ('micro-2025-netsparse-F6', 'micro-2025-atr-F9', 'isca-2026-dicephy-F11', 'asplos-2026-crest-F5', 'micro-2025-atr-F7', 'arxiv-2504.03732v4-sage-F12', 'arxiv-2504.17584v2-chime-F6', 'dac-2024-qpilot-F2', 'asplos-2026-cxlmodel-F4', 'micro-2025-netsparse-F5', 'dac-2026-sandwich-F6', 'asplos-2026-crest-F8', 'arxiv-2606.26468v1-grains-F6', 'micro-2025-loopfrog-F3', 'micro-2025-loopfrog-F4', 'sosp-2026-xtra-F4', 'asplos-2026-pipm-F1', 'asplos-2026-vcxlgen-F3', 'asplos-2026-pipm-F6', 'eurosys-2026-ldc-F4', 'socc-2025-hmfs-F3', 'sosp-2026-xtra-F3', 'isca-2025-assassyn-F10', 'eurosys-2026-ldc-F1', 'micro-2025-netsparse-F4'),
         'browse-flow': ('micro-2025-netsparse-F8', 'micro-2025-quartz-F9', 'isca-2026-dicephy-F6', 'micro-2025-quartz-F10', 'arxiv-2504.17584v2-chime-F7', 'dac-2026-trace-F3', 'isca-2025-assassyn-F7', 'isca-2025-assassyn-F5', 'isca-2025-assassyn-F8', 'eurosys-2026-fix-F4', 'asplos-2026-naylor-F8', 'dac-2026-trace-F2', 'isca-2026-dicephy-F4', 'todaes-2026-redon-F2', 'ics-2025-fused3s-F2', 'ipdps2026-vla-quantum-F4', 'asplos-2026-crest-F9', 'todaes-2026-redon-F5', 'micro-2025-streamtensor-F5', 'micro-2025-streamtensor-F1'),
-        'browse-software': ('micro-2025-streamtensor-F3', 'asplos-2025-tally-F4', 'ipdps2026-uctrace-F1', 'dac-2026-trace-F1', 'asplos-2025-tally-F1', 'asplos-2025-fusion-F2', 'asplos-2025-tally-F3', 'dac-2026-hypas-F2', 'dac-2026-hypas-F1', 'eurosys-2026-fix-F6', 'eurosys-2026-fix-F1', 'asplos-2025-fusion-F3', 'asplos-2025-chassis-F3', 'ipdps2026-uctrace-F2', 'dac-2026-sandwich-F5', 'eurosys-2026-fix-F5',),
+        'browse-software': ('asplos-2025-pccheck-F5', 'micro-2025-streamtensor-F3', 'asplos-2025-tally-F4', 'ipdps2026-uctrace-F1', 'dac-2026-trace-F1', 'asplos-2025-tally-F1', 'asplos-2025-fusion-F2', 'asplos-2025-tally-F3', 'dac-2026-hypas-F2', 'dac-2026-hypas-F1', 'eurosys-2026-fix-F6', 'eurosys-2026-fix-F1', 'asplos-2025-fusion-F3', 'asplos-2025-chassis-F3', 'ipdps2026-uctrace-F2', 'dac-2026-sandwich-F5', 'eurosys-2026-fix-F5',),
         'browse-state': ('micro-2025-netsparse-F9', 'asplos-2026-crest-F10', 'socc-2025-hmfs-F4', 'arxiv-2508.02007v2-revelator-F1', 'micro-2025-netsparse-F7', 'micro-2025-cxlnic-F5', 'micro-2025-cxlnic-F6', 'micro-2025-lvm-F4', 'sosp-2026-xtra-F5', 'asplos-2026-cxlmodel-F1', 'asplos-2026-vcxlgen-F4', 'micro-2025-lvm-F8', 'asplos-2026-crest-F7', 'asplos-2026-crest-F6', 'socc-2025-hmfs-F6', 'asplos-2026-vcxlgen-F6', 'asplos-2026-pipm-F9', 'asplos-2026-cxlalloc-F4', 'arxiv-2507.00254v3-bpsf-F4', 'asplos-2026-cxlalloc-F6', 'asplos-2026-rteaal-F13', 'socc-2025-hmfs-F5', 'micro-2025-atr-F3'),
         'browse-simulation': ('asplos-2026-vcxlgen-F8', 'asplos-2026-vcxlgen-F5', 'taco-2026-looppoint-F2', 'isca-2025-assassyn-F9', 'asplos-2025-virtuoso-F4', 'asplos-2025-virtuoso-F5', 'asplos-2025-virtuoso-F6', 'micro-2025-omnisim-F2', 'micro-2025-omnisim-F7'),
     }
@@ -111,9 +111,9 @@ def check():
         assert f']({src})' in design, 'Thumbnail must reuse a full card image'
         with Image.open(dest) as im:
             im.verify()
-    assert len(re.findall(r'!\[', design)) == 100
+    assert len(re.findall(r'!\[', design)) == 101
     assert len(re.findall(r'^## \d+\.', exp, re.M)) == 7
-    assert len(re.findall(r'^## \d+\.', design, re.M)) == 44
+    assert len(re.findall(r'^## \d+\.', design, re.M)) == 45
     print(f'Reading tracks: {links} local links/anchors valid; {len(figures)} experimental images + 7 source-only cases; {design_cards} published-image design cards across {design_cases} cases; {len(thumbnails)} decodable linked thumbnails.')
 
 

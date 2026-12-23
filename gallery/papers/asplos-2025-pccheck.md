@@ -38,6 +38,8 @@
 
 ## F5
 
+[精选：版本归属与存放层级](../../docs/design-figures.md#pccheck-version-placement) · [F3：传统时序](#f3) · [F4：重叠示意](#f4)。
+
 **非实验图 · 并发检查点系统架构图**
 
 ![图 5：并发检查点系统架构图。原论文 PCcheck: Persistent Concurrent Checkpointing for ML，PDF 第 4 页。](../assets/asplos-2025-pccheck-F5-a4b4fd793119eecf.png)
