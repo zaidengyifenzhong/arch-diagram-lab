@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **79 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **80 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -33,6 +33,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **目标用几核，与模拟任务怎么并行是同一件事吗？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F7.png" alt="LoopPoint F7：8/16核与串行/并行双层图例，对数加速比" width="260">](../experimental/assets/taco-2026-looppoint-F7.png)<br>[读法](#looppoint-f7) · [署名](../experimental/README.md#looppoint-f7) | 双层图例分开目标配置与代表区间执行方式；各自完整仿真作分母。 |
 | **配置变了，样本还是同一套吗？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F6.png" alt="LoopPoint F6：NPB 8/16 配置分别 profiling 后的绝对运行时间误差" width="260">](../experimental/assets/taco-2026-looppoint-F6.png)<br>[读法](#looppoint-f6) · [署名](../experimental/README.md#looppoint-f6) | 配对柱比较误差，须明示每个配置重新 profiling；geomean 是汇总而非新负载。 |
 | **同一负载，误差怎样配对？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F5.png" alt="LoopPoint F5：两个核模型下的绝对百分比误差" width="260">](../experimental/assets/taco-2026-looppoint-F5.png)<br>[读法](#looppoint-f5) · [署名](../experimental/README.md#f5) | **三个指标为何用不同单位？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F8.png" alt="LoopPoint F8：周期百分比误差与 MPKI 绝对差" width="260">](../experimental/assets/taco-2026-looppoint-F8.png)<br>[读法](#looppoint-f8) · [署名](../experimental/README.md#f8) |
 | **误差与模拟加速能否互相替代？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F11.png" alt="LoopPoint F11：预测误差、串行与并行指令缩减加速三个面板" width="260">](../experimental/assets/taco-2026-looppoint-F11.png)<br>[读法](#looppoint-f11) · [署名](../experimental/README.md#looppoint-f11) | **模拟与真机验证，比较的是哪种误差？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F12.png" alt="LoopPoint F12：模拟与 Broadwell、Skylake 上的 ROI 抽样预测误差" width="260">](../experimental/assets/taco-2026-looppoint-F12.png)<br>[读法](#looppoint-f12) · [署名](../experimental/README.md#looppoint-f12) |
@@ -220,6 +221,7 @@
 | 同单位但系统边界不同的参考值 | 分组柱保留原单位，并显式标出本地／分布式条件；不能直接相减归因 | [HMFS F8：平均元数据延迟](#hmfs-f8) |
 | 每个模型候选的训练与测试准确率 | 配对横条避免只显示训练结果；按候选名称对齐不同面板，明示截断坐标 | [ReDON F8：训练／测试](#redon-f8) |
 | 每个工作负载的模型与参考结果，以及一个汇总值 | 保留逐项配对，检查偏差是否相互抵消；面板换指标须另标单位 | [Assassyn F15：IPC 与几何均值](#assassyn-f15) |
+| 两个层次的并行配置影响模拟周转 | 用双层图例分开目标线程数与区间串／并行；逐配置标明各自完整仿真基线，不把倍数当硬件扩展收益 | [LoopPoint F7：目标核数与模拟资源](#looppoint-f7) |
 | 理论工作量缩减与实际运行加速 | 用显式图例配对两种依据，并另外区分串行／并行资源假设 | [LoopPoint F9：理论与实际](#looppoint-f9) |
 | 同一操作在多种输入规模下的时延与优化配置 | 如何读不同轴范围和超轴标注？分面后仍须统一单位 | [HMFS F10：目录枚举](#hmfs-f10) |
 | 不同访问条件下的吞吐与 P99 | 是否同时改善？同条件配对，分位数不等于完整分布 | [XTRA F9：事务负载敏感性](#xtra-f9) |
@@ -1661,6 +1663,21 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 **数据 → 画法：** 当比较同一配置在不同样本集上的表现时，像本图一样并列、明确图例并保留数值。纵轴从 **50%** 起，不能用可见柱长计算倍数。第四类标注 92.77%／74.87%，第一类为 85.01%／70.75%；训练与测试的增益分别是 7.76 与 4.12 个百分点，不是同一个改进幅度。图没有多次训练的波动、置信区间或样本量，不能据小差距断言统计显著或训练稳定性。
 
 §4.1 的模型设定包括最多五层超表面、一个 ReDON block、5% 光耦出与每层 32×32 meta-atoms；这里是数值模型的分类评估，不是已制作器件的测量，也不是吞吐、能耗或光学训练硬件流程。正文将读出选择与表达能力及稳定性联系起来，单张汇总柱图并不能单独证明这些原因。另看 [F8](#redon-f8) 比较非线性函数选择，不把两图不同自变量拼成同一配置的独立贡献。
+
+<a id="looppoint-f7"></a>
+## 原图卡：目标用几核，与代表区间怎样并行分开画
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![LoopPoint F7：完整双层图例、逐负载模拟加速](../experimental/assets/taco-2026-looppoint-F7.png)](../experimental/assets/taco-2026-looppoint-F7.png)
+
+**F7，25 页 TACO 扩展作者稿，物理 p17，样本外。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#looppoint-f7) · [图注及线程条件](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=17) · [§7.2 定义](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18) · [NPB 结果讨论](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=19)。
+
+横轴是 NPB 的九个负载，末项 geomean 为几何平均；纵轴 **Speedup** 为无量纲对数刻度。图例先分 **8 Core／16 Core**，每组再分 **Serial／Parallel**。图注限定 class C 输入与 passive wait；正文以应用 8／16 线程描述配置，并要求不同线程数分别 profiling。
+
+**数据 → 画法：** 两个配置维度处于不同层次时，用分层图例交代所属对象。本图的核／线程数属于被模拟应用；Serial 是代表区间接续模拟，Parallel 假定足够并行资源来同时模拟各区间。§7.2 把 actual speedup 定义为相对完整应用仿真的运行时间缩减。每个目标配置对自己的完整仿真作参照，不能把 8 与 16 核柱的比值当作目标硬件翻倍后的性能收益，也不能把 Parallel 理解为只给宿主分配 8 或 16 核。
+
+这是一张**模拟方法周转收益**图，不是目标芯片跑分快慢、请求延迟分布或实机扩展效率。对数轴柱高不按线性倍数读；图未给重复运行的不确定性。与同页 [F6：运行时间预测误差](#looppoint-f6) 分开验证准确性与代价；不能用加速证明预测正确。[F9](#looppoint-f9) 另对照 SPEC CPU2017 train 的理论与实际加速，工作负载和等待策略不同，不跨图按柱高排名。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

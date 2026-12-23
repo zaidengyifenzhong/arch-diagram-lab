@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、79 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、80 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1002,3 +1002,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![ReDON F7：四种读出公式的训练集与测试集准确率](assets/todaes-2026-redon-F7.png)
 
 [原文物理 p9](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=9) · [读法](../docs/experimental-figures.md#redon-f7)。修改：432 dpi 完整裁切，保留四类公式、训练／测试图例、百分数标注及 50%–100% 纵轴，排除图注和正文。不重绘、不改色；裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布 PDF。
+
+
+<a id="looppoint-f7"></a>
+## LoopPoint F7：目标线程数与代表区间的串／并行仿真
+
+署名：Alen Sabu、Zhantong Qiu、Harish Patil、Changxi Liu、Wim Heirman、Jason Lowe-Power、Trevor E. Carlson。*Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints*，DOI 10.1145/3799430。[25 页 TACO 23(1), Article 37, March 2026 扩展作者稿](https://github.com/alenks/alenks.github.io/blob/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf)，Git blob `571fa9ff4d9abcd7455bc3fd79555f1ed1fe4a24`，源 SHA-256 `3fd534206680a9e1772b708d84bf5e5b2b66e1902150cd1fa9a340eb9e9e36bc`；样本外补充。
+
+物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；核对 p17 F7、图注及 §7.1，p18–19 §7.2，未见本图第三方信用或许可例外。无作者背书含义。
+
+![LoopPoint F7：8与16核目标配置，各有串行与并行仿真加速](assets/taco-2026-looppoint-F7.png)
+
+[原文物理 p17](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=17) · [读法](../docs/experimental-figures.md#looppoint-f7)。修改：432 dpi 完整裁切，保留双层图例、全部工作负载与 geomean 标签、对数纵轴，排除图注与邻图；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
