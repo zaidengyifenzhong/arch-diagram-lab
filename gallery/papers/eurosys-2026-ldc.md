@@ -18,6 +18,8 @@ F1（物理第2页）比较独立缓存与逻辑池 → F4（物理第6页）追
 
 实验原图：[F12：数据与缓存同比增长](../../docs/experimental-figures.md#ldc-f12)。固定每副本 33.3% 的缓存占比，不等于固定容量；与 F9 的副本数、F10 的缓存占比扫描分开读。
 
+只读证据：[F7：访问分布、CSF 与吞吐](../../docs/experimental-figures.md#ldc-f7)。与 [F8 混合读写](../../docs/experimental-figures.md#ldc-f8) 分开读，热点下选择性冗余不等于机制失效。
+
 ## 图号导航
 
 [F1](#f1) · [F4](#f4) · [F5](#f5)

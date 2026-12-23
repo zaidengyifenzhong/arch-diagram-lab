@@ -1578,6 +1578,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 18-physical-page author proceedings PDF including ACM cover SHA matched. CC BY4 p2; full F2 and section2.3 p4/printed513 checked. No figure-specific third-party credit or exception identified; evaluation of prior systems is not reuse of their images. Both panels, per-panel legends/axes/scales and panel labels retained; caption and adjacent F3 excluded. Prototype motivating measurements of FORD/Motor only, no CREST curve. Two compute nodes with60 coordinators each and two memory nodes. TPC-C warehouses80 to20 versus SmallBank Zipf theta0.1 to1.22 are distinct contention controls. Axes in100KOPS, different y ranges; no cross-panel visual-height comparison or latency inference. No inference about undefined error marks. Supplemental outside fixed100."
+    },
+    {
+      "id": "eurosys-2026-ldc-f7",
+      "source_id": "eurosys-2026-ldc",
+      "figure": "F7",
+      "physical_page": 10,
+      "asset": "assets/eurosys-2026-ldc-F7.png",
+      "sha256": "e256d16932f99f0e52f2fe70ed751d2804e684efeed8b5c2588fe88ae5d8a5f2",
+      "width": 3024,
+      "height": 516,
+      "crop_box_pdf_points": [
+        54,
+        73,
+        558,
+        159
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 18-page author proceedings PDF SHA matched. CC BY4 p1; full F7/caption, Setup/section5.1 p10 and CSF definition section2.2 p3 checked. No figure-specific third-party credit or exception identified. Four complete subplots including legends, CSF and MOps/s axes, cache percentages/distributions, ratio labels and group labels preserved; caption and adjacent F8 excluded. Twig-kv deployed read-only microbenchmark, not real-world-trace simulator. Cache percent is per-replica capacity relative to dataset; CSF is normalized redundancy, not hit rate. Uniform and zipfian/hotspot use different capacity sets and y ranges. Hotspot80%reads/20%objects; selective redundancy at33.3% may benefit throughput, not monotonic universal CSF-performance causality. Supplemental outside fixed100."
     }
   ],
   "sources": {

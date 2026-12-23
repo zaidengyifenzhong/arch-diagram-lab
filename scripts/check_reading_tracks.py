@@ -52,7 +52,7 @@ def check():
     thumbnail_groups = {
         'browse-time': ('looppoint-f3',),
         'browse-validation': ('looppoint-f7', 'looppoint-f6', 'looppoint-f9', 'assassyn-f15', 'looppoint-f5', 'looppoint-f8', 'looppoint-f11', 'looppoint-f12', 'redon-f4'),
-        'browse-sensitivity': ('crest-f2', 'pipm-f14', 'ldc-f12', 'redon-f7', 'xtra-f8', 'crest-f11', 'hmfs-f15', 'ldc-f6', 'vcxlgen-f14', 'vcxlgen-f15', 'hmfs-f13', 'crest-f16', 'hmfs-f14', 'crest-f18', 'fused3s-f6', 'ldc-f9', 'pipm-f15', 'pipm-f16', 'ldc-f10', 'hmfs-f9', 'xtra-f9', 'fix-f9', 'xtra-f10', 'fused3s-f5', 'vcxlgen-f12', 'hmfs-f12', 'xtra-f11', 'crest-f12', 'crest-f13', 'ldc-f14', 'hmfs-f11'),
+        'browse-sensitivity': ('ldc-f7', 'crest-f2', 'pipm-f14', 'ldc-f12', 'redon-f7', 'xtra-f8', 'crest-f11', 'hmfs-f15', 'ldc-f6', 'vcxlgen-f14', 'vcxlgen-f15', 'hmfs-f13', 'crest-f16', 'hmfs-f14', 'crest-f18', 'fused3s-f6', 'ldc-f9', 'pipm-f15', 'pipm-f16', 'ldc-f10', 'hmfs-f9', 'xtra-f9', 'fix-f9', 'xtra-f10', 'fused3s-f5', 'vcxlgen-f12', 'hmfs-f12', 'xtra-f11', 'crest-f12', 'crest-f13', 'ldc-f14', 'hmfs-f11'),
         'browse-components': ('ldc-f2', 'ldc-f19', 'ldc-f18', 'ldc-f3', 'redon-f3', 'crest-f4', 'xtra-f2', 'crest-f3', 'pipm-f12', 'pipm-f5', 'pipm-f11', 'crest-f14', 'crest-f15', 'fused3s-f7', 'fused3s-f8', 'ldc-f8', 'vcxlgen-f13', 'fix-f8', 'pipm-f13', 'hmfs-f2', 'pipm-f4'),
         'browse-cost': ('hmfs-f7', 'looppoint-f1', 'assassyn-f12', 'assassyn-f13', 'hypas-f6', 'hypas-f5', 'ldc-f11', 'redon-f10', 'xtra-f12', 'ldc-f13', 'redon-f8', 'hmfs-f8', 'fix-f7', 'hmfs-f10', 'assassyn-f17', 'redon-f11', 'assassyn-f16', 'vcxlgen-f11', 'fix-f10', 'redon-f9', 'assassyn-f11'),
     }

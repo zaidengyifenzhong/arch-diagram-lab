@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **83 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **84 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -50,6 +50,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **缓存冗余更低，是否在所有分布下都更好？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F7.png" alt="LDC F7：不同只读分布下的CSF与系统吞吐四子图" width="260">](../experimental/assets/eurosys-2026-ldc-F7.png)<br>[读法](#ldc-f7) · [署名](../experimental/README.md#ldc-f7) | 冗余指标与性能分面；热点副本有取舍，不用一个内部指标替代吞吐。 |
 | **同样提高争用，为何两面板横轴方向不同？**<br>[<img src="../experimental/assets/asplos-2026-crest-F2.png" alt="CREST F2：仓库数递减和Zipf偏斜递增，分别报告FORD/Motor吞吐" width="260">](../experimental/assets/asplos-2026-crest-F2.png)<br>[读法](#crest-f2) · [署名](../experimental/README.md#crest-f2) | 分面保留各负载的控制变量、方向和刻度；动机实验没有 CREST 曲线。 |
 | **链路更慢，相对收益更大，是否代表绝对性能更好？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F14.png" alt="PIPM F14：50ns和100ns单向链路延迟的归一化IPC收益" width="260">](../experimental/assets/asplos-2026-pipm-F14.png)<br>[读法](#pipm-f14) · [署名](../experimental/README.md#pipm-f14) | 按负载配对参数条件；保留 Native CXL-DSM 基线，不用相对收益代替绝对 IPC。 |
 | **数据变大，缓存也跟着变大了吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F12.png" alt="LDC F12：保持每副本33.3%缓存占比时的数据规模与吞吐" width="260">](../experimental/assets/eurosys-2026-ldc-F12.png)<br>[读法](#ldc-f12) · [署名](../experimental/README.md#ldc-f12) | 绝对吞吐配组内收益倍数；固定占比不等于固定容量。 |
@@ -221,6 +222,7 @@
 | 扩大数据集但保持资源占比 | 按规模分组画绝对量，并就地标明资源也同比增大；组内相对基线不等于跨规模加速 | [LDC F12：固定缓存占比](#ldc-f12) |
 | 硬件延迟参数改变后的相对收益 | 按负载配对柱，图例标清参数单位，纵轴写出归一基线；更高倍数不能代替绝对性能比较 | [PIPM F14：单向链路延迟](#pipm-f14) |
 | 不同负载通过不同变量提高争用 | 分面并逐面板保留原变量与方向；不要合成一个通用争用横轴，也不按不同范围的曲线高度跨面板排名 | [CREST F2：既有系统动机实验](#crest-f2) |
+| 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](#ldc-f7) |
 | 固定资源下扩大工作集 | 分组显示规模与系统，容量和数据量分别标明；多指标保留各自单位、刻度及断轴 | [XTRA F8：固定 HCC、扩大数据集](#xtra-f8) |
 | 最多资源是否得到最高结果 | 画完整扫描曲线，不只给终点或最大值；横轴是配置而非时间，回落不单独证明原因 | [CREST F11：峰值与终点](#crest-f11) |
 | 扫描后只保留每项最优结果 | 分组柱必须标明选取规则；要比较达到峰值所需资源，另画扫描曲线，不能将最优柱当固定配置结果 | [HMFS F7：峰值聚合吞吐](#hmfs-f7) · [F8：单客户端平均时延](#hmfs-f8) |
@@ -1735,6 +1737,23 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 **数据 → 画法：** 不同工作负载通过不同自变量表达同一研究问题时，分面并保留原变量、方向与单位，而不是强行画成共用横轴。§2.3 配置为两个计算节点、每节点 60 个协调者及两个内存节点，是既有系统的原型动机实验；吞吐下降不单独证明下降全由某一种冲突造成，也不能取倒数当作单笔事务延迟。图未提供重复运行的不确定性定义，不据曲线形状断言统计显著。
 
 接着看同页 [F3：中止率与假中止比例](#crest-f3)、下一页 [F4：Motor 阶段耗时](#crest-f4)，分别核对原因与时间口径；这些都不是 CREST 改进后的验证。[F16](#crest-f16) 才把 CREST 纳入另一组争用评估，不能跨图直接把吞吐差当作同配置的改进幅度。
+
+<a id="ldc-f7"></a>
+## 原图卡：内部指标与最终性能分开，保留负载分布
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![LDC F7：完整均匀与其他分布的缓存相似度和吞吐](../experimental/assets/eurosys-2026-ldc-F7.png)](../experimental/assets/eurosys-2026-ldc-F7.png)
+
+**F7，18 页作者会议排版稿，物理 p10／印刷 p1390，样本外。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#ldc-f7) · [图注、Setup 与 §5.1](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=10) · [§2.2 CSF 定义](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=3)。
+
+(a) 均匀只读负载按 **10%、20%、33.3%** 缓存容量排列；(b) Zipfian／hotspot 分组各列 **10%、33.3%**。缓存百分比指**单个副本缓存可容纳的对象量相对数据集**，不是所有副本合计容量，也不是命中率。各组均比较 OrigCache 和 LDC，并分别画 (i) 无量纲 CSF 与 (ii) **Throughput (MOps/s)**；吞吐柱上倍数相对同条件 OrigCache，不能跨组当成同一个分母。
+
+**数据 → 画法：** 内部机制指标与结果指标使用配对分面，保留负载类别和容量条件，不把不同单位叠加。CSF 度量跨副本对象重复程度，0 表示示例定义下缓存内容互不重复，1 表示完全相同，不是访问命中概率。两组 CSF／吞吐面板的纵轴范围各自不同，先读刻度再比较，不能按视觉柱高跨面板排名。
+
+§5.1 解释：均匀访问下 LDC 避免冗余以扩大覆盖；热点负载中 **80% 读取访问 20% 对象**，33.3% 缓存已有空间覆盖热点后，LDC 会选择重复缓存热门对象，CSF 因而不必为零。图不能推出“冗余越低性能永远越好”，也不能仅凭指标共同变化证明单一因果关系。
+
+这是 Twig-kv 的集群原型只读微基准，Setup 使用 10M 键值对、24 B 键和 100 B 值，客户端读请求保持 sticky session；不是后文真实 trace 的模拟实验。图没有单请求延迟分布或重复运行不确定性。可先看 [F2 的 CSF 读法](#ldc-f2)，再看 [F8](#ldc-f8) 的混合读写与 tiny queue；不能把只读条件下的解释直接搬到写污染实验。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

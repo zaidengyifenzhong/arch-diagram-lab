@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、83 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、84 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1050,3 +1050,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![CREST F2：FORD和Motor在TPC-C与SmallBank争用扫描下的吞吐](assets/asplos-2026-crest-F2.png)
 
 [原文物理 p4／印刷 p513](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=4) · [读法](../docs/experimental-figures.md#crest-f2)。修改：432 dpi 完整双面板裁切，保留各自图例、全部轴与刻度、面板名，排除图注及相邻 F3；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
+
+
+<a id="ldc-f7"></a>
+## LDC F7：只读访问分布、缓存冗余与吞吐
+
+署名：Kiran Hombal、Henry Zhu、Shreesha G. Bhat、Neil Kaushikkar、Ramnatthan Alagappan、Aishwarya Ganesan。*A Logically Disaggregated Cache for Replicated Storage Systems*，DOI 10.1145/3767295.3803608。[18 页精确作者会议排版稿](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf)，Git blob `237975d1776e471c120c094009c3327fb0bd253c`，源 SHA-256 `0c18f5368823618b8bab286120632092092080fc047d8675863add7538c4b01d`；样本外补充。
+
+物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；核对 p10 F7、图注、Setup／§5.1 及 p3 §2.2 的 CSF 定义，未见本图第三方信用或许可例外。无作者背书含义。
+
+![LDC F7：均匀、Zipf与热点只读负载的CSF及吞吐完整四子图](assets/eurosys-2026-ldc-F7.png)
+
+[原文物理 p10／印刷 p1390](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=10) · [读法](../docs/experimental-figures.md#ldc-f7)。修改：432 dpi 完整裁切，保留四子图、全部图例、坐标、单位、组名及倍数标注，排除图注和相邻 F8；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
