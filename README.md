@@ -16,6 +16,7 @@
 
 - **[按19类研究对象找论文与图](catalog/by-object.md) · [按对象看设计精选](catalog/by-object.md#design-by-object)**：固定100篇，以及单列的样本外原图入口。
 - **[完整非实验原图图库：51 篇／246 条（含2个机制子区域）](gallery/README.md)**：GitHub 图页直接展示图片，附图号、物理页、署名、许可和修改说明。数量以[自动汇总](docs/catalog-access-coverage.md#gallery-summary)为准。
+- [仿真器技术资料原图：CloudSim Plus 接口与策略](technical/README.md#cloudsimplus-f3)：单列作者白皮书 1 图，不计入论文原图库或设计精选。
 - [论文来源目录](catalog/README.md)与[专门图号导读索引](catalog/README.md#source-linked-reading-guides)：区分直接原图、原文链接与尚未核实的入口；不把一个入口算作全篇完成。
 - [HTML 图库](gallery/index.html)：完整下载仓库后可本地打开，保留 JS、CSS、assets 相对目录，不能仅下载 HTML。GitHub 文件预览不执行筛选脚本；未开启 GitHub Pages；无需部署也可用上面的 Markdown 图集。
 

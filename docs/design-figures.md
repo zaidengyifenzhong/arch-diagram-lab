@@ -26,6 +26,8 @@
 
 [全部缩略图与按名称导航](design-browse.md) · [读图练习](exercises.md)
 
+[单列技术资料：CloudSim Plus 的模拟对象与策略接口](../technical/README.md#cloudsimplus-f3)（作者白皮书原图；不计论文图库或设计精选）
+
 ## 旧链接兼容入口
 
 既有书签仍定位到下面的原 ID；点击对应链接进入新页。GitHub Markdown 不执行自动重定向。
