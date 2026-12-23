@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、134 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、135 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -177,6 +177,7 @@
 |---|---|
 | **先选样本，还是先确定测量边界？**<br>[<img src="../gallery/assets/taco-2026-looppoint-F2-b5924a78d7c491e0.png" alt="LoopPoint F2：抽样选择与模拟执行的工作流" width="240">](../gallery/papers/taco-2026-looppoint.md#f2)<br>[LoopPoint F2 · 完整图与署名](../gallery/papers/taco-2026-looppoint.md#f2) · [读法](#workflow) | **生成的仿真器怎样调度与提交？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F9-23bf8e60dca171d9.png" alt="Assassyn F9：生成的 Rust 周期精确仿真器的调度与提交机制" width="240">](../gallery/papers/isca-2025-assassyn.md#f9)<br>[Assassyn F9 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f9) · [读法](#simulator-vs-rtl) |
 | **功能请求与计时指令为什么分通道？**<br>[<img src="../gallery/assets/asplos-2025-virtuoso-F4-1c9aadaf5c76870f.png" alt="Virtuoso F4：功能通道与指令流通道跨越 MimicOS 和体系结构模拟器" width="240">](../gallery/papers/asplos-2025-virtuoso.md#f4)<br>[F4 · 完整图与署名](../gallery/papers/asplos-2025-virtuoso.md#f4) · [读法](#fault-channels) | **一次缺页怎样沿两条通道往返？**<br>[<img src="../gallery/assets/asplos-2025-virtuoso-F5-e9cfc1306307cdbe.png" alt="Virtuoso F5：A 处理缺页及恢复遍历，B 将处理程序指令送入核心模型" width="240">](../gallery/papers/asplos-2025-virtuoso.md#f5)<br>[F5 · 完整图与署名](../gallery/papers/asplos-2025-virtuoso.md#f5) · [读法](#fault-channels) |
+| **新增指令轨迹怎样接入已有模拟器？**<br>[<img src="../gallery/assets/asplos-2025-virtuoso-F7-da857582ba2ba15d.png" alt="Virtuoso F7：Pin 生成的 MimicOS trace 与 App Trace 接入 ChampSim Core Model" width="240">](../gallery/papers/asplos-2025-virtuoso.md#f7)<br>[F7 · p9 · 署名与 CC0](../gallery/papers/asplos-2025-virtuoso.md#f7) · [读法](#virtuoso-trace-adapter) | 保留轨迹产生工具、格式和两个输入来源；功能请求与轨迹注入不是同一条边。 |
 | **处理缺页时，哪些步骤取决于条件？**<br>[<img src="../gallery/assets/asplos-2025-virtuoso-F6-c0e41ecf7916d5fd.png" alt="Virtuoso F6：页表层级检查、Yes/No 分支与不同分配路径" width="240">](../gallery/papers/asplos-2025-virtuoso.md#f6)<br>[F6 · p8 · 署名与 CC0](../gallery/papers/asplos-2025-virtuoso.md#f6) · [与通道图对读](#fault-channels) | F4/F5 交代跨模型交互，F6 展开条件选择；不是每次缺页都遍历所有框。 |
 | **先满足哪些设计条件，才需要这种模拟方式？**<br>[<img src="../gallery/assets/micro-2025-omnisim-F3-8bdba71f0ba8e7fe.png" alt="OmniSim F3：设计特征、程序行为及功能/性能模拟要求分类表" width="240">](../gallery/papers/micro-2025-omnisim.md#f3)<br>[F3 · p4 · 完整图与署名](../gallery/papers/micro-2025-omnisim.md#f3) · [读法](#omnisim-requirement-matrix) | 把输入设计的条件与工具要求分列，分类等级不是速度排名或缓存层级。 |
 | [<img src="../gallery/assets/micro-2025-omnisim-F2-c44d751e21643ef7.png" alt="OmniSim F2：目标 FIFO 时序与宿主线程调度" width="240">](../gallery/papers/micro-2025-omnisim.md#f2)<br>[F2 · 完整图与署名](../gallery/papers/micro-2025-omnisim.md#f2) · [读法](#target-vs-scheduling) | [<img src="../gallery/assets/micro-2025-omnisim-F7-c8fbf52ba9a2f5f8.png" alt="OmniSim F7：功能线程暂停、查询与性能线程反馈" width="240">](../gallery/papers/micro-2025-omnisim.md#f7)<br>[F7 · 完整图与署名](../gallery/papers/micro-2025-omnisim.md#f7) · [读法](#target-vs-scheduling) |
@@ -832,6 +833,19 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 画条件选择时，可借 F6 把页表层级检查、分配操作与 Yes／No 分支分开标注，再用 F4/F5 交代跨模型通道。图中不同页大小与分配路径不是每次缺页必经的统一步骤；箭头及编号不能读出真实故障耗时或分支发生概率。
 
 [返回缩略入口](#browse-simulation) · [整篇证据与计时层次](reading-virtuoso-figures.md)
+
+<a id="virtuoso-trace-adapter"></a>
+### 接入现有工具：画出适配过程与原有输入
+
+[![Virtuoso F7：MimicOS、Intel Pin Tool、ChampSim Trace Format 与 ChampSim 两类模型](../gallery/assets/asplos-2025-virtuoso-F7-da857582ba2ba15d.png)](../gallery/papers/asplos-2025-virtuoso.md#f7)
+
+*固定样本既有原图 · Konstantinos Kanellopoulos 等 · arXiv:2403.04635v2，22 页作者稿，物理 p9；不声明与出版社 PDF 字节一致 · CC0 1.0 · [完整署名、来源与裁切记录](../gallery/papers/asplos-2025-virtuoso.md#f7) · [原文页](https://arxiv.org/pdf/2403.04635v2#page=9)*
+
+左框将 MimicOS → Intel Pin Tool → 标有 ChampSim Trace Format 的指令记录串起，红色 B 线明确标 Inject MimicOS instructions from trace，进入右框 Core Model；已有 App Trace 从另一入口接入。同图的 A 线则连接 MMU model 与 Virtuoso，保留 Handle page fault／Restart PTW 标签。画集成方案时，应留下原工具的输入，再标新增数据从哪里产生、以什么格式、接到哪个模型，避免只画一个含糊的“插件”。
+
+与[F4／F5 的通道抽象](#fault-channels)对读时，本图补的是轨迹生成和接入，不是新硬件数据通路。图内 Load／Store 示例、EOF 和编号不能给出完整指令数、执行周期或宿主耗时，也不能证明与真实操作系统行为完全一致；本卡不补写未画出的接口实现或编号步骤。
+
+[返回仿真工作流缩略图](#browse-simulation)
 
 <a id="allocator-lifecycle"></a>
 ## 17. 生命周期：把触发操作与分支条件写在边上

@@ -52,6 +52,8 @@
 
 ## F7
 
+[精选：轨迹适配与原有输入](../../docs/design-figures.md#virtuoso-trace-adapter) · [F4：通道抽象](#f4) · [F5：缺页交互](#f5)。
+
 **非实验图 · 轨迹驱动模拟器集成图**
 
 ![图 7：轨迹驱动模拟器集成图。原论文 Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology，PDF 第 9 页。](../assets/asplos-2025-virtuoso-F7-da857582ba2ba15d.png)
