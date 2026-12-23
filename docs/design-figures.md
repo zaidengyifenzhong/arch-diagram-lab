@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 49 个案例、117 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 50 个案例、118 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -113,6 +113,7 @@
 | **不同域点一定对应不同数据块吗？**<br>[<img src="../gallery/assets/asplos-2025-fusion-F3-200df24065a82b45.png" alt="Diffuse F3：分块形状、偏移及投影导致的别名分块，保留全部五面板" width="240">](../gallery/papers/asplos-2025-fusion.md#f3)<br>[F3 · p4 · 完整图与署名](../gallery/papers/asplos-2025-fusion.md#f3) · [读法](#domain-to-store) | 对照域点与 store 子区域；不同颜色不保证独立存储，投影可能让域点别名。 |
 | **工具自动生成什么，哪里仍需人工输入？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F3-868774976094d76c.png" alt="StreamTensor F3：人工与自动箭头、四类编译产物及两个后端" width="240">](../gallery/papers/micro-2025-streamtensor.md#f3)<br>[F3 · p3 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f3) · [读法](#streamtensor-generation-boundary) | 用线型图例区分人工与自动工作，产物并列不等于运行阶段串行。 |
 | **整块动作拆成分块后，怎样保持配对？**<br>[<img src="../gallery/assets/asplos-2025-pccheck-F7-6ac4f47529c334b4.png" alt="PCcheck F7：GPU、DRAM、SSD 三行中的分块 C 与 P 以双下标配对" width="240">](../gallery/papers/asplos-2025-pccheck.md#f7)<br>[F7 · p5 · 完整图与署名](../gallery/papers/asplos-2025-pccheck.md#f7) · [读法](#pccheck-chunk-overlap) | 层级行定位资源，同一双下标追踪分块；重叠示意不提供测量时间。 |
+| **检查结果与继续细化的回路怎样分开？**<br>[<img src="../gallery/assets/asplos-2026-compass-F1-9667122e96f92d53.png" alt="Compass F1：属性与插桩 RTL 输入 Model Checker，伪反例回到污点方案细化" width="240">](../gallery/papers/asplos-2026-compass.md#f1)<br>[F1 · p5 · 完整图与署名](../gallery/papers/asplos-2026-compass.md#f1) · [读法](#compass-check-refine) | 属性作为独立输入；输出名称和回路条件保留原文，不把 timeout 与完整证明合并。 |
 | **报告失败的位置，就是需要修改的位置吗？**<br>[<img src="../gallery/assets/dac-2025-rights-F1-ceac754c43b7b57c.png" alt="Rights F1：绿色断言触发行、红色逻辑错误行与引用代码行号的人工分析" width="240">](../gallery/papers/dac-2025-rights.md#f1)<br>[F1 · p1 · 完整图与署名](../gallery/papers/dac-2025-rights.md#f1) · [读法](#rights-trigger-location) | 用相同行号跨代码与分析框定位；触发点与错误点分色，编号不是时钟或动态执行轨迹。 |
 | **调试案例怎样把日志与改动位置对应起来？**<br>[<img src="../gallery/assets/dac-2025-mage-F3-fc3ba6ea3abc8e6a.png" alt="MAGE F3：同一 RTL 案例中无检查点与有检查点的日志、修改与仿真结果对照" width="240">](../gallery/papers/dac-2025-mage.md#f3)<br>[F3 · p6 · 完整图与署名](../gallery/papers/dac-2025-mage.md#f3) · [读法](#mage-debug-evidence) | 保留输入、实际／期望值及被修改下标；成功／失败是此案例结果，不是总体成功率。 |
 | **软件保护动作落在哪一层，可靠性边界又在哪里？**<br>[<img src="../gallery/assets/asplos-2026-radshield-F3-0dbdc0e17d6d4221.png" alt="Radshield F3：任务复制、缓存动作与两种 ECC 配置的可靠性边界" width="240">](../gallery/papers/asplos-2026-radshield.md#f3)<br>[F3 · p5 · 完整图与署名](../gallery/papers/asplos-2026-radshield.md#f3) · [读法](#radshield-protection-boundaries) | 软件动作叠在存储层次上；边界旁写清硬件条件，不把可选 ECC 画成所有配置共有。 |
@@ -1524,5 +1525,18 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 左侧 Code 的第 16 行用绿色标 Triggered，第 8 行用红色标 Logic error；右侧 Human deduction 的 Code Analysis 依次引用 16、11、13、6、7、8，颜色与左侧端点一致。Logs 与 Spec 各自有箭头进入分析框，代码也从左侧接入；Spec 中的 Ports／Function 保留为 `xxx`，图没有给出完整规格。
 
 画定位案例时，可保持源代码行号，再在分析框引用这些行号，用不同标记区分“在哪里发现失败”和“哪里被指出有问题”。这里的编号是代码位置，箭头不是目标电路连接，也不说明硬件按 16→11→13 的顺序执行。图题框明确写 Human deduction，不能把这条人工分析示意当成模型实际生成的轨迹、修复成功率或形式正确性证明。与 [MAGE F3](#mage-debug-evidence) 对照，后者保留日志内容、改动和仿真结果，本图着重把报告位置映射回代码；两图不是同一任务或同一评估。
+
+[返回软件接口与运行时缩略图](#browse-software)
+
+<a id="compass-check-refine"></a>
+## 50. 验证流程：检查对象、属性与细化回路分开画
+
+[![Compass F1：初始污点方案、模型检查输出与伪反例细化回路](../gallery/assets/asplos-2026-compass-F1-9667122e96f92d53.png)](../gallery/papers/asplos-2026-compass.md#f1)
+
+*固定样本既有原图 · Yuheng Yang、Qinhan Tan、Thomas Bourgeat、Sharad Malik、Mengjia Yan · 作者托管 ASPLOS 2026 Volume 2 ACM 会议排版稿，物理 p5；不声称与出版社文件字节一致 · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/asplos-2026-compass.md#f1) · [原文页](https://people.csail.mit.edu/mengjia/data/2026.ASPLOS.Compass.pdf#page=5)*
+
+左侧 Initial Taint Scheme 标 Low Precision／Low Overhead，接到 RTL Design + Taint Logic，再进入 Model Checker；Security Property 从上方单独输入。右侧保留 Unbounded Proof、Bounded Proof (timeout)、Valid Counterexample 三种文字，Spurious Counterexample 则位于下方回路旁，沿 Refine the Taint Scheme 返回插桩设计。①②③ 标注流程位置，没有时钟或耗时刻度。
+
+画迭代验证工具时，可将“被检查的表示”和“要检查的属性”分入口，并在回箭头旁标明触发细化的结果，避免用一条无条件反馈线暗示所有结果都重试。这里按图上标签区分结果，不把 Bounded Proof (timeout) 改称无界证明，也不从回路推断固定迭代次数、必然终止或验证覆盖率。框图描述工具流程，不是目标芯片数据通路；Low Overhead 是初始方案的图内描述，不是这张图提供的性能测量。本例仅用于辨认验证流程的输入、输出与反馈条件。
 
 [返回软件接口与运行时缩略图](#browse-software)

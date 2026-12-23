@@ -14,6 +14,8 @@
 
 ## F1
 
+[精选：检查对象、属性与细化回路](../../docs/design-figures.md#compass-check-refine)。
+
 **非实验图 · 污点验证总体流程图**
 
 ![图 1：污点验证总体流程图。原论文 Compass: Navigating the Design Space of Taint Schemes for RTL Security Verification，PDF 第 5 页。](../assets/asplos-2026-compass-F1-9667122e96f92d53.png)
