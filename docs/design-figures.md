@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、138 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、139 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -53,6 +53,7 @@
 | **跨芯粒数据与反馈分别接到哪里？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F11-22986ba083898424.png" alt="DICE PHY F11：发送缓冲、串行链路、接收与解码，以及 ACK/NACK 回线" width="240">](../gallery/papers/isca-2026-dicephy.md#f11)<br>[F11 · p8 · 来源与许可](../gallery/papers/isca-2026-dicephy.md#f11) · [读法](#dice-router-feedback) | 在路由器边界内标缓冲和处理部件，反向线标消息名；连线不是时间轴。 |
 | **本地执行用哪个版本，何时跨节点取入？**<br>[<img src="../gallery/assets/asplos-2026-crest-F8-772f5d07f35be051.png" alt="CREST F8：CN 本地记录缓存、MN 远端记录与执行区域" width="240">](../gallery/papers/asplos-2026-crest.md#f8)<br>[F8 · p7 · 署名与许可](../gallery/papers/asplos-2026-crest.md#f8) · [读法](#crest-local-remote) | 先画存放边界，再展开执行块；取入箭头不是每次请求的必经路径。 |
 | **请求跨过哪些硬件节点与协议域？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F3-268516eb2f782bc2.png" alt="vCXLGen F3：Intel/Arm 主机与 CXL 内存节点、协议域和编号请求路径" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f3)<br>[F3 · p5 · 完整原图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f3) · [边界→时序](#protocol) | 颜色区分协议域，编号箭头追请求与响应；不是物理布线或延迟坐标。 |
+| **模型存在哪里，访问它的硬件在哪里？**<br>[<img src="../gallery/assets/micro-2025-lvm-F7-07ace1bb2e10e1a8.png" alt="LVM F7：处理器 MMU 内的 Walk Cache、Walker 与主存中的模型和页表项" width="240">](../gallery/papers/micro-2025-lvm.md#f7)<br>[F7 · p9 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f7) · [读法](#lvm-hardware-placement) | 处理器部件与主存内容分边界画；页内表示的放大不应读成新增硬件单元。 |
 | **系统有哪些部件，数据在哪里？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png" alt="PIPM F6：主机、CXL 节点与映射表；查询不等于搬运" width="240">](../gallery/papers/asplos-2026-pipm.md#f6)<br>[PIPM F6 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f6) · [读法](#overview) · [F6/F9 对读](#pipm-resource-events) | **逻辑共享的数据实际在哪里？**<br>[<img src="../gallery/assets/eurosys-2026-ldc-F4-22562e616ccd60b3.png" alt="LDC F4：本地命中、远程命中与写入分流" width="240">](../gallery/papers/eurosys-2026-ldc.md#f4)<br>[LDC F4 · 完整图与署名](../gallery/papers/eurosys-2026-ldc.md#f4) · [读法与实验](#cache-placement) |
 | **文件内容与元数据结构怎么分开？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F3-746a3cf5aea89e93.png" alt="HMFS F3：数据服务器、元数据服务器与局部索引展开" width="240">](../gallery/papers/socc-2025-hmfs.md#f3)<br>[HMFS F3 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f3) · [读法与实验](#metadata-structure) | **共享池中的哪些内容需要协调？**<br>[<img src="../gallery/assets/sosp-2026-xtra-F3-8a43d513a34f2413.png" alt="XTRA F3：协调目录的锁与版本，以及分离的应用数据、索引和日志" width="240">](../gallery/papers/sosp-2026-xtra.md#f3)<br>[XTRA F3 · 完整图与署名](../gallery/papers/sosp-2026-xtra.md#f3) · [读法与实验](#xtra-coordination) |
 | **生成 RTL 怎样实现 stage、寄存器和 FIFO？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F10-78eb47fb1dd25852.png" alt="Assassyn F10：stage、寄存器与 FIFO 的 RTL 支持结构" width="240">](../gallery/papers/isca-2025-assassyn.md#f10)<br>[Assassyn F10 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f10) · [读法](#simulator-vs-rtl) | 这是工具生成的硬件支持结构，不是宿主模拟器进程；同文 F9 才展开软件调度。 |
@@ -378,6 +379,19 @@ F4 用同一个橙色 VPN=139 贯穿 (a) 地址关系、(b) 分段映射与 (c) 
 **反例：** 把编号①②读成必经的先后步骤，或把可见位宽之和当完整存储预算。完整字段、对齐和实现开销更适合另列表格。
 
 **字段属于哪个对象？** 对照 [XTRA F4：对象映射到目录槽，再用虚线放大 64-bit Slot](../gallery/papers/sosp-2026-xtra.md#f4)与 [LVM F8：缓存条目的 Tag／Model 分组](../gallery/papers/micro-2025-lvm.md#f8)。前者需要先定位字段依附的槽，后者用括注说明字段如何组成两组；LVM 这里是页表遍历缓存条目，不是 PTE 编码。借鉴时先命名容器，再画字段边界并逐项标位宽，不按框的像素宽度估算位数；放大引线和分组括注都不表示查询先后。两篇的字段名、位宽与语义各自成立，不能互相套用。
+
+<a id="lvm-hardware-placement"></a>
+### 模型与访问硬件：把存放边界画出来
+
+[![LVM F7：处理器核心与主存之间的硬件部件、模型和页表项](../gallery/assets/micro-2025-lvm-F7-07ace1bb2e10e1a8.png)](../gallery/papers/micro-2025-lvm.md#f7)
+
+*固定样本既有原图 · Kaiyang Zhao 等 · 留存的 MICRO 2025 历史精确稿，物理 p9 · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/micro-2025-lvm.md#f7) · [原文页](https://www.pdl.cmu.edu/PDL-FTP/BigLearning/kzhao-MICRO25.pdf#page=9)*
+
+Processor Core 外框内先列 Exec Units 与 I/D Caches，再在 MMU 内区分 L1／L2 TLB、LVM Walk Cache 和 LVM Page Table Walker。Main Memory 另有自己的外框：右列是 Data Page、Model Page、GPT Page，左侧放大 model 与 PTE 的表示，并用虚线与页面对应。模型中的 `a`、`b` 与 `M` 标签不能因为画成小框，就当成处理器内新增的执行单元。
+
+解释一种表示怎样落到系统中时，可先用这种“部件容器＋存储页面＋局部放大”的组合，再连接[同文 F4／F8 的地址关系与字段](#representation)：字段图回答存什么，本图回答位于哪一侧、由哪些具名部件连接。①–③可以帮助定位图中连线，却没有时间刻度；本卡不据编号补写缓存命中条件、完整访问序列、内存请求数或时延，也不把框的面积当成芯片面积或页容量。
+
+[返回硬件结构缩略图](#browse-structure)
 
 <a id="lvm-insertion-before-after"></a>
 ### 前后对照：保留对象身份，再标改变的位置

@@ -68,6 +68,8 @@
 
 ## F7
 
+[精选：模型与访问硬件的存放边界](../../docs/design-figures.md#lvm-hardware-placement) · [F4：地址关系](#f4) · [F8：字段表示](#f8)。
+
 **非实验图 · LVM 硬件框图**
 
 ![图 7：LVM 硬件框图。原论文 Learning to Walk: Architecting Learned Virtual Memory Translation，PDF 第 9 页。](../assets/micro-2025-lvm-F7-07ace1bb2e10e1a8.png)
