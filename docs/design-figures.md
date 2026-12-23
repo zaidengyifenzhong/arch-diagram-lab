@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、107 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、108 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -55,6 +55,7 @@
 | **主机接口与网络收发在哪里相接？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F4-1fc3e7b46551bd57.png" alt="NetSparse F4：Host、PCIe、NoC 与 Concat/Deconcat 收发通路" width="240">](../gallery/papers/micro-2025-netsparse.md#f4)<br>[NetSparse F4 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f4) · [读法](#nic-boundaries) | 先认硬件边界，再按箭头区分出站拼接与入站拆分。 |
 | **本地在哪里，百分比数的又是什么？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F1-fd20fca07ac1a5b5.png" alt="PIPM F1：主机本地 DRAM 与 CXL 共享池的拓扑边界" width="240">](../gallery/papers/asplos-2026-pipm.md#f1)<br>[F1 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f1) · [拓扑与 F5/F11 对读](#pipm-topology-evidence) | 区分迁移次数、访问命中与时间损失，不能由链路推出比例。 |
 | **结果的每一项从哪里来？**<br>[<img src="../gallery/assets/micro-2025-loopfrog-F5-6efbe3c3508752f8.png" alt="LoopFrog F5：T1 结果逐项选择 SSB 条目或 Memory" width="240">](../gallery/papers/micro-2025-loopfrog.md#f5)<br>[F5 · p6 · 完整图与署名](../gallery/papers/micro-2025-loopfrog.md#f5) · [读法](#loopfrog-read-selection) | 将存储位置与结果按行对齐，用箭头标明本例选中的来源；不把选择关系画成时间轴。 |
+| **软件分配与硬件查询怎样放在同一总览？**<br>[<img src="../gallery/assets/arxiv-2508.02007v2-revelator-F4-ef9471b6a055c395.png" alt="Revelator F4：OS分配与硬件转换的独立入口、协同边界和回退出口" width="240">](../gallery/papers/isca-2026-revelator.md#f4)<br>[F4 · p5 · 完整图与署名](../gallery/papers/isca-2026-revelator.md#f4) · [读法](#revelator-os-hardware) | 跨层总览分别标请求入口、共享规则与出口；编号不等于一次请求的连续时序。 |
 | **新增部件放在哪里？**<br>[<img src="../gallery/assets/micro-2025-loopfrog-F3-12f4d67c0e11b787.png" alt="LoopFrog F3：共享、分区、复制和新增的处理器结构" width="240">](../gallery/papers/micro-2025-loopfrog.md#f3)<br>[F3 · 完整图与署名](../gallery/papers/micro-2025-loopfrog.md#f3) · [对读](#loopfrog-buffer-boundary) | **该部件内部保存什么？**<br>[<img src="../gallery/assets/micro-2025-loopfrog-F4-34807b550c7a3b1a.png" alt="LoopFrog F4：推测状态缓冲区的切片、字段及读写接口" width="240">](../gallery/papers/micro-2025-loopfrog.md#f4)<br>[F4 · 完整图与署名](../gallery/papers/micro-2025-loopfrog.md#f4) · [对读](#loopfrog-buffer-boundary) |
 | **查询在哪里进入计算型 SSD？**<br>[<img src="../gallery/assets/arxiv-2606.26468v1-grains-F6-f5465aed3651a526.png" alt="GRAINS F6：主机、SSD 控制器、内部 DRAM 元数据与 NAND die 内 PE" width="240">](../gallery/papers/isca-2026-grains.md#f6)<br>[F6 · p7 · 完整图与署名](../gallery/papers/isca-2026-grains.md#f6) · [读法](#grains-host-device) | 用嵌套边界区分主机、控制器和闪存内部；编号路径不是延迟刻度。 |
 
@@ -1238,6 +1239,21 @@ F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与�
 *固定样本既有原图 · Konstantinos Kanellopoulos 等 · 精确 arXiv:2508.02007v2，物理 p3 · CC0 1.0 · [完整署名、来源与裁切说明](../gallery/papers/isca-2026-revelator.md#f1) · [原文页](https://arxiv.org/pdf/2508.02007v2#page=3)；不声称与出版社版一致。*
 
 开篇要解释“改变了哪一步”时，像本图一样让两面板都从 Virtual Address 进入，保留 TLB Lookup、Page Table Walk、Data Fetch，并用 TLB Miss 的虚线对齐；下方单独加 PA Predicted → Speculative Data Fetch，读者无需重新辨认一套模块。这里的 Saved Cycles、Likely DRAM access／Likely cache hit 表达设计动机，不是测量值或每次访问的保证；条块长度不能换算为时延，也没有展示预测失败后的完整处理路径。后续可看[同版 F4 的硬件／OS 总览](../gallery/papers/isca-2026-revelator.md#f4)，再定位负责这些动作的部件。
+
+<a id="revelator-os-hardware"></a>
+### 从动机对照到跨层实现：保留两个请求入口
+
+[![Revelator F4：OS 分层分配、回退机制与硬件推测引擎](../gallery/assets/arxiv-2508.02007v2-revelator-F4-ef9471b6a055c395.png)](../gallery/papers/isca-2026-revelator.md#f4)
+
+*固定样本既有原图 · Konstantinos Kanellopoulos 等 · 精确 arXiv:2508.02007v2，物理 p5 · CC0 1.0 · [完整署名与裁切记录](../gallery/papers/isca-2026-revelator.md#f4) · [同版原文页](https://arxiv.org/pdf/2508.02007v2#page=5)；不声称与出版社版一致。*
+
+上半部的 Allocation Request 进入 OS 的 Tiered Hash-based Allocation，右侧单独标 Fallback → Conventional Allocation Mechanism；下半部的 Translation Request 则先进入硬件 TLB Hierarchy，Miss 再进入 Speculation Engine 并接向 Memory Hierarchy。虚线把 OS 与 Hardware 分开，蓝色跨层双向箭头标出协同连接。已有同版图卡说明两层共享哈希规则；图本身并未把这条连接展开为具体通信协议。
+
+适合借鉴的是“分层＋各自入口＋明确回退出口”：先让读者知道谁处理哪类请求，再用共同的 VPN、Seed 和 Hash 标签联系两层。编号 1–8 分布在不同层，不意味着每次转换都从 OS 分配开始，也不是八个连续硬件周期。红色虚线、绿色勾与图内回退可以定位不同路径，但不能据此量化失败概率、等待时间或实测节省。
+
+与 [F1 动机对照](../gallery/papers/isca-2026-revelator.md#f1) 连看：F1 示意新旧路径为何可能节省周期，F4 定位负责这些动作的 OS 与硬件部件。二者都不是性能测量；具体触发条件和效果仍需同版正文与评估证据。
+
+[返回结构缩略图](#browse-structure)
 
 [返回事件缩略图](#browse-state)
 

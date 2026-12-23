@@ -30,6 +30,8 @@ Revelator · arXiv v2固定版本；不独立断言正式会议身份或出版�
 
 ## F4
 
+[精选：OS 与硬件的两个请求入口](../../docs/design-figures.md#revelator-os-hardware) · [F1：新旧路径动机对照](#f1)。
+
 ### 图 4
 
 **非实验图 · 硬件与操作系统协同总览图**
