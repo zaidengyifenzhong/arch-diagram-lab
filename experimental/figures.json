@@ -1464,6 +1464,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 18-page ACM-cover-plus-article PDF SHA matched. Physical p2 CC BY 4.0, complete Figure 11 p11 / printed p520, sections 8.1–8.3 p10–11 checked. Three complete workload panels, shared legend, all axes and labels retained; neighboring Figures 12/13 and caption excluded. No figure-specific third-party image credit or license exception identified. Real five-machine RDMA prototype testbed, aggregate compute-node throughput, coordinators not physical machines. SmallBank y range differs despite same 100 KOPS unit. Preserve source inconsistency: text says 1–40 threads per node and two coordinators per thread across three nodes while stating total 24–240, matching plotted range; do not silently infer thread-count mapping. Nonmonotonic throughput is not steady-state saturation proof; endpoint gain differs from peak comparison. Supplemental outside fixed100."
+    },
+    {
+      "id": "sosp-2026-xtra-f8",
+      "source_id": "sosp-2026-xtra",
+      "figure": "F8",
+      "physical_page": 11,
+      "asset": "assets/sosp-2026-xtra-F8.png",
+      "sha256": "c068b7264b807c68743b775941b9d2cf5f2824b4ea5e804cd621d8d542756e88",
+      "width": 3048,
+      "height": 612,
+      "crop_box_pdf_points": [
+        52,
+        69,
+        560,
+        171
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 17-page author proceedings PDF SHA matched; physical p1 CC BY 4.0, p11/printed279 complete F8 and p10 sections5.1–5.2/Table1 checked. No figure-specific third-party image credit or license exception identified. All three panels, shared legends, linear throughput and logarithmic latency axes, KVS latency axis break, units and scale labels retained; caption/F9 excluded. Bars encode systems, circles/triangles P50/P99 at corresponding system positions within each S/M/L group, not a time trace or CDF. Dataset totals differ by workload; fixed 200MB HCC, 8 VM emulation on physical CXL2.0, not actual cross-host CXL3.0 hardware. Motor uses separate four-machine RDMA setup. Supplemental outside fixed100."
     }
   ],
   "sources": {

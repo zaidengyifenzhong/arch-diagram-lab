@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **77 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **78 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -49,6 +49,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **数据集扩大，固定缓存容量是否仍够用？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F8.png" alt="XTRA F8：S/M/L 数据集规模下吞吐柱与 P50/P99 时延，保留双轴和断轴" width="260">](../experimental/assets/sosp-2026-xtra-F8.png)<br>[读法](#xtra-f8) · [署名](../experimental/README.md#xtra-f8) | 固定资源容量，明确每个负载的规模定义；柱读左轴，分位点读右轴。 |
 | **扫描终点能代表峰值吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F11.png" alt="CREST F11：协调者增加时的吞吐曲线，TPC-C 峰值不在终点" width="260">](../experimental/assets/asplos-2026-crest-F11.png)<br>[读法](#crest-f11) · [署名](../experimental/README.md#crest-f11) | 保留完整曲线才能区分终点收益与峰值；三面板同单位但纵轴范围不同。 |
 | **生产名称代表原始 trace 吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F15.png" alt="HMFS F15：按三家生产系统公开操作比例生成合成负载的吞吐" width="260">](../experimental/assets/socc-2025-hmfs-F15.png)<br>[读法](#hmfs-f15) · [署名](../experimental/README.md#hmfs-f15) | 分组柱比较系统；用同页配置表交代操作组成，不能由比例恢复原始到达顺序。 |
 | **曲线最优点是实测选出，还是模型估计？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F6.png" alt="LDC F6：六面板 P_est 曲线及 R_opt，R 按每副本缓存归一" width="260">](../experimental/assets/eurosys-2026-ldc-F6.png)<br>[读法](#ldc-f6) · [署名](../experimental/README.md#ldc-f6) | 实测访问时延是模型输入；不能把估计曲线当逐点实测吞吐或准确性验证。 |
@@ -211,6 +212,7 @@
 | 跨数量级的单次与整链耗时 | 单位、计时范围相同吗？对数轴＋条件分面 | [Fix F7：调用与编排](#fix-f7) |
 | 同一吞吐数据的绝对量与相对增益 | 要容量预算还是相对提升？保留 Mops/s 柱高，倍数作同组基线标注 | [LDC F8(b)：一套数据，两种读数](#throughput-and-ratio) |
 | 覆盖、吞吐、命中与读写时延 | 中间指标和结果怎样对照？各面板保留分母与条件 | [LDC F8：混合读写](#ldc-f8) |
+| 固定资源下扩大工作集 | 分组显示规模与系统，容量和数据量分别标明；多指标保留各自单位、刻度及断轴 | [XTRA F8：固定 HCC、扩大数据集](#xtra-f8) |
 | 最多资源是否得到最高结果 | 画完整扫描曲线，不只给终点或最大值；横轴是配置而非时间，回落不单独证明原因 | [CREST F11：峰值与终点](#crest-f11) |
 | 扫描后只保留每项最优结果 | 分组柱必须标明选取规则；要比较达到峰值所需资源，另画扫描曲线，不能将最优柱当固定配置结果 | [HMFS F7：峰值聚合吞吐](#hmfs-f7) · [F8：单客户端平均时延](#hmfs-f8) |
 | 同单位但系统边界不同的参考值 | 分组柱保留原单位，并显式标出本地／分布式条件；不能直接相减归因 | [HMFS F8：平均元数据延迟](#hmfs-f8) |
@@ -1625,6 +1627,23 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 **数据 → 画法：** TPC-C 曲线显示吞吐先升后回落，因此“240 协调者时的相对收益”不等于“各自峰值之比”。保留中间点和完整扫描范围，读者才能看到这个区别；若只画峰值柱，还须另交代对应配置。正文将扩展性优势归于字段级并发，曲线本身不能隔离这个原因，也不证明持续运行时的饱和或方差。
 
 同页 [F12](#crest-f12)补平均／P50 时延，[F13](#crest-f13)只在 240 协调者比较尾分位，不能把它当成本图所有横轴点的尾时延。跨论文的 [HMFS F7](#hmfs-f7)则只保留扫描所得峰值，是另一种呈现目的；两篇的操作与系统条件不同，不比较绝对性能。
+
+<a id="xtra-f8"></a>
+## 原图卡：固定 HCC 容量，数据集扩大后怎样读吞吐与分位数？
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![XTRA F8：完整三面板、系统图例与双轴](../experimental/assets/sosp-2026-xtra-F8.png)](../experimental/assets/sosp-2026-xtra-F8.png)
+
+**F8，17 页 SOSP 2026 作者 Git 稿，物理 p11／印刷 p279，样本外。** [署名与 CC BY 4.0](../experimental/README.md#xtra-f8) · [图与正文](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=11) · [§5.1–5.2 与 Table 1](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=10)。
+
+三面板为 KVS、SmallBank、TPCC，每个 S/M/L 组内五根柱按图例对应 Motor、Sundial-CXL、Tigon、XTRA-NHCC、XTRA。柱读左轴 **Throughput (K txn/s)**；同位置的灰色圆点／粉色三角分别读右轴 **P50／P99 Latency (µs)**。分位点连线是在每个规模组内连接不同系统，不是时间演化或同一系统的连续负载轨迹。右轴使用对数刻度，KVS 还在 64 与 4096 µs 之间断轴；各面板范围不同，不能按视觉高度跨轴、跨面板比较。这些是离散分位点，不是 CDF，P99−P50 也不是某一事务的阶段耗时。
+
+Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，SmallBank 账户数 1.2M／5M／20M，TPCC 仓库数 24／240／960；S/M/L 不是相同字节数或共同倍数。HCC 保持 200 MB，XTRA 与 XTRA-NHCC 的 CD 都为 200 MB。KVS 每事务访问 10 条记录、每次访问写比例 5%，KVS／SmallBank 的 Zipf θ=0.7；TPCC NewOrder／Payment 跨仓库概率为 60%／90%。这与 [F9 固定 M 规模后改变负载特征](#xtra-f9)是不同问题。
+
+§5.1 使用双路 Xeon、实际 CXL 2.0 设备上的 **8 VM 模拟多主机 pod**，预热 10 s、测量 30 s；跨 VM 一致性由物理机器提供，不是真正跨主机 CXL 3.0 平台。Motor 则在独立四台机器、100 Gbps InfiniBand 的 RDMA 环境测量。不能将图当作同一物理互连下单一协议开关的效果，也不能从吞吐倒数推出分位时延。
+
+**数据 → 画法：** 规模跨越固定容量边界时，保留每组的系统次序、容量条件和规模表，再分别呈现吞吐与时延；完整双轴、断轴比只标“快多少倍”更能保留读数边界。正文将大规模下降与 HCC 容量及迁移联系起来，但本图本身不是命中率测量或单次事务路径证明。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

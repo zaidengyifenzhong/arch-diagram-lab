@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、77 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、78 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -978,3 +978,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![CREST F11：三种工作负载的吞吐与协调者数量曲线](assets/asplos-2026-crest-F11.png)
 
 [原文物理 p11](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=11) · [读法](../docs/experimental-figures.md#crest-f11)。修改：432 dpi 完整三面板裁切，保留共享图例、全部轴、单位与分面标签，排除图注和邻近 F12／F13。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
+
+
+<a id="xtra-f8"></a>
+## XTRA F8：固定 HCC 容量下扩大数据集
+
+署名：Zhijun Yang、Yu Hua、Ming Zhang、Menglei Chen、Xumin Chen、Aoyang Tong。*XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod*，SOSP 2026，DOI 10.1145/3830418.3843888。来源：[17 页精确作者 Git 文件](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf)，Git blob `aa0c709a68468b07bcfb868ceaa3f4b4046976f0`，源 SHA-256 `40b34fa1dd59b318df3de14a9dc97e355f928618b9fcc96b3a5a7325d89b5ddb`。样本外补充，不增加固定样本覆盖。
+
+本版物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；核对 F8、图注与 §5.1–5.2／Table 1（物理 p10–11），未见本图第三方图像信用或许可例外。无作者背书含义。
+
+![XTRA F8：三种数据集规模的吞吐及 P50/P99 时延](assets/sosp-2026-xtra-F8.png)
+
+[原文物理 p11](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=11) · [读法](../docs/experimental-figures.md#xtra-f8)。修改：432 dpi 完整三面板裁切，保留全部轴、单位、系统与分位数图例以及 KVS 时延断轴，排除图注和 F9。不重绘、不改色；裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布 PDF。
