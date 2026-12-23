@@ -52,6 +52,8 @@
 
 ## F6
 
+[接看 F7：分块后的重叠](#f7) · [精选对读](../../docs/design-figures.md#pccheck-chunk-overlap)。
+
 **非实验图 · 并发检查点执行时序图**
 
 ![图 6：并发检查点执行时序图。原论文 PCcheck: Persistent Concurrent Checkpointing for ML，PDF 第 5 页。](../assets/asplos-2025-pccheck-F6-6a356d2e6087cc2e.png)
@@ -63,6 +65,8 @@
 修改说明：Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.
 
 ## F7
+
+[精选：整块到分块的重叠画法](../../docs/design-figures.md#pccheck-chunk-overlap) · [F6：整块时序](#f6) · [F5：版本存放层级](#f5)。
 
 **非实验图 · 分块检查点流水线图**
 

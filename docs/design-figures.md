@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、102 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、103 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -102,6 +102,7 @@
 | **形式定义怎样落到一个可追踪的例子？**<br>[<img src="../gallery/assets/asplos-2025-fusion-F2-ba5a763eb98908aa.png" alt="Diffuse F2：IR 语法与同色数据分区、Point Tasks 对应" width="240">](../gallery/papers/asplos-2025-fusion.md#f2)<br>[F2 · p3 · 完整图与署名](../gallery/papers/asplos-2025-fusion.md#f2) · [读法](#diffuse-ir-example) | 先用语法表定义对象，再用同色子区域和任务对应解释关系；不是设备放置图。 |
 | **不同域点一定对应不同数据块吗？**<br>[<img src="../gallery/assets/asplos-2025-fusion-F3-200df24065a82b45.png" alt="Diffuse F3：分块形状、偏移及投影导致的别名分块，保留全部五面板" width="240">](../gallery/papers/asplos-2025-fusion.md#f3)<br>[F3 · p4 · 完整图与署名](../gallery/papers/asplos-2025-fusion.md#f3) · [读法](#domain-to-store) | 对照域点与 store 子区域；不同颜色不保证独立存储，投影可能让域点别名。 |
 | **工具自动生成什么，哪里仍需人工输入？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F3-868774976094d76c.png" alt="StreamTensor F3：人工与自动箭头、四类编译产物及两个后端" width="240">](../gallery/papers/micro-2025-streamtensor.md#f3)<br>[F3 · p3 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f3) · [读法](#streamtensor-generation-boundary) | 用线型图例区分人工与自动工作，产物并列不等于运行阶段串行。 |
+| **整块动作拆成分块后，怎样保持配对？**<br>[<img src="../gallery/assets/asplos-2025-pccheck-F7-6ac4f47529c334b4.png" alt="PCcheck F7：GPU、DRAM、SSD 三行中的分块 C 与 P 以双下标配对" width="240">](../gallery/papers/asplos-2025-pccheck.md#f7)<br>[F7 · p5 · 完整图与署名](../gallery/papers/asplos-2025-pccheck.md#f7) · [读法](#pccheck-chunk-overlap) | 层级行定位资源，同一双下标追踪分块；重叠示意不提供测量时间。 |
 | **并发版本怎样贯穿不同存储层？**<br>[<img src="../gallery/assets/asplos-2025-pccheck-F5-a4b4fd793119eecf.png" alt="PCcheck F5：检查点颜色跨 GPU、DRAM 与 SSD/PMEM，CPU 管理角色另列" width="240">](../gallery/papers/asplos-2025-pccheck.md#f5)<br>[F5 · p4 · 完整图与署名](../gallery/papers/asplos-2025-pccheck.md#f5) · [读法](#pccheck-version-placement) | 颜色标版本归属，外框标存放层级；位置与连线不能替代一致性证明。 |
 | **目标算子的语义和成本怎样交代？**<br>[<img src="../gallery/assets/asplos-2025-chassis-F3-eb49cea66f3cc170.png" alt="Chassis F3：算子类型、approx/link/cost 字段与目标定义" width="240">](../gallery/papers/asplos-2025-chassis.md#f3)<br>[F3 · p5 · 来源与许可](../gallery/papers/asplos-2025-chassis.md#f3) · [读法](#chassis-target-description) | 代码图把接口字段放在一起；cost 数字不能直接当作实测周期或纳秒。 |
 | **数据、引用与待执行调用怎样区分？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F1-3fe29338bdc030bc.png" alt="Fix 图 1，PDF物理第5页：先区分数据 Blob/Tree 与引用它们的 Handle，再读 Object、Ref、Thunk 和 Encode。调用及数据依赖用统一可序列化格式表达；Thunk 表示延迟计算，Strict/Shallow Encode 分别要求以求值结果的 Object/Ref 替换 Thunk。图是表示规则与示例，不是执行时间线。" width="240">](../gallery/papers/eurosys-2026-fix.md#f1)<br>[F1 · p5 · 署名与许可](../gallery/papers/eurosys-2026-fix.md#f1) · [读法](#fix-representation-vocabulary) | 用分区与形状先定义对象词汇，再读同文 F4 的递归依赖。 |
@@ -1322,5 +1323,16 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 需要同时解释“哪个版本”和“放在哪里”时，可借 F5 保留两套编码：图例用蓝、青、黄区分 Concurrent Checkpoint 1、Concurrent Checkpoint 2、Latest Checkpoint；GPU VRAM、DRAM、SSD/PMEM 的边界则定位数据，CPU 框内另列 Orchestrator 与 Persistent Manager。沿同色块和虚线追踪对象，避免把蓝色同时解释成某一种设备，或把 CPU 管理角色误画成检查点数据本身。
 
 这里只按图内标签读角色与位置：块的大小和数量不是实际容量，①–④ 与虚线不是实测时间轴，也不能单凭图中同时存在多个版本证明快照一致性、落盘完成或恢复正确性。需要另画重叠关系时，可看同版 [F3 传统执行时序](../gallery/papers/asplos-2025-pccheck.md#f3)与 [F4 训练／复制重叠](../gallery/papers/asplos-2025-pccheck.md#f4)（均物理 p3）；结构图和时序示意回答不同问题，后者也没有测量刻度。
+
+<a id="pccheck-chunk-overlap"></a>
+### 从整块时序到分块重叠：保留同一对象的下标
+
+[![PCcheck F7：分块检查点在 GPU、DRAM 与 SSD 行间的重叠示意](../gallery/assets/asplos-2025-pccheck-F7-6ac4f47529c334b4.png)](../gallery/papers/asplos-2025-pccheck.md#f7)
+
+*固定样本既有原图 · Foteini Strati、Michal Friedman、Ana Klimovic · 冻结的 ASPLOS 2025 作者托管 ACM 会议排版稿，印刷页 811–827，物理 p5，未断言与出版社文件字节一致 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/asplos-2025-pccheck.md#f7) · [同版原文页](https://anakli.inf.ethz.ch/papers/PCcheck_asplos25.pdf#page=5)*
+
+要说明“同一工作拆块后怎样交叠”，可像 F7 一样沿用 GPU／DRAM／SSD 三行，但把 DRAM 的 C 和 SSD 的 P 用相同双下标配对：例如 C₁,₁ 对应 P₁,₁，C₁,₂ 对应 P₁,₂。图上 P₁,₁ 已开始时，后续 C₁,₂／C₁,₃ 仍在展开；编号让读者分清不同检查点与同一检查点的不同块，不必把每个块画成一个新硬件模块。
+
+对照[同页 F6](../gallery/papers/asplos-2025-pccheck.md#f6) 的整块 C₁／P₁，F7 用重复下标和交叠排布表达分块；上方 F5 则定位版本存在哪里。这里仅按已核原图中的标签与排布读对应关系：F7 没有带单位的时间刻度，块宽不能当实测耗时，图示三块不等于固定分块数或相等字节数；也不能从重叠本身推出加速比、持久化完成条件或崩溃恢复正确性。
 
 [返回软件接口与运行时缩略图](#browse-software)
