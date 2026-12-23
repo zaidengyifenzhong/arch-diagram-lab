@@ -104,6 +104,8 @@
 
 ## F8
 
+[精选对读：交换机结构中的两条分组路径](../../docs/design-figures.md#netsparse-switch-paths) · [F6：字段布局](#f6) · [F7：队列条件](#f7)。
+
 **非实验图 · 交换机分组流**
 
 ![图 8：交换机分组流。原论文 NetSparse: In-Network Acceleration of Distributed Sparse Kernels，PDF 第 8 页。](../assets/micro-2025-netsparse-F8-cd541d11f9825863.png)

@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、98 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、99 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -78,6 +78,7 @@
 | **同一张量为何还需要布局转换？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F5-eaf9a6c1af1ded62.png" alt="StreamTensor F5：同一张量的三种迭代布局与生产消费接口匹配" width="240">](../gallery/papers/micro-2025-streamtensor.md#f5)<br>[StreamTensor F5 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f5) · [读法](#tensor-layout-contract) | 先固定逻辑张量，再比较迭代映射；下一张 F6 展开编译变换。 |
 | **阵列、单元与代码怎样保持对应？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F5-ec7810a7283415a1.png" alt="Assassyn F5：阵列层级与代码映射" width="240">](../gallery/papers/isca-2025-assassyn.md#f5)<br>[F5 · p6 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f5) · [读法](#assassyn-array-mapping) | 先保持端口名，再分开单元内部与实例连接。 |
 | **多来源写回怎样对应仲裁改写？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F8-2caa9b9c001e7371.png" alt="Assassyn F8：共享资源与编译改写" width="240">](../gallery/papers/isca-2025-assassyn.md#f8)<br>[F8 · p7 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f8) · [读法](#assassyn-arbiter-rewrite) | 先标共享资源，再用颜色追踪改写前后的操作数。 |
+| **两条分组路径怎样放进同一结构？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F8-cd541d11f9825863.png" alt="NetSparse F8：入口、缓存处理与出口管线中的两条编号路径" width="240">](../gallery/papers/micro-2025-netsparse.md#f8)<br>[F8 · p8 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f8) · [读法](#netsparse-switch-paths) | 先分管线角色，再沿每条路径的入口与出口读编号；不把全部编号串成统一时序。 |
 | **数据依赖究竟落在哪个局部条目？**<br>[<img src="../gallery/assets/micro-2025-quartz-F9-495ebc4e86bb9b47.png" alt="Quartz F9：两个 tile 的矩阵与向量，用红框红线定位数据依赖" width="240">](../gallery/papers/micro-2025-quartz.md#f9)<br>[F9 · p8 · 完整图与署名](../gallery/papers/micro-2025-quartz.md#f9) · [读法](#quartz-data-dependencies) | 画出局部数据及下标后再连具体条目；依赖线不是物理链路或等间隔时间。 |
 | **改变分区，还是改变输入数据？**<br>[<img src="../gallery/assets/micro-2025-quartz-F10-f4845980471b0dcd.png" alt="Quartz F10：相同稀疏矩阵的按行与轮转分区着色对照" width="240">](../gallery/papers/micro-2025-quartz.md#f10)<br>[F10 · p8 · 完整图与署名](../gallery/papers/micro-2025-quartz.md#f10) · [读法](#quartz-partition-colors) | 保留相同非零位置和输入／输出向量，只改变分配着色；分区示意不是物理布局或性能测量。 |
 
@@ -883,6 +884,17 @@ F4 定位整张网卡，F5 才展开 RIG Unit：外框内分开 Logic Engine、I
 *固定样本既有原图 · Gerasimos Gerogiannis 等 · 同一 17 页 MICRO 2025 作者会议排版稿，物理 p7 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/micro-2025-netsparse.md#f6) · [同版原文页](https://gergerog.github.io/files/micro25-3.pdf#page=7)*
 
 F6 用 Upper Layers、Concatenation Layer、PR Layer 分开层次：Type／Dest／Len／#PRs 在公共部分，右侧两行重复 Src、Src tid、Idx、ID、Payload，并保留字段上方的字节宽度。需要解释“一个包里怎样容纳多条记录”时，可用这种公共部分＋重复记录的布局，再与上方 F7 的队列和放行条件分图表达。两行记录不是两个发送周期，字段左右排列也不是处理流水线；Payload 未标宽度，不能按框宽补算固定包长或有效载荷比例。这里只按原图可见字段读格式，不从格式推断等待时长、传输带宽或协议执行顺序。
+
+<a id="netsparse-switch-paths"></a>
+### 同一结构里分开追踪两条路径
+
+[![NetSparse F8：Ingress、Middle、Egress 管线与两条分组路径](../gallery/assets/micro-2025-netsparse-F8-cd541d11f9825863.png)](../gallery/papers/micro-2025-netsparse.md#f8)
+
+*固定样本既有原图 · Gerasimos Gerogiannis 等 · 同一 17 页 MICRO 2025 作者会议排版稿，物理 p8 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/micro-2025-netsparse.md#f8) · [同版原文页](https://gergerog.github.io/files/micro25-3.pdf#page=8)*
+
+先按列认 Ingress Pipes（Input）、Middle Pipes（Caching）、Egress Pipes（Output），再沿箭头分别读：下方 Rsp Pkt 经 ① 进入下排缓存处理，② 连到出口；上方 Rd Pkt 经 ③ 进入上排处理，④ 连到另一出口。中间保留 De-Concat、PR、Prop Cache、Concat 与 Rsp Pkt，两个 XBAR 则标出跨管线路由边界。需要在一张图里解释不同入口怎样经过共同类型的处理结构时，可保留这样的列分组和逐路径编号，而不是把所有箭头排成一条流水线。
+
+①–④ 不是每个包必经的四个连续阶段；图中也没有时钟或延迟刻度，不能由箭头间距读出处理耗时、端口带宽或物理布线。上方 F6 解释字段怎样组织，F7 解释队列何时放行，本图才定位分组在交换机内经过哪些结构；三种图的横向排列不可共用一个时间含义。
 
 [返回硬件缩略图](#browse-structure)
 
