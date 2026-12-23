@@ -15,6 +15,8 @@
 
 **两分钟先看图作答：** [相似数字是对象索引、条件路径，还是操作步骤？](exercises.md#three-number-meanings) 用 Cxlalloc F2、LVM F7 与 HMFS F5 对照，答案折叠。
 
+**颜色也要辨含义：** [渐变、候选色阶与定量热图的两分钟对照](exercises.md#color-meaning-evidence)。
+
 <a id="browse-hardware-tool"></a>
 ### 硬件连接还是工具流程？先看框里装什么
 

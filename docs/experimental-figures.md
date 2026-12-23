@@ -251,6 +251,8 @@
 | 空间位置上的数值差异 | [RUPlace F5：热图](#heatmap) |
 | 两个百分比能否连接 | [Virtuoso F19/F20：不同分母](#normalization) |
 
+[先辨颜色语义：对象身份、机制候选色阶，还是实验数值？](exercises.md#color-meaning-evidence) 两张已收录机制图与一个仅原文链接的热图例子，不新增热图资产。
+
 **尚无直接原图示例：** 请求尾延迟 CDF／箱线／小提琴、热图。已有 [LoopPoint F3 时间序列](#looppoint-f3)，不是请求时延分布。单个分位数、样本最大值、逐 SM 柱或文件规模曲线均不能替代这些类型；不会为填分类而重绘或改名。
 
 <a id="target-vs-peak"></a>
