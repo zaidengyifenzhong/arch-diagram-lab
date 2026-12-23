@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、133 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、134 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -75,6 +75,7 @@
 | 原图 | 原图 |
 |---|---|
 | **部件连接和通信／计算重叠怎样分面？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F7-15d3ad473023bbc0.png" alt="CHIME F7：PIM处理单元设计与无气泡流水机制图" width="240">](../gallery/papers/isca-2026-chime.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2026-chime.md#f7) · [对读](#chime-placement-pipeline) | 左侧放硬件边界，右侧放流水关系；示意不等于测量时间线。 |
+| **分支汇合时，三种形状标注怎样分开？**<br>[<img src="../gallery/assets/asplos-2026-step-F6-7c0e588c5053d0ff.png" alt="STeP F6：混合专家流程中的 Tensor、Stream 与 Datatype (Tile) 标注" width="240">](../gallery/papers/asplos-2026-step.md#f6)<br>[F6 · p7 · 完整图与署名](../gallery/papers/asplos-2026-step.md#f6) · [读法](#step-three-shapes) | 同时保留整体张量、流与 tile 标签，沿分支核对；形状数字不充当时间或设备数。 |
 | **流形状与内存中的 Tile 怎样同时交代？**<br>[<img src="../gallery/assets/asplos-2026-step-F3-36b36abc1a8dc2fb.png" alt="STeP F3：Bufferize、Memory 与带独立 Ref. 输入的 Streamify" width="240">](../gallery/papers/asplos-2026-step.md#f3)<br>[F3 · p5 · 完整图与署名](../gallery/papers/asplos-2026-step.md#f3) · [读法](#step-stream-buffer-shapes) | 操作框旁保留形状和参数，内存对象另画；Ref. 与 Input 分开接入，不把流箭头当物理总线。 |
 | **流水线路径与阶段名称怎样分开标注？**<br>[<img src="../gallery/assets/micro-2025-stackengine-F1-170949b73328587d.png" alt="StackEngine F1：Decode、Op Queue、Stack Engine、Dispatch Window、Scheduler 与端口概览" width="240">](../gallery/papers/micro-2025-stackengine.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/micro-2025-stackengine.md#f1) · [读法](#stackengine-pipeline-labels) | 主路径用实线，Dispatch／Issue 文字另列；概览格数不是实测吞吐或周期数。 |
 | **token 位置怎样变成容量模型？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F8-e2b6d518c231949b.png" alt="StreamTensor F8：token 位置、分段线性模型与 FIFO 延迟约束六面板" width="240">](../gallery/papers/micro-2025-streamtensor.md#f8)<br>[F8 · p10 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f8) · [读法](#streamtensor-token-model) | 保留编号与 Source／Target 配色跨面板对应；Tokens–Time 模型线不是实测时间序列。 |
@@ -1673,6 +1674,19 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 当设计问题涉及“同一数据怎样在流与缓冲表示间转换”时，可借这种画法同时保留算子参数、每条边的形状、内存对象和参考输入，避免只画一条没有类型的箭头。这里仅按可见标签识别对应关系，不为 S／D 标记增补图外语义；形状标记不是字节容量，重复方块不是时钟周期，连线不是芯片布线，也不能据图推断访问次数、同步协议或吞吐收益。需要看前置加载表示，可连读同版 [F2 片外张量流加载（同为物理 p5）](../gallery/papers/asplos-2026-step.md#f2)。
 
 [返回流水线与跨层数据流缩略图](#browse-flow)
+
+<a id="step-three-shapes"></a>
+### 分支与汇合：给每种形状自己的标注行
+
+[![STeP F6：从 Route 到 Merge 的双 expert 路径及三类形状标注](../gallery/assets/asplos-2026-step-F6-7c0e588c5053d0ff.png)](../gallery/papers/asplos-2026-step.md#f6)
+
+*固定样本既有原图 · Gina Sohn 等 · 冻结的 21 页 ASPLOS 2026 作者会议排版稿，物理 p7；不声明与出版社 PDF 字节一致 · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/asplos-2026-step.md#f6) · [原文页](https://weiya711.github.io/publications/asplos2026step.pdf#page=7)*
+
+图左明确区分黑色 Tensor、红色 Stream、灰色 Datatype (Tile)。Route 后保留 D₁／D₂ 两分支，经 Pack、Broadcast、Load Weight、Compute 与 Pack／Unpack，再在 Merge 汇合；输入与输出张量分别标 `[10,64]`、`[10,256]`，两份权重都标 `[64,256]`。解释形状变化时，可像这样把操作名放上方、不同类型的形状分行标注，并让分支在汇合前仍可追踪，而不只给每个框一个含义不明的尺寸。
+
+[同文 F3](#step-stream-buffer-shapes)另画流与缓冲对象的接口；F6 是一个完整执行流程示例，阶段宽度不是实测时间，Expert 1／2 也不自动对应两台物理设备。不能把红色 Stream 标注当作整个 Tensor 的尺寸，或由条纹块估算实测利用率；本卡不补写路由策略、填充规则或吞吐结论。
+
+[返回数据流缩略图](#browse-flow)
 
 <a id="mage-debug-evidence"></a>
 ## 48. RTL 调试：用同名信号串起证据与修改位置

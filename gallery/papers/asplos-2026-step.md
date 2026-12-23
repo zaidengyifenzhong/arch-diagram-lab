@@ -64,6 +64,8 @@
 
 ## F6
 
+[精选：分支流程中的三类形状](../../docs/design-figures.md#step-three-shapes) · [F3：流与缓冲接口](#f3)。
+
 **非实验图 · 混合专家张量执行流程图**
 
 ![图 6：混合专家张量执行流程图。原论文 Streaming Tensor Programs: A Streaming Abstraction for Dynamic Parallelism，PDF 第 7 页。](../assets/asplos-2026-step-F6-7c0e588c5053d0ff.png)
