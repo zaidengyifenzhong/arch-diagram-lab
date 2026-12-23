@@ -27,6 +27,29 @@ F2(a.1) 将 FIFO 数据与反向 ready 握手分开；ready 反向不表示数�
 
 </details>
 
+<a id="three-return-arrows"></a>
+## 3 分钟原图对照：三种回箭头，是同一种循环吗？
+
+三张均复用已收录完整原图，不新增图片资产或精选计数。点击查看大图与逐图署名许可；Chassis 为 arXiv:2410.14025v3 作者稿，DICE 为 arXiv:2607.24221v2 作者稿，均为 CC BY 4.0，不混作出版社 PDF。
+
+| A：Chassis F4 · p6 | B：Chassis F1 · p3 | C：DICE PHY F11 · p8 |
+|---|---|---|
+| [<img src="../gallery/assets/asplos-2025-chassis-F4-2c2d5a895e7fae37.png" alt="Chassis F4：混合精度表示图的分组与回边" width="260">](../gallery/papers/asplos-2025-chassis.md#f4) | [<img src="../gallery/assets/asplos-2025-chassis-F1-e7b88dea69c3ccdb.png" alt="Chassis F1：Variants 与 Heuristics、ISel、Evaluate 回路" width="260">](../gallery/papers/asplos-2025-chassis.md#f1) | [<img src="../gallery/assets/isca-2026-dicephy-F11-22986ba083898424.png" alt="DICE PHY F11：Router A/B 内的数据路径和 ACK/NACK 反馈" width="260">](../gallery/papers/isca-2026-dicephy.md#f11) |
+
+**先作答：** 将 A／B／C 分别归到“候选表示关系”“工具处理回路”“目标系统控制反馈”。每张找一个节点名称和一条边的终点作为依据。哪张能仅凭回箭头确定迭代次数或耗时？
+
+<details><summary>展开答案：读对象和边标签，不靠回线形状</summary>
+
+- **A：候选表示关系。** 已核验图卡登记为混合精度等价图；节点有算子、f32／f64 标记和变量，虚线分组中包含多项。回边不单独证明生成程序会循环执行这些算子。
+- **B：工具处理回路。** 从 Variants 经 Heuristics、ISel、Evaluate 返回 Variants，主路径另通向 Regimes 和 C；返回的是工具图中的候选处理关系，不是芯片数据反馈。
+- **C：目标系统控制反馈。** Router A／B 边界内，红色 NACK、绿色 ACK 回到发送侧缓冲位置，绿色线还接向接收侧 VA；反馈终点和消息名不同于正向 Serial Link。这里只辨认图内连接，完整触发、重试和终止规则不能由颜色补出。
+
+**三张都不能仅凭回线确定次数或耗时。** B 的 Evaluate 不自动等于硬件实测，C 是目标路由器示意而非实物测量；A 的等价表示也不意味着各种浮点实现逐位相同。对应已核验读法：[A](design-figures.md#chassis-representation-cycles) · [B](design-figures.md#chassis-candidate-loop) · [C](design-figures.md#dice-router-feedback)。
+
+</details>
+
+**画法选择：** 表示候选时标清节点类型与分组；表达工具改进时标回到哪个产物；表达系统反馈时标消息及发送／接收边界。若还要给执行次数或延迟，另提供相应证据，不能让回线形状代替。
+
 ## 可选：AsterSim 文字到图练习
 
 以下保留原有练习与编号，AsterSim 部分用于语义整理与布局训练；无需完成它们才能浏览真实论文图。

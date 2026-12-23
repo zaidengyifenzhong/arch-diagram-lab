@@ -260,6 +260,8 @@ F5 与 F11 比较的方案和统计事件不同；同名工作负载不保证访
 
 <a id="dice-router-feedback"></a>
 
+[跨论文自测：表示关系、工具回路还是系统反馈？](exercises.md#three-return-arrows)
+
 [![DICE PHY F11：两侧路由器内的数据路径与反馈终点](../gallery/assets/isca-2026-dicephy-F11-22986ba083898424.png)](../gallery/papers/isca-2026-dicephy.md#f11)
 
 *固定样本既有原图 · Rashid Aligholipour、Stefanos Kaxiras、Yuan Yao · arXiv:2607.24221v2，15 页作者稿，物理 p8 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/isca-2026-dicephy.md#f11) · [同版 §III-H](https://arxiv.org/pdf/2607.24221v2#page=8)*
@@ -1326,6 +1328,8 @@ F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与�
 [同文 F1 编译流程原图](../gallery/papers/asplos-2025-chassis.md#f1)展示 FPCore 经 Sample、Variants、Regimes 到 C 的路径；F3 是目标描述实例，不能把其每个字段想象成 F1 中一个独立硬件模块。
 
 <a id="chassis-representation-cycles"></a>
+
+[跨论文自测：表示关系、工具回路还是系统反馈？](exercises.md#three-return-arrows)
 ### 表示关系有环，不等于程序正在循环
 
 [![Chassis F4：带 f32／f64 标签的算子、变量与常量组成混合精度等价图示意](../gallery/assets/asplos-2025-chassis-F4-2c2d5a895e7fae37.png)](../gallery/papers/asplos-2025-chassis.md#f4)
@@ -1345,6 +1349,8 @@ F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与�
 [返回软件与表示缩略图](#browse-software)
 
 <a id="chassis-candidate-loop"></a>
+
+[跨论文自测：表示关系、工具回路还是系统反馈？](exercises.md#three-return-arrows)
 ### 主路径与候选改进回路：围绕同一个中间集合画
 
 [![Chassis F1：Sample、Variants、Regimes 与 Heuristics／ISel／Evaluate 回路](../gallery/assets/asplos-2025-chassis-F1-e7b88dea69c3ccdb.png)](../gallery/papers/asplos-2025-chassis.md#f1)
