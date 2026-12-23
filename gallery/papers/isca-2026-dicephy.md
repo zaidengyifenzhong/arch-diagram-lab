@@ -30,6 +30,8 @@
 
 ## F2
 
+[精选：数据变换与参数依赖](../../docs/design-figures.md#dice-model-parameters) · [F1：芯粒连接](#f1) · [F11：路由器内的数据与反馈](#f11)。
+
 **非实验图 · 端到端PHY模型**
 
 ![图 2：端到端PHY模型。原论文 DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation，PDF 第 1 页。](../assets/isca-2026-dicephy-F2-c53bd0bbd36d3519.png)

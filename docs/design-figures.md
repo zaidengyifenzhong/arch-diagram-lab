@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、105 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、106 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -70,6 +70,7 @@
 | **同一计算怎样在图表示和序列表示间对齐？**<br>[<img src="../gallery/assets/dac-2026-trace-F3-7d4e6e8d53241921.png" alt="TRACE F3：Graph View、Sequence View 与分层编码及函数差异学习" width="240">](../gallery/papers/dac-2026-trace.md#f3)<br>[F3 · p3 · 署名与许可](../gallery/papers/dac-2026-trace.md#f3) · [读法](#trace-graph-sequence) | 同名算子和变量跨列对齐；层次变化不是芯片流水周期。 |
 | **调用怎样改写为 FIFO 与事件订阅？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F7-93b62c9d8ab8083d.png" alt="Assassyn F7：inc/adder 的等待、bind 与 FIFO 降低五面板" width="240">](../gallery/papers/isca-2025-assassyn.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2025-assassyn.md#f7) · [读法](#assassyn-call-lowering) | 变换箭头标出编译动作；不是消息顺序或硬件连线。 |
 | **矩阵块怎样对应数据分段和校验输出？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F6-ca588d40980f68f8.png" alt="DICE PHY F6：同色矩阵块与 flit 分段对应，展开校验计算" width="240">](../gallery/papers/isca-2026-dicephy.md#f6)<br>[F6 · p5 · 来源与许可](../gallery/papers/isca-2026-dicephy.md#f6) · [读法](#dice-encoding-layout) | 颜色保持对象对应，运算树交代组合关系；不是芯粒拓扑或周期序列。 |
+| **模型中的数据流与参数影响怎样分开？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F2-c53bd0bbd36d3519.png" alt="DICE PHY F2：实线数据变换与虚线参数输入" width="240">](../gallery/papers/isca-2026-dicephy.md#f2)<br>[F2 · p1 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f2) · [读法](#dice-model-parameters) | 在线旁标信息位、编码位和符号，在另一类线旁标参数；模型依赖不等于硬件连线或测量结果。 |
 | **数据与反馈走哪条路？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F4-25eb5384717827f2.png" alt="DICE PHY F4：正向数据通路与反向 ACK/NACK" width="240">](../gallery/papers/isca-2026-dicephy.md#f4)<br>[DICE PHY F4 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f4) · [读法](#pipeline) | **软件算子怎样落到光电器件？**<br>[<img src="../gallery/assets/todaes-2026-redon-F2-c604ae5143df274d.png" alt="ReDON F2：软件模型与光学传播、传感、电子调制的对应" width="240">](../gallery/papers/todaes-2026-redon.md#f2)<br>[ReDON F2 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f2) · [读法](#optical-mapping) |
 | **同一行由几个线程块负责？**<br>[<img src="../gallery/assets/ics-2025-fused3s-F2-7e2e1166c3d4aee1.png" alt="Fused3S F2：node-parallel 与 edge-parallel 数据归属" width="240">](../gallery/papers/ics-2025-fused3s.md#f2)<br>[Fused3S F2 · 完整图与署名](../gallery/papers/ics-2025-fused3s.md#f2) · [读法](#thread-block-ownership) | **逻辑状态怎样装入宿主寄存器？**<br>[<img src="../gallery/assets/ipdps2026-vla-quantum-F4-43f0b9e0fd3d6e69.png" alt="VLA Quantum F4：交错复数状态向量从内存拆到 v0/v1" width="240">](../gallery/papers/ipdps2026-vla-quantum.md#f4)<br>[VLA Quantum F4 · 完整图与署名](../gallery/papers/ipdps2026-vla-quantum.md#f4) · [读法](#vector-register-mapping) |
 | **等待怎样变成执行块重叠？**<br>[<img src="../gallery/assets/asplos-2026-crest-F9-f4e21793853d19ca.png" alt="CREST F9：键依赖、等待与事务执行块重叠" width="240">](../gallery/papers/asplos-2026-crest.md#f9)<br>[CREST F9 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f9) · [读法](#transaction-block-overlap) | **依赖声明能当作执行时间线吗？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F4-410a92b0d6dabeda.png" alt="Fix F4：目录引用与递归调用的立即及后续依赖" width="240">](../gallery/papers/eurosys-2026-fix.md#f4)<br>[Fix F4 · 完整图与署名](../gallery/papers/eurosys-2026-fix.md#f4) · [与 CREST F9 对读](#dependency-vs-order) |
@@ -224,6 +225,17 @@ F5 与 F11 比较的方案和统计事件不同；同名工作负载不保证访
 [![DICE PHY · ISCA 2026 / arXiv v2 F4：点击查看完整图、来源和许可](../gallery/assets/isca-2026-dicephy-F4-25eb5384717827f2.png)](../gallery/papers/isca-2026-dicephy.md#f4)
 
 *已显示原图 · CC BY 4.0 · [署名、来源与修改说明](../gallery/papers/isca-2026-dicephy.md#f4)*
+
+<a id="dice-model-parameters"></a>
+### 模型总览：数据表示与参数依赖分开画
+
+[![DICE PHY F2：编码、调制、链路、解调与解码及参数依赖](../gallery/assets/isca-2026-dicephy-F2-c53bd0bbd36d3519.png)](../gallery/papers/isca-2026-dicephy.md#f2)
+
+*固定样本既有原图 · Rashid Aligholipour、Stefanos Kaxiras、Yuan Yao · 精确 arXiv:2607.24221v2，15 页作者稿，物理 p1 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/isca-2026-dicephy.md#f2) · [同版原文页](https://arxiv.org/pdf/2607.24221v2#page=1)*
+
+沿实线追踪 Information bits `u`、Coded bits `u+p`、Transmitted symbols `[x]`，经过链路后成为 `[y]=[x]+[n]`，再经解调／LLR 计算与 LDPC 解码。虚线则把 Parity、SymbolRate、ConvergenceBound 以及链路质量、抖动和串扰接到相关阶段。画模型总览时，在箭头旁保留数据表示，在参数线上写影响因素，读者才能分清“传递什么”与“受什么控制”。
+
+下方 Latency 列出的参数依赖没有给出数值、函数形状或测量结果；折返排列也不是数据在同一物理线路上往返。用 [F1](../gallery/papers/isca-2026-dicephy.md#f1) 看芯粒连接，用本图看端到端模型，再用 [F11](../gallery/papers/isca-2026-dicephy.md#f11) 看路由器内缓冲与 ACK/NACK，三个层次不可互相代替。各阶段的具体模型需按图内 §III-C–G 指引查正文，不能从框宽、线长推算耗时。
 
 <a id="dice-router-feedback"></a>
 
