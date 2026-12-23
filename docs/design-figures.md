@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、135 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、136 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -122,6 +122,7 @@
 | **形式定义怎样落到一个可追踪的例子？**<br>[<img src="../gallery/assets/asplos-2025-fusion-F2-ba5a763eb98908aa.png" alt="Diffuse F2：IR 语法与同色数据分区、Point Tasks 对应" width="240">](../gallery/papers/asplos-2025-fusion.md#f2)<br>[F2 · p3 · 完整图与署名](../gallery/papers/asplos-2025-fusion.md#f2) · [读法](#diffuse-ir-example) | 先用语法表定义对象，再用同色子区域和任务对应解释关系；不是设备放置图。 |
 | **依赖边怎样对应读写分区？**<br>[<img src="../gallery/assets/asplos-2025-fusion-F4-ef7b588b0c1a089c.png" alt="Diffuse F4：逐点、stencil 与不同读写分区的依赖映射三面板" width="240">](../gallery/papers/asplos-2025-fusion.md#f4)<br>[F4 · p5 · 完整图与署名](../gallery/papers/asplos-2025-fusion.md#f4) · [读法](#diffuse-partition-dependencies) | 用相同任务编号连接分区和依赖边；依赖图不等于实际传输或调度。 |
 | **不同域点一定对应不同数据块吗？**<br>[<img src="../gallery/assets/asplos-2025-fusion-F3-200df24065a82b45.png" alt="Diffuse F3：分块形状、偏移及投影导致的别名分块，保留全部五面板" width="240">](../gallery/papers/asplos-2025-fusion.md#f3)<br>[F3 · p4 · 完整图与署名](../gallery/papers/asplos-2025-fusion.md#f3) · [读法](#domain-to-store) | 对照域点与 store 子区域；不同颜色不保证独立存储，投影可能让域点别名。 |
+| **编译变换怎样保留嵌套层级与局部对应？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F7-a3a14de93f4bffb6.png" alt="StreamTensor F7：四阶段程序表示、嵌套任务与跨面板对应" width="240">](../gallery/papers/micro-2025-streamtensor.md#f7)<br>[F7 · p8 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f7) · [读法](#streamtensor-nested-rewrite) | 并排保留任务、循环和操作层级，用跨面板引线追踪变化；程序表示不是芯片布局。 |
 | **工具自动生成什么，哪里仍需人工输入？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F3-868774976094d76c.png" alt="StreamTensor F3：人工与自动箭头、四类编译产物及两个后端" width="240">](../gallery/papers/micro-2025-streamtensor.md#f3)<br>[F3 · p3 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f3) · [读法](#streamtensor-generation-boundary) | 用线型图例区分人工与自动工作，产物并列不等于运行阶段串行。 |
 | **整块动作拆成分块后，怎样保持配对？**<br>[<img src="../gallery/assets/asplos-2025-pccheck-F7-6ac4f47529c334b4.png" alt="PCcheck F7：GPU、DRAM、SSD 三行中的分块 C 与 P 以双下标配对" width="240">](../gallery/papers/asplos-2025-pccheck.md#f7)<br>[F7 · p5 · 完整图与署名](../gallery/papers/asplos-2025-pccheck.md#f7) · [读法](#pccheck-chunk-overlap) | 层级行定位资源，同一双下标追踪分块；重叠示意不提供测量时间。 |
 | **检查结果与继续细化的回路怎样分开？**<br>[<img src="../gallery/assets/asplos-2026-compass-F1-9667122e96f92d53.png" alt="Compass F1：属性与插桩 RTL 输入 Model Checker，伪反例回到污点方案细化" width="240">](../gallery/papers/asplos-2026-compass.md#f1)<br>[F1 · p5 · 完整图与署名](../gallery/papers/asplos-2026-compass.md#f1) · [读法](#compass-check-refine) | 属性作为独立输入；输出名称和回路条件保留原文，不把 timeout 与完整证明合并。 |
@@ -1098,6 +1099,19 @@ F6 用 Upper Layers、Concatenation Layer、PR Layer 分开层次：Type／Dest�
 对照上方 F1 的目标连接与 F5 的接口布局，本图回答“怎样生成”，而不是“数据运行时怎样走”。保留人工路径能避免将整套工作流说成全自动；箭头没有编译时间、硬件时钟或性能刻度，也不证明每种目标都能使用同一硬件实现。
 
 [返回数据流缩略图](#browse-flow)
+
+<a id="streamtensor-nested-rewrite"></a>
+### 编译变换：保留容器，再追踪局部操作
+
+[![StreamTensor F7：数据流物化、折叠与向量化的四个完整面板](../gallery/assets/micro-2025-streamtensor-F7-a3a14de93f4bffb6.png)](../gallery/papers/micro-2025-streamtensor.md#f7)
+
+*固定样本既有原图 · Hanchen Ye、Deming Chen · 冻结的 MICRO 2025 作者会议排版稿，物理 p8；不声明与出版社文件字节一致 · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/micro-2025-streamtensor.md#f7) · [原文页](https://hanchenye.com/assets/pdfs/MICRO25_StreamTensor.pdf#page=8)*
+
+(a)–(d) 都保留 host 外框；内部用虚线框嵌套 `dataflow.task` 与 `scf.for(s)`，操作框和张量类型另列。面板之间标出 Materialize DMA、Fold Iterative Tensor、Vectorize Iterative Tensor，红色引线跨面板连接局部位置；(b) 分开的 DMA 0 与 Kernel 0 在 (c) 标为 DMA 0 + Kernel 0，(d) 又显式出现 `vector.transfer_read` 等操作。
+
+当变换涉及多个层级时，可以像这样保留外层容器、相同名称与局部引线，让读者辨认“哪里改变了”，而不是只画四个编译阶段大框。[F3 的工具总览](#streamtensor-generation-boundary)回答产物从哪里来，本图展示产物内部表示怎样变化；[F5 的接口布局](#tensor-layout-contract)则先解释转换对象。这里只读可见操作和对应关系：红线不是跨芯片数据传输，虚线框不是物理资源占地，四面板也不是同一请求的运行时间轴；图本身不证明变换正确性、资源节省或性能收益。
+
+[返回软件表示缩略图](#browse-software)
 
 <a id="streamtensor-token-model"></a>
 ### 从逐 token 示意到容量模型：保留跨面板对应

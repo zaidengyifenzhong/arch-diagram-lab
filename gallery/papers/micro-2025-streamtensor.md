@@ -94,6 +94,8 @@ F1(a)/(b) 先交代处理单元连接，F1(c) 再画多批数据的调度重叠�
 
 ## F7
 
+[精选：嵌套程序表示的四阶段对读](../../docs/design-figures.md#streamtensor-nested-rewrite) · [F3：工具与产物](#f3) · [F5：接口布局](#f5)。
+
 **非实验图 · 数据流物化与向量化变换图**
 
 ![图 7：数据流物化与向量化变换图。原论文 StreamTensor: Make Tensors Stream in Dataflow Accelerators for LLMs，PDF 第 8 页。](../assets/micro-2025-streamtensor-F7-a3a14de93f4bffb6.png)
