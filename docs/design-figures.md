@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、112 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 46 个案例、113 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -111,6 +111,7 @@
 | **不同域点一定对应不同数据块吗？**<br>[<img src="../gallery/assets/asplos-2025-fusion-F3-200df24065a82b45.png" alt="Diffuse F3：分块形状、偏移及投影导致的别名分块，保留全部五面板" width="240">](../gallery/papers/asplos-2025-fusion.md#f3)<br>[F3 · p4 · 完整图与署名](../gallery/papers/asplos-2025-fusion.md#f3) · [读法](#domain-to-store) | 对照域点与 store 子区域；不同颜色不保证独立存储，投影可能让域点别名。 |
 | **工具自动生成什么，哪里仍需人工输入？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F3-868774976094d76c.png" alt="StreamTensor F3：人工与自动箭头、四类编译产物及两个后端" width="240">](../gallery/papers/micro-2025-streamtensor.md#f3)<br>[F3 · p3 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f3) · [读法](#streamtensor-generation-boundary) | 用线型图例区分人工与自动工作，产物并列不等于运行阶段串行。 |
 | **整块动作拆成分块后，怎样保持配对？**<br>[<img src="../gallery/assets/asplos-2025-pccheck-F7-6ac4f47529c334b4.png" alt="PCcheck F7：GPU、DRAM、SSD 三行中的分块 C 与 P 以双下标配对" width="240">](../gallery/papers/asplos-2025-pccheck.md#f7)<br>[F7 · p5 · 完整图与署名](../gallery/papers/asplos-2025-pccheck.md#f7) · [读法](#pccheck-chunk-overlap) | 层级行定位资源，同一双下标追踪分块；重叠示意不提供测量时间。 |
+| **软件保护动作落在哪一层，可靠性边界又在哪里？**<br>[<img src="../gallery/assets/asplos-2026-radshield-F3-0dbdc0e17d6d4221.png" alt="Radshield F3：任务复制、缓存动作与两种 ECC 配置的可靠性边界" width="240">](../gallery/papers/asplos-2026-radshield.md#f3)<br>[F3 · p5 · 完整图与署名](../gallery/papers/asplos-2026-radshield.md#f3) · [读法](#radshield-protection-boundaries) | 软件动作叠在存储层次上；边界旁写清硬件条件，不把可选 ECC 画成所有配置共有。 |
 | **并发版本怎样贯穿不同存储层？**<br>[<img src="../gallery/assets/asplos-2025-pccheck-F5-a4b4fd793119eecf.png" alt="PCcheck F5：检查点颜色跨 GPU、DRAM 与 SSD/PMEM，CPU 管理角色另列" width="240">](../gallery/papers/asplos-2025-pccheck.md#f5)<br>[F5 · p4 · 完整图与署名](../gallery/papers/asplos-2025-pccheck.md#f5) · [读法](#pccheck-version-placement) | 颜色标版本归属，外框标存放层级；位置与连线不能替代一致性证明。 |
 | **主流程之外，候选改进回路放在哪里？**<br>[<img src="../gallery/assets/asplos-2025-chassis-F1-e7b88dea69c3ccdb.png" alt="Chassis F1：FPCore 到 C 的主路径与 Variants 周围的改进回路" width="240">](../gallery/papers/asplos-2025-chassis.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/asplos-2025-chassis.md#f1) · [读法](#chassis-candidate-loop) | 共用一个候选集合连接主路径与回路；回箭头不表示目标硬件反馈或固定迭代次数。 |
 | **目标算子的语义和成本怎样交代？**<br>[<img src="../gallery/assets/asplos-2025-chassis-F3-eb49cea66f3cc170.png" alt="Chassis F3：算子类型、approx/link/cost 字段与目标定义" width="240">](../gallery/papers/asplos-2025-chassis.md#f3)<br>[F3 · p5 · 来源与许可](../gallery/papers/asplos-2025-chassis.md#f3) · [读法](#chassis-target-description) | 代码图把接口字段放在一起；cost 数字不能直接当作实测周期或纳秒。 |
@@ -1454,5 +1455,18 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 要说明“同一工作拆块后怎样交叠”，可像 F7 一样沿用 GPU／DRAM／SSD 三行，但把 DRAM 的 C 和 SSD 的 P 用相同双下标配对：例如 C₁,₁ 对应 P₁,₁，C₁,₂ 对应 P₁,₂。图上 P₁,₁ 已开始时，后续 C₁,₂／C₁,₃ 仍在展开；编号让读者分清不同检查点与同一检查点的不同块，不必把每个块画成一个新硬件模块。
 
 对照[同页 F6](../gallery/papers/asplos-2025-pccheck.md#f6) 的整块 C₁／P₁，F7 用重复下标和交叠排布表达分块；上方 F5 则定位版本存在哪里。这里仅按已核原图中的标签与排布读对应关系：F7 没有带单位的时间刻度，块宽不能当实测耗时，图示三块不等于固定分块数或相等字节数；也不能从重叠本身推出加速比、持久化完成条件或崩溃恢复正确性。
+
+[返回软件接口与运行时缩略图](#browse-software)
+
+<a id="radshield-protection-boundaries"></a>
+## 46. 软件容错：保护动作与条件边界分开标注
+
+[![Radshield F3：软件动作、CPU／缓存／存储层次及可靠性边界](../gallery/assets/asplos-2026-radshield-F3-0dbdc0e17d6d4221.png)](../gallery/papers/asplos-2026-radshield.md#f3)
+
+*固定样本既有原图 · Haoda Wang、Steven Myint、Vandi Verma、Yonatan Winetraub、Junfeng Yang、Asaf Cidon · ASPLOS 2026 作者托管出版社 PDF，含 1 页封面及 15 页正文，物理 p5 · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/asplos-2026-radshield.md#f3) · [原文页](https://www.asafcidon.com/uploads/5/9/7/0/59701649/radshield.pdf#page=5)*
+
+先沿 Program → Job 看任务拆分，再读 CPU／L1／L2／DRAM／Storage 的层次。绿色动作旁分别写 Replicate jobs to multiple cores、Flush caches、Monitor and inject quiescence；它们把软件保护动作定位到已有部件。DRAM 的 ECC 标为 Optional，Storage 则标 ECC；两条红色虚线旁分别注明 with ECC DRAM 和 no ECC DRAM 的 Reliability Frontier，不能忽略条件把两线合成一个通用边界。
+
+介绍“软件机制放在既有硬件的哪里”时，可保留底层部件链，在另一种线型／颜色上写动作，并把可选硬件条件紧贴边界。这张图只显示角色、连接和动作位置：CPU 框数不等于必须使用的核心数，黑色双向箭头不提供带宽或时延，绿色箭头也不是一条按周期执行的完整时间线。可靠性边界的标签不能单独证明故障率、覆盖率或恢复正确性。需要继续读具体流程，可转同版 [F4 空闲期闩锁检测流程（物理 p6）](../gallery/papers/asplos-2026-radshield.md#f4)；这里不补写图外的检测或恢复保证。
 
 [返回软件接口与运行时缩略图](#browse-software)

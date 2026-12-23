@@ -16,6 +16,8 @@
 
 ## F3
 
+[精选：软件动作与条件可靠性边界](../../docs/design-figures.md#radshield-protection-boundaries) · [F4：具体检测流程](#f4)。
+
 **非实验图 · 软件抗辐射系统架构**
 
 ![图 3：软件抗辐射系统架构。原论文 Radshield: Software Radiation Protection for Commodity Hardware in Space，PDF 第 5 页。](../assets/asplos-2026-radshield-F3-0dbdc0e17d6d4221.png)
