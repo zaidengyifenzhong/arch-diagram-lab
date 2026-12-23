@@ -14,6 +14,8 @@
 
 ## F2
 
+[精选：循环结构与执行窗口](../../docs/design-figures.md#loopfrog-loop-window) · [F3：实现部件](#f3)。
+
 **非实验图 · 循环结构与并行执行示意**
 
 ![图 2：循环结构与并行执行示意。原论文 LoopFrog: In-Core Hint-Based Loop Parallelization，PDF 第 3 页。](../assets/micro-2025-loopfrog-F2-02c9d5e121fcfcc5.png)
@@ -25,6 +27,8 @@
 修改说明：Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.
 
 ## F3
+
+[F2：循环结构与执行示意](#f2) · [精选对读](../../docs/design-figures.md#loopfrog-loop-window)。
 
 **非实验图 · 处理器流水线改造架构**
 

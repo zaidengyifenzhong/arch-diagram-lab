@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、125 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、126 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -93,6 +93,7 @@
 | **多来源写回怎样对应仲裁改写？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F8-2caa9b9c001e7371.png" alt="Assassyn F8：共享资源与编译改写" width="240">](../gallery/papers/isca-2025-assassyn.md#f8)<br>[F8 · p7 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f8) · [读法](#assassyn-arbiter-rewrite) | 先标共享资源，再用颜色追踪改写前后的操作数。 |
 | **优化一个阶段，会把代价移到另一个阶段吗？**<br>[<img src="../gallery/assets/dac-2026-sandwich-F1-85f36f21200182ea.png" alt="Sandwich F1：四种方案的 prefill 与 decode 时间示意" width="240">](../gallery/papers/dac-2026-sandwich.md#f1)<br>[F1 · p1 · 完整图与署名](../gallery/papers/dac-2026-sandwich.md#f1) · [读法](#sandwich-stage-tradeoff) | 保留相同阶段与两类耗时标记，比较取舍；无数值刻度的示意不能读出实测加速比。 |
 | **两条分组路径怎样放进同一结构？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F8-cd541d11f9825863.png" alt="NetSparse F8：入口、缓存处理与出口管线中的两条编号路径" width="240">](../gallery/papers/micro-2025-netsparse.md#f8)<br>[F8 · p8 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f8) · [读法](#netsparse-switch-paths) | 先分管线角色，再沿每条路径的入口与出口读编号；不把全部编号串成统一时序。 |
+| **循环结构怎样接到执行窗口示意？**<br>[<img src="../gallery/assets/micro-2025-loopfrog-F2-02c9d5e121fcfcc5.png" alt="LoopFrog F2：循环提示、顺序执行与并行执行的完整三面板" width="240">](../gallery/papers/micro-2025-loopfrog.md#f2)<br>[F2 · p3 · 完整图与署名](../gallery/papers/micro-2025-loopfrog.md#f2) · [读法](#loopfrog-loop-window) | 结构与执行分面，沿用 Header／Body／Continuation 配色；窗口不是测得的时长。 |
 | **数据依赖究竟落在哪个局部条目？**<br>[<img src="../gallery/assets/micro-2025-quartz-F9-495ebc4e86bb9b47.png" alt="Quartz F9：两个 tile 的矩阵与向量，用红框红线定位数据依赖" width="240">](../gallery/papers/micro-2025-quartz.md#f9)<br>[F9 · p8 · 完整图与署名](../gallery/papers/micro-2025-quartz.md#f9) · [读法](#quartz-data-dependencies) | 画出局部数据及下标后再连具体条目；依赖线不是物理链路或等间隔时间。 |
 | **改变分区，还是改变输入数据？**<br>[<img src="../gallery/assets/micro-2025-quartz-F10-f4845980471b0dcd.png" alt="Quartz F10：相同稀疏矩阵的按行与轮转分区着色对照" width="240">](../gallery/papers/micro-2025-quartz.md#f10)<br>[F10 · p8 · 完整图与署名](../gallery/papers/micro-2025-quartz.md#f10) · [读法](#quartz-partition-colors) | 保留相同非零位置和输入／输出向量，只改变分配着色；分区示意不是物理布局或性能测量。 |
 
@@ -1223,6 +1224,19 @@ F1 的远程位置示例中，LFlush 保证传播至所属机器的缓存，RFlu
 *同版既有原图，物理 p6 · CC BY 4.0 · [完整署名、精确来源与裁切说明](../gallery/papers/micro-2025-loopfrog.md#f4)*
 
 F4 将这个部件展开为 Slice 0–3，在 Slice 0 中列出 Tags、Valid、Data，并用不同颜色分开 Writes、Reads 与 To/From Memory System。画局部状态时保留外部接口，再列内部字段；这里的“状态”是保存的数据，不是状态转换图，箭头不能给出冲突后的回退步骤或周期数。Read Logic 明确指向同文 [F5 读取示例](../gallery/papers/micro-2025-loopfrog.md#f5)，不要把整个读选择过程想象成 F4 已完整画出。
+
+<a id="loopfrog-loop-window"></a>
+### 同色循环块，结构图与执行窗口分开画
+
+[![LoopFrog F2：循环结构和提示、顺序基线及并行执行窗口示意](../gallery/assets/micro-2025-loopfrog-F2-02c9d5e121fcfcc5.png)](../gallery/papers/micro-2025-loopfrog.md#f2)
+
+*固定样本既有原图 · Márton Erdős 等 · 冻结的 MICRO 2025 作者稿，14 页，物理 p3 · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/micro-2025-loopfrog.md#f2) · [原文页](https://www.cl.cam.ac.uk/~tmj32/papers/docs/erdos25-micro.pdf#page=3)*
+
+(a) 用 Header、Body、Continuation 与三处 Exit 交代循环结构，边旁分别标 `detach`、`reattach`、`sync`；(b)／(c) 沿用蓝、绿、黄块，标题明确区分 Sequential execution (baseline) 与 Parallel execution (LoopFrog)，并叠加紫红色 OoO window。图法的关键是先给块的身份，再换一个面板展示它们与窗口的关系，避免把控制流图的返回边直接当作执行时间轴。
+
+解释并行化思路时，可保留同一配色和提示名连接两种视图，再到[同文 F3／F4](#loopfrog-buffer-boundary)找实现部件和局部字段。这里没有周期刻度；窗口宽度、绿色块长度及错位不能换算吞吐、线程数或加速比，也不能仅凭这张示意证明所有退出路径正确。本卡不补写提示指令的图外执行语义。
+
+[返回流水与数据流缩略图](#browse-flow)
 
 <a id="loopfrog-read-selection"></a>
 ### 从部件布局转到逐项读取的例子
