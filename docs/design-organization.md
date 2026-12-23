@@ -1,0 +1,260 @@
+# 硬件组织、接口与工作划分
+
+[设计精选总览](design-figures.md) · [按问题扫图](design-browse.md#browse-design)
+
+<a id="hardware-vs-tool"></a>
+<a id="11-硬件拓扑先画资源与连接不借工具流程当芯片图"></a><!-- legacy heading -->
+## 11. 硬件拓扑：先画资源与连接，不借工具流程当芯片图
+
+[![Quartz F3：分布式加速器 chiplet、tile 及 PE、Router、Scratchpad 局部展开](../gallery/assets/micro-2025-quartz-F3-970b96e1e742e25f.png)](../gallery/papers/micro-2025-quartz.md#f3)
+
+*复用既有原图 · MICRO 2025 精确作者会议排版稿，物理 p4 · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/micro-2025-quartz.md#f3)。固定样本已有资产，本轮未重新取得 PDF 或新增原图。*
+
+**先问：** 哪些框表示目标硬件资源，哪些线能回答“连到谁”？
+
+Quartz F3 将 Tile 放在 Chiplet 边界内，并放大显示 PE、Router、Scratchpad；连接回答组件的组织关系，不给出一项任务的完整执行顺序。放大框的引线用于定位局部结构，不能与 tile 间的连接混读。
+
+<a id="从-f3-的-tile-放大到-f7-的部件连接"></a><!-- legacy heading -->
+### 从 F3 的 Tile 放大到 F7 的部件连接
+
+[![Quartz F7：计算 Tile 内的存储、任务执行结构与网络入口](../gallery/assets/micro-2025-quartz-F7-0233a726699a8692.png)](../gallery/papers/micro-2025-quartz.md#f7)
+
+*固定样本既有原图 · MICRO 2025 精确作者会议排版稿，物理 p7 · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/micro-2025-quartz.md#f7)*
+
+先从左侧 Router 看 Send & Receive Logic，再沿图中连线找 Update／Send Task Fabric；上方 Load/Store Coalescer 连接 SRAM 与执行结构。F3 的 Scratchpad 对应 F7 的 SRAM（§4 称 scratchpad SRAM）；PE、Router 沿用原名。画局部放大图时说明名称对应关系，并把不同任务结构放进明确的容器，读者才能从 F3 的层级定位到 F7 的内部路径。这是微架构连接图，不是按比例的芯片布局；箭头不提供时钟、访问延迟或一次任务的完整先后顺序。
+
+对照[上方并排原图](design-browse.md#browse-hardware-tool)中的 Assassyn F3：Language Frontend → Compiler Opt. & Rewrite → 两个后端，箭头描述表示变换与生成的产物。图中出现 stage 和模拟器引擎，不代表这些软件步骤是 Quartz 的硬件组件，也不意味着 RTL 运行在模拟器上。
+
+**选图建议：** 想解释计算和存储位于哪里，保留层级边界、组件名称及互连；想解释设计怎样变成可运行的模拟器，另画输入表示、转换步骤与输出。需要说明一次访问先后时，再加有名的事件路径；不要从静态拓扑的距离推算延迟，也不要把芯粒数量直接当作性能证据。
+
+<a id="quartz-task-composition"></a>
+<a id="从操作到任务颜色身份与收发边界一起保留"></a><!-- legacy heading -->
+### 从操作到任务：颜色身份与收发边界一起保留
+
+[![Quartz F4：Iterative Einsum Cascade、Partitioned Einsum Cascade 与 Resulting Tasks](../gallery/assets/micro-2025-quartz-F4-2af0f268959dcd7b.png)](../gallery/papers/micro-2025-quartz.md#f4)
+
+*固定样本既有原图 · Courtney Golden、Axel Feldmann、Joel S. Emer、Daniel Sanchez · 冻结的 MICRO 2025 作者会议排版稿，物理 p4；不声明与出版社文件字节一致 · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/micro-2025-quartz.md#f4) · [原文页](https://people.csail.mit.edu/emer/media/papers/2020s/2025/2025.10.micro.quartz.pdf#page=4)*
+
+**先看图：** Step 3 的渐变任务框能表示耗时从高到低吗？回到 Step 2，哪些标签与色块位于两个斜纹收发符号之间？
+
+<details><summary>展开答案：先按图例认身份，再看组合边界</summary>
+
+图例明确说颜色表示不同 Einsum，箭头表示 data dependence，斜纹表示 inter-tile send/receive。Step 2 在 PE 0／PE 1 下分别保留 E1、Local E2、Local E3、E2、E3；Step 3 的上方任务框组合红／紫／黄，下方组合绿／蓝，二者之间仍画收发符号。渐变沿用操作的颜色身份，没有数值色条，不能读成热度或耗时。Step 1–3 是表示变换的步骤，也不是三个等长硬件周期。
+
+**画法选择：** 解释“哪些操作组合成任务”时，先展示带名称的组成项，再在同一列保留组合后的颜色和边界符号；比只给新任务换一个名字更容易追踪。跨 PE 依赖、操作组合和收发符号分别编码，不能由连线数量推出消息量、带宽或加速。本卡仅按图例与面板对应读图，不补写融合合法性或调度策略。
+
+</details>
+
+[同文 F3／F7：硬件层级与 Tile 内部](#hardware-vs-tool) · [F6：数据分区与计算对应](#quartz-partition-compute) · [返回数据流缩略图](design-browse.md#browse-flow)
+
+<a id="quartz-partition-compute"></a>
+<a id="两列固定参与者两行改变观察问题"></a><!-- legacy heading -->
+### 两列固定参与者，两行改变观察问题
+
+[![Quartz F6：Partitioning of A, B, and Z 与 Distributed Computation 的完整四格图](../gallery/assets/micro-2025-quartz-F6-35ce730e8e1a8a38.png)](../gallery/papers/micro-2025-quartz.md#f6)
+
+*固定样本既有原图 · Courtney Golden、Axel Feldmann、Joel S. Emer、Daniel Sanchez · 冻结的 MICRO 2025 作者会议排版稿，物理 p5；不声明与出版社 PDF 字节一致 · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/micro-2025-quartz.md#f6) · [原文页](https://people.csail.mit.edu/emer/media/papers/2020s/2025/2025.10.micro.quartz.pdf#page=5)*
+
+上排明确标 Partitioning of A, B, and Z，两列分别是 tile 0／1；下排换成 Distributed Computation，沿用 A 的格子位置，加入 LB、LZ，并把 B、Z 放到虚线右侧，分别标 sent、receiv’d。需要从数据归属转向计算关系时，可保持参与者列和数据名称，只在下一行加入局部表示与交换标签，让读者不用重新辨认对象。
+
+先用[F3／F7](#hardware-vs-tool)看硬件容器，再看本图的数据组织；与[F10 的分区方案对比](#quartz-partition-colors)也分开：本图上下排不是两种分区算法。矩阵格、向量格和虚线不能当作物理存储地址或链路，箭头与 sent／receiv’d 没有给出消息数量、传输时长或完整调度。本卡只读图内对应，不补写颜色代表的精确所有权规则或 LB／LZ 的图外实现。
+
+[返回数据流缩略图](design-browse.md#browse-flow)
+
+<a id="quartz-data-dependencies"></a>
+
+[![Quartz F9：在两个 tile 的局部表示上定位 BFS 数据依赖](../gallery/assets/micro-2025-quartz-F9-495ebc4e86bb9b47.png)](../gallery/papers/micro-2025-quartz.md#f9)
+
+*固定样本既有原图 · Courtney Golden、Axel Feldmann、Joel S. Emer、Daniel Sanchez · 登记的 MICRO 2025 作者会议排版稿，物理 p8；不声称与出版社 PDF 字节一致 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/micro-2025-quartz.md#f9) · [同版原文页](https://people.csail.mit.edu/emer/media/papers/2020s/2025/2025.10.micro.quartz.pdf#page=8)*
+
+F3／F7 先定位硬件容器，F9 再把 tile 0、tile 1 各自的矩阵 A 和向量放进边界：A 标出 src／dest，LD 与 D 保留 i−1／i 下标，红框圈出具体格子，红线连起跨 tile 与局部条目。需要说明“依赖哪份数据、哪个位置”时，这比只在两个 tile 大框之间画一根箭头更明确；局部矩阵中的不同着色与红色高亮也应分开解释。此处按原图可见标签读对应关系，不据箭头数量推断消息数、周期或带宽，也不将左右排列当物理放置。随后看 [F10](#quartz-partition-colors)：它改变的是分区着色，不能把两图的颜色当作同一性能色标。
+
+<a id="quartz-partition-colors"></a>
+<a id="同一输入的两种分配保持位置改变颜色"></a><!-- legacy heading -->
+### 同一输入的两种分配：保持位置，改变颜色
+
+[![Quartz F10：Row-Based 与 Round Robin 分区，保留矩阵及两侧向量](../gallery/assets/micro-2025-quartz-F10-f4845980471b0dcd.png)](../gallery/papers/micro-2025-quartz.md#f10)
+
+*固定样本既有原图 · Courtney Golden、Axel Feldmann、Joel S. Emer、Daniel Sanchez · 同一 MICRO 2025 作者会议排版稿，物理 p8 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/micro-2025-quartz.md#f10) · [原文图页](https://people.csail.mit.edu/emer/media/papers/2020s/2025/2025.10.micro.quartz.pdf#page=8)*
+
+与 F3／F7 的硬件容器不同，F10 固定矩阵 A 的非零位置和两侧向量，左右分别标 Row-Based Partitioning、Round Robin Partitioning。左图同一行的非零格保持同色，右图同一行可出现多种颜色；TraverseEdges 与 UpdateFrontier 保留相同方向。比较分配策略时，这种并排画法能让读者直接看到“输入没变，分配变了”，不必再画两套芯片。这里只按完整图可见标签与对应位置读分区；颜色不是热度、耗时或实测负载，箭头间距不是周期，也不能由这张示意图断言哪种方案更快。
+
+<a id="software-boundaries"></a>
+
+[新增 Fix F11 原图：一次 Python 调用封装哪些输入](../gallery/papers/eurosys-2026-fix.md#f11)将程序、文件依赖和命令行参数分区；它不是网络客户端到返回 HTML 的时序图。
+
+<a id="12-软件分层接口边界不要画成硬件连接"></a><!-- legacy heading -->
+## 12. 软件分层：接口边界不要画成硬件连接
+
+[![Fix F5：传统程序与直接调用分别进入 Fixpoint API](../gallery/assets/eurosys-2026-fix-F5-ddd4b5a650504c29.png)](../gallery/papers/eurosys-2026-fix.md#f5)
+
+*新增原图 · EuroSys 2026 精确作者稿，物理 p7 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/eurosys-2026-fix.md#f5)*
+
+<a id="fix-representation-vocabulary"></a>
+<a id="先定义表示词汇再展开依赖"></a><!-- legacy heading -->
+### 先定义表示词汇，再展开依赖
+
+[![Fix F1：Data 与 Handle 分区，Object、Ref、Thunk 和 Encode 的表示](../gallery/assets/eurosys-2026-fix-F1-3fe29338bdc030bc.png)](../gallery/papers/eurosys-2026-fix.md#f1)
+
+*物理 p5 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/eurosys-2026-fix.md#f1) · [同版图注与 §3.4](https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=5)*
+
+需要介绍一套数据表示时，先用分区和固定形状区分 Data、可访问的 Object、不可直接访问的 Ref 与延迟计算 Thunk，再用 Strict／Shallow 标明求值结果的表示；这些是语义类别，不是内存字节布局或执行阶段。接着看下方 F4 怎样用这套词汇表达递归依赖，不从图中对象的左右排列推断调用时间。
+
+<a id="dependency-vs-order"></a>
+<a id="依赖表示与执行先后先看箭头连的是什么"></a><!-- legacy heading -->
+### 依赖表示与执行先后：先看箭头连的是什么
+
+[![Fix F4：嵌套目录 Tree、引用选择及递归调用的依赖声明](../gallery/assets/eurosys-2026-fix-F4-410a92b0d6dabeda.png)](../gallery/papers/eurosys-2026-fix.md#f4)
+
+*复用已发布原图 · EuroSys 2026 精确作者稿，物理 p6 · CC BY 4.0 · [署名、来源与完整图](../gallery/papers/eurosys-2026-fix.md#f4)*
+
+先对照[上方并排缩略图](design-browse.md#browse-flow)和 [CREST F9 完整图](#transaction-block-overlap)：哪张告诉你下一次调用需要哪些对象，哪张显示另一个事务何时可以继续？
+
+<details>
+<summary>核对答案与画法</summary>
+
+Fix F4 用 TreeRef、选择操作与路径缩短表达递归推进；Strict/Shallow 分开立即需要的信息和后续引用。它不是纯静态全程序依赖图，也没有为箭头分配执行时长。CREST F9（同文物理 p8）则保留 Txn1/Txn2 泳道，标出键依赖造成的 Block1/Block2 边界、等待及释放本地锁后的重叠。前者适合画“对象与调用怎样生成”，后者适合画“有依赖时谁先继续”；两图均不能由线长或框距算出网络延迟、宿主耗时或性能收益，也不是同一系统的前后两步。
+
+</details>
+
+先在图中找 POSIX/C、WASI 和 Fixpoint API 三个接口标注。§4.1.4 说明 Flatware 用 Fixpoint API 实现 WASI 接口，将 Thunk 参数视作 Unix 式文件系统；这是一条软件适配路径，不是芯片资源归属或调用的定时轨迹。图中的 if／fib 也不必经过 CPython 那条路径。
+
+**画法：** 用不同层列出调用方、适配库和运行时，给边界写接口名；调度与网络工作者另见下方 F6，不要将它们全塞进接口栈。性能证据另看[实验 F8](experimental-figures.md#fix-f8)，不能由层数直接推出耗时或性能收益。
+
+<a id="fix-runtime-boundaries"></a>
+<a id="从接口分层转到运行时职责"></a><!-- legacy heading -->
+### 从接口分层转到运行时职责
+
+[![Fix F6：Fixpoint 节点内的调度、存储和网络连接](../gallery/assets/eurosys-2026-fix-F6-055dbfa5f1582b84.png)](../gallery/papers/eurosys-2026-fix.md#f6)
+
+*精确作者 Git 稿，物理 p7 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/eurosys-2026-fix.md#f6) · [§4.2.1，物理 p7](https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=7)*
+
+需要解释运行时由谁负责求值时，像 F6 一样先画 Fixpoint node 边界，将共享作业队列、存储与线程内 Scheduler 分开，并给跨节点路径写明 Jobs as Fix Objects；再用 Handles→Data 与 Handles→linked programs 区分数据和程序登记。对照[同文 F1 的表示词汇](#fix-representation-vocabulary)与上方 F5 接口栈：这里是软件职责及连接，不是物理芯片拓扑，不能把每个 Worker Thread 当作一颗核，或由 Send job 箭头读出网络时延。
+
+<a id="cell-conflict"></a>
+<a id="13-字段与事件新旧值为什么不能混读"></a><!-- legacy heading -->
+## 13. 字段与事件：新旧值为什么不能混读？
+
+[![CREST F6：记录头与 cell 的状态布局](../gallery/assets/asplos-2026-crest-F6-076281c78a2ca002.png)](../gallery/papers/asplos-2026-crest.md#f6)
+
+*复用既有原图 · 作者 Git 稿物理 p6 · CC BY 4.0 · [署名与来源](../gallery/papers/asplos-2026-crest.md#f6)*
+
+**先画状态，再画事件：** F6 把 Lock 与 EN Array 放在记录头，把 EN、提交时间戳和值放在 cell；F7 再用相同字段名追踪交错读取及快照检查。布局图省略事件先后，事件图省略完整字段预算，两图不能互相替代。
+
+[![CREST F7：跨 cell 读写冲突及快照一致性检查](../gallery/assets/asplos-2026-crest-F7-fed5dc9c4c6aac98.png)](../gallery/papers/asplos-2026-crest.md#f7)
+
+*复用既有原图 · 作者 Git 稿物理 p6（含 ACM 封面） · CC BY 4.0 · [署名与裁切记录](../gallery/papers/asplos-2026-crest.md#f7)*
+
+左侧 Txn2 先读 C1 的旧值、后读 C2 的新值，展示跨 cell 的不一致快照；右侧将记录头中的锁和 epoch 快照与 cell 快照对照。§4.3 的检查同时要求相关锁未被其他事务持有且 epoch 匹配，不能只比较一个版本号。编号是示例事件顺序，不是实测时间。样本外补充，不计入固定100篇。
+
+**画法：** 左边用一个最小的交错事件例子说明问题；右边换成检查所需的数据结构，以同名 cell 对齐。回到[同文 F6](../gallery/papers/asplos-2026-crest.md#f6)找 Lock 与 EN Array，再读 §4.3 的两个条件；不要把示例序号复制成实现中的固定流水阶段，或把单个 cell 的原子读取当作跨 cell 快照已经一致。
+
+结果另看[CREST F14 时延分解](experimental-figures.md#crest-f14)，该评估不能单独证明此检查规则正确。
+
+<a id="thread-block-ownership"></a>
+<a id="14-工作划分同一行由几个线程块负责"></a><!-- legacy heading -->
+## 14. 工作划分：同一行由几个线程块负责？
+
+[![Fused3S F2：两个线程块分工方案与三个算子阶段](../gallery/assets/ics-2025-fused3s-F2-7e2e1166c3d4aee1.png)](../gallery/papers/ics-2025-fused3s.md#f2)
+
+*ICS 2025，15 页会议 Git 稿物理 p6 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/ics-2025-fused3s.md#f2) · 样本外。*
+
+上排 node-parallel、下排 edge-parallel，颜色表示 thread block 对数据块的归属；多色 Q/O 块表示多个线程块共享。沿 SDDMM → softmax → SpMM 追踪同一行，下面的拆分可能需要跨线程块协调。这里是工作划分而非 GPU 硬件拓扑或实测负载；样本外补充，不计入固定100篇。
+
+先看 [F1：稀疏掩码到 BSB 存储编码的完整原图](../gallery/papers/ics-2025-fused3s.md#f1)（物理 p4）：用红框跨表示保留同一行窗口的对应，压缩箭头不是 GPU 传输或时钟。再看下面的任务归属。
+
+**画法：** 保留同一组算子列和数据标签，用上下两排改变任务归属，让读者看到跨线程块共享出现在哪里。另画 [F3](../gallery/papers/ics-2025-fused3s.md#f3) 才能展开线程块内的 warp；不要把两级分工混成同一种颜色含义。[实验 F7](experimental-figures.md#fused3s-f7) 检查行窗口重排前后的逐 SM 活动时间，本图本身不证明性能收益。
+
+<a id="fused3s-warp-storage"></a>
+<a id="层级变了颜色的含义也要重新说明"></a><!-- legacy heading -->
+### 层级变了，颜色的含义也要重新说明
+
+[![Fused3S F3：SDDMM与SpMM的warp寄存器及共享内存划分](../gallery/assets/ics-2025-fused3s-F3-7fcdc00083f32567.png)](../gallery/papers/ics-2025-fused3s.md#f3)
+
+*样本外既有原图 · Zitong Li、Aparna Chandramowlishwaran · 15 页 ICS 2025 会议仓库精确稿，固定提交 `94c712ec96716e25cdea168e8e1a6e81a16dc547`，物理 p7 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/ics-2025-fused3s.md#f3) · [同版原文页](https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=7)*
+
+先读底部图例：红、绿、蓝、紫是 **registers of different warps**，黄色是 **shared memory accessed by all warps**。左列 SDDMM、右列 SpMM 保持各自输入／输出矩阵名称；上排输出 Sᵢ／Oᵢ 为多色条块，下排输出改为黄色，对应输入块的着色也改变。图中 r、c、d、N、cW 保留了划分维度，不能只比较色块大小而略过尺寸标签。
+
+画同一算子的两种工作划分时，可以像这里保持列、对象名与尺寸标记，用上下两排只改变分工；虚线划分方案与算子，不是芯片边界。与 [F2](../gallery/papers/ics-2025-fused3s.md#f2) 对读，必须重新解释颜色：F2 区分线程块，F3 展开一个线程块内的 warp 与存储归属。颜色不是实测利用率或耗时，矩阵间箭头也没有给出硬件周期、同步次数或带宽；不能仅凭共享区多寡判定哪个方案更快。
+
+<a id="fused3s-layout-comparison"></a>
+<a id="两条比较维度算子分列布局分行"></a><!-- legacy heading -->
+### 两条比较维度：算子分列，布局分行
+
+[![Fused3S F4：SDDMM 与 SpMM 的原始、置换寄存器布局四面板](../gallery/assets/ics-2025-fused3s-F4-36d1adeafdee3fdb.png)](../gallery/papers/ics-2025-fused3s.md#f4)
+
+*样本外既有原图 · Zitong Li、Aparna Chandramowlishwaran · 15 页 ICS 2025 会议仓库精确稿，固定提交 `94c712ec96716e25cdea168e8e1a6e81a16dc547`，物理 p8 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/ics-2025-fused3s.md#f4) · [同版图注](https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=8)*
+
+图注明确左列 SDDMM、右列 SpMM，上排 original layouts、下排 permuted layouts。先固定一列往下比较，而不是从左上一路读到右下：左列 Qᵢ 的横向尺寸由 16 改为 32，Sᵢ 的图示布局保持；右列 V̂ⱼ 与 Oᵢ 的线程编号排列都改变。与 [F3 的 warp／存储分工](#fused3s-warp-storage)不同，这里深入同一算子的寄存器布局，四格不是四个执行阶段。
+
+**图外条件：** [§3.4（物理 p7）](https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=7)说明 SDDMM 配对置换以保持计算，SpMM 输出在写回 HBM 时反向置换。后一动作没有单独画在 F4 中，不能仅凭底排 Oᵢ 就断言最终输出格式改变；图也没有测量时间或收益。
+
+**画法：** 两个算子都要展示优化前后时，用列标题固定对象、行标题固定变体，并保留输出端，便于发现哪些布局跟着变。需要交代恢复格式的条件时补正文定位，不把示意矩阵宽度当作带宽或加速比。
+
+[返回数据与任务映射缩略图](design-browse.md#browse-flow)
+
+<a id="directory-listing-timeline"></a>
+<a id="15-增量优化目录枚举在哪里重叠工作"></a><!-- legacy heading -->
+## 15. 增量优化：目录枚举在哪里重叠工作？
+
+[![HMFS F6：Basic 到压缩的五种目录枚举配置](../gallery/assets/socc-2025-hmfs-F6-3b57a34746c5213a.png)](../gallery/papers/socc-2025-hmfs.md#f6)
+
+*SoCC 2025，14 页作者固定 Git 稿物理 p6 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/socc-2025-hmfs.md#f6) · 样本外。*
+
+沿 Basic、+Pipeline、+Parallel、+Cache、+Compress 比较客户端请求和服务器读取。预取将 PM 读取与后续请求重叠，并行预取拆分链表；缓存命中改由 DRAM 服务，压缩减少传输数据。横轴是机制示意时间，没有测量刻度；图注省略了初始 opendir。样本外补充，不计入固定100篇。
+
+**画法：** 保留 Client/Server 两条泳道与统一图例，每次只展开新增优化改变的请求或读取关系。先从[同文 F3](design-systems.md#metadata-structure)定位资源，再沿本图看重叠；不要把示意线段当作实验数据。量化收益另看[同文实验 F10](experimental-figures.md#hmfs-f10)，三个面板分别固定目录大小，各柱比较系统或累加优化配置，纵轴为测得的枚举耗时；不是同一次枚举随时间变化的轨迹。
+
+<a id="23-流水化画出谁在等谁能先继续"></a><!-- legacy heading -->
+## 23. 流水化：画出谁在等、谁能先继续
+
+<a id="crest-pools-workflow"></a>
+<a id="先分清资源边界与事务阶段"></a><!-- legacy heading -->
+### 先分清资源边界与事务阶段
+
+[![CREST F5：计算池的事务工作流与内存池的记录、日志](../gallery/assets/asplos-2026-crest-F5-63832b623bf1967b.png)](../gallery/papers/asplos-2026-crest.md#f5)
+
+*Qihan Kang、Mi Zhang、Patrick P. C. Lee、Yongkang Hu · ASPLOS 2026 作者固定 Git 稿，18 物理页（含 ACM 封面），物理 p5 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/asplos-2026-crest.md#f5) · [同版 §3](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=5) · 样本外。*
+
+需要同时交代“在哪里”和“做什么”时，先画 Compute Pool／Memory Pool 两个外框，再把左侧 Txn Workflow 与右侧 In-Memory Store／Redo Log 分开：Localized Execution、Parallel Commits 是事务阶段，记录与日志是存储区域，不能按上下对齐把它们读成同步流水级。跨池箭头分别标 Cell-Level Access、Updates Apply，表达交互关系，没有耗时刻度。§3 说明未提交结果先写同计算节点的 Record Cache，提交使用依赖跟踪 redo logging；具体访问条件看下方 F8，等待与重叠再看 F9。总览不画完整提交顺序，也不证明持久化正确性或性能收益。
+
+<a id="transaction-block-overlap"></a>
+
+[![CREST F9：左侧键依赖，右侧等待与执行块重叠对照](../gallery/assets/asplos-2026-crest-F9-f4e21793853d19ca.png)](../gallery/papers/asplos-2026-crest.md#f9)
+
+*作者固定 Git 稿 · 物理 p8 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/asplos-2026-crest.md#f9) · [原文 §5.2](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=8)*
+
+<a id="crest-local-remote"></a>
+<a id="先定位版本再展开等待"></a><!-- legacy heading -->
+### 先定位版本，再展开等待
+
+[![CREST F8：本地记录缓存与远端访问边界](../gallery/assets/asplos-2026-crest-F8-772f5d07f35be051.png)](../gallery/papers/asplos-2026-crest.md#f8)
+
+*18 物理页作者 Git 稿（含 ACM 封面），物理 p7 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/asplos-2026-crest.md#f8) · [同版 §5.1](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=7)*
+
+画“执行所用的数据在哪里”时，像 F8 一样先用 CNs／MNs 分界隔开本地 Record Cache 与 Remote Records，再把 Txn Logic、Cache Management 和 Admission 分别标在箭头旁。§5.1 说明先查本地缓存，未缓存的记录才从内存池取入；本地 Version List 保存未提交版本，不是每次操作都远端执行。随后用上方 F9 单独展开等待与执行块重叠，避免把存放位置与先后顺序混成一条路径。F8 的小流水示意不提供实测时长，也没有完整画出提交规则，不能由重叠方框证明事务已经提交。
+
+<a id="crest-order-detection"></a>
+
+[![CREST F10：同一跨块逆序事件，加上执行时间戳检测](../gallery/assets/asplos-2026-crest-F10-6cfa756fcf68a21d.png)](../gallery/papers/asplos-2026-crest.md#f10)
+
+*物理 p8 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/asplos-2026-crest.md#f10) · [同版 §5.2](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=8)*
+
+F9 画出块重叠后，F10 用同名事务、对象和泳道保留最小逆序情形，右侧只叠加执行时间戳与红框，让读者看见检测依据 `TS(B)=t2 > t1`。正文规定检测后中止而非修复顺序；Time Order 是先后，时间戳不是提交时间或墙钟，图也不给出冲突频率。
+
+**可借鉴：** 左侧把代码依赖对应到 Block1/Block2，右侧保持 Txn1/Txn2 两条泳道，对照阻塞与重叠；比只列执行阶段更容易看出谁能先继续。[同文 F5 概览](../gallery/papers/asplos-2026-crest.md#f5)定位协调器与远端记录，本图才展开本地执行事件。
+
+**边界：** 左侧用 key(R2)=R1.v 标出键依赖，R1 更新后才能取得 R2；右侧对照整段等待与执行块流水化，让不同事务的块重叠。§5.2 说明块结束后释放本地锁并取下一块记录；释放锁不等于事务已提交，§6 另述提交。这里是软件事务执行，不是硬件流水级；方框宽度不是实测时长。 跨块顺序还需正文的协调规则；不能仅凭这一例证明所有事务可串行化。
+
+[返回缩略图](design-browse.md#browse-flow)
+
+<a id="从草稿到可审阅的图组"></a><!-- legacy heading -->
+## 从草稿到可审阅的图组
+
+1. 写出唯一主问题，选一条数据、消息或状态贯穿全图。
+2. 为每种框和箭头写一句图例；总览与局部图复用名称。
+3. 若第二张图换了对象、场景或版本，显式标明；不要假造连续执行。
+4. 机制图解释“如何”，实验图再检验“是否有效”：继续到[实验轨](experimental-figures.md)。
+
+更多练习：[两张机制图怎么对照读](reading-mechanism-pairs.md)、[跨图追踪同一数据](tracing-data-across-figures.md)、[选图指南](figure-selection.md)、[风格约定](style-and-conventions.md)、[练习与答案](exercises.md)。
+

@@ -38,7 +38,7 @@
 资产与署名入库后，还要完成以下入口；可参照 [LoopPoint F3](docs/experimental-figures.md#looppoint-f3) 的实际结构：
 
 1. **实验图卡：** 在 `docs/experimental-figures.md` 的 `source-only-cases` 之前放完整图，使用独占的 `<a id="paper-fn"></a>`，下一行标题为 `## 原图卡：…`。在数据问题缩略组中复用同一 PNG（有 alt、宽度 260），链接原图、读法和 `experimental/README.md` 署名；在 `choose-by-data` 表加入口。仅链接案例留在原文链接区域，不添加图片标签。
-2. **设计图卡：** 在 `docs/design-figures.md` 展示已有 `gallery/assets/` 资产，并在对应用途组加同图缩略入口（有 alt、宽度 240），链接 `gallery/papers/` 的图号及署名。两轨都同步 `scripts/check_reading_tracks.py` 中相应分组登记；该检查要求完整图卡与缩略图对应，不能仅改数量断言掩盖漏图。
+2. **设计图卡：** 在 `docs/design-systems.md`、`docs/design-organization.md`、`docs/design-execution.md` 或 `docs/design-specialized.md` 的对应案例展示已有 `gallery/assets/` 资产，并在 `docs/design-browse.md` 对应用途组加同图缩略入口（有 alt、宽度 240），链接 `gallery/papers/` 的图号及署名。两轨都同步 `scripts/check_reading_tracks.py` 中相应分组登记；该检查要求完整图卡与缩略图对应，不能仅改数量断言掩盖漏图。
 3. **对象索引：** `experimental/figures.json` 的 `source_id` 使用稳定、准确的论文 ID（小写字母、数字和连字符），`sources[source_id]` 独立登记精确版本及来源。固定样本复用 `catalog/papers.json` 的 ID 和对象分类；样本外论文在 `scripts/build_object_navigation.py` 的 `EXPERIMENTAL_SUPPLEMENTAL_GROUPS` 显式登记一个已有研究对象组，不必加入非实验清单或固定 100 篇。仅当论文 ID 和来源 URL 都与非实验记录完全一致时，索引才显示机制跳转；否则显示“未收录同版机制原图”，实验图仍可独立浏览。不得借用相似标题的 ID、伪填 URL 或把不同版本误配。
 4. **再生并核查：** 按受影响的入口选择下面的命令：对象索引变化时再生并检查对象页；新增实验资产时检查实验清单；图卡或缩略分组变化时检查两轨入口。设计图资产另按下节验证，不必运行实验资产检查。对象页是生成物，不手改；数量变化时核对首页与实际清单，不把仅链接案例计为原图。
 
@@ -50,6 +50,14 @@ python scripts/check_reading_tracks.py
 ```
 
 实验清单当前的 PDF 裁切条目按 `sources` 保存精确文件版本与许可证据、按 `figures` 保存单图裁框、页码、哈希和审核记录；新增来源类型或许可类型前先检查验证器支持。上面的命令验证结构与资产，不能替代逐图信用、第三方例外和整图视觉审核。
+
+## 维护分册与旧链接
+
+`docs/design-figures.md` 是生成的短总览，不再承载完整案例。直接编辑上述案例页及 `docs/design-browse.md`，再运行 `python -m scripts.build_design_navigation` 与 `python -m scripts.build_object_navigation`。`docs/design-routes.json` 从分册锚点生成，研究对象目录据此直达图卡；勿手改这两个生成页面或路由表。
+
+旧显式锚点与原标题锚点登记在 `scripts/design_legacy_anchors.json`；迁移时保留对应 ID，总览自动提供原 ID 到新页的点击跳转。不要删除旧 ID。每个阅读页保持低于 100 KiB，新增内容接近限制时先调整分册；新增分册需同步 `DESIGN_FILES` 与标题。标题前的 `legacy heading` 锚点用于保留历史书签，不应当作新图卡。
+
+定向检查：`python -m scripts.build_design_navigation --check`、`python -m scripts.build_object_navigation --check`、`python scripts/check_reading_tracks.py`；迁移涉及生成逻辑时另跑对应现有测试。公开核验必须能读到 GitHub 渲染正文及锚点，raw 文件成功不等于 Preview 成功。
 
 ## 按改动检查，再提交
 

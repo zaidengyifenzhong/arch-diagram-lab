@@ -14,7 +14,7 @@
 
 ## F1
 
-[接着看 F5：张量布局与流接口匹配](#f5) · [两图精选对读](../../docs/design-figures.md#tensor-layout-contract)
+[接着看 F5：张量布局与流接口匹配](#f5) · [两图精选对读](../../docs/design-execution.md#tensor-layout-contract)
 
 F1(a)/(b) 先交代处理单元连接，F1(c) 再画多批数据的调度重叠；F5 接着解释流接口的布局匹配，不把连接箭头或布局编号当成时间轴。
 
@@ -42,7 +42,7 @@ F1(a)/(b) 先交代处理单元连接，F1(c) 再画多批数据的调度重叠�
 
 ## F3
 
-[精选：人工输入与自动生成边界](../../docs/design-figures.md#streamtensor-generation-boundary) · [F1：目标连接](#f1) · [F5：接口布局](#f5)。
+[精选：人工输入与自动生成边界](../../docs/design-execution.md#streamtensor-generation-boundary) · [F1：目标连接](#f1) · [F5：接口布局](#f5)。
 
 **非实验图 · 数据流编译器设计流程图**
 
@@ -68,7 +68,7 @@ F1(a)/(b) 先交代处理单元连接，F1(c) 再画多批数据的调度重叠�
 
 ## F5
 
-[回看 F1：连接与调度](#f1) · [精选：同一张量与流接口布局](../../docs/design-figures.md#tensor-layout-contract) · [下一张：编译变换 F6](#f6)
+[回看 F1：连接与调度](#f1) · [精选：同一张量与流接口布局](../../docs/design-execution.md#tensor-layout-contract) · [下一张：编译变换 F6](#f6)
 
 **非实验图 · 迭代张量布局与转换示意图**
 
@@ -94,7 +94,7 @@ F1(a)/(b) 先交代处理单元连接，F1(c) 再画多批数据的调度重叠�
 
 ## F7
 
-[精选：嵌套程序表示的四阶段对读](../../docs/design-figures.md#streamtensor-nested-rewrite) · [F3：工具与产物](#f3) · [F5：接口布局](#f5)。
+[精选：嵌套程序表示的四阶段对读](../../docs/design-execution.md#streamtensor-nested-rewrite) · [F3：工具与产物](#f3) · [F5：接口布局](#f5)。
 
 **非实验图 · 数据流物化与向量化变换图**
 
@@ -108,7 +108,7 @@ F1(a)/(b) 先交代处理单元连接，F1(c) 再画多批数据的调度重叠�
 
 ## F8
 
-[精选：token 位置到容量模型](../../docs/design-figures.md#streamtensor-token-model) · [F1：连接与调度示意](#f1)。
+[精选：token 位置到容量模型](../../docs/design-execution.md#streamtensor-token-model) · [F1：连接与调度示意](#f1)。
 
 **非实验图 · FIFO容量建模与优化示意图**
 

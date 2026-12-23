@@ -26,7 +26,7 @@
 
 ## F4
 
-[继续看 F8 字段编码](#f8) · [F4→F8 对读：表示与条目预算](../../docs/design-figures.md#representation)
+[继续看 F8 字段编码](#f8) · [F4→F8 对读：表示与条目预算](../../docs/design-systems.md#representation)
 
 **非实验图 · LVM 地址转换示例图**
 
@@ -42,7 +42,7 @@
 
 ## F5
 
-[精选：插入前后如何对齐结构](../../docs/design-figures.md#lvm-insertion-before-after) · [F4：地址映射](#f4) · [F8：字段表示](#f8)。
+[精选：插入前后如何对齐结构](../../docs/design-systems.md#lvm-insertion-before-after) · [F4：地址映射](#f4) · [F8：字段表示](#f8)。
 
 **非实验图 · 插入操作前后对比图**
 
@@ -68,7 +68,7 @@
 
 ## F7
 
-[精选：模型与访问硬件的存放边界](../../docs/design-figures.md#lvm-hardware-placement) · [F4：地址关系](#f4) · [F8：字段表示](#f8)。
+[精选：模型与访问硬件的存放边界](../../docs/design-systems.md#lvm-hardware-placement) · [F4：地址关系](#f4) · [F8：字段表示](#f8)。
 
 **非实验图 · LVM 硬件框图**
 
@@ -82,7 +82,7 @@
 
 ## F8
 
-[回看 F4 地址转换示例](#f4) · [F4→F8 对读：表示与条目预算](../../docs/design-figures.md#representation)
+[回看 F4 地址转换示例](#f4) · [F4→F8 对读：表示与条目预算](../../docs/design-systems.md#representation)
 
 **非实验图 · 页表遍历缓存条目布局图**
 

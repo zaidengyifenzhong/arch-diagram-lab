@@ -14,7 +14,7 @@
 
 ## F1
 
-[精选：主路径与候选改进回路](../../docs/design-figures.md#chassis-candidate-loop) · [F3：目标算子描述](#f3)。
+[精选：主路径与候选改进回路](../../docs/design-execution.md#chassis-candidate-loop) · [F3：目标算子描述](#f3)。
 
 **非实验图 · 目标感知数值编译流程图**
 
@@ -52,7 +52,7 @@
 
 ## F4
 
-[精选问答：表示图里的环](../../docs/design-figures.md#chassis-representation-cycles) · [F1：工具流程](#f1) · [F3：目标算子字段](#f3)。
+[精选问答：表示图里的环](../../docs/design-execution.md#chassis-representation-cycles) · [F1：工具流程](#f1) · [F3：目标算子字段](#f3)。
 
 **非实验图 · 混合精度等价图示意图**
 

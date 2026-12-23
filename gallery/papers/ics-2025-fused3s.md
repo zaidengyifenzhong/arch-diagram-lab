@@ -48,7 +48,7 @@ ICS 2025样本外补充，收录F1/F2/F3/F4；不增加固定100篇样本或其�
 
 ## F3
 
-[精选：线程块与 warp 的图例分层](../../docs/design-figures.md#fused3s-warp-storage) · [F2：线程块任务归属](#f2)。
+[精选：线程块与 warp 的图例分层](../../docs/design-organization.md#fused3s-warp-storage) · [F2：线程块任务归属](#f2)。
 
 **非实验图 · 线程块内warp任务划分示意图**
 
@@ -64,7 +64,7 @@ ICS 2025样本外补充，收录F1/F2/F3/F4；不增加固定100篇样本或其�
 
 ## F4
 
-[精选：算子分列、布局分行的四面板读法](../../docs/design-figures.md#fused3s-layout-comparison) · [F3：warp 与存储分工](#f3)。
+[精选：算子分列、布局分行的四面板读法](../../docs/design-organization.md#fused3s-layout-comparison) · [F3：warp 与存储分工](#f3)。
 
 **非实验图 · SDDMM与SpMM寄存器重映射图**
 

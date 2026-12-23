@@ -16,7 +16,7 @@
 
 ## F1
 
-[精选对读：先用 MUX 对比输入表示，再读 F2/F3 的节点与图／序列](../../docs/design-figures.md#trace-input-roles)。
+[精选对读：先用 MUX 对比输入表示，再读 F2/F3 的节点与图／序列](../../docs/design-execution.md#trace-input-roles)。
 
 **非实验图 · 节点连线图、模型框图**
 
@@ -32,7 +32,7 @@ MUX示例对照普通聚合与位置/算子敏感表示，不是测量结果。
 
 ## F2
 
-[精选：电路表示：同一节点何时从算子变为中间值？](../../docs/design-figures.md#circuit-node-roles)
+[精选：电路表示：同一节点何时从算子变为中间值？](../../docs/design-execution.md#circuit-node-roles)
 
 **非实验图 · 电路图、节点连线图**
 

@@ -36,7 +36,7 @@
 
 ## F5
 
-[精选对读：F5 资源与工作流 → F8 访问边界 → F9 等待与重叠](../../docs/design-figures.md#crest-pools-workflow)。
+[精选对读：F5 资源与工作流 → F8 访问边界 → F9 等待与重叠](../../docs/design-organization.md#crest-pools-workflow)。
 
 **非实验图 · 计算池与内存池的事务架构**
 
@@ -54,7 +54,7 @@
 
 ## F6
 
-[对读 F6/F7：先画状态，再画事件](../../docs/design-figures.md#cell-conflict)
+[对读 F6/F7：先画状态，再画事件](../../docs/design-organization.md#cell-conflict)
 
 **非实验图 · 记录头与 cell 的元数据布局**
 
@@ -108,7 +108,7 @@
 
 ![CREST F9：键依赖与两个事务的执行块重叠。左侧用 key(R2)=R1.v 标出键依赖，R1 更新后才能取得 R2；右侧对照整段等待与执行块流水化，让不同事务的块重叠。§5.2 说明块结束后释放本地锁并取下一块记录；释放锁不等于事务已提交，§6 另述提交。这里是软件事务执行，不是硬件流水级；方框宽度不是实测时长。](../assets/asplos-2026-crest-F9-f4e21793853d19ca.png)
 
-[原文物理 p8、§5.2](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=8) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [精选读法](../../docs/design-figures.md#transaction-block-overlap)
+[原文物理 p8、§5.2](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=8) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [精选读法](../../docs/design-organization.md#transaction-block-overlap)
 
 左侧用 key(R2)=R1.v 标出键依赖，R1 更新后才能取得 R2；右侧对照整段等待与执行块流水化，让不同事务的块重叠。§5.2 说明块结束后释放本地锁并取下一块记录；释放锁不等于事务已提交，§6 另述提交。这里是软件事务执行，不是硬件流水级；方框宽度不是实测时长。
 

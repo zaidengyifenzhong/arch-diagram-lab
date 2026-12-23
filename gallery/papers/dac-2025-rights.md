@@ -16,7 +16,7 @@
 
 ## F1
 
-[精选：断言触发位置与错误位置分开标注](../../docs/design-figures.md#rights-trigger-location)。
+[精选：断言触发位置与错误位置分开标注](../../docs/design-specialized.md#rights-trigger-location)。
 
 **非实验图 · 断言失败人工定位示意**
 

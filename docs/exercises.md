@@ -44,7 +44,7 @@ F2(a.1) 将 FIFO 数据与反向 ready 握手分开；ready 反向不表示数�
 - **B：工具处理回路。** 从 Variants 经 Heuristics、ISel、Evaluate 返回 Variants，主路径另通向 Regimes 和 C；返回的是工具图中的候选处理关系，不是芯片数据反馈。
 - **C：目标系统控制反馈。** Router A／B 边界内，红色 NACK、绿色 ACK 回到发送侧缓冲位置，绿色线还接向接收侧 VA；反馈终点和消息名不同于正向 Serial Link。这里只辨认图内连接，完整触发、重试和终止规则不能由颜色补出。
 
-**三张都不能仅凭回线确定次数或耗时。** B 的 Evaluate 不自动等于硬件实测，C 是目标路由器示意而非实物测量；A 的等价表示也不意味着各种浮点实现逐位相同。对应已核验读法：[A](design-figures.md#chassis-representation-cycles) · [B](design-figures.md#chassis-candidate-loop) · [C](design-figures.md#dice-router-feedback)。
+**三张都不能仅凭回线确定次数或耗时。** B 的 Evaluate 不自动等于硬件实测，C 是目标路由器示意而非实物测量；A 的等价表示也不意味着各种浮点实现逐位相同。对应已核验读法：[A](design-execution.md#chassis-representation-cycles) · [B](design-execution.md#chassis-candidate-loop) · [C](design-systems.md#dice-router-feedback)。
 
 </details>
 
@@ -69,7 +69,7 @@ F2(a.1) 将 FIFO 数据与反向 ready 握手分开；ready 反向不表示数�
 
 </details>
 
-**画法选择：** 索引贴对象，分支写条件，顺序才用步骤号。同形标记可以有不同语义，但每张图的图例或图注必须讲清；可见位置帮助定位，触发条件与顺序依据仍要能追溯到正文。[返回设计选图入口](design-figures.md#browse-design)。
+**画法选择：** 索引贴对象，分支写条件，顺序才用步骤号。同形标记可以有不同语义，但每张图的图例或图注必须讲清；可见位置帮助定位，触发条件与顺序依据仍要能追溯到正文。[返回设计选图入口](design-browse.md#browse-design)。
 
 <a id="color-meaning-evidence"></a>
 ## 2 分钟原图对照：有渐变或色阶，就是定量热图吗？
@@ -84,7 +84,7 @@ F2(a.1) 将 FIFO 数据与反向 ready 握手分开；ready 反向不表示数�
 
 <details><summary>展开答案：身份、决策示例与观测数值分开</summary>
 
-- **A：操作身份。** 图例明确 `colors = different Einsums`。最终任务中的渐变保留前面操作的颜色，不是耗时从低到高；没有数值色条，不按深浅给任务排名。参见[已有 F4 对读](design-figures.md#quartz-task-composition)。
+- **A：操作身份。** 图例明确 `colors = different Einsums`。最终任务中的渐变保留前面操作的颜色，不是耗时从低到高；没有数值色条，不按深浅给任务排名。参见[已有 F4 对读](design-organization.md#quartz-task-composition)。
 - **B：候选标记与机制状态。** 图上绿色 1／红色 0 区分候选，旁边的小数属于 Hash-Based Allocation Ratios；0–4 色阶位于带宽监视器中，示例注释只允许推测度到 1。已有[同版图卡](../gallery/papers/isca-2026-revelator.md#f6)将数值登记为工作示例。它可以展示数值或等级，却没有一组实验观测的行列坐标、采样条件和统计量，不能把颜色改称成功率、测量带宽或性能热图。
 - **定量对照另看已核验的原文链接：** [ModServe F18，arXiv:2502.00937v2 作者预印本，物理 p11／§5.3](https://haoran-qiu.com/pdf/modserve-preprint.pdf#page=11)以 Text:Image 实例分配和图文请求比例为两个配置轴，格内数值与色条编码 P99 TTFT（秒），两个模型分面。颜色对应什么统计量、单位、配置以及各面板色标范围都需明确；缺失格不能当零。这是**原文链接，未转载／未收录原图**，详见[实验选型表](experimental-figures.md#choose-by-data)。不将它与 A／B 视作同场性能比较。
 

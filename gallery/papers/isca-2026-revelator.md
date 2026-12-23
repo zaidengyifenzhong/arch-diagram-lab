@@ -22,7 +22,7 @@ Revelator · arXiv v2固定版本；不独立断言正式会议身份或出版�
 
 对比 TLB、页表遍历、数据获取顺序；推测路径以预测地址提前启动数据获取。 横向阶段和虚线对齐展示重叠，Saved Cycles 为设计示意而非统计结果。 机制或架构示意，非实测性能结果；具体效果需阅读论文评估部分。 固定arXiv版本，不声称与出版社版一致；仅收录指定图，不代表其余图已审核或可再分发。
 
-[返回精选对照：同一输入下的旧路径与新路径](../../docs/design-figures.md#same-input-new-path)；图示节省的周期不是实测值。
+[返回精选对照：同一输入下的旧路径与新路径](../../docs/design-execution.md#same-input-new-path)；图示节省的周期不是实测值。
 
 署名：Konstantinos Kanellopoulos, Konstantinos Sgouras, Harsh Songara, Andreas Kosmas Kakolyris, Vlad-Petru Nitu, Spiros Galanopoulos, Rahul Bera, Konstantina Koliogeorgi, Rakesh Kumar, and Onur Mutlu. Revelator: Rapid Data Fetching via System-Software-Guided Hash-based Speculative Address Translation. arXiv:2508.02007v2, 25 June 2026. Source: https://arxiv.org/abs/2508.02007v2. CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/. Cropped from exact version PDF and rasterized at 240 dpi; main caption excluded, diagram content unchanged. No endorsement implied.
 
@@ -30,7 +30,7 @@ Revelator · arXiv v2固定版本；不独立断言正式会议身份或出版�
 
 ## F4
 
-[精选：OS 与硬件的两个请求入口](../../docs/design-figures.md#revelator-os-hardware) · [F1：新旧路径动机对照](#f1)。
+[精选：OS 与硬件的两个请求入口](../../docs/design-execution.md#revelator-os-hardware) · [F1：新旧路径动机对照](#f1)。
 
 ### 图 4
 
@@ -64,7 +64,7 @@ OS 利用虚拟页号哈希定位页表帧，硬件通过同一映射预测最�
 
 ## F6
 
-[精选：候选标记与推测度限制](../../docs/design-figures.md#revelator-filter-example) · [F4：系统总览](#f4)。
+[精选：候选标记与推测度限制](../../docs/design-execution.md#revelator-filter-example) · [F4：系统总览](#f4)。
 
 ### 图 6
 
@@ -82,7 +82,7 @@ OS 利用虚拟页号哈希定位页表帧，硬件通过同一映射预测最�
 
 ## F8
 
-[精选：嵌套遍历的范围与路径端点](../../docs/design-figures.md#revelator-nested-paths) · [F4：OS 与硬件总览](#f4)。
+[精选：嵌套遍历的范围与路径端点](../../docs/design-execution.md#revelator-nested-paths) · [F4：OS 与硬件总览](#f4)。
 
 ### 图 8
 

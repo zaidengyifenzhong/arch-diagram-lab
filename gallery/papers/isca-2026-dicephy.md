@@ -30,7 +30,7 @@
 
 ## F2
 
-[精选：数据变换与参数依赖](../../docs/design-figures.md#dice-model-parameters) · [F1：芯粒连接](#f1) · [F11：路由器内的数据与反馈](#f11)。
+[精选：数据变换与参数依赖](../../docs/design-systems.md#dice-model-parameters) · [F1：芯粒连接](#f1) · [F11：路由器内的数据与反馈](#f11)。
 
 **非实验图 · 端到端PHY模型**
 
@@ -56,7 +56,7 @@
 
 ## F6
 
-[精选对读：部件连接与矩阵／数据分段的表示不同](../../docs/design-figures.md#dice-encoding-layout)。
+[精选对读：部件连接与矩阵／数据分段的表示不同](../../docs/design-systems.md#dice-encoding-layout)。
 
 <!-- dice-reading-f6:start -->
 
@@ -76,7 +76,7 @@
 
 ## F11
 
-[精选对读：从 F4 的数据／反馈，到 F11 的缓冲与路由器边界](../../docs/design-figures.md#dice-router-feedback)。
+[精选对读：从 F4 的数据／反馈，到 F11 的缓冲与路由器边界](../../docs/design-systems.md#dice-router-feedback)。
 
 <!-- dice-reading-f11:start -->
 

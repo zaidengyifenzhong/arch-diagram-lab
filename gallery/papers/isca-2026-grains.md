@@ -20,7 +20,7 @@ GRAINS · arXiv v1固定版本；不独立断言正式会议身份或出版商�
 
 [原文物理页 7](https://arxiv.org/pdf/2606.26468v1#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-[返回设计精选：主机—SSD 边界、元数据位置与编号数据流](../../docs/design-figures.md#grains-host-device)
+[返回设计精选：主机—SSD 边界、元数据位置与编号数据流](../../docs/design-execution.md#grains-host-device)
 
 主机输入查询连接包含 DRAM、FTL、调度器、ISP PE 和各 NAND die 内 PE 的 SSD。 编号箭头依次连接启动、元数据准备、查询传输、图查询、存内处理与结果返回，突出主机/控制器/闪存边界。 这是算法与架构协同的系统示意，不是实际 SSD 布线或实验结果。 固定arXiv版本，不声称与出版社版一致；仅收录本页指定图，不代表其余图已审核或可再分发。
 

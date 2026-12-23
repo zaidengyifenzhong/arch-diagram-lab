@@ -52,7 +52,7 @@
 
 ## F8
 
-[精选：内存保护：检查放进哪一级数据通路？](../../docs/design-figures.md#capability-pipeline)
+[精选：内存保护：检查放进哪一级数据通路？](../../docs/design-execution.md#capability-pipeline)
 
 **非实验图 · 能力检查流水线扩展图**
 
@@ -66,7 +66,7 @@
 
 ## F9
 
-[精选：SM 与 Host CPU 的系统边界](../../docs/design-figures.md#cheri-host-device-system) · [F8：局部能力检查流水线](#f8)。
+[精选：SM 与 Host CPU 的系统边界](../../docs/design-execution.md#cheri-host-device-system) · [F8：局部能力检查流水线](#f8)。
 
 **非实验图 · GPU与主机评估系统图**
 

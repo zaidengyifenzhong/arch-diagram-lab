@@ -1,0 +1,355 @@
+# 数据域、专用系统与验证
+
+[设计精选总览](design-figures.md) · [按问题扫图](design-browse.md#browse-design)
+
+<a id="domain-to-store"></a>
+<a id="39-数据分块域点不同不代表存储区域不同"></a><!-- legacy heading -->
+## 39. 数据分块：域点不同，不代表存储区域不同
+
+<a id="diffuse-ir-example"></a>
+
+[![Diffuse F2：IR 语法定义与数据模型、计算模型的对应](../gallery/assets/asplos-2025-fusion-F2-ba5a763eb98908aa.png)](../gallery/papers/asplos-2025-fusion.md#f2)
+
+*固定样本既有原图 · Rohan Yadav 等 · 同一 16 页 ASPLOS 2025 作者会议排版稿，物理 p3 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/asplos-2025-fusion.md#f2) · [原文页](https://rohany.github.io/publications/asplos2025-fusion.pdf#page=3)*
+
+需要介绍一种中间表示时，可像 F2 一样把形式定义与具体例子分面：上方列 Store、Partition、Privilege 和 Index Task，下方固定一个 shape (3,3) 的 Store，用三种颜色对应子区域及三个 Point Tasks。分叉箭头表达 Index Task 与 Point Tasks 的展开关系，不表示三台设备、实际并行启动或通信耗时。接着看 F3：先认清这些对象，才能判断不同域点是否映射到同一数据区域。
+
+[![Diffuse F3：同一 store 的分块、偏移、别名投影与区域边界公式](../gallery/assets/asplos-2025-fusion-F3-200df24065a82b45.png)](../gallery/papers/asplos-2025-fusion.md#f3)
+
+*固定样本既有原图 · Rohan Yadav 等 · 16 页 ASPLOS 2025 作者会议排版稿，物理 p4 · CC BY 4.0 · [完整署名、来源与裁切说明](../gallery/papers/asplos-2025-fusion.md#f3) · [原文页](https://rohany.github.io/publications/asplos2025-fusion.pdf#page=4)*
+
+解释任务域如何对应数据区域时，保留本图的 Domain、shape、offset、proj 和全部面板，而不只用颜色表示“分好了”：(a) 一个域点对应 2×2 元素；(b) 改为整行分块；(c) 用偏移定位内部单元。(d) 明标 Aliased blocking，投影 `p → (p[0],)` 忽略第二坐标，因此 `(0,0)` 与 `(0,1)` 对应同一子区域；(e) 的边界公式让这个多对一关系可核算。它描述 store 内的逻辑区域，不给出物理地址、设备放置或复制次数，也不能由色块面积读出通信成本。需要先认 store、partition 和 point task 时，可对照[同版 F2](../gallery/papers/asplos-2025-fusion.md#f2)。
+
+<a id="diffuse-partition-dependencies"></a>
+<a id="依赖图两侧保留它所依赖的数据分区"></a><!-- legacy heading -->
+### 依赖图两侧保留它所依赖的数据分区
+
+[![Diffuse F4：逐点依赖、stencil 依赖和不同读写分区之间的任务依赖](../gallery/assets/asplos-2025-fusion-F4-ef7b588b0c1a089c.png)](../gallery/papers/asplos-2025-fusion.md#f4)
+
+*固定样本既有原图 · Rohan Yadav 等 · 精确留存的 16 页 ASPLOS 2025 作者会议排版稿，物理 p5 · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/asplos-2025-fusion.md#f4) · [原文页](https://rohany.github.io/publications/asplos2025-fusion.pdf#page=5)*
+
+(a) 的 T₁／T₂ 同编号节点逐点连接；(b) 改为 stencil，图下分别保留 `{p}` 与 `{p−1, p, p+1}` 的映射表达。(c) 左右明确标 writes(T₁,S)、reads(T₂,S)，用色块画不同分区，中间用相同的 0–3 编号和颜色连接任务。想说明依赖从哪里来时，可把读写区域和依赖边一起保留，避免只留下无法核查的任务网络。
+
+先看[同文 F3](#domain-to-store)的域点与数据块，再看 F4 的跨任务关系：分区不相同，不能只按节点编号假定一对一。这里的边表示依赖，未给出消息包数、物理放置、并行执行次数或时间间隔；边界处的完整规则及融合合法性仍须正文，不能从有限示例自行补齐或证明性能收益。
+
+[返回软件与表示缩略图](design-browse.md#browse-software)
+
+
+
+[返回软件接口缩略图](design-browse.md#browse-software)
+
+
+<a id="hypas-paradigm-paths"></a>
+<a id="40-方法对照共享输入输出按路径区分范式"></a><!-- legacy heading -->
+## 40. 方法对照：共享输入输出，按路径区分范式
+
+[![HyPAS F1：离散、可微与混合优化范式](../gallery/assets/dac-2026-hypas-F1-7df1a442d4ec7b09.png)](../gallery/papers/dac-2026-hypas.md#f1)
+
+*7 页 DAC 2026 作者 Git 稿，物理 p1 · 样本外 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/dac-2026-hypas.md#f1) · [同版引言](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=1)*
+
+开篇要对照方法组成时，像 F1 一样共用 Input／Output Layout，将离散优化与可微细化画成两个阶段，再用颜色加 ①②③ 标明只离散、只可微、混合三条方法路径。编号表示范式，不是三次执行的先后；下方连线表示优化流程，上方 Sizing/Buffering 与 Cell Relocation 交代问题范围，都不是芯片互连。
+
+图示不证明混合方法更快、收敛或结果总是更优；具体阶段交接继续看[下方 F2](#hypas-stage-handoff)，工具耗时另看[实验 F5](experimental-figures.md#hypas-f5)，不要将布局示意里的门尺寸当作测得的数据点。
+
+
+<a id="hypas-stage-handoff"></a>
+<a id="从范式对照到阶段交接"></a><!-- legacy heading -->
+### 从范式对照到阶段交接
+
+[![HyPAS F2：混合优化工具流程与阶段职责](../gallery/assets/dac-2026-hypas-F2-8a2ef3073199dfd2.png)](../gallery/papers/dac-2026-hypas.md#f2)
+
+*7 页 DAC 2026 作者 Git 稿，物理 p2 · 样本外 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/dac-2026-hypas.md#f2) · [§3 流程说明](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=2)*
+
+F1 比较三种范式，F2 才展开一次工具流程：从 Input Layout 经候选单元分组、离散优化、可微细化，再经过 Legalization and Detailed Placement 输出布局。可借鉴左侧保留交接顺序、右侧用同色区域及虚线展开职责的画法；虚线不是数据传输，右侧列表也不是目标电路的硬件流水级。连续细化结果不能跳过最后的合法化而直接称为完成布局。
+
+图中的模型处理电路表示，不是电路运行本身；§3.4（[物理 p3](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=3)）明确当前梯度更新尺寸选择的 s-logits，单元位置仍由 DREAMPlace 优化。评估分别看 [F5 工具运行秒数](experimental-figures.md#hypas-f5)与 [F6 不同权重下的质量评分](experimental-figures.md#hypas-f6)：两者不是目标芯片时延，也不能拼成同配置的成本—质量配对。
+
+
+<a id="hypas-model-gradients"></a>
+<a id="目标电路模型前向计算与梯度回传分层表达"></a><!-- legacy heading -->
+### 目标电路、模型前向计算与梯度回传分层表达
+
+[![HyPAS F3：网表表示、物理特征、预测损失与梯度回传](../gallery/assets/dac-2026-hypas-F3-60e6b06aaa230f94.png)](../gallery/papers/dac-2026-hypas.md#f3)
+
+*样本外既有原图 · Fangzhou Liu 等 · 7 页 DAC 2026 作者仓库精确稿，固定提交 `2338615840ae4671ca06729e955f175c700e68f2`，物理 p3 · CC BY 4.0 · [完整署名、源哈希与裁切说明](../gallery/papers/dac-2026-hypas.md#f3) · [同版 F3 与 §3.4](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=3)*
+
+上方先把 Input netlist 与 Heterogeneous graph 并排；向下蓝色路径经过物理特征、Prediction model、时序／功耗预测输出，到 Loss computation。右侧红色路径标出 Backward pass 和 Gradient propagation，回到上方参数。适合解释以模型辅助优化的工具：保留对象表示、预测量和损失量的名称，让前向计算与回传有各自方向，不把红色箭头读成电路信号逆向传播。
+
+图中物理特征写有 `(x,y,s)` 依赖，但 **§3.4 明确当前版本的梯度只用于尺寸选择的 s-logits，单元位置仍由 DREAMPlace 优化**。因此不能从图的抽象依赖推断所有参数都沿同一梯度路径更新，也不能把时序／功耗预测当成硬件实测或把框的高度当成工具耗时。需要交代实现范围时，把这类限制紧靠图，而不是只让读者看到无条件的闭环箭头。
+
+接 [F2 整体工具流程](../gallery/papers/dac-2026-hypas.md#f2) 定位这部分职责，再分别看 [F5 工具运行时间](experimental-figures.md#hypas-f5)与 [F6 结果质量评分](experimental-figures.md#hypas-f6)；模型结构、优化结果和工具代价需要不同证据。
+
+<a id="tally-kernel-transform"></a>
+<a id="41-执行改写共享原始对象并列两种变换"></a><!-- legacy heading -->
+## 41. 执行改写：共享原始对象，并列两种变换
+
+<a id="tally-thread-hierarchy"></a>
+
+[![Tally F1：线程组织的嵌套层级与局部放大](../gallery/assets/asplos-2025-tally-F1-3dedb561c6b1006f.png)](../gallery/papers/asplos-2025-tally.md#f1)
+
+*固定样本既有原图 · Wei Zhao、Anand Jayarajan、Gennady Pekhimenko · 精确 arXiv:2410.07381v3，2025-02-28 会议排版作者稿，物理 p3 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/asplos-2025-tally.md#f1) · [同版原文页](https://arxiv.org/pdf/2410.07381v3#page=3)*
+
+先按图中嵌套边界认 Kernel、Thread Block、Warp，再看标为 32 Threads 的局部展开；gridDim、blockDim、blockIdx、threadIdx 标在对应层级。虚线把 B 与 W 的局部展开接回父对象，并非数据通信或执行先后。介绍执行变换前，可先用这种嵌套与放大画法定义“改的是哪一级对象”，再看下方 F3 的 block 切分与 worker 队列。F1 没有画 SM 分配、同时驻留数量或时钟，不能将矩形位置当作芯片布局，亦不能由图中块数推算占用率。
+
+[![Tally F3：同一 kernel 的 slicing、preemption 与同步／返回指令改写](../gallery/assets/asplos-2025-tally-F3-af27362904bcfa39.png)](../gallery/papers/asplos-2025-tally.md#f3)
+
+*固定样本既有原图 · Wei Zhao、Anand Jayarajan、Gennady Pekhimenko · 精确 arXiv:2410.07381v3，会议排版作者稿，物理 p6 · CC BY 4.0 · [完整署名、来源与裁切说明](../gallery/papers/asplos-2025-tally.md#f3) · [同版图注及相邻正文](https://arxiv.org/pdf/2410.07381v3#page=6)*
+
+要解释同一工作怎样改变执行组织时，可像本图一样保留 Original Kernel 的 block 编号，再分支画 slicing 与 preemption：上方用 Block Offset 标明四个子 kernel，下方用颜色区分 Worker 1、Worker 2 与 In Queue，并单列 Next block 和 Preempt Flag。右侧再将原始同步／返回指令与改写代码并排，用虚线指向对应解释，避免把代码细节塞进左侧执行组织图。
+
+这些箭头表示变换与注释对应，不是 GPU 物理连线、执行时间轴或抢占延迟测量；图中的两个 worker 也不能据此认作两个 SM。需要理解 block 的层级先看[同版 F1（p3）](../gallery/papers/asplos-2025-tally.md#f1)，调度决策另看[F4 伪代码（p7）](../gallery/papers/asplos-2025-tally.md#f4)，不能仅由改写图推出优先级隔离效果。
+
+<a id="tally-scheduling-conditions"></a>
+
+[![Tally F4：候选配置选择与优先级调度的条件结构](../gallery/assets/asplos-2025-tally-F4-c34e55d9aae733a1.png)](../gallery/papers/asplos-2025-tally.md#f4)
+
+*固定样本既有原图 · Wei Zhao、Anand Jayarajan、Gennady Pekhimenko · 精确 arXiv:2410.07381v3，2025-02-28 会议排版作者稿，物理 p7 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/asplos-2025-tally.md#f4) · [同版图与正文页](https://arxiv.org/pdf/2410.07381v3#page=7)*
+
+F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_and_profile` 先查询候选配置的测量记录，缺失才调用 profiling，并保留提前 `return`；`scheduler` 按优先级遍历客户端，高优先级分支在有待发 kernel 时抢占 best-effort kernel 后以默认配置启动，随后按是否仍有运行 kernel 决定 `break`。另一个分支区分配置已知、需要 profiling、正在运行和已停止后的 resume。适合表达条件与退出位置比模块连接更重要的机制：保留缩进、行号与分支，不把它们改读成每个请求都经历的阶段。此处只按完整伪代码的可见控制结构阅读，不由 `preempt` 的一个调用推算抢占延迟，也不把配置约束名称当作已测得或形式证明的时延上界。
+
+
+[返回软件接口与运行时缩略图](design-browse.md#browse-software)
+
+
+<a id="qpilot-movable-grid"></a>
+<a id="42-可重构硬件保留实体编号分开位置与作用范围"></a><!-- legacy heading -->
+## 42. 可重构硬件：保留实体编号，分开位置与作用范围
+
+[![Q-Pilot F2：移动 AOD 网格前后的原子位置与有效 CZ 配对](../gallery/assets/dac-2024-qpilot-F2-196d27fc2b2fe887.png)](../gallery/papers/dac-2024-qpilot.md#f2)
+
+*固定样本既有原图 · Hanrui Wang 等 · 10 页 arXiv:2311.16190v3 扩展作者稿，物理 p1；不是六页 DAC 正式版 · CC BY 4.0 · [完整署名、源哈希与裁切说明](../gallery/papers/dac-2024-qpilot.md#f2) · [同版原文 p1](https://scopex-asu.github.io/files/publications/Quant_DAC2024_Gu.pdf#page=1)*
+
+解释可重构硬件时，先像本图一样用蓝色标固定 SLM 原子、黄色标可移动 AOD 原子，再用相同编号连接左右两种布局。虚线表示 AOD Grid，粉色区域表示 Rydberg Range，红色轮廓表示 Valid CZ Gates；把位置、作用范围与可执行配对分别列入图例，读者才能看出移动网格后哪些配对改变，而不是误以为全部原子都移动。
+
+中间的 Move AOD Grid 箭头连接两种布局，不给出连续轨迹、移动耗时或物理尺度；图中“同时执行”也不等于展示了完整调度周期或实测门保真度。要从硬件约束转到编译器怎样安排工作，再读[同版 F4 的编译与路由流程（p3）](../gallery/papers/dac-2024-qpilot.md#f4)，不要用本图的空间布局代替工具流程。
+
+[返回硬件资源缩略图](design-browse.md#browse-structure)
+
+
+<a id="chime-placement-pipeline"></a>
+<a id="43-异构推理先画设备分工再展开部件与流水"></a><!-- legacy heading -->
+## 43. 异构推理：先画设备分工，再展开部件与流水
+
+[![CHIME F6：请求队列、映射与 GPU–DIMM-PIM 系统边界](../gallery/assets/arxiv-2504.17584v2-chime-F6-1ef61890f453e99e.png)](../gallery/papers/isca-2026-chime.md#f6)
+
+*固定样本既有原图 · Qingyuan Liu 等 · 精确 arXiv:2504.17584v2，物理 p6 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/isca-2026-chime.md#f6) · [同版原文 p6](https://arxiv.org/pdf/2504.17584v2#page=6)；不声称与出版社版本一致。*
+
+要先解释“谁做哪部分计算”，可借鉴 F6：左上保留 Decoding／Prefill Queue、Scheduler 和 Mapping，右侧用 CPU、DIMM-PIM、xPU 边界承接任务。棕色标注将 Dec. Attn 与 FC／Prefill Attn 分配到不同设备；蓝色 PCIe 路径与左下 DIMM 部件放大承担另外两种信息。不要把任务映射、设备连接和放大引线统一解释成逐请求的执行顺序，也不能从箭头长度推算传输耗时。
+
+[![CHIME F7：rank/bank PU 硬件结构与单头计算流水双面板](../gallery/assets/arxiv-2504.17584v2-chime-F7-15d3ad473023bbc0.png)](../gallery/papers/isca-2026-chime.md#f7)
+
+*同一固定版本，物理 p7 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/isca-2026-chime.md#f7) · [同版原文 p7](https://arxiv.org/pdf/2504.17584v2#page=7)*
+
+需要展开“怎样组织内部计算”时，再用 F7 的两面板分工：(a) 将 CPU MC side、DRAM Chip side、Buffer Chip side 分开，标出 PIM CMDs、数据与共享缓冲；(b) 从 Rank／Bank PU 转到 External／Internal Buses 及 Chunk Softmax、Score、Context 的流水关系。结构和时间关系分面，可避免读者把软件队列与 DRAM bank 当同层部件。图内的 `T_comm ≤ T_comp` 是该流水示意的条件，不是实测耗时、所有输入下无气泡的保证或性能提升证据。
+
+[返回硬件资源缩略图](design-browse.md#browse-structure) · [返回流水与数据流缩略图](design-browse.md#browse-flow)
+
+
+<a id="sage-integration-boundaries"></a>
+<a id="44-集成选择保持功能名称改变它所属的系统边界"></a><!-- legacy heading -->
+## 44. 集成选择：保持功能名称，改变它所属的系统边界
+
+[![SAGe F12：三种基因分析加速器集成边界](../gallery/assets/arxiv-2504.03732v4-sage-F12-92c826d14ac38d59.png)](../gallery/papers/hpca-2026-sage.md#f12)
+
+*固定样本既有原图 · Nika Mansouri Ghiasi 等 · 精确 arXiv:2504.03732v4，物理 p10 · CC BY 4.0 · [完整署名与裁切说明](../gallery/papers/hpca-2026-sage.md#f12) · [同版原文 p10](https://arxiv.org/pdf/2504.03732v4#page=10)；不声称与出版社版本一致。*
+
+比较同一加速功能的集成位置时，可像本图一样保留 SAGe HW、Genome Analysis ACC 和 SSD 的名称，只改变所属边界：① SAGe HW 为独立设备；② 嵌入分析加速器；③ 放入 SSD 内部，并展开通道、Flash Ctrl.、Double-Reg. 与内部 DRAM 中的元数据。用分面和外框让读者先判断“放在哪里”，再追数据通路，而不是为每个方案重新发明一套符号。
+
+①②③ 是替代部署，不是一次请求的三个阶段；外框与箭头不能给出物理距离、带宽、延迟或哪个方案更优。需要解释进入这些设备的数据如何准备，可继续看[同版 F5 的压缩／数据准备流程（p6）](../gallery/papers/hpca-2026-sage.md#f5)；部署图本身不证明性能提升，也不能代替流程图说明操作顺序。
+
+
+[返回硬件资源缩略图](design-browse.md#browse-structure)
+
+<a id="sage-read-write-roles"></a>
+<a id="读写分面反向传输不等于职责完全对称"></a><!-- legacy heading -->
+### 读写分面：反向传输不等于职责完全对称
+
+[![SAGe F5：分析请求的数据准备路径与主机压缩存储路径](../gallery/assets/arxiv-2504.03732v4-sage-F5-933228a5d9e08968.png)](../gallery/papers/hpca-2026-sage.md#f5)
+
+*固定样本既有原图 · Nika Mansouri Ghiasi 等 · 精确 arXiv:2504.03732v4，物理 p6；不声称与出版社版一致 · CC BY 4.0 · [完整署名、版本与裁切记录](../gallery/papers/hpca-2026-sage.md#f5) · [原文页](https://arxiv.org/pdf/2504.03732v4#page=6)*
+
+(a) 从 Genome Analysis System 的 Request Data 开始，另标 Receive Compressed Data、SAGe HW 的 Decomp. & Reformat，以及 Send Prepared Data in Desired Format；请求与返回的数据并非同一条无标签线。(b) 在 Host System 框内标 Compress Data，再用 Write Data 箭头连接同名 SAGe-Compressed Genomic Data。两侧都标出数据布局操作，但压缩与解压／重排的责任位置并不对称。
+
+画读写流程时，可像这样共用存储对象名称，按角色分面，并沿边注明传递的是命令、压缩数据还是准备后的数据；不要只把箭头翻转便称作完整写路径。[F12 的集成方案](#sage-integration-boundaries)另说明硬件可以放在哪里，[F11](#sage-unit-paths)才展开其内部单元。此图的编号没有耗时或并发尺度，存储图标不是特定设备拓扑；也不能由双面板断言压缩吞吐、解压速度或二者成本相等。
+
+[返回数据流缩略图](design-browse.md#browse-flow)
+
+<a id="sage-unit-paths"></a>
+<a id="部署边界之内单元寄存器与处理路径分层"></a><!-- legacy heading -->
+### 部署边界之内：单元、寄存器与处理路径分层
+
+[![SAGe F11：Scan Unit、Read Construction Unit 与 Control Unit 内外的编号数据路径](../gallery/assets/arxiv-2504.03732v4-sage-F11-42927f57a2dcfaf8.png)](../gallery/papers/hpca-2026-sage.md#f11)
+
+*固定样本既有原图 · Nika Mansouri Ghiasi 等 · 精确 arXiv:2504.03732v4，物理 p9 · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/hpca-2026-sage.md#f11) · [原文页](https://arxiv.org/pdf/2504.03732v4#page=9)；不声称与出版社版本一致。*
+
+绿色 Scan Unit、蓝色 Read Construction Unit 和黄色 Control Unit 用彩色①②③标单元；黑底 1–13 则落在输入和局部处理位置。左侧 Array Config. Parameters、Position Guide Arrays、Position Arrays、Consensus Sequence 与 Mismatch Base/Type Array 分别接到具名寄存器；扫描部分还保留 Guide Array Entry Encoding／#Bits for Array Entry 小表，右下方 Reconstruct Reads、Format Encoder 接出 Decompressed and Formatted Reads。
+
+画详细硬件时，可先用外框和颜色分单元，再用同名输入／寄存器对齐数据，并让局部编号采用另一种样式。不要把彩色单元编号、黑色路径编号和编码表里的位数都读成流水级数；黑底 1–13 也不是已测的 13 个周期。图中移位寄存器、计数器与连接说明组成和路径，不能给出面积、吞吐或访问耗时。与[上方 F12](#sage-integration-boundaries)对读时，F12 回答整体放在哪里，本图回答内部怎样组织；F12 的三种部署并不表示复制本图的三个功能单元。
+
+[返回硬件资源缩略图](design-browse.md#browse-structure)
+
+<a id="pccheck-version-placement"></a>
+<a id="45-并发检查点版本归属与存放层级同时保留"></a><!-- legacy heading -->
+## 45. 并发检查点：版本归属与存放层级同时保留
+
+[![PCcheck F5：检查点版本、存储层与管理角色](../gallery/assets/asplos-2025-pccheck-F5-a4b4fd793119eecf.png)](../gallery/papers/asplos-2025-pccheck.md#f5)
+
+*固定样本既有原图 · Foteini Strati、Michal Friedman、Ana Klimovic · 冻结的 ASPLOS 2025 作者托管 ACM 会议排版稿，印刷页 811–827，物理 p4，未断言与出版社文件字节一致 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/asplos-2025-pccheck.md#f5) · [同版原文页](https://anakli.inf.ethz.ch/papers/PCcheck_asplos25.pdf#page=4)*
+
+需要同时解释“哪个版本”和“放在哪里”时，可借 F5 保留两套编码：图例用蓝、青、黄区分 Concurrent Checkpoint 1、Concurrent Checkpoint 2、Latest Checkpoint；GPU VRAM、DRAM、SSD/PMEM 的边界则定位数据，CPU 框内另列 Orchestrator 与 Persistent Manager。沿同色块和虚线追踪对象，避免把蓝色同时解释成某一种设备，或把 CPU 管理角色误画成检查点数据本身。
+
+这里只按图内标签读角色与位置：块的大小和数量不是实际容量，①–④ 与虚线不是实测时间轴，也不能单凭图中同时存在多个版本证明快照一致性、落盘完成或恢复正确性。需要另画重叠关系时，可看同版 [F3 传统执行时序](../gallery/papers/asplos-2025-pccheck.md#f3)与 [F4 训练／复制重叠](../gallery/papers/asplos-2025-pccheck.md#f4)（均物理 p3）；结构图和时序示意回答不同问题，后者也没有测量刻度。
+
+<a id="pccheck-chunk-overlap"></a>
+<a id="从整块时序到分块重叠保留同一对象的下标"></a><!-- legacy heading -->
+### 从整块时序到分块重叠：保留同一对象的下标
+
+[![PCcheck F7：分块检查点在 GPU、DRAM 与 SSD 行间的重叠示意](../gallery/assets/asplos-2025-pccheck-F7-6ac4f47529c334b4.png)](../gallery/papers/asplos-2025-pccheck.md#f7)
+
+*固定样本既有原图 · Foteini Strati、Michal Friedman、Ana Klimovic · 冻结的 ASPLOS 2025 作者托管 ACM 会议排版稿，印刷页 811–827，物理 p5，未断言与出版社文件字节一致 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/asplos-2025-pccheck.md#f7) · [同版原文页](https://anakli.inf.ethz.ch/papers/PCcheck_asplos25.pdf#page=5)*
+
+要说明“同一工作拆块后怎样交叠”，可像 F7 一样沿用 GPU／DRAM／SSD 三行，但把 DRAM 的 C 和 SSD 的 P 用相同双下标配对：例如 C₁,₁ 对应 P₁,₁，C₁,₂ 对应 P₁,₂。图上 P₁,₁ 已开始时，后续 C₁,₂／C₁,₃ 仍在展开；编号让读者分清不同检查点与同一检查点的不同块，不必把每个块画成一个新硬件模块。
+
+对照[同页 F6](../gallery/papers/asplos-2025-pccheck.md#f6) 的整块 C₁／P₁，F7 用重复下标和交叠排布表达分块；上方 F5 则定位版本存在哪里。这里仅按已核原图中的标签与排布读对应关系：F7 没有带单位的时间刻度，块宽不能当实测耗时，图示三块不等于固定分块数或相等字节数；也不能从重叠本身推出加速比、持久化完成条件或崩溃恢复正确性。
+
+[返回软件接口与运行时缩略图](design-browse.md#browse-software)
+
+<a id="radshield-protection-boundaries"></a>
+<a id="46-软件容错保护动作与条件边界分开标注"></a><!-- legacy heading -->
+## 46. 软件容错：保护动作与条件边界分开标注
+
+[![Radshield F3：软件动作、CPU／缓存／存储层次及可靠性边界](../gallery/assets/asplos-2026-radshield-F3-0dbdc0e17d6d4221.png)](../gallery/papers/asplos-2026-radshield.md#f3)
+
+*固定样本既有原图 · Haoda Wang、Steven Myint、Vandi Verma、Yonatan Winetraub、Junfeng Yang、Asaf Cidon · ASPLOS 2026 作者托管出版社 PDF，含 1 页封面及 15 页正文，物理 p5 · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/asplos-2026-radshield.md#f3) · [原文页](https://www.asafcidon.com/uploads/5/9/7/0/59701649/radshield.pdf#page=5)*
+
+先沿 Program → Job 看任务拆分，再读 CPU／L1／L2／DRAM／Storage 的层次。绿色动作旁分别写 Replicate jobs to multiple cores、Flush caches、Monitor and inject quiescence；它们把软件保护动作定位到已有部件。DRAM 的 ECC 标为 Optional，Storage 则标 ECC；两条红色虚线旁分别注明 with ECC DRAM 和 no ECC DRAM 的 Reliability Frontier，不能忽略条件把两线合成一个通用边界。
+
+介绍“软件机制放在既有硬件的哪里”时，可保留底层部件链，在另一种线型／颜色上写动作，并把可选硬件条件紧贴边界。这张图只显示角色、连接和动作位置：CPU 框数不等于必须使用的核心数，黑色双向箭头不提供带宽或时延，绿色箭头也不是一条按周期执行的完整时间线。可靠性边界的标签不能单独证明故障率、覆盖率或恢复正确性。需要继续读具体流程，可转同版 [F4 空闲期闩锁检测流程（物理 p6）](../gallery/papers/asplos-2026-radshield.md#f4)；这里不补写图外的检测或恢复保证。
+
+[返回软件接口与运行时缩略图](design-browse.md#browse-software)
+
+<a id="step-stream-buffer-shapes"></a>
+<a id="47-流式表示形状缓冲对象与参考输入分开画"></a><!-- legacy heading -->
+## 47. 流式表示：形状、缓冲对象与参考输入分开画
+
+[![STeP F3：Bufferize 与 Streamify 之间的缓冲对象、形状标记及参考流](../gallery/assets/asplos-2026-step-F3-36b36abc1a8dc2fb.png)](../gallery/papers/asplos-2026-step.md#f3)
+
+*固定样本既有原图 · Gina Sohn、Genghan Zhang、Konstantin Hossfeld、Jungwoo Kim、Nathan Sobotka、Nathan Zhang、Olivia Hsu、Kunle Olukotun · ASPLOS 2026 冻结作者托管 ACM 排版稿，21 页，物理 p5，未断言与出版社文件字节一致 · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/asplos-2026-step.md#f3) · [原文页](https://weiya711.github.io/publications/asplos2026step.pdf#page=5)*
+
+上方 Bufferize 框写出 `tile_shape=(16,16)` 与 `bufferize_rank=2`，输入旁标 Stream Shape，输出旁标 `[2]`；中央 Memory 单独画出 Buff1 及其形状。下方 Streamify 有两个分开的入口：从上方转接的 Input，以及右侧标 `[2,D_reg]` 的 Ref.；输出向左，旁边保留新的 Stream Shape 和 S₂／S₃ 标记。读图时先认箭头端点和输入名称，不能因为页面从上往下排就把 Ref. 读成最后一步。
+
+当设计问题涉及“同一数据怎样在流与缓冲表示间转换”时，可借这种画法同时保留算子参数、每条边的形状、内存对象和参考输入，避免只画一条没有类型的箭头。这里仅按可见标签识别对应关系，不为 S／D 标记增补图外语义；形状标记不是字节容量，重复方块不是时钟周期，连线不是芯片布线，也不能据图推断访问次数、同步协议或吞吐收益。需要看前置加载表示，可连读同版 [F2 片外张量流加载（同为物理 p5）](../gallery/papers/asplos-2026-step.md#f2)。
+
+[返回流水线与跨层数据流缩略图](design-browse.md#browse-flow)
+
+<a id="step-three-shapes"></a>
+<a id="分支与汇合给每种形状自己的标注行"></a><!-- legacy heading -->
+### 分支与汇合：给每种形状自己的标注行
+
+[![STeP F6：从 Route 到 Merge 的双 expert 路径及三类形状标注](../gallery/assets/asplos-2026-step-F6-7c0e588c5053d0ff.png)](../gallery/papers/asplos-2026-step.md#f6)
+
+*固定样本既有原图 · Gina Sohn 等 · 冻结的 21 页 ASPLOS 2026 作者会议排版稿，物理 p7；不声明与出版社 PDF 字节一致 · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/asplos-2026-step.md#f6) · [原文页](https://weiya711.github.io/publications/asplos2026step.pdf#page=7)*
+
+图左明确区分黑色 Tensor、红色 Stream、灰色 Datatype (Tile)。Route 后保留 D₁／D₂ 两分支，经 Pack、Broadcast、Load Weight、Compute 与 Pack／Unpack，再在 Merge 汇合；输入与输出张量分别标 `[10,64]`、`[10,256]`，两份权重都标 `[64,256]`。解释形状变化时，可像这样把操作名放上方、不同类型的形状分行标注，并让分支在汇合前仍可追踪，而不只给每个框一个含义不明的尺寸。
+
+[同文 F3](#step-stream-buffer-shapes)另画流与缓冲对象的接口；F6 是一个完整执行流程示例，阶段宽度不是实测时间，Expert 1／2 也不自动对应两台物理设备。不能把红色 Stream 标注当作整个 Tensor 的尺寸，或由条纹块估算实测利用率；本卡不补写路由策略、填充规则或吞吐结论。
+
+[返回数据流缩略图](design-browse.md#browse-flow)
+
+<a id="mage-debug-evidence"></a>
+<a id="48-rtl-调试用同名信号串起证据与修改位置"></a><!-- legacy heading -->
+## 48. RTL 调试：用同名信号串起证据与修改位置
+
+[![MAGE F3：原始 RTL、无检查点调试与有检查点调试的完整三面板案例](../gallery/assets/dac-2025-mage-F3-fc3ba6ea3abc8e6a.png)](../gallery/papers/dac-2025-mage.md#f3)
+
+*固定样本既有原图 · Yujie Zhao、Hejia Zhang、Hanxian Huang、Zhongming Yu、Jishen Zhao · arXiv:2412.07822v1，2024-12-10，7 页作者稿，物理 p6；不冒充 DAC 2025 最终 PDF · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/dac-2025-mage.md#f3) · [原文页](https://arxiv.org/pdf/2412.07822v1#page=6)*
+
+(a) 保留带问题的 RTL；(b) 日志只列 `mux_in` 的 11 次 mismatch 和首次发生的 time 50，随后修改 `mux_in[2]`，底部标 SIMULATION FAILED；(c) 日志还列出输入 `c=1, d=1`、实际 `1000` 与期望 `1001`，后续修改指向 `mux_in[0]`，底部标 Update Checkpoint／SIMULATION PASSED。沿相同信号名和下标读三面板，比只看灰色 Failure 与绿色 Success 更能知道案例对照了什么。
+
+展示工具诊断案例时，可保留共同输入、日志里可核的实际／期望值、具体改动位置和结果，让读者逐项对应；不要把日志细节全部换成一个“反馈”框。这里的箭头串联案例步骤，不是目标电路连线；time 50 没有单位，不能改写为 50 个硬件周期或工具耗时。11 次 mismatch 不是 11 个独立 benchmark，单次通过也不能证明总体成功率、形式等价或所有输入下的正确性。若要了解工具角色分工，可再看同版 [F1 系统总览（物理 p3，保留既有面板／图注顺序不一致提醒）](../gallery/papers/dac-2025-mage.md#f1)。
+
+[返回软件接口与运行时缩略图](design-browse.md#browse-software)
+
+<a id="rights-trigger-location"></a>
+<a id="49-断言定位触发点与错误点使用不同标记"></a><!-- legacy heading -->
+## 49. 断言定位：触发点与错误点使用不同标记
+
+[![Rights F1：代码行号、失败日志、规格与人工定位之间的对应](../gallery/assets/dac-2025-rights-F1-ceac754c43b7b57c.png)](../gallery/papers/dac-2025-rights.md#f1)
+
+*固定样本既有原图 · Jie Zhou、Youshu Ji、Ning Wang、Yuchen Hu、Xinyao Jiao、Bingkun Yao、Xinwei Fang、Shuai Zhao、Nan Guan、Zhe Jiang · arXiv:2503.04057v1，2025-03-06，物理 p1；不冒充 DAC 2025 最终 PDF · CC BY 2.5，由已核验的同版 White Rose 稿件记录支持 · [完整署名、许可依据与裁切记录](../gallery/papers/dac-2025-rights.md#f1) · [原文页](https://arxiv.org/pdf/2503.04057v1#page=1)*
+
+左侧 Code 的第 16 行用绿色标 Triggered，第 8 行用红色标 Logic error；右侧 Human deduction 的 Code Analysis 依次引用 16、11、13、6、7、8，颜色与左侧端点一致。Logs 与 Spec 各自有箭头进入分析框，代码也从左侧接入；Spec 中的 Ports／Function 保留为 `xxx`，图没有给出完整规格。
+
+画定位案例时，可保持源代码行号，再在分析框引用这些行号，用不同标记区分“在哪里发现失败”和“哪里被指出有问题”。这里的编号是代码位置，箭头不是目标电路连接，也不说明硬件按 16→11→13 的顺序执行。图题框明确写 Human deduction，不能把这条人工分析示意当成模型实际生成的轨迹、修复成功率或形式正确性证明。与 [MAGE F3](#mage-debug-evidence) 对照，后者保留日志内容、改动和仿真结果，本图着重把报告位置映射回代码；两图不是同一任务或同一评估。
+
+[返回软件接口与运行时缩略图](design-browse.md#browse-software)
+
+<a id="compass-check-refine"></a>
+<a id="50-验证流程检查对象属性与细化回路分开画"></a><!-- legacy heading -->
+## 50. 验证流程：检查对象、属性与细化回路分开画
+
+[![Compass F1：初始污点方案、模型检查输出与伪反例细化回路](../gallery/assets/asplos-2026-compass-F1-9667122e96f92d53.png)](../gallery/papers/asplos-2026-compass.md#f1)
+
+*固定样本既有原图 · Yuheng Yang、Qinhan Tan、Thomas Bourgeat、Sharad Malik、Mengjia Yan · 作者托管 ASPLOS 2026 Volume 2 ACM 会议排版稿，物理 p5；不声称与出版社文件字节一致 · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/asplos-2026-compass.md#f1) · [原文页](https://people.csail.mit.edu/mengjia/data/2026.ASPLOS.Compass.pdf#page=5)*
+
+左侧 Initial Taint Scheme 标 Low Precision／Low Overhead，接到 RTL Design + Taint Logic，再进入 Model Checker；Security Property 从上方单独输入。右侧保留 Unbounded Proof、Bounded Proof (timeout)、Valid Counterexample 三种文字，Spurious Counterexample 则位于下方回路旁，沿 Refine the Taint Scheme 返回插桩设计。①②③ 标注流程位置，没有时钟或耗时刻度。
+
+画迭代验证工具时，可将“被检查的表示”和“要检查的属性”分入口，并在回箭头旁标明触发细化的结果，避免用一条无条件反馈线暗示所有结果都重试。这里按图上标签区分结果，不把 Bounded Proof (timeout) 改称无界证明，也不从回路推断固定迭代次数、必然终止或验证覆盖率。框图描述工具流程，不是目标芯片数据通路；Low Overhead 是初始方案的图内描述，不是这张图提供的性能测量。本例仅用于辨认验证流程的输入、输出与反馈条件。
+
+[返回软件接口与运行时缩略图](design-browse.md#browse-software)
+
+<a id="prism-queue-roles"></a>
+<a id="51-防护队列存放角色选择与条件出口分别标注"></a><!-- legacy heading -->
+## 51. 防护队列：存放角色、选择与条件出口分别标注
+
+[![Loaded Dice F3：PrISM 三类队列与采样、选择、更新及缓解连接](../gallery/assets/isca-2026-loadeddice-F3-5d72b06fe12d364f.png)](../gallery/papers/isca-2026-loadeddice.md#f3)
+
+*固定样本既有原图 · Jeonghyun Woo、Junsu Kim、Aamer Jaleel、Prashant J. Nair · arXiv:2605.17358v1，2026-05-17，17 页，物理 p4；不声称与出版社 PDF 字节一致 · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/isca-2026-loadeddice.md#f3) · [原文页](https://arxiv.org/pdf/2605.17358v1#page=4)*
+
+图把 Sampled Slot Queue (SSQ)、Sampled History Queue (SHQ) 与 Pending Mitigation Queue (PMQ) 分成三个有名称的对象；PMQ 进一步标出 Row ADDR／ACT CNT 字段。SSQ 一路经过骰子与 Select 接入 PMQ，另有 Intersection? 与 If intersection 标记；SHQ 通过 Update 指向 Updated SHQ。PMQ 右侧的 Mitigation → TRR/RFM 与红色虚线 ALERT 出口分开，后者旁边保留原图的队列满／计数条件文字。
+
+画含历史状态和待处理状态的机制时，可先命名不同队列，再给转移路径标动作或条件，并将字段名放在存储对象内部。这里仅描述已有防护结构：骰子表达随机选择，不给出采样概率；彩色格的数量不等于实际队列容量，①–⑥ 不表示六个硬件周期。图没有测量轴，不能由路径长度、格数或 ALERT 符号推断开销、告警频率或防护保证。它属于既有“缓存、地址转换与 DRAM 系统”研究对象，新增的是该论文的精选入口，不是新增研究对象或原图覆盖。
+
+[返回硬件资源缩略图](design-browse.md#browse-structure)
+
+<a id="dram-zoom-levels"></a>
+<a id="52-dram-层级逐级放大时保留对象名与引线范围"></a><!-- legacy heading -->
+## 52. DRAM 层级：逐级放大时保留对象名与引线范围
+
+[![ColumnDisturb F3：从 Memory Controller 与 DRAM Module 到 Bank、Subarray、Cell 和 Sense Amplifier](../gallery/assets/micro-2025-columndisturb-F3-4cba120faefb1d15.png)](../gallery/papers/micro-2025-columndisturb.md#f3)
+
+*固定样本既有原图 · İsmail Emir Yüksel、Ataberk Olgun、F. Nisa Bostancı、Haocong Luo、A. Giray Yağlıkçı、Onur Mutlu · 精确 arXiv:2510.14750v2 扩展作者稿，2025-10-17，物理 p3；不声称与 MICRO 2025 出版社排版一致 · CC BY 4.0 · [完整署名、版本依据与裁切记录](../gallery/papers/micro-2025-columndisturb.md#f3)*
+
+左侧 Memory Controller 与 DRAM Module 之间画出双向 Memory Channel；模块里保留 DRAM Chip、Bank 和 I/O Logic。向右的虚线把局部放大为 DRAM Bank，内部列 Row Decoder、Subarray 0…N 和 Sense Amps；再放大为阵列，最后分别指向 DRAM Cell 与 Sense Amplifier。单元小图还保留 Wordline、Bitline、Access Transistor 与 capacitor 的不同标签。
+
+需要跨多个硬件层级讲结构时，可用对象名称和虚线范围保持“这一层展开的是上一层哪里”，让实际连接与放大引线采用不同形式。这里不把从左到右的排布读成一次访存的时间顺序，也不把虚线读成数据链路；阵列点数、Bank 框数和器件符号不能当作容量、尺寸、制程版图或电气参数。图只支持结构层级的识别，不证明访问时延、扰动效应或防护能力。本例属于既有“缓存、地址转换与 DRAM 系统”对象，新增的是该论文的精选入口。
+
+[返回硬件资源缩略图](design-browse.md#browse-structure)
+
+<a id="zkflex-software-array-core"></a>
+<a id="53-协同架构软件流程硬件阵列与局部构件分层"></a><!-- legacy heading -->
+## 53. 协同架构：软件流程、硬件阵列与局部构件分层
+
+[![ZK-Flex F4：SW Optimizer、Hardware Accelerator 与 TCore Architecture 三层表示](../gallery/assets/dac-2026-zkflex-F4-45f3915265ca78ec.png)](../gallery/papers/dac-2026-zkflex.md#f4)
+
+*固定样本既有原图 · Adiwena Putra、Cuong Manh Duong、Anh Quang Pham、Joo-Young Kim · 精确 arXiv:2606.03046v1，2026-06-02，物理 p3；不声称与 DAC 2026 出版社 PDF 字节一致 · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/dac-2026-zkflex.md#f4) · [原文页](https://arxiv.org/pdf/2606.03046v1#page=3)*
+
+左侧明确写 SW Optimizer (CPU)，流程框接入 Instruction Generator (Compiler)，竖直虚线将其与 Hardware Accelerator (ASIC) 分开。中间阵列上方是 Global Controller，下方是 HBM Controller 与 External Memory；图例分别标 TC、Ruche Routers 和 On-chip Mem.。蓝色粗箭头接到右侧 TCore Architecture，右侧另列三类 PE、Hierarchical Adder Trees、TCore Controller 与 Shared Memory。
+
+当一张图必须同时交代工具和目标硬件时，可先用域标签和边界分开 CPU 软件，再保留阵列图例，最后用局部展开呈现核心组成。这里的编译器输出方向、阵列内部连接与 TCore 放大不是同一类关系；不能把全部框按左右顺序串成芯片流水级。Estimator／Selector 是软件侧框名，不是实测数据点；图中的存储容量和构件标记也不能单独证明利用率、执行时间或性能收益。本例仅读架构表示与边界，不据图讨论密码算法的安全性。它属于既有“专用加速器与可重构/存内计算平台”对象。
+
+[返回硬件与工具缩略图](design-browse.md#browse-hardware-tool)
+
+<a id="stackengine-pipeline-labels"></a>
+<a id="54-处理器概览部件路径窗口与阶段标注分开读"></a><!-- legacy heading -->
+## 54. 处理器概览：部件路径、窗口与阶段标注分开读
+
+[![StackEngine F1：主流水线路径、Dispatch／Issue 标注及端口分流](../gallery/assets/micro-2025-stackengine-F1-170949b73328587d.png)](../gallery/papers/micro-2025-stackengine.md#f1)
+
+*固定样本既有原图 · Silvan Niederer、Sandro Rüegge、Ali Hajiabadi、Kaveh Razavi · 留存的 17 页 MICRO 2025 会议排版作者稿，物理 p3 · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/micro-2025-stackengine.md#f1) · [原文页](https://comsec-files.ethz.ch/papers/stackengine_micro25.pdf#page=3)*
+
+沿中央实线，从 Opcache / Decode 到 Op Queue / IDQ，再经绿色 Stack Engine、分格的 Dispatch Window，进入 Scheduler，最后分到 Port 1…5。左侧另有 Dispatch 与 Issue 文字及虚线标注，分别指向 Scheduler 与端口所在位置；它们与中央的部件连接采用不同线型。
+
+画目标硬件概览时，可把队列／窗口、功能块和出口端口画成不同形状，再将阶段名称放在旁边，避免把每个术语都画成一个串联模块。这里只按原图定位部件和标签：不能把左侧虚线当成已证明的绕过 Stack Engine 的执行旁路，也不能由窗口格数、向下箭头数或端口数量推断每周期吞吐、队列实际深度或指令时延。图没有指令轨迹与周期刻度，不能据此补出动态行为；本例只用于正常处理器结构的图法，不展开论文其他机制或攻击内容。研究对象仍是既有 CPU/GPU 处理器与执行构件。
+
+[返回流水线与跨层数据流缩略图](design-browse.md#browse-flow)

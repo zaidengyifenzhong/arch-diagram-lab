@@ -5,12 +5,13 @@ import re
 from collections import defaultdict
 from pathlib import Path
 from scripts.report_catalog_access import ROOT, load_access, MISSING_REASONS
+from scripts.build_design_navigation import combined_text, routes
 
 
 # Selected supplemental reading links only; never part of fixed-sample coverage.
 SUPPLEMENTAL_LINKS = {
     '矩阵与张量计算内核': {'ics-2025-fused3s': (1, 2, 3, 4)},
-    '文件、存储与缓存软件': {'socc-2025-hmfs': (1, 3, 4, 5, 6), 'eurosys-2026-ldc': (1, 4)},
+    '文件、存储与缓存软件': {'socc-2025-hmfs': (1, 3, 4, 5, 6), 'eurosys-2026-ldc': (1, 4, 5)},
     '模拟器与仿真平台': {'taco-2026-looppoint': (2, 4)},
 }
 
@@ -64,7 +65,7 @@ def experimental_links(data):
 
 def design_links(data):
     """Derive selections from actual full cards, not a second curated list."""
-    text = (ROOT / 'docs/design-figures.md').read_text()
+    text = combined_text()
     assets = {f['asset']: f for f in data['assets']}
     result = defaultdict(list)
     seen = set()
@@ -107,6 +108,7 @@ def render():
              '实验原图按精确论文 ID 和版本接入各组下方，图号直达含图片的读法与署名。样本外实验图单列；不计入上方固定样本原图／导读数字，也不收录仅有原文链接的案例。', '',
              ]
     designs = design_links(data)
+    design_routes = routes()
     lines += ['<a id="design-by-object"></a>', '## 按研究对象直达设计精选', '',
               f"精选 {sum(map(len, designs.values()))} 张既有原图，不是全库 {len(data['assets'])} 条的完整列表，也不新增覆盖。缩略图打开原图页（含来源许可），图号链接进入精选读法；固定样本与样本外逐项标明。", '',
               '| 研究对象／一张精选预览 | 本类全部精选图卡 |', '|---|---|']
@@ -118,7 +120,7 @@ def render():
         preview = (f"[<img src=\"../gallery/{first['asset']}\" alt=\"{cell(first['paper_short'])} F{first['figure_number']}\" width=\"180\">]"
                    f"(../gallery/papers/{first['paper_id']}.md#f{first['figure_number']})")
         links = ' · '.join(
-            f"[{cell(f['paper_short'])} F{f['figure_number']}](../docs/design-figures.md#{target})（{'固定样本' if fixed else '样本外'}）"
+            f"[{cell(f['paper_short'])} F{f['figure_number']}](../{design_routes[target]})（{'固定样本' if fixed else '样本外'}）"
             for f, target, fixed in rows)
         lines.append(f"| **{group}**<br>{preview} | {links} |")
     lines += ['']

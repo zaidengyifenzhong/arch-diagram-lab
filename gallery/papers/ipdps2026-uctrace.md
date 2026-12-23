@@ -16,7 +16,7 @@
 
 ## F1
 
-[精选对读：分层关系与剖析流程分开画](../../docs/design-figures.md#uctrace-layer-paths) · [F2：采集与日志处理](#f2)。
+[精选对读：分层关系与剖析流程分开画](../../docs/design-execution.md#uctrace-layer-paths) · [F2：采集与日志处理](#f2)。
 
 **非实验图 · 框图**
 
@@ -32,7 +32,7 @@
 
 ## F2
 
-[精选：剖析工具：记录事件与事后归因分开画](../../docs/design-figures.md#trace-attribution)
+[精选：剖析工具：记录事件与事后归因分开画](../../docs/design-execution.md#trace-attribution)
 
 **非实验图 · 框图、流程图**
 

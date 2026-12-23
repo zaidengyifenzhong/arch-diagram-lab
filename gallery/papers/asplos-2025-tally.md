@@ -16,7 +16,7 @@
 
 ## F1
 
-[精选对读：先认线程层级，再看 F3 的执行改写](../../docs/design-figures.md#tally-thread-hierarchy)。嵌套框不表示 SM 部署或执行时序。
+[精选对读：先认线程层级，再看 F3 的执行改写](../../docs/design-specialized.md#tally-thread-hierarchy)。嵌套框不表示 SM 部署或执行时序。
 
 **非实验图 · GPU线程层级示意图**
 
@@ -42,7 +42,7 @@
 
 ## F4
 
-[精选对读：F3 的改写能力与 F4 的调度条件](../../docs/design-figures.md#tally-scheduling-conditions) · [返回 F3](#f3)。
+[精选对读：F3 的改写能力与 F4 的调度条件](../../docs/design-specialized.md#tally-scheduling-conditions) · [返回 F3](#f3)。
 
 **非实验图 · 优先级调度伪代码图**
 

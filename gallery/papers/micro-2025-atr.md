@@ -26,7 +26,7 @@
 
 ## F3
 
-[精选：寄存器生命周期与机制动机](../../docs/design-figures.md#register-lifetime) · [下一张：硬件实现 F7](#f7)
+[精选：寄存器生命周期与机制动机](../../docs/design-execution.md#register-lifetime) · [下一张：硬件实现 F7](#f7)
 
 **非实验图 · 寄存器生命周期时序**
 
@@ -78,7 +78,7 @@
 
 ## F9
 
-[精选对读：从 F7 的修改位置到 F9 的局部流水线](../../docs/design-figures.md#atr-bulk-marking-pipeline) · [返回 F7](#f7)。
+[精选对读：从 F7 的修改位置到 F9 的局部流水线](../../docs/design-execution.md#atr-bulk-marking-pipeline) · [返回 F7](#f7)。
 
 **非实验图 · 批量标记流水线**
 

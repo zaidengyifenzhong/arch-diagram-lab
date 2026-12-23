@@ -7,6 +7,7 @@ from copy import deepcopy
 from pathlib import Path
 from scripts.build_object_navigation import ROOT, render, anchor, SUPPLEMENTAL_LINKS, experimental_links, design_links
 from scripts.report_catalog_access import load_access
+from scripts.build_design_navigation import routes
 
 
 class ObjectNavigationTests(unittest.TestCase):
@@ -145,12 +146,12 @@ class DesignSelectionTests(unittest.TestCase):
                             for f, _, fixed in groups['程序与网络分析、测试、追踪工具']))
         self.assertTrue(any(f['paper_id'] == 'isca-2025-assassyn' and f['figure_number'] == 2 and not fixed for f, _, fixed in rows))
         self.assertTrue(any(f['paper_id'] == 'eurosys-2026-fix' and f['figure_number'] == 4 and not fixed for f, _, fixed in rows))
-        self.assertEqual(len(rows), 66)
-        self.assertEqual(len({f['id'] for f, _, _ in rows}), 66)
+        self.assertEqual(len(rows), 145)
+        self.assertEqual(len({f['id'] for f, _, _ in rows}), 145)
         rendered = render().split('<a id="design-by-object"></a>')[1].split('<a id="experimental-by-object"></a>')[0]
         self.assertEqual(rendered.count('<img '), len(groups))
         for f, target, fixed in rows:
-            self.assertIn(f"{f['paper_short']} F{f['figure_number']}](../docs/design-figures.md#{target})", rendered)
+            self.assertIn(f"{f['paper_short']} F{f['figure_number']}](../{routes()[target]})", rendered)
             self.assertEqual(fixed, f['paper_id'] in data['by_id'])
             self.assertIn(f'id="{target}"', (ROOT / 'docs/design-figures.md').read_text())
 

@@ -16,7 +16,7 @@
 
 ## F3
 
-[精选：三类队列、选择与条件出口](../../docs/design-figures.md#prism-queue-roles)。
+[精选：三类队列、选择与条件出口](../../docs/design-specialized.md#prism-queue-roles)。
 
 **非实验图 · 框图、队列布局图**
 

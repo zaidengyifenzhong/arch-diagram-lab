@@ -12,7 +12,7 @@ SAGe · arXiv v4固定版本；不独立断言正式会议身份或出版商版�
 
 ## F5
 
-[精选：读写路径的不同处理职责](../../docs/design-figures.md#sage-read-write-roles) · [F11：内部单元](#f11) · [F12：集成方案](#f12)。
+[精选：读写路径的不同处理职责](../../docs/design-specialized.md#sage-read-write-roles) · [F11：内部单元](#f11) · [F12：集成方案](#f12)。
 
 ### 图 5
 
@@ -30,7 +30,7 @@ SAGe · arXiv v4固定版本；不独立断言正式会议身份或出版商版�
 
 ## F11
 
-[精选：单元与局部路径分层编号](../../docs/design-figures.md#sage-unit-paths) · [F12：整体部署边界](#f12)。
+[精选：单元与局部路径分层编号](../../docs/design-specialized.md#sage-unit-paths) · [F12：整体部署边界](#f12)。
 
 ### 图 11
 

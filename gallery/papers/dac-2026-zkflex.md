@@ -48,7 +48,7 @@ F2 Step 1–3机制子区域（非整图，排除运行时间图） → F3(a–c
 
 ## F4
 
-[精选：软件流程、硬件阵列与局部构件](../../docs/design-figures.md#zkflex-software-array-core)。
+[精选：软件流程、硬件阵列与局部构件](../../docs/design-specialized.md#zkflex-software-array-core)。
 
 ### 图 4
 

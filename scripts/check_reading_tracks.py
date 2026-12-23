@@ -7,8 +7,12 @@ FILES = ['README.md', 'CONTRIBUTING.md', 'docs/experimental-figures.md', 'docs/d
 
 
 def check():
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from scripts.build_design_navigation import DESIGN_FILES, combined_text, build
+    build(check=True)
     links = 0
-    for name in FILES:
+    for name in [*FILES, *DESIGN_FILES]:
         path = ROOT / name
         text = path.read_text()
         for target in re.findall(r'\]\(([^)]+)\)', text):
@@ -23,7 +27,7 @@ def check():
                 assert fragment in headings or f'id="{fragment}"' in content, (name, target)
             links += 1
     exp = (ROOT / FILES[2]).read_text()
-    design = (ROOT / FILES[3]).read_text()
+    design = combined_text()
     import json
     figures = json.loads((ROOT / 'experimental/figures.json').read_text())['figures']
     assert len(re.findall(r'!\[', exp)) == len(figures)

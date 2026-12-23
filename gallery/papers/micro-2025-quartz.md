@@ -26,7 +26,7 @@
 
 ## F3
 
-[继续看 F7 Tile 内部连接](#f7) · [F3→F7 对读：层级与局部放大](../../docs/design-figures.md#hardware-vs-tool)
+[继续看 F7 Tile 内部连接](#f7) · [F3→F7 对读：层级与局部放大](../../docs/design-organization.md#hardware-vs-tool)
 
 **非实验图 · 分布式加速器芯粒架构图**
 
@@ -40,7 +40,7 @@
 
 ## F4
 
-[精选练习：从操作到任务的颜色与收发边界](../../docs/design-figures.md#quartz-task-composition) · [F3：硬件总览](#f3) · [F7：Tile 内部](#f7)。
+[精选练习：从操作到任务的颜色与收发边界](../../docs/design-organization.md#quartz-task-composition) · [F3：硬件总览](#f3) · [F7：Tile 内部](#f7)。
 
 **非实验图 · 任务生成与融合流程图**
 
@@ -66,7 +66,7 @@
 
 ## F6
 
-[精选：分区与计算的四格对读](../../docs/design-figures.md#quartz-partition-compute) · [F3：硬件层级](#f3) · [F7：Tile 内部连接](#f7)。
+[精选：分区与计算的四格对读](../../docs/design-organization.md#quartz-partition-compute) · [F3：硬件层级](#f3) · [F7：Tile 内部连接](#f7)。
 
 **非实验图 · 分布式矩阵分区与计算图**
 
@@ -80,7 +80,7 @@
 
 ## F7
 
-[回看 F3 硬件层级](#f3) · [F3→F7 对读：层级与局部放大](../../docs/design-figures.md#hardware-vs-tool)
+[回看 F3 硬件层级](#f3) · [F3→F7 对读：层级与局部放大](../../docs/design-organization.md#hardware-vs-tool)
 
 **非实验图 · 计算瓦片微架构图**
 
@@ -106,7 +106,7 @@
 
 ## F9
 
-[精选对读：从硬件边界落到局部数据条目](../../docs/design-figures.md#quartz-data-dependencies)；再看 [F10](#f10) 的分区着色，不将依赖线当物理链路或时间轴。
+[精选对读：从硬件边界落到局部数据条目](../../docs/design-organization.md#quartz-data-dependencies)；再看 [F10](#f10) 的分区着色，不将依赖线当物理链路或时间轴。
 
 **非实验图 · 广度优先搜索数据依赖图**
 
@@ -120,7 +120,7 @@
 
 ## F10
 
-[精选对读：保持输入位置、改变分配着色](../../docs/design-figures.md#quartz-partition-colors)；与 [F3 的硬件层级](#f3)、[F7 的部件连接](#f7)区分。
+[精选对读：保持输入位置、改变分配着色](../../docs/design-organization.md#quartz-partition-colors)；与 [F3 的硬件层级](#f3)、[F7 的部件连接](#f7)区分。
 
 **非实验图 · 行分区与轮转分区对比图**
 

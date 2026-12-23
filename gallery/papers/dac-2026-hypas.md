@@ -48,7 +48,7 @@ F1（物理第1页）比较优化范式 → F2（物理第2页）展开离散选
 
 ## F3
 
-[精选：目标电路、模型与梯度回传](../../docs/design-figures.md#hypas-model-gradients) · [F2：整体工具流程](#f2)。
+[精选：目标电路、模型与梯度回传](../../docs/design-specialized.md#hypas-model-gradients) · [F2：整体工具流程](#f2)。
 
 **非实验图 · 可微时序功耗代理模型图**
 

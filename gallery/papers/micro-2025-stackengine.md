@@ -14,7 +14,7 @@
 
 ## F1
 
-[精选：主流水线与 Dispatch／Issue 标注](../../docs/design-figures.md#stackengine-pipeline-labels)。
+[精选：主流水线与 Dispatch／Issue 标注](../../docs/design-specialized.md#stackengine-pipeline-labels)。
 
 **非实验图 · 处理器流水线概览**
 

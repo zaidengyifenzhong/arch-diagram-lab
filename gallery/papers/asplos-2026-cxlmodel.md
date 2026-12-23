@@ -14,7 +14,7 @@
 
 ## F1
 
-[精选：并发语义：箭头终点保证写到了哪里？](../../docs/design-figures.md#store-flush-semantics)
+[精选：并发语义：箭头终点保证写到了哪里？](../../docs/design-execution.md#store-flush-semantics)
 
 **非实验图 · CXL存储与刷新语义示意图**
 
@@ -40,7 +40,7 @@
 
 ## F3
 
-[对读 F1／F3：先判断刷新终点与允许结果，再展开答案](../../docs/design-figures.md#store-flush-semantics) · [返回 F1 原语示意](#f1)
+[对读 F1／F3：先判断刷新终点与允许结果，再展开答案](../../docs/design-execution.md#store-flush-semantics) · [返回 F1 原语示意](#f1)
 
 **非实验图 · 崩溃一致性判例图**
 

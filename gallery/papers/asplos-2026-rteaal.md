@@ -112,7 +112,7 @@
 
 ## F12
 
-[精选：三栏格式声明对读](../../docs/design-figures.md#rteaal-format-diff) · [F13：树与数组表示](#f13)。
+[精选：三栏格式声明对读](../../docs/design-execution.md#rteaal-format-diff) · [F13：树与数组表示](#f13)。
 
 **非实验图 · 张量格式优化对比图**
 
@@ -126,7 +126,7 @@
 
 ## F13
 
-[F12：格式声明](#f12) · [精选：声明与实例表示对读](../../docs/design-figures.md#rteaal-format-diff)。
+[F12：格式声明](#f12) · [精选：声明与实例表示对读](../../docs/design-execution.md#rteaal-format-diff)。
 
 **非实验图 · 纤维树到数组存储映射图**
 
@@ -140,7 +140,7 @@
 
 ## F14
 
-[精选：配置、表示与工具产物](../../docs/design-figures.md#rteaal-input-output) · [F12：格式声明](#f12) · [F13：树与数组](#f13)。
+[精选：配置、表示与工具产物](../../docs/design-execution.md#rteaal-input-output) · [F12：格式声明](#f12) · [F13：树与数组](#f13)。
 
 **非实验图 · 张量仿真编译工作流图**
 

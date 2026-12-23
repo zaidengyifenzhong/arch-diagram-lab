@@ -40,7 +40,7 @@ DCC · arXiv v5（2511.15503v5，2026-08-28），PDF物理页3。主机XPU和内
 
 DCC · arXiv v5（2511.15503v5，2026-08-28），PDF物理页4。ML内核通过DCC API进入以数据为中心的调度生成器，形成核心级tiling drafts，经过代码优化器和耦合预测器，落到IR与多层抽象及不同PIM后端。 这是编译器工作流，不应把其中模块误画成硬件计算单元。 固定版本，不声称与出版社版一致；本轮只收录F1/F3/F4/F5，F2为实验图，其余图未在本轮审核范围。
 
-[同文对读：F4：PIM 后端硬件层级](#f4) · [返回精选对读](../../docs/design-figures.md#dcc-workflow-backends)
+[同文对读：F4：PIM 后端硬件层级](#f4) · [返回精选对读](../../docs/design-execution.md#dcc-workflow-backends)
 
 署名：Peiming Yang, Sankeerth Durvasula, Ivan Fernandez, Mohammad Sadrosadati, Onur Mutlu, Gennady Pekhimenko, and Christina Giannoula. DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures. arXiv:2511.15503v5, 28 August 2026. Source: https://arxiv.org/abs/2511.15503v5. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Cropped and rasterized at 240 dpi; caption excluded and diagram content unchanged. No endorsement implied.
 
@@ -60,7 +60,7 @@ DCC · arXiv v5（2511.15503v5，2026-08-28），PDF物理页4。ML内核通过D
 
 DCC · arXiv v5（2511.15503v5，2026-08-28），PDF物理页5。共同Host Memory Space和Host XPU连接三个示例PIM设备：HBM-PIM、AttAcc与SK Hynix AiM；不同设备通过组、核心、bank和计算单元呈现共同层级。 图为抽象实例，并非厂商原始版图或全部实现细节。 固定版本，不声称与出版社版一致；本轮只收录F1/F3/F4/F5，F2为实验图，其余图未在本轮审核范围。
 
-[同文对读：F3：编译流程与工具产物](#f3) · [返回精选对读](../../docs/design-figures.md#dcc-workflow-backends)
+[同文对读：F3：编译流程与工具产物](#f3) · [返回精选对读](../../docs/design-execution.md#dcc-workflow-backends)
 
 署名：Peiming Yang, Sankeerth Durvasula, Ivan Fernandez, Mohammad Sadrosadati, Onur Mutlu, Gennady Pekhimenko, and Christina Giannoula. DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures. arXiv:2511.15503v5, 28 August 2026. Source: https://arxiv.org/abs/2511.15503v5. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Cropped and rasterized at 240 dpi; caption excluded and diagram content unchanged. No endorsement implied.
 
@@ -70,7 +70,7 @@ DCC · arXiv v5（2511.15503v5，2026-08-28），PDF物理页5。共同Host Memo
 
 ## F5
 
-[精选：追踪候选生成、剪枝与映射](../../docs/design-figures.md#dcc-draft-trace) · [F3：工具总览](#f3) · [F4：目标硬件层级](#f4)。
+[精选：追踪候选生成、剪枝与映射](../../docs/design-execution.md#dcc-draft-trace) · [F3：工具总览](#f3) · [F4：目标硬件层级](#f4)。
 
 ### 图 5
 

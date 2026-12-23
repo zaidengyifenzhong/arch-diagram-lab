@@ -26,7 +26,7 @@
 
 ## F3
 
-[精选：流形状、缓冲与参考输入](../../docs/design-figures.md#step-stream-buffer-shapes) · [F2：片外张量流加载](#f2)。
+[精选：流形状、缓冲与参考输入](../../docs/design-specialized.md#step-stream-buffer-shapes) · [F2：片外张量流加载](#f2)。
 
 **非实验图 · 流缓冲与还原算子示意图**
 
@@ -64,7 +64,7 @@
 
 ## F6
 
-[精选：分支流程中的三类形状](../../docs/design-figures.md#step-three-shapes) · [F3：流与缓冲接口](#f3)。
+[精选：分支流程中的三类形状](../../docs/design-specialized.md#step-three-shapes) · [F3：流与缓冲接口](#f3)。
 
 **非实验图 · 混合专家张量执行流程图**
 

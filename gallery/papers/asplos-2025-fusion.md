@@ -26,7 +26,7 @@
 
 ## F2
 
-[精选对读：形式定义怎样对应同色数据区域与 Point Tasks](../../docs/design-figures.md#diffuse-ir-example)，再看 [F3 分块映射](#f3)；不将展开关系当成设备放置或时间顺序。
+[精选对读：形式定义怎样对应同色数据区域与 Point Tasks](../../docs/design-specialized.md#diffuse-ir-example)，再看 [F3 分块映射](#f3)；不将展开关系当成设备放置或时间顺序。
 
 **非实验图 · 中间表示与数据模型**
 
@@ -40,7 +40,7 @@
 
 ## F3
 
-[精选读法：一对多分块与多对一逻辑别名](../../docs/design-figures.md#domain-to-store)；这些映射不等于物理放置或数据复制。
+[精选读法：一对多分块与多对一逻辑别名](../../docs/design-specialized.md#domain-to-store)；这些映射不等于物理放置或数据复制。
 
 **非实验图 · 数据分块映射**
 
@@ -54,7 +54,7 @@
 
 ## F4
 
-[精选：读写分区与任务依赖](../../docs/design-figures.md#diffuse-partition-dependencies) · [F3：域点到数据块](#f3)。
+[精选：读写分区与任务依赖](../../docs/design-specialized.md#diffuse-partition-dependencies) · [F3：域点到数据块](#f3)。
 
 **非实验图 · 任务依赖映射**
 

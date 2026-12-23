@@ -14,7 +14,7 @@
 
 ## F1
 
-[精选：阶段取舍的四行示意](../../docs/design-figures.md#sandwich-stage-tradeoff) · [F5：配置生成与运行时切换](#f5)。
+[精选：阶段取舍的四行示意](../../docs/design-execution.md#sandwich-stage-tradeoff) · [F5：配置生成与运行时切换](#f5)。
 
 **非实验图 · 执行时间示意对照**
 
@@ -30,7 +30,7 @@
 
 ## F5
 
-[精选：推理系统：离线生成与运行时切换分开画](../../docs/design-figures.md#serving-plan-runtime)
+[精选：推理系统：离线生成与运行时切换分开画](../../docs/design-execution.md#serving-plan-runtime)
 
 **非实验图 · 离线生成与在线运行流程**
 

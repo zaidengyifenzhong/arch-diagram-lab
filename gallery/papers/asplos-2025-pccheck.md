@@ -38,7 +38,7 @@
 
 ## F5
 
-[精选：版本归属与存放层级](../../docs/design-figures.md#pccheck-version-placement) · [F3：传统时序](#f3) · [F4：重叠示意](#f4)。
+[精选：版本归属与存放层级](../../docs/design-specialized.md#pccheck-version-placement) · [F3：传统时序](#f3) · [F4：重叠示意](#f4)。
 
 **非实验图 · 并发检查点系统架构图**
 
@@ -52,7 +52,7 @@
 
 ## F6
 
-[接看 F7：分块后的重叠](#f7) · [精选对读](../../docs/design-figures.md#pccheck-chunk-overlap)。
+[接看 F7：分块后的重叠](#f7) · [精选对读](../../docs/design-specialized.md#pccheck-chunk-overlap)。
 
 **非实验图 · 并发检查点执行时序图**
 
@@ -66,7 +66,7 @@
 
 ## F7
 
-[精选：整块到分块的重叠画法](../../docs/design-figures.md#pccheck-chunk-overlap) · [F6：整块时序](#f6) · [F5：版本存放层级](#f5)。
+[精选：整块到分块的重叠画法](../../docs/design-specialized.md#pccheck-chunk-overlap) · [F6：整块时序](#f6) · [F5：版本存放层级](#f5)。
 
 **非实验图 · 分块检查点流水线图**
 

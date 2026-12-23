@@ -26,7 +26,7 @@
 
 ## F2
 
-[精选：跨区域编号与布局](../../docs/design-figures.md#allocator-layout-labels) · [F4：管理状态与转换条件](#f4)。
+[精选：跨区域编号与布局](../../docs/design-execution.md#allocator-layout-labels) · [F4：管理状态与转换条件](#f4)。
 
 **非实验图 · 共享堆内存布局图**
 
@@ -52,7 +52,7 @@
 
 ## F4
 
-[F2：共享堆布局](#f2) · [布局与状态对读](../../docs/design-figures.md#allocator-layout-labels)。
+[F2：共享堆布局](#f2) · [布局与状态对读](../../docs/design-execution.md#allocator-layout-labels)。
 
 **非实验图 · 小对象堆 slab 状态转换图**
 

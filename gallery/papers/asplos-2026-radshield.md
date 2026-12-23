@@ -16,7 +16,7 @@
 
 ## F3
 
-[精选：软件动作与条件可靠性边界](../../docs/design-figures.md#radshield-protection-boundaries) · [F4：具体检测流程](#f4)。
+[精选：软件动作与条件可靠性边界](../../docs/design-specialized.md#radshield-protection-boundaries) · [F4：具体检测流程](#f4)。
 
 **非实验图 · 软件抗辐射系统架构**
 

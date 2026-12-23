@@ -30,7 +30,7 @@
 
 ## F3
 
-[精选：先查分类条件，再读模拟流程](../../docs/design-figures.md#omnisim-requirement-matrix) · [F4：代码例子](#f4) · [F7：线程协作](#f7)。
+[精选：先查分类条件，再读模拟流程](../../docs/design-execution.md#omnisim-requirement-matrix) · [F4：代码例子](#f4) · [F7：线程协作](#f7)。
 
 **非实验图 · 数据流设计分类表**
 

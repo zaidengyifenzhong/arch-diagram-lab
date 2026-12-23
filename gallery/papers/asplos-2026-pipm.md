@@ -70,7 +70,7 @@
 
 结合 §4.3.2–4.3.3，把目录状态、每线的内存位和数据物理落点分开。Case 1：已选择部分迁移目的主机后，符合条件、尚未迁入本地内存且本地目录为 M 的线，在本地 writeback 时增量迁入主机 DRAM。Case 2：线已迁入本地、两侧为 I′ 且没有有效缓存副本时，另一主机的读／写请求可触发其回到 CXL。用这两个例子追踪条件与落点；图及这段导读不是完整协议枚举，也不是性能测量。 样本外补充，不计入固定100篇覆盖。
 
-从机制转到结果：[同版 F1 → F5／F11／F4 原图对读](../../docs/design-figures.md#pipm-topology-evidence)，分别看硬件边界、有害迁移占比、本地命中率与时间损失；F5 是设计动机，不是对 F9 个别分支的性能验证。
+从机制转到结果：[同版 F1 → F5／F11／F4 原图对读](../../docs/design-systems.md#pipm-topology-evidence)，分别看硬件边界、有害迁移占比、本地命中率与时间损失；F5 是设计动机，不是对 F9 个别分支的性能验证。
 
 署名：Gangqi Huang, Heiner Litz, and Yuanchao Xu. PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790203. Copyright 2026 held by the owner/author(s). Source: https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf. Version: 16-page author-hosted ASPLOS 2026 conference-layout PDF, Git commit 5cc00b78573fa90cf6e87abdd66969aadda36d8d, blob 0613485dc778d47325872ccf5c4749283fbc7060; publisher-byte identity not independently asserted. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figure cropped from the exact author-hosted PDF and rasterized at 400 dpi; caption and adjacent figures/text excluded, all diagram labels, tables and state transitions retained; no redrawing or recoloring. No endorsement implied.
 

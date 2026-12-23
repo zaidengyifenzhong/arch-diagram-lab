@@ -14,7 +14,7 @@
 
 ## F1
 
-[精选练习：矩阵条目与节点间传输是否一对一](../../docs/design-figures.md#netsparse-entry-transfer) · [F4：网卡结构](#f4) · [F6：包内字段](#f6)。
+[精选练习：矩阵条目与节点间传输是否一对一](../../docs/design-execution.md#netsparse-entry-transfer) · [F4：网卡结构](#f4) · [F6：包内字段](#f6)。
 
 **非实验图 · 稀疏核通信示意**
 
@@ -52,7 +52,7 @@
 
 ## F4
 
-[精选读法：网络接口边界与收发方向](../../docs/design-figures.md#nic-boundaries) · [接着看 F7：请求队列的放行条件](#f7)
+[精选读法：网络接口边界与收发方向](../../docs/design-execution.md#nic-boundaries) · [接着看 F7：请求队列的放行条件](#f7)
 
 **非实验图 · 智能网卡架构**
 
@@ -78,7 +78,7 @@
 
 ## F6
 
-[精选对读：包内字段与队列放行条件](../../docs/design-figures.md#netsparse-packet-fields) · [F7：队列条件](#f7)。
+[精选对读：包内字段与队列放行条件](../../docs/design-execution.md#netsparse-packet-fields) · [F7：队列条件](#f7)。
 
 **非实验图 · 网络协议字段**
 
@@ -92,7 +92,7 @@
 
 ## F7
 
-[回看 F4：系统结构与收发路径](#f4) · [结构与队列条件对读](../../docs/design-figures.md#nic-boundaries)；放行条件不是等待时间测量，也不是存储回收流程。
+[回看 F4：系统结构与收发路径](#f4) · [结构与队列条件对读](../../docs/design-execution.md#nic-boundaries)；放行条件不是等待时间测量，也不是存储回收流程。
 
 **非实验图 · 请求拼接队列机制**
 
@@ -106,7 +106,7 @@
 
 ## F8
 
-[精选对读：交换机结构中的两条分组路径](../../docs/design-figures.md#netsparse-switch-paths) · [F6：字段布局](#f6) · [F7：队列条件](#f7)。
+[精选对读：交换机结构中的两条分组路径](../../docs/design-execution.md#netsparse-switch-paths) · [F6：字段布局](#f6) · [F7：队列条件](#f7)。
 
 **非实验图 · 交换机分组流**
 
@@ -132,7 +132,7 @@
 
 ## F11
 
-[精选：网络尺度与分组省略](../../docs/design-figures.md#netsparse-network-scale) · [F4：网卡边界](#f4) · [F8：交换机管线](#f8)。
+[精选：网络尺度与分组省略](../../docs/design-execution.md#netsparse-network-scale) · [F4：网卡边界](#f4) · [F8：交换机管线](#f8)。
 
 **非实验图 · 仿真网络拓扑**
 

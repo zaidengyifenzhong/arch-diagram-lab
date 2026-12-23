@@ -449,7 +449,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 纵轴 Local Memory Footprint Ratio 是每主机本地内存占用相对总占用的平均比例。PIPM-page 表示页级分配，PIPM-line 表示实际缓存行迁移的占用；不是迁移耗时、流量速率或累计搬运字节数。横轴是工作负载，末尾 Avg 是汇总，不是另一项工作负载。§5.3.2 报告平均 7.3% 与 5.5%，不能把这两个汇总值套给每个负载。
 
-HW-static 未画在图中不代表零：正文说明其固定映射对应每主机 25% 本地分配。回到 [PIPM F6/F7/F9 设计图卡](design-figures.md#overview)，区分映射、分配与符合条件的单条缓存行迁移；本图不展示协议事件先后，也不能直接推出性能收益。
+HW-static 未画在图中不代表零：正文说明其固定映射对应每主机 25% 本地分配。回到 [PIPM F6/F7/F9 设计图卡](design-systems.md#overview)，区分映射、分配与符合条件的单条缓存行迁移；本图不展示协议事件先后，也不能直接推出性能收益。
 
 **选图：** 同一组工作负载、同一分母但不同统计对象，用相邻分组柱并明确图例；不要把两种量堆叠成总量。
 
@@ -620,7 +620,7 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 
 这种“扫描曲线＋固定目标线”适合回答达到同一服务目标的资源需求。画图时在图例里写清目标线的固定配置，并将容量倍数标在横轴方向；不能把水平线解读为 LDC 在所有容量下性能不变，或把本实验直接推广成所有数据分布的内存节省保证。图没有给时延分位数。
 
-可先扫览 [LDC 设计图卡](design-figures.md#cache-placement)，再追机制原图 [LDC F4 的本地／远程缓存路径](../gallery/papers/eurosys-2026-ldc.md#f4)；该机制图中的箭头不是此图的吞吐测量。
+可先扫览 [LDC 设计图卡](design-systems.md#cache-placement)，再追机制原图 [LDC F4 的本地／远程缓存路径](../gallery/papers/eurosys-2026-ldc.md#f4)；该机制图中的箭头不是此图的吞吐测量。
 
 </details>
 
@@ -652,7 +652,7 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 
 复用这种双面板时，保持操作的颜色／标记一致，把改变的变量写在各自横轴，并在图注写出右图固定的资源配置。不要把两张线连成同一次参数扫描，或仅凭平坦曲线证明某一种索引是唯一原因。原文 §5.4 的左图端点叙述与图例对 Create／Stat 的数值归属有冲突；这里依图例辨认曲线，不转载那组端点及倍数。
 
-可先扫览 [HMFS 设计图卡](design-figures.md#metadata-structure)，再看 [HMFS F1 的目录枚举与单项查找](../gallery/papers/socc-2025-hmfs.md#f1)，再到 [F3 的元数据服务结构](../gallery/papers/socc-2025-hmfs.md#f3)。这些机制图说明设计，F9 则在指定条件下检验扩展性；两者不能互相代替。
+可先扫览 [HMFS 设计图卡](design-systems.md#metadata-structure)，再看 [HMFS F1 的目录枚举与单项查找](../gallery/papers/socc-2025-hmfs.md#f1)，再到 [F3 的元数据服务结构](../gallery/papers/socc-2025-hmfs.md#f3)。这些机制图说明设计，F9 则在指定条件下检验扩展性；两者不能互相代替。
 
 </details>
 
@@ -698,7 +698,7 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 
 [同一 (b) 面板的绝对量与倍数选图练习](#throughput-and-ratio)。
 
-**画法：** 用共同系统图例连接多指标，但每个面板保留自己的单位和分母；条件发生变化时像 (d) 一样另列面板，并在图注写明固定条件。可回 [LDC F4 设计图卡](design-figures.md#cache-placement) 找远程读及 tiny queue 的落点；机制路径与本实验的对照配置一起支持解释，单看一根柱不证明完整因果链。
+**画法：** 用共同系统图例连接多指标，但每个面板保留自己的单位和分母；条件发生变化时像 (d) 一样另列面板，并在图注写明固定条件。可回 [LDC F4 设计图卡](design-systems.md#cache-placement) 找远程读及 tiny queue 的落点；机制路径与本实验的对照配置一起支持解释，单看一根柱不证明完整因果链。
 
 </details>
 
@@ -709,7 +709,7 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 
 ![HMFS F10 完整三面板：16、4K、1M 文件目录枚举，保留各轴范围和超轴数值](../experimental/assets/socc-2025-hmfs-F10.png)
 
-[对读 HMFS F6：事件先后与工作重叠](design-figures.md#directory-listing-timeline)。F6 是无实测刻度的机制时序；本图按目录大小分成三个面板，各柱对应系统或累加优化配置，纵轴才是测得的枚举耗时，不是一次执行随时间变化的轨迹。
+[对读 HMFS F6：事件先后与工作重叠](design-organization.md#directory-listing-timeline)。F6 是无实测刻度的机制时序；本图按目录大小分成三个面板，各柱对应系统或累加优化配置，纵轴才是测得的枚举耗时，不是一次执行随时间变化的轨迹。
 
 **HMFS，14 页 SoCC 2025 作者发布稿，F10，物理 p9；§5.5 延续到 p10。** [精确来源与署名](../experimental/README.md#hmfs-f10)。测量包含 opendir、遍历全部 readdir 和 closedir；正文另报告含客户端文件名排序的实验，不能将其耗时当成本图柱值。
 
@@ -721,7 +721,7 @@ OrigCache 的曲线扫描每副本缓存容量；LDC 水平线是每副本固定
 
 HMFS-Basic 后的 +Pipeline、+Parallel、+Cache、+Compress 是依次加入的配置，不是四个各自独立打开的开关。小目录面板中收益有限，不能把大目录的收益比例搬过去，也不能假定每一步都严格下降。比较前还须注意 Ext4-DAX 是本地文件系统，实验设置没有网络路径；图中系统并非只有一个组件不同。
 
-**画法：** 多规模分面可让细节可读，但共享单位不代表共享轴范围；图例要保持配置次序，超轴值用明确单位补标。若要检验某一组件的独立贡献，另设计固定其他条件的有／无对照。可回 [HMFS F3 设计图卡](design-figures.md#metadata-structure) 找 parallel ls 与元数据结构，但不能单凭本图证明整个实现的单一因果。
+**画法：** 多规模分面可让细节可读，但共享单位不代表共享轴范围；图例要保持配置次序，超轴值用明确单位补标。若要检验某一组件的独立贡献，另设计固定其他条件的有／无对照。可回 [HMFS F3 设计图卡](design-systems.md#metadata-structure) 找 parallel ls 与元数据结构，但不能单凭本图证明整个实现的单一因果。
 
 </details>
 
@@ -742,7 +742,7 @@ HMFS-Basic 后的 +Pipeline、+Parallel、+Cache、+Compress 是依次加入的�
 
 SmallBank 中 Motor 在高偏斜处缺点；§5.3 报告其在 θ 超过 0.9 时因观察到活锁未完成测试，不能补成零或拿截断曲线推算结果。正文指出局部性与写冲突可能产生相反影响，所以要在同一条件下同时看吞吐和 P99；本图不单独证明某个组件是唯一原因。
 
-**画法：** 把不同工作负载的参数分组，把同条件的吞吐／分位数成对放置，共享系统图例但分别标单位、轴尺度与缺失原因。§5.1 还有预热 10 s、测量 30 s 及资源匹配设置；复用结论前必须带上这些条件。设计入口可回 [XTRA F3 图卡：目录分离与验证平台](design-figures.md#xtra-coordination)（[完整原图与署名](../gallery/papers/sosp-2026-xtra.md#f3)），不要把图中共享池直接当完整硬件一致性池。
+**画法：** 把不同工作负载的参数分组，把同条件的吞吐／分位数成对放置，共享系统图例但分别标单位、轴尺度与缺失原因。§5.1 还有预热 10 s、测量 30 s 及资源匹配设置；复用结论前必须带上这些条件。设计入口可回 [XTRA F3 图卡：目录分离与验证平台](design-systems.md#xtra-coordination)（[完整原图与署名](../gallery/papers/sosp-2026-xtra.md#f3)），不要把图中共享池直接当完整硬件一致性池。
 
 </details>
 
@@ -788,7 +788,7 @@ README 说明 `summary.csv` 每行是成功配置的吞吐与 P50/P99（分别�
 
 **读法：** Murφ Full System 只检查死锁自由 DF，Rumur Full System 检查 DF+扩展活性 EL，所有组合检查合在一起覆盖 DF+EL，不能把单个组合子检查当成完整验证。图例另分验证运行与编译成本。大型全系统模型的 OOM >1.8 TB 表示未完成，不是零开销；中型 Rumur 的 Estimated >38 days 是按运行 24 小时后的进度估计，不是已跑完的耗时。
 
-**选图：** 将内存和时间分面，保留未完成原因、估计性质及不同检查范围。它衡量验证工具成本，不是生成桥的目标运行开销或带宽；[设计图卡](design-figures.md#protocol)讲消息和状态，[F12](#vcxlgen-f12)才比较目标程序运行时间。
+**选图：** 将内存和时间分面，保留未完成原因、估计性质及不同检查范围。它衡量验证工具成本，不是生成桥的目标运行开销或带宽；[设计图卡](design-systems.md#protocol)讲消息和状态，[F12](#vcxlgen-f12)才比较目标程序运行时间。
 
 <a id="vcxlgen-f12"></a>
 ## 原图卡：均值接近，个例也接近吗？
@@ -824,7 +824,7 @@ README 说明 `summary.csv` 每行是成功配置的吞吐与 P50/P99（分别�
 
 三个图例分别回答时延类别、Load／Store、协议 O／E／X，先解码再比较同一组的总高度。**原文图注的 under/outperforms 顺序与图及正文分析不一致**：图中 fluidanimate 的 E/X 低于 O，histogram 的 E/X 高于 O；本页按柱和正文读取，不沿用那句方向判断，也不将累积周期直接换算成整程序加速。
 
-**画法：** 若要解释成本集中在哪类事务，可用这种累积量堆叠并明确参照；若要问“多少请求在某阈值内”，须另画频数或 CDF，不能只改纵轴标题。协议原因还需结合正文的状态、消息与独立分析；可回 [F4/F6 消息时序与状态分支](design-figures.md#protocol)，不能仅由堆叠柱证明某条消息是唯一原因。
+**画法：** 若要解释成本集中在哪类事务，可用这种累积量堆叠并明确参照；若要问“多少请求在某阈值内”，须另画频数或 CDF，不能只改纵轴标题。协议原因还需结合正文的状态、消息与独立分析；可回 [F4/F6 消息时序与状态分支](design-systems.md#protocol)，不能仅由堆叠柱证明某条消息是唯一原因。
 
 </details>
 
@@ -877,7 +877,7 @@ CPU 面板的 ref 对应 Sodor 参考 RTL，HLS 面板对应 Bambu 生成的参�
 
 `bp.f`／`bp.t` 分别为总不跳转／总跳转预测；OoO 版本包含总跳转预测。右侧 Br. Pred 只报告总跳转方案，因此两面板不是逐柱一一对应的四配置矩阵。基线为五级、单发射、顺序 CPU；不能将配置增量视为每个机制的独立消融。
 
-性能来自目标设计的模拟，面积来自生成 RTL 的 Yosys＋ASAP7 综合估算，方法中排除了内存相关模块；不是实体芯片测量或完整芯片面积预算。想辨认生成模拟器与 RTL 的关系，可回 [F9/F10 设计原图](design-figures.md#simulator-vs-rtl)。此图不提供能耗、尾延迟或所有应用上的收益保证。
+性能来自目标设计的模拟，面积来自生成 RTL 的 Yosys＋ASAP7 综合估算，方法中排除了内存相关模块；不是实体芯片测量或完整芯片面积预算。想辨认生成模拟器与 RTL 的关系，可回 [F9/F10 设计原图](design-systems.md#simulator-vs-rtl)。此图不提供能耗、尾延迟或所有应用上的收益保证。
 
 </details>
 
@@ -902,7 +902,7 @@ CPU 面板的 ref 对应 Sodor 参考 RTL，HLS 面板对应 Bambu 生成的参�
 
 </details>
 
-[先看共享结构：ReDON F5 的组内与跨层两面板](design-figures.md#parameter-sharing)，结构中的参数减少不直接证明本图的准确率收益。
+[先看共享结构：ReDON F5 的组内与跨层两面板](design-execution.md#parameter-sharing)，结构中的参数减少不直接证明本图的准确率收益。
 
 <a id="fix-f8"></a>
 ## 原图卡：同图中的柱，是否都完成了同一任务？
@@ -967,7 +967,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 </details>
 
-[软件接口背景](design-figures.md#software-boundaries) · [已有 Fix F7：单次调用与整链计时范围](#fix-f7)
+[软件接口背景](design-organization.md#software-boundaries) · [已有 Fix F7：单次调用与整链计时范围](#fix-f7)
 
 <a id="xtra-f10"></a>
 ## 原图卡：增加主机，吞吐为何反而下降？
@@ -990,7 +990,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 </details>
 
-[对读 F3：先定位共享点，再判断 F10 的规模证据](design-figures.md#xtra-structure-scaling)
+[对读 F3：先定位共享点，再判断 F10 的规模证据](design-systems.md#xtra-structure-scaling)
 
 <a id="xtra-scale-vs-capacity"></a>
 **两张原图一起看：扩大工作集，还是缩小一致性区域？**
@@ -1172,7 +1172,7 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 
 这种画法能同时保留同一负载的成本构成和相对得失，却隐藏不迁移的绝对秒数：不同负载等高不表示同样耗时，也不能从 Avg. 反推出整个任务集的总时间。这里仅比较三个已测试间隔，不据柱形推断未测间隔的最优值。
 
-[机制对读 F6/F9：PIPM 的资源边界与实际迁移事件](design-figures.md#pipm-resource-events)
+[机制对读 F6/F9：PIPM 的资源边界与实际迁移事件](design-systems.md#pipm-resource-events)
 
 <a id="hmfs-f11"></a>
 ## 原图卡：增加客户端，哪个操作先不再增长？
@@ -1247,7 +1247,7 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 
 [设计 F9](../gallery/papers/asplos-2026-pipm.md#f9)追踪符合条件的缓存行何时移动；[实验 F13](#pipm-f13)数的是内存占用比例。命中率与占用率的分母不同，不能互相替代。
 
-[先看 F1：内存边界与三种统计口径](design-figures.md#pipm-topology-evidence)。
+[先看 F1：内存边界与三种统计口径](design-systems.md#pipm-topology-evidence)。
 
 <a id="crest-f18"></a>
 ## 原图卡：保持偏斜与资源条件，扫描读写组成
@@ -1303,7 +1303,7 @@ TPC-C 的 216／240 协调者处，Motor 的 P50 低于 CREST，但平均时延�
 
 这是四主机、每主机单插槽 CPU 的 CXL-DSM **模拟分析**，不是实机观测，更不是 PIPM 策略自身的失败率。F5 没有把 F4 的三个迁移间隔分组展开，勿将某根柱擅自配给某个间隔。[设计 F6](../gallery/papers/asplos-2026-pipm.md#f6)展示提出方案的目录与映射位置；本图提供设计动机，不验证该机制的收益。
 
-[先看 F1：内存边界与三种统计口径](design-figures.md#pipm-topology-evidence)。
+[先看 F1：内存边界与三种统计口径](design-systems.md#pipm-topology-evidence)。
 
 <a id="ldc-f11"></a>
 ## 原图卡：设备名称不等于测量层级，倍数不等于绝对量

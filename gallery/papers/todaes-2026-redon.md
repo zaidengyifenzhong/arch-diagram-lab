@@ -38,7 +38,7 @@
 
 ## F5
 
-[精选：共享结构与实验怎样对读](../../docs/design-figures.md#parameter-sharing)
+[精选：共享结构与实验怎样对读](../../docs/design-execution.md#parameter-sharing)
 
 **非实验图 · 组内与跨层参数共享**
 
@@ -54,7 +54,7 @@ F5(a) 把调制平面的像素划为组，组内共享 Ψ 的系数；F5(b) 则�
 
 ## F13
 
-[精选：按作用对象分开画误差来源](../../docs/design-figures.md#redon-error-locations) · [F2：光电硬件路径](#f2)。
+[精选：按作用对象分开画误差来源](../../docs/design-systems.md#redon-error-locations) · [F2：光电硬件路径](#f2)。
 
 **非实验图 · 用三面板区分误差来源与注入位置**
 

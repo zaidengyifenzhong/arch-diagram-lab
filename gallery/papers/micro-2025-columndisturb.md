@@ -26,7 +26,7 @@
 
 ## F3
 
-[精选：DRAM 层级与放大引线](../../docs/design-figures.md#dram-zoom-levels)。
+[精选：DRAM 层级与放大引线](../../docs/design-specialized.md#dram-zoom-levels)。
 
 **非实验图 · DRAM层级与单元结构**
 

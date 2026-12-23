@@ -14,10 +14,16 @@ class ReadingTracksTests(unittest.TestCase):
 
         def without_thumbnail(path, *args, **kwargs):
             text = original(path, *args, **kwargs)
-            if path.name == 'design-figures.md':
+            if path.name == 'design-browse.md':
                 text = re.sub(r'<img src="[^\"]*asplos-2026-pipm-F9[^\"]*"[^>]*>', '', text)
             return text
 
         with patch.object(Path, 'read_text', without_thumbnail):
             with self.assertRaisesRegex(AssertionError, 'Every full design card needs a thumbnail'):
                 check()
+
+    def test_legacy_routes_and_page_size(self):
+        from scripts.build_design_navigation import build, check_routes, routes
+        build(check=True)
+        self.assertGreaterEqual(len(routes()), 260)
+        self.assertGreater(check_routes(), 260)

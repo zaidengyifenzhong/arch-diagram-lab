@@ -76,7 +76,7 @@ Tx 尾指针轮询时序示意
 
 ## F8
 
-[精选：角色与编号请求表对读](../../docs/design-figures.md#cxlnic-role-request-map) · [F6：轮询事件顺序](#f6)。
+[精选：角色与编号请求表对读](../../docs/design-execution.md#cxlnic-role-request-map) · [F6：轮询事件顺序](#f6)。
 
 内存布局与请求映射
 

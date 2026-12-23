@@ -14,7 +14,7 @@
 
 ## F1
 
-[精选：条件、谓词与中间结果逐列对齐](../../docs/design-figures.md#vector-predicate-example) · [F4：内存与寄存器布局](#f4)。
+[精选：条件、谓词与中间结果逐列对齐](../../docs/design-execution.md#vector-predicate-example) · [F4：内存与寄存器布局](#f4)。
 
 **非实验图 · 谓词向量化示例**
 
