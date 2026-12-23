@@ -8,19 +8,19 @@
 
 读图路径：[F2 软件与硬件](#f2) → [F5 参数共享](#f5) → [F13 误差模型](#f13)。先问光学传播、光学感知和电子变换各在哪里，再问共享的是加工后的相位 Φ，还是调制函数的系数 Θ。F2/F5 展示对应关系与参数组织，F13 画误差模型，三者均不是实验结果。
 
-可选后读：[F10(a)，物理p11](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=11) 是空间分组粒度的评估；[完整实验原图与读法](../../docs/experimental-figures.md#redon-f10)在独立实验轨；不把某个配置的结果推广到全部共享策略。
+可选后读：[F10(a)，物理p11](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=11) 是空间分组粒度的评估；[完整实验原图与读法](../../docs/experimental-cost.md#redon-f10)在独立实验轨；不把某个配置的结果推广到全部共享策略。
 
 作者发布入口：[ScopeX 论文列表](https://scopex-asu.github.io/publication.html)（同一固定 Git 提交中的 J30 条目链接此 PDF）。
 
 版本与许可：[作者发布文件及固定版本](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf)，3,902,637字节、18个物理页。物理第1页可见 CC BY 4.0、作者版权声明和 DOI 10.1145/3840398。文内出版信息标 August 2026，卷期与文章号仍含占位信息；不声称与出版社最终字节相同，也不使用同名arXiv版替代。Git commit：`f5836099359bb3f1341c54efbd1751620590049f`；blob：`783f30764d3fb3da83fd5ed28996beb2ecc22c82`；源PDF SHA-256：`fd66071bbd88a0cb536552c8330f371b40377bc49d970b33f707ef826e97af69`。已目视核对首页、p4/p8整页和最终裁图，并核对图注及 §3–3.4；未发现这两图的第三方署名或单图许可例外。未审核其余图，不上传PDF。
 
-实验对读：[F3 输入编码形态与分类准确率](../../docs/experimental-figures.md#redon-f3)。上方是编码示意，下方是模型评估；图注与高亮候选名称的冲突保留在图卡中。
+实验对读：[F3 输入编码形态与分类准确率](../../docs/experimental-components.md#redon-f3)。上方是编码示意，下方是模型评估；图注与高亮候选名称的冲突保留在图卡中。
 
-实验原图：[F7：读出公式的训练／测试准确率](../../docs/experimental-figures.md#redon-f7)，与 F8 的非线性函数选择分开读；不作为光学训练硬件流程或实物性能证据。
+实验原图：[F7：读出公式的训练／测试准确率](../../docs/experimental-sensitivity.md#redon-f7)，与 F8 的非线性函数选择分开读；不作为光学训练硬件流程或实物性能证据。
 
 ## F2
 
-[实验对读 F4：受控模拟的激活函数拟合，非器件实测校准](../../docs/experimental-figures.md#redon-f4)
+[实验对读 F4：受控模拟的激活函数拟合，非器件实测校准](../../docs/experimental-validation.md#redon-f4)
 
 **非实验图 · 软件与光电硬件的对应**
 

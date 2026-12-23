@@ -40,7 +40,7 @@ ICS 2025样本外补充，收录F1/F2/F3/F4；不增加固定100篇样本或其�
 
 上排 node-parallel、下排 edge-parallel，颜色表示 thread block 对数据块的归属；多色 Q/O 块表示多个线程块共享。沿 SDDMM → softmax → SpMM 追踪同一行，下面的拆分可能需要跨线程块协调。这里是工作划分而非 GPU 硬件拓扑或实测负载；样本外补充，不计入固定100篇。
 
-先问：一行由几个线程块负责？再到 [F3](#f3) 看同一线程块内部的 warp 分工。§3.2 采用 node-parallel 融合并通过行窗口重排缓解负载不均；[实验 F7](../../docs/experimental-figures.md#fused3s-f7) 比较逐 SM 活动时间，不能把本图颜色当作该测量值。
+先问：一行由几个线程块负责？再到 [F3](#f3) 看同一线程块内部的 warp 分工。§3.2 采用 node-parallel 融合并通过行窗口重排缓解负载不均；[实验 F7](../../docs/experimental-components.md#fused3s-f7) 比较逐 SM 活动时间，不能把本图颜色当作该测量值。
 
 署名：Zitong Li, Aparna Chandramowlishwaran. Fused3S: Fast Sparse Attention on Tensor Cores. ICS 2025. DOI: https://doi.org/10.1145/3721145.3730430. Copyright 2025 held by the owner/authors. Source: https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf. Version: 15-page ICS 2025 PDF in conference repository commit 94c712ec96716e25cdea168e8e1a6e81a16dc547, blob 1ba1d4710ea0c6500912e8eecba36230b1880e72. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole F2 cropped from exact conference Git PDF at 288 dpi; both strategies, all data labels and stage arrows retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.
 

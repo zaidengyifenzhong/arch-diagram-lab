@@ -1,0 +1,126 @@
+# 仅原文链接的实验读法
+
+[实验图鉴总览](experimental-figures.md) · [按数据问题扫图](experimental-browse.md#browse-experiments)
+
+<a id="source-only-cases"></a>
+<a id="仅链接原文的七类练习"></a><!-- legacy heading -->
+## 仅链接原文的七类练习
+
+以下按七类问题提供原文链接练习；这些图号链接打开原论文，不代表已收录或直接展示图片。
+
+[返回按数据与问题选图](experimental-selection.md#按问题选图)。下列章节均为原文链接，图片未在本页展示。
+
+<a id="baseline"></a>
+<a id="1-跨工作负载先配对再谈排序"></a><!-- legacy heading -->
+## 1. 跨工作负载：先配对，再谈排序
+
+**原文链接案例：** TraceRTL，15页 HPCA 2026 版，[F9 物理 p10](https://tutorial.xiangshan.cc/hpca26/slides/tracertl_hpca2026.pdf#page=10)。参考是 XiangShan 原 RTL，TraceRTL 与校准后的 XS-gem5 是两个待比较模型；这是模型性能误差，不是真机吞吐。见[完整解读](reading-tracertl-figures.md)。
+
+**怎么画：** 每个工作负载保留一个固定位置，用相邻标记比较方法；误差轴明确正负含义和参考。若排序，用共同基线或预先指定的统计量给所有方法同一顺序；报告汇总时说明算术／几何平均等定义。
+
+**不要这样画：** 各方法独立排序后按位置配对，会把不同负载当成同一对象。只画平均误差也可能遮住少数严重偏离；不要从误差小推出吞吐高。
+
+<a id="osplit-paired-validation"></a>
+
+**实测—预测配对散点（仅原文链接，未收录原图）：** OSplit，*Analytical Modeling and Optimal GPU Provisioning for Disaggregated LLM Inference*，[arXiv:2611.28760v1](https://arxiv.org/abs/2611.28760v1)，14 页预印本。[F3，物理 p9](https://arxiv.org/pdf/2611.28760v1#page=9)按 H100／GB300 与 prefill／decode 分成四面板，横轴 measured、纵轴 predicted，均为毫秒且使用 log-log 坐标；比较的是 **vLLM iteration duration**，不是完整请求时延、TTFT 或周期模拟器输出。实线 `y=x` 表示预测与测量相等，虚线 ±15% 是固定相对误差导线，不是置信区间；读图时先在同一面板核对单位与点的对应，再判断偏离方向。
+
+数值预测准确与配置选择正确应分开验证：[§6.3、F4／Table 4，物理 p10](https://arxiv.org/pdf/2611.28760v1#page=10)在一台 8-GPU H100 机器上比较 2 个模型 × 3 个 workload；两个 W3 情况的吞吐曲线中位误差为 25%／27%，但仍选对配置。不能将这两个数当作 F3 的 iteration 时长误差或 GB300 结论，也不能据“选对”声称所有预测都准确。需要展示校准程度时用 F3 的配对散点；需要证明决策价值时另给候选配置及所选结果。本例只提供同版原文跳转，F3／F4 均未复制，不填补原图收录缺口。
+
+<a id="sweep"></a>
+<a id="2-参数扫描横轴是输入不是测量结果"></a><!-- legacy heading -->
+## 2. 参数扫描：横轴是输入，不是测量结果
+
+**原文链接案例：** Huang 等 IEEE CAL 作者版，[F5 物理 p4](https://jongse-park.github.io/files/paper/2026-cal-cxlsim.pdf#page=4)，扫描有效交换机带宽 100 Gbps–64 Tbps，输入为 32 tokens、输出为 64 tokens。文中比较时延降幅时，各模型使用自己的模拟 100 Gbps 端点作计算参照；这不表示图中纵轴已经归一化。见[带宽证据对照](check-simulator-evidence.md)。
+
+**怎么画：** 让带宽值按数值排列，跨度大时可用标明刻度的对数轴；不同模型分别给曲线，并在图注明确固定的输入／输出 token 数及纵轴单位。计算相对降幅时另写参照端点，不能因为正文报告降幅，就把原图时延轴称作归一化轴。
+
+**误读：** 这里是模拟参数扫描，不是这些带宽的光 CXL 硬件实测。连线不证明所有中间点都被测过。
+
+<a id="distserve-joint-slo"></a>
+
+**联合达标率还是阶段 CDF（仅原文链接，未复制图、不计入原图）：** DistServe 的18页 arXiv:2401.09670v3，[F8、§6.2，物理 p10–11](https://arxiv.org/pdf/2401.09670v3#page=10)纵轴是 TTFT 与 TPOT **同时**满足 SLO 的请求比例。上排固定 SLO、扫描每 GPU 请求率；下排固定请求率、以同一个 SLO Scale 同时缩放两个时延门槛。它既不是两条独立边际 CDF，也不是分别扫描两个门槛的二维网格：画联合达标率时，应就地写明门槛如何联动。
+
+[F10(b)、§6.3，物理 p11](https://arxiv.org/pdf/2401.09670v3#page=11)才是 KV cache **传输时间**的 CDF，横轴为秒（s）；不能读成请求端到端完成时延。要定位传输环节，可回看 [F6 与 §4.3，物理 p8](https://arxiv.org/pdf/2401.09670v3#page=8)：正文说明由解码实例按需拉取 KV cache，结构箭头本身不能证明发起者或耗时。三处只对照观测对象与画法，不新增图库资产。
+
+
+<a id="distribution"></a>
+<a id="3-时延分布均值不能替代尾部"></a><!-- legacy heading -->
+## 3. 时延分布：均值不能替代尾部
+
+**原文链接案例：** DICE arXiv:2607.24221v2，[F22(a/b) 物理 p13](https://arxiv.org/pdf/2607.24221v2#page=13)。35 dB SNRbase 下 bfs 的 HG、HG+、DICE 图标签均值分别为 32.99、38.25、39.26 cycles，样本最大值为 61、79、104；正文有均值名称对调，见[已标注冲突的导读](reading-dicephy-figures.md#fixed-latency-evidence)。
+
+<a id="serverlessllm-cdf"></a>
+**请求延迟与超时边界（样本外原文链接，未收录原图）：** ServerlessLLM 的 [19页 arXiv:2401.14351v2 记录](https://arxiv.org/abs/2401.14351v2)链接 **CC BY-SA 4.0**，不是 CC BY 4.0；以下锁定该预印本，不替换为 OSDI 出版文件。[F8 与 §7.3，物理 p11](https://arxiv.org/pdf/2401.14351v2#page=11)以 OPT-6.7B 比较 GSM8K／ShareGPT 在 0.2／0.8／1.4 RPS 下的请求延迟 CDF，共六面板。横轴为延迟秒，纵轴为累计比例；各面板横轴范围不同，尾部 inset 要按自身刻度读，不能比较曲线的像素位置。固定延迟阈值读比例，或固定比例读分位延迟，都只针对对应面板的观测集合。
+
+**先检查谁进入了曲线：** 最重负载 ShareGPT 1.4 RPS 有超时，CDF 是否包含超时请求未明确，不能把曲线高度直接称为所有提交请求的成功比例。Shepherd* 共享选 GPU 的加载时间估计，却通过 preemption 而非 live migration 处理争用；相对随机调度的分布更集中，不能单独证明迁移耗时或各机制步骤的贡献。机制背景可回看 [F4，物理 p7](https://arxiv.org/pdf/2401.14351v2#page=7)，机制图不替代这个实验边界。此处依据已核对的同版图注与 §7.3 记录提供阅读指引；尚未取得可供逐图权利、完整边界和哈希审核的 PDF 字节，不复制图片、不增加原图计数。
+
+<a id="supmario-cdf"></a>
+**CDF 对读（仅原文链接，未收录图片）：** *Dissecting CXL Memory Performance at Scale: Analysis, Modeling, and Optimization*（SupMario），锁定 [arXiv:2409.14317v1 记录](https://arxiv.org/abs/2409.14317v1)与 [F3、§3.3，物理 p5](https://arxiv.org/pdf/2409.14317v1#page=5)。这是样本外预印本；不混作异名且作者列表不同的 ASPLOS 2025 正式版。版本记录的 CC BY 4.0 不替代本项目对具体图稿的入库检查：本轮正常下载精确 PDF 被 HTTP 403 拒绝，未取得字节、未完成本轮裁图与图级版权核验，因此没有内嵌图。
+
+**先问：** 给定一个时延阈值，CDF 的高度回答什么？能与 DICE F22(b) 的柱高直接比较吗？
+
+<details><summary>按观测对象与累积方向回答</summary>
+
+CDF 纵轴是时延不超过该阈值的观测比例，不是该时延区间的频数。此 v1 的实验比较四个真实 CXL 扩展器与本地 DRAM／NUMA，使用 1–32 个同驻留指针追逐线程、关闭预取，测试处于未饱和条件。MIO 可按每 N 次操作平均，阅读时须先确认一个观测代表什么；不能直接称作应用请求时延，或把曲线差异全部归因为单个控制器。
+
+DICE F22(b) 是模拟 flit 时延直方图，柱表示区间中的样本，而非累计比例。两图可比较“怎样呈现分布”，但测量对象、真机／模拟和样本聚合不同，不能按曲线位置或柱高跨论文排名。没有原始样本时，也不能把直方图或均值擅自重画成精确 CDF。
+
+</details>
+
+**怎么画：** 同一单位、样本定义与采样窗口下展示分布；若采用 CDF/CCDF，要写清累积方向、样本量与删失规则。均值、p95/p99 和样本最大值分别标识，没有原始样本不要凭均值补画分布。
+
+**误读：** 最大观测值不是上界，bc 缺 HG+ 结果不是零。接近均值不等于分布或 IPC 一致，也不能仅凭这组结果认定尾部是 IPC 差距的唯一原因。
+
+<a id="breakdown"></a>
+<a id="4-时间分解份额变化不一定是总时间变化"></a><!-- legacy heading -->
+## 4. 时间分解：份额变化不一定是总时间变化
+
+**原文链接案例：** 同一 DICE v2，[F21 物理 p12](https://arxiv.org/pdf/2607.24221v2#page=12)是宿主 gem5 的归一化运行时间分解；[F16 p11](https://arxiv.org/pdf/2607.24221v2#page=11)却是目标程序执行时间，不能共用一个“加速”结论。
+
+**怎么画：** 只堆叠同一总量中互斥、可加的部分；100% 堆叠回答份额，若还要回答快慢，就另给绝对总时间。重叠执行阶段不能未经处理直接相加，宜用时间线或单独说明重叠。
+
+**误读：** 某段占比下降可能只是其他段增大。目标周期、宿主秒数和归一化份额要分轴或分图。
+
+<a id="lotus-resource-normalization"></a>
+
+**整体速度还是每板效率（仅原文链接，未复制原图）：** [Lotus Table IV 与 Emulator baseline，物理 p10](https://people.csail.mit.edu/sanchez/papers/2026.lotus.isca.pdf#page=10)的 Multicore 行，整体模拟速率比为 `485/800≈0.61×`，按 FPGA 数归一后为 `(485/8)/(800/15)≈1.14×`。前者数的是每真实秒推进的目标周期，后者还除以板数；报告资源效率时应同时保留整体速率与资源量，不能把 1.14× 写成任务完成更快。
+
+其中 15 板是 Lotus 的容量估计，不是实测部署；约 800 kHz 是其沿用 [FireAxe F11 与 §VI-A1，物理 p10](https://people.eecs.berkeley.edu/~ysshao/assets/papers/ISCA2024-FireAxe.pdf#page=10)两板 QSFP、cycle-exact 的比较数，并乐观假设扩至任意板数仍保持该速率。F11 本身扫描接口宽度、bitstream 频率与模式；不能把这些数当目标硬件时钟、双方同场实测或直接的强扩展结果。Table IV 是表，不是新增 figure；本例不计入原图。
+
+
+<a id="ablation"></a>
+<a id="5-消融把改动和筛选条件一起交代"></a><!-- legacy heading -->
+## 5. 消融：把改动和筛选条件一起交代
+
+已有完整原图的[组件移除／逐步添加对照](experimental-selection.md#component-controls)见上方；以下 TraceRTL 仍仅链接原文。
+
+**原文链接案例：** TraceRTL HPCA 版，[F8 物理 p9](https://tutorial.xiangshan.cc/hpca26/slides/tracertl_hpca2026.pdf#page=9)比较有无错路模拟，以原执行驱动 XiangShan RTL 为参考。原文对展示子项有筛选，展示集合不能替代完整评估集合；详见[证据链练习](check-simulator-evidence.md)。
+
+**怎么画：** 用相同负载顺序配对“有／无”，保持其他设置一致；标出筛选规则与汇总范围。若多个改动一起移除，应称组合消融，或再做分项对照。
+
+**误读：** 某些展示子项获益，不能推出所有负载都获益；机制图本身也不证明消融效果。
+
+<a id="heatmap"></a>
+<a id="6-热图颜色是数值编码不是好坏的通用符号"></a><!-- legacy heading -->
+## 6. 热图：颜色是数值编码，不是好坏的通用符号
+
+**原文链接案例：** RUPlace，DAC 2025 作者版，[F5 物理 p6](https://magic3007.github.io/data/publications/PLACE_DAC2025_Chen/PLACE_DAC2025_Chen.pdf#page=6)，同一 VORTEX_S 比较工具，自己的 demand-minus-capacity 图例是蓝低、白高。版本与机制背景见[目录导读](../catalog/README.md#reading-guide-dac-2025-ruplace)。
+
+**怎么画：** 同一设计对齐空间坐标与范围；跨方案共用色标、单位、上下限并说明饱和截断。若各图单独拉伸色域，应明确写出，不能用相似颜色判断相等。
+
+**误读：** 浅色不天然代表更好；不同空间网格需先解释映射。整套工具的结果差异不能独立证明某一组件的效果。
+
+<a id="normalization"></a>
+<a id="7-归一化每个比值都需要自己的分母"></a><!-- legacy heading -->
+## 7. 归一化：每个比值都需要自己的分母
+
+**原文链接案例：** Virtuoso，22页 arXiv:2403.04635v2，[F19/F20 物理 p14](https://arxiv.org/pdf/2403.04635v2#page=14)。F19 为翻译延迟相对 Utopia 的 8 GB RestSeg；F20 为模拟交换周期相对 Radix，横轴也从 GB 改为主内存覆盖比例。
+
+**怎么画：** 图注写“量／参照”，保留无量纲比值与原始单位的区别；不同基线用分面或表格分列。若没有共同分母和可加绝对量，就不画“总节省”。
+
+**误读：** 两个百分比不能直接相加，归一化带宽也不是 GB/s。用[四栏检查表](check-baselines-across-figures.md)逐图记录对象、自变量、分母、单位和阶段。
+
+<a id="交稿前的一分钟检查"></a><!-- legacy heading -->
+## 交稿前的一分钟检查
+
+让同事只看图注回答：比较谁、固定什么、量纲是什么、参照是谁、是真机测量还是模型输出？再检查缺测、失败与零是否区分，是否报告不确定性与重复次数。没有这些证据时如实说明缺口，不能凭图形补写置信区间。上述建议不替代领域统计规范；本页不提供论文原始数据或复现实验。

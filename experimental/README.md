@@ -16,20 +16,20 @@
 
 ## F5
 
-[原文物理 p17](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=17) · [读图练习](../docs/experimental-figures.md#looppoint-f5)
+[原文物理 p17](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=17) · [读图练习](../docs/experimental-validation.md#looppoint-f5)
 
 ![LoopPoint F5 完整实验图](assets/taco-2026-looppoint-F5.png)
 
 ## F8
 
-[原文物理 p18](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18) · [读图练习](../docs/experimental-figures.md#looppoint-f8)
+[原文物理 p18](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18) · [读图练习](../docs/experimental-validation.md#looppoint-f8)
 
 ![LoopPoint F8 完整实验图](assets/taco-2026-looppoint-F8.png)
 
 <a id="pipm-f15"></a>
 ## PIPM F15：带宽敏感性
 
-[原文物理 p11](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=11) · [读图练习](../docs/experimental-figures.md#pipm-f15)
+[原文物理 p11](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=11) · [读图练习](../docs/experimental-sensitivity.md#pipm-f15)
 
 ![PIPM F15 完整带宽敏感性实验图](assets/asplos-2026-pipm-F15.png)
 
@@ -42,7 +42,7 @@ Copyright 2026 held by owner/authors；首页明确 [CC BY 4.0](https://creative
 <a id="crest-f14"></a>
 ## CREST F14：平均时延分解
 
-[原文物理 p12（印刷 p521）](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=12) · [读图练习](../docs/experimental-figures.md#crest-f14)
+[原文物理 p12（印刷 p521）](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=12) · [读图练习](../docs/experimental-components.md#crest-f14)
 
 ![CREST F14 完整平均时延分解图](assets/asplos-2026-crest-F14.png)
 
@@ -55,7 +55,7 @@ Copyright 2026 held by owner/authors；物理 p2 印刷通知为 [CC BY 4.0](htt
 <a id="crest-f15"></a>
 ## CREST F15：因素分析
 
-[原文物理 p12](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=12) · [读图练习](../docs/experimental-figures.md#crest-f15)
+[原文物理 p12](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=12) · [读图练习](../docs/experimental-components.md#crest-f15)
 
 ![CREST F15 完整因素分析双面板](assets/asplos-2026-crest-F15.png)
 
@@ -66,7 +66,7 @@ Copyright 2026 held by owner/authors；物理 p2 印刷通知为 [CC BY 4.0](htt
 <a id="fused3s-f7"></a>
 ## Fused3S F7：逐 SM 活动时间对照
 
-[原文物理 p12](https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=12) · [读图练习](../docs/experimental-figures.md#fused3s-f7)
+[原文物理 p12](https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=12) · [读图练习](../docs/experimental-components.md#fused3s-f7)
 
 ![Fused3S F7 完整双数据集、四子图对照](assets/ics-2025-fused3s-F7.png)
 
@@ -79,7 +79,7 @@ Copyright 2025 held by owner/authors；物理 p1 为 [CC BY 4.0](https://creativ
 <a id="fused3s-f8"></a>
 ## Fused3S F8：端到端性能与内核占比
 
-[原文物理 p13](https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=13) · [读图练习](../docs/experimental-figures.md#fused3s-f8)
+[原文物理 p13](https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=13) · [读图练习](../docs/experimental-components.md#fused3s-f8)
 
 ![Fused3S F8 完整四面板](assets/ics-2025-fused3s-F8.png)
 
@@ -90,7 +90,7 @@ Copyright 2025 held by owner/authors；物理 p1 为 [CC BY 4.0](https://creativ
 <a id="looppoint-f11"></a>
 ## LoopPoint F11：预测误差与模拟工作量加速
 
-[原文物理 p20](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=20) · [读图练习](../docs/experimental-figures.md#looppoint-f11)
+[原文物理 p20](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=20) · [读图练习](../docs/experimental-validation.md#looppoint-f11)
 
 ![LoopPoint F11 完整三面板](assets/taco-2026-looppoint-F11.png)
 
@@ -101,7 +101,7 @@ Copyright 2025 held by owner/authors；物理 p1 为 [CC BY 4.0](https://creativ
 <a id="looppoint-f12"></a>
 ## LoopPoint F12：模拟与硬件的 ROI 验证对照
 
-[原文物理 p20](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=20) · [读图练习](../docs/experimental-figures.md#looppoint-f12)
+[原文物理 p20](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=20) · [读图练习](../docs/experimental-validation.md#looppoint-f12)
 
 ![LoopPoint F12 完整三系列对照图](assets/taco-2026-looppoint-F12.png)
 
@@ -112,7 +112,7 @@ Copyright 2025 held by owner/authors；物理 p1 为 [CC BY 4.0](https://creativ
 <a id="pipm-f16"></a>
 ## PIPM F16：本地重映射缓存容量敏感性
 
-[原文物理 p12](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=12) · [读图练习](../docs/experimental-figures.md#pipm-f16)
+[原文物理 p12](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=12) · [读图练习](../docs/experimental-sensitivity.md#pipm-f16)
 
 ![PIPM F16 完整容量敏感性图](assets/asplos-2026-pipm-F16.png)
 
@@ -123,7 +123,7 @@ Copyright 2025 held by owner/authors；物理 p1 为 [CC BY 4.0](https://creativ
 <a id="ldc-f10"></a>
 ## LDC F10：达到目标吞吐的缓存容量
 
-[原文物理 p11](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=11) · [读图练习](../docs/experimental-figures.md#ldc-f10)
+[原文物理 p11](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=11) · [读图练习](../docs/experimental-sensitivity.md#ldc-f10)
 
 ![LDC F10 完整缓存容量与吞吐对照](assets/eurosys-2026-ldc-F10.png)
 
@@ -136,7 +136,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 <a id="hmfs-f9"></a>
 ## HMFS F9：资源规模与元数据规模
 
-[原文物理 p9](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=9) · [读图练习](../docs/experimental-figures.md#hmfs-f9)
+[原文物理 p9](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=9) · [读图练习](../docs/experimental-sensitivity.md#hmfs-f9)
 
 ![HMFS F9 完整扩展性双面板](assets/socc-2025-hmfs-F9.png)
 
@@ -149,7 +149,7 @@ Copyright 2025 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 <a id="fix-f7"></a>
 ## Fix F7：单次调用与调用链的对数时间轴
 
-[原文物理 p10](https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=10) · [读图练习](../docs/experimental-figures.md#fix-f7)
+[原文物理 p10](https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=10) · [读图练习](../docs/experimental-cost.md#fix-f7)
 
 ![Fix F7 完整单次调用和调用链对照](assets/eurosys-2026-fix-F7.png)
 
@@ -162,7 +162,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 <a id="ldc-f8"></a>
 ## LDC F8：混合读写的多指标对照
 
-[原文物理 p10](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=10) · [读图练习](../docs/experimental-figures.md#ldc-f8)
+[原文物理 p10](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=10) · [读图练习](../docs/experimental-components.md#ldc-f8)
 
 ![LDC F8 完整四面板](assets/eurosys-2026-ldc-F8.png)
 
@@ -173,7 +173,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 <a id="hmfs-f10"></a>
 ## HMFS F10：目录规模、轴范围与累加优化
 
-[原文物理 p9](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=9) · [读图练习](../docs/experimental-figures.md#hmfs-f10)
+[原文物理 p9](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=9) · [读图练习](../docs/experimental-cost.md#hmfs-f10)
 
 ![HMFS F10 完整三面板](assets/socc-2025-hmfs-F10.png)
 
@@ -184,7 +184,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 <a id="xtra-f9"></a>
 ## XTRA F9：吞吐与 P99 的条件扫描
 
-[原文物理 p11](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=11) · [读图练习](../docs/experimental-figures.md#xtra-f9)
+[原文物理 p11](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=11) · [读图练习](../docs/experimental-sensitivity.md#xtra-f9)
 
 ![XTRA F9 完整六图](assets/sosp-2026-xtra-F9.png)
 
@@ -197,7 +197,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 <a id="fix-f9"></a>
 ## Fix F9：绝对时间与逐配置 slowdown
 
-[原文物理 p12，§5.4](https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=12) · [读图练习](../docs/experimental-figures.md#fix-f9)
+[原文物理 p12，§5.4](https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=12) · [读图练习](../docs/experimental-sensitivity.md#fix-f9)
 
 ![Fix F9 完整双面板：B+ 树扇出扫描的执行时间与相对 Fixpoint 的 slowdown](assets/eurosys-2026-fix-F9.png)
 
@@ -210,7 +210,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 <a id="vcxlgen-f13"></a>
 ## vCXLGen F13：时延分桶中的累积周期
 
-[原文物理 p14，§9.5](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=14) · [读图练习](../docs/experimental-figures.md#vcxlgen-f13)
+[原文物理 p14，§9.5](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=14) · [读图练习](../docs/experimental-components.md#vcxlgen-f13)
 
 ![vCXLGen F13 完整原图：时延分桶、读写类型和三协议的归一化累积周期](assets/asplos-2026-vcxlgen-F13.png)
 
@@ -223,7 +223,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 <a id="assassyn-f17"></a>
 ## Assassyn F17：设计收益与面积成本
 
-[原文物理 p12，§7 Q6](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=12) · [读图练习](../docs/experimental-figures.md#assassyn-f17)
+[原文物理 p12，§7 Q6](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=12) · [读图练习](../docs/experimental-cost.md#assassyn-f17)
 
 ![Assassyn F17 完整双面板：CPU 配置性能与顺序／组合逻辑面积组成](assets/isca-2025-assassyn-F17.png)
 
@@ -236,7 +236,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 <a id="redon-f11"></a>
 ## ReDON F11：参数共享与准确率的双轴对照
 
-[原文物理 p12](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=12) · [读图练习](../docs/experimental-figures.md#redon-f11)
+[原文物理 p12](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=12) · [读图练习](../docs/experimental-cost.md#redon-f11)
 
 ![ReDON F11 完整分组双轴图](assets/todaes-2026-redon-F11.png)
 
@@ -249,7 +249,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 <a id="fix-f8"></a>
 ## Fix F8：时间分解与不完整比较范围
 
-[原文物理 p12](https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=12) · [读法](../docs/experimental-figures.md#fix-f8)
+[原文物理 p12](https://raw.githubusercontent.com/yhdengh/yhdengh.github.io/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=12) · [读法](../docs/experimental-components.md#fix-f8)
 
 ![Fix F8 完整双面板](assets/eurosys-2026-fix-F8.png)
 
@@ -262,7 +262,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 <a id="looppoint-f3"></a>
 ## LoopPoint F3：IPC 全程与区域放大
 
-[原文物理 p8](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=8) · [读法](../docs/experimental-figures.md#looppoint-f3)
+[原文物理 p8](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=8) · [读法](../docs/experimental-time.md#looppoint-f3)
 
 ![LoopPoint F3 完整双图](assets/taco-2026-looppoint-F3.png)
 
@@ -277,7 +277,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 
 署名：Gangqi Huang、Heiner Litz、Yuanchao Xu。*PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory*，ASPLOS 2026，DOI [10.1145/3779212.3790203](https://doi.org/10.1145/3779212.3790203)。沿用上方 PIPM 的精确 16 页作者 Git 稿，源 SHA-256 `890b258e08f6fca92c656e0180d9f2a7ab93bc5c9818b33fcb51cd5bf4055853`；未替换版本。
 
-[原文物理 p11、§5.3.2](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=11) · [读法](../docs/experimental-figures.md#pipm-f13)
+[原文物理 p11、§5.3.2](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=11) · [读法](../docs/experimental-components.md#pipm-f13)
 
 ![PIPM F13 完整图：每主机本地内存占用比例，区分页级分配和缓存行迁移](assets/asplos-2026-pipm-F13.png)
 
@@ -290,7 +290,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 
 署名：Jian Weng、Boyang Han、Derui Gao、Ruijie Gao、Wanning Zhang、An Zhong、Ceyu Xu、Jihao Xin、Yangzhixin Luo、Lisa Wu Wills、Marco Canini。*Assassyn: A Unified Abstraction for Architectural Simulation and Implementation*，ISCA 2025，DOI [10.1145/3695053.3731004](https://doi.org/10.1145/3695053.3731004)。与本页 F17 使用同一 16 页作者固定 Git 稿；源 SHA-256 `25f4c9c011703b3bcb557a231860bedb3d9aa4c930fbe0530c7df598e0a66ee2`。
 
-[原文物理 p11、§7 Q5](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=11) · [读法](../docs/experimental-figures.md#assassyn-f16)
+[原文物理 p11、§7 Q5](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=11) · [读法](../docs/experimental-cost.md#assassyn-f16)
 
 ![Assassyn F16：CPU 与 HLS 两面板的模拟吞吐率](assets/isca-2025-assassyn-F16.png)
 
@@ -303,7 +303,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 
 署名：Anatole Lefort、Julian Pritzi、Nicolò Carpentieri、David Schall、Simon Dittrich、Soham Chakraborty、Nicolai Oswald、Pramod Bhatotia。*vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures*，ASPLOS 2026，DOI [10.1145/3779212.3790245](https://doi.org/10.1145/3779212.3790245)。与 F13 同一 20 页作者固定 Git 稿，源 SHA-256 `7b94d57e9f5e67e92cf3acf554c45b77e9877838ada07aeaad484acf32228113`。
 
-[原文物理 p14](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=14) · [读法](../docs/experimental-figures.md#vcxlgen-f12)
+[原文物理 p14](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=14) · [读法](../docs/experimental-sensitivity.md#vcxlgen-f12)
 
 ![vCXLGen F12：三套基准的均值和两个应用的归一化运行时间](assets/asplos-2026-vcxlgen-F12.png)
 
@@ -316,7 +316,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 
 署名：Anatole Lefort、Julian Pritzi、Nicolò Carpentieri、David Schall、Simon Dittrich、Soham Chakraborty、Nicolai Oswald、Pramod Bhatotia。*vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures*，ASPLOS 2026，DOI [10.1145/3779212.3790245](https://doi.org/10.1145/3779212.3790245)。沿用 F12/F13 的 20 页作者固定 Git 稿；源 SHA-256 `7b94d57e9f5e67e92cf3acf554c45b77e9877838ada07aeaad484acf32228113`。
 
-[原文物理 p13、§9.4（从 p12 开始）](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=13) · [读法](../docs/experimental-figures.md#vcxlgen-f11)
+[原文物理 p13、§9.4（从 p12 开始）](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=13) · [读法](../docs/experimental-cost.md#vcxlgen-f11)
 
 ![vCXLGen F11 完整图：大型与中型模型的验证内存和时间，含 OOM 与估计标记](assets/asplos-2026-vcxlgen-F11.png)
 
@@ -335,7 +335,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 
 修改：完整裁出图形，保留三根柱、误差条、全部坐标和系统名称，去除图注与正文；360 dpi 栅格化，未重绘或改色。裁框及图片哈希见 [逐图清单](figures.json)。
 
-[原文物理 p13](https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=13) · [读图卡](../docs/experimental-figures.md#fix-f10)
+[原文物理 p13](https://github.com/yhdengh/yhdengh.github.io/blob/a9ee71a85c58eb48c635725d2128188649144872/files/eurosys26.pdf#page=13) · [读图卡](../docs/experimental-cost.md#fix-f10)
 
 ![Fix F10 完整实验原图](assets/eurosys-2026-fix-F10.png)
 
@@ -350,7 +350,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 
 修改：完整三面板裁出，保留坐标、单位、图例与标签，排除邻近 F11、图注和正文；432 dpi 栅格化，未重绘或改色。裁框与图片 SHA 见 [逐图清单](figures.json)。
 
-[原文物理 p12](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=12) · [读图卡](../docs/experimental-figures.md#xtra-f10)
+[原文物理 p12](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=12) · [读图卡](../docs/experimental-sensitivity.md#xtra-f10)
 
 ![XTRA F10 完整实验原图](assets/sosp-2026-xtra-F10.png)
 
@@ -365,7 +365,7 @@ Copyright 2026 owner/authors；首页印刷 [CC BY 4.0](https://creativecommons.
 
 修改：完整保留上下两面板、双轴、图例、全部层标签与蓝色标记，排除 F10、图注和正文；432 dpi 栅格化，未重绘或改色。裁框及图片哈希见[清单](figures.json)。
 
-[原文物理 p11](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=11) · [读图卡](../docs/experimental-figures.md#redon-f9)
+[原文物理 p11](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=11) · [读图卡](../docs/experimental-cost.md#redon-f9)
 
 ![ReDON F9 完整实验图](assets/todaes-2026-redon-F9.png)
 
@@ -380,7 +380,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![HMFS F2 完整原图](assets/socc-2025-hmfs-F2.png)
 
-[读图卡](../docs/experimental-figures.md#hmfs-f2) · [原文物理 p3](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=3)
+[读图卡](../docs/experimental-components.md#hmfs-f2) · [原文物理 p3](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=3)
 
 <a id="fused3s-f5"></a>
 ## Fused3S F5：单图输入下的 kernel 策略比较
@@ -393,7 +393,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![Fused3S F5 完整原图](assets/ics-2025-fused3s-F5.png)
 
-[读图卡](../docs/experimental-figures.md#fused3s-f5) · [原文物理 p11](https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=11)
+[读图卡](../docs/experimental-sensitivity.md#fused3s-f5) · [原文物理 p11](https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=11)
 
 <a id="hmfs-f12"></a>
 ## HMFS F12：按 rename 路径区分结果
@@ -406,7 +406,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![HMFS F12 完整实验原图](assets/socc-2025-hmfs-F12.png)
 
-[读图卡](../docs/experimental-figures.md#hmfs-f12) · [原文物理 p10](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=10)
+[读图卡](../docs/experimental-sensitivity.md#hmfs-f12) · [原文物理 p10](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=10)
 
 <a id="xtra-f11"></a>
 ## XTRA F11：固定数据规模下的 HCC 容量限制
@@ -419,7 +419,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 修改：完整三面板裁出，保留坐标、单位、图例与标签，排除邻近 F10、图注和正文；432 dpi 栅格化，未重绘或改色。裁框与图片 SHA 见 [逐图清单](figures.json)。
 
-[原文物理 p12](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=12) · [读图卡](../docs/experimental-figures.md#xtra-f11)
+[原文物理 p12](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=12) · [读图卡](../docs/experimental-sensitivity.md#xtra-f11)
 
 ![XTRA F11 完整实验原图](assets/sosp-2026-xtra-F11.png)
 
@@ -431,7 +431,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 本轮核验 F12 物理 p11、图注、§8.2/§8.3 与最终裁图，未见该图第三方信用或授权例外；比较 FORD／Motor 不等于复制其原图。360 dpi 裁出完整六面板、两组图例、单位与标签，排除相邻 F11/F13、主图注和正文；未重绘、改色或上传 PDF，未复现实验。图片哈希、尺寸及裁框见[逐图清单](figures.json)。
 
-[原文物理 p11](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=11) · [图卡](../docs/experimental-figures.md#crest-f12)
+[原文物理 p11](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=11) · [图卡](../docs/experimental-sensitivity.md#crest-f12)
 
 ![CREST F12 完整平均时延与 P50 六面板](assets/asplos-2026-crest-F12.png)
 
@@ -443,7 +443,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 核对 F13 物理 p11、图注与 §8.3 Exp#3，无本图第三方信用或许可例外。360 dpi 裁切完整两面板，保留图例、坐标、单位、面板标签和误差线，排除相邻 F12、主图注及正文；无重绘或改色。未从已检查正文确认误差线定义，不据此声称置信区间或重复次数。未复现实验，不上传 PDF。哈希和裁框见[清单](figures.json)。
 
-[原文物理 p11](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=11) · [图卡](../docs/experimental-figures.md#crest-f13)
+[原文物理 p11](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=11) · [图卡](../docs/experimental-sensitivity.md#crest-f13)
 
 ![CREST F13：P99 和 P99.9 两面板](assets/asplos-2026-crest-F13.png)
 
@@ -455,7 +455,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 核验 F14 物理 p13、§5.7（p12）和 §2.2（p3），未见本图第三方信用或许可例外。576 dpi 裁切完整两面板，保留各自图例、坐标、单位与面板标题；排除主图注、邻图与正文，未重绘改色，未上传 PDF 或复现实验。精确源与图片哈希、尺寸、裁框见[逐图清单](figures.json)。
 
-[原文 p13](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=13) · [图卡](../docs/experimental-figures.md#ldc-f14)
+[原文 p13](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=13) · [图卡](../docs/experimental-sensitivity.md#ldc-f14)
 
 ![LDC F14：原型吞吐与模拟缓存相似度完整两面板](assets/eurosys-2026-ldc-F14.png)
 
@@ -470,7 +470,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 修改：完整保留四组曲线、两种设置、所有坐标、图例和探测器标注；排除 F3、图注与正文，432 dpi 裁切栅格化，不重绘、不改色。裁框及 PNG 哈希见[清单](figures.json)。
 
-[原文物理 p6](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=6) · [读图卡](../docs/experimental-figures.md#redon-f4)
+[原文物理 p6](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=6) · [读图卡](../docs/experimental-validation.md#redon-f4)
 
 ![ReDON F4 完整实验图](assets/todaes-2026-redon-F4.png)
 
@@ -485,7 +485,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 修改：完整保留工作负载、Avg.、两套图例、纵轴、1.0 基线与六种配置；排除 F5、图注和正文，360 dpi 裁切栅格化，不重绘、不改色。裁框及 PNG 哈希见[清单](figures.json)。
 
-[原文物理 p4](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=4) · [读图卡](../docs/experimental-figures.md#pipm-f4)
+[原文物理 p4](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=4) · [读图卡](../docs/experimental-components.md#pipm-f4)
 
 ![PIPM F4 完整实验图](assets/asplos-2026-pipm-F4.png)
 
@@ -500,7 +500,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 修改：完整保留三个面板、共享图例、坐标及全部曲线标记；排除 F12、图注和正文，432 dpi 裁切栅格化，不重绘、不改色。裁框及 PNG 哈希见[清单](figures.json)。
 
-[原文物理 p10](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=10) · [读图卡](../docs/experimental-figures.md#hmfs-f11)
+[原文物理 p10](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=10) · [读图卡](../docs/experimental-sensitivity.md#hmfs-f11)
 
 ![HMFS F11 完整实验图](assets/socc-2025-hmfs-F11.png)
 
@@ -515,7 +515,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 修改：完整保留两面板、绝对行数、相对百分比、纹理、分类与所有标签；排除邻近表格、图注与正文，432 dpi 栅格化，不重绘、不改色。裁框及 PNG 哈希见[清单](figures.json)。
 
-[原文物理 p9](https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=9) · [读图卡](../docs/experimental-figures.md#assassyn-f11)
+[原文物理 p9](https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=9) · [读图卡](../docs/experimental-cost.md#assassyn-f11)
 
 ![Assassyn F11 完整实验图](assets/isca-2025-assassyn-F11.png)
 
@@ -530,7 +530,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![LDC F9：3 与 5 副本在每副本缓存固定为数据集 20% 时的吞吐](assets/eurosys-2026-ldc-F9.png)
 
-[原文物理 p11／§5.3.1](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=11) · [读法](../docs/experimental-figures.md#ldc-f9)。修改：完整 F9 以 576 dpi 裁切栅格化，保留坐标、图例、四根柱和比值标注，排除图注、邻图 F10 和正文；不重绘、不改色。PNG SHA-256 `d6b032b9b3938fa1cfe4f2aca061521ed416a6181c5142d1392787d5df47f65b`。
+[原文物理 p11／§5.3.1](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=11) · [读法](../docs/experimental-sensitivity.md#ldc-f9)。修改：完整 F9 以 576 dpi 裁切栅格化，保留坐标、图例、四根柱和比值标注，排除图注、邻图 F10 和正文；不重绘、不改色。PNG SHA-256 `d6b032b9b3938fa1cfe4f2aca061521ed416a6181c5142d1392787d5df47f65b`。
 
 <a id="hmfs-f8"></a>
 ## HMFS：F8 同单位不等于同一系统边界
@@ -543,7 +543,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![HMFS F8：单客户端六种元数据操作的平均延迟](assets/socc-2025-hmfs-F8.png)
 
-[原文物理 p9／§5.3](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=9) · [读法](../docs/experimental-figures.md#hmfs-f8)。修改：完整 F8 以 432 dpi 裁切栅格化，保留五项图例、六组操作、坐标和原图上沿截断的柱；排除图注、相邻图及正文，不重绘、不改色。PNG SHA-256 `314f2b17860f63ae215c11341487542d1b79269f9c9124eadd87dcf9efca1575`。
+[原文物理 p9／§5.3](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=9) · [读法](../docs/experimental-cost.md#hmfs-f8)。修改：完整 F8 以 432 dpi 裁切栅格化，保留五项图例、六组操作、坐标和原图上沿截断的柱；排除图注、相邻图及正文，不重绘、不改色。PNG SHA-256 `314f2b17860f63ae215c11341487542d1b79269f9c9124eadd87dcf9efca1575`。
 
 <a id="redon-f8"></a>
 ## ReDON：F8 训练与测试准确率须并列
@@ -556,7 +556,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![ReDON F8：相位与强度自调制候选函数的训练及测试准确率](assets/todaes-2026-redon-F8.png)
 
-[原文物理 p10／§4.2.2](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=10) · [读法](../docs/experimental-figures.md#redon-f8)。修改：完整 F8 以 432 dpi 裁切栅格化，保留两面板、函数标签、复杂度箭头、突出显示、全部坐标和图例；排除图注及正文，不重绘、不改色。PNG SHA-256 `45bc753586bd667eb73f410d62a5b40a45e4690c0b37ed6039949da3ee35adbe`。
+[原文物理 p10／§4.2.2](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=10) · [读法](../docs/experimental-cost.md#redon-f8)。修改：完整 F8 以 432 dpi 裁切栅格化，保留两面板、函数标签、复杂度箭头、突出显示、全部坐标和图例；排除图注及正文，不重绘、不改色。PNG SHA-256 `45bc753586bd667eb73f410d62a5b40a45e4690c0b37ed6039949da3ee35adbe`。
 
 <a id="assassyn-f15"></a>
 ## Assassyn：F15 汇总相近不等于逐项对齐
@@ -569,7 +569,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![Assassyn F15：逐工作负载 CPU IPC 与加速器相对 HLS 加速比](assets/isca-2025-assassyn-F15.png)
 
-[原文物理 p10／Q3；p11／Q5](https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=10) · [读法](../docs/experimental-figures.md#assassyn-f15)。修改：完整 F15 以 432 dpi 裁切栅格化，保留两个面板、坐标、图例、全部工作负载、几何均值及原始柱内数值；包括超过纵轴上限的 kmp 原始标注。排除图注及邻图，不重绘、不改色。PNG SHA-256 `be971355ab498c8bfad43c8a13332be783f64e0f657dcbf72e011af870a0e9f4`。
+[原文物理 p10／Q3；p11／Q5](https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=10) · [读法](../docs/experimental-validation.md#assassyn-f15)。修改：完整 F15 以 432 dpi 裁切栅格化，保留两个面板、坐标、图例、全部工作负载、几何均值及原始柱内数值；包括超过纵轴上限的 kmp 原始标注。排除图注及邻图，不重绘、不改色。PNG SHA-256 `be971355ab498c8bfad43c8a13332be783f64e0f657dcbf72e011af870a0e9f4`。
 
 <a id="looppoint-f9"></a>
 ## LoopPoint：F9 理论工作量缩减与实际模拟加速
@@ -582,7 +582,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![LoopPoint F9：串行及并行的实际和理论模拟加速比](assets/taco-2026-looppoint-F9.png)
 
-[原文物理 p18／§7.2](https://github.com/alenks/alenks.github.io/blob/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18) · [读法](../docs/experimental-figures.md#looppoint-f9)。修改：完整 F9 以 576 dpi 裁切栅格化，保留四项图例、对数坐标、所有工作负载及 geomean；排除图注、F8/F10 和正文，不重绘、不改色。PNG SHA-256 `2a70b62642311d9b0d4eb099498a0350d67fd2f49b4bacbd8ae4a8ed707f3ec3`。
+[原文物理 p18／§7.2](https://github.com/alenks/alenks.github.io/blob/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18) · [读法](../docs/experimental-validation.md#looppoint-f9)。修改：完整 F9 以 576 dpi 裁切栅格化，保留四项图例、对数坐标、所有工作负载及 geomean；排除图注、F8/F10 和正文，不重绘、不改色。PNG SHA-256 `2a70b62642311d9b0d4eb099498a0350d67fd2f49b4bacbd8ae4a8ed707f3ec3`。
 
 <a id="fused3s-f6"></a>
 ## Fused3S：F6 小图批处理下的 kernel 比较
@@ -595,7 +595,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![Fused3S F6：H100 与 A30 上小图批处理的相对 kernel 加速比](assets/ics-2025-fused3s-F6.png)
 
-[原文物理 p11](https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=11) · [读法](../docs/experimental-figures.md#fused3s-f6)。修改：完整 F6 以 288 dpi 裁切栅格化，保留两个面板、共用图例、对数轴、全部输入标签、1× 基线及面板说明；排除主图注和相邻 F5，不重绘、不改色。PNG SHA-256 `2080df4759c3f4c16f88a47dc399576f345a3c3d1745d176e0488fbe1e5b780e`。
+[原文物理 p11](https://github.com/HPCRL/ICS2025-webpage/blob/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=11) · [读法](../docs/experimental-sensitivity.md#fused3s-f6)。修改：完整 F6 以 288 dpi 裁切栅格化，保留两个面板、共用图例、对数轴、全部输入标签、1× 基线及面板说明；排除主图注和相邻 F5，不重绘、不改色。PNG SHA-256 `2080df4759c3f4c16f88a47dc399576f345a3c3d1745d176e0488fbe1e5b780e`。
 
 <a id="ldc-f13"></a>
 ## LDC：F13 路由比较中的三种指标
@@ -608,7 +608,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![LDC F13：混合读写吞吐、嵌套查询时延与连接查询时间](assets/eurosys-2026-ldc-F13.png)
 
-[原文物理 p12，§5.6](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=12) · [读法](../docs/experimental-figures.md#ldc-f13)。修改：完整三面板以 576 dpi 裁切栅格化，保留共用图例、全部坐标单位与面板标题，排除主图注和正文，不重绘、不改色。PNG SHA-256 `83b73565c5fed0f3fb7d3f082536ae4427b8e914c327b7cf9570ae52b18954b1`。
+[原文物理 p12，§5.6](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=12) · [读法](../docs/experimental-cost.md#ldc-f13)。修改：完整三面板以 576 dpi 裁切栅格化，保留共用图例、全部坐标单位与面板标题，排除主图注和正文，不重绘、不改色。PNG SHA-256 `83b73565c5fed0f3fb7d3f082536ae4427b8e914c327b7cf9570ae52b18954b1`。
 
 <a id="pipm-f11"></a>
 ## PIPM：F11 本地主机内存命中率
@@ -621,7 +621,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![PIPM F11：六种方案逐工作负载的本地主机内存命中率](assets/asplos-2026-pipm-F11.png)
 
-[原文物理 p10](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=10) · [读法](../docs/experimental-figures.md#pipm-f11)。修改：完整 F11 以 288 dpi 裁切栅格化，保留六方案图例、百分比轴、全部工作负载与 Avg.，排除图注、相邻 F10/F12 和正文，不重绘、不改色。PNG SHA-256 `5b9952e35c3505edbf0521675b908c849b49dbfa23666bfc843d0aa8f3dc5e8a`。
+[原文物理 p10](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=10) · [读法](../docs/experimental-components.md#pipm-f11)。修改：完整 F11 以 288 dpi 裁切栅格化，保留六方案图例、百分比轴、全部工作负载与 Avg.，排除图注、相邻 F10/F12 和正文，不重绘、不改色。PNG SHA-256 `5b9952e35c3505edbf0521675b908c849b49dbfa23666bfc843d0aa8f3dc5e8a`。
 
 <a id="crest-f18"></a>
 ## CREST：F18 写比例与偏斜度的分面比较
@@ -634,7 +634,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![CREST F18：高低偏斜下随写比例变化的吞吐](assets/asplos-2026-crest-F18.png)
 
-[原文物理 p13，Exp#8](https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=13) · [读法](../docs/experimental-figures.md#crest-f18)。修改：完整两面板以 432 dpi 裁切栅格化，保留图例、单位、全部写比例、误差线与偏斜度标签，排除主图注、F17 和正文；不重绘、不改色。PNG SHA-256 `01af1f506f6ce8ce203e414e67952a54e785d64bbbcb39779f2fcdd940cff5eb`。
+[原文物理 p13，Exp#8](https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=13) · [读法](../docs/experimental-sensitivity.md#crest-f18)。修改：完整两面板以 432 dpi 裁切栅格化，保留图例、单位、全部写比例、误差线与偏斜度标签，排除主图注、F17 和正文；不重绘、不改色。PNG SHA-256 `01af1f506f6ce8ce203e414e67952a54e785d64bbbcb39779f2fcdd940cff5eb`。
 
 <a id="xtra-f12"></a>
 ## XTRA：F12 一致性方案的吞吐与分位时延
@@ -647,7 +647,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![XTRA F12：三种方案的吞吐柱与 P50/P99 时延标记](assets/sosp-2026-xtra-F12.png)
 
-[原文物理 p13，§5.6](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=13) · [读法](../docs/experimental-figures.md#xtra-f12)。修改：完整三面板以 504 dpi 裁切栅格化，保留双纵轴、单位、全部图例和分位数标记，排除图注和正文，不重绘、不改色。PNG SHA-256 `bea0886f0adaef13110d9c783235d8a304c18d559de682a27f891e5614cbb365`。
+[原文物理 p13，§5.6](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=13) · [读法](../docs/experimental-cost.md#xtra-f12)。修改：完整三面板以 504 dpi 裁切栅格化，保留双纵轴、单位、全部图例和分位数标记，排除图注和正文，不重绘、不改色。PNG SHA-256 `bea0886f0adaef13110d9c783235d8a304c18d559de682a27f891e5614cbb365`。
 
 <a id="redon-f10"></a>
 ## ReDON：F10 参数共享与调制频率约束
@@ -660,7 +660,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![ReDON F10：参数共享的准确率与目标 FPS 下的功耗、调制频率](assets/todaes-2026-redon-F10.png)
 
-[原文物理 p11，§4.2.4–4.2.5 延至 p13](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=11) · [读法及图注冲突](../docs/experimental-figures.md#redon-f10)。修改：完整双面板以 288 dpi 裁切栅格化，保留轴、全部图例、共享组标签及频率限制线，排除邻图、图注与正文，不重绘、不改色。PNG SHA-256 `6c9121255b5200b2e83a3ffe209018c4ec929d03ad15a59ddef9383ea1a1e844`。
+[原文物理 p11，§4.2.4–4.2.5 延至 p13](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=11) · [读法及图注冲突](../docs/experimental-cost.md#redon-f10)。修改：完整双面板以 288 dpi 裁切栅格化，保留轴、全部图例、共享组标签及频率限制线，排除邻图、图注与正文，不重绘、不改色。PNG SHA-256 `6c9121255b5200b2e83a3ffe209018c4ec929d03ad15a59ddef9383ea1a1e844`。
 
 <a id="pipm-f5"></a>
 ## PIPM：F5 有害迁移占比与执行时间不是同一指标
@@ -673,7 +673,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![PIPM F5：按工作负载比较 Nomad 与 Memtis 的有害页迁移占比](assets/asplos-2026-pipm-F5.png)
 
-[原文物理 p4，§3.2.1](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=4) · [读法](../docs/experimental-figures.md#pipm-f5)。修改：完整图以 504 dpi 裁切栅格化，保留双方案图例、百分比轴、所有工作负载及 Avg.，排除邻图、图注和正文，不重绘、不改色。PNG SHA-256 `5db0bec03c86bd749b1e49a20f823aa33f3b4a141723427e03aca91e591207b3`。
+[原文物理 p4，§3.2.1](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=4) · [读法](../docs/experimental-components.md#pipm-f5)。修改：完整图以 504 dpi 裁切栅格化，保留双方案图例、百分比轴、所有工作负载及 Avg.，排除邻图、图注和正文，不重绘、不改色。PNG SHA-256 `5db0bec03c86bd749b1e49a20f823aa33f3b4a141723427e03aca91e591207b3`。
 
 <a id="ldc-f11"></a>
 ## LDC：F11 使用 NVMe 的系统吞吐
@@ -686,7 +686,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![LDC F11：YCSB A/C 下 OrigCache 与 LDC 的绝对吞吐及组内比值](assets/eurosys-2026-ldc-F11.png)
 
-[原文物理 p11，§5.4](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=11) · [读法](../docs/experimental-figures.md#ldc-f11)。修改：整图以 504 dpi 裁切栅格化，保留两组柱、MOps/s 轴、图例和倍数注记，排除邻图、图注和正文，不重绘、不改色。PNG SHA-256 `613ecbdc49511afb23953c16e883c1495299883e8c72e0719cb1b201ec2a7941`。
+[原文物理 p11，§5.4](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=11) · [读法](../docs/experimental-cost.md#ldc-f11)。修改：整图以 504 dpi 裁切栅格化，保留两组柱、MOps/s 轴、图例和倍数注记，排除邻图、图注和正文，不重绘、不改色。PNG SHA-256 `613ecbdc49511afb23953c16e883c1495299883e8c72e0719cb1b201ec2a7941`。
 
 <a id="hmfs-f14"></a>
 ## HMFS：F14 文件名长度与公共前缀模式
@@ -699,7 +699,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![HMFS F14：文件名长度、共享前缀模式与 create/stat 吞吐](assets/socc-2025-hmfs-F14.png)
 
-[原文物理 p11，§5.8](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=11) · [读法](../docs/experimental-figures.md#hmfs-f14)。修改：整图以 432 dpi 裁切栅格化，保留两面板、九项图例、坐标及全部曲线，排除图注与相邻 F13，不重绘、不改色。PNG SHA-256 `2f5003c1952881c87a13618f165714af6bcd3f055b8b03f47925a263a7be12db`。
+[原文物理 p11，§5.8](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=11) · [读法](../docs/experimental-sensitivity.md#hmfs-f14)。修改：整图以 432 dpi 裁切栅格化，保留两面板、九项图例、坐标及全部曲线，排除图注与相邻 F13，不重绘、不改色。PNG SHA-256 `2f5003c1952881c87a13618f165714af6bcd3f055b8b03f47925a263a7be12db`。
 
 <a id="pipm-f12"></a>
 ## PIPM：F12 跨主机访问停顿周期
@@ -712,7 +712,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![PIPM F12：各工作负载的跨主机访问停顿周期，归一到原生基线总执行时间](assets/asplos-2026-pipm-F12.png)
 
-[原文物理 p10 图12；§5.3.1 见 p11](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=10) · [读法](../docs/experimental-figures.md#pipm-f12)。修改：整图以 432 dpi 裁切栅格化，保留全部工作负载、Avg、六方案图例与百分比轴，排除图注与正文，不重绘、不改色。PNG SHA-256 `8d26361184a292e3ba6b6de21c60ce703fb750f521de0c0f23321b9d0cb5197c`。
+[原文物理 p10 图12；§5.3.1 见 p11](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=10) · [读法](../docs/experimental-components.md#pipm-f12)。修改：整图以 432 dpi 裁切栅格化，保留全部工作负载、Avg、六方案图例与百分比轴，排除图注与正文，不重绘、不改色。PNG SHA-256 `8d26361184a292e3ba6b6de21c60ce703fb750f521de0c0f23321b9d0cb5197c`。
 
 <a id="crest-f3"></a>
 ## CREST：F3 总中止率与中止原因比例
@@ -725,7 +725,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![CREST F3：TPC-C 下总中止率和中止中由假冲突导致的比例](assets/asplos-2026-crest-F3.png)
 
-[原文物理 p4，§2.3](https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=4) · [读法](../docs/experimental-figures.md#crest-f3)。修改：整图以 432 dpi 裁切栅格化，保留两面板、全部图例、轴和条件，排除图注和正文，不重绘、不改色。PNG SHA-256 `beae86f78f0b6ec30340cfe14e92aff83f12c1222b91705298f4162b5709c7f5`。
+[原文物理 p4，§2.3](https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=4) · [读法](../docs/experimental-components.md#crest-f3)。修改：整图以 432 dpi 裁切栅格化，保留两面板、全部图例、轴和条件，排除图注和正文，不重绘、不改色。PNG SHA-256 `beae86f78f0b6ec30340cfe14e92aff83f12c1222b91705298f4162b5709c7f5`。
 
 
 <a id="xtra-f2"></a>
@@ -737,7 +737,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![XTRA F2：完整双面板、停顿时间占比和两种命中比例](assets/sosp-2026-xtra-F2.png)
 
-[原文物理 p4](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=4) · [读法](../docs/experimental-figures.md#xtra-f2)。修改：432 dpi 整图裁切栅格化，保留两面板、双轴、百分比单位、图例和面板标签，排除图注及邻图；未重绘、改色或上传 PDF。PNG 哈希、尺寸与裁框见[逐图清单](figures.json)。
+[原文物理 p4](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=4) · [读法](../docs/experimental-components.md#xtra-f2)。修改：432 dpi 整图裁切栅格化，保留两面板、双轴、百分比单位、图例和面板标签，排除图注及邻图；未重绘、改色或上传 PDF。PNG 哈希、尺寸与裁框见[逐图清单](figures.json)。
 
 
 <a id="crest-f16"></a>
@@ -749,7 +749,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![CREST F16：仓库数和 Zipf 参数扫描的完整三面板](assets/asplos-2026-crest-F16.png)
 
-[原文物理 p12](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=12) · [读法](../docs/experimental-figures.md#crest-f16)。修改：432 dpi 完整图框裁切栅格化，保留三面板、图例、轴、单位倍率及标签，排除图注、邻图与正文；未重绘、改色或上传 PDF。PNG 哈希、尺寸与裁框见[逐图清单](figures.json)。
+[原文物理 p12](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=12) · [读法](../docs/experimental-sensitivity.md#crest-f16)。修改：432 dpi 完整图框裁切栅格化，保留三面板、图例、轴、单位倍率及标签，排除图注、邻图与正文；未重绘、改色或上传 PDF。PNG 哈希、尺寸与裁框见[逐图清单](figures.json)。
 
 
 <a id="hmfs-f13"></a>
@@ -761,7 +761,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![HMFS F13 完整双面板](assets/socc-2025-hmfs-F13.png)
 
-[原文物理 p11](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=11) · [读法](../docs/experimental-figures.md#hmfs-f13)。修改：432 dpi 整图裁切栅格化，保留共享图例、两个面板、坐标、单位及所有标记，排除图注、邻图和表格；不重绘、不改色、不上传 PDF。PNG 哈希、尺寸和裁框见[逐图清单](figures.json)。
+[原文物理 p11](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=11) · [读法](../docs/experimental-sensitivity.md#hmfs-f13)。修改：432 dpi 整图裁切栅格化，保留共享图例、两个面板、坐标、单位及所有标记，排除图注、邻图和表格；不重绘、不改色、不上传 PDF。PNG 哈希、尺寸和裁框见[逐图清单](figures.json)。
 
 
 <a id="hypas-f5"></a>
@@ -773,7 +773,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![HyPAS F5：逐基准的对数秒轴运行时间比较](assets/dac-2026-hypas-F5.png)
 
-[原文物理 p6](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=6) · [读法](../docs/experimental-figures.md#hypas-f5)。修改：432 dpi 完整图框裁切栅格化；保留全部图例、基准、Average、坐标与刻度，排除图注、相邻表及 F6；未改色或重绘。图注的 7200 秒上限见读法；哈希、尺寸、裁框见[清单](figures.json)。
+[原文物理 p6](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=6) · [读法](../docs/experimental-cost.md#hypas-f5)。修改：432 dpi 完整图框裁切栅格化；保留全部图例、基准、Average、坐标与刻度，排除图注、相邻表及 F6；未改色或重绘。图注的 7200 秒上限见读法；哈希、尺寸、裁框见[清单](figures.json)。
 
 
 <a id="hypas-f6"></a>
@@ -785,7 +785,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![HyPAS F6：六组目标权重与带正负号的加权改善评分](assets/dac-2026-hypas-F6.png)
 
-[原文物理 p6](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=6) · [读法](../docs/experimental-figures.md#hypas-f6)。修改：432 dpi 完整图框裁切栅格化，保留六组标签、正负柱、零线与倍率；排除图注和邻近正文。原 F6 无独立图例，参见[同页 F5 的图例](#hypas-f5)，未拼接、补画或改色。PNG 哈希、尺寸与裁框见[清单](figures.json)。
+[原文物理 p6](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=6) · [读法](../docs/experimental-cost.md#hypas-f6)。修改：432 dpi 完整图框裁切栅格化，保留六组标签、正负柱、零线与倍率；排除图注和邻近正文。原 F6 无独立图例，参见[同页 F5 的图例](#hypas-f5)，未拼接、补画或改色。PNG 哈希、尺寸与裁框见[清单](figures.json)。
 
 
 <a id="assassyn-f13"></a>
@@ -797,7 +797,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![Assassyn F13：八个设计的 func、fifo、sm 面积组成](assets/isca-2025-assassyn-F13.png)
 
-[原文物理 p10](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=10) · [读法](../docs/experimental-figures.md#assassyn-f13)。修改：432 dpi 完整图框裁切栅格化，保留三个图例、八个设计标签及百分比轴，排除图注和相邻 F12；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
+[原文物理 p10](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=10) · [读法](../docs/experimental-cost.md#assassyn-f13)。修改：432 dpi 完整图框裁切栅格化，保留三个图例、八个设计标签及百分比轴，排除图注和相邻 F12；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
 
 
 <a id="assassyn-f12"></a>
@@ -809,7 +809,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![Assassyn F12：Handcrafted 与 HLS-generated 两面板的面积归一性能比](assets/isca-2025-assassyn-F12.png)
 
-[原文物理 p10](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=10) · [读法](../docs/experimental-figures.md#assassyn-f12)。修改：432 dpi 完整双面板裁切栅格化，保留纵轴、全部设计标签、gmean、对数刻度及越界柱的 32／20 数值；排除图注和相邻 F13，不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
+[原文物理 p10](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=10) · [读法](../docs/experimental-cost.md#assassyn-f12)。修改：432 dpi 完整双面板裁切栅格化，保留纵轴、全部设计标签、gmean、对数刻度及越界柱的 32／20 数值；排除图注和相邻 F13，不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
 
 
 <a id="vcxlgen-f15"></a>
@@ -821,7 +821,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![vCXLGen F15：YCSB-A/B 的线程数与模拟吞吐](assets/asplos-2026-vcxlgen-F15.png)
 
-[原文物理 p15](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=15) · [读法](../docs/experimental-figures.md#vcxlgen-f15)。修改：360 dpi 完整双面板裁切栅格化，保留全部图例、轴、单位与标记，排除图注及相邻 F14；不重绘、不改色。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
+[原文物理 p15](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=15) · [读法](../docs/experimental-sensitivity.md#vcxlgen-f15)。修改：360 dpi 完整双面板裁切栅格化，保留全部图例、轴、单位与标记，排除图注及相邻 F14；不重绘、不改色。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
 
 
 <a id="vcxlgen-f14"></a>
@@ -833,7 +833,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![vCXLGen F14：固定 8 线程、2 集群的 YCSB 模拟吞吐](assets/asplos-2026-vcxlgen-F14.png)
 
-[原文物理 p15](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=15) · [读法](../docs/experimental-figures.md#vcxlgen-f14)。修改：360 dpi 完整图框裁切栅格化，保留五组操作配比、三种协议图例、轴与单位，排除图注及相邻 F15；不重绘、不改色。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
+[原文物理 p15](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=15) · [读法](../docs/experimental-sensitivity.md#vcxlgen-f14)。修改：360 dpi 完整图框裁切栅格化，保留五组操作配比、三种协议图例、轴与单位，排除图注及相邻 F15；不重绘、不改色。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
 
 
 <a id="crest-f4"></a>
@@ -845,7 +845,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![CREST F4：Motor 在 TPC-C 与 SmallBank 下的阶段耗时](assets/asplos-2026-crest-F4.png)
 
-[原文物理 p5](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=5) · [读法](../docs/experimental-figures.md#crest-f4)。修改：360 dpi 完整双面板裁切栅格化，保留所有图例、轴、倍率单位及面板标签，排除图注及相邻 F5；不重绘、不改色。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
+[原文物理 p5](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=5) · [读法](../docs/experimental-components.md#crest-f4)。修改：360 dpi 完整双面板裁切栅格化，保留所有图例、轴、倍率单位及面板标签，排除图注及相邻 F5；不重绘、不改色。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
 
 
 <a id="ldc-f6"></a>
@@ -857,7 +857,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![LDC F6：两种缓存容量、三种负载的估计性能与最优冗余点](assets/eurosys-2026-ldc-F6.png)
 
-[原文物理 p8](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=8) · [读法](../docs/experimental-figures.md#ldc-f6)。修改：432 dpi 完整六面板裁切栅格化，保留负载名、容量、坐标与虚线最优点，排除图注和正文；不重绘、不改色。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
+[原文物理 p8](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=8) · [读法](../docs/experimental-sensitivity.md#ldc-f6)。修改：432 dpi 完整六面板裁切栅格化，保留负载名、容量、坐标与虚线最优点，排除图注和正文；不重绘、不改色。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
 
 
 <a id="hmfs-f15"></a>
@@ -869,7 +869,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![HMFS F15：三类合成操作组合下五系统的总吞吐](assets/socc-2025-hmfs-F15.png)
 
-[原文物理 p12](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=12) · [读法](../docs/experimental-figures.md#hmfs-f15)。修改：432 dpi 完整图裁切栅格化，保留全部五系统图例、三组负载、坐标和单位；图注、相邻 Table 5 与正文不在裁图内。不重绘、不改色。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
+[原文物理 p12](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=12) · [读法](../docs/experimental-sensitivity.md#hmfs-f15)。修改：432 dpi 完整图裁切栅格化，保留全部五系统图例、三组负载、坐标和单位；图注、相邻 Table 5 与正文不在裁图内。不重绘、不改色。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
 
 
 <a id="redon-f3"></a>
@@ -881,7 +881,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![ReDON F3：四类输入编码与训练测试准确率](assets/todaes-2026-redon-F3.png)
 
-[原文物理 p6](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=6) · [读法](../docs/experimental-figures.md#redon-f3)。修改：432 dpi 完整图裁切栅格化，保留上方四幅编码示意、全部柱、数值、图例和轴；排除主图注及相邻 F4。不重绘、不改色；未改正图注与图面选择名称的冲突。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
+[原文物理 p6](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=6) · [读法](../docs/experimental-components.md#redon-f3)。修改：432 dpi 完整图裁切栅格化，保留上方四幅编码示意、全部柱、数值、图例和轴；排除主图注及相邻 F4。不重绘、不改色；未改正图注与图面选择名称的冲突。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
 
 
 <a id="looppoint-f6"></a>
@@ -893,7 +893,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![LoopPoint F6：NPB 两种配置的绝对运行时间预测误差](assets/taco-2026-looppoint-F6.png)
 
-[原文物理 p17](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=17) · [读法](../docs/experimental-figures.md#looppoint-f6)。修改：432 dpi 完整图裁切栅格化，保留 8/16 cores 图例、全部基准、geomean 和百分比轴；排除图注及相邻 F5/F7。不重绘、不改色，保留图例与正文的配置措辞。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
+[原文物理 p17](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=17) · [读法](../docs/experimental-validation.md#looppoint-f6)。修改：432 dpi 完整图裁切栅格化，保留 8/16 cores 图例、全部基准、geomean 和百分比轴；排除图注及相邻 F5/F7。不重绘、不改色，保留图例与正文的配置措辞。裁框、尺寸和 PNG 哈希见[清单](figures.json)。源 PDF 不发布。
 
 
 <a id="ldc-f3"></a>
@@ -905,7 +905,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![LDC F3：随机与按键路由的缓存相似度和 miss rate](assets/eurosys-2026-ldc-F3.png)
 
-[原文物理 p4](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=4) · [读法](../docs/experimental-figures.md#ldc-f3)。修改：432 dpi 完整图裁切，保留两个面板、两组图例、横轴标签、各自纵轴及显式 0；排除图注和相邻 F2。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
+[原文物理 p4](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=4) · [读法](../docs/experimental-components.md#ldc-f3)。修改：432 dpi 完整图裁切，保留两个面板、两组图例、横轴标签、各自纵轴及显式 0；排除图注和相邻 F2。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
 
 
 <a id="looppoint-f1"></a>
@@ -917,7 +917,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![LoopPoint F1：四种方法的预计仿真小时数与时间参照](assets/taco-2026-looppoint-F1.png)
 
-[原文物理 p3](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=3) · [读法](../docs/experimental-figures.md#looppoint-f1)。修改：432 dpi 完整图裁切，保留四组图例、五类输入、对数轴、全部误差线及右侧小时至十年的时间参照；排除图注。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
+[原文物理 p3](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=3) · [读法](../docs/experimental-cost.md#looppoint-f1)。修改：432 dpi 完整图裁切，保留四组图例、五类输入、对数轴、全部误差线及右侧小时至十年的时间参照；排除图注。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
 
 
 <a id="ldc-f18"></a>
@@ -929,7 +929,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![LDC F18：真实 trace 的汇总统计和模拟平均时延改善散点](assets/eurosys-2026-ldc-F18.png)
 
-[原文物理 p13](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=13) · [读法](../docs/experimental-figures.md#ldc-f18)。修改：432 dpi 完整图裁切，保留表格、散点、两个面板标签、坐标轴、OrigCache 参考线、图例及数据集引用；排除图注和邻近 F19。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
+[原文物理 p13](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=13) · [读法](../docs/experimental-components.md#ldc-f18)。修改：432 dpi 完整图裁切，保留表格、散点、两个面板标签、坐标轴、OrigCache 参考线、图例及数据集引用；排除图注和邻近 F19。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
 
 
 <a id="ldc-f19"></a>
@@ -941,7 +941,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![LDC F19：OrigCache、关闭 CBA 与完整 LDC 的五个 trace 时延比较](assets/eurosys-2026-ldc-F19.png)
 
-[原文物理 p13](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=13) · [读法](../docs/experimental-figures.md#ldc-f19)。修改：432 dpi 完整图裁切，保留全部五组柱、三项图例、横轴编号和完整纵轴单位；排除图注及邻近 F18。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
+[原文物理 p13](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=13) · [读法](../docs/experimental-components.md#ldc-f19)。修改：432 dpi 完整图裁切，保留全部五组柱、三项图例、横轴编号和完整纵轴单位；排除图注及邻近 F18。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
 
 
 <a id="ldc-f2"></a>
@@ -953,7 +953,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![LDC F2：五种系统在五类 YCSB 工作负载下的缓存相似度](assets/eurosys-2026-ldc-F2.png)
 
-[原文物理 p4](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=4) · [读法](../docs/experimental-figures.md#ldc-f2)。修改：432 dpi 完整图裁切，保留五项图例、全部工作负载标签、纵轴和图注，排除邻近 F3。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
+[原文物理 p4](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=4) · [读法](../docs/experimental-components.md#ldc-f2)。修改：432 dpi 完整图裁切，保留五项图例、全部工作负载标签、纵轴和图注，排除邻近 F3。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
 
 
 <a id="hmfs-f7"></a>
@@ -965,7 +965,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![HMFS F7：六种元数据操作的峰值聚合吞吐](assets/socc-2025-hmfs-F7.png)
 
-[原文物理 p8](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=8) · [读法](../docs/experimental-figures.md#hmfs-f7)。修改：432 dpi 完整图裁切，保留五项图例、六种操作、完整纵轴与单位，排除图注和邻近正文。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
+[原文物理 p8](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=8) · [读法](../docs/experimental-cost.md#hmfs-f7)。修改：432 dpi 完整图裁切，保留五项图例、六种操作、完整纵轴与单位，排除图注和邻近正文。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
 
 
 <a id="crest-f11"></a>
@@ -977,7 +977,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![CREST F11：三种工作负载的吞吐与协调者数量曲线](assets/asplos-2026-crest-F11.png)
 
-[原文物理 p11](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=11) · [读法](../docs/experimental-figures.md#crest-f11)。修改：432 dpi 完整三面板裁切，保留共享图例、全部轴、单位与分面标签，排除图注和邻近 F12／F13。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
+[原文物理 p11](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=11) · [读法](../docs/experimental-sensitivity.md#crest-f11)。修改：432 dpi 完整三面板裁切，保留共享图例、全部轴、单位与分面标签，排除图注和邻近 F12／F13。不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布源 PDF。
 
 
 <a id="xtra-f8"></a>
@@ -989,7 +989,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![XTRA F8：三种数据集规模的吞吐及 P50/P99 时延](assets/sosp-2026-xtra-F8.png)
 
-[原文物理 p11](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=11) · [读法](../docs/experimental-figures.md#xtra-f8)。修改：432 dpi 完整三面板裁切，保留全部轴、单位、系统与分位数图例以及 KVS 时延断轴，排除图注和 F9。不重绘、不改色；裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布 PDF。
+[原文物理 p11](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=11) · [读法](../docs/experimental-sensitivity.md#xtra-f8)。修改：432 dpi 完整三面板裁切，保留全部轴、单位、系统与分位数图例以及 KVS 时延断轴，排除图注和 F9。不重绘、不改色；裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布 PDF。
 
 
 <a id="redon-f7"></a>
@@ -1001,7 +1001,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![ReDON F7：四种读出公式的训练集与测试集准确率](assets/todaes-2026-redon-F7.png)
 
-[原文物理 p9](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=9) · [读法](../docs/experimental-figures.md#redon-f7)。修改：432 dpi 完整裁切，保留四类公式、训练／测试图例、百分数标注及 50%–100% 纵轴，排除图注和正文。不重绘、不改色；裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布 PDF。
+[原文物理 p9](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=9) · [读法](../docs/experimental-sensitivity.md#redon-f7)。修改：432 dpi 完整裁切，保留四类公式、训练／测试图例、百分数标注及 50%–100% 纵轴，排除图注和正文。不重绘、不改色；裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布 PDF。
 
 
 <a id="looppoint-f7"></a>
@@ -1013,7 +1013,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![LoopPoint F7：8与16核目标配置，各有串行与并行仿真加速](assets/taco-2026-looppoint-F7.png)
 
-[原文物理 p17](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=17) · [读法](../docs/experimental-figures.md#looppoint-f7)。修改：432 dpi 完整裁切，保留双层图例、全部工作负载与 geomean 标签、对数纵轴，排除图注与邻图；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
+[原文物理 p17](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=17) · [读法](../docs/experimental-validation.md#looppoint-f7)。修改：432 dpi 完整裁切，保留双层图例、全部工作负载与 geomean 标签、对数纵轴，排除图注与邻图；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
 
 
 <a id="ldc-f12"></a>
@@ -1025,7 +1025,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![LDC F12：数据规模10M、25M、50M，OrigCache与LDC绝对吞吐](assets/eurosys-2026-ldc-F12.png)
 
-[原文物理 p11／印刷 p1391](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=11) · [读法](../docs/experimental-figures.md#ldc-f12)。修改：432 dpi 完整裁切，保留图例、两轴及单位、三组数据和倍数标注，排除图注及相邻 F11；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
+[原文物理 p11／印刷 p1391](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=11) · [读法](../docs/experimental-sensitivity.md#ldc-f12)。修改：432 dpi 完整裁切，保留图例、两轴及单位、三组数据和倍数标注，排除图注及相邻 F11；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
 
 
 <a id="pipm-f14"></a>
@@ -1037,7 +1037,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![PIPM F14：50ns与100ns链路延迟下相对Native CXL-DSM的IPC](assets/asplos-2026-pipm-F14.png)
 
-[原文物理 p11](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=11) · [读法](../docs/experimental-figures.md#pipm-f14)。修改：432 dpi 完整裁切，保留两条件图例、全部工作负载和 Avg.、归一化纵轴，排除图注、正文及相邻 F15；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
+[原文物理 p11](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=11) · [读法](../docs/experimental-sensitivity.md#pipm-f14)。修改：432 dpi 完整裁切，保留两条件图例、全部工作负载和 Avg.、归一化纵轴，排除图注、正文及相邻 F15；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
 
 
 <a id="crest-f2"></a>
@@ -1049,7 +1049,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![CREST F2：FORD和Motor在TPC-C与SmallBank争用扫描下的吞吐](assets/asplos-2026-crest-F2.png)
 
-[原文物理 p4／印刷 p513](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=4) · [读法](../docs/experimental-figures.md#crest-f2)。修改：432 dpi 完整双面板裁切，保留各自图例、全部轴与刻度、面板名，排除图注及相邻 F3；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
+[原文物理 p4／印刷 p513](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=4) · [读法](../docs/experimental-sensitivity.md#crest-f2)。修改：432 dpi 完整双面板裁切，保留各自图例、全部轴与刻度、面板名，排除图注及相邻 F3；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
 
 
 <a id="ldc-f7"></a>
@@ -1061,7 +1061,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![LDC F7：均匀、Zipf与热点只读负载的CSF及吞吐完整四子图](assets/eurosys-2026-ldc-F7.png)
 
-[原文物理 p10／印刷 p1390](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=10) · [读法](../docs/experimental-figures.md#ldc-f7)。修改：432 dpi 完整裁切，保留四子图、全部图例、坐标、单位、组名及倍数标注，排除图注和相邻 F8；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
+[原文物理 p10／印刷 p1390](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=10) · [读法](../docs/experimental-sensitivity.md#ldc-f7)。修改：432 dpi 完整裁切，保留四子图、全部图例、坐标、单位、组名及倍数标注，排除图注和相邻 F8；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
 
 
 <a id="xtra-f1"></a>
@@ -1073,7 +1073,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![XTRA F1：Tigon两种扫描的吞吐与P99双轴完整图](assets/sosp-2026-xtra-F1.png)
 
-[原文物理 p4／印刷 p272](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=4) · [读法](../docs/experimental-figures.md#xtra-f1)。修改：432 dpi 完整双面板裁切，保留共享图例、左右轴、单位、全部刻度与面板名，排除图注及相邻 F2；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
+[原文物理 p4／印刷 p272](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=4) · [读法](../docs/experimental-sensitivity.md#xtra-f1)。修改：432 dpi 完整双面板裁切，保留共享图例、左右轴、单位、全部刻度与面板名，排除图注及相邻 F2；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
 
 
 <a id="pipm-f10"></a>
@@ -1085,7 +1085,7 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![PIPM F10：八种方案的归一化性能，含消融与Local-only上界](assets/asplos-2026-pipm-F10.png)
 
-[原文物理 p10](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=10) · [读法](../docs/experimental-figures.md#pipm-f10)。修改：432 dpi 完整裁切，保留八项图例、全部工作负载及 Avg.、归一化轴，排除图注与相邻 F11；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
+[原文物理 p10](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=10) · [读法](../docs/experimental-sensitivity.md#pipm-f10)。修改：432 dpi 完整裁切，保留八项图例、全部工作负载及 Avg.、归一化轴，排除图注与相邻 F11；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
 
 
 <a id="looppoint-f10"></a>
@@ -1097,4 +1097,4 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 ![LoopPoint F10：LoopPoint与BarrierPoint的串行和并行理论加速](assets/taco-2026-looppoint-F10.png)
 
-[原文物理 p18](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18) · [读法](../docs/experimental-figures.md#looppoint-f10)。修改：432 dpi 完整裁切，保留两层图例、全部工作负载与 geomean 标签、对数纵轴，排除图注与相邻图；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
+[原文物理 p18](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18) · [读法](../docs/experimental-validation.md#looppoint-f10)。修改：432 dpi 完整裁切，保留两层图例、全部工作负载与 geomean 标签、对数纵轴，排除图注与相邻图；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。

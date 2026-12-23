@@ -14,17 +14,17 @@ F2（物理p5）区间选择与模拟流程 → F4（物理p13）ROIperf真机�
 
 版本与许可：[精确作者Git文件](https://github.com/alenks/alenks.github.io/blob/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf)，25页TACO扩展稿，首页明确 CC BY 4.0、DOI 10.1145/3799430。源PDF SHA-256：`3fd534206680a9e1772b708d84bf5e5b2b66e1902150cd1fa9a340eb9e9e36bc`；Git blob：`571fa9ff4d9abcd7455bc3fd79555f1ed1fe4a24`。首页、图页、图注及最终裁图已目视核对，未发现这两图的第三方署名或许可例外；PDF不随库分发。
 
-实验原图对读：[F7：目标 8／16 核与串／并行模拟加速](../../docs/experimental-figures.md#looppoint-f7) · [F6：各配置的预测误差](../../docs/experimental-figures.md#looppoint-f6)。加速的分母是各自完整仿真，不是目标硬件扩展收益。
+实验原图对读：[F7：目标 8／16 核与串／并行模拟加速](../../docs/experimental-validation.md#looppoint-f7) · [F6：各配置的预测误差](../../docs/experimental-validation.md#looppoint-f6)。加速的分母是各自完整仿真，不是目标硬件扩展收益。
 
-实验原图：[F10：ref 输入的理论采样加速与适用性边界](../../docs/experimental-figures.md#looppoint-f10)；与 [F9：train 输入的理论／实际对照](../../docs/experimental-figures.md#looppoint-f9) 区分输入和等待策略，不拼成共同实测序列。
+实验原图：[F10：ref 输入的理论采样加速与适用性边界](../../docs/experimental-validation.md#looppoint-f10)；与 [F9：train 输入的理论／实际对照](../../docs/experimental-validation.md#looppoint-f9) 区分输入和等待策略，不拼成共同实测序列。
 
 ## 图号导航
 
 [F2](#f2) · [F4](#f4)
 
-实验对读：[F6：不同线程配置分别 profiling 后的预测误差](../../docs/experimental-figures.md#looppoint-f6)，不是同一批代表区间跨线程数迁移的验证。
+实验对读：[F6：不同线程配置分别 profiling 后的预测误差](../../docs/experimental-validation.md#looppoint-f6)，不是同一批代表区间跨线程数迁移的验证。
 
-实验对读：[F1：100 KIPS 与无限仿真资源假设下的预计周转时间](../../docs/experimental-figures.md#looppoint-f1)，不是有限机器上的实测耗时。
+实验对读：[F1：100 KIPS 与无限仿真资源假设下的预计周转时间](../../docs/experimental-cost.md#looppoint-f1)，不是有限机器上的实测耗时。
 
 ## F2
 

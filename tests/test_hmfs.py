@@ -1,5 +1,6 @@
 import json, unittest
 from pathlib import Path
+from scripts.build_experimental_navigation import combined_text, routes
 R=Path(__file__).resolve().parents[1]
 class HMFSTests(unittest.TestCase):
  def test_source_scope_and_pages(self):
@@ -20,11 +21,11 @@ class HMFSTests(unittest.TestCase):
   scope=json.loads((R/'gallery/scope.json').read_text())
   self.assertIn({'paper_id':pid,'fixed_100_sample':False,'figure_numbers':[1,3,5,6]},scope['supplemental_papers'])
  def test_create_and_readdir_paths_are_distinct(self):
-  exp=(R/'docs/experimental-figures.md').read_text().split('<a id="hmfs-f2"></a>')[1].split('<a id=')[0]
+  exp=combined_text().split('<a id="hmfs-f2"></a>')[1].split('<a id=')[0]
   self.assertNotIn('F6：更新协议',exp)
   self.assertIn('socc-2025-hmfs.md#f1',exp)
   self.assertIn('socc-2025-hmfs.md#f5',exp)
   self.assertIn('F6：readdir',exp)
   page=(R/'gallery/papers/socc-2025-hmfs.md').read_text().split('## F5\n')[1].split('## F6\n')[0]
   self.assertIn('不是 HMFS 的测量',page)
-  self.assertIn('experimental-figures.md#hmfs-f2',page)
+  self.assertIn(routes()['hmfs-f2'].removeprefix('docs/'),page)

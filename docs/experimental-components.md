@@ -1,0 +1,398 @@
+# 分解、消融与内部指标
+
+[实验图鉴总览](experimental-figures.md) · [按数据问题扫图](experimental-browse.md#browse-experiments)
+
+<a id="fused3s-f7"></a>
+<a id="原图卡均值变化小工作分配就没有改善吗"></a><!-- legacy heading -->
+## 原图卡：均值变化小，工作分配就没有改善吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#按问题选图)
+
+![Fused3S F7：Reddit 和 Pubmed 各自对照重排前后 A30 每个 SM 的 active time，保留四张子图与均值线](../experimental/assets/ics-2025-fused3s-F7.png)
+
+**Fused3S，15 页 ICS 2025 正式会议稿，F7，物理 p12。** [精确来源、署名与许可](../experimental/README.md#fused3s-f7)。这是 A30 GPU 上的逐 SM 对比，横轴为 SM Index，纵轴为 SM Active Time (ms)；正文明确观察 56 个 SM。上排 Reddit、下排 Pubmed，左为 Default，右为 Row Window Reordering。
+
+**先问：** 平均值只略微下降时，仍应看哪些柱？这能否直接给出请求 p99，或证明两个数据集一样快？
+
+<details><summary>答案与可复用画法</summary>
+
+先看每排左图偏高的 SM，再看右图各柱的差异。Reddit 图例均值为 45.174 → 44.285 ms，Pubmed 为 0.151 → 0.146 ms；这些是图内标注的逐 SM 均值，不能代替完整内核运行时间。右图柱高更接近，支持本例中工作更均衡的观察；不能仅从均值下降幅度量化全部性能收益。
+
+横轴是硬件实例编号，不是时间、请求序号或分位数。这既不是 CDF，也不是请求尾延迟测量，不能读出 p99。两排纵轴量级差异很大，须在同一数据集内对照左右，不能跨排用柱子的像素高度比较快慢。保留索引可以定位不均衡发生在哪些实例；若另按数值排序，必须注明排序并保留对应关系。
+
+</details>
+
+**机制与适用边界：** §3.2/§4.3 说明 row windows 按 TCB 数量递减排序，在预处理时让重任务较早获得调度；正文同时指出收益取决于图结构，某些图收益有限。该图是两个示例，不能代表所有工作负载。可对照[既有 F3 warp 分工原图](../gallery/papers/ics-2025-fused3s.md#f3)，但 F3 是线程块内部工作划分，F7 是跨 SM 的活动时间观测，二者层级不同。
+
+**作者脚本编号提示：** 固定提交的 [README「Reproduce Figure 6」](https://github.com/HPCForge/Fused3S/blob/65d43a9cf212d6f18d8931de8e1c66a728756d7d/README.md#L105-L110) 给的是 Reddit 重排前／后的逐 SM 示例；[同提交脚本](https://github.com/HPCForge/Fused3S/blob/65d43a9cf212d6f18d8931de8e1c66a728756d7d/scripts/baseline_comp/baseline_comp_kernel_only.py#L458-L472)将 `check_sm_active_time` 传给这两个变体。正式稿这里是 F7（p12），还包括 Pubmed，不能把两条 Reddit 示例当作四面板完整复现。这里只静态核对，未运行作者代码。
+
+<a id="fused3s-f8"></a>
+<a id="原图卡相对加速时间占比和-oom分别读什么"></a><!-- legacy heading -->
+## 原图卡：相对加速、时间占比和 OOM，分别读什么？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#按问题选图)
+
+[![Fused3S F8 完整四面板：A30/H100 端到端推理加速比和 attention 时间占比，含 OOM 与毫秒标注](../experimental/assets/ics-2025-fused3s-F8.png)](../experimental/assets/ics-2025-fused3s-F8.png)
+
+**Fused3S，15 页 ICS 2025 会议稿，F8，物理 p13，§4.4 在 p10。** [原页与逐图署名](../experimental/README.md#fused3s-f8)。图较密，点击图片查看完整分辨率。横轴先按图数据集分组，组内为 embedding dimension；(a)/(b) 是 A30，(c)/(d) 是 H100。不是请求分位数或时间序列。
+
+**先问：** (a) 柱高 2 与 (b) 点高 0.2 分别除以什么？缺失的绿色柱能否当作速度为零？
+
+<details><summary>答案与可复用画法</summary>
+
+(a)/(c) 的虚线图例指定 DF-GNN_tiling 为 1 倍参照；纵轴表示对应 GPU、数据集与维度下的端到端推理加速比，柱旁数字才是运行时间（ms）。(b)/(d) 则是该方案 attention kernel 时间除以其自身总推理时间。一个是跨方案的性能比，一个是方案内部的时间份额，不能相加或互当分母。占比降低也不自动给出绝对节省了多少毫秒。
+
+原图注明确缺柱表示 OOM（内存不足），不是零耗时、零吞吐或“最快”。评估只能在有结果且条件对应的项中比较；不要自行补零后求平均。正文描述模型包含 attention、feedforward 与 normalization，所以单个 3S 内核加速会受到其他阶段的限制；不能将内核加速倍数原样当作整模型加速。
+
+</details>
+
+**可复用建议：** 对同一横轴并列画“端到端性能”和“局部时间占比”，保持 GPU、数据集、维度与方法对应；显式编码失败原因。跨 GPU 的归一化基线各自重新定义，不能用同样的柱高推断相同绝对运行时间。该图支持本配置的比较，不是所有模型或数据集的一般保证；实验未在本项目复现。
+
+**编号与可运行范围：** 同一作者提交的 [README「Reproduce Figure 7」](https://github.com/HPCForge/Fused3S/blob/65d43a9cf212d6f18d8931de8e1c66a728756d7d/README.md#L112-L116) 指向 Graph Transformer；正式稿对应主题是本图 F8（p13），不是上一张逐 SM 的 F7。该路径属于 [Graph Transformer 子模块](https://github.com/zli96/graphtransformer/tree/1ff9bc27b32ffedab42ef1f8282b62d3630b21c9)，不能按主仓库未展开的文件列表判为缺失；这里只确认 README 的指向，未核验子模块的完整运行条件。
+
+<a id="pipm-f13"></a>
+<a id="原图卡分配了多少实际迁移了多少"></a><!-- legacy heading -->
+## 原图卡：分配了多少，实际迁移了多少？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+![PIPM F13：各工作负载的本地内存占用比例与 Avg，区分 PIPM-page 和 PIPM-line](../experimental/assets/asplos-2026-pipm-F13.png)
+
+**PIPM，16 页 ASPLOS 2026 作者稿，F13，物理 p11、§5.3.2。** [精确来源、许可与署名](../experimental/README.md#pipm-f13)。这是 §5.1 模拟评估的占用统计，不是真机测量。
+
+**先问：** 绿色 PIPM-page 与黄色 PIPM-line 的分母相同，为什么不能都叫“搬走的页”？
+
+<details><summary>区分分配与迁移，再读平均值</summary>
+
+纵轴 Local Memory Footprint Ratio 是每主机本地内存占用相对总占用的平均比例。PIPM-page 表示页级分配，PIPM-line 表示实际缓存行迁移的占用；不是迁移耗时、流量速率或累计搬运字节数。横轴是工作负载，末尾 Avg 是汇总，不是另一项工作负载。§5.3.2 报告平均 7.3% 与 5.5%，不能把这两个汇总值套给每个负载。
+
+HW-static 未画在图中不代表零：正文说明其固定映射对应每主机 25% 本地分配。回到 [PIPM F6/F7/F9 设计图卡](design-systems.md#overview)，区分映射、分配与符合条件的单条缓存行迁移；本图不展示协议事件先后，也不能直接推出性能收益。
+
+**选图：** 同一组工作负载、同一分母但不同统计对象，用相邻分组柱并明确图例；不要把两种量堆叠成总量。
+
+</details>
+
+<a id="crest-f14"></a>
+<a id="原图卡总时延与阶段构成一起读"></a><!-- legacy heading -->
+## 原图卡：总时延与阶段构成一起读
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#按问题选图)
+
+![CREST F14：高低倾斜两个面板，FORD、Motor、CREST 的 Exec、Validate、Commit、Others 平均时延堆叠](../experimental/assets/asplos-2026-crest-F14.png)
+
+**CREST，ASPLOS 2026 作者 Git 版，物理 p12（印刷 p521），F14。** [原页、署名与许可](../experimental/README.md#crest-f14)。该版包含 ACM 封面，不能使用去封面后的物理页码。§8.2 的实验平台为五机集群（三个计算节点、两个内存节点）；这里是系统实验的平均时延，不是模拟目标周期，也不是尾延迟分布。
+
+**先问：** 图中 15 表示 15 μs 吗？蓝段变矮，能否只凭这张图证明某一机制的独立收益？
+
+<details><summary>答案与可复用画法</summary>
+
+纵轴明确标注 Latency (10 us)，刻度 15 对应 150 μs；这不是 100% 堆叠。每组三根柱 F/M/C 分别为 FORD/Motor/CREST，堆叠高度给平均总时延，各色段给 Exec、Validate、Commit、Others。比较高低倾斜面板时先固定工作负载和系统，再看总高与各段的绝对差，不能只看占比。蓝段较短是阶段差异的证据，但不同系统同时有多项实现差异，不能凭此隔离某一机制的因果作用；作者的因素分析另见 [已收录 F15／Exp#5](#crest-f15)，其中 localized execution 与 parallel commits 也不能单独拆开。
+
+</details>
+
+可复用画法：需要同时回答“总共多久”和“花在哪里”时，用带绝对单位的堆叠，并给所有面板一致的图例与系统顺序。若只展示阶段占比，还须另给总量；没有分布数据就不能从均值补写 p99。机制背景见 [CREST F5/F6](../gallery/papers/asplos-2026-crest.md#f5)。
+
+<a id="crest-f15"></a>
+<a id="原图卡逐步加入机制不等于独立开关"></a><!-- legacy heading -->
+## 原图卡：逐步加入机制，不等于独立开关
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#按问题选图)
+
+![CREST F15：高低倾斜两个面板，Base、加 Cell-Level、加 Localized 与 MOTOR 的归一化吞吐量比较](../experimental/assets/asplos-2026-crest-F15.png)
+
+**CREST，18 个物理页的 ASPLOS 2026 作者 Git 版，F15，物理 p12（印刷 p521）。** [原页、署名与许可](../experimental/README.md#crest-f15)。延续 [F14 时延分解](#crest-f14)，这次问设计中哪些组合带来吞吐变化；是五机集群上的系统实验，不是仿真结果。
+
+**先问：** 深红柱一定更高吗？图注的 Base 数字与纵轴是否同一单位？`+ Localized` 能否单独证明 parallel commits 的贡献？
+
+<details><summary>答案与可复用画法</summary>
+
+低倾斜的 YCSB 中，加入 localized execution 的柱低于此前的 cell-level 配置；正文解释其额外缓存管理开销，不能只选高倾斜面板来概括所有条件。纵轴是相对各自 Base 的吞吐比；Base 柱旁数字才是绝对吞吐量，单位 KOPS，因此跨负载不能按归一化柱高排名绝对吞吐。两面板纵轴上限也不同，须读刻度而非像素高度。
+
+Exp#5 明确 localized execution 与 parallel commits 为正确性必须一起启用，故不能把它们的效果拆成两个独立因果贡献。MOTOR 是另一个系统，不是增量加入的下一步。图例与柱的排列次序并不相同，应按颜色与标签识别；保留全部图例和面板比只截某一组柱更可靠。
+
+</details>
+
+**可复用建议：** 逐步加入机制时明确依赖关系和累积配置，并同时报告退步的条件；需要独立贡献时才设计可成立的单项对照。原图误差棒完整保留，但本轮在图注和可检索正文中未定位其统计定义，不能擅称标准差或置信区间，也不能仅凭重叠判断显著性。
+
+<a id="ldc-f8"></a>
+<a id="原图卡缓存覆盖相近为什么吞吐仍不同"></a><!-- legacy heading -->
+## 原图卡：缓存覆盖相近，为什么吞吐仍不同？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#按问题选图)
+
+![LDC F8 完整四面板：覆盖率、吞吐、本地及远程命中率、读写时延](../experimental/assets/eurosys-2026-ldc-F8.png)
+
+[与 F10 对照：先辨认横轴](experimental-selection.md#parameter-or-time)。
+
+**LDC，18 页 EuroSys 2026 作者发布稿，F8，物理 p10；§5.2 延续到 p11。** [精确来源与署名](../experimental/README.md#ldc-f8)。Twig-kv 的 zipfian 混合读写实验，每副本缓存为数据集的 33.3%；比较 OrigCache、移除 tiny queue 的 LDC-no-tq 与 LDC。LDC 从缓存中划出 0.01% 给 tiny queue，主缓存因此略小，并非额外免费空间。
+
+**先问：** 在 50% 写入一组里，(a) 的两根柱接近，是否意味着 (b) 的吞吐也应一样？(d) 是否仍沿横轴扫描写入比例？
+
+<details><summary>沿相同条件逐面板核查</summary>
+
+(a) 表示缓存覆盖的数据集比例，(c) 表示访问命中率，分母不同。即使 OrigCache 与 LDC-no-tq 的覆盖接近，后者仍能利用远程缓存：(c) 的颜色区分系统，填充纹理区分 local-hit／remote-hit；两个命中部分叠加，不可只看本地部分。正文用这一路径解释为何 LDC-no-tq 的吞吐仍优于 OrigCache；这不是“覆盖相同就必然性能相同”。(b) 纵轴是 Mops/s，柱顶倍数以同一写入比例的 OrigCache 为参照，不是纵轴已经归一化。
+
+(a)–(c) 扫描 1%、5%、50% 写入，(d) 则固定 **50% 写入**，横轴改为 write／read，单位 μs。后者不是时间序列、CDF 或 p99，不能据两根时延柱补造尾部分布。Twig-kv 的异步复制及内存吸收写入也意味着较低的 write 柱不能解释成等待所有副本持久化的成本。
+
+[同一 (b) 面板的绝对量与倍数选图练习](experimental-selection.md#throughput-and-ratio)。
+
+**画法：** 用共同系统图例连接多指标，但每个面板保留自己的单位和分母；条件发生变化时像 (d) 一样另列面板，并在图注写明固定条件。可回 [LDC F4 设计图卡](design-systems.md#cache-placement) 找远程读及 tiny queue 的落点；机制路径与本实验的对照配置一起支持解释，单看一根柱不证明完整因果链。
+
+</details>
+
+<a id="vcxlgen-f13"></a>
+<a id="原图卡分了时延区间为什么还不是分布图"></a><!-- legacy heading -->
+## 原图卡：分了时延区间，为什么还不是分布图？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#按问题选图)
+
+![vCXLGen F13：三种协议的 LLC 累积周期，按时延区间和 Load／Store 堆叠](../experimental/assets/asplos-2026-vcxlgen-F13.png)
+
+[先看 F12 的目标运行时间](experimental-sensitivity.md#vcxlgen-f12)：再用下方分桶累积周期解释部分差异，二者不是同一个总量。
+
+**vCXLGen，20 页 ASPLOS 2026 作者固定 Git 稿，F13，物理 p14，§9.5。** [精确署名与许可](../experimental/README.md#vcxlgen-f13)。这是 gem5 SE 模式下的协议比较；Garnet 模拟跨主机通信，不能称为完整 PCIe 传输或实体 CXL 平台测量。
+
+**先问：** 高时延部分变高，是否说明同样比例的请求超过 450 ns？横轴的 `histogram` 是图形类型吗？
+
+<details><summary>答案与可复用画法</summary>
+
+不是。纵轴是相对 MOESI 归一化的 LLC 累积周期，不是请求数量或概率；低／中／高区间分别按图例的 <75 ns、75–450 ns、>450 ns 分类，450 ns 对应该模拟设置的名义内存往返时间。按耗费周期累计会让较慢事务贡献更多，不能由色块面积读出请求占比或 P99。`histogram` 在这里是应用名称，不是直方图；`mean` 汇总 35 个应用，另外两组是选择出的案例，不能当全部工作负载。
+
+三个图例分别回答时延类别、Load／Store、协议 O／E／X，先解码再比较同一组的总高度。**原文图注的 under/outperforms 顺序与图及正文分析不一致**：图中 fluidanimate 的 E/X 低于 O，histogram 的 E/X 高于 O；本页按柱和正文读取，不沿用那句方向判断，也不将累积周期直接换算成整程序加速。
+
+**画法：** 若要解释成本集中在哪类事务，可用这种累积量堆叠并明确参照；若要问“多少请求在某阈值内”，须另画频数或 CDF，不能只改纵轴标题。协议原因还需结合正文的状态、消息与独立分析；可回 [F4/F6 消息时序与状态分支](design-systems.md#protocol)，不能仅由堆叠柱证明某条消息是唯一原因。
+
+</details>
+
+<a id="fix-f8"></a>
+<a id="原图卡同图中的柱是否都完成了同一任务"></a><!-- legacy heading -->
+## 原图卡：同图中的柱，是否都完成了同一任务？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#按问题选图)
+
+![Fix F8：左侧单机请求批次，右侧不同系统的集群任务时间及组成；Pheromone 明示仅 map 阶段](../experimental/assets/eurosys-2026-fix-F8.png)
+
+**Fix，16 页 EuroSys 2026 作者固定会议稿，F8，物理 p12；方法见 p11。** [来源与署名](../experimental/README.md#fix-f8)。**问题／数据 → 选图：** 比较 I/O 外置与数据局部性的作用，既保留整任务时间，也分解 user、system、I/O and waiting；对无法完整测量的系统，直接标出缺失的阶段。
+
+**先问：** 灰色 Pheromone 柱可以直接与其他完整任务时间排快慢吗？没有彩色分解是否表示不等待 I/O？
+
+<details><summary>答案与比较边界</summary>
+
+不能。F8(b) 是统计 984 个 100 MiB 分片中三字符片段出现次数的任务，横轴是系统／配置，纵轴是执行秒数，不是一次运行的时间序列。Pheromone 的柱明确标为 `map phase only`；正文说明 reduce 阶段未能运行，且其组件的 CPU 活动使作者无法准确记录分解。灰柱不等于没有等待，也不能把 map-only 当作完整 map＋reduce 的端到端结果。其他配置的端到端结果平均 16 次，Pheromone 的 map 阶段平均 5 次。
+
+F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，网络存储响应时间设为 150 ms；表中的毫秒与 tasks/s 不能直接接到 (b) 的秒数。两面板用于解释相关机制，但不是同一实验的两种单位。
+
+**可复用画法：** 对缺阶段或缺分解的对照，保留醒目的文字标注并说明测量边界；不要补零、伪造堆叠或把该柱并入完整任务的排名。此图不是延迟分布，也不能从柱高单独推出某一个机制的普遍收益。
+
+</details>
+
+<a id="hmfs-f2"></a>
+<a id="原图卡hmfs-f2同一操作的延迟由什么组成"></a><!-- legacy heading -->
+## 原图卡：HMFS F2——同一操作的延迟由什么组成？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+![HMFS F2 完整三面板：create 延迟分解、文件数与文件名长度的吞吐比较](../experimental/assets/socc-2025-hmfs-F2.png)
+
+**SoCC 2025，14 页作者会议稿，F2，物理 p3，§2.3。** [精确来源、许可与裁切记录](../experimental/README.md#hmfs-f2)。这是作者在 Optane PM 与 ConnectX-5 平台上对 InfiniFS、SingularFS 的测量，不是 HMFS 自身的性能结果。
+
+**问题／数据 → 选图：**想同时看到一次 create 的总延迟与成本组成，用 (a) 的堆叠柱：预装 1.28 亿文件，纵轴为 μs，KV Store 与 Others 分割同一操作计时范围；后者包含解析、RPC、并发控制等其余开销。每根柱内部可相加，不把两套系统的柱相加。图不展示这些内部活动的执行先后或重叠，不能把色块读成串行阶段时间线，也未给出逐请求分布。
+
+保留完整 (b/c) 是为了区分两种数据：(b) 横轴文件数量，(c) 横轴文件名长度 B，纵轴均为 Op/s；它们是另行改变条件的吞吐实验，不能与 (a) 的微秒相加或直接取倒数对应。KV 占比较大也不等于删除 KV 后就能获得同等比例的端到端提速。
+
+[F1：索引与目录语义解耦的设计动机](../gallery/papers/socc-2025-hmfs.md#f1) → [F5：HMFS create 的更新机制](../gallery/papers/socc-2025-hmfs.md#f5)。F2(a) 的基线测量不等于 F5 的性能验证；另一个操作是 [F6：readdir 目录枚举](../gallery/papers/socc-2025-hmfs.md#f6) → [F10：目录枚举规模与完成时间](experimental-cost.md#hmfs-f10)。
+
+<a id="pipm-f4"></a>
+<a id="原图卡归一化的时间分解为什么不是百分比堆叠"></a><!-- legacy heading -->
+## 原图卡：归一化的时间分解，为什么不是百分比堆叠？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+![PIPM F4：完整工作负载与 Avg.，六种策略和间隔、三类分解、1.0 基线与纵轴](../experimental/assets/asplos-2026-pipm-F4.png)
+
+**PIPM，16 页 ASPLOS 2026 作者会议稿，F4，物理 p4，§3.2.2。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#pipm-f4)。这是作者用 Championship 模拟四主机 CXL-DSM、每主机单插槽 CPU 的动机实验，比较 Nomad 与 Memtis；不是 PIPM 方案的性能柱，也不是硬件实测。
+
+**问题／数据 → 选图：** 每个工作负载有两种策略、100／10／1 ms 三种迁移间隔和同一组开销时，用纹理标配置、颜色标组成。纵轴是执行时间／该负载的不迁移执行时间，1.0 表示与不迁移相同，低于 1 才是总时间减少；图中的 ms 是迁移间隔，不是纵轴单位。
+
+管理开销、页传输开销与 Others 共用这个分母，相加是该配置的总时间比值，**不是每根柱都归一到 100%**。例如 cc 组中 1 ms 柱的迁移相关部分明显增大，不能只看 Others 较低就认定总时间更短。纵轴从 0.5 起，不能按可见色块面积估计各部分的百分比。
+
+这种画法能同时保留同一负载的成本构成和相对得失，却隐藏不迁移的绝对秒数：不同负载等高不表示同样耗时，也不能从 Avg. 反推出整个任务集的总时间。这里仅比较三个已测试间隔，不据柱形推断未测间隔的最优值。
+
+[机制对读 F6/F9：PIPM 的资源边界与实际迁移事件](design-systems.md#pipm-resource-events)
+
+<a id="pipm-f11"></a>
+<a id="原图卡命中率的补集未必只有一个目的地"></a><!-- legacy heading -->
+## 原图卡：命中率的补集，未必只有一个目的地
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PIPM F11：六种方案的本地主机内存命中率](../experimental/assets/asplos-2026-pipm-F11.png)](../experimental/assets/asplos-2026-pipm-F11.png)
+
+**ASPLOS 2026，16 页作者稿，F11 物理 p10；§5.1 方法在 p9，§5.3.1 解释在 p11。** [精确来源、署名与许可](../experimental/README.md#pipm-f11)。横轴是工作负载及 Avg.，六种方案用颜色和纹理区分；纵轴是 **Local Memory Hit Rates (%)**，表示本地主机内存命中率，不是片上缓存命中率或相对某一方案的加速比。它来自周期级、基于轨迹的模拟；真机采集输入轨迹不等于图中比例是真机 CXL 测量。
+
+**数据 → 选图：** 当平均值不足以展示输入差异时，保留逐工作负载分组，再把 Avg. 单列；每个百分比针对该方案和负载的访问，图未给出跨配置相同的访问总次数。正文明确未命中可去 **CXL 内存或另一主机内存**，所以不能将 100% 减去柱高直接标为 CXL 访问比例，更不能据此推算字节流量、时延分布或整体加速比。不同方案同时改变迁移策略和实现，柱高差异不能单独归因于一个机制。
+
+[设计 F9](../gallery/papers/asplos-2026-pipm.md#f9)追踪符合条件的缓存行何时移动；[实验 F13](#pipm-f13)数的是内存占用比例。命中率与占用率的分母不同，不能互相替代。
+
+[先看 F1：内存边界与三种统计口径](design-systems.md#pipm-topology-evidence)。
+
+<a id="pipm-f5"></a>
+<a id="原图卡事件占比不等于性能损失幅度"></a><!-- legacy heading -->
+## 原图卡：事件占比不等于性能损失幅度
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PIPM F5：Nomad 与 Memtis 的有害页迁移比例](../experimental/assets/asplos-2026-pipm-F5.png)](../experimental/assets/asplos-2026-pipm-F5.png)
+
+**16 页 ASPLOS 2026 作者稿，F5 物理 p4，§3.2–3.2.1。** [精确版本、署名与许可](../experimental/README.md#pipm-f5)。横轴是工作负载，末项 Avg. 是汇总；每组比较 Nomad（recency）和 Memtis（frequency），纵轴是 **有害页迁移占比（%）**。正文将“有害”定义为迁移增加整体执行时间：迁入主机的本地访问获益，可能被其他主机访问的代价抵消。
+
+**数据 → 选图：** 要比较被判为有害的事件频率，可用同一百分比轴上的成对柱；若要报告慢了多少，则另看 [F4 的归一化执行时间](#pipm-f4)。34%／29% 的平均有害迁移不能读成慢 34%／29%，也不是失败请求、迁移字节或尾延迟占比。图未给出各组迁移总次数，不能由百分比恢复事件数，也不能把 Avg. 当所有迁移混合后的加权比例。
+
+这是四主机、每主机单插槽 CPU 的 CXL-DSM **模拟分析**，不是实机观测，更不是 PIPM 策略自身的失败率。F5 没有把 F4 的三个迁移间隔分组展开，勿将某根柱擅自配给某个间隔。[设计 F6](../gallery/papers/asplos-2026-pipm.md#f6)展示提出方案的目录与映射位置；本图提供设计动机，不验证该机制的收益。
+
+[先看 F1：内存边界与三种统计口径](design-systems.md#pipm-topology-evidence)。
+
+<a id="pipm-f12"></a>
+<a id="原图卡命中事件与等待周期要读两个分母"></a><!-- legacy heading -->
+## 原图卡：命中事件与等待周期，要读两个分母
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PIPM F12：跨主机访问停顿周期相对原生基线总执行时间](../experimental/assets/asplos-2026-pipm-F12.png)](../experimental/assets/asplos-2026-pipm-F12.png)
+
+**16 页 ASPLOS 2026 作者稿，F12 物理 p10，§5.3.1 见 p11。** [精确来源、署名与许可](../experimental/README.md#pipm-f12)。横轴按工作负载分组，Avg 是汇总组；纵轴是跨主机内存访问停顿周期的百分比。按图注，分母是该负载 **Native CXL-DSM 的总执行时间**，不是各方案自己的运行时间；这是论文模拟评估，不是真机硬件计数器读数。
+
+**数据 → 选图：** 比较特定等待来源时，用同负载共享基线的分组柱，显式写出分母。柱较低只说明这项归一化等待较少，不能直接换算成总加速比，也不能把不同负载的百分比当相同绝对周期。
+
+与 [F11 本地内存命中率](#pipm-f11) 对读：命中率统计访问事件，F12 统计周期损失，两者不是互补比例、不能相加。正文指出 HW-static 的跨主机停顿较低却也有较低本地命中率，因而单一指标不足以评判整个迁移方案；本图也不是完整执行时间分解或请求时延分布。
+
+<a id="crest-f3"></a>
+<a id="原图卡同为百分比分母可能是总体或其中一部分"></a><!-- legacy heading -->
+## 原图卡：同为百分比，分母可能是总体或其中一部分
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![CREST F3：两种中止比例的不同分母](../experimental/assets/asplos-2026-crest-F3.png)](../experimental/assets/asplos-2026-crest-F3.png)
+
+**18 页 ASPLOS 2026 作者稿，F3 物理 p4，§2.3。** [精确来源、署名与许可](../experimental/README.md#crest-f3)。这是 FORD／Motor 的 TPC-C 动机测量，不是 CREST 的性能结果。横轴仓库数从 80 减到 20；按正文，这使访问更集中、争用提高，不是增加服务器。
+
+**数据 → 选图：** (a) 是全部中止执行数／总事务数；(b) 是中止中由假冲突造成的比例。假冲突指访问同一记录的不同列，却被记录级并发控制当作冲突。用两面板分别标清分母，不把两项相加或画成互补堆叠：右图比例下降不等于总体中止率下降，两图刻度和采样点也不完全相同。
+
+**原文不一致：** §2.3 将 20 仓库处的 75.9%／85.2% 分别归给 FORD／Motor，但 (a) 图例对应的曲线高低相反。这里保留图和矛盾，不据此宣布该点哪个系统更好，也不把两图相乘得出未经核验的全体假中止率。[F7 单元级冲突机制](../gallery/papers/asplos-2026-crest.md#f7)解释设计针对什么粒度，不能单凭它证明消除了这些实测中止。
+
+<a id="xtra-f2"></a>
+<a id="原图卡单次命中率不变为什么整笔事务仍可能等待"></a><!-- legacy heading -->
+## 原图卡：单次命中率不变，为什么整笔事务仍可能等待？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![XTRA F2：Tigon 内部指标的完整两面板](../experimental/assets/sosp-2026-xtra-F2.png)](../experimental/assets/sosp-2026-xtra-F2.png)
+
+**17 页 XTRA 作者稿，F2 物理 p4，§2.2；平台见 p10 §5.1。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#xtra-f2)。本图测的是 Tigon 基线，不是 XTRA 的性能；平台以单机上的 8 个 VM 共享真实 CXL 2.0 设备来模拟八主机 pod，跨 VM 一致性由物理机提供，不是八台物理主机的 CXL 3.0 部署。
+
+(a) 改变总键数（百万），每事务访问 10 个键；(b) 固定 1000 万键，改变每事务访问键数。§2.2 给出 Zipf θ=0.7、HCC 200 MB。柱读左轴停顿时间占事务时延的比例，两条线读右轴：Hit Ratio 是逐键命中率，Perfect Hit 是事务的全部远程键访问均命中 HCC、无需迁移的比例。
+
+**数据 → 选图：** 要说明局部命中不能代替事务级完成条件，可在相同配置点并列三种统计对象，而非堆叠百分比。(b) 中逐键命中约 70% 不变，Perfect Hit 随事务变长从约 70% 降至 6%；不能只报一个平均命中率。两轴虽均为百分比，事件分母和时间分母不同，不能相加或由其恢复绝对等待时长。停顿原因的解释来自正文，图线本身不能给出每次迁移的代价，也不据此假设各键独立并用概率乘积补画数据。
+
+[已有 F9：工作负载变化下的吞吐／P99](experimental-sensitivity.md#xtra-f9)回答结果表现，本图则展示 Tigon 的内部统计口径；不是同一条件下对 XTRA 机制的验证。
+
+<a id="crest-f4"></a>
+<a id="原图卡同样写-latency为什么不能直接比刻度数字"></a><!-- legacy heading -->
+## 原图卡：同样写 Latency，为什么不能直接比刻度数字？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![CREST F4：完整 Motor 阶段耗时双面板](../experimental/assets/asplos-2026-crest-F4.png)](../experimental/assets/asplos-2026-crest-F4.png)
+
+**F4，物理 p5／印刷 p514，18 物理页 ASPLOS 作者固定稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#crest-f4) · [§2.3 设置和统计对象，p4](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=4) · [图及解释，p5](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=5)。
+
+这是 Motor 的实测已提交事务耗时分解，不是 CREST 的性能图，也不是所有尝试的时延分布。两台计算节点各运行 60 个 coordinators，配两台内存节点；每柱分为 Exec、Validate、Commit，正文说明后两者共同构成提交阶段。
+
+左图 TPC-C 将仓库数从 80 减到 20，纵轴单位为 **100 µs**，例如刻度 2 表示 200 µs；右图 SmallBank 将 Zipf 参数 θ 从 0.1 增至 1.22，纵轴直接以 **µs** 计。两种自变量都用于增加争用，却不是同一连续尺度。
+
+**数据 → 画法：** 用堆叠展示阶段组成、用分面区分负载时，单位倍率和统计对象必须贴近图。不能把左图刻度 6 与右图刻度 64 按数字大小比较，也不能把等高柱当相同耗时。已提交事务的汇总不包含完整失败／重试分布；本图也未给分位数或运行间波动。
+
+[F3](#crest-f3)另报中止率及假冲突比例，不可与这些阶段时间相加；[F14](#crest-f14)才是 CREST／FORD／Motor 的评估分解，不能把本图 Motor 动机实验当作 CREST 改进已获验证。
+
+<a id="redon-f3"></a>
+<a id="原图卡上方是配置示意下方才是评估数据"></a><!-- legacy heading -->
+## 原图卡：上方是配置示意，下方才是评估数据
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ReDON F3：完整输入编码示意与准确率组合图](../experimental/assets/todaes-2026-redon-F3.png)](../experimental/assets/todaes-2026-redon-F3.png)
+
+**F3，物理 p6，18 页作者托管 TODAES 精确稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#redon-f3) · [§3.2 输入编码，p5](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=5) · [图及图注，p6](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=6) · [§4.1 评估设置，p9](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=9)。
+
+四列分别是 Phase、Amplitude、Intensity、Complex 输入编码。上方点形示意与下方类别对齐，不是四组实测光学噪声或延迟分布；下方纵轴是 QuickDraw-10 分类准确率（%），青色和红色分别使用训练集与测试集作为统计对象。这是模型评估，不是实体光学芯片实测。
+
+**数据 → 画法：** 当候选名称不足以说明配置差异，可将形态示意放在对应数据列上方，同时保留独立图例和轴。纵轴从 **60%** 开始，不能把可见柱长之比当准确率倍数；训练／测试两根柱也不是重复运行误差范围。§3.1 给出 phase 与 amplitude 的输入公式，但不要由图形补写其余未明确的公式。
+
+**来源内的不一致：** 图注写“Phase and intensity”较好；图内高亮却是 Phase、Amplitude，二者测试准确率分别为 74.87%、73.73%，Intensity 为 68.88%。§3.2 说明后续实验采用 phase。这里保留原图与冲突，不擅自修正图注；静态准确率柱也不足以独立证明正文所述的训练稳定性。
+
+与 [F8](experimental-cost.md#redon-f8)区分：本图改变输入编码，F8 改变自调制中的 Ψ 函数；不能把不同实验的柱按名称拼成同一组控制变量。机制背景见 [F2 软件与光电环节对应](../gallery/papers/todaes-2026-redon.md#f2)。
+
+<a id="ldc-f3"></a>
+<a id="原图卡零-miss-rate-与低缓存冗余是同一指标吗"></a><!-- legacy heading -->
+## 原图卡：零 miss rate 与低缓存冗余是同一指标吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![LDC F3：完整双面板路由比较](../experimental/assets/eurosys-2026-ldc-F3.png)](../experimental/assets/eurosys-2026-ldc-F3.png)
+
+**F3，物理 p4／印刷 p1384，18 页作者 Git 稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#ldc-f3) · [图及上下文，p4](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=4) · [§2.3 解释，p5](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=5)。
+
+横轴为 YCSB-C／B／A，分别只读、5% 写、50% 写；图例对比 random 与 key-based 读路由，两者的写入都经所有副本的缓存。左轴 **Cache Similarity** 为 0–1，右轴 **Miss Rate** 为 0–0.4，均为无量纲比率，但统计对象不同、不可相加，也不能按跨面板柱高比较。
+
+[§2.2，p3](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=3)定义 CSF 为 `(1−不同缓存对象总数／各副本缓存容量之和)×N/(N−1)`，容量以对象数计；它描述副本缓存冗余，不是请求命中率。右图报告 miss rate，§2.3 未另给该图的采样窗口与计数细分，不把它扩写为整个任务失败率或时延。
+
+**数据 → 画法：** 只读 key-based 的右柱明确标 **0**，§2.3 同时确认零 CSF 和 misses；这不是未绘制配置或 OOM。到 YCSB-A，两种路由的 CSF 接近，miss rate 仍不同：保留两个面板，才能避免把“冗余相似”误写成“访问结果相同”。这是论文的路由动机实验，不是 [F4 的 LDC 机制](../gallery/papers/eurosys-2026-ldc.md#f4)性能验证，也不凭该图断言吞吐提升或复用其他实验的配置。
+
+<a id="ldc-f18"></a>
+<a id="原图卡跨-trace-的汇总与逐项差异"></a><!-- legacy heading -->
+## 原图卡：跨 trace 的汇总与逐项差异
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![LDC F18：完整汇总表与 Twitter trace 散点](../experimental/assets/eurosys-2026-ldc-F18.png)](../experimental/assets/eurosys-2026-ldc-F18.png)
+
+**F18，物理 p13／印刷 p1393，18 页作者 Git 稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#ldc-f18) · [图与 §5.11，p13](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=13) · [模拟方法，p14](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=14)。
+
+(a) 按 Twitter／Meta／Alibaba 汇总 47／2／1 条 trace，分别列出 `Avg. lat improve`、`Max lat improve` 倍数及 disk access reduction 百分比，三列不是可加总的阶段。(b) 横轴 **Workload Number** 是 Twitter trace 编号，纵轴保留原标 **Latency improvement (%)**；红虚线 OrigCache 在 100%，不是零改善线。每点对应一个工作负载的平均时延比较，不是一次请求；不能把 200% 写成“时延减少 200%”，也不能从编号跨度反推 trace 数量。
+
+**证据口径：** §5.11 说明模拟 OrigCache 与 LDC 的 Twig-kv，统计本地／远端命中和磁盘访问，再结合这些操作的实机时延计算平均时延。这不是对 50 条 trace 的硬件端到端时延实测，也不是 CDF、分位数或重复运行误差。表的 `Max lat improve` 不应改称最大请求时延；正文未在此细化汇总加权方法，不自行补定义。
+
+**数据 → 画法：** 用表保留集合与精确摘要，用未连线的散点展示逐 trace 的差异，并保留原基线。图中有点低于 100% 参考线，不能把汇总收益扩写成每条 trace 都改善；§5.11 的概括与图面应分别读。若要解释缓存覆盖与冗余如何权衡，可先看 [F5 的分析示意](../gallery/papers/eurosys-2026-ldc.md#f5)和 [F6 的估计性能](experimental-sensitivity.md#ldc-f6)，不将这些不同条件的图逐点配对成验证实验。
+
+<a id="ldc-f19"></a>
+<a id="原图卡消融为什么还要保留原系统"></a><!-- legacy heading -->
+## 原图卡：消融为什么还要保留原系统？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![LDC F19：CBA 消融与原系统的完整对照](../experimental/assets/eurosys-2026-ldc-F19.png)](../experimental/assets/eurosys-2026-ldc-F19.png)
+
+**F19，物理 p13／印刷 p1393，18 页作者 Git 稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#ldc-f19) · [图所在页](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=13) · [§5.11–5.12 方法与解释，p14](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=14)。
+
+横轴为选取的 Twitter trace **8、17、28、26、48**，不是递增负载或时间；纵轴 **Latency (us)** 是平均时延的绝对微秒值，越低越好，不用不同归一化分母。三组柱为 OrigCache、LDC w/o CBA、LDC；关闭 CBA 的版本不将远端访问的对象接纳进本地缓存，并非简单删掉一段可相加的执行耗时。
+
+§5.12 沿用前节的 trace 分析：模拟缓存命中与磁盘访问，再结合实机访问时延计算平均时延。图不是这些 trace 的硬件回放测量，也不给请求分位数或置信区间。正文说明 17／28 是高度偏斜、以读为主的 trace，禁用 CBA 后不能冗余缓存热门对象，可能比 OrigCache 更慢；26／48 不偏斜，增加覆盖更有利。它们是选取的子集，不能把此排序外推到所有工作负载。
+
+**数据 → 画法：** 用分组柱并保留原系统，才能看见“拿掉模块”的代价是否会越过原基线；三根柱不应堆叠，也不能用它们分解出模块的独立运行成本。先看 [F5 的覆盖与冗余示意](../gallery/papers/eurosys-2026-ldc.md#f5)，再看本图的工作负载条件；[F18](#ldc-f18)则展示更大 trace 集合的汇总与逐项差异，不能把它与本图当作重复运行误差。
+
+<a id="ldc-f2"></a>
+<a id="原图卡同一纵轴比较的系统条件也相同吗"></a><!-- legacy heading -->
+## 原图卡：同一纵轴，比较的系统条件也相同吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![LDC F2：五种系统的缓存相似度分组柱图](../experimental/assets/eurosys-2026-ldc-F2.png)](../experimental/assets/eurosys-2026-ldc-F2.png)
+
+**F2，物理 p4／印刷 p1384，18 页作者 Git 稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#ldc-f2) · [图与 §2.2 设置、解释](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=4) · [Table 1 与 CSF 定义，p3](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=3)。
+
+横轴是 YCSB **C、B、D、A、F** 五种工作负载，分别归入只读、读为主、写为主；不是等间隔写比例或时间轴。每组五根柱对应 RethinkDB、RQLite、SplinterDB、Cassandra、HBase，纵轴 **Cache Similarity** 是无量纲 CSF（0–1）。它按各缓存对象集合的并集、总缓存对象容量及副本数归一：完全重复为 1，完全不重叠为 0；不是缓存命中率、重复请求比例或吞吐。
+
+§2.2 测量这些系统的缓存内容，SplinterDB 是作者加上 Raft 的复制版本；不是 LDC 的模拟收益曲线。共同设置为三个副本、每副本缓存占数据集 **33.3%**、24-byte 键和 1KB 值。但 Table 1 的缓存粒度不同：前三者按页、HBase 按块、Cassandra 按行；路由与写入行为也不同。正文对 Cassandra 只测 row cache，写入走 OS page cache 并使行缓存失效。因此不能把某根较低的柱归因于唯一机制，或据此断言该系统更快。
+
+**数据 → 画法：** 比较多个系统在离散工作负载下的同一指标，用分组柱和贯穿各组的固定图例；将共同预算与关键配置差异放在图旁，配置细节交给表。需要隔离路由策略时再看 [F3 的 random／key-based 对照](#ldc-f3)，不能把它当本图五个系统的性能验证。
+

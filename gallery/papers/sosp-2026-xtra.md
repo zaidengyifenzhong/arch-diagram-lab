@@ -12,13 +12,13 @@
 
 版本与许可：[精确作者Git文件](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf)，17页，首页可见 CC BY 4.0 与 DOI 10.1145/3830418.3843888。源PDF SHA-256：`40b34fa1dd59b318df3de14a9dc97e355f928618b9fcc96b3a5a7325d89b5ddb`；Git blob：`aa0c709a68468b07bcfb868ceaa3f4b4046976f0`；大小1,666,791字节。已目视检查首页、物理p5、F3图注与§3及最终裁图，未发现本图的第三方署名或许可例外。首页artifact徽章不在裁图内，PDF不随库分发。
 
-读图路径：[F3 资源边界](#f3) → [F4 字段与对象](#f4) → [F5 事务事件](#f5) → [F6 缓存校验分支](#f6) → [F7 软件互斥与布局](#f7) → [F9 实验的吞吐与P99](../../docs/experimental-figures.md#xtra-f9)。设计路径本身不能证明性能收益。
+读图路径：[F3 资源边界](#f3) → [F4 字段与对象](#f4) → [F5 事务事件](#f5) → [F6 缓存校验分支](#f6) → [F7 软件互斥与布局](#f7) → [F9 实验的吞吐与P99](../../docs/experimental-sensitivity.md#xtra-f9)。设计路径本身不能证明性能收益。
 
-动机另看[已收录实验 F2：Tigon 的内部指标](../../docs/experimental-figures.md#xtra-f2)，再回 [F3 系统边界](#f3)／[F4 对象与目录槽](#f4)读 XTRA 的设计回应。F2 不是 XTRA 机制的性能验证；逐键命中率、整笔事务全部远程访问命中的比例与停顿时间占比，统计对象不同，不能混成一项。
+动机另看[已收录实验 F2：Tigon 的内部指标](../../docs/experimental-components.md#xtra-f2)，再回 [F3 系统边界](#f3)／[F4 对象与目录槽](#f4)读 XTRA 的设计回应。F2 不是 XTRA 机制的性能验证；逐键命中率、整笔事务全部远程访问命中的比例与停顿时间占比，统计对象不同，不能混成一项。
 
-实验原图：[F8：固定 HCC 容量下的 S/M/L 数据集比较](../../docs/experimental-figures.md#xtra-f8)，区别于 F9 固定 M 规模后扫描负载特征；吞吐与 P50/P99 分别读轴。
+实验原图：[F8：固定 HCC 容量下的 S/M/L 数据集比较](../../docs/experimental-sensitivity.md#xtra-f8)，区别于 F9 固定 M 规模后扫描负载特征；吞吐与 P50/P99 分别读轴。
 
-动机原图：[F1：Tigon 吞吐／P99 的两种扫描](../../docs/experimental-figures.md#xtra-f1) → [F2：命中与停顿统计](../../docs/experimental-figures.md#xtra-f2)。F1 不含 XTRA 曲线，每事务访问键数不等于并发数。
+动机原图：[F1：Tigon 吞吐／P99 的两种扫描](../../docs/experimental-sensitivity.md#xtra-f1) → [F2：命中与停顿统计](../../docs/experimental-components.md#xtra-f2)。F1 不含 XTRA 曲线，每事务访问键数不等于并发数。
 
 ## F3
 
@@ -48,7 +48,7 @@
 
 按 Execution、Validation、Commit 追踪一次事务：圆形是 Coordination Directory 槽，菱形是一致性检查，方形是数据，六边形是 redo 日志，锁图标标明锁定与释放。§4.2 中先锁写集合对应槽并验证读集合，成功后写入并刷出 redo 日志、应用更新，最后释放锁并推进版本。Host/CXL 是位置边界，箭头是操作联系与先后，不是延迟刻度；图未展开冲突中止、重试或故障恢复的全部分支。样本外补充，不计入固定100篇。
 
-[F3](#f3)先说明目录与应用数据分开存放；这里以同一事务展开如何使用它们。[F9 实验原图](../../docs/experimental-figures.md#xtra-f9)另回答给定平台和负载下的吞吐与P99，不是这个示例的逐阶段计时。
+[F3](#f3)先说明目录与应用数据分开存放；这里以同一事务展开如何使用它们。[F9 实验原图](../../docs/experimental-sensitivity.md#xtra-f9)另回答给定平台和负载下的吞吐与P99，不是这个示例的逐阶段计时。
 
 署名：Zhijun Yang, Yu Hua, Ming Zhang, Menglei Chen, Xumin Chen, Aoyang Tong. XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod. SOSP 2026. DOI: https://doi.org/10.1145/3830418.3843888. Copyright 2026 held by the owner/authors. Source: https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf. Version: 17-page SOSP 2026 author-hosted PDF, Git commit 0e6058eb31c7321ad89b619a6b7bc3ff02622b8f, blob aa0c709a68468b07bcfb868ceaa3f4b4046976f0; not asserted publisher-byte-identical. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from the exact 17-page author Git PDF and rasterized at 288 dpi; all three phases, Host/CXL boundaries, transaction example and symbol legend retained; caption and surrounding prose excluded; no redrawing or recoloring. No endorsement implied.
 

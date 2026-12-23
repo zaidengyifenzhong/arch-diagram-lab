@@ -1,0 +1,372 @@
+# 性能、成本与多指标
+
+[实验图鉴总览](experimental-figures.md) · [按数据问题扫图](experimental-browse.md#browse-experiments)
+
+<a id="hmfs-f8"></a>
+<a id="原图卡同样是微秒测量边界一样吗"></a><!-- legacy heading -->
+## 原图卡：同样是微秒，测量边界一样吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![HMFS F8：六种元数据操作、五种系统的平均延迟](../experimental/assets/socc-2025-hmfs-F8.png)](../experimental/assets/socc-2025-hmfs-F8.png)
+
+**HMFS，14 页 SoCC 2025 作者稿，F8，物理 p9，§5.3（从 p8 开始）。** [精确来源、署名与许可](../experimental/README.md#hmfs-f8)。单个 mdtest 客户端测量：横轴是六种元数据操作，纵轴为平均延迟 μs，图例区分五个系统。Ext4-DAX 在本地节点测量、不含网络开销；其余为分布式文件系统。
+
+**数据 → 选图：** 同一操作内用分组柱保留绝对延迟，但把本地参考的不同边界写在图旁。它不是 P99 或请求分布；不同实现之间的差值也不能直接当作网络成本。CephFS 柱在原图上沿截断，不能把上沿读作其精确值。已有 [F5 create 机制](../gallery/papers/socc-2025-hmfs.md#f5)说明更新步骤，本图并不逐阶段计时或单独归因。
+
+<a id="fix-f7"></a>
+<a id="原图卡对数时间轴先看单位还是先比柱高"></a><!-- legacy heading -->
+## 原图卡：对数时间轴，先看单位还是先比柱高？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#按问题选图)
+
+![Fix F7 完整原图：单次调用耗时以及 nearby／remote client 的 500 次调用链耗时](../experimental/assets/eurosys-2026-fix-F7.png)
+
+**Fix，16 页 EuroSys 2026 作者发布稿，F7，物理 p10，§5.2。** [精确来源与署名](../experimental/README.md#fix-f7)。这是作者在 EC2 平台运行的微基准；(a) 为单次平凡函数调用，(b) 为 500 次串联调用，后者分 nearby 与 remote client，远端标注 RTT 21.3 ms。
+
+**先问：** 图中相同的垂直距离表示相同的时间差吗？(a) 柱内的虚线与 (b) 的 RTT 虚线是不是同一指标？
+
+<details><summary>答案与可复用画法</summary>
+
+不是。坐标使用对数尺度，垂直距离表达比值关系；(a) 刻度跨 ns、μs、ms，(b) 纵轴以 ms 标记，但最高柱注写成 11.7 s，计算前必须统一单位。柱的视觉长度不能解释为线性时间占比。(a) 部分系统柱内虚线表示其内部计时器报告的 core 执行时间，通常排除编排和清理；(b) 的红虚线则是远端 RTT，不是函数自身执行时间。
+
+§5.2.1 先运行一次以排除函数设置，再平均重复调用；static／virtual 不提供同样的隔离，不能据最短柱宣称它们可直接替代容器化运行。§5.2.2 也先调用一次排除加载时间，报告五次运行的平均链耗时；近端／远端分别比较，不能拿 (b) 整链时间直接除以 (a) 单次时间推导唯一网络开销。均值柱不提供 p99 或请求分布。
+
+**画法：** 数量级跨度大时可以用对数轴，但同时保留单位、数值标签、计时范围和客户端条件。像这里一样将单次与整链分面，给每条参考线写清含义；若要比较时间组成比例，应另用共同计时边界的数据，不能按这张对数柱的面积分解。想追设计，回 [Fix F6 的调度器与网络工作者](../gallery/papers/eurosys-2026-fix.md#f6)，不能从本图独立证明某个模块是唯一原因。
+
+</details>
+
+<a id="hmfs-f10"></a>
+<a id="原图卡同样高的柱可能相差多少时间"></a><!-- legacy heading -->
+## 原图卡：同样高的柱，可能相差多少时间？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#按问题选图)
+
+![HMFS F10 完整三面板：16、4K、1M 文件目录枚举，保留各轴范围和超轴数值](../experimental/assets/socc-2025-hmfs-F10.png)
+
+[对读 HMFS F6：事件先后与工作重叠](design-organization.md#directory-listing-timeline)。F6 是无实测刻度的机制时序；本图按目录大小分成三个面板，各柱对应系统或累加优化配置，纵轴才是测得的枚举耗时，不是一次执行随时间变化的轨迹。
+
+**HMFS，14 页 SoCC 2025 作者发布稿，F10，物理 p9；§5.5 延续到 p10。** [精确来源与署名](../experimental/README.md#hmfs-f10)。测量包含 opendir、遍历全部 readdir 和 closedir；正文另报告含客户端文件名排序的实验，不能将其耗时当成本图柱值。
+
+**先问：** 左图的 30 与右图的 300k 同属哪个单位？超过轴顶的 CephFS 柱能否按轴顶读数？每加一个优化是否都让小目录更快？
+
+<details><summary>先读轴，再读累加配置</summary>
+
+三面板纵轴统一是 μs，但范围不同：左图约几十 μs，右图到数十万 μs。同样的像素高度不等于同样的耗时。超过轴顶的柱保留文字数值，其中有 ms，例如 1M 目录的 4430 ms；先换算单位，再与轴内柱比较，不能把截到轴顶的高度当作实测值或上界。
+
+HMFS-Basic 后的 +Pipeline、+Parallel、+Cache、+Compress 是依次加入的配置，不是四个各自独立打开的开关。小目录面板中收益有限，不能把大目录的收益比例搬过去，也不能假定每一步都严格下降。比较前还须注意 Ext4-DAX 是本地文件系统，实验设置没有网络路径；图中系统并非只有一个组件不同。
+
+**画法：** 多规模分面可让细节可读，但共享单位不代表共享轴范围；图例要保持配置次序，超轴值用明确单位补标。若要检验某一组件的独立贡献，另设计固定其他条件的有／无对照。可回 [HMFS F3 设计图卡](design-systems.md#metadata-structure) 找 parallel ls 与元数据结构，但不能单凭本图证明整个实现的单一因果。
+
+</details>
+
+<a id="vcxlgen-f11"></a>
+<a id="原图卡形式验证本身花多少内存与时间"></a><!-- legacy heading -->
+## 原图卡：形式验证本身花多少内存与时间？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+![vCXLGen F11：两种模型、内存与时间分面，完整保留资源上限和估计结果](../experimental/assets/asplos-2026-vcxlgen-F11.png)
+
+**vCXLGen，20 页 ASPLOS 2026 作者 Git 稿，F11，物理 p13，§9.4 见 p12–13。** [精确来源与署名](../experimental/README.md#vcxlgen-f11)。上排大型模型为 [MESI, CXL, RCC]，下排中型为 [MESI, MESI, MESI]，每 cluster 均有 3 个 cache；各自左侧是内存 GB，右侧是分钟，不能比较跨单位条长。
+
+**读法：** Murφ Full System 只检查死锁自由 DF，Rumur Full System 检查 DF+扩展活性 EL，所有组合检查合在一起覆盖 DF+EL，不能把单个组合子检查当成完整验证。图例另分验证运行与编译成本。大型全系统模型的 OOM >1.8 TB 表示未完成，不是零开销；中型 Rumur 的 Estimated >38 days 是按运行 24 小时后的进度估计，不是已跑完的耗时。
+
+**选图：** 将内存和时间分面，保留未完成原因、估计性质及不同检查范围。它衡量验证工具成本，不是生成桥的目标运行开销或带宽；[设计图卡](design-systems.md#protocol)讲消息和状态，[F12](experimental-sensitivity.md#vcxlgen-f12)才比较目标程序运行时间。
+
+<a id="assassyn-f16"></a>
+<a id="原图卡工具每秒模拟多少目标周期"></a><!-- legacy heading -->
+## 原图卡：工具每秒模拟多少目标周期？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+![Assassyn F16 完整两面板：CPU 和 HLS 工作负载的模拟速度](../experimental/assets/isca-2025-assassyn-F16.png)
+
+**Assassyn，16 页 ISCA 2025 作者 Git 稿，F16，物理 p11、§7 Q5；方法见 p9。** [精确来源与署名](../experimental/README.md#assassyn-f16)。单线程模拟器在 AMD EPYC-7763 上运行；纵轴是每秒模拟的千个目标周期，不是目标 CPU IPC 或晶体管时钟频率。
+
+**先问：** 同样标作 ref，两面板模拟的参考设计相同吗？超出轴顶的 408 能读成 320 吗？
+
+<details><summary>先认参考设计，再读速度</summary>
+
+CPU 面板的 ref 对应 Sodor 参考 RTL，HLS 面板对应 Bambu 生成的参考 RTL；斜线标识 Verilator 模拟。asyn 的实心柱是生成的 Rust 模拟器，斜线柱是其生成 RTL 的 Verilator 模拟，gem5 只在 CPU 面板出现。两面板共用 10、20、40、80、160、320 的对数刻度；超轴数字仍以 k-cycles/s 为单位，不是倍率，柱从 10 起也不能按可见长度算速度比。
+
+横轴为工作负载，avg 是汇总。Q5 指出 gem5 在短负载中受初始化开销影响，长负载会摊薄这部分成本；不能把差异全归因于目标核心快慢。另看 [F17](#assassyn-f17) 的目标性能与综合面积：它回答设计选择的效果，不是宿主工具速度。
+
+</details>
+
+<a id="assassyn-f17"></a>
+<a id="原图卡面积柱一样高为什么成本仍不同"></a><!-- legacy heading -->
+## 原图卡：面积柱一样高，为什么成本仍不同？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#按问题选图)
+
+![Assassyn F17：左侧按负载比较 CPU 加速，右侧按配置分解面积并标总面积倍数](../experimental/assets/isca-2025-assassyn-F17.png)
+
+**Assassyn，16 页 ISCA 2025 作者固定 Git 稿，F17，物理 p12，§7 Q6。** [来源与署名](../experimental/README.md#assassyn-f17)。**问题／数据 → 选图：** 同一 CPU 设计迭代同时有性能与面积数据，用并排面板比较收益和成本，不把两个指标合成一条模糊的“提升”。
+
+**先问：** (b) 的三根柱都到 1，是否表示总面积一样？(a) 的 `g-mean` 是又一个程序吗？
+
+<details><summary>答案与读图边界</summary>
+
+(b) 堆叠展示各配置内部 seq／comb 的组成；柱内数值与下方 1.00×、1.03×、1.43× 才保留总量差异。不能把等高读成等面积，或把组成比例当相对 Base 的面积比。(a) 是每个负载相对 base 的性能倍数，`g-mean` 是几何平均汇总，不是一次运行或一个额外负载。
+
+`bp.f`／`bp.t` 分别为总不跳转／总跳转预测；OoO 版本包含总跳转预测。右侧 Br. Pred 只报告总跳转方案，因此两面板不是逐柱一一对应的四配置矩阵。基线为五级、单发射、顺序 CPU；不能将配置增量视为每个机制的独立消融。
+
+性能来自目标设计的模拟，面积来自生成 RTL 的 Yosys＋ASAP7 综合估算，方法中排除了内存相关模块；不是实体芯片测量或完整芯片面积预算。想辨认生成模拟器与 RTL 的关系，可回 [F9/F10 设计原图](design-systems.md#simulator-vs-rtl)。此图不提供能耗、尾延迟或所有应用上的收益保证。
+
+</details>
+
+<a id="redon-f11"></a>
+<a id="原图卡双轴同一高度是否表示同一种收益"></a><!-- legacy heading -->
+## 原图卡：双轴同一高度，是否表示同一种收益？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#按问题选图)
+
+![ReDON F11：四组参数共享配置，灰柱读右侧对数参数轴，训练与测试准确率读左侧百分比轴](../experimental/assets/todaes-2026-redon-F11.png)
+
+**ReDON，18 页 ACM TODAES 作者固定稿，F11，物理 p12，§4.2.4 跨 p11–12。** [来源与署名](../experimental/README.md#redon-f11)。**问题／数据 → 选图：** 同一组配置既有参数数量又有准确率，用分组双轴图保留成本与效果；读者必须分别读两套刻度。
+
+**先问：** 灰柱比测试准确率曲线高，能说“成本超过收益”吗？连接相邻配置的线是不是训练过程？
+
+<details><summary>答案与读图边界</summary>
+
+不能。灰柱是 Ψ 的参数数量，读右侧对数轴（1 到 100000）；蓝、红虚线分别是训练、测试准确率，读左侧 70%–95% 的截断轴。不同单位的高度和交点没有直接比较意义；参数量相差十倍也不表示功耗或延迟相差十倍。
+
+横轴按共享组 p×q 分区，每区再比较感知层到调制层的设置。它是不同配置的对照，不是同一次执行的时间，也不是训练轮次。图注将层设置关联到 F9；不将连接线读作配置之间的实际演化或因果。
+
+画自己的图时，若双轴会遮蔽单位，可将成本与准确率拆成共享配置轴的上下两图；训练与测试应保留独立图例，不能只展示更高的训练准确率。此图不提供尾延迟、误差区间或实体光学芯片的运行速度。机制背景可回 [ReDON F5 参数共享原图](../gallery/papers/todaes-2026-redon.md#f5)。
+
+</details>
+
+[先看共享结构：ReDON F5 的组内与跨层两面板](design-execution.md#parameter-sharing)，结构中的参数减少不直接证明本图的准确率收益。
+
+<a id="fix-f10"></a>
+<a id="原图卡均值之外要不要画波动"></a><!-- legacy heading -->
+## 原图卡：均值之外，要不要画波动？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#按问题选图)
+
+![Fix F10：三套系统的平均端到端编译时间，误差条为五次运行标准差](../experimental/assets/eurosys-2026-fix-F10.png)
+
+**Fix，16 页 EuroSys 2026 作者固定 Git 稿，F10，物理 p13（印刷 p2272），§5.5。** [精确来源、许可与署名](../experimental/README.md#fix-f10)。10 节点、320 vCPU 集群编译近 2,000 个 C 文件并链接；纵轴是端到端执行时间（秒），不是模拟目标周期或请求时延分布。
+
+**先问：** 39.53 s 是一次运行吗？蓝色误差条能否当作 95% 置信区间或最慢一次运行？
+
+<details><summary>先写统计定义，再解释高低</summary>
+
+三根柱是各系统五次运行的平均时间，图注明确误差条代表标准差；柱旁 39.53、76.87、100.01 都以秒为单位。标准差描述这些重复运行的离散度，不是最小到最大范围，也不是均值的置信区间；不能由误差条直接读 P99 或判定显著性。
+
+**问题／数据 → 选图：** 同一任务、各配置重复测量时，用均值柱＋误差条同时展示典型成本与波动，图注必须写重复次数、统计量和计时边界。这里 OpenWhisk 包含按需创建函数，Ray 使用 Popen 与 MinIO，Fixpoint 在执行时上传依赖；系统路径不只差一个开关，不能把全部差距归因于单个机制，也不将本次编译推广到所有 serverless 工作负载。需要看每次观测时应补原始点；本图没有提供这些点，不据误差条重建样本。
+
+</details>
+
+[软件接口背景](design-organization.md#software-boundaries) · [已有 Fix F7：单次调用与整链计时范围](#fix-f7)
+
+<a id="redon-f8"></a>
+<a id="原图卡训练好测试也一样好吗"></a><!-- legacy heading -->
+## 原图卡：训练好，测试也一样好吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ReDON F8：相位与强度自调制下各候选函数的训练和测试准确率](../experimental/assets/todaes-2026-redon-F8.png)](../experimental/assets/todaes-2026-redon-F8.png)
+
+**ReDON，18 页作者托管 TODAES 期刊稿，F8，物理 p10，§4.2.2（从 p9 开始）。** [精确版次、署名与许可](../experimental/README.md#redon-f8)。上下两面板分别为 phase／intensity self-modulation；每行一个 Ψ 函数，青色 Train acc、红色 Test acc，横轴为各自数据划分上的分类准确率（%）。这是模型评估，不是光学硬件实测。
+
+**数据 → 选图：** 同一候选并列训练／测试条，避免只凭训练准确率选择模型。两面板同为 70%–100% 范围，但刻度密度、函数排列并不完全相同，须按函数名匹配；柱长从 70% 起，不能用可见长度之比解释准确率倍数。复杂度箭头和蓝色突出显示用于候选排序与选择，不提供时间、能耗或重复运行误差；训练／测试差距也不是置信区间。图注与该小节未单独明确 F8 的数据集名称和各划分样本数，不借相邻图补推。
+
+[机制 F2](../gallery/papers/todaes-2026-redon.md#f2)定位电子变换与光调制；[F9 参数量／准确率](#redon-f9)是另一组调制层选择，不能把两个图拼成同一配置的成本曲线。
+
+<a id="redon-f9"></a>
+<a id="原图卡参数数量相近层配置仍重要吗"></a><!-- legacy heading -->
+## 原图卡：参数数量相近，层配置仍重要吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#按问题选图)
+
+![ReDON F9：完整强度／相位面板，左轴参数数量、右轴训练准确率、i 与 j 层配置](../experimental/assets/todaes-2026-redon-F9.png)
+
+**ReDON，18 页作者托管 ACM TODAES 稿，F9，物理 p11；§4.2.3 见 p10–11。** [精确来源与署名](../experimental/README.md#redon-f9)。沿用带出版字段占位符的此稿，不混用 arXiv。上排 Intensity、下排 Phase；横向按感测层 i 分组，j 标签标被调制的层集合，不是执行时间。
+
+**先问：** 同一 i 组内，参数柱一样高，训练准确率也必须一样吗？
+
+<details><summary>固定配置列，再在同一预算内比较</summary>
+
+不必须。每列的柱和线点对应同一 i→j 配置：左轴是参数个数，右轴是训练准确率（%），不是同一单位。比如 Phase 的 i=1 组内可先比较 j=1 与 j=5，参数柱相同而准确率不同；这说明在本次探索中，选择哪些层也影响表达能力，不能只按参数个数排序质量。蓝色标记是图注指出的不同被调制层数量下的优选设置，不是置信区间或普遍最优证明。
+
+**问题／数据 → 选图：** 每个候选配置同时有成本代理量与质量指标时，保持配置列对齐、明确双轴；若关注相同预算，先在等高参数柱间比较质量。参数数量不是 SRAM 字节、总面积或实测能耗，训练准确率也不是测试泛化保证；上下面板不能只看线的像素高度而忽略刻度。若要作部署决策，还需具体精度、存储实现和测试数据证据。
+
+</details>
+
+[对照 F11：固定层设置后改变参数共享粒度](#redon-f11) · [原图 F2：算子到器件的对应](../gallery/papers/todaes-2026-redon.md#f2)
+
+<a id="assassyn-f11"></a>
+<a id="原图卡代码更短究竟相对哪一种实现"></a><!-- legacy heading -->
+## 原图卡：代码更短，究竟相对哪一种实现？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+![Assassyn F11：完整 CPU／组件和 HLS 工作负载两面板、绝对行数与 tb/top/func 分解](../experimental/assets/isca-2025-assassyn-F11.png)
+
+**Assassyn，16 页 ISCA 2025 作者固定 Git 稿，F11，物理 p9；§6 与 Q2（p10）。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#assassyn-f11)。作者用 cloc 计数，再人工划分代码功能；这是代码量评估，不是模拟硬件性能或开发者用时实验。
+
+**问题／数据 → 选图：** 对同一设计成对放置参考柱（无斜纹）与 Assassyn 柱（斜纹），按 func、top、tb 分解，并在上方标绝对行数。每组以自身参考实现的总行数为 100%；两面板刻度上限不同，不能凭像素高度跨面板比较，超出绘图区时仍应读上方总行数。
+
+左侧 cpu／sys-pe／pq 对照参考 RTL；Chipyard 相关参考设计排除了正文所述通用模块，不能当成整个仓库规模。右侧 Q2 明确与 MachSuite 的 C 代码（含测试框架）比较，**不是与生成后的 RTL 行数比较**。例如 spmv 的 85 与 186 是该组两份实现的绝对总行数；堆叠成分共用参考总行数作分母，并非分别对每个成分归一化。
+
+行数说明在这个计数范围内表达所需的代码量，不能单独证明开发更快、更容易维护或功能更完整；语言、抽象层与被排除模块都会影响结论。
+
+[工具结构 F3：高层描述生成模拟器与 RTL](../gallery/papers/isca-2025-assassyn.md#f3) · [F16：模拟速率是另一种指标](#assassyn-f16)
+
+<a id="ldc-f13"></a>
+<a id="原图卡同一对方案也不一定在测同一种成本"></a><!-- legacy heading -->
+## 原图卡：同一对方案，也不一定在测同一种成本
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![LDC F13：三种任务分别报告吞吐、时延和时间](../experimental/assets/eurosys-2026-ldc-F13.png)](../experimental/assets/eurosys-2026-ldc-F13.png)
+
+**EuroSys 2026，18 页作者稿，F13 物理 p12，§5.6。** [精确来源、署名与许可](../experimental/README.md#ldc-f13)。这是 Twig-kv 的系统评估，不是理论峰值或模拟曲线。(a) 横轴为 95% 读／5% 写和 50% 读／50% 写，纵轴吞吐 **MOps/s**；(b) 是 `read(read(key))` 嵌套查询的 **微秒时延**；(c) 是两个各含 100 万键的表做连接查询的 **秒数**。图没有给出完整时延分布，也没有把 (b) 标为某个分位数。
+
+**数据 → 选图：** 同一对方案面对不同任务时，用分面保留各自单位和任务名，不能把三根柱高相加或跨面板比较高低。尤其 (c) 的 Routing 在客户端执行连接并发出两次查找，LDC 在接收副本执行并从本地／远程缓存取键；它同时改变了执行位置与访问路径，不能把差距全部归因于单一缓存策略。(b) 的最终键事先未知，也不是普通单键查找的同一条件。
+
+[机制 F4：逻辑缓存池](../gallery/papers/eurosys-2026-ldc.md#f4)帮助定位远程缓存边界；本图才报告这些特定任务的结果，不能从结构图直接推出柱高。
+
+<a id="xtra-f12"></a>
+<a id="原图卡双纵轴比较先把图形编码对应到单位"></a><!-- legacy heading -->
+## 原图卡：双纵轴比较，先把图形编码对应到单位
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![XTRA F12：一致性方案的吞吐与分位时延双纵轴](../experimental/assets/sosp-2026-xtra-F12.png)](../experimental/assets/sosp-2026-xtra-F12.png)
+
+**17 页 XTRA 作者稿，F12 物理 p13，§5.6；平台与负载见 p10 §5.1–5.2。** [精确版本、署名与许可](../experimental/README.md#xtra-f12)。每面板三根柱依次为 NonTemporal、UnifiedCoherence、DRAMCache，读左轴 **K txn/s**；圆点 P50、三角 P99 读右轴 **μs**。三面板刻度各异，柱与折线的交点、像素高度都不能跨指标比较；两个分位数也不是完整分布或误差上下界。
+
+**数据 → 选图：** 要在同一配置上并列收益与时延，保留不同图形编码、左右轴单位和工作负载分面。本实验固定 L 规模（KVS 4000 万记录、SmallBank 2000 万账户、TPCC 960 仓库），其余遵循 §5.2；它不是工作集或主机数扫描。NonTemporal 绕过 CPU cache，UnifiedCoherence 允许通过版本验证复用 CPU cache，DRAMCache 再加入可选本地 DRAM 缓存。后者在 KVS／SmallBank 未带来收益，而 TPCC 改善；不能把“增加缓存”概括为普遍增益，或仅凭本图量化管理开销的独立贡献。
+
+平台是单台真实 CXL 2.0 机器上的 8 VM，用来模拟多主机 pod，物理机提供 VM 间一致性；不是八台实体主机的 CXL 3.0 实测。吞吐／时延为原型测量，不是理论峰值。[机制 F6](../gallery/papers/sosp-2026-xtra.md#f6)定位版本与本地副本的检查路径；[F11](experimental-sensitivity.md#xtra-f11)改变 HCC 容量，控制变量不同，不能接成同一实验。
+
+<a id="redon-f10"></a>
+<a id="原图卡成本之外还要画可行性约束"></a><!-- legacy heading -->
+## 原图卡：成本之外，还要画可行性约束
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ReDON F10：共享组的训练准确率和目标帧率下的功耗、调制频率](../experimental/assets/todaes-2026-redon-F10.png)](../experimental/assets/todaes-2026-redon-F10.png)
+
+**18 页 ACM TODAES 作者稿，F10 物理 p11；§4.2.4–4.2.5，p11–13。** [精确版本、署名与许可](../experimental/README.md#redon-f10)。**数据 → 选图：** 若同一目标速率既有成本又有器件约束，像 (b) 一样给柱、线分别注明单位，并把限制线归到正确的轴：横轴 Desired FPS，堆叠柱读左轴电功耗 **mW**，紫线读右轴所需 SLM 调制频率 **kHz**；灰虚线是商用 LC-SLM 的 **10 kHz** 参照，不是功耗上限。横轴各点并非等间隔数值，不能按画面距离估算斜率。
+
+(b) 是 §4.2.5 的器件与数字运算模型估算：图示电功耗开销不等于含激光器的整机总功耗，所需频率超过参照线也不证明现有器件已达到该 FPS。不同单位的柱线高度不能直接比较。
+
+(a) 是共享组大小与训练准确率的取舍，横轴参数数目为反向对数刻度，纵轴为训练准确率；不是测试集泛化或存储字节。**版本内有冲突：** 图内与 §4.2.4 标 `i=3,j=5`，图注却写 `i=1,j=1,2,3,4,5`；保留原图并提示，不据此合并配置或推算其他实验。两面板也不是同一批点的两个坐标投影。
+
+[机制 F5：共享哪些参数](../gallery/papers/todaes-2026-redon.md#f5) · [F9：另一组层配置与参数预算](#redon-f9)。机制图解释共享对象，不独立验证本图功耗估计。
+
+<a id="ldc-f11"></a>
+<a id="原图卡设备名称不等于测量层级倍数不等于绝对量"></a><!-- legacy heading -->
+## 原图卡：设备名称不等于测量层级，倍数不等于绝对量
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![LDC F11：NVMe 配置下 YCSB A/C 的系统吞吐与组内增益](../experimental/assets/eurosys-2026-ldc-F11.png)](../experimental/assets/eurosys-2026-ldc-F11.png)
+
+**18 页 EuroSys 2026 作者稿，F11 物理 p11，§5.4。** [精确来源、署名与许可](../experimental/README.md#ldc-f11)。图注虽为 “NVMe SSD Throughput”，正文测的是使用 NVMe SSD 的 **Twig-kv 系统吞吐（MOps/s）**，不是单盘 GB/s、峰值 IOPS 或模拟输出。YCSB A 含 50% 写，YCSB C 为 100% 读，每副本缓存设为 33.3%。
+
+**数据 → 选图：** 同时关心实际处理量与相对收益时，保留绝对量柱高，再标组内倍数：2.5× 以 YCSB A 的 OrigCache 为分母，2.2× 以 YCSB C 的 OrigCache 为分母。A 的倍数较大，但图中 LDC 的 C 吞吐更高；不能仅按倍数排名绝对吞吐，也不能把不同读写组成视为同一种操作成本。
+
+此图说明这些 NVMe 条件下仍有收益，没有同面板的 SATA 配对，不能单靠它量化换盘收益或把差距归给某一个组件。[机制 F4](../gallery/papers/eurosys-2026-ldc.md#f4)定位逻辑缓存池；[F10](experimental-sensitivity.md#ldc-f10)另问需要多大缓存才能匹配性能，条件与分母不同。
+
+<a id="hypas-f5"></a>
+<a id="原图卡优化工具耗时跨数量级怎样保留时间预算"></a><!-- legacy heading -->
+## 原图卡：优化工具耗时跨数量级，怎样保留时间预算？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![HyPAS F5：全部基准、图例与对数运行时间轴](../experimental/assets/dac-2026-hypas-F5.png)](../experimental/assets/dac-2026-hypas-F5.png)
+
+**7 页 DAC 2026 作者固定 Git 稿，F5 物理 p6。** [署名、同版来源与 CC BY 4.0](../experimental/README.md#hypas-f5) · [§4–4.1 方法，p5](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=5)。本篇是样本外补充，实验图独立计数，不改变固定 100 篇覆盖。
+
+横轴是基准及 Average，纵轴为工具 **Runtime (s)**、以 10 为底的对数刻度；没有相对系统归一化分母。六组分别为竞赛前三名、OpenROAD、文献 [28]（DREAMPlace4.0）和 HyPAS。图注注明最大时间限制 **7200 s**：贴近上限的柱不能自动读作已收敛完成，缺柱也不补零；文中未为 Average 另给聚合公式，本卡不推定均值类型。
+
+§4 描述 i7-14700K、RTX 4090、128 GB RAM 的工作站与 ASAP7／NLDM 评估，§4.1 同时说明前三名使用竞赛参考数据。因此不能把所有柱当作同一硬件现场重测。这里是布局优化运行成本，不是目标芯片实测时延；更短运行时间不独立证明更高 PPA，质量指标另见同页及前页表格。
+
+**数据 → 画法：** 跨数量级的绝对成本可用对数轴分组柱，但应同时写明运行上限与来源条件；柱高差不是秒数差。先从[同文机制 F2](../gallery/papers/dac-2026-hypas.md#f2)辨认优化流程，再用本图比较成本，不能从流程阶段数推算耗时。
+
+<a id="hypas-f6"></a>
+<a id="原图卡为什么加权质量能超过-100却不等于硬件加速"></a><!-- legacy heading -->
+## 原图卡：为什么加权质量能超过 100%，却不等于硬件加速？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![HyPAS F6：完整权重扫描与正负质量评分](../experimental/assets/dac-2026-hypas-F6.png)](../experimental/assets/dac-2026-hypas-F6.png)
+
+**F6 物理 p6，7 页 DAC 2026 作者固定稿，样本外。** [精确署名与 CC BY 4.0](../experimental/README.md#hypas-f6) · [§4.2，p5–6](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=5)。原 F6 未单列图例；请连同[同页 F5 的六系列图例](#hypas-f5)看，不从此裁图单独猜颜色对应方案。
+
+本图仅使用 `aes` 基准，横轴六个 `(α, β, γ)` 配置分别对 TNS、总功耗、HPWL 的改善率加权。各改善率参照原始输入布局，纵轴 `Imp. Δ (×10³ %)` 是 `Δtotal = α·ΔTNS + β·Δpower + γ·ΔHPWL`，**不是除以权重和的平均值**。999 倍权重放大了评分；例如正文给 `(1,999,999)` 的 HyPAS 分数 30132%，不表示芯片性能提高 30132%。
+
+**数据 → 画法：** 在同一权重组内比较方案，保留零线和负值；跨组先看评价函数怎样改变，而不是把六组当成同一性能指标的趋势。图不拆出各分量的独立改善，更不能据总分断言三项目标都改善。这是布局工具的评估结果，不是实物芯片测量。
+
+与 [F5 工具运行时间](#hypas-f5)分开读：F5 的多基准耗时对应 §4.1 的默认 `α=β=γ=1`；F6 的六组权重没有给出配对运行时间，不能将两图拼成同配置的成本—质量散点或 Pareto 曲线。
+
+<a id="assassyn-f13"></a>
+<a id="原图卡组件面积相加为什么仍不等于最终芯片面积"></a><!-- legacy heading -->
+## 原图卡：组件面积相加，为什么仍不等于最终芯片面积？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Assassyn F13：完整八设计面积组成图](../experimental/assets/isca-2025-assassyn-F13.png)](../experimental/assets/isca-2025-assassyn-F13.png)
+
+**F13 物理 p10，16 页 ISCA 2025 作者固定稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#assassyn-f13) · [§6 综合方法，p9](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=9) · [§7 Q4，p11](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=11)。
+
+横轴是八个目标设计，不是八次运行；纵轴为各设计内部的面积百分比。`func` 是功能逻辑，`fifo` 是承担阶段寄存的 FIFO，`sm` 是阶段执行记账的计数状态机。方法用 Yosys＋ASAP7 综合 RTL，内存相关模块被 blackbox 排除；这是综合估算，不是硬件面积实测。
+
+**数据 → 画法：** 比较组成可用 100% 堆叠，但必须交代分母从哪里来。Q4 说明，为避免整体综合扁平化后丢失层级，作者对各组件单独综合再相加，并提示这可能略增各组件面积。因此每柱的 100% 是该设计按此方法汇总的组件面积，不是完整芯片面积；等高柱也不表示绝对面积相同。`kmp` 的状态机占比大不能单独证明它的绝对开销最大，原图未给绝对面积值。
+
+与 [F17 的 CPU 配置取舍](#assassyn-f17)不同，本图按功能／FIFO／状态机拆分多个设计，不提供同一设计的性能收益，也不是 seq／comb 分解。想定位被计入的结构，查看[同文 F10 的 FIFO 与事件记账原图](../gallery/papers/isca-2025-assassyn.md#f10)；结构图本身不能验证这些比例。
+
+<a id="assassyn-f12"></a>
+<a id="原图卡32-倍面积归一性能是否就是运行快-32-倍"></a><!-- legacy heading -->
+## 原图卡：32 倍面积归一性能，是否就是运行快 32 倍？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Assassyn F12：完整双面板面积归一性能图](../experimental/assets/isca-2025-assassyn-F12.png)](../experimental/assets/isca-2025-assassyn-F12.png)
+
+**F12 物理 p10，16 页 ISCA 2025 作者固定稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#assassyn-f12) · [§6 方法，p9](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=9) · [§7 Q3，p10–11](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=10)。
+
+纵轴是 `Speedup/(Normalized Area)`，即相对参考实现的性能倍数，再除以相对同一参考的面积倍数；无量纲，不是秒、IPC 或绝对每平方微米吞吐。左面板比较手工实现，右面板比较 HLS 生成实现，各设计有自己的参考对象。`gmean` 是汇总，不是额外工作负载，跨柱不能据倍数排名绝对性能。
+
+**数据 → 画法：** 合成指标用于比较性能／面积的相对效率，轴名必须保留分母；要判断改善来自速度还是面积，还需分别查看 [F15 性能原图](experimental-validation.md#assassyn-f15)及[同页 F14 面积原文（未收录原图）](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=10)。轴采用 2 的幂刻度，显示顶端为 8；`kmp` 的 32、`spmv` 的 20 是原图保留的越界值，不能按可见柱顶读成 8，也不能把 32 解释为运行快 32 倍。
+
+Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假定性能相同；CPU 与 HLS 加速器的性能来自模拟。面积用 Yosys＋ASAP7 综合估算，并排除内存相关模块；不是全部设计都经同一种性能测量，更不是实物芯片结果。正文还说明 systolic PE 的参考 Gemmini 支持更多数据流灵活性，因此不能把面积差全归给语言本身。
+
+<a id="looppoint-f1"></a>
+<a id="原图卡仿真要多久估计的小时数依赖什么假设"></a><!-- legacy heading -->
+## 原图卡：仿真要多久——估计的小时数依赖什么假设？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![LoopPoint F1：完整预计仿真时间图](../experimental/assets/taco-2026-looppoint-F1.png)](../experimental/assets/taco-2026-looppoint-F1.png)
+
+**F1，物理 p3／印刷 37:3，25 页 TACO 扩展作者稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#looppoint-f1) · [完整图注，p3](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=3) · [§2：区间大小与采样方法，p5](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=5)。
+
+横轴为 NPB.B／C／D 与 SPEC.Train／Ref 五类套件输入；图例为 Detailed Sim、Time-based Sampling、BarrierPoint、LoopPoint。纵轴 **Sim. Time (in hours)** 使用对数刻度，右侧 1 hour／day／month／year／decade 是同一时间量的参照，不是另一组测量。不能把柱高的像素差当作节省小时数。
+
+图注明确这是**预计**仿真时间：8 threads、passive OpenMP wait，假设总仿真速度 **100 KIPS**，并有**无限仿真资源**，因而最长仿真区间决定总体完成时间。它不是目标应用运行时间，也不是部署有限机器后实际等候多久；不能按此图计算实际资源账单。各组柱与误差线覆盖对应套件和输入下的基准，作者称平均结果，但未明确误差线的统计定义，不标作标准差、置信区间或重复运行波动。
+
+**数据 → 画法：** 数量级跨度很大时，可用对数轴与易读的同单位参考线；同时把估算假设写在图旁。需要核对实际仿真加速时另看 [F9](experimental-validation.md#looppoint-f9)，不能用本图的资源假设替代 F9 的执行条件；[F2 的流程](../gallery/papers/taco-2026-looppoint.md#f2)解释哪里选区间，不证明这些小时数已经实测。
+
+<a id="hmfs-f7"></a>
+<a id="原图卡峰值柱图省略了哪个配置维度"></a><!-- legacy heading -->
+## 原图卡：峰值柱图省略了哪个配置维度？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![HMFS F7：五种文件系统的峰值元数据吞吐](../experimental/assets/socc-2025-hmfs-F7.png)](../experimental/assets/socc-2025-hmfs-F7.png)
+
+**F7，14 页 SoCC 2025 作者发布正式稿，物理 p8，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hmfs-f7) · [图、§5.1 设置与 §5.2–5.3](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=8)。
+
+横轴为 **Create、Stat、Delete、Mkdir、Statdir、Rmdir** 六类操作，纵轴 **Throughput (Op/s)** 为每秒操作数，M 表示百万；五种颜色／纹理对应五个系统，不是同一次请求的可加总阶段。这里是实机评估的绝对吞吐，没有归一化基线。§5.2 对每个文件系统增加客户端数，最多 360（5 台机器 × 72 超线程），报告测得的最高聚合吞吐。因此柱高不是在一个共同客户端数下比较，图也未标明各柱在哪个客户端数达到峰值。
+
+§5.1 的默认分布式配置为一个 NUMA 节点上的单元数据服务器、36 个工作线程；Ext4-DAX 在本地 NUMA 节点运行，不涉及网络。每个 mdtest 客户端独占一个超线程、保持一个在途请求，并在自己的目录操作 100 万文件；每项测试运行三次取平均。柱图没有给出三次运行的离散程度，不能据此读出误差区间，也不能把细小或不可辨认的柱当成零。
+
+**数据 → 画法：** 想比较扫描所得的峰值，用分组柱并写明选取规则；想比较达到峰值需要多少并发，应展示客户端数扫描曲线，单靠本图无法回答。对读 [F8](#hmfs-f8)：它用单个客户端测平均操作时延，不能由本图峰值吞吐取倒数得到；[F11](experimental-sensitivity.md#hmfs-f11)虽有客户端扫描，但测共享目录的争用，不能替本图补出各自峰值配置。
+

@@ -1,0 +1,78 @@
+"""Build the experimental landing page using the same short-page routing as design."""
+import argparse
+import json
+import re
+from pathlib import Path
+from scripts.reading_navigation import page_routes, combine_pages, verify_routes
+
+ROOT = Path(__file__).resolve().parents[1]
+EXPERIMENTAL_FILES = tuple('docs/experimental-' + name + '.md' for name in (
+    'browse', 'selection', 'time', 'validation', 'sensitivity', 'components', 'cost', 'sources'))
+TITLES = ('全部缩略图', '选图矩阵与对读练习', '时间序列', '预测、验证与工作量',
+          '参数、规模与负载扫描', '分解、消融与内部指标', '性能、成本与多指标', '仅原文链接的实验读法')
+GROUPS = ('time', 'validation', 'sensitivity', 'components', 'cost')
+MAX_PAGE_BYTES = 100 * 1024
+
+
+def routes(root=ROOT):
+    return page_routes(root, EXPERIMENTAL_FILES)
+
+
+def combined_text(root=ROOT):
+    return combine_pages(root, EXPERIMENTAL_FILES)
+
+
+def check_routes():
+    return verify_routes(ROOT, EXPERIMENTAL_FILES, 'docs/experimental-figures.md',
+                         'scripts/experimental_legacy_anchors.json')
+
+
+def render():
+    manifest = json.loads((ROOT / 'experimental/figures.json').read_text())
+    count = len(manifest['figures'])
+    papers = len({f['source_id'] for f in manifest['figures']})
+    text = combined_text()
+    sources = len(re.findall(r'^## \d+\.', text, re.M))
+    lines = ['# 实验数据图：什么数据用什么图？', '',
+             '[首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)', '',
+             f'当前展示 **{count} 张实验原图（{papers} 篇论文）**，另保留 **{sources} 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。', '',
+             '## 先看图，再选数据问题', '',
+             '| 数据问题 | 一张原图预览 |', '|---|---|']
+    for key, title in zip(GROUPS, TITLES[2:7]):
+        section = text.split(f'<a id="browse-{key}"></a>')[1].split('<a id=')[0]
+        image = re.search(r'<img src="([^"]+)" alt="([^"]+)" width="\d+">', section)
+        assert image, key
+        target = 'experimental-browse.md#browse-' + key
+        lines.append(f'| [{title}]({target}) | [<img src="{image[1]}" alt="{image[2]}" width="240">]({target}) |')
+    lines += ['', '## 完整选读', '']
+    for name, title in zip(EXPERIMENTAL_FILES, TITLES):
+        count = len(re.findall(r'!\[', (ROOT / name).read_text()))
+        suffix = f'：{count} 张完整原图。' if count else '。'
+        lines.append(f'- [{title}]({Path(name).name}){suffix}')
+    lines += ['', '## 旧链接兼容入口', '',
+              '原书签仍定位到同名 ID；点击链接进入新页。GitHub Markdown 不执行自动重定向。', '']
+    for anchor, target in routes().items():
+        lines += [f'<a id="{anchor}"></a>', f'[{anchor}]({target.removeprefix("docs/")})', '']
+    return '\n'.join(lines).rstrip() + '\n'
+
+
+def build(check=False):
+    outputs = {'docs/experimental-figures.md': render(),
+               'docs/experimental-routes.json': json.dumps(routes(), ensure_ascii=False, indent=2) + '\n'}
+    for name in EXPERIMENTAL_FILES:
+        assert (ROOT / name).stat().st_size < MAX_PAGE_BYTES, name
+    assert len(outputs['docs/experimental-figures.md'].encode()) < MAX_PAGE_BYTES
+    for name, value in outputs.items():
+        path = ROOT / name
+        if check:
+            assert path.read_text() == value, f'Regenerate {name}'
+        else:
+            path.write_text(value)
+    check_routes()
+    print('Experimental navigation: routes and legacy anchors current; every reading page <100 KiB.')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--check', action='store_true')
+    build(parser.parse_args().check)

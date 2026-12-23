@@ -14,7 +14,7 @@
 
 版本许可依据：[精确作者仓库版本](https://github.com/were/were.github.io/blob/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf)，16页 PDF 首页明确 CC BY 4.0。源 PDF SHA-256：`25f4c9c011703b3bcb557a231860bedb3d9aa4c930fbe0530c7df598e0a66ee2`；git blob：`8623bdf88f94c8b9584042b4c60eb7fd713d5f9c`。PDF不随库分发。
 
-[实验 F12：面积归一性能](../../docs/experimental-figures.md#assassyn-f12) · [实验 F13：组件面积组成](../../docs/experimental-figures.md#assassyn-f13)解释 F10 中 FIFO 与事件记账结构的估算成本；单独综合组件之和不等于完整芯片面积。
+[实验 F12：面积归一性能](../../docs/experimental-cost.md#assassyn-f12) · [实验 F13：组件面积组成](../../docs/experimental-cost.md#assassyn-f13)解释 F10 中 FIFO 与事件记账结构的估算成本；单独综合组件之和不等于完整芯片面积。
 
 [F4：代码着色、异步调用与跨 stage 引用](#f4) → [F7：编译改写](#f7)。
 
@@ -43,7 +43,7 @@ F3 是工具工作流：语言前端经程序 IR 与编译重写，分别生成�
 </details>
 
 <a id="target-ipc-vs-simulation-rate"></a>
-**再判断一次：** 对照 [F15(a) 的 CPU IPC](../../docs/experimental-figures.md#assassyn-f15) 与 [F16 的 Simulated k-cycles/s](../../docs/experimental-figures.md#assassyn-f16)，各是谁的速度？F16 的柱更高，能否说目标芯片更快？F15 的均值接近，是否已证明与 RTL 行为一致？
+**再判断一次：** 对照 [F15(a) 的 CPU IPC](../../docs/experimental-validation.md#assassyn-f15) 与 [F16 的 Simulated k-cycles/s](../../docs/experimental-cost.md#assassyn-f16)，各是谁的速度？F16 的柱更高，能否说目标芯片更快？F15 的均值接近，是否已证明与 RTL 行为一致？
 
 <details><summary>展开：目标行为、工具速度与对齐证据</summary>
 
@@ -172,7 +172,7 @@ F10 展示生成的 SystemVerilog RTL：stage 执行逻辑配合事件计数器�
 
 [原文物理页2：F1、图注与 §1](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-画法提示：提出工具的动机时，保留同名输入与产物，用上下两排显示协作关系如何变化；别用流程图上的优势标签代替验证。继续看 [F3 的编译与双后端](#f3)，或 [F2 的目标硬件](#f2)，把“构建工具”与“被工具建模的系统”分开；[F15/F16 实验读法](../../docs/experimental-figures.md#assassyn-f15)另分目标行为与工具速度。
+画法提示：提出工具的动机时，保留同名输入与产物，用上下两排显示协作关系如何变化；别用流程图上的优势标签代替验证。继续看 [F3 的编译与双后端](#f3)，或 [F2 的目标硬件](#f2)，把“构建工具”与“被工具建模的系统”分开；[F15/F16 实验读法](../../docs/experimental-validation.md#assassyn-f15)另分目标行为与工具速度。
 
 修改：Complete Figure 1 cropped from the exact 16-page author Git PDF and rasterized at 432 dpi; both workflow panels, team icons, annotations, all arrows, panel headings and dashed alignment link retained; caption and prose excluded; no redrawing or recoloring.
 

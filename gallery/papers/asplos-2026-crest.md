@@ -8,15 +8,15 @@
 
 读图路径：[F1](#f1) → [F5](#f5) → [F6](#f6) → [F7](#f7) → [F8](#f8) → [F9](#f9) → [F10](#f10)。先找谁发起 RDMA 访问、记录和 redo log 放在哪里，再看记录头的汇集元数据与各 cell 的 EN、提交时间戳和值如何分开。这里的 cell 是记录中的列字段，不是计算核心。
 
-同版实验原图：[F16：改变热点集中程度](../../docs/experimental-figures.md#crest-f16) ↔ [F18：固定偏斜后扫描写比例](../../docs/experimental-figures.md#crest-f18)。F16 分别减少 TPC-C 仓库数、增大 SmallBank／YCSB 的 Zipf θ；F18 在两种固定 θ 下改变 YCSB 读写组成，是不同的控制变量（§8.5，物理 p12–13）。
+同版实验原图：[F16：改变热点集中程度](../../docs/experimental-sensitivity.md#crest-f16) ↔ [F18：固定偏斜后扫描写比例](../../docs/experimental-sensitivity.md#crest-f18)。F16 分别减少 TPC-C 仓库数、增大 SmallBank／YCSB 的 Zipf θ；F18 在两种固定 θ 下改变 YCSB 读写组成，是不同的控制变量（§8.5，物理 p12–13）。
 
 对照 [XTRA F3](sosp-2026-xtra.md#f3)：XTRA 在共享 CXL 池中设置独立的 Coordination Directory 存锁与版本；CREST 在记录头聚合 Lock 与 EN Array，并在各 cell 中保留版本和值。练习：分别圈出协调者取得同步状态需要访问的区域。比较的是布局与访问边界，不说明两者协议等价，也不能据图推导性能优劣。
 
 版本与许可：[固定作者Git文件](https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf)，2,974,646字节、18个物理页（ACM封面加17页正文）。物理第2页可见 CC BY 4.0、作者版权声明及 DOI 10.1145/3779212.3790148。Git blob：`58431c04f1616ff0ef59373d12551f7a9ad89be0`；源PDF SHA-256：`8959c95983881113fa914d9ef6afae5b50ad462b15b307d323b755578dd5eb03`。已目视核对版权页、物理p5/p6整页、图注和最终裁图，并核对 §3、§4.1–4.2；未发现F5/F6中的第三方署名或单图许可例外。不上传PDF，不声称已对其余图完成审核。
 
-实验原图：[F11：协调者扫描中的峰值与终点](../../docs/experimental-figures.md#crest-f11)，可连读同页 F12／F13 的时延指标；吞吐曲线不能代替尾时延曲线。
+实验原图：[F11：协调者扫描中的峰值与终点](../../docs/experimental-sensitivity.md#crest-f11)，可连读同页 F12／F13 的时延指标；吞吐曲线不能代替尾时延曲线。
 
-动机实验原图：[F2：FORD／Motor 的吞吐与争用](../../docs/experimental-figures.md#crest-f2) → [F3：中止率](../../docs/experimental-figures.md#crest-f3)／[F4：阶段耗时](../../docs/experimental-figures.md#crest-f4)。F2 没有 CREST 曲线，两种负载各有自己的争用变量与纵轴范围。
+动机实验原图：[F2：FORD／Motor 的吞吐与争用](../../docs/experimental-sensitivity.md#crest-f2) → [F3：中止率](../../docs/experimental-components.md#crest-f3)／[F4：阶段耗时](../../docs/experimental-components.md#crest-f4)。F2 没有 CREST 曲线，两种负载各有自己的争用变量与纵轴范围。
 
 ## F1
 

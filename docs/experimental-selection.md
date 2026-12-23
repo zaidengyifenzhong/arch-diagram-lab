@@ -1,0 +1,210 @@
+# 实验选图矩阵与对读练习
+
+[实验图鉴总览](experimental-figures.md) · [按数据问题扫图](experimental-browse.md#browse-experiments)
+
+<a id="按问题选图"></a>
+<a id="choose-by-data"></a>
+<a id="我有什么数据要回答什么"></a><!-- legacy heading -->
+## 我有什么数据，要回答什么？
+
+**可直接看原图**表示本页有完整图片和署名；**原文链接**表示须打开论文，本页没有该图。先选数据与问题，再进入图卡核对版本、单位和实验条件；图形相同不等于数据可比较。
+
+| 我有什么数据 | 我要回答什么／先尝试什么表达 | 可直接看原图 |
+|---|---|---|
+| 不同语言实现的代码量及组成 | 同设计配对并保留绝对行数，写明参照语言和排除项 | [Assassyn F11：表达成本代理量](experimental-cost.md#assassyn-f11) |
+| 共享对象上增加并发客户端，各操作的聚合吞吐 | 操作分面，区分争用平台期与继续增长；写清服务器和总工作量 | [HMFS F11：共享目录并发](experimental-sensitivity.md#hmfs-f11) |
+| 多个系统随同一自变量变化：多条线还是分面？ | 同一操作／负载和统计量内叠加系统曲线；操作、负载或 Avg／P50 改变时分面，保持图例身份。单位相同仍须标各面板轴范围，只在条件对齐处读数；两论文不是同场实验 | [HMFS F11：操作分面、系统多线（Op/s）](experimental-sensitivity.md#hmfs-f11) ↔ [CREST F12：负载×统计量分面（μs）](experimental-sensitivity.md#crest-f12) |
+| 各组基线不同：只看相对值，还是也要绝对成本？ | 要比较组成与相对得失，可用共用基线分母的堆叠，但不称 100% 占比；绝对成本也重要时，加总量标注。两例只对照画法，不跨论文比较性能 | [PIPM F4：时间组成，未给绝对秒数](experimental-components.md#pipm-f4) ↔ [Assassyn F11：相对代码量＋绝对行数](experimental-cost.md#assassyn-f11) |
+| 同一输入下的目标函数与拟合输出 | 叠加曲线查看局部偏离，保留各面板输出刻度；不是累计比例 | [ReDON F4：非线性表达能力](experimental-validation.md#redon-f4) |
+| 同一应用运行中随周期变化的 IPC | 如何同时看到全程与局部？用时间序列＋范围明确的放大图，保留不同刻度 | [LoopPoint F3：全程与选中区域](experimental-time.md#looppoint-f3) |
+| 对照没有完整结果 | OOM 保留项目位置并标原因；未完成测试的折线止于最后观测点，不补零或插值；仅完成部分阶段的数值保留范围标注，不参加完整任务排名 | [Fused3S F8(a/c)：OOM](experimental-components.md#fused3s-f8) · [XTRA F9 SmallBank：活锁后无结果](experimental-sensitivity.md#xtra-f9) · [Fix F8(b)：map-only，缺少分解另说](experimental-components.md#fix-f8) |
+| 每次访问常命中，整笔事务也无需等待吗？ | 分开逐键命中、事务全部远程访问命中与停顿时间占比，百分比不能相加；用不同图例和轴标出统计对象 | [XTRA F2：同一 Tigon 实验的三种百分比](experimental-components.md#xtra-f2) |
+| 命中事件与等待周期是否讲同一件事 | 分开计数与时间分母，不把基线归一化损失当自身占比 | [PIPM F11 命中率](experimental-components.md#pipm-f11) ↔ [F12 停顿周期](experimental-components.md#pipm-f12) |
+| 总体事件比例与事件内部原因比例 | 分面明确总体与条件分母，不拼成百分比堆叠 | [CREST F3：中止率与假冲突占比](experimental-components.md#crest-f3) |
+| 同一批负载的预测值与参照值 | 哪些负载偏离？按同一负载配对；不同量纲分面 | [LoopPoint F5：配对误差](experimental-validation.md#looppoint-f5) · [F8：百分比与 MPKI 差](experimental-validation.md#looppoint-f8) |
+| 实测值与预测值逐点配对 | 横轴实测、纵轴预测；相同单位与对数刻度，区分等值线、固定相对误差线和置信区间 | [OSplit v1 F3：iteration 时长配对散点](experimental-sources.md#osplit-paired-validation)（仅原文链接，未收录原图） |
+| 两种验证环境，或误差与成本两组数 | 参考是谁、代价算什么？保留不同指标与计时边界 | [LoopPoint F12：模拟／硬件 ROI 验证](experimental-validation.md#looppoint-f12) · [F11：误差与模拟工作量](experimental-validation.md#looppoint-f11) |
+| 性能与面积合成一个相对指标 | 轴名写出除法及参考对象，保留超出轴顶的数值；需要解释收益来源时回看性能和面积各项 | [Assassyn F12：面积归一性能](experimental-cost.md#assassyn-f12) |
+| 估算组件如何组成每个设计的面积 | 100% 堆叠比较组成；就地说明分母的取得方法，单独综合之和不等于整体综合面积 | [Assassyn F13：组件面积估计](experimental-cost.md#assassyn-f13) |
+| 同一输入在不同目标权重下的结果质量 | 分组写出权重与评分公式，保留正负方向；跨组改变了评价尺度，不能按柱高直接称性能提升 | [HyPAS F6：加权质量](experimental-cost.md#hypas-f6) ↔ [F5：工具成本](experimental-cost.md#hypas-f5) |
+| 优化工具在不同基准上的运行成本 | 保留绝对秒数、对数刻度和时间上限；质量另查，不能把更快运行当作更好的电路 | [HyPAS F5：工具运行时间](experimental-cost.md#hypas-f5) |
+| 工具在多种负载上的模拟吞吐 | 数量级跨度大时标明对数刻度；别读作目标硬件频率。整体速率与每 FPGA 速率也须分开 | [Assassyn F16：模拟 k-cycles/s](experimental-cost.md#assassyn-f16)；[Lotus／FireAxe：资源分母（仅原文链接）](experimental-sources.md#lotus-resource-normalization) |
+| 同一对方案，任务与指标同时变化 | 按任务分面，保留各自单位与执行位置，不拼总量或比较柱高 | [LDC F13：吞吐／嵌套时延／连接耗时](experimental-cost.md#ldc-f13) |
+| 同一事件的本地命中比例，未命中有多个目的地 | 按工作负载分组保留百分比；未分类的余数不能自动命名为某一种访问 | [PIPM F11：本地内存命中率](experimental-components.md#pipm-f11) |
+| 数据集增长时，同时观察系统吞吐与操作延迟 | 共用规模横轴与系统图例，按 Op/s、μs 分面；先核各自并发条件，不把两指标取倒数互推 | [HMFS F13：元数据总量敏感性](experimental-sensitivity.md#hmfs-f13) |
+| 同一个压力概念由不同参数控制 | 按工作负载分面，保留各自自变量、方向和单位倍率；不要拼成共同数轴或比较线条斜率 | [CREST F16：仓库数与 Zipf 参数](experimental-sensitivity.md#crest-f16) |
+| 改变操作组成，同时比较两种访问偏斜 | 将偏斜度分面、面板内扫描写比例；保留各自刻度与同条件基线 | [CREST F18：写比例下的排名切换](experimental-sensitivity.md#crest-f18) |
+| 目标速率同时受资源成本和器件频率约束 | 分开标成本与需求量的轴，给限制线注明所属单位 | [ReDON F10(b)：mW 与 kHz](experimental-cost.md#redon-f10) |
+| 事件被判为有害的比例，而非损失有多大 | 用成对百分比柱比较各工作负载；耗时幅度另画，不能把事件率当减速比 | [PIPM F5 → F4](experimental-components.md#pipm-f5) |
+| 相对收益与绝对处理量可能给出不同排序 | 保留原单位柱高，再将倍数标在各自基线组内 | [LDC F11：MOps/s 与组内倍数](experimental-cost.md#ldc-f11) |
+| 横轴与曲线分别编码两个输入因素 | 用分面区分操作，明示图例参数与各面板刻度 | [HMFS F14：长度与前缀模式](experimental-sensitivity.md#hmfs-f14) |
+| 同配置的不同指标，还是同指标的不同条件？ | XTRA 用双轴保留同配置的吞吐（K txn/s）与时延（μs），柱线交点没有数值意义；CREST 将偏斜度分面，均为吞吐（MOPS），但上限为 6／8，须读各自刻度。前者也按工作负载分面：双轴与分面可以同时使用。两论文不是同场对照 | [XTRA F12：双轴](experimental-cost.md#xtra-f12) ↔ [CREST F18：同指标分面](experimental-sensitivity.md#crest-f18) |
+| 同图含原型测量与模拟指标 | 分面保留方法、横轴和各自基线；相邻面板不自动构成配对证据 | [LDC F14](experimental-sensitivity.md#ldc-f14) |
+| 只比较预定分位数，还是要查任意延迟阈值下的比例？ | 比较典型值或预定尾部指标可画 P50/P99 等离散点；要读任意阈值内的请求比例，需同口径样本的经验 CDF（精度受样本与图分辨率限制）。有限分位点不能恢复这种查询，不能凭它们补画曲线 | [CREST F13：P99/P99.9](experimental-sensitivity.md#crest-f13) ↔ [XTRA F12：P50/P99](experimental-cost.md#xtra-f12)，**两张均不是 CDF**，也不是同场实验。真实 CDF 可回看 [Apt-Serve v1 F10，物理 p21、§6.6](https://arxiv.org/pdf/2504.07494v1#page=21)（**原文链接，未收录原图**）：OPT-13B 下按 ShareGPT／HumanEval／LongBench 分面，负载分别为 6／9／2 req/s；(a) 横轴为 TTFT，(b) 为每请求的 P99 token 间隔，均以秒计。固定横轴阈值读纵轴，可查对应请求指标不超过阈值的累计比例；(b) 不是所有 token 间隔混合后的 CDF，两组边际比例也不能直接当作同时满足两项 SLO 的比例。不同负载不作同场对照 |
+| 波动发生在何时，还是某个延迟阈值覆盖多少观测？ | 时间序列保留发生顺序；CDF 汇总阈值以内的累计比例，不能定位波动时刻，也不能由窗口均值恢复原始延迟分布 | [BlitzScale，OSDI 2025 正式稿 F17，物理 p12（含封面）／印刷 p285，§6.1](https://www.usenix.org/system/files/osdi25-zhang-dingyan.pdf#page=12)（**样本外原文链接，未收录原图**）：每行是一组 trace／模型／集群；五列依次是请求负载轨迹、1 秒窗口平均 TTFT、平均 TBT、评估期间 TTFT CDF、TBT CDF。时间序列横轴为分:秒、时延纵轴为 ms；CDF 横轴为相应时延 ms、纵轴为累计比例。TTFT 是首 token 延迟，TBT 是 token 间隔，不是请求完成时间；§6.1 未细述 TBT CDF 是否先按请求汇总，不将其等同于上方 Apt-Serve 的每请求 P99 token 间隔。各行模型／集群不同，不跨行当同场对照 |
+| 同一配置的平均时延与中位数 | 按负载对齐面板；保留统计量和各自纵轴，不用 P50 代表全部请求 | [CREST F12：Avg 与 P50](experimental-sensitivity.md#crest-f12) → [F13：固定 240 协调者的 P99/P99.9](experimental-sensitivity.md#crest-f13) |
+| 重复运行的波动，还是请求／事务的尾部？ | 运行间离散度用定义明确的标准差条；尾部用明确分位数。Fix 的条描述五次编译运行，CREST 的柱描述事务 P99／P99.9，两者都不自动成为均值的置信区间；CREST 误差线含义未明确，不作解释。两论文不是同场对照 | [Fix F10：均值＋运行标准差（秒）](experimental-cost.md#fix-f10) ↔ [CREST F13：尾部分位数（100 μs）](experimental-sensitivity.md#crest-f13) |
+| 同一验证任务的内存与时间，含未完成项 | 不同单位分面，资源上限和估计单独标记 | [vCXLGen F11：验证成本](experimental-cost.md#vcxlgen-f11) |
+| 多套基准的均值与代表个例 | 汇总和个例分区，保留样本数与共同参照 | [vCXLGen F12：目标运行时间](experimental-sensitivity.md#vcxlgen-f12) |
+| 同一分母下两种占用口径 | 分配量与实际迁移量分组并列，不当作耗时 | [PIPM F13：页与缓存行](experimental-components.md#pipm-f13) |
+| 真机输入、模拟输出与协议检查并存 | 哪一步真的测量了图中指标？分开证据用途，不以 trace 来源代替性能校准 | [PIPM F15：证据边界](experimental-sensitivity.md#pipm-evidence-boundary) |
+| 参数扫档，还是逐步累加优化？ | 扫档用容量数值标明同一方法的不同配置，并保留各负载的参照；累加优化用 Basic → +… 标明继承关系，按输入规模分面。相邻配置差值是此前优化已启用时的增量，不是该开关的独立贡献 | [PIPM F16：256KB／512KB／1MB，各负载相对自身无限容量性能](experimental-sensitivity.md#pipm-f16) ↔ [HMFS F10：Basic 后累加四项优化，按目录规模分面、耗时 μs](experimental-cost.md#hmfs-f10)。前者是模拟性能，后者是枚举实测时延，不跨论文比较数值；另见 [PIPM F15：带宽扫档](experimental-sensitivity.md#pipm-f15) |
+| 看变化趋势，还是精确复述实验配置？ | 图比较各负载在三档带宽下的相对 IPC 收益；配置表列默认 CPU／缓存／链路参数，正文说明扫描如何偏离默认值。PIPM 是周期级模拟：表 2 的每主机 4 核、默认每方向 5 GB/s 须结合 §5.4.2 的缩放规则，不能把 lane 标签当真机带宽测量 | [PIPM F15 原图](experimental-sensitivity.md#pipm-f15) · [同版 p9 表 2／§5.1.2](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=9) · [p11 §5.4.2](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=11) |
+| 固定数据规模，减少硬件一致性区域 | 吞吐随容量变化；机制切换点不能当连续缩容 | [XTRA F11：HCC 容量](experimental-sensitivity.md#xtra-f11) |
+| 资源扫描曲线与固定目标值 | 达到同一吞吐要多少资源？曲线与目标线求交 | [LDC F10：缓存容量需求](experimental-sensitivity.md#ldc-f10) · [与峰值扫描对读](#target-vs-peak) |
+| 加机器，是固定总工作量还是随规模增加数据？ | XTRA 固定每主机数据量，1→8 主机时总数据量增长；HMFS F9(a) 测峰值吞吐，都不能据此读出强缩放加速比。测强缩放应固定总任务量与任务组成，比较完成时间；仅固定数据集不等于固定请求压力，还须交代客户端并发／到达规则 | [XTRA F10：数据随主机增长](experimental-sensitivity.md#xtra-f10) · [HMFS F9：峰值吞吐与数据规模](experimental-sensitivity.md#hmfs-f9) |
+| 扩服务器与扩数据集的两组测量 | 是资源扩展还是数据规模？不同横轴分面 | [HMFS F9：两种扩展性](experimental-sensitivity.md#hmfs-f9) |
+| 固定并发下比较不同操作组合 | 分组柱配就地的操作比例；类别不连成连续趋势，不把不同操作的吞吐倒数当延迟 | [vCXLGen F14：YCSB 配比](experimental-sensitivity.md#vcxlgen-f14) |
+| 线程扫描同时调整硬件资源 | 按工作负载分面，协议共用轴；必须注明随横轴改变的资源，不能仅凭曲线称固定资源扩展 | [vCXLGen F15：资源随规模调整](experimental-sensitivity.md#vcxlgen-f15) |
+| 不同配置各自重新取样后的预测误差 | 逐负载配对并列，注明参照和重新 profiling；不能称作同样本跨配置验证 | [LoopPoint F6：线程配置](experimental-validation.md#looppoint-f6) |
+| 柱子消失时需要区分零值与缺测 | 零值可显式标 0 并保留图例，缺测或失败另用明确标记；不能仅凭没有柱子判断 | [LDC F3：正文确认的零](experimental-components.md#ldc-f3)，不同于 [Fused3S F8 的 OOM](experimental-components.md#fused3s-f8) |
+| 预计周转时间跨越小时到年份 | 对数时间轴配同单位参照，并明示资源与速度假设；估计小时不等于实测小时 | [LoopPoint F1：最长区间决定完成时间](experimental-cost.md#looppoint-f1) |
+| 汇总值可能掩盖逐工作负载差异 | 汇总表旁保留逐项散点与基线；编号只定位对象，不连成时间趋势 | [LDC F18：表与散点](experimental-components.md#ldc-f18)，模拟访问计数结合实机访问时延计算 |
+| 相同指标的跨系统比较 | 按工作负载分组、固定图例；就地列共同预算，并链接系统配置差异，避免误当单因素消融 | [LDC F2：缓存相似度不是命中率或性能排名](experimental-components.md#ldc-f2) |
+| 消融效果是否依赖工作负载 | 分组柱同时保留原系统、消融与完整方案，显示排名变化；不要仅报跨负载平均收益 | [LDC F19：关闭 CBA 在偏斜只读为主的 trace 上可能更差](experimental-components.md#ldc-f19) |
+| 配置的形态示意与同配置下的评估指标 | 示意图与数据图分层、按列对齐；不能把形态点当作测量样本 | [ReDON F3：输入编码与准确率](experimental-components.md#redon-f3) |
+| 按公开操作比例生成的混合工作负载 | 分组柱保留绝对吞吐，配置表给组成；生产标签不等于真实 trace 回放 | [HMFS F15：合成比例负载](experimental-sensitivity.md#hmfs-f15) |
+| 同为时延分解，但各面板带不同单位倍率 | 完整保留轴上的倍率并说明样本口径；分面柱高和刻度数字都不能直接横比 | [CREST F4：100 µs 与 µs](experimental-components.md#crest-f4) |
+| 模型如何随配置选择最优点 | 负载×容量分面，曲线与选择标记分开；交代模型输入和横轴分母，不把估计当测量 | [LDC F6：CBA 估计曲线](experimental-sensitivity.md#ldc-f6) |
+| 按时延区间分类的事务累积周期 | 分桶贡献而非概率？标明累积量、参照和区间阈值 | [vCXLGen F13：LLC 周期分桶](experimental-components.md#vcxlgen-f13) |
+| 层选择的参数量与训练准确率 | 固定配置列对齐两种量纲；同参数预算内找质量差异 | [ReDON F9：调制层选择](experimental-cost.md#redon-f9) |
+| 同一操作的不同路径／请求类别 | 分组报告同单位结果，避免单一汇总掩盖类别差异 | [HMFS F12：同目录与跨目录 rename](experimental-sensitivity.md#hmfs-f12) |
+| 输入由单个大对象换成多个小对象组成的批次 | 保留输入组织方式和批大小，按平台分面；相同比值不等于相同耗时 | [Fused3S F6：小图 batch 1024](experimental-sensitivity.md#fused3s-f6) · [F5：单图输入](experimental-sensitivity.md#fused3s-f5) |
+| 多个输入上，同一策略相对基线有快有慢 | 分组柱保留每个输入的 1× 参照；不要只展示跨输入均值 | [Fused3S F5：跨输入的基线两侧](experimental-sensitivity.md#fused3s-f5) |
+| 分解总量，还是并排报告独立指标？ | 只有同一统计对象、同口径同单位且不重叠的分量才能相加：create 的 KV 与其余耗时可堆叠；吞吐、嵌套查询时延与 join 时间须分面，换算单位也不能变成同一次操作的组成 | [HMFS F2(a)：微秒耗时分解](experimental-components.md#hmfs-f2) ↔ [LDC F13：MOps/s、μs、s 的独立任务](experimental-cost.md#ldc-f13) |
+| 分组配置的参数量与训练／测试准确率 | 两种单位怎样同图对照？先认双轴与对数刻度 | [ReDON F11：参数共享取舍](experimental-cost.md#redon-f11) |
+| 同一设计配置的性能与硬件成本 | 收益是否值得成本？性能分组，成本组成与总量分开标注 | [Assassyn F17：CPU 配置取舍](experimental-cost.md#assassyn-f17) |
+| 带阶段缺失标注的多系统执行时间 | 较短是否因为少计了工作？保留完成范围与缺测说明 | [Fix F8：完整任务与 map-only](experimental-components.md#fix-f8) |
+| 同一总时延中的各阶段耗时 | 时间花在哪里？同口径可加的部分堆叠 | [CREST F14：时延分解](experimental-components.md#crest-f14) |
+| 同一系统移除一个组件的配置对照 | 固定负载与总资源，说明移除如何改变行为及资源划分 | [LDC F8：tiny queue 对照](#component-controls) |
+| 逐步加入机制后的配置结果 | 哪一步改变结果？明确累加配置，勿称独立消融 | [CREST F15：因素分析](experimental-components.md#crest-f15) |
+| 固定每节点资源、改变节点数 | 总资源也在增长吗？分开绝对量和各自基线倍率 | [LDC F9：副本数与总缓存](experimental-sensitivity.md#ldc-f9) |
+| 每个 SM 的活动时间 | 工作分配是否均衡？保留实例编号逐项比较 | [Fused3S F7：逐 SM 对照](experimental-components.md#fused3s-f7) |
+| 端到端比值与局部时间占比 | 局部变快为何不等于整体变快？分开分母和 OOM | [Fused3S F8：整体与局部](experimental-components.md#fused3s-f8) |
+| 同一输入参数扫描的绝对时间与逐点比值 | 参照是否随输入变化？绝对量与比值成对保留 | [Fix F9：树扇出与 slowdown](experimental-sensitivity.md#fix-f9) |
+| 跨数量级的单次与整链耗时 | 单位、计时范围相同吗？对数轴＋条件分面 | [Fix F7：调用与编排](experimental-cost.md#fix-f7) |
+| 同一吞吐数据的绝对量与相对增益 | 要容量预算还是相对提升？保留 Mops/s 柱高，倍数作同组基线标注 | [LDC F8(b)：一套数据，两种读数](#throughput-and-ratio) |
+| 覆盖、吞吐、命中与读写时延 | 中间指标和结果怎样对照？各面板保留分母与条件 | [LDC F8：混合读写](experimental-components.md#ldc-f8) |
+| 同一配置在训练集与测试集上的结果 | 并列分组柱保留样本身份与实际数值，不堆叠；截断轴需直接标明范围 | [ReDON F7：读出公式与泛化差距](experimental-sensitivity.md#redon-f7) |
+| 扩大数据集但保持资源占比 | 按规模分组画绝对量，并就地标明资源也同比增大；组内相对基线不等于跨规模加速 | [LDC F12：固定缓存占比](experimental-sensitivity.md#ldc-f12) · [与固定 HCC 的对读](#dataset-cache-budget) |
+| 硬件延迟参数改变后的相对收益 | 按负载配对柱，图例标清参数单位，纵轴写出归一基线；更高倍数不能代替绝对性能比较 | [PIPM F14：单向链路延迟](experimental-sensitivity.md#pipm-f14) |
+| 不同负载通过不同变量提高争用 | 分面并逐面板保留原变量与方向；不要合成一个通用争用横轴，也不按不同范围的曲线高度跨面板排名 | [CREST F2：既有系统动机实验](experimental-sensitivity.md#crest-f2) |
+| 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |
+| 总数据规模与单笔事务工作量的不同影响 | 两种自变量分面并写清各自固定量；双轴逐指标读数，线性吞吐不与对数尾延迟按高度比较 | [XTRA F1：Tigon 动机实验](experimental-sensitivity.md#xtra-f1) |
+| 同图混合完整方案、消融和上界 | 图例保留全部对照，并就地交代各自假设；归一到同名基线不等于资源条件完全相同 | [PIPM F10：策略与机制消融](experimental-sensitivity.md#pipm-f10) |
+| 固定 HCC 容量下扩大工作集 | 分组显示规模与系统，HCC 容量和数据量分别标明；不泛化为所有系统的总内存预算相同 | [XTRA F8：固定 HCC、扩大数据集](experimental-sensitivity.md#xtra-f8) · [与固定缓存占比的对读](#dataset-cache-budget) |
+| 最多资源是否得到最高结果 | 画完整扫描曲线，不只给终点或最大值；横轴是配置而非时间，回落不单独证明原因 | [CREST F11：峰值与终点](experimental-sensitivity.md#crest-f11) · [与目标求交对读](#target-vs-peak) |
+| 扫描后只保留每项最优结果 | 分组柱必须标明选取规则；要比较达到峰值所需资源，另画扫描曲线，不能将最优柱当固定配置结果 | [HMFS F7：峰值聚合吞吐](experimental-cost.md#hmfs-f7) · [F8：单客户端平均时延](experimental-cost.md#hmfs-f8) |
+| 同单位但系统边界不同的参考值 | 分组柱保留原单位，并显式标出本地／分布式条件；不能直接相减归因 | [HMFS F8：平均元数据延迟](experimental-cost.md#hmfs-f8) |
+| 每个模型候选的训练与测试准确率 | 配对横条避免只显示训练结果；按候选名称对齐不同面板，明示截断坐标 | [ReDON F8：训练／测试](experimental-cost.md#redon-f8) |
+| 每个工作负载的模型与参考结果，以及一个汇总值 | 保留逐项配对，检查偏差是否相互抵消；面板换指标须另标单位 | [Assassyn F15：IPC 与几何均值](experimental-validation.md#assassyn-f15) |
+| 两个层次的并行配置影响模拟周转 | 用双层图例分开目标线程数与区间串／并行；逐配置标明各自完整仿真基线，不把倍数当硬件扩展收益 | [LoopPoint F7：目标核数与模拟资源](experimental-validation.md#looppoint-f7) |
+| 完整基线难以运行时比较采样方法 | 明示理论工作量分母与并行资源假设；不能把未验证的实际加速或误差补进柱图 | [LoopPoint F10：ref 输入与适用性边界](experimental-validation.md#looppoint-f10) |
+| 理论工作量缩减与实际运行加速 | 用显式图例配对两种依据，并另外区分串行／并行资源假设 | [LoopPoint F9：理论与实际](experimental-validation.md#looppoint-f9) |
+| 同一操作在多种输入规模下的时延与优化配置 | 如何读不同轴范围和超轴标注？分面后仍须统一单位 | [HMFS F10：目录枚举](experimental-cost.md#hmfs-f10) |
+| 不同访问条件下的吞吐与 P99 | 是否同时改善？同条件配对，分位数不等于完整分布 | [XTRA F9：事务负载敏感性](experimental-sensitivity.md#xtra-f9) |
+
+| 我有什么数据／还想回答什么 | 原文链接（未内嵌图片） |
+|---|---|
+| 固定目标设计的跨工作负载误差 | [TraceRTL F9](experimental-sources.md#baseline) |
+| 模拟带宽参数扫描 | [CAL CXL-Sim F5](experimental-sources.md#sweep) |
+| 阈值内的累计比例，或区间内样本频数 | [ServerlessLLM F8：请求延迟 CDF 与超时边界](experimental-sources.md#serverlessllm-cdf) · [SupMario F3：CDF](experimental-sources.md#supmario-cdf) · [DICE F22(b)：模拟 flit 直方图](experimental-sources.md#distribution)；二者不是同一实验 |
+| 宿主模拟时间由哪些阶段组成 | [DICE F21](experimental-sources.md#breakdown) |
+| 关闭一个机制后的性能变化 | [TraceRTL F8](experimental-sources.md#ablation) |
+| 两个配置因素交叉，颜色表示同一统计量 | [ModServe F18，作者预印本 arXiv:2502.00937v2，物理 p11、§5.3](https://haoran-qiu.com/pdf/modserve-preprint.pdf#page=11)（**原文链接，未转载／未收录原图**）：横轴是 Text:Image 实例分配，纵轴是图文请求比例，格内数值与色条为 P99 TTFT（秒）；两个模型分面。总预算固定 64 GPU，Text 实例 TP4、Image 实例 TP1，实例数量不能直接相加当 GPU 数。它是配置矩阵，不是芯片空间温度或请求 CDF；按每面板色条读值，不能凭颜色推断未测组合 |
+| 空间位置上的数值差异 | [RUPlace F5：热图](experimental-sources.md#heatmap) |
+| 两个百分比能否连接 | [Virtuoso F19/F20：不同分母](experimental-sources.md#normalization) |
+
+[先辨颜色语义：对象身份、机制候选色阶，还是实验数值？](exercises.md#color-meaning-evidence) 两张已收录机制图与一个仅原文链接的热图例子，不新增热图资产。
+
+**尚无直接原图示例：** 请求尾延迟 CDF／箱线／小提琴、热图。已有 [LoopPoint F3 时间序列](experimental-time.md#looppoint-f3)，不是请求时延分布。单个分位数、样本最大值、逐 SM 柱或文件规模曲线均不能替代这些类型；不会为填分类而重绘或改名。
+
+<a id="target-vs-peak"></a>
+<a id="先看原图找最高点还是找达到目标的资源量"></a><!-- legacy heading -->
+### 先看原图：找最高点，还是找达到目标的资源量？
+
+打开 [LDC F10 完整 PNG](../experimental/assets/eurosys-2026-ldc-F10.png) 与 [CREST F11 完整 PNG](../experimental/assets/asplos-2026-crest-F11.png)：**若问题是“达到既定吞吐需要多少资源”，直接选每条曲线的最高点是否合适？哪张图已画出明确的目标？**
+
+<details>
+<summary>展开答案：纵向找峰值与横向读资源是两种查询</summary>
+
+**图内可见：** LDC F10 的水平线与 OrigCache 容量曲线相交，虚线向横轴标出容量位置；CREST F11 保留协调者扫描点，TPC-C 曲线有回落，却没有固定吞吐目标线。前者适合在同一负载内按指定目标读资源，后者可回答扫描范围内哪里吞吐最高；最高点不自动是达到某个较低目标所需的最少资源。
+
+**同版正文：** [LDC §5.3.2（物理 p11）](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=11)明确目标来自 5 副本、每副本 20% 缓存的 LDC，3.5×／4.35× 是容量比；[CREST §8.3（物理 p11）](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=11)分别报告 240 协调者的相对收益和 TPC-C 的峰值，不能把两者合成一个最优配置结论。两图资源变量、负载和吞吐单位不同，不跨论文比较性能。
+
+**选图规则：** 问“最多能做到多少”保留完整扫描及峰值位置；问“达到这个目标需多少资源”还要给目标线、目标配置和横轴读数。若扫描非单调，满足目标可能有多个区间；应按已测点说明可行范围，不能靠一条连线保证未测配置可达，更不能用峰值柱恢复这些区间。
+
+</details>
+
+[回到 LDC F10 图卡](experimental-sensitivity.md#ldc-f10) · [回到 CREST F11 图卡](experimental-sensitivity.md#crest-f11)
+
+<a id="dataset-cache-budget"></a>
+<a id="先看原图数据变大资源也变大了吗"></a><!-- legacy heading -->
+### 先看原图：数据变大，资源也变大了吗？
+
+先打开 [XTRA F8 完整 PNG](../experimental/assets/sosp-2026-xtra-F8.png) 和 [LDC F12 完整 PNG](../experimental/assets/eurosys-2026-ldc-F12.png)，暂不看答案：**只看两张原图，哪张能回答“不加缓存，数据再大还能撑住吗”？需要补查什么设置？** 两图都按数据集规模分组画吞吐柱，但横轴相似并不保证资源规则相同。
+
+<details>
+<summary>展开答案：先明确“不加”的是哪一种资源</summary>
+
+只看 PNG 还不能确认资源增长规则。查 [XTRA 同版 §5.1–5.2／Table 1（物理 p10）](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=10)，F8 才能用于考察 **HCC 固定 200 MB** 时 S/M/L 数据规模下的吞吐与分位时延；这不等于所有缓存、各系统总内存或部署环境都使用同一预算。Table 1 定义各负载的记录／账户／仓库数量，不能把 S/M/L 当共同字节量，也不能外推到未测规模。
+
+查 [LDC 同版 §5.5（物理 p11）](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=11)及[续文 p12](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=12)，F12 的 10M／25M／50M 数据集同时配有同比增大的缓存，每个副本保持 **33.3% 数据容量**，不是 33.3% 命中率。因此它不能回答固定缓存容量的问题；2.7×／2.6×／2.7× 各相对同组 OrigCache，不是跨规模加速。
+
+**画图建议：** 把“固定 HCC 200 MB”或“缓存随数据同比增长”紧靠图注，详细 workload size 放配置表；需要测固定容量时，保持所考察的缓存容量不变再扫数据规模。两篇的统计对象、单位和系统条件不同，不按柱高跨系统排名。回到 [XTRA F8 图卡](experimental-sensitivity.md#xtra-f8)／[LDC F12 图卡](experimental-sensitivity.md#ldc-f12)核对各自完整边界。
+
+</details>
+
+<a id="parameter-or-time"></a>
+<a id="选图练习多个参数结果还是一次运行随时间变化"></a><!-- legacy heading -->
+### 选图练习：多个参数结果，还是一次运行随时间变化？
+
+先打开本页已有的 **[LDC F8 完整图](experimental-components.md#ldc-f8)** 与 **[F10 完整图](experimental-sensitivity.md#ldc-f10)**（同一 18 页作者稿，物理 p10／p11）。不看答案，分别找出横轴改变的量，再判断能否回答“系统启动后多久稳定”。
+
+再对照已显示的 [LoopPoint F3（物理 p8）](experimental-time.md#looppoint-f3)：横轴明确为运行周期，给出全程与选中区域，而 LDC 横轴改变写入比例或缓存容量。两篇不是同一系统；这里比较的是数据如何沿横轴组织，不比较性能。
+
+| 原图中的轴 | 一项观测表示什么 | 适合回答的问题 |
+|---|---|---|
+| F8(a–c)：Write Percentage (%) | 指定写入比例下，各系统的覆盖率、吞吐或命中率；三个纵轴口径不同 | 改变读写混合后，系统表现如何？ |
+| F8(d)：write／read | 固定 50% 写入条件下，两类操作的时延（μs） | 同一条件下，读与写的代价是否相同？ |
+| F10：Cache size (%) | 指定每副本缓存容量下的吞吐（Mops/s）；LDC 线是固定 20% 缓存的参照 | 要达到相同吞吐，需要多少缓存？ |
+
+<details><summary>答案：画折线，并不会让横轴变成时间</summary>
+
+这两图都不能回答“启动后多久稳定”。F8 的 1%、5%、50% 是实验条件，不是同一次运行的三个时刻；F10 的连线组织容量扫描结果，不表示运行中按这些点逐步扩容。也不能用 F8 的写入比例与 F10 的缓存比例对齐——单位同为百分比，分母却不同。
+
+如果你的数据实际是同一次运行按时间采集的吞吐，另画时间序列：横轴注明相对哪个事件的经过时间，纵轴说明每个采样窗口内的操作数／秒，并标出窗口长度、预热和负载切换。若是多次运行，保留运行编号或说明聚合方法，不能把不同配置的均值拼成一条时间轨迹。这里是读者的数据组织建议，**不是论文已报告的新实验**。
+
+</details>
+
+<a id="throughput-and-ratio"></a>
+<a id="同一份吞吐数据画绝对柱还是只画提升倍数"></a><!-- legacy heading -->
+### 同一份吞吐数据：画绝对柱，还是只画提升倍数？
+
+[直接看完整 LDC F8，定位 (b) 面板](../experimental/assets/eurosys-2026-ldc-F8.png) · [图卡与署名](experimental-components.md#ldc-f8) · [18 页作者稿物理 p10](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=10)
+
+**先问：** 你要回答“每秒能完成多少操作”，还是“比同条件 OrigCache 提高多少”？F8(b) 为什么已经画了柱，还在 LDC 柱顶写 4.5×、4.0×、4.2×？
+
+<details><summary>同一观测值，保留量纲与参照两个读数</summary>
+
+柱高是吞吐 **Mops/s**；柱顶倍数是该写入比例下 `LDC 吞吐 / OrigCache 吞吐`，无单位。同一组内这两种表达不会改变系统快慢排序，但回答不同问题：吞吐差值的单位仍是 Mops/s，能表示增加的处理量；倍数表示相对基线的收益，不能替代容量预算。只看到 4.2×，不知道对应基线就无法还原每秒操作数。
+
+**可借鉴的选图：** 若只有少量条件，像本图一样保留绝对量柱和逐组倍数注记，不必另造一个归一化面板；所有倍数都写清参照。跨 1%、5%、50% 组时，基线随条件改变，4.2× 高于 4.0× 并不单独证明绝对吞吐更高，更不能推导应用请求时延。这里比较的是同一 (b) 面板的两种编码，不拿 (d) 固定 50% 写入条件的微秒时延去换算吞吐，也不假定这些设置是同一份请求轨迹。
+
+</details>
+
+[返回选图索引](#choose-by-data)
+
+<a id="component-controls"></a>
+<a id="已有原图组件移除与逐步添加别混成一个消融标签"></a><!-- legacy heading -->
+### 已有原图：组件移除与逐步添加，别混成一个“消融”标签
+
+[直接打开 LDC F8](../experimental/assets/eurosys-2026-ldc-F8.png) · [F8 图卡与署名](experimental-components.md#ldc-f8) · [直接打开 CREST F15](../experimental/assets/asplos-2026-crest-F15.png) · [F15 图卡与署名](experimental-components.md#crest-f15)
+
+| 对照 | 要固定／交代的条件 | 可支持的解释边界 |
+|---|---|---|
+| LDC 与 LDC-no-tq（F8） | 同一写入比例内比较；§5.2 使用 Zipfian 负载，每副本缓存占数据集 33.3%。LDC 从缓存划出 0.01% 作 tiny queue，因此主缓存略小 | no-tq 移除 tiny queue，写入会影响主缓存；比较的是这一组件及其资源划分带来的整体效果，不是保持所有内部行为不变。OrigCache 是额外基线，不是“只关 tiny queue” |
+| CREST Base → +Cell-Level → +Localized（F15） | 固定工作负载和倾斜面板，按配置累加比较；localized execution 与 parallel commits 需一起启用 | 支持这些配置组合的因素分析，不能拆出两个独立机制各自的收益；MOTOR 不是累加链的下一步 |
+
+**怎么选：** 想检验移除一个组件，先标清组件缺失时系统实际执行什么；想展示逐步构建，则保留依赖组合。两者已有完整原图可看，不需要用参数扫描替代。LDC §5.3 另述的零尺寸 tiny queue／write-around 是未画出的另一变体，不要把它当作 F8 的 LDC-no-tq。
+

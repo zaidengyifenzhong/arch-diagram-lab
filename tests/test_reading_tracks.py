@@ -27,3 +27,9 @@ class ReadingTracksTests(unittest.TestCase):
         build(check=True)
         self.assertGreaterEqual(len(routes()), 260)
         self.assertGreater(check_routes(), 260)
+
+    def test_experimental_legacy_routes_and_page_size(self):
+        from scripts.build_experimental_navigation import build, check_routes, routes
+        build(check=True)
+        self.assertGreaterEqual(len(routes()), 224)
+        self.assertGreater(check_routes(), 224)

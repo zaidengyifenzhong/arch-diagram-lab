@@ -210,7 +210,7 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 
 **借鉴画法：** 保留同名字段与前后引用，用①插入 `StatusCreating` 元数据、②更新父目录 `child` 指针和 `mtime`（正文的 Commit Point）、③改为 `StatusNormal` 串起操作顺序，让提交点落在具体更新上。
 
-**读图边界：** 线是元数据引用，编号不是实测时长；[F2(a) 的 InfiniFS／SingularFS create 基线](experimental-figures.md#hmfs-f2)只说明设计动机，不是 F5 的性能验证，F6 的目录枚举也不是这里的 create 操作。
+**读图边界：** 线是元数据引用，编号不是实测时长；[F2(a) 的 InfiniFS／SingularFS create 基线](experimental-components.md#hmfs-f2)只说明设计动机，不是 F5 的性能验证，F6 的目录枚举也不是这里的 create 操作。
 
 [返回缩略图](design-browse.md#browse-state)
 
@@ -224,7 +224,7 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 
 **可借鉴：** (a) 保留像素平面，改变组边界；(b) 保留层序列，把多个控制函数改为共享控制。各自把参数表达式放在对应结构下，读者能看出减少的是空间组内还是层间的独立系数，而不必用颜色猜共享对象。
 
-**到实验核查：** [同文 F11](experimental-figures.md#redon-f11)在固定层设置后改变共享粒度，查看成本代理量与准确率；[F9](experimental-figures.md#redon-f9)则改变层配置，不能当成 F5 两种共享方式的直接消融。结构公式不是存储字节、实测能耗或精度保证，图中的光路也不是测量时间轴。
+**到实验核查：** [同文 F11](experimental-cost.md#redon-f11)在固定层设置后改变共享粒度，查看成本代理量与准确率；[F9](experimental-cost.md#redon-f9)则改变层配置，不能当成 F5 两种共享方式的直接消融。结构公式不是存储字节、实测能耗或精度保证，图中的光路也不是测量时间轴。
 
 [返回缩略图](design-browse.md#browse-flow)
 

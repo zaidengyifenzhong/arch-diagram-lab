@@ -49,7 +49,7 @@
 
 开篇要对照方法组成时，像 F1 一样共用 Input／Output Layout，将离散优化与可微细化画成两个阶段，再用颜色加 ①②③ 标明只离散、只可微、混合三条方法路径。编号表示范式，不是三次执行的先后；下方连线表示优化流程，上方 Sizing/Buffering 与 Cell Relocation 交代问题范围，都不是芯片互连。
 
-图示不证明混合方法更快、收敛或结果总是更优；具体阶段交接继续看[下方 F2](#hypas-stage-handoff)，工具耗时另看[实验 F5](experimental-figures.md#hypas-f5)，不要将布局示意里的门尺寸当作测得的数据点。
+图示不证明混合方法更快、收敛或结果总是更优；具体阶段交接继续看[下方 F2](#hypas-stage-handoff)，工具耗时另看[实验 F5](experimental-cost.md#hypas-f5)，不要将布局示意里的门尺寸当作测得的数据点。
 
 
 <a id="hypas-stage-handoff"></a>
@@ -62,7 +62,7 @@
 
 F1 比较三种范式，F2 才展开一次工具流程：从 Input Layout 经候选单元分组、离散优化、可微细化，再经过 Legalization and Detailed Placement 输出布局。可借鉴左侧保留交接顺序、右侧用同色区域及虚线展开职责的画法；虚线不是数据传输，右侧列表也不是目标电路的硬件流水级。连续细化结果不能跳过最后的合法化而直接称为完成布局。
 
-图中的模型处理电路表示，不是电路运行本身；§3.4（[物理 p3](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=3)）明确当前梯度更新尺寸选择的 s-logits，单元位置仍由 DREAMPlace 优化。评估分别看 [F5 工具运行秒数](experimental-figures.md#hypas-f5)与 [F6 不同权重下的质量评分](experimental-figures.md#hypas-f6)：两者不是目标芯片时延，也不能拼成同配置的成本—质量配对。
+图中的模型处理电路表示，不是电路运行本身；§3.4（[物理 p3](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=3)）明确当前梯度更新尺寸选择的 s-logits，单元位置仍由 DREAMPlace 优化。评估分别看 [F5 工具运行秒数](experimental-cost.md#hypas-f5)与 [F6 不同权重下的质量评分](experimental-cost.md#hypas-f6)：两者不是目标芯片时延，也不能拼成同配置的成本—质量配对。
 
 
 <a id="hypas-model-gradients"></a>
@@ -77,7 +77,7 @@ F1 比较三种范式，F2 才展开一次工具流程：从 Input Layout 经候
 
 图中物理特征写有 `(x,y,s)` 依赖，但 **§3.4 明确当前版本的梯度只用于尺寸选择的 s-logits，单元位置仍由 DREAMPlace 优化**。因此不能从图的抽象依赖推断所有参数都沿同一梯度路径更新，也不能把时序／功耗预测当成硬件实测或把框的高度当成工具耗时。需要交代实现范围时，把这类限制紧靠图，而不是只让读者看到无条件的闭环箭头。
 
-接 [F2 整体工具流程](../gallery/papers/dac-2026-hypas.md#f2) 定位这部分职责，再分别看 [F5 工具运行时间](experimental-figures.md#hypas-f5)与 [F6 结果质量评分](experimental-figures.md#hypas-f6)；模型结构、优化结果和工具代价需要不同证据。
+接 [F2 整体工具流程](../gallery/papers/dac-2026-hypas.md#f2) 定位这部分职责，再分别看 [F5 工具运行时间](experimental-cost.md#hypas-f5)与 [F6 结果质量评分](experimental-cost.md#hypas-f6)；模型结构、优化结果和工具代价需要不同证据。
 
 <a id="tally-kernel-transform"></a>
 <a id="41-执行改写共享原始对象并列两种变换"></a><!-- legacy heading -->

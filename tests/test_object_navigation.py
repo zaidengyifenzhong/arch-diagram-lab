@@ -8,6 +8,7 @@ from pathlib import Path
 from scripts.build_object_navigation import ROOT, render, anchor, SUPPLEMENTAL_LINKS, experimental_links, design_links
 from scripts.report_catalog_access import load_access
 from scripts.build_design_navigation import routes
+from scripts.build_experimental_navigation import EXPERIMENTAL_FILES, routes as experimental_routes
 
 
 class ObjectNavigationTests(unittest.TestCase):
@@ -181,14 +182,15 @@ class IndependentExperimentalNavigationTests(unittest.TestCase):
             (root / 'experimental/assets').symlink_to(ROOT / 'experimental/assets', target_is_directory=True)
             (root / 'experimental/figures.json').write_text(json.dumps(manifest))
             (root / 'docs').mkdir()
-            (root / 'docs/experimental-figures.md').write_text((ROOT / 'docs/experimental-figures.md').read_text())
+            for name in EXPERIMENTAL_FILES:
+                (root / name).write_text((ROOT / name).read_text())
             with patch.object(nav, 'ROOT', root), patch.object(nav, 'load_access', return_value=data), patch.object(nav, 'design_links', return_value=designs), patch.object(nav, 'EXPERIMENTAL_SUPPLEMENTAL_GROUPS', mapping):
                 text = nav.render()
         return next(line for line in text.splitlines() if f'唯一 ID：`{pid}`' in line)
 
     def test_standalone_experiment_without_mechanism(self):
         row = self.fixture_render(standalone=True)
-        self.assertIn('../docs/experimental-figures.md#pipm-f15', row)
+        self.assertIn('../' + experimental_routes()['pipm-f15'], row)
         self.assertIn('未收录同版机制原图', row)
         self.assertNotIn('../gallery/papers/', row)
 

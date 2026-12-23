@@ -24,9 +24,9 @@ SYNAPSE（MICRO 2026）是另一个控制器合成工作；以下只链接 TUM �
 
 来源：[精确作者Git文件](https://github.com/NicCarp11/niccarp11.github.io/blob/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf)。首页可见 CC BY 4.0、DOI 10.1145/3779212.3790245；20页作者稿，不推定与正式出版社文件字节相同。源PDF SHA-256：`7b94d57e9f5e67e92cf3acf554c45b77e9877838ada07aeaad484acf32228113`；Git blob：`155054ad656dec2d65d69f81d3c4b57b7660d60c`。已目视核对首页、图页、图注和最终裁图，未发现这些图的第三方署名或许可例外。PDF不随库分发。
 
-[实验 F15：线程与资源同时扩展时的模拟吞吐](../../docs/experimental-figures.md#vcxlgen-f15)，不同于固定硬件只增加线程。
+[实验 F15：线程与资源同时扩展时的模拟吞吐](../../docs/experimental-sensitivity.md#vcxlgen-f15)，不同于固定硬件只增加线程。
 
-[实验 F14：固定 8 线程的 YCSB 配比比较](../../docs/experimental-figures.md#vcxlgen-f14)，与 F15 的资源联动扫描分开读。
+[实验 F14：固定 8 线程的 YCSB 配比比较](../../docs/experimental-sensitivity.md#vcxlgen-f14)，与 F15 的资源联动扫描分开读。
 
 <a id="artifact-figure-numbering"></a>
 ### 找绘图脚本时，先对指标再对编号
@@ -35,12 +35,12 @@ SYNAPSE（MICRO 2026）是另一个控制器合成工作；以下只链接 TUM �
 
 | 固定提交中的脚本 | 当前作者稿原图与指标 |
 |---|---|
-| [`fig11.py`](https://github.com/TUM-DSE/vCXLGen/blob/0c5c6d8e06ecf1a1d6fed3e6097e496850306dc0/script/fig11.py) | [论文 F12](../../docs/experimental-figures.md#vcxlgen-f12)：相对 MOESI 的目标程序运行时间（物理 p14） |
-| [`fig12.py`](https://github.com/TUM-DSE/vCXLGen/blob/0c5c6d8e06ecf1a1d6fed3e6097e496850306dc0/script/fig12.py) | [论文 F13](../../docs/experimental-figures.md#vcxlgen-f13)：LLC 命中／未命中的累积周期分解（物理 p14） |
-| [`fig13.py`](https://github.com/TUM-DSE/vCXLGen/blob/0c5c6d8e06ecf1a1d6fed3e6097e496850306dc0/script/fig13.py) | [论文 F14](../../docs/experimental-figures.md#vcxlgen-f14)：8 线程、2 集群的 YCSB 吞吐（物理 p15） |
-| [`fig14.py`](https://github.com/TUM-DSE/vCXLGen/blob/0c5c6d8e06ecf1a1d6fed3e6097e496850306dc0/script/fig14.py) | [论文 F15](../../docs/experimental-figures.md#vcxlgen-f15)：YCSB-A/B 随线程数变化的吞吐（物理 p15） |
+| [`fig11.py`](https://github.com/TUM-DSE/vCXLGen/blob/0c5c6d8e06ecf1a1d6fed3e6097e496850306dc0/script/fig11.py) | [论文 F12](../../docs/experimental-sensitivity.md#vcxlgen-f12)：相对 MOESI 的目标程序运行时间（物理 p14） |
+| [`fig12.py`](https://github.com/TUM-DSE/vCXLGen/blob/0c5c6d8e06ecf1a1d6fed3e6097e496850306dc0/script/fig12.py) | [论文 F13](../../docs/experimental-components.md#vcxlgen-f13)：LLC 命中／未命中的累积周期分解（物理 p14） |
+| [`fig13.py`](https://github.com/TUM-DSE/vCXLGen/blob/0c5c6d8e06ecf1a1d6fed3e6097e496850306dc0/script/fig13.py) | [论文 F14](../../docs/experimental-sensitivity.md#vcxlgen-f14)：8 线程、2 集群的 YCSB 吞吐（物理 p15） |
+| [`fig14.py`](https://github.com/TUM-DSE/vCXLGen/blob/0c5c6d8e06ecf1a1d6fed3e6097e496850306dc0/script/fig14.py) | [论文 F15](../../docs/experimental-sensitivity.md#vcxlgen-f15)：YCSB-A/B 随线程数变化的吞吐（物理 p15） |
 
-[论文 F11](../../docs/experimental-figures.md#vcxlgen-f11)（物理 p13）统计验证所需内存和时间，并不是 `fig11.py` 绘制的目标程序运行时间。此处核对同一固定提交的 README、脚本坐标／数据系列与本地精确稿图注，未运行实验或绘图脚本，也不据编号对应断言输出与论文逐点一致；8 线程条件来自 README 与论文图注，不能认为绘图函数会自动筛选该配置。
+[论文 F11](../../docs/experimental-cost.md#vcxlgen-f11)（物理 p13）统计验证所需内存和时间，并不是 `fig11.py` 绘制的目标程序运行时间。此处核对同一固定提交的 README、脚本坐标／数据系列与本地精确稿图注，未运行实验或绘图脚本，也不据编号对应断言输出与论文逐点一致；8 线程条件来自 README 与论文图注，不能认为绘图函数会自动筛选该配置。
 
 ## 图号导航
 
@@ -100,7 +100,7 @@ SYNAPSE（MICRO 2026）是另一个控制器合成工作；以下只链接 TUM �
 
 左图是含 MESI、RCC 子簇与 CXL 目录的完整系统验证模型，右图保留 MESI 子簇，以 a_RCC=cc_CXL 抽象另一子簇。按 §8.2–8.3，请求由模型中的缓存控制器发出，经桥在本地与全局协议域间交换消息；图中重叠色块表示所属协议簇，不是芯片面积，虚线框限定模型范围，并未画出请求箭头或时间轴。抽象只要求匹配被替代簇的全局协议（GP）行为，需通过双向 GP 等价检查；不能据此声称内部时序、性能或真实硬件结构完全相同。样本外补充，不计入固定100篇。
 
-画法：并排保留未变化的子簇，给替代块写出等式和保留的接口语义；若要讲消息先后，另看 [F4](#f4)，不能从位置和色块读延迟。[验证资源开销 F11](../../docs/experimental-figures.md#vcxlgen-f11)是另一项证据，不由本图直接推出加速或节省比例。
+画法：并排保留未变化的子簇，给替代块写出等式和保留的接口语义；若要讲消息先后，另看 [F4](#f4)，不能从位置和色块读延迟。[验证资源开销 F11](../../docs/experimental-cost.md#vcxlgen-f11)是另一项证据，不由本图直接推出加速或节省比例。
 
 [原文物理 p10；§8.3 延至 p11](https://raw.githubusercontent.com/NicCarp11/niccarp11.github.io/7d759dda2b5628601d8338c563449a7fbd31edeb/papers/vcxlgen-asplos26-preprint.pdf#page=10) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 

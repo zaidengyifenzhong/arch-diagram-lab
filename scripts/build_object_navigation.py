@@ -6,6 +6,7 @@ from collections import defaultdict
 from pathlib import Path
 from scripts.report_catalog_access import ROOT, load_access, MISSING_REASONS
 from scripts.build_design_navigation import combined_text, routes
+from scripts.build_experimental_navigation import combined_text as experimental_text, routes as experimental_routes
 
 
 # Selected supplemental reading links only; never part of fixed-sample coverage.
@@ -36,7 +37,8 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
 
 def experimental_links(data):
     manifest = json.loads((ROOT / 'experimental/figures.json').read_text())
-    cards = (ROOT / 'docs/experimental-figures.md').read_text()
+    cards = experimental_text(ROOT)
+    route_map = experimental_routes(ROOT)
     targets = {}
     for fragment, body in re.findall(r'<a id="([^"]+)"></a>\n## 原图卡：(.*?)(?=<a id=|\Z)', cards, re.S):
         assets = re.findall(r'!\[[^\]]*\]\(../experimental/([^)]*)\)', body)
@@ -59,7 +61,7 @@ def experimental_links(data):
         assert (ROOT / 'experimental' / figure['asset']).is_file()
         target = targets[figure['asset']]
         row = result[group].setdefault(pid, dict(source=source, links=[]))
-        row['links'].append(f"[{figure['figure']}](../docs/experimental-figures.md#{target})")
+        row['links'].append(f"[{figure['figure']}](../{route_map[target]})")
     return result
 
 

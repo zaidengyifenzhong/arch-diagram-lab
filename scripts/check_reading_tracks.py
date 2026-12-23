@@ -11,8 +11,10 @@ def check():
     sys.path.insert(0, str(ROOT))
     from scripts.build_design_navigation import DESIGN_FILES, combined_text, build
     build(check=True)
+    from scripts.build_experimental_navigation import EXPERIMENTAL_FILES, combined_text as experimental_text, build as build_experimental
+    build_experimental(check=True)
     links = 0
-    for name in [*FILES, *DESIGN_FILES]:
+    for name in [*FILES, *DESIGN_FILES, *EXPERIMENTAL_FILES]:
         path = ROOT / name
         text = path.read_text()
         for target in re.findall(r'\]\(([^)]+)\)', text):
@@ -26,7 +28,7 @@ def check():
                 headings = [re.sub(r'[^\w\- ]', '', h.lower()).replace(' ', '-') for h in re.findall(r'^#+ (.+)$', content, re.M)]
                 assert fragment in headings or f'id="{fragment}"' in content, (name, target)
             links += 1
-    exp = (ROOT / FILES[2]).read_text()
+    exp = experimental_text()
     design = combined_text()
     import json
     figures = json.loads((ROOT / 'experimental/figures.json').read_text())['figures']

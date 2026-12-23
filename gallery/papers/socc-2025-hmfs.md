@@ -12,11 +12,11 @@ F1（物理第3页）对照目录枚举 ls 与元数据单项查找 stat；F3（
 
 版本许可依据：[精确作者 Git 文件](https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf)，14页 PDF 首页明确 CC BY 4.0，DOI 10.1145/3772052.3772237。源 PDF SHA-256：`8ad56c6daa64712f821649fb456ac6c4a371aa8b83dceb910f5112a9b96260b5`；git blob：`a49547cfe340c49fc6ad139a4c152bf3d96ab138`。PDF不随库分发。
 
-同版实验对读：[F11：增加并发客户端](../../docs/experimental-figures.md#hmfs-f11) · [F13：增加文件总量](../../docs/experimental-figures.md#hmfs-f13)。F11 固定每客户端的文件量；F13 分面报告创建吞吐和操作延迟，正文仅明确吞吐使用 144 个客户端，不将两面板视为同一次测量，吞吐与延迟不能取倒数互推。
+同版实验对读：[F11：增加并发客户端](../../docs/experimental-sensitivity.md#hmfs-f11) · [F13：增加文件总量](../../docs/experimental-sensitivity.md#hmfs-f13)。F11 固定每客户端的文件量；F13 分面报告创建吞吐和操作延迟，正文仅明确吞吐使用 144 个客户端，不将两面板视为同一次测量，吞吐与延迟不能取倒数互推。
 
-同版实验 [F15：按生产操作比例构造的合成负载](../../docs/experimental-figures.md#hmfs-f15)：固定客户端数比较混合操作总吞吐，配置见同页 Table 5；不是生产 trace 回放。
+同版实验 [F15：按生产操作比例构造的合成负载](../../docs/experimental-sensitivity.md#hmfs-f15)：固定客户端数比较混合操作总吞吐，配置见同页 Table 5；不是生产 trace 回放。
 
-实验对读：[F7：扫描后选峰值吞吐](../../docs/experimental-figures.md#hmfs-f7) · [F8：单客户端平均时延](../../docs/experimental-figures.md#hmfs-f8)。两图并发条件不同，不由吞吐倒数互推时延。
+实验对读：[F7：扫描后选峰值吞吐](../../docs/experimental-cost.md#hmfs-f7) · [F8：单客户端平均时延](../../docs/experimental-cost.md#hmfs-f8)。两图并发条件不同，不由吞吐倒数互推时延。
 
 ## 图号导航
 
@@ -60,7 +60,7 @@ F1（物理第3页）对照目录枚举 ls 与元数据单项查找 stat；F3（
 
 在目录 ID=1 下创建文件 F2：先将新文件元数据插入哈希表并标为 StatusCreating；提交点更新父目录的 child 指针与 mtime；最后将新元数据状态改为 StatusNormal。编号是操作顺序，连线是元数据引用，不是实测延迟或物理网络。样本外补充，不计入固定100篇。
 
-**先分清证据：** [F1](#f1)解释目录语义与索引如何解耦；[实验 F2(a)](../../docs/experimental-figures.md#hmfs-f2)是预装 1.28 亿文件的 InfiniFS／SingularFS create 基线，用于说明动机，不是 HMFS 的测量。这里 F5 展示 HMFS 的设计路径，不能据此证明性能收益。目录枚举另走 [F6](#f6) → [实验 F10](../../docs/experimental-figures.md#hmfs-f10)，不是同一 create 操作。
+**先分清证据：** [F1](#f1)解释目录语义与索引如何解耦；[实验 F2(a)](../../docs/experimental-components.md#hmfs-f2)是预装 1.28 亿文件的 InfiniFS／SingularFS create 基线，用于说明动机，不是 HMFS 的测量。这里 F5 展示 HMFS 的设计路径，不能据此证明性能收益。目录枚举另走 [F6](#f6) → [实验 F10](../../docs/experimental-cost.md#hmfs-f10)，不是同一 create 操作。
 
 署名：Wenhao Lv, Hao Guo, Qing Wang, Youyou Lu, Jiwu Shu. Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing. SoCC 2025. DOI: https://doi.org/10.1145/3772052.3772237. Copyright 2025 held by the owner/authors. Source: https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf. Version: 14-page SoCC 2025 PDF in first-author repository commit f9b0759f32aaa4b0f64c3667eb25a4134c754492, blob a49547cfe340c49fc6ad139a4c152bf3d96ab138. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F5 cropped from the exact first-author Git PDF at 288 dpi; both metadata states, numbered operations, pointers, field names and legend retained; adjacent F6, caption and prose excluded; no redrawing or recoloring. No endorsement implied.
 
@@ -74,7 +74,7 @@ F1（物理第3页）对照目录枚举 ls 与元数据单项查找 stat；F3（
 
 沿 Basic、+Pipeline、+Parallel、+Cache、+Compress 比较客户端请求和服务器读取。预取将 PM 读取与后续请求重叠，并行预取拆分链表；缓存命中改由 DRAM 服务，压缩减少传输数据。横轴是机制示意时间，没有测量刻度；图注省略了初始 opendir。样本外补充，不计入固定100篇。
 
-先问：哪一步仍读 PM，哪一步改从 DRAM 服务？返回 [F3](#f3) 定位服务器和存储，再看[实验 F10](../../docs/experimental-figures.md#hmfs-f10)按目录大小测量的枚举时延；不能用这里的线段长度计算加速比。
+先问：哪一步仍读 PM，哪一步改从 DRAM 服务？返回 [F3](#f3) 定位服务器和存储，再看[实验 F10](../../docs/experimental-cost.md#hmfs-f10)按目录大小测量的枚举时延；不能用这里的线段长度计算加速比。
 
 署名：Wenhao Lv, Hao Guo, Qing Wang, Youyou Lu, Jiwu Shu. Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing. SoCC 2025. DOI: https://doi.org/10.1145/3772052.3772237. Copyright 2025 held by the owner/authors. Source: https://github.com/kurodes/SoCC25-HMFS/blob/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf. Version: 14-page SoCC 2025 PDF in first-author repository commit f9b0759f32aaa4b0f64c3667eb25a4134c754492, blob a49547cfe340c49fc6ad139a4c152bf3d96ab138. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete F6 cropped from exact first-author Git PDF at 288 dpi; all five configurations, client/server lanes, time arrows and legend retained; adjacent F5, caption and prose excluded; no redrawing or recoloring. No endorsement implied.
 

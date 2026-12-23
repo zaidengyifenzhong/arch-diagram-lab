@@ -119,7 +119,7 @@ Fix F4 用 TreeRef、选择操作与路径缩短表达递归推进；Strict/Shal
 
 先在图中找 POSIX/C、WASI 和 Fixpoint API 三个接口标注。§4.1.4 说明 Flatware 用 Fixpoint API 实现 WASI 接口，将 Thunk 参数视作 Unix 式文件系统；这是一条软件适配路径，不是芯片资源归属或调用的定时轨迹。图中的 if／fib 也不必经过 CPython 那条路径。
 
-**画法：** 用不同层列出调用方、适配库和运行时，给边界写接口名；调度与网络工作者另见下方 F6，不要将它们全塞进接口栈。性能证据另看[实验 F8](experimental-figures.md#fix-f8)，不能由层数直接推出耗时或性能收益。
+**画法：** 用不同层列出调用方、适配库和运行时，给边界写接口名；调度与网络工作者另见下方 F6，不要将它们全塞进接口栈。性能证据另看[实验 F8](experimental-components.md#fix-f8)，不能由层数直接推出耗时或性能收益。
 
 <a id="fix-runtime-boundaries"></a>
 <a id="从接口分层转到运行时职责"></a><!-- legacy heading -->
@@ -149,7 +149,7 @@ Fix F4 用 TreeRef、选择操作与路径缩短表达递归推进；Strict/Shal
 
 **画法：** 左边用一个最小的交错事件例子说明问题；右边换成检查所需的数据结构，以同名 cell 对齐。回到[同文 F6](../gallery/papers/asplos-2026-crest.md#f6)找 Lock 与 EN Array，再读 §4.3 的两个条件；不要把示例序号复制成实现中的固定流水阶段，或把单个 cell 的原子读取当作跨 cell 快照已经一致。
 
-结果另看[CREST F14 时延分解](experimental-figures.md#crest-f14)，该评估不能单独证明此检查规则正确。
+结果另看[CREST F14 时延分解](experimental-components.md#crest-f14)，该评估不能单独证明此检查规则正确。
 
 <a id="thread-block-ownership"></a>
 <a id="14-工作划分同一行由几个线程块负责"></a><!-- legacy heading -->
@@ -163,7 +163,7 @@ Fix F4 用 TreeRef、选择操作与路径缩短表达递归推进；Strict/Shal
 
 先看 [F1：稀疏掩码到 BSB 存储编码的完整原图](../gallery/papers/ics-2025-fused3s.md#f1)（物理 p4）：用红框跨表示保留同一行窗口的对应，压缩箭头不是 GPU 传输或时钟。再看下面的任务归属。
 
-**画法：** 保留同一组算子列和数据标签，用上下两排改变任务归属，让读者看到跨线程块共享出现在哪里。另画 [F3](../gallery/papers/ics-2025-fused3s.md#f3) 才能展开线程块内的 warp；不要把两级分工混成同一种颜色含义。[实验 F7](experimental-figures.md#fused3s-f7) 检查行窗口重排前后的逐 SM 活动时间，本图本身不证明性能收益。
+**画法：** 保留同一组算子列和数据标签，用上下两排改变任务归属，让读者看到跨线程块共享出现在哪里。另画 [F3](../gallery/papers/ics-2025-fused3s.md#f3) 才能展开线程块内的 warp；不要把两级分工混成同一种颜色含义。[实验 F7](experimental-components.md#fused3s-f7) 检查行窗口重排前后的逐 SM 活动时间，本图本身不证明性能收益。
 
 <a id="fused3s-warp-storage"></a>
 <a id="层级变了颜色的含义也要重新说明"></a><!-- legacy heading -->
@@ -203,7 +203,7 @@ Fix F4 用 TreeRef、选择操作与路径缩短表达递归推进；Strict/Shal
 
 沿 Basic、+Pipeline、+Parallel、+Cache、+Compress 比较客户端请求和服务器读取。预取将 PM 读取与后续请求重叠，并行预取拆分链表；缓存命中改由 DRAM 服务，压缩减少传输数据。横轴是机制示意时间，没有测量刻度；图注省略了初始 opendir。样本外补充，不计入固定100篇。
 
-**画法：** 保留 Client/Server 两条泳道与统一图例，每次只展开新增优化改变的请求或读取关系。先从[同文 F3](design-systems.md#metadata-structure)定位资源，再沿本图看重叠；不要把示意线段当作实验数据。量化收益另看[同文实验 F10](experimental-figures.md#hmfs-f10)，三个面板分别固定目录大小，各柱比较系统或累加优化配置，纵轴为测得的枚举耗时；不是同一次枚举随时间变化的轨迹。
+**画法：** 保留 Client/Server 两条泳道与统一图例，每次只展开新增优化改变的请求或读取关系。先从[同文 F3](design-systems.md#metadata-structure)定位资源，再沿本图看重叠；不要把示意线段当作实验数据。量化收益另看[同文实验 F10](experimental-cost.md#hmfs-f10)，三个面板分别固定目录大小，各柱比较系统或累加优化配置，纵轴为测得的枚举耗时；不是同一次枚举随时间变化的轨迹。
 
 <a id="23-流水化画出谁在等谁能先继续"></a><!-- legacy heading -->
 ## 23. 流水化：画出谁在等、谁能先继续

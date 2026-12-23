@@ -10,13 +10,13 @@
 
 对照 [vCXLGen F6](asplos-2026-vcxlgen.md#f6)：PIPM 要同时追踪目录状态、内存位和数据物理落点；vCXLGen 从同一初态与请求展开不同消息分支。练习：图里的一个状态究竟编码了什么，触发转换的条件在哪里？两篇解决的问题不同，不据此推导协议等价。
 
-评估另读 [§5.1（物理p9）](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=9)与 [F10–F12（p10）](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=10)；F10 仅链接原文，已收录的 [F11](../../docs/experimental-figures.md#pipm-f11)／[F12](../../docs/experimental-figures.md#pipm-f12) 可在独立实验轨直接看原图。
+评估另读 [§5.1（物理p9）](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=9)与 [F10–F12（p10）](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=10)；F10 仅链接原文，已收录的 [F11](../../docs/experimental-components.md#pipm-f11)／[F12](../../docs/experimental-components.md#pipm-f12) 可在独立实验轨直接看原图。
 
 版本与许可：[作者固定Git文件](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf)，839,164字节、16个物理页。首页可见 CC BY 4.0、作者版权声明及 DOI 10.1145/3779212.3790203。Git commit：`5cc00b78573fa90cf6e87abdd66969aadda36d8d`；blob：`0613485dc778d47325872ccf5c4749283fbc7060`；源PDF SHA-256：`890b258e08f6fca92c656e0180d9f2a7ab93bc5c9818b33fcb51cd5bf4055853`。本轮实取文件与给定精确摘要一致；不另下载第二作者副本，不声称独立比对了两个发布渠道。已目视核对首页、p5/p6/p8整页、图注和三张最终裁图，并核对 §4.1–4.3.3；未见三图的第三方署名或单图许可例外。不上传PDF，不将其余图视为已审核。
 
-实验原图：[F14：单向链路延迟与相对 IPC](../../docs/experimental-figures.md#pipm-f14) · [F15：带宽扫描](../../docs/experimental-figures.md#pipm-f15)。较高相对收益不表示较慢链路下绝对性能更高；F16 另用无限缓存作参照。
+实验原图：[F14：单向链路延迟与相对 IPC](../../docs/experimental-sensitivity.md#pipm-f14) · [F15：带宽扫描](../../docs/experimental-sensitivity.md#pipm-f15)。较高相对收益不表示较慢链路下绝对性能更高；F16 另用无限缓存作参照。
 
-实验原图：[F10：完整方案、消融与 Local-only 上界](../../docs/experimental-figures.md#pipm-f10)。OS-skew 与 HW-static 不代表可相加的阶段收益，Local-only 另有资源假设。
+实验原图：[F10：完整方案、消融与 Local-only 上界](../../docs/experimental-sensitivity.md#pipm-f10)。OS-skew 与 HW-static 不代表可相加的阶段收益，Local-only 另有资源假设。
 
 ## F1
 

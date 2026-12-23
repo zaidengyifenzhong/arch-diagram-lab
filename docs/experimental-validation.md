@@ -1,0 +1,182 @@
+# 预测、验证与工作量
+
+[实验图鉴总览](experimental-figures.md) · [按数据问题扫图](experimental-browse.md#browse-experiments)
+
+<a id="looppoint-f5"></a>
+<a id="原图卡同一工作负载如何配对误差"></a><!-- legacy heading -->
+## 原图卡：同一工作负载，如何配对误差？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#按问题选图)
+
+![LoopPoint TACO 2026 F5：Gainestown 与 Inorder 两面板，active/passive 等待策略的运行时间绝对百分比误差](../experimental/assets/taco-2026-looppoint-F5.png)
+
+**LoopPoint，TACO 2026 扩展作者稿，F5，物理 p17。** [原页、作者与许可](../experimental/README.md#f5)。SPEC CPU2017 train、8 线程、unconstrained 模拟；参照是完整应用模拟，与代表区间外推结果比较，不是硅片实测。
+
+**先问：** 同一个工作负载的两根柱分别比较什么？小误差能告诉我们预测偏高还是偏低吗？
+
+<details><summary>答案与可复用画法</summary>
+
+active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核模型。同一工作负载在共同横轴位置配对；不要各自排序后按位置比较。绝对百分比误差丢失正负，不能判断高估或低估；需要该问题时另提供有符号误差。汇总 geomean 不能替代逐项观察。
+
+</details>
+
+<a id="looppoint-f9"></a>
+<a id="原图卡少模拟多少指令就能快多少吗"></a><!-- legacy heading -->
+## 原图卡：少模拟多少指令，就能快多少吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![LoopPoint F9：按工作负载对照理论和实际的串行、并行模拟加速比](../experimental/assets/taco-2026-looppoint-F9.png)](../experimental/assets/taco-2026-looppoint-F9.png)
+
+**LoopPoint，25 页 TACO 2026 扩展作者稿，F9，物理 p18，§7.2（续 p19）。** [精确版本、署名与许可](../experimental/README.md#looppoint-f9)。SPEC CPU2017、train 输入、active wait。横轴列工作负载，末项 geomean 是汇总；纵轴为对数刻度的 Speedup。图例先分 Serial／Parallel，再在每类区分 Actual／Theoretical。
+
+**数据 → 选图：** 将“按工作量算出来”与“按运行耗时得到”的结果并列，别只写一个 speedup。Theoretical 按需详细模拟的指令数缩减计算，忽略自旋循环指令；Actual 按相对全应用模拟的耗时缩减计算。Serial 将代表区间逐一模拟，Parallel 假设有足够资源同时模拟各区间。两者都不是目标程序在实体硬件上的提速；并行柱不能保证任意机器都能达到，柱高差也不是重复运行误差。
+
+此图包含 train 的实际对照；邻图 F10 的 ref 输入只有理论值，正文说明全程模拟耗时过长，不能把它当成已跑完的实际验证。[F2 流程原图](../gallery/papers/taco-2026-looppoint.md#f2)定位代表区间如何进入模拟；[F5](#looppoint-f5)另问预测误差，不能用本图加速比替代准确性验证。
+
+同文 [F10：ref 输入的理论加速](#looppoint-f10)另用 passive wait；不要与本图的 train／active wait 拼成同一实测对比。
+
+<a id="looppoint-f8"></a>
+<a id="原图卡三个面板为什么不能共用百分比轴"></a><!-- legacy heading -->
+## 原图卡：三个面板为什么不能共用百分比轴？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#按问题选图)
+
+![LoopPoint TACO 2026 F8：周期绝对百分比误差、Branch MPKI 绝对差、L2 MPKI 绝对差三个完整面板](../experimental/assets/taco-2026-looppoint-F8.png)
+
+**同一版本，F8，物理 p18。** [原页、作者与许可](../experimental/README.md#f8)。这里比较模拟预测指标；与上图一样保留 active/passive 的配对和工作负载标签。
+
+**先问：** (a) 的 2 和 (b) 的 0.2 能否放在同一“误差百分比”排行榜？
+
+<details><summary>答案与可复用画法</summary>
+
+不能。(a) 是周期的绝对百分比误差，(b)/(c) 是 Branch/L2 MPKI 的绝对差。§7.1 解释：指标本身很小时，小差值也会产生很大的百分比。分面保留各自单位和量纲，比统一成一个含糊的“误差”轴更清楚；也不能跨面板拿柱高直接排好坏。图中超出纵轴的柱有数值标记，阅读时不要把轴顶当作其值。
+
+</details>
+
+<a id="looppoint-f11"></a>
+<a id="原图卡预测得准是否就模拟得快"></a><!-- legacy heading -->
+## 原图卡：预测得准，是否就模拟得快？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#按问题选图)
+
+[![LoopPoint F11：NPB class A 八线程 full-system 的误差、串行与并行加速三个面板](../experimental/assets/taco-2026-looppoint-F11.png)](../experimental/assets/taco-2026-looppoint-F11.png)
+
+**LoopPoint，25 页 TACO 2026 扩展作者稿，F11，物理 p20，§7.3 跨 p19–20。** [精确原页与署名](../experimental/README.md#looppoint-f11)。同一组 NPB class A、8线程 full-system 实验；图例区分 arm/x86 模拟配置，不是两台实体机器的性能排名。
+
+**先问：** (a) 柱越低与 (c) 柱越高是在改善同一指标吗？并行加速的 100 倍可以写成“实测墙钟缩短100倍”吗？
+
+<details><summary>答案与可复用画法</summary>
+
+(a) 是相对完整基线模拟的绝对运行时间预测误差（%）；(b)/(c) 是详细模拟指令量减少所形成的串行／并行加速口径。正文对本实验明确按需详细模拟的指令数缩减计算，不能把它改写为实测宿主墙钟加速，也不是目标 CPU 的 IPC 提升。§7.2 的并行定义假设足够资源同时执行各代表区间；图中没有给出包含准备、预热和调度开销的端到端耗时账。
+
+三个面板共享负载名称，却不共享单位或尺度：(a) 百分比，(b) 线性加速倍数，(c) 对数加速轴。不能跨面板按像素高度比较。误差小不自动意味着采样少；§7.3 解释 class A 可发现的区间较少，部分负载代表区间数有限，因此准确性和加速都需要单独报告。
+
+</details>
+
+**可复用建议：** 把“准确性”和“工作量／时间收益”并列，逐面板写出参照和是否实测。需要证明实际节省时间时另测宿主端到端耗时，不能让误差图或理论加速代替。这里不是把已有 [F5](#looppoint-f5) 的 SPEC CPU2017 train 实验换个画法；工作负载与模拟模式不同。
+
+<a id="looppoint-f12"></a>
+<a id="原图卡两种验证途径不等于模拟器对真机的误差"></a><!-- legacy heading -->
+## 原图卡：两种验证途径，不等于模拟器对真机的误差
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#按问题选图)
+
+[![LoopPoint F12：sim gainestown 与 ROIperf Broadwell、Skylake 的逐负载绝对预测误差](../experimental/assets/taco-2026-looppoint-F12.png)](../experimental/assets/taco-2026-looppoint-F12.png)
+
+**LoopPoint，25 页 TACO 2026 扩展作者稿，F12，物理 p20，§7.4.1。** [原页与署名](../experimental/README.md#looppoint-f12)。单线程 SPEC CPU2017 train；图例是 `sim:gainestown`、`roiperf:broadwell`、`roiperf:skylake`，纵轴标 `Abs. CPI Error%`。
+
+**先问：** 某负载的模拟柱比 Broadwell 柱高，能否说“模拟器比真实 Broadwell 慢”，或“模拟器预测 Broadwell 不准”？
+
+<details><summary>答案与参照检查</summary>
+
+都不能。这里比较抽样区间外推与完整程序的偏差，不是直接将模拟器输出减去真机值。§7.4.1 先用 CoreSim 分别模拟完整程序和 PinPoints 选出的 ROI，正文把这一误差计算描述为模拟运行时间；随后沿用完全相同的 ROI 规格，在 Broadwell 与 Skylake 上用 ROIperf 比较完整程序和各区间的 CPI，并以多次测量的平均值分析。图轴统一写 CPI error，阅读时仍须保留正文给出的计算途径，不自行补出一个跨机器共同分母。
+
+共同的是工作负载和 ROI 规格，各系列的完整运行参照属于其自身平台／途径。柱高是绝对百分比误差，不是 CPI 本身、速度或误差正负。作者据此讨论硬件 ROI 验证作为较快的替代路径；这张图不能证明所有模拟配置与真机相同，也不能扩展到未展示的 ref 输入或多线程情景。
+
+</details>
+
+**可复用建议：** 同一任务的两种验证方法可按负载并列，但图例必须同时标方法和平台，正文列出各自参照。误差相近仅支持该问题下的验证结果，不能替代性能、精度或速度的另一种评价。与 [F11](#looppoint-f11) 的 NPB full-system 实验也不是同一组样本。
+
+<a id="assassyn-f15"></a>
+<a id="原图卡汇总接近逐项也对齐吗"></a><!-- legacy heading -->
+## 原图卡：汇总接近，逐项也对齐吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Assassyn F15：CPU 的逐工作负载 IPC 与加速器相对 HLS 的加速比](../experimental/assets/isca-2025-assassyn-F15.png)](../experimental/assets/isca-2025-assassyn-F15.png)
+
+**Assassyn，16 页 ISCA 2025 作者稿，F15，物理 p10，Q3；对齐分析见 p11 Q5。** [精确来源、署名与许可](../experimental/README.md#assassyn-f15)。左面板纵轴是目标 CPU 的 Instructions per Cycle，按六个工作负载配对 sodor、gem5、ours，末组 g-mean 是汇总，不是第七个运行样本。正文配置 gem5 为最小化的顺序单发射、单周期访存 CPU；Sodor 与 ours 也非逐项完全相同的设计，作者指出分支预测差异。
+
+**数据 → 选图：** 比较模型与参考时保留逐工作负载柱，不能只给几何均值。gem5 在部分任务较高、部分较低，汇总接近不能证明行为对齐；具体原因来自正文的执行轨迹分析，柱图本身不能定位流水线错误。这里不是硅片实测。作者另报告生成 Rust 仿真器与对应 RTL 仿真的周期数一致，那项结论也不能由这组三系统柱直接推出。
+
+右面板是各加速器相对 HLS 的速度比，不是 IPC；kmp 的 4.78 标注超过 3.0 轴顶，保留原图，不把顶端读成 3 倍。它比较不同实现的目标性能，不能与左面板作同单位误差计算。若关心宿主每秒能模拟多少周期，转看 [F16](experimental-cost.md#assassyn-f16)；[机制 F9](../gallery/papers/isca-2025-assassyn.md#f9)解释生成仿真器的阶段执行与提交。
+
+<a id="redon-f4"></a>
+<a id="原图卡同一输入下输出能否贴近目标函数"></a><!-- legacy heading -->
+## 原图卡：同一输入下，输出能否贴近目标函数？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+![ReDON F4：GELU、ReLU、Tanh、Swish 四组目标与拟合曲线，完整保留模拟设置和图例](../experimental/assets/todaes-2026-redon-F4.png)
+
+**ReDON，18 页作者托管 ACM TODAES 稿，F4，物理 p6，§3.2 见 p6–7。** [精确版本、署名与 CC BY 4.0](../experimental/README.md#redon-f4)。沿用本库带出版字段占位符的作者稿，不混用 arXiv。
+
+**问题／数据 → 选图：** 同一个输入 x 对应目标函数、线性 DONN 与 ReDON 的输出时，把三条曲线叠在同一坐标中；四个目标分面，能看到单个平均误差掩盖的局部偏离。横轴 x 从 0 到 1，是中心输入的相位参数（光场为 exp(jπx)），不是时间或请求排名；纵轴是标量输出 y，不是概率，Swish 面板的上限也与其余不同。
+
+右侧保留比较设置：模拟 3×3 输入，只有中心相位变化，其余输入固定；读取中心探测器的归一化强度，ReDON 用二阶多项式调制与残差读出 x−ηF(x) 拟合目标。曲线相近支持这项受控模拟中的函数表达能力，不能据此声称实体器件已校准、分类精度有保证或所有输入空间都拟合良好；图中像素阵列是设置示意，不是相机照片。
+
+[对照机制 F2：软件算子怎样落到光学／电子环节](../gallery/papers/todaes-2026-redon.md#f2) · [F9：层配置与训练准确率是另一项实验](experimental-cost.md#redon-f9)
+
+<a id="looppoint-f6"></a>
+<a id="原图卡误差更小是否说明同一组样本可直接迁移"></a><!-- legacy heading -->
+## 原图卡：误差更小，是否说明同一组样本可直接迁移？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![LoopPoint F6：完整 NPB 预测误差比较](../experimental/assets/taco-2026-looppoint-F6.png)](../experimental/assets/taco-2026-looppoint-F6.png)
+
+**F6，物理 p17／印刷 37:17，25 页 TACO 扩展作者稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#looppoint-f6) · [§7.1 误差参照，p16](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=16) · [图及 Varying the number of threads，p17](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=17)。
+
+横轴是九个 NPB 基准，最后的 **geomean** 是汇总，不是第十个负载。纵轴 **Abs. Runtime Error%** 是代表区间外推运行时间相对完整应用仿真参照的绝对百分比误差，不是模拟器加速、目标硬件减速或重复运行的标准差；绝对值也不保留高估／低估方向。
+
+图例写 **8 cores／16 cores**，图注与正文描述 **8／16 threads**，使用 class C 输入和 passive wait。关键条件是作者明确要求不同线程数的应用**分别 profiling**；因此小误差不能证明同一批代表区间无需重选即可跨线程配置使用。两配置也各有其完整应用参照，不能由误差柱比较绝对运行时间。
+
+**数据 → 画法：** 让同一负载的配置并列，用颜色标明配置；在图旁写出取样是否重做，并把汇总柱独立命名。不要只留下 geomean：图中 lu、sp、ua 的 16 配置误差高于 8 配置，不能将总体汇总改写成“每个负载都更准确”。
+
+与 [F5 微架构变化](#looppoint-f5)分开读：F5 是相同应用配置下更换核心模型的证据，F6 则明确涉及重新 profiling；[F9](#looppoint-f9)另报加速，误差百分比不能替代速度指标。
+
+<a id="looppoint-f7"></a>
+<a id="原图卡目标用几核与代表区间怎样并行分开画"></a><!-- legacy heading -->
+## 原图卡：目标用几核，与代表区间怎样并行分开画
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![LoopPoint F7：完整双层图例、逐负载模拟加速](../experimental/assets/taco-2026-looppoint-F7.png)](../experimental/assets/taco-2026-looppoint-F7.png)
+
+**F7，25 页 TACO 扩展作者稿，物理 p17，样本外。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#looppoint-f7) · [图注及线程条件](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=17) · [§7.2 定义](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18) · [NPB 结果讨论](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=19)。
+
+横轴是 NPB 的九个负载，末项 geomean 为几何平均；纵轴 **Speedup** 为无量纲对数刻度。图例先分 **8 Core／16 Core**，每组再分 **Serial／Parallel**。图注限定 class C 输入与 passive wait；正文以应用 8／16 线程描述配置，并要求不同线程数分别 profiling。
+
+**数据 → 画法：** 两个配置维度处于不同层次时，用分层图例交代所属对象。本图的核／线程数属于被模拟应用；Serial 是代表区间接续模拟，Parallel 假定足够并行资源来同时模拟各区间。§7.2 把 actual speedup 定义为相对完整应用仿真的运行时间缩减。每个目标配置对自己的完整仿真作参照，不能把 8 与 16 核柱的比值当作目标硬件翻倍后的性能收益，也不能把 Parallel 理解为只给宿主分配 8 或 16 核。
+
+这是一张**模拟方法周转收益**图，不是目标芯片跑分快慢、请求延迟分布或实机扩展效率。对数轴柱高不按线性倍数读；图未给重复运行的不确定性。与同页 [F6：运行时间预测误差](#looppoint-f6) 分开验证准确性与代价；不能用加速证明预测正确。[F9](#looppoint-f9) 另对照 SPEC CPU2017 train 的理论与实际加速，工作负载和等待策略不同，不跨图按柱高排名。
+
+<a id="looppoint-f10"></a>
+<a id="原图卡完整基线跑不完时理论缩减不等于实际加速"></a><!-- legacy heading -->
+## 原图卡：完整基线跑不完时，理论缩减不等于实际加速
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![LoopPoint F10：完整方法与串并行图例、工作负载及对数加速轴](../experimental/assets/taco-2026-looppoint-F10.png)](../experimental/assets/taco-2026-looppoint-F10.png)
+
+**F10，25 页 TACO 扩展作者稿，物理 p18，样本外。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#looppoint-f10) · [图注与 §7.2 定义](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18) · [验证限制与方法适用性 p19](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=19)。
+
+横轴为 SPEC CPU2017 的各 ref 输入与 geomean，图注限定 passive wait；纵轴 **Speedup** 为无量纲对数刻度。图例先分 LoopPoint／BarrierPoint，每种方法再分 Serial／Parallel。§7.2 定义 theoretical speedup 为需要详细模拟的指令数缩减，忽略 spinloop 指令；Serial 将代表区间接续模拟，Parallel 假定有足够资源同时模拟各区间。不是目标处理器的速度，也不是实际宿主耗时比。
+
+**数据 → 画法：** 当完整基线运行过长时，保留理论工作量比较，但把证据缺口紧靠图说明。p19 明确这里未绘制 ref 输入的 actual speedup，完整 ref 模拟需数月到数年，无法据此验证这些输入的误差率；train 输入的验证不能改称 ref 输入已完成验证。图中的大倍数不能同时证明准确性、实际周转时间或固定宿主预算下的收益。
+
+正文还说明两个 657.xz_s 输入没有 barrier，BarrierPoint 不适用。原图在这些位置仍保留接近纵轴下沿的蓝色标记；不能把它们解释为成功测得的有效采样收益，也不能擅改为零。638.imagick_s.1 的 inter-barrier 区间几乎覆盖整个应用，是另一个采样收益受限的原因，而非同一种失败。
+
+接看 [F9：train 输入的理论与实际对照](#looppoint-f9)，注意其 active wait 与这里 passive wait、train 与 ref 都不同，不跨图拼成共同的实际加速序列。需要比较方法时，分别标出方法、执行假设和适用条件，比只保留最高的一根柱更完整。
+

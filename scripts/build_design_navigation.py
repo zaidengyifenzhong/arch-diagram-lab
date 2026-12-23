@@ -7,6 +7,7 @@ import argparse
 import json
 import re
 from pathlib import Path
+from scripts.reading_navigation import page_routes, combine_pages, verify_routes
 
 ROOT = Path(__file__).resolve().parents[1]
 DESIGN_FILES = (
@@ -27,22 +28,11 @@ MAX_PAGE_BYTES = 100 * 1024
 
 
 def routes():
-    result = {}
-    for name in DESIGN_FILES:
-        text = (ROOT / name).read_text()
-        for anchor in re.findall(r'<a id="([^"]+)"></a>', text):
-            assert anchor not in result, f'Duplicate design anchor: {anchor}'
-            result[anchor] = name + '#' + anchor
-    return result
+    return page_routes(ROOT, DESIGN_FILES)
 
 
 def combined_text():
-    """Virtual old document for card counting and existing group checks only."""
-    text = '\n'.join((ROOT / name).read_text() for name in DESIGN_FILES)
-    text = re.sub(r'<a id="[^"]+"></a><!-- legacy heading -->\n', '', text)
-    for name in DESIGN_FILES:
-        text = text.replace('](' + Path(name).name + '#', '](#')
-    return text
+    return combine_pages(ROOT, DESIGN_FILES)
 
 
 def render():
@@ -79,34 +69,8 @@ def render():
 
 
 def check_routes():
-    """Check every legacy route and every repository Markdown link into the split guide."""
-    mapping = routes()
-    legacy = json.loads((ROOT / 'scripts/design_legacy_anchors.json').read_text())
-    assert set(legacy) <= mapping.keys()
-    landing = (ROOT / 'docs/design-figures.md').read_text()
-    for anchor, target in mapping.items():
-        path, fragment = target.split('#', 1)
-        assert f'id="{fragment}"' in (ROOT / path).read_text()
-        assert f'<a id="{anchor}"></a>' in landing
-        assert '](' + target.removeprefix('docs/') + ')' in landing
-    destinations = {(ROOT / name).resolve() for name in (*DESIGN_FILES, 'docs/design-figures.md')}
-    checked = 0
-    for path in ROOT.rglob('*.md'):
-        if '.git' in path.parts:
-            continue
-        for target in re.findall(r'\]\(([^)]+)\)', path.read_text()):
-            if '://' in target:
-                continue
-            rel, _, fragment = target.partition('#')
-            dest = (path.parent / rel).resolve() if rel else path.resolve()
-            if dest not in destinations:
-                continue
-            assert dest.exists(), (path, target)
-            if fragment:
-                content = dest.read_text()
-                assert f'id="{fragment}"' in content, (path, target)
-            checked += 1
-    return checked
+    return verify_routes(ROOT, DESIGN_FILES, 'docs/design-figures.md',
+                         'scripts/design_legacy_anchors.json')
 
 
 def build(check=False):

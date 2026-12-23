@@ -22,9 +22,9 @@ F1 先区分主机本地 DRAM 与 CXL 共享池；双向箭头表示链路，不
 
 | 想知道什么 | 直接看原图 | 不能混读 |
 |---|---|---|
-| 多少迁移反而增加整体执行时间？ | [F5：有害迁移占比，p4](experimental-figures.md#pipm-f5) | 分母是迁移事件，不是耗时或请求数 |
-| 访问有多少命中本地主机内存？ | [F11：模拟本地命中率，p10](experimental-figures.md#pipm-f11) | 未命中还可能去另一主机；不是 F5 的互补比例 |
-| 总时间及其组成怎样变化？ | [F4：归一化执行时间，p4](experimental-figures.md#pipm-f4) | 不能由上面两个百分比推算时间损失 |
+| 多少迁移反而增加整体执行时间？ | [F5：有害迁移占比，p4](experimental-components.md#pipm-f5) | 分母是迁移事件，不是耗时或请求数 |
+| 访问有多少命中本地主机内存？ | [F11：模拟本地命中率，p10](experimental-components.md#pipm-f11) | 未命中还可能去另一主机；不是 F5 的互补比例 |
+| 总时间及其组成怎样变化？ | [F4：归一化执行时间，p4](experimental-components.md#pipm-f4) | 不能由上面两个百分比推算时间损失 |
 
 F5 与 F11 比较的方案和统计事件不同；同名工作负载不保证访问量、迁移量或配置相同，不能逐柱相减。
 
@@ -241,7 +241,7 @@ Processor Core 外框内先列 Exec Units 与 I/D Caches，再在 MMU 内区分 
 
 **画法：** 工作流框写输入产物、选择动作和去向；用不同标签区分真实执行、trace 与详细模拟。测量边界在单独时序图写出程序起止、ROI 起止和计数器读出，别让“选择区间”隐含测量已完成。
 
-**再看评估：** [F9 完整实验原图](experimental-figures.md#looppoint-f9)把少模拟的指令量（Theoretical，排除自旋指令）与相对全应用模拟的实际耗时缩减（Actual）并列；二者不等同，也不是目标硬件提速。[同一扩展稿 §7.2，物理 p18–19](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18)定义这些口径。F2 解释区间如何进入模拟，F4 解释真机计数边界，F9 不验证 F4 的区间对齐是否正确。
+**再看评估：** [F9 完整实验原图](experimental-validation.md#looppoint-f9)把少模拟的指令量（Theoretical，排除自旋指令）与相对全应用模拟的实际耗时缩减（Actual）并列；二者不等同，也不是目标硬件提速。[同一扩展稿 §7.2，物理 p18–19](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18)定义这些口径。F2 解释区间如何进入模拟，F4 解释真机计数边界，F9 不验证 F4 的区间对齐是否正确。
 
 **反例：** 将宿主执行步骤画成目标硬件拓扑，或把时间线的宽度读成实测。若关心样本权重和汇总公式，用表格／公式补证据，不把数字全塞入流程框。
 
@@ -274,7 +274,7 @@ Processor Core 外框内先列 Exec Units 与 I/D Caches，再在 MMU 内区分 
 
 *新增原图 · 作者固定 Git 稿物理 p3 · CC BY 4.0 · [署名与完整来源](../gallery/papers/isca-2025-assassyn.md#f3)*
 
-先追 `Prog IR` 到 `Sim`／`Impl`：这里是工具生成流程，不是芯片内数据通路。下方 F9/F10 分别展开输出的仿真调度与 RTL 支持；[F17 实验原图](experimental-figures.md#assassyn-f17)另回答 CPU 配置收益与综合面积成本，不能从流程箭头直接推出性能。
+先追 `Prog IR` 到 `Sim`／`Impl`：这里是工具生成流程，不是芯片内数据通路。下方 F9/F10 分别展开输出的仿真调度与 RTL 支持；[F17 实验原图](experimental-cost.md#assassyn-f17)另回答 CPU 配置收益与综合面积成本，不能从流程箭头直接推出性能。
 
 <a id="f9生成的周期精确仿真器"></a><!-- legacy heading -->
 ### F9：生成的周期精确仿真器
@@ -364,7 +364,7 @@ F5 画多来源输入怎样绑定到各 PE，F8 画多调用者争用同一阶�
 
 逻辑池仍分布在 R1–R3。A 从 R1 本地缓存读，E 经 RDMA 从 R3 读；图例区分这两种读箭头。写前 F 已在 R3 主缓存中，所以更新该副本主缓存；R1/R2 没有 F，写入各自 tiny queue。箭头说明数据路径，不能把几何长度当时延，也不能仅凭橙色范围推断缓存永远无冗余。
 
-**画法：** 先保留副本边界，再叠加逻辑共享范围；箭头标读／写及目的存储层，状态条件放在旁注。若要比较“相同吞吐需要多少缓存”，另看 [LDC F10 实验原图](experimental-figures.md#ldc-f10)：它扫描 OrigCache 的容量，对照固定 20% 缓存的 LDC 吞吐。F10 不能单独分离 tiny queue 或 RDMA 各自的贡献，也不是 F4 的一次请求回放。
+**画法：** 先保留副本边界，再叠加逻辑共享范围；箭头标读／写及目的存储层，状态条件放在旁注。若要比较“相同吞吐需要多少缓存”，另看 [LDC F10 实验原图](experimental-sensitivity.md#ldc-f10)：它扫描 OrigCache 的容量，对照固定 20% 缓存的 LDC 吞吐。F10 不能单独分离 tiny queue 或 RDMA 各自的贡献，也不是 F4 的一次请求回放。
 
 </details>
 
@@ -385,7 +385,7 @@ F5 画多来源输入怎样绑定到各 PE，F8 画多调用者争用同一阶�
 
 左侧 Data Servers 与 Metadata Server 分工不同；右侧是元数据服务的局部展开，哈希表定位元数据对象，对象之间另有链接。可回 [F1](../gallery/papers/socc-2025-hmfs.md#f1) 区分单项查找与目录枚举；不能把元数据索引画成文件内容仓库，或把右侧两个 CPU 当成左侧两个服务器的对应展开。
 
-**画法：** 总览保留客户端、分区与服务边界，放大框只展开要解释的结构；图中章节标签可以引向并行枚举、分配器和并发控制，避免将全部实现细节挤进总览。随后看 [HMFS F9 实验原图](experimental-figures.md#hmfs-f9)：一幅增加服务器，另一幅固定四服务器增加文件总量。二者检验不同扩展性问题；近线性或平坦曲线都不能单独证明哈希表是唯一原因，更不能替代崩溃一致性证据。
+**画法：** 总览保留客户端、分区与服务边界，放大框只展开要解释的结构；图中章节标签可以引向并行枚举、分配器和并发控制，避免将全部实现细节挤进总览。随后看 [HMFS F9 实验原图](experimental-sensitivity.md#hmfs-f9)：一幅增加服务器，另一幅固定四服务器增加文件总量。二者检验不同扩展性问题；近线性或平坦曲线都不能单独证明哈希表是唯一原因，更不能替代崩溃一致性证据。
 
 </details>
 
@@ -442,7 +442,7 @@ F5 画多来源输入怎样绑定到各 PE，F8 画多调用者争用同一阶�
 
 *既有原图 · 同版物理 p6 · CC BY 4.0 · [完整署名、来源与裁切说明](../gallery/papers/sosp-2026-xtra.md#f5)。*
 
-**F3 → F4 → F5 → [F9 结果原图](experimental-figures.md#xtra-f9)：** F3 回答资源放在哪里；F4 的粉色箭头表示对象到槽的确定性映射，虚线放大槽内字段，不是消息或时间轴；F5 用 Execution／Validation／Commit 展开事务生命周期，圆形目录槽与方形数据分开编码，箭头间距不是耗时。F9 则在工作负载条件变化时量吞吐与 P99，不能由这些汇总结果反推某一次事务走了哪条路径。
+**F3 → F4 → F5 → [F9 结果原图](experimental-sensitivity.md#xtra-f9)：** F3 回答资源放在哪里；F4 的粉色箭头表示对象到槽的确定性映射，虚线放大槽内字段，不是消息或时间轴；F5 用 Execution／Validation／Commit 展开事务生命周期，圆形目录槽与方形数据分开编码，箭头间距不是耗时。F9 则在工作负载条件变化时量吞吐与 P99，不能由这些汇总结果反推某一次事务走了哪条路径。
 
 **先问：** `Lock & Version` 与 `Data Table` 放在同一个一致性区域吗？F9 的 P99 曲线能证明图中的整套目标硬件已在八台实体主机上验证吗？
 
@@ -450,10 +450,10 @@ F5 画多来源输入怎样绑定到各 PE，F8 画多调用者争用同一阶�
 
 F3 将同步元数据集中到 Coordination Directory；应用数据、索引与 redo log 则放在标为 `Non-hardware-cache-coherent memory` 的区域。主机上的版本变化分别用于识别读写冲突与过期缓存，不能把共享池一概画成由硬件保持一致的内存。这里描述目标系统的组织与访问边界，不是实验机器清单。
 
-再看 [XTRA F9 实验原图与平台条件](experimental-figures.md#xtra-f9)：吞吐与 P99 分别回答处理能力和一个尾部分位数，P99 曲线不是 CDF。该实验在一台实体机器上用八个 VM 模拟八主机 pod，共享 CXL 2.0 设备并借助机器内一致性；不能据此称已验证实体八主机 CXL 3.0 系统，也不能从结果单独归因于目录分离。
+再看 [XTRA F9 实验原图与平台条件](experimental-sensitivity.md#xtra-f9)：吞吐与 P99 分别回答处理能力和一个尾部分位数，P99 曲线不是 CDF。该实验在一台实体机器上用八个 VM 模拟八主机 pod，共享 CXL 2.0 设备并借助机器内一致性；不能据此称已验证实体八主机 CXL 3.0 系统，也不能从结果单独归因于目录分离。
 
 <a id="xtra-structure-scaling"></a>
-**F3 → F10：共享点在哪里，规模变化又测到了什么？** [打开 F3 完整结构图](../gallery/papers/sosp-2026-xtra.md#f3) → [打开 F10 完整规模实验与读法](experimental-figures.md#xtra-f10)。F3 先定位主机共同访问的 Coordination Directory，以及与它分离的应用数据区；图中连接说明访问关系，不表示路径时延或容量已经测定。F10 则在 1–8 主机、每主机数据量固定的条件下比较吞吐，总数据量也在增加；不是固定总负载的强扩展，也不支持外推到更大实体部署。
+**F3 → F10：共享点在哪里，规模变化又测到了什么？** [打开 F3 完整结构图](../gallery/papers/sosp-2026-xtra.md#f3) → [打开 F10 完整规模实验与读法](experimental-sensitivity.md#xtra-f10)。F3 先定位主机共同访问的 Coordination Directory，以及与它分离的应用数据区；图中连接说明访问关系，不表示路径时延或容量已经测定。F10 则在 1–8 主机、每主机数据量固定的条件下比较吞吐，总数据量也在增加；不是固定总负载的强扩展，也不支持外推到更大实体部署。
 
 读 KVS／SmallBank 的下降时，§5.4 给出的是 Tigon／Sundial-CXL 的元数据工作集超出 HCC 容量的解释，不能把它误写成 XTRA 的 Coordination Directory 已达到同一瓶颈。要将下降独立归因于某条链路，还需要控制容量与路径的额外对照；F3 的箭头和 F10 的曲线本身并不足够。
 

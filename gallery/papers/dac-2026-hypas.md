@@ -12,7 +12,7 @@ F1（物理第1页）比较优化范式 → F2（物理第2页）展开离散选
 
 版本许可依据：[精确作者 Git 文件](https://github.com/wuqian-tang/wuqian-tang.github.io/blob/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf)，7页 PDF 首页明确 CC BY 4.0，DOI 10.1145/3770743.3804137。源 PDF SHA-256：`d843ea04b2746e449c7ded65ab06bb5f5d9d11f969251962c6feec7bdb930ca0`；git blob：`f93e5c110325d6d0029b5e8542f5cf77fab633f0`。PDF不随库分发。
 
-[实验 F5：优化工具运行成本](../../docs/experimental-figures.md#hypas-f5) · [F6：改变目标权重后的质量评分](../../docs/experimental-figures.md#hypas-f6)。两图与机制原图分轨展示，默认配置耗时不能与权重扫描拼成配对成本—质量曲线。
+[实验 F5：优化工具运行成本](../../docs/experimental-cost.md#hypas-f5) · [F6：改变目标权重后的质量评分](../../docs/experimental-cost.md#hypas-f6)。两图与机制原图分轨展示，默认配置耗时不能与权重扫描拼成配对成本—质量曲线。
 
 ## 图号导航
 
@@ -72,7 +72,7 @@ F1（物理第1页）比较优化范式 → F2（物理第2页）展开离散选
 
 [原文物理页4、§3.5 与 Algorithm 1](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=4) · [许可证 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-画法提示：当正向计算和反向更新使用不同表示时，分排保留各自变量名与箭头方向，而不要画成同一时间序列。先看 [F3 预测模型和梯度总览](#f3)，再用本图解释离散选择这一局部；[实验 F6](../../docs/experimental-figures.md#hypas-f6)才报告目标权重下的质量评分，不是这六个小图的实测轨迹。
+画法提示：当正向计算和反向更新使用不同表示时，分排保留各自变量名与箭头方向，而不要画成同一时间序列。先看 [F3 预测模型和梯度总览](#f3)，再用本图解释离散选择这一局部；[实验 F6](../../docs/experimental-cost.md#hypas-f6)才报告目标权重下的质量评分，不是这六个小图的实测轨迹。
 
 修改：Complete Figure 4 cropped from the exact author Git PDF and rasterized at 432 dpi; all six schematic plots, axes, symbols, arrows and both panel labels retained; Algorithm 1, main caption and surrounding prose excluded; no redrawing or recoloring.
 

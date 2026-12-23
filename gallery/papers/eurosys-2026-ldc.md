@@ -14,19 +14,19 @@ F1（物理第2页）比较独立缓存与逻辑池 → F4（物理第6页）追
 
 版本许可依据：[精确作者 Git 文件](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf)，18页 PDF 首页明确 CC BY 4.0，DOI 10.1145/3767295.3803608。源 PDF SHA-256：`0c18f5368823618b8bab286120632092092080fc047d8675863add7538c4b01d`；git blob：`237975d1776e471c120c094009c3327fb0bd253c`。PDF不随库分发。
 
-实验原图：[F2：跨系统缓存相似度](../../docs/experimental-figures.md#ldc-f2)，按工作负载分组比较；同预算不等于同缓存粒度或写入路径。
+实验原图：[F2：跨系统缓存相似度](../../docs/experimental-components.md#ldc-f2)，按工作负载分组比较；同预算不等于同缓存粒度或写入路径。
 
-实验原图：[F12：数据与缓存同比增长](../../docs/experimental-figures.md#ldc-f12)。固定每副本 33.3% 的缓存占比，不等于固定容量；与 F9 的副本数、F10 的缓存占比扫描分开读。
+实验原图：[F12：数据与缓存同比增长](../../docs/experimental-sensitivity.md#ldc-f12)。固定每副本 33.3% 的缓存占比，不等于固定容量；与 F9 的副本数、F10 的缓存占比扫描分开读。
 
-只读证据：[F7：访问分布、CSF 与吞吐](../../docs/experimental-figures.md#ldc-f7)。与 [F8 混合读写](../../docs/experimental-figures.md#ldc-f8) 分开读，热点下选择性冗余不等于机制失效。
+只读证据：[F7：访问分布、CSF 与吞吐](../../docs/experimental-sensitivity.md#ldc-f7)。与 [F8 混合读写](../../docs/experimental-components.md#ldc-f8) 分开读，热点下选择性冗余不等于机制失效。
 
 ## 图号导航
 
 [F1](#f1) · [F4](#f4) · [F5](#f5)
 
-实验对读：[F3：路由动机实验的零值、缓存相似度与 miss rate](../../docs/experimental-figures.md#ldc-f3)，不是下方 F4 机制的性能验证。
+实验对读：[F3：路由动机实验的零值、缓存相似度与 miss rate](../../docs/experimental-components.md#ldc-f3)，不是下方 F4 机制的性能验证。
 
-实验对读：[F19：保留原系统的 CBA 消融](../../docs/experimental-figures.md#ldc-f19)与 [F18：汇总表与逐 trace 散点](../../docs/experimental-figures.md#ldc-f18)，模拟访问计数结合实机访问时延计算；不把平均时延改善读成逐请求分布。
+实验对读：[F19：保留原系统的 CBA 消融](../../docs/experimental-components.md#ldc-f19)与 [F18：汇总表与逐 trace 散点](../../docs/experimental-components.md#ldc-f18)，模拟访问计数结合实机访问时延计算；不把平均时延改善读成逐请求分布。
 
 ## F1
 
@@ -64,7 +64,7 @@ F1（物理第2页）比较独立缓存与逻辑池 → F4（物理第6页）追
 
 [原文物理页 7](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=7) · [许可证 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-可借鉴：用同一排序和分区边界解释资源取舍，再另画模型输出。对读 [F6 估计性能曲线](../../docs/experimental-figures.md#ldc-f6)：F5 给出建模分区，F6 扫冗余量估计性能；两者都不是该系统实测性能的逐点验证。
+可借鉴：用同一排序和分区边界解释资源取舍，再另画模型输出。对读 [F6 估计性能曲线](../../docs/experimental-sensitivity.md#ldc-f6)：F5 给出建模分区，F6 扫冗余量估计性能；两者都不是该系统实测性能的逐点验证。
 
 修改：Whole figure cropped from the exact author-hosted PDF and rasterized at 360 dpi; main caption excluded, all subfigures, legends, labels and replica boundaries retained; no redrawing.
 
