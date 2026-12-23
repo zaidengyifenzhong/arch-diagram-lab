@@ -64,6 +64,8 @@ ICS 2025样本外补充，收录F1/F2/F3/F4；不增加固定100篇样本或其�
 
 ## F4
 
+[精选：算子分列、布局分行的四面板读法](../../docs/design-figures.md#fused3s-layout-comparison) · [F3：warp 与存储分工](#f3)。
+
 **非实验图 · SDDMM与SpMM寄存器重映射图**
 
 ![Fused3S 图 4，PDF物理第8页：左半展开 SDDMM，右半展开 SpMM；分别对照上方原始布局与下方置换后布局，追踪一个线程所取的数据如何排列。寄存器重映射服务于访存与算子布局约束，不改变目标计算；图中的编号与维度不是实测吞吐或耗时。](../assets/ics-2025-fused3s-F4-36d1adeafdee3fdb.png)
