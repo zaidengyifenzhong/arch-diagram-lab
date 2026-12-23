@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、131 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、132 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -161,6 +161,7 @@
 | **值已不用，为什么还不能等同于确认可释放？**<br>[<img src="../gallery/assets/micro-2025-atr-F3-270df22dfb060390.png" alt="ATR F3：In-use、Unused、Verified-unused 与指令事件" width="240">](../gallery/papers/micro-2025-atr.md#f3)<br>[ATR F3 · 完整图与署名](../gallery/papers/micro-2025-atr.md#f3) · [读法](#register-lifetime) | 先用最小指令序列说明生命周期，再去 F7 找硬件跟踪位置。 |
 | **一次事务何时进入提交？**<br>[<img src="../gallery/assets/sosp-2026-xtra-F5-f074d5f522d8a5eb.png" alt="XTRA F5：执行、验证与提交跨越主机缓存和CXL目录" width="240">](../gallery/papers/sosp-2026-xtra.md#f5)<br>[XTRA F5 · 完整图与署名](../gallery/papers/sosp-2026-xtra.md#f5) · [三图读法](#xtra-coordination) | F3 先定位资源，F5 展开事务事件；F9 另测工作负载下的结果。 |
 | **公式输出的是最终物理页号吗？**<br>[<img src="../gallery/assets/micro-2025-lvm-F4-119ad67382ce1697.png" alt="LVM F4：同一 VPN 在地址关系、分段模型与树形查找中的对应" width="240">](../gallery/papers/micro-2025-lvm.md#f4)<br>[F4 · p5 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f4) · [与字段图对读](#representation) | 先画一个贯穿多种表示的输入，再区分 PTE 地址和 PTE 内的 PPN。 |
+| **角色与请求名称怎样跨图表对应？**<br>[<img src="../gallery/assets/micro-2025-cxlnic-F8-1dbcafa6cbbc3c33.png" alt="CXL-NIC F8：producer/consumer 角色、HMC/DMC 与四面板编号请求表" width="240">](../gallery/papers/micro-2025-cxlnic.md#f8)<br>[F8 · p8 · 署名与 CC BY-NC-SA 4.0](../gallery/papers/micro-2025-cxlnic.md#f8) · [读法](#cxlnic-role-request-map) | 保留每面板的角色和编号表；相同位置不表示相同角色，编号不自动组成流程。 |
 | **主机怎样连到网络接口？**<br>[<img src="../gallery/assets/micro-2025-cxlnic-F5-a255a4638b7a3451.png" alt="CXL-NIC F5：CXL 控制器、用户设计和 Tx/Rx 边界" width="240">](../gallery/papers/micro-2025-cxlnic.md#f5)<br>[F5 · p6 · 署名与 CC BY-NC-SA 4.0](../gallery/papers/micro-2025-cxlnic.md#f5) · [对读](#cxlnic-structure-polling) | **指针更新后发生哪些消息？**<br>[<img src="../gallery/assets/micro-2025-cxlnic-F6-ea664375c511a518.png" alt="CXL-NIC F6：NC-read 与 CO-read 的尾指针轮询和失效事件" width="240">](../gallery/papers/micro-2025-cxlnic.md#f6)<br>[F6 · p6 · 署名与 CC BY-NC-SA 4.0](../gallery/papers/micro-2025-cxlnic.md#f6) · [对读](#cxlnic-structure-polling) |
 | **怎样在同一事件图上加检测信息？**<br>[<img src="../gallery/assets/asplos-2026-crest-F10-6cfa756fcf68a21d.png" alt="CREST F10：两事务跨执行块逆序，右侧用执行时间戳检测较晚版本。" width="240">](../gallery/papers/asplos-2026-crest.md#f10)<br>[F10 · p8 · 署名与许可](../gallery/papers/asplos-2026-crest.md#f10) · [读法](#crest-order-detection) | 保留泳道和对象，叠加检测字段；时间先后不等于耗时。 |
 
@@ -1358,6 +1359,19 @@ F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与�
 
 [返回缩略图](#browse-state)
 
+
+<a id="cxlnic-role-request-map"></a>
+### 图上定位，表中命名：保留每面板的角色
+
+[![CXL-NIC F8：四种内存布局与请求映射，包含各自编号表](../gallery/assets/micro-2025-cxlnic-F8-1dbcafa6cbbc3c33.png)](../gallery/papers/micro-2025-cxlnic.md#f8)
+
+*固定样本既有原图 · Houxiang Ji 等 · 15 页 MICRO 2025 作者托管 ACM 排版稿，物理 p8；不声明与出版社字节一致 · [完整署名、来源与裁切说明](../gallery/papers/micro-2025-cxlnic.md#f8) · [原文页](https://saksham.web.illinois.edu/assets/pdf/cxl-nic.pdf#page=8) · CC BY-NC-SA 4.0：仅限非商业使用，改编须相同许可共享。*
+
+(a)／(b) 标 CPU (producer)、CXL (consumer)，(c)／(d) 则交换角色；左列标 HMC，右列标 DMC。每幅图中的①–④分别对应下方请求表，表里保留 st、nt-st、ld/nt-ld 及 Host-Bias 等标签。画多个配置的访问路径时，可在框顶重复角色，用编号连接位置与请求名称，避免把所有协议文字挤在箭头上。
+
+与[同文 F5／F6](#cxlnic-structure-polling)的系统连接和轮询顺序分开读：这里的角色、布局与请求表必须按面板配对，不能跨面板套用，也不能只凭①–④认定所有请求必然依次执行。(d)③ 原图写 **Host-Bias / D2H NC-wr**，保留原文，不自行改成 D2D；本卡不解决该处语义。线长、块宽和路径数不能推出访问延迟、缓存命中率或性能优劣。
+
+[返回协议与表示缩略图](#browse-state)
 
 <a id="chassis-target-description"></a>
 ## 37. 目标描述：类型、近似语义与成本分开标

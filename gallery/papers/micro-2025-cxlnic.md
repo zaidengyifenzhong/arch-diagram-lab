@@ -76,6 +76,8 @@ Tx 尾指针轮询时序示意
 
 ## F8
 
+[精选：角色与编号请求表对读](../../docs/design-figures.md#cxlnic-role-request-map) · [F6：轮询事件顺序](#f6)。
+
 内存布局与请求映射
 
 ![图 8：内存布局与请求映射。四个作者标注面板 (a)–(d) 及对应请求表必须保留。(d) 第3步原文为 Host-Bias / D2H NC-wr；保留原文，不改为 D2D。](../assets/micro-2025-cxlnic-F8-1dbcafa6cbbc3c33.png)
