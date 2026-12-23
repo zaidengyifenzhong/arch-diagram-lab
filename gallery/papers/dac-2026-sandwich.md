@@ -14,6 +14,8 @@
 
 ## F1
 
+[精选：阶段取舍的四行示意](../../docs/design-figures.md#sandwich-stage-tradeoff) · [F5：配置生成与运行时切换](#f5)。
+
 **非实验图 · 执行时间示意对照**
 
 ![图 1：执行时间示意对照。原论文 Sandwich: Joint Configuration Search and Hot-Switching for Efficient CPU LLM Serving，PDF 第 1 页。](../assets/dac-2026-sandwich-F1-85f36f21200182ea.png)

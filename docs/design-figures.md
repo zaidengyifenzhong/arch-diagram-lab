@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、111 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、112 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -84,6 +84,7 @@
 | **同一张量为何还需要布局转换？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F5-eaf9a6c1af1ded62.png" alt="StreamTensor F5：同一张量的三种迭代布局与生产消费接口匹配" width="240">](../gallery/papers/micro-2025-streamtensor.md#f5)<br>[StreamTensor F5 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f5) · [读法](#tensor-layout-contract) | 先固定逻辑张量，再比较迭代映射；下一张 F6 展开编译变换。 |
 | **阵列、单元与代码怎样保持对应？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F5-ec7810a7283415a1.png" alt="Assassyn F5：阵列层级与代码映射" width="240">](../gallery/papers/isca-2025-assassyn.md#f5)<br>[F5 · p6 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f5) · [读法](#assassyn-array-mapping) | 先保持端口名，再分开单元内部与实例连接。 |
 | **多来源写回怎样对应仲裁改写？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F8-2caa9b9c001e7371.png" alt="Assassyn F8：共享资源与编译改写" width="240">](../gallery/papers/isca-2025-assassyn.md#f8)<br>[F8 · p7 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f8) · [读法](#assassyn-arbiter-rewrite) | 先标共享资源，再用颜色追踪改写前后的操作数。 |
+| **优化一个阶段，会把代价移到另一个阶段吗？**<br>[<img src="../gallery/assets/dac-2026-sandwich-F1-85f36f21200182ea.png" alt="Sandwich F1：四种方案的 prefill 与 decode 时间示意" width="240">](../gallery/papers/dac-2026-sandwich.md#f1)<br>[F1 · p1 · 完整图与署名](../gallery/papers/dac-2026-sandwich.md#f1) · [读法](#sandwich-stage-tradeoff) | 保留相同阶段与两类耗时标记，比较取舍；无数值刻度的示意不能读出实测加速比。 |
 | **两条分组路径怎样放进同一结构？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F8-cd541d11f9825863.png" alt="NetSparse F8：入口、缓存处理与出口管线中的两条编号路径" width="240">](../gallery/papers/micro-2025-netsparse.md#f8)<br>[F8 · p8 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f8) · [读法](#netsparse-switch-paths) | 先分管线角色，再沿每条路径的入口与出口读编号；不把全部编号串成统一时序。 |
 | **数据依赖究竟落在哪个局部条目？**<br>[<img src="../gallery/assets/micro-2025-quartz-F9-495ebc4e86bb9b47.png" alt="Quartz F9：两个 tile 的矩阵与向量，用红框红线定位数据依赖" width="240">](../gallery/papers/micro-2025-quartz.md#f9)<br>[F9 · p8 · 完整图与署名](../gallery/papers/micro-2025-quartz.md#f9) · [读法](#quartz-data-dependencies) | 画出局部数据及下标后再连具体条目；依赖线不是物理链路或等间隔时间。 |
 | **改变分区，还是改变输入数据？**<br>[<img src="../gallery/assets/micro-2025-quartz-F10-f4845980471b0dcd.png" alt="Quartz F10：相同稀疏矩阵的按行与轮转分区着色对照" width="240">](../gallery/papers/micro-2025-quartz.md#f10)<br>[F10 · p8 · 完整图与署名](../gallery/papers/micro-2025-quartz.md#f10) · [读法](#quartz-partition-colors) | 保留相同非零位置和输入／输出向量，只改变分配着色；分区示意不是物理布局或性能测量。 |
@@ -1109,6 +1110,19 @@ F1 的远程位置示例中，LFlush 保证传播至所属机器的缓存，RFlu
 解释服务系统怎样把硬件信息变成运行配置时，用 S1/S2/S3 边界隔开配置生成、张量程序生成和 Runtime，先追 TopoTree → Service Configuration，再看 prefill／decode 的 Hot Switch；S1/S2 在离线执行，箭头不是每次请求都重新搜索的时间线，图也不能给出切换代价。
 
 [返回缩略图](#browse-software)
+
+<a id="sandwich-stage-tradeoff"></a>
+### 阶段取舍：用相同标记对齐四种方案
+
+[![Sandwich F1：计算与 LLC 争用在 prefill、decode 两阶段的四行示意](../gallery/assets/dac-2026-sandwich-F1-85f36f21200182ea.png)](../gallery/papers/dac-2026-sandwich.md#f1)
+
+*固定样本既有原图 · Juntao Zhao、Jiuru Li、Chuan Wu · DAC 2026 作者会议稿，物理 p1 · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/dac-2026-sandwich.md#f1) · [原文页](https://i.cs.hku.hk/~cwu/papers/jtzhao-dac26.pdf#page=1)*
+
+四行分别标 Off-the-Shelf、Kernel Compilation、Partial Core Allocation、Sandwich: Joint-Search and Hot-switching；每行都保留 prefill／decode 分界，以及 comp 和 llc contention 两条标记。图示中，第二行缩短 prefill，第三行的 prefill 更长而 decode 更短，末行用虚线与 Time Saving 标出组合方案的差别。
+
+当动机是“优化一阶段可能影响另一阶段”时，可用这种共享标签的并排示意，把阶段边界和两类耗时留在每一行。图虽有 Time 方向，却没有数值刻度或单位，不能按块宽计算实测加速比、争用占比或切换成本。随后看 [F5 的 S1／S2／S3](#serving-plan-runtime)，才知道配置生成、内核生成与运行时切换各放在哪里；F1 的阶段示意与 F5 的工具流程不是同一种箭头。
+
+[返回缩略图](#browse-flow)
 
 <a id="sandwich-resource-tree"></a>
 ### 从资源层次到配置截面
