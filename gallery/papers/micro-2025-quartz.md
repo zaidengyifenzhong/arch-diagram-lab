@@ -40,6 +40,8 @@
 
 ## F4
 
+[精选练习：从操作到任务的颜色与收发边界](../../docs/design-figures.md#quartz-task-composition) · [F3：硬件总览](#f3) · [F7：Tile 内部](#f7)。
+
 **非实验图 · 任务生成与融合流程图**
 
 ![图 4：任务生成与融合流程图。原论文 Quartz: A Reconfigurable, Distributed-Memory Accelerator for Sparse Applications，PDF 第 4 页。](../assets/micro-2025-quartz-F4-2af0f268959dcd7b.png)

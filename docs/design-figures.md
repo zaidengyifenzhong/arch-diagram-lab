@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、136 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、137 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -75,6 +75,7 @@
 | 原图 | 原图 |
 |---|---|
 | **部件连接和通信／计算重叠怎样分面？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F7-15d3ad473023bbc0.png" alt="CHIME F7：PIM处理单元设计与无气泡流水机制图" width="240">](../gallery/papers/isca-2026-chime.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2026-chime.md#f7) · [对读](#chime-placement-pipeline) | 左侧放硬件边界，右侧放流水关系；示意不等于测量时间线。 |
+| **多个操作怎样组成一个任务？**<br>[<img src="../gallery/assets/micro-2025-quartz-F4-2af0f268959dcd7b.png" alt="Quartz F4：Einsum、分区后的依赖与组合任务三步对照" width="240">](../gallery/papers/micro-2025-quartz.md#f4)<br>[F4 · p4 · 完整图与署名](../gallery/papers/micro-2025-quartz.md#f4) · [看图作答](#quartz-task-composition) | 保留颜色身份、依赖箭头和收发符号跨步骤对应；渐变色不表示性能。 |
 | **分支汇合时，三种形状标注怎样分开？**<br>[<img src="../gallery/assets/asplos-2026-step-F6-7c0e588c5053d0ff.png" alt="STeP F6：混合专家流程中的 Tensor、Stream 与 Datatype (Tile) 标注" width="240">](../gallery/papers/asplos-2026-step.md#f6)<br>[F6 · p7 · 完整图与署名](../gallery/papers/asplos-2026-step.md#f6) · [读法](#step-three-shapes) | 同时保留整体张量、流与 tile 标签，沿分支核对；形状数字不充当时间或设备数。 |
 | **流形状与内存中的 Tile 怎样同时交代？**<br>[<img src="../gallery/assets/asplos-2026-step-F3-36b36abc1a8dc2fb.png" alt="STeP F3：Bufferize、Memory 与带独立 Ref. 输入的 Streamify" width="240">](../gallery/papers/asplos-2026-step.md#f3)<br>[F3 · p5 · 完整图与署名](../gallery/papers/asplos-2026-step.md#f3) · [读法](#step-stream-buffer-shapes) | 操作框旁保留形状和参数，内存对象另画；Ref. 与 Input 分开接入，不把流箭头当物理总线。 |
 | **流水线路径与阶段名称怎样分开标注？**<br>[<img src="../gallery/assets/micro-2025-stackengine-F1-170949b73328587d.png" alt="StackEngine F1：Decode、Op Queue、Stack Engine、Dispatch Window、Scheduler 与端口概览" width="240">](../gallery/papers/micro-2025-stackengine.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/micro-2025-stackengine.md#f1) · [读法](#stackengine-pipeline-labels) | 主路径用实线，Dispatch／Issue 文字另列；概览格数不是实测吞吐或周期数。 |
@@ -630,6 +631,25 @@ Quartz F3 将 Tile 放在 Chiplet 边界内，并放大显示 PE、Router、Scra
 对照[上方并排原图](#browse-hardware-tool)中的 Assassyn F3：Language Frontend → Compiler Opt. & Rewrite → 两个后端，箭头描述表示变换与生成的产物。图中出现 stage 和模拟器引擎，不代表这些软件步骤是 Quartz 的硬件组件，也不意味着 RTL 运行在模拟器上。
 
 **选图建议：** 想解释计算和存储位于哪里，保留层级边界、组件名称及互连；想解释设计怎样变成可运行的模拟器，另画输入表示、转换步骤与输出。需要说明一次访问先后时，再加有名的事件路径；不要从静态拓扑的距离推算延迟，也不要把芯粒数量直接当作性能证据。
+
+<a id="quartz-task-composition"></a>
+### 从操作到任务：颜色身份与收发边界一起保留
+
+[![Quartz F4：Iterative Einsum Cascade、Partitioned Einsum Cascade 与 Resulting Tasks](../gallery/assets/micro-2025-quartz-F4-2af0f268959dcd7b.png)](../gallery/papers/micro-2025-quartz.md#f4)
+
+*固定样本既有原图 · Courtney Golden、Axel Feldmann、Joel S. Emer、Daniel Sanchez · 冻结的 MICRO 2025 作者会议排版稿，物理 p4；不声明与出版社文件字节一致 · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/micro-2025-quartz.md#f4) · [原文页](https://people.csail.mit.edu/emer/media/papers/2020s/2025/2025.10.micro.quartz.pdf#page=4)*
+
+**先看图：** Step 3 的渐变任务框能表示耗时从高到低吗？回到 Step 2，哪些标签与色块位于两个斜纹收发符号之间？
+
+<details><summary>展开答案：先按图例认身份，再看组合边界</summary>
+
+图例明确说颜色表示不同 Einsum，箭头表示 data dependence，斜纹表示 inter-tile send/receive。Step 2 在 PE 0／PE 1 下分别保留 E1、Local E2、Local E3、E2、E3；Step 3 的上方任务框组合红／紫／黄，下方组合绿／蓝，二者之间仍画收发符号。渐变沿用操作的颜色身份，没有数值色条，不能读成热度或耗时。Step 1–3 是表示变换的步骤，也不是三个等长硬件周期。
+
+**画法选择：** 解释“哪些操作组合成任务”时，先展示带名称的组成项，再在同一列保留组合后的颜色和边界符号；比只给新任务换一个名字更容易追踪。跨 PE 依赖、操作组合和收发符号分别编码，不能由连线数量推出消息量、带宽或加速。本卡仅按图例与面板对应读图，不补写融合合法性或调度策略。
+
+</details>
+
+[同文 F3／F7：硬件层级与 Tile 内部](#hardware-vs-tool) · [F6：数据分区与计算对应](#quartz-partition-compute) · [返回数据流缩略图](#browse-flow)
 
 <a id="quartz-partition-compute"></a>
 ### 两列固定参与者，两行改变观察问题
