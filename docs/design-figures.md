@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 53 个案例、121 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、122 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -74,6 +74,7 @@
 |---|---|
 | **部件连接和通信／计算重叠怎样分面？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F7-15d3ad473023bbc0.png" alt="CHIME F7：PIM处理单元设计与无气泡流水机制图" width="240">](../gallery/papers/isca-2026-chime.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2026-chime.md#f7) · [对读](#chime-placement-pipeline) | 左侧放硬件边界，右侧放流水关系；示意不等于测量时间线。 |
 | **流形状与内存中的 Tile 怎样同时交代？**<br>[<img src="../gallery/assets/asplos-2026-step-F3-36b36abc1a8dc2fb.png" alt="STeP F3：Bufferize、Memory 与带独立 Ref. 输入的 Streamify" width="240">](../gallery/papers/asplos-2026-step.md#f3)<br>[F3 · p5 · 完整图与署名](../gallery/papers/asplos-2026-step.md#f3) · [读法](#step-stream-buffer-shapes) | 操作框旁保留形状和参数，内存对象另画；Ref. 与 Input 分开接入，不把流箭头当物理总线。 |
+| **流水线路径与阶段名称怎样分开标注？**<br>[<img src="../gallery/assets/micro-2025-stackengine-F1-170949b73328587d.png" alt="StackEngine F1：Decode、Op Queue、Stack Engine、Dispatch Window、Scheduler 与端口概览" width="240">](../gallery/papers/micro-2025-stackengine.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/micro-2025-stackengine.md#f1) · [读法](#stackengine-pipeline-labels) | 主路径用实线，Dispatch／Issue 文字另列；概览格数不是实测吞吐或周期数。 |
 | **同一计算怎样在图表示和序列表示间对齐？**<br>[<img src="../gallery/assets/dac-2026-trace-F3-7d4e6e8d53241921.png" alt="TRACE F3：Graph View、Sequence View 与分层编码及函数差异学习" width="240">](../gallery/papers/dac-2026-trace.md#f3)<br>[F3 · p3 · 署名与许可](../gallery/papers/dac-2026-trace.md#f3) · [读法](#trace-graph-sequence) | 同名算子和变量跨列对齐；层次变化不是芯片流水周期。 |
 | **调用怎样改写为 FIFO 与事件订阅？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F7-93b62c9d8ab8083d.png" alt="Assassyn F7：inc/adder 的等待、bind 与 FIFO 降低五面板" width="240">](../gallery/papers/isca-2025-assassyn.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2025-assassyn.md#f7) · [读法](#assassyn-call-lowering) | 变换箭头标出编译动作；不是消息顺序或硬件连线。 |
 | **矩阵块怎样对应数据分段和校验输出？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F6-ca588d40980f68f8.png" alt="DICE PHY F6：同色矩阵块与 flit 分段对应，展开校验计算" width="240">](../gallery/papers/isca-2026-dicephy.md#f6)<br>[F6 · p5 · 来源与许可](../gallery/papers/isca-2026-dicephy.md#f6) · [读法](#dice-encoding-layout) | 颜色保持对象对应，运算树交代组合关系；不是芯粒拓扑或周期序列。 |
@@ -1582,3 +1583,16 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 当一张图必须同时交代工具和目标硬件时，可先用域标签和边界分开 CPU 软件，再保留阵列图例，最后用局部展开呈现核心组成。这里的编译器输出方向、阵列内部连接与 TCore 放大不是同一类关系；不能把全部框按左右顺序串成芯片流水级。Estimator／Selector 是软件侧框名，不是实测数据点；图中的存储容量和构件标记也不能单独证明利用率、执行时间或性能收益。本例仅读架构表示与边界，不据图讨论密码算法的安全性。它属于既有“专用加速器与可重构/存内计算平台”对象。
 
 [返回硬件与工具缩略图](#browse-hardware-tool)
+
+<a id="stackengine-pipeline-labels"></a>
+## 54. 处理器概览：部件路径、窗口与阶段标注分开读
+
+[![StackEngine F1：主流水线路径、Dispatch／Issue 标注及端口分流](../gallery/assets/micro-2025-stackengine-F1-170949b73328587d.png)](../gallery/papers/micro-2025-stackengine.md#f1)
+
+*固定样本既有原图 · Silvan Niederer、Sandro Rüegge、Ali Hajiabadi、Kaveh Razavi · 留存的 17 页 MICRO 2025 会议排版作者稿，物理 p3 · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/micro-2025-stackengine.md#f1) · [原文页](https://comsec-files.ethz.ch/papers/stackengine_micro25.pdf#page=3)*
+
+沿中央实线，从 Opcache / Decode 到 Op Queue / IDQ，再经绿色 Stack Engine、分格的 Dispatch Window，进入 Scheduler，最后分到 Port 1…5。左侧另有 Dispatch 与 Issue 文字及虚线标注，分别指向 Scheduler 与端口所在位置；它们与中央的部件连接采用不同线型。
+
+画目标硬件概览时，可把队列／窗口、功能块和出口端口画成不同形状，再将阶段名称放在旁边，避免把每个术语都画成一个串联模块。这里只按原图定位部件和标签：不能把左侧虚线当成已证明的绕过 Stack Engine 的执行旁路，也不能由窗口格数、向下箭头数或端口数量推断每周期吞吐、队列实际深度或指令时延。图没有指令轨迹与周期刻度，不能据此补出动态行为；本例只用于正常处理器结构的图法，不展开论文其他机制或攻击内容。研究对象仍是既有 CPU/GPU 处理器与执行构件。
+
+[返回流水线与跨层数据流缩略图](#browse-flow)

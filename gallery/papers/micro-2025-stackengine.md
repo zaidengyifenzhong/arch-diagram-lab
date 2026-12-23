@@ -14,6 +14,8 @@
 
 ## F1
 
+[精选：主流水线与 Dispatch／Issue 标注](../../docs/design-figures.md#stackengine-pipeline-labels)。
+
 **非实验图 · 处理器流水线概览**
 
 ![图 1：处理器流水线概览。原论文 One Flew over the Stack Engine’s Nest: Practical Microarchitectural Attacks on the Stack Engine，PDF 第 3 页。](../assets/micro-2025-stackengine-F1-170949b73328587d.png)
