@@ -14,6 +14,8 @@
 
 ## F1
 
+[精选练习：矩阵条目与节点间传输是否一对一](../../docs/design-figures.md#netsparse-entry-transfer) · [F4：网卡结构](#f4) · [F6：包内字段](#f6)。
+
 **非实验图 · 稀疏核通信示意**
 
 ![图 1：稀疏核通信示意。原论文 NetSparse: In-Network Acceleration of Distributed Sparse Kernels，PDF 第 2 页。](../assets/micro-2025-netsparse-F1-d360ed1ed7f49ff9.png)

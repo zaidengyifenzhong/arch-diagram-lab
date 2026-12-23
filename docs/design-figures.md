@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、137 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、138 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -75,6 +75,7 @@
 | 原图 | 原图 |
 |---|---|
 | **部件连接和通信／计算重叠怎样分面？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F7-15d3ad473023bbc0.png" alt="CHIME F7：PIM处理单元设计与无气泡流水机制图" width="240">](../gallery/papers/isca-2026-chime.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2026-chime.md#f7) · [对读](#chime-placement-pipeline) | 左侧放硬件边界，右侧放流水关系；示意不等于测量时间线。 |
+| **矩阵条目与节点间传输是一对一吗？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F1-d360ed1ed7f49ff9.png" alt="NetSparse F1：矩阵条目、属性编号与节点间传输的对应" width="240">](../gallery/papers/micro-2025-netsparse.md#f1)<br>[F1 · p2 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f1) · [看图作答](#netsparse-entry-transfer) | 用条目字母、属性编号和端点身份连接两种表示，不按非零项数直接数传输。 |
 | **多个操作怎样组成一个任务？**<br>[<img src="../gallery/assets/micro-2025-quartz-F4-2af0f268959dcd7b.png" alt="Quartz F4：Einsum、分区后的依赖与组合任务三步对照" width="240">](../gallery/papers/micro-2025-quartz.md#f4)<br>[F4 · p4 · 完整图与署名](../gallery/papers/micro-2025-quartz.md#f4) · [看图作答](#quartz-task-composition) | 保留颜色身份、依赖箭头和收发符号跨步骤对应；渐变色不表示性能。 |
 | **分支汇合时，三种形状标注怎样分开？**<br>[<img src="../gallery/assets/asplos-2026-step-F6-7c0e588c5053d0ff.png" alt="STeP F6：混合专家流程中的 Tensor、Stream 与 Datatype (Tile) 标注" width="240">](../gallery/papers/asplos-2026-step.md#f6)<br>[F6 · p7 · 完整图与署名](../gallery/papers/asplos-2026-step.md#f6) · [读法](#step-three-shapes) | 同时保留整体张量、流与 tile 标签，沿分支核对；形状数字不充当时间或设备数。 |
 | **流形状与内存中的 Tile 怎样同时交代？**<br>[<img src="../gallery/assets/asplos-2026-step-F3-36b36abc1a8dc2fb.png" alt="STeP F3：Bufferize、Memory 与带独立 Ref. 输入的 Streamify" width="240">](../gallery/papers/asplos-2026-step.md#f3)<br>[F3 · p5 · 完整图与署名](../gallery/papers/asplos-2026-step.md#f3) · [读法](#step-stream-buffer-shapes) | 操作框旁保留形状和参数，内存对象另画；Ref. 与 Input 分开接入，不把流箭头当物理总线。 |
@@ -1028,6 +1029,25 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 **可借鉴与边界：** 用同一张结构图保留主机侧、片内连接和网络侧三种位置，并给相反方向的操作各自命名；适合解释新增处理模块接在什么路径上。这里的连线不是按比例的延迟，也不显示每次请求的全部事件顺序或整个集群拓扑；不能由模块数推断吞吐。
 
 **下一张看事件：** [同文 F3：一次属性请求跨 Host、SNIC 与交换机的过程](../gallery/papers/micro-2025-netsparse.md#f3)（同版物理 p5）。F4 先交代模块接在哪里，F3 再用编号追踪过滤、缓存命中／未命中与响应回写；画网络接口论文时，可用这对图分开回答“接在哪”和“请求怎样走”，但编号不是耗时刻度，正文还说明有图中未画出的请求合并检查。
+
+<a id="netsparse-entry-transfer"></a>
+### 从数据位置到通信关系：保留条目与端点的身份
+
+[![NetSparse F1：稀疏矩阵、输入输出属性数组与有用的节点间传输](../gallery/assets/micro-2025-netsparse-F1-d360ed1ed7f49ff9.png)](../gallery/papers/micro-2025-netsparse.md#f1)
+
+*固定样本既有原图 · Gerasimos Gerogiannis 等 · 留存的 17 页 MICRO 2025 作者会议排版稿，物理 p2 · CC BY 4.0 · [完整署名、版本与裁切记录](../gallery/papers/micro-2025-netsparse.md#f1) · [原文页](https://gergerog.github.io/files/micro25-3.pdf#page=2)*
+
+**先看图：** `d` 与 `e` 是两个矩阵条目，右侧是否画了两条传输？`c` 与 `f` 都对应 P6，右侧是否只有一条传输？
+
+<details><summary>展开答案：条目数量、属性身份与目的节点分开读</summary>
+
+右侧标题限定为 Inter-node (useful) transfers：`d,e` 共列在一行，画 P3 从 N1 到 N2；`c` 的 P6 从 N3 到 N1，`f` 的 P6 则从 N3 到 N2。左侧保留矩阵坐标、N0–N3 分组以及输入／输出数组，虚线以 `c` 为例连接输入位置与输出位置。因此，不能只数矩阵条目，或只按相同 P 编号合并右侧箭头。
+
+**画法选择：** 数据布局与通信关系需要一起解释时，分别画矩阵和具名端点，用字母与属性编号交叉定位；保留多对一及同属性不同目的地的实例，比在系统大框之间画匿名箭头更具体。这里显示的是示例中的有用传输关系，不是完整网络报文轨迹；图未给包数、重试、带宽或调度时间，也不证明实际实现总能按此合并访问。
+
+</details>
+
+[同文 F4：网卡内部边界](#nic-boundaries) · [F6：包内字段与记录](#netsparse-packet-fields) · [返回数据流缩略图](#browse-flow)
 
 <a id="netsparse-rig-ports"></a>
 ### 局部放大时保留三个方向的接口
