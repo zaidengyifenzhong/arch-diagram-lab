@@ -66,6 +66,8 @@
 
 ## F9
 
+[精选：SM 与 Host CPU 的系统边界](../../docs/design-figures.md#cheri-host-device-system) · [F8：局部能力检查流水线](#f8)。
+
 **非实验图 · GPU与主机评估系统图**
 
 ![图 9：GPU与主机评估系统图。原论文 CHERI-SIMT: Implementing Capability Memory Protection in GPUs，PDF 第 9 页。](../assets/asplos-2026-naylor-F9-46a7f0f8348461b5.png)

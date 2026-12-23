@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、130 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、131 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -36,6 +36,7 @@
 | 原图 | 原图 |
 |---|---|
 | **阶段名称怎样变成明确的局部流水线？**<br>[<img src="../gallery/assets/micro-2025-atr-F9-5675b3fae584c031.png" alt="ATR F9：SRT 与译码输入、Cycle 1/2 及两路输出" width="240">](../gallery/papers/micro-2025-atr.md#f9)<br>[F9 · p7 · 完整图与署名](../gallery/papers/micro-2025-atr.md#f9) · [读法](#atr-bulk-marking-pipeline) | 保留级间结构、显式周期标签与输出名；不从框距推断端到端耗时。 |
+| **局部检查流水线属于哪套主机—设备系统？**<br>[<img src="../gallery/assets/asplos-2026-naylor-F9-46a7f0f8348461b5.png" alt="CHERI-SIMT F9：SIMTight SM、Host CPU 与共享 Tag Controller 的系统连接" width="240">](../gallery/papers/asplos-2026-naylor.md#f9)<br>[F9 · p9 · 完整图与署名](../gallery/papers/asplos-2026-naylor.md#f9) · [读法](#cheri-host-device-system) | 分别保留 SM 与 CPU 路径，再找共享控制器；Host 标签不自动代表仿真器宿主。 |
 | **新增跟踪逻辑落在原处理器的哪里？**<br>[<img src="../gallery/assets/micro-2025-atr-F7-0cc41160a0a87ffa.png" alt="ATR F7：原处理器结构、蓝色修改标记与 Consumer Count 字段放大" width="240">](../gallery/papers/micro-2025-atr.md#f7)<br>[F7 · p6 · 署名与许可](../gallery/papers/micro-2025-atr.md#f7) · [对读](#atr-hardware-modifications) | 保留原结构，颜色只标修改；字段放大和流水阶段不混作时间线。 |
 | **单元编号与局部处理编号怎样分开读？**<br>[<img src="../gallery/assets/arxiv-2504.03732v4-sage-F11-42927f57a2dcfaf8.png" alt="SAGe F11：扫描、读段构建与控制单元，含寄存器、编码表和编号路径" width="240">](../gallery/papers/hpca-2026-sage.md#f11)<br>[F11 · p9 · 完整图与署名](../gallery/papers/hpca-2026-sage.md#f11) · [读法](#sage-unit-paths) | 外框分单元，输入名对应寄存器，内部路径另编号；不是 13 个时钟周期。 |
 | **从模块放大到单元，哪些线只是指示范围？**<br>[<img src="../gallery/assets/micro-2025-columndisturb-F3-4cba120faefb1d15.png" alt="ColumnDisturb F3：DRAM 模块、Bank、Subarray、单元与感放的逐级放大" width="240">](../gallery/papers/micro-2025-columndisturb.md#f3)<br>[F3 · p3 · 完整图与署名](../gallery/papers/micro-2025-columndisturb.md#f3) · [读法](#dram-zoom-levels) | Memory Channel 是连接，虚线是放大对应；层级、器件符号和实际芯片版图不能混读。 |
@@ -1155,6 +1156,19 @@ F7 定位新增逻辑，F9 再展开批量标记：左侧 SRT 明列 arch_id／p
 解释能力检查如何加入现有流水线时，沿 Operand Fetch → Execute / Suspend → Writeback 追踪地址加法到 setAddr、isAccessInBounds 的连线，并用独立 SFU 请求／响应口区分共享功能与每 lane 数据通路；这是流水级和位宽标注，不是整颗 GPU 拓扑或实测检查开销。
 
 [返回缩略图](#browse-flow)
+
+<a id="cheri-host-device-system"></a>
+### 从局部检查返回系统：两条路径，不抹平中间部件
+
+[![CHERI-SIMT F9：SM、Host CPU、Tag Controller 和 DDR4 Controller 的完整系统图](../gallery/assets/asplos-2026-naylor-F9-46a7f0f8348461b5.png)](../gallery/papers/asplos-2026-naylor.md#f9)
+
+*固定样本既有原图 · Matthew Naylor 等 · 冻结的 ASPLOS 2026 作者会议排版稿，物理 p9；不声明与出版社 PDF 字节一致 · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/asplos-2026-naylor.md#f9) · [原文页](https://www.cl.cam.ac.uk/~tmj32/papers/docs/naylor26-asplos.pdf#page=9)*
+
+上框是 SIMTight SM，明确标 32 Lane、64 Warp SIMT Pipeline 和 Mailbox；下框是 Host CPU，含 UART、TCIM、CPU Pipeline、L1 Cache。两路接到共同 Tag Controller 再到 DDR4 Controller，CPU 一路经过 L1；Mailbox 另有连接通向下框。交代系统边界时保留这类路径差异，比只画“CPU 与 GPU 共享内存”更能定位部件。
+
+[上方 F8](#capability-pipeline)回答局部能力检查如何接入流水线，本图回答系统部件如何相连。图中的 Host CPU 属于所画系统，不能只因 Host 一词就认作仿真软件的宿主；32／512 连接标记、32 Lane 和 64 Warp 也不是已测吞吐或执行时间。本图没有给出完整通信协议、物理版图或安全性证明，本卡不补写 Mailbox 的图外传输语义。
+
+[返回硬件资源缩略图](#browse-structure)
 
 <a id="store-flush-semantics"></a>
 ## 30. 并发语义：箭头终点保证写到了哪里？
