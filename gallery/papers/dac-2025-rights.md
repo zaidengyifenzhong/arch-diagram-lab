@@ -16,6 +16,8 @@
 
 ## F1
 
+[精选：断言触发位置与错误位置分开标注](../../docs/design-figures.md#rights-trigger-location)。
+
 **非实验图 · 断言失败人工定位示意**
 
 ![图 1：断言失败人工定位示意。原论文 Insights from Rights and Wrongs: A Large Language Model for Solving Assertion Failures in RTL Design，PDF 第 1 页。](../assets/dac-2025-rights-F1-ceac754c43b7b57c.png)
