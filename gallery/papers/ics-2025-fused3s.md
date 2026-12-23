@@ -48,6 +48,8 @@ ICS 2025样本外补充，收录F1/F2/F3/F4；不增加固定100篇样本或其�
 
 ## F3
 
+[精选：线程块与 warp 的图例分层](../../docs/design-figures.md#fused3s-warp-storage) · [F2：线程块任务归属](#f2)。
+
 **非实验图 · 线程块内warp任务划分示意图**
 
 ![Fused3S 图 3，PDF物理第7页：同一 thread block 内，上排 split-column 让各 warp 独立计算输出 tile，下排 split-row 让多个 warp 协作完成 tile。先跟踪 Q、K、V 到 S、O 的对应，再用图例区分各 warp 的寄存器与所有 warp 共享的内存；这些色块不是性能测量。](../assets/ics-2025-fused3s-F3-7fcdc00083f32567.png)

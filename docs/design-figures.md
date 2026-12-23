@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、109 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、110 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -73,6 +73,7 @@
 | **矩阵块怎样对应数据分段和校验输出？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F6-ca588d40980f68f8.png" alt="DICE PHY F6：同色矩阵块与 flit 分段对应，展开校验计算" width="240">](../gallery/papers/isca-2026-dicephy.md#f6)<br>[F6 · p5 · 来源与许可](../gallery/papers/isca-2026-dicephy.md#f6) · [读法](#dice-encoding-layout) | 颜色保持对象对应，运算树交代组合关系；不是芯粒拓扑或周期序列。 |
 | **模型中的数据流与参数影响怎样分开？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F2-c53bd0bbd36d3519.png" alt="DICE PHY F2：实线数据变换与虚线参数输入" width="240">](../gallery/papers/isca-2026-dicephy.md#f2)<br>[F2 · p1 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f2) · [读法](#dice-model-parameters) | 在线旁标信息位、编码位和符号，在另一类线旁标参数；模型依赖不等于硬件连线或测量结果。 |
 | **数据与反馈走哪条路？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F4-25eb5384717827f2.png" alt="DICE PHY F4：正向数据通路与反向 ACK/NACK" width="240">](../gallery/papers/isca-2026-dicephy.md#f4)<br>[DICE PHY F4 · 完整图与署名](../gallery/papers/isca-2026-dicephy.md#f4) · [读法](#pipeline) | **软件算子怎样落到光电器件？**<br>[<img src="../gallery/assets/todaes-2026-redon-F2-c604ae5143df274d.png" alt="ReDON F2：软件模型与光学传播、传感、电子调制的对应" width="240">](../gallery/papers/todaes-2026-redon.md#f2)<br>[ReDON F2 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f2) · [读法](#optical-mapping) |
+| **同色跨图还代表同一级任务吗？**<br>[<img src="../gallery/assets/ics-2025-fused3s-F3-7fcdc00083f32567.png" alt="Fused3S F3：各warp寄存器与共享内存的四面板划分" width="240">](../gallery/papers/ics-2025-fused3s.md#f3)<br>[F3 · p7 · 完整图与署名](../gallery/papers/ics-2025-fused3s.md#f3) · [读法](#fused3s-warp-storage) | 从线程块进入warp层级时重新读图例；用同名矩阵和尺寸对齐分工，不把颜色当利用率。 |
 | **同一行由几个线程块负责？**<br>[<img src="../gallery/assets/ics-2025-fused3s-F2-7e2e1166c3d4aee1.png" alt="Fused3S F2：node-parallel 与 edge-parallel 数据归属" width="240">](../gallery/papers/ics-2025-fused3s.md#f2)<br>[Fused3S F2 · 完整图与署名](../gallery/papers/ics-2025-fused3s.md#f2) · [读法](#thread-block-ownership) | **逻辑状态怎样装入宿主寄存器？**<br>[<img src="../gallery/assets/ipdps2026-vla-quantum-F4-43f0b9e0fd3d6e69.png" alt="VLA Quantum F4：交错复数状态向量从内存拆到 v0/v1" width="240">](../gallery/papers/ipdps2026-vla-quantum.md#f4)<br>[VLA Quantum F4 · 完整图与署名](../gallery/papers/ipdps2026-vla-quantum.md#f4) · [读法](#vector-register-mapping) |
 | **等待怎样变成执行块重叠？**<br>[<img src="../gallery/assets/asplos-2026-crest-F9-f4e21793853d19ca.png" alt="CREST F9：键依赖、等待与事务执行块重叠" width="240">](../gallery/papers/asplos-2026-crest.md#f9)<br>[CREST F9 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f9) · [读法](#transaction-block-overlap) | **依赖声明能当作执行时间线吗？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F4-410a92b0d6dabeda.png" alt="Fix F4：目录引用与递归调用的立即及后续依赖" width="240">](../gallery/papers/eurosys-2026-fix.md#f4)<br>[Fix F4 · 完整图与署名](../gallery/papers/eurosys-2026-fix.md#f4) · [与 CREST F9 对读](#dependency-vs-order) |
 | **减少的是组内参数还是跨层参数？**<br>[<img src="../gallery/assets/todaes-2026-redon-F5-0355ff0c7c3ab802.png" alt="ReDON F5：组内共享与跨层共享的两种参数归属" width="240">](../gallery/papers/todaes-2026-redon.md#f5)<br>[ReDON F5 · 完整图与署名](../gallery/papers/todaes-2026-redon.md#f5) · [读法](#parameter-sharing) | 对齐共享前后结构与参数表达式；实验另看同文 F11。 |
@@ -672,6 +673,17 @@ Fix F4 用 TreeRef、选择操作与路径缩短表达递归推进；Strict/Shal
 先看 [F1：稀疏掩码到 BSB 存储编码的完整原图](../gallery/papers/ics-2025-fused3s.md#f1)（物理 p4）：用红框跨表示保留同一行窗口的对应，压缩箭头不是 GPU 传输或时钟。再看下面的任务归属。
 
 **画法：** 保留同一组算子列和数据标签，用上下两排改变任务归属，让读者看到跨线程块共享出现在哪里。另画 [F3](../gallery/papers/ics-2025-fused3s.md#f3) 才能展开线程块内的 warp；不要把两级分工混成同一种颜色含义。[实验 F7](experimental-figures.md#fused3s-f7) 检查行窗口重排前后的逐 SM 活动时间，本图本身不证明性能收益。
+
+<a id="fused3s-warp-storage"></a>
+### 层级变了，颜色的含义也要重新说明
+
+[![Fused3S F3：SDDMM与SpMM的warp寄存器及共享内存划分](../gallery/assets/ics-2025-fused3s-F3-7fcdc00083f32567.png)](../gallery/papers/ics-2025-fused3s.md#f3)
+
+*样本外既有原图 · Zitong Li、Aparna Chandramowlishwaran · 15 页 ICS 2025 会议仓库精确稿，固定提交 `94c712ec96716e25cdea168e8e1a6e81a16dc547`，物理 p7 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/ics-2025-fused3s.md#f3) · [同版原文页](https://raw.githubusercontent.com/HPCRL/ICS2025-webpage/94c712ec96716e25cdea168e8e1a6e81a16dc547/program/Proceedings_ICS25/ics25-70.pdf#page=7)*
+
+先读底部图例：红、绿、蓝、紫是 **registers of different warps**，黄色是 **shared memory accessed by all warps**。左列 SDDMM、右列 SpMM 保持各自输入／输出矩阵名称；上排输出 Sᵢ／Oᵢ 为多色条块，下排输出改为黄色，对应输入块的着色也改变。图中 r、c、d、N、cW 保留了划分维度，不能只比较色块大小而略过尺寸标签。
+
+画同一算子的两种工作划分时，可以像这里保持列、对象名与尺寸标记，用上下两排只改变分工；虚线划分方案与算子，不是芯片边界。与 [F2](../gallery/papers/ics-2025-fused3s.md#f2) 对读，必须重新解释颜色：F2 区分线程块，F3 展开一个线程块内的 warp 与存储归属。颜色不是实测利用率或耗时，矩阵间箭头也没有给出硬件周期、同步次数或带宽；不能仅凭共享区多寡判定哪个方案更快。
 
 <a id="directory-listing-timeline"></a>
 ## 15. 增量优化：目录枚举在哪里重叠工作？
