@@ -1521,6 +1521,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 25-page extended TACO author manuscript SHA matched; p1 CC BY4, p17 full F7/caption and section7.1, pp18–19 section7.2 checked. No figure-specific third-party credit or exception identified. Complete hierarchical 8/16 Core and Serial/Parallel legend, nine NPB benchmark labels plus geomean, log Speedup axis retained; neighboring figures and caption excluded. NPB class C/passive wait, separate profiling per application thread count. Actual simulation speedup relative to each full application simulation, not target hardware scaling or measured request latency. Parallel assumes sufficient parallel resources. Supplemental outside fixed100."
+    },
+    {
+      "id": "eurosys-2026-ldc-f12",
+      "source_id": "eurosys-2026-ldc",
+      "figure": "F12",
+      "physical_page": 11,
+      "asset": "assets/eurosys-2026-ldc-F12.png",
+      "sha256": "9c8f94343c7a4caa09622a22d1653e6a52fae1d61b76084148814afb6ffa855a",
+      "width": 834,
+      "height": 450,
+      "crop_box_pdf_points": [
+        426,
+        188,
+        565,
+        263
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 18-page author proceedings PDF SHA matched; p1 CC BY4, p11 full F12/caption, section5.5 pp11–12 and setup p10 checked. No figure-specific third-party credit or exception identified. Full legend, absolute Throughput (MOps/s) axis, Dataset Size (keys) 10M/25M/50M groups and 2.7x/2.6x/2.7x labels retained; caption and adjacent F11 excluded. Deployed replicated-storage evaluation, not trace simulator. Cache size grows proportionally to preserve 33.3% dataset per replica, not constant memory capacity or fixed-total-work strong scaling. Each ratio uses same-size OrigCache baseline; not incremental scaling ratios. No guessed workload distribution/write mix, run uncertainty or latency inference. Supplemental outside fixed100."
     }
   ],
   "sources": {

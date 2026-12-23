@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **80 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **81 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -50,6 +50,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **数据变大，缓存也跟着变大了吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F12.png" alt="LDC F12：保持每副本33.3%缓存占比时的数据规模与吞吐" width="260">](../experimental/assets/eurosys-2026-ldc-F12.png)<br>[读法](#ldc-f12) · [署名](../experimental/README.md#ldc-f12) | 绝对吞吐配组内收益倍数；固定占比不等于固定容量。 |
 | **训练提高，测试也同样提高吗？**<br>[<img src="../experimental/assets/todaes-2026-redon-F7.png" alt="ReDON F7：四种读出公式的训练与测试准确率，纵轴从50%起" width="260">](../experimental/assets/todaes-2026-redon-F7.png)<br>[读法](#redon-f7) · [署名](../experimental/README.md#redon-f7) | 分开训练与测试样本；截断轴的柱长不能用于算倍数。 |
 | **数据集扩大，固定缓存容量是否仍够用？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F8.png" alt="XTRA F8：S/M/L 数据集规模下吞吐柱与 P50/P99 时延，保留双轴和断轴" width="260">](../experimental/assets/sosp-2026-xtra-F8.png)<br>[读法](#xtra-f8) · [署名](../experimental/README.md#xtra-f8) | 固定资源容量，明确每个负载的规模定义；柱读左轴，分位点读右轴。 |
 | **扫描终点能代表峰值吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F11.png" alt="CREST F11：协调者增加时的吞吐曲线，TPC-C 峰值不在终点" width="260">](../experimental/assets/asplos-2026-crest-F11.png)<br>[读法](#crest-f11) · [署名](../experimental/README.md#crest-f11) | 保留完整曲线才能区分终点收益与峰值；三面板同单位但纵轴范围不同。 |
@@ -215,6 +216,7 @@
 | 同一吞吐数据的绝对量与相对增益 | 要容量预算还是相对提升？保留 Mops/s 柱高，倍数作同组基线标注 | [LDC F8(b)：一套数据，两种读数](#throughput-and-ratio) |
 | 覆盖、吞吐、命中与读写时延 | 中间指标和结果怎样对照？各面板保留分母与条件 | [LDC F8：混合读写](#ldc-f8) |
 | 同一配置在训练集与测试集上的结果 | 并列分组柱保留样本身份与实际数值，不堆叠；截断轴需直接标明范围 | [ReDON F7：读出公式与泛化差距](#redon-f7) |
+| 扩大数据集但保持资源占比 | 按规模分组画绝对量，并就地标明资源也同比增大；组内相对基线不等于跨规模加速 | [LDC F12：固定缓存占比](#ldc-f12) |
 | 固定资源下扩大工作集 | 分组显示规模与系统，容量和数据量分别标明；多指标保留各自单位、刻度及断轴 | [XTRA F8：固定 HCC、扩大数据集](#xtra-f8) |
 | 最多资源是否得到最高结果 | 画完整扫描曲线，不只给终点或最大值；横轴是配置而非时间，回落不单独证明原因 | [CREST F11：峰值与终点](#crest-f11) |
 | 扫描后只保留每项最优结果 | 分组柱必须标明选取规则；要比较达到峰值所需资源，另画扫描曲线，不能将最优柱当固定配置结果 | [HMFS F7：峰值聚合吞吐](#hmfs-f7) · [F8：单客户端平均时延](#hmfs-f8) |
@@ -1678,6 +1680,23 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 **数据 → 画法：** 两个配置维度处于不同层次时，用分层图例交代所属对象。本图的核／线程数属于被模拟应用；Serial 是代表区间接续模拟，Parallel 假定足够并行资源来同时模拟各区间。§7.2 把 actual speedup 定义为相对完整应用仿真的运行时间缩减。每个目标配置对自己的完整仿真作参照，不能把 8 与 16 核柱的比值当作目标硬件翻倍后的性能收益，也不能把 Parallel 理解为只给宿主分配 8 或 16 核。
 
 这是一张**模拟方法周转收益**图，不是目标芯片跑分快慢、请求延迟分布或实机扩展效率。对数轴柱高不按线性倍数读；图未给重复运行的不确定性。与同页 [F6：运行时间预测误差](#looppoint-f6) 分开验证准确性与代价；不能用加速证明预测正确。[F9](#looppoint-f9) 另对照 SPEC CPU2017 train 的理论与实际加速，工作负载和等待策略不同，不跨图按柱高排名。
+
+<a id="ldc-f12"></a>
+## 原图卡：数据规模增加，固定的是缓存占比而非容量
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![LDC F12：完整数据规模、吞吐与组内收益标注](../experimental/assets/eurosys-2026-ldc-F12.png)](../experimental/assets/eurosys-2026-ldc-F12.png)
+
+**F12，18 页作者会议排版稿，物理 p11／印刷 p1391，样本外。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#ldc-f12) · [§5.5 起始与图注](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=11) · [缓存条件续文](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=12) · [§5 Setup](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=10)。
+
+横轴 **Dataset Size (keys)** 为 10M、25M、50M 个键；纵轴 **Throughput (MOps/s)** 是每秒百万操作的系统吞吐。绿色 OrigCache 与橙色斜纹 LDC 在每个数据规模内配对。柱上 **2.7×、2.6×、2.7×** 分别相对同组 OrigCache，不是从前一档扩大数据后又快了多少。
+
+**数据 → 画法：** 用按规模分组的绝对吞吐柱呈现结果，同时保留组内倍数，便于区分“绝对吞吐保持”与“相对优势保持”。§5.5 明确缓存随数据同比扩大，使**每个副本仍可容纳数据集的 33.3%**。因此图支持的是这种资源配置下更大数据集的结果，不是固定内存容量下的扩展能力，也不是增加机器、固定总工作量的强缩放实验。不要只复制横轴而漏掉同比增大的资源条件。
+
+§5 Setup 是服务器集群上的存储系统评估，并另行区分真实 trace 的模拟器；本图不是后者。图与 §5.5 未单独明确请求分布、写比例或重复运行统计，不从相邻 NVMe 或混合读写实验移植配置。吞吐不是单操作延迟，不能取倒数当作请求耗时，也不能据三档无误差线的柱宣称任意规模都稳定。
+
+对照 [F9](#ldc-f9) 的副本数量变化、[F10](#ldc-f10) 的缓存百分比扫描；本图改变数据总量并保持缓存占比，三种“规模”问题分开读。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

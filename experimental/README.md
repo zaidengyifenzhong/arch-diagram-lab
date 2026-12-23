@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、80 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、81 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1014,3 +1014,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![LoopPoint F7：8与16核目标配置，各有串行与并行仿真加速](assets/taco-2026-looppoint-F7.png)
 
 [原文物理 p17](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=17) · [读法](../docs/experimental-figures.md#looppoint-f7)。修改：432 dpi 完整裁切，保留双层图例、全部工作负载与 geomean 标签、对数纵轴，排除图注与邻图；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
+
+
+<a id="ldc-f12"></a>
+## LDC F12：数据和缓存同比增长的吞吐
+
+署名：Kiran Hombal、Henry Zhu、Shreesha G. Bhat、Neil Kaushikkar、Ramnatthan Alagappan、Aishwarya Ganesan。*A Logically Disaggregated Cache for Replicated Storage Systems*，DOI 10.1145/3767295.3803608。[18 页精确作者会议排版稿](https://github.com/shreesha00/shreesha00.github.io/blob/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf)，Git blob `237975d1776e471c120c094009c3327fb0bd253c`，源 SHA-256 `0c18f5368823618b8bab286120632092092080fc047d8675863add7538c4b01d`；样本外补充。
+
+物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；核对 p11 F12、图注、§5.5（续 p12）及 p10 Setup，未见本图第三方信用或许可例外。无作者背书含义。
+
+![LDC F12：数据规模10M、25M、50M，OrigCache与LDC绝对吞吐](assets/eurosys-2026-ldc-F12.png)
+
+[原文物理 p11／印刷 p1391](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=11) · [读法](../docs/experimental-figures.md#ldc-f12)。修改：432 dpi 完整裁切，保留图例、两轴及单位、三组数据和倍数标注，排除图注及相邻 F11；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
