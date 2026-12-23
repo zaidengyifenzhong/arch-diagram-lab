@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、122 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、123 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -75,6 +75,7 @@
 | **部件连接和通信／计算重叠怎样分面？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F7-15d3ad473023bbc0.png" alt="CHIME F7：PIM处理单元设计与无气泡流水机制图" width="240">](../gallery/papers/isca-2026-chime.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2026-chime.md#f7) · [对读](#chime-placement-pipeline) | 左侧放硬件边界，右侧放流水关系；示意不等于测量时间线。 |
 | **流形状与内存中的 Tile 怎样同时交代？**<br>[<img src="../gallery/assets/asplos-2026-step-F3-36b36abc1a8dc2fb.png" alt="STeP F3：Bufferize、Memory 与带独立 Ref. 输入的 Streamify" width="240">](../gallery/papers/asplos-2026-step.md#f3)<br>[F3 · p5 · 完整图与署名](../gallery/papers/asplos-2026-step.md#f3) · [读法](#step-stream-buffer-shapes) | 操作框旁保留形状和参数，内存对象另画；Ref. 与 Input 分开接入，不把流箭头当物理总线。 |
 | **流水线路径与阶段名称怎样分开标注？**<br>[<img src="../gallery/assets/micro-2025-stackengine-F1-170949b73328587d.png" alt="StackEngine F1：Decode、Op Queue、Stack Engine、Dispatch Window、Scheduler 与端口概览" width="240">](../gallery/papers/micro-2025-stackengine.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/micro-2025-stackengine.md#f1) · [读法](#stackengine-pipeline-labels) | 主路径用实线，Dispatch／Issue 文字另列；概览格数不是实测吞吐或周期数。 |
+| **token 位置怎样变成容量模型？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F8-e2b6d518c231949b.png" alt="StreamTensor F8：token 位置、分段线性模型与 FIFO 延迟约束六面板" width="240">](../gallery/papers/micro-2025-streamtensor.md#f8)<br>[F8 · p10 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f8) · [读法](#streamtensor-token-model) | 保留编号与 Source／Target 配色跨面板对应；Tokens–Time 模型线不是实测时间序列。 |
 | **同一计算怎样在图表示和序列表示间对齐？**<br>[<img src="../gallery/assets/dac-2026-trace-F3-7d4e6e8d53241921.png" alt="TRACE F3：Graph View、Sequence View 与分层编码及函数差异学习" width="240">](../gallery/papers/dac-2026-trace.md#f3)<br>[F3 · p3 · 署名与许可](../gallery/papers/dac-2026-trace.md#f3) · [读法](#trace-graph-sequence) | 同名算子和变量跨列对齐；层次变化不是芯片流水周期。 |
 | **调用怎样改写为 FIFO 与事件订阅？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F7-93b62c9d8ab8083d.png" alt="Assassyn F7：inc/adder 的等待、bind 与 FIFO 降低五面板" width="240">](../gallery/papers/isca-2025-assassyn.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2025-assassyn.md#f7) · [读法](#assassyn-call-lowering) | 变换箭头标出编译动作；不是消息顺序或硬件连线。 |
 | **矩阵块怎样对应数据分段和校验输出？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F6-ca588d40980f68f8.png" alt="DICE PHY F6：同色矩阵块与 flit 分段对应，展开校验计算" width="240">](../gallery/papers/isca-2026-dicephy.md#f6)<br>[F6 · p5 · 来源与许可](../gallery/papers/isca-2026-dicephy.md#f6) · [读法](#dice-encoding-layout) | 颜色保持对象对应，运算树交代组合关系；不是芯粒拓扑或周期序列。 |
@@ -1003,6 +1004,19 @@ F6 用 Upper Layers、Concatenation Layer、PR Layer 分开层次：Type／Dest�
 要说明自动化边界，可借 F3 先给 Manual／Automated 线型图例：Application 到上方 Dataflow Kernels 的虚线是人工路径，进入绿色 StreamTensor 框的实线另表自动处理。Dataflow Compiler 向右分出 Dataflow Kernels、Layout Converters、DMAs and FIFOs、Dataflow Schedule 四类产物，再接 Hardware Compiler／Software Compiler 与各自输出；这些并列框不是应用运行的四个连续阶段，也不能把两条后端路径画成同一芯片内的通信线。
 
 对照上方 F1 的目标连接与 F5 的接口布局，本图回答“怎样生成”，而不是“数据运行时怎样走”。保留人工路径能避免将整套工作流说成全自动；箭头没有编译时间、硬件时钟或性能刻度，也不证明每种目标都能使用同一硬件实现。
+
+[返回数据流缩略图](#browse-flow)
+
+<a id="streamtensor-token-model"></a>
+### 从逐 token 示意到容量模型：保留跨面板对应
+
+[![StreamTensor F8：token 位置、分段线性表示、不同速率条件及线性规划示例](../gallery/assets/micro-2025-streamtensor-F8-e2b6d518c231949b.png)](../gallery/papers/micro-2025-streamtensor.md#f8)
+
+*固定样本既有原图 · Hanchen Ye、Deming Chen · 冻结的 MICRO 2025 作者会议排版稿，物理 p10；不声称与出版社文件字节一致 · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/micro-2025-streamtensor.md#f8) · [原文页](https://hanchenye.com/assets/pdfs/MICRO25_StreamTensor.pdf#page=10)*
+
+(a) 在 Input／Inter／Output FIFO 与 Source／Target Kernel 行中放置编号 token，注明两个 Kernel 的 Pipeline II 与 Initial delay；红色引线把局部对应到 (b) 的 Tokens–Time 图，标题明确写 modeled with piecewise linear functions。(c)–(e) 分别标出源／目标吞吐关系及有无 starvation，并用括号标 delay、max_tokens；(f) 再将 Kernel0–2 的连接、delay 下标和约束放在一起。
+
+解释一个容量模型时，可先用离散对象展示示例，再以同名 Source／Target 和相同编号连接抽象曲线，最后单独画约束适用的拓扑。这与[上方 F1／F5](#tensor-layout-contract)的连接和接口布局是不同层次：这里有 Time 轴，但图内已声明是模型示意，不能当作硬件采样轨迹或实测 FIFO 占用；(a) 的 Max tokens = 3 也不能推广为所有配置的容量。各条件面板不应拼成同一次运行，括号间距和连线斜率不能脱离图示假设推断真实时延、吞吐或资源节省；本卡不补写图外的优化求解规则。
 
 [返回数据流缩略图](#browse-flow)
 

@@ -106,6 +106,8 @@ F1(a)/(b) 先交代处理单元连接，F1(c) 再画多批数据的调度重叠�
 
 ## F8
 
+[精选：token 位置到容量模型](../../docs/design-figures.md#streamtensor-token-model) · [F1：连接与调度示意](#f1)。
+
 **非实验图 · FIFO容量建模与优化示意图**
 
 ![图 8：FIFO容量建模与优化示意图。原论文 StreamTensor: Make Tensors Stream in Dataflow Accelerators for LLMs，PDF 第 10 页。](../assets/micro-2025-streamtensor-F8-e2b6d518c231949b.png)
