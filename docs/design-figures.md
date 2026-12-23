@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、103 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、104 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -22,6 +22,7 @@
 | **计算芯粒怎样接到 I/O die？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F1-d575c7e9879a13b4.png" alt="DICE PHY F1：四个 CCD 经 PHY 连接 IOD，区分芯粒内缓存与内存控制器" width="240">](../gallery/papers/isca-2026-dicephy.md#f1)<br>[F1 · p1 · 来源与许可](../gallery/papers/isca-2026-dicephy.md#f1) · [边界与数据通路对读](#chiplet-boundaries) | 先看组件归属，再从 F4 看数据与反馈；不是模拟器宿主结构。 |
 | **同一流水线，事件与 RTL 如何对应？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F2-f8f1595bc593dab5.png" alt="Assassyn F2：目标流水线、FIFO 数据握手、事件模型、RTL 与周期轨迹" width="240">](../gallery/papers/isca-2025-assassyn.md#f2)<br>[F2 · p3 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f2) · [与 F3 对读](#simulator-vs-rtl) | F2 对齐目标流水线的不同表达；上方同文 F3 才画工具怎样生成两种后端。 |
 | **Tile 内部怎样接到存储与网络？**<br>[<img src="../gallery/assets/micro-2025-quartz-F7-0233a726699a8692.png" alt="Quartz F7：SRAM、合并器、PE 内两类任务结构和 Router 的连接" width="240">](../gallery/papers/micro-2025-quartz.md#f7)<br>[F7 · p7 · 完整图与署名](../gallery/papers/micro-2025-quartz.md#f7) · [与总览对读](#hardware-vs-tool) | F3 给层级位置，F7 放大内部连接；框的大小不是物理面积。 |
+| **如何让候选生成、剪枝和最终映射可追踪？**<br>[<img src="../gallery/assets/arxiv-2511.15503v5-dcc-F5-d874d8c17610b446.png" alt="DCC F5：带编号的tiling草案经剪枝进入数据到计算tile映射" width="240">](../gallery/papers/isca-2026-dcc.md#f5)<br>[F5 · p6 · 完整图与署名](../gallery/papers/isca-2026-dcc.md#f5) · [读法](#dcc-draft-trace) | 保留淘汰前后编号，区分数据划分与计算映射；阶段箭头不是硬件连线。 |
 | **编译时传递的是什么？**<br>[<img src="../gallery/assets/arxiv-2511.15503v5-dcc-F3-fd89211ea5ca3324.png" alt="DCC F3：内核经调度生成、代码优化与预测形成配置和 IR" width="240">](../gallery/papers/isca-2026-dcc.md#f3)<br>[F3 · p4 · 来源与许可](../gallery/papers/isca-2026-dcc.md#f3) · [对读](#dcc-workflow-backends) | **配置面向什么硬件层级？**<br>[<img src="../gallery/assets/arxiv-2511.15503v5-dcc-F4-e4433ec2827f2ad1.png" alt="DCC F4：主机内存与 XPU，三个 PIM 后端的组、通道和 bank 层级" width="240">](../gallery/papers/isca-2026-dcc.md#f4)<br>[F4 · p5 · 来源与许可](../gallery/papers/isca-2026-dcc.md#f4) · [对读](#dcc-workflow-backends) |
 
 首行 Quartz 找资源归属与连通关系，Assassyn F3 沿 ProgIR、Sim、Impl 找表示变换和产物；两篇不是同一硬件设计。Assassyn F2/F3 则可同文对读，区分目标系统的表达与工具生成流程。
@@ -1144,6 +1145,19 @@ F4 将这个部件展开为 Slice 0–3，在 Slice 0 中列出 Tags、Valid、D
 *同版既有原图，物理 p5 · CC BY 4.0 · [完整署名、精确来源与裁切说明](../gallery/papers/isca-2026-dcc.md#f4)*
 
 F4 保留 Host Memory Space／Host XPU 边界，并列三个设备实例，以 TG／pCH、BK 和 FPU／GEMV Unit／MAC Tree 展开资源。借鉴这种“共同抽象＋不同实例”的分图方式，可避免把 F3 的优化器画成 F4 的计算单元；三个 Example 不是一条依次经过的流水线，双向连接也没有给出请求顺序、带宽或实测耗时。
+
+<a id="dcc-draft-trace"></a>
+### 把总流程落到一个可追踪的候选生成例子
+
+[![DCC F5：维度集、数据tile草案、剪枝与计算tile映射](../gallery/assets/arxiv-2511.15503v5-dcc-F5-d874d8c17610b446.png)](../gallery/papers/isca-2026-dcc.md#f5)
+
+*固定样本既有原图 · Peiming Yang、Sankeerth Durvasula、Ivan Fernandez、Mohammad Sadrosadati、Onur Mutlu、Gennady Pekhimenko、Christina Giannoula · 精确 arXiv:2511.15503v5，物理 p6 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/isca-2026-dcc.md#f5) · [同版原文页](https://arxiv.org/pdf/2511.15503v5#page=6)；不声称与出版社版一致。*
+
+要解释优化器如何从输入得到候选，可像 F5 保留顶部循环代码与张量引用表，再按 1–4 列出 Dimension Set Construction、Data-Tile Construction、Draft Pruning、Data-Tile to Compute-Tile Mappings。图中先列 Draft 1–7，再保留剪枝后的 `{1, 3, 4, 7, …}`，旁边标明被哪条 Rule 剪去；读者能追同一个编号，而不是误以为每行都将依次执行。
+
+底部对 Draft 7 展示两种 mapping，并用绿色与棕色分别指向 core-level data-tile 和 compute-tile。适合借鉴的是“保留编号＋分别标示两种对象”的组织方式，不是照搬这组配置为其他后端的最优解。橙色箭头是编译阶段与产物的流向，不是 PIM 芯片连线、访存顺序或等间隔周期；被剪掉也不是运行失败或性能测到零。
+
+与 F3 对读时，本图展开调度生成内部的具体例子；F4 才交代目标后端的硬件资源。图上的示例写有 2 groups、每组 4 cores，不能将它推广为所有后端的固定资源数，也不能从候选留下这一事实推出实测性能或全局最优性。
 
 [返回缩略图](#browse-hardware-tool)
 
