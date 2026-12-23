@@ -30,6 +30,8 @@
 
 ## F3
 
+[精选：先查分类条件，再读模拟流程](../../docs/design-figures.md#omnisim-requirement-matrix) · [F4：代码例子](#f4) · [F7：线程协作](#f7)。
+
 **非实验图 · 数据流设计分类表**
 
 ![图 3：数据流设计分类表。原论文 OmniSim: Simulating Hardware with C Speed and RTL Accuracy for High-Level Synthesis Designs，PDF 第 4 页。](../assets/micro-2025-omnisim-F3-8bdba71f0ba8e7fe.png)
