@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、142 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、143 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -164,6 +164,7 @@
 | **slab 满了以后还归谁管？**<br>[<img src="../gallery/assets/asplos-2026-cxlalloc-F4-65ce4d6ec2841890.png" alt="Cxlalloc F4：TL sized 按 full 与 remote 条件进入 Detached 或 Disowned" width="240">](../gallery/papers/asplos-2026-cxlalloc.md#f4)<br>[Cxlalloc F4 · 完整图与署名](../gallery/papers/asplos-2026-cxlalloc.md#f4) · [读法](#allocator-lifecycle) | 状态框描述管理状态，边标签同时写触发操作和条件；不是物理搬运路线。 |
 | **初始尝试失败后，进入哪一批并行补救？**<br>[<img src="../gallery/assets/arxiv-2507.00254v3-bpsf-F4-919d277f6fa24f4c.png" alt="BP-SF F4：初始 BP 成功直接返回，失败后并行探索修改校验子" width="240">](../gallery/papers/hpca-2026-bpsf.md#f4)<br>[BP-SF F4 · 完整图与署名](../gallery/papers/hpca-2026-bpsf.md#f4) · [读法](#success-and-fallback) | 两个判定点界定初始尝试与并行补救；分支长短不表示耗时。 |
 | **返回失败，就画出了回退吗？**<br>[<img src="../gallery/assets/asplos-2026-cxlalloc-F6-ca77477ec8b188c2.png" alt="Cxlalloc F6：mCAS 匹配与不匹配返回、两线程竞争" width="240">](../gallery/papers/asplos-2026-cxlalloc.md#f6)<br>[Cxlalloc F6 · 完整图与署名](../gallery/papers/asplos-2026-cxlalloc.md#f6) · [与 BP-SF 对读](#success-and-fallback) | 区分成功／失败返回与失败之后的路径；消息顺序不是硬件周期。 |
+| **格式声明在哪里进入工具，最后得到什么？**<br>[<img src="../gallery/assets/asplos-2026-rteaal-F14-a8f10e595aae7b9a.png" alt="RTeAAL F14：电路与配置输入、OIM 生成以及 JSON 和可执行文件输出" width="240">](../gallery/papers/asplos-2026-rteaal.md#f14)<br>[F14 · p10 · 完整图与署名](../gallery/papers/asplos-2026-rteaal.md#f14) · [读法](#rteaal-input-output) | 配置与电路分组，表示文件与可执行产物分别命名；工具流程不充当目标硬件数据通路。 |
 | **格式声明怎样呈现两类改动？**<br>[<img src="../gallery/assets/asplos-2026-rteaal-F12-c0fd6bb210c09483.png" alt="RTeAAL Sim F12：未优化、优化及 S–N 换序的完整三栏格式声明" width="240">](../gallery/papers/asplos-2026-rteaal.md#f12)<br>[F12 · p8 · 完整图与署名](../gallery/papers/asplos-2026-rteaal.md#f12) · [读法](#rteaal-format-diff) | 同名字段逐项比较取值，rank-order 单独标层次顺序；声明不是执行轨迹。 |
 | **同一逻辑树，哪些数组必须存？**<br>[<img src="../gallery/assets/asplos-2026-rteaal-F13-b7a160010e40204d.png" alt="RTeAAL Sim F13：OIM 纤维树与坐标、载荷数组对应" width="240">](../gallery/papers/asplos-2026-rteaal.md#f13)<br>[RTeAAL Sim F13 · 完整图与署名](../gallery/papers/asplos-2026-rteaal.md#f13) · [读法](#logical-tree-to-arrays) | 逻辑层次不等于指针或物理存储层级；红框只标保留数组。 |
 | **字段排列怎样接到创建步骤？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F4-4bf70ec29ee8fd84.png" alt="HMFS F4：文件与目录字段复用及字节偏移" width="240">](../gallery/papers/socc-2025-hmfs.md#f4)<br>[F4 · p5 · 来源与许可](../gallery/papers/socc-2025-hmfs.md#f4) · [与 F5 对读](#create-commit-boundary) | 布局标存放位置，编号标操作；持久化要求另核正文。 |
@@ -990,6 +991,19 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 
 [返回缩略图](#browse-state) · [F12：三栏格式声明对读](#rteaal-format-diff)
 
+
+<a id="rteaal-input-output"></a>
+### 配置、表示与产物：给工作流的两端明确类型
+
+[![RTeAAL F14：FIRRTL 与 Kernel Configuration 输入，OIM JSON 与 Kernel Executable 输出](../gallery/assets/asplos-2026-rteaal-F14-a8f10e595aae7b9a.png)](../gallery/papers/asplos-2026-rteaal.md#f14)
+
+*固定样本既有原图 · Yan Zhu、Boru Chen、Christopher W. Fletcher、Nandeeka Nayak · 精确 arXiv:2601.18140v1 扩展版，20 页作者稿，物理 p10；不是出版社 PDF · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/asplos-2026-rteaal.md#f14) · [原文页](https://arxiv.org/pdf/2601.18140v1#page=10)*
+
+上方两组虚线框分别是 Digital Circuit（FIRRTL）与 Kernel Configuration（Loop Order、Format、Unrolled Ranks）。左侧 OIM Generation 容器内列出构建、优化、分层和坐标分配；向下输出 OIM Tensor in JSON，另以标为 OIM 的粗箭头接入右侧 C++ Kernel Generation。右侧接收配置侧的输入，再经 Clang++ 指向 Kernel Executable。
+
+当工具既生成数据表示又生成执行程序时，可用两种具名出口避免把它们画成同一个“结果”；配置与被处理的电路也分别标清。连读[同文 F12 的格式声明](#rteaal-format-diff)与[F13 的树／数组表示](#logical-tree-to-arrays)，能定位这些局部图所属的工作流。图中上下排列没有编译耗时，粗 OIM 箭头不表示硬件带宽；也不能据此认定每个配置字段都影响所有阶段、两份产物可以独立执行，或仿真性能与正确性已获验证。
+
+[返回状态与表示缩略图](#browse-state)
 
 <a id="rteaal-format-diff"></a>
 ### 先比较声明，再看具体表示

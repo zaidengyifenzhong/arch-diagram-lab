@@ -140,6 +140,8 @@
 
 ## F14
 
+[精选：配置、表示与工具产物](../../docs/design-figures.md#rteaal-input-output) · [F12：格式声明](#f12) · [F13：树与数组](#f13)。
+
 **非实验图 · 张量仿真编译工作流图**
 
 ![图 14：张量仿真编译工作流图。原论文 RTeAAL Sim: Using Tensor Algebra to Represent and Accelerate RTL Simulation (Extended Version)，PDF 第 10 页。](../assets/asplos-2026-rteaal-F14-a8f10e595aae7b9a.png)
