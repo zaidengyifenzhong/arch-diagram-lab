@@ -28,6 +28,20 @@ SYNAPSE（MICRO 2026）是另一个控制器合成工作；以下只链接 TUM �
 
 [实验 F14：固定 8 线程的 YCSB 配比比较](../../docs/experimental-figures.md#vcxlgen-f14)，与 F15 的资源联动扫描分开读。
 
+<a id="artifact-figure-numbering"></a>
+### 找绘图脚本时，先对指标再对编号
+
+作者 artifact 的 [README（固定提交 `0c5c6d8`）](https://github.com/TUM-DSE/vCXLGen/blob/0c5c6d8e06ecf1a1d6fed3e6097e496850306dc0/README.md#available-figures)仍将性能图列为 Fig 11–14；与本页登记的 20 页作者稿对照，脚本和论文图号相差一位：
+
+| 固定提交中的脚本 | 当前作者稿原图与指标 |
+|---|---|
+| [`fig11.py`](https://github.com/TUM-DSE/vCXLGen/blob/0c5c6d8e06ecf1a1d6fed3e6097e496850306dc0/script/fig11.py) | [论文 F12](../../docs/experimental-figures.md#vcxlgen-f12)：相对 MOESI 的目标程序运行时间（物理 p14） |
+| [`fig12.py`](https://github.com/TUM-DSE/vCXLGen/blob/0c5c6d8e06ecf1a1d6fed3e6097e496850306dc0/script/fig12.py) | [论文 F13](../../docs/experimental-figures.md#vcxlgen-f13)：LLC 命中／未命中的累积周期分解（物理 p14） |
+| [`fig13.py`](https://github.com/TUM-DSE/vCXLGen/blob/0c5c6d8e06ecf1a1d6fed3e6097e496850306dc0/script/fig13.py) | [论文 F14](../../docs/experimental-figures.md#vcxlgen-f14)：8 线程、2 集群的 YCSB 吞吐（物理 p15） |
+| [`fig14.py`](https://github.com/TUM-DSE/vCXLGen/blob/0c5c6d8e06ecf1a1d6fed3e6097e496850306dc0/script/fig14.py) | [论文 F15](../../docs/experimental-figures.md#vcxlgen-f15)：YCSB-A/B 随线程数变化的吞吐（物理 p15） |
+
+[论文 F11](../../docs/experimental-figures.md#vcxlgen-f11)（物理 p13）统计验证所需内存和时间，并不是 `fig11.py` 绘制的目标程序运行时间。此处核对同一固定提交的 README、脚本坐标／数据系列与本地精确稿图注，未运行实验或绘图脚本，也不据编号对应断言输出与论文逐点一致；8 线程条件来自 README 与论文图注，不能认为绘图函数会自动筛选该配置。
+
 ## 图号导航
 
 [F1](#f1) · [F2](#f2) · [F3](#f3) · [F4](#f4) · [F5](#f5) · [F6](#f6) · [F8](#f8)
