@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **81 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **82 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -50,6 +50,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **链路更慢，相对收益更大，是否代表绝对性能更好？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F14.png" alt="PIPM F14：50ns和100ns单向链路延迟的归一化IPC收益" width="260">](../experimental/assets/asplos-2026-pipm-F14.png)<br>[读法](#pipm-f14) · [署名](../experimental/README.md#pipm-f14) | 按负载配对参数条件；保留 Native CXL-DSM 基线，不用相对收益代替绝对 IPC。 |
 | **数据变大，缓存也跟着变大了吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F12.png" alt="LDC F12：保持每副本33.3%缓存占比时的数据规模与吞吐" width="260">](../experimental/assets/eurosys-2026-ldc-F12.png)<br>[读法](#ldc-f12) · [署名](../experimental/README.md#ldc-f12) | 绝对吞吐配组内收益倍数；固定占比不等于固定容量。 |
 | **训练提高，测试也同样提高吗？**<br>[<img src="../experimental/assets/todaes-2026-redon-F7.png" alt="ReDON F7：四种读出公式的训练与测试准确率，纵轴从50%起" width="260">](../experimental/assets/todaes-2026-redon-F7.png)<br>[读法](#redon-f7) · [署名](../experimental/README.md#redon-f7) | 分开训练与测试样本；截断轴的柱长不能用于算倍数。 |
 | **数据集扩大，固定缓存容量是否仍够用？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F8.png" alt="XTRA F8：S/M/L 数据集规模下吞吐柱与 P50/P99 时延，保留双轴和断轴" width="260">](../experimental/assets/sosp-2026-xtra-F8.png)<br>[读法](#xtra-f8) · [署名](../experimental/README.md#xtra-f8) | 固定资源容量，明确每个负载的规模定义；柱读左轴，分位点读右轴。 |
@@ -217,6 +218,7 @@
 | 覆盖、吞吐、命中与读写时延 | 中间指标和结果怎样对照？各面板保留分母与条件 | [LDC F8：混合读写](#ldc-f8) |
 | 同一配置在训练集与测试集上的结果 | 并列分组柱保留样本身份与实际数值，不堆叠；截断轴需直接标明范围 | [ReDON F7：读出公式与泛化差距](#redon-f7) |
 | 扩大数据集但保持资源占比 | 按规模分组画绝对量，并就地标明资源也同比增大；组内相对基线不等于跨规模加速 | [LDC F12：固定缓存占比](#ldc-f12) |
+| 硬件延迟参数改变后的相对收益 | 按负载配对柱，图例标清参数单位，纵轴写出归一基线；更高倍数不能代替绝对性能比较 | [PIPM F14：单向链路延迟](#pipm-f14) |
 | 固定资源下扩大工作集 | 分组显示规模与系统，容量和数据量分别标明；多指标保留各自单位、刻度及断轴 | [XTRA F8：固定 HCC、扩大数据集](#xtra-f8) |
 | 最多资源是否得到最高结果 | 画完整扫描曲线，不只给终点或最大值；横轴是配置而非时间，回落不单独证明原因 | [CREST F11：峰值与终点](#crest-f11) |
 | 扫描后只保留每项最优结果 | 分组柱必须标明选取规则；要比较达到峰值所需资源，另画扫描曲线，不能将最优柱当固定配置结果 | [HMFS F7：峰值聚合吞吐](#hmfs-f7) · [F8：单客户端平均时延](#hmfs-f8) |
@@ -1697,6 +1699,23 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 §5 Setup 是服务器集群上的存储系统评估，并另行区分真实 trace 的模拟器；本图不是后者。图与 §5.5 未单独明确请求分布、写比例或重复运行统计，不从相邻 NVMe 或混合读写实验移植配置。吞吐不是单操作延迟，不能取倒数当作请求耗时，也不能据三档无误差线的柱宣称任意规模都稳定。
 
 对照 [F9](#ldc-f9) 的副本数量变化、[F10](#ldc-f10) 的缓存百分比扫描；本图改变数据总量并保持缓存占比，三种“规模”问题分开读。
+
+<a id="pipm-f14"></a>
+## 原图卡：较慢链路下的相对收益，不等于绝对运行更快
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![PIPM F14：完整链路延迟条件与逐负载归一化IPC](../experimental/assets/asplos-2026-pipm-F14.png)](../experimental/assets/asplos-2026-pipm-F14.png)
+
+**F14，16 页作者会议排版稿，物理 p11，样本外。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#pipm-f14) · [图注与 §5.4.1](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=11) · [§5.1 模拟方法及 Table 2](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=9)。
+
+横轴为各工作负载及 Avg.；纵轴 **Speedup (Norm.)**，图注明确是 PIPM 相对 **Native CXL-DSM 的整体 IPC**。两柱图例为 **50ns (w/o switch)** 与 **100ns (w/ switch)**；正文说明 100 ns 是每方向的链路延迟，代表带 CXL switch 的配置。不是完整内存访问或请求完成耗时，更不是吞吐单位。
+
+**数据 → 画法：** 同一方法在两档硬件条件下相对基线的收益，可按负载配对画柱，并保留参数单位与归一参照。100 ns 柱较高说明该条件下相对基线的收益更大；图未给两条件的绝对 IPC，不能因此说较慢链路使目标系统运行更快，也不能从倍数还原单次访存节省的纳秒数。
+
+§5.1 使用周期级、trace 驱动的定时模拟器；真实硬件用于采集指令与访存 trace，不意味着本图测了实体 CXL switch。Table 2 的缩小配置为四主机、每主机四核，默认链路 50 ns、每方向有效带宽 5 GB/s。Native 基线不支持迁移数据到主机本地内存。§5.4.1 将相对收益增加解释为本地访问更有利；图本身没有单独分离所有机制贡献或给出重复运行不确定性。
+
+同页 [F15](#pipm-f15) 改变链路带宽，下一页 [F16](#pipm-f16) 改变本地重映射缓存容量且归一到无限容量参照。三张图不能合并成同一基线的参数曲线；[F12](#pipm-f12) 则另报相对原基线总执行周期的跨主机停顿占比。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

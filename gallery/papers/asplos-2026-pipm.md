@@ -14,6 +14,8 @@
 
 版本与许可：[作者固定Git文件](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf)，839,164字节、16个物理页。首页可见 CC BY 4.0、作者版权声明及 DOI 10.1145/3779212.3790203。Git commit：`5cc00b78573fa90cf6e87abdd66969aadda36d8d`；blob：`0613485dc778d47325872ccf5c4749283fbc7060`；源PDF SHA-256：`890b258e08f6fca92c656e0180d9f2a7ab93bc5c9818b33fcb51cd5bf4055853`。本轮实取文件与给定精确摘要一致；不另下载第二作者副本，不声称独立比对了两个发布渠道。已目视核对首页、p5/p6/p8整页、图注和三张最终裁图，并核对 §4.1–4.3.3；未见三图的第三方署名或单图许可例外。不上传PDF，不将其余图视为已审核。
 
+实验原图：[F14：单向链路延迟与相对 IPC](../../docs/experimental-figures.md#pipm-f14) · [F15：带宽扫描](../../docs/experimental-figures.md#pipm-f15)。较高相对收益不表示较慢链路下绝对性能更高；F16 另用无限缓存作参照。
+
 ## F1
 
 **非实验图 · 多主机CXL共享内存的目标硬件边界**

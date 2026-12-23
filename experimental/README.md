@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、81 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、82 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1026,3 +1026,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![LDC F12：数据规模10M、25M、50M，OrigCache与LDC绝对吞吐](assets/eurosys-2026-ldc-F12.png)
 
 [原文物理 p11／印刷 p1391](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=11) · [读法](../docs/experimental-figures.md#ldc-f12)。修改：432 dpi 完整裁切，保留图例、两轴及单位、三组数据和倍数标注，排除图注及相邻 F11；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
+
+
+<a id="pipm-f14"></a>
+## PIPM F14：链路延迟与相对 IPC 收益
+
+署名：Gangqi Huang、Heiner Litz、Yuanchao Xu。*PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory*，DOI 10.1145/3779212.3790203。[16 页精确作者会议排版稿](https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf)，Git blob `0613485dc778d47325872ccf5c4749283fbc7060`，源 SHA-256 `890b258e08f6fca92c656e0180d9f2a7ab93bc5c9818b33fcb51cd5bf4055853`；样本外补充。
+
+物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；核对 p11 F14、图注、§5.4.1 及 p9 §5.1／Table 2，未见本图第三方信用或许可例外。无作者背书含义。
+
+![PIPM F14：50ns与100ns链路延迟下相对Native CXL-DSM的IPC](assets/asplos-2026-pipm-F14.png)
+
+[原文物理 p11](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=11) · [读法](../docs/experimental-figures.md#pipm-f14)。修改：432 dpi 完整裁切，保留两条件图例、全部工作负载和 Avg.、归一化纵轴，排除图注、正文及相邻 F15；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。

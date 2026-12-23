@@ -1540,6 +1540,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 18-page author proceedings PDF SHA matched; p1 CC BY4, p11 full F12/caption, section5.5 pp11–12 and setup p10 checked. No figure-specific third-party credit or exception identified. Full legend, absolute Throughput (MOps/s) axis, Dataset Size (keys) 10M/25M/50M groups and 2.7x/2.6x/2.7x labels retained; caption and adjacent F11 excluded. Deployed replicated-storage evaluation, not trace simulator. Cache size grows proportionally to preserve 33.3% dataset per replica, not constant memory capacity or fixed-total-work strong scaling. Each ratio uses same-size OrigCache baseline; not incremental scaling ratios. No guessed workload distribution/write mix, run uncertainty or latency inference. Supplemental outside fixed100."
+    },
+    {
+      "id": "asplos-2026-pipm-f14",
+      "source_id": "asplos-2026-pipm",
+      "figure": "F14",
+      "physical_page": 11,
+      "asset": "assets/asplos-2026-pipm-F14.png",
+      "sha256": "7290898dcc966bdf9819798dc58327f65cf5b3973cc689d32e08c0c3a00c6853",
+      "width": 1446,
+      "height": 468,
+      "crop_box_pdf_points": [
+        317,
+        294,
+        558,
+        372
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 16-page author proceedings PDF SHA matched; p1 CC BY4, p11 F14/caption/section5.4.1 and p9 section5.1/Table2 checked. No figure-specific third-party credit or exception identified. Complete two-condition legend, all workload labels and Avg., normalized Speedup axis retained; caption, adjacent F15 and prose excluded. Cycle-level trace-driven simulation, not measured switch latency or hardware speedup. Link latency per direction 50/100ns, IPC relative to Native CXL-DSM, not absolute IPC nor end-to-end request latency. Larger normalized benefit cannot establish that the higher-latency system is absolutely faster. Distinct from F15 bandwidth and F16 remapping-cache capacity. Supplemental outside fixed100; genuine F14, not former erroneous F12 record identifier."
     }
   ],
   "sources": {
