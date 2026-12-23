@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、126 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、127 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -125,6 +125,7 @@
 | **软件保护动作落在哪一层，可靠性边界又在哪里？**<br>[<img src="../gallery/assets/asplos-2026-radshield-F3-0dbdc0e17d6d4221.png" alt="Radshield F3：任务复制、缓存动作与两种 ECC 配置的可靠性边界" width="240">](../gallery/papers/asplos-2026-radshield.md#f3)<br>[F3 · p5 · 完整图与署名](../gallery/papers/asplos-2026-radshield.md#f3) · [读法](#radshield-protection-boundaries) | 软件动作叠在存储层次上；边界旁写清硬件条件，不把可选 ECC 画成所有配置共有。 |
 | **并发版本怎样贯穿不同存储层？**<br>[<img src="../gallery/assets/asplos-2025-pccheck-F5-a4b4fd793119eecf.png" alt="PCcheck F5：检查点颜色跨 GPU、DRAM 与 SSD/PMEM，CPU 管理角色另列" width="240">](../gallery/papers/asplos-2025-pccheck.md#f5)<br>[F5 · p4 · 完整图与署名](../gallery/papers/asplos-2025-pccheck.md#f5) · [读法](#pccheck-version-placement) | 颜色标版本归属，外框标存放层级；位置与连线不能替代一致性证明。 |
 | **主流程之外，候选改进回路放在哪里？**<br>[<img src="../gallery/assets/asplos-2025-chassis-F1-e7b88dea69c3ccdb.png" alt="Chassis F1：FPCore 到 C 的主路径与 Variants 周围的改进回路" width="240">](../gallery/papers/asplos-2025-chassis.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/asplos-2025-chassis.md#f1) · [读法](#chassis-candidate-loop) | 共用一个候选集合连接主路径与回路；回箭头不表示目标硬件反馈或固定迭代次数。 |
+| **表示图里的环就是执行循环吗？**<br>[<img src="../gallery/assets/asplos-2025-chassis-F4-2c2d5a895e7fae37.png" alt="Chassis F4：混合精度表示中的虚线分组、算子节点与回边" width="240">](../gallery/papers/asplos-2025-chassis.md#f4)<br>[F4 · p6 · 完整图与署名](../gallery/papers/asplos-2025-chassis.md#f4) · [读图问答](#chassis-representation-cycles) | 先读节点精度标签与分组，再辨边的含义；不把表示关系当成执行轨迹。 |
 | **目标算子的语义和成本怎样交代？**<br>[<img src="../gallery/assets/asplos-2025-chassis-F3-eb49cea66f3cc170.png" alt="Chassis F3：算子类型、approx/link/cost 字段与目标定义" width="240">](../gallery/papers/asplos-2025-chassis.md#f3)<br>[F3 · p5 · 来源与许可](../gallery/papers/asplos-2025-chassis.md#f3) · [读法](#chassis-target-description) | 代码图把接口字段放在一起；cost 数字不能直接当作实测周期或纳秒。 |
 | **数据、引用与待执行调用怎样区分？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F1-3fe29338bdc030bc.png" alt="Fix 图 1，PDF物理第5页：先区分数据 Blob/Tree 与引用它们的 Handle，再读 Object、Ref、Thunk 和 Encode。调用及数据依赖用统一可序列化格式表达；Thunk 表示延迟计算，Strict/Shallow Encode 分别要求以求值结果的 Object/Ref 替换 Thunk。图是表示规则与示例，不是执行时间线。" width="240">](../gallery/papers/eurosys-2026-fix.md#f1)<br>[F1 · p5 · 署名与许可](../gallery/papers/eurosys-2026-fix.md#f1) · [读法](#fix-representation-vocabulary) | 用分区与形状先定义对象词汇，再读同文 F4 的递归依赖。 |
 | **调用交给谁，数据由谁保存？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F6-055dbfa5f1582b84.png" alt="Fix F6：节点边界、共享队列与存储、工作线程及网络工作者" width="240">](../gallery/papers/eurosys-2026-fix.md#f6)<br>[F6 · p7 · 署名与许可](../gallery/papers/eurosys-2026-fix.md#f6) · [读法](#fix-runtime-boundaries) | 软件节点内外分层；线程不是 CPU 核，连接不是耗时轴。 |
@@ -1323,6 +1324,25 @@ F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与�
 论文需要说明编译器接受什么目标信息时，可以用这种短代码图：`binary32` 标类型，`#:approx` 给出表达式，`#:link` 指明链接项，`#:cost` 单列数值，下面的 `define-target avx` 再列目标配置。这样不会让“算什么”“接到哪里”“如何描述成本”挤在同一条箭头上；图中 4.0／10.0 没有周期或纳秒单位，不能当作硬件实测时间或完整程序加速比。
 
 [同文 F1 编译流程原图](../gallery/papers/asplos-2025-chassis.md#f1)展示 FPCore 经 Sample、Variants、Regimes 到 C 的路径；F3 是目标描述实例，不能把其每个字段想象成 F1 中一个独立硬件模块。
+
+<a id="chassis-representation-cycles"></a>
+### 表示关系有环，不等于程序正在循环
+
+[![Chassis F4：带 f32／f64 标签的算子、变量与常量组成混合精度等价图示意](../gallery/assets/asplos-2025-chassis-F4-2c2d5a895e7fae37.png)](../gallery/papers/asplos-2025-chassis.md#f4)
+
+*固定样本既有原图 · Brett Saiki 等 · arXiv:2410.14025v3，14 页作者稿，物理 p6，非出版社 PDF · CC BY 4.0 · [完整署名、版本与裁切记录](../gallery/papers/asplos-2025-chassis.md#f4) · [原文页](https://arxiv.org/pdf/2410.14025v3#page=6)*
+
+**先看图：** 虚线框内有多个算子，边又返回同一组；这能说明程序必然反复执行这些算子吗？
+
+<details><summary>展开：先辨认图中的对象</summary>
+
+不能。已核验图卡将其登记为混合精度等价图示意。图内可见 `/`、`*`、`rcp`、`cast`、x、y、1 等节点，部分算子带 f32／f64 标签，虚线框包住多项并有交叉边和回边；它没有执行次数、时间轴或周期刻度。仅凭这些边不能列出一次实际运行的指令顺序，也不能证明所有精度下结果逐位相同或给出误差、性能收益。
+
+</details>
+
+**画法选择：** 表达多种候选表示时，保留分组边界、节点类型和精度标签；实际工具过程另看[同文 F1](#chassis-candidate-loop)，目标算子的字段另看[F3](#chassis-target-description)。不要把表示图直接画成唯一执行路径；颜色及各边的完整语义仍需正文定义，本卡不从着色猜测候选是否被选中。
+
+[返回软件与表示缩略图](#browse-software)
 
 <a id="chassis-candidate-loop"></a>
 ### 主路径与候选改进回路：围绕同一个中间集合画

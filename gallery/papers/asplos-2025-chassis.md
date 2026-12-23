@@ -52,6 +52,8 @@
 
 ## F4
 
+[精选问答：表示图里的环](../../docs/design-figures.md#chassis-representation-cycles) · [F1：工具流程](#f1) · [F3：目标算子字段](#f3)。
+
 **非实验图 · 混合精度等价图示意图**
 
 ![图 4：混合精度等价图示意图。原论文 Target-Aware Implementation of Real Expressions，PDF 第 6 页。](../assets/asplos-2025-chassis-F4-2c2d5a895e7fae37.png)
