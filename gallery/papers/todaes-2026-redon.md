@@ -16,6 +16,8 @@
 
 实验对读：[F3 输入编码形态与分类准确率](../../docs/experimental-figures.md#redon-f3)。上方是编码示意，下方是模型评估；图注与高亮候选名称的冲突保留在图卡中。
 
+实验原图：[F7：读出公式的训练／测试准确率](../../docs/experimental-figures.md#redon-f7)，与 F8 的非线性函数选择分开读；不作为光学训练硬件流程或实物性能证据。
+
 ## F2
 
 [实验对读 F4：受控模拟的激活函数拟合，非器件实测校准](../../docs/experimental-figures.md#redon-f4)

@@ -1483,6 +1483,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 17-page author proceedings PDF SHA matched; physical p1 CC BY 4.0, p11/printed279 complete F8 and p10 sections5.1–5.2/Table1 checked. No figure-specific third-party image credit or license exception identified. All three panels, shared legends, linear throughput and logarithmic latency axes, KVS latency axis break, units and scale labels retained; caption/F9 excluded. Bars encode systems, circles/triangles P50/P99 at corresponding system positions within each S/M/L group, not a time trace or CDF. Dataset totals differ by workload; fixed 200MB HCC, 8 VM emulation on physical CXL2.0, not actual cross-host CXL3.0 hardware. Motor uses separate four-machine RDMA setup. Supplemental outside fixed100."
+    },
+    {
+      "id": "todaes-2026-redon-f7",
+      "source_id": "todaes-2026-redon",
+      "figure": "F7",
+      "physical_page": 9,
+      "asset": "assets/todaes-2026-redon-F7.png",
+      "sha256": "7edcd8e4ddfe08775aa772de5ab54b5b046ea5cf5abb20ae17f2b1931ef706e7",
+      "width": 1602,
+      "height": 618,
+      "crop_box_pdf_points": [
+        109,
+        80,
+        376,
+        183
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 18-page author journal-layout manuscript SHA matched. Physical p1 CC BY4, p9 complete F7 caption/sections4.1–4.2.1 and p7 simulated optical readout context checked. No figure-specific third-party credit or license exception identified; plot contains aggregate accuracies, no dataset pictures. Complete four formula categories, train/test legend, all percentage labels and 50–100% axis retained; caption and prose excluded. Numerical model evaluation, not fabricated-device measurement. Train/test populations separate; not error bars, CDF or temporal learning curves. Truncated y baseline means visible bar-length ratios are not accuracy ratios. No per-run uncertainty or significance claimed. Supplemental outside fixed100; no optical design-category coverage increment."
     }
   ],
   "sources": {

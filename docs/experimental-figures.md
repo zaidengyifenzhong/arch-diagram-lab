@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **78 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **79 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -49,6 +49,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **训练提高，测试也同样提高吗？**<br>[<img src="../experimental/assets/todaes-2026-redon-F7.png" alt="ReDON F7：四种读出公式的训练与测试准确率，纵轴从50%起" width="260">](../experimental/assets/todaes-2026-redon-F7.png)<br>[读法](#redon-f7) · [署名](../experimental/README.md#redon-f7) | 分开训练与测试样本；截断轴的柱长不能用于算倍数。 |
 | **数据集扩大，固定缓存容量是否仍够用？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F8.png" alt="XTRA F8：S/M/L 数据集规模下吞吐柱与 P50/P99 时延，保留双轴和断轴" width="260">](../experimental/assets/sosp-2026-xtra-F8.png)<br>[读法](#xtra-f8) · [署名](../experimental/README.md#xtra-f8) | 固定资源容量，明确每个负载的规模定义；柱读左轴，分位点读右轴。 |
 | **扫描终点能代表峰值吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F11.png" alt="CREST F11：协调者增加时的吞吐曲线，TPC-C 峰值不在终点" width="260">](../experimental/assets/asplos-2026-crest-F11.png)<br>[读法](#crest-f11) · [署名](../experimental/README.md#crest-f11) | 保留完整曲线才能区分终点收益与峰值；三面板同单位但纵轴范围不同。 |
 | **生产名称代表原始 trace 吗？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F15.png" alt="HMFS F15：按三家生产系统公开操作比例生成合成负载的吞吐" width="260">](../experimental/assets/socc-2025-hmfs-F15.png)<br>[读法](#hmfs-f15) · [署名](../experimental/README.md#hmfs-f15) | 分组柱比较系统；用同页配置表交代操作组成，不能由比例恢复原始到达顺序。 |
@@ -212,6 +213,7 @@
 | 跨数量级的单次与整链耗时 | 单位、计时范围相同吗？对数轴＋条件分面 | [Fix F7：调用与编排](#fix-f7) |
 | 同一吞吐数据的绝对量与相对增益 | 要容量预算还是相对提升？保留 Mops/s 柱高，倍数作同组基线标注 | [LDC F8(b)：一套数据，两种读数](#throughput-and-ratio) |
 | 覆盖、吞吐、命中与读写时延 | 中间指标和结果怎样对照？各面板保留分母与条件 | [LDC F8：混合读写](#ldc-f8) |
+| 同一配置在训练集与测试集上的结果 | 并列分组柱保留样本身份与实际数值，不堆叠；截断轴需直接标明范围 | [ReDON F7：读出公式与泛化差距](#redon-f7) |
 | 固定资源下扩大工作集 | 分组显示规模与系统，容量和数据量分别标明；多指标保留各自单位、刻度及断轴 | [XTRA F8：固定 HCC、扩大数据集](#xtra-f8) |
 | 最多资源是否得到最高结果 | 画完整扫描曲线，不只给终点或最大值；横轴是配置而非时间，回落不单独证明原因 | [CREST F11：峰值与终点](#crest-f11) |
 | 扫描后只保留每项最优结果 | 分组柱必须标明选取规则；要比较达到峰值所需资源，另画扫描曲线，不能将最优柱当固定配置结果 | [HMFS F7：峰值聚合吞吐](#hmfs-f7) · [F8：单客户端平均时延](#hmfs-f8) |
@@ -1644,6 +1646,21 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 §5.1 使用双路 Xeon、实际 CXL 2.0 设备上的 **8 VM 模拟多主机 pod**，预热 10 s、测量 30 s；跨 VM 一致性由物理机器提供，不是真正跨主机 CXL 3.0 平台。Motor 则在独立四台机器、100 Gbps InfiniBand 的 RDMA 环境测量。不能将图当作同一物理互连下单一协议开关的效果，也不能从吞吐倒数推出分位时延。
 
 **数据 → 画法：** 规模跨越固定容量边界时，保留每组的系统次序、容量条件和规模表，再分别呈现吞吐与时延；完整双轴、断轴比只标“快多少倍”更能保留读数边界。正文将大规模下降与 HCC 容量及迁移联系起来，但本图本身不是命中率测量或单次事务路径证明。
+
+<a id="redon-f7"></a>
+## 原图卡：训练与测试准确率并排，不是同一总体的两段
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![ReDON F7：完整四类公式与训练／测试结果](../experimental/assets/todaes-2026-redon-F7.png)](../experimental/assets/todaes-2026-redon-F7.png)
+
+**F7，18 页作者期刊排版稿，物理 p9，样本外。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#redon-f7) · [图注与 §4.1–4.2.1](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=9) · [模拟读出上下文](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=7)。
+
+横轴四类为 $\mathcal{F}_{ReDON}(x)$、$x-\mathcal{F}_{ReDON}(x)$、$\eta\mathcal{F}_{ReDON}(x)$、$x-\eta\mathcal{F}_{ReDON}(x)$，不是时间或累加的四个执行阶段。青柱是 Train Accuracy，红柱是 Test Accuracy；纵轴 **QuickDraw-10 Acc (%)**，两者分别统计训练与测试样本，不能相加、堆叠或当成一次运行的误差上下界。
+
+**数据 → 画法：** 当比较同一配置在不同样本集上的表现时，像本图一样并列、明确图例并保留数值。纵轴从 **50%** 起，不能用可见柱长计算倍数。第四类标注 92.77%／74.87%，第一类为 85.01%／70.75%；训练与测试的增益分别是 7.76 与 4.12 个百分点，不是同一个改进幅度。图没有多次训练的波动、置信区间或样本量，不能据小差距断言统计显著或训练稳定性。
+
+§4.1 的模型设定包括最多五层超表面、一个 ReDON block、5% 光耦出与每层 32×32 meta-atoms；这里是数值模型的分类评估，不是已制作器件的测量，也不是吞吐、能耗或光学训练硬件流程。正文将读出选择与表达能力及稳定性联系起来，单张汇总柱图并不能单独证明这些原因。另看 [F8](#redon-f8) 比较非线性函数选择，不把两图不同自变量拼成同一配置的独立贡献。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

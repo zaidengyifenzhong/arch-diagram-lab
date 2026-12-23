@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、78 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、79 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -990,3 +990,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![XTRA F8：三种数据集规模的吞吐及 P50/P99 时延](assets/sosp-2026-xtra-F8.png)
 
 [原文物理 p11](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=11) · [读法](../docs/experimental-figures.md#xtra-f8)。修改：432 dpi 完整三面板裁切，保留全部轴、单位、系统与分位数图例以及 KVS 时延断轴，排除图注和 F9。不重绘、不改色；裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布 PDF。
+
+
+<a id="redon-f7"></a>
+## ReDON F7：读出公式的训练／测试准确率
+
+署名：Ziang Yin、Qi Jing、Raktim Sarma、Zhaoran Rena Huang、Yu Yao、Jiaqi Gu。*ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity*，DOI 10.1145/3840398。[18 页精确作者 Git 稿](https://github.com/ScopeX-ASU/ScopeX-ASU.github.io/blob/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf)，Git blob `783f30764d3fb3da83fd5ed28996beb2ecc22c82`，源 SHA-256 `fd66071bbd88a0cb536552c8330f371b40377bc49d970b33f707ef826e97af69`。2026 年 8 月作者期刊排版稿，出版字段仍含占位符，不冒充另一版本；样本外补充。
+
+物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；核对 F7、图注与 §4.1–4.2.1（p9）及 p7 模拟读出上下文，未见本图第三方图像信用或许可例外。图内为汇总准确率，不含数据集示例图片。无作者背书含义。
+
+![ReDON F7：四种读出公式的训练集与测试集准确率](assets/todaes-2026-redon-F7.png)
+
+[原文物理 p9](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=9) · [读法](../docs/experimental-figures.md#redon-f7)。修改：432 dpi 完整裁切，保留四类公式、训练／测试图例、百分数标注及 50%–100% 纵轴，排除图注和正文。不重绘、不改色；裁框、尺寸及 PNG 哈希见[清单](figures.json)，不发布 PDF。
