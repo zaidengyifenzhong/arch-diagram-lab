@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、132 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、133 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -46,6 +46,7 @@
 | **可重构阵列中，哪些对象移动、哪些保持原位？**<br>[<img src="../gallery/assets/dac-2024-qpilot-F2-196d27fc2b2fe887.png" alt="Q-Pilot F2：固定 SLM 原子、可移动 AOD 网格与 Rydberg 范围" width="240">](../gallery/papers/dac-2024-qpilot.md#f2)<br>[F2 · p1 · 署名与许可](../gallery/papers/dac-2024-qpilot.md#f2) · [读法](#qpilot-movable-grid) | 用编号追踪前后位置，图例分开网格、作用范围与有效 CZ；不是连续运动轨迹或时延图。 |
 | **配对连接与共享池怎样并排交代？**<br>[<img src="../gallery/assets/asplos-2026-cxlmodel-F4-91b77ebbe8e73c88.png" alt="CXL0 F4：Host-Device Pairing 与 Memory Pool 两种组织" width="240">](../gallery/papers/asplos-2026-cxlmodel.md#f4)<br>[F4 · p9 · 署名与许可](../gallery/papers/asplos-2026-cxlmodel.md#f4) · [读法](#cxl-topology-contrast) | 保留相同 Host／Cache 标记，以协议标签区分连接；不是访问时间线。 |
 | **包内格式怎样区别于队列放行条件？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F6-96942c06a22e11fa.png" alt="NetSparse F6：分层协议字段、字节宽度与重复 PR 记录" width="240">](../gallery/papers/micro-2025-netsparse.md#f6)<br>[F6 · p7 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f6) · [读法](#netsparse-packet-fields) | 用层名、字段宽度和重复记录画格式；等待条件另用队列图表达。 |
+| **局部交换机之外，网络规模怎样画？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F11-0b43923fed66f223.png" alt="NetSparse F11：Core Layer、ToR Switch 与带省略号的节点分组拓扑" width="240">](../gallery/papers/micro-2025-netsparse.md#f11)<br>[F11 · p10 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f11) · [读法](#netsparse-network-scale) | 保留层名、组边界和节点标签；省略号不当成断连，可见框数不当完整规模。 |
 | **局部单元怎样同时交代主机、内存与网络出口？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F5-b1f5b94d3f5b8955.png" alt="NetSparse F5：RIG 单元内部缓冲、逻辑引擎与主机、内存、网络接口" width="240">](../gallery/papers/micro-2025-netsparse.md#f5)<br>[F5 · p6 · 署名与许可](../gallery/papers/micro-2025-netsparse.md#f5) · [读法](#netsparse-rig-ports) | 保留单元外框，让内部状态与外部收发接口分别可见。 |
 | **硬件共享层次怎样变成可搜索配置？**<br>[<img src="../gallery/assets/dac-2026-sandwich-F6-3795d05b686a339c.png" alt="Sandwich F6：资源层次、TopoTree 变换与配置解释双面板" width="240">](../gallery/papers/dac-2026-sandwich.md#f6)<br>[F6 · p5 · 署名与许可](../gallery/papers/dac-2026-sandwich.md#f6) · [读法](#sandwich-resource-tree) | 树边是共享层次；Group／Remove 改变搜索表示与用核方案，不改造芯片。 |
 | **事务阶段和存储区域怎样放在一张总览中？**<br>[<img src="../gallery/assets/asplos-2026-crest-F5-63832b623bf1967b.png" alt="CREST F5：计算池的事务工作流与内存池的记录、日志分区" width="240">](../gallery/papers/asplos-2026-crest.md#f5)<br>[F5 · p5 · 署名与许可](../gallery/papers/asplos-2026-crest.md#f5) · [读法](#crest-pools-workflow) | 用池边界分位置，用内部框分职责；两列不是两条时间轴。 |
@@ -1030,6 +1031,19 @@ F6 用 Upper Layers、Concatenation Layer、PR Layer 分开层次：Type／Dest�
 ①–④ 不是每个包必经的四个连续阶段；图中也没有时钟或延迟刻度，不能由箭头间距读出处理耗时、端口带宽或物理布线。上方 F6 解释字段怎样组织，F7 解释队列何时放行，本图才定位分组在交换机内经过哪些结构；三种图的横向排列不可共用一个时间含义。
 
 [返回硬件缩略图](#browse-structure)
+
+<a id="netsparse-network-scale"></a>
+### 从部件内部退到网络：分组与省略同时可见
+
+[![NetSparse F11：Core Layer 与 ToR Switch 下节点组的仿真网络拓扑](../gallery/assets/micro-2025-netsparse-F11-0b43923fed66f223.png)](../gallery/papers/micro-2025-netsparse.md#f11)
+
+*固定样本既有原图 · Gerasimos Gerogiannis 等 · 精确留存的 17 页 MICRO 2025 作者会议排版稿，物理 p10 · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/micro-2025-netsparse.md#f11) · [原文页](https://gergerog.github.io/files/micro25-3.pdf#page=10)*
+
+图卡登记为仿真网络拓扑。上排标 Core Layer，下排灰色分组各含 ToR Switch 与节点；可见节点标签包括 N0／N15、N16／N31、N112／N127，中间保留省略号。画重复规模时，可像这样展示层间连接、组内关系和代表性编号，既让读者看到重复组织，又提醒哪些部分未展开。
+
+连着看[同文 F4 的网卡边界](#nic-boundaries)与[F8 的交换机管线](#netsparse-switch-paths)，区分网络连接、部件内部结构和分组路径。不能把三块可见灰区当作完整网络，也不能把省略号读成断连；线条交叉不是额外交换节点，线长、框距不代表物理距离、跳转耗时或带宽。本图没有实验数据，本卡不补写未标出的链路参数、路由算法或通信负载。
+
+[返回硬件资源缩略图](#browse-structure)
 
 <a id="netsparse-segment-selection"></a>
 ### 字段、选择逻辑与存储段分层画

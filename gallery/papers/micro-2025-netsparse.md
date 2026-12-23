@@ -130,6 +130,8 @@
 
 ## F11
 
+[精选：网络尺度与分组省略](../../docs/design-figures.md#netsparse-network-scale) · [F4：网卡边界](#f4) · [F8：交换机管线](#f8)。
+
 **非实验图 · 仿真网络拓扑**
 
 ![图 11：仿真网络拓扑。原论文 NetSparse: In-Network Acceleration of Distributed Sparse Kernels，PDF 第 10 页。](../assets/micro-2025-netsparse-F11-0b43923fed66f223.png)
