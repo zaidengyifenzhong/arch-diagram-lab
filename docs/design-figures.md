@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、108 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、109 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -95,6 +95,7 @@
 |---|---|
 | **逻辑线程层级就是物理部署吗？**<br>[<img src="../gallery/assets/asplos-2025-tally-F1-3dedb561c6b1006f.png" alt="Tally F1：Kernel、Thread Block、Warp 与32线程的嵌套放大" width="240">](../gallery/papers/asplos-2025-tally.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/asplos-2025-tally.md#f1) · [读法](#tally-thread-hierarchy) | 嵌套框与放大线解释对象层级；SM 位置、调度顺序和占用率需另给证据。 |
 | **同一 kernel 的两种执行改写怎样并列？**<br>[<img src="../gallery/assets/asplos-2025-tally-F3-af27362904bcfa39.png" alt="Tally F3：内核切分、可抢占执行及同步指令改写" width="240">](../gallery/papers/asplos-2025-tally.md#f3)<br>[F3 · p6 · 署名与许可](../gallery/papers/asplos-2025-tally.md#f3) · [读法](#tally-kernel-transform) | 共享原始 block 编号，分开画切分结果与 worker/队列；右侧是代码改写，不是硬件连线。 |
+| **电路表示、预测和梯度回传怎样分层？**<br>[<img src="../gallery/assets/dac-2026-hypas-F3-60e6b06aaa230f94.png" alt="HyPAS F3：网表到图与物理特征、前向预测和反向梯度" width="240">](../gallery/papers/dac-2026-hypas.md#f3)<br>[F3 · p3 · 完整图与署名](../gallery/papers/dac-2026-hypas.md#f3) · [读法](#hypas-model-gradients) | 把目标电路与优化工具分开，预测量与回传量分别命名；图的依赖范围不等于实现更新范围。 |
 | **阶段内部职责如何展开，又怎样回到合法布局？**<br>[<img src="../gallery/assets/dac-2026-hypas-F2-8a2ef3073199dfd2.png" alt="HyPAS F2：左侧处理流程与右侧离散、连续阶段职责展开" width="240">](../gallery/papers/dac-2026-hypas.md#f2)<br>[F2 · p2 · 署名与许可](../gallery/papers/dac-2026-hypas.md#f2) · [读法](#hypas-stage-handoff) | 实线箭头表处理顺序，虚线展开阶段职责；不是目标芯片数据通路。 |
 | **三个优化范式怎样共享同一输入输出？**<br>[<img src="../gallery/assets/dac-2026-hypas-F1-7df1a442d4ec7b09.png" alt="HyPAS F1：共享布局输入输出的离散、可微及混合路径" width="240">](../gallery/papers/dac-2026-hypas.md#f1)<br>[F1 · p1 · 署名与许可](../gallery/papers/dac-2026-hypas.md#f1) · [读法](#hypas-paradigm-paths) | 颜色配合编号对齐方法路径，不把方法编号当步骤编号。 |
 | **推理系统：离线生成与运行时切换分开画**<br>[<img src="../gallery/assets/dac-2026-sandwich-F5-bf41e80e4cbcb698.png" alt="推理系统：离线生成与运行时切换分开画" width="240">](../gallery/papers/dac-2026-sandwich.md#f5)<br>[Sandwich F5 · 完整图与署名](../gallery/papers/dac-2026-sandwich.md#f5) · [读法](#serving-plan-runtime) | 离线生成配置与运行时切换各有边界。 |
@@ -1301,6 +1302,19 @@ F1 比较三种范式，F2 才展开一次工具流程：从 Input Layout 经候
 
 图中的模型处理电路表示，不是电路运行本身；§3.4（[物理 p3](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=3)）明确当前梯度更新尺寸选择的 s-logits，单元位置仍由 DREAMPlace 优化。评估分别看 [F5 工具运行秒数](experimental-figures.md#hypas-f5)与 [F6 不同权重下的质量评分](experimental-figures.md#hypas-f6)：两者不是目标芯片时延，也不能拼成同配置的成本—质量配对。
 
+
+<a id="hypas-model-gradients"></a>
+### 目标电路、模型前向计算与梯度回传分层表达
+
+[![HyPAS F3：网表表示、物理特征、预测损失与梯度回传](../gallery/assets/dac-2026-hypas-F3-60e6b06aaa230f94.png)](../gallery/papers/dac-2026-hypas.md#f3)
+
+*样本外既有原图 · Fangzhou Liu 等 · 7 页 DAC 2026 作者仓库精确稿，固定提交 `2338615840ae4671ca06729e955f175c700e68f2`，物理 p3 · CC BY 4.0 · [完整署名、源哈希与裁切说明](../gallery/papers/dac-2026-hypas.md#f3) · [同版 F3 与 §3.4](https://raw.githubusercontent.com/wuqian-tang/wuqian-tang.github.io/2338615840ae4671ca06729e955f175c700e68f2/site/files/papers/2026-dac-hypas.pdf#page=3)*
+
+上方先把 Input netlist 与 Heterogeneous graph 并排；向下蓝色路径经过物理特征、Prediction model、时序／功耗预测输出，到 Loss computation。右侧红色路径标出 Backward pass 和 Gradient propagation，回到上方参数。适合解释以模型辅助优化的工具：保留对象表示、预测量和损失量的名称，让前向计算与回传有各自方向，不把红色箭头读成电路信号逆向传播。
+
+图中物理特征写有 `(x,y,s)` 依赖，但 **§3.4 明确当前版本的梯度只用于尺寸选择的 s-logits，单元位置仍由 DREAMPlace 优化**。因此不能从图的抽象依赖推断所有参数都沿同一梯度路径更新，也不能把时序／功耗预测当成硬件实测或把框的高度当成工具耗时。需要交代实现范围时，把这类限制紧靠图，而不是只让读者看到无条件的闭环箭头。
+
+接 [F2 整体工具流程](../gallery/papers/dac-2026-hypas.md#f2) 定位这部分职责，再分别看 [F5 工具运行时间](experimental-figures.md#hypas-f5)与 [F6 结果质量评分](experimental-figures.md#hypas-f6)；模型结构、优化结果和工具代价需要不同证据。
 
 <a id="tally-kernel-transform"></a>
 ## 41. 执行改写：共享原始对象，并列两种变换
