@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、104 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、105 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -54,6 +54,7 @@
 | **对象关联到哪个同步槽，槽里存什么？**<br>[<img src="../gallery/assets/sosp-2026-xtra-F4-34e7fed99bb5a5df.png" alt="XTRA F4：共享对象映射与 64 位同步槽字段" width="240">](../gallery/papers/sosp-2026-xtra.md#f4)<br>[XTRA F4 · 完整图与署名](../gallery/papers/sosp-2026-xtra.md#f4) · [F3→F4→F5 读法](#xtra-coordination) | 映射箭头与字段放大表达静态关系；事务先后另看 F5。 |
 | **主机接口与网络收发在哪里相接？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F4-1fc3e7b46551bd57.png" alt="NetSparse F4：Host、PCIe、NoC 与 Concat/Deconcat 收发通路" width="240">](../gallery/papers/micro-2025-netsparse.md#f4)<br>[NetSparse F4 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f4) · [读法](#nic-boundaries) | 先认硬件边界，再按箭头区分出站拼接与入站拆分。 |
 | **本地在哪里，百分比数的又是什么？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F1-fd20fca07ac1a5b5.png" alt="PIPM F1：主机本地 DRAM 与 CXL 共享池的拓扑边界" width="240">](../gallery/papers/asplos-2026-pipm.md#f1)<br>[F1 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f1) · [拓扑与 F5/F11 对读](#pipm-topology-evidence) | 区分迁移次数、访问命中与时间损失，不能由链路推出比例。 |
+| **结果的每一项从哪里来？**<br>[<img src="../gallery/assets/micro-2025-loopfrog-F5-6efbe3c3508752f8.png" alt="LoopFrog F5：T1 结果逐项选择 SSB 条目或 Memory" width="240">](../gallery/papers/micro-2025-loopfrog.md#f5)<br>[F5 · p6 · 完整图与署名](../gallery/papers/micro-2025-loopfrog.md#f5) · [读法](#loopfrog-read-selection) | 将存储位置与结果按行对齐，用箭头标明本例选中的来源；不把选择关系画成时间轴。 |
 | **新增部件放在哪里？**<br>[<img src="../gallery/assets/micro-2025-loopfrog-F3-12f4d67c0e11b787.png" alt="LoopFrog F3：共享、分区、复制和新增的处理器结构" width="240">](../gallery/papers/micro-2025-loopfrog.md#f3)<br>[F3 · 完整图与署名](../gallery/papers/micro-2025-loopfrog.md#f3) · [对读](#loopfrog-buffer-boundary) | **该部件内部保存什么？**<br>[<img src="../gallery/assets/micro-2025-loopfrog-F4-34807b550c7a3b1a.png" alt="LoopFrog F4：推测状态缓冲区的切片、字段及读写接口" width="240">](../gallery/papers/micro-2025-loopfrog.md#f4)<br>[F4 · 完整图与署名](../gallery/papers/micro-2025-loopfrog.md#f4) · [对读](#loopfrog-buffer-boundary) |
 | **查询在哪里进入计算型 SSD？**<br>[<img src="../gallery/assets/arxiv-2606.26468v1-grains-F6-f5465aed3651a526.png" alt="GRAINS F6：主机、SSD 控制器、内部 DRAM 元数据与 NAND die 内 PE" width="240">](../gallery/papers/isca-2026-grains.md#f6)<br>[F6 · p7 · 完整图与署名](../gallery/papers/isca-2026-grains.md#f6) · [读法](#grains-host-device) | 用嵌套边界区分主机、控制器和闪存内部；编号路径不是延迟刻度。 |
 
@@ -1115,6 +1116,17 @@ F1 的远程位置示例中，LFlush 保证传播至所属机器的缓存，RFlu
 *同版既有原图，物理 p6 · CC BY 4.0 · [完整署名、精确来源与裁切说明](../gallery/papers/micro-2025-loopfrog.md#f4)*
 
 F4 将这个部件展开为 Slice 0–3，在 Slice 0 中列出 Tags、Valid、Data，并用不同颜色分开 Writes、Reads 与 To/From Memory System。画局部状态时保留外部接口，再列内部字段；这里的“状态”是保存的数据，不是状态转换图，箭头不能给出冲突后的回退步骤或周期数。Read Logic 明确指向同文 [F5 读取示例](../gallery/papers/micro-2025-loopfrog.md#f5)，不要把整个读选择过程想象成 F4 已完整画出。
+
+<a id="loopfrog-read-selection"></a>
+### 从部件布局转到逐项读取的例子
+
+[![LoopFrog F5：Memory、SSB entries 与 Result (T1) 的逐项对应](../gallery/assets/micro-2025-loopfrog-F5-6efbe3c3508752f8.png)](../gallery/papers/micro-2025-loopfrog.md#f5)
+
+*固定样本既有原图 · Márton Erdős 等 · MICRO 2025 冻结 14 页作者稿，物理 p6 · CC BY 4.0 · [完整署名、精确来源与裁切说明](../gallery/papers/micro-2025-loopfrog.md#f5) · [同版原文页](https://www.cl.cam.ac.uk/~tmj32/papers/docs/erdos25-micro.pdf#page=6)*
+
+F4 说明缓冲区内部保存什么，F5 则把一个读取结果逐项展开：左侧 Memory 为 0、1、2、3，中间按 T0、T1、T2 列出 SSB entries，右侧明确标为 Result (T1)。沿四支箭头可直接读出结果 4、6、7、3：4 来自 T0，6、7 来自 T1，3 来自 Memory；图中红色 T2 的 8、9 没有成为本例结果。
+
+需要解释“同一结果各部分来自不同位置”时，可借鉴这种按行对齐、保留未选条目、逐项连到结果的画法。这里的箭头表示本例选择的来源，不是四次操作的时间先后，也不提供读取周期、冲突处理或完整选择规则；这些须查同版正文，不能由这组数值推广。连着看 [F3：部件位置](../gallery/papers/micro-2025-loopfrog.md#f3) → [F4：字段与接口](../gallery/papers/micro-2025-loopfrog.md#f4) → F5，可分别回答“放在哪里、保存什么、这一例读到什么”。
 
 [返回缩略图](#browse-structure)
 

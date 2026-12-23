@@ -54,6 +54,8 @@
 
 ## F5
 
+[精选：逐项追踪读取来源](../../docs/design-figures.md#loopfrog-read-selection) · [F4：缓冲区字段与接口](#f4) · [F3：部件位置](#f3)。
+
 **非实验图 · 推测值读取示例**
 
 ![图 5：推测值读取示例。原论文 LoopFrog: In-Core Hint-Based Loop Parallelization，PDF 第 6 页。](../assets/micro-2025-loopfrog-F5-6efbe3c3508752f8.png)
