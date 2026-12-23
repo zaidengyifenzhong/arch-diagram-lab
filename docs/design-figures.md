@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、141 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、142 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -78,6 +78,7 @@
 | 原图 | 原图 |
 |---|---|
 | **部件连接和通信／计算重叠怎样分面？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F7-15d3ad473023bbc0.png" alt="CHIME F7：PIM处理单元设计与无气泡流水机制图" width="240">](../gallery/papers/isca-2026-chime.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2026-chime.md#f7) · [对读](#chime-placement-pipeline) | 左侧放硬件边界，右侧放流水关系；示意不等于测量时间线。 |
+| **多个候选通过第一关，为何只输出一个？**<br>[<img src="../gallery/assets/arxiv-2508.02007v2-revelator-F6-45f9d830f0301332.png" alt="Revelator F6：候选利用率标记、带宽推测度限制与过滤结果" width="240">](../gallery/papers/isca-2026-revelator.md#f6)<br>[F6 · p7 · 完整图与署名](../gallery/papers/isca-2026-revelator.md#f6) · [读法](#revelator-filter-example) | 把两个输入条件、各自判断和最终结果分别画出；示例色阶不是实验热图。 |
 | **读与写只是把箭头反过来吗？**<br>[<img src="../gallery/assets/arxiv-2504.03732v4-sage-F5-933228a5d9e08968.png" alt="SAGe F5：请求和数据准备路径，与主机压缩写入的双面板" width="240">](../gallery/papers/hpca-2026-sage.md#f5)<br>[F5 · p6 · 完整图与署名](../gallery/papers/hpca-2026-sage.md#f5) · [读法](#sage-read-write-roles) | 按读写分面标处理职责，区分请求、压缩数据和准备后的数据。 |
 | **嵌套过程怎样同时交代两层遍历？**<br>[<img src="../gallery/assets/arxiv-2508.02007v2-revelator-F8-52898d8cfcb00fef.png" alt="Revelator F8：两层页表遍历的括号范围与水平、对角路径" width="240">](../gallery/papers/isca-2026-revelator.md#f8)<br>[F8 · p8 · 完整图与署名](../gallery/papers/isca-2026-revelator.md#f8) · [读法](#revelator-nested-paths) | 给两层过程各自标范围，再区分路径端点；图的横纵方向不是时间坐标。 |
 | **矩阵条目与节点间传输是一对一吗？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F1-d360ed1ed7f49ff9.png" alt="NetSparse F1：矩阵条目、属性编号与节点间传输的对应" width="240">](../gallery/papers/micro-2025-netsparse.md#f1)<br>[F1 · p2 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f1) · [看图作答](#netsparse-entry-transfer) | 用条目字母、属性编号和端点身份连接两种表示，不按非零项数直接数传输。 |
@@ -1548,6 +1549,19 @@ F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与�
 
 [返回事件缩略图](#browse-state)
 
+
+<a id="revelator-filter-example"></a>
+### 多条件过滤：候选标记与数量限制分开画
+
+[![Revelator F6：Utilization Monitor、Bandwidth Monitor 与 Filtering Result 的完整示例](../gallery/assets/arxiv-2508.02007v2-revelator-F6-45f9d830f0301332.png)](../gallery/papers/isca-2026-revelator.md#f6)
+
+*固定样本既有原图 · Konstantinos Kanellopoulos 等 · 精确 arXiv:2508.02007v2，物理 p7；不声称与出版社版一致 · CC0 1.0 · [完整署名、版本与裁切记录](../gallery/papers/isca-2026-revelator.md#f6) · [原文页](https://arxiv.org/pdf/2508.02007v2#page=7)*
+
+Utilization Monitor 下方输入是 Hash-Based Allocation Ratios：示例中的 Hash₁／Hash₂ 分别配 0.6／0.2 和绿色 1，Hashₙ 配 0.05 和红色 0。另一个 Bandwidth Monitor 从 Bandwidth Contention 接入，旁注明确写推测度最多允许 1；右侧 Filtering Result 只列 Hash₁，再指向 Memory Hierarchy。因此，第一部分的两个绿色 1 不是最终发出的两个结果。
+
+解释多条件决策时，可保留两个条件的独立输入、各自判断位置与最终输出，而不把所有条件塞进一个“过滤器”黑框。图内 0–4 色阶标在推测度限制旁，已有图卡将这些数值登记为工作示例；没有工作负载或采样坐标，不能当作实验热图、成功率或测量带宽，也不能反推未标出的阈值、排序规则与自适应算法。与[F4 的系统总览](#revelator-os-hardware)连看，本图展开局部过滤职责；它不证明推测带来的性能收益。
+
+[返回数据流缩略图](#browse-flow)
 
 <a id="revelator-nested-paths"></a>
 ### 嵌套遍历：范围括号与路径端点分开读
