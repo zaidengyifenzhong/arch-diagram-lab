@@ -64,6 +64,8 @@
 
 ## F6
 
+[精选：分区与计算的四格对读](../../docs/design-figures.md#quartz-partition-compute) · [F3：硬件层级](#f3) · [F7：Tile 内部连接](#f7)。
+
 **非实验图 · 分布式矩阵分区与计算图**
 
 ![图 6：分布式矩阵分区与计算图。原论文 Quartz: A Reconfigurable, Distributed-Memory Accelerator for Sparse Applications，PDF 第 5 页。](../assets/micro-2025-quartz-F6-35ce730e8e1a8a38.png)

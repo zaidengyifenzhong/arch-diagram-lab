@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、128 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、129 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -94,6 +94,7 @@
 | **优化一个阶段，会把代价移到另一个阶段吗？**<br>[<img src="../gallery/assets/dac-2026-sandwich-F1-85f36f21200182ea.png" alt="Sandwich F1：四种方案的 prefill 与 decode 时间示意" width="240">](../gallery/papers/dac-2026-sandwich.md#f1)<br>[F1 · p1 · 完整图与署名](../gallery/papers/dac-2026-sandwich.md#f1) · [读法](#sandwich-stage-tradeoff) | 保留相同阶段与两类耗时标记，比较取舍；无数值刻度的示意不能读出实测加速比。 |
 | **两条分组路径怎样放进同一结构？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F8-cd541d11f9825863.png" alt="NetSparse F8：入口、缓存处理与出口管线中的两条编号路径" width="240">](../gallery/papers/micro-2025-netsparse.md#f8)<br>[F8 · p8 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f8) · [读法](#netsparse-switch-paths) | 先分管线角色，再沿每条路径的入口与出口读编号；不把全部编号串成统一时序。 |
 | **循环结构怎样接到执行窗口示意？**<br>[<img src="../gallery/assets/micro-2025-loopfrog-F2-02c9d5e121fcfcc5.png" alt="LoopFrog F2：循环提示、顺序执行与并行执行的完整三面板" width="240">](../gallery/papers/micro-2025-loopfrog.md#f2)<br>[F2 · p3 · 完整图与署名](../gallery/papers/micro-2025-loopfrog.md#f2) · [读法](#loopfrog-loop-window) | 结构与执行分面，沿用 Header／Body／Continuation 配色；窗口不是测得的时长。 |
+| **数据分区怎样接到分布式计算？**<br>[<img src="../gallery/assets/micro-2025-quartz-F6-35ce730e8e1a8a38.png" alt="Quartz F6：两 tile 的 A/B/Z 分区与 LB/LZ、发送接收视图" width="240">](../gallery/papers/micro-2025-quartz.md#f6)<br>[F6 · p5 · 完整图与署名](../gallery/papers/micro-2025-quartz.md#f6) · [读法](#quartz-partition-compute) | 按列保留 tile 身份，按行分开分区与计算；数据图不是硬件布线图。 |
 | **数据依赖究竟落在哪个局部条目？**<br>[<img src="../gallery/assets/micro-2025-quartz-F9-495ebc4e86bb9b47.png" alt="Quartz F9：两个 tile 的矩阵与向量，用红框红线定位数据依赖" width="240">](../gallery/papers/micro-2025-quartz.md#f9)<br>[F9 · p8 · 完整图与署名](../gallery/papers/micro-2025-quartz.md#f9) · [读法](#quartz-data-dependencies) | 画出局部数据及下标后再连具体条目；依赖线不是物理链路或等间隔时间。 |
 | **改变分区，还是改变输入数据？**<br>[<img src="../gallery/assets/micro-2025-quartz-F10-f4845980471b0dcd.png" alt="Quartz F10：相同稀疏矩阵的按行与轮转分区着色对照" width="240">](../gallery/papers/micro-2025-quartz.md#f10)<br>[F10 · p8 · 完整图与署名](../gallery/papers/micro-2025-quartz.md#f10) · [读法](#quartz-partition-colors) | 保留相同非零位置和输入／输出向量，只改变分配着色；分区示意不是物理布局或性能测量。 |
 
@@ -622,6 +623,19 @@ Quartz F3 将 Tile 放在 Chiplet 边界内，并放大显示 PE、Router、Scra
 对照[上方并排原图](#browse-hardware-tool)中的 Assassyn F3：Language Frontend → Compiler Opt. & Rewrite → 两个后端，箭头描述表示变换与生成的产物。图中出现 stage 和模拟器引擎，不代表这些软件步骤是 Quartz 的硬件组件，也不意味着 RTL 运行在模拟器上。
 
 **选图建议：** 想解释计算和存储位于哪里，保留层级边界、组件名称及互连；想解释设计怎样变成可运行的模拟器，另画输入表示、转换步骤与输出。需要说明一次访问先后时，再加有名的事件路径；不要从静态拓扑的距离推算延迟，也不要把芯粒数量直接当作性能证据。
+
+<a id="quartz-partition-compute"></a>
+### 两列固定参与者，两行改变观察问题
+
+[![Quartz F6：Partitioning of A, B, and Z 与 Distributed Computation 的完整四格图](../gallery/assets/micro-2025-quartz-F6-35ce730e8e1a8a38.png)](../gallery/papers/micro-2025-quartz.md#f6)
+
+*固定样本既有原图 · Courtney Golden、Axel Feldmann、Joel S. Emer、Daniel Sanchez · 冻结的 MICRO 2025 作者会议排版稿，物理 p5；不声明与出版社 PDF 字节一致 · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/micro-2025-quartz.md#f6) · [原文页](https://people.csail.mit.edu/emer/media/papers/2020s/2025/2025.10.micro.quartz.pdf#page=5)*
+
+上排明确标 Partitioning of A, B, and Z，两列分别是 tile 0／1；下排换成 Distributed Computation，沿用 A 的格子位置，加入 LB、LZ，并把 B、Z 放到虚线右侧，分别标 sent、receiv’d。需要从数据归属转向计算关系时，可保持参与者列和数据名称，只在下一行加入局部表示与交换标签，让读者不用重新辨认对象。
+
+先用[F3／F7](#hardware-vs-tool)看硬件容器，再看本图的数据组织；与[F10 的分区方案对比](#quartz-partition-colors)也分开：本图上下排不是两种分区算法。矩阵格、向量格和虚线不能当作物理存储地址或链路，箭头与 sent／receiv’d 没有给出消息数量、传输时长或完整调度。本卡只读图内对应，不补写颜色代表的精确所有权规则或 LB／LZ 的图外实现。
+
+[返回数据流缩略图](#browse-flow)
 
 <a id="quartz-data-dependencies"></a>
 
