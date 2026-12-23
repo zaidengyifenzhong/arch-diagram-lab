@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 47 个案例、114 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 48 个案例、115 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -112,6 +112,7 @@
 | **不同域点一定对应不同数据块吗？**<br>[<img src="../gallery/assets/asplos-2025-fusion-F3-200df24065a82b45.png" alt="Diffuse F3：分块形状、偏移及投影导致的别名分块，保留全部五面板" width="240">](../gallery/papers/asplos-2025-fusion.md#f3)<br>[F3 · p4 · 完整图与署名](../gallery/papers/asplos-2025-fusion.md#f3) · [读法](#domain-to-store) | 对照域点与 store 子区域；不同颜色不保证独立存储，投影可能让域点别名。 |
 | **工具自动生成什么，哪里仍需人工输入？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F3-868774976094d76c.png" alt="StreamTensor F3：人工与自动箭头、四类编译产物及两个后端" width="240">](../gallery/papers/micro-2025-streamtensor.md#f3)<br>[F3 · p3 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f3) · [读法](#streamtensor-generation-boundary) | 用线型图例区分人工与自动工作，产物并列不等于运行阶段串行。 |
 | **整块动作拆成分块后，怎样保持配对？**<br>[<img src="../gallery/assets/asplos-2025-pccheck-F7-6ac4f47529c334b4.png" alt="PCcheck F7：GPU、DRAM、SSD 三行中的分块 C 与 P 以双下标配对" width="240">](../gallery/papers/asplos-2025-pccheck.md#f7)<br>[F7 · p5 · 完整图与署名](../gallery/papers/asplos-2025-pccheck.md#f7) · [读法](#pccheck-chunk-overlap) | 层级行定位资源，同一双下标追踪分块；重叠示意不提供测量时间。 |
+| **调试案例怎样把日志与改动位置对应起来？**<br>[<img src="../gallery/assets/dac-2025-mage-F3-fc3ba6ea3abc8e6a.png" alt="MAGE F3：同一 RTL 案例中无检查点与有检查点的日志、修改与仿真结果对照" width="240">](../gallery/papers/dac-2025-mage.md#f3)<br>[F3 · p6 · 完整图与署名](../gallery/papers/dac-2025-mage.md#f3) · [读法](#mage-debug-evidence) | 保留输入、实际／期望值及被修改下标；成功／失败是此案例结果，不是总体成功率。 |
 | **软件保护动作落在哪一层，可靠性边界又在哪里？**<br>[<img src="../gallery/assets/asplos-2026-radshield-F3-0dbdc0e17d6d4221.png" alt="Radshield F3：任务复制、缓存动作与两种 ECC 配置的可靠性边界" width="240">](../gallery/papers/asplos-2026-radshield.md#f3)<br>[F3 · p5 · 完整图与署名](../gallery/papers/asplos-2026-radshield.md#f3) · [读法](#radshield-protection-boundaries) | 软件动作叠在存储层次上；边界旁写清硬件条件，不把可选 ECC 画成所有配置共有。 |
 | **并发版本怎样贯穿不同存储层？**<br>[<img src="../gallery/assets/asplos-2025-pccheck-F5-a4b4fd793119eecf.png" alt="PCcheck F5：检查点颜色跨 GPU、DRAM 与 SSD/PMEM，CPU 管理角色另列" width="240">](../gallery/papers/asplos-2025-pccheck.md#f5)<br>[F5 · p4 · 完整图与署名](../gallery/papers/asplos-2025-pccheck.md#f5) · [读法](#pccheck-version-placement) | 颜色标版本归属，外框标存放层级；位置与连线不能替代一致性证明。 |
 | **主流程之外，候选改进回路放在哪里？**<br>[<img src="../gallery/assets/asplos-2025-chassis-F1-e7b88dea69c3ccdb.png" alt="Chassis F1：FPCore 到 C 的主路径与 Variants 周围的改进回路" width="240">](../gallery/papers/asplos-2025-chassis.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/asplos-2025-chassis.md#f1) · [读法](#chassis-candidate-loop) | 共用一个候选集合连接主路径与回路；回箭头不表示目标硬件反馈或固定迭代次数。 |
@@ -1484,3 +1485,16 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 当设计问题涉及“同一数据怎样在流与缓冲表示间转换”时，可借这种画法同时保留算子参数、每条边的形状、内存对象和参考输入，避免只画一条没有类型的箭头。这里仅按可见标签识别对应关系，不为 S／D 标记增补图外语义；形状标记不是字节容量，重复方块不是时钟周期，连线不是芯片布线，也不能据图推断访问次数、同步协议或吞吐收益。需要看前置加载表示，可连读同版 [F2 片外张量流加载（同为物理 p5）](../gallery/papers/asplos-2026-step.md#f2)。
 
 [返回流水线与跨层数据流缩略图](#browse-flow)
+
+<a id="mage-debug-evidence"></a>
+## 48. RTL 调试：用同名信号串起证据与修改位置
+
+[![MAGE F3：原始 RTL、无检查点调试与有检查点调试的完整三面板案例](../gallery/assets/dac-2025-mage-F3-fc3ba6ea3abc8e6a.png)](../gallery/papers/dac-2025-mage.md#f3)
+
+*固定样本既有原图 · Yujie Zhao、Hejia Zhang、Hanxian Huang、Zhongming Yu、Jishen Zhao · arXiv:2412.07822v1，2024-12-10，7 页作者稿，物理 p6；不冒充 DAC 2025 最终 PDF · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/dac-2025-mage.md#f3) · [原文页](https://arxiv.org/pdf/2412.07822v1#page=6)*
+
+(a) 保留带问题的 RTL；(b) 日志只列 `mux_in` 的 11 次 mismatch 和首次发生的 time 50，随后修改 `mux_in[2]`，底部标 SIMULATION FAILED；(c) 日志还列出输入 `c=1, d=1`、实际 `1000` 与期望 `1001`，后续修改指向 `mux_in[0]`，底部标 Update Checkpoint／SIMULATION PASSED。沿相同信号名和下标读三面板，比只看灰色 Failure 与绿色 Success 更能知道案例对照了什么。
+
+展示工具诊断案例时，可保留共同输入、日志里可核的实际／期望值、具体改动位置和结果，让读者逐项对应；不要把日志细节全部换成一个“反馈”框。这里的箭头串联案例步骤，不是目标电路连线；time 50 没有单位，不能改写为 50 个硬件周期或工具耗时。11 次 mismatch 不是 11 个独立 benchmark，单次通过也不能证明总体成功率、形式等价或所有输入下的正确性。若要了解工具角色分工，可再看同版 [F1 系统总览（物理 p3，保留既有面板／图注顺序不一致提醒）](../gallery/papers/dac-2025-mage.md#f1)。
+
+[返回软件接口与运行时缩略图](#browse-software)

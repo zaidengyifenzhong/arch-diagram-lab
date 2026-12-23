@@ -28,6 +28,8 @@
 
 ## F3
 
+[精选：日志、修改位置与结果怎样对齐](../../docs/design-figures.md#mage-debug-evidence) · [F1：工具总览](#f1)。
+
 **非实验图 · 检查点调试案例对比图**
 
 ![图 3：检查点调试案例对比图。原论文 MAGE: A Multi-Agent Engine for Automated RTL Code Generation，PDF 第 6 页。](../assets/dac-2025-mage-F3-fc3ba6ea3abc8e6a.png)
