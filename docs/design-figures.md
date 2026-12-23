@@ -13,6 +13,8 @@
 
 **连线代表什么？** [Quartz F3／F7 的层级与局部结构](#hardware-vs-tool)、[DCC F3 的编译产物](../gallery/papers/isca-2026-dcc.md#f3)、[CXL-NIC F6 的轮询事件顺序](../gallery/papers/micro-2025-cxlnic.md#f6)不能共用一种无标签箭头。画图时在图例或箭头旁注明结构连接、数据、事件或产物；结构与先后关系都要讲时分面，局部放大引线不当作传输，事件间距不当作实测时间。
 
+**两分钟先看图作答：** [相似数字是对象索引、条件路径，还是操作步骤？](exercises.md#three-number-meanings) 用 Cxlalloc F2、LVM F7 与 HMFS F5 对照，答案折叠。
+
 <a id="browse-hardware-tool"></a>
 ### 硬件连接还是工具流程？先看框里装什么
 

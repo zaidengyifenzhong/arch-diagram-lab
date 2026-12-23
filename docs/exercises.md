@@ -50,6 +50,27 @@ F2(a.1) 将 FIFO 数据与反向 ready 握手分开；ready 反向不表示数�
 
 **画法选择：** 表示候选时标清节点类型与分组；表达工具改进时标回到哪个产物；表达系统反馈时标消息及发送／接收边界。若还要给执行次数或延迟，另提供相应证据，不能让回线形状代替。
 
+<a id="three-number-meanings"></a>
+## 2 分钟原图对照：相似的数字，为什么不是同一种语义？
+
+先看三张完整原图，再展开答案。均复用已发布资产，点击进入同版图卡、署名与许可；本练习不新增原图或精选计数。
+
+| A：Cxlalloc F2 · p4 | B：LVM F7 · p9 | C：HMFS F5 · p6 |
+|---|---|---|
+| [<img src="../gallery/assets/asplos-2026-cxlalloc-F2-54aca3dc2225a853.png" alt="Cxlalloc F2：描述符与数据区重复出现 S0、L0 等对象编号" width="260">](../gallery/papers/asplos-2026-cxlalloc.md#f2) | [<img src="../gallery/assets/micro-2025-lvm-F7-07ace1bb2e10e1a8.png" alt="LVM F7：Walk Cache、Walker 与主存模型和 PTE 之间的①②③" width="260">](../gallery/papers/micro-2025-lvm.md#f7) | [<img src="../gallery/assets/socc-2025-hmfs-F5-75b2e6c621de6087.png" alt="HMFS F5：元数据创建过程中①插入、②父目录更新、③状态更新" width="260">](../gallery/papers/socc-2025-hmfs.md#f5) |
+
+**先作答：** 哪张数字是对象索引，哪张是操作步骤，哪张的①②不必连续发生？每张指出一处图内证据，再指出一个必须查正文的条件；重复编号能证明复制吗，步骤号能给出耗时吗？
+
+<details><summary>展开答案：索引、条件路径与操作顺序</summary>
+
+- **A：对象索引。** 图内 S0／L0 等标签在描述符区和 App Memory 数据区重复，且由 Small／Large、Desc／Data 分组；这是跨区域定位对象，不是先做 S0 再做 S1。重复标签不证明数据复制或搬移，具体描述符关系仍需[同版物理 p4](https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf#page=4)，不能从框的重复猜实现。
+- **B：带条件的路径。** 图内①在 LVM Walk Cache 附近，②连接主存模型与缓存，③连接 PTE 与 Walker；但命中条件没有靠编号本身写全。[已有同版正文核验（§4.6.2，物理 p9）](../gallery/papers/micro-2025-lvm.md#lvm-entry-text-check)确认：对同一次模型 lookup，①为 LWC 命中，②为未命中时从主存取模型，是备选路径；③为到达叶节点后访问 PTE。完整 walk 可能包含多次 lookup，不能扩大成整次 walk 中①②必然互斥，也不能把①②③一律排成三个连续周期。
+- **C：操作顺序。** 图内①落在新元数据插入处，②突出父目录 child 指针与 mtime，③将 SC 改为 SN；图例给出 StatusCreating／StatusNormal。[同版 create 正文与 F5（物理 p5–6）](https://raw.githubusercontent.com/kurodes/SoCC25-HMFS/f9b0759f32aaa4b0f64c3667eb25a4134c754492/Accelerating_Distributed_Filesystem_Metadata_Service_via_Decoupling_Directory_Semantics_from_Metadata_Indexing.pdf#page=5)确认先插入 StatusCreating 元数据，再更新父目录 child 与 mtime，最后设为 StatusNormal。这里的步骤号确实表示设计操作顺序，但没有实测时间；child／parent／sibling 连线是元数据引用，不是网络消息。
+
+</details>
+
+**画法选择：** 索引贴对象，分支写条件，顺序才用步骤号。同形标记可以有不同语义，但每张图的图例或图注必须讲清；可见位置帮助定位，触发条件与顺序依据仍要能追溯到正文。[返回设计选图入口](design-figures.md#browse-design)。
+
 ## 可选：AsterSim 文字到图练习
 
 以下保留原有练习与编号，AsterSim 部分用于语义整理与布局训练；无需完成它们才能浏览真实论文图。
