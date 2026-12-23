@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、140 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、141 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -78,6 +78,7 @@
 | 原图 | 原图 |
 |---|---|
 | **部件连接和通信／计算重叠怎样分面？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F7-15d3ad473023bbc0.png" alt="CHIME F7：PIM处理单元设计与无气泡流水机制图" width="240">](../gallery/papers/isca-2026-chime.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2026-chime.md#f7) · [对读](#chime-placement-pipeline) | 左侧放硬件边界，右侧放流水关系；示意不等于测量时间线。 |
+| **读与写只是把箭头反过来吗？**<br>[<img src="../gallery/assets/arxiv-2504.03732v4-sage-F5-933228a5d9e08968.png" alt="SAGe F5：请求和数据准备路径，与主机压缩写入的双面板" width="240">](../gallery/papers/hpca-2026-sage.md#f5)<br>[F5 · p6 · 完整图与署名](../gallery/papers/hpca-2026-sage.md#f5) · [读法](#sage-read-write-roles) | 按读写分面标处理职责，区分请求、压缩数据和准备后的数据。 |
 | **嵌套过程怎样同时交代两层遍历？**<br>[<img src="../gallery/assets/arxiv-2508.02007v2-revelator-F8-52898d8cfcb00fef.png" alt="Revelator F8：两层页表遍历的括号范围与水平、对角路径" width="240">](../gallery/papers/isca-2026-revelator.md#f8)<br>[F8 · p8 · 完整图与署名](../gallery/papers/isca-2026-revelator.md#f8) · [读法](#revelator-nested-paths) | 给两层过程各自标范围，再区分路径端点；图的横纵方向不是时间坐标。 |
 | **矩阵条目与节点间传输是一对一吗？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F1-d360ed1ed7f49ff9.png" alt="NetSparse F1：矩阵条目、属性编号与节点间传输的对应" width="240">](../gallery/papers/micro-2025-netsparse.md#f1)<br>[F1 · p2 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f1) · [看图作答](#netsparse-entry-transfer) | 用条目字母、属性编号和端点身份连接两种表示，不按非零项数直接数传输。 |
 | **多个操作怎样组成一个任务？**<br>[<img src="../gallery/assets/micro-2025-quartz-F4-2af0f268959dcd7b.png" alt="Quartz F4：Einsum、分区后的依赖与组合任务三步对照" width="240">](../gallery/papers/micro-2025-quartz.md#f4)<br>[F4 · p4 · 完整图与署名](../gallery/papers/micro-2025-quartz.md#f4) · [看图作答](#quartz-task-composition) | 保留颜色身份、依赖箭头和收发符号跨步骤对应；渐变色不表示性能。 |
@@ -1709,6 +1710,19 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 
 
 [返回硬件资源缩略图](#browse-structure)
+
+<a id="sage-read-write-roles"></a>
+### 读写分面：反向传输不等于职责完全对称
+
+[![SAGe F5：分析请求的数据准备路径与主机压缩存储路径](../gallery/assets/arxiv-2504.03732v4-sage-F5-933228a5d9e08968.png)](../gallery/papers/hpca-2026-sage.md#f5)
+
+*固定样本既有原图 · Nika Mansouri Ghiasi 等 · 精确 arXiv:2504.03732v4，物理 p6；不声称与出版社版一致 · CC BY 4.0 · [完整署名、版本与裁切记录](../gallery/papers/hpca-2026-sage.md#f5) · [原文页](https://arxiv.org/pdf/2504.03732v4#page=6)*
+
+(a) 从 Genome Analysis System 的 Request Data 开始，另标 Receive Compressed Data、SAGe HW 的 Decomp. & Reformat，以及 Send Prepared Data in Desired Format；请求与返回的数据并非同一条无标签线。(b) 在 Host System 框内标 Compress Data，再用 Write Data 箭头连接同名 SAGe-Compressed Genomic Data。两侧都标出数据布局操作，但压缩与解压／重排的责任位置并不对称。
+
+画读写流程时，可像这样共用存储对象名称，按角色分面，并沿边注明传递的是命令、压缩数据还是准备后的数据；不要只把箭头翻转便称作完整写路径。[F12 的集成方案](#sage-integration-boundaries)另说明硬件可以放在哪里，[F11](#sage-unit-paths)才展开其内部单元。此图的编号没有耗时或并发尺度，存储图标不是特定设备拓扑；也不能由双面板断言压缩吞吐、解压速度或二者成本相等。
+
+[返回数据流缩略图](#browse-flow)
 
 <a id="sage-unit-paths"></a>
 ### 部署边界之内：单元、寄存器与处理路径分层
