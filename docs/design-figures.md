@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、139 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、140 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -76,6 +76,7 @@
 | 原图 | 原图 |
 |---|---|
 | **部件连接和通信／计算重叠怎样分面？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F7-15d3ad473023bbc0.png" alt="CHIME F7：PIM处理单元设计与无气泡流水机制图" width="240">](../gallery/papers/isca-2026-chime.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2026-chime.md#f7) · [对读](#chime-placement-pipeline) | 左侧放硬件边界，右侧放流水关系；示意不等于测量时间线。 |
+| **嵌套过程怎样同时交代两层遍历？**<br>[<img src="../gallery/assets/arxiv-2508.02007v2-revelator-F8-52898d8cfcb00fef.png" alt="Revelator F8：两层页表遍历的括号范围与水平、对角路径" width="240">](../gallery/papers/isca-2026-revelator.md#f8)<br>[F8 · p8 · 完整图与署名](../gallery/papers/isca-2026-revelator.md#f8) · [读法](#revelator-nested-paths) | 给两层过程各自标范围，再区分路径端点；图的横纵方向不是时间坐标。 |
 | **矩阵条目与节点间传输是一对一吗？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F1-d360ed1ed7f49ff9.png" alt="NetSparse F1：矩阵条目、属性编号与节点间传输的对应" width="240">](../gallery/papers/micro-2025-netsparse.md#f1)<br>[F1 · p2 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f1) · [看图作答](#netsparse-entry-transfer) | 用条目字母、属性编号和端点身份连接两种表示，不按非零项数直接数传输。 |
 | **多个操作怎样组成一个任务？**<br>[<img src="../gallery/assets/micro-2025-quartz-F4-2af0f268959dcd7b.png" alt="Quartz F4：Einsum、分区后的依赖与组合任务三步对照" width="240">](../gallery/papers/micro-2025-quartz.md#f4)<br>[F4 · p4 · 完整图与署名](../gallery/papers/micro-2025-quartz.md#f4) · [看图作答](#quartz-task-composition) | 保留颜色身份、依赖箭头和收发符号跨步骤对应；渐变色不表示性能。 |
 | **分支汇合时，三种形状标注怎样分开？**<br>[<img src="../gallery/assets/asplos-2026-step-F6-7c0e588c5053d0ff.png" alt="STeP F6：混合专家流程中的 Tensor、Stream 与 Datatype (Tile) 标注" width="240">](../gallery/papers/asplos-2026-step.md#f6)<br>[F6 · p7 · 完整图与署名](../gallery/papers/asplos-2026-step.md#f6) · [读法](#step-three-shapes) | 同时保留整体张量、流与 tile 标签，沿分支核对；形状数字不充当时间或设备数。 |
@@ -1544,6 +1545,19 @@ F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与�
 
 [返回事件缩略图](#browse-state)
 
+
+<a id="revelator-nested-paths"></a>
+### 嵌套遍历：范围括号与路径端点分开读
+
+[![Revelator F8：Nested／Guest Page Table Walk 及水平、对角路径](../gallery/assets/arxiv-2508.02007v2-revelator-F8-52898d8cfcb00fef.png)](../gallery/papers/isca-2026-revelator.md#f8)
+
+*固定样本既有原图 · Konstantinos Kanellopoulos 等 · 精确 arXiv:2508.02007v2，物理 p8；不声称与出版社版一致 · CC0 1.0 · [完整署名、版本与裁切记录](../gallery/papers/isca-2026-revelator.md#f8) · [原文页](https://arxiv.org/pdf/2508.02007v2#page=8)*
+
+底部括号标 Nested Page Table Walk，右侧括号标 Guest Page Table Walk；图内保留 gVA、gPA、hPA 和 gCR3 的不同标签。蓝色实线曲箭头对应 Revelator Horizontal，沿横向圆节点链跨接；橙色虚线对应 Revelator Diagonal，从 gVA 斜向右下 hPA。两层过程没有被压成一条匿名长箭头，省略号也保留了未展开部分。
+
+要画“一个遍历里面还有遍历”时，可以借这种正交排布与范围括号，先确定每层覆盖哪些对象，再标新增路径的起止点。[F4](#revelator-os-hardware)定位 OS 与硬件职责，F8 则展开嵌套关系；二者不是同一层级的系统框图。不能将横纵方向当作两条时间轴，也不能按可见圆节点数计算全部内存访问；蓝／橙路径的长度与编号不提供时延、成功率或实际节省，具体条件仍须同版正文证据。
+
+[返回数据流缩略图](#browse-flow)
 
 <a id="domain-to-store"></a>
 ## 39. 数据分块：域点不同，不代表存储区域不同

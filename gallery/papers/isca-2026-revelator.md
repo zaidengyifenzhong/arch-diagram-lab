@@ -80,6 +80,8 @@ OS 利用虚拟页号哈希定位页表帧，硬件通过同一映射预测最�
 
 ## F8
 
+[精选：嵌套遍历的范围与路径端点](../../docs/design-figures.md#revelator-nested-paths) · [F4：OS 与硬件总览](#f4)。
+
 ### 图 8
 
 **非实验图 · 虚拟化嵌套页表推测流程图**
@@ -88,7 +90,7 @@ OS 利用虚拟页号哈希定位页表帧，硬件通过同一映射预测最�
 
 [原文物理页 8](https://arxiv.org/pdf/2508.02007v2#page=8) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
-嵌套页表遍历中的水平推测与对角推测连接客户虚拟、客户物理和主机物理地址。 两类虚线箭头突出可以重叠的转换路径。 机制或架构示意，非实测性能结果；具体效果需阅读论文评估部分。 固定arXiv版本，不声称与出版社版一致；仅收录指定图，不代表其余图已审核或可再分发。
+嵌套页表遍历中的水平推测与对角推测连接客户虚拟、客户物理和主机物理地址。 蓝色实线曲箭头标示 Horizontal，橙色虚线箭头标示 Diagonal；两者的起止位置须分别读。 机制或架构示意，非实测性能结果；具体效果需阅读论文评估部分。 固定arXiv版本，不声称与出版社版一致；仅收录指定图，不代表其余图已审核或可再分发。
 
 署名：Konstantinos Kanellopoulos, Konstantinos Sgouras, Harsh Songara, Andreas Kosmas Kakolyris, Vlad-Petru Nitu, Spiros Galanopoulos, Rahul Bera, Konstantina Koliogeorgi, Rakesh Kumar, and Onur Mutlu. Revelator: Rapid Data Fetching via System-Software-Guided Hash-based Speculative Address Translation. arXiv:2508.02007v2, 25 June 2026. Source: https://arxiv.org/abs/2508.02007v2. CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/. Cropped from exact version PDF and rasterized at 240 dpi; main caption excluded, diagram content unchanged. No endorsement implied.
 
