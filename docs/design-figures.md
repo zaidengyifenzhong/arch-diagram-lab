@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 48 个案例、115 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 48 个案例、116 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -36,6 +36,7 @@
 |---|---|
 | **阶段名称怎样变成明确的局部流水线？**<br>[<img src="../gallery/assets/micro-2025-atr-F9-5675b3fae584c031.png" alt="ATR F9：SRT 与译码输入、Cycle 1/2 及两路输出" width="240">](../gallery/papers/micro-2025-atr.md#f9)<br>[F9 · p7 · 完整图与署名](../gallery/papers/micro-2025-atr.md#f9) · [读法](#atr-bulk-marking-pipeline) | 保留级间结构、显式周期标签与输出名；不从框距推断端到端耗时。 |
 | **新增跟踪逻辑落在原处理器的哪里？**<br>[<img src="../gallery/assets/micro-2025-atr-F7-0cc41160a0a87ffa.png" alt="ATR F7：原处理器结构、蓝色修改标记与 Consumer Count 字段放大" width="240">](../gallery/papers/micro-2025-atr.md#f7)<br>[F7 · p6 · 署名与许可](../gallery/papers/micro-2025-atr.md#f7) · [对读](#atr-hardware-modifications) | 保留原结构，颜色只标修改；字段放大和流水阶段不混作时间线。 |
+| **单元编号与局部处理编号怎样分开读？**<br>[<img src="../gallery/assets/arxiv-2504.03732v4-sage-F11-42927f57a2dcfaf8.png" alt="SAGe F11：扫描、读段构建与控制单元，含寄存器、编码表和编号路径" width="240">](../gallery/papers/hpca-2026-sage.md#f11)<br>[F11 · p9 · 完整图与署名](../gallery/papers/hpca-2026-sage.md#f11) · [读法](#sage-unit-paths) | 外框分单元，输入名对应寄存器，内部路径另编号；不是 13 个时钟周期。 |
 | **同一加速功能放在不同边界内，怎样并列？**<br>[<img src="../gallery/assets/arxiv-2504.03732v4-sage-F12-92c826d14ac38d59.png" alt="SAGe F12：独立设备、分析加速器内与 SSD 内的三种集成方案" width="240">](../gallery/papers/hpca-2026-sage.md#f12)<br>[F12 · p10 · 署名与许可](../gallery/papers/hpca-2026-sage.md#f12) · [读法](#sage-integration-boundaries) | 用面板与外框表示替代部署；编号不是执行步骤，位置不表示时延。 |
 | **请求分配到哪个设备，设备内部又在哪里计算？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F6-1ef61890f453e99e.png" alt="CHIME F6：GPU–DIMM-PIM系统总览图" width="240">](../gallery/papers/isca-2026-chime.md#f6)<br>[F6 · p6 · 署名与许可](../gallery/papers/isca-2026-chime.md#f6) · [对读](#chime-placement-pipeline) | 请求映射、PCIe 路径与部件放大分别读；不是宿主运行流程。 |
 | **可重构阵列中，哪些对象移动、哪些保持原位？**<br>[<img src="../gallery/assets/dac-2024-qpilot-F2-196d27fc2b2fe887.png" alt="Q-Pilot F2：固定 SLM 原子、可移动 AOD 网格与 Rydberg 范围" width="240">](../gallery/papers/dac-2024-qpilot.md#f2)<br>[F2 · p1 · 署名与许可](../gallery/papers/dac-2024-qpilot.md#f2) · [读法](#qpilot-movable-grid) | 用编号追踪前后位置，图例分开网格、作用范围与有效 CZ；不是连续运动轨迹或时延图。 |
@@ -1433,6 +1434,19 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 
 ①②③ 是替代部署，不是一次请求的三个阶段；外框与箭头不能给出物理距离、带宽、延迟或哪个方案更优。需要解释进入这些设备的数据如何准备，可继续看[同版 F5 的压缩／数据准备流程（p6）](../gallery/papers/hpca-2026-sage.md#f5)；部署图本身不证明性能提升，也不能代替流程图说明操作顺序。
 
+
+[返回硬件资源缩略图](#browse-structure)
+
+<a id="sage-unit-paths"></a>
+### 部署边界之内：单元、寄存器与处理路径分层
+
+[![SAGe F11：Scan Unit、Read Construction Unit 与 Control Unit 内外的编号数据路径](../gallery/assets/arxiv-2504.03732v4-sage-F11-42927f57a2dcfaf8.png)](../gallery/papers/hpca-2026-sage.md#f11)
+
+*固定样本既有原图 · Nika Mansouri Ghiasi 等 · 精确 arXiv:2504.03732v4，物理 p9 · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/hpca-2026-sage.md#f11) · [原文页](https://arxiv.org/pdf/2504.03732v4#page=9)；不声称与出版社版本一致。*
+
+绿色 Scan Unit、蓝色 Read Construction Unit 和黄色 Control Unit 用彩色①②③标单元；黑底 1–13 则落在输入和局部处理位置。左侧 Array Config. Parameters、Position Guide Arrays、Position Arrays、Consensus Sequence 与 Mismatch Base/Type Array 分别接到具名寄存器；扫描部分还保留 Guide Array Entry Encoding／#Bits for Array Entry 小表，右下方 Reconstruct Reads、Format Encoder 接出 Decompressed and Formatted Reads。
+
+画详细硬件时，可先用外框和颜色分单元，再用同名输入／寄存器对齐数据，并让局部编号采用另一种样式。不要把彩色单元编号、黑色路径编号和编码表里的位数都读成流水级数；黑底 1–13 也不是已测的 13 个周期。图中移位寄存器、计数器与连接说明组成和路径，不能给出面积、吞吐或访问耗时。与[上方 F12](#sage-integration-boundaries)对读时，F12 回答整体放在哪里，本图回答内部怎样组织；F12 的三种部署并不表示复制本图的三个功能单元。
 
 [返回硬件资源缩略图](#browse-structure)
 
