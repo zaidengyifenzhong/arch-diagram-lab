@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、124 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、125 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -147,6 +147,7 @@
 | **slab 满了以后还归谁管？**<br>[<img src="../gallery/assets/asplos-2026-cxlalloc-F4-65ce4d6ec2841890.png" alt="Cxlalloc F4：TL sized 按 full 与 remote 条件进入 Detached 或 Disowned" width="240">](../gallery/papers/asplos-2026-cxlalloc.md#f4)<br>[Cxlalloc F4 · 完整图与署名](../gallery/papers/asplos-2026-cxlalloc.md#f4) · [读法](#allocator-lifecycle) | 状态框描述管理状态，边标签同时写触发操作和条件；不是物理搬运路线。 |
 | **初始尝试失败后，进入哪一批并行补救？**<br>[<img src="../gallery/assets/arxiv-2507.00254v3-bpsf-F4-919d277f6fa24f4c.png" alt="BP-SF F4：初始 BP 成功直接返回，失败后并行探索修改校验子" width="240">](../gallery/papers/hpca-2026-bpsf.md#f4)<br>[BP-SF F4 · 完整图与署名](../gallery/papers/hpca-2026-bpsf.md#f4) · [读法](#success-and-fallback) | 两个判定点界定初始尝试与并行补救；分支长短不表示耗时。 |
 | **返回失败，就画出了回退吗？**<br>[<img src="../gallery/assets/asplos-2026-cxlalloc-F6-ca77477ec8b188c2.png" alt="Cxlalloc F6：mCAS 匹配与不匹配返回、两线程竞争" width="240">](../gallery/papers/asplos-2026-cxlalloc.md#f6)<br>[Cxlalloc F6 · 完整图与署名](../gallery/papers/asplos-2026-cxlalloc.md#f6) · [与 BP-SF 对读](#success-and-fallback) | 区分成功／失败返回与失败之后的路径；消息顺序不是硬件周期。 |
+| **格式声明怎样呈现两类改动？**<br>[<img src="../gallery/assets/asplos-2026-rteaal-F12-c0fd6bb210c09483.png" alt="RTeAAL Sim F12：未优化、优化及 S–N 换序的完整三栏格式声明" width="240">](../gallery/papers/asplos-2026-rteaal.md#f12)<br>[F12 · p8 · 完整图与署名](../gallery/papers/asplos-2026-rteaal.md#f12) · [读法](#rteaal-format-diff) | 同名字段逐项比较取值，rank-order 单独标层次顺序；声明不是执行轨迹。 |
 | **同一逻辑树，哪些数组必须存？**<br>[<img src="../gallery/assets/asplos-2026-rteaal-F13-b7a160010e40204d.png" alt="RTeAAL Sim F13：OIM 纤维树与坐标、载荷数组对应" width="240">](../gallery/papers/asplos-2026-rteaal.md#f13)<br>[RTeAAL Sim F13 · 完整图与署名](../gallery/papers/asplos-2026-rteaal.md#f13) · [读法](#logical-tree-to-arrays) | 逻辑层次不等于指针或物理存储层级；红框只标保留数组。 |
 | **字段排列怎样接到创建步骤？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F4-4bf70ec29ee8fd84.png" alt="HMFS F4：文件与目录字段复用及字节偏移" width="240">](../gallery/papers/socc-2025-hmfs.md#f4)<br>[F4 · p5 · 来源与许可](../gallery/papers/socc-2025-hmfs.md#f4) · [与 F5 对读](#create-commit-boundary) | 布局标存放位置，编号标操作；持久化要求另核正文。 |
 | **创建文件在哪一步提交？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F5-75b2e6c621de6087.png" alt="HMFS F5：插入 Creating 元数据、更新父目录提交、转为 Normal" width="240">](../gallery/papers/socc-2025-hmfs.md#f5)<br>[HMFS F5 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f5) · [读法](#create-commit-boundary) | 操作编号标顺序，指针标引用；不是目录枚举或实测时间线。 |
@@ -895,8 +896,21 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 
 **读图边界：** 右侧展示未优化表示的全部数组，红框才是此例优化后保留项；树边不是硬件互连或实际指针，I/O 的显式坐标及部分载荷可由结构隐含，省去数组不等于删掉逻辑运算，也不能由本图推断缓存命中或运行加速。
 
-[返回缩略图](#browse-state) · [F12：格式优化规则](../gallery/papers/asplos-2026-rteaal.md#f12)
+[返回缩略图](#browse-state) · [F12：三栏格式声明对读](#rteaal-format-diff)
 
+
+<a id="rteaal-format-diff"></a>
+### 先比较声明，再看具体表示
+
+[![RTeAAL Sim F12：Unoptimized Format、Optimized Format 与 S-N Swizzled Format 的三栏声明](../gallery/assets/asplos-2026-rteaal-F12-c0fd6bb210c09483.png)](../gallery/papers/asplos-2026-rteaal.md#f12)
+
+*固定样本既有原图 · Yan Zhu、Boru Chen、Christopher W. Fletcher、Nandeeka Nayak · arXiv:2601.18140v1，20 页扩展作者稿，物理 p8；不是出版社 PDF · CC BY 4.0 · [完整署名、版本与裁切记录](../gallery/papers/asplos-2026-rteaal.md#f12) · [原文页](https://arxiv.org/pdf/2601.18140v1#page=8)*
+
+(a)→(b) 的 `rank-order` 都是 `[I, S, N, O, R]`，S／N／O／R 的 `pbits` 则由 `non-zero` 变为 `0`；(c) 将顺序列成 `[I, N, S, O, R]`，N 的 `format`、`cbits`、`pbits` 也与 (b) 不同。对比声明时保留同名字段，分别突出取值变化和层次换序，比把一切压成“优化后”更便于逐项核查。
+
+接着看[上方 F13](#logical-tree-to-arrays)的树与数组，区分格式声明和实例表示。三栏不是三个硬件阶段，`0`／`non-zero` 不是耗时或已量出的存储字节；仅凭这些字段不能断言任意输入的空间节省、访问顺序或加速比。本卡不扩写 U／C 及各字段的图外定义。
+
+[返回表示缩略图](#browse-state)
 
 <a id="create-commit-boundary"></a>
 ## 22. 写入到提交：用编号连接状态与指针变化

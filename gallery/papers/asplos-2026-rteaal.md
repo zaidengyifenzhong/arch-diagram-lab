@@ -112,6 +112,8 @@
 
 ## F12
 
+[精选：三栏格式声明对读](../../docs/design-figures.md#rteaal-format-diff) · [F13：树与数组表示](#f13)。
+
 **非实验图 · 张量格式优化对比图**
 
 ![图 12：张量格式优化对比图。原论文 RTeAAL Sim: Using Tensor Algebra to Represent and Accelerate RTL Simulation (Extended Version)，PDF 第 8 页。](../assets/asplos-2026-rteaal-F12-c0fd6bb210c09483.png)
@@ -123,6 +125,8 @@
 修改说明：Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.
 
 ## F13
+
+[F12：格式声明](#f12) · [精选：声明与实例表示对读](../../docs/design-figures.md#rteaal-format-diff)。
 
 **非实验图 · 纤维树到数组存储映射图**
 
