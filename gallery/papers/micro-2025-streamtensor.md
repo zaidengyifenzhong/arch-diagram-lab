@@ -42,6 +42,8 @@ F1(a)/(b) 先交代处理单元连接，F1(c) 再画多批数据的调度重叠�
 
 ## F3
 
+[精选：人工输入与自动生成边界](../../docs/design-figures.md#streamtensor-generation-boundary) · [F1：目标连接](#f1) · [F5：接口布局](#f5)。
+
 **非实验图 · 数据流编译器设计流程图**
 
 ![图 3：数据流编译器设计流程图。原论文 StreamTensor: Make Tensors Stream in Dataflow Accelerators for LLMs，PDF 第 3 页。](../assets/micro-2025-streamtensor-F3-868774976094d76c.png)

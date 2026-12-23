@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、99 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 44 个案例、100 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -101,6 +101,7 @@
 | **传统程序如何接上运行时？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F5-ddd4b5a650504c29.png" alt="Fix F5：POSIX/C、WASI 与 Fixpoint API 的软件边界" width="240">](../gallery/papers/eurosys-2026-fix.md#f5)<br>[Fix F5 · 完整图与署名](../gallery/papers/eurosys-2026-fix.md#f5) · [读法](#software-boundaries) | 接口层不是物理互连；函数调用示意也不是实测时间线。 |
 | **形式定义怎样落到一个可追踪的例子？**<br>[<img src="../gallery/assets/asplos-2025-fusion-F2-ba5a763eb98908aa.png" alt="Diffuse F2：IR 语法与同色数据分区、Point Tasks 对应" width="240">](../gallery/papers/asplos-2025-fusion.md#f2)<br>[F2 · p3 · 完整图与署名](../gallery/papers/asplos-2025-fusion.md#f2) · [读法](#diffuse-ir-example) | 先用语法表定义对象，再用同色子区域和任务对应解释关系；不是设备放置图。 |
 | **不同域点一定对应不同数据块吗？**<br>[<img src="../gallery/assets/asplos-2025-fusion-F3-200df24065a82b45.png" alt="Diffuse F3：分块形状、偏移及投影导致的别名分块，保留全部五面板" width="240">](../gallery/papers/asplos-2025-fusion.md#f3)<br>[F3 · p4 · 完整图与署名](../gallery/papers/asplos-2025-fusion.md#f3) · [读法](#domain-to-store) | 对照域点与 store 子区域；不同颜色不保证独立存储，投影可能让域点别名。 |
+| **工具自动生成什么，哪里仍需人工输入？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F3-868774976094d76c.png" alt="StreamTensor F3：人工与自动箭头、四类编译产物及两个后端" width="240">](../gallery/papers/micro-2025-streamtensor.md#f3)<br>[F3 · p3 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f3) · [读法](#streamtensor-generation-boundary) | 用线型图例区分人工与自动工作，产物并列不等于运行阶段串行。 |
 | **目标算子的语义和成本怎样交代？**<br>[<img src="../gallery/assets/asplos-2025-chassis-F3-eb49cea66f3cc170.png" alt="Chassis F3：算子类型、approx/link/cost 字段与目标定义" width="240">](../gallery/papers/asplos-2025-chassis.md#f3)<br>[F3 · p5 · 来源与许可](../gallery/papers/asplos-2025-chassis.md#f3) · [读法](#chassis-target-description) | 代码图把接口字段放在一起；cost 数字不能直接当作实测周期或纳秒。 |
 | **数据、引用与待执行调用怎样区分？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F1-3fe29338bdc030bc.png" alt="Fix 图 1，PDF物理第5页：先区分数据 Blob/Tree 与引用它们的 Handle，再读 Object、Ref、Thunk 和 Encode。调用及数据依赖用统一可序列化格式表达；Thunk 表示延迟计算，Strict/Shallow Encode 分别要求以求值结果的 Object/Ref 替换 Thunk。图是表示规则与示例，不是执行时间线。" width="240">](../gallery/papers/eurosys-2026-fix.md#f1)<br>[F1 · p5 · 署名与许可](../gallery/papers/eurosys-2026-fix.md#f1) · [读法](#fix-representation-vocabulary) | 用分区与形状先定义对象词汇，再读同文 F4 的递归依赖。 |
 | **调用交给谁，数据由谁保存？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F6-055dbfa5f1582b84.png" alt="Fix F6：节点边界、共享队列与存储、工作线程及网络工作者" width="240">](../gallery/papers/eurosys-2026-fix.md#f6)<br>[F6 · p7 · 署名与许可](../gallery/papers/eurosys-2026-fix.md#f6) · [读法](#fix-runtime-boundaries) | 软件节点内外分层；线程不是 CPU 核，连接不是耗时轴。 |
@@ -923,6 +924,17 @@ F6 用 Upper Layers、Concatenation Layer、PR Layer 分开层次：Type／Dest�
 **何时先用这张图：** 论文要引入新的张量／流表示时，先固定底部的 `tensor<8x8xf32>`，再沿 (a)–(c) 的编号、箭头和 `iter_map` 比较布局。右侧保持生产者 S、消费者 T 不变：`itensor(b)` 对 `itensor(b)` 可直接匹配；对 `itensor(c)` 则插入 Layout Converter。让“逻辑数据相同”和“接口布局相同”成为两个可检查的问题。
 
 **何时还需下一张：** [F6（物理 p7）](../gallery/papers/micro-2025-streamtensor.md#f6)才把分块、转为 dataflow、融合以及 pack/widen 放回编译流程；沿 Kernel 0/1 与张量类型继续追踪。F5 的数字与箭头不是硬件时钟、实测传输时长或吞吐保证，不能仅凭转换器方框估算面积与延迟。
+
+<a id="streamtensor-generation-boundary"></a>
+### 人工输入、自动产物与目标系统分开画
+
+[![StreamTensor F3：人工与自动工作边界及编译产物](../gallery/assets/micro-2025-streamtensor-F3-868774976094d76c.png)](../gallery/papers/micro-2025-streamtensor.md#f3)
+
+*固定样本既有原图 · Hanchen Ye、Deming Chen · 冻结的 MICRO 2025 作者会议排版稿，物理 p3，未断言与出版社文件字节一致 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/micro-2025-streamtensor.md#f3) · [同版原文页](https://hanchenye.com/assets/pdfs/MICRO25_StreamTensor.pdf#page=3)*
+
+要说明自动化边界，可借 F3 先给 Manual／Automated 线型图例：Application 到上方 Dataflow Kernels 的虚线是人工路径，进入绿色 StreamTensor 框的实线另表自动处理。Dataflow Compiler 向右分出 Dataflow Kernels、Layout Converters、DMAs and FIFOs、Dataflow Schedule 四类产物，再接 Hardware Compiler／Software Compiler 与各自输出；这些并列框不是应用运行的四个连续阶段，也不能把两条后端路径画成同一芯片内的通信线。
+
+对照上方 F1 的目标连接与 F5 的接口布局，本图回答“怎样生成”，而不是“数据运行时怎样走”。保留人工路径能避免将整套工作流说成全自动；箭头没有编译时间、硬件时钟或性能刻度，也不证明每种目标都能使用同一硬件实现。
 
 [返回数据流缩略图](#browse-flow)
 
