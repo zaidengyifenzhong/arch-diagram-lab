@@ -1597,6 +1597,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 18-page author proceedings PDF SHA matched. CC BY4 p1; full F7/caption, Setup/section5.1 p10 and CSF definition section2.2 p3 checked. No figure-specific third-party credit or exception identified. Four complete subplots including legends, CSF and MOps/s axes, cache percentages/distributions, ratio labels and group labels preserved; caption and adjacent F8 excluded. Twig-kv deployed read-only microbenchmark, not real-world-trace simulator. Cache percent is per-replica capacity relative to dataset; CSF is normalized redundancy, not hit rate. Uniform and zipfian/hotspot use different capacity sets and y ranges. Hotspot80%reads/20%objects; selective redundancy at33.3% may benefit throughput, not monotonic universal CSF-performance causality. Supplemental outside fixed100."
+    },
+    {
+      "id": "sosp-2026-xtra-f1",
+      "source_id": "sosp-2026-xtra",
+      "figure": "F1",
+      "physical_page": 4,
+      "asset": "assets/sosp-2026-xtra-F1.png",
+      "sha256": "4d4620f20650497415504a039011f91ad088ba536fd5c7532cd9ff2de4615c43",
+      "width": 1488,
+      "height": 636,
+      "crop_box_pdf_points": [
+        52,
+        70,
+        300,
+        176
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 17-page author proceedings PDF SHA matched. CC BY4 p1; full F1/caption and section2.2 pp3–4 plus setup section5.1 p10 checked. No figure-specific third-party credit or exception identified. Both panels including common legend, all axes/units/ticks and panel labels retained; caption and adjacent F2 excluded. Tigon motivating experiment only, not XTRA performance evaluation. Dataset scan uses10 keys/transaction; transaction length scan fixes10M keys; Zipf theta0.7 and200MB HCC. Eight-VM emulated pod on real CXL2 device, not physical8-host CXL3 measurement. Left linear throughput Ktxn/s with different ranges; right logarithmic P99 latency microseconds. P99 is not CDF; throughput inverse not request latency. Supplemental outside fixed100."
     }
   ],
   "sources": {

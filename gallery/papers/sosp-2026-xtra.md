@@ -18,6 +18,8 @@
 
 实验原图：[F8：固定 HCC 容量下的 S/M/L 数据集比较](../../docs/experimental-figures.md#xtra-f8)，区别于 F9 固定 M 规模后扫描负载特征；吞吐与 P50/P99 分别读轴。
 
+动机原图：[F1：Tigon 吞吐／P99 的两种扫描](../../docs/experimental-figures.md#xtra-f1) → [F2：命中与停顿统计](../../docs/experimental-figures.md#xtra-f2)。F1 不含 XTRA 曲线，每事务访问键数不等于并发数。
+
 ## F3
 
 **非实验图 · 同步元数据与应用数据分离架构图**

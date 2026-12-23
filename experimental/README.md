@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、84 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、85 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1062,3 +1062,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![LDC F7：均匀、Zipf与热点只读负载的CSF及吞吐完整四子图](assets/eurosys-2026-ldc-F7.png)
 
 [原文物理 p10／印刷 p1390](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=10) · [读法](../docs/experimental-figures.md#ldc-f7)。修改：432 dpi 完整裁切，保留四子图、全部图例、坐标、单位、组名及倍数标注，排除图注和相邻 F8；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
+
+
+<a id="xtra-f1"></a>
+## XTRA F1：Tigon 的数据规模与事务长度动机实验
+
+署名：Zhijun Yang、Yu Hua、Ming Zhang、Menglei Chen、Xumin Chen、Aoyang Tong。*XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod*，DOI 10.1145/3830418.3843888。[17 页精确作者会议排版稿](https://github.com/cszjyang/cszjyang.github.io/blob/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf)，Git blob `aa0c709a68468b07bcfb868ceaa3f4b4046976f0`，源 SHA-256 `40b34fa1dd59b318df3de14a9dc97e355f928618b9fcc96b3a5a7325d89b5ddb`；样本外补充。
+
+物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；核对 p4 F1、图注、§2.2（p3–4）及 p10 §5.1，未见本图第三方信用或许可例外。评估 Tigon 不等于复制其论文图片。无作者背书含义。
+
+![XTRA F1：Tigon两种扫描的吞吐与P99双轴完整图](assets/sosp-2026-xtra-F1.png)
+
+[原文物理 p4／印刷 p272](https://raw.githubusercontent.com/cszjyang/cszjyang.github.io/0e6058eb31c7321ad89b619a6b7bc3ff02622b8f/publications/2026/xtra/SOSP26-XTRA-paper.pdf#page=4) · [读法](../docs/experimental-figures.md#xtra-f1)。修改：432 dpi 完整双面板裁切，保留共享图例、左右轴、单位、全部刻度与面板名，排除图注及相邻 F2；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
