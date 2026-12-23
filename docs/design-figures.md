@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、106 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 45 个案例、107 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -107,6 +107,7 @@
 | **工具自动生成什么，哪里仍需人工输入？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F3-868774976094d76c.png" alt="StreamTensor F3：人工与自动箭头、四类编译产物及两个后端" width="240">](../gallery/papers/micro-2025-streamtensor.md#f3)<br>[F3 · p3 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f3) · [读法](#streamtensor-generation-boundary) | 用线型图例区分人工与自动工作，产物并列不等于运行阶段串行。 |
 | **整块动作拆成分块后，怎样保持配对？**<br>[<img src="../gallery/assets/asplos-2025-pccheck-F7-6ac4f47529c334b4.png" alt="PCcheck F7：GPU、DRAM、SSD 三行中的分块 C 与 P 以双下标配对" width="240">](../gallery/papers/asplos-2025-pccheck.md#f7)<br>[F7 · p5 · 完整图与署名](../gallery/papers/asplos-2025-pccheck.md#f7) · [读法](#pccheck-chunk-overlap) | 层级行定位资源，同一双下标追踪分块；重叠示意不提供测量时间。 |
 | **并发版本怎样贯穿不同存储层？**<br>[<img src="../gallery/assets/asplos-2025-pccheck-F5-a4b4fd793119eecf.png" alt="PCcheck F5：检查点颜色跨 GPU、DRAM 与 SSD/PMEM，CPU 管理角色另列" width="240">](../gallery/papers/asplos-2025-pccheck.md#f5)<br>[F5 · p4 · 完整图与署名](../gallery/papers/asplos-2025-pccheck.md#f5) · [读法](#pccheck-version-placement) | 颜色标版本归属，外框标存放层级；位置与连线不能替代一致性证明。 |
+| **主流程之外，候选改进回路放在哪里？**<br>[<img src="../gallery/assets/asplos-2025-chassis-F1-e7b88dea69c3ccdb.png" alt="Chassis F1：FPCore 到 C 的主路径与 Variants 周围的改进回路" width="240">](../gallery/papers/asplos-2025-chassis.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/asplos-2025-chassis.md#f1) · [读法](#chassis-candidate-loop) | 共用一个候选集合连接主路径与回路；回箭头不表示目标硬件反馈或固定迭代次数。 |
 | **目标算子的语义和成本怎样交代？**<br>[<img src="../gallery/assets/asplos-2025-chassis-F3-eb49cea66f3cc170.png" alt="Chassis F3：算子类型、approx/link/cost 字段与目标定义" width="240">](../gallery/papers/asplos-2025-chassis.md#f3)<br>[F3 · p5 · 来源与许可](../gallery/papers/asplos-2025-chassis.md#f3) · [读法](#chassis-target-description) | 代码图把接口字段放在一起；cost 数字不能直接当作实测周期或纳秒。 |
 | **数据、引用与待执行调用怎样区分？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F1-3fe29338bdc030bc.png" alt="Fix 图 1，PDF物理第5页：先区分数据 Blob/Tree 与引用它们的 Handle，再读 Object、Ref、Thunk 和 Encode。调用及数据依赖用统一可序列化格式表达；Thunk 表示延迟计算，Strict/Shallow Encode 分别要求以求值结果的 Object/Ref 替换 Thunk。图是表示规则与示例，不是执行时间线。" width="240">](../gallery/papers/eurosys-2026-fix.md#f1)<br>[F1 · p5 · 署名与许可](../gallery/papers/eurosys-2026-fix.md#f1) · [读法](#fix-representation-vocabulary) | 用分区与形状先定义对象词汇，再读同文 F4 的递归依赖。 |
 | **调用交给谁，数据由谁保存？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F6-055dbfa5f1582b84.png" alt="Fix F6：节点边界、共享队列与存储、工作线程及网络工作者" width="240">](../gallery/papers/eurosys-2026-fix.md#f6)<br>[F6 · p7 · 署名与许可](../gallery/papers/eurosys-2026-fix.md#f6) · [读法](#fix-runtime-boundaries) | 软件节点内外分层；线程不是 CPU 核，连接不是耗时轴。 |
@@ -1214,6 +1215,17 @@ F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与�
 论文需要说明编译器接受什么目标信息时，可以用这种短代码图：`binary32` 标类型，`#:approx` 给出表达式，`#:link` 指明链接项，`#:cost` 单列数值，下面的 `define-target avx` 再列目标配置。这样不会让“算什么”“接到哪里”“如何描述成本”挤在同一条箭头上；图中 4.0／10.0 没有周期或纳秒单位，不能当作硬件实测时间或完整程序加速比。
 
 [同文 F1 编译流程原图](../gallery/papers/asplos-2025-chassis.md#f1)展示 FPCore 经 Sample、Variants、Regimes 到 C 的路径；F3 是目标描述实例，不能把其每个字段想象成 F1 中一个独立硬件模块。
+
+<a id="chassis-candidate-loop"></a>
+### 主路径与候选改进回路：围绕同一个中间集合画
+
+[![Chassis F1：Sample、Variants、Regimes 与 Heuristics／ISel／Evaluate 回路](../gallery/assets/asplos-2025-chassis-F1-e7b88dea69c3ccdb.png)](../gallery/papers/asplos-2025-chassis.md#f1)
+
+*固定样本既有原图 · Brett Saiki 等 · 精确 arXiv:2410.14025v3，14 页作者稿，物理 p3，非出版社 PDF · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/asplos-2025-chassis.md#f1) · [同版原文页](https://arxiv.org/pdf/2410.14025v3#page=3)*
+
+先沿上排 FPCore → Sample → Variants → Regimes → C 找输入与输出，再沿下排 Variants → Heuristics → ISel / = → Evaluate → Variants 找回路。文件形状标输入／输出，中间圆柱形 Variants 是两条路径共用的节点；它不是必须再复制一遍的处理阶段，也不能仅凭圆柱形认定为物理数据库或存储设备。
+
+当方法既要交代最终产物，又要解释中间候选如何反复改进，可把主路径与回路分开放置，并保留共同节点及回箭头的明确终点。这里看得见流程连接，但看不出循环次数、停止条件、每阶段耗时或生成 C 的运行速度；图内 Evaluate 也不能单凭名字认作硬件实测。接看 [F3 目标描述](../gallery/papers/asplos-2025-chassis.md#f3)，可区分工具流程与目标算子的字段；二者均不应读成芯片布线。
 
 [返回缩略图](#browse-software)
 

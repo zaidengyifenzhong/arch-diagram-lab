@@ -14,6 +14,8 @@
 
 ## F1
 
+[精选：主路径与候选改进回路](../../docs/design-figures.md#chassis-candidate-loop) · [F3：目标算子描述](#f3)。
+
 **非实验图 · 目标感知数值编译流程图**
 
 ![图 1：目标感知数值编译流程图。原论文 Target-Aware Implementation of Real Expressions，PDF 第 3 页。](../assets/asplos-2025-chassis-F1-e7b88dea69c3ccdb.png)
