@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、82 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 12 篇、83 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1038,3 +1038,15 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![PIPM F14：50ns与100ns链路延迟下相对Native CXL-DSM的IPC](assets/asplos-2026-pipm-F14.png)
 
 [原文物理 p11](https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=11) · [读法](../docs/experimental-figures.md#pipm-f14)。修改：432 dpi 完整裁切，保留两条件图例、全部工作负载和 Avg.、归一化纵轴，排除图注、正文及相邻 F15；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
+
+
+<a id="crest-f2"></a>
+## CREST F2：两种负载的争用动机实验
+
+署名：Qihan Kang、Mi Zhang、Patrick P. C. Lee、Yongkang Hu。*CREST: High-Performance Contention Resolution for Disaggregated Transactions*，DOI 10.1145/3779212.3790148。[18 个物理页的精确作者会议稿（含 ACM 封面）](https://github.com/millyz/millyz.github.io/blob/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf)，Git blob `58431c04f1616ff0ef59373d12551f7a9ad89be0`，源 SHA-256 `8959c95983881113fa914d9ef6afae5b50ad462b15b307d323b755578dd5eb03`；样本外补充。
+
+物理 p2 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；核对 p4／印刷 p513 F2、图注及 §2.3，未见本图第三方信用或许可例外。对比既有系统不等于转载其图片。无作者背书含义。
+
+![CREST F2：FORD和Motor在TPC-C与SmallBank争用扫描下的吞吐](assets/asplos-2026-crest-F2.png)
+
+[原文物理 p4／印刷 p513](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=4) · [读法](../docs/experimental-figures.md#crest-f2)。修改：432 dpi 完整双面板裁切，保留各自图例、全部轴与刻度、面板名，排除图注及相邻 F3；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。

@@ -1559,6 +1559,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 16-page author proceedings PDF SHA matched; p1 CC BY4, p11 F14/caption/section5.4.1 and p9 section5.1/Table2 checked. No figure-specific third-party credit or exception identified. Complete two-condition legend, all workload labels and Avg., normalized Speedup axis retained; caption, adjacent F15 and prose excluded. Cycle-level trace-driven simulation, not measured switch latency or hardware speedup. Link latency per direction 50/100ns, IPC relative to Native CXL-DSM, not absolute IPC nor end-to-end request latency. Larger normalized benefit cannot establish that the higher-latency system is absolutely faster. Distinct from F15 bandwidth and F16 remapping-cache capacity. Supplemental outside fixed100; genuine F14, not former erroneous F12 record identifier."
+    },
+    {
+      "id": "asplos-2026-crest-f2",
+      "source_id": "asplos-2026-crest",
+      "figure": "F2",
+      "physical_page": 4,
+      "asset": "assets/asplos-2026-crest-F2.png",
+      "sha256": "3f997277187a5bf02cdf908d329e3c419d91938cad9fcffd1c85db714bc168ac",
+      "width": 1482,
+      "height": 534,
+      "crop_box_pdf_points": [
+        54,
+        70,
+        301,
+        159
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 18-physical-page author proceedings PDF including ACM cover SHA matched. CC BY4 p2; full F2 and section2.3 p4/printed513 checked. No figure-specific third-party credit or exception identified; evaluation of prior systems is not reuse of their images. Both panels, per-panel legends/axes/scales and panel labels retained; caption and adjacent F3 excluded. Prototype motivating measurements of FORD/Motor only, no CREST curve. Two compute nodes with60 coordinators each and two memory nodes. TPC-C warehouses80 to20 versus SmallBank Zipf theta0.1 to1.22 are distinct contention controls. Axes in100KOPS, different y ranges; no cross-panel visual-height comparison or latency inference. No inference about undefined error marks. Supplemental outside fixed100."
     }
   ],
   "sources": {

@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本页直接展示 **82 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本页直接展示 **83 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -50,6 +50,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **同样提高争用，为何两面板横轴方向不同？**<br>[<img src="../experimental/assets/asplos-2026-crest-F2.png" alt="CREST F2：仓库数递减和Zipf偏斜递增，分别报告FORD/Motor吞吐" width="260">](../experimental/assets/asplos-2026-crest-F2.png)<br>[读法](#crest-f2) · [署名](../experimental/README.md#crest-f2) | 分面保留各负载的控制变量、方向和刻度；动机实验没有 CREST 曲线。 |
 | **链路更慢，相对收益更大，是否代表绝对性能更好？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F14.png" alt="PIPM F14：50ns和100ns单向链路延迟的归一化IPC收益" width="260">](../experimental/assets/asplos-2026-pipm-F14.png)<br>[读法](#pipm-f14) · [署名](../experimental/README.md#pipm-f14) | 按负载配对参数条件；保留 Native CXL-DSM 基线，不用相对收益代替绝对 IPC。 |
 | **数据变大，缓存也跟着变大了吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F12.png" alt="LDC F12：保持每副本33.3%缓存占比时的数据规模与吞吐" width="260">](../experimental/assets/eurosys-2026-ldc-F12.png)<br>[读法](#ldc-f12) · [署名](../experimental/README.md#ldc-f12) | 绝对吞吐配组内收益倍数；固定占比不等于固定容量。 |
 | **训练提高，测试也同样提高吗？**<br>[<img src="../experimental/assets/todaes-2026-redon-F7.png" alt="ReDON F7：四种读出公式的训练与测试准确率，纵轴从50%起" width="260">](../experimental/assets/todaes-2026-redon-F7.png)<br>[读法](#redon-f7) · [署名](../experimental/README.md#redon-f7) | 分开训练与测试样本；截断轴的柱长不能用于算倍数。 |
@@ -219,6 +220,7 @@
 | 同一配置在训练集与测试集上的结果 | 并列分组柱保留样本身份与实际数值，不堆叠；截断轴需直接标明范围 | [ReDON F7：读出公式与泛化差距](#redon-f7) |
 | 扩大数据集但保持资源占比 | 按规模分组画绝对量，并就地标明资源也同比增大；组内相对基线不等于跨规模加速 | [LDC F12：固定缓存占比](#ldc-f12) |
 | 硬件延迟参数改变后的相对收益 | 按负载配对柱，图例标清参数单位，纵轴写出归一基线；更高倍数不能代替绝对性能比较 | [PIPM F14：单向链路延迟](#pipm-f14) |
+| 不同负载通过不同变量提高争用 | 分面并逐面板保留原变量与方向；不要合成一个通用争用横轴，也不按不同范围的曲线高度跨面板排名 | [CREST F2：既有系统动机实验](#crest-f2) |
 | 固定资源下扩大工作集 | 分组显示规模与系统，容量和数据量分别标明；多指标保留各自单位、刻度及断轴 | [XTRA F8：固定 HCC、扩大数据集](#xtra-f8) |
 | 最多资源是否得到最高结果 | 画完整扫描曲线，不只给终点或最大值；横轴是配置而非时间，回落不单独证明原因 | [CREST F11：峰值与终点](#crest-f11) |
 | 扫描后只保留每项最优结果 | 分组柱必须标明选取规则；要比较达到峰值所需资源，另画扫描曲线，不能将最优柱当固定配置结果 | [HMFS F7：峰值聚合吞吐](#hmfs-f7) · [F8：单客户端平均时延](#hmfs-f8) |
@@ -1716,6 +1718,23 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 §5.1 使用周期级、trace 驱动的定时模拟器；真实硬件用于采集指令与访存 trace，不意味着本图测了实体 CXL switch。Table 2 的缩小配置为四主机、每主机四核，默认链路 50 ns、每方向有效带宽 5 GB/s。Native 基线不支持迁移数据到主机本地内存。§5.4.1 将相对收益增加解释为本地访问更有利；图本身没有单独分离所有机制贡献或给出重复运行不确定性。
 
 同页 [F15](#pipm-f15) 改变链路带宽，下一页 [F16](#pipm-f16) 改变本地重映射缓存容量且归一到无限容量参照。三张图不能合并成同一基线的参数曲线；[F12](#pipm-f12) 则另报相对原基线总执行周期的跨主机停顿占比。
+
+<a id="crest-f2"></a>
+## 原图卡：争用方向一致，不代表两个横轴是同一个量
+
+**可直接看原图** · [返回选图索引](#choose-by-data)
+
+[![CREST F2：完整TPC-C和SmallBank动机实验双面板](../experimental/assets/asplos-2026-crest-F2.png)](../experimental/assets/asplos-2026-crest-F2.png)
+
+**F2，18 个物理页的作者会议稿（含封面），物理 p4／印刷 p513，样本外。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#crest-f2) · [图注与 §2.3](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=4)。
+
+(a) TPC-C 的横轴是仓库数，**80→20 递减**；(b) SmallBank 是 Zipfian constant θ，**0.1→1.22 递增**。正文分别用减少仓库、增加账户访问偏斜来提高争用，不能把相同横向位置视为两种负载的相同争用强度。两条曲线是 FORD、Motor，**没有 CREST**。
+
+纵轴标 **Thpt (100 KOPS)**：一个刻度单位为每秒十万操作；图注以 KOPS 描述吞吐，不能漏读轴上的 100 倍尺度。(a) 范围到 4，(b) 到 30，不能直接比较视觉高度。正文以约 400 KOPS 描述 TPC-C 低争用吞吐，不能将纵轴的 4 读成 4 KOPS。
+
+**数据 → 画法：** 不同工作负载通过不同自变量表达同一研究问题时，分面并保留原变量、方向与单位，而不是强行画成共用横轴。§2.3 配置为两个计算节点、每节点 60 个协调者及两个内存节点，是既有系统的原型动机实验；吞吐下降不单独证明下降全由某一种冲突造成，也不能取倒数当作单笔事务延迟。图未提供重复运行的不确定性定义，不据曲线形状断言统计显著。
+
+接着看同页 [F3：中止率与假中止比例](#crest-f3)、下一页 [F4：Motor 阶段耗时](#crest-f4)，分别核对原因与时间口径；这些都不是 CREST 改进后的验证。[F16](#crest-f16) 才把 CREST 纳入另一组争用评估，不能跨图直接把吞吐差当作同配置的改进幅度。
 
 <a id="source-only-cases"></a>
 ## 仅链接原文的七类练习

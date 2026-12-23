@@ -16,6 +16,8 @@
 
 实验原图：[F11：协调者扫描中的峰值与终点](../../docs/experimental-figures.md#crest-f11)，可连读同页 F12／F13 的时延指标；吞吐曲线不能代替尾时延曲线。
 
+动机实验原图：[F2：FORD／Motor 的吞吐与争用](../../docs/experimental-figures.md#crest-f2) → [F3：中止率](../../docs/experimental-figures.md#crest-f3)／[F4：阶段耗时](../../docs/experimental-figures.md#crest-f4)。F2 没有 CREST 曲线，两种负载各有自己的争用变量与纵轴范围。
+
 ## F1
 
 **非实验图 · 资源分工与同一事务的跨边界操作**
