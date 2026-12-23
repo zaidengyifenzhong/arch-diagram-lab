@@ -26,6 +26,8 @@
 
 ## F2
 
+[精选：跨区域编号与布局](../../docs/design-figures.md#allocator-layout-labels) · [F4：管理状态与转换条件](#f4)。
+
 **非实验图 · 共享堆内存布局图**
 
 ![图 2：共享堆内存布局图。原论文 Cxlalloc: Safe and Efficient Memory Allocation for a CXL Pod，PDF 第 4 页。](../assets/asplos-2026-cxlalloc-F2-54aca3dc2225a853.png)
@@ -49,6 +51,8 @@
 修改说明：Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.
 
 ## F4
+
+[F2：共享堆布局](#f2) · [布局与状态对读](../../docs/design-figures.md#allocator-layout-labels)。
 
 **非实验图 · 小对象堆 slab 状态转换图**
 

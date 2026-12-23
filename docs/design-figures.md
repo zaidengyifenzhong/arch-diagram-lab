@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、123 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、124 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -143,6 +143,7 @@
 | **开篇怎样让旧路径与新路径可比？**<br>[<img src="../gallery/assets/arxiv-2508.02007v2-revelator-F1-73854cf4cb16f63f.png" alt="Revelator F1：同一虚拟地址入口，传统转换与预测地址提前取数的示意对照" width="240">](../gallery/papers/isca-2026-revelator.md#f1)<br>[F1 · p3 · 署名与 CC0 1.0](../gallery/papers/isca-2026-revelator.md#f1) · [读法](#same-input-new-path) | 保留共同阶段名，只突出新增预测支路；Saved Cycles 不是实测值。 |
 | **队列何时停止等待、送往下一阶段？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F7-c03ba56f285289d9.png" alt="NetSparse F7：拼接队列、到期时间队列与满队列或到期放行条件" width="240">](../gallery/papers/micro-2025-netsparse.md#f7)<br>[F7 · p7 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f7) · [与系统边界对读](#nic-boundaries) | 分开画请求存放位置与到期记录，再把放行条件写在出口；不是拥塞测量图。 |
 | **目录枚举怎样重叠请求与读取？**<br>[<img src="../gallery/assets/socc-2025-hmfs-F6-3b57a34746c5213a.png" alt="HMFS F6：五种配置的请求、PM 与 DRAM 读取时序" width="240">](../gallery/papers/socc-2025-hmfs.md#f6)<br>[HMFS F6 · 完整图与署名](../gallery/papers/socc-2025-hmfs.md#f6) · [读法](#directory-listing-timeline) | 同文 F3 定位资源，F6 展开时序；横轴没有实测刻度。 |
+| **描述符与数据怎样跨区域对应？**<br>[<img src="../gallery/assets/asplos-2026-cxlalloc-F2-54aca3dc2225a853.png" alt="Cxlalloc F2：HWcc、SWcc 与 App Memory 的分区和重复编号" width="240">](../gallery/papers/asplos-2026-cxlalloc.md#f2)<br>[F2 · p4 · 完整图与署名](../gallery/papers/asplos-2026-cxlalloc.md#f2) · [读法](#allocator-layout-labels) | 用区域框、括号与相同编号表达对应，不用时序箭头串起静态布局。 |
 | **slab 满了以后还归谁管？**<br>[<img src="../gallery/assets/asplos-2026-cxlalloc-F4-65ce4d6ec2841890.png" alt="Cxlalloc F4：TL sized 按 full 与 remote 条件进入 Detached 或 Disowned" width="240">](../gallery/papers/asplos-2026-cxlalloc.md#f4)<br>[Cxlalloc F4 · 完整图与署名](../gallery/papers/asplos-2026-cxlalloc.md#f4) · [读法](#allocator-lifecycle) | 状态框描述管理状态，边标签同时写触发操作和条件；不是物理搬运路线。 |
 | **初始尝试失败后，进入哪一批并行补救？**<br>[<img src="../gallery/assets/arxiv-2507.00254v3-bpsf-F4-919d277f6fa24f4c.png" alt="BP-SF F4：初始 BP 成功直接返回，失败后并行探索修改校验子" width="240">](../gallery/papers/hpca-2026-bpsf.md#f4)<br>[BP-SF F4 · 完整图与署名](../gallery/papers/hpca-2026-bpsf.md#f4) · [读法](#success-and-fallback) | 两个判定点界定初始尝试与并行补救；分支长短不表示耗时。 |
 | **返回失败，就画出了回退吗？**<br>[<img src="../gallery/assets/asplos-2026-cxlalloc-F6-ca77477ec8b188c2.png" alt="Cxlalloc F6：mCAS 匹配与不匹配返回、两线程竞争" width="240">](../gallery/papers/asplos-2026-cxlalloc.md#f6)<br>[Cxlalloc F6 · 完整图与署名](../gallery/papers/asplos-2026-cxlalloc.md#f6) · [与 BP-SF 对读](#success-and-fallback) | 区分成功／失败返回与失败之后的路径；消息顺序不是硬件周期。 |
@@ -806,6 +807,19 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 **读图边界：** 这是小对象堆中一个 slab（含多个可分配块）的管理生命周期，不是每个对象的完整执行轨迹、物理内存拓扑或实测时延；边长、颜色和布局都不能用来比较性能。与[协议消息泳道](#protocol)对照时，先区分状态转换条件和参与者之间的消息顺序。
 
 [返回缩略图](#browse-state)
+
+<a id="allocator-layout-labels"></a>
+### 同一组编号跨区域出现：布局先于状态
+
+[![Cxlalloc F2：HWcc Memory、SWcc Memory 与 App Memory 中的描述符和数据分区](../gallery/assets/asplos-2026-cxlalloc-F2-54aca3dc2225a853.png)](../gallery/papers/asplos-2026-cxlalloc.md#f2)
+
+*固定样本既有原图 · Newton Ni、Yan Sun、Zhiting Zhu、Emmett Witchel · 冻结的 ASPLOS 2026 作者排版稿，物理 p4；不声明与出版社文件字节相同 · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/asplos-2026-cxlalloc.md#f2) · [原文页](https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf#page=4)*
+
+图内三层分别标为 HWcc Memory、SWcc Memory、App Memory。上两层的 Small／Large 区用括号区分 Global 或 Local 与 Desc；S0–S4、L0–L3 在描述符区及下方数据区重复出现，Huge 区也可追踪 H0–H2。下层再以 Small Data／Large Data／Huge Data 括号标明分组，SWcc 的 Local 区另有 Ta、Tb。
+
+需要同时交代“记录放在哪里”和“记录对应哪类数据”时，可借这种分层框、范围括号和重复编号，让读者跨区定位；再用[同文 F4](#allocator-lifecycle)另画管理状态及转换条件。F2 没有时间轴或访问箭头，横向排列不是请求顺序，重复编号也不独自证明指针编码、对象搬移或数据复制；图中块宽、灰区和间距不能直接量出真实地址、容量或性能。本卡只解释图内可见组织，不补写 Ta／Tb 或一致性机制的图外定义。
+
+[返回状态与表示缩略图](#browse-state)
 
 <a id="target-vs-scheduling"></a>
 ## 18. 目标时序与宿主调度：同叫线程，别共用时间轴
