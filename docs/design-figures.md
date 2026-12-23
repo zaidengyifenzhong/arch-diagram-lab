@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 52 个案例、120 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 53 个案例、121 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -19,6 +19,7 @@
 | 目标硬件的组件与互连 | 生成模拟器与 RTL 的工具流程 |
 |---|---|
 | [<img src="../gallery/assets/micro-2025-quartz-F3-970b96e1e742e25f.png" alt="Quartz F3：chiplet 内的 tile 与互连，局部展开 PE、Router 和 Scratchpad" width="240">](../gallery/papers/micro-2025-quartz.md#f3)<br>[Quartz F3 · p4 · 来源与许可](../gallery/papers/micro-2025-quartz.md#f3) · [读法](#hardware-vs-tool) | [<img src="../gallery/assets/isca-2025-assassyn-F3-4c249b7e781d32ba.png" alt="Assassyn F3：语言前端经编译与改写生成模拟器和 RTL 两种后端" width="240">](../gallery/papers/isca-2025-assassyn.md#f3)<br>[Assassyn F3 · p3 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f3) · [已有完整图与读法](#simulator-vs-rtl) |
+| **软件选择、硬件阵列与单元放大怎样同图分层？**<br>[<img src="../gallery/assets/dac-2026-zkflex-F4-45f3915265ca78ec.png" alt="ZK-Flex F4：CPU 软件优化器、ASIC 阵列与 TCore 局部架构" width="240">](../gallery/papers/dac-2026-zkflex.md#f4)<br>[F4 · p3 · 完整图与署名](../gallery/papers/dac-2026-zkflex.md#f4) · [读法](#zkflex-software-array-core) | 虚线划软硬件域，图例区分计算、存储和路由；放大箭头与编译产物流向分开读。 |
 | **计算芯粒怎样接到 I/O die？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F1-d575c7e9879a13b4.png" alt="DICE PHY F1：四个 CCD 经 PHY 连接 IOD，区分芯粒内缓存与内存控制器" width="240">](../gallery/papers/isca-2026-dicephy.md#f1)<br>[F1 · p1 · 来源与许可](../gallery/papers/isca-2026-dicephy.md#f1) · [边界与数据通路对读](#chiplet-boundaries) | 先看组件归属，再从 F4 看数据与反馈；不是模拟器宿主结构。 |
 | **同一流水线，事件与 RTL 如何对应？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F2-f8f1595bc593dab5.png" alt="Assassyn F2：目标流水线、FIFO 数据握手、事件模型、RTL 与周期轨迹" width="240">](../gallery/papers/isca-2025-assassyn.md#f2)<br>[F2 · p3 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f2) · [与 F3 对读](#simulator-vs-rtl) | F2 对齐目标流水线的不同表达；上方同文 F3 才画工具怎样生成两种后端。 |
 | **Tile 内部怎样接到存储与网络？**<br>[<img src="../gallery/assets/micro-2025-quartz-F7-0233a726699a8692.png" alt="Quartz F7：SRAM、合并器、PE 内两类任务结构和 Router 的连接" width="240">](../gallery/papers/micro-2025-quartz.md#f7)<br>[F7 · p7 · 完整图与署名](../gallery/papers/micro-2025-quartz.md#f7) · [与总览对读](#hardware-vs-tool) | F3 给层级位置，F7 放大内部连接；框的大小不是物理面积。 |
@@ -1568,3 +1569,16 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 需要跨多个硬件层级讲结构时，可用对象名称和虚线范围保持“这一层展开的是上一层哪里”，让实际连接与放大引线采用不同形式。这里不把从左到右的排布读成一次访存的时间顺序，也不把虚线读成数据链路；阵列点数、Bank 框数和器件符号不能当作容量、尺寸、制程版图或电气参数。图只支持结构层级的识别，不证明访问时延、扰动效应或防护能力。本例属于既有“缓存、地址转换与 DRAM 系统”对象，新增的是该论文的精选入口。
 
 [返回硬件资源缩略图](#browse-structure)
+
+<a id="zkflex-software-array-core"></a>
+## 53. 协同架构：软件流程、硬件阵列与局部构件分层
+
+[![ZK-Flex F4：SW Optimizer、Hardware Accelerator 与 TCore Architecture 三层表示](../gallery/assets/dac-2026-zkflex-F4-45f3915265ca78ec.png)](../gallery/papers/dac-2026-zkflex.md#f4)
+
+*固定样本既有原图 · Adiwena Putra、Cuong Manh Duong、Anh Quang Pham、Joo-Young Kim · 精确 arXiv:2606.03046v1，2026-06-02，物理 p3；不声称与 DAC 2026 出版社 PDF 字节一致 · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/dac-2026-zkflex.md#f4) · [原文页](https://arxiv.org/pdf/2606.03046v1#page=3)*
+
+左侧明确写 SW Optimizer (CPU)，流程框接入 Instruction Generator (Compiler)，竖直虚线将其与 Hardware Accelerator (ASIC) 分开。中间阵列上方是 Global Controller，下方是 HBM Controller 与 External Memory；图例分别标 TC、Ruche Routers 和 On-chip Mem.。蓝色粗箭头接到右侧 TCore Architecture，右侧另列三类 PE、Hierarchical Adder Trees、TCore Controller 与 Shared Memory。
+
+当一张图必须同时交代工具和目标硬件时，可先用域标签和边界分开 CPU 软件，再保留阵列图例，最后用局部展开呈现核心组成。这里的编译器输出方向、阵列内部连接与 TCore 放大不是同一类关系；不能把全部框按左右顺序串成芯片流水级。Estimator／Selector 是软件侧框名，不是实测数据点；图中的存储容量和构件标记也不能单独证明利用率、执行时间或性能收益。本例仅读架构表示与边界，不据图讨论密码算法的安全性。它属于既有“专用加速器与可重构/存内计算平台”对象。
+
+[返回硬件与工具缩略图](#browse-hardware-tool)
