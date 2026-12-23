@@ -79,7 +79,6 @@ F1 比较三种范式，F2 才展开一次工具流程：从 Input Layout 经候
 
 接 [F2 整体工具流程](../gallery/papers/dac-2026-hypas.md#f2) 定位这部分职责，再分别看 [F5 工具运行时间](experimental-cost.md#hypas-f5)与 [F6 结果质量评分](experimental-cost.md#hypas-f6)；模型结构、优化结果和工具代价需要不同证据。
 
-<a id="tally-kernel-transform"></a>
 <a id="41-执行改写共享原始对象并列两种变换"></a><!-- legacy heading -->
 ## 41. 执行改写：共享原始对象，并列两种变换
 
@@ -90,6 +89,8 @@ F1 比较三种范式，F2 才展开一次工具流程：从 Input Layout 经候
 *固定样本既有原图 · Wei Zhao、Anand Jayarajan、Gennady Pekhimenko · 精确 arXiv:2410.07381v3，2025-02-28 会议排版作者稿，物理 p3 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/asplos-2025-tally.md#f1) · [同版原文页](https://arxiv.org/pdf/2410.07381v3#page=3)*
 
 先按图中嵌套边界认 Kernel、Thread Block、Warp，再看标为 32 Threads 的局部展开；gridDim、blockDim、blockIdx、threadIdx 标在对应层级。虚线把 B 与 W 的局部展开接回父对象，并非数据通信或执行先后。介绍执行变换前，可先用这种嵌套与放大画法定义“改的是哪一级对象”，再看下方 F3 的 block 切分与 worker 队列。F1 没有画 SM 分配、同时驻留数量或时钟，不能将矩形位置当作芯片布局，亦不能由图中块数推算占用率。
+
+<a id="tally-kernel-transform"></a>
 
 [![Tally F3：同一 kernel 的 slicing、preemption 与同步／返回指令改写](../gallery/assets/asplos-2025-tally-F3-af27362904bcfa39.png)](../gallery/papers/asplos-2025-tally.md#f3)
 

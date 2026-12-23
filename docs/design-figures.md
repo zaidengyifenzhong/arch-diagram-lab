@@ -696,14 +696,14 @@
 <a id="目标电路模型前向计算与梯度回传分层表达"></a>
 [目标电路模型前向计算与梯度回传分层表达](design-specialized.md#目标电路模型前向计算与梯度回传分层表达)
 
-<a id="tally-kernel-transform"></a>
-[tally-kernel-transform](design-specialized.md#tally-kernel-transform)
-
 <a id="41-执行改写共享原始对象并列两种变换"></a>
 [41-执行改写共享原始对象并列两种变换](design-specialized.md#41-执行改写共享原始对象并列两种变换)
 
 <a id="tally-thread-hierarchy"></a>
 [tally-thread-hierarchy](design-specialized.md#tally-thread-hierarchy)
+
+<a id="tally-kernel-transform"></a>
+[tally-kernel-transform](design-specialized.md#tally-kernel-transform)
 
 <a id="tally-scheduling-conditions"></a>
 [tally-scheduling-conditions](design-specialized.md#tally-scheduling-conditions)

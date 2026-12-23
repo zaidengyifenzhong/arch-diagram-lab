@@ -30,6 +30,8 @@
 
 ## F3
 
+[精选读法：同一 kernel 的两种执行改写](../../docs/design-specialized.md#tally-kernel-transform) · [线程层级 F1](#f1) · [调度条件 F4](#f4)。
+
 **非实验图 · 内核切分与抢占变换图**
 
 ![图 3：内核切分与抢占变换图。原论文 Tally: Non-Intrusive Performance Isolation for Concurrent Deep Learning Workloads，PDF 第 6 页。](../assets/asplos-2025-tally-F3-af27362904bcfa39.png)
