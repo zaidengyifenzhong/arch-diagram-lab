@@ -26,6 +26,8 @@
 
 ## F3
 
+[精选：DRAM 层级与放大引线](../../docs/design-figures.md#dram-zoom-levels)。
+
 **非实验图 · DRAM层级与单元结构**
 
 ![图 3：DRAM层级与单元结构。原论文 ColumnDisturb: Understanding Column-based Read Disturbance in Real DRAM Chips and Implications for Future Systems，PDF 第 3 页。](../assets/micro-2025-columndisturb-F3-4cba120faefb1d15.png)
