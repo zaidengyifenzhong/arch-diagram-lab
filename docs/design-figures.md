@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 46 个案例、113 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 47 个案例、114 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -69,6 +69,7 @@
 | 原图 | 原图 |
 |---|---|
 | **部件连接和通信／计算重叠怎样分面？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F7-15d3ad473023bbc0.png" alt="CHIME F7：PIM处理单元设计与无气泡流水机制图" width="240">](../gallery/papers/isca-2026-chime.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2026-chime.md#f7) · [对读](#chime-placement-pipeline) | 左侧放硬件边界，右侧放流水关系；示意不等于测量时间线。 |
+| **流形状与内存中的 Tile 怎样同时交代？**<br>[<img src="../gallery/assets/asplos-2026-step-F3-36b36abc1a8dc2fb.png" alt="STeP F3：Bufferize、Memory 与带独立 Ref. 输入的 Streamify" width="240">](../gallery/papers/asplos-2026-step.md#f3)<br>[F3 · p5 · 完整图与署名](../gallery/papers/asplos-2026-step.md#f3) · [读法](#step-stream-buffer-shapes) | 操作框旁保留形状和参数，内存对象另画；Ref. 与 Input 分开接入，不把流箭头当物理总线。 |
 | **同一计算怎样在图表示和序列表示间对齐？**<br>[<img src="../gallery/assets/dac-2026-trace-F3-7d4e6e8d53241921.png" alt="TRACE F3：Graph View、Sequence View 与分层编码及函数差异学习" width="240">](../gallery/papers/dac-2026-trace.md#f3)<br>[F3 · p3 · 署名与许可](../gallery/papers/dac-2026-trace.md#f3) · [读法](#trace-graph-sequence) | 同名算子和变量跨列对齐；层次变化不是芯片流水周期。 |
 | **调用怎样改写为 FIFO 与事件订阅？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F7-93b62c9d8ab8083d.png" alt="Assassyn F7：inc/adder 的等待、bind 与 FIFO 降低五面板" width="240">](../gallery/papers/isca-2025-assassyn.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2025-assassyn.md#f7) · [读法](#assassyn-call-lowering) | 变换箭头标出编译动作；不是消息顺序或硬件连线。 |
 | **矩阵块怎样对应数据分段和校验输出？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F6-ca588d40980f68f8.png" alt="DICE PHY F6：同色矩阵块与 flit 分段对应，展开校验计算" width="240">](../gallery/papers/isca-2026-dicephy.md#f6)<br>[F6 · p5 · 来源与许可](../gallery/papers/isca-2026-dicephy.md#f6) · [读法](#dice-encoding-layout) | 颜色保持对象对应，运算树交代组合关系；不是芯粒拓扑或周期序列。 |
@@ -1470,3 +1471,16 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 介绍“软件机制放在既有硬件的哪里”时，可保留底层部件链，在另一种线型／颜色上写动作，并把可选硬件条件紧贴边界。这张图只显示角色、连接和动作位置：CPU 框数不等于必须使用的核心数，黑色双向箭头不提供带宽或时延，绿色箭头也不是一条按周期执行的完整时间线。可靠性边界的标签不能单独证明故障率、覆盖率或恢复正确性。需要继续读具体流程，可转同版 [F4 空闲期闩锁检测流程（物理 p6）](../gallery/papers/asplos-2026-radshield.md#f4)；这里不补写图外的检测或恢复保证。
 
 [返回软件接口与运行时缩略图](#browse-software)
+
+<a id="step-stream-buffer-shapes"></a>
+## 47. 流式表示：形状、缓冲对象与参考输入分开画
+
+[![STeP F3：Bufferize 与 Streamify 之间的缓冲对象、形状标记及参考流](../gallery/assets/asplos-2026-step-F3-36b36abc1a8dc2fb.png)](../gallery/papers/asplos-2026-step.md#f3)
+
+*固定样本既有原图 · Gina Sohn、Genghan Zhang、Konstantin Hossfeld、Jungwoo Kim、Nathan Sobotka、Nathan Zhang、Olivia Hsu、Kunle Olukotun · ASPLOS 2026 冻结作者托管 ACM 排版稿，21 页，物理 p5，未断言与出版社文件字节一致 · CC BY 4.0 · [完整署名、精确来源与裁切记录](../gallery/papers/asplos-2026-step.md#f3) · [原文页](https://weiya711.github.io/publications/asplos2026step.pdf#page=5)*
+
+上方 Bufferize 框写出 `tile_shape=(16,16)` 与 `bufferize_rank=2`，输入旁标 Stream Shape，输出旁标 `[2]`；中央 Memory 单独画出 Buff1 及其形状。下方 Streamify 有两个分开的入口：从上方转接的 Input，以及右侧标 `[2,D_reg]` 的 Ref.；输出向左，旁边保留新的 Stream Shape 和 S₂／S₃ 标记。读图时先认箭头端点和输入名称，不能因为页面从上往下排就把 Ref. 读成最后一步。
+
+当设计问题涉及“同一数据怎样在流与缓冲表示间转换”时，可借这种画法同时保留算子参数、每条边的形状、内存对象和参考输入，避免只画一条没有类型的箭头。这里仅按可见标签识别对应关系，不为 S／D 标记增补图外语义；形状标记不是字节容量，重复方块不是时钟周期，连线不是芯片布线，也不能据图推断访问次数、同步协议或吞吐收益。需要看前置加载表示，可连读同版 [F2 片外张量流加载（同为物理 p5）](../gallery/papers/asplos-2026-step.md#f2)。
+
+[返回流水线与跨层数据流缩略图](#browse-flow)

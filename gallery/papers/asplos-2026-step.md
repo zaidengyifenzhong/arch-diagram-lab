@@ -26,6 +26,8 @@
 
 ## F3
 
+[精选：流形状、缓冲与参考输入](../../docs/design-figures.md#step-stream-buffer-shapes) · [F2：片外张量流加载](#f2)。
+
 **非实验图 · 流缓冲与还原算子示意图**
 
 ![图 3：流缓冲与还原算子示意图。原论文 Streaming Tensor Programs: A Streaming Abstraction for Dynamic Parallelism，PDF 第 5 页。](../assets/asplos-2026-step-F3-36b36abc1a8dc2fb.png)
