@@ -16,6 +16,8 @@ F2（物理p5）区间选择与模拟流程 → F4（物理p13）ROIperf真机�
 
 实验原图对读：[F7：目标 8／16 核与串／并行模拟加速](../../docs/experimental-figures.md#looppoint-f7) · [F6：各配置的预测误差](../../docs/experimental-figures.md#looppoint-f6)。加速的分母是各自完整仿真，不是目标硬件扩展收益。
 
+实验原图：[F10：ref 输入的理论采样加速与适用性边界](../../docs/experimental-figures.md#looppoint-f10)；与 [F9：train 输入的理论／实际对照](../../docs/experimental-figures.md#looppoint-f9) 区分输入和等待策略，不拼成共同实测序列。
+
 ## 图号导航
 
 [F2](#f2) · [F4](#f4)

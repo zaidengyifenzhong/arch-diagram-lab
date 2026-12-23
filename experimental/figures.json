@@ -1635,6 +1635,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 16-page author proceedings SHA matched. P1 CC BY4, full F10/caption and sections5.2.1–5.2.2 p10 plus schemes/simulation methodology p9 checked. No figure-specific third-party credit or exception identified. All eight scheme legend entries, workload/Avg labels and normalized axis retained; caption and adjacent F11 excluded. Cycle-level trace-driven simulation, not hardware deployment. OS-skew and HW-static are distinct policy/mechanism ablations, not additive stages. Local-only is single-socket sufficiently-large-DRAM upper-bound estimate, not same-resource deployed configuration; body calls it Ideal. Native CXL-DSM per-workload normalization. Supplemental outside fixed100."
+    },
+    {
+      "id": "taco-2026-looppoint-f10",
+      "source_id": "taco-2026-looppoint",
+      "figure": "F10",
+      "physical_page": 18,
+      "asset": "assets/taco-2026-looppoint-F10.png",
+      "sha256": "45c4e24aebddd2ace7f16f16255c17a694908d3e08f156549adb7dcd1c78765b",
+      "width": 1110,
+      "height": 642,
+      "crop_box_pdf_points": [
+        250,
+        219,
+        435,
+        326
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact registered 25-page extended TACO author manuscript SHA matched; p1 CC BY4, p18 complete F10/caption and section7.2, p19 continuation checked. No figure-specific third-party credit or exception identified. Complete LoopPoint/BarrierPoint and Serial/Parallel legend, all SPEC workload labels and geomean, logarithmic Speedup axis retained; caption and neighboring F9 excluded. SPEC CPU2017 passive wait ref inputs; theoretical detailed instruction reduction excluding spinloop instructions, not actual measured simulator speedup or hardware performance. Full-run ref validation unavailable as explicitly stated; BarrierPoint unsuitable for both xz inputs lacking barriers. Parallel assumes sufficient resources. Supplemental outside fixed100."
     }
   ],
   "sources": {
