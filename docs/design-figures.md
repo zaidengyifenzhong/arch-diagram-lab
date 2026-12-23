@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、129 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、130 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -117,6 +117,7 @@
 | **剖析工具：记录事件与事后归因分开画**<br>[<img src="../gallery/assets/ipdps2026-uctrace-F2-aca82ef147801b81.png" alt="剖析工具：记录事件与事后归因分开画" width="240">](../gallery/papers/ipdps2026-uctrace.md#f2)<br>[ucTrace F2 · 完整图与署名](../gallery/papers/ipdps2026-uctrace.md#f2) · [读法](#trace-attribution) | 运行时采集与事后日志处理分开；不是网络拓扑。 |
 | **传统程序如何接上运行时？**<br>[<img src="../gallery/assets/eurosys-2026-fix-F5-ddd4b5a650504c29.png" alt="Fix F5：POSIX/C、WASI 与 Fixpoint API 的软件边界" width="240">](../gallery/papers/eurosys-2026-fix.md#f5)<br>[Fix F5 · 完整图与署名](../gallery/papers/eurosys-2026-fix.md#f5) · [读法](#software-boundaries) | 接口层不是物理互连；函数调用示意也不是实测时间线。 |
 | **形式定义怎样落到一个可追踪的例子？**<br>[<img src="../gallery/assets/asplos-2025-fusion-F2-ba5a763eb98908aa.png" alt="Diffuse F2：IR 语法与同色数据分区、Point Tasks 对应" width="240">](../gallery/papers/asplos-2025-fusion.md#f2)<br>[F2 · p3 · 完整图与署名](../gallery/papers/asplos-2025-fusion.md#f2) · [读法](#diffuse-ir-example) | 先用语法表定义对象，再用同色子区域和任务对应解释关系；不是设备放置图。 |
+| **依赖边怎样对应读写分区？**<br>[<img src="../gallery/assets/asplos-2025-fusion-F4-ef7b588b0c1a089c.png" alt="Diffuse F4：逐点、stencil 与不同读写分区的依赖映射三面板" width="240">](../gallery/papers/asplos-2025-fusion.md#f4)<br>[F4 · p5 · 完整图与署名](../gallery/papers/asplos-2025-fusion.md#f4) · [读法](#diffuse-partition-dependencies) | 用相同任务编号连接分区和依赖边；依赖图不等于实际传输或调度。 |
 | **不同域点一定对应不同数据块吗？**<br>[<img src="../gallery/assets/asplos-2025-fusion-F3-200df24065a82b45.png" alt="Diffuse F3：分块形状、偏移及投影导致的别名分块，保留全部五面板" width="240">](../gallery/papers/asplos-2025-fusion.md#f3)<br>[F3 · p4 · 完整图与署名](../gallery/papers/asplos-2025-fusion.md#f3) · [读法](#domain-to-store) | 对照域点与 store 子区域；不同颜色不保证独立存储，投影可能让域点别名。 |
 | **工具自动生成什么，哪里仍需人工输入？**<br>[<img src="../gallery/assets/micro-2025-streamtensor-F3-868774976094d76c.png" alt="StreamTensor F3：人工与自动箭头、四类编译产物及两个后端" width="240">](../gallery/papers/micro-2025-streamtensor.md#f3)<br>[F3 · p3 · 完整图与署名](../gallery/papers/micro-2025-streamtensor.md#f3) · [读法](#streamtensor-generation-boundary) | 用线型图例区分人工与自动工作，产物并列不等于运行阶段串行。 |
 | **整块动作拆成分块后，怎样保持配对？**<br>[<img src="../gallery/assets/asplos-2025-pccheck-F7-6ac4f47529c334b4.png" alt="PCcheck F7：GPU、DRAM、SSD 三行中的分块 C 与 P 以双下标配对" width="240">](../gallery/papers/asplos-2025-pccheck.md#f7)<br>[F7 · p5 · 完整图与署名](../gallery/papers/asplos-2025-pccheck.md#f7) · [读法](#pccheck-chunk-overlap) | 层级行定位资源，同一双下标追踪分块；重叠示意不提供测量时间。 |
@@ -1435,6 +1436,21 @@ F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与�
 *固定样本既有原图 · Rohan Yadav 等 · 16 页 ASPLOS 2025 作者会议排版稿，物理 p4 · CC BY 4.0 · [完整署名、来源与裁切说明](../gallery/papers/asplos-2025-fusion.md#f3) · [原文页](https://rohany.github.io/publications/asplos2025-fusion.pdf#page=4)*
 
 解释任务域如何对应数据区域时，保留本图的 Domain、shape、offset、proj 和全部面板，而不只用颜色表示“分好了”：(a) 一个域点对应 2×2 元素；(b) 改为整行分块；(c) 用偏移定位内部单元。(d) 明标 Aliased blocking，投影 `p → (p[0],)` 忽略第二坐标，因此 `(0,0)` 与 `(0,1)` 对应同一子区域；(e) 的边界公式让这个多对一关系可核算。它描述 store 内的逻辑区域，不给出物理地址、设备放置或复制次数，也不能由色块面积读出通信成本。需要先认 store、partition 和 point task 时，可对照[同版 F2](../gallery/papers/asplos-2025-fusion.md#f2)。
+
+<a id="diffuse-partition-dependencies"></a>
+### 依赖图两侧保留它所依赖的数据分区
+
+[![Diffuse F4：逐点依赖、stencil 依赖和不同读写分区之间的任务依赖](../gallery/assets/asplos-2025-fusion-F4-ef7b588b0c1a089c.png)](../gallery/papers/asplos-2025-fusion.md#f4)
+
+*固定样本既有原图 · Rohan Yadav 等 · 精确留存的 16 页 ASPLOS 2025 作者会议排版稿，物理 p5 · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/asplos-2025-fusion.md#f4) · [原文页](https://rohany.github.io/publications/asplos2025-fusion.pdf#page=5)*
+
+(a) 的 T₁／T₂ 同编号节点逐点连接；(b) 改为 stencil，图下分别保留 `{p}` 与 `{p−1, p, p+1}` 的映射表达。(c) 左右明确标 writes(T₁,S)、reads(T₂,S)，用色块画不同分区，中间用相同的 0–3 编号和颜色连接任务。想说明依赖从哪里来时，可把读写区域和依赖边一起保留，避免只留下无法核查的任务网络。
+
+先看[同文 F3](#domain-to-store)的域点与数据块，再看 F4 的跨任务关系：分区不相同，不能只按节点编号假定一对一。这里的边表示依赖，未给出消息包数、物理放置、并行执行次数或时间间隔；边界处的完整规则及融合合法性仍须正文，不能从有限示例自行补齐或证明性能收益。
+
+[返回软件与表示缩略图](#browse-software)
+
+
 
 [返回软件接口缩略图](#browse-software)
 

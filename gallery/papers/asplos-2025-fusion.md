@@ -54,6 +54,8 @@
 
 ## F4
 
+[精选：读写分区与任务依赖](../../docs/design-figures.md#diffuse-partition-dependencies) · [F3：域点到数据块](#f3)。
+
 **非实验图 · 任务依赖映射**
 
 ![图 4：任务依赖映射。原论文 Composing Distributed Computations Through Task and Kernel Fusion，PDF 第 5 页。](../assets/asplos-2025-fusion-F4-ef7b588b0c1a089c.png)
