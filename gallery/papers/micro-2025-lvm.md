@@ -42,6 +42,8 @@
 
 ## F5
 
+[精选：插入前后如何对齐结构](../../docs/design-figures.md#lvm-insertion-before-after) · [F4：地址映射](#f4) · [F8：字段表示](#f8)。
+
 **非实验图 · 插入操作前后对比图**
 
 ![图 5：插入操作前后对比图。原论文 Learning to Walk: Architecting Learned Virtual Memory Translation，PDF 第 8 页。](../assets/micro-2025-lvm-F5-0bdcf9b856116199.png)

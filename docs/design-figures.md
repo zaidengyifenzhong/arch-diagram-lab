@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、127 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 54 个案例、128 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 ## 按问题扫图
@@ -141,6 +141,7 @@
 | **位段怎样控制存储段的选择？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F9-6ed90615dabc0ae4.png" alt="NetSparse F9：Property index 位段、Segment Selector、模式与段使能" width="240">](../gallery/papers/micro-2025-netsparse.md#f9)<br>[F9 · p9 · 署名与许可](../gallery/papers/micro-2025-netsparse.md#f9) · [读法](#netsparse-segment-selection) | 用字段切分、选择逻辑和存储阵列三层交代映射，不给箭头虚构周期。 |
 | **谁必须等谁？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F4-59777761ef8bdad6.png" alt="vCXLGen F4：参与者泳道、消息名称与先后关系" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f4)<br>[vCXLGen F4 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [读法](#protocol) | **一个表项到底存什么？**<br>[<img src="../gallery/assets/micro-2025-lvm-F8-78b813d9e61ee061.png" alt="LVM F8：可见字段与位宽，不是完整存储预算" width="240">](../gallery/papers/micro-2025-lvm.md#f8)<br>[LVM F8 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f8) · [读法](#representation) |
 | **字段如何用于跨cell一致性检查？**<br>[<img src="../gallery/assets/asplos-2026-crest-F7-fed5dc9c4c6aac98.png" alt="CREST F7：新旧值混合的冲突与记录头、cell 快照检查" width="240">](../gallery/papers/asplos-2026-crest.md#f7)<br>[CREST F7 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f7) · [读法](#cell-conflict) | **检查所需状态存在哪里？**<br>[<img src="../gallery/assets/asplos-2026-crest-F6-076281c78a2ca002.png" alt="CREST F6：记录头汇集锁与 epoch，cell 保留版本和值" width="240">](../gallery/papers/asplos-2026-crest.md#f6)<br>[CREST F6 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f6) · [与 F7 对读](#cell-conflict) |
+| **局部插入怎样改变两个层次的结构？**<br>[<img src="../gallery/assets/micro-2025-lvm-F5-0bdcf9b856116199.png" alt="LVM F5：插入前后的地址空间、模型与 GPT 扩展示意" width="240">](../gallery/papers/micro-2025-lvm.md#f5)<br>[F5 · p8 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f5) · [读法](#lvm-insertion-before-after) | 保留相同对象和范围标记，再突出改变处；结构前后对照不是搬移轨迹或耗时。 |
 | **同一请求有哪些状态分支？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F6-098feee83088faff.png" alt="vCXLGen F6：从同一初态与 GetM 请求展开不同消息和状态分支" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f6)<br>[vCXLGen F6 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f6) · [读法](#protocol) | **何时真的移动一条缓存线？**<br>[<img src="../gallery/assets/asplos-2026-pipm-F9-1fae487e6e262bc9.png" alt="PIPM F9：目录状态、内存位与条件化缓存线迁移" width="240">](../gallery/papers/asplos-2026-pipm.md#f9)<br>[PIPM F9 · 完整图与署名](../gallery/papers/asplos-2026-pipm.md#f9) · [读法](#pipm-resource-events) |
 | **开篇怎样让旧路径与新路径可比？**<br>[<img src="../gallery/assets/arxiv-2508.02007v2-revelator-F1-73854cf4cb16f63f.png" alt="Revelator F1：同一虚拟地址入口，传统转换与预测地址提前取数的示意对照" width="240">](../gallery/papers/isca-2026-revelator.md#f1)<br>[F1 · p3 · 署名与 CC0 1.0](../gallery/papers/isca-2026-revelator.md#f1) · [读法](#same-input-new-path) | 保留共同阶段名，只突出新增预测支路；Saved Cycles 不是实测值。 |
 | **队列何时停止等待、送往下一阶段？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F7-c03ba56f285289d9.png" alt="NetSparse F7：拼接队列、到期时间队列与满队列或到期放行条件" width="240">](../gallery/papers/micro-2025-netsparse.md#f7)<br>[F7 · p7 · 完整图与署名](../gallery/papers/micro-2025-netsparse.md#f7) · [与系统边界对读](#nic-boundaries) | 分开画请求存放位置与到期记录，再把放行条件写在出口；不是拥塞测量图。 |
@@ -367,6 +368,19 @@ F4 用同一个橙色 VPN=139 贯穿 (a) 地址关系、(b) 分段映射与 (c) 
 **反例：** 把编号①②读成必经的先后步骤，或把可见位宽之和当完整存储预算。完整字段、对齐和实现开销更适合另列表格。
 
 **字段属于哪个对象？** 对照 [XTRA F4：对象映射到目录槽，再用虚线放大 64-bit Slot](../gallery/papers/sosp-2026-xtra.md#f4)与 [LVM F8：缓存条目的 Tag／Model 分组](../gallery/papers/micro-2025-lvm.md#f8)。前者需要先定位字段依附的槽，后者用括注说明字段如何组成两组；LVM 这里是页表遍历缓存条目，不是 PTE 编码。借鉴时先命名容器，再画字段边界并逐项标位宽，不按框的像素宽度估算位数；放大引线和分组括注都不表示查询先后。两篇的字段名、位宽与语义各自成立，不能互相套用。
+
+<a id="lvm-insertion-before-after"></a>
+### 前后对照：保留对象身份，再标改变的位置
+
+[![LVM F5：Before 与 Out-of-bounds Insertion 的完整双面板](../gallery/assets/micro-2025-lvm-F5-0bdcf9b856116199.png)](../gallery/papers/micro-2025-lvm.md#f5)
+
+*固定样本既有原图 · Kaiyang Zhao 等 · 已登记精确 MICRO 2025 作者稿，物理 p8 · CC BY 4.0 · [完整署名、来源与裁切记录](../gallery/papers/micro-2025-lvm.md#f5) · [原文页](https://www.pdl.cmu.edu/PDL-FTP/BigLearning/kzhao-MICRO25.pdf#page=8)*
+
+两面板保留 Virtual Address Space、Model₀、M 与底部条目阵列；(a) 标 500／1000，(b) 另用橙色标出 1030 和 Insert，并保留 Minimal Insertion Distance 括注、Expanded GPT 与编号①②③。需要同时说明“输入范围哪里变了”和“相关结构哪里扩展”时，可固定这些共同参照，再以局部颜色和标签突出差异，不必把整个结构重新画成另一套系统。
+
+与[同文 F4／F8](#representation)的地址映射、字段表示分开读：本图是一个插入前后示例。线长、块宽及编号不能给出复制字节数、真实内存地址、执行周期或插入代价；也不能仅凭图证明所有越界插入采用同样处理。本卡只解释可见变化，不补写最小距离的计算规则或物理搬移过程。
+
+[返回状态与表示缩略图](#browse-state)
 
 <a id="workflow"></a>
 ## 5. 方法工作流：抽样对象与测量边界另画
