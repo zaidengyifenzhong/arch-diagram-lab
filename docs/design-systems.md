@@ -595,3 +595,32 @@ F3 从带时间戳的目标节点 ID 出发，依次画 FirstHop Sampling、Seco
 </details>
 
 [返回流水线缩略入口](design-browse.md#browse-flow)
+
+<a id="blockllm-block-zoo"></a>
+## 62. BlockLLM：先画离线块库与在线角色，再展开请求状态为何难以协调
+
+**先看图：** 等价候选表是上线时的硬件连接吗？同一颜色的请求经过下一轮生成，换一个功能相同的块实例就一定有 KV cache 吗？
+
+### F1 · 离线块库与在线服务系统双域总览
+
+[![BlockLLM F1：离线 block zoo、等价关系与 stitch，在线 scheduler、agent、请求与 KV cache。](../gallery/assets/arxiv-2024-blockllm-F1-203a03d7ce9afbf3.png)](../gallery/papers/arxiv-2024-blockllm.md#f1)
+
+*样本外原图 · arXiv:2404.18322v2，物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2024-blockllm.md#f1) · [原文页](https://arxiv.org/pdf/2404.18322v2#page=2)*
+
+### F6 · 按模型与按块部署的请求状态协调问题对照
+
+[![BlockLLM F6：整模型独立部署与块部署，两种请求跨实例时 KV cache 可用性。](../gallery/assets/arxiv-2024-blockllm-F6-e602866e85cbb38a.png)](../gallery/papers/arxiv-2024-blockllm.md#f6)
+
+*样本外原图 · arXiv:2404.18322v2，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2024-blockllm.md#f6) · [原文页](https://arxiv.org/pdf/2404.18322v2#page=5)*
+
+<details><summary>答案与可复用画法</summary>
+
+图左为离线准备域：从模型评估等价性、惰性切块、profiling、建立关系，另训练不同 embedding 尺寸的 stitch 层；等价关系表是模型块的候选替换关系，不是在线网络路由表。右侧为在线服务域：scheduler 给请求组织 block chain，并分发至 agent；各 agent 管理块实例队列、KV cache，Sb3 是 b3 的 surrogate。图中 R 为请求，b1…b7 是块标识（非GPU编号），虚线外框划分离线与在线职责。块链是逻辑执行依赖，不承诺所有请求使用图中同一链、三台 agent 就是三台物理服务器、或等价候选具有完全相同精度。
+
+F6(a) 两种颜色代表不同请求，分别由整模型实例处理，循环箭头表示自回归后续迭代沿原实例；(b) 细粒度部署把 Block A1/A2 作为不同实例，A1 与 B 可以同时处理两种请求，但蓝色请求若改派 A2，图中标明 No KV cache。§3 C2 说明每个块被独立配置、可处理不同批次，后续迭代却需要此前请求的 KV cache。颜色区分请求及缺失状态情形，红线不是实测慢路径耗时，也不等于已执行迁移；后续的重算、传输、调度选择需另读正文。
+
+**画法：** 将离线生成的块、候选等价关系、stitch 训练产物与在线 scheduler/agent/状态分框；用一个局部对比图说明改派请求会缺哪个状态。F1 解释功能职责，F6 解释为何有状态协调成本，而不是已测速度。再看 [F17 请求流](experimental-time.md#blockllm-f17) 与 [F18 完成时延 CDF](experimental-sensitivity.md#blockllm-f18)：总览与局部机制不能证明尾部时延收益，需在实验中对齐工作负载与基线；F18 也不定位某一 cache 缺失事件。
+
+</details>
+
+[返回软件接口缩略入口](design-browse.md#browse-software) · [返回状态图缩略入口](design-browse.md#browse-state)

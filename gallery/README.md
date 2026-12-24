@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**58篇 / 263个非实验图示条目（261个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**59篇 / 265个非实验图示条目（263个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -344,3 +344,7 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 ## [GNN Stream · GRADES-NDA 2025 · 样本外补充](papers/grades-nda-2025-gnn-stream.md)
 
 [![GNN Stream F3：两跳邻居采样、特征检索、子图组装、异步模型推理及 Kafka 输出。](assets/grades-nda-2025-gnn-stream-F3-e2ef3edac867247f.png)](papers/grades-nda-2025-gnn-stream.md#f3) · [F6 箱线图](../docs/experimental-sensitivity.md#gnn-stream-f6) · [F8 CDF](../docs/experimental-sensitivity.md#gnn-stream-f8)（实验轨）
+
+## [BlockLLM · arXiv v2 · 样本外补充](papers/arxiv-2024-blockllm.md)
+
+[![BlockLLM F1：离线 block zoo、等价关系与 stitch，在线 scheduler、agent、请求与 KV cache。](assets/arxiv-2024-blockllm-F1-203a03d7ce9afbf3.png)](papers/arxiv-2024-blockllm.md#f1) · [![BlockLLM F6：整模型独立部署与块部署，两种请求跨实例时 KV cache 可用性。](assets/arxiv-2024-blockllm-F6-e602866e85cbb38a.png)](papers/arxiv-2024-blockllm.md#f6) · [F17 请求到达与 F18 CDF（实验轨）](../docs/experimental-sensitivity.md#blockllm-f18)

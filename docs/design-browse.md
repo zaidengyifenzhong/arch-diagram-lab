@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 61 个案例、162 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 62 个案例、164 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -132,6 +132,7 @@
 
 | 原图 | 读图边界 |
 |---|---|
+| **离线块库与在线服务系统双域总览**<br>[<img src="../gallery/assets/arxiv-2024-blockllm-F1-203a03d7ce9afbf3.png" alt="BlockLLM F1：离线 block zoo、等价关系与 stitch，在线 scheduler、agent、请求与 KV cache。" width="240">](../gallery/papers/arxiv-2024-blockllm.md#f1)<br>[F1 · p2 · 署名与许可](../gallery/papers/arxiv-2024-blockllm.md#f1) · [读法](design-systems.md#blockllm-block-zoo) | 候选表与在线调用区分，逻辑块不是物理 GPU。 |
 | [<img src="../gallery/assets/asplos-2026-isamore-F1-dd8575ea400bbce8.png" alt="ISAMORE F1：热点语法合并与领域级语义复用的动机示意图。" width="240">](../gallery/assets/asplos-2026-isamore-F1-dd8575ea400bbce8.png)<br>[F1 原图与署名](../gallery/papers/asplos-2026-isamore.md#f1) | [动机：比较候选式和复用范围](design-execution.md#isamore-motivation-comparison)：示例操作数不能替代实测面积或速度。 |
 | [<img src="../gallery/assets/asplos-2026-isamore-F13-ed52e6455582c2a3.png" alt="ISAMORE F13：BitLinear 算子与识别出的向量化定制指令模式并排。" width="240">](../gallery/assets/asplos-2026-isamore-F13-ed52e6455582c2a3.png)<br>[F13 原图与署名](../gallery/papers/asplos-2026-isamore.md#f13) | [算子与特化指令](design-execution.md#isamore-bitlinear-pattern)：算子数据流与模式表达式的箭头含义不同。 |
 | [<img src="../gallery/assets/asplos-2026-isamore-F6-08b73043ae2a78b2.png" alt="ISAMORE F6：DSL 与图表示对照" width="240">](../gallery/assets/asplos-2026-isamore-F6-08b73043ae2a78b2.png)<br>[F6 原图与署名](../gallery/papers/asplos-2026-isamore.md#f6) | [代码与图表示并列](design-execution.md#isamore-dsl-graph)：区分共享表示和物理硬件。 |
@@ -176,6 +177,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **按模型与按块部署的请求状态协调问题对照**<br>[<img src="../gallery/assets/arxiv-2024-blockllm-F6-e602866e85cbb38a.png" alt="BlockLLM F6：整模型独立部署与块部署，两种请求跨实例时 KV cache 可用性。" width="240">](../gallery/papers/arxiv-2024-blockllm.md#f6)<br>[F6 · p5 · 署名与许可](../gallery/papers/arxiv-2024-blockllm.md#f6) · [读法](design-systems.md#blockllm-block-zoo) | 同一请求的下一次生成可能缺原 KV 状态，不把颜色当时间。 |
 | **位段怎样控制存储段的选择？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F9-6ed90615dabc0ae4.png" alt="NetSparse F9：Property index 位段、Segment Selector、模式与段使能" width="240">](../gallery/papers/micro-2025-netsparse.md#f9)<br>[F9 · p9 · 署名与许可](../gallery/papers/micro-2025-netsparse.md#f9) · [读法](design-execution.md#netsparse-segment-selection) | 用字段切分、选择逻辑和存储阵列三层交代映射，不给箭头虚构周期。 |
 | **谁必须等谁？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F4-59777761ef8bdad6.png" alt="vCXLGen F4：参与者泳道、消息名称与先后关系" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f4)<br>[vCXLGen F4 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [读法](design-systems.md#protocol) | **一个表项到底存什么？**<br>[<img src="../gallery/assets/micro-2025-lvm-F8-78b813d9e61ee061.png" alt="LVM F8：可见字段与位宽，不是完整存储预算" width="240">](../gallery/papers/micro-2025-lvm.md#f8)<br>[LVM F8 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f8) · [读法](design-systems.md#representation) |
 | **字段如何用于跨cell一致性检查？**<br>[<img src="../gallery/assets/asplos-2026-crest-F7-fed5dc9c4c6aac98.png" alt="CREST F7：新旧值混合的冲突与记录头、cell 快照检查" width="240">](../gallery/papers/asplos-2026-crest.md#f7)<br>[CREST F7 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f7) · [读法](design-organization.md#cell-conflict) | **检查所需状态存在哪里？**<br>[<img src="../gallery/assets/asplos-2026-crest-F6-076281c78a2ca002.png" alt="CREST F6：记录头汇集锁与 epoch，cell 保留版本和值" width="240">](../gallery/papers/asplos-2026-crest.md#f6)<br>[CREST F6 · 完整图与署名](../gallery/papers/asplos-2026-crest.md#f6) · [与 F7 对读](design-organization.md#cell-conflict) |

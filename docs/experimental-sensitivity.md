@@ -795,6 +795,8 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 
 [![BlockLLM F18：PM、PS、图例保留 LegoLLM 的三条请求完成时延 CDF。](../experimental/assets/arxiv-2024-blockllm-F18.png)](../experimental/assets/arxiv-2024-blockllm-F18.png)
 
+[先读离线与在线系统总览 F1、KV 状态协调 F6](design-systems.md#blockllm-block-zoo)。
+
 **BlockLLM F18，arXiv:2404.18322v2（2024-09-23），物理 p11，样本外预印本。** [署名与 CC BY 4.0](../experimental/README.md#blockllm-f18) · [原图与图注](https://arxiv.org/pdf/2404.18322v2#page=11) · [§7.1 实验设置](https://arxiv.org/pdf/2404.18322v2#page=10)。
 
 横轴为完成一个请求的时延（minutes），纵轴 Probability 是累计比例；PM 是按模型独立部署，PS 是参数共享部署，原图绿色实线图例写 **LegoLLM**，而本版标题和 §7.2 写 **BlockLLM**，这里保留原图标签，不替作者重命名。红色水平线标出累计比例 0.5；固定纵轴读对应分位时延，固定横轴读达到该阈值的累计比例。§7.2 正文称三种方法中 BlockLLM、PM、PS 的中位数分别为 3.34、3.39、3.87 分钟，BlockLLM 的 P95 相比 PM、PS 降低 33.5%、23.4%；这些精确值来自正文而非曲线数字化。不同曲线可能在中心区域接近而尾部差异明显。
