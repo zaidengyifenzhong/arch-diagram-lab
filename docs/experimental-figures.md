@@ -2,13 +2,13 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **161 张实验原图（34 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **162 张实验原图（35 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-itersim-F3.png" alt="IterSim F3：64 H200 的 overlap off/on 和一 GPU 模拟 on 的 Comp/Comm Nsight 轨迹。" width="240">](experimental-browse.md#browse-time) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-uniference-F2.png" alt="UNIFERENCE F2：Voltage 与 Kilovolts 的 trace，all-gather 与 xq 计算由串行改为重叠。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-itersim-F9.png" alt="IterSim F9：分组峰值已分配 HBM，实测菱形折线、三种模拟器、141 GiB 容量线与不支持或超时的红叉。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2025-sdr-rdma-F2.png" alt="SDR-RDMA F2：四种 UDP payload 大小下对数横轴的丢包率逐试验点图。" width="240">](experimental-browse.md#browse-sensitivity) |
 | [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2026-itersim-F11.png" alt="IterSim F11：本地争用、到达重建、流水线事件 DAG、两层可信门四组组件消融。" width="240">](experimental-browse.md#browse-components) |
@@ -18,7 +18,7 @@
 
 - [全部缩略图](experimental-browse.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
-- [时间序列](experimental-time.md)：10 张完整原图。
+- [时间序列](experimental-time.md)：11 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：22 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：39 张完整原图。
@@ -139,6 +139,9 @@
 
 <a id="itersim-f3"></a>
 [itersim-f3](experimental-time.md#itersim-f3)
+
+<a id="uniference-f2"></a>
+[uniference-f2](experimental-time.md#uniference-f2)
 
 <a id="looppoint-f5"></a>
 [looppoint-f5](experimental-validation.md#looppoint-f5)

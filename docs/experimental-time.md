@@ -199,3 +199,23 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 以相同时间刻度画受控真实 off/on 与模型 on 的多泳道，标注局部 kernel 与整体窗口的不同单位；另给解释机制所需的资源计数和实测条件。 对读 [F2/F4 单 GPU 与分布式时间重建](design-specialized.md#itersim-single-gpu-boundary) · [F8](experimental-validation.md#itersim-f8)。
 
 </details>
+
+
+<a id="uniference-f2"></a>
+## 原图卡：计算与集合通信重叠的轨迹，如何证明并行关系而不是读出加速比？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![UNIFERENCE F2：Voltage 与 Kilovolts 的 trace，all-gather 与 xq 计算由串行改为重叠。](../experimental/assets/arxiv-2026-uniference-F2.png)](../experimental/assets/arxiv-2026-uniference-F2.png)
+
+**F2，物理 p5，arXiv:2603.26469v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#uniference-f2) · [原文](https://arxiv.org/pdf/2603.26469v1#page=5)。
+
+**先看图：** 上下两张 trace 的 all-gather 与 xq 何处重叠？能否依据两张截图的条长得出 16.1% 加速？
+
+<details><summary>读法与证据边界</summary>
+
+图内上方是 Voltage 的 trace：局部计算完成后，all-gather 对应条带出现，随后 xq 计算开始；下方 Kilovolts 把 xq 移到部分 all-gather 尚未结束的区间。§V 解释其依赖关系：本 rank 已有本地分区 xp，查询投影 xpWQ 不必等待远端分区；完整 x 才需要 all-gather。截图纵向嵌套的 device_run、ffn、aten::linear 等是调用/活动层次，不能按泳道数推断物理设备数或硬件模块数量。没有可见统一的数字时间刻度，且上、下 all-gather 标签来自两种调用路径，因此图可展示局部事件关系，却不能给整次推理的加速比或确认是同一实际时长窗口。原文没有给 F2 截图的单独设备与网络配置；§V 另报告模拟中的 1%–10% 潜在收益及四台 Jetson Orin 的独立部署实验。表VII 的最高 16.1% 是输入长度1002、1000 Mbps、1 ms 条件下报告区间的上端，同一行下端为 −19.1%；不代表每次都加速，也不能将该区间擅自定义为置信区间。§VI 提醒静态设备 slowdown factor 未必保留异构硬件行为。
+
+**数据 → 画法：** 用成对事件轨迹显示依赖重排和重叠，注明同一时间尺度、实验/模拟来源及窗口边界；另图或表给端到端收益及离散条件、重复分布，不靠截图长度代替测量。 对读 [IterSim F3 的真实与模型争用轨迹](experimental-time.md#itersim-f3)。
+
+</details>

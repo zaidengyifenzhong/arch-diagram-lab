@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **161 张实验原图（34 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **162 张实验原图（35 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **计算与集合通信重叠的轨迹，如何证明并行关系而不是读出加速比？**<br>[<img src="../experimental/assets/arxiv-2026-uniference-F2.png" alt="UNIFERENCE F2：Voltage 与 Kilovolts 的 trace，all-gather 与 xq 计算由串行改为重叠。" width="260">](../experimental/assets/arxiv-2026-uniference-F2.png)<br>[读法](experimental-time.md#uniference-f2) · [署名](../experimental/README.md#uniference-f2) | 用成对事件轨迹显示依赖重排和重叠，注明同一时间尺度、实验/模拟来源及窗口边界；另图或表给端到端收益及离散条件、重复分布，不靠截图长度代替测量。 |
 | **计算和通信重叠，怎样从时间线验证模拟器是否保留争用？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F3.png" alt="IterSim F3：64 H200 的 overlap off/on 和一 GPU 模拟 on 的 Comp/Comm Nsight 轨迹。" width="260">](../experimental/assets/arxiv-2026-itersim-F3.png)<br>[读法](experimental-time.md#itersim-f3) · [署名](../experimental/README.md#itersim-f3) | 以相同时间刻度画受控真实 off/on 与模型 on 的多泳道，标注局部 kernel 与整体窗口的不同单位；另给解释机制所需的资源计数和实测条件。 |
 | **优化一个请求的完成时间，为什么整个任务不一定变快？**<br>[<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F10.png" alt="HBF-EventLab F10：FCFS 与 Fill-open 的 Host handoff、DLU A/B 组装及共享 Bank 操作对照。" width="260">](../experimental/assets/arxiv-2026-hbf-eventlab-F10.png)<br>[读法](experimental-time.md#hbf-eventlab-f10) · [署名](../experimental/README.md#hbf-eventlab-f10) | 用共享起点与刻度的请求/资源多泳道关联调度和依赖，把局部延迟与任务 makespan 分开标注；保持输入与下游策略对照一致。 |
 | **同一请求的窗口等待和 Bank 忙期如何画？**<br>[<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F11.png" alt="HBF-EventLab F11：FCFS 与 Read-priority 在三种窗口等待下的仿真时间线，含写收集、读窗口、等待与 Bank E/P/S。" width="260">](../experimental/assets/arxiv-2026-hbf-eventlab-F11.png)<br>[读法](experimental-time.md#hbf-eventlab-f11) · [署名](../experimental/README.md#hbf-eventlab-f11) | 用共享模拟时间轴的多泳道表明请求、资源占用、窗口事件，配对相同输入；每个标注独立声明起止事件，突出非抢占反例。 |
