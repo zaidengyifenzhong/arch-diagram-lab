@@ -252,3 +252,22 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 **数据 → 画法：** 多层证据分面：先保留行为参考，再量测实现代价，再把测得开销作为模拟参数检验鲁棒性；在图注逐面注明来源和不同轴。 对读 [F3/F4 策略与工具边界](design-specialized.md#pcm-handler-shell) 和 [F7 真机网络](experimental-time.md#pcm-f7)。
 
 </details>
+
+<a id="pcm-f11"></a>
+## 原图卡：过滤掉零变化的 ECDF，还能说明多少次控制输出未变化吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PCM F11：注入 RTT 后四种执行方式的非零 CWND adjustment ECDF，横轴带正负值。](../experimental/assets/arxiv-2026-pcm-F11.png)](../experimental/assets/arxiv-2026-pcm-F11.png)
+
+**F11，物理 p16，arXiv:2610.13130v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#pcm-f11) · [原文](https://arxiv.org/pdf/2610.13130v1#page=16)。
+
+**先看图：** 曲线接近是否就证明每个控制更新完全一样？CWND 不变的样本是否在曲线内？
+
+<details><summary>读法与证据边界</summary>
+
+Appendix A 在 UCCL 中每第25次 CC update 注入合成500 µs RTT，比较原生 Swift、同步 shell、relaxed/locked snapshot（异步 worker 在独立 core）；不是对自然拥塞事件的采样。图注说明每条曲线使用单次运行的400,000 datapath observations；横轴是非零 CWND 调整量 MiB，含正负号与零参照，曲线不能回答原序列何时发生事件、不能把点当绝对 CWND 或 RTT 分布。正文另报 relaxed/locked 未变化样本10.9%/10.7%，非零调整中位数相差1.2%，P1/P99相差小于1%；这些零值占比不能从非零 ECDF 读取。曲线接近是本干预场景下分布接近，不是每事件等价、顺序等价或其他部署的保证。单次运行的400k观测也不等于400k独立重复实验。
+
+**数据 → 画法：** 筛除零值或无效记录时在标题、轴或图注明示条件，另报排除比例；保留有符号数值和零参照，分布匹配与事件逐一匹配分开。 对读 [F3/F4 策略与工具边界](design-specialized.md#pcm-handler-shell)、[F6 模型数值验证](experimental-validation.md#pcm-f6)。
+
+</details>

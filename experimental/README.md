@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 31 篇、137 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 31 篇、139 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1730,3 +1730,29 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10 图内、图注与 §7 未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F10 以 432 dpi 裁切栅格化，保留图形、坐标及标签，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+<a id="pcm-f9"></a>
+## PCM F9：强扩展、弱扩展及线程亲和性如何区分，理想线的分母是什么？
+
+[原文物理 p11](https://arxiv.org/pdf/2610.13130v1#page=11) · [读图与统计边界](../docs/experimental-cost.md#pcm-f9)
+
+![PCM F9：固定流数强扩展、每线程固定流数弱扩展、scatter/compact 加速与固定线程流规模扫描。](assets/arxiv-2026-pcm-F9.png)
+
+署名：Mikhail Khalilov、Timo Schneider、Tommaso Bonato、Siyuan Shen、Marcin Chrapek、Yehor Kozyr、Alberto Merino、Rip Sohan、Surendra Anubolu、Mohan Kalkunte、Ahmad Ghalayini、Abdul Kabbani、Torsten Hoefler。*PCM: Programmable Congestion Management for Terabit RDMA NICs*。[arXiv DOI 10.48550/arXiv.2610.13130](https://doi.org/10.48550/arXiv.2610.13130)。样本外补充；16 页 [arXiv:2610.13130v1](https://arxiv.org/abs/2610.13130v1)，2026-10-09 预印本。源文件 935,762 字节，SHA-256 `332e511dea5401e0fa24edfa10bbb9cf8b6336e25f8b7c6cb41032d2c5ba2cd1`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9 图内、图注与正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F9 以 432 dpi 裁切栅格化，保留图形、坐标及标签，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+<a id="pcm-f11"></a>
+## PCM F11：过滤掉零变化的 ECDF，还能说明多少次控制输出未变化吗？
+
+[原文物理 p16](https://arxiv.org/pdf/2610.13130v1#page=16) · [读图与统计边界](../docs/experimental-validation.md#pcm-f11)
+
+![PCM F11：注入 RTT 后四种执行方式的非零 CWND adjustment ECDF，横轴带正负值。](assets/arxiv-2026-pcm-F11.png)
+
+署名：Mikhail Khalilov、Timo Schneider、Tommaso Bonato、Siyuan Shen、Marcin Chrapek、Yehor Kozyr、Alberto Merino、Rip Sohan、Surendra Anubolu、Mohan Kalkunte、Ahmad Ghalayini、Abdul Kabbani、Torsten Hoefler。*PCM: Programmable Congestion Management for Terabit RDMA NICs*。[arXiv DOI 10.48550/arXiv.2610.13130](https://doi.org/10.48550/arXiv.2610.13130)。样本外补充；16 页 [arXiv:2610.13130v1](https://arxiv.org/abs/2610.13130v1)，2026-10-09 预印本。源文件 935,762 字节，SHA-256 `332e511dea5401e0fa24edfa10bbb9cf8b6336e25f8b7c6cb41032d2c5ba2cd1`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11 图内、图注与正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F11 以 432 dpi 裁切栅格化，保留图形、坐标及标签，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

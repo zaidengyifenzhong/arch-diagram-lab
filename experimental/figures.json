@@ -2604,6 +2604,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Total function-call throughput across unequal resource counts/platforms and workloads: Xeon one core and DPA 48 threads replay 192 flows; 1P eight threads live 16 QPs. Whiskers 1P extrema, Xeon 99.9th percentiles; no CI. Reference ideal 4KiB at 800Gb/s, one/two ACKs per call. Not physical link goodput."
+    },
+    {
+      "id": "arxiv-2026-pcm-f9",
+      "source_id": "arxiv-2026-pcm",
+      "figure": "F9",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-pcm-F9.png",
+      "sha256": "02667f4e27c981d91ad3db4874884a5a64e3f6d7c1bfe80fb32d311390170479",
+      "width": 3036,
+      "height": 744,
+      "crop_box_pdf_points": [
+        53,
+        257,
+        559,
+        381
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "DPA-saturating trace replay: fixed 3072 flows strong scaling, 48 flows/thread weak scaling, scatter/compact speedup, fixed 64-thread flow scaling; markers means of means over four traces/three seeds; whiskers span means. L2 7022-flow guide from prior BlueField-3 measurements, not current hardware measurement."
+    },
+    {
+      "id": "arxiv-2026-pcm-f11",
+      "source_id": "arxiv-2026-pcm",
+      "figure": "F11",
+      "physical_page": 16,
+      "asset": "assets/arxiv-2026-pcm-F11.png",
+      "sha256": "c78707ba2d19a356cd336af895bc9f901b900f52e73cfbe4d141a9e3a4eed7a2",
+      "width": 1452,
+      "height": 654,
+      "crop_box_pdf_points": [
+        317,
+        70,
+        559,
+        179
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Appendix A synthetic 500us RTT every 25th CC update in UCCL; single run per curve, 400k datapath observations. ECDF conditions on nonzero signed CWND adjustments in MiB; unchanged fractions separately reported, not derivable from plotted curves. Distribution agreement not paired per-event equivalence."
     }
   ],
   "sources": {
@@ -3251,8 +3289,8 @@
       "url": "https://arxiv.org/pdf/2610.13130v1",
       "bytes": 935762,
       "sha256": "332e511dea5401e0fa24edfa10bbb9cf8b6336e25f8b7c6cb41032d2c5ba2cd1",
-      "license_evidence": "Exact version https://arxiv.org/abs/2610.13130v1 explicitly links CC BY 4.0. F6/F7/F8/F10, captions and §§7.3–7.5 inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F6/F7/F8/F10 individually cropped at 432 dpi, original labels and axes preserved, captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2610.13130v1 explicitly links CC BY 4.0. F6/F7/F8/F9/F10/F11, captions and §§7.3–7.5 and Appendix A inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F6/F7/F8/F9/F10/F11 individually cropped at 432 dpi, original labels and axes preserved, captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

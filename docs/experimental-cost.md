@@ -707,3 +707,22 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **数据 → 画法：** 分组柱适合并列同一个指标的不同配置；给误差线逐平台定义并标清需求线的推导假设，总吞吐与单线程效率分开。 对读 [F3/F4 策略与工具边界](design-specialized.md#pcm-handler-shell)、[F7 真机网络](experimental-time.md#pcm-f7)。
 
 </details>
+
+<a id="pcm-f9"></a>
+## 原图卡：强扩展、弱扩展及线程亲和性如何区分，理想线的分母是什么？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PCM F9：固定流数强扩展、每线程固定流数弱扩展、scatter/compact 加速与固定线程流规模扫描。](../experimental/assets/arxiv-2026-pcm-F9.png)](../experimental/assets/arxiv-2026-pcm-F9.png)
+
+**F9，物理 p11，arXiv:2610.13130v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#pcm-f9) · [原文](https://arxiv.org/pdf/2610.13130v1#page=11)。
+
+**先看图：** 同样增加 DPA threads，(a) 和 (b) 的工作量是不是相同？(d) 的竖线是此芯片实际测出的缓存容量吗？
+
+<details><summary>读法与证据边界</summary>
+
+§7.4 DPA 饱和事件轨迹重放。(a) 固定3072流的工作集，线程从1到64；Swift 在64线程达11.83 Mcalls/s，空 handler 和 Swift 为不同操作。（b）固定每线程48流，线程数增长时总工作集也增长；Ideal (1T) 和 Ideal (16T) 是分别从1线程和16线程参考外推，不能互换，64线程时相对16T参考约90%，相对1T参考30–40%的说法针对从16开始的区间。 (c) 纵轴 scatter 相对 compact 的调用率比值，随流数变化，不是绝对速率；正文以共享 ALU 的 SMT 压力解释。 (d) 固定64线程，竖线7022流为引用 BlueField-3 DPA L2 容量的参考换算，而非本 CX-8 实测 L2 临界点；趋势与容量压力一致，不等于证实原因。图注标记为四条轨迹、三个 seed 的均值再平均，须为各次均值范围，不是独立调用的 P99 或 CI。
+
+**数据 → 画法：** 扩展图明确固定总工作集还是每资源工作集，理想线标参考配置；相对优化与绝对吞吐分面，外部容量假设必须标明。 对读 [F3/F4 策略与工具边界](design-specialized.md#pcm-handler-shell)、[F6 模型数值验证](experimental-validation.md#pcm-f6)。
+
+</details>

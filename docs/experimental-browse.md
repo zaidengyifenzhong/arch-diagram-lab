@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **137 张实验原图（31 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **139 张实验原图（31 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -41,6 +41,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **过滤掉零变化的 ECDF，还能说明多少次控制输出未变化吗？**<br>[<img src="../experimental/assets/arxiv-2026-pcm-F11.png" alt="PCM F11：注入 RTT 后四种执行方式的非零 CWND adjustment ECDF，横轴带正负值。" width="260">](../experimental/assets/arxiv-2026-pcm-F11.png)<br>[读法](experimental-validation.md#pcm-f11) · [署名](../experimental/README.md#pcm-f11) | 筛除零值或无效记录时在标题、轴或图注明示条件，另报排除比例；保留有符号数值和零参照，分布匹配与事件逐一匹配分开。 |
 | **策略移植：如何把数值稳定性、硬件算术开销与模拟延迟容忍度分开验证？**<br>[<img src="../experimental/assets/arxiv-2026-pcm-F6.png" alt="PCM F6：浮点/定点 CWND 时间线、DPA 算术调用率、调度延迟时间线及公平性/完成时间双轴。" width="260">](../experimental/assets/arxiv-2026-pcm-F6.png)<br>[读法](experimental-validation.md#pcm-f6) · [署名](../experimental/README.md#pcm-f6) | 多层证据分面：先保留行为参考，再量测实现代价，再把测得开销作为模拟参数检验鲁棒性；在图注逐面注明来源和不同轴。 |
 | **同一批字线在两种访问模式下受扰程度不同，怎样保留位置与阈值？**<br>[<img src="../experimental/assets/arxiv-2025-straw-F2.png" alt="STRAW F2：48 个代表性字线的 RBER 三面板与 ECC 纠错上限。" width="260">](../experimental/assets/arxiv-2025-straw-F2.png)<br>[读法](experimental-validation.md#straw-f2) · [署名](../experimental/README.md#straw-f2) | 真机设备表征为建模提供依据；按字线位置对齐横条与纠错阈值，区分同读取次数和阈值快照。 |
 | **热场预测：如何并排展示时序、参考场和空间误差？**<br>[<img src="../experimental/assets/tcad-2025-thermal-F5.png" alt="2D-ThermAl F5：十行样例的初始场、四个中间步、t=100预测与参考及逐像素误差。" width="260">](../experimental/assets/tcad-2025-thermal-F5.png)<br>[读法](experimental-validation.md#thermal-f5) · [署名](../experimental/README.md#thermal-f5) | **温度范围改变时，预测与参考的误差对照如何保持语义？**<br>[<img src="../experimental/assets/tcad-2025-thermal-F6.png" alt="2D-ThermAl F6：八列样例的初始热场、预测、参考、空间误差四行。" width="260">](../experimental/assets/tcad-2025-thermal-F6.png)<br>[读法](experimental-validation.md#thermal-f6) · [署名](../experimental/README.md#thermal-f6) |
@@ -155,6 +156,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **强扩展、弱扩展及线程亲和性如何区分，理想线的分母是什么？**<br>[<img src="../experimental/assets/arxiv-2026-pcm-F9.png" alt="PCM F9：固定流数强扩展、每线程固定流数弱扩展、scatter/compact 加速与固定线程流规模扫描。" width="260">](../experimental/assets/arxiv-2026-pcm-F9.png)<br>[读法](experimental-cost.md#pcm-f9) · [署名](../experimental/README.md#pcm-f9) | 扩展图明确固定总工作集还是每资源工作集，理想线标参考配置；相对优化与绝对吞吐分面，外部容量假设必须标明。 |
 | **多平台 handler 算力如何与链路事件需求对齐，误差线又有什么区别？**<br>[<img src="../experimental/assets/arxiv-2026-pcm-F10.png" alt="PCM F10：11种 CC/LB handler 三平台调用吞吐分组柱与 800 Gb/s 事件需求横线。" width="260">](../experimental/assets/arxiv-2026-pcm-F10.png)<br>[读法](experimental-cost.md#pcm-f10) · [署名](../experimental/README.md#pcm-f10) | 分组柱适合并列同一个指标的不同配置；给误差线逐平台定义并标清需求线的推导假设，总吞吐与单线程效率分开。 |
 | **首包发出与最后一包发完，是哪一段请求延迟？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F14.png" alt="OpenRDMA F14：消息大小与 PMTU 两组扫描，首包起发、全包发完两条折线。" width="260">](../experimental/assets/arxiv-2026-openrdma-F14.png)<br>[读法](experimental-cost.md#openrdma-f14) · [署名](../experimental/README.md#openrdma-f14) | 同一事件起点下画多条结束边界，分别标明 SOF、EOF 或远端完成；若配置点不是等间隔连续自变量，不用视觉斜率推算成本。 |
 | **多路径调度在什么消息大小和 QP 数下反而变差？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F13.png" alt="OpenRDMA F13：3 种消息大小、3 种 QP 数、两种调度策略；上吞吐、下平均完成时间。" width="260">](../experimental/assets/arxiv-2026-openrdma-F13.png)<br>[读法](experimental-cost.md#openrdma-f13) · [署名](../experimental/README.md#openrdma-f13) | 用按消息大小分列、吞吐/时延分行的小多图协同对照，每行共享刻度；突出反例及指标定义，不以最大收益代表所有配置。 |
