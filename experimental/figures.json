@@ -2642,6 +2642,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Appendix A synthetic 500us RTT every 25th CC update in UCCL; single run per curve, 400k datapath observations. ECDF conditions on nonzero signed CWND adjustments in MiB; unchanged fractions separately reported, not derivable from plotted curves. Distribution agreement not paired per-event equivalence."
+    },
+    {
+      "id": "arxiv-2025-laser-onn-training-f32",
+      "source_id": "arxiv-2025-laser-onn-training",
+      "figure": "F32",
+      "physical_page": 46,
+      "asset": "assets/arxiv-2025-laser-onn-training-F32.png",
+      "sha256": "2da7ee5a787f583e46a3a5fdc5c84c24080db9e1c6418cd2c66e74a7f6fede21",
+      "width": 2250,
+      "height": 972,
+      "crop_box_pdf_points": [
+        123,
+        230,
+        498,
+        392
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Selected LA-VCSEL, §7 convergence MSE vs physical seconds and optimization epochs on paired log x axes. PEPG ~1900s/~140 epochs vs CMA-ES ~6240s/~200 epochs to 0.4 MSE. Different per-epoch work; results task-specific. Inset retained."
+    },
+    {
+      "id": "arxiv-2025-laser-onn-training-f33",
+      "source_id": "arxiv-2025-laser-onn-training",
+      "figure": "F33",
+      "physical_page": 47,
+      "asset": "assets/arxiv-2025-laser-onn-training-F33.png",
+      "sha256": "d4ca8fd2c0ced3836650eba43e792d421003c55d1b208235332c9b4d3aa1512c",
+      "width": 2148,
+      "height": 912,
+      "crop_box_pdf_points": [
+        99,
+        70,
+        457,
+        222
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7 epoch time vs parameter count, log-log; SPSA two measurements; population p=10 then ceil(.01N); empirical scaling, not formal complexity proof. Forward-pass timing breakdown separately includes 4000-image DMD batch; not single-sample inference or complete training epoch."
     }
   ],
   "sources": {
@@ -3291,6 +3329,28 @@
       "sha256": "332e511dea5401e0fa24edfa10bbb9cf8b6336e25f8b7c6cb41032d2c5ba2cd1",
       "license_evidence": "Exact version https://arxiv.org/abs/2610.13130v1 explicitly links CC BY 4.0. F6/F7/F8/F9/F10/F11, captions and §§7.3–7.5 and Appendix A inspected; no separate third-party figure restriction or attribution.",
       "modifications": "Whole F6/F7/F8/F9/F10/F11 individually cropped at 432 dpi, original labels and axes preserved, captions excluded; no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2025-laser-onn-training": {
+      "title": "Model-free front-to-end training of a large high performance laser neural network",
+      "authors": [
+        "Anas Skalli",
+        "Satoshi Sunada",
+        "Mirko Goldmann",
+        "Marcin Gebski",
+        "Stephan Reitzenstein",
+        "James A. Lott",
+        "Tomasz Czyszanowski",
+        "Daniel Brunner"
+      ],
+      "version": "arXiv:2503.16943v1, 21 March 2025, 59-page preprint",
+      "doi": "10.48550/arXiv.2503.16943",
+      "url": "https://arxiv.org/pdf/2503.16943v1",
+      "bytes": 9340664,
+      "sha256": "d93a2aafa197e2e49bead25fb0b5c80a10aa3723387c2a5b9de3226fa54b9860",
+      "license_evidence": "Exact version https://arxiv.org/abs/2503.16943v1 explicitly links CC BY 4.0. F32/F33, captions and §7 inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F32/F33 individually cropped at 432 dpi, original labels, axes and F32 inset preserved, captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

@@ -120,3 +120,22 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 动态系统以共同时间轴、同一身份颜色及阶段分界呈现输入变化与控制响应，另外以 ECDF 描述事件批量；指标虽同单位也必须分别命名。 对读 [F3/F4 策略与工具边界](design-specialized.md#pcm-handler-shell) 和 [F6 模拟与算术验证](experimental-validation.md#pcm-f6)。
 
 </details>
+
+<a id="laser-onn-f32"></a>
+## 原图卡：同一训练收敛曲线，用 epoch 和真实时间为何得出不同排序？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Laser ONN F32：选定 LA-VCSEL 的 SPSA、CMA-ES、PEPG 收敛 MSE 随时间和 epoch 变化。](../experimental/assets/arxiv-2025-laser-onn-training-F32.png)](../experimental/assets/arxiv-2025-laser-onn-training-F32.png)
+
+**F32，物理 p46，arXiv:2503.16943v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#laser-onn-f32) · [原文](https://arxiv.org/pdf/2503.16943v1#page=46) · §7。
+
+**先看图：** 前100个 epoch 的误差更低，是否必然代表训练更快？
+
+<details><summary>读法与证据边界</summary>
+
+§7 的同一个选定 LA-VCSEL 比较优化器，两个面板的纵轴均为 MSE、横轴对数刻度，左为物理训练时间秒，右为优化步数 epoch。不同算法更新所需测量数量、数字计算开销不同，一个 epoch 不是相同时间或能量。正文给出达到 MSE 0.4 的例子：PEPG 约140 epoch/1900 s，CMA-ES 约200 epoch/6240 s，时间比约3.3×；仅用迭代数低估差异。固定时间预算下 SPSA 在所测任务的部分范围优于 CMA-ES，不能只读右图给全局排名。左上小图为所选器件的可视标识，不是第四条数据系列。曲线的起伏是误差序列，不等于置信区间；这不是所有任务的普遍最优算法。
+
+**数据 → 画法：** 配对画同一目标函数随迭代数与墙钟时间的变化，保留同一颜色/误差轴；以达到共同阈值的时间比较，另说明训练运行条件。 对读 [F17 光路与训练反馈](design-specialized.md#laser-onn-training-loop) 和 [F33 单步开销](experimental-components.md#laser-onn-f33)。
+
+</details>

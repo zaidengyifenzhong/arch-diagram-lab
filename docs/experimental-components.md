@@ -638,3 +638,22 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 **数据 → 画法：** 将端到端速率、调用频率、批量分布与独立微基准开销分面；保留各自机器、分母和误差线定义，不能伪造统一实验条件。 对读 [F3/F4 策略与工具边界](design-specialized.md#pcm-handler-shell)、[F7 真机网络](experimental-time.md#pcm-f7)。
 
 </details>
+
+<a id="laser-onn-f33"></a>
+## 原图卡：如何用单 epoch 时间和单次前向时间分解解释训练开销？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Laser ONN F33：SPSA/CMA-ES/PEPG 每 epoch 秒数随参数数变化，右为前向过程耗时堆叠柱。](../experimental/assets/arxiv-2025-laser-onn-training-F33.png)](../experimental/assets/arxiv-2025-laser-onn-training-F33.png)
+
+**F33，物理 p47，arXiv:2503.16943v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#laser-onn-f33) · [原文](https://arxiv.org/pdf/2503.16943v1#page=47) · §7。
+
+**先看图：** 右侧单次 forward pass 的总时长能直接当左侧每 epoch 时间吗？对数图上的 O(N^1.85) 是复杂度证明还是经验拟合？
+
+<details><summary>读法与证据边界</summary>
+
+§7 左图 N 是参数总数，log-log 轴；SPSA 每次更新两次测量，epoch 时间近似恒定。PEPG/CMA-ES 需逐个评价 population，N≤1000 时 p=10，N>1000 时 p=ceil(0.01N)；虚线处改变种群预算，不能把整段斜率理解为固定 p 复杂度。作者报告 PEPG 与 CMA-ES 在此实验的经验尺度 O(N^0.98)、O(N^1.85)，后者包含协方差矩阵计算开销，仍依赖所用数字主机（Dell Precision i5-6400、8GB）。右图是实验装置一次前向的分解，SLM 为主要耗时，DMD batch 指展示4000张图像的批次，另含示波器传输、滤波和权重 resize。它不是单张图推理时间，也不是训练 epoch 的完整开销；要解释 F32 还需乘该算法的实际测量次数，并处理其他优化计算。
+
+**数据 → 画法：** 规模扫描配合明确的资源预算变点与经验拟合；用绝对秒数堆叠柱列出一次操作的阶段，不把单位操作代价直接当整体训练时间。 对读 [F17 光路与训练反馈](design-specialized.md#laser-onn-training-loop) 和 [F32 收敛时间](experimental-time.md#laser-onn-f32)。
+
+</details>

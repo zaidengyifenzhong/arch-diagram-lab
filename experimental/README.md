@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 31 篇、139 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 32 篇、141 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1756,3 +1756,29 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11 图内、图注与正文未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F11 以 432 dpi 裁切栅格化，保留图形、坐标及标签，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+<a id="laser-onn-f32"></a>
+## Laser ONN F32：同一训练收敛曲线，用 epoch 和真实时间为何得出不同排序？
+
+[原文物理 p46](https://arxiv.org/pdf/2503.16943v1#page=46) · [读图与统计边界](../docs/experimental-time.md#laser-onn-f32)
+
+![Laser ONN F32：选定 LA-VCSEL 的 SPSA、CMA-ES、PEPG 收敛 MSE 随时间和 epoch 变化。](assets/arxiv-2025-laser-onn-training-F32.png)
+
+署名：Anas Skalli、Satoshi Sunada、Mirko Goldmann、Marcin Gebski、Stephan Reitzenstein、James A. Lott、Tomasz Czyszanowski、Daniel Brunner。*Model-free front-to-end training of a large high performance laser neural network*。[arXiv DOI 10.48550/arXiv.2503.16943](https://doi.org/10.48550/arXiv.2503.16943)。样本外补充；59 页 [arXiv:2503.16943v1](https://arxiv.org/abs/2503.16943v1)，2025-03-21 预印本。源文件 9,340,664 字节，SHA-256 `d93a2aafa197e2e49bead25fb0b5c80a10aa3723387c2a5b9de3226fa54b9860`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F32 图内、图注与 §7 未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F32 以 432 dpi 裁切栅格化，保留图形、坐标及标签，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+<a id="laser-onn-f33"></a>
+## Laser ONN F33：如何用单 epoch 时间和单次前向时间分解解释训练开销？
+
+[原文物理 p47](https://arxiv.org/pdf/2503.16943v1#page=47) · [读图与统计边界](../docs/experimental-components.md#laser-onn-f33)
+
+![Laser ONN F33：SPSA/CMA-ES/PEPG 每 epoch 秒数随参数数变化，右为前向过程耗时堆叠柱。](assets/arxiv-2025-laser-onn-training-F33.png)
+
+署名：Anas Skalli、Satoshi Sunada、Mirko Goldmann、Marcin Gebski、Stephan Reitzenstein、James A. Lott、Tomasz Czyszanowski、Daniel Brunner。*Model-free front-to-end training of a large high performance laser neural network*。[arXiv DOI 10.48550/arXiv.2503.16943](https://doi.org/10.48550/arXiv.2503.16943)。样本外补充；59 页 [arXiv:2503.16943v1](https://arxiv.org/abs/2503.16943v1)，2025-03-21 预印本。源文件 9,340,664 字节，SHA-256 `d93a2aafa197e2e49bead25fb0b5c80a10aa3723387c2a5b9de3226fa54b9860`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F33 图内、图注与 §7 未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F33 以 432 dpi 裁切栅格化，保留图形、坐标及标签，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **139 张实验原图（31 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **141 张实验原图（32 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **同一训练收敛曲线，用 epoch 和真实时间为何得出不同排序？**<br>[<img src="../experimental/assets/arxiv-2025-laser-onn-training-F32.png" alt="Laser ONN F32：选定 LA-VCSEL 的 SPSA、CMA-ES、PEPG 收敛 MSE 随时间和 epoch 变化。" width="260">](../experimental/assets/arxiv-2025-laser-onn-training-F32.png)<br>[读法](experimental-time.md#laser-onn-f32) · [署名](../experimental/README.md#laser-onn-f32) | 配对画同一目标函数随迭代数与墙钟时间的变化，保留同一颜色/误差轴；以达到共同阈值的时间比较，另说明训练运行条件。 |
 | **真实网络分阶段加减发送端，怎样同时呈现速率、公平性和合并事件？**<br>[<img src="../experimental/assets/arxiv-2026-pcm-F7.png" alt="PCM F7：三发送端 goodput 和 pacer rate 随时间变化、公平性时间线及 ACK 合并 ECDF。" width="260">](../experimental/assets/arxiv-2026-pcm-F7.png)<br>[读法](experimental-time.md#pcm-f7) · [署名](../experimental/README.md#pcm-f7) | 动态系统以共同时间轴、同一身份颜色及阶段分界呈现输入变化与控制响应，另外以 ECDF 描述事件批量；指标虽同单位也必须分别命名。 |
 | **多 Worker 的 KV 负载随迭代改变，怎样比较调度后的历史轨迹？**<br>[<img src="../experimental/assets/arxiv-2026-evolving-workloads-F4.png" alt="Evolving Workloads F4：Random、JSQ、BR-0、BR-H predicted ExactMatch 四面板，各八条 KV workload 随 decode step 变化的轨迹。" width="260">](../experimental/assets/arxiv-2026-evolving-workloads-F4.png)<br>[读法](experimental-time.md#evolving-workloads-f4) · [署名](../experimental/README.md#evolving-workloads-f4) | 分面标清同一观测窗口、worker 身份及各自刻度；步号不是时间，负载差不是等待秒数。 |
 | **请求序号与到达时间：如何画出多应用负载？**<br>[<img src="../experimental/assets/arxiv-2024-blockllm-F17.png" alt="BlockLLM F17：多条不同颜色的请求到达时间曲线，横轴请求序号，纵轴到达时间。" width="260">](../experimental/assets/arxiv-2024-blockllm-F17.png)<br>[读法](experimental-time.md#blockllm-f17) · [署名](../experimental/README.md#blockllm-f17) | 请求序号与到达时间不是服务耗时。 |
@@ -116,6 +117,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **如何用单 epoch 时间和单次前向时间分解解释训练开销？**<br>[<img src="../experimental/assets/arxiv-2025-laser-onn-training-F33.png" alt="Laser ONN F33：SPSA/CMA-ES/PEPG 每 epoch 秒数随参数数变化，右为前向过程耗时堆叠柱。" width="260">](../experimental/assets/arxiv-2025-laser-onn-training-F33.png)<br>[读法](experimental-components.md#laser-onn-f33) · [署名](../experimental/README.md#laser-onn-f33) | 规模扫描配合明确的资源预算变点与经验拟合；用绝对秒数堆叠柱列出一次操作的阶段，不把单位操作代价直接当整体训练时间。 |
 | **跨 NUMA 的调用频率和处理开销如何解释，能否等同网络吞吐下降？**<br>[<img src="../experimental/assets/arxiv-2026-pcm-F8.png" alt="PCM F8：数据通路线程扫描、handler 调用率、每调用更新数与 shell 时间分解。" width="260">](../experimental/assets/arxiv-2026-pcm-F8.png)<br>[读法](experimental-components.md#pcm-f8) · [署名](../experimental/README.md#pcm-f8) | 将端到端速率、调用频率、批量分布与独立微基准开销分面；保留各自机器、分母和误差线定义，不能伪造统一实验条件。 |
 | **顺序完成的等待成本，如何拆出屏障与输出阻塞？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F18.png" alt="OpenRDMA F18：Flag 释放分段堆叠柱及 QP0/QP3 等待随头部延迟变化的折线。" width="260">](../experimental/assets/arxiv-2026-openrdma-F18.png)<br>[读法](experimental-components.md#openrdma-f18) · [署名](../experimental/README.md#openrdma-f18) | 对一个完整等待区间用可加的事件段堆叠柱；再画被控制因素对不同请求的等待曲线，单位、终点、测试台时钟必须明确。 |
 | **两种芯片版本的功耗扇区能直接比较瓦数吗？**<br>[<img src="../experimental/assets/arxiv-2022-photofourier-F12.png" alt="PhotoFourier F12：CG 与 NG 两种模型的功耗组成饼图。" width="260">](../experimental/assets/arxiv-2022-photofourier-F12.png)<br>[读法](experimental-components.md#photofourier-f12) · [署名](../experimental/README.md#photofourier-f12) | 比较两个组成分布并保留各自总量；若结论是绝对功耗，用同一 W 轴的堆叠柱或另列总量，不能只比较角度。 |
