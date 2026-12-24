@@ -2718,6 +2718,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "One-vs-all independently trained binaries; overlapping bars are independent accuracies, truncated y-axis, Table 5 cross-class mean; VCSEL OFF trained PEPG retains MMF and intensity detection."
+    },
+    {
+      "id": "arxiv-2025-straw-f3",
+      "source_id": "arxiv-2025-straw",
+      "figure": "F3",
+      "physical_page": 2,
+      "asset": "assets/arxiv-2025-straw-F3.png",
+      "sha256": "c22b4e8fe43b5686126ccb129e272086797966209505743e722829d408e46abd",
+      "width": 1536,
+      "height": 408,
+      "crop_box_pdf_points": [
+        310,
+        54,
+        566,
+        122
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Reference hypothetical ideal SSD, normalized RR page copies by workload and P/E group; baseline ratio one; not total writes, lifetime, or physical paired benchmark."
+    },
+    {
+      "id": "arxiv-2025-straw-f4",
+      "source_id": "arxiv-2025-straw",
+      "figure": "F4",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2025-straw-F4.png",
+      "sha256": "aaa44c8282ae051737903393c61eacba7569c132dc661e712c97646661912f29",
+      "width": 1524,
+      "height": 480,
+      "crop_box_pdf_points": [
+        47,
+        54,
+        301,
+        134
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "160 chips / 19,200 blocks characterization; worst WL per group, adjacent-read fraction not percentile statistic; measured thresholds, not fitted error or FTL performance."
     }
   ],
   "sources": {
@@ -3277,8 +3315,8 @@
       "url": "https://arxiv.org/pdf/2501.02517v1",
       "bytes": 1026441,
       "sha256": "085fa24166188865ea1bd95fa0c137d5ab4b5e40ace62be890fb9b019997cd56",
-      "license_evidence": "Exact version https://arxiv.org/abs/2501.02517v1 explicitly links CC BY 4.0. F2/F8/F9, captions and §§II,IV inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F2/F8/F9 individually cropped at 432 dpi; axes, bars, threshold lines and labels preserved; numbered main captions and surrounding text excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2501.02517v1 explicitly links CC BY 4.0. F2/F3/F4/F8/F9, captions and §§II–IV inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F2/F3/F4/F8/F9 individually cropped at 432 dpi; axes, bars, threshold lines and labels preserved; numbered main captions and surrounding text excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

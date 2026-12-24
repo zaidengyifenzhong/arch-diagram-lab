@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 32 篇、143 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 32 篇、145 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1810,3 +1810,31 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F35 图内、图注与 §7 未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F35 以 432 dpi 裁切栅格化，保留原图坐标、数据、颜色与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="straw-f3"></a>
+## STRAW F3：现实异质性相对理想器件，内部额外工作量如何归一化？
+
+[原文物理 p2](https://arxiv.org/pdf/2501.02517v1#page=2) · [读图与统计边界](../docs/experimental-components.md#straw-f3)
+
+![STRAW F3：两种 P/E 磨损条件、六种负载下 SSDreal 相对 SSDideal 的 RR 页复制数。](assets/arxiv-2025-straw-F3.png)
+
+署名：Myoungjun Chun、Jaeyong Lee、Inhyuk Choi、Jisung Park、Myungsuk Kim、Jihong Kim。*STRAW: A Stress-Aware WL-Based Read Reclaim Technique for High-Density NAND Flash-Based SSDs*。[arXiv DOI 10.48550/arXiv.2501.02517](https://doi.org/10.48550/arXiv.2501.02517)。样本外补充；4 页 [arXiv:2501.02517v1](https://arxiv.org/abs/2501.02517v1)，2025-01-05 预印本，不宣称正式期刊版本。源文件 1,026,441 字节，SHA-256 `085fa24166188865ea1bd95fa0c137d5ab4b5e40ace62be890fb9b019997cd56`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F3 图内、图注与正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F3 以 432 dpi 裁切栅格化，保留图形、坐标、标签与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="straw-f4"></a>
+## STRAW F4：器件特性建模前，如何对齐组别、磨损和相邻访问比例？
+
+[原文物理 p3](https://arxiv.org/pdf/2501.02517v1#page=3) · [读图与统计边界](../docs/experimental-validation.md#straw-f4)
+
+![STRAW F4：0K、1K、2K P/E cycles 下四类字线组随相邻字线读取占比变化的最大读次数。](assets/arxiv-2025-straw-F4.png)
+
+署名：Myoungjun Chun、Jaeyong Lee、Inhyuk Choi、Jisung Park、Myungsuk Kim、Jihong Kim。*STRAW: A Stress-Aware WL-Based Read Reclaim Technique for High-Density NAND Flash-Based SSDs*。[arXiv DOI 10.48550/arXiv.2501.02517](https://doi.org/10.48550/arXiv.2501.02517)。样本外补充；4 页 [arXiv:2501.02517v1](https://arxiv.org/abs/2501.02517v1)，2025-01-05 预印本，不宣称正式期刊版本。源文件 1,026,441 字节，SHA-256 `085fa24166188865ea1bd95fa0c137d5ab4b5e40ace62be890fb9b019997cd56`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F4 图内、图注与正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F4 以 432 dpi 裁切栅格化，保留图形、坐标、标签与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

@@ -657,3 +657,23 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 **数据 → 画法：** 规模扫描配合明确的资源预算变点与经验拟合；用绝对秒数堆叠柱列出一次操作的阶段，不把单位操作代价直接当整体训练时间。 对读 [F17 光路与训练反馈](design-specialized.md#laser-onn-training-loop) 和 [F32 收敛时间](experimental-time.md#laser-onn-f32)。
 
 </details>
+
+
+<a id="straw-f3"></a>
+## 原图卡：现实异质性相对理想器件，内部额外工作量如何归一化？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![STRAW F3：两种 P/E 磨损条件、六种负载下 SSDreal 相对 SSDideal 的 RR 页复制数。](../experimental/assets/arxiv-2025-straw-F3.png)](../experimental/assets/arxiv-2025-straw-F3.png)
+
+**F3，物理 p2，arXiv:2501.02517v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#straw-f3) · [原文](https://arxiv.org/pdf/2501.02517v1#page=2)。
+
+**先看图：** 图中没有 SSDideal 的柱，是否表示理想 SSD 没有发生任何复制？
+
+<details><summary>读法与证据边界</summary>
+
+§II 比较采用块级 RR 的 SSDreal 与假设读扰对称的 SSDideal：后者各非目标字线承受相同扰动、容限取 Fig.1(b) 中位数，两者均以最坏访问模式确定 RCMAX。纵轴为每工作负载与磨损配置下 RR 触发页复制数相对 SSDideal 的倍数；理想基准为1而非0。原文报告 1K、2K P/E cycles 下平均 10.5×、15.4×。这不是总写入字节、端到端延迟或 SSD 寿命倍率。SSDreal 名称表达真实器件特性的模型对照，不能凭图断定逐负载数据来自两台真实 SSD 的实测，其中理想 SSD 本身就是假设。
+
+**数据 → 画法：** 按磨损和工作负载分组，基准可用1×参考线标明，图注写清假设对照与每组归一化分母；不能仅凭相对柱恢复原始复制数。 对读 [F6/F7 回收机制](design-systems.md#straw-read-reclaim) 与 [F2 字线表征](experimental-validation.md#straw-f2)。
+
+</details>

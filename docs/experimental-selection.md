@@ -138,6 +138,8 @@
 | 单位训练步规模、资源预算变点与单次前向阶段分解 | 规模扫描配合明确的资源预算变点与经验拟合；用绝对秒数堆叠柱列出一次操作的阶段，不把单位操作代价直接当整体训练时间。 | [Laser ONN F33](experimental-components.md#laser-onn-f33) |
 | 双方向参数扫描、不同纵轴及共同参考 | 把两种自变量分面，标注各自固定量、对数尺度和共享参考；若采用不同纵轴范围，不用线条视觉振幅比较，数值波动应另报重复统计。 | [Laser ONN F34](experimental-validation.md#laser-onn-f34) |
 | 逐类独立准确率、重叠柱及消融基线 | 独立方案用并列柱或点图，避免重叠被误读为堆叠；截断纵轴加明显提示，明确任务是逐类二分类，另表列平均和基线控制条件。 | [Laser ONN F35](experimental-validation.md#laser-onn-f35) |
+| 假设理想器件作归一化参考 | 按磨损和工作负载分组，基准可用1×参考线标明，图注写清假设对照与每组归一化分母；不能仅凭相对柱恢复原始复制数。 | [STRAW F3](experimental-components.md#straw-f3) |
+| 物理器件极值表征与模型输入 | 对影响模型参数的多个条件分面，共享坐标和组别颜色；给每点明确统计对象（最差字线）与占比的分母，再另表模型参数或另图给预测误差。 | [STRAW F4](experimental-validation.md#straw-f4) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

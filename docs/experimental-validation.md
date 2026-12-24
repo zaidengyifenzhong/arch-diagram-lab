@@ -311,3 +311,23 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 **数据 → 画法：** 独立方案用并列柱或点图，避免重叠被误读为堆叠；截断纵轴加明显提示，明确任务是逐类二分类，另表列平均和基线控制条件。 对读 [F17 光路与训练反馈](design-specialized.md#laser-onn-training-loop)、[F32 收敛时间](experimental-time.md#laser-onn-f32)。
 
 </details>
+
+
+<a id="straw-f4"></a>
+## 原图卡：器件特性建模前，如何对齐组别、磨损和相邻访问比例？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![STRAW F4：0K、1K、2K P/E cycles 下四类字线组随相邻字线读取占比变化的最大读次数。](../experimental/assets/arxiv-2025-straw-F4.png)](../experimental/assets/arxiv-2025-straw-F4.png)
+
+**F4，物理 p3，arXiv:2501.02517v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#straw-f4) · [原文](https://arxiv.org/pdf/2501.02517v1#page=3)。
+
+**先看图：** 一个点的纵坐标代表该组平均读次数，还是组内最差字线的可靠读次数？
+
+<details><summary>读法与证据边界</summary>
+
+§III-A 对 160 个真实 3D TLC 芯片、19,200 个块进行表征；按初始 RBER 将字线分为 Best/Good/Bad/Worst 四组。每点 (x,y) 表示同块读中 x% 来自相邻字线、其余来自非相邻字线时，该组最差字线可承受的最大读取次数 y。横轴虽印为 Percentile，正文定义是读占比，并非分位统计。三面的 P/E cycles 0K/1K/2K 改变磨损，颜色共享组别而不是四种算法。相邻读取平均扰动约为非相邻的 8.4×（正文）；2K PEC 下 Best 组 α=8.7。此图是器件表征、用于 F5 模型参数推导，不是拟合误差或 FTL 仿真性能；无误差条，不能推断组内方差。
+
+**数据 → 画法：** 对影响模型参数的多个条件分面，共享坐标和组别颜色；给每点明确统计对象（最差字线）与占比的分母，再另表模型参数或另图给预测误差。 对读 [F6/F7 回收机制](design-systems.md#straw-read-reclaim) 与 [F2 字线表征](experimental-validation.md#straw-f2)。
+
+</details>
