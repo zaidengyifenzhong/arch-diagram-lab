@@ -859,3 +859,22 @@ F9(a) 将两个匹配的标量种子打包，(b) 展开为混合标量—向量 
 </details>
 
 [返回工具缩略入口](design-browse.md#browse-software)
+
+<a id="isamore-pair-sampling"></a>
+### 用定义和具体示例对照配对与采样
+
+[![ISAMORE F8：结构哈希定义、等价类配对判断与候选模式采样。](../gallery/assets/asplos-2026-isamore-F8-f70069fc357335e8.png)](../gallery/papers/asplos-2026-isamore.md#f8)
+
+*同版新原图 · ISAMORE，ASPLOS 2026，物理 p7 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/asplos-2026-isamore.md#f8) · [§5.2 原文](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=7)*
+
+**先看图：** 绿框里的 ✓ 和下方候选式的绿色高亮是否表示同一件事？如果 d 的公式统计不同的位，能否仅凭图推断“距离越大越相似”？
+
+<details><summary>答案与可复用画法</summary>
+
+F8(a) 给出结构哈希、距离与采样特征定义，(b) 用✓/×标明等价类 ⑨、⑩ 配对和 ⑨、⑦ 不配对，再用高亮与删除线区分候选模式。§5.2（物理p6–7）说明先排除结果类型不同的类，再进行配对和启发式采样；跨类模式不是最终硬件指令。须保留原文一处不一致：(a) 的 d 公式按不等位求和，(b) 却用 d>Θ 标记配对，正文称 Jaccard distance 并称分数越高越相似。这里仅报告图示的取舍，不自行补齐或反推具体阈值方向。
+
+**画法：** 把定义放一侧、具体对象的接受／拒绝与候选保留放另一侧，并用对象编号贯穿两侧。区别“是否探索这对等价类”与“探索后保留哪些模式”；不要把两次选择合成一个绿色箭头。与 [F3 等价类与共同模式](#isamore-egraph-patterns) 和 [F9 向量化表示](#isamore-vector-pruning) 对读；没有额外证据时，图文冲突不宜替作者修正。
+
+</details>
+
+[返回工具缩略入口](design-browse.md#browse-software)

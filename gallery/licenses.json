@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录52篇论文的249个非实验图示条目（247个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE 共13篇／66张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录52篇论文的250个非实验图示条目（248个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE 共13篇／67张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -6216,6 +6216,44 @@
       ],
       "dpi": 432,
       "review_note": "Exact PDF SHA-256 matched. Physical p1 CC BY 4.0; p7 complete Figure 9/caption and sections 5.3 on p7–8 checked. All three panels, explicit omissions, cycle annotations and arrows retained. No figure-specific third-party credit or license exception found. Nonexperimental representation transformation, not a hardware trace or result."
+    },
+    {
+      "id": "asplos-2026-isamore-F8-f70069fc357335e8",
+      "asset": "assets/asplos-2026-isamore-F8-f70069fc357335e8.png",
+      "paper_id": "asplos-2026-isamore",
+      "paper_short": "ISAMORE · ASPLOS 2026 · 样本外补充",
+      "paper_title": "Finding Reusable Instructions via E-Graph Anti-Unification",
+      "figure_number": 8,
+      "figure_title": "图 8",
+      "figure_type": "结构哈希定义与候选配对、采样示例图",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 2545,
+      "height": 735,
+      "source_url": "https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=7",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 8 cropped from the exact 15-page author-repository PDF at 360 dpi; formulas, both panels, e-class numbering, threshold comparisons, selected and crossed-out candidates retained; caption and adjacent Figure 9 excluded; no redrawing or recoloring.",
+      "attribution": "Youwei Xiao, Chenyun Yin, Yitian Sun, Yuyang Zou, Yun Liang. Finding Reusable Instructions via E-Graph Anti-Unification. ASPLOS 2026 Volume 2. DOI: https://doi.org/10.1145/3779212.3790162. Copyright 2026 held by owner/authors. Source: https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf. 15-page ASPLOS 2026 author-repository proceedings PDF, fixed commit 5f51b1d432a61d8be01eac0e29445881d80395e2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from the exact 15-page author-repository PDF at 360 dpi; formulas, both panels, e-class numbering, threshold comparisons, selected and crossed-out candidates retained; caption and adjacent Figure 9 excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "ISAMORE F8：结构哈希定义、等价类配对判断与候选模式采样。",
+      "source_note": "F8(a) 给出结构哈希、距离与采样特征定义，(b) 用✓/×标明等价类 ⑨、⑩ 配对和 ⑨、⑦ 不配对，再用高亮与删除线区分候选模式。§5.2（物理p6–7）说明先排除结果类型不同的类，再进行配对和启发式采样；跨类模式不是最终硬件指令。须保留原文一处不一致：(a) 的 d 公式按不等位求和，(b) 却用 d>Θ 标记配对，正文称 Jaccard distance 并称分数越高越相似。这里仅报告图示的取舍，不自行补齐或反推具体阈值方向。",
+      "sha256": "f70069fc357335e8ed1662efabf80cdf675a1e8174f37893748114ddda0224f8",
+      "source_pdf_sha256": "34da4e5e7df08872cf423784fbe87eda34f701d6f6ec9e2186d9072bb4d0a408",
+      "license_evidence_url": "https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=1",
+      "size_bytes": 287003,
+      "git_blob_sha": "5052c7e14697e9dfbfa3bf8a3ba4bf18f2bcd415",
+      "source_version": "15-page ASPLOS 2026 author-repository proceedings PDF, fixed commit 5f51b1d432a61d8be01eac0e29445881d80395e2",
+      "source_git_commit": "5f51b1d432a61d8be01eac0e29445881d80395e2",
+      "source_git_blob": "9d490894c8cce4c79eb2394953accb4c9bcec7ff",
+      "crop_box_pdf_points": [
+        51,
+        68,
+        560,
+        215
+      ],
+      "dpi": 360,
+      "review_note": "Exact PDF SHA-256 matched. Physical p1 CC BY 4.0, p7 Figure 8/caption and §5.2 on p6–7 checked. Complete (a) formulas and (b) worked example, labels and selected/rejected markers retained. No third-party credit or license exception found. Formula/decision/example and prose tension noted rather than silently corrected. Nonexperimental algorithm illustration; no code execution."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."

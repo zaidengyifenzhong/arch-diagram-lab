@@ -2,15 +2,15 @@
 
 [返回图集](../README.md) · ISAMORE · ASPLOS 2026 · 样本外补充
 
-研究对象：编译器、语言与中间表示。15 页作者仓库会议排版稿；固定样本外，收录非实验 F3/F4/F9。实验 [F10 面积—性能取舍](../../docs/experimental-cost.md#isamore-f10)独立计数。
+研究对象：编译器、语言与中间表示。15 页作者仓库会议排版稿；固定样本外，收录非实验 F3/F4/F8/F9。实验 [F10 面积—性能取舍](../../docs/experimental-cost.md#isamore-f10)独立计数。
 
 [设计精选：表示、优化控制和产物](../../docs/design-execution.md#isamore-instruction-flow) · [原文 §3 物理 p4](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=4)
 
-版本：[固定 Git PDF](https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf)；1,618,661 字节，Git blob `9d490894c8cce4c79eb2394953accb4c9bcec7ff`，SHA-256 `34da4e5e7df08872cf423784fbe87eda34f701d6f6ec9e2186d9072bb4d0a408`。首页明确 CC BY 4.0；逐图核对 F3/F4/F9、图注及 §2.2/§3/§5.3，无第三方署名或许可例外。源 PDF 不随库发布，不声明与出版社文件字节相同。
+版本：[固定 Git PDF](https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf)；1,618,661 字节，Git blob `9d490894c8cce4c79eb2394953accb4c9bcec7ff`，SHA-256 `34da4e5e7df08872cf423784fbe87eda34f701d6f6ec9e2186d9072bb4d0a408`。首页明确 CC BY 4.0；逐图核对 F3/F4/F8/F9、图注及 §2.2/§3/§5.2/§5.3，无第三方署名或许可例外。源 PDF 不随库发布，不声明与出版社文件字节相同。
 
 ## 图号导航
 
-[F3：等价表示与候选模式](#f3) · [F4：工具流程](#f4) · [F9：向量表示与无环剪枝](#f9) · [F10：实验原图](../../docs/experimental-cost.md#isamore-f10) · [F11：模式比较与条件](../../docs/experimental-components.md#isamore-f11) · [F12：真实库的模块与整库指标](../../docs/experimental-cost.md#isamore-f12)
+[F3：等价表示与候选模式](#f3) · [F4：工具流程](#f4) · [F8：候选配对与采样](#f8) · [F9：向量表示与无环剪枝](#f9) · [F10：实验原图](../../docs/experimental-cost.md#isamore-f10) · [F11：模式比较与条件](../../docs/experimental-components.md#isamore-f11) · [F12：真实库的模块与整库指标](../../docs/experimental-cost.md#isamore-f12)
 
 ## F4
 
@@ -53,3 +53,17 @@ F9(a) 将两个匹配的标量种子打包，(b) 展开为混合标量—向量 
 署名：Youwei Xiao, Chenyun Yin, Yitian Sun, Yuyang Zou, Yun Liang. Finding Reusable Instructions via E-Graph Anti-Unification. ASPLOS 2026 Volume 2. DOI: https://doi.org/10.1145/3779212.3790162. Copyright 2026 held by owner/authors. Source: https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf. 15-page ASPLOS 2026 author-repository proceedings PDF, fixed commit 5f51b1d432a61d8be01eac0e29445881d80395e2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 9 cropped from the exact 15-page author-repository PDF at 432 dpi; three stages, seeds, labels, arrows, cycle highlights and explicit omissions retained; caption and adjacent Figure 8 excluded; no redrawing or recoloring. No endorsement implied.
 
 裁框：`[316,250,560,428]` PDF点；432 dpi；1464×1068；PNG SHA-256 `f7d0b4438d4167ac82a5efb969391cf08a702b31aa8fdb2fd632b32f7a1347d6`。
+
+## F8
+
+**非实验图 · 结构哈希定义与候选配对、采样示例图**
+
+![ISAMORE F8：结构哈希定义、等价类配对判断与候选模式采样。](../assets/asplos-2026-isamore-F8-f70069fc357335e8.png)
+
+[原文 §5.2／物理 p7](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-execution.md#isamore-pair-sampling) · [F4 工具总览](#f4)
+
+F8(a) 给出结构哈希、距离与采样特征定义，(b) 用✓/×标明等价类 ⑨、⑩ 配对和 ⑨、⑦ 不配对，再用高亮与删除线区分候选模式。§5.2（物理p6–7）说明先排除结果类型不同的类，再进行配对和启发式采样；跨类模式不是最终硬件指令。须保留原文一处不一致：(a) 的 d 公式按不等位求和，(b) 却用 d>Θ 标记配对，正文称 Jaccard distance 并称分数越高越相似。这里仅报告图示的取舍，不自行补齐或反推具体阈值方向。
+
+署名：Youwei Xiao, Chenyun Yin, Yitian Sun, Yuyang Zou, Yun Liang. Finding Reusable Instructions via E-Graph Anti-Unification. ASPLOS 2026 Volume 2. DOI: https://doi.org/10.1145/3779212.3790162. Copyright 2026 held by owner/authors. Source: https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf. 15-page ASPLOS 2026 author-repository proceedings PDF, fixed commit 5f51b1d432a61d8be01eac0e29445881d80395e2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from the exact 15-page author-repository PDF at 360 dpi; formulas, both panels, e-class numbering, threshold comparisons, selected and crossed-out candidates retained; caption and adjacent Figure 9 excluded; no redrawing or recoloring. No endorsement implied.
+
+裁框：`[51,68,560,215]` PDF点；360 dpi；2545×735；PNG SHA-256 `f70069fc357335e8ed1662efabf80cdf675a1e8174f37893748114ddda0224f8`。
