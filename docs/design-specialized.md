@@ -456,3 +456,37 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 </details>
 
 [返回数据流缩略入口](design-browse.md#browse-flow)
+
+
+<a id="openrdma-flag-credit"></a>
+## 76. OpenRDMA：为什么数据已到达、通知可发出与队列可复用不等价？
+
+**先看图：** F3 的 N 回路等待什么？F4 紫色 grant 归还后，远端 GPU 是否已经读到 flag？
+
+### F3 · 接收 NIC 的每 QP Flag 队列与 GPU 可见完成边界
+
+[![OpenRDMA F3：RQ Bitmap、DMA placement、每 QP ordered FIFO、GPU HBM payload 与 flag、SM polling。](../gallery/assets/arxiv-2026-openrdma-F3-44847e64e85d61f4.png)](../gallery/papers/arxiv-2026-openrdma.md#f3)
+
+*样本外原图 · arXiv:2611.07559v1，物理 p16 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-openrdma.md#f3) · [原文页](https://arxiv.org/pdf/2611.07559v1#page=16)*
+
+### F4 · GPU 直接提交、两类信用及容量归还反馈流
+
+[![OpenRDMA F4：CPU 预配 Slot/Grant、GPU reserve credit 和 8-byte doorbell、NIC 解码验证及 grant 反馈。](../gallery/assets/arxiv-2026-openrdma-F4-47ae3991c595ed62.png)](../gallery/papers/arxiv-2026-openrdma.md#f4)
+
+*样本外原图 · arXiv:2611.07559v1，物理 p17 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-openrdma.md#f4) · [原文页](https://arxiv.org/pdf/2611.07559v1#page=17)*
+
+<details><summary>答案与可复用画法</summary>
+
+§4.1 的数据路径与完成通知分开：接收端 payload 可乱序直接写到最终位置，ordered flag 地址和值暂存在有限的每 QP FIFO。队首只有在同 QP 所有前序 Writes 已写入时才可发起 flag 写入；写入完成、GPU SM 轮询观察仍是独立事件。图中 N 回路表示未满足条件时保留队首，不是每周期重试或固定等待时长；四个边界不能合并为“包到达即数据可用”，且顺序保证不跨 QP。
+
+**画法：** 画控制状态与数据落点并列，队列以 QP 分区；用判断框标明通知资格，区别 DMA placement、flag 发起/完成、SM 观察，不拿队列格数当容量。
+
+§4.2 CPU/runtime 虚框只负责初始化及恢复；GPU 写 payload、申请 credit、Release Fence，再写 8-byte Doorbell，NIC 从地址取 QPN、token 取 slot/dynamic/op 并用预配表合成请求。普通写占 Doorbell credit、ordered write 另占目的 QP 的 ordered credit。绝对 grant limit 与 reservation head 差值是当前可用容量；Doorbell credit 在接收缓冲可复用时归还，ordered credit 需队首、所有前序写入、flag 写请求被接受、FIFO 可复用，再由远端 NIC 通知。不能把回传 grant 当作 GPU 已看到 flag 或端到端完成；它们约束队列而非 payload 字节、链路速率或拥塞。蓝色大箭头与紫色返程不是实测时序。
+
+**画法：** 画前向提交和反馈分色，区分共享 ingress 与每 QP FIFO 两类资源；用文字贴近归还条件，避免把许可回传画成用户结果完成。
+
+对读 [F1/F2 系统全图](design-systems.md#openrdma-gpu-nic) 和 [F18 有序通知微基准](experimental-components.md#openrdma-f18)。
+
+</details>
+
+[返回硬件结构缩略入口](design-browse.md#browse-structure) · [返回数据流缩略入口](design-browse.md#browse-flow)

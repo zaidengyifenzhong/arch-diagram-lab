@@ -293,7 +293,9 @@
     "arxiv-2026-pcm-F4-02d53b0fa6ed84f6",
     "arxiv-2025-laser-onn-training-F17-d107f1367b64d943",
     "arxiv-2025-laser-onn-training-F18-165f64d9c3da1c2b",
-    "arxiv-2025-laser-onn-training-F19-6aac556578d9d099"
+    "arxiv-2025-laser-onn-training-F19-6aac556578d9d099",
+    "arxiv-2026-openrdma-F3-44847e64e85d61f4",
+    "arxiv-2026-openrdma-F4-47ae3991c595ed62"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -333,8 +335,8 @@
   ],
   "coverage": {
     "papers": 72,
-    "entries": 293,
-    "original_figure_entries": 290,
+    "entries": 295,
+    "original_figure_entries": 292,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -626,7 +628,9 @@
       "fixed_100_sample": false,
       "figure_numbers": [
         1,
-        2
+        2,
+        3,
+        4
       ]
     },
     {

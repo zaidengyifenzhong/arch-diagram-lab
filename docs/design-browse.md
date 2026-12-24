@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 75 个案例、192 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 76 个案例、194 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -46,6 +46,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **接收 NIC 的每 QP Flag 队列与 GPU 可见完成边界**<br>[<img src="../gallery/assets/arxiv-2026-openrdma-F3-44847e64e85d61f4.png" alt="OpenRDMA F3：RQ Bitmap、DMA placement、每 QP ordered FIFO、GPU HBM payload 与 flag、SM polling。" width="240">](../gallery/papers/arxiv-2026-openrdma.md#f3)<br>[F3 · p16 · 署名与许可](../gallery/papers/arxiv-2026-openrdma.md#f3) · [读法](design-specialized.md#openrdma-flag-credit) | 画控制状态与数据落点并列，队列以 QP 分区；用判断框标明通知资格，区别 DMA placement、flag 发起/完成、SM 观察，不拿队列格数当容量。 |
 | **GPU/CPU 软件层、NIC 多路径引擎与四通道网络传输层**<br>[<img src="../gallery/assets/arxiv-2026-openrdma-F2-0cf3239e69acc966.png" alt="OpenRDMA F2：上 GPU HBM/kernel 和 CPU，中 TX、重传、RX，底部四个 FTile Channel。" width="240">](../gallery/papers/arxiv-2026-openrdma.md#f2)<br>[F2 · p10 · 署名与许可](../gallery/papers/arxiv-2026-openrdma.md#f2) · [读法](design-systems.md#openrdma-gpu-nic) | 分层列组件、分区画 TX/RX 与重传反馈，图例区分普通硬件、软件协同、可替换逻辑；明确 flag 是完成条件。 |
 | **CMOS/PIC 分芯粒、PFCU 布局及局部电路展开**<br>[<img src="../gallery/assets/arxiv-2022-photofourier-F5-64fd701e9a3a7f3f.png" alt="PhotoFourier F5：左 CMOS 输入/输出电路、中 8 个 PFCU 的双芯粒、右 MRR/PD 器件布局。" width="240">](../gallery/papers/arxiv-2022-photofourier.md#f5)<br>[F5 · p7 · 署名与许可](../gallery/papers/arxiv-2022-photofourier.md#f5) · [读法](design-systems.md#photofourier-pfcu) | 区分模型流水和物理连接，不把频率标注当实测结果。 |
 | **RDMA 可靠性软件堆栈与直接写入数据通路**<br>[<img src="../gallery/assets/arxiv-2025-sdr-rdma-F1-d4db0f0d7e947d0f.png" alt="SDR-RDMA F1：左侧从 RDMA 引擎、SDR SDK 到 MPI/CCL 分层，右侧 packet、CQE、bitmap 与应用 buffer。" width="240">](../gallery/papers/arxiv-2025-sdr-rdma.md#f1)<br>[F1 · p1 · 署名与许可](../gallery/papers/arxiv-2025-sdr-rdma.md#f1) · [读法](design-systems.md#sdr-rdma-stack-offload) | 分层与事件通路对应；直接写入 payload 不等于没有控制开销。 |
@@ -95,6 +96,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **GPU 直接提交、两类信用及容量归还反馈流**<br>[<img src="../gallery/assets/arxiv-2026-openrdma-F4-47ae3991c595ed62.png" alt="OpenRDMA F4：CPU 预配 Slot/Grant、GPU reserve credit 和 8-byte doorbell、NIC 解码验证及 grant 反馈。" width="240">](../gallery/papers/arxiv-2026-openrdma.md#f4)<br>[F4 · p17 · 署名与许可](../gallery/papers/arxiv-2026-openrdma.md#f4) · [读法](design-specialized.md#openrdma-flag-credit) | 画前向提交和反馈分色，区分共享 ingress 与每 QP FIFO 两类资源；用文字贴近归还条件，避免把许可回传画成用户结果完成。 |
 | **光学输入权重的局部偏振与校准方向示意**<br>[<img src="../gallery/assets/arxiv-2025-laser-onn-training-F19-6aac556578d9d099.png" alt="Laser ONN F19：SLM 快慢轴与半波片旋转；两种偏振条件下衍射级的最大化和最小化示意。" width="240">](../gallery/papers/arxiv-2025-laser-onn-training.md#f19)<br>[F19 · p34 · 署名与许可](../gallery/papers/arxiv-2025-laser-onn-training.md#f19) · [读法](design-specialized.md#laser-onn-training-loop) | 若训练系统的可调权重依赖器件配置，用一张局部机制示意标出坐标轴、可控制量和观测目标；定量结果另画。 |
 | **完整光路到输入、物理神经元与输出三层简化**<br>[<img src="../gallery/assets/arxiv-2025-laser-onn-training-F18-165f64d9c3da1c2b.png" alt="Laser ONN F18：输入 laser/DMD/SLM/MMF、物理 VCSEL 神经元、SLM/PBS/两探测器差分输出。" width="240">](../gallery/papers/arxiv-2025-laser-onn-training.md#f18)<br>[F18 · p34 · 署名与许可](../gallery/papers/arxiv-2025-laser-onn-training.md#f18) · [读法](design-specialized.md#laser-onn-training-loop) | 先画物理系统全图，再按输入、核心、输出保留关键信号名和映射；有意省略的训练反馈须用前图补足。 |
 | **光学正向传播、误差测量和权重控制闭环示意**<br>[<img src="../gallery/assets/arxiv-2025-laser-onn-training-F17-d107f1367b64d943.png" alt="Laser ONN F17：SLM 输入/输出权重、DMD、MMF、VCSEL、两探测器差分、示波器及 PC 误差反馈。" width="240">](../gallery/papers/arxiv-2025-laser-onn-training.md#f17)<br>[F17 · p33 · 署名与许可](../gallery/papers/arxiv-2025-laser-onn-training.md#f17) · [读法](design-specialized.md#laser-onn-training-loop) | 用一张图区分光路、测量、误差计算和写权重，标清谁负责更新；另以算法图或收敛曲线表达优化步骤及速度，不把前向拓扑当完整训练。 |

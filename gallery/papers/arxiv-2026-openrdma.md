@@ -6,7 +6,7 @@
 
 [固定 PDF](https://arxiv.org/pdf/2611.07559v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2611.07559v1) · [DOI](https://doi.org/10.48550/arXiv.2611.07559)。PDF 1,092,484 字节，SHA-256 `60fa9285cdd2022d91544a0450caa6e8a28a504aa120e742bf2a8fd08f70e604`；PDF 不随库发布。
 
-[图号导航：F1 控制路径](#f1) · [F2 系统架构](#f2)
+[图号导航：F1 控制路径](#f1) · [F2 系统架构](#f2) · [F3 完成通知](#f3) · [F4 信用归还](#f4)
 
 ## F1
 
@@ -35,3 +35,33 @@
 署名：Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[139, 400, 455, 664]` PDF点；432 dpi；1896×1584；PNG SHA-256 `0cf3239e69acc9664e80139a71aecba534b66046f39bff50ec2f05ba6ff6a62c`。
+
+
+## F3
+
+**非实验图 · 接收 NIC 的每 QP Flag 队列与 GPU 可见完成边界**
+
+![OpenRDMA F3：RQ Bitmap、DMA placement、每 QP ordered FIFO、GPU HBM payload 与 flag、SM polling。](../assets/arxiv-2026-openrdma-F3-44847e64e85d61f4.png)
+
+[原文物理 p16](https://arxiv.org/pdf/2611.07559v1#page=16) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-specialized.md#openrdma-flag-credit)
+
+§4.1 的数据路径与完成通知分开：接收端 payload 可乱序直接写到最终位置，ordered flag 地址和值暂存在有限的每 QP FIFO。队首只有在同 QP 所有前序 Writes 已写入时才可发起 flag 写入；写入完成、GPU SM 轮询观察仍是独立事件。图中 N 回路表示未满足条件时保留队首，不是每周期重试或固定等待时长；四个边界不能合并为“包到达即数据可用”，且顺序保证不跨 QP。
+
+署名：Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[165, 72, 424, 350]` PDF点；432 dpi；1554×1668；PNG SHA-256 `44847e64e85d61f4d1d2c4dc8b104ac651d952349126b47926cb43715fb135d3`。
+
+
+## F4
+
+**非实验图 · GPU 直接提交、两类信用及容量归还反馈流**
+
+![OpenRDMA F4：CPU 预配 Slot/Grant、GPU reserve credit 和 8-byte doorbell、NIC 解码验证及 grant 反馈。](../assets/arxiv-2026-openrdma-F4-47ae3991c595ed62.png)
+
+[原文物理 p17](https://arxiv.org/pdf/2611.07559v1#page=17) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-specialized.md#openrdma-flag-credit)
+
+§4.2 CPU/runtime 虚框只负责初始化及恢复；GPU 写 payload、申请 credit、Release Fence，再写 8-byte Doorbell，NIC 从地址取 QPN、token 取 slot/dynamic/op 并用预配表合成请求。普通写占 Doorbell credit、ordered write 另占目的 QP 的 ordered credit。绝对 grant limit 与 reservation head 差值是当前可用容量；Doorbell credit 在接收缓冲可复用时归还，ordered credit 需队首、所有前序写入、flag 写请求被接受、FIFO 可复用，再由远端 NIC 通知。不能把回传 grant 当作 GPU 已看到 flag 或端到端完成；它们约束队列而非 payload 字节、链路速率或拥塞。蓝色大箭头与紫色返程不是实测时序。
+
+署名：Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[66, 182, 530, 406]` PDF点；432 dpi；2784×1344；PNG SHA-256 `47ae3991c595ed62d71b3363eeb61b5d507d33f0eb6ac90c33c5ca5d67b8e37a`。
