@@ -5657,6 +5657,50 @@
       "attribution": "Kaustav Goswami, Maryam Babaie, Hoa Nguyen, Venkatesh Akella, Jason Lowe-Power. CXL-ClusterSim: Modeling CXL-based Disaggregated Memory Cluster for Pooling and Sharing using gem5 and SST. IISWC 2026; arXiv author preprint. DOI: https://doi.org/10.1109/IISWC71020.2026.00060. Version: arXiv:2605.27745v1, 26 May 2026, 13-page author preprint; publisher binary equivalence not asserted. Source: https://arxiv.org/pdf/2605.27745v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact arXiv v1 PDF at 432 dpi; all host/caches/DDR and CXL components, fabric, dashed boundary, and simulator identifiers retained; caption excluded; no redrawing or recoloring. Product logos are retained within the original figure only as identifiers; no separate trademark rights or endorsement implied.",
       "alt_text": "CXL-ClusterSim F1：本地多核缓存与 DDR、CXL 类互连及远端 DDR 控制器；叠加 gem5 和 SST 的模拟责任边界。",
       "source_note": "F1 先画被模拟的硬件：多个计算节点带本地 DDR、核心及缓存，CXL 类互连连接远端内存节点及四个 DDR 控制器；左下展开一个节点的核心与缓存层次，其他节点压缩为 Multicore & local caches。红色虚线与 SST/gem5 标识叠加模拟器分工。§3（物理p3–4）说明 gem5 模拟各主机的完整系统，SST 模拟互连和远端内存并承担并行主事件队列。一个框不是一个宿主线程；图中四个远端控制器也是示意配置，不能读出所有实验的节点数、链路宽度、延迟、实际带宽或协议时序。正文 §1 明确该框架不绑定 PCIe 或链路级细节，不能把 CXL-like 抽象声称为完整 CXL 物理层实现。"
+    },
+    {
+      "id": "iiswc-2026-cxlclustersim-F3-589469f8c8f23a66",
+      "asset": "assets/iiswc-2026-cxlclustersim-F3-589469f8c8f23a66.png",
+      "paper_id": "iiswc-2026-cxlclustersim",
+      "paper_short": "CXL-ClusterSim · IISWC 2026 / arXiv v1 · 样本外补充",
+      "paper_title": "CXL-ClusterSim: Modeling CXL-based Disaggregated Memory Cluster for Pooling and Sharing using gem5 and SST",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "理想的模式切换时序示意图",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1362,
+      "height": 444,
+      "source_url": "https://arxiv.org/pdf/2605.27745v1",
+      "source_page_url": "https://arxiv.org/pdf/2605.27745v1#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from the exact arXiv v1 PDF at 432 dpi; event labels, time-axis markers, ROI range arrows and all annotations retained; caption excluded; no redrawing or recoloring.",
+      "attribution": "Kaustav Goswami, Maryam Babaie, Hoa Nguyen, Venkatesh Akella, Jason Lowe-Power. CXL-ClusterSim: Modeling CXL-based Disaggregated Memory Cluster for Pooling and Sharing using gem5 and SST. IISWC 2026; arXiv author preprint. DOI: https://doi.org/10.1109/IISWC71020.2026.00060. Version: arXiv:2605.27745v1, 26 May 2026, 13-page author preprint; publisher binary equivalence not asserted. Source: https://arxiv.org/pdf/2605.27745v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from the exact arXiv v1 PDF at 432 dpi; event labels, time-axis markers, ROI range arrows and all annotations retained; caption excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "CXL-ClusterSim F3：理想流程在 ROI 起点全局同步并从功能快进切换到计时精确模式。",
+      "source_note": "F3 表示理想流程：从 t0 开始功能快进，在 t1 一次全局同步并切换至计时精确模式，直到 ROI 结束 t2。§3.1.2（物理p4–5）说明其前提是跨节点观察到一致的共享内存状态。双向箭头标出 ROI 区间，并非通信消息方向；横轴未规定比例或单位。该图不是性能测量，也不是当前 CXL-ClusterSim 已直接实现的切换。"
+    },
+    {
+      "id": "iiswc-2026-cxlclustersim-F4-1bd8c2fd05a004e8",
+      "asset": "assets/iiswc-2026-cxlclustersim-F4-1bd8c2fd05a004e8.png",
+      "paper_id": "iiswc-2026-cxlclustersim",
+      "paper_short": "CXL-ClusterSim · IISWC 2026 / arXiv v1 · 样本外补充",
+      "paper_title": "CXL-ClusterSim: Modeling CXL-based Disaggregated Memory Cluster for Pooling and Sharing using gem5 and SST",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "检查点式双阶段模拟时序示意图",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1392,
+      "height": 642,
+      "source_url": "https://arxiv.org/pdf/2605.27745v1",
+      "source_page_url": "https://arxiv.org/pdf/2605.27745v1#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from the exact arXiv v1 PDF at 432 dpi; event labels, time-axis markers, ROI range arrows and all annotations retained; caption excluded; no redrawing or recoloring.",
+      "attribution": "Kaustav Goswami, Maryam Babaie, Hoa Nguyen, Venkatesh Akella, Jason Lowe-Power. CXL-ClusterSim: Modeling CXL-based Disaggregated Memory Cluster for Pooling and Sharing using gem5 and SST. IISWC 2026; arXiv author preprint. DOI: https://doi.org/10.1109/IISWC71020.2026.00060. Version: arXiv:2605.27745v1, 26 May 2026, 13-page author preprint; publisher binary equivalence not asserted. Source: https://arxiv.org/pdf/2605.27745v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from the exact arXiv v1 PDF at 432 dpi; event labels, time-axis markers, ROI range arrows and all annotations retained; caption excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "CXL-ClusterSim F4：gem5 功能初始化写检查点，恢复到 gem5/SST 后开始计时精确 ROI。",
+      "source_note": "F4 将 F3 的一次模式切换展开为 t1′ 写内存检查点与 t2′ 恢复两个事件，再开始 gem5/SST 的计时精确 ROI。§3.1.2（物理p4–5）说明分布式 SST 缺少共享功能 backing store，故先逐节点以 gem5 AtomicSimpleCPU 或 KVM 快进，再在集成环境恢复 N 个检查点并切换为 O3 计时模型。t1′–t2′ 是两个标记，图中间距不能量化检查点开销，也不是目标程序额外执行的周期；不能把功能快进、宿主执行耗时与 ROI 模拟周期混为一谈。"
     }
   ],
   "paper_objects": [
@@ -8245,7 +8289,7 @@
       "primary_object": "模拟器与仿真平台",
       "specific_object": "CXL 内存池化和共享的 gem5/SST 全系统集群模拟器（样本外）",
       "conditional_design_advice": "先画模拟的目标硬件结构，再叠加模拟器责任边界；不要把目标 CXL 连线当宿主进程通信。",
-      "this_paper_figure_sequence": "F1（物理p4）计算节点、远端内存和模拟器分工。",
+      "this_paper_figure_sequence": "F1（物理p4）计算节点、远端内存和模拟器分工。 → F3（物理p5）理想全局切换 → F4（物理p5）当前写／恢复检查点流程。",
       "source_ambiguity_or_scope": "arXiv:2605.27745v1 13页作者稿；不声明与会议终稿字节一致；样本外补充，不改变固定100篇统计。",
       "source_examples": [
         {
@@ -8254,9 +8298,23 @@
             4
           ],
           "url": "https://arxiv.org/pdf/2605.27745v1#page=4"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2605.27745v1#page=5"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2605.27745v1#page=5"
         }
       ]
     }
   ],
-  "coverage_note": "当前图库收录54篇论文的255个非实验图示条目（253个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim 共15篇／72张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录54篇论文的257个非实验图示条目（255个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim 共15篇／74张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

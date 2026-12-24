@@ -255,7 +255,9 @@
     "asplos-2026-isamore-F1-dd8575ea400bbce8",
     "asplos-2026-isamore-F13-ed52e6455582c2a3",
     "ispass-2026-gem5-reproducible-F2-1cafc1202dfba282",
-    "iiswc-2026-cxlclustersim-F1-d02c4daa194e1c81"
+    "iiswc-2026-cxlclustersim-F1-d02c4daa194e1c81",
+    "iiswc-2026-cxlclustersim-F3-589469f8c8f23a66",
+    "iiswc-2026-cxlclustersim-F4-1bd8c2fd05a004e8"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -287,8 +289,8 @@
   ],
   "coverage": {
     "papers": 54,
-    "entries": 255,
-    "original_figure_entries": 253,
+    "entries": 257,
+    "original_figure_entries": 255,
     "mechanism_subregions": 2
   },
   "supplemental_papers": [
@@ -451,7 +453,9 @@
       "paper_id": "iiswc-2026-cxlclustersim",
       "fixed_100_sample": false,
       "figure_numbers": [
-        1
+        1,
+        3,
+        4
       ]
     }
   ]

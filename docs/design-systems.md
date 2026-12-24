@@ -480,3 +480,28 @@ F1 先画被模拟的硬件：多个计算节点带本地 DDR、核心及缓存�
 </details>
 
 [返回硬件与工具缩略入口](design-browse.md#browse-hardware-tool)
+
+<a id="cxlclustersim-roi-timeline"></a>
+### 从理想时序到可实现时序：一个切换点为何变成两个？
+
+[![CXL-ClusterSim F3：理想流程在 ROI 起点全局同步并从功能快进切换到计时精确模式。](../gallery/assets/iiswc-2026-cxlclustersim-F3-589469f8c8f23a66.png)](../gallery/papers/iiswc-2026-cxlclustersim.md#f3)
+
+*同版新原图 · CXL-ClusterSim F3，arXiv:2605.27745v1，物理 p5 · CC BY 4.0 · [署名、裁切](../gallery/papers/iiswc-2026-cxlclustersim.md#f3) · [原文页](https://arxiv.org/pdf/2605.27745v1#page=5)*
+
+[![CXL-ClusterSim F4：gem5 功能初始化写检查点，恢复到 gem5/SST 后开始计时精确 ROI。](../gallery/assets/iiswc-2026-cxlclustersim-F4-1bd8c2fd05a004e8.png)](../gallery/papers/iiswc-2026-cxlclustersim.md#f4)
+
+*同版新原图 · CXL-ClusterSim F4，arXiv:2605.27745v1，物理 p5 · CC BY 4.0 · [署名、裁切](../gallery/papers/iiswc-2026-cxlclustersim.md#f4) · [原文页](https://arxiv.org/pdf/2605.27745v1#page=5)*
+
+**先看图：** F3 的动作 ② 对应 F4 的哪两个动作？第二张图比第一张多了一段横向间距，是否等于目标硬件多执行了一段时间？
+
+<details><summary>答案与可复用画法</summary>
+
+F3 表示理想流程：从 t0 开始功能快进，在 t1 一次全局同步并切换至计时精确模式，直到 ROI 结束 t2。§3.1.2（物理p4–5）说明其前提是跨节点观察到一致的共享内存状态。双向箭头标出 ROI 区间，并非通信消息方向；横轴未规定比例或单位。该图不是性能测量，也不是当前 CXL-ClusterSim 已直接实现的切换。
+
+F4 将 F3 的一次模式切换展开为 t1′ 写内存检查点与 t2′ 恢复两个事件，再开始 gem5/SST 的计时精确 ROI。§3.1.2（物理p4–5）说明分布式 SST 缺少共享功能 backing store，故先逐节点以 gem5 AtomicSimpleCPU 或 KVM 快进，再在集成环境恢复 N 个检查点并切换为 O3 计时模型。t1′–t2′ 是两个标记，图中间距不能量化检查点开销，也不是目标程序额外执行的周期；不能把功能快进、宿主执行耗时与 ROI 模拟周期混为一谈。
+
+**画法：** 保持两张图的开始、ROI、结束锚点位置和含义一致，将实现引入的额外同步事件单独标注。理想动作编号可以和实现编号不同，但要明确对应关系。如果要报告实际开销，应另外画带单位和测量边界的数据图。先读 [F1 目标硬件与模拟器分工](#cxlclustersim-target-boundary)，再与 [LoopPoint F2 的模拟抽样](#workflow) 对照，区分 ROI 的选择方法与到达 ROI 的执行机制。
+
+</details>
+
+[返回仿真缩略入口](design-browse.md#browse-simulation)

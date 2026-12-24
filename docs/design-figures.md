@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **57 个案例、154 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **57 个案例、156 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -15,11 +15,11 @@
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2504.17584v2-chime-F7-15d3ad473023bbc0.png" alt="CHIME F7：PIM处理单元设计与无气泡流水机制图" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse.md#browse-software) | [<img src="../gallery/assets/asplos-2026-isamore-F1-dd8575ea400bbce8.png" alt="ISAMORE F1：热点语法合并与领域级语义复用的动机示意图。" width="240">](design-browse.md#browse-software) |
 | [协议与状态表示](design-browse.md#browse-state) | [<img src="../gallery/assets/micro-2025-netsparse-F9-6ed90615dabc0ae4.png" alt="NetSparse F9：Property index 位段、Segment Selector、模式与段使能" width="240">](design-browse.md#browse-state) |
-| [仿真与执行工作流](design-browse.md#browse-simulation) | [<img src="../gallery/assets/taco-2026-looppoint-F2-b5924a78d7c491e0.png" alt="LoopPoint F2：抽样选择与模拟执行的工作流" width="240">](design-browse.md#browse-simulation) |
+| [仿真与执行工作流](design-browse.md#browse-simulation) | [<img src="../gallery/assets/iiswc-2026-cxlclustersim-F3-589469f8c8f23a66.png" alt="CXL-ClusterSim F3：理想流程在 ROI 起点全局同步并从功能快进切换到计时精确模式。" width="240">](design-browse.md#browse-simulation) |
 
 ## 完整案例分册
 
-- [系统边界、协议与资源表示](design-systems.md)：34 张完整原图卡。
+- [系统边界、协议与资源表示](design-systems.md)：36 张完整原图卡。
 - [硬件组织、接口与工作划分](design-organization.md)：20 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：27 张完整原图卡。
@@ -235,6 +235,9 @@
 
 <a id="cxlclustersim-target-boundary"></a>
 [cxlclustersim-target-boundary](design-systems.md#cxlclustersim-target-boundary)
+
+<a id="cxlclustersim-roi-timeline"></a>
+[cxlclustersim-roi-timeline](design-systems.md#cxlclustersim-roi-timeline)
 
 <a id="hardware-vs-tool"></a>
 [hardware-vs-tool](design-organization.md#hardware-vs-tool)
