@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **101 张实验原图（17 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **103 张实验原图（18 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,7 +10,7 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/taco-2026-looppoint-F3.png" alt="LoopPoint F3：完整运行 IPC 周期序列与选中区域放大，保留 PC/count 边界" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/taco-2026-looppoint-F10.png" alt="LoopPoint F10：两种采样方法在ref输入下的理论加速" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/ispass-2024-muchisim-F2-frame1.png" alt="MuchiSim F2：六个模拟Tile网格活动热图，动画静态首帧" width="240">](experimental-browse.md#browse-sensitivity) |
+| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/grades-nda-2025-gnn-stream-F6.png" alt="GNN Stream F6：三个采样fanout的对数纵轴时延箱线图" width="240">](experimental-browse.md#browse-sensitivity) |
 | [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/mascots-2025-opencxd-F5.png" alt="OpenCXD F5：断轴的NAND读写平均时延分解" width="240">](experimental-browse.md#browse-components) |
 | [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/mascots-2025-opencxd-F12.png" alt="OpenCXD F12：对数尺度的目标CPU每指令周期" width="240">](experimental-browse.md#browse-cost) |
 
@@ -20,7 +20,7 @@
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [时间序列](experimental-time.md)：3 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：10 张完整原图。
-- [参数、规模与负载扫描](experimental-sensitivity.md)：39 张完整原图。
+- [参数、规模与负载扫描](experimental-sensitivity.md)：41 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：25 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：24 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
@@ -403,6 +403,12 @@
 
 <a id="muchisim-f2"></a>
 [muchisim-f2](experimental-sensitivity.md#muchisim-f2)
+
+<a id="gnn-stream-f6"></a>
+[gnn-stream-f6](experimental-sensitivity.md#gnn-stream-f6)
+
+<a id="gnn-stream-f8"></a>
+[gnn-stream-f8](experimental-sensitivity.md#gnn-stream-f8)
 
 <a id="isamore-f11"></a>
 [isamore-f11](experimental-components.md#isamore-f11)

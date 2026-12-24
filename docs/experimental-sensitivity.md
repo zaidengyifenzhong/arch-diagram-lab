@@ -743,3 +743,45 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 **数据 → 画法：** 若拥有逐 Tile 的空间计数器，将位置保留为二维坐标、颜色映射同一统计量、不同指标和互连配置分别排列，统一色阶并标帧窗口。可先看 [MuchiSim F1 目标 Tile 层级](design-systems.md#muchisim-target-hierarchy)，确定空间坐标所对应的架构层次。与 [DeepServe F6](#deepserve-f6) 的请求配置矩阵对比：前者相邻格是空间邻居，后者相邻格是参数组合，含义不同。图中未提供真实芯片温度或实体测量，此处是模拟硬件空间活动，不替代温度／功耗热图。
 
 </details>
+
+<a id="gnn-stream-f6"></a>
+## 原图卡：比较多种邻域采样配置时，箱线图比单个均值多告诉我们什么？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GNN Stream F6：三种 fanout 的对数纵轴请求时延箱线图](../experimental/assets/grades-nda-2025-gnn-stream-F6.png)](../experimental/assets/grades-nda-2025-gnn-stream-F6.png)
+
+**F6，物理 p8（含封面），GRADES-NDA 2025，样本外。** [署名与 CC BY 4.0](../experimental/README.md#gnn-stream-f6) · [原图、图注与 §5.3](https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf#page=8) · [实验环境及负载，p7](https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf#page=7)。
+
+**先看图：** 横轴的 10–5 是十次和五次请求，还是采样配置？中间与右侧箱体的高度差能不能直接换算成毫秒差？为什么 F6 不能直接生成下方同为 10–5 的 F8？
+
+<details><summary>展开读法与证据边界</summary>
+
+- 横轴的 5–5、10–5、15–10 是两跳的邻居采样 fanout 配置，非总 hop 数、不代表请求数；纵轴是端到端时延（ms），用对数刻度（10³、10⁴ 等）。橙线是中位数，箱体和须表明离散程度；论文称其为 boxplots，但未明示箱体分位点、须规则或异常点处理，不擅称某须是最大值或 P99。
+- 右侧配置的箱体与须明显更宽，正文认为更大邻域带来更长尾部。注意正文说 (10,5) 的中位数略高于 (5,5)，但原图中间橙线视觉上略低，保留这一图文差异，不替作者决定排序或读精确值。对数轴相同像素距离表示乘法尺度，不是相同毫秒差。
+- §5.1–5.3：同机 Flink + TorchServe、GraphSAGE、Reddit 静态图上模拟输入流，固定 8 workers、source rate 3000 node IDs/s。不是 LLM token 延迟或实际跨机网络测量；checkpointing 被禁用。F8 则在 (10,5)、2100 IDs/s 下单独测量，非本图中间箱子的原始分布。
+
+**数据 → 画法：** 对多配置的单次请求时延想同时看集中位置与离散程度，用分组箱线图（对数坐标用明确刻度）；在图注写清箱体分位数、须与异常点规则及样本集合。若要读某一阈值内完成的比例，应在同一配置和采样口径上另作 CDF（[F8](#gnn-stream-f8) 是不同输入率的例子），不能从箱线图恢复完整经验 CDF。
+
+</details>
+
+<a id="gnn-stream-f8"></a>
+## 原图卡：用户请求在某个时延阈值内完成多少，CDF 怎么读？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GNN Stream F8：端到端请求时延 CDF 与三个分位数](../experimental/assets/grades-nda-2025-gnn-stream-F8.png)](../experimental/assets/grades-nda-2025-gnn-stream-F8.png)
+
+**F8，物理 p8（含封面），GRADES-NDA 2025，样本外。** [署名与 CC BY 4.0](../experimental/README.md#gnn-stream-f8) · [原图、图注与 §5.4](https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf#page=8) · [配置 p7](https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf#page=7)。
+
+**先看图：** 374.0 ms、519.8 ms、571.2 ms 分别对应哪三条虚线？如果服务目标是 500 ms，应该沿哪个方向读图？这个 CDF 可以回答有多少已经发送的请求失败了吗？
+
+<details><summary>展开读法与证据边界</summary>
+
+- 横轴为单次请求的 latency（ms），纵轴为 CDF（累计比例），图例直接标 P50=374.0 ms、P95=519.8 ms、P99=571.2 ms。给出时延阈值时，从横轴向曲线上行再读纵轴；给出百分位则从纵轴向曲线再读横轴。曲线以有限绘图点连线，不能从像素精确恢复未标分位数。
+- §5.4 将时间边界规定为 node ID 被 Flink 摄入到对应 embedding 由模型返回，同机 Flink + TorchServe 真实原型，含子图构造与推理等系统路径，不是 GPU kernel latency、纯模型计算时间或 LLM TTFT/TPOT。配置为 (10,5) fanout、source rate 2100 node IDs/s；每 5 秒采样、5 分钟运行，去首尾各一分钟。作者未详述这套采样是否囊括全部送入请求、超时失败如何计入等，故 CDF 只就所报告的采样口径解释，不把图中 1.0 当作所有已发请求成功率。
+- [F6](#gnn-stream-f6) 的中间箱子也叫 10–5、单位也是 ms，但输入率 3000 IDs/s；F8 不是该箱子的原始分布，不能用 F8 的 P99 标注 F6。与 [OpenCXD F6](#opencxd-f6) 对读：两者同为 CDF，分别是应用请求与底层 NAND I/O，测量起止事件完全不同，不做跨论文速度排名。
+
+**数据 → 画法：** 对有明确起止事件的逐请求时延，希望读任意 SLA 阈值内的累计比例，选择经验 CDF，标出关心的 P50/P95/P99，并说明输入率、采样窗口、失败和超时处理。若希望比较大量配置的中部与离散程度，可采用箱线图，但必须与 CDF 同一观测集合才能配对。
+
+</details>

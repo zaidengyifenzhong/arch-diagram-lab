@@ -124,6 +124,8 @@
   "deepserve-f6": "docs/experimental-sensitivity.md#deepserve-f6",
   "deepserve-f4": "docs/experimental-sensitivity.md#deepserve-f4",
   "muchisim-f2": "docs/experimental-sensitivity.md#muchisim-f2",
+  "gnn-stream-f6": "docs/experimental-sensitivity.md#gnn-stream-f6",
+  "gnn-stream-f8": "docs/experimental-sensitivity.md#gnn-stream-f8",
   "isamore-f11": "docs/experimental-components.md#isamore-f11",
   "fused3s-f7": "docs/experimental-components.md#fused3s-f7",
   "原图卡均值变化小工作分配就没有改善吗": "docs/experimental-components.md#原图卡均值变化小工作分配就没有改善吗",

@@ -21,6 +21,7 @@ SUPPLEMENTAL_LINKS = {
 # Supplemental IDs have no canonical fixed-sample row. These are browsing
 # associations only, not additions to catalog/papers.json or coverage totals.
 EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
+    'grades-nda-2025-gnn-stream': '机器学习训练与推理系统',
     'ispass-2024-muchisim': '模拟器与仿真平台',
     'ispass-2026-gem5-reproducible': '模拟器与仿真平台',
     'iiswc-2026-cxlclustersim': '模拟器与仿真平台',

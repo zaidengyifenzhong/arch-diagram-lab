@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 17 篇、101 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 18 篇、103 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1266,3 +1266,25 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：该 arXiv 版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。核对 F2 图内、图注及 §III-F，未发现该图第三方署名或许可例外；无作者背书含义。
 
 修改：完整裁出 PDF F2 的静态显示（六个标题均写 Frame 1），432 dpi 栅格化，保留各轴、标题和色条；**只收录首帧图组，不收录或重构动画的后续帧**。不改色、不重绘；排除图注和正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。PDF 不分发，未运行模拟器。
+
+<a id="gnn-stream-f6"></a>
+## GNN Stream F6：两跳邻域采样 fanout 与端到端请求时延箱线图
+
+[原文物理 p8](https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf#page=8) · [读图与统计边界](../docs/experimental-sensitivity.md#gnn-stream-f6)
+
+![Shami/Kalavri F6：三种fanout的时延箱线图，纵轴对数](assets/grades-nda-2025-gnn-stream-F6.png)
+
+署名：Naima Abrar Shami、Vasiliki Kalavri。*Bridging GNN Inference and Dataflow Stream Processing: Challenges and Opportunities*，GRADES-NDA 2025（SIGMOD/PODS workshop），[DOI 10.1145/3735546.3735856](https://doi.org/10.1145/3735546.3735856)。样本外补充；[Boston University 作者主页 ACM 排版 PDF](https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf)，11 物理页（含封面），出版 2025-06-22，封面日期 2026-01-07。源文件 1,351,848 字节，SHA-256 `60e13044f66a00ec2c20533a742c632e1038c6988ef8d5d1f92ec5cc0274c047`。物理 p2 印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 且 2025 版权归作者／权利人；本图、图注和相邻正文未发现第三方署名或例外，无作者背书含义。
+
+修改：完整 F6 按 432 dpi 裁切，保留全部轴、标题、标签与统计标记；排除图注、相邻图及正文，不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)。PDF 不分发，未运行论文实验。
+
+<a id="gnn-stream-f8"></a>
+## GNN Stream F8：持续负载下端到端请求时延 CDF
+
+[原文物理 p8](https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf#page=8) · [读图与统计边界](../docs/experimental-sensitivity.md#gnn-stream-f8)
+
+![Shami/Kalavri F8：GNN推理请求累计时延分布与P50/P95/P99](assets/grades-nda-2025-gnn-stream-F8.png)
+
+署名：Naima Abrar Shami、Vasiliki Kalavri。*Bridging GNN Inference and Dataflow Stream Processing: Challenges and Opportunities*，GRADES-NDA 2025（SIGMOD/PODS workshop），[DOI 10.1145/3735546.3735856](https://doi.org/10.1145/3735546.3735856)。样本外补充；[Boston University 作者主页 ACM 排版 PDF](https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf)，11 物理页（含封面），出版 2025-06-22，封面日期 2026-01-07。源文件 1,351,848 字节，SHA-256 `60e13044f66a00ec2c20533a742c632e1038c6988ef8d5d1f92ec5cc0274c047`。物理 p2 印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 且 2025 版权归作者／权利人；本图、图注和相邻正文未发现第三方署名或例外，无作者背书含义。
+
+修改：完整 F8 按 432 dpi 裁切，保留全部轴、标题、标签与统计标记；排除图注、相邻图及正文，不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)。PDF 不分发，未运行论文实验。

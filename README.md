@@ -6,9 +6,9 @@
 |---|---|
 | [<img src="experimental/assets/taco-2026-looppoint-F5.png" alt="LoopPoint F5：同一工作负载的模拟误差比较" width="360">](docs/experimental-validation.md#looppoint-f5)<br>LoopPoint F5 · ACM TACO 2026 作者稿 · CC BY 4.0 · [来源与署名](experimental/README.md#f5) | [<img src="gallery/assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png" alt="PIPM F6：主机、CXL 节点与映射表" width="360">](docs/design-systems.md#overview)<br>PIPM F6 · ASPLOS 2026 作者稿 · CC BY 4.0 · [来源与署名](gallery/papers/asplos-2026-pipm.md#f6) |
 | **[按问题扫览实验原图](docs/experimental-browse.md#browse-experiments)** · [按研究对象](catalog/by-object.md#experimental-by-object) | **[按问题扫览架构与机制原图](docs/design-browse.md#browse-design)** |
-| 原图：基线比较、参数扫描、时间序列、分解、分位数、误差条、[CDF](docs/experimental-sensitivity.md#opencxd-f6) 、[直方图](docs/experimental-sensitivity.md#opencxd-f11) 及 [热图](docs/experimental-sensitivity.md#deepserve-f6) | 架构总览、pipeline、数据与控制流、时序协议、局部表示 |
+| 原图：基线比较、参数扫描、时间序列、分解、分位数、误差条、[CDF](docs/experimental-sensitivity.md#opencxd-f6) 、[直方图](docs/experimental-sensitivity.md#opencxd-f11)、[箱线图](docs/experimental-sensitivity.md#gnn-stream-f6) 及 [热图](docs/experimental-sensitivity.md#deepserve-f6) | 架构总览、pipeline、数据与控制流、时序协议、局部表示 |
 | 从 [LoopPoint F5：同一工作负载怎样比较误差？](docs/experimental-validation.md#looppoint-f5) 开始 | 从 [PIPM：映射更新何时变成数据搬运？](docs/design-systems.md#overview) 开始 |
-| 当前展示 **101 张实验原图（17 篇论文）**，另有 **7 类精确原文链接练习** | 当前入口展示 **161 张原图卡（60 个案例）**，可继续浏览完整图库 |
+| 当前展示 **103 张实验原图（18 篇论文）**，另有 **7 类精确原文链接练习** | 当前入口展示 **161 张原图卡（60 个案例）**，可继续浏览完整图库 |
 
 [推荐一张论文图／纠错（只贴公开来源，不用改代码）](https://github.com/zaidengyifenzhong/arch-diagram-lab/issues/new?title=%E6%8E%A8%E8%8D%90%E8%AE%BA%E6%96%87%E5%9B%BE%EF%BC%8F%E7%BA%A0%E9%94%99&body=%E5%85%AC%E5%BC%80%E8%AE%BA%E6%96%87%E5%90%8D%E7%A7%B0%EF%BC%8F%E5%9B%BE%E5%8F%B7%EF%BC%9A%0A%0A%E5%8E%9F%E6%96%87%E5%85%AC%E5%BC%80%E9%93%BE%E6%8E%A5%E6%88%96%E8%AE%B8%E5%8F%AF%E7%BA%BF%E7%B4%A2%EF%BC%88%E8%AE%B8%E5%8F%AF%E4%B8%8D%E6%B8%85%E6%A5%9A%E5%8F%AF%E7%95%99%E7%A9%BA%EF%BC%89%EF%BC%9A%0A%0A%E6%89%80%E5%B1%9E%E8%BD%A8%EF%BC%88%E5%AE%9E%E9%AA%8C%E6%95%B0%E6%8D%AE%E5%9B%BE%EF%BC%8F%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%9C%BA%E5%88%B6%E5%9B%BE%EF%BC%8F%E4%B8%8D%E7%A1%AE%E5%AE%9A%EF%BC%89%EF%BC%9A%0A%0A%E6%8E%A8%E8%8D%90%E7%90%86%E7%94%B1%E6%88%96%E6%83%B3%E7%BA%A0%E6%AD%A3%E4%BB%80%E4%B9%88%EF%BC%9A%0A)。许可不清楚也可以推荐，由维护者核验后再决定是否收录。
 

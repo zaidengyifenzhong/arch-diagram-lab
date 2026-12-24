@@ -1920,6 +1920,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Six Frame 1 static panels rendered from exact PDF, not complete animation. Caption on p8 and §III-F p7 specify BFS RMAT-22; rows 2D mesh, torus, torus with reduction trees; left router active and right PU active percentage of 40µs simulated frame. Colorbars 0–100; axes tile grid; low activity ambiguous between inactivity and blockage. Frame counts 50/28/16 from caption only, not derived from static panels. No thermal data, real-device measurement, or animation playback claimed."
+    },
+    {
+      "id": "grades-nda-2025-gnn-stream-f6",
+      "source_id": "grades-nda-2025-gnn-stream",
+      "figure": "F6",
+      "physical_page": 8,
+      "asset": "assets/grades-nda-2025-gnn-stream-F6.png",
+      "sha256": "baa23f3329c6ec4b963d574e1acf226a0a009cf08156cec371d37291a73b9ba7",
+      "width": 1218,
+      "height": 654,
+      "crop_box_pdf_points": [
+        77,
+        261,
+        280,
+        370
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact author-hosted ACM PDF CC BY 4.0 on physical p2; no figure-specific exception found. §5.1–5.3 p7–8; log-ms boxplot of two-hop fanout 5/5,10/5,15/10; 8 workers, input 3000 IDs/s. Whisker/quantile rules not specified; middle median looks slightly lower than first despite body stating higher; retain discrepancy. Not F8 input sample. No experiments reproduced."
+    },
+    {
+      "id": "grades-nda-2025-gnn-stream-f8",
+      "source_id": "grades-nda-2025-gnn-stream",
+      "figure": "F8",
+      "physical_page": 8,
+      "asset": "assets/grades-nda-2025-gnn-stream-F8.png",
+      "sha256": "1e5d02a5be31cdcd4121e1f6c4a445f489e2586f8cd31c646fe4a19393a11188",
+      "width": 1206,
+      "height": 750,
+      "crop_box_pdf_points": [
+        340,
+        81,
+        541,
+        206
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact author-hosted ACM PDF CC BY 4.0 on physical p2; no figure-specific exception found. §5.1 p7 and §5.4 p8; (10,5) fanout, 2100 IDs/s, measured same-host prototype latency from Flink ingestion until model embedding returned; sample every 5s over 5 min excluding endpoints. P50 374.0ms, P95 519.8ms, P99 571.2ms are plotted; not pure GPU latency and not all offered requests, exact sampling/completion coverage unspecified. No experiments reproduced."
     }
   ],
   "sources": {
@@ -2275,6 +2313,23 @@
       "license_evidence": "Exact version https://arxiv.org/abs/2312.10244v2 explicitly links CC BY 4.0; authors’ PDF presents their own simulation results; no figure-specific third-party credit identified for F2.",
       "modifications": "Fig. 2 static PDF display, six Frame 1 panels only, cropped and rasterized at 432 dpi with labels and six colorbars preserved; animated annotations not reproduced; no recoloring, no reconstruction.",
       "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "grades-nda-2025-gnn-stream": {
+      "title": "Bridging GNN Inference and Dataflow Stream Processing: Challenges and Opportunities",
+      "authors": [
+        "Naima Abrar Shami",
+        "Vasiliki Kalavri"
+      ],
+      "version": "GRADES-NDA 2025 proceedings PDF hosted by the author at Boston University; 11 physical pages including ACM cover dated 7 January 2026, publication 22 June 2025; exact bytes identified by SHA-256",
+      "doi": "10.1145/3735546.3735856",
+      "url": "https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf",
+      "bytes": 1351848,
+      "sha256": "60e13044f66a00ec2c20533a742c632e1038c6988ef8d5d1f92ec5cc0274c047",
+      "license_evidence": "Physical page 2 of exact PDF explicitly states Creative Commons Attribution 4.0 International License and 2025 copyright held by owner/authors. Figures 6/8 inspected for figure-specific credits; none found.",
+      "license_evidence_page": 2,
+      "modifications": "Whole Figures 6 and 8 cropped at 432 dpi; original axes, titles, labels and percentile guides retained; captions and adjacent content excluded; no redrawing or recoloring.",
+      "provenance_type": "author_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
