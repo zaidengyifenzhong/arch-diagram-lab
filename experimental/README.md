@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 34 篇、157 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 34 篇、159 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -2006,3 +2006,31 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F7 图内、图注与 §§8.1–8.3 未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F7 以 432 dpi 裁切栅格化，保留图形、坐标、断轴、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="itersim-f3"></a>
+## IterSim F3：计算和通信重叠，怎样从时间线验证模拟器是否保留争用？
+
+[原文物理 p5](https://arxiv.org/pdf/2612.21875v1#page=5) · [读图与统计边界](../docs/experimental-time.md#itersim-f3)
+
+![IterSim F3：64 H200 的 overlap off/on 和一 GPU 模拟 on 的 Comp/Comm Nsight 轨迹。](assets/arxiv-2026-itersim-F3.png)
+
+署名：Yanru Li、Ting Sun、Xiaojie Huang、Zeyu Li、Junfeng Lin、Zongle Huang、Xingyi Li、Zhehao Lin、Guangrong He、ChonLam Lao、Mingyu Gao。*IterSim: Rethinking Training Simulation in the Agent Era*。[arXiv DOI 10.48550/arXiv.2612.21875](https://doi.org/10.48550/arXiv.2612.21875)。样本外补充；17 页 [arXiv:2612.21875v1](https://arxiv.org/abs/2612.21875v1)，2026-12-14 预印本。源文件 610,345 字节，SHA-256 `e1756222c21545203ee05fb5970ca75a2c0eaa8ce062d7b2b5907560ddeb0c3d`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F3 图内、图注及对应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F3 以 432 dpi 裁切栅格化，保留图形、坐标、标签与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="itersim-f8"></a>
+## IterSim F8：为什么同时报告绝对步时误差与相对加速方向错误？
+
+[原文物理 p10](https://arxiv.org/pdf/2612.21875v1#page=10) · [读图与统计边界](../docs/experimental-validation.md#itersim-f8)
+
+![IterSim F8：overlap 13 对配置的 worst-arm step error 与 speedup error，红叉标符号翻转。](assets/arxiv-2026-itersim-F8.png)
+
+署名：Yanru Li、Ting Sun、Xiaojie Huang、Zeyu Li、Junfeng Lin、Zongle Huang、Xingyi Li、Zhehao Lin、Guangrong He、ChonLam Lao、Mingyu Gao。*IterSim: Rethinking Training Simulation in the Agent Era*。[arXiv DOI 10.48550/arXiv.2612.21875](https://doi.org/10.48550/arXiv.2612.21875)。样本外补充；17 页 [arXiv:2612.21875v1](https://arxiv.org/abs/2612.21875v1)，2026-12-14 预印本。源文件 610,345 字节，SHA-256 `e1756222c21545203ee05fb5970ca75a2c0eaa8ce062d7b2b5907560ddeb0c3d`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8 图内、图注及对应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F8 以 432 dpi 裁切栅格化，保留图形、坐标、标签与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

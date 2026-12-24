@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **157 张实验原图（34 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **159 张实验原图（34 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **计算和通信重叠，怎样从时间线验证模拟器是否保留争用？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F3.png" alt="IterSim F3：64 H200 的 overlap off/on 和一 GPU 模拟 on 的 Comp/Comm Nsight 轨迹。" width="260">](../experimental/assets/arxiv-2026-itersim-F3.png)<br>[读法](experimental-time.md#itersim-f3) · [署名](../experimental/README.md#itersim-f3) | 以相同时间刻度画受控真实 off/on 与模型 on 的多泳道，标注局部 kernel 与整体窗口的不同单位；另给解释机制所需的资源计数和实测条件。 |
 | **优化一个请求的完成时间，为什么整个任务不一定变快？**<br>[<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F10.png" alt="HBF-EventLab F10：FCFS 与 Fill-open 的 Host handoff、DLU A/B 组装及共享 Bank 操作对照。" width="260">](../experimental/assets/arxiv-2026-hbf-eventlab-F10.png)<br>[读法](experimental-time.md#hbf-eventlab-f10) · [署名](../experimental/README.md#hbf-eventlab-f10) | 用共享起点与刻度的请求/资源多泳道关联调度和依赖，把局部延迟与任务 makespan 分开标注；保持输入与下游策略对照一致。 |
 | **同一请求的窗口等待和 Bank 忙期如何画？**<br>[<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F11.png" alt="HBF-EventLab F11：FCFS 与 Read-priority 在三种窗口等待下的仿真时间线，含写收集、读窗口、等待与 Bank E/P/S。" width="260">](../experimental/assets/arxiv-2026-hbf-eventlab-F11.png)<br>[读法](experimental-time.md#hbf-eventlab-f11) · [署名](../experimental/README.md#hbf-eventlab-f11) | 用共享模拟时间轴的多泳道表明请求、资源占用、窗口事件，配对相同输入；每个标注独立声明起止事件，突出非抢占反例。 |
 | **同一训练收敛曲线，用 epoch 和真实时间为何得出不同排序？**<br>[<img src="../experimental/assets/arxiv-2025-laser-onn-training-F32.png" alt="Laser ONN F32：选定 LA-VCSEL 的 SPSA、CMA-ES、PEPG 收敛 MSE 随时间和 epoch 变化。" width="260">](../experimental/assets/arxiv-2025-laser-onn-training-F32.png)<br>[读法](experimental-time.md#laser-onn-f32) · [署名](../experimental/README.md#laser-onn-f32) | 配对画同一目标函数随迭代数与墙钟时间的变化，保留同一颜色/误差轴；以达到共同阈值的时间比较，另说明训练运行条件。 |
@@ -44,6 +45,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **为什么同时报告绝对步时误差与相对加速方向错误？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F8.png" alt="IterSim F8：overlap 13 对配置的 worst-arm step error 与 speedup error，红叉标符号翻转。" width="260">](../experimental/assets/arxiv-2026-itersim-F8.png)<br>[读法](experimental-validation.md#itersim-f8) · [署名](../experimental/README.md#itersim-f8) | 将两个评价目标放在散点双轴，单独标失配符号与超出坐标范围的实际值，保留 completed/total 分母；有共同偏差时仍需两侧绝对误差及相对差分的证据。 |
 | **超参数矩阵和一维扫描如何搭配，才能保留训练与测试区别？**<br>[<img src="../experimental/assets/arxiv-2025-laser-onn-training-F27.png" alt="Laser ONN F27：PEPG σinit/αμ 二维 MSE 色图和 ασ 训练/测试 MSE 曲线。" width="260">](../experimental/assets/arxiv-2025-laser-onn-training-F27.png)<br>[读法](experimental-validation.md#laser-onn-f27) · [署名](../experimental/README.md#laser-onn-f27) | 先选二维组合问题，再用一维折线查看单参数对不同集合的响应；明确颜色是定量数值还是系列身份，分面标尺及观测条件不能省略。 |
 | **两张共色标的超参数等值图，是否是一次四维联合扫描？**<br>[<img src="../experimental/assets/arxiv-2025-laser-onn-training-F24.png" alt="Laser ONN F24：SPSA 输入与输出权重的 learning rate、probing ratio、MSE 色阶。" width="260">](../experimental/assets/arxiv-2025-laser-onn-training-F24.png)<br>[读法](experimental-validation.md#laser-onn-f24) · [署名](../experimental/README.md#laser-onn-f24) | 两参数扫描用分面等值图，共用明确的指标色标；注明各面板固定参数、搜索顺序、采样点与色标范围，避免把条件扫描画得像联合最优证明。 |
 | **器件特性建模前，如何对齐组别、磨损和相邻访问比例？**<br>[<img src="../experimental/assets/arxiv-2025-straw-F4.png" alt="STRAW F4：0K、1K、2K P/E cycles 下四类字线组随相邻字线读取占比变化的最大读次数。" width="260">](../experimental/assets/arxiv-2025-straw-F4.png)<br>[读法](experimental-validation.md#straw-f4) · [署名](../experimental/README.md#straw-f4) | 对影响模型参数的多个条件分面，共享坐标和组别颜色；给每点明确统计对象（最差字线）与占比的分母，再另表模型参数或另图给预测误差。 |

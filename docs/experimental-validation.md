@@ -371,3 +371,23 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 **数据 → 画法：** 先选二维组合问题，再用一维折线查看单参数对不同集合的响应；明确颜色是定量数值还是系列身份，分面标尺及观测条件不能省略。 对读 [F17/F18/F19 物理训练反馈](design-specialized.md#laser-onn-training-loop) 及 [F24](experimental-validation.md#laser-onn-f24)。
 
 </details>
+
+
+<a id="itersim-f8"></a>
+## 原图卡：为什么同时报告绝对步时误差与相对加速方向错误？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![IterSim F8：overlap 13 对配置的 worst-arm step error 与 speedup error，红叉标符号翻转。](../experimental/assets/arxiv-2026-itersim-F8.png)](../experimental/assets/arxiv-2026-itersim-F8.png)
+
+**F8，物理 p10，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#itersim-f8) · [原文](https://arxiv.org/pdf/2612.21875v1#page=10)。
+
+**先看图：** 一个模拟器可否在绝对时间有较大偏差的情况下仍预测正确加速方向？17.4 pp 的红叉为何画在约5 pp处？
+
+<details><summary>读法与证据边界</summary>
+
+§8.4、表2：从 H200 的13对 overlap on/off 配置（6 DP、4 EP、3 VPP）比较；横轴为一对内较差一侧的 step-time error (%)，纵轴为预测/实测 speedup 之差的绝对值 |ΔG|（百分点 pp）；两坐标含义不同，不能相加。IterSim/CrystalLLM 分别13/13方向匹配；Phantora 仅5对运行、3对匹配，缺失8对不能算作方向判断失败或成功。VPP=2 实际 +4.69% vs 预测 −12.68%，差17.37 pp，原图红叉被标在纵轴可见范围附近并以17.4 pp 注释，不能读成5.2 pp。正文 IterSim gain MAE 0.48 pp（表2），Phantora 5.17 pp按5个完成对；同一较小绝对误差未必保留微小收益的符号。图注最大2.65%/1.27 pp 是当前13对测试的观测值，不是任意配置的保证；无误差分布或置信区间。
+
+**数据 → 画法：** 将两个评价目标放在散点双轴，单独标失配符号与超出坐标范围的实际值，保留 completed/total 分母；有共同偏差时仍需两侧绝对误差及相对差分的证据。 对读 [F2/F4 单 GPU 与分布式时间重建](design-specialized.md#itersim-single-gpu-boundary) · [F3](experimental-time.md#itersim-f3)。
+
+</details>

@@ -2984,6 +2984,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Scale groups W32/64/128/256; solid scale means; real mean GPU-hour cost, not E2E time. Different axes and breaks; W256 Phantora 0/4 no measurement; OOM/timeout red cross not accuracy. Weak-scaling condition not arbitrary scaling."
+    },
+    {
+      "id": "arxiv-2026-itersim-f3",
+      "source_id": "arxiv-2026-itersim",
+      "figure": "F3",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-itersim-F3.png",
+      "sha256": "7bb52ee5ac0cecf56fc8203aa318fac43fd4639fe1ade5eb1debd17b9116fee2",
+      "width": 1452,
+      "height": 708,
+      "crop_box_pdf_points": [
+        318,
+        73,
+        560,
+        191
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Real 64 H200 off/on vs single-GPU emulated on. Layer-relative ms vs local GEMM us (777/1125/1109). Resource counts require text; not whole step or universal validation."
+    },
+    {
+      "id": "arxiv-2026-itersim-f8",
+      "source_id": "arxiv-2026-itersim",
+      "figure": "F8",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-itersim-F8.png",
+      "sha256": "3cdc097353249708bd82e0a6314b2a976b51a8bbf6d8ad88ee1634abee5c5b3b",
+      "width": 1464,
+      "height": 774,
+      "crop_box_pdf_points": [
+        318,
+        556,
+        562,
+        685
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "13 paired overlap toggles; worst arm % vs gain error pp, not interchangeable; Phantora 5 run, 3 matching. 17.4 pp annotation exceeds plotted y-axis; use label not position; no universal guarantee."
     }
   ],
   "sources": {
@@ -3700,8 +3738,8 @@
       "url": "https://arxiv.org/pdf/2612.21875v1",
       "bytes": 610345,
       "sha256": "e1756222c21545203ee05fb5970ca75a2c0eaa8ce062d7b2b5907560ddeb0c3d",
-      "license_evidence": "Exact version https://arxiv.org/abs/2612.21875v1 explicitly links CC BY 4.0; F6/F7, captions, §§8.1–8.3 and Table 2 inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F6/F7 individually cropped at 432 dpi; axes, break marks, labels, annotation and legend preserved; captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2612.21875v1 explicitly links CC BY 4.0; F3/F6/F7/F8, captions, §§4.2, 8.1–8.4 and Table 2 inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F3/F6/F7/F8 individually cropped at 432 dpi; axes, break marks, labels, annotation and legend preserved; captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

@@ -179,3 +179,23 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 用共享起点与刻度的请求/资源多泳道关联调度和依赖，把局部延迟与任务 makespan 分开标注；保持输入与下游策略对照一致。 对读 [F4 三类资源寿命](design-specialized.md#hbf-eventlab-address-lifetimes) · [F11 NAND 调度](experimental-time.md#hbf-eventlab-f11)。
 
 </details>
+
+
+<a id="itersim-f3"></a>
+## 原图卡：计算和通信重叠，怎样从时间线验证模拟器是否保留争用？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![IterSim F3：64 H200 的 overlap off/on 和一 GPU 模拟 on 的 Comp/Comm Nsight 轨迹。](../experimental/assets/arxiv-2026-itersim-F3.png)](../experimental/assets/arxiv-2026-itersim-F3.png)
+
+**F3，物理 p5，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#itersim-f3) · [原文](https://arxiv.org/pdf/2612.21875v1#page=5)。
+
+**先看图：** 中、下两组重叠期间 GEMM 被拉长，哪组是真实集群？777 µs 与 12 ms 指的是同一个量吗？
+
+<details><summary>读法与证据边界</summary>
+
+图注与 §4.2、§8.4：目标为64卡 H200 NSA-27B（EP=16），上/中为真实集群关闭/启用 EP overlap 的轨迹，下为 IterSim 一物理 GPU 启用 overlap 的回放轨迹。横轴是 steady-state MoE layer 内的相对 ms，标题 GEMM 777→1125 µs(1.45×)，一 GPU 得1109 µs(1.44×) 是局部 GEMM 段而非整层/全 step 延迟。色块区分 Grouped GEMM、Flash/NSA Attention、Dense GEMM、Permute/Norm、DeepEP Dispatch/Combine；上下对齐显示重叠关系，不直接给出完整物理资源占用。正文说明24 通信 CTA 各占227/228 KiB SM shared memory，留下108/132 SM给 persistent 132-CTA GEMM，产生两波与 HBM 带宽争用。这才是局部变慢的机制证据；不能凭颜色面积得到 SM 数或保证所有层/布局同样准确。
+
+**数据 → 画法：** 以相同时间刻度画受控真实 off/on 与模型 on 的多泳道，标注局部 kernel 与整体窗口的不同单位；另给解释机制所需的资源计数和实测条件。 对读 [F2/F4 单 GPU 与分布式时间重建](design-specialized.md#itersim-single-gpu-boundary) · [F8](experimental-validation.md#itersim-f8)。
+
+</details>
