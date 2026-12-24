@@ -866,3 +866,23 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **数据 → 画法：** 用 best-so-far 阶梯和候选散点保留搜索过程，分别画墙钟和累计资源成本，以同一达标阈值注明比值，最终独立验证画成实测与预测并列柱；失败标明 OOM 与自有基线。 对读 [F6 准确度与成本](experimental-cost.md#itersim-f6) · [F9 峰值 HBM](experimental-validation.md#itersim-f9)。
 
 </details>
+
+
+<a id="sdr-rdma-f9"></a>
+## 原图卡：怎样用二维矩阵同时比较消息大小、丢失概率和尾延迟？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SDR-RDMA F9：在400 Gbit/s和25 ms RTT条件下，四组 SR over EC MDS(32,8) 的均值与99.9百分位加速比矩阵。](../experimental/assets/arxiv-2025-sdr-rdma-F9.png)](../experimental/assets/arxiv-2025-sdr-rdma-F9.png)
+
+**F9，物理 p9，arXiv:2505.05366v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#sdr-rdma-f9) · [原文](https://arxiv.org/pdf/2505.05366v2#page=9)。
+
+**先看图：** 同样深红的两个面板一定表示相同加速比吗？0.8 是 EC 更快还是 SR 更快？
+
+<details><summary>读法与证据边界</summary>
+
+§4.2、§5.1–5.2：这是 400 Gbit/s、25 ms RTT 的假想跨洲链路；横轴是模型独立同分布 chunk 丢失概率，纵轴 Write size (Bytes)，两轴跨数量级。四个面板按 SR NACK（以1 RTT近似）/SR RTO（3 RTT）和均值/99.9百分位划分；题签 SR over EC MDS(32,8) 指旧/新完成时间之比，大于1意味着 EC 更快，小于1则 SR 更快。单元格标的是模型比值而非毫秒、置信区间或样本数。没有公共数字色标，跨面板应用单元格数值而不是直接比较红色饱和度。§5.1 说明模型1000样本均值与解析期望差在5%以内，并不是每格尾部 P99.9 的真实链路验证。紫线与箭头指向 F10 的128 MiB行和10⁻⁵列，不是另一项测量。
+
+**数据 → 画法：** 多参数与多统计量的比值矩阵，用相同网格、明确分母、单元格数值与共同阈值，均值与尾部单独分面；没有公共色标就不要仅凭色深跨面板比较。 对读 [同文另一个视角](experimental-components.md#sdr-rdma-f10) · [真机吞吐 F14](experimental-cost.md#sdr-rdma-f14)。
+
+</details>

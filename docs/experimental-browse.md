@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **168 张实验原图（36 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **170 张实验原图（36 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -132,6 +132,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **二维收益图之后，怎样画一维扫描揭示机制转折？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F10.png" alt="SDR-RDMA F10：固定丢失率扫描 Write size，以及固定128 MiB扫丢失率，分解 SR 超时与 EC fallback 概率。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F10.png)<br>[读法](experimental-components.md#sdr-rdma-f10) · [署名](../experimental/README.md#sdr-rdma-f10) | 二维网格指出候选区域，再抽取固定行/列做对数折线；为机制转折添加阈值或事件注释，把完成时间、失败概率与编码开销的分母分别写清。 |
 | **消融实验中的百分比、百分点和断轴，为什么要分面？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F11.png" alt="IterSim F11：本地争用、到达重建、流水线事件 DAG、两层可信门四组组件消融。" width="260">](../experimental/assets/arxiv-2026-itersim-F11.png)<br>[读法](experimental-components.md#itersim-f11) · [署名](../experimental/README.md#itersim-f11) | 逐面固定实验问题，并列机制变体与明确误差统计量；标注断轴及真实值、组内和总体样本数，避免将独立实验的误差合计或把最大观测误差当置信区间。 |
 | **同样的额外流量，为什么完成时间不同？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F17.png" alt="OpenRDMA F17：五种丢包模式的额外 wire bytes 与基线完成时间加恢复增量。" width="260">](../experimental/assets/arxiv-2026-openrdma-F17.png)<br>[读法](experimental-components.md#openrdma-f17) · [署名](../experimental/README.md#openrdma-f17) | 绝对流量和相对增量共标分母；同基准的完成时间可用基准加差值堆叠，注明差值不是测得互斥阶段。不同量纲分面保留配对条件。 |
 | **恢复开始得晚，是否意味着恢复机制更快？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F16.png" alt="OpenRDMA F16：丢包位置对应的四阶段 drop-to-CQE 堆叠柱以及消息大小两种时延边界。" width="260">](../experimental/assets/arxiv-2026-openrdma-F16.png)<br>[读法](experimental-components.md#openrdma-f16) · [署名](../experimental/README.md#openrdma-f16) | 对完整区间的互斥事件段用堆叠柱；同时画改动起点后的局部区间，明确起止事件、未建模路径及单次确定性条件。 |
@@ -178,6 +179,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **怎样用二维矩阵同时比较消息大小、丢失概率和尾延迟？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F9.png" alt="SDR-RDMA F9：在400 Gbit/s和25 ms RTT条件下，四组 SR over EC MDS(32,8) 的均值与99.9百分位加速比矩阵。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F9.png)<br>[读法](experimental-cost.md#sdr-rdma-f9) · [署名](../experimental/README.md#sdr-rdma-f9) | 多参数与多统计量的比值矩阵，用相同网格、明确分母、单元格数值与共同阈值，均值与尾部单独分面；没有公共色标就不要仅凭色深跨面板比较。 |
 | **自动搜索的轨迹、评估成本和最终真机结果，为什么必须分开画？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F5.png" alt="IterSim F5：12h search trajectory、累计 GPU·h 的改善轨迹、独立32 H200 验证和 OOM。" width="260">](../experimental/assets/arxiv-2026-itersim-F5.png)<br>[读法](experimental-cost.md#itersim-f5) · [署名](../experimental/README.md#itersim-f5) | 用 best-so-far 阶梯和候选散点保留搜索过程，分别画墙钟和累计资源成本，以同一达标阈值注明比值，最终独立验证画成实测与预测并列柱；失败标明 OOM 与自有基线。 |
 | **有一组更慢时，怎样画出总体改进的反例？**<br>[<img src="../experimental/assets/arxiv-2025-kis-s-F4.png" alt="KIS-S F4：Ramp、Periodic、Random、Spike 四类流量分组柱，策略/静态 GPU/静态 CPU 三种 P95 延迟。" width="260">](../experimental/assets/arxiv-2025-kis-s-F4.png)<br>[读法](experimental-cost.md#kis-s-f4) · [署名](../experimental/README.md#kis-s-f4) | 用同单位、同零点的分组柱逐条件列出基线和新方案，颜色与纹理分开编码；即使主要结论是提升，也保留退化组、明确比值方向和分位数统计对象，不能只用最高加速比。 |
 | **按目标规模分面的精度成本图，如何处理 OOM 与超时？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F7.png" alt="IterSim F7：32/64/128/256 GPU 四组规模、单配置成本与周转双列，含尺度均值和 OOM/Timeout。" width="260">](../experimental/assets/arxiv-2026-itersim-F7.png)<br>[读法](experimental-cost.md#itersim-f7) · [署名](../experimental/README.md#itersim-f7) | 以规模分面同时保留配置点与组均值，断轴醒目标注；成本和实际耗时分列，失败标记放在无结果区并保留完成分母，不把不完整样本当作等条件平均。 |

@@ -759,3 +759,23 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 **数据 → 画法：** 逐面固定实验问题，并列机制变体与明确误差统计量；标注断轴及真实值、组内和总体样本数，避免将独立实验的误差合计或把最大观测误差当置信区间。 对读 [F2/F4 单 GPU 与分布式时间重建](design-specialized.md#itersim-single-gpu-boundary) · [F8](experimental-validation.md#itersim-f8)。
 
 </details>
+
+
+<a id="sdr-rdma-f10"></a>
+## 原图卡：二维收益图之后，怎样画一维扫描揭示机制转折？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SDR-RDMA F10：固定丢失率扫描 Write size，以及固定128 MiB扫丢失率，分解 SR 超时与 EC fallback 概率。](../experimental/assets/arxiv-2025-sdr-rdma-F10.png)](../experimental/assets/arxiv-2025-sdr-rdma-F10.png)
+
+**F10，物理 p9，arXiv:2505.05366v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#sdr-rdma-f10) · [原文](https://arxiv.org/pdf/2505.05366v2#page=9)。
+
+**先看图：** (d) 的 0.5 和 (b) 的 100 ms 可相加吗？32+8 编码的20%与25%分别用什么分母？
+
+<details><summary>读法与证据边界</summary>
+
+F10(a) 固定 Pdrop=10⁻⁵ 改变 Write bytes，纵轴平均完成 ms；(b,c,d) 固定 128 MiB 改变 Pdrop，(b,c) 仍是平均完成时间、(d) 则是 EC 至少一个数据子消息失败而回退 SR 的概率。§4.2 假定 chunk 独立丢失、编码/发送全重叠且无资源争用；1/Pdrop 是按 chunk 数量的临界点，绘制在字节轴前必须乘以相应 chunk 大小，不能直接按 100,000 Bytes 解读。名义 BDP=400 Gbit/s×25 ms=1.25 GB≈1.16 GiB；§5.2.2 原文却写8 GiB比 BDP 小约8倍，按标示参数不一致，不用图形替作者改结论。MDS(32,8) 的8个校验 chunk 相对32个数据 chunk 是25%，相对总40个是20%；正文“20% bandwidth inflation”未说明分母，不能直接等同有效载荷增加20%。(c) 的 +1/+2 RTO 为模型超时阶梯，不是实测事件时间线；(d) 回退概率也不等同单个 chunk 丢率。
+
+**数据 → 画法：** 二维网格指出候选区域，再抽取固定行/列做对数折线；为机制转折添加阈值或事件注释，把完成时间、失败概率与编码开销的分母分别写清。 对读 [同文另一个视角](experimental-cost.md#sdr-rdma-f9) · [真机吞吐 F14](experimental-cost.md#sdr-rdma-f14)。
+
+</details>
