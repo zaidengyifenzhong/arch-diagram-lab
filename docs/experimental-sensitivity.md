@@ -869,3 +869,20 @@ F6(a) 原图分别比较 STREAM、LIGRA、PARSEC、SPEC 及 ALL；图注明确�
 **可复用画法：** CDF 回答阈值以内累计比例；小提琴图回答分布是否集中、多峰，若需准确尾部/样本量另列 P99 与 n。分面清晰标记配置、独立轴与统计对象。
 
 </details>
+
+<a id="sdr-rdma-f2"></a>
+## 原图卡：同一包大小的丢包率跨数量级，怎样展示重复试验的波动？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SDR-RDMA F2：四种 UDP payload 大小下对数横轴的丢包率逐试验点图。](../experimental/assets/arxiv-2025-sdr-rdma-F2.png)](../experimental/assets/arxiv-2025-sdr-rdma-F2.png)
+
+**F2，物理 p2，arXiv:2505.05366v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#sdr-rdma-f2) · [原文](https://arxiv.org/pdf/2505.05366v2#page=2) · §2.1。
+
+**先看图：** 同一行点横跨多个数量级，能否仅凭点的颜色和重叠估计丢包率超过某阈值的试验比例？
+
+<details><summary>读法与边界</summary>
+
+横轴为丢包概率（对数），纵轴为 UDP 有效载荷 1、2、4、8 KiB；这是分组点图，不是 CDF。图注明确：iperf3，16 UDP 流，约 350 km 的两个 CSCS 站点、100 Gbit/s 链路；每种大小 200 次、每次 15 秒，跨三天。§2.1 排除端点侧丢包试验。点重叠不能恢复各值频数，颜色无单独图例，不能认作时间或流编号。图显示较大包组丢包率整体偏高，但不能从此推出其他 WAN 的固定丢包率。若需阈值比例，用同口径原始样本画经验 CDF；若需定位突变，画时间序列。
+
+</details>

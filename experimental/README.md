@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 26 篇、119 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的二十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 26 篇、120 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的二十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1496,3 +1496,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F16 图内、图注与 §5.4 未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F16 以 432 dpi 裁切栅格化，保留轴、标签、参考线（如有）及全部柱，不重绘、不改色；排除编号总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+<a id="sdr-rdma-f2"></a>
+## SDR-RDMA F2：同一包大小的丢包率跨数量级，怎样展示重复试验的波动？
+
+[原文物理 p2](https://arxiv.org/pdf/2505.05366v2#page=2) · [读图与统计边界](../docs/experimental-sensitivity.md#sdr-rdma-f2)
+
+![SDR-RDMA F2：四种 UDP payload 大小下对数横轴的丢包率逐试验点图。](assets/arxiv-2025-sdr-rdma-F2.png)
+
+署名：Mikhail Khalilov、Siyuan Shen、Marcin Chrapek、Tiancheng Chen、Kenji Nakano、Peter-Jan Gootzen、Salvatore Di Girolamo、Rami Nudelman、Gil Bloch、Sreevatsa Anantharamu、Mahmoud Elhaddad、Jithin Jose、Abdul Kabbani、Scott Moe、Konstantin Taranov、Zhuolong Yu、Jie Zhang、Nicola Mazzoletti、Torsten Hoefler。*SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication*。[arXiv DOI 10.48550/arXiv.2505.05366](https://doi.org/10.48550/arXiv.2505.05366)。样本外补充；13 页 [arXiv:2505.05366v2](https://arxiv.org/abs/2505.05366v2)，2025-05-10 预印本，不声明正式会议版本。源文件 2,406,363 字节，SHA-256 `d90819aa90680ffa6df5a8cd41bdfc8d6b6a0cbe2fc71f99cdcc6dfa4a739b79`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F2 图内、图注与 §2.1 未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F2 以 432 dpi 裁切栅格化，保留坐标与彩色点，不重绘、不改色；排除编号总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

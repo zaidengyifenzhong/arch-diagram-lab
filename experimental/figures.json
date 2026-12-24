@@ -2262,6 +2262,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "BlueField-3 real hardware receiver packet rate under 64-byte Write stress; 4–128 DPA threads, 5.8–92.1 Mpps. Reference lines 12/24/49/98 Mpps for 400/800/1600/3200 Gbit/s at 4 KiB MTU. Not measured Tbit/s payload or application throughput."
+    },
+    {
+      "id": "arxiv-2025-sdr-rdma-f2",
+      "source_id": "arxiv-2025-sdr-rdma",
+      "figure": "F2",
+      "physical_page": 2,
+      "asset": "assets/arxiv-2025-sdr-rdma-F2.png",
+      "sha256": "764422464551ca0e3f0a28a7e19d76f9f39872ded2ce03f3f22c093323c8cc0b",
+      "width": 1422,
+      "height": 330,
+      "crop_box_pdf_points": [
+        318,
+        113,
+        555,
+        168
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Measured UDP drop rates, 16 flows, two sites ~350 km apart, 100 Gbit/s channel, 200 trials per payload size, 15 seconds each over three days; endpoint-side drops excluded. Horizontal log-scale dot strip, not CDF or time series; color legend absent."
     }
   ],
   "sources": {
