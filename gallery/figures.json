@@ -5701,6 +5701,50 @@
       "attribution": "Kaustav Goswami, Maryam Babaie, Hoa Nguyen, Venkatesh Akella, Jason Lowe-Power. CXL-ClusterSim: Modeling CXL-based Disaggregated Memory Cluster for Pooling and Sharing using gem5 and SST. IISWC 2026; arXiv author preprint. DOI: https://doi.org/10.1109/IISWC71020.2026.00060. Version: arXiv:2605.27745v1, 26 May 2026, 13-page author preprint; publisher binary equivalence not asserted. Source: https://arxiv.org/pdf/2605.27745v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from the exact arXiv v1 PDF at 432 dpi; event labels, time-axis markers, ROI range arrows and all annotations retained; caption excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "CXL-ClusterSim F4：gem5 功能初始化写检查点，恢复到 gem5/SST 后开始计时精确 ROI。",
       "source_note": "F4 将 F3 的一次模式切换展开为 t1′ 写内存检查点与 t2′ 恢复两个事件，再开始 gem5/SST 的计时精确 ROI。§3.1.2（物理p4–5）说明分布式 SST 缺少共享功能 backing store，故先逐节点以 gem5 AtomicSimpleCPU 或 KVM 快进，再在集成环境恢复 N 个检查点并切换为 O3 计时模型。t1′–t2′ 是两个标记，图中间距不能量化检查点开销，也不是目标程序额外执行的周期；不能把功能快进、宿主执行耗时与 ROI 模拟周期混为一谈。"
+    },
+    {
+      "id": "mascots-2025-opencxd-F1-7c64a8a604f11270",
+      "asset": "assets/mascots-2025-opencxd-F1-7c64a8a604f11270.png",
+      "paper_id": "mascots-2025-opencxd",
+      "paper_short": "OpenCXD · MASCOTS 2025 / arXiv v1 · 样本外补充",
+      "paper_title": "OpenCXD: An Open Real-Device-Guided Hybrid Evaluation Framework for CXL-SSDs",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "目标 CXL-SSD 硬件与地址空间示意图",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 1266,
+      "height": 618,
+      "source_url": "https://arxiv.org/pdf/2508.11477v1",
+      "source_page_url": "https://arxiv.org/pdf/2508.11477v1#page=2",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from the exact versioned arXiv PDF at 432 dpi; all labels, arrows and boundaries retained; caption excluded; no redrawing or recoloring.",
+      "attribution": "Hyunsun Chung, Junhyeok Park, Taewan Noh, Seonghoon Ahn, Kihwan Kim, Ming Zhao, Youngjae Kim. OpenCXD: An Open Real-Device-Guided Hybrid Evaluation Framework for CXL-SSDs. MASCOTS 2025; arXiv author preprint. DOI: https://doi.org/10.1109/mascots67699.2025.11283378. Version: arXiv:2508.11477v1, 15 August 2025, 8-page author preprint; publisher binary equivalence not asserted. Source: https://arxiv.org/pdf/2508.11477v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact versioned arXiv PDF at 432 dpi; all labels, arrows and boundaries retained; caption excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "OpenCXD F1：虚拟地址映射至主机 DRAM 或 CXL 内存区域，展开 SSD 控制器、DRAM 与 NAND。",
+      "source_note": "F1 是目标 CXL-SSD 硬件抽象：应用虚拟地址映射到主机 DRAM 或 CXL 内存区域；CXL driver 经 CXL.mem 语义访问设备 HIL，紫色箭头标出控制器与 DRAM 间 64 B cacheline，以及经 FTL/FIL 到 NAND 的 16 KB page 粒度。正文 §II-A 指出这些是典型粒度、非所有 CXL-SSD 固定参数；图中地址关联线不代表实际物理连线，也不代表时延或保证每次写立即刷到 NAND。F1 是目标体系结构，不是 OpenCXD 实际实验装置。"
+    },
+    {
+      "id": "mascots-2025-opencxd-F7-506556b845b48fec",
+      "asset": "assets/mascots-2025-opencxd-F7-506556b845b48fec.png",
+      "paper_id": "mascots-2025-opencxd",
+      "paper_short": "OpenCXD · MASCOTS 2025 / arXiv v1 · 样本外补充",
+      "paper_title": "OpenCXD: An Open Real-Device-Guided Hybrid Evaluation Framework for CXL-SSDs",
+      "figure_number": 7,
+      "figure_title": "图 7",
+      "figure_type": "实物 SSD 接入宿主模拟器的联合评估流程图",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 984,
+      "height": 1134,
+      "source_url": "https://arxiv.org/pdf/2508.11477v1",
+      "source_page_url": "https://arxiv.org/pdf/2508.11477v1#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 7 cropped from the exact versioned arXiv PDF at 432 dpi; all labels, arrows and boundaries retained; caption excluded; no redrawing or recoloring.",
+      "attribution": "Hyunsun Chung, Junhyeok Park, Taewan Noh, Seonghoon Ahn, Kihwan Kim, Ming Zhao, Youngjae Kim. OpenCXD: An Open Real-Device-Guided Hybrid Evaluation Framework for CXL-SSDs. MASCOTS 2025; arXiv author preprint. DOI: https://doi.org/10.1109/mascots67699.2025.11283378. Version: arXiv:2508.11477v1, 15 August 2025, 8-page author preprint; publisher binary equivalence not asserted. Source: https://arxiv.org/pdf/2508.11477v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 7 cropped from the exact versioned arXiv PDF at 432 dpi; all labels, arrows and boundaries retained; caption excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "OpenCXD F7：x86 模拟器执行 trace，LLC miss 经封装的 NVMe 命令触发实物 SSD 固件，再返回设备时延。",
+      "source_note": "F7 是评估框架的实现而非 F1 的目标连线。§IV-A/B：x86 模拟器重放 trace，① LLC miss 判断地址是否落在 CXL-SSD 映射区，② 用定制 NVMe 命令封装操作码与地址并经 PCIe 送至实物 OpenSSD，③ 设备固件执行时暂停 x86 模拟周期推进，④ CQE 返回测得的设备操作时延，⑤ 模拟器加入 CXL.mem 接口开销并恢复计时。正文说明 NVMe 数据负载搬运禁用；紫色箭头承载命令或时延反馈，不等于真实 CXL.mem 数据传输，也不能把宿主等待时间当目标延迟。编号是操作顺序，不是周期标尺。"
     }
   ],
   "paper_objects": [
@@ -5973,6 +6017,11 @@
       "paper_id": "iiswc-2026-cxlclustersim",
       "object_group": "模拟器与仿真平台",
       "specific_object": "CXL 内存池化和共享的 gem5/SST 全系统集群模拟器（样本外）"
+    },
+    {
+      "paper_id": "mascots-2025-opencxd",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "CXL-SSD 目标架构与实物 SSD 在环 x86 模拟评估（样本外）"
     }
   ],
   "reading_guides": [
@@ -8314,7 +8363,31 @@
           "url": "https://arxiv.org/pdf/2605.27745v1#page=5"
         }
       ]
+    },
+    {
+      "paper_id": "mascots-2025-opencxd",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "CXL-SSD 目标架构与实物 SSD 在环 x86 模拟评估（样本外）",
+      "conditional_design_advice": "先以目标硬件图交代地址空间与粒度，再画实现时哪些组件模拟、哪些真实、命令与时延怎样过边界。",
+      "this_paper_figure_sequence": "F1（物理p2）目标 CXL-SSD 硬件与访问粒度 → F7（物理p5）实物 SSD 在环评估流程；F6（物理p4，独立实验轨）实测 NAND I/O 分布。",
+      "source_ambiguity_or_scope": "arXiv:2508.11477v1, 15 August 2025, 8-page author preprint; publisher binary equivalence not asserted；样本外补充；F7 使用自定义 NVMe 命令而非实际原生 CXL.mem 传输。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            2
+          ],
+          "url": "https://arxiv.org/pdf/2508.11477v1#page=2"
+        },
+        {
+          "figure_id": "F7",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2508.11477v1#page=5"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录54篇论文的257个非实验图示条目（255个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim 共15篇／74张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录55篇论文的259个非实验图示条目（257个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD 共16篇／76张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

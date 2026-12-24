@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **57 个案例、156 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **58 个案例、158 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -10,7 +10,7 @@
 
 | 问题入口 | 一张原图预览 |
 |---|---|
-| [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/iiswc-2026-cxlclustersim-F1-d02c4daa194e1c81.png" alt="CXL-ClusterSim F1：本地多核缓存与 DDR、CXL 类互连及远端 DDR 控制器；叠加 gem5 和 SST 的模拟责任边界。" width="240">](design-browse.md#browse-hardware-tool) |
+| [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/mascots-2025-opencxd-F1-7c64a8a604f11270.png" alt="OpenCXD F1：虚拟地址映射至主机 DRAM 或 CXL 内存区域，展开 SSD 控制器、DRAM 与 NAND。" width="240">](design-browse.md#browse-hardware-tool) |
 | [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/micro-2025-atr-F9-5675b3fae584c031.png" alt="ATR F9：SRT 与译码输入、Cycle 1/2 及两路输出" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2504.17584v2-chime-F7-15d3ad473023bbc0.png" alt="CHIME F7：PIM处理单元设计与无气泡流水机制图" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse.md#browse-software) | [<img src="../gallery/assets/asplos-2026-isamore-F1-dd8575ea400bbce8.png" alt="ISAMORE F1：热点语法合并与领域级语义复用的动机示意图。" width="240">](design-browse.md#browse-software) |
@@ -19,7 +19,7 @@
 
 ## 完整案例分册
 
-- [系统边界、协议与资源表示](design-systems.md)：36 张完整原图卡。
+- [系统边界、协议与资源表示](design-systems.md)：38 张完整原图卡。
 - [硬件组织、接口与工作划分](design-organization.md)：20 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：27 张完整原图卡。
@@ -238,6 +238,9 @@
 
 <a id="cxlclustersim-roi-timeline"></a>
 [cxlclustersim-roi-timeline](design-systems.md#cxlclustersim-roi-timeline)
+
+<a id="opencxd-target-vs-hybrid"></a>
+[opencxd-target-vs-hybrid](design-systems.md#opencxd-target-vs-hybrid)
 
 <a id="hardware-vs-tool"></a>
 [hardware-vs-tool](design-organization.md#hardware-vs-tool)

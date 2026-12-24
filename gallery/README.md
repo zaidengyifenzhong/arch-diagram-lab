@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**54篇 / 257个非实验图示条目（255个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**55篇 / 259个非实验图示条目（257个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -325,3 +325,8 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 模拟器与仿真平台 · CXL 内存池化和共享全系统模拟器 · 3张
 
 [![CXL-ClusterSim F1：本地多核缓存与 DDR、CXL 类互连及远端 DDR 控制器；叠加 gem5 和 SST 的模拟责任边界。](assets/iiswc-2026-cxlclustersim-F1-d02c4daa194e1c81.png)](papers/iiswc-2026-cxlclustersim.md#f1)
+
+## [OpenCXD · MASCOTS 2025 / arXiv v1 · 样本外补充](papers/mascots-2025-opencxd.md)
+模拟器与仿真平台 · CXL-SSD 目标与实物设备在环评估 · 2张
+
+[![OpenCXD F1：虚拟地址映射至主机 DRAM 或 CXL 内存区域，展开 SSD 控制器、DRAM 与 NAND。](assets/mascots-2025-opencxd-F1-7c64a8a604f11270.png)](papers/mascots-2025-opencxd.md#f1) · [F7 在环实现](papers/mascots-2025-opencxd.md#f7)

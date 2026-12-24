@@ -505,3 +505,28 @@ F4 将 F3 的一次模式切换展开为 t1′ 写内存检查点与 t2′ 恢�
 </details>
 
 [返回仿真缩略入口](design-browse.md#browse-simulation)
+
+<a id="opencxd-target-vs-hybrid"></a>
+## 58. OpenCXD：目标 CXL-SSD 与真正运行的混合平台是两张图
+
+[![OpenCXD F1：虚拟地址映射至主机 DRAM 或 CXL 内存区域，展开 SSD 控制器、DRAM 与 NAND。](../gallery/assets/mascots-2025-opencxd-F1-7c64a8a604f11270.png)](../gallery/papers/mascots-2025-opencxd.md#f1)
+
+*样本外新原图 · OpenCXD F1，MASCOTS 2025 / arXiv:2508.11477v1，物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/mascots-2025-opencxd.md#f1) · [原文页](https://arxiv.org/pdf/2508.11477v1#page=2)*
+
+[![OpenCXD F7：x86 模拟器执行 trace，LLC miss 经封装的 NVMe 命令触发实物 SSD 固件，再返回设备时延。](../gallery/assets/mascots-2025-opencxd-F7-506556b845b48fec.png)](../gallery/papers/mascots-2025-opencxd.md#f7)
+
+*样本外新原图 · OpenCXD F7，MASCOTS 2025 / arXiv:2508.11477v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/mascots-2025-opencxd.md#f7) · [原文页](https://arxiv.org/pdf/2508.11477v1#page=5)*
+
+**先看图：** F1 的 CXL.mem 请求和 F7 的紫色 NVMe CMD 是不是同一条实体链路？哪张图显示目标硬件的 64 B/16 KB 粒度？F7 的哪些组件是真设备，哪些只是模型？④ 返回的是什么？
+
+<details><summary>答案与可复用画法</summary>
+
+F1 是目标 CXL-SSD 硬件抽象：应用虚拟地址映射到主机 DRAM 或 CXL 内存区域；CXL driver 经 CXL.mem 语义访问设备 HIL，紫色箭头标出控制器与 DRAM 间 64 B cacheline，以及经 FTL/FIL 到 NAND 的 16 KB page 粒度。正文 §II-A 指出这些是典型粒度、非所有 CXL-SSD 固定参数；图中地址关联线不代表实际物理连线，也不代表时延或保证每次写立即刷到 NAND。F1 是目标体系结构，不是 OpenCXD 实际实验装置。
+
+F7 是评估框架的实现而非 F1 的目标连线。§IV-A/B：x86 模拟器重放 trace，① LLC miss 判断地址是否落在 CXL-SSD 映射区，② 用定制 NVMe 命令封装操作码与地址并经 PCIe 送至实物 OpenSSD，③ 设备固件执行时暂停 x86 模拟周期推进，④ CQE 返回测得的设备操作时延，⑤ 模拟器加入 CXL.mem 接口开销并恢复计时。正文说明 NVMe 数据负载搬运禁用；紫色箭头承载命令或时延反馈，不等于真实 CXL.mem 数据传输，也不能把宿主等待时间当目标延迟。编号是操作顺序，不是周期标尺。
+
+**画法：** F1 先交代目标硬件的地址映射和跨层粒度，F7 再画研究工具的宿主/实物设备边界。在箭头上标明抽象访问、命令封装、时延反馈三种不同信息；编号说明步骤，不填入未经测量的周期数字。与 [CXL-ClusterSim F1](#cxlclustersim-target-boundary) 对比：后者全系统节点和内存网络分别由 gem5/SST 模拟，OpenCXD 则把真实 SSD 固件接入模型。再看 [F6 的真实 NAND I/O CDF](experimental-sensitivity.md#opencxd-f6)：它是 NAND I/O 请求而非 CXL.mem 整条路径的实测分布，因此不能将该分布直接标到 F1 的 CXL 连线上。
+
+</details>
+
+[返回硬件与工具缩略入口](design-browse.md#browse-hardware-tool)

@@ -257,7 +257,9 @@
     "ispass-2026-gem5-reproducible-F2-1cafc1202dfba282",
     "iiswc-2026-cxlclustersim-F1-d02c4daa194e1c81",
     "iiswc-2026-cxlclustersim-F3-589469f8c8f23a66",
-    "iiswc-2026-cxlclustersim-F4-1bd8c2fd05a004e8"
+    "iiswc-2026-cxlclustersim-F4-1bd8c2fd05a004e8",
+    "mascots-2025-opencxd-F1-7c64a8a604f11270",
+    "mascots-2025-opencxd-F7-506556b845b48fec"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -288,9 +290,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 54,
-    "entries": 257,
-    "original_figure_entries": 255,
+    "papers": 55,
+    "entries": 259,
+    "original_figure_entries": 257,
     "mechanism_subregions": 2
   },
   "supplemental_papers": [
@@ -456,6 +458,14 @@
         1,
         3,
         4
+      ]
+    },
+    {
+      "paper_id": "mascots-2025-opencxd",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        7
       ]
     }
   ]
