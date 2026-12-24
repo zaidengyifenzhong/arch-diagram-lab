@@ -2357,6 +2357,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "MQSim-E simulated normalized read-tail latency relative to BLOCK. Axis and §IV specify 99.9th percentile but caption says 99-th; discrepancy retained. No absolute latency or per-request CDF, not physical SSD measurement."
+    },
+    {
+      "id": "arxiv-2022-optical-sensing-f4",
+      "source_id": "arxiv-2022-optical-sensing",
+      "figure": "F4",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2022-optical-sensing-F4.png",
+      "sha256": "79fd2bbaf75f8f30f68a40e5693b6a93af038ee0aca34a061ae87078b69c2701",
+      "width": 2262,
+      "height": 1596,
+      "crop_box_pdf_points": [
+        116,
+        72,
+        493,
+        338
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Simulation of 10-class organelle classification with physical noise and nonnegative optical weights; top axis bottleneck pixels, bottom axis image compression ratio 10000/pixels; shared single-layer digital decoder. Digital ResNet reference is an estimate, not a proven bound. Not measured chip throughput, energy or 5-class optical experiment."
     }
   ],
   "sources": {
@@ -2918,6 +2937,28 @@
       "sha256": "085fa24166188865ea1bd95fa0c137d5ab4b5e40ace62be890fb9b019997cd56",
       "license_evidence": "Exact version https://arxiv.org/abs/2501.02517v1 explicitly links CC BY 4.0. F2/F8/F9, captions and §§II,IV inspected; no separate third-party figure restriction or attribution.",
       "modifications": "Whole F2/F8/F9 individually cropped at 432 dpi; axes, bars, threshold lines and labels preserved; numbered main captions and surrounding text excluded; no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2022-optical-sensing": {
+      "title": "Image sensing with multilayer, nonlinear optical neural networks",
+      "authors": [
+        "Tianyu Wang",
+        "Mandar M. Sohoni",
+        "Logan G. Wright",
+        "Martin M. Stein",
+        "Shi-Yuan Ma",
+        "Tatsuhiro Onodera",
+        "Maxwell Anderson",
+        "Peter L. McMahon"
+      ],
+      "version": "arXiv:2207.14293v1, 27 July 2022, 58-page preprint including supplement; paper PDF byline used, formal journal edition not asserted",
+      "doi": "10.48550/arXiv.2207.14293",
+      "url": "https://arxiv.org/pdf/2207.14293v1",
+      "bytes": 31414697,
+      "sha256": "c1df595c401cd457fa88b64eb72e8054eada4c3a33666e1e39c98c08f77baf4e",
+      "license_evidence": "Exact version https://arxiv.org/abs/2207.14293v1 explicitly links CC BY 4.0. F4, caption, main text and Methods inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F4 cropped at 432 dpi; axes, lines, markers and legend preserved; main caption and surrounding text excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

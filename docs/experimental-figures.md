@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **124 张实验原图（27 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **125 张实验原图（28 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -12,7 +12,7 @@
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2025-straw-F2.png" alt="STRAW F2：48 个代表性字线的 RBER 三面板与 ECC 纠错上限。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2025-sdr-rdma-F2.png" alt="SDR-RDMA F2：四种 UDP payload 大小下对数横轴的丢包率逐试验点图。" width="240">](experimental-browse.md#browse-sensitivity) |
 | [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2025-straw-F8.png" alt="STRAW F8：1K/2K PEC 各六种工作负载下三方案对 BLOCK 归一化的 RR 页复制数量。" width="240">](experimental-browse.md#browse-components) |
-| [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/arxiv-2025-straw-F9.png" alt="STRAW F9：1K/2K PEC 各六种工作负载的归一化 99.9th 读尾时延柱。" width="240">](experimental-browse.md#browse-cost) |
+| [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/arxiv-2022-optical-sensing-F4.png" alt="Optical image sensing F4：上方瓶颈像素数、下方逆向对数压缩倍率，五种模型测试精度折线。" width="240">](experimental-browse.md#browse-cost) |
 
 ## 完整选读
 
@@ -22,7 +22,7 @@
 - [预测、验证与工作量](experimental-validation.md)：13 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：29 张完整原图。
-- [性能、成本与多指标](experimental-cost.md)：31 张完整原图。
+- [性能、成本与多指标](experimental-cost.md)：32 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -745,6 +745,9 @@
 
 <a id="straw-f9"></a>
 [straw-f9](experimental-cost.md#straw-f9)
+
+<a id="optical-sensing-f4"></a>
+[optical-sensing-f4](experimental-cost.md#optical-sensing-f4)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

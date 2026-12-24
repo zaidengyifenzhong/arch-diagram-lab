@@ -572,3 +572,22 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **数据 → 画法：** 保持组别与基准一致、另列分位数及指标单位；不把相对分位数当完整请求分布，图注冲突必须保留。 对读[另一指标](experimental-components.md#straw-f8)与 [F2 真机表征](experimental-validation.md#straw-f2)、[F6/F7 机制](design-systems.md#straw-read-reclaim)，明确模型输入、机制示意与模拟输出的区别。
 
 </details>
+
+<a id="optical-sensing-f4"></a>
+## 原图卡：像素预算与压缩倍率互为换算，如何在一图表达精度取舍？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Optical image sensing F4：上方瓶颈像素数、下方逆向对数压缩倍率，五种模型测试精度折线。](../experimental/assets/arxiv-2022-optical-sensing-F4.png)](../experimental/assets/arxiv-2022-optical-sensing-F4.png)
+
+**F4，物理 p10，arXiv:2207.14293v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#optical-sensing-f4) · [原文](https://arxiv.org/pdf/2207.14293v1#page=10)。
+
+**先看图：** 上轴越向右像素数越大，下轴倍率却越小；它们是两种独立变量吗？五层光学编码器的结果是不是已经测到实体装置？
+
+<details><summary>读法与证据边界</summary>
+
+模拟的是扩展的 10 类细胞器分类任务，不是 F2 的五类实物光学编码器实验。Methods 按 100×100 输入，将压缩倍率定义为 10000 除以瓶颈像素数，因此 10 像素对应 1000:1；上、下两个对数轴为同一预算的逆向换算，不是两个自变量。离散点的线用于比较 1/2/3/5 层光学结构与 22 层数字 ResNet 参考；光学模拟非负权重并考虑物理噪声，均使用相同单层数字解码器结构。数字参考是作者用于估计上界的模型，不是数学证明的极限。折线显示精度改变，但不能推出真实器件带宽、耗能、实际层数或训练收敛时间；纵轴百分比差值是百分点。
+
+**数据 → 画法：** 同一资源预算有一对可精确换算的量，可用共享对数横轴同时显示；标明换算式与方向。若两个指标彼此独立，不应画作这种副坐标轴。
+
+</details>

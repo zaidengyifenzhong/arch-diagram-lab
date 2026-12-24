@@ -238,6 +238,7 @@
   "sdr-rdma-f16": "docs/experimental-cost.md#sdr-rdma-f16",
   "sdr-rdma-f14": "docs/experimental-cost.md#sdr-rdma-f14",
   "straw-f9": "docs/experimental-cost.md#straw-f9",
+  "optical-sensing-f4": "docs/experimental-cost.md#optical-sensing-f4",
   "source-only-cases": "docs/experimental-sources.md#source-only-cases",
   "仅链接原文的七类练习": "docs/experimental-sources.md#仅链接原文的七类练习",
   "baseline": "docs/experimental-sources.md#baseline",

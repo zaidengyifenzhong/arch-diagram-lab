@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **124 张实验原图（27 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **125 张实验原图（28 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -149,6 +149,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **像素预算与压缩倍率互为换算，如何在一图表达精度取舍？**<br>[<img src="../experimental/assets/arxiv-2022-optical-sensing-F4.png" alt="Optical image sensing F4：上方瓶颈像素数、下方逆向对数压缩倍率，五种模型测试精度折线。" width="260">](../experimental/assets/arxiv-2022-optical-sensing-F4.png)<br>[读法](experimental-cost.md#optical-sensing-f4) · [署名](../experimental/README.md#optical-sensing-f4) | 两个横轴是同一资源预算的倒数换算；读精度而非实测器件性能。 |
 | **内部页复制下降怎样对应读尾时延，怎样处理图注与正文冲突？**<br>[<img src="../experimental/assets/arxiv-2025-straw-F9.png" alt="STRAW F9：1K/2K PEC 各六种工作负载的归一化 99.9th 读尾时延柱。" width="260">](../experimental/assets/arxiv-2025-straw-F9.png)<br>[读法](experimental-cost.md#straw-f9) · [署名](../experimental/README.md#straw-f9) | 保持组别与基准一致、另列分位数及指标单位；不把相对分位数当完整请求分布，图注冲突必须保留。 |
 | **带宽随消息大小和线程配置进入平台期，怎样分面标明受控变量？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F14.png" alt="SDR-RDMA F14：消息大小与 TX+RX DPA 线程组合的平均吞吐柱，橙色 ib-write-bw 对照。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F14.png)<br>[读法](experimental-cost.md#sdr-rdma-f14) · [署名](../experimental/README.md#sdr-rdma-f14) | 分面控制消息大小或线程组合，标明实测对照与名义链路；联合扩容不能单独归因。 |
 | **块大小改变吞吐和丢失检测粒度，如何同图标出实测与理论？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F15.png" alt="SDR-RDMA F15：bitmap chunk 大小 1 至 64 MTU，平均 packet rate 柱顶绿色标值，柱底黑色理论 chunk drop 概率。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F15.png)<br>[读法](experimental-cost.md#sdr-rdma-f15) · [署名](../experimental/README.md#sdr-rdma-f15) | 柱图如不从零开始，要明确断点或数值；理论随资源粒度变化的副指标用明确单位的标签或分面，不把公式输出当实验测量。 |
