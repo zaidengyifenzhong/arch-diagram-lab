@@ -783,3 +783,34 @@ F4(a) 上半幅为 DDR 基线：芯片边缘 DDR 控制器/接口连到 DIMM；(
 </details>
 
 [返回系统边界缩略入口](design-browse.md#browse-structure) · [返回数据流缩略入口](design-browse.md#browse-flow)
+
+<a id="sdr-rdma-stack-offload"></a>
+## 69. SDR-RDMA：怎么从软件可靠性分层连到 NIC 卸载结构？
+
+**先看图：** F1 的绿色 Zero-copy 箭头是否也涵盖所有 CQE / bitmap 操作？F7 的两个 Thread 可以直接当 2 块网卡吗？
+
+### F1 · RDMA 可靠性软件堆栈与直接写入数据通路
+
+[![SDR-RDMA F1：左侧从 RDMA 引擎、SDR SDK 到 MPI/CCL 分层，右侧 packet、CQE、bitmap 与应用 buffer。](../gallery/assets/arxiv-2025-sdr-rdma-F1-d4db0f0d7e947d0f.png)](../gallery/papers/arxiv-2025-sdr-rdma.md#f1)
+
+*样本外原图 · arXiv:2505.05366v2，物理 p1 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-sdr-rdma.md#f1) · [原文页](https://arxiv.org/pdf/2505.05366v2#page=1)*
+
+### F7 · 多通道连接到 DPA 工作线程与 host bitmap 的局部展开
+
+[![SDR-RDMA F7：sender SDR QP/UC QP、Inter-DC channel、接收端 DPA 线程、packet bitmap 与 host memory window。](../gallery/assets/arxiv-2025-sdr-rdma-F7-2ee1a250dc8438a1.png)](../gallery/papers/arxiv-2025-sdr-rdma.md#f7)
+
+*样本外原图 · arXiv:2505.05366v2，物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-sdr-rdma.md#f7) · [原文页](https://arxiv.org/pdf/2505.05366v2#page=6)*
+
+<details><summary>答案与可复用画法</summary>
+
+左图堆栈把 RDMA Engine、SDR SDK/Message Bitmap、应用感知可靠性和 MPI/CCL 分层；右侧示例中丢失一个包后 Chunk 3 标 0，其他已完成 chunk 标 1，可靠性层轮询 bitmap 决定处理。图注明确绿色硬件相关、蓝色软件相关，不是性能热图。绿色 Zero-copy Datapath 指 payload 直接写入应用缓冲区；CQE、bitmap 更新及可靠性控制路径仍需要工作，不能将 zero-copy 当作零开销。纵向 Current Hardware/Future Hardware/Software 区分现有部件和可能的未来硬件，并非论文已制造全部硬件；§3.4 的实现使用可编程 DPA 卸载 backend。四个 chunk 是例子，不代表固定消息长度或丢包率。
+
+**画法：** 用左侧分层与右侧具体数据事件配对，图例明确软件/硬件颜色和 current/future 边界；不要因 payload 直接写入就删掉控制路径。
+
+Sender 将同一 message 的 packet 按 Round Robin 分布至多个内部 transport UC QP；§3.4.1 说明不同 channel 绑定独立 completion queue，由不同 receive DPA worker 轮询。接收端的 CQE 箭头是完成事件路径，Thread 经 AMO 更新 DPA 中 packet bitmap，在 chunk 完成时通过 host memory window 更新 host 侧 chunk bitmap；不是 payload 向 CPU 复制。ST/AMO 是不同操作标签。图中双线程、两组 SDR QP 是示意，不等于实测配置或 2 条物理网络线，也不由线宽推带宽；对应 F15/F16 的硬件包速率须看实验。
+
+**画法：** 多通道与局部卸载用边界框、完成事件标签和状态所在内存区表达，而不是把每条线都当实际传输通道。接着看 [F15 理论风险与实际包速率](experimental-cost.md#sdr-rdma-f15)、[F16 资源扩展与链路参考](experimental-cost.md#sdr-rdma-f16)，分清真实测量与理论换算。
+
+</details>
+
+[返回系统边界缩略入口](design-browse.md#browse-structure) · [返回数据流缩略入口](design-browse.md#browse-flow)

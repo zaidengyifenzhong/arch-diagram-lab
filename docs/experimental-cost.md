@@ -496,6 +496,8 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 
 **SDR-RDMA F15，物理 p10，arXiv:2505.05366v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#sdr-rdma-f15) · [原文、§5.4](https://arxiv.org/pdf/2505.05366v2#page=10)。
 
+[F1/F7 可靠性分层与 DPA 卸载](design-systems.md#sdr-rdma-stack-offload)：区分 payload、完成事件与 bitmap。
+
 **数据 → 画法：** 实测吞吐用有单位的柱，理论风险另用明确标注；非同单位不能画成堆叠组成。
 
 **先问：** 柱底 6.4e−04 能当作实验测得的丢包率吗？64 MTU 柱高是否真的几乎是 1 MTU 柱高的三倍？
@@ -516,6 +518,8 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 [![SDR-RDMA F16：接收侧 DPA 线程数 4 至 128 的平均 packet rate，四条按 4 KiB MTU 换算的链路参考虚线。](../experimental/assets/arxiv-2025-sdr-rdma-F16.png)](../experimental/assets/arxiv-2025-sdr-rdma-F16.png)
 
 **SDR-RDMA F16，物理 p10，arXiv:2505.05366v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#sdr-rdma-f16) · [原文、§5.4](https://arxiv.org/pdf/2505.05366v2#page=10)。
+
+[F1/F7 可靠性分层与 DPA 卸载](design-systems.md#sdr-rdma-stack-offload)：区分 payload、完成事件与 bitmap。
 
 **数据 → 画法：** 同单位的资源扩展柱与明确标为理论目标的参考线；达线所需资源和峰值不要混同。
 

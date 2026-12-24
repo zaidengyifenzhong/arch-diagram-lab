@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **68 个案例、176 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **69 个案例、178 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -11,15 +11,15 @@
 | 问题入口 | 一张原图预览 |
 |---|---|
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/ispass-2024-muchisim-F1-94156231bf1be12c.png" alt="MuchiSim F1：Tile 内部、计算芯粒、封装、节点与集群五层目标硬件抽象。" width="240">](design-browse.md#browse-hardware-tool) |
-| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-beyond-binary-F1-4698fe63b9b95bcf.png" alt="Beyond Binary F1：带优先级的请求流、全局 scheduler、多个 Llumlet 与三种箭头。" width="240">](design-browse.md#browse-structure) |
-| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-beyond-binary-F4-7f258eb568faceca.png" alt="Beyond Binary F4：A/B 两实例泳道，两个标注复制阶段、最终 commit、切换后在 B 执行。" width="240">](design-browse.md#browse-flow) |
+| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2025-sdr-rdma-F1-d4db0f0d7e947d0f.png" alt="SDR-RDMA F1：左侧从 RDMA 引擎、SDR SDK 到 MPI/CCL 分层，右侧 packet、CQE、bitmap 与应用 buffer。" width="240">](design-browse.md#browse-structure) |
+| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2025-sdr-rdma-F7-2ee1a250dc8438a1.png" alt="SDR-RDMA F7：sender SDR QP/UC QP、Inter-DC channel、接收端 DPA 线程、packet bitmap 与 host memory window。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse.md#browse-software) | [<img src="../gallery/assets/tcad-2025-thermal-F2-762781101271bc7a.png" alt="2D-ThermAl F2：电路 netlist 和活动表输入 EDA，再由 FEA 生成初始与后续热场。" width="240">](design-browse.md#browse-software) |
 | [协议与状态表示](design-browse.md#browse-state) | [<img src="../gallery/assets/arxiv-2024-keyformer-F2-bfc47cd17227e62d.png" alt="Keyformer F2：四面板三次 token 生成迭代，蓝色、绿色和白色方格及选择箭头。" width="240">](design-browse.md#browse-state) |
 | [仿真与执行工作流](design-browse.md#browse-simulation) | [<img src="../gallery/assets/iiswc-2026-cxlclustersim-F3-589469f8c8f23a66.png" alt="CXL-ClusterSim F3：理想流程在 ROI 起点全局同步并从功能快进切换到计时精确模式。" width="240">](design-browse.md#browse-simulation) |
 
 ## 完整案例分册
 
-- [系统边界、协议与资源表示](design-systems.md)：54 张完整原图卡。
+- [系统边界、协议与资源表示](design-systems.md)：56 张完整原图卡。
 - [硬件组织、接口与工作划分](design-organization.md)：20 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：29 张完整原图卡。
@@ -268,6 +268,9 @@
 
 <a id="beyond-binary-scheduler-migration"></a>
 [beyond-binary-scheduler-migration](design-systems.md#beyond-binary-scheduler-migration)
+
+<a id="sdr-rdma-stack-offload"></a>
+[sdr-rdma-stack-offload](design-systems.md#sdr-rdma-stack-offload)
 
 <a id="hardware-vs-tool"></a>
 [hardware-vs-tool](design-organization.md#hardware-vs-tool)
