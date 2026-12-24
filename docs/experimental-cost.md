@@ -688,3 +688,22 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **数据 → 画法：** 同一事件起点下画多条结束边界，分别标明 SOF、EOF 或远端完成；若配置点不是等间隔连续自变量，不用视觉斜率推算成本。 对读 [F1/F2 控制路径与硬件结构](design-systems.md#openrdma-gpu-nic) 和 [F12 模型吞吐](experimental-cost.md#openrdma-f12)。
 
 </details>
+
+<a id="pcm-f10"></a>
+## 原图卡：多平台 handler 算力如何与链路事件需求对齐，误差线又有什么区别？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PCM F10：11种 CC/LB handler 三平台调用吞吐分组柱与 800 Gb/s 事件需求横线。](../experimental/assets/arxiv-2026-pcm-F10.png)](../experimental/assets/arxiv-2026-pcm-F10.png)
+
+**F10，物理 p12，arXiv:2610.13130v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#pcm-f10) · [原文](https://arxiv.org/pdf/2610.13130v1#page=12) · §7。
+
+**先看图：** 橙色和紫色柱更高能否推出单线程更快？未画的柱是 0 吗？
+
+<details><summary>读法与证据边界</summary>
+
+§7.5 与图注：蓝色 Xeon 单核、橙色 Microsoft 1P 8硬件线程、紫色 CX-8 DPA 48线程；Xeon 与 CX-8 以192流事件轨迹压测，1P 为16 QPs 实际 RDMA Write。柱是各自配置的总体 Mcalls/s，不是同等线程基准或网络 goodput。图中 1P whisker 为极值，Xeon 为 99.9th percentiles，图注未给 DPA whisker 同样定义；不把它们叫同类置信区间。两条参考线是800 Gb/s、4 KiB 理想数据包率约24.4 Mpps，1 ACK/call 或2 ACKs/call 需求约24.4与12.2 Mcalls/s，实际包头、事件和合并会影响需求，不是实测800 Gb/s。未绘柱为图内无该平台/算法结果，不是零。CC 与 LB 的算法及反馈条件不同，比较需先看是否为相同 handler/设备/负载。
+
+**数据 → 画法：** 分组柱适合并列同一个指标的不同配置；给误差线逐平台定义并标清需求线的推导假设，总吞吐与单线程效率分开。 对读 [F3/F4 策略与工具边界](design-specialized.md#pcm-handler-shell)、[F7 真机网络](experimental-time.md#pcm-f7)。
+
+</details>

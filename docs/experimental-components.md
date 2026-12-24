@@ -619,3 +619,22 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 **数据 → 画法：** 对一个完整等待区间用可加的事件段堆叠柱；再画被控制因素对不同请求的等待曲线，单位、终点、测试台时钟必须明确。 对读 [F1/F2 控制路径与硬件结构](design-systems.md#openrdma-gpu-nic) 和 [F12 模型吞吐](experimental-cost.md#openrdma-f12)。
 
 </details>
+
+<a id="pcm-f8"></a>
+## 原图卡：跨 NUMA 的调用频率和处理开销如何解释，能否等同网络吞吐下降？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PCM F8：数据通路线程扫描、handler 调用率、每调用更新数与 shell 时间分解。](../experimental/assets/arxiv-2026-pcm-F8.png)](../experimental/assets/arxiv-2026-pcm-F8.png)
+
+**F8，物理 p11，arXiv:2610.13130v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#pcm-f8) · [原文](https://arxiv.org/pdf/2610.13130v1#page=11) · §7。
+
+**先看图：** (a) 和 (b) 的折线能否直接相除？(d) 的堆叠柱是否来自相同机器、相同完整网络运行？
+
+<details><summary>读法与证据边界</summary>
+
+§7.3 Step 5，(a–c) 使用 AMD EPYC 9124 的 CPU-based UCCL、16 个 CX-8 100 Gb/s plane 与16条流，测 1 MB RDMA Write goodput 与 handler rate、ACK SUM 合并。到四 datapath threads 达到实用线速，但 async 同 NUMA/远 NUMA 的调用率可更低，是多 ACK 聚到一次 invocation，不能用通信速率下降解释。 (c) 横轴每次调用的 updates 数，不是消息数或时延；多更新调用中位占比 SMT <5%、同 NUMA 13.3%、远 NUMA 34.8%。(a) 三次运行的中位数及极值，(b)(c) 上须为 P99；不能统称标准差。 (d) 单独 Intel Xeon Gold 6140 事件轨迹 microbenchmark，分 Trigger/Snapshot/Swift/Commit 的平均时间；Sync/Async SMT/Async core 总时间66/87/192 ns、IPC 0.98/0.77/0.36。不是 AMD 整个网络运行的延迟拆分，也不能把 IPC 当时钟或单位时间执行包数。
+
+**数据 → 画法：** 将端到端速率、调用频率、批量分布与独立微基准开销分面；保留各自机器、分母和误差线定义，不能伪造统一实验条件。 对读 [F3/F4 策略与工具边界](design-specialized.md#pcm-handler-shell)、[F7 真机网络](experimental-time.md#pcm-f7)。
+
+</details>

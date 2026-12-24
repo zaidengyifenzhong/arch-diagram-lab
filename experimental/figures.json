@@ -2566,6 +2566,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Live 3:1 ConnectX-8 100Gb/s plane, 64KiB RDMA writes, 30s sender phase offsets. Goodput vs pacing controls, fairness average excludes phase boundary seconds. ECDF of ACKs per invocation under diagnostic logging instrumentation, not completion latency; not directly same scenario as F6."
+    },
+    {
+      "id": "arxiv-2026-pcm-f8",
+      "source_id": "arxiv-2026-pcm",
+      "figure": "F8",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-pcm-F8.png",
+      "sha256": "115303fcc47449c7bfc3a139f4256d88c9a3e45c555d13211b655c4d9749460e",
+      "width": 3036,
+      "height": 804,
+      "crop_box_pdf_points": [
+        53,
+        71,
+        559,
+        205
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F8(a-c) AMD EPYC 9124 UCCL 16x100 Gb/s planes, 16 flows; (a) median and extrema, (b,c) 99th-percentile upper whiskers. F8(d) separate Xeon microbenchmark, mean shell time and IPC, not network latency."
+    },
+    {
+      "id": "arxiv-2026-pcm-f10",
+      "source_id": "arxiv-2026-pcm",
+      "figure": "F10",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-pcm-F10.png",
+      "sha256": "ceddd26346baca0ea9825c1ebfe48630483c4e41efe68deed6f7d13777f31361",
+      "width": 3036,
+      "height": 612,
+      "crop_box_pdf_points": [
+        53,
+        72,
+        559,
+        174
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Total function-call throughput across unequal resource counts/platforms and workloads: Xeon one core and DPA 48 threads replay 192 flows; 1P eight threads live 16 QPs. Whiskers 1P extrema, Xeon 99.9th percentiles; no CI. Reference ideal 4KiB at 800Gb/s, one/two ACKs per call. Not physical link goodput."
     }
   ],
   "sources": {
@@ -3213,8 +3251,8 @@
       "url": "https://arxiv.org/pdf/2610.13130v1",
       "bytes": 935762,
       "sha256": "332e511dea5401e0fa24edfa10bbb9cf8b6336e25f8b7c6cb41032d2c5ba2cd1",
-      "license_evidence": "Exact version https://arxiv.org/abs/2610.13130v1 explicitly links CC BY 4.0. F6/F7, captions and §7.3 inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F6/F7 individually cropped at 432 dpi, original labels and axes preserved, captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2610.13130v1 explicitly links CC BY 4.0. F6/F7/F8/F10, captions and §§7.3–7.5 inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F6/F7/F8/F10 individually cropped at 432 dpi, original labels and axes preserved, captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
