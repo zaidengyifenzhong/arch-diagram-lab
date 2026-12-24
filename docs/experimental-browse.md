@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **159 张实验原图（34 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **161 张实验原图（34 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -45,6 +45,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **峰值 HBM 的预测值如何与实测、容量上限及失败配置同图？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F9.png" alt="IterSim F9：分组峰值已分配 HBM，实测菱形折线、三种模拟器、141 GiB 容量线与不支持或超时的红叉。" width="260">](../experimental/assets/arxiv-2026-itersim-F9.png)<br>[读法](experimental-validation.md#itersim-f9) · [署名](../experimental/README.md#itersim-f9) | 分组柱配合实测点和容量参考线，缺失/失败以独立形状标记；偏斜前后保留匹配参照和额外占用的单位，不能以缺失作零或用不同完成分母直接排名。 |
 | **为什么同时报告绝对步时误差与相对加速方向错误？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F8.png" alt="IterSim F8：overlap 13 对配置的 worst-arm step error 与 speedup error，红叉标符号翻转。" width="260">](../experimental/assets/arxiv-2026-itersim-F8.png)<br>[读法](experimental-validation.md#itersim-f8) · [署名](../experimental/README.md#itersim-f8) | 将两个评价目标放在散点双轴，单独标失配符号与超出坐标范围的实际值，保留 completed/total 分母；有共同偏差时仍需两侧绝对误差及相对差分的证据。 |
 | **超参数矩阵和一维扫描如何搭配，才能保留训练与测试区别？**<br>[<img src="../experimental/assets/arxiv-2025-laser-onn-training-F27.png" alt="Laser ONN F27：PEPG σinit/αμ 二维 MSE 色图和 ασ 训练/测试 MSE 曲线。" width="260">](../experimental/assets/arxiv-2025-laser-onn-training-F27.png)<br>[读法](experimental-validation.md#laser-onn-f27) · [署名](../experimental/README.md#laser-onn-f27) | 先选二维组合问题，再用一维折线查看单参数对不同集合的响应；明确颜色是定量数值还是系列身份，分面标尺及观测条件不能省略。 |
 | **两张共色标的超参数等值图，是否是一次四维联合扫描？**<br>[<img src="../experimental/assets/arxiv-2025-laser-onn-training-F24.png" alt="Laser ONN F24：SPSA 输入与输出权重的 learning rate、probing ratio、MSE 色阶。" width="260">](../experimental/assets/arxiv-2025-laser-onn-training-F24.png)<br>[读法](experimental-validation.md#laser-onn-f24) · [署名](../experimental/README.md#laser-onn-f24) | 两参数扫描用分面等值图，共用明确的指标色标；注明各面板固定参数、搜索顺序、采样点与色标范围，避免把条件扫描画得像联合最优证明。 |
@@ -126,6 +127,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **消融实验中的百分比、百分点和断轴，为什么要分面？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F11.png" alt="IterSim F11：本地争用、到达重建、流水线事件 DAG、两层可信门四组组件消融。" width="260">](../experimental/assets/arxiv-2026-itersim-F11.png)<br>[读法](experimental-components.md#itersim-f11) · [署名](../experimental/README.md#itersim-f11) | 逐面固定实验问题，并列机制变体与明确误差统计量；标注断轴及真实值、组内和总体样本数，避免将独立实验的误差合计或把最大观测误差当置信区间。 |
 | **同样的额外流量，为什么完成时间不同？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F17.png" alt="OpenRDMA F17：五种丢包模式的额外 wire bytes 与基线完成时间加恢复增量。" width="260">](../experimental/assets/arxiv-2026-openrdma-F17.png)<br>[读法](experimental-components.md#openrdma-f17) · [署名](../experimental/README.md#openrdma-f17) | 绝对流量和相对增量共标分母；同基准的完成时间可用基准加差值堆叠，注明差值不是测得互斥阶段。不同量纲分面保留配对条件。 |
 | **恢复开始得晚，是否意味着恢复机制更快？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F16.png" alt="OpenRDMA F16：丢包位置对应的四阶段 drop-to-CQE 堆叠柱以及消息大小两种时延边界。" width="260">](../experimental/assets/arxiv-2026-openrdma-F16.png)<br>[读法](experimental-components.md#openrdma-f16) · [署名](../experimental/README.md#openrdma-f16) | 对完整区间的互斥事件段用堆叠柱；同时画改动起点后的局部区间，明确起止事件、未建模路径及单次确定性条件。 |
 | **真实 GPU 活动配模拟存储额外等待：如何避免把混合时间模型当真机测量？**<br>[<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F12.png" alt="HBF-EventLab F12：冻结 GPU activity 灰色基准与模拟 HBF 等待蓝色堆叠，TTFT 和 mean TPOT。" width="260">](../experimental/assets/arxiv-2026-hbf-eventlab-F12.png)<br>[读法](experimental-components.md#hbf-eventlab-f12) · [署名](../experimental/README.md#hbf-eventlab-f12) | 将真实测得活动与模拟增量分色堆叠，注明冻结基准、父访问终点、假设无重叠及 token 分母；不把混合估计标作实测值。 |

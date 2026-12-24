@@ -3022,6 +3022,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "13 paired overlap toggles; worst arm % vs gain error pp, not interchangeable; Phantora 5 run, 3 matching. 17.4 pp annotation exceeds plotted y-axis; use label not position; no universal guarantee."
+    },
+    {
+      "id": "arxiv-2026-itersim-f9",
+      "source_id": "arxiv-2026-itersim",
+      "figure": "F9",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-itersim-F9.png",
+      "sha256": "2a766c74990a798f7e4b7eb434bc0b16f09fd21d105119729afe025bb621dff3",
+      "width": 3042,
+      "height": 732,
+      "crop_box_pdf_points": [
+        53,
+        73,
+        560,
+        195
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Peak allocated HBM per configuration; real diamonds, predictions, 141 GiB ceiling, unsupported/timeout distinct from zero. Skew annotations are increases from balanced HBM, not errors; Phantora MAPE only on 14 completed balanced runs."
+    },
+    {
+      "id": "arxiv-2026-itersim-f11",
+      "source_id": "arxiv-2026-itersim",
+      "figure": "F11",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-itersim-F11.png",
+      "sha256": "9db74909184adcfaf27665942f2281679507ebee8fe36c0719d95c3add14d8ae",
+      "width": 3042,
+      "height": 708,
+      "crop_box_pdf_points": [
+        53,
+        73,
+        560,
+        191
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Four ablation metrics are not additive; gain MAE pp vs step MAPE/max APE %, critical-path error %, held-out gate 10+2+3 runs. 45.2% broken bar label is actual value; maximum observed APE is not CI."
     }
   ],
   "sources": {
@@ -3738,8 +3776,8 @@
       "url": "https://arxiv.org/pdf/2612.21875v1",
       "bytes": 610345,
       "sha256": "e1756222c21545203ee05fb5970ca75a2c0eaa8ce062d7b2b5907560ddeb0c3d",
-      "license_evidence": "Exact version https://arxiv.org/abs/2612.21875v1 explicitly links CC BY 4.0; F3/F6/F7/F8, captions, §§4.2, 8.1–8.4 and Table 2 inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F3/F6/F7/F8 individually cropped at 432 dpi; axes, break marks, labels, annotation and legend preserved; captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2612.21875v1 explicitly links CC BY 4.0; F3/F6/F7/F8/F9/F11, captions, §§4.2, 8.1–8.6 and 9 and Table 2 inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F3/F6/F7/F8/F9/F11 individually cropped at 432 dpi; axes, break marks, labels, annotation and legend preserved; captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

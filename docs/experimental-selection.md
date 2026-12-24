@@ -154,6 +154,8 @@
 | 目标规模分面、多指标与 OOM/超时缺失 | 以规模分面同时保留配置点与组均值，断轴醒目标注；成本和实际耗时分列，失败标记放在无结果区并保留完成分母，不把不完整样本当作等条件平均。 | [IterSim F7](experimental-cost.md#itersim-f7) |
 | 真实与模拟轨迹对照、计算/通信争用 | 以相同时间刻度画受控真实 off/on 与模型 on 的多泳道，标注局部 kernel 与整体窗口的不同单位；另给解释机制所需的资源计数和实测条件。 | [IterSim F3](experimental-time.md#itersim-f3) |
 | 双指标误差散点、配对方向验证和超轴值 | 将两个评价目标放在散点双轴，单独标失配符号与超出坐标范围的实际值，保留 completed/total 分母；有共同偏差时仍需两侧绝对误差及相对差分的证据。 | [IterSim F8](experimental-validation.md#itersim-f8) |
+| 容量约束下的预测验证、失败与压力条件 | 分组柱配合实测点和容量参考线，缺失/失败以独立形状标记；偏斜前后保留匹配参照和额外占用的单位，不能以缺失作零或用不同完成分母直接排名。 | [IterSim F9](experimental-validation.md#itersim-f9) |
+| 组件消融、多口径误差与断轴极值 | 逐面固定实验问题，并列机制变体与明确误差统计量；标注断轴及真实值、组内和总体样本数，避免将独立实验的误差合计或把最大观测误差当置信区间。 | [IterSim F11](experimental-components.md#itersim-f11) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

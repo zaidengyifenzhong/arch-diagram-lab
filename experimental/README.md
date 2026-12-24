@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 34 篇、159 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 34 篇、161 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -2034,3 +2034,31 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8 图内、图注及对应正文未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F8 以 432 dpi 裁切栅格化，保留图形、坐标、标签与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="itersim-f9"></a>
+## IterSim F9：峰值 HBM 的预测值如何与实测、容量上限及失败配置同图？
+
+[原文物理 p11](https://arxiv.org/pdf/2612.21875v1#page=11) · [读图与统计边界](../docs/experimental-validation.md#itersim-f9)
+
+![IterSim F9：分组峰值已分配 HBM，实测菱形折线、三种模拟器、141 GiB 容量线与不支持或超时的红叉。](assets/arxiv-2026-itersim-F9.png)
+
+署名：Yanru Li、Ting Sun、Xiaojie Huang、Zeyu Li、Junfeng Lin、Zongle Huang、Xingyi Li、Zhehao Lin、Guangrong He、ChonLam Lao、Mingyu Gao。*IterSim: Rethinking Training Simulation in the Agent Era*。[arXiv DOI 10.48550/arXiv.2612.21875](https://doi.org/10.48550/arXiv.2612.21875)。样本外补充；17 页 [arXiv:2612.21875v1](https://arxiv.org/abs/2612.21875v1)，2026-12-14 预印本。源文件 610,345 字节，SHA-256 `e1756222c21545203ee05fb5970ca75a2c0eaa8ce062d7b2b5907560ddeb0c3d`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9 图内、图注及对应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F9 以 432 dpi 裁切栅格化，保留图形、坐标、标注、图例及断轴（如有），不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="itersim-f11"></a>
+## IterSim F11：消融实验中的百分比、百分点和断轴，为什么要分面？
+
+[原文物理 p12](https://arxiv.org/pdf/2612.21875v1#page=12) · [读图与统计边界](../docs/experimental-components.md#itersim-f11)
+
+![IterSim F11：本地争用、到达重建、流水线事件 DAG、两层可信门四组组件消融。](assets/arxiv-2026-itersim-F11.png)
+
+署名：Yanru Li、Ting Sun、Xiaojie Huang、Zeyu Li、Junfeng Lin、Zongle Huang、Xingyi Li、Zhehao Lin、Guangrong He、ChonLam Lao、Mingyu Gao。*IterSim: Rethinking Training Simulation in the Agent Era*。[arXiv DOI 10.48550/arXiv.2612.21875](https://doi.org/10.48550/arXiv.2612.21875)。样本外补充；17 页 [arXiv:2612.21875v1](https://arxiv.org/abs/2612.21875v1)，2026-12-14 预印本。源文件 610,345 字节，SHA-256 `e1756222c21545203ee05fb5970ca75a2c0eaa8ce062d7b2b5907560ddeb0c3d`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11 图内、图注及对应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F11 以 432 dpi 裁切栅格化，保留图形、坐标、标注、图例及断轴（如有），不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

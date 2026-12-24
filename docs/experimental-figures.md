@@ -2,16 +2,16 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **159 张实验原图（34 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **161 张实验原图（34 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-itersim-F3.png" alt="IterSim F3：64 H200 的 overlap off/on 和一 GPU 模拟 on 的 Comp/Comm Nsight 轨迹。" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-itersim-F8.png" alt="IterSim F8：overlap 13 对配置的 worst-arm step error 与 speedup error，红叉标符号翻转。" width="240">](experimental-browse.md#browse-validation) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-itersim-F9.png" alt="IterSim F9：分组峰值已分配 HBM，实测菱形折线、三种模拟器、141 GiB 容量线与不支持或超时的红叉。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2025-sdr-rdma-F2.png" alt="SDR-RDMA F2：四种 UDP payload 大小下对数横轴的丢包率逐试验点图。" width="240">](experimental-browse.md#browse-sensitivity) |
-| [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2026-openrdma-F17.png" alt="OpenRDMA F17：五种丢包模式的额外 wire bytes 与基线完成时间加恢复增量。" width="240">](experimental-browse.md#browse-components) |
+| [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2026-itersim-F11.png" alt="IterSim F11：本地争用、到达重建、流水线事件 DAG、两层可信门四组组件消融。" width="240">](experimental-browse.md#browse-components) |
 | [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/arxiv-2026-itersim-F7.png" alt="IterSim F7：32/64/128/256 GPU 四组规模、单配置成本与周转双列，含尺度均值和 OOM/Timeout。" width="240">](experimental-browse.md#browse-cost) |
 
 ## 完整选读
@@ -19,9 +19,9 @@
 - [全部缩略图](experimental-browse.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [时间序列](experimental-time.md)：10 张完整原图。
-- [预测、验证与工作量](experimental-validation.md)：21 张完整原图。
+- [预测、验证与工作量](experimental-validation.md)：22 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
-- [分解、消融与内部指标](experimental-components.md)：38 张完整原图。
+- [分解、消融与内部指标](experimental-components.md)：39 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：44 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -232,6 +232,9 @@
 
 <a id="itersim-f8"></a>
 [itersim-f8](experimental-validation.md#itersim-f8)
+
+<a id="itersim-f9"></a>
+[itersim-f9](experimental-validation.md#itersim-f9)
 
 <a id="pipm-f15"></a>
 [pipm-f15](experimental-sensitivity.md#pipm-f15)
@@ -655,6 +658,9 @@
 
 <a id="openrdma-f17"></a>
 [openrdma-f17](experimental-components.md#openrdma-f17)
+
+<a id="itersim-f11"></a>
+[itersim-f11](experimental-components.md#itersim-f11)
 
 <a id="isamore-f10"></a>
 [isamore-f10](experimental-cost.md#isamore-f10)

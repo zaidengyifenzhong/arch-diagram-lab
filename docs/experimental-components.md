@@ -739,3 +739,23 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 **数据 → 画法：** 绝对流量和相对增量共标分母；同基准的完成时间可用基准加差值堆叠，注明差值不是测得互斥阶段。不同量纲分面保留配对条件。 对读 [F16](experimental-components.md#openrdma-f16) 及 [F15 接收窗口边界](experimental-cost.md#openrdma-f15)。
 
 </details>
+
+
+<a id="itersim-f11"></a>
+## 原图卡：消融实验中的百分比、百分点和断轴，为什么要分面？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![IterSim F11：本地争用、到达重建、流水线事件 DAG、两层可信门四组组件消融。](../experimental/assets/arxiv-2026-itersim-F11.png)](../experimental/assets/arxiv-2026-itersim-F11.png)
+
+**F11，物理 p12，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#itersim-f11) · [原文](https://arxiv.org/pdf/2612.21875v1#page=12)。
+
+**先看图：** 左两组的误差柱能否直接比高？45.2% 的柱为什么只到约12%？后面的 All 是另一组独立实验吗？
+
+<details><summary>读法与证据边界</summary>
+
+§8.6：四面板分别检验不同机制，而非四个可相加的误差贡献。(a) 15 次平衡运行中用 overlap gain 的绝对误差（pp），逐步恢复共享内存占用等本地资源后报告 3.36→1.34 pp gain MAE；(b) 固定本地代理，比对步时的平均与最大绝对百分误差（MAPE/APE），不等待对端 4.13%/7.09%，多通信域到达重建 1.42%/3.53%；浅色最大误差柱不是置信上限。(c) 16 次流水线运行的关键路径误差：简单 bubble sum 总体13.0%，事件 DAG 1.45%；同图分 1F1B、交错、偏斜模式。(d) 15 次留出的运行分 10+2+3 三组，All 15 是汇总而非第四批样本；固定 Tier1 的 skew 45.2% 以断轴缩短展示，读实际标注而非柱高。Auto Gate 是按条件选择层级，不是同时运行两个模型再平均。消融变量和参照对象不同，不能用四个面板的柱高排序机制重要性或推出所有新配置的误差上界。
+
+**数据 → 画法：** 逐面固定实验问题，并列机制变体与明确误差统计量；标注断轴及真实值、组内和总体样本数，避免将独立实验的误差合计或把最大观测误差当置信区间。 对读 [F2/F4 单 GPU 与分布式时间重建](design-specialized.md#itersim-single-gpu-boundary) · [F8](experimental-validation.md#itersim-f8)。
+
+</details>

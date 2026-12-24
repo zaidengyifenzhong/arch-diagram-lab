@@ -391,3 +391,23 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 **数据 → 画法：** 将两个评价目标放在散点双轴，单独标失配符号与超出坐标范围的实际值，保留 completed/total 分母；有共同偏差时仍需两侧绝对误差及相对差分的证据。 对读 [F2/F4 单 GPU 与分布式时间重建](design-specialized.md#itersim-single-gpu-boundary) · [F3](experimental-time.md#itersim-f3)。
 
 </details>
+
+
+<a id="itersim-f9"></a>
+## 原图卡：峰值 HBM 的预测值如何与实测、容量上限及失败配置同图？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![IterSim F9：分组峰值已分配 HBM，实测菱形折线、三种模拟器、141 GiB 容量线与不支持或超时的红叉。](../experimental/assets/arxiv-2026-itersim-F9.png)](../experimental/assets/arxiv-2026-itersim-F9.png)
+
+**F9，物理 p11，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#itersim-f9) · [原文](https://arxiv.org/pdf/2612.21875v1#page=11)。
+
+**先看图：** 哪一种标记是资源容量？红叉在零线附近能否说明模拟器只需零 GiB？右侧的红虚线又代表什么？
+
+<details><summary>读法与证据边界</summary>
+
+§8.4、§9：不同目标模型、并行模式与规模分面，纵轴是峰值已分配 HBM（GiB），不是带宽、总 GPU 集群内存或可用容量。141 GiB 红虚线是容量参照；黑色菱形连接实测值，柱为各模型预测。同一面板的标记才有对应条件，规模横轴与模式横轴不是同一连续变量。右侧三组非强制 expert skew 的红点线为各组平衡 HBM 参照，+8.6/+9.2/+22.7 GiB 标注的是偏斜条件相对平衡的增加；不能读为预测误差。红叉表示不支持或超时，不是 0 GiB。IterSim 总体 0.66% MAPE；Phantora 1.11% 只在其完成的14次平衡运行上汇总，三个偏斜探针又不能运行；两者分母不一致。峰值匹配不能单独证实完整内存生命周期、分配器重试或集群同步行为；§9 给出接近容量上限时单卡和多卡的局限。
+
+**数据 → 画法：** 分组柱配合实测点和容量参考线，缺失/失败以独立形状标记；偏斜前后保留匹配参照和额外占用的单位，不能以缺失作零或用不同完成分母直接排名。 对读 [F2/F4 单 GPU 与分布式时间重建](design-specialized.md#itersim-single-gpu-boundary) · [F8](experimental-validation.md#itersim-f8)。
+
+</details>
