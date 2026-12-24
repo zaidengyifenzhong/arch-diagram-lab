@@ -13,6 +13,8 @@
 
 **ISAMORE，ASPLOS 2026，15 页作者发布稿，F10，物理 p10；样本外实验补充。** [精确来源、署名与许可](../experimental/README.md#isamore-f10) · [图注 p10](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=10) · [§5.4.1 成本模型 p8](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=8) · [§7 方法与 §7.1.2 p9](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=9)。图注定义横轴为候选指令集总面积（μm²），纵轴为相对通用处理器执行的总体加速比（×）；每点是一组 Pareto 候选解，颜色与形状区分 ENUM、NOVIA、NoEqSat、ISAMORE。十个面板按负载划分，坐标范围各异；All 将九个内核组合并各自重复至接近的时间份额，不是九个面板的简单均值。
 
+[同文 F11 模式比较](experimental-components.md#isamore-f11)只报告各模式最大加速比，不能替代本图的面积取舍。
+
 **先看图：** 若面积预算固定，应该找最上方的点，还是先排除预算右侧的点？这些散点能说明重复运行的波动吗？
 
 <details><summary>答案与可复用画法</summary>

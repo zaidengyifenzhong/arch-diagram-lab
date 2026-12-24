@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **88 张实验原图（13 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **89 张实验原图（13 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -11,7 +11,7 @@
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/taco-2026-looppoint-F3.png" alt="LoopPoint F3：完整运行 IPC 周期序列与选中区域放大，保留 PC/count 边界" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/taco-2026-looppoint-F10.png" alt="LoopPoint F10：两种采样方法在ref输入下的理论加速" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/asplos-2026-pipm-F10.png" alt="PIPM F10：整体归一化性能，OS-skew/HW-static消融与Local-only上界" width="240">](experimental-browse.md#browse-sensitivity) |
-| [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/eurosys-2026-ldc-F2.png" alt="LDC F2：同缓存预算下，五种系统按工作负载分组比较 CSF" width="240">](experimental-browse.md#browse-components) |
+| [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/asplos-2026-isamore-F11.png" alt="ISAMORE F11：四种识别模式各自的最大加速比" width="240">](experimental-browse.md#browse-components) |
 | [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/asplos-2026-isamore-F10.png" alt="ISAMORE F10：十个负载的候选指令集面积与模型加速比" width="240">](experimental-browse.md#browse-cost) |
 
 ## 完整选读
@@ -21,7 +21,7 @@
 - [时间序列](experimental-time.md)：1 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：10 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：34 张完整原图。
-- [分解、消融与内部指标](experimental-components.md)：21 张完整原图。
+- [分解、消融与内部指标](experimental-components.md)：22 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：22 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -382,6 +382,9 @@
 
 <a id="原图卡消融收益不相加理想上界不当同资源方案"></a>
 [原图卡消融收益不相加理想上界不当同资源方案](experimental-sensitivity.md#原图卡消融收益不相加理想上界不当同资源方案)
+
+<a id="isamore-f11"></a>
+[isamore-f11](experimental-components.md#isamore-f11)
 
 <a id="fused3s-f7"></a>
 [fused3s-f7](experimental-components.md#fused3s-f7)

@@ -2,6 +2,27 @@
 
 [实验图鉴总览](experimental-figures.md) · [按数据问题扫图](experimental-browse.md#browse-experiments)
 
+<a id="isamore-f11"></a>
+## 原图卡：模式的最好结果，能当作独立功能贡献吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ISAMORE F11：AstSize、Default、KDSample、Vector 各自的最大加速比](../experimental/assets/asplos-2026-isamore-F11.png)](../experimental/assets/asplos-2026-isamore-F11.png)
+
+**ISAMORE，ASPLOS 2026，15 页作者稿，F11，物理 p10；样本外补充。** [署名、许可与精确源](../experimental/README.md#isamore-f11) · [§7.1.3 起于 p9](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=9) · [图注、向量访存条件与表 3（p10）](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=10)。横轴为十个负载组，纵轴为相对通用处理器执行的加速比；每根柱是对应模式找到的最大值，不是重复运行的最高一次。All 是组合负载，不是各组的平均柱。总体 speedup 沿用 [§5.4.1 式 2 模型（p8）](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=8)，不是芯片实测或工具运行速度。
+
+**先问：** Vector 比 Default 高出的部分，能直接说成“向量化算法在同一硬件上的独立贡献”吗？四根柱能相加吗？
+
+<details><summary>答案与可复用画法</summary>
+
+不能。§7.1.3 中 AstSize 改用不考虑硬件的项大小作为选择／提取目标，KDSample 改采样策略，Vector 在第一阶段运行模式向量化；正文还为 Vector 启用定制指令单元的向量化访存。柱子比较的是不同模式及相应条件的最佳候选，不是累加阶段、相同面积预算的四套设计或严格固定硬件的单变量消融。
+
+**数据 → 画法：** 比较策略各自能找到的最好结果时，用分组柱保留负载身份，并紧邻写出“最大值”和模式条件；若问题是成本预算内选方案，回看 [F10 的候选面积—性能散点](experimental-cost.md#isamore-f10)。F11 不显示各柱所需面积，也不显示候选分布。表 3 的 Runtime／Memory 是工具资源统计，不能拿其秒数解释本图 Speedup。
+
+[回到 F4 识别流程](design-execution.md#isamore-instruction-flow)，这里只比较模式结果，不能由柱高反推某一阶段执行次数。纵轴下沿非零，读刻度与比值，不按柱的可见长度计算增益。
+
+</details>
+
 <a id="fused3s-f7"></a>
 <a id="原图卡均值变化小工作分配就没有改善吗"></a><!-- legacy heading -->
 ## 原图卡：均值变化小，工作分配就没有改善吗？

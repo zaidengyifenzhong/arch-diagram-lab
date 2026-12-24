@@ -1673,6 +1673,25 @@
       "dpi": 400,
       "license": "CC-BY-4.0",
       "review": "Exact 15-page PDF: p1 license, p8 section 5.4.1 cost model, p9 methodology and section 7.1.2, p10 Figure 10/caption and final crop reviewed. All ten benchmark panels, tick labels, markers and shared four-method legend retained. Axes are defined in caption: total area in square micrometers and overall speedup over general-processor execution. No figure-specific third-party credit or exception found. Simulated profiling/model-derived speedup and synthesized area are not silicon measurements."
+    },
+    {
+      "id": "asplos-2026-isamore-f11",
+      "source_id": "asplos-2026-isamore",
+      "figure": "F11",
+      "physical_page": 10,
+      "asset": "assets/asplos-2026-isamore-F11.png",
+      "sha256": "22628cc84bbcb2f884771ee7ef2de507c04fc7544bed49a9ce73419fca279400",
+      "width": 2838,
+      "height": 420,
+      "crop_box_pdf_points": [
+        77,
+        437,
+        550,
+        507
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact source SHA-256 matched; p1 license, p9-10 section 7.1.3, p10 full F11/caption and final crop reviewed. All ten workload groups, four-mode legend and Speedup axis retained; F10, Table 3 and caption excluded. No figure-specific third-party credit or exception found. Mode-specific maximum modeled speedup, not equal-area performance, host tool runtime or repeated-run maxima; Vector also enables vectorized memory access."
     }
   ],
   "sources": {

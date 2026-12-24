@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 13 篇、88 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 13 篇、89 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1111,3 +1111,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：Copyright 2026 held by owner/authors；物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。核对 F10 图内、图注及 §7.1.2，未发现该图的第三方署名或许可例外；不替其他图作授权判断，无作者背书含义。
 
 修改：完整 F10 以 400 dpi 裁切栅格化，保留十个面板、全部刻度、点标记和共同图例；排除表 2、图 11、图注与正文，不改色、不重绘。原图的轴含义写在图注中，读图卡保留其单位与基线。源 PDF 不随库发布，未运行作者代码或实验。
+
+<a id="isamore-f11"></a>
+## ISAMORE F11：四种识别模式的最大加速比
+
+[原文物理 p10](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=10) · [读法与条件边界](../docs/experimental-components.md#isamore-f11)
+
+![ISAMORE F11：十个负载、四种模式的最大加速比](assets/asplos-2026-isamore-F11.png)
+
+署名：Youwei Xiao、Chenyun Yin、Yitian Sun、Yuyang Zou、Yun Liang。*Finding Reusable Instructions via E-Graph Anti-Unification*，ASPLOS 2026 Volume 2，DOI 10.1145/3779212.3790162；样本外补充。沿用 [F10 的精确版本与源哈希](#isamore-f10)：15 页作者仓库稿，[固定 Git PDF](https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf)，SHA-256 `34da4e5e7df08872cf423784fbe87eda34f701d6f6ec9e2186d9072bb4d0a408`。
+
+物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；Copyright 2026 held by owner/authors。核对 F11 图内、图注、§7.1.3，未发现本图第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F11 按 432 dpi 裁切，保留全部十组负载、四模式图例和 Speedup 轴；排除 F10、表 3、图注和正文。不改色、不重绘。裁框、尺寸及 PNG 哈希见逐图记录；PDF 不分发，未运行研究代码。
