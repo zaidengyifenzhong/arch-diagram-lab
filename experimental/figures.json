@@ -3079,6 +3079,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Two trace-tool excerpts illustrate moving local xq projection into all-gather overlap. No numeric time scale or trace-specific hardware/network config in F2. Table VII deployment speedup range −19.1% to +16.1% is separate; no inference of confidence interval or universal acceleration."
+    },
+    {
+      "id": "arxiv-2025-kis-s-f3",
+      "source_id": "arxiv-2025-kis-s",
+      "figure": "F3",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2025-kis-s-F3.png",
+      "sha256": "0dac141c014e135a43a6eeaad915e48c1b6d6a3643f42e2742128c824b01dc06",
+      "width": 1224,
+      "height": 2490,
+      "crop_box_pdf_points": [
+        336,
+        50,
+        540,
+        465
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Moving Avg(10) 1.05→1.84, max 2.10 not raw max. Four pattern-specific reward levels; loss uses 7 updates not 100 episodes. Synthetic training feedback, one GPU."
+    },
+    {
+      "id": "arxiv-2025-kis-s-f4",
+      "source_id": "arxiv-2025-kis-s",
+      "figure": "F4",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2025-kis-s-F4.png",
+      "sha256": "ef908548082baa91652f415f1ac27dfb8ccfa9a5dc99d0eb44c3fe607b40b063",
+      "width": 1308,
+      "height": 762,
+      "crop_box_pdf_points": [
+        65,
+        129,
+        283,
+        256
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Table IV confirms Spike 1000 vs 370/470 ms (slower), contrary to blanket prose. KIScaler 1000 ms across all groups; figure does not establish clipping/SLO/repetitions. Static baselines, not separate HPA. Single GPU/synthetic-feedback provenance limits."
     }
   ],
   "sources": {
@@ -3813,6 +3851,25 @@
       "sha256": "0c86b88de8c2611d43979c72b697f9589aad33acddf586d47791f67ab615914b",
       "license_evidence": "Exact version https://arxiv.org/abs/2603.26469v1 explicitly links CC BY 4.0; Figure 2, caption and §V inspected, no separate third-party figure restriction or attribution. Voltage is a referenced algorithm; the figure is the authors’ Uniference trace.",
       "modifications": "Whole F2 cropped at 432 dpi, with both original trace panels, labels and colors retained; caption excluded; no redraw.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2025-kis-s": {
+      "title": "KIS-S: A GPU-Aware Kubernetes Inference Simulator with RL-Based Auto-Scaling",
+      "authors": [
+        "Guilin Zhang",
+        "Wulan Guo",
+        "Ziqi Tan",
+        "Qiang Guan",
+        "Hailong Jiang"
+      ],
+      "version": "arXiv:2507.07932v1, 10 July 2025, 8-page preprint",
+      "doi": "10.48550/arXiv.2507.07932",
+      "url": "https://arxiv.org/pdf/2507.07932v1",
+      "bytes": 1831214,
+      "sha256": "6cc67d6e57856b7f807416697eb70b82f7d6a61d9a87a4e1d84a01614ece72db",
+      "license_evidence": "Exact version https://arxiv.org/abs/2507.07932v1 explicitly links CC BY 4.0; F3/F4, captions, §§IV–VI and Table IV inspected; no separate figure-specific third-party restriction.",
+      "modifications": "Whole F3 and F4 cropped individually at 432 dpi; preserve axes, subfigure labels, numbers, patterns, colors and legends; omit total captions, no redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

@@ -221,3 +221,23 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 用成对事件轨迹显示依赖重排和重叠，注明同一时间尺度、实验/模拟来源及窗口边界；另图或表给端到端收益及离散条件、重复分布，不靠截图长度代替测量。 对读 [IterSim F3 的真实与模型争用轨迹](experimental-time.md#itersim-f3)。
 
 </details>
+
+
+<a id="kis-s-f3"></a>
+## 原图卡：滚动平均奖励提高，是否表示每类负载都学得更好？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![KIS-S F3：100 episodes 原始及10点滚动奖励、按负载分组的奖励点与水平参照、7次 update 的策略和价值损失。](../experimental/assets/arxiv-2025-kis-s-F3.png)](../experimental/assets/arxiv-2025-kis-s-F3.png)
+
+**F3，物理 p6，arXiv:2507.07932v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#kis-s-f3) · [原文](https://arxiv.org/pdf/2507.07932v1#page=6)。
+
+**先看图：** 哪条曲线的最高值是2.10？为什么条件分组之后的点看起来平稳？最下方的 Update 能否与 Episode 直接对齐？
+
+<details><summary>读法与证据边界</summary>
+
+§IV-C、§V-B、§VI：训练100 episodes，每次300 s，四种合成流量轮替、每20轮评价。F3(a) 浅蓝单轮 reward 起伏明显，红线是10轮滚动平均；1.05、1.84、2.10 标的是滚动系列的起、末、峰，非全部原始单轮的极值。75.2%=(1.84−1.05)/1.05，是复合 reward 的相对变化，并非推理性能提高75.2%。(b) 按 Ramp/Periodic/Random/Spike 分列点和各组水平参照2.69/2.10/1.71/0.50；不能把组间长期水平差异当作每组的学习提升，未画重复训练区间。(c) 横轴只有7次 Update，不是100 episodes；两种损失同轴，value loss 大会压缩 policy loss 的视觉变化，无法单凭两条线的高度判断后者已收敛。§VI 明示单 RTX3080 仅能同时调度一个 GPU pod，训练采用合成反馈；reward 不是多 GPU 生产系统的真实性能。
+
+**数据 → 画法：** 保留逐轮观测与明示窗口的滚动线，按负载分层防止把混合成分变化当趋势；损失以实际更新步为横轴，独立训练重复与外部评价另报。
+
+</details>

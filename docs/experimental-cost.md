@@ -826,3 +826,23 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **数据 → 画法：** 以规模分面同时保留配置点与组均值，断轴醒目标注；成本和实际耗时分列，失败标记放在无结果区并保留完成分母，不把不完整样本当作等条件平均。 对读 [F2/F4 单 GPU 与分布式时间重建](design-specialized.md#itersim-single-gpu-boundary) · [F6](experimental-cost.md#itersim-f6)。
 
 </details>
+
+
+<a id="kis-s-f4"></a>
+## 原图卡：有一组更慢时，怎样画出总体改进的反例？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![KIS-S F4：Ramp、Periodic、Random、Spike 四类流量分组柱，策略/静态 GPU/静态 CPU 三种 P95 延迟。](../experimental/assets/arxiv-2025-kis-s-F4.png)](../experimental/assets/arxiv-2025-kis-s-F4.png)
+
+**F4，物理 p7，arXiv:2507.07932v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#kis-s-f4) · [原文](https://arxiv.org/pdf/2507.07932v1#page=7)。
+
+**先看图：** “最高6.7倍提升”是否代表四种负载都更快？为什么红色组的结果相反？
+
+<details><summary>读法与证据边界</summary>
+
+§V-C、表IV：纵轴为 P95 latency (ms)，越低越好。每组颜色区分流量模式，纹理区分三方案；KIScaler 四组均标1000 ms，Ramp 的 CPU 基线6700 ms 因此比值6.7×，Random 5100/1000=5.1×。但 Spike 静态 GPU370 ms、CPU470 ms；策略为1000 ms，基线/策略仅0.37×/0.47×，换算相对 GPU/CPU 的延迟分别约2.70×/2.13×。图与表明确给出反例，不能把正文“始终优于两基线”的概括原样当成结论。F4 未报告1000 ms 的具体生成、舍入或限制规则，不能推断这是 SLO 或截断上限；也没有重复次数、置信区间和独立 HPA 柱。§IV/V/VI 采用单节点 RTX3080、逻辑分区及合成流量，训练使用合成反馈，并非多节点多 GPU 上的公平实测；正文未逐条交代 F4 每根柱的测量与模拟边界，保留这一不确定性。
+
+**数据 → 画法：** 用同单位、同零点的分组柱逐条件列出基线和新方案，颜色与纹理分开编码；即使主要结论是提升，也保留退化组、明确比值方向和分位数统计对象，不能只用最高加速比。
+
+</details>

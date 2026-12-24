@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **162 张实验原图（35 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **164 张实验原图（36 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **滚动平均奖励提高，是否表示每类负载都学得更好？**<br>[<img src="../experimental/assets/arxiv-2025-kis-s-F3.png" alt="KIS-S F3：100 episodes 原始及10点滚动奖励、按负载分组的奖励点与水平参照、7次 update 的策略和价值损失。" width="260">](../experimental/assets/arxiv-2025-kis-s-F3.png)<br>[读法](experimental-time.md#kis-s-f3) · [署名](../experimental/README.md#kis-s-f3) | 保留逐轮观测与明示窗口的滚动线，按负载分层防止把混合成分变化当趋势；损失以实际更新步为横轴，独立训练重复与外部评价另报。 |
 | **计算与集合通信重叠的轨迹，如何证明并行关系而不是读出加速比？**<br>[<img src="../experimental/assets/arxiv-2026-uniference-F2.png" alt="UNIFERENCE F2：Voltage 与 Kilovolts 的 trace，all-gather 与 xq 计算由串行改为重叠。" width="260">](../experimental/assets/arxiv-2026-uniference-F2.png)<br>[读法](experimental-time.md#uniference-f2) · [署名](../experimental/README.md#uniference-f2) | 用成对事件轨迹显示依赖重排和重叠，注明同一时间尺度、实验/模拟来源及窗口边界；另图或表给端到端收益及离散条件、重复分布，不靠截图长度代替测量。 |
 | **计算和通信重叠，怎样从时间线验证模拟器是否保留争用？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F3.png" alt="IterSim F3：64 H200 的 overlap off/on 和一 GPU 模拟 on 的 Comp/Comm Nsight 轨迹。" width="260">](../experimental/assets/arxiv-2026-itersim-F3.png)<br>[读法](experimental-time.md#itersim-f3) · [署名](../experimental/README.md#itersim-f3) | 以相同时间刻度画受控真实 off/on 与模型 on 的多泳道，标注局部 kernel 与整体窗口的不同单位；另给解释机制所需的资源计数和实测条件。 |
 | **优化一个请求的完成时间，为什么整个任务不一定变快？**<br>[<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F10.png" alt="HBF-EventLab F10：FCFS 与 Fill-open 的 Host handoff、DLU A/B 组装及共享 Bank 操作对照。" width="260">](../experimental/assets/arxiv-2026-hbf-eventlab-F10.png)<br>[读法](experimental-time.md#hbf-eventlab-f10) · [署名](../experimental/README.md#hbf-eventlab-f10) | 用共享起点与刻度的请求/资源多泳道关联调度和依赖，把局部延迟与任务 makespan 分开标注；保持输入与下游策略对照一致。 |
@@ -174,6 +175,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **有一组更慢时，怎样画出总体改进的反例？**<br>[<img src="../experimental/assets/arxiv-2025-kis-s-F4.png" alt="KIS-S F4：Ramp、Periodic、Random、Spike 四类流量分组柱，策略/静态 GPU/静态 CPU 三种 P95 延迟。" width="260">](../experimental/assets/arxiv-2025-kis-s-F4.png)<br>[读法](experimental-cost.md#kis-s-f4) · [署名](../experimental/README.md#kis-s-f4) | 用同单位、同零点的分组柱逐条件列出基线和新方案，颜色与纹理分开编码；即使主要结论是提升，也保留退化组、明确比值方向和分位数统计对象，不能只用最高加速比。 |
 | **按目标规模分面的精度成本图，如何处理 OOM 与超时？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F7.png" alt="IterSim F7：32/64/128/256 GPU 四组规模、单配置成本与周转双列，含尺度均值和 OOM/Timeout。" width="260">](../experimental/assets/arxiv-2026-itersim-F7.png)<br>[读法](experimental-cost.md#itersim-f7) · [署名](../experimental/README.md#itersim-f7) | 以规模分面同时保留配置点与组均值，断轴醒目标注；成本和实际耗时分列，失败标记放在无结果区并保留完成分母，不把不完整样本当作等条件平均。 |
 | **精度—代价 Pareto 图：右上角更好，是否必须牺牲精度？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F6.png" alt="IterSim F6：35 组配置的 step accuracy 对 GPU·h 成本、E2E turnaround，横轴倒序且右图断轴。" width="260">](../experimental/assets/arxiv-2026-itersim-F6.png)<br>[读法](experimental-cost.md#itersim-f6) · [署名](../experimental/README.md#itersim-f6) | 成本与准确度可画 Pareto 散点，方向箭头和刻度必须明确，另标完成数、断轴、是否计校准与对应统计汇总；不能将评估资源节约写成训练加速。 |
 | **延迟扫描和通过/失败边界为什么不能画成同一种曲线？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F15.png" alt="OpenRDMA F15：一条路径额外延迟下两消息平均网络完成时长与接收窗口测试通过/失败点。" width="260">](../experimental/assets/arxiv-2026-openrdma-F15.png)<br>[读法](experimental-cost.md#openrdma-f15) · [署名](../experimental/README.md#openrdma-f15) | 连续量扫描用比例横轴折线，离散通过/失败边界用不同形状的成对点；另写测试条件、失败定义，避免用点连线暗示普适阈值。 |
