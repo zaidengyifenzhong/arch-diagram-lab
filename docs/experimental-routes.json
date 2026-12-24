@@ -117,6 +117,7 @@
   "原图卡数据规模与每事务工作量分别控制": "docs/experimental-sensitivity.md#原图卡数据规模与每事务工作量分别控制",
   "pipm-f10": "docs/experimental-sensitivity.md#pipm-f10",
   "原图卡消融收益不相加理想上界不当同资源方案": "docs/experimental-sensitivity.md#原图卡消融收益不相加理想上界不当同资源方案",
+  "opencxd-f6": "docs/experimental-sensitivity.md#opencxd-f6",
   "isamore-f11": "docs/experimental-components.md#isamore-f11",
   "fused3s-f7": "docs/experimental-components.md#fused3s-f7",
   "原图卡均值变化小工作分配就没有改善吗": "docs/experimental-components.md#原图卡均值变化小工作分配就没有改善吗",

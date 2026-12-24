@@ -1730,6 +1730,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact v1 SHA-256 matched. Figure 6 and §4.2.2 on physical p7 and §4.1–4.2 on p6 checked. All four panels, legends, axes, panel captions and theoretical limit marks retained. No specific third-party attribution or license exception. Simulated eight-node STREAM, local mean per node in (a–c), remote aggregate; per-node kernel average in (d). Not physical CXL measurement. Source text inconsistently labels theoretical/calibration values GB/s vs GiB/s; original units retained."
+    },
+    {
+      "id": "mascots-2025-opencxd-f6",
+      "source_id": "mascots-2025-opencxd",
+      "figure": "F6",
+      "physical_page": 4,
+      "asset": "assets/mascots-2025-opencxd-F6.png",
+      "sha256": "de06432e3373749724199366b302ccef5fdb9a2de76426a895752c4fed2ce241",
+      "width": 1524,
+      "height": 468,
+      "crop_box_pdf_points": [
+        311,
+        525,
+        565,
+        603
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact versioned arXiv PDF and license checked; F6/p4 caption, section III-B on p4 and continuation p5. Three complete CDF panels with NAND (b) inset in (b), all axis ticks, legends and panel labels. No specific third-party attribution or license exception. OpenSSD measurements of NAND request issue-to-controller completion; not application or CXL end-to-end latency and not simulated F6 data. No author code run."
     }
   ],
   "sources": {
@@ -2010,6 +2029,27 @@
       "sha256": "5c571cc9b8467bb18dc5d5cca15abee86b31326f93a12248a08467202f67b576",
       "license_evidence": "Versioned arXiv abstract https://arxiv.org/abs/2605.27745v1 explicitly links CC BY 4.0; exact version PDF checked.",
       "modifications": "Full Figure 6 including four panel captions cropped from the PDF at 432 dpi; main caption and neighboring text excluded; no redrawing or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "mascots-2025-opencxd": {
+      "title": "OpenCXD: An Open Real-Device-Guided Hybrid Evaluation Framework for CXL-SSDs",
+      "authors": [
+        "Hyunsun Chung",
+        "Junhyeok Park",
+        "Taewan Noh",
+        "Seonghoon Ahn",
+        "Kihwan Kim",
+        "Ming Zhao",
+        "Youngjae Kim"
+      ],
+      "version": "arXiv:2508.11477v1, 15 August 2025, 8-page author preprint; MASCOTS 2025 DOI recorded, publisher binary equivalence not asserted",
+      "doi": "10.1109/mascots67699.2025.11283378",
+      "url": "https://arxiv.org/pdf/2508.11477v1",
+      "bytes": 2626232,
+      "sha256": "92fdf972c9c18f7dd472338649b4b7dd00b0cc8528b4fa4e28a80dde138d3442",
+      "license_evidence": "Versioned arXiv abstract https://arxiv.org/abs/2508.11477v1 explicitly links CC BY 4.0; exact version PDF checked.",
+      "modifications": "Complete Figure 6 cropped at 432 dpi retaining all three panels and inset, axes, legend, panel labels; caption excluded; no redrawing or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

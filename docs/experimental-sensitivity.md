@@ -638,3 +638,24 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 
 进一步解释性能需分别看 [F11 本地命中率](experimental-components.md#pipm-f11)、[F12 跨主机停顿](experimental-components.md#pipm-f12)和 [F13 本地内存占用](experimental-components.md#pipm-f13)，它们统计对象与分母不同，不是把本图柱子拆成可相加的几段。
 
+
+<a id="opencxd-f6"></a>
+## 原图卡：两个 NAND 的平均时延接近，分布也接近吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![OpenCXD F6：三种 I/O 配置中 NAND A/B 的累计时延分布](../experimental/assets/mascots-2025-opencxd-F6.png)](../experimental/assets/mascots-2025-opencxd-F6.png)
+
+**F6，物理 p4，arXiv:2508.11477v1，样本外补充。** [署名与 CC BY 4.0](../experimental/README.md#opencxd-f6) · [图、图注与 §III-B](https://arxiv.org/pdf/2508.11477v1#page=4) · [p5 续文](https://arxiv.org/pdf/2508.11477v1#page=5)。
+
+**先看图：** (b) 的红色虚线为什么出现在左上角插图中，而不是主轴上？(a) 到 (c) 的曲线形状能直接按横向像素长度比较吗？若横轴选定 2000 µs，应该在哪张图、怎样读出低于这一阈值的观测比例？
+
+<details><summary>展开读法与证据边界</summary>
+
+- 横轴为单次 NAND I/O transfer time（µs），纵轴为经验 CDF：固定阈值读不超过该阈值的累计比例，固定比例可读相应分位延迟。蓝实线 NAND (a)、红虚线 NAND (b) 对应两种实物器件，**不是实测与模型预测**。横轴不是请求序号或程序的运行时刻。
+- (a) randread、iodepth=1；(b) randwrite、iodepth=1；(c) randread、iodepth=8。三个面板的时间范围差异很大。(b) 主图约 550–725 µs，插图单独展示约 405–440 µs 的红曲线；两个坐标范围不共享，红线并非缺测。(c) 的横轴到约 10000 µs，可在 2000 µs 阈值位置分别读两曲线高度，不应把绘图分辨率当作精确样本值。
+- §III-B 指定 OpenSSD 上用 fio、I/O 单位匹配 NAND page size；Table I 两类器件均为 16 KiB 页，容量、并行组织不同。时延从 SSD firmware 向底层 NAND 控制器发出请求，到收到控制器完成确认。它不是端到端应用时延、CXL.mem 往返时间或模拟宿主耗时。SimpleSSD 的模拟对照在 F3/F4，不在 F6；不能据 F6 曲线直接计算模拟误差。CDF 保存分布而非先后次序，正文提到的短暂波动须回看 F3 的逐点数据。作者没有在该图定义尾部删失规则或各曲线样本数；不由图猜精确 P99。
+
+**数据 → 画法：** 手中有每次 I/O 的原始时延而希望查询任意阈值内的比例，选择 CDF，而非只列均值／P99。分面明确操作、并发深度；保留不相交刻度插图并标其范围。若问题是波动何时发生，另画按发生顺序的序列（参见 [LoopPoint F3](experimental-time.md#looppoint-f3)，但两论文测量对象不同）。数据采集时写明开始／结束事件与样本集合，不能把 NAND 请求分布改称为应用请求尾延迟。
+
+</details>

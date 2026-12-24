@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 14 篇、91 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 15 篇、92 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十五份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1150,3 +1150,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：该 arXiv 版本页标注 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。核对 p7 图内、面板说明、总图注及 §4.2.2，未发现该图第三方信用或许可例外；无作者背书含义。
 
 修改：完整 F6 按 432 dpi 裁切，保留四个面板、配置说明、图例、理论限制线及轴，排除总图注与正文，不重绘、不改色。裁框与 PNG 哈希见[清单](figures.json)。PDF 不分发，未运行模拟实验。
+
+<a id="opencxd-f6"></a>
+## OpenCXD F6：NAND 请求时延 CDF 与独立刻度插图
+
+[原文物理 p4](https://arxiv.org/pdf/2508.11477v1#page=4) · [读图与观测口径](../docs/experimental-sensitivity.md#opencxd-f6)
+
+![OpenCXD F6：三种 fio 条件下两种 NAND 的真实 I/O 延迟 CDF](assets/mascots-2025-opencxd-F6.png)
+
+署名：Hyunsun Chung、Junhyeok Park、Taewan Noh、Seonghoon Ahn、Kihwan Kim、Ming Zhao、Youngjae Kim。*OpenCXD: An Open Real-Device-Guided Hybrid Evaluation Framework for CXL-SSDs*，MASCOTS 2025，[DOI 10.1109/mascots67699.2025.11283378](https://doi.org/10.1109/mascots67699.2025.11283378)。样本外补充；精确来源为 8 页 [arXiv:2508.11477v1](https://arxiv.org/abs/2508.11477v1)，2025-08-15，不声称会议 PDF 字节相同。源文件 2,626,232 字节，SHA-256 `92fdf972c9c18f7dd472338649b4b7dd00b0cc8528b4fa4e28a80dde138d3442`。
+
+许可：该 arXiv 版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。核对 F6 图内、图注、§III-B 及 p5 续文，未发现本图第三方署名或许可例外；OpenSSD 是测量平台，不表示图材来自该平台的其他论文。无作者背书含义。
+
+修改：完整 F6 按 432 dpi 裁切，保留三个面板、(b) 独立刻度插图、坐标、图例与面板标签；排除总图注及正文，不重绘、不改色。裁框及图片哈希见[清单](figures.json)。PDF 不分发，未运行论文实验。
