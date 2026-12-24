@@ -119,6 +119,8 @@
 | 扩大数据集但保持资源占比 | 按规模分组画绝对量，并就地标明资源也同比增大；组内相对基线不等于跨规模加速 | [LDC F12：固定缓存占比](experimental-sensitivity.md#ldc-f12) · [与固定 HCC 的对读](#dataset-cache-budget) |
 | 硬件延迟参数改变后的相对收益 | 按负载配对柱，图例标清参数单位，纵轴写出归一基线；更高倍数不能代替绝对性能比较 | [PIPM F14：单向链路延迟](experimental-sensitivity.md#pipm-f14) |
 | 不同负载通过不同变量提高争用 | 分面并逐面板保留原变量与方向；不要合成一个通用争用横轴，也不按不同范围的曲线高度跨面板排名 | [CREST F2：既有系统动机实验](experimental-sensitivity.md#crest-f2) |
+| 内部额外工作量随机制与磨损配置变化 | 用分组柱按工作负载和磨损条件配对，标清归一化分母；不要把内部额外工作量当寿命或全部写入。 | [STRAW F8](experimental-components.md#straw-f8) |
+| 归一化尾分位数与机制内部计数对读 | 保持组别与基准一致、另列分位数及指标单位；不把相对分位数当完整请求分布，图注冲突必须保留。 | [STRAW F9](experimental-cost.md#straw-f9) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |
 | 总数据规模与单笔事务工作量的不同影响 | 两种自变量分面并写清各自固定量；双轴逐指标读数，线性吞吐不与对数尾延迟按高度比较 | [XTRA F1：Tigon 动机实验](experimental-sensitivity.md#xtra-f1) |
 | 同图混合完整方案、消融和上界 | 图例保留全部对照，并就地交代各自假设；归一到同名基线不等于资源条件完全相同 | [PIPM F10：策略与机制消融](experimental-sensitivity.md#pipm-f10) |

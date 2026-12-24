@@ -2319,6 +2319,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Real TLC flash chip, 48 representative wordlines in a block; PA repeatedly reads WL35, PB sequentially reads all pages. PA and PB after 54,560 reads are matched-count snapshots; PB after 518,420 reads is a different count. Horizontal RBER bars with ECC limit but no numeric x ticks. Device characterization, not model prediction or spatial thermal map."
+    },
+    {
+      "id": "arxiv-2025-straw-f8",
+      "source_id": "arxiv-2025-straw",
+      "figure": "F8",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2025-straw-F8.png",
+      "sha256": "29d71344ba7560616e4c72ac17a1faf6419ca1801701c7e4164204ffe91ef996",
+      "width": 1524,
+      "height": 414,
+      "crop_box_pdf_points": [
+        310,
+        53,
+        564,
+        122
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "MQSim-E simulation using measured disturbance characterization from 19,200 blocks; normalized read-reclaim-induced page copy count relative to BLOCK by workload and PEC; 1K/2K P/E cycles. Not total writes, measured amplification or SSD lifespan."
+    },
+    {
+      "id": "arxiv-2025-straw-f9",
+      "source_id": "arxiv-2025-straw",
+      "figure": "F9",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2025-straw-F9.png",
+      "sha256": "5de9aa849a965c2e8c0cdde0b7bb0be7b8e3a754b3732210ca0df0bb5ff26488",
+      "width": 1524,
+      "height": 450,
+      "crop_box_pdf_points": [
+        310,
+        133,
+        564,
+        208
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "MQSim-E simulated normalized read-tail latency relative to BLOCK. Axis and §IV specify 99.9th percentile but caption says 99-th; discrepancy retained. No absolute latency or per-request CDF, not physical SSD measurement."
     }
   ],
   "sources": {
@@ -2878,8 +2916,8 @@
       "url": "https://arxiv.org/pdf/2501.02517v1",
       "bytes": 1026441,
       "sha256": "085fa24166188865ea1bd95fa0c137d5ab4b5e40ace62be890fb9b019997cd56",
-      "license_evidence": "Exact version https://arxiv.org/abs/2501.02517v1 explicitly links CC BY 4.0. F2, caption and §II inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F2 cropped at 432 dpi; axes, all bars, threshold lines and labels preserved; numbered main caption and surrounding text excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2501.02517v1 explicitly links CC BY 4.0. F2/F8/F9, captions and §§II,IV inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F2/F8/F9 individually cropped at 432 dpi; axes, bars, threshold lines and labels preserved; numbered main captions and surrounding text excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

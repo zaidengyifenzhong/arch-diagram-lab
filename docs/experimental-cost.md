@@ -553,3 +553,22 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **数据 → 画法：** 分别扫消息大小与资源组合、写清固定条件及参考线；若要单独测发送或接收线程边际贡献，需要固定另一侧，而非从联合扫描反推。
 
 </details>
+
+<a id="straw-f9"></a>
+## 原图卡：内部页复制下降怎样对应读尾时延，怎样处理图注与正文冲突？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![STRAW F9：1K/2K PEC 各六种工作负载的归一化 99.9th 读尾时延柱。](../experimental/assets/arxiv-2025-straw-F9.png)](../experimental/assets/arxiv-2025-straw-F9.png)
+
+**F9，物理 p4，arXiv:2501.02517v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#straw-f9) · [原文](https://arxiv.org/pdf/2501.02517v1#page=4) · §IV。
+
+**先看图：** 原图轴是 99.9th、图注却是 99-th；能不能从本图读出毫秒或完整 CDF？
+
+<details><summary>读法与证据边界</summary>
+
+同一 §IV 模拟设置，F9 归一化于 BLOCK 的读尾延迟。原图纵轴与正文均写 99.9th percentile，图注却写 99-th percentile，保留原始冲突，不擅自改字；本卡按正文和轴暂读 P99.9。正文称 STRAW-SS/WL 在全部负载与 PEC 平均降低 70.4%/81.3%。这是尾分位数的相对值，不是毫秒，也不是每个请求的改善比例。各工作负载各自基线不同，不能直接由横跨配置的柱高比较原始尾延迟，更不能恢复完整 CDF。与 F8 页复制的相关变化也不等于逐请求归因。
+
+**数据 → 画法：** 保持组别与基准一致、另列分位数及指标单位；不把相对分位数当完整请求分布，图注冲突必须保留。 对读[另一指标](experimental-components.md#straw-f8)与 [F2 真机表征](experimental-validation.md#straw-f2)、[F6/F7 机制](design-systems.md#straw-read-reclaim)，明确模型输入、机制示意与模拟输出的区别。
+
+</details>

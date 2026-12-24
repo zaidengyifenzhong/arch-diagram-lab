@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 27 篇、122 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的二十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 27 篇、124 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的二十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1535,3 +1535,29 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F2 图内、图注与 §II 未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F2 以 432 dpi 裁切栅格化，保留全部面板、阈值线、字线标签及横条，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+<a id="straw-f8"></a>
+## STRAW F8：回收引起的额外页复制有多少，怎样比较内部工作量？
+
+[原文物理 p4](https://arxiv.org/pdf/2501.02517v1#page=4) · [读图与统计边界](../docs/experimental-components.md#straw-f8)
+
+![STRAW F8：1K/2K PEC 各六种工作负载下三方案对 BLOCK 归一化的 RR 页复制数量。](assets/arxiv-2025-straw-F8.png)
+
+署名：Myoungjun Chun、Jaeyong Lee、Inhyuk Choi、Jisung Park、Myungsuk Kim、Jihong Kim。*STRAW: A Stress-Aware WL-Based Read Reclaim Technique for High-Density NAND Flash-Based SSDs*。[arXiv DOI 10.48550/arXiv.2501.02517](https://doi.org/10.48550/arXiv.2501.02517)。样本外补充；4 页 [arXiv:2501.02517v1](https://arxiv.org/abs/2501.02517v1)，2025-01-05 预印本，不声明期刊正式版本。源文件 1,026,441 字节，SHA-256 `085fa24166188865ea1bd95fa0c137d5ab4b5e40ace62be890fb9b019997cd56`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8 图内、图注与 §IV 未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F8 以 432 dpi 裁切栅格化，保留坐标、全部柱、图例及磨损配置，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+<a id="straw-f9"></a>
+## STRAW F9：内部页复制下降怎样对应读尾时延，怎样处理图注与正文冲突？
+
+[原文物理 p4](https://arxiv.org/pdf/2501.02517v1#page=4) · [读图与统计边界](../docs/experimental-cost.md#straw-f9)
+
+![STRAW F9：1K/2K PEC 各六种工作负载的归一化 99.9th 读尾时延柱。](assets/arxiv-2025-straw-F9.png)
+
+署名：Myoungjun Chun、Jaeyong Lee、Inhyuk Choi、Jisung Park、Myungsuk Kim、Jihong Kim。*STRAW: A Stress-Aware WL-Based Read Reclaim Technique for High-Density NAND Flash-Based SSDs*。[arXiv DOI 10.48550/arXiv.2501.02517](https://doi.org/10.48550/arXiv.2501.02517)。样本外补充；4 页 [arXiv:2501.02517v1](https://arxiv.org/abs/2501.02517v1)，2025-01-05 预印本，不声明期刊正式版本。源文件 1,026,441 字节，SHA-256 `085fa24166188865ea1bd95fa0c137d5ab4b5e40ace62be890fb9b019997cd56`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9 图内、图注与 §IV 未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F9 以 432 dpi 裁切栅格化，保留坐标、全部柱、图例及磨损配置，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

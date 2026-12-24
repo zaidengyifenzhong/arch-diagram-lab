@@ -543,3 +543,22 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 **可复用画法：** 按机制分别归一化并明示基线；把新增开销作为同单位的堆叠成分（不要隐藏在收益里），端到端结果另图呈现。
 
 </details>
+
+<a id="straw-f8"></a>
+## 原图卡：回收引起的额外页复制有多少，怎样比较内部工作量？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![STRAW F8：1K/2K PEC 各六种工作负载下三方案对 BLOCK 归一化的 RR 页复制数量。](../experimental/assets/arxiv-2025-straw-F8.png)](../experimental/assets/arxiv-2025-straw-F8.png)
+
+**F8，物理 p4，arXiv:2501.02517v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#straw-f8) · [原文](https://arxiv.org/pdf/2501.02517v1#page=4) · §IV。
+
+**先看图：** 为什么没有 BLOCK 的柱？柱高为 0.2 就意味着总写入量减少 80% 吗？
+
+<details><summary>读法与证据边界</summary>
+
+§IV 使用 MQSim-E，按 19,200 个测试块的表征扩展读回收模型。BLOCK 为块级回收基准（归一化 1，未单列柱）；PAGETYPE 为按页类型回收，STRAW-SS 使用 32 项近似计数器/块，STRAW-WL 采用朴素逐字线计数。1K/2K PEC 是磨损配置，横轴四个 Alicloud trace 与两个合成负载。每种配置相对相应 BLOCK 而归一化，不能从柱高比较两个 PEC 的绝对页数。正文 2K PEC 下 STRAW-SS 平均减少 83.8%，STRAW-WL 减少 91.5%。这里只统计 RR 额外复制页数，不是全部 NAND 写入量、寿命实验或真机性能。
+
+**数据 → 画法：** 用分组柱按工作负载和磨损条件配对，标清归一化分母；不要把内部额外工作量当寿命或全部写入。 对读[另一指标](experimental-cost.md#straw-f9)与 [F2 真机表征](experimental-validation.md#straw-f2)、[F6/F7 机制](design-systems.md#straw-read-reclaim)，明确模型输入、机制示意与模拟输出的区别。
+
+</details>
