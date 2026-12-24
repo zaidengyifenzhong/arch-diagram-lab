@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **55 个案例、146 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **55 个案例、147 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -13,7 +13,7 @@
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/micro-2025-quartz-F3-970b96e1e742e25f.png" alt="Quartz F3：chiplet 内的 tile 与互连，局部展开 PE、Router 和 Scratchpad" width="240">](design-browse.md#browse-hardware-tool) |
 | [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/micro-2025-atr-F9-5675b3fae584c031.png" alt="ATR F9：SRT 与译码输入、Cycle 1/2 及两路输出" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2504.17584v2-chime-F7-15d3ad473023bbc0.png" alt="CHIME F7：PIM处理单元设计与无气泡流水机制图" width="240">](design-browse.md#browse-flow) |
-| [软件接口与运行时](design-browse.md#browse-software) | [<img src="../gallery/assets/asplos-2026-isamore-F4-bdcd2fd23cc6d75e.png" alt="ISAMORE F4：表示链、优化阶段与指令产物" width="240">](design-browse.md#browse-software) |
+| [软件接口与运行时](design-browse.md#browse-software) | [<img src="../gallery/assets/asplos-2026-isamore-F3-fb309df4d198d060.png" alt="ISAMORE F3：等价类与候选模式的分面表示" width="240">](design-browse.md#browse-software) |
 | [协议与状态表示](design-browse.md#browse-state) | [<img src="../gallery/assets/micro-2025-netsparse-F9-6ed90615dabc0ae4.png" alt="NetSparse F9：Property index 位段、Segment Selector、模式与段使能" width="240">](design-browse.md#browse-state) |
 | [仿真与执行工作流](design-browse.md#browse-simulation) | [<img src="../gallery/assets/taco-2026-looppoint-F2-b5924a78d7c491e0.png" alt="LoopPoint F2：抽样选择与模拟执行的工作流" width="240">](design-browse.md#browse-simulation) |
 
@@ -21,7 +21,7 @@
 
 - [系统边界、协议与资源表示](design-systems.md)：33 张完整原图卡。
 - [硬件组织、接口与工作划分](design-organization.md)：20 张完整原图卡。
-- [执行、表示与工具流程](design-execution.md)：66 张完整原图卡。
+- [执行、表示与工具流程](design-execution.md)：67 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：27 张完整原图卡。
 
 [全部缩略图与按名称导航](design-browse.md) · [读图练习](exercises.md)
@@ -667,6 +667,9 @@
 
 <a id="isamore-instruction-flow"></a>
 [isamore-instruction-flow](design-execution.md#isamore-instruction-flow)
+
+<a id="isamore-egraph-patterns"></a>
+[isamore-egraph-patterns](design-execution.md#isamore-egraph-patterns)
 
 <a id="domain-to-store"></a>
 [domain-to-store](design-specialized.md#domain-to-store)

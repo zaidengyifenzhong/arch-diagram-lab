@@ -816,6 +816,27 @@ Utilization Monitor 下方输入是 Hash-Based Allocation Ratios：示例中的 
 
 图中 Domain programs 经 LLVM、DSL 进入 E-graph；profile 与 PDK/HLS 为 Cost model 提供输入。RII 框内将 Scheduler、Ruleset 与 Phase 区分，右侧 Patterns 经 HLS 得到 CI 输出。§3（物理p4）说明离线规则生成、阶段式迭代识别、模型引导的选择与提取；这些是编译与指令定制工具的表示和产物流，不是处理器内的数据通路，也不能由回箭头推导迭代次数或耗时。
 
+[F3 展开 E-graph 与候选模式](#isamore-egraph-patterns)，从表示层理解本总览中的对象。
+
 **借鉴画法：** 要解释优化器如何产生硬件时，像这里一样单列程序表示链、规则／成本输入和输出产物；给中间表示命名，让读者区分“被处理的数据”与“处理它的阶段”。Patterns 与 CI 不是同一层对象，HLS 是转换环节。与 [F10 候选面积—性能散点](experimental-cost.md#isamore-f10)连读，前者回答候选从哪里来，后者回答评估中怎样取舍；流程本身不能证明性能优势。
+
+[返回工具缩略入口](design-browse.md#browse-software)
+
+<a id="isamore-egraph-patterns"></a>
+### 从总览里的 E-graph 方框，展开到等价类与模式
+
+[![ISAMORE F3：初始与部分饱和的 e-graph，以及两种候选模式识别示例。](../gallery/assets/asplos-2026-isamore-F3-fb309df4d198d060.png)](../gallery/papers/asplos-2026-isamore.md#f3)
+
+*同版新原图 · ISAMORE，ASPLOS 2026，物理 p4 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/asplos-2026-isamore.md#f3) · [§2.2 原文](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=4)*
+
+**先看图：** (b) 的蓝色虚线框同时包含乘法与加法节点，是说两个硬件单元同时执行吗？
+
+<details><summary>答案与可复用画法</summary>
+
+不是。§2.2 将虚线框定义为等价类：这里保存同一计算的不同等价表示。EqSat 揭示等价关系，anti-unification 寻找共同结构；(c) 则把候选模式及其 App 表示并列画出。不能把“等价”与“相似的共同模式”混为一谈，也不能把图中的边读作芯片连线或执行时序。
+
+**画法：** 当一个总览框隐藏了关键表示结构，可用分面展开初始表示、变换后表示和提取对象，并保留对象标签及边界。此处 (b) 明示 partially，不代表枚举了所有等价式；(c) 是两个模式示例，不是优劣排名。回到 [F4 工具总览](#isamore-instruction-flow)，还要经过选择、提取和 HLS 才得到硬件实现；面积与性能另看 [F10](experimental-cost.md#isamore-f10)，不能由节点数量直接推断。
+
+</details>
 
 [返回工具缩略入口](design-browse.md#browse-software)

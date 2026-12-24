@@ -2,15 +2,15 @@
 
 [返回图集](../README.md) · ISAMORE · ASPLOS 2026 · 样本外补充
 
-研究对象：编译器、语言与中间表示。15 页作者仓库会议排版稿；固定样本外，仅收非实验 F4。实验 [F10 面积—性能取舍](../../docs/experimental-cost.md#isamore-f10)独立计数。
+研究对象：编译器、语言与中间表示。15 页作者仓库会议排版稿；固定样本外，收录非实验 F3/F4。实验 [F10 面积—性能取舍](../../docs/experimental-cost.md#isamore-f10)独立计数。
 
 [设计精选：表示、优化控制和产物](../../docs/design-execution.md#isamore-instruction-flow) · [原文 §3 物理 p4](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=4)
 
-版本：[固定 Git PDF](https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf)；1,618,661 字节，Git blob `9d490894c8cce4c79eb2394953accb4c9bcec7ff`，SHA-256 `34da4e5e7df08872cf423784fbe87eda34f701d6f6ec9e2186d9072bb4d0a408`。首页明确 CC BY 4.0；逐图核对 F4、图注及 §3，无第三方署名或许可例外。源 PDF 不随库发布，不声明与出版社文件字节相同。
+版本：[固定 Git PDF](https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf)；1,618,661 字节，Git blob `9d490894c8cce4c79eb2394953accb4c9bcec7ff`，SHA-256 `34da4e5e7df08872cf423784fbe87eda34f701d6f6ec9e2186d9072bb4d0a408`。首页明确 CC BY 4.0；逐图核对 F3/F4、图注及 §2.2/§3，无第三方署名或许可例外。源 PDF 不随库发布，不声明与出版社文件字节相同。
 
 ## 图号导航
 
-[F4：工具流程](#f4) · [F10：实验原图](../../docs/experimental-cost.md#isamore-f10)
+[F3：等价表示与候选模式](#f3) · [F4：工具流程](#f4) · [F10：实验原图](../../docs/experimental-cost.md#isamore-f10)
 
 ## F4
 
@@ -25,3 +25,17 @@
 署名：Youwei Xiao, Chenyun Yin, Yitian Sun, Yuyang Zou, Yun Liang. Finding Reusable Instructions via E-Graph Anti-Unification. ASPLOS 2026 Volume 2. DOI: https://doi.org/10.1145/3779212.3790162. Copyright 2026 held by owner/authors. Source: https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf. 15-page ASPLOS 2026 author-repository proceedings PDF, fixed commit 5f51b1d432a61d8be01eac0e29445881d80395e2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from the exact 15-page author-repository PDF at 432 dpi; all program/representation inputs, RII phases, ruleset and cost-model paths, pattern and CI outputs retained; caption and adjacent Figure 3 excluded; no redrawing or recoloring. No endorsement implied.
 
 裁框：`[321,76,554,185]` PDF点；432 dpi；1398×654；PNG SHA-256 `bdcd2fd23cc6d75e9414d3b82f232c4bf2ddcec2cb0de88da2ce2e1d40374507`。
+
+## F3
+
+**非实验图 · 等价类表示与候选模式识别分面图**
+
+![ISAMORE F3：初始与部分饱和的 e-graph，以及两种候选模式识别示例。](../assets/asplos-2026-isamore-F3-fb309df4d198d060.png)
+
+[原文 §2.2／物理 p4](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=4) · [返回精选对读](../../docs/design-execution.md#isamore-egraph-patterns) · [F4 工具总览](#f4)
+
+F3(a) 是初始 e-graph，(b) 标为部分饱和，(c) 给出两个候选模式示例。§2.2（物理p4）定义虚线框为 e-class，框内 e-node 表示作用于参数等价类的构造器；EqSat 将等价表示归到同一类，而 anti-unification 寻找共同结构。图中 App 与模式的对应是表示层示例，不是已经综合出的电路，也不说明模式的面积、执行次数或实测速度。
+
+署名：Youwei Xiao, Chenyun Yin, Yitian Sun, Yuyang Zou, Yun Liang. Finding Reusable Instructions via E-Graph Anti-Unification. ASPLOS 2026 Volume 2. DOI: https://doi.org/10.1145/3779212.3790162. Copyright 2026 held by owner/authors. Source: https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf. 15-page ASPLOS 2026 author-repository proceedings PDF, fixed commit 5f51b1d432a61d8be01eac0e29445881d80395e2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from the exact 15-page author-repository PDF at 432 dpi; panels (a), (b), both examples in (c), all e-class boundaries, nodes, edges and pattern labels retained; caption and adjacent Figure 4 excluded; no redrawing or recoloring. No endorsement implied.
+
+裁框：`[50,65,298,227]` PDF点；432 dpi；1488×972；PNG SHA-256 `fb309df4d198d0607eba9fd1433ce626037635f6181b979bf32891d7ab7e05fd`。

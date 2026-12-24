@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 55 个案例、146 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 55 个案例、147 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -126,6 +126,7 @@
 
 | 原图 | 读图边界 |
 |---|---|
+| [<img src="../gallery/assets/asplos-2026-isamore-F3-fb309df4d198d060.png" alt="ISAMORE F3：等价类与候选模式的分面表示" width="240">](../gallery/assets/asplos-2026-isamore-F3-fb309df4d198d060.png)<br>[F3 原图与署名](../gallery/papers/asplos-2026-isamore.md#f3) | [等价表示还是共同模式？](design-execution.md#isamore-egraph-patterns) 从 F4 总览展开具体表示，不把节点当硬件单元。 |
 | [<img src="../gallery/assets/asplos-2026-isamore-F4-bdcd2fd23cc6d75e.png" alt="ISAMORE F4：表示链、优化阶段与指令产物" width="240">](../gallery/assets/asplos-2026-isamore-F4-bdcd2fd23cc6d75e.png)<br>[F4 原图与署名](../gallery/papers/asplos-2026-isamore.md#f4) | [表示、优化控制和硬件产物](design-execution.md#isamore-instruction-flow)：流程中的对象与转换不是芯片连线。 |
 | **逻辑线程层级就是物理部署吗？**<br>[<img src="../gallery/assets/asplos-2025-tally-F1-3dedb561c6b1006f.png" alt="Tally F1：Kernel、Thread Block、Warp 与32线程的嵌套放大" width="240">](../gallery/papers/asplos-2025-tally.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/asplos-2025-tally.md#f1) · [读法](design-specialized.md#tally-thread-hierarchy) | 嵌套框与放大线解释对象层级；SM 位置、调度顺序和占用率需另给证据。 |
 | **同一 kernel 的两种执行改写怎样并列？**<br>[<img src="../gallery/assets/asplos-2025-tally-F3-af27362904bcfa39.png" alt="Tally F3：内核切分、可抢占执行及同步指令改写" width="240">](../gallery/papers/asplos-2025-tally.md#f3)<br>[F3 · p6 · 署名与许可](../gallery/papers/asplos-2025-tally.md#f3) · [读法](design-specialized.md#tally-kernel-transform) | 共享原始 block 编号，分开画切分结果与 worker/队列；右侧是代码改写，不是硬件连线。 |
