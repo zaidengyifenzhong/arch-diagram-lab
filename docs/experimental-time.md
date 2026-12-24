@@ -159,3 +159,23 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 用共享模拟时间轴的多泳道表明请求、资源占用、窗口事件，配对相同输入；每个标注独立声明起止事件，突出非抢占反例。 对读 [F1/F2 目标硬件与模拟功能](design-specialized.md#hbf-eventlab-target-model)。
 
 </details>
+
+
+<a id="hbf-eventlab-f10"></a>
+## 原图卡：优化一个请求的完成时间，为什么整个任务不一定变快？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![HBF-EventLab F10：FCFS 与 Fill-open 的 Host handoff、DLU A/B 组装及共享 Bank 操作对照。](../experimental/assets/arxiv-2026-hbf-eventlab-F10.png)](../experimental/assets/arxiv-2026-hbf-eventlab-F10.png)
+
+**F10，物理 p11，arXiv:2611.19861v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hbf-eventlab-f10) · [原文](https://arxiv.org/pdf/2611.19861v1#page=11)。
+
+**先看图：** 两条时间线中 A 的完成与整体最后一个完成事件是否同时前移？蓝色短条、蓝色斜纹与蓝色实心的含义相同吗？
+
+<details><summary>读法与证据边界</summary>
+
+§4.3 共两个4 KiB DLU A/B，写同 Bank 内不同 Block 的 page0，各64片段；表3 A 前半在0 µs，B 前半与 A 后半在2 µs 同时释放且 B 排前，B 后半在4 µs。Host 选择 FCFS 或 Fill-open，NAND 调度均 FCFS；1 µs erase、0.5 µs program，禁用重试与故障注入。Fill-open 使 A assembly 2.106788→2.053444 µs，A program end 3.501767→2.553444 µs；正文报告 A 最终 Host 响应约提前0.948 µs，平均片段 release→completion 2.039→1.564 µs（降23.3%），但 B 后半固定4 µs，最终任务终点同为4.574920 µs。前两个数字为 A 的组装结束和 program 结束，第三个为整体完成，不是三个独立 latency；图上横轴从首个 Host release 计时。模型模拟时长，不是硬件实测。
+
+**数据 → 画法：** 用共享起点与刻度的请求/资源多泳道关联调度和依赖，把局部延迟与任务 makespan 分开标注；保持输入与下游策略对照一致。 对读 [F4 三类资源寿命](design-specialized.md#hbf-eventlab-address-lifetimes) · [F11 NAND 调度](experimental-time.md#hbf-eventlab-f11)。
+
+</details>

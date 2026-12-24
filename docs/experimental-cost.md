@@ -766,3 +766,23 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **数据 → 画法：** 对成功与失败状态用独立纹理/标志，必要时另画成功率；分面注明工作量、纵轴范围、计时终点和取消/重试条件。 对读 [F1/F2 目标硬件与模拟功能](design-specialized.md#hbf-eventlab-target-model)。
 
 </details>
+
+
+<a id="openrdma-f15"></a>
+## 原图卡：延迟扫描和通过/失败边界为什么不能画成同一种曲线？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![OpenRDMA F15：一条路径额外延迟下两消息平均网络完成时长与接收窗口测试通过/失败点。](../experimental/assets/arxiv-2026-openrdma-F15.png)](../experimental/assets/arxiv-2026-openrdma-F15.png)
+
+**F15，物理 p57，arXiv:2611.07559v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#openrdma-f15) · [原文](https://arxiv.org/pdf/2611.07559v1#page=57)。
+
+**先看图：** 左图和右图横轴相同单位，刻度间距表达同一个连续尺度吗？右侧最大通过9条能否解释为接收缓存恒定能容纳9条消息？
+
+<details><summary>读法与证据边界</summary>
+
+§6.5 三条路径各200 ns，第四条增加延迟；每条1 KiB 消息采用1 KiB PMTU。左图是两消息、单 QP 的平均网络完成时间，0→2000 ns 额外延迟对应0.354→1.280 µs；不是单包传播延迟。右图是另一轮长 burst 测试，横轴离散档位等距排布（0/200/500/1000/2000 ns），不能按横向间距估计算法斜率；等延迟路径最大测试通过8、最小失败9，非零偏斜各9/10。失败是 RX out-of-window，ns-3 仍交付帧；这16个归档失败案例描述特定包序和窗口推进，不能解释为缓存实测占用、累计消息容量或所有业务的上界。四 QP 功能验证用四消息，不是等负载扩展。实际评估采用 RTL/网络模型，不是真机测量。
+
+**数据 → 画法：** 连续量扫描用比例横轴折线，离散通过/失败边界用不同形状的成对点；另写测试条件、失败定义，避免用点连线暗示普适阈值。 对读 [F14 发包端事件边界](experimental-cost.md#openrdma-f14) · [F18 有序完成等待](experimental-components.md#openrdma-f18)。
+
+</details>

@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 33 篇、149 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 33 篇、151 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1894,3 +1894,31 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11 图内、图注及对应正文未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F11 以 432 dpi 裁切栅格化，保留图形、坐标、文字与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="hbf-eventlab-f10"></a>
+## HBF-EventLab F10：优化一个请求的完成时间，为什么整个任务不一定变快？
+
+[原文物理 p11](https://arxiv.org/pdf/2611.19861v1#page=11) · [读图与统计边界](../docs/experimental-time.md#hbf-eventlab-f10)
+
+![HBF-EventLab F10：FCFS 与 Fill-open 的 Host handoff、DLU A/B 组装及共享 Bank 操作对照。](assets/arxiv-2026-hbf-eventlab-F10.png)
+
+署名：Ziqing Mei、Yiwei Huang、Zhiyi Zeng、Yuhao Xiao、Pu Pang、Quan Chen、Deze Zeng、Minyi Guo。*HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash*。[arXiv DOI 10.48550/arXiv.2611.19861](https://doi.org/10.48550/arXiv.2611.19861)。样本外补充；15 页 [arXiv:2611.19861v1](https://arxiv.org/abs/2611.19861v1)，2026-11-15 预印本。源文件 1,553,714 字节，SHA-256 `c4633bbfcca2a5fdf80d8d8e5bd929540e68fcf75c64e87fa3598c4981760a21`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10 图内、图注及正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F10 以 432 dpi 裁切栅格化，保留图形、坐标、文字与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="openrdma-f15"></a>
+## OpenRDMA F15：延迟扫描和通过/失败边界为什么不能画成同一种曲线？
+
+[原文物理 p57](https://arxiv.org/pdf/2611.07559v1#page=57) · [读图与统计边界](../docs/experimental-cost.md#openrdma-f15)
+
+![OpenRDMA F15：一条路径额外延迟下两消息平均网络完成时长与接收窗口测试通过/失败点。](assets/arxiv-2026-openrdma-F15.png)
+
+署名：Ziheng Ji、Chunyu Liu、Weihao Peng、Mingheng Mi、Pu Wang、Hai Zhang。*OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture*。[arXiv DOI 10.48550/arXiv.2611.07559](https://doi.org/10.48550/arXiv.2611.07559)。样本外补充；64 页 [arXiv:2611.07559v1](https://arxiv.org/abs/2611.07559v1)，2026-11-05 预印本，原型开发中。源文件 1,092,484 字节，SHA-256 `60fa9285cdd2022d91544a0450caa6e8a28a504aa120e742bf2a8fd08f70e604`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F15 图内、图注及正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F15 以 432 dpi 裁切栅格化，保留图形、坐标、文字与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

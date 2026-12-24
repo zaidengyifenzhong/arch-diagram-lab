@@ -2832,6 +2832,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Six paired simulation timelines; read release-to-completion vs program end from measurement start; 0/50 ns overlap erase; 1000 ns program nonpreemptive; no measured HBF."
+    },
+    {
+      "id": "arxiv-2026-hbf-eventlab-f10",
+      "source_id": "arxiv-2026-hbf-eventlab",
+      "figure": "F10",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-hbf-eventlab-F10.png",
+      "sha256": "6c141e343f1b60b2e9d17c3e33723f3de6cafb1bd822758d1732634967fdacb5",
+      "width": 1446,
+      "height": 1296,
+      "crop_box_pdf_points": [
+        319,
+        84,
+        560,
+        300
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Identical input schedule; host policy only changes; A assembly/program finish and whole-workload completion have different meanings; mean fragment latency improves 23.3%, makespan same. Simulated time, not physical timing."
+    },
+    {
+      "id": "arxiv-2026-openrdma-f15",
+      "source_id": "arxiv-2026-openrdma",
+      "figure": "F15",
+      "physical_page": 57,
+      "asset": "assets/arxiv-2026-openrdma-F15.png",
+      "sha256": "3ed7bc1d55d73a8fb35428a6e02ce003f7dff7946d1649605ccd1d2008e3af47",
+      "width": 2844,
+      "height": 1104,
+      "crop_box_pdf_points": [
+        61,
+        286,
+        535,
+        470
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Three 200 ns paths + one skew; two-message one-QP completion vs longer-burst tested pass/fail. Right x categorical spacing. RX out-of-window not occupancy or universal buffer capacity; ns-3 delivered frames; not physical measurement."
     }
   ],
   "sources": {
@@ -3452,8 +3490,8 @@
       "url": "https://arxiv.org/pdf/2611.07559v1",
       "bytes": 1092484,
       "sha256": "60fa9285cdd2022d91544a0450caa6e8a28a504aa120e742bf2a8fd08f70e604",
-      "license_evidence": "Exact version https://arxiv.org/abs/2611.07559v1 explicitly links CC BY 4.0. F12/F13/F14/F18, captions and §§6.1–6.7 inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F12/F13/F14/F18 individually cropped at 432 dpi, original labels and axes preserved, captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2611.07559v1 explicitly links CC BY 4.0. F12/F13/F14/F15/F18, captions and §§6.1–6.7 inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F12/F13/F14/F15/F18 individually cropped at 432 dpi, original labels and axes preserved, captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
@@ -3523,8 +3561,8 @@
       "url": "https://arxiv.org/pdf/2611.19861v1",
       "bytes": 1553714,
       "sha256": "c4633bbfcca2a5fdf80d8d8e5bd929540e68fcf75c64e87fa3598c4981760a21",
-      "license_evidence": "Exact version https://arxiv.org/abs/2611.19861v1 explicitly links CC BY 4.0; F7/F9/F11/F12, captions and §§4–5 inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F7/F9/F11/F12 individually cropped at 432 dpi; axes, labels, hatching, figure legends and color preserved; numbered captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2611.19861v1 explicitly links CC BY 4.0; F7/F9/F10/F11/F12, captions and §§4–5 inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F7/F9/F10/F11/F12 individually cropped at 432 dpi; axes, labels, hatching, figure legends and color preserved; numbered captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

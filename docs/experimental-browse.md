@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **149 张实验原图（33 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **151 张实验原图（33 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **优化一个请求的完成时间，为什么整个任务不一定变快？**<br>[<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F10.png" alt="HBF-EventLab F10：FCFS 与 Fill-open 的 Host handoff、DLU A/B 组装及共享 Bank 操作对照。" width="260">](../experimental/assets/arxiv-2026-hbf-eventlab-F10.png)<br>[读法](experimental-time.md#hbf-eventlab-f10) · [署名](../experimental/README.md#hbf-eventlab-f10) | 用共享起点与刻度的请求/资源多泳道关联调度和依赖，把局部延迟与任务 makespan 分开标注；保持输入与下游策略对照一致。 |
 | **同一请求的窗口等待和 Bank 忙期如何画？**<br>[<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F11.png" alt="HBF-EventLab F11：FCFS 与 Read-priority 在三种窗口等待下的仿真时间线，含写收集、读窗口、等待与 Bank E/P/S。" width="260">](../experimental/assets/arxiv-2026-hbf-eventlab-F11.png)<br>[读法](experimental-time.md#hbf-eventlab-f11) · [署名](../experimental/README.md#hbf-eventlab-f11) | 用共享模拟时间轴的多泳道表明请求、资源占用、窗口事件，配对相同输入；每个标注独立声明起止事件，突出非抢占反例。 |
 | **同一训练收敛曲线，用 epoch 和真实时间为何得出不同排序？**<br>[<img src="../experimental/assets/arxiv-2025-laser-onn-training-F32.png" alt="Laser ONN F32：选定 LA-VCSEL 的 SPSA、CMA-ES、PEPG 收敛 MSE 随时间和 epoch 变化。" width="260">](../experimental/assets/arxiv-2025-laser-onn-training-F32.png)<br>[读法](experimental-time.md#laser-onn-f32) · [署名](../experimental/README.md#laser-onn-f32) | 配对画同一目标函数随迭代数与墙钟时间的变化，保留同一颜色/误差轴；以达到共同阈值的时间比较，另说明训练运行条件。 |
 | **真实网络分阶段加减发送端，怎样同时呈现速率、公平性和合并事件？**<br>[<img src="../experimental/assets/arxiv-2026-pcm-F7.png" alt="PCM F7：三发送端 goodput 和 pacer rate 随时间变化、公平性时间线及 ACK 合并 ECDF。" width="260">](../experimental/assets/arxiv-2026-pcm-F7.png)<br>[读法](experimental-time.md#pcm-f7) · [署名](../experimental/README.md#pcm-f7) | 动态系统以共同时间轴、同一身份颜色及阶段分界呈现输入变化与控制响应，另外以 ECDF 描述事件批量；指标虽同单位也必须分别命名。 |
@@ -164,6 +165,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **延迟扫描和通过/失败边界为什么不能画成同一种曲线？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F15.png" alt="OpenRDMA F15：一条路径额外延迟下两消息平均网络完成时长与接收窗口测试通过/失败点。" width="260">](../experimental/assets/arxiv-2026-openrdma-F15.png)<br>[读法](experimental-cost.md#openrdma-f15) · [署名](../experimental/README.md#openrdma-f15) | 连续量扫描用比例横轴折线，离散通过/失败边界用不同形状的成对点；另写测试条件、失败定义，避免用点连线暗示普适阈值。 |
 | **失败的工作负载更早结束，是否意味着更快？**<br>[<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F9.png" alt="HBF-EventLab F9：不同交织粒度、片段释放间隔、16 KiB 与 128 KiB 工作负载终止时间，失败柱以 F 和斜纹标注。" width="260">](../experimental/assets/arxiv-2026-hbf-eventlab-F9.png)<br>[读法](experimental-cost.md#hbf-eventlab-f9) · [署名](../experimental/README.md#hbf-eventlab-f9) | 对成功与失败状态用独立纹理/标志，必要时另画成功率；分面注明工作量、纵轴范围、计时终点和取消/重试条件。 |
 | **多资源上限交互：怎样画成功比例、失败原因与超时缺测？**<br>[<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F7.png" alt="HBF-EventLab F7：648 配置的原始 DLU 成功率矩阵、T/P/TP 事件标注与 N/A。" width="260">](../experimental/assets/arxiv-2026-hbf-eventlab-F7.png)<br>[读法](experimental-cost.md#hbf-eventlab-f7) · [署名](../experimental/README.md#hbf-eventlab-f7) | 对多维配置用分组矩阵共享同一连续色标，离散失败类型另以文字叠加，缺测用纹理而非0色；正文写清原始分母、输入顺序、重试及运行限制。 |
 | **强扩展、弱扩展及线程亲和性如何区分，理想线的分母是什么？**<br>[<img src="../experimental/assets/arxiv-2026-pcm-F9.png" alt="PCM F9：固定流数强扩展、每线程固定流数弱扩展、scatter/compact 加速与固定线程流规模扫描。" width="260">](../experimental/assets/arxiv-2026-pcm-F9.png)<br>[读法](experimental-cost.md#pcm-f9) · [署名](../experimental/README.md#pcm-f9) | 扩展图明确固定总工作集还是每资源工作集，理想线标参考配置；相对优化与绝对吞吐分面，外部容量假设必须标明。 |
