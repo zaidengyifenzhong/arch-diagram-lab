@@ -530,3 +530,28 @@ F7 是评估框架的实现而非 F1 的目标连线。§IV-A/B：x86 模拟器�
 </details>
 
 [返回硬件与工具缩略入口](design-browse.md#browse-hardware-tool)
+
+<a id="deepserve-executor-hierarchy"></a>
+## 59. DeepServe：先画服务角色和资源层，再展开一个任务引擎
+
+[![DeepServe F1：Frontend、JE/TE、RTC 群组、预热池、集群管理器与三代 NPU 资源形态。](../gallery/assets/atc-2025-deepserve-F1-dc4a65a36530d511.png)](../gallery/papers/atc-2025-deepserve.md#f1)
+
+*样本外新原图 · DeepServe F1，USENIX ATC 2025 / arXiv:2501.14417v3，物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/atc-2025-deepserve.md#f1) · [原文页](https://arxiv.org/pdf/2501.14417v3#page=3)*
+
+[![DeepServe F2：左侧 FlowServe Master/Executor 组件层次，右侧 KV cache 预取与模型执行的异步泳道。](../gallery/assets/atc-2025-deepserve-F2-78608d6c9114bdb4.png)](../gallery/papers/atc-2025-deepserve.md#f2)
+
+*样本外新原图 · DeepServe F2，USENIX ATC 2025 / arXiv:2501.14417v3，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/atc-2025-deepserve.md#f2) · [原文页](https://arxiv.org/pdf/2501.14417v3#page=5)*
+
+**先看图：** F1 的三个 Gen 都是论文已部署的硬件吗？F2 的左图和右图分别回答哪类问题？右图的横向区段长度能反推出每批推理的实际耗时吗？
+
+<details><summary>答案与可复用画法</summary>
+
+F1 从 request/job/task/actor 抽象把服务层与物理资源层分开：Frontend 接收 HTTP 请求，JE 按请求类型组织任务并调度 TE，TE group 的成员经 RTC/DistFlow 交换张量；Cluster Manager、Prewarm Pool 与底层 AI Cluster 分列。正文说明共置推理可拆成一个 task，PD 分离可拆成两个。图注尤其指出当前支持 Gen1（scale-out）及 Gen2（scale-up SuperPod），Gen3 分离 NPU/DRAM/CPU/DPU 池是规划，不能把绘出的三代都当已测量部署。叠框表示多实例概念，不是 NPU 计数；右侧 request/job/task/actors 是抽象层次，不是固定时序。
+
+F2(a) 将 F1 的 TE 继续展开：外部 TE Shell 与 FlowServe Engine 分界，Master 有 Scheduler 与 RTC 元数据，下面 per-NPU Executor 有 model generator、RTC Executor 和 DistFlow，广播 IPC 连接相关组件。F2(b) 换成 sched-enqueue、RTC、DistFlow、sched-loop、Model Generators 五条异步执行泳道；§4.2 说明先查缓存位置、用成本模型决定是否预取，再异步 populate/transfer，完成后请求进入就绪状态，调度与模型计算并行。Launch 与 Batch/Sample 的编号用于表达安排和重叠，不是实测耗时，右图没有时间单位。图注说明 FlowServe 可不依赖 TE Shell 部署；模型生成模块支持不同后端，不能把框当成每块 NPU 的硬件电路。
+
+**画法：** 先保留读者问题所需的角色和实体边界（服务/调度/实例/集群），再把一类 TE 展开为模块与数据接口，用第二面板的泳道解释异步预取与计算重叠。总览中的未来硬件不能与已实现部署共用无条件结论，图内或图注注明状态；异步动作间隔仅是示意，需要单独实验测量。再对读 [F6 实验热图](experimental-sensitivity.md#deepserve-f6)：PD 共置和分离恰是调度选择，但热图不能验证图中全部组件或规划的 Gen3，也不能直接推出实际异步流水线的时间。
+
+</details>
+
+[返回系统结构缩略入口](design-browse.md#browse-structure) · [流水线缩略入口](design-browse.md#browse-flow)

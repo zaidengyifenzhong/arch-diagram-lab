@@ -5745,6 +5745,50 @@
       "attribution": "Hyunsun Chung, Junhyeok Park, Taewan Noh, Seonghoon Ahn, Kihwan Kim, Ming Zhao, Youngjae Kim. OpenCXD: An Open Real-Device-Guided Hybrid Evaluation Framework for CXL-SSDs. MASCOTS 2025; arXiv author preprint. DOI: https://doi.org/10.1109/mascots67699.2025.11283378. Version: arXiv:2508.11477v1, 15 August 2025, 8-page author preprint; publisher binary equivalence not asserted. Source: https://arxiv.org/pdf/2508.11477v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 7 cropped from the exact versioned arXiv PDF at 432 dpi; all labels, arrows and boundaries retained; caption excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "OpenCXD F7：x86 模拟器执行 trace，LLC miss 经封装的 NVMe 命令触发实物 SSD 固件，再返回设备时延。",
       "source_note": "F7 是评估框架的实现而非 F1 的目标连线。§IV-A/B：x86 模拟器重放 trace，① LLC miss 判断地址是否落在 CXL-SSD 映射区，② 用定制 NVMe 命令封装操作码与地址并经 PCIe 送至实物 OpenSSD，③ 设备固件执行时暂停 x86 模拟周期推进，④ CQE 返回测得的设备操作时延，⑤ 模拟器加入 CXL.mem 接口开销并恢复计时。正文说明 NVMe 数据负载搬运禁用；紫色箭头承载命令或时延反馈，不等于真实 CXL.mem 数据传输，也不能把宿主等待时间当目标延迟。编号是操作顺序，不是周期标尺。"
+    },
+    {
+      "id": "atc-2025-deepserve-F1-dc4a65a36530d511",
+      "asset": "assets/atc-2025-deepserve-F1-dc4a65a36530d511.png",
+      "paper_id": "atc-2025-deepserve",
+      "paper_short": "DeepServe · USENIX ATC 2025 / arXiv v3 · 样本外补充",
+      "paper_title": "DeepServe: Serverless Large Language Model Serving at Scale",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "请求—任务软件分层与底层 NPU 集群架构图",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 3060,
+      "height": 1662,
+      "source_url": "https://arxiv.org/pdf/2501.14417v3",
+      "source_page_url": "https://arxiv.org/pdf/2501.14417v3#page=3",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from the exact versioned arXiv PDF at 432 dpi; all labels, arrows and panels retained; caption excluded; no redrawing or recoloring.",
+      "attribution": "Junhao Hu, Jiang Xu, Zhixia Liu, Yulong He, Yuetao Chen, Hao Xu, Jiang Liu, Jie Meng, Baoquan Zhang, Shining Wan, Gengyuan Dan, Zhiyu Dong, Zhihao Ren, Changhong Liu, Tao Xie, Dayun Lin, Qin Zhang, Yue Yu, Hao Feng, Xusheng Chen, Yizhou Shan. DeepServe: Serverless Large Language Model Serving at Scale. USENIX ATC 2025 (https://www.usenix.org/conference/atc25/presentation/hu-junhao); arXiv author preprint. arXiv DOI: https://doi.org/10.48550/arXiv.2501.14417. Version: arXiv:2501.14417v3, 9 June 2025, 16-page author preprint; publisher binary equivalence not asserted. Source: https://arxiv.org/pdf/2501.14417v3. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact versioned arXiv PDF at 432 dpi; all labels, arrows and panels retained; caption excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "DeepServe F1：Frontend、JE/TE、RTC 群组、预热池、集群管理器与三代 NPU 资源形态。",
+      "source_note": "F1 从 request/job/task/actor 抽象把服务层与物理资源层分开：Frontend 接收 HTTP 请求，JE 按请求类型组织任务并调度 TE，TE group 的成员经 RTC/DistFlow 交换张量；Cluster Manager、Prewarm Pool 与底层 AI Cluster 分列。正文说明共置推理可拆成一个 task，PD 分离可拆成两个。图注尤其指出当前支持 Gen1（scale-out）及 Gen2（scale-up SuperPod），Gen3 分离 NPU/DRAM/CPU/DPU 池是规划，不能把绘出的三代都当已测量部署。叠框表示多实例概念，不是 NPU 计数；右侧 request/job/task/actors 是抽象层次，不是固定时序。"
+    },
+    {
+      "id": "atc-2025-deepserve-F2-78608d6c9114bdb4",
+      "asset": "assets/atc-2025-deepserve-F2-78608d6c9114bdb4.png",
+      "paper_id": "atc-2025-deepserve",
+      "paper_short": "DeepServe · USENIX ATC 2025 / arXiv v3 · 样本外补充",
+      "paper_title": "DeepServe: Serverless Large Language Model Serving at Scale",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "推理引擎组件图及异步执行泳道图",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 3060,
+      "height": 1488,
+      "source_url": "https://arxiv.org/pdf/2501.14417v3",
+      "source_page_url": "https://arxiv.org/pdf/2501.14417v3#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from the exact versioned arXiv PDF at 432 dpi; all labels, arrows and panels retained; caption excluded; no redrawing or recoloring.",
+      "attribution": "Junhao Hu, Jiang Xu, Zhixia Liu, Yulong He, Yuetao Chen, Hao Xu, Jiang Liu, Jie Meng, Baoquan Zhang, Shining Wan, Gengyuan Dan, Zhiyu Dong, Zhihao Ren, Changhong Liu, Tao Xie, Dayun Lin, Qin Zhang, Yue Yu, Hao Feng, Xusheng Chen, Yizhou Shan. DeepServe: Serverless Large Language Model Serving at Scale. USENIX ATC 2025 (https://www.usenix.org/conference/atc25/presentation/hu-junhao); arXiv author preprint. arXiv DOI: https://doi.org/10.48550/arXiv.2501.14417. Version: arXiv:2501.14417v3, 9 June 2025, 16-page author preprint; publisher binary equivalence not asserted. Source: https://arxiv.org/pdf/2501.14417v3. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from the exact versioned arXiv PDF at 432 dpi; all labels, arrows and panels retained; caption excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "DeepServe F2：左侧 FlowServe Master/Executor 组件层次，右侧 KV cache 预取与模型执行的异步泳道。",
+      "source_note": "F2(a) 将 F1 的 TE 继续展开：外部 TE Shell 与 FlowServe Engine 分界，Master 有 Scheduler 与 RTC 元数据，下面 per-NPU Executor 有 model generator、RTC Executor 和 DistFlow，广播 IPC 连接相关组件。F2(b) 换成 sched-enqueue、RTC、DistFlow、sched-loop、Model Generators 五条异步执行泳道；§4.2 说明先查缓存位置、用成本模型决定是否预取，再异步 populate/transfer，完成后请求进入就绪状态，调度与模型计算并行。Launch 与 Batch/Sample 的编号用于表达安排和重叠，不是实测耗时，右图没有时间单位。图注说明 FlowServe 可不依赖 TE Shell 部署；模型生成模块支持不同后端，不能把框当成每块 NPU 的硬件电路。"
     }
   ],
   "paper_objects": [
@@ -6022,6 +6066,11 @@
       "paper_id": "mascots-2025-opencxd",
       "object_group": "模拟器与仿真平台",
       "specific_object": "CXL-SSD 目标架构与实物 SSD 在环 x86 模拟评估（样本外）"
+    },
+    {
+      "paper_id": "atc-2025-deepserve",
+      "object_group": "机器学习训练与推理系统",
+      "specific_object": "DeepServe serverless 大模型推理与异步调度引擎（样本外）"
     }
   ],
   "reading_guides": [
@@ -8387,7 +8436,31 @@
           "url": "https://arxiv.org/pdf/2508.11477v1#page=5"
         }
       ]
+    },
+    {
+      "paper_id": "atc-2025-deepserve",
+      "primary_object": "机器学习训练与推理系统",
+      "specific_object": "DeepServe serverless 大模型推理与异步调度引擎（样本外）",
+      "conditional_design_advice": "先画服务层和资源层的关系，展开一个 TE 的结构与异步事件；已支持和规划硬件必须区分。",
+      "this_paper_figure_sequence": "F1（物理p3）服务、任务层与资源集群总览 → F2（物理p5）FlowServe 内部组件和异步执行；F6（物理p9）PD-aware 调度依据的实验热图（独立实验轨）。",
+      "source_ambiguity_or_scope": "arXiv:2501.14417v3, 9 June 2025, 16-page author preprint; publisher binary equivalence not asserted；样本外补充；Gen3 是规划而非实测硬件。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2501.14417v3#page=3"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2501.14417v3#page=5"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录55篇论文的259个非实验图示条目（257个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD 共16篇／76张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录56篇论文的261个非实验图示条目（259个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe 共17篇／78张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

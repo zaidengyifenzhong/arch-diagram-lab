@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 58 个案例、158 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 59 个案例、160 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -45,6 +45,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **服务角色与资源集群怎样分层？**<br>[<img src="../gallery/assets/atc-2025-deepserve-F1-dc4a65a36530d511.png" alt="DeepServe F1：Frontend、JE/TE、RTC 群组、预热池、集群管理器与三代 NPU 资源形态。" width="240">](../gallery/papers/atc-2025-deepserve.md#f1)<br>[原图与署名](../gallery/papers/atc-2025-deepserve.md#f1) · [读法](design-systems.md#deepserve-executor-hierarchy) | 注明已部署 Gen1/Gen2 与规划 Gen3，抽象层次不是时序。 |
 | **阶段名称怎样变成明确的局部流水线？**<br>[<img src="../gallery/assets/micro-2025-atr-F9-5675b3fae584c031.png" alt="ATR F9：SRT 与译码输入、Cycle 1/2 及两路输出" width="240">](../gallery/papers/micro-2025-atr.md#f9)<br>[F9 · p7 · 完整图与署名](../gallery/papers/micro-2025-atr.md#f9) · [读法](design-execution.md#atr-bulk-marking-pipeline) | 保留级间结构、显式周期标签与输出名；不从框距推断端到端耗时。 |
 | **局部检查流水线属于哪套主机—设备系统？**<br>[<img src="../gallery/assets/asplos-2026-naylor-F9-46a7f0f8348461b5.png" alt="CHERI-SIMT F9：SIMTight SM、Host CPU 与共享 Tag Controller 的系统连接" width="240">](../gallery/papers/asplos-2026-naylor.md#f9)<br>[F9 · p9 · 完整图与署名](../gallery/papers/asplos-2026-naylor.md#f9) · [读法](design-execution.md#cheri-host-device-system) | 分别保留 SM 与 CPU 路径，再找共享控制器；Host 标签不自动代表仿真器宿主。 |
 | **新增跟踪逻辑落在原处理器的哪里？**<br>[<img src="../gallery/assets/micro-2025-atr-F7-0cc41160a0a87ffa.png" alt="ATR F7：原处理器结构、蓝色修改标记与 Consumer Count 字段放大" width="240">](../gallery/papers/micro-2025-atr.md#f7)<br>[F7 · p6 · 署名与许可](../gallery/papers/micro-2025-atr.md#f7) · [对读](design-execution.md#atr-hardware-modifications) | 保留原结构，颜色只标修改；字段放大和流水阶段不混作时间线。 |
@@ -86,6 +87,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **如何把结构与异步执行分开画？**<br>[<img src="../gallery/assets/atc-2025-deepserve-F2-78608d6c9114bdb4.png" alt="DeepServe F2：左侧 FlowServe Master/Executor 组件层次，右侧 KV cache 预取与模型执行的异步泳道。" width="240">](../gallery/papers/atc-2025-deepserve.md#f2)<br>[原图与署名](../gallery/papers/atc-2025-deepserve.md#f2) · [读法](design-systems.md#deepserve-executor-hierarchy) | 左图组件层次，右图泳道解释预取和模型计算重叠，不给实测时长。 |
 | **部件连接和通信／计算重叠怎样分面？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F7-15d3ad473023bbc0.png" alt="CHIME F7：PIM处理单元设计与无气泡流水机制图" width="240">](../gallery/papers/isca-2026-chime.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2026-chime.md#f7) · [对读](design-specialized.md#chime-placement-pipeline) | 左侧放硬件边界，右侧放流水关系；示意不等于测量时间线。 |
 | **多个候选通过第一关，为何只输出一个？**<br>[<img src="../gallery/assets/arxiv-2508.02007v2-revelator-F6-45f9d830f0301332.png" alt="Revelator F6：候选利用率标记、带宽推测度限制与过滤结果" width="240">](../gallery/papers/isca-2026-revelator.md#f6)<br>[F6 · p7 · 完整图与署名](../gallery/papers/isca-2026-revelator.md#f6) · [读法](design-execution.md#revelator-filter-example) | 把两个输入条件、各自判断和最终结果分别画出；示例色阶不是实验热图。 |
 | **读与写只是把箭头反过来吗？**<br>[<img src="../gallery/assets/arxiv-2504.03732v4-sage-F5-933228a5d9e08968.png" alt="SAGe F5：请求和数据准备路径，与主机压缩写入的双面板" width="240">](../gallery/papers/hpca-2026-sage.md#f5)<br>[F5 · p6 · 完整图与署名](../gallery/papers/hpca-2026-sage.md#f5) · [读法](design-specialized.md#sage-read-write-roles) | 按读写分面标处理职责，区分请求、压缩数据和准备后的数据。 |
