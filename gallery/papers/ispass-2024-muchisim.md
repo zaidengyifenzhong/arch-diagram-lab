@@ -6,7 +6,7 @@
 
 [固定 PDF](https://arxiv.org/pdf/2312.10244v2) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2312.10244v2) · [DOI](https://doi.org/10.1109/ISPASS61541.2024.00015)。PDF 5,188,241 字节，SHA-256 `a0378b0de58d4ede32e3f4f259f56c33286156806735210430dec013148db452`。PDF 不随库发布。
 
-[图号导航：F1 目标硬件五层结构](#f1) · [F2 Tile 空间活动热图](../../docs/experimental-sensitivity.md#muchisim-f2)（独立实验轨，静态首帧）
+[图号导航：F1 目标硬件五层结构](#f1) · [F2 Tile 空间活动热图](../../docs/experimental-sensitivity.md#muchisim-f2)（独立实验轨，静态首帧） · [F3 宿主／DUT 时间比](../../docs/experimental-cost.md#muchisim-f3) · [F4 模拟吞吐](../../docs/experimental-cost.md#muchisim-f4)（实验轨）
 
 ## F1
 

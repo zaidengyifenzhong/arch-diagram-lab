@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 18 篇、103 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 18 篇、105 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1288,3 +1288,29 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 署名：Naima Abrar Shami、Vasiliki Kalavri。*Bridging GNN Inference and Dataflow Stream Processing: Challenges and Opportunities*，GRADES-NDA 2025（SIGMOD/PODS workshop），[DOI 10.1145/3735546.3735856](https://doi.org/10.1145/3735546.3735856)。样本外补充；[Boston University 作者主页 ACM 排版 PDF](https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf)，11 物理页（含封面），出版 2025-06-22，封面日期 2026-01-07。源文件 1,351,848 字节，SHA-256 `60e13044f66a00ec2c20533a742c632e1038c6988ef8d5d1f92ec5cc0274c047`。物理 p2 印刷 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 且 2025 版权归作者／权利人；本图、图注和相邻正文未发现第三方署名或例外，无作者背书含义。
 
 修改：完整 F8 按 432 dpi 裁切，保留全部轴、标题、标签与统计标记；排除图注、相邻图及正文，不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)。PDF 不分发，未运行论文实验。
+
+<a id="muchisim-f3"></a>
+## MuchiSim F3：宿主线程数改变时，宿主耗时与目标模拟时间如何区分
+
+[原文物理 p9](https://arxiv.org/pdf/2312.10244v2#page=9) · [读图与统计边界](../docs/experimental-cost.md#muchisim-f3)
+
+![MuchiSim F3：不同目标网格及宿主线程数下的 Sim time / DUT Time 对数柱图。](assets/ispass-2024-muchisim-F3.png)
+
+署名：Marcelo Orenes-Vera、Esin Tureci、Margaret Martonosi、David Wentzlaff。*MuchiSim: A Simulation Framework for Design Exploration of Multi-Chip Manycore Systems*，ISPASS 2024，[DOI 10.1109/ISPASS61541.2024.00015](https://doi.org/10.1109/ISPASS61541.2024.00015)。样本外补充；精确来源为 13 页 [arXiv:2312.10244v2](https://arxiv.org/abs/2312.10244v2)，2024-04-22，PDF 首页标注 ISPASS 2024，不声明与出版社文件字节相同。源文件 5,188,241 字节，SHA-256 `a0378b0de58d4ede32e3f4f259f56c33286156806735210430dec013148db452`。
+
+许可：该 arXiv 版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。F3 图内、图注及 §IV-B 未见第三方署名或许可例外；无作者背书含义。
+
+修改：完整 F3 裁切并栅格化至 432 dpi，保留全部轴、标题、标记与图例，不改色、不重绘；排除图注及相邻图。裁框、尺寸及 PNG 哈希见[清单](figures.json)。PDF 不分发，未运行模拟器。
+
+<a id="muchisim-f4"></a>
+## MuchiSim F4：目标规模扩大时，宿主模拟秒与两类模拟吞吐如何同图展示
+
+[原文物理 p9](https://arxiv.org/pdf/2312.10244v2#page=9) · [读图与统计边界](../docs/experimental-cost.md#muchisim-f4)
+
+![MuchiSim F4：目标Tile数扩展下，模拟宿主耗时、操作和消息flit每宿主秒三条系列。](assets/ispass-2024-muchisim-F4.png)
+
+署名：Marcelo Orenes-Vera、Esin Tureci、Margaret Martonosi、David Wentzlaff。*MuchiSim: A Simulation Framework for Design Exploration of Multi-Chip Manycore Systems*，ISPASS 2024，[DOI 10.1109/ISPASS61541.2024.00015](https://doi.org/10.1109/ISPASS61541.2024.00015)。样本外补充；精确来源为 13 页 [arXiv:2312.10244v2](https://arxiv.org/abs/2312.10244v2)，2024-04-22，PDF 首页标注 ISPASS 2024，不声明与出版社文件字节相同。源文件 5,188,241 字节，SHA-256 `a0378b0de58d4ede32e3f4f259f56c33286156806735210430dec013148db452`。
+
+许可：该 arXiv 版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。F4 图内、图注及 §IV-B 未见第三方署名或许可例外；无作者背书含义。
+
+修改：完整 F4 裁切并栅格化至 432 dpi，保留全部轴、标题、标记与图例，不改色、不重绘；排除图注及相邻图。裁框、尺寸及 PNG 哈希见[清单](figures.json)。PDF 不分发，未运行模拟器。

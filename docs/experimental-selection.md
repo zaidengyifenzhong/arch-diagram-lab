@@ -48,6 +48,7 @@
 | 输入请求率扫描，比较达到的吞吐与平均／尾时延 | 吞吐—时延曲线按阶段与统计量分面；标清输入 RPS 与达到的吞吐区别，不把 P90 当作 CDF | [DeepServe F4：TTFT、TPOT 与吞吐](experimental-sensitivity.md#deepserve-f4) |
 | 总时延的阶段分解差距很大 | 断轴堆叠条标明省略区间，按实际刻度读总量，不按可见面积算占比 | [OpenCXD F5](experimental-components.md#opencxd-f5) |
 | 内部快路径与慢路径的时延、总体 CPI | 分面保留 ns/µs 与各自比较对象；对数柱明确指令分母，不能从平均 miss 时延推算系统 CPI | [OpenCXD F10](experimental-components.md#opencxd-f10) ↔ [F12](experimental-cost.md#opencxd-f12) |
+| 宿主线程扫描的归一化模拟代价，目标规模扩展的绝对宿主性能 | 对数分组柱比较固定目标条件下宿主线程；扩展曲线明确秒与每宿主秒 operations/flits，宿主硬件和并行度变更须标出，异量纲不比较交点 | [MuchiSim F3：宿主／聚合 DUT 时间比](experimental-cost.md#muchisim-f3) ↔ [F4：宿主秒与模拟吞吐](experimental-cost.md#muchisim-f4) |
 | 网格内每个 Tile 的同一时间窗口活动比例 | 空间热图保留网格位置与统一百分比色条，按指标与拓扑分面，明确帧窗口、静态还是动画 | [MuchiSim F2：空间活动热图（首帧）](experimental-sensitivity.md#muchisim-f2) |
 | 两个请求特征交叉、多个负载下方案优劣 | 分面热图写明格内归一化公式、正负方向和共有色阶；若缺数值色条，用格内数值读差异 | [DeepServe F6：相对 JCT 热图原图](experimental-sensitivity.md#deepserve-f6) |
 | 多种配置的请求时延中心和离散程度 | 箱线图可用对数轴；说明箱体、须和异常点规则，不能由箱线图恢复完整 CDF | [GNN Stream F6：fanout 箱线图](experimental-sensitivity.md#gnn-stream-f6) |

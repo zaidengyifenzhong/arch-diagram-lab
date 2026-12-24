@@ -569,7 +569,7 @@ F2(a) 将 F1 的 TE 继续展开：外部 TE Shell 与 FlowServe Engine 分界�
 
 F1 由 Tile→Compute chiplet→Chip Package→Node→Cluster 五层展开。Tile 包括一个或多个 PU、TSU、路由器 R 和私有本地存储 PLM，任务队列映射至 PLM；计算芯粒内部是 X×Y tile 网格，PHY 位于边缘；芯粒形成封装，DRAM 芯粒是可选配置，并非每个 tile 都附有 DRAM。封装进入节点 PCB，再由节点组成集群。虚线表示跨层局部对应与层次嵌套，实线箭头表示概念性的互连，图中省略号、框尺寸和示例芯粒数不能当固定硬件配置或实际物理尺寸。§III-A 说明 PLM 可作为 cache 或 scratchpad、NoC 及链路可配置。图是被模拟对象 DUT，不画宿主线程、软件调用、模拟算法或周期。
 
-**画法：** 在总览图上为每一级组件明确单位及数量参数（例如 X×Y Tile），让局部展开线和互连方向采用不同编码；可选资源用图注说明，省略号与框大小不作为数量或几何尺寸。与 [CXL-ClusterSim F1](#cxlclustersim-target-boundary) 对比：MuchiSim F1 只给 DUT 层次，CXL-ClusterSim F1 还叠加 gem5 与 SST 的求解责任域。另看 [MuchiSim F2](experimental-sensitivity.md#muchisim-f2)：F2 的 Tile 网格活动百分比来自目标硬件模拟，在 F1 的 Tile 概念上建立空间对应；F1 不提供该实验每层参数，F2 也不能显示所有芯粒／封装／集群的物理状态。
+**画法：** 在总览图上为每一级组件明确单位及数量参数（例如 X×Y Tile），让局部展开线和互连方向采用不同编码；可选资源用图注说明，省略号与框大小不作为数量或几何尺寸。与 [CXL-ClusterSim F1](#cxlclustersim-target-boundary) 对比：MuchiSim F1 只给 DUT 层次，CXL-ClusterSim F1 还叠加 gem5 与 SST 的求解责任域。另看 [MuchiSim F2](experimental-sensitivity.md#muchisim-f2)：F2 的 Tile 网格活动百分比来自目标硬件模拟，在 F1 的 Tile 概念上建立空间对应；F1 不提供该实验每层参数，F2 也不能显示所有芯粒／封装／集群的物理状态。再读 [MuchiSim F3](experimental-cost.md#muchisim-f3) 与 [F4](experimental-cost.md#muchisim-f4)：宿主线程是模拟并行资源，不是 F1 的目标 Tile；宿主秒与 DUT 时间不同。
 
 </details>
 

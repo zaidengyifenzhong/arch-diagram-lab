@@ -1958,6 +1958,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact author-hosted ACM PDF CC BY 4.0 on physical p2; no figure-specific exception found. §5.1 p7 and §5.4 p8; (10,5) fanout, 2100 IDs/s, measured same-host prototype latency from Flink ingestion until model embedding returned; sample every 5s over 5 min excluding endpoints. P50 374.0ms, P95 519.8ms, P99 571.2ms are plotted; not pure GPU latency and not all offered requests, exact sampling/completion coverage unspecified. No experiments reproduced."
+    },
+    {
+      "id": "ispass-2024-muchisim-f3",
+      "source_id": "ispass-2024-muchisim",
+      "figure": "F3",
+      "physical_page": 9,
+      "asset": "assets/ispass-2024-muchisim-F3.png",
+      "sha256": "d8003ed71ed67c2e3d7e82cdf1f0b8bd5f324325c2b990e53e582df13d01b2e0",
+      "width": 1518,
+      "height": 522,
+      "crop_box_pdf_points": [
+        47,
+        49,
+        300,
+        136
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Whole Fig. 3 p9. Caption defines DUT time as aggregated runtime of all tiles; fixed RMAT-22, monolithic 32x32 and 64x64 tiles, 64-bit 2D torus. 2/4/8/16/32 host threads. Log y-axis, Geo is geometric mean. §IV-B reports ratios 614 and 43 while separately saying 12× speedup; the quotient of rounded ratios is about 14.3, so do not assert 12× derived from them. Host runtime versus aggregated modeled tile runtime, not target end-to-end speedup or simulator accuracy."
+    },
+    {
+      "id": "ispass-2024-muchisim-f4",
+      "source_id": "ispass-2024-muchisim",
+      "figure": "F4",
+      "physical_page": 9,
+      "asset": "assets/ispass-2024-muchisim-F4.png",
+      "sha256": "0db3ac87be533adf59d3e946e233dea526d03312d4c88cc889f1f6199db78901",
+      "width": 1518,
+      "height": 684,
+      "crop_box_pdf_points": [
+        310,
+        49,
+        563,
+        163
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Whole Fig. 4 p9. RMAT-26, 32x32 tile per chiplet, 64-bit hierarchical 2D torus, 2^10 to 2^20 tiles. Blue host seconds, red DUT operations per host second, green successfully routed NoC message flits per host second (failed arbitration/backpressure attempts excluded). Common numerical logarithmic y-axis but different dimensions; host threads/platform vary with size as caption specifies. No fixed-host scaling or DUT application throughput claimed."
     }
   ],
   "sources": {
@@ -2310,8 +2348,8 @@
       "url": "https://arxiv.org/pdf/2312.10244v2",
       "bytes": 5188241,
       "sha256": "a0378b0de58d4ede32e3f4f259f56c33286156806735210430dec013148db452",
-      "license_evidence": "Exact version https://arxiv.org/abs/2312.10244v2 explicitly links CC BY 4.0; authors’ PDF presents their own simulation results; no figure-specific third-party credit identified for F2.",
-      "modifications": "Fig. 2 static PDF display, six Frame 1 panels only, cropped and rasterized at 432 dpi with labels and six colorbars preserved; animated annotations not reproduced; no recoloring, no reconstruction.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2312.10244v2 explicitly links CC BY 4.0; authors’ PDF presents their own simulation results; no figure-specific third-party credit identified for F2, F3 or F4 (p8–9).",
+      "modifications": "Fig. 2 static PDF display, six Frame 1 panels only, cropped and rasterized at 432 dpi with labels and six colorbars preserved; animated annotations not reproduced; no recoloring, no reconstruction. Whole F3 and F4 cropped separately from p9 at 432 dpi; all axes, panel titles and legends preserved; captions excluded, no other modification.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

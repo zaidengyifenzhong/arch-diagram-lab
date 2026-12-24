@@ -435,3 +435,33 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 **数据 → 画法：** 多负载总体指标跨度大时，可用对数分组柱，明示数值单位和分母。与内部访问时延图对读时，区分模型输出、实物设备测量和宿主执行成本；若要说明系统级因果关系，还应提供事件数量、并行重叠及控制实验，而非只凭两张相邻图。
 
 </details>
+
+<a id="muchisim-f3"></a>
+## 原图卡：宿主线程数改变时，宿主耗时与目标模拟时间如何区分
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![MuchiSim F3：不同目标网格及宿主线程数下的 Sim time / DUT Time 对数柱图。](../experimental/assets/ispass-2024-muchisim-F3.png)](../experimental/assets/ispass-2024-muchisim-F3.png)
+
+**MuchiSim F3，ISPASS 2024 / arXiv v2，物理 p9，样本外。** [署名与 CC BY 4.0](../experimental/README.md#muchisim-f3) · [原图、图注与 §IV-B](https://arxiv.org/pdf/2312.10244v2#page=9)。
+
+横轴按七类 workload（SSSP、PAGE、BFS、SPMV、SPMM、HISTO、FFT）及 Geo 汇总分组，每个负载比较 32×32 和 64×64 的目标 Tile 网格。图例 2、4、8、16、32 是**宿主机线程数**，并非目标 Tile 数。图注限定同一 RMAT-22、单片结构和 64-bit 二维 torus。纵轴为对数刻度上的 **Sim time / DUT Time**，图注明确 DUT Time 是全部 Tile 的聚合模拟运行时间，不是最后一个 Tile 完成的端到端时间；Geo 是几何平均。
+
+**数据 → 画法：** 固定目标系统配置和输入，扫描宿主线程数时，可按工作负载分面、目标规模分组、宿主线程用颜色和纹理区分。对数轴适合跨数量级的比值，但柱的高度差不等于线性倍数差。正文报告几何平均比值 614 → 43，另称 12 倍加速；直接相除约 14.3，不把 12 倍宣称为由这两个数精确算出的结果。
+
+只说明模拟器运行代价与并行化，**不是目标架构扩大后应用加速、正确性验证或真实芯片测量**。接看 [F4](#muchisim-f4) 的绝对宿主秒及模拟工作量吞吐；F4 采用不同数据集、目标系统和宿主配置，不能直接做数值拼接。
+
+<a id="muchisim-f4"></a>
+## 原图卡：目标规模扩大时，宿主模拟秒与两类模拟吞吐如何同图展示
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![MuchiSim F4：目标Tile数扩展下，模拟宿主耗时、操作和消息flit每宿主秒三条系列。](../experimental/assets/ispass-2024-muchisim-F4.png)](../experimental/assets/ispass-2024-muchisim-F4.png)
+
+**MuchiSim F4，ISPASS 2024 / arXiv v2，物理 p9，样本外。** [署名与 CC BY 4.0](../experimental/README.md#muchisim-f4) · [原图、图注与 §IV-B](https://arxiv.org/pdf/2312.10244v2#page=9)。
+
+横轴是目标系统的 Tile 数（2¹⁰ 至 2²⁰），六个面板是不同工作负载；图注限定 RMAT-26、每芯粒 32×32 Tile、64-bit 层级二维 torus。蓝色圆点为模拟的**宿主秒**，红色星形为每宿主秒执行的 DUT operations，绿色叉形为每宿主秒成功路由的 NoC message flits（正文明确不计因竞争或背压失败的路由尝试）。三类系列共用对数数值轴，但单位不同；两条曲线相交不表示秒数等于吞吐量。
+
+**数据 → 画法：** 横轴相同而指标量纲不同，建议优先拆为按指标排列、共享横轴的上下小图；若如原图共用数值轴，应在图例就地写清单位，不计算异量纲曲线间距、交点或比值。另需标注宿主配置：2¹⁰／2¹² 分别用单路 Xeon Gold 6342 的 16／32 线程；2¹⁴–2¹⁸ 用四路 Xeon Gold 6230 的 64 线程，2²⁰ 用 128 线程。这里随目标规模同时改变宿主资源（及宿主平台），不是固定宿主预算下的强缩放曲线。正文归因前三档耗时下降或平缓于宿主并行度增加，图本身没有独立控制该变量。
+
+和 [F3](#muchisim-f3) 对读：F3 是相对聚合 DUT 时间的无量纲比值，F4 是宿主执行代价及每宿主秒处理的模拟工作量，不是目标系统对应用的实际吞吐。先看 [F1 目标硬件层次](design-systems.md#muchisim-target-hierarchy)，区分 Tile、chiplet 与宿主线程。
