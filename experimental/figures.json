@@ -1749,6 +1749,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact versioned arXiv PDF and license checked; F6/p4 caption, section III-B on p4 and continuation p5. Three complete CDF panels with NAND (b) inset in (b), all axis ticks, legends and panel labels. No specific third-party attribution or license exception. OpenSSD measurements of NAND request issue-to-controller completion; not application or CXL end-to-end latency and not simulated F6 data. No author code run."
+    },
+    {
+      "id": "mascots-2025-opencxd-f11",
+      "source_id": "mascots-2025-opencxd",
+      "figure": "F11",
+      "physical_page": 7,
+      "asset": "assets/mascots-2025-opencxd-F11.png",
+      "sha256": "176e67db14ee69dc19fe0fa3b2b500360c7588f14b2af2b1dc0cdee98ae1f088",
+      "width": 1536,
+      "height": 1200,
+      "crop_box_pdf_points": [
+        47,
+        414,
+        303,
+        614
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Same exact arXiv v1 SHA-256 and CC BY 4.0. p7 F11 caption and §V-B, p6 evaluation methodology and §IV-D concurrent access limitations checked. Four histogram panels, every axis/tick and label retained; no specific third-party credit or license exception for this plot (SkyByte is a compared system). Source frequency, distinct ranges/bin widths, no identical count assumption; percentages of exact latency value from paragraph, not inferred from plotted bins. Device-in-loop OpenCXD vs simulated SkyByte, NAND read I/O on cache misses. No author code run."
     }
   ],
   "sources": {

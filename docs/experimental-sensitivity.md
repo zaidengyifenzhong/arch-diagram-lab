@@ -659,3 +659,24 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 **数据 → 画法：** 手中有每次 I/O 的原始时延而希望查询任意阈值内的比例，选择 CDF，而非只列均值／P99。分面明确操作、并发深度；保留不相交刻度插图并标其范围。若问题是波动何时发生，另画按发生顺序的序列（参见 [LoopPoint F3](experimental-time.md#looppoint-f3)，但两论文测量对象不同）。数据采集时写明开始／结束事件与样本集合，不能把 NAND 请求分布改称为应用请求尾延迟。
 
 </details>
+
+<a id="opencxd-f11"></a>
+## 原图卡：直方图中的一根高柱与 CDF 的一段陡升有什么不同？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![OpenCXD F11：两种负载、两种评估平台的 NAND 读取时延直方图](../experimental/assets/mascots-2025-opencxd-F11.png)](../experimental/assets/mascots-2025-opencxd-F11.png)
+
+**F11，物理 p7，arXiv:2508.11477v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#opencxd-f11) · [原图、图注与 §V-B](https://arxiv.org/pdf/2508.11477v1#page=7) · [实验配置与限制，p6](https://arxiv.org/pdf/2508.11477v1#page=6)。
+
+**先看图：** (a) 与 (b) 的最高柱是否可以直接比大小？(c) 与 (d) 的横轴范围为何不同？能不能仅凭柱高说哪个系统的 P99 较低？
+
+<details><summary>展开读法与证据边界</summary>
+
+(a)(b) 是 srad，(c)(d) 是 ycsb；左列紫色 OpenCXD，右列灰色 SkyByte。横轴是 NAND read I/O latency（µs），纵轴 Frequency 是分箱频数，不是百分比或累计比例；每个面板的范围、纵轴和分箱宽度不同。左列集中在约 196–199 µs 的狭窄区间，右列覆盖更宽且首箱占据大量观测。不能按像素宽度比较波动，也不能以柱高跨面板排名频率或把首箱频数等同于某个单一精确时延值。
+
+§V-B 明确 SkyByte 中 99.72 µs 这个单一取值在 srad/ycsb 中出现的比例为 87.2%/94.3%；这是正文给出的逐值统计，不是由柱形反推。§V-A 使用同批 trace、为 SkyByte 调整 NAND/DRAM 参数、进行预填充与热身；srad/ycsb 各跑一百万内存访问，但 F11 条件是发生缺失时的 NAND 读取，不能把一百万作为各图直方图总样本数。OpenCXD 是 [真实 SSD 在环](design-systems.md#opencxd-target-vs-hybrid) 的评估，SkyByte 的 SSD 后端是 SimpleSSD；不是两款独立 CXL-SSD 的硬件端到端延迟对比。§IV-D 还说明当前并发模型有设备侧限制，不能从本图推断所有设备并行调度情景。
+
+**数据 → 画法：** 如果目的是观察延迟样本在哪些区间聚集，用直方图；做跨系统形状对比，优先统一 bin 边界、显示范围并明确样本数或以各自的样本数归一化。若不同刻度必须保留以看清局部，应就地标明，不能比较像素或直接把频数柱改写成概率。若需要读任意阈值下的比例，参考 [F6 CDF](#opencxd-f6)；F6 测两种实物 NAND 在 fio 下的 I/O 分布，F11 是两平台在两种应用 trace 的缺失路径，二者样本不相同，不能视为同一批数据的两种画法。
+
+</details>

@@ -6,7 +6,7 @@
 
 [固定 PDF](https://arxiv.org/pdf/2508.11477v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2508.11477v1) · [DOI](https://doi.org/10.1109/mascots67699.2025.11283378)。PDF 2,626,232 字节，SHA-256 `92fdf972c9c18f7dd472338649b4b7dd00b0cc8528b4fa4e28a80dde138d3442`。PDF 不随库发布。
 
-[图号导航：F1 目标硬件](#f1) · [F7 在环实现](#f7) · [F6 实测 NAND I/O CDF](../../docs/experimental-sensitivity.md#opencxd-f6)（独立实验轨）
+[图号导航：F1 目标硬件](#f1) · [F7 在环实现](#f7) · [F6 实测 NAND I/O CDF](../../docs/experimental-sensitivity.md#opencxd-f6) · [F11 NAND 读取时延直方图](../../docs/experimental-sensitivity.md#opencxd-f11)（独立实验轨）
 
 ## F1
 

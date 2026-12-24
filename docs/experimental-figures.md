@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **92 张实验原图（15 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **93 张实验原图（15 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,7 +10,7 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/taco-2026-looppoint-F3.png" alt="LoopPoint F3：完整运行 IPC 周期序列与选中区域放大，保留 PC/count 边界" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/taco-2026-looppoint-F10.png" alt="LoopPoint F10：两种采样方法在ref输入下的理论加速" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/mascots-2025-opencxd-F6.png" alt="OpenCXD F6：真实 NAND I/O 的三面板 CDF 与独立刻度插图" width="240">](experimental-browse.md#browse-sensitivity) |
+| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/mascots-2025-opencxd-F11.png" alt="OpenCXD F11：两种负载与两平台的 NAND read I/O 时延频数直方图" width="240">](experimental-browse.md#browse-sensitivity) |
 | [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/iiswc-2026-cxlclustersim-F6.png" alt="CXL-ClusterSim F6：三种内存放置与八节点带宽，统计范围不同" width="240">](experimental-browse.md#browse-components) |
 | [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/asplos-2026-isamore-F12.png" alt="ISAMORE F12：模块加速比柱图与整库多指标表" width="240">](experimental-browse.md#browse-cost) |
 
@@ -20,7 +20,7 @@
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [时间序列](experimental-time.md)：1 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：10 张完整原图。
-- [参数、规模与负载扫描](experimental-sensitivity.md)：35 张完整原图。
+- [参数、规模与负载扫描](experimental-sensitivity.md)：36 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：23 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：23 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
@@ -385,6 +385,9 @@
 
 <a id="opencxd-f6"></a>
 [opencxd-f6](experimental-sensitivity.md#opencxd-f6)
+
+<a id="opencxd-f11"></a>
+[opencxd-f11](experimental-sensitivity.md#opencxd-f11)
 
 <a id="isamore-f11"></a>
 [isamore-f11](experimental-components.md#isamore-f11)
