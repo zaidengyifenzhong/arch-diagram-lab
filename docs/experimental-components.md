@@ -507,6 +507,8 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 **CoaXiaL F2，物理 p4，arXiv:2305.05033v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#coaxial-f2) · [原文](https://arxiv.org/pdf/2305.05033v1#page=4) · §3、§5–6。
 
+[目标硬件 F4](design-systems.md#coaxial-target-architecture)：区分被比较的内存系统与 ChampSim 的实现。
+
 **数据 → 画法：** 左侧用同一自变量的均值／尾部分布摘要曲线，右侧上下按工作负载对齐指标；不要把独立负载拼成时间序列。
 
 **先问：** 左图 60% 利用率与右图任何 60% 柱的意义完全相同吗？堆叠中的深色和浅色之和是什么？

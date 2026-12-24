@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录62篇论文的272个非实验图示条目（270个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads 共23篇／89张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录63篇论文的273个非实验图示条目（271个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL 共24篇／90张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -7052,6 +7052,42 @@
       ],
       "dpi": 432,
       "review_note": "Complete Fig. 3, physical p7; caption and §2 inspected, exact arXiv version explicitly CC BY 4.0, no figure-specific third-party credit or exception identified. Schematic example with illustrative numbers, not experimental data."
+    },
+    {
+      "id": "arxiv-2023-coaxial-F4-a17ea20a2eed311e",
+      "asset": "assets/arxiv-2023-coaxial-F4-a17ea20a2eed311e.png",
+      "paper_id": "arxiv-2023-coaxial",
+      "paper_short": "CoaXiaL · arXiv v1 · 样本外补充",
+      "paper_title": "A Case for CXL-Centric Server Processors",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "基线与提案的服务器芯片边缘内存接口对照",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1500,
+      "height": 1314,
+      "source_url": "https://arxiv.org/pdf/2305.05033v1",
+      "source_page_url": "https://arxiv.org/pdf/2305.05033v1#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from the exact arXiv v1 PDF at 432 dpi; original panel captions, labels and boundaries retained; numbered main caption excluded; no redraw or recoloring.",
+      "attribution": "Albert Cho, Anish Saxena, Moinuddin Qureshi, Alexandros Daglis. A Case for CXL-Centric Server Processors. Version: arXiv:2305.05033v1, 8 May 2023, 13-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2305.05033. Source: https://arxiv.org/pdf/2305.05033v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from the exact arXiv v1 PDF at 432 dpi; original panel captions, labels and boundaries retained; numbered main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "CoaXiaL F4：上图直接连接 DDR，下面以多个 CXL 接口连接 Type-3 设备及其 DDR 内存，芯片内部保留 cores/caches/NoC 抽象。",
+      "source_note": "F4(a) 上半幅为 DDR 基线：芯片边缘 DDR 控制器/接口连到 DIMM；(b) 为 CoaXiaL：相同内部 cores、caches、NoC 的功能抽象外侧换成更密集的 CXL 接口，通过 Type-3 设备访问 DDR 内存。§4 指出普通 Type-3 每通道背后仍由内存控制器管理 DDR5；CPU 实现 CXL.mem，核心缓存功能保持 64B cache line。不是把内存芯片本体改成 CXL，也不是多主机共享池或 CXL switch 拓扑。图中重复框、三点和断边说明接口可扩展，不是确切端口数、引脚配线或芯片面积。§4.2 表2 的 144核／12 DDR 通道产业规模设计点，与§5 表3 的 12核／1 DDR 通道缩小仿真区分；4× 方案为面积约束将 LLC 从 2MB/core 降到 1MB/core，不能称纯接口替换的同缓存容量对照。§4.3 非对称方案另有 Type-3 后接两个 DDR 控制器等假设，不能由这张普通接口图推导。",
+      "sha256": "a17ea20a2eed311eea9342b66af28687cbcd02967ab03f05c7df6a407ef8a77b",
+      "source_pdf_sha256": "ab69deac5d9dc42f522c686f87f738a83250954abbf35247947426a869a2c98d",
+      "license_evidence_url": "https://arxiv.org/abs/2305.05033v1",
+      "size_bytes": 162303,
+      "git_blob_sha": "5534e8159aa5a30369c676387f3f17c03ff5e6ae",
+      "source_version": "arXiv:2305.05033v1, 8 May 2023, 13-page preprint; formal proceedings edition not asserted",
+      "crop_box_pdf_points": [
+        312,
+        181,
+        562,
+        400
+      ],
+      "dpi": 432,
+      "review_note": "Complete Fig. 4, physical p5; caption and §§4–5 inspected, exact arXiv v1 explicitly CC BY 4.0, no figure-specific third-party credit or exception identified. Target architecture schematic, not measured result."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."

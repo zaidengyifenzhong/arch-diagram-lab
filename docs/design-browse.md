@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 65 个案例、171 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 66 个案例、172 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -46,6 +46,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **基线与提案的服务器芯片边缘内存接口对照**<br>[<img src="../gallery/assets/arxiv-2023-coaxial-F4-a17ea20a2eed311e.png" alt="CoaXiaL F4：上图直接连接 DDR，下面以多个 CXL 接口连接 Type-3 设备及其 DDR 内存，芯片内部保留 cores/caches/NoC 抽象。" width="240">](../gallery/papers/arxiv-2023-coaxial.md#f4)<br>[F4 · p5 · 署名与许可](../gallery/papers/arxiv-2023-coaxial.md#f4) · [读法](design-systems.md#coaxial-target-architecture) | 结构对照保持同一内部抽象，突出替换发生在芯片边缘，并明确设备背后的内存对象；数量与面积约束另列。 |
 | **同步解码组总览及屏障等待示意**<br>[<img src="../gallery/assets/arxiv-2026-evolving-workloads-F2-7b07b04fddc03783.png" alt="Evolving Workloads F2：Prefill、Router、三个 decode worker 和同一 decode step 内按 KV token 负载绘制的屏障等待。" width="240">](../gallery/papers/arxiv-2026-evolving-workloads.md#f2)<br>[F2 · p6 · 署名与许可](../gallery/papers/arxiv-2026-evolving-workloads.md#f2) · [读法](design-systems.md#evolving-workloads-state) | 总览单独画接纳/路由边界，再用同一 decode step 的颜色、负载与屏障线解释问题；不要把示意宽度当实测时间。 |
 | **集群调度、服务节点与 CPU/GPU 资源边界**<br>[<img src="../gallery/assets/arxiv-2024-caraserve-F6-20f024150a2da06a.png" alt="CaraServe F6：调度器、请求队列、GPU 基础模型、CPU/GPU LoRA、共享内存与全局注册表。" width="240">](../gallery/papers/arxiv-2024-caraserve.md#f6)<br>[F6 · p5 · 署名与许可](../gallery/papers/arxiv-2024-caraserve.md#f6) · [读法](design-systems.md#caraserve-cpu-gpu) | 先画集群职责和节点内算力/存储边界，编号是请求事件，不是硬件周期。 |
 | **服务角色与资源集群怎样分层？**<br>[<img src="../gallery/assets/atc-2025-deepserve-F1-dc4a65a36530d511.png" alt="DeepServe F1：Frontend、JE/TE、RTC 群组、预热池、集群管理器与三代 NPU 资源形态。" width="240">](../gallery/papers/atc-2025-deepserve.md#f1)<br>[原图与署名](../gallery/papers/atc-2025-deepserve.md#f1) · [读法](design-systems.md#deepserve-executor-hierarchy) | 注明已部署 Gen1/Gen2 与规划 Gen3，抽象层次不是时序。 |

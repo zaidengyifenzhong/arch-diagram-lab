@@ -700,3 +700,24 @@ F8 CPU 泳道是基础模型进程发起操作，GPU 泳道是执行顺序；Nat
 </details>
 
 [返回系统边界缩略入口](design-browse.md#browse-structure) · [返回状态缩略入口](design-browse.md#browse-state)
+
+<a id="coaxial-target-architecture"></a>
+## 66. CoaXiaL：将内存接口从 DDR 换成 CXL 时，目标硬件图如何控制对照？
+
+[![CoaXiaL F4：上图直接连接 DDR，下面以多个 CXL 接口连接 Type-3 设备及其 DDR 内存，芯片内部保留 cores/caches/NoC 抽象。](../gallery/assets/arxiv-2023-coaxial-F4-a17ea20a2eed311e.png)](../gallery/papers/arxiv-2023-coaxial.md#f4)
+
+*样本外原图 · arXiv:2305.05033v1，F4，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2023-coaxial.md#f4) · [原文页](https://arxiv.org/pdf/2305.05033v1#page=5)*
+
+**先看图：** 下图的 DIMM 消失了吗？虚线内部改变了哪一部分？图能否证明同面积、同 LLC 的 4× 带宽性能？
+
+<details><summary>答案与可复用画法</summary>
+
+F4(a) 上半幅为 DDR 基线：芯片边缘 DDR 控制器/接口连到 DIMM；(b) 为 CoaXiaL：相同内部 cores、caches、NoC 的功能抽象外侧换成更密集的 CXL 接口，通过 Type-3 设备访问 DDR 内存。§4 指出普通 Type-3 每通道背后仍由内存控制器管理 DDR5；CPU 实现 CXL.mem，核心缓存功能保持 64B cache line。不是把内存芯片本体改成 CXL，也不是多主机共享池或 CXL switch 拓扑。图中重复框、三点和断边说明接口可扩展，不是确切端口数、引脚配线或芯片面积。§4.2 表2 的 144核／12 DDR 通道产业规模设计点，与§5 表3 的 12核／1 DDR 通道缩小仿真区分；4× 方案为面积约束将 LLC 从 2MB/core 降到 1MB/core，不能称纯接口替换的同缓存容量对照。§4.3 非对称方案另有 Type-3 后接两个 DDR 控制器等假设，不能由这张普通接口图推导。
+
+**画法：** 结构对照保持同一内部抽象，突出替换发生在芯片边缘，并明确设备背后的内存对象；数量与面积约束另列。
+
+与 [F2 排队动机](experimental-components.md#coaxial-f2) 和 [F6 时延分布](experimental-sensitivity.md#coaxial-f6) 对读。目标硬件图回答结构替换在哪里；实验图用仿真数据回答排队及分布，不能把芯片图上的框数量当真实 CXL 链路带宽或模拟器本身的模块。
+
+</details>
+
+[返回系统边界缩略入口](design-browse.md#browse-structure)

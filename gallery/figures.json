@@ -6031,6 +6031,28 @@
       "attribution": "Zixi Chen, Tianci Bu, Chendong Song, Xin Lu, Yinyu Ye, Zijie Zhou. Load Balancing with Evolving Workloads in Large-Scale Language Model Serving. Version: arXiv:2601.17855v3, 17 Oct 2026, 54-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2601.17855. Source: https://arxiv.org/pdf/2601.17855v3. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from the exact arXiv v3 PDF at 432 dpi; original labels, boundaries, arrows, illustrative numbers and legend retained; numbered caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "Evolving Workloads F3：k 接纳后与 k+1 接纳前四个 worker 的请求段、Load 和 Count 两列。",
       "source_note": "左为迭代 k 接纳后，右为 k+1 接纳前，R2/R4 完成并释放，其他请求负载各加 1；A/B/C/D 的 Load 从 (7,7,9,8) 变为 (5,6,12,11)，Count 从 (2,2,3,3) 到 (1,1,3,3)。图中既没有新接纳也没有迁移；段宽表示请求工作量。左右相同颜色与 ID 可追踪存活状态。按正文的 I(k)=G×max Lg−ΣLg，左状态的示意聚合差额为 5，右状态为 14，但右侧还未接纳新请求，不能当作下一轮接纳后的 I(k+1)；这不是实验轨迹或时间尺度。"
+    },
+    {
+      "id": "arxiv-2023-coaxial-F4-a17ea20a2eed311e",
+      "asset": "assets/arxiv-2023-coaxial-F4-a17ea20a2eed311e.png",
+      "paper_id": "arxiv-2023-coaxial",
+      "paper_short": "CoaXiaL · arXiv v1 · 样本外补充",
+      "paper_title": "A Case for CXL-Centric Server Processors",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "基线与提案的服务器芯片边缘内存接口对照",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1500,
+      "height": 1314,
+      "source_url": "https://arxiv.org/pdf/2305.05033v1",
+      "source_page_url": "https://arxiv.org/pdf/2305.05033v1#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from the exact arXiv v1 PDF at 432 dpi; original panel captions, labels and boundaries retained; numbered main caption excluded; no redraw or recoloring.",
+      "attribution": "Albert Cho, Anish Saxena, Moinuddin Qureshi, Alexandros Daglis. A Case for CXL-Centric Server Processors. Version: arXiv:2305.05033v1, 8 May 2023, 13-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2305.05033. Source: https://arxiv.org/pdf/2305.05033v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from the exact arXiv v1 PDF at 432 dpi; original panel captions, labels and boundaries retained; numbered main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "CoaXiaL F4：上图直接连接 DDR，下面以多个 CXL 接口连接 Type-3 设备及其 DDR 内存，芯片内部保留 cores/caches/NoC 抽象。",
+      "source_note": "F4(a) 上半幅为 DDR 基线：芯片边缘 DDR 控制器/接口连到 DIMM；(b) 为 CoaXiaL：相同内部 cores、caches、NoC 的功能抽象外侧换成更密集的 CXL 接口，通过 Type-3 设备访问 DDR 内存。§4 指出普通 Type-3 每通道背后仍由内存控制器管理 DDR5；CPU 实现 CXL.mem，核心缓存功能保持 64B cache line。不是把内存芯片本体改成 CXL，也不是多主机共享池或 CXL switch 拓扑。图中重复框、三点和断边说明接口可扩展，不是确切端口数、引脚配线或芯片面积。§4.2 表2 的 144核／12 DDR 通道产业规模设计点，与§5 表3 的 12核／1 DDR 通道缩小仿真区分；4× 方案为面积约束将 LLC 从 2MB/core 降到 1MB/core，不能称纯接口替换的同缓存容量对照。§4.3 非对称方案另有 Type-3 后接两个 DDR 控制器等假设，不能由这张普通接口图推导。"
     }
   ],
   "paper_objects": [
@@ -6343,6 +6365,11 @@
       "paper_id": "arxiv-2026-evolving-workloads",
       "object_group": "机器学习训练与推理系统",
       "specific_object": "同步解码组的请求接纳、路由与 KV 负载演化（样本外）"
+    },
+    {
+      "paper_id": "arxiv-2023-coaxial",
+      "object_group": "缓存、地址转换与DRAM系统",
+      "specific_object": "以 CXL 替换服务器处理器 DDR 接口的目标内存系统（样本外）"
     }
   ],
   "reading_guides": [
@@ -8869,7 +8896,24 @@
           "url": "https://arxiv.org/pdf/2601.17855v3#page=7"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2023-coaxial",
+      "primary_object": "缓存、地址转换与DRAM系统",
+      "specific_object": "以 CXL 替换服务器处理器 DDR 接口的目标内存系统（样本外）",
+      "conditional_design_advice": "结构对照保持同一内部抽象，突出替换发生在芯片边缘，并明确设备背后的内存对象；数量与面积约束另列。",
+      "this_paper_figure_sequence": "F2（物理p4，实验轨）带宽利用率与排队动机 → F4（物理p5）目标硬件接口对照 → F6（物理p9，实验轨）时延分布。",
+      "source_ambiguity_or_scope": "arXiv:2305.05033v1, 8 May 2023, 13-page preprint; formal proceedings edition not asserted；样本外；F4 结构示意，非实物；§5 使用缩小后的 ChampSim 模型。",
+      "source_examples": [
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2305.05033v1#page=5"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录62篇论文的272个非实验图示条目（270个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads 共23篇／89张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录63篇论文的273个非实验图示条目（271个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL 共24篇／90张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

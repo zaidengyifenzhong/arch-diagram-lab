@@ -833,6 +833,8 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 
 **CoaXiaL F6，物理 p9，arXiv:2305.05033v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#coaxial-f6) · [原文](https://arxiv.org/pdf/2305.05033v1#page=9) · §3、§5–6。
 
+[目标硬件 F4](design-systems.md#coaxial-target-architecture)：区分被比较的内存系统与 ChampSim 的实现。
+
 **数据 → 画法：** 既有分组平均又有逐次访问样本时，分面显示中心和离散度，再给有解释价值的单个负载经验分布。
 
 **先问：** 右侧 CoaXiaL 的平均时延是 76ns，高于 69ns，能否据此断言性能一定变差？左侧误差条表示置信区间吗？

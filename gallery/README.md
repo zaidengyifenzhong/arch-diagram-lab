@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**62篇 / 272个非实验图示条目（270个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**63篇 / 273个非实验图示条目（271个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -360,3 +360,7 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 ## [Evolving Workloads · arXiv v3 · 样本外补充](papers/arxiv-2026-evolving-workloads.md)
 
 [![Evolving Workloads F2：Prefill、Router、三个 decode worker 和同一 decode step 内按 KV token 负载绘制的屏障等待。](assets/arxiv-2026-evolving-workloads-F2-7b07b04fddc03783.png)](papers/arxiv-2026-evolving-workloads.md#f2) · [![Evolving Workloads F3：k 接纳后与 k+1 接纳前四个 worker 的请求段、Load 和 Count 两列。](assets/arxiv-2026-evolving-workloads-F3-5dfb20360689aa95.png)](papers/arxiv-2026-evolving-workloads.md#f3) · [F4 负载轨迹与 F5 规模比较（实验轨）](../docs/experimental-time.md#evolving-workloads-f4)
+
+## [CoaXiaL · arXiv v1 · 样本外补充](papers/arxiv-2023-coaxial.md)
+
+[![CoaXiaL F4：上图直接连接 DDR，下面以多个 CXL 接口连接 Type-3 设备及其 DDR 内存，芯片内部保留 cores/caches/NoC 抽象。](assets/arxiv-2023-coaxial-F4-a17ea20a2eed311e.png)](papers/arxiv-2023-coaxial.md#f4) · [F2 排队动机与 F6 时延分布（实验轨）](../docs/experimental-components.md#coaxial-f2)
