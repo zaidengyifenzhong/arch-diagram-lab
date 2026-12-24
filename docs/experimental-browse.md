@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **109 张实验原图（20 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **111 张实验原图（21 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -59,6 +59,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **首 token、平均每 token 与整请求时延，为什么分别画 CDF？**<br>[<img src="../experimental/assets/arxiv-2024-caraserve-F10.png" alt="CaraServe F10：三面板 CDF，共用四方案图例，横轴分别为首 token、平均每 token、请求总时延（秒）。" width="260">](../experimental/assets/arxiv-2024-caraserve-F10.png)<br>[读法](experimental-sensitivity.md#caraserve-f10) · [署名](../experimental/README.md#caraserve-f10) | 三面板 CDF 保留各横轴与共同累计比例；平均每 token 不等于逐 token 间隔分布或联合 SLO。 |
 | **LLM 整个请求完成时延的 CDF 如何读典型值和长尾？**<br>[<img src="../experimental/assets/arxiv-2024-blockllm-F18.png" alt="BlockLLM F18：PM、PS、图例保留 LegoLLM 的三条请求完成时延 CDF。" width="260">](../experimental/assets/arxiv-2024-blockllm-F18.png)<br>[读法](experimental-sensitivity.md#blockllm-f18) · [署名](../experimental/README.md#blockllm-f18) | 请求完成时延不同于 TTFT 或每 token 延迟。 |
 | **不同配置的时延分布怎样比较？**<br>[<img src="../experimental/assets/grades-nda-2025-gnn-stream-F6.png" alt="GNN Stream F6：三个采样fanout的对数纵轴时延箱线图" width="260">](../experimental/assets/grades-nda-2025-gnn-stream-F6.png)<br>[读法](experimental-sensitivity.md#gnn-stream-f6) · [署名](../experimental/README.md#gnn-stream-f6) | **哪一时延阈值覆盖多少 GNN 请求？**<br>[<img src="../experimental/assets/grades-nda-2025-gnn-stream-F8.png" alt="GNN Stream F8：端到端时延CDF与P50/P95/P99" width="260">](../experimental/assets/grades-nda-2025-gnn-stream-F8.png)<br>[读法](experimental-sensitivity.md#gnn-stream-f8) · [署名](../experimental/README.md#gnn-stream-f8) |
 | **路由器活动与 PU 活动在网格上是否一致？**<br>[<img src="../experimental/assets/ispass-2024-muchisim-F2-frame1.png" alt="MuchiSim F2：六个模拟Tile网格活动热图，动画静态首帧" width="260">](../experimental/assets/ispass-2024-muchisim-F2-frame1.png)<br>[读法](experimental-sensitivity.md#muchisim-f2) · [署名](../experimental/README.md#muchisim-f2) | 模拟空间坐标、统一百分比色阶；原动画仅保留首帧，浅色不等于网络空闲。 |
@@ -107,6 +108,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **预填充的冷启动开销和解码迭代，如何分开画？**<br>[<img src="../experimental/assets/arxiv-2024-caraserve-F11.png" alt="CaraServe F11：四种方案的水平预填充条及解码迭代条，LoRA Load、Prefill、Decode 三色。" width="260">](../experimental/assets/arxiv-2024-caraserve-F11.png)<br>[读法](experimental-components.md#caraserve-f11) · [署名](../experimental/README.md#caraserve-f11) | 分面标清迭代边界与可见加载贡献；0 可见开销不代表没有传输。 |
 | **断轴堆叠条中的灰色长度能当占比吗？**<br>[<img src="../experimental/assets/mascots-2025-opencxd-F5.png" alt="OpenCXD F5：断轴的NAND读写平均时延分解" width="260">](../experimental/assets/mascots-2025-opencxd-F5.png)<br>[读法](experimental-components.md#opencxd-f5) · [署名](../experimental/README.md#opencxd-f5) | 省略区间不是零；保留真实刻度。 |
 | **内部操作纳秒级与未命中微秒级，怎么对读？**<br>[<img src="../experimental/assets/mascots-2025-opencxd-F10.png" alt="OpenCXD F10：不同单位的快速路径及未命中时延" width="260">](../experimental/assets/mascots-2025-opencxd-F10.png)<br>[读法](experimental-components.md#opencxd-f10) · [署名](../experimental/README.md#opencxd-f10) | 两面板比较对象不同；红蓝非相加阶段。 |
 | **共享总带宽能与单节点均值比较吗？**<br>[<img src="../experimental/assets/iiswc-2026-cxlclustersim-F6.png" alt="CXL-ClusterSim F6：三种内存放置与八节点带宽，统计范围不同" width="260">](../experimental/assets/iiswc-2026-cxlclustersim-F6.png)<br>[读法](experimental-components.md#cxlclustersim-f6) · [署名](../experimental/README.md#cxlclustersim-f6) | 分面保留每节点均值与共享控制器总量；原图 GiB/s，正文校准单位不一致。 |

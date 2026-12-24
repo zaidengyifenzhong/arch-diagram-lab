@@ -476,3 +476,24 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 **数据 → 画法：** 当内部快速路径和慢路径相差数量级时，用分面分轴保留操作语义、单位及比较对象。若要比较端到端影响，再用对应总体指标（[F12](experimental-cost.md#opencxd-f12)），不能从不同操作的均值相加直接推出 CPI。
 
 </details>
+
+<a id="caraserve-f11"></a>
+## 原图卡：预填充的冷启动开销和解码迭代，如何分开画？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![CaraServe F11：四种方案的水平预填充条及解码迭代条，LoRA Load、Prefill、Decode 三色。](../experimental/assets/arxiv-2024-caraserve-F11.png)](../experimental/assets/arxiv-2024-caraserve-F11.png)
+
+**CaraServe F11，物理 p9，arXiv:2401.11240v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#caraserve-f11) · [原文](https://arxiv.org/pdf/2401.11240v1#page=9) · §7.1–7.2。
+
+**数据 → 画法：** 用分面水平条把预填充迭代与解码迭代分开，标记加载贡献与实际合计；重叠的任务不能直接相加。
+
+**先问：** 左侧 CaraServe 旁标 0，是否意味着不再加载 LoRA？两面板相加是否等于请求完成时延？
+
+<details><summary>答案与统计边界</summary>
+
+左侧为预填充迭代时延，OnDmd 和 S-LoRA 橙色加载分别标 22、21 ms，合计分别标 63、64 ms；Cached 40、CaraServe 47 ms，后者标出的可见加载项为 0。正文 §7.2 解释 CPU 辅助执行重叠加载而隐藏可见开销，并非不发生传输。右侧为每次解码迭代，四项 37、38、39、37 ms，不能与前面一根条直接相加认为是整个请求时延；整个请求还包括多次迭代和可能的排队。两侧的刻度不同。图中黑色短线未给出明确统计定义，不把它说成置信区间。与 [F10 同场请求级 CDF](experimental-sensitivity.md#caraserve-f10) 对读，可区分服务端阶段时间与请求体验。
+
+**可复用画法：** 分面标清迭代边界与可见加载贡献；0 可见开销不代表没有传输。
+
+</details>

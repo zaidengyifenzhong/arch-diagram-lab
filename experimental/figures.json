@@ -2072,6 +2072,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Whole F18 p11, §7.2 completion-latency CDF, minutes vs probability. Legend green LegoLLM while prose/title use BlockLLM; preserve mismatch as printed. Red reference y=.5; PM per-model provisioning and PS parameter sharing defined in §7.1. Reported median 3.34/3.39/3.87 minutes and P95 reductions 33.5%/23.4% relative to PM/PS as textual statements. No TTFT/TPOT or per-token CDF, no denominator identity for timed-out/dropped requests or causal decomposition."
+    },
+    {
+      "id": "arxiv-2024-caraserve-f10",
+      "source_id": "arxiv-2024-caraserve",
+      "figure": "F10",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2024-caraserve-F10.png",
+      "sha256": "986164e216116a5bd5f5c201047de466ebeedda4f36e770c46245981306a2b3d",
+      "width": 1392,
+      "height": 498,
+      "crop_box_pdf_points": [
+        323,
+        68,
+        555,
+        151
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "CDFs of TTFT, average time per output token for each user, and request latency; seconds vs cumulative probability on separate axes. Llama2-7B single A10, synthetic Poisson 9 req/s, rank 64. Cached is an oracle with unlimited GPU memory. Not pooled token gaps nor joint SLO attainment; timeout/drop treatment unspecified."
+    },
+    {
+      "id": "arxiv-2024-caraserve-f11",
+      "source_id": "arxiv-2024-caraserve",
+      "figure": "F11",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2024-caraserve-F11.png",
+      "sha256": "8343a9df795fbe1c08b41884f9c17ed6d40924f1f36937e5c6bb2674507a12af",
+      "width": 1452,
+      "height": 456,
+      "crop_box_pdf_points": [
+        316,
+        176,
+        558,
+        252
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Prefill iteration visible adapter load (22/21 ms) and total prefill (40/63/64/47 ms); decode iteration (37/38/39/37 ms). CaraServe zero visible load overhead does not imply no adapter transfer. Different horizontal scales; black whiskers lack defined statistic. Iteration times not whole-request latency."
     }
   ],
   "sources": {
@@ -2482,6 +2520,29 @@
       "sha256": "b9cab86925b7766323e924578563d3016e37192822392927337871a2ae2e142e",
       "license_evidence": "Exact version https://arxiv.org/abs/2404.18322v2 explicitly links CC BY 4.0. Figures 17 and 18 p11 and §7.1–7.2 inspected; no separate third-party attribution or figure-specific license restriction. F17 depicts authors’ synthetic workload, not the Twitter trace.",
       "modifications": "Whole Figures 17 and 18 individually cropped at 432 dpi from this exact PDF; original axes, ticks, all series and labels preserved, no redraw, no recoloring, captions and adjacent charts excluded.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2024-caraserve": {
+      "title": "CaraServe: CPU-Assisted and Rank-Aware LoRA Serving for Generative LLM Inference",
+      "authors": [
+        "Suyi Li",
+        "Hanfeng Lu",
+        "Tianyuan Wu",
+        "Minchen Yu",
+        "Qizhen Weng",
+        "Xusheng Chen",
+        "Yizhou Shan",
+        "Binhang Yuan",
+        "Wei Wang"
+      ],
+      "version": "arXiv:2401.11240v1, 20 Jan 2024, 14-page preprint; formal proceedings edition not asserted",
+      "doi": "10.48550/arXiv.2401.11240",
+      "url": "https://arxiv.org/pdf/2401.11240v1",
+      "bytes": 3889069,
+      "sha256": "5104d0a03a5fcb0c600ae6d5670c65dc8802d36e426cedf14f203aac40f2c1a1",
+      "license_evidence": "Exact version https://arxiv.org/abs/2401.11240v1 explicitly links CC BY 4.0. Figures 10 and 11 on p9 and §7.1–7.2 inspected; no separate third-party attribution or figure-specific restriction.",
+      "modifications": "Whole Figures 10 and 11 individually cropped at 432 dpi from the exact PDF, preserving axes, legend, series and labels; original content unchanged, captions and adjacent figures excluded.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

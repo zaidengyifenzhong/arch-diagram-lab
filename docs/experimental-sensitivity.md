@@ -802,3 +802,24 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 横轴为完成一个请求的时延（minutes），纵轴 Probability 是累计比例；PM 是按模型独立部署，PS 是参数共享部署，原图绿色实线图例写 **LegoLLM**，而本版标题和 §7.2 写 **BlockLLM**，这里保留原图标签，不替作者重命名。红色水平线标出累计比例 0.5；固定纵轴读对应分位时延，固定横轴读达到该阈值的累计比例。§7.2 正文称三种方法中 BlockLLM、PM、PS 的中位数分别为 3.34、3.39、3.87 分钟，BlockLLM 的 P95 相比 PM、PS 降低 33.5%、23.4%；这些精确值来自正文而非曲线数字化。不同曲线可能在中心区域接近而尾部差异明显。
 
 **数据 → 画法：** 对同一服务负载的逐请求完成时延，CDF 可在一张图同时比较典型值及尾部；给出时间单位、请求起止事件、有效请求集合、超时及未完成请求处理方式。本图 §7.2 用完成请求时延描述指标，没有分开首 token 延迟（TTFT）及 token 间隔（TPOT/TBT），也未在图中给未完成请求的处理规则，不能当成首 token 或逐 token 时延 CDF。输入到达轨迹见 [F17](experimental-time.md#blockllm-f17)；F17 的序号不等于 F18 的请求时延样本原始顺序。另看 [GNN Stream F8](#gnn-stream-f8)：同样是请求 CDF，却止于模型 embedding 返回，并非 LLM 整段生成。跨系统只比较度量设计，不按曲线位置排名。
+
+<a id="caraserve-f10"></a>
+## 原图卡：首 token、平均每 token 与整请求时延，为什么分别画 CDF？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![CaraServe F10：三面板 CDF，共用四方案图例，横轴分别为首 token、平均每 token、请求总时延（秒）。](../experimental/assets/arxiv-2024-caraserve-F10.png)](../experimental/assets/arxiv-2024-caraserve-F10.png)
+
+**CaraServe F10，物理 p9，arXiv:2401.11240v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#caraserve-f10) · [原文](https://arxiv.org/pdf/2401.11240v1#page=9) · §7.1–7.2。
+
+**数据 → 画法：** 三种时延都有请求级样本时，用共享图例的独立 CDF；横坐标各用自己的刻度，纵轴统一累计比例。
+
+**先问：** 左、中、右的 P95 是同一数值吗？能否用中图读出某个单 token 的尾延迟？
+
+<details><summary>答案与统计边界</summary>
+
+图中三列横轴分别是 TTFT、Time per token、Request latency，单位均为秒但范围不同。纵轴累计比例，虚水平参照刻度含 0.50 和 0.95。固定阈值读纵轴，固定累计比例读横轴。§7.1 定义 Time per token 为每用户平均生成一个输出 token 的时间；因而中图不能视为把所有独立 token 间隔合并后的 CDF，更不是每请求 P99 token 间隔。三种边际 CDF 不能恢复联合 SLO 达标率。§7.2 为 Llama2-7B、单 A10、Poisson 合成流量 9 req/s、rank=64；§7.1 每场运行五分钟，Cached 是假定适配器均已驻留的理想上界，不是同容量可实现策略；正文还说明使用 dummy LoRA 权重，不能据此判断模型质量。图中没有说明超时或未完成请求如何纳入，不自行补全分母。
+
+**可复用画法：** 三面板 CDF 保留各横轴与共同累计比例；平均每 token 不等于逐 token 间隔分布或联合 SLO。
+
+</details>
