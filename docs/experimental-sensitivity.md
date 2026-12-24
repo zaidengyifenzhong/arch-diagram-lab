@@ -823,3 +823,24 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 **可复用画法：** 三面板 CDF 保留各横轴与共同累计比例；平均每 token 不等于逐 token 间隔分布或联合 SLO。
 
 </details>
+
+<a id="coaxial-f6"></a>
+## 原图卡：平均时延更大时，为什么还需要看标准差和 CDF？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![CoaXiaL F6：分组均值及标准差条，另列 Streamcluster 的完整 CDF 和两方案 mean/stdev 表。](../experimental/assets/arxiv-2023-coaxial-F6.png)](../experimental/assets/arxiv-2023-coaxial-F6.png)
+
+**CoaXiaL F6，物理 p9，arXiv:2305.05033v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#coaxial-f6) · [原文](https://arxiv.org/pdf/2305.05033v1#page=9) · §3、§5–6。
+
+**数据 → 画法：** 既有分组平均又有逐次访问样本时，分面显示中心和离散度，再给有解释价值的单个负载经验分布。
+
+**先问：** 右侧 CoaXiaL 的平均时延是 76ns，高于 69ns，能否据此断言性能一定变差？左侧误差条表示置信区间吗？
+
+<details><summary>答案与统计边界</summary>
+
+F6(a) 原图分别比较 STREAM、LIGRA、PARSEC、SPEC 及 ALL；图注明确误差条为时延标准差，不是均值置信区间或重复实验统计。(b) 单独选择 Streamcluster，横轴内存访问时间 ns、纵轴 CDF；表格给 Baseline 69/88ns 和 CoaXiaL 76/76ns（mean/stdev）。两条曲线有交叉，不能称新方案所有分位都更低。§6.2 指出这个负载平均时延略高而性能改善，作者将其联系到较小的离散度及 DRAM bank 排队分布；这不是仅由 CDF 证明的因果效应。§5 为 ChampSim 仿真，不是真机 CXL 测量；主比较为 CoaXiaL-4× 对 DDR 基线。左侧组统计不是右侧单负载分布，误差条也不能恢复 CDF。
+
+**可复用画法：** 明确误差条统计量，代表性 CDF 与组汇总分开；均值不保证分布或性能排序。
+
+</details>

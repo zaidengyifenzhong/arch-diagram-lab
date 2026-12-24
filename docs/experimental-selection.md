@@ -57,6 +57,8 @@
 | 阶段开销、被重叠的加载与解码迭代 | 分面标清迭代边界与可见加载贡献；0 可见开销不代表没有传输。 | [CaraServe F11](experimental-components.md#caraserve-f11) |
 | 多资源同一迭代段的状态量序列 | 分面标清同一观测窗口、worker 身份及各自刻度；步号不是时间，负载差不是等待秒数。 | [Evolving Workloads F4](experimental-time.md#evolving-workloads-f4) |
 | 规模变化的绝对资源代价和同配置相对收益 | 左右分面单独读单位、对数轴与基线；拓扑变更、oracle 条件和拟合范围须明示。 | [Evolving Workloads F5](experimental-cost.md#evolving-workloads-f5) |
+| 可控输入利用率扫描与独立工作负载的指标分解 | 扫描曲线与逐负载分解分面，标明统计量和测量起止边界，利用率不等于排队组成。 | [CoaXiaL F2](experimental-components.md#coaxial-f2) |
+| 分组均值、标准差及单负载逐访问时延分布 | 明确误差条统计量，代表性 CDF 与组汇总分开；均值不保证分布或性能排序。 | [CoaXiaL F6](experimental-sensitivity.md#coaxial-f6) |
 | 有请求到达时间戳和同场服务的完成时延 | 请求序号—到达时间曲线显示负载输入，完成时延 CDF 显示响应分布；完成时延不等于 TTFT 或 token 间隔 | [BlockLLM F17：到达轨迹](experimental-time.md#blockllm-f17) ↔ [F18：LLM 请求完成 CDF](experimental-sensitivity.md#blockllm-f18) |
 | 应用请求在某个时延阈值内的累计比例 | CDF 明确请求起止事件、输入率、采样与超时处理；额外标注关心的分位数 | [GNN Stream F8：端到端请求 CDF](experimental-sensitivity.md#gnn-stream-f8) |
 | 延迟样本在哪些区间集中 | 频数直方图说明 bin 与样本集合；分面刻度不同不能直接按柱高或视觉宽度比较，用 CDF 回答阈值累计比例 | [OpenCXD F11：直方图原图](experimental-sensitivity.md#opencxd-f11) |

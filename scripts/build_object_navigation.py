@@ -39,6 +39,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'asplos-2026-vcxlgen': 'RTL验证、生成与修复工具',
     'taco-2026-looppoint': '模拟器与仿真平台',
     'asplos-2026-pipm': '缓存、地址转换与DRAM系统',
+    'arxiv-2023-coaxial': '缓存、地址转换与DRAM系统',
     'asplos-2026-crest': '分布式协议与协调构件',
     'ics-2025-fused3s': '矩阵与张量计算内核',
     'eurosys-2026-ldc': '文件、存储与缓存软件',

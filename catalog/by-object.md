@@ -53,7 +53,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／4 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-components.md#fused3s-f7) |
 | [EDA工具与电路设计表示](#experimental-object-eda工具与电路设计表示) | 0／0 | 2／4 | HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization · [F5](../docs/experimental-cost.md#hypas-f5) |
 | [机器学习训练与推理系统](#experimental-object-机器学习训练与推理系统) | 0／0 | 5／10 | DeepServe: Serverless Large Language Model Serving at Scale · [F6](../docs/experimental-sensitivity.md#deepserve-f6) |
-| [缓存、地址转换与DRAM系统](#experimental-object-缓存、地址转换与dram系统) | 0／0 | 1／9 | PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory · [F15](../docs/experimental-sensitivity.md#pipm-f15) |
+| [缓存、地址转换与DRAM系统](#experimental-object-缓存、地址转换与dram系统) | 0／0 | 2／11 | PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory · [F15](../docs/experimental-sensitivity.md#pipm-f15) |
 
 ## 全部固定样本与双轨入口
 
@@ -467,6 +467,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
 | **PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory**<br>唯一 ID：`asplos-2026-pipm`<br>16-page ASPLOS 2026 author-published proceedings PDF | [F15](../docs/experimental-sensitivity.md#pipm-f15) · [F16](../docs/experimental-sensitivity.md#pipm-f16) · [F13](../docs/experimental-components.md#pipm-f13) · [F4](../docs/experimental-components.md#pipm-f4) · [F11](../docs/experimental-components.md#pipm-f11) · [F5](../docs/experimental-components.md#pipm-f5) · [F12](../docs/experimental-components.md#pipm-f12) · [F14](../docs/experimental-sensitivity.md#pipm-f14) · [F10](../docs/experimental-sensitivity.md#pipm-f10) | [F1](../gallery/papers/asplos-2026-pipm.md#f1) · [F2](../gallery/papers/asplos-2026-pipm.md#f2) · [F3](../gallery/papers/asplos-2026-pipm.md#f3) · [F6](../gallery/papers/asplos-2026-pipm.md#f6) · [F7](../gallery/papers/asplos-2026-pipm.md#f7) · [F8](../gallery/papers/asplos-2026-pipm.md#f8) · [F9](../gallery/papers/asplos-2026-pipm.md#f9) |
+| **A Case for CXL-Centric Server Processors**<br>唯一 ID：`arxiv-2023-coaxial`<br>arXiv:2305.05033v1, 8 May 2023, 13-page preprint; formal proceedings edition not asserted | [F2](../docs/experimental-components.md#coaxial-f2) · [F6](../docs/experimental-sensitivity.md#coaxial-f6) | 未收录同版机制原图 |
 
 <a id="object-量子纠错解码算法与软件"></a>
 

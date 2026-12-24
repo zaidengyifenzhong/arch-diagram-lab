@@ -2148,6 +2148,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "G=4/8/16, 48/96/144 NPUs corresponding 2P1D/4P1D/5P1D; log aggregate imbalance (tokens) vs relative throughput best within-setting baseline. BR-H oracle, not F4 predicted. Three-point fit cannot establish extrapolation; +13.4 plot vs about +13.3 text. Single replay per cell."
+    },
+    {
+      "id": "arxiv-2023-coaxial-f2",
+      "source_id": "arxiv-2023-coaxial",
+      "figure": "F2",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2023-coaxial-F2.png",
+      "sha256": "963c882c18347b22d981c82be27d074e440be0ba1d21951703d423b09037531d",
+      "width": 3066,
+      "height": 1098,
+      "crop_box_pdf_points": [
+        51,
+        81,
+        562,
+        264
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "DRAMSim random arrivals on DDR5-4800 38.4 GB/s, average/P90 vs utilization. Separate simulated workloads on 12 cores/one DDR5 channel; latency from LLC miss register, service/queue stacked with aligned utilization below. Not direct hardware/CXL measurements or causal utilization-only mapping."
+    },
+    {
+      "id": "arxiv-2023-coaxial-f6",
+      "source_id": "arxiv-2023-coaxial",
+      "figure": "F6",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2023-coaxial-F6.png",
+      "sha256": "d9df8b7aa040d235208d74395361a5dd89d669a32501cf62cefba9b959098dea",
+      "width": 1446,
+      "height": 798,
+      "crop_box_pdf_points": [
+        54,
+        69,
+        295,
+        202
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Average latency and standard deviation by workload group vs Streamcluster CDF and mean/stdev 69/88 ns baseline, 76/76 ns CoaXiaL. Curves cross; error bars explicitly stdev, not confidence intervals. ChampSim simulation of target system; not true CXL hardware measurements."
     }
   ],
   "sources": {
@@ -2601,6 +2639,24 @@
       "sha256": "027e3aec19008cd25030e8ac7809eb3230e25e8a0d37aab84b75cc572135e85c",
       "license_evidence": "Exact version https://arxiv.org/abs/2601.17855v3 explicitly links CC BY 4.0. Figures 4 and 5 p21 and p23 and §6 inspected; §6 credits system study Bu et al. (2026) for the experiments, the figures carry no separate third-party figure attribution or restriction. 30002 proprietary workload trace is not redistributed.",
       "modifications": "Whole Figures 4 and 5 individually cropped at 432 dpi; original axes, legend, series, labels and panel headings preserved, captions excluded; no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2023-coaxial": {
+      "title": "A Case for CXL-Centric Server Processors",
+      "authors": [
+        "Albert Cho",
+        "Anish Saxena",
+        "Moinuddin Qureshi",
+        "Alexandros Daglis"
+      ],
+      "version": "arXiv:2305.05033v1, 8 May 2023, 13-page preprint; formal proceedings edition not asserted",
+      "doi": "10.48550/arXiv.2305.05033",
+      "url": "https://arxiv.org/pdf/2305.05033v1",
+      "bytes": 571634,
+      "sha256": "ab69deac5d9dc42f522c686f87f738a83250954abbf35247947426a869a2c98d",
+      "license_evidence": "Exact version https://arxiv.org/abs/2305.05033v1 explicitly links CC BY 4.0. Figures 2 and 6 and §§3,5,6 inspected; no separate third-party figure attribution or restriction.",
+      "modifications": "Whole Figures 2 and 6 individually cropped at 432 dpi, original axes, series, legends and panel captions preserved; numbered main captions excluded, no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **113 张实验原图（22 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **115 张实验原图（23 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,8 +10,8 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-evolving-workloads-F4.png" alt="Evolving Workloads F4：Random、JSQ、BR-0、BR-H predicted ExactMatch 四面板，各八条 KV workload 随 decode step 变化的轨迹。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/tcad-2025-thermal-F5.png" alt="2D-ThermAl F5：十行样例的初始场、四个中间步、t=100预测与参考及逐像素误差。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2024-caraserve-F10.png" alt="CaraServe F10：三面板 CDF，共用四方案图例，横轴分别为首 token、平均每 token、请求总时延（秒）。" width="240">](experimental-browse.md#browse-sensitivity) |
-| [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2024-caraserve-F11.png" alt="CaraServe F11：四种方案的水平预填充条及解码迭代条，LoRA Load、Prefill、Decode 三色。" width="240">](experimental-browse.md#browse-components) |
+| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2023-coaxial-F6.png" alt="CoaXiaL F6：分组均值及标准差条，另列 Streamcluster 的完整 CDF 和两方案 mean/stdev 表。" width="240">](experimental-browse.md#browse-sensitivity) |
+| [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2023-coaxial-F2.png" alt="CoaXiaL F2：左面板 DDR5 平均与 P90 时延扫描；右面板逐 workload 的服务/排队堆叠延迟和带宽利用率。" width="240">](experimental-browse.md#browse-components) |
 | [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/arxiv-2026-evolving-workloads-F5.png" alt="Evolving Workloads F5：左图对数轴平均不均衡 token；右图相对当组最强基线吞吐优势百分比及拟合线，G=4/8/16。" width="240">](experimental-browse.md#browse-cost) |
 
 ## 完整选读
@@ -20,8 +20,8 @@
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [时间序列](experimental-time.md)：5 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：12 张完整原图。
-- [参数、规模与负载扫描](experimental-sensitivity.md)：43 张完整原图。
-- [分解、消融与内部指标](experimental-components.md)：26 张完整原图。
+- [参数、规模与负载扫描](experimental-sensitivity.md)：44 张完整原图。
+- [分解、消融与内部指标](experimental-components.md)：27 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：27 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -428,6 +428,9 @@
 <a id="caraserve-f10"></a>
 [caraserve-f10](experimental-sensitivity.md#caraserve-f10)
 
+<a id="coaxial-f6"></a>
+[coaxial-f6](experimental-sensitivity.md#coaxial-f6)
+
 <a id="isamore-f11"></a>
 [isamore-f11](experimental-components.md#isamore-f11)
 
@@ -568,6 +571,9 @@
 
 <a id="caraserve-f11"></a>
 [caraserve-f11](experimental-components.md#caraserve-f11)
+
+<a id="coaxial-f2"></a>
+[coaxial-f2](experimental-components.md#coaxial-f2)
 
 <a id="isamore-f10"></a>
 [isamore-f10](experimental-cost.md#isamore-f10)
