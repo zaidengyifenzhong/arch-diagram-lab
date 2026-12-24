@@ -1787,6 +1787,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact versioned arXiv PDF and license confirmed; p9 F6 caption, §5.3.1–5.3.2 p8, §5.4 p9. Six complete 5-by-6 matrices with RPS and all axis labels; no explicit colorbar in original. Positive col/dis JCT ratio minus 1 favors disaggregation; 15 RPS +0.37 and 25 RPS -0.40 at same cell show sign change despite reported broad stability. No particular figure third-party credit or exception. Controlled paired TE tests, not P99, training data or F7 scheduler evaluation. No author code run."
+    },
+    {
+      "id": "atc-2025-deepserve-f4",
+      "source_id": "atc-2025-deepserve",
+      "figure": "F4",
+      "physical_page": 7,
+      "asset": "assets/atc-2025-deepserve-F4.png",
+      "sha256": "b9a4bc447833f2d649a37290036fccbe8e9c3b01137c541d55feced39286f962",
+      "width": 1458,
+      "height": 1356,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        296,
+        296
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact arXiv v3 CC BY 4.0; page 7 four complete plots and caption; §4.5 page 6. Mean versus P90 TTFT and TPOT against separate prefill and decode achieved throughput. Caption says 2P1D but orange legend says 3P1D; preserve discrepancy without correcting allocation. RPS swept 0.2–1.2, 34B TP4, internal trace. No third-party figure credit identified, no claim of measured per-request CDF or reproduced experiment."
     }
   ],
   "sources": {

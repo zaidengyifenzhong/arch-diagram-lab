@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 16 篇、94 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 16 篇、95 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1187,3 +1187,14 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：该 arXiv 版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。核对 p9 F6 图内、图注与 p8 §5.3.1–5.3.2，未发现该图第三方署名或许可例外；无作者背书含义。
 
 修改：完整 F6 按 432 dpi 裁切，保留六个面板、所有 RPS 标题、行列标签、共享轴及格内数字；排除总图注与正文。原图没有数值色条，不自行添加。不重绘、不改色。裁框、尺寸与图片哈希见[清单](figures.json)，PDF 不分发，未运行论文实验。
+
+<a id="deepserve-f4"></a>
+## DeepServe F4：在线服务吞吐与平均／P90 时延
+
+[原文物理 p7](https://arxiv.org/pdf/2501.14417v3#page=7) · [读图与条件边界](../docs/experimental-sensitivity.md#deepserve-f4)
+
+![DeepServe F4：prefill 吞吐对应平均与 P90 TTFT，decode 吞吐对应平均与 P90 TPOT](assets/atc-2025-deepserve-F4.png)
+
+署名：Junhao Hu、Jiang Xu、Zhixia Liu、Yulong He、Yuetao Chen、Hao Xu、Jiang Liu、Jie Meng、Baoquan Zhang、Shining Wan、Gengyuan Dan、Zhiyu Dong、Zhihao Ren、Changhong Liu、Tao Xie、Dayun Lin、Qin Zhang、Yue Yu、Hao Feng、Xusheng Chen、Yizhou Shan。*DeepServe: Serverless Large Language Model Serving at Scale*，USENIX ATC 2025；样本外补充。沿用 [F6 的精确来源与文件哈希](#deepserve-f6)：16 页 [arXiv:2501.14417v3](https://arxiv.org/abs/2501.14417v3)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。核对 F4 图内、图注、§4.5，未发现本图第三方署名或许可例外；无作者背书含义。
+
+修改：432 dpi 完整裁切四个面板，保留原图轴、图例和标题；排除图注、正文和相邻 F5。不改色、不重绘；保留图例与图注对第二种 prefill 配置的记载差异。裁框、尺寸与 PNG 哈希见[清单](figures.json)。PDF 不分发，未运行论文实验。

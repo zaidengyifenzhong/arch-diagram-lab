@@ -701,3 +701,24 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 **数据 → 画法：** 当两个特征交叉影响方案差异，并需比较多个负载强度，适合用逐面板热图＋格内单一指标。若自己画图，统一有明确零点的色阶，写清归一化分母、控制变量和未测格；不能把响应格插值成没有证据的连续决策边界。这张图是控制条件下的 TE 配对实验、为 PD-aware scheduling 提供依据，而非 F7 的调度策略效果，也不是绝对 JCT、P99、SLO 或每 GPU 吞吐。§5.3.2 将多 RPS 热图汇合用于策略，这一步不等同于每个运行条件都最优。
 
 </details>
+
+<a id="deepserve-f4"></a>
+## 原图卡：输入负载相同，横轴却是不同方案达到的吞吐吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DeepServe F4：四面板在线服务吞吐与平均、P90 TTFT/TPOT](../experimental/assets/atc-2025-deepserve-F4.png)](../experimental/assets/atc-2025-deepserve-F4.png)
+
+**F4，物理 p7，arXiv:2501.14417v3，样本外。** [署名与 CC BY 4.0](../experimental/README.md#deepserve-f4) · [原图、图注](https://arxiv.org/pdf/2501.14417v3#page=7) · [§4.5](https://arxiv.org/pdf/2501.14417v3#page=6)。
+
+**先看图：** 为什么蓝色曲线的首 token 延迟在最后一个点突然上升，而左下角蓝色线仍保持平缓？同一横轴数值的上下两个点是不是同一运行？右上角的 90 是什么意思？
+
+<details><summary>展开读法与证据边界</summary>
+
+- 上排画 prefill throughput（tokens/s）与平均 TTFT、P90 TTFT；下排把横轴换成 decode throughput（tokens/s），纵轴换成平均 TPOT、P90 TPOT（均为 ms）。TTFT 是首 token 延迟，TPOT 是每输出 token 时间指标；四幅曲线不是同一纵轴量的重复画法。P90 是第 90 百分位统计量，不是 P99、误差条或完整 CDF。原图未交代 TPOT 分位统计的具体汇总粒度。
+- 图注说明 34B 模型、TP=4，内部 trace 约 2K 输入／200 输出，输入 RPS 由 0.2 到 1.2、步长 0.2。曲线横轴是各方案实际达到的阶段吞吐，不是这六个 RPS 设置。不能用相同横坐标推断同一输入负载，也不能把上下排的末点横轴相加。比较延迟目标下可以达到的吞吐时，应使用相应面板的单位与坐标；不能仅凭均值推断 P90。
+- 蓝色图例 2p_2d 对应预填充／解码分离；绿色 4_pd 为 colocated。橙色图例写 3p_1d，图注却写 two prefill and one decode；此处保留原图与图注差异，不从曲线替作者判定资源配置。右下方橙色延迟急升、右上方蓝色 TTFT 急升都是该内部 trace 下观察到的端点，不能当通用的容量阈值。没有逐请求数据就不能恢复联合 SLO 满足率。
+
+**数据 → 画法：** 需要展示系统在负载扫描下达到的吞吐与时延的取舍时，用吞吐—时延曲线；阶段和统计量分面，使用一致方案图例并明确各轴。若要比较同一输入负载下性能，另保留 RPS 横轴或明确标每个点的输入 RPS；若要查询任意时延阈值内的请求比例，应另画经验 CDF（[OpenCXD F6](experimental-sensitivity.md#opencxd-f6) 是器件 I/O 例子，非应用请求）。F4 与[请求特征热图 F6](experimental-sensitivity.md#deepserve-f6) 回答不同问题，不能把 F4 的吞吐端点当成 F6 的格内比较。
+
+</details>
