@@ -53,6 +53,7 @@
   "原图卡完整基线跑不完时理论缩减不等于实际加速": "docs/experimental-validation.md#原图卡完整基线跑不完时理论缩减不等于实际加速",
   "thermal-f5": "docs/experimental-validation.md#thermal-f5",
   "thermal-f6": "docs/experimental-validation.md#thermal-f6",
+  "straw-f2": "docs/experimental-validation.md#straw-f2",
   "pipm-f15": "docs/experimental-sensitivity.md#pipm-f15",
   "原图卡同一负载的三档带宽": "docs/experimental-sensitivity.md#原图卡同一负载的三档带宽",
   "pipm-evidence-boundary": "docs/experimental-sensitivity.md#pipm-evidence-boundary",

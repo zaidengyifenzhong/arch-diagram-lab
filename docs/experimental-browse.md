@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **121 张实验原图（26 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **122 张实验原图（27 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -40,6 +40,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **同一批字线在两种访问模式下受扰程度不同，怎样保留位置与阈值？**<br>[<img src="../experimental/assets/arxiv-2025-straw-F2.png" alt="STRAW F2：48 个代表性字线的 RBER 三面板与 ECC 纠错上限。" width="260">](../experimental/assets/arxiv-2025-straw-F2.png)<br>[读法](experimental-validation.md#straw-f2) · [署名](../experimental/README.md#straw-f2) | 真机设备表征为建模提供依据；按字线位置对齐横条与纠错阈值，区分同读取次数和阈值快照。 |
 | **热场预测：如何并排展示时序、参考场和空间误差？**<br>[<img src="../experimental/assets/tcad-2025-thermal-F5.png" alt="2D-ThermAl F5：十行样例的初始场、四个中间步、t=100预测与参考及逐像素误差。" width="260">](../experimental/assets/tcad-2025-thermal-F5.png)<br>[读法](experimental-validation.md#thermal-f5) · [署名](../experimental/README.md#thermal-f5) | **温度范围改变时，预测与参考的误差对照如何保持语义？**<br>[<img src="../experimental/assets/tcad-2025-thermal-F6.png" alt="2D-ThermAl F6：八列样例的初始热场、预测、参考、空间误差四行。" width="260">](../experimental/assets/tcad-2025-thermal-F6.png)<br>[读法](experimental-validation.md#thermal-f6) · [署名](../experimental/README.md#thermal-f6) |
 | **完整基线跑不完，理论缩减能当实际加速吗？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F10.png" alt="LoopPoint F10：两种采样方法在ref输入下的理论加速" width="260">](../experimental/assets/taco-2026-looppoint-F10.png)<br>[读法](experimental-validation.md#looppoint-f10) · [署名](../experimental/README.md#looppoint-f10) | 方法与执行假设分层；说明完整运行验证缺失与不适用条件。 |
 | **目标用几核，与模拟任务怎么并行是同一件事吗？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F7.png" alt="LoopPoint F7：8/16核与串行/并行双层图例，对数加速比" width="260">](../experimental/assets/taco-2026-looppoint-F7.png)<br>[读法](experimental-validation.md#looppoint-f7) · [署名](../experimental/README.md#looppoint-f7) | 双层图例分开目标配置与代表区间执行方式；各自完整仿真作分母。 |

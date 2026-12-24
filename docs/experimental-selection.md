@@ -26,6 +26,7 @@
 | 命中事件与等待周期是否讲同一件事 | 分开计数与时间分母，不把基线归一化损失当自身占比 | [PIPM F11 命中率](experimental-components.md#pipm-f11) ↔ [F12 停顿周期](experimental-components.md#pipm-f12) |
 | 总体事件比例与事件内部原因比例 | 分面明确总体与条件分母，不拼成百分比堆叠 | [CREST F3：中止率与假冲突占比](experimental-components.md#crest-f3) |
 | 同一批负载的预测值与参照值 | 哪些负载偏离？按同一负载配对；不同量纲分面 | [LoopPoint F5：配对误差](experimental-validation.md#looppoint-f5) · [F8：百分比与 MPKI 差](experimental-validation.md#looppoint-f8) |
+| 设备可靠性随物理位置与访问模式改变 | 位置对齐的横条分面，统一纠错阈值；同累计读取次数与触阈值快照分开，缺数值刻度则不估绝对误码率。 | [STRAW F2](experimental-validation.md#straw-f2) |
 | 实测值与预测值逐点配对 | 横轴实测、纵轴预测；相同单位与对数刻度，区分等值线、固定相对误差线和置信区间 | [OSplit v1 F3：iteration 时长配对散点](experimental-sources.md#osplit-paired-validation)（仅原文链接，未收录原图） |
 | 两种验证环境，或误差与成本两组数 | 参考是谁、代价算什么？保留不同指标与计时边界 | [LoopPoint F12：模拟／硬件 ROI 验证](experimental-validation.md#looppoint-f12) · [F11：误差与模拟工作量](experimental-validation.md#looppoint-f11) |
 | 性能与面积合成一个相对指标 | 轴名写出除法及参考对象，保留超出轴顶的数值；需要解释收益来源时回看性能和面积各项 | [Assassyn F12：面积归一性能](experimental-cost.md#assassyn-f12) |
