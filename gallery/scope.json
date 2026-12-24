@@ -284,7 +284,9 @@
     "arxiv-2025-straw-F7-7abe8de6272737a8",
     "arxiv-2022-optical-sensing-F1-b-1934a9c78409b861",
     "arxiv-2022-photofourier-F4-7877d1c706bd1c98",
-    "arxiv-2022-photofourier-F5-64fd701e9a3a7f3f"
+    "arxiv-2022-photofourier-F5-64fd701e9a3a7f3f",
+    "arxiv-2022-photofourier-F3-b816479466bddbc1",
+    "arxiv-2022-photofourier-F9-e03e81df59290c15"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -324,8 +326,8 @@
   ],
   "coverage": {
     "papers": 69,
-    "entries": 284,
-    "original_figure_entries": 281,
+    "entries": 286,
+    "original_figure_entries": 283,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -606,8 +608,10 @@
       "paper_id": "arxiv-2022-photofourier",
       "fixed_100_sample": false,
       "figure_numbers": [
+        3,
         4,
-        5
+        5,
+        9
       ]
     }
   ]

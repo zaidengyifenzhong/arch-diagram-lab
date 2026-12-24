@@ -874,6 +874,13 @@ F1(b) 为光学编码器及数字后端的机制示意；以 40×40 等效输入
 
 **先看图：** F4 两段链路和 F5 两个芯粒是一回事吗？625 MHz 与 10 GHz 两种标注能直接当作整机实测频率吗？
 
+
+### F3 · 二维卷积到一维行切片的有效区与边界错误
+
+[![PhotoFourier F3：5×5 输入、3×3 核，经行展开与零填充映射到 20 元素的一维卷积，并标出无效输出。](../gallery/assets/arxiv-2022-photofourier-F3-b816479466bddbc1.png)](../gallery/papers/arxiv-2022-photofourier.md#f3)
+
+*样本外原图 · arXiv:2211.05276v1，物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2022-photofourier.md#f3) · [原文页](https://arxiv.org/pdf/2211.05276v1#page=4)*
+
 ### F4 · 光子计算单元的两段流水与 Sample & Hold 边界
 
 [![PhotoFourier F4：MRR、Lens、PD 两组计算链，中间 S/H 缓冲。](../gallery/assets/arxiv-2022-photofourier-F4-7877d1c706bd1c98.png)](../gallery/papers/arxiv-2022-photofourier.md#f4)
@@ -886,7 +893,18 @@ F1(b) 为光学编码器及数字后端的机制示意；以 40×40 等效输入
 
 *样本外原图 · arXiv:2211.05276v1，物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2022-photofourier.md#f5) · [原文页](https://arxiv.org/pdf/2211.05276v1#page=7)*
 
+
+### F9 · 激活 SRAM 连续通道、跨频域缓冲与输出映射
+
+[![PhotoFourier F9：IT2 的输入通道连续读取至 Data Buffer，各 PFCU 分别处理 filter，输出通道积累后写回 SRAM。](../gallery/assets/arxiv-2022-photofourier-F9-e03e81df59290c15.png)](../gallery/papers/arxiv-2022-photofourier.md#f9)
+
+*样本外原图 · arXiv:2211.05276v1，物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2022-photofourier.md#f9) · [原文页](https://arxiv.org/pdf/2211.05276v1#page=9)*
+
 <details><summary>答案与可复用画法</summary>
+
+输入五行以五色表示行身份，(b) 在一维容量 20 下仅展开前四行，15×1 卷积核由每行三个权重加两个零得到。(c) 对照二维滑窗，(d) 一维核移位至第三输出行时超出当前 tile；(e) 红框标明跨行时二维零填充和一维卷积得到不同结果，(f) 标出该 tile 输出可保留和无效的段。颜色是行来源而非值大小，红色不是测得的误差率；格数只对应这个小算例，不是硬件并行度或存储器规格。
+
+**画法：** 同时画正常算子与受容量限制的变换，保留元素标识与无效区；避免用普通流水箭头把数据线性化误画成物理连线。
 
 两组 MRR（微环谐振器）、Lens、PD（光探测器）之间插入 S/H（采样保持）；§IV-A 指它缓冲 Fourier 平面上的 PD 输出以重叠两段计算。图上 Input 2、Input 1 标示示意，在未提供周期刻度时不能直接读出流水延迟；“同时处理两个 convolution/吞吐翻倍”是设计分析，不是该图所测的吞吐。
 
@@ -895,6 +913,12 @@ F1(b) 为光学编码器及数字后端的机制示意；以 40×40 等效输入
 (a) 一块 CMOS processing tile 的权重生成与输出处理，625 MHz SRAM 与 10 GHz DAC 经 Data Buffer 衔接；(b) PhotoFourier-CG 的 CMOS 激活 SRAM、8 个 Tile/WS 和光子芯粒的 8 PFCU，红色分发路径是共享 activation MRR 到各 PFCU 的连接，非实测数据流速；(c) PFCU 内部 MRR/PD 按每组 32 器件示意，DAC/ADC 接 CMOS；§V-A 说明 CG 是 2.5D 双芯粒设想，NG 则使用更先进集成技术，两者不可混作同一实物或已测频率。虚线是局部展开，不能计为额外通信链路。
 
 **画法：** 总览画芯粒连接，微观展开区分器件阵列和转换电路；不同频域显式标出缓冲。流水图并非物理芯片剖面，也非时钟测量。
+
+§V-F.2 以 tile 2、16 输入通道为例：同一 tile 的通道在 Activation SRAM 连续存放，一次慢时钟读入 Data Buffer，快域每周期取一个通道广播，作者描述 16 个 filter 并行、组内光探测器积累、跨组 CMOS 积累。右图 OT2OC1 至 OT2OC16 写回相应位置；图中颜色区分通道示例，箭头说明数据依赖，不是实际波形或存储地址数值。原图(a) PFCU16 下标 F3，而(b) 是 F16；正文明确每 PFCU 独立 filter，保留此标签冲突不擅改。F9 的 16 路例子与 F5 的 CG 8 路布局并非同一配置。
+
+**画法：** 在硬件结构图之后另画逻辑连续性、缓冲、广播、累加和写回；若要证明重叠与每周期吞吐，另添带刻度的时间图。
+
+对读 [F6 单元基线功耗](experimental-components.md#photofourier-f6)、[F12 版本功耗](experimental-components.md#photofourier-f12) 与 [F13 跨论文比较](experimental-cost.md#photofourier-f13)，模型结果不等于物理实现验证。
 
 </details>
 
