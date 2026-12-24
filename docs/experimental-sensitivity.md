@@ -772,6 +772,8 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 
 [![GNN Stream F8：端到端请求时延 CDF 与三个分位数](../experimental/assets/grades-nda-2025-gnn-stream-F8.png)](../experimental/assets/grades-nda-2025-gnn-stream-F8.png)
 
+[先定位 F3 推理管线与测量起止边界](design-systems.md#gnn-stream-pipeline)。
+
 **F8，物理 p8（含封面），GRADES-NDA 2025，样本外。** [署名与 CC BY 4.0](../experimental/README.md#gnn-stream-f8) · [原图、图注与 §5.4](https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf#page=8) · [配置 p7](https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf#page=7)。
 
 **先看图：** 374.0 ms、519.8 ms、571.2 ms 分别对应哪三条虚线？如果服务目标是 500 ms，应该沿哪个方向读图？这个 CDF 可以回答有多少已经发送的请求失败了吗？

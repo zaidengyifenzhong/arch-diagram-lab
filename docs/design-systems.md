@@ -574,3 +574,24 @@ F1 由 Tile→Compute chiplet→Chip Package→Node→Cluster 五层展开。Til
 </details>
 
 [返回硬件与工具缩略入口](design-browse.md#browse-hardware-tool)
+
+<a id="gnn-stream-pipeline"></a>
+## 61. GNN Stream：怎样把递归图计算展开为无环流式推理？
+
+[![GNN Stream F3：两跳邻居采样、特征检索、子图组装、异步模型推理及 Kafka 输出。](../gallery/assets/grades-nda-2025-gnn-stream-F3-e2ef3edac867247f.png)](../gallery/papers/grades-nda-2025-gnn-stream.md#f3)
+
+*样本外原图 · GRADES-NDA 2025 F3，含封面物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/grades-nda-2025-gnn-stream.md#f3) · [原文页](https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf#page=6)*
+
+**先看图：** 三个 RocksDB 框是否表示三台独立机器？一条请求经过两个采样框，能否直接判断第二跳耗时？模型返回以后还有什么步骤？
+
+<details><summary>答案与可复用画法</summary>
+
+F3 从带时间戳的目标节点 ID 出发，依次画 FirstHop Sampling、SecondHop Sampling、Feature Retrieval、Subgraph Constructor、异步 TorchServe 推理与 Kafka Sink；邻居采样和特征检索下方分别画 RocksDB 状态。§4 说明将递归的两跳遍历展开为两个无环算子，并通过重分键读取不同节点的状态；各阶段初始化时复制所需状态，DataLoader 预置图状态，Inference job 从 savepoint 恢复。组装子图由事件时间 watermark 与 timer 决定；JSON 传给 GraphSAGE，返回目标节点 embedding 后才发布到 Kafka。图中的箭头是数据／调用依赖，未给出各阶段耗时、状态容量或并发度，不能据框宽判断瓶颈。
+
+**画法：** 一条主线画请求携带的数据对象，阶段上方用小例子说明输出表示，阶段下方画本阶段可访问的持久状态；请求／响应对与主线区分，输出边界单独设框。F3 并没有在图中画 DataLoader 的独立工作流或 watermark 的触发细节，若论文贡献是完整性机制，就需要另图展开条件与事件。不把相似的三个状态框读成三台物理服务器。
+
+对读 [F6 邻域配置箱线图](experimental-sensitivity.md#gnn-stream-f6) 与 [F8 端到端时延 CDF](experimental-sensitivity.md#gnn-stream-f8)：F8 测量从 ID 进入 Flink 到模型 embedding 返回，**不包括图末 Kafka sink 的发布／消费**；F3 只能定位逻辑路径，不能拆解 F8 的时延或单独证明哪一阶段瓶颈。F6 与 F8 的输入率不同。
+
+</details>
+
+[返回流水线缩略入口](design-browse.md#browse-flow)

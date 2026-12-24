@@ -5811,6 +5811,28 @@
       "attribution": "Marcelo Orenes-Vera, Esin Tureci, Margaret Martonosi, David Wentzlaff. MuchiSim: A Simulation Framework for Design Exploration of Multi-Chip Manycore Systems. ISPASS 2024; DOI: https://doi.org/10.1109/ISPASS61541.2024.00015. Version: arXiv:2312.10244v2, 22 April 2024, 13-page author version headed ISPASS 2024; publisher binary equivalence not asserted. Source: https://arxiv.org/pdf/2312.10244v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact versioned arXiv PDF at 432 dpi; all five hierarchy labels, boundaries and arrows retained; caption excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "MuchiSim F1：Tile 内部、计算芯粒、封装、节点与集群五层目标硬件抽象。",
       "source_note": "F1 由 Tile→Compute chiplet→Chip Package→Node→Cluster 五层展开。Tile 包括一个或多个 PU、TSU、路由器 R 和私有本地存储 PLM，任务队列映射至 PLM；计算芯粒内部是 X×Y tile 网格，PHY 位于边缘；芯粒形成封装，DRAM 芯粒是可选配置，并非每个 tile 都附有 DRAM。封装进入节点 PCB，再由节点组成集群。虚线表示跨层局部对应与层次嵌套，实线箭头表示概念性的互连，图中省略号、框尺寸和示例芯粒数不能当固定硬件配置或实际物理尺寸。§III-A 说明 PLM 可作为 cache 或 scratchpad、NoC 及链路可配置。图是被模拟对象 DUT，不画宿主线程、软件调用、模拟算法或周期。"
+    },
+    {
+      "id": "grades-nda-2025-gnn-stream-F3-e2ef3edac867247f",
+      "asset": "assets/grades-nda-2025-gnn-stream-F3-e2ef3edac867247f.png",
+      "paper_id": "grades-nda-2025-gnn-stream",
+      "paper_short": "GNN Stream · GRADES-NDA 2025 · 样本外补充",
+      "paper_title": "Bridging GNN Inference and Dataflow Stream Processing: Challenges and Opportunities",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "流式 GNN 推理软件数据流与分阶段状态图",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 2880,
+      "height": 756,
+      "source_url": "https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf",
+      "source_page_url": "https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf#page=6",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from the exact proceedings PDF at 432 dpi; original labels, arrows, icons and data examples retained; numbered caption excluded; no redrawing or recoloring.",
+      "attribution": "Naima Abrar Shami, Vasiliki Kalavri. Bridging GNN Inference and Dataflow Stream Processing: Challenges and Opportunities. GRADES-NDA 2025 (SIGMOD/PODS workshop); DOI: https://doi.org/10.1145/3735546.3735856. Version: GRADES-NDA 2025 proceedings PDF hosted by the author at Boston University; 11 physical pages including ACM cover dated 7 January 2026, publication 22 June 2025; exact bytes identified by SHA-256. Copyright 2025 the owner/authors. Source: https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from the exact proceedings PDF at 432 dpi; original labels, arrows, icons and data examples retained; numbered caption excluded; no redrawing or recoloring. No endorsement implied; trademarks retain their respective owners.",
+      "alt_text": "GNN Stream F3：两跳邻居采样、特征检索、子图组装、异步模型推理及 Kafka 输出。",
+      "source_note": "F3 从带时间戳的目标节点 ID 出发，依次画 FirstHop Sampling、SecondHop Sampling、Feature Retrieval、Subgraph Constructor、异步 TorchServe 推理与 Kafka Sink；邻居采样和特征检索下方分别画 RocksDB 状态。§4 说明将递归的两跳遍历展开为两个无环算子，并通过重分键读取不同节点的状态；各阶段初始化时复制所需状态，DataLoader 预置图状态，Inference job 从 savepoint 恢复。组装子图由事件时间 watermark 与 timer 决定；JSON 传给 GraphSAGE，返回目标节点 embedding 后才发布到 Kafka。图中的箭头是数据／调用依赖，未给出各阶段耗时、状态容量或并发度，不能据框宽判断瓶颈。"
     }
   ],
   "paper_objects": [
@@ -6098,6 +6120,11 @@
       "paper_id": "ispass-2024-muchisim",
       "object_group": "模拟器与仿真平台",
       "specific_object": "多芯粒多核系统的层级硬件与网络模拟（样本外）"
+    },
+    {
+      "paper_id": "grades-nda-2025-gnn-stream",
+      "object_group": "机器学习训练与推理系统",
+      "specific_object": "图神经网络流式推理的邻居检索、状态与服务（样本外）"
     }
   ],
   "reading_guides": [
@@ -8504,7 +8531,24 @@
           "url": "https://arxiv.org/pdf/2312.10244v2#page=4"
         }
       ]
+    },
+    {
+      "paper_id": "grades-nda-2025-gnn-stream",
+      "primary_object": "机器学习训练与推理系统",
+      "specific_object": "图神经网络流式推理的邻居检索、状态与服务（样本外）",
+      "conditional_design_advice": "将递归依赖展为显式阶段；区别本地状态读、阶段间数据、异步模型调用及输出边界。",
+      "this_paper_figure_sequence": "F3（物理p6）流式推理管线 → F6/F8（物理p8，实验轨）邻域配置箱线图与端到端请求时延CDF。",
+      "source_ambiguity_or_scope": "GRADES-NDA 2025 proceedings PDF hosted by the author at Boston University; 11 physical pages including ACM cover dated 7 January 2026, publication 22 June 2025; exact bytes identified by SHA-256；样本外；架构图不独立证明实验时间边界或阶段耗时。",
+      "source_examples": [
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf#page=6"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录57篇论文的262个非实验图示条目（260个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim 共18篇／79张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录58篇论文的263个非实验图示条目（261个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream 共19篇／80张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

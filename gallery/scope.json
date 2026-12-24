@@ -262,7 +262,8 @@
     "mascots-2025-opencxd-F7-506556b845b48fec",
     "atc-2025-deepserve-F1-dc4a65a36530d511",
     "atc-2025-deepserve-F2-78608d6c9114bdb4",
-    "ispass-2024-muchisim-F1-94156231bf1be12c"
+    "ispass-2024-muchisim-F1-94156231bf1be12c",
+    "grades-nda-2025-gnn-stream-F3-e2ef3edac867247f"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -293,9 +294,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 57,
-    "entries": 262,
-    "original_figure_entries": 260,
+    "papers": 58,
+    "entries": 263,
+    "original_figure_entries": 261,
     "mechanism_subregions": 2
   },
   "supplemental_papers": [
@@ -484,6 +485,13 @@
       "fixed_100_sample": false,
       "figure_numbers": [
         1
+      ]
+    },
+    {
+      "paper_id": "grades-nda-2025-gnn-stream",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        3
       ]
     }
   ]

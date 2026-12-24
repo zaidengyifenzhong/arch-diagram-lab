@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录57篇论文的262个非实验图示条目（260个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim 共18篇／79张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录58篇论文的263个非实验图示条目（261个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream 共19篇／80张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -6692,6 +6692,42 @@
       ],
       "dpi": 432,
       "review_note": "Fig. 1 p4 and caption, §III-A p3–4; full five-level diagram inspected. No figure-specific third-party credit or license exception; no fabricated physical geometry or actual configuration. Nonexperimental parameterized DUT hierarchy."
+    },
+    {
+      "id": "grades-nda-2025-gnn-stream-F3-e2ef3edac867247f",
+      "asset": "assets/grades-nda-2025-gnn-stream-F3-e2ef3edac867247f.png",
+      "paper_id": "grades-nda-2025-gnn-stream",
+      "paper_short": "GNN Stream · GRADES-NDA 2025 · 样本外补充",
+      "paper_title": "Bridging GNN Inference and Dataflow Stream Processing: Challenges and Opportunities",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "流式 GNN 推理软件数据流与分阶段状态图",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 2880,
+      "height": 756,
+      "source_url": "https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf",
+      "source_page_url": "https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf#page=6",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from the exact proceedings PDF at 432 dpi; original labels, arrows, icons and data examples retained; numbered caption excluded; no redrawing or recoloring.",
+      "attribution": "Naima Abrar Shami, Vasiliki Kalavri. Bridging GNN Inference and Dataflow Stream Processing: Challenges and Opportunities. GRADES-NDA 2025 (SIGMOD/PODS workshop); DOI: https://doi.org/10.1145/3735546.3735856. Version: GRADES-NDA 2025 proceedings PDF hosted by the author at Boston University; 11 physical pages including ACM cover dated 7 January 2026, publication 22 June 2025; exact bytes identified by SHA-256. Copyright 2025 the owner/authors. Source: https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from the exact proceedings PDF at 432 dpi; original labels, arrows, icons and data examples retained; numbered caption excluded; no redrawing or recoloring. No endorsement implied; trademarks retain their respective owners.",
+      "alt_text": "GNN Stream F3：两跳邻居采样、特征检索、子图组装、异步模型推理及 Kafka 输出。",
+      "source_note": "F3 从带时间戳的目标节点 ID 出发，依次画 FirstHop Sampling、SecondHop Sampling、Feature Retrieval、Subgraph Constructor、异步 TorchServe 推理与 Kafka Sink；邻居采样和特征检索下方分别画 RocksDB 状态。§4 说明将递归的两跳遍历展开为两个无环算子，并通过重分键读取不同节点的状态；各阶段初始化时复制所需状态，DataLoader 预置图状态，Inference job 从 savepoint 恢复。组装子图由事件时间 watermark 与 timer 决定；JSON 传给 GraphSAGE，返回目标节点 embedding 后才发布到 Kafka。图中的箭头是数据／调用依赖，未给出各阶段耗时、状态容量或并发度，不能据框宽判断瓶颈。",
+      "sha256": "e2ef3edac867247fd2b98b7ddfd943f12c594c662ec5a3754c6e2c47e9b71fed",
+      "source_pdf_sha256": "60e13044f66a00ec2c20533a742c632e1038c6988ef8d5d1f92ec5cc0274c047",
+      "license_evidence_url": "https://cs-people.bu.edu/vkalavri/assets/pdf/grades-nda25.pdf#page=2",
+      "size_bytes": 257308,
+      "git_blob_sha": "74a9fe40547aee32fc441562bc31c2edd8d4d4d5",
+      "source_version": "GRADES-NDA 2025 proceedings PDF hosted by the author at Boston University; 11 physical pages including ACM cover dated 7 January 2026, publication 22 June 2025; exact bytes identified by SHA-256",
+      "crop_box_pdf_points": [
+        66,
+        84,
+        546,
+        210
+      ],
+      "dpi": 432,
+      "review_note": "Exact author-hosted proceedings PDF p2 explicitly CC BY 4.0; Fig.3 physical p6 caption and §4 p5–6 checked; no separate figure credit or exception shown. Complete original diagram; no quantitative results. TorchServe and Kafka marks identify components, not endorsement."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."

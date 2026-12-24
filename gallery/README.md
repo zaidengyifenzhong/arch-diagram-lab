@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**57篇 / 262个非实验图示条目（260个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**58篇 / 263个非实验图示条目（261个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -340,3 +340,7 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 模拟器与仿真平台 · 多芯粒多核系统的层级硬件与网络模拟（样本外） · 1张
 
 [![MuchiSim F1：Tile 内部、计算芯粒、封装、节点与集群五层目标硬件抽象。](assets/ispass-2024-muchisim-F1-94156231bf1be12c.png)](papers/ispass-2024-muchisim.md#f1) · [F2 空间活动热图（实验轨）](../docs/experimental-sensitivity.md#muchisim-f2)
+
+## [GNN Stream · GRADES-NDA 2025 · 样本外补充](papers/grades-nda-2025-gnn-stream.md)
+
+[![GNN Stream F3：两跳邻居采样、特征检索、子图组装、异步模型推理及 Kafka 输出。](assets/grades-nda-2025-gnn-stream-F3-e2ef3edac867247f.png)](papers/grades-nda-2025-gnn-stream.md#f3) · [F6 箱线图](../docs/experimental-sensitivity.md#gnn-stream-f6) · [F8 CDF](../docs/experimental-sensitivity.md#gnn-stream-f8)（实验轨）
