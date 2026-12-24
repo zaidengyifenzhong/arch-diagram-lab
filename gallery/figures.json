@@ -5987,6 +5987,50 @@
       "attribution": "Suyi Li, Hanfeng Lu, Tianyuan Wu, Minchen Yu, Qizhen Weng, Xusheng Chen, Yizhou Shan, Binhang Yuan, Wei Wang. CaraServe: CPU-Assisted and Rank-Aware LoRA Serving for Generative LLM Inference. Version: arXiv:2401.11240v1, 20 Jan 2024, 14-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2401.11240. Source: https://arxiv.org/pdf/2401.11240v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from the exact arXiv v1 PDF at 432 dpi; original labels, boundaries, arrows and legend retained; numbered caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "CaraServe F8：Native 和 CaraServe 的 CPU/GPU 泳道、CUDA kernel、MemCpy、Signal 与同步等待块。",
       "source_note": "F8 CPU 泳道是基础模型进程发起操作，GPU 泳道是执行顺序；Native F1 产生 x 后通过 F2 拷贝到 host，显式同步等待结束才发信号 F3 并发起 F4。CaraServe 把异步复制和信号接合为 F2′/F3′，按 §4.2 设备队列 FIFO 保留数据依赖，而非取消正确性约束。图注和脚注明确省略 CPU LoRA 的 xAB 计算。红斜纹 Time Saved 是示意，不含数值尺度，不可用框宽估算总请求时延；看 F11 的可见加载开销，但不能把 F8 的局部省时量等同 F11 的差值。"
+    },
+    {
+      "id": "arxiv-2026-evolving-workloads-F2-7b07b04fddc03783",
+      "asset": "assets/arxiv-2026-evolving-workloads-F2-7b07b04fddc03783.png",
+      "paper_id": "arxiv-2026-evolving-workloads",
+      "paper_short": "Evolving Workloads · arXiv v3 · 样本外补充",
+      "paper_title": "Load Balancing with Evolving Workloads in Large-Scale Language Model Serving",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "同步解码组总览及屏障等待示意",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 2580,
+      "height": 1794,
+      "source_url": "https://arxiv.org/pdf/2601.17855v3",
+      "source_page_url": "https://arxiv.org/pdf/2601.17855v3#page=6",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from the exact arXiv v3 PDF at 432 dpi; original labels, boundaries, arrows, illustrative numbers and legend retained; numbered caption excluded; no redraw or recoloring.",
+      "attribution": "Zixi Chen, Tianci Bu, Chendong Song, Xin Lu, Yinyu Ye, Zijie Zhou. Load Balancing with Evolving Workloads in Large-Scale Language Model Serving. Version: arXiv:2601.17855v3, 17 Oct 2026, 54-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2601.17855. Source: https://arxiv.org/pdf/2601.17855v3. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from the exact arXiv v3 PDF at 432 dpi; original labels, boundaries, arrows, illustrative numbers and legend retained; numbered caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Evolving Workloads F2：Prefill、Router、三个 decode worker 和同一 decode step 内按 KV token 负载绘制的屏障等待。",
+      "source_note": "上半部以 Prefill 建好 KV cache 后交给 Router，按请求分到 A/B/C 三个 decode worker；下半部同一 decode step 中每个 worker 都有两个请求，但图示请求负载总和为 2,000、4,500、3,000 KV token。灰色斜纹为等待最大负载 worker 的示意。图例明确 Width ∝ KV load，数值是示意的 token 计数，不是测量的毫秒、缓存字节或带宽。§2.1–2.2 讨论共享模型组件造成同步的一组 worker，每个 worker 可是一或多个设备，不是三块物理 GPU 的拓扑；模型假定请求接纳后固定在该 worker 直到完成。"
+    },
+    {
+      "id": "arxiv-2026-evolving-workloads-F3-5dfb20360689aa95",
+      "asset": "assets/arxiv-2026-evolving-workloads-F3-5dfb20360689aa95.png",
+      "paper_id": "arxiv-2026-evolving-workloads",
+      "paper_short": "Evolving Workloads · arXiv v3 · 样本外补充",
+      "paper_title": "Load Balancing with Evolving Workloads in Large-Scale Language Model Serving",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "一次解码迭代前后的请求缓存状态变化",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 2892,
+      "height": 930,
+      "source_url": "https://arxiv.org/pdf/2601.17855v3",
+      "source_page_url": "https://arxiv.org/pdf/2601.17855v3#page=7",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from the exact arXiv v3 PDF at 432 dpi; original labels, boundaries, arrows, illustrative numbers and legend retained; numbered caption excluded; no redraw or recoloring.",
+      "attribution": "Zixi Chen, Tianci Bu, Chendong Song, Xin Lu, Yinyu Ye, Zijie Zhou. Load Balancing with Evolving Workloads in Large-Scale Language Model Serving. Version: arXiv:2601.17855v3, 17 Oct 2026, 54-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2601.17855. Source: https://arxiv.org/pdf/2601.17855v3. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from the exact arXiv v3 PDF at 432 dpi; original labels, boundaries, arrows, illustrative numbers and legend retained; numbered caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Evolving Workloads F3：k 接纳后与 k+1 接纳前四个 worker 的请求段、Load 和 Count 两列。",
+      "source_note": "左为迭代 k 接纳后，右为 k+1 接纳前，R2/R4 完成并释放，其他请求负载各加 1；A/B/C/D 的 Load 从 (7,7,9,8) 变为 (5,6,12,11)，Count 从 (2,2,3,3) 到 (1,1,3,3)。图中既没有新接纳也没有迁移；段宽表示请求工作量。左右相同颜色与 ID 可追踪存活状态。按正文的 I(k)=G×max Lg−ΣLg，左状态的示意聚合差额为 5，右状态为 14，但右侧还未接纳新请求，不能当作下一轮接纳后的 I(k+1)；这不是实验轨迹或时间尺度。"
     }
   ],
   "paper_objects": [
@@ -6294,6 +6338,11 @@
       "paper_id": "arxiv-2024-caraserve",
       "object_group": "机器学习训练与推理系统",
       "specific_object": "多租户 LoRA 在线服务中的 CPU/GPU 协作、调度与异步调用（样本外）"
+    },
+    {
+      "paper_id": "arxiv-2026-evolving-workloads",
+      "object_group": "机器学习训练与推理系统",
+      "specific_object": "同步解码组的请求接纳、路由与 KV 负载演化（样本外）"
     }
   ],
   "reading_guides": [
@@ -8796,7 +8845,31 @@
           "url": "https://arxiv.org/pdf/2401.11240v1#page=6"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-evolving-workloads",
+      "primary_object": "机器学习训练与推理系统",
+      "specific_object": "同步解码组的请求接纳、路由与 KV 负载演化（样本外）",
+      "conditional_design_advice": "系统角色与同步约束先画，再用一次迭代的前后状态解释负载为何变化；实验图另呈现真实序列与规模。",
+      "this_paper_figure_sequence": "F2（物理p6）同步组与屏障 → F3（物理p7）接纳前后缓存状态 → F4（物理p21，实验轨）负载序列 → F5（物理p23，实验轨）规模扫描。",
+      "source_ambiguity_or_scope": "arXiv:2601.17855v3, 17 Oct 2026, 54-page preprint; formal proceedings edition not asserted；样本外；F2/F3 为示意数字和状态，不是测量图。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://arxiv.org/pdf/2601.17855v3#page=6"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://arxiv.org/pdf/2601.17855v3#page=7"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录61篇论文的270个非实验图示条目（268个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe 共22篇／87张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录62篇论文的272个非实验图示条目（270个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads 共23篇／89张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

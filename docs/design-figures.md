@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **64 个案例、169 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **65 个案例、171 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -11,15 +11,15 @@
 | 问题入口 | 一张原图预览 |
 |---|---|
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/ispass-2024-muchisim-F1-94156231bf1be12c.png" alt="MuchiSim F1：Tile 内部、计算芯粒、封装、节点与集群五层目标硬件抽象。" width="240">](design-browse.md#browse-hardware-tool) |
-| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2024-caraserve-F6-20f024150a2da06a.png" alt="CaraServe F6：调度器、请求队列、GPU 基础模型、CPU/GPU LoRA、共享内存与全局注册表。" width="240">](design-browse.md#browse-structure) |
+| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-evolving-workloads-F2-7b07b04fddc03783.png" alt="Evolving Workloads F2：Prefill、Router、三个 decode worker 和同一 decode step 内按 KV token 负载绘制的屏障等待。" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2024-caraserve-F8-ea01cddc0cdb516b.png" alt="CaraServe F8：Native 和 CaraServe 的 CPU/GPU 泳道、CUDA kernel、MemCpy、Signal 与同步等待块。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse.md#browse-software) | [<img src="../gallery/assets/tcad-2025-thermal-F2-762781101271bc7a.png" alt="2D-ThermAl F2：电路 netlist 和活动表输入 EDA，再由 FEA 生成初始与后续热场。" width="240">](design-browse.md#browse-software) |
-| [协议与状态表示](design-browse.md#browse-state) | [<img src="../gallery/assets/arxiv-2024-blockllm-F6-e602866e85cbb38a.png" alt="BlockLLM F6：整模型独立部署与块部署，两种请求跨实例时 KV cache 可用性。" width="240">](design-browse.md#browse-state) |
+| [协议与状态表示](design-browse.md#browse-state) | [<img src="../gallery/assets/arxiv-2026-evolving-workloads-F3-5dfb20360689aa95.png" alt="Evolving Workloads F3：k 接纳后与 k+1 接纳前四个 worker 的请求段、Load 和 Count 两列。" width="240">](design-browse.md#browse-state) |
 | [仿真与执行工作流](design-browse.md#browse-simulation) | [<img src="../gallery/assets/iiswc-2026-cxlclustersim-F3-589469f8c8f23a66.png" alt="CXL-ClusterSim F3：理想流程在 ROI 起点全局同步并从功能快进切换到计时精确模式。" width="240">](design-browse.md#browse-simulation) |
 
 ## 完整案例分册
 
-- [系统边界、协议与资源表示](design-systems.md)：47 张完整原图卡。
+- [系统边界、协议与资源表示](design-systems.md)：49 张完整原图卡。
 - [硬件组织、接口与工作划分](design-organization.md)：20 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：29 张完整原图卡。
@@ -256,6 +256,9 @@
 
 <a id="caraserve-cpu-gpu"></a>
 [caraserve-cpu-gpu](design-systems.md#caraserve-cpu-gpu)
+
+<a id="evolving-workloads-state"></a>
+[evolving-workloads-state](design-systems.md#evolving-workloads-state)
 
 <a id="hardware-vs-tool"></a>
 [hardware-vs-tool](design-organization.md#hardware-vs-tool)

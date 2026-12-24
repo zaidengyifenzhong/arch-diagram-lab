@@ -667,3 +667,36 @@ F8 CPU 泳道是基础模型进程发起操作，GPU 泳道是执行顺序；Nat
 </details>
 
 [返回系统边界缩略入口](design-browse.md#browse-structure) · [返回流水线缩略入口](design-browse.md#browse-flow)
+
+<a id="evolving-workloads-state"></a>
+## 65. Evolving Workloads：为什么同样的请求数量仍会引起同步等待？
+
+**先看图：** 三个 worker 都有两个请求，为什么 A 与 C 要等待？横向宽度代表毫秒吗？F3 两列之间哪些请求消失，为什么右侧不是下一轮接纳后状态？
+
+### F2 · 同步解码组总览及屏障等待示意
+
+[![Evolving Workloads F2：Prefill、Router、三个 decode worker 和同一 decode step 内按 KV token 负载绘制的屏障等待。](../gallery/assets/arxiv-2026-evolving-workloads-F2-7b07b04fddc03783.png)](../gallery/papers/arxiv-2026-evolving-workloads.md#f2)
+
+*样本外原图 · arXiv:2601.17855v3，物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-evolving-workloads.md#f2) · [原文页](https://arxiv.org/pdf/2601.17855v3#page=6)*
+
+### F3 · 一次解码迭代前后的请求缓存状态变化
+
+[![Evolving Workloads F3：k 接纳后与 k+1 接纳前四个 worker 的请求段、Load 和 Count 两列。](../gallery/assets/arxiv-2026-evolving-workloads-F3-5dfb20360689aa95.png)](../gallery/papers/arxiv-2026-evolving-workloads.md#f3)
+
+*样本外原图 · arXiv:2601.17855v3，物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-evolving-workloads.md#f3) · [原文页](https://arxiv.org/pdf/2601.17855v3#page=7)*
+
+<details><summary>答案与可复用画法</summary>
+
+上半部以 Prefill 建好 KV cache 后交给 Router，按请求分到 A/B/C 三个 decode worker；下半部同一 decode step 中每个 worker 都有两个请求，但图示请求负载总和为 2,000、4,500、3,000 KV token。灰色斜纹为等待最大负载 worker 的示意。图例明确 Width ∝ KV load，数值是示意的 token 计数，不是测量的毫秒、缓存字节或带宽。§2.1–2.2 讨论共享模型组件造成同步的一组 worker，每个 worker 可是一或多个设备，不是三块物理 GPU 的拓扑；模型假定请求接纳后固定在该 worker 直到完成。
+
+**画法：** 总览单独画接纳/路由边界，再用同一 decode step 的颜色、负载与屏障线解释问题；不要把示意宽度当实测时间。
+
+左为迭代 k 接纳后，右为 k+1 接纳前，R2/R4 完成并释放，其他请求负载各加 1；A/B/C/D 的 Load 从 (7,7,9,8) 变为 (5,6,12,11)，Count 从 (2,2,3,3) 到 (1,1,3,3)。图中既没有新接纳也没有迁移；段宽表示请求工作量。左右相同颜色与 ID 可追踪存活状态。按正文的 I(k)=G×max Lg−ΣLg，左状态的示意聚合差额为 5，右状态为 14，但右侧还未接纳新请求，不能当作下一轮接纳后的 I(k+1)；这不是实验轨迹或时间尺度。
+
+**画法：** 用事件前后快照保持同一请求 ID 与顺序，另列 Load/Count，显式标记退出、增长、未接纳边界。
+
+继续 [F4 多 worker 负载轨迹](experimental-time.md#evolving-workloads-f4) 与 [F5 资源规模比较](experimental-cost.md#evolving-workloads-f5)：F2/F3 的示意工作量不是实测毫秒，F4 的实际预测策略也不是 F5 的 oracle。
+
+</details>
+
+[返回系统边界缩略入口](design-browse.md#browse-structure) · [返回状态缩略入口](design-browse.md#browse-state)

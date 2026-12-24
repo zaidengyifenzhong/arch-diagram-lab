@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 64 个案例、169 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 65 个案例、171 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -46,6 +46,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **同步解码组总览及屏障等待示意**<br>[<img src="../gallery/assets/arxiv-2026-evolving-workloads-F2-7b07b04fddc03783.png" alt="Evolving Workloads F2：Prefill、Router、三个 decode worker 和同一 decode step 内按 KV token 负载绘制的屏障等待。" width="240">](../gallery/papers/arxiv-2026-evolving-workloads.md#f2)<br>[F2 · p6 · 署名与许可](../gallery/papers/arxiv-2026-evolving-workloads.md#f2) · [读法](design-systems.md#evolving-workloads-state) | 总览单独画接纳/路由边界，再用同一 decode step 的颜色、负载与屏障线解释问题；不要把示意宽度当实测时间。 |
 | **集群调度、服务节点与 CPU/GPU 资源边界**<br>[<img src="../gallery/assets/arxiv-2024-caraserve-F6-20f024150a2da06a.png" alt="CaraServe F6：调度器、请求队列、GPU 基础模型、CPU/GPU LoRA、共享内存与全局注册表。" width="240">](../gallery/papers/arxiv-2024-caraserve.md#f6)<br>[F6 · p5 · 署名与许可](../gallery/papers/arxiv-2024-caraserve.md#f6) · [读法](design-systems.md#caraserve-cpu-gpu) | 先画集群职责和节点内算力/存储边界，编号是请求事件，不是硬件周期。 |
 | **服务角色与资源集群怎样分层？**<br>[<img src="../gallery/assets/atc-2025-deepserve-F1-dc4a65a36530d511.png" alt="DeepServe F1：Frontend、JE/TE、RTC 群组、预热池、集群管理器与三代 NPU 资源形态。" width="240">](../gallery/papers/atc-2025-deepserve.md#f1)<br>[原图与署名](../gallery/papers/atc-2025-deepserve.md#f1) · [读法](design-systems.md#deepserve-executor-hierarchy) | 注明已部署 Gen1/Gen2 与规划 Gen3，抽象层次不是时序。 |
 | **阶段名称怎样变成明确的局部流水线？**<br>[<img src="../gallery/assets/micro-2025-atr-F9-5675b3fae584c031.png" alt="ATR F9：SRT 与译码输入、Cycle 1/2 及两路输出" width="240">](../gallery/papers/micro-2025-atr.md#f9)<br>[F9 · p7 · 完整图与署名](../gallery/papers/micro-2025-atr.md#f9) · [读法](design-execution.md#atr-bulk-marking-pipeline) | 保留级间结构、显式周期标签与输出名；不从框距推断端到端耗时。 |
@@ -182,6 +183,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **一次解码迭代前后的请求缓存状态变化**<br>[<img src="../gallery/assets/arxiv-2026-evolving-workloads-F3-5dfb20360689aa95.png" alt="Evolving Workloads F3：k 接纳后与 k+1 接纳前四个 worker 的请求段、Load 和 Count 两列。" width="240">](../gallery/papers/arxiv-2026-evolving-workloads.md#f3)<br>[F3 · p7 · 署名与许可](../gallery/papers/arxiv-2026-evolving-workloads.md#f3) · [读法](design-systems.md#evolving-workloads-state) | 用事件前后快照保持同一请求 ID 与顺序，另列 Load/Count，显式标记退出、增长、未接纳边界。 |
 | **按模型与按块部署的请求状态协调问题对照**<br>[<img src="../gallery/assets/arxiv-2024-blockllm-F6-e602866e85cbb38a.png" alt="BlockLLM F6：整模型独立部署与块部署，两种请求跨实例时 KV cache 可用性。" width="240">](../gallery/papers/arxiv-2024-blockllm.md#f6)<br>[F6 · p5 · 署名与许可](../gallery/papers/arxiv-2024-blockllm.md#f6) · [读法](design-systems.md#blockllm-block-zoo) | 同一请求的下一次生成可能缺原 KV 状态，不把颜色当时间。 |
 | **位段怎样控制存储段的选择？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F9-6ed90615dabc0ae4.png" alt="NetSparse F9：Property index 位段、Segment Selector、模式与段使能" width="240">](../gallery/papers/micro-2025-netsparse.md#f9)<br>[F9 · p9 · 署名与许可](../gallery/papers/micro-2025-netsparse.md#f9) · [读法](design-execution.md#netsparse-segment-selection) | 用字段切分、选择逻辑和存储阵列三层交代映射，不给箭头虚构周期。 |
 | **谁必须等谁？**<br>[<img src="../gallery/assets/asplos-2026-vcxlgen-F4-59777761ef8bdad6.png" alt="vCXLGen F4：参与者泳道、消息名称与先后关系" width="240">](../gallery/papers/asplos-2026-vcxlgen.md#f4)<br>[vCXLGen F4 · 完整图与署名](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [读法](design-systems.md#protocol) | **一个表项到底存什么？**<br>[<img src="../gallery/assets/micro-2025-lvm-F8-78b813d9e61ee061.png" alt="LVM F8：可见字段与位宽，不是完整存储预算" width="240">](../gallery/papers/micro-2025-lvm.md#f8)<br>[LVM F8 · 完整图与署名](../gallery/papers/micro-2025-lvm.md#f8) · [读法](design-systems.md#representation) |

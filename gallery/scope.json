@@ -270,7 +270,9 @@
     "tcad-2025-thermal-F4-1c8fcdefcadea7e9",
     "arxiv-2024-caraserve-F6-20f024150a2da06a",
     "arxiv-2024-caraserve-F7-84c6180f0920d7e9",
-    "arxiv-2024-caraserve-F8-ea01cddc0cdb516b"
+    "arxiv-2024-caraserve-F8-ea01cddc0cdb516b",
+    "arxiv-2026-evolving-workloads-F2-7b07b04fddc03783",
+    "arxiv-2026-evolving-workloads-F3-5dfb20360689aa95"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -301,9 +303,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 61,
-    "entries": 270,
-    "original_figure_entries": 268,
+    "papers": 62,
+    "entries": 272,
+    "original_figure_entries": 270,
     "mechanism_subregions": 2
   },
   "supplemental_papers": [
@@ -524,6 +526,14 @@
         6,
         7,
         8
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-evolving-workloads",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        2,
+        3
       ]
     }
   ]

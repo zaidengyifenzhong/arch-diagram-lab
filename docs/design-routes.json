@@ -74,6 +74,7 @@
   "gnn-stream-pipeline": "docs/design-systems.md#gnn-stream-pipeline",
   "blockllm-block-zoo": "docs/design-systems.md#blockllm-block-zoo",
   "caraserve-cpu-gpu": "docs/design-systems.md#caraserve-cpu-gpu",
+  "evolving-workloads-state": "docs/design-systems.md#evolving-workloads-state",
   "hardware-vs-tool": "docs/design-organization.md#hardware-vs-tool",
   "11-硬件拓扑先画资源与连接不借工具流程当芯片图": "docs/design-organization.md#11-硬件拓扑先画资源与连接不借工具流程当芯片图",
   "从-f3-的-tile-放大到-f7-的部件连接": "docs/design-organization.md#从-f3-的-tile-放大到-f7-的部件连接",
