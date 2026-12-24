@@ -520,3 +520,24 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 **可复用画法：** 扫描曲线与逐负载分解分面，标明统计量和测量起止边界，利用率不等于排队组成。
 
 </details>
+
+<a id="keyformer-f10"></a>
+## 原图卡：同一优化既节省访存又增加计算，怎样画出净收益？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Keyformer F10：四种序列长度下归一化 KV 搬运和点积时间，左侧 Keyformer 柱叠加 Gumbel Softmax 开销。](../experimental/assets/arxiv-2024-keyformer-F10.png)](../experimental/assets/arxiv-2024-keyformer-F10.png)
+
+**Keyformer F10，物理 p9，arXiv:2403.09054v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#keyformer-f10) · [原文、§4.2](https://arxiv.org/pdf/2403.09054v2#page=9)。
+
+**数据 → 画法：** 用不同分面分别说明访存与算子时间；同一个计时单位里的附加开销可堆叠，独立归一化的指标不可相加。
+
+**先问：** 左图 4k 的红色条叠在绿色上，意味着额外开销消失了吗？把左右绿色高度相加能否算出模型的总体推理加速？
+
+<details><summary>答案与统计边界</summary>
+
+图例蓝色 Full Attention 为参考，绿色 Keyformer，红色为其 Gumbel Softmax 额外开销。横轴是序列长度 512、1k、2k、4k，纵轴标 Time，图注明确为归一化时间，不是毫秒。左面板 KV Cache Data Movement 的绿色柱表示访存时间，红色叠加评分开销；4k 时合计约 0.4，仍有非零开销。右面板 Scaled Dot Product 即 (QKᵀ)V，分别与对应长度的完整注意力时间比较，蓝色均为 1。§4.2 说明使用 MPT-7B-storywriter、KV cache 缩减 50%，正文报告 4k 附近访存约 2.9×、点积约 1.3× 改善。这两个数分别有各自分母，左侧净时间也不等于绿色项本身。缺少基线绝对时间和其余算子/排队时间，无法由两个归一化面板直接求总体推理时间。不能把这张图当作带宽、字节数或模型精度的测量。
+
+**可复用画法：** 按机制分别归一化并明示基线；把新增开销作为同单位的堆叠成分（不要隐藏在收益里），端到端结果另图呈现。
+
+</details>

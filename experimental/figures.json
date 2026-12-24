@@ -2186,6 +2186,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Average latency and standard deviation by workload group vs Streamcluster CDF and mean/stdev 69/88 ns baseline, 76/76 ns CoaXiaL. Curves cross; error bars explicitly stdev, not confidence intervals. ChampSim simulation of target system; not true CXL hardware measurements."
+    },
+    {
+      "id": "arxiv-2024-keyformer-f10",
+      "source_id": "arxiv-2024-keyformer",
+      "figure": "F10",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2024-keyformer-F10.png",
+      "sha256": "c5650ce2c3421969405aceac78b8ddf4abde8a829a02a543f66a9d78f2bef72b",
+      "width": 1404,
+      "height": 654,
+      "crop_box_pdf_points": [
+        307,
+        68,
+        541,
+        177
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "MPT-7B-storywriter at 50% KV cache reduction, separate Full Attention reference at 1 per component/sequence length. Left green data movement and additional red Gumbel softmax overhead; right scaled dot product. Ratios are not additive across separately normalized panels; not end-to-end inference latency."
     }
   ],
   "sources": {
@@ -2657,6 +2676,26 @@
       "sha256": "ab69deac5d9dc42f522c686f87f738a83250954abbf35247947426a869a2c98d",
       "license_evidence": "Exact version https://arxiv.org/abs/2305.05033v1 explicitly links CC BY 4.0. Figures 2 and 6 and §§3,5,6 inspected; no separate third-party figure attribution or restriction.",
       "modifications": "Whole Figures 2 and 6 individually cropped at 432 dpi, original axes, series, legends and panel captions preserved; numbered main captions excluded, no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2024-keyformer": {
+      "title": "Keyformer: KV Cache Reduction through Key Tokens Selection for Efficient Generative Inference",
+      "authors": [
+        "Muhammad Adnan",
+        "Akhil Arunkumar",
+        "Gaurav Jain",
+        "Prashant J. Nair",
+        "Ilya Soloveychik",
+        "Purushotham Kamath"
+      ],
+      "version": "arXiv:2403.09054v2, 6 April 2024, 19-page preprint; formal proceedings edition not asserted",
+      "doi": "10.48550/arXiv.2403.09054",
+      "url": "https://arxiv.org/pdf/2403.09054v2",
+      "bytes": 2711945,
+      "sha256": "e9504910654bb33fbf077824871124d5b0cf9b95f47569dbae60d67d4464cac5",
+      "license_evidence": "Exact version https://arxiv.org/abs/2403.09054v2 explicitly links CC BY 4.0. F10 and section 4.2 inspected; no separate third-party figure attribution or restriction.",
+      "modifications": "Whole F10 cropped at 432 dpi, axes, subpanel titles and legend retained, main caption excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

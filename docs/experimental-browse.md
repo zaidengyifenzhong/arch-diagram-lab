@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **115 张实验原图（23 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **116 张实验原图（24 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -110,6 +110,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **同一优化既节省访存又增加计算，怎样画出净收益？**<br>[<img src="../experimental/assets/arxiv-2024-keyformer-F10.png" alt="Keyformer F10：四种序列长度下归一化 KV 搬运和点积时间，左侧 Keyformer 柱叠加 Gumbel Softmax 开销。" width="260">](../experimental/assets/arxiv-2024-keyformer-F10.png)<br>[读法](experimental-components.md#keyformer-f10) · [署名](../experimental/README.md#keyformer-f10) | 分面归一化的分母独立，同单位的新增开销可堆叠，不能跨面板相加得到端到端加速。 |
 | **带宽利用率与内存等待时延，如何从扫描曲线接到真实工作负载比较？**<br>[<img src="../experimental/assets/arxiv-2023-coaxial-F2.png" alt="CoaXiaL F2：左面板 DDR5 平均与 P90 时延扫描；右面板逐 workload 的服务/排队堆叠延迟和带宽利用率。" width="260">](../experimental/assets/arxiv-2023-coaxial-F2.png)<br>[读法](experimental-components.md#coaxial-f2) · [署名](../experimental/README.md#coaxial-f2) | 扫描曲线与逐负载分解分面，标明统计量和测量起止边界，利用率不等于排队组成。 |
 | **预填充的冷启动开销和解码迭代，如何分开画？**<br>[<img src="../experimental/assets/arxiv-2024-caraserve-F11.png" alt="CaraServe F11：四种方案的水平预填充条及解码迭代条，LoRA Load、Prefill、Decode 三色。" width="260">](../experimental/assets/arxiv-2024-caraserve-F11.png)<br>[读法](experimental-components.md#caraserve-f11) · [署名](../experimental/README.md#caraserve-f11) | 分面标清迭代边界与可见加载贡献；0 可见开销不代表没有传输。 |
 | **断轴堆叠条中的灰色长度能当占比吗？**<br>[<img src="../experimental/assets/mascots-2025-opencxd-F5.png" alt="OpenCXD F5：断轴的NAND读写平均时延分解" width="260">](../experimental/assets/mascots-2025-opencxd-F5.png)<br>[读法](experimental-components.md#opencxd-f5) · [署名](../experimental/README.md#opencxd-f5) | 省略区间不是零；保留真实刻度。 |
