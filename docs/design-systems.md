@@ -923,3 +923,34 @@ F1(b) 为光学编码器及数字后端的机制示意；以 40×40 等效输入
 </details>
 
 [返回数据流缩略入口](design-browse.md#browse-flow) · [返回结构缩略入口](design-browse.md#browse-structure)
+
+<a id="openrdma-gpu-nic"></a>
+## 73. OpenRDMA：绕开 CPU 的 GPU 提交，究竟绕开的是哪条路径？
+
+**先看图：** F1 三色箭头是在画三套物理硬件还是三套控制路径？F2 中 CPU 仍在，为何称 GPU-native？
+
+### F1 · 同一 GPU/NIC 端点上的三种每操作控制路径比较
+
+[![OpenRDMA F1：传统 CPU proxy、IBGDA、OpenRDMA 用三色及编号表示控制路径，共用网络与负载传输。](../gallery/assets/arxiv-2026-openrdma-F1-dc30ef2c06fe7774.png)](../gallery/papers/arxiv-2026-openrdma.md#f1)
+
+*样本外原图 · arXiv:2611.07559v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-openrdma.md#f1) · [原文页](https://arxiv.org/pdf/2611.07559v1#page=5)*
+
+### F2 · GPU/CPU 软件层、NIC 多路径引擎与四通道网络传输层
+
+[![OpenRDMA F2：上 GPU HBM/kernel 和 CPU，中 TX、重传、RX，底部四个 FTile Channel。](../gallery/assets/arxiv-2026-openrdma-F2-0cf3239e69acc966.png)](../gallery/papers/arxiv-2026-openrdma.md#f2)
+
+*样本外原图 · arXiv:2611.07559v1，物理 p10 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-openrdma.md#f2) · [原文页](https://arxiv.org/pdf/2611.07559v1#page=10)*
+
+<details><summary>答案与可复用画法</summary>
+
+§2 在同样的本端和远端 GPU/NIC 布局上，橙色走 CPU proxy，浅蓝 IBGDA 由 GPU 生成完整 WQE 并通知，深蓝 OpenRDMA 每请求写 8-byte token，NIC 生成请求；虚线步骤 0 是 CPU/runtime 预配 QP、Slot、credit，不属于每次发送。三个方案均借 NIC 直接移动 GPU payload，不能把数据通路直连当作控制路径都无 CPU。图上的 9/7/5 个步骤为作者抽象的控制事件，不是测得的周期或延迟。
+
+**画法：** 保持同一端点拓扑，用颜色及编号表示变化的控制责任；把初始化画为独立虚线，不把步骤数当速度。
+
+§3 三条端到端路径：GPU doorbell 触发 NIC 组装 WQE、DMA 取负载并散射包；接收端 packet buffer、parser、RQ Bitmap、DMA placement 和 Ordered Queue Manager 生成可消费 flag；重传方向由 ACK/SACK/NAK、WQE record/scoreboard/Timer 反馈到发送路径。红实线为软件协调重传逻辑，红虚框标可替换部分，不意味着每个发包都过 CPU，也不能把两个虚框视为两片 NIC。四个 FTile 通道各画 100GE MAC 是架构参数，从图不能推出实际 400 Gbps。摘要写 FPGA 原型正在开发，不等同已落地真机。
+
+**画法：** 分层列组件、分区画 TX/RX 与重传反馈，图例区分普通硬件、软件协同、可替换逻辑；明确 flag 是完成条件。
+
+</details>
+
+[返回数据流缩略入口](design-browse.md#browse-flow) · [返回结构缩略入口](design-browse.md#browse-structure)

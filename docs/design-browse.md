@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 72 个案例、185 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 73 个案例、187 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -46,6 +46,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **GPU/CPU 软件层、NIC 多路径引擎与四通道网络传输层**<br>[<img src="../gallery/assets/arxiv-2026-openrdma-F2-0cf3239e69acc966.png" alt="OpenRDMA F2：上 GPU HBM/kernel 和 CPU，中 TX、重传、RX，底部四个 FTile Channel。" width="240">](../gallery/papers/arxiv-2026-openrdma.md#f2)<br>[F2 · p10 · 署名与许可](../gallery/papers/arxiv-2026-openrdma.md#f2) · [读法](design-systems.md#openrdma-gpu-nic) | 分层列组件、分区画 TX/RX 与重传反馈，图例区分普通硬件、软件协同、可替换逻辑；明确 flag 是完成条件。 |
 | **CMOS/PIC 分芯粒、PFCU 布局及局部电路展开**<br>[<img src="../gallery/assets/arxiv-2022-photofourier-F5-64fd701e9a3a7f3f.png" alt="PhotoFourier F5：左 CMOS 输入/输出电路、中 8 个 PFCU 的双芯粒、右 MRR/PD 器件布局。" width="240">](../gallery/papers/arxiv-2022-photofourier.md#f5)<br>[F5 · p7 · 署名与许可](../gallery/papers/arxiv-2022-photofourier.md#f5) · [读法](design-systems.md#photofourier-pfcu) | 区分模型流水和物理连接，不把频率标注当实测结果。 |
 | **RDMA 可靠性软件堆栈与直接写入数据通路**<br>[<img src="../gallery/assets/arxiv-2025-sdr-rdma-F1-d4db0f0d7e947d0f.png" alt="SDR-RDMA F1：左侧从 RDMA 引擎、SDR SDK 到 MPI/CCL 分层，右侧 packet、CQE、bitmap 与应用 buffer。" width="240">](../gallery/papers/arxiv-2025-sdr-rdma.md#f1)<br>[F1 · p1 · 署名与许可](../gallery/papers/arxiv-2025-sdr-rdma.md#f1) · [读法](design-systems.md#sdr-rdma-stack-offload) | 分层与事件通路对应；直接写入 payload 不等于没有控制开销。 |
 | **全局调度与副本局部调度的双层逻辑图**<br>[<img src="../gallery/assets/arxiv-2026-beyond-binary-F1-4698fe63b9b95bcf.png" alt="Beyond Binary F1：带优先级的请求流、全局 scheduler、多个 Llumlet 与三种箭头。" width="240">](../gallery/papers/arxiv-2026-beyond-binary.md#f1)<br>[F1 · p4 · 署名与许可](../gallery/papers/arxiv-2026-beyond-binary.md#f1) · [读法](design-systems.md#beyond-binary-scheduler-migration) | 三种箭头区分派发、回报、迁移；逻辑副本不等于物理 GPU。 |
@@ -94,6 +95,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **同一 GPU/NIC 端点上的三种每操作控制路径比较**<br>[<img src="../gallery/assets/arxiv-2026-openrdma-F1-dc30ef2c06fe7774.png" alt="OpenRDMA F1：传统 CPU proxy、IBGDA、OpenRDMA 用三色及编号表示控制路径，共用网络与负载传输。" width="240">](../gallery/papers/arxiv-2026-openrdma.md#f1)<br>[F1 · p5 · 署名与许可](../gallery/papers/arxiv-2026-openrdma.md#f1) · [读法](design-systems.md#openrdma-gpu-nic) | 保持同一端点拓扑，用颜色及编号表示变化的控制责任；把初始化画为独立虚线，不把步骤数当速度。 |
 | **激活 SRAM 连续通道、跨频域缓冲与输出映射**<br>[<img src="../gallery/assets/arxiv-2022-photofourier-F9-e03e81df59290c15.png" alt="PhotoFourier F9：IT2 的输入通道连续读取至 Data Buffer，各 PFCU 分别处理 filter，输出通道积累后写回 SRAM。" width="240">](../gallery/papers/arxiv-2022-photofourier.md#f9)<br>[F9 · p9 · 署名与许可](../gallery/papers/arxiv-2022-photofourier.md#f9) · [读法](design-systems.md#photofourier-pfcu) | 在硬件结构图之后另画逻辑连续性、缓冲、广播、累加和写回；若要证明重叠与每周期吞吐，另添带刻度的时间图。 |
 | **二维卷积到一维行切片的有效区与边界错误**<br>[<img src="../gallery/assets/arxiv-2022-photofourier-F3-b816479466bddbc1.png" alt="PhotoFourier F3：5×5 输入、3×3 核，经行展开与零填充映射到 20 元素的一维卷积，并标出无效输出。" width="240">](../gallery/papers/arxiv-2022-photofourier.md#f3)<br>[F3 · p4 · 署名与许可](../gallery/papers/arxiv-2022-photofourier.md#f3) · [读法](design-systems.md#photofourier-pfcu) | 同时画正常算子与受容量限制的变换，保留元素标识与无效区；避免用普通流水箭头把数据线性化误画成物理连线。 |
 | **光子计算单元的两段流水与 Sample & Hold 边界**<br>[<img src="../gallery/assets/arxiv-2022-photofourier-F4-7877d1c706bd1c98.png" alt="PhotoFourier F4：MRR、Lens、PD 两组计算链，中间 S/H 缓冲。" width="240">](../gallery/papers/arxiv-2022-photofourier.md#f4)<br>[F4 · p5 · 署名与许可](../gallery/papers/arxiv-2022-photofourier.md#f4) · [读法](design-systems.md#photofourier-pfcu) | 区分模型流水和物理连接，不把频率标注当实测结果。 |

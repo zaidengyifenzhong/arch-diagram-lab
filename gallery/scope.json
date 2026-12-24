@@ -286,7 +286,9 @@
     "arxiv-2022-photofourier-F4-7877d1c706bd1c98",
     "arxiv-2022-photofourier-F5-64fd701e9a3a7f3f",
     "arxiv-2022-photofourier-F3-b816479466bddbc1",
-    "arxiv-2022-photofourier-F9-e03e81df59290c15"
+    "arxiv-2022-photofourier-F9-e03e81df59290c15",
+    "arxiv-2026-openrdma-F1-dc30ef2c06fe7774",
+    "arxiv-2026-openrdma-F2-0cf3239e69acc966"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -325,9 +327,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 69,
-    "entries": 286,
-    "original_figure_entries": 283,
+    "papers": 70,
+    "entries": 288,
+    "original_figure_entries": 285,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -612,6 +614,14 @@
         4,
         5,
         9
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-openrdma",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2
       ]
     }
   ]

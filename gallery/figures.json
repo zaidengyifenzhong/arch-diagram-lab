@@ -6339,6 +6339,50 @@
       "attribution": "Shurui Li, Hangbo Yang, Chee Wei Wong, Volker J. Sorger, Puneet Gupta. PhotoFourier: A Photonic Joint Transform Correlator-Based Neural Network Accelerator. Version: arXiv:2211.05276v1, 10 November 2022, 14-page preprint; formal HPCA proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2211.05276. Source: https://arxiv.org/pdf/2211.05276v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 9 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "PhotoFourier F9：IT2 的输入通道连续读取至 Data Buffer，各 PFCU 分别处理 filter，输出通道积累后写回 SRAM。",
       "source_note": "§V-F.2 以 tile 2、16 输入通道为例：同一 tile 的通道在 Activation SRAM 连续存放，一次慢时钟读入 Data Buffer，快域每周期取一个通道广播，作者描述 16 个 filter 并行、组内光探测器积累、跨组 CMOS 积累。右图 OT2OC1 至 OT2OC16 写回相应位置；图中颜色区分通道示例，箭头说明数据依赖，不是实际波形或存储地址数值。原图(a) PFCU16 下标 F3，而(b) 是 F16；正文明确每 PFCU 独立 filter，保留此标签冲突不擅改。F9 的 16 路例子与 F5 的 CG 8 路布局并非同一配置。"
+    },
+    {
+      "id": "arxiv-2026-openrdma-F1-dc30ef2c06fe7774",
+      "asset": "assets/arxiv-2026-openrdma-F1-dc30ef2c06fe7774.png",
+      "paper_id": "arxiv-2026-openrdma",
+      "paper_short": "OpenRDMA · arXiv v1 · 样本外补充",
+      "paper_title": "OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "同一 GPU/NIC 端点上的三种每操作控制路径比较",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 2778,
+      "height": 1080,
+      "source_url": "https://arxiv.org/pdf/2611.07559v1",
+      "source_page_url": "https://arxiv.org/pdf/2611.07559v1#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "OpenRDMA F1：传统 CPU proxy、IBGDA、OpenRDMA 用三色及编号表示控制路径，共用网络与负载传输。",
+      "source_note": "§2 在同样的本端和远端 GPU/NIC 布局上，橙色走 CPU proxy，浅蓝 IBGDA 由 GPU 生成完整 WQE 并通知，深蓝 OpenRDMA 每请求写 8-byte token，NIC 生成请求；虚线步骤 0 是 CPU/runtime 预配 QP、Slot、credit，不属于每次发送。三个方案均借 NIC 直接移动 GPU payload，不能把数据通路直连当作控制路径都无 CPU。图上的 9/7/5 个步骤为作者抽象的控制事件，不是测得的周期或延迟。"
+    },
+    {
+      "id": "arxiv-2026-openrdma-F2-0cf3239e69acc966",
+      "asset": "assets/arxiv-2026-openrdma-F2-0cf3239e69acc966.png",
+      "paper_id": "arxiv-2026-openrdma",
+      "paper_short": "OpenRDMA · arXiv v1 · 样本外补充",
+      "paper_title": "OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "GPU/CPU 软件层、NIC 多路径引擎与四通道网络传输层",
+      "category": "非实验图",
+      "pdf_page": 10,
+      "width": 1896,
+      "height": 1584,
+      "source_url": "https://arxiv.org/pdf/2611.07559v1",
+      "source_page_url": "https://arxiv.org/pdf/2611.07559v1#page=10",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "OpenRDMA F2：上 GPU HBM/kernel 和 CPU，中 TX、重传、RX，底部四个 FTile Channel。",
+      "source_note": "§3 三条端到端路径：GPU doorbell 触发 NIC 组装 WQE、DMA 取负载并散射包；接收端 packet buffer、parser、RQ Bitmap、DMA placement 和 Ordered Queue Manager 生成可消费 flag；重传方向由 ACK/SACK/NAK、WQE record/scoreboard/Timer 反馈到发送路径。红实线为软件协调重传逻辑，红虚框标可替换部分，不意味着每个发包都过 CPU，也不能把两个虚框视为两片 NIC。四个 FTile 通道各画 100GE MAC 是架构参数，从图不能推出实际 400 Gbps。摘要写 FPGA 原型正在开发，不等同已落地真机。"
     }
   ],
   "paper_objects": [
@@ -6686,6 +6730,11 @@
       "paper_id": "arxiv-2022-photofourier",
       "object_group": "专用加速器与可重构/存内计算平台",
       "specific_object": "JTC 光子 CNN 推理加速器与 CMOS/PIC 双芯粒抽象（样本外）"
+    },
+    {
+      "paper_id": "arxiv-2026-openrdma",
+      "object_group": "互连、网络接口与数据通路",
+      "specific_object": "GPU 原生 RDMA 的 NIC 提交、四路径可靠传输与软硬件重传分工（样本外）"
     }
   ],
   "reading_guides": [
@@ -9380,7 +9429,31 @@
           "url": "https://arxiv.org/pdf/2211.05276v1#page=9"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-openrdma",
+      "primary_object": "互连、网络接口与数据通路",
+      "specific_object": "GPU 原生 RDMA 的 NIC 提交、四路径可靠传输与软硬件重传分工（样本外）",
+      "conditional_design_advice": "先在固定物理端点上对照每请求控制路径；再单独展开 GPU/NIC/CPU 内部模块、发送/接收/重传条件。",
+      "this_paper_figure_sequence": "F1（p5）控制路径对比 → F2（p10）系统分层与三条数据通路",
+      "source_ambiguity_or_scope": "arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract；架构图为设计与实现目标，原型尚在开发；不以步数、四条网络通道推导实测延迟或吞吐。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2611.07559v1#page=5"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            10
+          ],
+          "url": "https://arxiv.org/pdf/2611.07559v1#page=10"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录69篇论文的286个非实验图示条目（283个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier 共30篇／103条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录70篇论文的288个非实验图示条目（285个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA 共31篇／105条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
