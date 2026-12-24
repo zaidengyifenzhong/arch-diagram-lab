@@ -74,6 +74,7 @@
 | 分解总量，还是并排报告独立指标？ | 只有同一统计对象、同口径同单位且不重叠的分量才能相加：create 的 KV 与其余耗时可堆叠；吞吐、嵌套查询时延与 join 时间须分面，换算单位也不能变成同一次操作的组成 | [HMFS F2(a)：微秒耗时分解](experimental-components.md#hmfs-f2) ↔ [LDC F13：MOps/s、μs、s 的独立任务](experimental-cost.md#ldc-f13) |
 | 分组配置的参数量与训练／测试准确率 | 两种单位怎样同图对照？先认双轴与对数刻度 | [ReDON F11：参数共享取舍](experimental-cost.md#redon-f11) |
 | 同一设计配置的性能与硬件成本 | 收益是否值得成本？性能分组，成本组成与总量分开标注 | [Assassyn F17：CPU 配置取舍](experimental-cost.md#assassyn-f17) |
+| 运算次数增加，总代价一定增加吗？ | 机制解释、操作计数和能耗分解分开；相邻图也要核对输入及仿真方法是否一致 | [AQB8 F6／F13／F14：仅原文链接](experimental-sources.md#aqb8-work-versus-energy) |
 | 带阶段缺失标注的多系统执行时间 | 较短是否因为少计了工作？保留完成范围与缺测说明 | [Fix F8：完整任务与 map-only](experimental-components.md#fix-f8) |
 | 同一总时延中的各阶段耗时 | 时间花在哪里？同口径可加的部分堆叠 | [CREST F14：时延分解](experimental-components.md#crest-f14) |
 | 同一系统移除一个组件的配置对照 | 固定负载与总资源，说明移除如何改变行为及资源划分 | [LDC F8：tiny queue 对照](#component-controls) |

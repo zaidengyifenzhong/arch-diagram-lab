@@ -698,5 +698,8 @@
 <a id="7-归一化每个比值都需要自己的分母"></a>
 [7-归一化每个比值都需要自己的分母](experimental-sources.md#7-归一化每个比值都需要自己的分母)
 
+<a id="aqb8-work-versus-energy"></a>
+[aqb8-work-versus-energy](experimental-sources.md#aqb8-work-versus-energy)
+
 <a id="交稿前的一分钟检查"></a>
 [交稿前的一分钟检查](experimental-sources.md#交稿前的一分钟检查)

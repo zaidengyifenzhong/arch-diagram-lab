@@ -120,6 +120,25 @@ DICE F22(b) 是模拟 flit 时延直方图，柱表示区间中的样本，而�
 
 **误读：** 两个百分比不能直接相加，归一化带宽也不是 GB/s。用[四栏检查表](check-baselines-across-figures.md)逐图记录对象、自变量、分母、单位和阶段。
 
+<a id="aqb8-work-versus-energy"></a>
+
+**更多求交，为什么仍可能节能？（仅原文链接，未收录原图）** AQB8，Yen-Chieh Huang、Chen-Pin Yang、Tsung Tai Yeh，ISCA 2025，DOI 10.1145/3695053.3731104。样本外，采用作者仓库固定提交 `c0950374dc4cd6013d8e8322fdcf39c6cb42636c` 的 14 页会议排版 PDF；不声明与出版社文件字节相同。[F6／§3，物理 p4](https://raw.githubusercontent.com/nycu-caslab/AQB8/c0950374dc4cd6013d8e8322fdcf39c6cb42636c/AQB8%20Energy-Efficient%20Ray%20Tracing%20Accelerator%20through%20Multi-Level%20Quantization.pdf#page=4)用包围盒与遍历路径示意：低精度包围盒为包住原包围盒而向外扩张，可产生额外相交判定和遍历。图是机制解释，不是图像质量或误判率测量。
+
+先看 [F13／F14 与 §7.2–7.3，物理 p11](https://raw.githubusercontent.com/nycu-caslab/AQB8/c0950374dc4cd6013d8e8322fdcf39c6cb42636c/AQB8%20Energy-Efficient%20Ray%20Tracing%20Accelerator%20through%20Multi-Level%20Quantization.pdf#page=11)：**求交次数增加，能否直接推出能耗增加？**
+
+<details>
+<summary>展开指标与评估条件</summary>
+
+F14 比较 Baseline-2、Compress-2、AQB8-2 的 ray-box 与 ray-triangle 测试次数；F13 则按 Compute、SRAM、Cache、DRAM 分解相对 Baseline-2 的能耗。正文分别报告 AQB8-2 增加的求交测试与减少的能耗：运算次数、每次运算代价和存储访问代价不是同一指标，不能以次数比例替代能耗比例。这里不从 F14 柱高补猜其归一化分母。
+
+还必须核对 [§6.2–6.3，物理 p10](https://raw.githubusercontent.com/nycu-caslab/AQB8/c0950374dc4cd6013d8e8322fdcf39c6cb42636c/AQB8%20Energy-Efficient%20Ray%20Tracing%20Accelerator%20through%20Multi-Level%20Quantization.pdf#page=10)：能耗分析重放 pbrt-v4 光线，使用周期精确仿真与功能级内存子系统；其他分析使用 Vulkan-Sim、256×256 场景及完整 GPU 内存子系统。因此这组图不是同一次真机测量，不应将 F14 计数与 F13 柱高直接相乘或反推单位操作能耗。
+
+**选图建议：** 解释额外工作从何而来用机制图，量化工作量与总代价则分别作图，并紧邻注明各自评估条件。相邻图也需要核对是否用了同一批输入。
+
+</details>
+
+本例只提供来源跳转；该 PDF 首页仅授予个人／课堂复制，未确认公开转载许可，不复制图片或整份 PDF、不增加原图计数。核验源文件 SHA256：`a2f4c4d70ad834b817b0d92dcd2f935a4fd7ec871be5de0f2f582b6a6ade2b5f`。[返回选图矩阵](experimental-selection.md#choose-by-data)。
+
 <a id="交稿前的一分钟检查"></a><!-- legacy heading -->
 ## 交稿前的一分钟检查
 
