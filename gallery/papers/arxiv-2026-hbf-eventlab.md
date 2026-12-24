@@ -1,0 +1,37 @@
+# HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash
+
+[返回图集](../README.md) · HBF-EventLab · arXiv v1 · 样本外补充
+
+研究对象：HBF 目标硬件层级、host–device 协同与事务级离散事件模拟（样本外）。精确来源：arXiv:2611.19861v1, 15 November 2026, 15-page preprint。
+
+[固定 PDF](https://arxiv.org/pdf/2611.19861v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2611.19861v1) · [DOI](https://doi.org/10.48550/arXiv.2611.19861)。PDF 1,553,714 字节，SHA-256 `c4633bbfcca2a5fdf80d8d8e5bd929540e68fcf75c64e87fa3598c4981760a21`；PDF 不随库发布。
+
+[图号导航：F1 目标物理组织](#f1) · [F2 模拟功能](#f2)
+
+## F1
+
+**非实验图 · 通道内逻辑单元与 HBF 目标物理层次**
+
+![HBF-EventLab F1：4 KiB channel-local DLU、Core Die、TSV、NAND Die/Bank/Block/Page 与 Base Die。](../assets/arxiv-2026-hbf-eventlab-F1-9c342e18e57ed9f2.png)
+
+[原文物理 p2](https://arxiv.org/pdf/2611.19861v1#page=2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-specialized.md#hbf-eventlab-target-model)
+
+§2.1（a）DLU(c,n)是 channel-local 4 KiB，64 个64 B fragment；（b）画的是 OCP v0.7.0 的物理组织示意，Base Die、Core Die 堆栈与 TSV、NAND Die/Bank/Block/Page，两个图的框不能当作逻辑到物理的一一映射。Host UCIe Channel 与 Core Die Channel 不同，Base Die 内部还维护 Bank Cache。图没给具体请求映射、Bank 排队时间或已实测带宽；§3.2 才规定参考布局。
+
+署名：Ziqing Mei, Yiwei Huang, Zhiyi Zeng, Yuhao Xiao, Pu Pang, Quan Chen, Deze Zeng, Minyi Guo. HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash. Version: arXiv:2611.19861v1, 15 November 2026, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2611.19861. Source: https://arxiv.org/pdf/2611.19861v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; diagram, labels and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[366, 82, 511, 280]` PDF点；432 dpi；870×1188；PNG SHA-256 `9c342e18e57ed9f2d49a6c8d60d3cf97d379f76b6ce2140fb1d0ff4f8f0b57c5`。
+
+## F2
+
+**非实验图 · 单 Host Channel 的模拟功能、策略注入及反馈闭环**
+
+![HBF-EventLab F2：Host splitter/send queue、接收缓存、写组装、读控制与窗口、NAND 调度及 P1–P4 反馈。](../assets/arxiv-2026-hbf-eventlab-F2-ffcdf8421ff3c7c8.png)
+
+[原文物理 p4](https://arxiv.org/pdf/2611.19861v1#page=4) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-specialized.md#hbf-eventlab-target-model)
+
+§3.1 明确 F2 的框是事务级模拟功能组件，不是硬件划分。P1 发送、P2 释放读窗口、P3 选择 NAND 操作、P4 选择响应是策略接口，不能读成固定四级物理流水。命令被设备正式接收即占 credit，甚至后续组装检查失败也占到响应交付；未接收的 handoff 不占。可恢复错误从响应处理返回发送队列，代表需要 retry/replay 的条件反馈，不能从虚线长度推出时延。通道请求/响应各有序列化、传播和有限缓冲；Core Die Channel 被理想化无额外争用延迟；模型排除 AXI 握手、UCIe flit、单元物理和 ECC，未按物理 HBF 校准。
+
+署名：Ziqing Mei, Yiwei Huang, Zhiyi Zeng, Yuhao Xiao, Pu Pang, Quan Chen, Deze Zeng, Minyi Guo. HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash. Version: arXiv:2611.19861v1, 15 November 2026, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2611.19861. Source: https://arxiv.org/pdf/2611.19861v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; diagram, labels and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[104, 82, 508, 252]` PDF点；432 dpi；2424×1020；PNG SHA-256 `ffcdf8421ff3c7c8a32ec49fb1b894d5e0e95336a2d74a586fc8167e50eee065`。

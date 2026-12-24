@@ -513,3 +513,35 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 </details>
 
 历史参考在固定 2022–2026 样本之外；不新增图库原图条目、案例或实验图计数。
+
+
+<a id="hbf-eventlab-target-model"></a>
+## 77. HBF-EventLab：目标硬件与模拟器功能图该怎样分开？
+
+**先看图：** F1 的 Channel 与 NAND Bank 分别属于哪一层？F2 的 P1–P4 是不是四级物理流水线？
+
+### F1 · 通道内逻辑单元与 HBF 目标物理层次
+
+[![HBF-EventLab F1：4 KiB channel-local DLU、Core Die、TSV、NAND Die/Bank/Block/Page 与 Base Die。](../gallery/assets/arxiv-2026-hbf-eventlab-F1-9c342e18e57ed9f2.png)](../gallery/papers/arxiv-2026-hbf-eventlab.md#f1)
+
+*样本外原图 · arXiv:2611.19861v1，物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-hbf-eventlab.md#f1) · [原文页](https://arxiv.org/pdf/2611.19861v1#page=2)*
+
+### F2 · 单 Host Channel 的模拟功能、策略注入及反馈闭环
+
+[![HBF-EventLab F2：Host splitter/send queue、接收缓存、写组装、读控制与窗口、NAND 调度及 P1–P4 反馈。](../gallery/assets/arxiv-2026-hbf-eventlab-F2-ffcdf8421ff3c7c8.png)](../gallery/papers/arxiv-2026-hbf-eventlab.md#f2)
+
+*样本外原图 · arXiv:2611.19861v1，物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-hbf-eventlab.md#f2) · [原文页](https://arxiv.org/pdf/2611.19861v1#page=4)*
+
+<details><summary>答案与可复用画法</summary>
+
+§2.1（a）DLU(c,n)是 channel-local 4 KiB，64 个64 B fragment；（b）画的是 OCP v0.7.0 的物理组织示意，Base Die、Core Die 堆栈与 TSV、NAND Die/Bank/Block/Page，两个图的框不能当作逻辑到物理的一一映射。Host UCIe Channel 与 Core Die Channel 不同，Base Die 内部还维护 Bank Cache。图没给具体请求映射、Bank 排队时间或已实测带宽；§3.2 才规定参考布局。
+
+**画法：** 先画目标硬件与逻辑粒度，分别注明域；展开框是包含关系，TSV是连接关系，不能把逻辑 DLU 直接等同一物理位置。
+
+§3.1 明确 F2 的框是事务级模拟功能组件，不是硬件划分。P1 发送、P2 释放读窗口、P3 选择 NAND 操作、P4 选择响应是策略接口，不能读成固定四级物理流水。命令被设备正式接收即占 credit，甚至后续组装检查失败也占到响应交付；未接收的 handoff 不占。可恢复错误从响应处理返回发送队列，代表需要 retry/replay 的条件反馈，不能从虚线长度推出时延。通道请求/响应各有序列化、传播和有限缓冲；Core Die Channel 被理想化无额外争用延迟；模型排除 AXI 握手、UCIe flit、单元物理和 ECC，未按物理 HBF 校准。
+
+**画法：** 目标拓扑图后另画模型的请求、状态、策略接口与响应；用标注区分资源占用与释放点，再列模型边界和假设。
+
+</details>
+
+[返回硬件与工具对读入口](design-browse.md#browse-hardware-tool)

@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 76 个案例、194 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 77 个案例、196 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -23,8 +23,9 @@
 <a id="硬件连接还是工具流程先看框里装什么"></a><!-- legacy heading -->
 ### 硬件连接还是工具流程？先看框里装什么
 
-| 目标硬件的组件与互连 | 生成模拟器与 RTL 的工具流程 |
+| 目标硬件的组件与互连 | 仿真模型功能与工具流程 |
 |---|---|
+| **通道内逻辑单元与 HBF 目标物理层次**<br>[<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F1-9c342e18e57ed9f2.png" alt="HBF-EventLab F1：4 KiB channel-local DLU、Core Die、TSV、NAND Die/Bank/Block/Page 与 Base Die。" width="240">](../gallery/papers/arxiv-2026-hbf-eventlab.md#f1)<br>[F1 · p2 · 来源与许可](../gallery/papers/arxiv-2026-hbf-eventlab.md#f1) · [读法](design-specialized.md#hbf-eventlab-target-model) | **单 Host Channel 的模拟功能、策略注入及反馈闭环**<br>[<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F2-ffcdf8421ff3c7c8.png" alt="HBF-EventLab F2：Host splitter/send queue、接收缓存、写组装、读控制与窗口、NAND 调度及 P1–P4 反馈。" width="240">](../gallery/papers/arxiv-2026-hbf-eventlab.md#f2)<br>[F2 · p4 · 来源与许可](../gallery/papers/arxiv-2026-hbf-eventlab.md#f2) · [读法](design-specialized.md#hbf-eventlab-target-model) |
 | **如何逐级展开 Tile、Chiplet、Package、Node？**<br>[<img src="../gallery/assets/ispass-2024-muchisim-F1-94156231bf1be12c.png" alt="MuchiSim F1：Tile 内部、计算芯粒、封装、节点与集群五层目标硬件抽象。" width="240">](../gallery/papers/ispass-2024-muchisim.md#f1)<br>[F1 原图与署名](../gallery/papers/ispass-2024-muchisim.md#f1) · [读法](design-systems.md#muchisim-target-hierarchy) | 五级实体层次；展开虚线不是网络连线，DRAM 芯粒不必始终存在。 |
 | **F1：目标硬件**<br>[<img src="../gallery/assets/mascots-2025-opencxd-F1-7c64a8a604f11270.png" alt="OpenCXD F1：虚拟地址映射至主机 DRAM 或 CXL 内存区域，展开 SSD 控制器、DRAM 与 NAND。" width="240">](../gallery/papers/mascots-2025-opencxd.md#f1)<br>[原图与署名](../gallery/papers/mascots-2025-opencxd.md#f1) · [目标与实现对读](design-systems.md#opencxd-target-vs-hybrid) | **F7：实物 SSD 在环**<br>[<img src="../gallery/assets/mascots-2025-opencxd-F7-506556b845b48fec.png" alt="OpenCXD F7：x86 模拟器执行 trace，LLC miss 经封装的 NVMe 命令触发实物 SSD 固件，再返回设备时延。" width="240">](../gallery/papers/mascots-2025-opencxd.md#f7)<br>[原图与署名](../gallery/papers/mascots-2025-opencxd.md#f7) · [目标与实现对读](design-systems.md#opencxd-target-vs-hybrid) |
 | **目标集群如何与联合模拟器分工对应起来？**<br>[<img src="../gallery/assets/iiswc-2026-cxlclustersim-F1-d02c4daa194e1c81.png" alt="CXL-ClusterSim F1：本地多核缓存与 DDR、CXL 类互连及远端 DDR 控制器；叠加 gem5 和 SST 的模拟责任边界。" width="240">](../gallery/assets/iiswc-2026-cxlclustersim-F1-d02c4daa194e1c81.png)<br>[F1 原图与署名](../gallery/papers/iiswc-2026-cxlclustersim.md#f1) | [先画目标硬件再叠加模拟器边界](design-systems.md#cxlclustersim-target-boundary)：CXL 互连与 SST/gem5 责任不是同一种线。 |
