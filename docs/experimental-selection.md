@@ -150,6 +150,8 @@
 | 同一控制条件下额外流量与完成惩罚的双指标 | 绝对流量和相对增量共标分母；同基准的完成时间可用基准加差值堆叠，注明差值不是测得互斥阶段。不同量纲分面保留配对条件。 | [OpenRDMA F17](experimental-components.md#openrdma-f17) |
 | 条件超参数网格与多参数独立假设 | 两参数扫描用分面等值图，共用明确的指标色标；注明各面板固定参数、搜索顺序、采样点与色标范围，避免把条件扫描画得像联合最优证明。 | [Laser ONN F24](experimental-validation.md#laser-onn-f24) |
 | 二维参数色图与训练/测试一维敏感性 | 先选二维组合问题，再用一维折线查看单参数对不同集合的响应；明确颜色是定量数值还是系列身份，分面标尺及观测条件不能省略。 | [Laser ONN F27](experimental-validation.md#laser-onn-f27) |
+| 多目标评估精度、GPU 成本与周转时间 | 成本与准确度可画 Pareto 散点，方向箭头和刻度必须明确，另标完成数、断轴、是否计校准与对应统计汇总；不能将评估资源节约写成训练加速。 | [IterSim F6](experimental-cost.md#itersim-f6) |
+| 目标规模分面、多指标与 OOM/超时缺失 | 以规模分面同时保留配置点与组均值，断轴醒目标注；成本和实际耗时分列，失败标记放在无结果区并保留完成分母，不把不完整样本当作等条件平均。 | [IterSim F7](experimental-cost.md#itersim-f7) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

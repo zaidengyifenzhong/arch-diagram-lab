@@ -786,3 +786,43 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **数据 → 画法：** 连续量扫描用比例横轴折线，离散通过/失败边界用不同形状的成对点；另写测试条件、失败定义，避免用点连线暗示普适阈值。 对读 [F14 发包端事件边界](experimental-cost.md#openrdma-f14) · [F18 有序完成等待](experimental-components.md#openrdma-f18)。
 
 </details>
+
+
+<a id="itersim-f6"></a>
+## 原图卡：精度—代价 Pareto 图：右上角更好，是否必须牺牲精度？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![IterSim F6：35 组配置的 step accuracy 对 GPU·h 成本、E2E turnaround，横轴倒序且右图断轴。](../experimental/assets/arxiv-2026-itersim-F6.png)](../experimental/assets/arxiv-2026-itersim-F6.png)
+
+**F6，物理 p9，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#itersim-f6) · [原文](https://arxiv.org/pdf/2612.21875v1#page=9)。
+
+**先看图：** 为什么横轴数值由大到小？126× 是每张 GPU 训练速度还是评估成本？Phantora 的三角点为何更少？
+
+<details><summary>读法与证据边界</summary>
+
+§8.1、§8.3 和表2：35 个目标 H200 配置（32–256卡）；real reference 是 warm-up 后第6–28步无 profiler 时间的中位数，成本只计 active GPU·h，未计 Phantora 的 CPU。图的两横轴分别成本和评估周转时间，均倒序使右上更好；右图有断轴，不可按距离做数值除法。点为配置表现，表2 说明 IterSim/CrystalLLM 各完成35/35；Phantora 14/35 且仅4/35 within 5% error，缺失不能当作 0 误差或无成本。IterSim 总11.09 GPU·h（不含一次1.42 GPU·h校准） vs CrystalLLM 1398.5，比例约126.1×；含校准则约111.8×。平均每配置20.0 min vs 66.9 min约3.3×；不是目标训练本身加速。正文称 accuracy matches 98.3%，表2 分别列 IterSim 98.3%、CrystalLLM 99.3%，并非精确相同；保留该表口径。成本、周转和预测误差是不同测量对象。
+
+**数据 → 画法：** 成本与准确度可画 Pareto 散点，方向箭头和刻度必须明确，另标完成数、断轴、是否计校准与对应统计汇总；不能将评估资源节约写成训练加速。 对读 [F2/F4 单 GPU 与分布式时间重建](design-specialized.md#itersim-single-gpu-boundary) · [F7](experimental-cost.md#itersim-f7)。
+
+</details>
+
+
+<a id="itersim-f7"></a>
+## 原图卡：按目标规模分面的精度成本图，如何处理 OOM 与超时？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![IterSim F7：32/64/128/256 GPU 四组规模、单配置成本与周转双列，含尺度均值和 OOM/Timeout。](../experimental/assets/arxiv-2026-itersim-F7.png)](../experimental/assets/arxiv-2026-itersim-F7.png)
+
+**F7，物理 p10，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#itersim-f7) · [原文](https://arxiv.org/pdf/2612.21875v1#page=10)。
+
+**先看图：** 左侧的 real 6h/19h/25h/62h 是目标训练 wall time 吗？在 256 GPU 面板红叉表示预测准确率较低还是没有可比结果？
+
+<details><summary>读法与证据边界</summary>
+
+§8.3：4种目标规模分面，每组左图为 per-config GPU·h（横轴为正序），右图是 E2E evaluation time（断轴），虚线 real mean cost 属于左图 GPU 资源成本，不是 wall time；半透明符号为配置，实心较大标记为对应规模均值。各左图横轴范围不同，不能仅按点横向距离比较。IterSim 每配置成本约0.25–0.38 GPU·h，运行实际一块 H200；标注的 79/104/153/146× 是相对 CrystalLLM 的该规模成本比。表2 总体 35/35 vs Phantora 14/35；W=256 下 Phantora 0/4 (TO/OOM)，红叉位置是失败标记，不是一次取得的 accuracy/time 数值；不应用同一平均分母填补。论文讨论固定每 rank shape 的 weak scaling 与所建模 rail-optimized Clos，不能据此声称任意规模下成本严格常数或真实训练不存在通信瓶颈。
+
+**数据 → 画法：** 以规模分面同时保留配置点与组均值，断轴醒目标注；成本和实际耗时分列，失败标记放在无结果区并保留完成分母，不把不完整样本当作等条件平均。 对读 [F2/F4 单 GPU 与分布式时间重建](design-specialized.md#itersim-single-gpu-boundary) · [F6](experimental-cost.md#itersim-f6)。
+
+</details>

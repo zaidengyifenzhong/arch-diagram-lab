@@ -2946,6 +2946,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "PEPG Nin=Nout=2500; 2D sigma-init/mean alpha MSE vs 1D sigma alpha train/test. Color encodings and ranges differ; no joint optimum or variance inference."
+    },
+    {
+      "id": "arxiv-2026-itersim-f6",
+      "source_id": "arxiv-2026-itersim",
+      "figure": "F6",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-itersim-F6.png",
+      "sha256": "7a48cc62931c7c28ee10935f5ea9956988bc9e42594723bf4c1e89402884f228",
+      "width": 1458,
+      "height": 738,
+      "crop_box_pdf_points": [
+        317,
+        562,
+        560,
+        685
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "35 H200 configs; inverted x and broken turnaround axis; 35/35 vs 14/35 completion. 126.1x total GPU-hour cost (excluding calibration), 3.3x mean evaluation turnaround, not training throughput. Table 2 accuracy 98.3 vs 99.3 despite text matches."
+    },
+    {
+      "id": "arxiv-2026-itersim-f7",
+      "source_id": "arxiv-2026-itersim",
+      "figure": "F7",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-itersim-F7.png",
+      "sha256": "96130ee5a9eca66ceffa6db301ceeb9ed7c424d41fb800a49f29e1d9083ecb7f",
+      "width": 3042,
+      "height": 1098,
+      "crop_box_pdf_points": [
+        53,
+        204,
+        560,
+        387
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Scale groups W32/64/128/256; solid scale means; real mean GPU-hour cost, not E2E time. Different axes and breaks; W256 Phantora 0/4 no measurement; OOM/timeout red cross not accuracy. Weak-scaling condition not arbitrary scaling."
     }
   ],
   "sources": {
@@ -3639,6 +3677,31 @@
       "sha256": "c4633bbfcca2a5fdf80d8d8e5bd929540e68fcf75c64e87fa3598c4981760a21",
       "license_evidence": "Exact version https://arxiv.org/abs/2611.19861v1 explicitly links CC BY 4.0; F7/F9/F10/F11/F12, captions and §§4–5 inspected; no separate third-party figure restriction or attribution.",
       "modifications": "Whole F7/F9/F10/F11/F12 individually cropped at 432 dpi; axes, labels, hatching, figure legends and color preserved; numbered captions excluded; no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-itersim": {
+      "title": "IterSim: Rethinking Training Simulation in the Agent Era",
+      "authors": [
+        "Yanru Li",
+        "Ting Sun",
+        "Xiaojie Huang",
+        "Zeyu Li",
+        "Junfeng Lin",
+        "Zongle Huang",
+        "Xingyi Li",
+        "Zhehao Lin",
+        "Guangrong He",
+        "ChonLam Lao",
+        "Mingyu Gao"
+      ],
+      "version": "arXiv:2612.21875v1, 14 December 2026, 17-page preprint",
+      "doi": "10.48550/arXiv.2612.21875",
+      "url": "https://arxiv.org/pdf/2612.21875v1",
+      "bytes": 610345,
+      "sha256": "e1756222c21545203ee05fb5970ca75a2c0eaa8ce062d7b2b5907560ddeb0c3d",
+      "license_evidence": "Exact version https://arxiv.org/abs/2612.21875v1 explicitly links CC BY 4.0; F6/F7, captions, §§8.1–8.3 and Table 2 inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F6/F7 individually cropped at 432 dpi; axes, break marks, labels, annotation and legend preserved; captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **155 张实验原图（33 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **157 张实验原图（34 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -12,7 +12,7 @@
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2025-laser-onn-training-F27.png" alt="Laser ONN F27：PEPG σinit/αμ 二维 MSE 色图和 ασ 训练/测试 MSE 曲线。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2025-sdr-rdma-F2.png" alt="SDR-RDMA F2：四种 UDP payload 大小下对数横轴的丢包率逐试验点图。" width="240">](experimental-browse.md#browse-sensitivity) |
 | [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2026-openrdma-F17.png" alt="OpenRDMA F17：五种丢包模式的额外 wire bytes 与基线完成时间加恢复增量。" width="240">](experimental-browse.md#browse-components) |
-| [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/arxiv-2026-openrdma-F15.png" alt="OpenRDMA F15：一条路径额外延迟下两消息平均网络完成时长与接收窗口测试通过/失败点。" width="240">](experimental-browse.md#browse-cost) |
+| [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/arxiv-2026-itersim-F7.png" alt="IterSim F7：32/64/128/256 GPU 四组规模、单配置成本与周转双列，含尺度均值和 OOM/Timeout。" width="240">](experimental-browse.md#browse-cost) |
 
 ## 完整选读
 
@@ -22,7 +22,7 @@
 - [预测、验证与工作量](experimental-validation.md)：20 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：38 张完整原图。
-- [性能、成本与多指标](experimental-cost.md)：42 张完整原图。
+- [性能、成本与多指标](experimental-cost.md)：44 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -838,6 +838,12 @@
 
 <a id="openrdma-f15"></a>
 [openrdma-f15](experimental-cost.md#openrdma-f15)
+
+<a id="itersim-f6"></a>
+[itersim-f6](experimental-cost.md#itersim-f6)
+
+<a id="itersim-f7"></a>
+[itersim-f7](experimental-cost.md#itersim-f7)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

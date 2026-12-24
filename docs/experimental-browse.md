@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **155 张实验原图（33 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **157 张实验原图（34 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -169,6 +169,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **按目标规模分面的精度成本图，如何处理 OOM 与超时？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F7.png" alt="IterSim F7：32/64/128/256 GPU 四组规模、单配置成本与周转双列，含尺度均值和 OOM/Timeout。" width="260">](../experimental/assets/arxiv-2026-itersim-F7.png)<br>[读法](experimental-cost.md#itersim-f7) · [署名](../experimental/README.md#itersim-f7) | 以规模分面同时保留配置点与组均值，断轴醒目标注；成本和实际耗时分列，失败标记放在无结果区并保留完成分母，不把不完整样本当作等条件平均。 |
+| **精度—代价 Pareto 图：右上角更好，是否必须牺牲精度？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F6.png" alt="IterSim F6：35 组配置的 step accuracy 对 GPU·h 成本、E2E turnaround，横轴倒序且右图断轴。" width="260">](../experimental/assets/arxiv-2026-itersim-F6.png)<br>[读法](experimental-cost.md#itersim-f6) · [署名](../experimental/README.md#itersim-f6) | 成本与准确度可画 Pareto 散点，方向箭头和刻度必须明确，另标完成数、断轴、是否计校准与对应统计汇总；不能将评估资源节约写成训练加速。 |
 | **延迟扫描和通过/失败边界为什么不能画成同一种曲线？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F15.png" alt="OpenRDMA F15：一条路径额外延迟下两消息平均网络完成时长与接收窗口测试通过/失败点。" width="260">](../experimental/assets/arxiv-2026-openrdma-F15.png)<br>[读法](experimental-cost.md#openrdma-f15) · [署名](../experimental/README.md#openrdma-f15) | 连续量扫描用比例横轴折线，离散通过/失败边界用不同形状的成对点；另写测试条件、失败定义，避免用点连线暗示普适阈值。 |
 | **失败的工作负载更早结束，是否意味着更快？**<br>[<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F9.png" alt="HBF-EventLab F9：不同交织粒度、片段释放间隔、16 KiB 与 128 KiB 工作负载终止时间，失败柱以 F 和斜纹标注。" width="260">](../experimental/assets/arxiv-2026-hbf-eventlab-F9.png)<br>[读法](experimental-cost.md#hbf-eventlab-f9) · [署名](../experimental/README.md#hbf-eventlab-f9) | 对成功与失败状态用独立纹理/标志，必要时另画成功率；分面注明工作量、纵轴范围、计时终点和取消/重试条件。 |
 | **多资源上限交互：怎样画成功比例、失败原因与超时缺测？**<br>[<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F7.png" alt="HBF-EventLab F7：648 配置的原始 DLU 成功率矩阵、T/P/TP 事件标注与 N/A。" width="260">](../experimental/assets/arxiv-2026-hbf-eventlab-F7.png)<br>[读法](experimental-cost.md#hbf-eventlab-f7) · [署名](../experimental/README.md#hbf-eventlab-f7) | 对多维配置用分组矩阵共享同一连续色标，离散失败类型另以文字叠加，缺测用纹理而非0色；正文写清原始分母、输入顺序、重试及运行限制。 |
