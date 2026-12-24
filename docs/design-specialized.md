@@ -545,3 +545,37 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 </details>
 
 [返回硬件与工具对读入口](design-browse.md#browse-hardware-tool)
+
+
+<a id="hbf-eventlab-address-lifetimes"></a>
+## 78. HBF-EventLab：地址变换与资源寿命如何分别建模？
+
+**先看图：** F3 四个框是实际数据经过的物理阶段吗？F4 的三类槽位能否用同一个计数器表示？
+
+### F3 · 全局地址、通道内 DLU 和物理块解析
+
+[![HBF-EventLab F3：全局请求、通道交织、DLU、名义位置、映射记录和物理块。](../gallery/assets/arxiv-2026-hbf-eventlab-F3-061a63e19d8f1a86.png)](../gallery/papers/arxiv-2026-hbf-eventlab.md#f3)
+
+*样本外原图 · arXiv:2611.19861v1，物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-hbf-eventlab.md#f3) · [原文页](https://arxiv.org/pdf/2611.19861v1#page=6)*
+
+### F4 · 一次成功的分片 DLU 写：三类槽位的不同寿命
+
+[![HBF-EventLab F4：Collecting/Ready/Programming 和 Pending、Host-open、Command credit 寿命。](../gallery/assets/arxiv-2026-hbf-eventlab-F4-973e5ab9016de47a.png)](../gallery/papers/arxiv-2026-hbf-eventlab.md#f4)
+
+*样本外原图 · arXiv:2611.19861v1，物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-hbf-eventlab.md#f4) · [原文页](https://arxiv.org/pdf/2611.19861v1#page=6)*
+
+<details><summary>答案与可复用画法</summary>
+
+**F3：** §3.2 四个框依次变换地址身份，而不是四级媒体执行流水。4 KiB Global request 可能因交织分散到多个 Channel 和 DLU；不同 Global request 的片段也可拼成同一 channel-local DLU。参考布局先遍历 Bank 和 die，再前进 Page 与 Block；Logical Block 保留 Host 地址及顺序状态，Nominal Slot 是默认位置，Physical Block 是经映射记录解析后的实际资源。更换同 Bank 的 spare 可改变实际目标而不改变逻辑地址。箭头不表达每步延迟、传输量或实际物理布线。
+
+**画法：** 画清每个框输入输出的地址域、粒度和映射记录；逻辑到名义到物理不要画成数据搬运。
+
+**F4：** §3.3 与表1：Host-open slot 从首个成功 handoff 到该 DLU 所有已 handoff 写的响应交付；Pending slot 从 context 创建到退役（Ready 等待 Bank 与 Programming 都占用）；每个 command credit 从设备接受到它自己的响应交付。三条线的分母不是相同数量：一个 DLU 内可有多个已接受命令，共享一个 Pending 和 Host-open slot。接受命令也可能后续组装拒绝；组装超时只适用片段缺失阶段，不适用 Ready/Programming。图只画成功示例，横轴无刻度，不足以推导占用时长、最大并发或实际吞吐。
+
+**画法：** 把相互重叠却起止不同的资源画成分泳道，以垂直事件线对齐；标出计数对象，另用实验图展示实际配置的成功率或时延。
+
+对读 [F7 多资源限制](experimental-cost.md#hbf-eventlab-f7)、[F9 失败终止与完成时间](experimental-cost.md#hbf-eventlab-f9) 与 [F11 带数值的模拟时间线](experimental-time.md#hbf-eventlab-f11)：示意寿命与具体条件模拟时长并非同一类证据。
+
+</details>
+
+[返回协议事件与状态表示](design-browse.md#browse-state)

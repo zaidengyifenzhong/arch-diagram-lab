@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 77 个案例、196 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 78 个案例、198 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -97,6 +97,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **全局地址、通道内 DLU 和物理块解析**<br>[<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F3-061a63e19d8f1a86.png" alt="HBF-EventLab F3：全局请求、通道交织、DLU、名义位置、映射记录和物理块。" width="240">](../gallery/papers/arxiv-2026-hbf-eventlab.md#f3)<br>[F3 · p6 · 来源](../gallery/papers/arxiv-2026-hbf-eventlab.md#f3) · [读法](design-specialized.md#hbf-eventlab-address-lifetimes) | 逻辑、名义、物理地址域。 |
 | **GPU 直接提交、两类信用及容量归还反馈流**<br>[<img src="../gallery/assets/arxiv-2026-openrdma-F4-47ae3991c595ed62.png" alt="OpenRDMA F4：CPU 预配 Slot/Grant、GPU reserve credit 和 8-byte doorbell、NIC 解码验证及 grant 反馈。" width="240">](../gallery/papers/arxiv-2026-openrdma.md#f4)<br>[F4 · p17 · 署名与许可](../gallery/papers/arxiv-2026-openrdma.md#f4) · [读法](design-specialized.md#openrdma-flag-credit) | 画前向提交和反馈分色，区分共享 ingress 与每 QP FIFO 两类资源；用文字贴近归还条件，避免把许可回传画成用户结果完成。 |
 | **光学输入权重的局部偏振与校准方向示意**<br>[<img src="../gallery/assets/arxiv-2025-laser-onn-training-F19-6aac556578d9d099.png" alt="Laser ONN F19：SLM 快慢轴与半波片旋转；两种偏振条件下衍射级的最大化和最小化示意。" width="240">](../gallery/papers/arxiv-2025-laser-onn-training.md#f19)<br>[F19 · p34 · 署名与许可](../gallery/papers/arxiv-2025-laser-onn-training.md#f19) · [读法](design-specialized.md#laser-onn-training-loop) | 若训练系统的可调权重依赖器件配置，用一张局部机制示意标出坐标轴、可控制量和观测目标；定量结果另画。 |
 | **完整光路到输入、物理神经元与输出三层简化**<br>[<img src="../gallery/assets/arxiv-2025-laser-onn-training-F18-165f64d9c3da1c2b.png" alt="Laser ONN F18：输入 laser/DMD/SLM/MMF、物理 VCSEL 神经元、SLM/PBS/两探测器差分输出。" width="240">](../gallery/papers/arxiv-2025-laser-onn-training.md#f18)<br>[F18 · p34 · 署名与许可](../gallery/papers/arxiv-2025-laser-onn-training.md#f18) · [读法](design-specialized.md#laser-onn-training-loop) | 先画物理系统全图，再按输入、核心、输出保留关键信号名和映射；有意省略的训练反馈须用前图补足。 |
@@ -203,6 +204,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **一次成功的分片 DLU 写：三类槽位的不同寿命**<br>[<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F4-973e5ab9016de47a.png" alt="HBF-EventLab F4：Collecting/Ready/Programming 和 Pending、Host-open、Command credit 寿命。" width="240">](../gallery/papers/arxiv-2026-hbf-eventlab.md#f4)<br>[F4 · p6 · 来源](../gallery/papers/arxiv-2026-hbf-eventlab.md#f4) · [读法](design-specialized.md#hbf-eventlab-address-lifetimes) | 三类资源：起止与分母不同。 |
 | **跨表查值与有效读计数的五步机制示例**<br>[<img src="../gallery/assets/arxiv-2025-straw-F6-626cfb0e6c85ca1a.png" alt="STRAW F6：REC 计数表、相邻/非相邻读取数计算、RPT 参数表与阈值判断。" width="240">](../gallery/papers/arxiv-2025-straw.md#f6)<br>[F6 · p3 · 署名与许可](../gallery/papers/arxiv-2025-straw.md#f6) · [读法](design-systems.md#straw-read-reclaim) | **字线级回收与块擦除的条件流程**<br>[<img src="../gallery/assets/arxiv-2025-straw-F7-7abe8de6272737a8.png" alt="STRAW F7：读请求更新计数，达到检查间隔后逐有效字线判断、复制、空块时擦除与重置。" width="240">](../gallery/papers/arxiv-2025-straw.md#f7)<br>[F7 · p3 · 署名与许可](../gallery/papers/arxiv-2025-straw.md#f7) · [读法](design-systems.md#straw-read-reclaim) |
 | **四种注意力选择方式的迭代状态矩阵**<br>[<img src="../gallery/assets/arxiv-2024-keyformer-F2-bfc47cd17227e62d.png" alt="Keyformer F2：四面板三次 token 生成迭代，蓝色、绿色和白色方格及选择箭头。" width="240">](../gallery/papers/arxiv-2024-keyformer.md#f2)<br>[F2 · p2 · 署名与许可](../gallery/papers/arxiv-2024-keyformer.md#f2) · [读法](design-systems.md#keyformer-attention-state) | 三次迭代按 token 对齐，颜色是选择类别而非热图；k 的定义须看图注。 |
 | **一次解码迭代前后的请求缓存状态变化**<br>[<img src="../gallery/assets/arxiv-2026-evolving-workloads-F3-5dfb20360689aa95.png" alt="Evolving Workloads F3：k 接纳后与 k+1 接纳前四个 worker 的请求段、Load 和 Count 两列。" width="240">](../gallery/papers/arxiv-2026-evolving-workloads.md#f3)<br>[F3 · p7 · 署名与许可](../gallery/papers/arxiv-2026-evolving-workloads.md#f3) · [读法](design-systems.md#evolving-workloads-state) | 用事件前后快照保持同一请求 ID 与顺序，另列 Load/Count，显式标记退出、增长、未接纳边界。 |

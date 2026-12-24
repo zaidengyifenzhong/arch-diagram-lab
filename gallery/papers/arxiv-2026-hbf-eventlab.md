@@ -6,7 +6,7 @@
 
 [固定 PDF](https://arxiv.org/pdf/2611.19861v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2611.19861v1) · [DOI](https://doi.org/10.48550/arXiv.2611.19861)。PDF 1,553,714 字节，SHA-256 `c4633bbfcca2a5fdf80d8d8e5bd929540e68fcf75c64e87fa3598c4981760a21`；PDF 不随库发布。
 
-[图号导航：F1 目标物理组织](#f1) · [F2 模拟功能](#f2)
+[图号导航：F1 目标物理组织](#f1) · [F2 模拟功能](#f2) · [F3 地址映射](#f3) · [F4 资源寿命](#f4)
 
 ## F1
 
@@ -35,3 +35,33 @@
 署名：Ziqing Mei, Yiwei Huang, Zhiyi Zeng, Yuhao Xiao, Pu Pang, Quan Chen, Deze Zeng, Minyi Guo. HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash. Version: arXiv:2611.19861v1, 15 November 2026, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2611.19861. Source: https://arxiv.org/pdf/2611.19861v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; diagram, labels and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[104, 82, 508, 252]` PDF点；432 dpi；2424×1020；PNG SHA-256 `ffcdf8421ff3c7c8a32ec49fb1b894d5e0e95336a2d74a586fc8167e50eee065`。
+
+
+## F3
+
+**非实验图 · 全局地址、通道内 DLU 和物理块解析**
+
+![HBF-EventLab F3：全局请求、通道交织、DLU、名义位置、映射记录和物理块。](../assets/arxiv-2026-hbf-eventlab-F3-061a63e19d8f1a86.png)
+
+[原文物理 p6](https://arxiv.org/pdf/2611.19861v1#page=6) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-specialized.md#hbf-eventlab-address-lifetimes)
+
+§3.2 四个框依次变换地址身份，而不是四级媒体执行流水。4 KiB Global request 可能因交织分散到多个 Channel 和 DLU；不同 Global request 的片段也可拼成同一 channel-local DLU。参考布局先遍历 Bank 和 die，再前进 Page 与 Block；Logical Block 保留 Host 地址及顺序状态，Nominal Slot 是默认位置，Physical Block 是经映射记录解析后的实际资源。更换同 Bank 的 spare 可改变实际目标而不改变逻辑地址。箭头不表达每步延迟、传输量或实际物理布线。
+
+署名：Ziqing Mei, Yiwei Huang, Zhiyi Zeng, Yuhao Xiao, Pu Pang, Quan Chen, Deze Zeng, Minyi Guo. HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash. Version: arXiv:2611.19861v1, 15 November 2026, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2611.19861. Source: https://arxiv.org/pdf/2611.19861v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; diagram, labels and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[108, 88, 503, 174]` PDF点；432 dpi；2370×516；PNG SHA-256 `061a63e19d8f1a86af31270e31013dcd600f04445904b5d483d782449a58dbc7`。
+
+
+## F4
+
+**非实验图 · 一次成功的分片 DLU 写：三类槽位的不同寿命**
+
+![HBF-EventLab F4：Collecting/Ready/Programming 和 Pending、Host-open、Command credit 寿命。](../assets/arxiv-2026-hbf-eventlab-F4-973e5ab9016de47a.png)
+
+[原文物理 p6](https://arxiv.org/pdf/2611.19861v1#page=6) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-specialized.md#hbf-eventlab-address-lifetimes)
+
+§3.3 与表1：Host-open slot 从首个成功 handoff 到该 DLU 所有已 handoff 写的响应交付；Pending slot 从 context 创建到退役（Ready 等待 Bank 与 Programming 都占用）；每个 command credit 从设备接受到它自己的响应交付。三条线的分母不是相同数量：一个 DLU 内可有多个已接受命令，共享一个 Pending 和 Host-open slot。接受命令也可能后续组装拒绝；组装超时只适用片段缺失阶段，不适用 Ready/Programming。图只画成功示例，横轴无刻度，不足以推导占用时长、最大并发或实际吞吐。
+
+署名：Ziqing Mei, Yiwei Huang, Zhiyi Zeng, Yuhao Xiao, Pu Pang, Quan Chen, Deze Zeng, Minyi Guo. HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash. Version: arXiv:2611.19861v1, 15 November 2026, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2611.19861. Source: https://arxiv.org/pdf/2611.19861v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; diagram, labels and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[337, 240, 540, 390]` PDF点；432 dpi；1218×900；PNG SHA-256 `973e5ab9016de47a22cea954c0950f8633ed61b2131cd15cd2d96e85656d8e72`。

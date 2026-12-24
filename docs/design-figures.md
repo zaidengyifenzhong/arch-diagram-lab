@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **77 个案例、196 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **78 个案例、198 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -12,9 +12,9 @@
 |---|---|
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F1-9c342e18e57ed9f2.png" alt="HBF-EventLab F1：4 KiB channel-local DLU、Core Die、TSV、NAND Die/Bank/Block/Page 与 Base Die。" width="240">](design-browse.md#browse-hardware-tool) |
 | [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-openrdma-F3-44847e64e85d61f4.png" alt="OpenRDMA F3：RQ Bitmap、DMA placement、每 QP ordered FIFO、GPU HBM payload 与 flag、SM polling。" width="240">](design-browse.md#browse-structure) |
-| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-openrdma-F4-47ae3991c595ed62.png" alt="OpenRDMA F4：CPU 预配 Slot/Grant、GPU reserve credit 和 8-byte doorbell、NIC 解码验证及 grant 反馈。" width="240">](design-browse.md#browse-flow) |
+| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F3-061a63e19d8f1a86.png" alt="HBF-EventLab F3：全局请求、通道交织、DLU、名义位置、映射记录和物理块。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse.md#browse-software) | [<img src="../gallery/assets/arxiv-2026-pcm-F3-ba8bfd2bd7164235.png" alt="PCM F3：A 为 transport/shell 事件到快照、handler、control；B 为 handler、specification、NIC datapath 三列映射。" width="240">](design-browse.md#browse-software) |
-| [协议与状态表示](design-browse.md#browse-state) | [<img src="../gallery/assets/arxiv-2025-straw-F6-626cfb0e6c85ca1a.png" alt="STRAW F6：REC 计数表、相邻/非相邻读取数计算、RPT 参数表与阈值判断。" width="240">](design-browse.md#browse-state) |
+| [协议与状态表示](design-browse.md#browse-state) | [<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F4-973e5ab9016de47a.png" alt="HBF-EventLab F4：Collecting/Ready/Programming 和 Pending、Host-open、Command credit 寿命。" width="240">](design-browse.md#browse-state) |
 | [仿真与执行工作流](design-browse.md#browse-simulation) | [<img src="../gallery/assets/arxiv-2026-pcm-F4-02d53b0fa6ed84f6.png" alt="PCM F4：规范 (NUM_ACKS/HIGH_RTT/CWND) 生成 cc_event_hook，快照槽 0–3 与 handler 的访问对应。" width="240">](design-browse.md#browse-simulation) |
 
 ## 完整案例分册
@@ -22,7 +22,7 @@
 - [系统边界、协议与资源表示](design-systems.md)：65 张完整原图卡。
 - [硬件组织、接口与工作划分](design-organization.md)：20 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
-- [数据域、专用系统与验证](design-specialized.md)：38 张完整原图卡。
+- [数据域、专用系统与验证](design-specialized.md)：40 张完整原图卡。
 
 [全部缩略图与按名称导航](design-browse.md) · [读图练习](exercises.md)
 
@@ -904,3 +904,6 @@
 
 <a id="hbf-eventlab-target-model"></a>
 [hbf-eventlab-target-model](design-specialized.md#hbf-eventlab-target-model)
+
+<a id="hbf-eventlab-address-lifetimes"></a>
+[hbf-eventlab-address-lifetimes](design-specialized.md#hbf-eventlab-address-lifetimes)
