@@ -32,11 +32,11 @@
 
 先看[同文 F3](#domain-to-store)的域点与数据块，再看 F4 的跨任务关系：分区不相同，不能只按节点编号假定一对一。这里的边表示依赖，未给出消息包数、物理放置、并行执行次数或时间间隔；边界处的完整规则及融合合法性仍须正文，不能从有限示例自行补齐或证明性能收益。
 
-[返回软件与表示缩略图](design-browse.md#browse-software)
+[返回软件与表示缩略图](design-browse-runtime.md#browse-software-cards)
 
 
 
-[返回软件接口缩略图](design-browse.md#browse-software)
+[返回软件接口缩略图](design-browse-runtime.md#browse-software-cards)
 
 
 <a id="hypas-paradigm-paths"></a>
@@ -109,7 +109,7 @@ F1 比较三种范式，F2 才展开一次工具流程：从 Input Layout 经候
 F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_and_profile` 先查询候选配置的测量记录，缺失才调用 profiling，并保留提前 `return`；`scheduler` 按优先级遍历客户端，高优先级分支在有待发 kernel 时抢占 best-effort kernel 后以默认配置启动，随后按是否仍有运行 kernel 决定 `break`。另一个分支区分配置已知、需要 profiling、正在运行和已停止后的 resume。适合表达条件与退出位置比模块连接更重要的机制：保留缩进、行号与分支，不把它们改读成每个请求都经历的阶段。此处只按完整伪代码的可见控制结构阅读，不由 `preempt` 的一个调用推算抢占延迟，也不把配置约束名称当作已测得或形式证明的时延上界。
 
 
-[返回软件接口与运行时缩略图](design-browse.md#browse-software)
+[返回软件接口与运行时缩略图](design-browse-runtime.md#browse-software-cards)
 
 
 <a id="qpilot-movable-grid"></a>
@@ -213,7 +213,7 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 
 对照[同页 F6](../gallery/papers/asplos-2025-pccheck.md#f6) 的整块 C₁／P₁，F7 用重复下标和交叠排布表达分块；上方 F5 则定位版本存在哪里。这里仅按已核原图中的标签与排布读对应关系：F7 没有带单位的时间刻度，块宽不能当实测耗时，图示三块不等于固定分块数或相等字节数；也不能从重叠本身推出加速比、持久化完成条件或崩溃恢复正确性。
 
-[返回软件接口与运行时缩略图](design-browse.md#browse-software)
+[返回软件接口与运行时缩略图](design-browse-runtime.md#browse-software-cards)
 
 <a id="radshield-protection-boundaries"></a>
 <a id="46-软件容错保护动作与条件边界分开标注"></a><!-- legacy heading -->
@@ -227,7 +227,7 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 
 介绍“软件机制放在既有硬件的哪里”时，可保留底层部件链，在另一种线型／颜色上写动作，并把可选硬件条件紧贴边界。这张图只显示角色、连接和动作位置：CPU 框数不等于必须使用的核心数，黑色双向箭头不提供带宽或时延，绿色箭头也不是一条按周期执行的完整时间线。可靠性边界的标签不能单独证明故障率、覆盖率或恢复正确性。需要继续读具体流程，可转同版 [F4 空闲期闩锁检测流程（物理 p6）](../gallery/papers/asplos-2026-radshield.md#f4)；这里不补写图外的检测或恢复保证。
 
-[返回软件接口与运行时缩略图](design-browse.md#browse-software)
+[返回软件接口与运行时缩略图](design-browse-runtime.md#browse-software-cards)
 
 <a id="step-stream-buffer-shapes"></a>
 <a id="47-流式表示形状缓冲对象与参考输入分开画"></a><!-- legacy heading -->
@@ -269,7 +269,7 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 
 展示工具诊断案例时，可保留共同输入、日志里可核的实际／期望值、具体改动位置和结果，让读者逐项对应；不要把日志细节全部换成一个“反馈”框。这里的箭头串联案例步骤，不是目标电路连线；time 50 没有单位，不能改写为 50 个硬件周期或工具耗时。11 次 mismatch 不是 11 个独立 benchmark，单次通过也不能证明总体成功率、形式等价或所有输入下的正确性。若要了解工具角色分工，可再看同版 [F1 系统总览（物理 p3，保留既有面板／图注顺序不一致提醒）](../gallery/papers/dac-2025-mage.md#f1)。
 
-[返回软件接口与运行时缩略图](design-browse.md#browse-software)
+[返回软件接口与运行时缩略图](design-browse-runtime.md#browse-software-cards)
 
 <a id="rights-trigger-location"></a>
 <a id="49-断言定位触发点与错误点使用不同标记"></a><!-- legacy heading -->
@@ -283,7 +283,7 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 
 画定位案例时，可保持源代码行号，再在分析框引用这些行号，用不同标记区分“在哪里发现失败”和“哪里被指出有问题”。这里的编号是代码位置，箭头不是目标电路连接，也不说明硬件按 16→11→13 的顺序执行。图题框明确写 Human deduction，不能把这条人工分析示意当成模型实际生成的轨迹、修复成功率或形式正确性证明。与 [MAGE F3](#mage-debug-evidence) 对照，后者保留日志内容、改动和仿真结果，本图着重把报告位置映射回代码；两图不是同一任务或同一评估。
 
-[返回软件接口与运行时缩略图](design-browse.md#browse-software)
+[返回软件接口与运行时缩略图](design-browse-runtime.md#browse-software-cards)
 
 <a id="compass-check-refine"></a>
 <a id="50-验证流程检查对象属性与细化回路分开画"></a><!-- legacy heading -->
@@ -297,7 +297,7 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 
 画迭代验证工具时，可将“被检查的表示”和“要检查的属性”分入口，并在回箭头旁标明触发细化的结果，避免用一条无条件反馈线暗示所有结果都重试。这里按图上标签区分结果，不把 Bounded Proof (timeout) 改称无界证明，也不从回路推断固定迭代次数、必然终止或验证覆盖率。框图描述工具流程，不是目标芯片数据通路；Low Overhead 是初始方案的图内描述，不是这张图提供的性能测量。本例仅用于辨认验证流程的输入、输出与反馈条件。
 
-[返回软件接口与运行时缩略图](design-browse.md#browse-software)
+[返回软件接口与运行时缩略图](design-browse-runtime.md#browse-software-cards)
 
 <a id="prism-queue-roles"></a>
 <a id="51-防护队列存放角色选择与条件出口分别标注"></a><!-- legacy heading -->
@@ -382,7 +382,7 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 
 </details>
 
-[返回软件接口缩略入口](design-browse.md#browse-software) · [返回流水线缩略入口](design-browse.md#browse-flow)
+[返回软件接口缩略入口](design-browse-runtime.md#browse-software-cards) · [返回流水线缩略入口](design-browse.md#browse-flow)
 
 <a id="pcm-handler-shell"></a>
 ## 74. PCM：软件策略的可移植接口，如何映射到不同 NIC？
@@ -413,7 +413,7 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 
 </details>
 
-[返回软件接口缩略入口](design-browse.md#browse-software) · [返回工具流程缩略入口](design-browse.md#browse-simulation)
+[返回软件接口缩略入口](design-browse-runtime.md#browse-software-cards) · [返回工具流程缩略入口](design-browse-runtime.md#browse-simulation-cards)
 
 <a id="laser-onn-training-loop"></a>
 ## 75. Laser ONN：物理神经网络如何闭合训练反馈而非只画前向？
@@ -578,4 +578,4 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 
 </details>
 
-[返回协议事件与状态表示](design-browse.md#browse-state)
+[返回协议事件与状态表示](design-browse-runtime.md#browse-state-cards)

@@ -227,7 +227,7 @@ Processor Core 外框内先列 Exec Units 与 I/D Caches，再在 MMU 内区分 
 
 与[同文 F4／F8](#representation)的地址映射、字段表示分开读：本图是一个插入前后示例。线长、块宽及编号不能给出复制字节数、真实内存地址、执行周期或插入代价；也不能仅凭图证明所有越界插入采用同样处理。本卡只解释可见变化，不补写最小距离的计算规则或物理搬移过程。
 
-[返回状态与表示缩略图](design-browse.md#browse-state)
+[返回状态与表示缩略图](design-browse-runtime.md#browse-state-cards)
 
 <a id="workflow"></a>
 <a id="5-方法工作流抽样对象与测量边界另画"></a><!-- legacy heading -->
@@ -504,7 +504,7 @@ F4 将 F3 的一次模式切换展开为 t1′ 写内存检查点与 t2′ 恢�
 
 </details>
 
-[返回仿真缩略入口](design-browse.md#browse-simulation)
+[返回仿真缩略入口](design-browse-runtime.md#browse-simulation-cards)
 
 <a id="opencxd-target-vs-hybrid"></a>
 ## 58. OpenCXD：目标 CXL-SSD 与真正运行的混合平台是两张图
@@ -623,7 +623,7 @@ F6(a) 两种颜色代表不同请求，分别由整模型实例处理，循环�
 
 </details>
 
-[返回软件接口缩略入口](design-browse.md#browse-software) · [返回状态图缩略入口](design-browse.md#browse-state)
+[返回软件接口缩略入口](design-browse-runtime.md#browse-software-cards) · [返回状态图缩略入口](design-browse-runtime.md#browse-state-cards)
 
 <a id="caraserve-cpu-gpu"></a>
 ## 64. CaraServe：从在线服务系统边界到 CPU/GPU 机制和示意时序
@@ -699,7 +699,7 @@ F8 CPU 泳道是基础模型进程发起操作，GPU 泳道是执行顺序；Nat
 
 </details>
 
-[返回系统边界缩略入口](design-browse.md#browse-structure) · [返回状态缩略入口](design-browse.md#browse-state)
+[返回系统边界缩略入口](design-browse.md#browse-structure) · [返回状态缩略入口](design-browse-runtime.md#browse-state-cards)
 
 <a id="coaxial-target-architecture"></a>
 ## 66. CoaXiaL：将内存接口从 DDR 换成 CXL 时，目标硬件图如何控制对照？
@@ -751,7 +751,7 @@ F4(a) 上半幅为 DDR 基线：芯片边缘 DDR 控制器/接口连到 DIMM；(
 
 </details>
 
-[返回状态缩略入口](design-browse.md#browse-state) · [返回数据流缩略入口](design-browse.md#browse-flow)
+[返回状态缩略入口](design-browse-runtime.md#browse-state-cards) · [返回数据流缩略入口](design-browse.md#browse-flow)
 
 <a id="beyond-binary-scheduler-migration"></a>
 ## 68. Beyond Binary Priorities：全局调度图怎么接到一次运行中迁移？
@@ -844,7 +844,7 @@ Sender 将同一 message 的 packet 按 Round Robin 分布至多个内部 transp
 
 </details>
 
-[返回协议与状态缩略入口](design-browse.md#browse-state)
+[返回协议与状态缩略入口](design-browse-runtime.md#browse-state-cards)
 
 <a id="optical-sensing-bottleneck"></a>
 ## 71. Optical image sensing：光学模型拓扑和逐层训练流程为什么不是一张图？

@@ -24,7 +24,7 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 
 画条件选择时，可借 F6 把页表层级检查、分配操作与 Yes／No 分支分开标注，再用 F4/F5 交代跨模型通道。图中不同页大小与分配路径不是每次缺页必经的统一步骤；箭头及编号不能读出真实故障耗时或分支发生概率。
 
-[返回缩略入口](design-browse.md#browse-simulation) · [整篇证据与计时层次](reading-virtuoso-figures.md)
+[返回缩略入口](design-browse-runtime.md#browse-simulation-cards) · [整篇证据与计时层次](reading-virtuoso-figures.md)
 
 <a id="virtuoso-trace-adapter"></a>
 <a id="接入现有工具画出适配过程与原有输入"></a><!-- legacy heading -->
@@ -38,7 +38,7 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 
 与[F4／F5 的通道抽象](#fault-channels)对读时，本图补的是轨迹生成和接入，不是新硬件数据通路。图内 Load／Store 示例、EOF 和编号不能给出完整指令数、执行周期或宿主耗时，也不能证明与真实操作系统行为完全一致；本卡不补写未画出的接口实现或编号步骤。
 
-[返回仿真工作流缩略图](design-browse.md#browse-simulation)
+[返回仿真工作流缩略图](design-browse-runtime.md#browse-simulation-cards)
 
 <a id="allocator-lifecycle"></a>
 <a id="17-生命周期把触发操作与分支条件写在边上"></a><!-- legacy heading -->
@@ -52,7 +52,7 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 
 **读图边界：** 这是小对象堆中一个 slab（含多个可分配块）的管理生命周期，不是每个对象的完整执行轨迹、物理内存拓扑或实测时延；边长、颜色和布局都不能用来比较性能。与[协议消息泳道](design-systems.md#protocol)对照时，先区分状态转换条件和参与者之间的消息顺序。
 
-[返回缩略图](design-browse.md#browse-state)
+[返回缩略图](design-browse-runtime.md#browse-state-cards)
 
 <a id="allocator-layout-labels"></a>
 <a id="同一组编号跨区域出现布局先于状态"></a><!-- legacy heading -->
@@ -66,7 +66,7 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 
 需要同时交代“记录放在哪里”和“记录对应哪类数据”时，可借这种分层框、范围括号和重复编号，让读者跨区定位；再用[同文 F4](#allocator-lifecycle)另画管理状态及转换条件。F2 没有时间轴或访问箭头，横向排列不是请求顺序，重复编号也不独自证明指针编码、对象搬移或数据复制；图中块宽、灰区和间距不能直接量出真实地址、容量或性能。本卡只解释图内可见组织，不补写 Ta／Tb 或一致性机制的图外定义。
 
-[返回状态与表示缩略图](design-browse.md#browse-state)
+[返回状态与表示缩略图](design-browse-runtime.md#browse-state-cards)
 
 <a id="target-vs-scheduling"></a>
 <a id="18-目标时序与宿主调度同叫线程别共用时间轴"></a><!-- legacy heading -->
@@ -96,7 +96,7 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 
 这里的 L1–L3 位于模拟要求列，不是缓存层级、实测速度或准确率排名。与上方 F2/F7 的时序和线程协作对读时，先用分类表核对条件，再看协作方式；不能从表中 Supported by 一栏推出任何负载的加速比。具体代码例子另见[同页 F4](../gallery/papers/micro-2025-omnisim.md#f4)，图中的分类条件也不能推广成所有 HLS 工具的统一标准。
 
-[返回缩略入口](design-browse.md#browse-simulation) · [OmniSim 八图专题：功能输出、目标周期与宿主时间](reading-omnisim-figures.md)
+[返回缩略入口](design-browse-runtime.md#browse-simulation-cards) · [OmniSim 八图专题：功能输出、目标周期与宿主时间](reading-omnisim-figures.md)
 
 
 <a id="vector-register-mapping"></a>
@@ -148,7 +148,7 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 
 **不能证明：** 这是简化算法流程，不是硬件时序或实测快慢路径，不能从箭头长度推出耗时、从并行框推出实际处理器数量，也不表示失败后必然恢复成功。
 
-[返回缩略图](design-browse.md#browse-state)
+[返回缩略图](design-browse-runtime.md#browse-state-cards)
 
 
 <a id="logical-tree-to-arrays"></a>
@@ -163,7 +163,7 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 
 **读图边界：** 右侧展示未优化表示的全部数组，红框才是此例优化后保留项；树边不是硬件互连或实际指针，I/O 的显式坐标及部分载荷可由结构隐含，省去数组不等于删掉逻辑运算，也不能由本图推断缓存命中或运行加速。
 
-[返回缩略图](design-browse.md#browse-state) · [F12：三栏格式声明对读](#rteaal-format-diff)
+[返回缩略图](design-browse-runtime.md#browse-state-cards) · [F12：三栏格式声明对读](#rteaal-format-diff)
 
 
 <a id="rteaal-input-output"></a>
@@ -178,7 +178,7 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 
 当工具既生成数据表示又生成执行程序时，可用两种具名出口避免把它们画成同一个“结果”；配置与被处理的电路也分别标清。连读[同文 F12 的格式声明](#rteaal-format-diff)与[F13 的树／数组表示](#logical-tree-to-arrays)，能定位这些局部图所属的工作流。图中上下排列没有编译耗时，粗 OIM 箭头不表示硬件带宽；也不能据此认定每个配置字段都影响所有阶段、两份产物可以独立执行，或仿真性能与正确性已获验证。
 
-[返回状态与表示缩略图](design-browse.md#browse-state)
+[返回状态与表示缩略图](design-browse-runtime.md#browse-state-cards)
 
 <a id="rteaal-format-diff"></a>
 <a id="先比较声明再看具体表示"></a><!-- legacy heading -->
@@ -192,7 +192,7 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 
 接着看[上方 F13](#logical-tree-to-arrays)的树与数组，区分格式声明和实例表示。三栏不是三个硬件阶段，`0`／`non-zero` 不是耗时或已量出的存储字节；仅凭这些字段不能断言任意输入的空间节省、访问顺序或加速比。本卡不扩写 U／C 及各字段的图外定义。
 
-[返回表示缩略图](design-browse.md#browse-state)
+[返回表示缩略图](design-browse-runtime.md#browse-state-cards)
 
 <a id="create-commit-boundary"></a>
 <a id="22-写入到提交用编号连接状态与指针变化"></a><!-- legacy heading -->
@@ -212,7 +212,7 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 
 **读图边界：** 线是元数据引用，编号不是实测时长；[F2(a) 的 InfiniFS／SingularFS create 基线](experimental-components.md#hmfs-f2)只说明设计动机，不是 F5 的性能验证，F6 的目录枚举也不是这里的 create 操作。
 
-[返回缩略图](design-browse.md#browse-state)
+[返回缩略图](design-browse-runtime.md#browse-state-cards)
 
 <a id="parameter-sharing"></a>
 <a id="24-参数共享结构减少了哪一维自由度"></a><!-- legacy heading -->
@@ -372,7 +372,7 @@ F6 用 Upper Layers、Concatenation Layer、PR Layer 分开层次：Type／Dest�
 
 当变换涉及多个层级时，可以像这样保留外层容器、相同名称与局部引线，让读者辨认“哪里改变了”，而不是只画四个编译阶段大框。[F3 的工具总览](#streamtensor-generation-boundary)回答产物从哪里来，本图展示产物内部表示怎样变化；[F5 的接口布局](#tensor-layout-contract)则先解释转换对象。这里只读可见操作和对应关系：红线不是跨芯片数据传输，虚线框不是物理资源占地，四面板也不是同一请求的运行时间轴；图本身不证明变换正确性、资源节省或性能收益。
 
-[返回软件表示缩略图](design-browse.md#browse-software)
+[返回软件表示缩略图](design-browse-runtime.md#browse-software-cards)
 
 <a id="streamtensor-token-model"></a>
 <a id="从逐-token-示意到容量模型保留跨面板对应"></a><!-- legacy heading -->
@@ -421,7 +421,7 @@ F6 用 Upper Layers、Concatenation Layer、PR Layer 分开层次：Type／Dest�
 
 F7 定位新增逻辑，F9 再展开批量标记：左侧 SRT 明列 arch_id／ptag，Per-way decoder 接入选择结构；中间的 ATR Cycle 1、ATR Cycle 2 由级间结构分开，右侧分别标 Bulk marking 与 SRT pipelined。需要交代某个局部逻辑怎样分级时，保留输入选择、级间边界与各输出名称，比只画“标记模块”更清楚。这里的 Cycle 标签是图中明确给出的；不能把 F7 的所有阶段也按同样方式计时，更不能由本图两个标签推出一条指令从发起到释放的完整延迟、工作频率或性能收益。图中的 SRT 字段与输出路径也不能移植为其他论文的同名机制。
 
-[返回状态与事件缩略图](design-browse.md#browse-state)
+[返回状态与事件缩略图](design-browse-runtime.md#browse-state-cards)
 
 <a id="28-电路表示同一节点何时从算子变为中间值"></a><!-- legacy heading -->
 ## 28. 电路表示：同一节点何时从算子变为中间值？
@@ -501,7 +501,7 @@ F1 的远程位置示例中，LFlush 保证传播至所属机器的缓存，RFlu
 
 </details>
 
-[返回缩略图](design-browse.md#browse-state)
+[返回缩略图](design-browse-runtime.md#browse-state-cards)
 
 <a id="cxl-topology-contrast"></a>
 <a id="先比连接组织再读操作语义"></a><!-- legacy heading -->
@@ -523,7 +523,7 @@ F1 的远程位置示例中，LFlush 保证传播至所属机器的缓存，RFlu
 
 解释服务系统怎样把硬件信息变成运行配置时，用 S1/S2/S3 边界隔开配置生成、张量程序生成和 Runtime，先追 TopoTree → Service Configuration，再看 prefill／decode 的 Hot Switch；S1/S2 在离线执行，箭头不是每次请求都重新搜索的时间线，图也不能给出切换代价。
 
-[返回缩略图](design-browse.md#browse-software)
+[返回缩略图](design-browse-runtime.md#browse-software-cards)
 
 <a id="sandwich-stage-tradeoff"></a>
 <a id="阶段取舍用相同标记对齐四种方案"></a><!-- legacy heading -->
@@ -571,7 +571,7 @@ F1 的远程位置示例中，LFlush 保证传播至所属机器的缓存，RFlu
 
 介绍多层剖析工具时，用 UCX／ucTrace 边界定位调用拦截与 completion 跟踪，再沿日志箭头到运行结束后的 Log Processing 和 Visualizer；把 MPI rank、设备归因分别接入，便于说明证据来源，但这里是采集与处理流程，连线不是物理网络拓扑，编号也不是请求的实测时长。
 
-[返回缩略图](design-browse.md#browse-software)
+[返回缩略图](design-browse-runtime.md#browse-software-cards)
 
 
 <a id="loopfrog-buffer-boundary"></a>
@@ -681,7 +681,7 @@ F4 保留 Host Memory Space／Host XPU 边界，并列三个设备实例，以 T
 
 F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与右侧 CO-read，在 N → N+1 更新旁保留 invalidation 标记。借鉴时让结构图回答“有哪些端点”，另用事件图回答“更新前后交换什么”；F6 是尾指针轮询示意，不是完整网络包传输过程，箭头间距不能读作等间隔周期或测得时延，HMC 也不能擅自等同于 F5 的某个内部框。
 
-[返回缩略图](design-browse.md#browse-state)
+[返回缩略图](design-browse-runtime.md#browse-state-cards)
 
 
 <a id="cxlnic-role-request-map"></a>
@@ -696,7 +696,7 @@ F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与�
 
 与[同文 F5／F6](#cxlnic-structure-polling)的系统连接和轮询顺序分开读：这里的角色、布局与请求表必须按面板配对，不能跨面板套用，也不能只凭①–④认定所有请求必然依次执行。(d)③ 原图写 **Host-Bias / D2H NC-wr**，保留原文，不自行改成 D2D；本卡不解决该处语义。线长、块宽和路径数不能推出访问延迟、缓存命中率或性能优劣。
 
-[返回协议与表示缩略图](design-browse.md#browse-state)
+[返回协议与表示缩略图](design-browse-runtime.md#browse-state-cards)
 
 <a id="chassis-target-description"></a>
 <a id="37-目标描述类型近似语义与成本分开标"></a><!-- legacy heading -->
@@ -730,7 +730,7 @@ F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与�
 
 **画法选择：** 表达多种候选表示时，保留分组边界、节点类型和精度标签；实际工具过程另看[同文 F1](#chassis-candidate-loop)，目标算子的字段另看[F3](#chassis-target-description)。不要把表示图直接画成唯一执行路径；颜色及各边的完整语义仍需正文定义，本卡不从着色猜测候选是否被选中。
 
-[返回软件与表示缩略图](design-browse.md#browse-software)
+[返回软件与表示缩略图](design-browse-runtime.md#browse-software-cards)
 
 <a id="chassis-candidate-loop"></a>
 
@@ -746,7 +746,7 @@ F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与�
 
 当方法既要交代最终产物，又要解释中间候选如何反复改进，可把主路径与回路分开放置，并保留共同节点及回箭头的明确终点。这里看得见流程连接，但看不出循环次数、停止条件、每阶段耗时或生成 C 的运行速度；图内 Evaluate 也不能单凭名字认作硬件实测。接看 [F3 目标描述](../gallery/papers/asplos-2025-chassis.md#f3)，可区分工具流程与目标算子的字段；二者均不应读成芯片布线。
 
-[返回缩略图](design-browse.md#browse-software)
+[返回缩略图](design-browse-runtime.md#browse-software-cards)
 
 
 <a id="same-input-new-path"></a>
@@ -775,7 +775,7 @@ F6 改用 Host Mem.、HMC、CXL-NIC 参与者竖线，对照左侧 NC-read 与�
 
 [返回结构缩略图](design-browse.md#browse-structure)
 
-[返回事件缩略图](design-browse.md#browse-state)
+[返回事件缩略图](design-browse-runtime.md#browse-state-cards)
 
 
 <a id="revelator-filter-example"></a>
@@ -820,7 +820,7 @@ Utilization Monitor 下方输入是 Hash-Based Allocation Ratios：示例中的 
 
 **借鉴画法：** 要解释优化器如何产生硬件时，像这里一样单列程序表示链、规则／成本输入和输出产物；给中间表示命名，让读者区分“被处理的数据”与“处理它的阶段”。Patterns 与 CI 不是同一层对象，HLS 是转换环节。与 [F10 候选面积—性能散点](experimental-cost.md#isamore-f10)连读，前者回答候选从哪里来，后者回答评估中怎样取舍；流程本身不能证明性能优势。
 
-[返回工具缩略入口](design-browse.md#browse-software)
+[返回工具缩略入口](design-browse-runtime.md#browse-software-cards)
 
 <a id="isamore-egraph-patterns"></a>
 ### 从总览里的 E-graph 方框，展开到等价类与模式
@@ -839,7 +839,7 @@ Utilization Monitor 下方输入是 Hash-Based Allocation Ratios：示例中的 
 
 </details>
 
-[返回工具缩略入口](design-browse.md#browse-software)
+[返回工具缩略入口](design-browse-runtime.md#browse-software-cards)
 
 <a id="isamore-vector-pruning"></a>
 ### 向量化表示变换：循环是依赖，不是时间
@@ -858,7 +858,7 @@ F9(a) 将两个匹配的标量种子打包，(b) 展开为混合标量—向量 
 
 </details>
 
-[返回工具缩略入口](design-browse.md#browse-software)
+[返回工具缩略入口](design-browse-runtime.md#browse-software-cards)
 
 <a id="isamore-pair-sampling"></a>
 ### 用定义和具体示例对照配对与采样
@@ -877,7 +877,7 @@ F8(a) 给出结构哈希、距离与采样特征定义，(b) 用✓/×标明等�
 
 </details>
 
-[返回工具缩略入口](design-browse.md#browse-software)
+[返回工具缩略入口](design-browse-runtime.md#browse-software-cards)
 
 <a id="isamore-dsl-graph"></a>
 ### 代码和图表示并列：合并子表达式不是合并硬件
@@ -896,7 +896,7 @@ F6(a) 用嵌套 Loop、List、Get 与 App 表示平方和函数，(b) 用 e-node
 
 </details>
 
-[返回工具缩略入口](design-browse.md#browse-software)
+[返回工具缩略入口](design-browse-runtime.md#browse-software-cards)
 
 <a id="isamore-motivation-comparison"></a>
 ### 动机图：对比同一计算目的下的候选式与复用范围
@@ -915,7 +915,7 @@ F1 上排把热点基本块候选式做语法合并，所得示例含多个 mux�
 
 </details>
 
-[返回工具缩略入口](design-browse.md#browse-software)
+[返回工具缩略入口](design-browse-runtime.md#browse-software-cards)
 
 <a id="isamore-bitlinear-pattern"></a>
 ### 算子与特化指令：并列展示不同抽象粒度
@@ -934,7 +934,7 @@ F13(a) 用 LayerNorm、Quant、乘法与 Dequant 表示 BitLinear 算子，数�
 
 </details>
 
-[返回工具缩略入口](design-browse.md#browse-software)
+[返回工具缩略入口](design-browse-runtime.md#browse-software-cards)
 
 <a id="gem5-image-boot-workflow"></a>
 ## 56. 仿真准备与运行分面：同一磁盘镜像跨越两类工作流
@@ -953,4 +953,4 @@ F2(a) 从 ISO 到安装软件、内核模块、gem5-bridge 和服务配置，描
 
 </details>
 
-[返回仿真缩略入口](design-browse.md#browse-simulation)
+[返回仿真缩略入口](design-browse-runtime.md#browse-simulation-cards)

@@ -13,9 +13,9 @@
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F1-9c342e18e57ed9f2.png" alt="HBF-EventLab F1：4 KiB channel-local DLU、Core Die、TSV、NAND Die/Bank/Block/Page 与 Base Die。" width="240">](design-browse.md#browse-hardware-tool) |
 | [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-openrdma-F3-44847e64e85d61f4.png" alt="OpenRDMA F3：RQ Bitmap、DMA placement、每 QP ordered FIFO、GPU HBM payload 与 flag、SM polling。" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F3-061a63e19d8f1a86.png" alt="HBF-EventLab F3：全局请求、通道交织、DLU、名义位置、映射记录和物理块。" width="240">](design-browse.md#browse-flow) |
-| [软件接口与运行时](design-browse.md#browse-software) | [<img src="../gallery/assets/arxiv-2026-pcm-F3-ba8bfd2bd7164235.png" alt="PCM F3：A 为 transport/shell 事件到快照、handler、control；B 为 handler、specification、NIC datapath 三列映射。" width="240">](design-browse.md#browse-software) |
-| [协议与状态表示](design-browse.md#browse-state) | [<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F4-973e5ab9016de47a.png" alt="HBF-EventLab F4：Collecting/Ready/Programming 和 Pending、Host-open、Command credit 寿命。" width="240">](design-browse.md#browse-state) |
-| [仿真与执行工作流](design-browse.md#browse-simulation) | [<img src="../gallery/assets/arxiv-2026-pcm-F4-02d53b0fa6ed84f6.png" alt="PCM F4：规范 (NUM_ACKS/HIGH_RTT/CWND) 生成 cc_event_hook，快照槽 0–3 与 handler 的访问对应。" width="240">](design-browse.md#browse-simulation) |
+| [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-pcm-F3-ba8bfd2bd7164235.png" alt="PCM F3：A 为 transport/shell 事件到快照、handler、control；B 为 handler、specification、NIC datapath 三列映射。" width="240">](design-browse-runtime.md#browse-software-cards) |
+| [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F4-973e5ab9016de47a.png" alt="HBF-EventLab F4：Collecting/Ready/Programming 和 Pending、Host-open、Command credit 寿命。" width="240">](design-browse-runtime.md#browse-state-cards) |
+| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-pcm-F4-02d53b0fa6ed84f6.png" alt="PCM F4：规范 (NUM_ACKS/HIGH_RTT/CWND) 生成 cc_event_hook，快照槽 0–3 与 handler 的访问对应。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
@@ -24,7 +24,7 @@
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：40 张完整原图卡。
 
-[全部缩略图与按名称导航](design-browse.md) · [读图练习](exercises.md)
+[硬件、资源与数据流缩略图](design-browse.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [读图练习](exercises.md)
 
 [单列技术资料：CloudSim Plus 工具模块／模拟对象对读](../technical/README.md#cloudsimplus-f1)（作者白皮书原图；不计论文图库或设计精选）
 
@@ -76,6 +76,15 @@
 
 <a id="仿真工具与执行工作流"></a>
 [仿真工具与执行工作流](design-browse.md#仿真工具与执行工作流)
+
+<a id="browse-software-cards"></a>
+[browse-software-cards](design-browse-runtime.md#browse-software-cards)
+
+<a id="browse-state-cards"></a>
+[browse-state-cards](design-browse-runtime.md#browse-state-cards)
+
+<a id="browse-simulation-cards"></a>
+[browse-simulation-cards](design-browse-runtime.md#browse-simulation-cards)
 
 <a id="overview"></a>
 [overview](design-systems.md#overview)
