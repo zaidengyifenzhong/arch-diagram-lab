@@ -287,5 +287,6 @@
   "thermal-data-model": "docs/design-specialized.md#thermal-data-model",
   "pcm-handler-shell": "docs/design-specialized.md#pcm-handler-shell",
   "laser-onn-training-loop": "docs/design-specialized.md#laser-onn-training-loop",
-  "openrdma-flag-credit": "docs/design-specialized.md#openrdma-flag-credit"
+  "openrdma-flag-credit": "docs/design-specialized.md#openrdma-flag-credit",
+  "openrdma-mprdma-lineage": "docs/design-specialized.md#openrdma-mprdma-lineage"
 }

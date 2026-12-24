@@ -490,3 +490,26 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 </details>
 
 [返回硬件结构缩略入口](design-browse.md#browse-structure) · [返回数据流缩略入口](design-browse.md#browse-flow)
+
+<a id="openrdma-mprdma-lineage"></a>
+### 跨代对读：从到达位图、软件完成队列到 GPU 可见通知
+
+2018 年 Lu 等人的 [MP-RDMA F6/F7，NSDI 2018，物理 p7](https://www.usenix.org/system/files/conference/nsdi18/nsdi18-lu.pdf#page=7)（原文链接，不复刻图）与上方 OpenRDMA F3/F4 对读。OpenRDMA v1 §2.3 以该文为多路径动机之一，并采用 MRC 语义；对照的是长期存在的设计问题及变化的应用接口，不主张两者直接继承。
+
+**先看图：** 2018 年位图中的 TC、2026 年的 Ordered Flag、以及归还的一份 credit，哪一个足以说明 GPU 已经看到完成？F7 的 Δ 是时间间隔吗？每个 QP（queue pair，队列对）各自维护通知顺序，为什么另一条 QP 还可能让它等待？
+
+<details><summary>对照答案：图中可见、正文条件、验证边界</summary>
+
+| 观察对象 | 图中可找的边界 | 必须查正文的条件 |
+|---|---|---|
+| MP-RDMA F6/F7 | 接收侧 E/R/T/TC 状态；发送侧序列号窗口 Δ | §3.3：只有队首消息连续收全才能推进头部，必要时生成 CQE；末尾 TC 标记本身并不是已经提交的 CQE。Δ 是包序列号距离，不是固定时间。 |
+| OpenRDMA F3/F4 | 每 QP Ordered FIFO、写往 HBM 的 flag、独立 grant 返回路径 | §4.1–4.2：同 QP 前序写入满足后才能发起 flag 写；归还 ordered credit 表示 FIFO 可复用，GPU 仍需按运行时约定观察 flag。 |
+| [OpenRDMA F18](experimental-components.md#openrdma-f18) | 屏障/输出等待分段、QP3 和 QP0 等待曲线 | §6.7：模块测试中共享退休次序导致跨 QP 队首阻塞；头请求增加 1000 ns 延迟时，已先完成的 QP3 等待由 34 变为 1034 ns。信用在 flag 写请求被接受后 2 ns 归还，早于模型中的写完成响应；这不是通用硬件时延保证。 |
+
+[MP-RDMA §3.4，物理 p8](https://www.usenix.org/system/files/conference/nsdi18/nsdi18-lu.pdf#page=8) 还解释了直接将乱序负载放入应用内存，以及标注 synchronise 的操作由发送端延迟、过早到达则接收端拒绝并反馈。这条规则不在 F6 的 TC 符号里。两代均要解决乱序数据如何安全交给消费者，但早期论文有 FPGA 原型（§4.1），OpenRDMA v1 的物理 GPU/PCIe 可见性仍待验证（[物理 p61 §7](https://arxiv.org/pdf/2611.07559v1#page=61)）。不能将这些不同实验条件当作速度演进。
+
+**画法：** 将接收状态、数据放置、消费者可见通知和容量归还标在不同的边与状态转移上；各层明确“完成”指的是什么，再用等待曲线验证实现层是否产生队首阻塞。
+
+</details>
+
+历史参考在固定 2022–2026 样本之外；不新增图库原图条目、案例或实验图计数。
