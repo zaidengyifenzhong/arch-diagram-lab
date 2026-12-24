@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 30 篇、131 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 30 篇、133 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1652,3 +1652,29 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F13 图内、图注与 §§6.1–6.3 未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F13 以 432 dpi 裁切栅格化，保留图形、坐标及标签，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+<a id="openrdma-f14"></a>
+## OpenRDMA F14：首包发出与最后一包发完，是哪一段请求延迟？
+
+[原文物理 p56](https://arxiv.org/pdf/2611.07559v1#page=56) · [读图与统计边界](../docs/experimental-cost.md#openrdma-f14)
+
+![OpenRDMA F14：消息大小与 PMTU 两组扫描，首包起发、全包发完两条折线。](assets/arxiv-2026-openrdma-F14.png)
+
+署名：Ziheng Ji、Chunyu Liu、Weihao Peng、Mingheng Mi、Pu Wang、Hai Zhang。*OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture*。[arXiv DOI 10.48550/arXiv.2611.07559](https://doi.org/10.48550/arXiv.2611.07559)。样本外补充；64 页 [arXiv:2611.07559v1](https://arxiv.org/abs/2611.07559v1)，2026-11-05 预印本，原型开发中。源文件 1,092,484 字节，SHA-256 `60fa9285cdd2022d91544a0450caa6e8a28a504aa120e742bf2a8fd08f70e604`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F14 图内、图注与 §6 未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F14 以 432 dpi 裁切栅格化，保留图形、坐标及标签，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+<a id="openrdma-f18"></a>
+## OpenRDMA F18：顺序完成的等待成本，如何拆出屏障与输出阻塞？
+
+[原文物理 p60](https://arxiv.org/pdf/2611.07559v1#page=60) · [读图与统计边界](../docs/experimental-components.md#openrdma-f18)
+
+![OpenRDMA F18：Flag 释放分段堆叠柱及 QP0/QP3 等待随头部延迟变化的折线。](assets/arxiv-2026-openrdma-F18.png)
+
+署名：Ziheng Ji、Chunyu Liu、Weihao Peng、Mingheng Mi、Pu Wang、Hai Zhang。*OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture*。[arXiv DOI 10.48550/arXiv.2611.07559](https://doi.org/10.48550/arXiv.2611.07559)。样本外补充；64 页 [arXiv:2611.07559v1](https://arxiv.org/abs/2611.07559v1)，2026-11-05 预印本，原型开发中。源文件 1,092,484 字节，SHA-256 `60fa9285cdd2022d91544a0450caa6e8a28a504aa120e742bf2a8fd08f70e604`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F18 图内、图注与 §6 未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F18 以 432 dpi 裁切栅格化，保留图形、坐标及标签，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

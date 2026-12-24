@@ -669,3 +669,22 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **数据 → 画法：** 用按消息大小分列、吞吐/时延分行的小多图协同对照，每行共享刻度；突出反例及指标定义，不以最大收益代表所有配置。 对读 [F1/F2 控制路径与硬件结构](design-systems.md#openrdma-gpu-nic)。
 
 </details>
+
+<a id="openrdma-f14"></a>
+## 原图卡：首包发出与最后一包发完，是哪一段请求延迟？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![OpenRDMA F14：消息大小与 PMTU 两组扫描，首包起发、全包发完两条折线。](../experimental/assets/arxiv-2026-openrdma-F14.png)](../experimental/assets/arxiv-2026-openrdma-F14.png)
+
+**F14，物理 p56，arXiv:2611.07559v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#openrdma-f14) · [原文](https://arxiv.org/pdf/2611.07559v1#page=56) · §6。
+
+**先看图：** 首包起发提前为何不代表整条消息已经到达？两图横轴等间距意味着等字节差吗？
+
+<details><summary>读法与证据边界</summary>
+
+§6.1、§6.4.2 的隔离 TX RTL 采用 400 MHz 模型（2.5 ns 周期）与逆序 DMA 完成。共同起点是 NIC 接收已解码请求，绿色为首帧 SOF，蓝色为所有包的最晚 EOF；不包含 GPU 发 doorbell、PCIe 传输、网络传播、对端完成。4 KiB PMTU 时 8/16 KiB 消息首包均 382.5 ns，全包发完分别为 790/1117.5 ns；说明可以边发边处理其余消息，并不代表端到端时延。右面固定 2 KiB 消息，512 B PMTU 发5包、250 ns；4 KiB PMTU 为357.5 ns；256 B 发9包、252.5 ns，分片收益非单调。横坐标是测试类别，间距不能读作线性字节差；两个面板纵轴不同。
+
+**数据 → 画法：** 同一事件起点下画多条结束边界，分别标明 SOF、EOF 或远端完成；若配置点不是等间隔连续自变量，不用视觉斜率推算成本。 对读 [F1/F2 控制路径与硬件结构](design-systems.md#openrdma-gpu-nic) 和 [F12 模型吞吐](experimental-cost.md#openrdma-f12)。
+
+</details>

@@ -2490,6 +2490,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Paired deterministic eight-message workloads, 4KiB PMTU, in-order DMA and equal-delay modeled paths; rows share scale, columns differ message size. Goodput vs mean network completion, not end-to-end or tail latency. Fixed wins at 4KiB/4QP; no universal gain."
+    },
+    {
+      "id": "arxiv-2026-openrdma-f14",
+      "source_id": "arxiv-2026-openrdma",
+      "figure": "F14",
+      "physical_page": 56,
+      "asset": "assets/arxiv-2026-openrdma-F14.png",
+      "sha256": "6f0605800fdcbdca55a86db96b60a98f5d5a1cf84fb80fbd96f61e61e870c4cf",
+      "width": 2832,
+      "height": 1104,
+      "crop_box_pdf_points": [
+        62,
+        482,
+        534,
+        666
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Isolated TX RTL, 400 MHz model, reversed DMA; decoded submission acceptance to first SOF or latest EOF, not GPU-to-GPU latency. Categorical x positions, different y scales, two fixed-factor sweeps."
+    },
+    {
+      "id": "arxiv-2026-openrdma-f18",
+      "source_id": "arxiv-2026-openrdma",
+      "figure": "F18",
+      "physical_page": 60,
+      "asset": "assets/arxiv-2026-openrdma-F18.png",
+      "sha256": "5bfafaa0400742d4a5c53ae44fd6b9ca0d46280f1cdfbc28d6da28b0a5fb20cc",
+      "width": 2832,
+      "height": 1164,
+      "crop_box_pdf_points": [
+        62,
+        163,
+        534,
+        357
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Isolated module test, 2 ns cycles; injected retirement evidence and output stalls. Flag enqueue-to-acceptance, not completion. Across four DMA lanes, completion 3,2,1,0 and retire 0,1,2,3; QP3 wait 34 to 1034 ns. Includes testbench cadence; not a physical network test."
     }
   ],
   "sources": {
@@ -3110,8 +3148,8 @@
       "url": "https://arxiv.org/pdf/2611.07559v1",
       "bytes": 1092484,
       "sha256": "60fa9285cdd2022d91544a0450caa6e8a28a504aa120e742bf2a8fd08f70e604",
-      "license_evidence": "Exact version https://arxiv.org/abs/2611.07559v1 explicitly links CC BY 4.0. F12/F13, captions and §§6.1–6.3 inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F12/F13 individually cropped at 432 dpi, original labels and axes preserved, captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2611.07559v1 explicitly links CC BY 4.0. F12/F13/F14/F18, captions and §§6.1–6.7 inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F12/F13/F14/F18 individually cropped at 432 dpi, original labels and axes preserved, captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

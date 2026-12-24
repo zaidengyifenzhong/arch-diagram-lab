@@ -600,3 +600,22 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 **数据 → 画法：** 比较两个组成分布并保留各自总量；若结论是绝对功耗，用同一 W 轴的堆叠柱或另列总量，不能只比较角度。
 
 </details>
+
+<a id="openrdma-f18"></a>
+## 原图卡：顺序完成的等待成本，如何拆出屏障与输出阻塞？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![OpenRDMA F18：Flag 释放分段堆叠柱及 QP0/QP3 等待随头部延迟变化的折线。](../experimental/assets/arxiv-2026-openrdma-F18.png)](../experimental/assets/arxiv-2026-openrdma-F18.png)
+
+**F18，物理 p60，arXiv:2611.07559v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#openrdma-f18) · [原文](https://arxiv.org/pdf/2611.07559v1#page=60) · §6。
+
+**先看图：** 为何 20/0 与 20/20 的柱相差 40 ns？右图先完成的 QP3 却要等更久，顺序错了吗？
+
+<details><summary>读法与证据边界</summary>
+
+§6.7 是隔离模块、2 ns 周期测试，区别于 F12/F14 的 2.5 ns 联合仿真。左图的横轴为 retirement delay / output stall 两组周期配置，纵轴从 Flag enqueue 至 acceptance（ns），把到 retirement input、release to ready、输出握手/阻塞分开。总计 10、50、90、210 ns；由 20/0 改 20/20 增40 ns 而非屏障条件变化，ready 的6 ns 为被注入 retirement 输入接受后的间隔。右图控制 DMA 完成顺序 3,2,1,0，退休始终 0,1,2,3；QP0 完成到退休维持6 ns，头请求再延迟1000 ns 时先完成的QP3等待由34增至1034 ns。证明的是所测顺序约束下的阻塞现象，包含测试台驱动/排空节奏，并非生产网络消息时延、实际 PCIe 完成或普遍公平性。
+
+**数据 → 画法：** 对一个完整等待区间用可加的事件段堆叠柱；再画被控制因素对不同请求的等待曲线，单位、终点、测试台时钟必须明确。 对读 [F1/F2 控制路径与硬件结构](design-systems.md#openrdma-gpu-nic) 和 [F12 模型吞吐](experimental-cost.md#openrdma-f12)。
+
+</details>

@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **131 张实验原图（30 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **133 张实验原图（30 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -113,6 +113,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **顺序完成的等待成本，如何拆出屏障与输出阻塞？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F18.png" alt="OpenRDMA F18：Flag 释放分段堆叠柱及 QP0/QP3 等待随头部延迟变化的折线。" width="260">](../experimental/assets/arxiv-2026-openrdma-F18.png)<br>[读法](experimental-components.md#openrdma-f18) · [署名](../experimental/README.md#openrdma-f18) | 对一个完整等待区间用可加的事件段堆叠柱；再画被控制因素对不同请求的等待曲线，单位、终点、测试台时钟必须明确。 |
 | **两种芯片版本的功耗扇区能直接比较瓦数吗？**<br>[<img src="../experimental/assets/arxiv-2022-photofourier-F12.png" alt="PhotoFourier F12：CG 与 NG 两种模型的功耗组成饼图。" width="260">](../experimental/assets/arxiv-2022-photofourier-F12.png)<br>[读法](experimental-components.md#photofourier-f12) · [署名](../experimental/README.md#photofourier-f12) | 比较两个组成分布并保留各自总量；若结论是绝对功耗，用同一 W 轴的堆叠柱或另列总量，不能只比较角度。 |
 | **单一系统功耗构成为什么可以画饼图，跨系统却不宜只比扇区？**<br>[<img src="../experimental/assets/arxiv-2022-photofourier-F6.png" alt="PhotoFourier F6：单 PFCU 基准功耗构成，DAC 43%、ADC 42%、MRR 11%、互连 3%、激光 1%。" width="260">](../experimental/assets/arxiv-2022-photofourier-F6.png)<br>[读法](experimental-components.md#photofourier-f6) · [署名](../experimental/README.md#photofourier-f6) | 饼图适合组成单一整体且份额总和为 100%；跨系统或比较绝对 W 应用同轴柱/分组堆叠柱，显式保留总量。 |
 | **回收引起的额外页复制有多少，怎样比较内部工作量？**<br>[<img src="../experimental/assets/arxiv-2025-straw-F8.png" alt="STRAW F8：1K/2K PEC 各六种工作负载下三方案对 BLOCK 归一化的 RR 页复制数量。" width="260">](../experimental/assets/arxiv-2025-straw-F8.png)<br>[读法](experimental-components.md#straw-f8) · [署名](../experimental/README.md#straw-f8) | 用分组柱按工作负载和磨损条件配对，标清归一化分母；不要把内部额外工作量当寿命或全部写入。 |
@@ -151,6 +152,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **首包发出与最后一包发完，是哪一段请求延迟？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F14.png" alt="OpenRDMA F14：消息大小与 PMTU 两组扫描，首包起发、全包发完两条折线。" width="260">](../experimental/assets/arxiv-2026-openrdma-F14.png)<br>[读法](experimental-cost.md#openrdma-f14) · [署名](../experimental/README.md#openrdma-f14) | 同一事件起点下画多条结束边界，分别标明 SOF、EOF 或远端完成；若配置点不是等间隔连续自变量，不用视觉斜率推算成本。 |
 | **多路径调度在什么消息大小和 QP 数下反而变差？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F13.png" alt="OpenRDMA F13：3 种消息大小、3 种 QP 数、两种调度策略；上吞吐、下平均完成时间。" width="260">](../experimental/assets/arxiv-2026-openrdma-F13.png)<br>[读法](experimental-cost.md#openrdma-f13) · [署名](../experimental/README.md#openrdma-f13) | 用按消息大小分列、吞吐/时延分行的小多图协同对照，每行共享刻度；突出反例及指标定义，不以最大收益代表所有配置。 |
 | **同为 Gb/s，链路配置、序列化速率和有效数据吞吐有何区别？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F12.png" alt="OpenRDMA F12：批大小扫描及三种负载/DMA 顺序的 goodput 柱。" width="260">](../experimental/assets/arxiv-2026-openrdma-F12.png)<br>[读法](experimental-cost.md#openrdma-f12) · [署名](../experimental/README.md#openrdma-f12) | 同轴区分有效字节速率、模型序列化速率与配置上限；混合参数用明确的分组标签，单变量对照要标明其余条件。 |
 | **跨论文对比中，缺失柱、对数轴与不同功耗口径怎么读？**<br>[<img src="../experimental/assets/arxiv-2022-photofourier-F13.png" alt="PhotoFourier F13：三个 ImageNet CNN 的吞吐、能效及逆 EDP 分组柱。" width="260">](../experimental/assets/arxiv-2022-photofourier-F13.png)<br>[读法](experimental-cost.md#photofourier-f13) · [署名](../experimental/README.md#photofourier-f13) | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 |
