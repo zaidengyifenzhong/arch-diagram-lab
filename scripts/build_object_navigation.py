@@ -14,7 +14,7 @@ SUPPLEMENTAL_LINKS = {
     '机器学习训练与推理系统': {'atc-2025-deepserve': (1, 2)},
     '矩阵与张量计算内核': {'ics-2025-fused3s': (1, 2, 3, 4)},
     '文件、存储与缓存软件': {'socc-2025-hmfs': (1, 3, 4, 5, 6), 'eurosys-2026-ldc': (1, 4, 5)},
-    '模拟器与仿真平台': {'taco-2026-looppoint': (2, 4), 'ispass-2026-gem5-reproducible': (2,), 'iiswc-2026-cxlclustersim': (1, 3, 4), 'mascots-2025-opencxd': (1, 7)},
+    '模拟器与仿真平台': {'taco-2026-looppoint': (2, 4), 'ispass-2026-gem5-reproducible': (2,), 'iiswc-2026-cxlclustersim': (1, 3, 4), 'mascots-2025-opencxd': (1, 7), 'ispass-2024-muchisim': (1,)},
 }
 
 

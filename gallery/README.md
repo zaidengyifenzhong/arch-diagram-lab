@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**56篇 / 261个非实验图示条目（259个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**57篇 / 262个非实验图示条目（260个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -335,3 +335,8 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 机器学习训练与推理系统 · 服务/资源分层与异步执行 · 2张
 
 [![DeepServe F1：Frontend、JE/TE、RTC 群组、预热池、集群管理器与三代 NPU 资源形态。](assets/atc-2025-deepserve-F1-dc4a65a36530d511.png)](papers/atc-2025-deepserve.md#f1) · [F2 引擎与泳道](papers/atc-2025-deepserve.md#f2)
+
+## [MuchiSim · ISPASS 2024 / arXiv v2 · 样本外补充](papers/ispass-2024-muchisim.md)
+模拟器与仿真平台 · 多芯粒多核系统的层级硬件与网络模拟（样本外） · 1张
+
+[![MuchiSim F1：Tile 内部、计算芯粒、封装、节点与集群五层目标硬件抽象。](assets/ispass-2024-muchisim-F1-94156231bf1be12c.png)](papers/ispass-2024-muchisim.md#f1) · [F2 空间活动热图（实验轨）](../docs/experimental-sensitivity.md#muchisim-f2)

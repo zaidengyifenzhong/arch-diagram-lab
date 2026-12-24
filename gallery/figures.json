@@ -5789,6 +5789,28 @@
       "attribution": "Junhao Hu, Jiang Xu, Zhixia Liu, Yulong He, Yuetao Chen, Hao Xu, Jiang Liu, Jie Meng, Baoquan Zhang, Shining Wan, Gengyuan Dan, Zhiyu Dong, Zhihao Ren, Changhong Liu, Tao Xie, Dayun Lin, Qin Zhang, Yue Yu, Hao Feng, Xusheng Chen, Yizhou Shan. DeepServe: Serverless Large Language Model Serving at Scale. USENIX ATC 2025 (https://www.usenix.org/conference/atc25/presentation/hu-junhao); arXiv author preprint. arXiv DOI: https://doi.org/10.48550/arXiv.2501.14417. Version: arXiv:2501.14417v3, 9 June 2025, 16-page author preprint; publisher binary equivalence not asserted. Source: https://arxiv.org/pdf/2501.14417v3. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from the exact versioned arXiv PDF at 432 dpi; all labels, arrows and panels retained; caption excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "DeepServe F2：左侧 FlowServe Master/Executor 组件层次，右侧 KV cache 预取与模型执行的异步泳道。",
       "source_note": "F2(a) 将 F1 的 TE 继续展开：外部 TE Shell 与 FlowServe Engine 分界，Master 有 Scheduler 与 RTC 元数据，下面 per-NPU Executor 有 model generator、RTC Executor 和 DistFlow，广播 IPC 连接相关组件。F2(b) 换成 sched-enqueue、RTC、DistFlow、sched-loop、Model Generators 五条异步执行泳道；§4.2 说明先查缓存位置、用成本模型决定是否预取，再异步 populate/transfer，完成后请求进入就绪状态，调度与模型计算并行。Launch 与 Batch/Sample 的编号用于表达安排和重叠，不是实测耗时，右图没有时间单位。图注说明 FlowServe 可不依赖 TE Shell 部署；模型生成模块支持不同后端，不能把框当成每块 NPU 的硬件电路。"
+    },
+    {
+      "id": "ispass-2024-muchisim-F1-94156231bf1be12c",
+      "asset": "assets/ispass-2024-muchisim-F1-94156231bf1be12c.png",
+      "paper_id": "ispass-2024-muchisim",
+      "paper_short": "MuchiSim · ISPASS 2024 / arXiv v2 · 样本外补充",
+      "paper_title": "MuchiSim: A Simulation Framework for Design Exploration of Multi-Chip Manycore Systems",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "多芯粒多核目标硬件层次结构图",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 3084,
+      "height": 636,
+      "source_url": "https://arxiv.org/pdf/2312.10244v2",
+      "source_page_url": "https://arxiv.org/pdf/2312.10244v2#page=4",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from the exact versioned arXiv PDF at 432 dpi; all five hierarchy labels, boundaries and arrows retained; caption excluded; no redrawing or recoloring.",
+      "attribution": "Marcelo Orenes-Vera, Esin Tureci, Margaret Martonosi, David Wentzlaff. MuchiSim: A Simulation Framework for Design Exploration of Multi-Chip Manycore Systems. ISPASS 2024; DOI: https://doi.org/10.1109/ISPASS61541.2024.00015. Version: arXiv:2312.10244v2, 22 April 2024, 13-page author version headed ISPASS 2024; publisher binary equivalence not asserted. Source: https://arxiv.org/pdf/2312.10244v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact versioned arXiv PDF at 432 dpi; all five hierarchy labels, boundaries and arrows retained; caption excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "MuchiSim F1：Tile 内部、计算芯粒、封装、节点与集群五层目标硬件抽象。",
+      "source_note": "F1 由 Tile→Compute chiplet→Chip Package→Node→Cluster 五层展开。Tile 包括一个或多个 PU、TSU、路由器 R 和私有本地存储 PLM，任务队列映射至 PLM；计算芯粒内部是 X×Y tile 网格，PHY 位于边缘；芯粒形成封装，DRAM 芯粒是可选配置，并非每个 tile 都附有 DRAM。封装进入节点 PCB，再由节点组成集群。虚线表示跨层局部对应与层次嵌套，实线箭头表示概念性的互连，图中省略号、框尺寸和示例芯粒数不能当固定硬件配置或实际物理尺寸。§III-A 说明 PLM 可作为 cache 或 scratchpad、NoC 及链路可配置。图是被模拟对象 DUT，不画宿主线程、软件调用、模拟算法或周期。"
     }
   ],
   "paper_objects": [
@@ -6071,6 +6093,11 @@
       "paper_id": "atc-2025-deepserve",
       "object_group": "机器学习训练与推理系统",
       "specific_object": "DeepServe serverless 大模型推理与异步调度引擎（样本外）"
+    },
+    {
+      "paper_id": "ispass-2024-muchisim",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "多芯粒多核系统的层级硬件与网络模拟（样本外）"
     }
   ],
   "reading_guides": [
@@ -8460,7 +8487,24 @@
           "url": "https://arxiv.org/pdf/2501.14417v3#page=5"
         }
       ]
+    },
+    {
+      "paper_id": "ispass-2024-muchisim",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "多芯粒多核系统的层级硬件与网络模拟（样本外）",
+      "conditional_design_advice": "先画被模拟硬件的层级与通信边界，明确可选资源和数量变量；跨层虚线区别于硬件互连。",
+      "this_paper_figure_sequence": "F1（物理p4）目标硬件五层架构 → F2（物理p8）逐 Tile 模拟活动热图（实验轨，仅动画静态首帧）。",
+      "source_ambiguity_or_scope": "arXiv:2312.10244v2, 22 April 2024, 13-page author version headed ISPASS 2024; publisher binary equivalence not asserted；样本外补充；DUT 抽象不等于仿真实验的每份配置或宿主硬件。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2312.10244v2#page=4"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录56篇论文的261个非实验图示条目（259个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe 共17篇／78张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录57篇论文的262个非实验图示条目（260个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim 共18篇／79张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

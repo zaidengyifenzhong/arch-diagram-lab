@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 59 个案例、160 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 60 个案例、161 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -25,6 +25,7 @@
 
 | 目标硬件的组件与互连 | 生成模拟器与 RTL 的工具流程 |
 |---|---|
+| **如何逐级展开 Tile、Chiplet、Package、Node？**<br>[<img src="../gallery/assets/ispass-2024-muchisim-F1-94156231bf1be12c.png" alt="MuchiSim F1：Tile 内部、计算芯粒、封装、节点与集群五层目标硬件抽象。" width="240">](../gallery/papers/ispass-2024-muchisim.md#f1)<br>[F1 原图与署名](../gallery/papers/ispass-2024-muchisim.md#f1) · [读法](design-systems.md#muchisim-target-hierarchy) | 五级实体层次；展开虚线不是网络连线，DRAM 芯粒不必始终存在。 |
 | **F1：目标硬件**<br>[<img src="../gallery/assets/mascots-2025-opencxd-F1-7c64a8a604f11270.png" alt="OpenCXD F1：虚拟地址映射至主机 DRAM 或 CXL 内存区域，展开 SSD 控制器、DRAM 与 NAND。" width="240">](../gallery/papers/mascots-2025-opencxd.md#f1)<br>[原图与署名](../gallery/papers/mascots-2025-opencxd.md#f1) · [目标与实现对读](design-systems.md#opencxd-target-vs-hybrid) | **F7：实物 SSD 在环**<br>[<img src="../gallery/assets/mascots-2025-opencxd-F7-506556b845b48fec.png" alt="OpenCXD F7：x86 模拟器执行 trace，LLC miss 经封装的 NVMe 命令触发实物 SSD 固件，再返回设备时延。" width="240">](../gallery/papers/mascots-2025-opencxd.md#f7)<br>[原图与署名](../gallery/papers/mascots-2025-opencxd.md#f7) · [目标与实现对读](design-systems.md#opencxd-target-vs-hybrid) |
 | **目标集群如何与联合模拟器分工对应起来？**<br>[<img src="../gallery/assets/iiswc-2026-cxlclustersim-F1-d02c4daa194e1c81.png" alt="CXL-ClusterSim F1：本地多核缓存与 DDR、CXL 类互连及远端 DDR 控制器；叠加 gem5 和 SST 的模拟责任边界。" width="240">](../gallery/assets/iiswc-2026-cxlclustersim-F1-d02c4daa194e1c81.png)<br>[F1 原图与署名](../gallery/papers/iiswc-2026-cxlclustersim.md#f1) | [先画目标硬件再叠加模拟器边界](design-systems.md#cxlclustersim-target-boundary)：CXL 互连与 SST/gem5 责任不是同一种线。 |
 | [<img src="../gallery/assets/micro-2025-quartz-F3-970b96e1e742e25f.png" alt="Quartz F3：chiplet 内的 tile 与互连，局部展开 PE、Router 和 Scratchpad" width="240">](../gallery/papers/micro-2025-quartz.md#f3)<br>[Quartz F3 · p4 · 来源与许可](../gallery/papers/micro-2025-quartz.md#f3) · [读法](design-organization.md#hardware-vs-tool) | [<img src="../gallery/assets/isca-2025-assassyn-F3-4c249b7e781d32ba.png" alt="Assassyn F3：语言前端经编译与改写生成模拟器和 RTL 两种后端" width="240">](../gallery/papers/isca-2025-assassyn.md#f3)<br>[Assassyn F3 · p3 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f3) · [已有完整图与读法](design-systems.md#simulator-vs-rtl) |

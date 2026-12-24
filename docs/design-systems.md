@@ -555,3 +555,22 @@ F2(a) 将 F1 的 TE 继续展开：外部 TE Shell 与 FlowServe Engine 分界�
 </details>
 
 [返回系统结构缩略入口](design-browse.md#browse-structure) · [流水线缩略入口](design-browse.md#browse-flow)
+
+<a id="muchisim-target-hierarchy"></a>
+## 60. MuchiSim：一张图如何展开从 Tile 到 Cluster 的目标硬件？
+
+[![MuchiSim F1：Tile 内部、计算芯粒、封装、节点与集群五层目标硬件抽象。](../gallery/assets/ispass-2024-muchisim-F1-94156231bf1be12c.png)](../gallery/papers/ispass-2024-muchisim.md#f1)
+
+*样本外新原图 · MuchiSim F1，ISPASS 2024 / arXiv:2312.10244v2，物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/ispass-2024-muchisim.md#f1) · [原文页](https://arxiv.org/pdf/2312.10244v2#page=4)*
+
+**先看图：** Tile 与芯粒之间的虚线是否是网络链路？每个封装必须放 DRAM 芯粒吗？能从画出的矩形数量算出一次模拟的处理器总数吗？
+
+<details><summary>答案与可复用画法</summary>
+
+F1 由 Tile→Compute chiplet→Chip Package→Node→Cluster 五层展开。Tile 包括一个或多个 PU、TSU、路由器 R 和私有本地存储 PLM，任务队列映射至 PLM；计算芯粒内部是 X×Y tile 网格，PHY 位于边缘；芯粒形成封装，DRAM 芯粒是可选配置，并非每个 tile 都附有 DRAM。封装进入节点 PCB，再由节点组成集群。虚线表示跨层局部对应与层次嵌套，实线箭头表示概念性的互连，图中省略号、框尺寸和示例芯粒数不能当固定硬件配置或实际物理尺寸。§III-A 说明 PLM 可作为 cache 或 scratchpad、NoC 及链路可配置。图是被模拟对象 DUT，不画宿主线程、软件调用、模拟算法或周期。
+
+**画法：** 在总览图上为每一级组件明确单位及数量参数（例如 X×Y Tile），让局部展开线和互连方向采用不同编码；可选资源用图注说明，省略号与框大小不作为数量或几何尺寸。与 [CXL-ClusterSim F1](#cxlclustersim-target-boundary) 对比：MuchiSim F1 只给 DUT 层次，CXL-ClusterSim F1 还叠加 gem5 与 SST 的求解责任域。另看 [MuchiSim F2](experimental-sensitivity.md#muchisim-f2)：F2 的 Tile 网格活动百分比来自目标硬件模拟，在 F1 的 Tile 概念上建立空间对应；F1 不提供该实验每层参数，F2 也不能显示所有芯粒／封装／集群的物理状态。
+
+</details>
+
+[返回硬件与工具缩略入口](design-browse.md#browse-hardware-tool)

@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录52篇论文的251个非实验图示条目（249个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE 共13篇／68张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录57篇论文的262个非实验图示条目（260个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim 共18篇／79张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -6656,6 +6656,42 @@
       ],
       "dpi": 432,
       "review_note": "p5 Figure 2, complete (a) and (b), caption and §4.2 inspected; all lane labels and event numbers retained. Figure caption references ATB as software backend rather than third-party figure credit; no specific figure exception found. Nonexperimental structural and execution-timeline illustration, not measured duration."
+    },
+    {
+      "id": "ispass-2024-muchisim-F1-94156231bf1be12c",
+      "asset": "assets/ispass-2024-muchisim-F1-94156231bf1be12c.png",
+      "paper_id": "ispass-2024-muchisim",
+      "paper_short": "MuchiSim · ISPASS 2024 / arXiv v2 · 样本外补充",
+      "paper_title": "MuchiSim: A Simulation Framework for Design Exploration of Multi-Chip Manycore Systems",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "多芯粒多核目标硬件层次结构图",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 3084,
+      "height": 636,
+      "source_url": "https://arxiv.org/pdf/2312.10244v2",
+      "source_page_url": "https://arxiv.org/pdf/2312.10244v2#page=4",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from the exact versioned arXiv PDF at 432 dpi; all five hierarchy labels, boundaries and arrows retained; caption excluded; no redrawing or recoloring.",
+      "attribution": "Marcelo Orenes-Vera, Esin Tureci, Margaret Martonosi, David Wentzlaff. MuchiSim: A Simulation Framework for Design Exploration of Multi-Chip Manycore Systems. ISPASS 2024; DOI: https://doi.org/10.1109/ISPASS61541.2024.00015. Version: arXiv:2312.10244v2, 22 April 2024, 13-page author version headed ISPASS 2024; publisher binary equivalence not asserted. Source: https://arxiv.org/pdf/2312.10244v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact versioned arXiv PDF at 432 dpi; all five hierarchy labels, boundaries and arrows retained; caption excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "MuchiSim F1：Tile 内部、计算芯粒、封装、节点与集群五层目标硬件抽象。",
+      "source_note": "F1 由 Tile→Compute chiplet→Chip Package→Node→Cluster 五层展开。Tile 包括一个或多个 PU、TSU、路由器 R 和私有本地存储 PLM，任务队列映射至 PLM；计算芯粒内部是 X×Y tile 网格，PHY 位于边缘；芯粒形成封装，DRAM 芯粒是可选配置，并非每个 tile 都附有 DRAM。封装进入节点 PCB，再由节点组成集群。虚线表示跨层局部对应与层次嵌套，实线箭头表示概念性的互连，图中省略号、框尺寸和示例芯粒数不能当固定硬件配置或实际物理尺寸。§III-A 说明 PLM 可作为 cache 或 scratchpad、NoC 及链路可配置。图是被模拟对象 DUT，不画宿主线程、软件调用、模拟算法或周期。",
+      "sha256": "94156231bf1be12c5c489d31ea4afed8a392cd350a08c21693a95b96df167e14",
+      "source_pdf_sha256": "a0378b0de58d4ede32e3f4f259f56c33286156806735210430dec013148db452",
+      "license_evidence_url": "https://arxiv.org/abs/2312.10244v2",
+      "size_bytes": 178291,
+      "git_blob_sha": "fc988eb486f52567a8fd0b78ee768cfc4c3f4b6d",
+      "source_version": "arXiv:2312.10244v2, 22 April 2024, 13-page author version headed ISPASS 2024; publisher binary equivalence not asserted",
+      "crop_box_pdf_points": [
+        49,
+        48,
+        563,
+        154
+      ],
+      "dpi": 432,
+      "review_note": "Fig. 1 p4 and caption, §III-A p3–4; full five-level diagram inspected. No figure-specific third-party credit or license exception; no fabricated physical geometry or actual configuration. Nonexperimental parameterized DUT hierarchy."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."
