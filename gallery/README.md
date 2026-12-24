@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**59篇 / 265个非实验图示条目（263个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**60篇 / 267个非实验图示条目（265个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -348,3 +348,7 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 ## [BlockLLM · arXiv v2 · 样本外补充](papers/arxiv-2024-blockllm.md)
 
 [![BlockLLM F1：离线 block zoo、等价关系与 stitch，在线 scheduler、agent、请求与 KV cache。](assets/arxiv-2024-blockllm-F1-203a03d7ce9afbf3.png)](papers/arxiv-2024-blockllm.md#f1) · [![BlockLLM F6：整模型独立部署与块部署，两种请求跨实例时 KV cache 可用性。](assets/arxiv-2024-blockllm-F6-e602866e85cbb38a.png)](papers/arxiv-2024-blockllm.md#f6) · [F17 请求到达与 F18 CDF（实验轨）](../docs/experimental-sensitivity.md#blockllm-f18)
+
+## [2D-ThermAl · arXiv v2 / TCAD DOI · 样本外补充](papers/tcad-2025-thermal.md)
+
+[![2D-ThermAl F2：电路 netlist 和活动表输入 EDA，再由 FEA 生成初始与后续热场。](assets/tcad-2025-thermal-F2-762781101271bc7a.png)](papers/tcad-2025-thermal.md#f2) · [![2D-ThermAl F4：条件图像编码、特征拼接、位置编码、解码、物理损失和多步预测。](assets/tcad-2025-thermal-F4-1c8fcdefcadea7e9.png)](papers/tcad-2025-thermal.md#f4) · [F5/F6 热场与误差验证（实验轨）](../docs/experimental-validation.md#thermal-f5)

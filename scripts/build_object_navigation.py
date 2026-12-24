@@ -11,6 +11,7 @@ from scripts.build_experimental_navigation import combined_text as experimental_
 
 # Selected supplemental reading links only; never part of fixed-sample coverage.
 SUPPLEMENTAL_LINKS = {
+    'EDA工具与电路设计表示': {'tcad-2025-thermal': (2, 4)},
     '机器学习训练与推理系统': {'atc-2025-deepserve': (1, 2), 'grades-nda-2025-gnn-stream': (3,), 'arxiv-2024-blockllm': (1, 6)},
     '矩阵与张量计算内核': {'ics-2025-fused3s': (1, 2, 3, 4)},
     '文件、存储与缓存软件': {'socc-2025-hmfs': (1, 3, 4, 5, 6), 'eurosys-2026-ldc': (1, 4, 5)},

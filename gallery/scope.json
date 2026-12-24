@@ -265,7 +265,9 @@
     "ispass-2024-muchisim-F1-94156231bf1be12c",
     "grades-nda-2025-gnn-stream-F3-e2ef3edac867247f",
     "arxiv-2024-blockllm-F1-203a03d7ce9afbf3",
-    "arxiv-2024-blockllm-F6-e602866e85cbb38a"
+    "arxiv-2024-blockllm-F6-e602866e85cbb38a",
+    "tcad-2025-thermal-F2-762781101271bc7a",
+    "tcad-2025-thermal-F4-1c8fcdefcadea7e9"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -296,9 +298,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 59,
-    "entries": 265,
-    "original_figure_entries": 263,
+    "papers": 60,
+    "entries": 267,
+    "original_figure_entries": 265,
     "mechanism_subregions": 2
   },
   "supplemental_papers": [
@@ -502,6 +504,14 @@
       "figure_numbers": [
         1,
         6
+      ]
+    },
+    {
+      "paper_id": "tcad-2025-thermal",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        2,
+        4
       ]
     }
   ]

@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 62 个案例、164 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 63 个案例、166 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -88,6 +88,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **热场生成模型的输入、网络、训练约束与时间步递推**<br>[<img src="../gallery/assets/tcad-2025-thermal-F4-1c8fcdefcadea7e9.png" alt="2D-ThermAl F4：条件图像编码、特征拼接、位置编码、解码、物理损失和多步预测。" width="240">](../gallery/papers/tcad-2025-thermal.md#f4)<br>[F4 · p6 · 署名与许可](../gallery/papers/tcad-2025-thermal.md#f4) · [读法](design-specialized.md#thermal-data-model) | 将训练损失、模型数据流与时间步递推分开。 |
 | **如何展开递归邻域？**<br>[<img src="../gallery/assets/grades-nda-2025-gnn-stream-F3-e2ef3edac867247f.png" alt="GNN Stream F3：两跳邻居采样、特征检索、子图组装、异步模型推理及 Kafka 输出。" width="240">](../gallery/papers/grades-nda-2025-gnn-stream.md#f3)<br>[F3 · p6 · 署名与许可](../gallery/papers/grades-nda-2025-gnn-stream.md#f3) · [读法](design-systems.md#gnn-stream-pipeline) | 阶段上方交代数据表示，下方说明可读状态，模型异步返回和 Kafka 输出的边界不能混为一谈。 |
 | **如何把结构与异步执行分开画？**<br>[<img src="../gallery/assets/atc-2025-deepserve-F2-78608d6c9114bdb4.png" alt="DeepServe F2：左侧 FlowServe Master/Executor 组件层次，右侧 KV cache 预取与模型执行的异步泳道。" width="240">](../gallery/papers/atc-2025-deepserve.md#f2)<br>[原图与署名](../gallery/papers/atc-2025-deepserve.md#f2) · [读法](design-systems.md#deepserve-executor-hierarchy) | 左图组件层次，右图泳道解释预取和模型计算重叠，不给实测时长。 |
 | **部件连接和通信／计算重叠怎样分面？**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F7-15d3ad473023bbc0.png" alt="CHIME F7：PIM处理单元设计与无气泡流水机制图" width="240">](../gallery/papers/isca-2026-chime.md#f7)<br>[F7 · p7 · 署名与许可](../gallery/papers/isca-2026-chime.md#f7) · [对读](design-specialized.md#chime-placement-pipeline) | 左侧放硬件边界，右侧放流水关系；示意不等于测量时间线。 |
@@ -132,6 +133,7 @@
 
 | 原图 | 读图边界 |
 |---|---|
+| **EDA 功耗输入到有限元热场标签的数据生成流程**<br>[<img src="../gallery/assets/tcad-2025-thermal-F2-762781101271bc7a.png" alt="2D-ThermAl F2：电路 netlist 和活动表输入 EDA，再由 FEA 生成初始与后续热场。" width="240">](../gallery/papers/tcad-2025-thermal.md#f2)<br>[F2 · p3 · 署名与许可](../gallery/papers/tcad-2025-thermal.md#f2) · [读法](design-specialized.md#thermal-data-model) | EDA/FEA 数据准备并非模型推理。 |
 | **离线块库与在线服务系统双域总览**<br>[<img src="../gallery/assets/arxiv-2024-blockllm-F1-203a03d7ce9afbf3.png" alt="BlockLLM F1：离线 block zoo、等价关系与 stitch，在线 scheduler、agent、请求与 KV cache。" width="240">](../gallery/papers/arxiv-2024-blockllm.md#f1)<br>[F1 · p2 · 署名与许可](../gallery/papers/arxiv-2024-blockllm.md#f1) · [读法](design-systems.md#blockllm-block-zoo) | 候选表与在线调用区分，逻辑块不是物理 GPU。 |
 | [<img src="../gallery/assets/asplos-2026-isamore-F1-dd8575ea400bbce8.png" alt="ISAMORE F1：热点语法合并与领域级语义复用的动机示意图。" width="240">](../gallery/assets/asplos-2026-isamore-F1-dd8575ea400bbce8.png)<br>[F1 原图与署名](../gallery/papers/asplos-2026-isamore.md#f1) | [动机：比较候选式和复用范围](design-execution.md#isamore-motivation-comparison)：示例操作数不能替代实测面积或速度。 |
 | [<img src="../gallery/assets/asplos-2026-isamore-F13-ed52e6455582c2a3.png" alt="ISAMORE F13：BitLinear 算子与识别出的向量化定制指令模式并排。" width="240">](../gallery/assets/asplos-2026-isamore-F13-ed52e6455582c2a3.png)<br>[F13 原图与署名](../gallery/papers/asplos-2026-isamore.md#f13) | [算子与特化指令](design-execution.md#isamore-bitlinear-pattern)：算子数据流与模式表达式的箭头含义不同。 |

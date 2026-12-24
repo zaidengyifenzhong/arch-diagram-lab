@@ -354,3 +354,32 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 画目标硬件概览时，可把队列／窗口、功能块和出口端口画成不同形状，再将阶段名称放在旁边，避免把每个术语都画成一个串联模块。这里只按原图定位部件和标签：不能把左侧虚线当成已证明的绕过 Stack Engine 的执行旁路，也不能由窗口格数、向下箭头数或端口数量推断每周期吞吐、队列实际深度或指令时延。图没有指令轨迹与周期刻度，不能据此补出动态行为；本例只用于正常处理器结构的图法，不展开论文其他机制或攻击内容。研究对象仍是既有 CPU/GPU 处理器与执行构件。
 
 [返回流水线与跨层数据流缩略图](design-browse.md#browse-flow)
+
+<a id="thermal-data-model"></a>
+## 63. 2D-ThermAl：参考热场如何生成，训练和递推如何衔接？
+
+**先看图：** F2 的 FEA 输出是实测标签吗？F4 的物理正则化属于目标电路、训练约束还是推理硬件？标注 3D geometry 是否等价于三维热场输出？
+
+### F2 · EDA 功耗输入到有限元热场标签的数据生成流程
+
+[![2D-ThermAl F2：电路 netlist 和活动表输入 EDA，再由 FEA 生成初始与后续热场。](../gallery/assets/tcad-2025-thermal-F2-762781101271bc7a.png)](../gallery/papers/tcad-2025-thermal.md#f2)
+
+*样本外原图 · arXiv:2512.01163v2，物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/tcad-2025-thermal.md#f2) · [原文页](https://arxiv.org/pdf/2512.01163v2#page=3)*
+
+### F4 · 热场生成模型的输入、网络、训练约束与时间步递推
+
+[![2D-ThermAl F4：条件图像编码、特征拼接、位置编码、解码、物理损失和多步预测。](../gallery/assets/tcad-2025-thermal-F4-1c8fcdefcadea7e9.png)](../gallery/papers/tcad-2025-thermal.md#f4)
+
+*样本外原图 · arXiv:2512.01163v2，物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/tcad-2025-thermal.md#f4) · [原文页](https://arxiv.org/pdf/2512.01163v2#page=6)*
+
+<details><summary>答案与可复用画法</summary>
+
+左绿框从 circuit netlist 和 activity table 进入 EDA，产生功耗分布；右橙框把热参数、3D 几何与电气数据交给有限元分析，输出温度场序列。小热图用来说明各阶段的数据对象，未提供定量色条、比较组或误差，不能从颜色重建实验数据。§III 说明使用 Cadence 与 COMSOL，生成 256×256 的二维温度图，映射到文中 1mm×1mm die；物理建模使用三维几何并不表示 ThermAl 推理输出是三维温度张量。材料、边界条件来自实验测得或文献值，不代表图中的温度本身经过真实芯片传感器测量。
+
+上方绿框画图像对 E/E′ 与 query I 的特征编码、拼接、位置编码及解码输出 I′；GT 和 RMSE、自动微分及物理正则化位于训练约束侧。图内参考图像对边标 Training only*，§IV-A 也称其在训练中提供上下文，但同节又定义模型输入含该图像对；不擅自推断推理阶段其具体缓存或省略实现。下方展开神经网络的编码/解码和 skip/residual 连接；右侧 X_t1→ThermAl→X_t2…表示温度场逐步预测，重复模块不是多个物理硬件实例、箭头间距也非真实或宿主运行时间。小温度图是输入输出表示示例，无独立定量评估标尺。
+
+**画法：** 首先用工具域与数据对象区分参考生成；再单独展开模型输入/预测、训练损失和迭代调用。用带单位的结果图交代热场精度，不以管线图中的示例热图替代验证。接看 [F5/F6](experimental-validation.md#thermal-f5)：预测和 GT 的空间对照验证相对于有限元参考的误差，训练中的物理约束不能直接证明真实芯片一致性。
+
+</details>
+
+[返回软件接口缩略入口](design-browse.md#browse-software) · [返回流水线缩略入口](design-browse.md#browse-flow)

@@ -5877,6 +5877,50 @@
       "attribution": "Bodun Hu, Jiamin Li, Le Xu, Myungjin Lee, Akshay Jajoo, Geon-Woo Kim, Hong Xu, Aditya Akella. BlockLLM: Multi-tenant Finer-grained Serving for Large Language Models. Version: arXiv:2404.18322v2, 23 Sep 2024, 15-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2404.18322. Source: https://arxiv.org/pdf/2404.18322v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from the exact arXiv v2 PDF at 432 dpi, original labels, boundaries and arrows retained; numbered caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "BlockLLM F6：整模型独立部署与块部署，两种请求跨实例时 KV cache 可用性。",
       "source_note": "F6(a) 两种颜色代表不同请求，分别由整模型实例处理，循环箭头表示自回归后续迭代沿原实例；(b) 细粒度部署把 Block A1/A2 作为不同实例，A1 与 B 可以同时处理两种请求，但蓝色请求若改派 A2，图中标明 No KV cache。§3 C2 说明每个块被独立配置、可处理不同批次，后续迭代却需要此前请求的 KV cache。颜色区分请求及缺失状态情形，红线不是实测慢路径耗时，也不等于已执行迁移；后续的重算、传输、调度选择需另读正文。"
+    },
+    {
+      "id": "tcad-2025-thermal-F2-762781101271bc7a",
+      "asset": "assets/tcad-2025-thermal-F2-762781101271bc7a.png",
+      "paper_id": "tcad-2025-thermal",
+      "paper_short": "2D-ThermAl · arXiv v2 / TCAD DOI · 样本外补充",
+      "paper_title": "2D-ThermAl: Physics-Informed Framework for Thermal Analysis of Circuits using Generative AI",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "EDA 功耗输入到有限元热场标签的数据生成流程",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1530,
+      "height": 1062,
+      "source_url": "https://arxiv.org/pdf/2512.01163v2",
+      "source_page_url": "https://arxiv.org/pdf/2512.01163v2#page=3",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from the exact arXiv v2 PDF at 432 dpi; original embedded illustrative thermal maps, labels, boundaries and arrows retained; numbered caption excluded; no redraw or recoloring.",
+      "attribution": "Soumyadeep Chandra, Sayeed Shafayet Chowdhury, Kaushik Roy. 2D-ThermAl: Physics-Informed Framework for Thermal Analysis of Circuits using Generative AI. Version: arXiv:2512.01163v2, 2 May 2026, 12-page author manuscript; arXiv metadata links DOI 10.1109/TCAD.2025.3642715; generic LaTeX journal header not treated as publication metadata; publisher binary equivalence not asserted. DOI: https://doi.org/10.1109/TCAD.2025.3642715. Source: https://arxiv.org/pdf/2512.01163v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from the exact arXiv v2 PDF at 432 dpi; original embedded illustrative thermal maps, labels, boundaries and arrows retained; numbered caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "2D-ThermAl F2：电路 netlist 和活动表输入 EDA，再由 FEA 生成初始与后续热场。",
+      "source_note": "左绿框从 circuit netlist 和 activity table 进入 EDA，产生功耗分布；右橙框把热参数、3D 几何与电气数据交给有限元分析，输出温度场序列。小热图用来说明各阶段的数据对象，未提供定量色条、比较组或误差，不能从颜色重建实验数据。§III 说明使用 Cadence 与 COMSOL，生成 256×256 的二维温度图，映射到文中 1mm×1mm die；物理建模使用三维几何并不表示 ThermAl 推理输出是三维温度张量。材料、边界条件来自实验测得或文献值，不代表图中的温度本身经过真实芯片传感器测量。"
+    },
+    {
+      "id": "tcad-2025-thermal-F4-1c8fcdefcadea7e9",
+      "asset": "assets/tcad-2025-thermal-F4-1c8fcdefcadea7e9.png",
+      "paper_id": "tcad-2025-thermal",
+      "paper_short": "2D-ThermAl · arXiv v2 / TCAD DOI · 样本外补充",
+      "paper_title": "2D-ThermAl: Physics-Informed Framework for Thermal Analysis of Circuits using Generative AI",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "热场生成模型的输入、网络、训练约束与时间步递推",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 3102,
+      "height": 1770,
+      "source_url": "https://arxiv.org/pdf/2512.01163v2",
+      "source_page_url": "https://arxiv.org/pdf/2512.01163v2#page=6",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from the exact arXiv v2 PDF at 432 dpi; original embedded illustrative thermal maps, labels, boundaries and arrows retained; numbered caption excluded; no redraw or recoloring.",
+      "attribution": "Soumyadeep Chandra, Sayeed Shafayet Chowdhury, Kaushik Roy. 2D-ThermAl: Physics-Informed Framework for Thermal Analysis of Circuits using Generative AI. Version: arXiv:2512.01163v2, 2 May 2026, 12-page author manuscript; arXiv metadata links DOI 10.1109/TCAD.2025.3642715; generic LaTeX journal header not treated as publication metadata; publisher binary equivalence not asserted. DOI: https://doi.org/10.1109/TCAD.2025.3642715. Source: https://arxiv.org/pdf/2512.01163v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from the exact arXiv v2 PDF at 432 dpi; original embedded illustrative thermal maps, labels, boundaries and arrows retained; numbered caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "2D-ThermAl F4：条件图像编码、特征拼接、位置编码、解码、物理损失和多步预测。",
+      "source_note": "上方绿框画图像对 E/E′ 与 query I 的特征编码、拼接、位置编码及解码输出 I′；GT 和 RMSE、自动微分及物理正则化位于训练约束侧。图内参考图像对边标 Training only*，§IV-A 也称其在训练中提供上下文，但同节又定义模型输入含该图像对；不擅自推断推理阶段其具体缓存或省略实现。下方展开神经网络的编码/解码和 skip/residual 连接；右侧 X_t1→ThermAl→X_t2…表示温度场逐步预测，重复模块不是多个物理硬件实例、箭头间距也非真实或宿主运行时间。小温度图是输入输出表示示例，无独立定量评估标尺。"
     }
   ],
   "paper_objects": [
@@ -6174,6 +6218,11 @@
       "paper_id": "arxiv-2024-blockllm",
       "object_group": "机器学习训练与推理系统",
       "specific_object": "多租户 LLM 块粒度模型复用与 KV cache 状态协调（样本外）"
+    },
+    {
+      "paper_id": "tcad-2025-thermal",
+      "object_group": "EDA工具与电路设计表示",
+      "specific_object": "电路功耗到热场数据的有限元模拟和物理约束预测（样本外）"
     }
   ],
   "reading_guides": [
@@ -8621,7 +8670,31 @@
           "url": "https://arxiv.org/pdf/2404.18322v2#page=5"
         }
       ]
+    },
+    {
+      "paper_id": "tcad-2025-thermal",
+      "primary_object": "EDA工具与电路设计表示",
+      "specific_object": "电路功耗到热场数据的有限元模拟和物理约束预测（样本外）",
+      "conditional_design_advice": "将生成训练参考的工具链、模型的训练约束与推理递推分开；明确温度图的模拟来源及空间维度。",
+      "this_paper_figure_sequence": "F2（物理p3）数据生成 → F4（物理p6）模型与损失/递推 → F5/F6（物理p8，实验轨）热场和误差验证。",
+      "source_ambiguity_or_scope": "arXiv:2512.01163v2, 2 May 2026, 12-page author manuscript; arXiv metadata links DOI 10.1109/TCAD.2025.3642715; generic LaTeX journal header not treated as publication metadata; publisher binary equivalence not asserted；样本外；图内缩略热图是数据对象示例，非独立实验结果；模拟参考不是真机温度。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2512.01163v2#page=3"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://arxiv.org/pdf/2512.01163v2#page=6"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录59篇论文的265个非实验图示条目（263个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM 共20篇／82张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录60篇论文的267个非实验图示条目（265个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl 共21篇／84张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

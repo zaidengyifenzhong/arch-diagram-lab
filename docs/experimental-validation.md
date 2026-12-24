@@ -188,6 +188,8 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 [![2D-ThermAl F5：十行样例的初始场、四个中间步、t=100预测与参考及逐像素误差。](../experimental/assets/tcad-2025-thermal-F5.png)](../experimental/assets/tcad-2025-thermal-F5.png)
 
+[先读参考热场生成 F2 与模型 F4](design-specialized.md#thermal-data-model)。
+
 **2D-ThermAl F5，arXiv:2512.01163v2（2026-05-02），物理 p8，样本外。** [署名与 CC BY 4.0](../experimental/README.md#thermal-f5) · [原图、图注与 §VI](https://arxiv.org/pdf/2512.01163v2#page=8)。
 
 每一行是一组样例，横向从 Input t=1 到 Intermediate Steps t=5/10/20/50，再到 t=100 的预测 Output、GT 与 Error Map。最后三列用浅蓝边框明确比较对象；误差色条标 20、10、0，但没有在图内注明单位，温度图本身也未给独立色条、空间尺度或物理时间单位。§III、§VI 说明参考场来自模拟而非真实芯片温度测量；作者明确实际测量验证仍有待完成。
