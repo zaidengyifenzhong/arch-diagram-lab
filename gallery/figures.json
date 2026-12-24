@@ -5921,6 +5921,72 @@
       "attribution": "Soumyadeep Chandra, Sayeed Shafayet Chowdhury, Kaushik Roy. 2D-ThermAl: Physics-Informed Framework for Thermal Analysis of Circuits using Generative AI. Version: arXiv:2512.01163v2, 2 May 2026, 12-page author manuscript; arXiv metadata links DOI 10.1109/TCAD.2025.3642715; generic LaTeX journal header not treated as publication metadata; publisher binary equivalence not asserted. DOI: https://doi.org/10.1109/TCAD.2025.3642715. Source: https://arxiv.org/pdf/2512.01163v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from the exact arXiv v2 PDF at 432 dpi; original embedded illustrative thermal maps, labels, boundaries and arrows retained; numbered caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "2D-ThermAl F4：条件图像编码、特征拼接、位置编码、解码、物理损失和多步预测。",
       "source_note": "上方绿框画图像对 E/E′ 与 query I 的特征编码、拼接、位置编码及解码输出 I′；GT 和 RMSE、自动微分及物理正则化位于训练约束侧。图内参考图像对边标 Training only*，§IV-A 也称其在训练中提供上下文，但同节又定义模型输入含该图像对；不擅自推断推理阶段其具体缓存或省略实现。下方展开神经网络的编码/解码和 skip/residual 连接；右侧 X_t1→ThermAl→X_t2…表示温度场逐步预测，重复模块不是多个物理硬件实例、箭头间距也非真实或宿主运行时间。小温度图是输入输出表示示例，无独立定量评估标尺。"
+    },
+    {
+      "id": "arxiv-2024-caraserve-F6-20f024150a2da06a",
+      "asset": "assets/arxiv-2024-caraserve-F6-20f024150a2da06a.png",
+      "paper_id": "arxiv-2024-caraserve",
+      "paper_short": "CaraServe · arXiv v1 · 样本外补充",
+      "paper_title": "CaraServe: CPU-Assisted and Rank-Aware LoRA Serving for Generative LLM Inference",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "集群调度、服务节点与 CPU/GPU 资源边界",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1266,
+      "height": 972,
+      "source_url": "https://arxiv.org/pdf/2401.11240v1",
+      "source_page_url": "https://arxiv.org/pdf/2401.11240v1#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 6 cropped from the exact arXiv v1 PDF at 432 dpi; original labels, boundaries, arrows and legend retained; numbered caption excluded; no redraw or recoloring.",
+      "attribution": "Suyi Li, Hanfeng Lu, Tianyuan Wu, Minchen Yu, Qizhen Weng, Xusheng Chen, Yizhou Shan, Binhang Yuan, Wei Wang. CaraServe: CPU-Assisted and Rank-Aware LoRA Serving for Generative LLM Inference. Version: arXiv:2401.11240v1, 20 Jan 2024, 14-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2401.11240. Source: https://arxiv.org/pdf/2401.11240v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from the exact arXiv v1 PDF at 432 dpi; original labels, boundaries, arrows and legend retained; numbered caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "CaraServe F6：调度器、请求队列、GPU 基础模型、CPU/GPU LoRA、共享内存与全局注册表。",
+      "source_note": "F6 用叠框表示多个推理 server；①调度器接收、②派发请求、③队列取请求、④推理、⑤流式返回。Global LoRA Registry 保存 rank 和权重文件路径等元数据；Local LoRA Repository 保留节点内存中的适配器。Base LLM 固定在 GPU，CPU/GPU LoRA 共同服务；共享内存框是 CPU/GPU 协调的数据交换抽象，不是具体总线拓扑。图中注册表未画出全部控制路径，不能数 GPU 图标得出实际部署数量。"
+    },
+    {
+      "id": "arxiv-2024-caraserve-F7-84c6180f0920d7e9",
+      "asset": "assets/arxiv-2024-caraserve-F7-84c6180f0920d7e9.png",
+      "paper_id": "arxiv-2024-caraserve",
+      "paper_short": "CaraServe · arXiv v1 · 样本外补充",
+      "paper_title": "CaraServe: CPU-Assisted and Rank-Aware LoRA Serving for Generative LLM Inference",
+      "figure_number": 7,
+      "figure_title": "图 7",
+      "figure_type": "Transformer 局部数据流与适配器驻留分支",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 1344,
+      "height": 720,
+      "source_url": "https://arxiv.org/pdf/2401.11240v1",
+      "source_page_url": "https://arxiv.org/pdf/2401.11240v1#page=6",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 7 cropped from the exact arXiv v1 PDF at 432 dpi; original labels, boundaries, arrows and legend retained; numbered caption excluded; no redraw or recoloring.",
+      "attribution": "Suyi Li, Hanfeng Lu, Tianyuan Wu, Minchen Yu, Qizhen Weng, Xusheng Chen, Yizhou Shan, Binhang Yuan, Wei Wang. CaraServe: CPU-Assisted and Rank-Aware LoRA Serving for Generative LLM Inference. Version: arXiv:2401.11240v1, 20 Jan 2024, 14-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2401.11240. Source: https://arxiv.org/pdf/2401.11240v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 7 cropped from the exact arXiv v1 PDF at 432 dpi; original labels, boundaries, arrows and legend retained; numbered caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "CaraServe F7：单层 Transformer、LoRA on GPU? 分支、共享内存和隔离的 CPU LoRA 进程。",
+      "source_note": "F7 虚线划分基础 LLM 进程与 CPU LoRA 进程。输入 x 经过归一化并进入 WQ/WK/WV 与适配器分支。适配器在 GPU 时使用 GPU LoRA；否则经共享内存发送 x，CPU 计算 xAB 后传回基础模型 attention。§4.1 说明 GPU 侧 xW 可同时计算；加载完成由 GPU LoRA 接替后续 prefill 和 decode。框与箭头说明数据依赖、条件分支和进程边界，四个 CPU LoRA 框不是四个固定核，也没有实测时间。"
+    },
+    {
+      "id": "arxiv-2024-caraserve-F8-ea01cddc0cdb516b",
+      "asset": "assets/arxiv-2024-caraserve-F8-ea01cddc0cdb516b.png",
+      "paper_id": "arxiv-2024-caraserve",
+      "paper_short": "CaraServe · arXiv v1 · 样本外补充",
+      "paper_title": "CaraServe: CPU-Assisted and Rank-Aware LoRA Serving for Generative LLM Inference",
+      "figure_number": 8,
+      "figure_title": "图 8",
+      "figure_type": "CPU 发起与 GPU 执行的两方案示意时序",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 1440,
+      "height": 624,
+      "source_url": "https://arxiv.org/pdf/2401.11240v1",
+      "source_page_url": "https://arxiv.org/pdf/2401.11240v1#page=6",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 8 cropped from the exact arXiv v1 PDF at 432 dpi; original labels, boundaries, arrows and legend retained; numbered caption excluded; no redraw or recoloring.",
+      "attribution": "Suyi Li, Hanfeng Lu, Tianyuan Wu, Minchen Yu, Qizhen Weng, Xusheng Chen, Yizhou Shan, Binhang Yuan, Wei Wang. CaraServe: CPU-Assisted and Rank-Aware LoRA Serving for Generative LLM Inference. Version: arXiv:2401.11240v1, 20 Jan 2024, 14-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2401.11240. Source: https://arxiv.org/pdf/2401.11240v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from the exact arXiv v1 PDF at 432 dpi; original labels, boundaries, arrows and legend retained; numbered caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "CaraServe F8：Native 和 CaraServe 的 CPU/GPU 泳道、CUDA kernel、MemCpy、Signal 与同步等待块。",
+      "source_note": "F8 CPU 泳道是基础模型进程发起操作，GPU 泳道是执行顺序；Native F1 产生 x 后通过 F2 拷贝到 host，显式同步等待结束才发信号 F3 并发起 F4。CaraServe 把异步复制和信号接合为 F2′/F3′，按 §4.2 设备队列 FIFO 保留数据依赖，而非取消正确性约束。图注和脚注明确省略 CPU LoRA 的 xAB 计算。红斜纹 Time Saved 是示意，不含数值尺度，不可用框宽估算总请求时延；看 F11 的可见加载开销，但不能把 F8 的局部省时量等同 F11 的差值。"
     }
   ],
   "paper_objects": [
@@ -6223,6 +6289,11 @@
       "paper_id": "tcad-2025-thermal",
       "object_group": "EDA工具与电路设计表示",
       "specific_object": "电路功耗到热场数据的有限元模拟和物理约束预测（样本外）"
+    },
+    {
+      "paper_id": "arxiv-2024-caraserve",
+      "object_group": "机器学习训练与推理系统",
+      "specific_object": "多租户 LoRA 在线服务中的 CPU/GPU 协作、调度与异步调用（样本外）"
     }
   ],
   "reading_guides": [
@@ -8694,7 +8765,38 @@
           "url": "https://arxiv.org/pdf/2512.01163v2#page=6"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2024-caraserve",
+      "primary_object": "机器学习训练与推理系统",
+      "specific_object": "多租户 LoRA 在线服务中的 CPU/GPU 协作、调度与异步调用（样本外）",
+      "conditional_design_advice": "先区分集群层、节点内数据路径与 CPU/GPU 执行时序；仅在实验图中读取定量时延。",
+      "this_paper_figure_sequence": "F6（物理p5）集群与节点边界 → F7（物理p6）逐层数据流 → F8（物理p6）CPU/GPU 示意时序 → F10/F11（物理p9，实验轨）。",
+      "source_ambiguity_or_scope": "arXiv:2401.11240v1, 20 Jan 2024, 14-page preprint; formal proceedings edition not asserted；样本外；F8 省略 CPU LoRA 计算，未给时间刻度。",
+      "source_examples": [
+        {
+          "figure_id": "F6",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2401.11240v1#page=5"
+        },
+        {
+          "figure_id": "F7",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://arxiv.org/pdf/2401.11240v1#page=6"
+        },
+        {
+          "figure_id": "F8",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://arxiv.org/pdf/2401.11240v1#page=6"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录60篇论文的267个非实验图示条目（265个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl 共21篇／84张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录61篇论文的270个非实验图示条目（268个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe 共22篇／87张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

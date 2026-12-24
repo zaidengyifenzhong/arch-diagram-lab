@@ -624,3 +624,46 @@ F6(a) 两种颜色代表不同请求，分别由整模型实例处理，循环�
 </details>
 
 [返回软件接口缩略入口](design-browse.md#browse-software) · [返回状态图缩略入口](design-browse.md#browse-state)
+
+<a id="caraserve-cpu-gpu"></a>
+## 64. CaraServe：从在线服务系统边界到 CPU/GPU 机制和示意时序
+
+**先看图：** 全局注册表里面放实际 GPU 权重还是描述信息？适配器未驻留时，哪些 tensor 经过共享内存？时序图省略了哪个过程？红色省时区域能否直接换算成毫秒？
+
+### F6 · 集群调度、服务节点与 CPU/GPU 资源边界
+
+[![CaraServe F6：调度器、请求队列、GPU 基础模型、CPU/GPU LoRA、共享内存与全局注册表。](../gallery/assets/arxiv-2024-caraserve-F6-20f024150a2da06a.png)](../gallery/papers/arxiv-2024-caraserve.md#f6)
+
+*样本外原图 · arXiv:2401.11240v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2024-caraserve.md#f6) · [原文页](https://arxiv.org/pdf/2401.11240v1#page=5)*
+
+### F7 · Transformer 局部数据流与适配器驻留分支
+
+[![CaraServe F7：单层 Transformer、LoRA on GPU? 分支、共享内存和隔离的 CPU LoRA 进程。](../gallery/assets/arxiv-2024-caraserve-F7-84c6180f0920d7e9.png)](../gallery/papers/arxiv-2024-caraserve.md#f7)
+
+*样本外原图 · arXiv:2401.11240v1，物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2024-caraserve.md#f7) · [原文页](https://arxiv.org/pdf/2401.11240v1#page=6)*
+
+### F8 · CPU 发起与 GPU 执行的两方案示意时序
+
+[![CaraServe F8：Native 和 CaraServe 的 CPU/GPU 泳道、CUDA kernel、MemCpy、Signal 与同步等待块。](../gallery/assets/arxiv-2024-caraserve-F8-ea01cddc0cdb516b.png)](../gallery/papers/arxiv-2024-caraserve.md#f8)
+
+*样本外原图 · arXiv:2401.11240v1，物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2024-caraserve.md#f8) · [原文页](https://arxiv.org/pdf/2401.11240v1#page=6)*
+
+<details><summary>答案与可复用画法</summary>
+
+F6 用叠框表示多个推理 server；①调度器接收、②派发请求、③队列取请求、④推理、⑤流式返回。Global LoRA Registry 保存 rank 和权重文件路径等元数据；Local LoRA Repository 保留节点内存中的适配器。Base LLM 固定在 GPU，CPU/GPU LoRA 共同服务；共享内存框是 CPU/GPU 协调的数据交换抽象，不是具体总线拓扑。图中注册表未画出全部控制路径，不能数 GPU 图标得出实际部署数量。
+
+**画法：** 先画集群职责和节点内算力/存储边界，编号是请求事件，不是硬件周期。
+
+F7 虚线划分基础 LLM 进程与 CPU LoRA 进程。输入 x 经过归一化并进入 WQ/WK/WV 与适配器分支。适配器在 GPU 时使用 GPU LoRA；否则经共享内存发送 x，CPU 计算 xAB 后传回基础模型 attention。§4.1 说明 GPU 侧 xW 可同时计算；加载完成由 GPU LoRA 接替后续 prefill 和 decode。框与箭头说明数据依赖、条件分支和进程边界，四个 CPU LoRA 框不是四个固定核，也没有实测时间。
+
+**画法：** 展开总览中的一个具体 tensor 与返回路径，区分进程边界、分支条件及数据依赖。
+
+F8 CPU 泳道是基础模型进程发起操作，GPU 泳道是执行顺序；Native F1 产生 x 后通过 F2 拷贝到 host，显式同步等待结束才发信号 F3 并发起 F4。CaraServe 把异步复制和信号接合为 F2′/F3′，按 §4.2 设备队列 FIFO 保留数据依赖，而非取消正确性约束。图注和脚注明确省略 CPU LoRA 的 xAB 计算。红斜纹 Time Saved 是示意，不含数值尺度，不可用框宽估算总请求时延；看 F11 的可见加载开销，但不能把 F8 的局部省时量等同 F11 的差值。
+
+**画法：** 同一类事件分泳道对齐，显式画等待与省略对象；示意红区不是定量数据。
+
+从 [F10 请求级的三个 CDF](experimental-sensitivity.md#caraserve-f10) 与 [F11 加载/迭代分解](experimental-components.md#caraserve-f11) 再核对：两张实验图可以说明该工作负载下的观察，但不能从三张设计图尺寸推导分布或单独归因。
+
+</details>
+
+[返回系统边界缩略入口](design-browse.md#browse-structure) · [返回流水线缩略入口](design-browse.md#browse-flow)

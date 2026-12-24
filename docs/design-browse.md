@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 63 个案例、166 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 64 个案例、169 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -46,6 +46,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **集群调度、服务节点与 CPU/GPU 资源边界**<br>[<img src="../gallery/assets/arxiv-2024-caraserve-F6-20f024150a2da06a.png" alt="CaraServe F6：调度器、请求队列、GPU 基础模型、CPU/GPU LoRA、共享内存与全局注册表。" width="240">](../gallery/papers/arxiv-2024-caraserve.md#f6)<br>[F6 · p5 · 署名与许可](../gallery/papers/arxiv-2024-caraserve.md#f6) · [读法](design-systems.md#caraserve-cpu-gpu) | 先画集群职责和节点内算力/存储边界，编号是请求事件，不是硬件周期。 |
 | **服务角色与资源集群怎样分层？**<br>[<img src="../gallery/assets/atc-2025-deepserve-F1-dc4a65a36530d511.png" alt="DeepServe F1：Frontend、JE/TE、RTC 群组、预热池、集群管理器与三代 NPU 资源形态。" width="240">](../gallery/papers/atc-2025-deepserve.md#f1)<br>[原图与署名](../gallery/papers/atc-2025-deepserve.md#f1) · [读法](design-systems.md#deepserve-executor-hierarchy) | 注明已部署 Gen1/Gen2 与规划 Gen3，抽象层次不是时序。 |
 | **阶段名称怎样变成明确的局部流水线？**<br>[<img src="../gallery/assets/micro-2025-atr-F9-5675b3fae584c031.png" alt="ATR F9：SRT 与译码输入、Cycle 1/2 及两路输出" width="240">](../gallery/papers/micro-2025-atr.md#f9)<br>[F9 · p7 · 完整图与署名](../gallery/papers/micro-2025-atr.md#f9) · [读法](design-execution.md#atr-bulk-marking-pipeline) | 保留级间结构、显式周期标签与输出名；不从框距推断端到端耗时。 |
 | **局部检查流水线属于哪套主机—设备系统？**<br>[<img src="../gallery/assets/asplos-2026-naylor-F9-46a7f0f8348461b5.png" alt="CHERI-SIMT F9：SIMTight SM、Host CPU 与共享 Tag Controller 的系统连接" width="240">](../gallery/papers/asplos-2026-naylor.md#f9)<br>[F9 · p9 · 完整图与署名](../gallery/papers/asplos-2026-naylor.md#f9) · [读法](design-execution.md#cheri-host-device-system) | 分别保留 SM 与 CPU 路径，再找共享控制器；Host 标签不自动代表仿真器宿主。 |
@@ -88,6 +89,8 @@
 
 | 原图 | 原图 |
 |---|---|
+| **CPU 发起与 GPU 执行的两方案示意时序**<br>[<img src="../gallery/assets/arxiv-2024-caraserve-F8-ea01cddc0cdb516b.png" alt="CaraServe F8：Native 和 CaraServe 的 CPU/GPU 泳道、CUDA kernel、MemCpy、Signal 与同步等待块。" width="240">](../gallery/papers/arxiv-2024-caraserve.md#f8)<br>[F8 · p6 · 署名与许可](../gallery/papers/arxiv-2024-caraserve.md#f8) · [读法](design-systems.md#caraserve-cpu-gpu) | 同一类事件分泳道对齐，显式画等待与省略对象；示意红区不是定量数据。 |
+| **Transformer 局部数据流与适配器驻留分支**<br>[<img src="../gallery/assets/arxiv-2024-caraserve-F7-84c6180f0920d7e9.png" alt="CaraServe F7：单层 Transformer、LoRA on GPU? 分支、共享内存和隔离的 CPU LoRA 进程。" width="240">](../gallery/papers/arxiv-2024-caraserve.md#f7)<br>[F7 · p6 · 署名与许可](../gallery/papers/arxiv-2024-caraserve.md#f7) · [读法](design-systems.md#caraserve-cpu-gpu) | 展开总览中的一个具体 tensor 与返回路径，区分进程边界、分支条件及数据依赖。 |
 | **热场生成模型的输入、网络、训练约束与时间步递推**<br>[<img src="../gallery/assets/tcad-2025-thermal-F4-1c8fcdefcadea7e9.png" alt="2D-ThermAl F4：条件图像编码、特征拼接、位置编码、解码、物理损失和多步预测。" width="240">](../gallery/papers/tcad-2025-thermal.md#f4)<br>[F4 · p6 · 署名与许可](../gallery/papers/tcad-2025-thermal.md#f4) · [读法](design-specialized.md#thermal-data-model) | 将训练损失、模型数据流与时间步递推分开。 |
 | **如何展开递归邻域？**<br>[<img src="../gallery/assets/grades-nda-2025-gnn-stream-F3-e2ef3edac867247f.png" alt="GNN Stream F3：两跳邻居采样、特征检索、子图组装、异步模型推理及 Kafka 输出。" width="240">](../gallery/papers/grades-nda-2025-gnn-stream.md#f3)<br>[F3 · p6 · 署名与许可](../gallery/papers/grades-nda-2025-gnn-stream.md#f3) · [读法](design-systems.md#gnn-stream-pipeline) | 阶段上方交代数据表示，下方说明可读状态，模型异步返回和 Kafka 输出的边界不能混为一谈。 |
 | **如何把结构与异步执行分开画？**<br>[<img src="../gallery/assets/atc-2025-deepserve-F2-78608d6c9114bdb4.png" alt="DeepServe F2：左侧 FlowServe Master/Executor 组件层次，右侧 KV cache 预取与模型执行的异步泳道。" width="240">](../gallery/papers/atc-2025-deepserve.md#f2)<br>[原图与署名](../gallery/papers/atc-2025-deepserve.md#f2) · [读法](design-systems.md#deepserve-executor-hierarchy) | 左图组件层次，右图泳道解释预取和模型计算重叠，不给实测时长。 |

@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**60篇 / 267个非实验图示条目（265个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**61篇 / 270个非实验图示条目（268个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -352,3 +352,7 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 ## [2D-ThermAl · arXiv v2 / TCAD DOI · 样本外补充](papers/tcad-2025-thermal.md)
 
 [![2D-ThermAl F2：电路 netlist 和活动表输入 EDA，再由 FEA 生成初始与后续热场。](assets/tcad-2025-thermal-F2-762781101271bc7a.png)](papers/tcad-2025-thermal.md#f2) · [![2D-ThermAl F4：条件图像编码、特征拼接、位置编码、解码、物理损失和多步预测。](assets/tcad-2025-thermal-F4-1c8fcdefcadea7e9.png)](papers/tcad-2025-thermal.md#f4) · [F5/F6 热场与误差验证（实验轨）](../docs/experimental-validation.md#thermal-f5)
+
+## [CaraServe · arXiv v1 · 样本外补充](papers/arxiv-2024-caraserve.md)
+
+[![CaraServe F6：调度器、请求队列、GPU 基础模型、CPU/GPU LoRA、共享内存与全局注册表。](assets/arxiv-2024-caraserve-F6-20f024150a2da06a.png)](papers/arxiv-2024-caraserve.md#f6) · [![CaraServe F7：单层 Transformer、LoRA on GPU? 分支、共享内存和隔离的 CPU LoRA 进程。](assets/arxiv-2024-caraserve-F7-84c6180f0920d7e9.png)](papers/arxiv-2024-caraserve.md#f7) · [![CaraServe F8：Native 和 CaraServe 的 CPU/GPU 泳道、CUDA kernel、MemCpy、Signal 与同步等待块。](assets/arxiv-2024-caraserve-F8-ea01cddc0cdb516b.png)](papers/arxiv-2024-caraserve.md#f8) · [F10 三类时延 CDF 与 F11 分解（实验轨）](../docs/experimental-sensitivity.md#caraserve-f10)

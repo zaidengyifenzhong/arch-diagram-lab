@@ -267,7 +267,10 @@
     "arxiv-2024-blockllm-F1-203a03d7ce9afbf3",
     "arxiv-2024-blockllm-F6-e602866e85cbb38a",
     "tcad-2025-thermal-F2-762781101271bc7a",
-    "tcad-2025-thermal-F4-1c8fcdefcadea7e9"
+    "tcad-2025-thermal-F4-1c8fcdefcadea7e9",
+    "arxiv-2024-caraserve-F6-20f024150a2da06a",
+    "arxiv-2024-caraserve-F7-84c6180f0920d7e9",
+    "arxiv-2024-caraserve-F8-ea01cddc0cdb516b"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -298,9 +301,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 60,
-    "entries": 267,
-    "original_figure_entries": 265,
+    "papers": 61,
+    "entries": 270,
+    "original_figure_entries": 268,
     "mechanism_subregions": 2
   },
   "supplemental_papers": [
@@ -512,6 +515,15 @@
       "figure_numbers": [
         2,
         4
+      ]
+    },
+    {
+      "paper_id": "arxiv-2024-caraserve",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        6,
+        7,
+        8
       ]
     }
   ]
