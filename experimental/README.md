@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 29 篇、129 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的二十九份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 30 篇、131 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1624,5 +1624,31 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 署名：Shurui Li、Hangbo Yang、Chee Wei Wong、Volker J. Sorger、Puneet Gupta。*PhotoFourier: A Photonic Joint Transform Correlator-Based Neural Network Accelerator*。[arXiv DOI 10.48550/arXiv.2211.05276](https://doi.org/10.48550/arXiv.2211.05276)。样本外补充；14 页 [arXiv:2211.05276v1](https://arxiv.org/abs/2211.05276v1)，2022-11-10 预印本，不声明正式会议版本。源文件 9,730,135 字节，SHA-256 `e65809ee894a1a022ee4d868f8756dd4aa994f9e80938d25cb461adcb4617e6d`。
 
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F13 图内、图注与 §VI 未见单独第三方署名或许可例外。 F13 是本文作者重新组织的比较柱图而非其他论文原图的拼贴；部分数据来自原论文估读，未重跑。 无作者背书含义。
+
+修改：完整 F13 以 432 dpi 裁切栅格化，保留图形、坐标及标签，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+<a id="openrdma-f12"></a>
+## OpenRDMA F12：同为 Gb/s，链路配置、序列化速率和有效数据吞吐有何区别？
+
+[原文物理 p53](https://arxiv.org/pdf/2611.07559v1#page=53) · [读图与统计边界](../docs/experimental-cost.md#openrdma-f12)
+
+![OpenRDMA F12：批大小扫描及三种负载/DMA 顺序的 goodput 柱。](assets/arxiv-2026-openrdma-F12.png)
+
+署名：Ziheng Ji、Chunyu Liu、Weihao Peng、Mingheng Mi、Pu Wang、Hai Zhang。*OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture*。[arXiv DOI 10.48550/arXiv.2611.07559](https://doi.org/10.48550/arXiv.2611.07559)。样本外补充；64 页 [arXiv:2611.07559v1](https://arxiv.org/abs/2611.07559v1)，2026-11-05 预印本，原型开发中。源文件 1,092,484 字节，SHA-256 `60fa9285cdd2022d91544a0450caa6e8a28a504aa120e742bf2a8fd08f70e604`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F12 图内、图注与 §§6.1–6.3 未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F12 以 432 dpi 裁切栅格化，保留图形、坐标及标签，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+<a id="openrdma-f13"></a>
+## OpenRDMA F13：多路径调度在什么消息大小和 QP 数下反而变差？
+
+[原文物理 p54](https://arxiv.org/pdf/2611.07559v1#page=54) · [读图与统计边界](../docs/experimental-cost.md#openrdma-f13)
+
+![OpenRDMA F13：3 种消息大小、3 种 QP 数、两种调度策略；上吞吐、下平均完成时间。](assets/arxiv-2026-openrdma-F13.png)
+
+署名：Ziheng Ji、Chunyu Liu、Weihao Peng、Mingheng Mi、Pu Wang、Hai Zhang。*OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture*。[arXiv DOI 10.48550/arXiv.2611.07559](https://doi.org/10.48550/arXiv.2611.07559)。样本外补充；64 页 [arXiv:2611.07559v1](https://arxiv.org/abs/2611.07559v1)，2026-11-05 预印本，原型开发中。源文件 1,092,484 字节，SHA-256 `60fa9285cdd2022d91544a0450caa6e8a28a504aa120e742bf2a8fd08f70e604`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F13 图内、图注与 §§6.1–6.3 未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F13 以 432 dpi 裁切栅格化，保留图形、坐标及标签，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

@@ -631,3 +631,41 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **数据 → 画法：** 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。
 
 </details>
+
+<a id="openrdma-f12"></a>
+## 原图卡：同为 Gb/s，链路配置、序列化速率和有效数据吞吐有何区别？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![OpenRDMA F12：批大小扫描及三种负载/DMA 顺序的 goodput 柱。](../experimental/assets/arxiv-2026-openrdma-F12.png)](../experimental/assets/arxiv-2026-openrdma-F12.png)
+
+**F12，物理 p53，arXiv:2611.07559v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#openrdma-f12) · [原文](https://arxiv.org/pdf/2611.07559v1#page=53) · §§6.1–6.3。
+
+**先看图：** 380.9 Gb/s 是真网卡吞吐还是模型结果？右图哪两柱才是单变量对比？
+
+<details><summary>读法与证据边界</summary>
+
+§6.1–6.2 使用 Verilator TX/RX RTL 与 ns-3 联合仿真：时钟设定 400 MHz，四条 100 Gb/s 链路、每路默认 200 ns、100 包队列，ICRC/FCS 未建模。左图 4,068 B、四 QP、DMA 顺序完成、128/256/512/1024 条消息，goodput 为唯一 payload bits 除以首帧注入至末帧到达的时段；包含启动与排空，不是稳态峰值。1024 条消息时 goodput 380.9 Gb/s（配置总速率的 95.2%），含模拟帧及 PPP 头的 serialized rate 387.7 Gb/s（96.9%），不是完整物理线速；右图中 4,068 B 两柱同源同负载，只改变 DMA 顺序（380.9→359.9）。左柱 1 KiB 同时改变批量至2048，不能当只改消息大小的对照。图中未进行 FPGA timing closure，也未测实际 PCIe/GPU 可见性。
+
+**数据 → 画法：** 同轴区分有效字节速率、模型序列化速率与配置上限；混合参数用明确的分组标签，单变量对照要标明其余条件。 对读 [F1/F2 控制路径与硬件结构](design-systems.md#openrdma-gpu-nic)。
+
+</details>
+
+<a id="openrdma-f13"></a>
+## 原图卡：多路径调度在什么消息大小和 QP 数下反而变差？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![OpenRDMA F13：3 种消息大小、3 种 QP 数、两种调度策略；上吞吐、下平均完成时间。](../experimental/assets/arxiv-2026-openrdma-F13.png)](../experimental/assets/arxiv-2026-openrdma-F13.png)
+
+**F13，物理 p54，arXiv:2611.07559v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#openrdma-f13) · [原文](https://arxiv.org/pdf/2611.07559v1#page=54) · §§6.1–6.3。
+
+**先看图：** 3.51× 和 58.2% 两个标注能概括所有消息大小吗？
+
+<details><summary>读法与证据边界</summary>
+
+§6.1、§6.3 在 RTL/ns-3 模型中对同一组 8 条消息、QP 分配、4 KiB PMTU、DMA 顺序完成和四条等延迟链路，比较 fixed per QP 与 packet spraying。上行共享 Gb/s 刻度，下行共享 µs 刻度；消息的平均网络完成时间自最早注入至全部帧到达，不包括 GPU 请求准备或尾分位数。16 KiB、1 QP 下 92.2→323.5 Gb/s，1.534→0.642 µs；4 KiB、4 QP 下 fixed 211.8、spraying 164.2 Gb/s，mean completion 0.538 vs 0.855 µs，结论反转。正文解释 4 KiB 是 4,068 B 片与28 B 尾片，分配包机会不代表均衡 payload 字节；1 KiB 单包平均完成时间不变但批吞吐可变。图为有限确定性批量模型结果，无方差区间，不能外推所有实际网络。
+
+**数据 → 画法：** 用按消息大小分列、吞吐/时延分行的小多图协同对照，每行共享刻度；突出反例及指标定义，不以最大收益代表所有配置。 对读 [F1/F2 控制路径与硬件结构](design-systems.md#openrdma-gpu-nic)。
+
+</details>

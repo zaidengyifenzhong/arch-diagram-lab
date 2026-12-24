@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **129 张实验原图（29 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **131 张实验原图（30 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -151,6 +151,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **多路径调度在什么消息大小和 QP 数下反而变差？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F13.png" alt="OpenRDMA F13：3 种消息大小、3 种 QP 数、两种调度策略；上吞吐、下平均完成时间。" width="260">](../experimental/assets/arxiv-2026-openrdma-F13.png)<br>[读法](experimental-cost.md#openrdma-f13) · [署名](../experimental/README.md#openrdma-f13) | 用按消息大小分列、吞吐/时延分行的小多图协同对照，每行共享刻度；突出反例及指标定义，不以最大收益代表所有配置。 |
+| **同为 Gb/s，链路配置、序列化速率和有效数据吞吐有何区别？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F12.png" alt="OpenRDMA F12：批大小扫描及三种负载/DMA 顺序的 goodput 柱。" width="260">](../experimental/assets/arxiv-2026-openrdma-F12.png)<br>[读法](experimental-cost.md#openrdma-f12) · [署名](../experimental/README.md#openrdma-f12) | 同轴区分有效字节速率、模型序列化速率与配置上限；混合参数用明确的分组标签，单变量对照要标明其余条件。 |
 | **跨论文对比中，缺失柱、对数轴与不同功耗口径怎么读？**<br>[<img src="../experimental/assets/arxiv-2022-photofourier-F13.png" alt="PhotoFourier F13：三个 ImageNet CNN 的吞吐、能效及逆 EDP 分组柱。" width="260">](../experimental/assets/arxiv-2022-photofourier-F13.png)<br>[读法](experimental-cost.md#photofourier-f13) · [署名](../experimental/README.md#photofourier-f13) | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 |
 | **低精度转换前的累加深度如何影响分类精度，FP 参考怎样标？**<br>[<img src="../experimental/assets/arxiv-2022-photofourier-F7.png" alt="PhotoFourier F7：ResNet-s 的 fp_psum 与六种 temporal accumulation depth 精度柱。" width="260">](../experimental/assets/arxiv-2022-photofourier-F7.png)<br>[读法](experimental-cost.md#photofourier-f7) · [署名](../experimental/README.md#photofourier-f7) | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 |
 | **像素预算与压缩倍率互为换算，如何在一图表达精度取舍？**<br>[<img src="../experimental/assets/arxiv-2022-optical-sensing-F4.png" alt="Optical image sensing F4：上方瓶颈像素数、下方逆向对数压缩倍率，五种模型测试精度折线。" width="260">](../experimental/assets/arxiv-2022-optical-sensing-F4.png)<br>[读法](experimental-cost.md#optical-sensing-f4) · [署名](../experimental/README.md#optical-sensing-f4) | 两个横轴是同一资源预算的倒数换算；读精度而非实测器件性能。 |

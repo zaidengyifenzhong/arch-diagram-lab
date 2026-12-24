@@ -53,7 +53,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／4 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-components.md#fused3s-f7) |
 | [EDA工具与电路设计表示](#experimental-object-eda工具与电路设计表示) | 0／0 | 2／4 | HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization · [F5](../docs/experimental-cost.md#hypas-f5) |
 | [机器学习训练与推理系统](#experimental-object-机器学习训练与推理系统) | 0／0 | 7／12 | DeepServe: Serverless Large Language Model Serving at Scale · [F6](../docs/experimental-sensitivity.md#deepserve-f6) |
-| [互连、网络接口与数据通路](#experimental-object-互连、网络接口与数据通路) | 0／0 | 1／4 | SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication · [F15](../docs/experimental-cost.md#sdr-rdma-f15) |
+| [互连、网络接口与数据通路](#experimental-object-互连、网络接口与数据通路) | 0／0 | 2／6 | SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication · [F15](../docs/experimental-cost.md#sdr-rdma-f15) |
 | [缓存、地址转换与DRAM系统](#experimental-object-缓存、地址转换与dram系统) | 0／0 | 2／11 | PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory · [F15](../docs/experimental-sensitivity.md#pipm-f15) |
 
 ## 全部固定样本与双轨入口
@@ -466,6 +466,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
 | **SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication**<br>唯一 ID：`arxiv-2025-sdr-rdma`<br>arXiv:2505.05366v2, 10 May 2025, 13-page preprint; formal proceedings edition not asserted | [F15](../docs/experimental-cost.md#sdr-rdma-f15) · [F16](../docs/experimental-cost.md#sdr-rdma-f16) · [F2](../docs/experimental-sensitivity.md#sdr-rdma-f2) · [F14](../docs/experimental-cost.md#sdr-rdma-f14) | [F1](../gallery/papers/arxiv-2025-sdr-rdma.md#f1) · [F7](../gallery/papers/arxiv-2025-sdr-rdma.md#f7) |
+| **OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture**<br>唯一 ID：`arxiv-2026-openrdma`<br>arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract | [F12](../docs/experimental-cost.md#openrdma-f12) · [F13](../docs/experimental-cost.md#openrdma-f13) | [F1](../gallery/papers/arxiv-2026-openrdma.md#f1) · [F2](../gallery/papers/arxiv-2026-openrdma.md#f2) |
 
 <a id="object-缓存、地址转换与dram系统"></a>
 

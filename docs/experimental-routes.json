@@ -243,6 +243,8 @@
   "optical-sensing-f4": "docs/experimental-cost.md#optical-sensing-f4",
   "photofourier-f7": "docs/experimental-cost.md#photofourier-f7",
   "photofourier-f13": "docs/experimental-cost.md#photofourier-f13",
+  "openrdma-f12": "docs/experimental-cost.md#openrdma-f12",
+  "openrdma-f13": "docs/experimental-cost.md#openrdma-f13",
   "source-only-cases": "docs/experimental-sources.md#source-only-cases",
   "仅链接原文的七类练习": "docs/experimental-sources.md#仅链接原文的七类练习",
   "baseline": "docs/experimental-sources.md#baseline",

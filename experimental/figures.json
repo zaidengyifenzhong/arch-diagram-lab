@@ -2452,6 +2452,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Author-created comparative bars using reported or estimated published values; no independent reruns. Missing values are unavailable, not zero; log axes; -nm excludes memory access power; inverse EDP direction. No reproduced third-party graphic panels."
+    },
+    {
+      "id": "arxiv-2026-openrdma-f12",
+      "source_id": "arxiv-2026-openrdma",
+      "figure": "F12",
+      "physical_page": 53,
+      "asset": "assets/arxiv-2026-openrdma-F12.png",
+      "sha256": "82250eedbf7f6ac21b29eb2820bc603038bf788c2ceec8ecd1f21c1e44349706",
+      "width": 2808,
+      "height": 1122,
+      "crop_box_pdf_points": [
+        64,
+        63,
+        532,
+        250
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Verilator RTL/ns-3 co-simulation, 400 MHz modeled clock, four modeled 100 Gb/s links; finite-batch unique-payload goodput vs serialized bytes. Right two same-source 4068-B points vary DMA order only; 1 KiB left also changes batch size. No actual FPGA timing closure."
+    },
+    {
+      "id": "arxiv-2026-openrdma-f13",
+      "source_id": "arxiv-2026-openrdma",
+      "figure": "F13",
+      "physical_page": 54,
+      "asset": "assets/arxiv-2026-openrdma-F13.png",
+      "sha256": "f1cfe5542040eb378b4007cf60faf2e9e20ea30df4aedffb32f5e198c92e3142",
+      "width": 2808,
+      "height": 1608,
+      "crop_box_pdf_points": [
+        64,
+        61,
+        532,
+        329
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Paired deterministic eight-message workloads, 4KiB PMTU, in-order DMA and equal-delay modeled paths; rows share scale, columns differ message size. Goodput vs mean network completion, not end-to-end or tail latency. Fixed wins at 4KiB/4QP; no universal gain."
     }
   ],
   "sources": {
@@ -3052,8 +3090,28 @@
       "url": "https://arxiv.org/pdf/2211.05276v1",
       "bytes": 9730135,
       "sha256": "e65809ee894a1a022ee4d868f8756dd4aa994f9e80938d25cb461adcb4617e6d",
-      "license_evidence": "Exact version https://arxiv.org/abs/2211.05276v1 explicitly links CC BY 4.0. F6/F7, captions and §§V-B,C,VI-A inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F6/F7 individually cropped at 432 dpi; labels, sectors, bars and axes preserved; numbered main captions and surrounding text excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2211.05276v1 explicitly links CC BY 4.0. F6/F7/F12/F13, captions and §§V–VI inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F6/F7/F12/F13 individually cropped at 432 dpi; labels, sectors, bars and axes preserved; numbered main captions and surrounding text excluded; no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-openrdma": {
+      "title": "OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture",
+      "authors": [
+        "Ziheng Ji",
+        "Chunyu Liu",
+        "Weihao Peng",
+        "Mingheng Mi",
+        "Pu Wang",
+        "Hai Zhang"
+      ],
+      "version": "arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract",
+      "doi": "10.48550/arXiv.2611.07559",
+      "url": "https://arxiv.org/pdf/2611.07559v1",
+      "bytes": 1092484,
+      "sha256": "60fa9285cdd2022d91544a0450caa6e8a28a504aa120e742bf2a8fd08f70e604",
+      "license_evidence": "Exact version https://arxiv.org/abs/2611.07559v1 explicitly links CC BY 4.0. F12/F13, captions and §§6.1–6.3 inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F12/F13 individually cropped at 432 dpi, original labels and axes preserved, captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
