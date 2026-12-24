@@ -878,3 +878,22 @@ F8(a) 给出结构哈希、距离与采样特征定义，(b) 用✓/×标明等�
 </details>
 
 [返回工具缩略入口](design-browse.md#browse-software)
+
+<a id="isamore-dsl-graph"></a>
+### 代码和图表示并列：合并子表达式不是合并硬件
+
+[![ISAMORE F6：平方和函数的结构化 DSL 和 e-graph 表示对照。](../gallery/assets/asplos-2026-isamore-F6-08b73043ae2a78b2.png)](../gallery/papers/asplos-2026-isamore.md#f6)
+
+*同版新原图 · ISAMORE，ASPLOS 2026，物理 p5 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/asplos-2026-isamore.md#f6) · [§4 原文](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=5)*
+
+**先看图：** 左边两次出现的 Add(Arg(0,0),1) 在右图能否追踪至共享的表示？右边的 i1 和 i32 是存储位置还是类型？
+
+<details><summary>答案与可复用画法</summary>
+
+F6(a) 用嵌套 Loop、List、Get 与 App 表示平方和函数，(b) 用 e-node、e-class 展开同一程序；§4.1–4.3（物理p5）说明每个 DSL 表达式映射到一个 e-node，其参数对应子等价类，重复的 Add(Arg(0,0),1) 可合并到同一类。图中绿色 App 表示模式应用，红色 i1/i32 等是结果类型信息，不是寄存器编号或物理连线。Loop 的条件和循环携带值由返回列表表达；不能从左右节点个数、边或文字长度推断运行次数、芯片面积或时钟周期。
+
+**画法：** 用同一个最小可理解程序并排展现文本与图表示，保留操作符、参数与类型，并把模式应用单独标注。对照 [F3 等价类例子](#isamore-egraph-patterns)：F6 侧重说明原程序如何进入表示，F3 侧重等价与模式识别；与 [F4 总览](#isamore-instruction-flow) 连读才能区分表示与最终硬件产物。
+
+</details>
+
+[返回工具缩略入口](design-browse.md#browse-software)

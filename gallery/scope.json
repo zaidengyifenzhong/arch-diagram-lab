@@ -250,7 +250,8 @@
     "asplos-2026-isamore-F4-bdcd2fd23cc6d75e",
     "asplos-2026-isamore-F3-fb309df4d198d060",
     "asplos-2026-isamore-F9-f7d0b4438d4167ac",
-    "asplos-2026-isamore-F8-f70069fc357335e8"
+    "asplos-2026-isamore-F8-f70069fc357335e8",
+    "asplos-2026-isamore-F6-08b73043ae2a78b2"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -282,8 +283,8 @@
   ],
   "coverage": {
     "papers": 52,
-    "entries": 250,
-    "original_figure_entries": 248,
+    "entries": 251,
+    "original_figure_entries": 249,
     "mechanism_subregions": 2
   },
   "supplemental_papers": [
@@ -428,6 +429,7 @@
       "figure_numbers": [
         3,
         4,
+        6,
         8,
         9
       ]

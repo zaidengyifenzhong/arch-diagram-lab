@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 55 个案例、149 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 55 个案例、150 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -126,6 +126,7 @@
 
 | 原图 | 读图边界 |
 |---|---|
+| [<img src="../gallery/assets/asplos-2026-isamore-F6-08b73043ae2a78b2.png" alt="ISAMORE F6：DSL 与图表示对照" width="240">](../gallery/assets/asplos-2026-isamore-F6-08b73043ae2a78b2.png)<br>[F6 原图与署名](../gallery/papers/asplos-2026-isamore.md#f6) | [代码与图表示并列](design-execution.md#isamore-dsl-graph)：区分共享表示和物理硬件。 |
 | [<img src="../gallery/assets/asplos-2026-isamore-F8-f70069fc357335e8.png" alt="ISAMORE F8：定义与配对采样示例" width="240">](../gallery/assets/asplos-2026-isamore-F8-f70069fc357335e8.png)<br>[F8 原图与署名](../gallery/papers/asplos-2026-isamore.md#f8) | [配对和采样是不同判断](design-execution.md#isamore-pair-sampling)：保留公式与示例间的冲突。 |
 | [<img src="../gallery/assets/asplos-2026-isamore-F9-f7d0b4438d4167ac.png" alt="ISAMORE F9：向量化表示与无环剪枝" width="240">](../gallery/assets/asplos-2026-isamore-F9-f7d0b4438d4167ac.png)<br>[F9 原图与署名](../gallery/papers/asplos-2026-isamore.md#f9) | [循环是依赖，不是时间](design-execution.md#isamore-vector-pruning)：分面标注转换、循环和省略项。 |
 | [<img src="../gallery/assets/asplos-2026-isamore-F3-fb309df4d198d060.png" alt="ISAMORE F3：等价类与候选模式的分面表示" width="240">](../gallery/assets/asplos-2026-isamore-F3-fb309df4d198d060.png)<br>[F3 原图与署名](../gallery/papers/asplos-2026-isamore.md#f3) | [等价表示还是共同模式？](design-execution.md#isamore-egraph-patterns) 从 F4 总览展开具体表示，不把节点当硬件单元。 |
