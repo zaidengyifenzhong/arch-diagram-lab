@@ -721,3 +721,34 @@ F4(a) 上半幅为 DDR 基线：芯片边缘 DDR 控制器/接口连到 DIMM；(
 </details>
 
 [返回系统边界缩略入口](design-browse.md#browse-structure)
+
+<a id="keyformer-attention-state"></a>
+## 67. Keyformer：先对齐策略的 token 状态，再展开解码反馈机制
+
+**先看图：** F2 的绿色能否当作更大的注意力权重？F6 中标号③是第三次解码还是局部放大？F2 和 F6 里的 k 是否同义？
+
+### F2 · 四种注意力选择方式的迭代状态矩阵
+
+[![Keyformer F2：四面板三次 token 生成迭代，蓝色、绿色和白色方格及选择箭头。](../gallery/assets/arxiv-2024-keyformer-F2-bfc47cd17227e62d.png)](../gallery/papers/arxiv-2024-keyformer.md#f2)
+
+*样本外原图 · arXiv:2403.09054v2，物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2024-keyformer.md#f2) · [原文页](https://arxiv.org/pdf/2403.09054v2#page=2)*
+
+### F6 · 从两次解码快照展开单层评分与缓存更新数据流
+
+[![Keyformer F6：两次 Decoding Step 的 key/recent window、被删 token、分数累积与右侧单个 decoder layer 的 KV 更新路径。](../gallery/assets/arxiv-2024-keyformer-F6-47997cae7f0f0037.png)](../gallery/papers/arxiv-2024-keyformer.md#f6)
+
+*样本外原图 · arXiv:2403.09054v2，物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2024-keyformer.md#f6) · [原文页](https://arxiv.org/pdf/2403.09054v2#page=6)*
+
+<details><summary>答案与可复用画法</summary>
+
+四幅图统一按 t−1、t、t+1 三个连续生成迭代画 token 位置：蓝色代表关注、白色代表不关注、绿色标记 Keyformer 的关键 token 与相应注意力；不是热图。Full Attention 行宽随新 token 增长，Window Attention 保持最近窗口，Dilated Window Attention 用间隔选取，Keyformer 同时保留近期及较早的重要 token。图注 F2 用 w=2、k=2 标注两类 token，而 §3.4 和 F6 中 k 表示总缓存预算（关键 token 数 k−w）；不能将两处 k 直接等同。这是离散机制示例，颜色不表示具体注意力权重、实际内存地址或时间尺度。
+
+**画法：** 保持相同 token 槽位和连续事件，把策略差异压缩成离散色块与窗口边界，另外解释颜色语义，避免把示意色块误读成热图。
+
+左两个面板用相同下标追踪两次解码迭代，初始 n 个 cached token 选出 w 个近期 token 和 k−w 个关键 token；红叉标移除项目，右移窗口，新 token n+1 加入，分数从上一轮累计。右面板标号③放大单个 decoder layer 的逻辑：QKᵀ logits 分流到原注意力 softmax 与引入 Gumbel 噪声的评分分支，后者累积 fθ 并选择 token 更新 KV cache。不是第三次解码、也不是三个硬件流水级。§3.3.2–3.4 与 p7 Algorithm 1 确认 k 是总预算、每层/头累计评分；红叉代表移除而非实际物理擦除地址，删去的 key/value 若要重新使用需重算。图不能证明缓存节省、latency、算子并行或周期时序；实证另看 F10。
+
+**画法：** 用两张前后快照交代同一状态如何演化，再独立画内部算子及跨迭代反馈；局部编号与时间步不要混用。接上 [F10 的访存与额外开销](experimental-components.md#keyformer-f10)，图示的 k 与实证缓存缩减比例不能直接代换。
+
+</details>
+
+[返回状态缩略入口](design-browse.md#browse-state) · [返回数据流缩略入口](design-browse.md#browse-flow)

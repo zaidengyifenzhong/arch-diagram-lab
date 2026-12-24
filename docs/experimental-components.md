@@ -530,6 +530,8 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 **Keyformer F10，物理 p9，arXiv:2403.09054v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#keyformer-f10) · [原文、§4.2](https://arxiv.org/pdf/2403.09054v2#page=9)。
 
+[F2/F6 注意力策略与缓存更新机制](design-systems.md#keyformer-attention-state)：区分机制示意与实际计时。
+
 **数据 → 画法：** 用不同分面分别说明访存与算子时间；同一个计时单位里的附加开销可堆叠，独立归一化的指标不可相加。
 
 **先问：** 左图 4k 的红色条叠在绿色上，意味着额外开销消失了吗？把左右绿色高度相加能否算出模型的总体推理加速？

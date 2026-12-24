@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 66 个案例、172 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 67 个案例、174 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -91,6 +91,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **从两次解码快照展开单层评分与缓存更新数据流**<br>[<img src="../gallery/assets/arxiv-2024-keyformer-F6-47997cae7f0f0037.png" alt="Keyformer F6：两次 Decoding Step 的 key/recent window、被删 token、分数累积与右侧单个 decoder layer 的 KV 更新路径。" width="240">](../gallery/papers/arxiv-2024-keyformer.md#f6)<br>[F6 · p6 · 署名与许可](../gallery/papers/arxiv-2024-keyformer.md#f6) · [读法](design-systems.md#keyformer-attention-state) | 两次状态与单层算子用分面连接，编号③不是第三次解码。 |
 | **CPU 发起与 GPU 执行的两方案示意时序**<br>[<img src="../gallery/assets/arxiv-2024-caraserve-F8-ea01cddc0cdb516b.png" alt="CaraServe F8：Native 和 CaraServe 的 CPU/GPU 泳道、CUDA kernel、MemCpy、Signal 与同步等待块。" width="240">](../gallery/papers/arxiv-2024-caraserve.md#f8)<br>[F8 · p6 · 署名与许可](../gallery/papers/arxiv-2024-caraserve.md#f8) · [读法](design-systems.md#caraserve-cpu-gpu) | 同一类事件分泳道对齐，显式画等待与省略对象；示意红区不是定量数据。 |
 | **Transformer 局部数据流与适配器驻留分支**<br>[<img src="../gallery/assets/arxiv-2024-caraserve-F7-84c6180f0920d7e9.png" alt="CaraServe F7：单层 Transformer、LoRA on GPU? 分支、共享内存和隔离的 CPU LoRA 进程。" width="240">](../gallery/papers/arxiv-2024-caraserve.md#f7)<br>[F7 · p6 · 署名与许可](../gallery/papers/arxiv-2024-caraserve.md#f7) · [读法](design-systems.md#caraserve-cpu-gpu) | 展开总览中的一个具体 tensor 与返回路径，区分进程边界、分支条件及数据依赖。 |
 | **热场生成模型的输入、网络、训练约束与时间步递推**<br>[<img src="../gallery/assets/tcad-2025-thermal-F4-1c8fcdefcadea7e9.png" alt="2D-ThermAl F4：条件图像编码、特征拼接、位置编码、解码、物理损失和多步预测。" width="240">](../gallery/papers/tcad-2025-thermal.md#f4)<br>[F4 · p6 · 署名与许可](../gallery/papers/tcad-2025-thermal.md#f4) · [读法](design-specialized.md#thermal-data-model) | 将训练损失、模型数据流与时间步递推分开。 |
@@ -184,6 +185,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **四种注意力选择方式的迭代状态矩阵**<br>[<img src="../gallery/assets/arxiv-2024-keyformer-F2-bfc47cd17227e62d.png" alt="Keyformer F2：四面板三次 token 生成迭代，蓝色、绿色和白色方格及选择箭头。" width="240">](../gallery/papers/arxiv-2024-keyformer.md#f2)<br>[F2 · p2 · 署名与许可](../gallery/papers/arxiv-2024-keyformer.md#f2) · [读法](design-systems.md#keyformer-attention-state) | 三次迭代按 token 对齐，颜色是选择类别而非热图；k 的定义须看图注。 |
 | **一次解码迭代前后的请求缓存状态变化**<br>[<img src="../gallery/assets/arxiv-2026-evolving-workloads-F3-5dfb20360689aa95.png" alt="Evolving Workloads F3：k 接纳后与 k+1 接纳前四个 worker 的请求段、Load 和 Count 两列。" width="240">](../gallery/papers/arxiv-2026-evolving-workloads.md#f3)<br>[F3 · p7 · 署名与许可](../gallery/papers/arxiv-2026-evolving-workloads.md#f3) · [读法](design-systems.md#evolving-workloads-state) | 用事件前后快照保持同一请求 ID 与顺序，另列 Load/Count，显式标记退出、增长、未接纳边界。 |
 | **按模型与按块部署的请求状态协调问题对照**<br>[<img src="../gallery/assets/arxiv-2024-blockllm-F6-e602866e85cbb38a.png" alt="BlockLLM F6：整模型独立部署与块部署，两种请求跨实例时 KV cache 可用性。" width="240">](../gallery/papers/arxiv-2024-blockllm.md#f6)<br>[F6 · p5 · 署名与许可](../gallery/papers/arxiv-2024-blockllm.md#f6) · [读法](design-systems.md#blockllm-block-zoo) | 同一请求的下一次生成可能缺原 KV 状态，不把颜色当时间。 |
 | **位段怎样控制存储段的选择？**<br>[<img src="../gallery/assets/micro-2025-netsparse-F9-6ed90615dabc0ae4.png" alt="NetSparse F9：Property index 位段、Segment Selector、模式与段使能" width="240">](../gallery/papers/micro-2025-netsparse.md#f9)<br>[F9 · p9 · 署名与许可](../gallery/papers/micro-2025-netsparse.md#f9) · [读法](design-execution.md#netsparse-segment-selection) | 用字段切分、选择逻辑和存储阵列三层交代映射，不给箭头虚构周期。 |
