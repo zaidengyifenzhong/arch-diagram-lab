@@ -253,7 +253,8 @@
     "asplos-2026-isamore-F8-f70069fc357335e8",
     "asplos-2026-isamore-F6-08b73043ae2a78b2",
     "asplos-2026-isamore-F1-dd8575ea400bbce8",
-    "asplos-2026-isamore-F13-ed52e6455582c2a3"
+    "asplos-2026-isamore-F13-ed52e6455582c2a3",
+    "ispass-2026-gem5-reproducible-F2-1cafc1202dfba282"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -284,9 +285,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 52,
-    "entries": 253,
-    "original_figure_entries": 251,
+    "papers": 53,
+    "entries": 254,
+    "original_figure_entries": 252,
     "mechanism_subregions": 2
   },
   "supplemental_papers": [
@@ -436,6 +437,13 @@
         8,
         9,
         13
+      ]
+    },
+    {
+      "paper_id": "ispass-2026-gem5-reproducible",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        2
       ]
     }
   ]

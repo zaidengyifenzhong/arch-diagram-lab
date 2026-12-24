@@ -6368,6 +6368,42 @@
       ],
       "dpi": 432,
       "review_note": "Exact PDF SHA-256 matched; physical p1 CC BY 4.0, p12 Figure 13/caption and §7.2.2 inspected. All panels, constants, labels and arrows retained; no figure-specific third-party credit or license exception found. Nonexperimental operator/pattern representation, not a circuit diagram or measured data."
+    },
+    {
+      "id": "ispass-2026-gem5-reproducible-F2-1cafc1202dfba282",
+      "asset": "assets/ispass-2026-gem5-reproducible-F2-1cafc1202dfba282.png",
+      "paper_id": "ispass-2026-gem5-reproducible",
+      "paper_short": "gem5 Resources · ISPASS 2026 / arXiv v2 · 样本外补充",
+      "paper_title": "Toward Reproducible and Standardized Computer Architecture Simulation with gem5",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "镜像准备与仿真运行事件对照图",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1836,
+      "height": 740,
+      "source_url": "https://arxiv.org/pdf/2512.13479v2",
+      "source_page_url": "https://arxiv.org/pdf/2512.13479v2#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from the exact arXiv v2 PDF at 288 dpi; both workflow panels, icons, all branch conditions, labels and arrows retained; caption excluded; no redrawing or recoloring.",
+      "attribution": "Kunal Pai, Harshil Patel, Erin Le, Noah Krim, Mahyar Samani, Bobby R. Bruce, Jason Lowe-Power. Toward Reproducible and Standardized Computer Architecture Simulation with gem5. ISPASS 2026 (accepted; arXiv author manuscript). DOI: https://doi.org/10.1109/ISPASS69572.2026.00027. Version: arXiv:2512.13479v2, 20 March 2026, 13-page author manuscript; accepted at ISPASS 2026; publisher binary equivalence not asserted. Source: https://arxiv.org/pdf/2512.13479v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from the exact arXiv v2 PDF at 288 dpi; both workflow panels, icons, all branch conditions, labels and arrows retained; caption excluded; no redrawing or recoloring. Product logos are retained only within the original figure as identification; no separate trademark rights or endorsement implied.",
+      "alt_text": "gem5 Resources F2：磁盘镜像构造与启动 hypercall 工作流两面板，标明可选分支和输入二进制来源。",
+      "source_note": "F2(a) 从 ISO 到安装软件、内核模块、gem5-bridge 和服务配置，描述一次磁盘镜像的构造；(b) 从内核启动进入登录、运行脚本与退出，描述使用该镜像时的客体事件。图下排在脚本处标出镜像内二进制或由宿主提供的二进制，并以 kernel arg 标示两条条件分支。§III-C（物理p3–4）说明默认 boot/login hypercall 为进度标记，而 exit hypercall 结束模拟；主机提供二进制不表示该负载直接在宿主执行。这两排不是同一时钟轴，不能据此推断目标硬件拓扑、模拟周期或宿主耗时。",
+      "sha256": "1cafc1202dfba282764d8c703ef7c747c23e14a7a141d858489938fb535c1975",
+      "source_pdf_sha256": "6dd3c23581452e6f5fdf4f88a8337f4eff3c6caf3f11fdf270d109337d1c38d3",
+      "license_evidence_url": "https://arxiv.org/abs/2512.13479v2",
+      "size_bytes": 163785,
+      "git_blob_sha": "6e12bae2b26e210e1bd47996262e14facebaa345",
+      "source_version": "arXiv:2512.13479v2, 20 March 2026, 13-page author manuscript; accepted at ISPASS 2026; publisher binary equivalence not asserted",
+      "crop_box_pdf_points": [
+        76,
+        50,
+        535,
+        235
+      ],
+      "dpi": 288,
+      "review_note": "arXiv v2 abstract page explicitly states CC BY 4.0 and acceptance at ISPASS 2026; exact PDF p5 Figure 2 and caption, §III-C p3–4 reviewed. No figure-specific separate credit or license exception found. Logos left within the unchanged figure as identifiers; CC license does not grant trademark rights. Not measurement data."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."

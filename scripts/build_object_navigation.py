@@ -13,13 +13,14 @@ from scripts.build_experimental_navigation import combined_text as experimental_
 SUPPLEMENTAL_LINKS = {
     '矩阵与张量计算内核': {'ics-2025-fused3s': (1, 2, 3, 4)},
     '文件、存储与缓存软件': {'socc-2025-hmfs': (1, 3, 4, 5, 6), 'eurosys-2026-ldc': (1, 4, 5)},
-    '模拟器与仿真平台': {'taco-2026-looppoint': (2, 4)},
+    '模拟器与仿真平台': {'taco-2026-looppoint': (2, 4), 'ispass-2026-gem5-reproducible': (2,)},
 }
 
 
 # Supplemental IDs have no canonical fixed-sample row. These are browsing
 # associations only, not additions to catalog/papers.json or coverage totals.
 EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
+    'ispass-2026-gem5-reproducible': '模拟器与仿真平台',
     'asplos-2026-isamore': '编译器、语言与中间表示',
     'dac-2026-hypas': 'EDA工具与电路设计表示',
     'todaes-2026-redon': '专用加速器与可重构/存内计算平台',

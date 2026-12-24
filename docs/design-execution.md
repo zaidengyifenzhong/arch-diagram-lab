@@ -935,3 +935,22 @@ F13(a) 用 LayerNorm、Quant、乘法与 Dequant 表示 BitLinear 算子，数�
 </details>
 
 [返回工具缩略入口](design-browse.md#browse-software)
+
+<a id="gem5-image-boot-workflow"></a>
+## 56. 仿真准备与运行分面：同一磁盘镜像跨越两类工作流
+
+[![gem5 Resources F2：磁盘镜像构造与启动 hypercall 工作流两面板，标明可选分支和输入二进制来源。](../gallery/assets/ispass-2026-gem5-reproducible-F2-1cafc1202dfba282.png)](../gallery/papers/ispass-2026-gem5-reproducible.md#f2)
+
+*样本外新原图 · gem5 Resources，ISPASS 2026 接收／arXiv:2512.13479v2，物理 p5 · CC BY 4.0 · [版本、署名与裁切说明](../gallery/papers/ispass-2026-gem5-reproducible.md#f2) · [原文图](https://arxiv.org/pdf/2512.13479v2#page=5)*
+
+**先看图：** 上排的 ISO、安装步骤和下排的 Kernel Boot、Login、Exit 是一次模拟运行里的同一条流水线吗？为什么下排有宿主提供的二进制，却不能由此断言它绕过了目标模拟？
+
+<details><summary>答案与可复用画法</summary>
+
+F2(a) 从 ISO 到安装软件、内核模块、gem5-bridge 和服务配置，描述一次磁盘镜像的构造；(b) 从内核启动进入登录、运行脚本与退出，描述使用该镜像时的客体事件。图下排在脚本处标出镜像内二进制或由宿主提供的二进制，并以 kernel arg 标示两条条件分支。§III-C（物理p3–4）说明默认 boot/login hypercall 为进度标记，而 exit hypercall 结束模拟；主机提供二进制不表示该负载直接在宿主执行。这两排不是同一时钟轴，不能据此推断目标硬件拓扑、模拟周期或宿主耗时。
+
+**画法：** 分面表示实验输入的生成与实验运行，不把构建依赖和运行事件塞进一个线性 pipeline。标记可选路径、事件名和输入产物；需要说明模拟器底层硬件模型时，另画目标系统结构。与 [LoopPoint F2 的样本选择与执行](design-systems.md#workflow) 对照：两例都分解工作流，但 LoopPoint 偏向选择代表区间及如何执行，gem5 此处偏向统一工作负载输入与生命周期。它们都没有直接给出模拟目标的周期性能。
+
+</details>
+
+[返回仿真缩略入口](design-browse.md#browse-simulation)

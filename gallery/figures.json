@@ -5613,6 +5613,28 @@
       "attribution": "Youwei Xiao, Chenyun Yin, Yitian Sun, Yuyang Zou, Yun Liang. Finding Reusable Instructions via E-Graph Anti-Unification. ASPLOS 2026 Volume 2. DOI: https://doi.org/10.1145/3779212.3790162. Copyright 2026 held by owner/authors. Source: https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf. 15-page ASPLOS 2026 author-repository proceedings PDF, fixed commit 5f51b1d432a61d8be01eac0e29445881d80395e2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 13 cropped from the exact 15-page author-repository PDF at 432 dpi; both BitLinear and identified-pattern panels, arrows, result and operand names, constants, type labels and panel labels retained; caption excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "ISAMORE F13：BitLinear 算子与识别出的向量化定制指令模式并排。",
       "source_note": "F13(a) 用 LayerNorm、Quant、乘法与 Dequant 表示 BitLinear 算子，数据方向从下向上；(b) 展开待成为 CI 的向量表达式，根节点 VecMul 标 rd，叶端变量 ?a 和 ?w 标 rs1、rs2，孩子方向的边描述表达式结构。§7.2.2（物理p11–12）将后者解释为从案例中识别的打包低位点积模式，后端才生成 RoCC 单元。注意(a) 标 1-bit Weights，正文讨论 2-bit 权重，(b) 还包含 0x03 掩码与 0/2/4/6 移位；保留图文不同表述，不把逻辑权重精度与打包位宽直接等同。图不是综合后的处理器或电路框图，也不提供任何面积、延迟或速度测量值。"
+    },
+    {
+      "id": "ispass-2026-gem5-reproducible-F2-1cafc1202dfba282",
+      "asset": "assets/ispass-2026-gem5-reproducible-F2-1cafc1202dfba282.png",
+      "paper_id": "ispass-2026-gem5-reproducible",
+      "paper_short": "gem5 Resources · ISPASS 2026 / arXiv v2 · 样本外补充",
+      "paper_title": "Toward Reproducible and Standardized Computer Architecture Simulation with gem5",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "镜像准备与仿真运行事件对照图",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1836,
+      "height": 740,
+      "source_url": "https://arxiv.org/pdf/2512.13479v2",
+      "source_page_url": "https://arxiv.org/pdf/2512.13479v2#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from the exact arXiv v2 PDF at 288 dpi; both workflow panels, icons, all branch conditions, labels and arrows retained; caption excluded; no redrawing or recoloring.",
+      "attribution": "Kunal Pai, Harshil Patel, Erin Le, Noah Krim, Mahyar Samani, Bobby R. Bruce, Jason Lowe-Power. Toward Reproducible and Standardized Computer Architecture Simulation with gem5. ISPASS 2026 (accepted; arXiv author manuscript). DOI: https://doi.org/10.1109/ISPASS69572.2026.00027. Version: arXiv:2512.13479v2, 20 March 2026, 13-page author manuscript; accepted at ISPASS 2026; publisher binary equivalence not asserted. Source: https://arxiv.org/pdf/2512.13479v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from the exact arXiv v2 PDF at 288 dpi; both workflow panels, icons, all branch conditions, labels and arrows retained; caption excluded; no redrawing or recoloring. Product logos are retained only within the original figure as identification; no separate trademark rights or endorsement implied.",
+      "alt_text": "gem5 Resources F2：磁盘镜像构造与启动 hypercall 工作流两面板，标明可选分支和输入二进制来源。",
+      "source_note": "F2(a) 从 ISO 到安装软件、内核模块、gem5-bridge 和服务配置，描述一次磁盘镜像的构造；(b) 从内核启动进入登录、运行脚本与退出，描述使用该镜像时的客体事件。图下排在脚本处标出镜像内二进制或由宿主提供的二进制，并以 kernel arg 标示两条条件分支。§III-C（物理p3–4）说明默认 boot/login hypercall 为进度标记，而 exit hypercall 结束模拟；主机提供二进制不表示该负载直接在宿主执行。这两排不是同一时钟轴，不能据此推断目标硬件拓扑、模拟周期或宿主耗时。"
     }
   ],
   "paper_objects": [
@@ -5875,6 +5897,11 @@
       "paper_id": "asplos-2026-isamore",
       "object_group": "编译器、语言与中间表示",
       "specific_object": "ISAMORE可复用定制指令识别工具（样本外补充）"
+    },
+    {
+      "paper_id": "ispass-2026-gem5-reproducible",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "gem5 全系统模拟工作负载标准化与客体—宿主事件工作流（样本外）"
     }
   ],
   "reading_guides": [
@@ -8168,7 +8195,24 @@
           "url": "https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=12"
         }
       ]
+    },
+    {
+      "paper_id": "ispass-2026-gem5-reproducible",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "gem5 全系统模拟工作负载标准化与客体—宿主事件工作流（样本外）",
+      "conditional_design_advice": "把模拟前镜像准备与模拟运行中的 guest/host 事件区分；标出输入物、条件分支及开始/停止语义。",
+      "this_paper_figure_sequence": "F2（物理p5）上排构造镜像，下排启动及 hypercall 工作流。",
+      "source_ambiguity_or_scope": "arXiv:2512.13479v2（13页作者稿，非出版社字节等同声明）；样本外补充，不改变固定100篇统计。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2512.13479v2#page=5"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录52篇论文的253个非实验图示条目（251个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE 共13篇／70张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录53篇论文的254个非实验图示条目（252个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources 共14篇／71张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
