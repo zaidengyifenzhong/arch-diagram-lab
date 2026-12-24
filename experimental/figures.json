@@ -1996,6 +1996,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Whole Fig. 4 p9. RMAT-26, 32x32 tile per chiplet, 64-bit hierarchical 2D torus, 2^10 to 2^20 tiles. Blue host seconds, red DUT operations per host second, green successfully routed NoC message flits per host second (failed arbitration/backpressure attempts excluded). Common numerical logarithmic y-axis but different dimensions; host threads/platform vary with size as caption specifies. No fixed-host scaling or DUT application throughput claimed."
+    },
+    {
+      "id": "tcad-2025-thermal-f5",
+      "source_id": "tcad-2025-thermal",
+      "figure": "F5",
+      "physical_page": 8,
+      "asset": "assets/tcad-2025-thermal-F5.png",
+      "sha256": "779eff9d4472b22459abdcd6950526beb33c3f370cf9998ec3b4ec2b2a84198c",
+      "width": 1518,
+      "height": 1992,
+      "crop_box_pdf_points": [
+        48,
+        94,
+        301,
+        426
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Whole F5 p8, §VI-A. 10 samples across rows, input t=1, intermediate t=5/10/20/50, output/GT t=100 and error map next to each other. GT is simulated thermal ground truth, not silicon measurement. Error colorbar shows 20/10/0 without explicit unit in figure; thermal panels lack temperature scale. Step labels do not indicate seconds. No inference of absolute pixel temperatures, cross-row normalization or all-test accuracy from selected maps."
+    },
+    {
+      "id": "tcad-2025-thermal-f6",
+      "source_id": "tcad-2025-thermal",
+      "figure": "F6",
+      "physical_page": 8,
+      "asset": "assets/tcad-2025-thermal-F6.png",
+      "sha256": "91e4f952693492ee31ee56648858fdc285e36371362dba6aae716bc5f3ceb920",
+      "width": 1518,
+      "height": 702,
+      "crop_box_pdf_points": [
+        312,
+        233,
+        565,
+        350
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Whole F6 p8, §VI-B. Extended test dataset 500 thermal maps from 100 circuits, 25–95°C; quoted 1.5°C RMSE aggregate from text, not inferred from panels. Figure visually rows Input t=1, Output t=100, GT t=100, Error Map; caption/text say initial t=0, then GT then prediction and describe each row; discrepancy retained. Error legend visually 70 at purple end, 0 at red end, whereas F5 has 20 at red and 0 at purple; do not map error colors quantitatively or reconcile against text without evidence. No physical temperature measurement."
     }
   ],
   "sources": {
@@ -2368,6 +2406,23 @@
       "license_evidence_page": 2,
       "modifications": "Whole Figures 6 and 8 cropped at 432 dpi; original axes, titles, labels and percentile guides retained; captions and adjacent content excluded; no redrawing or recoloring.",
       "provenance_type": "author_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "tcad-2025-thermal": {
+      "title": "2D-ThermAl: Physics-Informed Framework for Thermal Analysis of Circuits using Generative AI",
+      "authors": [
+        "Soumyadeep Chandra",
+        "Sayeed Shafayet Chowdhury",
+        "Kaushik Roy"
+      ],
+      "version": "arXiv:2512.01163v2, 2 May 2026, 12-page author manuscript; arXiv metadata links DOI 10.1109/TCAD.2025.3642715; generic LaTeX journal header not treated as publication metadata; publisher binary equivalence not asserted",
+      "doi": "10.1109/TCAD.2025.3642715",
+      "url": "https://arxiv.org/pdf/2512.01163v2",
+      "bytes": 7852629,
+      "sha256": "1b3f0ccb4e0943e1a1f2f22af37b3fd6774cc22aca596f1122903e04245a1557",
+      "license_evidence": "Exact version https://arxiv.org/abs/2512.01163v2 explicitly links CC BY 4.0; inspected p8 figures 5/6, captions and results, no separate figure-specific credit or copyright exception found.",
+      "modifications": "Whole F5 and F6 cropped separately from the precise PDF p8, rasterized at 432 dpi; original thermal maps, error maps, legends and labels retained; numbered captions excluded; no redraw, recoloring or reconstructed temperature values.",
+      "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }

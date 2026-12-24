@@ -180,3 +180,33 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 接看 [F9：train 输入的理论与实际对照](#looppoint-f9)，注意其 active wait 与这里 passive wait、train 与 ref 都不同，不跨图拼成共同的实际加速序列。需要比较方法时，分别标出方法、执行假设和适用条件，比只保留最高的一根柱更完整。
 
+
+<a id="thermal-f5"></a>
+## 原图卡：热场预测：如何并排展示时序、参考场和空间误差
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![2D-ThermAl F5：十行样例的初始场、四个中间步、t=100预测与参考及逐像素误差。](../experimental/assets/tcad-2025-thermal-F5.png)](../experimental/assets/tcad-2025-thermal-F5.png)
+
+**2D-ThermAl F5，arXiv:2512.01163v2（2026-05-02），物理 p8，样本外。** [署名与 CC BY 4.0](../experimental/README.md#thermal-f5) · [原图、图注与 §VI](https://arxiv.org/pdf/2512.01163v2#page=8)。
+
+每一行是一组样例，横向从 Input t=1 到 Intermediate Steps t=5/10/20/50，再到 t=100 的预测 Output、GT 与 Error Map。最后三列用浅蓝边框明确比较对象；误差色条标 20、10、0，但没有在图内注明单位，温度图本身也未给独立色条、空间尺度或物理时间单位。§III、§VI 说明参考场来自模拟而非真实芯片温度测量；作者明确实际测量验证仍有待完成。
+
+**数据 → 画法：** 对空间分布的演化，固定同一待预测对象及每格视野，将多个时间帧从左到右对齐；在最终时刻将预测、参考与逐像素差值作为单独三列。若要定量比较热场，应同时标出温度单位、共享色阶范围、空间坐标和时间步长；误差图另设经过说明的色条并注明有符号或绝对误差。没有温度色条时不能从像素 RGB 反推出某一点多少摄氏度，不能断定各行共用归一化范围，也无法从选择展示的十行推出全测试集 RMSE。
+
+对读 [F6](#thermal-f6)：扩展温度范围的预测验证仍用同一空间比较形式，但样本排列和误差色条不同。另看 [MuchiSim F2](experimental-sensitivity.md#muchisim-f2)：同为彩色网格，MuchiSim 的格子是目标 Tile 活动比例，ThermAl 是热场，颜色不能跨图等值比较。
+
+<a id="thermal-f6"></a>
+## 原图卡：温度范围改变时，预测与参考的误差对照如何保持语义
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![2D-ThermAl F6：八列样例的初始热场、预测、参考、空间误差四行。](../experimental/assets/tcad-2025-thermal-F6.png)](../experimental/assets/tcad-2025-thermal-F6.png)
+
+**2D-ThermAl F6，arXiv:2512.01163v2（2026-05-02），物理 p8，样本外。** [署名与 CC BY 4.0](../experimental/README.md#thermal-f6) · [原图、图注与 §VI](https://arxiv.org/pdf/2512.01163v2#page=8)。
+
+图内沿列放八组样例，四行标题分别是 Input t=1、Output t=100、GT t=100、Error Map。§VI-B 描述扩展测试集为 100 个电路实例产生的 500 张热场图，覆盖 25–95°C；正文报告平均 RMSE 1.5°C，这个统计量不是从八张样例误差图直接计算的。
+
+**读图陷阱：** 图注与正文把初始时刻写成 t=0，并把 GT 放在预测之前，还说每行展示四个对象；图内标签却表示四行、预测在 GT 上方。保留两种说法，不擅自重排或替作者解决差异。F6 误差色条视觉上紫端标 70、红端标 0，而 [F5](#thermal-f5) 的误差色条紫端标 0、红端标 20。不能直接拿同色像素判断哪个图误差更大；F6 误差分布的精确色彩语义有待核对，故不依据紫色区域推断误差低。
+
+**数据 → 画法：** 若验证场的取值范围改变，应同时报告测试范围、样本集、参考来源、同一空间像素对齐规则与统计误差；保留预测/参考标签和误差色条，确保颜色方向与图注相符。两张均是相对于模拟参考的视觉验证，不是相对芯片实测温度的验证。
