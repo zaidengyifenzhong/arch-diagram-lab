@@ -157,12 +157,12 @@
 | 宿主模拟时间由哪些阶段组成 | [DICE F21](experimental-sources.md#breakdown) |
 | 关闭一个机制后的性能变化 | [TraceRTL F8](experimental-sources.md#ablation) |
 | 两个配置因素交叉，颜色表示同一统计量 | [ModServe F18，作者预印本 arXiv:2502.00937v2，物理 p11、§5.3](https://haoran-qiu.com/pdf/modserve-preprint.pdf#page=11)（**原文链接，未转载／未收录原图**）：横轴是 Text:Image 实例分配，纵轴是图文请求比例，格内数值与色条为 P99 TTFT（秒）；两个模型分面。总预算固定 64 GPU，Text 实例 TP4、Image 实例 TP1，实例数量不能直接相加当 GPU 数。它是配置矩阵，不是芯片空间温度或请求 CDF；按每面板色条读值，不能凭颜色推断未测组合 |
-| 空间位置上的数值差异 | [RUPlace F5：热图](experimental-sources.md#heatmap) |
+| 空间位置上的数值差异 | [RUPlace F5：热图](experimental-sources.md#heatmap) · [ISQED 2025 F3：实物 GPU 红外热像与无效像素](experimental-sources.md#gpu-thermal-measurement)（仅原文链接） |
 | 两个百分比能否连接 | [Virtuoso F19/F20：不同分母](experimental-sources.md#normalization) |
 
 [先辨颜色语义：对象身份、机制候选色阶，还是实验数值？](exercises.md#color-meaning-evidence) 两张已收录机制图与一个仅原文链接的热图例子，不新增热图资产。
 
-**已有分布原图：** [OpenCXD F6](experimental-sensitivity.md#opencxd-f6) 展示 NAND I/O 时延 CDF，[F11](experimental-sensitivity.md#opencxd-f11) 展示另一实验中的时延直方图；[GNN Stream F6](experimental-sensitivity.md#gnn-stream-f6) 是跨配置时延箱线图，[F8](experimental-sensitivity.md#gnn-stream-f8) 是 GNN 应用端到端请求 CDF（二者输入率不同）。**已有热图原图：** [DeepServe F6](experimental-sensitivity.md#deepserve-f6) 展示请求特征和负载交叉的相对 JCT，[MuchiSim F2](experimental-sensitivity.md#muchisim-f2) 展示模拟 Tile 空间活动（原动画静态首帧）。**LLM 分布原图：** [CaraServe F10](experimental-sensitivity.md#caraserve-f10) 分开 TTFT、每请求平均输出 token 时间与整请求时延；[Beyond Binary Priorities F5](experimental-sensitivity.md#beyond-binary-f5) 同图展示 TTFT/TBT CDF 与按优先级的 E2E 小提琴图，但 TBT 逐样本聚合及密度估计细节未明。**尚无直接原图示例：** 实体芯片温度或功耗空间热图。已有 [LoopPoint F3 时间序列](experimental-time.md#looppoint-f3)，不是请求时延分布。单个分位数、样本最大值、逐 SM 柱或文件规模曲线均不能替代这些类型；不会为填分类而重绘或改名。
+**已有分布原图：** [OpenCXD F6](experimental-sensitivity.md#opencxd-f6) 展示 NAND I/O 时延 CDF，[F11](experimental-sensitivity.md#opencxd-f11) 展示另一实验中的时延直方图；[GNN Stream F6](experimental-sensitivity.md#gnn-stream-f6) 是跨配置时延箱线图，[F8](experimental-sensitivity.md#gnn-stream-f8) 是 GNN 应用端到端请求 CDF（二者输入率不同）。**已有热图原图：** [DeepServe F6](experimental-sensitivity.md#deepserve-f6) 展示请求特征和负载交叉的相对 JCT，[MuchiSim F2](experimental-sensitivity.md#muchisim-f2) 展示模拟 Tile 空间活动（原动画静态首帧）。**LLM 分布原图：** [CaraServe F10](experimental-sensitivity.md#caraserve-f10) 分开 TTFT、每请求平均输出 token 时间与整请求时延；[Beyond Binary Priorities F5](experimental-sensitivity.md#beyond-binary-f5) 同图展示 TTFT/TBT CDF 与按优先级的 E2E 小提琴图，但 TBT 逐样本聚合及密度估计细节未明。**尚无直接原图示例：** 实体芯片温度或功耗空间热图；已有 [RTX 4060 实测 IR 热像 F3 的链接练习](experimental-sources.md#gpu-thermal-measurement)，不计原图。已有 [LoopPoint F3 时间序列](experimental-time.md#looppoint-f3)，不是请求时延分布。单个分位数、样本最大值、逐 SM 柱或文件规模曲线均不能替代这些类型；不会为填分类而重绘或改名。
 
 <a id="target-vs-peak"></a>
 <a id="先看原图找最高点还是找达到目标的资源量"></a><!-- legacy heading -->

@@ -842,6 +842,9 @@
 <a id="6-热图颜色是数值编码不是好坏的通用符号"></a>
 [6-热图颜色是数值编码不是好坏的通用符号](experimental-sources.md#6-热图颜色是数值编码不是好坏的通用符号)
 
+<a id="gpu-thermal-measurement"></a>
+[gpu-thermal-measurement](experimental-sources.md#gpu-thermal-measurement)
+
 <a id="normalization"></a>
 [normalization](experimental-sources.md#normalization)
 

@@ -110,6 +110,20 @@ DICE F22(b) 是模拟 flit 时延直方图，柱表示区间中的样本，而�
 
 **误读：** 浅色不天然代表更好；不同空间网格需先解释映射。整套工具的结果差异不能独立证明某一组件的效果。
 
+<a id="gpu-thermal-measurement"></a>
+
+**实物热图原文链接：最亮的 NVIDIA 字样是电路热点吗？** Jincong Lu、Sachin Sachdeva、Yuxuan Lin、Sheldon X.-D. Tan，*Real-time Thermal Map Characterization and Analysis for Commercial GPUs with AI Workloads*，ISQED 2025，[DOI 10.1109/ISQED65160.2025.11014443](https://doi.org/10.1109/ISQED65160.2025.11014443)。[原文 F3，物理 p4](https://sheldonucr.github.io/published_papers/isqed25_real_time_thermal.pdf#page=4)，8 页作者托管会议稿（PDF SHA-256 `89d4d56d8430b4e6f567df8fa18ecb31c2a4dff0f705ef0c419e4d02d095e033`）。该文件有 IEEE 版权及使用限制声明；只给原文链接，不分发图片或 PDF，也不增加原图收录量。
+
+**先看图：** 找最亮的文字轮廓、色标与功能区标注。亮的像素能直接判断同处电路温度最高吗？
+
+<details><summary>展开测量与色彩边界</summary>
+
+F3 是 RTX 4060 表面红外热像示例；F2 是实验装置和被测芯片照片，不是温度结果。正文 §IV 指出印刷字样改变表层厚度、反射特性，干扰温度读数，因此这些像素在研究中被掩去或视为缺失，而不是零温度。F3 没有带单位的数字色条，无法直接恢复具体摄氏度或各区域温差。边缘热区与 I/O 对应是作者结合芯片布局所作解释，不是 F3 单靠颜色便能辨识的功能块，更不能推广到所有 GPU 或 CPU。
+
+**数据 → 画法：** 测得空间温度场优先保留坐标及温度单位、统一数字色标，显式标出因材质、反射或遮挡而无效的测量区，避免将掩膜填成真实温度 0。与 [2D-ThermAl F5](experimental-validation.md#thermal-f5)／[F6](experimental-validation.md#thermal-f6) 的模拟参考热场及预测残差对读：两者虽都像热图，但实物 IR 表面观测、模拟温度场与模型误差是不同数据来源，必须分别说明。
+
+</details>
+
 <a id="normalization"></a>
 <a id="7-归一化每个比值都需要自己的分母"></a><!-- legacy heading -->
 ## 7. 归一化：每个比值都需要自己的分母
