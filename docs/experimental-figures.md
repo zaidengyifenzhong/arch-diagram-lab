@@ -2,15 +2,15 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **107 张实验原图（19 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **109 张实验原图（20 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/taco-2026-looppoint-F3.png" alt="LoopPoint F3：完整运行 IPC 周期序列与选中区域放大，保留 PC/count 边界" width="240">](experimental-browse.md#browse-time) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2024-blockllm-F17.png" alt="BlockLLM F17：多条不同颜色的请求到达时间曲线，横轴请求序号，纵轴到达时间。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/tcad-2025-thermal-F5.png" alt="2D-ThermAl F5：十行样例的初始场、四个中间步、t=100预测与参考及逐像素误差。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/grades-nda-2025-gnn-stream-F6.png" alt="GNN Stream F6：三个采样fanout的对数纵轴时延箱线图" width="240">](experimental-browse.md#browse-sensitivity) |
+| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2024-blockllm-F18.png" alt="BlockLLM F18：PM、PS、图例保留 LegoLLM 的三条请求完成时延 CDF。" width="240">](experimental-browse.md#browse-sensitivity) |
 | [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/mascots-2025-opencxd-F5.png" alt="OpenCXD F5：断轴的NAND读写平均时延分解" width="240">](experimental-browse.md#browse-components) |
 | [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/ispass-2024-muchisim-F3.png" alt="MuchiSim F3：不同目标网格及宿主线程数下的 Sim time / DUT Time 对数柱图。" width="240">](experimental-browse.md#browse-cost) |
 
@@ -18,9 +18,9 @@
 
 - [全部缩略图](experimental-browse.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
-- [时间序列](experimental-time.md)：3 张完整原图。
+- [时间序列](experimental-time.md)：4 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：12 张完整原图。
-- [参数、规模与负载扫描](experimental-sensitivity.md)：41 张完整原图。
+- [参数、规模与负载扫描](experimental-sensitivity.md)：42 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：25 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：26 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
@@ -118,6 +118,9 @@
 
 <a id="opencxd-f4"></a>
 [opencxd-f4](experimental-time.md#opencxd-f4)
+
+<a id="blockllm-f17"></a>
+[blockllm-f17](experimental-time.md#blockllm-f17)
 
 <a id="looppoint-f5"></a>
 [looppoint-f5](experimental-validation.md#looppoint-f5)
@@ -415,6 +418,9 @@
 
 <a id="gnn-stream-f8"></a>
 [gnn-stream-f8](experimental-sensitivity.md#gnn-stream-f8)
+
+<a id="blockllm-f18"></a>
+[blockllm-f18](experimental-sensitivity.md#blockllm-f18)
 
 <a id="isamore-f11"></a>
 [isamore-f11](experimental-components.md#isamore-f11)

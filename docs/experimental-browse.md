@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **107 张实验原图（19 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **109 张实验原图（20 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **请求序号与到达时间：如何画出多应用负载？**<br>[<img src="../experimental/assets/arxiv-2024-blockllm-F17.png" alt="BlockLLM F17：多条不同颜色的请求到达时间曲线，横轴请求序号，纵轴到达时间。" width="260">](../experimental/assets/arxiv-2024-blockllm-F17.png)<br>[读法](experimental-time.md#blockllm-f17) · [署名](../experimental/README.md#blockllm-f17) | 请求序号与到达时间不是服务耗时。 |
 | **整段运行中，抽样区域在哪里？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F3.png" alt="LoopPoint F3：完整运行 IPC 周期序列与选中区域放大，保留 PC/count 边界" width="260">](../experimental/assets/taco-2026-looppoint-F3.png)<br>[读法](experimental-time.md#looppoint-f3) · [署名](../experimental/README.md#looppoint-f3) | 全程与放大图的横轴尺度不同；局部形状不证明整体预测准确。 |
 | **实测波动与静态模拟参照有何差异？**<br>[<img src="../experimental/assets/mascots-2025-opencxd-F3.png" alt="OpenCXD F3：iodepth=1的观测序列与模拟参考，包含断轴" width="260">](../experimental/assets/mascots-2025-opencxd-F3.png)<br>[读法](experimental-time.md#opencxd-f3) · [署名](../experimental/README.md#opencxd-f3) | **提高并发后，局部序列还平稳吗？**<br>[<img src="../experimental/assets/mascots-2025-opencxd-F4.png" alt="OpenCXD F4：iodepth=8的独立观测序列局部范围" width="260">](../experimental/assets/mascots-2025-opencxd-F4.png)<br>[读法](experimental-time.md#opencxd-f4) · [署名](../experimental/README.md#opencxd-f4) |
 
@@ -58,6 +59,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **LLM 整个请求完成时延的 CDF 如何读典型值和长尾？**<br>[<img src="../experimental/assets/arxiv-2024-blockllm-F18.png" alt="BlockLLM F18：PM、PS、图例保留 LegoLLM 的三条请求完成时延 CDF。" width="260">](../experimental/assets/arxiv-2024-blockllm-F18.png)<br>[读法](experimental-sensitivity.md#blockllm-f18) · [署名](../experimental/README.md#blockllm-f18) | 请求完成时延不同于 TTFT 或每 token 延迟。 |
 | **不同配置的时延分布怎样比较？**<br>[<img src="../experimental/assets/grades-nda-2025-gnn-stream-F6.png" alt="GNN Stream F6：三个采样fanout的对数纵轴时延箱线图" width="260">](../experimental/assets/grades-nda-2025-gnn-stream-F6.png)<br>[读法](experimental-sensitivity.md#gnn-stream-f6) · [署名](../experimental/README.md#gnn-stream-f6) | **哪一时延阈值覆盖多少 GNN 请求？**<br>[<img src="../experimental/assets/grades-nda-2025-gnn-stream-F8.png" alt="GNN Stream F8：端到端时延CDF与P50/P95/P99" width="260">](../experimental/assets/grades-nda-2025-gnn-stream-F8.png)<br>[读法](experimental-sensitivity.md#gnn-stream-f8) · [署名](../experimental/README.md#gnn-stream-f8) |
 | **路由器活动与 PU 活动在网格上是否一致？**<br>[<img src="../experimental/assets/ispass-2024-muchisim-F2-frame1.png" alt="MuchiSim F2：六个模拟Tile网格活动热图，动画静态首帧" width="260">](../experimental/assets/ispass-2024-muchisim-F2-frame1.png)<br>[读法](experimental-sensitivity.md#muchisim-f2) · [署名](../experimental/README.md#muchisim-f2) | 模拟空间坐标、统一百分比色阶；原动画仅保留首帧，浅色不等于网络空闲。 |
 | **输入负载扫描，为什么横轴不是 RPS？**<br>[<img src="../experimental/assets/atc-2025-deepserve-F4.png" alt="DeepServe F4：平均与P90时延分别对应prefill与decode吞吐" width="260">](../experimental/assets/atc-2025-deepserve-F4.png)<br>[读法](experimental-sensitivity.md#deepserve-f4) · [署名](../experimental/README.md#deepserve-f4) | 阶段与统计量分别分面；横轴是达到的吞吐，图例与图注的配置差异须保留。 |

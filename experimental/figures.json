@@ -2034,6 +2034,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Whole F6 p8, §VI-B. Extended test dataset 500 thermal maps from 100 circuits, 25–95°C; quoted 1.5°C RMSE aggregate from text, not inferred from panels. Figure visually rows Input t=1, Output t=100, GT t=100, Error Map; caption/text say initial t=0, then GT then prediction and describe each row; discrepancy retained. Error legend visually 70 at purple end, 0 at red end, whereas F5 has 20 at red and 0 at purple; do not map error colors quantitatively or reconcile against text without evidence. No physical temperature measurement."
+    },
+    {
+      "id": "arxiv-2024-blockllm-f17",
+      "source_id": "arxiv-2024-blockllm",
+      "figure": "F17",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2024-blockllm-F17.png",
+      "sha256": "7e5877d41c30c7716132201b1188cb09cea473ecd158846e1fd51627a3d79d41",
+      "width": 714,
+      "height": 390,
+      "crop_box_pdf_points": [
+        54,
+        72,
+        173,
+        137
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Whole F17 p11, synthetic trace defined in §7.1 p10 (400 arrivals over 20 min, per-application popularity via uniform mean-rate weights and Poisson arrivals). Horizontal No. of Request is ordinal count, vertical Arrival Time to 1200 with unit not printed; seconds inferred from caption 20-min workload, not explicitly axis-labeled. Color-to-application mapping/legend absent. Not completion latency or arrival rate, separate from production Twitter trace."
+    },
+    {
+      "id": "arxiv-2024-blockllm-f18",
+      "source_id": "arxiv-2024-blockllm",
+      "figure": "F18",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2024-blockllm-F18.png",
+      "sha256": "4458d19c8fe7f5fe6d4a25b6eac4ed03b14e31315fa0af79afc78ceed4f121c1",
+      "width": 714,
+      "height": 390,
+      "crop_box_pdf_points": [
+        177,
+        72,
+        296,
+        137
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Whole F18 p11, §7.2 completion-latency CDF, minutes vs probability. Legend green LegoLLM while prose/title use BlockLLM; preserve mismatch as printed. Red reference y=.5; PM per-model provisioning and PS parameter sharing defined in §7.1. Reported median 3.34/3.39/3.87 minutes and P95 reductions 33.5%/23.4% relative to PM/PS as textual statements. No TTFT/TPOT or per-token CDF, no denominator identity for timed-out/dropped requests or causal decomposition."
     }
   ],
   "sources": {
@@ -2422,6 +2460,28 @@
       "sha256": "1b3f0ccb4e0943e1a1f2f22af37b3fd6774cc22aca596f1122903e04245a1557",
       "license_evidence": "Exact version https://arxiv.org/abs/2512.01163v2 explicitly links CC BY 4.0; inspected p8 figures 5/6, captions and results, no separate figure-specific credit or copyright exception found.",
       "modifications": "Whole F5 and F6 cropped separately from the precise PDF p8, rasterized at 432 dpi; original thermal maps, error maps, legends and labels retained; numbered captions excluded; no redraw, recoloring or reconstructed temperature values.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2024-blockllm": {
+      "title": "BlockLLM: Multi-tenant Finer-grained Serving for Large Language Models",
+      "authors": [
+        "Bodun Hu",
+        "Jiamin Li",
+        "Le Xu",
+        "Myungjin Lee",
+        "Akshay Jajoo",
+        "Geon-Woo Kim",
+        "Hong Xu",
+        "Aditya Akella"
+      ],
+      "version": "arXiv:2404.18322v2, 23 Sep 2024, 15-page preprint; formal proceedings edition not asserted",
+      "doi": "10.48550/arXiv.2404.18322",
+      "url": "https://arxiv.org/pdf/2404.18322v2",
+      "bytes": 1201287,
+      "sha256": "b9cab86925b7766323e924578563d3016e37192822392927337871a2ae2e142e",
+      "license_evidence": "Exact version https://arxiv.org/abs/2404.18322v2 explicitly links CC BY 4.0. Figures 17 and 18 p11 and §7.1–7.2 inspected; no separate third-party attribution or figure-specific license restriction. F17 depicts authors’ synthetic workload, not the Twitter trace.",
+      "modifications": "Whole Figures 17 and 18 individually cropped at 432 dpi from this exact PDF; original axes, ticks, all series and labels preserved, no redraw, no recoloring, captions and adjacent charts excluded.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

@@ -787,3 +787,16 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 **数据 → 画法：** 对有明确起止事件的逐请求时延，希望读任意 SLA 阈值内的累计比例，选择经验 CDF，标出关心的 P50/P95/P99，并说明输入率、采样窗口、失败和超时处理。若希望比较大量配置的中部与离散程度，可采用箱线图，但必须与 CDF 同一观测集合才能配对。
 
 </details>
+
+<a id="blockllm-f18"></a>
+## 原图卡：LLM 整个请求完成时延的 CDF 如何读典型值和长尾
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BlockLLM F18：PM、PS、图例保留 LegoLLM 的三条请求完成时延 CDF。](../experimental/assets/arxiv-2024-blockllm-F18.png)](../experimental/assets/arxiv-2024-blockllm-F18.png)
+
+**BlockLLM F18，arXiv:2404.18322v2（2024-09-23），物理 p11，样本外预印本。** [署名与 CC BY 4.0](../experimental/README.md#blockllm-f18) · [原图与图注](https://arxiv.org/pdf/2404.18322v2#page=11) · [§7.1 实验设置](https://arxiv.org/pdf/2404.18322v2#page=10)。
+
+横轴为完成一个请求的时延（minutes），纵轴 Probability 是累计比例；PM 是按模型独立部署，PS 是参数共享部署，原图绿色实线图例写 **LegoLLM**，而本版标题和 §7.2 写 **BlockLLM**，这里保留原图标签，不替作者重命名。红色水平线标出累计比例 0.5；固定纵轴读对应分位时延，固定横轴读达到该阈值的累计比例。§7.2 正文称三种方法中 BlockLLM、PM、PS 的中位数分别为 3.34、3.39、3.87 分钟，BlockLLM 的 P95 相比 PM、PS 降低 33.5%、23.4%；这些精确值来自正文而非曲线数字化。不同曲线可能在中心区域接近而尾部差异明显。
+
+**数据 → 画法：** 对同一服务负载的逐请求完成时延，CDF 可在一张图同时比较典型值及尾部；给出时间单位、请求起止事件、有效请求集合、超时及未完成请求处理方式。本图 §7.2 用完成请求时延描述指标，没有分开首 token 延迟（TTFT）及 token 间隔（TPOT/TBT），也未在图中给未完成请求的处理规则，不能当成首 token 或逐 token 时延 CDF。输入到达轨迹见 [F17](experimental-time.md#blockllm-f17)；F17 的序号不等于 F18 的请求时延样本原始顺序。另看 [GNN Stream F8](#gnn-stream-f8)：同样是请求 CDF，却止于模型 embedding 返回，并非 LLM 整段生成。跨系统只比较度量设计，不按曲线位置排名。

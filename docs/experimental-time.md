@@ -67,3 +67,16 @@
 **数据 → 画法：** 用同指标的两组并发设置比较动态波动时，分别图示、写清并发深度、局部范围和源数据计时边界；可在相旁增加标准差表或分布图，而不把均值、区间频数和序列混为一谈。若要验证逐请求预测误差，需要明确匹配相同输入和事件，不能只叠加两条独立序列。
 
 </details>
+
+<a id="blockllm-f17"></a>
+## 原图卡：请求序号与到达时间：如何画出多应用负载
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BlockLLM F17：多条不同颜色的请求到达时间曲线，横轴请求序号，纵轴到达时间。](../experimental/assets/arxiv-2024-blockllm-F17.png)](../experimental/assets/arxiv-2024-blockllm-F17.png)
+
+**BlockLLM F17，arXiv:2404.18322v2（2024-09-23），物理 p11，样本外预印本。** [署名与 CC BY 4.0](../experimental/README.md#blockllm-f17) · [原图与图注](https://arxiv.org/pdf/2404.18322v2#page=11) · [§7.1 实验设置](https://arxiv.org/pdf/2404.18322v2#page=10)。
+
+横轴 No. of Request 是请求序号，纵轴 Arrival Time 到 1200；图注称 20 分钟 workload，因此纵轴应为秒（图内没有写出单位）。不同颜色的采样点随序号向右上方累积，代表不同请求流的到达时刻；图例未标每种颜色对应哪一个应用，不能凭颜色指认某个模型。§7.1 的合成负载先用均匀分布确定各应用平均速率，再按其权重分配请求，应用内部用 Poisson 过程生成到达时刻；全 trace 20 分钟、400 请求。生产 Twitter trace 另用于波动到达率下的精度研究，不能与这里的 20 分钟合成 workload 混为一谈。
+
+**数据 → 画法：** 如果手头是各请求流的时间戳，可以按请求序号展示累计到达时刻，保留流身份和时间单位；斜率反映邻近到达间隔的变化，不是单次请求执行时延。如果要直接比较每秒请求率，应另按相同时间窗口统计请求数。该图本身没有完成时刻、token 序列或请求服务时延，无法恢复 [F18 完成时延 CDF](experimental-sensitivity.md#blockllm-f18)。
