@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **141 张实验原图（32 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **143 张实验原图（32 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -42,6 +42,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **两个参数方向、同一参考线：为什么不能把两个面板的波动直接比较？**<br>[<img src="../experimental/assets/arxiv-2025-laser-onn-training-F34.png" alt="Laser ONN F34：固定输出或输入参数数时，PEPG 与 SPSA 的准确率对数参数扫描及数字线性参考。" width="260">](../experimental/assets/arxiv-2025-laser-onn-training-F34.png)<br>[读法](experimental-validation.md#laser-onn-f34) · [署名](../experimental/README.md#laser-onn-f34) | 把两种自变量分面，标注各自固定量、对数尺度和共享参考；若采用不同纵轴范围，不用线条视觉振幅比较，数值波动应另报重复统计。 |
+| **按类准确率的重叠柱，为什么不是四组可以相加的贡献？**<br>[<img src="../experimental/assets/arxiv-2025-laser-onn-training-F35.png" alt="Laser ONN F35：MNIST 0–9 的 one-vs-all 测试准确率，PEPG、SPSA、数字线性与 VCSEL off 基线重叠柱。" width="260">](../experimental/assets/arxiv-2025-laser-onn-training-F35.png)<br>[读法](experimental-validation.md#laser-onn-f35) · [署名](../experimental/README.md#laser-onn-f35) | 独立方案用并列柱或点图，避免重叠被误读为堆叠；截断纵轴加明显提示，明确任务是逐类二分类，另表列平均和基线控制条件。 |
 | **过滤掉零变化的 ECDF，还能说明多少次控制输出未变化吗？**<br>[<img src="../experimental/assets/arxiv-2026-pcm-F11.png" alt="PCM F11：注入 RTT 后四种执行方式的非零 CWND adjustment ECDF，横轴带正负值。" width="260">](../experimental/assets/arxiv-2026-pcm-F11.png)<br>[读法](experimental-validation.md#pcm-f11) · [署名](../experimental/README.md#pcm-f11) | 筛除零值或无效记录时在标题、轴或图注明示条件，另报排除比例；保留有符号数值和零参照，分布匹配与事件逐一匹配分开。 |
 | **策略移植：如何把数值稳定性、硬件算术开销与模拟延迟容忍度分开验证？**<br>[<img src="../experimental/assets/arxiv-2026-pcm-F6.png" alt="PCM F6：浮点/定点 CWND 时间线、DPA 算术调用率、调度延迟时间线及公平性/完成时间双轴。" width="260">](../experimental/assets/arxiv-2026-pcm-F6.png)<br>[读法](experimental-validation.md#pcm-f6) · [署名](../experimental/README.md#pcm-f6) | 多层证据分面：先保留行为参考，再量测实现代价，再把测得开销作为模拟参数检验鲁棒性；在图注逐面注明来源和不同轴。 |
 | **同一批字线在两种访问模式下受扰程度不同，怎样保留位置与阈值？**<br>[<img src="../experimental/assets/arxiv-2025-straw-F2.png" alt="STRAW F2：48 个代表性字线的 RBER 三面板与 ECC 纠错上限。" width="260">](../experimental/assets/arxiv-2025-straw-F2.png)<br>[读法](experimental-validation.md#straw-f2) · [署名](../experimental/README.md#straw-f2) | 真机设备表征为建模提供依据；按字线位置对齐横条与纠错阈值，区分同读取次数和阈值快照。 |

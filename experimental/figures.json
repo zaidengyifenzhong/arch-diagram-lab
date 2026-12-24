@@ -2680,6 +2680,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§7 epoch time vs parameter count, log-log; SPSA two measurements; population p=10 then ceil(.01N); empirical scaling, not formal complexity proof. Forward-pass timing breakdown separately includes 4000-image DMD batch; not single-sample inference or complete training epoch."
+    },
+    {
+      "id": "arxiv-2025-laser-onn-training-f34",
+      "source_id": "arxiv-2025-laser-onn-training",
+      "figure": "F34",
+      "physical_page": 48,
+      "asset": "assets/arxiv-2025-laser-onn-training-F34.png",
+      "sha256": "dede60f92ee474d42c1cc5767afa38e69a187978c436887cb17ad8ec14626e6e",
+      "width": 2286,
+      "height": 948,
+      "crop_box_pdf_points": [
+        119,
+        249,
+        500,
+        407
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Fixed Nout vs fixed Nin, log parameter scales, different accuracy axis spans and digital linear reference; noisy input measurements lack repeated-average study; no joint scaling or significance implied."
+    },
+    {
+      "id": "arxiv-2025-laser-onn-training-f35",
+      "source_id": "arxiv-2025-laser-onn-training",
+      "figure": "F35",
+      "physical_page": 49,
+      "asset": "assets/arxiv-2025-laser-onn-training-F35.png",
+      "sha256": "f6ff52b8e33978e285a42008f6547b422d40e8164634908f29a29493750f8c0e",
+      "width": 2070,
+      "height": 1518,
+      "crop_box_pdf_points": [
+        110,
+        87,
+        455,
+        340
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "One-vs-all independently trained binaries; overlapping bars are independent accuracies, truncated y-axis, Table 5 cross-class mean; VCSEL OFF trained PEPG retains MMF and intensity detection."
     }
   ],
   "sources": {
@@ -3349,8 +3387,8 @@
       "url": "https://arxiv.org/pdf/2503.16943v1",
       "bytes": 9340664,
       "sha256": "d93a2aafa197e2e49bead25fb0b5c80a10aa3723387c2a5b9de3226fa54b9860",
-      "license_evidence": "Exact version https://arxiv.org/abs/2503.16943v1 explicitly links CC BY 4.0. F32/F33, captions and §7 inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F32/F33 individually cropped at 432 dpi, original labels, axes and F32 inset preserved, captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2503.16943v1 explicitly links CC BY 4.0. F32/F33/F34/F35, captions and §7 inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F32/F33/F34/F35 individually cropped at 432 dpi, original labels, axes and F32 inset preserved, captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

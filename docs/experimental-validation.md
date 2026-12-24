@@ -271,3 +271,43 @@ Appendix A 在 UCCL 中每第25次 CC update 注入合成500 µs RTT，比较原
 **数据 → 画法：** 筛除零值或无效记录时在标题、轴或图注明示条件，另报排除比例；保留有符号数值和零参照，分布匹配与事件逐一匹配分开。 对读 [F3/F4 策略与工具边界](design-specialized.md#pcm-handler-shell)、[F6 模型数值验证](experimental-validation.md#pcm-f6)。
 
 </details>
+
+
+<a id="laser-onn-f34"></a>
+## 原图卡：两个参数方向、同一参考线：为什么不能把两个面板的波动直接比较？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Laser ONN F34：固定输出或输入参数数时，PEPG 与 SPSA 的准确率对数参数扫描及数字线性参考。](../experimental/assets/arxiv-2025-laser-onn-training-F34.png)](../experimental/assets/arxiv-2025-laser-onn-training-F34.png)
+
+**F34，物理 p48，arXiv:2503.16943v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#laser-onn-f34) · [原文](https://arxiv.org/pdf/2503.16943v1#page=48) · §7。
+
+**先看图：** 一条参考线在两个面板均为约90%，两边纵轴范围不同，哪个面板的波动更大？
+
+<details><summary>读法与证据边界</summary>
+
+§7 的选定 LA-VCSEL：(a) 固定 Nout=5625，扫描 Nin；(b) 固定 Nin=1，扫描 Nout。两图横轴均为参数数量的对数刻度，纵轴分别为 89.5–93% 和 75–95%，不能按图上高度比较变化幅度。绿虚线为数字线性分类器参考，非误差阈值或性能上界。正文称输出权重 PEPG 饱和于 Nout=5625、SPSA 为2500；输入扫描结果噪声大，需要对每个数据点重复平均，图中没有误差条或重复次数，不能以曲线锯齿推导统计显著性。固定一个方向时的结果不能代表两个参数同时增加或全部 LA-VCSEL。
+
+**数据 → 画法：** 把两种自变量分面，标注各自固定量、对数尺度和共享参考；若采用不同纵轴范围，不用线条视觉振幅比较，数值波动应另报重复统计。 对读 [F17 光路与训练反馈](design-specialized.md#laser-onn-training-loop)、[F32 收敛时间](experimental-time.md#laser-onn-f32)。
+
+</details>
+
+
+<a id="laser-onn-f35"></a>
+## 原图卡：按类准确率的重叠柱，为什么不是四组可以相加的贡献？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Laser ONN F35：MNIST 0–9 的 one-vs-all 测试准确率，PEPG、SPSA、数字线性与 VCSEL off 基线重叠柱。](../experimental/assets/arxiv-2025-laser-onn-training-F35.png)](../experimental/assets/arxiv-2025-laser-onn-training-F35.png)
+
+**F35，物理 p49，arXiv:2503.16943v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#laser-onn-f35) · [原文](https://arxiv.org/pdf/2503.16943v1#page=49) · §7。
+
+**先看图：** 灰、绿、紫、橙的柱条边沿重叠；能否将每种颜色高度相加变为总准确率？
+
+<details><summary>读法与证据边界</summary>
+
+F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总的组成部分。每个类单独从头训练一个“该类 vs 其余类”的二分类器，不是单个十分类模型的混淆矩阵；纵轴起于80%而不是0%。§7 表5报告跨类平均：数字线性93.37%、PEPG95.39%、SPSA92.71%、VCSEL OFF–PEPG89.43%。VCSEL off 的物理基线仍以 PEPG 训练且输入输出参数数相同，保留 MMF 随机混合与强度检测；因此不是“所有物理非线性都关闭”的干净实验。原文将差异解释为激光非线性及高维映射的贡献，不由图直接分辨两因素；跨类平均也不是十分类整体准确率或延迟指标。
+
+**数据 → 画法：** 独立方案用并列柱或点图，避免重叠被误读为堆叠；截断纵轴加明显提示，明确任务是逐类二分类，另表列平均和基线控制条件。 对读 [F17 光路与训练反馈](design-specialized.md#laser-onn-training-loop)、[F32 收敛时间](experimental-time.md#laser-onn-f32)。
+
+</details>

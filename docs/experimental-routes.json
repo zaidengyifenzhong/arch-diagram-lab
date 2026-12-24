@@ -58,6 +58,8 @@
   "straw-f2": "docs/experimental-validation.md#straw-f2",
   "pcm-f6": "docs/experimental-validation.md#pcm-f6",
   "pcm-f11": "docs/experimental-validation.md#pcm-f11",
+  "laser-onn-f34": "docs/experimental-validation.md#laser-onn-f34",
+  "laser-onn-f35": "docs/experimental-validation.md#laser-onn-f35",
   "pipm-f15": "docs/experimental-sensitivity.md#pipm-f15",
   "原图卡同一负载的三档带宽": "docs/experimental-sensitivity.md#原图卡同一负载的三档带宽",
   "pipm-evidence-boundary": "docs/experimental-sensitivity.md#pipm-evidence-boundary",
