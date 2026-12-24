@@ -414,3 +414,22 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 </details>
 
 [返回软件接口缩略入口](design-browse.md#browse-software) · [返回工具流程缩略入口](design-browse.md#browse-simulation)
+
+<a id="laser-onn-training-loop"></a>
+## 75. Laser ONN：物理神经网络如何闭合训练反馈而非只画前向？
+
+**先看图：** 误差在哪里计算？哪些线传光、哪些线传控制？同一 SLM 是两层还是一个器件上的两部分？
+
+[![Laser ONN F17：SLM 输入/输出权重、DMD、MMF、VCSEL、两探测器差分、示波器及 PC 误差反馈。](../gallery/assets/arxiv-2025-laser-onn-training-F17-d107f1367b64d943.png)](../gallery/papers/arxiv-2025-laser-onn-training.md#f17)
+
+*样本外原图 · arXiv:2503.16943v1，物理 p33 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-laser-onn-training.md#f17) · [原文页](https://arxiv.org/pdf/2503.16943v1#page=33)*
+
+<details><summary>答案与可复用画法</summary>
+
+§5.2 的物理训练装置示意：粉色光束从注入激光 ECL 经 SLM 输入相位权重、DMD 输入与多模光纤（MMF）混合至 VCSEL 物理神经元，输出经过同一块 SLM 的另一区域与 PBS，DET1/DET2 信号电子差分。图上红线为输出信号与 PC Compute error，蓝线为 Weight control，绿线为触发，黄/橙区域为输入数据与光纤路径，不是同一种光束。原文说明同一块 SLM 两束光分区以避免串扰，输入相位、输出强度的不同权重机制。PC 算误差再调权重体现训练反馈，不代表光学器件自身做反向传播；算法仍需读 §6（如有限差分、SPSA、PEPG），权重调制约3 Hz 是实验限制，不能从器件示意推断 GHz 训练速度。F17 是装置连线示意，示波器/PC 图标中的小曲线没有实验坐标，不是单独的测量波形。
+
+**画法：** 用一张图区分光路、测量、误差计算和写权重，标清谁负责更新；另以算法图或收敛曲线表达优化步骤及速度，不把前向拓扑当完整训练。 对读同论文 [F18，物理 p34](https://arxiv.org/pdf/2503.16943v1#page=34)（仅原文链接），简化前向示意删除了 PC 误差反馈，说明硬件信号通路与训练闭环不应混作一张图。
+
+</details>
+
+[返回数据流缩略入口](design-browse.md#browse-flow)

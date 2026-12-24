@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录71篇论文的290个非实验图示条目（287个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM 共32篇／107条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录72篇论文的291个非实验图示条目（288个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training 共33篇／108条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -7700,6 +7700,42 @@
       ],
       "dpi": 432,
       "review_note": "Complete F4, physical p5; exact arXiv v1 explicitly CC BY 4.0; caption and relevant §5 inspected; no separate third-party figure attribution or exception found. Explanatory abstraction/compilation, not experimental results."
+    },
+    {
+      "id": "arxiv-2025-laser-onn-training-F17-d107f1367b64d943",
+      "asset": "assets/arxiv-2025-laser-onn-training-F17-d107f1367b64d943.png",
+      "paper_id": "arxiv-2025-laser-onn-training",
+      "paper_short": "Laser ONN training · arXiv v1 · 样本外补充",
+      "paper_title": "Model-free front-to-end training of a large high performance laser neural network",
+      "figure_number": 17,
+      "figure_title": "图 17",
+      "figure_type": "光学正向传播、误差测量和权重控制闭环示意",
+      "category": "非实验图",
+      "pdf_page": 33,
+      "width": 2268,
+      "height": 1500,
+      "source_url": "https://arxiv.org/pdf/2503.16943v1",
+      "source_page_url": "https://arxiv.org/pdf/2503.16943v1#page=33",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 17 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Anas Skalli, Satoshi Sunada, Mirko Goldmann, Marcin Gebski, Stephan Reitzenstein, James A. Lott, Tomasz Czyszanowski, Daniel Brunner. Model-free front-to-end training of a large high performance laser neural network. Version: arXiv:2503.16943v1, 21 March 2025, 59-page preprint. DOI: https://doi.org/10.48550/arXiv.2503.16943. Source: https://arxiv.org/pdf/2503.16943v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 17 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Laser ONN F17：SLM 输入/输出权重、DMD、MMF、VCSEL、两探测器差分、示波器及 PC 误差反馈。",
+      "source_note": "§5.2 的物理训练装置示意：粉色光束从注入激光 ECL 经 SLM 输入相位权重、DMD 输入与多模光纤（MMF）混合至 VCSEL 物理神经元，输出经过同一块 SLM 的另一区域与 PBS，DET1/DET2 信号电子差分。图上红线为输出信号与 PC Compute error，蓝线为 Weight control，绿线为触发，黄/橙区域为输入数据与光纤路径，不是同一种光束。原文说明同一块 SLM 两束光分区以避免串扰，输入相位、输出强度的不同权重机制。PC 算误差再调权重体现训练反馈，不代表光学器件自身做反向传播；算法仍需读 §6（如有限差分、SPSA、PEPG），权重调制约3 Hz 是实验限制，不能从器件示意推断 GHz 训练速度。F17 是装置连线示意，示波器/PC 图标中的小曲线没有实验坐标，不是单独的测量波形。",
+      "sha256": "d107f1367b64d9432ac27c3c525777a2547ec2e6acdc887519d54d42155ade67",
+      "source_pdf_sha256": "d93a2aafa197e2e49bead25fb0b5c80a10aa3723387c2a5b9de3226fa54b9860",
+      "license_evidence_url": "https://arxiv.org/abs/2503.16943v1",
+      "size_bytes": 382682,
+      "git_blob_sha": "ddf6eb01770e20e0914e22503fe3455bb797af37",
+      "source_version": "arXiv:2503.16943v1, 21 March 2025, 59-page preprint",
+      "crop_box_pdf_points": [
+        96,
+        143,
+        474,
+        393
+      ],
+      "dpi": 432,
+      "review_note": "Complete F17, physical p33; exact arXiv v1 explicitly CC BY 4.0; caption, §§5.2,6 inspected; no separate third-party figure attribution or exception found. Apparatus and feedback schematic, not measurement photos or experimental result plots."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."

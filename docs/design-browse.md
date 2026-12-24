@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 74 个案例、189 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 75 个案例、190 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -95,6 +95,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **光学正向传播、误差测量和权重控制闭环示意**<br>[<img src="../gallery/assets/arxiv-2025-laser-onn-training-F17-d107f1367b64d943.png" alt="Laser ONN F17：SLM 输入/输出权重、DMD、MMF、VCSEL、两探测器差分、示波器及 PC 误差反馈。" width="240">](../gallery/papers/arxiv-2025-laser-onn-training.md#f17)<br>[F17 · p33 · 署名与许可](../gallery/papers/arxiv-2025-laser-onn-training.md#f17) · [读法](design-specialized.md#laser-onn-training-loop) | 用一张图区分光路、测量、误差计算和写权重，标清谁负责更新；另以算法图或收敛曲线表达优化步骤及速度，不把前向拓扑当完整训练。 |
 | **同一 GPU/NIC 端点上的三种每操作控制路径比较**<br>[<img src="../gallery/assets/arxiv-2026-openrdma-F1-dc30ef2c06fe7774.png" alt="OpenRDMA F1：传统 CPU proxy、IBGDA、OpenRDMA 用三色及编号表示控制路径，共用网络与负载传输。" width="240">](../gallery/papers/arxiv-2026-openrdma.md#f1)<br>[F1 · p5 · 署名与许可](../gallery/papers/arxiv-2026-openrdma.md#f1) · [读法](design-systems.md#openrdma-gpu-nic) | 保持同一端点拓扑，用颜色及编号表示变化的控制责任；把初始化画为独立虚线，不把步骤数当速度。 |
 | **激活 SRAM 连续通道、跨频域缓冲与输出映射**<br>[<img src="../gallery/assets/arxiv-2022-photofourier-F9-e03e81df59290c15.png" alt="PhotoFourier F9：IT2 的输入通道连续读取至 Data Buffer，各 PFCU 分别处理 filter，输出通道积累后写回 SRAM。" width="240">](../gallery/papers/arxiv-2022-photofourier.md#f9)<br>[F9 · p9 · 署名与许可](../gallery/papers/arxiv-2022-photofourier.md#f9) · [读法](design-systems.md#photofourier-pfcu) | 在硬件结构图之后另画逻辑连续性、缓冲、广播、累加和写回；若要证明重叠与每周期吞吐，另添带刻度的时间图。 |
 | **二维卷积到一维行切片的有效区与边界错误**<br>[<img src="../gallery/assets/arxiv-2022-photofourier-F3-b816479466bddbc1.png" alt="PhotoFourier F3：5×5 输入、3×3 核，经行展开与零填充映射到 20 元素的一维卷积，并标出无效输出。" width="240">](../gallery/papers/arxiv-2022-photofourier.md#f3)<br>[F3 · p4 · 署名与许可](../gallery/papers/arxiv-2022-photofourier.md#f3) · [读法](design-systems.md#photofourier-pfcu) | 同时画正常算子与受容量限制的变换，保留元素标识与无效区；避免用普通流水箭头把数据线性化误画成物理连线。 |

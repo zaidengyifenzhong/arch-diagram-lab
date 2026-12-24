@@ -6427,6 +6427,28 @@
       "attribution": "Mikhail Khalilov, Timo Schneider, Tommaso Bonato, Siyuan Shen, Marcin Chrapek, Yehor Kozyr, Alberto Merino, Rip Sohan, Surendra Anubolu, Mohan Kalkunte, Ahmad Ghalayini, Abdul Kabbani, Torsten Hoefler. PCM: Programmable Congestion Management for Terabit RDMA NICs. Version: arXiv:2610.13130v1, 9 October 2026, 16-page preprint. DOI: https://doi.org/10.48550/arXiv.2610.13130. Source: https://arxiv.org/pdf/2610.13130v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "PCM F4：规范 (NUM_ACKS/HIGH_RTT/CWND) 生成 cc_event_hook，快照槽 0–3 与 handler 的访问对应。",
       "source_note": "§5.2 左侧规范将 ACK 事件 SUM 与 RTT probe LAST 定义为两种 signal 和 trigger，shell generator 生成累计、触发条件、四槽 snapshot 及提交代码；右侧 handler 读 mask/控制和 signal，再更新 CWND。示例将 10 ns 平台 tick 转为 100 ns PCM tick（除10），150 tick 对应 15 µs。蓝色大箭头是编译生成，虚线连接规范字段、生成代码与运行期快照访问，并非网络数据拷贝或耗时。正文指出后端不能恢复硬件未提供的信号/控制，比如 ConnectX 后端缺 path selection 会拒绝 LB handler；源码能编译不等于部署行为等价。"
+    },
+    {
+      "id": "arxiv-2025-laser-onn-training-F17-d107f1367b64d943",
+      "asset": "assets/arxiv-2025-laser-onn-training-F17-d107f1367b64d943.png",
+      "paper_id": "arxiv-2025-laser-onn-training",
+      "paper_short": "Laser ONN training · arXiv v1 · 样本外补充",
+      "paper_title": "Model-free front-to-end training of a large high performance laser neural network",
+      "figure_number": 17,
+      "figure_title": "图 17",
+      "figure_type": "光学正向传播、误差测量和权重控制闭环示意",
+      "category": "非实验图",
+      "pdf_page": 33,
+      "width": 2268,
+      "height": 1500,
+      "source_url": "https://arxiv.org/pdf/2503.16943v1",
+      "source_page_url": "https://arxiv.org/pdf/2503.16943v1#page=33",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 17 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Anas Skalli, Satoshi Sunada, Mirko Goldmann, Marcin Gebski, Stephan Reitzenstein, James A. Lott, Tomasz Czyszanowski, Daniel Brunner. Model-free front-to-end training of a large high performance laser neural network. Version: arXiv:2503.16943v1, 21 March 2025, 59-page preprint. DOI: https://doi.org/10.48550/arXiv.2503.16943. Source: https://arxiv.org/pdf/2503.16943v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 17 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Laser ONN F17：SLM 输入/输出权重、DMD、MMF、VCSEL、两探测器差分、示波器及 PC 误差反馈。",
+      "source_note": "§5.2 的物理训练装置示意：粉色光束从注入激光 ECL 经 SLM 输入相位权重、DMD 输入与多模光纤（MMF）混合至 VCSEL 物理神经元，输出经过同一块 SLM 的另一区域与 PBS，DET1/DET2 信号电子差分。图上红线为输出信号与 PC Compute error，蓝线为 Weight control，绿线为触发，黄/橙区域为输入数据与光纤路径，不是同一种光束。原文说明同一块 SLM 两束光分区以避免串扰，输入相位、输出强度的不同权重机制。PC 算误差再调权重体现训练反馈，不代表光学器件自身做反向传播；算法仍需读 §6（如有限差分、SPSA、PEPG），权重调制约3 Hz 是实验限制，不能从器件示意推断 GHz 训练速度。F17 是装置连线示意，示波器/PC 图标中的小曲线没有实验坐标，不是单独的测量波形。"
     }
   ],
   "paper_objects": [
@@ -6784,6 +6806,11 @@
       "paper_id": "arxiv-2026-pcm",
       "object_group": "互连、网络接口与数据通路",
       "specific_object": "可移植拥塞控制/负载均衡 handler 与 NIC 数据通路的接口及 shell 编译（样本外）"
+    },
+    {
+      "paper_id": "arxiv-2025-laser-onn-training",
+      "object_group": "光学模型训练与逆设计系统",
+      "specific_object": "物理激光神经网络的原位可调权重与误差反馈训练系统（样本外）"
     }
   ],
   "reading_guides": [
@@ -9526,7 +9553,24 @@
           "url": "https://arxiv.org/pdf/2610.13130v1#page=5"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2025-laser-onn-training",
+      "primary_object": "光学模型训练与逆设计系统",
+      "specific_object": "物理激光神经网络的原位可调权重与误差反馈训练系统（样本外）",
+      "conditional_design_advice": "用一张图区分光路、测量、误差计算和写权重，标清谁负责更新；另以算法图或收敛曲线表达优化步骤及速度，不把前向拓扑当完整训练。",
+      "this_paper_figure_sequence": "F17（p33）完整光路和训练反馈；另读 F18（p34，原文链接）简化前向通路，§6 训练策略评估",
+      "source_ambiguity_or_scope": "arXiv:2503.16943v1, 21 March 2025, 59-page preprint；装置示意不提供测量数据，PC 控制不等于全光训练。固定样本 SP2RINT 未因此收录。",
+      "source_examples": [
+        {
+          "figure_id": "F17",
+          "pdf_pages": [
+            33
+          ],
+          "url": "https://arxiv.org/pdf/2503.16943v1#page=33"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录71篇论文的290个非实验图示条目（287个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM 共32篇／107条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录72篇论文的291个非实验图示条目（288个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training 共33篇／108条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
