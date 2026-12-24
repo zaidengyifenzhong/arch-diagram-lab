@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 83 个案例、206 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 84 个案例、207 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -98,6 +98,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **连续片段在不同交织粒度下的计划通道映射**<br>[<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F8-f6ae8f44705678bd.png" alt="HBF-EventLab F8：前256个64 B 输入片段，4级交织粒度与 CH0–CH3 的类别色带。" width="240">](../gallery/papers/arxiv-2026-hbf-eventlab.md#f8)<br>[F8 · p10 · 来源](../gallery/papers/arxiv-2026-hbf-eventlab.md#f8) · [读法](design-specialized.md#hbf-eventlab-interleave) | 色带为通道身份，编号非时间；映射不代表吞吐结果。 |
 | **根 memory key、消息表和接收缓冲映射**<br>[<img src="../gallery/assets/arxiv-2025-sdr-rdma-F5-36fac5caa8ae4734.png" alt="SDR-RDMA F5：Send table、Indirect Root Mkey、Receive table 与 Buf/Null Mkey。" width="240">](../gallery/papers/arxiv-2025-sdr-rdma.md#f5)<br>[F5 · p5 · 来源](../gallery/papers/arxiv-2025-sdr-rdma.md#f5) · [读法](design-specialized.md#sdr-rdma-address-late-packet) | 虚线是映射关系而非传输。 |
 | **全局地址、通道内 DLU 和物理块解析**<br>[<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F3-061a63e19d8f1a86.png" alt="HBF-EventLab F3：全局请求、通道交织、DLU、名义位置、映射记录和物理块。" width="240">](../gallery/papers/arxiv-2026-hbf-eventlab.md#f3)<br>[F3 · p6 · 来源](../gallery/papers/arxiv-2026-hbf-eventlab.md#f3) · [读法](design-specialized.md#hbf-eventlab-address-lifetimes) | 逻辑、名义、物理地址域。 |
 | **GPU 直接提交、两类信用及容量归还反馈流**<br>[<img src="../gallery/assets/arxiv-2026-openrdma-F4-47ae3991c595ed62.png" alt="OpenRDMA F4：CPU 预配 Slot/Grant、GPU reserve credit 和 8-byte doorbell、NIC 解码验证及 grant 反馈。" width="240">](../gallery/papers/arxiv-2026-openrdma.md#f4)<br>[F4 · p17 · 署名与许可](../gallery/papers/arxiv-2026-openrdma.md#f4) · [读法](design-specialized.md#openrdma-flag-credit) | 画前向提交和反馈分色，区分共享 ingress 与每 QP FIFO 两类资源；用文字贴近归还条件，避免把许可回传画成用户结果完成。 |

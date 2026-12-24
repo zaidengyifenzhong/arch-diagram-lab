@@ -729,3 +729,27 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 </details>
 
 [返回仿真工作流缩略图](design-browse-runtime.md#browse-simulation-cards)
+
+
+<a id="hbf-eventlab-interleave"></a>
+## 84. HBF-EventLab：把地址交织画成类别色带而非性能热图
+
+**先看图：** 最下行色块更长是因为写了更多数据，还是通道映射不同？横轴能直接读出 NAND 写入时间吗？
+
+### F8 · 连续片段在不同交织粒度下的计划通道映射
+
+[![HBF-EventLab F8：前256个64 B 输入片段，4级交织粒度与 CH0–CH3 的类别色带。](../gallery/assets/arxiv-2026-hbf-eventlab-F8-f6ae8f44705678bd.png)](../gallery/papers/arxiv-2026-hbf-eventlab.md#f8)
+
+*样本外原图 · arXiv:2611.19861v1，物理 p10 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-hbf-eventlab.md#f8) · [原文页](https://arxiv.org/pdf/2611.19861v1#page=10)*
+
+<details><summary>答案与可复用画法</summary>
+
+§4.2：横轴是连续输入片段编号 i（每片64 B），不是设备内时间轴；Global address=64i，宿主预定可用时刻为 iΔ。四行分别是64、256、1024、4096 B交织，颜色只标目标通道 CH0–CH3，不是温度、延迟或带宽热图。固定输入大小与 Δ 时，每行前256片共16KiB，每通道分得64片=4KiB一个本地 DLU，覆盖与数据量不变，仅映射及先后位置改变。按式(3)，C=4、k=I/64B，本地 DLU 从首片到末片的计划释放跨度为(255−3k)Δ，先后通道首片相差 kΔ。例如64 B交织 k=1 时跨度252Δ，4096 B交织 k=64 时跨度63Δ；后者让单通道片段集中却增大通道间启动间隔。这是由图与输入模型得到的计划时序，不代表实际抵达或测量值；即使 Δ=0，实际模拟还存在宿主调度、链路和接收等待，设备 assembly timer 从 Pending DLU 创建到集齐64片，且编程另需 erase 完成与 page-order 条件。不能凭条带集中断言总时延更小或证明实际硬件性能；F9 的独立模型结果明确展示成功率与完成时间的不同权衡。
+
+**画法：** 用每个小格对应一个明确粒度的输入，以离散图例表达目标资源；保持各行相同的输入编号与总长度。若另需表示延迟或占用，增加独立时间轴或定量色标，不用资源身份颜色暗示性能。
+
+对读 [F3/F4 地址寿命](design-specialized.md#hbf-eventlab-address-lifetimes) 与 [F9 成功率/完成时间](experimental-cost.md#hbf-eventlab-f9)。
+
+</details>
+
+[返回数据流缩略图](design-browse.md#browse-flow)

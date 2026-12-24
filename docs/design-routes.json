@@ -298,5 +298,6 @@
   "sdr-rdma-address-late-packet": "docs/design-specialized.md#sdr-rdma-address-late-packet",
   "itersim-single-gpu-boundary": "docs/design-specialized.md#itersim-single-gpu-boundary",
   "uniference-logical-time": "docs/design-specialized.md#uniference-logical-time",
-  "kis-s-control-loop": "docs/design-specialized.md#kis-s-control-loop"
+  "kis-s-control-loop": "docs/design-specialized.md#kis-s-control-loop",
+  "hbf-eventlab-interleave": "docs/design-specialized.md#hbf-eventlab-interleave"
 }

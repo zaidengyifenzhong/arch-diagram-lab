@@ -6,7 +6,7 @@
 
 [固定 PDF](https://arxiv.org/pdf/2611.19861v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2611.19861v1) · [DOI](https://doi.org/10.48550/arXiv.2611.19861)。PDF 1,553,714 字节，SHA-256 `c4633bbfcca2a5fdf80d8d8e5bd929540e68fcf75c64e87fa3598c4981760a21`；PDF 不随库发布。
 
-[图号导航：F1 目标物理组织](#f1) · [F2 模拟功能](#f2) · [F3 地址映射](#f3) · [F4 资源寿命](#f4) · [F5 Host 策略](#f5) · [F6 读窗口与 NAND 策略](#f6)
+[图号导航：F1 目标物理组织](#f1) · [F2 模拟功能](#f2) · [F3 地址映射](#f3) · [F4 资源寿命](#f4) · [F5 Host 策略](#f5) · [F6 读窗口与 NAND 策略](#f6) · [F8 地址交织](#f8)
 
 ## F1
 
@@ -95,3 +95,18 @@
 署名：Ziqing Mei, Yiwei Huang, Zhiyi Zeng, Yuhao Xiao, Pu Pang, Quan Chen, Deze Zeng, Minyi Guo. HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash. Version: arXiv:2611.19861v1, 15 November 2026, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2611.19861. Source: https://arxiv.org/pdf/2611.19861v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v1 PDF at 432 dpi; diagram, labels and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[90, 85, 258, 397]` PDF点；432 dpi；1008×1872；PNG SHA-256 `4d2d4034288e6bb581c467d26dc37d8e31adbb85827d454fb8bd5de9361db7fd`。
+
+
+## F8
+
+**非实验图 · 连续片段在不同交织粒度下的计划通道映射**
+
+![HBF-EventLab F8：前256个64 B 输入片段，4级交织粒度与 CH0–CH3 的类别色带。](../assets/arxiv-2026-hbf-eventlab-F8-f6ae8f44705678bd.png)
+
+[原文物理 p10](https://arxiv.org/pdf/2611.19861v1#page=10) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-specialized.md#hbf-eventlab-interleave)
+
+§4.2：横轴是连续输入片段编号 i（每片64 B），不是设备内时间轴；Global address=64i，宿主预定可用时刻为 iΔ。四行分别是64、256、1024、4096 B交织，颜色只标目标通道 CH0–CH3，不是温度、延迟或带宽热图。固定输入大小与 Δ 时，每行前256片共16KiB，每通道分得64片=4KiB一个本地 DLU，覆盖与数据量不变，仅映射及先后位置改变。按式(3)，C=4、k=I/64B，本地 DLU 从首片到末片的计划释放跨度为(255−3k)Δ，先后通道首片相差 kΔ。例如64 B交织 k=1 时跨度252Δ，4096 B交织 k=64 时跨度63Δ；后者让单通道片段集中却增大通道间启动间隔。这是由图与输入模型得到的计划时序，不代表实际抵达或测量值；即使 Δ=0，实际模拟还存在宿主调度、链路和接收等待，设备 assembly timer 从 Pending DLU 创建到集齐64片，且编程另需 erase 完成与 page-order 条件。不能凭条带集中断言总时延更小或证明实际硬件性能；F9 的独立模型结果明确展示成功率与完成时间的不同权衡。
+
+署名：Ziqing Mei, Yiwei Huang, Zhiyi Zeng, Yuhao Xiao, Pu Pang, Quan Chen, Deze Zeng, Minyi Guo. HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash. Version: arXiv:2611.19861v1, 15 November 2026, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2611.19861. Source: https://arxiv.org/pdf/2611.19861v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from exact arXiv v1 PDF at 432 dpi; every row, categorical color, axis tick and legend retained; caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[320, 84, 557, 156]` PDF点；432 dpi；1422×432；PNG SHA-256 `f6ae8f44705678bd7a75ea5e4bf8e337e7382cc5f5e4ccf8d154bcee78b20c13`。

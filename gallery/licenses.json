@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录76篇论文的307个非实验图示条目（304个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S 共37篇／124条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录76篇论文的308个非实验图示条目（305个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S 共37篇／125条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -8312,6 +8312,42 @@
       ],
       "dpi": 432,
       "review_note": "Complete F1 physical p4; exact arXiv v1 CC BY 4.0; caption and §§III/IV/VI checked; no separate third-party attribution or exception; conceptual workflow, no measured series; retain original CPU pod labels within GPU partition."
+    },
+    {
+      "id": "arxiv-2026-hbf-eventlab-F8-f6ae8f44705678bd",
+      "asset": "assets/arxiv-2026-hbf-eventlab-F8-f6ae8f44705678bd.png",
+      "paper_id": "arxiv-2026-hbf-eventlab",
+      "paper_short": "HBF-EventLab · arXiv v1 · 样本外补充",
+      "paper_title": "HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash",
+      "figure_number": 8,
+      "figure_title": "图 8",
+      "figure_type": "连续片段在不同交织粒度下的计划通道映射",
+      "category": "非实验图",
+      "pdf_page": 10,
+      "width": 1422,
+      "height": 432,
+      "source_url": "https://arxiv.org/pdf/2611.19861v1",
+      "source_page_url": "https://arxiv.org/pdf/2611.19861v1#page=10",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 8 cropped from exact arXiv v1 PDF at 432 dpi; every row, categorical color, axis tick and legend retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Ziqing Mei, Yiwei Huang, Zhiyi Zeng, Yuhao Xiao, Pu Pang, Quan Chen, Deze Zeng, Minyi Guo. HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash. Version: arXiv:2611.19861v1, 15 November 2026, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2611.19861. Source: https://arxiv.org/pdf/2611.19861v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from exact arXiv v1 PDF at 432 dpi; every row, categorical color, axis tick and legend retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "HBF-EventLab F8：前256个64 B 输入片段，4级交织粒度与 CH0–CH3 的类别色带。",
+      "source_note": "§4.2：横轴是连续输入片段编号 i（每片64 B），不是设备内时间轴；Global address=64i，宿主预定可用时刻为 iΔ。四行分别是64、256、1024、4096 B交织，颜色只标目标通道 CH0–CH3，不是温度、延迟或带宽热图。固定输入大小与 Δ 时，每行前256片共16KiB，每通道分得64片=4KiB一个本地 DLU，覆盖与数据量不变，仅映射及先后位置改变。按式(3)，C=4、k=I/64B，本地 DLU 从首片到末片的计划释放跨度为(255−3k)Δ，先后通道首片相差 kΔ。例如64 B交织 k=1 时跨度252Δ，4096 B交织 k=64 时跨度63Δ；后者让单通道片段集中却增大通道间启动间隔。这是由图与输入模型得到的计划时序，不代表实际抵达或测量值；即使 Δ=0，实际模拟还存在宿主调度、链路和接收等待，设备 assembly timer 从 Pending DLU 创建到集齐64片，且编程另需 erase 完成与 page-order 条件。不能凭条带集中断言总时延更小或证明实际硬件性能；F9 的独立模型结果明确展示成功率与完成时间的不同权衡。",
+      "sha256": "f6ae8f44705678bd7a75ea5e4bf8e337e7382cc5f5e4ccf8d154bcee78b20c13",
+      "source_pdf_sha256": "c4633bbfcca2a5fdf80d8d8e5bd929540e68fcf75c64e87fa3598c4981760a21",
+      "license_evidence_url": "https://arxiv.org/abs/2611.19861v1",
+      "size_bytes": 41239,
+      "git_blob_sha": "5a3eca5e6b9cede069647159f6c1411a9794628d",
+      "source_version": "arXiv:2611.19861v1, 15 November 2026, 15-page preprint",
+      "crop_box_pdf_points": [
+        320,
+        84,
+        557,
+        156
+      ],
+      "dpi": 432,
+      "review_note": "Complete F8 physical p10; exact arXiv v1 CC BY 4.0; caption and §4.2 inspected, no separate third-party figure restriction; planned address mapping input, not empirical result or quantitative heatmap."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."
