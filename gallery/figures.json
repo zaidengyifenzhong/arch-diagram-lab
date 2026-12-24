@@ -6669,6 +6669,50 @@
       "attribution": "Ziqing Mei, Yiwei Huang, Zhiyi Zeng, Yuhao Xiao, Pu Pang, Quan Chen, Deze Zeng, Minyi Guo. HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash. Version: arXiv:2611.19861v1, 15 November 2026, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2611.19861. Source: https://arxiv.org/pdf/2611.19861v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v1 PDF at 432 dpi; diagram, labels and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "HBF-EventLab F6：P2 timer/count/Batch OR 释放，P3 独立的 Program/Erase 候选和 Bank 反馈。",
       "source_note": "§3.4–3.5 第一成员进入空窗口启动 timer，后续 arrivals 不重置；N=0 禁用数量触发，valid Batch 被接受立即关闭窗口（即便转发或缺片错误未形成 NAND 候选）；未接受命令不改变窗口。释放授予调度资格，不要求全部读一起完成，合法缓存命中还可提前离窗。Program/Erase 独立进入 P3，不经过 P2；Sense 要检查 Bank、Cache slot 与依赖，FCFS 与 read-priority 选择合格操作，均非抢占，且同 Bank 的 Sense 保序。完成释放 Bank 后才重检，图的回边是事件反馈而非固定循环时钟。P4 返回仲裁另管 response，不在图内；本图亦不证明优先读总会改善延迟，F11 展示非抢占反例。"
+    },
+    {
+      "id": "arxiv-2025-sdr-rdma-F5-36fac5caa8ae4734",
+      "asset": "assets/arxiv-2025-sdr-rdma-F5-36fac5caa8ae4734.png",
+      "paper_id": "arxiv-2025-sdr-rdma",
+      "paper_short": "SDR-RDMA · arXiv v2 · 样本外补充",
+      "paper_title": "SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "根 memory key、消息表和接收缓冲映射",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1434,
+      "height": 318,
+      "source_url": "https://arxiv.org/pdf/2505.05366v2",
+      "source_page_url": "https://arxiv.org/pdf/2505.05366v2#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact arXiv v2 PDF at 432 dpi; original labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Mikhail Khalilov, Siyuan Shen, Marcin Chrapek, Tiancheng Chen, Kenji Nakano, Peter-Jan Gootzen, Salvatore Di Girolamo, Rami Nudelman, Gil Bloch, Sreevatsa Anantharamu, Mahmoud Elhaddad, Jithin Jose, Abdul Kabbani, Scott Moe, Konstantin Taranov, Zhuolong Yu, Jie Zhang, Nicola Mazzoletti, Torsten Hoefler. SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication. Version: arXiv:2505.05366v2, 10 May 2025, 13-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2505.05366. Source: https://arxiv.org/pdf/2505.05366v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from exact arXiv v2 PDF at 432 dpi; original labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "SDR-RDMA F5：Send table、Indirect Root Mkey、Receive table 与 Buf/Null Mkey。",
+      "source_note": "§3.2.2–3.2.4 QP setup 两端通过 out-of-band 交换间接零基地址 root memory key，每个最大消息大小为 M 的槽 i 对应偏移 [iM,iM+M)。post-receive 后为 context 分配槽、更新 user buffer key 与 packet/chunk bitmap，再发 CTS。虚线连接表示地址关联与间接解析，非物理链路、消息复制或按时间执行的箭头；灰色 MSG N 指向 Null Mkey 的例子，不是吞吐较低或网络丢包率。图未显示每槽的生命周期及 generation 检查，需看 F6 后的正文。"
+    },
+    {
+      "id": "arxiv-2025-sdr-rdma-F6-7826047971803622",
+      "asset": "assets/arxiv-2025-sdr-rdma-F6-7826047971803622.png",
+      "paper_id": "arxiv-2025-sdr-rdma",
+      "paper_short": "SDR-RDMA · arXiv v2 · 样本外补充",
+      "paper_title": "SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "早完成之后的迟到包：接收状态和数据路径的时间边界",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1422,
+      "height": 396,
+      "source_url": "https://arxiv.org/pdf/2505.05366v2",
+      "source_page_url": "https://arxiv.org/pdf/2505.05366v2#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 6 cropped from exact arXiv v2 PDF at 432 dpi; original labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Mikhail Khalilov, Siyuan Shen, Marcin Chrapek, Tiancheng Chen, Kenji Nakano, Peter-Jan Gootzen, Salvatore Di Girolamo, Rami Nudelman, Gil Bloch, Sreevatsa Anantharamu, Mahmoud Elhaddad, Jithin Jose, Abdul Kabbani, Scott Moe, Konstantin Taranov, Zhuolong Yu, Jie Zhang, Nicola Mazzoletti, Torsten Hoefler. SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication. Version: arXiv:2505.05366v2, 10 May 2025, 13-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2505.05366. Source: https://arxiv.org/pdf/2505.05366v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v2 PDF at 432 dpi; original labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "SDR-RDMA F6：Sender Write with Immediate、接收端 Backend/Frontend、complete() 分界与迟到包。",
+      "source_note": "§3.3 图只说明风险：接收应用可能在部分 chunk 未到时 complete()，单边数据通路发送方不一定知晓，飞行中包可能到达已经退役或复用的上下文。红虚线和 LATE PACKET 标注是事件分界/问题示例，不是实测延迟或已实现防护的全过程。正文区分两层保护：complete 后 root entry 更新为 NULL key 以丢弃 payload，而 late CQE 仍可能生成；backend 另通过 transport QP 的 generation 与当前 message slot generation 匹配判断是否丢弃 CQE，以防 bitmap 污染。10-bit message ID 每1024条复用，文中约100 ms 基于800 Gb/s、16 MiB 消息，不是 RTT 保证；小消息、更快链路、交换机缓冲都改变余量。图本身不能证明无错误或延迟上界。"
     }
   ],
   "paper_objects": [
@@ -9633,7 +9677,7 @@
       "primary_object": "互连、网络接口与数据通路",
       "specific_object": "RDMA 部分消息完成、软件可靠性与可编程网络接口 DPA 卸载（样本外）",
       "conditional_design_advice": "总览先分清 payload 直接写入、完成事件和可靠性软件；局部展开再交代每个通道和 DPA completion worker 的状态归属，颜色和箭头不要被解释为实测带宽。",
-      "this_paper_figure_sequence": "F1（物理p1）可靠性分层与 bitmap → F7（物理p6）DPA 卸载路径 → F15/F16（物理p10，实验轨）真实包速率与理论参考。",
+      "this_paper_figure_sequence": "F1（物理p1）可靠性分层与 bitmap → F5/F6（物理p5）地址关联与完成边界 → F7（物理p6）DPA 卸载路径 → F15/F16（物理p10，实验轨）真实包速率与理论参考。",
       "source_ambiguity_or_scope": "arXiv:2505.05366v2, 10 May 2025, 13-page preprint; formal proceedings edition not asserted；样本外；F1 future hardware 是分层设想，F7 是已实现 DPA backend 的逻辑抽象；图示线程/QP 数量不等于实际配置。",
       "source_examples": [
         {
@@ -9642,6 +9686,20 @@
             1
           ],
           "url": "https://arxiv.org/pdf/2505.05366v2#page=1"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2505.05366v2#page=5"
+        },
+        {
+          "figure_id": "F6",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2505.05366v2#page=5"
         },
         {
           "figure_id": "F7",
@@ -9877,5 +9935,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录73篇论文的301个非实验图示条目（298个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab 共34篇／118条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录73篇论文的303个非实验图示条目（300个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab 共34篇／120条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

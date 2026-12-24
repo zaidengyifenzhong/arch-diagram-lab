@@ -294,5 +294,6 @@
   "openrdma-mprdma-lineage": "docs/design-specialized.md#openrdma-mprdma-lineage",
   "hbf-eventlab-target-model": "docs/design-specialized.md#hbf-eventlab-target-model",
   "hbf-eventlab-address-lifetimes": "docs/design-specialized.md#hbf-eventlab-address-lifetimes",
-  "hbf-eventlab-eligibility-policies": "docs/design-specialized.md#hbf-eventlab-eligibility-policies"
+  "hbf-eventlab-eligibility-policies": "docs/design-specialized.md#hbf-eventlab-eligibility-policies",
+  "sdr-rdma-address-late-packet": "docs/design-specialized.md#sdr-rdma-address-late-packet"
 }

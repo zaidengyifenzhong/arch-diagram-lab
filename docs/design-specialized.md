@@ -613,3 +613,37 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 </details>
 
 [返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)
+
+
+<a id="sdr-rdma-address-late-packet"></a>
+## 80. SDR-RDMA：怎样把跨表地址关联和迟到事件分开画？
+
+**先看图：** F5 虚线连接是实际网络传输吗？F6 的红虚线表示保护动作还是完成事件边界？
+
+### F5 · 根 memory key、消息表和接收缓冲映射
+
+[![SDR-RDMA F5：Send table、Indirect Root Mkey、Receive table 与 Buf/Null Mkey。](../gallery/assets/arxiv-2025-sdr-rdma-F5-36fac5caa8ae4734.png)](../gallery/papers/arxiv-2025-sdr-rdma.md#f5)
+
+*样本外原图 · arXiv:2505.05366v2，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-sdr-rdma.md#f5) · [原文页](https://arxiv.org/pdf/2505.05366v2#page=5)*
+
+### F6 · 早完成之后的迟到包：接收状态和数据路径的时间边界
+
+[![SDR-RDMA F6：Sender Write with Immediate、接收端 Backend/Frontend、complete() 分界与迟到包。](../gallery/assets/arxiv-2025-sdr-rdma-F6-7826047971803622.png)](../gallery/papers/arxiv-2025-sdr-rdma.md#f6)
+
+*样本外原图 · arXiv:2505.05366v2，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-sdr-rdma.md#f6) · [原文页](https://arxiv.org/pdf/2505.05366v2#page=5)*
+
+<details><summary>答案与可复用画法</summary>
+
+**F5：** §3.2.2–3.2.4 QP setup 两端通过 out-of-band 交换间接零基地址 root memory key，每个最大消息大小为 M 的槽 i 对应偏移 [iM,iM+M)。post-receive 后为 context 分配槽、更新 user buffer key 与 packet/chunk bitmap，再发 CTS。虚线连接表示地址关联与间接解析，非物理链路、消息复制或按时间执行的箭头；灰色 MSG N 指向 Null Mkey 的例子，不是吞吐较低或网络丢包率。图未显示每槽的生命周期及 generation 检查，需看 F6 后的正文。
+
+**画法：** 用同名槽、颜色和图级标注表达跨表引用；将指向缓冲的映射与传输 payload 的箭头区分。
+
+**F6：** §3.3 图只说明风险：接收应用可能在部分 chunk 未到时 complete()，单边数据通路发送方不一定知晓，飞行中包可能到达已经退役或复用的上下文。红虚线和 LATE PACKET 标注是事件分界/问题示例，不是实测延迟或已实现防护的全过程。正文区分两层保护：complete 后 root entry 更新为 NULL key 以丢弃 payload，而 late CQE 仍可能生成；backend 另通过 transport QP 的 generation 与当前 message slot generation 匹配判断是否丢弃 CQE，以防 bitmap 污染。10-bit message ID 每1024条复用，文中约100 ms 基于800 Gb/s、16 MiB 消息，不是 RTT 保证；小消息、更快链路、交换机缓冲都改变余量。图本身不能证明无错误或延迟上界。
+
+**画法：** 以完成事件作边界，把迟到事件与存储状态分开；再在正文交代 payload 路径与 completion 状态保护，不能用一个箭头代替两种语义。
+
+对读 [F1 分层和 F7 DPA 卸载](../gallery/papers/arxiv-2025-sdr-rdma.md#f1) 与 [OpenRDMA F3/F4 信用、标志与有序完成](design-specialized.md#openrdma-flag-credit)，两篇的完成与保护机制不同，不能仅凭相似的表和反馈箭头等同协议。
+
+</details>
+
+[返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)

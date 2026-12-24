@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 79 个案例、200 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 80 个案例、202 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -97,6 +97,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **根 memory key、消息表和接收缓冲映射**<br>[<img src="../gallery/assets/arxiv-2025-sdr-rdma-F5-36fac5caa8ae4734.png" alt="SDR-RDMA F5：Send table、Indirect Root Mkey、Receive table 与 Buf/Null Mkey。" width="240">](../gallery/papers/arxiv-2025-sdr-rdma.md#f5)<br>[F5 · p5 · 来源](../gallery/papers/arxiv-2025-sdr-rdma.md#f5) · [读法](design-specialized.md#sdr-rdma-address-late-packet) | 虚线是映射关系而非传输。 |
 | **全局地址、通道内 DLU 和物理块解析**<br>[<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F3-061a63e19d8f1a86.png" alt="HBF-EventLab F3：全局请求、通道交织、DLU、名义位置、映射记录和物理块。" width="240">](../gallery/papers/arxiv-2026-hbf-eventlab.md#f3)<br>[F3 · p6 · 来源](../gallery/papers/arxiv-2026-hbf-eventlab.md#f3) · [读法](design-specialized.md#hbf-eventlab-address-lifetimes) | 逻辑、名义、物理地址域。 |
 | **GPU 直接提交、两类信用及容量归还反馈流**<br>[<img src="../gallery/assets/arxiv-2026-openrdma-F4-47ae3991c595ed62.png" alt="OpenRDMA F4：CPU 预配 Slot/Grant、GPU reserve credit 和 8-byte doorbell、NIC 解码验证及 grant 反馈。" width="240">](../gallery/papers/arxiv-2026-openrdma.md#f4)<br>[F4 · p17 · 署名与许可](../gallery/papers/arxiv-2026-openrdma.md#f4) · [读法](design-specialized.md#openrdma-flag-credit) | 画前向提交和反馈分色，区分共享 ingress 与每 QP FIFO 两类资源；用文字贴近归还条件，避免把许可回传画成用户结果完成。 |
 | **光学输入权重的局部偏振与校准方向示意**<br>[<img src="../gallery/assets/arxiv-2025-laser-onn-training-F19-6aac556578d9d099.png" alt="Laser ONN F19：SLM 快慢轴与半波片旋转；两种偏振条件下衍射级的最大化和最小化示意。" width="240">](../gallery/papers/arxiv-2025-laser-onn-training.md#f19)<br>[F19 · p34 · 署名与许可](../gallery/papers/arxiv-2025-laser-onn-training.md#f19) · [读法](design-specialized.md#laser-onn-training-loop) | 若训练系统的可调权重依赖器件配置，用一张局部机制示意标出坐标轴、可控制量和观测目标；定量结果另画。 |

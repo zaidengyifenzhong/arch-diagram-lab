@@ -6,7 +6,7 @@
 
 [固定 PDF](https://arxiv.org/pdf/2505.05366v2) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2505.05366v2) · [DOI](https://doi.org/10.48550/arXiv.2505.05366)。PDF 2,406,363 字节，SHA-256 `d90819aa90680ffa6df5a8cd41bdfc8d6b6a0cbe2fc71f99cdcc6dfa4a739b79`；PDF 不随库发布。
 
-[图号导航：F1 分层与 bitmap](#f1) · [F7 DPA 局部结构](#f7) · [F15 吞吐与理论丢失概率](../../docs/experimental-cost.md#sdr-rdma-f15) · [F16 包速率与链路参考](../../docs/experimental-cost.md#sdr-rdma-f16)（实验轨）
+[图号导航：F1 分层与 bitmap](#f1) · [F5 地址映射](#f5) · [F6 迟到包](#f6) · [F7 DPA 局部结构](#f7) · [F15 吞吐与理论丢失概率](../../docs/experimental-cost.md#sdr-rdma-f15) · [F16 包速率与链路参考](../../docs/experimental-cost.md#sdr-rdma-f16)（实验轨）
 
 ## F1
 
@@ -35,3 +35,33 @@ Sender 将同一 message 的 packet 按 Round Robin 分布至多个内部 transp
 署名：Mikhail Khalilov, Siyuan Shen, Marcin Chrapek, Tiancheng Chen, Kenji Nakano, Peter-Jan Gootzen, Salvatore Di Girolamo, Rami Nudelman, Gil Bloch, Sreevatsa Anantharamu, Mahmoud Elhaddad, Jithin Jose, Abdul Kabbani, Scott Moe, Konstantin Taranov, Zhuolong Yu, Jie Zhang, Nicola Mazzoletti, Torsten Hoefler. SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication. Version: arXiv:2505.05366v2, 10 May 2025, 13-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2505.05366. Source: https://arxiv.org/pdf/2505.05366v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 7 cropped from exact arXiv v2 PDF at 432 dpi; original labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[52, 150, 295, 246]` PDF点；432 dpi；1458×576；PNG SHA-256 `2ee1a250dc8438a1008528186671d46fbbff7a12273b58488ee719059be519c8`。
+
+
+## F5
+
+**非实验图 · 根 memory key、消息表和接收缓冲映射**
+
+![SDR-RDMA F5：Send table、Indirect Root Mkey、Receive table 与 Buf/Null Mkey。](../assets/arxiv-2025-sdr-rdma-F5-36fac5caa8ae4734.png)
+
+[原文物理 p5](https://arxiv.org/pdf/2505.05366v2#page=5) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-specialized.md#sdr-rdma-address-late-packet)
+
+§3.2.2–3.2.4 QP setup 两端通过 out-of-band 交换间接零基地址 root memory key，每个最大消息大小为 M 的槽 i 对应偏移 [iM,iM+M)。post-receive 后为 context 分配槽、更新 user buffer key 与 packet/chunk bitmap，再发 CTS。虚线连接表示地址关联与间接解析，非物理链路、消息复制或按时间执行的箭头；灰色 MSG N 指向 Null Mkey 的例子，不是吞吐较低或网络丢包率。图未显示每槽的生命周期及 generation 检查，需看 F6 后的正文。
+
+署名：Mikhail Khalilov, Siyuan Shen, Marcin Chrapek, Tiancheng Chen, Kenji Nakano, Peter-Jan Gootzen, Salvatore Di Girolamo, Rami Nudelman, Gil Bloch, Sreevatsa Anantharamu, Mahmoud Elhaddad, Jithin Jose, Abdul Kabbani, Scott Moe, Konstantin Taranov, Zhuolong Yu, Jie Zhang, Nicola Mazzoletti, Torsten Hoefler. SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication. Version: arXiv:2505.05366v2, 10 May 2025, 13-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2505.05366. Source: https://arxiv.org/pdf/2505.05366v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from exact arXiv v2 PDF at 432 dpi; original labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[56, 364, 295, 417]` PDF点；432 dpi；1434×318；PNG SHA-256 `36fac5caa8ae4734fc671d37554cca4b591d1abd86b31f67d6588a1622f67009`。
+
+
+## F6
+
+**非实验图 · 早完成之后的迟到包：接收状态和数据路径的时间边界**
+
+![SDR-RDMA F6：Sender Write with Immediate、接收端 Backend/Frontend、complete() 分界与迟到包。](../assets/arxiv-2025-sdr-rdma-F6-7826047971803622.png)
+
+[原文物理 p5](https://arxiv.org/pdf/2505.05366v2#page=5) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-specialized.md#sdr-rdma-address-late-packet)
+
+§3.3 图只说明风险：接收应用可能在部分 chunk 未到时 complete()，单边数据通路发送方不一定知晓，飞行中包可能到达已经退役或复用的上下文。红虚线和 LATE PACKET 标注是事件分界/问题示例，不是实测延迟或已实现防护的全过程。正文区分两层保护：complete 后 root entry 更新为 NULL key 以丢弃 payload，而 late CQE 仍可能生成；backend 另通过 transport QP 的 generation 与当前 message slot generation 匹配判断是否丢弃 CQE，以防 bitmap 污染。10-bit message ID 每1024条复用，文中约100 ms 基于800 Gb/s、16 MiB 消息，不是 RTT 保证；小消息、更快链路、交换机缓冲都改变余量。图本身不能证明无错误或延迟上界。
+
+署名：Mikhail Khalilov, Siyuan Shen, Marcin Chrapek, Tiancheng Chen, Kenji Nakano, Peter-Jan Gootzen, Salvatore Di Girolamo, Rami Nudelman, Gil Bloch, Sreevatsa Anantharamu, Mahmoud Elhaddad, Jithin Jose, Abdul Kabbani, Scott Moe, Konstantin Taranov, Zhuolong Yu, Jie Zhang, Nicola Mazzoletti, Torsten Hoefler. SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication. Version: arXiv:2505.05366v2, 10 May 2025, 13-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2505.05366. Source: https://arxiv.org/pdf/2505.05366v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v2 PDF at 432 dpi; original labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[321, 257, 558, 323]` PDF点；432 dpi；1422×396；PNG SHA-256 `7826047971803622fcefef1b71fc00c2b593b30b43d5b850cfe82ad7352eff86`。
