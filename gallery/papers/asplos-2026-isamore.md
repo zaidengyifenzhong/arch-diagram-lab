@@ -2,15 +2,15 @@
 
 [返回图集](../README.md) · ISAMORE · ASPLOS 2026 · 样本外补充
 
-研究对象：编译器、语言与中间表示。15 页作者仓库会议排版稿；固定样本外，收录非实验 F3/F4/F6/F8/F9。实验 [F10 面积—性能取舍](../../docs/experimental-cost.md#isamore-f10)独立计数。
+研究对象：编译器、语言与中间表示。15 页作者仓库会议排版稿；固定样本外，收录非实验 F1/F3/F4/F6/F8/F9。实验 [F10 面积—性能取舍](../../docs/experimental-cost.md#isamore-f10)独立计数。
 
 [设计精选：表示、优化控制和产物](../../docs/design-execution.md#isamore-instruction-flow) · [原文 §3 物理 p4](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=4)
 
-版本：[固定 Git PDF](https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf)；1,618,661 字节，Git blob `9d490894c8cce4c79eb2394953accb4c9bcec7ff`，SHA-256 `34da4e5e7df08872cf423784fbe87eda34f701d6f6ec9e2186d9072bb4d0a408`。首页明确 CC BY 4.0；逐图核对 F3/F4/F6/F8/F9、图注及 §2.2/§3/§4/§5.2/§5.3，无第三方署名或许可例外。源 PDF 不随库发布，不声明与出版社文件字节相同。
+版本：[固定 Git PDF](https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf)；1,618,661 字节，Git blob `9d490894c8cce4c79eb2394953accb4c9bcec7ff`，SHA-256 `34da4e5e7df08872cf423784fbe87eda34f701d6f6ec9e2186d9072bb4d0a408`。首页明确 CC BY 4.0；逐图核对 F1/F3/F4/F6/F8/F9、图注及 §2.1/§2.2/§3/§4/§5.2/§5.3，无第三方署名或许可例外。源 PDF 不随库发布，不声明与出版社文件字节相同。
 
 ## 图号导航
 
-[F3：等价表示与候选模式](#f3) · [F4：工具流程](#f4) · [F6：DSL 与图表示](#f6) · [F8：候选配对与采样](#f8) · [F9：向量表示与无环剪枝](#f9) · [F10：实验原图](../../docs/experimental-cost.md#isamore-f10) · [F11：模式比较与条件](../../docs/experimental-components.md#isamore-f11) · [F12：真实库的模块与整库指标](../../docs/experimental-cost.md#isamore-f12)
+[F1：动机与方法对照](#f1) · [F3：等价表示与候选模式](#f3) · [F4：工具流程](#f4) · [F6：DSL 与图表示](#f6) · [F8：候选配对与采样](#f8) · [F9：向量表示与无环剪枝](#f9) · [F10：实验原图](../../docs/experimental-cost.md#isamore-f10) · [F11：模式比较与条件](../../docs/experimental-components.md#isamore-f11) · [F12：真实库的模块与整库指标](../../docs/experimental-cost.md#isamore-f12)
 
 ## F4
 
@@ -81,3 +81,17 @@ F6(a) 用嵌套 Loop、List、Get 与 App 表示平方和函数，(b) 用 e-node
 署名：Youwei Xiao, Chenyun Yin, Yitian Sun, Yuyang Zou, Yun Liang. Finding Reusable Instructions via E-Graph Anti-Unification. ASPLOS 2026 Volume 2. DOI: https://doi.org/10.1145/3779212.3790162. Copyright 2026 held by owner/authors. Source: https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf. 15-page ASPLOS 2026 author-repository proceedings PDF, fixed commit 5f51b1d432a61d8be01eac0e29445881d80395e2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from the exact 15-page author-repository PDF at 432 dpi; both textual DSL and e-graph panels, type annotations, graph edges, repeated expression and App pattern kept; caption and adjacent Figure 5 excluded; no redrawing or recoloring. No endorsement implied.
 
 裁框：`[316,73,560,193]` PDF点；432 dpi；1464×720；PNG SHA-256 `08b73043ae2a78b2aa0acb77e1979d0094423d0e62cdc22ff5701cfb633a07b3`。
+
+## F1
+
+**非实验图 · 动机与方法对照图**
+
+![ISAMORE F1：热点语法合并与领域级语义复用的动机示意图。](../assets/asplos-2026-isamore-F1-dd8575ea400bbce8.png)
+
+[§2.1 原文物理 p3](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-execution.md#isamore-motivation-comparison) · [F4 工具总览](#f4)
+
+F1 上排把热点基本块候选式做语法合并，所得示例含多个 mux；下排以整个领域的程序为输入，经等价饱和与反统一得到共同模式 (x+y)*z。§2.1（物理p3）将这一对照解释为过度专用与语义复用的差别，例中前者为四个运算和三个 MUX，后者为两个运算。红绿箭头与表情表达作者的设计判断，不代表测量值；这并不是两块实际芯片的面积、频率或执行次数对比，也不是完整电路图。
+
+署名：Youwei Xiao, Chenyun Yin, Yitian Sun, Yuyang Zou, Yun Liang. Finding Reusable Instructions via E-Graph Anti-Unification. ASPLOS 2026 Volume 2. DOI: https://doi.org/10.1145/3779212.3790162. Copyright 2026 held by owner/authors. Source: https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf. 15-page ASPLOS 2026 author-repository proceedings PDF, fixed commit 5f51b1d432a61d8be01eac0e29445881d80395e2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact 15-page author-repository PDF at 432 dpi; both comparison rows, expressions, labels, arrows and annotations retained; caption and adjacent Table 1 excluded; no redrawing or recoloring. No endorsement implied.
+
+裁框：`[77,218,273,340]` PDF点；432 dpi；1176×732；PNG SHA-256 `dd8575ea400bbce8d804367e7b6b1c3337ed669813ca4e8e6562ca5c7fce203b`。

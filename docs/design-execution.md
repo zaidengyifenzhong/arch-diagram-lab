@@ -897,3 +897,22 @@ F6(a) 用嵌套 Loop、List、Get 与 App 表示平方和函数，(b) 用 e-node
 </details>
 
 [返回工具缩略入口](design-browse.md#browse-software)
+
+<a id="isamore-motivation-comparison"></a>
+### 动机图：对比同一计算目的下的候选式与复用范围
+
+[![ISAMORE F1：热点语法合并与领域级语义复用的动机示意图。](../gallery/assets/asplos-2026-isamore-F1-dd8575ea400bbce8.png)](../gallery/papers/asplos-2026-isamore.md#f1)
+
+*同版新原图 · ISAMORE，ASPLOS 2026，物理 p3 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/asplos-2026-isamore.md#f1) · [§2.1 原文](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=3)*
+
+**先看图：** 上排的两个输入表达式与下排的三种表达式，能否共享同一个加法后乘法模式？两排中的红绿箭头能直接算出面积节省吗？
+
+<details><summary>答案与可复用画法</summary>
+
+F1 上排把热点基本块候选式做语法合并，所得示例含多个 mux；下排以整个领域的程序为输入，经等价饱和与反统一得到共同模式 (x+y)*z。§2.1（物理p3）将这一对照解释为过度专用与语义复用的差别，例中前者为四个运算和三个 MUX，后者为两个运算。红绿箭头与表情表达作者的设计判断，不代表测量值；这并不是两块实际芯片的面积、频率或执行次数对比，也不是完整电路图。
+
+**画法：** 用相同列位置对照输入范围、变换方法、指令表达式，保留能直观看出共性的最小实例。示例式说明设计动机，而非实验结论；转到 [F4 工具总览](#isamore-instruction-flow) 说明怎么实现，再到 [F10 面积与加速比](experimental-cost.md#isamore-f10) 查验实际评价中的取舍。F1 的操作数不能替代 F10 的综合面积或加速比。
+
+</details>
+
+[返回工具缩略入口](design-browse.md#browse-software)

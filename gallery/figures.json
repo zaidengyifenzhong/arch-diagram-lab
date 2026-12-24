@@ -5569,6 +5569,28 @@
       "attribution": "Youwei Xiao, Chenyun Yin, Yitian Sun, Yuyang Zou, Yun Liang. Finding Reusable Instructions via E-Graph Anti-Unification. ASPLOS 2026 Volume 2. DOI: https://doi.org/10.1145/3779212.3790162. Copyright 2026 held by owner/authors. Source: https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf. 15-page ASPLOS 2026 author-repository proceedings PDF, fixed commit 5f51b1d432a61d8be01eac0e29445881d80395e2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from the exact 15-page author-repository PDF at 432 dpi; both textual DSL and e-graph panels, type annotations, graph edges, repeated expression and App pattern kept; caption and adjacent Figure 5 excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "ISAMORE F6：平方和函数的结构化 DSL 和 e-graph 表示对照。",
       "source_note": "F6(a) 用嵌套 Loop、List、Get 与 App 表示平方和函数，(b) 用 e-node、e-class 展开同一程序；§4.1–4.3（物理p5）说明每个 DSL 表达式映射到一个 e-node，其参数对应子等价类，重复的 Add(Arg(0,0),1) 可合并到同一类。图中绿色 App 表示模式应用，红色 i1/i32 等是结果类型信息，不是寄存器编号或物理连线。Loop 的条件和循环携带值由返回列表表达；不能从左右节点个数、边或文字长度推断运行次数、芯片面积或时钟周期。"
+    },
+    {
+      "id": "asplos-2026-isamore-F1-dd8575ea400bbce8",
+      "asset": "assets/asplos-2026-isamore-F1-dd8575ea400bbce8.png",
+      "paper_id": "asplos-2026-isamore",
+      "paper_short": "ISAMORE · ASPLOS 2026 · 样本外补充",
+      "paper_title": "Finding Reusable Instructions via E-Graph Anti-Unification",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "动机与方法对照图",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1176,
+      "height": 732,
+      "source_url": "https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=3",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from the exact 15-page author-repository PDF at 432 dpi; both comparison rows, expressions, labels, arrows and annotations retained; caption and adjacent Table 1 excluded; no redrawing or recoloring.",
+      "attribution": "Youwei Xiao, Chenyun Yin, Yitian Sun, Yuyang Zou, Yun Liang. Finding Reusable Instructions via E-Graph Anti-Unification. ASPLOS 2026 Volume 2. DOI: https://doi.org/10.1145/3779212.3790162. Copyright 2026 held by owner/authors. Source: https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf. 15-page ASPLOS 2026 author-repository proceedings PDF, fixed commit 5f51b1d432a61d8be01eac0e29445881d80395e2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact 15-page author-repository PDF at 432 dpi; both comparison rows, expressions, labels, arrows and annotations retained; caption and adjacent Table 1 excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "ISAMORE F1：热点语法合并与领域级语义复用的动机示意图。",
+      "source_note": "F1 上排把热点基本块候选式做语法合并，所得示例含多个 mux；下排以整个领域的程序为输入，经等价饱和与反统一得到共同模式 (x+y)*z。§2.1（物理p3）将这一对照解释为过度专用与语义复用的差别，例中前者为四个运算和三个 MUX，后者为两个运算。红绿箭头与表情表达作者的设计判断，不代表测量值；这并不是两块实际芯片的面积、频率或执行次数对比，也不是完整电路图。"
     }
   ],
   "paper_objects": [
@@ -8071,9 +8093,16 @@
       "primary_object": "编译器、语言与中间表示",
       "specific_object": "ISAMORE可复用定制指令识别工具（样本外补充）",
       "conditional_design_advice": "把表示转换、优化控制和硬件产物分开标注；工具流程不等于目标芯片连线。",
-      "this_paper_figure_sequence": "F3（物理p4）展开等价表示和模式识别 → F4（物理p4）说明候选指令产生流程 → F6（物理p5）对照 DSL 与图表示 → F8（物理p7）展开候选配对和采样 → F9（物理p7）展开向量化与无环剪枝；F10（物理p10，实验轨）比较候选的面积与性能。",
-      "source_ambiguity_or_scope": "15页作者Git固定版本，样本外补充；非实验收F3/F4/F6/F8/F9，不改变固定100篇统计。",
+      "this_paper_figure_sequence": "F1（物理p3）先说明语法合并与语义复用的差别 → F3（物理p4）展开等价表示和模式识别 → F4（物理p4）说明候选指令产生流程 → F6（物理p5）对照 DSL 与图表示 → F8（物理p7）展开候选配对和采样 → F9（物理p7）展开向量化与无环剪枝；F10（物理p10，实验轨）比较候选的面积与性能。",
+      "source_ambiguity_or_scope": "15页作者Git固定版本，样本外补充；非实验收F1/F3/F4/F6/F8/F9，不改变固定100篇统计。",
       "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=3"
+        },
         {
           "figure_id": "F3",
           "pdf_pages": [
@@ -8112,5 +8141,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录52篇论文的251个非实验图示条目（249个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE 共13篇／68张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录52篇论文的252个非实验图示条目（250个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE 共13篇／69张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
