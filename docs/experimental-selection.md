@@ -57,6 +57,7 @@
 | 阶段开销、被重叠的加载与解码迭代 | 分面标清迭代边界与可见加载贡献；0 可见开销不代表没有传输。 | [CaraServe F11](experimental-components.md#caraserve-f11) |
 | 多资源同一迭代段的状态量序列 | 分面标清同一观测窗口、worker 身份及各自刻度；步号不是时间，负载差不是等待秒数。 | [Evolving Workloads F4](experimental-time.md#evolving-workloads-f4) |
 | 规模变化的绝对资源代价和同配置相对收益 | 左右分面单独读单位、对数轴与基线；拓扑变更、oracle 条件和拟合范围须明示。 | [Evolving Workloads F5](experimental-cost.md#evolving-workloads-f5) |
+| 硬件实测包处理速率与理论丢失概率／链路速率参考 | 分清实测柱与公式副指标、非零原点和目标参考线，保留包大小、单位及换算假设。 | [SDR-RDMA F15](experimental-cost.md#sdr-rdma-f15) · [F16](experimental-cost.md#sdr-rdma-f16) |
 | 不同优先级的首 token、token 间隔与整请求时延分布 | 同一设置下用 CDF 比阈值覆盖，用小提琴比形状；说明宽度归一化、样本单位及轴范围。 | [Beyond Binary Priorities F5](experimental-sensitivity.md#beyond-binary-f5) |
 | 分别归一化的机制收益与附加开销 | 用成组柱与堆叠柱同时展示收益和附加开销，标明独立分母；不直接求总体加速。 | [Keyformer F10](experimental-components.md#keyformer-f10) |
 | 可控输入利用率扫描与独立工作负载的指标分解 | 扫描曲线与逐负载分解分面，标明统计量和测量起止边界，利用率不等于排队组成。 | [CoaXiaL F2](experimental-components.md#coaxial-f2) |

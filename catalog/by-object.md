@@ -53,6 +53,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／4 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-components.md#fused3s-f7) |
 | [EDA工具与电路设计表示](#experimental-object-eda工具与电路设计表示) | 0／0 | 2／4 | HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization · [F5](../docs/experimental-cost.md#hypas-f5) |
 | [机器学习训练与推理系统](#experimental-object-机器学习训练与推理系统) | 0／0 | 7／12 | DeepServe: Serverless Large Language Model Serving at Scale · [F6](../docs/experimental-sensitivity.md#deepserve-f6) |
+| [互连、网络接口与数据通路](#experimental-object-互连、网络接口与数据通路) | 0／0 | 1／2 | SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication · [F15](../docs/experimental-cost.md#sdr-rdma-f15) |
 | [缓存、地址转换与DRAM系统](#experimental-object-缓存、地址转换与dram系统) | 0／0 | 2／11 | PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory · [F15](../docs/experimental-sensitivity.md#pipm-f15) |
 
 ## 全部固定样本与双轨入口
@@ -73,7 +74,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 - [CPU/GPU处理器与执行构件（9 篇）](#object-cpu-gpu处理器与执行构件)
 - [机器学习训练与推理系统（2 篇）](#object-机器学习训练与推理系统) · 含实验原图
 - [光学模型训练与逆设计系统（1 篇）](#object-光学模型训练与逆设计系统)
-- [互连、网络接口与数据通路（4 篇）](#object-互连、网络接口与数据通路)
+- [互连、网络接口与数据通路（4 篇）](#object-互连、网络接口与数据通路) · 含实验原图
 - [缓存、地址转换与DRAM系统（10 篇）](#object-缓存、地址转换与dram系统) · 含实验原图
 - [量子纠错解码算法与软件（1 篇）](#object-量子纠错解码算法与软件)
 
@@ -443,6 +444,14 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | Re-architecting End-host Networking with CXL: Coherence, Memory, and Offloading<br>`micro-2025-cxlnic` | CXL一致性网络接口与端主机数据通路 | [F1](../gallery/papers/micro-2025-cxlnic.md#f1) · [F2](../gallery/papers/micro-2025-cxlnic.md#f2) · [F5](../gallery/papers/micro-2025-cxlnic.md#f5) · [F6](../gallery/papers/micro-2025-cxlnic.md#f6) · [F8](../gallery/papers/micro-2025-cxlnic.md#f8) · [F9](../gallery/papers/micro-2025-cxlnic.md#f9) | 无独立导读 |
 | NetSparse: In-Network Acceleration of Distributed Sparse Kernels<br>`micro-2025-netsparse` | SNIC与交换机协同的稀疏通信数据通路 | [F1](../gallery/papers/micro-2025-netsparse.md#f1) · [F2](../gallery/papers/micro-2025-netsparse.md#f2) · [F3](../gallery/papers/micro-2025-netsparse.md#f3) · [F4](../gallery/papers/micro-2025-netsparse.md#f4) · [F5](../gallery/papers/micro-2025-netsparse.md#f5) · [F6](../gallery/papers/micro-2025-netsparse.md#f6) · [F7](../gallery/papers/micro-2025-netsparse.md#f7) · [F8](../gallery/papers/micro-2025-netsparse.md#f8) · [F9](../gallery/papers/micro-2025-netsparse.md#f9) · [F11](../gallery/papers/micro-2025-netsparse.md#f11) | 无独立导读 |
 | RoCE BALBOA: Service-Enhanced RDMA Offload Engine for Data Center SmartNICs<br>`osdi2026-balboa` | 可扩展RoCE RDMA卸载引擎 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-balboa) |
+
+<a id="experimental-object-互连、网络接口与数据通路"></a>
+
+### 样本外实验原图（不计入固定样本统计）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication**<br>唯一 ID：`arxiv-2025-sdr-rdma`<br>arXiv:2505.05366v2, 10 May 2025, 13-page preprint; formal proceedings edition not asserted | [F15](../docs/experimental-cost.md#sdr-rdma-f15) · [F16](../docs/experimental-cost.md#sdr-rdma-f16) | 未收录同版机制原图 |
 
 <a id="object-缓存、地址转换与dram系统"></a>
 

@@ -23,6 +23,7 @@ SUPPLEMENTAL_LINKS = {
 # Supplemental IDs have no canonical fixed-sample row. These are browsing
 # associations only, not additions to catalog/papers.json or coverage totals.
 EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
+    'arxiv-2025-sdr-rdma': '互连、网络接口与数据通路',
     'arxiv-2026-beyond-binary': '机器学习训练与推理系统',
     'arxiv-2024-keyformer': '机器学习训练与推理系统',
     'arxiv-2024-blockllm': '机器学习训练与推理系统',

@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 25 篇、117 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的二十五份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 26 篇、119 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的二十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1470,3 +1470,29 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F5 图内、图注与 §§4.1–4.4、5.1 未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F5 以 432 dpi 裁切栅格化，保留九面板、坐标及图例，原嵌入位图分辨率限制细节，不重绘、不改色、不增强曲线；排除编号总图注、正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+<a id="sdr-rdma-f15"></a>
+## SDR-RDMA F15：块大小改变吞吐和丢失检测粒度，如何同图标出实测与理论？
+
+[原文物理 p10](https://arxiv.org/pdf/2505.05366v2#page=10) · [读图与统计边界](../docs/experimental-cost.md#sdr-rdma-f15)
+
+![SDR-RDMA F15：bitmap chunk 大小 1 至 64 MTU，平均 packet rate 柱顶绿色标值，柱底黑色理论 chunk drop 概率。](assets/arxiv-2025-sdr-rdma-F15.png)
+
+署名：Mikhail Khalilov、Siyuan Shen、Marcin Chrapek、Tiancheng Chen、Kenji Nakano、Peter-Jan Gootzen、Salvatore Di Girolamo、Rami Nudelman、Gil Bloch、Sreevatsa Anantharamu、Mahmoud Elhaddad、Jithin Jose、Abdul Kabbani、Scott Moe、Konstantin Taranov、Zhuolong Yu、Jie Zhang、Nicola Mazzoletti、Torsten Hoefler。*SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication*。[arXiv DOI 10.48550/arXiv.2505.05366](https://doi.org/10.48550/arXiv.2505.05366)。样本外补充；13 页 [arXiv:2505.05366v2](https://arxiv.org/abs/2505.05366v2)，2025-05-10 预印本，不声明正式会议版本。源文件 2,406,363 字节，SHA-256 `d90819aa90680ffa6df5a8cd41bdfc8d6b6a0cbe2fc71f99cdcc6dfa4a739b79`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F15 图内、图注与 §5.4 未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F15 以 432 dpi 裁切栅格化，保留轴、标签、参考线（如有）及全部柱，不重绘、不改色；排除编号总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+<a id="sdr-rdma-f16"></a>
+## SDR-RDMA F16：实测包处理速率与未来链路参考线，怎样避免把推算当成真机带宽？
+
+[原文物理 p10](https://arxiv.org/pdf/2505.05366v2#page=10) · [读图与统计边界](../docs/experimental-cost.md#sdr-rdma-f16)
+
+![SDR-RDMA F16：接收侧 DPA 线程数 4 至 128 的平均 packet rate，四条按 4 KiB MTU 换算的链路参考虚线。](assets/arxiv-2025-sdr-rdma-F16.png)
+
+署名：Mikhail Khalilov、Siyuan Shen、Marcin Chrapek、Tiancheng Chen、Kenji Nakano、Peter-Jan Gootzen、Salvatore Di Girolamo、Rami Nudelman、Gil Bloch、Sreevatsa Anantharamu、Mahmoud Elhaddad、Jithin Jose、Abdul Kabbani、Scott Moe、Konstantin Taranov、Zhuolong Yu、Jie Zhang、Nicola Mazzoletti、Torsten Hoefler。*SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication*。[arXiv DOI 10.48550/arXiv.2505.05366](https://doi.org/10.48550/arXiv.2505.05366)。样本外补充；13 页 [arXiv:2505.05366v2](https://arxiv.org/abs/2505.05366v2)，2025-05-10 预印本，不声明正式会议版本。源文件 2,406,363 字节，SHA-256 `d90819aa90680ffa6df5a8cd41bdfc8d6b6a0cbe2fc71f99cdcc6dfa4a739b79`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F16 图内、图注与 §5.4 未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F16 以 432 dpi 裁切栅格化，保留轴、标签、参考线（如有）及全部柱，不重绘、不改色；排除编号总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

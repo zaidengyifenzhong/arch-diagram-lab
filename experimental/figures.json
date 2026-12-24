@@ -2224,6 +2224,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Vidur discrete-event simulation, four replicas, 1250 Poisson QPS, synthetic length distribution, equal probability 1/K per tier; K=1,3,5. TTFT seconds, TBT seconds/token, E2E seconds violin. Different row axes. Violin width shows estimated distribution shape, density normalization and internal marks unspecified; TBT aggregation not explicit. Priority 0 highest. Not real GPU results or the separate QPS=10 comparison."
+    },
+    {
+      "id": "arxiv-2025-sdr-rdma-f15",
+      "source_id": "arxiv-2025-sdr-rdma",
+      "figure": "F15",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2025-sdr-rdma-F15.png",
+      "sha256": "5439c3b5e3cffd4bbcd3d303566190d2cb4f0a6c43fe3403c1f41bd0375964f9",
+      "width": 1458,
+      "height": 456,
+      "crop_box_pdf_points": [
+        317,
+        79,
+        560,
+        155
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "BlueField-3 real-hardware 64-byte Write stress, larger bitmap chunk reduces completion updates; observed 15–24.5 Mpps. Bottom annotations are theoretical chunk loss at fixed 1e-5 per-packet drop, not observed losses. Y-axis starts at 10 Mpps."
+    },
+    {
+      "id": "arxiv-2025-sdr-rdma-f16",
+      "source_id": "arxiv-2025-sdr-rdma",
+      "figure": "F16",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2025-sdr-rdma-F16.png",
+      "sha256": "74c19a1e701261387ac476e50e65493f9ff6b0cdad50d2541f0ae7d04d145f0d",
+      "width": 1458,
+      "height": 456,
+      "crop_box_pdf_points": [
+        317,
+        225,
+        560,
+        301
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "BlueField-3 real hardware receiver packet rate under 64-byte Write stress; 4–128 DPA threads, 5.8–92.1 Mpps. Reference lines 12/24/49/98 Mpps for 400/800/1600/3200 Gbit/s at 4 KiB MTU. Not measured Tbit/s payload or application throughput."
     }
   ],
   "sources": {
@@ -2732,6 +2770,39 @@
       "sha256": "4dce2d8b994f62cdabd7e2bbd6b0e1e0a403c379ff4fa976cb7f465ff221b036",
       "license_evidence": "Exact version https://arxiv.org/abs/2608.16336v1 explicitly links CC BY 4.0. F5, §§4.1–4.4 and 5.1 inspected, no separate third-party figure attribution or restriction.",
       "modifications": "Complete Figure 5 cropped at 432 dpi, nine panels, axes and legends retained; original raster resolution limits detail; main caption excluded; no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2025-sdr-rdma": {
+      "title": "SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication",
+      "authors": [
+        "Mikhail Khalilov",
+        "Siyuan Shen",
+        "Marcin Chrapek",
+        "Tiancheng Chen",
+        "Kenji Nakano",
+        "Peter-Jan Gootzen",
+        "Salvatore Di Girolamo",
+        "Rami Nudelman",
+        "Gil Bloch",
+        "Sreevatsa Anantharamu",
+        "Mahmoud Elhaddad",
+        "Jithin Jose",
+        "Abdul Kabbani",
+        "Scott Moe",
+        "Konstantin Taranov",
+        "Zhuolong Yu",
+        "Jie Zhang",
+        "Nicola Mazzoletti",
+        "Torsten Hoefler"
+      ],
+      "version": "arXiv:2505.05366v2, 10 May 2025, 13-page preprint; formal proceedings edition not asserted",
+      "doi": "10.48550/arXiv.2505.05366",
+      "url": "https://arxiv.org/pdf/2505.05366v2",
+      "bytes": 2406363,
+      "sha256": "d90819aa90680ffa6df5a8cd41bdfc8d6b6a0cbe2fc71f99cdcc6dfa4a739b79",
+      "license_evidence": "Exact version https://arxiv.org/abs/2505.05366v2 explicitly links CC BY 4.0. F15/F16 and §5.4.2–3 inspected; no separate third-party figure attribution or restriction.",
+      "modifications": "Whole Figures 15 and 16 individually cropped at 432 dpi, axes, bars, label and theoretical reference lines retained; numbered main captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

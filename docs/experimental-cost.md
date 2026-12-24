@@ -486,3 +486,45 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **可复用画法：** 左右分面单独读单位、对数轴与基线；拓扑变更、oracle 条件和拟合范围须明示。
 
 </details>
+
+<a id="sdr-rdma-f15"></a>
+## 原图卡：块大小改变吞吐和丢失检测粒度，如何同图标出实测与理论？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SDR-RDMA F15：bitmap chunk 大小 1 至 64 MTU，平均 packet rate 柱顶绿色标值，柱底黑色理论 chunk drop 概率。](../experimental/assets/arxiv-2025-sdr-rdma-F15.png)](../experimental/assets/arxiv-2025-sdr-rdma-F15.png)
+
+**SDR-RDMA F15，物理 p10，arXiv:2505.05366v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#sdr-rdma-f15) · [原文、§5.4](https://arxiv.org/pdf/2505.05366v2#page=10)。
+
+**数据 → 画法：** 实测吞吐用有单位的柱，理论风险另用明确标注；非同单位不能画成堆叠组成。
+
+**先问：** 柱底 6.4e−04 能当作实验测得的丢包率吗？64 MTU 柱高是否真的几乎是 1 MTU 柱高的三倍？
+
+<details><summary>答案与统计边界</summary>
+
+§5.4.2 用 BlueField-3 真实硬件 64 byte Write 压测、改变 bitmap chunk 的 MTU 数；绿字平均包速率从 15.0 升至 24.5 M packets/s。纵轴从 10 Mpps 起，直接按可见柱高相比不等于比值 24.5/15≈1.63。柱底黑字是图注所述在单包丢失概率固定为 10⁻⁵ 时按 1−(1−Pdrop)ᴺ 算得的理论 chunk 失效概率；不是实测网络丢失，也不是实际丢失包数。正文解释增大 chunk 降低 bitmap 更新/PCIe 通信频率，但单包丢失便可能导致整块标记失效。理论风险和硬件速率不是同一种观测、单位和分母。
+
+**可复用画法：** 柱图如不从零开始，要明确断点或数值；理论随资源粒度变化的副指标用明确单位的标签或分面，不把公式输出当实验测量。
+
+</details>
+
+<a id="sdr-rdma-f16"></a>
+## 原图卡：实测包处理速率与未来链路参考线，怎样避免把推算当成真机带宽？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SDR-RDMA F16：接收侧 DPA 线程数 4 至 128 的平均 packet rate，四条按 4 KiB MTU 换算的链路参考虚线。](../experimental/assets/arxiv-2025-sdr-rdma-F16.png)](../experimental/assets/arxiv-2025-sdr-rdma-F16.png)
+
+**SDR-RDMA F16，物理 p10，arXiv:2505.05366v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#sdr-rdma-f16) · [原文、§5.4](https://arxiv.org/pdf/2505.05366v2#page=10)。
+
+**数据 → 画法：** 同单位的资源扩展柱与明确标为理论目标的参考线；达线所需资源和峰值不要混同。
+
+**先问：** 128 DPA 线程下绿色 3200 Gbit/s 虚线是实测链路带宽吗？测得的 92.1 是否已达到 98 Mpps？
+
+<details><summary>答案与统计边界</summary>
+
+§5.4.3 在 BlueField-3 上以 4 个 client CPU 线程发送 64 byte 包来压测接收侧 DPA completion 处理速率；横轴接收 DPA 线程，纵轴平均 M packets/s。4/8/16/32/64/128 线程对应 5.8/11.6/22.9/42.9/70.5/92.1 Mpps，实测是包处理能力。四条绿色虚线是不同目标链路速率在 4 KiB MTU 下对应的理论包速率（约 12/24/49/98 Mpps）；128 线程仍低于 98，并未实测 3.2 Tbit/s 的净 payload 带宽。正文称接近 3.2 Tbit/s，必须保留这种换算前提；物理包开销、不同 chunk 或生成负载可改变可比性。
+
+**可复用画法：** 把实测数据与目标参考线分别编码，写清参考值从何种包大小换算；资源规模、宿主线程、包速率和实际有效载荷带宽不是同一指标。
+
+</details>
