@@ -593,3 +593,22 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **数据 → 画法：** 同一资源预算有一对可精确换算的量，可用共享对数横轴同时显示；标明换算式与方向。若两个指标彼此独立，不应画作这种副坐标轴。
 
 </details>
+
+<a id="photofourier-f7"></a>
+## 原图卡：低精度转换前的累加深度如何影响分类精度，FP 参考怎样标？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PhotoFourier F7：ResNet-s 的 fp_psum 与六种 temporal accumulation depth 精度柱。](../experimental/assets/arxiv-2022-photofourier-F7.png)](../experimental/assets/arxiv-2022-photofourier-F7.png)
+
+**F7，物理 p7，arXiv:2211.05276v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#photofourier-f7) · [原文](https://arxiv.org/pdf/2211.05276v1#page=7) · §V。
+
+**先看图：** fp_psum 是否是某个整数深度？从 70% 开始的柱高能否直接作为精度倍率？
+
+<details><summary>读法与证据边界</summary>
+
+§V-C.1 用裁剪版 ResNet-18（ResNet-s）在 CIFAR-10 上模拟光探测、平方函数和感测噪声，比较 8bit ADC 时不同时间累加深度。fp_psum 是没有 ADC 量化的精度参照，不是深度 0 或额外一个整数深度；1–32 的柱表明精度改善逐渐趋缓。纵轴起点 70%，不能以可见柱高之比解释精度改善，百分数差为百分点。正文还考虑更深累加会增加光探测器大小/延迟以及小网络资源闲置，最终采用深度 16；这些硬件开销不在该图量化，不能从精度柱直接选全局功耗最优。
+
+**数据 → 画法：** 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 对读[另一指标](experimental-components.md#photofourier-f6)与 [F4/F5 流水和双芯粒](design-systems.md#photofourier-pfcu)，不能由一张图恢复整系统的性能/功耗最优点。
+
+</details>

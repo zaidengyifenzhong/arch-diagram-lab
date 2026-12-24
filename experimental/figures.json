@@ -2376,6 +2376,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Simulation of 10-class organelle classification with physical noise and nonnegative optical weights; top axis bottleneck pixels, bottom axis image compression ratio 10000/pixels; shared single-layer digital decoder. Digital ResNet reference is an estimate, not a proven bound. Not measured chip throughput, energy or 5-class optical experiment."
+    },
+    {
+      "id": "arxiv-2022-photofourier-f6",
+      "source_id": "arxiv-2022-photofourier",
+      "figure": "F6",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2022-photofourier-F6.png",
+      "sha256": "ea4ae541c1ca889853ad1114282bd119415b24d8fdb3be49bced9482e5b614dd",
+      "width": 840,
+      "height": 684,
+      "crop_box_pdf_points": [
+        106,
+        278,
+        246,
+        392
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Modeled one-PFCU 256 input activation waveguides, 10 GHz VGG-16 baseline. Shares sum to 100%; ADC and DAC combined 85% for this configuration, not total watts, energy per inference or optimized PhotoFourier chip measurements."
+    },
+    {
+      "id": "arxiv-2022-photofourier-f7",
+      "source_id": "arxiv-2022-photofourier",
+      "figure": "F7",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2022-photofourier-F7.png",
+      "sha256": "dc9c2215c32c8dde75a472acbb7d14a04dcf7e74635dd4d6a8ef3ee791107050",
+      "width": 1512,
+      "height": 510,
+      "crop_box_pdf_points": [
+        48,
+        419,
+        300,
+        504
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "ResNet-s pruned ResNet-18, CIFAR-10, photodetection simulation with sensing noise and 8-bit ADC; fp_psum reference without ADC quantization. Discrete depths 1/2/4/8/16/32; y axis begins at 70%. Accuracy is not throughput or energy; no chip measurement."
     }
   ],
   "sources": {
@@ -2959,6 +2997,25 @@
       "sha256": "c1df595c401cd457fa88b64eb72e8054eada4c3a33666e1e39c98c08f77baf4e",
       "license_evidence": "Exact version https://arxiv.org/abs/2207.14293v1 explicitly links CC BY 4.0. F4, caption, main text and Methods inspected; no separate third-party figure restriction or attribution.",
       "modifications": "Whole F4 cropped at 432 dpi; axes, lines, markers and legend preserved; main caption and surrounding text excluded; no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2022-photofourier": {
+      "title": "PhotoFourier: A Photonic Joint Transform Correlator-Based Neural Network Accelerator",
+      "authors": [
+        "Shurui Li",
+        "Hangbo Yang",
+        "Chee Wei Wong",
+        "Volker J. Sorger",
+        "Puneet Gupta"
+      ],
+      "version": "arXiv:2211.05276v1, 10 November 2022, 14-page preprint; formal HPCA proceedings edition not asserted",
+      "doi": "10.48550/arXiv.2211.05276",
+      "url": "https://arxiv.org/pdf/2211.05276v1",
+      "bytes": 9730135,
+      "sha256": "e65809ee894a1a022ee4d868f8756dd4aa994f9e80938d25cb461adcb4617e6d",
+      "license_evidence": "Exact version https://arxiv.org/abs/2211.05276v1 explicitly links CC BY 4.0. F6/F7, captions and §§V-B,C,VI-A inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F6/F7 individually cropped at 432 dpi; labels, sectors, bars and axes preserved; numbered main captions and surrounding text excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

@@ -562,3 +562,22 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 **数据 → 画法：** 用分组柱按工作负载和磨损条件配对，标清归一化分母；不要把内部额外工作量当寿命或全部写入。 对读[另一指标](experimental-cost.md#straw-f9)与 [F2 真机表征](experimental-validation.md#straw-f2)、[F6/F7 机制](design-systems.md#straw-read-reclaim)，明确模型输入、机制示意与模拟输出的区别。
 
 </details>
+
+<a id="photofourier-f6"></a>
+## 原图卡：单一系统功耗构成为什么可以画饼图，跨系统却不宜只比扇区？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PhotoFourier F6：单 PFCU 基准功耗构成，DAC 43%、ADC 42%、MRR 11%、互连 3%、激光 1%。](../experimental/assets/arxiv-2022-photofourier-F6.png)](../experimental/assets/arxiv-2022-photofourier-F6.png)
+
+**F6，物理 p7，arXiv:2211.05276v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#photofourier-f6) · [原文](https://arxiv.org/pdf/2211.05276v1#page=7) · §V。
+
+**先看图：** 85% 的转换器份额能否直接换算成 W？八 PFCU 优化后还会是这个比例吗？
+
+<details><summary>读法与证据边界</summary>
+
+§V-B 的单 PFCU 基准配置为 256 输入激活波导、10 GHz，负载 VGG-16；功耗贡献分别为 DAC 43%、ADC 42%、MRR 11%、互连 3%、激光 1%，恰为一个系统构成之和 100%。ADC+DAC=85%，说明基准模型中的转换开销值得优先优化。§VI-A 的模拟器与器件模型是估算来源，而非物理芯片各模块实测。本图没有总 W 数，不应将 43% 作为每次推理能耗或将该占比推广到 F5 优化后的八 PFCU 系统。
+
+**数据 → 画法：** 饼图适合组成单一整体且份额总和为 100%；跨系统或比较绝对 W 应用同轴柱/分组堆叠柱，显式保留总量。 对读[另一指标](experimental-cost.md#photofourier-f7)与 [F4/F5 流水和双芯粒](design-systems.md#photofourier-pfcu)，不能由一张图恢复整系统的性能/功耗最优点。
+
+</details>
