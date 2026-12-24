@@ -23,6 +23,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'ispass-2026-gem5-reproducible': '模拟器与仿真平台',
     'iiswc-2026-cxlclustersim': '模拟器与仿真平台',
     'mascots-2025-opencxd': '模拟器与仿真平台',
+    'atc-2025-deepserve': '机器学习训练与推理系统',
     'asplos-2026-isamore': '编译器、语言与中间表示',
     'dac-2026-hypas': 'EDA工具与电路设计表示',
     'todaes-2026-redon': '专用加速器与可重构/存内计算平台',

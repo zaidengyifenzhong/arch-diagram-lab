@@ -1768,6 +1768,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Same exact arXiv v1 SHA-256 and CC BY 4.0. p7 F11 caption and §V-B, p6 evaluation methodology and §IV-D concurrent access limitations checked. Four histogram panels, every axis/tick and label retained; no specific third-party credit or license exception for this plot (SkyByte is a compared system). Source frequency, distinct ranges/bin widths, no identical count assumption; percentages of exact latency value from paragraph, not inferred from plotted bins. Device-in-loop OpenCXD vs simulated SkyByte, NAND read I/O on cache misses. No author code run."
+    },
+    {
+      "id": "atc-2025-deepserve-f6",
+      "source_id": "atc-2025-deepserve",
+      "figure": "F6",
+      "physical_page": 9,
+      "asset": "assets/atc-2025-deepserve-F6.png",
+      "sha256": "e367b1a5fd8bc45188c12307b4a1b5d42d80c19cd2db9c93c2dbb70f226c0af3",
+      "width": 2736,
+      "height": 1716,
+      "crop_box_pdf_points": [
+        78,
+        72,
+        534,
+        358
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact versioned arXiv PDF and license confirmed; p9 F6 caption, §5.3.1–5.3.2 p8, §5.4 p9. Six complete 5-by-6 matrices with RPS and all axis labels; no explicit colorbar in original. Positive col/dis JCT ratio minus 1 favors disaggregation; 15 RPS +0.37 and 25 RPS -0.40 at same cell show sign change despite reported broad stability. No particular figure third-party credit or exception. Controlled paired TE tests, not P99, training data or F7 scheduler evaluation. No author code run."
     }
   ],
   "sources": {
@@ -2069,6 +2088,41 @@
       "sha256": "92fdf972c9c18f7dd472338649b4b7dd00b0cc8528b4fa4e28a80dde138d3442",
       "license_evidence": "Versioned arXiv abstract https://arxiv.org/abs/2508.11477v1 explicitly links CC BY 4.0; exact version PDF checked.",
       "modifications": "Complete Figure 6 cropped at 432 dpi retaining all three panels and inset, axes, legend, panel labels; caption excluded; no redrawing or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "atc-2025-deepserve": {
+      "title": "DeepServe: Serverless Large Language Model Serving at Scale",
+      "authors": [
+        "Junhao Hu",
+        "Jiang Xu",
+        "Zhixia Liu",
+        "Yulong He",
+        "Yuetao Chen",
+        "Hao Xu",
+        "Jiang Liu",
+        "Jie Meng",
+        "Baoquan Zhang",
+        "Shining Wan",
+        "Gengyuan Dan",
+        "Zhiyu Dong",
+        "Zhihao Ren",
+        "Changhong Liu",
+        "Tao Xie",
+        "Dayun Lin",
+        "Qin Zhang",
+        "Yue Yu",
+        "Hao Feng",
+        "Xusheng Chen",
+        "Yizhou Shan"
+      ],
+      "version": "arXiv:2501.14417v3, 9 June 2025, 16-page author preprint; USENIX ATC 2025 title confirmed in technical sessions; publisher binary equivalence not asserted",
+      "doi": "10.48550/arXiv.2501.14417",
+      "url": "https://arxiv.org/pdf/2501.14417v3",
+      "bytes": 803612,
+      "sha256": "65d28d3e709bc575421aede738ec433c03fdc7a436da95edbe7b60ea7b4df798",
+      "license_evidence": "Versioned arXiv abstract https://arxiv.org/abs/2501.14417v3 explicitly links CC BY 4.0; exact version PDF checked.",
+      "modifications": "Complete Figure 6 cropped at 432 dpi; all six panels, six RPS labels, row/column tick labels, cell numbers and shared axes retained; main caption excluded; no redrawing or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

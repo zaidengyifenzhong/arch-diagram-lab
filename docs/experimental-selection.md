@@ -44,6 +44,7 @@
 | 横轴与曲线分别编码两个输入因素 | 用分面区分操作，明示图例参数与各面板刻度 | [HMFS F14：长度与前缀模式](experimental-sensitivity.md#hmfs-f14) |
 | 同配置的不同指标，还是同指标的不同条件？ | XTRA 用双轴保留同配置的吞吐（K txn/s）与时延（μs），柱线交点没有数值意义；CREST 将偏斜度分面，均为吞吐（MOPS），但上限为 6／8，须读各自刻度。前者也按工作负载分面：双轴与分面可以同时使用。两论文不是同场对照 | [XTRA F12：双轴](experimental-cost.md#xtra-f12) ↔ [CREST F18：同指标分面](experimental-sensitivity.md#crest-f18) |
 | 同图含原型测量与模拟指标 | 分面保留方法、横轴和各自基线；相邻面板不自动构成配对证据 | [LDC F14](experimental-sensitivity.md#ldc-f14) |
+| 两个请求特征交叉、多个负载下方案优劣 | 分面热图写明格内归一化公式、正负方向和共有色阶；若缺数值色条，用格内数值读差异 | [DeepServe F6：相对 JCT 热图原图](experimental-sensitivity.md#deepserve-f6) |
 | 延迟样本在哪些区间集中 | 频数直方图说明 bin 与样本集合；分面刻度不同不能直接按柱高或视觉宽度比较，用 CDF 回答阈值累计比例 | [OpenCXD F11：直方图原图](experimental-sensitivity.md#opencxd-f11) |
 | 任意 NAND I/O 延迟阈值的覆盖比例 | 用实测样本 CDF，按读写与队列深度分面；不相交时间范围用独立刻度插图，保留累积方向和采样边界 | [OpenCXD F6：三面板 CDF 原图](experimental-sensitivity.md#opencxd-f6) |
 | 只比较预定分位数，还是要查任意延迟阈值下的比例？ | 比较典型值或预定尾部指标可画 P50/P99 等离散点；要读任意阈值内的请求比例，需同口径样本的经验 CDF（精度受样本与图分辨率限制）。有限分位点不能恢复这种查询，不能凭它们补画曲线 | [CREST F13：P99/P99.9](experimental-sensitivity.md#crest-f13) ↔ [XTRA F12：P50/P99](experimental-cost.md#xtra-f12)，**两张均不是 CDF**，也不是同场实验。真实 CDF 可回看 [Apt-Serve v1 F10，物理 p21、§6.6](https://arxiv.org/pdf/2504.07494v1#page=21)（**原文链接，未收录原图**）：OPT-13B 下按 ShareGPT／HumanEval／LongBench 分面，负载分别为 6／9／2 req/s；(a) 横轴为 TTFT，(b) 为每请求的 P99 token 间隔，均以秒计。固定横轴阈值读纵轴，可查对应请求指标不超过阈值的累计比例；(b) 不是所有 token 间隔混合后的 CDF，两组边际比例也不能直接当作同时满足两项 SLO 的比例。不同负载不作同场对照 |
@@ -124,7 +125,7 @@
 
 [先辨颜色语义：对象身份、机制候选色阶，还是实验数值？](exercises.md#color-meaning-evidence) 两张已收录机制图与一个仅原文链接的热图例子，不新增热图资产。
 
-**已有分布原图：** [OpenCXD F6](experimental-sensitivity.md#opencxd-f6) 展示 NAND I/O 时延 CDF，[F11](experimental-sensitivity.md#opencxd-f11) 展示另一实验中的时延直方图。**尚无直接原图示例：** 应用端到端请求尾延迟 CDF、箱线／小提琴、热图。已有 [LoopPoint F3 时间序列](experimental-time.md#looppoint-f3)，不是请求时延分布。单个分位数、样本最大值、逐 SM 柱或文件规模曲线均不能替代这些类型；不会为填分类而重绘或改名。
+**已有分布原图：** [OpenCXD F6](experimental-sensitivity.md#opencxd-f6) 展示 NAND I/O 时延 CDF，[F11](experimental-sensitivity.md#opencxd-f11) 展示另一实验中的时延直方图。**已有热图原图：** [DeepServe F6](experimental-sensitivity.md#deepserve-f6) 展示请求特征和负载交叉的相对 JCT。**尚无直接原图示例：** 应用端到端请求尾延迟 CDF、箱线／小提琴、物理空间热图。已有 [LoopPoint F3 时间序列](experimental-time.md#looppoint-f3)，不是请求时延分布。单个分位数、样本最大值、逐 SM 柱或文件规模曲线均不能替代这些类型；不会为填分类而重绘或改名。
 
 <a id="target-vs-peak"></a>
 <a id="先看原图找最高点还是找达到目标的资源量"></a><!-- legacy heading -->

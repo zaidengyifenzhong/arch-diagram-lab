@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **93 张实验原图（15 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **94 张实验原图（16 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -56,6 +56,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **同一请求特征下，负载改变会翻转优胜方案吗？**<br>[<img src="../experimental/assets/atc-2025-deepserve-F6.png" alt="DeepServe F6：六组RPS下的归一化JCT差异热图，带格内数值" width="260">](../experimental/assets/atc-2025-deepserve-F6.png)<br>[读法](experimental-sensitivity.md#deepserve-f6) · [署名](../experimental/README.md#deepserve-f6) | 两种请求长度特征交叉、RPS 分面；格内差值依赖分母，正负号表示不同赢家。 |
 | **高柱来自集中分布，还是不同分箱与样本数？**<br>[<img src="../experimental/assets/mascots-2025-opencxd-F11.png" alt="OpenCXD F11：两种负载与两平台的 NAND read I/O 时延频数直方图" width="260">](../experimental/assets/mascots-2025-opencxd-F11.png)<br>[读法](experimental-sensitivity.md#opencxd-f11) · [署名](../experimental/README.md#opencxd-f11) | 频数不是 CDF；各面板刻度、bin 宽及观测集合不同。 |
 | **任意时延阈值覆盖多少 I/O？**<br>[<img src="../experimental/assets/mascots-2025-opencxd-F6.png" alt="OpenCXD F6：真实 NAND I/O 的三面板 CDF 与独立刻度插图" width="260">](../experimental/assets/mascots-2025-opencxd-F6.png)<br>[读法](experimental-sensitivity.md#opencxd-f6) · [署名](../experimental/README.md#opencxd-f6) | 固定阈值读累计比例，保留各面板和插图刻度；不是实际 CXL 链路或应用端到端请求时延。 |
 | **同图中的方案、消融和理想上界能直接当成同类吗？**<br>[<img src="../experimental/assets/asplos-2026-pipm-F10.png" alt="PIPM F10：整体归一化性能，OS-skew/HW-static消融与Local-only上界" width="260">](../experimental/assets/asplos-2026-pipm-F10.png)<br>[读法](experimental-sensitivity.md#pipm-f10) · [署名](../experimental/README.md#pipm-f10) | 标清每个比较项的作用与资源条件；两种消融收益不能相加。 |

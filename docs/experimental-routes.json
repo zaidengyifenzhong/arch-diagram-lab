@@ -119,6 +119,7 @@
   "原图卡消融收益不相加理想上界不当同资源方案": "docs/experimental-sensitivity.md#原图卡消融收益不相加理想上界不当同资源方案",
   "opencxd-f6": "docs/experimental-sensitivity.md#opencxd-f6",
   "opencxd-f11": "docs/experimental-sensitivity.md#opencxd-f11",
+  "deepserve-f6": "docs/experimental-sensitivity.md#deepserve-f6",
   "isamore-f11": "docs/experimental-components.md#isamore-f11",
   "fused3s-f7": "docs/experimental-components.md#fused3s-f7",
   "原图卡均值变化小工作分配就没有改善吗": "docs/experimental-components.md#原图卡均值变化小工作分配就没有改善吗",
