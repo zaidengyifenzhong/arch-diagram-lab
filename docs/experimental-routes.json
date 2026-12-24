@@ -203,6 +203,7 @@
   "原图卡仿真要多久估计的小时数依赖什么假设": "docs/experimental-cost.md#原图卡仿真要多久估计的小时数依赖什么假设",
   "hmfs-f7": "docs/experimental-cost.md#hmfs-f7",
   "原图卡峰值柱图省略了哪个配置维度": "docs/experimental-cost.md#原图卡峰值柱图省略了哪个配置维度",
+  "isamore-f12": "docs/experimental-cost.md#isamore-f12",
   "source-only-cases": "docs/experimental-sources.md#source-only-cases",
   "仅链接原文的七类练习": "docs/experimental-sources.md#仅链接原文的七类练习",
   "baseline": "docs/experimental-sources.md#baseline",

@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **89 张实验原图（13 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **90 张实验原图（13 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -12,7 +12,7 @@
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/taco-2026-looppoint-F10.png" alt="LoopPoint F10：两种采样方法在ref输入下的理论加速" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/asplos-2026-pipm-F10.png" alt="PIPM F10：整体归一化性能，OS-skew/HW-static消融与Local-only上界" width="240">](experimental-browse.md#browse-sensitivity) |
 | [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/asplos-2026-isamore-F11.png" alt="ISAMORE F11：四种识别模式各自的最大加速比" width="240">](experimental-browse.md#browse-components) |
-| [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/asplos-2026-isamore-F10.png" alt="ISAMORE F10：十个负载的候选指令集面积与模型加速比" width="240">](experimental-browse.md#browse-cost) |
+| [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/asplos-2026-isamore-F12.png" alt="ISAMORE F12：模块加速比柱图与整库多指标表" width="240">](experimental-browse.md#browse-cost) |
 
 ## 完整选读
 
@@ -22,7 +22,7 @@
 - [预测、验证与工作量](experimental-validation.md)：10 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：34 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：22 张完整原图。
-- [性能、成本与多指标](experimental-cost.md)：22 张完整原图。
+- [性能、成本与多指标](experimental-cost.md)：23 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -640,6 +640,9 @@
 
 <a id="原图卡峰值柱图省略了哪个配置维度"></a>
 [原图卡峰值柱图省略了哪个配置维度](experimental-cost.md#原图卡峰值柱图省略了哪个配置维度)
+
+<a id="isamore-f12"></a>
+[isamore-f12](experimental-cost.md#isamore-f12)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

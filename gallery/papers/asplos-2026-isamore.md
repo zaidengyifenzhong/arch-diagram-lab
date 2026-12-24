@@ -10,7 +10,7 @@
 
 ## 图号导航
 
-[F3：等价表示与候选模式](#f3) · [F4：工具流程](#f4) · [F10：实验原图](../../docs/experimental-cost.md#isamore-f10) · [F11：模式比较与条件](../../docs/experimental-components.md#isamore-f11)
+[F3：等价表示与候选模式](#f3) · [F4：工具流程](#f4) · [F10：实验原图](../../docs/experimental-cost.md#isamore-f10) · [F11：模式比较与条件](../../docs/experimental-components.md#isamore-f11) · [F12：真实库的模块与整库指标](../../docs/experimental-cost.md#isamore-f12)
 
 ## F4
 

@@ -395,3 +395,24 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 
 **数据 → 画法：** 想比较扫描所得的峰值，用分组柱并写明选取规则；想比较达到峰值需要多少并发，应展示客户端数扫描曲线，单靠本图无法回答。对读 [F8](#hmfs-f8)：它用单个客户端测平均操作时延，不能由本图峰值吞吐取倒数得到；[F11](experimental-sensitivity.md#hmfs-f11)虽有客户端扫描，但测共享目录的争用，不能替本图补出各自峰值配置。
 
+
+<a id="isamore-f12"></a>
+## 原图卡：模块排名用柱，异单位的整库指标用表
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ISAMORE F12：两组模块加速比与 CImg 整库的多指标表](../experimental/assets/asplos-2026-isamore-F12.png)](../experimental/assets/asplos-2026-isamore-F12.png)
+
+**ISAMORE，ASPLOS 2026，15 页作者稿，F12，物理 p11；样本外实验补充。** [精确来源、署名与许可](../experimental/README.md#isamore-f12) · [§7.2.1 与表 4 模块名称](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=11)。上方 (a)(b) 分别按 liquid-dsp／PCL 模块比较 NOVIA、ENUM、ISAMORE，加速比相对通用处理器执行；下方 (c) 对整库 CImg 并列列出 Speedup、面积 μm²、指令数量、大小与复用指标，只列 NOVIA 和 ISAMORE。
+
+**先问：** 下表的 8、3、93 能当作上方模块的计数吗？两幅柱图的柱高能直接跨库排名吗？
+
+<details><summary>答案与可复用画法</summary>
+
+不能。§7.2.1 说明 CImg 一项中 ISAMORE 识别八条定制指令，而 NOVIA 合并八个基本块得到一个大小为 167 的单元；表中 Size／Reuse 是指令大小与复用的统计，不是被测模块数量。下表也不是 (a)(b) 柱子的汇总。两幅柱图纵轴范围不同，先读刻度，不比可见柱长；没有显示 ENUM 的 CImg 结果不能填成零。
+
+**正文边界：** ISAMORE 对这些库使用 Vector 模式。liquid-dsp 的六个模块用 GEM5 Minor CPU、174 个例子做 profiling；CImg 的 30 个交互示例改用 LLVM-based profiling，PCL 沿用 CImg 的 profiling 方法、按六模块分别分析。结合 [§5.4.1 成本模型](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=8)和[§7 方法](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=9)，这里是模型评估与综合面积，不是三套库统一采样方法下的真机结果。
+
+**数据 → 画法：** 同指标、多模块的比较适合分组柱；少数方案同时报告异单位指标时，保留带单位的表格，不把面积、数量与速度硬放同轴。将分析粒度和 profiling 方法写在对应面板旁；若要选面积预算内的候选，另看 [F10 散点](#isamore-f10)，若要比较识别模式，另看 [F11](experimental-components.md#isamore-f11)。
+
+</details>
