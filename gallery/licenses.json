@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录75篇论文的306个非实验图示条目（303个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE 共36篇／123条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录76篇论文的307个非实验图示条目（304个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S 共37篇／124条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -8276,6 +8276,42 @@
       ],
       "dpi": 432,
       "review_note": "Complete F1, physical p3; exact arXiv v1 explicitly CC BY 4.0; caption and §III checked, no separate third-party attribution or license exception; explanatory time model, not empirical trace or hardware topology."
+    },
+    {
+      "id": "arxiv-2025-kis-s-F1-48470a10ad538960",
+      "asset": "assets/arxiv-2025-kis-s-F1-48470a10ad538960.png",
+      "paper_id": "arxiv-2025-kis-s",
+      "paper_short": "KIS-S · arXiv v1 · 样本外补充",
+      "paper_title": "KIS-S: A GPU-Aware Kubernetes Inference Simulator with RL-Based Auto-Scaling",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "负载生成、逻辑分区、监测与伸缩控制闭环",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 2922,
+      "height": 882,
+      "source_url": "https://arxiv.org/pdf/2507.07932v1",
+      "source_page_url": "https://arxiv.org/pdf/2507.07932v1#page=4",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; all original regions, labels, mode icons, arrows and colors retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Guilin Zhang, Wulan Guo, Ziqi Tan, Qiang Guan, and Hailong Jiang. KIS-S: A GPU-Aware Kubernetes Inference Simulator with RL-Based Auto-Scaling. Version: arXiv:2507.07932v1, 10 July 2025, 8-page preprint. DOI: https://doi.org/10.48550/arXiv.2507.07932. Source: https://arxiv.org/pdf/2507.07932v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; all original regions, labels, mode icons, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "KIS-S F1：A合成负载、B单节点 KISim、C Kubernetes 控制面与 D KIScaler 伸缩反馈。",
+      "source_note": "§III-A–E：A 的四幅小图是合成负载模式的示意，不是实测曲线；Locust Master 协调 Worker 发请求。B1 只有一台真实 Intel i7、32 GB RAM、RTX 3080 的宿主，B2 的 CPU/GPU Partition 是逻辑分区，而非两台机器。GPU 区原图标有一个 Triton GPU Pod 和两个 Triton CPU Pod；§III-B2 对同区域的文字描述是三个 pod 中只有一个 GPU-enabled pod 同时活跃、其余 standby。图与文字标签应分别保留，不将其他 pod 一律重标为 GPU，也不推出有三块 GPU；§VI 明确同时仅能调度一个 GPU-based pod。B3 的 DCGM Exporter→Prometheus→Grafana 是监测/展示路径，Grafana 不直接参与策略；Prometheus 指标及 performance results 进入 KIScaler 环境。PPO Agent 的动作更新 Deployment 期望 GPU/CPU 副本数并通过控制面下达，而原生 scheduler 不修改；形成指标→策略→期望副本→生命周期→指标的闭环。训练流程的 RL Training Results 节点并不证明生产推理阶段持续在线训练，§III-E5 表明评价时使用保存的策略且不更新，§VI 说明训练因硬件限制用了合成反馈。连线不是物理互连或带时间刻度的性能证据，不能凭此认定模型已验证多节点/多卡行为。",
+      "sha256": "48470a10ad538960fe8ef644acbb35764de74afa9366a8f4f0df53542d8f316b",
+      "source_pdf_sha256": "6cc67d6e57856b7f807416697eb70b82f7d6a61d9a87a4e1d84a01614ece72db",
+      "license_evidence_url": "https://arxiv.org/abs/2507.07932v1",
+      "size_bytes": 280251,
+      "git_blob_sha": "eb294cd5a47691ddac3f57c579227b7fad7b7dfb",
+      "source_version": "arXiv:2507.07932v1, 10 July 2025, 8-page preprint",
+      "crop_box_pdf_points": [
+        62,
+        50,
+        549,
+        197
+      ],
+      "dpi": 432,
+      "review_note": "Complete F1 physical p4; exact arXiv v1 CC BY 4.0; caption and §§III/IV/VI checked; no separate third-party attribution or exception; conceptual workflow, no measured series; retain original CPU pod labels within GPU partition."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."

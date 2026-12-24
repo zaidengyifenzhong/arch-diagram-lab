@@ -705,3 +705,27 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 </details>
 
 [返回仿真工作流缩略图](design-browse-runtime.md#browse-simulation-cards)
+
+
+<a id="kis-s-control-loop"></a>
+## 83. KIS-S：怎样画真实节点、仿真环境和伸缩反馈？
+
+**先看图：** B2 两个 Partition 是两台物理节点吗？Prometheus 到 KIScaler 再返回控制面的连线携带什么？
+
+### F1 · 负载生成、逻辑分区、监测与伸缩控制闭环
+
+[![KIS-S F1：A合成负载、B单节点 KISim、C Kubernetes 控制面与 D KIScaler 伸缩反馈。](../gallery/assets/arxiv-2025-kis-s-F1-48470a10ad538960.png)](../gallery/papers/arxiv-2025-kis-s.md#f1)
+
+*样本外原图 · arXiv:2507.07932v1，物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-kis-s.md#f1) · [原文页](https://arxiv.org/pdf/2507.07932v1#page=4)*
+
+<details><summary>答案与可复用画法</summary>
+
+§III-A–E：A 的四幅小图是合成负载模式的示意，不是实测曲线；Locust Master 协调 Worker 发请求。B1 只有一台真实 Intel i7、32 GB RAM、RTX 3080 的宿主，B2 的 CPU/GPU Partition 是逻辑分区，而非两台机器。GPU 区原图标有一个 Triton GPU Pod 和两个 Triton CPU Pod；§III-B2 对同区域的文字描述是三个 pod 中只有一个 GPU-enabled pod 同时活跃、其余 standby。图与文字标签应分别保留，不将其他 pod 一律重标为 GPU，也不推出有三块 GPU；§VI 明确同时仅能调度一个 GPU-based pod。B3 的 DCGM Exporter→Prometheus→Grafana 是监测/展示路径，Grafana 不直接参与策略；Prometheus 指标及 performance results 进入 KIScaler 环境。PPO Agent 的动作更新 Deployment 期望 GPU/CPU 副本数并通过控制面下达，而原生 scheduler 不修改；形成指标→策略→期望副本→生命周期→指标的闭环。训练流程的 RL Training Results 节点并不证明生产推理阶段持续在线训练，§III-E5 表明评价时使用保存的策略且不更新，§VI 说明训练因硬件限制用了合成反馈。连线不是物理互连或带时间刻度的性能证据，不能凭此认定模型已验证多节点/多卡行为。
+
+**画法：** 先把真实宿主及资源容量画成边界，再画逻辑部署；数据请求、监测指标、控制动作使用不同线型或明确文字，尤其标明执行策略与训练反馈的切换。只画一条回路不能代替证据：需要另图验证延迟、负载、训练统计及实际硬件约束。
+
+对读 [UNIFERENCE F1](design-specialized.md#uniference-logical-time)：工具使用实际代码和资源并不等于完整目标物理系统；再看 [F3 的训练奖励](experimental-time.md#kis-s-f3) 与 [F4 突发负载反例](experimental-cost.md#kis-s-f4)。
+
+</details>
+
+[返回仿真工作流缩略图](design-browse-runtime.md#browse-simulation-cards)
