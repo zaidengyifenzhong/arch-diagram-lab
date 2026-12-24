@@ -840,3 +840,22 @@ Utilization Monitor 下方输入是 Hash-Based Allocation Ratios：示例中的 
 </details>
 
 [返回工具缩略入口](design-browse.md#browse-software)
+
+<a id="isamore-vector-pruning"></a>
+### 向量化表示变换：循环是依赖，不是时间
+
+[![ISAMORE F9：种子打包、向量扩展与无环剪枝的 e-graph 分面图。](../gallery/assets/asplos-2026-isamore-F9-f7d0b4438d4167ac.png)](../gallery/papers/asplos-2026-isamore.md#f9)
+
+*同版新原图 · ISAMORE，ASPLOS 2026，物理 p7 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/asplos-2026-isamore.md#f9) · [§5.3 原文](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=7)*
+
+**先看图：** (b) 的红色 Cycle 是在说处理器需要多等一个时钟周期吗？为什么 (c) 的叶子比 (a) 少？
+
+<details><summary>答案与可复用画法</summary>
+
+F9(a) 将两个匹配的标量种子打包，(b) 展开为混合标量—向量 e-graph，并显式标出 Cycle，(c) 进行无环剪枝。§5.3（物理p7–8）指出种子须来自同一基本块；lift/couple 重写引入向量构造器和 Get，剪枝保留特定向量化方案而非所有机会。粗黑箭头是图表示变换顺序，红色圈出的循环是图依赖，不是处理器时钟周期。绿色文字标明省略项，不能据图计算硬件资源或加速比。 图中 (a) 的橙色区域用于标出两个种子，(b) 显示 VecStore、VecAdd、VecMul 等向量构造器与标量节点的耦合；(c) 中保留对应向量构造和 Get 关系，但图注明确省略叶子及其向量，不能把省略当成数据消失。
+
+**画法：** 在 [F4 总览](#isamore-instruction-flow) 之外，用完整分面展示变换前、扩展过程和剪枝后，标注结构循环与明确省略项。对比 [F3](#isamore-egraph-patterns) 的等价类定义，以及 [F11 模式比较](experimental-components.md#isamore-f11) 的模型结果；表示转换本身不证明硬件性能。
+
+</details>
+
+[返回工具缩略入口](design-browse.md#browse-software)

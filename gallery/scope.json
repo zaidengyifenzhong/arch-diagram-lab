@@ -248,7 +248,8 @@
     "todaes-2026-redon-F13-de39ca94e106c8f5",
     "asplos-2026-pipm-F8-9d848ffd776bf861",
     "asplos-2026-isamore-F4-bdcd2fd23cc6d75e",
-    "asplos-2026-isamore-F3-fb309df4d198d060"
+    "asplos-2026-isamore-F3-fb309df4d198d060",
+    "asplos-2026-isamore-F9-f7d0b4438d4167ac"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -280,8 +281,8 @@
   ],
   "coverage": {
     "papers": 52,
-    "entries": 248,
-    "original_figure_entries": 246,
+    "entries": 249,
+    "original_figure_entries": 247,
     "mechanism_subregions": 2
   },
   "supplemental_papers": [
@@ -425,7 +426,8 @@
       "fixed_100_sample": false,
       "figure_numbers": [
         3,
-        4
+        4,
+        9
       ]
     }
   ]

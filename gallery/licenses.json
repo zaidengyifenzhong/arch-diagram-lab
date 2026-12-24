@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录51篇论文的233个非实验图示条目（231个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／50张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录52篇论文的249个非实验图示条目（247个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE 共13篇／66张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -6178,6 +6178,44 @@
       ],
       "dpi": 432,
       "review_note": "Exact PDF SHA-256 matched. Physical p1 CC BY 4.0, p4 full Figure 3/caption and section 2.2 checked; complete final crop reviewed. Citation to prior e-graph/AU methods is not a separate figure credit; no figure-specific third-party credit or license exception found. Nonexperimental symbolic representation, not hardware implementation or results."
+    },
+    {
+      "id": "asplos-2026-isamore-F9-f7d0b4438d4167ac",
+      "asset": "assets/asplos-2026-isamore-F9-f7d0b4438d4167ac.png",
+      "paper_id": "asplos-2026-isamore",
+      "paper_short": "ISAMORE · ASPLOS 2026 · 样本外补充",
+      "paper_title": "Finding Reusable Instructions via E-Graph Anti-Unification",
+      "figure_number": 9,
+      "figure_title": "图 9",
+      "figure_type": "标量—向量表示转换与无环剪枝分面图",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 1464,
+      "height": 1068,
+      "source_url": "https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=7",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 9 cropped from the exact 15-page author-repository PDF at 432 dpi; three stages, seeds, labels, arrows, cycle highlights and explicit omissions retained; caption and adjacent Figure 8 excluded; no redrawing or recoloring.",
+      "attribution": "Youwei Xiao, Chenyun Yin, Yitian Sun, Yuyang Zou, Yun Liang. Finding Reusable Instructions via E-Graph Anti-Unification. ASPLOS 2026 Volume 2. DOI: https://doi.org/10.1145/3779212.3790162. Copyright 2026 held by owner/authors. Source: https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf. 15-page ASPLOS 2026 author-repository proceedings PDF, fixed commit 5f51b1d432a61d8be01eac0e29445881d80395e2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 9 cropped from the exact 15-page author-repository PDF at 432 dpi; three stages, seeds, labels, arrows, cycle highlights and explicit omissions retained; caption and adjacent Figure 8 excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "ISAMORE F9：种子打包、向量扩展与无环剪枝的 e-graph 分面图。",
+      "source_note": "F9(a) 将两个匹配的标量种子打包，(b) 展开为混合标量—向量 e-graph，并显式标出 Cycle，(c) 进行无环剪枝。§5.3（物理p7–8）指出种子须来自同一基本块；lift/couple 重写引入向量构造器和 Get，剪枝保留特定向量化方案而非所有机会。粗黑箭头是图表示变换顺序，红色圈出的循环是图依赖，不是处理器时钟周期。绿色文字标明省略项，不能据图计算硬件资源或加速比。",
+      "sha256": "f7d0b4438d4167ac82a5efb969391cf08a702b31aa8fdb2fd632b32f7a1347d6",
+      "source_pdf_sha256": "34da4e5e7df08872cf423784fbe87eda34f701d6f6ec9e2186d9072bb4d0a408",
+      "license_evidence_url": "https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=1",
+      "size_bytes": 445537,
+      "git_blob_sha": "e075d341d3758e15cb4da3e30c0b0589917df569",
+      "source_version": "15-page ASPLOS 2026 author-repository proceedings PDF, fixed commit 5f51b1d432a61d8be01eac0e29445881d80395e2",
+      "source_git_commit": "5f51b1d432a61d8be01eac0e29445881d80395e2",
+      "source_git_blob": "9d490894c8cce4c79eb2394953accb4c9bcec7ff",
+      "crop_box_pdf_points": [
+        316,
+        250,
+        560,
+        428
+      ],
+      "dpi": 432,
+      "review_note": "Exact PDF SHA-256 matched. Physical p1 CC BY 4.0; p7 complete Figure 9/caption and sections 5.3 on p7–8 checked. All three panels, explicit omissions, cycle annotations and arrows retained. No figure-specific third-party credit or license exception found. Nonexperimental representation transformation, not a hardware trace or result."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."
