@@ -677,3 +677,23 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 **数据 → 画法：** 按磨损和工作负载分组，基准可用1×参考线标明，图注写清假设对照与每组归一化分母；不能仅凭相对柱恢复原始复制数。 对读 [F6/F7 回收机制](design-systems.md#straw-read-reclaim) 与 [F2 字线表征](experimental-validation.md#straw-f2)。
 
 </details>
+
+
+<a id="hbf-eventlab-f12"></a>
+## 原图卡：真实 GPU 活动配模拟存储额外等待：如何避免把混合时间模型当真机测量？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![HBF-EventLab F12：冻结 GPU activity 灰色基准与模拟 HBF 等待蓝色堆叠，TTFT 和 mean TPOT。](../experimental/assets/arxiv-2026-hbf-eventlab-F12.png)](../experimental/assets/arxiv-2026-hbf-eventlab-F12.png)
+
+**F12，物理 p13，arXiv:2611.19861v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hbf-eventlab-f12) · [原文](https://arxiv.org/pdf/2611.19861v1#page=13)。
+
+**先看图：** 灰色基准来自真实 GPU，蓝色是不是实际 HBF 读延迟？F1/F2/F3 标签和论文 Figure 1/2/3 有关吗？
+
+<details><summary>读法与证据边界</summary>
+
+§5 用 RTX 5070 原生执行 Qwen3-0.6B F16 单请求、44-token prompt、8 输出 token；CUPTI 得到同步窗口内 kernel/memcpy/memset 活动区间并取并集，排除 idle gap，冻结顺序时长。灰色是零 HBF 等待的活动时间模型，不等于端到端物理 baseline；蓝色是 HBF-EventLab 模拟的同步父访问等待，实际权重字节仍留在 GPU、不与消费计算重叠，不是真实 HBF 数据传输或校准时延。配置 F1/F2/F3 指 FFN 1/4/28 层、注册18/72/504 MiB，不是图号或整个模型容量。TTFT 基准6.392→F3 20.166 ms，TPOT 是后续七个间隔均值4.872→18.647 ms。两者分母不同；bitwise identical logits/tokens 与0 ps时间记账残差只能验证功能/时间加法自洽，不能证明物理时间准确性。
+
+**数据 → 画法：** 将真实测得活动与模拟增量分色堆叠，注明冻结基准、父访问终点、假设无重叠及 token 分母；不把混合估计标作实测值。 对读 [F1/F2 目标硬件与模拟功能](design-specialized.md#hbf-eventlab-target-model)。
+
+</details>

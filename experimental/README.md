@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 32 篇、145 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 33 篇、147 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1838,3 +1838,31 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F4 图内、图注与正文未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F4 以 432 dpi 裁切栅格化，保留图形、坐标、标签与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="hbf-eventlab-f7"></a>
+## HBF-EventLab F7：多资源上限交互：怎样画成功比例、失败原因与超时缺测？
+
+[原文物理 p9](https://arxiv.org/pdf/2611.19861v1#page=9) · [读图与统计边界](../docs/experimental-cost.md#hbf-eventlab-f7)
+
+![HBF-EventLab F7：648 配置的原始 DLU 成功率矩阵、T/P/TP 事件标注与 N/A。](assets/arxiv-2026-hbf-eventlab-F7.png)
+
+署名：Ziqing Mei、Yiwei Huang、Zhiyi Zeng、Yuhao Xiao、Pu Pang、Quan Chen、Deze Zeng、Minyi Guo。*HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash*。[arXiv DOI 10.48550/arXiv.2611.19861](https://doi.org/10.48550/arXiv.2611.19861)。样本外补充；15 页 [arXiv:2611.19861v1](https://arxiv.org/abs/2611.19861v1)，2026-11-15 预印本。源文件 1,553,714 字节，SHA-256 `c4633bbfcca2a5fdf80d8d8e5bd929540e68fcf75c64e87fa3598c4981760a21`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F7 图内、图注与正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F7 以 432 dpi 裁切栅格化，保留图形、坐标、文字与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="hbf-eventlab-f12"></a>
+## HBF-EventLab F12：真实 GPU 活动配模拟存储额外等待：如何避免把混合时间模型当真机测量？
+
+[原文物理 p13](https://arxiv.org/pdf/2611.19861v1#page=13) · [读图与统计边界](../docs/experimental-components.md#hbf-eventlab-f12)
+
+![HBF-EventLab F12：冻结 GPU activity 灰色基准与模拟 HBF 等待蓝色堆叠，TTFT 和 mean TPOT。](assets/arxiv-2026-hbf-eventlab-F12.png)
+
+署名：Ziqing Mei、Yiwei Huang、Zhiyi Zeng、Yuhao Xiao、Pu Pang、Quan Chen、Deze Zeng、Minyi Guo。*HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash*。[arXiv DOI 10.48550/arXiv.2611.19861](https://doi.org/10.48550/arXiv.2611.19861)。样本外补充；15 页 [arXiv:2611.19861v1](https://arxiv.org/abs/2611.19861v1)，2026-11-15 预印本。源文件 1,553,714 字节，SHA-256 `c4633bbfcca2a5fdf80d8d8e5bd929540e68fcf75c64e87fa3598c4981760a21`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F12 图内、图注与正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F12 以 432 dpi 裁切栅格化，保留图形、坐标、文字与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

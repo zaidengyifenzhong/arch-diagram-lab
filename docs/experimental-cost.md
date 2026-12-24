@@ -726,3 +726,23 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **数据 → 画法：** 扩展图明确固定总工作集还是每资源工作集，理想线标参考配置；相对优化与绝对吞吐分面，外部容量假设必须标明。 对读 [F3/F4 策略与工具边界](design-specialized.md#pcm-handler-shell)、[F6 模型数值验证](experimental-validation.md#pcm-f6)。
 
 </details>
+
+
+<a id="hbf-eventlab-f7"></a>
+## 原图卡：多资源上限交互：怎样画成功比例、失败原因与超时缺测？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![HBF-EventLab F7：648 配置的原始 DLU 成功率矩阵、T/P/TP 事件标注与 N/A。](../experimental/assets/arxiv-2026-hbf-eventlab-F7.png)](../experimental/assets/arxiv-2026-hbf-eventlab-F7.png)
+
+**F7，物理 p9，arXiv:2611.19861v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hbf-eventlab-f7) · [原文](https://arxiv.org/pdf/2611.19861v1#page=9)。
+
+**先看图：** 浅色、P/T 和斜线 N/A 是不是同一个“性能差”的尺度？成功率分母究竟是接受的命令，还是原始 DLU？
+
+<details><summary>读法与证据边界</summary>
+
+§4.1 固定 FCFS、单通道单 Bank，64 个原始 DLU（每个 64×64 B），各写 64 个块的 page 0；erase 1 µs、装配超时10 µs。行由输入顺序、Pending DLU 限额、NAND Program 时间组成；列由 MOCS（已接受、响应尚未交付的命令上限）和 Host open-DLU 限额组成。2×4×3×3×9=648 配置。颜色分母始终为64个原始 DLU，含失败、取消、未发出的项；T/P/TP 表示装配超时、Pending 拒绝、两种事件均出现，不是百分比。60个 N/A 因 simulator wall-clock 超120 s终止，不是目标系统延迟120 s或成功率0。Fragment round-robin 在足够 Pending 下观察到全成功的 Host open-DLU 上界4/8/16对应 MOCS/64；这是当前固定输入、选择策略、禁用相关自动重试下的观察，不是任何工作负载的容量公式。
+
+**数据 → 画法：** 对多维配置用分组矩阵共享同一连续色标，离散失败类型另以文字叠加，缺测用纹理而非0色；正文写清原始分母、输入顺序、重试及运行限制。 对读 [F1/F2 目标硬件与模拟功能](design-specialized.md#hbf-eventlab-target-model)。
+
+</details>

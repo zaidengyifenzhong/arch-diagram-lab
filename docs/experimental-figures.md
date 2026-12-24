@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **145 张实验原图（32 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **147 张实验原图（33 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -11,8 +11,8 @@
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2025-laser-onn-training-F32.png" alt="Laser ONN F32：选定 LA-VCSEL 的 SPSA、CMA-ES、PEPG 收敛 MSE 随时间和 epoch 变化。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2025-straw-F4.png" alt="STRAW F4：0K、1K、2K P/E cycles 下四类字线组随相邻字线读取占比变化的最大读次数。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2025-sdr-rdma-F2.png" alt="SDR-RDMA F2：四种 UDP payload 大小下对数横轴的丢包率逐试验点图。" width="240">](experimental-browse.md#browse-sensitivity) |
-| [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2025-straw-F3.png" alt="STRAW F3：两种 P/E 磨损条件、六种负载下 SSDreal 相对 SSDideal 的 RR 页复制数。" width="240">](experimental-browse.md#browse-components) |
-| [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/arxiv-2026-pcm-F9.png" alt="PCM F9：固定流数强扩展、每线程固定流数弱扩展、scatter/compact 加速与固定线程流规模扫描。" width="240">](experimental-browse.md#browse-cost) |
+| [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F12.png" alt="HBF-EventLab F12：冻结 GPU activity 灰色基准与模拟 HBF 等待蓝色堆叠，TTFT 和 mean TPOT。" width="240">](experimental-browse.md#browse-components) |
+| [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F7.png" alt="HBF-EventLab F7：648 配置的原始 DLU 成功率矩阵、T/P/TP 事件标注与 N/A。" width="240">](experimental-browse.md#browse-cost) |
 
 ## 完整选读
 
@@ -21,8 +21,8 @@
 - [时间序列](experimental-time.md)：7 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：18 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
-- [分解、消融与内部指标](experimental-components.md)：35 张完整原图。
-- [性能、成本与多指标](experimental-cost.md)：39 张完整原图。
+- [分解、消融与内部指标](experimental-components.md)：36 张完整原图。
+- [性能、成本与多指标](experimental-cost.md)：40 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -629,6 +629,9 @@
 <a id="straw-f3"></a>
 [straw-f3](experimental-components.md#straw-f3)
 
+<a id="hbf-eventlab-f12"></a>
+[hbf-eventlab-f12](experimental-components.md#hbf-eventlab-f12)
+
 <a id="isamore-f10"></a>
 [isamore-f10](experimental-cost.md#isamore-f10)
 
@@ -808,6 +811,9 @@
 
 <a id="pcm-f9"></a>
 [pcm-f9](experimental-cost.md#pcm-f9)
+
+<a id="hbf-eventlab-f7"></a>
+[hbf-eventlab-f7](experimental-cost.md#hbf-eventlab-f7)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

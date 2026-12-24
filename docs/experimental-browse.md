@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **145 张实验原图（32 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **147 张实验原图（33 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -120,6 +120,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **真实 GPU 活动配模拟存储额外等待：如何避免把混合时间模型当真机测量？**<br>[<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F12.png" alt="HBF-EventLab F12：冻结 GPU activity 灰色基准与模拟 HBF 等待蓝色堆叠，TTFT 和 mean TPOT。" width="260">](../experimental/assets/arxiv-2026-hbf-eventlab-F12.png)<br>[读法](experimental-components.md#hbf-eventlab-f12) · [署名](../experimental/README.md#hbf-eventlab-f12) | 将真实测得活动与模拟增量分色堆叠，注明冻结基准、父访问终点、假设无重叠及 token 分母；不把混合估计标作实测值。 |
 | **现实异质性相对理想器件，内部额外工作量如何归一化？**<br>[<img src="../experimental/assets/arxiv-2025-straw-F3.png" alt="STRAW F3：两种 P/E 磨损条件、六种负载下 SSDreal 相对 SSDideal 的 RR 页复制数。" width="260">](../experimental/assets/arxiv-2025-straw-F3.png)<br>[读法](experimental-components.md#straw-f3) · [署名](../experimental/README.md#straw-f3) | 按磨损和工作负载分组，基准可用1×参考线标明，图注写清假设对照与每组归一化分母；不能仅凭相对柱恢复原始复制数。 |
 | **如何用单 epoch 时间和单次前向时间分解解释训练开销？**<br>[<img src="../experimental/assets/arxiv-2025-laser-onn-training-F33.png" alt="Laser ONN F33：SPSA/CMA-ES/PEPG 每 epoch 秒数随参数数变化，右为前向过程耗时堆叠柱。" width="260">](../experimental/assets/arxiv-2025-laser-onn-training-F33.png)<br>[读法](experimental-components.md#laser-onn-f33) · [署名](../experimental/README.md#laser-onn-f33) | 规模扫描配合明确的资源预算变点与经验拟合；用绝对秒数堆叠柱列出一次操作的阶段，不把单位操作代价直接当整体训练时间。 |
 | **跨 NUMA 的调用频率和处理开销如何解释，能否等同网络吞吐下降？**<br>[<img src="../experimental/assets/arxiv-2026-pcm-F8.png" alt="PCM F8：数据通路线程扫描、handler 调用率、每调用更新数与 shell 时间分解。" width="260">](../experimental/assets/arxiv-2026-pcm-F8.png)<br>[读法](experimental-components.md#pcm-f8) · [署名](../experimental/README.md#pcm-f8) | 将端到端速率、调用频率、批量分布与独立微基准开销分面；保留各自机器、分母和误差线定义，不能伪造统一实验条件。 |
@@ -162,6 +163,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **多资源上限交互：怎样画成功比例、失败原因与超时缺测？**<br>[<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F7.png" alt="HBF-EventLab F7：648 配置的原始 DLU 成功率矩阵、T/P/TP 事件标注与 N/A。" width="260">](../experimental/assets/arxiv-2026-hbf-eventlab-F7.png)<br>[读法](experimental-cost.md#hbf-eventlab-f7) · [署名](../experimental/README.md#hbf-eventlab-f7) | 对多维配置用分组矩阵共享同一连续色标，离散失败类型另以文字叠加，缺测用纹理而非0色；正文写清原始分母、输入顺序、重试及运行限制。 |
 | **强扩展、弱扩展及线程亲和性如何区分，理想线的分母是什么？**<br>[<img src="../experimental/assets/arxiv-2026-pcm-F9.png" alt="PCM F9：固定流数强扩展、每线程固定流数弱扩展、scatter/compact 加速与固定线程流规模扫描。" width="260">](../experimental/assets/arxiv-2026-pcm-F9.png)<br>[读法](experimental-cost.md#pcm-f9) · [署名](../experimental/README.md#pcm-f9) | 扩展图明确固定总工作集还是每资源工作集，理想线标参考配置；相对优化与绝对吞吐分面，外部容量假设必须标明。 |
 | **多平台 handler 算力如何与链路事件需求对齐，误差线又有什么区别？**<br>[<img src="../experimental/assets/arxiv-2026-pcm-F10.png" alt="PCM F10：11种 CC/LB handler 三平台调用吞吐分组柱与 800 Gb/s 事件需求横线。" width="260">](../experimental/assets/arxiv-2026-pcm-F10.png)<br>[读法](experimental-cost.md#pcm-f10) · [署名](../experimental/README.md#pcm-f10) | 分组柱适合并列同一个指标的不同配置；给误差线逐平台定义并标清需求线的推导假设，总吞吐与单线程效率分开。 |
 | **首包发出与最后一包发完，是哪一段请求延迟？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F14.png" alt="OpenRDMA F14：消息大小与 PMTU 两组扫描，首包起发、全包发完两条折线。" width="260">](../experimental/assets/arxiv-2026-openrdma-F14.png)<br>[读法](experimental-cost.md#openrdma-f14) · [署名](../experimental/README.md#openrdma-f14) | 同一事件起点下画多条结束边界，分别标明 SOF、EOF 或远端完成；若配置点不是等间隔连续自变量，不用视觉斜率推算成本。 |

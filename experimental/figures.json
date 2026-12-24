@@ -2756,6 +2756,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "160 chips / 19,200 blocks characterization; worst WL per group, adjacent-read fraction not percentile statistic; measured thresholds, not fitted error or FTL performance."
+    },
+    {
+      "id": "arxiv-2026-hbf-eventlab-f7",
+      "source_id": "arxiv-2026-hbf-eventlab",
+      "figure": "F7",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-hbf-eventlab-F7.png",
+      "sha256": "427486326d6852f89fb4881878d74376bed8f150c50eeb09a4386d613ee7a043",
+      "width": 2088,
+      "height": 1428,
+      "crop_box_pdf_points": [
+        132,
+        86,
+        480,
+        324
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "648 settings FCFS, 64 original DLU denominator incl failed/cancelled/unsent; T/P/TP event labels; 60 N/A wall-clock cap not zero. Boundaries empirical, uncalibrated simulation."
+    },
+    {
+      "id": "arxiv-2026-hbf-eventlab-f12",
+      "source_id": "arxiv-2026-hbf-eventlab",
+      "figure": "F12",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-hbf-eventlab-F12.png",
+      "sha256": "c1485e1855c2c54258c0369fef9ac6833001b5f0900609b3ee65c5d7c2f825ab",
+      "width": 1014,
+      "height": 1176,
+      "crop_box_pdf_points": [
+        355,
+        85,
+        524,
+        281
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Frozen CUPTI activity union excludes idle, simulated synchronous access waits; actual tensor bytes on GPU; F1–F3 are coverage configurations not figure IDs; one request, 8 tokens; arithmetic consistency not physical calibration."
     }
   ],
   "sources": {
@@ -3427,6 +3465,28 @@
       "sha256": "d93a2aafa197e2e49bead25fb0b5c80a10aa3723387c2a5b9de3226fa54b9860",
       "license_evidence": "Exact version https://arxiv.org/abs/2503.16943v1 explicitly links CC BY 4.0. F32/F33/F34/F35, captions and §7 inspected; no separate third-party figure restriction or attribution.",
       "modifications": "Whole F32/F33/F34/F35 individually cropped at 432 dpi, original labels, axes and F32 inset preserved, captions excluded; no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-hbf-eventlab": {
+      "title": "HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash",
+      "authors": [
+        "Ziqing Mei",
+        "Yiwei Huang",
+        "Zhiyi Zeng",
+        "Yuhao Xiao",
+        "Pu Pang",
+        "Quan Chen",
+        "Deze Zeng",
+        "Minyi Guo"
+      ],
+      "version": "arXiv:2611.19861v1, 15 November 2026, 15-page preprint",
+      "doi": "10.48550/arXiv.2611.19861",
+      "url": "https://arxiv.org/pdf/2611.19861v1",
+      "bytes": 1553714,
+      "sha256": "c4633bbfcca2a5fdf80d8d8e5bd929540e68fcf75c64e87fa3598c4981760a21",
+      "license_evidence": "Exact version https://arxiv.org/abs/2611.19861v1 explicitly links CC BY 4.0; F7/F12, captions and §§4–5 inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F7/F12 individually cropped at 432 dpi; axes, labels, hatching, figure legends and color preserved; numbered captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
