@@ -3117,6 +3117,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Table IV confirms Spike 1000 vs 370/470 ms (slower), contrary to blanket prose. KIScaler 1000 ms across all groups; figure does not establish clipping/SLO/repetitions. Static baselines, not separate HPA. Single GPU/synthetic-feedback provenance limits."
+    },
+    {
+      "id": "arxiv-2025-kis-s-f2",
+      "source_id": "arxiv-2025-kis-s",
+      "figure": "F2",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2025-kis-s-F2.png",
+      "sha256": "5a132bfc5dc18bf1a4f92b16644a5389c687f3b0c4bb19a518282190750d6424",
+      "width": 1518,
+      "height": 1188,
+      "crop_box_pdf_points": [
+        49,
+        215,
+        302,
+        413
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Four synthetic workload time-point panels, left user count vs right P95 ms; per-panel colors/axis extents, unknown time-point interval/P95 window/deployment; no cross-axis value equality or causal inference."
+    },
+    {
+      "id": "arxiv-2026-itersim-f5",
+      "source_id": "arxiv-2026-itersim",
+      "figure": "F5",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-itersim-F5.png",
+      "sha256": "59896f261567b35498dc6fe0d47ea6fb6c1eea31037dc183be713479b6879abd",
+      "width": 3042,
+      "height": 816,
+      "crop_box_pdf_points": [
+        53,
+        73,
+        560,
+        209
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Fixed 12h search; 7.24x time/155.6x GPU-hours at 1.50x target, not total; 214.8/8.15≈26.4 total. Phantora 5.73s simulated vs own 7.55s baseline, real OOM. One final blind validation per winner; step median not search runtime."
     }
   ],
   "sources": {
@@ -3833,8 +3871,8 @@
       "url": "https://arxiv.org/pdf/2612.21875v1",
       "bytes": 610345,
       "sha256": "e1756222c21545203ee05fb5970ca75a2c0eaa8ce062d7b2b5907560ddeb0c3d",
-      "license_evidence": "Exact version https://arxiv.org/abs/2612.21875v1 explicitly links CC BY 4.0; F3/F6/F7/F8/F9/F11, captions, §§4.2, 8.1–8.6 and 9 and Table 2 inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F3/F6/F7/F8/F9/F11 individually cropped at 432 dpi; axes, break marks, labels, annotation and legend preserved; captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2612.21875v1 explicitly links CC BY 4.0; F3/F5/F6/F7/F8/F9/F11, captions, §§4.2, 8.1–8.6 and 9 and Table 2 inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F3/F5/F6/F7/F8/F9/F11 individually cropped at 432 dpi; axes, break marks, labels, annotation and legend preserved; captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
@@ -3868,8 +3906,8 @@
       "url": "https://arxiv.org/pdf/2507.07932v1",
       "bytes": 1831214,
       "sha256": "6cc67d6e57856b7f807416697eb70b82f7d6a61d9a87a4e1d84a01614ece72db",
-      "license_evidence": "Exact version https://arxiv.org/abs/2507.07932v1 explicitly links CC BY 4.0; F3/F4, captions, §§IV–VI and Table IV inspected; no separate figure-specific third-party restriction.",
-      "modifications": "Whole F3 and F4 cropped individually at 432 dpi; preserve axes, subfigure labels, numbers, patterns, colors and legends; omit total captions, no redraw.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2507.07932v1 explicitly links CC BY 4.0; F2/F3/F4, captions, §§IV–VI and Table IV inspected; no separate figure-specific third-party restriction.",
+      "modifications": "Whole F2, F3 and F4 cropped individually at 432 dpi; preserve axes, subfigure labels, numbers, patterns, colors and legends; omit total captions, no redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

@@ -241,3 +241,23 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 保留逐轮观测与明示窗口的滚动线，按负载分层防止把混合成分变化当趋势；损失以实际更新步为横轴，独立训练重复与外部评价另报。
 
 </details>
+
+
+<a id="kis-s-f2"></a>
+## 原图卡：双轴时序图怎样保持用户负载与 P95 延迟的不同单位？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![KIS-S F2：Ramp/Periodic/Random/Spike 四组用户数与 P95 响应时间双轴曲线。](../experimental/assets/arxiv-2025-kis-s-F2.png)](../experimental/assets/arxiv-2025-kis-s-F2.png)
+
+**F2，物理 p5，arXiv:2507.07932v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#kis-s-f2) · [原文](https://arxiv.org/pdf/2507.07932v1#page=5)。
+
+**先看图：** 四个面板的红色线含义是否都相同？两条线交叉代表同一数值吗？横轴0到60的周期负载是否代表60秒？
+
+<details><summary>读法与证据边界</summary>
+
+§IV-A/B：Locust 产生四种合成请求模式，图中左轴为 User Count，右轴 P95 Response Time (ms)，0K 表示0 ms，2K 为2000 ms；两个量纲的高度和交点不可作数值等同。用户数指并发/生成负载用户数，不是每秒完成请求数；右轴是请求延迟分位数而非单次请求或平均值。尽管正文概括 user load 为蓝色，原图 (a) 用户数绿色、(b) 橙色、(c) 蓝色、(d) 红色；延迟线用深红交叉标记，尤其(d) 两序列都偏红，需看图例与轴的匹配。(a)/(d) 横轴约0–19，(b) 0–59，(c) 0–9，标签 Time Points，未定义每点间隔或共同采样窗口，不能视为统一秒数或比较实际斜率/时长；右轴范围亦不同。(d) 用户数和延迟在高负载区同现上升，不能仅凭图证实因果、伸缩决策发生时间或一个统一阈值。F2 没有逐点明确指定静态 GPU、CPU 或 KIScaler 的部署配置，也未交代每个 P95 窗口请求数；不能将该时间线当作 F4 三种部署的直接对比。
+
+**数据 → 画法：** 优先同 x 轴上下分图或颜色/标记明确对应的双轴图；在每面标注时间单位、采样窗、各序列和分位数定义、固定部署条件；不以两个异量纲曲线的交点暗示阈值或因果。 对读 [F1 控制闭环](design-specialized.md#kis-s-control-loop) · [F4](experimental-cost.md#kis-s-f4)。
+
+</details>

@@ -846,3 +846,23 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **数据 → 画法：** 用同单位、同零点的分组柱逐条件列出基线和新方案，颜色与纹理分开编码；即使主要结论是提升，也保留退化组、明确比值方向和分位数统计对象，不能只用最高加速比。
 
 </details>
+
+
+<a id="itersim-f5"></a>
+## 原图卡：自动搜索的轨迹、评估成本和最终真机结果，为什么必须分开画？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![IterSim F5：12h search trajectory、累计 GPU·h 的改善轨迹、独立32 H200 验证和 OOM。](../experimental/assets/arxiv-2026-itersim-F5.png)](../experimental/assets/arxiv-2026-itersim-F5.png)
+
+**F5，物理 p9，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#itersim-f5) · [原文](https://arxiv.org/pdf/2612.21875v1#page=9)。
+
+**先看图：** 7.24× faster 与155.6× less GPU·h 是整次搜索的总比值吗？Phantora 的5.73秒可否与真机7.75秒比较，为什么其左图终点仅1.32×？
+
+<details><summary>读法与证据边界</summary>
+
+§8.1–8.2：固定12小时搜索预算，32 GPU Qwen3-30B-A3B、固定全局 batch1024 和更新等价约束，三个搜索各以相应模拟器为评价器，最终候选各做一次 blind 32 H200 验证；不是对所有候选的逐次真机测量。(a) 横轴有效搜索时间，阶梯线保留搜索中最佳相对改善，散点是不同候选；(b) 改用累计 active GPU·h 对数轴（不计 Phantora CPU 时间），对同一1.50×目标的7.24倍时间和155.6倍 GPU·h 优势不是最终总比。图例86/44/51 trials 与8.15/214.8/1.02 GPU·h 是全程数据，CrystalLLM 与 IterSim 总 GPU·h 约26.4×。真实基线12.82 s、IterSim 候选7.75 s、CrystalLLM 候选8.54 s，对应1.65×、1.50×；Phantora 候选真机首步 backward OOM，5.73 s* 只是模拟预测，自己的基线估计为7.55 s，所以左图1.32×*≈7.55/5.73，不可拿12.82/5.73作为真实加速。图(c) OOM 虚框不是一个可测时长柱；应报告失败而非补0或按高度排名。Step time 的定义是预热5步后第6–28步的 median（非每次搜索耗时），无独立多次搜索的波动区间；不把试验结论推广为所有 agent、模型、硬件的保证。
+
+**数据 → 画法：** 用 best-so-far 阶梯和候选散点保留搜索过程，分别画墙钟和累计资源成本，以同一达标阈值注明比值，最终独立验证画成实测与预测并列柱；失败标明 OOM 与自有基线。 对读 [F6 准确度与成本](experimental-cost.md#itersim-f6) · [F9 峰值 HBM](experimental-validation.md#itersim-f9)。
+
+</details>

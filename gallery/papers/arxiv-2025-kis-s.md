@@ -6,7 +6,7 @@
 
 [固定 PDF](https://arxiv.org/pdf/2507.07932v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2507.07932v1) · [DOI](https://doi.org/10.48550/arXiv.2507.07932)。PDF 1,831,214 字节，SHA-256 `6cc67d6e57856b7f807416697eb70b82f7d6a61d9a87a4e1d84a01614ece72db`；PDF 不随库发布。
 
-[图号导航：F1 仿真与控制闭环](#f1) · [F3 训练轨迹](../../docs/experimental-time.md#kis-s-f3) · [F4 延迟反例](../../docs/experimental-cost.md#kis-s-f4)
+[图号导航：F1 仿真与控制闭环](#f1) · [F2 负载与 P95](../../docs/experimental-time.md#kis-s-f2) · [F3 训练轨迹](../../docs/experimental-time.md#kis-s-f3) · [F4 延迟反例](../../docs/experimental-cost.md#kis-s-f4)
 
 ## F1
 
