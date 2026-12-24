@@ -2870,6 +2870,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Three 200 ns paths + one skew; two-message one-QP completion vs longer-burst tested pass/fail. Right x categorical spacing. RX out-of-window not occupancy or universal buffer capacity; ns-3 delivered frames; not physical measurement."
+    },
+    {
+      "id": "arxiv-2026-openrdma-f16",
+      "source_id": "arxiv-2026-openrdma",
+      "figure": "F16",
+      "physical_page": 58,
+      "asset": "assets/arxiv-2026-openrdma-F16.png",
+      "sha256": "2b506c103788abbb755754d1f8cf080c664d9d8201d5f6c6f3921f430b842dcd",
+      "width": 2850,
+      "height": 1200,
+      "crop_box_pdf_points": [
+        60,
+        182,
+        535,
+        382
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Zero-propagation deterministic RTL/wire-model harness; drop→CQE depends on remaining position, not whole-message latency; fixed polling cost not lower bound; no timeout/PCIe/interrupt or physical NIC validation."
+    },
+    {
+      "id": "arxiv-2026-openrdma-f17",
+      "source_id": "arxiv-2026-openrdma",
+      "figure": "F17",
+      "physical_page": 59,
+      "asset": "assets/arxiv-2026-openrdma-F17.png",
+      "sha256": "09c7edcedc7f1f4ac86c1b8417612431da2fec4e7aa827106628a1c4c40541b7",
+      "width": 2838,
+      "height": 1152,
+      "crop_box_pdf_points": [
+        62,
+        139,
+        535,
+        331
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Additional wire bytes denominator 4242 B clean trace, not steady-state rate; baseline+delta decomposition is arithmetic, not independent time stage; equal bytes differ in latency, serialized retries; modeled harness."
     }
   ],
   "sources": {
@@ -3490,8 +3528,8 @@
       "url": "https://arxiv.org/pdf/2611.07559v1",
       "bytes": 1092484,
       "sha256": "60fa9285cdd2022d91544a0450caa6e8a28a504aa120e742bf2a8fd08f70e604",
-      "license_evidence": "Exact version https://arxiv.org/abs/2611.07559v1 explicitly links CC BY 4.0. F12/F13/F14/F15/F18, captions and §§6.1–6.7 inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F12/F13/F14/F15/F18 individually cropped at 432 dpi, original labels and axes preserved, captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2611.07559v1 explicitly links CC BY 4.0. F12/F13/F14/F15/F16/F17/F18, captions and §§6.1–6.7 inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F12/F13/F14/F15/F16/F17/F18 individually cropped at 432 dpi, original labels and axes preserved, captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

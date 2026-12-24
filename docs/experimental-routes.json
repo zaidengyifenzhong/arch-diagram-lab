@@ -202,6 +202,8 @@
   "laser-onn-f33": "docs/experimental-components.md#laser-onn-f33",
   "straw-f3": "docs/experimental-components.md#straw-f3",
   "hbf-eventlab-f12": "docs/experimental-components.md#hbf-eventlab-f12",
+  "openrdma-f16": "docs/experimental-components.md#openrdma-f16",
+  "openrdma-f17": "docs/experimental-components.md#openrdma-f17",
   "isamore-f10": "docs/experimental-cost.md#isamore-f10",
   "hmfs-f8": "docs/experimental-cost.md#hmfs-f8",
   "原图卡同样是微秒测量边界一样吗": "docs/experimental-cost.md#原图卡同样是微秒测量边界一样吗",

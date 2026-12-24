@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 33 篇、151 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 33 篇、153 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1922,3 +1922,31 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F15 图内、图注及正文未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F15 以 432 dpi 裁切栅格化，保留图形、坐标、文字与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="openrdma-f16"></a>
+## OpenRDMA F16：恢复开始得晚，是否意味着恢复机制更快？
+
+[原文物理 p58](https://arxiv.org/pdf/2611.07559v1#page=58) · [读图与统计边界](../docs/experimental-components.md#openrdma-f16)
+
+![OpenRDMA F16：丢包位置对应的四阶段 drop-to-CQE 堆叠柱以及消息大小两种时延边界。](assets/arxiv-2026-openrdma-F16.png)
+
+署名：Ziheng Ji、Chunyu Liu、Weihao Peng、Mingheng Mi、Pu Wang、Hai Zhang。*OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture*。[arXiv DOI 10.48550/arXiv.2611.07559](https://doi.org/10.48550/arXiv.2611.07559)。样本外补充；64 页 [arXiv:2611.07559v1](https://arxiv.org/abs/2611.07559v1)，2026-11-05 预印本，原型开发中。源文件 1,092,484 字节，SHA-256 `60fa9285cdd2022d91544a0450caa6e8a28a504aa120e742bf2a8fd08f70e604`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F16 图内、图注与 §6.6 未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F16 以 432 dpi 裁切栅格化，保留图形、坐标、标签与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="openrdma-f17"></a>
+## OpenRDMA F17：同样的额外流量，为什么完成时间不同？
+
+[原文物理 p59](https://arxiv.org/pdf/2611.07559v1#page=59) · [读图与统计边界](../docs/experimental-components.md#openrdma-f17)
+
+![OpenRDMA F17：五种丢包模式的额外 wire bytes 与基线完成时间加恢复增量。](assets/arxiv-2026-openrdma-F17.png)
+
+署名：Ziheng Ji、Chunyu Liu、Weihao Peng、Mingheng Mi、Pu Wang、Hai Zhang。*OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture*。[arXiv DOI 10.48550/arXiv.2611.07559](https://doi.org/10.48550/arXiv.2611.07559)。样本外补充；64 页 [arXiv:2611.07559v1](https://arxiv.org/abs/2611.07559v1)，2026-11-05 预印本，原型开发中。源文件 1,092,484 字节，SHA-256 `60fa9285cdd2022d91544a0450caa6e8a28a504aa120e742bf2a8fd08f70e604`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F17 图内、图注与 §6.6 未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F17 以 432 dpi 裁切栅格化，保留图形、坐标、标签与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

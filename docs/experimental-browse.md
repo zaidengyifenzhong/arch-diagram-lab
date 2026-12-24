@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **151 张实验原图（33 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **153 张实验原图（33 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -122,6 +122,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **同样的额外流量，为什么完成时间不同？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F17.png" alt="OpenRDMA F17：五种丢包模式的额外 wire bytes 与基线完成时间加恢复增量。" width="260">](../experimental/assets/arxiv-2026-openrdma-F17.png)<br>[读法](experimental-components.md#openrdma-f17) · [署名](../experimental/README.md#openrdma-f17) | 绝对流量和相对增量共标分母；同基准的完成时间可用基准加差值堆叠，注明差值不是测得互斥阶段。不同量纲分面保留配对条件。 |
+| **恢复开始得晚，是否意味着恢复机制更快？**<br>[<img src="../experimental/assets/arxiv-2026-openrdma-F16.png" alt="OpenRDMA F16：丢包位置对应的四阶段 drop-to-CQE 堆叠柱以及消息大小两种时延边界。" width="260">](../experimental/assets/arxiv-2026-openrdma-F16.png)<br>[读法](experimental-components.md#openrdma-f16) · [署名](../experimental/README.md#openrdma-f16) | 对完整区间的互斥事件段用堆叠柱；同时画改动起点后的局部区间，明确起止事件、未建模路径及单次确定性条件。 |
 | **真实 GPU 活动配模拟存储额外等待：如何避免把混合时间模型当真机测量？**<br>[<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F12.png" alt="HBF-EventLab F12：冻结 GPU activity 灰色基准与模拟 HBF 等待蓝色堆叠，TTFT 和 mean TPOT。" width="260">](../experimental/assets/arxiv-2026-hbf-eventlab-F12.png)<br>[读法](experimental-components.md#hbf-eventlab-f12) · [署名](../experimental/README.md#hbf-eventlab-f12) | 将真实测得活动与模拟增量分色堆叠，注明冻结基准、父访问终点、假设无重叠及 token 分母；不把混合估计标作实测值。 |
 | **现实异质性相对理想器件，内部额外工作量如何归一化？**<br>[<img src="../experimental/assets/arxiv-2025-straw-F3.png" alt="STRAW F3：两种 P/E 磨损条件、六种负载下 SSDreal 相对 SSDideal 的 RR 页复制数。" width="260">](../experimental/assets/arxiv-2025-straw-F3.png)<br>[读法](experimental-components.md#straw-f3) · [署名](../experimental/README.md#straw-f3) | 按磨损和工作负载分组，基准可用1×参考线标明，图注写清假设对照与每组归一化分母；不能仅凭相对柱恢复原始复制数。 |
 | **如何用单 epoch 时间和单次前向时间分解解释训练开销？**<br>[<img src="../experimental/assets/arxiv-2025-laser-onn-training-F33.png" alt="Laser ONN F33：SPSA/CMA-ES/PEPG 每 epoch 秒数随参数数变化，右为前向过程耗时堆叠柱。" width="260">](../experimental/assets/arxiv-2025-laser-onn-training-F33.png)<br>[读法](experimental-components.md#laser-onn-f33) · [署名](../experimental/README.md#laser-onn-f33) | 规模扫描配合明确的资源预算变点与经验拟合；用绝对秒数堆叠柱列出一次操作的阶段，不把单位操作代价直接当整体训练时间。 |

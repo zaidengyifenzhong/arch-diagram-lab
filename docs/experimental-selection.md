@@ -146,6 +146,8 @@
 | 调度策略、窗口与资源竞争事件时间线 | 用共享模拟时间轴的多泳道表明请求、资源占用、窗口事件，配对相同输入；每个标注独立声明起止事件，突出非抢占反例。 | [HBF-EventLab F11](experimental-time.md#hbf-eventlab-f11) |
 | 事件顺序、局部延迟与整体完成时间 | 用共享起点与刻度的请求/资源多泳道关联调度和依赖，把局部延迟与任务 makespan 分开标注；保持输入与下游策略对照一致。 | [HBF-EventLab F10](experimental-time.md#hbf-eventlab-f10) |
 | 连续时延响应与离散通过/失败边界 | 连续量扫描用比例横轴折线，离散通过/失败边界用不同形状的成对点；另写测试条件、失败定义，避免用点连线暗示普适阈值。 | [OpenRDMA F15](experimental-cost.md#openrdma-f15) |
+| 可加恢复事件阶段与不同观察起点的时延 | 对完整区间的互斥事件段用堆叠柱；同时画改动起点后的局部区间，明确起止事件、未建模路径及单次确定性条件。 | [OpenRDMA F16](experimental-components.md#openrdma-f16) |
+| 同一控制条件下额外流量与完成惩罚的双指标 | 绝对流量和相对增量共标分母；同基准的完成时间可用基准加差值堆叠，注明差值不是测得互斥阶段。不同量纲分面保留配对条件。 | [OpenRDMA F17](experimental-components.md#openrdma-f17) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

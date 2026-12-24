@@ -699,3 +699,43 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 **数据 → 画法：** 将真实测得活动与模拟增量分色堆叠，注明冻结基准、父访问终点、假设无重叠及 token 分母；不把混合估计标作实测值。 对读 [F1/F2 目标硬件与模拟功能](design-specialized.md#hbf-eventlab-target-model)。
 
 </details>
+
+
+<a id="openrdma-f16"></a>
+## 原图卡：恢复开始得晚，是否意味着恢复机制更快？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![OpenRDMA F16：丢包位置对应的四阶段 drop-to-CQE 堆叠柱以及消息大小两种时延边界。](../experimental/assets/arxiv-2026-openrdma-F16.png)](../experimental/assets/arxiv-2026-openrdma-F16.png)
+
+**F16，物理 p58，arXiv:2611.07559v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#openrdma-f16) · [原文](https://arxiv.org/pdf/2611.07559v1#page=58)。
+
+**先看图：** 左图丢包位置越靠后总柱越短，是否代表重传速度更高？右图两条曲线为什么差值会变？
+
+<details><summary>读法与证据边界</summary>
+
+§6.6 (a) 消息A 2500 B、PMTU 256 B、消息B 900 B、400 MHz；单次确定性 RTL/wire-model harness，网络传播延迟设零，局部 SACK event、固定 report 轮询、一次仅一个 active retry；不计 PCIe、Host interrupt 与 RTO。索引 1–7（从0起编号）均满足丢失后至少三个包的 SACK 阈值；首包、尾包丢失走超时路径、不在该图内。四段从同一 drop event 到 CQE 相加；report 段236–306 ns 最大，是当前轮询策略的成本，不是硬件下界。总 drop→CQE 598→508 ns，并不代表整个消息完成改善；正文称 first-frame→CQE 仍在616–634 ns。(b) A 1500/2000/2500 B；drop→CQE 508/542/582 ns，retry commit→CQE 在三点均162 ns，变化主要来自 commit 之前的段。两个面板并非同一批样本的图形换算，不能解释为网络往返恢复时延或真实 NIC 性能。
+
+**数据 → 画法：** 对完整区间的互斥事件段用堆叠柱；同时画改动起点后的局部区间，明确起止事件、未建模路径及单次确定性条件。 对读 [F17](experimental-components.md#openrdma-f17) 及 [F15 接收窗口边界](experimental-cost.md#openrdma-f15)。
+
+</details>
+
+
+<a id="openrdma-f17"></a>
+## 原图卡：同样的额外流量，为什么完成时间不同？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![OpenRDMA F17：五种丢包模式的额外 wire bytes 与基线完成时间加恢复增量。](../experimental/assets/arxiv-2026-openrdma-F17.png)](../experimental/assets/arxiv-2026-openrdma-F17.png)
+
+**F17，物理 p59，arXiv:2611.07559v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#openrdma-f17) · [原文](https://arxiv.org/pdf/2611.07559v1#page=59)。
+
+**先看图：** Single 和 Near-tail 都增加298 B，为什么右图的完成惩罚不相同？21.1% 是长期链路重传率吗？
+
+<details><summary>读法与证据边界</summary>
+
+§6.6 固定消息 A 2500 B、B 900 B，五种受控丢包模式。左侧分母是该 clean trace 的4242 B；额外流量298/596/894 B依次对应1/2/3个测试丢包，7.0%/14.0%/21.1% 是相对此次基准的增量而非 steady-state overhead 或丢包率。右侧计时起点为 first A frame，终点 A CQE；绿色338 ns 是 clean 完成时间的对照组成，橙色是与其相减的额外时长，不是测得独立持续的一段重传事件。Single/Near-tail 都298 B，但额外时长284/296 ns；burst/spread 包含串行重试，不能用字节数反推时间或并发重试性能。首尾包超时、任意丢包分布、拥塞均不在该结果的证明范围。图为局部 RTL/wire-model 测试而非物理链路统计。
+
+**数据 → 画法：** 绝对流量和相对增量共标分母；同基准的完成时间可用基准加差值堆叠，注明差值不是测得互斥阶段。不同量纲分面保留配对条件。 对读 [F16](experimental-components.md#openrdma-f16) 及 [F15 接收窗口边界](experimental-cost.md#openrdma-f15)。
+
+</details>

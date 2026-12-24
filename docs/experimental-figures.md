@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **151 张实验原图（33 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **153 张实验原图（33 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -11,7 +11,7 @@
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F10.png" alt="HBF-EventLab F10：FCFS 与 Fill-open 的 Host handoff、DLU A/B 组装及共享 Bank 操作对照。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2025-straw-F4.png" alt="STRAW F4：0K、1K、2K P/E cycles 下四类字线组随相邻字线读取占比变化的最大读次数。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2025-sdr-rdma-F2.png" alt="SDR-RDMA F2：四种 UDP payload 大小下对数横轴的丢包率逐试验点图。" width="240">](experimental-browse.md#browse-sensitivity) |
-| [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2026-hbf-eventlab-F12.png" alt="HBF-EventLab F12：冻结 GPU activity 灰色基准与模拟 HBF 等待蓝色堆叠，TTFT 和 mean TPOT。" width="240">](experimental-browse.md#browse-components) |
+| [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2026-openrdma-F17.png" alt="OpenRDMA F17：五种丢包模式的额外 wire bytes 与基线完成时间加恢复增量。" width="240">](experimental-browse.md#browse-components) |
 | [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/arxiv-2026-openrdma-F15.png" alt="OpenRDMA F15：一条路径额外延迟下两消息平均网络完成时长与接收窗口测试通过/失败点。" width="240">](experimental-browse.md#browse-cost) |
 
 ## 完整选读
@@ -21,7 +21,7 @@
 - [时间序列](experimental-time.md)：9 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：18 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
-- [分解、消融与内部指标](experimental-components.md)：36 张完整原图。
+- [分解、消融与内部指标](experimental-components.md)：38 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：42 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -637,6 +637,12 @@
 
 <a id="hbf-eventlab-f12"></a>
 [hbf-eventlab-f12](experimental-components.md#hbf-eventlab-f12)
+
+<a id="openrdma-f16"></a>
+[openrdma-f16](experimental-components.md#openrdma-f16)
+
+<a id="openrdma-f17"></a>
+[openrdma-f17](experimental-components.md#openrdma-f17)
 
 <a id="isamore-f10"></a>
 [isamore-f10](experimental-cost.md#isamore-f10)
