@@ -275,7 +275,9 @@
     "arxiv-2026-evolving-workloads-F3-5dfb20360689aa95",
     "arxiv-2023-coaxial-F4-a17ea20a2eed311e",
     "arxiv-2024-keyformer-F2-bfc47cd17227e62d",
-    "arxiv-2024-keyformer-F6-47997cae7f0f0037"
+    "arxiv-2024-keyformer-F6-47997cae7f0f0037",
+    "arxiv-2026-beyond-binary-F1-4698fe63b9b95bcf",
+    "arxiv-2026-beyond-binary-F4-7f258eb568faceca"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -306,9 +308,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 64,
-    "entries": 275,
-    "original_figure_entries": 273,
+    "papers": 65,
+    "entries": 277,
+    "original_figure_entries": 275,
     "mechanism_subregions": 2
   },
   "supplemental_papers": [
@@ -552,6 +554,14 @@
       "figure_numbers": [
         2,
         6
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-beyond-binary",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        4
       ]
     }
   ]

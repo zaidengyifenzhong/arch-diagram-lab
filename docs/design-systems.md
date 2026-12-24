@@ -752,3 +752,34 @@ F4(a) 上半幅为 DDR 基线：芯片边缘 DDR 控制器/接口连到 DIMM；(
 </details>
 
 [返回状态缩略入口](design-browse.md#browse-state) · [返回数据流缩略入口](design-browse.md#browse-flow)
+
+<a id="beyond-binary-scheduler-migration"></a>
+## 68. Beyond Binary Priorities：全局调度图怎么接到一次运行中迁移？
+
+**先看图：** F1 三类箭头是不是相同请求的往返？F4 的三段等宽是否说明迁移延迟相同？
+
+### F1 · 全局调度与副本局部调度的双层逻辑图
+
+[![Beyond Binary F1：带优先级的请求流、全局 scheduler、多个 Llumlet 与三种箭头。](../gallery/assets/arxiv-2026-beyond-binary-F1-4698fe63b9b95bcf.png)](../gallery/papers/arxiv-2026-beyond-binary.md#f1)
+
+*样本外原图 · arXiv:2608.16336v1，物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-beyond-binary.md#f1) · [原文页](https://arxiv.org/pdf/2608.16336v1#page=4)*
+
+### F4 · 运行中请求的分段 KV 迁移与提交边界示意
+
+[![Beyond Binary F4：A/B 两实例泳道，两个标注复制阶段、最终 commit、切换后在 B 执行。](../gallery/assets/arxiv-2026-beyond-binary-F4-7f258eb568faceca.png)](../gallery/papers/arxiv-2026-beyond-binary.md#f4)
+
+*样本外原图 · arXiv:2608.16336v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-beyond-binary.md#f4) · [原文页](https://arxiv.org/pdf/2608.16336v1#page=5)*
+
+<details><summary>答案与可复用画法</summary>
+
+输入 P0 至 P(K−1) 表示优先级标签而非独立物理网卡，蓝色实线由全局调度器向 Llumlet dispatch，橙虚线回报 freeness，绿色双向虚线代表副本之间的迁移。三种箭头是不同语义，并非同一请求往返。N 是逻辑 replica 数，图中省略号不限定真实拓扑、GPU 数或链路带宽。§3.4 的 Ffull 含 headroom 用于派发和迁移目标，Fnormal 排除 headroom 用于扩缩容；§4.1 说明该实现运行在 Vidur 模拟器中的调度策略，不应把图理解成 Vidur 事件引擎模块或已经部署的物理集群。
+
+**画法：** 把全局策略与局部执行责任放不同层，用图例说明箭头各自代表派发、汇报、迁移。不要用一条双向线同时代替所有交互。
+
+源 A 的执行色块横跨 Stage 1–3，前两个橙色箭头写明分块 copy，第三个红箭头与 commit 标记对应，完成后 B 的执行块开始，A 标记 freed；这是一条请求的逻辑状态切换，图中未画每 token 事件。§3.5 正文称运行中请求每 stage 复制固定 KV 块，最终阶段提交到 B，交接有短暂重新入队。示意三个 stage 不是所有请求固定三次复制，正文按 ceil(Br/Bstage) 计算阶段数；图的横轴 time 无数值刻度，因此不能从宽度读毫秒、复制带宽或证明零中断。等待、实际通信量与吞吐须由另图测量。
+
+**画法：** 画源/目的两泳道，单独标源执行、复制、提交、目的执行；无时刻数据时保持示意，不宣称固定阶段时长或零开销。接着看 [F5 按 SLA 档位的 TTFT/TBT CDF 与 E2E 小提琴图](experimental-sensitivity.md#beyond-binary-f5)，区分结构机制和模拟数据。
+
+</details>
+
+[返回系统边界缩略入口](design-browse.md#browse-structure) · [返回数据流缩略入口](design-browse.md#browse-flow)

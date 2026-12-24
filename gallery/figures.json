@@ -6097,6 +6097,50 @@
       "attribution": "Muhammad Adnan, Akhil Arunkumar, Gaurav Jain, Prashant J. Nair, Ilya Soloveychik, Purushotham Kamath. Keyformer: KV Cache Reduction through Key Tokens Selection for Efficient Generative Inference. Version: arXiv:2403.09054v2, 6 April 2024, 19-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2403.09054. Source: https://arxiv.org/pdf/2403.09054v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v2 PDF at 432 dpi; original labels and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "Keyformer F6：两次 Decoding Step 的 key/recent window、被删 token、分数累积与右侧单个 decoder layer 的 KV 更新路径。",
       "source_note": "左两个面板用相同下标追踪两次解码迭代，初始 n 个 cached token 选出 w 个近期 token 和 k−w 个关键 token；红叉标移除项目，右移窗口，新 token n+1 加入，分数从上一轮累计。右面板标号③放大单个 decoder layer 的逻辑：QKᵀ logits 分流到原注意力 softmax 与引入 Gumbel 噪声的评分分支，后者累积 fθ 并选择 token 更新 KV cache。不是第三次解码、也不是三个硬件流水级。§3.3.2–3.4 与 p7 Algorithm 1 确认 k 是总预算、每层/头累计评分；红叉代表移除而非实际物理擦除地址，删去的 key/value 若要重新使用需重算。图不能证明缓存节省、latency、算子并行或周期时序；实证另看 F10。"
+    },
+    {
+      "id": "arxiv-2026-beyond-binary-F1-4698fe63b9b95bcf",
+      "asset": "assets/arxiv-2026-beyond-binary-F1-4698fe63b9b95bcf.png",
+      "paper_id": "arxiv-2026-beyond-binary",
+      "paper_short": "Beyond Binary Priorities · arXiv v1 · 样本外补充",
+      "paper_title": "Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "全局调度与副本局部调度的双层逻辑图",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 2808,
+      "height": 978,
+      "source_url": "https://arxiv.org/pdf/2608.16336v1",
+      "source_page_url": "https://arxiv.org/pdf/2608.16336v1#page=4",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; original labels, arrows and legend retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Anders Vestrum, Arya Raeesi, Hanna Roed. Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving. Version: arXiv:2608.16336v1, 17 August 2026, 13-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2608.16336. Source: https://arxiv.org/pdf/2608.16336v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; original labels, arrows and legend retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Beyond Binary F1：带优先级的请求流、全局 scheduler、多个 Llumlet 与三种箭头。",
+      "source_note": "输入 P0 至 P(K−1) 表示优先级标签而非独立物理网卡，蓝色实线由全局调度器向 Llumlet dispatch，橙虚线回报 freeness，绿色双向虚线代表副本之间的迁移。三种箭头是不同语义，并非同一请求往返。N 是逻辑 replica 数，图中省略号不限定真实拓扑、GPU 数或链路带宽。§3.4 的 Ffull 含 headroom 用于派发和迁移目标，Fnormal 排除 headroom 用于扩缩容；§4.1 说明该实现运行在 Vidur 模拟器中的调度策略，不应把图理解成 Vidur 事件引擎模块或已经部署的物理集群。"
+    },
+    {
+      "id": "arxiv-2026-beyond-binary-F4-7f258eb568faceca",
+      "asset": "assets/arxiv-2026-beyond-binary-F4-7f258eb568faceca.png",
+      "paper_id": "arxiv-2026-beyond-binary",
+      "paper_short": "Beyond Binary Priorities · arXiv v1 · 样本外补充",
+      "paper_title": "Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "运行中请求的分段 KV 迁移与提交边界示意",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1350,
+      "height": 756,
+      "source_url": "https://arxiv.org/pdf/2608.16336v1",
+      "source_page_url": "https://arxiv.org/pdf/2608.16336v1#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; original labels, arrows and legend retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Anders Vestrum, Arya Raeesi, Hanna Roed. Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving. Version: arXiv:2608.16336v1, 17 August 2026, 13-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2608.16336. Source: https://arxiv.org/pdf/2608.16336v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; original labels, arrows and legend retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Beyond Binary F4：A/B 两实例泳道，两个标注复制阶段、最终 commit、切换后在 B 执行。",
+      "source_note": "源 A 的执行色块横跨 Stage 1–3，前两个橙色箭头写明分块 copy，第三个红箭头与 commit 标记对应，完成后 B 的执行块开始，A 标记 freed；这是一条请求的逻辑状态切换，图中未画每 token 事件。§3.5 正文称运行中请求每 stage 复制固定 KV 块，最终阶段提交到 B，交接有短暂重新入队。示意三个 stage 不是所有请求固定三次复制，正文按 ceil(Br/Bstage) 计算阶段数；图的横轴 time 无数值刻度，因此不能从宽度读毫秒、复制带宽或证明零中断。等待、实际通信量与吞吐须由另图测量。"
     }
   ],
   "paper_objects": [
@@ -6419,6 +6463,11 @@
       "paper_id": "arxiv-2024-keyformer",
       "object_group": "机器学习训练与推理系统",
       "specific_object": "生成式推理中的 KV cache token 选择、逐步更新与注意力算子（样本外）"
+    },
+    {
+      "paper_id": "arxiv-2026-beyond-binary",
+      "object_group": "机器学习训练与推理系统",
+      "specific_object": "多档 SLA 的全局调度、replica 局部调度与运行中 KV 缓存迁移（样本外）"
     }
   ],
   "reading_guides": [
@@ -8986,7 +9035,31 @@
           "url": "https://arxiv.org/pdf/2403.09054v2#page=6"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-beyond-binary",
+      "primary_object": "机器学习训练与推理系统",
+      "specific_object": "多档 SLA 的全局调度、replica 局部调度与运行中 KV 缓存迁移（样本外）",
+      "conditional_design_advice": "总览用三种线区分派发、状态回报和迁移，局部泳道再画源执行期间分块复制与提交切换；示意时间无实测尺度。",
+      "this_paper_figure_sequence": "F1（物理p4）两层调度与迁移通路 → F4（物理p5）运行中请求迁移示意 → F5（物理p7，实验轨）按档位时延分布。",
+      "source_ambiguity_or_scope": "arXiv:2608.16336v1, 17 August 2026, 13-page preprint; formal proceedings edition not asserted；样本外；Vidur 离散事件模拟中的调度机制，非部署硬件拓扑；F4 为示意时序。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2608.16336v1#page=4"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2608.16336v1#page=5"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录64篇论文的275个非实验图示条目（273个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer 共25篇／92张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录65篇论文的277个非实验图示条目（275个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities 共26篇／94张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

@@ -856,6 +856,8 @@ F6(a) 原图分别比较 STREAM、LIGRA、PARSEC、SPEC 及 ALL；图注明确�
 
 **Beyond Binary Priorities F5，物理 p7，arXiv:2608.16336v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#beyond-binary-f5) · [原图与 §5.1](https://arxiv.org/pdf/2608.16336v1#page=7) · [模拟配置 §4](https://arxiv.org/pdf/2608.16336v1#page=6)。
 
+[F1/F4 调度结构与迁移机制](design-systems.md#beyond-binary-scheduler-migration)：区分逻辑时序与模拟时延。
+
 **数据 → 画法：** 首 token 等待和 token 间隔看累计比例；不同服务档位的请求完成时延可用小提琴图比较分布形状，仍须明确估计及归一化方法。
 
 **先问：** 最右列的小提琴更宽等于请求更多吗？三个优先级中 TTFT 较快的一组，其 TBT 是否也一定最快？

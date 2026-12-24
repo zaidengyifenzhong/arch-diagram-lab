@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**64篇 / 275个非实验图示条目（273个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**65篇 / 277个非实验图示条目（275个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -368,3 +368,7 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 ## [Keyformer · arXiv v2 · 样本外补充](papers/arxiv-2024-keyformer.md)
 
 [![Keyformer F2：四面板三次 token 生成迭代，蓝色、绿色和白色方格及选择箭头。](assets/arxiv-2024-keyformer-F2-bfc47cd17227e62d.png)](papers/arxiv-2024-keyformer.md#f2) · [![Keyformer F6：两次 Decoding Step 的 key/recent window、被删 token、分数累积与右侧单个 decoder layer 的 KV 更新路径。](assets/arxiv-2024-keyformer-F6-47997cae7f0f0037.png)](papers/arxiv-2024-keyformer.md#f6) · [F10 访存与额外开销（实验轨）](../docs/experimental-components.md#keyformer-f10)
+
+## [Beyond Binary Priorities · arXiv v1 · 样本外补充](papers/arxiv-2026-beyond-binary.md)
+
+[![Beyond Binary F1：带优先级的请求流、全局 scheduler、多个 Llumlet 与三种箭头。](assets/arxiv-2026-beyond-binary-F1-4698fe63b9b95bcf.png)](papers/arxiv-2026-beyond-binary.md#f1) · [![Beyond Binary F4：A/B 两实例泳道，两个标注复制阶段、最终 commit、切换后在 B 执行。](assets/arxiv-2026-beyond-binary-F4-7f258eb568faceca.png)](papers/arxiv-2026-beyond-binary.md#f4) · [F5 分档时延分布（实验轨）](../docs/experimental-sensitivity.md#beyond-binary-f5)

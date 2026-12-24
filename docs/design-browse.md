@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 67 个案例、174 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 68 个案例、176 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -46,6 +46,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **全局调度与副本局部调度的双层逻辑图**<br>[<img src="../gallery/assets/arxiv-2026-beyond-binary-F1-4698fe63b9b95bcf.png" alt="Beyond Binary F1：带优先级的请求流、全局 scheduler、多个 Llumlet 与三种箭头。" width="240">](../gallery/papers/arxiv-2026-beyond-binary.md#f1)<br>[F1 · p4 · 署名与许可](../gallery/papers/arxiv-2026-beyond-binary.md#f1) · [读法](design-systems.md#beyond-binary-scheduler-migration) | 三种箭头区分派发、回报、迁移；逻辑副本不等于物理 GPU。 |
 | **基线与提案的服务器芯片边缘内存接口对照**<br>[<img src="../gallery/assets/arxiv-2023-coaxial-F4-a17ea20a2eed311e.png" alt="CoaXiaL F4：上图直接连接 DDR，下面以多个 CXL 接口连接 Type-3 设备及其 DDR 内存，芯片内部保留 cores/caches/NoC 抽象。" width="240">](../gallery/papers/arxiv-2023-coaxial.md#f4)<br>[F4 · p5 · 署名与许可](../gallery/papers/arxiv-2023-coaxial.md#f4) · [读法](design-systems.md#coaxial-target-architecture) | 结构对照保持同一内部抽象，突出替换发生在芯片边缘，并明确设备背后的内存对象；数量与面积约束另列。 |
 | **同步解码组总览及屏障等待示意**<br>[<img src="../gallery/assets/arxiv-2026-evolving-workloads-F2-7b07b04fddc03783.png" alt="Evolving Workloads F2：Prefill、Router、三个 decode worker 和同一 decode step 内按 KV token 负载绘制的屏障等待。" width="240">](../gallery/papers/arxiv-2026-evolving-workloads.md#f2)<br>[F2 · p6 · 署名与许可](../gallery/papers/arxiv-2026-evolving-workloads.md#f2) · [读法](design-systems.md#evolving-workloads-state) | 总览单独画接纳/路由边界，再用同一 decode step 的颜色、负载与屏障线解释问题；不要把示意宽度当实测时间。 |
 | **集群调度、服务节点与 CPU/GPU 资源边界**<br>[<img src="../gallery/assets/arxiv-2024-caraserve-F6-20f024150a2da06a.png" alt="CaraServe F6：调度器、请求队列、GPU 基础模型、CPU/GPU LoRA、共享内存与全局注册表。" width="240">](../gallery/papers/arxiv-2024-caraserve.md#f6)<br>[F6 · p5 · 署名与许可](../gallery/papers/arxiv-2024-caraserve.md#f6) · [读法](design-systems.md#caraserve-cpu-gpu) | 先画集群职责和节点内算力/存储边界，编号是请求事件，不是硬件周期。 |
@@ -91,6 +92,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **运行中请求的分段 KV 迁移与提交边界示意**<br>[<img src="../gallery/assets/arxiv-2026-beyond-binary-F4-7f258eb568faceca.png" alt="Beyond Binary F4：A/B 两实例泳道，两个标注复制阶段、最终 commit、切换后在 B 执行。" width="240">](../gallery/papers/arxiv-2026-beyond-binary.md#f4)<br>[F4 · p5 · 署名与许可](../gallery/papers/arxiv-2026-beyond-binary.md#f4) · [读法](design-systems.md#beyond-binary-scheduler-migration) | 源执行与分段复制重叠，最终提交切换；横轴未给时间尺度。 |
 | **从两次解码快照展开单层评分与缓存更新数据流**<br>[<img src="../gallery/assets/arxiv-2024-keyformer-F6-47997cae7f0f0037.png" alt="Keyformer F6：两次 Decoding Step 的 key/recent window、被删 token、分数累积与右侧单个 decoder layer 的 KV 更新路径。" width="240">](../gallery/papers/arxiv-2024-keyformer.md#f6)<br>[F6 · p6 · 署名与许可](../gallery/papers/arxiv-2024-keyformer.md#f6) · [读法](design-systems.md#keyformer-attention-state) | 两次状态与单层算子用分面连接，编号③不是第三次解码。 |
 | **CPU 发起与 GPU 执行的两方案示意时序**<br>[<img src="../gallery/assets/arxiv-2024-caraserve-F8-ea01cddc0cdb516b.png" alt="CaraServe F8：Native 和 CaraServe 的 CPU/GPU 泳道、CUDA kernel、MemCpy、Signal 与同步等待块。" width="240">](../gallery/papers/arxiv-2024-caraserve.md#f8)<br>[F8 · p6 · 署名与许可](../gallery/papers/arxiv-2024-caraserve.md#f8) · [读法](design-systems.md#caraserve-cpu-gpu) | 同一类事件分泳道对齐，显式画等待与省略对象；示意红区不是定量数据。 |
 | **Transformer 局部数据流与适配器驻留分支**<br>[<img src="../gallery/assets/arxiv-2024-caraserve-F7-84c6180f0920d7e9.png" alt="CaraServe F7：单层 Transformer、LoRA on GPU? 分支、共享内存和隔离的 CPU LoRA 进程。" width="240">](../gallery/papers/arxiv-2024-caraserve.md#f7)<br>[F7 · p6 · 署名与许可](../gallery/papers/arxiv-2024-caraserve.md#f7) · [读法](design-systems.md#caraserve-cpu-gpu) | 展开总览中的一个具体 tensor 与返回路径，区分进程边界、分支条件及数据依赖。 |
