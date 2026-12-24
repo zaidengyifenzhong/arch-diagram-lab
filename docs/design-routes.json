@@ -210,6 +210,7 @@
   "多条件过滤候选标记与数量限制分开画": "docs/design-execution.md#多条件过滤候选标记与数量限制分开画",
   "revelator-nested-paths": "docs/design-execution.md#revelator-nested-paths",
   "嵌套遍历范围括号与路径端点分开读": "docs/design-execution.md#嵌套遍历范围括号与路径端点分开读",
+  "isamore-instruction-flow": "docs/design-execution.md#isamore-instruction-flow",
   "domain-to-store": "docs/design-specialized.md#domain-to-store",
   "39-数据分块域点不同不代表存储区域不同": "docs/design-specialized.md#39-数据分块域点不同不代表存储区域不同",
   "diffuse-ir-example": "docs/design-specialized.md#diffuse-ir-example",

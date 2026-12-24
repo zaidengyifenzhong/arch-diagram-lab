@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**51篇 / 246个非实验图示条目（244个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**52篇 / 247个非实验图示条目（245个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -310,3 +310,8 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 [![PIPM F2 分层目录与条件供数](assets/asplos-2026-pipm-F2-f32d0f78200150a8.png)](papers/asplos-2026-pipm.md#f2)
 
 [![PIPM F8 朴素方案的本地访问绕行](assets/asplos-2026-pipm-F8-9d848ffd776bf861.png)](papers/asplos-2026-pipm.md#f8)
+
+## [ISAMORE · ASPLOS 2026 · 样本外补充](papers/asplos-2026-isamore.md)
+编译器、语言与中间表示 · 可复用定制指令识别工具 · 1张
+
+[![ISAMORE F4：从领域程序、DSL 与 e-graph 到阶段优化、模式及定制指令的工具流程。](assets/asplos-2026-isamore-F4-bdcd2fd23cc6d75e.png)](papers/asplos-2026-isamore.md#f4)

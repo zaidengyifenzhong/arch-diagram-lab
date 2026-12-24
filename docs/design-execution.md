@@ -806,3 +806,16 @@ Utilization Monitor 下方输入是 Hash-Based Allocation Ratios：示例中的 
 
 [返回数据流缩略图](design-browse.md#browse-flow)
 
+
+<a id="isamore-instruction-flow"></a>
+## 55. 指令定制：表示、优化控制和硬件产物分开画
+
+[![ISAMORE F4：从领域程序、DSL 与 e-graph 到阶段优化、模式及定制指令的工具流程。](../gallery/assets/asplos-2026-isamore-F4-bdcd2fd23cc6d75e.png)](../gallery/papers/asplos-2026-isamore.md#f4)
+
+*样本外新原图 · ISAMORE，ASPLOS 2026 作者固定 Git 稿，物理 p4 · CC BY 4.0 · [完整署名与裁切记录](../gallery/papers/asplos-2026-isamore.md#f4) · [原文 §3](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=4)*
+
+图中 Domain programs 经 LLVM、DSL 进入 E-graph；profile 与 PDK/HLS 为 Cost model 提供输入。RII 框内将 Scheduler、Ruleset 与 Phase 区分，右侧 Patterns 经 HLS 得到 CI 输出。§3（物理p4）说明离线规则生成、阶段式迭代识别、模型引导的选择与提取；这些是编译与指令定制工具的表示和产物流，不是处理器内的数据通路，也不能由回箭头推导迭代次数或耗时。
+
+**借鉴画法：** 要解释优化器如何产生硬件时，像这里一样单列程序表示链、规则／成本输入和输出产物；给中间表示命名，让读者区分“被处理的数据”与“处理它的阶段”。Patterns 与 CI 不是同一层对象，HLS 是转换环节。与 [F10 候选面积—性能散点](experimental-cost.md#isamore-f10)连读，前者回答候选从哪里来，后者回答评估中怎样取舍；流程本身不能证明性能优势。
+
+[返回工具缩略入口](design-browse.md#browse-software)

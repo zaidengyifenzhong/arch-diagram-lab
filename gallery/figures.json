@@ -5459,6 +5459,28 @@
       "attribution": "Gangqi Huang, Heiner Litz, and Yuanchao Xu. PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790203. Copyright 2026 held by the owner/author(s). Source: https://github.com/hlitz/hlitz.github.io/blob/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf. Version: 16-page author-hosted ASPLOS 2026 conference-layout PDF, Git commit 5cc00b78573fa90cf6e87abdd66969aadda36d8d, blob 0613485dc778d47325872ccf5c4749283fbc7060; publisher-byte identity not independently asserted. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from the exact 16-page author Git PDF and rasterized at 576 dpi; compute and CXL memory node boundaries, both directories, DRAM, in-memory-state and migrated-page labels, Reads input and all numbered arrows retained; caption and prose excluded; no redrawing or recoloring. No endorsement implied.",
       "alt_text": "PIPM F8：朴素一致性方案中，本地主机读取部分迁移页的目录绕行。",
       "source_note": "从 Reads 进入拥有页的主机本地目录（1）；§4.3.1（物理p6–7）说明本地缓存未找到最新数据时，仍须查询 CXL 设备目录（2）。其他主机缓存也未命中后，再按 in-memory bit 判断由 CXL 内存（3）还是本地 DRAM（4）供数；不能把 3、4 都写成每次必经的取数步骤。箭头画目录与供数的依赖路径，不是周期、实测时延或页迁移流量。图示是作者讨论的 naive solution，不是 PIPM 的最终一致性设计。右侧 Migrated pages 标签保留原样，数据最新位置须按正文的位状态判断，不能仅凭方框位置认定所有最新数据仍在 CXL 内存。"
+    },
+    {
+      "id": "asplos-2026-isamore-F4-bdcd2fd23cc6d75e",
+      "asset": "assets/asplos-2026-isamore-F4-bdcd2fd23cc6d75e.png",
+      "paper_id": "asplos-2026-isamore",
+      "paper_short": "ISAMORE · ASPLOS 2026 · 样本外补充",
+      "paper_title": "Finding Reusable Instructions via E-Graph Anti-Unification",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "指令定制工具的表示转换、阶段调度与产物",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1398,
+      "height": 654,
+      "source_url": "https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf",
+      "source_page_url": "https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=4",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from the exact 15-page author-repository PDF at 432 dpi; all program/representation inputs, RII phases, ruleset and cost-model paths, pattern and CI outputs retained; caption and adjacent Figure 3 excluded; no redrawing or recoloring.",
+      "attribution": "Youwei Xiao, Chenyun Yin, Yitian Sun, Yuyang Zou, Yun Liang. Finding Reusable Instructions via E-Graph Anti-Unification. ASPLOS 2026 Volume 2. DOI: https://doi.org/10.1145/3779212.3790162. Copyright 2026 held by owner/authors. Source: https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf. 15-page ASPLOS 2026 author-repository proceedings PDF, fixed commit 5f51b1d432a61d8be01eac0e29445881d80395e2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from the exact 15-page author-repository PDF at 432 dpi; all program/representation inputs, RII phases, ruleset and cost-model paths, pattern and CI outputs retained; caption and adjacent Figure 3 excluded; no redrawing or recoloring. No endorsement implied.",
+      "alt_text": "ISAMORE F4：从领域程序、DSL 与 e-graph 到阶段优化、模式及定制指令的工具流程。",
+      "source_note": "图中 Domain programs 经 LLVM、DSL 进入 E-graph；profile 与 PDK/HLS 为 Cost model 提供输入。RII 框内将 Scheduler、Ruleset 与 Phase 区分，右侧 Patterns 经 HLS 得到 CI 输出。§3（物理p4）说明离线规则生成、阶段式迭代识别、模型引导的选择与提取；这些是编译与指令定制工具的表示和产物流，不是处理器内的数据通路，也不能由回箭头推导迭代次数或耗时。"
     }
   ],
   "paper_objects": [
@@ -5716,6 +5738,11 @@
       "paper_id": "asplos-2026-pipm",
       "object_group": "缓存、地址转换与DRAM系统",
       "specific_object": "多主机CXL共享内存的部分与增量页迁移（样本外补充）"
+    },
+    {
+      "paper_id": "asplos-2026-isamore",
+      "object_group": "编译器、语言与中间表示",
+      "specific_object": "ISAMORE可复用定制指令识别工具（样本外补充）"
     }
   ],
   "reading_guides": [
@@ -7950,7 +7977,24 @@
           "url": "https://raw.githubusercontent.com/hlitz/hlitz.github.io/5cc00b78573fa90cf6e87abdd66969aadda36d8d/papers/pipm.pdf#page=6"
         }
       ]
+    },
+    {
+      "paper_id": "asplos-2026-isamore",
+      "primary_object": "编译器、语言与中间表示",
+      "specific_object": "ISAMORE可复用定制指令识别工具（样本外补充）",
+      "conditional_design_advice": "把表示转换、优化控制和硬件产物分开标注；工具流程不等于目标芯片连线。",
+      "this_paper_figure_sequence": "F4（物理p4）说明候选指令产生流程；F10（物理p10，实验轨）比较候选的面积与性能。",
+      "source_ambiguity_or_scope": "15页作者Git固定版本，样本外补充；非实验仅收F4，不改变固定100篇统计。",
+      "source_examples": [
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=4"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录51篇论文的246个非实验图示条目（244个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM 共12篇／63张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录52篇论文的247个非实验图示条目（245个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE 共13篇／64张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
