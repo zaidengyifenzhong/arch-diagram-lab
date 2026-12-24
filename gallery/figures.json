@@ -6229,6 +6229,28 @@
       "attribution": "Myoungjun Chun, Jaeyong Lee, Inhyuk Choi, Jisung Park, Myungsuk Kim, Jihong Kim. STRAW: A Stress-Aware WL-Based Read Reclaim Technique for High-Density NAND Flash-Based SSDs. Version: arXiv:2501.02517v1, 5 January 2025, 4-page preprint; formal journal edition not asserted. DOI: https://doi.org/10.48550/arXiv.2501.02517. Source: https://arxiv.org/pdf/2501.02517v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 7 cropped from exact arXiv v1 PDF at 432 dpi; labels, tables, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "STRAW F7：读请求更新计数，达到检查间隔后逐有效字线判断、复制、空块时擦除与重置。",
       "source_note": "左侧每次读增加块与目标字线计数；只有达到检查间隔才检查块中的有效字线，在重扰时复制该字线有效页。检查完且块已无有效页才擦除、重置相关计数。正文 §III-B 说明可能在下一间隔前超限也应迁移；图省略若干否分支，不能用箭头数推读延迟或断言每次读必做迁移。颜色区分流程节点，不是实测开销。"
+    },
+    {
+      "id": "arxiv-2022-optical-sensing-F1-b-1934a9c78409b861",
+      "asset": "assets/arxiv-2022-optical-sensing-F1-b-1934a9c78409b861.png",
+      "paper_id": "arxiv-2022-optical-sensing",
+      "paper_short": "Optical image sensing · arXiv v1 · 样本外补充",
+      "paper_title": "Image sensing with multilayer, nonlinear optical neural networks",
+      "figure_number": 1,
+      "figure_title": "图 1(b) 机制子区域（非整图）",
+      "figure_type": "光学线性层、非线性激活与光电转换边界",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 2808,
+      "height": 840,
+      "source_url": "https://arxiv.org/pdf/2207.14293v1",
+      "source_page_url": "https://arxiv.org/pdf/2207.14293v1#page=4",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Figure 1(b) subregion only, not the whole figure. Cropped from exact arXiv v1 PDF at 432 dpi; panel b label and entire explanatory architecture retained, panels a/c/d and main caption excluded; no redraw or recoloring.",
+      "attribution": "Tianyu Wang, Mandar M. Sohoni, Logan G. Wright, Martin M. Stein, Shi-Yuan Ma, Tatsuhiro Onodera, Maxwell Anderson, Peter L. McMahon. Image sensing with multilayer, nonlinear optical neural networks. Version: arXiv:2207.14293v1, 27 July 2022, 58-page preprint including supplement; paper PDF byline used, formal journal edition not asserted. DOI: https://doi.org/10.48550/arXiv.2207.14293. Source: https://arxiv.org/pdf/2207.14293v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Figure 1(b) subregion only, not the whole figure. Cropped from exact arXiv v1 PDF at 432 dpi; panel b label and entire explanatory architecture retained, panels a/c/d and main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Optical image sensing F1(b) 子区域：1600 个输入神经元、36 个隐藏神经元、光学非线性、4 个或更少输出神经元及数字后端。",
+      "source_note": "F1(b) 为光学编码器及数字后端的机制示意；以 40×40 等效输入、6×6 隐藏模式、2×2 或更少输出为例，按 W₁x、σ(W₁x)、W₂σ(W₁x)、数字后端函数展示层间变换。Measure and digitize 明示光电接口；图中网格是逻辑空间模式数，不是芯片实际执行单元阵列。原图 F1(d) 含输入输出曲线，未收录；仅保留 b 面板，不称为整图。F4 模拟使用 100×100 输入，与 F1(b) 的 40×40 算例不能混算。"
     }
   ],
   "paper_objects": [
@@ -6566,6 +6588,11 @@
       "paper_id": "arxiv-2025-straw",
       "object_group": "文件、存储与缓存软件",
       "specific_object": "NAND 字线级读扰估计与 FTL read reclaim（样本外）"
+    },
+    {
+      "paper_id": "arxiv-2022-optical-sensing",
+      "object_group": "专用加速器与可重构/存内计算平台",
+      "specific_object": "多层非线性光学编码器与数字后端（样本外）"
     }
   ],
   "reading_guides": [
@@ -9205,7 +9232,24 @@
           "url": "https://arxiv.org/pdf/2501.02517v1#page=3"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2022-optical-sensing",
+      "primary_object": "专用加速器与可重构/存内计算平台",
+      "specific_object": "多层非线性光学编码器与数字后端（样本外）",
+      "conditional_design_advice": "标记逻辑模型维度与光电转换边界，别用推理拓扑替代训练与实测流程。",
+      "this_paper_figure_sequence": "F1(b)（p4，非整图）光学编码与数字后端 → F4（p10，实验轨）模拟精度/像素预算；补充 Note 5 逐层训练文字",
+      "source_ambiguity_or_scope": "arXiv:2207.14293v1, 27 July 2022, 58-page preprint including supplement; paper PDF byline used, formal journal edition not asserted；F1 仅 b 面板；F4 是扩展类别模拟，非同一实测配置。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2207.14293v1#page=4"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录67篇论文的281个非实验图示条目（279个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW 共28篇／98张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录68篇论文的282个非实验图示条目（279个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing 共29篇／99条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

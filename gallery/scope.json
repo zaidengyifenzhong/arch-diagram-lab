@@ -281,7 +281,8 @@
     "arxiv-2025-sdr-rdma-F1-d4db0f0d7e947d0f",
     "arxiv-2025-sdr-rdma-F7-2ee1a250dc8438a1",
     "arxiv-2025-straw-F6-626cfb0e6c85ca1a",
-    "arxiv-2025-straw-F7-7abe8de6272737a8"
+    "arxiv-2025-straw-F7-7abe8de6272737a8",
+    "arxiv-2022-optical-sensing-F1-b-1934a9c78409b861"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -300,6 +301,14 @@
       "scope": "图 3 的 (a)–(c) 结构子区域（非整图）",
       "sha256": "6c82b627966367e05d8828cf038d910fd231a82ed8b82a9a7ff9ae03523a56a9",
       "whole_figure": false
+    },
+    {
+      "id": "arxiv-2022-optical-sensing-F1-b-1934a9c78409b861",
+      "paper_id": "arxiv-2022-optical-sensing",
+      "figure_number": 1,
+      "scope": "图 1(b) 机制子区域（非整图）",
+      "sha256": "1934a9c78409b861af653f232bf9255a40c31e6e9303d5a78a150a594e51e257",
+      "whole_figure": false
     }
   ],
   "held_mixed_whole_figures": [
@@ -312,10 +321,10 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 67,
-    "entries": 281,
+    "papers": 68,
+    "entries": 282,
     "original_figure_entries": 279,
-    "mechanism_subregions": 2
+    "mechanism_subregions": 3
   },
   "supplemental_papers": [
     {
@@ -582,6 +591,13 @@
       "figure_numbers": [
         6,
         7
+      ]
+    },
+    {
+      "paper_id": "arxiv-2022-optical-sensing",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1
       ]
     }
   ]

@@ -582,6 +582,8 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 
 **F4，物理 p10，arXiv:2207.14293v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#optical-sensing-f4) · [原文](https://arxiv.org/pdf/2207.14293v1#page=10)。
 
+[对读 F1(b) 前向模型拓扑（机制子区域）](design-systems.md#optical-sensing-bottleneck)。
+
 **先看图：** 上轴越向右像素数越大，下轴倍率却越小；它们是两种独立变量吗？五层光学编码器的结果是不是已经测到实体装置？
 
 <details><summary>读法与证据边界</summary>

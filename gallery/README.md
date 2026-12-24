@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**67篇 / 281个非实验图示条目（279个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**68篇 / 282个非实验图示条目（279个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -381,3 +381,8 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 文件、存储与缓存软件 · NAND 字线级读扰估计与 FTL read reclaim（样本外） · 2张
 
 [![STRAW F6：REC 计数表、相邻/非相邻读取数计算、RPT 参数表与阈值判断。](assets/arxiv-2025-straw-F6-626cfb0e6c85ca1a.png)](papers/arxiv-2025-straw.md)
+
+## [Optical image sensing · arXiv v1 · 样本外补充](papers/arxiv-2022-optical-sensing.md)
+专用加速器与可重构/存内计算平台 · 多层非线性光学编码器与数字后端（样本外） · 1个机制子区域（F1(b)，非整图）
+
+[![Optical image sensing F1(b) 子区域：1600 个输入神经元、36 个隐藏神经元、光学非线性、4 个或更少输出神经元及数字后端。](assets/arxiv-2022-optical-sensing-F1-b-1934a9c78409b861.png)](papers/arxiv-2022-optical-sensing.md)

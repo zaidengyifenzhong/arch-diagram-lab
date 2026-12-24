@@ -845,3 +845,26 @@ Sender 将同一 message 的 packet 按 Round Robin 分布至多个内部 transp
 </details>
 
 [返回协议与状态缩略入口](design-browse.md#browse-state)
+
+<a id="optical-sensing-bottleneck"></a>
+## 71. Optical image sensing：光学模型拓扑和逐层训练流程为什么不是一张图？
+
+**先看图：** 6×6 网格是光学模式数还是已证实的物理核心数量？Measure and digitize 之后是否仍属于光学计算？
+
+### F1(b) · 光学线性层、非线性激活与光电转换边界（机制子区域，非整图）
+
+[![Optical image sensing F1(b) 子区域：1600 个输入神经元、36 个隐藏神经元、光学非线性、4 个或更少输出神经元及数字后端。](../gallery/assets/arxiv-2022-optical-sensing-F1-b-1934a9c78409b861.png)](../gallery/papers/arxiv-2022-optical-sensing.md#f1)
+
+*样本外原图子区域 · arXiv:2207.14293v1，物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2022-optical-sensing.md#f1) · [原文整图](https://arxiv.org/pdf/2207.14293v1#page=4)。排除含曲线的 (d)，不宣称此图为完整 F1。*
+
+<details><summary>答案与可复用画法</summary>
+
+F1(b) 为光学编码器及数字后端的机制示意；以 40×40 等效输入、6×6 隐藏模式、2×2 或更少输出为例，按 W₁x、σ(W₁x)、W₂σ(W₁x)、数字后端函数展示层间变换。Measure and digitize 明示光电接口；图中网格是逻辑空间模式数，不是芯片实际执行单元阵列。原图 F1(d) 含输入输出曲线，未收录；仅保留 b 面板，不称为整图。F4 模拟使用 100×100 输入，与 F1(b) 的 40×40 算例不能混算。
+
+正文与 Supplementary Note 5 另描述训练：先在数字模拟中联合训练、写入第一光学层；采集该层经过图像增强器后的真实非线性激活，重新训练第二层和数字后端；写入第二层并采集整个编码器输出，再微调数字后端。图示是前向数据通路，不表示这些反复训练与测量步骤，也不代表所有权重在器件中在线反向传播。
+
+**画法：** 用逻辑层的张量尺寸、数学映射和数模边界说明推理；如研究贡献是物理感知训练，另以流程图标清模拟优化、写入参数、真实测量及再次训练。对照 [F4 资源预算与模拟精度](experimental-cost.md#optical-sensing-f4)，不能把模型预测当真机量测。
+
+</details>
+
+[返回数据流缩略入口](design-browse.md#browse-flow)

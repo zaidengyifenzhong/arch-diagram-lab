@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录67篇论文的281个非实验图示条目（279个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW 共28篇／98张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录68篇论文的282个非实验图示条目（279个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing 共29篇／99条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -7376,6 +7376,42 @@
       ],
       "dpi": 432,
       "review_note": "Complete F7, physical p3; exact arXiv v1 explicitly CC BY 4.0; caption and §III-B inspected; no separate third-party figure attribution or exception found. Explanatory mechanism, not empirical results."
+    },
+    {
+      "id": "arxiv-2022-optical-sensing-F1-b-1934a9c78409b861",
+      "asset": "assets/arxiv-2022-optical-sensing-F1-b-1934a9c78409b861.png",
+      "paper_id": "arxiv-2022-optical-sensing",
+      "paper_short": "Optical image sensing · arXiv v1 · 样本外补充",
+      "paper_title": "Image sensing with multilayer, nonlinear optical neural networks",
+      "figure_number": 1,
+      "figure_title": "图 1(b) 机制子区域（非整图）",
+      "figure_type": "光学线性层、非线性激活与光电转换边界",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 2808,
+      "height": 840,
+      "source_url": "https://arxiv.org/pdf/2207.14293v1",
+      "source_page_url": "https://arxiv.org/pdf/2207.14293v1#page=4",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Figure 1(b) subregion only, not the whole figure. Cropped from exact arXiv v1 PDF at 432 dpi; panel b label and entire explanatory architecture retained, panels a/c/d and main caption excluded; no redraw or recoloring.",
+      "attribution": "Tianyu Wang, Mandar M. Sohoni, Logan G. Wright, Martin M. Stein, Shi-Yuan Ma, Tatsuhiro Onodera, Maxwell Anderson, Peter L. McMahon. Image sensing with multilayer, nonlinear optical neural networks. Version: arXiv:2207.14293v1, 27 July 2022, 58-page preprint including supplement; paper PDF byline used, formal journal edition not asserted. DOI: https://doi.org/10.48550/arXiv.2207.14293. Source: https://arxiv.org/pdf/2207.14293v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Figure 1(b) subregion only, not the whole figure. Cropped from exact arXiv v1 PDF at 432 dpi; panel b label and entire explanatory architecture retained, panels a/c/d and main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Optical image sensing F1(b) 子区域：1600 个输入神经元、36 个隐藏神经元、光学非线性、4 个或更少输出神经元及数字后端。",
+      "source_note": "F1(b) 为光学编码器及数字后端的机制示意；以 40×40 等效输入、6×6 隐藏模式、2×2 或更少输出为例，按 W₁x、σ(W₁x)、W₂σ(W₁x)、数字后端函数展示层间变换。Measure and digitize 明示光电接口；图中网格是逻辑空间模式数，不是芯片实际执行单元阵列。原图 F1(d) 含输入输出曲线，未收录；仅保留 b 面板，不称为整图。F4 模拟使用 100×100 输入，与 F1(b) 的 40×40 算例不能混算。",
+      "sha256": "1934a9c78409b861af653f232bf9255a40c31e6e9303d5a78a150a594e51e257",
+      "source_pdf_sha256": "c1df595c401cd457fa88b64eb72e8054eada4c3a33666e1e39c98c08f77baf4e",
+      "license_evidence_url": "https://arxiv.org/abs/2207.14293v1",
+      "size_bytes": 1050382,
+      "git_blob_sha": "1bcc273cb8213a2831d9a3aed2b887f4f6908f40",
+      "source_version": "arXiv:2207.14293v1, 27 July 2022, 58-page preprint including supplement; paper PDF byline used, formal journal edition not asserted",
+      "crop_box_pdf_points": [
+        72,
+        204,
+        540,
+        344
+      ],
+      "dpi": 432,
+      "review_note": "Panel b only, physical p4; exact arXiv v1 CC BY 4.0; F1 caption and main text inspected, no separate third-party figure attribution or exception found. Excludes mixed inset in d; not whole figure."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."
