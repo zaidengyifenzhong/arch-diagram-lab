@@ -26,3 +26,44 @@
 
 </details>
 
+<a id="opencxd-f3"></a>
+## 原图卡：设备实测波动和静态模拟时延，如何画在一起？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![OpenCXD F3：两种 NAND 在 iodepth=1 的时延序列与模拟参考](../experimental/assets/mascots-2025-opencxd-F3.png)](../experimental/assets/mascots-2025-opencxd-F3.png)
+
+**F3，物理 p3，arXiv:2508.11477v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#opencxd-f3) · [原图](https://arxiv.org/pdf/2508.11477v1#page=3) · [实验设置、Table II，p4](https://arxiv.org/pdf/2508.11477v1#page=4)。
+
+**先看图：** (a) 两条接近水平的虚线代表什么？为何 (b) 中没有虚线？纵轴中间的断开标记会影响我们如何比较读与写吗？
+
+<details><summary>展开读法与证据边界</summary>
+
+- 纵轴是 NAND transfer time（µs）；横轴是观测点序号（# of points），不是经过的秒数。(a) SK Hynix、(b) Toshiba 两种 NAND。灰色与紫色为 OpenSSD 实测的读 tR、编程 tProg，红色、绿色虚线为 SimpleSSD 模拟的对应值。
+- §III-B 指定 iodepth=1，实物使用 fio 随机读、随机写，I/O 单位匹配 16 KiB NAND page。计时窗从 SSD firmware 发出 NAND 请求到收到 NAND 控制器完成确认；不含完整应用或 CXL.mem 往返。SimpleSSD 使用 NAND (a) 的参数及其内置请求生成器，故 (b) 未画模拟参照，不是零时延或模拟失败。
+- 两面板 y 轴均有断轴，刻度并不共享；应依据标注而非像素距离比较读写时延。(b) 约第 8000 点附近的台阶展示短暂 Program 时延波动；单凭图不能判定实际经过多少时间或物理原因。两种平台不是同一批逐请求对齐的输入，不能逐点相减得预测误差 CDF。
+
+**数据 → 画法：** 观察设备行为是否波动以及参数化模型是否遗漏波动，用观测序列对比，标明序号或时间、测量边界、基准平台和操作；断轴必须可见。进一步检查更高并发见 [F4](#opencxd-f4)，阈值比例看 [F6 CDF](experimental-sensitivity.md#opencxd-f6)。F6 有自己的读写与并发设置，不能宣称从 F3 图像直接生成其全部分布。
+
+</details>
+
+<a id="opencxd-f4"></a>
+## 原图卡：同样的设备，提高并发后为什么不只比较平均时延？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![OpenCXD F4：两种 NAND 在 iodepth=8 的时延局部序列](../experimental/assets/mascots-2025-opencxd-F4.png)](../experimental/assets/mascots-2025-opencxd-F4.png)
+
+**F4，物理 p4，arXiv:2508.11477v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#opencxd-f4) · [原图、图注、§III-B 与 Table II](https://arxiv.org/pdf/2508.11477v1#page=4)。
+
+**先看图：** F4 的 6000–7000 序号是否就是 F3 的同一段数据？与模拟虚线相比，实际延迟的波动幅度透露了什么？
+
+<details><summary>展开读法与证据边界</summary>
+
+- F4 使用 iodepth=8，图注明确仅展示观测序号 6000–7000；这不是 [F3](#opencxd-f3)（iodepth=1）的放大图，而是另一并发设置下的局部数据。两种 NAND 均有实测曲线，只有 NAND (a) 有 SimpleSSD 模拟红／绿虚线。横轴不是时间，不能直接算每秒请求率。
+- 真实设备的 tR/tProg 随请求波动，模拟曲线则接近其设定值；Table II 单独报告标准差（µs），例如 NAND (a) 的 tR 从深度 1 的 1.1 增至深度 8 的 974.16，SimpleSSD 对应为 0 与 11.1。图上波动的存在与正文统计一致，但表中标准差不应从这一千点窗口的线条高度倒推。
+- 作者将模型偏差与 NAND 控制器及 firmware 开销联系起来；图本身不是逐请求校准实验，也不能单独归因某一个固件阶段。两实验不同深度、不同观测集合，不求逐点误差或测量真实 CXL 链路。对两种 NAND 的任意阈值比较可看 [F6](experimental-sensitivity.md#opencxd-f6)，其他负载的频数分布看 [F11](experimental-sensitivity.md#opencxd-f11)。
+
+**数据 → 画法：** 用同指标的两组并发设置比较动态波动时，分别图示、写清并发深度、局部范围和源数据计时边界；可在相旁增加标准差表或分布图，而不把均值、区间频数和序列混为一谈。若要验证逐请求预测误差，需要明确匹配相同输入和事件，不能只叠加两条独立序列。
+
+</details>

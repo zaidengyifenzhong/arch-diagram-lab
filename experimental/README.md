@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 16 篇、95 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 16 篇、97 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1198,3 +1198,25 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 署名：Junhao Hu、Jiang Xu、Zhixia Liu、Yulong He、Yuetao Chen、Hao Xu、Jiang Liu、Jie Meng、Baoquan Zhang、Shining Wan、Gengyuan Dan、Zhiyu Dong、Zhihao Ren、Changhong Liu、Tao Xie、Dayun Lin、Qin Zhang、Yue Yu、Hao Feng、Xusheng Chen、Yizhou Shan。*DeepServe: Serverless Large Language Model Serving at Scale*，USENIX ATC 2025；样本外补充。沿用 [F6 的精确来源与文件哈希](#deepserve-f6)：16 页 [arXiv:2501.14417v3](https://arxiv.org/abs/2501.14417v3)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。核对 F4 图内、图注、§4.5，未发现本图第三方署名或许可例外；无作者背书含义。
 
 修改：432 dpi 完整裁切四个面板，保留原图轴、图例和标题；排除图注、正文和相邻 F5。不改色、不重绘；保留图例与图注对第二种 prefill 配置的记载差异。裁框、尺寸与 PNG 哈希见[清单](figures.json)。PDF 不分发，未运行论文实验。
+
+<a id="opencxd-f3"></a>
+## OpenCXD F3：低并发 NAND 读写时延的观测序列
+
+[原文物理 p3](https://arxiv.org/pdf/2508.11477v1#page=3) · [读图与观测边界](../docs/experimental-time.md#opencxd-f3)
+
+![OpenCXD F3：iodepth=1；两种 NAND 的读写时延与模拟参考](assets/mascots-2025-opencxd-F3.png)
+
+署名：Hyunsun Chung、Junhyeok Park、Taewan Noh、Seonghoon Ahn、Kihwan Kim、Ming Zhao、Youngjae Kim。*OpenCXD: An Open Real-Device-Guided Hybrid Evaluation Framework for CXL-SSDs*，MASCOTS 2025，DOI 10.1109/mascots67699.2025.11283378。样本外补充；沿用 [F6 的精确来源与文件哈希](#opencxd-f6)：8 页 [arXiv:2508.11477v1](https://arxiv.org/abs/2508.11477v1)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。核对 F3/F4 图内、图注及 §III-B；OpenSSD 与 SimpleSSD 是比较平台，未发现两图第三方署名或许可例外，无作者背书含义。
+
+修改：432 dpi 裁切，保留完整两面板、断轴标记、共享图例及各自刻度；排除图注、正文和相邻图，不重绘、不改色；裁框、尺寸及 PNG 哈希见[清单](figures.json)。PDF 不分发，未运行论文实验。
+
+<a id="opencxd-f4"></a>
+## OpenCXD F4：高并发 NAND 读写时延的局部观测序列
+
+[原文物理 p4](https://arxiv.org/pdf/2508.11477v1#page=4) · [读图与观测边界](../docs/experimental-time.md#opencxd-f4)
+
+![OpenCXD F4：iodepth=8；两种 NAND 在点序号6000–7000的时延](assets/mascots-2025-opencxd-F4.png)
+
+署名：Hyunsun Chung、Junhyeok Park、Taewan Noh、Seonghoon Ahn、Kihwan Kim、Ming Zhao、Youngjae Kim。*OpenCXD: An Open Real-Device-Guided Hybrid Evaluation Framework for CXL-SSDs*，MASCOTS 2025，DOI 10.1109/mascots67699.2025.11283378。样本外补充；沿用 [F6 的精确来源与文件哈希](#opencxd-f6)：8 页 [arXiv:2508.11477v1](https://arxiv.org/abs/2508.11477v1)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。核对 F3/F4 图内、图注及 §III-B；OpenSSD 与 SimpleSSD 是比较平台，未发现两图第三方署名或许可例外，无作者背书含义。
+
+修改：432 dpi 裁切，保留完整两面板、共享图例和原始局部范围；排除图注、正文和相邻图，不重绘、不改色；裁框、尺寸及 PNG 哈希见[清单](figures.json)。PDF 不分发，未运行论文实验。

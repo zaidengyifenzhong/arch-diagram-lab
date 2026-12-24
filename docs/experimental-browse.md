@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **95 张实验原图（16 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **97 张实验原图（16 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -21,11 +21,12 @@
 <a id="运行期间何时出现变化"></a><!-- legacy heading -->
 ### 运行期间何时出现变化？
 
-横轴确实为周期的全程与局部视图；不等于宿主秒数，也不是参数扫描。
+LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部窗口、不同并发设置和经过时间不能混同。
 
 | 原图与读法 | 比较边界 |
 |---|---|
 | **整段运行中，抽样区域在哪里？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F3.png" alt="LoopPoint F3：完整运行 IPC 周期序列与选中区域放大，保留 PC/count 边界" width="260">](../experimental/assets/taco-2026-looppoint-F3.png)<br>[读法](experimental-time.md#looppoint-f3) · [署名](../experimental/README.md#looppoint-f3) | 全程与放大图的横轴尺度不同；局部形状不证明整体预测准确。 |
+| **实测波动与静态模拟参照有何差异？**<br>[<img src="../experimental/assets/mascots-2025-opencxd-F3.png" alt="OpenCXD F3：iodepth=1的观测序列与模拟参考，包含断轴" width="260">](../experimental/assets/mascots-2025-opencxd-F3.png)<br>[读法](experimental-time.md#opencxd-f3) · [署名](../experimental/README.md#opencxd-f3) | **提高并发后，局部序列还平稳吗？**<br>[<img src="../experimental/assets/mascots-2025-opencxd-F4.png" alt="OpenCXD F4：iodepth=8的独立观测序列局部范围" width="260">](../experimental/assets/mascots-2025-opencxd-F4.png)<br>[读法](experimental-time.md#opencxd-f4) · [署名](../experimental/README.md#opencxd-f4) |
 
 [返回图册分组](#browse-experiments) · [按已有数据选图](experimental-selection.md#choose-by-data)
 

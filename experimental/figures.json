@@ -1806,6 +1806,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact arXiv v3 CC BY 4.0; page 7 four complete plots and caption; §4.5 page 6. Mean versus P90 TTFT and TPOT against separate prefill and decode achieved throughput. Caption says 2P1D but orange legend says 3P1D; preserve discrepancy without correcting allocation. RPS swept 0.2–1.2, 34B TP4, internal trace. No third-party figure credit identified, no claim of measured per-request CDF or reproduced experiment."
+    },
+    {
+      "id": "mascots-2025-opencxd-f3",
+      "source_id": "mascots-2025-opencxd",
+      "figure": "F3",
+      "physical_page": 3,
+      "asset": "assets/mascots-2025-opencxd-F3.png",
+      "sha256": "0de84e344a7f8f3a1655b98b51984ff82ac608b1e88d0e7af816ed1aed6392b9",
+      "width": 1386,
+      "height": 1116,
+      "crop_box_pdf_points": [
+        322,
+        494,
+        553,
+        680
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact arXiv v1 PDF and CC BY verified; p3–4 F3/F4, §III-B p4 and Table II; figures depict authors’ own measurement and simulation, no third-party figure-specific credit. One outstanding I/O; two broken-y-axis panels, OpenSSD real results on both and SimpleSSD only on NAND (a), point index not elapsed time. No synchronized same-request pairing claimed. Complete crop; no experiment run."
+    },
+    {
+      "id": "mascots-2025-opencxd-f4",
+      "source_id": "mascots-2025-opencxd",
+      "figure": "F4",
+      "physical_page": 4,
+      "asset": "assets/mascots-2025-opencxd-F4.png",
+      "sha256": "f9d70c3fc95d75072ea4a926ba4d4dad8576e9d2af19ff46195537856cf6c94c",
+      "width": 1392,
+      "height": 1116,
+      "crop_box_pdf_points": [
+        58,
+        62,
+        290,
+        248
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact arXiv v1 PDF and CC BY verified; p3–4 F3/F4, §III-B p4 and Table II; figures depict authors’ own measurement and simulation, no third-party figure-specific credit. Eight outstanding I/O requests; two full panels, indices 6000–7000 only, SimpleSSD only on NAND (a). Separate run from F3, not a zoom of F3. This shows variance gap, not paired request prediction errors. Complete crop; no experiment run."
     }
   ],
   "sources": {

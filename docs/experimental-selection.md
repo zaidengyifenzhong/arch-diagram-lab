@@ -20,6 +20,7 @@
 | 各组基线不同：只看相对值，还是也要绝对成本？ | 要比较组成与相对得失，可用共用基线分母的堆叠，但不称 100% 占比；绝对成本也重要时，加总量标注。两例只对照画法，不跨论文比较性能 | [PIPM F4：时间组成，未给绝对秒数](experimental-components.md#pipm-f4) ↔ [Assassyn F11：相对代码量＋绝对行数](experimental-cost.md#assassyn-f11) |
 | 同一输入下的目标函数与拟合输出 | 叠加曲线查看局部偏离，保留各面板输出刻度；不是累计比例 | [ReDON F4：非线性表达能力](experimental-validation.md#redon-f4) |
 | 同一应用运行中随周期变化的 IPC | 如何同时看到全程与局部？用时间序列＋范围明确的放大图，保留不同刻度 | [LoopPoint F3：全程与选中区域](experimental-time.md#looppoint-f3) |
+| 实物设备与参数化模拟的观测序列，改变 I/O 并发 | 分面注明实测／模拟、观测点序号、断轴和并发深度；局部范围不代表完整分布，也不能从独立序列逐点求预测误差 | [OpenCXD F3](experimental-time.md#opencxd-f3) ↔ [F4](experimental-time.md#opencxd-f4) |
 | 对照没有完整结果 | OOM 保留项目位置并标原因；未完成测试的折线止于最后观测点，不补零或插值；仅完成部分阶段的数值保留范围标注，不参加完整任务排名 | [Fused3S F8(a/c)：OOM](experimental-components.md#fused3s-f8) · [XTRA F9 SmallBank：活锁后无结果](experimental-sensitivity.md#xtra-f9) · [Fix F8(b)：map-only，缺少分解另说](experimental-components.md#fix-f8) |
 | 每次访问常命中，整笔事务也无需等待吗？ | 分开逐键命中、事务全部远程访问命中与停顿时间占比，百分比不能相加；用不同图例和轴标出统计对象 | [XTRA F2：同一 Tigon 实验的三种百分比](experimental-components.md#xtra-f2) |
 | 命中事件与等待周期是否讲同一件事 | 分开计数与时间分母，不把基线归一化损失当自身占比 | [PIPM F11 命中率](experimental-components.md#pipm-f11) ↔ [F12 停顿周期](experimental-components.md#pipm-f12) |

@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **95 张实验原图（16 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **97 张实验原图（16 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -18,7 +18,7 @@
 
 - [全部缩略图](experimental-browse.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
-- [时间序列](experimental-time.md)：1 张完整原图。
+- [时间序列](experimental-time.md)：3 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：10 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：38 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：23 张完整原图。
@@ -112,6 +112,12 @@
 
 <a id="原图卡放大后像完整运行就足以代表它吗"></a>
 [原图卡放大后像完整运行就足以代表它吗](experimental-time.md#原图卡放大后像完整运行就足以代表它吗)
+
+<a id="opencxd-f3"></a>
+[opencxd-f3](experimental-time.md#opencxd-f3)
+
+<a id="opencxd-f4"></a>
+[opencxd-f4](experimental-time.md#opencxd-f4)
 
 <a id="looppoint-f5"></a>
 [looppoint-f5](experimental-validation.md#looppoint-f5)
