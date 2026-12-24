@@ -411,3 +411,43 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 **数据 → 画法：** 分组柱配合实测点和容量参考线，缺失/失败以独立形状标记；偏斜前后保留匹配参照和额外占用的单位，不能以缺失作零或用不同完成分母直接排名。 对读 [F2/F4 单 GPU 与分布式时间重建](design-specialized.md#itersim-single-gpu-boundary) · [F8](experimental-validation.md#itersim-f8)。
 
 </details>
+
+
+<a id="itersim-f1"></a>
+## 原图卡：微小的重叠收益，为什么要同时展示实测与预测？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![IterSim F1：DP overlap 与 EP overlap 的实测步时收益以及三个模拟器的预测，红叉表示不支持。](../experimental/assets/arxiv-2026-itersim-F1.png)](../experimental/assets/arxiv-2026-itersim-F1.png)
+
+**F1，物理 p3，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#itersim-f1) · [原文](https://arxiv.org/pdf/2612.21875v1#page=3)。
+
+**先看图：** 哪两组保持 W=64？红叉是否表示零收益？
+
+<details><summary>读法与证据边界</summary>
+
+图中两组 DP overlap 均为 W=64 的 NSA-27B，EP 从8变16，真实收益从1.46%降为0.15%；图中红框标9.5×下降，不能用仅两位小数的柱顶反推精确倍率。IterSim 在两组分别预测2.03%和1.07%。右边四组是 DeepEP 的 EP overlap，配置和收益分母要各自匹配开/关，不能将 DP 与 EP 柱相加当作联合收益。红叉是不支持，不是零收益。§4.3、§8.4 把跨节点 RDMA/DP 共享 NIC 与局部争用作为解释；单凭这几组柱不能证明唯一因果机制。§8.6 将 EP16 的实测 +0.15% 标为低于噪声、不可区分，图上正数不意味着已认证的加速。
+
+**数据 → 画法：** 同一配置的重叠开/关配对收益用分组柱，保留零线、明确基线和收益单位；小收益需要额外的不确定性证据，未支持不画作零。 对读 [F8 成对误差与方向](experimental-validation.md#itersim-f8) · [F2/F4 一 GPU 与时间重建](design-specialized.md#itersim-single-gpu-boundary)。
+
+</details>
+
+
+<a id="itersim-f10"></a>
+## 原图卡：跨框架与硬件的模型验证，如何避免把不同层次的时间混为一谈？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![IterSim F10：MegaKernels kernel latency、TorchTitan step time、8 A100 PCIe step time 的实测与一 GPU 预测分面。](../experimental/assets/arxiv-2026-itersim-F10.png)](../experimental/assets/arxiv-2026-itersim-F10.png)
+
+**F10，物理 p11，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#itersim-f10) · [原文](https://arxiv.org/pdf/2612.21875v1#page=11)。
+
+**先看图：** 三个纵轴的指标与单位相同吗？右上红色−21.5%是蓝柱的预测误差吗？
+
+<details><summary>读法与证据边界</summary>
+
+§8.5：左面板是 Hopper MegaKernels 六族（33个案例、8–16 H200）kernel latency 的 ms；中间为 TorchTitan 0.2.1 MoE 迭代 ms，蓝框 Peak HBM MAPE 0.07% 是另一指标；右面板为无 NVLink 的8 A100 PCIe 迭代秒。每组灰/蓝柱为真实集群与一物理 GPU 预测，蓝色百分数是预测误差（正负按原图保留；左面板保留无符号标注）。右图红色 −21.5% 是实测开启 DP overlap 的变化量，不是模型误差。正文给出端口仲裁预测 −20.5%、无仲裁预测 +3.1%，后者不是右面板 27B Off 柱上同为 +3.1% 的步时误差。左图8.4%残差对应16卡两跳 GIN 偏斜条件，是总体96.2%准确度下的一个例外，正文归因未建模的多 QP RNIC doorbell 合并。不能凭三个面板的均值断言任意模型、硬件与 kernel 的泛化。
+
+**数据 → 画法：** 同一面板按配置将预测与真实配对，不同层次和单位用独立纵轴与清晰标题；误差符号与实际方案收益分别标注，不把 MAPE 当作速度提升。 对读 [F8 成对误差与方向](experimental-validation.md#itersim-f8) · [F2/F4 一 GPU 与时间重建](design-specialized.md#itersim-single-gpu-boundary)。
+
+</details>

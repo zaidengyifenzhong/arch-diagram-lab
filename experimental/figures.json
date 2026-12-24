@@ -3155,6 +3155,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Fixed 12h search; 7.24x time/155.6x GPU-hours at 1.50x target, not total; 214.8/8.15≈26.4 total. Phantora 5.73s simulated vs own 7.55s baseline, real OOM. One final blind validation per winner; step median not search runtime."
+    },
+    {
+      "id": "arxiv-2026-itersim-f1",
+      "source_id": "arxiv-2026-itersim",
+      "figure": "F1",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-itersim-F1.png",
+      "sha256": "b47d79978d02a8dc46d9024503c12beab1d617b50c75e6aee23a6c1fa951aacc",
+      "width": 1452,
+      "height": 708,
+      "crop_box_pdf_points": [
+        53,
+        73,
+        295,
+        191
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Motivation: paired configuration gains, 64-GPU EP8 vs EP16 real 1.46%/0.15%; annotation 9.5x from paper, rounded bars cannot establish exact ratio. Unsup is not zero. Sub-noise gain not certified by gate (§8.6)."
+    },
+    {
+      "id": "arxiv-2026-itersim-f10",
+      "source_id": "arxiv-2026-itersim",
+      "figure": "F10",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-itersim-F10.png",
+      "sha256": "3dddb96625fe10998abbf3d247341d33bc6ac11d7c4e4f1b11b0acdb64e5d6c3",
+      "width": 3042,
+      "height": 738,
+      "crop_box_pdf_points": [
+        53,
+        226,
+        560,
+        349
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Three distinct metrics: MegaKernels kernel latency (ms), TorchTitan iteration (ms), A100 PCIe iteration (s). Six families, 33 cases; 8.4% residual under 16-GPU two-hop skew. Percent annotations are prediction errors; PCIe -21.5% real overlap effect is not error. Section 8.5 says prediction -20.5% with arbiter and +3.1% unarbitrated; not the +3.1% per-bar step error. HBM 0.07% separate metric."
     }
   ],
   "sources": {
@@ -3871,8 +3909,8 @@
       "url": "https://arxiv.org/pdf/2612.21875v1",
       "bytes": 610345,
       "sha256": "e1756222c21545203ee05fb5970ca75a2c0eaa8ce062d7b2b5907560ddeb0c3d",
-      "license_evidence": "Exact version https://arxiv.org/abs/2612.21875v1 explicitly links CC BY 4.0; F3/F5/F6/F7/F8/F9/F11, captions, §§4.2, 8.1–8.6 and 9 and Table 2 inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F3/F5/F6/F7/F8/F9/F11 individually cropped at 432 dpi; axes, break marks, labels, annotation and legend preserved; captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2612.21875v1 explicitly links CC BY 4.0; F1/F3/F5/F6/F7/F8/F9/F10/F11, captions, §§4.2, 8.1–8.6 and 9 and Table 2 inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F1/F3/F5/F6/F7/F8/F9/F10/F11 individually cropped at 432 dpi; axes, break marks, labels, annotation and legend preserved; captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

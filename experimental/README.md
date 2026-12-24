@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 36 篇、166 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 36 篇、168 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -2132,3 +2132,31 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F5 图内、图注及对应正文未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F5 以 432 dpi 裁切栅格化，保留原图坐标、分图标签、数字与图例；排除总图注与正文，不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="itersim-f1"></a>
+## IterSim F1：微小的重叠收益，为什么要同时展示实测与预测？
+
+[原文物理 p3](https://arxiv.org/pdf/2612.21875v1#page=3) · [读图与统计边界](../docs/experimental-validation.md#itersim-f1)
+
+![IterSim F1：DP overlap 与 EP overlap 的实测步时收益以及三个模拟器的预测，红叉表示不支持。](assets/arxiv-2026-itersim-F1.png)
+
+署名：Yanru Li、Ting Sun、Xiaojie Huang、Zeyu Li、Junfeng Lin、Zongle Huang、Xingyi Li、Zhehao Lin、Guangrong He、ChonLam Lao、Mingyu Gao。*IterSim: Rethinking Training Simulation in the Agent Era*。[arXiv DOI 10.48550/arXiv.2612.21875](https://doi.org/10.48550/arXiv.2612.21875)。样本外补充；17 页 [arXiv:2612.21875v1](https://arxiv.org/abs/2612.21875v1)，2026-12-14 预印本。源文件 610,345 字节，SHA-256 `e1756222c21545203ee05fb5970ca75a2c0eaa8ce062d7b2b5907560ddeb0c3d`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F1 图内、图注与对应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F1 以 432 dpi 裁切栅格化，保留图形、坐标、标签、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="itersim-f10"></a>
+## IterSim F10：跨框架与硬件的模型验证，如何避免把不同层次的时间混为一谈？
+
+[原文物理 p11](https://arxiv.org/pdf/2612.21875v1#page=11) · [读图与统计边界](../docs/experimental-validation.md#itersim-f10)
+
+![IterSim F10：MegaKernels kernel latency、TorchTitan step time、8 A100 PCIe step time 的实测与一 GPU 预测分面。](assets/arxiv-2026-itersim-F10.png)
+
+署名：Yanru Li、Ting Sun、Xiaojie Huang、Zeyu Li、Junfeng Lin、Zongle Huang、Xingyi Li、Zhehao Lin、Guangrong He、ChonLam Lao、Mingyu Gao。*IterSim: Rethinking Training Simulation in the Agent Era*。[arXiv DOI 10.48550/arXiv.2612.21875](https://doi.org/10.48550/arXiv.2612.21875)。样本外补充；17 页 [arXiv:2612.21875v1](https://arxiv.org/abs/2612.21875v1)，2026-12-14 预印本。源文件 610,345 字节，SHA-256 `e1756222c21545203ee05fb5970ca75a2c0eaa8ce062d7b2b5907560ddeb0c3d`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10 图内、图注与对应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F10 以 432 dpi 裁切栅格化，保留图形、坐标、标签、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

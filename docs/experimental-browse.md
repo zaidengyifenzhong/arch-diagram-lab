@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **166 张实验原图（36 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **168 张实验原图（36 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -48,6 +48,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **微小的重叠收益，为什么要同时展示实测与预测？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F1.png" alt="IterSim F1：DP overlap 与 EP overlap 的实测步时收益以及三个模拟器的预测，红叉表示不支持。" width="260">](../experimental/assets/arxiv-2026-itersim-F1.png)<br>[读法](experimental-validation.md#itersim-f1) · [署名](../experimental/README.md#itersim-f1) | 同一配置的重叠开/关配对收益用分组柱，保留零线、明确基线和收益单位；小收益需要额外的不确定性证据，未支持不画作零。 |
+| **跨框架与硬件的模型验证，如何避免把不同层次的时间混为一谈？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F10.png" alt="IterSim F10：MegaKernels kernel latency、TorchTitan step time、8 A100 PCIe step time 的实测与一 GPU 预测分面。" width="260">](../experimental/assets/arxiv-2026-itersim-F10.png)<br>[读法](experimental-validation.md#itersim-f10) · [署名](../experimental/README.md#itersim-f10) | 同一面板按配置将预测与真实配对，不同层次和单位用独立纵轴与清晰标题；误差符号与实际方案收益分别标注，不把 MAPE 当作速度提升。 |
 | **峰值 HBM 的预测值如何与实测、容量上限及失败配置同图？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F9.png" alt="IterSim F9：分组峰值已分配 HBM，实测菱形折线、三种模拟器、141 GiB 容量线与不支持或超时的红叉。" width="260">](../experimental/assets/arxiv-2026-itersim-F9.png)<br>[读法](experimental-validation.md#itersim-f9) · [署名](../experimental/README.md#itersim-f9) | 分组柱配合实测点和容量参考线，缺失/失败以独立形状标记；偏斜前后保留匹配参照和额外占用的单位，不能以缺失作零或用不同完成分母直接排名。 |
 | **为什么同时报告绝对步时误差与相对加速方向错误？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F8.png" alt="IterSim F8：overlap 13 对配置的 worst-arm step error 与 speedup error，红叉标符号翻转。" width="260">](../experimental/assets/arxiv-2026-itersim-F8.png)<br>[读法](experimental-validation.md#itersim-f8) · [署名](../experimental/README.md#itersim-f8) | 将两个评价目标放在散点双轴，单独标失配符号与超出坐标范围的实际值，保留 completed/total 分母；有共同偏差时仍需两侧绝对误差及相对差分的证据。 |
 | **超参数矩阵和一维扫描如何搭配，才能保留训练与测试区别？**<br>[<img src="../experimental/assets/arxiv-2025-laser-onn-training-F27.png" alt="Laser ONN F27：PEPG σinit/αμ 二维 MSE 色图和 ασ 训练/测试 MSE 曲线。" width="260">](../experimental/assets/arxiv-2025-laser-onn-training-F27.png)<br>[读法](experimental-validation.md#laser-onn-f27) · [署名](../experimental/README.md#laser-onn-f27) | 先选二维组合问题，再用一维折线查看单参数对不同集合的响应；明确颜色是定量数值还是系列身份，分面标尺及观测条件不能省略。 |
