@@ -1901,6 +1901,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact arXiv v1 PDF license verified. F12 figure, caption, §III-B p4 or §V-A/B p6–7 verified. Authors’ own measurements/evaluations; no third-party figure-specific credit. Logarithmic cycle/completed instruction ratio for seven traces; simulated CPU metric in hybrid evaluation vs software simulation. bfs-dense ends before 1M accesses. Not host runtime or physical CPU measured CPI. No experiment executed."
+    },
+    {
+      "id": "ispass-2024-muchisim-f2",
+      "source_id": "ispass-2024-muchisim",
+      "figure": "F2",
+      "physical_page": 8,
+      "asset": "assets/ispass-2024-muchisim-F2-frame1.png",
+      "sha256": "24da790c911587e0198adbeb30933d811dd14d847f2c84253a8f99c5725b2097",
+      "width": 1500,
+      "height": 1914,
+      "crop_box_pdf_points": [
+        50,
+        49,
+        300,
+        368
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Six Frame 1 static panels rendered from exact PDF, not complete animation. Caption on p8 and §III-F p7 specify BFS RMAT-22; rows 2D mesh, torus, torus with reduction trees; left router active and right PU active percentage of 40µs simulated frame. Colorbars 0–100; axes tile grid; low activity ambiguous between inactivity and blockage. Frame counts 50/28/16 from caption only, not derived from static panels. No thermal data, real-device measurement, or animation playback claimed."
     }
   ],
   "sources": {
@@ -2237,6 +2256,24 @@
       "sha256": "65d28d3e709bc575421aede738ec433c03fdc7a436da95edbe7b60ea7b4df798",
       "license_evidence": "Versioned arXiv abstract https://arxiv.org/abs/2501.14417v3 explicitly links CC BY 4.0; exact version PDF checked.",
       "modifications": "Complete Figure 6 cropped at 432 dpi; all six panels, six RPS labels, row/column tick labels, cell numbers and shared axes retained; main caption excluded; no redrawing or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ispass-2024-muchisim": {
+      "title": "MuchiSim: A Simulation Framework for Design Exploration of Multi-Chip Manycore Systems",
+      "authors": [
+        "Marcelo Orenes-Vera",
+        "Esin Tureci",
+        "Margaret Martonosi",
+        "David Wentzlaff"
+      ],
+      "version": "arXiv:2312.10244v2, 22 April 2024, 13-page author version headed ISPASS 2024; publisher binary equivalence not asserted",
+      "doi": "10.1109/ISPASS61541.2024.00015",
+      "url": "https://arxiv.org/pdf/2312.10244v2",
+      "bytes": 5188241,
+      "sha256": "a0378b0de58d4ede32e3f4f259f56c33286156806735210430dec013148db452",
+      "license_evidence": "Exact version https://arxiv.org/abs/2312.10244v2 explicitly links CC BY 4.0; authors’ PDF presents their own simulation results; no figure-specific third-party credit identified for F2.",
+      "modifications": "Fig. 2 static PDF display, six Frame 1 panels only, cropped and rasterized at 432 dpi with labels and six colorbars preserved; animated annotations not reproduced; no recoloring, no reconstruction.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

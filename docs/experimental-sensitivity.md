@@ -722,3 +722,24 @@ Table 1 的规模是 **8 主机合计**：KVS 记录数 2.4M／10M／40M，Small
 **数据 → 画法：** 需要展示系统在负载扫描下达到的吞吐与时延的取舍时，用吞吐—时延曲线；阶段和统计量分面，使用一致方案图例并明确各轴。若要比较同一输入负载下性能，另保留 RPS 横轴或明确标每个点的输入 RPS；若要查询任意时延阈值内的请求比例，应另画经验 CDF（[OpenCXD F6](experimental-sensitivity.md#opencxd-f6) 是器件 I/O 例子，非应用请求）。F4 与[请求特征热图 F6](experimental-sensitivity.md#deepserve-f6) 回答不同问题，不能把 F4 的吞吐端点当成 F6 的格内比较。
 
 </details>
+
+<a id="muchisim-f2"></a>
+## 原图卡：空间网格热图中，路由器繁忙是否意味着处理单元繁忙？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)（动画静态首帧）
+
+[![MuchiSim F2：三种 NoC 拓扑的 router／PU 活动六面板，Frame 1](../experimental/assets/ispass-2024-muchisim-F2-frame1.png)](../experimental/assets/ispass-2024-muchisim-F2-frame1.png)
+
+**F2，静态首帧图组，物理 p8，arXiv:2312.10244v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#muchisim-f2) · [原图及图注](https://arxiv.org/pdf/2312.10244v2#page=8) · [§III-F，数据与可视化说明](https://arxiv.org/pdf/2312.10244v2#page=7)。
+
+**先看图：** 左右两列同一个坐标格子的颜色是否在表示同一件事？为什么上排左图很深、右图却大部分很浅？可以把浅色格认定为空闲、或把深色直接读成芯片热点温度吗？
+
+<details><summary>展开读法与证据边界</summary>
+
+- 图注规定三行依次为 2D mesh、2D torus、带 reduction trees 的 2D torus；两列分别表示 router activity 和 PU（core）activity。实验为 RMAT-22 的 BFS。横纵轴为目标架构的 Tile 网格位置，非两个输入超参数或执行时间；色条皆为 0–100，§III-F 说明颜色为该计数器在帧内激活所占的时间百分比。
+- 六幅静态图标题都写 Frame 1。图注给出每帧 40 µs（模拟目标时间），原 PDF 动画三种配置分别有 50、28、16 帧。帧数信息来自图注，不是从这六幅静态图观察出的后续演化；图鉴未播放或收录动画。比较平均或总执行期间行为必须用全部帧／有明确统计定义的汇总，不能仅凭第一帧计算速度比。
+- 同一格位置对应空间邻接，但色条不是温度、功率、物理毫米或链路带宽。在图注中，router activity 低可能是无消息，也可能是网络堵塞无法路由；因此浅格不是“网络肯定不忙”的充分证据。需要配合端口冲突与队列等计数器。右下角首帧 PU 活动明显较深，只能描述这段模拟数据，不能直接宣称所有应用或真实硅片都获得相同收益。
+
+**数据 → 画法：** 若拥有逐 Tile 的空间计数器，将位置保留为二维坐标、颜色映射同一统计量、不同指标和互连配置分别排列，统一色阶并标帧窗口。与 [DeepServe F6](#deepserve-f6) 的请求配置矩阵对比：前者相邻格是空间邻居，后者相邻格是参数组合，含义不同。图中未提供真实芯片温度或实体测量，此处是模拟硬件空间活动，不替代温度／功耗热图。
+
+</details>

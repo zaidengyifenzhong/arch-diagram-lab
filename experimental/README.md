@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 16 篇、100 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 17 篇、101 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1253,3 +1253,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 署名：Hyunsun Chung、Junhyeok Park、Taewan Noh、Seonghoon Ahn、Kihwan Kim、Ming Zhao、Youngjae Kim。*OpenCXD: An Open Real-Device-Guided Hybrid Evaluation Framework for CXL-SSDs*，MASCOTS 2025，DOI 10.1109/mascots67699.2025.11283378。样本外补充；沿用 [F6 的精确来源与文件哈希](#opencxd-f6)：8 页 [arXiv:2508.11477v1](https://arxiv.org/abs/2508.11477v1)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。核对本图、图注及相应正文，未发现第三方图材署名或许可例外；无作者背书含义。
 
 修改：432 dpi 完整裁切，保留对数刻度、图例与全部工作负载；排除图注及正文，不重绘、不改色。裁框、尺寸及 PNG 哈希见[清单](figures.json)。PDF 不分发，未运行论文实验。
+
+<a id="muchisim-f2"></a>
+## MuchiSim F2：Tile 网格活动热图（动画的静态首帧图组）
+
+[原文物理 p8](https://arxiv.org/pdf/2312.10244v2#page=8) · [读图与统计边界](../docs/experimental-sensitivity.md#muchisim-f2)
+
+![MuchiSim F2：三种 NoC 拓扑下 router 与 PU 活动热图的六个 Frame 1 面板](assets/ispass-2024-muchisim-F2-frame1.png)
+
+署名：Marcelo Orenes-Vera、Esin Tureci、Margaret Martonosi、David Wentzlaff。*MuchiSim: A Simulation Framework for Design Exploration of Multi-Chip Manycore Systems*，ISPASS 2024，[DOI 10.1109/ISPASS61541.2024.00015](https://doi.org/10.1109/ISPASS61541.2024.00015)。样本外补充；精确来源为 13 页 [arXiv:2312.10244v2](https://arxiv.org/abs/2312.10244v2)，2024-04-22，PDF 首页标注 ISPASS 2024，不声明与出版社文件字节相同。源文件 5,188,241 字节，SHA-256 `a0378b0de58d4ede32e3f4f259f56c33286156806735210430dec013148db452`。
+
+许可：该 arXiv 版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。核对 F2 图内、图注及 §III-F，未发现该图第三方署名或许可例外；无作者背书含义。
+
+修改：完整裁出 PDF F2 的静态显示（六个标题均写 Frame 1），432 dpi 栅格化，保留各轴、标题和色条；**只收录首帧图组，不收录或重构动画的后续帧**。不改色、不重绘；排除图注和正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。PDF 不分发，未运行模拟器。
