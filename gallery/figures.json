@@ -6625,6 +6625,50 @@
       "attribution": "Ziqing Mei, Yiwei Huang, Zhiyi Zeng, Yuhao Xiao, Pu Pang, Quan Chen, Deze Zeng, Minyi Guo. HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash. Version: arXiv:2611.19861v1, 15 November 2026, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2611.19861. Source: https://arxiv.org/pdf/2611.19861v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; diagram, labels and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "HBF-EventLab F4：Collecting/Ready/Programming 和 Pending、Host-open、Command credit 寿命。",
       "source_note": "§3.3 与表1：Host-open slot 从首个成功 handoff 到该 DLU 所有已 handoff 写的响应交付；Pending slot 从 context 创建到退役（Ready 等待 Bank 与 Programming 都占用）；每个 command credit 从设备接受到它自己的响应交付。三条线的分母不是相同数量：一个 DLU 内可有多个已接受命令，共享一个 Pending 和 Host-open slot。接受命令也可能后续组装拒绝；组装超时只适用片段缺失阶段，不适用 Ready/Programming。图只画成功示例，横轴无刻度，不足以推导占用时长、最大并发或实际吞吐。"
+    },
+    {
+      "id": "arxiv-2026-hbf-eventlab-F5-b032139bb5248a09",
+      "asset": "assets/arxiv-2026-hbf-eventlab-F5-b032139bb5248a09.png",
+      "paper_id": "arxiv-2026-hbf-eventlab",
+      "paper_short": "HBF-EventLab · arXiv v1 · 样本外补充",
+      "paper_title": "HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "Host 发送策略：资格过滤、可替换排序与 handoff 反馈",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 996,
+      "height": 1452,
+      "source_url": "https://arxiv.org/pdf/2611.19861v1",
+      "source_page_url": "https://arxiv.org/pdf/2611.19861v1#page=7",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact arXiv v1 PDF at 432 dpi; diagram, labels and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Ziqing Mei, Yiwei Huang, Zhiyi Zeng, Yuhao Xiao, Pu Pang, Quan Chen, Deze Zeng, Minyi Guo. HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash. Version: arXiv:2611.19861v1, 15 November 2026, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2611.19861. Source: https://arxiv.org/pdf/2611.19861v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from exact arXiv v1 PDF at 432 dpi; diagram, labels and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "HBF-EventLab F5：P1 eligibility、FCFS/Fill-open、handoff 是否被接受。",
+      "source_note": "§3.5 两种策略共享同一 eligible set，筛选取决于 release time、依赖、写顺序、恢复状态和 Host-open DLU 容量。FCFS 选最早入队的合格候选，允许绕过不合格项；Fill-open 按已有 open DLU 补片段、replay、enqueue 顺序择优，仅观察 Host handoff/response 记录。handoff 未接收保留旧 enqueue 序号，错误响应后的 retry 才得到新序号。P1 改变到达顺序可能让 Program/Auto Erase 更早合格，但不直接调度或抢占 NAND。二选一策略框不是两个串行硬件模块，图没有周期时刻。"
+    },
+    {
+      "id": "arxiv-2026-hbf-eventlab-F6-4d2d4034288e6bb5",
+      "asset": "assets/arxiv-2026-hbf-eventlab-F6-4d2d4034288e6bb5.png",
+      "paper_id": "arxiv-2026-hbf-eventlab",
+      "paper_short": "HBF-EventLab · arXiv v1 · 样本外补充",
+      "paper_title": "HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "读窗口的 OR 触发与非抢占 NAND 调度",
+      "category": "非实验图",
+      "pdf_page": 8,
+      "width": 1008,
+      "height": 1872,
+      "source_url": "https://arxiv.org/pdf/2611.19861v1",
+      "source_page_url": "https://arxiv.org/pdf/2611.19861v1#page=8",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 6 cropped from exact arXiv v1 PDF at 432 dpi; diagram, labels and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Ziqing Mei, Yiwei Huang, Zhiyi Zeng, Yuhao Xiao, Pu Pang, Quan Chen, Deze Zeng, Minyi Guo. HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash. Version: arXiv:2611.19861v1, 15 November 2026, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2611.19861. Source: https://arxiv.org/pdf/2611.19861v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v1 PDF at 432 dpi; diagram, labels and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "HBF-EventLab F6：P2 timer/count/Batch OR 释放，P3 独立的 Program/Erase 候选和 Bank 反馈。",
+      "source_note": "§3.4–3.5 第一成员进入空窗口启动 timer，后续 arrivals 不重置；N=0 禁用数量触发，valid Batch 被接受立即关闭窗口（即便转发或缺片错误未形成 NAND 候选）；未接受命令不改变窗口。释放授予调度资格，不要求全部读一起完成，合法缓存命中还可提前离窗。Program/Erase 独立进入 P3，不经过 P2；Sense 要检查 Bank、Cache slot 与依赖，FCFS 与 read-priority 选择合格操作，均非抢占，且同 Bank 的 Sense 保序。完成释放 Bank 后才重检，图的回边是事件反馈而非固定循环时钟。P4 返回仲裁另管 response，不在图内；本图亦不证明优先读总会改善延迟，F11 展示非抢占反例。"
     }
   ],
   "paper_objects": [
@@ -9785,7 +9829,7 @@
       "primary_object": "模拟器与仿真平台",
       "specific_object": "HBF 目标硬件层级、host–device 协同与事务级离散事件模拟（样本外）",
       "conditional_design_advice": "先画 DLU 逻辑粒度与目标物理层级；再以 host–device 请求响应闭环单独描述模拟功能及策略接口；不把模型框与物理硬件划分等同。",
-      "this_paper_figure_sequence": "F1（p2）目标硬件与 DLU → F2（p4）单通道事务级功能 → F3/F4 地址映射、资源寿命",
+      "this_paper_figure_sequence": "F1（p2）目标硬件与 DLU → F2（p4）单通道事务级功能 → F3/F4 地址映射、资源寿命 → F5/F6（p7/p8）资格检查、策略与触发条件",
       "source_ambiguity_or_scope": "arXiv:2611.19861v1, 15 November 2026, 15-page preprint；目标物理 HBF 时间未校准，Core Die Channel 理想化；不将 GPU 实测活动时间与 HBF 模拟时间混为整体硬件实测。",
       "source_examples": [
         {
@@ -9815,9 +9859,23 @@
             6
           ],
           "url": "https://arxiv.org/pdf/2611.19861v1#page=6"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://arxiv.org/pdf/2611.19861v1#page=7"
+        },
+        {
+          "figure_id": "F6",
+          "pdf_pages": [
+            8
+          ],
+          "url": "https://arxiv.org/pdf/2611.19861v1#page=8"
         }
       ]
     }
   ],
-  "coverage_note": "当前图库收录73篇论文的299个非实验图示条目（296个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab 共34篇／116条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录73篇论文的301个非实验图示条目（298个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab 共34篇／118条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

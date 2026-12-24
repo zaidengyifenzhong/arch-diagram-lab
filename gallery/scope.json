@@ -299,7 +299,9 @@
     "arxiv-2026-hbf-eventlab-F1-9c342e18e57ed9f2",
     "arxiv-2026-hbf-eventlab-F2-ffcdf8421ff3c7c8",
     "arxiv-2026-hbf-eventlab-F3-061a63e19d8f1a86",
-    "arxiv-2026-hbf-eventlab-F4-973e5ab9016de47a"
+    "arxiv-2026-hbf-eventlab-F4-973e5ab9016de47a",
+    "arxiv-2026-hbf-eventlab-F5-b032139bb5248a09",
+    "arxiv-2026-hbf-eventlab-F6-4d2d4034288e6bb5"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -339,8 +341,8 @@
   ],
   "coverage": {
     "papers": 73,
-    "entries": 299,
-    "original_figure_entries": 296,
+    "entries": 301,
+    "original_figure_entries": 298,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -661,7 +663,9 @@
         1,
         2,
         3,
-        4
+        4,
+        5,
+        6
       ]
     }
   ]

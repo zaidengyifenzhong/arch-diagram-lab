@@ -579,3 +579,37 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 </details>
 
 [返回协议事件与状态表示](design-browse-runtime.md#browse-state-cards)
+
+
+<a id="hbf-eventlab-eligibility-policies"></a>
+## 79. HBF-EventLab：如何画公共资格检查与可替换策略？
+
+**先看图：** F5 两个策略框是串行还是互斥选择？F6 的 Program/Erase 是否都要经过读窗口？
+
+### F5 · Host 发送策略：资格过滤、可替换排序与 handoff 反馈
+
+[![HBF-EventLab F5：P1 eligibility、FCFS/Fill-open、handoff 是否被接受。](../gallery/assets/arxiv-2026-hbf-eventlab-F5-b032139bb5248a09.png)](../gallery/papers/arxiv-2026-hbf-eventlab.md#f5)
+
+*样本外原图 · arXiv:2611.19861v1，物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-hbf-eventlab.md#f5) · [原文页](https://arxiv.org/pdf/2611.19861v1#page=7)*
+
+### F6 · 读窗口的 OR 触发与非抢占 NAND 调度
+
+[![HBF-EventLab F6：P2 timer/count/Batch OR 释放，P3 独立的 Program/Erase 候选和 Bank 反馈。](../gallery/assets/arxiv-2026-hbf-eventlab-F6-4d2d4034288e6bb5.png)](../gallery/papers/arxiv-2026-hbf-eventlab.md#f6)
+
+*样本外原图 · arXiv:2611.19861v1，物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-hbf-eventlab.md#f6) · [原文页](https://arxiv.org/pdf/2611.19861v1#page=8)*
+
+<details><summary>答案与可复用画法</summary>
+
+**F5：** §3.5 两种策略共享同一 eligible set，筛选取决于 release time、依赖、写顺序、恢复状态和 Host-open DLU 容量。FCFS 选最早入队的合格候选，允许绕过不合格项；Fill-open 按已有 open DLU 补片段、replay、enqueue 顺序择优，仅观察 Host handoff/response 记录。handoff 未接收保留旧 enqueue 序号，错误响应后的 retry 才得到新序号。P1 改变到达顺序可能让 Program/Auto Erase 更早合格，但不直接调度或抢占 NAND。二选一策略框不是两个串行硬件模块，图没有周期时刻。
+
+**画法：** 把共享资格谓词放在可替换排序前，将策略二选一和共同提交点分开；失败路径明确是等待重检还是新请求。
+
+**F6：** §3.4–3.5 第一成员进入空窗口启动 timer，后续 arrivals 不重置；N=0 禁用数量触发，valid Batch 被接受立即关闭窗口（即便转发或缺片错误未形成 NAND 候选）；未接受命令不改变窗口。释放授予调度资格，不要求全部读一起完成，合法缓存命中还可提前离窗。Program/Erase 独立进入 P3，不经过 P2；Sense 要检查 Bank、Cache slot 与依赖，FCFS 与 read-priority 选择合格操作，均非抢占，且同 Bank 的 Sense 保序。完成释放 Bank 后才重检，图的回边是事件反馈而非固定循环时钟。P4 返回仲裁另管 response，不在图内；本图亦不证明优先读总会改善延迟，F11 展示非抢占反例。
+
+**画法：** 不同资源或候选入口用清楚的汇合线；OR 触发要标明彼此独立，资格与执行分开，回边标上释放事件和重检。
+
+对读 [F10 Host 调度](experimental-time.md#hbf-eventlab-f10) 与 [F11 NAND 调度](experimental-time.md#hbf-eventlab-f11)：先固定另一层策略、再改变该层选择；示意图本身不含性能结论。
+
+</details>
+
+[返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)

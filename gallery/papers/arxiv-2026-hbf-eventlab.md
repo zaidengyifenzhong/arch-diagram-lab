@@ -6,7 +6,7 @@
 
 [固定 PDF](https://arxiv.org/pdf/2611.19861v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2611.19861v1) · [DOI](https://doi.org/10.48550/arXiv.2611.19861)。PDF 1,553,714 字节，SHA-256 `c4633bbfcca2a5fdf80d8d8e5bd929540e68fcf75c64e87fa3598c4981760a21`；PDF 不随库发布。
 
-[图号导航：F1 目标物理组织](#f1) · [F2 模拟功能](#f2) · [F3 地址映射](#f3) · [F4 资源寿命](#f4)
+[图号导航：F1 目标物理组织](#f1) · [F2 模拟功能](#f2) · [F3 地址映射](#f3) · [F4 资源寿命](#f4) · [F5 Host 策略](#f5) · [F6 读窗口与 NAND 策略](#f6)
 
 ## F1
 
@@ -65,3 +65,33 @@
 署名：Ziqing Mei, Yiwei Huang, Zhiyi Zeng, Yuhao Xiao, Pu Pang, Quan Chen, Deze Zeng, Minyi Guo. HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash. Version: arXiv:2611.19861v1, 15 November 2026, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2611.19861. Source: https://arxiv.org/pdf/2611.19861v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; diagram, labels and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[337, 240, 540, 390]` PDF点；432 dpi；1218×900；PNG SHA-256 `973e5ab9016de47a22cea954c0950f8633ed61b2131cd15cd2d96e85656d8e72`。
+
+
+## F5
+
+**非实验图 · Host 发送策略：资格过滤、可替换排序与 handoff 反馈**
+
+![HBF-EventLab F5：P1 eligibility、FCFS/Fill-open、handoff 是否被接受。](../assets/arxiv-2026-hbf-eventlab-F5-b032139bb5248a09.png)
+
+[原文物理 p7](https://arxiv.org/pdf/2611.19861v1#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-specialized.md#hbf-eventlab-eligibility-policies)
+
+§3.5 两种策略共享同一 eligible set，筛选取决于 release time、依赖、写顺序、恢复状态和 Host-open DLU 容量。FCFS 选最早入队的合格候选，允许绕过不合格项；Fill-open 按已有 open DLU 补片段、replay、enqueue 顺序择优，仅观察 Host handoff/response 记录。handoff 未接收保留旧 enqueue 序号，错误响应后的 retry 才得到新序号。P1 改变到达顺序可能让 Program/Auto Erase 更早合格，但不直接调度或抢占 NAND。二选一策略框不是两个串行硬件模块，图没有周期时刻。
+
+署名：Ziqing Mei, Yiwei Huang, Zhiyi Zeng, Yuhao Xiao, Pu Pang, Quan Chen, Deze Zeng, Minyi Guo. HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash. Version: arXiv:2611.19861v1, 15 November 2026, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2611.19861. Source: https://arxiv.org/pdf/2611.19861v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from exact arXiv v1 PDF at 432 dpi; diagram, labels and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[355, 234, 521, 476]` PDF点；432 dpi；996×1452；PNG SHA-256 `b032139bb5248a0980675fe6b44177dc7d9bae515d41126dc3e87fe75b7bd1fc`。
+
+
+## F6
+
+**非实验图 · 读窗口的 OR 触发与非抢占 NAND 调度**
+
+![HBF-EventLab F6：P2 timer/count/Batch OR 释放，P3 独立的 Program/Erase 候选和 Bank 反馈。](../assets/arxiv-2026-hbf-eventlab-F6-4d2d4034288e6bb5.png)
+
+[原文物理 p8](https://arxiv.org/pdf/2611.19861v1#page=8) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-specialized.md#hbf-eventlab-eligibility-policies)
+
+§3.4–3.5 第一成员进入空窗口启动 timer，后续 arrivals 不重置；N=0 禁用数量触发，valid Batch 被接受立即关闭窗口（即便转发或缺片错误未形成 NAND 候选）；未接受命令不改变窗口。释放授予调度资格，不要求全部读一起完成，合法缓存命中还可提前离窗。Program/Erase 独立进入 P3，不经过 P2；Sense 要检查 Bank、Cache slot 与依赖，FCFS 与 read-priority 选择合格操作，均非抢占，且同 Bank 的 Sense 保序。完成释放 Bank 后才重检，图的回边是事件反馈而非固定循环时钟。P4 返回仲裁另管 response，不在图内；本图亦不证明优先读总会改善延迟，F11 展示非抢占反例。
+
+署名：Ziqing Mei, Yiwei Huang, Zhiyi Zeng, Yuhao Xiao, Pu Pang, Quan Chen, Deze Zeng, Minyi Guo. HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash. Version: arXiv:2611.19861v1, 15 November 2026, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2611.19861. Source: https://arxiv.org/pdf/2611.19861v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v1 PDF at 432 dpi; diagram, labels and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[90, 85, 258, 397]` PDF点；432 dpi；1008×1872；PNG SHA-256 `4d2d4034288e6bb581c467d26dc37d8e31adbb85827d454fb8bd5de9361db7fd`。
