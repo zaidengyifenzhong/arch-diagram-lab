@@ -54,7 +54,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／4 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-components.md#fused3s-f7) |
 | [EDA工具与电路设计表示](#experimental-object-eda工具与电路设计表示) | 0／0 | 2／4 | HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization · [F5](../docs/experimental-cost.md#hypas-f5) |
 | [机器学习训练与推理系统](#experimental-object-机器学习训练与推理系统) | 0／0 | 7／12 | DeepServe: Serverless Large Language Model Serving at Scale · [F6](../docs/experimental-sensitivity.md#deepserve-f6) |
-| [光学模型训练与逆设计系统](#experimental-object-光学模型训练与逆设计系统) | 0／0 | 1／4 | Model-free front-to-end training of a large high performance laser neural network · [F32](../docs/experimental-time.md#laser-onn-f32) |
+| [光学模型训练与逆设计系统](#experimental-object-光学模型训练与逆设计系统) | 0／0 | 1／6 | Model-free front-to-end training of a large high performance laser neural network · [F32](../docs/experimental-time.md#laser-onn-f32) |
 | [互连、网络接口与数据通路](#experimental-object-互连、网络接口与数据通路) | 0／0 | 3／17 | SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication · [F15](../docs/experimental-cost.md#sdr-rdma-f15) |
 | [缓存、地址转换与DRAM系统](#experimental-object-缓存、地址转换与dram系统) | 0／0 | 2／11 | PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory · [F15](../docs/experimental-sensitivity.md#pipm-f15) |
 
@@ -455,7 +455,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **Model-free front-to-end training of a large high performance laser neural network**<br>唯一 ID：`arxiv-2025-laser-onn-training`<br>arXiv:2503.16943v1, 21 March 2025, 59-page preprint | [F32](../docs/experimental-time.md#laser-onn-f32) · [F33](../docs/experimental-components.md#laser-onn-f33) · [F34](../docs/experimental-validation.md#laser-onn-f34) · [F35](../docs/experimental-validation.md#laser-onn-f35) | [F17](../gallery/papers/arxiv-2025-laser-onn-training.md#f17) · [F18](../gallery/papers/arxiv-2025-laser-onn-training.md#f18) · [F19](../gallery/papers/arxiv-2025-laser-onn-training.md#f19) |
+| **Model-free front-to-end training of a large high performance laser neural network**<br>唯一 ID：`arxiv-2025-laser-onn-training`<br>arXiv:2503.16943v1, 21 March 2025, 59-page preprint | [F32](../docs/experimental-time.md#laser-onn-f32) · [F33](../docs/experimental-components.md#laser-onn-f33) · [F34](../docs/experimental-validation.md#laser-onn-f34) · [F35](../docs/experimental-validation.md#laser-onn-f35) · [F24](../docs/experimental-validation.md#laser-onn-f24) · [F27](../docs/experimental-validation.md#laser-onn-f27) | [F17](../gallery/papers/arxiv-2025-laser-onn-training.md#f17) · [F18](../gallery/papers/arxiv-2025-laser-onn-training.md#f18) · [F19](../gallery/papers/arxiv-2025-laser-onn-training.md#f19) |
 
 <a id="object-互连、网络接口与数据通路"></a>
 

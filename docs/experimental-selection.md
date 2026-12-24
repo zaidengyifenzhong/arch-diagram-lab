@@ -148,6 +148,8 @@
 | 连续时延响应与离散通过/失败边界 | 连续量扫描用比例横轴折线，离散通过/失败边界用不同形状的成对点；另写测试条件、失败定义，避免用点连线暗示普适阈值。 | [OpenRDMA F15](experimental-cost.md#openrdma-f15) |
 | 可加恢复事件阶段与不同观察起点的时延 | 对完整区间的互斥事件段用堆叠柱；同时画改动起点后的局部区间，明确起止事件、未建模路径及单次确定性条件。 | [OpenRDMA F16](experimental-components.md#openrdma-f16) |
 | 同一控制条件下额外流量与完成惩罚的双指标 | 绝对流量和相对增量共标分母；同基准的完成时间可用基准加差值堆叠，注明差值不是测得互斥阶段。不同量纲分面保留配对条件。 | [OpenRDMA F17](experimental-components.md#openrdma-f17) |
+| 条件超参数网格与多参数独立假设 | 两参数扫描用分面等值图，共用明确的指标色标；注明各面板固定参数、搜索顺序、采样点与色标范围，避免把条件扫描画得像联合最优证明。 | [Laser ONN F24](experimental-validation.md#laser-onn-f24) |
+| 二维参数色图与训练/测试一维敏感性 | 先选二维组合问题，再用一维折线查看单参数对不同集合的响应；明确颜色是定量数值还是系列身份，分面标尺及观测条件不能省略。 | [Laser ONN F27](experimental-validation.md#laser-onn-f27) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

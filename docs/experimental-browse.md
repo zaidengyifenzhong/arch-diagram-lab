@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **153 张实验原图（33 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **155 张实验原图（33 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -44,6 +44,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **超参数矩阵和一维扫描如何搭配，才能保留训练与测试区别？**<br>[<img src="../experimental/assets/arxiv-2025-laser-onn-training-F27.png" alt="Laser ONN F27：PEPG σinit/αμ 二维 MSE 色图和 ασ 训练/测试 MSE 曲线。" width="260">](../experimental/assets/arxiv-2025-laser-onn-training-F27.png)<br>[读法](experimental-validation.md#laser-onn-f27) · [署名](../experimental/README.md#laser-onn-f27) | 先选二维组合问题，再用一维折线查看单参数对不同集合的响应；明确颜色是定量数值还是系列身份，分面标尺及观测条件不能省略。 |
+| **两张共色标的超参数等值图，是否是一次四维联合扫描？**<br>[<img src="../experimental/assets/arxiv-2025-laser-onn-training-F24.png" alt="Laser ONN F24：SPSA 输入与输出权重的 learning rate、probing ratio、MSE 色阶。" width="260">](../experimental/assets/arxiv-2025-laser-onn-training-F24.png)<br>[读法](experimental-validation.md#laser-onn-f24) · [署名](../experimental/README.md#laser-onn-f24) | 两参数扫描用分面等值图，共用明确的指标色标；注明各面板固定参数、搜索顺序、采样点与色标范围，避免把条件扫描画得像联合最优证明。 |
 | **器件特性建模前，如何对齐组别、磨损和相邻访问比例？**<br>[<img src="../experimental/assets/arxiv-2025-straw-F4.png" alt="STRAW F4：0K、1K、2K P/E cycles 下四类字线组随相邻字线读取占比变化的最大读次数。" width="260">](../experimental/assets/arxiv-2025-straw-F4.png)<br>[读法](experimental-validation.md#straw-f4) · [署名](../experimental/README.md#straw-f4) | 对影响模型参数的多个条件分面，共享坐标和组别颜色；给每点明确统计对象（最差字线）与占比的分母，再另表模型参数或另图给预测误差。 |
 | **两个参数方向、同一参考线：为什么不能把两个面板的波动直接比较？**<br>[<img src="../experimental/assets/arxiv-2025-laser-onn-training-F34.png" alt="Laser ONN F34：固定输出或输入参数数时，PEPG 与 SPSA 的准确率对数参数扫描及数字线性参考。" width="260">](../experimental/assets/arxiv-2025-laser-onn-training-F34.png)<br>[读法](experimental-validation.md#laser-onn-f34) · [署名](../experimental/README.md#laser-onn-f34) | 把两种自变量分面，标注各自固定量、对数尺度和共享参考；若采用不同纵轴范围，不用线条视觉振幅比较，数值波动应另报重复统计。 |
 | **按类准确率的重叠柱，为什么不是四组可以相加的贡献？**<br>[<img src="../experimental/assets/arxiv-2025-laser-onn-training-F35.png" alt="Laser ONN F35：MNIST 0–9 的 one-vs-all 测试准确率，PEPG、SPSA、数字线性与 VCSEL off 基线重叠柱。" width="260">](../experimental/assets/arxiv-2025-laser-onn-training-F35.png)<br>[读法](experimental-validation.md#laser-onn-f35) · [署名](../experimental/README.md#laser-onn-f35) | 独立方案用并列柱或点图，避免重叠被误读为堆叠；截断纵轴加明显提示，明确任务是逐类二分类，另表列平均和基线控制条件。 |

@@ -331,3 +331,43 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 **数据 → 画法：** 对影响模型参数的多个条件分面，共享坐标和组别颜色；给每点明确统计对象（最差字线）与占比的分母，再另表模型参数或另图给预测误差。 对读 [F6/F7 回收机制](design-systems.md#straw-read-reclaim) 与 [F2 字线表征](experimental-validation.md#straw-f2)。
 
 </details>
+
+
+<a id="laser-onn-f24"></a>
+## 原图卡：两张共色标的超参数等值图，是否是一次四维联合扫描？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Laser ONN F24：SPSA 输入与输出权重的 learning rate、probing ratio、MSE 色阶。](../experimental/assets/arxiv-2025-laser-onn-training-F24.png)](../experimental/assets/arxiv-2025-laser-onn-training-F24.png)
+
+**F24，物理 p40，arXiv:2503.16943v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#laser-onn-f24) · [原文](https://arxiv.org/pdf/2503.16943v1#page=40)。
+
+**先看图：** 两个蓝色低 MSE 区是否能直接叠合，寻找四个超参数的联合最优点？深色面积代表置信区间吗？
+
+<details><summary>读法与证据边界</summary>
+
+§6.1.2 作者为避免四维网格，假设输入/输出参数独立，先固定 Nout=2500 扫描 output α、ϵ 得到较优范围 αout 0.3–0.4、ϵout 0.2–0.3；再把 output 固定为0.35、0.25，令 Nin=400 扫 input α、ϵ，较优范围 αin 0.05–0.1、ϵin 0.08–0.1。两个面板颜色条都标 MSE 0.5–1，但 α/ϵ 横纵范围不相同，蓝色低误差区不是置信区域或样本密度；图未标出原始采样网格/重复次数，不能用等值面精细边界推断全局最优精度。输入/输出独立是假设而不是这两张图证明的关系；该条件下观测到的优选范围不能直接套到另一硬件或训练算法。
+
+**数据 → 画法：** 两参数扫描用分面等值图，共用明确的指标色标；注明各面板固定参数、搜索顺序、采样点与色标范围，避免把条件扫描画得像联合最优证明。 对读 [F17/F18/F19 物理训练反馈](design-specialized.md#laser-onn-training-loop) 及 [F27](experimental-validation.md#laser-onn-f27)。
+
+</details>
+
+
+<a id="laser-onn-f27"></a>
+## 原图卡：超参数矩阵和一维扫描如何搭配，才能保留训练与测试区别？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Laser ONN F27：PEPG σinit/αμ 二维 MSE 色图和 ασ 训练/测试 MSE 曲线。](../experimental/assets/arxiv-2025-laser-onn-training-F27.png)](../experimental/assets/arxiv-2025-laser-onn-training-F27.png)
+
+**F27，物理 p43，arXiv:2503.16943v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#laser-onn-f27) · [原文](https://arxiv.org/pdf/2503.16943v1#page=43)。
+
+**先看图：** 左图深紫色和右图蓝色是否代表同一东西？能否从右图直接得出三个超参数的全局联合最优？
+
+<details><summary>读法与证据边界</summary>
+
+§6.1.4 在 Nin=Nout=2500 的条件下研究 PEPG 参数；左为初始标准差 σinit 与均值学习率 αμ 的 MSE 色图，右为标准差学习率 ασ 的 Train/Test 曲线。左色标约0.37–0.5，右 MSE 轴可到0.8；左蓝/紫表低 MSE，右蓝色表 Train 身份、红色表 Test，不可按颜色比较误差。正文给较优 σinit≈0.2、αμ 0.4–0.5、ασ 0.2–0.4（较平）；右图训练/测试两条曲线具体点不同，不能把较平区当作统计不显著或严格最优，图中无方差或置信带。左图未区分 Train/Test，两面板不是一次三维联合实验，不补猜固定的其他参数或重复次数。
+
+**数据 → 画法：** 先选二维组合问题，再用一维折线查看单参数对不同集合的响应；明确颜色是定量数值还是系列身份，分面标尺及观测条件不能省略。 对读 [F17/F18/F19 物理训练反馈](design-specialized.md#laser-onn-training-loop) 及 [F24](experimental-validation.md#laser-onn-f24)。
+
+</details>

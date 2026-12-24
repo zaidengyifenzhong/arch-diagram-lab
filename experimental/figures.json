@@ -2908,6 +2908,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Additional wire bytes denominator 4242 B clean trace, not steady-state rate; baseline+delta decomposition is arithmetic, not independent time stage; equal bytes differ in latency, serialized retries; modeled harness."
+    },
+    {
+      "id": "arxiv-2025-laser-onn-training-f24",
+      "source_id": "arxiv-2025-laser-onn-training",
+      "figure": "F24",
+      "physical_page": 40,
+      "asset": "assets/arxiv-2025-laser-onn-training-F24.png",
+      "sha256": "166b16b34d67371aabe13425f05a39561bff01439516f107cc9bf8fb1ffdf912",
+      "width": 2250,
+      "height": 870,
+      "crop_box_pdf_points": [
+        123,
+        252,
+        498,
+        397
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "SPSA output first, Nout 2500; fix output alpha=.35 eps=.25, input Nin400. Shared MSE scale but differing axis limits; conditional sweeps not joint 4D optimum or confidence."
+    },
+    {
+      "id": "arxiv-2025-laser-onn-training-f27",
+      "source_id": "arxiv-2025-laser-onn-training",
+      "figure": "F27",
+      "physical_page": 43,
+      "asset": "assets/arxiv-2025-laser-onn-training-F27.png",
+      "sha256": "00d66060700447a14c471b9e3f1f8eed6e60715530f390ad34054d372655577c",
+      "width": 2166,
+      "height": 858,
+      "crop_box_pdf_points": [
+        99,
+        74,
+        460,
+        217
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "PEPG Nin=Nout=2500; 2D sigma-init/mean alpha MSE vs 1D sigma alpha train/test. Color encodings and ranges differ; no joint optimum or variance inference."
     }
   ],
   "sources": {
@@ -3577,8 +3615,8 @@
       "url": "https://arxiv.org/pdf/2503.16943v1",
       "bytes": 9340664,
       "sha256": "d93a2aafa197e2e49bead25fb0b5c80a10aa3723387c2a5b9de3226fa54b9860",
-      "license_evidence": "Exact version https://arxiv.org/abs/2503.16943v1 explicitly links CC BY 4.0. F32/F33/F34/F35, captions and §7 inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F32/F33/F34/F35 individually cropped at 432 dpi, original labels, axes and F32 inset preserved, captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2503.16943v1 explicitly links CC BY 4.0. F24/F27/F32/F33/F34/F35, captions and §§6–7 inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F24/F27/F32/F33/F34/F35 individually cropped at 432 dpi, original labels, axes and F32 inset preserved, captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
