@@ -746,3 +746,23 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **数据 → 画法：** 对多维配置用分组矩阵共享同一连续色标，离散失败类型另以文字叠加，缺测用纹理而非0色；正文写清原始分母、输入顺序、重试及运行限制。 对读 [F1/F2 目标硬件与模拟功能](design-specialized.md#hbf-eventlab-target-model)。
 
 </details>
+
+
+<a id="hbf-eventlab-f9"></a>
+## 原图卡：失败的工作负载更早结束，是否意味着更快？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![HBF-EventLab F9：不同交织粒度、片段释放间隔、16 KiB 与 128 KiB 工作负载终止时间，失败柱以 F 和斜纹标注。](../experimental/assets/arxiv-2026-hbf-eventlab-F9.png)](../experimental/assets/arxiv-2026-hbf-eventlab-F9.png)
+
+**F9，物理 p11，arXiv:2611.19861v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hbf-eventlab-f9) · [原文](https://arxiv.org/pdf/2611.19861v1#page=11)。
+
+**先看图：** 斜纹 F 柱比成功柱矮，能否判断失败配置性能更好？两个面板具有相同纵轴吗？
+
+<details><summary>读法与证据边界</summary>
+
+§4.2 固定四通道、各一 die 一 Bank，16 KiB 为4个原始 DLU，128 KiB 为32个；片段 i 的计划 Host release 时刻是 iΔ，不是 Device 实际收到时刻。两组分别采用4种交织粒度和8种释放间隔；除映射外固定输入及每通道数据量。终止时间从首次计划释放到每个原始逻辑片段成功、失败或取消；不是成功完成延迟，也非单片段平均值。失败配置禁用重试，装配超时后取消后续工作，尤其 128 KiB 面板在 Δ=128 ns 时 F 柱可能远低于成功的 4096 B 柱，不意味着吞吐更高。两面板纵轴范围不同；更大粒度缩短单 DLU 计划释放跨度，却可能延后后续通道开始 erase。因此需同时看成功状态和终止时长。所示为未校准的模拟时间，不是真机测量。
+
+**数据 → 画法：** 对成功与失败状态用独立纹理/标志，必要时另画成功率；分面注明工作量、纵轴范围、计时终点和取消/重试条件。 对读 [F1/F2 目标硬件与模拟功能](design-specialized.md#hbf-eventlab-target-model)。
+
+</details>

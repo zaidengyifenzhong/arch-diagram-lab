@@ -2794,6 +2794,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Frozen CUPTI activity union excludes idle, simulated synchronous access waits; actual tensor bytes on GPU; F1–F3 are coverage configurations not figure IDs; one request, 8 tokens; arithmetic consistency not physical calibration."
+    },
+    {
+      "id": "arxiv-2026-hbf-eventlab-f9",
+      "source_id": "arxiv-2026-hbf-eventlab",
+      "figure": "F9",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-hbf-eventlab-F9.png",
+      "sha256": "6ee69d30fb27364879d70c7a5a1e29f6ae6c95da34cd5c4dc4057f074bbdc4d8",
+      "width": 1458,
+      "height": 1104,
+      "crop_box_pdf_points": [
+        52,
+        83,
+        295,
+        267
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Terminal time includes success/failure/cancellation; workload panels have different vertical scales; 4/32 original DLUs; failures can end early, not better throughput; simulation not hardware measurement."
+    },
+    {
+      "id": "arxiv-2026-hbf-eventlab-f11",
+      "source_id": "arxiv-2026-hbf-eventlab",
+      "figure": "F11",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-hbf-eventlab-F11.png",
+      "sha256": "b469997a9efc69c988b733704b78654711d5201fe86bca8f43582a9f36948196",
+      "width": 1452,
+      "height": 1722,
+      "crop_box_pdf_points": [
+        52,
+        84,
+        294,
+        371
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Six paired simulation timelines; read release-to-completion vs program end from measurement start; 0/50 ns overlap erase; 1000 ns program nonpreemptive; no measured HBF."
     }
   ],
   "sources": {
@@ -3485,8 +3523,8 @@
       "url": "https://arxiv.org/pdf/2611.19861v1",
       "bytes": 1553714,
       "sha256": "c4633bbfcca2a5fdf80d8d8e5bd929540e68fcf75c64e87fa3598c4981760a21",
-      "license_evidence": "Exact version https://arxiv.org/abs/2611.19861v1 explicitly links CC BY 4.0; F7/F12, captions and §§4–5 inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F7/F12 individually cropped at 432 dpi; axes, labels, hatching, figure legends and color preserved; numbered captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2611.19861v1 explicitly links CC BY 4.0; F7/F9/F11/F12, captions and §§4–5 inspected; no separate third-party figure restriction or attribution.",
+      "modifications": "Whole F7/F9/F11/F12 individually cropped at 432 dpi; axes, labels, hatching, figure legends and color preserved; numbered captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

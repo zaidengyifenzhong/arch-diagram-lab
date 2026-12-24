@@ -139,3 +139,23 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 配对画同一目标函数随迭代数与墙钟时间的变化，保留同一颜色/误差轴；以达到共同阈值的时间比较，另说明训练运行条件。 对读 [F17 光路与训练反馈](design-specialized.md#laser-onn-training-loop) 和 [F33 单步开销](experimental-components.md#laser-onn-f33)。
 
 </details>
+
+
+<a id="hbf-eventlab-f11"></a>
+## 原图卡：同一请求的窗口等待和 Bank 忙期如何画？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![HBF-EventLab F11：FCFS 与 Read-priority 在三种窗口等待下的仿真时间线，含写收集、读窗口、等待与 Bank E/P/S。](../experimental/assets/arxiv-2026-hbf-eventlab-F11.png)](../experimental/assets/arxiv-2026-hbf-eventlab-F11.png)
+
+**F11，物理 p12，arXiv:2611.19861v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hbf-eventlab-f11) · [原文](https://arxiv.org/pdf/2611.19861v1#page=12)。
+
+**先看图：** 六个子图的读延迟箭头与写程序结束数字有相同计时起点和终点吗？增加 50 ns 窗口会使读延迟变长吗？
+
+<details><summary>读法与证据边界</summary>
+
+§4.4 四页预初始化，测量 t=0 对应绝对模拟时间10 µs；4 KiB 写在 t=0 释放，64 B 读在 t=0.2 µs 释放，访问同一 Bank 但无数据依赖。固定 FCFS Host 发送，N=0 禁用数量触发窗口释放，Regular hints；E/P/S 分别1/0.5/0.1 µs。横轴为从测量起点的模拟时间，读双箭头从 Host release 到 Host completion，写标数字从 t=0 到 program end，不含响应交付。0/50 ns 在 erase 内完成窗口等待，Read-priority 可在 erase 后先 sense，使读延迟1.403534→0.903534 µs，但写 program end 1.501767→1.601767 µs。1000 ns 窗口释放时 program 已进入非抢占执行，两个策略结果相同。图中时间不是物理 HBF 延迟，也不证明所有读负载均获益。
+
+**数据 → 画法：** 用共享模拟时间轴的多泳道表明请求、资源占用、窗口事件，配对相同输入；每个标注独立声明起止事件，突出非抢占反例。 对读 [F1/F2 目标硬件与模拟功能](design-specialized.md#hbf-eventlab-target-model)。
+
+</details>

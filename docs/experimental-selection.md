@@ -142,6 +142,8 @@
 | 物理器件极值表征与模型输入 | 对影响模型参数的多个条件分面，共享坐标和组别颜色；给每点明确统计对象（最差字线）与占比的分母，再另表模型参数或另图给预测误差。 | [STRAW F4](experimental-validation.md#straw-f4) |
 | 多资源组合配置、成功比例、分类事件、缺测 | 对多维配置用分组矩阵共享同一连续色标，离散失败类型另以文字叠加，缺测用纹理而非0色；正文写清原始分母、输入顺序、重试及运行限制。 | [HBF-EventLab F7](experimental-cost.md#hbf-eventlab-f7) |
 | 真实活动时间与模拟等待组成、不同 token 指标分母 | 将真实测得活动与模拟增量分色堆叠，注明冻结基准、父访问终点、假设无重叠及 token 分母；不把混合估计标作实测值。 | [HBF-EventLab F12](experimental-components.md#hbf-eventlab-f12) |
+| 完成时长与失败终止时长、跨工作量分面 | 对成功与失败状态用独立纹理/标志，必要时另画成功率；分面注明工作量、纵轴范围、计时终点和取消/重试条件。 | [HBF-EventLab F9](experimental-cost.md#hbf-eventlab-f9) |
+| 调度策略、窗口与资源竞争事件时间线 | 用共享模拟时间轴的多泳道表明请求、资源占用、窗口事件，配对相同输入；每个标注独立声明起止事件，突出非抢占反例。 | [HBF-EventLab F11](experimental-time.md#hbf-eventlab-f11) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

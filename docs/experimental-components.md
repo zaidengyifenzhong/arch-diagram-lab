@@ -694,6 +694,8 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 §5 用 RTX 5070 原生执行 Qwen3-0.6B F16 单请求、44-token prompt、8 输出 token；CUPTI 得到同步窗口内 kernel/memcpy/memset 活动区间并取并集，排除 idle gap，冻结顺序时长。灰色是零 HBF 等待的活动时间模型，不等于端到端物理 baseline；蓝色是 HBF-EventLab 模拟的同步父访问等待，实际权重字节仍留在 GPU、不与消费计算重叠，不是真实 HBF 数据传输或校准时延。配置 F1/F2/F3 指 FFN 1/4/28 层、注册18/72/504 MiB，不是图号或整个模型容量。TTFT 基准6.392→F3 20.166 ms，TPOT 是后续七个间隔均值4.872→18.647 ms。两者分母不同；bitwise identical logits/tokens 与0 ps时间记账残差只能验证功能/时间加法自洽，不能证明物理时间准确性。
 
+**从图到代码：** 作者的 [真实 GPU Qwen3 FFN 实验说明（real-gpu 分支）](https://github.com/sjtu-epcc/HBF-EventLab/blob/feat/real-gpu-sf-experiments/integrations/real_gpu/experiments/gpu_ffn/README.md) 指向 `compute-table.json`（冻结活动）、`gates.jsonl`（父访问）和 `paired-tokens.csv`（配对模拟 token 时间）。该说明明确区分模型时间与整个软件进程的 wall time；当前 [main 的模拟 GPU GPT-2 replay](https://github.com/sjtu-epcc/HBF-EventLab/blob/main/README.md) 是另一条实验路径，不能用默认 R2 配置代替论文的单通道 H0 实验。阅读代码说明即可核对口径，不必重新跑实验。
+
 **数据 → 画法：** 将真实测得活动与模拟增量分色堆叠，注明冻结基准、父访问终点、假设无重叠及 token 分母；不把混合估计标作实测值。 对读 [F1/F2 目标硬件与模拟功能](design-specialized.md#hbf-eventlab-target-model)。
 
 </details>
