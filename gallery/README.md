@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**70篇 / 288个非实验图示条目（285个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**71篇 / 290个非实验图示条目（287个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -396,3 +396,8 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 互连、网络接口与数据通路 · GPU 原生 RDMA 的 NIC 提交、四路径可靠传输与软硬件重传分工（样本外） · 2张
 
 [![OpenRDMA F2：上 GPU HBM/kernel 和 CPU，中 TX、重传、RX，底部四个 FTile Channel。](assets/arxiv-2026-openrdma-F2-0cf3239e69acc966.png)](papers/arxiv-2026-openrdma.md)
+
+## [PCM · arXiv v1 · 样本外补充](papers/arxiv-2026-pcm.md)
+互连、网络接口与数据通路 · 可移植拥塞控制/负载均衡 handler 与 NIC 数据通路的接口及 shell 编译（样本外） · 2张
+
+[![PCM F4：规范 (NUM_ACKS/HIGH_RTT/CWND) 生成 cc_event_hook，快照槽 0–3 与 handler 的访问对应。](assets/arxiv-2026-pcm-F4-02d53b0fa6ed84f6.png)](papers/arxiv-2026-pcm.md)

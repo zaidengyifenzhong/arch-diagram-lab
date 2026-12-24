@@ -383,3 +383,34 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 </details>
 
 [返回软件接口缩略入口](design-browse.md#browse-software) · [返回流水线缩略入口](design-browse.md#browse-flow)
+
+<a id="pcm-handler-shell"></a>
+## 74. PCM：软件策略的可移植接口，如何映射到不同 NIC？
+
+**先看图：** F3 的 controls 和 F4 的 Shell generator 是同一种箭头吗？快照槽是否就是硬件的物理寄存器地址？
+
+### F3 · 拥塞策略运行时循环与 NIC 原生控制对象
+
+[![PCM F3：A 为 transport/shell 事件到快照、handler、control；B 为 handler、specification、NIC datapath 三列映射。](../gallery/assets/arxiv-2026-pcm-F3-ba8bfd2bd7164235.png)](../gallery/papers/arxiv-2026-pcm.md#f3)
+
+*样本外原图 · arXiv:2610.13130v1，物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-pcm.md#f3) · [原文页](https://arxiv.org/pdf/2610.13130v1#page=4)*
+
+### F4 · 规范到 shell 的编译期生成与 handler 运行期快照
+
+[![PCM F4：规范 (NUM_ACKS/HIGH_RTT/CWND) 生成 cc_event_hook，快照槽 0–3 与 handler 的访问对应。](../gallery/assets/arxiv-2026-pcm-F4-02d53b0fa6ed84f6.png)](../gallery/papers/arxiv-2026-pcm.md#f4)
+
+*样本外原图 · arXiv:2610.13130v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-pcm.md#f4) · [原文页](https://arxiv.org/pdf/2610.13130v1#page=5)*
+
+<details><summary>答案与可复用画法</summary>
+
+§5.1 左侧 A 的编号是运行时事件累计、快照、handler 执行和控制值提交，B 把 signals、variables、constants、controls 的语义接口与原生 NIC 流分开；例如 signals 可由 MIN/MAX/SUM/LAST 聚合，controls 映射窗口、速率、credit 或 EV。箭头不是四个物理流水级或每个包必触发。一个 handler 的上下文对应一条 flow，多 handler 组合要求控制对象不重叠；如何将事件匹配到 flow 不由 PCM 统一规定。
+
+**画法：** 画运行时反馈循环时标对象和状态所有权；另用接口映射图解释抽象控制与硬件实现，不将 API 方框当作实际硬件模块。
+
+§5.2 左侧规范将 ACK 事件 SUM 与 RTT probe LAST 定义为两种 signal 和 trigger，shell generator 生成累计、触发条件、四槽 snapshot 及提交代码；右侧 handler 读 mask/控制和 signal，再更新 CWND。示例将 10 ns 平台 tick 转为 100 ns PCM tick（除10），150 tick 对应 15 µs。蓝色大箭头是编译生成，虚线连接规范字段、生成代码与运行期快照访问，并非网络数据拷贝或耗时。正文指出后端不能恢复硬件未提供的信号/控制，比如 ConnectX 后端缺 path selection 会拒绝 LB handler；源码能编译不等于部署行为等价。
+
+**画法：** 用名称、颜色和槽号建立规范与生成代码的一一对应；把工具生成与部署后的事件处理分成两类关系。
+
+</details>
+
+[返回软件接口缩略入口](design-browse.md#browse-software) · [返回工具流程缩略入口](design-browse.md#browse-simulation)

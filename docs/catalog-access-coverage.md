@@ -40,20 +40,20 @@ OSDI＋ATC 的固定样本共 18 篇，其中 18 篇有专门导读、0 篇有�
 
 | 范围 | 论文数 | 图示条目数 |
 |---|---:|---:|
-| 非实验图库合计 | 70 | 288 |
+| 非实验图库合计 | 71 | 290 |
 | 固定100篇样本内 | 39 | 183 |
-| 样本外补充 | 31 | 105 |
+| 样本外补充 | 32 | 107 |
 
 | 单条许可 | 条目数 |
 |---|---:|
 | CC BY 2.5 | 1 |
-| CC BY 4.0 | 271 |
+| CC BY 4.0 | 273 |
 | CC BY-NC-SA 4.0 | 6 |
 | CC0 1.0 | 10 |
 
 单图许可与署名仍以[逐图清单](../gallery/licenses.json)为准，许可汇总不改变任何条目的适用条件。样本外论文不计入固定100篇入口覆盖。
 
-样本外图页：[arxiv-2022-optical-sensing](../gallery/papers/arxiv-2022-optical-sensing.md) · [arxiv-2022-photofourier](../gallery/papers/arxiv-2022-photofourier.md) · [arxiv-2023-coaxial](../gallery/papers/arxiv-2023-coaxial.md) · [arxiv-2024-blockllm](../gallery/papers/arxiv-2024-blockllm.md) · [arxiv-2024-caraserve](../gallery/papers/arxiv-2024-caraserve.md) · [arxiv-2024-keyformer](../gallery/papers/arxiv-2024-keyformer.md) · [arxiv-2025-sdr-rdma](../gallery/papers/arxiv-2025-sdr-rdma.md) · [arxiv-2025-straw](../gallery/papers/arxiv-2025-straw.md) · [arxiv-2026-beyond-binary](../gallery/papers/arxiv-2026-beyond-binary.md) · [arxiv-2026-evolving-workloads](../gallery/papers/arxiv-2026-evolving-workloads.md) · [arxiv-2026-openrdma](../gallery/papers/arxiv-2026-openrdma.md) · [asplos-2026-crest](../gallery/papers/asplos-2026-crest.md) · [asplos-2026-isamore](../gallery/papers/asplos-2026-isamore.md) · [asplos-2026-pipm](../gallery/papers/asplos-2026-pipm.md) · [asplos-2026-vcxlgen](../gallery/papers/asplos-2026-vcxlgen.md) · [atc-2025-deepserve](../gallery/papers/atc-2025-deepserve.md) · [dac-2026-hypas](../gallery/papers/dac-2026-hypas.md) · [eurosys-2026-fix](../gallery/papers/eurosys-2026-fix.md) · [eurosys-2026-ldc](../gallery/papers/eurosys-2026-ldc.md) · [grades-nda-2025-gnn-stream](../gallery/papers/grades-nda-2025-gnn-stream.md) · [ics-2025-fused3s](../gallery/papers/ics-2025-fused3s.md) · [iiswc-2026-cxlclustersim](../gallery/papers/iiswc-2026-cxlclustersim.md) · [isca-2025-assassyn](../gallery/papers/isca-2025-assassyn.md) · [ispass-2024-muchisim](../gallery/papers/ispass-2024-muchisim.md) · [ispass-2026-gem5-reproducible](../gallery/papers/ispass-2026-gem5-reproducible.md) · [mascots-2025-opencxd](../gallery/papers/mascots-2025-opencxd.md) · [socc-2025-hmfs](../gallery/papers/socc-2025-hmfs.md) · [sosp-2026-xtra](../gallery/papers/sosp-2026-xtra.md) · [taco-2026-looppoint](../gallery/papers/taco-2026-looppoint.md) · [tcad-2025-thermal](../gallery/papers/tcad-2025-thermal.md) · [todaes-2026-redon](../gallery/papers/todaes-2026-redon.md)。
+样本外图页：[arxiv-2022-optical-sensing](../gallery/papers/arxiv-2022-optical-sensing.md) · [arxiv-2022-photofourier](../gallery/papers/arxiv-2022-photofourier.md) · [arxiv-2023-coaxial](../gallery/papers/arxiv-2023-coaxial.md) · [arxiv-2024-blockllm](../gallery/papers/arxiv-2024-blockllm.md) · [arxiv-2024-caraserve](../gallery/papers/arxiv-2024-caraserve.md) · [arxiv-2024-keyformer](../gallery/papers/arxiv-2024-keyformer.md) · [arxiv-2025-sdr-rdma](../gallery/papers/arxiv-2025-sdr-rdma.md) · [arxiv-2025-straw](../gallery/papers/arxiv-2025-straw.md) · [arxiv-2026-beyond-binary](../gallery/papers/arxiv-2026-beyond-binary.md) · [arxiv-2026-evolving-workloads](../gallery/papers/arxiv-2026-evolving-workloads.md) · [arxiv-2026-openrdma](../gallery/papers/arxiv-2026-openrdma.md) · [arxiv-2026-pcm](../gallery/papers/arxiv-2026-pcm.md) · [asplos-2026-crest](../gallery/papers/asplos-2026-crest.md) · [asplos-2026-isamore](../gallery/papers/asplos-2026-isamore.md) · [asplos-2026-pipm](../gallery/papers/asplos-2026-pipm.md) · [asplos-2026-vcxlgen](../gallery/papers/asplos-2026-vcxlgen.md) · [atc-2025-deepserve](../gallery/papers/atc-2025-deepserve.md) · [dac-2026-hypas](../gallery/papers/dac-2026-hypas.md) · [eurosys-2026-fix](../gallery/papers/eurosys-2026-fix.md) · [eurosys-2026-ldc](../gallery/papers/eurosys-2026-ldc.md) · [grades-nda-2025-gnn-stream](../gallery/papers/grades-nda-2025-gnn-stream.md) · [ics-2025-fused3s](../gallery/papers/ics-2025-fused3s.md) · [iiswc-2026-cxlclustersim](../gallery/papers/iiswc-2026-cxlclustersim.md) · [isca-2025-assassyn](../gallery/papers/isca-2025-assassyn.md) · [ispass-2024-muchisim](../gallery/papers/ispass-2024-muchisim.md) · [ispass-2026-gem5-reproducible](../gallery/papers/ispass-2026-gem5-reproducible.md) · [mascots-2025-opencxd](../gallery/papers/mascots-2025-opencxd.md) · [socc-2025-hmfs](../gallery/papers/socc-2025-hmfs.md) · [sosp-2026-xtra](../gallery/papers/sosp-2026-xtra.md) · [taco-2026-looppoint](../gallery/papers/taco-2026-looppoint.md) · [tcad-2025-thermal](../gallery/papers/tcad-2025-thermal.md) · [todaes-2026-redon](../gallery/papers/todaes-2026-redon.md)。
 
 ## 最近一次入口扩充
 

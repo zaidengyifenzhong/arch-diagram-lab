@@ -6383,6 +6383,50 @@
       "attribution": "Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "OpenRDMA F2：上 GPU HBM/kernel 和 CPU，中 TX、重传、RX，底部四个 FTile Channel。",
       "source_note": "§3 三条端到端路径：GPU doorbell 触发 NIC 组装 WQE、DMA 取负载并散射包；接收端 packet buffer、parser、RQ Bitmap、DMA placement 和 Ordered Queue Manager 生成可消费 flag；重传方向由 ACK/SACK/NAK、WQE record/scoreboard/Timer 反馈到发送路径。红实线为软件协调重传逻辑，红虚框标可替换部分，不意味着每个发包都过 CPU，也不能把两个虚框视为两片 NIC。四个 FTile 通道各画 100GE MAC 是架构参数，从图不能推出实际 400 Gbps。摘要写 FPGA 原型正在开发，不等同已落地真机。"
+    },
+    {
+      "id": "arxiv-2026-pcm-F3-ba8bfd2bd7164235",
+      "asset": "assets/arxiv-2026-pcm-F3-ba8bfd2bd7164235.png",
+      "paper_id": "arxiv-2026-pcm",
+      "paper_short": "PCM · arXiv v1 · 样本外补充",
+      "paper_title": "PCM: Programmable Congestion Management for Terabit RDMA NICs",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "拥塞策略运行时循环与 NIC 原生控制对象",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 3036,
+      "height": 762,
+      "source_url": "https://arxiv.org/pdf/2610.13130v1",
+      "source_page_url": "https://arxiv.org/pdf/2610.13130v1#page=4",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Mikhail Khalilov, Timo Schneider, Tommaso Bonato, Siyuan Shen, Marcin Chrapek, Yehor Kozyr, Alberto Merino, Rip Sohan, Surendra Anubolu, Mohan Kalkunte, Ahmad Ghalayini, Abdul Kabbani, Torsten Hoefler. PCM: Programmable Congestion Management for Terabit RDMA NICs. Version: arXiv:2610.13130v1, 9 October 2026, 16-page preprint. DOI: https://doi.org/10.48550/arXiv.2610.13130. Source: https://arxiv.org/pdf/2610.13130v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "PCM F3：A 为 transport/shell 事件到快照、handler、control；B 为 handler、specification、NIC datapath 三列映射。",
+      "source_note": "§5.1 左侧 A 的编号是运行时事件累计、快照、handler 执行和控制值提交，B 把 signals、variables、constants、controls 的语义接口与原生 NIC 流分开；例如 signals 可由 MIN/MAX/SUM/LAST 聚合，controls 映射窗口、速率、credit 或 EV。箭头不是四个物理流水级或每个包必触发。一个 handler 的上下文对应一条 flow，多 handler 组合要求控制对象不重叠；如何将事件匹配到 flow 不由 PCM 统一规定。"
+    },
+    {
+      "id": "arxiv-2026-pcm-F4-02d53b0fa6ed84f6",
+      "asset": "assets/arxiv-2026-pcm-F4-02d53b0fa6ed84f6.png",
+      "paper_id": "arxiv-2026-pcm",
+      "paper_short": "PCM · arXiv v1 · 样本外补充",
+      "paper_title": "PCM: Programmable Congestion Management for Terabit RDMA NICs",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "规范到 shell 的编译期生成与 handler 运行期快照",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 3036,
+      "height": 858,
+      "source_url": "https://arxiv.org/pdf/2610.13130v1",
+      "source_page_url": "https://arxiv.org/pdf/2610.13130v1#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Mikhail Khalilov, Timo Schneider, Tommaso Bonato, Siyuan Shen, Marcin Chrapek, Yehor Kozyr, Alberto Merino, Rip Sohan, Surendra Anubolu, Mohan Kalkunte, Ahmad Ghalayini, Abdul Kabbani, Torsten Hoefler. PCM: Programmable Congestion Management for Terabit RDMA NICs. Version: arXiv:2610.13130v1, 9 October 2026, 16-page preprint. DOI: https://doi.org/10.48550/arXiv.2610.13130. Source: https://arxiv.org/pdf/2610.13130v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "PCM F4：规范 (NUM_ACKS/HIGH_RTT/CWND) 生成 cc_event_hook，快照槽 0–3 与 handler 的访问对应。",
+      "source_note": "§5.2 左侧规范将 ACK 事件 SUM 与 RTT probe LAST 定义为两种 signal 和 trigger，shell generator 生成累计、触发条件、四槽 snapshot 及提交代码；右侧 handler 读 mask/控制和 signal，再更新 CWND。示例将 10 ns 平台 tick 转为 100 ns PCM tick（除10），150 tick 对应 15 µs。蓝色大箭头是编译生成，虚线连接规范字段、生成代码与运行期快照访问，并非网络数据拷贝或耗时。正文指出后端不能恢复硬件未提供的信号/控制，比如 ConnectX 后端缺 path selection 会拒绝 LB handler；源码能编译不等于部署行为等价。"
     }
   ],
   "paper_objects": [
@@ -6735,6 +6779,11 @@
       "paper_id": "arxiv-2026-openrdma",
       "object_group": "互连、网络接口与数据通路",
       "specific_object": "GPU 原生 RDMA 的 NIC 提交、四路径可靠传输与软硬件重传分工（样本外）"
+    },
+    {
+      "paper_id": "arxiv-2026-pcm",
+      "object_group": "互连、网络接口与数据通路",
+      "specific_object": "可移植拥塞控制/负载均衡 handler 与 NIC 数据通路的接口及 shell 编译（样本外）"
     }
   ],
   "reading_guides": [
@@ -9453,7 +9502,31 @@
           "url": "https://arxiv.org/pdf/2611.07559v1#page=10"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-pcm",
+      "primary_object": "互连、网络接口与数据通路",
+      "specific_object": "可移植拥塞控制/负载均衡 handler 与 NIC 数据通路的接口及 shell 编译（样本外）",
+      "conditional_design_advice": "用相同逻辑对象名称对应接口、平台实现及生成代码；区分编译期生成与运行期反馈。",
+      "this_paper_figure_sequence": "F3（p4）运行时控制对象与数据通路 → F4（p5）shell 生成与示例 handler",
+      "source_ambiguity_or_scope": "arXiv:2610.13130v1, 9 October 2026, 16-page preprint；源码兼容不是行为等价，反馈粒度、单位和控制能力依赖后端；示意代码非量测。",
+      "source_examples": [
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2610.13130v1#page=4"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2610.13130v1#page=5"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录70篇论文的288个非实验图示条目（285个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA 共31篇／105条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录71篇论文的290个非实验图示条目（287个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM 共32篇／107条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

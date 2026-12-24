@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **73 个案例、187 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **74 个案例、189 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -13,16 +13,16 @@
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/ispass-2024-muchisim-F1-94156231bf1be12c.png" alt="MuchiSim F1：Tile 内部、计算芯粒、封装、节点与集群五层目标硬件抽象。" width="240">](design-browse.md#browse-hardware-tool) |
 | [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-openrdma-F2-0cf3239e69acc966.png" alt="OpenRDMA F2：上 GPU HBM/kernel 和 CPU，中 TX、重传、RX，底部四个 FTile Channel。" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-openrdma-F1-dc30ef2c06fe7774.png" alt="OpenRDMA F1：传统 CPU proxy、IBGDA、OpenRDMA 用三色及编号表示控制路径，共用网络与负载传输。" width="240">](design-browse.md#browse-flow) |
-| [软件接口与运行时](design-browse.md#browse-software) | [<img src="../gallery/assets/tcad-2025-thermal-F2-762781101271bc7a.png" alt="2D-ThermAl F2：电路 netlist 和活动表输入 EDA，再由 FEA 生成初始与后续热场。" width="240">](design-browse.md#browse-software) |
+| [软件接口与运行时](design-browse.md#browse-software) | [<img src="../gallery/assets/arxiv-2026-pcm-F3-ba8bfd2bd7164235.png" alt="PCM F3：A 为 transport/shell 事件到快照、handler、control；B 为 handler、specification、NIC datapath 三列映射。" width="240">](design-browse.md#browse-software) |
 | [协议与状态表示](design-browse.md#browse-state) | [<img src="../gallery/assets/arxiv-2025-straw-F6-626cfb0e6c85ca1a.png" alt="STRAW F6：REC 计数表、相邻/非相邻读取数计算、RPT 参数表与阈值判断。" width="240">](design-browse.md#browse-state) |
-| [仿真与执行工作流](design-browse.md#browse-simulation) | [<img src="../gallery/assets/iiswc-2026-cxlclustersim-F3-589469f8c8f23a66.png" alt="CXL-ClusterSim F3：理想流程在 ROI 起点全局同步并从功能快进切换到计时精确模式。" width="240">](design-browse.md#browse-simulation) |
+| [仿真与执行工作流](design-browse.md#browse-simulation) | [<img src="../gallery/assets/arxiv-2026-pcm-F4-02d53b0fa6ed84f6.png" alt="PCM F4：规范 (NUM_ACKS/HIGH_RTT/CWND) 生成 cc_event_hook，快照槽 0–3 与 handler 的访问对应。" width="240">](design-browse.md#browse-simulation) |
 
 ## 完整案例分册
 
 - [系统边界、协议与资源表示](design-systems.md)：65 张完整原图卡。
 - [硬件组织、接口与工作划分](design-organization.md)：20 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
-- [数据域、专用系统与验证](design-specialized.md)：29 张完整原图卡。
+- [数据域、专用系统与验证](design-specialized.md)：31 张完整原图卡。
 
 [全部缩略图与按名称导航](design-browse.md) · [读图练习](exercises.md)
 
@@ -889,3 +889,6 @@
 
 <a id="thermal-data-model"></a>
 [thermal-data-model](design-specialized.md#thermal-data-model)
+
+<a id="pcm-handler-shell"></a>
+[pcm-handler-shell](design-specialized.md#pcm-handler-shell)

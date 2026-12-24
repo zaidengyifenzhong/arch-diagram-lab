@@ -284,5 +284,6 @@
   "53-协同架构软件流程硬件阵列与局部构件分层": "docs/design-specialized.md#53-协同架构软件流程硬件阵列与局部构件分层",
   "stackengine-pipeline-labels": "docs/design-specialized.md#stackengine-pipeline-labels",
   "54-处理器概览部件路径窗口与阶段标注分开读": "docs/design-specialized.md#54-处理器概览部件路径窗口与阶段标注分开读",
-  "thermal-data-model": "docs/design-specialized.md#thermal-data-model"
+  "thermal-data-model": "docs/design-specialized.md#thermal-data-model",
+  "pcm-handler-shell": "docs/design-specialized.md#pcm-handler-shell"
 }

@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 73 个案例、187 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 74 个案例、189 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -150,6 +150,7 @@
 
 | 原图 | 读图边界 |
 |---|---|
+| **拥塞策略运行时循环与 NIC 原生控制对象**<br>[<img src="../gallery/assets/arxiv-2026-pcm-F3-ba8bfd2bd7164235.png" alt="PCM F3：A 为 transport/shell 事件到快照、handler、control；B 为 handler、specification、NIC datapath 三列映射。" width="240">](../gallery/papers/arxiv-2026-pcm.md#f3)<br>[F3 · p4 · 署名与许可](../gallery/papers/arxiv-2026-pcm.md#f3) · [读法](design-specialized.md#pcm-handler-shell) | 画运行时反馈循环时标对象和状态所有权；另用接口映射图解释抽象控制与硬件实现，不将 API 方框当作实际硬件模块。 |
 | **EDA 功耗输入到有限元热场标签的数据生成流程**<br>[<img src="../gallery/assets/tcad-2025-thermal-F2-762781101271bc7a.png" alt="2D-ThermAl F2：电路 netlist 和活动表输入 EDA，再由 FEA 生成初始与后续热场。" width="240">](../gallery/papers/tcad-2025-thermal.md#f2)<br>[F2 · p3 · 署名与许可](../gallery/papers/tcad-2025-thermal.md#f2) · [读法](design-specialized.md#thermal-data-model) | EDA/FEA 数据准备并非模型推理。 |
 | **离线块库与在线服务系统双域总览**<br>[<img src="../gallery/assets/arxiv-2024-blockllm-F1-203a03d7ce9afbf3.png" alt="BlockLLM F1：离线 block zoo、等价关系与 stitch，在线 scheduler、agent、请求与 KV cache。" width="240">](../gallery/papers/arxiv-2024-blockllm.md#f1)<br>[F1 · p2 · 署名与许可](../gallery/papers/arxiv-2024-blockllm.md#f1) · [读法](design-systems.md#blockllm-block-zoo) | 候选表与在线调用区分，逻辑块不是物理 GPU。 |
 | [<img src="../gallery/assets/asplos-2026-isamore-F1-dd8575ea400bbce8.png" alt="ISAMORE F1：热点语法合并与领域级语义复用的动机示意图。" width="240">](../gallery/assets/asplos-2026-isamore-F1-dd8575ea400bbce8.png)<br>[F1 原图与署名](../gallery/papers/asplos-2026-isamore.md#f1) | [动机：比较候选式和复用范围](design-execution.md#isamore-motivation-comparison)：示例操作数不能替代实测面积或速度。 |
@@ -234,6 +235,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **规范到 shell 的编译期生成与 handler 运行期快照**<br>[<img src="../gallery/assets/arxiv-2026-pcm-F4-02d53b0fa6ed84f6.png" alt="PCM F4：规范 (NUM_ACKS/HIGH_RTT/CWND) 生成 cc_event_hook，快照槽 0–3 与 handler 的访问对应。" width="240">](../gallery/papers/arxiv-2026-pcm.md#f4)<br>[F4 · p5 · 署名与许可](../gallery/papers/arxiv-2026-pcm.md#f4) · [读法](design-specialized.md#pcm-handler-shell) | 用名称、颜色和槽号建立规范与生成代码的一一对应；把工具生成与部署后的事件处理分成两类关系。 |
 | **F3：理想切换**<br>[<img src="../gallery/assets/iiswc-2026-cxlclustersim-F3-589469f8c8f23a66.png" alt="CXL-ClusterSim F3：理想流程在 ROI 起点全局同步并从功能快进切换到计时精确模式。" width="240">](../gallery/assets/iiswc-2026-cxlclustersim-F3-589469f8c8f23a66.png)<br>[原图署名](../gallery/papers/iiswc-2026-cxlclustersim.md#f3) · [对读](design-systems.md#cxlclustersim-roi-timeline) | **F4：检查点实际实现**<br>[<img src="../gallery/assets/iiswc-2026-cxlclustersim-F4-1bd8c2fd05a004e8.png" alt="CXL-ClusterSim F4：gem5 功能初始化写检查点，恢复到 gem5/SST 后开始计时精确 ROI。" width="240">](../gallery/assets/iiswc-2026-cxlclustersim-F4-1bd8c2fd05a004e8.png)<br>[原图署名](../gallery/papers/iiswc-2026-cxlclustersim.md#f4) · [对读](design-systems.md#cxlclustersim-roi-timeline) |
 | **先选样本，还是先确定测量边界？**<br>[<img src="../gallery/assets/taco-2026-looppoint-F2-b5924a78d7c491e0.png" alt="LoopPoint F2：抽样选择与模拟执行的工作流" width="240">](../gallery/papers/taco-2026-looppoint.md#f2)<br>[LoopPoint F2 · 完整图与署名](../gallery/papers/taco-2026-looppoint.md#f2) · [读法](design-systems.md#workflow) | **生成的仿真器怎样调度与提交？**<br>[<img src="../gallery/assets/isca-2025-assassyn-F9-23bf8e60dca171d9.png" alt="Assassyn F9：生成的 Rust 周期精确仿真器的调度与提交机制" width="240">](../gallery/papers/isca-2025-assassyn.md#f9)<br>[Assassyn F9 · 完整图与署名](../gallery/papers/isca-2025-assassyn.md#f9) · [读法](design-systems.md#simulator-vs-rtl) |
 | **磁盘镜像制作和模拟运行是不是同一条流水线？**<br>[<img src="../gallery/assets/ispass-2026-gem5-reproducible-F2-1cafc1202dfba282.png" alt="gem5 Resources F2：磁盘镜像构造与启动 hypercall 工作流两面板，标明可选分支和输入二进制来源。" width="240">](../gallery/assets/ispass-2026-gem5-reproducible-F2-1cafc1202dfba282.png)<br>[F2 原图与署名](../gallery/papers/ispass-2026-gem5-reproducible.md#f2) | [镜像准备与运行事件分面](design-execution.md#gem5-image-boot-workflow)：构建产物、输入来源和运行事件分别说明。 |
