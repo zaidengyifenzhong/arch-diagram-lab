@@ -299,5 +299,6 @@
   "itersim-single-gpu-boundary": "docs/design-specialized.md#itersim-single-gpu-boundary",
   "uniference-logical-time": "docs/design-specialized.md#uniference-logical-time",
   "kis-s-control-loop": "docs/design-specialized.md#kis-s-control-loop",
-  "hbf-eventlab-interleave": "docs/design-specialized.md#hbf-eventlab-interleave"
+  "hbf-eventlab-interleave": "docs/design-specialized.md#hbf-eventlab-interleave",
+  "sdr-rdma-completion-reliability": "docs/design-specialized.md#sdr-rdma-completion-reliability"
 }

@@ -753,3 +753,33 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 </details>
 
 [返回数据流缩略图](design-browse.md#browse-flow)
+
+
+<a id="sdr-rdma-completion-reliability"></a>
+## 85. SDR-RDMA：包级接收、应用可用 chunk 与可靠完成如何分开画？
+
+**先看图：** F4 的 CQE 产生时，应用一定能读到完整 chunk 吗？F8 的粗线和两条向下时间轴，能比较哪种重传更快吗？
+
+### F4 · 包级完成与接收端 chunk bitmap 的两层更新
+
+[![SDR-RDMA F4：recv/CTS、4个单包 Write-with-Immediate、后端 packet bitmap 与前端两位 chunk bitmap。](../gallery/assets/arxiv-2025-sdr-rdma-F4-46694d5194abd244.png)](../gallery/papers/arxiv-2025-sdr-rdma.md#f4)
+
+*样本外原图 · arXiv:2505.05366v2，物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-sdr-rdma.md#f4) · [原文页](https://arxiv.org/pdf/2505.05366v2#page=4)*
+
+### F8 · SR 重传与 EC 失败后回退的两种协议时序
+
+[![SDR-RDMA F8：左侧 SR 的数据、ACK、RTO 与重复重传；右侧 EC block、FTO、NACK 和回退 SR。](../gallery/assets/arxiv-2025-sdr-rdma-F8-1316dff6a3e06259.png)](../gallery/papers/arxiv-2025-sdr-rdma.md#f8)
+
+*样本外原图 · arXiv:2505.05366v2，物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-sdr-rdma.md#f8) · [原文页](https://arxiv.org/pdf/2505.05366v2#page=6)*
+
+<details><summary>答案与可复用画法</summary>
+
+**F4：** §3.1–3.2：图例中的四个包映射到两个 chunk，先 post recv 创建两层 bitmap，通过带外 CTS 允许发送；每 packet 单独以 UC Write-with-Immediate 发送，而不是每个 chunk 一个多包 UC 消息。网络 RDMA 引擎直接将 payload 写到用户缓冲，backend 收到 CQE 后根据立即数字段定位消息和包。正文 §3.2.4 的32-bit transport immediate 分成10 bit message ID、18 bit packet offset、4 bit user immediate 重建（末字段未画）；是该设计选择而非所有 UC 固定格式。图中后端 00|00→10|00→11|00→11|10→11|11；只有 chunk 内两包均到达时前端对应位才置1，故00→00→10→10→11。此图按顺序到达举例，不能由它推出有序网络保证；单包发送的动机在于允许乱序到达。缓冲内字母为示意，原图发送 Buf 显示 abcc，最终接收 Buf 字母与中间示例也不完全一致，保留原图不替换；真正的数据语义以 offset/bitmap 和正文为证，不以示意字母证明 payload 校验。CQE 与应用层可用 chunk、全消息可靠完成是不同事件，图无时钟单位，也未画实际吞吐。
+
+**F8：** §4.1–4.2：左为四包 SR 示例，Pkt2 首发丢失；receiver 周期性读取 bitmap，ACK 含累计连续接收范围和后续选择性位图。RTO 后重发2号包，图中随后返回 ACK4，但该 ACK 本身丢失，第二次 RTO 再重发2号，直到 ACK4 返回。右为八包 EC(2,1) 示例，粗箭头是 FEC block 而不是实测带宽，EC 用额外 parity 换取可恢复缺片；当数据与校验组合丢失超过可恢复条件时，接收端 FTO 到期以 NACK 指示失败子消息，再对相应数据子消息走 SR（图标 Blk2/Blk4）。FTO 从观察到消息首个 chunk 开始，另有全局 timeout；不是等所有 sender 发送结束才启动。右图的 NACK1001 是示例编码，不凭位串逐位推导未说明的字段顺序。两条协议时间轴不共用带刻度的时长比例，左四包与右八包也并非等量数据对照，虚线 ACK/NACK 走所选控制路由；正文说明双单向连接只是本分析选择而非硬要求。不能以箭头数量或长度断言 EC 必然更快，模型的完成时间边界是发送方从首 chunk 注入到最后未确认 chunk 的 ACK 到达；需另核掉包率、RTT、带宽、消息长与 parity 开销。
+
+**画法：** 按主体分泳道，同时保留 packet、chunk 和 message 三种状态更新边界；分别标数据、反馈、定时器和错误事件，必要时添字典明确 bit 语义。画例子不是画统计结果，跨协议比较需再给同条件量化图。对读 [F5/F6](design-specialized.md#sdr-rdma-address-late-packet) 和 [OpenRDMA F15](experimental-cost.md#openrdma-f15)。
+
+</details>
+
+[返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)
