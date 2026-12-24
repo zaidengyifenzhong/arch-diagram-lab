@@ -123,6 +123,8 @@
 | 内部额外工作量随机制与磨损配置变化 | 用分组柱按工作负载和磨损条件配对，标清归一化分母；不要把内部额外工作量当寿命或全部写入。 | [STRAW F8](experimental-components.md#straw-f8) |
 | 归一化尾分位数与机制内部计数对读 | 保持组别与基准一致、另列分位数及指标单位；不把相对分位数当完整请求分布，图注冲突必须保留。 | [STRAW F9](experimental-cost.md#straw-f9) |
 | 单个系统各部件功耗份额 | 饼图适合组成单一整体且份额总和为 100%；跨系统或比较绝对 W 应用同轴柱/分组堆叠柱，显式保留总量。 | [PhotoFourier F6](experimental-components.md#photofourier-f6) |
+| 同一指标的两个组成分布与不同绝对总量 | 比较两个组成分布并保留各自总量；若结论是绝对功耗，用同一 W 轴的堆叠柱或另列总量，不能只比较角度。 | [PhotoFourier F12](experimental-components.md#photofourier-f12) |
+| 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |
 | 总数据规模与单笔事务工作量的不同影响 | 两种自变量分面并写清各自固定量；双轴逐指标读数，线性吞吐不与对数尾延迟按高度比较 | [XTRA F1：Tigon 动机实验](experimental-sensitivity.md#xtra-f1) |

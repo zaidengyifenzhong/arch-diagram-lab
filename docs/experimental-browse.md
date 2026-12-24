@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **127 张实验原图（29 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **129 张实验原图（29 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -113,6 +113,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **两种芯片版本的功耗扇区能直接比较瓦数吗？**<br>[<img src="../experimental/assets/arxiv-2022-photofourier-F12.png" alt="PhotoFourier F12：CG 与 NG 两种模型的功耗组成饼图。" width="260">](../experimental/assets/arxiv-2022-photofourier-F12.png)<br>[读法](experimental-components.md#photofourier-f12) · [署名](../experimental/README.md#photofourier-f12) | 比较两个组成分布并保留各自总量；若结论是绝对功耗，用同一 W 轴的堆叠柱或另列总量，不能只比较角度。 |
 | **单一系统功耗构成为什么可以画饼图，跨系统却不宜只比扇区？**<br>[<img src="../experimental/assets/arxiv-2022-photofourier-F6.png" alt="PhotoFourier F6：单 PFCU 基准功耗构成，DAC 43%、ADC 42%、MRR 11%、互连 3%、激光 1%。" width="260">](../experimental/assets/arxiv-2022-photofourier-F6.png)<br>[读法](experimental-components.md#photofourier-f6) · [署名](../experimental/README.md#photofourier-f6) | 饼图适合组成单一整体且份额总和为 100%；跨系统或比较绝对 W 应用同轴柱/分组堆叠柱，显式保留总量。 |
 | **回收引起的额外页复制有多少，怎样比较内部工作量？**<br>[<img src="../experimental/assets/arxiv-2025-straw-F8.png" alt="STRAW F8：1K/2K PEC 各六种工作负载下三方案对 BLOCK 归一化的 RR 页复制数量。" width="260">](../experimental/assets/arxiv-2025-straw-F8.png)<br>[读法](experimental-components.md#straw-f8) · [署名](../experimental/README.md#straw-f8) | 用分组柱按工作负载和磨损条件配对，标清归一化分母；不要把内部额外工作量当寿命或全部写入。 |
 | **同一优化既节省访存又增加计算，怎样画出净收益？**<br>[<img src="../experimental/assets/arxiv-2024-keyformer-F10.png" alt="Keyformer F10：四种序列长度下归一化 KV 搬运和点积时间，左侧 Keyformer 柱叠加 Gumbel Softmax 开销。" width="260">](../experimental/assets/arxiv-2024-keyformer-F10.png)<br>[读法](experimental-components.md#keyformer-f10) · [署名](../experimental/README.md#keyformer-f10) | 分面归一化的分母独立，同单位的新增开销可堆叠，不能跨面板相加得到端到端加速。 |
@@ -150,6 +151,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **跨论文对比中，缺失柱、对数轴与不同功耗口径怎么读？**<br>[<img src="../experimental/assets/arxiv-2022-photofourier-F13.png" alt="PhotoFourier F13：三个 ImageNet CNN 的吞吐、能效及逆 EDP 分组柱。" width="260">](../experimental/assets/arxiv-2022-photofourier-F13.png)<br>[读法](experimental-cost.md#photofourier-f13) · [署名](../experimental/README.md#photofourier-f13) | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 |
 | **低精度转换前的累加深度如何影响分类精度，FP 参考怎样标？**<br>[<img src="../experimental/assets/arxiv-2022-photofourier-F7.png" alt="PhotoFourier F7：ResNet-s 的 fp_psum 与六种 temporal accumulation depth 精度柱。" width="260">](../experimental/assets/arxiv-2022-photofourier-F7.png)<br>[读法](experimental-cost.md#photofourier-f7) · [署名](../experimental/README.md#photofourier-f7) | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 |
 | **像素预算与压缩倍率互为换算，如何在一图表达精度取舍？**<br>[<img src="../experimental/assets/arxiv-2022-optical-sensing-F4.png" alt="Optical image sensing F4：上方瓶颈像素数、下方逆向对数压缩倍率，五种模型测试精度折线。" width="260">](../experimental/assets/arxiv-2022-optical-sensing-F4.png)<br>[读法](experimental-cost.md#optical-sensing-f4) · [署名](../experimental/README.md#optical-sensing-f4) | 两个横轴是同一资源预算的倒数换算；读精度而非实测器件性能。 |
 | **内部页复制下降怎样对应读尾时延，怎样处理图注与正文冲突？**<br>[<img src="../experimental/assets/arxiv-2025-straw-F9.png" alt="STRAW F9：1K/2K PEC 各六种工作负载的归一化 99.9th 读尾时延柱。" width="260">](../experimental/assets/arxiv-2025-straw-F9.png)<br>[读法](experimental-cost.md#straw-f9) · [署名](../experimental/README.md#straw-f9) | 保持组别与基准一致、另列分位数及指标单位；不把相对分位数当完整请求分布，图注冲突必须保留。 |

@@ -612,3 +612,22 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **数据 → 画法：** 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 对读[另一指标](experimental-components.md#photofourier-f6)与 [F4/F5 流水和双芯粒](design-systems.md#photofourier-pfcu)，不能由一张图恢复整系统的性能/功耗最优点。
 
 </details>
+
+<a id="photofourier-f13"></a>
+## 原图卡：跨论文对比中，缺失柱、对数轴与不同功耗口径怎么读？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PhotoFourier F13：三个 ImageNet CNN 的吞吐、能效及逆 EDP 分组柱。](../experimental/assets/arxiv-2022-photofourier-F13.png)](../experimental/assets/arxiv-2022-photofourier-F13.png)
+
+**F13，物理 p11，arXiv:2211.05276v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#photofourier-f13) · [原文](https://arxiv.org/pdf/2211.05276v1#page=11) · §VI。
+
+**先看图：** 没画出的柱代表 0 吗？斜纹和 -nm 能不能当不同精度版本的同义标记？
+
+<details><summary>读法与证据边界</summary>
+
+§VI-E 对 AlexNet、VGG-16、ResNet-18 绘三组对数纵轴：FPS、frames/J、1/EDP，均越大越好；最后一项是 EDP 的倒数，不是 EDP 本身。图注明确空缺柱为原论文未提供数据，不是零。-nm 仅排除 memory access power，作者为 Albireo 未报告这项而加参照；不可与含内存功耗的数值混称同一条件。正文说明 DEAP-CNN 为缩放后的版本，Holylight 与 Lightbulb 数值由原论文柱图估读；部分方案的网络量化、 CMOS 工艺不同。是作者汇编与模型比较，不是同一平台对所有芯片重跑实验。无法从没有数字标签的对数柱恢复精确数据。
+
+**数据 → 画法：** 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。
+
+</details>

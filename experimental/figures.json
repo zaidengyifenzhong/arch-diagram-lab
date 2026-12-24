@@ -2414,6 +2414,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "ResNet-s pruned ResNet-18, CIFAR-10, photodetection simulation with sensing noise and 8-bit ADC; fp_psum reference without ADC quantization. Discrete depths 1/2/4/8/16/32; y axis begins at 70%. Accuracy is not throughput or energy; no chip measurement."
+    },
+    {
+      "id": "arxiv-2022-photofourier-f12",
+      "source_id": "arxiv-2022-photofourier",
+      "figure": "F12",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2022-photofourier-F12.png",
+      "sha256": "ddbb8ea7c1aa04771fd4bef7c1b9792a4c4290856654642d8b2d64e796b058be",
+      "width": 1386,
+      "height": 648,
+      "crop_box_pdf_points": [
+        321,
+        129,
+        552,
+        237
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Two modeled versions (CG and NG), average over five CNNs 26.0 W and 8.42 W; separate denominators, rounded labels, not fabricated-chip measurements."
+    },
+    {
+      "id": "arxiv-2022-photofourier-f13",
+      "source_id": "arxiv-2022-photofourier",
+      "figure": "F13",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2022-photofourier-F13.png",
+      "sha256": "7c6158a1bc82008ee3c741fd938c660fde1c0a0d7a0ac08c2d374a030569b5b7",
+      "width": 3114,
+      "height": 606,
+      "crop_box_pdf_points": [
+        46,
+        48,
+        565,
+        149
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Author-created comparative bars using reported or estimated published values; no independent reruns. Missing values are unavailable, not zero; log axes; -nm excludes memory access power; inverse EDP direction. No reproduced third-party graphic panels."
     }
   ],
   "sources": {

@@ -581,3 +581,22 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 **数据 → 画法：** 饼图适合组成单一整体且份额总和为 100%；跨系统或比较绝对 W 应用同轴柱/分组堆叠柱，显式保留总量。 对读[另一指标](experimental-cost.md#photofourier-f7)与 [F4/F5 流水和双芯粒](design-systems.md#photofourier-pfcu)，不能由一张图恢复整系统的性能/功耗最优点。
 
 </details>
+
+<a id="photofourier-f12"></a>
+## 原图卡：两种芯片版本的功耗扇区能直接比较瓦数吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PhotoFourier F12：CG 与 NG 两种模型的功耗组成饼图。](../experimental/assets/arxiv-2022-photofourier-F12.png)](../experimental/assets/arxiv-2022-photofourier-F12.png)
+
+**F12，物理 p10，arXiv:2211.05276v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#photofourier-f12) · [原文](https://arxiv.org/pdf/2211.05276v1#page=10) · §VI。
+
+**先看图：** 为什么 NG 的 SRAM 访问份额升到 30%，绝对功耗却可能下降？
+
+<details><summary>读法与证据边界</summary>
+
+§VI-D 对同五个 CNN 的模型评估给出 CG 平均 26.0 W、NG 平均 8.42 W。图中各饼图内是自己的总功耗分母：CG SRAM access 13%，NG 30%；若按报告总量与舍入百分比估算，约 3.38 W 与 2.53 W，份额增加并不等于瓦数增加。NG 的 SRAM access 与 interconnect 合计 38%，而 CG 约 15%；这对应作者提出的后续数据搬运瓶颈。CG/NG 使用不同器件技术及集成假设，是模型估计而非两片实体芯片的实测。标签存在舍入，不能以乘积替代原始精确测量。对读 [F6 基线单 PFCU](experimental-components.md#photofourier-f6)，不能混用三种分母。
+
+**数据 → 画法：** 比较两个组成分布并保留各自总量；若结论是绝对功耗，用同一 W 轴的堆叠柱或另列总量，不能只比较角度。
+
+</details>

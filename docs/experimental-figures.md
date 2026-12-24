@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **127 张实验原图（29 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **129 张实验原图（29 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -11,8 +11,8 @@
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-evolving-workloads-F4.png" alt="Evolving Workloads F4：Random、JSQ、BR-0、BR-H predicted ExactMatch 四面板，各八条 KV workload 随 decode step 变化的轨迹。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2025-straw-F2.png" alt="STRAW F2：48 个代表性字线的 RBER 三面板与 ECC 纠错上限。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2025-sdr-rdma-F2.png" alt="SDR-RDMA F2：四种 UDP payload 大小下对数横轴的丢包率逐试验点图。" width="240">](experimental-browse.md#browse-sensitivity) |
-| [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2022-photofourier-F6.png" alt="PhotoFourier F6：单 PFCU 基准功耗构成，DAC 43%、ADC 42%、MRR 11%、互连 3%、激光 1%。" width="240">](experimental-browse.md#browse-components) |
-| [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/arxiv-2022-photofourier-F7.png" alt="PhotoFourier F7：ResNet-s 的 fp_psum 与六种 temporal accumulation depth 精度柱。" width="240">](experimental-browse.md#browse-cost) |
+| [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2022-photofourier-F12.png" alt="PhotoFourier F12：CG 与 NG 两种模型的功耗组成饼图。" width="240">](experimental-browse.md#browse-components) |
+| [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/arxiv-2022-photofourier-F13.png" alt="PhotoFourier F13：三个 ImageNet CNN 的吞吐、能效及逆 EDP 分组柱。" width="240">](experimental-browse.md#browse-cost) |
 
 ## 完整选读
 
@@ -21,8 +21,8 @@
 - [时间序列](experimental-time.md)：5 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：13 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
-- [分解、消融与内部指标](experimental-components.md)：30 张完整原图。
-- [性能、成本与多指标](experimental-cost.md)：33 张完整原图。
+- [分解、消融与内部指标](experimental-components.md)：31 张完整原图。
+- [性能、成本与多指标](experimental-cost.md)：34 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -593,6 +593,9 @@
 <a id="photofourier-f6"></a>
 [photofourier-f6](experimental-components.md#photofourier-f6)
 
+<a id="photofourier-f12"></a>
+[photofourier-f12](experimental-components.md#photofourier-f12)
+
 <a id="isamore-f10"></a>
 [isamore-f10](experimental-cost.md#isamore-f10)
 
@@ -754,6 +757,9 @@
 
 <a id="photofourier-f7"></a>
 [photofourier-f7](experimental-cost.md#photofourier-f7)
+
+<a id="photofourier-f13"></a>
+[photofourier-f13](experimental-cost.md#photofourier-f13)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)
