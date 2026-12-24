@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **81 个案例、204 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **82 个案例、205 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -15,14 +15,14 @@
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2025-sdr-rdma-F5-36fac5caa8ae4734.png" alt="SDR-RDMA F5：Send table、Indirect Root Mkey、Receive table 与 Buf/Null Mkey。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F5-b032139bb5248a09.png" alt="HBF-EventLab F5：P1 eligibility、FCFS/Fill-open、handoff 是否被接受。" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2025-sdr-rdma-F6-7826047971803622.png" alt="SDR-RDMA F6：Sender Write with Immediate、接收端 Backend/Frontend、complete() 分界与迟到包。" width="240">](design-browse-runtime.md#browse-state-cards) |
-| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-itersim-F4-1a293cdfa4b06417.png" alt="IterSim F4：open-loop arrival replay、设备等待与 service、credit-deducted PP stitch。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
+| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-uniference-F1-64b4feae4b422901.png" alt="UNIFERENCE F1：上方 World/Device/Network 的 Real Time 顺序，下方三个逻辑进程的 Simulation Time。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
 - [系统边界、协议与资源表示](design-systems.md)：65 张完整原图卡。
 - [硬件组织、接口与工作划分](design-organization.md)：20 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
-- [数据域、专用系统与验证](design-specialized.md)：46 张完整原图卡。
+- [数据域、专用系统与验证](design-specialized.md)：47 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [读图练习](exercises.md)
 
@@ -925,3 +925,6 @@
 
 <a id="itersim-single-gpu-boundary"></a>
 [itersim-single-gpu-boundary](design-specialized.md#itersim-single-gpu-boundary)
+
+<a id="uniference-logical-time"></a>
+[uniference-logical-time](design-specialized.md#uniference-logical-time)

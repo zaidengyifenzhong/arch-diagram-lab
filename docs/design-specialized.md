@@ -681,3 +681,27 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 </details>
 
 [返回硬件与工具对读入口](design-browse.md#browse-hardware-tool)
+
+
+<a id="uniference-logical-time"></a>
+## 82. UNIFERENCE：模拟的并行怎样区别于宿主的串行执行？
+
+**先看图：** 上方两个 Device 的 Attention 没有重叠，下方却重叠；这是不是说有两块真实 GPU？每条时间轴代表什么？
+
+### F1 · 宿主串行执行与逻辑设备并行事件的双时间轴
+
+[![UNIFERENCE F1：上方 World/Device/Network 的 Real Time 顺序，下方三个逻辑进程的 Simulation Time。](../gallery/assets/arxiv-2026-uniference-F1-64b4feae4b422901.png)](../gallery/papers/arxiv-2026-uniference.md#f1)
+
+*样本外原图 · arXiv:2603.26469v1，物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-uniference.md#f1) · [原文页](https://arxiv.org/pdf/2603.26469v1#page=3)*
+
+<details><summary>答案与可复用画法</summary>
+
+§III-A–D：分隔线上方 Real Time 是宿主执行顺序示意，World 调度 Device 1/2 的 Attention、MLP 和 Network；下方 Simulation Time 以 Network、Device 1、Device 2 三条逻辑时间线表达事件关系。两设备在模型时间中的 Attention/MLP 可以重叠，但各自 All Gather 与 All Reduce 需要交互就绪，Network 的 Transfer 与它们对应；通信原语或程序指定 yield 点触发同步。正文解释以独立逻辑时钟和因果依赖协调进程，host emulation 中每个设备是宿主内轻量线程，不表示两块真实 GPU 同时执行；实际部署是另一种模式。网络带宽/时延来自用户参数或 profiler，通信模型按活动动态分配带宽。图未画真实物理互连、GPU 资源争用或带刻度的时长，不能由上下条带长度计算模拟加速或硬件收益；静态 slowdown factor 的异构建模局限见 §VI。
+
+**画法：** 给宿主时钟和目标时钟各自的箭头与标签，以不同泳道表达逻辑进程和交互；用正文定义等待、同步与模型时间的推进规则。若目标是硬件模型，另画设备/网络映射关系，不能让时序图代替物理系统结构图。
+
+对读 [IterSim F2/F4](design-specialized.md#itersim-single-gpu-boundary) 对应单物理卡与分布式时间重建；UNIFERENCE 不是同一种 GPU 争用模型。再看 [F2 的重叠 trace](experimental-time.md#uniference-f2)，区分关系示意、执行记录与独立部署结果。
+
+</details>
+
+[返回仿真工作流缩略图](design-browse-runtime.md#browse-simulation-cards)

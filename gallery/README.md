@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**74篇 / 305个非实验图示条目（302个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**75篇 / 306个非实验图示条目（303个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -416,3 +416,9 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 模拟器与仿真平台 · 单 GPU 执行仿真、远端通信进度建模与分布式训练性能重建（样本外） · 2张
 
 [![IterSim F2：Target Rank、Offline Prep、Single-GPU Emulation、Tier1/2、物理 GPU 与 PP Stitch。](assets/arxiv-2026-itersim-F2-5370bb3811a0d4dc.png)](papers/arxiv-2026-itersim.md)
+
+
+## [UNIFERENCE · arXiv v1 · 样本外补充](papers/arxiv-2026-uniference.md)
+模拟器与仿真平台 · 分布式推理的离散事件执行、独立逻辑时钟与通信同步（样本外） · 1张
+
+[![UNIFERENCE F1：上方 World/Device/Network 的 Real Time 顺序，下方三个逻辑进程的 Simulation Time。](assets/arxiv-2026-uniference-F1-64b4feae4b422901.png)](papers/arxiv-2026-uniference.md)

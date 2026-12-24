@@ -296,5 +296,6 @@
   "hbf-eventlab-address-lifetimes": "docs/design-specialized.md#hbf-eventlab-address-lifetimes",
   "hbf-eventlab-eligibility-policies": "docs/design-specialized.md#hbf-eventlab-eligibility-policies",
   "sdr-rdma-address-late-packet": "docs/design-specialized.md#sdr-rdma-address-late-packet",
-  "itersim-single-gpu-boundary": "docs/design-specialized.md#itersim-single-gpu-boundary"
+  "itersim-single-gpu-boundary": "docs/design-specialized.md#itersim-single-gpu-boundary",
+  "uniference-logical-time": "docs/design-specialized.md#uniference-logical-time"
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录74篇论文的305个非实验图示条目（302个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim 共35篇／122条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录75篇论文的306个非实验图示条目（303个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE 共36篇／123条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -8240,6 +8240,42 @@
       ],
       "dpi": 432,
       "review_note": "Complete F4, physical p6; exact arXiv v1 explicitly CC BY 4.0; caption and adjacent sections inspected; no separate third-party attribution or license exception; explanatory architecture/time model, not empirical results."
+    },
+    {
+      "id": "arxiv-2026-uniference-F1-64b4feae4b422901",
+      "asset": "assets/arxiv-2026-uniference-F1-64b4feae4b422901.png",
+      "paper_id": "arxiv-2026-uniference",
+      "paper_short": "UNIFERENCE · arXiv v1 · 样本外补充",
+      "paper_title": "UNIFERENCE: A Discrete Event Simulation Framework for Developing Distributed AI Models",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "宿主串行执行与逻辑设备并行事件的双时间轴",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1386,
+      "height": 378,
+      "source_url": "https://arxiv.org/pdf/2603.26469v1",
+      "source_page_url": "https://arxiv.org/pdf/2603.26469v1#page=3",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; both timelines, labels and colors retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Doğaç Eldenk and Stephen Xia. UNIFERENCE: A Discrete Event Simulation Framework for Developing Distributed AI Models. Version: arXiv:2603.26469v1, 27 March 2026, 6-page preprint. DOI: https://doi.org/10.48550/arXiv.2603.26469. Source: https://arxiv.org/pdf/2603.26469v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; both timelines, labels and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "UNIFERENCE F1：上方 World/Device/Network 的 Real Time 顺序，下方三个逻辑进程的 Simulation Time。",
+      "source_note": "§III-A–D：分隔线上方 Real Time 是宿主执行顺序示意，World 调度 Device 1/2 的 Attention、MLP 和 Network；下方 Simulation Time 以 Network、Device 1、Device 2 三条逻辑时间线表达事件关系。两设备在模型时间中的 Attention/MLP 可以重叠，但各自 All Gather 与 All Reduce 需要交互就绪，Network 的 Transfer 与它们对应；通信原语或程序指定 yield 点触发同步。正文解释以独立逻辑时钟和因果依赖协调进程，host emulation 中每个设备是宿主内轻量线程，不表示两块真实 GPU 同时执行；实际部署是另一种模式。网络带宽/时延来自用户参数或 profiler，通信模型按活动动态分配带宽。图未画真实物理互连、GPU 资源争用或带刻度的时长，不能由上下条带长度计算模拟加速或硬件收益；静态 slowdown factor 的异构建模局限见 §VI。",
+      "sha256": "64b4feae4b42290129f5cea21147c60e54cf2fb97df2faca4347c2526a9efe50",
+      "source_pdf_sha256": "0c86b88de8c2611d43979c72b697f9589aad33acddf586d47791f67ab615914b",
+      "license_evidence_url": "https://arxiv.org/abs/2603.26469v1",
+      "size_bytes": 45350,
+      "git_blob_sha": "1367d53caf03df07dafc2d5a2dc8718883193e79",
+      "source_version": "arXiv:2603.26469v1, 27 March 2026, 6-page preprint",
+      "crop_box_pdf_points": [
+        322,
+        49,
+        553,
+        112
+      ],
+      "dpi": 432,
+      "review_note": "Complete F1, physical p3; exact arXiv v1 explicitly CC BY 4.0; caption and §III checked, no separate third-party attribution or license exception; explanatory time model, not empirical trace or hardware topology."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."

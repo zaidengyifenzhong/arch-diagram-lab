@@ -6757,6 +6757,28 @@
       "attribution": "Yanru Li, Ting Sun, Xiaojie Huang, Zeyu Li, Junfeng Lin, Zongle Huang, Xingyi Li, Zhehao Lin, Guangrong He, ChonLam Lao, Mingyu Gao. IterSim: Rethinking Training Simulation in the Agent Era. Version: arXiv:2612.21875v1, 14 December 2026, 17-page preprint. DOI: https://doi.org/10.48550/arXiv.2612.21875. Source: https://arxiv.org/pdf/2612.21875v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; original diagram, labels and panel boundaries retained; caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "IterSim F4：open-loop arrival replay、设备等待与 service、credit-deducted PP stitch。",
       "source_note": "§5.2–5.3 与式1：(a) 冻结 δi 是从同域前驱实际 release Rp(i) 到 peer readiness Ai 的模型间隔，不是固定绝对时刻；Si≥max(Ei,Ai)，Ri≥max(Fi,Si+Bi)。Ei 本地进入、Fi payload 完成、Bi Tier1 budget，早到 rank 等尚未就绪的 peer；晚到 rank 无额外 peer wait；CTA 调度与竞争可能进一步延迟。Tier2 用 Ai 锚定各 channel receive schedule 而非单一 Bi。(b) 每个独立 PP stage 顺序在一 GPU 回放时本地已支付 P2P budget，重建时在双方端点扣除 local credit，再通过一个 FIFO message node 只计一次 P2P；consumer 仍可先独立计算再 wait。事件 DAG 最长路径估计整体 step time，假定本地 compute intervals 固定，二次 re-timing 影响不在模型范围。图中条长是关系示意，无物理时间刻度或实测分布。"
+    },
+    {
+      "id": "arxiv-2026-uniference-F1-64b4feae4b422901",
+      "asset": "assets/arxiv-2026-uniference-F1-64b4feae4b422901.png",
+      "paper_id": "arxiv-2026-uniference",
+      "paper_short": "UNIFERENCE · arXiv v1 · 样本外补充",
+      "paper_title": "UNIFERENCE: A Discrete Event Simulation Framework for Developing Distributed AI Models",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "宿主串行执行与逻辑设备并行事件的双时间轴",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1386,
+      "height": 378,
+      "source_url": "https://arxiv.org/pdf/2603.26469v1",
+      "source_page_url": "https://arxiv.org/pdf/2603.26469v1#page=3",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; both timelines, labels and colors retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Doğaç Eldenk and Stephen Xia. UNIFERENCE: A Discrete Event Simulation Framework for Developing Distributed AI Models. Version: arXiv:2603.26469v1, 27 March 2026, 6-page preprint. DOI: https://doi.org/10.48550/arXiv.2603.26469. Source: https://arxiv.org/pdf/2603.26469v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; both timelines, labels and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "UNIFERENCE F1：上方 World/Device/Network 的 Real Time 顺序，下方三个逻辑进程的 Simulation Time。",
+      "source_note": "§III-A–D：分隔线上方 Real Time 是宿主执行顺序示意，World 调度 Device 1/2 的 Attention、MLP 和 Network；下方 Simulation Time 以 Network、Device 1、Device 2 三条逻辑时间线表达事件关系。两设备在模型时间中的 Attention/MLP 可以重叠，但各自 All Gather 与 All Reduce 需要交互就绪，Network 的 Transfer 与它们对应；通信原语或程序指定 yield 点触发同步。正文解释以独立逻辑时钟和因果依赖协调进程，host emulation 中每个设备是宿主内轻量线程，不表示两块真实 GPU 同时执行；实际部署是另一种模式。网络带宽/时延来自用户参数或 profiler，通信模型按活动动态分配带宽。图未画真实物理互连、GPU 资源争用或带刻度的时长，不能由上下条带长度计算模拟加速或硬件收益；静态 slowdown factor 的异构建模局限见 §VI。"
     }
   ],
   "paper_objects": [
@@ -7129,6 +7151,11 @@
       "paper_id": "arxiv-2026-itersim",
       "object_group": "模拟器与仿真平台",
       "specific_object": "单 GPU 执行仿真、远端通信进度建模与分布式训练性能重建（样本外）"
+    },
+    {
+      "paper_id": "arxiv-2026-uniference",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "分布式推理的离散事件执行、独立逻辑时钟与通信同步（样本外）"
     }
   ],
   "reading_guides": [
@@ -10006,7 +10033,24 @@
           "url": "https://arxiv.org/pdf/2612.21875v1#page=6"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-uniference",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "分布式推理的离散事件执行、独立逻辑时钟与通信同步（样本外）",
+      "conditional_design_advice": "画清宿主执行时间和目标模拟时间的分隔，给各独立逻辑进程专属泳道，标交互同步点；不要将逻辑进程当成物理互连。",
+      "this_paper_figure_sequence": "F1（p3）DES 模型时间与宿主执行 → F2（p5）Voltage/Kilovolts 轨迹对照（实验轨） → 表 VI/VII 部署结果",
+      "source_ambiguity_or_scope": "arXiv:2603.26469v1, 27 March 2026, 6-page preprint；双轴无量化刻度，不可推出性能；网络模型和异构近似的条件见 §III/VI。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2603.26469v1#page=3"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录74篇论文的305个非实验图示条目（302个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim 共35篇／122条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录75篇论文的306个非实验图示条目（303个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE 共36篇／123条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
