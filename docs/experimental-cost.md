@@ -465,3 +465,24 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 **数据 → 画法：** 横轴相同而指标量纲不同，建议优先拆为按指标排列、共享横轴的上下小图；若如原图共用数值轴，应在图例就地写清单位，不计算异量纲曲线间距、交点或比值。另需标注宿主配置：2¹⁰／2¹² 分别用单路 Xeon Gold 6342 的 16／32 线程；2¹⁴–2¹⁸ 用四路 Xeon Gold 6230 的 64 线程，2²⁰ 用 128 线程。这里随目标规模同时改变宿主资源（及宿主平台），不是固定宿主预算下的强缩放曲线。正文归因前三档耗时下降或平缓于宿主并行度增加，图本身没有独立控制该变量。
 
 和 [F3](#muchisim-f3) 对读：F3 是相对聚合 DUT 时间的无量纲比值，F4 是宿主执行代价及每宿主秒处理的模拟工作量，不是目标系统对应用的实际吞吐。先看 [F1 目标硬件层次](design-systems.md#muchisim-target-hierarchy)，区分 Tile、chiplet 与宿主线程。
+
+<a id="evolving-workloads-f5"></a>
+## 原图卡：资源规模增加时，绝对不均衡与相对吞吐收益怎样同时展示？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Evolving Workloads F5：左图对数轴平均不均衡 token；右图相对当组最强基线吞吐优势百分比及拟合线，G=4/8/16。](../experimental/assets/arxiv-2026-evolving-workloads-F5.png)](../experimental/assets/arxiv-2026-evolving-workloads-F5.png)
+
+**F5，物理 p23，arXiv:2601.17855v3，样本外。** [署名与 CC BY 4.0](../experimental/README.md#evolving-workloads-f5) · [原文](https://arxiv.org/pdf/2601.17855v3#page=23) · §6。
+
+**数据 → 画法：** 规模扫描可并排呈现绝对代价和相对收益；明确每个点的基线、资源配置和理论拟合与观测的区别。
+
+**先问：** 右图 +34.5% 是相对 4-worker 本方案还是 16-worker 最强基线？红线能证明更多 worker 也服从相同规律吗？
+
+<details><summary>答案与统计边界</summary>
+
+F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为对数轴；(b) 横轴同样是 G，纵轴是当组最强基线吞吐优势百分比。§6.3 Table 4 为 2P1D/4P1D/5P1D、48/96/144 NPU；不同规模也改变 prefill 拓扑，不能当作固定其他变量的线性扩展实验。右图 BR-H 为 oracle prediction，和 [F4 实际 ExactMatch 轨迹](experimental-time.md#evolving-workloads-f4) 不同；红色拟合三点给出约 0.69 指数、蓝色约 0.44，仅描述所列范围，不能外推或证明理论。图标首点 +13.4%，正文约 13.3%，保留原图舍入差异；§6.4 每个性能单元来自一次 replay，非重复硬件试验置信区间。
+
+**可复用画法：** 左右分面单独读单位、对数轴与基线；拓扑变更、oracle 条件和拟合范围须明示。
+
+</details>

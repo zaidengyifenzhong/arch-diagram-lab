@@ -80,3 +80,24 @@
 横轴 No. of Request 是请求序号，纵轴 Arrival Time 到 1200；图注称 20 分钟 workload，因此纵轴应为秒（图内没有写出单位）。不同颜色的采样点随序号向右上方累积，代表不同请求流的到达时刻；图例未标每种颜色对应哪一个应用，不能凭颜色指认某个模型。§7.1 的合成负载先用均匀分布确定各应用平均速率，再按其权重分配请求，应用内部用 Poisson 过程生成到达时刻；全 trace 20 分钟、400 请求。生产 Twitter trace 另用于波动到达率下的精度研究，不能与这里的 20 分钟合成 workload 混为一谈。
 
 **数据 → 画法：** 如果手头是各请求流的时间戳，可以按请求序号展示累计到达时刻，保留流身份和时间单位；斜率反映邻近到达间隔的变化，不是单次请求执行时延。如果要直接比较每秒请求率，应另按相同时间窗口统计请求数。该图本身没有完成时刻、token 序列或请求服务时延，无法恢复 [F18 完成时延 CDF](experimental-sensitivity.md#blockllm-f18)。
+
+<a id="evolving-workloads-f4"></a>
+## 原图卡：多 Worker 的 KV 负载随迭代改变，怎样比较调度后的历史轨迹？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Evolving Workloads F4：Random、JSQ、BR-0、BR-H predicted ExactMatch 四面板，各八条 KV workload 随 decode step 变化的轨迹。](../experimental/assets/arxiv-2026-evolving-workloads-F4.png)](../experimental/assets/arxiv-2026-evolving-workloads-F4.png)
+
+**F4，物理 p21，arXiv:2601.17855v3，样本外。** [署名与 CC BY 4.0](../experimental/README.md#evolving-workloads-f4) · [原文](https://arxiv.org/pdf/2601.17855v3#page=21) · §6。
+
+**数据 → 画法：** 要同时检查多个参与同步的 worker 是否均衡，按策略分面，画每个 worker 的迭代序列，保留颜色与原始坐标。
+
+**先问：** 下方曲线彼此更靠近，是否代表各自耗时更短？四个纵轴相同吗？
+
+<details><summary>答案与统计边界</summary>
+
+F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对应八个 worker；横轴不是秒，纵轴为瞬时 KV workload（正文以 token 计数），各面板纵轴范围不同。§6.1 为 4P1D、96 Atlas 910C NPU、DeepSeek-V3 671B W8A8，G=8；一个 worker 不等于一个物理 NPU。BR-H 本图为实际 ExactMatch 预测，不是已知真实完成时间的 oracle。图中负载接近只说明同一步的状态差更小；正文的聚合差额 I(k)=G×max Lg(k)−Σ Lg(k) 以 token 为单位，不能直接当等待毫秒；也不能仅从区段视觉推导整个 trace 的 throughput。§6 说明实验来自 Bu 等人的系统研究，§6.4 每个性能单元为一次 trace replay；30002 原始私有 trace 不在图鉴分发。
+
+**可复用画法：** 分面标清同一观测窗口、worker 身份及各自刻度；步号不是时间，负载差不是等待秒数。
+
+</details>

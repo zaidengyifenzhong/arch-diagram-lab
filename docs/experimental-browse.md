@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **111 张实验原图（21 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **113 张实验原图（22 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **多 Worker 的 KV 负载随迭代改变，怎样比较调度后的历史轨迹？**<br>[<img src="../experimental/assets/arxiv-2026-evolving-workloads-F4.png" alt="Evolving Workloads F4：Random、JSQ、BR-0、BR-H predicted ExactMatch 四面板，各八条 KV workload 随 decode step 变化的轨迹。" width="260">](../experimental/assets/arxiv-2026-evolving-workloads-F4.png)<br>[读法](experimental-time.md#evolving-workloads-f4) · [署名](../experimental/README.md#evolving-workloads-f4) | 分面标清同一观测窗口、worker 身份及各自刻度；步号不是时间，负载差不是等待秒数。 |
 | **请求序号与到达时间：如何画出多应用负载？**<br>[<img src="../experimental/assets/arxiv-2024-blockllm-F17.png" alt="BlockLLM F17：多条不同颜色的请求到达时间曲线，横轴请求序号，纵轴到达时间。" width="260">](../experimental/assets/arxiv-2024-blockllm-F17.png)<br>[读法](experimental-time.md#blockllm-f17) · [署名](../experimental/README.md#blockllm-f17) | 请求序号与到达时间不是服务耗时。 |
 | **整段运行中，抽样区域在哪里？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F3.png" alt="LoopPoint F3：完整运行 IPC 周期序列与选中区域放大，保留 PC/count 边界" width="260">](../experimental/assets/taco-2026-looppoint-F3.png)<br>[读法](experimental-time.md#looppoint-f3) · [署名](../experimental/README.md#looppoint-f3) | 全程与放大图的横轴尺度不同；局部形状不证明整体预测准确。 |
 | **实测波动与静态模拟参照有何差异？**<br>[<img src="../experimental/assets/mascots-2025-opencxd-F3.png" alt="OpenCXD F3：iodepth=1的观测序列与模拟参考，包含断轴" width="260">](../experimental/assets/mascots-2025-opencxd-F3.png)<br>[读法](experimental-time.md#opencxd-f3) · [署名](../experimental/README.md#opencxd-f3) | **提高并发后，局部序列还平稳吗？**<br>[<img src="../experimental/assets/mascots-2025-opencxd-F4.png" alt="OpenCXD F4：iodepth=8的独立观测序列局部范围" width="260">](../experimental/assets/mascots-2025-opencxd-F4.png)<br>[读法](experimental-time.md#opencxd-f4) · [署名](../experimental/README.md#opencxd-f4) |
@@ -141,6 +142,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **资源规模增加时，绝对不均衡与相对吞吐收益怎样同时展示？**<br>[<img src="../experimental/assets/arxiv-2026-evolving-workloads-F5.png" alt="Evolving Workloads F5：左图对数轴平均不均衡 token；右图相对当组最强基线吞吐优势百分比及拟合线，G=4/8/16。" width="260">](../experimental/assets/arxiv-2026-evolving-workloads-F5.png)<br>[读法](experimental-cost.md#evolving-workloads-f5) · [署名](../experimental/README.md#evolving-workloads-f5) | 左右分面单独读单位、对数轴与基线；拓扑变更、oracle 条件和拟合范围须明示。 |
 | **宿主线程数改变时，宿主耗时与目标模拟时间如何区分？**<br>[<img src="../experimental/assets/ispass-2024-muchisim-F3.png" alt="MuchiSim F3：不同目标网格及宿主线程数下的 Sim time / DUT Time 对数柱图。" width="260">](../experimental/assets/ispass-2024-muchisim-F3.png)<br>[读法](experimental-cost.md#muchisim-f3) · [署名](../experimental/README.md#muchisim-f3) | **目标规模扩大时，宿主模拟秒与两类模拟吞吐如何同图展示？**<br>[<img src="../experimental/assets/ispass-2024-muchisim-F4.png" alt="MuchiSim F4：目标Tile数扩展下，模拟宿主耗时、操作和消息flit每宿主秒三条系列。" width="260">](../experimental/assets/ispass-2024-muchisim-F4.png)<br>[读法](experimental-cost.md#muchisim-f4) · [署名](../experimental/README.md#muchisim-f4) |
 | **器件慢了，目标 CPU CPI 必然同比例上升吗？**<br>[<img src="../experimental/assets/mascots-2025-opencxd-F12.png" alt="OpenCXD F12：对数尺度的目标CPU每指令周期" width="260">](../experimental/assets/mascots-2025-opencxd-F12.png)<br>[读法](experimental-cost.md#opencxd-f12) · [署名](../experimental/README.md#opencxd-f12) | 对数刻度、指令分母；不等于宿主模拟耗时。 |
 | **哪些用柱，哪些保留表？**<br>[<img src="../experimental/assets/asplos-2026-isamore-F12.png" alt="ISAMORE F12：模块加速比柱图与整库多指标表" width="260">](../experimental/assets/asplos-2026-isamore-F12.png)<br>[读法](experimental-cost.md#isamore-f12) · [署名](../experimental/README.md#isamore-f12) | 模块比较与整库指标分面；不同单位不共轴，不同 profiling 方法就地交代。 |

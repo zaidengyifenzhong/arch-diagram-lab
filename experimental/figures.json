@@ -2110,6 +2110,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Prefill iteration visible adapter load (22/21 ms) and total prefill (40/63/64/47 ms); decode iteration (37/38/39/37 ms). CaraServe zero visible load overhead does not imply no adapter transfer. Different horizontal scales; black whiskers lack defined statistic. Iteration times not whole-request latency."
+    },
+    {
+      "id": "arxiv-2026-evolving-workloads-f4",
+      "source_id": "arxiv-2026-evolving-workloads",
+      "figure": "F4",
+      "physical_page": 21,
+      "asset": "assets/arxiv-2026-evolving-workloads-F4.png",
+      "sha256": "8e58b14341e9d58753040a3342ee964e432b797aa78d54e24d374ec35ae63d4b",
+      "width": 2916,
+      "height": 1470,
+      "crop_box_pdf_points": [
+        62,
+        278,
+        548,
+        523
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Four policies, eight workers, same 1500 decode steps on 30002. Distinct y-limits; KV workload in tokens not elapsed time or cache bytes. G=8 with 96 NPUs; BR-H predicted ExactMatch not oracle. §6 credits Bu et al. system study; proprietary trace not redistributed."
+    },
+    {
+      "id": "arxiv-2026-evolving-workloads-f5",
+      "source_id": "arxiv-2026-evolving-workloads",
+      "figure": "F5",
+      "physical_page": 23,
+      "asset": "assets/arxiv-2026-evolving-workloads-F5.png",
+      "sha256": "69bcbfc0dbb0f5941496ba6b61c3849c885640585e06a92e9db4bcf9fc57624f",
+      "width": 2370,
+      "height": 864,
+      "crop_box_pdf_points": [
+        105,
+        65,
+        500,
+        209
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "G=4/8/16, 48/96/144 NPUs corresponding 2P1D/4P1D/5P1D; log aggregate imbalance (tokens) vs relative throughput best within-setting baseline. BR-H oracle, not F4 predicted. Three-point fit cannot establish extrapolation; +13.4 plot vs about +13.3 text. Single replay per cell."
     }
   ],
   "sources": {
@@ -2543,6 +2581,26 @@
       "sha256": "5104d0a03a5fcb0c600ae6d5670c65dc8802d36e426cedf14f203aac40f2c1a1",
       "license_evidence": "Exact version https://arxiv.org/abs/2401.11240v1 explicitly links CC BY 4.0. Figures 10 and 11 on p9 and §7.1–7.2 inspected; no separate third-party attribution or figure-specific restriction.",
       "modifications": "Whole Figures 10 and 11 individually cropped at 432 dpi from the exact PDF, preserving axes, legend, series and labels; original content unchanged, captions and adjacent figures excluded.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-evolving-workloads": {
+      "title": "Load Balancing with Evolving Workloads in Large-Scale Language Model Serving",
+      "authors": [
+        "Zixi Chen",
+        "Tianci Bu",
+        "Chendong Song",
+        "Xin Lu",
+        "Yinyu Ye",
+        "Zijie Zhou"
+      ],
+      "version": "arXiv:2601.17855v3, 17 Oct 2026, 54-page preprint; formal proceedings edition not asserted",
+      "doi": "10.48550/arXiv.2601.17855",
+      "url": "https://arxiv.org/pdf/2601.17855v3",
+      "bytes": 3010650,
+      "sha256": "027e3aec19008cd25030e8ac7809eb3230e25e8a0d37aab84b75cc572135e85c",
+      "license_evidence": "Exact version https://arxiv.org/abs/2601.17855v3 explicitly links CC BY 4.0. Figures 4 and 5 p21 and p23 and §6 inspected; §6 credits system study Bu et al. (2026) for the experiments, the figures carry no separate third-party figure attribution or restriction. 30002 proprietary workload trace is not redistributed.",
+      "modifications": "Whole Figures 4 and 5 individually cropped at 432 dpi; original axes, legend, series, labels and panel headings preserved, captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
