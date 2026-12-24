@@ -11,7 +11,7 @@ from scripts.build_experimental_navigation import combined_text as experimental_
 
 # Selected supplemental reading links only; never part of fixed-sample coverage.
 SUPPLEMENTAL_LINKS = {
-    '专用加速器与可重构/存内计算平台': {'arxiv-2022-optical-sensing': (1,)},
+    '专用加速器与可重构/存内计算平台': {'arxiv-2022-photofourier': (4, 5), 'arxiv-2022-optical-sensing': (1,)},
     '互连、网络接口与数据通路': {'arxiv-2025-sdr-rdma': (1, 7)},
     '缓存、地址转换与DRAM系统': {'arxiv-2023-coaxial': (4,)},
     'EDA工具与电路设计表示': {'tcad-2025-thermal': (2, 4)},
@@ -25,6 +25,7 @@ SUPPLEMENTAL_LINKS = {
 # Supplemental IDs have no canonical fixed-sample row. These are browsing
 # associations only, not additions to catalog/papers.json or coverage totals.
 EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
+    'arxiv-2022-photofourier': '专用加速器与可重构/存内计算平台',
     'arxiv-2022-optical-sensing': '专用加速器与可重构/存内计算平台',
     'arxiv-2025-straw': '文件、存储与缓存软件',
     'arxiv-2025-sdr-rdma': '互连、网络接口与数据通路',

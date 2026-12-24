@@ -81,6 +81,7 @@
   "sdr-rdma-stack-offload": "docs/design-systems.md#sdr-rdma-stack-offload",
   "straw-read-reclaim": "docs/design-systems.md#straw-read-reclaim",
   "optical-sensing-bottleneck": "docs/design-systems.md#optical-sensing-bottleneck",
+  "photofourier-pfcu": "docs/design-systems.md#photofourier-pfcu",
   "hardware-vs-tool": "docs/design-organization.md#hardware-vs-tool",
   "11-硬件拓扑先画资源与连接不借工具流程当芯片图": "docs/design-organization.md#11-硬件拓扑先画资源与连接不借工具流程当芯片图",
   "从-f3-的-tile-放大到-f7-的部件连接": "docs/design-organization.md#从-f3-的-tile-放大到-f7-的部件连接",

@@ -6251,6 +6251,50 @@
       "attribution": "Tianyu Wang, Mandar M. Sohoni, Logan G. Wright, Martin M. Stein, Shi-Yuan Ma, Tatsuhiro Onodera, Maxwell Anderson, Peter L. McMahon. Image sensing with multilayer, nonlinear optical neural networks. Version: arXiv:2207.14293v1, 27 July 2022, 58-page preprint including supplement; paper PDF byline used, formal journal edition not asserted. DOI: https://doi.org/10.48550/arXiv.2207.14293. Source: https://arxiv.org/pdf/2207.14293v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Figure 1(b) subregion only, not the whole figure. Cropped from exact arXiv v1 PDF at 432 dpi; panel b label and entire explanatory architecture retained, panels a/c/d and main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "Optical image sensing F1(b) 子区域：1600 个输入神经元、36 个隐藏神经元、光学非线性、4 个或更少输出神经元及数字后端。",
       "source_note": "F1(b) 为光学编码器及数字后端的机制示意；以 40×40 等效输入、6×6 隐藏模式、2×2 或更少输出为例，按 W₁x、σ(W₁x)、W₂σ(W₁x)、数字后端函数展示层间变换。Measure and digitize 明示光电接口；图中网格是逻辑空间模式数，不是芯片实际执行单元阵列。原图 F1(d) 含输入输出曲线，未收录；仅保留 b 面板，不称为整图。F4 模拟使用 100×100 输入，与 F1(b) 的 40×40 算例不能混算。"
+    },
+    {
+      "id": "arxiv-2022-photofourier-F4-7877d1c706bd1c98",
+      "asset": "assets/arxiv-2022-photofourier-F4-7877d1c706bd1c98.png",
+      "paper_id": "arxiv-2022-photofourier",
+      "paper_short": "PhotoFourier · arXiv v1 · 样本外补充",
+      "paper_title": "PhotoFourier: A Photonic Joint Transform Correlator-Based Neural Network Accelerator",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "光子计算单元的两段流水与 Sample & Hold 边界",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1530,
+      "height": 324,
+      "source_url": "https://arxiv.org/pdf/2211.05276v1",
+      "source_page_url": "https://arxiv.org/pdf/2211.05276v1#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Shurui Li, Hangbo Yang, Chee Wei Wong, Volker J. Sorger, Puneet Gupta. PhotoFourier: A Photonic Joint Transform Correlator-Based Neural Network Accelerator. Version: arXiv:2211.05276v1, 10 November 2022, 14-page preprint; formal HPCA proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2211.05276. Source: https://arxiv.org/pdf/2211.05276v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "PhotoFourier F4：MRR、Lens、PD 两组计算链，中间 S/H 缓冲。",
+      "source_note": "两组 MRR（微环谐振器）、Lens、PD（光探测器）之间插入 S/H（采样保持）；§IV-A 指它缓冲 Fourier 平面上的 PD 输出以重叠两段计算。图上 Input 2、Input 1 标示示意，在未提供周期刻度时不能直接读出流水延迟；“同时处理两个 convolution/吞吐翻倍”是设计分析，不是该图所测的吞吐。"
+    },
+    {
+      "id": "arxiv-2022-photofourier-F5-64fd701e9a3a7f3f",
+      "asset": "assets/arxiv-2022-photofourier-F5-64fd701e9a3a7f3f.png",
+      "paper_id": "arxiv-2022-photofourier",
+      "paper_short": "PhotoFourier · arXiv v1 · 样本外补充",
+      "paper_title": "PhotoFourier: A Photonic Joint Transform Correlator-Based Neural Network Accelerator",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "CMOS/PIC 分芯粒、PFCU 布局及局部电路展开",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 3120,
+      "height": 1068,
+      "source_url": "https://arxiv.org/pdf/2211.05276v1",
+      "source_page_url": "https://arxiv.org/pdf/2211.05276v1#page=7",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Shurui Li, Hangbo Yang, Chee Wei Wong, Volker J. Sorger, Puneet Gupta. PhotoFourier: A Photonic Joint Transform Correlator-Based Neural Network Accelerator. Version: arXiv:2211.05276v1, 10 November 2022, 14-page preprint; formal HPCA proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2211.05276. Source: https://arxiv.org/pdf/2211.05276v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "PhotoFourier F5：左 CMOS 输入/输出电路、中 8 个 PFCU 的双芯粒、右 MRR/PD 器件布局。",
+      "source_note": "(a) 一块 CMOS processing tile 的权重生成与输出处理，625 MHz SRAM 与 10 GHz DAC 经 Data Buffer 衔接；(b) PhotoFourier-CG 的 CMOS 激活 SRAM、8 个 Tile/WS 和光子芯粒的 8 PFCU，红色分发路径是共享 activation MRR 到各 PFCU 的连接，非实测数据流速；(c) PFCU 内部 MRR/PD 按每组 32 器件示意，DAC/ADC 接 CMOS；§V-A 说明 CG 是 2.5D 双芯粒设想，NG 则使用更先进集成技术，两者不可混作同一实物或已测频率。虚线是局部展开，不能计为额外通信链路。"
     }
   ],
   "paper_objects": [
@@ -6593,6 +6637,11 @@
       "paper_id": "arxiv-2022-optical-sensing",
       "object_group": "专用加速器与可重构/存内计算平台",
       "specific_object": "多层非线性光学编码器与数字后端（样本外）"
+    },
+    {
+      "paper_id": "arxiv-2022-photofourier",
+      "object_group": "专用加速器与可重构/存内计算平台",
+      "specific_object": "JTC 光子 CNN 推理加速器与 CMOS/PIC 双芯粒抽象（样本外）"
     }
   ],
   "reading_guides": [
@@ -9249,7 +9298,31 @@
           "url": "https://arxiv.org/pdf/2207.14293v1#page=4"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2022-photofourier",
+      "primary_object": "专用加速器与可重构/存内计算平台",
+      "specific_object": "JTC 光子 CNN 推理加速器与 CMOS/PIC 双芯粒抽象（样本外）",
+      "conditional_design_advice": "先标清光子计算的事件与采样保持，再以全局、单 Tile、PFCU 布局三个层次表达不同资源、时钟和物理界限。",
+      "this_paper_figure_sequence": "F4（p5）PFCU 两段流水 → F5（p7）CMOS/PIC 双芯粒与局部布局",
+      "source_ambiguity_or_scope": "arXiv:2211.05276v1, 10 November 2022, 14-page preprint; formal HPCA proceedings edition not asserted；CG 与 NG 架构假设不同；图示频率、资源数、吞吐是设计设定，不是实物测量。",
+      "source_examples": [
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2211.05276v1#page=5"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://arxiv.org/pdf/2211.05276v1#page=7"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录68篇论文的282个非实验图示条目（279个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing 共29篇／99条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录69篇论文的284个非实验图示条目（281个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier 共30篇／101条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

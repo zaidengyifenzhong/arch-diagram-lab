@@ -868,3 +868,34 @@ F1(b) 为光学编码器及数字后端的机制示意；以 40×40 等效输入
 </details>
 
 [返回数据流缩略入口](design-browse.md#browse-flow)
+
+<a id="photofourier-pfcu"></a>
+## 72. PhotoFourier：如何连起光子流水、数字控制与双芯粒物理抽象？
+
+**先看图：** F4 两段链路和 F5 两个芯粒是一回事吗？625 MHz 与 10 GHz 两种标注能直接当作整机实测频率吗？
+
+### F4 · 光子计算单元的两段流水与 Sample & Hold 边界
+
+[![PhotoFourier F4：MRR、Lens、PD 两组计算链，中间 S/H 缓冲。](../gallery/assets/arxiv-2022-photofourier-F4-7877d1c706bd1c98.png)](../gallery/papers/arxiv-2022-photofourier.md#f4)
+
+*样本外原图 · arXiv:2211.05276v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2022-photofourier.md#f4) · [原文页](https://arxiv.org/pdf/2211.05276v1#page=5)*
+
+### F5 · CMOS/PIC 分芯粒、PFCU 布局及局部电路展开
+
+[![PhotoFourier F5：左 CMOS 输入/输出电路、中 8 个 PFCU 的双芯粒、右 MRR/PD 器件布局。](../gallery/assets/arxiv-2022-photofourier-F5-64fd701e9a3a7f3f.png)](../gallery/papers/arxiv-2022-photofourier.md#f5)
+
+*样本外原图 · arXiv:2211.05276v1，物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2022-photofourier.md#f5) · [原文页](https://arxiv.org/pdf/2211.05276v1#page=7)*
+
+<details><summary>答案与可复用画法</summary>
+
+两组 MRR（微环谐振器）、Lens、PD（光探测器）之间插入 S/H（采样保持）；§IV-A 指它缓冲 Fourier 平面上的 PD 输出以重叠两段计算。图上 Input 2、Input 1 标示示意，在未提供周期刻度时不能直接读出流水延迟；“同时处理两个 convolution/吞吐翻倍”是设计分析，不是该图所测的吞吐。
+
+**画法：** 用缓存位置而非框数说明两段流水。
+
+(a) 一块 CMOS processing tile 的权重生成与输出处理，625 MHz SRAM 与 10 GHz DAC 经 Data Buffer 衔接；(b) PhotoFourier-CG 的 CMOS 激活 SRAM、8 个 Tile/WS 和光子芯粒的 8 PFCU，红色分发路径是共享 activation MRR 到各 PFCU 的连接，非实测数据流速；(c) PFCU 内部 MRR/PD 按每组 32 器件示意，DAC/ADC 接 CMOS；§V-A 说明 CG 是 2.5D 双芯粒设想，NG 则使用更先进集成技术，两者不可混作同一实物或已测频率。虚线是局部展开，不能计为额外通信链路。
+
+**画法：** 总览画芯粒连接，微观展开区分器件阵列和转换电路；不同频域显式标出缓冲。流水图并非物理芯片剖面，也非时钟测量。
+
+</details>
+
+[返回数据流缩略入口](design-browse.md#browse-flow) · [返回结构缩略入口](design-browse.md#browse-structure)
