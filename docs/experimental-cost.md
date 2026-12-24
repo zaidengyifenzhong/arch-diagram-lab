@@ -885,4 +885,6 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 
 **数据 → 画法：** 多参数与多统计量的比值矩阵，用相同网格、明确分母、单元格数值与共同阈值，均值与尾部单独分面；没有公共色标就不要仅凭色深跨面板比较。 对读 [同文另一个视角](experimental-components.md#sdr-rdma-f10) · [真机吞吐 F14](experimental-cost.md#sdr-rdma-f14)。
 
+**延伸读法：没有 SuperNIC，也能验证哪部分？** [SC ’25 正式版 DOI](https://doi.org/10.1145/3712285.3759902) 的 [独立 Reproducibility Report，物理 p17](https://www.research-collection.ethz.ch/bitstreams/219a3e6d-8662-4f76-a47d-998cbdc31c43/download#page=17) 与 [审查者 F18/F19，物理 p18](https://www.research-collection.ethz.ch/bitstreams/219a3e6d-8662-4f76-a47d-998cbdc31c43/download#page=18) 分别给出制品状态与 F9/F10 对应复现图。审查者在 Dell Precision 5480（i9-13900H）笔记本上安装并运行 A1 模型脚本，报告生成图与论文相符；A2–A4 虽可取得，但未完成独立功能/结果验证，涉及专用硬件、构建指导与权限等限制。三枚徽章由 A1 的结果支撑，报告明确不将其视为对其余制品结果的认可；未复现不等于不可复现。**先想：** F9/F10 复现能否证明 [F14 BlueField-3 的真实包处理性能](experimental-cost.md#sdr-rdma-f14)？不能；它们是不同制品、不同证据层级。这些链接用于读者核验，未运行制品或收录报告原图。当前图库裁图仍来自 arXiv v2，正式版仅作对读证据。
+
 </details>

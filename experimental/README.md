@@ -2171,6 +2171,8 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 
 署名：Mikhail Khalilov、Siyuan Shen、Marcin Chrapek、Tiancheng Chen、Kenji Nakano、Peter-Jan Gootzen、Salvatore Di Girolamo、Rami Nudelman、Gil Bloch、Sreevatsa Anantharamu、Mahmoud Elhaddad、Jithin Jose、Abdul Kabbani、Scott Moe、Konstantin Taranov、Zhuolong Yu、Jie Zhang、Nicola Mazzoletti、Torsten Hoefler。*SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication*。[arXiv DOI 10.48550/arXiv.2505.05366](https://doi.org/10.48550/arXiv.2505.05366)。样本外补充；13 页 [arXiv:2505.05366v2](https://arxiv.org/abs/2505.05366v2)，2025-05-10 预印本。源文件 2,406,363 字节，SHA-256 `d90819aa90680ffa6df5a8cd41bdfc8d6b6a0cbe2fc71f99cdcc6dfa4a739b79`。
 
+后续正式版：SC ’25，[DOI 10.1145/3712285.3759902](https://doi.org/10.1145/3712285.3759902)；[ETH 收录的独立复现报告 p17–18](https://www.research-collection.ethz.ch/bitstreams/219a3e6d-8662-4f76-a47d-998cbdc31c43/download)，18 页 2,673,498 字节，SHA-256 `ff2ac2d218679dbb38936d0a9950af802d1155dbb97c183939caf34b1cc60512`。仅作原文链接，未替换当前 arXiv v2 原图或署名。
+
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9 图内、图注与对应正文未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F9 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

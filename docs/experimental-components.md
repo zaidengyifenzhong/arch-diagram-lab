@@ -778,4 +778,6 @@ F10(a) 固定 Pdrop=10⁻⁵ 改变 Write bytes，纵轴平均完成 ms；(b,c,d
 
 **数据 → 画法：** 二维网格指出候选区域，再抽取固定行/列做对数折线；为机制转折添加阈值或事件注释，把完成时间、失败概率与编码开销的分母分别写清。 对读 [同文另一个视角](experimental-cost.md#sdr-rdma-f9) · [真机吞吐 F14](experimental-cost.md#sdr-rdma-f14)。
 
+**独立复现证据：** 对读 [F9 的 SC ’25 审查报告与模型／真机边界](experimental-cost.md#sdr-rdma-f9)，审查者 F19 对应论文 F10；不代表其他硬件制品均已验证。
+
 </details>
