@@ -916,3 +916,22 @@ F1 上排把热点基本块候选式做语法合并，所得示例含多个 mux�
 </details>
 
 [返回工具缩略入口](design-browse.md#browse-software)
+
+<a id="isamore-bitlinear-pattern"></a>
+### 算子与特化指令：并列展示不同抽象粒度
+
+[![ISAMORE F13：BitLinear 算子与识别出的向量化定制指令模式并排。](../gallery/assets/asplos-2026-isamore-F13-ed52e6455582c2a3.png)](../gallery/papers/asplos-2026-isamore.md#f13)
+
+*同版新原图 · ISAMORE，ASPLOS 2026，物理 p12 · CC BY 4.0 · [署名与裁切记录](../gallery/papers/asplos-2026-isamore.md#f13) · [§7.2.2 原文](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=12)*
+
+**先看图：** 左图箭头和右图从 rd 指向 rs1/rs2 的表达式边，是否代表同一种数据流方向？能否数右侧框数就得到硬件面积？
+
+<details><summary>答案与可复用画法</summary>
+
+F13(a) 用 LayerNorm、Quant、乘法与 Dequant 表示 BitLinear 算子，数据方向从下向上；(b) 展开待成为 CI 的向量表达式，根节点 VecMul 标 rd，叶端变量 ?a 和 ?w 标 rs1、rs2，孩子方向的边描述表达式结构。§7.2.2（物理p11–12）将后者解释为从案例中识别的打包低位点积模式，后端才生成 RoCC 单元。注意(a) 标 1-bit Weights，正文讨论 2-bit 权重，(b) 还包含 0x03 掩码与 0/2/4/6 移位；保留图文不同表述，不把逻辑权重精度与打包位宽直接等同。图不是综合后的处理器或电路框图，也不提供任何面积、延迟或速度测量值。
+
+**画法：** 在简化算子图旁给出被识别的指令表达式，标清输入、结果、类型与常量；比较时先读各自边的含义，不要把整个算子缩成一条指令，也不要把表示树当成物理连线。可与 [F9 模式向量化](#isamore-vector-pruning)、[F4 工具流程](#isamore-instruction-flow) 对读。实际硬件配置、输入带宽限制与 RTL 模拟结果须回到正文，不能由本图的布局推断。
+
+</details>
+
+[返回工具缩略入口](design-browse.md#browse-software)

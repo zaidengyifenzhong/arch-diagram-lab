@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **55 个案例、151 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **55 个案例、152 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -21,7 +21,7 @@
 
 - [系统边界、协议与资源表示](design-systems.md)：33 张完整原图卡。
 - [硬件组织、接口与工作划分](design-organization.md)：20 张完整原图卡。
-- [执行、表示与工具流程](design-execution.md)：71 张完整原图卡。
+- [执行、表示与工具流程](design-execution.md)：72 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：27 张完整原图卡。
 
 [全部缩略图与按名称导航](design-browse.md) · [读图练习](exercises.md)
@@ -682,6 +682,9 @@
 
 <a id="isamore-motivation-comparison"></a>
 [isamore-motivation-comparison](design-execution.md#isamore-motivation-comparison)
+
+<a id="isamore-bitlinear-pattern"></a>
+[isamore-bitlinear-pattern](design-execution.md#isamore-bitlinear-pattern)
 
 <a id="domain-to-store"></a>
 [domain-to-store](design-specialized.md#domain-to-store)

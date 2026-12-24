@@ -216,6 +216,7 @@
   "isamore-pair-sampling": "docs/design-execution.md#isamore-pair-sampling",
   "isamore-dsl-graph": "docs/design-execution.md#isamore-dsl-graph",
   "isamore-motivation-comparison": "docs/design-execution.md#isamore-motivation-comparison",
+  "isamore-bitlinear-pattern": "docs/design-execution.md#isamore-bitlinear-pattern",
   "domain-to-store": "docs/design-specialized.md#domain-to-store",
   "39-数据分块域点不同不代表存储区域不同": "docs/design-specialized.md#39-数据分块域点不同不代表存储区域不同",
   "diffuse-ir-example": "docs/design-specialized.md#diffuse-ir-example",

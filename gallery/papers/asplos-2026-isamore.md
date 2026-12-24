@@ -2,15 +2,15 @@
 
 [返回图集](../README.md) · ISAMORE · ASPLOS 2026 · 样本外补充
 
-研究对象：编译器、语言与中间表示。15 页作者仓库会议排版稿；固定样本外，收录非实验 F1/F3/F4/F6/F8/F9。实验 [F10 面积—性能取舍](../../docs/experimental-cost.md#isamore-f10)独立计数。
+研究对象：编译器、语言与中间表示。15 页作者仓库会议排版稿；固定样本外，收录非实验 F1/F3/F4/F6/F8/F9/F13。实验 [F10 面积—性能取舍](../../docs/experimental-cost.md#isamore-f10)独立计数。
 
 [设计精选：表示、优化控制和产物](../../docs/design-execution.md#isamore-instruction-flow) · [原文 §3 物理 p4](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=4)
 
-版本：[固定 Git PDF](https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf)；1,618,661 字节，Git blob `9d490894c8cce4c79eb2394953accb4c9bcec7ff`，SHA-256 `34da4e5e7df08872cf423784fbe87eda34f701d6f6ec9e2186d9072bb4d0a408`。首页明确 CC BY 4.0；逐图核对 F1/F3/F4/F6/F8/F9、图注及 §2.1/§2.2/§3/§4/§5.2/§5.3，无第三方署名或许可例外。源 PDF 不随库发布，不声明与出版社文件字节相同。
+版本：[固定 Git PDF](https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf)；1,618,661 字节，Git blob `9d490894c8cce4c79eb2394953accb4c9bcec7ff`，SHA-256 `34da4e5e7df08872cf423784fbe87eda34f701d6f6ec9e2186d9072bb4d0a408`。首页明确 CC BY 4.0；逐图核对 F1/F3/F4/F6/F8/F9/F13、图注及 §2.1/§2.2/§3/§4/§5.2/§5.3/§7.2.2，无第三方署名或许可例外。源 PDF 不随库发布，不声明与出版社文件字节相同。
 
 ## 图号导航
 
-[F1：动机与方法对照](#f1) · [F3：等价表示与候选模式](#f3) · [F4：工具流程](#f4) · [F6：DSL 与图表示](#f6) · [F8：候选配对与采样](#f8) · [F9：向量表示与无环剪枝](#f9) · [F10：实验原图](../../docs/experimental-cost.md#isamore-f10) · [F11：模式比较与条件](../../docs/experimental-components.md#isamore-f11) · [F12：真实库的模块与整库指标](../../docs/experimental-cost.md#isamore-f12)
+[F1：动机与方法对照](#f1) · [F3：等价表示与候选模式](#f3) · [F4：工具流程](#f4) · [F6：DSL 与图表示](#f6) · [F8：候选配对与采样](#f8) · [F9：向量表示与无环剪枝](#f9) · [F10：实验原图](../../docs/experimental-cost.md#isamore-f10) · [F11：模式比较与条件](../../docs/experimental-components.md#isamore-f11) · [F12：真实库的模块与整库指标](../../docs/experimental-cost.md#isamore-f12) · [F13：BitLinear 算子与定制指令](#f13)
 
 ## F4
 
@@ -95,3 +95,17 @@ F1 上排把热点基本块候选式做语法合并，所得示例含多个 mux�
 署名：Youwei Xiao, Chenyun Yin, Yitian Sun, Yuyang Zou, Yun Liang. Finding Reusable Instructions via E-Graph Anti-Unification. ASPLOS 2026 Volume 2. DOI: https://doi.org/10.1145/3779212.3790162. Copyright 2026 held by owner/authors. Source: https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf. 15-page ASPLOS 2026 author-repository proceedings PDF, fixed commit 5f51b1d432a61d8be01eac0e29445881d80395e2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact 15-page author-repository PDF at 432 dpi; both comparison rows, expressions, labels, arrows and annotations retained; caption and adjacent Table 1 excluded; no redrawing or recoloring. No endorsement implied.
 
 裁框：`[77,218,273,340]` PDF点；432 dpi；1176×732；PNG SHA-256 `dd8575ea400bbce8d804367e7b6b1c3337ed669813ca4e8e6562ca5c7fce203b`。
+
+## F13
+
+**非实验图 · 算子与候选指令表示对照图**
+
+![ISAMORE F13：BitLinear 算子与识别出的向量化定制指令模式并排。](../assets/asplos-2026-isamore-F13-ed52e6455582c2a3.png)
+
+[§7.2.2 原文物理 p12](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=12) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-execution.md#isamore-bitlinear-pattern) · [F9 向量化](#f9)
+
+F13(a) 用 LayerNorm、Quant、乘法与 Dequant 表示 BitLinear 算子，数据方向从下向上；(b) 展开待成为 CI 的向量表达式，根节点 VecMul 标 rd，叶端变量 ?a 和 ?w 标 rs1、rs2，孩子方向的边描述表达式结构。§7.2.2（物理p11–12）将后者解释为从案例中识别的打包低位点积模式，后端才生成 RoCC 单元。注意(a) 标 1-bit Weights，正文讨论 2-bit 权重，(b) 还包含 0x03 掩码与 0/2/4/6 移位；保留图文不同表述，不把逻辑权重精度与打包位宽直接等同。图不是综合后的处理器或电路框图，也不提供任何面积、延迟或速度测量值。
+
+署名：Youwei Xiao, Chenyun Yin, Yitian Sun, Yuyang Zou, Yun Liang. Finding Reusable Instructions via E-Graph Anti-Unification. ASPLOS 2026 Volume 2. DOI: https://doi.org/10.1145/3779212.3790162. Copyright 2026 held by owner/authors. Source: https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf. 15-page ASPLOS 2026 author-repository proceedings PDF, fixed commit 5f51b1d432a61d8be01eac0e29445881d80395e2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 13 cropped from the exact 15-page author-repository PDF at 432 dpi; both BitLinear and identified-pattern panels, arrows, result and operand names, constants, type labels and panel labels retained; caption excluded; no redrawing or recoloring. No endorsement implied.
+
+裁框：`[51,67,298,178]` PDF点；432 dpi；1482×666；PNG SHA-256 `ed52e6455582c2a33e7e5e6b070385f7b2f19812d20fe31e183af273727a8396`。
