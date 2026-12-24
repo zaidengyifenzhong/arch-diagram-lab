@@ -33,6 +33,7 @@
 | 优化工具在不同基准上的运行成本 | 保留绝对秒数、对数刻度和时间上限；质量另查，不能把更快运行当作更好的电路 | [HyPAS F5：工具运行时间](experimental-cost.md#hypas-f5) |
 | 工具在多种负载上的模拟吞吐 | 数量级跨度大时标明对数刻度；别读作目标硬件频率。整体速率与每 FPGA 速率也须分开 | [Assassyn F16：模拟 k-cycles/s](experimental-cost.md#assassyn-f16)；[Lotus／FireAxe：资源分母（仅原文链接）](experimental-sources.md#lotus-resource-normalization) |
 | 同一对方案，任务与指标同时变化 | 按任务分面，保留各自单位与执行位置，不拼总量或比较柱高 | [LDC F13：吞吐／嵌套时延／连接耗时](experimental-cost.md#ldc-f13) |
+| 本地控制器均值与共享远端总带宽 | 分组柱分面注明聚合范围；八节点总量与逐节点均值不能直接相加或比较，不混用 GB/s 与 GiB/s | [CXL-ClusterSim F6：放置条件与逐节点带宽](experimental-components.md#cxlclustersim-f6) |
 | 同一事件的本地命中比例，未命中有多个目的地 | 按工作负载分组保留百分比；未分类的余数不能自动命名为某一种访问 | [PIPM F11：本地内存命中率](experimental-components.md#pipm-f11) |
 | 数据集增长时，同时观察系统吞吐与操作延迟 | 共用规模横轴与系统图例，按 Op/s、μs 分面；先核各自并发条件，不把两指标取倒数互推 | [HMFS F13：元数据总量敏感性](experimental-sensitivity.md#hmfs-f13) |
 | 同一个压力概念由不同参数控制 | 按工作负载分面，保留各自自变量、方向和单位倍率；不要拼成共同数轴或比较线条斜率 | [CREST F16：仓库数与 Zipf 参数](experimental-sensitivity.md#crest-f16) |

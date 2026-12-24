@@ -1711,6 +1711,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact source SHA-256 matched. P1 CC BY 4.0, p11 F12/caption and section 7.2.1, p8 cost model and p9 methodology checked. Complete two grouped-bar panels and embedded CImg table, legends, axes and panel labels retained. No figure-specific third-party credit or exception found. Domain-library model-based evaluation; liquid-dsp uses GEM5 Minor profiling, CImg/PCL LLVM-based profiling. No author code run."
+    },
+    {
+      "id": "iiswc-2026-cxlclustersim-f6",
+      "source_id": "iiswc-2026-cxlclustersim",
+      "figure": "F6",
+      "physical_page": 7,
+      "asset": "assets/iiswc-2026-cxlclustersim-F6.png",
+      "sha256": "4f2bc4346321acfc67a09453671abdb295614df34ea5019ce7c22f1e01963528",
+      "width": 3042,
+      "height": 696,
+      "crop_box_pdf_points": [
+        53,
+        76,
+        560,
+        192
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact v1 SHA-256 matched. Figure 6 and §4.2.2 on physical p7 and §4.1–4.2 on p6 checked. All four panels, legends, axes, panel captions and theoretical limit marks retained. No specific third-party attribution or license exception. Simulated eight-node STREAM, local mean per node in (a–c), remote aggregate; per-node kernel average in (d). Not physical CXL measurement. Source text inconsistently labels theoretical/calibration values GB/s vs GiB/s; original units retained."
     }
   ],
   "sources": {
@@ -1974,6 +1993,25 @@
       "license_evidence": "Physical page 1 explicitly licenses this work under CC BY 4.0; copyright 2026 owner/authors. Figure 10 and its caption contain no third-party credit or license exception.",
       "modifications": "Complete Figure 10 cropped and rasterized at 400 dpi; caption, adjacent Table 2/Figure 11 and prose excluded; no redrawing or recoloring.",
       "provenance_type": "pdf_crop"
+    },
+    "iiswc-2026-cxlclustersim": {
+      "title": "CXL-ClusterSim: Modeling CXL-based Disaggregated Memory Cluster for Pooling and Sharing using gem5 and SST",
+      "authors": [
+        "Kaustav Goswami",
+        "Maryam Babaie",
+        "Hoa Nguyen",
+        "Venkatesh Akella",
+        "Jason Lowe-Power"
+      ],
+      "version": "arXiv:2605.27745v1, 26 May 2026, 13-page author preprint; IISWC 2026 DOI recorded, publisher binary equivalence not asserted",
+      "doi": "10.1109/IISWC71020.2026.00060",
+      "url": "https://arxiv.org/pdf/2605.27745v1",
+      "bytes": 937442,
+      "sha256": "5c571cc9b8467bb18dc5d5cca15abee86b31326f93a12248a08467202f67b576",
+      "license_evidence": "Versioned arXiv abstract https://arxiv.org/abs/2605.27745v1 explicitly links CC BY 4.0; exact version PDF checked.",
+      "modifications": "Full Figure 6 including four panel captions cropped from the PDF at 432 dpi; main caption and neighboring text excluded; no redrawing or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
 }

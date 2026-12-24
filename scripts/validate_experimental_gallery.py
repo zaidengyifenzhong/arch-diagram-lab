@@ -13,9 +13,15 @@ def check():
     data = json.loads((folder / 'figures.json').read_text())
     assert data['schema_version'] == 2
     for source in data['sources'].values():
-        for key in ('authors', 'version', 'doi', 'url', 'git_blob', 'bytes', 'sha256', 'license_evidence', 'modifications'):
+        for key in ('authors', 'version', 'doi', 'url', 'bytes', 'sha256', 'license_evidence', 'modifications'):
             assert source[key], key
-        assert len(source['sha256']) == 64 and len(source['git_blob']) == 40
+        assert len(source['sha256']) == 64
+        if source.get('provenance_type') == 'arxiv_pdf':
+            assert re.fullmatch(r'https://arxiv\.org/pdf/\d{4}\.\d{4,5}v[1-9]\d*', source['url'])
+            assert source['license_url'] == 'https://creativecommons.org/licenses/by/4.0/'
+            assert 'git_blob' not in source
+        else:
+            assert len(source['git_blob']) == 40
     readme = (folder / 'README.md').read_text()
     # Bind each public source-page link to the section containing its image.
     sections = re.split(r'^## ', readme, flags=re.M)

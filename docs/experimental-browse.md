@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **90 张实验原图（13 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **91 张实验原图（14 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -97,6 +97,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **共享总带宽能与单节点均值比较吗？**<br>[<img src="../experimental/assets/iiswc-2026-cxlclustersim-F6.png" alt="CXL-ClusterSim F6：三种内存放置与八节点带宽，统计范围不同" width="260">](../experimental/assets/iiswc-2026-cxlclustersim-F6.png)<br>[读法](experimental-components.md#cxlclustersim-f6) · [署名](../experimental/README.md#cxlclustersim-f6) | 分面保留每节点均值与共享控制器总量；原图 GiB/s，正文校准单位不一致。 |
 | **最好结果是不是独立贡献？**<br>[<img src="../experimental/assets/asplos-2026-isamore-F11.png" alt="ISAMORE F11：四种识别模式各自的最大加速比" width="260">](../experimental/assets/asplos-2026-isamore-F11.png)<br>[读法](experimental-components.md#isamore-f11) · [署名](../experimental/README.md#isamore-f11) | 模式条件与候选最大值需同时写明；Vector 还改变向量访存支持，不能当同硬件纯算法消融。 |
 | **同一指标，能把系统差异当单因素吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F2.png" alt="LDC F2：同缓存预算下，五种系统按工作负载分组比较 CSF" width="260">](../experimental/assets/eurosys-2026-ldc-F2.png)<br>[读法](experimental-components.md#ldc-f2) · [署名](../experimental/README.md#ldc-f2) | 分组柱比较缓存重复程度；缓存粒度、路由与写入路径不同，不能按柱高排名系统性能。 |
 | **去掉模块以后，会不会比原系统还差？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F19.png" alt="LDC F19：保留 OrigCache 的 CBA 消融，排名随 trace 改变" width="260">](../experimental/assets/eurosys-2026-ldc-F19.png)<br>[读法](experimental-components.md#ldc-f19) · [署名](../experimental/README.md#ldc-f19) | 分组柱保留原系统、消融与完整方案；不是可加总的阶段或逐步累加配置。 |

@@ -45,7 +45,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 |---|---|---|---|
 | [编译器、语言与中间表示](#experimental-object-编译器、语言与中间表示) | 0／0 | 2／9 | Assassyn: A Unified Abstraction for Architectural Simulation and Implementation · [F17](../docs/experimental-cost.md#assassyn-f17) |
 | [运行时与调度系统](#experimental-object-运行时与调度系统) | 0／0 | 1／4 | Fix: externalizing network I/O in serverless computing · [F7](../docs/experimental-cost.md#fix-f7) |
-| [模拟器与仿真平台](#experimental-object-模拟器与仿真平台) | 0／0 | 1／10 | Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints · [F5](../docs/experimental-validation.md#looppoint-f5) |
+| [模拟器与仿真平台](#experimental-object-模拟器与仿真平台) | 0／0 | 2／11 | Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints · [F5](../docs/experimental-validation.md#looppoint-f5) |
 | [RTL验证、生成与修复工具](#experimental-object-rtl验证、生成与修复工具) | 0／0 | 1／5 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-components.md#vcxlgen-f13) |
 | [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 0／0 | 1／7 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-cost.md#redon-f11) |
 | [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 0／0 | 2／17 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-components.md#crest-f14) |
@@ -164,6 +164,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
 | **Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints**<br>唯一 ID：`taco-2026-looppoint`<br>25-page ACM TACO 23(1), Article 37, March 2026 extended author manuscript | [F5](../docs/experimental-validation.md#looppoint-f5) · [F8](../docs/experimental-validation.md#looppoint-f8) · [F11](../docs/experimental-validation.md#looppoint-f11) · [F12](../docs/experimental-validation.md#looppoint-f12) · [F3](../docs/experimental-time.md#looppoint-f3) · [F9](../docs/experimental-validation.md#looppoint-f9) · [F6](../docs/experimental-validation.md#looppoint-f6) · [F1](../docs/experimental-cost.md#looppoint-f1) · [F7](../docs/experimental-validation.md#looppoint-f7) · [F10](../docs/experimental-validation.md#looppoint-f10) | [F2](../gallery/papers/taco-2026-looppoint.md#f2) · [F4](../gallery/papers/taco-2026-looppoint.md#f4) |
+| **CXL-ClusterSim: Modeling CXL-based Disaggregated Memory Cluster for Pooling and Sharing using gem5 and SST**<br>唯一 ID：`iiswc-2026-cxlclustersim`<br>arXiv:2605.27745v1, 26 May 2026, 13-page author preprint; IISWC 2026 DOI recorded, publisher binary equivalence not asserted | [F6](../docs/experimental-components.md#cxlclustersim-f6) | [F1](../gallery/papers/iiswc-2026-cxlclustersim.md#f1) · [F3](../gallery/papers/iiswc-2026-cxlclustersim.md#f3) · [F4](../gallery/papers/iiswc-2026-cxlclustersim.md#f4) |
 
 <a id="object-rtl验证、生成与修复工具"></a>
 
