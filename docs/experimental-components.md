@@ -438,3 +438,41 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 **数据 → 画法：** 先用 [F1 目标硬件图](design-systems.md#cxlclustersim-target-boundary) 标清本地独占内存与远端共享资源，再以同轴分组柱比较不同放置条件，额外分面显示逐节点分配。若要比较每节点速率，先统一统计范围；若谈远端控制器利用率，先统一十进制／二进制带宽单位。别把远端总量与本地均值当作对称的两根柱，也别把有八个节点的模型称为实机。
 
 </details>
+
+<a id="opencxd-f5"></a>
+## 原图卡：堆叠柱有断轴时，怎么读总量与组成？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![OpenCXD F5：两种并发下 NAND b 平均读／编程时延分解](../experimental/assets/mascots-2025-opencxd-F5.png)](../experimental/assets/mascots-2025-opencxd-F5.png)
+
+**F5，物理 p4，arXiv:2508.11477v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#opencxd-f5) · [原图与 §III-B](https://arxiv.org/pdf/2508.11477v1#page=4)。
+
+**先看图：** 最下面一条横柱分成三个可见灰段，它们是否代表三次 NAND 操作？能否直接用灰色像素总长除以条长计算占比？
+
+<details><summary>展开读法与证据边界</summary>
+
+图例把 NAND (b) 的平均 tR（读）及 tProg（编程）分为 Firmware Overhead（紫）与 Flash controller & NAND I/O（灰），按 iodepth 1/8 排四行；这里是同类总时延的组成，不是四种服务配置的相对加速。x 轴依次显示约 0–500、1100–1300、3300–3500 µs，两个跳过区间并非空闲时间、缺失数据或新组件。末端位置读总量，分色边界读阶段分量；直接按可见面积计算组成会严重低估长灰段。图例合并了控制器与 NAND I/O，不能将二者拆成独立数值。§III-B 的实验对象是 Toshiba NAND (b)，不是 F3/F4 中仅 NAND (a) 有 SimpleSSD 曲线的配对模拟结果；不要把这张实物分解视为模型误差的直接分解。
+
+**数据 → 画法：** 要解释大跨度总时延由哪些阶段组成，可画堆叠条，保留真实单位和各段边界。若必须断轴，标明省略区间；若希望让读者准确比较占比，另提供数字或无断轴的百分比条（仍保留总量）。用原图说明这一取舍，而不是把断轴后长度当比例。
+
+</details>
+
+<a id="opencxd-f10"></a>
+## 原图卡：内部操作纳秒级，缓存未命中微秒级，应该用几套轴？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![OpenCXD F10：内部操作和缓存未命中时延对比，两个不同单位](../experimental/assets/mascots-2025-opencxd-F10.png)](../experimental/assets/mascots-2025-opencxd-F10.png)
+
+**F10，物理 p7，arXiv:2508.11477v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#opencxd-f10) · [原图、§V-B](https://arxiv.org/pdf/2508.11477v1#page=7) · [设置，p6](https://arxiv.org/pdf/2508.11477v1#page=6)。
+
+**先看图：** (a) 2000 的柱值比 (b) 250 大吗？能否把红色柱当作另一项需要加到蓝色柱上的开销？SkyByte 在 (a) 中用哪种颜色？
+
+<details><summary>展开读法与证据边界</summary>
+
+(a) 横轴为七种 trace，纵轴 ns；蓝色图例为 OpenCXD 的 Log Write / Cache Hit，红色为相应 Context Switch 类别，不是分阶段堆叠或 SkyByte 数据。正文称 SkyByte 对两类操作使用固定 640ns、712ns 参数，而这两个参考没有画入 (a)。2µs 是正文所述上下文切换阈值，不能把所有红色高度直接当切换本身的附加时延。(b) 才比较 OpenCXD 与 SkyByte 的 cache miss 均值，单位 µs；2000 ns=2 µs，不可跨图按刻度数字或像素比较。§V-A 说明七种 trace 通常执行一百万次内存访问，bfs-dense 提前结束；这不是每种操作的样本数。论文报告平均 miss latency 相差约 2.4×，但均值不告诉读者尾部或峰值频率；可继续看 [F11 的 NAND 读延迟直方图](experimental-sensitivity.md#opencxd-f11)，注意它描述未命中里的 NAND 读 I/O 而非整个 miss 路径。
+
+**数据 → 画法：** 当内部快速路径和慢路径相差数量级时，用分面分轴保留操作语义、单位及比较对象。若要比较端到端影响，再用对应总体指标（[F12](experimental-cost.md#opencxd-f12)），不能从不同操作的均值相加直接推出 CPI。
+
+</details>

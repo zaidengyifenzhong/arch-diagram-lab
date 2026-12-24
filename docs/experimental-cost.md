@@ -416,3 +416,22 @@ Q3 对优先队列和脉动 PE 以相同的目标流水启动间隔（II）假�
 **数据 → 画法：** 同指标、多模块的比较适合分组柱；少数方案同时报告异单位指标时，保留带单位的表格，不把面积、数量与速度硬放同轴。将分析粒度和 profiling 方法写在对应面板旁；若要选面积预算内的候选，另看 [F10 散点](#isamore-f10)，若要比较识别模式，另看 [F11](experimental-components.md#isamore-f11)。
 
 </details>
+
+<a id="opencxd-f12"></a>
+## 原图卡：器件 I/O 更慢了多少，是否等于目标 CPU 的减速比？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![OpenCXD F12：目标 CPU 每完成一条指令的周期数对数比较](../experimental/assets/mascots-2025-opencxd-F12.png)](../experimental/assets/mascots-2025-opencxd-F12.png)
+
+**F12，物理 p7，arXiv:2508.11477v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#opencxd-f12) · [原图、§V-B](https://arxiv.org/pdf/2508.11477v1#page=7) · [设置 p6](https://arxiv.org/pdf/2508.11477v1#page=6)。
+
+**先看图：** 为什么两根柱即使高度差相近，也不代表相差相同数量的周期？这里写的 CPU 周期是执行仿真的宿主 CPU 周期吗？
+
+<details><summary>展开读法与证据边界</summary>
+
+横轴为七种 trace，纵轴为目标 CPU 的 cycles/completed instruction（CPI），使用对数刻度；紫色 OpenCXD、灰色 SkyByte。图中 bc、ycsb 的 CPI 较高；每组必须依据纵轴实际数值读取比值，不能按柱高差求绝对周期差，柱底也不是零。§V-A 说明两者同为 MacSim CPU 模型，后端分别为实物 OpenSSD 固件执行及 SimpleSSD，参数按 OpenSSD NAND 与 DRAM 特点调整。每个 trace 通常执行一百万次内存访问，bfs-dense 提前结束；CPI 分母是完成的指令数，不是访问次数，也不是模拟宿主的 wall time。正文解释线程切换不足以完全隐藏 NAND 读取等待；该图不是对实际 CXL 主机 CPI 的硬件测量，也不能仅凭 [F10(b) 平均 miss 时延](experimental-components.md#opencxd-f10) 的 2.4× 推出每个 workload 的 CPI 比。需要更多执行与访存路径条件。
+
+**数据 → 画法：** 多负载总体指标跨度大时，可用对数分组柱，明示数值单位和分母。与内部访问时延图对读时，区分模型输出、实物设备测量和宿主执行成本；若要说明系统级因果关系，还应提供事件数量、并行重叠及控制实验，而非只凭两张相邻图。
+
+</details>

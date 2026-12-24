@@ -46,6 +46,8 @@
 | 同配置的不同指标，还是同指标的不同条件？ | XTRA 用双轴保留同配置的吞吐（K txn/s）与时延（μs），柱线交点没有数值意义；CREST 将偏斜度分面，均为吞吐（MOPS），但上限为 6／8，须读各自刻度。前者也按工作负载分面：双轴与分面可以同时使用。两论文不是同场对照 | [XTRA F12：双轴](experimental-cost.md#xtra-f12) ↔ [CREST F18：同指标分面](experimental-sensitivity.md#crest-f18) |
 | 同图含原型测量与模拟指标 | 分面保留方法、横轴和各自基线；相邻面板不自动构成配对证据 | [LDC F14](experimental-sensitivity.md#ldc-f14) |
 | 输入请求率扫描，比较达到的吞吐与平均／尾时延 | 吞吐—时延曲线按阶段与统计量分面；标清输入 RPS 与达到的吞吐区别，不把 P90 当作 CDF | [DeepServe F4：TTFT、TPOT 与吞吐](experimental-sensitivity.md#deepserve-f4) |
+| 总时延的阶段分解差距很大 | 断轴堆叠条标明省略区间，按实际刻度读总量，不按可见面积算占比 | [OpenCXD F5](experimental-components.md#opencxd-f5) |
+| 内部快路径与慢路径的时延、总体 CPI | 分面保留 ns/µs 与各自比较对象；对数柱明确指令分母，不能从平均 miss 时延推算系统 CPI | [OpenCXD F10](experimental-components.md#opencxd-f10) ↔ [F12](experimental-cost.md#opencxd-f12) |
 | 两个请求特征交叉、多个负载下方案优劣 | 分面热图写明格内归一化公式、正负方向和共有色阶；若缺数值色条，用格内数值读差异 | [DeepServe F6：相对 JCT 热图原图](experimental-sensitivity.md#deepserve-f6) |
 | 延迟样本在哪些区间集中 | 频数直方图说明 bin 与样本集合；分面刻度不同不能直接按柱高或视觉宽度比较，用 CDF 回答阈值累计比例 | [OpenCXD F11：直方图原图](experimental-sensitivity.md#opencxd-f11) |
 | 任意 NAND I/O 延迟阈值的覆盖比例 | 用实测样本 CDF，按读写与队列深度分面；不相交时间范围用独立刻度插图，保留累积方向和采样边界 | [OpenCXD F6：三面板 CDF 原图](experimental-sensitivity.md#opencxd-f6) |

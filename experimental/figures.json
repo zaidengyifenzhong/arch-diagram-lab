@@ -1844,6 +1844,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact arXiv v1 PDF and CC BY verified; p3–4 F3/F4, §III-B p4 and Table II; figures depict authors’ own measurement and simulation, no third-party figure-specific credit. Eight outstanding I/O requests; two full panels, indices 6000–7000 only, SimpleSSD only on NAND (a). Separate run from F3, not a zoom of F3. This shows variance gap, not paired request prediction errors. Complete crop; no experiment run."
+    },
+    {
+      "id": "mascots-2025-opencxd-f5",
+      "source_id": "mascots-2025-opencxd",
+      "figure": "F5",
+      "physical_page": 4,
+      "asset": "assets/mascots-2025-opencxd-F5.png",
+      "sha256": "98362603ba6560d26feaa466bd72f6577242de8b3badc97f829ff433b185a53a",
+      "width": 1458,
+      "height": 468,
+      "crop_box_pdf_points": [
+        315,
+        331,
+        558,
+        409
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact arXiv v1 PDF license verified. F5 figure, caption, §III-B p4 or §V-A/B p6–7 verified. Authors’ own measurements/evaluations; no third-party figure-specific credit. NAND (b) Toshiba measured mean read/program time partitioned into firmware and flash controller plus NAND I/O, depths 1 and 8; discontinuous x-axis at 500–1100 and 1300–3300 µs, omitted widths not zero. No experiment executed."
+    },
+    {
+      "id": "mascots-2025-opencxd-f10",
+      "source_id": "mascots-2025-opencxd",
+      "figure": "F10",
+      "physical_page": 7,
+      "asset": "assets/mascots-2025-opencxd-F10.png",
+      "sha256": "0fee68820bfa6c22db31777886692018de7583e30fb775a3203c945f40f28d5a",
+      "width": 1410,
+      "height": 684,
+      "crop_box_pdf_points": [
+        54,
+        52,
+        289,
+        166
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact arXiv v1 PDF license verified. F10 figure, caption, §III-B p4 or §V-A/B p6–7 verified. Authors’ own measurements/evaluations; no third-party figure-specific credit. Two panels use ns and µs respectively, averages for write insert/cache hit with or without context switch in OpenCXD vs cache miss comparing two frameworks. SkyByte fixed 640/712ns not plotted in panel (a). No per-request distribution from means. No experiment executed."
+    },
+    {
+      "id": "mascots-2025-opencxd-f12",
+      "source_id": "mascots-2025-opencxd",
+      "figure": "F12",
+      "physical_page": 7,
+      "asset": "assets/mascots-2025-opencxd-F12.png",
+      "sha256": "3890639b279152fe6b9362567a49a0831eba29a62b33d8580613c108d17188af",
+      "width": 648,
+      "height": 522,
+      "crop_box_pdf_points": [
+        450,
+        175,
+        558,
+        262
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Exact arXiv v1 PDF license verified. F12 figure, caption, §III-B p4 or §V-A/B p6–7 verified. Authors’ own measurements/evaluations; no third-party figure-specific credit. Logarithmic cycle/completed instruction ratio for seven traces; simulated CPU metric in hybrid evaluation vs software simulation. bfs-dense ends before 1M accesses. Not host runtime or physical CPU measured CPI. No experiment executed."
     }
   ],
   "sources": {

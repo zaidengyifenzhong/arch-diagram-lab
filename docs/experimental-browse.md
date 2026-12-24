@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **97 张实验原图（16 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **100 张实验原图（16 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -102,6 +102,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **断轴堆叠条中的灰色长度能当占比吗？**<br>[<img src="../experimental/assets/mascots-2025-opencxd-F5.png" alt="OpenCXD F5：断轴的NAND读写平均时延分解" width="260">](../experimental/assets/mascots-2025-opencxd-F5.png)<br>[读法](experimental-components.md#opencxd-f5) · [署名](../experimental/README.md#opencxd-f5) | 省略区间不是零；保留真实刻度。 |
+| **内部操作纳秒级与未命中微秒级，怎么对读？**<br>[<img src="../experimental/assets/mascots-2025-opencxd-F10.png" alt="OpenCXD F10：不同单位的快速路径及未命中时延" width="260">](../experimental/assets/mascots-2025-opencxd-F10.png)<br>[读法](experimental-components.md#opencxd-f10) · [署名](../experimental/README.md#opencxd-f10) | 两面板比较对象不同；红蓝非相加阶段。 |
 | **共享总带宽能与单节点均值比较吗？**<br>[<img src="../experimental/assets/iiswc-2026-cxlclustersim-F6.png" alt="CXL-ClusterSim F6：三种内存放置与八节点带宽，统计范围不同" width="260">](../experimental/assets/iiswc-2026-cxlclustersim-F6.png)<br>[读法](experimental-components.md#cxlclustersim-f6) · [署名](../experimental/README.md#cxlclustersim-f6) | 分面保留每节点均值与共享控制器总量；原图 GiB/s，正文校准单位不一致。 |
 | **最好结果是不是独立贡献？**<br>[<img src="../experimental/assets/asplos-2026-isamore-F11.png" alt="ISAMORE F11：四种识别模式各自的最大加速比" width="260">](../experimental/assets/asplos-2026-isamore-F11.png)<br>[读法](experimental-components.md#isamore-f11) · [署名](../experimental/README.md#isamore-f11) | 模式条件与候选最大值需同时写明；Vector 还改变向量访存支持，不能当同硬件纯算法消融。 |
 | **同一指标，能把系统差异当单因素吗？**<br>[<img src="../experimental/assets/eurosys-2026-ldc-F2.png" alt="LDC F2：同缓存预算下，五种系统按工作负载分组比较 CSF" width="260">](../experimental/assets/eurosys-2026-ldc-F2.png)<br>[读法](experimental-components.md#ldc-f2) · [署名](../experimental/README.md#ldc-f2) | 分组柱比较缓存重复程度；缓存粒度、路由与写入路径不同，不能按柱高排名系统性能。 |
@@ -132,6 +134,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **器件慢了，目标 CPU CPI 必然同比例上升吗？**<br>[<img src="../experimental/assets/mascots-2025-opencxd-F12.png" alt="OpenCXD F12：对数尺度的目标CPU每指令周期" width="260">](../experimental/assets/mascots-2025-opencxd-F12.png)<br>[读法](experimental-cost.md#opencxd-f12) · [署名](../experimental/README.md#opencxd-f12) | 对数刻度、指令分母；不等于宿主模拟耗时。 |
 | **哪些用柱，哪些保留表？**<br>[<img src="../experimental/assets/asplos-2026-isamore-F12.png" alt="ISAMORE F12：模块加速比柱图与整库多指标表" width="260">](../experimental/assets/asplos-2026-isamore-F12.png)<br>[读法](experimental-cost.md#isamore-f12) · [署名](../experimental/README.md#isamore-f12) | 模块比较与整库指标分面；不同单位不共轴，不同 profiling 方法就地交代。 |
 | **面积预算内选哪个候选？**<br>[<img src="../experimental/assets/asplos-2026-isamore-F10.png" alt="ISAMORE F10：十个负载的候选指令集面积与模型加速比" width="260">](../experimental/assets/asplos-2026-isamore-F10.png)<br>[读法](experimental-cost.md#isamore-f10) · [署名](../experimental/README.md#isamore-f10) | 每点配对一种方案的面积与收益；不是运行波动或实测—预测匹配。先筛预算，再比较同一负载的收益。 |
 | **柱顶是同一并发，还是各自峰值？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F7.png" alt="HMFS F7：扫描客户端数后选最高聚合吞吐，未显示达到峰值的并发" width="260">](../experimental/assets/socc-2025-hmfs-F7.png)<br>[读法](experimental-cost.md#hmfs-f7) · [署名](../experimental/README.md#hmfs-f7) | 峰值柱比较本次扫描内的最高吞吐；并发需求仍须看扫描曲线，不能取倒数当 F8 单客户端时延。 |
