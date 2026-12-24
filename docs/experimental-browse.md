@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **116 张实验原图（24 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **117 张实验原图（25 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -60,6 +60,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **不同 SLA 优先级的尾部与分布形状，怎样用 CDF 和小提琴图对读？**<br>[<img src="../experimental/assets/arxiv-2026-beyond-binary-F5.png" alt="Beyond Binary Priorities F5：均匀优先级分布下 K=1/3/5 三行，TTFT CDF、TBT CDF、按优先级端到端请求时延小提琴图三列。" width="260">](../experimental/assets/arxiv-2026-beyond-binary-F5.png)<br>[读法](experimental-sensitivity.md#beyond-binary-f5) · [署名](../experimental/README.md#beyond-binary-f5) | 逐档位 CDF 与小提琴形状比较；分清首 token、token 间隔和整请求，不从宽度推人数。 |
 | **平均时延更大时，为什么还需要看标准差和 CDF？**<br>[<img src="../experimental/assets/arxiv-2023-coaxial-F6.png" alt="CoaXiaL F6：分组均值及标准差条，另列 Streamcluster 的完整 CDF 和两方案 mean/stdev 表。" width="260">](../experimental/assets/arxiv-2023-coaxial-F6.png)<br>[读法](experimental-sensitivity.md#coaxial-f6) · [署名](../experimental/README.md#coaxial-f6) | 明确误差条统计量，代表性 CDF 与组汇总分开；均值不保证分布或性能排序。 |
 | **首 token、平均每 token 与整请求时延，为什么分别画 CDF？**<br>[<img src="../experimental/assets/arxiv-2024-caraserve-F10.png" alt="CaraServe F10：三面板 CDF，共用四方案图例，横轴分别为首 token、平均每 token、请求总时延（秒）。" width="260">](../experimental/assets/arxiv-2024-caraserve-F10.png)<br>[读法](experimental-sensitivity.md#caraserve-f10) · [署名](../experimental/README.md#caraserve-f10) | 三面板 CDF 保留各横轴与共同累计比例；平均每 token 不等于逐 token 间隔分布或联合 SLO。 |
 | **LLM 整个请求完成时延的 CDF 如何读典型值和长尾？**<br>[<img src="../experimental/assets/arxiv-2024-blockllm-F18.png" alt="BlockLLM F18：PM、PS、图例保留 LegoLLM 的三条请求完成时延 CDF。" width="260">](../experimental/assets/arxiv-2024-blockllm-F18.png)<br>[读法](experimental-sensitivity.md#blockllm-f18) · [署名](../experimental/README.md#blockllm-f18) | 请求完成时延不同于 TTFT 或每 token 延迟。 |

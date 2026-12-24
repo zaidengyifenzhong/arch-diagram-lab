@@ -52,7 +52,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [文件、存储与缓存软件](#experimental-object-文件、存储与缓存软件) | 0／0 | 2／23 | A Logically Disaggregated Cache for Replicated Storage Systems · [F10](../docs/experimental-sensitivity.md#ldc-f10) |
 | [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／4 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-components.md#fused3s-f7) |
 | [EDA工具与电路设计表示](#experimental-object-eda工具与电路设计表示) | 0／0 | 2／4 | HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization · [F5](../docs/experimental-cost.md#hypas-f5) |
-| [机器学习训练与推理系统](#experimental-object-机器学习训练与推理系统) | 0／0 | 6／11 | DeepServe: Serverless Large Language Model Serving at Scale · [F6](../docs/experimental-sensitivity.md#deepserve-f6) |
+| [机器学习训练与推理系统](#experimental-object-机器学习训练与推理系统) | 0／0 | 7／12 | DeepServe: Serverless Large Language Model Serving at Scale · [F6](../docs/experimental-sensitivity.md#deepserve-f6) |
 | [缓存、地址转换与DRAM系统](#experimental-object-缓存、地址转换与dram系统) | 0／0 | 2／11 | PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory · [F15](../docs/experimental-sensitivity.md#pipm-f15) |
 
 ## 全部固定样本与双轨入口
@@ -418,6 +418,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | **CaraServe: CPU-Assisted and Rank-Aware LoRA Serving for Generative LLM Inference**<br>唯一 ID：`arxiv-2024-caraserve`<br>arXiv:2401.11240v1, 20 Jan 2024, 14-page preprint; formal proceedings edition not asserted | [F10](../docs/experimental-sensitivity.md#caraserve-f10) · [F11](../docs/experimental-components.md#caraserve-f11) | [F6](../gallery/papers/arxiv-2024-caraserve.md#f6) · [F7](../gallery/papers/arxiv-2024-caraserve.md#f7) · [F8](../gallery/papers/arxiv-2024-caraserve.md#f8) |
 | **Load Balancing with Evolving Workloads in Large-Scale Language Model Serving**<br>唯一 ID：`arxiv-2026-evolving-workloads`<br>arXiv:2601.17855v3, 17 Oct 2026, 54-page preprint; formal proceedings edition not asserted | [F4](../docs/experimental-time.md#evolving-workloads-f4) · [F5](../docs/experimental-cost.md#evolving-workloads-f5) | [F2](../gallery/papers/arxiv-2026-evolving-workloads.md#f2) · [F3](../gallery/papers/arxiv-2026-evolving-workloads.md#f3) |
 | **Keyformer: KV Cache Reduction through Key Tokens Selection for Efficient Generative Inference**<br>唯一 ID：`arxiv-2024-keyformer`<br>arXiv:2403.09054v2, 6 April 2024, 19-page preprint; formal proceedings edition not asserted | [F10](../docs/experimental-components.md#keyformer-f10) | [F2](../gallery/papers/arxiv-2024-keyformer.md#f2) · [F6](../gallery/papers/arxiv-2024-keyformer.md#f6) |
+| **Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving**<br>唯一 ID：`arxiv-2026-beyond-binary`<br>arXiv:2608.16336v1, 17 August 2026, 13-page preprint; formal proceedings edition not asserted | [F5](../docs/experimental-sensitivity.md#beyond-binary-f5) | 未收录同版机制原图 |
 
 <a id="object-光学模型训练与逆设计系统"></a>
 

@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 24 篇、116 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的二十四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 25 篇、117 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的二十五份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1457,3 +1457,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10 图内、图注与 §4.2 未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F10 以 432 dpi 裁切栅格化，保留坐标、两面板标题、图例及全部柱，不重绘、不改色；排除编号总图注、相邻图及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+<a id="beyond-binary-f5"></a>
+## Beyond Binary Priorities F5：不同 SLA 优先级的尾部与分布形状，怎样用 CDF 和小提琴图对读？
+
+[原文物理 p7](https://arxiv.org/pdf/2608.16336v1#page=7) · [读图与统计边界](../docs/experimental-sensitivity.md#beyond-binary-f5)
+
+![Beyond Binary Priorities F5：均匀优先级分布下 K=1/3/5 三行，TTFT CDF、TBT CDF、按优先级端到端请求时延小提琴图三列。](assets/arxiv-2026-beyond-binary-F5.png)
+
+署名：Anders Vestrum、Arya Raeesi、Hanna Roed。*Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving*。[arXiv DOI 10.48550/arXiv.2608.16336](https://doi.org/10.48550/arXiv.2608.16336)。样本外补充；13 页 [arXiv:2608.16336v1](https://arxiv.org/abs/2608.16336v1)，2026-08-17 预印本，不声明正式会议版本。源文件 8,227,400 字节，SHA-256 `4dce2d8b994f62cdabd7e2bbd6b0e1e0a403c379ff4fa976cb7f465ff221b036`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F5 图内、图注与 §§4.1–4.4、5.1 未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F5 以 432 dpi 裁切栅格化，保留九面板、坐标及图例，原嵌入位图分辨率限制细节，不重绘、不改色、不增强曲线；排除编号总图注、正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

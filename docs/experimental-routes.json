@@ -133,6 +133,7 @@
   "blockllm-f18": "docs/experimental-sensitivity.md#blockllm-f18",
   "caraserve-f10": "docs/experimental-sensitivity.md#caraserve-f10",
   "coaxial-f6": "docs/experimental-sensitivity.md#coaxial-f6",
+  "beyond-binary-f5": "docs/experimental-sensitivity.md#beyond-binary-f5",
   "isamore-f11": "docs/experimental-components.md#isamore-f11",
   "fused3s-f7": "docs/experimental-components.md#fused3s-f7",
   "原图卡均值变化小工作分配就没有改善吗": "docs/experimental-components.md#原图卡均值变化小工作分配就没有改善吗",

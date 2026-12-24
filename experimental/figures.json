@@ -2205,6 +2205,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "MPT-7B-storywriter at 50% KV cache reduction, separate Full Attention reference at 1 per component/sequence length. Left green data movement and additional red Gumbel softmax overhead; right scaled dot product. Ratios are not additive across separately normalized panels; not end-to-end inference latency."
+    },
+    {
+      "id": "arxiv-2026-beyond-binary-f5",
+      "source_id": "arxiv-2026-beyond-binary",
+      "figure": "F5",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-beyond-binary-F5.png",
+      "sha256": "1a6dfc19a3c1f039ea972e5449f93537ac7b1d10b2b3d941bc246c65cdc8fa36",
+      "width": 2820,
+      "height": 1572,
+      "crop_box_pdf_points": [
+        71,
+        53,
+        541,
+        315
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Vidur discrete-event simulation, four replicas, 1250 Poisson QPS, synthetic length distribution, equal probability 1/K per tier; K=1,3,5. TTFT seconds, TBT seconds/token, E2E seconds violin. Different row axes. Violin width shows estimated distribution shape, density normalization and internal marks unspecified; TBT aggregation not explicit. Priority 0 highest. Not real GPU results or the separate QPS=10 comparison."
     }
   ],
   "sources": {
@@ -2696,6 +2715,23 @@
       "sha256": "e9504910654bb33fbf077824871124d5b0cf9b95f47569dbae60d67d4464cac5",
       "license_evidence": "Exact version https://arxiv.org/abs/2403.09054v2 explicitly links CC BY 4.0. F10 and section 4.2 inspected; no separate third-party figure attribution or restriction.",
       "modifications": "Whole F10 cropped at 432 dpi, axes, subpanel titles and legend retained, main caption excluded; no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-beyond-binary": {
+      "title": "Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving",
+      "authors": [
+        "Anders Vestrum",
+        "Arya Raeesi",
+        "Hanna Roed"
+      ],
+      "version": "arXiv:2608.16336v1, 17 August 2026, 13-page preprint; formal proceedings edition not asserted",
+      "doi": "10.48550/arXiv.2608.16336",
+      "url": "https://arxiv.org/pdf/2608.16336v1",
+      "bytes": 8227400,
+      "sha256": "4dce2d8b994f62cdabd7e2bbd6b0e1e0a403c379ff4fa976cb7f465ff221b036",
+      "license_evidence": "Exact version https://arxiv.org/abs/2608.16336v1 explicitly links CC BY 4.0. F5, §§4.1–4.4 and 5.1 inspected, no separate third-party figure attribution or restriction.",
+      "modifications": "Complete Figure 5 cropped at 432 dpi, nine panels, axes and legends retained; original raster resolution limits detail; main caption excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

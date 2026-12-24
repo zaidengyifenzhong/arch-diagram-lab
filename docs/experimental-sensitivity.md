@@ -846,3 +846,24 @@ F6(a) 原图分别比较 STREAM、LIGRA、PARSEC、SPEC 及 ALL；图注明确�
 **可复用画法：** 明确误差条统计量，代表性 CDF 与组汇总分开；均值不保证分布或性能排序。
 
 </details>
+
+<a id="beyond-binary-f5"></a>
+## 原图卡：不同 SLA 优先级的尾部与分布形状，怎样用 CDF 和小提琴图对读？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Beyond Binary Priorities F5：均匀优先级分布下 K=1/3/5 三行，TTFT CDF、TBT CDF、按优先级端到端请求时延小提琴图三列。](../experimental/assets/arxiv-2026-beyond-binary-F5.png)](../experimental/assets/arxiv-2026-beyond-binary-F5.png)
+
+**Beyond Binary Priorities F5，物理 p7，arXiv:2608.16336v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#beyond-binary-f5) · [原图与 §5.1](https://arxiv.org/pdf/2608.16336v1#page=7) · [模拟配置 §4](https://arxiv.org/pdf/2608.16336v1#page=6)。
+
+**数据 → 画法：** 首 token 等待和 token 间隔看累计比例；不同服务档位的请求完成时延可用小提琴图比较分布形状，仍须明确估计及归一化方法。
+
+**先问：** 最右列的小提琴更宽等于请求更多吗？三个优先级中 TTFT 较快的一组，其 TBT 是否也一定最快？
+
+<details><summary>答案与统计边界</summary>
+
+三行分别为 K=1/3/5，每行左 TTFT CDF（秒）、中 TBT CDF（秒/token）、右 E2E 请求完成时延小提琴（秒）。优先级 0 最高，K−1 最低。K=3 时，高优先级 TTFT 曲线靠左，而中列的最低优先级曲线在部分阈值处反而更靠左；不要假定首 token 与后续生成间隔排名一致。TBT 是 token 间时间标签，图和相邻正文未说明 CDF 以逐 token 间隔还是按请求汇总值为样本，不擅自确定分母。右列横轴是离散优先级，纵轴时延，轮廓宽度表达分布形状，不直接表示样本量；未说明核密度带宽、宽度归一化方式及内部黑线/点的确切统计定义，不能据此读精确分位数或跨组人数比。各行横轴范围也不同。§4.1–4.4 明确 Vidur 离散事件模拟、4 replica、Poisson 1250 QPS、合成请求长度、每 tier 概率 1/K；不是真机 GPU 延迟观测，也不是 §5.2 的 10 QPS、1000 请求跨 scheduler 比较。K=1 表示不区分服务档位，而非所有请求延迟相同。
+
+**可复用画法：** CDF 回答阈值以内累计比例；小提琴图回答分布是否集中、多峰，若需准确尾部/样本量另列 P99 与 n。分面清晰标记配置、独立轴与统计对象。
+
+</details>
