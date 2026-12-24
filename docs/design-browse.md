@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 56 个案例、153 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 57 个案例、154 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -25,6 +25,7 @@
 
 | 目标硬件的组件与互连 | 生成模拟器与 RTL 的工具流程 |
 |---|---|
+| **目标集群如何与联合模拟器分工对应起来？**<br>[<img src="../gallery/assets/iiswc-2026-cxlclustersim-F1-d02c4daa194e1c81.png" alt="CXL-ClusterSim F1：本地多核缓存与 DDR、CXL 类互连及远端 DDR 控制器；叠加 gem5 和 SST 的模拟责任边界。" width="240">](../gallery/assets/iiswc-2026-cxlclustersim-F1-d02c4daa194e1c81.png)<br>[F1 原图与署名](../gallery/papers/iiswc-2026-cxlclustersim.md#f1) | [先画目标硬件再叠加模拟器边界](design-systems.md#cxlclustersim-target-boundary)：CXL 互连与 SST/gem5 责任不是同一种线。 |
 | [<img src="../gallery/assets/micro-2025-quartz-F3-970b96e1e742e25f.png" alt="Quartz F3：chiplet 内的 tile 与互连，局部展开 PE、Router 和 Scratchpad" width="240">](../gallery/papers/micro-2025-quartz.md#f3)<br>[Quartz F3 · p4 · 来源与许可](../gallery/papers/micro-2025-quartz.md#f3) · [读法](design-organization.md#hardware-vs-tool) | [<img src="../gallery/assets/isca-2025-assassyn-F3-4c249b7e781d32ba.png" alt="Assassyn F3：语言前端经编译与改写生成模拟器和 RTL 两种后端" width="240">](../gallery/papers/isca-2025-assassyn.md#f3)<br>[Assassyn F3 · p3 · 来源与许可](../gallery/papers/isca-2025-assassyn.md#f3) · [已有完整图与读法](design-systems.md#simulator-vs-rtl) |
 | **软件选择、硬件阵列与单元放大怎样同图分层？**<br>[<img src="../gallery/assets/dac-2026-zkflex-F4-45f3915265ca78ec.png" alt="ZK-Flex F4：CPU 软件优化器、ASIC 阵列与 TCore 局部架构" width="240">](../gallery/papers/dac-2026-zkflex.md#f4)<br>[F4 · p3 · 完整图与署名](../gallery/papers/dac-2026-zkflex.md#f4) · [读法](design-specialized.md#zkflex-software-array-core) | 虚线划软硬件域，图例区分计算、存储和路由；放大箭头与编译产物流向分开读。 |
 | **计算芯粒怎样接到 I/O die？**<br>[<img src="../gallery/assets/isca-2026-dicephy-F1-d575c7e9879a13b4.png" alt="DICE PHY F1：四个 CCD 经 PHY 连接 IOD，区分芯粒内缓存与内存控制器" width="240">](../gallery/papers/isca-2026-dicephy.md#f1)<br>[F1 · p1 · 来源与许可](../gallery/papers/isca-2026-dicephy.md#f1) · [边界与数据通路对读](design-systems.md#chiplet-boundaries) | 先看组件归属，再从 F4 看数据与反馈；不是模拟器宿主结构。 |

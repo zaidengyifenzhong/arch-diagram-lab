@@ -6404,6 +6404,42 @@
       ],
       "dpi": 288,
       "review_note": "arXiv v2 abstract page explicitly states CC BY 4.0 and acceptance at ISPASS 2026; exact PDF p5 Figure 2 and caption, §III-C p3–4 reviewed. No figure-specific separate credit or license exception found. Logos left within the unchanged figure as identifiers; CC license does not grant trademark rights. Not measurement data."
+    },
+    {
+      "id": "iiswc-2026-cxlclustersim-F1-d02c4daa194e1c81",
+      "asset": "assets/iiswc-2026-cxlclustersim-F1-d02c4daa194e1c81.png",
+      "paper_id": "iiswc-2026-cxlclustersim",
+      "paper_short": "CXL-ClusterSim · IISWC 2026 / arXiv v1 · 样本外补充",
+      "paper_title": "CXL-ClusterSim: Modeling CXL-based Disaggregated Memory Cluster for Pooling and Sharing using gem5 and SST",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "目标硬件抽象与联合仿真边界图",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1488,
+      "height": 726,
+      "source_url": "https://arxiv.org/pdf/2605.27745v1",
+      "source_page_url": "https://arxiv.org/pdf/2605.27745v1#page=4",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from the exact arXiv v1 PDF at 432 dpi; all host/caches/DDR and CXL components, fabric, dashed boundary, and simulator identifiers retained; caption excluded; no redrawing or recoloring.",
+      "attribution": "Kaustav Goswami, Maryam Babaie, Hoa Nguyen, Venkatesh Akella, Jason Lowe-Power. CXL-ClusterSim: Modeling CXL-based Disaggregated Memory Cluster for Pooling and Sharing using gem5 and SST. IISWC 2026; arXiv author preprint. DOI: https://doi.org/10.1109/IISWC71020.2026.00060. Version: arXiv:2605.27745v1, 26 May 2026, 13-page author preprint; publisher binary equivalence not asserted. Source: https://arxiv.org/pdf/2605.27745v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from the exact arXiv v1 PDF at 432 dpi; all host/caches/DDR and CXL components, fabric, dashed boundary, and simulator identifiers retained; caption excluded; no redrawing or recoloring. Product logos are retained within the original figure only as identifiers; no separate trademark rights or endorsement implied.",
+      "alt_text": "CXL-ClusterSim F1：本地多核缓存与 DDR、CXL 类互连及远端 DDR 控制器；叠加 gem5 和 SST 的模拟责任边界。",
+      "source_note": "F1 先画被模拟的硬件：多个计算节点带本地 DDR、核心及缓存，CXL 类互连连接远端内存节点及四个 DDR 控制器；左下展开一个节点的核心与缓存层次，其他节点压缩为 Multicore & local caches。红色虚线与 SST/gem5 标识叠加模拟器分工。§3（物理p3–4）说明 gem5 模拟各主机的完整系统，SST 模拟互连和远端内存并承担并行主事件队列。一个框不是一个宿主线程；图中四个远端控制器也是示意配置，不能读出所有实验的节点数、链路宽度、延迟、实际带宽或协议时序。正文 §1 明确该框架不绑定 PCIe 或链路级细节，不能把 CXL-like 抽象声称为完整 CXL 物理层实现。",
+      "sha256": "d02c4daa194e1c81d1469502ccd1f1991b02149516a6941ea4ff1492c9e45993",
+      "source_pdf_sha256": "5c571cc9b8467bb18dc5d5cca15abee86b31326f93a12248a08467202f67b576",
+      "license_evidence_url": "https://arxiv.org/abs/2605.27745v1",
+      "size_bytes": 89607,
+      "git_blob_sha": "84aee405e37c9f5dc701f8214f67c7de323f414e",
+      "source_version": "arXiv:2605.27745v1, 26 May 2026, 13-page author preprint; publisher binary equivalence not asserted",
+      "crop_box_pdf_points": [
+        50,
+        68,
+        298,
+        189
+      ],
+      "dpi": 432,
+      "review_note": "arXiv v1 abstract page explicitly CC BY 4.0; exact PDF p4 Figure 1/caption and §1/§3 inspected. All hardware components, labels, simulator boundary retained; no figure-specific separate credit or license exception found. Logos retained in figure as identifiers; no trademark rights granted. Target-system abstraction, not measurements."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."

@@ -461,3 +461,22 @@ F3 将同步元数据集中到 Coordination Directory；应用数据、索引与
 
 </details>
 
+
+<a id="cxlclustersim-target-boundary"></a>
+## 57. 联合仿真：先画目标硬件，再叠加模拟器分工
+
+[![CXL-ClusterSim F1：本地多核缓存与 DDR、CXL 类互连及远端 DDR 控制器；叠加 gem5 和 SST 的模拟责任边界。](../gallery/assets/iiswc-2026-cxlclustersim-F1-d02c4daa194e1c81.png)](../gallery/papers/iiswc-2026-cxlclustersim.md#f1)
+
+*样本外新原图 · CXL-ClusterSim，IISWC 2026／arXiv:2605.27745v1，物理 p4 · CC BY 4.0 · [版本、署名与裁切说明](../gallery/papers/iiswc-2026-cxlclustersim.md#f1) · [原文图](https://arxiv.org/pdf/2605.27745v1#page=4)*
+
+**先看图：** 把 SST/gem5 标志和红色虚线遮住，你还能识别主机、本地内存、互连和远端内存吗？恢复虚线后，各模拟器负责哪一侧？虚线是否是一条真实 CXL 链路？
+
+<details><summary>答案与可复用画法</summary>
+
+F1 先画被模拟的硬件：多个计算节点带本地 DDR、核心及缓存，CXL 类互连连接远端内存节点及四个 DDR 控制器；左下展开一个节点的核心与缓存层次，其他节点压缩为 Multicore & local caches。红色虚线与 SST/gem5 标识叠加模拟器分工。§3（物理p3–4）说明 gem5 模拟各主机的完整系统，SST 模拟互连和远端内存并承担并行主事件队列。一个框不是一个宿主线程；图中四个远端控制器也是示意配置，不能读出所有实验的节点数、链路宽度、延迟、实际带宽或协议时序。正文 §1 明确该框架不绑定 PCIe 或链路级细节，不能把 CXL-like 抽象声称为完整 CXL 物理层实现。
+
+**画法：** 先用硬件名画出可独立阅读的目标架构，展开一个代表节点，重复的节点用统一框简化；再叠加清楚的模拟器分界。避免只有软件模块图而读者不知道目标硬件，也不要将两个工具的内部事件调度画成目标互连。与 [Assassyn F2/F3 的目标硬件与工具流程](#assassyn-target-and-tool) 以及 [gem5 镜像准备/运行工作流](design-execution.md#gem5-image-boot-workflow) 对读：这里的核心是被模拟的集群边界，后者才是构造软件输入和执行流程。
+
+</details>
+
+[返回硬件与工具缩略入口](design-browse.md#browse-hardware-tool)
