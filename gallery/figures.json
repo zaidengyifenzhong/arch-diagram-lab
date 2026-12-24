@@ -6713,6 +6713,50 @@
       "attribution": "Mikhail Khalilov, Siyuan Shen, Marcin Chrapek, Tiancheng Chen, Kenji Nakano, Peter-Jan Gootzen, Salvatore Di Girolamo, Rami Nudelman, Gil Bloch, Sreevatsa Anantharamu, Mahmoud Elhaddad, Jithin Jose, Abdul Kabbani, Scott Moe, Konstantin Taranov, Zhuolong Yu, Jie Zhang, Nicola Mazzoletti, Torsten Hoefler. SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication. Version: arXiv:2505.05366v2, 10 May 2025, 13-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2505.05366. Source: https://arxiv.org/pdf/2505.05366v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v2 PDF at 432 dpi; original labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "SDR-RDMA F6：Sender Write with Immediate、接收端 Backend/Frontend、complete() 分界与迟到包。",
       "source_note": "§3.3 图只说明风险：接收应用可能在部分 chunk 未到时 complete()，单边数据通路发送方不一定知晓，飞行中包可能到达已经退役或复用的上下文。红虚线和 LATE PACKET 标注是事件分界/问题示例，不是实测延迟或已实现防护的全过程。正文区分两层保护：complete 后 root entry 更新为 NULL key 以丢弃 payload，而 late CQE 仍可能生成；backend 另通过 transport QP 的 generation 与当前 message slot generation 匹配判断是否丢弃 CQE，以防 bitmap 污染。10-bit message ID 每1024条复用，文中约100 ms 基于800 Gb/s、16 MiB 消息，不是 RTT 保证；小消息、更快链路、交换机缓冲都改变余量。图本身不能证明无错误或延迟上界。"
+    },
+    {
+      "id": "arxiv-2026-itersim-F2-5370bb3811a0d4dc",
+      "asset": "assets/arxiv-2026-itersim-F2-5370bb3811a0d4dc.png",
+      "paper_id": "arxiv-2026-itersim",
+      "paper_short": "IterSim · arXiv v1 · 样本外补充",
+      "paper_title": "IterSim: Rethinking Training Simulation in the Agent Era",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "一块物理 GPU 的本地执行与远端模型控制边界",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 3030,
+      "height": 1020,
+      "source_url": "https://arxiv.org/pdf/2612.21875v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.21875v1#page=4",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; original diagram, labels and panel boundaries retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Yanru Li, Ting Sun, Xiaojie Huang, Zeyu Li, Junfeng Lin, Zongle Huang, Xingyi Li, Zhehao Lin, Guangrong He, ChonLam Lao, Mingyu Gao. IterSim: Rethinking Training Simulation in the Agent Era. Version: arXiv:2612.21875v1, 14 December 2026, 17-page preprint. DOI: https://doi.org/10.48550/arXiv.2612.21875. Source: https://arxiv.org/pdf/2612.21875v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; original diagram, labels and panel boundaries retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "IterSim F2：Target Rank、Offline Prep、Single-GPU Emulation、Tier1/2、物理 GPU 与 PP Stitch。",
+      "source_note": "§3–4 灰色表示未经修改的栈/硬件，蓝色为模型执行域；红色斜纹 +Δ 表共享资源争用导致的额外时间示意，非性能测量。目标 r 的原 compute kernels 在一块 H200 或 A100 上实际执行，remote peer readiness 和 transfer service 由采样与校准模型提供。两种 Tier 是互斥选择：Tier1 proxy 保留 launch geometry、HBM traffic 与 service budget；通信 kernel 修改或超校准域时 Tier2 跑 native kernel 的本地逻辑、拦截远端传输，使用校准 link rates，不能理解为真实远端数据已从集群到达。Peer wait 在设备持有 SM slots，保留 compute 与 comm 的并发争用；蓝色虚线是 offline control（采样、gate、link profiles），非网络链路。PP>1 才串行回放不同 stage 之后重建时间，不是单 GPU 能等速运行整个模型；F2 的输出是估计 step time、overlap、peak HBM，图本身不证明准确率。"
+    },
+    {
+      "id": "arxiv-2026-itersim-F4-1a293cdfa4b06417",
+      "asset": "assets/arxiv-2026-itersim-F4-1a293cdfa4b06417.png",
+      "paper_id": "arxiv-2026-itersim",
+      "paper_short": "IterSim · arXiv v1 · 样本外补充",
+      "paper_title": "IterSim: Rethinking Training Simulation in the Agent Era",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "冻结的到达间隔与跨 stage 事件图重建",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 1440,
+      "height": 1002,
+      "source_url": "https://arxiv.org/pdf/2612.21875v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.21875v1#page=6",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; original diagram, labels and panel boundaries retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Yanru Li, Ting Sun, Xiaojie Huang, Zeyu Li, Junfeng Lin, Zongle Huang, Xingyi Li, Zhehao Lin, Guangrong He, ChonLam Lao, Mingyu Gao. IterSim: Rethinking Training Simulation in the Agent Era. Version: arXiv:2612.21875v1, 14 December 2026, 17-page preprint. DOI: https://doi.org/10.48550/arXiv.2612.21875. Source: https://arxiv.org/pdf/2612.21875v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; original diagram, labels and panel boundaries retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "IterSim F4：open-loop arrival replay、设备等待与 service、credit-deducted PP stitch。",
+      "source_note": "§5.2–5.3 与式1：(a) 冻结 δi 是从同域前驱实际 release Rp(i) 到 peer readiness Ai 的模型间隔，不是固定绝对时刻；Si≥max(Ei,Ai)，Ri≥max(Fi,Si+Bi)。Ei 本地进入、Fi payload 完成、Bi Tier1 budget，早到 rank 等尚未就绪的 peer；晚到 rank 无额外 peer wait；CTA 调度与竞争可能进一步延迟。Tier2 用 Ai 锚定各 channel receive schedule 而非单一 Bi。(b) 每个独立 PP stage 顺序在一 GPU 回放时本地已支付 P2P budget，重建时在双方端点扣除 local credit，再通过一个 FIFO message node 只计一次 P2P；consumer 仍可先独立计算再 wait。事件 DAG 最长路径估计整体 step time，假定本地 compute intervals 固定，二次 re-timing 影响不在模型范围。图中条长是关系示意，无物理时间刻度或实测分布。"
     }
   ],
   "paper_objects": [
@@ -7080,6 +7124,11 @@
       "paper_id": "arxiv-2026-hbf-eventlab",
       "object_group": "模拟器与仿真平台",
       "specific_object": "HBF 目标硬件层级、host–device 协同与事务级离散事件模拟（样本外）"
+    },
+    {
+      "paper_id": "arxiv-2026-itersim",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "单 GPU 执行仿真、远端通信进度建模与分布式训练性能重建（样本外）"
     }
   ],
   "reading_guides": [
@@ -9933,7 +9982,31 @@
           "url": "https://arxiv.org/pdf/2611.19861v1#page=8"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-itersim",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "单 GPU 执行仿真、远端通信进度建模与分布式训练性能重建（样本外）",
+      "conditional_design_advice": "先画单物理 GPU 的局部执行及远端模型控制，再独立展示前驱锚点、跨 stage 消息去重与 DAG 时间重建。",
+      "this_paper_figure_sequence": "F2（p4）单 GPU 模拟边界 → F4（p6）分布式时间重建 → F6/F7（p9/p10）误差与估计成本（实验）",
+      "source_ambiguity_or_scope": "arXiv:2612.21875v1, 14 December 2026, 17-page preprint；输出是模型预测，离线控制并非物理传输；时序关系需要式1、§5.3 的条件支持。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2612.21875v1#page=4"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://arxiv.org/pdf/2612.21875v1#page=6"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录73篇论文的303个非实验图示条目（300个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab 共34篇／120条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录74篇论文的305个非实验图示条目（302个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim 共35篇／122条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

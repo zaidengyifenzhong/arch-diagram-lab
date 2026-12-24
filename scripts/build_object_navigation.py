@@ -19,13 +19,14 @@ SUPPLEMENTAL_LINKS = {
     '机器学习训练与推理系统': {'arxiv-2026-beyond-binary': (1, 4), 'arxiv-2024-keyformer': (2, 6), 'atc-2025-deepserve': (1, 2), 'grades-nda-2025-gnn-stream': (3,), 'arxiv-2024-blockllm': (1, 6), 'arxiv-2024-caraserve': (6, 7, 8), 'arxiv-2026-evolving-workloads': (2, 3)},
     '矩阵与张量计算内核': {'ics-2025-fused3s': (1, 2, 3, 4)},
     '文件、存储与缓存软件': {'arxiv-2025-straw': (6, 7), 'socc-2025-hmfs': (1, 3, 4, 5, 6), 'eurosys-2026-ldc': (1, 4, 5)},
-    '模拟器与仿真平台': {'arxiv-2026-hbf-eventlab': (1, 2), 'taco-2026-looppoint': (2, 4), 'ispass-2026-gem5-reproducible': (2,), 'iiswc-2026-cxlclustersim': (1, 3, 4), 'mascots-2025-opencxd': (1, 7), 'ispass-2024-muchisim': (1,)},
+    '模拟器与仿真平台': {'arxiv-2026-itersim': (2, 4), 'arxiv-2026-hbf-eventlab': (1, 2), 'taco-2026-looppoint': (2, 4), 'ispass-2026-gem5-reproducible': (2,), 'iiswc-2026-cxlclustersim': (1, 3, 4), 'mascots-2025-opencxd': (1, 7), 'ispass-2024-muchisim': (1,)},
 }
 
 
 # Supplemental IDs have no canonical fixed-sample row. These are browsing
 # associations only, not additions to catalog/papers.json or coverage totals.
 EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
+    'arxiv-2026-itersim': '模拟器与仿真平台',
     'arxiv-2026-hbf-eventlab': '模拟器与仿真平台',
     'arxiv-2025-laser-onn-training': '光学模型训练与逆设计系统',
     'arxiv-2026-pcm': '互连、网络接口与数据通路',

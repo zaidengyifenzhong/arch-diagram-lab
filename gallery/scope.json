@@ -303,7 +303,9 @@
     "arxiv-2026-hbf-eventlab-F5-b032139bb5248a09",
     "arxiv-2026-hbf-eventlab-F6-4d2d4034288e6bb5",
     "arxiv-2025-sdr-rdma-F5-36fac5caa8ae4734",
-    "arxiv-2025-sdr-rdma-F6-7826047971803622"
+    "arxiv-2025-sdr-rdma-F6-7826047971803622",
+    "arxiv-2026-itersim-F2-5370bb3811a0d4dc",
+    "arxiv-2026-itersim-F4-1a293cdfa4b06417"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -342,9 +344,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 73,
-    "entries": 303,
-    "original_figure_entries": 300,
+    "papers": 74,
+    "entries": 305,
+    "original_figure_entries": 302,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -670,6 +672,14 @@
         4,
         5,
         6
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-itersim",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        2,
+        4
       ]
     }
   ]

@@ -647,3 +647,37 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 </details>
 
 [返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)
+
+
+<a id="itersim-single-gpu-boundary"></a>
+## 81. IterSim：怎样画单卡执行与集群时序重建的边界？
+
+**先看图：** F2 中的 GPU 是目标集群的一张物理卡还是整个集群的等价硬件？F4 中虚线 δi 与 P2P 扣除有什么关系？
+
+### F2 · 一块物理 GPU 的本地执行与远端模型控制边界
+
+[![IterSim F2：Target Rank、Offline Prep、Single-GPU Emulation、Tier1/2、物理 GPU 与 PP Stitch。](../gallery/assets/arxiv-2026-itersim-F2-5370bb3811a0d4dc.png)](../gallery/papers/arxiv-2026-itersim.md#f2)
+
+*样本外原图 · arXiv:2612.21875v1，物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-itersim.md#f2) · [原文页](https://arxiv.org/pdf/2612.21875v1#page=4)*
+
+### F4 · 冻结的到达间隔与跨 stage 事件图重建
+
+[![IterSim F4：open-loop arrival replay、设备等待与 service、credit-deducted PP stitch。](../gallery/assets/arxiv-2026-itersim-F4-1a293cdfa4b06417.png)](../gallery/papers/arxiv-2026-itersim.md#f4)
+
+*样本外原图 · arXiv:2612.21875v1，物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-itersim.md#f4) · [原文页](https://arxiv.org/pdf/2612.21875v1#page=6)*
+
+<details><summary>答案与可复用画法</summary>
+
+**F2：** §3–4 灰色表示未经修改的栈/硬件，蓝色为模型执行域；红色斜纹 +Δ 表共享资源争用导致的额外时间示意，非性能测量。目标 r 的原 compute kernels 在一块 H200 或 A100 上实际执行，remote peer readiness 和 transfer service 由采样与校准模型提供。两种 Tier 是互斥选择：Tier1 proxy 保留 launch geometry、HBM traffic 与 service budget；通信 kernel 修改或超校准域时 Tier2 跑 native kernel 的本地逻辑、拦截远端传输，使用校准 link rates，不能理解为真实远端数据已从集群到达。Peer wait 在设备持有 SM slots，保留 compute 与 comm 的并发争用；蓝色虚线是 offline control（采样、gate、link profiles），非网络链路。PP>1 才串行回放不同 stage 之后重建时间，不是单 GPU 能等速运行整个模型；F2 的输出是估计 step time、overlap、peak HBM，图本身不证明准确率。
+
+**画法：** 将目标栈、离线控制输入、本地执行边界、产出分别画框；注明代理与原生模式互斥，物理 GPU 与远端模型使用不同线型。
+
+**F4：** §5.2–5.3 与式1：(a) 冻结 δi 是从同域前驱实际 release Rp(i) 到 peer readiness Ai 的模型间隔，不是固定绝对时刻；Si≥max(Ei,Ai)，Ri≥max(Fi,Si+Bi)。Ei 本地进入、Fi payload 完成、Bi Tier1 budget，早到 rank 等尚未就绪的 peer；晚到 rank 无额外 peer wait；CTA 调度与竞争可能进一步延迟。Tier2 用 Ai 锚定各 channel receive schedule 而非单一 Bi。(b) 每个独立 PP stage 顺序在一 GPU 回放时本地已支付 P2P budget，重建时在双方端点扣除 local credit，再通过一个 FIFO message node 只计一次 P2P；consumer 仍可先独立计算再 wait。事件 DAG 最长路径估计整体 step time，假定本地 compute intervals 固定，二次 re-timing 影响不在模型范围。图中条长是关系示意，无物理时间刻度或实测分布。
+
+**画法：** 用时序图标注每个时刻的来源、边界与公式；跨 stage 合成另画事件依赖，避免同一链路传输预算被重复计算。
+
+对读 [HBF-EventLab F12 真实 GPU 活动配模拟等待](experimental-components.md#hbf-eventlab-f12)：IterSim 在设备端保留 compute/comm 争用，HBF 案例用冻结活动加同步模型等待；二者均不能直接等同物理集群实测。
+
+</details>
+
+[返回硬件与工具对读入口](design-browse.md#browse-hardware-tool)
