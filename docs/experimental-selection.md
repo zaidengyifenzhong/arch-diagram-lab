@@ -57,6 +57,7 @@
 | 阶段开销、被重叠的加载与解码迭代 | 分面标清迭代边界与可见加载贡献；0 可见开销不代表没有传输。 | [CaraServe F11](experimental-components.md#caraserve-f11) |
 | 多资源同一迭代段的状态量序列 | 分面标清同一观测窗口、worker 身份及各自刻度；步号不是时间，负载差不是等待秒数。 | [Evolving Workloads F4](experimental-time.md#evolving-workloads-f4) |
 | 规模变化的绝对资源代价和同配置相对收益 | 左右分面单独读单位、对数轴与基线；拓扑变更、oracle 条件和拟合范围须明示。 | [Evolving Workloads F5](experimental-cost.md#evolving-workloads-f5) |
+| 真机带宽随消息大小或收发资源组合变化 | 分面注明固定条件，区分实测基线与名义链路速率；联合线程扫描不能分离 TX/RX 贡献。 | [SDR-RDMA F14](experimental-cost.md#sdr-rdma-f14) |
 | 硬件实测包处理速率与理论丢失概率／链路速率参考 | 分清实测柱与公式副指标、非零原点和目标参考线，保留包大小、单位及换算假设。 | [SDR-RDMA F15](experimental-cost.md#sdr-rdma-f15) · [F16](experimental-cost.md#sdr-rdma-f16) |
 | 同一包大小下多次试验的丢包率跨数量级 | 分组点图采用对数轴，保留离群与观测跨度；点重叠不能直接统计频数，阈值比例改用原始样本 CDF。 | [SDR-RDMA F2](experimental-sensitivity.md#sdr-rdma-f2) |
 | 不同优先级的首 token、token 间隔与整请求时延分布 | 同一设置下用 CDF 比阈值覆盖，用小提琴比形状；说明宽度归一化、样本单位及轴范围。 | [Beyond Binary Priorities F5](experimental-sensitivity.md#beyond-binary-f5) |

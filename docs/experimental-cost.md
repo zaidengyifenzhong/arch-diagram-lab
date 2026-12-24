@@ -532,3 +532,24 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **可复用画法：** 把实测数据与目标参考线分别编码，写清参考值从何种包大小换算；资源规模、宿主线程、包速率和实际有效载荷带宽不是同一指标。
 
 </details>
+
+<a id="sdr-rdma-f14"></a>
+## 原图卡：带宽随消息大小和线程配置进入平台期，怎样分面标明受控变量？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SDR-RDMA F14：消息大小与 TX+RX DPA 线程组合的平均吞吐柱，橙色 ib-write-bw 对照。](../experimental/assets/arxiv-2025-sdr-rdma-F14.png)](../experimental/assets/arxiv-2025-sdr-rdma-F14.png)
+
+**F14，物理 p9，arXiv:2505.05366v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#sdr-rdma-f14) · [图注](https://arxiv.org/pdf/2505.05366v2#page=9) · [§5.4.1 真机设置](https://arxiv.org/pdf/2505.05366v2#page=10)。
+
+**先看图：** 左右同为 377 Gbit/s，是否说明两面板使用了同一消息大小？右图 4+16 是客户端线程数还是接收侧线程数？
+
+<details><summary>读法与证据边界</summary>
+
+- BlueField-3 400 Gbit/s 真机，16 个在途 Write，64 KiB bitmap chunk；每点至少千次重复，正文报告均值，没有误差条。左图固定 TX+RX 为 4+16 个 DPA 线程，消息 64 KiB–1 MiB；512 KiB 起实测为 377 Gbit/s。右图固定消息 16 MiB，联合增加 TX/RX 线程；4+16 后同样达到 377，不能据此分别归因于发送或接收一侧。
+- 橙色 ib-write-bw 对照左图随消息大小变化、右图为 369 Gbit/s；不是 400 Gbit/s 名义链路线。紫圈标注小消息 receive repost overhead，正文将其关联到 slot 分配、key table 更新和 bitmap 清理；图未直接分解这些操作各自耗时。
+- [F16](#sdr-rdma-f16) 是另一种 64 byte 包压测所得的实测 packet rate 与未来速率换算参考，不是本图真机带宽延伸。[F1/F7](design-systems.md#sdr-rdma-stack-offload) 则提供卸载机制背景。
+
+**数据 → 画法：** 分别扫消息大小与资源组合、写清固定条件及参考线；若要单独测发送或接收线程边际贡献，需要固定另一侧，而非从联合扫描反推。
+
+</details>

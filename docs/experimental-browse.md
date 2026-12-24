@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **120 张实验原图（26 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **121 张实验原图（26 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -147,6 +147,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **带宽随消息大小和线程配置进入平台期，怎样分面标明受控变量？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F14.png" alt="SDR-RDMA F14：消息大小与 TX+RX DPA 线程组合的平均吞吐柱，橙色 ib-write-bw 对照。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F14.png)<br>[读法](experimental-cost.md#sdr-rdma-f14) · [署名](../experimental/README.md#sdr-rdma-f14) | 分面控制消息大小或线程组合，标明实测对照与名义链路；联合扩容不能单独归因。 |
 | **块大小改变吞吐和丢失检测粒度，如何同图标出实测与理论？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F15.png" alt="SDR-RDMA F15：bitmap chunk 大小 1 至 64 MTU，平均 packet rate 柱顶绿色标值，柱底黑色理论 chunk drop 概率。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F15.png)<br>[读法](experimental-cost.md#sdr-rdma-f15) · [署名](../experimental/README.md#sdr-rdma-f15) | 柱图如不从零开始，要明确断点或数值；理论随资源粒度变化的副指标用明确单位的标签或分面，不把公式输出当实验测量。 |
 | **实测包处理速率与未来链路参考线，怎样避免把推算当成真机带宽？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F16.png" alt="SDR-RDMA F16：接收侧 DPA 线程数 4 至 128 的平均 packet rate，四条按 4 KiB MTU 换算的链路参考虚线。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F16.png)<br>[读法](experimental-cost.md#sdr-rdma-f16) · [署名](../experimental/README.md#sdr-rdma-f16) | 把实测数据与目标参考线分别编码，写清参考值从何种包大小换算；资源规模、宿主线程、包速率和实际有效载荷带宽不是同一指标。 |
 | **资源规模增加时，绝对不均衡与相对吞吐收益怎样同时展示？**<br>[<img src="../experimental/assets/arxiv-2026-evolving-workloads-F5.png" alt="Evolving Workloads F5：左图对数轴平均不均衡 token；右图相对当组最强基线吞吐优势百分比及拟合线，G=4/8/16。" width="260">](../experimental/assets/arxiv-2026-evolving-workloads-F5.png)<br>[读法](experimental-cost.md#evolving-workloads-f5) · [署名](../experimental/README.md#evolving-workloads-f5) | 左右分面单独读单位、对数轴与基线；拓扑变更、oracle 条件和拟合范围须明示。 |

@@ -234,6 +234,7 @@
   "evolving-workloads-f5": "docs/experimental-cost.md#evolving-workloads-f5",
   "sdr-rdma-f15": "docs/experimental-cost.md#sdr-rdma-f15",
   "sdr-rdma-f16": "docs/experimental-cost.md#sdr-rdma-f16",
+  "sdr-rdma-f14": "docs/experimental-cost.md#sdr-rdma-f14",
   "source-only-cases": "docs/experimental-sources.md#source-only-cases",
   "仅链接原文的七类练习": "docs/experimental-sources.md#仅链接原文的七类练习",
   "baseline": "docs/experimental-sources.md#baseline",

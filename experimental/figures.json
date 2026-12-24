@@ -2281,6 +2281,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Measured UDP drop rates, 16 flows, two sites ~350 km apart, 100 Gbit/s channel, 200 trials per payload size, 15 seconds each over three days; endpoint-side drops excluded. Horizontal log-scale dot strip, not CDF or time series; color legend absent."
+    },
+    {
+      "id": "arxiv-2025-sdr-rdma-f14",
+      "source_id": "arxiv-2025-sdr-rdma",
+      "figure": "F14",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2025-sdr-rdma-F14.png",
+      "sha256": "4401f7e36fe0dd1c482ca2346b170e14aa8f2ec50088e39872e9b59f57be95b2",
+      "width": 1458,
+      "height": 510,
+      "crop_box_pdf_points": [
+        317,
+        524,
+        560,
+        609
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "BlueField-3 measured average SDR throughput, 16 in-flight Writes and 64 KiB bitmap chunk. Left: message size at 4+16 TX/RX DPA threads; right: TX+RX thread-pair scaling for 16 MiB messages. At least 1000 repetitions per point; 377 Gbit/s plateau, orange ib-write-bw reference (369 Gbit/s right) is not nominal line rate. Not actual next-generation Tbit/s payload measurement."
     }
   ],
   "sources": {
