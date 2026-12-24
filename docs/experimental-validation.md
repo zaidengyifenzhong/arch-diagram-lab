@@ -233,3 +233,22 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 **数据 → 画法：** 若物理邻接决定风险，按位置对齐横条并标阈值；先做同读次数对照，再放达到阈值的另一读取次数快照，明确各条件。若需具体错误率，补数值刻度与单位。
 
 </details>
+
+<a id="pcm-f6"></a>
+## 原图卡：策略移植：如何把数值稳定性、硬件算术开销与模拟延迟容忍度分开验证？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PCM F6：浮点/定点 CWND 时间线、DPA 算术调用率、调度延迟时间线及公平性/完成时间双轴。](../experimental/assets/arxiv-2026-pcm-F6.png)](../experimental/assets/arxiv-2026-pcm-F6.png)
+
+**F6，物理 p9，arXiv:2610.13130v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#pcm-f6) · [原文](https://arxiv.org/pdf/2610.13130v1#page=9) · §7.3。
+
+**先看图：** (a)(c) 是模拟时间，(b) 是硬件处理率；它们能不能当一组真机实验？
+
+<details><summary>读法与证据边界</summary>
+
+§7.3 Step 1–3 使用 3 MB、8:1、发送端间隔25 µs 的 UET-htsim incast：(a) 同步浮点 reference 对异步定点 Q16.16、Q32.32、Q42.22；正文 Q16.16 CWND 在初始窗与约32 KiB间振荡，完成8.76 ms vs reference 2.17 ms；其余两种接近 reference。 (b) 是 CX-8 DPA 每硬件线程调用率测量，三种 Q42.22 算术和一种原生 Q16.16，均不等于网络 Gb/s；快的原生32位不能直接替代(a)的正确性检查。 (c)(d) 模拟调度时间 T=N×Th，Th≈1.1 µs 取自优化定点实现平均处理时间；N 是人为延迟倍率，不是硬件线程数。N=1–32 平均 CWND 公平性≥0.99，N=256/512 下降至0.818/0.782；最大 FCT 相对 N=1 增至1.11×/1.32×。 (d) 两个纵轴有不同单位/方向，不用交点推导关系；FCT 不是处理调用时延。图注没有定义误差线的统计含义，不自行称为 CI。
+
+**数据 → 画法：** 多层证据分面：先保留行为参考，再量测实现代价，再把测得开销作为模拟参数检验鲁棒性；在图注逐面注明来源和不同轴。 对读 [F3/F4 策略与工具边界](design-specialized.md#pcm-handler-shell) 和 [F7 真机网络](experimental-time.md#pcm-f7)。
+
+</details>

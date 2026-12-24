@@ -101,3 +101,22 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **可复用画法：** 分面标清同一观测窗口、worker 身份及各自刻度；步号不是时间，负载差不是等待秒数。
 
 </details>
+
+<a id="pcm-f7"></a>
+## 原图卡：真实网络分阶段加减发送端，怎样同时呈现速率、公平性和合并事件？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PCM F7：三发送端 goodput 和 pacer rate 随时间变化、公平性时间线及 ACK 合并 ECDF。](../experimental/assets/arxiv-2026-pcm-F7.png)](../experimental/assets/arxiv-2026-pcm-F7.png)
+
+**F7，物理 p10，arXiv:2610.13130v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#pcm-f7) · [原文](https://arxiv.org/pdf/2610.13130v1#page=10) · §7.3。
+
+**先看图：** (a) goodput 与 (b) pacer rate 同用 Gbit/s，是同一个量吗？(d) 的 CDF 是否为请求完成时间？
+
+<details><summary>读法与证据边界</summary>
+
+§7.3 Step 4 为 ConnectX-8 live 3:1 incast，三叶到一根 NIC，单独100 Gbit/s 端口平面（所在端口800 Gbit/s），两层交换、RTT约15 µs，发送64 KiB RDMA Write。各发送端间隔30 s启动，按顺序结束，五段负载活跃度不同；(a) 是有效传输速率，(b) 是 NIC pacing 控制输出，不是同一条测量。 (c) 是 pacer rate 的 Jain 公平性，正文每阶段均值排除首末各1秒、goodput/pacer均≥0.99，不意味着瞬时始终一致。 (d) 是每次调用的 ACK 数 ECDF，单发送端中位110–129、双63、三42，非请求时延分布。诊断模式每次调用后记录并刷新，增加多个 DPA-host PCIe RTT 且引入事件合并；生产 shell 去掉逐调用诊断，不应把该 ECDF 当生产每次调用分布。与 F6 模拟的 8:1、毫秒级 incast 不同，不能逐时间点拼合。
+
+**数据 → 画法：** 动态系统以共同时间轴、同一身份颜色及阶段分界呈现输入变化与控制响应，另外以 ECDF 描述事件批量；指标虽同单位也必须分别命名。 对读 [F3/F4 策略与工具边界](design-specialized.md#pcm-handler-shell) 和 [F6 模拟与算术验证](experimental-validation.md#pcm-f6)。
+
+</details>

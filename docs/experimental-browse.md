@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **133 张实验原图（30 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **135 张实验原图（31 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **真实网络分阶段加减发送端，怎样同时呈现速率、公平性和合并事件？**<br>[<img src="../experimental/assets/arxiv-2026-pcm-F7.png" alt="PCM F7：三发送端 goodput 和 pacer rate 随时间变化、公平性时间线及 ACK 合并 ECDF。" width="260">](../experimental/assets/arxiv-2026-pcm-F7.png)<br>[读法](experimental-time.md#pcm-f7) · [署名](../experimental/README.md#pcm-f7) | 动态系统以共同时间轴、同一身份颜色及阶段分界呈现输入变化与控制响应，另外以 ECDF 描述事件批量；指标虽同单位也必须分别命名。 |
 | **多 Worker 的 KV 负载随迭代改变，怎样比较调度后的历史轨迹？**<br>[<img src="../experimental/assets/arxiv-2026-evolving-workloads-F4.png" alt="Evolving Workloads F4：Random、JSQ、BR-0、BR-H predicted ExactMatch 四面板，各八条 KV workload 随 decode step 变化的轨迹。" width="260">](../experimental/assets/arxiv-2026-evolving-workloads-F4.png)<br>[读法](experimental-time.md#evolving-workloads-f4) · [署名](../experimental/README.md#evolving-workloads-f4) | 分面标清同一观测窗口、worker 身份及各自刻度；步号不是时间，负载差不是等待秒数。 |
 | **请求序号与到达时间：如何画出多应用负载？**<br>[<img src="../experimental/assets/arxiv-2024-blockllm-F17.png" alt="BlockLLM F17：多条不同颜色的请求到达时间曲线，横轴请求序号，纵轴到达时间。" width="260">](../experimental/assets/arxiv-2024-blockllm-F17.png)<br>[读法](experimental-time.md#blockllm-f17) · [署名](../experimental/README.md#blockllm-f17) | 请求序号与到达时间不是服务耗时。 |
 | **整段运行中，抽样区域在哪里？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F3.png" alt="LoopPoint F3：完整运行 IPC 周期序列与选中区域放大，保留 PC/count 边界" width="260">](../experimental/assets/taco-2026-looppoint-F3.png)<br>[读法](experimental-time.md#looppoint-f3) · [署名](../experimental/README.md#looppoint-f3) | 全程与放大图的横轴尺度不同；局部形状不证明整体预测准确。 |
@@ -40,6 +41,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **策略移植：如何把数值稳定性、硬件算术开销与模拟延迟容忍度分开验证？**<br>[<img src="../experimental/assets/arxiv-2026-pcm-F6.png" alt="PCM F6：浮点/定点 CWND 时间线、DPA 算术调用率、调度延迟时间线及公平性/完成时间双轴。" width="260">](../experimental/assets/arxiv-2026-pcm-F6.png)<br>[读法](experimental-validation.md#pcm-f6) · [署名](../experimental/README.md#pcm-f6) | 多层证据分面：先保留行为参考，再量测实现代价，再把测得开销作为模拟参数检验鲁棒性；在图注逐面注明来源和不同轴。 |
 | **同一批字线在两种访问模式下受扰程度不同，怎样保留位置与阈值？**<br>[<img src="../experimental/assets/arxiv-2025-straw-F2.png" alt="STRAW F2：48 个代表性字线的 RBER 三面板与 ECC 纠错上限。" width="260">](../experimental/assets/arxiv-2025-straw-F2.png)<br>[读法](experimental-validation.md#straw-f2) · [署名](../experimental/README.md#straw-f2) | 真机设备表征为建模提供依据；按字线位置对齐横条与纠错阈值，区分同读取次数和阈值快照。 |
 | **热场预测：如何并排展示时序、参考场和空间误差？**<br>[<img src="../experimental/assets/tcad-2025-thermal-F5.png" alt="2D-ThermAl F5：十行样例的初始场、四个中间步、t=100预测与参考及逐像素误差。" width="260">](../experimental/assets/tcad-2025-thermal-F5.png)<br>[读法](experimental-validation.md#thermal-f5) · [署名](../experimental/README.md#thermal-f5) | **温度范围改变时，预测与参考的误差对照如何保持语义？**<br>[<img src="../experimental/assets/tcad-2025-thermal-F6.png" alt="2D-ThermAl F6：八列样例的初始热场、预测、参考、空间误差四行。" width="260">](../experimental/assets/tcad-2025-thermal-F6.png)<br>[读法](experimental-validation.md#thermal-f6) · [署名](../experimental/README.md#thermal-f6) |
 | **完整基线跑不完，理论缩减能当实际加速吗？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F10.png" alt="LoopPoint F10：两种采样方法在ref输入下的理论加速" width="260">](../experimental/assets/taco-2026-looppoint-F10.png)<br>[读法](experimental-validation.md#looppoint-f10) · [署名](../experimental/README.md#looppoint-f10) | 方法与执行假设分层；说明完整运行验证缺失与不适用条件。 |

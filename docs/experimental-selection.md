@@ -128,6 +128,8 @@
 | 双指标、多参数成对策略对比与反例 | 用按消息大小分列、吞吐/时延分行的小多图协同对照，每行共享刻度；突出反例及指标定义，不以最大收益代表所有配置。 | [OpenRDMA F13](experimental-cost.md#openrdma-f13) |
 | 同一起点、首事件与末事件的离散规模扫描 | 同一事件起点下画多条结束边界，分别标明 SOF、EOF 或远端完成；若配置点不是等间隔连续自变量，不用视觉斜率推算成本。 | [OpenRDMA F14](experimental-cost.md#openrdma-f14) |
 | 屏障、释放与输出阻塞的等待分解 | 对一个完整等待区间用可加的事件段堆叠柱；再画被控制因素对不同请求的等待曲线，单位、终点、测试台时钟必须明确。 | [OpenRDMA F18](experimental-components.md#openrdma-f18) |
+| 数值行为与真机算术代价、模拟延迟容忍度组合 | 多层证据分面：先保留行为参考，再量测实现代价，再把测得开销作为模拟参数检验鲁棒性；在图注逐面注明来源和不同轴。 | [PCM F6](experimental-validation.md#pcm-f6) |
+| 动态流加入退出、控制速率和有效吞吐，附事件量 ECDF | 动态系统以共同时间轴、同一身份颜色及阶段分界呈现输入变化与控制响应，另外以 ECDF 描述事件批量；指标虽同单位也必须分别命名。 | [PCM F7](experimental-time.md#pcm-f7) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |
