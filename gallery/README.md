@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**72篇 / 291个非实验图示条目（288个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**72篇 / 293个非实验图示条目（290个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -403,6 +403,6 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 [![PCM F4：规范 (NUM_ACKS/HIGH_RTT/CWND) 生成 cc_event_hook，快照槽 0–3 与 handler 的访问对应。](assets/arxiv-2026-pcm-F4-02d53b0fa6ed84f6.png)](papers/arxiv-2026-pcm.md)
 
 ## [Laser ONN training · arXiv v1 · 样本外补充](papers/arxiv-2025-laser-onn-training.md)
-光学模型训练与逆设计系统 · 物理激光神经网络的原位可调权重与误差反馈训练系统（样本外） · 1张
+光学模型训练与逆设计系统 · 物理激光神经网络的原位可调权重与误差反馈训练系统（样本外） · 3张
 
 [![Laser ONN F17：SLM 输入/输出权重、DMD、MMF、VCSEL、两探测器差分、示波器及 PC 误差反馈。](assets/arxiv-2025-laser-onn-training-F17-d107f1367b64d943.png)](papers/arxiv-2025-laser-onn-training.md)

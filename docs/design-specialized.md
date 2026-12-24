@@ -424,11 +424,34 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 
 *样本外原图 · arXiv:2503.16943v1，物理 p33 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-laser-onn-training.md#f17) · [原文页](https://arxiv.org/pdf/2503.16943v1#page=33)*
 
+
+### F18 · 完整光路到输入、物理神经元与输出三层简化
+
+[![Laser ONN F18：输入 laser/DMD/SLM/MMF、物理 VCSEL 神经元、SLM/PBS/两探测器差分输出。](../gallery/assets/arxiv-2025-laser-onn-training-F18-165f64d9c3da1c2b.png)](../gallery/papers/arxiv-2025-laser-onn-training.md#f18)
+
+*样本外原图 · arXiv:2503.16943v1，物理 p34 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-laser-onn-training.md#f18) · [原文页](https://arxiv.org/pdf/2503.16943v1#page=34)*
+
+### F19 · 光学输入权重的局部偏振与校准方向示意
+
+[![Laser ONN F19：SLM 快慢轴与半波片旋转；两种偏振条件下衍射级的最大化和最小化示意。](../gallery/assets/arxiv-2025-laser-onn-training-F19-6aac556578d9d099.png)](../gallery/papers/arxiv-2025-laser-onn-training.md#f19)
+
+*样本外原图 · arXiv:2503.16943v1，物理 p34 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-laser-onn-training.md#f19) · [原文页](https://arxiv.org/pdf/2503.16943v1#page=34)*
+
 <details><summary>答案与可复用画法</summary>
 
 §5.2 的物理训练装置示意：粉色光束从注入激光 ECL 经 SLM 输入相位权重、DMD 输入与多模光纤（MMF）混合至 VCSEL 物理神经元，输出经过同一块 SLM 的另一区域与 PBS，DET1/DET2 信号电子差分。图上红线为输出信号与 PC Compute error，蓝线为 Weight control，绿线为触发，黄/橙区域为输入数据与光纤路径，不是同一种光束。原文说明同一块 SLM 两束光分区以避免串扰，输入相位、输出强度的不同权重机制。PC 算误差再调权重体现训练反馈，不代表光学器件自身做反向传播；算法仍需读 §6（如有限差分、SPSA、PEPG），权重调制约3 Hz 是实验限制，不能从器件示意推断 GHz 训练速度。F17 是装置连线示意，示波器/PC 图标中的小曲线没有实验坐标，不是单独的测量波形。
 
-**画法：** 用一张图区分光路、测量、误差计算和写权重，标清谁负责更新；另以算法图或收敛曲线表达优化步骤及速度，不把前向拓扑当完整训练。 对读同论文 [F18，物理 p34](https://arxiv.org/pdf/2503.16943v1#page=34)（仅原文链接），简化前向示意删除了 PC 误差反馈，说明硬件信号通路与训练闭环不应混作一张图。
+**画法：** 用一张图区分光路、测量、误差计算和写权重，标清谁负责更新；另以算法图或收敛曲线表达优化步骤及速度，不把前向拓扑当完整训练。
+
+§5.2 的 F18 把 F17 设备、光路及训练反馈压缩为三个功能区；绿色输入区含 DMD 的 u、SLM 的 Wᶦⁿ 与固定混合 Wʳᵃⁿᵈ，蓝色是 LA-VCSEL 激光神经元 x，橙色是 SLM out 的 Wᵒᵘᵗ、PBS 与 DET1/DET2 差分 y。灰度图是示意中的输入/调制/光学状态示例，没有量测色标，不作为实验热图；图中两个 SLM 标签表示同一实际器件的输入/输出区域（F17 和 §5.2 证据），不是两个独立器件。简化图删去 PC Error/Weight control 反馈，因此 F18 是前向信息通路，不证明训练过程、时间或精度。
+
+**画法：** 先画物理系统全图，再按输入、核心、输出保留关键信号名和映射；有意省略的训练反馈须用前图补足。
+
+§5.2.1 左图的快轴、慢轴是 SLM 折射率椭球的方向，45° 是极化旋转示意，不是训练迭代或实测最优角。右图以半波片、blazed grating、衍射方向展示校准方式：旋转输入偏振对准 SLM 慢轴，以高阶衍射强度最大化作为相位调制的检查条件。粉色线宽和浅深是说明光路和相对目标，不是已测功率、损耗或相位误差曲线；实际器件校验及权重分辨率需查正文和后续结果。
+
+**画法：** 若训练系统的可调权重依赖器件配置，用一张局部机制示意标出坐标轴、可控制量和观测目标；定量结果另画。
+
+对读 [F32 训练收敛](experimental-time.md#laser-onn-f32) 与 [F33 开销分解](experimental-components.md#laser-onn-f33)。
 
 </details>
 

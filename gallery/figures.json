@@ -6449,6 +6449,50 @@
       "attribution": "Anas Skalli, Satoshi Sunada, Mirko Goldmann, Marcin Gebski, Stephan Reitzenstein, James A. Lott, Tomasz Czyszanowski, Daniel Brunner. Model-free front-to-end training of a large high performance laser neural network. Version: arXiv:2503.16943v1, 21 March 2025, 59-page preprint. DOI: https://doi.org/10.48550/arXiv.2503.16943. Source: https://arxiv.org/pdf/2503.16943v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 17 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "Laser ONN F17：SLM 输入/输出权重、DMD、MMF、VCSEL、两探测器差分、示波器及 PC 误差反馈。",
       "source_note": "§5.2 的物理训练装置示意：粉色光束从注入激光 ECL 经 SLM 输入相位权重、DMD 输入与多模光纤（MMF）混合至 VCSEL 物理神经元，输出经过同一块 SLM 的另一区域与 PBS，DET1/DET2 信号电子差分。图上红线为输出信号与 PC Compute error，蓝线为 Weight control，绿线为触发，黄/橙区域为输入数据与光纤路径，不是同一种光束。原文说明同一块 SLM 两束光分区以避免串扰，输入相位、输出强度的不同权重机制。PC 算误差再调权重体现训练反馈，不代表光学器件自身做反向传播；算法仍需读 §6（如有限差分、SPSA、PEPG），权重调制约3 Hz 是实验限制，不能从器件示意推断 GHz 训练速度。F17 是装置连线示意，示波器/PC 图标中的小曲线没有实验坐标，不是单独的测量波形。"
+    },
+    {
+      "id": "arxiv-2025-laser-onn-training-F18-165f64d9c3da1c2b",
+      "asset": "assets/arxiv-2025-laser-onn-training-F18-165f64d9c3da1c2b.png",
+      "paper_id": "arxiv-2025-laser-onn-training",
+      "paper_short": "Laser ONN training · arXiv v1 · 样本外补充",
+      "paper_title": "Model-free front-to-end training of a large high performance laser neural network",
+      "figure_number": 18,
+      "figure_title": "图 18",
+      "figure_type": "完整光路到输入、物理神经元与输出三层简化",
+      "category": "非实验图",
+      "pdf_page": 34,
+      "width": 2232,
+      "height": 582,
+      "source_url": "https://arxiv.org/pdf/2503.16943v1",
+      "source_page_url": "https://arxiv.org/pdf/2503.16943v1#page=34",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 18 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Anas Skalli, Satoshi Sunada, Mirko Goldmann, Marcin Gebski, Stephan Reitzenstein, James A. Lott, Tomasz Czyszanowski, Daniel Brunner. Model-free front-to-end training of a large high performance laser neural network. Version: arXiv:2503.16943v1, 21 March 2025, 59-page preprint. DOI: https://doi.org/10.48550/arXiv.2503.16943. Source: https://arxiv.org/pdf/2503.16943v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 18 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Laser ONN F18：输入 laser/DMD/SLM/MMF、物理 VCSEL 神经元、SLM/PBS/两探测器差分输出。",
+      "source_note": "§5.2 的 F18 把 F17 设备、光路及训练反馈压缩为三个功能区；绿色输入区含 DMD 的 u、SLM 的 Wᶦⁿ 与固定混合 Wʳᵃⁿᵈ，蓝色是 LA-VCSEL 激光神经元 x，橙色是 SLM out 的 Wᵒᵘᵗ、PBS 与 DET1/DET2 差分 y。灰度图是示意中的输入/调制/光学状态示例，没有量测色标，不作为实验热图；图中两个 SLM 标签表示同一实际器件的输入/输出区域（F17 和 §5.2 证据），不是两个独立器件。简化图删去 PC Error/Weight control 反馈，因此 F18 是前向信息通路，不证明训练过程、时间或精度。"
+    },
+    {
+      "id": "arxiv-2025-laser-onn-training-F19-6aac556578d9d099",
+      "asset": "assets/arxiv-2025-laser-onn-training-F19-6aac556578d9d099.png",
+      "paper_id": "arxiv-2025-laser-onn-training",
+      "paper_short": "Laser ONN training · arXiv v1 · 样本外补充",
+      "paper_title": "Model-free front-to-end training of a large high performance laser neural network",
+      "figure_number": 19,
+      "figure_title": "图 19",
+      "figure_type": "光学输入权重的局部偏振与校准方向示意",
+      "category": "非实验图",
+      "pdf_page": 34,
+      "width": 2286,
+      "height": 774,
+      "source_url": "https://arxiv.org/pdf/2503.16943v1",
+      "source_page_url": "https://arxiv.org/pdf/2503.16943v1#page=34",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 19 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Anas Skalli, Satoshi Sunada, Mirko Goldmann, Marcin Gebski, Stephan Reitzenstein, James A. Lott, Tomasz Czyszanowski, Daniel Brunner. Model-free front-to-end training of a large high performance laser neural network. Version: arXiv:2503.16943v1, 21 March 2025, 59-page preprint. DOI: https://doi.org/10.48550/arXiv.2503.16943. Source: https://arxiv.org/pdf/2503.16943v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 19 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Laser ONN F19：SLM 快慢轴与半波片旋转；两种偏振条件下衍射级的最大化和最小化示意。",
+      "source_note": "§5.2.1 左图的快轴、慢轴是 SLM 折射率椭球的方向，45° 是极化旋转示意，不是训练迭代或实测最优角。右图以半波片、blazed grating、衍射方向展示校准方式：旋转输入偏振对准 SLM 慢轴，以高阶衍射强度最大化作为相位调制的检查条件。粉色线宽和浅深是说明光路和相对目标，不是已测功率、损耗或相位误差曲线；实际器件校验及权重分辨率需查正文和后续结果。"
     }
   ],
   "paper_objects": [
@@ -9558,8 +9602,8 @@
       "paper_id": "arxiv-2025-laser-onn-training",
       "primary_object": "光学模型训练与逆设计系统",
       "specific_object": "物理激光神经网络的原位可调权重与误差反馈训练系统（样本外）",
-      "conditional_design_advice": "用一张图区分光路、测量、误差计算和写权重，标清谁负责更新；另以算法图或收敛曲线表达优化步骤及速度，不把前向拓扑当完整训练。",
-      "this_paper_figure_sequence": "F17（p33）完整光路和训练反馈；另读 F18（p34，原文链接）简化前向通路，§6 训练策略评估",
+      "conditional_design_advice": "先画训练反馈及光电边界，再独立画前向抽象，最后按需要展开输入调制器件的校准；不同抽象层不能相互替代。",
+      "this_paper_figure_sequence": "F17（p33）完整光路和训练反馈 → F18（p34）简化前向通路 → F19（p34）输入权重的偏振对准；§6 训练策略评估",
       "source_ambiguity_or_scope": "arXiv:2503.16943v1, 21 March 2025, 59-page preprint；装置示意不提供测量数据，PC 控制不等于全光训练。固定样本 SP2RINT 未因此收录。",
       "source_examples": [
         {
@@ -9568,9 +9612,23 @@
             33
           ],
           "url": "https://arxiv.org/pdf/2503.16943v1#page=33"
+        },
+        {
+          "figure_id": "F18",
+          "pdf_pages": [
+            34
+          ],
+          "url": "https://arxiv.org/pdf/2503.16943v1#page=34"
+        },
+        {
+          "figure_id": "F19",
+          "pdf_pages": [
+            34
+          ],
+          "url": "https://arxiv.org/pdf/2503.16943v1#page=34"
         }
       ]
     }
   ],
-  "coverage_note": "当前图库收录72篇论文的291个非实验图示条目（288个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training 共33篇／108条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录72篇论文的293个非实验图示条目（290个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training 共33篇／110条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
