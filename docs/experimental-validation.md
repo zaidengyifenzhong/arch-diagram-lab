@@ -222,6 +222,8 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 **F2，物理 p2，arXiv:2501.02517v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#straw-f2) · [原文](https://arxiv.org/pdf/2501.02517v1#page=2) · §II。
 
+[对读 F6/F7 的计数与条件回收机制](design-systems.md#straw-read-reclaim)。
+
 **先看图：** 中、右均为绿色，左、右都出现接近 ECC 上限的横条；哪两个面板才是相同读次数下的比较？可否从条长直接报出具体 RBER？
 
 <details><summary>读法与证据边界</summary>

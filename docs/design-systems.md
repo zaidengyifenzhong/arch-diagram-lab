@@ -814,3 +814,34 @@ Sender 将同一 message 的 packet 按 Round Robin 分布至多个内部 transp
 </details>
 
 [返回系统边界缩略入口](design-browse.md#browse-structure) · [返回数据流缩略入口](design-browse.md#browse-flow)
+
+<a id="straw-read-reclaim"></a>
+## 70. STRAW：如何把判定算例与实际回收流程拆开？
+
+**先看图：** F6 的编号 ①–⑤ 是五个硬件周期吗？F7 是否表示每次读都复制有效页？
+
+### F6 · 跨表查值与有效读计数的五步机制示例
+
+[![STRAW F6：REC 计数表、相邻/非相邻读取数计算、RPT 参数表与阈值判断。](../gallery/assets/arxiv-2025-straw-F6-626cfb0e6c85ca1a.png)](../gallery/papers/arxiv-2025-straw.md#f6)
+
+*样本外原图 · arXiv:2501.02517v1，物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-straw.md#f6) · [原文页](https://arxiv.org/pdf/2501.02517v1#page=3)*
+
+### F7 · 字线级回收与块擦除的条件流程
+
+[![STRAW F7：读请求更新计数，达到检查间隔后逐有效字线判断、复制、空块时擦除与重置。](../gallery/assets/arxiv-2025-straw-F7-7abe8de6272737a8.png)](../gallery/papers/arxiv-2025-straw.md#f7)
+
+*样本外原图 · arXiv:2501.02517v1，物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-straw.md#f7) · [原文页](https://arxiv.org/pdf/2501.02517v1#page=3)*
+
+<details><summary>答案与可复用画法</summary>
+
+左侧 REC 记录相邻 WL、目标 WL 与块的计数，②算邻接 67K 与非邻接 872K；③从 RPT 的 0.5K PEC / Good 行取 α=7.9、ERCMAX=1521K；④计算 ERC≈1401K，⑤另计下一检查区间可能的读扰，例示 1401K+8K 未超过 1521K。数值是机制中的算例，不是 RBER 分布、真实硬件周期或容量。§III-B 指 REC 可使用近似计数，故不能把示例当每条字线的精确计数。
+
+**画法：** 把状态表、选择的行和计算写在同一示例，用编号连接依赖关系，不把编号称作时钟。
+
+左侧每次读增加块与目标字线计数；只有达到检查间隔才检查块中的有效字线，在重扰时复制该字线有效页。检查完且块已无有效页才擦除、重置相关计数。正文 §III-B 说明可能在下一间隔前超限也应迁移；图省略若干否分支，不能用箭头数推读延迟或断言每次读必做迁移。颜色区分流程节点，不是实测开销。
+
+**画法：** 另用决策图标记每请求更新、周期检查、条件回收和块擦除，保留省略的分支含义。对照 [F2 的真机字线 RBER](experimental-validation.md#straw-f2)，从问题证据到机制而非从算例推导实测改善。
+
+</details>
+
+[返回协议与状态缩略入口](design-browse.md#browse-state)

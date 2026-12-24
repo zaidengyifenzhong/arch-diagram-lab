@@ -6185,6 +6185,50 @@
       "attribution": "Mikhail Khalilov, Siyuan Shen, Marcin Chrapek, Tiancheng Chen, Kenji Nakano, Peter-Jan Gootzen, Salvatore Di Girolamo, Rami Nudelman, Gil Bloch, Sreevatsa Anantharamu, Mahmoud Elhaddad, Jithin Jose, Abdul Kabbani, Scott Moe, Konstantin Taranov, Zhuolong Yu, Jie Zhang, Nicola Mazzoletti, Torsten Hoefler. SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication. Version: arXiv:2505.05366v2, 10 May 2025, 13-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2505.05366. Source: https://arxiv.org/pdf/2505.05366v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 7 cropped from exact arXiv v2 PDF at 432 dpi; original labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "SDR-RDMA F7：sender SDR QP/UC QP、Inter-DC channel、接收端 DPA 线程、packet bitmap 与 host memory window。",
       "source_note": "Sender 将同一 message 的 packet 按 Round Robin 分布至多个内部 transport UC QP；§3.4.1 说明不同 channel 绑定独立 completion queue，由不同 receive DPA worker 轮询。接收端的 CQE 箭头是完成事件路径，Thread 经 AMO 更新 DPA 中 packet bitmap，在 chunk 完成时通过 host memory window 更新 host 侧 chunk bitmap；不是 payload 向 CPU 复制。ST/AMO 是不同操作标签。图中双线程、两组 SDR QP 是示意，不等于实测配置或 2 条物理网络线，也不由线宽推带宽；对应 F15/F16 的硬件包速率须看实验。"
+    },
+    {
+      "id": "arxiv-2025-straw-F6-626cfb0e6c85ca1a",
+      "asset": "assets/arxiv-2025-straw-F6-626cfb0e6c85ca1a.png",
+      "paper_id": "arxiv-2025-straw",
+      "paper_short": "STRAW · arXiv v1 · 样本外补充",
+      "paper_title": "STRAW: A Stress-Aware WL-Based Read Reclaim Technique for High-Density NAND Flash-Based SSDs",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "跨表查值与有效读计数的五步机制示例",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1530,
+      "height": 426,
+      "source_url": "https://arxiv.org/pdf/2501.02517v1",
+      "source_page_url": "https://arxiv.org/pdf/2501.02517v1#page=3",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 6 cropped from exact arXiv v1 PDF at 432 dpi; labels, tables, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Myoungjun Chun, Jaeyong Lee, Inhyuk Choi, Jisung Park, Myungsuk Kim, Jihong Kim. STRAW: A Stress-Aware WL-Based Read Reclaim Technique for High-Density NAND Flash-Based SSDs. Version: arXiv:2501.02517v1, 5 January 2025, 4-page preprint; formal journal edition not asserted. DOI: https://doi.org/10.48550/arXiv.2501.02517. Source: https://arxiv.org/pdf/2501.02517v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v1 PDF at 432 dpi; labels, tables, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "STRAW F6：REC 计数表、相邻/非相邻读取数计算、RPT 参数表与阈值判断。",
+      "source_note": "左侧 REC 记录相邻 WL、目标 WL 与块的计数，②算邻接 67K 与非邻接 872K；③从 RPT 的 0.5K PEC / Good 行取 α=7.9、ERCMAX=1521K；④计算 ERC≈1401K，⑤另计下一检查区间可能的读扰，例示 1401K+8K 未超过 1521K。数值是机制中的算例，不是 RBER 分布、真实硬件周期或容量。§III-B 指 REC 可使用近似计数，故不能把示例当每条字线的精确计数。"
+    },
+    {
+      "id": "arxiv-2025-straw-F7-7abe8de6272737a8",
+      "asset": "assets/arxiv-2025-straw-F7-7abe8de6272737a8.png",
+      "paper_id": "arxiv-2025-straw",
+      "paper_short": "STRAW · arXiv v1 · 样本外补充",
+      "paper_title": "STRAW: A Stress-Aware WL-Based Read Reclaim Technique for High-Density NAND Flash-Based SSDs",
+      "figure_number": 7,
+      "figure_title": "图 7",
+      "figure_type": "字线级回收与块擦除的条件流程",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1518,
+      "height": 402,
+      "source_url": "https://arxiv.org/pdf/2501.02517v1",
+      "source_page_url": "https://arxiv.org/pdf/2501.02517v1#page=3",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 7 cropped from exact arXiv v1 PDF at 432 dpi; labels, tables, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Myoungjun Chun, Jaeyong Lee, Inhyuk Choi, Jisung Park, Myungsuk Kim, Jihong Kim. STRAW: A Stress-Aware WL-Based Read Reclaim Technique for High-Density NAND Flash-Based SSDs. Version: arXiv:2501.02517v1, 5 January 2025, 4-page preprint; formal journal edition not asserted. DOI: https://doi.org/10.48550/arXiv.2501.02517. Source: https://arxiv.org/pdf/2501.02517v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 7 cropped from exact arXiv v1 PDF at 432 dpi; labels, tables, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "STRAW F7：读请求更新计数，达到检查间隔后逐有效字线判断、复制、空块时擦除与重置。",
+      "source_note": "左侧每次读增加块与目标字线计数；只有达到检查间隔才检查块中的有效字线，在重扰时复制该字线有效页。检查完且块已无有效页才擦除、重置相关计数。正文 §III-B 说明可能在下一间隔前超限也应迁移；图省略若干否分支，不能用箭头数推读延迟或断言每次读必做迁移。颜色区分流程节点，不是实测开销。"
     }
   ],
   "paper_objects": [
@@ -6517,6 +6561,11 @@
       "paper_id": "arxiv-2025-sdr-rdma",
       "object_group": "互连、网络接口与数据通路",
       "specific_object": "RDMA 部分消息完成、软件可靠性与可编程网络接口 DPA 卸载（样本外）"
+    },
+    {
+      "paper_id": "arxiv-2025-straw",
+      "object_group": "文件、存储与缓存软件",
+      "specific_object": "NAND 字线级读扰估计与 FTL read reclaim（样本外）"
     }
   ],
   "reading_guides": [
@@ -9132,7 +9181,31 @@
           "url": "https://arxiv.org/pdf/2505.05366v2#page=6"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2025-straw",
+      "primary_object": "文件、存储与缓存软件",
+      "specific_object": "NAND 字线级读扰估计与 FTL read reclaim（样本外）",
+      "conditional_design_advice": "将机制算例的输入表、派生量及阈值比较与运行时控制图分开；明确检查间隔与数据迁移触发条件。",
+      "this_paper_figure_sequence": "F2（物理 p2，实验轨）字线级真机表征 → F6（p3）计数与阈值逻辑 → F7（p3）条件回收流程",
+      "source_ambiguity_or_scope": "arXiv:2501.02517v1, 5 January 2025, 4-page preprint; formal journal edition not asserted；数值算例不是实测时延或错误率。",
+      "source_examples": [
+        {
+          "figure_id": "F6",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2501.02517v1#page=3"
+        },
+        {
+          "figure_id": "F7",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2501.02517v1#page=3"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录66篇论文的279个非实验图示条目（277个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA 共27篇／96张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录67篇论文的281个非实验图示条目（279个原图条目及2个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW 共28篇／98张，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

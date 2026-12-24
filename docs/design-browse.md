@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。下面 69 个案例、178 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。下面 70 个案例、180 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -189,6 +189,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **跨表查值与有效读计数的五步机制示例**<br>[<img src="../gallery/assets/arxiv-2025-straw-F6-626cfb0e6c85ca1a.png" alt="STRAW F6：REC 计数表、相邻/非相邻读取数计算、RPT 参数表与阈值判断。" width="240">](../gallery/papers/arxiv-2025-straw.md#f6)<br>[F6 · p3 · 署名与许可](../gallery/papers/arxiv-2025-straw.md#f6) · [读法](design-systems.md#straw-read-reclaim) | **字线级回收与块擦除的条件流程**<br>[<img src="../gallery/assets/arxiv-2025-straw-F7-7abe8de6272737a8.png" alt="STRAW F7：读请求更新计数，达到检查间隔后逐有效字线判断、复制、空块时擦除与重置。" width="240">](../gallery/papers/arxiv-2025-straw.md#f7)<br>[F7 · p3 · 署名与许可](../gallery/papers/arxiv-2025-straw.md#f7) · [读法](design-systems.md#straw-read-reclaim) |
 | **四种注意力选择方式的迭代状态矩阵**<br>[<img src="../gallery/assets/arxiv-2024-keyformer-F2-bfc47cd17227e62d.png" alt="Keyformer F2：四面板三次 token 生成迭代，蓝色、绿色和白色方格及选择箭头。" width="240">](../gallery/papers/arxiv-2024-keyformer.md#f2)<br>[F2 · p2 · 署名与许可](../gallery/papers/arxiv-2024-keyformer.md#f2) · [读法](design-systems.md#keyformer-attention-state) | 三次迭代按 token 对齐，颜色是选择类别而非热图；k 的定义须看图注。 |
 | **一次解码迭代前后的请求缓存状态变化**<br>[<img src="../gallery/assets/arxiv-2026-evolving-workloads-F3-5dfb20360689aa95.png" alt="Evolving Workloads F3：k 接纳后与 k+1 接纳前四个 worker 的请求段、Load 和 Count 两列。" width="240">](../gallery/papers/arxiv-2026-evolving-workloads.md#f3)<br>[F3 · p7 · 署名与许可](../gallery/papers/arxiv-2026-evolving-workloads.md#f3) · [读法](design-systems.md#evolving-workloads-state) | 用事件前后快照保持同一请求 ID 与顺序，另列 Load/Count，显式标记退出、增长、未接纳边界。 |
 | **按模型与按块部署的请求状态协调问题对照**<br>[<img src="../gallery/assets/arxiv-2024-blockllm-F6-e602866e85cbb38a.png" alt="BlockLLM F6：整模型独立部署与块部署，两种请求跨实例时 KV cache 可用性。" width="240">](../gallery/papers/arxiv-2024-blockllm.md#f6)<br>[F6 · p5 · 署名与许可](../gallery/papers/arxiv-2024-blockllm.md#f6) · [读法](design-systems.md#blockllm-block-zoo) | 同一请求的下一次生成可能缺原 KV 状态，不把颜色当时间。 |

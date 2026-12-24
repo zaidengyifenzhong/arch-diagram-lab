@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**66篇 / 279个非实验图示条目（277个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**67篇 / 281个非实验图示条目（279个原图条目＋2个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -376,3 +376,8 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 ## [SDR-RDMA · arXiv v2 · 样本外补充](papers/arxiv-2025-sdr-rdma.md)
 
 [![SDR-RDMA F1：左侧从 RDMA 引擎、SDR SDK 到 MPI/CCL 分层，右侧 packet、CQE、bitmap 与应用 buffer。](assets/arxiv-2025-sdr-rdma-F1-d4db0f0d7e947d0f.png)](papers/arxiv-2025-sdr-rdma.md#f1) · [![SDR-RDMA F7：sender SDR QP/UC QP、Inter-DC channel、接收端 DPA 线程、packet bitmap 与 host memory window。](assets/arxiv-2025-sdr-rdma-F7-2ee1a250dc8438a1.png)](papers/arxiv-2025-sdr-rdma.md#f7) · [F15/F16 实测包速率（实验轨）](../docs/experimental-cost.md#sdr-rdma-f16)
+
+## [STRAW · arXiv v1 · 样本外补充](papers/arxiv-2025-straw.md)
+文件、存储与缓存软件 · NAND 字线级读扰估计与 FTL read reclaim（样本外） · 2张
+
+[![STRAW F6：REC 计数表、相邻/非相邻读取数计算、RPT 参数表与阈值判断。](assets/arxiv-2025-straw-F6-626cfb0e6c85ca1a.png)](papers/arxiv-2025-straw.md)
