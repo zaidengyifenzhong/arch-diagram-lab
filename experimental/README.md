@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 12 篇、87 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 13 篇、88 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。PDF 不随仓库发布。图片来自此前已取得的十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -1098,3 +1098,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![LoopPoint F10：LoopPoint与BarrierPoint的串行和并行理论加速](assets/taco-2026-looppoint-F10.png)
 
 [原文物理 p18](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18) · [读法](../docs/experimental-validation.md#looppoint-f10)。修改：432 dpi 完整裁切，保留两层图例、全部工作负载与 geomean 标签、对数纵轴，排除图注与相邻图；不重绘、不改色。裁框、尺寸与 PNG 哈希见[清单](figures.json)，不发布 PDF。
+
+<a id="isamore-f10"></a>
+## ISAMORE F10：候选指令集的面积与性能取舍
+
+[原文物理 p10](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=10) · [读图与实验边界](../docs/experimental-cost.md#isamore-f10)
+
+![ISAMORE F10：十个负载的面积与加速比散点，完整四方法图例](assets/asplos-2026-isamore-F10.png)
+
+署名：Youwei Xiao、Chenyun Yin、Yitian Sun、Yuyang Zou、Yun Liang。*Finding Reusable Instructions via E-Graph Anti-Unification*，ASPLOS 2026 Volume 2，[DOI 10.1145/3779212.3790162](https://doi.org/10.1145/3779212.3790162)。样本外补充；15 页作者仓库发布的会议排版稿，[固定 Git 文件](https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf)。1,618,661 字节；Git blob `9d490894c8cce4c79eb2394953accb4c9bcec7ff`；SHA-256 `34da4e5e7df08872cf423784fbe87eda34f701d6f6ec9e2186d9072bb4d0a408`。
+
+许可：Copyright 2026 held by owner/authors；物理 p1 明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。核对 F10 图内、图注及 §7.1.2，未发现该图的第三方署名或许可例外；不替其他图作授权判断，无作者背书含义。
+
+修改：完整 F10 以 400 dpi 裁切栅格化，保留十个面板、全部刻度、点标记和共同图例；排除表 2、图 11、图注与正文，不改色、不重绘。原图的轴含义写在图注中，读图卡保留其单位与基线。源 PDF 不随库发布，未运行作者代码或实验。

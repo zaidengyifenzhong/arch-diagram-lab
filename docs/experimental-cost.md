@@ -2,6 +2,27 @@
 
 [实验图鉴总览](experimental-figures.md) · [按数据问题扫图](experimental-browse.md#browse-experiments)
 
+<a id="isamore-f10"></a>
+## 原图卡：更快的候选方案，需要多大面积？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ISAMORE F10：十个负载中候选指令集的面积—加速比散点](../experimental/assets/asplos-2026-isamore-F10.png)](../experimental/assets/asplos-2026-isamore-F10.png)
+
+**ISAMORE，ASPLOS 2026，15 页作者发布稿，F10，物理 p10；样本外实验补充。** [精确来源、署名与许可](../experimental/README.md#isamore-f10) · [图注 p10](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=10) · [§5.4.1 成本模型 p8](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=8) · [§7 方法与 §7.1.2 p9](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=9)。图注定义横轴为候选指令集总面积（μm²），纵轴为相对通用处理器执行的总体加速比（×）；每点是一组 Pareto 候选解，颜色与形状区分 ENUM、NOVIA、NoEqSat、ISAMORE。十个面板按负载划分，坐标范围各异；All 将九个内核组合并各自重复至接近的时间份额，不是九个面板的简单均值。
+
+**先看图：** 若面积预算固定，应该找最上方的点，还是先排除预算右侧的点？这些散点能说明重复运行的波动吗？
+
+<details><summary>答案与可复用画法</summary>
+
+先在同一负载面板按横轴筛掉超预算的候选，再比较剩余点的纵轴。只报最大加速比会藏掉所需面积；点云表达设计方案取舍，不是重复运行样本，也不是实测—预测配对散点。不同面板不能按点的视觉高度直接排名，不应把点连成时间演化。
+
+**正文证据边界：** 总体加速比按式 2 的成本模型计算，使用 GEM5 的基本块 profiling 和 HLS 延迟；目标 HLS 调度频率设为 1 GHz。面积由 OpenROAD／ASAP7 综合流程报告，不是流片面积或真机加速比。§7.1.2 使用关闭向量化的 Default 模式，并给基线统一 I/O 条件及 profiling 驱动模型；这里比较生成方案的性能—面积，不是生成工具的运行时间。
+
+**数据 → 画法：** 需要在资源预算下选方案时，把每个候选的成本与效果配成一个点，用颜色／形状标识方法、用分面保持负载身份；轴单位和性能基线应紧靠图标明，不能只给最高收益柱。
+
+</details>
+
 <a id="hmfs-f8"></a>
 <a id="原图卡同样是微秒测量边界一样吗"></a><!-- legacy heading -->
 ## 原图卡：同样是微秒，测量边界一样吗？

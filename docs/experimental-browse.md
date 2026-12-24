@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **87 张实验原图（12 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **88 张实验原图（13 篇论文）**，另保留 **7 类原文链接练习**；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -125,6 +125,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **面积预算内选哪个候选？**<br>[<img src="../experimental/assets/asplos-2026-isamore-F10.png" alt="ISAMORE F10：十个负载的候选指令集面积与模型加速比" width="260">](../experimental/assets/asplos-2026-isamore-F10.png)<br>[读法](experimental-cost.md#isamore-f10) · [署名](../experimental/README.md#isamore-f10) | 每点配对一种方案的面积与收益；不是运行波动或实测—预测匹配。先筛预算，再比较同一负载的收益。 |
 | **柱顶是同一并发，还是各自峰值？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F7.png" alt="HMFS F7：扫描客户端数后选最高聚合吞吐，未显示达到峰值的并发" width="260">](../experimental/assets/socc-2025-hmfs-F7.png)<br>[读法](experimental-cost.md#hmfs-f7) · [署名](../experimental/README.md#hmfs-f7) | 峰值柱比较本次扫描内的最高吞吐；并发需求仍须看扫描曲线，不能取倒数当 F8 单客户端时延。 |
 | **有小时单位，就是真实跑了这么久吗？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F1.png" alt="LoopPoint F1：100 KIPS、无限资源假设下的预计仿真时间" width="260">](../experimental/assets/taco-2026-looppoint-F1.png)<br>[读法](experimental-cost.md#looppoint-f1) · [署名](../experimental/README.md#looppoint-f1) | 对数轴展示数量级，先写出速度与资源假设；右侧时间参照不是第二个性能指标。 |
 | **性能除以面积后，还能叫加速比吗？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F12.png" alt="Assassyn F12：两类参考实现的面积归一性能比，保留 32 和 20 标注" width="260">](../experimental/assets/isca-2025-assassyn-F12.png)<br>[读法](experimental-cost.md#assassyn-f12) · [署名](../experimental/README.md#assassyn-f12) | 复合指标按每个设计自己的参考实现归一，不能直接读作耗时减少倍数。 |

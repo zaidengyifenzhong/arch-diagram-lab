@@ -1654,6 +1654,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Exact registered 25-page extended TACO author manuscript SHA matched; p1 CC BY4, p18 complete F10/caption and section7.2, p19 continuation checked. No figure-specific third-party credit or exception identified. Complete LoopPoint/BarrierPoint and Serial/Parallel legend, all SPEC workload labels and geomean, logarithmic Speedup axis retained; caption and neighboring F9 excluded. SPEC CPU2017 passive wait ref inputs; theoretical detailed instruction reduction excluding spinloop instructions, not actual measured simulator speedup or hardware performance. Full-run ref validation unavailable as explicitly stated; BarrierPoint unsuitable for both xz inputs lacking barriers. Parallel assumes sufficient resources. Supplemental outside fixed100."
+    },
+    {
+      "id": "asplos-2026-isamore-f10",
+      "source_id": "asplos-2026-isamore",
+      "figure": "F10",
+      "physical_page": 10,
+      "asset": "assets/asplos-2026-isamore-F10.png",
+      "sha256": "11f7afdae43aabeeb73e983a735a93921a82248a3d6c323fb022607bef04b5f3",
+      "width": 2717,
+      "height": 857,
+      "crop_box_pdf_points": [
+        63,
+        237,
+        552,
+        391
+      ],
+      "dpi": 400,
+      "license": "CC-BY-4.0",
+      "review": "Exact 15-page PDF: p1 license, p8 section 5.4.1 cost model, p9 methodology and section 7.1.2, p10 Figure 10/caption and final crop reviewed. All ten benchmark panels, tick labels, markers and shared four-method legend retained. Axes are defined in caption: total area in square micrometers and overall speedup over general-processor execution. No figure-specific third-party credit or exception found. Simulated profiling/model-derived speedup and synthesized area are not silicon measurements."
     }
   ],
   "sources": {
@@ -1897,6 +1916,25 @@
       "sha256": "d843ea04b2746e449c7ded65ab06bb5f5d9d11f969251962c6feec7bdb930ca0",
       "license_evidence": "Physical p1 explicitly states CC BY 4.0; no third-party credit or exception at complete Figure 5 and caption on p6.",
       "modifications": "Complete Figure 5 cropped at 432 dpi; legend, all bars and axes retained, caption and adjacent tables/F6 excluded; no redrawing.",
+      "provenance_type": "pdf_crop"
+    },
+    "asplos-2026-isamore": {
+      "title": "Finding Reusable Instructions via E-Graph Anti-Unification",
+      "authors": [
+        "Youwei Xiao",
+        "Chenyun Yin",
+        "Yitian Sun",
+        "Yuyang Zou",
+        "Yun Liang"
+      ],
+      "version": "15-page ASPLOS 2026 author-repository proceedings PDF, fixed commit 5f51b1d432a61d8be01eac0e29445881d80395e2",
+      "doi": "10.1145/3779212.3790162",
+      "url": "https://github.com/isamore-group/ISAMORE/blob/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf",
+      "git_blob": "9d490894c8cce4c79eb2394953accb4c9bcec7ff",
+      "bytes": 1618661,
+      "sha256": "34da4e5e7df08872cf423784fbe87eda34f701d6f6ec9e2186d9072bb4d0a408",
+      "license_evidence": "Physical page 1 explicitly licenses this work under CC BY 4.0; copyright 2026 owner/authors. Figure 10 and its caption contain no third-party credit or license exception.",
+      "modifications": "Complete Figure 10 cropped and rasterized at 400 dpi; caption, adjacent Table 2/Figure 11 and prose excluded; no redrawing or recoloring.",
       "provenance_type": "pdf_crop"
     }
   }
