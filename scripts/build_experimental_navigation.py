@@ -7,13 +7,13 @@ from scripts.reading_navigation import page_routes, combine_pages, verify_routes
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPERIMENTAL_FILES = tuple('docs/experimental-' + name + '.md' for name in (
-    'browse', 'browse-analysis', 'selection', 'selection-examples', 'time', 'validation', 'sensitivity', 'components', 'cost', 'sensitivity-continued', 'cost-continued', 'components-continued', 'sources'))
-TITLES = ('缩略图：时间、验证、参数', '缩略图：分解、成本', '选图矩阵与对读练习', '选图矩阵：更多原图范例', '时间序列', '预测、验证与工作量',
+    'browse', 'browse-sensitivity', 'browse-analysis', 'selection', 'selection-examples', 'time', 'validation', 'sensitivity', 'components', 'cost', 'sensitivity-continued', 'cost-continued', 'components-continued', 'sources'))
+TITLES = ('缩略图：时间与验证', '缩略图：参数、规模与负载', '缩略图：分解、成本', '选图矩阵与对读练习', '选图矩阵：更多原图范例', '时间序列', '预测、验证与工作量',
           '参数、规模与负载扫描', '分解、消融与内部指标', '性能、成本与多指标', '参数、规模与负载扫描（续）', '性能、成本与多指标（续）', '分解、消融与内部指标（续）', '仅原文链接的实验读法')
 GROUPS = (
     ('time', '时间序列', 'experimental-browse.md', 'browse-time'),
     ('validation', '预测、验证与工作量', 'experimental-browse.md', 'browse-validation'),
-    ('sensitivity', '参数、规模与负载扫描', 'experimental-browse.md', 'browse-sensitivity'),
+    ('sensitivity', '参数、规模与负载扫描', 'experimental-browse-sensitivity.md', 'browse-sensitivity-cards'),
     ('components', '分解、消融与内部指标', 'experimental-browse-analysis.md', 'browse-components-cards'),
     ('cost', '性能、成本与多指标', 'experimental-browse-analysis.md', 'browse-cost-cards'),
 )

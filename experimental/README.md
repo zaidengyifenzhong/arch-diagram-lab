@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 61 篇、308 张实验原图：其中固定样本论文 20 篇／108 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 61 篇、310 张实验原图：其中固定样本论文 20 篇／110 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -4016,3 +4016,29 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F16图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F16以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bpsf-f2"></a>
+## BPSF F2：BP-SF：迭代到1000轮仍未收敛，怎样画互补累积分布？
+
+[原文物理 p4](https://arxiv.org/pdf/2507.00254v3#page=4) · [读图与统计边界](../docs/experimental-validation.md#bpsf-f2)
+
+![BP-SF F2，1000轮预算内两组物理错误率的未收敛比例，纵轴对数刻度。](assets/hpca-2026-bpsf-F2.png)
+
+署名：Ming Wang、Ang Li、Frank Mueller。*Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD*。[arXiv DOI 10.48550/arXiv.2507.00254](https://doi.org/10.48550/arXiv.2507.00254)。固定样本论文的独立实验轨；14页 [arXiv:2507.00254v3](https://arxiv.org/abs/2507.00254v3) PDF，不混用正式会议版图号及许可。源文件 3,414,028 字节，SHA-256 `838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F2图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F2以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bpsf-f3"></a>
+## BPSF F3：BP-SF：精确率与召回率同为概率，分母究竟有什么区别？
+
+[原文物理 p5](https://arxiv.org/pdf/2507.00254v3#page=5) · [读图与统计边界](../docs/experimental-validation.md#bpsf-f3)
+
+![BP-SF F3，四种物理错误率下命中精确率与召回率。](assets/hpca-2026-bpsf-F3.png)
+
+署名：Ming Wang、Ang Li、Frank Mueller。*Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD*。[arXiv DOI 10.48550/arXiv.2507.00254](https://doi.org/10.48550/arXiv.2507.00254)。固定样本论文的独立实验轨；14页 [arXiv:2507.00254v3](https://arxiv.org/abs/2507.00254v3) PDF，不混用正式会议版图号及许可。源文件 3,414,028 字节，SHA-256 `838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F3图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F3以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

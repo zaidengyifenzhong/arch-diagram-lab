@@ -5853,6 +5853,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "图中GPU BP1000-OSD10均值7.37ms、最大39.76ms；BP-SF GPU_Est均值5.47ms、最大73.74ms。均值方向与最大值方向相反；后者不能视为P99或确定性上限。§VI说明GPU_Est依赖CPU预计算并对后续候选使用CUDA-Q逐个解码，且舍弃初始状态不一致的结果。作者讨论进一步并行的可能性不是图中已测到的加速。与F15对照：F16没有同样的灰色逐事件抖动点，不能从轮廓读出实际样本数。"
+    },
+    {
+      "id": "hpca-2026-bpsf-f2",
+      "source_id": "hpca-2026-bpsf",
+      "figure": "F2",
+      "physical_page": 4,
+      "asset": "assets/hpca-2026-bpsf-F2.png",
+      "sha256": "7f7cfecf69afb40a1466a8703aa006e3e78c307186fad6b058088504656da8f0",
+      "width": 1242,
+      "height": 918,
+      "crop_box_pdf_points": [
+        333,
+        54,
+        540,
+        207
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III-A定义第i轮未收敛率为尚未在i轮内收敛的样本数除以该组总样本数，即1−累计收敛比例。两组p各模拟10,000个样本、上限1000轮，因此纵轴步长最小为1/10000，末尾平台是预算内仍未收敛的样本，而非无限继续后的确定失败率。图上均值标注8.9与28.0轮，不能据此推断预算外样本的真实收敛时间。迭代数是工作量，不是毫秒；§III的收敛条件也不等于最终逻辑正确性。"
+    },
+    {
+      "id": "hpca-2026-bpsf-f3",
+      "source_id": "hpca-2026-bpsf",
+      "figure": "F3",
+      "physical_page": 5,
+      "asset": "assets/hpca-2026-bpsf-F3.png",
+      "sha256": "2b5d30199e14ec76f9052f47256397c53ca44ff6268d230cf506c0462e3ce80b",
+      "width": 1176,
+      "height": 888,
+      "crop_box_pdf_points": [
+        68,
+        139,
+        264,
+        287
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III-B公式(9)(10)：两指标共享候选与实际错误的交集计数；精确率分母是候选集合大小，召回率分母是实际错误集合大小。图注固定候选50、最多50轮，统计的是1000次解码失败，不是所有输入。横轴四个错误率点以非等差间距显示，线段不意味着中间值被测；召回下降不能直接推出精确率同向变化，更不能把二者相加或当作逻辑纠错成功率。"
     }
   ],
   "sources": {
@@ -7081,8 +7119,8 @@
       "url": "https://arxiv.org/pdf/2507.00254v3",
       "bytes": 3414028,
       "sha256": "838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10",
-      "license_evidence": "Exact version CC BY 4.0 evidenced by https://arxiv.org/abs/2507.00254v3 and existing nonexperimental license record; retrieved PDF SHA-256 matches F1/F4 source. F14–F16 and §VI inspected, no separately credited figure elements visible.",
-      "modifications": "Whole F14–F16 cropped at 432 dpi; legends, points, labels, axes retained.",
+      "license_evidence": "Exact version CC BY 4.0 evidenced by https://arxiv.org/abs/2507.00254v3 and existing nonexperimental license record; retrieved PDF SHA-256 matches F1/F4 source. F14–F16 and §VI inspected, no separately credited figure elements visible. Same source digest; F2/F3 captions and §III inspected, no separately credited elements visible.",
+      "modifications": "Whole F14–F16 cropped at 432 dpi; legends, points, labels, axes retained. Whole F2/F3 cropped at 432 dpi with labels and legends.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

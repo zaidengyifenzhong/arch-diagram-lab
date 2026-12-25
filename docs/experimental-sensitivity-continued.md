@@ -1,6 +1,6 @@
 # 参数、规模与负载扫描（续）
 
-[实验图鉴总览](experimental-figures.md) · [第一册](experimental-sensitivity.md) · [参数扫描缩略图](experimental-browse.md#browse-sensitivity)
+[实验图鉴总览](experimental-figures.md) · [第一册](experimental-sensitivity.md) · [参数扫描缩略图](experimental-browse-sensitivity.md#browse-sensitivity-cards)
 
 <a id="dcra-f5"></a>
 ## 原图卡：固定Tile总数时，SRAM容量与带宽配置如何共同变化？
