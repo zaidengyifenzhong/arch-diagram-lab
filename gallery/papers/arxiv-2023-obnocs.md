@@ -1,0 +1,37 @@
+# ObNoCs: Protecting Network-on-Chip Fabrics Against Reverse-Engineering Attacks
+
+[返回图集](../README.md) · ObNoCs · arXiv v1 · 样本外补充
+
+研究对象：NoC拓扑保护与可编程互连结构（样本外）。精确来源：arXiv:2307.05815v1, 11 July 2023, 21-page preprint。
+
+[固定 PDF](https://arxiv.org/pdf/2307.05815v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2307.05815v1) · [DOI](https://doi.org/10.48550/arXiv.2307.05815)。PDF 2,114,147 字节，SHA-256 `319119e7a0dd235c67c4c3a608b1b39aa8017e734e2027e29f31fcfc61c5bed4`；PDF 不随库发布。
+
+[图号导航 F1](#f1) · [F2](#f2)
+
+## F1
+
+**非实验图 · 全局NoC拓扑与局部可编程连接对照**
+
+![ObNoCs F1：五路由器树拓扑、红框标局部，右图展开可编程连接。](../assets/arxiv-2023-obnocs-F1-4925e7fb9b2c9643.png)
+
+[原文物理 p2](https://arxiv.org/pdf/2307.05815v1#page=2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-organization.md#obnocs-topology-switch)
+
+图注及§1.1：左图是五个路由器组成的示例树形NoC，右图只展开R1的出边变换。红框标示讨论区域，彩色线用于跟踪候选连接。图中标MUX，正文解释为1×4 DEMUX switch抽象；保留两者措辞。右图的四个候选目的地不是四条同时启用的物理通信，也不能从颜色或线长推断带宽、延迟或安全性。
+
+署名：Dipal Halder, Maneesh Merugu, Sandip Ray. ObNoCs: Protecting Network-on-Chip Fabrics Against Reverse-Engineering Attacks. Version: arXiv:2307.05815v1, 11 July 2023, 21-page preprint. DOI: https://doi.org/10.48550/arXiv.2307.05815. Source: https://arxiv.org/pdf/2307.05815v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and panel markers retained; caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[69, 83, 417, 209]` PDF点；432 dpi；2088×756；PNG SHA-256 `4925e7fb9b2c9643945958b869425f06bf11b38d50a35d9a3876b7f08ae46e64`。
+
+## F2
+
+**非实验图 · 抽象交换模块到两级逻辑实现的局部放大**
+
+![ObNoCs F2：R1输出、两列MUX、Select_Line和四个候选连接端点。](../assets/arxiv-2023-obnocs-F2-8b8454b2eadca0f3.png)
+
+[原文物理 p2](https://arxiv.org/pdf/2307.05815v1#page=2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-organization.md#obnocs-topology-switch)
+
+§1.1：F2把F1(b)的抽象切换进一步展开为两级MUX逻辑。彩线区分连接，黑色向上箭头为选择信号，右侧黑色箭头仍只为接口示意。两组图说明逻辑层与实现层的关联，不能由线数、模块数推断有效面积、频率、固定流水线周期或实际保护程度；这些需独立的实现与验证证据。
+
+署名：Dipal Halder, Maneesh Merugu, Sandip Ray. ObNoCs: Protecting Network-on-Chip Fabrics Against Reverse-Engineering Attacks. Version: arXiv:2307.05815v1, 11 July 2023, 21-page preprint. DOI: https://doi.org/10.48550/arXiv.2307.05815. Source: https://arxiv.org/pdf/2307.05815v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and panel markers retained; caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[91, 266, 396, 445]` PDF点；432 dpi；1830×1074；PNG SHA-256 `8b8454b2eadca0f31205ed82b8a2a4273d0d9f5d02d0f96af7264eaa62754d4d`。

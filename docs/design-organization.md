@@ -393,3 +393,38 @@ F9 画出块重叠后，F10 用同名事务、对象和泳道保留最小逆序�
 </details>
 
 [返回协议表示缩略图](design-browse-runtime.md#browse-state-cards) · [返回流水线缩略图](design-browse.md#browse-flow) · [F1/F2系统边界](design-systems.md#openrdma-gpu-nic)
+
+<a id="obnocs-topology-switch"></a>
+## 92. ObNoCs：怎样从系统拓扑中的修改点过渡到局部逻辑？
+
+**先看图：** F1(b)一块绿色模块，在F2中变成了什么？R1在两图是否表示同一个抽象层级？
+
+### F1 · 全局NoC拓扑与局部可编程连接对照
+
+[![ObNoCs F1：五路由器树拓扑、红框标局部，右图展开可编程连接。](../gallery/assets/arxiv-2023-obnocs-F1-4925e7fb9b2c9643.png)](../gallery/papers/arxiv-2023-obnocs.md#f1)
+
+*样本外原图 · arXiv:2307.05815v1，物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2023-obnocs.md#f1) · [原文页](https://arxiv.org/pdf/2307.05815v1#page=2)*
+
+<details><summary>答案与可复用画法</summary>
+
+图注及§1.1：左图是五个路由器组成的示例树形NoC，右图只展开R1的出边变换。红框标示讨论区域，彩色线用于跟踪候选连接。图中标MUX，正文解释为1×4 DEMUX switch抽象；保留两者措辞。右图的四个候选目的地不是四条同时启用的物理通信，也不能从颜色或线长推断带宽、延迟或安全性。
+
+**画法：** 全局图明确修改区域，用配对局部图展示改变的接口及控制输入；图区分逻辑拓扑与候选连线。
+
+</details>
+
+### F2 · 抽象交换模块到两级逻辑实现的局部放大
+
+[![ObNoCs F2：R1输出、两列MUX、Select_Line和四个候选连接端点。](../gallery/assets/arxiv-2023-obnocs-F2-8b8454b2eadca0f3.png)](../gallery/papers/arxiv-2023-obnocs.md#f2)
+
+*样本外原图 · arXiv:2307.05815v1，物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2023-obnocs.md#f2) · [原文页](https://arxiv.org/pdf/2307.05815v1#page=2)*
+
+<details><summary>答案与可复用画法</summary>
+
+§1.1：F2把F1(b)的抽象切换进一步展开为两级MUX逻辑。彩线区分连接，黑色向上箭头为选择信号，右侧黑色箭头仍只为接口示意。两组图说明逻辑层与实现层的关联，不能由线数、模块数推断有效面积、频率、固定流水线周期或实际保护程度；这些需独立的实现与验证证据。
+
+**画法：** 把选择信号与候选数据连线分开；两列为逻辑级别，图注明抽象层次，不把逻辑拓扑等同于时间序列。
+
+</details>
+
+[返回硬件资源缩略图](design-browse.md#browse-structure)

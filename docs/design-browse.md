@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 91 个案例、223 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 92 个案例、225 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -49,6 +49,8 @@
 
 | 原图 | 原图 |
 |---|---|
+| **全局NoC拓扑与局部可编程连接对照**<br>[<img src="../gallery/assets/arxiv-2023-obnocs-F1-4925e7fb9b2c9643.png" alt="ObNoCs F1：五路由器树拓扑、红框标局部，右图展开可编程连接。" width="240">](../gallery/papers/arxiv-2023-obnocs.md#f1)<br>[F1 · p2 · 署名与许可](../gallery/papers/arxiv-2023-obnocs.md#f1) · [读法](design-organization.md#obnocs-topology-switch) | 全局图明确修改区域，用配对局部图展示改变的接口及控制输入；图区分逻辑拓扑与候选连线。 |
+| **抽象交换模块到两级逻辑实现的局部放大**<br>[<img src="../gallery/assets/arxiv-2023-obnocs-F2-8b8454b2eadca0f3.png" alt="ObNoCs F2：R1输出、两列MUX、Select_Line和四个候选连接端点。" width="240">](../gallery/papers/arxiv-2023-obnocs.md#f2)<br>[F2 · p2 · 署名与许可](../gallery/papers/arxiv-2023-obnocs.md#f2) · [读法](design-organization.md#obnocs-topology-switch) | 把选择信号与候选数据连线分开；两列为逻辑级别，图注明抽象层次，不把逻辑拓扑等同于时间序列。 |
 | **同一计算Die的两种封装剖面与局部放大**<br>[<img src="../gallery/assets/arxiv-2023-dcra-F1-cab833109ec8a90f.png" alt="DCRA F1：仅DCRA的多封装板与DCRA/HBM单封装，局部Die与HBM连接尺寸。" width="240">](../gallery/papers/arxiv-2023-dcra.md#f1)<br>[F1 · p1 · 署名与许可](../gallery/papers/arxiv-2023-dcra.md#f1) · [读法](design-organization.md#dcra-hierarchical-torus-package) | 纵向剖面表达物理堆叠，局部平面放大表达接口与尺寸；统一计算Die颜色，标明哪个物理层承担哪类连接。 |
 | **按工作负载、部署与目标选择硬件配置的决策树**<br>[<img src="../gallery/assets/arxiv-2023-dcra-F12-9946a4e1a30a71b9.png" alt="DCRA F12：稀疏性、偏斜、集群/边缘、数据规模与目标指标映射到SRAM/HBM等配置。" width="240">](../gallery/papers/arxiv-2023-dcra.md#f12)<br>[F12 · p12 · 署名与许可](../gallery/papers/arxiv-2023-dcra.md#f12) · [读法](design-organization.md#dcra-hierarchical-torus-package) | 决策树在边上写条件、框内写选择，明确部署场景与约束；把支持证据连到实验图而非在每个叶子宣称最佳。 |
 | **封装级DCRA与HBM横向交错、I/O分布示意**<br>[<img src="../gallery/assets/arxiv-2023-dcra-F3-fa67f3eda675eec4.png" alt="DCRA F3：128×128 Tile封装，16个32×32计算Die与HBM交错、绿色I/O及球栅区域。" width="240">](../gallery/papers/arxiv-2023-dcra.md#f3)<br>[F3 · p5 · 署名与许可](../gallery/papers/arxiv-2023-dcra.md#f3) · [读法](design-organization.md#dcra-hierarchical-torus-package) | 画顶视图时分清物理封装层级、计算Die、内存及I/O，标注每级数量与配置区别；物理邻接不代替数据路由或实测带宽。 |
