@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **228 张实验原图（47 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **230 张实验原图（48 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -97,6 +97,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **不同宿主与qubit规模的运行时间和组内加速比**<br>[<img src="../experimental/assets/ipdps2026-vla-quantum-F6.png" alt="VLA Quantum F6：5种线路×3宿主，左轴运行毫秒、右轴性能增益，横轴qubit数。" width="260">](../experimental/assets/ipdps2026-vla-quantum-F6.png)<br>[读法](experimental-sensitivity-continued.md#vla-quantum-f6) · [署名](../experimental/README.md#vla-quantum-f6) | 同一平台与同一规模的成对时间柱配组内倍率线，分面标清不同横轴范围及独立纵轴单位；跨平台系统比较要控制问题规模、核心/融合参数，保留绝对时间而不仅画speedup。 |
 | **节点规模与计算任务放置变化时，怎样展示多视角的通信集中？**<br>[<img src="../experimental/assets/ipdps2026-uctrace-F8.png" alt="ucTrace F8：16/8节点和GPU/CPU PME的四组GROMACS通信拓扑视图、NIC放大与NVSHMEM过滤图。" width="260">](../experimental/assets/ipdps2026-uctrace-F8.png)<br>[读法](experimental-sensitivity-continued.md#uctrace-f8) · [署名](../experimental/README.md#uctrace-f8) | 规模与任务放置用二维分面，总览隐藏细节时明确图例和过滤内容，用相同标注放大NIC关键路径；单独注明不能控制的变量与日志统计。 |
 | **固定响应者集合后，键覆盖率参数怎样解释读写权衡？**<br>[<img src="../experimental/assets/osdi2026-bodega-F15.png" alt="Bodega F15：局部读启用键比例0–100%，读写平均毫秒及阴影。" width="260">](../experimental/assets/osdi2026-bodega-F15.png)<br>[读法](experimental-sensitivity-continued.md#bodega-f15) · [署名](../experimental/README.md#bodega-f15) | 连续或有序比例参数用带标准差阴影的双曲线，明确分子分母与固定配置；与另一个扫描分开，保留局部反例。 |
 | **增加响应者时，如何用分组柱显示读写代价的反向变化？**<br>[<img src="../experimental/assets/osdi2026-bodega-F14.png" alt="Bodega F14：WI为起始响应者，逐步增加MA/SC/APT/UT后的读写平均毫秒与离散性。" width="260">](../experimental/assets/osdi2026-bodega-F14.png)<br>[读法](experimental-sensitivity-continued.md#bodega-f14) · [署名](../experimental/README.md#bodega-f14) | 离散且有累积语义的配置用分组柱，明确集合增量、平均/标准差及受控负载；不要把累积集合写成独立类别。 |

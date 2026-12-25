@@ -834,7 +834,7 @@ Ci 取任务时先查自己的 Master，空了才查自己的 Auxiliary，取到
 [原文来源](https://arxiv.org/pdf/2602.09604v3)
 来源链接用于定位；不据此声称与出版社版本字节、图号或排版一致。
 
-[查看4个已收录图示条目](../gallery/papers/ipdps2026-vla-quantum.md)
+[查看4个已收录图示条目](../gallery/papers/ipdps2026-vla-quantum.md) · [F2自动向量化与非向量化时间](../docs/experimental-cost-continued.md#vla-quantum-f2) · [F6随qubit规模变化的实测时间与组内加速比](../docs/experimental-sensitivity-continued.md#vla-quantum-f6)。同一作者稿，实验轨独立。
 
 <a id="reading-guide-isca-2026-bullettime"></a>
 

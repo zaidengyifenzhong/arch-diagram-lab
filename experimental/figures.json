@@ -4333,6 +4333,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§IV-F：GROMACS water-cut1.0_GMX50_bare/0024运行200迭代；顶部每节点3个NB GPU task与1个PME GPU task（4 MPI tasks），底部4个NB GPU task与1个PME host task（5 MPI tasks），因此设备放置和任务组成一起变化。NIC在总图隐藏、局部图显示，且hcoll初始化低量通信被隐藏，8节点GPU PME另筛NVSHMEM操作。因hpcx已知问题禁用cuda_ipc，作者也禁用CUDA VMM；这些条件使同节点GPU通信可经NIC，不能推广为默认GROMACS或硬件物理路径。16节点采用dc_mlx5，8节点采用rc_mlx5；正文日志显示四组69%–75%节点间通信来自PME任务，多经每节点单个NIC。该百分比来自日志而非线宽估读，不能把节点更多、边更密解读为同比例带宽或效率变化。"
+    },
+    {
+      "id": "ipdps2026-vla-quantum-f2",
+      "source_id": "ipdps2026-vla-quantum",
+      "figure": "F2",
+      "physical_page": 3,
+      "asset": "assets/ipdps2026-vla-quantum-F2.png",
+      "sha256": "a393ce2ab645e2a79cfc6aede391aa6e4e2dadc2764709263836c84a4d007055",
+      "width": 1518,
+      "height": 456,
+      "crop_box_pdf_points": [
+        311,
+        48,
+        564,
+        124
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III：面板实际是Grace GCC14、Grace Clang19、A64FX GCC12，即两种处理器、三种编译配置，而非后面F6的Grace/Graviton/A64FX三平台。纵轴Time(s)；作者检查编译报告和反汇编确认出现SVE，运行时间之比约0.98–1.01，未观察到明显收益。柱子接近仅表明该条件下总时间相近，不能推断SVE指令未执行；图不报告误差条或重复次数。"
+    },
+    {
+      "id": "ipdps2026-vla-quantum-f6",
+      "source_id": "ipdps2026-vla-quantum",
+      "figure": "F6",
+      "physical_page": 8,
+      "asset": "assets/ipdps2026-vla-quantum-F6.png",
+      "sha256": "16ad50daaee3e9b5c1dd1b01bffed1020c0bae1123996fff066256bafb75b58a",
+      "width": 3102,
+      "height": 1404,
+      "crop_box_pdf_points": [
+        48,
+        48,
+        565,
+        282
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII：15面板按线路与宿主组织，Grace 32–36、Graviton 29–33、A64FX 27–31 qubits，容量上限不同。左轴runtime/ms为auto-vec与Qsim-SVE的实测时间；橙线右轴perf. gain是同一宿主同一工作负载的基线时间/优化时间，并非跨机器加速。各机全部核心；Grace除GHZ用4 gate fusion，其余平台与GHZ用3。面板左轴范围相差很大；qubit数增加一位状态向量长度加倍，绝对时间趋势与这一规模相关。平台内倍率有差异，Graviton的向量位宽为Grace两倍但其收益并不更高；不能隔离位宽作为唯一原因，也不能把F2非向量化基线套用到F6。"
     }
   ],
   "sources": {
@@ -5287,6 +5325,26 @@
       "sha256": "e8b5bd780665a9452a2879a1f801d59a135a326b0d07f165a505924f260fdee0",
       "license_evidence": "Exact https://arxiv.org/abs/2602.19084v1 links CC BY 4.0; F5–F7 are author-generated ucTrace communication data visualizations; figures, captions and §§III, IV-B–E inspected; no separate third-party attribution or restriction identified. F4 and F8 of the same exact CC BY 4.0 PDF are author-generated ucTrace data visualizations, with captions and §§IV-A, IV-F checked. No separate third-party attribution or restriction was identified in them.",
       "modifications": "Whole F5–F7 individually cropped at 432 dpi; multi-view diagrams, labels, insets, color coding, arrows retained, captions excluded, no redraw or recoloring. Whole F4/F8 individually cropped at 432 dpi; original panels, legends, labels, insets and filtering annotations retained, captions excluded, no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ipdps2026-vla-quantum": {
+      "title": "High-performance Vector-length Agnostic Quantum Circuit Simulations on ARM Processors",
+      "authors": [
+        "Ruimin Shi",
+        "Gabin Schieffer",
+        "Pei-Hung Lin",
+        "Maya Gokhale",
+        "Andreas Herten",
+        "Ivy Peng"
+      ],
+      "version": "arXiv:2602.09604v3, 12 March 2026, 14-page author preprint",
+      "doi": "10.48550/arXiv.2602.09604",
+      "url": "https://arxiv.org/pdf/2602.09604v3",
+      "bytes": 3469808,
+      "sha256": "7847557e313b7ad7873ccab6d9f2f3e0d7544317bfb476bff32e31e9c85b264e",
+      "license_evidence": "Exact arXiv v3 PDF SHA-256 matches prior nonexperimental license-evidence record; version page CC BY 4.0. F2 and F6 diagrams, captions and §§III/VII inspected, no separate attribution or restrictions.",
+      "modifications": "Whole original F2 and F6 cropped at 432 dpi; all panels, labels, axes and legends retained, main captions excluded. No redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

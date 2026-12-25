@@ -77,3 +77,22 @@
 **数据 → 画法：** 多指标多负载用分面并固定方案编码，图例标语义差异；归一化参照、绝对单位、缺失值与截断注释都保留。性能不能代替正确性证明。 对读 [F2/F3租约及分类机制](design-organization.md#bodega-lease-classification)。
 
 </details>
+
+<a id="vla-quantum-f2"></a>
+## 原图卡：自动向量化是否真的改善执行时间？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![VLA Quantum F2：Grace GCC14、Grace Clang19、A64FX GCC12的五种量子线路，两组运行时间柱。](../experimental/assets/ipdps2026-vla-quantum-F2.png)](../experimental/assets/ipdps2026-vla-quantum-F2.png)
+
+**F2，物理 p3，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f2) · [原文](https://arxiv.org/pdf/2602.09604v3#page=3)。
+
+**先看图：** 图注称三个ARM平台，三个面板真的对应三种不同处理器吗？两种柱都很接近，意味着已获得加速吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III：面板实际是Grace GCC14、Grace Clang19、A64FX GCC12，即两种处理器、三种编译配置，而非后面F6的Grace/Graviton/A64FX三平台。纵轴Time(s)；作者检查编译报告和反汇编确认出现SVE，运行时间之比约0.98–1.01，未观察到明显收益。柱子接近仅表明该条件下总时间相近，不能推断SVE指令未执行；图不报告误差条或重复次数。
+
+**数据 → 画法：** 组内按同一负载画绝对秒数的成对柱，面板标题写处理器与编译器，别把编译配置数等同硬件数。若要突出接近1的比值，可单列归一化图而不是改变绝对时间比例。 与[交错内存和向量寄存器](design-execution.md#vector-register-mapping)对读；这是执行模拟器的ARM宿主耗时，不是量子设备自身的门时延。
+
+</details>

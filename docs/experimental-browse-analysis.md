@@ -73,6 +73,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **自动向量化是否真的改善执行时间？**<br>[<img src="../experimental/assets/ipdps2026-vla-quantum-F2.png" alt="VLA Quantum F2：Grace GCC14、Grace Clang19、A64FX GCC12的五种量子线路，两组运行时间柱。" width="260">](../experimental/assets/ipdps2026-vla-quantum-F2.png)<br>[读法](experimental-cost-continued.md#vla-quantum-f2) · [署名](../experimental/README.md#vla-quantum-f2) | 组内按同一负载画绝对秒数的成对柱，面板标题写处理器与编译器，别把编译配置数等同硬件数。若要突出接近1的比值，可单列归一化图而不是改变绝对时间比例。 |
 | **多系统宏基准为什么必须在性能图里标注一致性语义？**<br>[<img src="../experimental/assets/osdi2026-bodega-F16.png" alt="Bodega F16：Uniform和Zipfian两组YCSB，归一化吞吐和绝对读写延迟，图例标一致性差异。" width="260">](../experimental/assets/osdi2026-bodega-F16.png)<br>[读法](experimental-cost-continued.md#bodega-f16) · [署名](../experimental/README.md#bodega-f16) | 多指标多负载用分面并固定方案编码，图例标语义差异；归一化参照、绝对单位、缺失值与截断注释都保留。性能不能代替正确性证明。 |
 | **20个子图的截断柱如何表达绝对延迟与相对倍数？**<br>[<img src="../experimental/assets/osdi2026-vtc-F9.png" alt="VTC F9：五种模型组件、两种GPU与两种batch组合的绝对毫秒和相对VTC延迟。" width="260">](../experimental/assets/osdi2026-vtc-F9.png)<br>[读法](experimental-cost-continued.md#vtc-f9) · [署名](../experimental/README.md#vtc-f9) | 同一批方法跨设备、负载、规模比较，优先小多图共用方法编码；绝对单位保留，若截断极值则明确阈值和真实倍数，别跨独立刻度比柱高。 |
 | **分析开销跨数量级时，如何比较两组不同纵轴？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F2.png" alt="Nugget F2：Arm/x86的NPB程序区间分析开销，两排分别为Nugget与LoopPoint。" width="260">](../experimental/assets/hpca-2026-nugget-F2.png)<br>[读法](experimental-cost-continued.md#nugget-f2) · [署名](../experimental/README.md#nugget-f2) | 差异数量级过大时分面画完整刻度并保留数值，标明相同工作负载、输入、线程与各自基线时间。 |

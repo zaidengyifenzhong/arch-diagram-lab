@@ -313,3 +313,22 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 规模与任务放置用二维分面，总览隐藏细节时明确图例和过滤内容，用相同标注放大NIC关键路径；单独注明不能控制的变量与日志统计。 对读 [F1通信软件层级](design-execution.md#uctrace-layer-paths)及[F2记录/归因](design-execution.md#uctrace-recording-flow)。
 
 </details>
+
+<a id="vla-quantum-f6"></a>
+## 原图卡：不同宿主与qubit规模的运行时间和组内加速比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![VLA Quantum F6：5种线路×3宿主，左轴运行毫秒、右轴性能增益，横轴qubit数。](../experimental/assets/ipdps2026-vla-quantum-F6.png)](../experimental/assets/ipdps2026-vla-quantum-F6.png)
+
+**F6，物理 p8，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f6) · [原文](https://arxiv.org/pdf/2602.09604v3#page=8)。
+
+**先看图：** 三排qubit数的范围是否相同？橙线的倍率是否是A64FX相对Grace的速度？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII：15面板按线路与宿主组织，Grace 32–36、Graviton 29–33、A64FX 27–31 qubits，容量上限不同。左轴runtime/ms为auto-vec与Qsim-SVE的实测时间；橙线右轴perf. gain是同一宿主同一工作负载的基线时间/优化时间，并非跨机器加速。各机全部核心；Grace除GHZ用4 gate fusion，其余平台与GHZ用3。面板左轴范围相差很大；qubit数增加一位状态向量长度加倍，绝对时间趋势与这一规模相关。平台内倍率有差异，Graviton的向量位宽为Grace两倍但其收益并不更高；不能隔离位宽作为唯一原因，也不能把F2非向量化基线套用到F6。
+
+**数据 → 画法：** 同一平台与同一规模的成对时间柱配组内倍率线，分面标清不同横轴范围及独立纵轴单位；跨平台系统比较要控制问题规模、核心/融合参数，保留绝对时间而不仅画speedup。 与[交错内存和向量寄存器](design-execution.md#vector-register-mapping)对读；这是执行模拟器的ARM宿主耗时，不是量子设备自身的门时延。
+
+</details>

@@ -223,6 +223,8 @@
 | NUMA对照图怎样显示实际通信端点变化，而非凭拓扑推断收益？ | 同一任务的优化诊断用相同布局、统一对象编号及必要的过滤条件，标注具体改变的端点/路径；再另给性能测量及适用条件，避免把示意拓扑当成真实通信记录。 | [ucTrace F7](experimental-validation.md#uctrace-f7) |
 | 自动协议的通信图怎样分解成按传输类型过滤的子图？ | 把总图与同一数据集上互斥类别的筛选视图用明确边界连起来；强制配置与过滤结果分区标明，保留对象编码和机器条件。 | [ucTrace F4](experimental-components-continued.md#uctrace-f4) |
 | 节点规模与计算任务放置变化时，怎样展示多视角的通信集中？ | 规模与任务放置用二维分面，总览隐藏细节时明确图例和过滤内容，用相同标注放大NIC关键路径；单独注明不能控制的变量与日志统计。 | [ucTrace F8](experimental-sensitivity-continued.md#uctrace-f8) |
+| 自动向量化是否真的改善执行时间？ | 组内按同一负载画绝对秒数的成对柱，面板标题写处理器与编译器，别把编译配置数等同硬件数。若要突出接近1的比值，可单列归一化图而不是改变绝对时间比例。 | [VLA-Quantum F2](experimental-cost-continued.md#vla-quantum-f2) |
+| 不同宿主与qubit规模的运行时间和组内加速比 | 同一平台与同一规模的成对时间柱配组内倍率线，分面标清不同横轴范围及独立纵轴单位；跨平台系统比较要控制问题规模、核心/融合参数，保留绝对时间而不仅画speedup。 | [VLA-Quantum F6](experimental-sensitivity-continued.md#vla-quantum-f6) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |
