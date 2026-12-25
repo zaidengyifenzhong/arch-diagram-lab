@@ -968,3 +968,22 @@ F8(a) 固定 E4W64 改 R，(b) 固定 R3W64 改 E，(c) 固定 R3E4 改 W4/8/16/
 **数据 → 画法：** 相同响应指标在不同物理参数下的单变量扫描可分面画线，每个面板标明固定参数和纵轴数量级；清楚区分相对减速与绝对延迟。 对读 [F9 收益矩阵与复现报告](experimental-cost.md#sdr-rdma-f9) · [F10 固定条件扫描](experimental-components.md#sdr-rdma-f10)。
 
 </details>
+
+<a id="dcra-f4"></a>
+## 原图卡：同一互连配置的吞吐、能效和成本效率怎么并排比较？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DCRA F4：Mesh、Torus、分层互连与2GHz配置的三排归一化分组柱。](../experimental/assets/arxiv-2023-dcra-F4.png)](../experimental/assets/arxiv-2023-dcra-F4.png)
+
+**F4，物理 p7，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#dcra-f4) · [原文](https://arxiv.org/pdf/2311.15443v1#page=7)。
+
+**先看图：** 为什么绿色柱在吞吐行略高，却在成本效率行更低？
+
+<details><summary>核对答案与选图建议</summary>
+
+三排共享32位2D Mesh基准，但分别为 TEPS、TEPS/W 和 TEPS/$，不能比较跨排柱高。固定64×64 tiles、16 chiplets、每tile 512KB SRAM；同色与纹理在各排编码相同配置。§V-A：分层Torus相对普通Torus的几何均值吞吐、能效提高9%、19%；相对Mesh32的成本效率为5.1×。2GHz相对分层Torus仅增加约3%吞吐，面积／封装I/O成本模型却增大；绿色柱并非全局最优。这是模型评估，非实测芯片。对读[目标互连层级 F2/F3](design-organization.md#dcra-hierarchical-torus-package)。
+
+**数据 → 画法：** 多目标、同一配置集适合共用图例的分面分组柱；明确归一化基准和资源条件，保留低于1的退化组，不用单一加速比代替成本或能效。
+
+</details>

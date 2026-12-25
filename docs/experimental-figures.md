@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **189 张实验原图（40 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **190 张实验原图（40 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -12,7 +12,7 @@
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2024-chiplet-gym-F11.png" alt="Chiplet-Gym F11：两种芯粒数上界下，SA与RL十次运行各自的最高目标值。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2025-sdr-rdma-F2.png" alt="SDR-RDMA F2：四种 UDP payload 大小下对数横轴的丢包率逐试验点图。" width="240">](experimental-browse.md#browse-sensitivity) |
 | [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2023-dcra-F9.png" alt="DCRA F9：上SRAM、下HBM两组逻辑／内存／网络能耗占比，五工作负载与R25/R26。" width="240">](experimental-browse.md#browse-components) |
-| [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/arxiv-2025-sdr-rdma-F3.png" alt="SDR-RDMA F3：400 Gbit/s 下消息大小、单程距离和丢失概率的 Mean Slowdown 折线。" width="240">](experimental-browse.md#browse-cost) |
+| [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/arxiv-2023-dcra-F4.png" alt="DCRA F4：Mesh、Torus、分层互连与2GHz配置的三排归一化分组柱。" width="240">](experimental-browse.md#browse-cost) |
 
 ## 完整选读
 
@@ -22,7 +22,7 @@
 - [预测、验证与工作量](experimental-validation.md)：25 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
-- [性能、成本与多指标](experimental-cost.md)：51 张完整原图。
+- [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -940,6 +940,9 @@
 
 <a id="sdr-rdma-f3"></a>
 [sdr-rdma-f3](experimental-cost.md#sdr-rdma-f3)
+
+<a id="dcra-f4"></a>
+[dcra-f4](experimental-cost.md#dcra-f4)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

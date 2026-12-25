@@ -3592,6 +3592,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F9 top SRAM, bottom HBM; logic/memory/network percentages per configuration total, individual groups approx 100%, Geo aggregate not guaranteed additive. SRAM 16x tiles; energy fractions not absolute. Model results no hardware power measurement."
+    },
+    {
+      "id": "arxiv-2023-dcra-f4",
+      "source_id": "arxiv-2023-dcra",
+      "figure": "F4",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2023-dcra-F4.png",
+      "sha256": "9adeee8a6ffb37081cecf6a796536b954d7192ca9f7e3fc5f2ddb3de9c7dbef9",
+      "width": 1530,
+      "height": 1692,
+      "crop_box_pdf_points": [
+        310,
+        50,
+        565,
+        332
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F4: 64x64 tiles, 16 chiplets, 512KB SRAM/tile; shared Mesh32 baseline for three separate relative metrics, R22/WK workloads; §V-A hierarchical Torus +9% TEPS and +19% TEPS/W versus regular Torus, 5.1x TEPS/$ versus Mesh32. 2GHz adds ~3% TEPS but cost model lowers efficiency; no measured hardware performance."
     }
   ],
   "sources": {
@@ -4411,8 +4430,8 @@
       "url": "https://arxiv.org/pdf/2311.15443v1",
       "bytes": 2103231,
       "sha256": "90dd2e5d472280cd47554280d62c780f8276d921ab5122c62e9840cb8721f690",
-      "license_evidence": "Exact https://arxiv.org/abs/2311.15443v1 explicitly links CC BY 4.0; first page, F8/F9, captions and §IV/§V-D inspected; no separate third-party figure attribution or restriction.",
-      "modifications": "Whole F8/F9 individually cropped at 432 dpi; axes, labels, colors, line patterns, legend retained; numbered main captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact https://arxiv.org/abs/2311.15443v1 explicitly links CC BY 4.0; first page, F4/F8/F9, captions and §IV/§V-A/§V-D inspected; no separate third-party figure attribution or restriction.",
+      "modifications": "Whole F4/F8/F9 individually cropped at 432 dpi; axes, labels, colors, line patterns, legend retained; numbered main captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

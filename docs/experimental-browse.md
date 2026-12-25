@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **189 张实验原图（40 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **190 张实验原图（40 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -194,6 +194,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **同一互连配置的吞吐、能效和成本效率怎么并排比较？**<br>[<img src="../experimental/assets/arxiv-2023-dcra-F4.png" alt="DCRA F4：Mesh、Torus、分层互连与2GHz配置的三排归一化分组柱。" width="260">](../experimental/assets/arxiv-2023-dcra-F4.png)<br>[读法](experimental-cost.md#dcra-f4) · [署名](../experimental/README.md#dcra-f4) | 同一配置的多目标指标分面，明确共用基准与不同分母，保留退化条件。 |
 | **三个条件扫描能否推出一个始终最优的传输策略？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F3.png" alt="SDR-RDMA F3：400 Gbit/s 下消息大小、单程距离和丢失概率的 Mean Slowdown 折线。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F3.png)<br>[读法](experimental-cost.md#sdr-rdma-f3) · [署名](../experimental/README.md#sdr-rdma-f3) | 相同响应指标在不同物理参数下的单变量扫描可分面画线，每个面板标明固定参数和纵轴数量级；清楚区分相对减速与绝对延迟。 |
 | **更强的保护策略是否意味着每个工作负载都更慢？**<br>[<img src="../experimental/assets/arxiv-2023-ras-cache-F8.png" alt="RaS F8：RaS+ 三组参数扫描，归一化执行时间及几何均值。" width="260">](../experimental/assets/arxiv-2023-ras-cache-F8.png)<br>[读法](experimental-cost.md#ras-cache-f8) · [署名](../experimental/README.md#ras-cache-f8) | 多策略比较先匹配固定硬件参数再看配对基线；保留低于1的例外、离群点与汇总统计，安全性用独立威胁模型和证据而非性能柱表达。 |
 | **缓存设计参数怎样在共同工作负载上逐个比较？**<br>[<img src="../experimental/assets/arxiv-2023-ras-cache-F7.png" alt="RaS F7：24 个 SPEC2006 benchmark 与 gmean，改变 issue rate、SHB entries、window size 的三组 RaS-Spec 执行时间柱。" width="260">](../experimental/assets/arxiv-2023-ras-cache-F7.png)<br>[读法](experimental-cost.md#ras-cache-f7) · [署名](../experimental/README.md#ras-cache-f7) | 多个参数做受控单变量扫描时，分面展示每个参数的固定条件与共同基线，统一工作负载顺序；明确几何均值、单位及指标方向，并保持同一配置颜色含义在各图中的解释。 |
