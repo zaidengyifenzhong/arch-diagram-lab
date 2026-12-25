@@ -324,3 +324,41 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 **数据 → 画法：** 理想上界对照图应给出被消除及仍保留的开销、工作负载和归一化基准；不要把部分理想化的模型说成全系统物理上界。 对读 [GRAINS F6 主机、SSD控制器与闪存die的边界](design-execution.md#grains-host-device)。
 
 </details>
+
+<a id="grains-f13"></a>
+## 原图卡：相同查询规模在不同存储系统中的相对加速能否横向直接相比？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GRAINS F13：SSD-G4/G5各三个查询规模、GMean与Fulgor、MetaGraph、GRN-Ext、GRN四种方案，相对加速柱。](../experimental/assets/isca-2026-grains-F13.png)](../experimental/assets/isca-2026-grains-F13.png)
+
+**F13，物理 p11，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f13) · [原文](https://arxiv.org/pdf/2606.26468v1#page=11)。
+
+**先看图：** SSD-G5图的GRN倍率小于SSD-G4，能说明G5系统绝对运行时间更长吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§12.1 F13比较相对于FG（Fulgor）的k-mer集合查询加速，QL/QM/QS分别为10M/1M/100K读段；同组基准随系统和工作量改变。G4和G5面板分别显示上限9/6，QS的超界值另标10.0/17.2、8.8/12.0。G5相对提升更小不等于G5本身更慢；需要同任务绝对秒数或吞吐量。§11将真实主机软件测量、逻辑综合及设备模拟组合用于GRN评估，不能称全机实测。GRN-Ext使用SSD外部硬件配合存储友好数据流，不等同纯软件基准。
+
+**数据 → 画法：** 同一组四方案用共享分母的分组柱；若不同平台各自归一化，注明分母随面板变化，并附绝对时间图解释相对倍率。 对读 [F6 主机与SSD内计算边界](design-execution.md#grains-host-device)。
+
+</details>
+
+<a id="grains-f14"></a>
+## 原图卡：价格等级与性能对照如何避免被误读为性价比曲线？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GRAINS F14：成本优化与性能优化系统的五种方案在QL/QM/QS与GMean上的加速柱。](../experimental/assets/isca-2026-grains-F14.png)](../experimental/assets/isca-2026-grains-F14.png)
+
+**F14，物理 p11，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f14) · [原文](https://arxiv.org/pdf/2606.26468v1#page=11)。
+
+**先看图：** 图例中$和$$$能不能当成具体价格来算每美元吞吐？为什么图有三个负载而正文提到代表性QM？
+
+<details><summary>核对答案与选图建议</summary>
+
+不能。§12.1描述$为64 GB主机DRAM+SSD-G4，$$$为1.5 TB DRAM+SSD-G5；$符号是配置等级而非金额，没有货币单位或成本明细。图中FG($)各组约为1，GRN($)与两种配置的FG/MG比较，QS的21.6超轴。正文说明代表性QM，但图中实际明确列QL/QM/QS及GMean，保留这一叙述范围差异，不把全图称为仅QM，也不更改图。两个平台配置同时改变，不能归因为DRAM容量单一因素。图提供性能对照，不是每美元性能测量。
+
+**数据 → 画法：** 用颜色区分方法、纹理或线型区分配置等级，图注列出同时改变的资源；若要证明性价比，另提供明确价格、计价日期和相同工作量下的性能/成本。 对读 [F6 主机与SSD内计算边界](design-execution.md#grains-host-device)。
+
+</details>

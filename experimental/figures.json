@@ -6556,6 +6556,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§11中IdealAccMem把主存查询开销理想化为零延迟、无限带宽和容量，但仍需要从存储把数据传输到主存，未理想化存储I/O。F18以该理想基准为1；F16的基线是FG，不能将两个图的speedup相减。§12.1报告SSD-G4/G5上的平均加速分别7.4×/4.3×；两个子图上限9/6，QS超界用17.0、11.6数字注记。此处是基于§11组件模型的对照，不是测到了真实的零延迟内存。"
+    },
+    {
+      "id": "isca-2026-grains-f13",
+      "source_id": "isca-2026-grains",
+      "figure": "F13",
+      "physical_page": 11,
+      "asset": "assets/isca-2026-grains-F13.png",
+      "sha256": "d9387a00bb3884f93a8ebdf33c42bbac285422869222a7328b2071d8bbe4348b",
+      "width": 1506,
+      "height": 408,
+      "crop_box_pdf_points": [
+        314,
+        304,
+        565,
+        372
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§12.1 F13比较相对于FG（Fulgor）的k-mer集合查询加速，QL/QM/QS分别为10M/1M/100K读段；同组基准随系统和工作量改变。G4和G5面板分别显示上限9/6，QS的超界值另标10.0/17.2、8.8/12.0。G5相对提升更小不等于G5本身更慢；需要同任务绝对秒数或吞吐量。§11将真实主机软件测量、逻辑综合及设备模拟组合用于GRN评估，不能称全机实测。GRN-Ext使用SSD外部硬件配合存储友好数据流，不等同纯软件基准。"
+    },
+    {
+      "id": "isca-2026-grains-f14",
+      "source_id": "isca-2026-grains",
+      "figure": "F14",
+      "physical_page": 11,
+      "asset": "assets/isca-2026-grains-F14.png",
+      "sha256": "6c3bd2885e2188f8da5593471bbde6de2eb65ac5fd03e59b69f8df8619b32a85",
+      "width": 1368,
+      "height": 264,
+      "crop_box_pdf_points": [
+        325,
+        658,
+        553,
+        702
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "不能。§12.1描述$为64 GB主机DRAM+SSD-G4，$$$为1.5 TB DRAM+SSD-G5；$符号是配置等级而非金额，没有货币单位或成本明细。图中FG($)各组约为1，GRN($)与两种配置的FG/MG比较，QS的21.6超轴。正文说明代表性QM，但图中实际明确列QL/QM/QS及GMean，保留这一叙述范围差异，不把全图称为仅QM，也不更改图。两个平台配置同时改变，不能归因为DRAM容量单一因素。图提供性能对照，不是每美元性能测量。"
+    },
+    {
+      "id": "isca-2026-grains-f17",
+      "source_id": "isca-2026-grains",
+      "figure": "F17",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-grains-F17.png",
+      "sha256": "b840a637481e37095813b28b213130ce8b00b0d62ef6fd87b1da61ac023843f9",
+      "width": 1506,
+      "height": 336,
+      "crop_box_pdf_points": [
+        314,
+        505,
+        565,
+        561
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "不能。§12.1说明图研究同一大图数据库跨SSD分区；基准的外部带宽与GRN的内部带宽均随SSD数量改变。QS中双SSD相对倍率虽下降，正文仍报14.2×/9.4×；作者解释内部带宽提高后主机查询准备在总时间中的相对权重上升。由于各组FG参考约为1，F17的1×/2×是配置内相对加速，不是同一绝对分母的扩展率；需要提供1、2 SSD各自绝对吞吐量及每SSD效率才能计算强扩展收益。§11仍为组件计时与模型组合，不是已制造的GRN SSD集群实测。"
     }
   ],
   "sources": {
@@ -7656,10 +7713,21 @@
       "url": "https://arxiv.org/pdf/2606.26468v1",
       "bytes": 1666402,
       "sha256": "58ca2a94883bee362ca04a52dd0e17eeb8cd975239d0f828b6ccd0476bb0df32",
-      "license_evidence": "Exact arXiv v1 abstract page explicitly links CC BY 4.0; PDF SHA-256 identical to earlier F6 license record. F4/F5 and captions, §3.1 reviewed; authors’ own storage I/O throughput comparisons, no separate figure credit or license exception observed. Same exact v1 CC BY 4.0 and existing PDF SHA-256; F15/F16/F18 artwork, captions and §§11–12.1 inspected, no third-party attribution or license exception observed for these plots.",
-      "modifications": "Whole F4/F5 cropped at 432 dpi, including axes, separate panels and legends, captions excluded. Whole F15/F16/F18 individually cropped at 432 dpi, physical p12, preserving all axes, labels, shared legend, panel-specific scales and off-axis numerical values; captions excluded.",
+      "license_evidence": "Exact arXiv v1 abstract page explicitly links CC BY 4.0; PDF SHA-256 identical to earlier F6 license record. F4/F5 and captions, §3.1 reviewed; authors’ own storage I/O throughput comparisons, no separate figure credit or license exception observed. Same exact v1 CC BY 4.0 and existing PDF SHA-256; F15/F16/F18 artwork, captions and §§11–12.1 inspected, no third-party attribution or license exception observed for these plots. Same exact v1 CC BY 4.0 and existing SHA; F13/F14/F17 artwork, captions, §§11–12.1 inspected; no figure-specific third-party attribution or restriction observed. Conference bibliographic metadata is separate from preprint source.",
+      "modifications": "Whole F4/F5 cropped at 432 dpi, including axes, separate panels and legends, captions excluded. Whole F15/F16/F18 individually cropped at 432 dpi, physical p12, preserving all axes, labels, shared legend, panel-specific scales and off-axis numerical values; captions excluded. Whole F13/F14/F17 cropped at 432 dpi, physical pp11/12, retaining group labels, numbers above axis limits, legends and panel-specific scales; captions excluded.",
       "provenance_type": "arxiv_pdf",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "conference_publication": {
+        "venue": "ISCA 2026",
+        "title": "GRAINS: Enabling High-Performance and Low-Cost Graph-Based Genome Analysis via Storage-Aware Algorithm-Architecture Co-Design",
+        "doi": "10.1109/ISCA66397.2026.00066",
+        "pages": "785–809",
+        "evidence_urls": [
+          "https://www.iscaconf.org/isca2026/program/",
+          "https://www.research-collection.ethz.ch/entities/publication/5422dba2-a0db-40d4-8ee4-7f20d55e78ee"
+        ],
+        "edition_boundary": "Publication identity verified; publisher PDF not compared, figure source remains arXiv v1."
+      }
     },
     "asplos-2025-tally": {
       "title": "Tally: Non-Intrusive Performance Isolation for Concurrent Deep Learning Workloads",

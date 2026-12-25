@@ -222,6 +222,9 @@
 | 流水线阶段计时和串行堆叠条如何避免重复加总？ | 给不同方法统一时间坐标与阶段图例，但区分串行段、可重叠段与端到端完成点；数值不齐全时不从图片反推出每段精确时间。 | [GRAINS F15](experimental-components-continued.md#grains-f15) |
 | 累积消融的最后一步能否单独代表一个优化的独立收益？ | 累计消融要标明每一列启用的机制，若缺少独立组合应明确说明；比较面板时共享刻度或显式标出单位和上界，超界值标注而不是裁掉。 | [GRAINS F16](experimental-components-continued.md#grains-f16) |
 | 理想基准究竟理想化了哪条路径？ | 理想上界对照图应给出被消除及仍保留的开销、工作负载和归一化基准；不要把部分理想化的模型说成全系统物理上界。 | [GRAINS F18](experimental-cost-continued.md#grains-f18) |
+| 相同查询规模在不同存储系统中的相对加速能否横向直接相比？ | 同一组四方案用共享分母的分组柱；若不同平台各自归一化，注明分母随面板变化，并附绝对时间图解释相对倍率。 | [GRAINS F13](experimental-cost-continued.md#grains-f13) |
+| 价格等级与性能对照如何避免被误读为性价比曲线？ | 用颜色区分方法、纹理或线型区分配置等级，图注列出同时改变的资源；若要证明性价比，另提供明确价格、计价日期和相同工作量下的性能/成本。 | [GRAINS F14](experimental-cost-continued.md#grains-f14) |
+| 增加SSD数量时相对收益降低，是否意味着系统不扩展？ | 对资源扩展同时给绝对吞吐或时间，以及归一化基准；两个面板和两种资源组用明确配置标签，不把相对基准收益曲线当扩展效率。 | [GRAINS F17](experimental-sensitivity-reliability.md#grains-f17) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

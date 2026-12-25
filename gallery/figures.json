@@ -10088,7 +10088,7 @@
       "specific_object": "基因图查询计算型SSD",
       "conditional_design_advice": "若贡献涉及跨设备分工，可用总览图明确系统边界、数据路径与工作分配；部件或流水图用于展开关键机制。这是本篇示例，不是必备图模板。",
       "this_paper_figure_sequence": "F6 计算型SSD系统总览与编号数据流",
-      "source_ambiguity_or_scope": "GRAINS · arXiv v1固定版本；不独立断言正式会议身份或出版商版本一致。本轮仅F6，其余图未在本轮审核范围。",
+      "source_ambiguity_or_scope": "GRAINS · ISCA 2026正式发表记录已核实（DOI 10.1109/ISCA66397.2026.00066；正式题名语序与预印本不同）；本站图号、物理页、署名和许可仍以arXiv v1为准，未核对出版商版逐图一致性。非实验轨当前仅收录F6。 正式题名：GRAINS: Enabling High-Performance and Low-Cost Graph-Based Genome Analysis via Storage-Aware Algorithm-Architecture Co-Design。",
       "source_examples": [
         {
           "figure_id": "F6",

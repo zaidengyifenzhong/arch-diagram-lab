@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 62 篇、345 张实验原图：其中固定样本论文 21 篇／144 张，样本外 41 篇／201 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 62 篇、348 张实验原图：其中固定样本论文 21 篇／147 张，样本外 41 篇／201 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -4497,3 +4497,42 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F18图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F18以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="grains-f13"></a>
+## GRAINS F13：相同查询规模在不同存储系统中的相对加速能否横向直接相比？
+
+[原文物理 p11](https://arxiv.org/pdf/2606.26468v1#page=11) · [读图与统计边界](../docs/experimental-cost-continued.md#grains-f13)
+
+![GRAINS F13：SSD-G4/G5各三个查询规模、GMean与Fulgor、MetaGraph、GRN-Ext、GRN四种方案，相对加速柱。](assets/isca-2026-grains-F13.png)
+
+署名：Nika Mansouri Ghiasi、Harun Mustafa、Talu Güloglu、Rakesh Nadig、Konstantina Koliogeorgi、Susana Rebolledo Ruiz、Marc Rautmann、Furkan Eris、Mohammad Sadrosadati、Jisung Park、Onur Mutlu。*GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis*。[arXiv DOI 10.48550/arXiv.2606.26468](https://doi.org/10.48550/arXiv.2606.26468)。固定样本论文独立实验轨；26页 [arXiv:2606.26468v1](https://arxiv.org/abs/2606.26468v1) PDF，不混用正式会议版图号及许可。源文件 1,666,402 字节，SHA-256 `58ca2a94883bee362ca04a52dd0e17eeb8cd975239d0f828b6ccd0476bb0df32`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F13图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F13以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="grains-f14"></a>
+## GRAINS F14：价格等级与性能对照如何避免被误读为性价比曲线？
+
+[原文物理 p11](https://arxiv.org/pdf/2606.26468v1#page=11) · [读图与统计边界](../docs/experimental-cost-continued.md#grains-f14)
+
+![GRAINS F14：成本优化与性能优化系统的五种方案在QL/QM/QS与GMean上的加速柱。](assets/isca-2026-grains-F14.png)
+
+署名：Nika Mansouri Ghiasi、Harun Mustafa、Talu Güloglu、Rakesh Nadig、Konstantina Koliogeorgi、Susana Rebolledo Ruiz、Marc Rautmann、Furkan Eris、Mohammad Sadrosadati、Jisung Park、Onur Mutlu。*GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis*。[arXiv DOI 10.48550/arXiv.2606.26468](https://doi.org/10.48550/arXiv.2606.26468)。固定样本论文独立实验轨；26页 [arXiv:2606.26468v1](https://arxiv.org/abs/2606.26468v1) PDF，不混用正式会议版图号及许可。源文件 1,666,402 字节，SHA-256 `58ca2a94883bee362ca04a52dd0e17eeb8cd975239d0f828b6ccd0476bb0df32`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F14图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F14以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="grains-f17"></a>
+## GRAINS F17：增加SSD数量时相对收益降低，是否意味着系统不扩展？
+
+[原文物理 p12](https://arxiv.org/pdf/2606.26468v1#page=12) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#grains-f17)
+
+![GRAINS F17：SSD-G4/G5下1×或2×SSD、三种查询规模和GM的相对加速对照。](assets/isca-2026-grains-F17.png)
+
+署名：Nika Mansouri Ghiasi、Harun Mustafa、Talu Güloglu、Rakesh Nadig、Konstantina Koliogeorgi、Susana Rebolledo Ruiz、Marc Rautmann、Furkan Eris、Mohammad Sadrosadati、Jisung Park、Onur Mutlu。*GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis*。[arXiv DOI 10.48550/arXiv.2606.26468](https://doi.org/10.48550/arXiv.2606.26468)。固定样本论文独立实验轨；26页 [arXiv:2606.26468v1](https://arxiv.org/abs/2606.26468v1) PDF，不混用正式会议版图号及许可。源文件 1,666,402 字节，SHA-256 `58ca2a94883bee362ca04a52dd0e17eeb8cd975239d0f828b6ccd0476bb0df32`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F17图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F17以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

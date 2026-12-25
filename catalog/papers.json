@@ -1628,7 +1628,7 @@
       ],
       "source_version": "arXiv:2606.26468v1, 25 June 2026; not asserted publisher-identical",
       "source_identity": "linked_source_not_asserted_publisher_identical",
-      "source_note": "GRAINS · arXiv v1固定版本；不独立断言正式会议身份或出版商版本一致。本轮仅F6，其余图未在本轮审核范围。",
+      "source_note": "GRAINS · ISCA 2026正式发表记录已核实（DOI 10.1109/ISCA66397.2026.00066；正式题名语序与预印本不同）；本站图号、物理页、署名和许可仍以arXiv v1为准，未核对出版商版逐图一致性。非实验轨当前仅收录F6。",
       "public_gallery": {
         "status": "selected_nonexperimental_figures_only",
         "figure_count": 1,
@@ -1639,6 +1639,17 @@
         "figure_licenses": [
           "CC BY 4.0"
         ]
+      },
+      "conference_publication": {
+        "venue": "ISCA 2026",
+        "title": "GRAINS: Enabling High-Performance and Low-Cost Graph-Based Genome Analysis via Storage-Aware Algorithm-Architecture Co-Design",
+        "doi": "10.1109/ISCA66397.2026.00066",
+        "pages": "785–809",
+        "evidence_urls": [
+          "https://www.iscaconf.org/isca2026/program/",
+          "https://www.research-collection.ethz.ch/entities/publication/5422dba2-a0db-40d4-8ee4-7f20d55e78ee"
+        ],
+        "edition_boundary": "Publication identity verified; publisher PDF not compared, figure source remains arXiv v1."
       }
     },
     {

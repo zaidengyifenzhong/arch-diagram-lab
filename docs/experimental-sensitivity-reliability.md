@@ -250,3 +250,22 @@
 **数据 → 画法：** 扫描单一离散参数用带采样位置的折线呈现趋势；不具自然顺序的互斥方案用横条对照，轴上标清百分点、百分比或归一化误差的来源，不当作堆叠。 回到[局部探测F2的原文读图指南](../catalog/README.md#reading-guide-dac-2026-sp2rint)，再看 [F11规模扫描](experimental-cost-continued.md#sp2rint-f11) 和 [F12逐层误差](experimental-sensitivity-reliability.md#sp2rint-f12)。
 
 </details>
+
+<a id="grains-f17"></a>
+## 原图卡：增加SSD数量时相对收益降低，是否意味着系统不扩展？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GRAINS F17：SSD-G4/G5下1×或2×SSD、三种查询规模和GM的相对加速对照。](../experimental/assets/isca-2026-grains-F17.png)](../experimental/assets/isca-2026-grains-F17.png)
+
+**F17，物理 p12，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f17) · [原文](https://arxiv.org/pdf/2606.26468v1#page=12)。
+
+**先看图：** 从1×SSD扩到2×SSD后QS的GRN相对倍率降低，可以断言两块SSD比一块更慢吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+不能。§12.1说明图研究同一大图数据库跨SSD分区；基准的外部带宽与GRN的内部带宽均随SSD数量改变。QS中双SSD相对倍率虽下降，正文仍报14.2×/9.4×；作者解释内部带宽提高后主机查询准备在总时间中的相对权重上升。由于各组FG参考约为1，F17的1×/2×是配置内相对加速，不是同一绝对分母的扩展率；需要提供1、2 SSD各自绝对吞吐量及每SSD效率才能计算强扩展收益。§11仍为组件计时与模型组合，不是已制造的GRN SSD集群实测。
+
+**数据 → 画法：** 对资源扩展同时给绝对吞吐或时间，以及归一化基准；两个面板和两种资源组用明确配置标签，不把相对基准收益曲线当扩展效率。 对读 [F6 主机与SSD内计算边界](design-execution.md#grains-host-device)。
+
+</details>
