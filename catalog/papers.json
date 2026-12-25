@@ -3,10 +3,10 @@
   "title": "体系结构与系统论文来源目录",
   "counts": {
     "papers": 100,
-    "papers_with_selected_figures": 39,
-    "selected_figures": 183,
-    "papers_without_public_figures": 61,
-    "original_figure_entries": 181,
+    "papers_with_selected_figures": 40,
+    "selected_figures": 185,
+    "papers_without_public_figures": 60,
+    "original_figure_entries": 183,
     "mechanism_subregions": 2
   },
   "scope": [
@@ -1979,13 +1979,18 @@
       ],
       "source_version": null,
       "source_identity": "linked_source_not_asserted_publisher_identical",
-      "source_note": "原文链接读图指南：本小节使用作者预印本 arXiv:2503.20481v1，题名为 Analyzing Modern NVIDIA GPU cores；目录保留正式 MICRO 论文的身份与题名。以下物理页只属于该预印本，不移用旧 UPC 存档页码，也不声称两版字节或图号一致。\n\n- [F1：Accel-Sim 基线（v1 PDF物理p2）](https://arxiv.org/pdf/2503.20481v1#page=2) → [F3：作者推断的 SM 设计（v1 PDF物理p5）](https://arxiv.org/pdf/2503.20481v1#page=5)：从共享 L1 继续追踪到每个子核心各自的 L0 指令缓存与 stream buffer，区分共享资源和子核心局部资源。F3 是作者提出的微架构解释，不把它当作厂商公开的完整内部设计。\n- 可直接打开作者原生图稿：[F1](https://arxiv.org/html/2503.20481v1/Rev_literature.png)、[F3](https://arxiv.org/html/2503.20481v1/Rev_ourCore.png)，并到 [§6](https://arxiv.org/html/2503.20481v1#S6) 对照模拟器实现。读图问题：请求经过哪些共享结构，哪些状态在各子核心分别维护？先沿资源归属作答，再用实现文字核对，不从方框大小推断容量或性能。\n\n本轮使用已核验的出处编写静态链接，未重新下载或开展新的视觉审核。原生图链接不等于本仓库已收录或已确认单图转载条件；不嵌入图片，不增加原图数量。\n\n来源链接用于定位；不据此声称与出版社版本字节、图号或排版一致。",
+      "source_note": "原文链接读图指南：本小节使用作者预印本 arXiv:2503.20481v1，题名为 Analyzing Modern NVIDIA GPU cores；目录保留正式 MICRO 论文的身份与题名。以下物理页只属于该预印本，不移用旧 UPC 存档页码，也不声称两版字节或图号一致。\n\n- [F1：Accel-Sim 基线（v1 PDF物理p2）](https://arxiv.org/pdf/2503.20481v1#page=2) → [F3：作者推断的 SM 设计（v1 PDF物理p5）](https://arxiv.org/pdf/2503.20481v1#page=5)：从共享 L1 继续追踪到每个子核心各自的 L0 指令缓存与 stream buffer，区分共享资源和子核心局部资源。F3 是作者提出的微架构解释，不把它当作厂商公开的完整内部设计。\n- 可直接打开作者原生图稿：[F1](https://arxiv.org/html/2503.20481v1/Rev_literature.png)、[F3](https://arxiv.org/html/2503.20481v1/Rev_ourCore.png)，并到 [§6](https://arxiv.org/html/2503.20481v1#S6) 对照模拟器实现。读图问题：请求经过哪些共享结构，哪些状态在各子核心分别维护？先沿资源归属作答，再用实现文字核对，不从方框大小推断容量或性能。\n\n本轮取得精确 arXiv v1 PDF（15页、833867字节），版本页明确CC BY 4.0。F2/F3（p5）已逐图核对并[收录原图](../gallery/papers/micro-2025-modern-gpu.md)；F1仍仅原文链接。新增2个固定样本非实验图示条目，不意味着全篇或正式会议版全部收录。\n\n来源链接用于定位；不据此声称与出版社版本字节、图号或排版一致。",
       "public_gallery": {
-        "status": "not_in_current_selection",
-        "figure_count": 0,
-        "figure_numbers": [],
-        "license_status": "not_asserted_for_unselected_figures",
-        "figure_licenses": []
+        "status": "selected_nonexperimental_figures_only",
+        "figure_count": 2,
+        "figure_numbers": [
+          2,
+          3
+        ],
+        "license_status": "see_selected_figure_licenses",
+        "figure_licenses": [
+          "CC BY 4.0"
+        ]
       }
     },
     {

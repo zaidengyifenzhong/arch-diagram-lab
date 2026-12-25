@@ -7351,6 +7351,50 @@
       "attribution": "Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 11 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "OpenRDMA F11：SACK ECN→识别拥塞EV→替换active/backup EV条目→选路与FTile。",
       "source_note": "§4.6：收到带ECN的SACK后识别受影响EV，移出活跃集合，引入备用EV并由probe机制管理原EV恢复；尚未确认的受影响包可通过替换路径重传。图只展开表更新与发送选择，FTile FIFO背压和GPU Credits另有限制，不是按每路径AIMD/CWND调整速率；EV2→EVx示例不证明任意备用路径都无拥塞，也不证明吞吐或切换时间。"
+    },
+    {
+      "id": "micro-2025-modern-gpu-F2-996b5277d2c2c818",
+      "asset": "assets/micro-2025-modern-gpu-F2-996b5277d2c2c818.png",
+      "paper_id": "micro-2025-modern-gpu",
+      "paper_short": "Modern GPU · MICRO 2025目录 · arXiv v1",
+      "paper_title": "Dissecting and Modeling the Architecture of Modern GPU Cores",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "指令编码中的依赖计数器及清除条件",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 2784,
+      "height": 312,
+      "source_url": "https://arxiv.org/pdf/2503.20481v1",
+      "source_page_url": "https://arxiv.org/pdf/2503.20481v1#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Rodrigo Huerta, Mojtaba Abaie Shoushtary, José-Lorenzo Cruz, Antonio González. Analyzing Modern NVIDIA GPU cores. arXiv:2503.20481v1, March 2025, 15-page author preprint titled Analyzing Modern NVIDIA GPU cores. DOI: https://doi.org/10.48550/arXiv.2503.20481. Source: https://arxiv.org/pdf/2503.20481v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Modern GPU F2：三个LD与一个IADD3的PC、依赖mask、读操作及写回清除字段。",
+      "source_note": "§4与图注：四条示例指令，IADD3（PC 0x80）对0x50/0x60有RAW依赖，SB3在相应load issue时递增、写回时递减；对0x60/0x70有WAR依赖，SB0在issue时递增、读取源操作数后释放。加法的mask要求SB0及SB3为零；并不依赖0x70使用的SB4。颜色表示编码字段含义，不是时间热度、物理布线或实测等待周期。"
+    },
+    {
+      "id": "micro-2025-modern-gpu-F3-e6a5144383da4169",
+      "asset": "assets/micro-2025-modern-gpu-F3-e6a5144383da4169.png",
+      "paper_id": "micro-2025-modern-gpu",
+      "paper_short": "Modern GPU · MICRO 2025目录 · arXiv v1",
+      "paper_title": "Dissecting and Modeling the Architecture of Modern GPU Cores",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "SM共享资源和子核心内部的局部执行路径",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1464,
+      "height": 1314,
+      "source_url": "https://arxiv.org/pdf/2503.20481v1",
+      "source_page_url": "https://arxiv.org/pdf/2503.20481v1#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Rodrigo Huerta, Mojtaba Abaie Shoushtary, José-Lorenzo Cruz, Antonio González. Analyzing Modern NVIDIA GPU cores. arXiv:2503.20481v1, March 2025, 15-page author preprint titled Analyzing Modern NVIDIA GPU cores. DOI: https://doi.org/10.48550/arXiv.2503.20481. Source: https://arxiv.org/pdf/2503.20481v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Modern GPU F3：一个展开sub-core、三个折叠sub-core、共享指令/数据存储及固定与可变延迟路径。",
+      "source_note": "§5：绿色外框是SM/Core，四个sub-core中只展开0号，L0 Icache/Stream Buffer、寄存器文件及局部执行结构在子核心内部；L1 Icache/Ccache以及shared memory unit由多个子核心经arbiter连接。Control由固定/可变延迟指令共用，固定延迟路径经Allocate和RF read，变量延迟路径进入局部内存队列等资源；正文明确对issue后流水线的模型不能吻合所有微基准，属于基于实测推断的作者模型，不是NVIDIA公开的RTL或芯片布局。框的尺寸不是容量，箭头数量不是执行周期。"
     }
   ],
   "paper_objects": [
@@ -7758,6 +7802,11 @@
       "paper_id": "arxiv-2023-obnocs",
       "object_group": "互连、网络接口与数据通路",
       "specific_object": "NoC拓扑保护与可编程互连结构（样本外）"
+    },
+    {
+      "paper_id": "micro-2025-modern-gpu",
+      "object_group": "CPU/GPU处理器与执行构件",
+      "specific_object": "现代NVIDIA GPU核心及其Accel-sim微架构模型"
     }
   ],
   "reading_guides": [
@@ -10894,7 +10943,31 @@
           "url": "https://arxiv.org/pdf/2307.05815v1#page=13"
         }
       ]
+    },
+    {
+      "paper_id": "micro-2025-modern-gpu",
+      "primary_object": "CPU/GPU处理器与执行构件",
+      "specific_object": "现代NVIDIA GPU核心及其Accel-sim微架构模型",
+      "conditional_design_advice": "先图3辨认目标硬件共享与局部资源，再用图2的编码示例解释软件控制的依赖处理；标明作者推断与模型边界。",
+      "this_paper_figure_sequence": "F1（p2，仅原文链接）Accel-Sim基线 → F2（p5）依赖计数器编码示例 → F3（p5）作者推断的SM微架构",
+      "source_ambiguity_or_scope": "arXiv:2503.20481v1, March 2025, 15-page author preprint titled Analyzing Modern NVIDIA GPU cores；仅收录F2/F3，不断言与正式MICRO版字节、页码相同，不将实验推断当作厂商公开设计。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2503.20481v1#page=5"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2503.20481v1#page=5"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录81篇论文的332个非实验图示条目（329个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs 共42篇／149条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录82篇论文的334个非实验图示条目（331个原图条目及3个机制子区域／非整图）。其中固定100篇样本为40篇／185条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs 共42篇／149条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

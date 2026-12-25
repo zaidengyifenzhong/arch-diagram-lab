@@ -8,11 +8,11 @@
 
 | 口径 | 篇数 |
 |---|---:|
-| 至少一个原图条目 A | 39 |
+| 至少一个原图条目 A | 40 |
 | 至少一个图号级专门导读 B | 64 |
-| 两者重叠 A∩B | 5 |
+| 两者重叠 A∩B | 6 |
 | 只有原图 | 34 |
-| 只有导读 | 59 |
+| 只有导读 | 58 |
 | 至少一种入口 A∪B | 98 |
 | 两者均无 | 2 |
 
@@ -40,14 +40,14 @@ OSDI＋ATC 的固定样本共 18 篇，其中 18 篇有专门导读、0 篇有�
 
 | 范围 | 论文数 | 图示条目数 |
 |---|---:|---:|
-| 非实验图库合计 | 81 | 332 |
-| 固定100篇样本内 | 39 | 183 |
+| 非实验图库合计 | 82 | 334 |
+| 固定100篇样本内 | 40 | 185 |
 | 样本外补充 | 42 | 149 |
 
 | 单条许可 | 条目数 |
 |---|---:|
 | CC BY 2.5 | 1 |
-| CC BY 4.0 | 315 |
+| CC BY 4.0 | 317 |
 | CC BY-NC-SA 4.0 | 6 |
 | CC0 1.0 | 10 |
 
@@ -57,7 +57,7 @@ OSDI＋ATC 的固定样本共 18 篇，其中 18 篇有专门导读、0 篇有�
 
 ## 最近一次入口扩充
 
-本批新增 Modern GPU 作者预印本 arXiv:2503.20481v1 的 F1/F3（物理p2/p5）及 Nugget arXiv:2509.02873v2 的 F1（官方HTML §3）静态入口。沿用已核验出处，未下载来源、未进行新的视觉审核，不上传或嵌入图片。既有版本、许可与素材暂缓审核状态保持不变。
+本批将 Modern GPU 作者预印本 arXiv:2503.20481v1 的 F2/F3（物理p5）升级为核验原图入口；F1仍只链接原文。Nugget的F2–F11仅计实验轨，F1仍为图号级链接；固定样本不变。
 
 该次入口扩充前：A=39、B=61、交集4、并集96、两者均无4。当前入口与图库数量见上述自动汇总；入口覆盖不表示全篇完成。
 
@@ -154,7 +154,7 @@ OSDI＋ATC 的固定样本共 18 篇，其中 18 篇有专门导读、0 篇有�
 | `micro-2025-leakyhammer` | [已发布](../gallery/papers/micro-2025-leakyhammer.md) | — |
 | `micro-2025-loopfrog` | [已发布](../gallery/papers/micro-2025-loopfrog.md) | — |
 | `micro-2025-lvm` | [已发布](../gallery/papers/micro-2025-lvm.md) | — |
-| `micro-2025-modern-gpu` | — | [图号级导读](../catalog/README.md#reading-guide-micro-2025-modern-gpu) |
+| `micro-2025-modern-gpu` | [已发布](../gallery/papers/micro-2025-modern-gpu.md) | [图号级导读](../catalog/README.md#reading-guide-micro-2025-modern-gpu) |
 | `micro-2025-netsparse` | [已发布](../gallery/papers/micro-2025-netsparse.md) | — |
 | `micro-2025-omnisim` | [已发布](../gallery/papers/micro-2025-omnisim.md) | [图号级导读](../catalog/README.md#reading-guide-micro-2025-omnisim) |
 | `micro-2025-quartz` | [已发布](../gallery/papers/micro-2025-quartz.md) | — |

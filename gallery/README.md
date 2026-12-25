@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**81篇 / 332个非实验图示条目（329个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**82篇 / 334个非实验图示条目（331个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -457,3 +457,8 @@ EDA工具与电路设计表示 · 面向芯粒AI加速器架构、封装和资�
 互连、网络接口与数据通路 · NoC拓扑保护与可编程互连结构（样本外） · 4张
 
 [![ObNoCs F1：五路由器树拓扑、红框标局部，右图展开可编程连接。](assets/arxiv-2023-obnocs-F1-4925e7fb9b2c9643.png)](papers/arxiv-2023-obnocs.md)
+
+## [Modern GPU · MICRO 2025目录 · arXiv v1](papers/micro-2025-modern-gpu.md)
+CPU/GPU处理器与执行构件 · 现代NVIDIA GPU核心及其Accel-sim微架构模型 · 2张
+
+[![Modern GPU F3：一个展开sub-core、三个折叠sub-core、共享指令/数据存储及固定与可变延迟路径。](assets/micro-2025-modern-gpu-F3-e6a5144383da4169.png)](papers/micro-2025-modern-gpu.md)

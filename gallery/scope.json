@@ -332,7 +332,9 @@
     "arxiv-2023-obnocs-F9-0a4a17b7de1dbc24",
     "arxiv-2026-openrdma-F9-b4a05b009c1c6e0d",
     "arxiv-2026-openrdma-F10-925023574867845f",
-    "arxiv-2026-openrdma-F11-9382d50e86617d7a"
+    "arxiv-2026-openrdma-F11-9382d50e86617d7a",
+    "micro-2025-modern-gpu-F2-996b5277d2c2c818",
+    "micro-2025-modern-gpu-F3-e6a5144383da4169"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -371,9 +373,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 81,
-    "entries": 332,
-    "original_figure_entries": 329,
+    "papers": 82,
+    "entries": 334,
+    "original_figure_entries": 331,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [

@@ -521,3 +521,42 @@ F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一
 </details>
 
 [返回硬件资源缩略图](design-browse.md#browse-structure)
+
+<a id="modern-gpu-shared-local"></a>
+## 93. Modern GPU：从目标微架构回到指令依赖示例
+
+同一篇论文先用F3认出目标硬件共有与局部边界，再回看F2中软件编码如何约束硬件发射。F1仅[原文链接](https://arxiv.org/pdf/2503.20481v1#page=2)。
+
+### F3 · SM共享资源和子核心内部的局部执行路径
+
+[![Modern GPU F3：一个展开sub-core、三个折叠sub-core、共享指令/数据存储及固定与可变延迟路径。](../gallery/assets/micro-2025-modern-gpu-F3-e6a5144383da4169.png)](../gallery/papers/micro-2025-modern-gpu.md#f3)
+
+*固定样本原图 · arXiv:2503.20481v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/micro-2025-modern-gpu.md#f3) · [原文页](https://arxiv.org/pdf/2503.20481v1#page=5)*
+
+**先看图：** 四个sub-core是否各拥有一套L1数据缓存？图里哪个区域属于共享，哪些储存结构位于展开的局部模块？
+
+<details><summary>答案与可复用画法</summary>
+
+§5：绿色外框是SM/Core，四个sub-core中只展开0号，L0 Icache/Stream Buffer、寄存器文件及局部执行结构在子核心内部；L1 Icache/Ccache以及shared memory unit由多个子核心经arbiter连接。Control由固定/可变延迟指令共用，固定延迟路径经Allocate和RF read，变量延迟路径进入局部内存队列等资源；正文明确对issue后流水线的模型不能吻合所有微基准，属于基于实测推断的作者模型，不是NVIDIA公开的RTL或芯片布局。框的尺寸不是容量，箭头数量不是执行周期。
+
+**画法：** 硬件概览以清楚的包含关系划分局部/共享资源，展开一个重复模块而保留其余实例的连接；局部路径只画可从证据支持的抽象，注明建模假设。
+
+</details>
+
+### F2 · 指令编码中的依赖计数器及清除条件
+
+[![Modern GPU F2：三个LD与一个IADD3的PC、依赖mask、读操作及写回清除字段。](../gallery/assets/micro-2025-modern-gpu-F2-996b5277d2c2c818.png)](../gallery/papers/micro-2025-modern-gpu.md#f2)
+
+*固定样本原图 · arXiv:2503.20481v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/micro-2025-modern-gpu.md#f2) · [原文页](https://arxiv.org/pdf/2503.20481v1#page=5)*
+
+**先看图：** 最后一条加法是否一定要等三个load全部写回？依赖mask在区分哪两种释放事件？
+
+<details><summary>答案与可复用画法</summary>
+
+§4与图注：四条示例指令，IADD3（PC 0x80）对0x50/0x60有RAW依赖，SB3在相应load issue时递增、写回时递减；对0x60/0x70有WAR依赖，SB0在issue时递增、读取源操作数后释放。加法的mask要求SB0及SB3为零；并不依赖0x70使用的SB4。颜色表示编码字段含义，不是时间热度、物理布线或实测等待周期。
+
+**画法：** 位域示意保留PC索引、字段图例和具体依赖例子；用单独的微架构图解释字段到执行条件的联系，而不是把编码格当作流水线级。
+
+</details>
+
+[返回硬件资源缩略图](design-browse.md#browse-structure) · [返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)
