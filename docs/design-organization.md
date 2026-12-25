@@ -408,6 +408,55 @@ F9 画出块重叠后，F10 用同名事务、对象和泳道保留最小逆序�
 
 </details>
 
+
+### F9 · CPU与NIC间异步重传决策和报告边界
+
+[![OpenRDMA F9：NIC状态报告→CPU重传决策→NIC重传请求及Tx Data Fetch。](../gallery/assets/arxiv-2026-openrdma-F9-b4a05b009c1c6e0d.png)](../gallery/papers/arxiv-2026-openrdma.md#f9)
+
+*样本外原图 · arXiv:2611.07559v1，物理 p26 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-openrdma.md#f9) · [原文页](https://arxiv.org/pdf/2611.07559v1#page=26)*
+
+**先看图：** F8的计时器和重传决策在F9移动到哪里？NIC中的同名队列还具有原先完整职责吗？
+
+<details><summary>答案与可复用画法</summary>
+
+§4.5：F8是纯硬件闭环，F9把发送端丢失判定、重传请求生成和计时器管理迁到CPU，NIC仍维护WQE Record、SQ Scoreboard、接收快速路径，执行CPU提出的重传。图中NIC仍有SACK retransmission management queue；p26称不再维持原队列，p27工程取舍明确只保留精简反馈解析及信息提取队列，而非完整硬件重传管理。报告和请求跨PCIe，不表示payload经CPU复制；正常发送与重传决策解耦是设计目标，非实测无阻塞，也不意味着恢复无延迟。
+
+**画法：** 对照两种实现时保留相同的NIC、CPU边界，分别标状态、决策位置和跨边界消息；与数据载荷路径分开。
+
+</details>
+
+### F10 · 多路径拥塞信号的系统端点和反馈路径
+
+[![OpenRDMA F10：发送GPU/NIC、多条EV路径、接收解析与携带ECN的SACK反馈。](../gallery/assets/arxiv-2026-openrdma-F10-925023574867845f.png)](../gallery/papers/arxiv-2026-openrdma.md#f10)
+
+*样本外原图 · arXiv:2611.07559v1，物理 p28 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-openrdma.md#f10) · [原文页](https://arxiv.org/pdf/2611.07559v1#page=28)*
+
+**先看图：** 红色ECN是链路带宽值还是拥塞信号？下行回箭头能否说明一定沿原路径返回？
+
+<details><summary>答案与可复用画法</summary>
+
+§4.6：图示某条EV路径拥塞、包携ECN标记，接收Packet-Parser提取并经SACK中的EV相关字段返回发送端。EV0/1/n是候选路径标识；省略号不说明物理链路总数，也不意味着反馈沿原数据路径返回或所有路径无共享瓶颈。红色为拥塞信号标示，不是实测利用率热图。
+
+**画法：** 总览图只画端点、候选路径及反馈信息，局部调度策略让下一张图说明；颜色强调事件而非不存在的数值。
+
+</details>
+
+### F11 · 拥塞标识驱动活跃与备用路径集合的状态更新
+
+[![OpenRDMA F11：SACK ECN→识别拥塞EV→替换active/backup EV条目→选路与FTile。](../gallery/assets/arxiv-2026-openrdma-F11-9382d50e86617d7a.png)](../gallery/papers/arxiv-2026-openrdma.md#f11)
+
+*样本外原图 · arXiv:2611.07559v1，物理 p28 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-openrdma.md#f11) · [原文页](https://arxiv.org/pdf/2611.07559v1#page=28)*
+
+**先看图：** F11中红色EV2和绿色EVx是带宽高低，还是被替换的状态？
+
+<details><summary>答案与可复用画法</summary>
+
+§4.6：收到带ECN的SACK后识别受影响EV，移出活跃集合，引入备用EV并由probe机制管理原EV恢复；尚未确认的受影响包可通过替换路径重传。图只展开表更新与发送选择，FTile FIFO背压和GPU Credits另有限制，不是按每路径AIMD/CWND调整速率；EV2→EVx示例不证明任意备用路径都无拥塞，也不证明吞吐或切换时间。
+
+**画法：** 对状态更新画明确集合、旧项与新项及触发条件，输出接物理通道；用F10标系统触发位置，而非往总图堆入每条条件。
+
+</details>
+
 [返回协议表示缩略图](design-browse-runtime.md#browse-state-cards) · [返回流水线缩略图](design-browse.md#browse-flow) · [F1/F2系统边界](design-systems.md#openrdma-gpu-nic)
 
 <a id="obnocs-topology-switch"></a>

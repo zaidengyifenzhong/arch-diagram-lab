@@ -6,7 +6,7 @@
 
 [固定 PDF](https://arxiv.org/pdf/2611.07559v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2611.07559v1) · [DOI](https://doi.org/10.48550/arXiv.2611.07559)。PDF 1,092,484 字节，SHA-256 `60fa9285cdd2022d91544a0450caa6e8a28a504aa120e742bf2a8fd08f70e604`；PDF 不随库发布。
 
-[图号导航：F1 控制路径](#f1) · [F2 系统架构](#f2) · [F3 完成通知](#f3) · [F4 信用归还](#f4) · [F5 报文封装](#f5) · [F6 发送选路](#f6) · [F8 可靠性反馈](#f8)
+[图号导航：F1 控制路径](#f1) · [F2 系统架构](#f2) · [F3 完成通知](#f3) · [F4 信用归还](#f4) · [F5 报文封装](#f5) · [F6 发送选路](#f6) · [F8 可靠性反馈](#f8) · [F9 CPU与NIC间异步重传决策和报告边界](#f9) · [F10 多路径拥塞信号的系统端点和反馈路径](#f10) · [F11 拥塞标识驱动活跃与备用路径集合的状态更新](#f11)
 
 ## F1
 
@@ -107,3 +107,45 @@
 署名：Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[111, 67, 484, 296]` PDF点；432 dpi；2238×1374；PNG SHA-256 `673c820ff30ac338a16a72dde03ca2537d43c983a118c6afb52bbb8a06231c12`。
+
+## F9
+
+**非实验图 · CPU与NIC间异步重传决策和报告边界**
+
+![OpenRDMA F9：NIC状态报告→CPU重传决策→NIC重传请求及Tx Data Fetch。](../assets/arxiv-2026-openrdma-F9-b4a05b009c1c6e0d.png)
+
+[原文物理 p26](https://arxiv.org/pdf/2611.07559v1#page=26) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-organization.md#openrdma-path-endpoint)
+
+§4.5：F8是纯硬件闭环，F9把发送端丢失判定、重传请求生成和计时器管理迁到CPU，NIC仍维护WQE Record、SQ Scoreboard、接收快速路径，执行CPU提出的重传。图中NIC仍有SACK retransmission management queue；p26称不再维持原队列，p27工程取舍明确只保留精简反馈解析及信息提取队列，而非完整硬件重传管理。报告和请求跨PCIe，不表示payload经CPU复制；正常发送与重传决策解耦是设计目标，非实测无阻塞，也不意味着恢复无延迟。
+
+署名：Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 9 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[88, 250, 507, 604]` PDF点；432 dpi；2514×2124；PNG SHA-256 `b4a05b009c1c6e0df9e2e06f7ef30529371258a8e423556b1f673a0af3b188eb`。
+
+## F10
+
+**非实验图 · 多路径拥塞信号的系统端点和反馈路径**
+
+![OpenRDMA F10：发送GPU/NIC、多条EV路径、接收解析与携带ECN的SACK反馈。](../assets/arxiv-2026-openrdma-F10-925023574867845f.png)
+
+[原文物理 p28](https://arxiv.org/pdf/2611.07559v1#page=28) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-organization.md#openrdma-path-endpoint)
+
+§4.6：图示某条EV路径拥塞、包携ECN标记，接收Packet-Parser提取并经SACK中的EV相关字段返回发送端。EV0/1/n是候选路径标识；省略号不说明物理链路总数，也不意味着反馈沿原数据路径返回或所有路径无共享瓶颈。红色为拥塞信号标示，不是实测利用率热图。
+
+署名：Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 10 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[77, 103, 518, 201]` PDF点；432 dpi；2646×588；PNG SHA-256 `925023574867845f394f449b513eb065e80dba1f3031de596dcaad00a7ae317b`。
+
+## F11
+
+**非实验图 · 拥塞标识驱动活跃与备用路径集合的状态更新**
+
+![OpenRDMA F11：SACK ECN→识别拥塞EV→替换active/backup EV条目→选路与FTile。](../assets/arxiv-2026-openrdma-F11-9382d50e86617d7a.png)
+
+[原文物理 p28](https://arxiv.org/pdf/2611.07559v1#page=28) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-organization.md#openrdma-path-endpoint)
+
+§4.6：收到带ECN的SACK后识别受影响EV，移出活跃集合，引入备用EV并由probe机制管理原EV恢复；尚未确认的受影响包可通过替换路径重传。图只展开表更新与发送选择，FTile FIFO背压和GPU Credits另有限制，不是按每路径AIMD/CWND调整速率；EV2→EVx示例不证明任意备用路径都无拥塞，也不证明吞吐或切换时间。
+
+署名：Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 11 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[76, 248, 518, 364]` PDF点；432 dpi；2652×696；PNG SHA-256 `9382d50e86617d7a3d73c3fe98eda3e54aeb0362e3c55c36c082d508a8afc309`。
