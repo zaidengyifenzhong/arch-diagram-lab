@@ -301,5 +301,6 @@
   "kis-s-control-loop": "docs/design-specialized.md#kis-s-control-loop",
   "hbf-eventlab-interleave": "docs/design-specialized.md#hbf-eventlab-interleave",
   "sdr-rdma-completion-reliability": "docs/design-specialized.md#sdr-rdma-completion-reliability",
-  "ras-cache-fill-boundary": "docs/design-specialized.md#ras-cache-fill-boundary"
+  "ras-cache-fill-boundary": "docs/design-specialized.md#ras-cache-fill-boundary",
+  "hi-carbon-package-boundary": "docs/design-specialized.md#hi-carbon-package-boundary"
 }

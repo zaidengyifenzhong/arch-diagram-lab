@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 86 个案例、211 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 87 个案例、213 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -48,6 +48,8 @@
 
 | 原图 | 原图 |
 |---|---|
+| **主动与被动中介层的路由器位置对比**<br>[<img src="../gallery/assets/arxiv-2023-hi-carbon-F4-99a220567a5ee2ea.png" alt="HI carbon F4：active interposer 路由在中介层，passive interposer 路由在芯粒内。" width="240">](../gallery/papers/arxiv-2023-hi-carbon.md#f4)<br>[F4 · p5 · 署名与许可](../gallery/papers/arxiv-2023-hi-carbon.md#f4) · [读法](design-specialized.md#hi-carbon-package-boundary) | 结构只改变关键模块位置时，可并排保留 Core/NIC 与芯粒边界，突出 router 从芯粒内移到底层的差异；将工艺、面积、良率与成本作为另图或表的证据。 |
+| **四类芯粒封装结构的横截面对照**<br>[<img src="../gallery/assets/arxiv-2023-hi-carbon-F2-7b0d959b8f4e85d6.png" alt="HI carbon F2：RDL Fan-out、局部 silicon bridge、2.5D interposer 与堆叠3D结构。" width="240">](../gallery/papers/arxiv-2023-hi-carbon.md#f2)<br>[F2 · p2 · 署名与许可](../gallery/papers/arxiv-2023-hi-carbon.md#f2) · [读法](design-specialized.md#hi-carbon-package-boundary) | 并排横截面应统一构件配色与标签，并画出封装层和板级边界；只表示相对位置、连接方式，不用示意图大小推断面积或成本。 |
 | **需求取数、缓存填充与 NoFill 状态分离**<br>[<img src="../gallery/assets/arxiv-2023-ras-cache-F2-0a6c81e91c5f0e8c.png" alt="RaS F2：乱序执行、ROB、L1D、L2、Safe History Buffer 与 NoFill 传播路径。" width="240">](../gallery/papers/arxiv-2023-ras-cache.md#f2)<br>[F2 · p5 · 署名与许可](../gallery/papers/arxiv-2023-ras-cache.md#f2) · [读法](design-specialized.md#ras-cache-fill-boundary) | 从图上分开传统结构与新增字段；把数据返回、缓存安装、通知与请求记录画成不同路径，不让同一个箭头兼任数据流和状态更新。 |
 | **接收 NIC 的每 QP Flag 队列与 GPU 可见完成边界**<br>[<img src="../gallery/assets/arxiv-2026-openrdma-F3-44847e64e85d61f4.png" alt="OpenRDMA F3：RQ Bitmap、DMA placement、每 QP ordered FIFO、GPU HBM payload 与 flag、SM polling。" width="240">](../gallery/papers/arxiv-2026-openrdma.md#f3)<br>[F3 · p16 · 署名与许可](../gallery/papers/arxiv-2026-openrdma.md#f3) · [读法](design-specialized.md#openrdma-flag-credit) | 画控制状态与数据落点并列，队列以 QP 分区；用判断框标明通知资格，区别 DMA placement、flag 发起/完成、SM 观察，不拿队列格数当容量。 |
 | **GPU/CPU 软件层、NIC 多路径引擎与四通道网络传输层**<br>[<img src="../gallery/assets/arxiv-2026-openrdma-F2-0cf3239e69acc966.png" alt="OpenRDMA F2：上 GPU HBM/kernel 和 CPU，中 TX、重传、RX，底部四个 FTile Channel。" width="240">](../gallery/papers/arxiv-2026-openrdma.md#f2)<br>[F2 · p10 · 署名与许可](../gallery/papers/arxiv-2026-openrdma.md#f2) · [读法](design-systems.md#openrdma-gpu-nic) | 分层列组件、分区画 TX/RX 与重传反馈，图例区分普通硬件、软件协同、可替换逻辑；明确 flag 是完成条件。 |

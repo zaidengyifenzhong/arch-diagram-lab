@@ -6911,6 +6911,50 @@
       "attribution": "Guangyuan Hu and Ruby B. Lee. Random and Safe Cache Architecture to Defeat Cache Timing Attacks. Version: arXiv:2309.16172v1, 28 September 2023, 14-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2309.16172. Source: https://arxiv.org/pdf/2309.16172v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; original blocks, fields, labels, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "RaS F3：SHB 插入、有效位/地址条目、选中地址与窗口内 cache set 选择。",
       "source_note": "§IV-A：F3 是 F2 中 SHB 的局部展开，不是另一个物理 cache。V/Addr0–Addr3 为有效位与地址示例，FIFO-like 插入、SHB entry 选择、窗口内 cache set 选择最终产生 SHBfetch 与 SHBnotify。F3 不画真实访问次序或每周期分布，也不意味着所有实现必有4条记录；表II RaS-Spec 默认1条、RaS+默认4条，F7/F8扫更多配置。正文定义窗口为包含所选地址的 W-line 对齐区间；示意的选择箭头不能给出所选条目的实际概率分布、硬件开销或安全证明。"
+    },
+    {
+      "id": "arxiv-2023-hi-carbon-F2-7b0d959b8f4e85d6",
+      "asset": "assets/arxiv-2023-hi-carbon-F2-7b0d959b8f4e85d6.png",
+      "paper_id": "arxiv-2023-hi-carbon",
+      "paper_short": "HI carbon · arXiv v1 · 样本外补充",
+      "paper_title": "Towards Sustainable Computing: Assessing the Carbon Footprint of Heterogeneous Systems",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "四类芯粒封装结构的横截面对照",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 1356,
+      "height": 930,
+      "source_url": "https://arxiv.org/pdf/2306.09434v1",
+      "source_page_url": "https://arxiv.org/pdf/2306.09434v1#page=2",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Vidya A. Chhabria, Chetan Choppali Sudarshan, Sarma Vrudhula, Sachin S. Sapatnekar. Towards Sustainable Computing: Assessing the Carbon Footprint of Heterogeneous Systems. Version: arXiv:2306.09434v1, 15 June 2023, 9-page preprint; title and version as published on arXiv v1. DOI: https://doi.org/10.48550/arXiv.2306.09434. Source: https://arxiv.org/pdf/2306.09434v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "HI carbon F2：RDL Fan-out、局部 silicon bridge、2.5D interposer 与堆叠3D结构。",
+      "source_note": "§II-A：F2 四个面板使用绿色芯粒和 PCB、灰/黄封装及互连等重复视觉编码。左上 (a) RDL Fan-out 用再布线层 M1–M3 表示连接；(b) 局部 silicon bridge 置于封装基板区域；(c) 2.5D 将 chiplet 放在含 TSV 的 active/passive interposer 上；(d) 芯粒垂直堆叠并带 microbumps。图注举 EMIB、LSI 为技术例子，图为结构示意而非某产品的精确剖面。四种物理剖面不等同实验的四类封装成本标签：F7 把 (c) 的 active/passive 分列，未单列 (d) 3D 堆叠成本。材料厚度、互连数量与比例未给定；不能按框宽、颜色面积或 bump 数计算碳排。"
+    },
+    {
+      "id": "arxiv-2023-hi-carbon-F4-99a220567a5ee2ea",
+      "asset": "assets/arxiv-2023-hi-carbon-F4-99a220567a5ee2ea.png",
+      "paper_id": "arxiv-2023-hi-carbon",
+      "paper_short": "HI carbon · arXiv v1 · 样本外补充",
+      "paper_title": "Towards Sustainable Computing: Assessing the Carbon Footprint of Heterogeneous Systems",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "主动与被动中介层的路由器位置对比",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1530,
+      "height": 648,
+      "source_url": "https://arxiv.org/pdf/2306.09434v1",
+      "source_page_url": "https://arxiv.org/pdf/2306.09434v1#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Vidya A. Chhabria, Chetan Choppali Sudarshan, Sarma Vrudhula, Sachin S. Sapatnekar. Towards Sustainable Computing: Assessing the Carbon Footprint of Heterogeneous Systems. Version: arXiv:2306.09434v1, 15 June 2023, 9-page preprint; title and version as published on arXiv v1. DOI: https://doi.org/10.48550/arXiv.2306.09434. Source: https://arxiv.org/pdf/2306.09434v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "HI carbon F4：active interposer 路由在中介层，passive interposer 路由在芯粒内。",
+      "source_note": "§III-B(2)：左图 Core/NIC 在 chiplet 内、Router 在 active interposer；右图 Core/NIC/Router 均处于 chiplet 内，被动中介层提供互连。右侧两块芯粒原文均标 Chiplet 1，保留原标签，不据此推断芯粒相同或对称。正文说明 active router 可减小芯粒面积并影响良率，而 passive router 在芯粒工艺、面积/良率计算路径不同；F7 的特定情景采用65 nm interposer 与7 nm chiplet，因此不是仅迁移同一个等面积 router 的控制变量对照。图中连线与框内部数量是概念结构；没有实际面积、速度、端口带宽、碳排数值。"
     }
   ],
   "paper_objects": [
@@ -7298,6 +7342,11 @@
       "paper_id": "arxiv-2023-ras-cache",
       "object_group": "缓存、地址转换与DRAM系统",
       "specific_object": "乱序处理器的需求取数与缓存填充解耦、安全地址历史缓冲（样本外）"
+    },
+    {
+      "paper_id": "arxiv-2023-hi-carbon",
+      "object_group": "EDA工具与电路设计表示",
+      "specific_object": "异构芯粒封装与路由位置的隐含碳成本建模（样本外）"
     }
   ],
   "reading_guides": [
@@ -10254,7 +10303,31 @@
           "url": "https://arxiv.org/pdf/2309.16172v1#page=6"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2023-hi-carbon",
+      "primary_object": "EDA工具与电路设计表示",
+      "specific_object": "异构芯粒封装与路由位置的隐含碳成本建模（样本外）",
+      "conditional_design_advice": "封装剖面与路由器位置分图描述，把物理结构边界与碳模型分项对应；不把图中面积或互连长度当作数值。",
+      "this_paper_figure_sequence": "F2（p2）封装横截面 → F4（p5）主动／被动中介层的路由位置 → F6/F7（p8）制造、封装及路由碳排模型（实验轨）",
+      "source_ambiguity_or_scope": "arXiv:2306.09434v1，2023-06-15，9页预印本；保留原始标题，不宣称后续正式版；F1有独立来源引用，未收录。F2的3D子图不对应F7四类模型之一。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            2
+          ],
+          "url": "https://arxiv.org/pdf/2306.09434v1#page=2"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2306.09434v1#page=5"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录77篇论文的312个非实验图示条目（309个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS 共38篇／129条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录78篇论文的314个非实验图示条目（311个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon 共39篇／131条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

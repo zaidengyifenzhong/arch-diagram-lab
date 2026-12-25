@@ -819,3 +819,39 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 </details>
 
 [返回硬件资源缩略图](design-browse.md#browse-structure)
+
+
+<a id="hi-carbon-package-boundary"></a>
+## 87. HI carbon：从封装横截面到路由位置，如何指向成本模型？
+
+**先看图：** F2 四个物理剖面与 F7 四个封装类别一一对应吗？F4 中 router 在哪一层？
+
+### F2 · 四类芯粒封装结构的横截面对照
+
+[![HI carbon F2：RDL Fan-out、局部 silicon bridge、2.5D interposer 与堆叠3D结构。](../gallery/assets/arxiv-2023-hi-carbon-F2-7b0d959b8f4e85d6.png)](../gallery/papers/arxiv-2023-hi-carbon.md#f2)
+
+*样本外原图 · arXiv:2306.09434v1，物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2023-hi-carbon.md#f2) · [原文页](https://arxiv.org/pdf/2306.09434v1#page=2)*
+
+<details><summary>答案与可复用画法</summary>
+
+§II-A：F2 四个面板使用绿色芯粒和 PCB、灰/黄封装及互连等重复视觉编码。左上 (a) RDL Fan-out 用再布线层 M1–M3 表示连接；(b) 局部 silicon bridge 置于封装基板区域；(c) 2.5D 将 chiplet 放在含 TSV 的 active/passive interposer 上；(d) 芯粒垂直堆叠并带 microbumps。图注举 EMIB、LSI 为技术例子，图为结构示意而非某产品的精确剖面。四种物理剖面不等同实验的四类封装成本标签：F7 把 (c) 的 active/passive 分列，未单列 (d) 3D 堆叠成本。材料厚度、互连数量与比例未给定；不能按框宽、颜色面积或 bump 数计算碳排。
+
+**画法：** 并排横截面应统一构件配色与标签，并画出封装层和板级边界；只表示相对位置、连接方式，不用示意图大小推断面积或成本。 对读 [F6 制造与封装](experimental-components.md#hi-carbon-f6) 与 [F7 封装与路由](experimental-components.md#hi-carbon-f7)。
+
+</details>
+
+### F4 · 主动与被动中介层的路由器位置对比
+
+[![HI carbon F4：active interposer 路由在中介层，passive interposer 路由在芯粒内。](../gallery/assets/arxiv-2023-hi-carbon-F4-99a220567a5ee2ea.png)](../gallery/papers/arxiv-2023-hi-carbon.md#f4)
+
+*样本外原图 · arXiv:2306.09434v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2023-hi-carbon.md#f4) · [原文页](https://arxiv.org/pdf/2306.09434v1#page=5)*
+
+<details><summary>答案与可复用画法</summary>
+
+§III-B(2)：左图 Core/NIC 在 chiplet 内、Router 在 active interposer；右图 Core/NIC/Router 均处于 chiplet 内，被动中介层提供互连。右侧两块芯粒原文均标 Chiplet 1，保留原标签，不据此推断芯粒相同或对称。正文说明 active router 可减小芯粒面积并影响良率，而 passive router 在芯粒工艺、面积/良率计算路径不同；F7 的特定情景采用65 nm interposer 与7 nm chiplet，因此不是仅迁移同一个等面积 router 的控制变量对照。图中连线与框内部数量是概念结构；没有实际面积、速度、端口带宽、碳排数值。
+
+**画法：** 结构只改变关键模块位置时，可并排保留 Core/NIC 与芯粒边界，突出 router 从芯粒内移到底层的差异；将工艺、面积、良率与成本作为另图或表的证据。 对读 [F6 制造与封装](experimental-components.md#hi-carbon-f6) 与 [F7 封装与路由](experimental-components.md#hi-carbon-f7)。
+
+</details>
+
+[返回硬件资源缩略图](design-browse.md#browse-structure)

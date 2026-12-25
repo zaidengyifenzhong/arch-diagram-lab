@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **86 个案例、211 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **87 个案例、213 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -11,7 +11,7 @@
 | 问题入口 | 一张原图预览 |
 |---|---|
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2026-itersim-F2-5370bb3811a0d4dc.png" alt="IterSim F2：Target Rank、Offline Prep、Single-GPU Emulation、Tier1/2、物理 GPU 与 PP Stitch。" width="240">](design-browse.md#browse-hardware-tool) |
-| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2023-ras-cache-F2-0a6c81e91c5f0e8c.png" alt="RaS F2：乱序执行、ROB、L1D、L2、Safe History Buffer 与 NoFill 传播路径。" width="240">](design-browse.md#browse-structure) |
+| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2023-hi-carbon-F4-99a220567a5ee2ea.png" alt="HI carbon F4：active interposer 路由在中介层，passive interposer 路由在芯粒内。" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2023-ras-cache-F3-3e42f042af4ed506.png" alt="RaS F3：SHB 插入、有效位/地址条目、选中地址与窗口内 cache set 选择。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F5-b032139bb5248a09.png" alt="HBF-EventLab F5：P1 eligibility、FCFS/Fill-open、handoff 是否被接受。" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2025-sdr-rdma-F4-46694d5194abd244.png" alt="SDR-RDMA F4：recv/CTS、4个单包 Write-with-Immediate、后端 packet bitmap 与前端两位 chunk bitmap。" width="240">](design-browse-runtime.md#browse-state-cards) |
@@ -22,7 +22,7 @@
 - [系统边界、协议与资源表示](design-systems.md)：65 张完整原图卡。
 - [硬件组织、接口与工作划分](design-organization.md)：20 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
-- [数据域、专用系统与验证](design-specialized.md)：53 张完整原图卡。
+- [数据域、专用系统与验证](design-specialized.md)：55 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [读图练习](exercises.md)
 
@@ -940,3 +940,6 @@
 
 <a id="ras-cache-fill-boundary"></a>
 [ras-cache-fill-boundary](design-specialized.md#ras-cache-fill-boundary)
+
+<a id="hi-carbon-package-boundary"></a>
+[hi-carbon-package-boundary](design-specialized.md#hi-carbon-package-boundary)
