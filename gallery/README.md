@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**85篇 / 356个非实验图示条目（353个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**85篇 / 357个非实验图示条目（354个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -229,7 +229,7 @@ EDA工具与电路设计表示 · TRACE电路图表示学习模型 · 3张
 [![Assassyn F1 分离开发与统一生成流程](assets/isca-2025-assassyn-F1-f59495cb09b7b81d.png)](papers/isca-2025-assassyn.md#f1)
 
 ## [HMFS · SoCC 2025 · 样本外补充](papers/socc-2025-hmfs.md)
-文件、存储与缓存软件 · HMFS分布式文件系统元数据服务（SoCC 2025样本外补充） · 4张，不计入固定100篇或其分类覆盖完成量。
+文件、存储与缓存软件 · HMFS分布式文件系统元数据服务（SoCC 2025样本外补充） · 5张，不计入固定100篇或其分类覆盖完成量。
 
 [![HMFS F1 目录语义与索引解耦](assets/socc-2025-hmfs-F1-a0ad5e8b02b6fc1f.png)](papers/socc-2025-hmfs.md)
 
@@ -245,7 +245,7 @@ EDA工具与电路设计表示 · TRACE电路图表示学习模型 · 3张
 [![Fix F3 递归 Thunk 与 Strict 依赖](assets/eurosys-2026-fix-F3-a6c3c8f514ec0ca1.png)](papers/eurosys-2026-fix.md#f3)
 
 ## [Fused3S · ICS 2025 · 样本外补充](papers/ics-2025-fused3s.md)
-矩阵与张量计算内核 · Fused3S稀疏注意力融合GPU内核（ICS 2025样本外补充） · 3张，不计入固定100篇或其分类覆盖完成量。
+矩阵与张量计算内核 · Fused3S稀疏注意力融合GPU内核（ICS 2025样本外补充） · 4张，不计入固定100篇或其分类覆盖完成量。
 
 [![Fused3S F3 warp分工](assets/ics-2025-fused3s-F3-7fcdc00083f32567.png)](papers/ics-2025-fused3s.md)
 
@@ -393,7 +393,7 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 [![PhotoFourier F5：左 CMOS 输入/输出电路、中 8 个 PFCU 的双芯粒、右 MRR/PD 器件布局。](assets/arxiv-2022-photofourier-F5-64fd701e9a3a7f3f.png)](papers/arxiv-2022-photofourier.md)
 
 ## [OpenRDMA · arXiv v1 · 样本外补充](papers/arxiv-2026-openrdma.md)
-互连、网络接口与数据通路 · GPU 原生 RDMA 的 NIC 提交、四路径可靠传输与软硬件重传分工（样本外） · 7张
+互连、网络接口与数据通路 · GPU 原生 RDMA 的 NIC 提交、四路径可靠传输与软硬件重传分工（样本外） · 11张
 
 [![OpenRDMA F2：上 GPU HBM/kernel 和 CPU，中 TX、重传、RX，底部四个 FTile Channel。](assets/arxiv-2026-openrdma-F2-0cf3239e69acc966.png)](papers/arxiv-2026-openrdma.md)
 

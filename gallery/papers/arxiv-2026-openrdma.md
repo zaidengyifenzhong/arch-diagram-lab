@@ -6,7 +6,7 @@
 
 [固定 PDF](https://arxiv.org/pdf/2611.07559v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2611.07559v1) · [DOI](https://doi.org/10.48550/arXiv.2611.07559)。PDF 1,092,484 字节，SHA-256 `60fa9285cdd2022d91544a0450caa6e8a28a504aa120e742bf2a8fd08f70e604`；PDF 不随库发布。
 
-[图号导航：F1 控制路径](#f1) · [F2 系统架构](#f2) · [F3 完成通知](#f3) · [F4 信用归还](#f4) · [F5 报文封装](#f5) · [F6 发送选路](#f6) · [F8 可靠性反馈](#f8) · [F9 CPU与NIC间异步重传决策和报告边界](#f9) · [F10 多路径拥塞信号的系统端点和反馈路径](#f10) · [F11 拥塞标识驱动活跃与备用路径集合的状态更新](#f11)
+[图号导航：F1 控制路径](#f1) · [F2 系统架构](#f2) · [F3 完成通知](#f3) · [F4 信用归还](#f4) · [F5 报文封装](#f5) · [F6 发送选路](#f6) · [F7 映射关系](#f7) · [F8 可靠性反馈](#f8) · [F9 CPU与NIC间异步重传决策和报告边界](#f9) · [F10 多路径拥塞信号的系统端点和反馈路径](#f10) · [F11 拥塞标识驱动活跃与备用路径集合的状态更新](#f11)
 
 ## F1
 
@@ -93,6 +93,20 @@
 署名：Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[73, 355, 522, 431]` PDF点；432 dpi；2694×456；PNG SHA-256 `a044db959fadb3e97c350e7f6d3c3ba3a91f04aa5106b79272d61077afdc7185`。
+
+## F7
+
+**非实验图 · 活跃路径标识到路由和物理端口的映射关系表**
+
+![OpenRDMA F7：EV、Path、Port / Channel三列对应关系，非运行时间或物理拓扑。](../assets/arxiv-2026-openrdma-F7-9cfba5eeb8511240.png)
+
+[原文物理页 21](https://arxiv.org/pdf/2611.07559v1#page=21) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+§4.3：控制面预配每目的地路径模板及EV配置，数据面用紧凑EV标识查路由和本地端口/通道。图中同行是映射关系，不是先后阶段或测量记录；下标k与m不说明数量相等，省略号不表示固定路径数，颜色区别字段类型而不是带宽。F6用箭头展示逐包处理，F7用表格解释其中一次查表，F11再展示表项更新。
+
+署名：Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 7 cropped from exact arXiv v1 PDF at 432 dpi; field labels and all rows retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 7 cropped from exact arXiv v1 PDF at 432 dpi; field labels and all rows retained; main caption excluded; no redraw or recoloring.
 
 ## F8
 

@@ -7890,6 +7890,28 @@
       "alt_text": "RTeAAL F23：右侧 OI 与左侧 LO_sel 纤维树，同名S/N/O/R层。",
       "source_note": "附录A说明 Einsum 13 的选择由 O=0 处载荷决定；此例右图保留的分支映射到左图 O=1、R=1 的载荷2。S/N/O/R 四层仍然存在，注意 N 的坐标从右侧2变为左侧1（层名保留不等于每个坐标不变），而 O=1 与 R=1 在输出中被明确保留；这与压缩掉一个 rank 的 reduction 不同。等号表示该例的形式关系，不是执行步骤、寄存器数量或硬件数据传输。",
       "paper_notice": "同版非实验 F1/F2/F3/F4/F6/F9–F14/F22/F23 已收录，共13张；F5 引用先前 TeAAL 资料，仅链接原文。实验 F7/F8/F15–F21 另见独立实验轨。"
+    },
+    {
+      "id": "arxiv-2026-openrdma-F7-9cfba5eeb8511240",
+      "asset": "assets/arxiv-2026-openrdma-F7-9cfba5eeb8511240.png",
+      "paper_id": "arxiv-2026-openrdma",
+      "paper_short": "OpenRDMA · arXiv v1 · 样本外补充",
+      "paper_title": "OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture",
+      "figure_number": 7,
+      "figure_title": "图 7",
+      "figure_type": "活跃路径标识到路由和物理端口的映射关系表",
+      "category": "非实验图",
+      "pdf_page": 21,
+      "width": 1434,
+      "height": 1350,
+      "source_url": "https://arxiv.org/pdf/2611.07559v1",
+      "source_page_url": "https://arxiv.org/pdf/2611.07559v1#page=21",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 7 cropped from exact arXiv v1 PDF at 432 dpi; field labels and all rows retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 7 cropped from exact arXiv v1 PDF at 432 dpi; field labels and all rows retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "OpenRDMA F7：EV、Path、Port / Channel三列对应关系，非运行时间或物理拓扑。",
+      "source_note": "§4.3：控制面预配每目的地路径模板及EV配置，数据面用紧凑EV标识查路由和本地端口/通道。图中同行是映射关系，不是先后阶段或测量记录；下标k与m不说明数量相等，省略号不表示固定路径数，颜色区别字段类型而不是带宽。F6用箭头展示逐包处理，F7用表格解释其中一次查表，F11再展示表项更新。"
     }
   ],
   "paper_objects": [
@@ -11122,7 +11144,7 @@
       "primary_object": "互连、网络接口与数据通路",
       "specific_object": "GPU 原生 RDMA 的 NIC 提交、四路径可靠传输与软硬件重传分工（样本外）",
       "conditional_design_advice": "先在固定物理端点上对照每请求控制路径；再单独展开 GPU/NIC/CPU 内部模块、发送/接收/重传条件。 静态报文格式与NIC动态处理流水线分图。",
-      "this_paper_figure_sequence": "F1（p5）控制路径对比 → F2（p10）系统分层与三条数据通路 → F3（p16）每 QP 完成通知 → F4（p17）提交和归还信用 → F5（p20）内外层报文 → F6（p20）NIC逐包选路与封装 → F7（p21，仅原文链接）EV映射表 → F8（p22）收发反馈闭环 → F9（p26）CPU与NIC间异步重传决策和报告边界 → F10（p28）多路径拥塞信号的系统端点和反馈路径 → F11（p28）拥塞标识驱动活跃与备用路径集合的状态更新",
+      "this_paper_figure_sequence": "F1（p5）控制路径对比 → F2（p10）系统分层与三条数据通路 → F3（p16）每 QP 完成通知 → F4（p17）提交和归还信用 → F5（p20）内外层报文 → F6（p20）NIC逐包选路与封装 → F7（p21）EV映射表 → F8（p22）收发反馈闭环 → F9（p26）CPU与NIC间异步重传决策和报告边界 → F10（p28）多路径拥塞信号的系统端点和反馈路径 → F11（p28）拥塞标识驱动活跃与备用路径集合的状态更新",
       "source_ambiguity_or_scope": "arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract；架构图为设计与实现目标，原型尚在开发；不以步数、四条网络通道推导实测延迟或吞吐。",
       "source_examples": [
         {
@@ -11194,6 +11216,13 @@
             28
           ],
           "url": "https://arxiv.org/pdf/2611.07559v1#page=28"
+        },
+        {
+          "figure_id": "F7",
+          "pdf_pages": [
+            21
+          ],
+          "url": "https://arxiv.org/pdf/2611.07559v1#page=21"
         }
       ]
     },
@@ -11663,5 +11692,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录85篇论文的356个非实验图示条目（353个原图条目及3个机制子区域／非整图）。其中固定100篇样本为43篇／207条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs 共42篇／149条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录85篇论文的357个非实验图示条目（354个原图条目及3个机制子区域／非整图）。其中固定100篇样本为43篇／207条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs 共42篇／150条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

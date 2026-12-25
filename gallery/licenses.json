@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录85篇论文的356个非实验图示条目（353个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为43篇／207条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs 共42篇／149条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录85篇论文的357个非实验图示条目（354个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为43篇／207条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs 共42篇／150条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -10078,6 +10078,42 @@
       ],
       "dpi": 432,
       "review_note": "Complete F23, physical p18, exact v1 matching original license record; caption and Appendix A inspected; author’s own notation example without separate third-party credit."
+    },
+    {
+      "id": "arxiv-2026-openrdma-F7-9cfba5eeb8511240",
+      "asset": "assets/arxiv-2026-openrdma-F7-9cfba5eeb8511240.png",
+      "paper_id": "arxiv-2026-openrdma",
+      "paper_short": "OpenRDMA · arXiv v1 · 样本外补充",
+      "paper_title": "OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture",
+      "figure_number": 7,
+      "figure_title": "图 7",
+      "figure_type": "活跃路径标识到路由和物理端口的映射关系表",
+      "category": "非实验图",
+      "pdf_page": 21,
+      "width": 1434,
+      "height": 1350,
+      "source_url": "https://arxiv.org/pdf/2611.07559v1",
+      "source_page_url": "https://arxiv.org/pdf/2611.07559v1#page=21",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 7 cropped from exact arXiv v1 PDF at 432 dpi; field labels and all rows retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 7 cropped from exact arXiv v1 PDF at 432 dpi; field labels and all rows retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "OpenRDMA F7：EV、Path、Port / Channel三列对应关系，非运行时间或物理拓扑。",
+      "source_note": "§4.3：控制面预配每目的地路径模板及EV配置，数据面用紧凑EV标识查路由和本地端口/通道。图中同行是映射关系，不是先后阶段或测量记录；下标k与m不说明数量相等，省略号不表示固定路径数，颜色区别字段类型而不是带宽。F6用箭头展示逐包处理，F7用表格解释其中一次查表，F11再展示表项更新。",
+      "sha256": "9cfba5eeb85112402dbd2683aec700e14274a64eb945125d44f1040468749021",
+      "source_pdf_sha256": "60fa9285cdd2022d91544a0450caa6e8a28a504aa120e742bf2a8fd08f70e604",
+      "license_evidence_url": "https://arxiv.org/abs/2611.07559v1",
+      "size_bytes": 60980,
+      "git_blob_sha": "c66932ba00866c4d4237543e0b90ab35e300cf5c",
+      "source_version": "arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract",
+      "crop_box_pdf_points": [
+        178,
+        78,
+        417,
+        303
+      ],
+      "dpi": 432,
+      "review_note": "Complete F7, physical p21, same PDF SHA-256; exact version CC BY 4.0, caption, diagram and §4.3 inspected; no separate third-party attribution or restriction. Author-drawn explanatory mapping, numbered figure rather than a measured data table."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."

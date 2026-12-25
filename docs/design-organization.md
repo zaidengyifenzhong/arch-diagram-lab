@@ -392,6 +392,22 @@ F9 画出块重叠后，F10 用同名事务、对象和泳道保留最小逆序�
 
 </details>
 
+### F7 · 不用箭头解释逻辑身份与物理出口的对应
+
+[![OpenRDMA F7：EV、Path、Port / Channel三列对应关系，非运行时间或物理拓扑。](../gallery/assets/arxiv-2026-openrdma-F7-9cfba5eeb8511240.png)](../gallery/papers/arxiv-2026-openrdma.md#f7)
+
+*样本外原图 · arXiv:2611.07559v1，物理 p21 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-openrdma.md#f7) · [原文页](https://arxiv.org/pdf/2611.07559v1#page=21)*
+
+**先看图：** 左到右的三列，是三步时序、电路连线还是映射？
+
+<details><summary>答案与可复用画法</summary>
+
+§4.3：控制面预配每目的地路径模板及EV配置，数据面用紧凑EV标识查路由和本地端口/通道。图中同行是映射关系，不是先后阶段或测量记录；下标k与m不说明数量相等，省略号不表示固定路径数，颜色区别字段类型而不是带宽。F6用箭头展示逐包处理，F7用表格解释其中一次查表，F11再展示表项更新。
+
+**画法：** 数据通路的动态变换用箭头，静态查表关系用同行字段；不要为表达一对关系而额外画出处理阶段。这里按原编号Figure 7收录，不把正文Table或实验表计为新增原图。
+
+</details>
+
 ### F8 · 收发NIC分区的逐包可靠性反馈闭环
 
 [![OpenRDMA F8：发送NIC Packet TX、计时器、Scoreboard、重传调度与接收NIC Bitmap、ACK/SACK/NAK反馈。](../gallery/assets/arxiv-2026-openrdma-F8-673c820ff30ac338.png)](../gallery/papers/arxiv-2026-openrdma.md#f8)
