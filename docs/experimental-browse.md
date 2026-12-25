@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **219 张实验原图（46 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **223 张实验原图（46 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **故障恢复图中的空白时间能否理解为零延迟？**<br>[<img src="../experimental/assets/osdi2026-bodega-F13.png" alt="Bodega F13：读取与写入，以请求完成秒数为横轴，标明节点失效、心跳超时、常规变更。" width="260">](../experimental/assets/osdi2026-bodega-F13.png)<br>[读法](experimental-time.md#bodega-f13) · [署名](../experimental/README.md#bodega-f13) | 恢复时间图保留故障触发、检测、切换、恢复事件及无完成样本区间；注明请求完成还是到达轴，区分暂停、吞吐缺口和延迟尖峰。 |
 | **GPU周期级发射图怎样从实机测量推断调度优先级？**<br>[<img src="../experimental/assets/micro-2025-modern-gpu-F4.png" alt="Modern GPU F4：同一sub-core四个warp的三种控制位实验，横轴cycle。" width="260">](../experimental/assets/micro-2025-modern-gpu-F4.png)<br>[读法](experimental-time.md#modern-gpu-f4) · [署名](../experimental/README.md#modern-gpu-f4) | 当验证调度的局部行为时，用共享cycle轴的泳道／色带画受控实验，保留空闲格、事件触发和同一硬件作用域；区分发射、执行与完成。 |
 | **干扰事件后的时间序列：为什么横轴不是请求发起时刻？**<br>[<img src="../experimental/assets/osdi2026-bodega-F10.png" alt="Bodega F10：一次写干扰的读延迟时序，三种协议及写到达参考线。" width="260">](../experimental/assets/osdi2026-bodega-F10.png)<br>[读法](experimental-time.md#bodega-f10) · [署名](../experimental/README.md#bodega-f10) | 以事件标线加按完成时刻绘制的延迟序列展示干扰和恢复，明确观测端点、采样范围、均值口径；不能用完成轴反推请求发起。 |
 | **扩大搜索上界后，如何比较训练曲线并避免纵轴错觉？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F10.png" alt="Chiplet-Gym F10：128芯粒数上限下十次SA与PPO独立搜索及末段局部图。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F10.png)<br>[读法](experimental-time.md#chiplet-gym-f10) · [署名](../experimental/README.md#chiplet-gym-f10) | 跨场景比较必须检查全局纵轴与局部窗范围；同一目标的多个运行点可另作最大值分布或表格，避免把不同轴尺度的波动说成稳定性提升。 |
@@ -95,6 +96,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **固定响应者集合后，键覆盖率参数怎样解释读写权衡？**<br>[<img src="../experimental/assets/osdi2026-bodega-F15.png" alt="Bodega F15：局部读启用键比例0–100%，读写平均毫秒及阴影。" width="260">](../experimental/assets/osdi2026-bodega-F15.png)<br>[读法](experimental-sensitivity-continued.md#bodega-f15) · [署名](../experimental/README.md#bodega-f15) | 连续或有序比例参数用带标准差阴影的双曲线，明确分子分母与固定配置；与另一个扫描分开，保留局部反例。 |
+| **增加响应者时，如何用分组柱显示读写代价的反向变化？**<br>[<img src="../experimental/assets/osdi2026-bodega-F14.png" alt="Bodega F14：WI为起始响应者，逐步增加MA/SC/APT/UT后的读写平均毫秒与离散性。" width="260">](../experimental/assets/osdi2026-bodega-F14.png)<br>[读法](experimental-sensitivity-continued.md#bodega-f14) · [署名](../experimental/README.md#bodega-f14) | 离散且有累积语义的配置用分组柱，明确集合增量、平均/标准差及受控负载；不要把累积集合写成独立类别。 |
 | **改变每请求数据量，能否把吞吐变化归因于写比例？**<br>[<img src="../experimental/assets/osdi2026-bodega-F12.png" alt="Bodega F12：四种协议总请求率随value size的变化，图例与相邻F11共用。" width="260">](../experimental/assets/osdi2026-bodega-F12.png)<br>[读法](experimental-sensitivity-continued.md#bodega-f12) · [署名](../experimental/README.md#bodega-f12) | 多个敏感性图分别控制变量，标清固定条件、坐标与共用图例；保留原图的共享图例关系而不自行补画。 |
 | **写比例扫描如何显出本地读收益在什么条件下消失？**<br>[<img src="../experimental/assets/osdi2026-bodega-F11.png" alt="Bodega F11：四种协议总吞吐随写比例1%–50%的变化。" width="260">](../experimental/assets/osdi2026-bodega-F11.png)<br>[读法](experimental-sensitivity-continued.md#bodega-f11) · [署名](../experimental/README.md#bodega-f11) | 以对数自变量的多方案曲线比较干扰参数，固定其他关键设置；同时保留基线与退化条件，不把变化斜率等同绝对排名。 |
 | **读请求CDF怎样展示写干扰和站点混合造成的阶梯？**<br>[<img src="../experimental/assets/osdi2026-bodega-F9.png" alt="Bodega F9：WAN环境同一key，三种写比例下的读延迟CDF及独立写延迟CDF。" width="260">](../experimental/assets/osdi2026-bodega-F9.png)<br>[读法](experimental-sensitivity-continued.md#bodega-f9) · [署名](../experimental/README.md#bodega-f9) | 对相同延迟统计量按干扰条件分面，方法样式保持一致；注明CDF抽样范围与权重、读写分离、横轴范围和尾部。 |

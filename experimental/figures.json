@@ -4162,6 +4162,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§7.1–7.2：对照真GPU硬件计数器与两种模拟器模型，143个benchmark来自83个不同应用及不同输入设置。图注明确每一配置独立按误差升序，因此横轴Workload实际上是排序位置，不是共享程序身份或执行时间。同一横坐标的蓝绿差不能证明该工作负载的改进；配对误差应使用相同benchmark ID的表或散点。论文报告Accel-sim最大APE543%、作者模型最大不超过62%；90百分位82.64%与31.47%说明排序分布尾部差别，不是P90请求延迟。表4中A6000 MAPE 32.22%与13.98%是另一个聚合口径；APE没有误差方向，也不表示模拟速度或目标GPU实际提速。"
+    },
+    {
+      "id": "osdi2026-bodega-f13",
+      "source_id": "osdi2026-bodega",
+      "figure": "F13",
+      "physical_page": 11,
+      "asset": "assets/osdi2026-bodega-F13.png",
+      "sha256": "7650bac6c92794149049bde46b2b864ce834eef691c6ceb8d2b6c55847a13f4d",
+      "width": 1452,
+      "height": 426,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        295,
+        141
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3：WAN近WI开环客户端，50%读、400 req/s、1k keys。约0.8秒让UT响应者失效后写立即受阻，读仍可在本地完成；约1.1秒后检测心跳超时，旧租约无法主动撤销，约2.6秒等待到期才能安全变更。约7.2秒主动发起正常变更，只约75ms。横轴为请求完成时刻，长空白不是零延迟、请求不存在或丢包的直接证据；需要单独记录未完成、超时、进行中请求和采样方式，不能用图高直接判断所有阻塞请求的等待时长。"
+    },
+    {
+      "id": "osdi2026-bodega-f14",
+      "source_id": "osdi2026-bodega",
+      "figure": "F14",
+      "physical_page": 11,
+      "asset": "assets/osdi2026-bodega-F14.png",
+      "sha256": "bc05162006bad03afeecffe2879128c18cbd20fe8daff1e364168b00ee5d8e4a",
+      "width": 750,
+      "height": 426,
+      "crop_box_pdf_points": [
+        304,
+        70,
+        429,
+        141
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3：WAN全客户端10%写负载，WI始终leader；横轴为累计响应者集合，按WI、+MA、+SC、+APT、+UT递增，所有键用同一集合。更多本地响应者使平均读延迟下降，写需要覆盖更多响应者而代价上升。正文明确平均值与标准差，不是P99或置信区间；此处集合大小与地理位置一起变化，不能归因为节点数这个单一变量。"
+    },
+    {
+      "id": "osdi2026-bodega-f15",
+      "source_id": "osdi2026-bodega",
+      "figure": "F15",
+      "physical_page": 11,
+      "asset": "assets/osdi2026-bodega-F15.png",
+      "sha256": "d5e97a3e71c520837508e3d43c638872fb0a27191500feaa8c2218276f6cf76b",
+      "width": 732,
+      "height": 426,
+      "crop_box_pdf_points": [
+        439,
+        70,
+        561,
+        141
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3：重复F14的10%写实验，但响应者集合固定为F7(a)，改变启用本地读的key占比。横轴为键范围覆盖率，不是读比例、命中率或副本比例；纵轴是集群平均读写延迟，正文报告标准差，图中用对应颜色阴影呈现。写代价总体上升、读均值总体下降，但局部不严格单调，不能据此定义所有负载下的最优覆盖率。"
+    },
+    {
+      "id": "osdi2026-bodega-f16",
+      "source_id": "osdi2026-bodega",
+      "figure": "F16",
+      "physical_page": 11,
+      "asset": "assets/osdi2026-bodega-F16.png",
+      "sha256": "861b67f6f5fa21070b13a9132a399565542c993dfb327c69bc8986c3c8ff835f",
+      "width": 3030,
+      "height": 798,
+      "crop_box_pdf_points": [
+        53,
+        176,
+        558,
+        309
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.4：WAN、10k keys，Uniform所有站点为全键响应者，Zipfian-0.99各地偏好不同、每站仅其热门20%键作为响应者，两种负载和roster同时调整，不能当成单变量消融。五个YCSB workload A/B/C/D/F写比例约50/5/0/5/25%；吞吐以各组PQR (+ Ldr Ls)为归一化基线，读写绝对延迟为ms，超轴值保留标注；C没有写，底排空白不是0ms写。图注明确stale etcd和两种ZK模式非线性一致，不能把其高性能等同于同语义对比；作者解释C中约0.3ms非线性一致读与Bodega约1.2ms也受1ms请求批次影响。§6.4未单独界定所有顶端短线的统计口径，保留原图不猜。"
     }
   ],
   "sources": {
@@ -5077,8 +5153,8 @@
       "url": "https://arxiv.org/pdf/2509.07158v1",
       "bytes": 2556101,
       "sha256": "f37de434b77272787681312202f7a3dc9c9c9005ad84d43086da7d57282709fe",
-      "license_evidence": "Exact https://arxiv.org/abs/2509.07158v1 explicitly links CC BY 4.0; F9–F12, captions and §6.2 inspected; no separate third-party attribution or restriction identified in these plots.",
-      "modifications": "Whole F9/F10/F11/F12 individually cropped at 432 dpi; F12 refers to neighboring F11 legend as in original; axes, labels and panels retained, captions excluded, no redraw or recoloring.",
+      "license_evidence": "Exact https://arxiv.org/abs/2509.07158v1 explicitly links CC BY 4.0; F9–F12, captions and §6.2 inspected; no separate third-party attribution or restriction identified in these plots. F13–F16, captions and §§6.3–6.4 of the same CC BY 4.0 PDF inspected; no separate third-party attribution or restriction identified in these plots.",
+      "modifications": "Whole F9/F10/F11/F12 individually cropped at 432 dpi; F12 refers to neighboring F11 legend as in original; axes, labels and panels retained, captions excluded, no redraw or recoloring. Whole F13–F16 individually cropped at 432 dpi; axes, annotations, error markers, legends and panel labels retained, captions excluded, no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

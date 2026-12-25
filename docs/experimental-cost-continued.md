@@ -58,3 +58,22 @@
 **数据 → 画法：** 同一批方法跨设备、负载、规模比较，优先小多图共用方法编码；绝对单位保留，若截断极值则明确阈值和真实倍数，别跨独立刻度比柱高。 对读 [VTC F10](experimental-components-continued.md#vtc-f10) 与 [候选映射、冲突和策略原图](design-organization.md#vtc-candidate-points-to)。
 
 </details>
+
+<a id="bodega-f16"></a>
+## 原图卡：多系统宏基准为什么必须在性能图里标注一致性语义？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Bodega F16：Uniform和Zipfian两组YCSB，归一化吞吐和绝对读写延迟，图例标一致性差异。](../experimental/assets/osdi2026-bodega-F16.png)](../experimental/assets/osdi2026-bodega-F16.png)
+
+**F16，物理 p11，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f16) · [原文](https://arxiv.org/pdf/2509.07158v1#page=11)。
+
+**先看图：** 只看C列最高吞吐柱，能否说 stale etcd 与ZK提供同样的线性一致保证且更快？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.4：WAN、10k keys，Uniform所有站点为全键响应者，Zipfian-0.99各地偏好不同、每站仅其热门20%键作为响应者，两种负载和roster同时调整，不能当成单变量消融。五个YCSB workload A/B/C/D/F写比例约50/5/0/5/25%；吞吐以各组PQR (+ Ldr Ls)为归一化基线，读写绝对延迟为ms，超轴值保留标注；C没有写，底排空白不是0ms写。图注明确stale etcd和两种ZK模式非线性一致，不能把其高性能等同于同语义对比；作者解释C中约0.3ms非线性一致读与Bodega约1.2ms也受1ms请求批次影响。§6.4未单独界定所有顶端短线的统计口径，保留原图不猜。
+
+**数据 → 画法：** 多指标多负载用分面并固定方案编码，图例标语义差异；归一化参照、绝对单位、缺失值与截断注释都保留。性能不能代替正确性证明。 对读 [F2/F3租约及分类机制](design-organization.md#bodega-lease-classification)。
+
+</details>

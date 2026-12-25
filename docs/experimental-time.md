@@ -381,3 +381,22 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 当验证调度的局部行为时，用共享cycle轴的泳道／色带画受控实验，保留空闲格、事件触发和同一硬件作用域；区分发射、执行与完成。 对读 [F2/F3依赖计数器与目标GPU硬件模型](design-organization.md#modern-gpu-shared-local)。
 
 </details>
+
+<a id="bodega-f13"></a>
+## 原图卡：故障恢复图中的空白时间能否理解为零延迟？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Bodega F13：读取与写入，以请求完成秒数为横轴，标明节点失效、心跳超时、常规变更。](../experimental/assets/osdi2026-bodega-F13.png)](../experimental/assets/osdi2026-bodega-F13.png)
+
+**F13，物理 p11，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f13) · [原文](https://arxiv.org/pdf/2509.07158v1#page=11)。
+
+**先看图：** 约2–4.8秒看不到完成点，是否表示所有请求的延迟降到0？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3：WAN近WI开环客户端，50%读、400 req/s、1k keys。约0.8秒让UT响应者失效后写立即受阻，读仍可在本地完成；约1.1秒后检测心跳超时，旧租约无法主动撤销，约2.6秒等待到期才能安全变更。约7.2秒主动发起正常变更，只约75ms。横轴为请求完成时刻，长空白不是零延迟、请求不存在或丢包的直接证据；需要单独记录未完成、超时、进行中请求和采样方式，不能用图高直接判断所有阻塞请求的等待时长。
+
+**数据 → 画法：** 恢复时间图保留故障触发、检测、切换、恢复事件及无完成样本区间；注明请求完成还是到达轴，区分暂停、吞吐缺口和延迟尖峰。 对读 [F2/F3租约及分类机制](design-organization.md#bodega-lease-classification)。
+
+</details>

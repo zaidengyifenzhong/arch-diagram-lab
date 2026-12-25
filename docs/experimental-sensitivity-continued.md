@@ -256,3 +256,41 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 多个敏感性图分别控制变量，标清固定条件、坐标与共用图例；保留原图的共享图例关系而不自行补画。 对读 [F2/F3租约与分类机制](design-organization.md#bodega-lease-classification)。
 
 </details>
+
+<a id="bodega-f14"></a>
+## 原图卡：增加响应者时，如何用分组柱显示读写代价的反向变化？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Bodega F14：WI为起始响应者，逐步增加MA/SC/APT/UT后的读写平均毫秒与离散性。](../experimental/assets/osdi2026-bodega-F14.png)](../experimental/assets/osdi2026-bodega-F14.png)
+
+**F14，物理 p11，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f14) · [原文](https://arxiv.org/pdf/2509.07158v1#page=11)。
+
+**先看图：** 横轴+SC表示仅有SC负责读，还是在WI和MA基础上继续加入SC？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3：WAN全客户端10%写负载，WI始终leader；横轴为累计响应者集合，按WI、+MA、+SC、+APT、+UT递增，所有键用同一集合。更多本地响应者使平均读延迟下降，写需要覆盖更多响应者而代价上升。正文明确平均值与标准差，不是P99或置信区间；此处集合大小与地理位置一起变化，不能归因为节点数这个单一变量。
+
+**数据 → 画法：** 离散且有累积语义的配置用分组柱，明确集合增量、平均/标准差及受控负载；不要把累积集合写成独立类别。 对读 [F2/F3租约及分类机制](design-organization.md#bodega-lease-classification)。
+
+</details>
+
+<a id="bodega-f15"></a>
+## 原图卡：固定响应者集合后，键覆盖率参数怎样解释读写权衡？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Bodega F15：局部读启用键比例0–100%，读写平均毫秒及阴影。](../experimental/assets/osdi2026-bodega-F15.png)](../experimental/assets/osdi2026-bodega-F15.png)
+
+**F15，物理 p11，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f15) · [原文](https://arxiv.org/pdf/2509.07158v1#page=11)。
+
+**先看图：** 60%覆盖率是否表示60%的请求都是读请求？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3：重复F14的10%写实验，但响应者集合固定为F7(a)，改变启用本地读的key占比。横轴为键范围覆盖率，不是读比例、命中率或副本比例；纵轴是集群平均读写延迟，正文报告标准差，图中用对应颜色阴影呈现。写代价总体上升、读均值总体下降，但局部不严格单调，不能据此定义所有负载下的最优覆盖率。
+
+**数据 → 画法：** 连续或有序比例参数用带标准差阴影的双曲线，明确分子分母与固定配置；与另一个扫描分开，保留局部反例。 对读 [F2/F3租约及分类机制](design-organization.md#bodega-lease-classification)。
+
+</details>

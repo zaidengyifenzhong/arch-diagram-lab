@@ -214,6 +214,10 @@
 | 改变每请求数据量，能否把吞吐变化归因于写比例？ | 多个敏感性图分别控制变量，标清固定条件、坐标与共用图例；保留原图的共享图例关系而不自行补画。 | [Bodega F12](experimental-sensitivity-continued.md#bodega-f12) |
 | GPU周期级发射图怎样从实机测量推断调度优先级？ | 当验证调度的局部行为时，用共享cycle轴的泳道／色带画受控实验，保留空闲格、事件触发和同一硬件作用域；区分发射、执行与完成。 | [Modern-GPU F4](experimental-time.md#modern-gpu-f4) |
 | 独立排序的绝对误差曲线如何比较模型，而不伪造逐工作负载配对？ | 比较误差分布可分别排序后画rank-error线或CDF，标明排序口径；若问题是哪个benchmark改善，需按相同ID配对，不用独立排序的同一rank替代配对。 | [Modern-GPU F5](experimental-validation.md#modern-gpu-f5) |
+| 故障恢复图中的空白时间能否理解为零延迟？ | 恢复时间图保留故障触发、检测、切换、恢复事件及无完成样本区间；注明请求完成还是到达轴，区分暂停、吞吐缺口和延迟尖峰。 | [Bodega F13](experimental-time.md#bodega-f13) |
+| 增加响应者时，如何用分组柱显示读写代价的反向变化？ | 离散且有累积语义的配置用分组柱，明确集合增量、平均/标准差及受控负载；不要把累积集合写成独立类别。 | [Bodega F14](experimental-sensitivity-continued.md#bodega-f14) |
+| 固定响应者集合后，键覆盖率参数怎样解释读写权衡？ | 连续或有序比例参数用带标准差阴影的双曲线，明确分子分母与固定配置；与另一个扫描分开，保留局部反例。 | [Bodega F15](experimental-sensitivity-continued.md#bodega-f15) |
+| 多系统宏基准为什么必须在性能图里标注一致性语义？ | 多指标多负载用分面并固定方案编码，图例标语义差异；归一化参照、绝对单位、缺失值与截断注释都保留。性能不能代替正确性证明。 | [Bodega F16](experimental-cost-continued.md#bodega-f16) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

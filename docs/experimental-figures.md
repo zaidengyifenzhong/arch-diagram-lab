@@ -2,30 +2,30 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **219 张实验原图（46 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **223 张实验原图（46 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/micro-2025-modern-gpu-F4.png" alt="Modern GPU F4：同一sub-core四个warp的三种控制位实验，横轴cycle。" width="240">](experimental-browse.md#browse-time) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/osdi2026-bodega-F13.png" alt="Bodega F13：读取与写入，以请求完成秒数为横轴，标明节点失效、心跳超时、常规变更。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/micro-2025-modern-gpu-F5.png" alt="Modern GPU F5：RTX A6000的143个benchmark分别按绝对百分比误差升序排列。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/osdi2026-bodega-F12.png" alt="Bodega F12：四种协议总请求率随value size的变化，图例与相邻F11共用。" width="240">](experimental-browse.md#browse-sensitivity) |
+| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/osdi2026-bodega-F15.png" alt="Bodega F15：局部读启用键比例0–100%，读写平均毫秒及阴影。" width="240">](experimental-browse.md#browse-sensitivity) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/osdi2026-balboa-F6.png" alt="BALBOA F6：在1、2、4、8个QP下，每个QP的吞吐段及累计绝对MB/s。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/osdi2026-vtc-F9.png" alt="VTC F9：五种模型组件、两种GPU与两种batch组合的绝对毫秒和相对VTC延迟。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
+| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/osdi2026-bodega-F16.png" alt="Bodega F16：Uniform和Zipfian两组YCSB，归一化吞吐和绝对读写延迟，图例标一致性差异。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
 
 - [缩略图：时间、验证、参数](experimental-browse.md)。
 - [缩略图：分解、成本](experimental-browse-analysis.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
-- [时间序列](experimental-time.md)：19 张完整原图。
+- [时间序列](experimental-time.md)：20 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：33 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
-- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：13 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：3 张完整原图。
+- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：15 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：4 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：3 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -176,6 +176,9 @@
 
 <a id="modern-gpu-f4"></a>
 [modern-gpu-f4](experimental-time.md#modern-gpu-f4)
+
+<a id="bodega-f13"></a>
+[bodega-f13](experimental-time.md#bodega-f13)
 
 <a id="looppoint-f5"></a>
 [looppoint-f5](experimental-validation.md#looppoint-f5)
@@ -1023,6 +1026,12 @@
 <a id="bodega-f12"></a>
 [bodega-f12](experimental-sensitivity-continued.md#bodega-f12)
 
+<a id="bodega-f14"></a>
+[bodega-f14](experimental-sensitivity-continued.md#bodega-f14)
+
+<a id="bodega-f15"></a>
+[bodega-f15](experimental-sensitivity-continued.md#bodega-f15)
+
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)
 
@@ -1031,6 +1040,9 @@
 
 <a id="vtc-f9"></a>
 [vtc-f9](experimental-cost-continued.md#vtc-f9)
+
+<a id="bodega-f16"></a>
+[bodega-f16](experimental-cost-continued.md#bodega-f16)
 
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)
