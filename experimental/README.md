@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 58 篇、302 张实验原图：其中固定样本论文 17 篇／102 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 59 篇、304 张实验原图：其中固定样本论文 18 篇／104 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十九份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -3934,6 +3934,32 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![AIG和映射后网表各自逻辑层级上的平均绝对误差曲线](assets/dac-2026-trace-F4.png)
 
 署名：Ziyang Zheng、Jiaying Zhu、Jingyi Zhou、Qiang Xu。*TRACE: Learning to Compute on Circuit Graphs*。[arXiv DOI 10.48550/arXiv.2509.21886](https://doi.org/10.48550/arXiv.2509.21886)。固定样本论文独立实验轨；8页 [arXiv:2509.21886v3](https://arxiv.org/abs/2509.21886v3) PDF，不混用正式会议版图号及许可。源文件 2,918,836 字节，SHA-256 `ad032b1cc8c78981fd721f67e78833cd52454316aa9acbe43dad8c8d53bee343`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F4图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F4以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="mage-f2"></a>
+## MAGE F2：MAGE F2：不同抽样配置的条件误差分布
+
+[原文物理 p4](https://arxiv.org/pdf/2412.07822v1#page=4) · [读图与统计边界](../docs/experimental-validation.md#mage-f2)
+
+![两个题库的分题小提琴与单点、比例标注及虚线对照](assets/dac-2025-mage-F2.png)
+
+署名：Yujie Zhao、Hejia Zhang、Hanxian Huang、Zhongming Yu、Jishen Zhao。*MAGE: A Multi-Agent Engine for Automated RTL Code Generation*。[arXiv DOI 10.48550/arXiv.2412.07822](https://doi.org/10.48550/arXiv.2412.07822)。固定样本论文独立实验轨；7页 [arXiv:2412.07822v1](https://arxiv.org/abs/2412.07822v1) PDF，不混用正式会议版图号及许可。源文件 1,120,762 字节，SHA-256 `2761814d5d60a34d1ca39410bb3190bd95017d3d0156ab842f353be8c13debcb`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F2图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F2以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="mage-f4"></a>
+## MAGE F4：MAGE F4：候选分数散点、边际分布及调试回合小提琴
+
+[原文物理 p6](https://arxiv.org/pdf/2412.07822v1#page=6) · [读图与统计边界](../docs/experimental-validation.md#mage-f4)
+
+![采样前后逐题散点与边际分布，以及不同调试回合的分数分布和均值](assets/dac-2025-mage-F4.png)
+
+署名：Yujie Zhao、Hejia Zhang、Hanxian Huang、Zhongming Yu、Jishen Zhao。*MAGE: A Multi-Agent Engine for Automated RTL Code Generation*。[arXiv DOI 10.48550/arXiv.2412.07822](https://doi.org/10.48550/arXiv.2412.07822)。固定样本论文独立实验轨；7页 [arXiv:2412.07822v1](https://arxiv.org/abs/2412.07822v1) PDF，不混用正式会议版图号及许可。源文件 1,120,762 字节，SHA-256 `2761814d5d60a34d1ca39410bb3190bd95017d3d0156ab842f353be8c13debcb`。
 
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F4图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 

@@ -5739,6 +5739,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.3 以节点的逻辑层级分组，显示 logic-1 概率预测 MAE，上图为 AIG，下图为 PM 网表。图注明确排除节点不足10个的层级；两面板覆盖的层级数和模型组不同；绿色在上图是 GIN、下图也是 GIN，但橙色从 MGVGA 换为 DeepCell，粉色从 DeepGate2 换为 GraphGPS，灰色从 DeepGate4 换为 DIFFormer。先读每个面板图例，不能跨面板只按颜色匹配模型；图线也不能直接理解为同一批节点随时间或训练迭代变化。§4.1 说明全局函数使用随机仿真近似，不能将参照当作真实芯片测量，或据此声称每个深层节点有已证误差界。相邻表4/5汇总预测任务的 MAE、R²，表6的移除 FSL 是另一项消融；它们答的是不同统计问题而非同一时间序列。"
+    },
+    {
+      "id": "dac-2025-mage-f2",
+      "source_id": "dac-2025-mage",
+      "figure": "F2",
+      "physical_page": 4,
+      "asset": "assets/dac-2025-mage-F2.png",
+      "sha256": "cdb6c5755a2bd0f46a78c5dcc2330b820f646e0b4337bee60c26224ff151d091",
+      "width": 1506,
+      "height": 1512,
+      "crop_box_pdf_points": [
+        312,
+        53,
+        563,
+        305
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III-B、图注显示低温 T=0,n=1 与高温 T=0.85,n=20 两套设置；§IV-A 还表示两套 top-p 分别为0.01与0.95。于是温度、采样预算及截断策略一同变化，不能视作温度单因素控制。两个面板分别为 VerilogEval-v1-Human、v2，Step 4之前已直接通过及两种配置均零均值误差的题被剔除；蓝色分布与紫色单点的观测次数不同；§III-B叙述用“最佳候选”，图注则以均值 mismatch 描述蓝色分布，须区分最佳值与均值，不能凭位置把蓝点全部解释为20次中最佳的一次。纵轴是归一化 mismatch，不等于题目 Pass@1；百分比注记若要作精确算术比较，需另明确作者计算参照。红色反例也不能因平均趋势而遗漏。"
+    },
+    {
+      "id": "dac-2025-mage-f4",
+      "source_id": "dac-2025-mage",
+      "figure": "F4",
+      "physical_page": 6,
+      "asset": "assets/dac-2025-mage-F4.png",
+      "sha256": "cedf46f4a495db2bfc075f419a520fc507b29f2f372cd80e96c3975544a29e2d",
+      "width": 1500,
+      "height": 1326,
+      "crop_box_pdf_points": [
+        312,
+        131,
+        562,
+        352
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III-B 公式(2)令 s(r)=1−m(r)/tc(r)，其中 m 为 mismatch 数、tc 为测试检查数；面板(a)按题号对照无采样与最佳候选得分；同题可有多个点，不能凭横向位置假定点与点一一配对，右边是各组得分边际百分比分布。面板(b)是各回合的分布及均值标注，调试前已修复题不纳入；更新规则式(4)保留新旧中分数更好者，意味着同一候选轨迹的非下降具有算法选择条件。均值0.890不是89%题目全对，更不能认作形式验证、生产 RTL 正确性保证或全部题库的 Pass@1。图形也不说明墙钟成本或测试集覆盖。"
     }
   ],
   "sources": {
@@ -6915,6 +6953,25 @@
       "sha256": "ad032b1cc8c78981fd721f67e78833cd52454316aa9acbe43dad8c8d53bee343",
       "license_evidence": "Exact arXiv v3 CC BY 4.0 previously verified, exact PDF SHA-256 matches gallery/licenses.json. F4, caption and §§4.1/4.3 inspected; no separate figure credit identified.",
       "modifications": "Whole F4 cropped and rasterized at 432 dpi; surrounding tables, caption and text excluded, original diagram unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "dac-2025-mage": {
+      "title": "MAGE: A Multi-Agent Engine for Automated RTL Code Generation",
+      "authors": [
+        "Yujie Zhao",
+        "Hejia Zhang",
+        "Hanxian Huang",
+        "Zhongming Yu",
+        "Jishen Zhao"
+      ],
+      "version": "arXiv v1 author preprint",
+      "doi": "10.48550/arXiv.2412.07822",
+      "url": "https://arxiv.org/pdf/2412.07822v1",
+      "bytes": 1120762,
+      "sha256": "2761814d5d60a34d1ca39410bb3190bd95017d3d0156ab842f353be8c13debcb",
+      "license_evidence": "Exact arXiv v1 CC BY 4.0 previously verified; exact source PDF hash matches gallery/licenses.json; F2/F4 caption, contents and §§III-B, IV-A/C checked for third-party figure credits, none found.",
+      "modifications": "F2/F4 whole figures cropped at 432 dpi, retaining all panels, legends, axes and annotations.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

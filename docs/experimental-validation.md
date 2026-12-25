@@ -759,3 +759,41 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 **数据 → 画法：** 按结构深度分组考察误差用分面曲线，说明每组节点数量和排除条件；汇总分数、分布尾部、消融和结构层级证据分开呈现。 对读 [F1 位置敏感算子](design-execution.md#trace-input-roles) 与 [F2/F3 图和序列的表示](design-execution.md#trace-graph-sequence)。
 
 </details>
+
+<a id="mage-f2"></a>
+## 原图卡：MAGE F2：不同抽样配置的条件误差分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两个题库的分题小提琴与单点、比例标注及虚线对照](../experimental/assets/dac-2025-mage-F2.png)](../experimental/assets/dac-2025-mage-F2.png)
+
+**F2，物理 p4，arXiv:2412.07822v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#mage-f2) · [原文](https://arxiv.org/pdf/2412.07822v1#page=4)。
+
+**先看图：** 紫点和蓝色小提琴都能说明温度单独造成效果差异吗？图中题目是完整基准吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III-B、图注显示低温 T=0,n=1 与高温 T=0.85,n=20 两套设置；§IV-A 还表示两套 top-p 分别为0.01与0.95。于是温度、采样预算及截断策略一同变化，不能视作温度单因素控制。两个面板分别为 VerilogEval-v1-Human、v2，Step 4之前已直接通过及两种配置均零均值误差的题被剔除；蓝色分布与紫色单点的观测次数不同；§III-B叙述用“最佳候选”，图注则以均值 mismatch 描述蓝色分布，须区分最佳值与均值，不能凭位置把蓝点全部解释为20次中最佳的一次。纵轴是归一化 mismatch，不等于题目 Pass@1；百分比注记若要作精确算术比较，需另明确作者计算参照。红色反例也不能因平均趋势而遗漏。
+
+**数据 → 画法：** 比较多次采样与单次结果时明确样本数、过滤规则和预算；按题配对展示点或分布，并将总基准通过率另报。 对读 [F1、F3 工具流程及检查点案例](design-specialized.md#mage-debug-evidence)，单个成功示例不能代替多题统计。
+
+</details>
+
+<a id="mage-f4"></a>
+## 原图卡：MAGE F4：候选分数散点、边际分布及调试回合小提琴
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![采样前后逐题散点与边际分布，以及不同调试回合的分数分布和均值](../experimental/assets/dac-2025-mage-F4.png)](../experimental/assets/dac-2025-mage-F4.png)
+
+**F4，物理 p6，arXiv:2412.07822v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#mage-f4) · [原文](https://arxiv.org/pdf/2412.07822v1#page=6)。
+
+**先看图：** 平均分数从0.669增加到0.890是否意味着89%的题目已经正确？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III-B 公式(2)令 s(r)=1−m(r)/tc(r)，其中 m 为 mismatch 数、tc 为测试检查数；面板(a)按题号对照无采样与最佳候选得分；同题可有多个点，不能凭横向位置假定点与点一一配对，右边是各组得分边际百分比分布。面板(b)是各回合的分布及均值标注，调试前已修复题不纳入；更新规则式(4)保留新旧中分数更好者，意味着同一候选轨迹的非下降具有算法选择条件。均值0.890不是89%题目全对，更不能认作形式验证、生产 RTL 正确性保证或全部题库的 Pass@1。图形也不说明墙钟成本或测试集覆盖。
+
+**数据 → 画法：** 多个对象的前后得分可用配对散点加边际分布；迭代过程同时展示分布和均值，报告进入阶段的样本规则、退出条件、成本与全题通过率。 对读 [F1、F3 工具流程及检查点案例](design-specialized.md#mage-debug-evidence)，单个成功示例不能代替多题统计。
+
+</details>

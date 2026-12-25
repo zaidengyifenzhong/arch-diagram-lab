@@ -414,6 +414,8 @@ F9 是非优化例子：模拟阵列按输入位片产生部分积，数字阵�
 
 <a id="reading-guide-dac-2025-pacq"></a>
 
+同版独立实验轨：[F2 采样预算与误差分布](../docs/experimental-validation.md#mage-f2) · [F4 候选得分和迭代分布](../docs/experimental-validation.md#mage-f4)。区别过滤后的局部候选误差、候选分数均值和全基准 Pass@1；本预印本 F1/F3 为非实验图，F2/F4 为实验图。
+
 ## PacQ: A SIMT Microarchitecture for Efficient Dataflow in Hyper-asymmetric GEMMs
 研究对象：CPU/GPU处理器与执行构件 / PacQ低比特GEMM SIMT微架构
 

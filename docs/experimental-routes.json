@@ -102,6 +102,8 @@
   "chassis-f10": "docs/experimental-validation.md#chassis-f10",
   "dicephy-f12": "docs/experimental-validation.md#dicephy-f12",
   "trace-f4": "docs/experimental-validation.md#trace-f4",
+  "mage-f2": "docs/experimental-validation.md#mage-f2",
+  "mage-f4": "docs/experimental-validation.md#mage-f4",
   "pipm-f15": "docs/experimental-sensitivity.md#pipm-f15",
   "原图卡同一负载的三档带宽": "docs/experimental-sensitivity.md#原图卡同一负载的三档带宽",
   "pipm-evidence-boundary": "docs/experimental-sensitivity.md#pipm-evidence-boundary",

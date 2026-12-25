@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **302 张实验原图（58 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **304 张实验原图（59 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -59,6 +59,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **MAGE F4：候选分数散点、边际分布及调试回合小提琴**<br>[<img src="../experimental/assets/dac-2025-mage-F4.png" alt="采样前后逐题散点与边际分布，以及不同调试回合的分数分布和均值" width="260">](../experimental/assets/dac-2025-mage-F4.png)<br>[读法](experimental-validation.md#mage-f4) · [署名](../experimental/README.md#mage-f4) | 多个对象的前后得分可用配对散点加边际分布；迭代过程同时展示分布和均值，报告进入阶段的样本规则、退出条件、成本与全题通过率。 |
+| **MAGE F2：不同抽样配置的条件误差分布**<br>[<img src="../experimental/assets/dac-2025-mage-F2.png" alt="两个题库的分题小提琴与单点、比例标注及虚线对照" width="260">](../experimental/assets/dac-2025-mage-F2.png)<br>[读法](experimental-validation.md#mage-f2) · [署名](../experimental/README.md#mage-f2) | 比较多次采样与单次结果时明确样本数、过滤规则和预算；按题配对展示点或分布，并将总基准通过率另报。 |
 | **TRACE F4：按电路逻辑层级分组的概率预测误差**<br>[<img src="../experimental/assets/dac-2026-trace-F4.png" alt="AIG和映射后网表各自逻辑层级上的平均绝对误差曲线" width="260">](../experimental/assets/dac-2026-trace-F4.png)<br>[读法](experimental-validation.md#trace-f4) · [署名](../experimental/README.md#trace-f4) | 按结构深度分组考察误差用分面曲线，说明每组节点数量和排除条件；汇总分数、分布尾部、消融和结构层级证据分开呈现。 |
 | **DICE PHY F12：真实芯片与模拟的核间最大延迟**<br>[<img src="../experimental/assets/isca-2026-dicephy-F12.png" alt="真实 AMD EPYC、DICE 与 HG 源核至目标核最大通信延迟曲线" width="260">](../experimental/assets/isca-2026-dicephy-F12.png)<br>[读法](experimental-validation.md#dicephy-f12) · [署名](../experimental/README.md#dicephy-f12) | 以同一物理映射索引对齐实测与模拟；保留片内／跨片界限和最大值、均值等统计定义，不把索引线图当时间序列。 |
 | **Chassis F10：估计成本与实测时间的散点关系**<br>[<img src="../experimental/assets/asplos-2025-chassis-F10.png" alt="九个目标估计成本对实测运行时间的散点分面" width="260">](../experimental/assets/asplos-2025-chassis-F10.png)<br>[读法](experimental-validation.md#chassis-f10) · [署名](../experimental/README.md#chassis-f10) | 估计值与测量配对用散点描述关系；如要验证数值校准，再报告匹配单位、残差或相对误差分布，不凭目测相关声称模型准确。 |
