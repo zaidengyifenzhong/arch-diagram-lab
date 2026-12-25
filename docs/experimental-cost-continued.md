@@ -229,3 +229,22 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 **数据 → 画法：** 由设备规格计算的派生指标单独说明公式、运算精度与峰值/有效分母；代际点图用不同形状及直接标签点名设备，不外推两条精度不同的趋势线。 参见 [VTC F3：存储映射](../gallery/papers/osdi2026-vtc.md#f3)、[F9端到端延迟](experimental-cost-continued.md#vtc-f9) 与 [F10分解](experimental-components-continued.md#vtc-f10)。
 
 </details>
+
+<a id="sp2rint-f11"></a>
+## 原图卡：规模扫描的三条线：串行时间、全量仿真与理想并行
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SP2RINT F11：传递矩阵探测时间随metasurface规模变化的三条系列。](../experimental/assets/dac-2026-sp2rint-F11.png)](../experimental/assets/dac-2026-sp2rint-F11.png)
+
+**F11，物理 p14，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f11) · [原文](https://arxiv.org/pdf/2505.18377v2#page=14)。
+
+**先看图：** 绿色接近零表示没有计算开销，还是有另一个并行资源假设？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VIII B 对比全尺寸模拟与分patch的探测时间。右端分别标1957 s、740 s和0.3 s，正文说所有patch理论上可并行，使理想时间相当于单patch模拟；绿线不能当作在固定资源上已测出的端到端加速。图横轴是meta-atom数量，不是模型层数；附录描述较大系统使用53的patch、32规模使用27，与§IV默认17不同。图上刻度32、62、92、122、152不是每个完整采样点的文本标注。
+
+**数据 → 画法：** 画并行上界或理想下界时，图例明确是否估算；同一规模下对照运行条件和资源预算，再用秒、加速比或吞吐做定量比较。 对读 [SP2RINT F2局部探测、F4误差来源的原文导读](../catalog/README.md#reading-guide-dac-2026-sp2rint)；尚不收录其非实验图。
+
+</details>

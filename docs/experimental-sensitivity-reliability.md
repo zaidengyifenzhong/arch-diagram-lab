@@ -155,3 +155,60 @@
 **数据 → 画法：** 多因素折线可让色/形编码方法、线型编码对象，用分面区分不可混同的模型和指标；跨图重用颜色时核对每个图例。 对读 [BP-SF F4：条件并行](../gallery/papers/hpca-2026-bpsf.md#f4) 与 [F12：串行迭代代价](experimental-sensitivity-continued.md#bpsf-f12)。
 
 </details>
+
+<a id="sp2rint-f9"></a>
+## 原图卡：双纵轴超参选取：图注说最好，曲线也这样说吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SP2RINT F9：(a)卷积核尺寸、(b)输出通道数，蓝色CE loss与绿色test accuracy。](../experimental/assets/dac-2026-sp2rint-F9.png)](../experimental/assets/dac-2026-sp2rint-F9.png)
+
+**F9，物理 p14，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f9) · [原文](https://arxiv.org/pdf/2505.18377v2#page=14)。
+
+**先看图：** 图注选3与4；这两个横轴取值都同时使绿线最高、蓝线最低吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VIII A 将核大小与光学输入端口数关联，将通道数量与输出探测区域数关联。两面板为独立扫描，纵轴左为CE loss、右为test accuracy，右轴范围还不同。原图(a)绿色最高点在尺寸2附近，(b)绿色峰值在通道数5附近而不是4；图注与正文仍明确选3和4，并称其最佳。保留这一可见不一致，不擅自更改实验数值或断言作者用了某种未述的联合评分。
+
+**数据 → 画法：** 双纵轴使用相同颜色标轴和系列时仍应明确量纲与优化方向。若要选折中配置，写出判据和固定参数；把各自最优点和最终选择分开标。 对读 [SP2RINT F2局部探测、F4误差来源的原文导读](../catalog/README.md#reading-guide-dac-2026-sp2rint)；尚不收录其非实验图。
+
+</details>
+
+<a id="sp2rint-f10"></a>
+## 原图卡：物理几何参数与准确率：两条指标能否用一个最优点总结？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SP2RINT F10：输入端口间距与宽度扫描，每面板双纵轴。](../experimental/assets/dac-2026-sp2rint-F10.png)](../experimental/assets/dac-2026-sp2rint-F10.png)
+
+**F10，物理 p14，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f10) · [原文](https://arxiv.org/pdf/2505.18377v2#page=14)。
+
+**先看图：** F10(b)选择0.2 µm，但绿色最大值在哪？两条线同时向下是否都意味着变好？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VIII A 扫描port spacing 0.4–0.8 µm和port width 0.1–0.5 µm。CE loss越小、test accuracy越高的方向不同；图注和正文称间距0.4、宽度0.2最佳，然而(b)绿线最高在0.1 µm，(a)蓝线最低点也并非0.4 µm。这里展示的是独立参数扫描，而非完整二维联合最优证明或实物测量。保留原文与图线差别。
+
+**数据 → 画法：** 多参数分别扫描要注明另一参数固定值、被扫描范围与选择标准；双轴图难以读出冲突时改用两个共享横轴的小面板。 对读 [SP2RINT F2局部探测、F4误差来源的原文导读](../catalog/README.md#reading-guide-dac-2026-sp2rint)；尚不收录其非实验图。
+
+</details>
+
+<a id="sp2rint-f12"></a>
+## 原图卡：多面板误差累积：同一层编号并不代表同一个输入规模
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SP2RINT F12：32/64/128/160 meta-atom规模的六层归一化L2误差与层位置。](../experimental/assets/dac-2026-sp2rint-F12.png)](../experimental/assets/dac-2026-sp2rint-F12.png)
+
+**F12，物理 p15，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f12) · [原文](https://arxiv.org/pdf/2505.18377v2#page=15)。
+
+**先看图：** 四个面板共享什么？第一层的误差相近能否说明六层后各规模表现相同？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VIII B 与图注：纵轴是相对参考场强的归一化 L2 误差，横轴是层号1–6，四个面板分别32、64、128、160 meta-atoms；不同规模的每个点分别比较对应参考场，而不是共用一个固定物理器件的重复试验。两条线为 SP2RINT 与 LPA，均有误差累积；相对参考由数值仿真而不是芯片实测（后续F13–F16明确FDFD ground truth）。第二面板小示意帮助定位层，不是额外样本。
+
+**数据 → 画法：** 比较不同系统规模的逐层误差时，共享坐标和方法图例；给每面板规模标注，另写参考计算方法与归一化口径，不能把跨层误差直接相加。 对读 [SP2RINT F2局部探测、F4误差来源的原文导读](../catalog/README.md#reading-guide-dac-2026-sp2rint)；尚不收录其非实验图。
+
+</details>

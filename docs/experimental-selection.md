@@ -201,6 +201,10 @@
 | 三联图的正交编码：比较方法、编码对象与噪声模型 | 多因素折线可让色/形编码方法、线型编码对象，用分面区分不可混同的模型和指标；跨图重用颜色时核对每个图例。 | [BP-SF F17](experimental-sensitivity-reliability.md#bpsf-f17) |
 | 从设备规格推导计算／带宽比：跨精度的两条趋势线能直接比较吗？ | 由设备规格计算的派生指标单独说明公式、运算精度与峰值/有效分母；代际点图用不同形状及直接标签点名设备，不外推两条精度不同的趋势线。 | [VTC F1](experimental-cost-continued.md#vtc-f1) |
 | 动机图怎样把计算图与三段实测代价对齐？ | 若瓶颈来自计算图局部，使用相同的子图框对齐前后耗时和kernel数，颜色编码算子类型，数字明确单位和测量边界；另用端到端图验证整体结果。 | [VTC F2](experimental-components-continued.md#vtc-f2) |
+| 双纵轴超参选取：图注说最好，曲线也这样说吗？ | 双纵轴使用相同颜色标轴和系列时仍应明确量纲与优化方向。若要选折中配置，写出判据和固定参数；把各自最优点和最终选择分开标。 | [SP2RINT F9](experimental-sensitivity-reliability.md#sp2rint-f9) |
+| 物理几何参数与准确率：两条指标能否用一个最优点总结？ | 多参数分别扫描要注明另一参数固定值、被扫描范围与选择标准；双轴图难以读出冲突时改用两个共享横轴的小面板。 | [SP2RINT F10](experimental-sensitivity-reliability.md#sp2rint-f10) |
+| 规模扫描的三条线：串行时间、全量仿真与理想并行 | 画并行上界或理想下界时，图例明确是否估算；同一规模下对照运行条件和资源预算，再用秒、加速比或吞吐做定量比较。 | [SP2RINT F11](experimental-cost-continued.md#sp2rint-f11) |
+| 多面板误差累积：同一层编号并不代表同一个输入规模 | 比较不同系统规模的逐层误差时，共享坐标和方法图例；给每面板规模标注，另写参考计算方法与归一化口径，不能把跨层误差直接相加。 | [SP2RINT F12](experimental-sensitivity-reliability.md#sp2rint-f12) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

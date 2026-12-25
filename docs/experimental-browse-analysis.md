@@ -91,6 +91,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **规模扫描的三条线：串行时间、全量仿真与理想并行**<br>[<img src="../experimental/assets/dac-2026-sp2rint-F11.png" alt="SP2RINT F11：传递矩阵探测时间随metasurface规模变化的三条系列。" width="260">](../experimental/assets/dac-2026-sp2rint-F11.png)<br>[读法](experimental-cost-continued.md#sp2rint-f11) · [署名](../experimental/README.md#sp2rint-f11) | 画并行上界或理想下界时，图例明确是否估算；同一规模下对照运行条件和资源预算，再用秒、加速比或吞吐做定量比较。 |
 | **从设备规格推导计算／带宽比：跨精度的两条趋势线能直接比较吗？**<br>[<img src="../experimental/assets/osdi2026-vtc-F1.png" alt="VTC F1：数据中心与边缘GPU的计算／带宽比，按年份和对数纵轴展示。" width="260">](../experimental/assets/osdi2026-vtc-F1.png)<br>[读法](experimental-cost-continued.md#vtc-f1) · [署名](../experimental/README.md#vtc-f1) | 由设备规格计算的派生指标单独说明公式、运算精度与峰值/有效分母；代际点图用不同形状及直接标签点名设备，不外推两条精度不同的趋势线。 |
 | **BALBOA：同样的横轴，比较的却不是同一组基线**<br>[<img src="../experimental/assets/osdi2026-balboa-F11.png" alt="BALBOA F11，FPGA预处理后直达GPU与经CPU内存复制两种延迟，柱间差值标注。" width="260">](../experimental/assets/osdi2026-balboa-F11.png)<br>[读法](experimental-cost-continued.md#balboa-f11) · [署名](../experimental/README.md#balboa-f11) | 同一系列图复用横轴有助对读，但必须重新标明对照条件、单位和色彩含义；可用并列柱直接标绝对差。 |
 | **ZK-Flex：一张组合图怎样区分绝对时间、倍数、消融和面积？**<br>[<img src="../experimental/assets/dac-2026-zkflex-F8.png" alt="ZK-Flex F8，四个面板展示两种带宽下的NTT时间、相对性能、逐级消融及核心数与带宽扫描。" width="260">](../experimental/assets/dac-2026-zkflex-F8.png)<br>[读法](experimental-cost-continued.md#zkflex-f8) · [署名](../experimental/README.md#zkflex-f8) | 多问题复合图采用独立面板，让绝对时延、共同基线倍数、消融状态与资源代价各自保留量纲；双纵轴只在两单位清晰标识时使用。 |

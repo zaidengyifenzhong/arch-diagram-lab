@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **324 张实验原图（61 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **328 张实验原图（62 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,9 +10,9 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/hpca-2026-bpsf-F16.png" alt="BP-SF F16，GPU版本与GPU_Est版本的小提琴，均值及最大值。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/hpca-2026-bpsf-F3.png" alt="BP-SF F3，四种物理错误率下命中精确率与召回率。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/hpca-2026-bpsf-F17.png" alt="BP-SF F17：(a,b)码容量LER对照、(c)电路级每轮LER。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/dac-2026-sp2rint-F12.png" alt="SP2RINT F12：32/64/128/160 meta-atom规模的六层归一化L2误差与层位置。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/osdi2026-vtc-F2.png" alt="VTC F2：计算图中的三块虚线框，标注原算法与优化后延迟和kernel数。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/osdi2026-vtc-F1.png" alt="VTC F1：数据中心与边缘GPU的计算／带宽比，按年份和对数纵轴展示。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
+| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/dac-2026-sp2rint-F11.png" alt="SP2RINT F11：传递矩阵探测时间随metasurface规模变化的三条系列。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -27,8 +27,8 @@
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
-- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：8 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：12 张完整原图。
+- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：11 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：13 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：24 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -1254,6 +1254,15 @@
 <a id="bpsf-f17"></a>
 [bpsf-f17](experimental-sensitivity-reliability.md#bpsf-f17)
 
+<a id="sp2rint-f9"></a>
+[sp2rint-f9](experimental-sensitivity-reliability.md#sp2rint-f9)
+
+<a id="sp2rint-f10"></a>
+[sp2rint-f10](experimental-sensitivity-reliability.md#sp2rint-f10)
+
+<a id="sp2rint-f12"></a>
+[sp2rint-f12](experimental-sensitivity-reliability.md#sp2rint-f12)
+
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)
 
@@ -1289,6 +1298,9 @@
 
 <a id="vtc-f1"></a>
 [vtc-f1](experimental-cost-continued.md#vtc-f1)
+
+<a id="sp2rint-f11"></a>
+[sp2rint-f11](experimental-cost-continued.md#sp2rint-f11)
 
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)

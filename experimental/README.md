@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 61 篇、324 张实验原图：其中固定样本论文 20 篇／124 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 62 篇、328 张实验原图：其中固定样本论文 21 篇／128 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -4224,3 +4224,55 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F2图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F2以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="sp2rint-f9"></a>
+## SP2RINT F9：双纵轴超参选取：图注说最好，曲线也这样说吗？
+
+[原文物理 p14](https://arxiv.org/pdf/2505.18377v2#page=14) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#sp2rint-f9)
+
+![SP2RINT F9：(a)卷积核尺寸、(b)输出通道数，蓝色CE loss与绿色test accuracy。](assets/dac-2026-sp2rint-F9.png)
+
+署名：Pingchuan Ma、Ziang Yin、Qi Jing、Zhengqi Gao、Nicholas Gangi、Boyang Zhang、Tsung-Wei Huang、Zhaoran Huang、Duane S. Boning、Yu Yao、Jiaqi Gu。*SP2RINT: Spatially-Decoupled Physics-Inspired ProgRessive INverse OpTimization for Scalable, PDE-Constrained Meta-Optical Neural Network Training*。[arXiv DOI 10.48550/arXiv.2505.18377](https://doi.org/10.48550/arXiv.2505.18377)。固定样本论文独立实验轨，精确长版；16页 [arXiv:2505.18377v2](https://arxiv.org/abs/2505.18377v2) PDF，不混用正式会议版图号及许可。源文件 14,927,784 字节，SHA-256 `2f8c251d93bc1071f26ec2d093dfd1854a8cf6474a2c3534dcd1ee22c7cec086`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F9以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="sp2rint-f10"></a>
+## SP2RINT F10：物理几何参数与准确率：两条指标能否用一个最优点总结？
+
+[原文物理 p14](https://arxiv.org/pdf/2505.18377v2#page=14) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#sp2rint-f10)
+
+![SP2RINT F10：输入端口间距与宽度扫描，每面板双纵轴。](assets/dac-2026-sp2rint-F10.png)
+
+署名：Pingchuan Ma、Ziang Yin、Qi Jing、Zhengqi Gao、Nicholas Gangi、Boyang Zhang、Tsung-Wei Huang、Zhaoran Huang、Duane S. Boning、Yu Yao、Jiaqi Gu。*SP2RINT: Spatially-Decoupled Physics-Inspired ProgRessive INverse OpTimization for Scalable, PDE-Constrained Meta-Optical Neural Network Training*。[arXiv DOI 10.48550/arXiv.2505.18377](https://doi.org/10.48550/arXiv.2505.18377)。固定样本论文独立实验轨，精确长版；16页 [arXiv:2505.18377v2](https://arxiv.org/abs/2505.18377v2) PDF，不混用正式会议版图号及许可。源文件 14,927,784 字节，SHA-256 `2f8c251d93bc1071f26ec2d093dfd1854a8cf6474a2c3534dcd1ee22c7cec086`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F10以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="sp2rint-f11"></a>
+## SP2RINT F11：规模扫描的三条线：串行时间、全量仿真与理想并行
+
+[原文物理 p14](https://arxiv.org/pdf/2505.18377v2#page=14) · [读图与统计边界](../docs/experimental-cost-continued.md#sp2rint-f11)
+
+![SP2RINT F11：传递矩阵探测时间随metasurface规模变化的三条系列。](assets/dac-2026-sp2rint-F11.png)
+
+署名：Pingchuan Ma、Ziang Yin、Qi Jing、Zhengqi Gao、Nicholas Gangi、Boyang Zhang、Tsung-Wei Huang、Zhaoran Huang、Duane S. Boning、Yu Yao、Jiaqi Gu。*SP2RINT: Spatially-Decoupled Physics-Inspired ProgRessive INverse OpTimization for Scalable, PDE-Constrained Meta-Optical Neural Network Training*。[arXiv DOI 10.48550/arXiv.2505.18377](https://doi.org/10.48550/arXiv.2505.18377)。固定样本论文独立实验轨，精确长版；16页 [arXiv:2505.18377v2](https://arxiv.org/abs/2505.18377v2) PDF，不混用正式会议版图号及许可。源文件 14,927,784 字节，SHA-256 `2f8c251d93bc1071f26ec2d093dfd1854a8cf6474a2c3534dcd1ee22c7cec086`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F11以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="sp2rint-f12"></a>
+## SP2RINT F12：多面板误差累积：同一层编号并不代表同一个输入规模
+
+[原文物理 p15](https://arxiv.org/pdf/2505.18377v2#page=15) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#sp2rint-f12)
+
+![SP2RINT F12：32/64/128/160 meta-atom规模的六层归一化L2误差与层位置。](assets/dac-2026-sp2rint-F12.png)
+
+署名：Pingchuan Ma、Ziang Yin、Qi Jing、Zhengqi Gao、Nicholas Gangi、Boyang Zhang、Tsung-Wei Huang、Zhaoran Huang、Duane S. Boning、Yu Yao、Jiaqi Gu。*SP2RINT: Spatially-Decoupled Physics-Inspired ProgRessive INverse OpTimization for Scalable, PDE-Constrained Meta-Optical Neural Network Training*。[arXiv DOI 10.48550/arXiv.2505.18377](https://doi.org/10.48550/arXiv.2505.18377)。固定样本论文独立实验轨，精确长版；16页 [arXiv:2505.18377v2](https://arxiv.org/abs/2505.18377v2) PDF，不混用正式会议版图号及许可。源文件 14,927,784 字节，SHA-256 `2f8c251d93bc1071f26ec2d093dfd1854a8cf6474a2c3534dcd1ee22c7cec086`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F12图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F12以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
