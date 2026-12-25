@@ -5226,6 +5226,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§3 以同一 AWS Graviton 4、clang -O3 条件比较 Verilator、ESSENT 的编译成本；图中上下分别为编译秒数、峰值内存 MB，均为对数刻度。随着目标核数增加，ESSENT 的额外编译开销明显；这不同于后文 F15 的七种 RTeAAL kernel，也不同于 F18 的 Intel Xeon 模拟耗时。不能由两枚柱的视觉高度求绝对差或把不同量纲相加；也不能用编译峰值内存代替运行时内存。"
+    },
+    {
+      "id": "isca-2026-grains-f4",
+      "source_id": "isca-2026-grains",
+      "figure": "F4",
+      "physical_page": 5,
+      "asset": "assets/isca-2026-grains-F4.png",
+      "sha256": "c032c3eed01a3f5b1278f7b50fc5b4b7ab83e6331357899e87138353ec1a7ec3",
+      "width": 1356,
+      "height": 348,
+      "crop_box_pdf_points": [
+        60,
+        608,
+        286,
+        666
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.1 对比两种软件在实际服务器上的存储配置，No-I/O 为零存储 I/O 性能开销的假设配置，作为各软件各输入规模的归一化分母（查询吞吐，单位查询数/秒）。服务器主存容量大于数据容量；SSD-G4/G5 是 PCIe 代际不同的实际 SSD 配置，不代表理想基准存在真实设备。每组 No-I/O 都标为 1，但不同组基线吞吐未给出，不能据柱高推断不同软件或输入规模的绝对查询速率。"
+    },
+    {
+      "id": "isca-2026-grains-f5",
+      "source_id": "isca-2026-grains",
+      "figure": "F5",
+      "physical_page": 5,
+      "asset": "assets/isca-2026-grains-F5.png",
+      "sha256": "533d98ac54b4d10b41661ee9b4f971fc7432dab9854be8e29609d14af5ef2978",
+      "width": 1356,
+      "height": 348,
+      "crop_box_pdf_points": [
+        327,
+        197,
+        553,
+        255
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.1 F4 固定大图数据，改变输入规模；F5 比较两个数据库规模。两种工具的表示方式不同，各自小/大数据库容量分别为 161/659 GB 与 231/822 GB；相同数据库名不等于相同内存字节数，也不是只改变物理 SSD 容量的控制实验。F5 仍按同组理想 No-I/O 归一化，不能用两组相对值倒推真实吞吐或 I/O 延迟比例。"
     }
   ],
   "sources": {
@@ -6303,6 +6341,31 @@
       "sha256": "801ca48e4362ae9c9f6b5414a8c94943d3e8a0c7358d29fa91dd12a908572a40",
       "license_evidence": "Exact arXiv v1 abstract page explicitly links CC BY 4.0; PDF SHA-256 equals prior public nonexperimental source. F15–17, captions and §7.1–7.3 reviewed; no separate credit or license exception observed. F18–21 are the authors’ own comparisons, captions and §7.3–7.5 reviewed; same SHA and exact CC BY 4.0 v1. No separate third-party chart attribution or license exception observed. F7/F8 authors’ own motivation experiments, captions and §3 including footnote 3 inspected; same SHA and exact CC BY 4.0 v1. No separate third-party chart attribution or license exception observed.",
       "modifications": "Whole F15–17 cropped at 432 dpi without caption; preserve axes, legends, plotted points and line styles. Whole F18–21 at 432 dpi, preserve panel markings, clipped-bar value labels, legends and axes; exclude captions. Whole F7/F8 at 432 dpi, preserve stacked bars, axes, panel boundaries and legends; exclude captions.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "isca-2026-grains": {
+      "title": "GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis",
+      "authors": [
+        "Nika Mansouri Ghiasi",
+        "Harun Mustafa",
+        "Talu Güloglu",
+        "Rakesh Nadig",
+        "Konstantina Koliogeorgi",
+        "Susana Rebolledo Ruiz",
+        "Marc Rautmann",
+        "Furkan Eris",
+        "Mohammad Sadrosadati",
+        "Jisung Park",
+        "Onur Mutlu"
+      ],
+      "version": "arXiv:2606.26468v1, 25 June 2026, 26-page author preprint; not asserted publisher-identical",
+      "doi": "10.48550/arXiv.2606.26468",
+      "url": "https://arxiv.org/pdf/2606.26468v1",
+      "bytes": 1666402,
+      "sha256": "58ca2a94883bee362ca04a52dd0e17eeb8cd975239d0f828b6ccd0476bb0df32",
+      "license_evidence": "Exact arXiv v1 abstract page explicitly links CC BY 4.0; PDF SHA-256 identical to earlier F6 license record. F4/F5 and captions, §3.1 reviewed; authors’ own storage I/O throughput comparisons, no separate figure credit or license exception observed.",
+      "modifications": "Whole F4/F5 cropped at 432 dpi, including axes, separate panels and legends, captions excluded.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

@@ -10,6 +10,8 @@ F6 计算型SSD系统总览与编号数据流
 
 GRAINS · arXiv v1固定版本；不独立断言正式会议身份或出版商版本一致。本轮仅F6，其余图未在本轮审核范围。
 
+同版独立实验轨：[F4 输入规模与存储 I/O](../../docs/experimental-sensitivity-continued.md#grains-f4) · [F5 数据规模与存储 I/O](../../docs/experimental-sensitivity-continued.md#grains-f5)。
+
 ## F6
 
 ### 图 6

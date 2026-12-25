@@ -798,3 +798,41 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 两个代价指标共享同一离散设计顺序；使用分面、共同图例及明确对数轴，并让读者对照 F7 的机制动机。 对读 [F14 工具流程](design-execution.md#rteaal-input-output)，先量化已有模拟器瓶颈，再解释张量表示设计。
 
 </details>
+
+<a id="grains-f4"></a>
+## 原图卡：GRAINS F4：输入规模下存储 I/O 的归一化吞吐
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两种软件分别绘制 SSD-G4、SSD-G5 和 No-I/O，三档输入规模的吞吐柱图](../experimental/assets/isca-2026-grains-F4.png)](../experimental/assets/isca-2026-grains-F4.png)
+
+**F4，物理 p5，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f4) · [原文](https://arxiv.org/pdf/2606.26468v1#page=5)。
+
+**先看图：** 两个面板中等高的 1 是同一个绝对吞吐吗？No-I/O 是一款真实 SSD 吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.1 对比两种软件在实际服务器上的存储配置，No-I/O 为零存储 I/O 性能开销的假设配置，作为各软件各输入规模的归一化分母（查询吞吐，单位查询数/秒）。服务器主存容量大于数据容量；SSD-G4/G5 是 PCIe 代际不同的实际 SSD 配置，不代表理想基准存在真实设备。每组 No-I/O 都标为 1，但不同组基线吞吐未给出，不能据柱高推断不同软件或输入规模的绝对查询速率。
+
+**数据 → 画法：** 体现输入规模与 I/O 配置的交互时采用并列柱、小多图、共同归一化轴；明确各面板和每组分母，并以文字标记理想配置。 对读 [F6 主机与SSD系统抽象](design-execution.md#grains-host-device)，只讨论图中存储层次和实验量纲。
+
+</details>
+
+<a id="grains-f5"></a>
+## 原图卡：GRAINS F5：数据库容量与输入规模不是同一个扫描变量
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两套软件对大小不同的数据库分别绘制三种存储配置的相对吞吐柱图](../experimental/assets/isca-2026-grains-F5.png)](../experimental/assets/isca-2026-grains-F5.png)
+
+**F5，物理 p5，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f5) · [原文](https://arxiv.org/pdf/2606.26468v1#page=5)。
+
+**先看图：** F4 和 F5 的横轴分别是什么？(i) 与 (ii) 中左侧数据库的 GB 数为何不同？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.1 F4 固定大图数据，改变输入规模；F5 比较两个数据库规模。两种工具的表示方式不同，各自小/大数据库容量分别为 161/659 GB 与 231/822 GB；相同数据库名不等于相同内存字节数，也不是只改变物理 SSD 容量的控制实验。F5 仍按同组理想 No-I/O 归一化，不能用两组相对值倒推真实吞吐或 I/O 延迟比例。
+
+**数据 → 画法：** 把输入规模和数据集规模分为两张图，横轴同时列数据集名及实际数据容量；同组归一化需与跨组容量差异分别标注。 对读 [F6 主机与SSD系统抽象](design-execution.md#grains-host-device)，只讨论图中存储层次和实验量纲。
+
+</details>

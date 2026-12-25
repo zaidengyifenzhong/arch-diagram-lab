@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 53 篇、275 张实验原图：其中固定样本论文 12 篇／75 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 54 篇、277 张实验原图：其中固定样本论文 13 篇／77 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -3587,3 +3587,29 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="grains-f4"></a>
+## GRAINS F4：GRAINS F4：输入规模下存储 I/O 的归一化吞吐
+
+[原文物理 p5](https://arxiv.org/pdf/2606.26468v1#page=5) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#grains-f4)
+
+![两种软件分别绘制 SSD-G4、SSD-G5 和 No-I/O，三档输入规模的吞吐柱图](assets/isca-2026-grains-F4.png)
+
+署名：Nika Mansouri Ghiasi、Harun Mustafa、Talu Güloglu、Rakesh Nadig、Konstantina Koliogeorgi、Susana Rebolledo Ruiz、Marc Rautmann、Furkan Eris、Mohammad Sadrosadati、Jisung Park、Onur Mutlu。*GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis*。[arXiv DOI 10.48550/arXiv.2606.26468](https://doi.org/10.48550/arXiv.2606.26468)。固定样本论文独立实验轨；26页 [arXiv:2606.26468v1](https://arxiv.org/abs/2606.26468v1) PDF，不混用正式会议版图号及许可。源文件 1,666,402 字节，SHA-256 `58ca2a94883bee362ca04a52dd0e17eeb8cd975239d0f828b6ccd0476bb0df32`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F4图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F4以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="grains-f5"></a>
+## GRAINS F5：GRAINS F5：数据库容量与输入规模不是同一个扫描变量
+
+[原文物理 p5](https://arxiv.org/pdf/2606.26468v1#page=5) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#grains-f5)
+
+![两套软件对大小不同的数据库分别绘制三种存储配置的相对吞吐柱图](assets/isca-2026-grains-F5.png)
+
+署名：Nika Mansouri Ghiasi、Harun Mustafa、Talu Güloglu、Rakesh Nadig、Konstantina Koliogeorgi、Susana Rebolledo Ruiz、Marc Rautmann、Furkan Eris、Mohammad Sadrosadati、Jisung Park、Onur Mutlu。*GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis*。[arXiv DOI 10.48550/arXiv.2606.26468](https://doi.org/10.48550/arXiv.2606.26468)。固定样本论文独立实验轨；26页 [arXiv:2606.26468v1](https://arxiv.org/abs/2606.26468v1) PDF，不混用正式会议版图号及许可。源文件 1,666,402 字节，SHA-256 `58ca2a94883bee362ca04a52dd0e17eeb8cd975239d0f828b6ccd0476bb0df32`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F5图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F5以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

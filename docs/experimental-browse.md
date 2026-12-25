@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **275 张实验原图（53 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **277 张实验原图（54 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -101,6 +101,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **GRAINS F5：数据库容量与输入规模不是同一个扫描变量**<br>[<img src="../experimental/assets/isca-2026-grains-F5.png" alt="两套软件对大小不同的数据库分别绘制三种存储配置的相对吞吐柱图" width="260">](../experimental/assets/isca-2026-grains-F5.png)<br>[读法](experimental-sensitivity-continued.md#grains-f5) · [署名](../experimental/README.md#grains-f5) | 把输入规模和数据集规模分为两张图，横轴同时列数据集名及实际数据容量；同组归一化需与跨组容量差异分别标注。 |
+| **GRAINS F4：输入规模下存储 I/O 的归一化吞吐**<br>[<img src="../experimental/assets/isca-2026-grains-F4.png" alt="两种软件分别绘制 SSD-G4、SSD-G5 和 No-I/O，三档输入规模的吞吐柱图" width="260">](../experimental/assets/isca-2026-grains-F4.png)<br>[读法](experimental-sensitivity-continued.md#grains-f4) · [署名](../experimental/README.md#grains-f4) | 体现输入规模与 I/O 配置的交互时采用并列柱、小多图、共同归一化轴；明确各面板和每组分母，并以文字标记理想配置。 |
 | **RTeAAL Sim F8：动机中的编译代价反例**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F8.png" alt="两种模拟器在相同八类目标规模上各自的编译秒数和峰值内存 MB，两幅对数轴柱图" width="260">](../experimental/assets/asplos-2026-rteaal-F8.png)<br>[读法](experimental-sensitivity-continued.md#rteaal-f8) · [署名](../experimental/README.md#rteaal-f8) | 两个代价指标共享同一离散设计顺序；使用分面、共同图例及明确对数轴，并让读者对照 F7 的机制动机。 |
 | **RTeAAL Sim F21：缩减宿主 LLC 的条件扫描**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F21.png" alt="Intel Xeon 8 核目标 SmallBOOM 的三档 LLC 容量，Verilator=1 的分组柱图" width="260">](../experimental/assets/asplos-2026-rteaal-F21.png)<br>[读法](experimental-sensitivity-continued.md#rteaal-f21) · [署名](../experimental/README.md#rteaal-f21) | 资源限制实验明确控制的是宿主还是目标；使用三档分组柱和统一组内基线，若需证明绝对稳定性可另附绝对秒数。 |
 | **RTeAAL Sim F19：编译优化开关改变排序**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F19.png" alt="clang -O0 下三种模拟器的目标规模扫描，模拟时间纵轴最高10000秒" width="260">](../experimental/assets/asplos-2026-rteaal-F19.png)<br>[读法](experimental-sensitivity-continued.md#rteaal-f19) · [署名](../experimental/README.md#rteaal-f19) | 消融实验固定设计规模、平台和方法编码；并排面板尽量共享纵轴，若数量级不同则显式标注各自轴范围和对照条件。 |
