@@ -7773,6 +7773,75 @@
       "attribution": "Qingyuan Liu, Liyan Chen, Haocheng Wang, Yanning Yang, Dong Du, Zhigang Mao, Naifeng Jing, Yubin Xia, and Haibo Chen. CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM. arXiv:2504.17584v2, 7 August 2026. Source: https://arxiv.org/abs/2504.17584v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 10 cropped from exact arXiv v2 PDF at 432 dpi; panel labels, arrows, legend and diagram content retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "CHIME F10：GPU与CHIME-PIM两行，实/虚线区分S0/S1子批，异步QKV/KV/attention传输。",
       "source_note": "图例定义实线/虚线边框分别为子批0/1，填色区分Batch、Prefill、Decode；箭头和小框在两设备之间表达异步传输及卸载/返回，长条的相对位置表示对齐意图。§VI-B以预测执行时间进行对齐，图中没有统一数值时间轴、不说明具体请求时延；与F17基于模拟评价抽出的单层时间条不同，F10是调度逻辑示意。"
+    },
+    {
+      "id": "arxiv-2504.17584v2-chime-F1-e29cebeefd5a92a9",
+      "asset": "assets/arxiv-2504.17584v2-chime-F1-e29cebeefd5a92a9.png",
+      "paper_id": "isca-2026-chime",
+      "paper_short": "CHIME · arXiv v2",
+      "paper_title": "CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "LLM推理逻辑工作流与算子层级",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 1500,
+      "height": 534,
+      "source_url": "https://arxiv.org/abs/2504.17584v2",
+      "source_page_url": "https://arxiv.org/pdf/2504.17584v2#page=2",
+      "source_version": "arXiv:2504.17584v2, 7 August 2026; not asserted publisher-identical",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact arXiv v2 PDF at 432 dpi; labels and diagram content retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Qingyuan Liu, Liyan Chen, Haocheng Wang, Yanning Yang, Dong Du, Zhigang Mao, Naifeng Jing, Yubin Xia, and Haibo Chen. CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM. arXiv:2504.17584v2, 7 August 2026. Source: https://arxiv.org/abs/2504.17584v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v2 PDF at 432 dpi; labels and diagram content retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "CHIME F1：预填充与解码请求、Decoder层、FC和Attention内部算子展开。",
+      "source_note": "§II-A说明左侧为prefill与decode请求的逻辑过程，右侧依次展开模型层内的QKV生成、attention、projection、feed-forward及attention局部运算；线条与虚框是运算及层级关系。图中的颜色分类刻画FC和Attention的不同运算角色，而不是硬件安放位置；不含GPU、DIMM-PIM的设备分工及实测时长。实际系统边界要读F6，不能按常见LLM流程图自行假定GPU与内存的通信。"
+    },
+    {
+      "id": "arxiv-2504.17584v2-chime-F2-cc7bf3141995bf30",
+      "asset": "assets/arxiv-2504.17584v2-chime-F2-cc7bf3141995bf30.png",
+      "paper_id": "isca-2026-chime",
+      "paper_short": "CHIME · arXiv v2",
+      "paper_title": "CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "定性roofline模型与两种瓶颈示意",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1512,
+      "height": 1326,
+      "source_url": "https://arxiv.org/abs/2504.17584v2",
+      "source_page_url": "https://arxiv.org/pdf/2504.17584v2#page=3",
+      "source_version": "arXiv:2504.17584v2, 7 August 2026; not asserted publisher-identical",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact arXiv v2 PDF at 432 dpi; labels and diagram content retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Qingyuan Liu, Liyan Chen, Haocheng Wang, Yanning Yang, Dong Du, Zhigang Mao, Naifeng Jing, Yubin Xia, and Haibo Chen. CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM. arXiv:2504.17584v2, 7 August 2026. Source: https://arxiv.org/abs/2504.17584v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v2 PDF at 432 dpi; labels and diagram content retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "CHIME F2：GPU/ACC子批示意，DRM批量-吞吐量曲线及CPU/HBM-PIM/DIMM-PIM三类符号化示例。",
+      "source_note": "§III-A明确(b)是定性DRM示意，batch和吞吐量关系可由理论或profile确定，但本图仅有符号、无具体数值刻度。上部(a)画出两个设备相对快慢导致的气泡；中部区分FC曲线、注意力吞吐上界和容量允许的最大batch；下部三个子图用min表示两种约束的较小者。示例不能当成给定配置的实测吞吐或定量误差验证；数值模拟应对读F3/F4。"
+    },
+    {
+      "id": "arxiv-2504.17584v2-chime-F5-917a316d736017a6",
+      "asset": "assets/arxiv-2504.17584v2-chime-F5-917a316d736017a6.png",
+      "paper_id": "isca-2026-chime",
+      "paper_short": "CHIME · arXiv v2",
+      "paper_title": "CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "升级计算设备后瓶颈位置改变的模型示意",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 1392,
+      "height": 576,
+      "source_url": "https://arxiv.org/abs/2504.17584v2",
+      "source_page_url": "https://arxiv.org/pdf/2504.17584v2#page=6",
+      "source_version": "arXiv:2504.17584v2, 7 August 2026; not asserted publisher-identical",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact arXiv v2 PDF at 432 dpi; labels and diagram content retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Qingyuan Liu, Liyan Chen, Haocheng Wang, Yanning Yang, Dong Du, Zhigang Mao, Naifeng Jing, Yubin Xia, and Haibo Chen. CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM. arXiv:2504.17584v2, 7 August 2026. Source: https://arxiv.org/abs/2504.17584v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from exact arXiv v2 PDF at 432 dpi; labels and diagram content retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "CHIME F5：两个DRM示意面板，由GPU Upgrade箭头连接，T_DP与T_HP相对大小交换。",
+      "source_note": "§III-D以计算设备变化举例：图中GPU的FC曲线相对提升，而DIMM-PIM带宽上界和HBM-PIM容量标线是两种不同约束。T_DP与T_HP不等式在两个示意面板交换，表达瓶颈可能迁移，而不是某两款芯片的实测速度或普适排序。没有数值刻度，也不该按曲线倾角估算增益；对读F3、F4(d)中不同FC配置的定量模拟，并保留其各自色条。"
     }
   ],
   "paper_objects": [
@@ -9745,9 +9814,30 @@
       "primary_object": "专用加速器与可重构/存内计算平台",
       "specific_object": "CHIME GPU–DIMM-PIM推理平台",
       "conditional_design_advice": "若贡献涉及跨设备分工，可用总览图明确系统边界、数据路径与工作分配；部件或流水图用于展开关键机制。这是本篇示例，不是必备图模板。",
-      "this_paper_figure_sequence": "F6 系统边界 → F7 rank/bank PU与局部流水 → F8 元素／head的存储重排 → F9 rankset通信与计算分工 → F10 跨设备子批时序",
-      "source_ambiguity_or_scope": "CHIME · arXiv v2固定版本；源PDF哈希与既有许可记录匹配；不独立断言正式会议身份或出版商版本一致。非实验F6/F7/F8/F9/F10已收录；实验图另见独立实验轨。其他示意图不在本轮审核范围。",
+      "this_paper_figure_sequence": "F1 运算背景 → F2/F5 定性瓶颈模型 → F6 系统边界 → F7 rank/bank PU与局部流水 → F8 元素／head的存储重排 → F9 rankset通信与计算分工 → F10 跨设备子批时序",
+      "source_ambiguity_or_scope": "CHIME · arXiv v2固定版本；源PDF哈希与既有许可记录匹配；不独立断言正式会议身份或出版商版本一致。非实验F1/F2/F5/F6–F10与独立实验轨F3/F4/F11–F17共17张同版原图；F2/F5是无数值坐标的定性模型示意，不等同于定量实验。",
       "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            2
+          ],
+          "url": "https://arxiv.org/pdf/2504.17584v2#page=2"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2504.17584v2#page=3"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://arxiv.org/pdf/2504.17584v2#page=6"
+        },
         {
           "figure_id": "F6",
           "pdf_pages": [
@@ -11511,5 +11601,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录85篇论文的351个非实验图示条目（348个原图条目及3个机制子区域／非整图）。其中固定100篇样本为43篇／202条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs 共42篇／149条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录85篇论文的354个非实验图示条目（351个原图条目及3个机制子区域／非整图）。其中固定100篇样本为43篇／205条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs 共42篇／149条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

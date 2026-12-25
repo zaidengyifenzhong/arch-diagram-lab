@@ -1,15 +1,56 @@
 # CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM
 
-[返回图集](../README.md) · CHIME · arXiv v2 · 5个非实验图示条目
+[返回图集](../README.md) · CHIME · arXiv v2 · 8个非实验图示条目
 
 研究对象：专用加速器与可重构/存内计算平台 / CHIME GPU–DIMM-PIM推理平台
 
 若贡献涉及跨设备分工，可用总览图明确系统边界、数据路径与工作分配；部件或流水图用于展开关键机制。这是本篇示例，不是必备图模板。
 
-F6 系统边界 → F7 rank/bank PU与局部流水 → F8 元素／head的存储重排 → F9 rankset通信与计算分工 → F10 跨设备子批时序
+F1 运算背景 → F2/F5 定性瓶颈模型 → F6 系统边界 → F7 rank/bank PU与局部流水 → F8 元素／head的存储重排 → F9 rankset通信与计算分工 → F10 跨设备子批时序
 
-CHIME · arXiv v2固定版本；源PDF哈希与既有许可记录匹配；不独立断言正式会议身份或出版商版本一致。非实验F6/F7/F8/F9/F10已收录；实验图另见独立实验轨。其他示意图不在本轮审核范围。
+CHIME · arXiv v2固定版本；源PDF哈希与既有许可记录匹配；不独立断言正式会议身份或出版商版本一致。非实验F1/F2/F5/F6–F10与独立实验轨F3/F4/F11–F17共17张同版原图；F2/F5是无数值坐标的定性模型示意，不等同于定量实验。
 
+## F1
+
+**非实验图 · LLM推理逻辑工作流与算子层级**
+
+![CHIME F1：预填充与解码请求、Decoder层、FC和Attention内部算子展开。](../assets/arxiv-2504.17584v2-chime-F1-e29cebeefd5a92a9.png)
+
+[原文物理 p2](https://arxiv.org/pdf/2504.17584v2#page=2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选](../../docs/design-organization.md#chime-conceptual-rooflines)
+
+§II-A说明左侧为prefill与decode请求的逻辑过程，右侧依次展开模型层内的QKV生成、attention、projection、feed-forward及attention局部运算；线条与虚框是运算及层级关系。图中的颜色分类刻画FC和Attention的不同运算角色，而不是硬件安放位置；不含GPU、DIMM-PIM的设备分工及实测时长。实际系统边界要读F6，不能按常见LLM流程图自行假定GPU与内存的通信。
+
+署名：Qingyuan Liu, Liyan Chen, Haocheng Wang, Yanning Yang, Dong Du, Zhigang Mao, Naifeng Jing, Yubin Xia, and Haibo Chen. CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM. arXiv:2504.17584v2, 7 August 2026. Source: https://arxiv.org/abs/2504.17584v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v2 PDF at 432 dpi; labels and diagram content retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[312, 52, 562, 141]` PDF点；432 dpi；1500×534；PNG SHA-256 `e29cebeefd5a92a9cfa7c6fc7b3ea5acefc0bb67c07675b899241525fa66b990`。
+
+## F2
+
+**非实验图 · 定性roofline模型与两种瓶颈示意**
+
+![CHIME F2：GPU/ACC子批示意，DRM批量-吞吐量曲线及CPU/HBM-PIM/DIMM-PIM三类符号化示例。](../assets/arxiv-2504.17584v2-chime-F2-cc7bf3141995bf30.png)
+
+[原文物理 p3](https://arxiv.org/pdf/2504.17584v2#page=3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选](../../docs/design-organization.md#chime-conceptual-rooflines)
+
+§III-A明确(b)是定性DRM示意，batch和吞吐量关系可由理论或profile确定，但本图仅有符号、无具体数值刻度。上部(a)画出两个设备相对快慢导致的气泡；中部区分FC曲线、注意力吞吐上界和容量允许的最大batch；下部三个子图用min表示两种约束的较小者。示例不能当成给定配置的实测吞吐或定量误差验证；数值模拟应对读F3/F4。
+
+署名：Qingyuan Liu, Liyan Chen, Haocheng Wang, Yanning Yang, Dong Du, Zhigang Mao, Naifeng Jing, Yubin Xia, and Haibo Chen. CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM. arXiv:2504.17584v2, 7 August 2026. Source: https://arxiv.org/abs/2504.17584v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v2 PDF at 432 dpi; labels and diagram content retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[48, 52, 300, 273]` PDF点；432 dpi；1512×1326；PNG SHA-256 `cc7bf3141995bf30e44222038701f72818cb5e37f83c3d1e403257d2a243efaf`。
+
+## F5
+
+**非实验图 · 升级计算设备后瓶颈位置改变的模型示意**
+
+![CHIME F5：两个DRM示意面板，由GPU Upgrade箭头连接，T_DP与T_HP相对大小交换。](../assets/arxiv-2504.17584v2-chime-F5-917a316d736017a6.png)
+
+[原文物理 p6](https://arxiv.org/pdf/2504.17584v2#page=6) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选](../../docs/design-organization.md#chime-conceptual-rooflines)
+
+§III-D以计算设备变化举例：图中GPU的FC曲线相对提升，而DIMM-PIM带宽上界和HBM-PIM容量标线是两种不同约束。T_DP与T_HP不等式在两个示意面板交换，表达瓶颈可能迁移，而不是某两款芯片的实测速度或普适排序。没有数值刻度，也不该按曲线倾角估算增益；对读F3、F4(d)中不同FC配置的定量模拟，并保留其各自色条。
+
+署名：Qingyuan Liu, Liyan Chen, Haocheng Wang, Yanning Yang, Dong Du, Zhigang Mao, Naifeng Jing, Yubin Xia, and Haibo Chen. CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM. arXiv:2504.17584v2, 7 August 2026. Source: https://arxiv.org/abs/2504.17584v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from exact arXiv v2 PDF at 432 dpi; labels and diagram content retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[59, 56, 291, 152]` PDF点；432 dpi；1392×576；PNG SHA-256 `917a316d736017a60fd860caf3942ff58a48a6799792c99d19e345f4ca81bf87`。
 ## F6
 
 ### 图 6
@@ -88,3 +129,8 @@ CHIME · arXiv v2固定版本；源PDF哈希与既有许可记录匹配；不独
 署名：Qingyuan Liu, Liyan Chen, Haocheng Wang, Yanning Yang, Dong Du, Zhigang Mao, Naifeng Jing, Yubin Xia, and Haibo Chen. CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM. arXiv:2504.17584v2, 7 August 2026. Source: https://arxiv.org/abs/2504.17584v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 10 cropped from exact arXiv v2 PDF at 432 dpi; panel labels, arrows, legend and diagram content retained; main caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[76, 53, 540, 128]` PDF点；432 dpi；2784×450；PNG SHA-256 `d7b6c592fc6ece2ee1cc34c0e763b8ea74d5f0bacd095b4e7d86247209bf2c7e`。
+
+
+## 定量评价原图
+
+[二维容量／带宽等高图 F3/F4](../../docs/experimental-sensitivity-continued.md#chime-f3) · [端到端比较 F11/F12/F13](../../docs/experimental-sensitivity-continued.md#chime-f11) · [消融 F14](../../docs/experimental-components-continued.md#chime-f14) · [调度 F15](../../docs/experimental-sensitivity-continued.md#chime-f15) · [通信和能耗 F16](../../docs/experimental-cost-continued.md#chime-f16) · [模拟代表批时间线 F17](../../docs/experimental-time.md#chime-f17)。同版17张图的双轨入口，不意味着已复现论文实验。

@@ -4,7 +4,7 @@
 
 入口核算与未完成清单：[固定100篇原图／图号级导读覆盖](../docs/catalog-access-coverage.md)。这不是全篇完成率。
 
-当前收录43篇论文的202个非实验图示条目（200个原图条目及2个明确标注的机制子区域／非整图）。实验结果、测量照片及未分离的混合整图不纳入；100篇目录不等于100篇研究或授权完成。
+当前收录43篇论文的205个非实验图示条目（203个原图条目及2个明确标注的机制子区域／非整图）。实验结果、测量照片及未分离的混合整图不纳入；100篇目录不等于100篇研究或授权完成。
 
 全图库还包含固定100篇之外的补充文献；[当前整体／固定样本／补充数量及全部补充图页](../docs/catalog-access-coverage.md#gallery-summary)由清单自动汇总，不增加本固定样本或其分类覆盖完成量。
 
@@ -871,9 +871,9 @@ Ci 取任务时先查自己的 Master，空了才查自己的 Auxiliary，取到
 研究对象：专用加速器与可重构/存内计算平台 / CHIME GPU–DIMM-PIM推理平台
 
 [原文来源](https://arxiv.org/pdf/2504.17584v2)
-CHIME · arXiv v2固定版本；源PDF哈希与既有许可记录匹配；不独立断言正式会议身份或出版商版本一致。非实验F6/F7/F8/F9/F10已收录；实验图另见独立实验轨。其他示意图不在本轮审核范围。
+CHIME · arXiv v2固定版本；源PDF哈希与既有许可记录匹配；不独立断言正式会议身份或出版商版本一致。非实验F1/F2/F5/F6–F10与独立实验轨F3/F4/F11–F17共17张同版原图；F2/F5是无数值坐标的定性模型示意，不等同于定量实验。
 
-[查看5个已收录图示条目](../gallery/papers/isca-2026-chime.md)；独立实验轨：[F11/F12/F13](../docs/experimental-sensitivity-continued.md#chime-f11)、[F14](../docs/experimental-components-continued.md#chime-f14)、[F15](../docs/experimental-sensitivity-continued.md#chime-f15)、[F16](../docs/experimental-cost-continued.md#chime-f16)、[F3/F4](../docs/experimental-sensitivity-continued.md#chime-f3)、[F17](../docs/experimental-time.md#chime-f17)（9张原图，含建模等高图、归一化、扩展、消融、调度、通信开销、能耗及代表批次时间线）。
+[查看8个已收录图示条目](../gallery/papers/isca-2026-chime.md)；独立实验轨：[F11/F12/F13](../docs/experimental-sensitivity-continued.md#chime-f11)、[F14](../docs/experimental-components-continued.md#chime-f14)、[F15](../docs/experimental-sensitivity-continued.md#chime-f15)、[F16](../docs/experimental-cost-continued.md#chime-f16)、[F3/F4](../docs/experimental-sensitivity-continued.md#chime-f3)、[F17](../docs/experimental-time.md#chime-f17)（9张原图，含建模等高图、归一化、扩展、消融、调度、通信开销、能耗及代表批次时间线）。
 
 ## DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures
 研究对象：编译器、语言与中间表示 / DCC PIM内核编译器

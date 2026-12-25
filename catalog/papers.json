@@ -4,9 +4,9 @@
   "counts": {
     "papers": 100,
     "papers_with_selected_figures": 43,
-    "selected_figures": 202,
+    "selected_figures": 205,
     "papers_without_public_figures": 57,
-    "original_figure_entries": 200,
+    "original_figure_entries": 203,
     "mechanism_subregions": 2
   },
   "scope": [
@@ -1498,11 +1498,14 @@
       ],
       "source_version": "arXiv:2504.17584v2, 7 August 2026; not asserted publisher-identical",
       "source_identity": "linked_source_not_asserted_publisher_identical",
-      "source_note": "CHIME · arXiv v2固定版本；源PDF哈希与既有许可记录匹配；不独立断言正式会议身份或出版商版本一致。非实验F6/F7/F8/F9/F10已收录；实验图另见独立实验轨。其他示意图不在本轮审核范围。",
+      "source_note": "CHIME · arXiv v2固定版本；源PDF哈希与既有许可记录匹配；不独立断言正式会议身份或出版商版本一致。非实验F1/F2/F5/F6–F10与独立实验轨F3/F4/F11–F17共17张同版原图；F2/F5是无数值坐标的定性模型示意，不等同于定量实验。",
       "public_gallery": {
         "status": "selected_nonexperimental_figures_only",
-        "figure_count": 5,
+        "figure_count": 8,
         "figure_numbers": [
+          1,
+          2,
+          5,
           6,
           7,
           8,

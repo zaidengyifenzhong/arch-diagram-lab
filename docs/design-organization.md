@@ -888,3 +888,58 @@ F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一
 </details>
 
 [返回数据流缩略图](design-browse.md#browse-flow) · [返回状态缩略图](design-browse-runtime.md#browse-state-cards)
+
+<a id="chime-conceptual-rooflines"></a>
+## 102. CHIME：从算法结构到定性瓶颈模型
+
+对照[三张机制图](design-organization.md#chime-layout-overlap)。此处的F2/F5使用无数值刻度的示意曲线，而[F3/F4](experimental-sensitivity-continued.md#chime-f3)才展示带物理量和色标的定量模拟结果。把模型如何表达、数值如何获得及实际性能检验分成三件事。
+
+### F1 · LLM推理逻辑工作流与算子层级
+
+[![CHIME F1：预填充与解码请求、Decoder层、FC和Attention内部算子展开。](../gallery/assets/arxiv-2504.17584v2-chime-F1-e29cebeefd5a92a9.png)](../gallery/papers/isca-2026-chime.md#f1)
+
+*固定样本原图 · arXiv:2504.17584v2，物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/isca-2026-chime.md#f1) · [原文页](https://arxiv.org/pdf/2504.17584v2#page=2)*
+
+**先看图：** 左边Decoder序列、右侧两次放大是不同硬件模块的逐级传输吗？
+
+<details><summary>答案与可复用画法</summary>
+
+§II-A说明左侧为prefill与decode请求的逻辑过程，右侧依次展开模型层内的QKV生成、attention、projection、feed-forward及attention局部运算；线条与虚框是运算及层级关系。图中的颜色分类刻画FC和Attention的不同运算角色，而不是硬件安放位置；不含GPU、DIMM-PIM的设备分工及实测时长。实际系统边界要读F6，不能按常见LLM流程图自行假定GPU与内存的通信。
+
+**画法：** 先画逻辑工作流与计算层级，再单独画设备分区；明确放大框只改变描述粒度，不给计算单元数和物理拓扑。
+
+</details>
+
+### F2 · 定性roofline模型与两种瓶颈示意
+
+[![CHIME F2：GPU/ACC子批示意，DRM批量-吞吐量曲线及CPU/HBM-PIM/DIMM-PIM三类符号化示例。](../gallery/assets/arxiv-2504.17584v2-chime-F2-cc7bf3141995bf30.png)](../gallery/papers/isca-2026-chime.md#f2)
+
+*固定样本原图 · arXiv:2504.17584v2，物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/isca-2026-chime.md#f2) · [原文页](https://arxiv.org/pdf/2504.17584v2#page=3)*
+
+**先看图：** 有轴和曲线的图就一定是实测实验图吗？交点的符号能直接读出具体token/s吗？
+
+<details><summary>答案与可复用画法</summary>
+
+§III-A明确(b)是定性DRM示意，batch和吞吐量关系可由理论或profile确定，但本图仅有符号、无具体数值刻度。上部(a)画出两个设备相对快慢导致的气泡；中部区分FC曲线、注意力吞吐上界和容量允许的最大batch；下部三个子图用min表示两种约束的较小者。示例不能当成给定配置的实测吞吐或定量误差验证；数值模拟应对读F3/F4。
+
+**画法：** 概念模型可用符号截点和同色曲线解释约束如何改变，同时在标题明确示意性质；如需得出数值结论，另画具备单位、数据来源、刻度和配置的评估图。
+
+</details>
+
+### F5 · 升级计算设备后瓶颈位置改变的模型示意
+
+[![CHIME F5：两个DRM示意面板，由GPU Upgrade箭头连接，T_DP与T_HP相对大小交换。](../gallery/assets/arxiv-2504.17584v2-chime-F5-917a316d736017a6.png)](../gallery/papers/isca-2026-chime.md#f5)
+
+*固定样本原图 · arXiv:2504.17584v2，物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/isca-2026-chime.md#f5) · [原文页](https://arxiv.org/pdf/2504.17584v2#page=6)*
+
+**先看图：** 两面板交点顺序交换是否说明任意GPU升级都让HBM-PIM优于DIMM-PIM？
+
+<details><summary>答案与可复用画法</summary>
+
+§III-D以计算设备变化举例：图中GPU的FC曲线相对提升，而DIMM-PIM带宽上界和HBM-PIM容量标线是两种不同约束。T_DP与T_HP不等式在两个示意面板交换，表达瓶颈可能迁移，而不是某两款芯片的实测速度或普适排序。没有数值刻度，也不该按曲线倾角估算增益；对读F3、F4(d)中不同FC配置的定量模拟，并保留其各自色条。
+
+**画法：** 比较不同设计情景时保持坐标语义与原有约束线，突出改变的曲线和交点；将无刻度定性图与有数值的实验图区分，不用示意形状充当证据。
+
+</details>
+
+[返回数据流缩略图](design-browse.md#browse-flow) · [返回状态缩略图](design-browse-runtime.md#browse-state-cards)

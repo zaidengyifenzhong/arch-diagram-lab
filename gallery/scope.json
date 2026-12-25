@@ -351,7 +351,10 @@
     "arxiv-2504.03732v4-sage-F8-1ab4e6a781f533a6",
     "arxiv-2504.17584v2-chime-F8-3c438a7f3c4c76f0",
     "arxiv-2504.17584v2-chime-F9-0530c71a70a3f097",
-    "arxiv-2504.17584v2-chime-F10-d7b6c592fc6ece2e"
+    "arxiv-2504.17584v2-chime-F10-d7b6c592fc6ece2e",
+    "arxiv-2504.17584v2-chime-F1-e29cebeefd5a92a9",
+    "arxiv-2504.17584v2-chime-F2-cc7bf3141995bf30",
+    "arxiv-2504.17584v2-chime-F5-917a316d736017a6"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -391,8 +394,8 @@
   ],
   "coverage": {
     "papers": 85,
-    "entries": 351,
-    "original_figure_entries": 348,
+    "entries": 354,
+    "original_figure_entries": 351,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [

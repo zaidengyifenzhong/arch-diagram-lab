@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **101 个案例、250 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **102 个案例、253 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -12,15 +12,15 @@
 |---|---|
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2024-chiplet-gym-F4-642707cba2ef3d58.png" alt="Chiplet-Gym F4：四种AI芯粒与HBM布置，标出示例最远路径7、7、6、3 hops。" width="240">](design-browse.md#browse-hardware-tool) |
 | [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/micro-2025-modern-gpu-F3-e6a5144383da4169.png" alt="Modern GPU F3：一个展开sub-core、三个折叠sub-core、共享指令/数据存储及固定与可变延迟路径。" width="240">](design-browse.md#browse-structure) |
-| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2504.17584v2-chime-F10-d7b6c592fc6ece2e.png" alt="CHIME F10：GPU与CHIME-PIM两行，实/虚线区分S0/S1子批，异步QKV/KV/attention传输。" width="240">](design-browse.md#browse-flow) |
+| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2504.17584v2-chime-F1-e29cebeefd5a92a9.png" alt="CHIME F1：预填充与解码请求、Decoder层、FC和Attention内部算子展开。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2511.15503v5-dcc-F6-0e38d70a4ce10855.png" alt="DCC F6：Python QKV kernel、QKV_Layer、预加载和GPT-3模型调用的行号示例。" width="240">](design-browse-runtime.md#browse-software-cards) |
-| [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2504.17584v2-chime-F8-3c438a7f3c4c76f0.png" alt="CHIME F8：64-bit数据总线、Rank PU及两类head到DRAM芯片映射。" width="240">](design-browse-runtime.md#browse-state-cards) |
+| [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2504.17584v2-chime-F5-917a316d736017a6.png" alt="CHIME F5：两个DRM示意面板，由GPU Upgrade箭头连接，TD P与TH P相对大小交换。" width="240">](design-browse-runtime.md#browse-state-cards) |
 | [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2025-kis-s-F1-48470a10ad538960.png" alt="KIS-S F1：A合成负载、B单节点 KISim、C Kubernetes 控制面与 D KIScaler 伸缩反馈。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
 - [系统边界、协议与资源表示](design-systems.md)：65 张完整原图卡。
-- [硬件组织、接口与工作划分](design-organization.md)：55 张完整原图卡。
+- [硬件组织、接口与工作划分](design-organization.md)：58 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
 
@@ -439,6 +439,9 @@
 
 <a id="chime-layout-overlap"></a>
 [chime-layout-overlap](design-organization.md#chime-layout-overlap)
+
+<a id="chime-conceptual-rooflines"></a>
+[chime-conceptual-rooflines](design-organization.md#chime-conceptual-rooflines)
 
 <a id="fault-channels"></a>
 [fault-channels](design-execution.md#fault-channels)
