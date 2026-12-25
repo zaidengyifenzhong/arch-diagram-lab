@@ -529,3 +529,60 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 **数据 → 画法：** 少量异质的成对比较保留原始点，按工作负载和来源编码，注明每点比较对象及误差定义；无需强行用箱线概括有限配置对。 对读 [F5运行时间预测](#nugget-f5) · [F6测量边界](#nugget-f6)。
 
 </details>
+
+<a id="nugget-f8"></a>
+## 原图卡：图注说微架构固定，目标配置真的完全相同吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Nugget F8：Config 3与4五个NPB负载的完整运行speedup基准、K-means及Random预测分组柱。](../experimental/assets/hpca-2026-nugget-F8.png)](../experimental/assets/hpca-2026-nugget-F8.png)
+
+**F8，物理 p11，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f8) · [原文](https://arxiv.org/pdf/2509.02873v2#page=11) · [Table III配置表](https://arxiv.org/pdf/2509.02873v2#page=11)。
+
+**先看图：** F8图注说微架构固定。两边都叫Base OOO，能否写成严格的ISA单因素消融？回到表III找两项仍然变化的配置。
+
+<details><summary>核对答案与选图建议</summary>
+
+F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-core、Config 4为Arm 8-core，均为Base OOO @4 GHz且列出的L1/L2容量相同，内存带宽分别印为38.4 GB/s与76.8 GiB/s，单位按原表保留，不替作者校正。§V-A2更谨慎地说ISA是主要差异，并指出Arm二进制开启向量化、x86没有。单线程负载不等于两台建模系统的资源配置完全相等。本图的蓝柱为完整负载speedup基准，橙绿柱为两种采样方法预测speedup，柱上的有符号百分比是预测差异而非ISA加速幅度。作者报告平均绝对误差Random 5%、K-means 2.0%；不能据此严格归因于ISA、核心数或带宽之一。
+
+**数据 → 画法：** 比较目标硬件先固定配置ID，在图旁列明实际不变量及变化项；同一对象的完整执行结果与预测并排，明确百分比误差和speedup各自的定义。 对读 [F7硬件验证边界](#nugget-f7) · [F8目标配置](#nugget-f8) · [F9同ISA配置对](#nugget-f9) · [F10跨配置对](#nugget-f10)。
+
+</details>
+
+<a id="nugget-f9"></a>
+## 原图卡：同ISA配置对，为什么采样误差仍会变化？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Nugget F9：Arm与x86内部配置对分组，真实完整运行speedup与两种采样预测。](../experimental/assets/hpca-2026-nugget-F9.png)](../experimental/assets/hpca-2026-nugget-F9.png)
+
+**F9，物理 p12，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f9) · [原文](https://arxiv.org/pdf/2509.02873v2#page=12) · [Table III配置表](https://arxiv.org/pdf/2509.02873v2#page=11)。
+
+**先看图：** 每个负载的Arm和x86柱，是否都是同一台机器的两种运行模式？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-A2：Config 4 over Config 2（Arm），Config 3 over Config 1（x86），同ISA分别更改微架构。Table III显示Arm对同时改变Small N1 @3 GHz至Base @4 GHz且配置表中SLC不同；x86对由Large至Base、均4 GHz。不能将两对都当作同等幅度的单因素变化。图中完整运行基准为蓝色，不是恒等于1；橙绿柱标注预测误差。作者报告平均绝对误差Random 8.1%、K-means 5.9%，Arm配置间误差较大是作者对该配置对差异的解释，不是Arm ISA普遍更难预测的实验证明。
+
+**数据 → 画法：** 分组柱保留每组完整运行参照以及配置对标签；若多个硬件属性同时变化，图中所见是该配置组合的结果，不是假想单变量效应。 对读 [F7硬件验证边界](#nugget-f7) · [F8目标配置](#nugget-f8) · [F9同ISA配置对](#nugget-f9) · [F10跨配置对](#nugget-f10)。
+
+</details>
+
+<a id="nugget-f10"></a>
+## 原图卡：三组配置对与两种采样法如何共享一个分组柱？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Nugget F10：三组跨ISA及微架构的模拟配置对，按K-means和Random分组的speedup柱。](../experimental/assets/hpca-2026-nugget-F10.png)](../experimental/assets/hpca-2026-nugget-F10.png)
+
+**F10，物理 p12，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f10) · [原文](https://arxiv.org/pdf/2509.02873v2#page=12) · [Table III配置表](https://arxiv.org/pdf/2509.02873v2#page=11)。
+
+**先看图：** 轮廓空心的柱是缺失数据还是完整负载基准？K和R表示硬件平台吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-A2：蓝色Config 3 over 2，橙色Config 1 over 2，绿色Config 1 over 4；每组K/R对应K-means/Random采样法，空心外框是同一配置对的完整运行speedup基准而非缺测，填充柱为预测，数字为有符号预测差异。三种配置比较的参照不一致，不能相互除出额外加速倍率。作者报告平均绝对误差Random 10.8%、K-means 7.9%，其中Config 1 over 4为7.7%/5%；结果说明所选样本对这些微架构差异敏感，和F8/F9共同提供经验比较，而非严格正交的ISA×微架构因果实验。
+
+**数据 → 画法：** 多配置对用颜色表示比较键、分组表达采样法，基准用清楚的外框叠加并注明含义；配置对过多时可拆分面，并保持同一比较键。 对读 [F7硬件验证边界](#nugget-f7) · [F8目标配置](#nugget-f8) · [F9同ISA配置对](#nugget-f9) · [F10跨配置对](#nugget-f10)。
+
+</details>

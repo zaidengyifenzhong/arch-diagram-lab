@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **204 张实验原图（42 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **207 张实验原图（42 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -52,6 +52,9 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **图注说微架构固定，目标配置真的完全相同吗？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F8.png" alt="Nugget F8：Config 3与4五个NPB负载的完整运行speedup基准、K-means及Random预测分组柱。" width="260">](../experimental/assets/hpca-2026-nugget-F8.png)<br>[读法](experimental-validation.md#nugget-f8) · [署名](../experimental/README.md#nugget-f8) | 比较目标硬件先固定配置ID，在图旁列明实际不变量及变化项；同一对象的完整执行结果与预测并排，明确百分比误差和speedup各自的定义。 |
+| **同ISA配置对，为什么采样误差仍会变化？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F9.png" alt="Nugget F9：Arm与x86内部配置对分组，真实完整运行speedup与两种采样预测。" width="260">](../experimental/assets/hpca-2026-nugget-F9.png)<br>[读法](experimental-validation.md#nugget-f9) · [署名](../experimental/README.md#nugget-f9) | 分组柱保留每组完整运行参照以及配置对标签；若多个硬件属性同时变化，图中所见是该配置组合的结果，不是假想单变量效应。 |
+| **三组配置对与两种采样法如何共享一个分组柱？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F10.png" alt="Nugget F10：三组跨ISA及微架构的模拟配置对，按K-means和Random分组的speedup柱。" width="260">](../experimental/assets/hpca-2026-nugget-F10.png)<br>[读法](experimental-validation.md#nugget-f10) · [署名](../experimental/README.md#nugget-f10) | 多配置对用颜色表示比较键、分组表达采样法，基准用清楚的外框叠加并注明含义；配置对过多时可拆分面，并保持同一比较键。 |
 | **标记执行次数占比，是测量时间开销吗？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F6.png" alt="Nugget F6：按工作负载分面的marker hook执行次数占IRBB执行次数比例柱状图。" width="260">](../experimental/assets/hpca-2026-nugget-F6.png)<br>[读法](experimental-validation.md#nugget-f6) · [署名](../experimental/README.md#nugget-f6) | 单一归一化内部计数用同单位的排序柱状图，注明分母与分面、保留极端样本；若主张时间开销，另测有无标记的时间差，而非把次数百分比当作耗时百分比。 |
 | **真实硬件校验能给模拟误差提供上界吗？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F7.png" alt="Nugget F7：五个NPB负载的模拟配置对及真实硬件平台对的绝对加速比预测误差点图。" width="260">](../experimental/assets/hpca-2026-nugget-F7.png)<br>[读法](experimental-validation.md#nugget-f7) · [署名](../experimental/README.md#nugget-f7) | 少量异质的成对比较保留原始点，按工作负载和来源编码，注明每点比较对象及误差定义；无需强行用箱线概括有限配置对。 |
 | **预测误差跨过零且少数极大时，如何保留读图意义？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F5.png" alt="Nugget F5：不同工作负载Arm/x86、K-means与Random(50)的有符号预测误差柱。" width="260">](../experimental/assets/hpca-2026-nugget-F5.png)<br>[读法](experimental-validation.md#nugget-f5) · [署名](../experimental/README.md#nugget-f5) | 有符号偏差用以零为中心的发散柱，以文字或另窗保留轴外真实值；配对同一负载与机器，标注采样数量、参考与真实运行范围。 |

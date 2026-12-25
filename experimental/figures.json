@@ -3877,6 +3877,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§V-A及Table III：NPB Class A单线程，k=20，K-means样本。一个点为某对模拟配置或某对真实硬件平台的预测speedup相对完整执行speedup的绝对误差；0.1表示10%误差，不是0.1秒、目标运行时间误差或独立重复实验。蓝点与橙点具有不同的配置对集合；cg/ep/is在不同硬件对上分散，ft却有模拟误差高于硬件误差的反例。因此实机可快速筛出不稳定样本但不能给模拟误差上界。真实硬件包含hook开销，模拟中gem5直接标记，二者测量边界不同；不要把这组点解释为置信区间或相同平台逐点配对。"
+    },
+    {
+      "id": "hpca-2026-nugget-f8",
+      "source_id": "hpca-2026-nugget",
+      "figure": "F8",
+      "physical_page": 11,
+      "asset": "assets/hpca-2026-nugget-F8.png",
+      "sha256": "21b2bbc2be1a5d39d0c82353d974842b40063e5246adca562fcf0bfafa493500",
+      "width": 1518,
+      "height": 348,
+      "crop_box_pdf_points": [
+        311,
+        201,
+        564,
+        259
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-core、Config 4为Arm 8-core，均为Base OOO @4 GHz且列出的L1/L2容量相同，内存带宽分别印为38.4 GB/s与76.8 GiB/s，单位按原表保留，不替作者校正。§V-A2更谨慎地说ISA是主要差异，并指出Arm二进制开启向量化、x86没有。单线程负载不等于两台建模系统的资源配置完全相等。本图的蓝柱为完整负载speedup基准，橙绿柱为两种采样方法预测speedup，柱上的有符号百分比是预测差异而非ISA加速幅度。作者报告平均绝对误差Random 5%、K-means 2.0%；不能据此严格归因于ISA、核心数或带宽之一。"
+    },
+    {
+      "id": "hpca-2026-nugget-f9",
+      "source_id": "hpca-2026-nugget",
+      "figure": "F9",
+      "physical_page": 12,
+      "asset": "assets/hpca-2026-nugget-F9.png",
+      "sha256": "1b7f28c7ad3fc4dffea98c44b076b23b8e951c790b24bc1516f63cde99e139ac",
+      "width": 1530,
+      "height": 462,
+      "crop_box_pdf_points": [
+        46,
+        48,
+        301,
+        125
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-A2：Config 4 over Config 2（Arm），Config 3 over Config 1（x86），同ISA分别更改微架构。Table III显示Arm对同时改变Small N1 @3 GHz至Base @4 GHz且配置表中SLC不同；x86对由Large至Base、均4 GHz。不能将两对都当作同等幅度的单因素变化。图中完整运行基准为蓝色，不是恒等于1；橙绿柱标注预测误差。作者报告平均绝对误差Random 8.1%、K-means 5.9%，Arm配置间误差较大是作者对该配置对差异的解释，不是Arm ISA普遍更难预测的实验证明。"
+    },
+    {
+      "id": "hpca-2026-nugget-f10",
+      "source_id": "hpca-2026-nugget",
+      "figure": "F10",
+      "physical_page": 12,
+      "asset": "assets/hpca-2026-nugget-F10.png",
+      "sha256": "361a8042873c69bf62731670a67e4f51a0c56337c0f1b8ed85f91701840ceee3",
+      "width": 1530,
+      "height": 504,
+      "crop_box_pdf_points": [
+        46,
+        190,
+        301,
+        274
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-A2：蓝色Config 3 over 2，橙色Config 1 over 2，绿色Config 1 over 4；每组K/R对应K-means/Random采样法，空心外框是同一配置对的完整运行speedup基准而非缺测，填充柱为预测，数字为有符号预测差异。三种配置比较的参照不一致，不能相互除出额外加速倍率。作者报告平均绝对误差Random 10.8%、K-means 7.9%，其中Config 1 over 4为7.7%/5%；结果说明所选样本对这些微架构差异敏感，和F8/F9共同提供经验比较，而非严格正交的ISA×微架构因果实验。"
     }
   ],
   "sources": {
