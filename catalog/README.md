@@ -1221,7 +1221,7 @@ Revelator · arXiv v2固定版本；不独立断言正式会议身份或出版�
 - [图 2：Rx/Tx 分组处理流水线（PDF 物理第 5 页）](https://arxiv.org/pdf/2507.20412v1#page=5)。分开追踪接收与发送方向，按分组流向阅读处理阶段；随后回到图 1，辨认流水线在整体设计中的位置。阶段的布局用于解释处理顺序，不应当作实测耗时比例。
 - [图 3：三个配套模块与支撑机制（PDF 物理第 5 页）](https://arxiv.org/pdf/2507.20412v1#page=5)。结合全部子图阅读三个模块，先看各自承担的职责，再联系图 2 的收发处理路径。不要只挑一个子图代表整幅图，也不要把模块间联系误读为实验结果。
 
-读者练习：在图 1 中定位一个服务槽，再到图 2 追踪相关收发方向，最后用图 3 的完整子图解释其配套机制。三图依次提供整体组织、处理路径和支撑机制，示意本身不替代性能评估或正确性论证。实验轨另收录 [F4 消息尺度扫描](../docs/experimental-sensitivity-continued.md#balboa-f4)、[F5 硬件分项计时](../docs/experimental-components-continued.md#balboa-f5) 与 [F6 多QP带宽分配](../docs/experimental-components-continued.md#balboa-f6)；三者不计入非实验覆盖。
+读者练习：在图 1 中定位一个服务槽，再到图 2 追踪相关收发方向，最后用图 3 的完整子图解释其配套机制。三图依次提供整体组织、处理路径和支撑机制，示意本身不替代性能评估或正确性论证。实验轨另收录 [F4 消息尺度扫描](../docs/experimental-sensitivity-continued.md#balboa-f4)、[F5 硬件分项计时](../docs/experimental-components-continued.md#balboa-f5) 与 [F6 多QP带宽分配](../docs/experimental-components-continued.md#balboa-f6)；同版 [F10 预处理吞吐](../docs/experimental-sensitivity-continued.md#balboa-f10)和[F11 GPU内存路径延迟](../docs/experimental-cost-continued.md#balboa-f11)，对照条件不同；F9测试设置仅链接原文。这些实验图不计入非实验覆盖。
 
 版本与收录边界：固定 v1 页面所列 CC BY 4.0 许可仅用于该预印本版本，不延伸到正式会议版。本轮取得精确 arXiv v1 PDF（16页、1216058字节），F2/F3（p5）已逐图核对并[收录原图](../gallery/papers/osdi2026-balboa.md)；F1图标来源未独立核实，仍仅原文链接。新增2个固定样本非实验图示条目，非正式会议版全篇覆盖。
 

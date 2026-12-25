@@ -5929,6 +5929,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§V-C和图注明确固定物理错误率3×10⁻³；横轴6426/8784/12474/26208表示实验电路的误差机制数（不是量子比特数），上方斜标签标识不同代码。纵轴ms对数，实线为总体平均时间；虚线只在初始解码失败的样本中统计后处理平均值，两个集合分母不同，所以不能直接相减或当作堆叠成分。正文报告最大该代码规模下总体时间约为另一方法0.63×，而失败后条件时间约0.1×；二者不等价于同一批请求尾分位数。与F12虚线含义不同，必须重新读图注。"
+    },
+    {
+      "id": "osdi2026-balboa-f10",
+      "source_id": "osdi2026-balboa",
+      "figure": "F10",
+      "physical_page": 12,
+      "asset": "assets/osdi2026-balboa-F10.png",
+      "sha256": "a151ff678874d9af54e7972cc1d9a6d14d39a49c0a959faefd18a4622e2a29a1",
+      "width": 1440,
+      "height": 876,
+      "crop_box_pdf_points": [
+        318,
+        70,
+        558,
+        216
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.2和F9区分三个配置：①CPU预处理再复制到GPU、②FPGA预处理仍经CPU内存复制、③FPGA预处理直接传GPU。F10比较①与③，即同时改变预处理位置和数据传输路径；竖线标两曲线的绝对吞吐差（MB/s），不是误差条或相对倍数。缓冲区大小按2倍递增、标签用Byte，不是线性时间。正文约700对8500MB/s；FPGA与GPU跨NUMA，局部PCIe路径约70Gbps/8500MB/s限制，不等于100G网络上限。"
+    },
+    {
+      "id": "osdi2026-balboa-f11",
+      "source_id": "osdi2026-balboa",
+      "figure": "F11",
+      "physical_page": 12,
+      "asset": "assets/osdi2026-balboa-F11.png",
+      "sha256": "f5f3a194f78a24a26e64eb07e7911859baa44e2b47e57ce62fbe85844d422ade",
+      "width": 1446,
+      "height": 954,
+      "crop_box_pdf_points": [
+        318,
+        270,
+        559,
+        429
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理基线。§8.2/F9将其对应②和③；缓冲区大小横轴与F10相同，但实验的问题变为去除CPU内存中转的收益。图中20–135μs是相同缓冲区两柱差值，不是红柱全部时间或加速百分比；柱图没有重复试验的置信区间标注。F10与F11不能合在一起推断单个优化的吞吐、时延改善幅度。"
     }
   ],
   "sources": {
@@ -6827,8 +6865,8 @@
       "url": "https://arxiv.org/pdf/2507.20412v1",
       "bytes": 1216058,
       "sha256": "acbe84c7e24432b659b89eac0c74c958c3da3aa93137a9ac7139bce9726384a7",
-      "license_evidence": "Exact https://arxiv.org/abs/2507.20412v1 explicitly links CC BY 4.0; F4/F5/F6, captions and §§6–6.3 inspected; no separate third-party attribution or restriction identified in these plots. F1 separately held as source link.",
-      "modifications": "Whole F4/F5/F6 individually cropped at 432 dpi with axes, labels, panels and values retained; main captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact https://arxiv.org/abs/2507.20412v1 explicitly links CC BY 4.0; F4/F5/F6, captions and §§6–6.3 inspected; no separate third-party attribution or restriction identified in these plots. F1 separately held as source link. Same source digest; F10/F11 captions and §8.2 inspected, no separately credited elements visible. F9 test setups with icons remain source link only.",
+      "modifications": "Whole F4/F5/F6 individually cropped at 432 dpi with axes, labels, panels and values retained; main captions excluded; no redraw or recoloring. Whole F10/F11 cropped at 432 dpi with axes, legends and delta annotations.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

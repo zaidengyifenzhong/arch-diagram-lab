@@ -90,6 +90,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **BALBOA：同样的横轴，比较的却不是同一组基线**<br>[<img src="../experimental/assets/osdi2026-balboa-F11.png" alt="BALBOA F11，FPGA预处理后直达GPU与经CPU内存复制两种延迟，柱间差值标注。" width="260">](../experimental/assets/osdi2026-balboa-F11.png)<br>[读法](experimental-cost-continued.md#balboa-f11) · [署名](../experimental/README.md#balboa-f11) | 同一系列图复用横轴有助对读，但必须重新标明对照条件、单位和色彩含义；可用并列柱直接标绝对差。 |
 | **ZK-Flex：一张组合图怎样区分绝对时间、倍数、消融和面积？**<br>[<img src="../experimental/assets/dac-2026-zkflex-F8.png" alt="ZK-Flex F8，四个面板展示两种带宽下的NTT时间、相对性能、逐级消融及核心数与带宽扫描。" width="260">](../experimental/assets/dac-2026-zkflex-F8.png)<br>[读法](experimental-cost-continued.md#zkflex-f8) · [署名](../experimental/README.md#zkflex-f8) | 多问题复合图采用独立面板，让绝对时延、共同基线倍数、消融状态与资源代价各自保留量纲；双纵轴只在两单位清晰标识时使用。 |
 | **通信开销百分比与系统能耗构成：同图不同口径**<br>[<img src="../experimental/assets/isca-2026-chime-F16.png" alt="CHIME F16：左六种预填充/解码批量组合的PCIe开销百分比；右四种配置的能耗堆叠，FC、Attn、BG、Other。" width="260">](../experimental/assets/isca-2026-chime-F16.png)<br>[读法](experimental-cost-continued.md#chime-f16) · [署名](../experimental/README.md#chime-f16) | 不同量纲或统计范围并列时加面板标题并明确基准；构成量需用同一绝对或归一化总量的堆叠柱，并且对照正文和图中的基线后才做定量推断。 |
 | **端到端能耗降低倍数：用对数轴容纳基线两侧**<br>[<img src="../experimental/assets/hpca-2026-sage-F16.png" alt="SAGe F16：五个输入与GMean，四种配置，0.1、1、10、100对数能耗降低倍数，以1为水平参考。" width="260">](../experimental/assets/hpca-2026-sage-F16.png)<br>[读法](experimental-cost-continued.md#sage-f16) · [署名](../experimental/README.md#sage-f16) | 对数坐标以1×为视觉中线可同时展示相对基准更优与更差的结果；注明比值方向、分母及模型/测量来源。如需绝对功耗比较另给W与时间。 |

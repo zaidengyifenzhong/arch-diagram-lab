@@ -598,6 +598,16 @@ F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一
 
 </details>
 
+**两分钟审稿练习：不靠颜色、不放大。** 将[原论文 p5](https://arxiv.org/pdf/2507.20412v1#page=5)按最终排版栏宽查看，不依赖红绿，先沿箭头找 RX 与 TX 的起点和终点，再区分 DATA 与 META/控制；哪些标签一旦读不清就会阻止你复述路径？
+
+<details><summary>核对线索与审稿标准</summary>
+
+图内的 NETWORK→MEMORY 向上箭头及相反的 MEMORY→NETWORK 向下箭头提供方向证据；Process/Generate 标注也能补充辨认。实线 DATA 和虚线 META、ACK、REQUEST 等是另一层编码，不应把实线/虚线改为仅区分 RX/TX，否则丢掉信号类型。先查关系能否无色追踪，再查最终栏宽是否读得清；两项分开记录，不根据屏幕放大图给论文判通过/不通过。
+
+[OSDI ’27 作者要求](https://www.usenix.org/conference/osdi27/requirements-authors)明确图表须能黑白阅读且不依赖放大，10pt 条款指正文；[ISCA 2027 图表指南](https://www.iscaconf.org/isca2027/submit/guidelines.php)关注图表可读性、灰度区分和正文引用。两者是相应投稿年份的规则，不是跨会议统一图字号，也不意味着本图实际印刷审查已经通过。这里不修改原图。
+
+</details>
+
 ### F3 · 流控、重传存储和ICRC流水线的并列局部视图
 
 [![BALBOA F3：ACK驱动流控、HBM重传逻辑、并行ICRC计算三个编号子图。](../gallery/assets/osdi2026-balboa-F3-db5fa6c16312fbb8.png)](../gallery/papers/osdi2026-balboa.md#f3)

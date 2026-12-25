@@ -1159,3 +1159,22 @@ F12横轴从10⁻¹降至10⁻⁴，向右代表更低逻辑错误率；纵轴�
 **数据 → 画法：** 将总体与条件子群画为同单位成对曲线，并明确子群筛选条件、样本数与发生率；若要做时间分解，必须使用同样本的可加阶段。 对读 [F4条件流程](../gallery/papers/hpca-2026-bpsf.md#f4) 与 [F15延迟分布](experimental-time.md#bpsf-f15)。
 
 </details>
+
+<a id="balboa-f10"></a>
+## 原图卡：BALBOA：吞吐曲线的垂直差值是否就是加速倍数？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BALBOA F10，预处理+传输吞吐随缓冲区大小变化，垂线标两条件差值。](../experimental/assets/osdi2026-balboa-F10.png)](../experimental/assets/osdi2026-balboa-F10.png)
+
+**F10，物理 p12，arXiv:2507.20412v1，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#balboa-f10) · [原文](https://arxiv.org/pdf/2507.20412v1#page=12)。
+
+**先看图：** 图中竖排的8010MB/s是否为加速比？改变了预处理位置之外还有没有改变传输路径？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.2和F9区分三个配置：①CPU预处理再复制到GPU、②FPGA预处理仍经CPU内存复制、③FPGA预处理直接传GPU。F10比较①与③，即同时改变预处理位置和数据传输路径；竖线标两曲线的绝对吞吐差（MB/s），不是误差条或相对倍数。缓冲区大小按2倍递增、标签用Byte，不是线性时间。正文约700对8500MB/s；FPGA与GPU跨NUMA，局部PCIe路径约70Gbps/8500MB/s限制，不等于100G网络上限。
+
+**数据 → 画法：** 多配置共同变化时，用对照设置图或表标明区别；差值标注保留单位，若主张倍数另列明确分母。 对读 [F2数据/控制流水线](design-organization.md#balboa-rx-tx-state) 和[测试拓扑 F9（仅原文链接）](https://arxiv.org/pdf/2507.20412v1#page=11)。
+
+</details>

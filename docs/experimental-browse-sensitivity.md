@@ -9,6 +9,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **BALBOA：吞吐曲线的垂直差值是否就是加速倍数？**<br>[<img src="../experimental/assets/osdi2026-balboa-F10.png" alt="BALBOA F10，预处理+传输吞吐随缓冲区大小变化，垂线标两条件差值。" width="260">](../experimental/assets/osdi2026-balboa-F10.png)<br>[读法](experimental-sensitivity-continued.md#balboa-f10) · [署名](../experimental/README.md#balboa-f10) | 多配置共同变化时，用对照设置图或表标明区别；差值标注保留单位，若主张倍数另列明确分母。 |
 | **BP-SF：总体平均时延与失败后条件平均时延能直接相减吗？**<br>[<img src="../experimental/assets/hpca-2026-bpsf-F13.png" alt="BP-SF F13，四种问题规模下两种方法总体平均时间与失败后条件时间。" width="260">](../experimental/assets/hpca-2026-bpsf-F13.png)<br>[读法](experimental-sensitivity-continued.md#bpsf-f13) · [署名](../experimental/README.md#bpsf-f13) | 将总体与条件子群画为同单位成对曲线，并明确子群筛选条件、样本数与发生率；若要做时间分解，必须使用同样本的可加阶段。 |
 | **BP-SF：把目标质量放横轴，代价放纵轴，如何表现急剧折返？**<br>[<img src="../experimental/assets/hpca-2026-bpsf-F12.png" alt="BP-SF F12，每轮逻辑错误率反向对数横轴与串行迭代数对数纵轴，成对均值及Worst曲线。" width="260">](../experimental/assets/hpca-2026-bpsf-F12.png)<br>[读法](experimental-sensitivity-continued.md#bpsf-f12) · [署名](../experimental/README.md#bpsf-f12) | 同一目标质量的代价比较用代价—质量曲线；反向轴标明方向，标记有限观测点评价预算，区分平均工作量与极端工作量。 |
 | **DICE PHY F20：共享缓存范围与应用执行时间**<br>[<img src="../experimental/assets/isca-2026-dicephy-F20.png" alt="同五组缓存组织及模拟器模型的归一化执行时间" width="260">](../experimental/assets/isca-2026-dicephy-F20.png)<br>[读法](experimental-sensitivity-continued.md#dicephy-f20) · [署名](../experimental/README.md#dicephy-f20) | 并列两个因子对照图分别回答局部代价及系统影响，明确二者归一化参照与负载形态；不把相同配置的两张图当独立重复实验。 |

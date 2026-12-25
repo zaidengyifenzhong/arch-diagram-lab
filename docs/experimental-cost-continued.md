@@ -191,3 +191,22 @@
 **数据 → 画法：** 多问题复合图采用独立面板，让绝对时延、共同基线倍数、消融状态与资源代价各自保留量纲；双纵轴只在两单位清晰标识时使用。 对读 [F4的CPU软件、阵列和TCore分层架构](design-specialized.md#zkflex-software-array-core)。
 
 </details>
+
+<a id="balboa-f11"></a>
+## 原图卡：BALBOA：同样的横轴，比较的却不是同一组基线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BALBOA F11，FPGA预处理后直达GPU与经CPU内存复制两种延迟，柱间差值标注。](../experimental/assets/osdi2026-balboa-F11.png)](../experimental/assets/osdi2026-balboa-F11.png)
+
+**F11，物理 p12，arXiv:2507.20412v1，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#balboa-f11) · [原文](https://arxiv.org/pdf/2507.20412v1#page=12)。
+
+**先看图：** 红柱是F10的CPU预处理版本吗？标记135μs是红柱的总时延还是两柱差值？
+
+<details><summary>核对答案与选图建议</summary>
+
+F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理基线。§8.2/F9将其对应②和③；缓冲区大小横轴与F10相同，但实验的问题变为去除CPU内存中转的收益。图中20–135μs是相同缓冲区两柱差值，不是红柱全部时间或加速百分比；柱图没有重复试验的置信区间标注。F10与F11不能合在一起推断单个优化的吞吐、时延改善幅度。
+
+**数据 → 画法：** 同一系列图复用横轴有助对读，但必须重新标明对照条件、单位和色彩含义；可用并列柱直接标绝对差。 对读 [F2数据/控制流水线](design-organization.md#balboa-rx-tx-state) 和[测试拓扑 F9（仅原文链接）](https://arxiv.org/pdf/2507.20412v1#page=11)。
+
+</details>

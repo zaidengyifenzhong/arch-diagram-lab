@@ -57,7 +57,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [CPU/GPU处理器与执行构件](#experimental-object-cpu-gpu处理器与执行构件) | 1／2 | 0／0 | Analyzing Modern NVIDIA GPU cores · [F4](../docs/experimental-time.md#modern-gpu-f4) |
 | [机器学习训练与推理系统](#experimental-object-机器学习训练与推理系统) | 0／0 | 7／12 | DeepServe: Serverless Large Language Model Serving at Scale · [F6](../docs/experimental-sensitivity.md#deepserve-f6) |
 | [光学模型训练与逆设计系统](#experimental-object-光学模型训练与逆设计系统) | 0／0 | 1／6 | Model-free front-to-end training of a large high performance laser neural network · [F32](../docs/experimental-time.md#laser-onn-f32) |
-| [互连、网络接口与数据通路](#experimental-object-互连、网络接口与数据通路) | 1／3 | 4／26 | SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication · [F15](../docs/experimental-cost.md#sdr-rdma-f15) |
+| [互连、网络接口与数据通路](#experimental-object-互连、网络接口与数据通路) | 1／5 | 4／26 | SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication · [F15](../docs/experimental-cost.md#sdr-rdma-f15) |
 | [缓存、地址转换与DRAM系统](#experimental-object-缓存、地址转换与dram系统) | 0／0 | 3／13 | PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory · [F15](../docs/experimental-sensitivity.md#pipm-f15) |
 | [量子纠错解码算法与软件](#experimental-object-量子纠错解码算法与软件) | 1／7 | 0／0 | Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD · [F14](../docs/experimental-time.md#bpsf-f14) |
 
@@ -561,7 +561,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **RoCE BALBOA: Service-enhanced Data Center RDMA for SmartNICs**<br>唯一 ID：`osdi2026-balboa`<br>arXiv:2507.20412v1, 16-page preprint; not asserted identical to publisher edition | [F4](../docs/experimental-sensitivity-continued.md#balboa-f4) · [F5](../docs/experimental-components-continued.md#balboa-f5) · [F6](../docs/experimental-components-continued.md#balboa-f6) | [F2](../gallery/papers/osdi2026-balboa.md#f2) · [F3](../gallery/papers/osdi2026-balboa.md#f3) |
+| **RoCE BALBOA: Service-enhanced Data Center RDMA for SmartNICs**<br>唯一 ID：`osdi2026-balboa`<br>arXiv:2507.20412v1, 16-page preprint; not asserted identical to publisher edition | [F4](../docs/experimental-sensitivity-continued.md#balboa-f4) · [F5](../docs/experimental-components-continued.md#balboa-f5) · [F6](../docs/experimental-components-continued.md#balboa-f6) · [F10](../docs/experimental-sensitivity-continued.md#balboa-f10) · [F11](../docs/experimental-cost-continued.md#balboa-f11) | [F2](../gallery/papers/osdi2026-balboa.md#f2) · [F3](../gallery/papers/osdi2026-balboa.md#f3) |
 
 ### 样本外实验原图（不计入固定样本统计）
 

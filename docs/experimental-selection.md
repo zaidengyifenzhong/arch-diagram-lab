@@ -189,6 +189,8 @@
 | BP-SF：精确率与召回率同为概率，分母究竟有什么区别？ | 共享分子但不同分母的指标可用同一概率轴的点线图，图注显式写明分母、筛选条件与候选预算。 | [BPSF F3](experimental-validation.md#bpsf-f3) |
 | BP-SF：把目标质量放横轴，代价放纵轴，如何表现急剧折返？ | 同一目标质量的代价比较用代价—质量曲线；反向轴标明方向，标记有限观测点评价预算，区分平均工作量与极端工作量。 | [BPSF F12](experimental-sensitivity-continued.md#bpsf-f12) |
 | BP-SF：总体平均时延与失败后条件平均时延能直接相减吗？ | 将总体与条件子群画为同单位成对曲线，并明确子群筛选条件、样本数与发生率；若要做时间分解，必须使用同样本的可加阶段。 | [BPSF F13](experimental-sensitivity-continued.md#bpsf-f13) |
+| BALBOA：吞吐曲线的垂直差值是否就是加速倍数？ | 多配置共同变化时，用对照设置图或表标明区别；差值标注保留单位，若主张倍数另列明确分母。 | [BALBOA F10](experimental-sensitivity-continued.md#balboa-f10) |
+| BALBOA：同样的横轴，比较的却不是同一组基线 | 同一系列图复用横轴有助对读，但必须重新标明对照条件、单位和色彩含义；可用并列柱直接标绝对差。 | [BALBOA F11](experimental-cost-continued.md#balboa-f11) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |
