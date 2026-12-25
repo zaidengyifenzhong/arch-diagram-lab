@@ -664,3 +664,22 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 **数据 → 画法：** 模拟器评估同时关心目标时间误差与宿主效率时，纵向对齐负载列，用独立面板和单位；失败或死锁明确注记，不补零；分解面板注明包含的编译与执行边界。 对读[OmniSim的四种计量口径](reading-omnisim-figures.md)及[非实验F2](../gallery/papers/micro-2025-omnisim.md#f2)。
 
 </details>
+
+<a id="rteaal-f20"></a>
+## 原图卡：RTeAAL Sim F20：按宿主和目标设计分组的相对速度
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四种宿主机、各目标 RTL 设计的三组归一化柱；超轴 ESSENT 柱标真实数值](../experimental/assets/asplos-2026-rteaal-F20.png)](../experimental/assets/asplos-2026-rteaal-F20.png)
+
+**F20，物理 p14，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#rteaal-f20) · [原文](https://arxiv.org/pdf/2601.18140v1#page=14)。
+
+**先看图：** 每个横轴组的基线是什么？这张图表示固定一个 RTeAAL kernel 吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.5 每个宿主机 × 目标设计组合，使用 clang -O3，取七个 RTeAAL kernel 中执行最快者；图中每组以本组 Verilator 模拟速率为参考（虚线 1），不是通用绝对时间。ESSENT 部分柱超出 2.5 轴顶并标出真实值，如 Xeon-r4 6.11；读取完整数字而不是柱顶高度。正文指出 AMD 8-core SmallBOOM 是唯一同时超过两种对照的组合，并概括除 SHA3 外持续超过 Verilator；但图中 Core-s4、Core-s8、AWS-s4、AWS-s8 的蓝柱也低于 1，故保留这一图文差异，不能将概括当成所有组合的事实。最快 kernel 的选择不等于预先固定配置，也不是实现预测准确性的证据。
+
+**数据 → 画法：** 跨工况归一化用同组基线、明确 1 的含义；若截断超高柱，逐个标数，注明配置选择规则和性能反例。 对读 [F14 工具流程](design-execution.md#rteaal-input-output)，区别宿主执行模型与目标 RTL 结构。
+
+</details>

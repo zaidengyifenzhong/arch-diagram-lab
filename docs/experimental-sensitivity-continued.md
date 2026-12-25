@@ -712,3 +712,60 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 画规模扫描时固定宿主、明确规模是目标还是执行资源，保留方法交叉；省略超界点时要在图注说明缺失原因而非画为零。 对读 [F14 工具流程](design-execution.md#rteaal-input-output)：生成器的输入／表示／输出与宿主机编译及执行代价是两个不同层次。
 
 </details>
+
+<a id="rteaal-f18"></a>
+## 原图卡：RTeAAL Sim F18：相同执行配置下的模拟器规模比较
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Verilator、ESSENT 与 PSU 在 1–24 目标核下的模拟时间曲线](../experimental/assets/asplos-2026-rteaal-F18.png)](../experimental/assets/asplos-2026-rteaal-F18.png)
+
+**F18，物理 p13，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#rteaal-f18) · [原文](https://arxiv.org/pdf/2601.18140v1#page=13)。
+
+**先看图：** 同一个目标设计下，F18 的最低线是否意味着完整工具使用时间也最低？
+
+<details><summary>核对答案与选图建议</summary>
+
+不一定。§7.3 在 Intel Xeon Gold 5512U 执行三种模拟器的 clang -O3 产物，曲线是模拟时间，ESSENT 最低；Table 7 对照另为在 Gold 6248 编译的开销，r24 的 ESSENT 编译时间约13700秒，PSU 约4.26秒。ESSENT 因编译内存需求不能在5512U完成编译。不要把异机编译结果与执行时间简单相加当作原文同机端到端测量；需另行说明编译复用次数和机器。
+
+**数据 → 画法：** 规模比较用共享目标核数、统一单位的折线；若要解释完整成本，单独显示编译条件及运行次数。 对读 [F14 工具流程](design-execution.md#rteaal-input-output)，区别宿主执行模型与目标 RTL 结构。
+
+</details>
+
+<a id="rteaal-f19"></a>
+## 原图卡：RTeAAL Sim F19：编译优化开关改变排序
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![clang -O0 下三种模拟器的目标规模扫描，模拟时间纵轴最高10000秒](../experimental/assets/asplos-2026-rteaal-F19.png)](../experimental/assets/asplos-2026-rteaal-F19.png)
+
+**F19，物理 p13，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#rteaal-f19) · [原文](https://arxiv.org/pdf/2601.18140v1#page=13)。
+
+**先看图：** 与 F18 比较时，哪个变量发生改变？两幅图视觉斜率能直接比较吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.4 将 clang 优化标志由 -O3 改为 -O0，仍使用 Intel Xeon，横轴 1–24 核目标设计。ESSENT 由 F18 最快变为 F19 最慢，说明编译器优化依赖性；两图纵轴秒数上限不同（F18 约450 秒、F19 10000 秒），不能比较视觉斜率。正文报告动态指令数相对 -O3 平均增加 3.8×（PSU）、4.42×（Verilator）、103.3×（ESSENT），是指令数倍数，不是整体模拟耗时倍数。
+
+**数据 → 画法：** 消融实验固定设计规模、平台和方法编码；并排面板尽量共享纵轴，若数量级不同则显式标注各自轴范围和对照条件。 对读 [F14 工具流程](design-execution.md#rteaal-input-output)，区别宿主执行模型与目标 RTL 结构。
+
+</details>
+
+<a id="rteaal-f21"></a>
+## 原图卡：RTeAAL Sim F21：缩减宿主 LLC 的条件扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Intel Xeon 8 核目标 SmallBOOM 的三档 LLC 容量，Verilator=1 的分组柱图](../experimental/assets/asplos-2026-rteaal-F21.png)](../experimental/assets/asplos-2026-rteaal-F21.png)
+
+**F21，物理 p14，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#rteaal-f21) · [原文](https://arxiv.org/pdf/2601.18140v1#page=14)。
+
+**先看图：** LLC 是被模拟的缓存容量吗？三组柱高是否能推出绝对模拟耗时？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.5 在 Intel Xeon 上用 Cache Allocation Technology 限制宿主 LLC，模拟同一8-core SmallBOOM；横轴 10.5、7、3.5 MB（容量从大到小）。PSU 相对于 Verilator 为1.32、1.51、1.55，ESSENT 相对速度下降；基线每组重新归一化为1。图证明的是相对趋势，不能由分组比值单独恢复绝对耗时或 Verilator 在缩减容量时的变化。此实验针对宿主缓存而非目标 RTL cache 或产品性能。
+
+**数据 → 画法：** 资源限制实验明确控制的是宿主还是目标；使用三档分组柱和统一组内基线，若需证明绝对稳定性可另附绝对秒数。 对读 [F14 工具流程](design-execution.md#rteaal-input-output)，区别宿主执行模型与目标 RTL 结构。
+
+</details>

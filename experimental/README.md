@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 53 篇、269 张实验原图：其中固定样本论文 12 篇／69 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 53 篇、273 张实验原图：其中固定样本论文 12 篇／73 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -3509,3 +3509,55 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F17图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F17以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="rteaal-f18"></a>
+## RTeAAL F18：RTeAAL Sim F18：相同执行配置下的模拟器规模比较
+
+[原文物理 p13](https://arxiv.org/pdf/2601.18140v1#page=13) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#rteaal-f18)
+
+![Verilator、ESSENT 与 PSU 在 1–24 目标核下的模拟时间曲线](assets/asplos-2026-rteaal-F18.png)
+
+署名：Yan Zhu、Boru Chen、Christopher W. Fletcher、Nandeeka Nayak。*RTeAAL Sim: Using Tensor Algebra to Represent and Accelerate RTL Simulation (Extended Version)*。[arXiv DOI 10.48550/arXiv.2601.18140](https://doi.org/10.48550/arXiv.2601.18140)。固定样本论文独立实验轨；20页 [arXiv:2601.18140v1](https://arxiv.org/abs/2601.18140v1) PDF，不混用正式会议版图号及许可。源文件 1,495,136 字节，SHA-256 `801ca48e4362ae9c9f6b5414a8c94943d3e8a0c7358d29fa91dd12a908572a40`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F18图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F18以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="rteaal-f19"></a>
+## RTeAAL F19：RTeAAL Sim F19：编译优化开关改变排序
+
+[原文物理 p13](https://arxiv.org/pdf/2601.18140v1#page=13) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#rteaal-f19)
+
+![clang -O0 下三种模拟器的目标规模扫描，模拟时间纵轴最高10000秒](assets/asplos-2026-rteaal-F19.png)
+
+署名：Yan Zhu、Boru Chen、Christopher W. Fletcher、Nandeeka Nayak。*RTeAAL Sim: Using Tensor Algebra to Represent and Accelerate RTL Simulation (Extended Version)*。[arXiv DOI 10.48550/arXiv.2601.18140](https://doi.org/10.48550/arXiv.2601.18140)。固定样本论文独立实验轨；20页 [arXiv:2601.18140v1](https://arxiv.org/abs/2601.18140v1) PDF，不混用正式会议版图号及许可。源文件 1,495,136 字节，SHA-256 `801ca48e4362ae9c9f6b5414a8c94943d3e8a0c7358d29fa91dd12a908572a40`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F19图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F19以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="rteaal-f20"></a>
+## RTeAAL F20：RTeAAL Sim F20：按宿主和目标设计分组的相对速度
+
+[原文物理 p14](https://arxiv.org/pdf/2601.18140v1#page=14) · [读图与统计边界](../docs/experimental-validation.md#rteaal-f20)
+
+![四种宿主机、各目标 RTL 设计的三组归一化柱；超轴 ESSENT 柱标真实数值](assets/asplos-2026-rteaal-F20.png)
+
+署名：Yan Zhu、Boru Chen、Christopher W. Fletcher、Nandeeka Nayak。*RTeAAL Sim: Using Tensor Algebra to Represent and Accelerate RTL Simulation (Extended Version)*。[arXiv DOI 10.48550/arXiv.2601.18140](https://doi.org/10.48550/arXiv.2601.18140)。固定样本论文独立实验轨；20页 [arXiv:2601.18140v1](https://arxiv.org/abs/2601.18140v1) PDF，不混用正式会议版图号及许可。源文件 1,495,136 字节，SHA-256 `801ca48e4362ae9c9f6b5414a8c94943d3e8a0c7358d29fa91dd12a908572a40`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F20图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F20以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="rteaal-f21"></a>
+## RTeAAL F21：RTeAAL Sim F21：缩减宿主 LLC 的条件扫描
+
+[原文物理 p14](https://arxiv.org/pdf/2601.18140v1#page=14) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#rteaal-f21)
+
+![Intel Xeon 8 核目标 SmallBOOM 的三档 LLC 容量，Verilator=1 的分组柱图](assets/asplos-2026-rteaal-F21.png)
+
+署名：Yan Zhu、Boru Chen、Christopher W. Fletcher、Nandeeka Nayak。*RTeAAL Sim: Using Tensor Algebra to Represent and Accelerate RTL Simulation (Extended Version)*。[arXiv DOI 10.48550/arXiv.2601.18140](https://doi.org/10.48550/arXiv.2601.18140)。固定样本论文独立实验轨；20页 [arXiv:2601.18140v1](https://arxiv.org/abs/2601.18140v1) PDF，不混用正式会议版图号及许可。源文件 1,495,136 字节，SHA-256 `801ca48e4362ae9c9f6b5414a8c94943d3e8a0c7358d29fa91dd12a908572a40`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F21图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F21以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

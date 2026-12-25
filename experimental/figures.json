@@ -5112,6 +5112,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§7.3 在同一 Intel Xeon 上模拟 1–24 核 RocketChip，FIRRTL 18–150+ MB。r1–r24 表示目标核数，不是宿主线程数；RU 慢得多，作者明确只显示首点以便阅读，后续不能补零，也不宜假定恰好位于纵轴上限。TI 在 r1 较好，NU/PSU 从 r4 起更有优势；这说明配置排序随目标规模变化，不是同一计算任务的强扩展加速比。横轴为设计规模，纵轴宿主耗时（秒），该图与 F16 的对数轴不同。"
+    },
+    {
+      "id": "asplos-2026-rteaal-f18",
+      "source_id": "asplos-2026-rteaal",
+      "figure": "F18",
+      "physical_page": 13,
+      "asset": "assets/asplos-2026-rteaal-F18.png",
+      "sha256": "cbec315f43e37de308510689ed5745c73696bcf971e4fbc8a5bbd8dd5ad9f516",
+      "width": 1278,
+      "height": 588,
+      "crop_box_pdf_points": [
+        67,
+        364,
+        280,
+        462
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "不一定。§7.3 在 Intel Xeon Gold 5512U 执行三种模拟器的 clang -O3 产物，曲线是模拟时间，ESSENT 最低；Table 7 对照另为在 Gold 6248 编译的开销，r24 的 ESSENT 编译时间约13700秒，PSU 约4.26秒。ESSENT 因编译内存需求不能在5512U完成编译。不要把异机编译结果与执行时间简单相加当作原文同机端到端测量；需另行说明编译复用次数和机器。"
+    },
+    {
+      "id": "asplos-2026-rteaal-f19",
+      "source_id": "asplos-2026-rteaal",
+      "figure": "F19",
+      "physical_page": 13,
+      "asset": "assets/asplos-2026-rteaal-F19.png",
+      "sha256": "a8877e90dca5a3d1ee77a27aed2ee8cb0e9f2402f373b02bdb288a3c17d5fc3f",
+      "width": 1284,
+      "height": 558,
+      "crop_box_pdf_points": [
+        330,
+        70,
+        544,
+        163
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.4 将 clang 优化标志由 -O3 改为 -O0，仍使用 Intel Xeon，横轴 1–24 核目标设计。ESSENT 由 F18 最快变为 F19 最慢，说明编译器优化依赖性；两图纵轴秒数上限不同（F18 约450 秒、F19 10000 秒），不能比较视觉斜率。正文报告动态指令数相对 -O3 平均增加 3.8×（PSU）、4.42×（Verilator）、103.3×（ESSENT），是指令数倍数，不是整体模拟耗时倍数。"
+    },
+    {
+      "id": "asplos-2026-rteaal-f20",
+      "source_id": "asplos-2026-rteaal",
+      "figure": "F20",
+      "physical_page": 14,
+      "asset": "assets/asplos-2026-rteaal-F20.png",
+      "sha256": "a08fe6d732a69de957aecf99ced14219cfbacbd19fc98f3e9fbddf5bee9b0000",
+      "width": 3018,
+      "height": 732,
+      "crop_box_pdf_points": [
+        54,
+        78,
+        557,
+        200
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.5 每个宿主机 × 目标设计组合，使用 clang -O3，取七个 RTeAAL kernel 中执行最快者；图中每组以本组 Verilator 模拟速率为参考（虚线 1），不是通用绝对时间。ESSENT 部分柱超出 2.5 轴顶并标出真实值，如 Xeon-r4 6.11；读取完整数字而不是柱顶高度。正文指出 AMD 8-core SmallBOOM 是唯一同时超过两种对照的组合，并概括除 SHA3 外持续超过 Verilator；但图中 Core-s4、Core-s8、AWS-s4、AWS-s8 的蓝柱也低于 1，故保留这一图文差异，不能将概括当成所有组合的事实。最快 kernel 的选择不等于预先固定配置，也不是实现预测准确性的证据。"
+    },
+    {
+      "id": "asplos-2026-rteaal-f21",
+      "source_id": "asplos-2026-rteaal",
+      "figure": "F21",
+      "physical_page": 14,
+      "asset": "assets/asplos-2026-rteaal-F21.png",
+      "sha256": "079e3eead40bdb8cbddcf3684839491c557f4e537c50d0099657aab727f702a6",
+      "width": 1254,
+      "height": 480,
+      "crop_box_pdf_points": [
+        70,
+        265,
+        279,
+        345
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.5 在 Intel Xeon 上用 Cache Allocation Technology 限制宿主 LLC，模拟同一8-core SmallBOOM；横轴 10.5、7、3.5 MB（容量从大到小）。PSU 相对于 Verilator 为1.32、1.51、1.55，ESSENT 相对速度下降；基线每组重新归一化为1。图证明的是相对趋势，不能由分组比值单独恢复绝对耗时或 Verilator 在缩减容量时的变化。此实验针对宿主缓存而非目标 RTL cache 或产品性能。"
     }
   ],
   "sources": {
@@ -6187,8 +6263,8 @@
       "url": "https://arxiv.org/pdf/2601.18140v1",
       "bytes": 1495136,
       "sha256": "801ca48e4362ae9c9f6b5414a8c94943d3e8a0c7358d29fa91dd12a908572a40",
-      "license_evidence": "Exact arXiv v1 abstract page explicitly links CC BY 4.0; PDF SHA-256 equals prior public nonexperimental source. F15–17, captions and §7.1–7.3 reviewed; no separate credit or license exception observed.",
-      "modifications": "Whole F15–17 cropped at 432 dpi without caption; preserve axes, legends, plotted points and line styles.",
+      "license_evidence": "Exact arXiv v1 abstract page explicitly links CC BY 4.0; PDF SHA-256 equals prior public nonexperimental source. F15–17, captions and §7.1–7.3 reviewed; no separate credit or license exception observed. F18–21 are the authors’ own comparisons, captions and §7.3–7.5 reviewed; same SHA and exact CC BY 4.0 v1. No separate third-party chart attribution or license exception observed.",
+      "modifications": "Whole F15–17 cropped at 432 dpi without caption; preserve axes, legends, plotted points and line styles. Whole F18–21 at 432 dpi, preserve panel markings, clipped-bar value labels, legends and axes; exclude captions.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

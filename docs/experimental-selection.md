@@ -264,6 +264,10 @@
 | RTeAAL Sim F15：编译时间与内存的配置权衡 | 一个配置影响多个异质指标时，用共享离散横轴的上下小图、相同颜色和标记；各自明确单位和对数刻度。 | [RTeAAL F15](experimental-sensitivity-continued.md#rteaal-f15) |
 | RTeAAL Sim F16：同一目标、不同宿主机的最优配置 | 多平台配置敏感性可沿用上一图的颜色与配置顺序，保留交叉点和平台特有最优，不汇总掉差异。 | [RTeAAL F16](experimental-sensitivity-continued.md#rteaal-f16) |
 | RTeAAL Sim F17：模拟目标规模扩大时的配置交叉 | 画规模扫描时固定宿主、明确规模是目标还是执行资源，保留方法交叉；省略超界点时要在图注说明缺失原因而非画为零。 | [RTeAAL F17](experimental-sensitivity-continued.md#rteaal-f17) |
+| RTeAAL Sim F18：相同执行配置下的模拟器规模比较 | 规模比较用共享目标核数、统一单位的折线；若要解释完整成本，单独显示编译条件及运行次数。 | [RTeAAL F18](experimental-sensitivity-continued.md#rteaal-f18) |
+| RTeAAL Sim F19：编译优化开关改变排序 | 消融实验固定设计规模、平台和方法编码；并排面板尽量共享纵轴，若数量级不同则显式标注各自轴范围和对照条件。 | [RTeAAL F19](experimental-sensitivity-continued.md#rteaal-f19) |
+| RTeAAL Sim F20：按宿主和目标设计分组的相对速度 | 跨工况归一化用同组基线、明确 1 的含义；若截断超高柱，逐个标数，注明配置选择规则和性能反例。 | [RTeAAL F20](experimental-validation.md#rteaal-f20) |
+| RTeAAL Sim F21：缩减宿主 LLC 的条件扫描 | 资源限制实验明确控制的是宿主还是目标；使用三档分组柱和统一组内基线，若需证明绝对稳定性可另附绝对秒数。 | [RTeAAL F21](experimental-sensitivity-continued.md#rteaal-f21) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

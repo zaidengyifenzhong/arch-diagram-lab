@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **269 张实验原图（53 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **273 张实验原图（53 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -57,6 +57,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **RTeAAL Sim F20：按宿主和目标设计分组的相对速度**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F20.png" alt="四种宿主机、各目标 RTL 设计的三组归一化柱；超轴 ESSENT 柱标真实数值" width="260">](../experimental/assets/asplos-2026-rteaal-F20.png)<br>[读法](experimental-validation.md#rteaal-f20) · [署名](../experimental/README.md#rteaal-f20) | 跨工况归一化用同组基线、明确 1 的含义；若截断超高柱，逐个标数，注明配置选择规则和性能反例。 |
 | **模拟器准确性、宿主端到端耗时与阶段耗时分开表达**<br>[<img src="../experimental/assets/micro-2025-omnisim-F8.png" alt="OmniSim F8：目标时钟周期、Co-sim与OmniSim模拟秒数、前端编译与核心执行堆叠秒数三面板。" width="260">](../experimental/assets/micro-2025-omnisim-F8.png)<br>[读法](experimental-validation.md#omnisim-f8) · [署名](../experimental/README.md#omnisim-f8) | 模拟器评估同时关心目标时间误差与宿主效率时，纵向对齐负载列，用独立面板和单位；失败或死锁明确注记，不补零；分解面板注明包含的编译与执行边界。 |
 | **NUMA对照图怎样显示实际通信端点变化，而非凭拓扑推断收益？**<br>[<img src="../experimental/assets/ipdps2026-uctrace-F7.png" alt="ucTrace F7：同一CG任务有无NUMA绑定的两个节点、三种transport通信图。" width="260">](../experimental/assets/ipdps2026-uctrace-F7.png)<br>[读法](experimental-validation.md#uctrace-f7) · [署名](../experimental/README.md#uctrace-f7) | 同一任务的优化诊断用相同布局、统一对象编号及必要的过滤条件，标注具体改变的端点/路径；再另给性能测量及适用条件，避免把示意拓扑当成真实通信记录。 |
 | **独立排序的绝对误差曲线如何比较模型，而不伪造逐工作负载配对？**<br>[<img src="../experimental/assets/micro-2025-modern-gpu-F5.png" alt="Modern GPU F5：RTX A6000的143个benchmark分别按绝对百分比误差升序排列。" width="260">](../experimental/assets/micro-2025-modern-gpu-F5.png)<br>[读法](experimental-validation.md#modern-gpu-f5) · [署名](../experimental/README.md#modern-gpu-f5) | 比较误差分布可分别排序后画rank-error线或CDF，标明排序口径；若问题是哪个benchmark改善，需按相同ID配对，不用独立排序的同一rank替代配对。 |
@@ -100,6 +101,9 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **RTeAAL Sim F21：缩减宿主 LLC 的条件扫描**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F21.png" alt="Intel Xeon 8 核目标 SmallBOOM 的三档 LLC 容量，Verilator=1 的分组柱图" width="260">](../experimental/assets/asplos-2026-rteaal-F21.png)<br>[读法](experimental-sensitivity-continued.md#rteaal-f21) · [署名](../experimental/README.md#rteaal-f21) | 资源限制实验明确控制的是宿主还是目标；使用三档分组柱和统一组内基线，若需证明绝对稳定性可另附绝对秒数。 |
+| **RTeAAL Sim F19：编译优化开关改变排序**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F19.png" alt="clang -O0 下三种模拟器的目标规模扫描，模拟时间纵轴最高10000秒" width="260">](../experimental/assets/asplos-2026-rteaal-F19.png)<br>[读法](experimental-sensitivity-continued.md#rteaal-f19) · [署名](../experimental/README.md#rteaal-f19) | 消融实验固定设计规模、平台和方法编码；并排面板尽量共享纵轴，若数量级不同则显式标注各自轴范围和对照条件。 |
+| **RTeAAL Sim F18：相同执行配置下的模拟器规模比较**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F18.png" alt="Verilator、ESSENT 与 PSU 在 1–24 目标核下的模拟时间曲线" width="260">](../experimental/assets/asplos-2026-rteaal-F18.png)<br>[读法](experimental-sensitivity-continued.md#rteaal-f18) · [署名](../experimental/README.md#rteaal-f18) | 规模比较用共享目标核数、统一单位的折线；若要解释完整成本，单独显示编译条件及运行次数。 |
 | **RTeAAL Sim F17：模拟目标规模扩大时的配置交叉**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F17.png" alt="七种内核随模拟 RocketChip 目标核数变化的线性秒数折线，RU 仅首点" width="260">](../experimental/assets/asplos-2026-rteaal-F17.png)<br>[读法](experimental-sensitivity-continued.md#rteaal-f17) · [署名](../experimental/README.md#rteaal-f17) | 画规模扫描时固定宿主、明确规模是目标还是执行资源，保留方法交叉；省略超界点时要在图注说明缺失原因而非画为零。 |
 | **RTeAAL Sim F16：同一目标、不同宿主机的最优配置**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F16.png" alt="四种宿主机在同一 8 核 RocketChip 目标上的模拟耗时离散配置折线" width="260">](../experimental/assets/asplos-2026-rteaal-F16.png)<br>[读法](experimental-sensitivity-continued.md#rteaal-f16) · [署名](../experimental/README.md#rteaal-f16) | 多平台配置敏感性可沿用上一图的颜色与配置顺序，保留交叉点和平台特有最优，不汇总掉差异。 |
 | **RTeAAL Sim F15：编译时间与内存的配置权衡**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F15.png" alt="四种宿主机、七类内核配置的编译时间和峰值内存两幅对齐折线图" width="260">](../experimental/assets/asplos-2026-rteaal-F15.png)<br>[读法](experimental-sensitivity-continued.md#rteaal-f15) · [署名](../experimental/README.md#rteaal-f15) | 一个配置影响多个异质指标时，用共享离散横轴的上下小图、相同颜色和标记；各自明确单位和对数刻度。 |
