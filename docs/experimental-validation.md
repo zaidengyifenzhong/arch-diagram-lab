@@ -645,3 +645,22 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 **数据 → 画法：** 同一任务的优化诊断用相同布局、统一对象编号及必要的过滤条件，标注具体改变的端点/路径；再另给性能测量及适用条件，避免把示意拓扑当成真实通信记录。 对读 [F1分层通信架构](design-execution.md#uctrace-layer-paths)及[F2事件记录和归因](design-execution.md#uctrace-recording-flow)。
 
 </details>
+
+<a id="omnisim-f8"></a>
+## 原图卡：模拟器准确性、宿主端到端耗时与阶段耗时分开表达
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![OmniSim F8：目标时钟周期、Co-sim与OmniSim模拟秒数、前端编译与核心执行堆叠秒数三面板。](../experimental/assets/micro-2025-omnisim-F8.png)](../experimental/assets/micro-2025-omnisim-F8.png)
+
+**F8，物理 p11，arXiv:2508.19299v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#omnisim-f8) · [原文](https://arxiv.org/pdf/2508.19299v1#page=11)。
+
+**先看图：** 同一设计的上、中、下三幅是同一量纲吗？deadlock上方没有柱，是否表示预测零周期？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.1与Tables 3/4：上图(a)比较目标硬件clock cycles，标Exact或小百分比偏差；正文称平均误差0.09%，不是所有设计同一误差。deadlock是两个模拟器都检测到不可完成的运行，不是0周期或误差0。中图(b)比较宿主端到端模拟时间（秒），标Co-sim相对OmniSim的倍数；下图(c)只分解OmniSim编译和核心执行，纵轴范围不同，不能用其中一项代替总时间。Table 3功能输出是又一种证据，不能由周期与运行秒数直接推出输出正确。F8图内多处fig3_ex*，Table 3/4与正文写fig4_ex*，保留命名不一致，不逐项强行对应；fig2_timer是可明确对照的例子。该F8来自当前取得的13页v1 PDF（SHA-256 c2dfa06d…），旧非实验来源记录SHA-256 1d25e364…，不声称字节完全相同。
+
+**数据 → 画法：** 模拟器评估同时关心目标时间误差与宿主效率时，纵向对齐负载列，用独立面板和单位；失败或死锁明确注记，不补零；分解面板注明包含的编译与执行边界。 对读[OmniSim的四种计量口径](reading-omnisim-figures.md)及[非实验F2](../gallery/papers/micro-2025-omnisim.md#f2)。
+
+</details>

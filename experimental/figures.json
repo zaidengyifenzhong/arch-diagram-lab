@@ -4542,6 +4542,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VII.E：Grace使用36-qubit线路，72-thread scalar对32-thread SVE；A64FX 31-qubit线路，48-thread scalar对16-thread SVE。时间轴为logscale(s)，目的是在相近运行时间下比较所需线程预算，而不是固定线程数下的加速比。图中顶部正负百分比随负载而异，同为正值也有不同颜色；图注未明确定义其全部注记的符号计算和颜色规则，先读成对柱和配置，不自行校正。对比资源数可明确为72/32=2.25倍和48/16=3倍；仅提示潜在能源效率，不能从线程数推断实测功耗或能耗。"
+    },
+    {
+      "id": "micro-2025-omnisim-f8",
+      "source_id": "micro-2025-omnisim",
+      "figure": "F8",
+      "physical_page": 11,
+      "asset": "assets/micro-2025-omnisim-F8.png",
+      "sha256": "b7d166fc8fda7ed2fc60030160cd1ba3238ee5a80c57969c3697de469ed17852",
+      "width": 1476,
+      "height": 1386,
+      "crop_box_pdf_points": [
+        317,
+        258,
+        563,
+        489
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.1与Tables 3/4：上图(a)比较目标硬件clock cycles，标Exact或小百分比偏差；正文称平均误差0.09%，不是所有设计同一误差。deadlock是两个模拟器都检测到不可完成的运行，不是0周期或误差0。中图(b)比较宿主端到端模拟时间（秒），标Co-sim相对OmniSim的倍数；下图(c)只分解OmniSim编译和核心执行，纵轴范围不同，不能用其中一项代替总时间。Table 3功能输出是又一种证据，不能由周期与运行秒数直接推出输出正确。F8图内多处fig3_ex*，Table 3/4与正文写fig4_ex*，保留命名不一致，不逐项强行对应；fig2_timer是可明确对照的例子。该F8来自当前取得的13页v1 PDF（SHA-256 c2dfa06d…），旧非实验来源记录SHA-256 1d25e364…，不声称字节完全相同。"
     }
   ],
   "sources": {
@@ -5516,6 +5535,22 @@
       "sha256": "7847557e313b7ad7873ccab6d9f2f3e0d7544317bfb476bff32e31e9c85b264e",
       "license_evidence": "Exact arXiv v3 PDF SHA-256 matches prior nonexperimental license-evidence record; version page CC BY 4.0. F2 and F6 diagrams, captions and §§III/VII inspected, no separate attribution or restrictions. Also inspected F7–F9 and §VII.A, no separate third-party attribution or exception. F10–F12 and §VII.B/C inspected; same exact licensed v3 source, no separate third-party attribution or restrictions. F13–F15 and §VII.D/E inspected; no separate third-party attribution or restrictions. F13 axis-label disagreement with caption/body preserved.",
       "modifications": "Whole original F2 and F6 cropped at 432 dpi; all panels, labels, axes and legends retained, main captions excluded. No redraw. F7–F9 each cropped individually from exact p8, 432 dpi; retained full panels, legends and axes. F10–F12 individually cropped at 432 dpi with complete panels, axes, legends, panel labels; captions excluded. Whole F13–F15 cropped at 432 dpi, including labels and caption-independent panel identifiers. No redraw or axis correction.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "micro-2025-omnisim": {
+      "title": "OmniSim: Simulating Hardware with C Speed and RTL Accuracy for High-Level Synthesis Designs",
+      "authors": [
+        "Rishov Sarkar",
+        "Cong Hao"
+      ],
+      "version": "arXiv:2508.19299v1, 25 August 2025, 13-page conference-layout author manuscript; current retrieved PDF bytes distinct from previously recorded nonexperimental source bytes",
+      "doi": "10.48550/arXiv.2508.19299",
+      "url": "https://arxiv.org/pdf/2508.19299v1",
+      "bytes": 1133124,
+      "sha256": "c2dfa06d70004aa1061eaf6aafc2cbfee1f0db3a6ff0942546ced9bcb5a35aa8",
+      "license_evidence": "Exact v1 version page retrieved 2026-12-25, CC BY 4.0; PDF first page v1 confirms identity. F8 and caption/§8.1/Table 3/4 inspected. Current PDF checksum differs from previous nonexperimental source checksum 1d25e3646769cb92b38c10ce9ef38e095a583ebd4e8adee588e9d25eb93e7b71; preserve both file identities and do not assert byte identity.",
+      "modifications": "Whole F8 cropped at 432 dpi, all three panels and common labels retained; main caption excluded. No redraw or correction of figure labels.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

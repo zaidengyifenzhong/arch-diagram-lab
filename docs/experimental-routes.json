@@ -92,6 +92,7 @@
   "nugget-f11": "docs/experimental-validation.md#nugget-f11",
   "modern-gpu-f5": "docs/experimental-validation.md#modern-gpu-f5",
   "uctrace-f7": "docs/experimental-validation.md#uctrace-f7",
+  "omnisim-f8": "docs/experimental-validation.md#omnisim-f8",
   "pipm-f15": "docs/experimental-sensitivity.md#pipm-f15",
   "原图卡同一负载的三档带宽": "docs/experimental-sensitivity.md#原图卡同一负载的三档带宽",
   "pipm-evidence-boundary": "docs/experimental-sensitivity.md#pipm-evidence-boundary",
