@@ -362,7 +362,10 @@
     "arxiv-2020-gem5-20-F3-1b3cf7edee9d402d",
     "arxiv-2020-gem5-20-F4-e27ec366a96776fe",
     "arxiv-2020-gem5-20-F5-bbaa6dd69c669421",
-    "arxiv-2024-chiplet-gym-F1-7e73b0aaee86451c"
+    "arxiv-2024-chiplet-gym-F1-7e73b0aaee86451c",
+    "arxiv-2606.26468v1-grains-F3-c835be66ab4ae316",
+    "arxiv-2606.26468v1-grains-F7-b23d369e67437a91",
+    "arxiv-2606.26468v1-grains-F9-600233b4306ba0ed"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -402,8 +405,8 @@
   ],
   "coverage": {
     "papers": 87,
-    "entries": 362,
-    "original_figure_entries": 359,
+    "entries": 365,
+    "original_figure_entries": 362,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [

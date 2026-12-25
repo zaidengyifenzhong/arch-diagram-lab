@@ -1628,12 +1628,15 @@
       ],
       "source_version": "arXiv:2606.26468v1, 25 June 2026; not asserted publisher-identical",
       "source_identity": "linked_source_not_asserted_publisher_identical",
-      "source_note": "GRAINS · ISCA 2026正式发表记录已核实（DOI 10.1109/ISCA66397.2026.00066；正式题名语序与预印本不同）；本站图号、物理页、署名和许可仍以arXiv v1为准，未核对出版商版逐图一致性。非实验轨当前仅收录F6。",
+      "source_note": "GRAINS · ISCA 2026正式发表记录已核实（DOI 10.1109/ISCA66397.2026.00066；正式题名语序与预印本不同）；本站图号、物理页、署名和许可仍以arXiv v1为准，未核对出版商版逐图一致性。非实验轨当前收录F3/F6/F7/F9。",
       "public_gallery": {
         "status": "selected_nonexperimental_figures_only",
-        "figure_count": 1,
+        "figure_count": 4,
         "figure_numbers": [
-          6
+          3,
+          6,
+          7,
+          9
         ],
         "license_status": "see_selected_figure_licenses",
         "figure_licenses": [

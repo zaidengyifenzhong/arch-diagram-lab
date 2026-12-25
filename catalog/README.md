@@ -4,7 +4,7 @@
 
 入口核算与未完成清单：[固定100篇原图／图号级导读覆盖](../docs/catalog-access-coverage.md)。这不是全篇完成率。
 
-当前收录43篇论文的207个非实验图示条目（205个原图条目及2个明确标注的机制子区域／非整图）。实验结果、测量照片及未分离的混合整图不纳入；100篇目录不等于100篇研究或授权完成。
+当前收录43篇论文的210个非实验图示条目（208个原图条目及2个明确标注的机制子区域／非整图）。实验结果、测量照片及未分离的混合整图不纳入；100篇目录不等于100篇研究或授权完成。
 
 全图库还包含固定100篇之外的补充文献；[当前整体／固定样本／补充数量及全部补充图页](../docs/catalog-access-coverage.md#gallery-summary)由清单自动汇总，不增加本固定样本或其分类覆盖完成量。
 
@@ -928,11 +928,11 @@ CHIME · arXiv v2固定版本；源PDF哈希与既有许可记录匹配；不独
 研究对象：专用加速器与可重构/存内计算平台 / 基因图查询计算型SSD
 
 [原文来源](https://arxiv.org/pdf/2606.26468v1)
-GRAINS · ISCA 2026正式发表记录已核实（DOI 10.1109/ISCA66397.2026.00066；正式题名语序与预印本不同）；本站图号、物理页、署名和许可仍以arXiv v1为准，未核对出版商版逐图一致性。非实验轨当前仅收录F6。
+GRAINS · ISCA 2026正式发表记录已核实（DOI 10.1109/ISCA66397.2026.00066；正式题名语序与预印本不同）；本站图号、物理页、署名和许可仍以arXiv v1为准，未核对出版商版逐图一致性。非实验轨当前收录F3/F6/F7/F9。
 
 正式题名：*GRAINS: Enabling High-Performance and Low-Cost Graph-Based Genome Analysis via Storage-Aware Algorithm-Architecture Co-Design*；ISCA 2026，pp.785–809。[DOI](https://doi.org/10.1109/ISCA66397.2026.00066) · [会议日程](https://www.iscaconf.org/isca2026/program/) · [ETH 出版记录](https://www.research-collection.ethz.ch/entities/publication/5422dba2-a0db-40d4-8ee4-7f20d55e78ee)。这是书目记录，不是原图来源替换。
 
-[查看1个已收录图示条目](../gallery/papers/isca-2026-grains.md)
+[查看4个已收录图示条目](../gallery/papers/isca-2026-grains.md)
 
 同版独立实验轨收录 [F4/F5](../docs/experimental-sensitivity-continued.md#grains-f4)，对照输入规模与数据库规模的存储 I/O 开销；不计入非实验覆盖。 另收录 [F15/F16](../docs/experimental-components-continued.md#grains-f15) 的时间分解与累积消融，以及 [F18](../docs/experimental-cost-continued.md#grains-f18) 的理想内存基准。 另收录 [F13/F14](../docs/experimental-cost-continued.md#grains-f13) 查询规模与系统配置比较及 [F17](../docs/experimental-sensitivity-reliability.md#grains-f17) SSD扩展；同版实验轨共8张。
 
