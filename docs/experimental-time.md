@@ -419,3 +419,22 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 画冷启动或稀疏异常的时间序列时用全程主图+同坐标局部放大、保留下降尖峰；横轴写批次或请求单位并报告总范围，有条件收敛不等于永久稳定。 与[DCC的调度候选与预测反馈](design-execution.md#dcc-draft-trace)以及[F11系统推理时间](experimental-components-continued.md#dcc-f11)对读。
 
 </details>
+
+<a id="chime-f17"></a>
+## 原图卡：代表性解码批次：GPU与PIM时间线重叠
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![CHIME F17：GPU与CHIME PIM两行，S0/S1子批的Proj/FF、QKV Gen、ATTENTION和传输时间，横轴μs。](../experimental/assets/isca-2026-chime-F17.png)](../experimental/assets/isca-2026-chime-F17.png)
+
+**F17，物理 p13，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chime-f17) · [原文](https://arxiv.org/pdf/2504.17584v2#page=13)。
+
+**先看图：** 这张图是预期流水示意，还是来自评价的代表批次？能从它读到单个问题的端到端延迟吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII-D解释从端到端评价执行中抽取一个代表批次做时间分解；§VII-A明确GPU roofline和修改DRAMSim3的模拟器，所以这张μs时间线是模拟评价的单层代表样本，不是GPU+PIM实机的硬件trace。S0/S1交替在GPU及PIM执行，图标注Proj/FF 406.04/404.73 μs、ATTENTION 474.56/485.20 μs及几微秒传输。只能在同一时间轴看重叠、间隙与传输所处位置，不能把两行的所有时长相加成总墙钟或单请求全模型延迟，更不是分布统计。
+
+**数据 → 画法：** 流水评价图按资源分别画横向时间条，统一时间单位，保留空闲和传输边界并注明层/批次的观察范围；若要证明普遍收益，另给完整工作负载统计与对照。 对读 [F6/F7：硬件与流水抽象](design-specialized.md#chime-placement-pipeline) 及 [F13：双资源扩展](experimental-sensitivity-continued.md#chime-f13)。
+
+</details>

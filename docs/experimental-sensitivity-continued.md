@@ -617,3 +617,41 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 若资源变化同时影响吞吐和延迟，可用图例清晰区分的并列双指标柱或上下共享横轴的小多图；明确1×对应的绝对容量和各指标分母、优化方向，避免双轴同数值造成误读。 对读 [F6/F7：目标分工和流水](design-specialized.md#chime-placement-pipeline) 与同版 [F12/F13](experimental-sensitivity-continued.md#chime-f12)。
 
 </details>
+
+<a id="chime-f3"></a>
+## 原图卡：二维资源配置等高图：容量、带宽与模型吞吐
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![CHIME F3：容量GB与带宽TB/s等高色块，红星表示引用的硬件配置，多类器件扩展轨迹，纵轴断开。](../experimental/assets/isca-2026-chime-F3.png)](../experimental/assets/isca-2026-chime-F3.png)
+
+**F3，物理 p5，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chime-f3) · [原文](https://arxiv.org/pdf/2504.17584v2#page=5)。
+
+**先看图：** 带宽坐标上的白色断带意味着没有测量数据吗？红星上的值是不是各论文直接测得的性能？
+
+<details><summary>核对答案与选图建议</summary>
+
+图中横轴是注意力侧容量，纵轴为带宽，轴有分段断标和白色间隔，不等价于均匀坐标或普通缺失数据区域；颜色编码Max Throughput（K tokens/s）。红星和各类器件曲线是配置坐标及缩放路径，图注引用已有硬件参数，但颜色由作者AttAcc模拟GPT-175B得到，FC侧固定DGX-A100、上下文2048。PIM路径还假定理想等效带宽16倍，不能把曲线当实际器件性能测量或按颜色计算精确的实测吞吐。
+
+**数据 → 画法：** 两种资源联合决定性能时，用二维色阶图叠加配置位置即可同时展示潜力与已有配置；明确色条单位、断轴位置、缩放假设、模型与实测的区别。 对读 [F6/F7：硬件与流水抽象](design-specialized.md#chime-placement-pipeline) 及 [F13：双资源扩展](experimental-sensitivity-continued.md#chime-f13)。
+
+</details>
+
+<a id="chime-f4"></a>
+## 原图卡：四场景等高图：各面板色标不同
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![CHIME F4：四面板，同一容量/带宽空间下变化上下文或FC侧GPU，独立吞吐量色标。](../experimental/assets/isca-2026-chime-F4.png)](../experimental/assets/isca-2026-chime-F4.png)
+
+**F4，物理 p5，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chime-f4) · [原文](https://arxiv.org/pdf/2504.17584v2#page=5)。
+
+**先看图：** (a)与(b)中同样的深紫色是不是相同K tokens/s？(c)/(d)只改了请求长度吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注称共享F3图例；(a)/(b)固定DGX-A100，分别Lt=256和8192；(c)/(d)Lt=2048，但FC设备变为8×H20与HGX-B200。各面板自身色阶上方刻度约4.8、1.2、2.1、9.0；颜色相同不能推出绝对吞吐量相同。§III-D讨论在不同上下文和计算配置下瓶颈变化；这是同一模拟框架估计的能力空间，不是这四种硬件独立实测。共享类别图例请回看[F3](experimental-sensitivity-continued.md#chime-f3)，不要把图例共享理解为色标共享。
+
+**数据 → 画法：** 跨场景绝对值对比优先统一色标及单位；若为了看局部结构采用独立色标，每幅须标清范围，在面板标题写出变动变量及固定量。 对读 [F6/F7：硬件与流水抽象](design-specialized.md#chime-placement-pipeline) 及 [F13：双资源扩展](experimental-sensitivity-continued.md#chime-f13)。
+
+</details>

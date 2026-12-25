@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **263 张实验原图（52 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **266 张实验原图（52 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **代表性解码批次：GPU与PIM时间线重叠**<br>[<img src="../experimental/assets/isca-2026-chime-F17.png" alt="CHIME F17：GPU与CHIME PIM两行，S0/S1子批的Proj/FF、QKV Gen、ATTENTION和传输时间，横轴μs。" width="260">](../experimental/assets/isca-2026-chime-F17.png)<br>[读法](experimental-time.md#chime-f17) · [署名](../experimental/README.md#chime-f17) | 流水评价图按资源分别画横向时间条，统一时间单位，保留空闲和传输边界并注明层/批次的观察范围；若要证明普遍收益，另给完整工作负载统计与对照。 |
 | **在线编译冷启动的序列与局部放大**<br>[<img src="../experimental/assets/isca-2026-dcc-F15.png" alt="DCC F15：Online/Offline DCC随Batch ID的Speedup轨迹，左侧冷启动区域及局部放大框。" width="260">](../experimental/assets/isca-2026-dcc-F15.png)<br>[读法](experimental-time.md#dcc-f15) · [署名](../experimental/README.md#dcc-f15) | 画冷启动或稀疏异常的时间序列时用全程主图+同坐标局部放大、保留下降尖峰；横轴写批次或请求单位并报告总范围，有条件收敛不等于永久稳定。 |
 | **故障恢复图中的空白时间能否理解为零延迟？**<br>[<img src="../experimental/assets/osdi2026-bodega-F13.png" alt="Bodega F13：读取与写入，以请求完成秒数为横轴，标明节点失效、心跳超时、常规变更。" width="260">](../experimental/assets/osdi2026-bodega-F13.png)<br>[读法](experimental-time.md#bodega-f13) · [署名](../experimental/README.md#bodega-f13) | 恢复时间图保留故障触发、检测、切换、恢复事件及无完成样本区间；注明请求完成还是到达轴，区分暂停、吞吐缺口和延迟尖峰。 |
 | **GPU周期级发射图怎样从实机测量推断调度优先级？**<br>[<img src="../experimental/assets/micro-2025-modern-gpu-F4.png" alt="Modern GPU F4：同一sub-core四个warp的三种控制位实验，横轴cycle。" width="260">](../experimental/assets/micro-2025-modern-gpu-F4.png)<br>[读法](experimental-time.md#modern-gpu-f4) · [署名](../experimental/README.md#modern-gpu-f4) | 当验证调度的局部行为时，用共享cycle轴的泳道／色带画受控实验，保留空闲格、事件触发和同一硬件作用域；区分发射、执行与完成。 |
@@ -99,6 +100,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **四场景等高图：各面板色标不同**<br>[<img src="../experimental/assets/isca-2026-chime-F4.png" alt="CHIME F4：四面板，同一容量/带宽空间下变化上下文或FC侧GPU，独立吞吐量色标。" width="260">](../experimental/assets/isca-2026-chime-F4.png)<br>[读法](experimental-sensitivity-continued.md#chime-f4) · [署名](../experimental/README.md#chime-f4) | 跨场景绝对值对比优先统一色标及单位；若为了看局部结构采用独立色标，每幅须标清范围，在面板标题写出变动变量及固定量。 |
+| **二维资源配置等高图：容量、带宽与模型吞吐**<br>[<img src="../experimental/assets/isca-2026-chime-F3.png" alt="CHIME F3：容量GB与带宽TB/s等高色块，红星表示引用的硬件配置，多类器件扩展轨迹，纵轴断开。" width="260">](../experimental/assets/isca-2026-chime-F3.png)<br>[读法](experimental-sensitivity-continued.md#chime-f3) · [署名](../experimental/README.md#chime-f3) | 两种资源联合决定性能时，用二维色阶图叠加配置位置即可同时展示潜力与已有配置；明确色条单位、断轴位置、缩放假设、模型与实测的区别。 |
 | **容量变化下吞吐量与 token 间隔的双指标对照**<br>[<img src="../experimental/assets/isca-2026-chime-F15.png" alt="CHIME F15：GPT-175B和QWEN-72B，1×/1.5×/2×容量，以不同填充符号区分吞吐柱与TBT柱。" width="260">](../experimental/assets/isca-2026-chime-F15.png)<br>[读法](experimental-sensitivity-continued.md#chime-f15) · [署名](../experimental/README.md#chime-f15) | 若资源变化同时影响吞吐和延迟，可用图例清晰区分的并列双指标柱或上下共享横轴的小多图；明确1×对应的绝对容量和各指标分母、优化方向，避免双轴同数值造成误读。 |
 | **双资源扩展：单独变化和同步变化的分组柱**<br>[<img src="../experimental/assets/isca-2026-chime-F13.png" alt="CHIME F13：GPT-175B与QWEN-72B，Bw-only、Cap-only、Bw-Cap三种资源选择，1/2/4/8×。" width="260">](../experimental/assets/isca-2026-chime-F13.png)<br>[读法](experimental-sensitivity-continued.md#chime-f13) · [署名](../experimental/README.md#chime-f13) | 对两个可能瓶颈，画仅改A、仅改B、同时改A/B三组，并标明不变的控制变量；资源倍数放图例，所得吞吐速度比放纵轴。组名、数据和正文复核不一致时保留原始证据。 |
 | **容量扫描中的批量、吞吐量与每批延迟三指标**<br>[<img src="../experimental/assets/isca-2026-chime-F12.png" alt="CHIME F12：GPT-175B与QWEN-72B；GPU、HBM-PIM、C-20%至C-80%、CHIME，两种柱和折线。" width="260">](../experimental/assets/isca-2026-chime-F12.png)<br>[读法](experimental-sensitivity-continued.md#chime-f12) · [署名](../experimental/README.md#chime-f12) | 针对容量与性能权衡，可用按容量递增的组柱加右轴折线，明确每个指标、分母、采样粒度及数据点；若要推导请求级体验，另给请求级统计和时延分布。 |

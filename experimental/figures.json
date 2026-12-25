@@ -4998,6 +4998,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "左图P/D标签按图注分别编码预填充与解码的批量及token长度，单位是PCIe开销百分比，并非数据流量或绝对传输时间。§VII-C讨论通信重叠带来的开销降低；右图§VII-D是模拟器与组件模型的能耗分解，不能代入左图百分比推导总焦耳。右图图注声称GPU能耗归一化为1，但可见GPU柱高度约0.86，而HBM-PIM柱约1；保留图内与图注不一致，不自行调换标签或重算文中的40%能耗降低。"
+    },
+    {
+      "id": "isca-2026-chime-f3",
+      "source_id": "isca-2026-chime",
+      "figure": "F3",
+      "physical_page": 5,
+      "asset": "assets/isca-2026-chime-F3.png",
+      "sha256": "cedab9966f63e5f303f894463cf5254020f7dc65b580a952b57d49e8f91f478e",
+      "width": 1470,
+      "height": 1416,
+      "crop_box_pdf_points": [
+        54,
+        50,
+        299,
+        286
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图中横轴是注意力侧容量，纵轴为带宽，轴有分段断标和白色间隔，不等价于均匀坐标或普通缺失数据区域；颜色编码Max Throughput（K tokens/s）。红星和各类器件曲线是配置坐标及缩放路径，图注引用已有硬件参数，但颜色由作者AttAcc模拟GPT-175B得到，FC侧固定DGX-A100、上下文2048。PIM路径还假定理想等效带宽16倍，不能把曲线当实际器件性能测量或按颜色计算精确的实测吞吐。"
+    },
+    {
+      "id": "isca-2026-chime-f4",
+      "source_id": "isca-2026-chime",
+      "figure": "F4",
+      "physical_page": 5,
+      "asset": "assets/isca-2026-chime-F4.png",
+      "sha256": "5fe776c9fb17b370380cc950be4aa8d716cc6989b5e2423d2fce659dc3b46ade",
+      "width": 1506,
+      "height": 1320,
+      "crop_box_pdf_points": [
+        312,
+        49,
+        563,
+        269
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注称共享F3图例；(a)/(b)固定DGX-A100，分别Lt=256和8192；(c)/(d)Lt=2048，但FC设备变为8×H20与HGX-B200。各面板自身色阶上方刻度约4.8、1.2、2.1、9.0；颜色相同不能推出绝对吞吐量相同。§III-D讨论在不同上下文和计算配置下瓶颈变化；这是同一模拟框架估计的能力空间，不是这四种硬件独立实测。共享类别图例请回看[F3](experimental-sensitivity-continued.md#chime-f3)，不要把图例共享理解为色标共享。"
+    },
+    {
+      "id": "isca-2026-chime-f17",
+      "source_id": "isca-2026-chime",
+      "figure": "F17",
+      "physical_page": 13,
+      "asset": "assets/isca-2026-chime-F17.png",
+      "sha256": "9780724a8e242747b7c73d4b122d87230b08b9a39a5c027e17c2e12ad1457b62",
+      "width": 1494,
+      "height": 372,
+      "crop_box_pdf_points": [
+        49,
+        52,
+        298,
+        114
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII-D解释从端到端评价执行中抽取一个代表批次做时间分解；§VII-A明确GPU roofline和修改DRAMSim3的模拟器，所以这张μs时间线是模拟评价的单层代表样本，不是GPU+PIM实机的硬件trace。S0/S1交替在GPU及PIM执行，图标注Proj/FF 406.04/404.73 μs、ATTENTION 474.56/485.20 μs及几微秒传输。只能在同一时间轴看重叠、间隙与传输所处位置，不能把两行的所有时长相加成总墙钟或单请求全模型延迟，更不是分布统计。"
     }
   ],
   "sources": {
@@ -6055,8 +6112,8 @@
       "url": "https://arxiv.org/pdf/2504.17584v2",
       "bytes": 1427323,
       "sha256": "b8d1941104e11cb18c57cc767c788091869ab7bb4056d6ae4dbca499f0ed5f35",
-      "license_evidence": "Exact v2 CC BY 4.0 at https://arxiv.org/abs/2504.17584v2; PDF SHA-256 identical to earlier F6/F7 license records. Complete F11/F12/F13, captions and §VII-A/B inspected; no separate third-party chart attribution. Matching v2 exact source CC BY 4.0. F14/F15/F16 figures and captions and §VII-C/D reviewed; no separate third-party chart attribution.",
-      "modifications": "Whole F11/F12/F13 physical pp11/12 individually cropped and rasterized at 432 dpi; all panels, axes, legends, OOM marks and figure labels retained; captions excluded, no redraw. Complete F14/F15/F16 printed on physical p12, rasterized at 432 dpi; retain both panels, cutoff labels, axes and legends; exclude captions; no redraw.",
+      "license_evidence": "Exact v2 CC BY 4.0 at https://arxiv.org/abs/2504.17584v2; PDF SHA-256 identical to earlier F6/F7 license records. Complete F11/F12/F13, captions and §VII-A/B inspected; no separate third-party chart attribution. Matching v2 exact source CC BY 4.0. F14/F15/F16 figures and captions and §VII-C/D reviewed; no separate third-party chart attribution. Exact previously verified CC BY 4.0 v2 PDF. F3/F4/F17 inspected with captions and §§III, VII-D. F3/F4 use previously reported hardware parameters as cited input to the authors’ own AttAcc modeled contours; no reproduced third-party chart, separate credit or restriction.",
+      "modifications": "Whole F11/F12/F13 physical pp11/12 individually cropped and rasterized at 432 dpi; all panels, axes, legends, OOM marks and figure labels retained; captions excluded, no redraw. Complete F14/F15/F16 printed on physical p12, rasterized at 432 dpi; retain both panels, cutoff labels, axes and legends; exclude captions; no redraw. Complete F3/F4/F17 physical pp5/13 cropped at 432 dpi, chart legends, color scales, axis breaks, markers, labels and timeline retained; caption excluded, no redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

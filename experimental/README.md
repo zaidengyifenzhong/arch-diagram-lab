@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 52 篇、263 张实验原图：其中固定样本论文 11 篇／63 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 52 篇、266 张实验原图：其中固定样本论文 11 篇／66 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -3431,3 +3431,42 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F16图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F16以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="chime-f3"></a>
+## CHIME F3：二维资源配置等高图：容量、带宽与模型吞吐
+
+[原文物理 p5](https://arxiv.org/pdf/2504.17584v2#page=5) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#chime-f3)
+
+![CHIME F3：容量GB与带宽TB/s等高色块，红星表示引用的硬件配置，多类器件扩展轨迹，纵轴断开。](assets/isca-2026-chime-F3.png)
+
+署名：Qingyuan Liu、Liyan Chen、Haocheng Wang、Yanning Yang、Dong Du、Zhigang Mao、Naifeng Jing、Yubin Xia、Haibo Chen。*CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM*。[arXiv DOI 10.48550/arXiv.2504.17584](https://doi.org/10.48550/arXiv.2504.17584)。固定样本论文独立实验轨；17页 [arXiv:2504.17584v2](https://arxiv.org/abs/2504.17584v2) PDF，不混用正式会议版图号及许可。源文件 1,427,323 字节，SHA-256 `b8d1941104e11cb18c57cc767c788091869ab7bb4056d6ae4dbca499f0ed5f35`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F3图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F3以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="chime-f4"></a>
+## CHIME F4：四场景等高图：各面板色标不同
+
+[原文物理 p5](https://arxiv.org/pdf/2504.17584v2#page=5) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#chime-f4)
+
+![CHIME F4：四面板，同一容量/带宽空间下变化上下文或FC侧GPU，独立吞吐量色标。](assets/isca-2026-chime-F4.png)
+
+署名：Qingyuan Liu、Liyan Chen、Haocheng Wang、Yanning Yang、Dong Du、Zhigang Mao、Naifeng Jing、Yubin Xia、Haibo Chen。*CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM*。[arXiv DOI 10.48550/arXiv.2504.17584](https://doi.org/10.48550/arXiv.2504.17584)。固定样本论文独立实验轨；17页 [arXiv:2504.17584v2](https://arxiv.org/abs/2504.17584v2) PDF，不混用正式会议版图号及许可。源文件 1,427,323 字节，SHA-256 `b8d1941104e11cb18c57cc767c788091869ab7bb4056d6ae4dbca499f0ed5f35`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F4图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F4以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="chime-f17"></a>
+## CHIME F17：代表性解码批次：GPU与PIM时间线重叠
+
+[原文物理 p13](https://arxiv.org/pdf/2504.17584v2#page=13) · [读图与统计边界](../docs/experimental-time.md#chime-f17)
+
+![CHIME F17：GPU与CHIME PIM两行，S0/S1子批的Proj/FF、QKV Gen、ATTENTION和传输时间，横轴μs。](assets/isca-2026-chime-F17.png)
+
+署名：Qingyuan Liu、Liyan Chen、Haocheng Wang、Yanning Yang、Dong Du、Zhigang Mao、Naifeng Jing、Yubin Xia、Haibo Chen。*CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM*。[arXiv DOI 10.48550/arXiv.2504.17584](https://doi.org/10.48550/arXiv.2504.17584)。固定样本论文独立实验轨；17页 [arXiv:2504.17584v2](https://arxiv.org/abs/2504.17584v2) PDF，不混用正式会议版图号及许可。源文件 1,427,323 字节，SHA-256 `b8d1941104e11cb18c57cc767c788091869ab7bb4056d6ae4dbca499f0ed5f35`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F17图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F17以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
