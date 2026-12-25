@@ -783,3 +783,39 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 </details>
 
 [返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)
+
+
+<a id="ras-cache-fill-boundary"></a>
+## 86. RaS：从芯片组件框图到缓存状态的局部展开
+
+**先看图：** 绿色虚线是数据流、控制通知还是新增状态？F3 里的四条记录能否当成所有实现的固定容量？
+
+### F2 · 需求取数、缓存填充与 NoFill 状态分离
+
+[![RaS F2：乱序执行、ROB、L1D、L2、Safe History Buffer 与 NoFill 传播路径。](../gallery/assets/arxiv-2023-ras-cache-F2-0a6c81e91c5f0e8c.png)](../gallery/papers/arxiv-2023-ras-cache.md#f2)
+
+*样本外原图 · arXiv:2309.16172v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2023-ras-cache.md#f2) · [原文页](https://arxiv.org/pdf/2309.16172v1#page=5)*
+
+<details><summary>答案与可复用画法</summary>
+
+§IV-A/B：大框给出乱序处理器、L1D/L2，绿色新结构或字段以正文图注为准，并非流量热度。传统 hit、miss、写回与取数的黑色连接没有凭图消失。NoFill 是请求/MSHR/Line Fill Buffer 中传播的状态，命中常规处理；缺失且 NoFill=1 时数据可以返回处理器而不安装到 Tag/Data Storage；由此区分消费数据与缓存安装。图示 SHBnotify 可将匹配的0x3000 MSHR 从 NoFill 置为 Fill，而不是每个通知都发新的请求。图上0x1040、0x2000、0x1000都是示例地址，不能推断容量、实际命中、完成时长或保护效果。
+
+**画法：** 从图上分开传统结构与新增字段；把数据返回、缓存安装、通知与请求记录画成不同路径，不让同一个箭头兼任数据流和状态更新。 对读 [F7](experimental-cost.md#ras-cache-f7) 和 [F8](experimental-cost.md#ras-cache-f8) 模拟执行时间。
+
+</details>
+
+### F3 · 地址历史有效位与两次选择的局部机制
+
+[![RaS F3：SHB 插入、有效位/地址条目、选中地址与窗口内 cache set 选择。](../gallery/assets/arxiv-2023-ras-cache-F3-3e42f042af4ed506.png)](../gallery/papers/arxiv-2023-ras-cache.md#f3)
+
+*样本外原图 · arXiv:2309.16172v1，物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2023-ras-cache.md#f3) · [原文页](https://arxiv.org/pdf/2309.16172v1#page=6)*
+
+<details><summary>答案与可复用画法</summary>
+
+§IV-A：F3 是 F2 中 SHB 的局部展开，不是另一个物理 cache。V/Addr0–Addr3 为有效位与地址示例，FIFO-like 插入、SHB entry 选择、窗口内 cache set 选择最终产生 SHBfetch 与 SHBnotify。F3 不画真实访问次序或每周期分布，也不意味着所有实现必有4条记录；表II RaS-Spec 默认1条、RaS+默认4条，F7/F8扫更多配置。正文定义窗口为包含所选地址的 W-line 对齐区间；示意的选择箭头不能给出所选条目的实际概率分布、硬件开销或安全证明。
+
+**画法：** 把例示表项、选择操作、输出请求分别画清；同一结构局部放大时，不把条目数量和排列当作所有设计参数的实测值。 对读 [F7](experimental-cost.md#ras-cache-f7) 和 [F8](experimental-cost.md#ras-cache-f8) 模拟执行时间。
+
+</details>
+
+[返回硬件资源缩略图](design-browse.md#browse-structure)

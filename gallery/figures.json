@@ -6867,6 +6867,50 @@
       "attribution": "Mikhail Khalilov, Siyuan Shen, Marcin Chrapek, Tiancheng Chen, Kenji Nakano, Peter-Jan Gootzen, Salvatore Di Girolamo, Rami Nudelman, Gil Bloch, Sreevatsa Anantharamu, Mahmoud Elhaddad, Jithin Jose, Abdul Kabbani, Scott Moe, Konstantin Taranov, Zhuolong Yu, Jie Zhang, Nicola Mazzoletti, Torsten Hoefler. SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication. Version: arXiv:2505.05366v2, 10 May 2025, 13-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2505.05366. Source: https://arxiv.org/pdf/2505.05366v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from exact arXiv v2 PDF at 432 dpi; original labels, buffers or event arrows, and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "SDR-RDMA F8：左侧 SR 的数据、ACK、RTO 与重复重传；右侧 EC block、FTO、NACK 和回退 SR。",
       "source_note": "§4.1–4.2：左为四包 SR 示例，Pkt2 首发丢失；receiver 周期性读取 bitmap，ACK 含累计连续接收范围和后续选择性位图。RTO 后重发2号包，图中随后返回 ACK4，但该 ACK 本身丢失，第二次 RTO 再重发2号，直到 ACK4 返回。右为八包 EC(2,1) 示例，粗箭头是 FEC block 而不是实测带宽，EC 用额外 parity 换取可恢复缺片；当数据与校验组合丢失超过可恢复条件时，接收端 FTO 到期以 NACK 指示失败子消息，再对相应数据子消息走 SR（图标 Blk2/Blk4）。FTO 从观察到消息首个 chunk 开始，另有全局 timeout；不是等所有 sender 发送结束才启动。右图的 NACK1001 是示例编码，不凭位串逐位推导未说明的字段顺序。两条协议时间轴不共用带刻度的时长比例，左四包与右八包也并非等量数据对照，虚线 ACK/NACK 走所选控制路由；正文说明双单向连接只是本分析选择而非硬要求。不能以箭头数量或长度断言 EC 必然更快，模型的完成时间边界是发送方从首 chunk 注入到最后未确认 chunk 的 ACK 到达；需另核掉包率、RTT、带宽、消息长与 parity 开销。"
+    },
+    {
+      "id": "arxiv-2023-ras-cache-F2-0a6c81e91c5f0e8c",
+      "asset": "assets/arxiv-2023-ras-cache-F2-0a6c81e91c5f0e8c.png",
+      "paper_id": "arxiv-2023-ras-cache",
+      "paper_short": "RaS · arXiv v1 · 样本外补充",
+      "paper_title": "Random and Safe Cache Architecture to Defeat Cache Timing Attacks",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "需求取数、缓存填充与 NoFill 状态分离",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 2736,
+      "height": 1914,
+      "source_url": "https://arxiv.org/pdf/2309.16172v1",
+      "source_page_url": "https://arxiv.org/pdf/2309.16172v1#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; original blocks, fields, labels, arrows and colors retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Guangyuan Hu and Ruby B. Lee. Random and Safe Cache Architecture to Defeat Cache Timing Attacks. Version: arXiv:2309.16172v1, 28 September 2023, 14-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2309.16172. Source: https://arxiv.org/pdf/2309.16172v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; original blocks, fields, labels, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "RaS F2：乱序执行、ROB、L1D、L2、Safe History Buffer 与 NoFill 传播路径。",
+      "source_note": "§IV-A/B：大框给出乱序处理器、L1D/L2，绿色新结构或字段以正文图注为准，并非流量热度。传统 hit、miss、写回与取数的黑色连接没有凭图消失。NoFill 是请求/MSHR/Line Fill Buffer 中传播的状态，命中常规处理；缺失且 NoFill=1 时数据可以返回处理器而不安装到 Tag/Data Storage；由此区分消费数据与缓存安装。图示 SHBnotify 可将匹配的0x3000 MSHR 从 NoFill 置为 Fill，而不是每个通知都发新的请求。图上0x1040、0x2000、0x1000都是示例地址，不能推断容量、实际命中、完成时长或保护效果。"
+    },
+    {
+      "id": "arxiv-2023-ras-cache-F3-3e42f042af4ed506",
+      "asset": "assets/arxiv-2023-ras-cache-F3-3e42f042af4ed506.png",
+      "paper_id": "arxiv-2023-ras-cache",
+      "paper_short": "RaS · arXiv v1 · 样本外补充",
+      "paper_title": "Random and Safe Cache Architecture to Defeat Cache Timing Attacks",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "地址历史有效位与两次选择的局部机制",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 924,
+      "height": 1062,
+      "source_url": "https://arxiv.org/pdf/2309.16172v1",
+      "source_page_url": "https://arxiv.org/pdf/2309.16172v1#page=6",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; original blocks, fields, labels, arrows and colors retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Guangyuan Hu and Ruby B. Lee. Random and Safe Cache Architecture to Defeat Cache Timing Attacks. Version: arXiv:2309.16172v1, 28 September 2023, 14-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2309.16172. Source: https://arxiv.org/pdf/2309.16172v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; original blocks, fields, labels, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "RaS F3：SHB 插入、有效位/地址条目、选中地址与窗口内 cache set 选择。",
+      "source_note": "§IV-A：F3 是 F2 中 SHB 的局部展开，不是另一个物理 cache。V/Addr0–Addr3 为有效位与地址示例，FIFO-like 插入、SHB entry 选择、窗口内 cache set 选择最终产生 SHBfetch 与 SHBnotify。F3 不画真实访问次序或每周期分布，也不意味着所有实现必有4条记录；表II RaS-Spec 默认1条、RaS+默认4条，F7/F8扫更多配置。正文定义窗口为包含所选地址的 W-line 对齐区间；示意的选择箭头不能给出所选条目的实际概率分布、硬件开销或安全证明。"
     }
   ],
   "paper_objects": [
@@ -7249,6 +7293,11 @@
       "paper_id": "arxiv-2025-kis-s",
       "object_group": "模拟器与仿真平台",
       "specific_object": "真实单节点 Kubernetes 推理仿真、GPU/CPU 逻辑分区与副本伸缩闭环（样本外）"
+    },
+    {
+      "paper_id": "arxiv-2023-ras-cache",
+      "object_group": "缓存、地址转换与DRAM系统",
+      "specific_object": "乱序处理器的需求取数与缓存填充解耦、安全地址历史缓冲（样本外）"
     }
   ],
   "reading_guides": [
@@ -10181,7 +10230,31 @@
           "url": "https://arxiv.org/pdf/2507.07932v1#page=4"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2023-ras-cache",
+      "primary_object": "缓存、地址转换与DRAM系统",
+      "specific_object": "乱序处理器的需求取数与缓存填充解耦、安全地址历史缓冲（样本外）",
+      "conditional_design_advice": "目标硬件先画原有结构与新增状态，再用子图解释局部选择；性能与保护效果分别提供证据。",
+      "this_paper_figure_sequence": "F2（p5）乱序核与缓存填充机制 → F3（p6）SHB局部实现 → F7/F8（p10/11）不同策略与参数的模拟性能结果（实验轨）",
+      "source_ambiguity_or_scope": "arXiv:2309.16172v1，2023-09-28，14页预印本；F2/F3 为架构与机制图，未将安全评估曲线或攻击示意收进本次图库。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2309.16172v1#page=5"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://arxiv.org/pdf/2309.16172v1#page=6"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录76篇论文的310个非实验图示条目（307个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S 共37篇／127条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录77篇论文的312个非实验图示条目（309个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS 共38篇／129条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

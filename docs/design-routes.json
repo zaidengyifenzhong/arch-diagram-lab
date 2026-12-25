@@ -300,5 +300,6 @@
   "uniference-logical-time": "docs/design-specialized.md#uniference-logical-time",
   "kis-s-control-loop": "docs/design-specialized.md#kis-s-control-loop",
   "hbf-eventlab-interleave": "docs/design-specialized.md#hbf-eventlab-interleave",
-  "sdr-rdma-completion-reliability": "docs/design-specialized.md#sdr-rdma-completion-reliability"
+  "sdr-rdma-completion-reliability": "docs/design-specialized.md#sdr-rdma-completion-reliability",
+  "ras-cache-fill-boundary": "docs/design-specialized.md#ras-cache-fill-boundary"
 }
