@@ -4,7 +4,7 @@
 
 入口核算与未完成清单：[固定100篇原图／图号级导读覆盖](../docs/catalog-access-coverage.md)。这不是全篇完成率。
 
-当前收录43篇论文的205个非实验图示条目（203个原图条目及2个明确标注的机制子区域／非整图）。实验结果、测量照片及未分离的混合整图不纳入；100篇目录不等于100篇研究或授权完成。
+当前收录43篇论文的207个非实验图示条目（205个原图条目及2个明确标注的机制子区域／非整图）。实验结果、测量照片及未分离的混合整图不纳入；100篇目录不等于100篇研究或授权完成。
 
 全图库还包含固定100篇之外的补充文献；[当前整体／固定样本／补充数量及全部补充图页](../docs/catalog-access-coverage.md#gallery-summary)由清单自动汇总，不增加本固定样本或其分类覆盖完成量。
 
@@ -110,7 +110,7 @@
 
 [查看3个已收录图示条目](../gallery/papers/asplos-2025-tally.md)
 
-同版 [F5–F7](../docs/experimental-validation.md#tally-f5) 三张完整实验原图及读法收录独立轨；F2 未在此批复核。
+同版 [F5–F7](../docs/experimental-validation.md#tally-f5) 三张完整实验原图及读法收录独立轨；[F2 系统架构（物理 p5）](https://arxiv.org/pdf/2410.07381v3#page=5) 含独立框架商标，仍仅原文链接。
 
 ## Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology
 研究对象：模拟器与仿真平台 / Virtuoso操作系统与体系结构协同仿真平台
@@ -200,9 +200,9 @@ F9 是非优化例子：模拟阵列按输入位片产生部分积，数字阵�
 研究对象：模拟器与仿真平台 / RTeAAL Sim张量表示RTL仿真器
 
 [原文来源](https://arxiv.org/pdf/2601.18140v1)
-未收录图片不代表获得公开再分发许可。 本图库当前收录11张非实验图：F1、F2、F3、F4、F6、F9、F10、F11、F12、F13、F14。
+同版非实验 F1/F2/F3/F4/F6/F9–F14/F22/F23 已收录，共13张；F5 引用先前 TeAAL 资料，仅链接原文。实验 F7/F8/F15–F21 另见独立实验轨。
 
-[查看11个已收录图示条目](../gallery/papers/asplos-2026-rteaal.md)
+[查看13个已收录图示条目](../gallery/papers/asplos-2026-rteaal.md)
 
 独立实验轨收录同版 [F7/F8](../docs/experimental-components-continued.md#rteaal-f7) 与 [F15–F21](../docs/experimental-sensitivity-continued.md#rteaal-f15)，从问题动机的前端瓶颈与编译代价，连接到目标规模、编译选项、跨宿主机归一化与缓存容量对照；不计入非实验覆盖。
 

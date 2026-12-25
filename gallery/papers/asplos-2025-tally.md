@@ -12,6 +12,8 @@
 
 同版独立实验轨：[F5 多任务配对](../../docs/experimental-validation.md#tally-f5) · [F6 负载扫描与时间序列](../../docs/experimental-time.md#tally-f6) · [F7 扩展性与阈值扫描](../../docs/experimental-sensitivity-continued.md#tally-f7)。
 
+[F2 系统架构（物理 p5）](https://arxiv.org/pdf/2410.07381v3#page=5) 含独立框架商标，保留原文定位；可观察应用拦截、虚拟化服务、三个模块及 GPU 边界，不转载整图。
+
 ## 图号导航
 
 [F1](#f1) · [F3](#f3) · [F4](#f4)

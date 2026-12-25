@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**85篇 / 354个非实验图示条目（351个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**85篇 / 356个非实验图示条目（353个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -55,7 +55,7 @@ RTL验证、生成与修复工具 · MAGE多代理RTL代码生成与调试系统
 [![图 2：稀疏应用算法伪代码图。原论文 Quartz: A Reconfigurable, Distributed-Memory Accelerator for Sparse Applications，PDF 第 3 页。](assets/micro-2025-quartz-F2-529e43576ff5f7cf.png)](papers/micro-2025-quartz.md)
 
 ## [RTeAAL Sim · ASPLOS 2026](papers/asplos-2026-rteaal.md)
-模拟器与仿真平台 · RTeAAL Sim张量表示RTL仿真器 · 11张
+模拟器与仿真平台 · RTeAAL Sim张量表示RTL仿真器 · 13张
 
 [![图 1：RTL到数据流与代码转换图。原论文 RTeAAL Sim: Using Tensor Algebra to Represent and Accelerate RTL Simulation (Extended Version)，PDF 第 2 页。](assets/asplos-2026-rteaal-F1-eb3643ef902009bb.png)](papers/asplos-2026-rteaal.md)
 

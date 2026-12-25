@@ -4,15 +4,15 @@
   "counts": {
     "papers": 100,
     "papers_with_selected_figures": 43,
-    "selected_figures": 205,
+    "selected_figures": 207,
     "papers_without_public_figures": 57,
-    "original_figure_entries": 203,
+    "original_figure_entries": 205,
     "mechanism_subregions": 2
   },
   "scope": [
     "这是100篇目的性样本的来源目录，不是100篇深读完成证明，也不是领域全量或随机样本。",
     "研究对象分类用于浏览，不是仅凭会议或图型自动判定的必备图模板。",
-    "仅本仓库实际收录的43篇205个非实验图示条目（含2个机制子区域／非整图）属于本次公开图片选择；其许可和署名须逐图查看。",
+    "仅本仓库实际收录的43篇207个非实验图示条目（含2个机制子区域／非整图）属于本次公开图片选择；其许可和署名须逐图查看。",
     "另外57篇当前不收录原图，原因包括许可未确认或不符合非实验范围；可读取不等于可再分发。",
     "不分发论文PDF；来源链接内容可能更新，目录ID中的会议年份不独立证明正式发表身份。"
   ],
@@ -347,10 +347,10 @@
       ],
       "source_version": "2601.18140v1",
       "source_identity": "linked_source_not_asserted_publisher_identical",
-      "source_note": "未收录图片不代表获得公开再分发许可。 本图库当前收录11张非实验图：F1、F2、F3、F4、F6、F9、F10、F11、F12、F13、F14。",
+      "source_note": "同版非实验 F1/F2/F3/F4/F6/F9–F14/F22/F23 已收录，共13张；F5 引用先前 TeAAL 资料，仅链接原文。实验 F7/F8/F15–F21 另见独立实验轨。",
       "public_gallery": {
         "status": "selected_nonexperimental_figures_only",
-        "figure_count": 11,
+        "figure_count": 13,
         "figure_numbers": [
           1,
           2,
@@ -362,7 +362,9 @@
           11,
           12,
           13,
-          14
+          14,
+          22,
+          23
         ],
         "license_status": "see_selected_figure_licenses",
         "figure_licenses": [

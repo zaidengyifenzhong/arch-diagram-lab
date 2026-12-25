@@ -354,7 +354,9 @@
     "arxiv-2504.17584v2-chime-F10-d7b6c592fc6ece2e",
     "arxiv-2504.17584v2-chime-F1-e29cebeefd5a92a9",
     "arxiv-2504.17584v2-chime-F2-cc7bf3141995bf30",
-    "arxiv-2504.17584v2-chime-F5-917a316d736017a6"
+    "arxiv-2504.17584v2-chime-F5-917a316d736017a6",
+    "asplos-2026-rteaal-F22-e84816128560e569",
+    "asplos-2026-rteaal-F23-3d7fb7b8cb4299c1"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -394,8 +396,8 @@
   ],
   "coverage": {
     "papers": 85,
-    "entries": 354,
-    "original_figure_entries": 351,
+    "entries": 356,
+    "original_figure_entries": 353,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [

@@ -943,3 +943,42 @@ F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一
 </details>
 
 [返回数据流缩略图](design-browse.md#browse-flow) · [返回状态缩略图](design-browse-runtime.md#browse-state-cards)
+
+<a id="rteaal-select-rank"></a>
+## 103. RTeAAL Sim：筛选坐标不等于消除层级
+
+从 [F13 纤维树到数组](design-execution.md#logical-tree-to-arrays) 和 [F14 工具流程](design-execution.md#rteaal-input-output) 延伸到附录，先看数学表示中所保留的身份。
+
+### F22 · 数组与纤维树的坐标筛选对照
+
+[![RTeAAL F22：左边A／B数组，右边A／B纤维树保留坐标与载荷。](../gallery/assets/asplos-2026-rteaal-F22-e84816128560e569.png)](../gallery/papers/asplos-2026-rteaal.md#f22)
+
+*固定样本原图 · arXiv:2601.18140v1，物理 p18 · CC BY 4.0 · [署名与裁切](../gallery/papers/asplos-2026-rteaal.md#f22) · [原文页](https://arxiv.org/pdf/2601.18140v1#page=18)*
+
+**先看图：** 先看 B 的两个点：数值2、4与坐标1、2分别是什么？树只是硬件的连接吗？
+
+<details><summary>答案与可复用画法</summary>
+
+附录A用最小示例解释 Einsum 14 的 populate-coordinate 操作。A 的三个载荷1/2/4分别对应坐标0/1/2；B保留坐标1/2的两个载荷2/4，R rank 仍存在；左边空白不是数值零的证明。右边纤维树画的是坐标—载荷的逻辑表示；等号是数学对应，而不是物理连线或执行时序。
+
+**画法：** 左侧给数组具体值，右侧给树表示，保留原来坐标，避免将筛选后的两项重新编号成0/1。
+
+</details>
+
+### F23 · 保留层级的条件点选择示例
+
+[![RTeAAL F23：右侧 OI 与左侧 LO_sel 纤维树，同名S/N/O/R层。](../gallery/assets/asplos-2026-rteaal-F23-3d7fb7b8cb4299c1.png)](../gallery/papers/asplos-2026-rteaal.md#f23)
+
+*固定样本原图 · arXiv:2601.18140v1，物理 p18 · CC BY 4.0 · [署名与裁切](../gallery/papers/asplos-2026-rteaal.md#f23) · [原文页](https://arxiv.org/pdf/2601.18140v1#page=18)*
+
+**先看图：** 只留下一个叶子是否意味着 O rank 被消除？
+
+<details><summary>答案与可复用画法</summary>
+
+附录A说明 Einsum 13 的选择由 O=0 处载荷决定；此例右图保留的分支映射到左图 O=1、R=1 的载荷2。S/N/O/R 四层仍然存在，注意 N 的坐标从右侧2变为左侧1（层名保留不等于每个坐标不变），而 O=1 与 R=1 在输出中被明确保留；这与压缩掉一个 rank 的 reduction 不同。等号表示该例的形式关系，不是执行步骤、寄存器数量或硬件数据传输。
+
+**画法：** 保持层名和坐标，明确哪一路被选中；局部树减少分支不等于降低张量维度，若要证明代价变化需另配实验。
+
+</details>
+
+[返回状态缩略图](design-browse-runtime.md#browse-state-cards)；[F7/F8 量化动机](experimental-components-continued.md#rteaal-f7)。
