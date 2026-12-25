@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 48 篇、233 张实验原图：其中固定样本论文 7 篇／35 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 48 篇、236 张实验原图：其中固定样本论文 7 篇／38 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -3041,3 +3041,42 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F9以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="vla-quantum-f10"></a>
+## VLA-Quantum F10：参数扫描：不同最大融合门数下的归一化运行时间
+
+[原文物理 p9](https://arxiv.org/pdf/2602.09604v3#page=9) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#vla-quantum-f10)
+
+![VLA Quantum F10：三台ARM宿主，fused 2/3/4的归一化运行时间柱。](assets/ipdps2026-vla-quantum-F10.png)
+
+署名：Ruimin Shi、Gabin Schieffer、Pei-Hung Lin、Maya Gokhale、Andreas Herten、Ivy Peng。*High-performance Vector-length Agnostic Quantum Circuit Simulations on ARM Processors*。[arXiv DOI 10.48550/arXiv.2602.09604](https://doi.org/10.48550/arXiv.2602.09604)。固定样本论文独立实验轨；14页 [arXiv:2602.09604v3](https://arxiv.org/abs/2602.09604v3) PDF，不混用正式会议版图号及许可。源文件 3,469,808 字节，SHA-256 `7847557e313b7ad7873ccab6d9f2f3e0d7544317bfb476bff32e31e9c85b264e`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F10以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="vla-quantum-f11"></a>
+## VLA-Quantum F11：算术强度随融合门数如何变化
+
+[原文物理 p9](https://arxiv.org/pdf/2602.09604v3#page=9) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#vla-quantum-f11)
+
+![VLA Quantum F11：Grace与A64FX上五种线路的fused 2/3/4算术强度。](assets/ipdps2026-vla-quantum-F11.png)
+
+署名：Ruimin Shi、Gabin Schieffer、Pei-Hung Lin、Maya Gokhale、Andreas Herten、Ivy Peng。*High-performance Vector-length Agnostic Quantum Circuit Simulations on ARM Processors*。[arXiv DOI 10.48550/arXiv.2602.09604](https://doi.org/10.48550/arXiv.2602.09604)。固定样本论文独立实验轨；14页 [arXiv:2602.09604v3](https://arxiv.org/abs/2602.09604v3) PDF，不混用正式会议版图号及许可。源文件 3,469,808 字节，SHA-256 `7847557e313b7ad7873ccab6d9f2f3e0d7544317bfb476bff32e31e9c85b264e`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F11以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="vla-quantum-f12"></a>
+## VLA-Quantum F12：消融：关闭SVE、缓冲或门融合分别发生什么
+
+[原文物理 p9](https://arxiv.org/pdf/2602.09604v3#page=9) · [读图与统计边界](../docs/experimental-components-continued.md#vla-quantum-f12)
+
+![VLA Quantum F12：三个宿主的w all opt、wo SVE、wo buffer、wo fusion四组GFLOPS柱。](assets/ipdps2026-vla-quantum-F12.png)
+
+署名：Ruimin Shi、Gabin Schieffer、Pei-Hung Lin、Maya Gokhale、Andreas Herten、Ivy Peng。*High-performance Vector-length Agnostic Quantum Circuit Simulations on ARM Processors*。[arXiv DOI 10.48550/arXiv.2602.09604](https://doi.org/10.48550/arXiv.2602.09604)。固定样本论文独立实验轨；14页 [arXiv:2602.09604v3](https://arxiv.org/abs/2602.09604v3) PDF，不混用正式会议版图号及许可。源文件 3,469,808 字节，SHA-256 `7847557e313b7ad7873ccab6d9f2f3e0d7544317bfb476bff32e31e9c85b264e`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F12图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F12以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

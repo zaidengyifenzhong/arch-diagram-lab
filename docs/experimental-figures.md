@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **233 张实验原图（48 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **236 张实验原图（48 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,8 +10,8 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/osdi2026-bodega-F13.png" alt="Bodega F13：读取与写入，以请求完成秒数为横轴，标明节点失效、心跳超时、常规变更。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/ipdps2026-uctrace-F7.png" alt="ucTrace F7：同一CG任务有无NUMA绑定的两个节点、三种transport通信图。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/ipdps2026-vla-quantum-F6.png" alt="VLA Quantum F6：5种线路×3宿主，左轴运行毫秒、右轴性能增益，横轴qubit数。" width="240">](experimental-browse.md#browse-sensitivity) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/ipdps2026-vla-quantum-F9.png" alt="VLA Quantum F9：五种线路的SVE memory access/FMA/other FP/control四类百分比。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/ipdps2026-vla-quantum-F11.png" alt="VLA Quantum F11：Grace与A64FX上五种线路的fused 2/3/4算术强度。" width="240">](experimental-browse.md#browse-sensitivity) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/ipdps2026-vla-quantum-F12.png" alt="VLA Quantum F12：三个宿主的w all opt、wo SVE、wo buffer、wo fusion四组GFLOPS柱。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/ipdps2026-vla-quantum-F2.png" alt="VLA Quantum F2：Grace GCC14、Grace Clang19、A64FX GCC12的五种量子线路，两组运行时间柱。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
@@ -24,9 +24,9 @@
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
-- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：17 张完整原图。
+- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：19 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：5 张完整原图。
-- [分解、消融与内部指标（续）](experimental-components-continued.md)：9 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：10 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -1041,6 +1041,12 @@
 <a id="vla-quantum-f6"></a>
 [vla-quantum-f6](experimental-sensitivity-continued.md#vla-quantum-f6)
 
+<a id="vla-quantum-f10"></a>
+[vla-quantum-f10](experimental-sensitivity-continued.md#vla-quantum-f10)
+
+<a id="vla-quantum-f11"></a>
+[vla-quantum-f11](experimental-sensitivity-continued.md#vla-quantum-f11)
+
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)
 
@@ -1082,6 +1088,9 @@
 
 <a id="vla-quantum-f9"></a>
 [vla-quantum-f9](experimental-components-continued.md#vla-quantum-f9)
+
+<a id="vla-quantum-f12"></a>
+[vla-quantum-f12](experimental-components-continued.md#vla-quantum-f12)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

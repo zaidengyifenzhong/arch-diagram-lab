@@ -172,3 +172,22 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 分层组成最好分图，并在标题与图例写明母集合；类别颜色变化不要默认为上一图的同一类别，若要合并须先验证事件与分母。 对读[F6总运行时间](experimental-sensitivity-continued.md#vla-quantum-f6)及[状态向量与宿主寄存器布局](design-execution.md#vector-register-mapping)。
 
 </details>
+
+<a id="vla-quantum-f12"></a>
+## 原图卡：消融：关闭SVE、缓冲或门融合分别发生什么
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![VLA Quantum F12：三个宿主的w all opt、wo SVE、wo buffer、wo fusion四组GFLOPS柱。](../experimental/assets/ipdps2026-vla-quantum-F12.png)](../experimental/assets/ipdps2026-vla-quantum-F12.png)
+
+**F12，物理 p9，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f12) · [原文](https://arxiv.org/pdf/2602.09604v3#page=9)。
+
+**先看图：** 关闭每项优化损失的GFLOPS可以直接相加，重构无优化基线吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII.C：各柱是全部优化与单独禁用SVE向量化、临时load buffer、gate fusion的一次消融比较，Y轴GFLOPS，非执行时间比例。各平台左纵轴标度不同；例如A64FX部分线路关闭融合时性能高于全优化结果，不能把消融等同每项优化必有正收益。单独禁用造成的差值受其他优化保留时的交互作用影响，不构成可加的独立贡献；关闭多个优化的性能未由这些柱测出。正文的40–50%、70–80%等是相应平台的归纳，不应用为每个负载的固定百分比。
+
+**数据 → 画法：** 消融用同一全优化基准下的成组绝对指标柱，标明每个禁用条件和高低方向，允许负收益；仅当贡献可加且定义明确时才用堆叠分解。 与[向量状态布局](design-execution.md#vector-register-mapping)及[F6运行时间](experimental-sensitivity-continued.md#vla-quantum-f6)对读。
+
+</details>

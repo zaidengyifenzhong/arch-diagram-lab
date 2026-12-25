@@ -228,6 +228,9 @@
 | Grace上两种实现的指令组成 | 当问题是组成而不是总量，用100%堆叠柱，保留实现标签和类别；注明计数事件与归一化分母，必要时另画总指令数或时间。 | [VLA-Quantum F7](experimental-components-continued.md#vla-quantum-f7) |
 | A64FX上的指令组成与计数事件差异 | 多个设备复用类别顺序和配色有助对照，但面板须标明PMU支持差异；设备缺少计数器用明确缺失说明，而不是零值柱。 | [VLA-Quantum F8](experimental-components-continued.md#vla-quantum-f8) |
 | A64FX的SVE内部指令类别 | 分层组成最好分图，并在标题与图例写明母集合；类别颜色变化不要默认为上一图的同一类别，若要合并须先验证事件与分母。 | [VLA-Quantum F9](experimental-components-continued.md#vla-quantum-f9) |
+| 参数扫描：不同最大融合门数下的归一化运行时间 | 少数离散配置用成组柱状图，基线明确为1；不同面板保持类别顺序或显著注明不同，横轴名称优先于几何位置。 | [VLA-Quantum F10](experimental-sensitivity-continued.md#vla-quantum-f10) |
+| 算术强度随融合门数如何变化 | 机制代理量和直接目标量分开画且共用负载/配置标识；若要作Roofline，需另给算力和带宽上限，并严格定义字节分母。 | [VLA-Quantum F11](experimental-sensitivity-continued.md#vla-quantum-f11) |
+| 消融：关闭SVE、缓冲或门融合分别发生什么 | 消融用同一全优化基准下的成组绝对指标柱，标明每个禁用条件和高低方向，允许负收益；仅当贡献可加且定义明确时才用堆叠分解。 | [VLA-Quantum F12](experimental-components-continued.md#vla-quantum-f12) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

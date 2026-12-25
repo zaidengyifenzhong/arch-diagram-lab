@@ -332,3 +332,41 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 同一平台与同一规模的成对时间柱配组内倍率线，分面标清不同横轴范围及独立纵轴单位；跨平台系统比较要控制问题规模、核心/融合参数，保留绝对时间而不仅画speedup。 与[交错内存和向量寄存器](design-execution.md#vector-register-mapping)对读；这是执行模拟器的ARM宿主耗时，不是量子设备自身的门时延。
 
 </details>
+
+<a id="vla-quantum-f10"></a>
+## 原图卡：参数扫描：不同最大融合门数下的归一化运行时间
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![VLA Quantum F10：三台ARM宿主，fused 2/3/4的归一化运行时间柱。](../experimental/assets/ipdps2026-vla-quantum-F10.png)](../experimental/assets/ipdps2026-vla-quantum-F10.png)
+
+**F10，物理 p9，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f10) · [原文](https://arxiv.org/pdf/2602.09604v3#page=9)。
+
+**先看图：** 哪个融合门数最好？三个面板同一横坐标位置一定是同一线路吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII.B：图中每组fused 2都为1，纵轴为归一化runtime（越低越好）。在Grace QRC使用4的柱略低于3，而Graviton QRC使用4的柱约2.4；正文说QRC在Grace使用4得到1.8×加速，但图中这一组相对2/3并不显示1.8×，保留正文与图面的口径差异，不自行补造基线。各平台最佳融合数不一致，如A64FX Grover的2优于3或4。A64FX面板QRC排在GHZ前，与前两面板不同，要按名称对应，不能按第二、第三柱组位置对齐。
+
+**数据 → 画法：** 少数离散配置用成组柱状图，基线明确为1；不同面板保持类别顺序或显著注明不同，横轴名称优先于几何位置。 与[向量状态布局](design-execution.md#vector-register-mapping)及[F6运行时间](experimental-sensitivity-continued.md#vla-quantum-f6)对读。
+
+</details>
+
+<a id="vla-quantum-f11"></a>
+## 原图卡：算术强度随融合门数如何变化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![VLA Quantum F11：Grace与A64FX上五种线路的fused 2/3/4算术强度。](../experimental/assets/ipdps2026-vla-quantum-F11.png)](../experimental/assets/ipdps2026-vla-quantum-F11.png)
+
+**F11，物理 p9，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f11) · [原文](https://arxiv.org/pdf/2602.09604v3#page=9)。
+
+**先看图：** 算术强度最大的一根柱是否就是F10耗时最低的配置？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII.B：作者用FP_OP/MEM_ACCESS测算Arithmetic Intensity，此图没有标FLOP/byte，不能直接当作以实际传输字节定义的Roofline横轴。融合减少遍历次数但会增加临时加载缓冲区和计算成本；例如A64FX QRC的fused 4算术强度高于3，而F10的运行时间也更高。仅凭AI上升不能证明程序已算力受限或性能一定提升；正文提出匹配machine balance需要考虑核心数、频率、带宽和SVE等条件。图无Graviton数据，正文说明无法取得该宿主硬件计数器。
+
+**数据 → 画法：** 机制代理量和直接目标量分开画且共用负载/配置标识；若要作Roofline，需另给算力和带宽上限，并严格定义字节分母。 与[向量状态布局](design-execution.md#vector-register-mapping)及[F6运行时间](experimental-sensitivity-continued.md#vla-quantum-f6)对读。
+
+</details>
