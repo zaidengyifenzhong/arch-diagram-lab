@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**85篇 / 341个非实验图示条目（338个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**85篇 / 343个非实验图示条目（340个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -474,6 +474,6 @@ CPU/GPU处理器与执行构件 · 现代NVIDIA GPU核心及其Accel-sim微架�
 [![Bodega F2：grantor/grantee两泳道，Guard、Renew、回复和安全到期条件。](assets/osdi2026-bodega-F2-f11be65544edc850.png)](papers/osdi2026-bodega.md)
 
 ## [VTC · OSDI 2026目录 · arXiv v2 PDF](papers/osdi2026-vtc.md)
-编译器、语言与中间表示 · 虚拟张量DNN编译器 · 3张
+编译器、语言与中间表示 · 虚拟张量DNN编译器 · 5张
 
 [![VTC F6：MatMul、Split、Reshape、ScatterND计算图及张量候选指向边。](assets/osdi2026-vtc-F6-e02b2585e2c6d334.png)](papers/osdi2026-vtc.md)

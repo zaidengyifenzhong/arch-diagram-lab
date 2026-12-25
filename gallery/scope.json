@@ -341,7 +341,9 @@
     "osdi2026-bodega-F3-336a7a8563a97c0f",
     "osdi2026-vtc-F6-e02b2585e2c6d334",
     "osdi2026-vtc-F7-0d3222bce97ccf50",
-    "osdi2026-vtc-F8-59f2e8d39395e482"
+    "osdi2026-vtc-F8-59f2e8d39395e482",
+    "osdi2026-vtc-F11-9d7506bb4a0b26b7",
+    "osdi2026-vtc-F12-9b3de253b2e89613"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -381,8 +383,8 @@
   ],
   "coverage": {
     "papers": 85,
-    "entries": 341,
-    "original_figure_entries": 338,
+    "entries": 343,
+    "original_figure_entries": 340,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [

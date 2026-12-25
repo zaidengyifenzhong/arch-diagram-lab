@@ -693,3 +693,42 @@ F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一
 </details>
 
 [返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)
+
+<a id="vtc-realized-kernels"></a>
+## 97. VTC：原算子依赖怎样对应真正生成的kernel及张量存储？
+
+接续[候选、冲突、合法策略三图](#vtc-candidate-points-to)；F11/F12是另外两种真实DNN组件的优化案例，不把它们接成同一计算图的后续执行。先读原算子与张量名称，再读生成kernel边界和物理存储，最后对照[F9实测延迟](experimental-cost-continued.md#vtc-f9)与[F10算子耗时分解](experimental-components-continued.md#vtc-f10)。
+
+### F11 · YOLOv11块的虚拟张量与物理输出关系
+
+[![VTC F11：C3K2计算图中Split/Concat和a,b,c,e虚拟张量，输出Y。](../gallery/assets/osdi2026-vtc-F11-9d7506bb4a0b26b7.png)](../gallery/papers/osdi2026-vtc.md#f11)
+
+*固定样本原图 · arXiv:2604.09558v2 PDF，物理 p13 · CC BY 4.0 · [署名与裁切](../gallery/papers/osdi2026-vtc.md#f11) · [原文页](https://arxiv.org/pdf/2604.09558v2#page=13)*
+
+**先看图：** 黄色Split和Concat仍画在图上，表示优化后真实执行了两个搬运kernel吗？
+
+<details><summary>答案与可复用画法</summary>
+
+§7.6：左图保留YOLOv11 C3K2原计算依赖及张量shape，a、b、c、e被选择为Y的虚拟张量；Split/Concat这两个数据移动算子可消除，而Conv/Swish等计算仍存在。图中指向Y的橙色边表达计算图里的张量依赖，不是物理复制次数或互连流量。批16时连续块足够大是作者的性能解释，非图本身量测。
+
+**画法：** 保留原计算图和必要shape，以字母贯穿张量标注；若优化消除了某些算子，在图注或伴随方案明确“原依赖仍在／无需独立执行”，别把未删除的图形节点读成仍运行的kernel。
+
+</details>
+
+### F12 · EfficientViT算子图、生成kernel与最终虚拟映射
+
+[![VTC F12：EfficientViT attention的五个kernel虚线框及右侧points-to图。](../gallery/assets/osdi2026-vtc-F12-9b3de253b2e89613.png)](../gallery/papers/osdi2026-vtc.md#f12)
+
+*固定样本原图 · arXiv:2604.09558v2 PDF，物理 p13 · CC BY 4.0 · [署名与裁切](../gallery/papers/osdi2026-vtc.md#f12) · [原文页](https://arxiv.org/pdf/2604.09558v2#page=13)*
+
+**先看图：** 五个虚线框对应什么？右侧灰圆是否意味着五块GPU硬件？
+
+<details><summary>答案与可复用画法</summary>
+
+§7.6：左侧虚线框是VTC生成的5个计算kernel k1–k5，不是并行的5个硬件核心；未被框包住的数据移动算子被虚拟表示消除。右侧是points-to图，只有a、e、f、j物理存储，其余张量通过映射引用；例如k2/k3直接读k1输出a，k4读取k3物理输出f并写入k5物理输入j。右侧省略号不提供具体映射函数，不能推断地址、字节数或kernel并发。作者说部分优化基线的算子融合也能获得，对读F9/F10实际延迟并非必然同幅度改善。
+
+**画法：** 左图用虚线框表达实际生成的kernel边界，右图用同名张量表达物理/虚拟存储关系；大箭头表示表示转换，不等同于时间、数据传输或硬件连接。
+
+</details>
+
+[返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)

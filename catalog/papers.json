@@ -4,16 +4,16 @@
   "counts": {
     "papers": 100,
     "papers_with_selected_figures": 43,
-    "selected_figures": 192,
+    "selected_figures": 194,
     "papers_without_public_figures": 57,
-    "original_figure_entries": 190,
+    "original_figure_entries": 192,
     "mechanism_subregions": 2
   },
   "scope": [
     "这是100篇目的性样本的来源目录，不是100篇深读完成证明，也不是领域全量或随机样本。",
     "研究对象分类用于浏览，不是仅凭会议或图型自动判定的必备图模板。",
-    "仅本仓库实际收录的39篇183个非实验图示条目（含2个机制子区域／非整图）属于本次公开图片选择；其许可和署名须逐图查看。",
-    "另外61篇当前不收录原图，原因包括许可未确认或不符合非实验范围；可读取不等于可再分发。",
+    "仅本仓库实际收录的43篇194个非实验图示条目（含2个机制子区域／非整图）属于本次公开图片选择；其许可和署名须逐图查看。",
+    "另外57篇当前不收录原图，原因包括许可未确认或不符合非实验范围；可读取不等于可再分发。",
     "不分发论文PDF；来源链接内容可能更新，目录ID中的会议年份不独立证明正式发表身份。"
   ],
   "papers": [
@@ -2386,14 +2386,16 @@
       ],
       "source_version": null,
       "source_identity": "linked_source_not_asserted_publisher_identical",
-      "source_note": "原文链接读图指南：以 USENIX 正式18页 PDF 为主，以下物理页码含封面；保留目录原有来源与许可标签。\n\n- [F6 → F7(b)（物理第9页）](https://www.usenix.org/system/files/osdi26-hu-muyan.pdf#page=9)：先从 F6 的计算图转到虚拟张量机会图（VTOG）。节点是张量，候选边 u→v 表示 u 可成为 v 的虚拟张量；不是已经选定的实现。F7(b)另用一组冲突示例：边1与2可共存，边3分别与两者冲突，不能把它接成 F6 的下一步执行。\n- [F8（物理第10页）](https://www.usenix.org/system/files/osdi26-hu-muyan.pdf#page=10)：回到 F6 的例子，比较三个合法的 points-to 策略，而非算法已经选中的结果。策略3没有边，表示全部张量保留物理表示；K Cache 是输入，在这些策略中都保持物理表示。\n\n可选对照：这里选择的是存储映射。只看[正式版 F8（物理第10页）](https://www.usenix.org/system/files/osdi26-hu-muyan.pdf#page=10)，挑一个有边的策略，问每条指向边最终落在哪个已有物理张量；三个策略是同一计算图中间张量视图的可选表示，不是三次实验结果。再读另一个系统 SANDHI 的[固定 artifact 配置第一组](https://github.com/VimaGupta345/sandhi-artifact/blob/2b24887e8cd2de9c3fdf8897bf91451be514c87b/serving/specs/ds2_spec.json#L1-L13)，问跨模型共享的对象是什么：配置将 `deepseek-coder-7b-instruct-v1.5` 与 `deepseek-math-7b-instruct` 的 `layer: 26`、`mlp.down_proj` 权重组件列在同一共享组。前者追一个计算图中的虚拟指向关系，后者指定跨模型的组件共享；不能把这份 JSON 当作 VTC 的实现或 SANDHI 的论文插图，也不能据配置认定原始权重相同、准确率不变或测量结果成立。本练习不运行 artifact。\n\n读图练习：从候选出边到兼容选择，为什么没有边不等于没有张量或程序没有依赖？这里选择的是虚拟指向关系；没有选择这种关系，张量仍可存放于物理内存，原计算图的依赖也没有因此消失。合法策略与最终性能选择是两个问题。\n\n版本对照：[arXiv:2604.09558v2 §5](https://arxiv.org/html/2604.09558v2#S5)中相应内容为 F7／F8／F9。只对照候选、冲突与合法策略的语义，不沿用正式版图号、页码或假定几何布局相同。本轮另取得精确 arXiv v2 PDF（17页，856004字节，版本页 CC BY 4.0）。实际 PDF 图号为 F6/F7/F8、物理p8/p8/p9，与 HTML F7/F8/F9编号不同；这三张原图已逐图核对并[收录](../gallery/papers/osdi2026-vtc.md)，不把HTML编号沿用到PDF。新增3个固定样本非实验条目。\n\n来源链接用于定位；不据此声称与出版社版本字节、图号或排版一致。",
+      "source_note": "原文链接读图指南：以 USENIX 正式18页 PDF 为主，以下物理页码含封面；保留目录原有来源与许可标签。\n\n- [F6 → F7(b)（物理第9页）](https://www.usenix.org/system/files/osdi26-hu-muyan.pdf#page=9)：先从 F6 的计算图转到虚拟张量机会图（VTOG）。节点是张量，候选边 u→v 表示 u 可成为 v 的虚拟张量；不是已经选定的实现。F7(b)另用一组冲突示例：边1与2可共存，边3分别与两者冲突，不能把它接成 F6 的下一步执行。\n- [F8（物理第10页）](https://www.usenix.org/system/files/osdi26-hu-muyan.pdf#page=10)：回到 F6 的例子，比较三个合法的 points-to 策略，而非算法已经选中的结果。策略3没有边，表示全部张量保留物理表示；K Cache 是输入，在这些策略中都保持物理表示。\n\n可选对照：这里选择的是存储映射。只看[正式版 F8（物理第10页）](https://www.usenix.org/system/files/osdi26-hu-muyan.pdf#page=10)，挑一个有边的策略，问每条指向边最终落在哪个已有物理张量；三个策略是同一计算图中间张量视图的可选表示，不是三次实验结果。再读另一个系统 SANDHI 的[固定 artifact 配置第一组](https://github.com/VimaGupta345/sandhi-artifact/blob/2b24887e8cd2de9c3fdf8897bf91451be514c87b/serving/specs/ds2_spec.json#L1-L13)，问跨模型共享的对象是什么：配置将 `deepseek-coder-7b-instruct-v1.5` 与 `deepseek-math-7b-instruct` 的 `layer: 26`、`mlp.down_proj` 权重组件列在同一共享组。前者追一个计算图中的虚拟指向关系，后者指定跨模型的组件共享；不能把这份 JSON 当作 VTC 的实现或 SANDHI 的论文插图，也不能据配置认定原始权重相同、准确率不变或测量结果成立。本练习不运行 artifact。\n\n读图练习：从候选出边到兼容选择，为什么没有边不等于没有张量或程序没有依赖？这里选择的是虚拟指向关系；没有选择这种关系，张量仍可存放于物理内存，原计算图的依赖也没有因此消失。合法策略与最终性能选择是两个问题。\n\n版本对照：[arXiv:2604.09558v2 §5](https://arxiv.org/html/2604.09558v2#S5)中相应内容为 F7／F8／F9。只对照候选、冲突与合法策略的语义，不沿用正式版图号、页码或假定几何布局相同。本轮另取得精确 arXiv v2 PDF（17页，856004字节，版本页 CC BY 4.0）。实际 PDF 图号为 F6/F7/F8、物理p8/p8/p9，与 HTML F7/F8/F9编号不同；这三张原图已逐图核对并[收录](../gallery/papers/osdi2026-vtc.md)，不把HTML编号沿用到PDF。新增3个固定样本非实验条目；本轮又收录F11/F12（物理p13）两张应用实例，分别是C3K2计算依赖与EfficientViT生成kernel、最终映射。累计5个固定样本非实验条目，区别于实测F9/F10。\n\n来源链接用于定位；不据此声称与出版社版本字节、图号或排版一致。",
       "public_gallery": {
         "status": "selected_nonexperimental_figures_only",
-        "figure_count": 3,
+        "figure_count": 5,
         "figure_numbers": [
           6,
           7,
-          8
+          8,
+          11,
+          12
         ],
         "license_status": "see_selected_figure_licenses",
         "figure_licenses": [
