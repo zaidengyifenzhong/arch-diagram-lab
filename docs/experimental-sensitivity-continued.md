@@ -135,6 +135,8 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 图注与§V-E：R26固定数据集，横轴是DCRA grid中的并行PU/tile数量（1024至2^16一PU/tile配置），不是芯粒数或数据集大小。上排TEPS、Operations/s、平均片上内存带宽Bytes/s；下排TEPS/$、TEPS/Watt、整次执行NoC消息总跳数。各排共用对数数值轴但量纲不同；总跳数不是每个消息的hop count，更不是延迟。正文指出末点数据适配32GB SRAM、HBM关断，能耗转移与F9相呼应；效益取舍来自模拟和成本模型，不能将不同单位的曲线垂直差解释为性能差。
 
+**图注核对：** 图注与正文谈及FLOPs/s，图例却写TEPS和Operations/s，不单列FLOPs/s；§IV定义TEPS为遍历边数或任务相应元素数/秒，不等于浮点运算数。上下排绿色符号分别代表带宽和整次消息总跳数，必须重读各排图例。
+
 **数据 → 画法：** 固定工作量强扩展用带实际规模的横轴、对数坐标和同应用分面；区分速率、每瓦/每美元比值与整次计数，另给单位。 对读 [DCRA F1/F2/F3/F12](design-organization.md#dcra-hierarchical-torus-package) · [F9能耗构成](experimental-components.md#dcra-f9)。
 
 </details>

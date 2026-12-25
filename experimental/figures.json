@@ -3744,6 +3744,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "图注与§V-E：R26固定数据集，横轴是DCRA grid中的并行PU/tile数量（1024至2^16一PU/tile配置），不是芯粒数或数据集大小。上排TEPS、Operations/s、平均片上内存带宽Bytes/s；下排TEPS/$、TEPS/Watt、整次执行NoC消息总跳数。各排共用对数数值轴但量纲不同；总跳数不是每个消息的hop count，更不是延迟。正文指出末点数据适配32GB SRAM、HBM关断，能耗转移与F9相呼应；效益取舍来自模拟和成本模型，不能将不同单位的曲线垂直差解释为性能差。"
+    },
+    {
+      "id": "hpca-2026-nugget-f2",
+      "source_id": "hpca-2026-nugget",
+      "figure": "F2",
+      "physical_page": 7,
+      "asset": "assets/hpca-2026-nugget-F2.png",
+      "sha256": "c25d53c507f9d9db92f2df7d2723ae613d17dc78557d0b967cb3bb6433c50062",
+      "width": 1434,
+      "height": 696,
+      "crop_box_pdf_points": [
+        61,
+        50,
+        300,
+        166
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-A1：NPB Class A、4线程，slowdown＝区间分析耗时/完整未插桩程序执行耗时；Nugget使用LLVM IR记录，LoopPoint经gem5功能模拟。两排独立纵轴，上限120与60000；cg-x86标118与55497，可按归一化值计算该组分析开销比约470倍，而非通过柱子高度估计。正文报告平均开销分别54×、31343×，以及平均577.65×降低；摘要统计口径不等同于每组比值。测量是采样准备成本，不是目标模拟硬件IPC、模拟精度或完整模拟时间。"
+    },
+    {
+      "id": "hpca-2026-nugget-f3",
+      "source_id": "hpca-2026-nugget",
+      "figure": "F3",
+      "physical_page": 7,
+      "asset": "assets/hpca-2026-nugget-F3.png",
+      "sha256": "310bfe8529311b3bec2f4e595d524eb1d03b4055830dc84da1324313b2d03220",
+      "width": 1518,
+      "height": 732,
+      "crop_box_pdf_points": [
+        311,
+        50,
+        564,
+        172
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-A2：上排SPEC CPU2017单线程工作负载ref输入与LSMS Fe，下排NPB Class C；F2采用Class A，因此不可把F2的95与F3的97.2当作同一输入重复实验。两排纵轴0–50，is-0柱超范围，在顶部保留97.2标注，不能以轴上限替代。slowdown仍是分析阶段耗时比；非目标硬件延迟。较短的多线程基线、同步需求可影响比值，不能由图中柱高直接判断绝对秒数或证明采样代表性。"
     }
   ],
   "sources": {
@@ -4582,6 +4620,23 @@
       "sha256": "319119e7a0dd235c67c4c3a608b1b39aa8017e734e2027e29f31fcfc61c5bed4",
       "license_evidence": "Exact https://arxiv.org/abs/2307.05815v1 explicitly links CC BY 4.0; first page, F12/F13/F14, captions and evaluation section inspected; no separate third-party figure attribution or restriction.",
       "modifications": "Whole F12/F13/F14 individually cropped at 432 dpi; axes, labels, colors, line patterns, legend and panel letters retained; numbered main captions excluded; no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "hpca-2026-nugget": {
+      "title": "Nugget: Portable Program Snippets",
+      "authors": [
+        "Zhantong Qiu",
+        "Mahyar Samani",
+        "Jason Lowe-Power"
+      ],
+      "version": "arXiv:2509.02873v2, 31 January 2026, 15-page preprint; not asserted identical to publisher edition",
+      "doi": "10.48550/arXiv.2509.02873",
+      "url": "https://arxiv.org/pdf/2509.02873v2",
+      "bytes": 1399418,
+      "sha256": "ac3ed6aa346049d82d7f2c0738bf46aa21c91662884697fa301521c138dbcd24",
+      "license_evidence": "Exact https://arxiv.org/abs/2509.02873v2 explicitly links CC BY 4.0; first page, F2/F3, captions and §IV-A inspected; no separate third-party attribution or restriction on these plots. F1 graphic contains icons; source-only pending separate rights evidence.",
+      "modifications": "Whole F2/F3 individually cropped at 432 dpi; chart labels, bars, values and both panels retained; main captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

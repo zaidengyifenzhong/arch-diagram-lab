@@ -1,6 +1,6 @@
 # 性能、成本与多指标
 
-[实验图鉴总览](experimental-figures.md) · [按数据问题扫图](experimental-browse.md#browse-experiments)
+[实验图鉴总览](experimental-figures.md) · [按数据问题扫图](experimental-browse.md#browse-experiments) · [续册](experimental-cost-continued.md)
 
 <a id="isamore-f10"></a>
 ## 原图卡：更快的候选方案，需要多大面积？

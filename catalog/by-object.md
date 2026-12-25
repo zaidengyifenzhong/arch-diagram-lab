@@ -51,6 +51,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 0／0 | 4／19 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-cost.md#redon-f11) |
 | [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 0／0 | 2／17 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-components.md#crest-f14) |
 | [文件、存储与缓存软件](#experimental-object-文件、存储与缓存软件) | 0／0 | 3／28 | A Logically Disaggregated Cache for Replicated Storage Systems · [F10](../docs/experimental-sensitivity.md#ldc-f10) |
+| [程序与网络分析、测试、追踪工具](#experimental-object-程序与网络分析、测试、追踪工具) | 1／2 | 0／0 | Nugget: Portable Program Snippets · [F2](../docs/experimental-cost-continued.md#nugget-f2) |
 | [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／4 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-components.md#fused3s-f7) |
 | [EDA工具与电路设计表示](#experimental-object-eda工具与电路设计表示) | 0／0 | 4／15 | HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization · [F5](../docs/experimental-cost.md#hypas-f5) |
 | [机器学习训练与推理系统](#experimental-object-机器学习训练与推理系统) | 0／0 | 7／12 | DeepServe: Serverless Large Language Model Serving at Scale · [F6](../docs/experimental-sensitivity.md#deepserve-f6) |
@@ -70,7 +71,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 - [内存保护与资源隔离构件（3 篇）](#object-内存保护与资源隔离构件)
 - [分布式协议与协调构件（3 篇）](#object-分布式协议与协调构件) · 含实验原图
 - [文件、存储与缓存软件（4 篇）](#object-文件、存储与缓存软件) · 含实验原图
-- [程序与网络分析、测试、追踪工具（6 篇）](#object-程序与网络分析、测试、追踪工具)
+- [程序与网络分析、测试、追踪工具（6 篇）](#object-程序与网络分析、测试、追踪工具) · 含实验原图
 - [矩阵与张量计算内核（1 篇）](#object-矩阵与张量计算内核) · 含实验原图
 - [EDA工具与电路设计表示（4 篇）](#object-eda工具与电路设计表示) · 含实验原图
 - [CPU/GPU处理器与执行构件（9 篇）](#object-cpu-gpu处理器与执行构件)
@@ -340,6 +341,14 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | ucTrace: A Multi-Layer Profiling Tool for UCX-driven Communication<br>`ipdps2026-uctrace` | ucTrace UCX通信剖析工具 | [F1](../gallery/papers/ipdps2026-uctrace.md#f1) · [F2](../gallery/papers/ipdps2026-uctrace.md#f2) | 无独立导读 |
 | BulletTime: Time Dilation for High-Fidelity Tracing<br>`isca-2026-bullettime` | BulletTime行为保真追踪框架 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-isca-2026-bullettime) |
 | Mimesys: Generating Realistic Executable Testing Environments from Resource Usage Traces<br>`osdi2026-mimesys` | 资源轨迹驱动的可执行负载生成器 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-mimesys) |
+
+<a id="experimental-object-程序与网络分析、测试、追踪工具"></a>
+
+### 固定样本实验原图（独立轨道，不改变覆盖口径）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **Nugget: Portable Program Snippets**<br>唯一 ID：`hpca-2026-nugget`<br>arXiv:2509.02873v2, 31 January 2026, 15-page preprint; not asserted identical to publisher edition | [F2](../docs/experimental-cost-continued.md#nugget-f2) · [F3](../docs/experimental-cost-continued.md#nugget-f3) | 未收录同版机制原图 |
 
 <a id="object-矩阵与张量计算内核"></a>
 

@@ -7,9 +7,9 @@ from scripts.reading_navigation import page_routes, combine_pages, verify_routes
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPERIMENTAL_FILES = tuple('docs/experimental-' + name + '.md' for name in (
-    'browse', 'browse-analysis', 'selection', 'time', 'validation', 'sensitivity', 'components', 'cost', 'sensitivity-continued', 'sources'))
+    'browse', 'browse-analysis', 'selection', 'time', 'validation', 'sensitivity', 'components', 'cost', 'sensitivity-continued', 'cost-continued', 'sources'))
 TITLES = ('缩略图：时间、验证、参数', '缩略图：分解、成本', '选图矩阵与对读练习', '时间序列', '预测、验证与工作量',
-          '参数、规模与负载扫描', '分解、消融与内部指标', '性能、成本与多指标', '参数、规模与负载扫描（续）', '仅原文链接的实验读法')
+          '参数、规模与负载扫描', '分解、消融与内部指标', '性能、成本与多指标', '参数、规模与负载扫描（续）', '性能、成本与多指标（续）', '仅原文链接的实验读法')
 GROUPS = (
     ('time', '时间序列', 'experimental-browse.md', 'browse-time'),
     ('validation', '预测、验证与工作量', 'experimental-browse.md', 'browse-validation'),

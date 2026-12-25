@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 41 篇、197 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 42 篇、199 张实验原图：其中固定样本论文 1 篇／2 张，样本外 41 篇／197 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -2568,3 +2568,31 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11 图内、图注及相应正文未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F11 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="nugget-f2"></a>
+## Nugget F2：分析开销跨数量级时，如何比较两组不同纵轴？
+
+[原文物理 p7](https://arxiv.org/pdf/2509.02873v2#page=7) · [读图与统计边界](../docs/experimental-cost-continued.md#nugget-f2)
+
+![Nugget F2：Arm/x86的NPB程序区间分析开销，两排分别为Nugget与LoopPoint。](assets/hpca-2026-nugget-F2.png)
+
+署名：Zhantong Qiu、Mahyar Samani、Jason Lowe-Power。*Nugget: Portable Program Snippets*。[arXiv DOI 10.48550/arXiv.2509.02873](https://doi.org/10.48550/arXiv.2509.02873)。固定100篇来源条目的独立实验轨；15页 [arXiv:2509.02873v2](https://arxiv.org/abs/2509.02873v2)，2026-01-31 预印本，不声称与正式HPCA版排版相同。源文件 1,399,418 字节，SHA-256 `ac3ed6aa346049d82d7f2c0738bf46aa21c91662884697fa301521c138dbcd24`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F2 图内、图注及相应正文未见单独第三方署名或许可例外。F1机制图含单独图标，仍仅保留原文链接，不据此次审核为其授权。无作者背书含义。
+
+修改：完整 F2 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与面板，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="nugget-f3"></a>
+## Nugget F3：超过纵轴的柱子怎样保留真实数值和输入条件？
+
+[原文物理 p7](https://arxiv.org/pdf/2509.02873v2#page=7) · [读图与统计边界](../docs/experimental-cost-continued.md#nugget-f3)
+
+![Nugget F3：不同工作负载区间分析slowdown，单线程和多线程分面，is-0标97.2。](assets/hpca-2026-nugget-F3.png)
+
+署名：Zhantong Qiu、Mahyar Samani、Jason Lowe-Power。*Nugget: Portable Program Snippets*。[arXiv DOI 10.48550/arXiv.2509.02873](https://doi.org/10.48550/arXiv.2509.02873)。固定100篇来源条目的独立实验轨；15页 [arXiv:2509.02873v2](https://arxiv.org/abs/2509.02873v2)，2026-01-31 预印本，不声称与正式HPCA版排版相同。源文件 1,399,418 字节，SHA-256 `ac3ed6aa346049d82d7f2c0738bf46aa21c91662884697fa301521c138dbcd24`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F3 图内、图注及相应正文未见单独第三方署名或许可例外。F1机制图含单独图标，仍仅保留原文链接，不据此次审核为其授权。无作者背书含义。
+
+修改：完整 F3 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与面板，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

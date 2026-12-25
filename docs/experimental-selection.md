@@ -192,6 +192,8 @@
 | 不同量纲共用轴的核对 | 当同一配置下有不同单位的指标，宜分别分面并明确轴单位、基准及估计阶段；若单位缺失，保留缺口，不擅填ns或%。 | [ObNoCs F14](experimental-sensitivity-continued.md#obnocs-f14) |
 | 队列容量扫描怎样标注倍率与固定基准？ | 离散容量倍率用分组柱；注明基线、槽数单位及固定资源，说明不适用的缺项。 | [DCRA F10](experimental-sensitivity-continued.md#dcra-f10) |
 | 固定数据规模的强扩展，为什么吞吐与成本效率要分开看？ | 固定工作量强扩展用带实际规模的横轴、对数坐标和同应用分面；区分速率、每瓦/每美元比值与整次计数，另给单位。 | [DCRA F11](experimental-sensitivity-continued.md#dcra-f11) |
+| 分析开销跨数量级时，如何比较两组不同纵轴？ | 差异数量级过大时分面画完整刻度并保留数值，标明相同工作负载、输入、线程与各自基线时间。 | [Nugget F2](experimental-cost-continued.md#nugget-f2) |
+| 超过纵轴的柱子怎样保留真实数值和输入条件？ | 分面区分负载类别与输入规模；超轴值必须明确标注实际数值，或用对数轴避免截断。不把较高分析开销等同于较低预测精度。 | [Nugget F3](experimental-cost-continued.md#nugget-f3) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |
