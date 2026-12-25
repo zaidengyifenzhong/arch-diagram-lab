@@ -220,6 +220,8 @@
   "sdr-rdma-f13": "docs/experimental-components.md#sdr-rdma-f13",
   "hi-carbon-f6": "docs/experimental-components.md#hi-carbon-f6",
   "hi-carbon-f7": "docs/experimental-components.md#hi-carbon-f7",
+  "hi-carbon-f3": "docs/experimental-components.md#hi-carbon-f3",
+  "hi-carbon-f5": "docs/experimental-components.md#hi-carbon-f5",
   "isamore-f10": "docs/experimental-cost.md#isamore-f10",
   "hmfs-f8": "docs/experimental-cost.md#hmfs-f8",
   "原图卡同样是微秒测量边界一样吗": "docs/experimental-cost.md#原图卡同样是微秒测量边界一样吗",

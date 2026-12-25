@@ -3383,6 +3383,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F7 modeled 500mm² GA102 digital logic partition 2/4/6/8 chiplets, four packages. Substrate interconnect 65nm, active-router 65nm vs passive-chiplet-router 7nm. Package and router contributions only, not F6 manufacturing or operational energy. EMIB best at 2/4; RDL at 6/8, bandwidth tradeoffs not plotted."
+    },
+    {
+      "id": "arxiv-2023-hi-carbon-f3",
+      "source_id": "arxiv-2023-hi-carbon",
+      "figure": "F3",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2023-hi-carbon-F3.png",
+      "sha256": "ce7501c77571709fce3178591f4b24a1d658a50df4c88fbcec9bb34c330208b6",
+      "width": 1512,
+      "height": 570,
+      "crop_box_pdf_points": [
+        311,
+        49,
+        563,
+        144
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F3(a) industry example at 10nm sweeps die area with embodied CO2 grams; (b) GA102 four chiplets normalized by corresponding monolithic design per process node; absolute cross-node comparison not valid. No separate third-party attribution in figure/caption; model analysis, not manufactured GPU measurements."
+    },
+    {
+      "id": "arxiv-2023-hi-carbon-f5",
+      "source_id": "arxiv-2023-hi-carbon",
+      "figure": "F5",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2023-hi-carbon-F5.png",
+      "sha256": "90e0bb4547ef117f6e19242dd1d208e4aadfd026d2ba0c511bc2b2e606baaf7b",
+      "width": 1350,
+      "height": 1746,
+      "crop_box_pdf_points": [
+        325,
+        50,
+        550,
+        341
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F5(a) per part manufacturing + RDL packaging, (b) per SP&R design iteration project-level g, (c) manufacturing + packaging + amortized design per part with Np=200000 and Ndes=100; same dimension but different denominators. 8400kg per run ×100/200000 =4.2kg, not full reported ~12kg per part; full accounting requires Eq7–8. No third-party attribution in figure/caption."
     }
   ],
   "sources": {
@@ -4168,8 +4206,8 @@
       "url": "https://arxiv.org/pdf/2306.09434v1",
       "bytes": 1474146,
       "sha256": "5df40ad5521edd757ec5a7005f2e77846fbe8e9df2b7a82ce034623fb39ce6f8",
-      "license_evidence": "Exact https://arxiv.org/abs/2306.09434v1 explicitly links CC BY 4.0; first page, F6/F7, captions and §IV-B4/5 inspected, no separate third-party figure attribution or restriction for these figures.",
-      "modifications": "Whole F6 and F7 individually cropped at 432 dpi; axes, labels, colors, legend retained; numbered main captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact https://arxiv.org/abs/2306.09434v1 explicitly links CC BY 4.0; first page, F3/F5/F6/F7, captions and §II-B/IV-B inspected, no separate third-party attribution or restriction for these figures.",
+      "modifications": "Whole F3/F5/F6/F7 individually cropped at 432 dpi; axes, labels, colors, legend retained; numbered main captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

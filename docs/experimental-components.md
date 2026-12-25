@@ -861,3 +861,43 @@ F10(a) 固定 Pdrop=10⁻⁵ 改变 Write bytes，纵轴平均完成 ms；(b,c,d
 **数据 → 画法：** 类别与数量交叉时可在组内堆叠可加分项，组间匹配固定数量并标明工艺；只测一项成本时，不把最低柱当作整机多目标最优。 对读 [同文另一口径](experimental-components.md#hi-carbon-f6)。
 
 </details>
+
+
+<a id="hi-carbon-f3"></a>
+## 原图卡：从绝对碳排放到归一化比值，如何比较面积和工艺？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![HI carbon F3：左为面积与制造碳成本的色块图，右为四种工艺下单片与四芯粒的归一化柱状图。](../experimental/assets/arxiv-2023-hi-carbon-F3.png)](../experimental/assets/arxiv-2023-hi-carbon-F3.png)
+
+**F3，物理 p3，arXiv:2306.09434v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hi-carbon-f3) · [原文](https://arxiv.org/pdf/2306.09434v1#page=3)。
+
+**先看图：** 右面22 nm的橙柱最短，能否断定它的绝对碳排放最低？
+
+<details><summary>读法与证据边界</summary>
+
+§II-B(1)：(a) 是10 nm 工业测试案例中的单片面积扫描，纵轴是 g CO₂ emission；蓝区标为 Area，橙区标为 Area and yield contribution，顶部呈非线性增长。这里橙区反映良率模型带来的增加，不视为另一个独立芯片的碳量；也不把左面绝对纵轴套到右面。右面使用 GA102 四芯粒方案（内存、模拟和两块数字逻辑）与各自工艺的单片基线，四个蓝柱均为1，是各工艺分别归一化而非四个相同绝对值。正文指出四芯粒方案计入封装额外成本；右面并未给出各节点的绝对基准。不从图推出22 nm 的绝对量最小，更不把模型对比当作四种实际量产 GPU 测量。
+
+**数据 → 画法：** 绝对量与相对量分面；保留面积单位、良率贡献的原图图例，归一化柱逐组写明分母，不能比较不同分母下谁的绝对碳排放最少。 对读 [F6 芯粒数量扫描](experimental-components.md#hi-carbon-f6) · [F7 封装分项](experimental-components.md#hi-carbon-f7)。
+
+</details>
+
+
+<a id="hi-carbon-f5"></a>
+## 原图卡：单位相同，为什么三组碳成本不能直接相加？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![HI carbon F5：三面堆叠柱分别为制造及封装、单次SP&R设计、摊销后总隐含碳。](../experimental/assets/arxiv-2023-hi-carbon-F5.png)](../experimental/assets/arxiv-2023-hi-carbon-F5.png)
+
+**F5，物理 p7，arXiv:2306.09434v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hi-carbon-f5) · [原文](https://arxiv.org/pdf/2306.09434v1#page=7)。
+
+**先看图：** 三面纵轴都写 g CO₂ emission，是否可以把 (a) 与 (b) 的柱直接加起来得到 (c)？
+
+<details><summary>读法与证据边界</summary>
+
+§IV-B(1–3)：(a) 是 GA102 单片或三芯粒方案制造及65 nm RDL 封装的每件模型成本；三元组按正文从低到高为数字逻辑、IO、MEM 工艺。(7,7,7) 是单片，普通封装计入制造而非新增 HI 封装；正文给出 (7,14,10) 最低。(b) 是一次 SP&R 的整个设计项目成本，数量级 10⁷ g；(c) 才将设计成本按 Ndes=100、Np=200,000 等假定摊到每件，增加到制造与封装分项。正文给单次 SP&R 1.2×10⁶ CPU 小时、10W、700g/kWh，即 8,400 kg；仅这一项乘100再除200,000 是4.2 kg/件，而正文另称包含更广设计过程后约12 kg/件。不能从单次柱或这一算式推出12 kg，式(7–8)还涉及验证、分析、互连设计等；原图与文字原样保留，不假定未给出的详细摊销项。总隐含碳不包含运行期排放。
+
+**数据 → 画法：** 分面保留相同配置顺序，但明确纵轴的分母和数量级；比较前将项目级设计支出按迭代次数与产量转换为每件成本，不能直接对同单位但不同统计对象的柱求和。 对读 [F6 芯粒数量扫描](experimental-components.md#hi-carbon-f6) · [F7 封装分项](experimental-components.md#hi-carbon-f7)。
+
+</details>

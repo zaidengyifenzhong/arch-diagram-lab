@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **178 张实验原图（38 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **180 张实验原图（38 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -132,6 +132,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **单位相同，为什么三组碳成本不能直接相加？**<br>[<img src="../experimental/assets/arxiv-2023-hi-carbon-F5.png" alt="HI carbon F5：三面堆叠柱分别为制造及封装、单次SP&R设计、摊销后总隐含碳。" width="260">](../experimental/assets/arxiv-2023-hi-carbon-F5.png)<br>[读法](experimental-components.md#hi-carbon-f5) · [署名](../experimental/README.md#hi-carbon-f5) | 分面保留相同配置顺序，但明确纵轴的分母和数量级；比较前将项目级设计支出按迭代次数与产量转换为每件成本，不能直接对同单位但不同统计对象的柱求和。 |
+| **从绝对碳排放到归一化比值，如何比较面积和工艺？**<br>[<img src="../experimental/assets/arxiv-2023-hi-carbon-F3.png" alt="HI carbon F3：左为面积与制造碳成本的色块图，右为四种工艺下单片与四芯粒的归一化柱状图。" width="260">](../experimental/assets/arxiv-2023-hi-carbon-F3.png)<br>[读法](experimental-components.md#hi-carbon-f3) · [署名](../experimental/README.md#hi-carbon-f3) | 绝对量与相对量分面；保留面积单位、良率贡献的原图图例，归一化柱逐组写明分母，不能比较不同分母下谁的绝对碳排放最少。 |
 | **不同封装技术的成本如何在同样芯粒数下比较？**<br>[<img src="../experimental/assets/arxiv-2023-hi-carbon-F7.png" alt="HI carbon F7：四种封装方式、2/4/6/8 芯粒的 Package 与 Router 隐含碳分项。" width="260">](../experimental/assets/arxiv-2023-hi-carbon-F7.png)<br>[读法](experimental-components.md#hi-carbon-f7) · [署名](../experimental/README.md#hi-carbon-f7) | 类别与数量交叉时可在组内堆叠可加分项，组间匹配固定数量并标明工艺；只测一项成本时，不把最低柱当作整机多目标最优。 |
 | **Chiplet 数量增加时，总体隐含碳成本如何分解？**<br>[<img src="../experimental/assets/arxiv-2023-hi-carbon-F6.png" alt="HI carbon F6：GA102 芯粒数量3–16的制造与封装隐含碳排放分项堆叠柱。" width="260">](../experimental/assets/arxiv-2023-hi-carbon-F6.png)<br>[读法](experimental-components.md#hi-carbon-f6) · [署名](../experimental/README.md#hi-carbon-f6) | 总量由互斥可加分项形成时使用堆叠柱；明确总量边界、分项单位、各横轴配置与器件模型，边际收益逐渐减小时也保留全部点。 |
 | **从点对点到多阶段集合通信，如何画尾延迟收益的条件矩阵？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F13.png" alt="SDR-RDMA F13：ring Allreduce 在不同数据中心数与总 buffer 大小下，MDS EC 相对 SR RTO 的 P99.9 完成时间加速比。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F13.png)<br>[读法](experimental-components.md#sdr-rdma-f13) · [署名](../experimental/README.md#sdr-rdma-f13) | 阶段数与每阶段数据量同时变化时，用固定总数据量与固定参与者两个互补矩阵，并标清统计分位、比较基线、每格的数值和分母；阶段关系另用机制图或公式表达。 |
