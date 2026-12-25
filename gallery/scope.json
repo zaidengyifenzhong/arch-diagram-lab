@@ -336,7 +336,9 @@
     "micro-2025-modern-gpu-F2-996b5277d2c2c818",
     "micro-2025-modern-gpu-F3-e6a5144383da4169",
     "osdi2026-balboa-F2-239f82d45b36388f",
-    "osdi2026-balboa-F3-db5fa6c16312fbb8"
+    "osdi2026-balboa-F3-db5fa6c16312fbb8",
+    "osdi2026-bodega-F2-f11be65544edc850",
+    "osdi2026-bodega-F3-336a7a8563a97c0f"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -375,9 +377,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 83,
-    "entries": 336,
-    "original_figure_entries": 333,
+    "papers": 84,
+    "entries": 338,
+    "original_figure_entries": 335,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [

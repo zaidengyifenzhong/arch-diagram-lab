@@ -599,3 +599,42 @@ F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一
 </details>
 
 [返回流水线缩略图](design-browse.md#browse-flow) · [返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)
+
+<a id="bodega-lease-classification"></a>
+## 95. Bodega：分类树与协议时序图分别回答什么问题？
+
+从F3判断方案定位，再由F2明确承诺形成与过期边界；最后回[多副本工作例F5](https://arxiv.org/pdf/2509.07158v1#page=6)（仅原文链接）及§3.3，核对多数租约与安全slot阈值是两个必要条件。
+
+### F3 · 线性一致读协议的分类决策树
+
+[![Bodega F3：外部成员信息、读响应位置及写干扰三层问题的既有协议分类。](../gallery/assets/osdi2026-bodega-F3-336a7a8563a97c0f.png)](../gallery/papers/osdi2026-bodega.md#f3)
+
+*固定样本原图 · arXiv:2509.07158v1，物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/osdi2026-bodega.md#f3) · [原文页](https://arxiv.org/pdf/2509.07158v1#page=3)*
+
+**先看图：** 绿色分支是更快的实验结果吗？从哪个问题开始，Bodega与Quorum Leases的路径才分开？
+
+<details><summary>答案与可复用画法</summary>
+
+§2.3及图注：先按是否依赖外部成员oracle分支；自包含方案按线性一致读由何处服务分类，再对就近responder的方案区分写干扰是否破坏租约。绿色标注作者偏好的本地读性质，不是性能高低评分；节点是协议类别与实例，不是网络拓扑或执行阶段。Bodega与Quorum Leases在末级分支区别是作者分类框架，不能从树结构推导任意负载下的吞吐、时延胜负或正确性证明。
+
+**画法：** 方案定位图用问题分支而非时间箭头，节点可列多个实例；明确作者挑选的判据，其中非实验颜色只表达性质。
+
+</details>
+
+### F2 · 双节点租约承诺建立与安全过期的示意时序
+
+[![Bodega F2：grantor/grantee两泳道，Guard、Renew、回复和安全到期条件。](../gallery/assets/osdi2026-bodega-F2-f11be65544edc850.png)](../gallery/papers/osdi2026-bodega.md#f2)
+
+*固定样本原图 · arXiv:2509.07158v1，物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/osdi2026-bodega.md#f2) · [原文页](https://arxiv.org/pdf/2509.07158v1#page=3)*
+
+**先看图：** 收到Guard就等于持有租约吗？如果首次RenewReply没有送达，grantor为什么仍需维持承诺？
+
+<details><summary>答案与可复用画法</summary>
+
+图注与§2.2：首次Guard建立接收窗口，只有Renew在C < A′时及时收到，grantee才开始持有租约；grantor用B′起算并保守设置到期D′，即使RenewReply丢失也保持grantee到期C′早于grantor到期D′。后续Renew/Revoke无回复时，安全规则保证E′在F′之前，授出方可等待安全到期。预印本用endow/renew，正式版措辞另见既有导读。彩色区间与括号是约束及本地时钟区间，非实测延迟、无共享全局时钟刻度或固定比例。
+
+**画法：** 为不同节点画独立时间线，标注消息方向、首次有效条件与两端各自的起止事件；明确到期不变量而非把斜线距离当成网络时延。
+
+</details>
+
+[返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)

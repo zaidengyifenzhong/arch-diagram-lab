@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **94 个案例、235 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **95 个案例、237 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -14,13 +14,13 @@
 | [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/micro-2025-modern-gpu-F3-e6a5144383da4169.png" alt="Modern GPU F3：一个展开sub-core、三个折叠sub-core、共享指令/数据存储及固定与可变延迟路径。" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/osdi2026-balboa-F2-239f82d45b36388f.png" alt="BALBOA F2：IP、UDP、InfiniBand层的RX/TX数据与控制流及共享QP状态表。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F5-b032139bb5248a09.png" alt="HBF-EventLab F5：P1 eligibility、FCFS/Fill-open、handoff 是否被接受。" width="240">](design-browse-runtime.md#browse-software-cards) |
-| [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/osdi2026-balboa-F3-db5fa6c16312fbb8.png" alt="BALBOA F3：ACK驱动流控、HBM重传逻辑、并行ICRC计算三个编号子图。" width="240">](design-browse-runtime.md#browse-state-cards) |
+| [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/osdi2026-bodega-F3-336a7a8563a97c0f.png" alt="Bodega F3：外部成员信息、读响应位置及写干扰三层问题的既有协议分类。" width="240">](design-browse-runtime.md#browse-state-cards) |
 | [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2025-kis-s-F1-48470a10ad538960.png" alt="KIS-S F1：A合成负载、B单节点 KISim、C Kubernetes 控制面与 D KIScaler 伸缩反馈。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
 - [系统边界、协议与资源表示](design-systems.md)：65 张完整原图卡。
-- [硬件组织、接口与工作划分](design-organization.md)：40 张完整原图卡。
+- [硬件组织、接口与工作划分](design-organization.md)：42 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
 
@@ -418,6 +418,9 @@
 
 <a id="balboa-rx-tx-state"></a>
 [balboa-rx-tx-state](design-organization.md#balboa-rx-tx-state)
+
+<a id="bodega-lease-classification"></a>
+[bodega-lease-classification](design-organization.md#bodega-lease-classification)
 
 <a id="fault-channels"></a>
 [fault-channels](design-execution.md#fault-channels)

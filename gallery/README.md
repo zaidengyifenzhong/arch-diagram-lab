@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**83篇 / 336个非实验图示条目（333个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**84篇 / 338个非实验图示条目（335个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -467,3 +467,8 @@ CPU/GPU处理器与执行构件 · 现代NVIDIA GPU核心及其Accel-sim微架�
 互连、网络接口与数据通路 · 可扩展RoCE RDMA卸载引擎 · 2张
 
 [![BALBOA F2：IP、UDP、InfiniBand层的RX/TX数据与控制流及共享QP状态表。](assets/osdi2026-balboa-F2-239f82d45b36388f.png)](papers/osdi2026-balboa.md)
+
+## [Bodega · OSDI 2026目录 · arXiv v1](papers/osdi2026-bodega.md)
+分布式协议与协调构件 · roster lease复制一致性协议 · 2张
+
+[![Bodega F2：grantor/grantee两泳道，Guard、Renew、回复和安全到期条件。](assets/osdi2026-bodega-F2-f11be65544edc850.png)](papers/osdi2026-bodega.md)
