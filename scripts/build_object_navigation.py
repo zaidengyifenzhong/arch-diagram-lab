@@ -220,7 +220,9 @@ def render():
                 # New mechanism assets become discoverable without another number list.
                 mechanisms = sorted(
                     (f for f in data['assets']
-                     if f['paper_id'] == pid and f['source_url'] == source['url']),
+                     if f['paper_id'] == pid and
+                     data['source_hashes'].get(f['id']) and
+                     data['source_hashes'][f['id']] == source.get('sha256')),
                     key=lambda f: f['figure_number'])
                 mechanism_links = ' · '.join(
                     f"[F{f['figure_number']}](../gallery/papers/{pid}.md#f{str(f['figure_number']).lower()})"

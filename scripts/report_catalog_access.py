@@ -47,7 +47,8 @@ def load_access():
     return dict(papers=papers, by_id=by_id, assets=assets, originals=originals,
                 fixed_entries=fixed_entries, supplemental=supplemental,
                 supplemental_ids=supplemental_ids, guides=guides, guided=guided,
-                missing=missing, license_counts=license_counts)
+                missing=missing, license_counts=license_counts,
+                source_hashes={f['id']: f.get('source_pdf_sha256') for f in licenses})
 
 
 def render():

@@ -655,3 +655,60 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 跨场景绝对值对比优先统一色标及单位；若为了看局部结构采用独立色标，每幅须标清范围，在面板标题写出变动变量及固定量。 对读 [F6/F7：硬件与流水抽象](design-specialized.md#chime-placement-pipeline) 及 [F13：双资源扩展](experimental-sensitivity-continued.md#chime-f13)。
 
 </details>
+
+<a id="rteaal-f15"></a>
+## 原图卡：RTeAAL Sim F15：编译时间与内存的配置权衡
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四种宿主机、七类内核配置的编译时间和峰值内存两幅对齐折线图](../experimental/assets/asplos-2026-rteaal-F15.png)](../experimental/assets/asplos-2026-rteaal-F15.png)
+
+**F15，物理 p11，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#rteaal-f15) · [原文](https://arxiv.org/pdf/2601.18140v1#page=11)。
+
+**先看图：** 相邻点是实际经过的时间吗？上下两图可以相加吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+不是。§7.1–7.2 固定目标为 8-core RocketChip，在 Intel Core、Xeon、AMD、AWS 四台异构机器上改变七种 kernel 形态 RU→TI；报告三次运行均值。上图是编译耗时（秒），下图是编译峰值内存（MB），两轴均为对数轴，后半段开销显著增加，不是叠加总成本，也不是目标 CPU 的硬件周期。横轴是有序离散配置，连线便于比较，不能在 RU 与 OU 之间插值。
+
+**数据 → 画法：** 一个配置影响多个异质指标时，用共享离散横轴的上下小图、相同颜色和标记；各自明确单位和对数刻度。 对读 [F14 工具流程](design-execution.md#rteaal-input-output)：生成器的输入／表示／输出与宿主机编译及执行代价是两个不同层次。
+
+</details>
+
+<a id="rteaal-f16"></a>
+## 原图卡：RTeAAL Sim F16：同一目标、不同宿主机的最优配置
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四种宿主机在同一 8 核 RocketChip 目标上的模拟耗时离散配置折线](../experimental/assets/asplos-2026-rteaal-F16.png)](../experimental/assets/asplos-2026-rteaal-F16.png)
+
+**F16，物理 p12，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#rteaal-f16) · [原文](https://arxiv.org/pdf/2601.18140v1#page=12)。
+
+**先看图：** F15 编译最省的配置是否一定模拟最快？哪个配置是所有宿主机的共同最优？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.2 固定 8-core RocketChip 与相同七个配置，比较宿主运行模拟所用秒数（对数轴）；文中指出 Xeon、AMD、AWS 在 PSU 最快，Intel Core 则 TI 最快。F15 编译开销与 F16 执行开销是不同阶段；无需将点间连线解释成连续调参空间。Table 5 的动态指令数与 IPC、Table 6 的 I/D cache 计数解释 Xeon 局部机制，但不能直接套用到每台主机。不是被模拟 RocketChip 的实际运行时间，也不意味着模型准确性已由该图独立证明。
+
+**数据 → 画法：** 多平台配置敏感性可沿用上一图的颜色与配置顺序，保留交叉点和平台特有最优，不汇总掉差异。 对读 [F14 工具流程](design-execution.md#rteaal-input-output)：生成器的输入／表示／输出与宿主机编译及执行代价是两个不同层次。
+
+</details>
+
+<a id="rteaal-f17"></a>
+## 原图卡：RTeAAL Sim F17：模拟目标规模扩大时的配置交叉
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![七种内核随模拟 RocketChip 目标核数变化的线性秒数折线，RU 仅首点](../experimental/assets/asplos-2026-rteaal-F17.png)](../experimental/assets/asplos-2026-rteaal-F17.png)
+
+**F17，物理 p12，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#rteaal-f17) · [原文](https://arxiv.org/pdf/2601.18140v1#page=12)。
+
+**先看图：** r1–r24 是宿主机并行度吗？RU 后面的点是零还是缺失？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.3 在同一 Intel Xeon 上模拟 1–24 核 RocketChip，FIRRTL 18–150+ MB。r1–r24 表示目标核数，不是宿主线程数；RU 慢得多，作者明确只显示首点以便阅读，后续不能补零，也不宜假定恰好位于纵轴上限。TI 在 r1 较好，NU/PSU 从 r4 起更有优势；这说明配置排序随目标规模变化，不是同一计算任务的强扩展加速比。横轴为设计规模，纵轴宿主耗时（秒），该图与 F16 的对数轴不同。
+
+**数据 → 画法：** 画规模扫描时固定宿主、明确规模是目标还是执行资源，保留方法交叉；省略超界点时要在图注说明缺失原因而非画为零。 对读 [F14 工具流程](design-execution.md#rteaal-input-output)：生成器的输入／表示／输出与宿主机编译及执行代价是两个不同层次。
+
+</details>

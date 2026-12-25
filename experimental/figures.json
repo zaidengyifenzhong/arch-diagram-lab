@@ -5055,6 +5055,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VII-D解释从端到端评价执行中抽取一个代表批次做时间分解；§VII-A明确GPU roofline和修改DRAMSim3的模拟器，所以这张μs时间线是模拟评价的单层代表样本，不是GPU+PIM实机的硬件trace。S0/S1交替在GPU及PIM执行，图标注Proj/FF 406.04/404.73 μs、ATTENTION 474.56/485.20 μs及几微秒传输。只能在同一时间轴看重叠、间隙与传输所处位置，不能把两行的所有时长相加成总墙钟或单请求全模型延迟，更不是分布统计。"
+    },
+    {
+      "id": "asplos-2026-rteaal-f15",
+      "source_id": "asplos-2026-rteaal",
+      "figure": "F15",
+      "physical_page": 11,
+      "asset": "assets/asplos-2026-rteaal-F15.png",
+      "sha256": "f77d043081cc76384063ecb09489219062957a21e76f5d189914b38a75e09bb2",
+      "width": 1296,
+      "height": 924,
+      "crop_box_pdf_points": [
+        329,
+        71,
+        545,
+        225
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "不是。§7.1–7.2 固定目标为 8-core RocketChip，在 Intel Core、Xeon、AMD、AWS 四台异构机器上改变七种 kernel 形态 RU→TI；报告三次运行均值。上图是编译耗时（秒），下图是编译峰值内存（MB），两轴均为对数轴，后半段开销显著增加，不是叠加总成本，也不是目标 CPU 的硬件周期。横轴是有序离散配置，连线便于比较，不能在 RU 与 OU 之间插值。"
+    },
+    {
+      "id": "asplos-2026-rteaal-f16",
+      "source_id": "asplos-2026-rteaal",
+      "figure": "F16",
+      "physical_page": 12,
+      "asset": "assets/asplos-2026-rteaal-F16.png",
+      "sha256": "8de001491cb5dc1ca7475362a2a8622b77a561775ac9d67603f96678b2c4f232",
+      "width": 1278,
+      "height": 558,
+      "crop_box_pdf_points": [
+        67,
+        180,
+        280,
+        273
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.2 固定 8-core RocketChip 与相同七个配置，比较宿主运行模拟所用秒数（对数轴）；文中指出 Xeon、AMD、AWS 在 PSU 最快，Intel Core 则 TI 最快。F15 编译开销与 F16 执行开销是不同阶段；无需将点间连线解释成连续调参空间。Table 5 的动态指令数与 IPC、Table 6 的 I/D cache 计数解释 Xeon 局部机制，但不能直接套用到每台主机。不是被模拟 RocketChip 的实际运行时间，也不意味着模型准确性已由该图独立证明。"
+    },
+    {
+      "id": "asplos-2026-rteaal-f17",
+      "source_id": "asplos-2026-rteaal",
+      "figure": "F17",
+      "physical_page": 12,
+      "asset": "assets/asplos-2026-rteaal-F17.png",
+      "sha256": "b9a561323548dc7cb1ef53403a60e0e0bb8cd421d5957332bb4e8e0e67b45f16",
+      "width": 1284,
+      "height": 642,
+      "crop_box_pdf_points": [
+        330,
+        71,
+        544,
+        178
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.3 在同一 Intel Xeon 上模拟 1–24 核 RocketChip，FIRRTL 18–150+ MB。r1–r24 表示目标核数，不是宿主线程数；RU 慢得多，作者明确只显示首点以便阅读，后续不能补零，也不宜假定恰好位于纵轴上限。TI 在 r1 较好，NU/PSU 从 r4 起更有优势；这说明配置排序随目标规模变化，不是同一计算任务的强扩展加速比。横轴为设计规模，纵轴宿主耗时（秒），该图与 F16 的对数轴不同。"
     }
   ],
   "sources": {
@@ -6114,6 +6171,24 @@
       "sha256": "b8d1941104e11cb18c57cc767c788091869ab7bb4056d6ae4dbca499f0ed5f35",
       "license_evidence": "Exact v2 CC BY 4.0 at https://arxiv.org/abs/2504.17584v2; PDF SHA-256 identical to earlier F6/F7 license records. Complete F11/F12/F13, captions and §VII-A/B inspected; no separate third-party chart attribution. Matching v2 exact source CC BY 4.0. F14/F15/F16 figures and captions and §VII-C/D reviewed; no separate third-party chart attribution. Exact previously verified CC BY 4.0 v2 PDF. F3/F4/F17 inspected with captions and §§III, VII-D. F3/F4 use previously reported hardware parameters as cited input to the authors’ own AttAcc modeled contours; no reproduced third-party chart, separate credit or restriction.",
       "modifications": "Whole F11/F12/F13 physical pp11/12 individually cropped and rasterized at 432 dpi; all panels, axes, legends, OOM marks and figure labels retained; captions excluded, no redraw. Complete F14/F15/F16 printed on physical p12, rasterized at 432 dpi; retain both panels, cutoff labels, axes and legends; exclude captions; no redraw. Complete F3/F4/F17 physical pp5/13 cropped at 432 dpi, chart legends, color scales, axis breaks, markers, labels and timeline retained; caption excluded, no redraw.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "asplos-2026-rteaal": {
+      "title": "RTeAAL Sim: Using Tensor Algebra to Represent and Accelerate RTL Simulation (Extended Version)",
+      "authors": [
+        "Yan Zhu",
+        "Boru Chen",
+        "Christopher W. Fletcher",
+        "Nandeeka Nayak"
+      ],
+      "version": "arXiv:2601.18140v1, 26 January 2026, 20-page Extended Version",
+      "doi": "10.48550/arXiv.2601.18140",
+      "url": "https://arxiv.org/pdf/2601.18140v1",
+      "bytes": 1495136,
+      "sha256": "801ca48e4362ae9c9f6b5414a8c94943d3e8a0c7358d29fa91dd12a908572a40",
+      "license_evidence": "Exact arXiv v1 abstract page explicitly links CC BY 4.0; PDF SHA-256 equals prior public nonexperimental source. F15–17, captions and §7.1–7.3 reviewed; no separate credit or license exception observed.",
+      "modifications": "Whole F15–17 cropped at 432 dpi without caption; preserve axes, legends, plotted points and line styles.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

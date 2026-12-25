@@ -261,6 +261,9 @@
 | 二维资源配置等高图：容量、带宽与模型吞吐 | 两种资源联合决定性能时，用二维色阶图叠加配置位置即可同时展示潜力与已有配置；明确色条单位、断轴位置、缩放假设、模型与实测的区别。 | [CHIME F3](experimental-sensitivity-continued.md#chime-f3) |
 | 四场景等高图：各面板色标不同 | 跨场景绝对值对比优先统一色标及单位；若为了看局部结构采用独立色标，每幅须标清范围，在面板标题写出变动变量及固定量。 | [CHIME F4](experimental-sensitivity-continued.md#chime-f4) |
 | 代表性解码批次：GPU与PIM时间线重叠 | 流水评价图按资源分别画横向时间条，统一时间单位，保留空闲和传输边界并注明层/批次的观察范围；若要证明普遍收益，另给完整工作负载统计与对照。 | [CHIME F17](experimental-time.md#chime-f17) |
+| RTeAAL Sim F15：编译时间与内存的配置权衡 | 一个配置影响多个异质指标时，用共享离散横轴的上下小图、相同颜色和标记；各自明确单位和对数刻度。 | [RTeAAL F15](experimental-sensitivity-continued.md#rteaal-f15) |
+| RTeAAL Sim F16：同一目标、不同宿主机的最优配置 | 多平台配置敏感性可沿用上一图的颜色与配置顺序，保留交叉点和平台特有最优，不汇总掉差异。 | [RTeAAL F16](experimental-sensitivity-continued.md#rteaal-f16) |
+| RTeAAL Sim F17：模拟目标规模扩大时的配置交叉 | 画规模扫描时固定宿主、明确规模是目标还是执行资源，保留方法交叉；省略超界点时要在图注说明缺失原因而非画为零。 | [RTeAAL F17](experimental-sensitivity-continued.md#rteaal-f17) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

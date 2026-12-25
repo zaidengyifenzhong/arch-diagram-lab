@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 52 篇、266 张实验原图：其中固定样本论文 11 篇／66 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 53 篇、269 张实验原图：其中固定样本论文 12 篇／69 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -3466,6 +3466,45 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 ![CHIME F17：GPU与CHIME PIM两行，S0/S1子批的Proj/FF、QKV Gen、ATTENTION和传输时间，横轴μs。](assets/isca-2026-chime-F17.png)
 
 署名：Qingyuan Liu、Liyan Chen、Haocheng Wang、Yanning Yang、Dong Du、Zhigang Mao、Naifeng Jing、Yubin Xia、Haibo Chen。*CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM*。[arXiv DOI 10.48550/arXiv.2504.17584](https://doi.org/10.48550/arXiv.2504.17584)。固定样本论文独立实验轨；17页 [arXiv:2504.17584v2](https://arxiv.org/abs/2504.17584v2) PDF，不混用正式会议版图号及许可。源文件 1,427,323 字节，SHA-256 `b8d1941104e11cb18c57cc767c788091869ab7bb4056d6ae4dbca499f0ed5f35`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F17图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F17以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="rteaal-f15"></a>
+## RTeAAL F15：RTeAAL Sim F15：编译时间与内存的配置权衡
+
+[原文物理 p11](https://arxiv.org/pdf/2601.18140v1#page=11) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#rteaal-f15)
+
+![四种宿主机、七类内核配置的编译时间和峰值内存两幅对齐折线图](assets/asplos-2026-rteaal-F15.png)
+
+署名：Yan Zhu、Boru Chen、Christopher W. Fletcher、Nandeeka Nayak。*RTeAAL Sim: Using Tensor Algebra to Represent and Accelerate RTL Simulation (Extended Version)*。[arXiv DOI 10.48550/arXiv.2601.18140](https://doi.org/10.48550/arXiv.2601.18140)。固定样本论文独立实验轨；20页 [arXiv:2601.18140v1](https://arxiv.org/abs/2601.18140v1) PDF，不混用正式会议版图号及许可。源文件 1,495,136 字节，SHA-256 `801ca48e4362ae9c9f6b5414a8c94943d3e8a0c7358d29fa91dd12a908572a40`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F15图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F15以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="rteaal-f16"></a>
+## RTeAAL F16：RTeAAL Sim F16：同一目标、不同宿主机的最优配置
+
+[原文物理 p12](https://arxiv.org/pdf/2601.18140v1#page=12) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#rteaal-f16)
+
+![四种宿主机在同一 8 核 RocketChip 目标上的模拟耗时离散配置折线](assets/asplos-2026-rteaal-F16.png)
+
+署名：Yan Zhu、Boru Chen、Christopher W. Fletcher、Nandeeka Nayak。*RTeAAL Sim: Using Tensor Algebra to Represent and Accelerate RTL Simulation (Extended Version)*。[arXiv DOI 10.48550/arXiv.2601.18140](https://doi.org/10.48550/arXiv.2601.18140)。固定样本论文独立实验轨；20页 [arXiv:2601.18140v1](https://arxiv.org/abs/2601.18140v1) PDF，不混用正式会议版图号及许可。源文件 1,495,136 字节，SHA-256 `801ca48e4362ae9c9f6b5414a8c94943d3e8a0c7358d29fa91dd12a908572a40`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F16图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F16以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="rteaal-f17"></a>
+## RTeAAL F17：RTeAAL Sim F17：模拟目标规模扩大时的配置交叉
+
+[原文物理 p12](https://arxiv.org/pdf/2601.18140v1#page=12) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#rteaal-f17)
+
+![七种内核随模拟 RocketChip 目标核数变化的线性秒数折线，RU 仅首点](assets/asplos-2026-rteaal-F17.png)
+
+署名：Yan Zhu、Boru Chen、Christopher W. Fletcher、Nandeeka Nayak。*RTeAAL Sim: Using Tensor Algebra to Represent and Accelerate RTL Simulation (Extended Version)*。[arXiv DOI 10.48550/arXiv.2601.18140](https://doi.org/10.48550/arXiv.2601.18140)。固定样本论文独立实验轨；20页 [arXiv:2601.18140v1](https://arxiv.org/abs/2601.18140v1) PDF，不混用正式会议版图号及许可。源文件 1,495,136 字节，SHA-256 `801ca48e4362ae9c9f6b5414a8c94943d3e8a0c7358d29fa91dd12a908572a40`。
 
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F17图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 

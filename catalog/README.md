@@ -202,6 +202,8 @@ F9 是非优化例子：模拟阵列按输入位片产生部分积，数字阵�
 
 [查看11个已收录图示条目](../gallery/papers/asplos-2026-rteaal.md)
 
+独立实验轨新增同版 [F15–F17](../docs/experimental-sensitivity-continued.md#rteaal-f15)，分别展示编译时间／峰值内存、模拟耗时、目标设计规模变化；不计入非实验覆盖。
+
 ## Streaming Tensor Programs: A Streaming Abstraction for Dynamic Parallelism
 研究对象：编译器、语言与中间表示 / STeP动态张量程序流式语言抽象
 

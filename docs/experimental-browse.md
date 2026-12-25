@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **266 张实验原图（52 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **269 张实验原图（53 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -100,6 +100,9 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **RTeAAL Sim F17：模拟目标规模扩大时的配置交叉**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F17.png" alt="七种内核随模拟 RocketChip 目标核数变化的线性秒数折线，RU 仅首点" width="260">](../experimental/assets/asplos-2026-rteaal-F17.png)<br>[读法](experimental-sensitivity-continued.md#rteaal-f17) · [署名](../experimental/README.md#rteaal-f17) | 画规模扫描时固定宿主、明确规模是目标还是执行资源，保留方法交叉；省略超界点时要在图注说明缺失原因而非画为零。 |
+| **RTeAAL Sim F16：同一目标、不同宿主机的最优配置**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F16.png" alt="四种宿主机在同一 8 核 RocketChip 目标上的模拟耗时离散配置折线" width="260">](../experimental/assets/asplos-2026-rteaal-F16.png)<br>[读法](experimental-sensitivity-continued.md#rteaal-f16) · [署名](../experimental/README.md#rteaal-f16) | 多平台配置敏感性可沿用上一图的颜色与配置顺序，保留交叉点和平台特有最优，不汇总掉差异。 |
+| **RTeAAL Sim F15：编译时间与内存的配置权衡**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F15.png" alt="四种宿主机、七类内核配置的编译时间和峰值内存两幅对齐折线图" width="260">](../experimental/assets/asplos-2026-rteaal-F15.png)<br>[读法](experimental-sensitivity-continued.md#rteaal-f15) · [署名](../experimental/README.md#rteaal-f15) | 一个配置影响多个异质指标时，用共享离散横轴的上下小图、相同颜色和标记；各自明确单位和对数刻度。 |
 | **四场景等高图：各面板色标不同**<br>[<img src="../experimental/assets/isca-2026-chime-F4.png" alt="CHIME F4：四面板，同一容量/带宽空间下变化上下文或FC侧GPU，独立吞吐量色标。" width="260">](../experimental/assets/isca-2026-chime-F4.png)<br>[读法](experimental-sensitivity-continued.md#chime-f4) · [署名](../experimental/README.md#chime-f4) | 跨场景绝对值对比优先统一色标及单位；若为了看局部结构采用独立色标，每幅须标清范围，在面板标题写出变动变量及固定量。 |
 | **二维资源配置等高图：容量、带宽与模型吞吐**<br>[<img src="../experimental/assets/isca-2026-chime-F3.png" alt="CHIME F3：容量GB与带宽TB/s等高色块，红星表示引用的硬件配置，多类器件扩展轨迹，纵轴断开。" width="260">](../experimental/assets/isca-2026-chime-F3.png)<br>[读法](experimental-sensitivity-continued.md#chime-f3) · [署名](../experimental/README.md#chime-f3) | 两种资源联合决定性能时，用二维色阶图叠加配置位置即可同时展示潜力与已有配置；明确色条单位、断轴位置、缩放假设、模型与实测的区别。 |
 | **容量变化下吞吐量与 token 间隔的双指标对照**<br>[<img src="../experimental/assets/isca-2026-chime-F15.png" alt="CHIME F15：GPT-175B和QWEN-72B，1×/1.5×/2×容量，以不同填充符号区分吞吐柱与TBT柱。" width="260">](../experimental/assets/isca-2026-chime-F15.png)<br>[读法](experimental-sensitivity-continued.md#chime-f15) · [署名](../experimental/README.md#chime-f15) | 若资源变化同时影响吞吐和延迟，可用图例清晰区分的并列双指标柱或上下共享横轴的小多图；明确1×对应的绝对容量和各指标分母、优化方向，避免双轴同数值造成误读。 |

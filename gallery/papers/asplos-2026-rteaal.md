@@ -10,6 +10,8 @@
 
 版本许可依据：[来源](https://arxiv.org/abs/2601.18140v1)。源PDF SHA256：`801ca48e4362ae9c9f6b5414a8c94943d3e8a0c7358d29fa91dd12a908572a40`。PDF不随库分发。
 
+同版独立实验轨：[F15 编译时间与内存](../../docs/experimental-sensitivity-continued.md#rteaal-f15) · [F16 内核配置与模拟耗时](../../docs/experimental-sensitivity-continued.md#rteaal-f16) · [F17 目标规模扫描](../../docs/experimental-sensitivity-continued.md#rteaal-f17)。
+
 ## 图号导航
 
 [F1](#f1) · [F2](#f2) · [F3](#f3) · [F4](#f4) · [F6](#f6) · [F9](#f9) · [F10](#f10) · [F11](#f11) · [F12](#f12) · [F13](#f13) · [F14](#f14)
