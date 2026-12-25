@@ -3782,6 +3782,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§IV-A2：上排SPEC CPU2017单线程工作负载ref输入与LSMS Fe，下排NPB Class C；F2采用Class A，因此不可把F2的95与F3的97.2当作同一输入重复实验。两排纵轴0–50，is-0柱超范围，在顶部保留97.2标注，不能以轴上限替代。slowdown仍是分析阶段耗时比；非目标硬件延迟。较短的多线程基线、同步需求可影响比值，不能由图中柱高直接判断绝对秒数或证明采样代表性。"
+    },
+    {
+      "id": "hpca-2026-nugget-f4",
+      "source_id": "hpca-2026-nugget",
+      "figure": "F4",
+      "physical_page": 8,
+      "asset": "assets/hpca-2026-nugget-F4.png",
+      "sha256": "fa70a347a7ead6a468c2f72deccfab0d37b4653e13c4db49a80f10e17edf32e7",
+      "width": 1452,
+      "height": 1044,
+      "crop_box_pdf_points": [
+        53,
+        52,
+        295,
+        226
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-A3明确使用NPB Class D与1、4、8、16线程，所有开销统一除以原程序单线程执行时间；这不同于F2的Class A（4线程）及F3的Class C。上排1/4、下排8/16，虚线分隔线程档，纵轴均以相同尺度展示。ft与mg随线程数增加明显上升，而bt、cg、lu、sp低且变化不大。可观察分析耗时变化与同步成本线索，不能推断目标硬件执行变慢，也不能把F4值当作相对每档线程原程序的倍率。"
+    },
+    {
+      "id": "hpca-2026-nugget-f5",
+      "source_id": "hpca-2026-nugget",
+      "figure": "F5",
+      "physical_page": 9,
+      "asset": "assets/hpca-2026-nugget-F5.png",
+      "sha256": "eeca395dfbf7e5c2d1e5ed895996b0e7d18ff16eb315c13103af48b99a668f70",
+      "width": 3114,
+      "height": 1410,
+      "crop_box_pdf_points": [
+        46,
+        50,
+        565,
+        285
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-B1–2：对真实机器直接运行生成的nuggets（不使用模拟），以完整执行的runtime为预测参照；Random选50个样本等权，K-means以50为目标上限，实际簇数可少于50、按簇大小加权。纵轴有符号百分比，图中±15%截断，极大正值保留数字（is-0 x86的Random为2157）；此值不是15%，也不是实际硬件变慢2157%。不同机器、负载的优劣并不一致；正负平均会相互抵消，若关注精度宜另报绝对误差与分布。原图正文未明确给出误差符号公式，不能把符号强行换成特定过/低估定义。"
     }
   ],
   "sources": {
@@ -4635,8 +4673,8 @@
       "url": "https://arxiv.org/pdf/2509.02873v2",
       "bytes": 1399418,
       "sha256": "ac3ed6aa346049d82d7f2c0738bf46aa21c91662884697fa301521c138dbcd24",
-      "license_evidence": "Exact https://arxiv.org/abs/2509.02873v2 explicitly links CC BY 4.0; first page, F2/F3, captions and §IV-A inspected; no separate third-party attribution or restriction on these plots. F1 graphic contains icons; source-only pending separate rights evidence.",
-      "modifications": "Whole F2/F3 individually cropped at 432 dpi; chart labels, bars, values and both panels retained; main captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact https://arxiv.org/abs/2509.02873v2 explicitly links CC BY 4.0; first page, F2/F3/F4/F5, captions and §IV-A/B inspected; no separate third-party attribution or restriction on these plots. F1 graphic contains icons; source-only pending separate rights evidence.",
+      "modifications": "Whole F2/F3/F4/F5 individually cropped at 432 dpi; chart labels, bars, values and both panels retained; main captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

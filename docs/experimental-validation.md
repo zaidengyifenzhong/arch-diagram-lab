@@ -471,3 +471,23 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 **数据 → 画法：** 两种预算分面，每个种子或独立运行保留一项最终统计并标明取最大值的过程；连接线用于类别对照，不是收敛曲线；避免把纵轴缩放当作稳定性差异。 对读 [硬件与工具流程 F4/F6](design-specialized.md#chiplet-gym-hardware-tool-boundary)。
 
 </details>
+
+
+<a id="nugget-f5"></a>
+## 原图卡：预测误差跨过零且少数极大时，如何保留读图意义？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Nugget F5：不同工作负载Arm/x86、K-means与Random(50)的有符号预测误差柱。](../experimental/assets/hpca-2026-nugget-F5.png)](../experimental/assets/hpca-2026-nugget-F5.png)
+
+**F5，物理 p9，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f5) · [原文](https://arxiv.org/pdf/2509.02873v2#page=9)。
+
+**先看图：** 下排is-0的2157能否被15%的轴上限替代？负值能否与正值直接平均来证明准确？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-B1–2：对真实机器直接运行生成的nuggets（不使用模拟），以完整执行的runtime为预测参照；Random选50个样本等权，K-means以50为目标上限，实际簇数可少于50、按簇大小加权。纵轴有符号百分比，图中±15%截断，极大正值保留数字（is-0 x86的Random为2157）；此值不是15%，也不是实际硬件变慢2157%。不同机器、负载的优劣并不一致；正负平均会相互抵消，若关注精度宜另报绝对误差与分布。原图正文未明确给出误差符号公式，不能把符号强行换成特定过/低估定义。
+
+**数据 → 画法：** 有符号偏差用以零为中心的发散柱，以文字或另窗保留轴外真实值；配对同一负载与机器，标注采样数量、参考与真实运行范围。 对读 [F2/F3区间分析开销](experimental-cost-continued.md#nugget-f2)。
+
+</details>

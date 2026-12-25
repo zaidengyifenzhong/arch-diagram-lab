@@ -140,3 +140,23 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 固定工作量强扩展用带实际规模的横轴、对数坐标和同应用分面；区分速率、每瓦/每美元比值与整次计数，另给单位。 对读 [DCRA F1/F2/F3/F12](design-organization.md#dcra-hierarchical-torus-package) · [F9能耗构成](experimental-components.md#dcra-f9)。
 
 </details>
+
+
+<a id="nugget-f4"></a>
+## 原图卡：线程数改变时，归一化耗时的参照也改变了吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Nugget F4：NPB七程序按1、4、8、16线程分组的区间分析slowdown。](../experimental/assets/hpca-2026-nugget-F4.png)](../experimental/assets/hpca-2026-nugget-F4.png)
+
+**F4，物理 p8，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f4) · [原文](https://arxiv.org/pdf/2509.02873v2#page=8)。
+
+**先看图：** 4线程ft比1线程更高，能直接说相对各自产生了多少开销吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-A3明确使用NPB Class D与1、4、8、16线程，所有开销统一除以原程序单线程执行时间；这不同于F2的Class A（4线程）及F3的Class C。上排1/4、下排8/16，虚线分隔线程档，纵轴均以相同尺度展示。ft与mg随线程数增加明显上升，而bt、cg、lu、sp低且变化不大。可观察分析耗时变化与同步成本线索，不能推断目标硬件执行变慢，也不能把F4值当作相对每档线程原程序的倍率。
+
+**数据 → 画法：** 参数扫描分组以共用参照时间为前提；把线程数、输入与基线写清，保留非单调和小变化的负载。 对读 [F2/F3区间分析开销](experimental-cost-continued.md#nugget-f2)。
+
+</details>
