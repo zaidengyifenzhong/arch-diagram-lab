@@ -446,3 +446,22 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 同类后端比较保持单位、基线和图例，使低于1或等值的反例可见；缺少特定后端操作支持时标不适用，不编造0值。 与[DCC硬件抽象及调度](design-execution.md#dcc-draft-trace)和[前端、IR、后端指令](design-organization.md#dcc-front-ir-backend)对读。
 
 </details>
+
+<a id="dcc-f10"></a>
+## 原图卡：批次和输出维度对编译器增量收益的影响
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DCC F10：HBM-PIM与AttAcc分别以默认后端为参照，输出维度与Batch Size 1/2/4/8。](../experimental/assets/isca-2026-dcc-F10.png)](../experimental/assets/isca-2026-dcc-F10.png)
+
+**F10，物理 p11，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dcc-f10) · [原文](https://arxiv.org/pdf/2511.15503v5#page=11)。
+
+**先看图：** F8的红线1×代表GPU；F10的同样红线代表什么？增大batch是否必然提高DCC倍率？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1：GEMV注意力层head count=32、input size=128，改变output dimension与batch。F10纵轴Speedup over Baseline，每一面板基线是对应PIM默认实现而非GPU，回答DCC在同一后端上的增量优化。输出维度512时HBM-PIM的1.39→2.36随batch增加，但1024时1.39→1.70→1.68并非严格单调；4096也接近1.3而非同等收益。红线与单位形式相同不代表F8/F9的分母可以沿用。结果为模拟评价。
+
+**数据 → 画法：** 当从对外系统比较转入局部编译增益，写出新基线名而非只写Baseline；按输出维度分组并用同样色阶标batch，保留非单调情况。 对读[DCC调度与目标硬件](design-execution.md#dcc-draft-trace)及[F8/F9内核GPU-relative基线](experimental-sensitivity-continued.md#dcc-f8)。
+
+</details>

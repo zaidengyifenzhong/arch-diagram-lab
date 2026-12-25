@@ -238,6 +238,9 @@
 | 针对同一内核的计算和数据重排时间分解 | 比较端到端时间时用同一组基线下的堆叠柱呈现代价转移，柱顶若标speedup，图注明确其倒数关系；不同输入大小不可把归一化柱还原为绝对耗时。 | [DCC F2](experimental-components-continued.md#dcc-f2) |
 | AttAcc内核性能：相对于GPU的加速和DCC额外收益 | 两个归一化方案配共同1×线，分组写出尺寸/批次与后端；区分相对GPU的总收益和编译器在同一PIM后端的增量收益。 | [DCC F8](experimental-sensitivity-continued.md#dcc-f8) |
 | 不同PIM后端的适用内核与图内反例 | 同类后端比较保持单位、基线和图例，使低于1或等值的反例可见；缺少特定后端操作支持时标不适用，不编造0值。 | [DCC F9](experimental-sensitivity-continued.md#dcc-f9) |
+| 批次和输出维度对编译器增量收益的影响 | 当从对外系统比较转入局部编译增益，写出新基线名而非只写Baseline；按输出维度分组并用同样色阶标batch，保留非单调情况。 | [DCC F10](experimental-sensitivity-continued.md#dcc-f10) |
+| 端到端推理的阶段分解：编译与卸载范围同时改变 | 端到端机制变化可用按阶段堆叠的绝对或共同基线时间，各方案在同一组共享分母；方案名称应写出卸载范围，别混淆局部增益和系统级变化。 | [DCC F11](experimental-components-continued.md#dcc-f11) |
+| 扩大多GPU系统与数值精度后的时间组成 | 不同规模、精度或系统组应使用清楚标注的独立基线；新增阶段用明确新图例，不仅用新颜色；若关心绝对跨精度时间，另提供秒数或共同参照。 | [DCC F12](experimental-components-continued.md#dcc-f12) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

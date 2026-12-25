@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **243 张实验原图（50 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **246 张实验原图（50 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -98,6 +98,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **批次和输出维度对编译器增量收益的影响**<br>[<img src="../experimental/assets/isca-2026-dcc-F10.png" alt="DCC F10：HBM-PIM与AttAcc分别以默认后端为参照，输出维度与Batch Size 1/2/4/8。" width="260">](../experimental/assets/isca-2026-dcc-F10.png)<br>[读法](experimental-sensitivity-continued.md#dcc-f10) · [署名](../experimental/README.md#dcc-f10) | 当从对外系统比较转入局部编译增益，写出新基线名而非只写Baseline；按输出维度分组并用同样色阶标batch，保留非单调情况。 |
 | **不同PIM后端的适用内核与图内反例**<br>[<img src="../experimental/assets/isca-2026-dcc-F9.png" alt="DCC F9：HBM-PIM和HBM-PIM+DCC的GEMV、RED、VA、RELU四面板，GPU-relative speedup。" width="260">](../experimental/assets/isca-2026-dcc-F9.png)<br>[读法](experimental-sensitivity-continued.md#dcc-f9) · [署名](../experimental/README.md#dcc-f9) | 同类后端比较保持单位、基线和图例，使低于1或等值的反例可见；缺少特定后端操作支持时标不适用，不编造0值。 |
 | **AttAcc内核性能：相对于GPU的加速和DCC额外收益**<br>[<img src="../experimental/assets/isca-2026-dcc-F8.png" alt="DCC F8：ATTN、GEMV、RED三个面板，AttAcc和AttAcc+DCC相对GPU，红线1×。" width="260">](../experimental/assets/isca-2026-dcc-F8.png)<br>[读法](experimental-sensitivity-continued.md#dcc-f8) · [署名](../experimental/README.md#dcc-f8) | 两个归一化方案配共同1×线，分组写出尺寸/批次与后端；区分相对GPU的总收益和编译器在同一PIM后端的增量收益。 |
 | **CPU与GPU执行时间交叉：对数轴上的规模阈值**<br>[<img src="../experimental/assets/ipdps2026-vla-quantum-F14.png" alt="VLA Quantum F14：五种量子线路的GPU CUDA和CPU SVE对数runtime(s)曲线。" width="260">](../experimental/assets/ipdps2026-vla-quantum-F14.png)<br>[读法](experimental-sensitivity-continued.md#vla-quantum-f14) · [署名](../experimental/README.md#vla-quantum-f14) | 找谁在不同规模下更快，用同单位成对线和每个工作负载的独立分面；跨度大用对数时间轴，交叉点须限定负载及环境；容量边界若非实测点用正文单列。 |

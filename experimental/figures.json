@@ -4618,6 +4618,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5及§5.1：AttAcc支持专门attention所需的softmax，HBM-PIM通用SIMD单元可运行VA、RELU；评估的不同内核集合源于后端能力，不应把无图项目当作零性能。F9沿用GPU-relative speedup，红线为1。RED 1024各批次DCC仍为0.84，虽改善默认0.36但未超GPU；RED 2048多组超过1。图中部分相同（如VA/RELU若干4096组）表示该配置收益有限，不能推断所有输入都提升。各面板有各自纵轴范围，Harmean汇总仍是相对GPU，不是DCC相对HBM-PIM的归一化。作者基于模拟而非两款芯片与GPU实测。"
+    },
+    {
+      "id": "isca-2026-dcc-f10",
+      "source_id": "isca-2026-dcc",
+      "figure": "F10",
+      "physical_page": 11,
+      "asset": "assets/isca-2026-dcc-F10.png",
+      "sha256": "cd6019089c9095497979ae615cdb77a62ca5566b8d65a5f5eef1819fd1baeed6",
+      "width": 1512,
+      "height": 558,
+      "crop_box_pdf_points": [
+        314,
+        560,
+        566,
+        653
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1：GEMV注意力层head count=32、input size=128，改变output dimension与batch。F10纵轴Speedup over Baseline，每一面板基线是对应PIM默认实现而非GPU，回答DCC在同一后端上的增量优化。输出维度512时HBM-PIM的1.39→2.36随batch增加，但1024时1.39→1.70→1.68并非严格单调；4096也接近1.3而非同等收益。红线与单位形式相同不代表F8/F9的分母可以沿用。结果为模拟评价。"
+    },
+    {
+      "id": "isca-2026-dcc-f11",
+      "source_id": "isca-2026-dcc",
+      "figure": "F11",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-dcc-F11.png",
+      "sha256": "bf47913d0be44aa1745e950e2d1935c78e33a40274028c8af0d71d834c85f691",
+      "width": 3132,
+      "height": 840,
+      "crop_box_pdf_points": [
+        46,
+        48,
+        568,
+        188
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2：每个模型、batch、输入/输出长度组GPU总执行时间为1；堆叠按attention、QKV generation、projection、feed-forward、other组成，柱顶是speedup over GPU。AttAccBase只卸载attention，AttAccFull还在PIM侧执行部分feed-forward，其最大部分仍在GPU；使用DCC后QKV generation与projection也被允许在PIM执行。因此与GPU或Base/Full对照时变化的不仅编译器，还有可卸载的阶段及系统组织，不能把总倍数全归因于一个kernel优化。正文明确针对新tensor size在线生成tiling draft的时间纳入该评价；此图不是请求尾延迟、不是一次kernel计时。"
+    },
+    {
+      "id": "isca-2026-dcc-f12",
+      "source_id": "isca-2026-dcc",
+      "figure": "F12",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-dcc-F12.png",
+      "sha256": "79948d33bfc81c878d3b8a703f90b87d0ca4812eb5e901daa72c1e912f6545e1",
+      "width": 1500,
+      "height": 774,
+      "crop_box_pdf_points": [
+        314,
+        317,
+        564,
+        446
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3：MT-NLG-310B，128输入、2048输出token，8 A100 GPU的DGX-class模拟系统，每GPU配5个PIM device。FP16和FP8各batch的GPU基线归一化为1；不能跨组从归一化柱高推出FP8/FP16绝对时间比。与F11相比图例新增Communication（紫色），而模型、硬件及输入规模都变化，不能将差异单独归因于通信或精度。FP16 batch16的AttAccFull+DCC标2.94×，FP8同batch标2.74×，均相对于对应GPU；大batch64较低，不能推广小batch倍数。图没有给出芯片实测，也没有模型质量或精度误差验证。"
     }
   ],
   "sources": {
@@ -5627,8 +5684,8 @@
       "url": "https://arxiv.org/pdf/2511.15503v5",
       "bytes": 2158248,
       "sha256": "5682c7c0c805b3145b15eb5b55a1db81d491211b7fc0155cc919462c657ad349",
-      "license_evidence": "Exact PDF SHA-256 matches earlier CC BY 4.0 version record (arXiv HTML v5); F2, F8 and F9, captions, §2 and §5 inspected; no separate third-party attribution or license exception.",
-      "modifications": "Whole F2/F8/F9 cropped from exact PDF at 432 dpi; all labels, legends, and panel boundaries retained, main captions excluded; no redraw.",
+      "license_evidence": "Exact PDF SHA-256 matches earlier CC BY 4.0 version record (arXiv HTML v5); F2, F8 and F9, captions, §2 and §5 inspected; no separate third-party attribution or license exception. F10/F11/F12, captions and §5.1–5.3 visually checked from identical v5 PDF; no separate third-party credit or restriction.",
+      "modifications": "Whole F2/F8/F9 cropped from exact PDF at 432 dpi; all labels, legends, and panel boundaries retained, main captions excluded; no redraw. Complete F10/F11/F12 cropped from exact PDF at 432 dpi, preserving legends, labels, axes and panels.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

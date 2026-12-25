@@ -210,3 +210,41 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 比较端到端时间时用同一组基线下的堆叠柱呈现代价转移，柱顶若标speedup，图注明确其倒数关系；不同输入大小不可把归一化柱还原为绝对耗时。 与[DCC硬件抽象及调度](design-execution.md#dcc-draft-trace)和[前端、IR、后端指令](design-organization.md#dcc-front-ir-backend)对读。
 
 </details>
+
+<a id="dcc-f11"></a>
+## 原图卡：端到端推理的阶段分解：编译与卸载范围同时改变
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DCC F11：GPT3-13B、LLaMA2-33B按batch及输入/输出长度分面，GPU、AttAccBase/Full与DCC变体五种归一化堆叠。](../experimental/assets/isca-2026-dcc-F11.png)](../experimental/assets/isca-2026-dcc-F11.png)
+
+**F11，物理 p12，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dcc-f11) · [原文](https://arxiv.org/pdf/2511.15503v5#page=12)。
+
+**先看图：** GPU相对于AttAccFull+DCC的大幅速度差，是否只代表同一PIM硬件上换编译器的收益？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2：每个模型、batch、输入/输出长度组GPU总执行时间为1；堆叠按attention、QKV generation、projection、feed-forward、other组成，柱顶是speedup over GPU。AttAccBase只卸载attention，AttAccFull还在PIM侧执行部分feed-forward，其最大部分仍在GPU；使用DCC后QKV generation与projection也被允许在PIM执行。因此与GPU或Base/Full对照时变化的不仅编译器，还有可卸载的阶段及系统组织，不能把总倍数全归因于一个kernel优化。正文明确针对新tensor size在线生成tiling draft的时间纳入该评价；此图不是请求尾延迟、不是一次kernel计时。
+
+**数据 → 画法：** 端到端机制变化可用按阶段堆叠的绝对或共同基线时间，各方案在同一组共享分母；方案名称应写出卸载范围，别混淆局部增益和系统级变化。 对读[DCC调度与目标硬件](design-execution.md#dcc-draft-trace)及[F8/F9内核GPU-relative基线](experimental-sensitivity-continued.md#dcc-f8)。
+
+</details>
+
+<a id="dcc-f12"></a>
+## 原图卡：扩大多GPU系统与数值精度后的时间组成
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DCC F12：MT-NLG-310B，FP16/FP8，batch 16/32/64，含Communication阶段。](../experimental/assets/isca-2026-dcc-F12.png)](../experimental/assets/isca-2026-dcc-F12.png)
+
+**F12，物理 p12，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dcc-f12) · [原文](https://arxiv.org/pdf/2511.15503v5#page=12)。
+
+**先看图：** FP8一组的归一化柱比FP16的高，能据此判断FP8绝对运行更慢吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3：MT-NLG-310B，128输入、2048输出token，8 A100 GPU的DGX-class模拟系统，每GPU配5个PIM device。FP16和FP8各batch的GPU基线归一化为1；不能跨组从归一化柱高推出FP8/FP16绝对时间比。与F11相比图例新增Communication（紫色），而模型、硬件及输入规模都变化，不能将差异单独归因于通信或精度。FP16 batch16的AttAccFull+DCC标2.94×，FP8同batch标2.74×，均相对于对应GPU；大batch64较低，不能推广小batch倍数。图没有给出芯片实测，也没有模型质量或精度误差验证。
+
+**数据 → 画法：** 不同规模、精度或系统组应使用清楚标注的独立基线；新增阶段用明确新图例，不仅用新颜色；若关心绝对跨精度时间，另提供秒数或共同参照。 对读[DCC调度与目标硬件](design-execution.md#dcc-draft-trace)及[F8/F9内核GPU-relative基线](experimental-sensitivity-continued.md#dcc-f8)。
+
+</details>
