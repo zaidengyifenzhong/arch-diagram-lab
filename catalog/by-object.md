@@ -49,7 +49,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [模拟器与仿真平台](#experimental-object-模拟器与仿真平台) | 0／0 | 8／39 | Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints · [F5](../docs/experimental-validation.md#looppoint-f5) |
 | [RTL验证、生成与修复工具](#experimental-object-rtl验证、生成与修复工具) | 0／0 | 1／5 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-components.md#vcxlgen-f13) |
 | [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 0／0 | 4／20 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-cost.md#redon-f11) |
-| [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 0／0 | 2／17 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-components.md#crest-f14) |
+| [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 1／4 | 2／17 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-components.md#crest-f14) |
 | [文件、存储与缓存软件](#experimental-object-文件、存储与缓存软件) | 0／0 | 3／28 | A Logically Disaggregated Cache for Replicated Storage Systems · [F10](../docs/experimental-sensitivity.md#ldc-f10) |
 | [程序与网络分析、测试、追踪工具](#experimental-object-程序与网络分析、测试、追踪工具) | 1／10 | 0／0 | Nugget: Portable Program Snippets · [F2](../docs/experimental-cost-continued.md#nugget-f2) |
 | [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／4 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-components.md#fused3s-f7) |
@@ -296,6 +296,12 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | FARLock: Asymmetric RDMA Locking Made Fair<br>`osdi2026-farlock` | 非对称RDMA分布式锁 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-farlock) |
 
 <a id="experimental-object-分布式协议与协调构件"></a>
+
+### 固定样本实验原图（独立轨道，不改变覆盖口径）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **Bodega: Serving Linearizable Reads Locally from Anywhere at Anytime via Roster Leases**<br>唯一 ID：`osdi2026-bodega`<br>arXiv:2509.07158v1, 32-page preprint PDF; not asserted identical to publisher edition | [F9](../docs/experimental-sensitivity-continued.md#bodega-f9) · [F10](../docs/experimental-time.md#bodega-f10) · [F11](../docs/experimental-sensitivity-continued.md#bodega-f11) · [F12](../docs/experimental-sensitivity-continued.md#bodega-f12) | [F2](../gallery/papers/osdi2026-bodega.md#f2) · [F3](../gallery/papers/osdi2026-bodega.md#f3) |
 
 ### 样本外实验原图（不计入固定样本统计）
 

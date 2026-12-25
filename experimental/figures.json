@@ -4048,6 +4048,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计吞吐MB/s，每段各队列对，单QP为10738MB/s，八QP每段约1420.6–1422.24MB/s，总量约11.37GB/s，说明这个实验设置下共享带宽近似均分。不是单QP提速、延迟公平性、租户隔离保证，也不证明任意负载下都一样。正文说明多个QP可进入同一或不同用户应用模块，图并未分别测量这两种路由。"
+    },
+    {
+      "id": "osdi2026-bodega-f9",
+      "source_id": "osdi2026-bodega",
+      "figure": "F9",
+      "physical_page": 10,
+      "asset": "assets/osdi2026-bodega-F9.png",
+      "sha256": "01a9cbbf904e0cc11893a9e5a47b9ab1653915018bf7273d8c47251c83127271",
+      "width": 3060,
+      "height": 744,
+      "crop_box_pdf_points": [
+        52,
+        67,
+        562,
+        191
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2：WAN设置50个客户端，过滤到一个特定key，每个站点均贡献20%样本，CDF因此是跨站点混合分布；80%近端读取不能推出每个单站点都有80%近端读。前三列分别10%、1%、0%写的读分布；第四列写延迟跨不同负载相近，作者独立呈现，不能按四列当成同一种负载。横轴均ms，但各列范围不同。10%写时两种Quorum Leases退化到leader lease水平，Bodega仍有非本地SC客户端的20%例外。CDF纵轴是累计比例、不是吞吐或误差条；尾部不同不等于正确性差异。"
+    },
+    {
+      "id": "osdi2026-bodega-f10",
+      "source_id": "osdi2026-bodega",
+      "figure": "F10",
+      "physical_page": 10,
+      "asset": "assets/osdi2026-bodega-F10.png",
+      "sha256": "72b342305081e8132d603b8f262731ebe1dfe31c17c8761a0eeea9e0339d8214",
+      "width": 1332,
+      "height": 420,
+      "crop_box_pdf_points": [
+        53,
+        215,
+        275,
+        285
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注明确x轴是各读完成时刻。§6.2使用WAN read-only类似设置，开环客户端对一个key以400 req/s发送读，约15秒后某客户端发一次写，监测三个非leader responder的平均读延迟。红色虚线为写到达，图上横坐标不是客户端自启动以来的原始时间，也不是请求触发时刻。两种Quorum Leases退化到约40ms，passive持续较短；Bodega在特定设置下缩短到约25ms的受干扰时间并本地保留读直至可以释放。示例不能推广成任意网络中的固定25ms。"
+    },
+    {
+      "id": "osdi2026-bodega-f11",
+      "source_id": "osdi2026-bodega",
+      "figure": "F11",
+      "physical_page": 10,
+      "asset": "assets/osdi2026-bodega-F11.png",
+      "sha256": "4cba7990e627ef73fc59507d9753201e3348914c7dc5d1f811a5cec8d22b4c74",
+      "width": 996,
+      "height": 420,
+      "crop_box_pdf_points": [
+        280,
+        215,
+        446,
+        285
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2固定WAN环境与128B值，写比例从1%到50%，纵轴是aggregate throughput（千请求/s），横轴对数尺度。PQR（+ Ldr Ls）较平，Bodega及两种Quorum Leases随写干扰增强下降，但多数观测点Bodega仍领先。曲线反映该混合负载下总体吞吐，不是单独读吞吐、网络带宽或协议正确性；不外推0%写、100%写或任意跨数据中心网络。"
+    },
+    {
+      "id": "osdi2026-bodega-f12",
+      "source_id": "osdi2026-bodega",
+      "figure": "F12",
+      "physical_page": 10,
+      "asset": "assets/osdi2026-bodega-F12.png",
+      "sha256": "7850a6703273c895e0352b18beaa66cabf802c1838f39bf19cecd5fd9ec51627",
+      "width": 660,
+      "height": 420,
+      "crop_box_pdf_points": [
+        450,
+        215,
+        560,
+        285
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2固定写比例5%，改变value size，横轴标32/128/512/2K/8K且为对数尺度，纵轴为千请求/s。小value时影响不明显，大value因写变慢与较大读响应传输导致请求率下降。F11固定128B而扫描写比例，是独立实验；F12不自带重复图例，沿用[同页F11方法编码](experimental-sensitivity-continued.md#bodega-f11)，不能换指标或把两条曲线合成单一因果关系。请求数每秒不是字节数每秒。"
     }
   ],
   "sources": {
@@ -4948,6 +5024,23 @@
       "sha256": "acbe84c7e24432b659b89eac0c74c958c3da3aa93137a9ac7139bce9726384a7",
       "license_evidence": "Exact https://arxiv.org/abs/2507.20412v1 explicitly links CC BY 4.0; F4/F5/F6, captions and §§6–6.3 inspected; no separate third-party attribution or restriction identified in these plots. F1 separately held as source link.",
       "modifications": "Whole F4/F5/F6 individually cropped at 432 dpi with axes, labels, panels and values retained; main captions excluded; no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "osdi2026-bodega": {
+      "title": "Bodega: Serving Linearizable Reads Locally from Anywhere at Anytime via Roster Leases",
+      "authors": [
+        "Guanzhou Hu",
+        "Andrea C. Arpaci-Dusseau",
+        "Remzi H. Arpaci-Dusseau"
+      ],
+      "version": "arXiv:2509.07158v1, 32-page preprint PDF; not asserted identical to publisher edition",
+      "doi": "10.48550/arXiv.2509.07158",
+      "url": "https://arxiv.org/pdf/2509.07158v1",
+      "bytes": 2556101,
+      "sha256": "f37de434b77272787681312202f7a3dc9c9c9005ad84d43086da7d57282709fe",
+      "license_evidence": "Exact https://arxiv.org/abs/2509.07158v1 explicitly links CC BY 4.0; F9–F12, captions and §6.2 inspected; no separate third-party attribution or restriction identified in these plots.",
+      "modifications": "Whole F9/F10/F11/F12 individually cropped at 432 dpi; F12 refers to neighboring F11 legend as in original; axes, labels and panels retained, captions excluded, no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

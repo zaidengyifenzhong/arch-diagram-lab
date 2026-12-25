@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 44 篇、213 张实验原图：其中固定样本论文 3 篇／15 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 45 篇、217 张实验原图：其中固定样本论文 4 篇／19 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十五份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -2781,3 +2781,55 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F6图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F6以432 dpi裁切栅格化，保留面板、坐标、图例、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bodega-f9"></a>
+## Bodega F9：读请求CDF怎样展示写干扰和站点混合造成的阶梯？
+
+[原文物理 p10](https://arxiv.org/pdf/2509.07158v1#page=10) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#bodega-f9)
+
+![Bodega F9：WAN环境同一key，三种写比例下的读延迟CDF及独立写延迟CDF。](assets/osdi2026-bodega-F9.png)
+
+署名：Guanzhou Hu、Andrea C. Arpaci-Dusseau、Remzi H. Arpaci-Dusseau。*Bodega: Serving Linearizable Reads Locally from Anywhere at Anytime via Roster Leases*。[arXiv DOI 10.48550/arXiv.2509.07158](https://doi.org/10.48550/arXiv.2509.07158)。固定样本论文独立实验轨；32页 [arXiv:2509.07158v1](https://arxiv.org/abs/2509.07158v1) PDF，不混用正式会议版图号及许可。源文件 2,556,101 字节，SHA-256 `f37de434b77272787681312202f7a3dc9c9c9005ad84d43086da7d57282709fe`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F9以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bodega-f10"></a>
+## Bodega F10：干扰事件后的时间序列：为什么横轴不是请求发起时刻？
+
+[原文物理 p10](https://arxiv.org/pdf/2509.07158v1#page=10) · [读图与统计边界](../docs/experimental-time.md#bodega-f10)
+
+![Bodega F10：一次写干扰的读延迟时序，三种协议及写到达参考线。](assets/osdi2026-bodega-F10.png)
+
+署名：Guanzhou Hu、Andrea C. Arpaci-Dusseau、Remzi H. Arpaci-Dusseau。*Bodega: Serving Linearizable Reads Locally from Anywhere at Anytime via Roster Leases*。[arXiv DOI 10.48550/arXiv.2509.07158](https://doi.org/10.48550/arXiv.2509.07158)。固定样本论文独立实验轨；32页 [arXiv:2509.07158v1](https://arxiv.org/abs/2509.07158v1) PDF，不混用正式会议版图号及许可。源文件 2,556,101 字节，SHA-256 `f37de434b77272787681312202f7a3dc9c9c9005ad84d43086da7d57282709fe`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F10以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bodega-f11"></a>
+## Bodega F11：写比例扫描如何显出本地读收益在什么条件下消失？
+
+[原文物理 p10](https://arxiv.org/pdf/2509.07158v1#page=10) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#bodega-f11)
+
+![Bodega F11：四种协议总吞吐随写比例1%–50%的变化。](assets/osdi2026-bodega-F11.png)
+
+署名：Guanzhou Hu、Andrea C. Arpaci-Dusseau、Remzi H. Arpaci-Dusseau。*Bodega: Serving Linearizable Reads Locally from Anywhere at Anytime via Roster Leases*。[arXiv DOI 10.48550/arXiv.2509.07158](https://doi.org/10.48550/arXiv.2509.07158)。固定样本论文独立实验轨；32页 [arXiv:2509.07158v1](https://arxiv.org/abs/2509.07158v1) PDF，不混用正式会议版图号及许可。源文件 2,556,101 字节，SHA-256 `f37de434b77272787681312202f7a3dc9c9c9005ad84d43086da7d57282709fe`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F11以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bodega-f12"></a>
+## Bodega F12：改变每请求数据量，能否把吞吐变化归因于写比例？
+
+[原文物理 p10](https://arxiv.org/pdf/2509.07158v1#page=10) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#bodega-f12)
+
+![Bodega F12：四种协议总请求率随value size的变化，图例与相邻F11共用。](assets/osdi2026-bodega-F12.png)
+
+署名：Guanzhou Hu、Andrea C. Arpaci-Dusseau、Remzi H. Arpaci-Dusseau。*Bodega: Serving Linearizable Reads Locally from Anywhere at Anytime via Roster Leases*。[arXiv DOI 10.48550/arXiv.2509.07158](https://doi.org/10.48550/arXiv.2509.07158)。固定样本论文独立实验轨；32页 [arXiv:2509.07158v1](https://arxiv.org/abs/2509.07158v1) PDF，不混用正式会议版图号及许可。源文件 2,556,101 字节，SHA-256 `f37de434b77272787681312202f7a3dc9c9c9005ad84d43086da7d57282709fe`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F12图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F12以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

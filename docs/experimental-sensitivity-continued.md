@@ -199,3 +199,60 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 输入尺度跨数量级时可用2的幂横轴；同一对端编码跨图一致，操作与单位分面；均值与分位数误差条需说明重复次数、异常例外和测量负载。 对读 [F2/F3硬件收发流水线与配套模块](design-organization.md#balboa-rx-tx-state)。
 
 </details>
+
+<a id="bodega-f9"></a>
+## 原图卡：读请求CDF怎样展示写干扰和站点混合造成的阶梯？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Bodega F9：WAN环境同一key，三种写比例下的读延迟CDF及独立写延迟CDF。](../experimental/assets/osdi2026-bodega-F9.png)](../experimental/assets/osdi2026-bodega-F9.png)
+
+**F9，物理 p10，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f9) · [原文](https://arxiv.org/pdf/2509.07158v1#page=10)。
+
+**先看图：** 蓝色曲线在约0.8处出现平台，能否说这些点来自一个站点内部的延迟分布？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2：WAN设置50个客户端，过滤到一个特定key，每个站点均贡献20%样本，CDF因此是跨站点混合分布；80%近端读取不能推出每个单站点都有80%近端读。前三列分别10%、1%、0%写的读分布；第四列写延迟跨不同负载相近，作者独立呈现，不能按四列当成同一种负载。横轴均ms，但各列范围不同。10%写时两种Quorum Leases退化到leader lease水平，Bodega仍有非本地SC客户端的20%例外。CDF纵轴是累计比例、不是吞吐或误差条；尾部不同不等于正确性差异。
+
+**数据 → 画法：** 对相同延迟统计量按干扰条件分面，方法样式保持一致；注明CDF抽样范围与权重、读写分离、横轴范围和尾部。 对读 [F2/F3租约与分类机制](design-organization.md#bodega-lease-classification)。
+
+</details>
+
+<a id="bodega-f11"></a>
+## 原图卡：写比例扫描如何显出本地读收益在什么条件下消失？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Bodega F11：四种协议总吞吐随写比例1%–50%的变化。](../experimental/assets/osdi2026-bodega-F11.png)](../experimental/assets/osdi2026-bodega-F11.png)
+
+**F11，物理 p10，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f11) · [原文](https://arxiv.org/pdf/2509.07158v1#page=10)。
+
+**先看图：** 若PQR曲线近水平，而Bodega明显下降，能否得出PQR在所有写比例上都更好？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2固定WAN环境与128B值，写比例从1%到50%，纵轴是aggregate throughput（千请求/s），横轴对数尺度。PQR（+ Ldr Ls）较平，Bodega及两种Quorum Leases随写干扰增强下降，但多数观测点Bodega仍领先。曲线反映该混合负载下总体吞吐，不是单独读吞吐、网络带宽或协议正确性；不外推0%写、100%写或任意跨数据中心网络。
+
+**数据 → 画法：** 以对数自变量的多方案曲线比较干扰参数，固定其他关键设置；同时保留基线与退化条件，不把变化斜率等同绝对排名。 对读 [F2/F3租约与分类机制](design-organization.md#bodega-lease-classification)。
+
+</details>
+
+<a id="bodega-f12"></a>
+## 原图卡：改变每请求数据量，能否把吞吐变化归因于写比例？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Bodega F12：四种协议总请求率随value size的变化，图例与相邻F11共用。](../experimental/assets/osdi2026-bodega-F12.png)](../experimental/assets/osdi2026-bodega-F12.png)
+
+**F12，物理 p10，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f12) · [原文](https://arxiv.org/pdf/2509.07158v1#page=10)。
+
+**先看图：** F12的蓝线在大value处下降，是否能把它与F11拼成一条写比例曲线？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2固定写比例5%，改变value size，横轴标32/128/512/2K/8K且为对数尺度，纵轴为千请求/s。小value时影响不明显，大value因写变慢与较大读响应传输导致请求率下降。F11固定128B而扫描写比例，是独立实验；F12不自带重复图例，沿用[同页F11方法编码](experimental-sensitivity-continued.md#bodega-f11)，不能换指标或把两条曲线合成单一因果关系。请求数每秒不是字节数每秒。
+
+**数据 → 画法：** 多个敏感性图分别控制变量，标清固定条件、坐标与共用图例；保留原图的共享图例关系而不自行补画。 对读 [F2/F3租约与分类机制](design-organization.md#bodega-lease-classification)。
+
+</details>

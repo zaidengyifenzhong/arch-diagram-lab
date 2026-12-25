@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **213 张实验原图（44 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **217 张实验原图（45 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **干扰事件后的时间序列：为什么横轴不是请求发起时刻？**<br>[<img src="../experimental/assets/osdi2026-bodega-F10.png" alt="Bodega F10：一次写干扰的读延迟时序，三种协议及写到达参考线。" width="260">](../experimental/assets/osdi2026-bodega-F10.png)<br>[读法](experimental-time.md#bodega-f10) · [署名](../experimental/README.md#bodega-f10) | 以事件标线加按完成时刻绘制的延迟序列展示干扰和恢复，明确观测端点、采样范围、均值口径；不能用完成轴反推请求发起。 |
 | **扩大搜索上界后，如何比较训练曲线并避免纵轴错觉？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F10.png" alt="Chiplet-Gym F10：128芯粒数上限下十次SA与PPO独立搜索及末段局部图。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F10.png)<br>[读法](experimental-time.md#chiplet-gym-f10) · [署名](../experimental/README.md#chiplet-gym-f10) | 跨场景比较必须检查全局纵轴与局部窗范围；同一目标的多个运行点可另作最大值分布或表格，避免把不同轴尺度的波动说成稳定性提升。 |
 | **十次独立搜索的收敛轨迹怎样同时展示？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F9.png" alt="Chiplet-Gym F9：64芯粒数上限下十次SA与PPO搜索曲线及各自末段放大图。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F9.png)<br>[读法](experimental-time.md#chiplet-gym-f9) · [署名](../experimental/README.md#chiplet-gym-f9) | 多随机种子曲线保留所有独立运行、局部放大末期区别；为不同算法分别注明步数和运行预算，最终最大值另以重复运行统计图呈现。 |
 | **两种搜索算法的超参数，如何比较收敛而不混淆步数？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F8.png" alt="Chiplet-Gym F8：PPO entropy coefficient 0和0.1的每回合奖励、SA初始温度100和200的目标值。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F8.png)<br>[读法](experimental-time.md#chiplet-gym-f8) · [署名](../experimental/README.md#chiplet-gym-f8) | 分面展示各算法内同一指标的参数对照；明确横轴 timesteps 与 iterations 的不同含义，放大收敛后波动；若要跨算法比较效率，另报告相同预算与运行时间。 |
@@ -92,6 +93,9 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **改变每请求数据量，能否把吞吐变化归因于写比例？**<br>[<img src="../experimental/assets/osdi2026-bodega-F12.png" alt="Bodega F12：四种协议总请求率随value size的变化，图例与相邻F11共用。" width="260">](../experimental/assets/osdi2026-bodega-F12.png)<br>[读法](experimental-sensitivity-continued.md#bodega-f12) · [署名](../experimental/README.md#bodega-f12) | 多个敏感性图分别控制变量，标清固定条件、坐标与共用图例；保留原图的共享图例关系而不自行补画。 |
+| **写比例扫描如何显出本地读收益在什么条件下消失？**<br>[<img src="../experimental/assets/osdi2026-bodega-F11.png" alt="Bodega F11：四种协议总吞吐随写比例1%–50%的变化。" width="260">](../experimental/assets/osdi2026-bodega-F11.png)<br>[读法](experimental-sensitivity-continued.md#bodega-f11) · [署名](../experimental/README.md#bodega-f11) | 以对数自变量的多方案曲线比较干扰参数，固定其他关键设置；同时保留基线与退化条件，不把变化斜率等同绝对排名。 |
+| **读请求CDF怎样展示写干扰和站点混合造成的阶梯？**<br>[<img src="../experimental/assets/osdi2026-bodega-F9.png" alt="Bodega F9：WAN环境同一key，三种写比例下的读延迟CDF及独立写延迟CDF。" width="260">](../experimental/assets/osdi2026-bodega-F9.png)<br>[读法](experimental-sensitivity-continued.md#bodega-f9) · [署名](../experimental/README.md#bodega-f9) | 对相同延迟统计量按干扰条件分面，方法样式保持一致；注明CDF抽样范围与权重、读写分离、横轴范围和尾部。 |
 | **RDMA消息尺度扫描如何区分吞吐率与单次延迟？**<br>[<img src="../experimental/assets/osdi2026-balboa-F4.png" alt="BALBOA F4：READ和WRITE分行，吞吐曲线和延迟分组柱分列，三种端点组合。" width="260">](../experimental/assets/osdi2026-balboa-F4.png)<br>[读法](experimental-sensitivity-continued.md#balboa-f4) · [署名](../experimental/README.md#balboa-f4) | 输入尺度跨数量级时可用2的幂横轴；同一对端编码跨图一致，操作与单位分面；均值与分位数误差条需说明重复次数、异常例外和测量负载。 |
 | **PU总数不变，合并Tile为什么仍可能损失能效？**<br>[<img src="../experimental/assets/arxiv-2023-dcra-F6.png" alt="DCRA F6：三种PU/Tile粒度，WK/R22六应用的吞吐与能效分组柱。" width="260">](../experimental/assets/arxiv-2023-dcra-F6.png)<br>[读法](experimental-sensitivity-continued.md#dcra-f6) · [署名](../experimental/README.md#dcra-f6) | 离散硬件组织方案用共用图例的分面柱状图，同时标注不变量及随配置变化的资源；用吞吐与每瓦吞吐两排揭示取舍，避免仅展示加速比。 |
 | **线程数改变时，归一化耗时的参照也改变了吗？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F4.png" alt="Nugget F4：NPB七程序按1、4、8、16线程分组的区间分析slowdown。" width="260">](../experimental/assets/hpca-2026-nugget-F4.png)<br>[读法](experimental-sensitivity-continued.md#nugget-f4) · [署名](../experimental/README.md#nugget-f4) | 参数扫描分组以共用参照时间为前提；把线程数、输入与基线写清，保留非单调和小变化的负载。 |

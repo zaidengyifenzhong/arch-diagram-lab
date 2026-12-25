@@ -343,3 +343,22 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 跨场景比较必须检查全局纵轴与局部窗范围；同一目标的多个运行点可另作最大值分布或表格，避免把不同轴尺度的波动说成稳定性提升。 对读 [F11 多种子最高值](experimental-validation.md#chiplet-gym-f11) · [F12 方案多指标](experimental-components.md#chiplet-gym-f12)。
 
 </details>
+
+<a id="bodega-f10"></a>
+## 原图卡：干扰事件后的时间序列：为什么横轴不是请求发起时刻？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Bodega F10：一次写干扰的读延迟时序，三种协议及写到达参考线。](../experimental/assets/osdi2026-bodega-F10.png)](../experimental/assets/osdi2026-bodega-F10.png)
+
+**F10，物理 p10，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f10) · [原文](https://arxiv.org/pdf/2509.07158v1#page=10)。
+
+**先看图：** 红虚线表示写到达，蓝色读延迟点出现在右侧；是否能据此断言蓝色请求是在写到达之后才发出的？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注明确x轴是各读完成时刻。§6.2使用WAN read-only类似设置，开环客户端对一个key以400 req/s发送读，约15秒后某客户端发一次写，监测三个非leader responder的平均读延迟。红色虚线为写到达，图上横坐标不是客户端自启动以来的原始时间，也不是请求触发时刻。两种Quorum Leases退化到约40ms，passive持续较短；Bodega在特定设置下缩短到约25ms的受干扰时间并本地保留读直至可以释放。示例不能推广成任意网络中的固定25ms。
+
+**数据 → 画法：** 以事件标线加按完成时刻绘制的延迟序列展示干扰和恢复，明确观测端点、采样范围、均值口径；不能用完成轴反推请求发起。 对读 [F2/F3租约与分类机制](design-organization.md#bodega-lease-classification)。
+
+</details>

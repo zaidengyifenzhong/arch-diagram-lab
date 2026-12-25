@@ -208,6 +208,10 @@
 | RDMA消息尺度扫描如何区分吞吐率与单次延迟？ | 输入尺度跨数量级时可用2的幂横轴；同一对端编码跨图一致，操作与单位分面；均值与分位数误差条需说明重复次数、异常例外和测量负载。 | [BALBOA F4](experimental-sensitivity-continued.md#balboa-f4) |
 | 流水线阶段耗时图怎样验证架构而不混淆端到端指标？ | 按真实硬件构件或流水线阶段分组，用相同时间量纲比较两种输入；明确计时端点、模块重叠和系统边界。 | [BALBOA F5](experimental-components-continued.md#balboa-f5) |
 | 多个队列对共享链路，如何同图呈现总吞吐与分配公平？ | 同时看总量和参与者分配时用横向绝对量堆叠条，标注每段数值、总量刻度和参与者数；不以100%归一化丢失总吞吐。 | [BALBOA F6](experimental-components-continued.md#balboa-f6) |
+| 读请求CDF怎样展示写干扰和站点混合造成的阶梯？ | 对相同延迟统计量按干扰条件分面，方法样式保持一致；注明CDF抽样范围与权重、读写分离、横轴范围和尾部。 | [Bodega F9](experimental-sensitivity-continued.md#bodega-f9) |
+| 干扰事件后的时间序列：为什么横轴不是请求发起时刻？ | 以事件标线加按完成时刻绘制的延迟序列展示干扰和恢复，明确观测端点、采样范围、均值口径；不能用完成轴反推请求发起。 | [Bodega F10](experimental-time.md#bodega-f10) |
+| 写比例扫描如何显出本地读收益在什么条件下消失？ | 以对数自变量的多方案曲线比较干扰参数，固定其他关键设置；同时保留基线与退化条件，不把变化斜率等同绝对排名。 | [Bodega F11](experimental-sensitivity-continued.md#bodega-f11) |
+| 改变每请求数据量，能否把吞吐变化归因于写比例？ | 多个敏感性图分别控制变量，标清固定条件、坐标与共用图例；保留原图的共享图例关系而不自行补画。 | [Bodega F12](experimental-sensitivity-continued.md#bodega-f12) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

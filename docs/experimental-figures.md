@@ -2,15 +2,15 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **213 张实验原图（44 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **217 张实验原图（45 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2024-chiplet-gym-F10.png" alt="Chiplet-Gym F10：128芯粒数上限下十次SA与PPO独立搜索及末段局部图。" width="240">](experimental-browse.md#browse-time) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/osdi2026-bodega-F10.png" alt="Bodega F10：一次写干扰的读延迟时序，三种协议及写到达参考线。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/hpca-2026-nugget-F11.png" alt="Nugget F11：六个程序片段中默认gem5、修改后的gem5与实机的内存指令计数对比。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/osdi2026-balboa-F4.png" alt="BALBOA F4：READ和WRITE分行，吞吐曲线和延迟分组柱分列，三种端点组合。" width="240">](experimental-browse.md#browse-sensitivity) |
+| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/osdi2026-bodega-F12.png" alt="Bodega F12：四种协议总请求率随value size的变化，图例与相邻F11共用。" width="240">](experimental-browse.md#browse-sensitivity) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/osdi2026-balboa-F6.png" alt="BALBOA F6：在1、2、4、8个QP下，每个QP的吞吐段及累计绝对MB/s。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/osdi2026-vtc-F9.png" alt="VTC F9：五种模型组件、两种GPU与两种batch组合的绝对毫秒和相对VTC延迟。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
@@ -19,12 +19,12 @@
 - [缩略图：时间、验证、参数](experimental-browse.md)。
 - [缩略图：分解、成本](experimental-browse-analysis.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
-- [时间序列](experimental-time.md)：17 张完整原图。
+- [时间序列](experimental-time.md)：18 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：32 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
-- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：10 张完整原图。
+- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：13 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：3 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：3 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
@@ -170,6 +170,9 @@
 
 <a id="chiplet-gym-f10"></a>
 [chiplet-gym-f10](experimental-time.md#chiplet-gym-f10)
+
+<a id="bodega-f10"></a>
+[bodega-f10](experimental-time.md#bodega-f10)
 
 <a id="looppoint-f5"></a>
 [looppoint-f5](experimental-validation.md#looppoint-f5)
@@ -1004,6 +1007,15 @@
 
 <a id="balboa-f4"></a>
 [balboa-f4](experimental-sensitivity-continued.md#balboa-f4)
+
+<a id="bodega-f9"></a>
+[bodega-f9](experimental-sensitivity-continued.md#bodega-f9)
+
+<a id="bodega-f11"></a>
+[bodega-f11](experimental-sensitivity-continued.md#bodega-f11)
+
+<a id="bodega-f12"></a>
+[bodega-f12](experimental-sensitivity-continued.md#bodega-f12)
 
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)
