@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 48 篇、230 张实验原图：其中固定样本论文 7 篇／32 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 48 篇、233 张实验原图：其中固定样本论文 7 篇／35 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -3002,3 +3002,42 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F6图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F6以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="vla-quantum-f7"></a>
+## VLA-Quantum F7：Grace上两种实现的指令组成
+
+[原文物理 p8](https://arxiv.org/pdf/2602.09604v3#page=8) · [读图与统计边界](../docs/experimental-components-continued.md#vla-quantum-f7)
+
+![VLA Quantum F7：五个负载的SVE intrinsics与Auto-vec，100%堆叠Other、ASIMD、SVE。](assets/ipdps2026-vla-quantum-F7.png)
+
+署名：Ruimin Shi、Gabin Schieffer、Pei-Hung Lin、Maya Gokhale、Andreas Herten、Ivy Peng。*High-performance Vector-length Agnostic Quantum Circuit Simulations on ARM Processors*。[arXiv DOI 10.48550/arXiv.2602.09604](https://doi.org/10.48550/arXiv.2602.09604)。固定样本论文独立实验轨；14页 [arXiv:2602.09604v3](https://arxiv.org/abs/2602.09604v3) PDF，不混用正式会议版图号及许可。源文件 3,469,808 字节，SHA-256 `7847557e313b7ad7873ccab6d9f2f3e0d7544317bfb476bff32e31e9c85b264e`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F7图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F7以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="vla-quantum-f8"></a>
+## VLA-Quantum F8：A64FX上的指令组成与计数事件差异
+
+[原文物理 p8](https://arxiv.org/pdf/2602.09604v3#page=8) · [读图与统计边界](../docs/experimental-components-continued.md#vla-quantum-f8)
+
+![VLA Quantum F8：A64FX两种实现的100%指令类别堆叠柱。](assets/ipdps2026-vla-quantum-F8.png)
+
+署名：Ruimin Shi、Gabin Schieffer、Pei-Hung Lin、Maya Gokhale、Andreas Herten、Ivy Peng。*High-performance Vector-length Agnostic Quantum Circuit Simulations on ARM Processors*。[arXiv DOI 10.48550/arXiv.2602.09604](https://doi.org/10.48550/arXiv.2602.09604)。固定样本论文独立实验轨；14页 [arXiv:2602.09604v3](https://arxiv.org/abs/2602.09604v3) PDF，不混用正式会议版图号及许可。源文件 3,469,808 字节，SHA-256 `7847557e313b7ad7873ccab6d9f2f3e0d7544317bfb476bff32e31e9c85b264e`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="vla-quantum-f9"></a>
+## VLA-Quantum F9：A64FX的SVE内部指令类别
+
+[原文物理 p8](https://arxiv.org/pdf/2602.09604v3#page=8) · [读图与统计边界](../docs/experimental-components-continued.md#vla-quantum-f9)
+
+![VLA Quantum F9：五种线路的SVE memory access/FMA/other FP/control四类百分比。](assets/ipdps2026-vla-quantum-F9.png)
+
+署名：Ruimin Shi、Gabin Schieffer、Pei-Hung Lin、Maya Gokhale、Andreas Herten、Ivy Peng。*High-performance Vector-length Agnostic Quantum Circuit Simulations on ARM Processors*。[arXiv DOI 10.48550/arXiv.2602.09604](https://doi.org/10.48550/arXiv.2602.09604)。固定样本论文独立实验轨；14页 [arXiv:2602.09604v3](https://arxiv.org/abs/2602.09604v3) PDF，不混用正式会议版图号及许可。源文件 3,469,808 字节，SHA-256 `7847557e313b7ad7873ccab6d9f2f3e0d7544317bfb476bff32e31e9c85b264e`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F9以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

@@ -115,3 +115,60 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 把总图与同一数据集上互斥类别的筛选视图用明确边界连起来；强制配置与过滤结果分区标明，保留对象编码和机器条件。 对读 [F1通信软件层级](design-execution.md#uctrace-layer-paths)及[F2记录/归因](design-execution.md#uctrace-recording-flow)。
 
 </details>
+
+<a id="vla-quantum-f7"></a>
+## 原图卡：Grace上两种实现的指令组成
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![VLA Quantum F7：五个负载的SVE intrinsics与Auto-vec，100%堆叠Other、ASIMD、SVE。](../experimental/assets/ipdps2026-vla-quantum-F7.png)](../experimental/assets/ipdps2026-vla-quantum-F7.png)
+
+**F7，物理 p8，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f7) · [原文](https://arxiv.org/pdf/2602.09604v3#page=8)。
+
+**先看图：** SVE intrinsics的绿色占60%左右，是否代表总执行时间的60%用在SVE？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII.A：以Grace函数级PMU计数的指令混合构成百分比，使用INST_SPEC、ASE_INST_SPEC、SVE_INST_SPEC，归一化分母是该实现的总指令计数，不是执行周期、运行时间或实际浮点操作数量。两种实现的柱都归一化到100%，但总计数可以不同。作者报告向量指令占比大致20%→60%；绿色只代表SVE，橙色为ASIMD，不能将跨版本的比例相减解释为绝对执行指令减少。
+
+**数据 → 画法：** 当问题是组成而不是总量，用100%堆叠柱，保留实现标签和类别；注明计数事件与归一化分母，必要时另画总指令数或时间。 对读[F6总运行时间](experimental-sensitivity-continued.md#vla-quantum-f6)及[状态向量与宿主寄存器布局](design-execution.md#vector-register-mapping)。
+
+</details>
+
+<a id="vla-quantum-f8"></a>
+## 原图卡：A64FX上的指令组成与计数事件差异
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![VLA Quantum F8：A64FX两种实现的100%指令类别堆叠柱。](../experimental/assets/ipdps2026-vla-quantum-F8.png)](../experimental/assets/ipdps2026-vla-quantum-F8.png)
+
+**F8，物理 p8，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f8) · [原文](https://arxiv.org/pdf/2602.09604v3#page=8)。
+
+**先看图：** F7/F8都用绿、蓝、橙，能否直接据绿色百分比判断两个CPU谁执行了更多SVE指令？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII.A：A64FX使用SVE_INST_RETIRED、SIMD_INST_RETIRED、INST_RETIRED，与Grace的SPEC事件不同；即使配色相同也不等同统计口径或总指令数量。作者描述向量占比从接近零升至约40%，不是执行时间减少40%。未展示Graviton的同类图，因为AWS实例权限使作者无法取得硬件计数器；缺失不是0。
+
+**数据 → 画法：** 多个设备复用类别顺序和配色有助对照，但面板须标明PMU支持差异；设备缺少计数器用明确缺失说明，而不是零值柱。 对读[F6总运行时间](experimental-sensitivity-continued.md#vla-quantum-f6)及[状态向量与宿主寄存器布局](design-execution.md#vector-register-mapping)。
+
+</details>
+
+<a id="vla-quantum-f9"></a>
+## 原图卡：A64FX的SVE内部指令类别
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![VLA Quantum F9：五种线路的SVE memory access/FMA/other FP/control四类百分比。](../experimental/assets/ipdps2026-vla-quantum-F9.png)](../experimental/assets/ipdps2026-vla-quantum-F9.png)
+
+**F9，物理 p8，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f9) · [原文](https://arxiv.org/pdf/2602.09604v3#page=8)。
+
+**先看图：** 这里的橙色约50%与F8绿色约40%分母相同吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII.A：F9专门剖析A64FX的SVE指令，事件为ASE_SVE_LD_SPEC、ASE_SVE_ST_SPEC、FP_SPEC、FP_FMA_SPEC。分母为SVE指令内部的统计集合，而F8按全部已退休指令归一化；计数口径也不同，不宜直接相加或从图面精确相乘推回全部指令比例。作者称内存访问占50%以上，浮点占40%–45%，其中FMA占浮点指令86.8%–93.7%。FMA这一比例又是浮点内部的子集分母，不能读为全部SVE的90%。内存访问指令数量占比不等价于内存带宽占比或stall周期。
+
+**数据 → 画法：** 分层组成最好分图，并在标题与图例写明母集合；类别颜色变化不要默认为上一图的同一类别，若要合并须先验证事件与分母。 对读[F6总运行时间](experimental-sensitivity-continued.md#vla-quantum-f6)及[状态向量与宿主寄存器布局](design-execution.md#vector-register-mapping)。
+
+</details>

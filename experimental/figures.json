@@ -4371,6 +4371,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VII：15面板按线路与宿主组织，Grace 32–36、Graviton 29–33、A64FX 27–31 qubits，容量上限不同。左轴runtime/ms为auto-vec与Qsim-SVE的实测时间；橙线右轴perf. gain是同一宿主同一工作负载的基线时间/优化时间，并非跨机器加速。各机全部核心；Grace除GHZ用4 gate fusion，其余平台与GHZ用3。面板左轴范围相差很大；qubit数增加一位状态向量长度加倍，绝对时间趋势与这一规模相关。平台内倍率有差异，Graviton的向量位宽为Grace两倍但其收益并不更高；不能隔离位宽作为唯一原因，也不能把F2非向量化基线套用到F6。"
+    },
+    {
+      "id": "ipdps2026-vla-quantum-f7",
+      "source_id": "ipdps2026-vla-quantum",
+      "figure": "F7",
+      "physical_page": 8,
+      "asset": "assets/ipdps2026-vla-quantum-F7.png",
+      "sha256": "ad47ffd740d0736b4be215269f4895f36eb7f0826ad21f62fd578fe983ea438e",
+      "width": 936,
+      "height": 618,
+      "crop_box_pdf_points": [
+        48,
+        321,
+        204,
+        424
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII.A：以Grace函数级PMU计数的指令混合构成百分比，使用INST_SPEC、ASE_INST_SPEC、SVE_INST_SPEC，归一化分母是该实现的总指令计数，不是执行周期、运行时间或实际浮点操作数量。两种实现的柱都归一化到100%，但总计数可以不同。作者报告向量指令占比大致20%→60%；绿色只代表SVE，橙色为ASIMD，不能将跨版本的比例相减解释为绝对执行指令减少。"
+    },
+    {
+      "id": "ipdps2026-vla-quantum-f8",
+      "source_id": "ipdps2026-vla-quantum",
+      "figure": "F8",
+      "physical_page": 8,
+      "asset": "assets/ipdps2026-vla-quantum-F8.png",
+      "sha256": "a1cb8b4fc9b0f00636e629a808240f37fb8f72103db3f7a01f5111a0e1940473",
+      "width": 1026,
+      "height": 618,
+      "crop_box_pdf_points": [
+        209,
+        321,
+        380,
+        424
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII.A：A64FX使用SVE_INST_RETIRED、SIMD_INST_RETIRED、INST_RETIRED，与Grace的SPEC事件不同；即使配色相同也不等同统计口径或总指令数量。作者描述向量占比从接近零升至约40%，不是执行时间减少40%。未展示Graviton的同类图，因为AWS实例权限使作者无法取得硬件计数器；缺失不是0。"
+    },
+    {
+      "id": "ipdps2026-vla-quantum-f9",
+      "source_id": "ipdps2026-vla-quantum",
+      "figure": "F9",
+      "physical_page": 8,
+      "asset": "assets/ipdps2026-vla-quantum-F9.png",
+      "sha256": "a1dd23faa769b1b5fabc007c37e88e7411a5823957c23987de3626c9b9eddc5c",
+      "width": 1068,
+      "height": 594,
+      "crop_box_pdf_points": [
+        386,
+        325,
+        564,
+        424
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII.A：F9专门剖析A64FX的SVE指令，事件为ASE_SVE_LD_SPEC、ASE_SVE_ST_SPEC、FP_SPEC、FP_FMA_SPEC。分母为SVE指令内部的统计集合，而F8按全部已退休指令归一化；计数口径也不同，不宜直接相加或从图面精确相乘推回全部指令比例。作者称内存访问占50%以上，浮点占40%–45%，其中FMA占浮点指令86.8%–93.7%。FMA这一比例又是浮点内部的子集分母，不能读为全部SVE的90%。内存访问指令数量占比不等价于内存带宽占比或stall周期。"
     }
   ],
   "sources": {
@@ -5343,8 +5400,8 @@
       "url": "https://arxiv.org/pdf/2602.09604v3",
       "bytes": 3469808,
       "sha256": "7847557e313b7ad7873ccab6d9f2f3e0d7544317bfb476bff32e31e9c85b264e",
-      "license_evidence": "Exact arXiv v3 PDF SHA-256 matches prior nonexperimental license-evidence record; version page CC BY 4.0. F2 and F6 diagrams, captions and §§III/VII inspected, no separate attribution or restrictions.",
-      "modifications": "Whole original F2 and F6 cropped at 432 dpi; all panels, labels, axes and legends retained, main captions excluded. No redraw.",
+      "license_evidence": "Exact arXiv v3 PDF SHA-256 matches prior nonexperimental license-evidence record; version page CC BY 4.0. F2 and F6 diagrams, captions and §§III/VII inspected, no separate attribution or restrictions. Also inspected F7–F9 and §VII.A, no separate third-party attribution or exception.",
+      "modifications": "Whole original F2 and F6 cropped at 432 dpi; all panels, labels, axes and legends retained, main captions excluded. No redraw. F7–F9 each cropped individually from exact p8, 432 dpi; retained full panels, legends and axes.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

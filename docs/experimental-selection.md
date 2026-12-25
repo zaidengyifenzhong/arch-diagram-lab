@@ -225,6 +225,9 @@
 | 节点规模与计算任务放置变化时，怎样展示多视角的通信集中？ | 规模与任务放置用二维分面，总览隐藏细节时明确图例和过滤内容，用相同标注放大NIC关键路径；单独注明不能控制的变量与日志统计。 | [ucTrace F8](experimental-sensitivity-continued.md#uctrace-f8) |
 | 自动向量化是否真的改善执行时间？ | 组内按同一负载画绝对秒数的成对柱，面板标题写处理器与编译器，别把编译配置数等同硬件数。若要突出接近1的比值，可单列归一化图而不是改变绝对时间比例。 | [VLA-Quantum F2](experimental-cost-continued.md#vla-quantum-f2) |
 | 不同宿主与qubit规模的运行时间和组内加速比 | 同一平台与同一规模的成对时间柱配组内倍率线，分面标清不同横轴范围及独立纵轴单位；跨平台系统比较要控制问题规模、核心/融合参数，保留绝对时间而不仅画speedup。 | [VLA-Quantum F6](experimental-sensitivity-continued.md#vla-quantum-f6) |
+| Grace上两种实现的指令组成 | 当问题是组成而不是总量，用100%堆叠柱，保留实现标签和类别；注明计数事件与归一化分母，必要时另画总指令数或时间。 | [VLA-Quantum F7](experimental-components-continued.md#vla-quantum-f7) |
+| A64FX上的指令组成与计数事件差异 | 多个设备复用类别顺序和配色有助对照，但面板须标明PMU支持差异；设备缺少计数器用明确缺失说明，而不是零值柱。 | [VLA-Quantum F8](experimental-components-continued.md#vla-quantum-f8) |
+| A64FX的SVE内部指令类别 | 分层组成最好分图，并在标题与图例写明母集合；类别颜色变化不要默认为上一图的同一类别，若要合并须先验证事件与分母。 | [VLA-Quantum F9](experimental-components-continued.md#vla-quantum-f9) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |
