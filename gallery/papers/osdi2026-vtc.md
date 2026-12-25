@@ -4,7 +4,7 @@
 
 研究对象：虚拟张量DNN编译器。精确PDF 17页、856,004字节，SHA-256 `b12230ae4598d0e12036c521982740705f215db7fcdde1f748b70705a539c526`。PDF实际编号F6/F7/F8（物理p8/p8/p9），与先前HTML F7/F8/F9编号不同；不混用。新增F11/F12（物理p13）应用案例；F9/F10进入独立实验轨。PDF不随库发布。
 
-[固定PDF](https://arxiv.org/pdf/2604.09558v2) · [版本及 CC BY 4.0 声明](https://arxiv.org/abs/2604.09558v2) · [图6](#f6) · [图7](#f7) · [图8](#f8) · [图11](#f11) · [图12](#f12)
+[固定PDF](https://arxiv.org/pdf/2604.09558v2) · [版本及 CC BY 4.0 声明](https://arxiv.org/abs/2604.09558v2) · [图3](#f3) · [图5](#f5) · [图6](#f6) · [图7](#f7) · [图8](#f8) · [图11](#f11) · [图12](#f12)
 
 ## F6
 
@@ -75,3 +75,31 @@
 署名：Muyan Hu, Ahan Gupta, Jiachen Yuan, Vima Gupta, Taeksang Kim, Xin Xu, Janardhan Kulkarni, Ofer Dekel, Vikram Adve, Charith Mendis. VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination. arXiv:2604.09558v2, 17-page author preprint PDF. DOI: https://doi.org/10.48550/arXiv.2604.09558. Source: https://arxiv.org/pdf/2604.09558v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 12 cropped from exact arXiv v2 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[317, 307, 558, 517]` PDF点；432 dpi；1446×1260；PNG SHA-256 `9b3de253b2e896137edc640801ffa0fd8dd211e54485d57226654df3b2273c72`。
+
+## F3
+
+**非实验图 · QKV投影的虚拟张量映射与物理存储**
+
+![VTC F3：MatMul调用、索引条件与Q/K/V三个物理存储区。](../assets/osdi2026-vtc-F3-87ed00244a6f114e.png)
+
+[原文物理 p5](https://arxiv.org/pdf/2604.09558v2#page=5) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-organization.md#vtc-layout-mapping)
+
+§3.1、§4.1：MatMul的输出c[i,j]是逻辑上的QKV投影结果。按j的取值，映射表选择Q、K Cache、V Cache的物理指针与索引；Q的hidden dimension为4096，K和V各1024。只需改变该MatMul的写回阶段，store_v按映射写入相应位置；不意味着没有全局内存写入，也不是三个独立计算kernel。颜色区分目标存储，彩线不是物理互连。
+
+署名：Muyan Hu, Ahan Gupta, Jiachen Yuan, Vima Gupta, Taeksang Kim, Xin Xu, Janardhan Kulkarni, Ofer Dekel, Vikram Adve, Charith Mendis. VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination. arXiv:2604.09558v2, 17-page author preprint PDF. DOI: https://doi.org/10.48550/arXiv.2604.09558. Source: https://arxiv.org/pdf/2604.09558v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from exact arXiv v2 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[322, 71, 558, 346]` PDF点；432 dpi；1416×1650；PNG SHA-256 `87ed00244a6f114e014cbef58601577f531cee1bf65865a7de114bf37a58d7e1`。
+
+## F5
+
+**非实验图 · 行优先矩阵不同切分轴的存储连续性**
+
+![VTC F5：水平与垂直Split、行优先存储中两种颜色连续或交替。](../assets/osdi2026-vtc-F5-286ac73dd28f5163.png)
+
+[原文物理 p7](https://arxiv.org/pdf/2604.09558v2#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-organization.md#vtc-layout-mapping)
+
+§4.3–4.4：固定二维矩阵行优先布局，沿第一轴分割的两个输出在存储中连续；另一轴切分形成交替的连续小片段。把输出映射到输入时，第一种属于Type I；后一种属于Type II，若单段足够大才可能保持良好局部连续性。这里无地址刻度、实际字节数或带宽测量，不能从彩块长度推断性能或具体设备参数。
+
+署名：Muyan Hu, Ahan Gupta, Jiachen Yuan, Vima Gupta, Taeksang Kim, Xin Xu, Janardhan Kulkarni, Ofer Dekel, Vikram Adve, Charith Mendis. VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination. arXiv:2604.09558v2, 17-page author preprint PDF. DOI: https://doi.org/10.48550/arXiv.2604.09558. Source: https://arxiv.org/pdf/2604.09558v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from exact arXiv v2 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[352, 68, 527, 191]` PDF点；432 dpi；1050×738；PNG SHA-256 `286ac73dd28f5163e2562f7850b25f940f3c3dbd83aa618aefbd4bd62d187117`。

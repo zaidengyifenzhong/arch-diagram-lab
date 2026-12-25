@@ -732,3 +732,42 @@ F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一
 </details>
 
 [返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)
+
+<a id="vtc-layout-mapping"></a>
+## 98. VTC：从逻辑张量索引读到物理存储位置
+
+先读[编译器概览F4（原文p6，链接）](https://arxiv.org/pdf/2604.09558v2#page=6)，区分编译期中间表示与生成可执行程序。F3用QKV的具体索引说明虚拟张量语义，F5用独立矩阵例说明局部连续性；接着看[候选与合法策略](#vtc-candidate-points-to)和[实际生成kernel](#vtc-realized-kernels)，再对照[F10延迟分解](experimental-components-continued.md#vtc-f10)。
+
+### F3 · QKV投影的虚拟张量映射与物理存储
+
+[![VTC F3：MatMul调用、索引条件与Q/K/V三个物理存储区。](../gallery/assets/osdi2026-vtc-F3-87ed00244a6f114e.png)](../gallery/papers/osdi2026-vtc.md#f3)
+
+*固定样本原图 · arXiv:2604.09558v2 PDF，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/osdi2026-vtc.md#f3) · [原文页](https://arxiv.org/pdf/2604.09558v2#page=5)*
+
+**先看图：** 同一个输出c，为什么三条彩色线分别落到三个位置？
+
+<details><summary>答案与可复用画法</summary>
+
+§3.1、§4.1：MatMul的输出c[i,j]是逻辑上的QKV投影结果。按j的取值，映射表选择Q、K Cache、V Cache的物理指针与索引；Q的hidden dimension为4096，K和V各1024。只需改变该MatMul的写回阶段，store_v按映射写入相应位置；不意味着没有全局内存写入，也不是三个独立计算kernel。颜色区分目标存储，彩线不是物理互连。
+
+**画法：** 上层调用、居中条件表、底部物理存储分层；颜色对应每条条件和目标区，同名指针贯穿；若省去独立搬运算子，仍保留实际写回位置。
+
+</details>
+
+### F5 · 行优先矩阵不同切分轴的存储连续性
+
+[![VTC F5：水平与垂直Split、行优先存储中两种颜色连续或交替。](../gallery/assets/osdi2026-vtc-F5-286ac73dd28f5163.png)](../gallery/papers/osdi2026-vtc.md#f5)
+
+*固定样本原图 · arXiv:2604.09558v2 PDF，物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/osdi2026-vtc.md#f5) · [原文页](https://arxiv.org/pdf/2604.09558v2#page=7)*
+
+**先看图：** 同样把矩阵分成1和2，为什么右边有的连续、有的交替？
+
+<details><summary>答案与可复用画法</summary>
+
+§4.3–4.4：固定二维矩阵行优先布局，沿第一轴分割的两个输出在存储中连续；另一轴切分形成交替的连续小片段。把输出映射到输入时，第一种属于Type I；后一种属于Type II，若单段足够大才可能保持良好局部连续性。这里无地址刻度、实际字节数或带宽测量，不能从彩块长度推断性能或具体设备参数。
+
+**画法：** 两种方案共用输入布局、颜色和右侧线性地址抽象，仅改变切分轴；虚线显示逻辑切线及连续段，明确逻辑矩阵邻接与物理地址邻接并非总一致。
+
+</details>
+
+[返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)
