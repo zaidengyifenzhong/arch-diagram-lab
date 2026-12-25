@@ -56,7 +56,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [EDA工具与电路设计表示](#experimental-object-eda工具与电路设计表示) | 0／0 | 4／15 | HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization · [F5](../docs/experimental-cost.md#hypas-f5) |
 | [机器学习训练与推理系统](#experimental-object-机器学习训练与推理系统) | 0／0 | 7／12 | DeepServe: Serverless Large Language Model Serving at Scale · [F6](../docs/experimental-sensitivity.md#deepserve-f6) |
 | [光学模型训练与逆设计系统](#experimental-object-光学模型训练与逆设计系统) | 0／0 | 1／6 | Model-free front-to-end training of a large high performance laser neural network · [F32](../docs/experimental-time.md#laser-onn-f32) |
-| [互连、网络接口与数据通路](#experimental-object-互连、网络接口与数据通路) | 0／0 | 4／26 | SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication · [F15](../docs/experimental-cost.md#sdr-rdma-f15) |
+| [互连、网络接口与数据通路](#experimental-object-互连、网络接口与数据通路) | 1／3 | 4／26 | SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication · [F15](../docs/experimental-cost.md#sdr-rdma-f15) |
 | [缓存、地址转换与DRAM系统](#experimental-object-缓存、地址转换与dram系统) | 0／0 | 3／13 | PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory · [F15](../docs/experimental-sensitivity.md#pipm-f15) |
 
 ## 全部固定样本与双轨入口
@@ -501,6 +501,12 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 - **PCM · arXiv v1 · 样本外补充**：[F3](../gallery/papers/arxiv-2026-pcm.md#f3) · [F4](../gallery/papers/arxiv-2026-pcm.md#f4)
 
 <a id="experimental-object-互连、网络接口与数据通路"></a>
+
+### 固定样本实验原图（独立轨道，不改变覆盖口径）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **RoCE BALBOA: Service-enhanced Data Center RDMA for SmartNICs**<br>唯一 ID：`osdi2026-balboa`<br>arXiv:2507.20412v1, 16-page preprint; not asserted identical to publisher edition | [F4](../docs/experimental-sensitivity-continued.md#balboa-f4) · [F5](../docs/experimental-components-continued.md#balboa-f5) · [F6](../docs/experimental-components-continued.md#balboa-f6) | [F2](../gallery/papers/osdi2026-balboa.md#f2) · [F3](../gallery/papers/osdi2026-balboa.md#f3) |
 
 ### 样本外实验原图（不计入固定样本统计）
 

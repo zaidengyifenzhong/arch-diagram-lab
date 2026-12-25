@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 43 篇、210 张实验原图：其中固定样本论文 2 篇／12 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 44 篇、213 张实验原图：其中固定样本论文 3 篇／15 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -2742,3 +2742,42 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10 图内、图注及正文未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整F10以432 dpi裁切栅格化，保留面板、轴、标注、纹理及数字，排除总图注及正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="balboa-f4"></a>
+## BALBOA F4：RDMA消息尺度扫描如何区分吞吐率与单次延迟？
+
+[原文物理 p8](https://arxiv.org/pdf/2507.20412v1#page=8) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#balboa-f4)
+
+![BALBOA F4：READ和WRITE分行，吞吐曲线和延迟分组柱分列，三种端点组合。](assets/osdi2026-balboa-F4.png)
+
+署名：Maximilian Jakob Heer、Benjamin Ramhorst、Yu Zhu、Luhao Liu、Zhiyi Hu、Jonas Dann、Gustavo Alonso。*RoCE BALBOA: Service-enhanced Data Center RDMA for SmartNICs*。[arXiv DOI 10.48550/arXiv.2507.20412](https://doi.org/10.48550/arXiv.2507.20412)。固定100篇条目的独立实验轨；16页 [arXiv:2507.20412v1](https://arxiv.org/abs/2507.20412v1) 预印本，不混用正式会议版图号及许可。源文件 1,216,058 字节，SHA-256 `acbe84c7e24432b659b89eac0c74c958c3da3aa93137a9ac7139bce9726384a7`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F4图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F4以432 dpi裁切栅格化，保留面板、坐标、图例、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="balboa-f5"></a>
+## BALBOA F5：流水线阶段耗时图怎样验证架构而不混淆端到端指标？
+
+[原文物理 p9](https://arxiv.org/pdf/2507.20412v1#page=9) · [读图与统计边界](../docs/experimental-components-continued.md#balboa-f5)
+
+![BALBOA F5：64B与4kB出站WRITE在五种硬件模块的ns分组柱。](assets/osdi2026-balboa-F5.png)
+
+署名：Maximilian Jakob Heer、Benjamin Ramhorst、Yu Zhu、Luhao Liu、Zhiyi Hu、Jonas Dann、Gustavo Alonso。*RoCE BALBOA: Service-enhanced Data Center RDMA for SmartNICs*。[arXiv DOI 10.48550/arXiv.2507.20412](https://doi.org/10.48550/arXiv.2507.20412)。固定100篇条目的独立实验轨；16页 [arXiv:2507.20412v1](https://arxiv.org/abs/2507.20412v1) 预印本，不混用正式会议版图号及许可。源文件 1,216,058 字节，SHA-256 `acbe84c7e24432b659b89eac0c74c958c3da3aa93137a9ac7139bce9726384a7`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F5图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F5以432 dpi裁切栅格化，保留面板、坐标、图例、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="balboa-f6"></a>
+## BALBOA F6：多个队列对共享链路，如何同图呈现总吞吐与分配公平？
+
+[原文物理 p9](https://arxiv.org/pdf/2507.20412v1#page=9) · [读图与统计边界](../docs/experimental-components-continued.md#balboa-f6)
+
+![BALBOA F6：在1、2、4、8个QP下，每个QP的吞吐段及累计绝对MB/s。](assets/osdi2026-balboa-F6.png)
+
+署名：Maximilian Jakob Heer、Benjamin Ramhorst、Yu Zhu、Luhao Liu、Zhiyi Hu、Jonas Dann、Gustavo Alonso。*RoCE BALBOA: Service-enhanced Data Center RDMA for SmartNICs*。[arXiv DOI 10.48550/arXiv.2507.20412](https://doi.org/10.48550/arXiv.2507.20412)。固定100篇条目的独立实验轨；16页 [arXiv:2507.20412v1](https://arxiv.org/abs/2507.20412v1) 预印本，不混用正式会议版图号及许可。源文件 1,216,058 字节，SHA-256 `acbe84c7e24432b659b89eac0c74c958c3da3aa93137a9ac7139bce9726384a7`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F6图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F6以432 dpi裁切栅格化，保留面板、坐标、图例、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

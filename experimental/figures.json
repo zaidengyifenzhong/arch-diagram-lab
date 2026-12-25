@@ -3991,6 +3991,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "不能。F10纵轴为绝对ms，百分比在每根柱内部计算，分母是该方法的总耗时；Gemma batch 16中VTC的计算段绝对高度反而略高于TensorRT的计算段，但并非97/28倍。§7.4只比较A100上的两种实现，十组中七组消除了单独的数据移动算子，仍有计算核内的读写；100%计算不代表零访存或零搬运代价。正文解释计算核可能因非连续访问、Triton与TensorRT核库差异而变慢。对读F9总时间与表2峰值显存（不同指标），区分总体收益和分项退化。"
+    },
+    {
+      "id": "osdi2026-balboa-f4",
+      "source_id": "osdi2026-balboa",
+      "figure": "F4",
+      "physical_page": 8,
+      "asset": "assets/osdi2026-balboa-F4.png",
+      "sha256": "bda94bebe90044eafd6071080f51c6286d7a5395c48bb274062e730f3f9ec3cd",
+      "width": 3048,
+      "height": 1854,
+      "crop_box_pdf_points": [
+        50,
+        69,
+        558,
+        378
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6–6.1：100G交换网络，FPGA、Mellanox NIC及混合端点；MTU设4K。横轴是传输缓冲区字节数（2的幂），不是逐包大小，READ和WRITE横轴终点也不同。吞吐为连续64缓冲区批次，延迟为单缓冲区反复发送并轮询完成，两者测量流程不同。图注为100次重复的均值，误差条P5/P95（Mellanox至Mellanox吞吐例外），不是95%置信区间或P99；约100G是链路级别，图轴为MB/s，不能把二者数值直接相等。WRITE在32kB附近接近平台上限，而中等READ消息的差异明显。"
+    },
+    {
+      "id": "osdi2026-balboa-f5",
+      "source_id": "osdi2026-balboa",
+      "figure": "F5",
+      "physical_page": 9,
+      "asset": "assets/osdi2026-balboa-F5.png",
+      "sha256": "c396914b744601a3048bcc54282cecd015dd64afa29476c9737cd130c7c1bbd9",
+      "width": 1470,
+      "height": 780,
+      "crop_box_pdf_points": [
+        52,
+        70,
+        297,
+        200
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2测量出站RDMA WRITE各数据与控制路径构件的first-byte-in至first-byte-out时间。Host Arbitration Logic在4kB时约420ns、64B约110ns；ICRC约20–25ns，Packet Processing Pipeline约120ns，解释了正文所说网络栈内部主要成本不是ICRC。Stack Arbitration在两组约145ns。F5不是整条跨网络请求完成时间，不能把模块量测直接作为F4的µs，也不宜未经说明将可重叠的模块简单相加。对读机制F2、F3：图上流水线和支撑模块职责是结构，F5才给特定输入的局部计时。"
+    },
+    {
+      "id": "osdi2026-balboa-f6",
+      "source_id": "osdi2026-balboa",
+      "figure": "F6",
+      "physical_page": 9,
+      "asset": "assets/osdi2026-balboa-F6.png",
+      "sha256": "237689db843bf37817f9a15eabd659d61b64169361e6c2ea12611070e46d04bc",
+      "width": 1452,
+      "height": 798,
+      "crop_box_pdf_points": [
+        316,
+        70,
+        558,
+        203
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计吞吐MB/s，每段各队列对，单QP为10738MB/s，八QP每段约1420.6–1422.24MB/s，总量约11.37GB/s，说明这个实验设置下共享带宽近似均分。不是单QP提速、延迟公平性、租户隔离保证，也不证明任意负载下都一样。正文说明多个QP可进入同一或不同用户应用模块，图并未分别测量这两种路由。"
     }
   ],
   "sources": {
@@ -4870,6 +4927,27 @@
       "sha256": "b12230ae4598d0e12036c521982740705f215db7fcdde1f748b70705a539c526",
       "license_evidence": "Exact https://arxiv.org/abs/2604.09558v2 explicitly links CC BY 4.0; F9/F10, captions and §§7.1–7.5 inspected; no separate third-party attribution or restriction identified in these plots.",
       "modifications": "Whole F9 and F10 individually cropped at 432 dpi with axes, labels, patterns and values retained; captions excluded; no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "osdi2026-balboa": {
+      "title": "RoCE BALBOA: Service-enhanced Data Center RDMA for SmartNICs",
+      "authors": [
+        "Maximilian Jakob Heer",
+        "Benjamin Ramhorst",
+        "Yu Zhu",
+        "Luhao Liu",
+        "Zhiyi Hu",
+        "Jonas Dann",
+        "Gustavo Alonso"
+      ],
+      "version": "arXiv:2507.20412v1, 16-page preprint; not asserted identical to publisher edition",
+      "doi": "10.48550/arXiv.2507.20412",
+      "url": "https://arxiv.org/pdf/2507.20412v1",
+      "bytes": 1216058,
+      "sha256": "acbe84c7e24432b659b89eac0c74c958c3da3aa93137a9ac7139bce9726384a7",
+      "license_evidence": "Exact https://arxiv.org/abs/2507.20412v1 explicitly links CC BY 4.0; F4/F5/F6, captions and §§6–6.3 inspected; no separate third-party attribution or restriction identified in these plots. F1 separately held as source link.",
+      "modifications": "Whole F4/F5/F6 individually cropped at 432 dpi with axes, labels, panels and values retained; main captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

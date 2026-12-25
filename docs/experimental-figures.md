@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **210 张实验原图（43 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **213 张实验原图（44 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,8 +10,8 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2024-chiplet-gym-F10.png" alt="Chiplet-Gym F10：128芯粒数上限下十次SA与PPO独立搜索及末段局部图。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/hpca-2026-nugget-F11.png" alt="Nugget F11：六个程序片段中默认gem5、修改后的gem5与实机的内存指令计数对比。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2023-dcra-F6.png" alt="DCRA F6：三种PU/Tile粒度，WK/R22六应用的吞吐与能效分组柱。" width="240">](experimental-browse.md#browse-sensitivity) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/osdi2026-vtc-F10.png" alt="VTC F10：A100五组件、两种batch的计算与数据移动算子毫秒堆叠柱，柱内为各自占比。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/osdi2026-balboa-F4.png" alt="BALBOA F4：READ和WRITE分行，吞吐曲线和延迟分组柱分列，三种端点组合。" width="240">](experimental-browse.md#browse-sensitivity) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/osdi2026-balboa-F6.png" alt="BALBOA F6：在1、2、4、8个QP下，每个QP的吞吐段及累计绝对MB/s。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/osdi2026-vtc-F9.png" alt="VTC F9：五种模型组件、两种GPU与两种batch组合的绝对毫秒和相对VTC延迟。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
@@ -24,9 +24,9 @@
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
-- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：9 张完整原图。
+- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：10 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：3 张完整原图。
-- [分解、消融与内部指标（续）](experimental-components-continued.md)：1 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：3 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -1002,6 +1002,9 @@
 <a id="dcra-f6"></a>
 [dcra-f6](experimental-sensitivity-continued.md#dcra-f6)
 
+<a id="balboa-f4"></a>
+[balboa-f4](experimental-sensitivity-continued.md#balboa-f4)
+
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)
 
@@ -1013,6 +1016,12 @@
 
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)
+
+<a id="balboa-f5"></a>
+[balboa-f5](experimental-components-continued.md#balboa-f5)
+
+<a id="balboa-f6"></a>
+[balboa-f6](experimental-components-continued.md#balboa-f6)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

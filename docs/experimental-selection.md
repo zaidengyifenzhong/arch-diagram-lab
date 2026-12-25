@@ -205,6 +205,9 @@
 | 模拟器与实机计数器对齐时，图例和正文冲突怎么办？ | 同一片段配对三种计数方式用统一单位的分组柱，保留科学计数法及原始样本ID；核对计数器语义、配置与图例，若正文颜色不符明确记录。用内部计数定位误差不能代替运行时或全面模拟验证。 | [Nugget F11](experimental-validation.md#nugget-f11) |
 | 20个子图的截断柱如何表达绝对延迟与相对倍数？ | 同一批方法跨设备、负载、规模比较，优先小多图共用方法编码；绝对单位保留，若截断极值则明确阈值和真实倍数，别跨独立刻度比柱高。 | [VTC F9](experimental-cost-continued.md#vtc-f9) |
 | 绝对时间堆叠柱怎样同时说明构成百分比与总量？ | 当需要展示总量和分项贡献时，用绝对量堆叠柱加每柱占比标签；保持同一组纵轴与单位，跨组注明范围，避免用100%堆叠隐藏总耗时。 | [VTC F10](experimental-components-continued.md#vtc-f10) |
+| RDMA消息尺度扫描如何区分吞吐率与单次延迟？ | 输入尺度跨数量级时可用2的幂横轴；同一对端编码跨图一致，操作与单位分面；均值与分位数误差条需说明重复次数、异常例外和测量负载。 | [BALBOA F4](experimental-sensitivity-continued.md#balboa-f4) |
+| 流水线阶段耗时图怎样验证架构而不混淆端到端指标？ | 按真实硬件构件或流水线阶段分组，用相同时间量纲比较两种输入；明确计时端点、模块重叠和系统边界。 | [BALBOA F5](experimental-components-continued.md#balboa-f5) |
+| 多个队列对共享链路，如何同图呈现总吞吐与分配公平？ | 同时看总量和参与者分配时用横向绝对量堆叠条，标注每段数值、总量刻度和参与者数；不以100%归一化丢失总吞吐。 | [BALBOA F6](experimental-components-continued.md#balboa-f6) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

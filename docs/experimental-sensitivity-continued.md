@@ -180,3 +180,22 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 离散硬件组织方案用共用图例的分面柱状图，同时标注不变量及随配置变化的资源；用吞吐与每瓦吞吐两排揭示取舍，避免仅展示加速比。 对读 [F5容量与通道](#dcra-f5) · [F7频率扫描](#dcra-f7) · [F2/F3系统结构](design-organization.md#dcra-hierarchical-torus-package)。
 
 </details>
+
+<a id="balboa-f4"></a>
+## 原图卡：RDMA消息尺度扫描如何区分吞吐率与单次延迟？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BALBOA F4：READ和WRITE分行，吞吐曲线和延迟分组柱分列，三种端点组合。](../experimental/assets/osdi2026-balboa-F4.png)](../experimental/assets/osdi2026-balboa-F4.png)
+
+**F4，物理 p8，arXiv:2507.20412v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#balboa-f4) · [原文](https://arxiv.org/pdf/2507.20412v1#page=8)。
+
+**先看图：** WRITE吞吐在32KiB附近饱和，为何不能用吞吐的倒数推出同一大小的延迟？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6–6.1：100G交换网络，FPGA、Mellanox NIC及混合端点；MTU设4K。横轴是传输缓冲区字节数（2的幂），不是逐包大小，READ和WRITE横轴终点也不同。吞吐为连续64缓冲区批次，延迟为单缓冲区反复发送并轮询完成，两者测量流程不同。图注为100次重复的均值，误差条P5/P95（Mellanox至Mellanox吞吐例外），不是95%置信区间或P99；约100G是链路级别，图轴为MB/s，不能把二者数值直接相等。WRITE在32kB附近接近平台上限，而中等READ消息的差异明显。
+
+**数据 → 画法：** 输入尺度跨数量级时可用2的幂横轴；同一对端编码跨图一致，操作与单位分面；均值与分位数误差条需说明重复次数、异常例外和测量负载。 对读 [F2/F3硬件收发流水线与配套模块](design-organization.md#balboa-rx-tx-state)。
+
+</details>
