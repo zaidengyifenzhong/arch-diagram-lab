@@ -4,9 +4,9 @@
   "counts": {
     "papers": 100,
     "papers_with_selected_figures": 43,
-    "selected_figures": 198,
+    "selected_figures": 199,
     "papers_without_public_figures": 57,
-    "original_figure_entries": 196,
+    "original_figure_entries": 197,
     "mechanism_subregions": 2
   },
   "scope": [
@@ -1239,12 +1239,13 @@
       ],
       "source_version": "arXiv:2504.03732v4, 22 January 2026; not asserted publisher-identical",
       "source_identity": "linked_source_not_asserted_publisher_identical",
-      "source_note": "SAGe · arXiv v4固定版本；不独立断言正式会议身份或出版商版本一致。本轮仅F5/F11/F12，其他图未在本轮审核范围。",
+      "source_note": "SAGe · arXiv v4固定版本；源PDF哈希与既有许可记录匹配；不独立断言正式会议身份或出版商版本一致。收录F5/F8/F11/F12，其余图未纳入此次审核。",
       "public_gallery": {
         "status": "selected_nonexperimental_figures_only",
-        "figure_count": 3,
+        "figure_count": 4,
         "figure_numbers": [
           5,
+          8,
           11,
           12
         ],

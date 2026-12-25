@@ -810,3 +810,26 @@ F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一
 </details>
 
 [返回软件接口缩略图](design-browse-runtime.md#browse-software-cards)
+
+<a id="sage-guide-data-array"></a>
+## 100. SAGe：如何画变长数据的引导信息与实际字段
+
+对读[离线压缩与在线数据准备](design-specialized.md#sage-read-write-roles)及[单元内部处理路径](design-specialized.md#sage-unit-paths)。F8介于总体流程与硬件模块之间，是数据表示层的具体例子。
+
+### F8 · 变长编码的索引表、引导数组及数据数组关联
+
+[![SAGe F8：Association Table、MMPGA与MMPA三种对象及字段对应箭头。](../gallery/assets/arxiv-2504.03732v4-sage-F8-1ab4e6a781f533a6.png)](../gallery/papers/hpca-2026-sage.md#f8)
+
+*固定样本原图 · arXiv:2504.03732v4 PDF，物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/hpca-2026-sage.md#f8) · [原文页](https://arxiv.org/pdf/2504.03732v4#page=8)*
+
+**先看图：** 两个数组和左侧表格是三个依次运行的硬件模块吗？数字2、4、8是延迟周期还是数据字段宽度？
+
+<details><summary>答案与可复用画法</summary>
+
+§5.1.1：图中左侧Association Table解释引导数组中的编码与数据数组条目位宽的对应；上方MMPGA显示引导字段，下方MMPA显示变长数据字段。编号和颜色用来追踪同一个逻辑记录在两种表示中的对应；2、4、8是条目bit数，不是解码周期或总线宽度。图不表达物理内存地址、资源数量或吞吐量，也不说明任意数据集均使用图中的参数。它是存储格式和解码过程的示例，硬件处理职责需要对读F11。
+
+**画法：** 可变长格式宜并列画控制/引导字段和实际数据，并在独立小表标明字段宽度；用跨行同名标签追踪对应数据，不把位数画作时序，也不要把查表关系当物理布线。
+
+</details>
+
+[返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)

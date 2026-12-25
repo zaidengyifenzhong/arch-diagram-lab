@@ -9752,6 +9752,42 @@
       ],
       "dpi": 432,
       "review_note": "Complete F7, physical p10; source PDF exact SHA-256 matches previous gallery records, CC BY 4.0; figure/caption/§4.3 inspected, no separate attribution or license exception; nonexperimental paper-authored example."
+    },
+    {
+      "id": "arxiv-2504.03732v4-sage-F8-1ab4e6a781f533a6",
+      "paper_id": "hpca-2026-sage",
+      "figure_number": 8,
+      "asset": "assets/arxiv-2504.03732v4-sage-F8-1ab4e6a781f533a6.png",
+      "pdf_page": 8,
+      "source_url": "https://arxiv.org/abs/2504.03732v4",
+      "source_page_url": "https://arxiv.org/pdf/2504.03732v4#page=8",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Nika Mansouri Ghiasi, Talu Güloglu, Harun Mustafa, Can Firtina, Konstantina Koliogeorgi, Konstantinos Kanellopoulos, Haiyu Mao, Rakesh Nadig, Mohammad Sadrosadati, Jisung Park, and Onur Mutlu. SAGe: A Lightweight Algorithm-Architecture Co-Design for Mitigating the Data Preparation Bottleneck in Large-Scale Genome Sequence Analysis. arXiv:2504.03732v4, 22 January 2026. Source: https://arxiv.org/abs/2504.03732v4. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from exact arXiv v4 PDF at 432 dpi; annotations and diagram content retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "modifications": "Complete Figure 8 cropped from exact arXiv v4 PDF at 432 dpi; annotations and diagram content retained; main caption excluded; no redraw or recoloring.",
+      "width": 1506,
+      "height": 522,
+      "sha256": "1ab4e6a781f533a6d698e612296c1f5fb7f7c36d5fd8fc10859bec98cd912809",
+      "source_pdf_sha256": "71b9b59e2070275db83ad5b028b2cf35c8593547e3fa5a861b24184cd76cfac9",
+      "license_evidence_url": "https://arxiv.org/abs/2504.03732v4",
+      "size_bytes": 99899,
+      "git_blob_sha": "6e9d0153871f7a25030ad4496a8645395041727d",
+      "source_version": "arXiv:2504.03732v4, 22 January 2026; not asserted publisher-identical",
+      "paper_short": "SAGe · arXiv v4",
+      "paper_title": "SAGe: A Lightweight Algorithm-Architecture Co-Design for Mitigating the Data Preparation Bottleneck in Large-Scale Genome Sequence Analysis",
+      "figure_title": "图 8",
+      "figure_type": "变长编码的索引表、引导数组及数据数组关联",
+      "category": "非实验图",
+      "alt_text": "SAGe F8：Association Table、MMPGA与MMPA三种对象及字段对应箭头。",
+      "source_note": "§5.1.1：图中左侧Association Table解释引导数组中的编码与数据数组条目位宽的对应；上方MMPGA显示引导字段，下方MMPA显示变长数据字段。编号和颜色用来追踪同一个逻辑记录在两种表示中的对应；2、4、8是条目bit数，不是解码周期或总线宽度。图不表达物理内存地址、资源数量或吞吐量，也不说明任意数据集均使用图中的参数。它是存储格式和解码过程的示例，硬件处理职责需要对读F11。",
+      "crop_box_pdf_points": [
+        48,
+        609,
+        299,
+        696
+      ],
+      "dpi": 432,
+      "review_note": "Complete F8, physical p8; exact matching v4 PDF CC BY 4.0; illustration, caption and §5.1.1 inspected; no separate third-party attribution or restriction. Nonexperimental explanatory representation."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."
