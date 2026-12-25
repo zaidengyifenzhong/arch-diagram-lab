@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 62 篇、338 张实验原图：其中固定样本论文 21 篇／138 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 62 篇、339 张实验原图：其中固定样本论文 21 篇／138 张，样本外 41 篇／201 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -4406,3 +4406,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="pcm-f5"></a>
+## PCM F5：归一化抽象代价：不同计时边界与极值误差线
+
+[原文物理 p8](https://arxiv.org/pdf/2610.13130v1#page=8) · [读图与统计边界](../docs/experimental-cost-continued.md#pcm-f5)
+
+![PCM F5：多个传输平台的PCM/native平均时间比及最小最大范围。](assets/arxiv-2026-pcm-F5.png)
+
+署名：Mikhail Khalilov、Timo Schneider、Tommaso Bonato、Siyuan Shen、Marcin Chrapek、Yehor Kozyr、Alberto Merino、Rip Sohan、Surendra Anubolu、Mohan Kalkunte、Ahmad Ghalayini、Abdul Kabbani、Torsten Hoefler。*PCM: Programmable Congestion Management for Terabit RDMA NICs*。[arXiv DOI 10.48550/arXiv.2610.13130](https://doi.org/10.48550/arXiv.2610.13130)。样本外独立实验轨；16页 [arXiv:2610.13130v1](https://arxiv.org/abs/2610.13130v1) PDF，不混用正式会议版图号及许可。源文件 935,762 字节，SHA-256 `332e511dea5401e0fa24edfa10bbb9cf8b6336e25f8b7c6cb41032d2c5ba2cd1`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F5图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F5以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

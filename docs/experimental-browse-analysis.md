@@ -91,6 +91,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **归一化抽象代价：不同计时边界与极值误差线**<br>[<img src="../experimental/assets/arxiv-2026-pcm-F5.png" alt="PCM F5：多个传输平台的PCM/native平均时间比及最小最大范围。" width="260">](../experimental/assets/arxiv-2026-pcm-F5.png)<br>[读法](experimental-cost-continued.md#pcm-f5) · [署名](../experimental/README.md#pcm-f5) | 开销归一化柱图加1×参照线，明确各组分母和计时边界，误差线注明极值或分位数；排除独立线程成本时给额外资源说明。 |
 | **同一个开关，两套指标：折线与柱形能否直接互比高度？**<br>[<img src="../experimental/assets/osdi2026-balboa-F8.png" alt="BALBOA F8：部署或不部署附加服务，两套吞吐折线和延迟柱形，左右独立纵轴。" width="260">](../experimental/assets/osdi2026-balboa-F8.png)<br>[读法](experimental-cost-continued.md#balboa-f8) · [署名](../experimental/README.md#balboa-f8) | 双轴混合图用形态编码量纲、颜色编码共同配置，图例必须完整；如果主张无明显代价，给重复实验及差值/置信范围，而不是只凭重叠图形。 |
 | **同一数据规模的两种指标：日志坐标的距离和绝对差值不同**<br>[<img src="../experimental/assets/osdi2026-balboa-F7.png" alt="BALBOA F7：主机CPU与NIC数据通路AES处理的延迟柱与吞吐线，纵轴均对数。" width="260">](../experimental/assets/osdi2026-balboa-F7.png)<br>[读法](experimental-cost-continued.md#balboa-f7) · [署名](../experimental/README.md#balboa-f7) | 跨多个量级比较常用对数坐标，明确每组单位；差值另标单位并与统计误差分开。延迟和吞吐分面保留配对尺寸，不把两者直接合并成一个收益。 |
 | **规模扫描的三条线：串行时间、全量仿真与理想并行**<br>[<img src="../experimental/assets/dac-2026-sp2rint-F11.png" alt="SP2RINT F11：传递矩阵探测时间随metasurface规模变化的三条系列。" width="260">](../experimental/assets/dac-2026-sp2rint-F11.png)<br>[读法](experimental-cost-continued.md#sp2rint-f11) · [署名](../experimental/README.md#sp2rint-f11) | 画并行上界或理想下界时，图例明确是否估算；同一规模下对照运行条件和资源预算，再用秒、加速比或吞吐做定量比较。 |

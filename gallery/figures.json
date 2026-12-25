@@ -8003,6 +8003,28 @@
       "attribution": "Jason Lowe-Power, Abdul Mutaal Ahmad, Ayaz Akram, Mohammad Alian, Rico Amslinger, Matteo Andreozzi, Adrià Armejach, Nils Asmussen, Srikant Bharadwaj, Gabe Black, Gedare Bloom, Bobby R. Bruce, Daniel Rodrigues Carvalho, Jeronimo Castrillon, Lizhong Chen, Nicolas Derumigny, Stephan Diestelhorst, Wendy Elsasser, Marjan Fariborz, Amin Farmahini-Farahani, Pouya Fotouhi, Ryan Gambord, Jayneel Gandhi, Dibakar Gope, Thomas Grass, Bagus Hanindhito, Andreas Hansson, Swapnil Haria, Austin Harris, Timothy Hayes, Adrian Herrera, Matthew Horsnell, Syed Ali Raza Jafri, Radhika Jagtap, Hanhwi Jang, Reiley Jeyapaul, Timothy M. Jones, Matthias Jung, Subash Kannoth, Hamidreza Khaleghzadeh, Yuetsu Kodama, Tushar Krishna, Tommaso Marinelli, Christian Menard, Andrea Mondelli, Tiago Mück, Omar Naji, Krishnendra Nathella, Hoa Nguyen, Nikos Nikoleris, Lena E. Olson, Marc Orr, Binh Pham, Pablo Prieto, Trivikram Reddy, Alec Roelke, Mahyar Samani, Andreas Sandberg, Javier Setoain, Boris Shingarov, Matthew D. Sinclair, Tuan Ta, Rahul Thakur, Giacomo Travaglini, Michael Upton, Nilay Vaish, Ilias Vougioukas, Zhengrong Wang, Norbert Wehn, Christian Weis, David A. Wood, Hongil Yoon, Éder F. Zulian. The gem5 Simulator: Version 20.0+. Version: arXiv:2007.03152v1, July 2020, 20-page preprint. DOI: https://doi.org/10.48550/arXiv.2007.03152. Source: https://arxiv.org/pdf/2007.03152v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from exact arXiv v1 PDF at 432 dpi; internal labels, panel labels and arrows retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "gem5 20.0+ F5：gem5/SystemC分界，三幅示例比较请求方向及对应接口类型。",
       "source_note": "§2.18.1 和图注：三幅图分别给出gem5到SystemC、SystemC到gem5以及双向结合的可能连接，虚线是两个模拟域的边界。跨域由桥接模块转译接口协议，方向与请求角色有关。面板是三种配置选择，不是时间上的三步操作。原文讨论的额外开销需要单独实验，不能从画出的连接数或层数推算。"
+    },
+    {
+      "id": "arxiv-2024-chiplet-gym-F1-7e73b0aaee86451c",
+      "asset": "assets/arxiv-2024-chiplet-gym-F1-7e73b0aaee86451c.png",
+      "paper_id": "arxiv-2024-chiplet-gym",
+      "paper_short": "Chiplet-Gym · arXiv v1 · 样本外补充",
+      "paper_title": "Chiplet-Gym: Optimizing Chiplet-based AI Accelerator Design with Reinforcement Learning",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "单AI芯粒内部PE阵列与存储／计算层级",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 1368,
+      "height": 684,
+      "source_url": "https://arxiv.org/pdf/2406.00858v1",
+      "source_page_url": "https://arxiv.org/pdf/2406.00858v1#page=2",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and legend retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Kaniz Mishty, Mehdi Sadi. Chiplet-Gym: Optimizing Chiplet-based AI Accelerator Design with Reinforcement Learning. Version: arXiv:2406.00858v1, 2 June 2024, 14-page preprint. DOI: https://doi.org/10.48550/arXiv.2406.00858. Source: https://arxiv.org/pdf/2406.00858v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and legend retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Chiplet-Gym F1：Global Buffer、SFU、PE Core、SRAM Buffer与PE Unit（寄存器和MAC）。",
+      "source_note": "§2.1.2：目标AI加速器局部结构由Global Buffer、SFU、PE Core构成；PE Core包含局部SRAM与PE阵列，PE Unit用灰色Reg file和浅蓝MAC图例辨认，W_A与H_A为阵列维度。省略号表示重复资源，不是实物PE数量统计；双向箭头表示示意互连而非逐周期传输轨迹。是背景中的典型加速器抽象，不是最后选中的制造方案或优化器流程。正文引用PE设计背景[20]，图注未另署图源。"
     }
   ],
   "paper_objects": [
@@ -11552,9 +11574,16 @@
       "primary_object": "EDA工具与电路设计表示",
       "specific_object": "面向芯粒AI加速器架构、封装和资源配置的联合设计空间优化（样本外）",
       "conditional_design_advice": "先明确候选目标硬件的网格、端点及跳数，再用独立工具框图表达参数搜索和解析模型；箭头语义、输出界限分开。",
-      "this_paper_figure_sequence": "F2（p3）封装组织 → F4（p5）网格和HBM位置 → F5（p7）矩阵分块与输入/输出 → F6（p8）设计搜索；F3/F7–F12 是独立数据图。",
+      "this_paper_figure_sequence": "F1（p2）单芯粒内部目标架构 → F2（p3）封装组织 → F4（p5）网格和HBM位置 → F5（p7）矩阵分块与输入/输出 → F6（p8）设计搜索；F3/F7–F12 是独立数据图。",
       "source_ambiguity_or_scope": "arXiv:2406.00858v1，2024-06-02，14页预印本；首页为IEEE模板，不声明正式卷期。F4跳数示例不是实测延迟；F6输出不是实现后的硬件。",
       "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            2
+          ],
+          "url": "https://arxiv.org/pdf/2406.00858v1#page=2"
+        },
         {
           "figure_id": "F2",
           "pdf_pages": [
@@ -11841,5 +11870,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录87篇论文的361个非实验图示条目（358个原图条目及3个机制子区域／非整图）。其中固定100篇样本为43篇／207条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+ 共44篇／154条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录87篇论文的362个非实验图示条目（359个原图条目及3个机制子区域／非整图）。其中固定100篇样本为43篇／207条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+ 共44篇／155条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

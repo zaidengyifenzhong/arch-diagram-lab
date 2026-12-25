@@ -1084,3 +1084,22 @@ F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一
 对读 [Ramulator 2.0 F1](../gallery/papers/arxiv-2023-ramulator2.md#f1)：接口与实现之间的区分可以推广为设计读图问题，但不能据此断言两个工具的模型对象、行为或模拟准确性等价。
 
 [返回仿真工具缩略图](design-browse-runtime.md#browse-simulation-cards)。
+
+<a id="chiplet-gym-pe-array-abstraction"></a>
+## 106. 从一个 PE 到整颗芯粒：目标资源到底有哪些层级？
+
+[![Chiplet-Gym F1：Global Buffer、SFU、PE Core、SRAM Buffer与PE Unit（寄存器和MAC）。](../gallery/assets/arxiv-2024-chiplet-gym-F1-7e73b0aaee86451c.png)](../gallery/papers/arxiv-2024-chiplet-gym.md#f1)
+
+*样本外原图 · arXiv:2406.00858v1，物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2024-chiplet-gym.md#f1) · [原文](https://arxiv.org/pdf/2406.00858v1#page=2)*
+
+**先看图：** 一个蓝色小块是完整PE，还是MAC？阵列底部SRAM和外部Global Buffer是否处在同一层？箭头能否告诉你每周期执行的MAC数？
+
+<details><summary>核对答案与画法</summary>
+
+§2.1.2：目标AI加速器局部结构由Global Buffer、SFU、PE Core构成；PE Core包含局部SRAM与PE阵列，PE Unit用灰色Reg file和浅蓝MAC图例辨认，W_A与H_A为阵列维度。省略号表示重复资源，不是实物PE数量统计；双向箭头表示示意互连而非逐周期传输轨迹。是背景中的典型加速器抽象，不是最后选中的制造方案或优化器流程。正文引用PE设计背景[20]，图注未另署图源。
+
+**选图建议：** 画硬件目标的局部结构时，用嵌套边界把单元、阵列、局部缓冲和外部共享资源分开；重复单元可留省略号和规模参数，不随意补画具体数量。再用独立封装图说明这些芯粒如何互连，最后用工具图表达可变参数和搜索。参见 [F2/F4/F6对应读法](design-specialized.md#chiplet-gym-hardware-tool-boundary)。
+
+</details>
+
+[返回硬件资源缩略图](design-browse.md#browse-structure)。

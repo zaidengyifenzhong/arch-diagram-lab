@@ -6,7 +6,7 @@
 
 [固定 PDF](https://arxiv.org/pdf/2406.00858v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2406.00858v1) · [DOI](https://doi.org/10.48550/arXiv.2406.00858)。PDF 4,785,595 字节，SHA-256 `e7c8a4e4336e6e3b5395f11c4d49ab33431506035e9470d71605ba11f0d4e58b`；PDF 不随库发布。
 
-[图号导航 F2](#f2) · [F4](#f4) · [F5](#f5) · [F6](#f6)
+[图号导航 F1](#f1) · [F2](#f2) · [F4](#f4) · [F5](#f5) · [F6](#f6)
 
 ## F4
 
@@ -63,3 +63,17 @@
 署名：Kaniz Mishty, Mehdi Sadi. Chiplet-Gym: Optimizing Chiplet-based AI Accelerator Design with Reinforcement Learning. Version: arXiv:2406.00858v1, 2 June 2024, 14-page preprint. DOI: https://doi.org/10.48550/arXiv.2406.00858. Source: https://arxiv.org/pdf/2406.00858v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[54, 44, 562, 148]` PDF点；432 dpi；3048×624；PNG SHA-256 `a8f5004516dd2bfedc03ee0fa60d5160d0ff02422d3c9131d1ce2cc1fd2632de`。
+
+## F1
+
+**非实验图 · 单AI芯粒内部PE阵列与存储／计算层级**
+
+![Chiplet-Gym F1：Global Buffer、SFU、PE Core、SRAM Buffer与PE Unit（寄存器和MAC）。](../assets/arxiv-2024-chiplet-gym-F1-7e73b0aaee86451c.png)
+
+[原文物理 p2](https://arxiv.org/pdf/2406.00858v1#page=2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [精选读法](../../docs/design-organization.md#chiplet-gym-pe-array-abstraction)
+
+§2.1.2：目标AI加速器局部结构由Global Buffer、SFU、PE Core构成；PE Core包含局部SRAM与PE阵列，PE Unit用灰色Reg file和浅蓝MAC图例辨认，W_A与H_A为阵列维度。省略号表示重复资源，不是实物PE数量统计；双向箭头表示示意互连而非逐周期传输轨迹。是背景中的典型加速器抽象，不是最后选中的制造方案或优化器流程。正文引用PE设计背景[20]，图注未另署图源。
+
+署名：Kaniz Mishty, Mehdi Sadi. Chiplet-Gym: Optimizing Chiplet-based AI Accelerator Design with Reinforcement Learning. Version: arXiv:2406.00858v1, 2 June 2024, 14-page preprint. DOI: https://doi.org/10.48550/arXiv.2406.00858. Source: https://arxiv.org/pdf/2406.00858v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and legend retained; caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[325, 428, 553, 542]` PDF点；432 dpi；1368×684；PNG SHA-256 `7e73b0aaee86451cf65f0548e2c1c1a07c4fcba77f8f5988b538e39c06278bec`。

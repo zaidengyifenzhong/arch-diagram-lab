@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **105 个案例、260 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **106 个案例、261 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -11,7 +11,7 @@
 | 问题入口 | 一张原图预览 |
 |---|---|
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2024-chiplet-gym-F4-642707cba2ef3d58.png" alt="Chiplet-Gym F4：四种AI芯粒与HBM布置，标出示例最远路径7、7、6、3 hops。" width="240">](design-browse.md#browse-hardware-tool) |
-| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/micro-2025-modern-gpu-F3-e6a5144383da4169.png" alt="Modern GPU F3：一个展开sub-core、三个折叠sub-core、共享指令/数据存储及固定与可变延迟路径。" width="240">](design-browse.md#browse-structure) |
+| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2024-chiplet-gym-F1-7e73b0aaee86451c.png" alt="Chiplet-Gym F1：Global Buffer、SFU、PE Core、SRAM Buffer与PE Unit（寄存器和MAC）。" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2504.17584v2-chime-F1-e29cebeefd5a92a9.png" alt="CHIME F1：预填充与解码请求、Decoder层、FC和Attention内部算子展开。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2511.15503v5-dcc-F6-0e38d70a4ce10855.png" alt="DCC F6：Python QKV kernel、QKV_Layer、预加载和GPT-3模型调用的行号示例。" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/asplos-2026-rteaal-F22-e84816128560e569.png" alt="RTeAAL F22：左边A／B数组，右边A／B纤维树保留坐标与载荷。" width="240">](design-browse-runtime.md#browse-state-cards) |
@@ -20,7 +20,7 @@
 ## 完整案例分册
 
 - [系统边界、协议与资源表示](design-systems.md)：65 张完整原图卡。
-- [硬件组织、接口与工作划分](design-organization.md)：65 张完整原图卡。
+- [硬件组织、接口与工作划分](design-organization.md)：66 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
 
@@ -451,6 +451,9 @@
 
 <a id="gem5-20-model-boundary"></a>
 [gem5-20-model-boundary](design-organization.md#gem5-20-model-boundary)
+
+<a id="chiplet-gym-pe-array-abstraction"></a>
+[chiplet-gym-pe-array-abstraction](design-organization.md#chiplet-gym-pe-array-abstraction)
 
 <a id="fault-channels"></a>
 [fault-channels](design-execution.md#fault-channels)

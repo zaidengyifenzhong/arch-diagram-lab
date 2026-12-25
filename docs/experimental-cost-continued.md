@@ -286,3 +286,22 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 **数据 → 画法：** 双轴混合图用形态编码量纲、颜色编码共同配置，图例必须完整；如果主张无明显代价，给重复实验及差值/置信范围，而不是只凭重叠图形。 对读 [BALBOA F2流水线](../gallery/papers/osdi2026-balboa.md#f2) 与 [F5分项计时](experimental-components-continued.md#balboa-f5)。
 
 </details>
+
+<a id="pcm-f5"></a>
+## 原图卡：归一化抽象代价：不同计时边界与极值误差线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PCM F5：多个传输平台的PCM/native平均时间比及最小最大范围。](../experimental/assets/arxiv-2026-pcm-F5.png)](../experimental/assets/arxiv-2026-pcm-F5.png)
+
+**F5，物理 p8，arXiv:2610.13130v1，样本外独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#pcm-f5) · [原文](https://arxiv.org/pdf/2610.13130v1#page=8)。
+
+**先看图：** 虚线1×对应什么？UCCL的CC I/O和TX+RX柱子能直接相减得到控制面线程耗时吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注：纵轴为PCM与对应native实现的平均时间比，1×为同平台参照，而非全平台统一绝对毫秒。黑色whisker是配置范围内最小值和最大值，不是置信区间或标准差。UCCL的CC I/O与TX+RX统计对象不同，异步UCCL只计数据通路线程额外工作，排除专用SMT同胞控制面worker的成本；不能把此图当成完整CPU资源耗用。§7.2在实际流量下对照重实现和native；跨平台柱值不直接排序绝对时延。
+
+**数据 → 画法：** 开销归一化柱图加1×参照线，明确各组分母和计时边界，误差线注明极值或分位数；排除独立线程成本时给额外资源说明。 对读 [PCM F3抽象与数据通路](../gallery/papers/arxiv-2026-pcm.md#f3) 和 [F10不同平台的计时统计](experimental-cost.md#pcm-f10)。
+
+</details>

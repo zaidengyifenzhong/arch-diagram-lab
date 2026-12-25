@@ -361,7 +361,8 @@
     "arxiv-2023-ramulator2-F1-810cead58c27544e",
     "arxiv-2020-gem5-20-F3-1b3cf7edee9d402d",
     "arxiv-2020-gem5-20-F4-e27ec366a96776fe",
-    "arxiv-2020-gem5-20-F5-bbaa6dd69c669421"
+    "arxiv-2020-gem5-20-F5-bbaa6dd69c669421",
+    "arxiv-2024-chiplet-gym-F1-7e73b0aaee86451c"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -401,8 +402,8 @@
   ],
   "coverage": {
     "papers": 87,
-    "entries": 361,
-    "original_figure_entries": 358,
+    "entries": 362,
+    "original_figure_entries": 359,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -782,6 +783,7 @@
       "paper_id": "arxiv-2024-chiplet-gym",
       "fixed_100_sample": false,
       "figure_numbers": [
+        1,
         2,
         4,
         5,

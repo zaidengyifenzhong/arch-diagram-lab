@@ -6423,6 +6423,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.4.2：开启/关闭附加处理时，折线使用左轴吞吐MB/s，柱形使用右轴延迟µs，同色只表示同一配置，不能把折线高度与柱高直接比较。实验作者解释该部署下服务处理与分组流水线重叠，网络条件波动可能导致小差异；图没有置信区间或等效性检验，不据此外推全部工作负载或任意服务。横轴尺寸范围与F7不同。"
+    },
+    {
+      "id": "arxiv-2026-pcm-f5",
+      "source_id": "arxiv-2026-pcm",
+      "figure": "F5",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-pcm-F5.png",
+      "sha256": "2718b237a1250cbbec89641738bf0528acd229a6dbed7774a1f4ae819eb7eefa",
+      "width": 1476,
+      "height": 804,
+      "crop_box_pdf_points": [
+        51,
+        68,
+        297,
+        202
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注：纵轴为PCM与对应native实现的平均时间比，1×为同平台参照，而非全平台统一绝对毫秒。黑色whisker是配置范围内最小值和最大值，不是置信区间或标准差。UCCL的CC I/O与TX+RX统计对象不同，异步UCCL只计数据通路线程额外工作，排除专用SMT同胞控制面worker的成本；不能把此图当成完整CPU资源耗用。§7.2在实际流量下对照重实现和native；跨平台柱值不直接排序绝对时延。"
     }
   ],
   "sources": {
@@ -7070,8 +7089,8 @@
       "url": "https://arxiv.org/pdf/2610.13130v1",
       "bytes": 935762,
       "sha256": "332e511dea5401e0fa24edfa10bbb9cf8b6336e25f8b7c6cb41032d2c5ba2cd1",
-      "license_evidence": "Exact version https://arxiv.org/abs/2610.13130v1 explicitly links CC BY 4.0. F6/F7/F8/F9/F10/F11, captions and §§7.3–7.5 and Appendix A inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F6/F7/F8/F9/F10/F11 individually cropped at 432 dpi, original labels and axes preserved, captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2610.13130v1 explicitly links CC BY 4.0. F6/F7/F8/F9/F10/F11, captions and §§7.3–7.5 and Appendix A inspected; no separate third-party figure restriction or attribution. 同一精确CC BY 4.0 PDF，F5图、图注与§7.2复核，无单独第三方图像署名或附加许可。",
+      "modifications": "Whole F6/F7/F8/F9/F10/F11 individually cropped at 432 dpi, original labels and axes preserved, captions excluded; no redraw or recoloring. F5整图以432 dpi栅格化裁切。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
