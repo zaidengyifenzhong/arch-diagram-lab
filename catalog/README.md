@@ -110,6 +110,8 @@
 
 [查看3个已收录图示条目](../gallery/papers/asplos-2025-tally.md)
 
+同版 [F5–F7](../docs/experimental-validation.md#tally-f5) 三张完整实验原图及读法收录独立轨；F2 未在此批复核。
+
 ## Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology
 研究对象：模拟器与仿真平台 / Virtuoso操作系统与体系结构协同仿真平台
 

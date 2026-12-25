@@ -272,6 +272,9 @@
 | RTeAAL Sim F8：动机中的编译代价反例 | 两个代价指标共享同一离散设计顺序；使用分面、共同图例及明确对数轴，并让读者对照 F7 的机制动机。 | [RTeAAL F8](experimental-sensitivity-continued.md#rteaal-f8) |
 | GRAINS F4：输入规模下存储 I/O 的归一化吞吐 | 体现输入规模与 I/O 配置的交互时采用并列柱、小多图、共同归一化轴；明确各面板和每组分母，并以文字标记理想配置。 | [GRAINS F4](experimental-sensitivity-continued.md#grains-f4) |
 | GRAINS F5：数据库容量与输入规模不是同一个扫描变量 | 把输入规模和数据集规模分为两张图，横轴同时列数据集名及实际数据容量；同组归一化需与跨组容量差异分别标注。 | [GRAINS F5](experimental-sensitivity-continued.md#grains-f5) |
+| Tally F5：多任务配对的延迟与吞吐对读 | 多模型配对用同样的横轴顺序和颜色，按指标分行；独立轴范围需明确，保留基准定义与延迟—吞吐权衡。 | [Tally F5](experimental-validation.md#tally-f5) |
+| Tally F6：负载条件扫描与对齐的运行时间序列 | 参数扫描与随时间变化是两类横轴；同一事件对应多指标时用共享时间轴的纵向分面，明确聚合窗口和单位。 | [Tally F6](experimental-time.md#tally-f6) |
+| Tally F7：扩展性、消融与阈值扫描的证据组合 | 把规模、组件消融和超参数扫描分开画；双轴图明确两单位与对应线，配对敏感性图共享横轴并注明指标分母。 | [Tally F7](experimental-sensitivity-continued.md#tally-f7) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

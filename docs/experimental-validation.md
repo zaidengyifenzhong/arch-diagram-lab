@@ -683,3 +683,22 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 **数据 → 画法：** 跨工况归一化用同组基线、明确 1 的含义；若截断超高柱，逐个标数，注明配置选择规则和性能反例。 对读 [F14 工具流程](design-execution.md#rteaal-input-output)，区别宿主执行模型与目标 RTL 结构。
 
 </details>
+
+<a id="tally-f5"></a>
+## 原图卡：Tally F5：多任务配对的延迟与吞吐对读
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六种高优先级推理模型各有 P99 延迟与系统吞吐两个面板，横轴六种并发训练任务](../experimental/assets/asplos-2025-tally-F5.png)](../experimental/assets/asplos-2025-tally-F5.png)
+
+**F5，物理 p10，arXiv:2410.07381v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#tally-f5) · [原文](https://arxiv.org/pdf/2410.07381v3#page=10)。
+
+**先看图：** 紫柱 P99 延迟低，是否等于系统吞吐最高？面板里相同的柱高代表相同延迟吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1–5.2 使用真实 GPU 服务器和改编的 MAF2 请求负载（固定 50% load），对 6×6 个推理–训练任务配对比较 GPU 分享机制。每种推理的 P99 延迟（ms）使用各自轴范围；Ideal 是独立运行的延迟参考，并非提供一根可配对的理想系统吞吐柱。系统吞吐为各并发任务归一化吞吐之和，无原始共同物理单位，不能直接当总样本/秒。Tally 平均延迟开销低，但吞吐并非处处领先；正文给出的平均相对 TGS 吞吐为80.3%。注意延迟越低越好、吞吐越高越好是两种约束而不是一个排名。
+
+**数据 → 画法：** 多模型配对用同样的横轴顺序和颜色，按指标分行；独立轴范围需明确，保留基准定义与延迟—吞吐权衡。 对读 [F3 kernel 执行变换](design-specialized.md#tally-kernel-transform) 与 [F4 调度条件](design-specialized.md#tally-scheduling-conditions)，机制图不能代替隔离效果测量。
+
+</details>

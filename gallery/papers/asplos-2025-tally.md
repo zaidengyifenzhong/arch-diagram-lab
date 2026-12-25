@@ -10,6 +10,8 @@
 
 版本许可依据：[来源](https://arxiv.org/abs/2410.07381v3)。源PDF SHA256：`27e82c82b0659d49207e91cb4ad9addfd92e48658f4c987ad5f5c5057f6de95d`。PDF不随库分发。
 
+同版独立实验轨：[F5 多任务配对](../../docs/experimental-validation.md#tally-f5) · [F6 负载扫描与时间序列](../../docs/experimental-time.md#tally-f6) · [F7 扩展性与阈值扫描](../../docs/experimental-sensitivity-continued.md#tally-f7)。
+
 ## 图号导航
 
 [F1](#f1) · [F3](#f3) · [F4](#f4)

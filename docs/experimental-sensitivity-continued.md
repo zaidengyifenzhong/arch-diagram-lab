@@ -836,3 +836,22 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 把输入规模和数据集规模分为两张图，横轴同时列数据集名及实际数据容量；同组归一化需与跨组容量差异分别标注。 对读 [F6 主机与SSD系统抽象](design-execution.md#grains-host-device)，只讨论图中存储层次和实验量纲。
 
 </details>
+
+<a id="tally-f7"></a>
+## 原图卡：Tally F7：扩展性、消融与阈值扫描的证据组合
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四个面板：双轴规模扫描、对数轴消融柱、两张对数横轴参数权衡](../experimental/assets/asplos-2025-tally-F7.png)](../experimental/assets/asplos-2025-tally-F7.png)
+
+**F7，物理 p12，arXiv:2410.07381v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#tally-f7) · [原文](https://arxiv.org/pdf/2410.07381v3#page=12)。
+
+**先看图：** (a) 两条曲线为何不能判断交叉点含义？(b) 与 (c) 改变的是同一个变量吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.4–5.6：(a) 以多个低负载 ResNet50 任务评估规模扩展，左轴高优先级 P99（ms），右轴总吞吐（100K requests/min），单点交叉没有共同量纲；正文分别使用 1–10 workloads 和 8 concurrent best-effort workloads 的表述，横轴仅标 # Workloads，不将 8 自行转换为含或不含高优先级任务的精确总数。(b) 固定高优先级 BERT、改变六种共置训练任务与四种调度配置，P99 为对数纵轴；不能将柱高直接作为线性差。(c-i)/(c-ii) 扫描 turnaround latency threshold（ms、对数横轴），分别度量 P99 与归一化训练吞吐，不是 (a) 的总吞吐；论文据此选择默认阈值，不能推广到所有未测模型。
+
+**数据 → 画法：** 把规模、组件消融和超参数扫描分开画；双轴图明确两单位与对应线，配对敏感性图共享横轴并注明指标分母。 对读 [F3 kernel 执行变换](design-specialized.md#tally-kernel-transform) 与 [F4 调度条件](design-specialized.md#tally-scheduling-conditions)，机制图不能代替隔离效果测量。
+
+</details>

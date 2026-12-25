@@ -5264,6 +5264,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§3.1 F4 固定大图数据，改变输入规模；F5 比较两个数据库规模。两种工具的表示方式不同，各自小/大数据库容量分别为 161/659 GB 与 231/822 GB；相同数据库名不等于相同内存字节数，也不是只改变物理 SSD 容量的控制实验。F5 仍按同组理想 No-I/O 归一化，不能用两组相对值倒推真实吞吐或 I/O 延迟比例。"
+    },
+    {
+      "id": "asplos-2025-tally-f5",
+      "source_id": "asplos-2025-tally",
+      "figure": "F5",
+      "physical_page": 10,
+      "asset": "assets/asplos-2025-tally-F5.png",
+      "sha256": "684ac4adf71b6a7b3aa5b3c1c4ada8e7ff782e2fe8819cf205d54b14e541d116",
+      "width": 3024,
+      "height": 1950,
+      "crop_box_pdf_points": [
+        54,
+        72,
+        558,
+        397
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1–5.2 使用真实 GPU 服务器和改编的 MAF2 请求负载（固定 50% load），对 6×6 个推理–训练任务配对比较 GPU 分享机制。每种推理的 P99 延迟（ms）使用各自轴范围；Ideal 是独立运行的延迟参考，并非提供一根可配对的理想系统吞吐柱。系统吞吐为各并发任务归一化吞吐之和，无原始共同物理单位，不能直接当总样本/秒。Tally 平均延迟开销低，但吞吐并非处处领先；正文给出的平均相对 TGS 吞吐为80.3%。注意延迟越低越好、吞吐越高越好是两种约束而不是一个排名。"
+    },
+    {
+      "id": "asplos-2025-tally-f6",
+      "source_id": "asplos-2025-tally",
+      "figure": "F6",
+      "physical_page": 11,
+      "asset": "assets/asplos-2025-tally-F6.png",
+      "sha256": "e885fe7d5c10148dba3ed2c6971767e092b6680e57a02ac114ec56dd87c7edd5",
+      "width": 3030,
+      "height": 1422,
+      "crop_box_pdf_points": [
+        54,
+        73,
+        559,
+        310
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3 左侧 idle time = 100% − load，以两个高优先级推理和三种训练配对比较 Tally/TGS；P99（ms）与系统吞吐（归一化之和）是不同指标，Llama 延迟轴不从零开始。右侧为压缩的 MAF2 轨迹驱动 BERT 推理与训练共置，是真 GPU 上的受控负载评估，不是未改动生产全量记录。请求计数、窗口 P99 毫秒、训练 it/s 按时间对齐；不能将请求数直接换算为请求率（该图未明确统计窗口边界），也不能把窗口 P99 平均后当作全程 P99。右侧吞吐不是左侧累计归一化系统吞吐。"
+    },
+    {
+      "id": "asplos-2025-tally-f7",
+      "source_id": "asplos-2025-tally",
+      "figure": "F7",
+      "physical_page": 12,
+      "asset": "assets/asplos-2025-tally-F7.png",
+      "sha256": "94cbbde45251566c7dfe14cc5c0487589603104a4589871bec1504f76c243fa1",
+      "width": 3018,
+      "height": 660,
+      "crop_box_pdf_points": [
+        54,
+        77,
+        557,
+        187
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4–5.6：(a) 以多个低负载 ResNet50 任务评估规模扩展，左轴高优先级 P99（ms），右轴总吞吐（100K requests/min），单点交叉没有共同量纲；正文分别使用 1–10 workloads 和 8 concurrent best-effort workloads 的表述，横轴仅标 # Workloads，不将 8 自行转换为含或不含高优先级任务的精确总数。(b) 固定高优先级 BERT、改变六种共置训练任务与四种调度配置，P99 为对数纵轴；不能将柱高直接作为线性差。(c-i)/(c-ii) 扫描 turnaround latency threshold（ms、对数横轴），分别度量 P99 与归一化训练吞吐，不是 (a) 的总吞吐；论文据此选择默认阈值，不能推广到所有未测模型。"
     }
   ],
   "sources": {
@@ -6366,6 +6423,23 @@
       "sha256": "58ca2a94883bee362ca04a52dd0e17eeb8cd975239d0f828b6ccd0476bb0df32",
       "license_evidence": "Exact arXiv v1 abstract page explicitly links CC BY 4.0; PDF SHA-256 identical to earlier F6 license record. F4/F5 and captions, §3.1 reviewed; authors’ own storage I/O throughput comparisons, no separate figure credit or license exception observed.",
       "modifications": "Whole F4/F5 cropped at 432 dpi, including axes, separate panels and legends, captions excluded.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "asplos-2025-tally": {
+      "title": "Tally: Non-Intrusive Performance Isolation for Concurrent Deep Learning Workloads",
+      "authors": [
+        "Wei Zhao",
+        "Anand Jayarajan",
+        "Gennady Pekhimenko"
+      ],
+      "version": "arXiv:2410.07381v3, 28 February 2025, 17-page ASPLOS conference-layout author manuscript",
+      "doi": "10.48550/arXiv.2410.07381",
+      "url": "https://arxiv.org/pdf/2410.07381v3",
+      "bytes": 1176509,
+      "sha256": "27e82c82b0659d49207e91cb4ad9addfd92e48658f4c987ad5f5c5057f6de95d",
+      "license_evidence": "Exact v3 abstract page explicitly links CC BY 4.0; PDF SHA-256 matches previous nonexperimental license record. F5–F7 inspected with captions and §§5.1–5.6. Author-generated comparisons on the declared experimental platform, including an adapted MAF2 arrival trace in F6; source cited in paper, not a separately attributed third-party image.",
+      "modifications": "Whole F5–F7 individually rasterized at 432 dpi; preserve panels, markers, chart legends, panel labels and axes; exclude main captions.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

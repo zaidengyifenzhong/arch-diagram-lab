@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **277 张实验原图（54 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **280 张实验原图（55 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **Tally F6：负载条件扫描与对齐的运行时间序列**<br>[<img src="../experimental/assets/asplos-2025-tally-F6.png" alt="左侧四个负载扫描面板；右侧按同一秒时间轴对齐请求数、P99 延迟、最佳努力任务吞吐" width="260">](../experimental/assets/asplos-2025-tally-F6.png)<br>[读法](experimental-time.md#tally-f6) · [署名](../experimental/README.md#tally-f6) | 参数扫描与随时间变化是两类横轴；同一事件对应多指标时用共享时间轴的纵向分面，明确聚合窗口和单位。 |
 | **代表性解码批次：GPU与PIM时间线重叠**<br>[<img src="../experimental/assets/isca-2026-chime-F17.png" alt="CHIME F17：GPU与CHIME PIM两行，S0/S1子批的Proj/FF、QKV Gen、ATTENTION和传输时间，横轴μs。" width="260">](../experimental/assets/isca-2026-chime-F17.png)<br>[读法](experimental-time.md#chime-f17) · [署名](../experimental/README.md#chime-f17) | 流水评价图按资源分别画横向时间条，统一时间单位，保留空闲和传输边界并注明层/批次的观察范围；若要证明普遍收益，另给完整工作负载统计与对照。 |
 | **在线编译冷启动的序列与局部放大**<br>[<img src="../experimental/assets/isca-2026-dcc-F15.png" alt="DCC F15：Online/Offline DCC随Batch ID的Speedup轨迹，左侧冷启动区域及局部放大框。" width="260">](../experimental/assets/isca-2026-dcc-F15.png)<br>[读法](experimental-time.md#dcc-f15) · [署名](../experimental/README.md#dcc-f15) | 画冷启动或稀疏异常的时间序列时用全程主图+同坐标局部放大、保留下降尖峰；横轴写批次或请求单位并报告总范围，有条件收敛不等于永久稳定。 |
 | **故障恢复图中的空白时间能否理解为零延迟？**<br>[<img src="../experimental/assets/osdi2026-bodega-F13.png" alt="Bodega F13：读取与写入，以请求完成秒数为横轴，标明节点失效、心跳超时、常规变更。" width="260">](../experimental/assets/osdi2026-bodega-F13.png)<br>[读法](experimental-time.md#bodega-f13) · [署名](../experimental/README.md#bodega-f13) | 恢复时间图保留故障触发、检测、切换、恢复事件及无完成样本区间；注明请求完成还是到达轴，区分暂停、吞吐缺口和延迟尖峰。 |
@@ -57,6 +58,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **Tally F5：多任务配对的延迟与吞吐对读**<br>[<img src="../experimental/assets/asplos-2025-tally-F5.png" alt="六种高优先级推理模型各有 P99 延迟与系统吞吐两个面板，横轴六种并发训练任务" width="260">](../experimental/assets/asplos-2025-tally-F5.png)<br>[读法](experimental-validation.md#tally-f5) · [署名](../experimental/README.md#tally-f5) | 多模型配对用同样的横轴顺序和颜色，按指标分行；独立轴范围需明确，保留基准定义与延迟—吞吐权衡。 |
 | **RTeAAL Sim F20：按宿主和目标设计分组的相对速度**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F20.png" alt="四种宿主机、各目标 RTL 设计的三组归一化柱；超轴 ESSENT 柱标真实数值" width="260">](../experimental/assets/asplos-2026-rteaal-F20.png)<br>[读法](experimental-validation.md#rteaal-f20) · [署名](../experimental/README.md#rteaal-f20) | 跨工况归一化用同组基线、明确 1 的含义；若截断超高柱，逐个标数，注明配置选择规则和性能反例。 |
 | **模拟器准确性、宿主端到端耗时与阶段耗时分开表达**<br>[<img src="../experimental/assets/micro-2025-omnisim-F8.png" alt="OmniSim F8：目标时钟周期、Co-sim与OmniSim模拟秒数、前端编译与核心执行堆叠秒数三面板。" width="260">](../experimental/assets/micro-2025-omnisim-F8.png)<br>[读法](experimental-validation.md#omnisim-f8) · [署名](../experimental/README.md#omnisim-f8) | 模拟器评估同时关心目标时间误差与宿主效率时，纵向对齐负载列，用独立面板和单位；失败或死锁明确注记，不补零；分解面板注明包含的编译与执行边界。 |
 | **NUMA对照图怎样显示实际通信端点变化，而非凭拓扑推断收益？**<br>[<img src="../experimental/assets/ipdps2026-uctrace-F7.png" alt="ucTrace F7：同一CG任务有无NUMA绑定的两个节点、三种transport通信图。" width="260">](../experimental/assets/ipdps2026-uctrace-F7.png)<br>[读法](experimental-validation.md#uctrace-f7) · [署名](../experimental/README.md#uctrace-f7) | 同一任务的优化诊断用相同布局、统一对象编号及必要的过滤条件，标注具体改变的端点/路径；再另给性能测量及适用条件，避免把示意拓扑当成真实通信记录。 |
@@ -101,6 +103,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **Tally F7：扩展性、消融与阈值扫描的证据组合**<br>[<img src="../experimental/assets/asplos-2025-tally-F7.png" alt="四个面板：双轴规模扫描、对数轴消融柱、两张对数横轴参数权衡" width="260">](../experimental/assets/asplos-2025-tally-F7.png)<br>[读法](experimental-sensitivity-continued.md#tally-f7) · [署名](../experimental/README.md#tally-f7) | 把规模、组件消融和超参数扫描分开画；双轴图明确两单位与对应线，配对敏感性图共享横轴并注明指标分母。 |
 | **GRAINS F5：数据库容量与输入规模不是同一个扫描变量**<br>[<img src="../experimental/assets/isca-2026-grains-F5.png" alt="两套软件对大小不同的数据库分别绘制三种存储配置的相对吞吐柱图" width="260">](../experimental/assets/isca-2026-grains-F5.png)<br>[读法](experimental-sensitivity-continued.md#grains-f5) · [署名](../experimental/README.md#grains-f5) | 把输入规模和数据集规模分为两张图，横轴同时列数据集名及实际数据容量；同组归一化需与跨组容量差异分别标注。 |
 | **GRAINS F4：输入规模下存储 I/O 的归一化吞吐**<br>[<img src="../experimental/assets/isca-2026-grains-F4.png" alt="两种软件分别绘制 SSD-G4、SSD-G5 和 No-I/O，三档输入规模的吞吐柱图" width="260">](../experimental/assets/isca-2026-grains-F4.png)<br>[读法](experimental-sensitivity-continued.md#grains-f4) · [署名](../experimental/README.md#grains-f4) | 体现输入规模与 I/O 配置的交互时采用并列柱、小多图、共同归一化轴；明确各面板和每组分母，并以文字标记理想配置。 |
 | **RTeAAL Sim F8：动机中的编译代价反例**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F8.png" alt="两种模拟器在相同八类目标规模上各自的编译秒数和峰值内存 MB，两幅对数轴柱图" width="260">](../experimental/assets/asplos-2026-rteaal-F8.png)<br>[读法](experimental-sensitivity-continued.md#rteaal-f8) · [署名](../experimental/README.md#rteaal-f8) | 两个代价指标共享同一离散设计顺序；使用分面、共同图例及明确对数轴，并让读者对照 F7 的机制动机。 |

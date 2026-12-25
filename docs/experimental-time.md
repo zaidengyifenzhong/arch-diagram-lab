@@ -438,3 +438,22 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 流水评价图按资源分别画横向时间条，统一时间单位，保留空闲和传输边界并注明层/批次的观察范围；若要证明普遍收益，另给完整工作负载统计与对照。 对读 [F6/F7：硬件与流水抽象](design-specialized.md#chime-placement-pipeline) 及 [F13：双资源扩展](experimental-sensitivity-continued.md#chime-f13)。
 
 </details>
+
+<a id="tally-f6"></a>
+## 原图卡：Tally F6：负载条件扫描与对齐的运行时间序列
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左侧四个负载扫描面板；右侧按同一秒时间轴对齐请求数、P99 延迟、最佳努力任务吞吐](../experimental/assets/asplos-2025-tally-F6.png)](../experimental/assets/asplos-2025-tally-F6.png)
+
+**F6，物理 p11，arXiv:2410.07381v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#tally-f6) · [原文](https://arxiv.org/pdf/2410.07381v3#page=11)。
+
+**先看图：** 左图 10% idle 对应 10% load 吗？右图三个纵轴可以用同一单位读吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3 左侧 idle time = 100% − load，以两个高优先级推理和三种训练配对比较 Tally/TGS；P99（ms）与系统吞吐（归一化之和）是不同指标，Llama 延迟轴不从零开始。右侧为压缩的 MAF2 轨迹驱动 BERT 推理与训练共置，是真 GPU 上的受控负载评估，不是未改动生产全量记录。请求计数、窗口 P99 毫秒、训练 it/s 按时间对齐；不能将请求数直接换算为请求率（该图未明确统计窗口边界），也不能把窗口 P99 平均后当作全程 P99。右侧吞吐不是左侧累计归一化系统吞吐。
+
+**数据 → 画法：** 参数扫描与随时间变化是两类横轴；同一事件对应多指标时用共享时间轴的纵向分面，明确聚合窗口和单位。 对读 [F3 kernel 执行变换](design-specialized.md#tally-kernel-transform) 与 [F4 调度条件](design-specialized.md#tally-scheduling-conditions)，机制图不能代替隔离效果测量。
+
+</details>
