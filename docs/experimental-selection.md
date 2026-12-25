@@ -191,6 +191,14 @@
 | BP-SF：总体平均时延与失败后条件平均时延能直接相减吗？ | 将总体与条件子群画为同单位成对曲线，并明确子群筛选条件、样本数与发生率；若要做时间分解，必须使用同样本的可加阶段。 | [BPSF F13](experimental-sensitivity-continued.md#bpsf-f13) |
 | BALBOA：吞吐曲线的垂直差值是否就是加速倍数？ | 多配置共同变化时，用对照设置图或表标明区别；差值标注保留单位，若主张倍数另列明确分母。 | [BALBOA F10](experimental-sensitivity-continued.md#balboa-f10) |
 | BALBOA：同样的横轴，比较的却不是同一组基线 | 同一系列图复用横轴有助对读，但必须重新标明对照条件、单位和色彩含义；可用并列柱直接标绝对差。 | [BALBOA F11](experimental-cost-continued.md#balboa-f11) |
+| 双对数误差曲线：低噪声下性能是否出现平台？ | 多数量级的概率用双对数折线，采样点用标记；参考线写明等式，未测点留空，不把对数坐标省略值当成零。 | [BP-SF F5](experimental-sensitivity-reliability.md#bpsf-f5) |
+| 同样的绘图模板，换编码对象后结果还能复制吗？ | 多个研究对象可共用标记与图例；若噪声扫描范围不同，必须保留刻度，并用对照文字指出哪些参数同时变化。 | [BP-SF F6](experimental-sensitivity-reliability.md#bpsf-f6) |
+| 同名错误率换了分母：每轮还是整个试验？ | 模型或统计口径切换时分面，纵轴直接写每轮、每样本等分母，图注明确换算公式，图例和正文对名。 | [BP-SF F7](experimental-sensitivity-reliability.md#bpsf-f7) |
+| 颜色、形状相同但线型不同：消融的是调度方式吗？ | 颜色与标记标方法，线型标独立实现条件；若参照也用虚线，给它独立中性色并在图例注明，不用虚线泛指不确定性。 | [BP-SF F8](experimental-sensitivity-reliability.md#bpsf-f8) |
+| 噪声扫描与资源预算：低噪声附近接近不等于处处接近 | 显示完整相关参数范围，少用单点结论替代扫描；同码跨不同噪声模型需分面而非直接拼接。 | [BP-SF F9](experimental-sensitivity-reliability.md#bpsf-f9) |
+| 两条同算法曲线：精度收益有没有成本条件？ | 同时改变多个超参的系列不要称为单变量消融；在图例列组合参数，另图给成本—质量前沿。 | [BP-SF F10](experimental-sensitivity-reliability.md#bpsf-f10) |
+| 跨算法推广：新编码类别是否仍有相近的误差曲线？ | 推广到新对象的图复用方法颜色和轴名称，标题注明对象类别；对近重合系列加差异局部图或表（若有必要）。 | [BP-SF F11](experimental-sensitivity-reliability.md#bpsf-f11) |
+| 三联图的正交编码：比较方法、编码对象与噪声模型 | 多因素折线可让色/形编码方法、线型编码对象，用分面区分不可混同的模型和指标；跨图重用颜色时核对每个图例。 | [BP-SF F17](experimental-sensitivity-reliability.md#bpsf-f17) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

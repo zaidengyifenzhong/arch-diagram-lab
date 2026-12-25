@@ -672,9 +672,9 @@ arXiv v1 标注的是非独占分发许可，不据此转载论文图。本条�
 研究对象：量子纠错解码算法与软件 / BP-SF量子LDPC解码器
 
 [原文来源](https://arxiv.org/pdf/2507.00254v3)
-BP-SF · arXiv v3固定版本；不独立断言正式会议身份或出版商版本一致。本轮仅F1/F4，其余图未在本轮审核范围。v3不是最新版。
+BP-SF · arXiv v3固定版本；不独立断言正式会议身份或出版商版本一致。F1/F4为非实验图；F2/F3/F5–F17为实验图。v3不是最新版。
 
-[查看2个已收录图示条目](../gallery/papers/hpca-2026-bpsf.md) · [F2未收敛率](../docs/experimental-validation.md#bpsf-f2) · [F3精确率和召回率](../docs/experimental-validation.md#bpsf-f3) · [F12复杂度](../docs/experimental-sensitivity-continued.md#bpsf-f12) · [F13条件时延](../docs/experimental-sensitivity-continued.md#bpsf-f13) · [F14均值曲线](../docs/experimental-time.md#bpsf-f14) · [F15 CPU长尾](../docs/experimental-time.md#bpsf-f15) · [F16 GPU估计长尾](../docs/experimental-time.md#bpsf-f16)（同版独立实验轨，F1/F4非实验计数不变）。
+[查看2个已收录图示条目](../gallery/papers/hpca-2026-bpsf.md) · [F2未收敛率](../docs/experimental-validation.md#bpsf-f2) · [F3精确率和召回率](../docs/experimental-validation.md#bpsf-f3) · [F12复杂度](../docs/experimental-sensitivity-continued.md#bpsf-f12) · [F13条件时延](../docs/experimental-sensitivity-continued.md#bpsf-f13) · [F14均值曲线](../docs/experimental-time.md#bpsf-f14) · [F15 CPU长尾](../docs/experimental-time.md#bpsf-f15) · [F16 GPU估计长尾](../docs/experimental-time.md#bpsf-f16) · [F5–F11与F17误差率系列](../docs/experimental-sensitivity-reliability.md#bpsf-f5)（同版共15张实验图；F1/F4非实验计数不变）。
 
 <a id="reading-guide-hpca-2026-dsassassin"></a>
 

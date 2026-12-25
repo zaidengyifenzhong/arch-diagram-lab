@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 61 篇、314 张实验原图：其中固定样本论文 20 篇／114 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 61 篇、322 张实验原图：其中固定样本论文 20 篇／122 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -4094,3 +4094,107 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F11以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bpsf-f5"></a>
+## BP-SF F5：双对数误差曲线：低噪声下性能是否出现平台？
+
+[原文物理 p6](https://arxiv.org/pdf/2507.00254v3#page=6) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#bpsf-f5)
+
+![BP-SF F5：Coprime-BB码的物理误差率与逻辑误差率双对数扫描、虚线LER=p。](assets/hpca-2026-bpsf-F5.png)
+
+署名：Ming Wang、Ang Li、Frank Mueller。*Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD*。[arXiv DOI 10.48550/arXiv.2507.00254](https://doi.org/10.48550/arXiv.2507.00254)。固定样本论文独立实验轨；14页 [arXiv:2507.00254v3](https://arxiv.org/abs/2507.00254v3) PDF，不混用正式会议版图号及许可。源文件 3,414,028 字节，SHA-256 `838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F5图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F5以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bpsf-f6"></a>
+## BP-SF F6：同样的绘图模板，换编码对象后结果还能复制吗？
+
+[原文物理 p7](https://arxiv.org/pdf/2507.00254v3#page=7) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#bpsf-f6)
+
+![BP-SF F6：BB码容量噪声下四个解码器的双对数误差率曲线。](assets/hpca-2026-bpsf-F6.png)
+
+署名：Ming Wang、Ang Li、Frank Mueller。*Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD*。[arXiv DOI 10.48550/arXiv.2507.00254](https://doi.org/10.48550/arXiv.2507.00254)。固定样本论文独立实验轨；14页 [arXiv:2507.00254v3](https://arxiv.org/abs/2507.00254v3) PDF，不混用正式会议版图号及许可。源文件 3,414,028 字节，SHA-256 `838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F6图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F6以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bpsf-f7"></a>
+## BP-SF F7：同名错误率换了分母：每轮还是整个试验？
+
+[原文物理 p7](https://arxiv.org/pdf/2507.00254v3#page=7) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#bpsf-f7)
+
+![BP-SF F7：电路级噪声下BB码每轮逻辑错误率曲线。](assets/hpca-2026-bpsf-F7.png)
+
+署名：Ming Wang、Ang Li、Frank Mueller。*Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD*。[arXiv DOI 10.48550/arXiv.2507.00254](https://doi.org/10.48550/arXiv.2507.00254)。固定样本论文独立实验轨；14页 [arXiv:2507.00254v3](https://arxiv.org/abs/2507.00254v3) PDF，不混用正式会议版图号及许可。源文件 3,414,028 字节，SHA-256 `838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F7图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F7以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bpsf-f8"></a>
+## BP-SF F8：颜色、形状相同但线型不同：消融的是调度方式吗？
+
+[原文物理 p7](https://arxiv.org/pdf/2507.00254v3#page=7) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#bpsf-f8)
+
+![BP-SF F8：同一解码器的实线与蓝虚线采用不同BP更新方案。](assets/hpca-2026-bpsf-F8.png)
+
+署名：Ming Wang、Ang Li、Frank Mueller。*Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD*。[arXiv DOI 10.48550/arXiv.2507.00254](https://doi.org/10.48550/arXiv.2507.00254)。固定样本论文独立实验轨；14页 [arXiv:2507.00254v3](https://arxiv.org/abs/2507.00254v3) PDF，不混用正式会议版图号及许可。源文件 3,414,028 字节，SHA-256 `838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bpsf-f9"></a>
+## BP-SF F9：噪声扫描与资源预算：低噪声附近接近不等于处处接近
+
+[原文物理 p8](https://arxiv.org/pdf/2507.00254v3#page=8) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#bpsf-f9)
+
+![BP-SF F9：Coprime-BB码在电路级噪声下的每轮逻辑错误率。](assets/hpca-2026-bpsf-F9.png)
+
+署名：Ming Wang、Ang Li、Frank Mueller。*Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD*。[arXiv DOI 10.48550/arXiv.2507.00254](https://doi.org/10.48550/arXiv.2507.00254)。固定样本论文独立实验轨；14页 [arXiv:2507.00254v3](https://arxiv.org/abs/2507.00254v3) PDF，不混用正式会议版图号及许可。源文件 3,414,028 字节，SHA-256 `838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F9以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bpsf-f10"></a>
+## BP-SF F10：两条同算法曲线：精度收益有没有成本条件？
+
+[原文物理 p8](https://arxiv.org/pdf/2507.00254v3#page=8) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#bpsf-f10)
+
+![BP-SF F10：Coprime-BB码的不同搜索预算与逻辑错误率。](assets/hpca-2026-bpsf-F10.png)
+
+署名：Ming Wang、Ang Li、Frank Mueller。*Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD*。[arXiv DOI 10.48550/arXiv.2507.00254](https://doi.org/10.48550/arXiv.2507.00254)。固定样本论文独立实验轨；14页 [arXiv:2507.00254v3](https://arxiv.org/abs/2507.00254v3) PDF，不混用正式会议版图号及许可。源文件 3,414,028 字节，SHA-256 `838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F10以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bpsf-f11"></a>
+## BP-SF F11：跨算法推广：新编码类别是否仍有相近的误差曲线？
+
+[原文物理 p8](https://arxiv.org/pdf/2507.00254v3#page=8) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#bpsf-f11)
+
+![BP-SF F11：SHYPS码电路噪声下三种解码器的误差率。](assets/hpca-2026-bpsf-F11.png)
+
+署名：Ming Wang、Ang Li、Frank Mueller。*Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD*。[arXiv DOI 10.48550/arXiv.2507.00254](https://doi.org/10.48550/arXiv.2507.00254)。固定样本论文独立实验轨；14页 [arXiv:2507.00254v3](https://arxiv.org/abs/2507.00254v3) PDF，不混用正式会议版图号及许可。源文件 3,414,028 字节，SHA-256 `838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F11以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bpsf-f17"></a>
+## BP-SF F17：三联图的正交编码：比较方法、编码对象与噪声模型
+
+[原文物理 p13](https://arxiv.org/pdf/2507.00254v3#page=13) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#bpsf-f17)
+
+![BP-SF F17：(a,b)码容量LER对照、(c)电路级每轮LER。](assets/hpca-2026-bpsf-F17.png)
+
+署名：Ming Wang、Ang Li、Frank Mueller。*Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD*。[arXiv DOI 10.48550/arXiv.2507.00254](https://doi.org/10.48550/arXiv.2507.00254)。固定样本论文独立实验轨；14页 [arXiv:2507.00254v3](https://arxiv.org/abs/2507.00254v3) PDF，不混用正式会议版图号及许可。源文件 3,414,028 字节，SHA-256 `838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F17图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F17以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

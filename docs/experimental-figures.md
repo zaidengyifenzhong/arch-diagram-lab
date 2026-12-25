@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **314 张实验原图（61 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **322 张实验原图（61 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,7 +10,7 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/hpca-2026-bpsf-F16.png" alt="BP-SF F16，GPU版本与GPU_Est版本的小提琴，均值及最大值。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/hpca-2026-bpsf-F3.png" alt="BP-SF F3，四种物理错误率下命中精确率与召回率。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/osdi2026-balboa-F10.png" alt="BALBOA F10，预处理+传输吞吐随缓冲区大小变化，垂线标两条件差值。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/hpca-2026-bpsf-F17.png" alt="BP-SF F17：(a,b)码容量LER对照、(c)电路级每轮LER。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/isca-2026-dicephy-F8.png" alt="两种信号质量下符号电压分布、计数和颜色刻度" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/osdi2026-balboa-F11.png" alt="BALBOA F11，FPGA预处理后直达GPU与经CPU内存复制两种延迟，柱间差值标注。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
@@ -27,6 +27,7 @@
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
+- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：8 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：11 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：23 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
@@ -1228,6 +1229,30 @@
 
 <a id="balboa-f10"></a>
 [balboa-f10](experimental-sensitivity-continued.md#balboa-f10)
+
+<a id="bpsf-f5"></a>
+[bpsf-f5](experimental-sensitivity-reliability.md#bpsf-f5)
+
+<a id="bpsf-f6"></a>
+[bpsf-f6](experimental-sensitivity-reliability.md#bpsf-f6)
+
+<a id="bpsf-f7"></a>
+[bpsf-f7](experimental-sensitivity-reliability.md#bpsf-f7)
+
+<a id="bpsf-f8"></a>
+[bpsf-f8](experimental-sensitivity-reliability.md#bpsf-f8)
+
+<a id="bpsf-f9"></a>
+[bpsf-f9](experimental-sensitivity-reliability.md#bpsf-f9)
+
+<a id="bpsf-f10"></a>
+[bpsf-f10](experimental-sensitivity-reliability.md#bpsf-f10)
+
+<a id="bpsf-f11"></a>
+[bpsf-f11](experimental-sensitivity-reliability.md#bpsf-f11)
+
+<a id="bpsf-f17"></a>
+[bpsf-f17](experimental-sensitivity-reliability.md#bpsf-f17)
 
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)

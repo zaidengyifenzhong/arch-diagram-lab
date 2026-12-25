@@ -5967,6 +5967,158 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理基线。§8.2/F9将其对应②和③；缓冲区大小横轴与F10相同，但实验的问题变为去除CPU内存中转的收益。图中20–135μs是相同缓冲区两柱差值，不是红柱全部时间或加速百分比；柱图没有重复试验的置信区间标注。F10与F11不能合在一起推断单个优化的吞吐、时延改善幅度。"
+    },
+    {
+      "id": "hpca-2026-bpsf-f5",
+      "source_id": "hpca-2026-bpsf",
+      "figure": "F5",
+      "physical_page": 6,
+      "asset": "assets/hpca-2026-bpsf-F5.png",
+      "sha256": "7da0c67246fc80d6f2fa589212d8dd34d3f2cefc1560504497da742ebc307e64",
+      "width": 1284,
+      "height": 990,
+      "crop_box_pdf_points": [
+        321,
+        450,
+        535,
+        615
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-A 是码容量噪声模型：仅数据比特独立出错，其他操作理想。纵轴为 LER，不是每轮 LER，也不是解码器运行时间。BP 与 BP-OSD 在较低 p 处出现趋平段；蓝线未画在最左采样位置不能补作零或任意外推。§V 默认每点累计至少100个逻辑错误、另有说明除外，误差线省略；图本身未给出各点置信区间。"
+    },
+    {
+      "id": "hpca-2026-bpsf-f6",
+      "source_id": "hpca-2026-bpsf",
+      "figure": "F6",
+      "physical_page": 7,
+      "asset": "assets/hpca-2026-bpsf-F6.png",
+      "sha256": "ed27ba98ce9f588fe30f7655c44a244d92b8b206c2ba41ac3f984f4466644e1c",
+      "width": 1254,
+      "height": 978,
+      "crop_box_pdf_points": [
+        60,
+        57,
+        269,
+        220
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-A 换用 [[288,12,18]] BB 码，候选集大小从 F5 的8变到20；蓝、橙线接近，正文亦称性能相似。F5、F6 横轴采样范围不同，相似的图形尺寸不代表同一噪声扫描区间。每次解码迭代预算和可完全并行的理论关键路径也不等于实测毫秒。"
+    },
+    {
+      "id": "hpca-2026-bpsf-f7",
+      "source_id": "hpca-2026-bpsf",
+      "figure": "F7",
+      "physical_page": 7,
+      "asset": "assets/hpca-2026-bpsf-F7.png",
+      "sha256": "5853e1e0d7ccb35b9c26f9f202e5653d114c1d9295acfdf4d153c268380c9474",
+      "width": 1272,
+      "height": 1014,
+      "crop_box_pdf_points": [
+        321,
+        57,
+        533,
+        226
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-B 噪声加在门和测量操作，误差可在电路传播；经过 d 轮综合提取后，将整个 LER 用式(11) 换算成每轮指标 1−(1−LER)^(1/d)。这不是简单把总 LER 除以 d，也不是单轮独立实测。图例第一个方案写作 BF-SF，而正文描述 BP-SF；保留原图文字，不自行更换。"
+    },
+    {
+      "id": "hpca-2026-bpsf-f8",
+      "source_id": "hpca-2026-bpsf",
+      "figure": "F8",
+      "physical_page": 7,
+      "asset": "assets/hpca-2026-bpsf-F8.png",
+      "sha256": "fc033de29c3707825b0f411e091b9213333e7ebabccc7db9a030ab9f5dc12b43",
+      "width": 1230,
+      "height": 972,
+      "crop_box_pdf_points": [
+        327,
+        377,
+        532,
+        539
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注明确蓝虚线是 flooding BP，其他解码器（包括蓝实线）使用 layered BP；黑虚线是 LER/Round=p 的参照，非置信区间。图例共享蓝色与圆点表示算法身份，而线型另编码更新方案。蓝实线和橙线在低p处接近，蓝虚线明显偏离；不能仅从颜色推断一条蓝线。"
+    },
+    {
+      "id": "hpca-2026-bpsf-f9",
+      "source_id": "hpca-2026-bpsf",
+      "figure": "F9",
+      "physical_page": 8,
+      "asset": "assets/hpca-2026-bpsf-F9.png",
+      "sha256": "0fae6dced592f729d49c9aaa758063d66498e363b448ea8920b6b7133738fb6a",
+      "width": 1260,
+      "height": 960,
+      "crop_box_pdf_points": [
+        59,
+        106,
+        269,
+        266
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-B 延续电路级指标但换为 [[154,6,16]] coprime-BB 码。正文指出低 p 时 BP-SF 误差率略高但可比，高 p 区与 BP-OSD 间差距增大。并行执行时约200迭代的关键路径是假设，不是该图测量结果。F5 同码但噪声模型和纵轴不同。"
+    },
+    {
+      "id": "hpca-2026-bpsf-f10",
+      "source_id": "hpca-2026-bpsf",
+      "figure": "F10",
+      "physical_page": 8,
+      "asset": "assets/hpca-2026-bpsf-F10.png",
+      "sha256": "928b3beab500c2404833f77d48e796757b515622db4584b4f6614ca9b3c4864e",
+      "width": 1254,
+      "height": 966,
+      "crop_box_pdf_points": [
+        60,
+        435,
+        269,
+        596
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-B 对 [[126,12,10]] 码同时增加两项采样预算。正文给出约3000迭代与最高10000迭代的代价差别；因此橙线表现较好也带有资源成本。横轴是物理误差率，不是迭代数；F12 才将复杂度作为另一轴。"
+    },
+    {
+      "id": "hpca-2026-bpsf-f11",
+      "source_id": "hpca-2026-bpsf",
+      "figure": "F11",
+      "physical_page": 8,
+      "asset": "assets/hpca-2026-bpsf-F11.png",
+      "sha256": "d9f32cc6ed5deeb879354f02fd3017e4d1fd178b2536c1a14a0b88c552ff2f16",
+      "width": 1224,
+      "height": 978,
+      "crop_box_pdf_points": [
+        327,
+        57,
+        531,
+        220
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-B 测试另一类 qLDPC 码 SHYPS [[225,16,8]]，图例是 BP-SF、BP1000-OSD10 与 BP1000。这里呈现的是误差率接近，不是相同运行时或硬件占用；正文指出所需并行试验较少，但没有用这幅图量出速度。"
+    },
+    {
+      "id": "hpca-2026-bpsf-f17",
+      "source_id": "hpca-2026-bpsf",
+      "figure": "F17",
+      "physical_page": 13,
+      "asset": "assets/hpca-2026-bpsf-F17.png",
+      "sha256": "bc564714536564e238826a494bb72d830d0d7d79172fc97bd463b5c2e9ebf97c",
+      "width": 3060,
+      "height": 804,
+      "crop_box_pdf_points": [
+        50,
+        57,
+        560,
+        191
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注：(a,b) 各自比较两种编码对象，线型区分对象而颜色/标记区分方法；[[72,12,6]] 码在同随机种子下 BP 与 BP-OSD 有相同错误率，两线重合不表示缺测。面板(c) 切换为电路级噪声与每轮 LER，横轴范围也变。黑虚线是各面板对应参照，并非共同的数值数据系列。"
     }
   ],
   "sources": {
@@ -7195,8 +7347,8 @@
       "url": "https://arxiv.org/pdf/2507.00254v3",
       "bytes": 3414028,
       "sha256": "838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10",
-      "license_evidence": "Exact version CC BY 4.0 evidenced by https://arxiv.org/abs/2507.00254v3 and existing nonexperimental license record; retrieved PDF SHA-256 matches F1/F4 source. F14–F16 and §VI inspected, no separately credited figure elements visible. Same source digest; F2/F3 captions and §III inspected, no separately credited elements visible. Same source digest; F12/F13 captions and §V-C inspected, no separately credited elements visible.",
-      "modifications": "Whole F14–F16 cropped at 432 dpi; legends, points, labels, axes retained. Whole F2/F3 cropped at 432 dpi with labels and legends. Whole F12/F13 cropped at 432 dpi with labels and legends.",
+      "license_evidence": "Exact version CC BY 4.0 evidenced by https://arxiv.org/abs/2507.00254v3 and existing nonexperimental license record; retrieved PDF SHA-256 matches F1/F4 source. F14–F16 and §VI inspected, no separately credited figure elements visible. Same source digest; F2/F3 captions and §III inspected, no separately credited elements visible. Same source digest; F12/F13 captions and §V-C inspected, no separately credited elements visible. 同一 CC BY 4.0 精确 v3 PDF，复核 F5–F11 与 F17 图页、正文 §V–B 及图注，无另行署名或许可例外。",
+      "modifications": "Whole F14–F16 cropped at 432 dpi; legends, points, labels, axes retained. Whole F2/F3 cropped at 432 dpi with labels and legends. Whole F12/F13 cropped at 432 dpi with labels and legends. F5–F11 与 F17 完整图裁切为 432 dpi。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
