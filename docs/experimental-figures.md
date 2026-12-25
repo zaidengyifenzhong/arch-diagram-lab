@@ -2,14 +2,14 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **202 张实验原图（42 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **204 张实验原图（42 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2024-chiplet-gym-F10.png" alt="Chiplet-Gym F10：128芯粒数上限下十次SA与PPO独立搜索及末段局部图。" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/hpca-2026-nugget-F5.png" alt="Nugget F5：不同工作负载Arm/x86、K-means与Random(50)的有符号预测误差柱。" width="240">](experimental-browse.md#browse-validation) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/hpca-2026-nugget-F6.png" alt="Nugget F6：按工作负载分面的marker hook执行次数占IRBB执行次数比例柱状图。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2023-dcra-F6.png" alt="DCRA F6：三种PU/Tile粒度，WK/R22六应用的吞吐与能效分组柱。" width="240">](experimental-browse.md#browse-sensitivity) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2023-dcra-F9.png" alt="DCRA F9：上SRAM、下HBM两组逻辑／内存／网络能耗占比，五工作负载与R25/R26。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/hpca-2026-nugget-F2.png" alt="Nugget F2：Arm/x86的NPB程序区间分析开销，两排分别为Nugget与LoopPoint。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
@@ -20,7 +20,7 @@
 - [缩略图：分解、成本](experimental-browse-analysis.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [时间序列](experimental-time.md)：17 张完整原图。
-- [预测、验证与工作量](experimental-validation.md)：26 张完整原图。
+- [预测、验证与工作量](experimental-validation.md)：28 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
@@ -277,6 +277,12 @@
 
 <a id="nugget-f5"></a>
 [nugget-f5](experimental-validation.md#nugget-f5)
+
+<a id="nugget-f6"></a>
+[nugget-f6](experimental-validation.md#nugget-f6)
+
+<a id="nugget-f7"></a>
+[nugget-f7](experimental-validation.md#nugget-f7)
 
 <a id="pipm-f15"></a>
 [pipm-f15](experimental-sensitivity.md#pipm-f15)

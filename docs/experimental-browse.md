@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **202 张实验原图（42 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **204 张实验原图（42 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -52,6 +52,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **标记执行次数占比，是测量时间开销吗？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F6.png" alt="Nugget F6：按工作负载分面的marker hook执行次数占IRBB执行次数比例柱状图。" width="260">](../experimental/assets/hpca-2026-nugget-F6.png)<br>[读法](experimental-validation.md#nugget-f6) · [署名](../experimental/README.md#nugget-f6) | 单一归一化内部计数用同单位的排序柱状图，注明分母与分面、保留极端样本；若主张时间开销，另测有无标记的时间差，而非把次数百分比当作耗时百分比。 |
+| **真实硬件校验能给模拟误差提供上界吗？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F7.png" alt="Nugget F7：五个NPB负载的模拟配置对及真实硬件平台对的绝对加速比预测误差点图。" width="260">](../experimental/assets/hpca-2026-nugget-F7.png)<br>[读法](experimental-validation.md#nugget-f7) · [署名](../experimental/README.md#nugget-f7) | 少量异质的成对比较保留原始点，按工作负载和来源编码，注明每点比较对象及误差定义；无需强行用箱线概括有限配置对。 |
 | **预测误差跨过零且少数极大时，如何保留读图意义？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F5.png" alt="Nugget F5：不同工作负载Arm/x86、K-means与Random(50)的有符号预测误差柱。" width="260">](../experimental/assets/hpca-2026-nugget-F5.png)<br>[读法](experimental-validation.md#nugget-f5) · [署名](../experimental/README.md#nugget-f5) | 有符号偏差用以零为中心的发散柱，以文字或另窗保留轴外真实值；配对同一负载与机器，标注采样数量、参考与真实运行范围。 |
 | **优化算法不同随机种子的最优目标值怎样比较？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F11.png" alt="Chiplet-Gym F11：两种芯粒数上界下，SA与RL十次运行各自的最高目标值。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F11.png)<br>[读法](experimental-validation.md#chiplet-gym-f11) · [署名](../experimental/README.md#chiplet-gym-f11) | 两种预算分面，每个种子或独立运行保留一项最终统计并标明取最大值的过程；连接线用于类别对照，不是收敛曲线；避免把纵轴缩放当作稳定性差异。 |
 | **微小的重叠收益，为什么要同时展示实测与预测？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F1.png" alt="IterSim F1：DP overlap 与 EP overlap 的实测步时收益以及三个模拟器的预测，红叉表示不支持。" width="260">](../experimental/assets/arxiv-2026-itersim-F1.png)<br>[读法](experimental-validation.md#itersim-f1) · [署名](../experimental/README.md#itersim-f1) | 同一配置的重叠开/关配对收益用分组柱，保留零线、明确基线和收益单位；小收益需要额外的不确定性证据，未支持不画作零。 |

@@ -51,7 +51,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 0／0 | 4／20 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-cost.md#redon-f11) |
 | [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 0／0 | 2／17 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-components.md#crest-f14) |
 | [文件、存储与缓存软件](#experimental-object-文件、存储与缓存软件) | 0／0 | 3／28 | A Logically Disaggregated Cache for Replicated Storage Systems · [F10](../docs/experimental-sensitivity.md#ldc-f10) |
-| [程序与网络分析、测试、追踪工具](#experimental-object-程序与网络分析、测试、追踪工具) | 1／4 | 0／0 | Nugget: Portable Program Snippets · [F2](../docs/experimental-cost-continued.md#nugget-f2) |
+| [程序与网络分析、测试、追踪工具](#experimental-object-程序与网络分析、测试、追踪工具) | 1／6 | 0／0 | Nugget: Portable Program Snippets · [F2](../docs/experimental-cost-continued.md#nugget-f2) |
 | [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／4 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-components.md#fused3s-f7) |
 | [EDA工具与电路设计表示](#experimental-object-eda工具与电路设计表示) | 0／0 | 4／15 | HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization · [F5](../docs/experimental-cost.md#hypas-f5) |
 | [机器学习训练与推理系统](#experimental-object-机器学习训练与推理系统) | 0／0 | 7／12 | DeepServe: Serverless Large Language Model Serving at Scale · [F6](../docs/experimental-sensitivity.md#deepserve-f6) |
@@ -348,7 +348,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
-| **Nugget: Portable Program Snippets**<br>唯一 ID：`hpca-2026-nugget`<br>arXiv:2509.02873v2, 31 January 2026, 15-page preprint; not asserted identical to publisher edition | [F2](../docs/experimental-cost-continued.md#nugget-f2) · [F3](../docs/experimental-cost-continued.md#nugget-f3) · [F4](../docs/experimental-sensitivity-continued.md#nugget-f4) · [F5](../docs/experimental-validation.md#nugget-f5) | 未收录同版机制原图 |
+| **Nugget: Portable Program Snippets**<br>唯一 ID：`hpca-2026-nugget`<br>arXiv:2509.02873v2, 31 January 2026, 15-page preprint; not asserted identical to publisher edition | [F2](../docs/experimental-cost-continued.md#nugget-f2) · [F3](../docs/experimental-cost-continued.md#nugget-f3) · [F4](../docs/experimental-sensitivity-continued.md#nugget-f4) · [F5](../docs/experimental-validation.md#nugget-f5) · [F6](../docs/experimental-validation.md#nugget-f6) · [F7](../docs/experimental-validation.md#nugget-f7) | 未收录同版机制原图 |
 
 <a id="object-矩阵与张量计算内核"></a>
 

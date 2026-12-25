@@ -81,6 +81,8 @@
   "itersim-f10": "docs/experimental-validation.md#itersim-f10",
   "chiplet-gym-f11": "docs/experimental-validation.md#chiplet-gym-f11",
   "nugget-f5": "docs/experimental-validation.md#nugget-f5",
+  "nugget-f6": "docs/experimental-validation.md#nugget-f6",
+  "nugget-f7": "docs/experimental-validation.md#nugget-f7",
   "pipm-f15": "docs/experimental-sensitivity.md#pipm-f15",
   "原图卡同一负载的三档带宽": "docs/experimental-sensitivity.md#原图卡同一负载的三档带宽",
   "pipm-evidence-boundary": "docs/experimental-sensitivity.md#pipm-evidence-boundary",

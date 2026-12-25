@@ -3839,6 +3839,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "图注与§V：固定64×64 PU、相同chiplet数、总SRAM及二分带宽；1/4/16 PU每tile对应64×64、32×32、16×16 tiles，合并粒度同时改变局部SRAM及网络资源组织。以1 PU/tile为基准，PAGE吞吐增益大，但每瓦吞吐下降；不能将吞吐收益解释为增加PU总数或等同于能效收益。来自模拟与模型，不是硅片测量。"
+    },
+    {
+      "id": "hpca-2026-nugget-f6",
+      "source_id": "hpca-2026-nugget",
+      "figure": "F6",
+      "physical_page": 10,
+      "asset": "assets/hpca-2026-nugget-F6.png",
+      "sha256": "05e48d6f585c13900a9e17c83afd515fecfa38c9f9d5f6e3dd40a8de2432f6d2",
+      "width": 1530,
+      "height": 1260,
+      "crop_box_pdf_points": [
+        46,
+        50,
+        301,
+        260
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-B3与图注：分子是F5随机选取的nuggets中marker hook的执行次数，分母是每个工作负载及输入组合的所有nugget执行期间IRBB执行总次数，不是CPU周期、运行时间或机器指令总数。is_C为19.1%，正文指出频繁进入很短的并行区令hook次数过多，可能污染F5的预测误差；显示0.00的柱仅能确认按显示精度舍入为0.00。作者给出的单线程10%、多线程1%是经验性建议，而非经普遍验证的阈值；其他负载的次数与误差相关性不明显。gem5直接标记区间时无需此真实硬件hook开销。"
+    },
+    {
+      "id": "hpca-2026-nugget-f7",
+      "source_id": "hpca-2026-nugget",
+      "figure": "F7",
+      "physical_page": 11,
+      "asset": "assets/hpca-2026-nugget-F7.png",
+      "sha256": "11064d21a7175556131b9e68373428fc35d22ae870d597e411739e07ed8091bc",
+      "width": 1512,
+      "height": 450,
+      "crop_box_pdf_points": [
+        311,
+        50,
+        563,
+        125
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-A及Table III：NPB Class A单线程，k=20，K-means样本。一个点为某对模拟配置或某对真实硬件平台的预测speedup相对完整执行speedup的绝对误差；0.1表示10%误差，不是0.1秒、目标运行时间误差或独立重复实验。蓝点与橙点具有不同的配置对集合；cg/ep/is在不同硬件对上分散，ft却有模拟误差高于硬件误差的反例。因此实机可快速筛出不稳定样本但不能给模拟误差上界。真实硬件包含hook开销，模拟中gem5直接标记，二者测量边界不同；不要把这组点解释为置信区间或相同平台逐点配对。"
     }
   ],
   "sources": {

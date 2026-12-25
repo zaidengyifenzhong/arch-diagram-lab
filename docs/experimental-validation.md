@@ -491,3 +491,41 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 **数据 → 画法：** 有符号偏差用以零为中心的发散柱，以文字或另窗保留轴外真实值；配对同一负载与机器，标注采样数量、参考与真实运行范围。 对读 [F2/F3区间分析开销](experimental-cost-continued.md#nugget-f2)。
 
 </details>
+
+<a id="nugget-f6"></a>
+## 原图卡：标记执行次数占比，是测量时间开销吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Nugget F6：按工作负载分面的marker hook执行次数占IRBB执行次数比例柱状图。](../experimental/assets/hpca-2026-nugget-F6.png)](../experimental/assets/hpca-2026-nugget-F6.png)
+
+**F6，物理 p10，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f6) · [原文](https://arxiv.org/pdf/2509.02873v2#page=10)。
+
+**先看图：** is_C柱为19.1%，能否认为程序有19.1%的时间消耗在hook上？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-B3与图注：分子是F5随机选取的nuggets中marker hook的执行次数，分母是每个工作负载及输入组合的所有nugget执行期间IRBB执行总次数，不是CPU周期、运行时间或机器指令总数。is_C为19.1%，正文指出频繁进入很短的并行区令hook次数过多，可能污染F5的预测误差；显示0.00的柱仅能确认按显示精度舍入为0.00。作者给出的单线程10%、多线程1%是经验性建议，而非经普遍验证的阈值；其他负载的次数与误差相关性不明显。gem5直接标记区间时无需此真实硬件hook开销。
+
+**数据 → 画法：** 单一归一化内部计数用同单位的排序柱状图，注明分母与分面、保留极端样本；若主张时间开销，另测有无标记的时间差，而非把次数百分比当作耗时百分比。 对读 [F5运行时间预测](#nugget-f5) · [F7测量边界](#nugget-f7)。
+
+</details>
+
+<a id="nugget-f7"></a>
+## 原图卡：真实硬件校验能给模拟误差提供上界吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Nugget F7：五个NPB负载的模拟配置对及真实硬件平台对的绝对加速比预测误差点图。](../experimental/assets/hpca-2026-nugget-F7.png)](../experimental/assets/hpca-2026-nugget-F7.png)
+
+**F7，物理 p11，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f7) · [原文](https://arxiv.org/pdf/2509.02873v2#page=11)。
+
+**先看图：** 橙色点普遍较低时，是否可以认为蓝色误差一定不超过真实硬件误差？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-A及Table III：NPB Class A单线程，k=20，K-means样本。一个点为某对模拟配置或某对真实硬件平台的预测speedup相对完整执行speedup的绝对误差；0.1表示10%误差，不是0.1秒、目标运行时间误差或独立重复实验。蓝点与橙点具有不同的配置对集合；cg/ep/is在不同硬件对上分散，ft却有模拟误差高于硬件误差的反例。因此实机可快速筛出不稳定样本但不能给模拟误差上界。真实硬件包含hook开销，模拟中gem5直接标记，二者测量边界不同；不要把这组点解释为置信区间或相同平台逐点配对。
+
+**数据 → 画法：** 少量异质的成对比较保留原始点，按工作负载和来源编码，注明每点比较对象及误差定义；无需强行用箱线概括有限配置对。 对读 [F5运行时间预测](#nugget-f5) · [F6测量边界](#nugget-f6)。
+
+</details>

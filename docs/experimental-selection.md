@@ -197,6 +197,8 @@
 | 线程数改变时，归一化耗时的参照也改变了吗？ | 参数扫描分组以共用参照时间为前提；把线程数、输入与基线写清，保留非单调和小变化的负载。 | [Nugget F4](experimental-sensitivity-continued.md#nugget-f4) |
 | 预测误差跨过零且少数极大时，如何保留读图意义？ | 有符号偏差用以零为中心的发散柱，以文字或另窗保留轴外真实值；配对同一负载与机器，标注采样数量、参考与真实运行范围。 | [Nugget F5](experimental-validation.md#nugget-f5) |
 | PU总数不变，合并Tile为什么仍可能损失能效？ | 离散硬件组织方案用共用图例的分面柱状图，同时标注不变量及随配置变化的资源；用吞吐与每瓦吞吐两排揭示取舍，避免仅展示加速比。 | [DCRA F6](experimental-sensitivity-continued.md#dcra-f6) |
+| 标记执行次数占比，是测量时间开销吗？ | 单一归一化内部计数用同单位的排序柱状图，注明分母与分面、保留极端样本；若主张时间开销，另测有无标记的时间差，而非把次数百分比当作耗时百分比。 | [Nugget F6](experimental-validation.md#nugget-f6) |
+| 真实硬件校验能给模拟误差提供上界吗？ | 少量异质的成对比较保留原始点，按工作负载和来源编码，注明每点比较对象及误差定义；无需强行用箱线概括有限配置对。 | [Nugget F7](experimental-validation.md#nugget-f7) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |
