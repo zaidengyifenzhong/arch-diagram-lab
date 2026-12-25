@@ -769,3 +769,32 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 资源限制实验明确控制的是宿主还是目标；使用三档分组柱和统一组内基线，若需证明绝对稳定性可另附绝对秒数。 对读 [F14 工具流程](design-execution.md#rteaal-input-output)，区别宿主执行模型与目标 RTL 结构。
 
 </details>
+
+**先看代码再核对：** 作者脚本也选择 8 核目标，并把进程绑定到一个 CPU。直接运行就能重画 F21 吗？先找目标设计、宿主控制、对照组和重复次数。
+
+<details><summary>核对论文与计时入口</summary>
+
+[作者计时入口（固定提交，静态核对）](https://github.com/TAC-UCB/RTeAAL-Sim/blob/a41492ee3177a15a01f3583fd7e08010b2ab3886/experiments/RTeAALSim_perf.sh#L5-L18)选择 8-core RocketChip、Dhrystone、七种 kernel；[L23–L49](https://github.com/TAC-UCB/RTeAAL-Sim/blob/a41492ee3177a15a01f3583fd7e08010b2ab3886/experiments/RTeAALSim_perf.sh#L23-L49)使用 CPU affinity 限定宿主 CPU，逐次计时并保存日志。不等于 F21 的 8-core SmallBOOM、PSU 及 Intel CAT 三档 LLC；绑核不是缓存容量分配。脚本可读到空重复次数参数的 10 次回退值，而 [§7.1](https://arxiv.org/pdf/2601.18140v1#page=11)报告 3 次均值。这一入口没有建立 F21 各条件的 Verilator 分母、归一化及绘图；[作者 README](https://github.com/TAC-UCB/RTeAAL-Sim/blob/a41492ee3177a15a01f3583fd7e08010b2ab3886/README.md#obtaining-rtl-design-files)说明大部分评估 RTL 不随仓库提供。先核对所需输入、宿主配置和结果处理，再考虑复现。另见 [F20](experimental-validation.md#rteaal-f20) 的逐工况最优选择。
+
+这里只核对固定提交的计时入口，未运行代码，也不声称没有其他原图生成脚本或完整 artifact。
+
+</details>
+
+<a id="rteaal-f8"></a>
+## 原图卡：RTeAAL Sim F8：动机中的编译代价反例
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两种模拟器在相同八类目标规模上各自的编译秒数和峰值内存 MB，两幅对数轴柱图](../experimental/assets/asplos-2026-rteaal-F8.png)](../experimental/assets/asplos-2026-rteaal-F8.png)
+
+**F8，物理 p5，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#rteaal-f8) · [原文](https://arxiv.org/pdf/2601.18140v1#page=5)。
+
+**先看图：** F7 的前端改善伴随什么代价？上下两个数量级可以直接相乘或相加吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3 以同一 AWS Graviton 4、clang -O3 条件比较 Verilator、ESSENT 的编译成本；图中上下分别为编译秒数、峰值内存 MB，均为对数刻度。随着目标核数增加，ESSENT 的额外编译开销明显；这不同于后文 F15 的七种 RTeAAL kernel，也不同于 F18 的 Intel Xeon 模拟耗时。不能由两枚柱的视觉高度求绝对差或把不同量纲相加；也不能用编译峰值内存代替运行时内存。
+
+**数据 → 画法：** 两个代价指标共享同一离散设计顺序；使用分面、共同图例及明确对数轴，并让读者对照 F7 的机制动机。 对读 [F14 工具流程](design-execution.md#rteaal-input-output)，先量化已有模拟器瓶颈，再解释张量表示设计。
+
+</details>

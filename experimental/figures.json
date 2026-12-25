@@ -5188,6 +5188,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§7.5 在 Intel Xeon 上用 Cache Allocation Technology 限制宿主 LLC，模拟同一8-core SmallBOOM；横轴 10.5、7、3.5 MB（容量从大到小）。PSU 相对于 Verilator 为1.32、1.51、1.55，ESSENT 相对速度下降；基线每组重新归一化为1。图证明的是相对趋势，不能由分组比值单独恢复绝对耗时或 Verilator 在缩减容量时的变化。此实验针对宿主缓存而非目标 RTL cache 或产品性能。"
+    },
+    {
+      "id": "asplos-2026-rteaal-f7",
+      "source_id": "asplos-2026-rteaal",
+      "figure": "F7",
+      "physical_page": 5,
+      "asset": "assets/asplos-2026-rteaal-F7.png",
+      "sha256": "f958ccd3799736e18922c94a09364af8f53821a4e40c20d915c2bcfa867fe7fd",
+      "width": 1356,
+      "height": 756,
+      "crop_box_pdf_points": [
+        326,
+        72,
+        552,
+        198
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "不是。§3 在 AWS Graviton 4 上模拟 RocketChip 与 SmallBOOM 的 1/4/8/12 核设计（Dhrystone），报告宿主 CPU 流水线槽位 top-down 分解，Others 合并 backend-bound 与 retiring。每根柱总量固定 100%，不是目标 RTL 执行周期组成，也没有提供槽位总数；类别份额下降不能推出绝对耗时同比下降。 正文概括 ESSENT 的前端与错误推测份额均较低，但 small-8、small-12 的橙色前端段实际上高于对应蓝色前端段；合并两类后的整体变化与单类变化应分开判断。保留图文差异。脚注3明确 ESSENT 选用其 activity-oblivious -O2 模拟器优化，而主文说共同 C++ 编译标志为 clang -O3；两层参数不是相互矛盾的同一个选项。"
+    },
+    {
+      "id": "asplos-2026-rteaal-f8",
+      "source_id": "asplos-2026-rteaal",
+      "figure": "F8",
+      "physical_page": 5,
+      "asset": "assets/asplos-2026-rteaal-F8.png",
+      "sha256": "c089514e3296dc490ccb5bc7fb2cd12ee15719e0ccf65dca6d9b63ce8dd58236",
+      "width": 1302,
+      "height": 720,
+      "crop_box_pdf_points": [
+        329,
+        276,
+        546,
+        396
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3 以同一 AWS Graviton 4、clang -O3 条件比较 Verilator、ESSENT 的编译成本；图中上下分别为编译秒数、峰值内存 MB，均为对数刻度。随着目标核数增加，ESSENT 的额外编译开销明显；这不同于后文 F15 的七种 RTeAAL kernel，也不同于 F18 的 Intel Xeon 模拟耗时。不能由两枚柱的视觉高度求绝对差或把不同量纲相加；也不能用编译峰值内存代替运行时内存。"
     }
   ],
   "sources": {
@@ -6263,8 +6301,8 @@
       "url": "https://arxiv.org/pdf/2601.18140v1",
       "bytes": 1495136,
       "sha256": "801ca48e4362ae9c9f6b5414a8c94943d3e8a0c7358d29fa91dd12a908572a40",
-      "license_evidence": "Exact arXiv v1 abstract page explicitly links CC BY 4.0; PDF SHA-256 equals prior public nonexperimental source. F15–17, captions and §7.1–7.3 reviewed; no separate credit or license exception observed. F18–21 are the authors’ own comparisons, captions and §7.3–7.5 reviewed; same SHA and exact CC BY 4.0 v1. No separate third-party chart attribution or license exception observed.",
-      "modifications": "Whole F15–17 cropped at 432 dpi without caption; preserve axes, legends, plotted points and line styles. Whole F18–21 at 432 dpi, preserve panel markings, clipped-bar value labels, legends and axes; exclude captions.",
+      "license_evidence": "Exact arXiv v1 abstract page explicitly links CC BY 4.0; PDF SHA-256 equals prior public nonexperimental source. F15–17, captions and §7.1–7.3 reviewed; no separate credit or license exception observed. F18–21 are the authors’ own comparisons, captions and §7.3–7.5 reviewed; same SHA and exact CC BY 4.0 v1. No separate third-party chart attribution or license exception observed. F7/F8 authors’ own motivation experiments, captions and §3 including footnote 3 inspected; same SHA and exact CC BY 4.0 v1. No separate third-party chart attribution or license exception observed.",
+      "modifications": "Whole F15–17 cropped at 432 dpi without caption; preserve axes, legends, plotted points and line styles. Whole F18–21 at 432 dpi, preserve panel markings, clipped-bar value labels, legends and axes; exclude captions. Whole F7/F8 at 432 dpi, preserve stacked bars, axes, panel boundaries and legends; exclude captions.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

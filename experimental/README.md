@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 53 篇、273 张实验原图：其中固定样本论文 12 篇／73 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 53 篇、275 张实验原图：其中固定样本论文 12 篇／75 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -3561,3 +3561,29 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F21图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F21以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="rteaal-f7"></a>
+## RTeAAL F7：RTeAAL Sim F7：动机中的宿主前端瓶颈组成
+
+[原文物理 p5](https://arxiv.org/pdf/2601.18140v1#page=5) · [读图与统计边界](../docs/experimental-components-continued.md#rteaal-f7)
+
+![Verilator 与 ESSENT 对八种目标设计的并列百分比堆叠柱，区分前端、错误推测和其他](assets/asplos-2026-rteaal-F7.png)
+
+署名：Yan Zhu、Boru Chen、Christopher W. Fletcher、Nandeeka Nayak。*RTeAAL Sim: Using Tensor Algebra to Represent and Accelerate RTL Simulation (Extended Version)*。[arXiv DOI 10.48550/arXiv.2601.18140](https://doi.org/10.48550/arXiv.2601.18140)。固定样本论文独立实验轨；20页 [arXiv:2601.18140v1](https://arxiv.org/abs/2601.18140v1) PDF，不混用正式会议版图号及许可。源文件 1,495,136 字节，SHA-256 `801ca48e4362ae9c9f6b5414a8c94943d3e8a0c7358d29fa91dd12a908572a40`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F7图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F7以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="rteaal-f8"></a>
+## RTeAAL F8：RTeAAL Sim F8：动机中的编译代价反例
+
+[原文物理 p5](https://arxiv.org/pdf/2601.18140v1#page=5) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#rteaal-f8)
+
+![两种模拟器在相同八类目标规模上各自的编译秒数和峰值内存 MB，两幅对数轴柱图](assets/asplos-2026-rteaal-F8.png)
+
+署名：Yan Zhu、Boru Chen、Christopher W. Fletcher、Nandeeka Nayak。*RTeAAL Sim: Using Tensor Algebra to Represent and Accelerate RTL Simulation (Extended Version)*。[arXiv DOI 10.48550/arXiv.2601.18140](https://doi.org/10.48550/arXiv.2601.18140)。固定样本论文独立实验轨；20页 [arXiv:2601.18140v1](https://arxiv.org/abs/2601.18140v1) PDF，不混用正式会议版图号及许可。源文件 1,495,136 字节，SHA-256 `801ca48e4362ae9c9f6b5414a8c94943d3e8a0c7358d29fa91dd12a908572a40`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

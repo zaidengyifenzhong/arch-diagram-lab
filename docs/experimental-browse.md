@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **273 张实验原图（53 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **275 张实验原图（53 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -101,6 +101,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **RTeAAL Sim F8：动机中的编译代价反例**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F8.png" alt="两种模拟器在相同八类目标规模上各自的编译秒数和峰值内存 MB，两幅对数轴柱图" width="260">](../experimental/assets/asplos-2026-rteaal-F8.png)<br>[读法](experimental-sensitivity-continued.md#rteaal-f8) · [署名](../experimental/README.md#rteaal-f8) | 两个代价指标共享同一离散设计顺序；使用分面、共同图例及明确对数轴，并让读者对照 F7 的机制动机。 |
 | **RTeAAL Sim F21：缩减宿主 LLC 的条件扫描**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F21.png" alt="Intel Xeon 8 核目标 SmallBOOM 的三档 LLC 容量，Verilator=1 的分组柱图" width="260">](../experimental/assets/asplos-2026-rteaal-F21.png)<br>[读法](experimental-sensitivity-continued.md#rteaal-f21) · [署名](../experimental/README.md#rteaal-f21) | 资源限制实验明确控制的是宿主还是目标；使用三档分组柱和统一组内基线，若需证明绝对稳定性可另附绝对秒数。 |
 | **RTeAAL Sim F19：编译优化开关改变排序**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F19.png" alt="clang -O0 下三种模拟器的目标规模扫描，模拟时间纵轴最高10000秒" width="260">](../experimental/assets/asplos-2026-rteaal-F19.png)<br>[读法](experimental-sensitivity-continued.md#rteaal-f19) · [署名](../experimental/README.md#rteaal-f19) | 消融实验固定设计规模、平台和方法编码；并排面板尽量共享纵轴，若数量级不同则显式标注各自轴范围和对照条件。 |
 | **RTeAAL Sim F18：相同执行配置下的模拟器规模比较**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F18.png" alt="Verilator、ESSENT 与 PSU 在 1–24 目标核下的模拟时间曲线" width="260">](../experimental/assets/asplos-2026-rteaal-F18.png)<br>[读法](experimental-sensitivity-continued.md#rteaal-f18) · [署名](../experimental/README.md#rteaal-f18) | 规模比较用共享目标核数、统一单位的折线；若要解释完整成本，单独显示编译条件及运行次数。 |

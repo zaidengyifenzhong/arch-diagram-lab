@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **273 张实验原图（53 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **275 张实验原图（53 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,8 +10,8 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/isca-2026-chime-F17.png" alt="CHIME F17：GPU与CHIME PIM两行，S0/S1子批的Proj/FF、QKV Gen、ATTENTION和传输时间，横轴μs。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/asplos-2026-rteaal-F20.png" alt="四种宿主机、各目标 RTL 设计的三组归一化柱；超轴 ESSENT 柱标真实数值" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/asplos-2026-rteaal-F21.png" alt="Intel Xeon 8 核目标 SmallBOOM 的三档 LLC 容量，Verilator=1 的分组柱图" width="240">](experimental-browse.md#browse-sensitivity) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/isca-2026-chime-F14.png" alt="CHIME F14：MHA/GQA两组，Token Length 512–8192，R-DP、Base、+Relayout、+Pipeline四类延迟柱，红字超轴标注。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/asplos-2026-rteaal-F8.png" alt="两种模拟器在相同八类目标规模上各自的编译秒数和峰值内存 MB，两幅对数轴柱图" width="240">](experimental-browse.md#browse-sensitivity) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/asplos-2026-rteaal-F7.png" alt="Verilator 与 ESSENT 对八种目标设计的并列百分比堆叠柱，区分前端、错误推测和其他" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/isca-2026-chime-F16.png" alt="CHIME F16：左六种预填充/解码批量组合的PCIe开销百分比；右四种配置的能耗堆叠，FC、Attn、BG、Other。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
@@ -24,9 +24,9 @@
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
-- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：40 张完整原图。
+- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：41 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：9 张完整原图。
-- [分解、消融与内部指标（续）](experimental-components-continued.md)：18 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：19 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -1122,6 +1122,9 @@
 <a id="rteaal-f21"></a>
 [rteaal-f21](experimental-sensitivity-continued.md#rteaal-f21)
 
+<a id="rteaal-f8"></a>
+[rteaal-f8](experimental-sensitivity-continued.md#rteaal-f8)
+
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)
 
@@ -1202,6 +1205,9 @@
 
 <a id="chime-f14"></a>
 [chime-f14](experimental-components-continued.md#chime-f14)
+
+<a id="rteaal-f7"></a>
+[rteaal-f7](experimental-components-continued.md#rteaal-f7)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

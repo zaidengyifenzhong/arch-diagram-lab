@@ -268,6 +268,8 @@
 | RTeAAL Sim F19：编译优化开关改变排序 | 消融实验固定设计规模、平台和方法编码；并排面板尽量共享纵轴，若数量级不同则显式标注各自轴范围和对照条件。 | [RTeAAL F19](experimental-sensitivity-continued.md#rteaal-f19) |
 | RTeAAL Sim F20：按宿主和目标设计分组的相对速度 | 跨工况归一化用同组基线、明确 1 的含义；若截断超高柱，逐个标数，注明配置选择规则和性能反例。 | [RTeAAL F20](experimental-validation.md#rteaal-f20) |
 | RTeAAL Sim F21：缩减宿主 LLC 的条件扫描 | 资源限制实验明确控制的是宿主还是目标；使用三档分组柱和统一组内基线，若需证明绝对稳定性可另附绝对秒数。 | [RTeAAL F21](experimental-sensitivity-continued.md#rteaal-f21) |
+| RTeAAL Sim F7：动机中的宿主前端瓶颈组成 | 动机分析采用同组相邻的 100% 堆叠柱，明确分类口径；其后配独立耗时或代价图，不把占比当总量。 | [RTeAAL F7](experimental-components-continued.md#rteaal-f7) |
+| RTeAAL Sim F8：动机中的编译代价反例 | 两个代价指标共享同一离散设计顺序；使用分面、共同图例及明确对数轴，并让读者对照 F7 的机制动机。 | [RTeAAL F8](experimental-sensitivity-continued.md#rteaal-f8) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

@@ -10,7 +10,7 @@
 
 版本许可依据：[来源](https://arxiv.org/abs/2601.18140v1)。源PDF SHA256：`801ca48e4362ae9c9f6b5414a8c94943d3e8a0c7358d29fa91dd12a908572a40`。PDF不随库分发。
 
-同版独立实验轨：[F15 编译时间与内存](../../docs/experimental-sensitivity-continued.md#rteaal-f15) · [F16 内核配置与模拟耗时](../../docs/experimental-sensitivity-continued.md#rteaal-f16) · [F17 目标规模扫描](../../docs/experimental-sensitivity-continued.md#rteaal-f17) · [F18/F19 编译选项](../../docs/experimental-sensitivity-continued.md#rteaal-f18) · [F20 跨设计、跨宿主](../../docs/experimental-validation.md#rteaal-f20) · [F21 宿主缓存](../../docs/experimental-sensitivity-continued.md#rteaal-f21)。
+同版独立实验轨：[F7 前端瓶颈](../../docs/experimental-components-continued.md#rteaal-f7) · [F8 编译代价](../../docs/experimental-sensitivity-continued.md#rteaal-f8) · [F15 编译时间与内存](../../docs/experimental-sensitivity-continued.md#rteaal-f15) · [F16 内核配置与模拟耗时](../../docs/experimental-sensitivity-continued.md#rteaal-f16) · [F17 目标规模扫描](../../docs/experimental-sensitivity-continued.md#rteaal-f17) · [F18/F19 编译选项](../../docs/experimental-sensitivity-continued.md#rteaal-f18) · [F20 跨设计、跨宿主](../../docs/experimental-validation.md#rteaal-f20) · [F21 宿主缓存](../../docs/experimental-sensitivity-continued.md#rteaal-f21)。
 
 ## 图号导航
 

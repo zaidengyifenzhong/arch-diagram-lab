@@ -343,3 +343,22 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 局部消融用同一参照的低为优延迟柱；大值过轴可标明具体倍率并清晰画出截断，或改用对数尺度；分组注明上下文长度和注意力类型，另提供绝对时长满足跨组比较。 对读 [F6/F7：目标分工和流水](design-specialized.md#chime-placement-pipeline) 与同版 [F12/F13](experimental-sensitivity-continued.md#chime-f12)。
 
 </details>
+
+<a id="rteaal-f7"></a>
+## 原图卡：RTeAAL Sim F7：动机中的宿主前端瓶颈组成
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Verilator 与 ESSENT 对八种目标设计的并列百分比堆叠柱，区分前端、错误推测和其他](../experimental/assets/asplos-2026-rteaal-F7.png)](../experimental/assets/asplos-2026-rteaal-F7.png)
+
+**F7，物理 p5，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#rteaal-f7) · [原文](https://arxiv.org/pdf/2601.18140v1#page=5)。
+
+**先看图：** 两根都是 100%，ESSENT 前端比例变小是否证明总模拟时间必然降低？
+
+<details><summary>核对答案与选图建议</summary>
+
+不是。§3 在 AWS Graviton 4 上模拟 RocketChip 与 SmallBOOM 的 1/4/8/12 核设计（Dhrystone），报告宿主 CPU 流水线槽位 top-down 分解，Others 合并 backend-bound 与 retiring。每根柱总量固定 100%，不是目标 RTL 执行周期组成，也没有提供槽位总数；类别份额下降不能推出绝对耗时同比下降。 正文概括 ESSENT 的前端与错误推测份额均较低，但 small-8、small-12 的橙色前端段实际上高于对应蓝色前端段；合并两类后的整体变化与单类变化应分开判断。保留图文差异。脚注3明确 ESSENT 选用其 activity-oblivious -O2 模拟器优化，而主文说共同 C++ 编译标志为 clang -O3；两层参数不是相互矛盾的同一个选项。
+
+**数据 → 画法：** 动机分析采用同组相邻的 100% 堆叠柱，明确分类口径；其后配独立耗时或代价图，不把占比当总量。 对读 [F14 工具流程](design-execution.md#rteaal-input-output)，先量化已有模拟器瓶颈，再解释张量表示设计。
+
+</details>
