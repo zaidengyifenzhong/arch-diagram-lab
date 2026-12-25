@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **246 张实验原图（50 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **249 张实验原图（50 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **在线编译冷启动的序列与局部放大**<br>[<img src="../experimental/assets/isca-2026-dcc-F15.png" alt="DCC F15：Online/Offline DCC随Batch ID的Speedup轨迹，左侧冷启动区域及局部放大框。" width="260">](../experimental/assets/isca-2026-dcc-F15.png)<br>[读法](experimental-time.md#dcc-f15) · [署名](../experimental/README.md#dcc-f15) | 画冷启动或稀疏异常的时间序列时用全程主图+同坐标局部放大、保留下降尖峰；横轴写批次或请求单位并报告总范围，有条件收敛不等于永久稳定。 |
 | **故障恢复图中的空白时间能否理解为零延迟？**<br>[<img src="../experimental/assets/osdi2026-bodega-F13.png" alt="Bodega F13：读取与写入，以请求完成秒数为横轴，标明节点失效、心跳超时、常规变更。" width="260">](../experimental/assets/osdi2026-bodega-F13.png)<br>[读法](experimental-time.md#bodega-f13) · [署名](../experimental/README.md#bodega-f13) | 恢复时间图保留故障触发、检测、切换、恢复事件及无完成样本区间；注明请求完成还是到达轴，区分暂停、吞吐缺口和延迟尖峰。 |
 | **GPU周期级发射图怎样从实机测量推断调度优先级？**<br>[<img src="../experimental/assets/micro-2025-modern-gpu-F4.png" alt="Modern GPU F4：同一sub-core四个warp的三种控制位实验，横轴cycle。" width="260">](../experimental/assets/micro-2025-modern-gpu-F4.png)<br>[读法](experimental-time.md#modern-gpu-f4) · [署名](../experimental/README.md#modern-gpu-f4) | 当验证调度的局部行为时，用共享cycle轴的泳道／色带画受控实验，保留空闲格、事件触发和同一硬件作用域；区分发射、执行与完成。 |
 | **干扰事件后的时间序列：为什么横轴不是请求发起时刻？**<br>[<img src="../experimental/assets/osdi2026-bodega-F10.png" alt="Bodega F10：一次写干扰的读延迟时序，三种协议及写到达参考线。" width="260">](../experimental/assets/osdi2026-bodega-F10.png)<br>[读法](experimental-time.md#bodega-f10) · [署名](../experimental/README.md#bodega-f10) | 以事件标线加按完成时刻绘制的延迟序列展示干扰和恢复，明确观测端点、采样范围、均值口径；不能用完成轴反推请求发起。 |

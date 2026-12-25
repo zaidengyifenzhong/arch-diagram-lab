@@ -248,3 +248,22 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 不同规模、精度或系统组应使用清楚标注的独立基线；新增阶段用明确新图例，不仅用新颜色；若关心绝对跨精度时间，另提供秒数或共同参照。 对读[DCC调度与目标硬件](design-execution.md#dcc-draft-trace)及[F8/F9内核GPU-relative基线](experimental-sensitivity-continued.md#dcc-f8)。
 
 </details>
+
+<a id="dcc-f13"></a>
+## 原图卡：两类PIM后端的计算与重排耗时对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DCC F13：HBM-PIM与AttAcc的不同kernel、B=1/4，归一化计算和重排堆叠时间。](../experimental/assets/isca-2026-dcc-F13.png)](../experimental/assets/isca-2026-dcc-F13.png)
+
+**F13，物理 p12，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dcc-f13) · [原文](https://arxiv.org/pdf/2511.15503v5#page=12)。
+
+**先看图：** F13默认后端的1与前面F2的1相同吗？AttAcc和HBM-PIM柱子一样高说明原始运行时间一样？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.4：每个kernel、batch及后端以其默认实现的总执行时间为1，蓝色compute、橙色data rearrangement，DCC柱顶倍率相对同一个默认PIM后端。F2的T是TVM-based，而F13两种后端各自设基线；不能跨后端从归一化等高柱推出绝对时间相等。HBM-PIM RED的B=1标2.34×，B=4标1.92×，同类重排受批次影响。AttAcc ATTN的计算时间在基线占比大，收益较有限；画出的阶段构成支持解释，而非独立因果实验。
+
+**数据 → 画法：** 按后端、负载及batch分层，每组固定基线后画堆叠；分量高度同口径，但跨组不比较绝对量；显示标签说明分母。 与[DCC的调度候选与预测反馈](design-execution.md#dcc-draft-trace)以及[F11系统推理时间](experimental-components-continued.md#dcc-f11)对读。
+
+</details>

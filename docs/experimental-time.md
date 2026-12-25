@@ -400,3 +400,22 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 恢复时间图保留故障触发、检测、切换、恢复事件及无完成样本区间；注明请求完成还是到达轴，区分暂停、吞吐缺口和延迟尖峰。 对读 [F2/F3租约及分类机制](design-organization.md#bodega-lease-classification)。
 
 </details>
+
+<a id="dcc-f15"></a>
+## 原图卡：在线编译冷启动的序列与局部放大
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DCC F15：Online/Offline DCC随Batch ID的Speedup轨迹，左侧冷启动区域及局部放大框。](../experimental/assets/isca-2026-dcc-F15.png)](../experimental/assets/isca-2026-dcc-F15.png)
+
+**F15，物理 p14，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dcc-f15) · [原文](https://arxiv.org/pdf/2511.15503v5#page=14)。
+
+**先看图：** 左侧深跌曲线表示系统对所有请求都长期变慢吗？图中Batch ID和正文的queries能直接互换吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.7：作者模拟2000个batch（每批64），MT-NLG-310B输入输出token长度随机取[128,2048]；在线遇到未见tensor shape时增加编译，离线lookup已记录。原图横轴Batch ID，主图可见约0–1200，而正文写2000批、约前160 queries出现惩罚：保留口径差异，不将图中160直接乘64或宣称完整2000批均显示。局部红虚线框及放大窗是同一序列的局部重复，不是第二次实验。两线后期接近1反映本试验下lookup逐步覆盖所遇形状，不证明未来任意分布都无额外编译；图注未明确倍率的全部归一化公式，不推断绝对毫秒。
+
+**数据 → 画法：** 画冷启动或稀疏异常的时间序列时用全程主图+同坐标局部放大、保留下降尖峰；横轴写批次或请求单位并报告总范围，有条件收敛不等于永久稳定。 与[DCC的调度候选与预测反馈](design-execution.md#dcc-draft-trace)以及[F11系统推理时间](experimental-components-continued.md#dcc-f11)对读。
+
+</details>

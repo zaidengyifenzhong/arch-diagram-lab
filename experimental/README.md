@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 50 篇、246 张实验原图：其中固定样本论文 9 篇／48 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 50 篇、249 张实验原图：其中固定样本论文 9 篇／51 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -3210,3 +3210,42 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F12图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F12以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="dcc-f13"></a>
+## DCC F13：两类PIM后端的计算与重排耗时对照
+
+[原文物理 p12](https://arxiv.org/pdf/2511.15503v5#page=12) · [读图与统计边界](../docs/experimental-components-continued.md#dcc-f13)
+
+![DCC F13：HBM-PIM与AttAcc的不同kernel、B=1/4，归一化计算和重排堆叠时间。](assets/isca-2026-dcc-F13.png)
+
+署名：Peiming Yang、Sankeerth Durvasula、Ivan Fernandez、Mohammad Sadrosadati、Onur Mutlu、Gennady Pekhimenko、Christina Giannoula。*DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures*。[arXiv DOI 10.48550/arXiv.2511.15503](https://doi.org/10.48550/arXiv.2511.15503)。固定样本论文独立实验轨；19页 [arXiv:2511.15503v5](https://arxiv.org/abs/2511.15503v5) PDF，不混用正式会议版图号及许可。源文件 2,158,248 字节，SHA-256 `5682c7c0c805b3145b15eb5b55a1db81d491211b7fc0155cc919462c657ad349`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F13图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F13以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="dcc-f14"></a>
+## DCC F14：能量分解与模拟器能耗模型
+
+[原文物理 p13](https://arxiv.org/pdf/2511.15503v5#page=13) · [读图与统计边界](../docs/experimental-cost-continued.md#dcc-f14)
+
+![DCC F14：GPT3-13B和LLaMA2-33B，GPU、AttAccFull、AttAccFull+DCC的归一化能耗与阶段。](assets/isca-2026-dcc-F14.png)
+
+署名：Peiming Yang、Sankeerth Durvasula、Ivan Fernandez、Mohammad Sadrosadati、Onur Mutlu、Gennady Pekhimenko、Christina Giannoula。*DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures*。[arXiv DOI 10.48550/arXiv.2511.15503](https://doi.org/10.48550/arXiv.2511.15503)。固定样本论文独立实验轨；19页 [arXiv:2511.15503v5](https://arxiv.org/abs/2511.15503v5) PDF，不混用正式会议版图号及许可。源文件 2,158,248 字节，SHA-256 `5682c7c0c805b3145b15eb5b55a1db81d491211b7fc0155cc919462c657ad349`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F14图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F14以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="dcc-f15"></a>
+## DCC F15：在线编译冷启动的序列与局部放大
+
+[原文物理 p14](https://arxiv.org/pdf/2511.15503v5#page=14) · [读图与统计边界](../docs/experimental-time.md#dcc-f15)
+
+![DCC F15：Online/Offline DCC随Batch ID的Speedup轨迹，左侧冷启动区域及局部放大框。](assets/isca-2026-dcc-F15.png)
+
+署名：Peiming Yang、Sankeerth Durvasula、Ivan Fernandez、Mohammad Sadrosadati、Onur Mutlu、Gennady Pekhimenko、Christina Giannoula。*DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures*。[arXiv DOI 10.48550/arXiv.2511.15503](https://doi.org/10.48550/arXiv.2511.15503)。固定样本论文独立实验轨；19页 [arXiv:2511.15503v5](https://arxiv.org/abs/2511.15503v5) PDF，不混用正式会议版图号及许可。源文件 2,158,248 字节，SHA-256 `5682c7c0c805b3145b15eb5b55a1db81d491211b7fc0155cc919462c657ad349`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F15图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F15以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

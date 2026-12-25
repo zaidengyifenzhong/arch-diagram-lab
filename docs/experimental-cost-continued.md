@@ -115,3 +115,22 @@
 **数据 → 画法：** 比较达到相近效果所需的资源，应同时写清每个方案资源预算、实际时间及归一化分母；对数柱高度不表示线性差值，能耗主张要有独立测量。 对读[宿主向量寄存器与状态向量](design-execution.md#vector-register-mapping)及[F6规模扫描](experimental-sensitivity-continued.md#vla-quantum-f6)。
 
 </details>
+
+<a id="dcc-f14"></a>
+## 原图卡：能量分解与模拟器能耗模型
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DCC F14：GPT3-13B和LLaMA2-33B，GPU、AttAccFull、AttAccFull+DCC的归一化能耗与阶段。](../experimental/assets/isca-2026-dcc-F14.png)](../experimental/assets/isca-2026-dcc-F14.png)
+
+**F14，物理 p13，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dcc-f14) · [原文](https://arxiv.org/pdf/2511.15503v5#page=13)。
+
+**先看图：** F11是归一化时间，F14形状类似，是否可以据时间下降直接推断能耗同比下降？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.5：F14纵轴Normalized Energy Consumption，每种模型、输入输出长度与batch的GPU能量为1，分段组成按attention、QKV generation、projection、feed-forward和other。比较AttAccFull系统及DCC变体；柱顶标为能量比形式，与F11时间倍率不同。作者遵循AttAcc能耗模拟方法，用ASAP7预测工艺PDK综合运算单元、FinCACTI模型估计缓冲、缩放DRAM工艺，并用HBM显微照片推估die内部路径的能耗。作者归纳DCC相对AttAccFull能效平均1.24×，非真实芯片功率计测得的Joule，也不应将归一化时间倒数当能量比。
+
+**数据 → 画法：** 时间与能量两幅分图可复用阶段颜色及分组，但标题、单位和比较基线必须分开；模型估算明确标注建模条件，若需功率或绝对Joule另给数据。 与[DCC的调度候选与预测反馈](design-execution.md#dcc-draft-trace)以及[F11系统推理时间](experimental-components-continued.md#dcc-f11)对读。
+
+</details>

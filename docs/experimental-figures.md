@@ -2,31 +2,31 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **246 张实验原图（50 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **249 张实验原图（50 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/osdi2026-bodega-F13.png" alt="Bodega F13：读取与写入，以请求完成秒数为横轴，标明节点失效、心跳超时、常规变更。" width="240">](experimental-browse.md#browse-time) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/isca-2026-dcc-F15.png" alt="DCC F15：Online/Offline DCC随Batch ID的Speedup轨迹，左侧冷启动区域及局部放大框。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/micro-2025-omnisim-F8.png" alt="OmniSim F8：目标时钟周期、Co-sim与OmniSim模拟秒数、前端编译与核心执行堆叠秒数三面板。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/isca-2026-dcc-F10.png" alt="DCC F10：HBM-PIM与AttAcc分别以默认后端为参照，输出维度与Batch Size 1/2/4/8。" width="240">](experimental-browse.md#browse-sensitivity) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/isca-2026-dcc-F12.png" alt="DCC F12：MT-NLG-310B，FP16/FP8，batch 16/32/64，含Communication阶段。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/ipdps2026-vla-quantum-F15.png" alt="VLA Quantum F15：Grace 72线程标量 vs 32线程SVE；A64FX 48线程标量 vs 16线程SVE，对数秒轴及带符号百分比。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/isca-2026-dcc-F13.png" alt="DCC F13：HBM-PIM与AttAcc的不同kernel、B=1/4，归一化计算和重排堆叠时间。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/isca-2026-dcc-F14.png" alt="DCC F14：GPT3-13B和LLaMA2-33B，GPU、AttAccFull、AttAccFull+DCC的归一化能耗与阶段。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
 
 - [缩略图：时间、验证、参数](experimental-browse.md)。
 - [缩略图：分解、成本](experimental-browse-analysis.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
-- [时间序列](experimental-time.md)：20 张完整原图。
+- [时间序列](experimental-time.md)：21 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：35 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：24 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：6 张完整原图。
-- [分解、消融与内部指标（续）](experimental-components-continued.md)：13 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：7 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：14 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -179,6 +179,9 @@
 
 <a id="bodega-f13"></a>
 [bodega-f13](experimental-time.md#bodega-f13)
+
+<a id="dcc-f15"></a>
+[dcc-f15](experimental-time.md#dcc-f15)
 
 <a id="looppoint-f5"></a>
 [looppoint-f5](experimental-validation.md#looppoint-f5)
@@ -1083,6 +1086,9 @@
 <a id="vla-quantum-f15"></a>
 [vla-quantum-f15](experimental-cost-continued.md#vla-quantum-f15)
 
+<a id="dcc-f14"></a>
+[dcc-f14](experimental-cost-continued.md#dcc-f14)
+
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)
 
@@ -1121,6 +1127,9 @@
 
 <a id="dcc-f12"></a>
 [dcc-f12](experimental-components-continued.md#dcc-f12)
+
+<a id="dcc-f13"></a>
+[dcc-f13](experimental-components-continued.md#dcc-f13)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

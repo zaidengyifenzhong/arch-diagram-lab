@@ -4675,6 +4675,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.3：MT-NLG-310B，128输入、2048输出token，8 A100 GPU的DGX-class模拟系统，每GPU配5个PIM device。FP16和FP8各batch的GPU基线归一化为1；不能跨组从归一化柱高推出FP8/FP16绝对时间比。与F11相比图例新增Communication（紫色），而模型、硬件及输入规模都变化，不能将差异单独归因于通信或精度。FP16 batch16的AttAccFull+DCC标2.94×，FP8同batch标2.74×，均相对于对应GPU；大batch64较低，不能推广小batch倍数。图没有给出芯片实测，也没有模型质量或精度误差验证。"
+    },
+    {
+      "id": "isca-2026-dcc-f13",
+      "source_id": "isca-2026-dcc",
+      "figure": "F13",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-dcc-F13.png",
+      "sha256": "8b310c8f5e33c51abe2d59d6b6f019dd6e94b859b0c76c0b3a77ef555c634c94",
+      "width": 1500,
+      "height": 576,
+      "crop_box_pdf_points": [
+        315,
+        579,
+        565,
+        675
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4：每个kernel、batch及后端以其默认实现的总执行时间为1，蓝色compute、橙色data rearrangement，DCC柱顶倍率相对同一个默认PIM后端。F2的T是TVM-based，而F13两种后端各自设基线；不能跨后端从归一化等高柱推出绝对时间相等。HBM-PIM RED的B=1标2.34×，B=4标1.92×，同类重排受批次影响。AttAcc ATTN的计算时间在基线占比大，收益较有限；画出的阶段构成支持解释，而非独立因果实验。"
+    },
+    {
+      "id": "isca-2026-dcc-f14",
+      "source_id": "isca-2026-dcc",
+      "figure": "F14",
+      "physical_page": 13,
+      "asset": "assets/isca-2026-dcc-F14.png",
+      "sha256": "e6603fc92980cf1776080ad362aec457bf3339bc33ed91283018b84528cd5936",
+      "width": 1512,
+      "height": 714,
+      "crop_box_pdf_points": [
+        48,
+        352,
+        300,
+        471
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.5：F14纵轴Normalized Energy Consumption，每种模型、输入输出长度与batch的GPU能量为1，分段组成按attention、QKV generation、projection、feed-forward和other。比较AttAccFull系统及DCC变体；柱顶标为能量比形式，与F11时间倍率不同。作者遵循AttAcc能耗模拟方法，用ASAP7预测工艺PDK综合运算单元、FinCACTI模型估计缓冲、缩放DRAM工艺，并用HBM显微照片推估die内部路径的能耗。作者归纳DCC相对AttAccFull能效平均1.24×，非真实芯片功率计测得的Joule，也不应将归一化时间倒数当能量比。"
+    },
+    {
+      "id": "isca-2026-dcc-f15",
+      "source_id": "isca-2026-dcc",
+      "figure": "F15",
+      "physical_page": 14,
+      "asset": "assets/isca-2026-dcc-F15.png",
+      "sha256": "223d940b6d453132731054ebf362e472d67bbc845b3eff8679151c294e29805d",
+      "width": 1512,
+      "height": 594,
+      "crop_box_pdf_points": [
+        48,
+        360,
+        300,
+        459
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.7：作者模拟2000个batch（每批64），MT-NLG-310B输入输出token长度随机取[128,2048]；在线遇到未见tensor shape时增加编译，离线lookup已记录。原图横轴Batch ID，主图可见约0–1200，而正文写2000批、约前160 queries出现惩罚：保留口径差异，不将图中160直接乘64或宣称完整2000批均显示。局部红虚线框及放大窗是同一序列的局部重复，不是第二次实验。两线后期接近1反映本试验下lookup逐步覆盖所遇形状，不证明未来任意分布都无额外编译；图注未明确倍率的全部归一化公式，不推断绝对毫秒。"
     }
   ],
   "sources": {
@@ -5684,8 +5741,8 @@
       "url": "https://arxiv.org/pdf/2511.15503v5",
       "bytes": 2158248,
       "sha256": "5682c7c0c805b3145b15eb5b55a1db81d491211b7fc0155cc919462c657ad349",
-      "license_evidence": "Exact PDF SHA-256 matches earlier CC BY 4.0 version record (arXiv HTML v5); F2, F8 and F9, captions, §2 and §5 inspected; no separate third-party attribution or license exception. F10/F11/F12, captions and §5.1–5.3 visually checked from identical v5 PDF; no separate third-party credit or restriction.",
-      "modifications": "Whole F2/F8/F9 cropped from exact PDF at 432 dpi; all labels, legends, and panel boundaries retained, main captions excluded; no redraw. Complete F10/F11/F12 cropped from exact PDF at 432 dpi, preserving legends, labels, axes and panels.",
+      "license_evidence": "Exact PDF SHA-256 matches earlier CC BY 4.0 version record (arXiv HTML v5); F2, F8 and F9, captions, §2 and §5 inspected; no separate third-party attribution or license exception. F10/F11/F12, captions and §5.1–5.3 visually checked from identical v5 PDF; no separate third-party credit or restriction. F13/F14/F15 and captions, §5.4, §5.5, §5.7 inspected; exact matching v5, no separate attribution or restriction.",
+      "modifications": "Whole F2/F8/F9 cropped from exact PDF at 432 dpi; all labels, legends, and panel boundaries retained, main captions excluded; no redraw. Complete F10/F11/F12 cropped from exact PDF at 432 dpi, preserving legends, labels, axes and panels. F13/F14/F15 whole figures cropped at 432 dpi; all labels, legends and inset retained, main caption excluded.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

@@ -11,6 +11,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **两类PIM后端的计算与重排耗时对照**<br>[<img src="../experimental/assets/isca-2026-dcc-F13.png" alt="DCC F13：HBM-PIM与AttAcc的不同kernel、B=1/4，归一化计算和重排堆叠时间。" width="260">](../experimental/assets/isca-2026-dcc-F13.png)<br>[读法](experimental-components-continued.md#dcc-f13) · [署名](../experimental/README.md#dcc-f13) | 按后端、负载及batch分层，每组固定基线后画堆叠；分量高度同口径，但跨组不比较绝对量；显示标签说明分母。 |
 | **扩大多GPU系统与数值精度后的时间组成**<br>[<img src="../experimental/assets/isca-2026-dcc-F12.png" alt="DCC F12：MT-NLG-310B，FP16/FP8，batch 16/32/64，含Communication阶段。" width="260">](../experimental/assets/isca-2026-dcc-F12.png)<br>[读法](experimental-components-continued.md#dcc-f12) · [署名](../experimental/README.md#dcc-f12) | 不同规模、精度或系统组应使用清楚标注的独立基线；新增阶段用明确新图例，不仅用新颜色；若关心绝对跨精度时间，另提供秒数或共同参照。 |
 | **端到端推理的阶段分解：编译与卸载范围同时改变**<br>[<img src="../experimental/assets/isca-2026-dcc-F11.png" alt="DCC F11：GPT3-13B、LLaMA2-33B按batch及输入/输出长度分面，GPU、AttAccBase/Full与DCC变体五种归一化堆叠。" width="260">](../experimental/assets/isca-2026-dcc-F11.png)<br>[读法](experimental-components-continued.md#dcc-f11) · [署名](../experimental/README.md#dcc-f11) | 端到端机制变化可用按阶段堆叠的绝对或共同基线时间，各方案在同一组共享分母；方案名称应写出卸载范围，别混淆局部增益和系统级变化。 |
 | **针对同一内核的计算和数据重排时间分解**<br>[<img src="../experimental/assets/isca-2026-dcc-F2.png" alt="DCC F2：Reduction与GEMV尺寸/批次组合，T/B/D三种方案的时间堆叠和加速标记。" width="260">](../experimental/assets/isca-2026-dcc-F2.png)<br>[读法](experimental-components-continued.md#dcc-f2) · [署名](../experimental/README.md#dcc-f2) | 比较端到端时间时用同一组基线下的堆叠柱呈现代价转移，柱顶若标speedup，图注明确其倒数关系；不同输入大小不可把归一化柱还原为绝对耗时。 |
@@ -80,6 +81,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **能量分解与模拟器能耗模型**<br>[<img src="../experimental/assets/isca-2026-dcc-F14.png" alt="DCC F14：GPT3-13B和LLaMA2-33B，GPU、AttAccFull、AttAccFull+DCC的归一化能耗与阶段。" width="260">](../experimental/assets/isca-2026-dcc-F14.png)<br>[读法](experimental-cost-continued.md#dcc-f14) · [署名](../experimental/README.md#dcc-f14) | 时间与能量两幅分图可复用阶段颜色及分组，但标题、单位和比较基线必须分开；模型估算明确标注建模条件，若需功率或绝对Joule另给数据。 |
 | **不同线程预算下的可比时间与资源节省**<br>[<img src="../experimental/assets/ipdps2026-vla-quantum-F15.png" alt="VLA Quantum F15：Grace 72线程标量 vs 32线程SVE；A64FX 48线程标量 vs 16线程SVE，对数秒轴及带符号百分比。" width="260">](../experimental/assets/ipdps2026-vla-quantum-F15.png)<br>[读法](experimental-cost-continued.md#vla-quantum-f15) · [署名](../experimental/README.md#vla-quantum-f15) | 比较达到相近效果所需的资源，应同时写清每个方案资源预算、实际时间及归一化分母；对数柱高度不表示线性差值，能耗主张要有独立测量。 |
 | **自动向量化是否真的改善执行时间？**<br>[<img src="../experimental/assets/ipdps2026-vla-quantum-F2.png" alt="VLA Quantum F2：Grace GCC14、Grace Clang19、A64FX GCC12的五种量子线路，两组运行时间柱。" width="260">](../experimental/assets/ipdps2026-vla-quantum-F2.png)<br>[读法](experimental-cost-continued.md#vla-quantum-f2) · [署名](../experimental/README.md#vla-quantum-f2) | 组内按同一负载画绝对秒数的成对柱，面板标题写处理器与编译器，别把编译配置数等同硬件数。若要突出接近1的比值，可单列归一化图而不是改变绝对时间比例。 |
 | **多系统宏基准为什么必须在性能图里标注一致性语义？**<br>[<img src="../experimental/assets/osdi2026-bodega-F16.png" alt="Bodega F16：Uniform和Zipfian两组YCSB，归一化吞吐和绝对读写延迟，图例标一致性差异。" width="260">](../experimental/assets/osdi2026-bodega-F16.png)<br>[读法](experimental-cost-continued.md#bodega-f16) · [署名](../experimental/README.md#bodega-f16) | 多指标多负载用分面并固定方案编码，图例标语义差异；归一化参照、绝对单位、缺失值与截断注释都保留。性能不能代替正确性证明。 |

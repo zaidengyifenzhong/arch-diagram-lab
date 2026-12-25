@@ -241,6 +241,9 @@
 | 批次和输出维度对编译器增量收益的影响 | 当从对外系统比较转入局部编译增益，写出新基线名而非只写Baseline；按输出维度分组并用同样色阶标batch，保留非单调情况。 | [DCC F10](experimental-sensitivity-continued.md#dcc-f10) |
 | 端到端推理的阶段分解：编译与卸载范围同时改变 | 端到端机制变化可用按阶段堆叠的绝对或共同基线时间，各方案在同一组共享分母；方案名称应写出卸载范围，别混淆局部增益和系统级变化。 | [DCC F11](experimental-components-continued.md#dcc-f11) |
 | 扩大多GPU系统与数值精度后的时间组成 | 不同规模、精度或系统组应使用清楚标注的独立基线；新增阶段用明确新图例，不仅用新颜色；若关心绝对跨精度时间，另提供秒数或共同参照。 | [DCC F12](experimental-components-continued.md#dcc-f12) |
+| 两类PIM后端的计算与重排耗时对照 | 按后端、负载及batch分层，每组固定基线后画堆叠；分量高度同口径，但跨组不比较绝对量；显示标签说明分母。 | [DCC F13](experimental-components-continued.md#dcc-f13) |
+| 能量分解与模拟器能耗模型 | 时间与能量两幅分图可复用阶段颜色及分组，但标题、单位和比较基线必须分开；模型估算明确标注建模条件，若需功率或绝对Joule另给数据。 | [DCC F14](experimental-cost-continued.md#dcc-f14) |
+| 在线编译冷启动的序列与局部放大 | 画冷启动或稀疏异常的时间序列时用全程主图+同坐标局部放大、保留下降尖峰；横轴写批次或请求单位并报告总范围，有条件收敛不等于永久稳定。 | [DCC F15](experimental-time.md#dcc-f15) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |
