@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 107 个案例、264 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 108 个案例、267 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -114,6 +114,9 @@
 
 | 原图 | 原图 |
 |---|---|
+| **蓝色虚线Color Bitmap代表真实导线吗？为何F12的Color Index和F11的GST并不在同一块上？**<br>[<img src="../gallery/assets/arxiv-2606.26468v1-grains-F12-2ea39e5487755c9e.png" alt="GRAINS F12：控制器颜色索引及寄存器、各通道Color Bitmap流和die内Select。" width="240">](../gallery/papers/isca-2026-grains.md#f12)<br>[F12 · p9 · 完整图与署名](../gallery/papers/isca-2026-grains.md#f12) · [读法](design-data-paths.md#grains-three-lookup-paths) | 同一个硬件基图做机制变体时，为控制流、数据流、放大引线分别保留语义；重复编号需写明是并行实例或同类动作。 |
+| **左侧的GST是一个die的物理页缓冲吗？与F10相比，右侧新出现的局部功能是什么？**<br>[<img src="../gallery/assets/arxiv-2606.26468v1-grains-F11-9c4f21534ab4c946.png" alt="GRAINS F11：各channel/die对应GST、Light Scheduler、die内shift register与比较单元。" width="240">](../gallery/papers/isca-2026-grains.md#f11)<br>[F11 · p9 · 完整图与署名](../gallery/papers/isca-2026-grains.md#f11) · [读法](design-data-paths.md#grains-three-lookup-paths) | 保持相同物理边界与配色，点明DRAM内元数据、控制器决定与die内操作的归属；需要比较不同机制时只改变有意义的模块。 |
+| **双chunk和右侧扩大的Page Buffer分别保存什么？图中有实测的时间轴吗？**<br>[<img src="../gallery/assets/arxiv-2606.26468v1-grains-F10-b469e4be58a09af6.png" alt="GRAINS F10：Host、双chunk内部DRAM、控制器、通道、die内Page Buffer与Select。" width="240">](../gallery/papers/isca-2026-grains.md#f10)<br>[F10 · p8 · 完整图与署名](../gallery/papers/isca-2026-grains.md#f10) · [读法](design-data-paths.md#grains-three-lookup-paths) | 将共用存储底图保持不变，只强调被访问结构与局部选择单元的边界；另用F15的阶段计时表示整体耗时。 |
 | **图从Batch#1和Batch#2到排序后的内容，这两个批次是两颗die吗？区间0…m−1表示周期吗？**<br>[<img src="../gallery/assets/arxiv-2606.26468v1-grains-F9-600233b4306ba0ed.png" alt="GRAINS F9：K-mer提取、Sizes lookup、等分范围批处理及排序紧凑。" width="240">](../gallery/papers/isca-2026-grains.md#f9)<br>[F9 · p8 · 完整图与署名](../gallery/papers/isca-2026-grains.md#f9) · [读法](design-data-paths.md#grains-background-mapping) | 先画输入、索引、批次的中间表示，再画输出变化；如需证明重叠和节省，另画F15阶段计时与F16条件消融。 |
 | **LLM推理逻辑工作流与算子层级**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F1-e29cebeefd5a92a9.png" alt="CHIME F1：预填充与解码请求、Decoder层、FC和Attention内部算子展开。" width="240">](../gallery/papers/isca-2026-chime.md#f1)<br>[F1 · p2 · 署名与许可](../gallery/papers/isca-2026-chime.md#f1) · [读法](design-organization.md#chime-conceptual-rooflines) | 先画逻辑工作流与计算层级，再单独画设备分区；明确放大框只改变描述粒度，不给计算单元数和物理拓扑。 |
 | **跨设备同步的子批时序与异步传输**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F10-d7b6c592fc6ece2e.png" alt="CHIME F10：GPU与CHIME-PIM两行，实/虚线区分S0/S1子批，异步QKV/KV/attention传输。" width="240">](../gallery/papers/isca-2026-chime.md#f10)<br>[F10 · p9 · 署名与许可](../gallery/papers/isca-2026-chime.md#f10) · [读法](design-organization.md#chime-layout-overlap) | 用泳道标资源，填色和边框分别承担操作类型与任务身份，异步传输另列小条；若要给实际重叠时长，换成带可核对时间单位的评价图。 |

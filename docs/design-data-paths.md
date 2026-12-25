@@ -54,3 +54,56 @@
 **选图建议：** 先画输入、索引、批次的中间表示，再画输出变化；如需证明重叠和节省，另画F15阶段计时与F16条件消融。
 
 </details>
+
+<a id="grains-three-lookup-paths"></a>
+## 108. GRAINS：如何用同一个硬件底图解释三种局部操作
+
+先看 [F3 背景SSD资源与F7 逻辑图结构](#grains-background-mapping)。F10/F11/F12保持DRAM、控制器、channel、die内部放大的共同底图，改变查询数据及局部逻辑，适合比较机制而不是重新画三张毫无关联的架构总览。
+
+### F10：Offsets局部读取与页内选择路径
+
+[![GRAINS F10：Host、双chunk内部DRAM、控制器、通道、die内Page Buffer与Select。](../gallery/assets/arxiv-2606.26468v1-grains-F10-b469e4be58a09af6.png)](../gallery/papers/isca-2026-grains.md#f10)
+
+*固定样本原图 · arXiv:2606.26468v1，物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/isca-2026-grains.md#f10) · [原文](https://arxiv.org/pdf/2606.26468v1#page=8)*
+
+**先看图：** 双chunk和右侧扩大的Page Buffer分别保存什么？图中有实测的时间轴吗？
+
+<details><summary>核对答案与画法</summary>
+
+§7.1：主机批次送入DRAM，一份chunk接收输入、另一份处理Offsets查找；控制器请求相应die，die内对读入页完成轻量处理并选取相关Offsets项，返回目标值而非整页。虚线放大显示die内部Page Buffer和局部逻辑，不表示跨封装网络；编号1–4是正文定位处理动作，不是周期或绝对耗时。双chunk所表达的缓冲关系需正文核实，不能仅由这张结构图断定无限重叠。
+
+**选图建议：** 将共用存储底图保持不变，只强调被访问结构与局部选择单元的边界；另用F15的阶段计时表示整体耗时。
+
+</details>
+
+### F11：Strings查询的按die调度与比较机制
+
+[![GRAINS F11：各channel/die对应GST、Light Scheduler、die内shift register与比较单元。](../gallery/assets/arxiv-2606.26468v1-grains-F11-9c4f21534ab4c946.png)](../gallery/papers/isca-2026-grains.md#f11)
+
+*固定样本原图 · arXiv:2606.26468v1，物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/isca-2026-grains.md#f11) · [原文](https://arxiv.org/pdf/2606.26468v1#page=9)*
+
+**先看图：** 左侧的GST是一个die的物理页缓冲吗？与F10相比，右侧新出现的局部功能是什么？
+
+<details><summary>核对答案与画法</summary>
+
+§7.2：内部DRAM的GRAINS Scheduler Table按die组织查找记录，调度器按记录发出Strings访问；右侧die内加入用于比较查询和读入Strings窗口的局部逻辑。GST是调度元数据结构，不是die内Page Buffer；两者在不同层级。编号1–4仍是该图的局部动作编号，不应和F10相同数字强行对应，更不能通过框宽推算调度开销。
+
+**选图建议：** 保持相同物理边界与配色，点明DRAM内元数据、控制器决定与die内操作的归属；需要比较不同机制时只改变有意义的模块。
+
+</details>
+
+### F12：Colors查询的位图、索引和局部选择
+
+[![GRAINS F12：控制器颜色索引及寄存器、各通道Color Bitmap流和die内Select。](../gallery/assets/arxiv-2606.26468v1-grains-F12-2ea39e5487755c9e.png)](../gallery/papers/isca-2026-grains.md#f12)
+
+*固定样本原图 · arXiv:2606.26468v1，物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/isca-2026-grains.md#f12) · [原文](https://arxiv.org/pdf/2606.26468v1#page=9)*
+
+**先看图：** 蓝色虚线Color Bitmap代表真实导线吗？为何F12的Color Index和F11的GST并不在同一块上？
+
+<details><summary>核对答案与画法</summary>
+
+§7.3：Unitig ID串行送入控制端，Color Bitmap的流式访问帮助形成Color Index，后续Colors查询在die内选取相关部分。虚线标的是位图数据流，非具体PCB走线；Color Index是逻辑查找状态，不是F11中按die保存查询记录的GST。F12中两处编号2对应示意中的多通道位图路径，非独立两个阶段。图本身不提供带宽、错误率下降或三类查询的性能比较。
+
+**选图建议：** 同一个硬件基图做机制变体时，为控制流、数据流、放大引线分别保留语义；重复编号需写明是并行实例或同类动作。
+
+</details>
