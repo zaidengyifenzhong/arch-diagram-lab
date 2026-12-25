@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **236 张实验原图（48 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **239 张实验原图（48 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -97,6 +97,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **CPU与GPU执行时间交叉：对数轴上的规模阈值**<br>[<img src="../experimental/assets/ipdps2026-vla-quantum-F14.png" alt="VLA Quantum F14：五种量子线路的GPU CUDA和CPU SVE对数runtime(s)曲线。" width="260">](../experimental/assets/ipdps2026-vla-quantum-F14.png)<br>[读法](experimental-sensitivity-continued.md#vla-quantum-f14) · [署名](../experimental/README.md#vla-quantum-f14) | 找谁在不同规模下更快，用同单位成对线和每个工作负载的独立分面；跨度大用对数时间轴，交叉点须限定负载及环境；容量边界若非实测点用正文单列。 |
+| **固定问题规模的强扩展：原图坐标文字与正文不一致**<br>[<img src="../experimental/assets/ipdps2026-vla-quantum-F13.png" alt="VLA Quantum F13：四平台强扩展，五种线路和灰色线性理想参照。" width="260">](../experimental/assets/ipdps2026-vla-quantum-F13.png)<br>[读法](experimental-sensitivity-continued.md#vla-quantum-f13) · [署名](../experimental/README.md#vla-quantum-f13) | 画强扩展曲线应明确固定输入、横轴线程或节点、纵轴T(N0)/T(N)，并标出各面板N0及理想线对应公式；轴名、图注、正文必须互相校验。 |
 | **算术强度随融合门数如何变化**<br>[<img src="../experimental/assets/ipdps2026-vla-quantum-F11.png" alt="VLA Quantum F11：Grace与A64FX上五种线路的fused 2/3/4算术强度。" width="260">](../experimental/assets/ipdps2026-vla-quantum-F11.png)<br>[读法](experimental-sensitivity-continued.md#vla-quantum-f11) · [署名](../experimental/README.md#vla-quantum-f11) | 机制代理量和直接目标量分开画且共用负载/配置标识；若要作Roofline，需另给算力和带宽上限，并严格定义字节分母。 |
 | **参数扫描：不同最大融合门数下的归一化运行时间**<br>[<img src="../experimental/assets/ipdps2026-vla-quantum-F10.png" alt="VLA Quantum F10：三台ARM宿主，fused 2/3/4的归一化运行时间柱。" width="260">](../experimental/assets/ipdps2026-vla-quantum-F10.png)<br>[读法](experimental-sensitivity-continued.md#vla-quantum-f10) · [署名](../experimental/README.md#vla-quantum-f10) | 少数离散配置用成组柱状图，基线明确为1；不同面板保持类别顺序或显著注明不同，横轴名称优先于几何位置。 |
 | **不同宿主与qubit规模的运行时间和组内加速比**<br>[<img src="../experimental/assets/ipdps2026-vla-quantum-F6.png" alt="VLA Quantum F6：5种线路×3宿主，左轴运行毫秒、右轴性能增益，横轴qubit数。" width="260">](../experimental/assets/ipdps2026-vla-quantum-F6.png)<br>[读法](experimental-sensitivity-continued.md#vla-quantum-f6) · [署名](../experimental/README.md#vla-quantum-f6) | 同一平台与同一规模的成对时间柱配组内倍率线，分面标清不同横轴范围及独立纵轴单位；跨平台系统比较要控制问题规模、核心/融合参数，保留绝对时间而不仅画speedup。 |

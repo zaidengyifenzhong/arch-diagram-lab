@@ -96,3 +96,22 @@
 **数据 → 画法：** 组内按同一负载画绝对秒数的成对柱，面板标题写处理器与编译器，别把编译配置数等同硬件数。若要突出接近1的比值，可单列归一化图而不是改变绝对时间比例。 与[交错内存和向量寄存器](design-execution.md#vector-register-mapping)对读；这是执行模拟器的ARM宿主耗时，不是量子设备自身的门时延。
 
 </details>
+
+<a id="vla-quantum-f15"></a>
+## 原图卡：不同线程预算下的可比时间与资源节省
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![VLA Quantum F15：Grace 72线程标量 vs 32线程SVE；A64FX 48线程标量 vs 16线程SVE，对数秒轴及带符号百分比。](../experimental/assets/ipdps2026-vla-quantum-F15.png)](../experimental/assets/ipdps2026-vla-quantum-F15.png)
+
+**F15，物理 p11，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f15) · [原文](https://arxiv.org/pdf/2602.09604v3#page=11)。
+
+**先看图：** 两根柱差不多高，是否说明SVE没有收益？顶部正负标注和颜色是否足以说明谁更快？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII.E：Grace使用36-qubit线路，72-thread scalar对32-thread SVE；A64FX 31-qubit线路，48-thread scalar对16-thread SVE。时间轴为logscale(s)，目的是在相近运行时间下比较所需线程预算，而不是固定线程数下的加速比。图中顶部正负百分比随负载而异，同为正值也有不同颜色；图注未明确定义其全部注记的符号计算和颜色规则，先读成对柱和配置，不自行校正。对比资源数可明确为72/32=2.25倍和48/16=3倍；仅提示潜在能源效率，不能从线程数推断实测功耗或能耗。
+
+**数据 → 画法：** 比较达到相近效果所需的资源，应同时写清每个方案资源预算、实际时间及归一化分母；对数柱高度不表示线性差值，能耗主张要有独立测量。 对读[宿主向量寄存器与状态向量](design-execution.md#vector-register-mapping)及[F6规模扫描](experimental-sensitivity-continued.md#vla-quantum-f6)。
+
+</details>

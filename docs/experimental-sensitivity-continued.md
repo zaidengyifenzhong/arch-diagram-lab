@@ -370,3 +370,41 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 机制代理量和直接目标量分开画且共用负载/配置标识；若要作Roofline，需另给算力和带宽上限，并严格定义字节分母。 与[向量状态布局](design-execution.md#vector-register-mapping)及[F6运行时间](experimental-sensitivity-continued.md#vla-quantum-f6)对读。
 
 </details>
+
+<a id="vla-quantum-f13"></a>
+## 原图卡：固定问题规模的强扩展：原图坐标文字与正文不一致
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![VLA Quantum F13：四平台强扩展，五种线路和灰色线性理想参照。](../experimental/assets/ipdps2026-vla-quantum-F13.png)](../experimental/assets/ipdps2026-vla-quantum-F13.png)
+
+**F13，物理 p10，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f13) · [原文](https://arxiv.org/pdf/2602.09604v3#page=10)。
+
+**先看图：** 横轴写qubits，纵轴写Runtime(s)，为什么线越高作者反而认为扩展越好？
+
+<details><summary>核对答案与选图建议</summary>
+
+图面原样保留：横轴标# qubits，纵轴标Runtime(s)，而图注说Speedup of strong scaling。§VII.D明确按线程数增加、每台机器固定其最大问题规模及最佳融合；Grace 36 qubits、Graviton 33、A64FX 31；四Grace Hopper节点单独一面板，图注未单列其qubit数。正文A64FX 48相对8线程4.1–5.7×、Grace 72相对8至7.2×、Graviton 64相对8至6.2×，灰色虚线为理想线性扩展。由此可判定作者讨论线程数对相对加速比，不可把轴文字当正确物理量；Quad-Grace参照线程数未明确列出，不自行补。该图保留原始错标提醒，既不是增加qubit数的弱扩展，也不是原始秒数。
+
+**数据 → 画法：** 画强扩展曲线应明确固定输入、横轴线程或节点、纵轴T(N0)/T(N)，并标出各面板N0及理想线对应公式；轴名、图注、正文必须互相校验。 对读[宿主向量寄存器与状态向量](design-execution.md#vector-register-mapping)及[F6规模扫描](experimental-sensitivity-continued.md#vla-quantum-f6)。
+
+</details>
+
+<a id="vla-quantum-f14"></a>
+## 原图卡：CPU与GPU执行时间交叉：对数轴上的规模阈值
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![VLA Quantum F14：五种量子线路的GPU CUDA和CPU SVE对数runtime(s)曲线。](../experimental/assets/ipdps2026-vla-quantum-F14.png)](../experimental/assets/ipdps2026-vla-quantum-F14.png)
+
+**F14，物理 p11，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f14) · [原文](https://arxiv.org/pdf/2602.09604v3#page=11)。
+
+**先看图：** Grover的CPU/GPU曲线发生交叉，能否说所有量子线路低于22 qubits时CPU都更快？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII.E：与H100 GPU加速版比较；F14横轴问题规模qubit数，纵轴秒数的对数坐标；CPU SVE与GPU CUDA两条曲线按每种线路分别画。Grover在低于22 qubits的区域CPU较快，随后交叉；GHZ面板却显示CPU比GPU慢，不能将Grover结论推广。各面板纵轴标度不同；最大全问题规模H100 31 qubits、CPU侧36 qubits来自正文而非F14可见的16–24附近测点，容量上限不能从曲线外推。此图未单独标CPU型号或此实验的线程配置，不把其它图的配置自动套入。
+
+**数据 → 画法：** 找谁在不同规模下更快，用同单位成对线和每个工作负载的独立分面；跨度大用对数时间轴，交叉点须限定负载及环境；容量边界若非实测点用正文单列。 对读[宿主向量寄存器与状态向量](design-execution.md#vector-register-mapping)及[F6规模扫描](experimental-sensitivity-continued.md#vla-quantum-f6)。
+
+</details>

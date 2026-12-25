@@ -231,6 +231,9 @@
 | 参数扫描：不同最大融合门数下的归一化运行时间 | 少数离散配置用成组柱状图，基线明确为1；不同面板保持类别顺序或显著注明不同，横轴名称优先于几何位置。 | [VLA-Quantum F10](experimental-sensitivity-continued.md#vla-quantum-f10) |
 | 算术强度随融合门数如何变化 | 机制代理量和直接目标量分开画且共用负载/配置标识；若要作Roofline，需另给算力和带宽上限，并严格定义字节分母。 | [VLA-Quantum F11](experimental-sensitivity-continued.md#vla-quantum-f11) |
 | 消融：关闭SVE、缓冲或门融合分别发生什么 | 消融用同一全优化基准下的成组绝对指标柱，标明每个禁用条件和高低方向，允许负收益；仅当贡献可加且定义明确时才用堆叠分解。 | [VLA-Quantum F12](experimental-components-continued.md#vla-quantum-f12) |
+| 固定问题规模的强扩展：原图坐标文字与正文不一致 | 画强扩展曲线应明确固定输入、横轴线程或节点、纵轴T(N0)/T(N)，并标出各面板N0及理想线对应公式；轴名、图注、正文必须互相校验。 | [VLA-Quantum F13](experimental-sensitivity-continued.md#vla-quantum-f13) |
+| CPU与GPU执行时间交叉：对数轴上的规模阈值 | 找谁在不同规模下更快，用同单位成对线和每个工作负载的独立分面；跨度大用对数时间轴，交叉点须限定负载及环境；容量边界若非实测点用正文单列。 | [VLA-Quantum F14](experimental-sensitivity-continued.md#vla-quantum-f14) |
+| 不同线程预算下的可比时间与资源节省 | 比较达到相近效果所需的资源，应同时写清每个方案资源预算、实际时间及归一化分母；对数柱高度不表示线性差值，能耗主张要有独立测量。 | [VLA-Quantum F15](experimental-cost-continued.md#vla-quantum-f15) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

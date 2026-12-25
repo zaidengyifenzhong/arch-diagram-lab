@@ -4485,6 +4485,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VII.C：各柱是全部优化与单独禁用SVE向量化、临时load buffer、gate fusion的一次消融比较，Y轴GFLOPS，非执行时间比例。各平台左纵轴标度不同；例如A64FX部分线路关闭融合时性能高于全优化结果，不能把消融等同每项优化必有正收益。单独禁用造成的差值受其他优化保留时的交互作用影响，不构成可加的独立贡献；关闭多个优化的性能未由这些柱测出。正文的40–50%、70–80%等是相应平台的归纳，不应用为每个负载的固定百分比。"
+    },
+    {
+      "id": "ipdps2026-vla-quantum-f13",
+      "source_id": "ipdps2026-vla-quantum",
+      "figure": "F13",
+      "physical_page": 10,
+      "asset": "assets/ipdps2026-vla-quantum-F13.png",
+      "sha256": "b6db09a31b6f7401ca7e69914179254fc7089342b4733ef0d0d6e60a53674b49",
+      "width": 1512,
+      "height": 1128,
+      "crop_box_pdf_points": [
+        48,
+        48,
+        300,
+        236
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图面原样保留：横轴标# qubits，纵轴标Runtime(s)，而图注说Speedup of strong scaling。§VII.D明确按线程数增加、每台机器固定其最大问题规模及最佳融合；Grace 36 qubits、Graviton 33、A64FX 31；四Grace Hopper节点单独一面板，图注未单列其qubit数。正文A64FX 48相对8线程4.1–5.7×、Grace 72相对8至7.2×、Graviton 64相对8至6.2×，灰色虚线为理想线性扩展。由此可判定作者讨论线程数对相对加速比，不可把轴文字当正确物理量；Quad-Grace参照线程数未明确列出，不自行补。该图保留原始错标提醒，既不是增加qubit数的弱扩展，也不是原始秒数。"
+    },
+    {
+      "id": "ipdps2026-vla-quantum-f14",
+      "source_id": "ipdps2026-vla-quantum",
+      "figure": "F14",
+      "physical_page": 11,
+      "asset": "assets/ipdps2026-vla-quantum-F14.png",
+      "sha256": "9e5774b4727343d445607b6195f069b715aec6f9acd3a9f44c4cceb0404b62a8",
+      "width": 3096,
+      "height": 480,
+      "crop_box_pdf_points": [
+        48,
+        49,
+        564,
+        129
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII.E：与H100 GPU加速版比较；F14横轴问题规模qubit数，纵轴秒数的对数坐标；CPU SVE与GPU CUDA两条曲线按每种线路分别画。Grover在低于22 qubits的区域CPU较快，随后交叉；GHZ面板却显示CPU比GPU慢，不能将Grover结论推广。各面板纵轴标度不同；最大全问题规模H100 31 qubits、CPU侧36 qubits来自正文而非F14可见的16–24附近测点，容量上限不能从曲线外推。此图未单独标CPU型号或此实验的线程配置，不把其它图的配置自动套入。"
+    },
+    {
+      "id": "ipdps2026-vla-quantum-f15",
+      "source_id": "ipdps2026-vla-quantum",
+      "figure": "F15",
+      "physical_page": 11,
+      "asset": "assets/ipdps2026-vla-quantum-F15.png",
+      "sha256": "d351ca3b8e632f17fd72f3c8dbaeb898dccb22705245e8edbb717898507395e4",
+      "width": 1512,
+      "height": 600,
+      "crop_box_pdf_points": [
+        48,
+        151,
+        300,
+        251
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII.E：Grace使用36-qubit线路，72-thread scalar对32-thread SVE；A64FX 31-qubit线路，48-thread scalar对16-thread SVE。时间轴为logscale(s)，目的是在相近运行时间下比较所需线程预算，而不是固定线程数下的加速比。图中顶部正负百分比随负载而异，同为正值也有不同颜色；图注未明确定义其全部注记的符号计算和颜色规则，先读成对柱和配置，不自行校正。对比资源数可明确为72/32=2.25倍和48/16=3倍；仅提示潜在能源效率，不能从线程数推断实测功耗或能耗。"
     }
   ],
   "sources": {
@@ -5457,8 +5514,8 @@
       "url": "https://arxiv.org/pdf/2602.09604v3",
       "bytes": 3469808,
       "sha256": "7847557e313b7ad7873ccab6d9f2f3e0d7544317bfb476bff32e31e9c85b264e",
-      "license_evidence": "Exact arXiv v3 PDF SHA-256 matches prior nonexperimental license-evidence record; version page CC BY 4.0. F2 and F6 diagrams, captions and §§III/VII inspected, no separate attribution or restrictions. Also inspected F7–F9 and §VII.A, no separate third-party attribution or exception. F10–F12 and §VII.B/C inspected; same exact licensed v3 source, no separate third-party attribution or restrictions.",
-      "modifications": "Whole original F2 and F6 cropped at 432 dpi; all panels, labels, axes and legends retained, main captions excluded. No redraw. F7–F9 each cropped individually from exact p8, 432 dpi; retained full panels, legends and axes. F10–F12 individually cropped at 432 dpi with complete panels, axes, legends, panel labels; captions excluded.",
+      "license_evidence": "Exact arXiv v3 PDF SHA-256 matches prior nonexperimental license-evidence record; version page CC BY 4.0. F2 and F6 diagrams, captions and §§III/VII inspected, no separate attribution or restrictions. Also inspected F7–F9 and §VII.A, no separate third-party attribution or exception. F10–F12 and §VII.B/C inspected; same exact licensed v3 source, no separate third-party attribution or restrictions. F13–F15 and §VII.D/E inspected; no separate third-party attribution or restrictions. F13 axis-label disagreement with caption/body preserved.",
+      "modifications": "Whole original F2 and F6 cropped at 432 dpi; all panels, labels, axes and legends retained, main captions excluded. No redraw. F7–F9 each cropped individually from exact p8, 432 dpi; retained full panels, legends and axes. F10–F12 individually cropped at 432 dpi with complete panels, axes, legends, panel labels; captions excluded. Whole F13–F15 cropped at 432 dpi, including labels and caption-independent panel identifiers. No redraw or axis correction.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
