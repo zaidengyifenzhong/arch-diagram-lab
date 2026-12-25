@@ -713,7 +713,7 @@ BP-SF · arXiv v3固定版本；不独立断言正式会议身份或出版商版
 [原文来源](https://arxiv.org/pdf/2504.03732v4)
 SAGe · arXiv v4固定版本；源PDF哈希与既有许可记录匹配；不独立断言正式会议身份或出版商版本一致。收录F5/F8/F11/F12，其余图未纳入此次审核。
 
-[查看4个已收录图示条目](../gallery/papers/hpca-2026-sage.md)；独立实验轨：[F4/F13/F14/F15](../docs/experimental-sensitivity-continued.md#sage-f4)、[F16](../docs/experimental-cost-continued.md#sage-f16)、[F18](../docs/experimental-components-continued.md#sage-f18)（6张原图，含理想基线、阶段与端到端吞吐量、规模变化、能耗及离线时间）。
+[查看4个已收录图示条目](../gallery/papers/hpca-2026-sage.md)；独立实验轨：[F4/F13/F14/F15](../docs/experimental-sensitivity-continued.md#sage-f4)、[F16](../docs/experimental-cost-continued.md#sage-f16)、[F18](../docs/experimental-components-continued.md#sage-f18)（6张原图，含理想基线、阶段与端到端吞吐量、规模变化、能耗及离线时间）。 另收录 [F7](../docs/experimental-validation.md#sage-f7)、[F10](../docs/experimental-validation.md#sage-f10) 的数据特征分布与 [F17](../docs/experimental-components-continued.md#sage-f17) 的累积优化分解；同版实验轨合计9张，非实验覆盖不变。
 
 <a id="reading-guide-hpca-2026-salt"></a>
 

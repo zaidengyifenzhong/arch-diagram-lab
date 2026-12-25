@@ -2,16 +2,16 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **339 张实验原图（62 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **342 张实验原图（62 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/dac-2026-sp2rint-F8.png" alt="SP2RINT F8：(a)SVHN迁移学习与从头训练；(b)metaline结构在FMNIST上的训练曲线。" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/dac-2026-sp2rint-F16.png" alt="SP2RINT F16：160 meta-atoms六层结构场图及横跨48 µm的切片。" width="240">](experimental-browse.md#browse-validation) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/hpca-2026-sage-F10.png" alt="SAGe F10：匹配位置差分编码位数的百分比频数柱，极小尾部频数逐项标注。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/dac-2026-sp2rint-F7.png" alt="SP2RINT F7：响应下采样率—性能损失折线，三种逆设计目标的准确率漂移横条。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/osdi2026-vtc-F2.png" alt="VTC F2：计算图中的三块虚线框，标注原算法与优化后延迟和kernel数。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/hpca-2026-sage-F17.png" alt="SAGe F17：短、长读段集各五个累积优化设置，错配信息数据尺寸堆叠柱。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-pcm-F5.png" alt="PCM F5：多个传输平台的PCM/native平均时间比及最小最大范围。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
@@ -22,14 +22,14 @@
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [选图矩阵：更多原图范例](experimental-selection-examples.md)。
 - [时间序列](experimental-time.md)：28 张完整原图。
-- [预测、验证与工作量](experimental-validation.md)：49 张完整原图。
+- [预测、验证与工作量](experimental-validation.md)：51 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
 - [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：13 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：16 张完整原图。
-- [分解、消融与内部指标（续）](experimental-components-continued.md)：24 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：25 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -386,6 +386,12 @@
 
 <a id="sp2rint-f16"></a>
 [sp2rint-f16](experimental-validation.md#sp2rint-f16)
+
+<a id="sage-f7"></a>
+[sage-f7](experimental-validation.md#sage-f7)
+
+<a id="sage-f10"></a>
+[sage-f10](experimental-validation.md#sage-f10)
 
 <a id="pipm-f15"></a>
 [pipm-f15](experimental-sensitivity.md#pipm-f15)
@@ -1406,6 +1412,9 @@
 
 <a id="vtc-f2"></a>
 [vtc-f2](experimental-components-continued.md#vtc-f2)
+
+<a id="sage-f17"></a>
+[sage-f17](experimental-components-continued.md#sage-f17)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

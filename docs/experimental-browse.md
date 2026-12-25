@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **339 张实验原图（62 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **342 张实验原图（62 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -63,6 +63,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **长尾类别几乎不可见时，怎样表示小概率与真实零？**<br>[<img src="../experimental/assets/hpca-2026-sage-F10.png" alt="SAGe F10：匹配位置差分编码位数的百分比频数柱，极小尾部频数逐项标注。" width="260">](../experimental/assets/hpca-2026-sage-F10.png)<br>[读法](experimental-validation.md#sage-f10) · [署名](../experimental/README.md#sage-f10) | 保留主轴以体现主体比例，用精确小数或科学计数法注释极小尾部；区分明确的0、截断、缺失数据，另标样本集和单位。 |
+| **同一数据的计数分布与加权累计分布怎样区分？**<br>[<img src="../experimental/assets/hpca-2026-sage-F7.png" alt="SAGe F7：四面板，错配位置编码位数、每读段错配数、indel块长度累计占比与indel碱基累计占比。" width="260">](../experimental/assets/hpca-2026-sage-F7.png)<br>[读法](experimental-validation.md#sage-f7) · [署名](../experimental/README.md#sage-f7) | 画离散频数用整数位数/计数柱；比较同一长度对事件数和数据量的贡献时，用共享横轴的两张累计曲线，明确各自统计单位与样本集。 |
 | **最大系统：相似局部峰值不等于完整结构已验证**<br>[<img src="../experimental/assets/dac-2026-sp2rint-F16.png" alt="SP2RINT F16：160 meta-atoms六层结构场图及横跨48 µm的切片。" width="260">](../experimental/assets/dac-2026-sp2rint-F16.png)<br>[读法](experimental-validation.md#sp2rint-f16) · [署名](../experimental/README.md#sp2rint-f16) | 把最大规模案例与中小规模按相同标记位置并列，必要时统一数值色标和比例；在图注标出采样区域及数值参考，不把可视化作为普适验证。 |
 | **同样的三条误差对照线，纵轴下限与空间窗口变了**<br>[<img src="../experimental/assets/dac-2026-sp2rint-F15.png" alt="SP2RINT F15：128 meta-atoms六层系统的场强图和三条位置切片。" width="260">](../experimental/assets/dac-2026-sp2rint-F15.png)<br>[读法](experimental-validation.md#sp2rint-f15) · [署名](../experimental/README.md#sp2rint-f15) | 跨规模面板用共用图例，优先统一可比坐标范围；若改轴，明确不同下限和采样窗口，并报告全场误差与局部剖面两层证据。 |
 | **扩大系统后，剖面更密集：原图是否仍能支持局部比较？**<br>[<img src="../experimental/assets/dac-2026-sp2rint-F14.png" alt="SP2RINT F14：64 meta-atoms空间场与位置切片曲线。" width="260">](../experimental/assets/dac-2026-sp2rint-F14.png)<br>[读法](experimental-validation.md#sp2rint-f14) · [署名](../experimental/README.md#sp2rint-f14) | 多尺寸空间图要注明对象尺寸并保留物理刻度；若需要比较同一局部区域，另给固定物理窗口或归一化坐标，别把缩放后的两幅图直接按像素相减。 |

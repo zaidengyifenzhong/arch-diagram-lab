@@ -11,6 +11,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **逐步加入优化后总量变小而某个分项反增，怎样解释？**<br>[<img src="../experimental/assets/hpca-2026-sage-F17.png" alt="SAGe F17：短、长读段集各五个累积优化设置，错配信息数据尺寸堆叠柱。" width="260">](../experimental/assets/hpca-2026-sage-F17.png)<br>[读法](experimental-components-continued.md#sage-f17) · [署名](../experimental/README.md#sage-f17) | 累计优化用组内一致分母、按阶段顺序的堆叠柱，并保留可增可减的分项；若需跨数据规模比较，再给相同单位绝对值及全文件分母。 |
 | **动机图怎样把计算图与三段实测代价对齐？**<br>[<img src="../experimental/assets/osdi2026-vtc-F2.png" alt="VTC F2：计算图中的三块虚线框，标注原算法与优化后延迟和kernel数。" width="260">](../experimental/assets/osdi2026-vtc-F2.png)<br>[读法](experimental-components-continued.md#vtc-f2) · [署名](../experimental/README.md#vtc-f2) | 若瓶颈来自计算图局部，使用相同的子图框对齐前后耗时和kernel数，颜色编码算子类型，数字明确单位和测量边界；另用端到端图验证整体结果。 |
 | **DICE PHY F8：不同信号质量的符号分布与双颜色标尺**<br>[<img src="../experimental/assets/isca-2026-dicephy-F8.png" alt="两种信号质量下符号电压分布、计数和颜色刻度" width="260">](../experimental/assets/isca-2026-dicephy-F8.png)<br>[读法](experimental-components-continued.md#dicephy-f8) · [署名](../experimental/README.md#dicephy-f8) | 连续量分布需要说明计数、密度和颜色映射；对比数量级悬殊的组时可用分面，避免把两种颜色标尺当作同一数量级。 |
 | **DICE PHY F23：单线程与多线程的模拟时间归一化**<br>[<img src="../experimental/assets/isca-2026-dicephy-F23.png" alt="左平均加载延迟、右执行时间，四种线程与模型组合有超轴标注数值" width="260">](../experimental/assets/isca-2026-dicephy-F23.png)<br>[读法](experimental-components-continued.md#dicephy-f23) · [署名](../experimental/README.md#dicephy-f23) | 多指标并列分面，统一图例；被截断柱保留实际标签，最好另用明确断轴或合适刻度，写清每个线程配置的归一化基准。 |

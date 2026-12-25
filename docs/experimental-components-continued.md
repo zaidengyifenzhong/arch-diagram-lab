@@ -457,3 +457,22 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 若瓶颈来自计算图局部，使用相同的子图框对齐前后耗时和kernel数，颜色编码算子类型，数字明确单位和测量边界；另用端到端图验证整体结果。 参见 [VTC F3：存储映射](../gallery/papers/osdi2026-vtc.md#f3)、[F9端到端延迟](experimental-cost-continued.md#vtc-f9) 与 [F10分解](experimental-components-continued.md#vtc-f10)。
 
 </details>
+
+<a id="sage-f17"></a>
+## 原图卡：逐步加入优化后总量变小而某个分项反增，怎样解释？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SAGe F17：短、长读段集各五个累积优化设置，错配信息数据尺寸堆叠柱。](../experimental/assets/hpca-2026-sage-F17.png)](../experimental/assets/hpca-2026-sage-F17.png)
+
+**F17，物理 p13，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f17) · [原文](https://arxiv.org/pdf/2504.03732v4#page=13)。
+
+**先看图：** 长读段O2→O3时浅蓝错配位置段变高，为什么总柱反而显著降低？两组NO都到1，能比较压缩后绝对字节吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.4给出NO与O1–O4的累积设置：依次优化匹配位置、错配位置与计数、错配碱基与类型以及角落情况。O3使嵌合读段的碱基表示显著缩小，但新的匹配位置可引入更多错配位置，所以浅蓝段增大且总量仍下降。短读段RS2和长读段RS4的NO各画到1，图上无绝对字节轴；只能按各自组内参考比较，不能据相同柱高断言相同字节数。它是错配信息大小分解，不等于全文件压缩比、硬件面积或端到端提速。
+
+**数据 → 画法：** 累计优化用组内一致分母、按阶段顺序的堆叠柱，并保留可增可减的分项；若需跨数据规模比较，再给相同单位绝对值及全文件分母。 对读 [F8 可变长字段与引导数组](design-organization.md#sage-guide-data-array)、[F11 扫描和构建硬件](design-specialized.md#sage-unit-paths)。
+
+</details>

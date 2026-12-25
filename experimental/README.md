@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 62 篇、339 张实验原图：其中固定样本论文 21 篇／138 张，样本外 41 篇／201 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 62 篇、342 张实验原图：其中固定样本论文 21 篇／141 张，样本外 41 篇／201 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -4419,3 +4419,42 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F5图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F5以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="sage-f7"></a>
+## SAGe F7：同一数据的计数分布与加权累计分布怎样区分？
+
+[原文物理 p7](https://arxiv.org/pdf/2504.03732v4#page=7) · [读图与统计边界](../docs/experimental-validation.md#sage-f7)
+
+![SAGe F7：四面板，错配位置编码位数、每读段错配数、indel块长度累计占比与indel碱基累计占比。](assets/hpca-2026-sage-F7.png)
+
+署名：Nika Mansouri Ghiasi、Talu Güloglu、Harun Mustafa、Can Firtina、Konstantina Koliogeorgi、Konstantinos Kanellopoulos、Haiyu Mao、Rakesh Nadig、Mohammad Sadrosadati、Jisung Park、Onur Mutlu。*SAGe: A Lightweight Algorithm-Architecture Co-Design for Mitigating the Data Preparation Bottleneck in Large-Scale Genome Sequence Analysis*。[arXiv DOI 10.48550/arXiv.2504.03732](https://doi.org/10.48550/arXiv.2504.03732)。固定样本论文独立实验轨；23页 [arXiv:2504.03732v4](https://arxiv.org/abs/2504.03732v4) PDF，不混用正式会议版图号及许可。源文件 1,734,236 字节，SHA-256 `71b9b59e2070275db83ad5b028b2cf35c8593547e3fa5a861b24184cd76cfac9`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F7图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F7以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="sage-f10"></a>
+## SAGe F10：长尾类别几乎不可见时，怎样表示小概率与真实零？
+
+[原文物理 p9](https://arxiv.org/pdf/2504.03732v4#page=9) · [读图与统计边界](../docs/experimental-validation.md#sage-f10)
+
+![SAGe F10：匹配位置差分编码位数的百分比频数柱，极小尾部频数逐项标注。](assets/hpca-2026-sage-F10.png)
+
+署名：Nika Mansouri Ghiasi、Talu Güloglu、Harun Mustafa、Can Firtina、Konstantina Koliogeorgi、Konstantinos Kanellopoulos、Haiyu Mao、Rakesh Nadig、Mohammad Sadrosadati、Jisung Park、Onur Mutlu。*SAGe: A Lightweight Algorithm-Architecture Co-Design for Mitigating the Data Preparation Bottleneck in Large-Scale Genome Sequence Analysis*。[arXiv DOI 10.48550/arXiv.2504.03732](https://doi.org/10.48550/arXiv.2504.03732)。固定样本论文独立实验轨；23页 [arXiv:2504.03732v4](https://arxiv.org/abs/2504.03732v4) PDF，不混用正式会议版图号及许可。源文件 1,734,236 字节，SHA-256 `71b9b59e2070275db83ad5b028b2cf35c8593547e3fa5a861b24184cd76cfac9`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F10以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="sage-f17"></a>
+## SAGe F17：逐步加入优化后总量变小而某个分项反增，怎样解释？
+
+[原文物理 p13](https://arxiv.org/pdf/2504.03732v4#page=13) · [读图与统计边界](../docs/experimental-components-continued.md#sage-f17)
+
+![SAGe F17：短、长读段集各五个累积优化设置，错配信息数据尺寸堆叠柱。](assets/hpca-2026-sage-F17.png)
+
+署名：Nika Mansouri Ghiasi、Talu Güloglu、Harun Mustafa、Can Firtina、Konstantina Koliogeorgi、Konstantinos Kanellopoulos、Haiyu Mao、Rakesh Nadig、Mohammad Sadrosadati、Jisung Park、Onur Mutlu。*SAGe: A Lightweight Algorithm-Architecture Co-Design for Mitigating the Data Preparation Bottleneck in Large-Scale Genome Sequence Analysis*。[arXiv DOI 10.48550/arXiv.2504.03732](https://doi.org/10.48550/arXiv.2504.03732)。固定样本论文独立实验轨；23页 [arXiv:2504.03732v4](https://arxiv.org/abs/2504.03732v4) PDF，不混用正式会议版图号及许可。源文件 1,734,236 字节，SHA-256 `71b9b59e2070275db83ad5b028b2cf35c8593547e3fa5a861b24184cd76cfac9`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F17图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F17以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

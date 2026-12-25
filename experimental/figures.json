@@ -6442,6 +6442,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "图注：纵轴为PCM与对应native实现的平均时间比，1×为同平台参照，而非全平台统一绝对毫秒。黑色whisker是配置范围内最小值和最大值，不是置信区间或标准差。UCCL的CC I/O与TX+RX统计对象不同，异步UCCL只计数据通路线程额外工作，排除专用SMT同胞控制面worker的成本；不能把此图当成完整CPU资源耗用。§7.2在实际流量下对照重实现和native；跨平台柱值不直接排序绝对时延。"
+    },
+    {
+      "id": "hpca-2026-sage-f7",
+      "source_id": "hpca-2026-sage",
+      "figure": "F7",
+      "physical_page": 7,
+      "asset": "assets/hpca-2026-sage-F7.png",
+      "sha256": "5b6c90effb5a0ff3d4af5fe01b5a1b2e8a78592e11431147fe154fd3978123a3",
+      "width": 1494,
+      "height": 660,
+      "crop_box_pdf_points": [
+        50,
+        571,
+        299,
+        681
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "(c) 统计单位是插入或删除块，每个块一次；(d) 以这些块包含的碱基数加权，因此少量长块也可占较大的碱基份额。§5.1.1明确(a)(c)(d)使用代表性长读段集RS4，而(b)使用短读段集RS2；(a)的分母是错配位置数，(b)是读段数，不可把四个百分比互相相加。这里只表征代表数据，不是全体基因组分布或加速器性能测量。"
+    },
+    {
+      "id": "hpca-2026-sage-f10",
+      "source_id": "hpca-2026-sage",
+      "figure": "F10",
+      "physical_page": 9,
+      "asset": "assets/hpca-2026-sage-F10.png",
+      "sha256": "ddcd0a95edfc59b1583ba25183777398972a3d841f1265291f3c848fc8ce45d8",
+      "width": 1302,
+      "height": 300,
+      "crop_box_pdf_points": [
+        64,
+        54,
+        281,
+        104
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "不能。F10的极小正频数（例如8位的3E-3）仍表示非零百分比；15位明确标0。§5.1.3说明使用代表性真实人类短读段集RS2，按匹配位置重排后作差分编码；F7(a)则是RS4错配位置的位数。两图对象、数据集与分母不同，不能直接拼为同一分布。它是编码机制的统计动机，不是压缩比或解码速度。"
+    },
+    {
+      "id": "hpca-2026-sage-f17",
+      "source_id": "hpca-2026-sage",
+      "figure": "F17",
+      "physical_page": 13,
+      "asset": "assets/hpca-2026-sage-F17.png",
+      "sha256": "50979bbd089623cb072823c753b7a9c70e696751a39fa6b2e63b855c1b31f1ee",
+      "width": 1380,
+      "height": 546,
+      "crop_box_pdf_points": [
+        320,
+        359,
+        550,
+        450
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.4给出NO与O1–O4的累积设置：依次优化匹配位置、错配位置与计数、错配碱基与类型以及角落情况。O3使嵌合读段的碱基表示显著缩小，但新的匹配位置可引入更多错配位置，所以浅蓝段增大且总量仍下降。短读段RS2和长读段RS4的NO各画到1，图上无绝对字节轴；只能按各自组内参考比较，不能据相同柱高断言相同字节数。它是错配信息大小分解，不等于全文件压缩比、硬件面积或端到端提速。"
     }
   ],
   "sources": {
@@ -7476,8 +7533,8 @@
       "url": "https://arxiv.org/pdf/2504.03732v4",
       "bytes": 1734236,
       "sha256": "71b9b59e2070275db83ad5b028b2cf35c8593547e3fa5a861b24184cd76cfac9",
-      "license_evidence": "Exact v4 CC BY 4.0 at https://arxiv.org/abs/2504.03732v4, matching the earlier F8 source PDF hash and licence record. F4/F13/F14 captions, artwork and §§3.1,7,8.1 inspected; no separate third-party attribution on these charts. Same exact v4 source and CC BY 4.0; F15/F16/F18 charts, captions and §§7,8.1,8.3,8.6 reviewed, no separate third-party material or license exception on these charts.",
-      "modifications": "Complete F4/F13/F14, physical pp5/12, cropped and rasterized at 432 dpi; all plotted panels, axes, annotation and legend retained, captions excluded, no redraw. Complete F15/F16/F18 at 432 dpi, physical pp13/14, axes, legend and panel labels retained, caption excluded, no redraw.",
+      "license_evidence": "Exact v4 CC BY 4.0 at https://arxiv.org/abs/2504.03732v4, matching the earlier F8 source PDF hash and licence record. F4/F13/F14 captions, artwork and §§3.1,7,8.1 inspected; no separate third-party attribution on these charts. Same exact v4 source and CC BY 4.0; F15/F16/F18 charts, captions and §§7,8.1,8.3,8.6 reviewed, no separate third-party material or license exception on these charts. Same precise v4, existing CC BY 4.0 license and PDF hash; F7/F10/F17 plots, captions and §§5.1.1,5.1.3,8.4 inspected; no separate figure-specific third-party credit or license exception observed.",
+      "modifications": "Complete F4/F13/F14, physical pp5/12, cropped and rasterized at 432 dpi; all plotted panels, axes, annotation and legend retained, captions excluded, no redraw. Complete F15/F16/F18 at 432 dpi, physical pp13/14, axes, legend and panel labels retained, caption excluded, no redraw. Whole F7/F10/F17 individually cropped at 432 dpi, physical pp7/9/13, panel labels, axis labels, legend and tiny percentage annotations retained, captions excluded.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

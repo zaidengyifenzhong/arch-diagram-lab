@@ -930,3 +930,41 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 **数据 → 画法：** 把最大规模案例与中小规模按相同标记位置并列，必要时统一数值色标和比例；在图注标出采样区域及数值参考，不把可视化作为普适验证。 先对读 [F6两层空间场](experimental-validation.md#sp2rint-f6) 与 [F12多规模逐层归一化误差](experimental-sensitivity-reliability.md#sp2rint-f12)。
 
 </details>
+
+<a id="sage-f7"></a>
+## 原图卡：同一数据的计数分布与加权累计分布怎样区分？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SAGe F7：四面板，错配位置编码位数、每读段错配数、indel块长度累计占比与indel碱基累计占比。](../experimental/assets/hpca-2026-sage-F7.png)](../experimental/assets/hpca-2026-sage-F7.png)
+
+**F7，物理 p7，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f7) · [原文](https://arxiv.org/pdf/2504.03732v4#page=7)。
+
+**先看图：** (c) 和 (d) 都是 1–10 的长度横轴、0–100% 纵轴，为什么长度1处两条累计线的高度差很大？
+
+<details><summary>核对答案与选图建议</summary>
+
+(c) 统计单位是插入或删除块，每个块一次；(d) 以这些块包含的碱基数加权，因此少量长块也可占较大的碱基份额。§5.1.1明确(a)(c)(d)使用代表性长读段集RS4，而(b)使用短读段集RS2；(a)的分母是错配位置数，(b)是读段数，不可把四个百分比互相相加。这里只表征代表数据，不是全体基因组分布或加速器性能测量。
+
+**数据 → 画法：** 画离散频数用整数位数/计数柱；比较同一长度对事件数和数据量的贡献时，用共享横轴的两张累计曲线，明确各自统计单位与样本集。 对读 [F8 可变长字段与引导数组](design-organization.md#sage-guide-data-array)、[F11 扫描和构建硬件](design-specialized.md#sage-unit-paths)。
+
+</details>
+
+<a id="sage-f10"></a>
+## 原图卡：长尾类别几乎不可见时，怎样表示小概率与真实零？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SAGe F10：匹配位置差分编码位数的百分比频数柱，极小尾部频数逐项标注。](../experimental/assets/hpca-2026-sage-F10.png)](../experimental/assets/hpca-2026-sage-F10.png)
+
+**F10，物理 p9，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f10) · [原文](https://arxiv.org/pdf/2504.03732v4#page=9)。
+
+**先看图：** 位数8到14的柱在图上几乎没有高度，能否直接当作0？和F7(a)是同一种数据吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+不能。F10的极小正频数（例如8位的3E-3）仍表示非零百分比；15位明确标0。§5.1.3说明使用代表性真实人类短读段集RS2，按匹配位置重排后作差分编码；F7(a)则是RS4错配位置的位数。两图对象、数据集与分母不同，不能直接拼为同一分布。它是编码机制的统计动机，不是压缩比或解码速度。
+
+**数据 → 画法：** 保留主轴以体现主体比例，用精确小数或科学计数法注释极小尾部；区分明确的0、截断、缺失数据，另标样本集和单位。 对读 [F8 可变长字段与引导数组](design-organization.md#sage-guide-data-array)、[F11 扫描和构建硬件](design-specialized.md#sage-unit-paths)。
+
+</details>
