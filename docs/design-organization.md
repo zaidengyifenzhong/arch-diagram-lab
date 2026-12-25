@@ -1008,3 +1008,22 @@ F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一
 </details>
 
 [返回状态缩略图](design-browse-runtime.md#browse-state-cards)；[F7/F8 量化动机](experimental-components-continued.md#rteaal-f7)。
+
+<a id="ramulator2-interface-implementation"></a>
+## 104. Ramulator 2.0：接口、实现和目标内存系统的区别
+
+[![Ramulator 2.0 F1：白框具体实现、灰框抽象接口，彩色箭头区分请求、命令及其他软件调用。](../gallery/assets/arxiv-2023-ramulator2-F1-810cead58c27544e.png)](../gallery/papers/arxiv-2023-ramulator2.md#f1)
+
+*样本外原图 · arXiv:2308.11030v1，物理 p2 · CC BY-NC-SA 4.0（非商业／同许可共享）· [署名与裁切](../gallery/papers/arxiv-2023-ramulator2.md#f1) · [原文](https://arxiv.org/pdf/2308.11030v1#page=2)*
+
+**先看图：** 顶部的白框和灰框为什么要分两层？DDR5标签是否表示一块特定DIMM的物理布局？横向的多种彩线是总线还是函数调用？
+
+<details><summary>核对答案与画法</summary>
+
+§2.1 明确以 Interface 与 Implementation 为建模组织原则。灰框给模块共同抽象接口，白框给本例的具体实现名称。箭头上的 send、map、enqueue、schedule_req、issue_cmd 一类文字展示软件模型的调用关系，tick()表示模拟器推进的操作；图例将内存请求、DRAM命令等调用分开。按事件编号理解典型请求的逻辑过程即可。没有共享物理时间轴，因此不能从框宽或线长推断带宽、实际等待时间，也不能当成DIMM的物理连线图。
+
+**选图建议：** 需要叙述目标内存体系结构时，先用目标实体、层级和互连画结构图；若论文贡献在模型扩展性，再单独用接口／实现配对和有标签的事件关系呈现模拟器内部。对读 [CXL-ClusterSim F1](../gallery/papers/iiswc-2026-cxlclustersim.md#f1)，它在目标硬件图上另外标注模拟器负责范围，和 Ramulator 2.0 的软件调用图不是同一种抽象。
+
+</details>
+
+[返回仿真工具缩略图](design-browse-runtime.md#browse-simulation-cards)。

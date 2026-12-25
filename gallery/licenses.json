@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录85篇论文的357个非实验图示条目（354个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为43篇／207条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs 共42篇／150条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录86篇论文的358个非实验图示条目（355个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为43篇／207条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0 共43篇／151条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -10114,6 +10114,45 @@
       ],
       "dpi": 432,
       "review_note": "Complete F7, physical p21, same PDF SHA-256; exact version CC BY 4.0, caption, diagram and §4.3 inspected; no separate third-party attribution or restriction. Author-drawn explanatory mapping, numbered figure rather than a measured data table."
+    },
+    {
+      "id": "arxiv-2023-ramulator2-F1-810cead58c27544e",
+      "asset": "assets/arxiv-2023-ramulator2-F1-810cead58c27544e.png",
+      "paper_id": "arxiv-2023-ramulator2",
+      "paper_short": "Ramulator 2.0 · arXiv v1 · 样本外补充",
+      "paper_title": "Ramulator 2.0: A Modern, Modular, and Extensible DRAM Simulator",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "DRAM模拟器接口／实现与一次典型内存请求的软件调用图",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 3084,
+      "height": 942,
+      "source_url": "https://arxiv.org/pdf/2308.11030v1",
+      "source_page_url": "https://arxiv.org/pdf/2308.11030v1#page=2",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and legend retained; caption excluded; no redraw or recoloring. Image crop remains CC BY-NC-SA 4.0.",
+      "attribution": "Haocong Luo, Yahya Can Tuğrul, F. Nisa Bostancı, Ataberk Olgun, A. Giray Yağlıkçı, and Onur Mutlu. Ramulator 2.0: A Modern, Modular, and Extensible DRAM Simulator. Version: arXiv:2308.11030v1, 4-page preprint. DOI: https://doi.org/10.48550/arXiv.2308.11030. Source: https://arxiv.org/pdf/2308.11030v1. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and legend retained; caption excluded; no redraw or recoloring. Image crop remains CC BY-NC-SA 4.0. Noncommercial use only; adaptations must be shared alike. No endorsement implied.",
+      "alt_text": "Ramulator 2.0 F1：白框具体实现、灰框抽象接口，彩色箭头区分请求、命令及其他软件调用。",
+      "source_note": "§2.1：白框为具体实现（例如DDR5），灰框为抽象接口（如DRAM Device）。编号的红蓝箭头连接请求与命令的模型调用，绿色和橙色区分其他调用类别，黑色 tick() 为模拟组件推进；不是DRAM芯片的物理导线、总线宽度或测量时序。完成回调返回前端；编号和垂直间距不代表固定周期数。本条只讨论软件抽象与图示表达，不分析图中插件的特定机制。",
+      "reuse_notice": "仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "paper_notice": "独立样本外补充；只收录软件架构图F1。论文许可CC BY-NC-SA 4.0，区分软件MIT许可。",
+      "sha256": "810cead58c27544ed6a737b58ec43876c333b12d87a6f12fa339bea7e0a26dd0",
+      "source_pdf_sha256": "b9063655db62fce65eedcac64773867703fee470cceebba6d21d01bb4f84b422",
+      "license_evidence_url": "https://arxiv.org/abs/2308.11030v1",
+      "size_bytes": 157009,
+      "git_blob_sha": "1bb052cc308cfb62110b0ac2f60ffda1e447a2fc",
+      "source_version": "arXiv:2308.11030v1, 4-page preprint",
+      "crop_box_pdf_points": [
+        46,
+        573,
+        560,
+        730
+      ],
+      "dpi": 432,
+      "review_note": "Exact arXiv v1 version page explicitly names CC BY-NC-SA 4.0; F1, caption and §2.1 inspected. No separately attributed third-party artwork identified. Whole nonexperimental software architecture illustration; noncommercial educational gallery; image crop remains same license."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."
