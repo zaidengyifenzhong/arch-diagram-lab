@@ -740,3 +740,22 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 **数据 → 画法：** 以同一物理映射索引对齐实测与模拟；保留片内／跨片界限和最大值、均值等统计定义，不把索引线图当时间序列。 对读 [F2 目标物理层模型](design-systems.md#dice-model-parameters) 与 [F11 路由器反馈](design-systems.md#dice-router-feedback)，区分目标系统行为与仿真器宿主机运行代价。
 
 </details>
+
+<a id="trace-f4"></a>
+## 原图卡：TRACE F4：按电路逻辑层级分组的概率预测误差
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![AIG和映射后网表各自逻辑层级上的平均绝对误差曲线](../experimental/assets/dac-2026-trace-F4.png)](../experimental/assets/dac-2026-trace-F4.png)
+
+**F4，物理 p6，arXiv:2509.21886v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#trace-f4) · [原文](https://arxiv.org/pdf/2509.21886v3#page=6)。
+
+**先看图：** 横轴是训练轮数、芯片周期还是电路逻辑层级？越深是否每个基准都一定可靠？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3 以节点的逻辑层级分组，显示 logic-1 概率预测 MAE，上图为 AIG，下图为 PM 网表。图注明确排除节点不足10个的层级；两面板覆盖的层级数和模型组不同；绿色在上图是 GIN、下图也是 GIN，但橙色从 MGVGA 换为 DeepCell，粉色从 DeepGate2 换为 GraphGPS，灰色从 DeepGate4 换为 DIFFormer。先读每个面板图例，不能跨面板只按颜色匹配模型；图线也不能直接理解为同一批节点随时间或训练迭代变化。§4.1 说明全局函数使用随机仿真近似，不能将参照当作真实芯片测量，或据此声称每个深层节点有已证误差界。相邻表4/5汇总预测任务的 MAE、R²，表6的移除 FSL 是另一项消融；它们答的是不同统计问题而非同一时间序列。
+
+**数据 → 画法：** 按结构深度分组考察误差用分面曲线，说明每组节点数量和排除条件；汇总分数、分布尾部、消融和结构层级证据分开呈现。 对读 [F1 位置敏感算子](design-execution.md#trace-input-roles) 与 [F2/F3 图和序列的表示](design-execution.md#trace-graph-sequence)。
+
+</details>

@@ -524,7 +524,7 @@ arXiv v1 标注的是非独占分发许可，不据此转载论文图。本条�
 [原文来源](https://arxiv.org/pdf/2509.21886v3)
 来源为作者预印本，首页会议名和ACM DOI为占位符；不能据此确认正式DAC出版版。稳定目录ID并非出版资格证明。
 
-[查看3个已收录图示条目](../gallery/papers/dac-2026-trace.md)
+[查看3个已收录图示条目](../gallery/papers/dac-2026-trace.md) · [F4 逻辑层级分组的模型预测误差](../docs/experimental-validation.md#trace-f4)（同版独立实验轨；表4–6保留原文定位，不按图纳入）。
 
 ## ZK-Flex: A Flexible and Scalable Framework for Accelerating Zero-Knowledge Proofs
 研究对象：专用加速器与可重构/存内计算平台 / ZK-Flex可重构证明生成加速器

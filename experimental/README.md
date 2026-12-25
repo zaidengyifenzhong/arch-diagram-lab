@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 57 篇、301 张实验原图：其中固定样本论文 16 篇／101 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 58 篇、302 张实验原图：其中固定样本论文 17 篇／102 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -3925,3 +3925,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F20图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F20以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="trace-f4"></a>
+## TRACE F4：TRACE F4：按电路逻辑层级分组的概率预测误差
+
+[原文物理 p6](https://arxiv.org/pdf/2509.21886v3#page=6) · [读图与统计边界](../docs/experimental-validation.md#trace-f4)
+
+![AIG和映射后网表各自逻辑层级上的平均绝对误差曲线](assets/dac-2026-trace-F4.png)
+
+署名：Ziyang Zheng、Jiaying Zhu、Jingyi Zhou、Qiang Xu。*TRACE: Learning to Compute on Circuit Graphs*。[arXiv DOI 10.48550/arXiv.2509.21886](https://doi.org/10.48550/arXiv.2509.21886)。固定样本论文独立实验轨；8页 [arXiv:2509.21886v3](https://arxiv.org/abs/2509.21886v3) PDF，不混用正式会议版图号及许可。源文件 2,918,836 字节，SHA-256 `ad032b1cc8c78981fd721f67e78833cd52454316aa9acbe43dad8c8d53bee343`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F4图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F4以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

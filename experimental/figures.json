@@ -5720,6 +5720,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§IV-B5 同配置切换至目标执行时间指标，局部共享时不少负载接近单片，但全局共享与 DICE 的差距随应用变化；此结果来自相同多程序模拟设置，而不是对量产全局共享或局部共享处理器的直接测量。另注意 F23 是全局共享 LLC 上的单／多线程对比，不应以此图自动推断多线程的 GS 与 LS 差异。"
+    },
+    {
+      "id": "dac-2026-trace-f4",
+      "source_id": "dac-2026-trace",
+      "figure": "F4",
+      "physical_page": 6,
+      "asset": "assets/dac-2026-trace-F4.png",
+      "sha256": "d4b0279d7dc639da51c76f081d5eb7162c29bfeba37d2b048b57b7c336d93864",
+      "width": 1440,
+      "height": 1122,
+      "crop_box_pdf_points": [
+        53,
+        388,
+        293,
+        575
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3 以节点的逻辑层级分组，显示 logic-1 概率预测 MAE，上图为 AIG，下图为 PM 网表。图注明确排除节点不足10个的层级；两面板覆盖的层级数和模型组不同；绿色在上图是 GIN、下图也是 GIN，但橙色从 MGVGA 换为 DeepCell，粉色从 DeepGate2 换为 GraphGPS，灰色从 DeepGate4 换为 DIFFormer。先读每个面板图例，不能跨面板只按颜色匹配模型；图线也不能直接理解为同一批节点随时间或训练迭代变化。§4.1 说明全局函数使用随机仿真近似，不能将参照当作真实芯片测量，或据此声称每个深层节点有已证误差界。相邻表4/5汇总预测任务的 MAE、R²，表6的移除 FSL 是另一项消融；它们答的是不同统计问题而非同一时间序列。"
     }
   ],
   "sources": {
@@ -6878,6 +6897,24 @@
       "sha256": "51b4500eacf8b0183f528ebd0ce3b18a1510472c892548f51944459883862992",
       "license_evidence": "Exact arXiv v2 CC BY 4.0 license previously verified; exact PDF SHA-256 matches gallery/licenses.json. F3, F12, F21–F23 visual contents, captions and §§I, IV-B1, IV-C/D reviewed for separate third-party credits; no separate image ownership identified. F5/F8/F9/F10/F13/F14 additionally reviewed against §§III-C/E/G and IV-B2; no separate figure credit identified. F15–F20 visual contents, captions and §IV-B3–5 additionally reviewed; no separate image credit identified.",
       "modifications": "Whole F3/F12/F21/F22/F23 cropped and rasterized at 432 dpi; captions and adjacent text excluded, figures unchanged. Whole F5/F8/F9/F10/F13/F14 cropped at 432 dpi, retaining units, panels, legends and explicit labels. Whole F15–F20 cropped and rasterized at 432 dpi, retaining axes, legends and all workload labels.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "dac-2026-trace": {
+      "title": "TRACE: Learning to Compute on Circuit Graphs",
+      "authors": [
+        "Ziyang Zheng",
+        "Jiaying Zhu",
+        "Jingyi Zhou",
+        "Qiang Xu"
+      ],
+      "version": "arXiv v3; author preprint, venue and ACM DOI placeholders not evidence of publication",
+      "doi": "10.48550/arXiv.2509.21886",
+      "url": "https://arxiv.org/pdf/2509.21886v3",
+      "bytes": 2918836,
+      "sha256": "ad032b1cc8c78981fd721f67e78833cd52454316aa9acbe43dad8c8d53bee343",
+      "license_evidence": "Exact arXiv v3 CC BY 4.0 previously verified, exact PDF SHA-256 matches gallery/licenses.json. F4, caption and §§4.1/4.3 inspected; no separate figure credit identified.",
+      "modifications": "Whole F4 cropped and rasterized at 432 dpi; surrounding tables, caption and text excluded, original diagram unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

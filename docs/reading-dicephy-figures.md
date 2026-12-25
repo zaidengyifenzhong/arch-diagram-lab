@@ -38,3 +38,20 @@
 因此，先写清“近似同一个既有单元”还是“预测改变单元后的行为”，再判断需要误差对照还是设计趋势验证。以上只核对正文、图注及可读标签，不新增完整视觉审核声明；所有结果图仅链接原文。
 
 </details>
+
+
+## 六幅同风格实验图：红线不一定是同一个参照
+
+**先看图：** [F15](experimental-sensitivity-continued.md#dicephy-f15) · [F16](experimental-sensitivity-continued.md#dicephy-f16) · [F17](experimental-sensitivity-continued.md#dicephy-f17) · [F18](experimental-sensitivity-continued.md#dicephy-f18) · [F19](experimental-sensitivity-continued.md#dicephy-f19) · [F20](experimental-sensitivity-continued.md#dicephy-f20)。六幅都画了红色的 1，能当成同一个基线吗？先按相同图例配对，再说每张图中的 1 是谁。
+
+<details><summary>核对：一致的视觉规则，不一定是相同的统计含义</summary>
+
+| 对图 | 变化的条件 | 红线 1 的参照 | 分子／分母是什么 |
+|---|---|---|---|
+| F15 / F16 | PHY 每周期符号数 | 2 symbols/cycle（§IV-B3明示） | F15 为本配置 APL／基准 APL；F16 为本配置应用执行时间／基准执行时间 |
+| F17 / F18 | IOD 延迟 | 图中1-cycle柱与红线重合；正文讲 router、图注讲 link，保留术语差异（§IV-B4） | 依旧是两种指标各自的归一化，不能因同一红线而互换 |
+| F19 / F20 | 模型 × LLC 共享范围 | Monolithic 单片参照（图例及§IV-B5） | APL 与执行时间各自相对单片；灰度不再是顺序参数，而是配置类别 |
+
+整篇统一了负载顺序、灰阶柱和 GMEAN 分界，但最后一对的纵轴范围改变，灰色也改变含义。统一视觉语法帮助读者定位，不授权跨基准相乘、相减或将包延迟比当成程序时间比。回查[同版本原文物理p11](https://arxiv.org/pdf/2607.24221v2#page=11) 和 [p12](https://arxiv.org/pdf/2607.24221v2#page=12)，可核对参照及实验条件；无需复现数据。
+
+</details>

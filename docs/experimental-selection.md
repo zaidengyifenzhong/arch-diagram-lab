@@ -178,6 +178,7 @@
 | DICE PHY F18：IOD 配置对应用执行时间的影响 | 对同一参数扫描使用一致配色及排序，另给应用级结果；差异要结合路径使用比例，而非所有负载整体平均。 | [DICEPHY F18](experimental-sensitivity-continued.md#dicephy-f18) |
 | DICE PHY F19：共享缓存范围与目标包延迟 | 两因素组合用成组图例明确模型和硬件配置，有额外参考组则单独标识；必要时另给硬件结构图说明共享范围。 | [DICEPHY F19](experimental-sensitivity-continued.md#dicephy-f19) |
 | DICE PHY F20：共享缓存范围与应用执行时间 | 并列两个因子对照图分别回答局部代价及系统影响，明确二者归一化参照与负载形态；不把相同配置的两张图当独立重复实验。 | [DICEPHY F20](experimental-sensitivity-continued.md#dicephy-f20) |
+| TRACE F4：按电路逻辑层级分组的概率预测误差 | 按结构深度分组考察误差用分面曲线，说明每组节点数量和排除条件；汇总分数、分布尾部、消融和结构层级证据分开呈现。 | [TRACE F4](experimental-validation.md#trace-f4) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |
