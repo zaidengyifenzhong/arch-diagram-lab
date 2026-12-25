@@ -187,6 +187,8 @@
 | 同一配置的多目标比较 | 共用图例的分面分组柱分别表达吞吐、能效和成本效率，注明各自分母及固定资源。 | [DCRA F4](experimental-cost.md#dcra-f4) |
 | 固定Tile总数时，SRAM容量与带宽配置如何共同变化？ | 离散双变量用一致颜色/纹理的分组柱，分面表示三种指标；固定总规模不等于固定带宽或成本，不可用单因素因果解释。 | [DCRA F5](experimental-sensitivity-continued.md#dcra-f5) |
 | 频率翻倍后吞吐是否仍线性增长？ | 多档离散配置用分组柱，标注归一化基准和固定资源，保留不同负载的反例；同类性能增长可用参照线辅助，但不把相对频率等同于实测时间。 | [DCRA F7](experimental-sensitivity-continued.md#dcra-f7) |
+| 逐级改变保护范围，三种资源的绝对值如何展示？ | 用分组三面板展示不同单位的绝对量；级别标签为有序离散配置，注明实际配置与聚合方式。 | [ObNoCs F12](experimental-sensitivity-continued.md#obnocs-f12) |
+| 绝对资源趋势如何转换成有符号开销比例？ | 若关心相对代价，把原始单位分图转换成同定义百分比，零线与正负均保留，注明基线及不同分面轴范围。 | [ObNoCs F13](experimental-sensitivity-continued.md#obnocs-f13) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

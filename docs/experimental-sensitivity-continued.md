@@ -39,3 +39,43 @@
 **数据 → 画法：** 多档离散配置用分组柱，标注归一化基准和固定资源，保留不同负载的反例；同类性能增长可用参照线辅助，但不把相对频率等同于实测时间。 对读 [DCRA F1/F2/F3/F12](design-organization.md#dcra-hierarchical-torus-package)。
 
 </details>
+
+
+<a id="obnocs-f12"></a>
+## 原图卡：逐级改变保护范围，三种资源的绝对值如何展示？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ObNoCs F12：三种SoC在级别0–4的功率、ALM数量、逻辑寄存器数量分组柱。](../experimental/assets/arxiv-2023-obnocs-F12.png)](../experimental/assets/arxiv-2023-obnocs-F12.png)
+
+**F12，物理 p16，arXiv:2307.05815v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#obnocs-f12) · [原文](https://arxiv.org/pdf/2307.05815v1#page=16)。
+
+**先看图：** 同一级别下三种SoC的柱子相近，能否直接推断相同的面积开销？
+
+<details><summary>核对答案与选图建议</summary>
+
+Table 1将等级0/I/II/III/IV对应0/2/4/8/16个router，而非等距增加的router数。F12三排不是同一单位：W、ALM数量和逻辑寄存器数量；各等级为不同router选择组合的算术均值（正文），原图无离散度标注。作者采用Quartus资源报告，ALM和逻辑寄存器代表FPGA资源，不是ASIC面积或相互独立而可相加的资源。功率柱也不等于实测工作负载能耗。
+
+**数据 → 画法：** 用分组三面板展示不同单位的绝对量；级别标签为有序离散配置，注明实际配置与聚合方式。 对读 [F1/F2拓扑与局部逻辑](design-organization.md#obnocs-topology-switch) · [F13另一种表示](#obnocs-f13)。
+
+</details>
+
+
+<a id="obnocs-f13"></a>
+## 原图卡：绝对资源趋势如何转换成有符号开销比例？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ObNoCs F13：MultiSoC/LUTSoC/FlashSoC分面，功率、逻辑寄存器、ALM相对开销折线。](../experimental/assets/arxiv-2023-obnocs-F13.png)](../experimental/assets/arxiv-2023-obnocs-F13.png)
+
+**F13，物理 p16，arXiv:2307.05815v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#obnocs-f13) · [原文](https://arxiv.org/pdf/2307.05815v1#page=16)。
+
+**先看图：** 绿色折线为负，而蓝色为正，哪个结论能从F12进一步确认？
+
+<details><summary>核对答案与选图建议</summary>
+
+正文以各自未保护SoC为基准。F13以(资源量−基线)/基线表达百分比，负值是寄存器使用量减少，不是总面积下降；ALM内部包含寄存器，综合优化可能引起资源映射变化。第三面板纵轴范围与前两面板不同，不能横向比较线段斜率而忽略刻度。作者报告平均ALM+5.68%、功率+2.41%、寄存器−23.46%，不能相加为总资源开销；图非安全强度或ASIC实测结果。
+
+**数据 → 画法：** 若关心相对代价，把原始单位分图转换成同定义百分比，零线与正负均保留，注明基线及不同分面轴范围。 对读 [F1/F2拓扑与局部逻辑](design-organization.md#obnocs-topology-switch) · [F12另一种表示](#obnocs-f12)。
+
+</details>

@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **192 张实验原图（40 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **194 张实验原图（41 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -85,6 +85,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **逐级改变保护范围，三种资源的绝对值如何展示？**<br>[<img src="../experimental/assets/arxiv-2023-obnocs-F12.png" alt="ObNoCs F12：三种SoC在级别0–4的功率、ALM数量、逻辑寄存器数量分组柱。" width="260">](../experimental/assets/arxiv-2023-obnocs-F12.png)<br>[读法](experimental-sensitivity-continued.md#obnocs-f12) · [署名](../experimental/README.md#obnocs-f12) | 用分组三面板展示不同单位的绝对量；级别标签为有序离散配置，注明实际配置与聚合方式。 |
+| **绝对资源趋势如何转换成有符号开销比例？**<br>[<img src="../experimental/assets/arxiv-2023-obnocs-F13.png" alt="ObNoCs F13：MultiSoC/LUTSoC/FlashSoC分面，功率、逻辑寄存器、ALM相对开销折线。" width="260">](../experimental/assets/arxiv-2023-obnocs-F13.png)<br>[读法](experimental-sensitivity-continued.md#obnocs-f13) · [署名](../experimental/README.md#obnocs-f13) | 若关心相对代价，把原始单位分图转换成同定义百分比，零线与正负均保留，注明基线及不同分面轴范围。 |
 | **固定Tile总数时，SRAM容量与带宽配置如何共同变化？**<br>[<img src="../experimental/assets/arxiv-2023-dcra-F5.png" alt="DCRA F5：128与32 tiles/HBM通道，七种SRAM配置的三排相对指标分组柱。" width="260">](../experimental/assets/arxiv-2023-dcra-F5.png)<br>[读法](experimental-sensitivity-continued.md#dcra-f5) · [署名](../experimental/README.md#dcra-f5) | 离散双变量用一致颜色/纹理的分组柱，分面表示三种指标；固定总规模不等于固定带宽或成本，不可用单因素因果解释。 |
 | **频率翻倍后吞吐是否仍线性增长？**<br>[<img src="../experimental/assets/arxiv-2023-dcra-F7.png" alt="DCRA F7：四档PU频率，WK/R22分组的吞吐和能效柱状图。" width="260">](../experimental/assets/arxiv-2023-dcra-F7.png)<br>[读法](experimental-sensitivity-continued.md#dcra-f7) · [署名](../experimental/README.md#dcra-f7) | 多档离散配置用分组柱，标注归一化基准和固定资源，保留不同负载的反例；同类性能增长可用参照线辅助，但不把相对频率等同于实测时间。 |
 | **同一包大小的丢包率跨数量级，怎样展示重复试验的波动？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F2.png" alt="SDR-RDMA F2：四种 UDP payload 大小下对数横轴的丢包率逐试验点图。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F2.png)<br>[读法](experimental-sensitivity.md#sdr-rdma-f2) · [署名](../experimental/README.md#sdr-rdma-f2) | 重复试验分组点图保留离群及数量级差异；重叠点不能恢复频数，对数轴不是时间。 |

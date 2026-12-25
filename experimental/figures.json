@@ -3649,6 +3649,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "图注与§V-B/C：64×64 tiles，每tile 1 PU、512KB SRAM；250MHz基准1，四档PU频率。正文指出性能到1GHz近线性，多数应用之后趋于饱和；2GHz相对1GHz的Geo提升38%，并非相对250MHz仅38%；WCC的R22仍近线性，不能说所有应用均饱和。能效下排纵轴截断约0.75而非0，柱高不可直接当比例；性能、能效均为模型结果，并非芯片DVFS测量。预硅最高频率需要硬件设计支持。"
+    },
+    {
+      "id": "arxiv-2023-obnocs-f12",
+      "source_id": "arxiv-2023-obnocs",
+      "figure": "F12",
+      "physical_page": 16,
+      "asset": "assets/arxiv-2023-obnocs-F12.png",
+      "sha256": "f50c391049e8454dddb92c889655d54cd2fe1c91aeadc5085773ee8a7ce2b3e2",
+      "width": 2394,
+      "height": 558,
+      "crop_box_pdf_points": [
+        43,
+        161,
+        442,
+        254
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Table 1将等级0/I/II/III/IV对应0/2/4/8/16个router，而非等距增加的router数。F12三排不是同一单位：W、ALM数量和逻辑寄存器数量；各等级为不同router选择组合的算术均值（正文），原图无离散度标注。作者采用Quartus资源报告，ALM和逻辑寄存器代表FPGA资源，不是ASIC面积或相互独立而可相加的资源。功率柱也不等于实测工作负载能耗。"
+    },
+    {
+      "id": "arxiv-2023-obnocs-f13",
+      "source_id": "arxiv-2023-obnocs",
+      "figure": "F13",
+      "physical_page": 16,
+      "asset": "assets/arxiv-2023-obnocs-F13.png",
+      "sha256": "f4982ba3bf5a2c36e114b6df85284d5242bb40c97cd4f7bb046b9e2349421728",
+      "width": 2394,
+      "height": 558,
+      "crop_box_pdf_points": [
+        43,
+        299,
+        442,
+        392
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "正文以各自未保护SoC为基准。F13以(资源量−基线)/基线表达百分比，负值是寄存器使用量减少，不是总面积下降；ALM内部包含寄存器，综合优化可能引起资源映射变化。第三面板纵轴范围与前两面板不同，不能横向比较线段斜率而忽略刻度。作者报告平均ALM+5.68%、功率+2.41%、寄存器−23.46%，不能相加为总资源开销；图非安全强度或ASIC实测结果。"
     }
   ],
   "sources": {
@@ -4470,6 +4508,23 @@
       "sha256": "90dd2e5d472280cd47554280d62c780f8276d921ab5122c62e9840cb8721f690",
       "license_evidence": "Exact https://arxiv.org/abs/2311.15443v1 explicitly links CC BY 4.0; first page, F4/F5/F7/F8/F9, captions and §IV/§V-A–D inspected; no separate third-party figure attribution or restriction.",
       "modifications": "Whole F4/F5/F7/F8/F9 individually cropped at 432 dpi; axes, labels, colors, line patterns, legend retained; numbered main captions excluded; no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2023-obnocs": {
+      "title": "ObNoCs: Protecting Network-on-Chip Fabrics Against Reverse-Engineering Attacks",
+      "authors": [
+        "Dipal Halder",
+        "Maneesh Merugu",
+        "Sandip Ray"
+      ],
+      "version": "arXiv:2307.05815v1, 11 July 2023, 21-page preprint",
+      "doi": "10.48550/arXiv.2307.05815",
+      "url": "https://arxiv.org/pdf/2307.05815v1",
+      "bytes": 2114147,
+      "sha256": "319119e7a0dd235c67c4c3a608b1b39aa8017e734e2027e29f31fcfc61c5bed4",
+      "license_evidence": "Exact https://arxiv.org/abs/2307.05815v1 explicitly links CC BY 4.0; first page, F12/F13, captions and evaluation section inspected; no separate third-party figure attribution or restriction.",
+      "modifications": "Whole F12/F13 individually cropped at 432 dpi; axes, labels, colors, line patterns, legend and panel letters retained; numbered main captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
