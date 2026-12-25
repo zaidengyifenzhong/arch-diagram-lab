@@ -235,6 +235,9 @@
 | CPU与GPU执行时间交叉：对数轴上的规模阈值 | 找谁在不同规模下更快，用同单位成对线和每个工作负载的独立分面；跨度大用对数时间轴，交叉点须限定负载及环境；容量边界若非实测点用正文单列。 | [VLA-Quantum F14](experimental-sensitivity-continued.md#vla-quantum-f14) |
 | 不同线程预算下的可比时间与资源节省 | 比较达到相近效果所需的资源，应同时写清每个方案资源预算、实际时间及归一化分母；对数柱高度不表示线性差值，能耗主张要有独立测量。 | [VLA-Quantum F15](experimental-cost-continued.md#vla-quantum-f15) |
 | 模拟器准确性、宿主端到端耗时与阶段耗时分开表达 | 模拟器评估同时关心目标时间误差与宿主效率时，纵向对齐负载列，用独立面板和单位；失败或死锁明确注记，不补零；分解面板注明包含的编译与执行边界。 | [OmniSim F8](experimental-validation.md#omnisim-f8) |
+| 针对同一内核的计算和数据重排时间分解 | 比较端到端时间时用同一组基线下的堆叠柱呈现代价转移，柱顶若标speedup，图注明确其倒数关系；不同输入大小不可把归一化柱还原为绝对耗时。 | [DCC F2](experimental-components-continued.md#dcc-f2) |
+| AttAcc内核性能：相对于GPU的加速和DCC额外收益 | 两个归一化方案配共同1×线，分组写出尺寸/批次与后端；区分相对GPU的总收益和编译器在同一PIM后端的增量收益。 | [DCC F8](experimental-sensitivity-continued.md#dcc-f8) |
+| 不同PIM后端的适用内核与图内反例 | 同类后端比较保持单位、基线和图例，使低于1或等值的反例可见；缺少特定后端操作支持时标不适用，不编造0值。 | [DCC F9](experimental-sensitivity-continued.md#dcc-f9) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

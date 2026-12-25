@@ -4561,6 +4561,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§8.1与Tables 3/4：上图(a)比较目标硬件clock cycles，标Exact或小百分比偏差；正文称平均误差0.09%，不是所有设计同一误差。deadlock是两个模拟器都检测到不可完成的运行，不是0周期或误差0。中图(b)比较宿主端到端模拟时间（秒），标Co-sim相对OmniSim的倍数；下图(c)只分解OmniSim编译和核心执行，纵轴范围不同，不能用其中一项代替总时间。Table 3功能输出是又一种证据，不能由周期与运行秒数直接推出输出正确。F8图内多处fig3_ex*，Table 3/4与正文写fig4_ex*，保留命名不一致，不逐项强行对应；fig2_timer是可明确对照的例子。该F8来自当前取得的13页v1 PDF（SHA-256 c2dfa06d…），旧非实验来源记录SHA-256 1d25e364…，不声称字节完全相同。"
+    },
+    {
+      "id": "isca-2026-dcc-f2",
+      "source_id": "isca-2026-dcc",
+      "figure": "F2",
+      "physical_page": 4,
+      "asset": "assets/isca-2026-dcc-F2.png",
+      "sha256": "a23980cb032412abf8c37e9a39d4a27c061f4eb29db08d763eceafb4b417b40c",
+      "width": 1512,
+      "height": 366,
+      "crop_box_pdf_points": [
+        48,
+        253,
+        300,
+        314
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2及图注：近bank PIM的输入/output重排与计算时间共同决定内核总延迟。T为TVM-based，B为作者评估中最佳人工调优实现，D为DCC；每个配置T总时间设为1，蓝色是compute、橙色是data rearrangement。上方倍率是相对T加速，即T总时间除该方案总时间，非柱高。B计算略慢也可能因重排减少得到更短总时间；D接近B但不保证总是优于B。最右为Geomean汇总，不是一个新工作负载；单柱内部两段共享该组T的总时间分母。§5模拟方法采用修改的AttAcc和Ramulator 2.0，不是物理PIM芯片实测。"
+    },
+    {
+      "id": "isca-2026-dcc-f8",
+      "source_id": "isca-2026-dcc",
+      "figure": "F8",
+      "physical_page": 11,
+      "asset": "assets/isca-2026-dcc-F8.png",
+      "sha256": "2d100d6c94ea2958d6a34dc52976eaf131f62cb4c51935dcfab4c33c84958cb8",
+      "width": 3216,
+      "height": 444,
+      "crop_box_pdf_points": [
+        46,
+        48,
+        582,
+        122
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1：模拟的A100 GPU为共同参照，AttAcc本身已有专用GEMV/softmax等单元，比较默认数据分布与DCC编译配置。红虚线1×表示与GPU相同，RED 1024的0.99仍略低于1；10.35是ATTN面板AttAcc+DCC标为Harmean的汇总GPU-relative speedup，不是相对AttAcc的额外提升。若要DCC相对默认后端收益，须在同一配置用两柱之比，例如ATTN首组11.35/8.71约1.30。面板纵轴范围不同，Harmean列不是普通样本；图没有直接给跨负载绝对秒数。"
+    },
+    {
+      "id": "isca-2026-dcc-f9",
+      "source_id": "isca-2026-dcc",
+      "figure": "F9",
+      "physical_page": 11,
+      "asset": "assets/isca-2026-dcc-F9.png",
+      "sha256": "755de9b896cd1143d2789703a9a74831efd5b1858a2f220d7d7d0f3625f1a2e0",
+      "width": 1494,
+      "height": 1590,
+      "crop_box_pdf_points": [
+        315,
+        140,
+        564,
+        405
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5及§5.1：AttAcc支持专门attention所需的softmax，HBM-PIM通用SIMD单元可运行VA、RELU；评估的不同内核集合源于后端能力，不应把无图项目当作零性能。F9沿用GPU-relative speedup，红线为1。RED 1024各批次DCC仍为0.84，虽改善默认0.36但未超GPU；RED 2048多组超过1。图中部分相同（如VA/RELU若干4096组）表示该配置收益有限，不能推断所有输入都提升。各面板有各自纵轴范围，Harmean汇总仍是相对GPU，不是DCC相对HBM-PIM的归一化。作者基于模拟而非两款芯片与GPU实测。"
     }
   ],
   "sources": {
@@ -5551,6 +5608,27 @@
       "sha256": "c2dfa06d70004aa1061eaf6aafc2cbfee1f0db3a6ff0942546ced9bcb5a35aa8",
       "license_evidence": "Exact v1 version page retrieved 2026-12-25, CC BY 4.0; PDF first page v1 confirms identity. F8 and caption/§8.1/Table 3/4 inspected. Current PDF checksum differs from previous nonexperimental source checksum 1d25e3646769cb92b38c10ce9ef38e095a583ebd4e8adee588e9d25eb93e7b71; preserve both file identities and do not assert byte identity.",
       "modifications": "Whole F8 cropped at 432 dpi, all three panels and common labels retained; main caption excluded. No redraw or correction of figure labels.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "isca-2026-dcc": {
+      "title": "DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures",
+      "authors": [
+        "Peiming Yang",
+        "Sankeerth Durvasula",
+        "Ivan Fernandez",
+        "Mohammad Sadrosadati",
+        "Onur Mutlu",
+        "Gennady Pekhimenko",
+        "Christina Giannoula"
+      ],
+      "version": "arXiv:2511.15503v5, 28 August 2026, 19-page author preprint",
+      "doi": "10.48550/arXiv.2511.15503",
+      "url": "https://arxiv.org/pdf/2511.15503v5",
+      "bytes": 2158248,
+      "sha256": "5682c7c0c805b3145b15eb5b55a1db81d491211b7fc0155cc919462c657ad349",
+      "license_evidence": "Exact PDF SHA-256 matches earlier CC BY 4.0 version record (arXiv HTML v5); F2, F8 and F9, captions, §2 and §5 inspected; no separate third-party attribution or license exception.",
+      "modifications": "Whole F2/F8/F9 cropped from exact PDF at 432 dpi; all labels, legends, and panel boundaries retained, main captions excluded; no redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

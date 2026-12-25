@@ -191,3 +191,22 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 消融用同一全优化基准下的成组绝对指标柱，标明每个禁用条件和高低方向，允许负收益；仅当贡献可加且定义明确时才用堆叠分解。 与[向量状态布局](design-execution.md#vector-register-mapping)及[F6运行时间](experimental-sensitivity-continued.md#vla-quantum-f6)对读。
 
 </details>
+
+<a id="dcc-f2"></a>
+## 原图卡：针对同一内核的计算和数据重排时间分解
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DCC F2：Reduction与GEMV尺寸/批次组合，T/B/D三种方案的时间堆叠和加速标记。](../experimental/assets/isca-2026-dcc-F2.png)](../experimental/assets/isca-2026-dcc-F2.png)
+
+**F2，物理 p4，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dcc-f2) · [原文](https://arxiv.org/pdf/2511.15503v5#page=4)。
+
+**先看图：** B的蓝色compute段可能比T更高，为什么总时间仍可更短？柱顶1.40×是时间高度还是加速比？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2及图注：近bank PIM的输入/output重排与计算时间共同决定内核总延迟。T为TVM-based，B为作者评估中最佳人工调优实现，D为DCC；每个配置T总时间设为1，蓝色是compute、橙色是data rearrangement。上方倍率是相对T加速，即T总时间除该方案总时间，非柱高。B计算略慢也可能因重排减少得到更短总时间；D接近B但不保证总是优于B。最右为Geomean汇总，不是一个新工作负载；单柱内部两段共享该组T的总时间分母。§5模拟方法采用修改的AttAcc和Ramulator 2.0，不是物理PIM芯片实测。
+
+**数据 → 画法：** 比较端到端时间时用同一组基线下的堆叠柱呈现代价转移，柱顶若标speedup，图注明确其倒数关系；不同输入大小不可把归一化柱还原为绝对耗时。 与[DCC硬件抽象及调度](design-execution.md#dcc-draft-trace)和[前端、IR、后端指令](design-organization.md#dcc-front-ir-backend)对读。
+
+</details>

@@ -881,7 +881,7 @@ CHIME · arXiv v2固定版本；不独立断言正式会议身份或出版商版
 [原文来源](https://arxiv.org/pdf/2511.15503v5)
 固定arXiv v5，现存PDF与旧研究记录同SHA；不声称出版商版本一致。收录F1/F3/F4/F5/F6/F7六张非实验图；F2与F8以后不进入非实验轨。
 
-[查看4个已收录图示条目](../gallery/papers/isca-2026-dcc.md)
+[查看6个已收录非实验图示条目](../gallery/papers/isca-2026-dcc.md) · [F2计算与数据重排时间分解](../docs/experimental-components-continued.md#dcc-f2) · [F8/F9两种PIM后端的GPU归一化性能](../docs/experimental-sensitivity-continued.md#dcc-f8)
 
 ## DejaVu: Why You Should Write to Your DRAM Rows Twice, Carefully
 研究对象：缓存、地址转换与DRAM系统 / DRAM写入历史相关物理行为

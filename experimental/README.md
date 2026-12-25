@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 49 篇、240 张实验原图：其中固定样本论文 8 篇／42 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十九份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 50 篇、243 张实验原图：其中固定样本论文 9 篇／45 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -3132,3 +3132,42 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="dcc-f2"></a>
+## DCC F2：针对同一内核的计算和数据重排时间分解
+
+[原文物理 p4](https://arxiv.org/pdf/2511.15503v5#page=4) · [读图与统计边界](../docs/experimental-components-continued.md#dcc-f2)
+
+![DCC F2：Reduction与GEMV尺寸/批次组合，T/B/D三种方案的时间堆叠和加速标记。](assets/isca-2026-dcc-F2.png)
+
+署名：Peiming Yang、Sankeerth Durvasula、Ivan Fernandez、Mohammad Sadrosadati、Onur Mutlu、Gennady Pekhimenko、Christina Giannoula。*DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures*。[arXiv DOI 10.48550/arXiv.2511.15503](https://doi.org/10.48550/arXiv.2511.15503)。固定样本论文独立实验轨；19页 [arXiv:2511.15503v5](https://arxiv.org/abs/2511.15503v5) PDF，不混用正式会议版图号及许可。源文件 2,158,248 字节，SHA-256 `5682c7c0c805b3145b15eb5b55a1db81d491211b7fc0155cc919462c657ad349`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F2图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F2以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="dcc-f8"></a>
+## DCC F8：AttAcc内核性能：相对于GPU的加速和DCC额外收益
+
+[原文物理 p11](https://arxiv.org/pdf/2511.15503v5#page=11) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#dcc-f8)
+
+![DCC F8：ATTN、GEMV、RED三个面板，AttAcc和AttAcc+DCC相对GPU，红线1×。](assets/isca-2026-dcc-F8.png)
+
+署名：Peiming Yang、Sankeerth Durvasula、Ivan Fernandez、Mohammad Sadrosadati、Onur Mutlu、Gennady Pekhimenko、Christina Giannoula。*DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures*。[arXiv DOI 10.48550/arXiv.2511.15503](https://doi.org/10.48550/arXiv.2511.15503)。固定样本论文独立实验轨；19页 [arXiv:2511.15503v5](https://arxiv.org/abs/2511.15503v5) PDF，不混用正式会议版图号及许可。源文件 2,158,248 字节，SHA-256 `5682c7c0c805b3145b15eb5b55a1db81d491211b7fc0155cc919462c657ad349`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="dcc-f9"></a>
+## DCC F9：不同PIM后端的适用内核与图内反例
+
+[原文物理 p11](https://arxiv.org/pdf/2511.15503v5#page=11) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#dcc-f9)
+
+![DCC F9：HBM-PIM和HBM-PIM+DCC的GEMV、RED、VA、RELU四面板，GPU-relative speedup。](assets/isca-2026-dcc-F9.png)
+
+署名：Peiming Yang、Sankeerth Durvasula、Ivan Fernandez、Mohammad Sadrosadati、Onur Mutlu、Gennady Pekhimenko、Christina Giannoula。*DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures*。[arXiv DOI 10.48550/arXiv.2511.15503](https://doi.org/10.48550/arXiv.2511.15503)。固定样本论文独立实验轨；19页 [arXiv:2511.15503v5](https://arxiv.org/abs/2511.15503v5) PDF，不混用正式会议版图号及许可。源文件 2,158,248 字节，SHA-256 `5682c7c0c805b3145b15eb5b55a1db81d491211b7fc0155cc919462c657ad349`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F9以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

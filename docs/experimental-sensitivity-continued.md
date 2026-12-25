@@ -408,3 +408,41 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 找谁在不同规模下更快，用同单位成对线和每个工作负载的独立分面；跨度大用对数时间轴，交叉点须限定负载及环境；容量边界若非实测点用正文单列。 对读[宿主向量寄存器与状态向量](design-execution.md#vector-register-mapping)及[F6规模扫描](experimental-sensitivity-continued.md#vla-quantum-f6)。
 
 </details>
+
+<a id="dcc-f8"></a>
+## 原图卡：AttAcc内核性能：相对于GPU的加速和DCC额外收益
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DCC F8：ATTN、GEMV、RED三个面板，AttAcc和AttAcc+DCC相对GPU，红线1×。](../experimental/assets/isca-2026-dcc-F8.png)](../experimental/assets/isca-2026-dcc-F8.png)
+
+**F8，物理 p11，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dcc-f8) · [原文](https://arxiv.org/pdf/2511.15503v5#page=11)。
+
+**先看图：** RED在1024时DCC柱0.99，已经接近红线，能否说此时超过GPU？10.35×又是相对谁？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1：模拟的A100 GPU为共同参照，AttAcc本身已有专用GEMV/softmax等单元，比较默认数据分布与DCC编译配置。红虚线1×表示与GPU相同，RED 1024的0.99仍略低于1；10.35是ATTN面板AttAcc+DCC标为Harmean的汇总GPU-relative speedup，不是相对AttAcc的额外提升。若要DCC相对默认后端收益，须在同一配置用两柱之比，例如ATTN首组11.35/8.71约1.30。面板纵轴范围不同，Harmean列不是普通样本；图没有直接给跨负载绝对秒数。
+
+**数据 → 画法：** 两个归一化方案配共同1×线，分组写出尺寸/批次与后端；区分相对GPU的总收益和编译器在同一PIM后端的增量收益。 与[DCC硬件抽象及调度](design-execution.md#dcc-draft-trace)和[前端、IR、后端指令](design-organization.md#dcc-front-ir-backend)对读。
+
+</details>
+
+<a id="dcc-f9"></a>
+## 原图卡：不同PIM后端的适用内核与图内反例
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DCC F9：HBM-PIM和HBM-PIM+DCC的GEMV、RED、VA、RELU四面板，GPU-relative speedup。](../experimental/assets/isca-2026-dcc-F9.png)](../experimental/assets/isca-2026-dcc-F9.png)
+
+**F9，物理 p11，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dcc-f9) · [原文](https://arxiv.org/pdf/2511.15503v5#page=11)。
+
+**先看图：** 为什么F8含ATTN而F9不含？F9是否证明每一种负载都比GPU快？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5及§5.1：AttAcc支持专门attention所需的softmax，HBM-PIM通用SIMD单元可运行VA、RELU；评估的不同内核集合源于后端能力，不应把无图项目当作零性能。F9沿用GPU-relative speedup，红线为1。RED 1024各批次DCC仍为0.84，虽改善默认0.36但未超GPU；RED 2048多组超过1。图中部分相同（如VA/RELU若干4096组）表示该配置收益有限，不能推断所有输入都提升。各面板有各自纵轴范围，Harmean汇总仍是相对GPU，不是DCC相对HBM-PIM的归一化。作者基于模拟而非两款芯片与GPU实测。
+
+**数据 → 画法：** 同类后端比较保持单位、基线和图例，使低于1或等值的反例可见；缺少特定后端操作支持时标不适用，不编造0值。 与[DCC硬件抽象及调度](design-execution.md#dcc-draft-trace)和[前端、IR、后端指令](design-organization.md#dcc-front-ir-backend)对读。
+
+</details>
