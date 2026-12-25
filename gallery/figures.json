@@ -7637,6 +7637,50 @@
       "attribution": "Muyan Hu, Ahan Gupta, Jiachen Yuan, Vima Gupta, Taeksang Kim, Xin Xu, Janardhan Kulkarni, Ofer Dekel, Vikram Adve, Charith Mendis. VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination. arXiv:2604.09558v2, 17-page author preprint PDF. DOI: https://doi.org/10.48550/arXiv.2604.09558. Source: https://arxiv.org/pdf/2604.09558v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from exact arXiv v2 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "VTC F5：水平与垂直Split、行优先存储中两种颜色连续或交替。",
       "source_note": "§4.3–4.4：固定二维矩阵行优先布局，沿第一轴分割的两个输出在存储中连续；另一轴切分形成交替的连续小片段。把输出映射到输入时，第一种属于Type I；后一种属于Type II，若单段足够大才可能保持良好局部连续性。这里无地址刻度、实际字节数或带宽测量，不能从彩块长度推断性能或具体设备参数。"
+    },
+    {
+      "id": "arxiv-2511.15503v5-dcc-F6-0e38d70a4ce10855",
+      "asset": "assets/arxiv-2511.15503v5-dcc-F6-0e38d70a4ce10855.png",
+      "paper_id": "isca-2026-dcc",
+      "paper_short": "DCC · arXiv v5",
+      "paper_title": "DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "框架接口代码中的PIM层集成",
+      "category": "非实验图",
+      "pdf_page": 9,
+      "width": 1470,
+      "height": 1446,
+      "source_url": "https://arxiv.org/abs/2511.15503v5",
+      "source_page_url": "https://arxiv.org/pdf/2511.15503v5#page=9",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 6 cropped from exact arXiv v5 PDF at 432 dpi; all panel labels, code line numbers, arrows and content retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Peiming Yang, Sankeerth Durvasula, Ivan Fernandez, Mohammad Sadrosadati, Onur Mutlu, Gennady Pekhimenko, and Christina Giannoula. DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures. arXiv:2511.15503v5, 28 August 2026. Source: https://arxiv.org/abs/2511.15503v5. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v5 PDF at 432 dpi; all panel labels, code line numbers, arrows and content retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "DCC F6：Python QKV kernel、QKV_Layer、预加载和GPT-3模型调用的行号示例。",
+      "source_note": "§4.3：F6将GPT-3 13B的QKV生成层替换为PIM实现。1–8行定义kernel，10–14行创建接口和参数，16–18行在已选择调度之后预加载权重与bias，21行携带输入及预加载数据调用kernel，23–28行将层替换到模型中并运行请求。代码描述不同生命周期的对象；预加载不是每次推理都重新完成的步骤，图也没有给出性能测量。"
+    },
+    {
+      "id": "arxiv-2511.15503v5-dcc-F7-bfc24a78c60247da",
+      "asset": "assets/arxiv-2511.15503v5-dcc-F7-bfc24a78c60247da.png",
+      "paper_id": "isca-2026-dcc",
+      "paper_short": "DCC · arXiv v5",
+      "paper_title": "DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures",
+      "figure_number": 7,
+      "figure_title": "图 7",
+      "figure_type": "前端代码、中间表示及不同PIM后端的指令生成",
+      "category": "非实验图",
+      "pdf_page": 10,
+      "width": 1500,
+      "height": 2076,
+      "source_url": "https://arxiv.org/abs/2511.15503v5",
+      "source_page_url": "https://arxiv.org/pdf/2511.15503v5#page=10",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 7 cropped from exact arXiv v5 PDF at 432 dpi; all panel labels, code line numbers, arrows and content retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Peiming Yang, Sankeerth Durvasula, Ivan Fernandez, Mohammad Sadrosadati, Onur Mutlu, Gennady Pekhimenko, and Christina Giannoula. DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures. arXiv:2511.15503v5, 28 August 2026. Source: https://arxiv.org/abs/2511.15503v5. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 7 cropped from exact arXiv v5 PDF at 432 dpi; all panel labels, code line numbers, arrows and content retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "DCC F7：Python内核与预测调度输入、带行号的IR、AttAcc及HBM-PIM局部后端指令。",
+      "source_note": "§4.3与Table 2：由(a) Python kernel和选定调度生成(b) IR，1–2行声明硬件与输入输出，4–13行定义维度集及范围，15–20行绑定数据tile、计算tile和本地索引，22–29行表示输入重排、并行核心计算及输出重排。底部(c)/(d)是同一IR第27行计算分别生成AttAcc与HBM-PIM后端指令的示例，不是两个必须串行的硬件阶段。图中特殊资源数及所选调度为具体示例，不能从箭头得出最优性、指令周期或实测速度。"
     }
   ],
   "paper_objects": [
@@ -9556,9 +9600,9 @@
       "paper_id": "isca-2026-dcc",
       "primary_object": "编译器、语言与中间表示",
       "specific_object": "DCC PIM内核编译器",
-      "conditional_design_advice": "这四个例子解释硬件抽象、编译组织、多后端映射及调度生成；按论文贡献选择，不是必备模板。",
-      "this_paper_figure_sequence": "F1 近存硬件与数据重排 → F3 编译器架构与工作流 → F4 三类PIM后端多层硬件抽象 → F5 数据中心调度生成示例",
-      "source_ambiguity_or_scope": "仅固定arXiv:2511.15503v5，不声称出版商版本一致。F2是实验时间分解，不纳入；其他图未在本轮审核范围。",
+      "conditional_design_advice": "解释硬件抽象、编译组织、多后端映射、调度生成及框架接口；按论文贡献选择，不是必备模板。",
+      "this_paper_figure_sequence": "F1 近存硬件与数据重排 → F3 编译器架构与工作流 → F4 三类PIM后端多层硬件抽象 → F5 数据中心调度生成示例 → F6 框架接入代码（p9）与F7 Python→IR→不同后端指令（p10）",
+      "source_ambiguity_or_scope": "仅固定arXiv:2511.15503v5，19页，源文件哈希与既有图匹配；不声称出版商版本一致。F2及F8以后为实验轨候选；新增F6/F7。",
       "source_examples": [
         {
           "figure_id": "F1",
@@ -9587,6 +9631,20 @@
             6
           ],
           "url": "https://arxiv.org/pdf/2511.15503v5#page=6"
+        },
+        {
+          "figure_id": "F6",
+          "pdf_pages": [
+            9
+          ],
+          "url": "https://arxiv.org/pdf/2511.15503v5#page=9"
+        },
+        {
+          "figure_id": "F7",
+          "pdf_pages": [
+            10
+          ],
+          "url": "https://arxiv.org/pdf/2511.15503v5#page=10"
         }
       ]
     },
@@ -11333,5 +11391,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录85篇论文的345个非实验图示条目（342个原图条目及3个机制子区域／非整图）。其中固定100篇样本为43篇／196条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs 共42篇／149条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录85篇论文的347个非实验图示条目（344个原图条目及3个机制子区域／非整图）。其中固定100篇样本为43篇／198条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs 共42篇／149条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

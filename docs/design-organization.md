@@ -771,3 +771,42 @@ F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一
 </details>
 
 [返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)
+
+<a id="dcc-front-ir-backend"></a>
+## 99. DCC：从应用集成到中间表示和不同后端指令
+
+接续[硬件抽象与编译器分工](design-execution.md#dcc-draft-trace)：先区分框架接入与请求执行，再看同一IR如何展开到不同后端。两张图不是一次调用的逐周期回放。
+
+### F6 · 框架接口代码中的PIM层集成
+
+[![DCC F6：Python QKV kernel、QKV_Layer、预加载和GPT-3模型调用的行号示例。](../gallery/assets/arxiv-2511.15503v5-dcc-F6-0e38d70a4ce10855.png)](../gallery/papers/isca-2026-dcc.md#f6)
+
+*固定样本原图 · arXiv:2511.15503v5 PDF，物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/isca-2026-dcc.md#f6) · [原文页](https://arxiv.org/pdf/2511.15503v5#page=9)*
+
+**先看图：** 例子最后一行运行推理，是否意味着图中代码是一条每请求都完整执行的流水线？
+
+<details><summary>答案与可复用画法</summary>
+
+§4.3：F6将GPT-3 13B的QKV生成层替换为PIM实现。1–8行定义kernel，10–14行创建接口和参数，16–18行在已选择调度之后预加载权重与bias，21行携带输入及预加载数据调用kernel，23–28行将层替换到模型中并运行请求。代码描述不同生命周期的对象；预加载不是每次推理都重新完成的步骤，图也没有给出性能测量。
+
+**画法：** 展示软件接入时可用带行号的完整小例子，区分定义、初始化、预加载和请求执行；文字说明每段负责的对象及生命周期。
+
+</details>
+
+### F7 · 前端代码、中间表示及不同PIM后端的指令生成
+
+[![DCC F7：Python内核与预测调度输入、带行号的IR、AttAcc及HBM-PIM局部后端指令。](../gallery/assets/arxiv-2511.15503v5-dcc-F7-bfc24a78c60247da.png)](../gallery/papers/isca-2026-dcc.md#f7)
+
+*固定样本原图 · arXiv:2511.15503v5 PDF，物理 p10 · CC BY 4.0 · [署名与裁切](../gallery/papers/isca-2026-dcc.md#f7) · [原文页](https://arxiv.org/pdf/2511.15503v5#page=10)*
+
+**先看图：** 底部两组指令是同一个kernel先后执行的两个阶段吗？红色虚线定位的是什么？
+
+<details><summary>答案与可复用画法</summary>
+
+§4.3与Table 2：由(a) Python kernel和选定调度生成(b) IR，1–2行声明硬件与输入输出，4–13行定义维度集及范围，15–20行绑定数据tile、计算tile和本地索引，22–29行表示输入重排、并行核心计算及输出重排。底部(c)/(d)是同一IR第27行计算分别生成AttAcc与HBM-PIM后端指令的示例，不是两个必须串行的硬件阶段。图中特殊资源数及所选调度为具体示例，不能从箭头得出最优性、指令周期或实测速度。
+
+**画法：** 当一份IR可生成多个后端，居中展示同名变量与行号，虚线标出被展开的局部表达，再分叉到并列后端，不把编译期转换画成运行时总线。
+
+</details>
+
+[返回软件接口缩略图](design-browse-runtime.md#browse-software-cards)

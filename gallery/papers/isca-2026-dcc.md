@@ -1,14 +1,14 @@
 # DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures
 
-[返回图集](../README.md) · DCC · arXiv v5 · 4个非实验图示条目
+[返回图集](../README.md) · DCC · arXiv v5 · 6个非实验图示条目
 
 研究对象：编译器、语言与中间表示 / DCC PIM内核编译器
 
-这四个例子解释硬件抽象、编译组织、多后端映射及调度生成；按论文贡献选择，不是必备模板。
+这组例子解释硬件抽象、编译组织、多后端映射及调度生成；按论文贡献选择，不是必备模板。
 
-F1 近存硬件与数据重排 → F3 编译器架构与工作流 → F4 三类PIM后端多层硬件抽象 → F5 数据中心调度生成示例
+F1 近存硬件与数据重排 → F3 编译器架构与工作流 → F4 三类PIM后端多层硬件抽象 → F5 数据中心调度生成示例 → F6 框架接入 → F7 中间表示与不同后端指令
 
-仅固定arXiv:2511.15503v5，不声称出版商版本一致。F2是实验时间分解，不纳入；其他图未在本轮审核范围。
+仅固定arXiv:2511.15503v5，不声称出版商版本一致。F2及F8以后为实验轨候选；F6/F7已新增。
 
 ## F1
 
@@ -88,3 +88,31 @@ DCC · arXiv v5（2511.15503v5，2026-08-28），PDF物理页6。输入内核循
 
 
 
+
+## F6
+
+**非实验图 · 框架接口代码中的PIM层集成**
+
+![DCC F6：Python QKV kernel、QKV_Layer、预加载和GPT-3模型调用的行号示例。](../assets/arxiv-2511.15503v5-dcc-F6-0e38d70a4ce10855.png)
+
+[原文物理 p9](https://arxiv.org/pdf/2511.15503v5#page=9) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选](../../docs/design-organization.md#dcc-front-ir-backend)
+
+§4.3：F6将GPT-3 13B的QKV生成层替换为PIM实现。1–8行定义kernel，10–14行创建接口和参数，16–18行在已选择调度之后预加载权重与bias，21行携带输入及预加载数据调用kernel，23–28行将层替换到模型中并运行请求。代码描述不同生命周期的对象；预加载不是每次推理都重新完成的步骤，图也没有给出性能测量。
+
+署名：Peiming Yang, Sankeerth Durvasula, Ivan Fernandez, Mohammad Sadrosadati, Onur Mutlu, Gennady Pekhimenko, and Christina Giannoula. DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures. arXiv:2511.15503v5, 28 August 2026. Source: https://arxiv.org/abs/2511.15503v5. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v5 PDF at 432 dpi; all panel labels, code line numbers, arrows and content retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[317, 52, 562, 293]` PDF点；432 dpi；1470×1446；PNG SHA-256 `0e38d70a4ce1085503ae8ca2adbdba432fde300751c8ad162237f4b58af1f125`。
+
+## F7
+
+**非实验图 · 前端代码、中间表示及不同PIM后端的指令生成**
+
+![DCC F7：Python内核与预测调度输入、带行号的IR、AttAcc及HBM-PIM局部后端指令。](../assets/arxiv-2511.15503v5-dcc-F7-bfc24a78c60247da.png)
+
+[原文物理 p10](https://arxiv.org/pdf/2511.15503v5#page=10) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选](../../docs/design-organization.md#dcc-front-ir-backend)
+
+§4.3与Table 2：由(a) Python kernel和选定调度生成(b) IR，1–2行声明硬件与输入输出，4–13行定义维度集及范围，15–20行绑定数据tile、计算tile和本地索引，22–29行表示输入重排、并行核心计算及输出重排。底部(c)/(d)是同一IR第27行计算分别生成AttAcc与HBM-PIM后端指令的示例，不是两个必须串行的硬件阶段。图中特殊资源数及所选调度为具体示例，不能从箭头得出最优性、指令周期或实测速度。
+
+署名：Peiming Yang, Sankeerth Durvasula, Ivan Fernandez, Mohammad Sadrosadati, Onur Mutlu, Gennady Pekhimenko, and Christina Giannoula. DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures. arXiv:2511.15503v5, 28 August 2026. Source: https://arxiv.org/abs/2511.15503v5. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 7 cropped from exact arXiv v5 PDF at 432 dpi; all panel labels, code line numbers, arrows and content retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[315, 53, 565, 399]` PDF点；432 dpi；1500×2076；PNG SHA-256 `bfc24a78c60247dae64d81948790cbecb558337b9e3919c144b0a97d0b36084e`。
