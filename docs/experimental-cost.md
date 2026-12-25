@@ -948,3 +948,23 @@ F8(a) 固定 E4W64 改 R，(b) 固定 R3W64 改 E，(c) 固定 R3E4 改 W4/8/16/
 **数据 → 画法：** 多策略比较先匹配固定硬件参数再看配对基线；保留低于1的例外、离群点与汇总统计，安全性用独立威胁模型和证据而非性能柱表达。 对读 [另一保护策略](experimental-cost.md#ras-cache-f7)。
 
 </details>
+
+
+<a id="sdr-rdma-f3"></a>
+## 原图卡：三个条件扫描能否推出一个始终最优的传输策略？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SDR-RDMA F3：400 Gbit/s 下消息大小、单程距离和丢失概率的 Mean Slowdown 折线。](../experimental/assets/arxiv-2025-sdr-rdma-F3.png)](../experimental/assets/arxiv-2025-sdr-rdma-F3.png)
+
+**F3，物理 p2，arXiv:2505.05366v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#sdr-rdma-f3) · [原文](https://arxiv.org/pdf/2505.05366v2#page=2)。
+
+**先看图：** 三个面板在各自改变什么？为什么同一个协议的结果会随距离与消息量改变？
+
+<details><summary>读法与证据边界</summary>
+
+图注三面板都在400 Gbit/s 下比较 MDS EC(32,8) 与 SR RTO(3 RTT)：(a) 固定3750 km（25ms RTT）、Pdrop=10⁻⁵ 扫 Write size；(b) 固定8 GiB、10⁻⁵ 扫单程距离；(c) 固定128 MiB、3750 km 扫 Pdrop。横轴量纲不同，纵轴虽均为 Mean Slowdown，但上界约2.5、1.6、14，不能用同一图上高度跨面板读倍率。(a) SR 随消息变大先升后降；(b) 两线交叉；(c) +1/+2/+3 RTO 表达超时造成的台阶。§2.1 的机制叙述称 packet drop，§4.2 模型明定 chunk 独立丢失；图注未单列 chunk 与 packet 的换算，不擅自设为同一个大小。在图注标定条件下是模型驱动的动机证据，不是 Figure 2 的光纤实测样本；正式版 [审查者 F17](https://www.research-collection.ethz.ch/bitstreams/219a3e6d-8662-4f76-a47d-998cbdc31c43/download#page=17) 对应本图，复现的是 A1 模型。
+
+**数据 → 画法：** 相同响应指标在不同物理参数下的单变量扫描可分面画线，每个面板标明固定参数和纵轴数量级；清楚区分相对减速与绝对延迟。 对读 [F9 收益矩阵与复现报告](experimental-cost.md#sdr-rdma-f9) · [F10 固定条件扫描](experimental-components.md#sdr-rdma-f10)。
+
+</details>

@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 37 篇、174 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 37 篇、176 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -2246,3 +2246,31 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8 图内、图注与对应正文未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F8 以432 dpi 裁切栅格化，保留图形、坐标、各面板、标签与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="sdr-rdma-f3"></a>
+## SDR-RDMA F3：三个条件扫描能否推出一个始终最优的传输策略？
+
+[原文物理 p2](https://arxiv.org/pdf/2505.05366v2#page=2) · [读图与统计边界](../docs/experimental-cost.md#sdr-rdma-f3)
+
+![SDR-RDMA F3：400 Gbit/s 下消息大小、单程距离和丢失概率的 Mean Slowdown 折线。](assets/arxiv-2025-sdr-rdma-F3.png)
+
+署名：Mikhail Khalilov、Siyuan Shen、Marcin Chrapek、Tiancheng Chen、Kenji Nakano、Peter-Jan Gootzen、Salvatore Di Girolamo、Rami Nudelman、Gil Bloch、Sreevatsa Anantharamu、Mahmoud Elhaddad、Jithin Jose、Abdul Kabbani、Scott Moe、Konstantin Taranov、Zhuolong Yu、Jie Zhang、Nicola Mazzoletti、Torsten Hoefler。*SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication*。[arXiv DOI 10.48550/arXiv.2505.05366](https://doi.org/10.48550/arXiv.2505.05366)。样本外补充；13 页 [arXiv:2505.05366v2](https://arxiv.org/abs/2505.05366v2)，2025-05-10 预印本。源文件 2,406,363 字节，SHA-256 `d90819aa90680ffa6df5a8cd41bdfc8d6b6a0cbe2fc71f99cdcc6dfa4a739b79`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F3 图内、图注与对应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F3 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="sdr-rdma-f13"></a>
+## SDR-RDMA F13：从点对点到多阶段集合通信，如何画尾延迟收益的条件矩阵？
+
+[原文物理 p9](https://arxiv.org/pdf/2505.05366v2#page=9) · [读图与统计边界](../docs/experimental-components.md#sdr-rdma-f13)
+
+![SDR-RDMA F13：ring Allreduce 在不同数据中心数与总 buffer 大小下，MDS EC 相对 SR RTO 的 P99.9 完成时间加速比。](assets/arxiv-2025-sdr-rdma-F13.png)
+
+署名：Mikhail Khalilov、Siyuan Shen、Marcin Chrapek、Tiancheng Chen、Kenji Nakano、Peter-Jan Gootzen、Salvatore Di Girolamo、Rami Nudelman、Gil Bloch、Sreevatsa Anantharamu、Mahmoud Elhaddad、Jithin Jose、Abdul Kabbani、Scott Moe、Konstantin Taranov、Zhuolong Yu、Jie Zhang、Nicola Mazzoletti、Torsten Hoefler。*SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication*。[arXiv DOI 10.48550/arXiv.2505.05366](https://doi.org/10.48550/arXiv.2505.05366)。样本外补充；13 页 [arXiv:2505.05366v2](https://arxiv.org/abs/2505.05366v2)，2025-05-10 预印本。源文件 2,406,363 字节，SHA-256 `d90819aa90680ffa6df5a8cd41bdfc8d6b6a0cbe2fc71f99cdcc6dfa4a739b79`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F13 图内、图注与对应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F13 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

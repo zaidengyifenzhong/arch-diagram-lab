@@ -801,3 +801,23 @@ F10(a) 固定 Pdrop=10⁻⁵ 改变 Write bytes，纵轴平均完成 ms；(b,c,d
 **数据 → 画法：** 不同维度的取舍应分面：左面概率、右面实测计算吞吐，分别注明概率模型和测试平台；不能用吞吐柱推断完整网络完成时间。 对读 [F9 收益矩阵](experimental-cost.md#sdr-rdma-f9) · [F10 固定条件扫描](experimental-components.md#sdr-rdma-f10) · [F14 真机吞吐](experimental-cost.md#sdr-rdma-f14)。
 
 </details>
+
+
+<a id="sdr-rdma-f13"></a>
+## 原图卡：从点对点到多阶段集合通信，如何画尾延迟收益的条件矩阵？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SDR-RDMA F13：ring Allreduce 在不同数据中心数与总 buffer 大小下，MDS EC 相对 SR RTO 的 P99.9 完成时间加速比。](../experimental/assets/arxiv-2025-sdr-rdma-F13.png)](../experimental/assets/arxiv-2025-sdr-rdma-F13.png)
+
+**F13，物理 p9，arXiv:2505.05366v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#sdr-rdma-f13) · [原文](https://arxiv.org/pdf/2505.05366v2#page=9)。
+
+**先看图：** 左纵轴从4变8时，每阶段消息大小是否保持不变？加速比6.7是否意味着每个阶段都加速6.7倍？
+
+<details><summary>读法与证据边界</summary>
+
+§5.3、图注：左矩阵固定128 MiB buffer，横轴 Pdrop、纵轴参与数据中心数；右固定4个中心，纵轴改为 Allreduce size（Bytes），不是单阶段消息大小。两矩阵各自按 MDS EC 相对于 SR RTO 的99.9百分位完成时间加速比标单元格，大于1支持 EC 更快；不意味着所有请求都加速同一倍率。ring Allreduce 有2N−2个相互依赖的点对点阶段，中心数增加同时改变阶段数与阶段数据量，因此不是只改变一个超时参数。左图绿色箭头注释 per-stage msg size decreases，不表示定量颜色或实际物理拓扑。正文附录 C 关于期望可靠性成本的下界不能直接套成 P99.9 各阶段分位数的逐项相加或相乘。此图是集合通信模拟；SC ’25 [审查者 F21](https://www.research-collection.ethz.ch/bitstreams/219a3e6d-8662-4f76-a47d-998cbdc31c43/download#page=18) 对应论文 F13，并非多数据中心部署的独立真机测试。
+
+**数据 → 画法：** 阶段数与每阶段数据量同时变化时，用固定总数据量与固定参与者两个互补矩阵，并标清统计分位、比较基线、每格的数值和分母；阶段关系另用机制图或公式表达。 对读 [F9 收益矩阵与复现报告](experimental-cost.md#sdr-rdma-f9) · [F10 固定条件扫描](experimental-components.md#sdr-rdma-f10)。
+
+</details>

@@ -3307,6 +3307,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F8 three one-factor sweeps, reference same gem5 workload baseline as F7. R3E4W4 (RaS+) 7.9% vs same hardware RaS-Spec 6.2%, +1.7pp (time ratio 1.079/1.062), not 1.7x; W64 45.2% gmean, outlier removal 35.0% conditional subset; lbm W64 48.7% baseline time. Performance alone does not prove security."
+    },
+    {
+      "id": "arxiv-2025-sdr-rdma-f3",
+      "source_id": "arxiv-2025-sdr-rdma",
+      "figure": "F3",
+      "physical_page": 2,
+      "asset": "assets/arxiv-2025-sdr-rdma-F3.png",
+      "sha256": "e5657c23f62abb48ed16228baf46961b7fda8738bb6f893ae63e78d896c1730a",
+      "width": 1458,
+      "height": 594,
+      "crop_box_pdf_points": [
+        317,
+        387,
+        560,
+        486
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F3 motivation; fixed 400 Gbit/s. a distance 3750km/25ms RTT, pdrop1e-5; b 8GiB and pdrop1e-5; c 128MiB and 3750km. Mean slowdown normalized—not observed ms; unequal y-axis ranges. Section 2.1 describes packet loss, §4.2 model chunk i.i.d.; avoid assuming packet and chunk necessarily same unit. Independent reviewer F17 report p17."
+    },
+    {
+      "id": "arxiv-2025-sdr-rdma-f13",
+      "source_id": "arxiv-2025-sdr-rdma",
+      "figure": "F13",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2025-sdr-rdma-F13.png",
+      "sha256": "c45122482691adb8b232e87731102ed5d87ccf28653a0590e748286885d59ca5",
+      "width": 1458,
+      "height": 540,
+      "crop_box_pdf_points": [
+        317,
+        375,
+        560,
+        465
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F13 model ring Allreduce 2N-2 dependent point-to-point stages, left fixed total128MiB / varying DC count, right fixed4 DC / total buffer size. P99.9 completion ratio SR RTO/MDS not per-stage or aggregate throughput, cannot sum/multiply individual P99.9. Reviewer F21 p18 reproduces A1 model not hardware."
     }
   ],
   "sources": {
@@ -3846,8 +3884,8 @@
       "url": "https://arxiv.org/pdf/2505.05366v2",
       "bytes": 2406363,
       "sha256": "d90819aa90680ffa6df5a8cd41bdfc8d6b6a0cbe2fc71f99cdcc6dfa4a739b79",
-      "license_evidence": "Exact version https://arxiv.org/abs/2505.05366v2 explicitly links CC BY 4.0; F2/F9/F10/F11/F12/F14/F15/F16 and relevant §§2, 4.2, 5.1–5.4 inspected; no separate third-party figure attribution or restriction.",
-      "modifications": "Whole F2/F9/F10/F11/F12/F14/F15/F16 individually cropped; axes, panels, bars, values, annotations and reference lines retained; numbered main captions excluded; no redraw or recoloring. Individual crop and resolution in figure records.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2505.05366v2 explicitly links CC BY 4.0; F2/F3/F9/F10/F11/F12/F13/F14/F15/F16 and relevant §§2, 4.2, 5.1–5.4 inspected; no separate third-party figure attribution or restriction.",
+      "modifications": "Whole F2/F3/F9/F10/F11/F12/F13/F14/F15/F16 individually cropped; axes, panels, bars, values, annotations and reference lines retained; numbered main captions excluded; no redraw or recoloring. Individual crop and resolution in figure records.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

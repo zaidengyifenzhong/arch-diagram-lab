@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **174 张实验原图（37 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **176 张实验原图（37 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -132,6 +132,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **从点对点到多阶段集合通信，如何画尾延迟收益的条件矩阵？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F13.png" alt="SDR-RDMA F13：ring Allreduce 在不同数据中心数与总 buffer 大小下，MDS EC 相对 SR RTO 的 P99.9 完成时间加速比。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F13.png)<br>[读法](experimental-components.md#sdr-rdma-f13) · [署名](../experimental/README.md#sdr-rdma-f13) | 阶段数与每阶段数据量同时变化时，用固定总数据量与固定参与者两个互补矩阵，并标清统计分位、比较基线、每格的数值和分母；阶段关系另用机制图或公式表达。 |
 | **编码性能与恢复能力怎样放在同一组图里？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F11.png" alt="SDR-RDMA F11：XOR/MDS 回退概率折线，以及 CPU 线程数与平均编码吞吐柱形图。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F11.png)<br>[读法](experimental-components.md#sdr-rdma-f11) · [署名](../experimental/README.md#sdr-rdma-f11) | 不同维度的取舍应分面：左面概率、右面实测计算吞吐，分别注明概率模型和测试平台；不能用吞吐柱推断完整网络完成时间。 |
 | **二维收益图之后，怎样画一维扫描揭示机制转折？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F10.png" alt="SDR-RDMA F10：固定丢失率扫描 Write size，以及固定128 MiB扫丢失率，分解 SR 超时与 EC fallback 概率。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F10.png)<br>[读法](experimental-components.md#sdr-rdma-f10) · [署名](../experimental/README.md#sdr-rdma-f10) | 二维网格指出候选区域，再抽取固定行/列做对数折线；为机制转折添加阈值或事件注释，把完成时间、失败概率与编码开销的分母分别写清。 |
 | **消融实验中的百分比、百分点和断轴，为什么要分面？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F11.png" alt="IterSim F11：本地争用、到达重建、流水线事件 DAG、两层可信门四组组件消融。" width="260">](../experimental/assets/arxiv-2026-itersim-F11.png)<br>[读法](experimental-components.md#itersim-f11) · [署名](../experimental/README.md#itersim-f11) | 逐面固定实验问题，并列机制变体与明确误差统计量；标注断轴及真实值、组内和总体样本数，避免将独立实验的误差合计或把最大观测误差当置信区间。 |
@@ -180,6 +181,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **三个条件扫描能否推出一个始终最优的传输策略？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F3.png" alt="SDR-RDMA F3：400 Gbit/s 下消息大小、单程距离和丢失概率的 Mean Slowdown 折线。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F3.png)<br>[读法](experimental-cost.md#sdr-rdma-f3) · [署名](../experimental/README.md#sdr-rdma-f3) | 相同响应指标在不同物理参数下的单变量扫描可分面画线，每个面板标明固定参数和纵轴数量级；清楚区分相对减速与绝对延迟。 |
 | **更强的保护策略是否意味着每个工作负载都更慢？**<br>[<img src="../experimental/assets/arxiv-2023-ras-cache-F8.png" alt="RaS F8：RaS+ 三组参数扫描，归一化执行时间及几何均值。" width="260">](../experimental/assets/arxiv-2023-ras-cache-F8.png)<br>[读法](experimental-cost.md#ras-cache-f8) · [署名](../experimental/README.md#ras-cache-f8) | 多策略比较先匹配固定硬件参数再看配对基线；保留低于1的例外、离群点与汇总统计，安全性用独立威胁模型和证据而非性能柱表达。 |
 | **缓存设计参数怎样在共同工作负载上逐个比较？**<br>[<img src="../experimental/assets/arxiv-2023-ras-cache-F7.png" alt="RaS F7：24 个 SPEC2006 benchmark 与 gmean，改变 issue rate、SHB entries、window size 的三组 RaS-Spec 执行时间柱。" width="260">](../experimental/assets/arxiv-2023-ras-cache-F7.png)<br>[读法](experimental-cost.md#ras-cache-f7) · [署名](../experimental/README.md#ras-cache-f7) | 多个参数做受控单变量扫描时，分面展示每个参数的固定条件与共同基线，统一工作负载顺序；明确几何均值、单位及指标方向，并保持同一配置颜色含义在各图中的解释。 |
 | **相对无损基准归一化后，怎样读链路距离与带宽扫描？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F12.png" alt="SDR-RDMA F12：128 MiB Write 的归一化完成时间，左扫跨数据中心距离，右扫带宽。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F12.png)<br>[读法](experimental-cost.md#sdr-rdma-f12) · [署名](../experimental/README.md#sdr-rdma-f12) | 归一化折线可突出机制额外成本，但分面明确物理参数、共同基准的定义及逐点分母，保留名义无损参照线；不要跨面板比绝对毫秒。 |
