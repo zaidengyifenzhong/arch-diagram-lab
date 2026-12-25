@@ -5492,6 +5492,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§IV-D 用4 CCD×8核、全局共享 LLC 对比三种负载的单线程／多线程 HG 与 DICE，归一化到 Monolithic。左为平均 load 访问延迟、右为应用执行时间；绝不是相同量。XSBench 多线程 DICE 左侧10.64、右侧9.53，数值标签超出4的轴界，需读标签而非柱高。作者未在图注明确单、多线程参照是否同一绝对时间，不能从归一化值反推线程加速或不同配置的绝对时间。"
+    },
+    {
+      "id": "isca-2026-dicephy-f5",
+      "source_id": "isca-2026-dicephy",
+      "figure": "F5",
+      "physical_page": 4,
+      "asset": "assets/isca-2026-dicephy-F5.png",
+      "sha256": "415ba53147576ad9f8d87926d93f6061fc317a75002d3f005b139e2483038d30",
+      "width": 1428,
+      "height": 1374,
+      "crop_box_pdf_points": [
+        319,
+        48,
+        557,
+        277
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III-C 使用模型比较纠错前及后的 flit 错误率，固定4轮迭代预算，扫描1/2/4/8冗余字节及三种基线信号质量。第一组纵轴上界0.0010，最下组0.02（20倍），中间组上界也不同，绿色是纠错 flit 的比例标记（图例称 EC’ed flits），不是独立绝对计数。35/40dB 中图例标注的零是有限模拟样本内无观察到纠错后错误；不保证真实链路绝对无错。横轴1、2、4、8按实际字节数间距排布；点之间并没有测试其他整数，不能由连线断言未测配置的结果。"
+    },
+    {
+      "id": "isca-2026-dicephy-f8",
+      "source_id": "isca-2026-dicephy",
+      "figure": "F8",
+      "physical_page": 6,
+      "asset": "assets/isca-2026-dicephy-F8.png",
+      "sha256": "fd37cc6a70a51d22702c7baa9bca5d668d740a0f10c5648473b08ee06c20b1e3",
+      "width": 1584,
+      "height": 432,
+      "crop_box_pdf_points": [
+        310,
+        195,
+        574,
+        267
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III-E 采用模型噪声样本形成符号电压分布，图左是 Occurrence 计数纵轴；右侧两根颜色标尺分别为 Correct symbol（10⁵量级）与 Error symbol（10⁴量级），不是两根可直接等量比较的纵轴。两面板颜色映射必须按各自标尺读取，也不是示波器实测眼图：电压分布不含比特时序。图中各符号类别不能以颜色深浅跨面板直接作定量判断，需回到轴与标尺。"
+    },
+    {
+      "id": "isca-2026-dicephy-f9",
+      "source_id": "isca-2026-dicephy",
+      "figure": "F9",
+      "physical_page": 6,
+      "asset": "assets/isca-2026-dicephy-F9.png",
+      "sha256": "5b0aed8fa6b66087f3e4ca683d4891d40b5f1c7960318c0757b8168745019029",
+      "width": 1356,
+      "height": 552,
+      "crop_box_pdf_points": [
+        325,
+        312,
+        551,
+        404
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III-E 区分基线 SNR 与有效 SNR；横轴 SNRbase 是基线，不是综合后的有效质量。纵轴是 FER 的对数尺度，显示跨数量级变化，低于最低标注刻度的点不代表数学上的精确零；图注未明确绘制零值的替代规则或样本置信区间。与 F5 中显式标注的0区分，不能从图底推断完全可靠或准确的极小错误率。"
+    },
+    {
+      "id": "isca-2026-dicephy-f10",
+      "source_id": "isca-2026-dicephy",
+      "figure": "F10",
+      "physical_page": 8,
+      "asset": "assets/isca-2026-dicephy-F10.png",
+      "sha256": "77744ee5c4fd834b81117420efc9fbff73d500412b4ae78abded4bce98e76189",
+      "width": 1512,
+      "height": 678,
+      "crop_box_pdf_points": [
+        52,
+        49,
+        304,
+        162
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III-G 与脚注4明确：排除本来无错的 flit，以及在20轮宽松上限内未收敛的运行。小提琴只展示入选样本中迭代到收敛的分布，并非所有 flit 的无条件译码时间；部分低质量配置可靠性差却可能显示少轮迭代，因为困难失败样本没有画入。图中 R 标签为冗余字节配置，不能与公式(2)中小于1的码率数值直接等同。作者正文报告35dB测试配置入选样本在2轮内收敛，这不能证明整个系统每次一定收敛。"
+    },
+    {
+      "id": "isca-2026-dicephy-f13",
+      "source_id": "isca-2026-dicephy",
+      "figure": "F13",
+      "physical_page": 10,
+      "asset": "assets/isca-2026-dicephy-F13.png",
+      "sha256": "cf65cc24c27fc2bd7f097b4f823eba856b9912c8fa6ba36a3db36426ef68a017",
+      "width": 1512,
+      "height": 458,
+      "crop_box_pdf_points": [
+        312,
+        322.75,
+        564,
+        399
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-B2 采用同一 DICE 模型、六个基线信号质量对比各应用的纠错前 flit 错误率；绿色35dB是默认设置强调色，其余是同一模型的参数组，不代表另一算法。横轴负载、纵轴对数 FER，最右为 GMEAN。误差比例不是错误总数，图内没有各负载 flit 样本数。参照 F14 看纠错后的同一指标，但两张图没有直接列出原始样本数。"
+    },
+    {
+      "id": "isca-2026-dicephy-f14",
+      "source_id": "isca-2026-dicephy",
+      "figure": "F14",
+      "physical_page": 10,
+      "asset": "assets/isca-2026-dicephy-F14.png",
+      "sha256": "d5a8bd90579bb3acbe2f7c2e56dcf4ff2ab9b8dfc6c11df1226c4b197664a9b0",
+      "width": 1518,
+      "height": 471,
+      "crop_box_pdf_points": [
+        312,
+        426.5,
+        565,
+        505
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-B2 与下一页正文报告纠错后 FER，并称平均纠正原始错误的97.8%，剩余2.2%需重传；这是相对原始错误数的比例，不是全部 flit 中2.2%出错。F13/F14 的纵轴都是对数，柱高差不能直接转成算术比例；没有绘出柱的组不能自动等同于0、没有样本明细亦不足以重算整体加权比例。这里是模型运行的误码评估，非真实链路现场统计。"
     }
   ],
   "sources": {
@@ -6648,8 +6762,8 @@
       "url": "https://arxiv.org/pdf/2607.24221v2",
       "bytes": 2697425,
       "sha256": "51b4500eacf8b0183f528ebd0ce3b18a1510472c892548f51944459883862992",
-      "license_evidence": "Exact arXiv v2 CC BY 4.0 license previously verified; exact PDF SHA-256 matches gallery/licenses.json. F3, F12, F21–F23 visual contents, captions and §§I, IV-B1, IV-C/D reviewed for separate third-party credits; no separate image ownership identified.",
-      "modifications": "Whole F3/F12/F21/F22/F23 cropped and rasterized at 432 dpi; captions and adjacent text excluded, figures unchanged.",
+      "license_evidence": "Exact arXiv v2 CC BY 4.0 license previously verified; exact PDF SHA-256 matches gallery/licenses.json. F3, F12, F21–F23 visual contents, captions and §§I, IV-B1, IV-C/D reviewed for separate third-party credits; no separate image ownership identified. F5/F8/F9/F10/F13/F14 additionally reviewed against §§III-C/E/G and IV-B2; no separate figure credit identified.",
+      "modifications": "Whole F3/F12/F21/F22/F23 cropped and rasterized at 432 dpi; captions and adjacent text excluded, figures unchanged. Whole F5/F8/F9/F10/F13/F14 cropped at 432 dpi, retaining units, panels, legends and explicit labels.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

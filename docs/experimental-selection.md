@@ -284,6 +284,12 @@
 | DICE PHY F21：宿主机 gem5 运行开销组成 | 宿主机时间分解用100%堆叠呈现各组件份额，若关心模拟速度另报告墙钟秒数及同配置基线；勿混同目标系统周期。 | [DICEPHY F21](experimental-components-continued.md#dicephy-f21) |
 | DICE PHY F22：采样时间序列、直方图与 IPC 对照 | 同一负载用顺序采样、分布和系统指标三个视图回答不同问题；显式标出失败值及基线，报告均值和尾部而非仅均值。 | [DICEPHY F22](experimental-time.md#dicephy-f22) |
 | DICE PHY F23：单线程与多线程的模拟时间归一化 | 多指标并列分面，统一图例；被截断柱保留实际标签，最好另用明确断轴或合适刻度，写清每个线程配置的归一化基准。 | [DICEPHY F23](experimental-components-continued.md#dicephy-f23) |
+| DICE PHY F5：三种信号质量下纠错冗余扫描 | 同一机制在多环境下扫描离散参数用小多图折线，明确纵轴尺度和零的样本意义；若需按每单位变化率比较，横轴按数值或对数标注。 | [DICEPHY F5](experimental-sensitivity-continued.md#dicephy-f5) |
+| DICE PHY F8：不同信号质量的符号分布与双颜色标尺 | 连续量分布需要说明计数、密度和颜色映射；对比数量级悬殊的组时可用分面，避免把两种颜色标尺当作同一数量级。 | [DICEPHY F8](experimental-components-continued.md#dicephy-f8) |
+| DICE PHY F9：信号质量与纠错前后错误率的对数轴 | 跨数量级错误率使用对数纵轴；零值、检测限、无样本值须单独标记，报告采样规模。 | [DICEPHY F9](experimental-sensitivity-continued.md#dicephy-f9) |
+| DICE PHY F10：有条件的译码迭代次数小提琴图 | 小提琴图用于展示分布形状，离散迭代次数应明确取值与受限样本范围；配套失败率或未收敛计数，而不是把省略样本当0。 | [DICEPHY F10](experimental-sensitivity-continued.md#dicephy-f10) |
+| DICE PHY F13：纠错前错误率按负载分类柱状图 | 多个类别和少量参数组可用分组柱状图；强调默认基线时在图例明说，不把颜色视为变量数值。 | [DICEPHY F13](experimental-sensitivity-continued.md#dicephy-f13) |
+| DICE PHY F14：纠错后错误率与 F13 对照 | 前后使用一致分组和颜色；图轴若采用对数，则直接标注比例定义。缺柱、零值或低于检测限应在图例中分别解释。 | [DICEPHY F14](experimental-sensitivity-continued.md#dicephy-f14) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

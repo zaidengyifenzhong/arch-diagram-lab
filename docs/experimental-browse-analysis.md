@@ -11,6 +11,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **DICE PHY F8：不同信号质量的符号分布与双颜色标尺**<br>[<img src="../experimental/assets/isca-2026-dicephy-F8.png" alt="两种信号质量下符号电压分布、计数和颜色刻度" width="260">](../experimental/assets/isca-2026-dicephy-F8.png)<br>[读法](experimental-components-continued.md#dicephy-f8) · [署名](../experimental/README.md#dicephy-f8) | 连续量分布需要说明计数、密度和颜色映射；对比数量级悬殊的组时可用分面，避免把两种颜色标尺当作同一数量级。 |
 | **DICE PHY F23：单线程与多线程的模拟时间归一化**<br>[<img src="../experimental/assets/isca-2026-dicephy-F23.png" alt="左平均加载延迟、右执行时间，四种线程与模型组合有超轴标注数值" width="260">](../experimental/assets/isca-2026-dicephy-F23.png)<br>[读法](experimental-components-continued.md#dicephy-f23) · [署名](../experimental/README.md#dicephy-f23) | 多指标并列分面，统一图例；被截断柱保留实际标签，最好另用明确断轴或合适刻度，写清每个线程配置的归一化基准。 |
 | **DICE PHY F21：宿主机 gem5 运行开销组成**<br>[<img src="../experimental/assets/isca-2026-dicephy-F21.png" alt="每个负载的百分比堆叠图，区分 Core/Ruby 与 PHY 模拟开销" width="260">](../experimental/assets/isca-2026-dicephy-F21.png)<br>[读法](experimental-components-continued.md#dicephy-f21) · [署名](../experimental/README.md#dicephy-f21) | 宿主机时间分解用100%堆叠呈现各组件份额，若关心模拟速度另报告墙钟秒数及同配置基线；勿混同目标系统周期。 |
 | **DICE PHY F3：目标网络延迟分解与 IPC**<br>[<img src="../experimental/assets/isca-2026-dicephy-F3.png" alt="三种目标系统模型逐负载的分解堆叠柱和 IPC 分组柱" width="260">](../experimental/assets/isca-2026-dicephy-F3.png)<br>[读法](experimental-components-continued.md#dicephy-f3) · [署名](../experimental/README.md#dicephy-f3) | 同时呈现机制开销和系统结论时用匹配负载顺序的上下分面，分开标注单位与参照；再以实际硬件数据单独验证模型。 |

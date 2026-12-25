@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **289 张实验原图（57 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **295 张实验原图（57 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,8 +10,8 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/isca-2026-dicephy-F22.png" alt="bfs 的采样 flit 延迟、密度直方和三个负载的 IPC 柱" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/isca-2026-dicephy-F12.png" alt="真实 AMD EPYC、DICE 与 HG 源核至目标核最大通信延迟曲线" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/asplos-2025-chassis-F9.png" alt="九个按同等精度 Herbie 输出重归一化的速度比面板" width="240">](experimental-browse.md#browse-sensitivity) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/isca-2026-dicephy-F23.png" alt="左平均加载延迟、右执行时间，四种线程与模型组合有超轴标注数值" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/isca-2026-dicephy-F14.png" alt="纠错后六种信号质量与各应用的对数柱形图" width="240">](experimental-browse.md#browse-sensitivity) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/isca-2026-dicephy-F8.png" alt="两种信号质量下符号电压分布、计数和颜色刻度" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/isca-2026-chime-F16.png" alt="CHIME F16：左六种预填充/解码批量组合的PCIe开销百分比；右四种配置的能耗堆叠，FC、Attn、BG、Other。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
@@ -24,9 +24,9 @@
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
-- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：47 张完整原图。
+- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：52 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：9 张完整原图。
-- [分解、消融与内部指标（续）](experimental-components-continued.md)：22 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：23 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -1158,6 +1158,21 @@
 <a id="chassis-f9"></a>
 [chassis-f9](experimental-sensitivity-continued.md#chassis-f9)
 
+<a id="dicephy-f5"></a>
+[dicephy-f5](experimental-sensitivity-continued.md#dicephy-f5)
+
+<a id="dicephy-f9"></a>
+[dicephy-f9](experimental-sensitivity-continued.md#dicephy-f9)
+
+<a id="dicephy-f10"></a>
+[dicephy-f10](experimental-sensitivity-continued.md#dicephy-f10)
+
+<a id="dicephy-f13"></a>
+[dicephy-f13](experimental-sensitivity-continued.md#dicephy-f13)
+
+<a id="dicephy-f14"></a>
+[dicephy-f14](experimental-sensitivity-continued.md#dicephy-f14)
+
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)
 
@@ -1250,6 +1265,9 @@
 
 <a id="dicephy-f23"></a>
 [dicephy-f23](experimental-components-continued.md#dicephy-f23)
+
+<a id="dicephy-f8"></a>
+[dicephy-f8](experimental-components-continued.md#dicephy-f8)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

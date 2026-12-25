@@ -419,3 +419,22 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 多指标并列分面，统一图例；被截断柱保留实际标签，最好另用明确断轴或合适刻度，写清每个线程配置的归一化基准。 对读 [F2 目标物理层模型](design-systems.md#dice-model-parameters) 与 [F11 路由器反馈](design-systems.md#dice-router-feedback)，区分目标系统行为与仿真器宿主机运行代价。
 
 </details>
+
+<a id="dicephy-f8"></a>
+## 原图卡：DICE PHY F8：不同信号质量的符号分布与双颜色标尺
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两种信号质量下符号电压分布、计数和颜色刻度](../experimental/assets/isca-2026-dicephy-F8.png)](../experimental/assets/isca-2026-dicephy-F8.png)
+
+**F8，物理 p6，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f8) · [原文](https://arxiv.org/pdf/2607.24221v2#page=6)。
+
+**先看图：** 同色和同高是否意味着两种信号质量具有相同样本数？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III-E 采用模型噪声样本形成符号电压分布，图左是 Occurrence 计数纵轴；右侧两根颜色标尺分别为 Correct symbol（10⁵量级）与 Error symbol（10⁴量级），不是两根可直接等量比较的纵轴。两面板颜色映射必须按各自标尺读取，也不是示波器实测眼图：电压分布不含比特时序。图中各符号类别不能以颜色深浅跨面板直接作定量判断，需回到轴与标尺。
+
+**数据 → 画法：** 连续量分布需要说明计数、密度和颜色映射；对比数量级悬殊的组时可用分面，避免把两种颜色标尺当作同一数量级。 对读 [F2 模型参数关系](design-systems.md#dice-model-parameters)、[F11 路由器反馈](design-systems.md#dice-router-feedback) 与 [F12 实机验证](experimental-validation.md#dicephy-f12)。局部建模结果不能代替整机测量。
+
+</details>

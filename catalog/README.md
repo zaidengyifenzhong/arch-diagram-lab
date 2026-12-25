@@ -920,7 +920,7 @@ CHIME · arXiv v2固定版本；源PDF哈希与既有许可记录匹配；不独
 
 [查看5个已收录图示条目](../gallery/papers/isca-2026-dicephy.md)
 
-同一 arXiv v2 另收录独立实验轨 [F3 目标系统延迟和IPC](../docs/experimental-components-continued.md#dicephy-f3)、[F12 真实核间最大延迟验证](../docs/experimental-validation.md#dicephy-f12)、[F21 宿主机模拟开销](../docs/experimental-components-continued.md#dicephy-f21)、[F22 延迟分布及IPC](../docs/experimental-time.md#dicephy-f22)、[F23 线程配置对照](../docs/experimental-components-continued.md#dicephy-f23)。目标系统周期、真实硬件测量和宿主机时间应分开。
+同一 arXiv v2 另收录独立实验轨 [F3 目标系统延迟和IPC](../docs/experimental-components-continued.md#dicephy-f3)、[F12 真实核间最大延迟验证](../docs/experimental-validation.md#dicephy-f12)、[F21 宿主机模拟开销](../docs/experimental-components-continued.md#dicephy-f21)、[F22 延迟分布及IPC](../docs/experimental-time.md#dicephy-f22)、[F23 线程配置对照](../docs/experimental-components-continued.md#dicephy-f23)。目标系统周期、真实硬件测量和宿主机时间应分开。 另收录 [F5/F9/F13/F14 多条件错误率](../docs/experimental-sensitivity-continued.md#dicephy-f5)、[F8 电压样本](../docs/experimental-components-continued.md#dicephy-f8) 及 [F10 条件收敛分布](../docs/experimental-sensitivity-continued.md#dicephy-f10)，区别对数刻度、未绘数据及失败样本筛选。
 
 ## GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis
 研究对象：专用加速器与可重构/存内计算平台 / 基因图查询计算型SSD

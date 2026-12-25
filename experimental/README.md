@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 57 篇、289 张实验原图：其中固定样本论文 16 篇／89 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 57 篇、295 张实验原图：其中固定样本论文 16 篇／95 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -3769,3 +3769,81 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F23图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F23以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="dicephy-f5"></a>
+## DICEPHY F5：DICE PHY F5：三种信号质量下纠错冗余扫描
+
+[原文物理 p4](https://arxiv.org/pdf/2607.24221v2#page=4) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#dicephy-f5)
+
+![三组信号质量、不同冗余字节数下的纠错前后错误率折线](assets/isca-2026-dicephy-F5.png)
+
+署名：Rashid Aligholipour、Stefanos Kaxiras、Yuan Yao。*DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation*。[arXiv DOI 10.48550/arXiv.2607.24221](https://doi.org/10.48550/arXiv.2607.24221)。固定样本论文独立实验轨；15页 [arXiv:2607.24221v2](https://arxiv.org/abs/2607.24221v2) PDF，不混用正式会议版图号及许可。源文件 2,697,425 字节，SHA-256 `51b4500eacf8b0183f528ebd0ce3b18a1510472c892548f51944459883862992`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F5图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F5以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="dicephy-f8"></a>
+## DICEPHY F8：DICE PHY F8：不同信号质量的符号分布与双颜色标尺
+
+[原文物理 p6](https://arxiv.org/pdf/2607.24221v2#page=6) · [读图与统计边界](../docs/experimental-components-continued.md#dicephy-f8)
+
+![两种信号质量下符号电压分布、计数和颜色刻度](assets/isca-2026-dicephy-F8.png)
+
+署名：Rashid Aligholipour、Stefanos Kaxiras、Yuan Yao。*DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation*。[arXiv DOI 10.48550/arXiv.2607.24221](https://doi.org/10.48550/arXiv.2607.24221)。固定样本论文独立实验轨；15页 [arXiv:2607.24221v2](https://arxiv.org/abs/2607.24221v2) PDF，不混用正式会议版图号及许可。源文件 2,697,425 字节，SHA-256 `51b4500eacf8b0183f528ebd0ce3b18a1510472c892548f51944459883862992`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="dicephy-f9"></a>
+## DICEPHY F9：DICE PHY F9：信号质量与纠错前后错误率的对数轴
+
+[原文物理 p6](https://arxiv.org/pdf/2607.24221v2#page=6) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#dicephy-f9)
+
+![纠错前后 flit 错误率随基线信号质量变化的对数折线](assets/isca-2026-dicephy-F9.png)
+
+署名：Rashid Aligholipour、Stefanos Kaxiras、Yuan Yao。*DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation*。[arXiv DOI 10.48550/arXiv.2607.24221](https://doi.org/10.48550/arXiv.2607.24221)。固定样本论文独立实验轨；15页 [arXiv:2607.24221v2](https://arxiv.org/abs/2607.24221v2) PDF，不混用正式会议版图号及许可。源文件 2,697,425 字节，SHA-256 `51b4500eacf8b0183f528ebd0ce3b18a1510472c892548f51944459883862992`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F9以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="dicephy-f10"></a>
+## DICEPHY F10：DICE PHY F10：有条件的译码迭代次数小提琴图
+
+[原文物理 p8](https://arxiv.org/pdf/2607.24221v2#page=8) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#dicephy-f10)
+
+![两种信号质量与四种冗余配置的迭代分布小提琴图](assets/isca-2026-dicephy-F10.png)
+
+署名：Rashid Aligholipour、Stefanos Kaxiras、Yuan Yao。*DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation*。[arXiv DOI 10.48550/arXiv.2607.24221](https://doi.org/10.48550/arXiv.2607.24221)。固定样本论文独立实验轨；15页 [arXiv:2607.24221v2](https://arxiv.org/abs/2607.24221v2) PDF，不混用正式会议版图号及许可。源文件 2,697,425 字节，SHA-256 `51b4500eacf8b0183f528ebd0ce3b18a1510472c892548f51944459883862992`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F10以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="dicephy-f13"></a>
+## DICEPHY F13：DICE PHY F13：纠错前错误率按负载分类柱状图
+
+[原文物理 p10](https://arxiv.org/pdf/2607.24221v2#page=10) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#dicephy-f13)
+
+![六种基线信号质量下逐应用前置 flit 错误率对数柱组](assets/isca-2026-dicephy-F13.png)
+
+署名：Rashid Aligholipour、Stefanos Kaxiras、Yuan Yao。*DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation*。[arXiv DOI 10.48550/arXiv.2607.24221](https://doi.org/10.48550/arXiv.2607.24221)。固定样本论文独立实验轨；15页 [arXiv:2607.24221v2](https://arxiv.org/abs/2607.24221v2) PDF，不混用正式会议版图号及许可。源文件 2,697,425 字节，SHA-256 `51b4500eacf8b0183f528ebd0ce3b18a1510472c892548f51944459883862992`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F13图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F13以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="dicephy-f14"></a>
+## DICEPHY F14：DICE PHY F14：纠错后错误率与 F13 对照
+
+[原文物理 p10](https://arxiv.org/pdf/2607.24221v2#page=10) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#dicephy-f14)
+
+![纠错后六种信号质量与各应用的对数柱形图](assets/isca-2026-dicephy-F14.png)
+
+署名：Rashid Aligholipour、Stefanos Kaxiras、Yuan Yao。*DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation*。[arXiv DOI 10.48550/arXiv.2607.24221](https://doi.org/10.48550/arXiv.2607.24221)。固定样本论文独立实验轨；15页 [arXiv:2607.24221v2](https://arxiv.org/abs/2607.24221v2) PDF，不混用正式会议版图号及许可。源文件 2,697,425 字节，SHA-256 `51b4500eacf8b0183f528ebd0ce3b18a1510472c892548f51944459883862992`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F14图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F14以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

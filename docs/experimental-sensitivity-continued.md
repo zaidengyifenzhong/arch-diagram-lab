@@ -912,3 +912,98 @@ F9 与 F8 使用同一数据，但按达到给定精度的 Herbie 输出程序�
 **数据 → 画法：** 相同结果有两种合理基线时并列展示原始基线与比较对象基线，用1区分领先与落后；不能把归一化结果当成新增独立实验。 对读 [F3 目标描述](design-execution.md#chassis-target-description) 与 [F1 候选迭代](design-execution.md#chassis-candidate-loop)，设计描述不是性能或精度保证。
 
 </details>
+
+<a id="dicephy-f5"></a>
+## 原图卡：DICE PHY F5：三种信号质量下纠错冗余扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三组信号质量、不同冗余字节数下的纠错前后错误率折线](../experimental/assets/isca-2026-dicephy-F5.png)](../experimental/assets/isca-2026-dicephy-F5.png)
+
+**F5，物理 p4，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f5) · [原文](https://arxiv.org/pdf/2607.24221v2#page=4)。
+
+**先看图：** 最下方的线近似贴底，能直接把三个子图中的改善量作大小比较吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III-C 使用模型比较纠错前及后的 flit 错误率，固定4轮迭代预算，扫描1/2/4/8冗余字节及三种基线信号质量。第一组纵轴上界0.0010，最下组0.02（20倍），中间组上界也不同，绿色是纠错 flit 的比例标记（图例称 EC’ed flits），不是独立绝对计数。35/40dB 中图例标注的零是有限模拟样本内无观察到纠错后错误；不保证真实链路绝对无错。横轴1、2、4、8按实际字节数间距排布；点之间并没有测试其他整数，不能由连线断言未测配置的结果。
+
+**数据 → 画法：** 同一机制在多环境下扫描离散参数用小多图折线，明确纵轴尺度和零的样本意义，保留实际参数间距。 对读 [F2 模型参数关系](design-systems.md#dice-model-parameters)、[F11 路由器反馈](design-systems.md#dice-router-feedback) 与 [F12 实机验证](experimental-validation.md#dicephy-f12)。局部建模结果不能代替整机测量。
+
+</details>
+
+<a id="dicephy-f9"></a>
+## 原图卡：DICE PHY F9：信号质量与纠错前后错误率的对数轴
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![纠错前后 flit 错误率随基线信号质量变化的对数折线](../experimental/assets/isca-2026-dicephy-F9.png)](../experimental/assets/isca-2026-dicephy-F9.png)
+
+**F9，物理 p6，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f9) · [原文](https://arxiv.org/pdf/2607.24221v2#page=6)。
+
+**先看图：** 对数坐标底部的一串点就是精确零吗？横坐标是包含串扰后的有效信号质量吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III-E 区分基线 SNR 与有效 SNR；横轴 SNRbase 是基线，不是综合后的有效质量。纵轴是 FER 的对数尺度，显示跨数量级变化，低于最低标注刻度的点不代表数学上的精确零；图注未明确绘制零值的替代规则或样本置信区间。与 F5 中显式标注的0区分，不能从图底推断完全可靠或准确的极小错误率。
+
+**数据 → 画法：** 跨数量级错误率使用对数纵轴；零值、检测限、无样本值须单独标记，报告采样规模。 对读 [F2 模型参数关系](design-systems.md#dice-model-parameters)、[F11 路由器反馈](design-systems.md#dice-router-feedback) 与 [F12 实机验证](experimental-validation.md#dicephy-f12)。局部建模结果不能代替整机测量。
+
+</details>
+
+<a id="dicephy-f10"></a>
+## 原图卡：DICE PHY F10：有条件的译码迭代次数小提琴图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两种信号质量与四种冗余配置的迭代分布小提琴图](../experimental/assets/isca-2026-dicephy-F10.png)](../experimental/assets/isca-2026-dicephy-F10.png)
+
+**F10，物理 p8，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f10) · [原文](https://arxiv.org/pdf/2607.24221v2#page=8)。
+
+**先看图：** 低信号质量下迭代少就说明译码更可靠吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III-G 与脚注4明确：排除本来无错的 flit，以及在20轮宽松上限内未收敛的运行。小提琴只展示入选样本中迭代到收敛的分布，并非所有 flit 的无条件译码时间；部分低质量配置可靠性差却可能显示少轮迭代，因为困难失败样本没有画入。图中 R 标签为冗余字节配置，不能与公式(2)中小于1的码率数值直接等同。作者正文报告35dB测试配置入选样本在2轮内收敛，这不能证明整个系统每次一定收敛。
+
+**数据 → 画法：** 小提琴图用于展示分布形状，离散迭代次数应明确取值与受限样本范围；配套失败率或未收敛计数，而不是把省略样本当0。 对读 [F2 模型参数关系](design-systems.md#dice-model-parameters)、[F11 路由器反馈](design-systems.md#dice-router-feedback) 与 [F12 实机验证](experimental-validation.md#dicephy-f12)。局部建模结果不能代替整机测量。
+
+</details>
+
+<a id="dicephy-f13"></a>
+## 原图卡：DICE PHY F13：纠错前错误率按负载分类柱状图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六种基线信号质量下逐应用前置 flit 错误率对数柱组](../experimental/assets/isca-2026-dicephy-F13.png)](../experimental/assets/isca-2026-dicephy-F13.png)
+
+**F13，物理 p10，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f13) · [原文](https://arxiv.org/pdf/2607.24221v2#page=10)。
+
+**先看图：** 哪个因素是横轴分类，哪个是图例扫描？绿色柱意味着单独的另一种算法吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-B2 采用同一 DICE 模型、六个基线信号质量对比各应用的纠错前 flit 错误率；绿色35dB是默认设置强调色，其余是同一模型的参数组，不代表另一算法。横轴负载、纵轴对数 FER，最右为 GMEAN。误差比例不是错误总数，图内没有各负载 flit 样本数。参照 F14 看纠错后的同一指标，但两张图没有直接列出原始样本数。
+
+**数据 → 画法：** 多个类别和少量参数组可用分组柱状图；强调默认基线时在图例明说，不把颜色视为变量数值。 对读 [F2 模型参数关系](design-systems.md#dice-model-parameters)、[F11 路由器反馈](design-systems.md#dice-router-feedback) 与 [F12 实机验证](experimental-validation.md#dicephy-f12)。局部建模结果不能代替整机测量。
+
+</details>
+
+<a id="dicephy-f14"></a>
+## 原图卡：DICE PHY F14：纠错后错误率与 F13 对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![纠错后六种信号质量与各应用的对数柱形图](../experimental/assets/isca-2026-dicephy-F14.png)](../experimental/assets/isca-2026-dicephy-F14.png)
+
+**F14，物理 p10，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f14) · [原文](https://arxiv.org/pdf/2607.24221v2#page=10)。
+
+**先看图：** 为何某些柱在纠错后不见了？可否直接用柱高差算被纠正的百分比？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-B2 与下一页正文报告纠错后 FER，并称平均纠正原始错误的97.8%，剩余2.2%需重传；这是相对原始错误数的比例，不是全部 flit 中2.2%出错。F13/F14 的纵轴都是对数，柱高差不能直接转成算术比例；没有绘出柱的组不能自动等同于0、没有样本明细亦不足以重算整体加权比例。这里是模型运行的误码评估，非真实链路现场统计。
+
+**数据 → 画法：** 前后使用一致分组和颜色；图轴若采用对数，则直接标注比例定义。缺柱、零值或低于检测限应在图例中分别解释。 对读 [F2 模型参数关系](design-systems.md#dice-model-parameters)、[F11 路由器反馈](design-systems.md#dice-router-feedback) 与 [F12 实机验证](experimental-validation.md#dicephy-f12)。局部建模结果不能代替整机测量。
+
+</details>

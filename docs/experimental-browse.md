@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **289 张实验原图（57 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **295 张实验原图（57 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -106,6 +106,11 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **DICE PHY F14：纠错后错误率与 F13 对照**<br>[<img src="../experimental/assets/isca-2026-dicephy-F14.png" alt="纠错后六种信号质量与各应用的对数柱形图" width="260">](../experimental/assets/isca-2026-dicephy-F14.png)<br>[读法](experimental-sensitivity-continued.md#dicephy-f14) · [署名](../experimental/README.md#dicephy-f14) | 前后使用一致分组和颜色；图轴若采用对数，则直接标注比例定义。缺柱、零值或低于检测限应在图例中分别解释。 |
+| **DICE PHY F13：纠错前错误率按负载分类柱状图**<br>[<img src="../experimental/assets/isca-2026-dicephy-F13.png" alt="六种基线信号质量下逐应用前置 flit 错误率对数柱组" width="260">](../experimental/assets/isca-2026-dicephy-F13.png)<br>[读法](experimental-sensitivity-continued.md#dicephy-f13) · [署名](../experimental/README.md#dicephy-f13) | 多个类别和少量参数组可用分组柱状图；强调默认基线时在图例明说，不把颜色视为变量数值。 |
+| **DICE PHY F10：有条件的译码迭代次数小提琴图**<br>[<img src="../experimental/assets/isca-2026-dicephy-F10.png" alt="两种信号质量与四种冗余配置的迭代分布小提琴图" width="260">](../experimental/assets/isca-2026-dicephy-F10.png)<br>[读法](experimental-sensitivity-continued.md#dicephy-f10) · [署名](../experimental/README.md#dicephy-f10) | 小提琴图用于展示分布形状，离散迭代次数应明确取值与受限样本范围；配套失败率或未收敛计数，而不是把省略样本当0。 |
+| **DICE PHY F9：信号质量与纠错前后错误率的对数轴**<br>[<img src="../experimental/assets/isca-2026-dicephy-F9.png" alt="纠错前后 flit 错误率随基线信号质量变化的对数折线" width="260">](../experimental/assets/isca-2026-dicephy-F9.png)<br>[读法](experimental-sensitivity-continued.md#dicephy-f9) · [署名](../experimental/README.md#dicephy-f9) | 跨数量级错误率使用对数纵轴；零值、检测限、无样本值须单独标记，报告采样规模。 |
+| **DICE PHY F5：三种信号质量下纠错冗余扫描**<br>[<img src="../experimental/assets/isca-2026-dicephy-F5.png" alt="三组信号质量、不同冗余字节数下的纠错前后错误率折线" width="260">](../experimental/assets/isca-2026-dicephy-F5.png)<br>[读法](experimental-sensitivity-continued.md#dicephy-f5) · [署名](../experimental/README.md#dicephy-f5) | 同一机制在多环境下扫描离散参数用小多图折线，明确纵轴尺度和零的样本意义；若需按每单位变化率比较，横轴按数值或对数标注。 |
 | **Chassis F9：同一数据更换速度比参照**<br>[<img src="../experimental/assets/asplos-2025-chassis-F9.png" alt="九个按同等精度 Herbie 输出重归一化的速度比面板" width="260">](../experimental/assets/asplos-2025-chassis-F9.png)<br>[读法](experimental-sensitivity-continued.md#chassis-f9) · [署名](../experimental/README.md#chassis-f9) | 相同结果有两种合理基线时并列展示原始基线与比较对象基线，用1区分领先与落后；不能把归一化结果当成新增独立实验。 |
 | **Chassis F8：九种目标的精度—速度前沿分面**<br>[<img src="../experimental/assets/asplos-2025-chassis-F8.png" alt="九种目标各自的 Pareto 前沿及输入程序基线" width="260">](../experimental/assets/asplos-2025-chassis-F8.png)<br>[读法](experimental-sensitivity-continued.md#chassis-f8) · [署名](../experimental/README.md#chassis-f8) | 多个平台的同一双目标权衡可以分面，但应写明组内参照及坐标范围；若绝对比较才需要统一单位。 |
 | **Chassis F7：速度与数值精度的 Pareto 曲线**<br>[<img src="../experimental/assets/asplos-2025-chassis-F7.png" alt="速度—精度曲线与 Clang 多配置对照" width="260">](../experimental/assets/asplos-2025-chassis-F7.png)<br>[读法](experimental-sensitivity-continued.md#chassis-f7) · [署名](../experimental/README.md#chassis-f7) | 存在互相竞争的两个最大化目标时，用 Pareto 点／前沿加基线标记，写清误差度量和聚合方式；不要将前沿误当作时间变化曲线。 |
