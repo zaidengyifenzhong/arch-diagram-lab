@@ -10,11 +10,15 @@
 
 练习：Node 0 本地没有 B 时，标出步骤 3 查 home 目录与步骤 5 回送 B，分别回答“查到了什么”和“取回了什么”。文中的 remote hit 指 home 目录有条目，并不保证数据来自另一个缓存：共享态下若 home 没有缓存副本，可以向全局存储取数据。将图中画出的示例与正文说明的备用路径分开，不把目录条目当成缓存中的数据副本。
 
+<a id="hotrap-data-placement"></a>
+
 ## HotRAP（ATC 2025）：热度决定去向，RALT 不存值
 
 在 [F2（物理第 5 页）](https://www.usenix.org/system/files/atc25-qiu.pdf#page=5)同时追踪 K1、K2：步骤 4 提取，步骤 5 查 RALT 并更新热度，步骤 6 让热 K1 进入合并过程，而冷 K2 不进入。按图注用实线追数据、虚线追控制；“不进入这次合并”不能改写成“从底层删除 K2”。
 
 练习：到 [F3（物理第 6 页）](https://www.usenix.org/system/files/atc25-qiu.pdf#page=6)打开同一个 RALT，区分热键记录与值的实际存放位置，并按 ATC 版的 promotion buffer 术语追踪提升相关路径。RALT 记录热键，不是值的存放处；判断热度的结构与承载值的路径应分别标记。
+
+<a id="solfs-version-references"></a>
 
 ## SolFS（ATC 2025）：沿版本找改动，再看引用约束
 

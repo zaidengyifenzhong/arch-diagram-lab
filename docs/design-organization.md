@@ -294,3 +294,39 @@ F9 画出块重叠后，F10 用同名事务、对象和泳道保留最小逆序�
 </details>
 
 [返回硬件资源缩略图](design-browse.md#browse-structure) · [F4/F6目标与搜索流程](design-specialized.md#chiplet-gym-hardware-tool-boundary)
+
+
+<a id="dcra-hierarchical-torus-package"></a>
+## 90. DCRA：两级网络拓扑与封装物理布局怎样配对？
+
+**先看图：** F2的红/蓝线表示什么资源？F3的每个计算Die与F2中的Die尺寸相同吗？
+
+### F2 · 两级可配置NoC的Tile与Die横向连接示意
+
+[![DCRA F2：红色tile-NoC、蓝色die-NoC、边缘可重构端口，16 tile/维度与4 die/维度示例。](../gallery/assets/arxiv-2023-dcra-F2-f33c633332063c69.png)](../gallery/papers/arxiv-2023-dcra.md#f2)
+
+*样本外原图 · arXiv:2311.15443v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2023-dcra.md#f2) · [原文页](https://arxiv.org/pdf/2311.15443v1#page=5)*
+
+<details><summary>答案与可复用画法</summary>
+
+§III-A及图注：红色网络连接每个Tile，蓝色网络每Die跳一次，边缘蓝底端口可配置选择跨Die连接或回绕。Die边缘router radix-9，其余radix-5。Tile 0、63、7、56等顺序反映折叠Torus，不是执行时间顺序；线段长度也非测量延时。加载数据时两个NoC可为mesh配置以扩I/O；运行阶段可均成为Torus或保留die-NoC为mesh继续流式I/O。虚线与实线为图中可配置连接示意，具体配置需结合正文，不能认为所有可选边总同时有效。F2示例每维16 tiles、4 dies，跨封装扩展是作者设计能力，不是已测系统性能。
+
+**画法：** 用两种颜色明确物理网络层级，展示边缘可选连接而非只画环线；写清配置事件和可用拓扑，延迟/带宽另列参数。
+
+</details>
+
+### F3 · 封装级DCRA与HBM横向交错、I/O分布示意
+
+[![DCRA F3：128×128 Tile封装，16个32×32计算Die与HBM交错、绿色I/O及球栅区域。](../gallery/assets/arxiv-2023-dcra-F3-fa67f3eda675eec4.png)](../gallery/papers/arxiv-2023-dcra.md#f3)
+
+*样本外原图 · arXiv:2311.15443v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2023-dcra.md#f3) · [原文页](https://arxiv.org/pdf/2311.15443v1#page=5)*
+
+<details><summary>答案与可复用画法</summary>
+
+§III-C：黄色DCRA与粉色HBM按列交错，外围绿色I/O、球栅点在图边。示例128×128 tiles=4×4个32×32 tile die，不是F2每维16 tile的同一个配置。作者将DCRA↔其专属HBM互连放在被动interposer，DCRA↔DCRA连接走有机基板；内存控制器在DCRA die。图展示集成位置和数量如何改变计算、容量和对外带宽比例，不给出实际HBM容量、布线长度、总Gb/s或面积，不可把16个计算Die加上16个HBM计为32个等价计算Die。
+
+**画法：** 画顶视图时分清物理封装层级、计算Die、内存及I/O，标注每级数量与配置区别；物理邻接不代替数据路由或实测带宽。
+
+</details>
+
+[返回硬件资源缩略图](design-browse.md#browse-structure)

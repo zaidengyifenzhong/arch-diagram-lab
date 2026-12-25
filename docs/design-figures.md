@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **89 个案例、217 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **90 个案例、219 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -11,7 +11,7 @@
 | 问题入口 | 一张原图预览 |
 |---|---|
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2024-chiplet-gym-F4-642707cba2ef3d58.png" alt="Chiplet-Gym F4：四种AI芯粒与HBM布置，标出示例最远路径7、7、6、3 hops。" width="240">](design-browse.md#browse-hardware-tool) |
-| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2024-chiplet-gym-F2-9e2a8bc77d932c6a.png" alt="Chiplet-Gym F2：CPU、AI芯粒、HBM三种布置及CoWoS/EMIB、F2F/F2B连接局部。" width="240">](design-browse.md#browse-structure) |
+| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2023-dcra-F3-fa67f3eda675eec4.png" alt="DCRA F3：128×128 Tile封装，16个32×32计算Die与HBM交错、绿色I/O及球栅区域。" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2024-chiplet-gym-F5-a8f5004516dd2bfe.png" alt="Chiplet-Gym F5：矩阵按行列分块，蓝色输入、红色输出、灰色空闲与绿色部分和图例。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F5-b032139bb5248a09.png" alt="HBF-EventLab F5：P1 eligibility、FCFS/Fill-open、handoff 是否被接受。" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2025-sdr-rdma-F4-46694d5194abd244.png" alt="SDR-RDMA F4：recv/CTS、4个单包 Write-with-Immediate、后端 packet bitmap 与前端两位 chunk bitmap。" width="240">](design-browse-runtime.md#browse-state-cards) |
@@ -20,7 +20,7 @@
 ## 完整案例分册
 
 - [系统边界、协议与资源表示](design-systems.md)：65 张完整原图卡。
-- [硬件组织、接口与工作划分](design-organization.md)：22 张完整原图卡。
+- [硬件组织、接口与工作划分](design-organization.md)：24 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
 
@@ -403,6 +403,9 @@
 
 <a id="chiplet-gym-package-mapping"></a>
 [chiplet-gym-package-mapping](design-organization.md#chiplet-gym-package-mapping)
+
+<a id="dcra-hierarchical-torus-package"></a>
+[dcra-hierarchical-torus-package](design-organization.md#dcra-hierarchical-torus-package)
 
 <a id="fault-channels"></a>
 [fault-channels](design-execution.md#fault-channels)

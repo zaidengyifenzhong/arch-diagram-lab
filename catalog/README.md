@@ -261,7 +261,7 @@ F9 是非优化例子：模拟阵列按输入位片产生部分积，数字阵�
 ## HotRAP: Hot Record Retention and Promotion for LSM-trees with Tiered Storage
 研究对象：文件、存储与缓存软件 / HotRAP分层存储LSM键值引擎
 
-[原文来源](https://www.usenix.org/system/files/atc25-qiu.pdf)
+[原文来源](https://www.usenix.org/system/files/atc25-qiu.pdf) · [图号导读](../docs/reading-storage-figures.md#hotrap-data-placement)
 来源链接用于定位；不据此声称与出版社版本字节、图号或排版一致。
 
 <a id="reading-guide-atc2025-leocraft"></a>
@@ -297,7 +297,7 @@ F9 是非优化例子：模拟阵列按输入位片产生部分积，数字阵�
 ## SolFS: An Operation-Log Versioning File System for Hash-free Efficient Mobile Cloud Backup
 研究对象：文件、存储与缓存软件 / SolFS操作日志版本化文件系统
 
-[原文来源](https://www.usenix.org/system/files/atc25-pan.pdf)
+[原文来源](https://www.usenix.org/system/files/atc25-pan.pdf) · [图号导读](../docs/reading-storage-figures.md#solfs-version-references)
 来源链接用于定位；不据此声称与出版社版本字节、图号或排版一致。
 
 <a id="reading-guide-atc2025-voltrix"></a>

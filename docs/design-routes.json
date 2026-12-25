@@ -123,6 +123,7 @@
   "crest-order-detection": "docs/design-organization.md#crest-order-detection",
   "从草稿到可审阅的图组": "docs/design-organization.md#从草稿到可审阅的图组",
   "chiplet-gym-package-mapping": "docs/design-organization.md#chiplet-gym-package-mapping",
+  "dcra-hierarchical-torus-package": "docs/design-organization.md#dcra-hierarchical-torus-package",
   "fault-channels": "docs/design-execution.md#fault-channels",
   "16-跨层往返功能完成与目标计时分开表达": "docs/design-execution.md#16-跨层往返功能完成与目标计时分开表达",
   "virtuoso-trace-adapter": "docs/design-execution.md#virtuoso-trace-adapter",

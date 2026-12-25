@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 89 个案例、217 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 90 个案例、219 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -49,6 +49,8 @@
 
 | 原图 | 原图 |
 |---|---|
+| **封装级DCRA与HBM横向交错、I/O分布示意**<br>[<img src="../gallery/assets/arxiv-2023-dcra-F3-fa67f3eda675eec4.png" alt="DCRA F3：128×128 Tile封装，16个32×32计算Die与HBM交错、绿色I/O及球栅区域。" width="240">](../gallery/papers/arxiv-2023-dcra.md#f3)<br>[F3 · p5 · 署名与许可](../gallery/papers/arxiv-2023-dcra.md#f3) · [读法](design-organization.md#dcra-hierarchical-torus-package) | 画顶视图时分清物理封装层级、计算Die、内存及I/O，标注每级数量与配置区别；物理邻接不代替数据路由或实测带宽。 |
+| **两级可配置NoC的Tile与Die横向连接示意**<br>[<img src="../gallery/assets/arxiv-2023-dcra-F2-f33c633332063c69.png" alt="DCRA F2：红色tile-NoC、蓝色die-NoC、边缘可重构端口，16 tile/维度与4 die/维度示例。" width="240">](../gallery/papers/arxiv-2023-dcra.md#f2)<br>[F2 · p5 · 署名与许可](../gallery/papers/arxiv-2023-dcra.md#f2) · [读法](design-organization.md#dcra-hierarchical-torus-package) | 用两种颜色明确物理网络层级，展示边缘可选连接而非只画环线；写清配置事件和可用拓扑，延迟/带宽另列参数。 |
 | **2.5D与5.5D封装及堆叠连接的分层示意**<br>[<img src="../gallery/assets/arxiv-2024-chiplet-gym-F2-9e2a8bc77d932c6a.png" alt="Chiplet-Gym F2：CPU、AI芯粒、HBM三种布置及CoWoS/EMIB、F2F/F2B连接局部。" width="240">](../gallery/papers/arxiv-2024-chiplet-gym.md#f2)<br>[F2 · p3 · 署名与许可](../gallery/papers/arxiv-2024-chiplet-gym.md#f2) · [读法](design-organization.md#chiplet-gym-package-mapping) | 先画系统边界与模块相对位置，再局部展开连接工艺；用不同线样区分局部展开与真实互连，图注清楚写哪些模块进入模型。 |
 | **主动与被动中介层的路由器位置对比**<br>[<img src="../gallery/assets/arxiv-2023-hi-carbon-F4-99a220567a5ee2ea.png" alt="HI carbon F4：active interposer 路由在中介层，passive interposer 路由在芯粒内。" width="240">](../gallery/papers/arxiv-2023-hi-carbon.md#f4)<br>[F4 · p5 · 署名与许可](../gallery/papers/arxiv-2023-hi-carbon.md#f4) · [读法](design-specialized.md#hi-carbon-package-boundary) | 结构只改变关键模块位置时，可并排保留 Core/NIC 与芯粒边界，突出 router 从芯粒内移到底层的差异；将工艺、面积、良率与成本作为另图或表的证据。 |
 | **四类芯粒封装结构的横截面对照**<br>[<img src="../gallery/assets/arxiv-2023-hi-carbon-F2-7b0d959b8f4e85d6.png" alt="HI carbon F2：RDL Fan-out、局部 silicon bridge、2.5D interposer 与堆叠3D结构。" width="240">](../gallery/papers/arxiv-2023-hi-carbon.md#f2)<br>[F2 · p2 · 署名与许可](../gallery/papers/arxiv-2023-hi-carbon.md#f2) · [读法](design-specialized.md#hi-carbon-package-boundary) | 并排横截面应统一构件配色与标签，并画出封装层和板级边界；只表示相对位置、连接方式，不用示意图大小推断面积或成本。 |
