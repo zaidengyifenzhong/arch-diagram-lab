@@ -534,7 +534,7 @@ arXiv v1 标注的是非独占分发许可，不据此转载论文图。本条�
 [原文来源](https://arxiv.org/pdf/2606.03046v1)
 收录F4/F6/F7三张原图和F2 Step1–3、F3(a–c)两个机制子区域（非整图）；排除运行时间与面积结果。原混合整图仍暂缓。子区域由留存PNG恢复，原PDF摘要仅继承历史记录，本次未重新读取或渲染原PDF。
 
-[查看5个已收录图示条目](../gallery/papers/dac-2026-zkflex.md)
+[查看5个已收录图示条目](../gallery/papers/dac-2026-zkflex.md) · [F8 多指标求值、消融与规模扫描](../docs/experimental-cost-continued.md#zkflex-f8)（同版独立实验轨，现已重新取得并核对源PDF摘要；F1–F3的混合内容不按纯机制整图纳入）。
 
 ## Concord: Rethinking Distributed Coherence for Software Caches in Serverless Environments
 研究对象：文件、存储与缓存软件 / Concord分布式软件缓存

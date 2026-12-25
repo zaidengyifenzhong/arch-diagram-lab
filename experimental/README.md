@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 59 篇、304 张实验原图：其中固定样本论文 18 篇／104 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十九份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 60 篇、305 张实验原图：其中固定样本论文 19 篇／105 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -3964,3 +3964,16 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F4图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F4以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="zkflex-f8"></a>
+## ZKFlex F8：ZK-Flex：一张组合图怎样区分绝对时间、倍数、消融和面积？
+
+[原文物理 p6](https://arxiv.org/pdf/2606.03046v1#page=6) · [读图与统计边界](../docs/experimental-cost-continued.md#zkflex-f8)
+
+![ZK-Flex F8，四个面板展示两种带宽下的NTT时间、相对性能、逐级消融及核心数与带宽扫描。](assets/dac-2026-zkflex-F8.png)
+
+署名：Adiwena Putra、Cuong Manh Duong、Anh Quang Pham、Joo-Young Kim。*ZK-Flex: A Flexible and Scalable Framework for Accelerating Zero-Knowledge Proofs*。[arXiv DOI 10.48550/arXiv.2606.03046](https://doi.org/10.48550/arXiv.2606.03046)。固定样本论文的独立实验轨；7页 [arXiv:2606.03046v1](https://arxiv.org/abs/2606.03046v1) PDF，不混用正式会议版图号及许可。源文件 1,566,157 字节，SHA-256 `c8c75bb1d6f47744c9b699dbc7cb5e75b39f04197238849fb32b57b82da6397e`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

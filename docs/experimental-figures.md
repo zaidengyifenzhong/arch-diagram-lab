@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **304 张实验原图（59 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **305 张实验原图（60 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -12,7 +12,7 @@
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/dac-2025-mage-F4.png" alt="采样前后逐题散点与边际分布，以及不同调试回合的分数分布和均值" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/isca-2026-dicephy-F20.png" alt="同五组缓存组织及模拟器模型的归一化执行时间" width="240">](experimental-browse.md#browse-sensitivity) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/isca-2026-dicephy-F8.png" alt="两种信号质量下符号电压分布、计数和颜色刻度" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/isca-2026-chime-F16.png" alt="CHIME F16：左六种预填充/解码批量组合的PCIe开销百分比；右四种配置的能耗堆叠，FC、Attn、BG、Other。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
+| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/dac-2026-zkflex-F8.png" alt="ZK-Flex F8，四个面板展示两种带宽下的NTT时间、相对性能、逐级消融及核心数与带宽扫描。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -26,7 +26,7 @@
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：58 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：9 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：10 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：23 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -1227,6 +1227,9 @@
 
 <a id="chime-f16"></a>
 [chime-f16](experimental-cost-continued.md#chime-f16)
+
+<a id="zkflex-f8"></a>
+[zkflex-f8](experimental-cost-continued.md#zkflex-f8)
 
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)

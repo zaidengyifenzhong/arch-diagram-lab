@@ -5777,6 +5777,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§III-B 公式(2)令 s(r)=1−m(r)/tc(r)，其中 m 为 mismatch 数、tc 为测试检查数；面板(a)按题号对照无采样与最佳候选得分；同题可有多个点，不能凭横向位置假定点与点一一配对，右边是各组得分边际百分比分布。面板(b)是各回合的分布及均值标注，调试前已修复题不纳入；更新规则式(4)保留新旧中分数更好者，意味着同一候选轨迹的非下降具有算法选择条件。均值0.890不是89%题目全对，更不能认作形式验证、生产 RTL 正确性保证或全部题库的 Pass@1。图形也不说明墙钟成本或测试集覆盖。"
+    },
+    {
+      "id": "dac-2026-zkflex-f8",
+      "source_id": "dac-2026-zkflex",
+      "figure": "F8",
+      "physical_page": 6,
+      "asset": "assets/dac-2026-zkflex-F8.png",
+      "sha256": "4a2933489925c94909110767ff5442495a8d18048f5bafc0fd097f1bbe032f33",
+      "width": 2898,
+      "height": 1005,
+      "crop_box_pdf_points": [
+        65,
+        204,
+        548,
+        371.5
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图上：(a)按460/3680 GB/s分面，横向NTT规模包含不同合数，纵轴为ms（对数刻度）；(b)横轴明确为log₂规模，纵轴相对LegoZK的speedup，上下两图分别为NTT与MSM，不是绝对耗时；(c)以Basic归一化，§4.3说明第二次优化是在POLY优化之上增加EC优化，因此浅色不是独立EC优化的消融，平均1.4×与后续1.7×也不能当作相加的加速比；(d)每种网络规模有四种HBM带宽，柱内分解POLY/MSM时间（左轴s），橙线为面积（右轴mm²），不可按两条曲线的交点推论等值。§4.1–4.2说明28nm综合估算面积、周期级硬件模拟结合Ramulator估算运行时间，默认1GHz、460GB/s；(d)并非真实流片的规模实验。Table 2的proofs/s/mm²是另一个派生指标，不等同于橙线面积。"
     }
   ],
   "sources": {
@@ -6972,6 +6991,24 @@
       "sha256": "2761814d5d60a34d1ca39410bb3190bd95017d3d0156ab842f353be8c13debcb",
       "license_evidence": "Exact arXiv v1 CC BY 4.0 previously verified; exact source PDF hash matches gallery/licenses.json; F2/F4 caption, contents and §§III-B, IV-A/C checked for third-party figure credits, none found.",
       "modifications": "F2/F4 whole figures cropped at 432 dpi, retaining all panels, legends, axes and annotations.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "dac-2026-zkflex": {
+      "title": "ZK-Flex: A Flexible and Scalable Framework for Accelerating Zero-Knowledge Proofs",
+      "authors": [
+        "Adiwena Putra",
+        "Cuong Manh Duong",
+        "Anh Quang Pham",
+        "Joo-Young Kim"
+      ],
+      "version": "arXiv v1, 2 June 2026, 7 pages; DAC 2026 author manuscript",
+      "doi": "10.48550/arXiv.2606.03046",
+      "url": "https://arxiv.org/pdf/2606.03046v1",
+      "bytes": 1566157,
+      "sha256": "c8c75bb1d6f47744c9b699dbc7cb5e75b39f04197238849fb32b57b82da6397e",
+      "license_evidence": "Exact version CC BY 4.0 evidenced by https://arxiv.org/abs/2606.03046v1 and existing nonexperimental license record; retrieved PDF SHA-256 matches the existing F4/F6/F7 source. F8 caption and §4.1–4.3 inspected, no separately credited component visible.",
+      "modifications": "Whole F8 cropped at 432 dpi; all four panels retained, caption excluded.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

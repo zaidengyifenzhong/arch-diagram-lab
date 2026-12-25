@@ -172,3 +172,22 @@
 **数据 → 画法：** 不同量纲或统计范围并列时加面板标题并明确基准；构成量需用同一绝对或归一化总量的堆叠柱，并且对照正文和图中的基线后才做定量推断。 对读 [F6/F7：目标分工和流水](design-specialized.md#chime-placement-pipeline) 与同版 [F12/F13](experimental-sensitivity-continued.md#chime-f12)。
 
 </details>
+
+<a id="zkflex-f8"></a>
+## 原图卡：ZK-Flex：一张组合图怎样区分绝对时间、倍数、消融和面积？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ZK-Flex F8，四个面板展示两种带宽下的NTT时间、相对性能、逐级消融及核心数与带宽扫描。](../experimental/assets/dac-2026-zkflex-F8.png)](../experimental/assets/dac-2026-zkflex-F8.png)
+
+**F8，物理 p6，arXiv:2606.03046v1，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#zkflex-f8) · [原文](https://arxiv.org/pdf/2606.03046v1#page=6)。
+
+**先看图：** (a)与(b)的横纵轴分别是什么？(c)浅色柱是否是仅启用EC优化？(d)橙色折线是否也以秒为单位？
+
+<details><summary>核对答案与选图建议</summary>
+
+图上：(a)按460/3680 GB/s分面，横向NTT规模包含不同合数，纵轴为ms（对数刻度）；(b)横轴明确为log₂规模，纵轴相对LegoZK的speedup，上下两图分别为NTT与MSM，不是绝对耗时；(c)以Basic归一化，§4.3说明第二次优化是在POLY优化之上增加EC优化，因此浅色不是独立EC优化的消融，平均1.4×与后续1.7×也不能当作相加的加速比；(d)每种网络规模有四种HBM带宽，柱内分解POLY/MSM时间（左轴s），橙线为面积（右轴mm²），不可按两条曲线的交点推论等值。§4.1–4.2说明28nm综合估算面积、周期级硬件模拟结合Ramulator估算运行时间，默认1GHz、460GB/s；(d)并非真实流片的规模实验。Table 2的proofs/s/mm²是另一个派生指标，不等同于橙线面积。
+
+**数据 → 画法：** 多问题复合图采用独立面板，让绝对时延、共同基线倍数、消融状态与资源代价各自保留量纲；双纵轴只在两单位清晰标识时使用。 对读 [F4的CPU软件、阵列和TCore分层架构](design-specialized.md#zkflex-software-array-core)。
+
+</details>
