@@ -267,3 +267,22 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 按后端、负载及batch分层，每组固定基线后画堆叠；分量高度同口径，但跨组不比较绝对量；显示标签说明分母。 与[DCC的调度候选与预测反馈](design-execution.md#dcc-draft-trace)以及[F11系统推理时间](experimental-components-continued.md#dcc-f11)对读。
 
 </details>
+
+<a id="sage-f18"></a>
+## 原图卡：离线预处理的归一化耗时分解
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SAGe F18：五组输入、三种配置，0–1归一化离线压缩时间堆叠及两个阶段图例。](../experimental/assets/hpca-2026-sage-F18.png)](../experimental/assets/hpca-2026-sage-F18.png)
+
+**F18，物理 p14，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f18) · [原文](https://arxiv.org/pdf/2504.03732v4#page=14)。
+
+**先看图：** 为什么这里时间更长的方案未必让F13的在线端到端性能更差？柱高1是不是自动意味着耗时相同？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.6强调压缩是主机CPU上的离线、通常一次性的操作，不属于分析在线关键路径。图用两个阶段的堆叠柱展示时间，纵轴归一化到1附近，但图注和§8.6没有独立定义各组的具体归一化分母，不能跨输入按柱高推导绝对秒数。也不能把F18离线耗时和F13速度比直接相加。
+
+**数据 → 画法：** 离线/在线成本应分别作图；阶段堆叠注明每组的时间归一化基准，保留总时长或绝对时间表，便于评估一次性成本如何摊销。 对读 [F12：部署边界](design-specialized.md#sage-integration-boundaries) 与 [F13：端到端性能](experimental-sensitivity-continued.md#sage-f13)。
+
+</details>

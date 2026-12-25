@@ -11,6 +11,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **离线预处理的归一化耗时分解**<br>[<img src="../experimental/assets/hpca-2026-sage-F18.png" alt="SAGe F18：五组输入、三种配置，0–1归一化离线压缩时间堆叠及两个阶段图例。" width="260">](../experimental/assets/hpca-2026-sage-F18.png)<br>[读法](experimental-components-continued.md#sage-f18) · [署名](../experimental/README.md#sage-f18) | 离线/在线成本应分别作图；阶段堆叠注明每组的时间归一化基准，保留总时长或绝对时间表，便于评估一次性成本如何摊销。 |
 | **两类PIM后端的计算与重排耗时对照**<br>[<img src="../experimental/assets/isca-2026-dcc-F13.png" alt="DCC F13：HBM-PIM与AttAcc的不同kernel、B=1/4，归一化计算和重排堆叠时间。" width="260">](../experimental/assets/isca-2026-dcc-F13.png)<br>[读法](experimental-components-continued.md#dcc-f13) · [署名](../experimental/README.md#dcc-f13) | 按后端、负载及batch分层，每组固定基线后画堆叠；分量高度同口径，但跨组不比较绝对量；显示标签说明分母。 |
 | **扩大多GPU系统与数值精度后的时间组成**<br>[<img src="../experimental/assets/isca-2026-dcc-F12.png" alt="DCC F12：MT-NLG-310B，FP16/FP8，batch 16/32/64，含Communication阶段。" width="260">](../experimental/assets/isca-2026-dcc-F12.png)<br>[读法](experimental-components-continued.md#dcc-f12) · [署名](../experimental/README.md#dcc-f12) | 不同规模、精度或系统组应使用清楚标注的独立基线；新增阶段用明确新图例，不仅用新颜色；若关心绝对跨精度时间，另提供秒数或共同参照。 |
 | **端到端推理的阶段分解：编译与卸载范围同时改变**<br>[<img src="../experimental/assets/isca-2026-dcc-F11.png" alt="DCC F11：GPT3-13B、LLaMA2-33B按batch及输入/输出长度分面，GPU、AttAccBase/Full与DCC变体五种归一化堆叠。" width="260">](../experimental/assets/isca-2026-dcc-F11.png)<br>[读法](experimental-components-continued.md#dcc-f11) · [署名](../experimental/README.md#dcc-f11) | 端到端机制变化可用按阶段堆叠的绝对或共同基线时间，各方案在同一组共享分母；方案名称应写出卸载范围，别混淆局部增益和系统级变化。 |
@@ -81,6 +82,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **端到端能耗降低倍数：用对数轴容纳基线两侧**<br>[<img src="../experimental/assets/hpca-2026-sage-F16.png" alt="SAGe F16：五个输入与GMean，四种配置，0.1、1、10、100对数能耗降低倍数，以1为水平参考。" width="260">](../experimental/assets/hpca-2026-sage-F16.png)<br>[读法](experimental-cost-continued.md#sage-f16) · [署名](../experimental/README.md#sage-f16) | 对数坐标以1×为视觉中线可同时展示相对基准更优与更差的结果；注明比值方向、分母及模型/测量来源。如需绝对功耗比较另给W与时间。 |
 | **能量分解与模拟器能耗模型**<br>[<img src="../experimental/assets/isca-2026-dcc-F14.png" alt="DCC F14：GPT3-13B和LLaMA2-33B，GPU、AttAccFull、AttAccFull+DCC的归一化能耗与阶段。" width="260">](../experimental/assets/isca-2026-dcc-F14.png)<br>[读法](experimental-cost-continued.md#dcc-f14) · [署名](../experimental/README.md#dcc-f14) | 时间与能量两幅分图可复用阶段颜色及分组，但标题、单位和比较基线必须分开；模型估算明确标注建模条件，若需功率或绝对Joule另给数据。 |
 | **不同线程预算下的可比时间与资源节省**<br>[<img src="../experimental/assets/ipdps2026-vla-quantum-F15.png" alt="VLA Quantum F15：Grace 72线程标量 vs 32线程SVE；A64FX 48线程标量 vs 16线程SVE，对数秒轴及带符号百分比。" width="260">](../experimental/assets/ipdps2026-vla-quantum-F15.png)<br>[读法](experimental-cost-continued.md#vla-quantum-f15) · [署名](../experimental/README.md#vla-quantum-f15) | 比较达到相近效果所需的资源，应同时写清每个方案资源预算、实际时间及归一化分母；对数柱高度不表示线性差值，能耗主张要有独立测量。 |
 | **自动向量化是否真的改善执行时间？**<br>[<img src="../experimental/assets/ipdps2026-vla-quantum-F2.png" alt="VLA Quantum F2：Grace GCC14、Grace Clang19、A64FX GCC12的五种量子线路，两组运行时间柱。" width="260">](../experimental/assets/ipdps2026-vla-quantum-F2.png)<br>[读法](experimental-cost-continued.md#vla-quantum-f2) · [署名](../experimental/README.md#vla-quantum-f2) | 组内按同一负载画绝对秒数的成对柱，面板标题写处理器与编译器，别把编译配置数等同硬件数。若要突出接近1的比值，可单列归一化图而不是改变绝对时间比例。 |

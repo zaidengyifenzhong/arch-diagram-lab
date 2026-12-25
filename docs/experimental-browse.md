@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **252 张实验原图（51 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **255 张实验原图（51 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -99,6 +99,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **同一输入下扩大资源数量：多层横轴与对数速度比**<br>[<img src="../experimental/assets/hpca-2026-sage-F15.png" alt="SAGe F15：RS1–RS5各含1、2、4个SSD，两种配置的对数速度比柱，分层横轴。" width="260">](../experimental/assets/hpca-2026-sage-F15.png)<br>[读法](experimental-sensitivity-continued.md#sage-f15) · [署名](../experimental/README.md#sage-f15) | 资源扩展实验可用按输入分组的多层横轴和共享图例；若跨组求扩展效率，请同时提供共同参照或绝对吞吐量、固定工作量和资源数。 |
 | **局部阶段吞吐量：对数轴及不同归一化参照**<br>[<img src="../experimental/assets/hpca-2026-sage-F14.png" alt="SAGe F14：仅数据准备阶段，RS1至RS5、GMean，三种配置，对数speedup轴1、10、100。" width="260">](../experimental/assets/hpca-2026-sage-F14.png)<br>[读法](experimental-sensitivity-continued.md#sage-f14) · [署名](../experimental/README.md#sage-f14) | 指标跨度大且关注倍数时，可采用对数坐标并明确1×含义；把阶段吞吐量和全系统指标并列时，标题注明范围、分母和坐标变换，若需计算阶段占比另给绝对时长。 |
 | **按接口类型分面展示端到端归一化性能**<br>[<img src="../experimental/assets/hpca-2026-sage-F13.png" alt="SAGe F13：PCIe SSD、SATA SSD两个面板，五种输入与几何平均，八种配置速度比、1×虚线、超轴值。" width="260">](../experimental/assets/hpca-2026-sage-F13.png)<br>[读法](experimental-sensitivity-continued.md#sage-f13) · [署名](../experimental/README.md#sage-f13) | 采用共享图例的并排分组柱，同时注明各面板归一化分母、轴范围及基线指示线；若要比较绝对设备速度，另提供共同单位的数值。不要让理想方案与实际方案使用无法区分的标签。 |
 | **动机实验：理想基线与五种输入负载的吞吐量对照**<br>[<img src="../experimental/assets/hpca-2026-sage-F4.png" alt="SAGe F4：RS1至RS5、GMean，pigz、(N)Spr和Ideal三组归一化吞吐量柱，RS3超轴标注28.5。" width="260">](../experimental/assets/hpca-2026-sage-F4.png)<br>[读法](experimental-sensitivity-continued.md#sage-f4) · [署名](../experimental/README.md#sage-f4) | 动机实验可用同一基线的分组柱加反事实理想上界；异常大值若截断，必须有清楚数字和方向，另用明显分隔的几何平均列；图注交代理想量的定义与测量/模型来源。 |

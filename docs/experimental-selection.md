@@ -247,6 +247,9 @@
 | 动机实验：理想基线与五种输入负载的吞吐量对照 | 动机实验可用同一基线的分组柱加反事实理想上界；异常大值若截断，必须有清楚数字和方向，另用明显分隔的几何平均列；图注交代理想量的定义与测量/模型来源。 | [SAGe F4](experimental-sensitivity-continued.md#sage-f4) |
 | 按接口类型分面展示端到端归一化性能 | 采用共享图例的并排分组柱，同时注明各面板归一化分母、轴范围及基线指示线；若要比较绝对设备速度，另提供共同单位的数值。不要让理想方案与实际方案使用无法区分的标签。 | [SAGe F13](experimental-sensitivity-continued.md#sage-f13) |
 | 局部阶段吞吐量：对数轴及不同归一化参照 | 指标跨度大且关注倍数时，可采用对数坐标并明确1×含义；把阶段吞吐量和全系统指标并列时，标题注明范围、分母和坐标变换，若需计算阶段占比另给绝对时长。 | [SAGe F14](experimental-sensitivity-continued.md#sage-f14) |
+| 同一输入下扩大资源数量：多层横轴与对数速度比 | 资源扩展实验可用按输入分组的多层横轴和共享图例；若跨组求扩展效率，请同时提供共同参照或绝对吞吐量、固定工作量和资源数。 | [SAGe F15](experimental-sensitivity-continued.md#sage-f15) |
+| 端到端能耗降低倍数：用对数轴容纳基线两侧 | 对数坐标以1×为视觉中线可同时展示相对基准更优与更差的结果；注明比值方向、分母及模型/测量来源。如需绝对功耗比较另给W与时间。 | [SAGe F16](experimental-cost-continued.md#sage-f16) |
+| 离线预处理的归一化耗时分解 | 离线/在线成本应分别作图；阶段堆叠注明每组的时间归一化基准，保留总时长或绝对时间表，便于评估一次性成本如何摊销。 | [SAGe F18](experimental-components-continued.md#sage-f18) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

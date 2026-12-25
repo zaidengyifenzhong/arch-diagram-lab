@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 51 篇、252 张实验原图：其中固定样本论文 10 篇／54 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 51 篇、255 张实验原图：其中固定样本论文 10 篇／57 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -3288,3 +3288,42 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F14图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F14以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="sage-f15"></a>
+## SAGe F15：同一输入下扩大资源数量：多层横轴与对数速度比
+
+[原文物理 p13](https://arxiv.org/pdf/2504.03732v4#page=13) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#sage-f15)
+
+![SAGe F15：RS1–RS5各含1、2、4个SSD，两种配置的对数速度比柱，分层横轴。](assets/hpca-2026-sage-F15.png)
+
+署名：Nika Mansouri Ghiasi、Talu Güloglu、Harun Mustafa、Can Firtina、Konstantina Koliogeorgi、Konstantinos Kanellopoulos、Haiyu Mao、Rakesh Nadig、Mohammad Sadrosadati、Jisung Park、Onur Mutlu。*SAGe: A Lightweight Algorithm-Architecture Co-Design for Mitigating the Data Preparation Bottleneck in Large-Scale Genome Sequence Analysis*。[arXiv DOI 10.48550/arXiv.2504.03732](https://doi.org/10.48550/arXiv.2504.03732)。固定样本论文独立实验轨；23页 [arXiv:2504.03732v4](https://arxiv.org/abs/2504.03732v4) PDF，不混用正式会议版图号及许可。源文件 1,734,236 字节，SHA-256 `71b9b59e2070275db83ad5b028b2cf35c8593547e3fa5a861b24184cd76cfac9`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F15图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F15以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="sage-f16"></a>
+## SAGe F16：端到端能耗降低倍数：用对数轴容纳基线两侧
+
+[原文物理 p13](https://arxiv.org/pdf/2504.03732v4#page=13) · [读图与统计边界](../docs/experimental-cost-continued.md#sage-f16)
+
+![SAGe F16：五个输入与GMean，四种配置，0.1、1、10、100对数能耗降低倍数，以1为水平参考。](assets/hpca-2026-sage-F16.png)
+
+署名：Nika Mansouri Ghiasi、Talu Güloglu、Harun Mustafa、Can Firtina、Konstantina Koliogeorgi、Konstantinos Kanellopoulos、Haiyu Mao、Rakesh Nadig、Mohammad Sadrosadati、Jisung Park、Onur Mutlu。*SAGe: A Lightweight Algorithm-Architecture Co-Design for Mitigating the Data Preparation Bottleneck in Large-Scale Genome Sequence Analysis*。[arXiv DOI 10.48550/arXiv.2504.03732](https://doi.org/10.48550/arXiv.2504.03732)。固定样本论文独立实验轨；23页 [arXiv:2504.03732v4](https://arxiv.org/abs/2504.03732v4) PDF，不混用正式会议版图号及许可。源文件 1,734,236 字节，SHA-256 `71b9b59e2070275db83ad5b028b2cf35c8593547e3fa5a861b24184cd76cfac9`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F16图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F16以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="sage-f18"></a>
+## SAGe F18：离线预处理的归一化耗时分解
+
+[原文物理 p14](https://arxiv.org/pdf/2504.03732v4#page=14) · [读图与统计边界](../docs/experimental-components-continued.md#sage-f18)
+
+![SAGe F18：五组输入、三种配置，0–1归一化离线压缩时间堆叠及两个阶段图例。](assets/hpca-2026-sage-F18.png)
+
+署名：Nika Mansouri Ghiasi、Talu Güloglu、Harun Mustafa、Can Firtina、Konstantina Koliogeorgi、Konstantinos Kanellopoulos、Haiyu Mao、Rakesh Nadig、Mohammad Sadrosadati、Jisung Park、Onur Mutlu。*SAGe: A Lightweight Algorithm-Architecture Co-Design for Mitigating the Data Preparation Bottleneck in Large-Scale Genome Sequence Analysis*。[arXiv DOI 10.48550/arXiv.2504.03732](https://doi.org/10.48550/arXiv.2504.03732)。固定样本论文独立实验轨；23页 [arXiv:2504.03732v4](https://arxiv.org/abs/2504.03732v4) PDF，不混用正式会议版图号及许可。源文件 1,734,236 字节，SHA-256 `71b9b59e2070275db83ad5b028b2cf35c8593547e3fa5a861b24184cd76cfac9`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F18图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F18以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

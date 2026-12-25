@@ -134,3 +134,22 @@
 **数据 → 画法：** 时间与能量两幅分图可复用阶段颜色及分组，但标题、单位和比较基线必须分开；模型估算明确标注建模条件，若需功率或绝对Joule另给数据。 与[DCC的调度候选与预测反馈](design-execution.md#dcc-draft-trace)以及[F11系统推理时间](experimental-components-continued.md#dcc-f11)对读。
 
 </details>
+
+<a id="sage-f16"></a>
+## 原图卡：端到端能耗降低倍数：用对数轴容纳基线两侧
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SAGe F16：五个输入与GMean，四种配置，0.1、1、10、100对数能耗降低倍数，以1为水平参考。](../experimental/assets/hpca-2026-sage-F16.png)](../experimental/assets/hpca-2026-sage-F16.png)
+
+**F16，物理 p13，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f16) · [原文](https://arxiv.org/pdf/2504.03732v4#page=13)。
+
+**先看图：** 蓝色柱向下是负能耗还是比参照耗能更多？能否从这里得到实际功率？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.3明确定义归一化到(N)SprAC，数值越高表示能耗越低；图中低于1的柱为正的降低倍数（能耗比参照更高），不是负能耗。§7的能耗由不同组件的综合/模型功耗、测量或已有设备数据和执行时间结合得到，而不是整机电表读数。图中没有绝对焦耳数或功率，不能由单个相对数字推出二者。纵轴拼写Energy Reductuion为原图所示，未更改。
+
+**数据 → 画法：** 对数坐标以1×为视觉中线可同时展示相对基准更优与更差的结果；注明比值方向、分母及模型/测量来源。如需绝对功耗比较另给W与时间。 对读 [F12：部署边界](design-specialized.md#sage-integration-boundaries) 与 [F13：端到端性能](experimental-sensitivity-continued.md#sage-f13)。
+
+</details>

@@ -4789,6 +4789,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§8.1明确这里仅数据准备吞吐量，在PCIe SSD系统中以pigz为基线；F13是端到端速度比，以(N)Spr为基线，统计范围与分母均不同。F14以1、10、100为对数刻度，等距离表示等倍数而非相同增量，图没有给出可直接相减的绝对时间。正文对不同基准分别报告91.3×、29.5×、22.3×，不应全部指向pigz。"
+    },
+    {
+      "id": "hpca-2026-sage-f15",
+      "source_id": "hpca-2026-sage",
+      "figure": "F15",
+      "physical_page": 13,
+      "asset": "assets/hpca-2026-sage-F15.png",
+      "sha256": "fbe8f1d805397d1771fd61da921cb4e6f08aec180c8d810c9a74c93bbb888685",
+      "width": 1338,
+      "height": 336,
+      "crop_box_pdf_points": [
+        61,
+        54,
+        284,
+        110
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "横轴第一层#SSDs是设备数（1/2/4），第二层Read Set是输入组；纵轴1、10、100才是速度比。§8.1说明比较对象为(N)Spr、PCIe SSD，不逐个柱明示参照设备数是否随横轴同步变化，因此不能直接把两列的速度比之比当成严格的强扩展效率。可见RS4两种配置在各设备数组间变化有限，扩容不等于线性加速。"
+    },
+    {
+      "id": "hpca-2026-sage-f16",
+      "source_id": "hpca-2026-sage",
+      "figure": "F16",
+      "physical_page": 13,
+      "asset": "assets/hpca-2026-sage-F16.png",
+      "sha256": "6709bc0ab37e035e4f24a1b12e5bc3dbfd48a888feae6c9e0ddf12b595b2ee66",
+      "width": 1506,
+      "height": 288,
+      "crop_box_pdf_points": [
+        48,
+        408,
+        299,
+        456
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.3明确定义归一化到(N)SprAC，数值越高表示能耗越低；图中低于1的柱为正的降低倍数（能耗比参照更高），不是负能耗。§7的能耗由不同组件的综合/模型功耗、测量或已有设备数据和执行时间结合得到，而不是整机电表读数。图中没有绝对焦耳数或功率，不能由单个相对数字推出二者。纵轴拼写Energy Reductuion为原图所示，未更改。"
+    },
+    {
+      "id": "hpca-2026-sage-f18",
+      "source_id": "hpca-2026-sage",
+      "figure": "F18",
+      "physical_page": 14,
+      "asset": "assets/hpca-2026-sage-F18.png",
+      "sha256": "3ad25a1bfabfe99c07d05509dd59624095a274ac17ea783674139ed05656f1f6",
+      "width": 1338,
+      "height": 354,
+      "crop_box_pdf_points": [
+        59,
+        509,
+        282,
+        568
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.6强调压缩是主机CPU上的离线、通常一次性的操作，不属于分析在线关键路径。图用两个阶段的堆叠柱展示时间，纵轴归一化到1附近，但图注和§8.6没有独立定义各组的具体归一化分母，不能跨输入按柱高推导绝对秒数。也不能把F18离线耗时和F13速度比直接相加。"
     }
   ],
   "sources": {
@@ -5823,8 +5880,8 @@
       "url": "https://arxiv.org/pdf/2504.03732v4",
       "bytes": 1734236,
       "sha256": "71b9b59e2070275db83ad5b028b2cf35c8593547e3fa5a861b24184cd76cfac9",
-      "license_evidence": "Exact v4 CC BY 4.0 at https://arxiv.org/abs/2504.03732v4, matching the earlier F8 source PDF hash and licence record. F4/F13/F14 captions, artwork and §§3.1,7,8.1 inspected; no separate third-party attribution on these charts.",
-      "modifications": "Complete F4/F13/F14, physical pp5/12, cropped and rasterized at 432 dpi; all plotted panels, axes, annotation and legend retained, captions excluded, no redraw.",
+      "license_evidence": "Exact v4 CC BY 4.0 at https://arxiv.org/abs/2504.03732v4, matching the earlier F8 source PDF hash and licence record. F4/F13/F14 captions, artwork and §§3.1,7,8.1 inspected; no separate third-party attribution on these charts. Same exact v4 source and CC BY 4.0; F15/F16/F18 charts, captions and §§7,8.1,8.3,8.6 reviewed, no separate third-party material or license exception on these charts.",
+      "modifications": "Complete F4/F13/F14, physical pp5/12, cropped and rasterized at 432 dpi; all plotted panels, axes, annotation and legend retained, captions excluded, no redraw. Complete F15/F16/F18 at 432 dpi, physical pp13/14, axes, legend and panel labels retained, caption excluded, no redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

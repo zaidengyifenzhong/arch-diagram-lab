@@ -522,3 +522,22 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 指标跨度大且关注倍数时，可采用对数坐标并明确1×含义；把阶段吞吐量和全系统指标并列时，标题注明范围、分母和坐标变换，若需计算阶段占比另给绝对时长。 对读 [F12：三种集成边界](design-specialized.md#sage-integration-boundaries)，先区分部署位置和性能测量，再看柱高。
 
 </details>
+
+<a id="sage-f15"></a>
+## 原图卡：同一输入下扩大资源数量：多层横轴与对数速度比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SAGe F15：RS1–RS5各含1、2、4个SSD，两种配置的对数速度比柱，分层横轴。](../experimental/assets/hpca-2026-sage-F15.png)](../experimental/assets/hpca-2026-sage-F15.png)
+
+**F15，物理 p13，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f15) · [原文](https://arxiv.org/pdf/2504.03732v4#page=13)。
+
+**先看图：** 2×与4×究竟指资源量还是测得的加速比？同一组增加资源一定使柱高翻倍吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+横轴第一层#SSDs是设备数（1/2/4），第二层Read Set是输入组；纵轴1、10、100才是速度比。§8.1说明比较对象为(N)Spr、PCIe SSD，不逐个柱明示参照设备数是否随横轴同步变化，因此不能直接把两列的速度比之比当成严格的强扩展效率。可见RS4两种配置在各设备数组间变化有限，扩容不等于线性加速。
+
+**数据 → 画法：** 资源扩展实验可用按输入分组的多层横轴和共享图例；若跨组求扩展效率，请同时提供共同参照或绝对吞吐量、固定工作量和资源数。 对读 [F12：部署边界](design-specialized.md#sage-integration-boundaries) 与 [F13：端到端性能](experimental-sensitivity-continued.md#sage-f13)。
+
+</details>
