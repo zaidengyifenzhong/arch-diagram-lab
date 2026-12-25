@@ -86,6 +86,8 @@
 
 [查看6个已收录图示条目](../gallery/papers/asplos-2025-chassis.md)
 
+同一 arXiv v3 源PDF的独立实验轨：[F7/F8/F9 精度与速度前沿、基线转换](../docs/experimental-sensitivity-continued.md#chassis-f7) · [F10 估计成本与实测时间的散点](../docs/experimental-validation.md#chassis-f10)。F6 已在非实验轨，形态为目标描述对照表，而非性能测量图。
+
 ## Composing Distributed Computations Through Task and Kernel Fusion
 研究对象：编译器、语言与中间表示 / Diffuse分布式任务与内核融合IR及编译系统
 

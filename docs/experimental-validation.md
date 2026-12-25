@@ -702,3 +702,22 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 **数据 → 画法：** 多模型配对用同样的横轴顺序和颜色，按指标分行；独立轴范围需明确，保留基准定义与延迟—吞吐权衡。 对读 [F3 kernel 执行变换](design-specialized.md#tally-kernel-transform) 与 [F4 调度条件](design-specialized.md#tally-scheduling-conditions)，机制图不能代替隔离效果测量。
 
 </details>
+
+<a id="chassis-f10"></a>
+## 原图卡：Chassis F10：估计成本与实测时间的散点关系
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![九个目标估计成本对实测运行时间的散点分面](../experimental/assets/asplos-2025-chassis-F10.png)](../experimental/assets/asplos-2025-chassis-F10.png)
+
+**F10，物理 p11，arXiv:2410.14025v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chassis-f10) · [原文](https://arxiv.org/pdf/2410.14025v3#page=11)。
+
+**先看图：** 点云总体向右上就等于成本模型准确预测了毫秒吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7 比较547个基准及9个目标输出的估计成本与实测时间（ms），横轴是目标成本模型的数值，非固定毫秒单位；各子图纵横范围不同。作者只报告中等至较强正相关，并列出异常点可能来自输入相关操作代价、库缓存效果等。没有统一 y=x 校准线、误差界或每目标相关系数，不能从正相关推出逐点准确预测。
+
+**数据 → 画法：** 估计值与测量配对用散点描述关系；如要验证数值校准，再报告匹配单位、残差或相对误差分布，不凭目测相关声称模型准确。 对读 [F3 目标描述](design-execution.md#chassis-target-description) 与 [F1 候选迭代](design-execution.md#chassis-candidate-loop)，设计描述不是性能或精度保证。
+
+</details>

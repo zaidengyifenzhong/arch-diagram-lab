@@ -275,6 +275,10 @@
 | Tally F5：多任务配对的延迟与吞吐对读 | 多模型配对用同样的横轴顺序和颜色，按指标分行；独立轴范围需明确，保留基准定义与延迟—吞吐权衡。 | [Tally F5](experimental-validation.md#tally-f5) |
 | Tally F6：负载条件扫描与对齐的运行时间序列 | 参数扫描与随时间变化是两类横轴；同一事件对应多指标时用共享时间轴的纵向分面，明确聚合窗口和单位。 | [Tally F6](experimental-time.md#tally-f6) |
 | Tally F7：扩展性、消融与阈值扫描的证据组合 | 把规模、组件消融和超参数扫描分开画；双轴图明确两单位与对应线，配对敏感性图共享横轴并注明指标分母。 | [Tally F7](experimental-sensitivity-continued.md#tally-f7) |
+| Chassis F7：速度与数值精度的 Pareto 曲线 | 存在互相竞争的两个最大化目标时，用 Pareto 点／前沿加基线标记，写清误差度量和聚合方式；不要将前沿误当作时间变化曲线。 | [Chassis F7](experimental-sensitivity-continued.md#chassis-f7) |
+| Chassis F8：九种目标的精度—速度前沿分面 | 多个平台的同一双目标权衡可以分面，但应写明组内参照及坐标范围；若绝对比较才需要统一单位。 | [Chassis F8](experimental-sensitivity-continued.md#chassis-f8) |
+| Chassis F9：同一数据更换速度比参照 | 相同结果有两种合理基线时并列展示原始基线与比较对象基线，用1区分领先与落后；不能把归一化结果当成新增独立实验。 | [Chassis F9](experimental-sensitivity-continued.md#chassis-f9) |
+| Chassis F10：估计成本与实测时间的散点关系 | 估计值与测量配对用散点描述关系；如要验证数值校准，再报告匹配单位、残差或相对误差分布，不凭目测相关声称模型准确。 | [Chassis F10](experimental-validation.md#chassis-f10) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

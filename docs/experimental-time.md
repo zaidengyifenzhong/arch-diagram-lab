@@ -454,6 +454,8 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 §5.3 左侧 idle time = 100% − load，以两个高优先级推理和三种训练配对比较 Tally/TGS；P99（ms）与系统吞吐（归一化之和）是不同指标，Llama 延迟轴不从零开始。右侧为压缩的 MAF2 轨迹驱动 BERT 推理与训练共置，是真 GPU 上的受控负载评估，不是未改动生产全量记录。请求计数、窗口 P99 毫秒、训练 it/s 按时间对齐；不能将请求数直接换算为请求率（该图未明确统计窗口边界），也不能把窗口 P99 平均后当作全程 P99。右侧吞吐不是左侧累计归一化系统吞吐。
 
+**再看数据来源：** [Microsoft MAF2 发布字段（固定提交）](https://github.com/Azure/AzurePublicDataset/blob/77ed9f007086c68a9780a2091a1259523fef508d/AzureFunctionsInvocationTrace2021.md#schema-and-description) 只列应用ID、应用内函数ID、调用结束时间及调用持续时间，且公开时间戳已调整。§5.1（物理p9）选取调用频繁的函数并适配负载，§5.3（物理p11）说明压缩回放。先区分右侧请求计数（负载输入）和 BERT P99／训练 it/s（本次 GPU 评估输出）；共同时间轴不表示共同原始记录。源表中的函数持续时间不能直接充当本次 BERT 延迟，论文也未给出可唯一还原分桶及压缩的公式。这里只核对字段及论文说明，不下载轨迹或运行实验。
+
 **数据 → 画法：** 参数扫描与随时间变化是两类横轴；同一事件对应多指标时用共享时间轴的纵向分面，明确聚合窗口和单位。 对读 [F3 kernel 执行变换](design-specialized.md#tally-kernel-transform) 与 [F4 调度条件](design-specialized.md#tally-scheduling-conditions)，机制图不能代替隔离效果测量。
 
 </details>

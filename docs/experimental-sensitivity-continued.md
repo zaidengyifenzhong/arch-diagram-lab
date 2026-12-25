@@ -855,3 +855,60 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 把规模、组件消融和超参数扫描分开画；双轴图明确两单位与对应线，配对敏感性图共享横轴并注明指标分母。 对读 [F3 kernel 执行变换](design-specialized.md#tally-kernel-transform) 与 [F4 调度条件](design-specialized.md#tally-scheduling-conditions)，机制图不能代替隔离效果测量。
 
 </details>
+
+<a id="chassis-f7"></a>
+## 原图卡：Chassis F7：速度与数值精度的 Pareto 曲线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![速度—精度曲线与 Clang 多配置对照](../experimental/assets/asplos-2025-chassis-F7.png)](../experimental/assets/asplos-2025-chassis-F7.png)
+
+**F7，物理 p9，arXiv:2410.14025v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chassis-f7) · [原文](https://arxiv.org/pdf/2410.14025v3#page=9)。
+
+**先看图：** 曲线上最右点一定最好吗？黑叉和橙色加号为什么不构成同样的连续曲线？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2 使用 Herbie 2.0.2 的547个基准，Chassis C目标输出用 Clang -O2 和精确浮点模型编译；Clang 对照是6个优化级别各带或不带 fast-math。每个程序测10,000个预采样输入点；横轴为相对原始程序 -O0 的速度比几何均值，纵轴是各基准平均精度 p−log₂ ULP 的和，不是百分比正确率；轴标签简写为 log2(ULP)，而图注与§6.2明确采用 p−log₂ ULP（精度越高越好），不能按普通对数误差方向解读。上、右分别更精确、更快，但同一曲线上无法同时最大化两轴。Chassis允许改变源级浮点行为，不是严格语义保持编译的等价比较。
+
+**数据 → 画法：** 存在互相竞争的两个最大化目标时，用 Pareto 点／前沿加基线标记，写清误差度量和聚合方式；不要将前沿误当作时间变化曲线。 对读 [F3 目标描述](design-execution.md#chassis-target-description) 与 [F1 候选迭代](design-execution.md#chassis-candidate-loop)，设计描述不是性能或精度保证。
+
+</details>
+
+<a id="chassis-f8"></a>
+## 原图卡：Chassis F8：九种目标的精度—速度前沿分面
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![九种目标各自的 Pareto 前沿及输入程序基线](../experimental/assets/asplos-2025-chassis-F8.png)](../experimental/assets/asplos-2025-chassis-F8.png)
+
+**F8，物理 p9，arXiv:2410.14025v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chassis-f8) · [原文](https://arxiv.org/pdf/2410.14025v3#page=9)。
+
+**先看图：** 每个面板黑方块的纵值都为1，能据此比较 AVX 与 Python 的绝对耗时吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3 的纵轴为相对各目标输入程序的速度比、横轴为精度和，与 F7 交换了轴。每个黑方块是初始程序；Herbie 输出具有直接转写和消糖两种处理方式，不能实现的输出被剔除；若一个基准所有 Herbie 输出均不可实现，则两侧共同剔除。作者还去掉了高于 Herbie 最大精度的 Chassis 输出。各面板纵轴范围不同，目标的语义和运算支持也不同，不能比较绝对运行时间或从曲线高度推断通用硬件性能。
+
+**数据 → 画法：** 多个平台的同一双目标权衡可以分面，但应写明组内参照及坐标范围；若绝对比较才需要统一单位。 对读 [F3 目标描述](design-execution.md#chassis-target-description) 与 [F1 候选迭代](design-execution.md#chassis-candidate-loop)，设计描述不是性能或精度保证。
+
+</details>
+
+<a id="chassis-f9"></a>
+## 原图卡：Chassis F9：同一数据更换速度比参照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![九个按同等精度 Herbie 输出重归一化的速度比面板](../experimental/assets/asplos-2025-chassis-F9.png)](../experimental/assets/asplos-2025-chassis-F9.png)
+
+**F9，物理 p10，arXiv:2410.14025v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chassis-f9) · [原文](https://arxiv.org/pdf/2410.14025v3#page=10)。
+
+**先看图：** 同一结果换参照后为什么高精度端可能低于1？
+
+<details><summary>核对答案与选图建议</summary>
+
+F9 与 F8 使用同一数据，但按达到给定精度的 Herbie 输出程序作为速度比参照，而非初始输入。§6.3 说明此视图对离群基准敏感：547个基准中19个（约3.5%）Chassis 未找到 Herbie 的最高精度程序；多图右端出现尾部。蓝线低于1是可见反例，不能把 F8 的相对输入加速泛化到所有同等精度比较，更不能只报告最优点。
+
+**数据 → 画法：** 相同结果有两种合理基线时并列展示原始基线与比较对象基线，用1区分领先与落后；不能把归一化结果当成新增独立实验。 对读 [F3 目标描述](design-execution.md#chassis-target-description) 与 [F1 候选迭代](design-execution.md#chassis-candidate-loop)，设计描述不是性能或精度保证。
+
+</details>

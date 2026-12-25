@@ -2,15 +2,15 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **280 张实验原图（55 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **284 张实验原图（56 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/asplos-2025-tally-F6.png" alt="左侧四个负载扫描面板；右侧按同一秒时间轴对齐请求数、P99 延迟、最佳努力任务吞吐" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/asplos-2025-tally-F5.png" alt="六种高优先级推理模型各有 P99 延迟与系统吞吐两个面板，横轴六种并发训练任务" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/asplos-2025-tally-F7.png" alt="四个面板：双轴规模扫描、对数轴消融柱、两张对数横轴参数权衡" width="240">](experimental-browse.md#browse-sensitivity) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/asplos-2025-chassis-F10.png" alt="九个目标估计成本对实测运行时间的散点分面" width="240">](experimental-browse.md#browse-validation) |
+| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/asplos-2025-chassis-F9.png" alt="九个按同等精度 Herbie 输出重归一化的速度比面板" width="240">](experimental-browse.md#browse-sensitivity) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/asplos-2026-rteaal-F7.png" alt="Verilator 与 ESSENT 对八种目标设计的并列百分比堆叠柱，区分前端、错误推测和其他" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/isca-2026-chime-F16.png" alt="CHIME F16：左六种预填充/解码批量组合的PCIe开销百分比；右四种配置的能耗堆叠，FC、Attn、BG、Other。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
@@ -20,11 +20,11 @@
 - [缩略图：分解、成本](experimental-browse-analysis.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [时间序列](experimental-time.md)：23 张完整原图。
-- [预测、验证与工作量](experimental-validation.md)：37 张完整原图。
+- [预测、验证与工作量](experimental-validation.md)：38 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
-- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：44 张完整原图。
+- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：47 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：9 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：19 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
@@ -329,6 +329,9 @@
 
 <a id="tally-f5"></a>
 [tally-f5](experimental-validation.md#tally-f5)
+
+<a id="chassis-f10"></a>
+[chassis-f10](experimental-validation.md#chassis-f10)
 
 <a id="pipm-f15"></a>
 [pipm-f15](experimental-sensitivity.md#pipm-f15)
@@ -1139,6 +1142,15 @@
 
 <a id="tally-f7"></a>
 [tally-f7](experimental-sensitivity-continued.md#tally-f7)
+
+<a id="chassis-f7"></a>
+[chassis-f7](experimental-sensitivity-continued.md#chassis-f7)
+
+<a id="chassis-f8"></a>
+[chassis-f8](experimental-sensitivity-continued.md#chassis-f8)
+
+<a id="chassis-f9"></a>
+[chassis-f9](experimental-sensitivity-continued.md#chassis-f9)
 
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)

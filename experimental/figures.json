@@ -5321,6 +5321,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.4–5.6：(a) 以多个低负载 ResNet50 任务评估规模扩展，左轴高优先级 P99（ms），右轴总吞吐（100K requests/min），单点交叉没有共同量纲；正文分别使用 1–10 workloads 和 8 concurrent best-effort workloads 的表述，横轴仅标 # Workloads，不将 8 自行转换为含或不含高优先级任务的精确总数。(b) 固定高优先级 BERT、改变六种共置训练任务与四种调度配置，P99 为对数纵轴；不能将柱高直接作为线性差。(c-i)/(c-ii) 扫描 turnaround latency threshold（ms、对数横轴），分别度量 P99 与归一化训练吞吐，不是 (a) 的总吞吐；论文据此选择默认阈值，不能推广到所有未测模型。"
+    },
+    {
+      "id": "asplos-2025-chassis-f7",
+      "source_id": "asplos-2025-chassis",
+      "figure": "F7",
+      "physical_page": 9,
+      "asset": "assets/asplos-2025-chassis-F7.png",
+      "sha256": "613085160e3de760f2ef5d5aa0ab4b8d58e971b7af31bbcb7c7e9fbfd01a6e21",
+      "width": 840,
+      "height": 840,
+      "crop_box_pdf_points": [
+        104,
+        73,
+        244,
+        213
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2 使用 Herbie 2.0.2 的547个基准，Chassis C目标输出用 Clang -O2 和精确浮点模型编译；Clang 对照是6个优化级别各带或不带 fast-math。每个程序测10,000个预采样输入点；横轴为相对原始程序 -O0 的速度比几何均值，纵轴是各基准平均精度 p−log₂ ULP 的和，不是百分比正确率；轴标签简写为 log2(ULP)，而图注与§6.2明确采用 p−log₂ ULP（精度越高越好），不能按普通对数误差方向解读。上、右分别更精确、更快，但同一曲线上无法同时最大化两轴。Chassis允许改变源级浮点行为，不是严格语义保持编译的等价比较。"
+    },
+    {
+      "id": "asplos-2025-chassis-f8",
+      "source_id": "asplos-2025-chassis",
+      "figure": "F8",
+      "physical_page": 9,
+      "asset": "assets/asplos-2025-chassis-F8.png",
+      "sha256": "5bf305cdc39921b81f6e9936b8c17053b1ae4ff84313e6ca212a138151b47b7e",
+      "width": 1416,
+      "height": 1446,
+      "crop_box_pdf_points": [
+        320,
+        73,
+        556,
+        314
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3 的纵轴为相对各目标输入程序的速度比、横轴为精度和，与 F7 交换了轴。每个黑方块是初始程序；Herbie 输出具有直接转写和消糖两种处理方式，不能实现的输出被剔除；若一个基准所有 Herbie 输出均不可实现，则两侧共同剔除。作者还去掉了高于 Herbie 最大精度的 Chassis 输出。各面板纵轴范围不同，目标的语义和运算支持也不同，不能比较绝对运行时间或从曲线高度推断通用硬件性能。"
+    },
+    {
+      "id": "asplos-2025-chassis-f9",
+      "source_id": "asplos-2025-chassis",
+      "figure": "F9",
+      "physical_page": 10,
+      "asset": "assets/asplos-2025-chassis-F9.png",
+      "sha256": "409c52a959bde42d55010b960a0cd254ee60424b29b7f06ae50c9046d1924205",
+      "width": 1362,
+      "height": 1452,
+      "crop_box_pdf_points": [
+        64,
+        214,
+        291,
+        456
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F9 与 F8 使用同一数据，但按达到给定精度的 Herbie 输出程序作为速度比参照，而非初始输入。§6.3 说明此视图对离群基准敏感：547个基准中19个（约3.5%）Chassis 未找到 Herbie 的最高精度程序；多图右端出现尾部。蓝线低于1是可见反例，不能把 F8 的相对输入加速泛化到所有同等精度比较，更不能只报告最优点。"
+    },
+    {
+      "id": "asplos-2025-chassis-f10",
+      "source_id": "asplos-2025-chassis",
+      "figure": "F10",
+      "physical_page": 11,
+      "asset": "assets/asplos-2025-chassis-F10.png",
+      "sha256": "fd7191b0e6f7f34ea5f72326063511efd21027d5882b1783bdfc02af19755ae7",
+      "width": 1410,
+      "height": 1440,
+      "crop_box_pdf_points": [
+        320,
+        149,
+        555,
+        389
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7 比较547个基准及9个目标输出的估计成本与实测时间（ms），横轴是目标成本模型的数值，非固定毫秒单位；各子图纵横范围不同。作者只报告中等至较强正相关，并列出异常点可能来自输入相关操作代价、库缓存效果等。没有统一 y=x 校准线、误差界或每目标相关系数，不能从正相关推出逐点准确预测。"
     }
   ],
   "sources": {
@@ -6440,6 +6516,28 @@
       "sha256": "27e82c82b0659d49207e91cb4ad9addfd92e48658f4c987ad5f5c5057f6de95d",
       "license_evidence": "Exact v3 abstract page explicitly links CC BY 4.0; PDF SHA-256 matches previous nonexperimental license record. F5–F7 inspected with captions and §§5.1–5.6. Author-generated comparisons on the declared experimental platform, including an adapted MAF2 arrival trace in F6; source cited in paper, not a separately attributed third-party image.",
       "modifications": "Whole F5–F7 individually rasterized at 432 dpi; preserve panels, markers, chart legends, panel labels and axes; exclude main captions.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "asplos-2025-chassis": {
+      "title": "Target-Aware Implementation of Real Expressions",
+      "authors": [
+        "Brett Saiki",
+        "Jackson Brough",
+        "Jonas Regehr",
+        "Jesús Ponce",
+        "Varun Pradeep",
+        "Aditya Akhileshwaran",
+        "Zachary Tatlock",
+        "Pavel Panchekha"
+      ],
+      "version": "arXiv v3",
+      "doi": "10.48550/arXiv.2410.14025",
+      "url": "https://arxiv.org/pdf/2410.14025v3",
+      "bytes": 1292119,
+      "sha256": "5c9ffb562d8987c3421610fb76efb59b090329c57ce20c17335296fc2d7c5a01",
+      "license_evidence": "Exact arXiv v3 CC BY 4.0 license previously verified in nonexperimental gallery; exact PDF SHA-256 matches gallery/licenses.json. F7–F10 visual contents, captions and §§6.2–7 checked for separate third-party credits; none found.",
+      "modifications": "Whole F7/F8/F9/F10 cropped and rasterized at 432 dpi; captions and adjacent text excluded, figures unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
