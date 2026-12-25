@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **172 张实验原图（36 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **174 张实验原图（37 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -180,6 +180,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **更强的保护策略是否意味着每个工作负载都更慢？**<br>[<img src="../experimental/assets/arxiv-2023-ras-cache-F8.png" alt="RaS F8：RaS+ 三组参数扫描，归一化执行时间及几何均值。" width="260">](../experimental/assets/arxiv-2023-ras-cache-F8.png)<br>[读法](experimental-cost.md#ras-cache-f8) · [署名](../experimental/README.md#ras-cache-f8) | 多策略比较先匹配固定硬件参数再看配对基线；保留低于1的例外、离群点与汇总统计，安全性用独立威胁模型和证据而非性能柱表达。 |
+| **缓存设计参数怎样在共同工作负载上逐个比较？**<br>[<img src="../experimental/assets/arxiv-2023-ras-cache-F7.png" alt="RaS F7：24 个 SPEC2006 benchmark 与 gmean，改变 issue rate、SHB entries、window size 的三组 RaS-Spec 执行时间柱。" width="260">](../experimental/assets/arxiv-2023-ras-cache-F7.png)<br>[读法](experimental-cost.md#ras-cache-f7) · [署名](../experimental/README.md#ras-cache-f7) | 多个参数做受控单变量扫描时，分面展示每个参数的固定条件与共同基线，统一工作负载顺序；明确几何均值、单位及指标方向，并保持同一配置颜色含义在各图中的解释。 |
 | **相对无损基准归一化后，怎样读链路距离与带宽扫描？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F12.png" alt="SDR-RDMA F12：128 MiB Write 的归一化完成时间，左扫跨数据中心距离，右扫带宽。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F12.png)<br>[读法](experimental-cost.md#sdr-rdma-f12) · [署名](../experimental/README.md#sdr-rdma-f12) | 归一化折线可突出机制额外成本，但分面明确物理参数、共同基准的定义及逐点分母，保留名义无损参照线；不要跨面板比绝对毫秒。 |
 | **怎样用二维矩阵同时比较消息大小、丢失概率和尾延迟？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F9.png" alt="SDR-RDMA F9：在400 Gbit/s和25 ms RTT条件下，四组 SR over EC MDS(32,8) 的均值与99.9百分位加速比矩阵。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F9.png)<br>[读法](experimental-cost.md#sdr-rdma-f9) · [署名](../experimental/README.md#sdr-rdma-f9) | 多参数与多统计量的比值矩阵，用相同网格、明确分母、单元格数值与共同阈值，均值与尾部单独分面；没有公共色标就不要仅凭色深跨面板比较。 |
 | **自动搜索的轨迹、评估成本和最终真机结果，为什么必须分开画？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F5.png" alt="IterSim F5：12h search trajectory、累计 GPU·h 的改善轨迹、独立32 H200 验证和 OOM。" width="260">](../experimental/assets/arxiv-2026-itersim-F5.png)<br>[读法](experimental-cost.md#itersim-f5) · [署名](../experimental/README.md#itersim-f5) | 用 best-so-far 阶梯和候选散点保留搜索过程，分别画墙钟和累计资源成本，以同一达标阈值注明比值，最终独立验证画成实测与预测并列柱；失败标明 OOM 与自有基线。 |

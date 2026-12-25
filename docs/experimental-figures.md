@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **172 张实验原图（36 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **174 张实验原图（37 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -12,7 +12,7 @@
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-itersim-F1.png" alt="IterSim F1：DP overlap 与 EP overlap 的实测步时收益以及三个模拟器的预测，红叉表示不支持。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2025-sdr-rdma-F2.png" alt="SDR-RDMA F2：四种 UDP payload 大小下对数横轴的丢包率逐试验点图。" width="240">](experimental-browse.md#browse-sensitivity) |
 | [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2025-sdr-rdma-F11.png" alt="SDR-RDMA F11：XOR/MDS 回退概率折线，以及 CPU 线程数与平均编码吞吐柱形图。" width="240">](experimental-browse.md#browse-components) |
-| [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/arxiv-2025-sdr-rdma-F12.png" alt="SDR-RDMA F12：128 MiB Write 的归一化完成时间，左扫跨数据中心距离，右扫带宽。" width="240">](experimental-browse.md#browse-cost) |
+| [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/arxiv-2023-ras-cache-F8.png" alt="RaS F8：RaS+ 三组参数扫描，归一化执行时间及几何均值。" width="240">](experimental-browse.md#browse-cost) |
 
 ## 完整选读
 
@@ -22,7 +22,7 @@
 - [预测、验证与工作量](experimental-validation.md)：24 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：41 张完整原图。
-- [性能、成本与多指标](experimental-cost.md)：48 张完整原图。
+- [性能、成本与多指标](experimental-cost.md)：50 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -889,6 +889,12 @@
 
 <a id="sdr-rdma-f12"></a>
 [sdr-rdma-f12](experimental-cost.md#sdr-rdma-f12)
+
+<a id="ras-cache-f7"></a>
+[ras-cache-f7](experimental-cost.md#ras-cache-f7)
+
+<a id="ras-cache-f8"></a>
+[ras-cache-f8](experimental-cost.md#ras-cache-f8)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

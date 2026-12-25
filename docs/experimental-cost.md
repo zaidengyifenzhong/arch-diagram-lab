@@ -908,3 +908,43 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **数据 → 画法：** 归一化折线可突出机制额外成本，但分面明确物理参数、共同基准的定义及逐点分母，保留名义无损参照线；不要跨面板比绝对毫秒。 对读 [F9 收益矩阵](experimental-cost.md#sdr-rdma-f9) · [F10 固定条件扫描](experimental-components.md#sdr-rdma-f10) · [F14 真机吞吐](experimental-cost.md#sdr-rdma-f14)。
 
 </details>
+
+
+<a id="ras-cache-f7"></a>
+## 原图卡：缓存设计参数怎样在共同工作负载上逐个比较？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![RaS F7：24 个 SPEC2006 benchmark 与 gmean，改变 issue rate、SHB entries、window size 的三组 RaS-Spec 执行时间柱。](../experimental/assets/arxiv-2023-ras-cache-F7.png)](../experimental/assets/arxiv-2023-ras-cache-F7.png)
+
+**F7，物理 p10，arXiv:2309.16172v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#ras-cache-f7) · [原文](https://arxiv.org/pdf/2309.16172v1#page=10)。
+
+**先看图：** 右端 gmean 是第25个工作负载吗？跨三组同色柱是不是同一配置？
+
+<details><summary>读法与证据边界</summary>
+
+表II/§VI：gem5 单核 OoO x86 2 GHz、24 个 SPEC CPU2006 reference 数据集，跳过前100亿指令，计随后5亿指令的目标执行时间；柱为相应 benchmark 相对无保护 Baseline 的时间比，越小越好、低于1表示时间缩短。末尾 gmean 是全部工作负载比值的几何均值，而不是第25个 workload。(a) 固定 E1W4 扫发出间隔 R3/R5/R10，(b) 固定 R3W4 扫 E1/E4/E16，(c) 固定 R3E1 扫 W1/W4/W16。R3E1W4 在(a)(b)是橙色、在(c)是绿色；且分面纵轴上界不同，不能依颜色或柱高跨面板作无刻度比较。§VI-A 给该配置4.2%额外时间、9/24工作负载比基线快，平均不能覆盖个体差异。它是模拟目标执行时间、不是模拟器 host wall-time，更不证明安全性或所有参数的联合最优。
+
+**数据 → 画法：** 多个参数做受控单变量扫描时，分面展示每个参数的固定条件与共同基线，统一工作负载顺序；明确几何均值、单位及指标方向，并保持同一配置颜色含义在各图中的解释。 对读 [另一保护策略](experimental-cost.md#ras-cache-f8)。
+
+</details>
+
+
+<a id="ras-cache-f8"></a>
+## 原图卡：更强的保护策略是否意味着每个工作负载都更慢？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![RaS F8：RaS+ 三组参数扫描，归一化执行时间及几何均值。](../experimental/assets/arxiv-2023-ras-cache-F8.png)](../experimental/assets/arxiv-2023-ras-cache-F8.png)
+
+**F8，物理 p11，arXiv:2309.16172v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#ras-cache-f8) · [原文](https://arxiv.org/pdf/2309.16172v1#page=11)。
+
+**先看图：** W64的45.2%表示所有 benchmark 都慢45.2%吗？lbm低于1如何理解？
+
+<details><summary>读法与证据边界</summary>
+
+F8(a) 固定 E4W64 改 R，(b) 固定 R3W64 改 E，(c) 固定 R3E4 改 W4/8/16/32/64。§VI-B 的 W4/8/16/32/64 gmean 额外时间为7.9/11.0/18.8/30.1/45.2%；这些数不是安全率，也不意味着任何基准的时间都随窗口严格单调。表III给 W64 下 lbm 为基线执行时间48.7%，不是48.7%时间增加；正文去掉 gamess/mcf 后 W64 的35.0%仅为改动集合后的汇总，不可与全24个直接当同一分母。对读 F7 相同 R3E4W4：RaS-Spec 6.2%额外时间 vs RaS+ 7.9%，相差1.7个百分点；相对前者时间比1.079/1.062≈1.016，不能说更慢1.7倍。图中纵轴同为模拟的相对执行时间，非真实 CPU 性能或攻击成功率。保护强度需要对应威胁模型和独立证据。
+
+**数据 → 画法：** 多策略比较先匹配固定硬件参数再看配对基线；保留低于1的例外、离群点与汇总统计，安全性用独立威胁模型和证据而非性能柱表达。 对读 [另一保护策略](experimental-cost.md#ras-cache-f7)。
+
+</details>

@@ -3269,6 +3269,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F12 modeled 128 MiB writes; distance and link bandwidth separate sweeps, normalization is respective lossless Write completion time. Ratio 1 is no modeled penalty, not 1 ms; differing y scales, no latency absolute values; no separate fixed drop rate specified in caption. Reviewer F20 corresponds to paper F12 (published report p18)."
+    },
+    {
+      "id": "arxiv-2023-ras-cache-f7",
+      "source_id": "arxiv-2023-ras-cache",
+      "figure": "F7",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2023-ras-cache-F7.png",
+      "sha256": "daafe4d164d618e36616e7fe63ad7204eabf95beffb1d7834efe317fbf22fbbf",
+      "width": 2796,
+      "height": 2010,
+      "crop_box_pdf_points": [
+        74,
+        48,
+        540,
+        383
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "gem5 single OoO x86 core 2GHz; reference SPEC2006, skip first 10B, measure next 500M instructions; each benchmark normalized to baseline time, last gmean; R3E1W4 appears in three panels with different colors and scale upper bounds, 4.2% gmean overhead, not arithmetic or security proof."
+    },
+    {
+      "id": "arxiv-2023-ras-cache-f8",
+      "source_id": "arxiv-2023-ras-cache",
+      "figure": "F8",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2023-ras-cache-F8.png",
+      "sha256": "473e0d7d510765bc9dcf9d1da3524e30a097b7307b9d58ddab695f6fa3efee42",
+      "width": 2796,
+      "height": 2046,
+      "crop_box_pdf_points": [
+        74,
+        49,
+        540,
+        390
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F8 three one-factor sweeps, reference same gem5 workload baseline as F7. R3E4W4 (RaS+) 7.9% vs same hardware RaS-Spec 6.2%, +1.7pp (time ratio 1.079/1.062), not 1.7x; W64 45.2% gmean, outlier removal 35.0% conditional subset; lbm W64 48.7% baseline time. Performance alone does not prove security."
     }
   ],
   "sources": {
@@ -4022,6 +4060,22 @@
       "sha256": "6cc67d6e57856b7f807416697eb70b82f7d6a61d9a87a4e1d84a01614ece72db",
       "license_evidence": "Exact version https://arxiv.org/abs/2507.07932v1 explicitly links CC BY 4.0; F2/F3/F4, captions, §§IV–VI and Table IV inspected; no separate figure-specific third-party restriction.",
       "modifications": "Whole F2, F3 and F4 cropped individually at 432 dpi; preserve axes, subfigure labels, numbers, patterns, colors and legends; omit total captions, no redraw.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2023-ras-cache": {
+      "title": "Random and Safe Cache Architecture to Defeat Cache Timing Attacks",
+      "authors": [
+        "Guangyuan Hu",
+        "Ruby B. Lee"
+      ],
+      "version": "arXiv:2309.16172v1, 28 September 2023, 14-page preprint; formal proceedings edition not asserted",
+      "doi": "10.48550/arXiv.2309.16172",
+      "url": "https://arxiv.org/pdf/2309.16172v1",
+      "bytes": 1427171,
+      "sha256": "973649ee8166d372abd3243491be7aa484766d0b15000a54fe518f6e5ba96320",
+      "license_evidence": "Exact https://arxiv.org/abs/2309.16172v1 links CC BY 4.0; title page, F7/F8, captions, Table II/III and §VI inspected; no separate third-party attribution/restriction for these figures.",
+      "modifications": "Whole F7 and F8 individually cropped at 432 dpi; panels, legend, axes and labels retained; numbered main captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

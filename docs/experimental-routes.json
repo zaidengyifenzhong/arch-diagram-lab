@@ -286,6 +286,8 @@
   "itersim-f5": "docs/experimental-cost.md#itersim-f5",
   "sdr-rdma-f9": "docs/experimental-cost.md#sdr-rdma-f9",
   "sdr-rdma-f12": "docs/experimental-cost.md#sdr-rdma-f12",
+  "ras-cache-f7": "docs/experimental-cost.md#ras-cache-f7",
+  "ras-cache-f8": "docs/experimental-cost.md#ras-cache-f8",
   "source-only-cases": "docs/experimental-sources.md#source-only-cases",
   "仅链接原文的七类练习": "docs/experimental-sources.md#仅链接原文的七类练习",
   "baseline": "docs/experimental-sources.md#baseline",
