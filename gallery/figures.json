@@ -7483,6 +7483,72 @@
       "attribution": "Guanzhou Hu, Andrea C. Arpaci-Dusseau, Remzi H. Arpaci-Dusseau. Bodega: Serving Linearizable Reads Locally from Anywhere at Anytime via Roster Leases. arXiv:2509.07158v1, September 2025, 32-page author preprint titled Bodega: Serving Linearizable Reads Locally from Anywhere at Anytime via Roster Leases. DOI: https://doi.org/10.48550/arXiv.2509.07158. Source: https://arxiv.org/pdf/2509.07158v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "Bodega F3：外部成员信息、读响应位置及写干扰三层问题的既有协议分类。",
       "source_note": "§2.3及图注：先按是否依赖外部成员oracle分支；自包含方案按线性一致读由何处服务分类，再对就近responder的方案区分写干扰是否破坏租约。绿色标注作者偏好的本地读性质，不是性能高低评分；节点是协议类别与实例，不是网络拓扑或执行阶段。Bodega与Quorum Leases在末级分支区别是作者分类框架，不能从树结构推导任意负载下的吞吐、时延胜负或正确性证明。"
+    },
+    {
+      "id": "osdi2026-vtc-F6-e02b2585e2c6d334",
+      "asset": "assets/osdi2026-vtc-F6-e02b2585e2c6d334.png",
+      "paper_id": "osdi2026-vtc",
+      "paper_short": "VTC · OSDI 2026目录 · arXiv v2 PDF",
+      "paper_title": "VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "计算图与虚拟张量机会图的表示转换",
+      "category": "非实验图",
+      "pdf_page": 8,
+      "width": 1458,
+      "height": 522,
+      "source_url": "https://arxiv.org/pdf/2604.09558v2",
+      "source_page_url": "https://arxiv.org/pdf/2604.09558v2#page=8",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 6 cropped from exact arXiv v2 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Muyan Hu, Ahan Gupta, Jiachen Yuan, Vima Gupta, Taeksang Kim, Xin Xu, Janardhan Kulkarni, Ofer Dekel, Vikram Adve, Charith Mendis. VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination. arXiv:2604.09558v2, 17-page author preprint PDF. DOI: https://doi.org/10.48550/arXiv.2604.09558. Source: https://arxiv.org/pdf/2604.09558v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v2 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "VTC F6：MatMul、Split、Reshape、ScatterND计算图及张量候选指向边。",
+      "source_note": "§5.1、Definition 6：左图计算节点是算子，橙色边是张量；右图节点改为张量，蓝色有向边u→v表示u有机会成为v的虚拟张量，且只消去一个数据移动算子。Split其他输出被图注明确省略。双向候选不代表已选策略、读写流量方向或硬件互连；K Cache是输入物理张量。"
+    },
+    {
+      "id": "osdi2026-vtc-F7-0d3222bce97ccf50",
+      "asset": "assets/osdi2026-vtc-F7-0d3222bce97ccf50.png",
+      "paper_id": "osdi2026-vtc",
+      "paper_short": "VTC · OSDI 2026目录 · arXiv v2 PDF",
+      "paper_title": "VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination",
+      "figure_number": 7,
+      "figure_title": "图 7",
+      "figure_type": "候选边冲突与可共存的独立示例",
+      "category": "非实验图",
+      "pdf_page": 8,
+      "width": 1446,
+      "height": 468,
+      "source_url": "https://arxiv.org/pdf/2604.09558v2",
+      "source_page_url": "https://arxiv.org/pdf/2604.09558v2#page=8",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 7 cropped from exact arXiv v2 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Muyan Hu, Ahan Gupta, Jiachen Yuan, Vima Gupta, Taeksang Kim, Xin Xu, Janardhan Kulkarni, Ofer Dekel, Vikram Adve, Charith Mendis. VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination. arXiv:2604.09558v2, 17-page author preprint PDF. DOI: https://doi.org/10.48550/arXiv.2604.09558. Source: https://arxiv.org/pdf/2604.09558v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 7 cropped from exact arXiv v2 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "VTC F7：Concat和Transpose计算图及编号1、2、3的冲突候选关系。",
+      "source_note": "§5.1：这是另一个由Concat、Transpose构成的计算图，并不是F6的下一步。按图注，候选1与3冲突、2与3冲突、1与2可共存；将c同时映射为a与d的虚拟表示会使部分索引对应多个物理位置，违反映射一一性。这里的选择条件不是调度时间冲突或执行先后关系。"
+    },
+    {
+      "id": "osdi2026-vtc-F8-59f2e8d39395e482",
+      "asset": "assets/osdi2026-vtc-F8-59f2e8d39395e482.png",
+      "paper_id": "osdi2026-vtc",
+      "paper_short": "VTC · OSDI 2026目录 · arXiv v2 PDF",
+      "paper_title": "VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination",
+      "figure_number": 8,
+      "figure_title": "图 8",
+      "figure_type": "同一候选图的三个合法虚拟张量策略",
+      "category": "非实验图",
+      "pdf_page": 9,
+      "width": 1410,
+      "height": 468,
+      "source_url": "https://arxiv.org/pdf/2604.09558v2",
+      "source_page_url": "https://arxiv.org/pdf/2604.09558v2#page=9",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 8 cropped from exact arXiv v2 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Muyan Hu, Ahan Gupta, Jiachen Yuan, Vima Gupta, Taeksang Kim, Xin Xu, Janardhan Kulkarni, Ofer Dekel, Vikram Adve, Charith Mendis. VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination. arXiv:2604.09558v2, 17-page author preprint PDF. DOI: https://doi.org/10.48550/arXiv.2604.09558. Source: https://arxiv.org/pdf/2604.09558v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from exact arXiv v2 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "VTC F8：三个points-to策略，灰色物理张量与白色虚拟张量。",
+      "source_note": "§5.1：回到F6。Strategy1令a/b/c/d都经指向链映射至物理K Cache；Strategy2的b与K Cache为物理张量，a/c指b、d指K Cache；Strategy3无选边且均为物理张量。K Cache作为输入在三种方案中保持物理。三排是兼容策略候选而非三次运行或算法按行执行；§5.2还需按profile估计收益，合法性不等于最优。"
     }
   ],
   "paper_objects": [
@@ -7905,6 +7971,11 @@
       "paper_id": "osdi2026-bodega",
       "object_group": "分布式协议与协调构件",
       "specific_object": "roster lease复制一致性协议"
+    },
+    {
+      "paper_id": "osdi2026-vtc",
+      "object_group": "编译器、语言与中间表示",
+      "specific_object": "虚拟张量DNN编译器"
     }
   ],
   "reading_guides": [
@@ -11113,7 +11184,38 @@
           "url": "https://arxiv.org/pdf/2509.07158v1#page=3"
         }
       ]
+    },
+    {
+      "paper_id": "osdi2026-vtc",
+      "primary_object": "编译器、语言与中间表示",
+      "specific_object": "虚拟张量DNN编译器",
+      "conditional_design_advice": "先明确图的节点从算子到张量的变换，再以独立例子说明冲突条件，最后回原计算图比较兼容策略。",
+      "this_paper_figure_sequence": "F6（p8）计算图→候选机会图 → F7（p8）独立冲突例 → F8（p9）三个合法策略",
+      "source_ambiguity_or_scope": "arXiv:2604.09558v2, 17-page author preprint PDF；实际PDF编号F6/F7/F8；不沿用HTML的F7/F8/F9编号或正式版页码。仅非实验图。",
+      "source_examples": [
+        {
+          "figure_id": "F6",
+          "pdf_pages": [
+            8
+          ],
+          "url": "https://arxiv.org/pdf/2604.09558v2#page=8"
+        },
+        {
+          "figure_id": "F7",
+          "pdf_pages": [
+            8
+          ],
+          "url": "https://arxiv.org/pdf/2604.09558v2#page=8"
+        },
+        {
+          "figure_id": "F8",
+          "pdf_pages": [
+            9
+          ],
+          "url": "https://arxiv.org/pdf/2604.09558v2#page=9"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录84篇论文的338个非实验图示条目（335个原图条目及3个机制子区域／非整图）。其中固定100篇样本为42篇／189条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs 共42篇／149条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录85篇论文的341个非实验图示条目（338个原图条目及3个机制子区域／非整图）。其中固定100篇样本为43篇／192条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs 共42篇／149条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

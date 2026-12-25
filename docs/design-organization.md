@@ -638,3 +638,58 @@ F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一
 </details>
 
 [返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)
+
+<a id="vtc-candidate-points-to"></a>
+## 96. VTC：计算图、候选图与合法策略怎样分图？
+
+实际arXiv v2 PDF用F6/F7/F8编号，HTML的旧导读使用F7/F8/F9。先看同一张量的表示如何变化，再看独立冲突例，最后回到原计算图对照三个合法策略。
+
+### F6 · 计算图与虚拟张量机会图的表示转换
+
+[![VTC F6：MatMul、Split、Reshape、ScatterND计算图及张量候选指向边。](../gallery/assets/osdi2026-vtc-F6-e02b2585e2c6d334.png)](../gallery/papers/osdi2026-vtc.md#f6)
+
+*固定样本原图 · arXiv:2604.09558v2 PDF，物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/osdi2026-vtc.md#f6) · [原文页](https://arxiv.org/pdf/2604.09558v2#page=8)*
+
+**先看图：** 左图的a是节点还是边？右图中a与b之间双向候选边是实际发生了两次数据传输吗？
+
+<details><summary>答案与可复用画法</summary>
+
+§5.1、Definition 6：左图计算节点是算子，橙色边是张量；右图节点改为张量，蓝色有向边u→v表示u有机会成为v的虚拟张量，且只消去一个数据移动算子。Split其他输出被图注明确省略。双向候选不代表已选策略、读写流量方向或硬件互连；K Cache是输入物理张量。
+
+**画法：** 表示转换需要保留一致的张量名称，左右分图分别标清节点和箭头的含义；在候选图明确标记省略范围。
+
+</details>
+
+### F7 · 候选边冲突与可共存的独立示例
+
+[![VTC F7：Concat和Transpose计算图及编号1、2、3的冲突候选关系。](../gallery/assets/osdi2026-vtc-F7-0d3222bce97ccf50.png)](../gallery/papers/osdi2026-vtc.md#f7)
+
+*固定样本原图 · arXiv:2604.09558v2 PDF，物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/osdi2026-vtc.md#f7) · [原文页](https://arxiv.org/pdf/2604.09558v2#page=8)*
+
+**先看图：** 边1和边2能同时选吗？边3与它们冲突的原因是硬件忙，还是表示的语义约束？
+
+<details><summary>答案与可复用画法</summary>
+
+§5.1：这是另一个由Concat、Transpose构成的计算图，并不是F6的下一步。按图注，候选1与3冲突、2与3冲突、1与2可共存；将c同时映射为a与d的虚拟表示会使部分索引对应多个物理位置，违反映射一一性。这里的选择条件不是调度时间冲突或执行先后关系。
+
+**画法：** 冲突示例用小图和边编号，直接标注相容/互斥关系；说明它是独立反例而不是总览的下一阶段。
+
+</details>
+
+### F8 · 同一候选图的三个合法虚拟张量策略
+
+[![VTC F8：三个points-to策略，灰色物理张量与白色虚拟张量。](../gallery/assets/osdi2026-vtc-F8-59f2e8d39395e482.png)](../gallery/papers/osdi2026-vtc.md#f8)
+
+*固定样本原图 · arXiv:2604.09558v2 PDF，物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/osdi2026-vtc.md#f8) · [原文页](https://arxiv.org/pdf/2604.09558v2#page=9)*
+
+**先看图：** Strategy3没有边，是否意味着没有中间张量？在Strategy2中a/c最终找到哪个物理张量？
+
+<details><summary>答案与可复用画法</summary>
+
+§5.1：回到F6。Strategy1令a/b/c/d都经指向链映射至物理K Cache；Strategy2的b与K Cache为物理张量，a/c指b、d指K Cache；Strategy3无选边且均为物理张量。K Cache作为输入在三种方案中保持物理。三排是兼容策略候选而非三次运行或算法按行执行；§5.2还需按profile估计收益，合法性不等于最优。
+
+**画法：** 多种策略共用节点位置和灰/白语义，仅改变选中边与物理节点状态；图例明确无边意味着保留物理表示而非数据消失。
+
+</details>
+
+[返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)
