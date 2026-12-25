@@ -248,3 +248,41 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 **数据 → 画法：** 画并行上界或理想下界时，图例明确是否估算；同一规模下对照运行条件和资源预算，再用秒、加速比或吞吐做定量比较。 对读 [SP2RINT F2局部探测、F4误差来源的原文导读](../catalog/README.md#reading-guide-dac-2026-sp2rint)；尚不收录其非实验图。
 
 </details>
+
+<a id="balboa-f7"></a>
+## 原图卡：同一数据规模的两种指标：日志坐标的距离和绝对差值不同
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BALBOA F7：主机CPU与NIC数据通路AES处理的延迟柱与吞吐线，纵轴均对数。](../experimental/assets/osdi2026-balboa-F7.png)](../experimental/assets/osdi2026-balboa-F7.png)
+
+**F7，物理 p10，arXiv:2507.20412v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#balboa-f7) · [原文](https://arxiv.org/pdf/2507.20412v1#page=10)。
+
+**先看图：** 柱顶之间的数字是误差线、倍数还是带单位的差值？上下两图的纵轴能直接相加吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.4.1：对照BALBOA datapath与服务器CPU上的加解密路径。图(a)延迟µs，图(b)吞吐MB/s，纵轴均对数。标注为两方案的绝对差值，不是相对提升比例或统计误差。主机和NIC侧评估包含不同完整处理路径，不能仅从两图归因为纯算法计算耗时；正文另讨论更大buffer的CPU吞吐，但图未纳入，不能把那个数当成最后一个图点。
+
+**数据 → 画法：** 跨多个量级比较常用对数坐标，明确每组单位；差值另标单位并与统计误差分开。延迟和吞吐分面保留配对尺寸，不把两者直接合并成一个收益。 对读 [BALBOA F2流水线](../gallery/papers/osdi2026-balboa.md#f2) 与 [F5分项计时](experimental-components-continued.md#balboa-f5)。
+
+</details>
+
+<a id="balboa-f8"></a>
+## 原图卡：同一个开关，两套指标：折线与柱形能否直接互比高度？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BALBOA F8：部署或不部署附加服务，两套吞吐折线和延迟柱形，左右独立纵轴。](../experimental/assets/osdi2026-balboa-F8.png)](../experimental/assets/osdi2026-balboa-F8.png)
+
+**F8，物理 p10，arXiv:2507.20412v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#balboa-f8) · [原文](https://arxiv.org/pdf/2507.20412v1#page=10)。
+
+**先看图：** 红蓝折线与红蓝柱形分别对应哪个量？曲线接近能证明额外服务在所有部署下毫无开销吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.4.2：开启/关闭附加处理时，折线使用左轴吞吐MB/s，柱形使用右轴延迟µs，同色只表示同一配置，不能把折线高度与柱高直接比较。实验作者解释该部署下服务处理与分组流水线重叠，网络条件波动可能导致小差异；图没有置信区间或等效性检验，不据此外推全部工作负载或任意服务。横轴尺寸范围与F7不同。
+
+**数据 → 画法：** 双轴混合图用形态编码量纲、颜色编码共同配置，图例必须完整；如果主张无明显代价，给重复实验及差值/置信范围，而不是只凭重叠图形。 对读 [BALBOA F2流水线](../gallery/papers/osdi2026-balboa.md#f2) 与 [F5分项计时](experimental-components-continued.md#balboa-f5)。
+
+</details>

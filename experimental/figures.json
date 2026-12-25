@@ -6385,6 +6385,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "图注为160 meta-atoms六层系统；位置轴标至48 µm，纵轴标0、3.0E-2、6.0E-2等（F15标至9.0E-2）。三幅空间场没有单独完整色标，定量切片只代表所选剖面；峰值差异与整体归一化误差指标不同，须与F12各层的L2结果互补。不能据图认定制造后精度、端到端准确率或所有输入都成立。"
+    },
+    {
+      "id": "osdi2026-balboa-f7",
+      "source_id": "osdi2026-balboa",
+      "figure": "F7",
+      "physical_page": 10,
+      "asset": "assets/osdi2026-balboa-F7.png",
+      "sha256": "564fcda7b1fe2e49e840d44b3d8d6510e763e6c921b48b93725976e6af90e110",
+      "width": 1470,
+      "height": 2094,
+      "crop_box_pdf_points": [
+        52,
+        70,
+        297,
+        419
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.4.1：对照BALBOA datapath与服务器CPU上的加解密路径。图(a)延迟µs，图(b)吞吐MB/s，纵轴均对数。标注为两方案的绝对差值，不是相对提升比例或统计误差。主机和NIC侧评估包含不同完整处理路径，不能仅从两图归因为纯算法计算耗时；正文另讨论更大buffer的CPU吞吐，但图未纳入，不能把那个数当成最后一个图点。"
+    },
+    {
+      "id": "osdi2026-balboa-f8",
+      "source_id": "osdi2026-balboa",
+      "figure": "F8",
+      "physical_page": 10,
+      "asset": "assets/osdi2026-balboa-F8.png",
+      "sha256": "a86abcfbf962967b0be9c35d85707629263a9306a1e272223bcfb067b628455b",
+      "width": 1518,
+      "height": 870,
+      "crop_box_pdf_points": [
+        315,
+        70,
+        568,
+        215
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.4.2：开启/关闭附加处理时，折线使用左轴吞吐MB/s，柱形使用右轴延迟µs，同色只表示同一配置，不能把折线高度与柱高直接比较。实验作者解释该部署下服务处理与分组流水线重叠，网络条件波动可能导致小差异；图没有置信区间或等效性检验，不据此外推全部工作负载或任意服务。横轴尺寸范围与F7不同。"
     }
   ],
   "sources": {
@@ -7283,8 +7321,8 @@
       "url": "https://arxiv.org/pdf/2507.20412v1",
       "bytes": 1216058,
       "sha256": "acbe84c7e24432b659b89eac0c74c958c3da3aa93137a9ac7139bce9726384a7",
-      "license_evidence": "Exact https://arxiv.org/abs/2507.20412v1 explicitly links CC BY 4.0; F4/F5/F6, captions and §§6–6.3 inspected; no separate third-party attribution or restriction identified in these plots. F1 separately held as source link. Same source digest; F10/F11 captions and §8.2 inspected, no separately credited elements visible. F9 test setups with icons remain source link only.",
-      "modifications": "Whole F4/F5/F6 individually cropped at 432 dpi with axes, labels, panels and values retained; main captions excluded; no redraw or recoloring. Whole F10/F11 cropped at 432 dpi with axes, legends and delta annotations.",
+      "license_evidence": "Exact https://arxiv.org/abs/2507.20412v1 explicitly links CC BY 4.0; F4/F5/F6, captions and §§6–6.3 inspected; no separate third-party attribution or restriction identified in these plots. F1 separately held as source link. Same source digest; F10/F11 captions and §8.2 inspected, no separately credited elements visible. F9 test setups with icons remain source link only. 同一精确CC BY 4.0预印本，复核F7/F8、图注、§6.4.1–6.4.2，无单独第三方图像署名或额外许可。",
+      "modifications": "Whole F4/F5/F6 individually cropped at 432 dpi with axes, labels, panels and values retained; main captions excluded; no redraw or recoloring. Whole F10/F11 cropped at 432 dpi with axes, legends and delta annotations. F7/F8完整图432 dpi裁切栅格化，保留坐标、图例、面板标签及差值标注。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
