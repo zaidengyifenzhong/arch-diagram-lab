@@ -1007,3 +1007,117 @@ F9 与 F8 使用同一数据，但按达到给定精度的 Herbie 输出程序�
 **数据 → 画法：** 前后使用一致分组和颜色；图轴若采用对数，则直接标注比例定义。缺柱、零值或低于检测限应在图例中分别解释。 对读 [F2 模型参数关系](design-systems.md#dice-model-parameters)、[F11 路由器反馈](design-systems.md#dice-router-feedback) 与 [F12 实机验证](experimental-validation.md#dicephy-f12)。局部建模结果不能代替整机测量。
 
 </details>
+
+<a id="dicephy-f15"></a>
+## 原图卡：DICE PHY F15：链路符号吞吐配置与平均包延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![逐负载分组柱对比2到32 symbols/cycle的目标包延迟](../experimental/assets/isca-2026-dicephy-F15.png)](../experimental/assets/isca-2026-dicephy-F15.png)
+
+**F15，物理 p11，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f15) · [原文](https://arxiv.org/pdf/2607.24221v2#page=11)。
+
+**先看图：** 符号每周期与物理线路每秒传输次数可以直接等同吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-B3 扫描模型的每周期符号数2–32，按2 symbols/cycle配置归一化平均包延迟（APL），不同负载各自基线。横轴为应用类别，图例是模型配置而非时间或多个实施方案；实际每秒物理符号率还取决于对应周期及链路组织，不能只由图给出 GB/s。文中报告高符号率边际收益递减，但此图只是模拟目标网络延迟，不是吞吐率实测或仿真器运行速度。
+
+**数据 → 画法：** 几个离散硬件配置在多个应用上的敏感性适合分组柱，明确扫描单位和组内基线；后续用同配置执行时间对读。 对读 [F2 物理层模型参数](design-systems.md#dice-model-parameters)、[F3 目标延迟分解](experimental-components-continued.md#dicephy-f3) 与 [F21 宿主机时间](experimental-components-continued.md#dicephy-f21)。
+
+</details>
+
+<a id="dicephy-f16"></a>
+## 原图卡：DICE PHY F16：链路配置的应用级执行时间
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![相同链路配置与负载下的归一化应用执行时间柱](../experimental/assets/isca-2026-dicephy-F16.png)](../experimental/assets/isca-2026-dicephy-F16.png)
+
+**F16，物理 p11，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f16) · [原文](https://arxiv.org/pdf/2607.24221v2#page=11)。
+
+**先看图：** F15 包延迟减半是否必然令 F16 程序时间减半？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-B3 同样归一化至2 symbols/cycle，指标从平均包延迟改为应用执行时间。通信密集负载改善较明显，而 leela、radiosity 等受影响小。不能用 F15 的延迟相对值当执行时间比例，也不能反推单位时间内总包数；无实际秒数且属于同一模拟评估。
+
+**数据 → 画法：** 配对机制指标与端到端指标用同顺序及配置图例，保留不同纵轴名称；不要把两组柱合成一个提升百分比。 对读 [F2 物理层模型参数](design-systems.md#dice-model-parameters)、[F3 目标延迟分解](experimental-components-continued.md#dicephy-f3) 与 [F21 宿主机时间](experimental-components-continued.md#dicephy-f21)。
+
+</details>
+
+<a id="dicephy-f17"></a>
+## 原图卡：DICE PHY F17：IOD 延迟参数与包平均延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![1、3、5周期配置下各负载的目标网络延迟分组柱](../experimental/assets/isca-2026-dicephy-F17.png)](../experimental/assets/isca-2026-dicephy-F17.png)
+
+**F17，物理 p11，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f17) · [原文](https://arxiv.org/pdf/2607.24221v2#page=11)。
+
+**先看图：** 图注写 IOD link latency，正文讲的是 router latency，能直接当物理链路传播时间看吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-B4 明确说改变 IOD router latency，F17/F18 图注却称 IOD link latency；图例仅标1/3/5周期。本文保留原图术语差异，按正文解释为 IOD 路由器延迟参数扫描，不推断具体物理传播时间。APL 是目标包平均延迟，1-cycle柱为可见归一化参照（约1），并不意味着绝对APL为1周期。
+
+**数据 → 画法：** 参数名同时放在图例和坐标说明；图注与方法术语不一致时先记录核对，不擅自改原图。 对读 [F2 物理层模型参数](design-systems.md#dice-model-parameters)、[F3 目标延迟分解](experimental-components-continued.md#dicephy-f3) 与 [F21 宿主机时间](experimental-components-continued.md#dicephy-f21)。
+
+</details>
+
+<a id="dicephy-f18"></a>
+## 原图卡：DICE PHY F18：IOD 配置对应用执行时间的影响
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![同一1、3、5周期配置的归一化执行时间](../experimental/assets/isca-2026-dicephy-F18.png)](../experimental/assets/isca-2026-dicephy-F18.png)
+
+**F18，物理 p11，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f18) · [原文](https://arxiv.org/pdf/2607.24221v2#page=11)。
+
+**先看图：** 每个负载都受相同百分比影响吗？1-cycle柱等于程序运行了1周期吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-B4 讨论通过 IOD 的通信比例，leela、radio 等计算密集应用受影响小；bfs、cc 等跨片通信较多时更敏感。图注仍用 link、正文用 router，和 F17 一并记录。图例的周期数是模型参数，纵轴的归一化执行时间无量纲，以1-cycle配置为可见组内参照；无法得知真实芯片或宿主机耗时。
+
+**数据 → 画法：** 对同一参数扫描使用一致配色及排序，另给应用级结果；差异要结合路径使用比例，而非所有负载整体平均。 对读 [F2 物理层模型参数](design-systems.md#dice-model-parameters)、[F3 目标延迟分解](experimental-components-continued.md#dicephy-f3) 与 [F21 宿主机时间](experimental-components-continued.md#dicephy-f21)。
+
+</details>
+
+<a id="dicephy-f19"></a>
+## 原图卡：DICE PHY F19：共享缓存范围与目标包延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![单片、Garnet/DICE及全局/局部共享LLC五组的归一化平均包延迟](../experimental/assets/isca-2026-dicephy-F19.png)](../experimental/assets/isca-2026-dicephy-F19.png)
+
+**F19，物理 p12，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f19) · [原文](https://arxiv.org/pdf/2607.24221v2#page=12)。
+
+**先看图：** GS／LS表示模型不同，还是缓存共享组织不同？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-B5 比较全局共享 LLC（GS）及局部共享 LLC（LS），在 HG 与 DICE 模型下分别构成配置；另有单片基线。此处为 multi-programmed workloads：同一基准的多个独立进程在不同片上同时运行，不是 F23 多线程共享同一程序的试验。图内柱高为相对单片的目标平均包延迟，不能据柱推断绝对周期或所有跨片访问比例。
+
+**数据 → 画法：** 两因素组合用成组图例明确模型和硬件配置，有额外参考组则单独标识；必要时另给硬件结构图说明共享范围。 对读 [F2 物理层模型参数](design-systems.md#dice-model-parameters)、[F3 目标延迟分解](experimental-components-continued.md#dicephy-f3) 与 [F21 宿主机时间](experimental-components-continued.md#dicephy-f21)。
+
+</details>
+
+<a id="dicephy-f20"></a>
+## 原图卡：DICE PHY F20：共享缓存范围与应用执行时间
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![同五组缓存组织及模拟器模型的归一化执行时间](../experimental/assets/isca-2026-dicephy-F20.png)](../experimental/assets/isca-2026-dicephy-F20.png)
+
+**F20，物理 p12，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f20) · [原文](https://arxiv.org/pdf/2607.24221v2#page=12)。
+
+**先看图：** 为什么 F19 某些平均包延迟高出数倍，F20 的程序时间却不等比例增长？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-B5 同配置切换至目标执行时间指标，局部共享时不少负载接近单片，但全局共享与 DICE 的差距随应用变化；此结果来自相同多程序模拟设置，而不是对量产全局共享或局部共享处理器的直接测量。另注意 F23 是全局共享 LLC 上的单／多线程对比，不应以此图自动推断多线程的 GS 与 LS 差异。
+
+**数据 → 画法：** 并列两个因子对照图分别回答局部代价及系统影响，明确二者归一化参照与负载形态；不把相同配置的两张图当独立重复实验。 对读 [F2 物理层模型参数](design-systems.md#dice-model-parameters)、[F3 目标延迟分解](experimental-components-continued.md#dicephy-f3) 与 [F21 宿主机时间](experimental-components-continued.md#dicephy-f21)。
+
+</details>

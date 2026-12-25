@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **295 张实验原图（57 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **301 张实验原图（57 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,7 +10,7 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/isca-2026-dicephy-F22.png" alt="bfs 的采样 flit 延迟、密度直方和三个负载的 IPC 柱" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/isca-2026-dicephy-F12.png" alt="真实 AMD EPYC、DICE 与 HG 源核至目标核最大通信延迟曲线" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/isca-2026-dicephy-F14.png" alt="纠错后六种信号质量与各应用的对数柱形图" width="240">](experimental-browse.md#browse-sensitivity) |
+| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/isca-2026-dicephy-F20.png" alt="同五组缓存组织及模拟器模型的归一化执行时间" width="240">](experimental-browse.md#browse-sensitivity) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/isca-2026-dicephy-F8.png" alt="两种信号质量下符号电压分布、计数和颜色刻度" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/isca-2026-chime-F16.png" alt="CHIME F16：左六种预填充/解码批量组合的PCIe开销百分比；右四种配置的能耗堆叠，FC、Attn、BG、Other。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
@@ -19,12 +19,13 @@
 - [缩略图：时间、验证、参数](experimental-browse.md)。
 - [缩略图：分解、成本](experimental-browse-analysis.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
+- [选图矩阵：更多原图范例](experimental-selection-examples.md)。
 - [时间序列](experimental-time.md)：24 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：39 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
-- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：52 张完整原图。
+- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：58 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：9 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：23 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
@@ -1172,6 +1173,24 @@
 
 <a id="dicephy-f14"></a>
 [dicephy-f14](experimental-sensitivity-continued.md#dicephy-f14)
+
+<a id="dicephy-f15"></a>
+[dicephy-f15](experimental-sensitivity-continued.md#dicephy-f15)
+
+<a id="dicephy-f16"></a>
+[dicephy-f16](experimental-sensitivity-continued.md#dicephy-f16)
+
+<a id="dicephy-f17"></a>
+[dicephy-f17](experimental-sensitivity-continued.md#dicephy-f17)
+
+<a id="dicephy-f18"></a>
+[dicephy-f18](experimental-sensitivity-continued.md#dicephy-f18)
+
+<a id="dicephy-f19"></a>
+[dicephy-f19](experimental-sensitivity-continued.md#dicephy-f19)
+
+<a id="dicephy-f20"></a>
+[dicephy-f20](experimental-sensitivity-continued.md#dicephy-f20)
 
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)

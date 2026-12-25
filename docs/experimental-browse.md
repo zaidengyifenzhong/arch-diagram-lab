@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **295 张实验原图（57 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **301 张实验原图（57 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -106,6 +106,12 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **DICE PHY F20：共享缓存范围与应用执行时间**<br>[<img src="../experimental/assets/isca-2026-dicephy-F20.png" alt="同五组缓存组织及模拟器模型的归一化执行时间" width="260">](../experimental/assets/isca-2026-dicephy-F20.png)<br>[读法](experimental-sensitivity-continued.md#dicephy-f20) · [署名](../experimental/README.md#dicephy-f20) | 并列两个因子对照图分别回答局部代价及系统影响，明确二者归一化参照与负载形态；不把相同配置的两张图当独立重复实验。 |
+| **DICE PHY F19：共享缓存范围与目标包延迟**<br>[<img src="../experimental/assets/isca-2026-dicephy-F19.png" alt="单片、Garnet/DICE及全局/局部共享LLC五组的归一化平均包延迟" width="260">](../experimental/assets/isca-2026-dicephy-F19.png)<br>[读法](experimental-sensitivity-continued.md#dicephy-f19) · [署名](../experimental/README.md#dicephy-f19) | 两因素组合用成组图例明确模型和硬件配置，有额外参考组则单独标识；必要时另给硬件结构图说明共享范围。 |
+| **DICE PHY F18：IOD 配置对应用执行时间的影响**<br>[<img src="../experimental/assets/isca-2026-dicephy-F18.png" alt="同一1、3、5周期配置的归一化执行时间" width="260">](../experimental/assets/isca-2026-dicephy-F18.png)<br>[读法](experimental-sensitivity-continued.md#dicephy-f18) · [署名](../experimental/README.md#dicephy-f18) | 对同一参数扫描使用一致配色及排序，另给应用级结果；差异要结合路径使用比例，而非所有负载整体平均。 |
+| **DICE PHY F17：IOD 延迟参数与包平均延迟**<br>[<img src="../experimental/assets/isca-2026-dicephy-F17.png" alt="1、3、5周期配置下各负载的目标网络延迟分组柱" width="260">](../experimental/assets/isca-2026-dicephy-F17.png)<br>[读法](experimental-sensitivity-continued.md#dicephy-f17) · [署名](../experimental/README.md#dicephy-f17) | 参数名同时放在图例和坐标说明；图注与方法术语不一致时先记录核对，不擅自改原图。 |
+| **DICE PHY F16：链路配置的应用级执行时间**<br>[<img src="../experimental/assets/isca-2026-dicephy-F16.png" alt="相同链路配置与负载下的归一化应用执行时间柱" width="260">](../experimental/assets/isca-2026-dicephy-F16.png)<br>[读法](experimental-sensitivity-continued.md#dicephy-f16) · [署名](../experimental/README.md#dicephy-f16) | 配对机制指标与端到端指标用同顺序及配置图例，保留不同纵轴名称；不要把两组柱合成一个提升百分比。 |
+| **DICE PHY F15：链路符号吞吐配置与平均包延迟**<br>[<img src="../experimental/assets/isca-2026-dicephy-F15.png" alt="逐负载分组柱对比2到32 symbols/cycle的目标包延迟" width="260">](../experimental/assets/isca-2026-dicephy-F15.png)<br>[读法](experimental-sensitivity-continued.md#dicephy-f15) · [署名](../experimental/README.md#dicephy-f15) | 几个离散硬件配置在多个应用上的敏感性适合分组柱，明确扫描单位和组内基线；后续用同配置执行时间对读。 |
 | **DICE PHY F14：纠错后错误率与 F13 对照**<br>[<img src="../experimental/assets/isca-2026-dicephy-F14.png" alt="纠错后六种信号质量与各应用的对数柱形图" width="260">](../experimental/assets/isca-2026-dicephy-F14.png)<br>[读法](experimental-sensitivity-continued.md#dicephy-f14) · [署名](../experimental/README.md#dicephy-f14) | 前后使用一致分组和颜色；图轴若采用对数，则直接标注比例定义。缺柱、零值或低于检测限应在图例中分别解释。 |
 | **DICE PHY F13：纠错前错误率按负载分类柱状图**<br>[<img src="../experimental/assets/isca-2026-dicephy-F13.png" alt="六种基线信号质量下逐应用前置 flit 错误率对数柱组" width="260">](../experimental/assets/isca-2026-dicephy-F13.png)<br>[读法](experimental-sensitivity-continued.md#dicephy-f13) · [署名](../experimental/README.md#dicephy-f13) | 多个类别和少量参数组可用分组柱状图；强调默认基线时在图例明说，不把颜色视为变量数值。 |
 | **DICE PHY F10：有条件的译码迭代次数小提琴图**<br>[<img src="../experimental/assets/isca-2026-dicephy-F10.png" alt="两种信号质量与四种冗余配置的迭代分布小提琴图" width="260">](../experimental/assets/isca-2026-dicephy-F10.png)<br>[读法](experimental-sensitivity-continued.md#dicephy-f10) · [署名](../experimental/README.md#dicephy-f10) | 小提琴图用于展示分布形状，离散迭代次数应明确取值与受限样本范围；配套失败率或未收敛计数，而不是把省略样本当0。 |

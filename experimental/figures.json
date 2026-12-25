@@ -5606,6 +5606,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§IV-B2 与下一页正文报告纠错后 FER，并称平均纠正原始错误的97.8%，剩余2.2%需重传；这是相对原始错误数的比例，不是全部 flit 中2.2%出错。F13/F14 的纵轴都是对数，柱高差不能直接转成算术比例；没有绘出柱的组不能自动等同于0、没有样本明细亦不足以重算整体加权比例。这里是模型运行的误码评估，非真实链路现场统计。"
+    },
+    {
+      "id": "isca-2026-dicephy-f15",
+      "source_id": "isca-2026-dicephy",
+      "figure": "F15",
+      "physical_page": 11,
+      "asset": "assets/isca-2026-dicephy-F15.png",
+      "sha256": "e5327765262789935aebd2bce8c7cdc0ff2e34c9d228a2223ec36411fb74cd1c",
+      "width": 1494,
+      "height": 522,
+      "crop_box_pdf_points": [
+        51,
+        48,
+        300,
+        135
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-B3 扫描模型的每周期符号数2–32，按2 symbols/cycle配置归一化平均包延迟（APL），不同负载各自基线。横轴为应用类别，图例是模型配置而非时间或多个实施方案；实际每秒物理符号率还取决于对应周期及链路组织，不能只由图给出 GB/s。文中报告高符号率边际收益递减，但此图只是模拟目标网络延迟，不是吞吐率实测或仿真器运行速度。"
+    },
+    {
+      "id": "isca-2026-dicephy-f16",
+      "source_id": "isca-2026-dicephy",
+      "figure": "F16",
+      "physical_page": 11,
+      "asset": "assets/isca-2026-dicephy-F16.png",
+      "sha256": "ec26b579a70d435d33b268f33ae336a5621b108e352d74d79f31bc0a6f7176b9",
+      "width": 1494,
+      "height": 564,
+      "crop_box_pdf_points": [
+        51,
+        166,
+        300,
+        260
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-B3 同样归一化至2 symbols/cycle，指标从平均包延迟改为应用执行时间。通信密集负载改善较明显，而 leela、radiosity 等受影响小。不能用 F15 的延迟相对值当执行时间比例，也不能反推单位时间内总包数；无实际秒数且属于同一模拟评估。"
+    },
+    {
+      "id": "isca-2026-dicephy-f17",
+      "source_id": "isca-2026-dicephy",
+      "figure": "F17",
+      "physical_page": 11,
+      "asset": "assets/isca-2026-dicephy-F17.png",
+      "sha256": "85d2983f2ddbf926ed69827a804bbf7a9365ae4ee641eb122d16967753cd5630",
+      "width": 1500,
+      "height": 528,
+      "crop_box_pdf_points": [
+        312,
+        48,
+        562,
+        136
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-B4 明确说改变 IOD router latency，F17/F18 图注却称 IOD link latency；图例仅标1/3/5周期。本文保留原图术语差异，按正文解释为 IOD 路由器延迟参数扫描，不推断具体物理传播时间。APL 是目标包平均延迟，1-cycle柱为可见归一化参照（约1），并不意味着绝对APL为1周期。"
+    },
+    {
+      "id": "isca-2026-dicephy-f18",
+      "source_id": "isca-2026-dicephy",
+      "figure": "F18",
+      "physical_page": 11,
+      "asset": "assets/isca-2026-dicephy-F18.png",
+      "sha256": "ef930df9e449de15199bf3488cb94f2838f54f705af2020e2307b082b2124b62",
+      "width": 1500,
+      "height": 564,
+      "crop_box_pdf_points": [
+        312,
+        166,
+        562,
+        260
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-B4 讨论通过 IOD 的通信比例，leela、radio 等计算密集应用受影响小；bfs、cc 等跨片通信较多时更敏感。图注仍用 link、正文用 router，和 F17 一并记录。图例的周期数是模型参数，纵轴的归一化执行时间无量纲，以1-cycle配置为可见组内参照；无法得知真实芯片或宿主机耗时。"
+    },
+    {
+      "id": "isca-2026-dicephy-f19",
+      "source_id": "isca-2026-dicephy",
+      "figure": "F19",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-dicephy-F19.png",
+      "sha256": "bd8c1f2a76bc8b9f528b2362edfc6707d15a963cf9617644570132008ade36cb",
+      "width": 1494,
+      "height": 528,
+      "crop_box_pdf_points": [
+        51,
+        48,
+        300,
+        136
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-B5 比较全局共享 LLC（GS）及局部共享 LLC（LS），在 HG 与 DICE 模型下分别构成配置；另有单片基线。此处为 multi-programmed workloads：同一基准的多个独立进程在不同片上同时运行，不是 F23 多线程共享同一程序的试验。图内柱高为相对单片的目标平均包延迟，不能据柱推断绝对周期或所有跨片访问比例。"
+    },
+    {
+      "id": "isca-2026-dicephy-f20",
+      "source_id": "isca-2026-dicephy",
+      "figure": "F20",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-dicephy-F20.png",
+      "sha256": "8607361eb01418caff41899b119464649e7c420837455f1a088544c815c3c8ea",
+      "width": 1494,
+      "height": 540,
+      "crop_box_pdf_points": [
+        51,
+        170,
+        300,
+        260
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-B5 同配置切换至目标执行时间指标，局部共享时不少负载接近单片，但全局共享与 DICE 的差距随应用变化；此结果来自相同多程序模拟设置，而不是对量产全局共享或局部共享处理器的直接测量。另注意 F23 是全局共享 LLC 上的单／多线程对比，不应以此图自动推断多线程的 GS 与 LS 差异。"
     }
   ],
   "sources": {
@@ -6762,8 +6876,8 @@
       "url": "https://arxiv.org/pdf/2607.24221v2",
       "bytes": 2697425,
       "sha256": "51b4500eacf8b0183f528ebd0ce3b18a1510472c892548f51944459883862992",
-      "license_evidence": "Exact arXiv v2 CC BY 4.0 license previously verified; exact PDF SHA-256 matches gallery/licenses.json. F3, F12, F21–F23 visual contents, captions and §§I, IV-B1, IV-C/D reviewed for separate third-party credits; no separate image ownership identified. F5/F8/F9/F10/F13/F14 additionally reviewed against §§III-C/E/G and IV-B2; no separate figure credit identified.",
-      "modifications": "Whole F3/F12/F21/F22/F23 cropped and rasterized at 432 dpi; captions and adjacent text excluded, figures unchanged. Whole F5/F8/F9/F10/F13/F14 cropped at 432 dpi, retaining units, panels, legends and explicit labels.",
+      "license_evidence": "Exact arXiv v2 CC BY 4.0 license previously verified; exact PDF SHA-256 matches gallery/licenses.json. F3, F12, F21–F23 visual contents, captions and §§I, IV-B1, IV-C/D reviewed for separate third-party credits; no separate image ownership identified. F5/F8/F9/F10/F13/F14 additionally reviewed against §§III-C/E/G and IV-B2; no separate figure credit identified. F15–F20 visual contents, captions and §IV-B3–5 additionally reviewed; no separate image credit identified.",
+      "modifications": "Whole F3/F12/F21/F22/F23 cropped and rasterized at 432 dpi; captions and adjacent text excluded, figures unchanged. Whole F5/F8/F9/F10/F13/F14 cropped at 432 dpi, retaining units, panels, legends and explicit labels. Whole F15–F20 cropped and rasterized at 432 dpi, retaining axes, legends and all workload labels.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
