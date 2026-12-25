@@ -79,3 +79,22 @@ Table 1将等级0/I/II/III/IV对应0/2/4/8/16个router，而非等距增加的ro
 **数据 → 画法：** 若关心相对代价，把原始单位分图转换成同定义百分比，零线与正负均保留，注明基线及不同分面轴范围。 对读 [F1/F2拓扑与局部逻辑](design-organization.md#obnocs-topology-switch) · [F12另一种表示](#obnocs-f12)。
 
 </details>
+
+<a id="obnocs-f14"></a>
+## 原图卡：同一纵轴能否混用未标单位的Slack与关键路径百分比？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ObNoCs F14：LUTSoC各保护级别的Slack与Critical Path Overhead折线。](../experimental/assets/arxiv-2023-obnocs-F14.png)](../experimental/assets/arxiv-2023-obnocs-F14.png)
+
+**F14，物理 p17，arXiv:2307.05815v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#obnocs-f14) · [原文](https://arxiv.org/pdf/2307.05815v1#page=17)。
+
+**先看图：** 红线11.27与绿线95.75可以相减为84.48个百分点吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router，是离散等级而非线性router数；绿色为相对关键路径开销（0、14.08、24.23、73.45、95.75%），红色Slack图例未标单位，图和相邻正文不足以确认其单位或符号约定。两个序列共用纵轴Timing Parameters，但不能将红线解读为百分比，更不能相减或直接比较增长幅度。正文称结果来自Quartus Timing Analyzer报告，脚注4明确为pre-synthesis估计、尚需FPGA实现与后综合时序对照；不是实测端到端时延或安全强度。
+
+**数据 → 画法：** 当同一配置下有不同单位的指标，宜分别分面并明确轴单位、基准及估计阶段；若单位缺失，保留缺口，不擅填ns或%。 对读 [F12绝对资源](#obnocs-f12) 与 [F13相对资源开销](#obnocs-f13)。
+
+</details>

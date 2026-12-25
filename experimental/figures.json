@@ -3687,6 +3687,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "正文以各自未保护SoC为基准。F13以(资源量−基线)/基线表达百分比，负值是寄存器使用量减少，不是总面积下降；ALM内部包含寄存器，综合优化可能引起资源映射变化。第三面板纵轴范围与前两面板不同，不能横向比较线段斜率而忽略刻度。作者报告平均ALM+5.68%、功率+2.41%、寄存器−23.46%，不能相加为总资源开销；图非安全强度或ASIC实测结果。"
+    },
+    {
+      "id": "arxiv-2023-obnocs-f14",
+      "source_id": "arxiv-2023-obnocs",
+      "figure": "F14",
+      "physical_page": 17,
+      "asset": "assets/arxiv-2023-obnocs-F14.png",
+      "sha256": "11c662ee88589ed62df5c9add96f512635ae2458a27ac2dc7cd0493466ebeced",
+      "width": 1830,
+      "height": 1110,
+      "crop_box_pdf_points": [
+        87,
+        89,
+        392,
+        274
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router，是离散等级而非线性router数；绿色为相对关键路径开销（0、14.08、24.23、73.45、95.75%），红色Slack图例未标单位，图和相邻正文不足以确认其单位或符号约定。两个序列共用纵轴Timing Parameters，但不能将红线解读为百分比，更不能相减或直接比较增长幅度。正文称结果来自Quartus Timing Analyzer报告，脚注4明确为pre-synthesis估计、尚需FPGA实现与后综合时序对照；不是实测端到端时延或安全强度。"
     }
   ],
   "sources": {
@@ -4523,8 +4542,8 @@
       "url": "https://arxiv.org/pdf/2307.05815v1",
       "bytes": 2114147,
       "sha256": "319119e7a0dd235c67c4c3a608b1b39aa8017e734e2027e29f31fcfc61c5bed4",
-      "license_evidence": "Exact https://arxiv.org/abs/2307.05815v1 explicitly links CC BY 4.0; first page, F12/F13, captions and evaluation section inspected; no separate third-party figure attribution or restriction.",
-      "modifications": "Whole F12/F13 individually cropped at 432 dpi; axes, labels, colors, line patterns, legend and panel letters retained; numbered main captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact https://arxiv.org/abs/2307.05815v1 explicitly links CC BY 4.0; first page, F12/F13/F14, captions and evaluation section inspected; no separate third-party figure attribution or restriction.",
+      "modifications": "Whole F12/F13/F14 individually cropped at 432 dpi; axes, labels, colors, line patterns, legend and panel letters retained; numbered main captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

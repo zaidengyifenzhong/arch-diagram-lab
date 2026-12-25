@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **194 张实验原图（41 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **195 张实验原图（41 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -85,6 +85,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **同一纵轴能否混用未标单位的Slack与关键路径百分比？**<br>[<img src="../experimental/assets/arxiv-2023-obnocs-F14.png" alt="ObNoCs F14：LUTSoC各保护级别的Slack与Critical Path Overhead折线。" width="260">](../experimental/assets/arxiv-2023-obnocs-F14.png)<br>[读法](experimental-sensitivity-continued.md#obnocs-f14) · [署名](../experimental/README.md#obnocs-f14) | 当同一配置下有不同单位的指标，宜分别分面并明确轴单位、基准及估计阶段；若单位缺失，保留缺口，不擅填ns或%。 |
 | **逐级改变保护范围，三种资源的绝对值如何展示？**<br>[<img src="../experimental/assets/arxiv-2023-obnocs-F12.png" alt="ObNoCs F12：三种SoC在级别0–4的功率、ALM数量、逻辑寄存器数量分组柱。" width="260">](../experimental/assets/arxiv-2023-obnocs-F12.png)<br>[读法](experimental-sensitivity-continued.md#obnocs-f12) · [署名](../experimental/README.md#obnocs-f12) | 用分组三面板展示不同单位的绝对量；级别标签为有序离散配置，注明实际配置与聚合方式。 |
 | **绝对资源趋势如何转换成有符号开销比例？**<br>[<img src="../experimental/assets/arxiv-2023-obnocs-F13.png" alt="ObNoCs F13：MultiSoC/LUTSoC/FlashSoC分面，功率、逻辑寄存器、ALM相对开销折线。" width="260">](../experimental/assets/arxiv-2023-obnocs-F13.png)<br>[读法](experimental-sensitivity-continued.md#obnocs-f13) · [署名](../experimental/README.md#obnocs-f13) | 若关心相对代价，把原始单位分图转换成同定义百分比，零线与正负均保留，注明基线及不同分面轴范围。 |
 | **固定Tile总数时，SRAM容量与带宽配置如何共同变化？**<br>[<img src="../experimental/assets/arxiv-2023-dcra-F5.png" alt="DCRA F5：128与32 tiles/HBM通道，七种SRAM配置的三排相对指标分组柱。" width="260">](../experimental/assets/arxiv-2023-dcra-F5.png)<br>[读法](experimental-sensitivity-continued.md#dcra-f5) · [署名](../experimental/README.md#dcra-f5) | 离散双变量用一致颜色/纹理的分组柱，分面表示三种指标；固定总规模不等于固定带宽或成本，不可用单因素因果解释。 |
