@@ -7087,6 +7087,50 @@
       "attribution": "Marcelo Orenes-Vera, Esin Tureci, Margaret Martonosi, David Wentzlaff. DCRA: A Distributed Chiplet-based Reconfigurable Architecture for Irregular Applications. Version: arXiv:2311.15443v1, 26 November 2023, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2311.15443. Source: https://arxiv.org/pdf/2311.15443v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "DCRA F3：128×128 Tile封装，16个32×32计算Die与HBM交错、绿色I/O及球栅区域。",
       "source_note": "§III-C：黄色DCRA与粉色HBM按列交错，外围绿色I/O、球栅点在图边。示例128×128 tiles=4×4个32×32 tile die，不是F2每维16 tile的同一个配置。作者将DCRA↔其专属HBM互连放在被动interposer，DCRA↔DCRA连接走有机基板；内存控制器在DCRA die。图展示集成位置和数量如何改变计算、容量和对外带宽比例，不给出实际HBM容量、布线长度、总Gb/s或面积，不可把16个计算Die加上16个HBM计为32个等价计算Die。"
+    },
+    {
+      "id": "arxiv-2023-dcra-F1-cab833109ec8a90f",
+      "asset": "assets/arxiv-2023-dcra-F1-cab833109ec8a90f.png",
+      "paper_id": "arxiv-2023-dcra",
+      "paper_short": "DCRA · arXiv v1 · 样本外补充",
+      "paper_title": "DCRA: A Distributed Chiplet-based Reconfigurable Architecture for Irregular Applications",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "同一计算Die的两种封装剖面与局部放大",
+      "category": "非实验图",
+      "pdf_page": 1,
+      "width": 1524,
+      "height": 1572,
+      "source_url": "https://arxiv.org/pdf/2311.15443v1",
+      "source_page_url": "https://arxiv.org/pdf/2311.15443v1#page=1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Marcelo Orenes-Vera, Esin Tureci, Margaret Martonosi, David Wentzlaff. DCRA: A Distributed Chiplet-based Reconfigurable Architecture for Irregular Applications. Version: arXiv:2311.15443v1, 26 November 2023, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2311.15443. Source: https://arxiv.org/pdf/2311.15443v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "DCRA F1：仅DCRA的多封装板与DCRA/HBM单封装，局部Die与HBM连接尺寸。",
+      "source_note": "图注及§I、§III-C：上图使用相同32×32 tile DCRA die（尺寸按256KB SRAM/tile），多封装板侧重求解时间；下图加入HBM、被动中介层与有机基板，侧重每美元吞吐。局部放大显示微凸点位置、Die-to-Die PHY及控制器；灰色interposer连相邻DCRA/HBM，蓝色基板连接计算Die。虚线是放大区域，不是数据请求。图示设计目标不等于实测性能；F4每tile 512KB，不是图中尺寸配置。"
+    },
+    {
+      "id": "arxiv-2023-dcra-F12-9946a4e1a30a71b9",
+      "asset": "assets/arxiv-2023-dcra-F12-9946a4e1a30a71b9.png",
+      "paper_id": "arxiv-2023-dcra",
+      "paper_short": "DCRA · arXiv v1 · 样本外补充",
+      "paper_title": "DCRA: A Distributed Chiplet-based Reconfigurable Architecture for Irregular Applications",
+      "figure_number": 12,
+      "figure_title": "图 12",
+      "figure_type": "按工作负载、部署与目标选择硬件配置的决策树",
+      "category": "非实验图",
+      "pdf_page": 12,
+      "width": 1536,
+      "height": 1224,
+      "source_url": "https://arxiv.org/pdf/2311.15443v1",
+      "source_page_url": "https://arxiv.org/pdf/2311.15443v1#page=12",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 12 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Marcelo Orenes-Vera, Esin Tureci, Margaret Martonosi, David Wentzlaff. DCRA: A Distributed Chiplet-based Reconfigurable Architecture for Irregular Applications. Version: arXiv:2311.15443v1, 26 November 2023, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2311.15443. Source: https://arxiv.org/pdf/2311.15443v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 12 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "DCRA F12：稀疏性、偏斜、集群/边缘、数据规模与目标指标映射到SRAM/HBM等配置。",
+      "source_note": "图注、§V、§VI：这是作者将评价归纳为设计建议的决策树，不是硬件执行过程。上层以稀疏／稠密与偏斜选择PU数、频率、SRAM；下层区分集群和边缘，根据规模、功耗及性能／成本目标选择I/O、SRAM/HBM。边缘部署取舍是作者预期，不能当作已测结果。Huge/Mid未在树内给统一数值界限；16 chiplets是该分支方案，不是普遍最优。对读F4的三目标对比与F8的成本/能效。"
     }
   ],
   "paper_objects": [
@@ -10512,10 +10556,17 @@
       "paper_id": "arxiv-2023-dcra",
       "primary_object": "专用加速器与可重构/存内计算平台",
       "specific_object": "面向不规则稀疏工作负载的可重构芯粒网络与存储配置（样本外）",
-      "conditional_design_advice": "画分层可配置NoC与封装布局时分别明确逻辑拓扑、物理布线与资源数；不同尺寸示例不拼成同一配置。",
-      "this_paper_figure_sequence": "F2（p5）Tile/Die两级NoC → F3（p5）DCRA/HBM封装布局；F4–12为性能、能效、成本评价。",
+      "conditional_design_advice": "画分层可配置NoC与封装布局时分别明确逻辑拓扑、物理布线与资源数；不同尺寸示例不拼成同一配置。 剖面和顶视图各自标明尺寸；总结树列明条件和优化目标，不替代实验。",
+      "this_paper_figure_sequence": "F1（p1）封装剖面 → F2（p5）Tile/Die两级NoC → F3（p5）DCRA/HBM封装布局 → F4–F11为评价 → F12（p12）配置选择指南。",
       "source_ambiguity_or_scope": "arXiv:2311.15443v1，2023-11-26，15页预印本，不声明最终会议排版。F2每维16 tiles、F3每维32 tiles/die；非同一配置。",
       "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            1
+          ],
+          "url": "https://arxiv.org/pdf/2311.15443v1#page=1"
+        },
         {
           "figure_id": "F2",
           "pdf_pages": [
@@ -10529,9 +10580,16 @@
             5
           ],
           "url": "https://arxiv.org/pdf/2311.15443v1#page=5"
+        },
+        {
+          "figure_id": "F12",
+          "pdf_pages": [
+            12
+          ],
+          "url": "https://arxiv.org/pdf/2311.15443v1#page=12"
         }
       ]
     }
   ],
-  "coverage_note": "当前图库收录80篇论文的320个非实验图示条目（317个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA 共41篇／137条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录80篇论文的322个非实验图示条目（319个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA 共41篇／139条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

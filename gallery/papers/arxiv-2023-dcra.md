@@ -6,7 +6,21 @@
 
 [固定 PDF](https://arxiv.org/pdf/2311.15443v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2311.15443v1) · [DOI](https://doi.org/10.48550/arXiv.2311.15443)。PDF 2,103,231 字节，SHA-256 `90dd2e5d472280cd47554280d62c780f8276d921ab5122c62e9840cb8721f690`；PDF 不随库发布。
 
-[图号导航 F2](#f2) · [F3](#f3)
+[图号导航 F1](#f1) · [F2](#f2) · [F3](#f3) · [F12](#f12)
+
+## F1
+
+**非实验图 · 同一计算Die的两种封装剖面与局部放大**
+
+![DCRA F1：仅DCRA的多封装板与DCRA/HBM单封装，局部Die与HBM连接尺寸。](../assets/arxiv-2023-dcra-F1-cab833109ec8a90f.png)
+
+[原文物理 p1](https://arxiv.org/pdf/2311.15443v1#page=1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-organization.md#dcra-hierarchical-torus-package)
+
+图注及§I、§III-C：上图使用相同32×32 tile DCRA die（尺寸按256KB SRAM/tile），多封装板侧重求解时间；下图加入HBM、被动中介层与有机基板，侧重每美元吞吐。局部放大显示微凸点位置、Die-to-Die PHY及控制器；灰色interposer连相邻DCRA/HBM，蓝色基板连接计算Die。虚线是放大区域，不是数据请求。图示设计目标不等于实测性能；F4每tile 512KB，不是图中尺寸配置。
+
+署名：Marcelo Orenes-Vera, Esin Tureci, Margaret Martonosi, David Wentzlaff. DCRA: A Distributed Chiplet-based Reconfigurable Architecture for Irregular Applications. Version: arXiv:2311.15443v1, 26 November 2023, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2311.15443. Source: https://arxiv.org/pdf/2311.15443v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[309, 171, 563, 433]` PDF点；432 dpi；1524×1572；PNG SHA-256 `cab833109ec8a90f63e4c8e3bc009f9970e614b4dcbf25d3a96327646910d92f`。
 
 ## F2
 
@@ -35,3 +49,17 @@
 署名：Marcelo Orenes-Vera, Esin Tureci, Margaret Martonosi, David Wentzlaff. DCRA: A Distributed Chiplet-based Reconfigurable Architecture for Irregular Applications. Version: arXiv:2311.15443v1, 26 November 2023, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2311.15443. Source: https://arxiv.org/pdf/2311.15443v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[310, 187, 565, 334]` PDF点；432 dpi；1530×882；PNG SHA-256 `fa67f3eda675eec49915df6026c0075be89b4215ceb7535d675d0f913652464a`。
+
+## F12
+
+**非实验图 · 按工作负载、部署与目标选择硬件配置的决策树**
+
+![DCRA F12：稀疏性、偏斜、集群/边缘、数据规模与目标指标映射到SRAM/HBM等配置。](../assets/arxiv-2023-dcra-F12-9946a4e1a30a71b9.png)
+
+[原文物理 p12](https://arxiv.org/pdf/2311.15443v1#page=12) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-organization.md#dcra-hierarchical-torus-package)
+
+图注、§V、§VI：这是作者将评价归纳为设计建议的决策树，不是硬件执行过程。上层以稀疏／稠密与偏斜选择PU数、频率、SRAM；下层区分集群和边缘，根据规模、功耗及性能／成本目标选择I/O、SRAM/HBM。边缘部署取舍是作者预期，不能当作已测结果。Huge/Mid未在树内给统一数值界限；16 chiplets是该分支方案，不是普遍最优。对读[F4的三目标对比](../../docs/experimental-cost.md#dcra-f4)与[F8的成本/能效](../../docs/experimental-components.md#dcra-f8)。
+
+署名：Marcelo Orenes-Vera, Esin Tureci, Margaret Martonosi, David Wentzlaff. DCRA: A Distributed Chiplet-based Reconfigurable Architecture for Irregular Applications. Version: arXiv:2311.15443v1, 26 November 2023, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2311.15443. Source: https://arxiv.org/pdf/2311.15443v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 12 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[46, 51, 302, 255]` PDF点；432 dpi；1536×1224；PNG SHA-256 `9946a4e1a30a71b96d2c764eb160b8d6253928cde786827d193350e720e30046`。

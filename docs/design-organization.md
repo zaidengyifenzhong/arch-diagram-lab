@@ -301,6 +301,20 @@ F9 画出块重叠后，F10 用同名事务、对象和泳道保留最小逆序�
 
 **先看图：** F2的红/蓝线表示什么资源？F3的每个计算Die与F2中的Die尺寸相同吗？
 
+### F1 · 同一计算Die的两种封装剖面与局部放大
+
+[![DCRA F1：仅DCRA的多封装板与DCRA/HBM单封装，局部Die与HBM连接尺寸。](../gallery/assets/arxiv-2023-dcra-F1-cab833109ec8a90f.png)](../gallery/papers/arxiv-2023-dcra.md#f1)
+
+*样本外原图 · arXiv:2311.15443v1，物理 p1 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2023-dcra.md#f1) · [原文页](https://arxiv.org/pdf/2311.15443v1#page=1)*
+
+<details><summary>答案与可复用画法</summary>
+
+图注及§I、§III-C：上图使用相同32×32 tile DCRA die（尺寸按256KB SRAM/tile），多封装板侧重求解时间；下图加入HBM、被动中介层与有机基板，侧重每美元吞吐。局部放大显示微凸点位置、Die-to-Die PHY及控制器；灰色interposer连相邻DCRA/HBM，蓝色基板连接计算Die。虚线是放大区域，不是数据请求。图示设计目标不等于实测性能；F4每tile 512KB，不是图中尺寸配置。
+
+**画法：** 纵向剖面表达物理堆叠，局部平面放大表达接口与尺寸；统一计算Die颜色，标明哪个物理层承担哪类连接。
+
+</details>
+
 ### F2 · 两级可配置NoC的Tile与Die横向连接示意
 
 [![DCRA F2：红色tile-NoC、蓝色die-NoC、边缘可重构端口，16 tile/维度与4 die/维度示例。](../gallery/assets/arxiv-2023-dcra-F2-f33c633332063c69.png)](../gallery/papers/arxiv-2023-dcra.md#f2)
@@ -326,6 +340,20 @@ F9 画出块重叠后，F10 用同名事务、对象和泳道保留最小逆序�
 §III-C：黄色DCRA与粉色HBM按列交错，外围绿色I/O、球栅点在图边。示例128×128 tiles=4×4个32×32 tile die，不是F2每维16 tile的同一个配置。作者将DCRA↔其专属HBM互连放在被动interposer，DCRA↔DCRA连接走有机基板；内存控制器在DCRA die。图展示集成位置和数量如何改变计算、容量和对外带宽比例，不给出实际HBM容量、布线长度、总Gb/s或面积，不可把16个计算Die加上16个HBM计为32个等价计算Die。
 
 **画法：** 画顶视图时分清物理封装层级、计算Die、内存及I/O，标注每级数量与配置区别；物理邻接不代替数据路由或实测带宽。
+
+</details>
+
+### F12 · 按工作负载、部署与目标选择硬件配置的决策树
+
+[![DCRA F12：稀疏性、偏斜、集群/边缘、数据规模与目标指标映射到SRAM/HBM等配置。](../gallery/assets/arxiv-2023-dcra-F12-9946a4e1a30a71b9.png)](../gallery/papers/arxiv-2023-dcra.md#f12)
+
+*样本外原图 · arXiv:2311.15443v1，物理 p12 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2023-dcra.md#f12) · [原文页](https://arxiv.org/pdf/2311.15443v1#page=12)*
+
+<details><summary>答案与可复用画法</summary>
+
+图注、§V、§VI：这是作者将评价归纳为设计建议的决策树，不是硬件执行过程。上层以稀疏／稠密与偏斜选择PU数、频率、SRAM；下层区分集群和边缘，根据规模、功耗及性能／成本目标选择I/O、SRAM/HBM。边缘部署取舍是作者预期，不能当作已测结果。Huge/Mid未在树内给统一数值界限；16 chiplets是该分支方案，不是普遍最优。对读[F4的三目标对比](experimental-cost.md#dcra-f4)与[F8的成本/能效](experimental-components.md#dcra-f8)。
+
+**画法：** 决策树在边上写条件、框内写选择，明确部署场景与约束；把支持证据连到实验图而非在每个叶子宣称最佳。
 
 </details>
 

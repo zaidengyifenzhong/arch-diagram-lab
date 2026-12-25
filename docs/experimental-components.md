@@ -958,6 +958,8 @@ Table VI（物理p11）权重[1,1,0.1]下，64/128是搜索上界，选中60/112
 
 §V-D与图注：以DCRA-SRAM为每组基线1，分别归一化 TEPS/$ 与 TEPS/Watt。TEPS为每秒遍历边数；SPMV和HISTO分别用非零元素及处理元素计数（§IV）。R25选择能容纳数据的最小网格，DCRA-HBM 32×32、Dalorex 64×64、DCRA-SRAM 128×128；R26各增为4倍Tile数，DCRA-SRAM相对HBM有16倍Tile。Dalorex每Tile 2MB SRAM，DCRA 512KB；图注称8GB HBM2、§IV/Table III称HBM2E，保留版本措辞差异。两种指标不是绝对TEPS；成本基于7nm晶圆、良率、封装和假定HBM价格（7.5美元/GB），排除相同技术NRE，不是实际采购价格。正文总体讨论R25 SRAM能效更好，R26并非所有应用HBM都超过1（如SPMV）；保留例外，不将某一柱推广到全部。
 
+**再想一步：** 只改HBM假定单价，其他配置、物理参数与工作负载不变，需重跑模拟吗？§IV说明成本和能耗模型与模拟执行解耦；此时只需重算成本，绝对TEPS/$变动而TEPS、TEPS/W不变。归一化值还需核对基线；改变HBM延迟或NoC拓扑则不是价格重算。
+
 **数据 → 画法：** 以工作负载和数据集分组，两个指标分面且保持方案编码一致；逐组标注成本模型基准、并行规模与能效分母，不能把每美元吞吐当作绝对吞吐。 对读 [F2/F3目标硬件图](design-organization.md#dcra-hierarchical-torus-package) · [F9同配置指标](experimental-components.md#dcra-f9)。
 
 </details>
