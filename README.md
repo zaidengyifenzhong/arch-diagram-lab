@@ -30,7 +30,7 @@
 
 ## 阅读与绘图指南
 
-[两张机制图怎么对照读](docs/reading-mechanism-pairs.md) · [跨图先核基线](docs/check-baselines-across-figures.md) · [选图指南](docs/figure-selection.md) · [学习路径](docs/learning-path.md) · [练习与答案](docs/exercises.md)
+[两张机制图怎么对照读](docs/reading-mechanism-pairs.md) · [草灰蛇线：Orca → Sarathi-Serve](docs/exercises.md#orca-sarathi-pipeline-bubbles) · [跨图先核基线](docs/check-baselines-across-figures.md) · [选图指南](docs/figure-selection.md) · [学习路径](docs/learning-path.md) · [练习与答案](docs/exercises.md)
 
 [真实论文对照](corpus/expert-comparisons.md)与[跨组复核及反例](corpus/synthesis-review.md)提供小样本分析；样本范围见[来源与字段说明](corpus/README.md)，不与图库覆盖相加。[examples/](examples/)、[generated/](generated/)和[src/arch_diagram_lab/](src/arch_diagram_lab/)是虚构教学示例及工具，与真实论文原图区分。
 

@@ -336,3 +336,34 @@ Before 中没有独立策略盒子，**不等于 Before 没有调度策略**；�
 | 视觉一致性 | 同义同形，图例匹配，去色后核心信息仍在 |
 
 总分只帮助定位问题，不代替语义审查。建议达到 10/12 再整理终稿；**关系方向错误、无依据事实或伪性能结论存在时，无论总分多少都先修订。**“参考答案坐标不同”不扣分；信息正确但布局不同，往往正说明你在理解而非描摹。
+
+<a id="orca-sarathi-pipeline-bubbles"></a>
+## 草灰蛇线：两篇论文的 F8，后一篇改变了什么假设？
+
+这次沿着一条明确引用的边查图，不是仅凭图形相似推断思想传承。以下均为**原文链接**，不新增图片、固定样本或精选计数，也不运行论文实验。
+
+| 当年示意 | 后来提出的问题 | 后来提供的实证 |
+|---|---|---|
+| [Orca · OSDI 2022 F8（物理 p10）](https://www.usenix.org/system/files/osdi22-yu.pdf#page=10) | [Sarathi-Serve · OSDI 2024 F8（物理 p8）](https://www.usenix.org/system/files/osdi24-agrawal.pdf#page=8) | [Sarathi-Serve F13（物理 p13）](https://www.usenix.org/system/files/osdi24-agrawal.pdf#page=13) |
+
+**先看图再作答（5分钟）：**
+
+1. Orca F8(a) 和 (b) 的空白有什么不同？下一批何时可以进入流水线？
+2. Sarathi-Serve F8 上半图已经有多个批次在途，为什么仍然出现气泡？下半图较窄的差异能直接换算为减少了多少毫秒吗？
+3. F13(a) 的柱子和 F13(b) 的柱子各测什么？它们是否直接数出了 F8 的气泡？
+
+<details><summary>展开答案：沿着图号找到后来改变的假设，再定位实验</summary>
+
+**第一步，辨认早期图的解释对象。** Orca F8(a) 用三个 Worker、AB/CD/EF 三批请求的迭代排布说明调度器可以让多批在途；F8(b) 展示按请求调度时，当前批结束前不能接纳下一批，还需要拆为更小的 microbatch 来填流水线。图中横轴只有 Time 指示，示意的相等块宽没有给出时长或采样记录。原文 p10 的 Pipeline parallelism 段是核对入场规则的地方。
+
+**第二步，找到后文明确引用的旧图。** Sarathi-Serve §3.3（物理 p8）直接引用 Orca [75] 的 Figure 8，并在自己的 F8 用两路 GPU 流水线展示不均匀计算时间引起的气泡。正文列出三个来源：相邻批的 prefill token 数不同，prefill 与 decode 算量差异，以及 decode 的上下文长度差异。上图标出前两类；正文补充第三类。下图用分块 prefill 和组合批次说明减少气泡的设计意图，并非可从像素长度换算毫秒的同次运行日志。两张 F8 的 worker 数和请求例子也不同，不能作数值前后对比。
+
+**第三步，回到独立实验。** Sarathi-Serve §5.3 / F13（物理 p13）使用 Falcon-180B，两节点各四块 A100，经 100 Gbps Ethernet 互连；(a) 是仅 decode 批的中位 inter-token latency/TBT，对照跨节点 TP8 与节点内 TP4、跨节点 PP2；(b) 是给定严格或宽松延迟 SLO 下的系统容量，比较 vLLM TP8、vLLM TP4:PP2、Sarathi-Serve TP4:PP2。前者涉及通信安排，后者同时考察调度/并行配置和约束下容量；两者都不是直接测量 F8 所画的气泡宽度或个数。不要从图示推断 GPU 利用率数值，也不要把另一篇论文不同环境的性能数值当作共同基线。
+
+**画图时能迁移的原则：** 同一种流水线问题，可以先画请求入场约束，再画执行时长不均匀的反例，最后用独立数据图回答性能问题。保留时间单位、样本/工作负载及基线身份；无定量轴的机制图只负责解释因果路径，不负责给出性能证明。
+
+**复现边界：** Sarathi-Serve 的[论文 artifact 附录（物理 p19）](https://www.usenix.org/system/files/osdi24-agrawal.pdf#page=19)指向历史 `osdi-sarathi-serve` 分支，并说明 CUDA 12.1、A100/A40 和逐图 README；不能把当前仓库主页配置自动当作 F13 的实验条件。本次未运行代码或确认该历史分支当前状态。
+
+</details>
+
+来源定位：两份 USENIX PDF 均为 19 页，已核对上述物理页、图注、正文及图的视觉内容。Orca PDF SHA-256 `b8038438ad8ff99bb131c1a6e16f7df10cf2f962aeb1bf4f1c00cc37e70658ca`；Sarathi-Serve PDF SHA-256 `2416e51f584230107739783e5995d3dea3efad93f189e2c3119434d62a31412c`。仅链接，不分发 PDF 或图片。

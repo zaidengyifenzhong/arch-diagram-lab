@@ -6,6 +6,8 @@
 
 模拟器专题：[下一张图该补什么证据？](check-simulator-evidence.md#simulator-figure-sequences)
 
+历史引用边：[Orca → Sarathi-Serve 两篇 F8 的气泡假设变化](exercises.md#orca-sarathi-pipeline-bubbles)：沿后文明确引用的旧图定位改变的假设，再检查新论文的独立实验。
+
 先问两图**保留了什么、改变了什么**：共同的可能是一次操作、事件职责或到达场景；变化的可能是观察视角、表达层次或新增机制。找到共同参照后再对应细节，不能只凭相同编号、相似布局或重复标签认定同一个事件或实例。
 
 ## DeLFS：同一次操作，换一个观察视角
