@@ -96,3 +96,22 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 对密集实证关系图使用编号、圈选和局部放大，图例注明边权与采样过滤；另外列汇总表区分事件次数与数据量，不把模式编号接成执行路径。 对读 [F1分层通信架构](design-execution.md#uctrace-layer-paths)及[F2事件记录和归因](design-execution.md#uctrace-recording-flow)。
 
 </details>
+
+<a id="uctrace-f4"></a>
+## 原图卡：自动协议的通信图怎样分解成按传输类型过滤的子图？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ucTrace F4：两台超算上的CUDA-aware MPI_Isend，eager、auto/get RNDV以及get/put过滤视图。](../experimental/assets/ipdps2026-uctrace-F4.png)](../experimental/assets/ipdps2026-uctrace-F4.png)
+
+**F4，物理 p7，arXiv:2602.19084v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#uctrace-f4) · [原文](https://arxiv.org/pdf/2602.19084v1#page=7)。
+
+**先看图：** 红色虚线框里的等号、加号是否意味着三次独立实验的吞吐可以相加？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-A：Open MPI以GPU缓冲区向其他MPI ranks发MPI_Isend；MareNostrum与Leonardo的GPU/NIC配置不同（每节点4个GPU，NIC配置不同），自动RNDV在前者采用get，而后者混合get/put。Leonardo红框左侧是Auto RNDV总传输，右侧两组是同一自动运行按get/put过滤后的视图，等号表达观测传输分解，不是另两次独立运行的性能之和；强制Get RNDV在框外是不同配置。圆/方/三角为host/GPU/NIC，逻辑箭头不直接等于物理连线、网络跳数或RTT。不同机器间线条差异也不能归因于仅一项协议改变。
+
+**数据 → 画法：** 把总图与同一数据集上互斥类别的筛选视图用明确边界连起来；强制配置与过滤结果分区标明，保留对象编码和机器条件。 对读 [F1通信软件层级](design-execution.md#uctrace-layer-paths)及[F2记录/归因](design-execution.md#uctrace-recording-flow)。
+
+</details>

@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **226 张实验原图（47 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **228 张实验原图（47 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,8 +10,8 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/osdi2026-bodega-F13.png" alt="Bodega F13：读取与写入，以请求完成秒数为横轴，标明节点失效、心跳超时、常规变更。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/ipdps2026-uctrace-F7.png" alt="ucTrace F7：同一CG任务有无NUMA绑定的两个节点、三种transport通信图。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/osdi2026-bodega-F15.png" alt="Bodega F15：局部读启用键比例0–100%，读写平均毫秒及阴影。" width="240">](experimental-browse.md#browse-sensitivity) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/ipdps2026-uctrace-F6.png" alt="ucTrace F6：Hook_1498与nd24k点对点通信图，四个编号放大示例与传输原语。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/ipdps2026-uctrace-F8.png" alt="ucTrace F8：16/8节点和GPU/CPU PME的四组GROMACS通信拓扑视图、NIC放大与NVSHMEM过滤图。" width="240">](experimental-browse.md#browse-sensitivity) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/ipdps2026-uctrace-F4.png" alt="ucTrace F4：两台超算上的CUDA-aware MPI_Isend，eager、auto/get RNDV以及get/put过滤视图。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/osdi2026-bodega-F16.png" alt="Bodega F16：Uniform和Zipfian两组YCSB，归一化吞吐和绝对读写延迟，图例标一致性差异。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
@@ -24,9 +24,9 @@
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
-- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：15 张完整原图。
+- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：16 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：4 张完整原图。
-- [分解、消融与内部指标（续）](experimental-components-continued.md)：5 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：6 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -1035,6 +1035,9 @@
 <a id="bodega-f15"></a>
 [bodega-f15](experimental-sensitivity-continued.md#bodega-f15)
 
+<a id="uctrace-f8"></a>
+[uctrace-f8](experimental-sensitivity-continued.md#uctrace-f8)
+
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)
 
@@ -1061,6 +1064,9 @@
 
 <a id="uctrace-f6"></a>
 [uctrace-f6](experimental-components-continued.md#uctrace-f6)
+
+<a id="uctrace-f4"></a>
+[uctrace-f4](experimental-components-continued.md#uctrace-f4)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

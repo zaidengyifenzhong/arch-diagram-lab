@@ -4295,6 +4295,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§IV-E：nd24k矩阵，选node0和1，并只显示rc_mlx5、gdr_copy及cuda_copy。未对齐时GPU0跨节点向host进程6/7发送，数据再移至GPU；对齐后图示直接通向node1 GPU2/GPU3，部分cuda_copy消失。图中的逻辑边、注释和节点位置是记录及过滤结果，不是新增/移除物理PCIe连线；过滤外交通不能断言不存在。正文报告未对齐的Allreduce每节点只用1个NIC而对齐用4个，执行约慢5倍；这不是仅从F7边宽读出的速度比，也不能泛化到所有GPU任务。"
+    },
+    {
+      "id": "ipdps2026-uctrace-f4",
+      "source_id": "ipdps2026-uctrace",
+      "figure": "F4",
+      "physical_page": 7,
+      "asset": "assets/ipdps2026-uctrace-F4.png",
+      "sha256": "aa5386c3a2c469d9dcd9bf4c74a2bc911dab7d81fd55470efc8884b08ae35410",
+      "width": 3096,
+      "height": 696,
+      "crop_box_pdf_points": [
+        48,
+        49,
+        564,
+        165
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-A：Open MPI以GPU缓冲区向其他MPI ranks发MPI_Isend；MareNostrum与Leonardo的GPU/NIC配置不同（每节点4个GPU，NIC配置不同），自动RNDV在前者采用get，而后者混合get/put。Leonardo红框左侧是Auto RNDV总传输，右侧两组是同一自动运行按get/put过滤后的视图，等号表达观测传输分解，不是另两次独立运行的性能之和；强制Get RNDV在框外是不同配置。圆/方/三角为host/GPU/NIC，逻辑箭头不直接等于物理连线、网络跳数或RTT。不同机器间线条差异也不能归因于仅一项协议改变。"
+    },
+    {
+      "id": "ipdps2026-uctrace-f8",
+      "source_id": "ipdps2026-uctrace",
+      "figure": "F8",
+      "physical_page": 10,
+      "asset": "assets/ipdps2026-uctrace-F8.png",
+      "sha256": "23d265cf464c78a71ca185c65c3e40215174102fc77d98e38c95c6712dadcadd",
+      "width": 3096,
+      "height": 2676,
+      "crop_box_pdf_points": [
+        48,
+        49,
+        564,
+        495
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-F：GROMACS water-cut1.0_GMX50_bare/0024运行200迭代；顶部每节点3个NB GPU task与1个PME GPU task（4 MPI tasks），底部4个NB GPU task与1个PME host task（5 MPI tasks），因此设备放置和任务组成一起变化。NIC在总图隐藏、局部图显示，且hcoll初始化低量通信被隐藏，8节点GPU PME另筛NVSHMEM操作。因hpcx已知问题禁用cuda_ipc，作者也禁用CUDA VMM；这些条件使同节点GPU通信可经NIC，不能推广为默认GROMACS或硬件物理路径。16节点采用dc_mlx5，8节点采用rc_mlx5；正文日志显示四组69%–75%节点间通信来自PME任务，多经每节点单个NIC。该百分比来自日志而非线宽估读，不能把节点更多、边更密解读为同比例带宽或效率变化。"
     }
   ],
   "sources": {
@@ -5247,8 +5285,8 @@
       "url": "https://arxiv.org/pdf/2602.19084v1",
       "bytes": 24568216,
       "sha256": "e8b5bd780665a9452a2879a1f801d59a135a326b0d07f165a505924f260fdee0",
-      "license_evidence": "Exact https://arxiv.org/abs/2602.19084v1 links CC BY 4.0; F5–F7 are author-generated ucTrace communication data visualizations; figures, captions and §§III, IV-B–E inspected; no separate third-party attribution or restriction identified.",
-      "modifications": "Whole F5–F7 individually cropped at 432 dpi; multi-view diagrams, labels, insets, color coding, arrows retained, captions excluded, no redraw or recoloring.",
+      "license_evidence": "Exact https://arxiv.org/abs/2602.19084v1 links CC BY 4.0; F5–F7 are author-generated ucTrace communication data visualizations; figures, captions and §§III, IV-B–E inspected; no separate third-party attribution or restriction identified. F4 and F8 of the same exact CC BY 4.0 PDF are author-generated ucTrace data visualizations, with captions and §§IV-A, IV-F checked. No separate third-party attribution or restriction was identified in them.",
+      "modifications": "Whole F5–F7 individually cropped at 432 dpi; multi-view diagrams, labels, insets, color coding, arrows retained, captions excluded, no redraw or recoloring. Whole F4/F8 individually cropped at 432 dpi; original panels, legends, labels, insets and filtering annotations retained, captions excluded, no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

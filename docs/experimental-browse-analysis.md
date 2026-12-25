@@ -11,6 +11,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **自动协议的通信图怎样分解成按传输类型过滤的子图？**<br>[<img src="../experimental/assets/ipdps2026-uctrace-F4.png" alt="ucTrace F4：两台超算上的CUDA-aware MPI_Isend，eager、auto/get RNDV以及get/put过滤视图。" width="260">](../experimental/assets/ipdps2026-uctrace-F4.png)<br>[读法](experimental-components-continued.md#uctrace-f4) · [署名](../experimental/README.md#uctrace-f4) | 把总图与同一数据集上互斥类别的筛选视图用明确边界连起来；强制配置与过滤结果分区标明，保留对象编码和机器条件。 |
 | **怎样用整体实证通信图与四种局部编号模式解释通信瓶颈？**<br>[<img src="../experimental/assets/ipdps2026-uctrace-F6.png" alt="ucTrace F6：Hook_1498与nd24k点对点通信图，四个编号放大示例与传输原语。" width="260">](../experimental/assets/ipdps2026-uctrace-F6.png)<br>[读法](experimental-components-continued.md#uctrace-f6) · [署名](../experimental/README.md#uctrace-f6) | 对密集实证关系图使用编号、圈选和局部放大，图例注明边权与采样过滤；另外列汇总表区分事件次数与数据量，不把模式编号接成执行路径。 |
 | **通信矩阵和逻辑通信图如何并置以诊断集体通信组织？**<br>[<img src="../experimental/assets/ipdps2026-uctrace-F5.png" alt="ucTrace F5：两种MPI库、三种Allreduce算法的通信矩阵与进程视图，Ring附设备视图。" width="260">](../experimental/assets/ipdps2026-uctrace-F5.png)<br>[读法](experimental-components-continued.md#uctrace-f5) · [署名](../experimental/README.md#uctrace-f5) | 一组通信数据同时呈现矩阵、关系图和必要局部设备视图；各视图保留对象对应、编码与算法/构建条件，用量化指标另证性能。 |
 | **多个队列对共享链路，如何同图呈现总吞吐与分配公平？**<br>[<img src="../experimental/assets/osdi2026-balboa-F6.png" alt="BALBOA F6：在1、2、4、8个QP下，每个QP的吞吐段及累计绝对MB/s。" width="260">](../experimental/assets/osdi2026-balboa-F6.png)<br>[读法](experimental-components-continued.md#balboa-f6) · [署名](../experimental/README.md#balboa-f6) | 同时看总量和参与者分配时用横向绝对量堆叠条，标注每段数值、总量刻度和参与者数；不以100%归一化丢失总吞吐。 |

@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 47 篇、226 张实验原图：其中固定样本论文 6 篇／28 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 47 篇、228 张实验原图：其中固定样本论文 6 篇／30 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -2950,3 +2950,29 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F7图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F7以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="uctrace-f4"></a>
+## ucTrace F4：自动协议的通信图怎样分解成按传输类型过滤的子图？
+
+[原文物理 p7](https://arxiv.org/pdf/2602.19084v1#page=7) · [读图与统计边界](../docs/experimental-components-continued.md#uctrace-f4)
+
+![ucTrace F4：两台超算上的CUDA-aware MPI_Isend，eager、auto/get RNDV以及get/put过滤视图。](assets/ipdps2026-uctrace-F4.png)
+
+署名：Emir Gencer、Mohammad Kefah Taha Issa、Ilyas Turimbetov、James D. Trotter、Didem Unat。*ucTrace: A Multi-Layer Profiling Tool for UCX-driven Communication*。[arXiv DOI 10.48550/arXiv.2602.19084](https://doi.org/10.48550/arXiv.2602.19084)。固定样本论文独立实验轨；13页 [arXiv:2602.19084v1](https://arxiv.org/abs/2602.19084v1) PDF，不混用正式会议版图号及许可。源文件 24,568,216 字节，SHA-256 `e8b5bd780665a9452a2879a1f801d59a135a326b0d07f165a505924f260fdee0`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F4图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F4以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="uctrace-f8"></a>
+## ucTrace F8：节点规模与计算任务放置变化时，怎样展示多视角的通信集中？
+
+[原文物理 p10](https://arxiv.org/pdf/2602.19084v1#page=10) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#uctrace-f8)
+
+![ucTrace F8：16/8节点和GPU/CPU PME的四组GROMACS通信拓扑视图、NIC放大与NVSHMEM过滤图。](assets/ipdps2026-uctrace-F8.png)
+
+署名：Emir Gencer、Mohammad Kefah Taha Issa、Ilyas Turimbetov、James D. Trotter、Didem Unat。*ucTrace: A Multi-Layer Profiling Tool for UCX-driven Communication*。[arXiv DOI 10.48550/arXiv.2602.19084](https://doi.org/10.48550/arXiv.2602.19084)。固定样本论文独立实验轨；13页 [arXiv:2602.19084v1](https://arxiv.org/abs/2602.19084v1) PDF，不混用正式会议版图号及许可。源文件 24,568,216 字节，SHA-256 `e8b5bd780665a9452a2879a1f801d59a135a326b0d07f165a505924f260fdee0`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

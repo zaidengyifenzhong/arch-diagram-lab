@@ -294,3 +294,22 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 连续或有序比例参数用带标准差阴影的双曲线，明确分子分母与固定配置；与另一个扫描分开，保留局部反例。 对读 [F2/F3租约及分类机制](design-organization.md#bodega-lease-classification)。
 
 </details>
+
+<a id="uctrace-f8"></a>
+## 原图卡：节点规模与计算任务放置变化时，怎样展示多视角的通信集中？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ucTrace F8：16/8节点和GPU/CPU PME的四组GROMACS通信拓扑视图、NIC放大与NVSHMEM过滤图。](../experimental/assets/ipdps2026-uctrace-F8.png)](../experimental/assets/ipdps2026-uctrace-F8.png)
+
+**F8，物理 p10，arXiv:2602.19084v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#uctrace-f8) · [原文](https://arxiv.org/pdf/2602.19084v1#page=10)。
+
+**先看图：** 底部CPU PME与顶部GPU PME是不是只改了PME设备？最右NVSHMEM图是否表示系统有另一套物理互连？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-F：GROMACS water-cut1.0_GMX50_bare/0024运行200迭代；顶部每节点3个NB GPU task与1个PME GPU task（4 MPI tasks），底部4个NB GPU task与1个PME host task（5 MPI tasks），因此设备放置和任务组成一起变化。NIC在总图隐藏、局部图显示，且hcoll初始化低量通信被隐藏，8节点GPU PME另筛NVSHMEM操作。因hpcx已知问题禁用cuda_ipc，作者也禁用CUDA VMM；这些条件使同节点GPU通信可经NIC，不能推广为默认GROMACS或硬件物理路径。16节点采用dc_mlx5，8节点采用rc_mlx5；正文日志显示四组69%–75%节点间通信来自PME任务，多经每节点单个NIC。该百分比来自日志而非线宽估读，不能把节点更多、边更密解读为同比例带宽或效率变化。
+
+**数据 → 画法：** 规模与任务放置用二维分面，总览隐藏细节时明确图例和过滤内容，用相同标注放大NIC关键路径；单独注明不能控制的变量与日志统计。 对读 [F1通信软件层级](design-execution.md#uctrace-layer-paths)及[F2记录/归因](design-execution.md#uctrace-recording-flow)。
+
+</details>
