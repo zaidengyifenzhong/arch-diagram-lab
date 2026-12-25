@@ -3611,6 +3611,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F4: 64x64 tiles, 16 chiplets, 512KB SRAM/tile; shared Mesh32 baseline for three separate relative metrics, R22/WK workloads; §V-A hierarchical Torus +9% TEPS and +19% TEPS/W versus regular Torus, 5.1x TEPS/$ versus Mesh32. 2GHz adds ~3% TEPS but cost model lowers efficiency; no measured hardware performance."
+    },
+    {
+      "id": "arxiv-2023-dcra-f5",
+      "source_id": "arxiv-2023-dcra",
+      "figure": "F5",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2023-dcra-F5.png",
+      "sha256": "7782a2bb9f674b1c55dcf75796ffbbeb0c1cf43d15dabdfb4dddfec048e85cf0",
+      "width": 1518,
+      "height": 1722,
+      "crop_box_pdf_points": [
+        47,
+        49,
+        300,
+        336
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注与§V-B：全系统固定1024 tiles（32×32），每DCRA chiplet连一个8通道HBM。128 T/C即每通道128 tiles，与32 T/C（每通道32 tiles）相比改变了chiplet数和每tile DRAM带宽；64KB/128 T/C为基线1。三排分别相对TEPS、TEPS/W、TEPS/$。图中各应用仅标R25，正文另有跨R22/R25几何均值描述，不能把后者数值直接当图中Geo。较大SRAM可能提高缓存命中并减少DRAM流量，但图未给出独立命中率或实测带宽。F1的256KB剖面非图中所有配置。"
+    },
+    {
+      "id": "arxiv-2023-dcra-f7",
+      "source_id": "arxiv-2023-dcra",
+      "figure": "F7",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2023-dcra-F7.png",
+      "sha256": "8451c97e8a1f6b2c5e04d833f4cca4884f06965cd39e6ad6cc02326a221c704f",
+      "width": 1518,
+      "height": 1122,
+      "crop_box_pdf_points": [
+        311,
+        405,
+        564,
+        592
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注与§V-B/C：64×64 tiles，每tile 1 PU、512KB SRAM；250MHz基准1，四档PU频率。正文指出性能到1GHz近线性，多数应用之后趋于饱和；2GHz相对1GHz的Geo提升38%，并非相对250MHz仅38%；WCC的R22仍近线性，不能说所有应用均饱和。能效下排纵轴截断约0.75而非0，柱高不可直接当比例；性能、能效均为模型结果，并非芯片DVFS测量。预硅最高频率需要硬件设计支持。"
     }
   ],
   "sources": {
@@ -4430,8 +4468,8 @@
       "url": "https://arxiv.org/pdf/2311.15443v1",
       "bytes": 2103231,
       "sha256": "90dd2e5d472280cd47554280d62c780f8276d921ab5122c62e9840cb8721f690",
-      "license_evidence": "Exact https://arxiv.org/abs/2311.15443v1 explicitly links CC BY 4.0; first page, F4/F8/F9, captions and §IV/§V-A/§V-D inspected; no separate third-party figure attribution or restriction.",
-      "modifications": "Whole F4/F8/F9 individually cropped at 432 dpi; axes, labels, colors, line patterns, legend retained; numbered main captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact https://arxiv.org/abs/2311.15443v1 explicitly links CC BY 4.0; first page, F4/F5/F7/F8/F9, captions and §IV/§V-A–D inspected; no separate third-party figure attribution or restriction.",
+      "modifications": "Whole F4/F5/F7/F8/F9 individually cropped at 432 dpi; axes, labels, colors, line patterns, legend retained; numbered main captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

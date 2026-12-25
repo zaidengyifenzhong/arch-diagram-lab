@@ -1,6 +1,6 @@
 # 参数、规模与负载扫描
 
-[实验图鉴总览](experimental-figures.md) · [按数据问题扫图](experimental-browse.md#browse-experiments)
+[实验图鉴总览](experimental-figures.md) · [按数据问题扫图](experimental-browse.md#browse-experiments) · [续册](experimental-sensitivity-continued.md)
 
 <a id="pipm-f15"></a>
 <a id="原图卡同一负载的三档带宽"></a><!-- legacy heading -->

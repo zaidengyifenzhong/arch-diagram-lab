@@ -185,6 +185,8 @@
 | 不同硬件规模的成本和能效归一化 | 以工作负载和数据集分组，两个指标分面且保持方案编码一致；逐组标注成本模型基准、并行规模与能效分母，不能把每美元吞吐当作绝对吞吐。 | [DCRA F8](experimental-components.md#dcra-f8) |
 | 构成占比与跨系统总量的区别 | 同一系统内分项共享分母时可用分组百分比柱或堆叠至100%；跨系统总量不同时明确各自分母，另给绝对总量或效率，Geo汇总不能当作单一组成。 | [DCRA F9](experimental-components.md#dcra-f9) |
 | 同一配置的多目标比较 | 共用图例的分面分组柱分别表达吞吐、能效和成本效率，注明各自分母及固定资源。 | [DCRA F4](experimental-cost.md#dcra-f4) |
+| 固定Tile总数时，SRAM容量与带宽配置如何共同变化？ | 离散双变量用一致颜色/纹理的分组柱，分面表示三种指标；固定总规模不等于固定带宽或成本，不可用单因素因果解释。 | [DCRA F5](experimental-sensitivity-continued.md#dcra-f5) |
+| 频率翻倍后吞吐是否仍线性增长？ | 多档离散配置用分组柱，标注归一化基准和固定资源，保留不同负载的反例；同类性能增长可用参照线辅助，但不把相对频率等同于实测时间。 | [DCRA F7](experimental-sensitivity-continued.md#dcra-f7) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

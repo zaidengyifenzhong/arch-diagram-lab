@@ -304,6 +304,8 @@
   "ras-cache-f8": "docs/experimental-cost.md#ras-cache-f8",
   "sdr-rdma-f3": "docs/experimental-cost.md#sdr-rdma-f3",
   "dcra-f4": "docs/experimental-cost.md#dcra-f4",
+  "dcra-f5": "docs/experimental-sensitivity-continued.md#dcra-f5",
+  "dcra-f7": "docs/experimental-sensitivity-continued.md#dcra-f7",
   "source-only-cases": "docs/experimental-sources.md#source-only-cases",
   "仅链接原文的七类练习": "docs/experimental-sources.md#仅链接原文的七类练习",
   "baseline": "docs/experimental-sources.md#baseline",

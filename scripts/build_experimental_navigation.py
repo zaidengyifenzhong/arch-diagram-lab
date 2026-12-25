@@ -7,9 +7,9 @@ from scripts.reading_navigation import page_routes, combine_pages, verify_routes
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPERIMENTAL_FILES = tuple('docs/experimental-' + name + '.md' for name in (
-    'browse', 'selection', 'time', 'validation', 'sensitivity', 'components', 'cost', 'sources'))
+    'browse', 'selection', 'time', 'validation', 'sensitivity', 'components', 'cost', 'sensitivity-continued', 'sources'))
 TITLES = ('全部缩略图', '选图矩阵与对读练习', '时间序列', '预测、验证与工作量',
-          '参数、规模与负载扫描', '分解、消融与内部指标', '性能、成本与多指标', '仅原文链接的实验读法')
+          '参数、规模与负载扫描', '分解、消融与内部指标', '性能、成本与多指标', '参数、规模与负载扫描（续）', '仅原文链接的实验读法')
 GROUPS = ('time', 'validation', 'sensitivity', 'components', 'cost')
 MAX_PAGE_BYTES = 100 * 1024
 
