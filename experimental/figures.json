@@ -5891,6 +5891,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§III-B公式(9)(10)：两指标共享候选与实际错误的交集计数；精确率分母是候选集合大小，召回率分母是实际错误集合大小。图注固定候选50、最多50轮，统计的是1000次解码失败，不是所有输入。横轴四个错误率点以非等差间距显示，线段不意味着中间值被测；召回下降不能直接推出精确率同向变化，更不能把二者相加或当作逻辑纠错成功率。"
+    },
+    {
+      "id": "hpca-2026-bpsf-f12",
+      "source_id": "hpca-2026-bpsf",
+      "figure": "F12",
+      "physical_page": 9,
+      "asset": "assets/hpca-2026-bpsf-F12.png",
+      "sha256": "9dacb2416fec3e41281034de62ad41f75ba65ad0bdf01e325a18fae01a183c20",
+      "width": 1194,
+      "height": 954,
+      "crop_box_pdf_points": [
+        68,
+        58,
+        267,
+        217
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F12横轴从10⁻¹降至10⁻⁴，向右代表更低逻辑错误率；纵轴是迭代数而不是耗时，两轴对数。各色区分配置，实线Average与虚线Worst来自图例，不能视为置信区间、后处理平均值或P99。§V-C明确按串行执行累计迭代数，不表示并行实现时延；固定物理错误率3×10⁻³，逻辑错误率高于10⁻³时采用10,000次模拟、低于时100,000次，采样预算会改变。曲线拐点仅支持这些设置的代价—质量权衡，不是所有规模的统一阈值。"
+    },
+    {
+      "id": "hpca-2026-bpsf-f13",
+      "source_id": "hpca-2026-bpsf",
+      "figure": "F13",
+      "physical_page": 9,
+      "asset": "assets/hpca-2026-bpsf-F13.png",
+      "sha256": "09535dcd6037d64c3ccc30f51599f9d6147bf7f7bfc644398eebafc0cecb8a28",
+      "width": 1194,
+      "height": 936,
+      "crop_box_pdf_points": [
+        68,
+        492,
+        267,
+        648
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-C和图注明确固定物理错误率3×10⁻³；横轴6426/8784/12474/26208表示实验电路的误差机制数（不是量子比特数），上方斜标签标识不同代码。纵轴ms对数，实线为总体平均时间；虚线只在初始解码失败的样本中统计后处理平均值，两个集合分母不同，所以不能直接相减或当作堆叠成分。正文报告最大该代码规模下总体时间约为另一方法0.63×，而失败后条件时间约0.1×；二者不等价于同一批请求尾分位数。与F12虚线含义不同，必须重新读图注。"
     }
   ],
   "sources": {
@@ -7119,8 +7157,8 @@
       "url": "https://arxiv.org/pdf/2507.00254v3",
       "bytes": 3414028,
       "sha256": "838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10",
-      "license_evidence": "Exact version CC BY 4.0 evidenced by https://arxiv.org/abs/2507.00254v3 and existing nonexperimental license record; retrieved PDF SHA-256 matches F1/F4 source. F14–F16 and §VI inspected, no separately credited figure elements visible. Same source digest; F2/F3 captions and §III inspected, no separately credited elements visible.",
-      "modifications": "Whole F14–F16 cropped at 432 dpi; legends, points, labels, axes retained. Whole F2/F3 cropped at 432 dpi with labels and legends.",
+      "license_evidence": "Exact version CC BY 4.0 evidenced by https://arxiv.org/abs/2507.00254v3 and existing nonexperimental license record; retrieved PDF SHA-256 matches F1/F4 source. F14–F16 and §VI inspected, no separately credited figure elements visible. Same source digest; F2/F3 captions and §III inspected, no separately credited elements visible. Same source digest; F12/F13 captions and §V-C inspected, no separately credited elements visible.",
+      "modifications": "Whole F14–F16 cropped at 432 dpi; legends, points, labels, axes retained. Whole F2/F3 cropped at 432 dpi with labels and legends. Whole F12/F13 cropped at 432 dpi with labels and legends.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

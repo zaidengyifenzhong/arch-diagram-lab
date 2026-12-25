@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 61 篇、310 张实验原图：其中固定样本论文 20 篇／110 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 61 篇、312 张实验原图：其中固定样本论文 20 篇／112 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -4042,3 +4042,29 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F3图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F3以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bpsf-f12"></a>
+## BPSF F12：BP-SF：把目标质量放横轴，代价放纵轴，如何表现急剧折返？
+
+[原文物理 p9](https://arxiv.org/pdf/2507.00254v3#page=9) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#bpsf-f12)
+
+![BP-SF F12，每轮逻辑错误率反向对数横轴与串行迭代数对数纵轴，成对均值及Worst曲线。](assets/hpca-2026-bpsf-F12.png)
+
+署名：Ming Wang、Ang Li、Frank Mueller。*Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD*。[arXiv DOI 10.48550/arXiv.2507.00254](https://doi.org/10.48550/arXiv.2507.00254)。固定样本论文的独立实验轨；14页 [arXiv:2507.00254v3](https://arxiv.org/abs/2507.00254v3) PDF，不混用正式会议版图号及许可。源文件 3,414,028 字节，SHA-256 `838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F12图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F12以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bpsf-f13"></a>
+## BPSF F13：BP-SF：总体平均时延与失败后条件平均时延能直接相减吗？
+
+[原文物理 p9](https://arxiv.org/pdf/2507.00254v3#page=9) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#bpsf-f13)
+
+![BP-SF F13，四种问题规模下两种方法总体平均时间与失败后条件时间。](assets/hpca-2026-bpsf-F13.png)
+
+署名：Ming Wang、Ang Li、Frank Mueller。*Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD*。[arXiv DOI 10.48550/arXiv.2507.00254](https://doi.org/10.48550/arXiv.2507.00254)。固定样本论文的独立实验轨；14页 [arXiv:2507.00254v3](https://arxiv.org/abs/2507.00254v3) PDF，不混用正式会议版图号及许可。源文件 3,414,028 字节，SHA-256 `838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F13图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F13以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

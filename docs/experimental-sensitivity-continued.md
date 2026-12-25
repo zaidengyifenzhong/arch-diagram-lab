@@ -1121,3 +1121,41 @@ F9 与 F8 使用同一数据，但按达到给定精度的 Herbie 输出程序�
 **数据 → 画法：** 并列两个因子对照图分别回答局部代价及系统影响，明确二者归一化参照与负载形态；不把相同配置的两张图当独立重复实验。 对读 [F2 物理层模型参数](design-systems.md#dice-model-parameters)、[F3 目标延迟分解](experimental-components-continued.md#dicephy-f3) 与 [F21 宿主机时间](experimental-components-continued.md#dicephy-f21)。
 
 </details>
+
+<a id="bpsf-f12"></a>
+## 原图卡：BP-SF：把目标质量放横轴，代价放纵轴，如何表现急剧折返？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BP-SF F12，每轮逻辑错误率反向对数横轴与串行迭代数对数纵轴，成对均值及Worst曲线。](../experimental/assets/hpca-2026-bpsf-F12.png)](../experimental/assets/hpca-2026-bpsf-F12.png)
+
+**F12，物理 p9，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f12) · [原文](https://arxiv.org/pdf/2507.00254v3#page=9)。
+
+**先看图：** 向右走表示错误率增加还是降低？虚线是否像F13一样指后处理阶段平均值？
+
+<details><summary>核对答案与选图建议</summary>
+
+F12横轴从10⁻¹降至10⁻⁴，向右代表更低逻辑错误率；纵轴是迭代数而不是耗时，两轴对数。各色区分配置，实线Average与虚线Worst来自图例，不能视为置信区间、后处理平均值或P99。§V-C明确按串行执行累计迭代数，不表示并行实现时延；固定物理错误率3×10⁻³，逻辑错误率高于10⁻³时采用10,000次模拟、低于时100,000次，采样预算会改变。曲线拐点仅支持这些设置的代价—质量权衡，不是所有规模的统一阈值。
+
+**数据 → 画法：** 同一目标质量的代价比较用代价—质量曲线；反向轴标明方向，标记有限观测点评价预算，区分平均工作量与极端工作量。 对读 [F4条件流程](../gallery/papers/hpca-2026-bpsf.md#f4) 与 [F15延迟分布](experimental-time.md#bpsf-f15)。
+
+</details>
+
+<a id="bpsf-f13"></a>
+## 原图卡：BP-SF：总体平均时延与失败后条件平均时延能直接相减吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BP-SF F13，四种问题规模下两种方法总体平均时间与失败后条件时间。](../experimental/assets/hpca-2026-bpsf-F13.png)](../experimental/assets/hpca-2026-bpsf-F13.png)
+
+**F13，物理 p9，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f13) · [原文](https://arxiv.org/pdf/2507.00254v3#page=9)。
+
+**先看图：** 为什么顶部虚线可能比实线高一个数量级？能否把实线减去虚线得到初始阶段的时间？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-C和图注明确固定物理错误率3×10⁻³；横轴6426/8784/12474/26208表示实验电路的误差机制数（不是量子比特数），上方斜标签标识不同代码。纵轴ms对数，实线为总体平均时间；虚线只在初始解码失败的样本中统计后处理平均值，两个集合分母不同，所以不能直接相减或当作堆叠成分。正文报告最大该代码规模下总体时间约为另一方法0.63×，而失败后条件时间约0.1×；二者不等价于同一批请求尾分位数。与F12虚线含义不同，必须重新读图注。
+
+**数据 → 画法：** 将总体与条件子群画为同单位成对曲线，并明确子群筛选条件、样本数与发生率；若要做时间分解，必须使用同样本的可加阶段。 对读 [F4条件流程](../gallery/papers/hpca-2026-bpsf.md#f4) 与 [F15延迟分布](experimental-time.md#bpsf-f15)。
+
+</details>
