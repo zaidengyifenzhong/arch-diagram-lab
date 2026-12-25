@@ -205,6 +205,10 @@
 | 物理几何参数与准确率：两条指标能否用一个最优点总结？ | 多参数分别扫描要注明另一参数固定值、被扫描范围与选择标准；双轴图难以读出冲突时改用两个共享横轴的小面板。 | [SP2RINT F10](experimental-sensitivity-reliability.md#sp2rint-f10) |
 | 规模扫描的三条线：串行时间、全量仿真与理想并行 | 画并行上界或理想下界时，图例明确是否估算；同一规模下对照运行条件和资源预算，再用秒、加速比或吞吐做定量比较。 | [SP2RINT F11](experimental-cost-continued.md#sp2rint-f11) |
 | 多面板误差累积：同一层编号并不代表同一个输入规模 | 比较不同系统规模的逐层误差时，共享坐标和方法图例；给每面板规模标注，另写参考计算方法与归一化口径，不能把跨层误差直接相加。 | [SP2RINT F12](experimental-sensitivity-reliability.md#sp2rint-f12) |
+| 双轴扫描加矩阵热图：哪部分是成本，哪部分是近似误差？ | 双轴可配辅助空间图，用一致的参数标签把成本—精度曲线与矩阵形态联系起来；若要量化逐像素差别，应给色标与统一归一化。 | [SP2RINT F5](experimental-sensitivity-reliability.md#sp2rint-f5) |
+| 三幅空间场图：参考场和两个估计场是否在同一条件下？ | 在空间误差验证中将参考／预测与基准方法的物理坐标对齐，最好共享定量色标并增加差值图或剖面线，以区分视觉近似与量化准确性。 | [SP2RINT F6](experimental-validation.md#sp2rint-f6) |
+| 下采样与投影目标：连续响应和三个独立方案为何用不同图？ | 扫描单一离散参数用带采样位置的折线呈现趋势；不具自然顺序的互斥方案用横条对照，轴上标清百分点、百分比或归一化误差的来源，不当作堆叠。 | [SP2RINT F7](experimental-sensitivity-reliability.md#sp2rint-f7) |
+| 学习曲线的横轴是epoch：迁移收益与另一种结构不能混为一谈 | 同任务下比较学习策略用共同准确率及epoch轴；跨数据集/结构分面、注明不同任务与范围，需要证明训练加速时另画达到同一目标的墙钟时间。 | [SP2RINT F8](experimental-time.md#sp2rint-f8) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

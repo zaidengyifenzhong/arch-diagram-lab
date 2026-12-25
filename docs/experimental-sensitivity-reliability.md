@@ -212,3 +212,41 @@
 **数据 → 画法：** 比较不同系统规模的逐层误差时，共享坐标和方法图例；给每面板规模标注，另写参考计算方法与归一化口径，不能把跨层误差直接相加。 对读 [SP2RINT F2局部探测、F4误差来源的原文导读](../catalog/README.md#reading-guide-dac-2026-sp2rint)；尚不收录其非实验图。
 
 </details>
+
+<a id="sp2rint-f5"></a>
+## 原图卡：双轴扫描加矩阵热图：哪部分是成本，哪部分是近似误差？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SP2RINT F5：patch尺寸对应归一化L2误差、探测秒数和三种截断带宽示例。](../experimental/assets/dac-2026-sp2rint-F5.png)](../experimental/assets/dac-2026-sp2rint-F5.png)
+
+**F5，物理 p9，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f5) · [原文](https://arxiv.org/pdf/2505.18377v2#page=9)。
+
+**先看图：** 右图PS=5/15/21的虚线带有何含义？能否从颜色推出右轴的秒数？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV C：探测patch更大时，相互作用范围扩大，近似传递矩阵误差下降而探测时间上升。左图蓝线N-L2norm Error与红线TM Probe Time量纲不同；右图彩色矩阵以三组虚线带标出patch选择，并列Err=0.57/0.26/0.18，没有单独定量色标。正文默认选17个meta-atoms，且最优值依赖波长、材料及距离。该误差不是测试准确率或真实器件时延；附录F11采用不同patch大小。
+
+**数据 → 画法：** 双轴可配辅助空间图，用一致的参数标签把成本—精度曲线与矩阵形态联系起来；若要量化逐像素差别，应给色标与统一归一化。 回到[局部探测F2的原文读图指南](../catalog/README.md#reading-guide-dac-2026-sp2rint)，再看 [F11规模扫描](experimental-cost-continued.md#sp2rint-f11) 和 [F12逐层误差](experimental-sensitivity-reliability.md#sp2rint-f12)。
+
+</details>
+
+<a id="sp2rint-f7"></a>
+## 原图卡：下采样与投影目标：连续响应和三个独立方案为何用不同图？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SP2RINT F7：响应下采样率—性能损失折线，三种逆设计目标的准确率漂移横条。](../experimental/assets/dac-2026-sp2rint-F7.png)](../experimental/assets/dac-2026-sp2rint-F7.png)
+
+**F7，物理 p11，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f7) · [原文](https://arxiv.org/pdf/2505.18377v2#page=11)。
+
+**先看图：** 左图是否单调上升？右图三个横条能否相加成完整误差分解？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV E.3–E.4：训练用矩阵为480/S×32，参考为480×480；这里保持列数32、改变记录近场响应的行采样，正文选S=3。左图performance degradation不是每一步严格单调，不能拟成必然规律；右图是不同投影目标（end2end only、layerwise+end2end、layerwise only）的可比准确率漂移，不是三个可加误差项，也不是耗时。
+
+**数据 → 画法：** 扫描单一离散参数用带采样位置的折线呈现趋势；不具自然顺序的互斥方案用横条对照，轴上标清百分点、百分比或归一化误差的来源，不当作堆叠。 回到[局部探测F2的原文读图指南](../catalog/README.md#reading-guide-dac-2026-sp2rint)，再看 [F11规模扫描](experimental-cost-continued.md#sp2rint-f11) 和 [F12逐层误差](experimental-sensitivity-reliability.md#sp2rint-f12)。
+
+</details>

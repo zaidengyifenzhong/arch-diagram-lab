@@ -6233,6 +6233,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VIII B 与图注：纵轴是相对参考场强的归一化 L2 误差，横轴是层号1–6，四个面板分别32、64、128、160 meta-atoms；不同规模的每个点分别比较对应参考场，而不是共用一个固定物理器件的重复试验。两条线为 SP2RINT 与 LPA，均有误差累积；相对参考由数值仿真而不是芯片实测（后续F13–F16明确FDFD ground truth）。第二面板小示意帮助定位层，不是额外样本。"
+    },
+    {
+      "id": "dac-2026-sp2rint-f5",
+      "source_id": "dac-2026-sp2rint",
+      "figure": "F5",
+      "physical_page": 9,
+      "asset": "assets/dac-2026-sp2rint-F5.png",
+      "sha256": "603133081b26c5402f50bf7f3aceb9f070cb4959f340ff1f2003e2ed4a752ff7",
+      "width": 1494,
+      "height": 684,
+      "crop_box_pdf_points": [
+        313,
+        50,
+        562,
+        164
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV C：探测patch更大时，相互作用范围扩大，近似传递矩阵误差下降而探测时间上升。左图蓝线N-L2norm Error与红线TM Probe Time量纲不同；右图彩色矩阵以三组虚线带标出patch选择，并列Err=0.57/0.26/0.18，没有单独定量色标。正文默认选17个meta-atoms，且最优值依赖波长、材料及距离。该误差不是测试准确率或真实器件时延；附录F11采用不同patch大小。"
+    },
+    {
+      "id": "dac-2026-sp2rint-f6",
+      "source_id": "dac-2026-sp2rint",
+      "figure": "F6",
+      "physical_page": 10,
+      "asset": "assets/dac-2026-sp2rint-F6.png",
+      "sha256": "ce01a845d7ea79ead631f0ea9495649da73ed9bcd6188f4c0fe7c1b1c237dbb7",
+      "width": 1506,
+      "height": 498,
+      "crop_box_pdf_points": [
+        50,
+        50,
+        301,
+        133
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注与§IV D：两层9-in-4-out metasurface的 |Hz| 光学场，左为FDFD算得参考，中为SP2RINT估计，右为LPA估计。三幅均是数值图，正文指出SP2RINT较接近参考；图面未明确给出独立连续色标及其范围，不宜凭颜色做定量差值。更长系统的定量比较见F12与后续切片图。"
+    },
+    {
+      "id": "dac-2026-sp2rint-f7",
+      "source_id": "dac-2026-sp2rint",
+      "figure": "F7",
+      "physical_page": 11,
+      "asset": "assets/dac-2026-sp2rint-F7.png",
+      "sha256": "fe40a207d65319ec46a0eba6c82e648dc2e79d963a08c34d4bf831db49e67b44",
+      "width": 1476,
+      "height": 516,
+      "crop_box_pdf_points": [
+        53,
+        225,
+        299,
+        311
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV E.3–E.4：训练用矩阵为480/S×32，参考为480×480；这里保持列数32、改变记录近场响应的行采样，正文选S=3。左图performance degradation不是每一步严格单调，不能拟成必然规律；右图是不同投影目标（end2end only、layerwise+end2end、layerwise only）的可比准确率漂移，不是三个可加误差项，也不是耗时。"
+    },
+    {
+      "id": "dac-2026-sp2rint-f8",
+      "source_id": "dac-2026-sp2rint",
+      "figure": "F8",
+      "physical_page": 11,
+      "asset": "assets/dac-2026-sp2rint-F8.png",
+      "sha256": "a1c4a114cb3c1148477db1815502421c26a6e2f3df6c78e9eb720843030ae999",
+      "width": 1500,
+      "height": 690,
+      "crop_box_pdf_points": [
+        315,
+        55,
+        565,
+        170
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV F：左图metasurface调meta-atom宽度，对SVHN比较从FMNIST迁移与从头训练的test accuracy；右图metaline调高度，纵轴是FMNIST测试准确率，只展示另一结构训练过程，内嵌结构示意并非另一条数据序列。两横轴是训练epoch，不是秒；没有多次运行误差区间，不能用曲线长度或视觉波动定量比较训练墙钟速度或统计显著性。"
     }
   ],
   "sources": {
@@ -7486,8 +7562,8 @@
       "url": "https://arxiv.org/pdf/2505.18377v2",
       "bytes": 14927784,
       "sha256": "2f8c251d93bc1071f26ec2d093dfd1854a8cf6474a2c3534dcd1ee22c7cec086",
-      "license_evidence": "Exact arXiv v2 version page explicitly CC BY 4.0; inspected F9–F12, captions and §VIII A/B; no separate third-party artwork attribution or license exception identified. Do not apply preprint license to other editions.",
-      "modifications": "Whole F9–F12 individually cropped at 432 dpi, retaining axes, subfigure labels, points, legend and inset; main caption excluded; no redraw or recoloring.",
+      "license_evidence": "Exact arXiv v2 version page explicitly CC BY 4.0; inspected F9–F12, captions and §VIII A/B; no separate third-party artwork attribution or license exception identified. Do not apply preprint license to other editions. 同一CC BY 4.0精确v2，对F5–F8的图页、图注和§IV C–F复核，未见单独第三方图像署名或额外许可。",
+      "modifications": "Whole F9–F12 individually cropped at 432 dpi, retaining axes, subfigure labels, points, legend and inset; main caption excluded; no redraw or recoloring. F5–F8整图以432 dpi裁切栅格化，保留图例、插图及内部标记。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

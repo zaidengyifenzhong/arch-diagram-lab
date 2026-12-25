@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **328 张实验原图（62 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **332 张实验原图（62 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **学习曲线的横轴是epoch：迁移收益与另一种结构不能混为一谈**<br>[<img src="../experimental/assets/dac-2026-sp2rint-F8.png" alt="SP2RINT F8：(a)SVHN迁移学习与从头训练；(b)metaline结构在FMNIST上的训练曲线。" width="260">](../experimental/assets/dac-2026-sp2rint-F8.png)<br>[读法](experimental-time.md#sp2rint-f8) · [署名](../experimental/README.md#sp2rint-f8) | 同任务下比较学习策略用共同准确率及epoch轴；跨数据集/结构分面、注明不同任务与范围，需要证明训练加速时另画达到同一目标的墙钟时间。 |
 | **BP-SF：平均时延更低，却有更差的样本极值怎么办？**<br>[<img src="../experimental/assets/hpca-2026-bpsf-F16.png" alt="BP-SF F16，GPU版本与GPU_Est版本的小提琴，均值及最大值。" width="260">](../experimental/assets/hpca-2026-bpsf-F16.png)<br>[读法](experimental-time.md#bpsf-f16) · [署名](../experimental/README.md#bpsf-f16) | 不要只选一个均值柱覆盖尾部退化；并列同单位分布并标明统计量，使用对数轴时保留真实单位和估算标签。 |
 | **BP-SF：小提琴图中均值、离群值与长尾各在哪里？**<br>[<img src="../experimental/assets/hpca-2026-bpsf-F15.png" alt="BP-SF F15，五种CPU配置水平小提琴、灰色抖动事件点、均值与最大值。" width="260">](../experimental/assets/hpca-2026-bpsf-F15.png)<br>[读法](experimental-time.md#bpsf-f15) · [署名](../experimental/README.md#bpsf-f15) | 分布对比可用共用对数轴的水平小提琴，另标均值、极值和后处理事件；小提琴宽度不直接等于原始请求数。 |
 | **BP-SF：不同负载条件下，均值曲线与估算基线如何分开？**<br>[<img src="../experimental/assets/hpca-2026-bpsf-F14.png" alt="BP-SF F14，三种物理错误率下六种解码配置平均时间，含CPU与GPU估计。" width="260">](../experimental/assets/hpca-2026-bpsf-F14.png)<br>[读法](experimental-time.md#bpsf-f14) · [署名](../experimental/README.md#bpsf-f14) | 离散条件扫描用点线图，仅连接已观察条件；将省略阶段的参考线、实测配置和估计配置明确分开。 |
@@ -62,6 +63,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **三幅空间场图：参考场和两个估计场是否在同一条件下？**<br>[<img src="../experimental/assets/dac-2026-sp2rint-F6.png" alt="SP2RINT F6：同一两层9入4出结构的FDFD参考、SP2RINT估计和LPA估计空间场。" width="260">](../experimental/assets/dac-2026-sp2rint-F6.png)<br>[读法](experimental-validation.md#sp2rint-f6) · [署名](../experimental/README.md#sp2rint-f6) | 在空间误差验证中将参考／预测与基准方法的物理坐标对齐，最好共享定量色标并增加差值图或剖面线，以区分视觉近似与量化准确性。 |
 | **BP-SF：精确率与召回率同为概率，分母究竟有什么区别？**<br>[<img src="../experimental/assets/hpca-2026-bpsf-F3.png" alt="BP-SF F3，四种物理错误率下命中精确率与召回率。" width="260">](../experimental/assets/hpca-2026-bpsf-F3.png)<br>[读法](experimental-validation.md#bpsf-f3) · [署名](../experimental/README.md#bpsf-f3) | 共享分子但不同分母的指标可用同一概率轴的点线图，图注显式写明分母、筛选条件与候选预算。 |
 | **BP-SF：迭代到1000轮仍未收敛，怎样画互补累积分布？**<br>[<img src="../experimental/assets/hpca-2026-bpsf-F2.png" alt="BP-SF F2，1000轮预算内两组物理错误率的未收敛比例，纵轴对数刻度。" width="260">](../experimental/assets/hpca-2026-bpsf-F2.png)<br>[读法](experimental-validation.md#bpsf-f2) · [署名](../experimental/README.md#bpsf-f2) | 对预算内首次完成的比例可用互补累积曲线，长尾采用对数纵轴，明确有限样本、截断预算与未完成样本，别把工作量当时延。 |
 | **MAGE F4：候选分数散点、边际分布及调试回合小提琴**<br>[<img src="../experimental/assets/dac-2025-mage-F4.png" alt="采样前后逐题散点与边际分布，以及不同调试回合的分数分布和均值" width="260">](../experimental/assets/dac-2025-mage-F4.png)<br>[读法](experimental-validation.md#mage-f4) · [署名](../experimental/README.md#mage-f4) | 多个对象的前后得分可用配对散点加边际分布；迭代过程同时展示分布和均值，报告进入阶段的样本规则、退出条件、成本与全题通过率。 |

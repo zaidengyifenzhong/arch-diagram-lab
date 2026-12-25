@@ -535,3 +535,22 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 不要只选一个均值柱覆盖尾部退化；并列同单位分布并标明统计量，使用对数轴时保留真实单位和估算标签。 对读 [F4 的成功返回与失败后续分支](design-execution.md#success-and-fallback)。
 
 </details>
+
+<a id="sp2rint-f8"></a>
+## 原图卡：学习曲线的横轴是epoch：迁移收益与另一种结构不能混为一谈
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SP2RINT F8：(a)SVHN迁移学习与从头训练；(b)metaline结构在FMNIST上的训练曲线。](../experimental/assets/dac-2026-sp2rint-F8.png)](../experimental/assets/dac-2026-sp2rint-F8.png)
+
+**F8，物理 p11，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f8) · [原文](https://arxiv.org/pdf/2505.18377v2#page=11)。
+
+**先看图：** 两面板都画epoch，能把右图当作左图迁移学习的第三条结果吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV F：左图metasurface调meta-atom宽度，对SVHN比较从FMNIST迁移与从头训练的test accuracy；右图metaline调高度，纵轴是FMNIST测试准确率，只展示另一结构训练过程，内嵌结构示意并非另一条数据序列。两横轴是训练epoch，不是秒；没有多次运行误差区间，不能用曲线长度或视觉波动定量比较训练墙钟速度或统计显著性。
+
+**数据 → 画法：** 同任务下比较学习策略用共同准确率及epoch轴；跨数据集/结构分面、注明不同任务与范围，需要证明训练加速时另画达到同一目标的墙钟时间。 回到[局部探测F2的原文读图指南](../catalog/README.md#reading-guide-dac-2026-sp2rint)，再看 [F11规模扫描](experimental-cost-continued.md#sp2rint-f11) 和 [F12逐层误差](experimental-sensitivity-reliability.md#sp2rint-f12)。
+
+</details>

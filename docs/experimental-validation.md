@@ -835,3 +835,22 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 **数据 → 画法：** 共享分子但不同分母的指标可用同一概率轴的点线图，图注显式写明分母、筛选条件与候选预算。 对读 [F1和F4非实验机制与流程图](../gallery/papers/hpca-2026-bpsf.md)。
 
 </details>
+
+<a id="sp2rint-f6"></a>
+## 原图卡：三幅空间场图：参考场和两个估计场是否在同一条件下？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SP2RINT F6：同一两层9入4出结构的FDFD参考、SP2RINT估计和LPA估计空间场。](../experimental/assets/dac-2026-sp2rint-F6.png)](../experimental/assets/dac-2026-sp2rint-F6.png)
+
+**F6，物理 p10，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f6) · [原文](https://arxiv.org/pdf/2505.18377v2#page=10)。
+
+**先看图：** 哪幅是数值参考而不是实物照片？三种彩色强度是否可以直接相减？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注与§IV D：两层9-in-4-out metasurface的 |Hz| 光学场，左为FDFD算得参考，中为SP2RINT估计，右为LPA估计。三幅均是数值图，正文指出SP2RINT较接近参考；图面未明确给出独立连续色标及其范围，不宜凭颜色做定量差值。更长系统的定量比较见F12与后续切片图。
+
+**数据 → 画法：** 在空间误差验证中将参考／预测与基准方法的物理坐标对齐，最好共享定量色标并增加差值图或剖面线，以区分视觉近似与量化准确性。 回到[局部探测F2的原文读图指南](../catalog/README.md#reading-guide-dac-2026-sp2rint)，再看 [F11规模扫描](experimental-cost-continued.md#sp2rint-f11) 和 [F12逐层误差](experimental-sensitivity-reliability.md#sp2rint-f12)。
+
+</details>
