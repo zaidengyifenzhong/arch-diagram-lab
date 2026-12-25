@@ -6,7 +6,7 @@
 
 [固定 PDF](https://arxiv.org/pdf/2307.05815v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2307.05815v1) · [DOI](https://doi.org/10.48550/arXiv.2307.05815)。PDF 2,114,147 字节，SHA-256 `319119e7a0dd235c67c4c3a608b1b39aa8017e734e2027e29f31fcfc61c5bed4`；PDF 不随库发布。
 
-[图号导航 F1](#f1) · [F2](#f2)
+[图号导航 F1](#f1) · [F2](#f2) · [F4](#f4) · [F9](#f9)
 
 ## F1
 
@@ -35,3 +35,31 @@
 署名：Dipal Halder, Maneesh Merugu, Sandip Ray. ObNoCs: Protecting Network-on-Chip Fabrics Against Reverse-Engineering Attacks. Version: arXiv:2307.05815v1, 11 July 2023, 21-page preprint. DOI: https://doi.org/10.48550/arXiv.2307.05815. Source: https://arxiv.org/pdf/2307.05815v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and panel markers retained; caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[91, 266, 396, 445]` PDF点；432 dpi；1830×1074；PNG SHA-256 `8b8454b2eadca0f31205ed82b8a2a4273d0d9f5d02d0f96af7264eaa62754d4d`。
+
+## F4
+
+**非实验图 · 配置控制模块的局部与整片SoC集成示意**
+
+![ObNoCs F4：左侧AP LOAD REG与控制线，右侧SoC互连区中的模块位置。](../assets/arxiv-2023-obnocs-F4-23963d26da98884f.png)
+
+[原文物理 p7](https://arxiv.org/pdf/2307.05815v1#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-organization.md#obnocs-topology-switch)
+
+F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一配置模块放入SoC系统边界，左侧输入与互连区的连接并非业务数据通路。正文p8称加载机制为串入并出寄存器，图未给全部位数或完成所需时长。两张图粒度不同，模块位置、选择信号、业务IP连接应分别解读；不能用图中箭头数推断开销或安全性。
+
+署名：Dipal Halder, Maneesh Merugu, Sandip Ray. ObNoCs: Protecting Network-on-Chip Fabrics Against Reverse-Engineering Attacks. Version: arXiv:2307.05815v1, 11 July 2023, 21-page preprint. DOI: https://doi.org/10.48550/arXiv.2307.05815. Source: https://arxiv.org/pdf/2307.05815v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and panel markers retained; caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[57, 82, 432, 224]` PDF点；432 dpi；2250×852；PNG SHA-256 `23963d26da98884ff38e94ac68411737597d210ce16ab389d69f75a41b08e3c7`。
+
+## F9
+
+**非实验图 · 三套评估目标SoC的硬件组织对照**
+
+![ObNoCs F9：MultiSoC、LUTSoC、FlashSoC三套子系统、路由器与IP节点拓扑。](../assets/arxiv-2023-obnocs-F9-0a4a17b7de1dbc24.png)
+
+[原文物理 p13](https://arxiv.org/pdf/2307.05815v1#page=13) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-organization.md#obnocs-topology-switch)
+
+图注及评估章节：三套设计均由作者在Quartus Prime/Platform Designer实现的评估对象，正文分别给12、15、16个路由器。颜色/边界把通信、DSP、CPU、调试、内存等子系统分组，粉色圆柱是路由器而非数据库。每套布局和IP配置不同，不能从块形状与占用面积直接推断面积或吞吐，也不是同一SoC的三个连续阶段。对读F12/F13资源图，比较的是相应SoC基线上不同保护级别开销；图F9本身不含测量值。
+
+署名：Dipal Halder, Maneesh Merugu, Sandip Ray. ObNoCs: Protecting Network-on-Chip Fabrics Against Reverse-Engineering Attacks. Version: arXiv:2307.05815v1, 11 July 2023, 21-page preprint. DOI: https://doi.org/10.48550/arXiv.2307.05815. Source: https://arxiv.org/pdf/2307.05815v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 9 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and panel markers retained; caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[44, 83, 442, 473]` PDF点；432 dpi；2388×2340；PNG SHA-256 `0a4a17b7de1dbc2468502f5d1fe8e6213062a245f15e8eaede566f1b51bacb90`。

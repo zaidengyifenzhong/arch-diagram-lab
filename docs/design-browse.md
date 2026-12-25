@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 92 个案例、226 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 92 个案例、228 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -49,6 +49,8 @@
 
 | 原图 | 原图 |
 |---|---|
+| **配置控制模块的局部与整片SoC集成示意**<br>[<img src="../gallery/assets/arxiv-2023-obnocs-F4-23963d26da98884f.png" alt="ObNoCs F4：左侧AP LOAD REG与控制线，右侧SoC互连区中的模块位置。" width="240">](../gallery/papers/arxiv-2023-obnocs.md#f4)<br>[F4 · p7 · 署名与许可](../gallery/papers/arxiv-2023-obnocs.md#f4) · [读法](design-organization.md#obnocs-topology-switch) | 用明确边界配对局部控制模块和整机放置，控制信号与业务数据分别标注；加载时序另用时序图。 |
+| **三套评估目标SoC的硬件组织对照**<br>[<img src="../gallery/assets/arxiv-2023-obnocs-F9-0a4a17b7de1dbc24.png" alt="ObNoCs F9：MultiSoC、LUTSoC、FlashSoC三套子系统、路由器与IP节点拓扑。" width="240">](../gallery/papers/arxiv-2023-obnocs.md#f9)<br>[F9 · p13 · 署名与许可](../gallery/papers/arxiv-2023-obnocs.md#f9) · [读法](design-organization.md#obnocs-topology-switch) | 若多个评估系统资源不同，先并排目标拓扑并保持共同图例和命名，注明不同对象；把实际测量和归一化开销放于独立结果图。 |
 | **全局NoC拓扑与局部可编程连接对照**<br>[<img src="../gallery/assets/arxiv-2023-obnocs-F1-4925e7fb9b2c9643.png" alt="ObNoCs F1：五路由器树拓扑、红框标局部，右图展开可编程连接。" width="240">](../gallery/papers/arxiv-2023-obnocs.md#f1)<br>[F1 · p2 · 署名与许可](../gallery/papers/arxiv-2023-obnocs.md#f1) · [读法](design-organization.md#obnocs-topology-switch) | 全局图明确修改区域，用配对局部图展示改变的接口及控制输入；图区分逻辑拓扑与候选连线。 |
 | **抽象交换模块到两级逻辑实现的局部放大**<br>[<img src="../gallery/assets/arxiv-2023-obnocs-F2-8b8454b2eadca0f3.png" alt="ObNoCs F2：R1输出、两列MUX、Select_Line和四个候选连接端点。" width="240">](../gallery/papers/arxiv-2023-obnocs.md#f2)<br>[F2 · p2 · 署名与许可](../gallery/papers/arxiv-2023-obnocs.md#f2) · [读法](design-organization.md#obnocs-topology-switch) | 把选择信号与候选数据连线分开；两列为逻辑级别，图注明抽象层次，不把逻辑拓扑等同于时间序列。 |
 | **同一计算Die的两种封装剖面与局部放大**<br>[<img src="../gallery/assets/arxiv-2023-dcra-F1-cab833109ec8a90f.png" alt="DCRA F1：仅DCRA的多封装板与DCRA/HBM单封装，局部Die与HBM连接尺寸。" width="240">](../gallery/papers/arxiv-2023-dcra.md#f1)<br>[F1 · p1 · 署名与许可](../gallery/papers/arxiv-2023-dcra.md#f1) · [读法](design-organization.md#dcra-hierarchical-torus-package) | 纵向剖面表达物理堆叠，局部平面放大表达接口与尺寸；统一计算Die颜色，标明哪个物理层承担哪类连接。 |

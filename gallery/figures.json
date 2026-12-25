@@ -7241,6 +7241,50 @@
       "attribution": "Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "OpenRDMA F8：发送NIC Packet TX、计时器、Scoreboard、重传调度与接收NIC Bitmap、ACK/SACK/NAK反馈。",
       "source_note": "§4.4：实线向右表示数据/重传包；虚线向左是ACK/SACK/NAK反馈。接收位图中ooo_count是累计确认点之上已收到而尚未累计确认的包数，不是PSN差值或丢包数；重复包不重复计数。图中阈值判断是主路径抽象，正文还列反馈聚合定时到期、重传包到达、周期刷新等SACK触发情况。发送端合并反馈到Scoreboard并在实际重发前再检查；长时间未反馈可由分组定时器触发重新检查。图没有时标，不能用箭头数判断RTT或重传概率。"
+    },
+    {
+      "id": "arxiv-2023-obnocs-F4-23963d26da98884f",
+      "asset": "assets/arxiv-2023-obnocs-F4-23963d26da98884f.png",
+      "paper_id": "arxiv-2023-obnocs",
+      "paper_short": "ObNoCs · arXiv v1 · 样本外补充",
+      "paper_title": "ObNoCs: Protecting Network-on-Chip Fabrics Against Reverse-Engineering Attacks",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "配置控制模块的局部与整片SoC集成示意",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 2250,
+      "height": 852,
+      "source_url": "https://arxiv.org/pdf/2307.05815v1",
+      "source_page_url": "https://arxiv.org/pdf/2307.05815v1#page=7",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and panel markers retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Dipal Halder, Maneesh Merugu, Sandip Ray. ObNoCs: Protecting Network-on-Chip Fabrics Against Reverse-Engineering Attacks. Version: arXiv:2307.05815v1, 11 July 2023, 21-page preprint. DOI: https://doi.org/10.48550/arXiv.2307.05815. Source: https://arxiv.org/pdf/2307.05815v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and panel markers retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "ObNoCs F4：左侧AP LOAD REG与控制线，右侧SoC互连区中的模块位置。",
+      "source_note": "F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一配置模块放入SoC系统边界，左侧输入与互连区的连接并非业务数据通路。正文p8称加载机制为串入并出寄存器，图未给全部位数或完成所需时长。两张图粒度不同，模块位置、选择信号、业务IP连接应分别解读；不能用图中箭头数推断开销或安全性。"
+    },
+    {
+      "id": "arxiv-2023-obnocs-F9-0a4a17b7de1dbc24",
+      "asset": "assets/arxiv-2023-obnocs-F9-0a4a17b7de1dbc24.png",
+      "paper_id": "arxiv-2023-obnocs",
+      "paper_short": "ObNoCs · arXiv v1 · 样本外补充",
+      "paper_title": "ObNoCs: Protecting Network-on-Chip Fabrics Against Reverse-Engineering Attacks",
+      "figure_number": 9,
+      "figure_title": "图 9",
+      "figure_type": "三套评估目标SoC的硬件组织对照",
+      "category": "非实验图",
+      "pdf_page": 13,
+      "width": 2388,
+      "height": 2340,
+      "source_url": "https://arxiv.org/pdf/2307.05815v1",
+      "source_page_url": "https://arxiv.org/pdf/2307.05815v1#page=13",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 9 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and panel markers retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Dipal Halder, Maneesh Merugu, Sandip Ray. ObNoCs: Protecting Network-on-Chip Fabrics Against Reverse-Engineering Attacks. Version: arXiv:2307.05815v1, 11 July 2023, 21-page preprint. DOI: https://doi.org/10.48550/arXiv.2307.05815. Source: https://arxiv.org/pdf/2307.05815v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 9 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and panel markers retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "ObNoCs F9：MultiSoC、LUTSoC、FlashSoC三套子系统、路由器与IP节点拓扑。",
+      "source_note": "图注及评估章节：三套设计均由作者在Quartus Prime/Platform Designer实现的评估对象，正文分别给12、15、16个路由器。颜色/边界把通信、DSP、CPU、调试、内存等子系统分组，粉色圆柱是路由器而非数据库。每套布局和IP配置不同，不能从块形状与占用面积直接推断面积或吞吐，也不是同一SoC的三个连续阶段。对读F12/F13资源图，比较的是相应SoC基线上不同保护级别开销；图F9本身不含测量值。"
     }
   ],
   "paper_objects": [
@@ -10731,7 +10775,7 @@
       "primary_object": "互连、网络接口与数据通路",
       "specific_object": "NoC拓扑保护与可编程互连结构（样本外）",
       "conditional_design_advice": "系统拓扑中突出修改区域，再以配对局部图说明逻辑接口与实现；不要把候选路径当作同时启用的连接。",
-      "this_paper_figure_sequence": "F1（p2）全局与修改区域 → F2（p2）局部逻辑实现；其余图未纳入本次。",
+      "this_paper_figure_sequence": "F1（p2）全局与修改区域 → F2（p2）局部逻辑实现 → F4（p7）配置信号与整机集成 → F9（p13）三种评估SoC；F12/F13/F14进入独立实验轨。",
       "source_ambiguity_or_scope": "arXiv:2307.05815v1, 11 July 2023, 21-page preprint；F1(b)图内MUX标注与正文DEMUX抽象措辞不同，保留。原图不证明安全性或性能。",
       "source_examples": [
         {
@@ -10747,9 +10791,23 @@
             2
           ],
           "url": "https://arxiv.org/pdf/2307.05815v1#page=2"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://arxiv.org/pdf/2307.05815v1#page=7"
+        },
+        {
+          "figure_id": "F9",
+          "pdf_pages": [
+            13
+          ],
+          "url": "https://arxiv.org/pdf/2307.05815v1#page=13"
         }
       ]
     }
   ],
-  "coverage_note": "当前图库收录81篇论文的327个非实验图示条目（324个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs 共42篇／144条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录81篇论文的329个非实验图示条目（326个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs 共42篇／146条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

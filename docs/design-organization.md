@@ -443,4 +443,32 @@ F9 画出块重叠后，F10 用同名事务、对象和泳道保留最小逆序�
 
 </details>
 
+### F4 · 配置控制模块的局部与整片SoC集成示意
+
+[![ObNoCs F4：左侧AP LOAD REG与控制线，右侧SoC互连区中的模块位置。](../gallery/assets/arxiv-2023-obnocs-F4-23963d26da98884f.png)](../gallery/papers/arxiv-2023-obnocs.md#f4)
+
+*样本外原图 · arXiv:2307.05815v1，物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2023-obnocs.md#f4) · [原文页](https://arxiv.org/pdf/2307.05815v1#page=7)*
+
+<details><summary>答案与可复用画法</summary>
+
+F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一配置模块放入SoC系统边界，左侧输入与互连区的连接并非业务数据通路。正文p8称加载机制为串入并出寄存器，图未给全部位数或完成所需时长。两张图粒度不同，模块位置、选择信号、业务IP连接应分别解读；不能用图中箭头数推断开销或安全性。
+
+**画法：** 用明确边界配对局部控制模块和整机放置，控制信号与业务数据分别标注；加载时序另用时序图。 对读 [F12绝对资源](experimental-sensitivity-continued.md#obnocs-f12) · [F13相对开销](experimental-sensitivity-continued.md#obnocs-f13)。
+
+</details>
+
+### F9 · 三套评估目标SoC的硬件组织对照
+
+[![ObNoCs F9：MultiSoC、LUTSoC、FlashSoC三套子系统、路由器与IP节点拓扑。](../gallery/assets/arxiv-2023-obnocs-F9-0a4a17b7de1dbc24.png)](../gallery/papers/arxiv-2023-obnocs.md#f9)
+
+*样本外原图 · arXiv:2307.05815v1，物理 p13 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2023-obnocs.md#f9) · [原文页](https://arxiv.org/pdf/2307.05815v1#page=13)*
+
+<details><summary>答案与可复用画法</summary>
+
+图注及评估章节：三套设计均由作者在Quartus Prime/Platform Designer实现的评估对象，正文分别给12、15、16个路由器。颜色/边界把通信、DSP、CPU、调试、内存等子系统分组，粉色圆柱是路由器而非数据库。每套布局和IP配置不同，不能从块形状与占用面积直接推断面积或吞吐，也不是同一SoC的三个连续阶段。对读F12/F13资源图，比较的是相应SoC基线上不同保护级别开销；图F9本身不含测量值。
+
+**画法：** 若多个评估系统资源不同，先并排目标拓扑并保持共同图例和命名，注明不同对象；把实际测量和归一化开销放于独立结果图。 对读 [F12绝对资源](experimental-sensitivity-continued.md#obnocs-f12) · [F13相对开销](experimental-sensitivity-continued.md#obnocs-f13)。
+
+</details>
+
 [返回硬件资源缩略图](design-browse.md#browse-structure)
