@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **332 张实验原图（62 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **336 张实验原图（62 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -63,6 +63,10 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **最大系统：相似局部峰值不等于完整结构已验证**<br>[<img src="../experimental/assets/dac-2026-sp2rint-F16.png" alt="SP2RINT F16：160 meta-atoms六层结构场图及横跨48 µm的切片。" width="260">](../experimental/assets/dac-2026-sp2rint-F16.png)<br>[读法](experimental-validation.md#sp2rint-f16) · [署名](../experimental/README.md#sp2rint-f16) | 把最大规模案例与中小规模按相同标记位置并列，必要时统一数值色标和比例；在图注标出采样区域及数值参考，不把可视化作为普适验证。 |
+| **同样的三条误差对照线，纵轴下限与空间窗口变了**<br>[<img src="../experimental/assets/dac-2026-sp2rint-F15.png" alt="SP2RINT F15：128 meta-atoms六层系统的场强图和三条位置切片。" width="260">](../experimental/assets/dac-2026-sp2rint-F15.png)<br>[读法](experimental-validation.md#sp2rint-f15) · [署名](../experimental/README.md#sp2rint-f15) | 跨规模面板用共用图例，优先统一可比坐标范围；若改轴，明确不同下限和采样窗口，并报告全场误差与局部剖面两层证据。 |
+| **扩大系统后，剖面更密集：原图是否仍能支持局部比较？**<br>[<img src="../experimental/assets/dac-2026-sp2rint-F14.png" alt="SP2RINT F14：64 meta-atoms空间场与位置切片曲线。" width="260">](../experimental/assets/dac-2026-sp2rint-F14.png)<br>[读法](experimental-validation.md#sp2rint-f14) · [署名](../experimental/README.md#sp2rint-f14) | 多尺寸空间图要注明对象尺寸并保留物理刻度；若需要比较同一局部区域，另给固定物理窗口或归一化坐标，别把缩放后的两幅图直接按像素相减。 |
+| **空间场热图怎样与一维切片建立对应？**<br>[<img src="../experimental/assets/dac-2026-sp2rint-F13.png" alt="SP2RINT F13：32 meta-atoms六层系统的三种空间场及彩色标记切片。" width="260">](../experimental/assets/dac-2026-sp2rint-F13.png)<br>[读法](experimental-validation.md#sp2rint-f13) · [署名](../experimental/README.md#sp2rint-f13) | 预测场比较先同位展示参考与估计，再在图中标出共同剖面并画定量曲线；横纵轴注明物理单位、参考方法及非零轴下限。 |
 | **三幅空间场图：参考场和两个估计场是否在同一条件下？**<br>[<img src="../experimental/assets/dac-2026-sp2rint-F6.png" alt="SP2RINT F6：同一两层9入4出结构的FDFD参考、SP2RINT估计和LPA估计空间场。" width="260">](../experimental/assets/dac-2026-sp2rint-F6.png)<br>[读法](experimental-validation.md#sp2rint-f6) · [署名](../experimental/README.md#sp2rint-f6) | 在空间误差验证中将参考／预测与基准方法的物理坐标对齐，最好共享定量色标并增加差值图或剖面线，以区分视觉近似与量化准确性。 |
 | **BP-SF：精确率与召回率同为概率，分母究竟有什么区别？**<br>[<img src="../experimental/assets/hpca-2026-bpsf-F3.png" alt="BP-SF F3，四种物理错误率下命中精确率与召回率。" width="260">](../experimental/assets/hpca-2026-bpsf-F3.png)<br>[读法](experimental-validation.md#bpsf-f3) · [署名](../experimental/README.md#bpsf-f3) | 共享分子但不同分母的指标可用同一概率轴的点线图，图注显式写明分母、筛选条件与候选预算。 |
 | **BP-SF：迭代到1000轮仍未收敛，怎样画互补累积分布？**<br>[<img src="../experimental/assets/hpca-2026-bpsf-F2.png" alt="BP-SF F2，1000轮预算内两组物理错误率的未收敛比例，纵轴对数刻度。" width="260">](../experimental/assets/hpca-2026-bpsf-F2.png)<br>[读法](experimental-validation.md#bpsf-f2) · [署名](../experimental/README.md#bpsf-f2) | 对预算内首次完成的比例可用互补累积曲线，长尾采用对数纵轴，明确有限样本、截断预算与未完成样本，别把工作量当时延。 |

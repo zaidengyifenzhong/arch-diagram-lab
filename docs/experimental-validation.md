@@ -854,3 +854,79 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 **数据 → 画法：** 在空间误差验证中将参考／预测与基准方法的物理坐标对齐，最好共享定量色标并增加差值图或剖面线，以区分视觉近似与量化准确性。 回到[局部探测F2的原文读图指南](../catalog/README.md#reading-guide-dac-2026-sp2rint)，再看 [F11规模扫描](experimental-cost-continued.md#sp2rint-f11) 和 [F12逐层误差](experimental-sensitivity-reliability.md#sp2rint-f12)。
 
 </details>
+
+<a id="sp2rint-f13"></a>
+## 原图卡：空间场热图怎样与一维切片建立对应？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SP2RINT F13：32 meta-atoms六层系统的三种空间场及彩色标记切片。](../experimental/assets/dac-2026-sp2rint-F13.png)](../experimental/assets/dac-2026-sp2rint-F13.png)
+
+**F13，物理 p15，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f13) · [原文](https://arxiv.org/pdf/2505.18377v2#page=15)。
+
+**先看图：** (b) 横轴是时间、层号，还是物理位置？为什么要在(a)的空间图上把剖面位置标出来？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VIII B及图注：同一32 meta-atoms六层系统，左侧FDFD数值参考，居中SP2RINT估计，右侧LPA估计；(a)标出的三条彩色位置线对应(b)的三个剖面系列，横轴为位置µm，纵轴为 |Hz| 幅值而非时间采样。红线在一些峰附近与参考明显偏离，蓝绿两线相近仍不等于逐点完全一致。纵轴下限8.0E-3不是零。空间图未给可直接比较的数值色标。
+
+**数据 → 画法：** 预测场比较先同位展示参考与估计，再在图中标出共同剖面并画定量曲线；横纵轴注明物理单位、参考方法及非零轴下限。 先对读 [F6两层空间场](experimental-validation.md#sp2rint-f6) 与 [F12多规模逐层归一化误差](experimental-sensitivity-reliability.md#sp2rint-f12)。
+
+</details>
+
+<a id="sp2rint-f14"></a>
+## 原图卡：扩大系统后，剖面更密集：原图是否仍能支持局部比较？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SP2RINT F14：64 meta-atoms空间场与位置切片曲线。](../experimental/assets/dac-2026-sp2rint-F14.png)](../experimental/assets/dac-2026-sp2rint-F14.png)
+
+**F14，物理 p15，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f14) · [原文](https://arxiv.org/pdf/2505.18377v2#page=15)。
+
+**先看图：** 曲线的振荡更密是否意味着时间频率更高？蓝绿曲线局部接近是否足以替代全系统误差？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注改为64 meta-atoms六层系统，(b)位置轴更宽、标注0、4、8、12、16 µm；F13为32规模、刻度间隔2 µm。相同高度的面板或波峰数量不代表相同物理区间或采样密度。剖面只显示标记位置的局部场响应，不能代替F12整层归一化误差或真实芯片实验。
+
+**数据 → 画法：** 多尺寸空间图要注明对象尺寸并保留物理刻度；若需要比较同一局部区域，另给固定物理窗口或归一化坐标，别把缩放后的两幅图直接按像素相减。 先对读 [F6两层空间场](experimental-validation.md#sp2rint-f6) 与 [F12多规模逐层归一化误差](experimental-sensitivity-reliability.md#sp2rint-f12)。
+
+</details>
+
+<a id="sp2rint-f15"></a>
+## 原图卡：同样的三条误差对照线，纵轴下限与空间窗口变了
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SP2RINT F15：128 meta-atoms六层系统的场强图和三条位置切片。](../experimental/assets/dac-2026-sp2rint-F15.png)](../experimental/assets/dac-2026-sp2rint-F15.png)
+
+**F15，物理 p16，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f15) · [原文](https://arxiv.org/pdf/2505.18377v2#page=16)。
+
+**先看图：** 相比F13/F14，为什么不能从曲线占图高度判断误差幅度更大或更小？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注为128 meta-atoms系统，(b)从0开始，显示0、8、16、24、32 µm等位置标注；F13/F14纵轴由8.0E-3开始。F15中FDFD与SP2RINT曲线在部分位置接近，LPA在约18 µm处出现明显局部高峰，但单一峰差不是全场归一化L2误差。FDFD是数值参照，不是设备测量。
+
+**数据 → 画法：** 跨规模面板用共用图例，优先统一可比坐标范围；若改轴，明确不同下限和采样窗口，并报告全场误差与局部剖面两层证据。 先对读 [F6两层空间场](experimental-validation.md#sp2rint-f6) 与 [F12多规模逐层归一化误差](experimental-sensitivity-reliability.md#sp2rint-f12)。
+
+</details>
+
+<a id="sp2rint-f16"></a>
+## 原图卡：最大系统：相似局部峰值不等于完整结构已验证
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SP2RINT F16：160 meta-atoms六层结构场图及横跨48 µm的切片。](../experimental/assets/dac-2026-sp2rint-F16.png)](../experimental/assets/dac-2026-sp2rint-F16.png)
+
+**F16，物理 p16，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f16) · [原文](https://arxiv.org/pdf/2505.18377v2#page=16)。
+
+**先看图：** 这个面板可以证明160规模下所有空间位置预测都准确吗？和F15的纵轴范围是否相同？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注为160 meta-atoms六层系统；位置轴标至48 µm，纵轴标0、3.0E-2、6.0E-2等（F15标至9.0E-2）。三幅空间场没有单独完整色标，定量切片只代表所选剖面；峰值差异与整体归一化误差指标不同，须与F12各层的L2结果互补。不能据图认定制造后精度、端到端准确率或所有输入都成立。
+
+**数据 → 画法：** 把最大规模案例与中小规模按相同标记位置并列，必要时统一数值色标和比例；在图注标出采样区域及数值参考，不把可视化作为普适验证。 先对读 [F6两层空间场](experimental-validation.md#sp2rint-f6) 与 [F12多规模逐层归一化误差](experimental-sensitivity-reliability.md#sp2rint-f12)。
+
+</details>

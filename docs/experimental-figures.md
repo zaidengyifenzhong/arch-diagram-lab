@@ -2,14 +2,14 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **332 张实验原图（62 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **336 张实验原图（62 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/dac-2026-sp2rint-F8.png" alt="SP2RINT F8：(a)SVHN迁移学习与从头训练；(b)metaline结构在FMNIST上的训练曲线。" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/dac-2026-sp2rint-F6.png" alt="SP2RINT F6：同一两层9入4出结构的FDFD参考、SP2RINT估计和LPA估计空间场。" width="240">](experimental-browse.md#browse-validation) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/dac-2026-sp2rint-F16.png" alt="SP2RINT F16：160 meta-atoms六层结构场图及横跨48 µm的切片。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/dac-2026-sp2rint-F7.png" alt="SP2RINT F7：响应下采样率—性能损失折线，三种逆设计目标的准确率漂移横条。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/osdi2026-vtc-F2.png" alt="VTC F2：计算图中的三块虚线框，标注原算法与优化后延迟和kernel数。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/dac-2026-sp2rint-F11.png" alt="SP2RINT F11：传递矩阵探测时间随metasurface规模变化的三条系列。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
@@ -22,7 +22,7 @@
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [选图矩阵：更多原图范例](experimental-selection-examples.md)。
 - [时间序列](experimental-time.md)：28 张完整原图。
-- [预测、验证与工作量](experimental-validation.md)：45 张完整原图。
+- [预测、验证与工作量](experimental-validation.md)：49 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
@@ -374,6 +374,18 @@
 
 <a id="sp2rint-f6"></a>
 [sp2rint-f6](experimental-validation.md#sp2rint-f6)
+
+<a id="sp2rint-f13"></a>
+[sp2rint-f13](experimental-validation.md#sp2rint-f13)
+
+<a id="sp2rint-f14"></a>
+[sp2rint-f14](experimental-validation.md#sp2rint-f14)
+
+<a id="sp2rint-f15"></a>
+[sp2rint-f15](experimental-validation.md#sp2rint-f15)
+
+<a id="sp2rint-f16"></a>
+[sp2rint-f16](experimental-validation.md#sp2rint-f16)
 
 <a id="pipm-f15"></a>
 [pipm-f15](experimental-sensitivity.md#pipm-f15)

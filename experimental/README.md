@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 62 篇、332 张实验原图：其中固定样本论文 21 篇／132 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 62 篇、336 张实验原图：其中固定样本论文 21 篇／136 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -4328,3 +4328,55 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="sp2rint-f13"></a>
+## SP2RINT F13：空间场热图怎样与一维切片建立对应？
+
+[原文物理 p15](https://arxiv.org/pdf/2505.18377v2#page=15) · [读图与统计边界](../docs/experimental-validation.md#sp2rint-f13)
+
+![SP2RINT F13：32 meta-atoms六层系统的三种空间场及彩色标记切片。](assets/dac-2026-sp2rint-F13.png)
+
+署名：Pingchuan Ma、Ziang Yin、Qi Jing、Zhengqi Gao、Nicholas Gangi、Boyang Zhang、Tsung-Wei Huang、Zhaoran Huang、Duane S. Boning、Yu Yao、Jiaqi Gu。*SP2RINT: Spatially-Decoupled Physics-Inspired ProgRessive INverse OpTimization for Scalable, PDE-Constrained Meta-Optical Neural Network Training*。[arXiv DOI 10.48550/arXiv.2505.18377](https://doi.org/10.48550/arXiv.2505.18377)。固定样本论文独立实验轨，精确长版；16页 [arXiv:2505.18377v2](https://arxiv.org/abs/2505.18377v2) PDF，不混用正式会议版图号及许可。源文件 14,927,784 字节，SHA-256 `2f8c251d93bc1071f26ec2d093dfd1854a8cf6474a2c3534dcd1ee22c7cec086`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F13图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F13以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="sp2rint-f14"></a>
+## SP2RINT F14：扩大系统后，剖面更密集：原图是否仍能支持局部比较？
+
+[原文物理 p15](https://arxiv.org/pdf/2505.18377v2#page=15) · [读图与统计边界](../docs/experimental-validation.md#sp2rint-f14)
+
+![SP2RINT F14：64 meta-atoms空间场与位置切片曲线。](assets/dac-2026-sp2rint-F14.png)
+
+署名：Pingchuan Ma、Ziang Yin、Qi Jing、Zhengqi Gao、Nicholas Gangi、Boyang Zhang、Tsung-Wei Huang、Zhaoran Huang、Duane S. Boning、Yu Yao、Jiaqi Gu。*SP2RINT: Spatially-Decoupled Physics-Inspired ProgRessive INverse OpTimization for Scalable, PDE-Constrained Meta-Optical Neural Network Training*。[arXiv DOI 10.48550/arXiv.2505.18377](https://doi.org/10.48550/arXiv.2505.18377)。固定样本论文独立实验轨，精确长版；16页 [arXiv:2505.18377v2](https://arxiv.org/abs/2505.18377v2) PDF，不混用正式会议版图号及许可。源文件 14,927,784 字节，SHA-256 `2f8c251d93bc1071f26ec2d093dfd1854a8cf6474a2c3534dcd1ee22c7cec086`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F14图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F14以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="sp2rint-f15"></a>
+## SP2RINT F15：同样的三条误差对照线，纵轴下限与空间窗口变了
+
+[原文物理 p16](https://arxiv.org/pdf/2505.18377v2#page=16) · [读图与统计边界](../docs/experimental-validation.md#sp2rint-f15)
+
+![SP2RINT F15：128 meta-atoms六层系统的场强图和三条位置切片。](assets/dac-2026-sp2rint-F15.png)
+
+署名：Pingchuan Ma、Ziang Yin、Qi Jing、Zhengqi Gao、Nicholas Gangi、Boyang Zhang、Tsung-Wei Huang、Zhaoran Huang、Duane S. Boning、Yu Yao、Jiaqi Gu。*SP2RINT: Spatially-Decoupled Physics-Inspired ProgRessive INverse OpTimization for Scalable, PDE-Constrained Meta-Optical Neural Network Training*。[arXiv DOI 10.48550/arXiv.2505.18377](https://doi.org/10.48550/arXiv.2505.18377)。固定样本论文独立实验轨，精确长版；16页 [arXiv:2505.18377v2](https://arxiv.org/abs/2505.18377v2) PDF，不混用正式会议版图号及许可。源文件 14,927,784 字节，SHA-256 `2f8c251d93bc1071f26ec2d093dfd1854a8cf6474a2c3534dcd1ee22c7cec086`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F15图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F15以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="sp2rint-f16"></a>
+## SP2RINT F16：最大系统：相似局部峰值不等于完整结构已验证
+
+[原文物理 p16](https://arxiv.org/pdf/2505.18377v2#page=16) · [读图与统计边界](../docs/experimental-validation.md#sp2rint-f16)
+
+![SP2RINT F16：160 meta-atoms六层结构场图及横跨48 µm的切片。](assets/dac-2026-sp2rint-F16.png)
+
+署名：Pingchuan Ma、Ziang Yin、Qi Jing、Zhengqi Gao、Nicholas Gangi、Boyang Zhang、Tsung-Wei Huang、Zhaoran Huang、Duane S. Boning、Yu Yao、Jiaqi Gu。*SP2RINT: Spatially-Decoupled Physics-Inspired ProgRessive INverse OpTimization for Scalable, PDE-Constrained Meta-Optical Neural Network Training*。[arXiv DOI 10.48550/arXiv.2505.18377](https://doi.org/10.48550/arXiv.2505.18377)。固定样本论文独立实验轨，精确长版；16页 [arXiv:2505.18377v2](https://arxiv.org/abs/2505.18377v2) PDF，不混用正式会议版图号及许可。源文件 14,927,784 字节，SHA-256 `2f8c251d93bc1071f26ec2d093dfd1854a8cf6474a2c3534dcd1ee22c7cec086`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F16图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F16以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

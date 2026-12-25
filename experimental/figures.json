@@ -6309,6 +6309,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§IV F：左图metasurface调meta-atom宽度，对SVHN比较从FMNIST迁移与从头训练的test accuracy；右图metaline调高度，纵轴是FMNIST测试准确率，只展示另一结构训练过程，内嵌结构示意并非另一条数据序列。两横轴是训练epoch，不是秒；没有多次运行误差区间，不能用曲线长度或视觉波动定量比较训练墙钟速度或统计显著性。"
+    },
+    {
+      "id": "dac-2026-sp2rint-f13",
+      "source_id": "dac-2026-sp2rint",
+      "figure": "F13",
+      "physical_page": 15,
+      "asset": "assets/dac-2026-sp2rint-F13.png",
+      "sha256": "b96a1f5d2b2a30a754d0e7b57213c4bddbad9dfdd4247abace66fe74d4bbc706",
+      "width": 3078,
+      "height": 1266,
+      "crop_box_pdf_points": [
+        52,
+        194,
+        565,
+        405
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VIII B及图注：同一32 meta-atoms六层系统，左侧FDFD数值参考，居中SP2RINT估计，右侧LPA估计；(a)标出的三条彩色位置线对应(b)的三个剖面系列，横轴为位置µm，纵轴为 |Hz| 幅值而非时间采样。红线在一些峰附近与参考明显偏离，蓝绿两线相近仍不等于逐点完全一致。纵轴下限8.0E-3不是零。空间图未给可直接比较的数值色标。"
+    },
+    {
+      "id": "dac-2026-sp2rint-f14",
+      "source_id": "dac-2026-sp2rint",
+      "figure": "F14",
+      "physical_page": 15,
+      "asset": "assets/dac-2026-sp2rint-F14.png",
+      "sha256": "e160e79c2c9c721fe0091b908915f8a64d3c383c990be9cd4dbe4d35d8087386",
+      "width": 3078,
+      "height": 1578,
+      "crop_box_pdf_points": [
+        52,
+        436,
+        565,
+        699
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注改为64 meta-atoms六层系统，(b)位置轴更宽、标注0、4、8、12、16 µm；F13为32规模、刻度间隔2 µm。相同高度的面板或波峰数量不代表相同物理区间或采样密度。剖面只显示标记位置的局部场响应，不能代替F12整层归一化误差或真实芯片实验。"
+    },
+    {
+      "id": "dac-2026-sp2rint-f15",
+      "source_id": "dac-2026-sp2rint",
+      "figure": "F15",
+      "physical_page": 16,
+      "asset": "assets/dac-2026-sp2rint-F15.png",
+      "sha256": "322b67b604ae8412c5dc907b7c4e80dd21945ee110e2fd158092274f48fc1ace",
+      "width": 2496,
+      "height": 1782,
+      "crop_box_pdf_points": [
+        99,
+        50,
+        515,
+        347
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注为128 meta-atoms系统，(b)从0开始，显示0、8、16、24、32 µm等位置标注；F13/F14纵轴由8.0E-3开始。F15中FDFD与SP2RINT曲线在部分位置接近，LPA在约18 µm处出现明显局部高峰，但单一峰差不是全场归一化L2误差。FDFD是数值参照，不是设备测量。"
+    },
+    {
+      "id": "dac-2026-sp2rint-f16",
+      "source_id": "dac-2026-sp2rint",
+      "figure": "F16",
+      "physical_page": 16,
+      "asset": "assets/dac-2026-sp2rint-F16.png",
+      "sha256": "46d02dd2020df5ad73256e45a55dddc472c034898dc862e11184d15e4733c46e",
+      "width": 2496,
+      "height": 2010,
+      "crop_box_pdf_points": [
+        99,
+        371,
+        515,
+        706
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注为160 meta-atoms六层系统；位置轴标至48 µm，纵轴标0、3.0E-2、6.0E-2等（F15标至9.0E-2）。三幅空间场没有单独完整色标，定量切片只代表所选剖面；峰值差异与整体归一化误差指标不同，须与F12各层的L2结果互补。不能据图认定制造后精度、端到端准确率或所有输入都成立。"
     }
   ],
   "sources": {
@@ -7562,8 +7638,8 @@
       "url": "https://arxiv.org/pdf/2505.18377v2",
       "bytes": 14927784,
       "sha256": "2f8c251d93bc1071f26ec2d093dfd1854a8cf6474a2c3534dcd1ee22c7cec086",
-      "license_evidence": "Exact arXiv v2 version page explicitly CC BY 4.0; inspected F9–F12, captions and §VIII A/B; no separate third-party artwork attribution or license exception identified. Do not apply preprint license to other editions. 同一CC BY 4.0精确v2，对F5–F8的图页、图注和§IV C–F复核，未见单独第三方图像署名或额外许可。",
-      "modifications": "Whole F9–F12 individually cropped at 432 dpi, retaining axes, subfigure labels, points, legend and inset; main caption excluded; no redraw or recoloring. F5–F8整图以432 dpi裁切栅格化，保留图例、插图及内部标记。",
+      "license_evidence": "Exact arXiv v2 version page explicitly CC BY 4.0; inspected F9–F12, captions and §VIII A/B; no separate third-party artwork attribution or license exception identified. Do not apply preprint license to other editions. 同一CC BY 4.0精确v2，对F5–F8的图页、图注和§IV C–F复核，未见单独第三方图像署名或额外许可。 同一CC BY 4.0精确v2，复核F13–F16整体空间场及标记剖面、图注、§VIII B；无另行署名或许可。",
+      "modifications": "Whole F9–F12 individually cropped at 432 dpi, retaining axes, subfigure labels, points, legend and inset; main caption excluded; no redraw or recoloring. F5–F8整图以432 dpi裁切栅格化，保留图例、插图及内部标记。 F13–F16全部面板裁切为432 dpi，主图注除外，保留剖面位置、各图例及标签。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
