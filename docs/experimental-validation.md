@@ -607,3 +607,22 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 </details>
 
 **本篇实验轨范围：** 同一精确 arXiv v2 共11个编号图；F2–F11均收录为实验图，F1的工作流仍只链接原文，不将这一缺口计入非实验原图，也不把预印本覆盖等同正式会议版覆盖。
+
+<a id="modern-gpu-f5"></a>
+## 原图卡：独立排序的绝对误差曲线如何比较模型，而不伪造逐工作负载配对？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Modern GPU F5：RTX A6000的143个benchmark分别按绝对百分比误差升序排列。](../experimental/assets/micro-2025-modern-gpu-F5.png)](../experimental/assets/micro-2025-modern-gpu-F5.png)
+
+**F5，物理 p10，arXiv:2503.20481v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#modern-gpu-f5) · [原文](https://arxiv.org/pdf/2503.20481v1#page=10)。
+
+**先看图：** 排序后的某个横坐标，两条曲线是否必然对应同一个程序和输入？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1–7.2：对照真GPU硬件计数器与两种模拟器模型，143个benchmark来自83个不同应用及不同输入设置。图注明确每一配置独立按误差升序，因此横轴Workload实际上是排序位置，不是共享程序身份或执行时间。同一横坐标的蓝绿差不能证明该工作负载的改进；配对误差应使用相同benchmark ID的表或散点。论文报告Accel-sim最大APE543%、作者模型最大不超过62%；90百分位82.64%与31.47%说明排序分布尾部差别，不是P90请求延迟。表4中A6000 MAPE 32.22%与13.98%是另一个聚合口径；APE没有误差方向，也不表示模拟速度或目标GPU实际提速。
+
+**数据 → 画法：** 比较误差分布可分别排序后画rank-error线或CDF，标明排序口径；若问题是哪个benchmark改善，需按相同ID配对，不用独立排序的同一rank替代配对。 对读 [F2/F3依赖计数器与目标GPU硬件模型](design-organization.md#modern-gpu-shared-local)。
+
+</details>

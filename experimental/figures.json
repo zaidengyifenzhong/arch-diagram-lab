@@ -4124,6 +4124,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.2固定写比例5%，改变value size，横轴标32/128/512/2K/8K且为对数尺度，纵轴为千请求/s。小value时影响不明显，大value因写变慢与较大读响应传输导致请求率下降。F11固定128B而扫描写比例，是独立实验；F12不自带重复图例，沿用[同页F11方法编码](experimental-sensitivity-continued.md#bodega-f11)，不能换指标或把两条曲线合成单一因果关系。请求数每秒不是字节数每秒。"
+    },
+    {
+      "id": "micro-2025-modern-gpu-f4",
+      "source_id": "micro-2025-modern-gpu",
+      "figure": "F4",
+      "physical_page": 6,
+      "asset": "assets/micro-2025-modern-gpu-F4.png",
+      "sha256": "d0a9f25761a9fd4db3dee8447cd38f9e3c6016bc54e68daccf53c76903516835",
+      "width": 3030,
+      "height": 468,
+      "crop_box_pdf_points": [
+        53,
+        82,
+        558,
+        160
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1.2：同一sub-core中四个warp各运行相同32条独立指令，作者用读取GPU CLOCK周期的指令及受控间隔（通常NOP）观察发射选择，不是任意应用的cycle-accurate trace。图a控制位全零，W3遇指令缓存miss时切换W2，W2重用填充后的缓存；图b每warp第二条设置Stall counter=4，早期切换隐藏等待，最后W0无其他warp可切换出现四个bubble。图c第二条设置Yield，切到其余符合条件的最年轻warp；作者命名CGGTY，并明说只在同一CTA的warp中确认该行为，跨CTA未验证。色块是发射选择，不是计算单元全占用、完成时间或整个GPU停机。"
+    },
+    {
+      "id": "micro-2025-modern-gpu-f5",
+      "source_id": "micro-2025-modern-gpu",
+      "figure": "F5",
+      "physical_page": 10,
+      "asset": "assets/micro-2025-modern-gpu-F5.png",
+      "sha256": "050b158f5b30030d484a85ec725c07573071a4b73843246ec787228caa47d8fb",
+      "width": 1452,
+      "height": 570,
+      "crop_box_pdf_points": [
+        316,
+        130,
+        558,
+        225
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1–7.2：对照真GPU硬件计数器与两种模拟器模型，143个benchmark来自83个不同应用及不同输入设置。图注明确每一配置独立按误差升序，因此横轴Workload实际上是排序位置，不是共享程序身份或执行时间。同一横坐标的蓝绿差不能证明该工作负载的改进；配对误差应使用相同benchmark ID的表或散点。论文报告Accel-sim最大APE543%、作者模型最大不超过62%；90百分位82.64%与31.47%说明排序分布尾部差别，不是P90请求延迟。表4中A6000 MAPE 32.22%与13.98%是另一个聚合口径；APE没有误差方向，也不表示模拟速度或目标GPU实际提速。"
     }
   ],
   "sources": {
@@ -5041,6 +5079,24 @@
       "sha256": "f37de434b77272787681312202f7a3dc9c9c9005ad84d43086da7d57282709fe",
       "license_evidence": "Exact https://arxiv.org/abs/2509.07158v1 explicitly links CC BY 4.0; F9–F12, captions and §6.2 inspected; no separate third-party attribution or restriction identified in these plots.",
       "modifications": "Whole F9/F10/F11/F12 individually cropped at 432 dpi; F12 refers to neighboring F11 legend as in original; axes, labels and panels retained, captions excluded, no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "micro-2025-modern-gpu": {
+      "title": "Analyzing Modern NVIDIA GPU cores",
+      "authors": [
+        "Rodrigo Huerta",
+        "Mojtaba Abaie Shoushtary",
+        "José-Lorenzo Cruz",
+        "Antonio González"
+      ],
+      "version": "arXiv:2503.20481v1, 15-page preprint PDF; not asserted identical to publisher edition",
+      "doi": "10.48550/arXiv.2503.20481",
+      "url": "https://arxiv.org/pdf/2503.20481v1",
+      "bytes": 833867,
+      "sha256": "d3ef4f49dc6c4160b895cae0b933df67a35e63429a2c2822a5e5887b80f3a9e0",
+      "license_evidence": "Exact https://arxiv.org/abs/2503.20481v1 explicitly links CC BY 4.0; F4/F5, captions and §§5.1.2, 7.1–7.2 inspected; no separate third-party attribution or restriction identified for these plots.",
+      "modifications": "Whole F4 and F5 individually cropped at 432 dpi; cycle grid, color legend, line labels, axis titles and ticks retained, captions excluded, no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

@@ -54,6 +54,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [程序与网络分析、测试、追踪工具](#experimental-object-程序与网络分析、测试、追踪工具) | 1／10 | 0／0 | Nugget: Portable Program Snippets · [F2](../docs/experimental-cost-continued.md#nugget-f2) |
 | [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／4 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-components.md#fused3s-f7) |
 | [EDA工具与电路设计表示](#experimental-object-eda工具与电路设计表示) | 0／0 | 4／15 | HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization · [F5](../docs/experimental-cost.md#hypas-f5) |
+| [CPU/GPU处理器与执行构件](#experimental-object-cpu-gpu处理器与执行构件) | 1／2 | 0／0 | Analyzing Modern NVIDIA GPU cores · [F4](../docs/experimental-time.md#modern-gpu-f4) |
 | [机器学习训练与推理系统](#experimental-object-机器学习训练与推理系统) | 0／0 | 7／12 | DeepServe: Serverless Large Language Model Serving at Scale · [F6](../docs/experimental-sensitivity.md#deepserve-f6) |
 | [光学模型训练与逆设计系统](#experimental-object-光学模型训练与逆设计系统) | 0／0 | 1／6 | Model-free front-to-end training of a large high performance laser neural network · [F32](../docs/experimental-time.md#laser-onn-f32) |
 | [互连、网络接口与数据通路](#experimental-object-互连、网络接口与数据通路) | 1／3 | 4／26 | SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication · [F15](../docs/experimental-cost.md#sdr-rdma-f15) |
@@ -74,7 +75,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 - [程序与网络分析、测试、追踪工具（6 篇）](#object-程序与网络分析、测试、追踪工具) · 含实验原图
 - [矩阵与张量计算内核（1 篇）](#object-矩阵与张量计算内核) · 含实验原图
 - [EDA工具与电路设计表示（4 篇）](#object-eda工具与电路设计表示) · 含实验原图
-- [CPU/GPU处理器与执行构件（9 篇）](#object-cpu-gpu处理器与执行构件)
+- [CPU/GPU处理器与执行构件（9 篇）](#object-cpu-gpu处理器与执行构件) · 含实验原图
 - [机器学习训练与推理系统（2 篇）](#object-机器学习训练与推理系统) · 含实验原图
 - [光学模型训练与逆设计系统（1 篇）](#object-光学模型训练与逆设计系统) · 含实验原图
 - [互连、网络接口与数据通路（4 篇）](#object-互连、网络接口与数据通路) · 含实验原图
@@ -429,6 +430,14 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | Dissecting and Modeling the Architecture of Modern GPU Cores<br>`micro-2025-modern-gpu` | 现代NVIDIA GPU核心及其Accel-sim微架构模型 | [F2](../gallery/papers/micro-2025-modern-gpu.md#f2) · [F3](../gallery/papers/micro-2025-modern-gpu.md#f3) | [图号级导读](../catalog/README.md#reading-guide-micro-2025-modern-gpu) |
 | SHADOW: Simultaneous Multi-Threading Architecture with Asymmetric Threads<br>`micro-2025-shadow` | 非对称SMT处理器核心 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-micro-2025-shadow) |
 | One Flew over the Stack Engine’s Nest: Practical Microarchitectural Attacks on the Stack Engine<br>`micro-2025-stackengine` | 商用CPU栈引擎及其隐藏状态 | [F1](../gallery/papers/micro-2025-stackengine.md#f1) · [F5](../gallery/papers/micro-2025-stackengine.md#f5) · [F6](../gallery/papers/micro-2025-stackengine.md#f6) | 无独立导读 |
+
+<a id="experimental-object-cpu-gpu处理器与执行构件"></a>
+
+### 固定样本实验原图（独立轨道，不改变覆盖口径）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **Analyzing Modern NVIDIA GPU cores**<br>唯一 ID：`micro-2025-modern-gpu`<br>arXiv:2503.20481v1, 15-page preprint PDF; not asserted identical to publisher edition | [F4](../docs/experimental-time.md#modern-gpu-f4) · [F5](../docs/experimental-validation.md#modern-gpu-f5) | [F2](../gallery/papers/micro-2025-modern-gpu.md#f2) · [F3](../gallery/papers/micro-2025-modern-gpu.md#f3) |
 
 <a id="object-机器学习训练与推理系统"></a>
 

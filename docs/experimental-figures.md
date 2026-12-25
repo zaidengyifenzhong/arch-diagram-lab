@@ -2,14 +2,14 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **217 张实验原图（45 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **219 张实验原图（46 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/osdi2026-bodega-F10.png" alt="Bodega F10：一次写干扰的读延迟时序，三种协议及写到达参考线。" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/hpca-2026-nugget-F11.png" alt="Nugget F11：六个程序片段中默认gem5、修改后的gem5与实机的内存指令计数对比。" width="240">](experimental-browse.md#browse-validation) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/micro-2025-modern-gpu-F4.png" alt="Modern GPU F4：同一sub-core四个warp的三种控制位实验，横轴cycle。" width="240">](experimental-browse.md#browse-time) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/micro-2025-modern-gpu-F5.png" alt="Modern GPU F5：RTX A6000的143个benchmark分别按绝对百分比误差升序排列。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/osdi2026-bodega-F12.png" alt="Bodega F12：四种协议总请求率随value size的变化，图例与相邻F11共用。" width="240">](experimental-browse.md#browse-sensitivity) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/osdi2026-balboa-F6.png" alt="BALBOA F6：在1、2、4、8个QP下，每个QP的吞吐段及累计绝对MB/s。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/osdi2026-vtc-F9.png" alt="VTC F9：五种模型组件、两种GPU与两种batch组合的绝对毫秒和相对VTC延迟。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
@@ -19,8 +19,8 @@
 - [缩略图：时间、验证、参数](experimental-browse.md)。
 - [缩略图：分解、成本](experimental-browse-analysis.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
-- [时间序列](experimental-time.md)：18 张完整原图。
-- [预测、验证与工作量](experimental-validation.md)：32 张完整原图。
+- [时间序列](experimental-time.md)：19 张完整原图。
+- [预测、验证与工作量](experimental-validation.md)：33 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
@@ -174,6 +174,9 @@
 <a id="bodega-f10"></a>
 [bodega-f10](experimental-time.md#bodega-f10)
 
+<a id="modern-gpu-f4"></a>
+[modern-gpu-f4](experimental-time.md#modern-gpu-f4)
+
 <a id="looppoint-f5"></a>
 [looppoint-f5](experimental-validation.md#looppoint-f5)
 
@@ -299,6 +302,9 @@
 
 <a id="nugget-f11"></a>
 [nugget-f11](experimental-validation.md#nugget-f11)
+
+<a id="modern-gpu-f5"></a>
+[modern-gpu-f5](experimental-validation.md#modern-gpu-f5)
 
 <a id="pipm-f15"></a>
 [pipm-f15](experimental-sensitivity.md#pipm-f15)

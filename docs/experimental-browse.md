@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **217 张实验原图（45 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **219 张实验原图（46 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **GPU周期级发射图怎样从实机测量推断调度优先级？**<br>[<img src="../experimental/assets/micro-2025-modern-gpu-F4.png" alt="Modern GPU F4：同一sub-core四个warp的三种控制位实验，横轴cycle。" width="260">](../experimental/assets/micro-2025-modern-gpu-F4.png)<br>[读法](experimental-time.md#modern-gpu-f4) · [署名](../experimental/README.md#modern-gpu-f4) | 当验证调度的局部行为时，用共享cycle轴的泳道／色带画受控实验，保留空闲格、事件触发和同一硬件作用域；区分发射、执行与完成。 |
 | **干扰事件后的时间序列：为什么横轴不是请求发起时刻？**<br>[<img src="../experimental/assets/osdi2026-bodega-F10.png" alt="Bodega F10：一次写干扰的读延迟时序，三种协议及写到达参考线。" width="260">](../experimental/assets/osdi2026-bodega-F10.png)<br>[读法](experimental-time.md#bodega-f10) · [署名](../experimental/README.md#bodega-f10) | 以事件标线加按完成时刻绘制的延迟序列展示干扰和恢复，明确观测端点、采样范围、均值口径；不能用完成轴反推请求发起。 |
 | **扩大搜索上界后，如何比较训练曲线并避免纵轴错觉？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F10.png" alt="Chiplet-Gym F10：128芯粒数上限下十次SA与PPO独立搜索及末段局部图。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F10.png)<br>[读法](experimental-time.md#chiplet-gym-f10) · [署名](../experimental/README.md#chiplet-gym-f10) | 跨场景比较必须检查全局纵轴与局部窗范围；同一目标的多个运行点可另作最大值分布或表格，避免把不同轴尺度的波动说成稳定性提升。 |
 | **十次独立搜索的收敛轨迹怎样同时展示？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F9.png" alt="Chiplet-Gym F9：64芯粒数上限下十次SA与PPO搜索曲线及各自末段放大图。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F9.png)<br>[读法](experimental-time.md#chiplet-gym-f9) · [署名](../experimental/README.md#chiplet-gym-f9) | 多随机种子曲线保留所有独立运行、局部放大末期区别；为不同算法分别注明步数和运行预算，最终最大值另以重复运行统计图呈现。 |
@@ -53,6 +54,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **独立排序的绝对误差曲线如何比较模型，而不伪造逐工作负载配对？**<br>[<img src="../experimental/assets/micro-2025-modern-gpu-F5.png" alt="Modern GPU F5：RTX A6000的143个benchmark分别按绝对百分比误差升序排列。" width="260">](../experimental/assets/micro-2025-modern-gpu-F5.png)<br>[读法](experimental-validation.md#modern-gpu-f5) · [署名](../experimental/README.md#modern-gpu-f5) | 比较误差分布可分别排序后画rank-error线或CDF，标明排序口径；若问题是哪个benchmark改善，需按相同ID配对，不用独立排序的同一rank替代配对。 |
 | **模拟器与实机计数器对齐时，图例和正文冲突怎么办？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F11.png" alt="Nugget F11：六个程序片段中默认gem5、修改后的gem5与实机的内存指令计数对比。" width="260">](../experimental/assets/hpca-2026-nugget-F11.png)<br>[读法](experimental-validation.md#nugget-f11) · [署名](../experimental/README.md#nugget-f11) | 同一片段配对三种计数方式用统一单位的分组柱，保留科学计数法及原始样本ID；核对计数器语义、配置与图例，若正文颜色不符明确记录。用内部计数定位误差不能代替运行时或全面模拟验证。 |
 | **图注说微架构固定，目标配置真的完全相同吗？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F8.png" alt="Nugget F8：Config 3与4五个NPB负载的完整运行speedup基准、K-means及Random预测分组柱。" width="260">](../experimental/assets/hpca-2026-nugget-F8.png)<br>[读法](experimental-validation.md#nugget-f8) · [署名](../experimental/README.md#nugget-f8) | 比较目标硬件先固定配置ID，在图旁列明实际不变量及变化项；同一对象的完整执行结果与预测并排，明确百分比误差和speedup各自的定义。 |
 | **同ISA配置对，为什么采样误差仍会变化？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F9.png" alt="Nugget F9：Arm与x86内部配置对分组，完整负载模拟运行speedup与两种采样预测。" width="260">](../experimental/assets/hpca-2026-nugget-F9.png)<br>[读法](experimental-validation.md#nugget-f9) · [署名](../experimental/README.md#nugget-f9) | 分组柱保留每组完整运行参照以及配置对标签；若多个硬件属性同时变化，图中所见是该配置组合的结果，不是假想单变量效应。 |

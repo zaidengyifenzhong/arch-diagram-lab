@@ -1100,7 +1100,7 @@ Revelator · arXiv v2固定版本；不独立断言正式会议身份或出版�
 - [F1：Accel-Sim 基线（v1 PDF物理p2）](https://arxiv.org/pdf/2503.20481v1#page=2) → [F3：作者推断的 SM 设计（v1 PDF物理p5）](https://arxiv.org/pdf/2503.20481v1#page=5)：从共享 L1 继续追踪到每个子核心各自的 L0 指令缓存与 stream buffer，区分共享资源和子核心局部资源。F3 是作者提出的微架构解释，不把它当作厂商公开的完整内部设计。
 - 可直接打开作者原生图稿：[F1](https://arxiv.org/html/2503.20481v1/Rev_literature.png)、[F3](https://arxiv.org/html/2503.20481v1/Rev_ourCore.png)，并到 [§6](https://arxiv.org/html/2503.20481v1#S6) 对照模拟器实现。读图问题：请求经过哪些共享结构，哪些状态在各子核心分别维护？先沿资源归属作答，再用实现文字核对，不从方框大小推断容量或性能。
 
-本轮取得精确 arXiv v1 PDF（15页、833867字节），版本页明确CC BY 4.0。F2/F3（p5）已逐图核对并[收录原图](../gallery/papers/micro-2025-modern-gpu.md)；F1仍仅原文链接。新增2个固定样本非实验图示条目，不意味着全篇或正式会议版全部收录。
+本轮取得精确 arXiv v1 PDF（15页、833867字节），版本页明确CC BY 4.0。F2/F3（p5）已逐图核对并[收录原图](../gallery/papers/micro-2025-modern-gpu.md)；F1仍仅原文链接。新增2个固定样本非实验图示条目，不意味着全篇或正式会议版全部收录。 独立实验轨已收录同一预印本 [F4 GPU warp 发射周期（物理p6）](../docs/experimental-time.md#modern-gpu-f4)与[F5 RTX A6000模拟误差排序（物理p10）](../docs/experimental-validation.md#modern-gpu-f5)，分别说明局部行为实测与整体模型验证；不计入非实验条目。
 
 来源链接用于定位；不据此声称与出版社版本字节、图号或排版一致。
 

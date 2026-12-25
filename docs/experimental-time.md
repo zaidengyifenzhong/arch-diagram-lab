@@ -362,3 +362,22 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 以事件标线加按完成时刻绘制的延迟序列展示干扰和恢复，明确观测端点、采样范围、均值口径；不能用完成轴反推请求发起。 对读 [F2/F3租约与分类机制](design-organization.md#bodega-lease-classification)。
 
 </details>
+
+<a id="modern-gpu-f4"></a>
+## 原图卡：GPU周期级发射图怎样从实机测量推断调度优先级？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Modern GPU F4：同一sub-core四个warp的三种控制位实验，横轴cycle。](../experimental/assets/micro-2025-modern-gpu-F4.png)](../experimental/assets/micro-2025-modern-gpu-F4.png)
+
+**F4，物理 p6，arXiv:2503.20481v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#modern-gpu-f4) · [原文](https://arxiv.org/pdf/2503.20481v1#page=6)。
+
+**先看图：** 图a的W3为何中途切到W2又回W3？图b末尾的空白格是否代表整个GPU停机？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1.2：同一sub-core中四个warp各运行相同32条独立指令，作者用读取GPU CLOCK周期的指令及受控间隔（通常NOP）观察发射选择，不是任意应用的cycle-accurate trace。图a控制位全零，W3遇指令缓存miss时切换W2，W2重用填充后的缓存；图b每warp第二条设置Stall counter=4，早期切换隐藏等待，最后W0无其他warp可切换出现四个bubble。图c第二条设置Yield，切到其余符合条件的最年轻warp；作者命名CGGTY，并明说只在同一CTA的warp中确认该行为，跨CTA未验证。色块是发射选择，不是计算单元全占用、完成时间或整个GPU停机。
+
+**数据 → 画法：** 当验证调度的局部行为时，用共享cycle轴的泳道／色带画受控实验，保留空闲格、事件触发和同一硬件作用域；区分发射、执行与完成。 对读 [F2/F3依赖计数器与目标GPU硬件模型](design-organization.md#modern-gpu-shared-local)。
+
+</details>
