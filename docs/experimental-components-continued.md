@@ -476,3 +476,41 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 累计优化用组内一致分母、按阶段顺序的堆叠柱，并保留可增可减的分项；若需跨数据规模比较，再给相同单位绝对值及全文件分母。 对读 [F8 可变长字段与引导数组](design-organization.md#sage-guide-data-array)、[F11 扫描和构建硬件](design-specialized.md#sage-unit-paths)。
 
 </details>
+
+<a id="grains-f15"></a>
+## 原图卡：流水线阶段计时和串行堆叠条如何避免重复加总？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GRAINS F15：SSD-G4/G5的FG、MG和GRN各阶段横向秒数条与两组绝对时间标记。](../experimental/assets/isca-2026-grains-F15.png)](../experimental/assets/isca-2026-grains-F15.png)
+
+**F15，物理 p12，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f15) · [原文](https://arxiv.org/pdf/2606.26468v1#page=12)。
+
+**先看图：** GRN的三种颜色分别是什么？绿色条与主机处理横条在不同高度，能简单按长度相加获得端到端耗时吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§12.1以QM（1M读段）比较：FG/MG先将查询与图加载到主存后查询；GRN先加载Sizes，再将输入批次处理和图查询以流水方式衔接，其他图结构保留在SSD侧。图中GRN部分使用分行、横向对齐的阶段条，而非把每段都无重叠地堆起来；不能把可并行阶段直接相加。86和151秒来自MG条的对齐标记，不是GRN各阶段耗时。§11的方法混合真实主机软件计时、22nm逻辑综合和MQSim/Ramulator模型，并显式建模传输和同步；不能把GRN的结果称为完整实物SSD实测。
+
+**数据 → 画法：** 给不同方法统一时间坐标与阶段图例，但区分串行段、可重叠段与端到端完成点；数值不齐全时不从图片反推出每段精确时间。 对读 [GRAINS F6 主机、SSD控制器与闪存die的边界](design-execution.md#grains-host-device)。
+
+</details>
+
+<a id="grains-f16"></a>
+## 原图卡：累积消融的最后一步能否单独代表一个优化的独立收益？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GRAINS F16：SSD-G4/G5各三种读段规模、GMean与五种累积配置，含超出轴范围的数值标注。](../experimental/assets/isca-2026-grains-F16.png)](../experimental/assets/isca-2026-grains-F16.png)
+
+**F16，物理 p12，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f16) · [原文](https://arxiv.org/pdf/2606.26468v1#page=12)。
+
+**先看图：** GRN-B-S-SCC和GRN-B-S的差别是什么？图中有没有只开启SCC、不带前两种优化的柱？
+
+<details><summary>核对答案与选图建议</summary>
+
+§12.1：GRN-B只含批处理，GRN-B-S再加调度（等同GRN-Ext），最后增加存储中心计算SCC。论文明确没有展示仅SCC的配置，因为无配套批处理/调度时不规则访问导致性能损失。故末两柱比较是已启用前两步的条件收益，不是SCC独立效应；也不能将各阶段收益简单相加。F16沿用F13针对FG的速度对照，两面板纵轴分别到9、6，QS的部分柱超轴，用10.0/17.2与8.8/12.0标注保留真实值，不能用截顶高度比较跨面板倍率。§11说明GRN相关结果包含模型和软件计时，并非全部真实硬件。
+
+**数据 → 画法：** 累计消融要标明每一列启用的机制，若缺少独立组合应明确说明；比较面板时共享刻度或显式标出单位和上界，超界值标注而不是裁掉。 对读 [GRAINS F6 主机、SSD控制器与闪存die的边界](design-execution.md#grains-host-device)。
+
+</details>

@@ -305,3 +305,22 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 **数据 → 画法：** 开销归一化柱图加1×参照线，明确各组分母和计时边界，误差线注明极值或分位数；排除独立线程成本时给额外资源说明。 对读 [PCM F3抽象与数据通路](../gallery/papers/arxiv-2026-pcm.md#f3) 和 [F10不同平台的计时统计](experimental-cost.md#pcm-f10)。
 
 </details>
+
+<a id="grains-f18"></a>
+## 原图卡：理想基准究竟理想化了哪条路径？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GRAINS F18：SSD-G4/G5下IdealAccMem与GRN的不同查询规模及GMean相对加速柱。](../experimental/assets/isca-2026-grains-F18.png)](../experimental/assets/isca-2026-grains-F18.png)
+
+**F18，物理 p12，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f18) · [原文](https://arxiv.org/pdf/2606.26468v1#page=12)。
+
+**先看图：** IdealAccMem是理想内存模型，为什么GRN还可以比它快？F18和F16的倍数可直接相减吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§11中IdealAccMem把主存查询开销理想化为零延迟、无限带宽和容量，但仍需要从存储把数据传输到主存，未理想化存储I/O。F18以该理想基准为1；F16的基线是FG，不能将两个图的speedup相减。§12.1报告SSD-G4/G5上的平均加速分别7.4×/4.3×；两个子图上限9/6，QS超界用17.0、11.6数字注记。此处是基于§11组件模型的对照，不是测到了真实的零延迟内存。
+
+**数据 → 画法：** 理想上界对照图应给出被消除及仍保留的开销、工作负载和归一化基准；不要把部分理想化的模型说成全系统物理上界。 对读 [GRAINS F6 主机、SSD控制器与闪存die的边界](design-execution.md#grains-host-device)。
+
+</details>

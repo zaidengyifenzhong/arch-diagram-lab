@@ -932,7 +932,7 @@ GRAINS · arXiv v1固定版本；不独立断言正式会议身份或出版商�
 
 [查看1个已收录图示条目](../gallery/papers/isca-2026-grains.md)
 
-同版独立实验轨收录 [F4/F5](../docs/experimental-sensitivity-continued.md#grains-f4)，对照输入规模与数据库规模的存储 I/O 开销；不计入非实验覆盖。
+同版独立实验轨收录 [F4/F5](../docs/experimental-sensitivity-continued.md#grains-f4)，对照输入规模与数据库规模的存储 I/O 开销；不计入非实验覆盖。 另收录 [F15/F16](../docs/experimental-components-continued.md#grains-f15) 的时间分解与累积消融，以及 [F18](../docs/experimental-cost-continued.md#grains-f18) 的理想内存基准；同版实验轨共5张。
 
 <a id="reading-guide-isca-2026-hartbreaker"></a>
 

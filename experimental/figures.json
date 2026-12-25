@@ -6499,6 +6499,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§8.4给出NO与O1–O4的累积设置：依次优化匹配位置、错配位置与计数、错配碱基与类型以及角落情况。O3使嵌合读段的碱基表示显著缩小，但新的匹配位置可引入更多错配位置，所以浅蓝段增大且总量仍下降。短读段RS2和长读段RS4的NO各画到1，图上无绝对字节轴；只能按各自组内参考比较，不能据相同柱高断言相同字节数。它是错配信息大小分解，不等于全文件压缩比、硬件面积或端到端提速。"
+    },
+    {
+      "id": "isca-2026-grains-f15",
+      "source_id": "isca-2026-grains",
+      "figure": "F15",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-grains-F15.png",
+      "sha256": "97717aa2c8e85ddc4260df74bf5bf711bfacfde228fdcf8c86f6394009909322",
+      "width": 1338,
+      "height": 516,
+      "crop_box_pdf_points": [
+        61,
+        382,
+        284,
+        468
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§12.1以QM（1M读段）比较：FG/MG先将查询与图加载到主存后查询；GRN先加载Sizes，再将输入批次处理和图查询以流水方式衔接，其他图结构保留在SSD侧。图中GRN部分使用分行、横向对齐的阶段条，而非把每段都无重叠地堆起来；不能把可并行阶段直接相加。86和151秒来自MG条的对齐标记，不是GRN各阶段耗时。§11的方法混合真实主机软件计时、22nm逻辑综合和MQSim/Ramulator模型，并显式建模传输和同步；不能把GRN的结果称为完整实物SSD实测。"
+    },
+    {
+      "id": "isca-2026-grains-f16",
+      "source_id": "isca-2026-grains",
+      "figure": "F16",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-grains-F16.png",
+      "sha256": "7e725304c0801478279cca989dabb7adb399c3b44b482cd2cca2f2f231200082",
+      "width": 1494,
+      "height": 378,
+      "crop_box_pdf_points": [
+        49,
+        642,
+        298,
+        705
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§12.1：GRN-B只含批处理，GRN-B-S再加调度（等同GRN-Ext），最后增加存储中心计算SCC。论文明确没有展示仅SCC的配置，因为无配套批处理/调度时不规则访问导致性能损失。故末两柱比较是已启用前两步的条件收益，不是SCC独立效应；也不能将各阶段收益简单相加。F16沿用F13针对FG的速度对照，两面板纵轴分别到9、6，QS的部分柱超轴，用10.0/17.2与8.8/12.0标注保留真实值，不能用截顶高度比较跨面板倍率。§11说明GRN相关结果包含模型和软件计时，并非全部真实硬件。"
+    },
+    {
+      "id": "isca-2026-grains-f18",
+      "source_id": "isca-2026-grains",
+      "figure": "F18",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-grains-F18.png",
+      "sha256": "a301ef74223ccf0977acc33b243ebf8aeafe1224fe75341e21292d9c98401af0",
+      "width": 1494,
+      "height": 252,
+      "crop_box_pdf_points": [
+        314,
+        664,
+        563,
+        706
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§11中IdealAccMem把主存查询开销理想化为零延迟、无限带宽和容量，但仍需要从存储把数据传输到主存，未理想化存储I/O。F18以该理想基准为1；F16的基线是FG，不能将两个图的speedup相减。§12.1报告SSD-G4/G5上的平均加速分别7.4×/4.3×；两个子图上限9/6，QS超界用17.0、11.6数字注记。此处是基于§11组件模型的对照，不是测到了真实的零延迟内存。"
     }
   ],
   "sources": {
@@ -7599,8 +7656,8 @@
       "url": "https://arxiv.org/pdf/2606.26468v1",
       "bytes": 1666402,
       "sha256": "58ca2a94883bee362ca04a52dd0e17eeb8cd975239d0f828b6ccd0476bb0df32",
-      "license_evidence": "Exact arXiv v1 abstract page explicitly links CC BY 4.0; PDF SHA-256 identical to earlier F6 license record. F4/F5 and captions, §3.1 reviewed; authors’ own storage I/O throughput comparisons, no separate figure credit or license exception observed.",
-      "modifications": "Whole F4/F5 cropped at 432 dpi, including axes, separate panels and legends, captions excluded.",
+      "license_evidence": "Exact arXiv v1 abstract page explicitly links CC BY 4.0; PDF SHA-256 identical to earlier F6 license record. F4/F5 and captions, §3.1 reviewed; authors’ own storage I/O throughput comparisons, no separate figure credit or license exception observed. Same exact v1 CC BY 4.0 and existing PDF SHA-256; F15/F16/F18 artwork, captions and §§11–12.1 inspected, no third-party attribution or license exception observed for these plots.",
+      "modifications": "Whole F4/F5 cropped at 432 dpi, including axes, separate panels and legends, captions excluded. Whole F15/F16/F18 individually cropped at 432 dpi, physical p12, preserving all axes, labels, shared legend, panel-specific scales and off-axis numerical values; captions excluded.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

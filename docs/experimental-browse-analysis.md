@@ -11,6 +11,8 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **累积消融的最后一步能否单独代表一个优化的独立收益？**<br>[<img src="../experimental/assets/isca-2026-grains-F16.png" alt="GRAINS F16：SSD-G4/G5各三种读段规模、GMean与五种累积配置，含超出轴范围的数值标注。" width="260">](../experimental/assets/isca-2026-grains-F16.png)<br>[读法](experimental-components-continued.md#grains-f16) · [署名](../experimental/README.md#grains-f16) | 累计消融要标明每一列启用的机制，若缺少独立组合应明确说明；比较面板时共享刻度或显式标出单位和上界，超界值标注而不是裁掉。 |
+| **流水线阶段计时和串行堆叠条如何避免重复加总？**<br>[<img src="../experimental/assets/isca-2026-grains-F15.png" alt="GRAINS F15：SSD-G4/G5的FG、MG和GRN各阶段横向秒数条与两组绝对时间标记。" width="260">](../experimental/assets/isca-2026-grains-F15.png)<br>[读法](experimental-components-continued.md#grains-f15) · [署名](../experimental/README.md#grains-f15) | 给不同方法统一时间坐标与阶段图例，但区分串行段、可重叠段与端到端完成点；数值不齐全时不从图片反推出每段精确时间。 |
 | **逐步加入优化后总量变小而某个分项反增，怎样解释？**<br>[<img src="../experimental/assets/hpca-2026-sage-F17.png" alt="SAGe F17：短、长读段集各五个累积优化设置，错配信息数据尺寸堆叠柱。" width="260">](../experimental/assets/hpca-2026-sage-F17.png)<br>[读法](experimental-components-continued.md#sage-f17) · [署名](../experimental/README.md#sage-f17) | 累计优化用组内一致分母、按阶段顺序的堆叠柱，并保留可增可减的分项；若需跨数据规模比较，再给相同单位绝对值及全文件分母。 |
 | **动机图怎样把计算图与三段实测代价对齐？**<br>[<img src="../experimental/assets/osdi2026-vtc-F2.png" alt="VTC F2：计算图中的三块虚线框，标注原算法与优化后延迟和kernel数。" width="260">](../experimental/assets/osdi2026-vtc-F2.png)<br>[读法](experimental-components-continued.md#vtc-f2) · [署名](../experimental/README.md#vtc-f2) | 若瓶颈来自计算图局部，使用相同的子图框对齐前后耗时和kernel数，颜色编码算子类型，数字明确单位和测量边界；另用端到端图验证整体结果。 |
 | **DICE PHY F8：不同信号质量的符号分布与双颜色标尺**<br>[<img src="../experimental/assets/isca-2026-dicephy-F8.png" alt="两种信号质量下符号电压分布、计数和颜色刻度" width="260">](../experimental/assets/isca-2026-dicephy-F8.png)<br>[读法](experimental-components-continued.md#dicephy-f8) · [署名](../experimental/README.md#dicephy-f8) | 连续量分布需要说明计数、密度和颜色映射；对比数量级悬殊的组时可用分面，避免把两种颜色标尺当作同一数量级。 |
@@ -92,6 +94,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **理想基准究竟理想化了哪条路径？**<br>[<img src="../experimental/assets/isca-2026-grains-F18.png" alt="GRAINS F18：SSD-G4/G5下IdealAccMem与GRN的不同查询规模及GMean相对加速柱。" width="260">](../experimental/assets/isca-2026-grains-F18.png)<br>[读法](experimental-cost-continued.md#grains-f18) · [署名](../experimental/README.md#grains-f18) | 理想上界对照图应给出被消除及仍保留的开销、工作负载和归一化基准；不要把部分理想化的模型说成全系统物理上界。 |
 | **归一化抽象代价：不同计时边界与极值误差线**<br>[<img src="../experimental/assets/arxiv-2026-pcm-F5.png" alt="PCM F5：多个传输平台的PCM/native平均时间比及最小最大范围。" width="260">](../experimental/assets/arxiv-2026-pcm-F5.png)<br>[读法](experimental-cost-continued.md#pcm-f5) · [署名](../experimental/README.md#pcm-f5) | 开销归一化柱图加1×参照线，明确各组分母和计时边界，误差线注明极值或分位数；排除独立线程成本时给额外资源说明。 |
 | **同一个开关，两套指标：折线与柱形能否直接互比高度？**<br>[<img src="../experimental/assets/osdi2026-balboa-F8.png" alt="BALBOA F8：部署或不部署附加服务，两套吞吐折线和延迟柱形，左右独立纵轴。" width="260">](../experimental/assets/osdi2026-balboa-F8.png)<br>[读法](experimental-cost-continued.md#balboa-f8) · [署名](../experimental/README.md#balboa-f8) | 双轴混合图用形态编码量纲、颜色编码共同配置，图例必须完整；如果主张无明显代价，给重复实验及差值/置信范围，而不是只凭重叠图形。 |
 | **同一数据规模的两种指标：日志坐标的距离和绝对差值不同**<br>[<img src="../experimental/assets/osdi2026-balboa-F7.png" alt="BALBOA F7：主机CPU与NIC数据通路AES处理的延迟柱与吞吐线，纵轴均对数。" width="260">](../experimental/assets/osdi2026-balboa-F7.png)<br>[读法](experimental-cost-continued.md#balboa-f7) · [署名](../experimental/README.md#balboa-f7) | 跨多个量级比较常用对数坐标，明确每组单位；差值另标单位并与统计误差分开。延迟和吞吐分面保留配对尺寸，不把两者直接合并成一个收益。 |

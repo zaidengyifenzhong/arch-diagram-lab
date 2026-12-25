@@ -219,6 +219,9 @@
 | 同一数据的计数分布与加权累计分布怎样区分？ | 画离散频数用整数位数/计数柱；比较同一长度对事件数和数据量的贡献时，用共享横轴的两张累计曲线，明确各自统计单位与样本集。 | [SAGe F7](experimental-validation.md#sage-f7) |
 | 长尾类别几乎不可见时，怎样表示小概率与真实零？ | 保留主轴以体现主体比例，用精确小数或科学计数法注释极小尾部；区分明确的0、截断、缺失数据，另标样本集和单位。 | [SAGe F10](experimental-validation.md#sage-f10) |
 | 逐步加入优化后总量变小而某个分项反增，怎样解释？ | 累计优化用组内一致分母、按阶段顺序的堆叠柱，并保留可增可减的分项；若需跨数据规模比较，再给相同单位绝对值及全文件分母。 | [SAGe F17](experimental-components-continued.md#sage-f17) |
+| 流水线阶段计时和串行堆叠条如何避免重复加总？ | 给不同方法统一时间坐标与阶段图例，但区分串行段、可重叠段与端到端完成点；数值不齐全时不从图片反推出每段精确时间。 | [GRAINS F15](experimental-components-continued.md#grains-f15) |
+| 累积消融的最后一步能否单独代表一个优化的独立收益？ | 累计消融要标明每一列启用的机制，若缺少独立组合应明确说明；比较面板时共享刻度或显式标出单位和上界，超界值标注而不是裁掉。 | [GRAINS F16](experimental-components-continued.md#grains-f16) |
+| 理想基准究竟理想化了哪条路径？ | 理想上界对照图应给出被消除及仍保留的开销、工作负载和归一化基准；不要把部分理想化的模型说成全系统物理上界。 | [GRAINS F18](experimental-cost-continued.md#grains-f18) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |
