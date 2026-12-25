@@ -362,3 +362,41 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 **数据 → 画法：** 用颜色区分方法、纹理或线型区分配置等级，图注列出同时改变的资源；若要证明性价比，另提供明确价格、计价日期和相同工作量下的性能/成本。 对读 [F6 主机与SSD内计算边界](design-execution.md#grains-host-device)。
 
 </details>
+
+<a id="grains-f19"></a>
+## 原图卡：任务从集合查找变成逐读段映射时，基准与输出怎样变化？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GRAINS F19：无比对read mapping，SSD-G4/G5两面板、QL/QM/QS和GMean的相对加速分组柱。](../experimental/assets/isca-2026-grains-F19.png)](../experimental/assets/isca-2026-grains-F19.png)
+
+**F19，物理 p13，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f19) · [原文](https://arxiv.org/pdf/2606.26468v1#page=13)。
+
+**先看图：** F19和F13看起来几乎同型，为什么不能用两张图的柱高证明两种任务的绝对耗时相同？
+
+<details><summary>核对答案与选图建议</summary>
+
+§12.1区分F13 k-mer集合查找与F19 alignment-free read mapping；后者在主机按各k-mer颜色组合出逐读段的颜色，输出对象不同。F19以该任务中的FG为基准，每个SSD、查询规模各自归一化。纵轴两面板上限9和6，QS超界用10.6/19.1及9.9/13.8标明；图中蓝色色阶区分方法，不代表百分比。不能把两图倍率之差当额外映射绝对耗时。§11组合真实软件测量与设备模型，未复现实验。
+
+**数据 → 画法：** 跨任务复用同一分组图模板，但必须更改任务名称、单位和基准说明；如要拆任务额外开销，另提供同条件绝对耗时。 对读 [F1/F2/F8 数据和任务语义](design-data-paths.md#grains-data-semantics)。
+
+</details>
+
+<a id="grains-f20"></a>
+## 原图卡：将另一篇加速器的吞吐量用作模型输入，怎样标清对照条件？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GRAINS F20：带SeGraM比对的read mapping三种组合，SSD-G4/G5与三种查询规模比较。](../experimental/assets/isca-2026-grains-F20.png)](../experimental/assets/isca-2026-grains-F20.png)
+
+**F20，物理 p13，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f20) · [原文](https://arxiv.org/pdf/2606.26468v1#page=13)。
+
+**先看图：** F20中每个方法都加上SeGraM，是三个加速器分别实际部署了吗？能否拿F19与F20的相对柱直接相减？
+
+<details><summary>核对答案与选图建议</summary>
+
+§12.1说明在GRN、FG、MG各自找到的候选图区域上接入SeGraM，并使用SeGraM论文所报告的alignment吞吐量；F20是组合评价，以FG+SeGraM为基准，而非F19的未带比对FG。原文未声称三种整体组合的硬件都实际部署。F20的面板上限18/12不同，且没有GRN-Ext一栏，不能自行补值。对照可以说明在共同假定下存储路径与比对加速互补；不等价于新实物性能验证。
+
+**数据 → 画法：** 组合已有加速器的实验图显式将共同组件写入所有图例，正文交代其参数出处、假定和测量方式。若模型与实测混用则明确标注。 对读 [F1/F2/F8 数据和任务语义](design-data-paths.md#grains-data-semantics)。
+
+</details>

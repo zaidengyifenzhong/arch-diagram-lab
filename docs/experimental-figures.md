@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **348 张实验原图（62 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **350 张实验原图（62 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -12,7 +12,7 @@
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/hpca-2026-sage-F10.png" alt="SAGe F10：匹配位置差分编码位数的百分比频数柱，极小尾部频数逐项标注。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/isca-2026-grains-F17.png" alt="GRAINS F17：SSD-G4/G5下1×或2×SSD、三种查询规模和GM的相对加速对照。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/isca-2026-grains-F16.png" alt="GRAINS F16：SSD-G4/G5各三种读段规模、GMean与五种累积配置，含超出轴范围的数值标注。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/isca-2026-grains-F14.png" alt="GRAINS F14：成本优化与性能优化系统的五种方案在QL/QM/QS与GMean上的加速柱。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
+| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/isca-2026-grains-F20.png" alt="GRAINS F20：带SeGraM比对的read mapping三种组合，SSD-G4/G5与三种查询规模比较。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -28,7 +28,7 @@
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
 - [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：14 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：19 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：21 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：27 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -1352,6 +1352,12 @@
 
 <a id="grains-f14"></a>
 [grains-f14](experimental-cost-continued.md#grains-f14)
+
+<a id="grains-f19"></a>
+[grains-f19](experimental-cost-continued.md#grains-f19)
+
+<a id="grains-f20"></a>
+[grains-f20](experimental-cost-continued.md#grains-f20)
 
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)

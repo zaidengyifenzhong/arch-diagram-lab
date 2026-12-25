@@ -1,18 +1,18 @@
 # GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis
 
-[返回图集](../README.md) · GRAINS · arXiv v1 · 7个非实验图示条目
+[返回图集](../README.md) · GRAINS · arXiv v1 · 10个非实验图示条目
 
 研究对象：专用加速器与可重构/存内计算平台 / 基因图查询计算型SSD
 
 若贡献涉及跨设备分工，可用总览图明确系统边界、数据路径与工作分配；部件或流水图用于展开关键机制。这是本篇示例，不是必备图模板。
 
-F3 普通SSD背景硬件 → F6 新部件放置与编号数据流 → F7 图结构查找 → F9 主机端查询变换 → F10/F11/F12 SSD内部三类查询；对应F15阶段计时与F16累积消融。
+F1/F2 图数据与查询任务 → F3 普通SSD背景硬件 → F6 新部件放置与编号数据流 → F7/F8 图结构查找与分类表示 → F9 主机端查询变换 → F10/F11/F12 SSD内部三类查询；对应F15阶段计时、F16累积消融及F19/F20任务评价。
 
-GRAINS · ISCA 2026正式发表记录已核实（DOI 10.1109/ISCA66397.2026.00066；正式题名语序与预印本不同）；本站图号、物理页、署名和许可仍以arXiv v1为准，未核对出版商版逐图一致性。非实验轨当前收录F3/F6/F7/F9/F10/F11/F12。
+GRAINS · ISCA 2026正式发表记录已核实（DOI 10.1109/ISCA66397.2026.00066；正式题名语序与预印本不同）；本站图号、物理页、署名和许可仍以arXiv v1为准，未核对出版商版逐图一致性。非实验轨收录F1/F2/F3/F6/F7/F8/F9/F10/F11/F12。
 
 正式题名：*GRAINS: Enabling High-Performance and Low-Cost Graph-Based Genome Analysis via Storage-Aware Algorithm-Architecture Co-Design*；ISCA 2026，pp.785–809。[DOI](https://doi.org/10.1109/ISCA66397.2026.00066) · [会议日程](https://www.iscaconf.org/isca2026/program/) · [ETH 出版记录](https://www.research-collection.ethz.ch/entities/publication/5422dba2-a0db-40d4-8ee4-7f20d55e78ee)。这是书目记录，不是原图来源替换。
 
-同版独立实验轨：[F4 输入规模与存储 I/O](../../docs/experimental-sensitivity-continued.md#grains-f4) · [F5 数据规模与存储 I/O](../../docs/experimental-sensitivity-continued.md#grains-f5) · [F13/F14 查询规模和成本配置](../../docs/experimental-cost-continued.md#grains-f13) · [F15/F16 阶段计时及累积消融](../../docs/experimental-components-continued.md#grains-f15) · [F17 SSD 扩展](../../docs/experimental-sensitivity-reliability.md#grains-f17) · [F18 理想内存](../../docs/experimental-cost-continued.md#grains-f18)。
+同版独立实验轨：[F4 输入规模与存储 I/O](../../docs/experimental-sensitivity-continued.md#grains-f4) · [F5 数据规模与存储 I/O](../../docs/experimental-sensitivity-continued.md#grains-f5) · [F13/F14 查询规模和成本配置](../../docs/experimental-cost-continued.md#grains-f13) · [F15/F16 阶段计时及累积消融](../../docs/experimental-components-continued.md#grains-f15) · [F17 SSD 扩展](../../docs/experimental-sensitivity-reliability.md#grains-f17) · [F18 理想内存](../../docs/experimental-cost-continued.md#grains-f18) · [F19/F20 映射任务对照](../../docs/experimental-cost-continued.md#grains-f19)。同版F1–F20全部收录为10张非实验图、10张实验图，图页审核不代表论文实验复现。
 
 ## F6
 
@@ -127,3 +127,51 @@ GRAINS · ISCA 2026正式发表记录已核实（DOI 10.1109/ISCA66397.2026.0006
 署名：Nika Mansouri Ghiasi, Harun Mustafa, Talu Güloglu, Rakesh Nadig, Konstantina Koliogeorgi, Susana Rebolledo Ruiz, Marc Rautmann, Furkan Eris, Mohammad Sadrosadati, Jisung Park, and Onur Mutlu. GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis. arXiv:2606.26468v1, 25 June 2026. Source: https://arxiv.org/abs/2606.26468v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 12 cropped from exact arXiv v1 PDF at 432 dpi; labels and arrows retained; main caption excluded; no redraw or recoloring. No endorsement implied.
 
 修改说明：Complete Figure 12 cropped from exact arXiv v1 PDF at 432 dpi; labels and arrows retained; main caption excluded; no redraw or recoloring.
+
+## F1
+
+### 图 1
+
+**非实验图 · 输入序列与图压缩前后表示**
+
+![GRAINS F1：三条输入序列、重叠k-mer、de Bruijn图及紧凑图。](../assets/arxiv-2606.26468v1-grains-F1-e416c8aee01077cd.png)
+
+[原文物理页 4](https://arxiv.org/pdf/2606.26468v1#page=4) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [读图与选图](../../docs/design-data-paths.md#grains-data-semantics)
+
+§2.2：输入序列按滑动窗口得到k-mer；本例用节点中心de Bruijn图，边由相邻k-mer的k−1重叠表达；紧凑图把非分支路径归为unitig。相同颜色帮助追踪分支来自哪类序列。省略号表示示例未完全枚举，而不是缺测数据。框数减少表达逻辑表示的紧凑化，不等价于实际字节比例、SSD访问次数或吞吐提升。
+
+署名：Nika Mansouri Ghiasi, Harun Mustafa, Talu Güloglu, Rakesh Nadig, Konstantina Koliogeorgi, Susana Rebolledo Ruiz, Marc Rautmann, Furkan Eris, Mohammad Sadrosadati, Jisung Park, and Onur Mutlu. GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis. arXiv:2606.26468v1, 25 June 2026. Source: https://arxiv.org/abs/2606.26468v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels and arrows retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels and arrows retained; main caption excluded; no redraw or recoloring.
+
+## F2
+
+### 图 2
+
+**非实验图 · 图查询任务分类及输入输出关系**
+
+![GRAINS F2：Read Set、K-mers、图数据库和k-mer lookup、两类read mapping。](../assets/arxiv-2606.26468v1-grains-F2-49a71a2e875da080.png)
+
+[原文物理页 4](https://arxiv.org/pdf/2606.26468v1#page=4) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [读图与选图](../../docs/design-data-paths.md#grains-data-semantics)
+
+§2.2：任务包括k-mer集合查找与逐读段映射；映射又分无比对与带比对，后者对候选区域进行进一步序列匹配。图中圆柱表示逻辑图数据库，1/2/3对应任务类别，虽然映射可以复用查询结果，却不是对所有请求规定三个串行阶段。右侧剪贴板为示意输出，没有独立第三方来源标注；此图不提供具体SSD放置或物理传输时间。
+
+署名：Nika Mansouri Ghiasi, Harun Mustafa, Talu Güloglu, Rakesh Nadig, Konstantina Koliogeorgi, Susana Rebolledo Ruiz, Marc Rautmann, Furkan Eris, Mohammad Sadrosadati, Jisung Park, and Onur Mutlu. GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis. arXiv:2606.26468v1, 25 June 2026. Source: https://arxiv.org/abs/2606.26468v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; labels and arrows retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; labels and arrows retained; main caption excluded; no redraw or recoloring.
+
+## F8
+
+### 图 8
+
+**非实验图 · 图颜色ID、位图与元数据共享表示**
+
+![GRAINS F8：Strings按颜色排列，位图标记颜色边界，C1/C2/C3指向元数据。](../assets/arxiv-2606.26468v1-grains-F8-d22b7c18cc26d5c5.png)
+
+[原文物理页 7](https://arxiv.org/pdf/2606.26468v1#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [读图与选图](../../docs/design-data-paths.md#grains-data-semantics)
+
+§5：图颜色指关联的数据库元数据类别，unitig按颜色整理到Strings；Color Bitmap标记新颜色的起始位置，使相邻同色对象共享一次颜色记录。颜色不是数值大小、压力或热度；位图中的1表示类别切换位置而非访问事件次数。图中的彩色块和C1/C2/C3帮助把对象分组，不能仅凭显示的范围推断压缩比。与F12配合看逻辑字段如何参与硬件侧查找。
+
+署名：Nika Mansouri Ghiasi, Harun Mustafa, Talu Güloglu, Rakesh Nadig, Konstantina Koliogeorgi, Susana Rebolledo Ruiz, Marc Rautmann, Furkan Eris, Mohammad Sadrosadati, Jisung Park, and Onur Mutlu. GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis. arXiv:2606.26468v1, 25 June 2026. Source: https://arxiv.org/abs/2606.26468v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from exact arXiv v1 PDF at 432 dpi; labels and arrows retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 8 cropped from exact arXiv v1 PDF at 432 dpi; labels and arrows retained; main caption excluded; no redraw or recoloring.

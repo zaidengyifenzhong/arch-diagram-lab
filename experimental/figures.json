@@ -6613,6 +6613,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "不能。§12.1说明图研究同一大图数据库跨SSD分区；基准的外部带宽与GRN的内部带宽均随SSD数量改变。QS中双SSD相对倍率虽下降，正文仍报14.2×/9.4×；作者解释内部带宽提高后主机查询准备在总时间中的相对权重上升。由于各组FG参考约为1，F17的1×/2×是配置内相对加速，不是同一绝对分母的扩展率；需要提供1、2 SSD各自绝对吞吐量及每SSD效率才能计算强扩展收益。§11仍为组件计时与模型组合，不是已制造的GRN SSD集群实测。"
+    },
+    {
+      "id": "isca-2026-grains-f19",
+      "source_id": "isca-2026-grains",
+      "figure": "F19",
+      "physical_page": 13,
+      "asset": "assets/isca-2026-grains-F19.png",
+      "sha256": "d62bc50f93212b406b54c7bcad0435ea46bcf7dea0c297573a3c940157a7b6de",
+      "width": 1494,
+      "height": 354,
+      "crop_box_pdf_points": [
+        48,
+        149,
+        297,
+        208
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§12.1区分F13 k-mer集合查找与F19 alignment-free read mapping；后者在主机按各k-mer颜色组合出逐读段的颜色，输出对象不同。F19以该任务中的FG为基准，每个SSD、查询规模各自归一化。纵轴两面板上限9和6，QS超界用10.6/19.1及9.9/13.8标明；图中蓝色色阶区分方法，不代表百分比。不能把两图倍率之差当额外映射绝对耗时。§11组合真实软件测量与设备模型，未复现实验。"
+    },
+    {
+      "id": "isca-2026-grains-f20",
+      "source_id": "isca-2026-grains",
+      "figure": "F20",
+      "physical_page": 13,
+      "asset": "assets/isca-2026-grains-F20.png",
+      "sha256": "124066771486a6946ba5067171e7c4be4c6b10b862dcade6bd6bee8278a8d525",
+      "width": 1494,
+      "height": 264,
+      "crop_box_pdf_points": [
+        48,
+        310,
+        297,
+        354
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§12.1说明在GRN、FG、MG各自找到的候选图区域上接入SeGraM，并使用SeGraM论文所报告的alignment吞吐量；F20是组合评价，以FG+SeGraM为基准，而非F19的未带比对FG。原文未声称三种整体组合的硬件都实际部署。F20的面板上限18/12不同，且没有GRN-Ext一栏，不能自行补值。对照可以说明在共同假定下存储路径与比对加速互补；不等价于新实物性能验证。"
     }
   ],
   "sources": {
@@ -7713,8 +7751,8 @@
       "url": "https://arxiv.org/pdf/2606.26468v1",
       "bytes": 1666402,
       "sha256": "58ca2a94883bee362ca04a52dd0e17eeb8cd975239d0f828b6ccd0476bb0df32",
-      "license_evidence": "Exact arXiv v1 abstract page explicitly links CC BY 4.0; PDF SHA-256 identical to earlier F6 license record. F4/F5 and captions, §3.1 reviewed; authors’ own storage I/O throughput comparisons, no separate figure credit or license exception observed. Same exact v1 CC BY 4.0 and existing PDF SHA-256; F15/F16/F18 artwork, captions and §§11–12.1 inspected, no third-party attribution or license exception observed for these plots. Same exact v1 CC BY 4.0 and existing SHA; F13/F14/F17 artwork, captions, §§11–12.1 inspected; no figure-specific third-party attribution or restriction observed. Conference bibliographic metadata is separate from preprint source.",
-      "modifications": "Whole F4/F5 cropped at 432 dpi, including axes, separate panels and legends, captions excluded. Whole F15/F16/F18 individually cropped at 432 dpi, physical p12, preserving all axes, labels, shared legend, panel-specific scales and off-axis numerical values; captions excluded. Whole F13/F14/F17 cropped at 432 dpi, physical pp11/12, retaining group labels, numbers above axis limits, legends and panel-specific scales; captions excluded.",
+      "license_evidence": "Exact arXiv v1 abstract page explicitly links CC BY 4.0; PDF SHA-256 identical to earlier F6 license record. F4/F5 and captions, §3.1 reviewed; authors’ own storage I/O throughput comparisons, no separate figure credit or license exception observed. Same exact v1 CC BY 4.0 and existing PDF SHA-256; F15/F16/F18 artwork, captions and §§11–12.1 inspected, no third-party attribution or license exception observed for these plots. Same exact v1 CC BY 4.0 and existing SHA; F13/F14/F17 artwork, captions, §§11–12.1 inspected; no figure-specific third-party attribution or restriction observed. Conference bibliographic metadata is separate from preprint source. Same exact v1 CC BY 4.0 PDF; F19/F20 art, captions and §§11–12.1 inspected; original evaluation plots use SeGraM throughput as an input, not third-party reproduction of the SeGraM chart.",
+      "modifications": "Whole F4/F5 cropped at 432 dpi, including axes, separate panels and legends, captions excluded. Whole F15/F16/F18 individually cropped at 432 dpi, physical p12, preserving all axes, labels, shared legend, panel-specific scales and off-axis numerical values; captions excluded. Whole F13/F14/F17 cropped at 432 dpi, physical pp11/12, retaining group labels, numbers above axis limits, legends and panel-specific scales; captions excluded. Whole F19/F20 separately cropped at 432 dpi, physical p13; legends, axes and above-range numerical annotations retained; main captions excluded.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "conference_publication": {

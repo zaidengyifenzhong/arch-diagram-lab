@@ -8163,6 +8163,75 @@
       "attribution": "Nika Mansouri Ghiasi, Harun Mustafa, Talu Güloglu, Rakesh Nadig, Konstantina Koliogeorgi, Susana Rebolledo Ruiz, Marc Rautmann, Furkan Eris, Mohammad Sadrosadati, Jisung Park, and Onur Mutlu. GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis. arXiv:2606.26468v1, 25 June 2026. Source: https://arxiv.org/abs/2606.26468v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 12 cropped from exact arXiv v1 PDF at 432 dpi; labels and arrows retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "GRAINS F12：控制器颜色索引及寄存器、各通道Color Bitmap流和die内Select。",
       "source_note": "§7.3：Unitig ID串行送入控制端，Color Bitmap的流式访问帮助形成Color Index，后续Colors查询在die内选取相关部分。虚线标的是位图数据流，非具体PCB走线；Color Index是逻辑查找状态，不是F11中按die保存查询记录的GST。F12中两处编号2对应示意中的多通道位图路径，非独立两个阶段。图本身不提供带宽、错误率下降或三类查询的性能比较。"
+    },
+    {
+      "id": "arxiv-2606.26468v1-grains-F1-e416c8aee01077cd",
+      "asset": "assets/arxiv-2606.26468v1-grains-F1-e416c8aee01077cd.png",
+      "paper_id": "isca-2026-grains",
+      "paper_short": "GRAINS · arXiv v1",
+      "paper_title": "GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "输入序列与图压缩前后表示",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1410,
+      "height": 468,
+      "source_url": "https://arxiv.org/abs/2606.26468v1",
+      "source_page_url": "https://arxiv.org/pdf/2606.26468v1#page=4",
+      "source_version": "arXiv:2606.26468v1, 25 June 2026; not asserted publisher-identical",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels and arrows retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Nika Mansouri Ghiasi, Harun Mustafa, Talu Güloglu, Rakesh Nadig, Konstantina Koliogeorgi, Susana Rebolledo Ruiz, Marc Rautmann, Furkan Eris, Mohammad Sadrosadati, Jisung Park, and Onur Mutlu. GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis. arXiv:2606.26468v1, 25 June 2026. Source: https://arxiv.org/abs/2606.26468v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels and arrows retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "GRAINS F1：三条输入序列、重叠k-mer、de Bruijn图及紧凑图。",
+      "source_note": "§2.2：输入序列按滑动窗口得到k-mer；本例用节点中心de Bruijn图，边由相邻k-mer的k−1重叠表达；紧凑图把非分支路径归为unitig。相同颜色帮助追踪分支来自哪类序列。省略号表示示例未完全枚举，而不是缺测数据。框数减少表达逻辑表示的紧凑化，不等价于实际字节比例、SSD访问次数或吞吐提升。"
+    },
+    {
+      "id": "arxiv-2606.26468v1-grains-F2-49a71a2e875da080",
+      "asset": "assets/arxiv-2606.26468v1-grains-F2-49a71a2e875da080.png",
+      "paper_id": "isca-2026-grains",
+      "paper_short": "GRAINS · arXiv v1",
+      "paper_title": "GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "图查询任务分类及输入输出关系",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1506,
+      "height": 378,
+      "source_url": "https://arxiv.org/abs/2606.26468v1",
+      "source_page_url": "https://arxiv.org/pdf/2606.26468v1#page=4",
+      "source_version": "arXiv:2606.26468v1, 25 June 2026; not asserted publisher-identical",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; labels and arrows retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Nika Mansouri Ghiasi, Harun Mustafa, Talu Güloglu, Rakesh Nadig, Konstantina Koliogeorgi, Susana Rebolledo Ruiz, Marc Rautmann, Furkan Eris, Mohammad Sadrosadati, Jisung Park, and Onur Mutlu. GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis. arXiv:2606.26468v1, 25 June 2026. Source: https://arxiv.org/abs/2606.26468v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; labels and arrows retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "GRAINS F2：Read Set、K-mers、图数据库和k-mer lookup、两类read mapping。",
+      "source_note": "§2.2：任务包括k-mer集合查找与逐读段映射；映射又分无比对与带比对，后者对候选区域进行进一步序列匹配。图中圆柱表示逻辑图数据库，1/2/3对应任务类别，虽然映射可以复用查询结果，却不是对所有请求规定三个串行阶段。右侧剪贴板为示意输出，没有独立第三方来源标注；此图不提供具体SSD放置或物理传输时间。"
+    },
+    {
+      "id": "arxiv-2606.26468v1-grains-F8-d22b7c18cc26d5c5",
+      "asset": "assets/arxiv-2606.26468v1-grains-F8-d22b7c18cc26d5c5.png",
+      "paper_id": "isca-2026-grains",
+      "paper_short": "GRAINS · arXiv v1",
+      "paper_title": "GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis",
+      "figure_number": 8,
+      "figure_title": "图 8",
+      "figure_type": "图颜色ID、位图与元数据共享表示",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 1146,
+      "height": 360,
+      "source_url": "https://arxiv.org/abs/2606.26468v1",
+      "source_page_url": "https://arxiv.org/pdf/2606.26468v1#page=7",
+      "source_version": "arXiv:2606.26468v1, 25 June 2026; not asserted publisher-identical",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 8 cropped from exact arXiv v1 PDF at 432 dpi; labels and arrows retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Nika Mansouri Ghiasi, Harun Mustafa, Talu Güloglu, Rakesh Nadig, Konstantina Koliogeorgi, Susana Rebolledo Ruiz, Marc Rautmann, Furkan Eris, Mohammad Sadrosadati, Jisung Park, and Onur Mutlu. GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis. arXiv:2606.26468v1, 25 June 2026. Source: https://arxiv.org/abs/2606.26468v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from exact arXiv v1 PDF at 432 dpi; labels and arrows retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "GRAINS F8：Strings按颜色排列，位图标记颜色边界，C1/C2/C3指向元数据。",
+      "source_note": "§5：图颜色指关联的数据库元数据类别，unitig按颜色整理到Strings；Color Bitmap标记新颜色的起始位置，使相邻同色对象共享一次颜色记录。颜色不是数值大小、压力或热度；位图中的1表示类别切换位置而非访问事件次数。图中的彩色块和C1/C2/C3帮助把对象分组，不能仅凭显示的范围推断压缩比。与F12配合看逻辑字段如何参与硬件侧查找。"
     }
   ],
   "paper_objects": [
@@ -10225,9 +10294,23 @@
       "primary_object": "专用加速器与可重构/存内计算平台",
       "specific_object": "基因图查询计算型SSD",
       "conditional_design_advice": "若贡献涉及跨设备分工，可用总览图明确系统边界、数据路径与工作分配；部件或流水图用于展开关键机制。这是本篇示例，不是必备图模板。",
-      "this_paper_figure_sequence": "F3 普通SSD背景硬件 → F6 新部件放置与编号数据流 → F7 图结构查找 → F9 主机端查询变换 → F10/F11/F12 SSD内部三类查询；对应F15阶段计时与F16累积消融。",
-      "source_ambiguity_or_scope": "GRAINS · ISCA 2026正式发表记录已核实（DOI 10.1109/ISCA66397.2026.00066；正式题名语序与预印本不同）；本站图号、物理页、署名和许可仍以arXiv v1为准，未核对出版商版逐图一致性。非实验轨当前收录F3/F6/F7/F9/F10/F11/F12。 正式题名：GRAINS: Enabling High-Performance and Low-Cost Graph-Based Genome Analysis via Storage-Aware Algorithm-Architecture Co-Design。",
+      "this_paper_figure_sequence": "F1/F2 图数据与查询任务 → F3 普通SSD背景硬件 → F6 新部件放置与编号数据流 → F7/F8 图结构查找与分类表示 → F9 主机端查询变换 → F10/F11/F12 SSD内部三类查询；对应F15阶段计时、F16累积消融及F19/F20任务评价。",
+      "source_ambiguity_or_scope": "GRAINS · ISCA 2026正式发表记录已核实（DOI 10.1109/ISCA66397.2026.00066；正式题名语序与预印本不同）；本站图号、物理页、署名和许可仍以arXiv v1为准，未核对出版商版逐图一致性。非实验轨收录F1/F2/F3/F6/F7/F8/F9/F10/F11/F12。 正式题名：GRAINS: Enabling High-Performance and Low-Cost Graph-Based Genome Analysis via Storage-Aware Algorithm-Architecture Co-Design。",
       "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2606.26468v1#page=4"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2606.26468v1#page=4"
+        },
         {
           "figure_id": "F3",
           "pdf_pages": [
@@ -10244,6 +10327,13 @@
         },
         {
           "figure_id": "F7",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://arxiv.org/pdf/2606.26468v1#page=7"
+        },
+        {
+          "figure_id": "F8",
           "pdf_pages": [
             7
           ],
@@ -12050,5 +12140,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录87篇论文的368个非实验图示条目（365个原图条目及3个机制子区域／非整图）。其中固定100篇样本为43篇／213条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+ 共44篇／155条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录87篇论文的371个非实验图示条目（368个原图条目及3个机制子区域／非整图）。其中固定100篇样本为43篇／216条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+ 共44篇／155条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

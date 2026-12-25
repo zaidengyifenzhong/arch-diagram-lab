@@ -107,3 +107,56 @@
 **选图建议：** 同一个硬件基图做机制变体时，为控制流、数据流、放大引线分别保留语义；重复编号需写明是并行实例或同类动作。
 
 </details>
+
+<a id="grains-data-semantics"></a>
+## 109. GRAINS：如何在介绍处理器或SSD之前，先画清楚数据的含义
+
+F1解释对象与表示，F2解释任务，F8解释颜色这一逻辑字段。对照 [F3/F6/F7/F9](#grains-background-mapping) 和 [F10–F12](#grains-three-lookup-paths)，不要把图数据的逻辑边误认为硬件连线。
+
+### F1：输入序列与图压缩前后表示
+
+[![GRAINS F1：三条输入序列、重叠k-mer、de Bruijn图及紧凑图。](../gallery/assets/arxiv-2606.26468v1-grains-F1-e416c8aee01077cd.png)](../gallery/papers/isca-2026-grains.md#f1)
+
+*固定样本原图 · arXiv:2606.26468v1，物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/isca-2026-grains.md#f1) · [原文](https://arxiv.org/pdf/2606.26468v1#page=4)*
+
+**先看图：** 上方三组颜色与下方三分支是什么关系？压缩后框数少了能直接说明硬件存储访问少吗？
+
+<details><summary>核对答案与画法</summary>
+
+§2.2：输入序列按滑动窗口得到k-mer；本例用节点中心de Bruijn图，边由相邻k-mer的k−1重叠表达；紧凑图把非分支路径归为unitig。相同颜色帮助追踪分支来自哪类序列。省略号表示示例未完全枚举，而不是缺测数据。框数减少表达逻辑表示的紧凑化，不等价于实际字节比例、SSD访问次数或吞吐提升。
+
+**选图建议：** 先列最小输入例，再并列两种表示并保留分支颜色；如研究容量和访问代价，另给数据规模及计数实验。
+
+</details>
+
+### F2：图查询任务分类及输入输出关系
+
+[![GRAINS F2：Read Set、K-mers、图数据库和k-mer lookup、两类read mapping。](../gallery/assets/arxiv-2606.26468v1-grains-F2-49a71a2e875da080.png)](../gallery/papers/isca-2026-grains.md#f2)
+
+*固定样本原图 · arXiv:2606.26468v1，物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/isca-2026-grains.md#f2) · [原文](https://arxiv.org/pdf/2606.26468v1#page=4)*
+
+**先看图：** 编号1/2/3是三个必须串行执行的阶段吗？图数据库是SSD内部硬件吗？
+
+<details><summary>核对答案与画法</summary>
+
+§2.2：任务包括k-mer集合查找与逐读段映射；映射又分无比对与带比对，后者对候选区域进行进一步序列匹配。图中圆柱表示逻辑图数据库，1/2/3对应任务类别，虽然映射可以复用查询结果，却不是对所有请求规定三个串行阶段。右侧剪贴板为示意输出，没有独立第三方来源标注；此图不提供具体SSD放置或物理传输时间。
+
+**选图建议：** 为至少两类任务画共用输入和共用数据源，输出分支明确对应任务类别；若后文实验分别比较不同任务，复用同一命名。
+
+</details>
+
+### F8：图颜色ID、位图与元数据共享表示
+
+[![GRAINS F8：Strings按颜色排列，位图标记颜色边界，C1/C2/C3指向元数据。](../gallery/assets/arxiv-2606.26468v1-grains-F8-d22b7c18cc26d5c5.png)](../gallery/papers/isca-2026-grains.md#f8)
+
+*固定样本原图 · arXiv:2606.26468v1，物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/isca-2026-grains.md#f8) · [原文](https://arxiv.org/pdf/2606.26468v1#page=7)*
+
+**先看图：** 绿色、蓝色、粉色是热力图的数值强度吗？位图的1对应一条数据还是一个新颜色的起点？
+
+<details><summary>核对答案与画法</summary>
+
+§5：图颜色指关联的数据库元数据类别，unitig按颜色整理到Strings；Color Bitmap标记新颜色的起始位置，使相邻同色对象共享一次颜色记录。颜色不是数值大小、压力或热度；位图中的1表示类别切换位置而非访问事件次数。图中的彩色块和C1/C2/C3帮助把对象分组，不能仅凭显示的范围推断压缩比。与F12配合看逻辑字段如何参与硬件侧查找。
+
+**选图建议：** 用离散颜色、显式ID和边界标记表达类别共享；需要适配灰度或色觉差异时保留文字ID与分界线。
+
+</details>

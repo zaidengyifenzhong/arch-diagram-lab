@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 108 个案例、267 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 109 个案例、270 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -114,6 +114,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **编号1/2/3是三个必须串行执行的阶段吗？图数据库是SSD内部硬件吗？**<br>[<img src="../gallery/assets/arxiv-2606.26468v1-grains-F2-49a71a2e875da080.png" alt="GRAINS F2：Read Set、K-mers、图数据库和k-mer lookup、两类read mapping。" width="240">](../gallery/papers/isca-2026-grains.md#f2)<br>[F2 · p4 · 完整图与署名](../gallery/papers/isca-2026-grains.md#f2) · [读法](design-data-paths.md#grains-data-semantics) | 为至少两类任务画共用输入和共用数据源，输出分支明确对应任务类别；若后文实验分别比较不同任务，复用同一命名。 |
 | **蓝色虚线Color Bitmap代表真实导线吗？为何F12的Color Index和F11的GST并不在同一块上？**<br>[<img src="../gallery/assets/arxiv-2606.26468v1-grains-F12-2ea39e5487755c9e.png" alt="GRAINS F12：控制器颜色索引及寄存器、各通道Color Bitmap流和die内Select。" width="240">](../gallery/papers/isca-2026-grains.md#f12)<br>[F12 · p9 · 完整图与署名](../gallery/papers/isca-2026-grains.md#f12) · [读法](design-data-paths.md#grains-three-lookup-paths) | 同一个硬件基图做机制变体时，为控制流、数据流、放大引线分别保留语义；重复编号需写明是并行实例或同类动作。 |
 | **左侧的GST是一个die的物理页缓冲吗？与F10相比，右侧新出现的局部功能是什么？**<br>[<img src="../gallery/assets/arxiv-2606.26468v1-grains-F11-9c4f21534ab4c946.png" alt="GRAINS F11：各channel/die对应GST、Light Scheduler、die内shift register与比较单元。" width="240">](../gallery/papers/isca-2026-grains.md#f11)<br>[F11 · p9 · 完整图与署名](../gallery/papers/isca-2026-grains.md#f11) · [读法](design-data-paths.md#grains-three-lookup-paths) | 保持相同物理边界与配色，点明DRAM内元数据、控制器决定与die内操作的归属；需要比较不同机制时只改变有意义的模块。 |
 | **双chunk和右侧扩大的Page Buffer分别保存什么？图中有实测的时间轴吗？**<br>[<img src="../gallery/assets/arxiv-2606.26468v1-grains-F10-b469e4be58a09af6.png" alt="GRAINS F10：Host、双chunk内部DRAM、控制器、通道、die内Page Buffer与Select。" width="240">](../gallery/papers/isca-2026-grains.md#f10)<br>[F10 · p8 · 完整图与署名](../gallery/papers/isca-2026-grains.md#f10) · [读法](design-data-paths.md#grains-three-lookup-paths) | 将共用存储底图保持不变，只强调被访问结构与局部选择单元的边界；另用F15的阶段计时表示整体耗时。 |

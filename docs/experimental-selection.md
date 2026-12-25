@@ -225,6 +225,8 @@
 | 相同查询规模在不同存储系统中的相对加速能否横向直接相比？ | 同一组四方案用共享分母的分组柱；若不同平台各自归一化，注明分母随面板变化，并附绝对时间图解释相对倍率。 | [GRAINS F13](experimental-cost-continued.md#grains-f13) |
 | 价格等级与性能对照如何避免被误读为性价比曲线？ | 用颜色区分方法、纹理或线型区分配置等级，图注列出同时改变的资源；若要证明性价比，另提供明确价格、计价日期和相同工作量下的性能/成本。 | [GRAINS F14](experimental-cost-continued.md#grains-f14) |
 | 增加SSD数量时相对收益降低，是否意味着系统不扩展？ | 对资源扩展同时给绝对吞吐或时间，以及归一化基准；两个面板和两种资源组用明确配置标签，不把相对基准收益曲线当扩展效率。 | [GRAINS F17](experimental-sensitivity-reliability.md#grains-f17) |
+| 任务从集合查找变成逐读段映射时，基准与输出怎样变化？ | 跨任务复用同一分组图模板，但必须更改任务名称、单位和基准说明；如要拆任务额外开销，另提供同条件绝对耗时。 | [GRAINS F19](experimental-cost-continued.md#grains-f19) |
+| 将另一篇加速器的吞吐量用作模型输入，怎样标清对照条件？ | 组合已有加速器的实验图显式将共同组件写入所有图例，正文交代其参数出处、假定和测量方式。若模型与实测混用则明确标注。 | [GRAINS F20](experimental-cost-continued.md#grains-f20) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |
