@@ -39,3 +39,22 @@
 **数据 → 画法：** 分面区分负载类别与输入规模；超轴值必须明确标注实际数值，或用对数轴避免截断。不把较高分析开销等同于较低预测精度。 对读 [F1采样工作流（仅原文链接）](../catalog/README.md#reading-guide-hpca-2026-nugget)。
 
 </details>
+
+<a id="vtc-f9"></a>
+## 原图卡：20个子图的截断柱如何表达绝对延迟与相对倍数？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![VTC F9：五种模型组件、两种GPU与两种batch组合的绝对毫秒和相对VTC延迟。](../experimental/assets/osdi2026-vtc-F9.png)](../experimental/assets/osdi2026-vtc-F9.png)
+
+**F9，物理 p12，arXiv:2604.09558v2 PDF，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vtc-f9) · [原文](https://arxiv.org/pdf/2604.09558v2#page=12)。
+
+**先看图：** A100、batch 16、Gemma 的 A 柱标32.3×；为什么柱高不是E的32.3倍？能否把五列的柱高直接排序？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注明确截断超过VTC延迟4×的柱，柱顶文字保留真实比值；红线和E是各子图VTC自己的时间，纵轴为绝对ms且范围不同。32.3×是ONNX Runtime耗时／VTC耗时，不是VTC慢32.3×。§7.1、表1与§7.2：两台单GPU服务器、batch 1/16；五列实际是Llama 3 8B/Gemma 2 9B decoder layer、EfficientViT attention block、YOLOv11 C3K2 block、ShuffleUnit，不是整模型服务端到端延迟。论文§7.5表3另以vLLM为基线，A100 decoder layer约1.011×、H100无提升；不能把F9中对编译器基线的倍数泛化到vLLM或全部在线请求。
+
+**数据 → 画法：** 同一批方法跨设备、负载、规模比较，优先小多图共用方法编码；绝对单位保留，若截断极值则明确阈值和真实倍数，别跨独立刻度比柱高。 对读 [VTC F10](experimental-components-continued.md#vtc-f10) 与 [候选映射、冲突和策略原图](design-organization.md#vtc-candidate-points-to)。
+
+</details>

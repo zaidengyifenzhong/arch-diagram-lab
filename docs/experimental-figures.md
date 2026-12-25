@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **208 张实验原图（42 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **210 张实验原图（43 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -11,8 +11,8 @@
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2024-chiplet-gym-F10.png" alt="Chiplet-Gym F10：128芯粒数上限下十次SA与PPO独立搜索及末段局部图。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/hpca-2026-nugget-F11.png" alt="Nugget F11：六个程序片段中默认gem5、修改后的gem5与实机的内存指令计数对比。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2023-dcra-F6.png" alt="DCRA F6：三种PU/Tile粒度，WK/R22六应用的吞吐与能效分组柱。" width="240">](experimental-browse.md#browse-sensitivity) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2023-dcra-F9.png" alt="DCRA F9：上SRAM、下HBM两组逻辑／内存／网络能耗占比，五工作负载与R25/R26。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/hpca-2026-nugget-F2.png" alt="Nugget F2：Arm/x86的NPB程序区间分析开销，两排分别为Nugget与LoopPoint。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/osdi2026-vtc-F10.png" alt="VTC F10：A100五组件、两种batch的计算与数据移动算子毫秒堆叠柱，柱内为各自占比。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/osdi2026-vtc-F9.png" alt="VTC F9：五种模型组件、两种GPU与两种batch组合的绝对毫秒和相对VTC延迟。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -25,7 +25,8 @@
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：9 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：2 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：3 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：1 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -1006,6 +1007,12 @@
 
 <a id="nugget-f3"></a>
 [nugget-f3](experimental-cost-continued.md#nugget-f3)
+
+<a id="vtc-f9"></a>
+[vtc-f9](experimental-cost-continued.md#vtc-f9)
+
+<a id="vtc-f10"></a>
+[vtc-f10](experimental-components-continued.md#vtc-f10)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

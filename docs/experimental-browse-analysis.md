@@ -11,6 +11,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **绝对时间堆叠柱怎样同时说明构成百分比与总量？**<br>[<img src="../experimental/assets/osdi2026-vtc-F10.png" alt="VTC F10：A100五组件、两种batch的计算与数据移动算子毫秒堆叠柱，柱内为各自占比。" width="260">](../experimental/assets/osdi2026-vtc-F10.png)<br>[读法](experimental-components-continued.md#vtc-f10) · [署名](../experimental/README.md#vtc-f10) | 当需要展示总量和分项贡献时，用绝对量堆叠柱加每柱占比标签；保持同一组纵轴与单位，跨组注明范围，避免用100%堆叠隐藏总耗时。 |
 | **百分比分项图如何说明能耗转移而不是绝对能耗？**<br>[<img src="../experimental/assets/arxiv-2023-dcra-F9.png" alt="DCRA F9：上SRAM、下HBM两组逻辑／内存／网络能耗占比，五工作负载与R25/R26。" width="260">](../experimental/assets/arxiv-2023-dcra-F9.png)<br>[读法](experimental-components.md#dcra-f9) · [署名](../experimental/README.md#dcra-f9) | 同一系统内分项共享分母时可用分组百分比柱或堆叠至100%；跨系统总量不同时明确各自分母，另给绝对总量或效率，Geo汇总不能当作单一组成。 |
 | **同一数据集跨封装方案，成本和能效如何分面？**<br>[<img src="../experimental/assets/arxiv-2023-dcra-F8.png" alt="DCRA F8：五种工作负载R25/R26，SRAM、Dalorex、HBM三方案相对每美元吞吐与每瓦吞吐。" width="260">](../experimental/assets/arxiv-2023-dcra-F8.png)<br>[读法](experimental-components.md#dcra-f8) · [署名](../experimental/README.md#dcra-f8) | 以工作负载和数据集分组，两个指标分面且保持方案编码一致；逐组标注成本模型基准、并行规模与能效分母，不能把每美元吞吐当作绝对吞吐。 |
 | **面积、良率、单位良品面积成本与芯粒数延迟如何分轴？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F3.png" alt="Chiplet-Gym F3：各工艺良率及单位良品面积成本双轴曲线、芯粒数与归一化延迟曲线。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F3.png)<br>[读法](experimental-components.md#chiplet-gym-f3) · [署名](../experimental/README.md#chiplet-gym-f3) | 确有共享自变量时才用双轴，并让色彩代表配置、线样代表量纲，分别标明坐标和单位；不同自变量另分面。 |
@@ -67,6 +68,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **20个子图的截断柱如何表达绝对延迟与相对倍数？**<br>[<img src="../experimental/assets/osdi2026-vtc-F9.png" alt="VTC F9：五种模型组件、两种GPU与两种batch组合的绝对毫秒和相对VTC延迟。" width="260">](../experimental/assets/osdi2026-vtc-F9.png)<br>[读法](experimental-cost-continued.md#vtc-f9) · [署名](../experimental/README.md#vtc-f9) | 同一批方法跨设备、负载、规模比较，优先小多图共用方法编码；绝对单位保留，若截断极值则明确阈值和真实倍数，别跨独立刻度比柱高。 |
 | **分析开销跨数量级时，如何比较两组不同纵轴？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F2.png" alt="Nugget F2：Arm/x86的NPB程序区间分析开销，两排分别为Nugget与LoopPoint。" width="260">](../experimental/assets/hpca-2026-nugget-F2.png)<br>[读法](experimental-cost-continued.md#nugget-f2) · [署名](../experimental/README.md#nugget-f2) | 差异数量级过大时分面画完整刻度并保留数值，标明相同工作负载、输入、线程与各自基线时间。 |
 | **超过纵轴的柱子怎样保留真实数值和输入条件？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F3.png" alt="Nugget F3：不同工作负载区间分析slowdown，单线程和多线程分面，is-0标97.2。" width="260">](../experimental/assets/hpca-2026-nugget-F3.png)<br>[读法](experimental-cost-continued.md#nugget-f3) · [署名](../experimental/README.md#nugget-f3) | 分面区分负载类别与输入规模；超轴值必须明确标注实际数值，或用对数轴避免截断。不把较高分析开销等同于较低预测精度。 |
 | **同一互连配置的吞吐、能效和成本效率怎么并排比较？**<br>[<img src="../experimental/assets/arxiv-2023-dcra-F4.png" alt="DCRA F4：Mesh、Torus、分层互连与2GHz配置的三排归一化分组柱。" width="260">](../experimental/assets/arxiv-2023-dcra-F4.png)<br>[读法](experimental-cost.md#dcra-f4) · [署名](../experimental/README.md#dcra-f4) | 同一配置的多目标指标分面，明确共用基准与不同分母，保留退化条件。 |

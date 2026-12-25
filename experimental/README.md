@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 42 篇、208 张实验原图：其中固定样本论文 1 篇／10 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 43 篇、210 张实验原图：其中固定样本论文 2 篇／12 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -2716,3 +2716,29 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11 图内、图注及相应正文未见单独第三方署名或许可例外。F1机制图含单独图标，仍仅保留原文链接。无作者背书含义。
 
 修改：完整 F11 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与面板，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+<a id="vtc-f9"></a>
+## VTC F9：20个子图的截断柱如何表达绝对延迟与相对倍数？
+
+[原文物理 p12](https://arxiv.org/pdf/2604.09558v2#page=12) · [读图与统计边界](../docs/experimental-cost-continued.md#vtc-f9)
+
+![VTC F9：五种模型组件、两种GPU与两种batch组合的绝对毫秒和相对VTC延迟。](assets/osdi2026-vtc-F9.png)
+
+署名：Muyan Hu、Ahan Gupta、Jiachen Yuan、Vima Gupta、Taeksang Kim、Xin Xu、Janardhan Kulkarni、Ofer Dekel、Vikram Adve、Charith Mendis。*VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination*。[arXiv DOI 10.48550/arXiv.2604.09558](https://doi.org/10.48550/arXiv.2604.09558)。固定100篇条目的独立实验轨；17页 [arXiv:2604.09558v2](https://arxiv.org/abs/2604.09558v2) PDF，不沿用HTML或正式版图号。源文件 856,004 字节，SHA-256 `b12230ae4598d0e12036c521982740705f215db7fcdde1f748b70705a539c526`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9 图内、图注及正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整F9以432 dpi裁切栅格化，保留面板、轴、标注、纹理及数字，排除总图注及正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="vtc-f10"></a>
+## VTC F10：绝对时间堆叠柱怎样同时说明构成百分比与总量？
+
+[原文物理 p13](https://arxiv.org/pdf/2604.09558v2#page=13) · [读图与统计边界](../docs/experimental-components-continued.md#vtc-f10)
+
+![VTC F10：A100五组件、两种batch的计算与数据移动算子毫秒堆叠柱，柱内为各自占比。](assets/osdi2026-vtc-F10.png)
+
+署名：Muyan Hu、Ahan Gupta、Jiachen Yuan、Vima Gupta、Taeksang Kim、Xin Xu、Janardhan Kulkarni、Ofer Dekel、Vikram Adve、Charith Mendis。*VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination*。[arXiv DOI 10.48550/arXiv.2604.09558](https://doi.org/10.48550/arXiv.2604.09558)。固定100篇条目的独立实验轨；17页 [arXiv:2604.09558v2](https://arxiv.org/abs/2604.09558v2) PDF，不沿用HTML或正式版图号。源文件 856,004 字节，SHA-256 `b12230ae4598d0e12036c521982740705f215db7fcdde1f748b70705a539c526`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10 图内、图注及正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整F10以432 dpi裁切栅格化，保留面板、轴、标注、纹理及数字，排除总图注及正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

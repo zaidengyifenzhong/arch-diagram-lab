@@ -44,7 +44,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 研究对象 | 固定样本：篇／图 | 样本外：篇／图 | 第一张真实图卡 |
 |---|---|---|---|
-| [编译器、语言与中间表示](#experimental-object-编译器、语言与中间表示) | 0／0 | 2／9 | Assassyn: A Unified Abstraction for Architectural Simulation and Implementation · [F17](../docs/experimental-cost.md#assassyn-f17) |
+| [编译器、语言与中间表示](#experimental-object-编译器、语言与中间表示) | 1／2 | 2／9 | Assassyn: A Unified Abstraction for Architectural Simulation and Implementation · [F17](../docs/experimental-cost.md#assassyn-f17) |
 | [运行时与调度系统](#experimental-object-运行时与调度系统) | 0／0 | 1／4 | Fix: externalizing network I/O in serverless computing · [F7](../docs/experimental-cost.md#fix-f7) |
 | [模拟器与仿真平台](#experimental-object-模拟器与仿真平台) | 0／0 | 8／39 | Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints · [F5](../docs/experimental-validation.md#looppoint-f5) |
 | [RTL验证、生成与修复工具](#experimental-object-rtl验证、生成与修复工具) | 0／0 | 1／5 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-components.md#vcxlgen-f13) |
@@ -102,6 +102,12 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination<br>`osdi2026-vtc` | 虚拟张量DNN编译器 | [F6](../gallery/papers/osdi2026-vtc.md#f6) · [F7](../gallery/papers/osdi2026-vtc.md#f7) · [F8](../gallery/papers/osdi2026-vtc.md#f8) | [图号级导读](../catalog/README.md#reading-guide-osdi2026-vtc) |
 
 <a id="experimental-object-编译器、语言与中间表示"></a>
+
+### 固定样本实验原图（独立轨道，不改变覆盖口径）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination**<br>唯一 ID：`osdi2026-vtc`<br>arXiv:2604.09558v2, 17-page preprint PDF; figures numbered by the PDF rather than HTML or publisher edition | [F9](../docs/experimental-cost-continued.md#vtc-f9) · [F10](../docs/experimental-components-continued.md#vtc-f10) | [F6](../gallery/papers/osdi2026-vtc.md#f6) · [F7](../gallery/papers/osdi2026-vtc.md#f7) · [F8](../gallery/papers/osdi2026-vtc.md#f8) |
 
 ### 样本外实验原图（不计入固定样本统计）
 

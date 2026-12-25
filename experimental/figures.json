@@ -3953,6 +3953,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§V-B对234个nuggets取得硬件计数器并比较gem5统计，随后对少数高误差片段检查trace；F11展示六个选中片段的内存指令次数（纵轴×10^7），不是访存字节、周期、cache miss或整程序运行时。作者发现Arm成对访存指令ldp/stp在不同微编码下计数差异，修改为单microop的实验用于探查原因。图例明确蓝=gem5-default、橙=gem5-modified、绿=native，但物理p12正文把默认与修改颜色反写了；按图例辨认柱、按正文理解实验问题，保留冲突而不自行重绘或宣称准确性全面恢复。ft_127蓝柱显著高于橙绿，其他样本不一定差同样比例。"
+    },
+    {
+      "id": "osdi2026-vtc-f9",
+      "source_id": "osdi2026-vtc",
+      "figure": "F9",
+      "physical_page": 12,
+      "asset": "assets/osdi2026-vtc-F9.png",
+      "sha256": "8bf793a38cab984d732455e84c354d8e302a52931e239f754d5750a710f7723d",
+      "width": 3030,
+      "height": 1836,
+      "crop_box_pdf_points": [
+        53,
+        73,
+        558,
+        379
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注明确截断超过VTC延迟4×的柱，柱顶文字保留真实比值；红线和E是各子图VTC自己的时间，纵轴为绝对ms且范围不同。32.3×是ONNX Runtime耗时／VTC耗时，不是VTC慢32.3×。§7.1、表1与§7.2：两台单GPU服务器、batch 1/16；五列实际是Llama 3 8B/Gemma 2 9B decoder layer、EfficientViT attention block、YOLOv11 C3K2 block、ShuffleUnit，不是整模型服务端到端延迟。论文§7.5表3另以vLLM为基线，A100 decoder layer约1.011×、H100无提升；不能把F9中对编译器基线的倍数泛化到vLLM或全部在线请求。"
+    },
+    {
+      "id": "osdi2026-vtc-f10",
+      "source_id": "osdi2026-vtc",
+      "figure": "F10",
+      "physical_page": 13,
+      "asset": "assets/osdi2026-vtc-F10.png",
+      "sha256": "ed292bb67f078a63e6beefcedb823582821047eb5d515c2a6290f14149840760",
+      "width": 1830,
+      "height": 924,
+      "crop_box_pdf_points": [
+        53,
+        77,
+        358,
+        231
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "不能。F10纵轴为绝对ms，百分比在每根柱内部计算，分母是该方法的总耗时；Gemma batch 16中VTC的计算段绝对高度反而略高于TensorRT的计算段，但并非97/28倍。§7.4只比较A100上的两种实现，十组中七组消除了单独的数据移动算子，仍有计算核内的读写；100%计算不代表零访存或零搬运代价。正文解释计算核可能因非连续访问、Triton与TensorRT核库差异而变慢。对读F9总时间与表2峰值显存（不同指标），区分总体收益和分项退化。"
     }
   ],
   "sources": {
@@ -4808,6 +4846,30 @@
       "sha256": "ac3ed6aa346049d82d7f2c0738bf46aa21c91662884697fa301521c138dbcd24",
       "license_evidence": "Exact https://arxiv.org/abs/2509.02873v2 explicitly links CC BY 4.0; first page, F2/F3/F4/F5, captions and §IV-A/B inspected; no separate third-party attribution or restriction on these plots. F1 graphic contains icons; source-only pending separate rights evidence.",
       "modifications": "Whole F2/F3/F4/F5 individually cropped at 432 dpi; chart labels, bars, values and both panels retained; main captions excluded; no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "osdi2026-vtc": {
+      "title": "VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination",
+      "authors": [
+        "Muyan Hu",
+        "Ahan Gupta",
+        "Jiachen Yuan",
+        "Vima Gupta",
+        "Taeksang Kim",
+        "Xin Xu",
+        "Janardhan Kulkarni",
+        "Ofer Dekel",
+        "Vikram Adve",
+        "Charith Mendis"
+      ],
+      "version": "arXiv:2604.09558v2, 17-page preprint PDF; figures numbered by the PDF rather than HTML or publisher edition",
+      "doi": "10.48550/arXiv.2604.09558",
+      "url": "https://arxiv.org/pdf/2604.09558v2",
+      "bytes": 856004,
+      "sha256": "b12230ae4598d0e12036c521982740705f215db7fcdde1f748b70705a539c526",
+      "license_evidence": "Exact https://arxiv.org/abs/2604.09558v2 explicitly links CC BY 4.0; F9/F10, captions and §§7.1–7.5 inspected; no separate third-party attribution or restriction identified in these plots.",
+      "modifications": "Whole F9 and F10 individually cropped at 432 dpi with axes, labels, patterns and values retained; captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
