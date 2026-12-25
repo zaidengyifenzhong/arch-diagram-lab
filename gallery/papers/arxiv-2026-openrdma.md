@@ -6,7 +6,7 @@
 
 [固定 PDF](https://arxiv.org/pdf/2611.07559v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2611.07559v1) · [DOI](https://doi.org/10.48550/arXiv.2611.07559)。PDF 1,092,484 字节，SHA-256 `60fa9285cdd2022d91544a0450caa6e8a28a504aa120e742bf2a8fd08f70e604`；PDF 不随库发布。
 
-[图号导航：F1 控制路径](#f1) · [F2 系统架构](#f2) · [F3 完成通知](#f3) · [F4 信用归还](#f4) · [F5 报文封装](#f5) · [F6 发送选路](#f6)
+[图号导航：F1 控制路径](#f1) · [F2 系统架构](#f2) · [F3 完成通知](#f3) · [F4 信用归还](#f4) · [F5 报文封装](#f5) · [F6 发送选路](#f6) · [F8 可靠性反馈](#f8)
 
 ## F1
 
@@ -93,3 +93,17 @@
 署名：Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[73, 355, 522, 431]` PDF点；432 dpi；2694×456；PNG SHA-256 `a044db959fadb3e97c350e7f6d3c3ba3a91f04aa5106b79272d61077afdc7185`。
+
+## F8
+
+**非实验图 · 收发NIC分区的逐包可靠性反馈闭环**
+
+![OpenRDMA F8：发送NIC Packet TX、计时器、Scoreboard、重传调度与接收NIC Bitmap、ACK/SACK/NAK反馈。](../assets/arxiv-2026-openrdma-F8-673c820ff30ac338.png)
+
+[原文物理 p22](https://arxiv.org/pdf/2611.07559v1#page=22) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-organization.md#openrdma-path-endpoint)
+
+§4.4：实线向右表示数据/重传包；虚线向左是ACK/SACK/NAK反馈。接收位图中ooo_count是累计确认点之上已收到而尚未累计确认的包数，不是PSN差值或丢包数；重复包不重复计数。图中阈值判断是主路径抽象，正文还列反馈聚合定时到期、重传包到达、周期刷新等SACK触发情况。发送端合并反馈到Scoreboard并在实际重发前再检查；长时间未反馈可由分组定时器触发重新检查。图没有时标，不能用箭头数判断RTT或重传概率。
+
+署名：Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[111, 67, 484, 296]` PDF点；432 dpi；2238×1374；PNG SHA-256 `673c820ff30ac338a16a72dde03ca2537d43c983a118c6afb52bbb8a06231c12`。

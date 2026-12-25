@@ -1,6 +1,6 @@
 # 怎样判断模拟器的抽象经得住检验？
 
-[返回问题导航](../README.md#从一个问题开始) · [并行模拟的拆分与时间](#parallel-simulation-time)
+[返回问题导航](../README.md#从一个问题开始) · [并行模拟的拆分与时间](#parallel-simulation-time) · [gem5 内存配置核对](#gem5-ddr-configuration-evidence)
 
 先给证据链中的每幅图分配职责：它是在说明为什么需要某种抽象、检查一个部件，还是把最终输出与参考对照？一处接近不能替整条链作证。本练习只讨论这些验证环节；单位、分母和测量阶段的逐项检查见[跨图前先核对基线](check-baselines-across-figures.md)，不在这里重复。
 
@@ -169,5 +169,20 @@
 CAL 的目标系统经 CXL 读取共享只读权重，激活与 KV 留在服务器本地，由本地 AMX 执行计算。LongSight 则由 GPU 保存近期 KV 并计算窗口内注意力，同时把 query 发给 DReX；DReX 返回 top-k 分数和对应 V，GPU 才能对本地与远端分数合并做 softmax，随后完成混合注意力。等待远端结果不表示全部本地计算都停下，也不表示两篇采用相同计算划分。
 
 LongSight [§8.2（p11–12）](https://derrickquinn.github.io/LongSight.pdf#page=11)的端到端结果结合 DRAM／RTL 模型与 GPU 执行、传输、轮询等组件测量，不是集成 DReX 实机的整机测量；[F7（p12）](https://derrickquinn.github.io/LongSight.pdf#page=12)中超过 128K 的部分明确是 projections。只链接这些评估证据，不收入图库；F5 为前作图片，也不复制。本轮核对可读正文与图注，未新增逐图视觉审核或运行 artifact。
+
+</details>
+
+<a id="gem5-ddr-configuration-evidence"></a>
+## 两分钟配置核对：教程中的内存框该标 DDR3 还是 DDR4？
+
+**先判断：** [Learning gem5 的 cache/config 教程](https://www.gem5.org/documentation/learning_gem5/part1/cache_config/) 中的示例调用 `SingleChannelDDR4_2400()`，紧随其后的正文却称这是单通道 DDR3（2026-12-25 核查）。画被模拟硬件时该选哪个标签？如果还看到构造函数传入数字 64，能否直接标 64-bit 总线？
+
+<details><summary>核对答案：配置意图与实际实例</summary>
+
+- 对 [v25.0.0.1 的单通道构造函数](https://github.com/gem5/gem5/blob/v25.0.0.1/src/python/gem5/components/memory/single_channel.py#L59-L65) 核查，示例选择 DDR4-2400 DRAM 接口、1 个通道，而非 DDR3。教程正文与调用不一致。
+- [ChanneledMemory 的签名](https://github.com/gem5/gem5/blob/v25.0.0.1/src/python/gem5/components/memory/memory.py#L70-L93) 表明 64 是地址交织粒度参数，而不是总线位宽字段；物理接口宽度需另查。
+- 若要确认某一次模拟真正实例化的目标硬件，按 [gem5 输出文件官方说明](https://www.gem5.org/documentation/learning_gem5/part1/gem5_stats/) 查看该次运行生成的 `config.ini`，包括生效的默认参数与对象配置。示例代码并不能单独证明某个历史运行的内存类型和性能。
+
+**画法：** 目标硬件图用已核实的对象配置标注通道、内存类型和资源数；工具流程图另画 Python 配置如何生成模拟对象。此例仅核对文档和版本化代码，不运行模拟器，不新增原图库条目。
 
 </details>

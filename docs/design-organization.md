@@ -392,6 +392,22 @@ F9 画出块重叠后，F10 用同名事务、对象和泳道保留最小逆序�
 
 </details>
 
+### F8 · 收发NIC分区的逐包可靠性反馈闭环
+
+[![OpenRDMA F8：发送NIC Packet TX、计时器、Scoreboard、重传调度与接收NIC Bitmap、ACK/SACK/NAK反馈。](../gallery/assets/arxiv-2026-openrdma-F8-673c820ff30ac338.png)](../gallery/papers/arxiv-2026-openrdma.md#f8)
+
+*样本外原图 · arXiv:2611.07559v1，物理 p22 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-openrdma.md#f8) · [原文页](https://arxiv.org/pdf/2611.07559v1#page=22)*
+
+**先看图：** 右侧判断框中的计数等于丢包数吗？虚线是数据回传吗？
+
+<details><summary>答案与可复用画法</summary>
+
+§4.4：实线向右表示数据/重传包；虚线向左是ACK/SACK/NAK反馈。接收位图中ooo_count是累计确认点之上已收到而尚未累计确认的包数，不是PSN差值或丢包数；重复包不重复计数。图中阈值判断是主路径抽象，正文还列反馈聚合定时到期、重传包到达、周期刷新等SACK触发情况。发送端合并反馈到Scoreboard并在实际重发前再检查；长时间未反馈可由分组定时器触发重新检查。图没有时标，不能用箭头数判断RTT或重传概率。
+
+**画法：** 每个端点画局部状态盒，区别正向数据与反向反馈，并标注条件支路；图中省略的触发条件回正文核对，不能让单一阈值箭头承担完整语义。 F7（[p21 原文](https://arxiv.org/pdf/2611.07559v1#page=21)，仅链接）是活跃EV到路由/端口的映射表，与F8的状态与反馈事件不是同一种表达。
+
+</details>
+
 [返回协议表示缩略图](design-browse-runtime.md#browse-state-cards) · [返回流水线缩略图](design-browse.md#browse-flow) · [F1/F2系统边界](design-systems.md#openrdma-gpu-nic)
 
 <a id="obnocs-topology-switch"></a>
