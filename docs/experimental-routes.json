@@ -39,6 +39,8 @@
   "uniference-f2": "docs/experimental-time.md#uniference-f2",
   "kis-s-f3": "docs/experimental-time.md#kis-s-f3",
   "kis-s-f2": "docs/experimental-time.md#kis-s-f2",
+  "chiplet-gym-f7": "docs/experimental-time.md#chiplet-gym-f7",
+  "chiplet-gym-f8": "docs/experimental-time.md#chiplet-gym-f8",
   "looppoint-f5": "docs/experimental-validation.md#looppoint-f5",
   "原图卡同一工作负载如何配对误差": "docs/experimental-validation.md#原图卡同一工作负载如何配对误差",
   "looppoint-f9": "docs/experimental-validation.md#looppoint-f9",

@@ -177,6 +177,8 @@
 | 单次设计成本与每件产品摊销 | 分面保留相同配置顺序，但明确纵轴的分母和数量级；比较前将项目级设计支出按迭代次数与产量转换为每件成本，不能直接对同单位但不同统计对象的柱求和。 | [HI carbon F5](experimental-components.md#hi-carbon-f5) |
 | 多随机种子最高目标值与运行间稳定性 | 两种预算分面，每个种子或独立运行保留一项最终统计并标明取最大值的过程；连接线用于类别对照，不是收敛曲线；避免把纵轴缩放当作稳定性差异。 | [Chiplet-Gym F11](experimental-validation.md#chiplet-gym-f11) |
 | 多目标分面及各成本类别独立归一化 | 不同量纲分面，保持同一方案颜色；明确成本分母分别对应哪类基线，保留不同工艺与良率假设；轴范围及对数坐标清楚标注，图注与图例冲突时回到配置表。 | [Chiplet-Gym F12](experimental-components.md#chiplet-gym-f12) |
+| 回合长度改变与总奖励归一化 | 使用相同颜色与横轴的并排折线对照累计量和每步量；显式给出除数和放大窗口，跨不同回合长度先比较同一统计单位。 | [Chiplet-Gym F7](experimental-time.md#chiplet-gym-f7) |
+| 不同算法与不同训练步单位 | 分面展示各算法内同一指标的参数对照；明确横轴 timesteps 与 iterations 的不同含义，放大收敛后波动；若要跨算法比较效率，另报告相同预算与运行时间。 | [Chiplet-Gym F8](experimental-time.md#chiplet-gym-f8) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

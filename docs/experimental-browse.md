@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **182 张实验原图（39 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **184 张实验原图（39 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **两种搜索算法的超参数，如何比较收敛而不混淆步数？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F8.png" alt="Chiplet-Gym F8：PPO entropy coefficient 0和0.1的每回合奖励、SA初始温度100和200的目标值。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F8.png)<br>[读法](experimental-time.md#chiplet-gym-f8) · [署名](../experimental/README.md#chiplet-gym-f8) | 分面展示各算法内同一指标的参数对照；明确横轴 timesteps 与 iterations 的不同含义，放大收敛后波动；若要跨算法比较效率，另报告相同预算与运行时间。 |
+| **回合长度改变时，为何总奖励与平均目标值方向相反？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F7.png" alt="Chiplet-Gym F7：PPO三种episode length的总奖励与每步成本模型值，含400–500K局部放大。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F7.png)<br>[读法](experimental-time.md#chiplet-gym-f7) · [署名](../experimental/README.md#chiplet-gym-f7) | 使用相同颜色与横轴的并排折线对照累计量和每步量；显式给出除数和放大窗口，跨不同回合长度先比较同一统计单位。 |
 | **双轴时序图怎样保持用户负载与 P95 延迟的不同单位？**<br>[<img src="../experimental/assets/arxiv-2025-kis-s-F2.png" alt="KIS-S F2：Ramp/Periodic/Random/Spike 四组用户数与 P95 响应时间双轴曲线。" width="260">](../experimental/assets/arxiv-2025-kis-s-F2.png)<br>[读法](experimental-time.md#kis-s-f2) · [署名](../experimental/README.md#kis-s-f2) | 优先同 x 轴上下分图或颜色/标记明确对应的双轴图；在每面标注时间单位、采样窗、各序列和分位数定义、固定部署条件；不以两个异量纲曲线的交点暗示阈值或因果。 |
 | **滚动平均奖励提高，是否表示每类负载都学得更好？**<br>[<img src="../experimental/assets/arxiv-2025-kis-s-F3.png" alt="KIS-S F3：100 episodes 原始及10点滚动奖励、按负载分组的奖励点与水平参照、7次 update 的策略和价值损失。" width="260">](../experimental/assets/arxiv-2025-kis-s-F3.png)<br>[读法](experimental-time.md#kis-s-f3) · [署名](../experimental/README.md#kis-s-f3) | 保留逐轮观测与明示窗口的滚动线，按负载分层防止把混合成分变化当趋势；损失以实际更新步为横轴，独立训练重复与外部评价另报。 |
 | **计算与集合通信重叠的轨迹，如何证明并行关系而不是读出加速比？**<br>[<img src="../experimental/assets/arxiv-2026-uniference-F2.png" alt="UNIFERENCE F2：Voltage 与 Kilovolts 的 trace，all-gather 与 xq 计算由串行改为重叠。" width="260">](../experimental/assets/arxiv-2026-uniference-F2.png)<br>[读法](experimental-time.md#uniference-f2) · [署名](../experimental/README.md#uniference-f2) | 用成对事件轨迹显示依赖重排和重叠，注明同一时间尺度、实验/模拟来源及窗口边界；另图或表给端到端收益及离散条件、重复分布，不靠截图长度代替测量。 |

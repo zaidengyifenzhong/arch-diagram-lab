@@ -263,3 +263,43 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 优先同 x 轴上下分图或颜色/标记明确对应的双轴图；在每面标注时间单位、采样窗、各序列和分位数定义、固定部署条件；不以两个异量纲曲线的交点暗示阈值或因果。 对读 [F1 控制闭环](design-specialized.md#kis-s-control-loop) · [F4](experimental-cost.md#kis-s-f4)。
 
 </details>
+
+
+<a id="chiplet-gym-f7"></a>
+## 原图卡：回合长度改变时，为何总奖励与平均目标值方向相反？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Chiplet-Gym F7：PPO三种episode length的总奖励与每步成本模型值，含400–500K局部放大。](../experimental/assets/arxiv-2024-chiplet-gym-F7.png)](../experimental/assets/arxiv-2024-chiplet-gym-F7.png)
+
+**F7，物理 p10，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#chiplet-gym-f7) · [原文](https://arxiv.org/pdf/2406.00858v1#page=10)。
+
+**先看图：** ep_len=10的黄色曲线在(a)更高，为什么(b)反而较低？
+
+<details><summary>读法与证据边界</summary>
+
+§5.2.1说明每个 timestep 的 cost model value = mean episodic reward / episode length。左图400–500K局部窗，ep_len=10约800/回合，除10约80/步；ep_len=2约300/回合，除2约150/步，所以总奖励排名与每步目标值可能逆转。右图同样为局部放大，纵轴和左图不同；两条度量并不是独立的效果指标。作者选择ep_len=2，并提出长回合可能强化已有正奖励动作的解释，这是作者假设，不是图本身能证明的因果。横轴 Timesteps(K) 是千个训练步，不是秒；未见跨种子误差带，不声称显著性或系统实际吞吐变化。
+
+**数据 → 画法：** 使用相同颜色与横轴的并排折线对照累计量和每步量；显式给出除数和放大窗口，跨不同回合长度先比较同一统计单位。 对读 [F11 多种子最高目标值](experimental-validation.md#chiplet-gym-f11)。
+
+</details>
+
+
+<a id="chiplet-gym-f8"></a>
+## 原图卡：两种搜索算法的超参数，如何比较收敛而不混淆步数？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Chiplet-Gym F8：PPO entropy coefficient 0和0.1的每回合奖励、SA初始温度100和200的目标值。](../experimental/assets/arxiv-2024-chiplet-gym-F8.png)](../experimental/assets/arxiv-2024-chiplet-gym-F8.png)
+
+**F8，物理 p10，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#chiplet-gym-f8) · [原文](https://arxiv.org/pdf/2406.00858v1#page=10)。
+
+**先看图：** 右图更平稳，能否据此判断 SA 比 PPO 收敛更快或更优？
+
+<details><summary>读法与证据边界</summary>
+
+§5.2.1–2：左面 PPO 的 ent_coeff 0、0.1 比较 mean episodic reward 随训练 timesteps(K) 的变化，局部窗为400–500K；正文选0.1，理由是最终奖励较高但波动较大。原图橙色图例拼写 ent_cpeff 保留。右面 SA 初始温度100、200，纵轴 cost model value、横轴 Iteration(K)，温度200的目标值较高并呈台阶／平台。PPO每回合总奖励与SA目标值不能直接比较高低，步数也不是同样的计算预算；作者还明确说明未使用标准Metropolis指数接受式。此图为超参数选择实例，不能推广出任意芯粒设计的全局最优温度或从两条曲线证明运行时间。另对照F11的十次运行与正文耗时。
+
+**数据 → 画法：** 分面展示各算法内同一指标的参数对照；明确横轴 timesteps 与 iterations 的不同含义，放大收敛后波动；若要跨算法比较效率，另报告相同预算与运行时间。 对读 [F11 多种子最高目标值](experimental-validation.md#chiplet-gym-f11)。
+
+</details>

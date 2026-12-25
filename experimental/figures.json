@@ -3459,6 +3459,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Legend 112 vs caption 128; Table VI upper bounds 64/128, selected 60/112; weights [1,1,0.1]. §5.3.2 modeled whole-system performance using synthesized 14nm 1GHz unit inputs; estimated 7nm costs; each GPU normalized cost category own denominator, 99/100% yield scenarios separate, not add ratios or infer measurements."
+    },
+    {
+      "id": "arxiv-2024-chiplet-gym-f7",
+      "source_id": "arxiv-2024-chiplet-gym",
+      "figure": "F7",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2024-chiplet-gym-F7.png",
+      "sha256": "e8f9edb26d9f0e3624b5d7ebcbb27396b20ea0d93b773b88c6067feecc28f0c5",
+      "width": 1512,
+      "height": 492,
+      "crop_box_pdf_points": [
+        49,
+        580,
+        301,
+        662
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F7 ep_len 2/5/10, mean episodic reward over timesteps vs cost model value = reward/episode length. 800/10~80 vs 300/2~150; inset 400–500K, training steps not elapsed time, no seed dispersion or causal inference from graph."
+    },
+    {
+      "id": "arxiv-2024-chiplet-gym-f8",
+      "source_id": "arxiv-2024-chiplet-gym",
+      "figure": "F8",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2024-chiplet-gym-F8.png",
+      "sha256": "0a4c0395fc998628ccae42c02195aca1373b4c510c18f656434ea072c5970178",
+      "width": 1500,
+      "height": 666,
+      "crop_box_pdf_points": [
+        314,
+        220,
+        564,
+        331
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F8 PPO entropy coefficient 0 vs .1 mean episodic reward/timesteps, SA temperature 100 vs 200 cost model value/iterations. Distinct response metrics and step units; retain typo ent_cpeff; not equal time, general optimum, or proof of superiority."
     }
   ],
   "sources": {
@@ -4260,8 +4298,8 @@
       "url": "https://arxiv.org/pdf/2406.00858v1",
       "bytes": 4785595,
       "sha256": "e7c8a4e4336e6e3b5395f11c4d49ab33431506035e9470d71605ba11f0d4e58b",
-      "license_evidence": "Exact https://arxiv.org/abs/2406.00858v1 explicitly links CC BY 4.0; first page, F11/F12, captions and §5.3 inspected; no separate third-party figure attribution or restriction.",
-      "modifications": "Whole F11/F12 individually cropped at 432 dpi; axes, labels, colors, legend retained; numbered main captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact https://arxiv.org/abs/2406.00858v1 explicitly links CC BY 4.0; first page, F7/F8/F11/F12, captions and §5.2–5.3 inspected; no separate third-party figure attribution or restriction.",
+      "modifications": "Whole F7/F8/F11/F12 individually cropped at 432 dpi; axes, labels, colors, legend retained; numbered main captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
