@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 60 篇、305 张实验原图：其中固定样本论文 19 篇／105 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 61 篇、308 张实验原图：其中固定样本论文 20 篇／108 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -3977,3 +3977,42 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bpsf-f14"></a>
+## BPSF F14：BP-SF：不同负载条件下，均值曲线与估算基线如何分开？
+
+[原文物理 p10](https://arxiv.org/pdf/2507.00254v3#page=10) · [读图与统计边界](../docs/experimental-time.md#bpsf-f14)
+
+![BP-SF F14，三种物理错误率下六种解码配置平均时间，含CPU与GPU估计。](assets/hpca-2026-bpsf-F14.png)
+
+署名：Ming Wang、Ang Li、Frank Mueller。*Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD*。[arXiv DOI 10.48550/arXiv.2507.00254](https://doi.org/10.48550/arXiv.2507.00254)。固定样本论文的独立实验轨；14页 [arXiv:2507.00254v3](https://arxiv.org/abs/2507.00254v3) PDF，不混用正式会议版图号及许可。源文件 3,414,028 字节，SHA-256 `838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F14图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F14以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bpsf-f15"></a>
+## BPSF F15：BP-SF：小提琴图中均值、离群值与长尾各在哪里？
+
+[原文物理 p11](https://arxiv.org/pdf/2507.00254v3#page=11) · [读图与统计边界](../docs/experimental-time.md#bpsf-f15)
+
+![BP-SF F15，五种CPU配置水平小提琴、灰色抖动事件点、均值与最大值。](assets/hpca-2026-bpsf-F15.png)
+
+署名：Ming Wang、Ang Li、Frank Mueller。*Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD*。[arXiv DOI 10.48550/arXiv.2507.00254](https://doi.org/10.48550/arXiv.2507.00254)。固定样本论文的独立实验轨；14页 [arXiv:2507.00254v3](https://arxiv.org/abs/2507.00254v3) PDF，不混用正式会议版图号及许可。源文件 3,414,028 字节，SHA-256 `838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F15图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F15以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bpsf-f16"></a>
+## BPSF F16：BP-SF：平均时延更低，却有更差的样本极值怎么办？
+
+[原文物理 p11](https://arxiv.org/pdf/2507.00254v3#page=11) · [读图与统计边界](../docs/experimental-time.md#bpsf-f16)
+
+![BP-SF F16，GPU版本与GPU_Est版本的小提琴，均值及最大值。](assets/hpca-2026-bpsf-F16.png)
+
+署名：Ming Wang、Ang Li、Frank Mueller。*Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD*。[arXiv DOI 10.48550/arXiv.2507.00254](https://doi.org/10.48550/arXiv.2507.00254)。固定样本论文的独立实验轨；14页 [arXiv:2507.00254v3](https://arxiv.org/abs/2507.00254v3) PDF，不混用正式会议版图号及许可。源文件 3,414,028 字节，SHA-256 `838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F16图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F16以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

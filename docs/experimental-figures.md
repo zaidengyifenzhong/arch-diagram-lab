@@ -2,13 +2,13 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **305 张实验原图（60 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **308 张实验原图（61 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/isca-2026-dicephy-F22.png" alt="bfs 的采样 flit 延迟、密度直方和三个负载的 IPC 柱" width="240">](experimental-browse.md#browse-time) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/hpca-2026-bpsf-F16.png" alt="BP-SF F16，GPU版本与GPU_Est版本的小提琴，均值及最大值。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/dac-2025-mage-F4.png" alt="采样前后逐题散点与边际分布，以及不同调试回合的分数分布和均值" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/isca-2026-dicephy-F20.png" alt="同五组缓存组织及模拟器模型的归一化执行时间" width="240">](experimental-browse.md#browse-sensitivity) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/isca-2026-dicephy-F8.png" alt="两种信号质量下符号电压分布、计数和颜色刻度" width="240">](experimental-browse-analysis.md#browse-components-cards) |
@@ -20,7 +20,7 @@
 - [缩略图：分解、成本](experimental-browse-analysis.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [选图矩阵：更多原图范例](experimental-selection-examples.md)。
-- [时间序列](experimental-time.md)：24 张完整原图。
+- [时间序列](experimental-time.md)：27 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：42 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
@@ -192,6 +192,15 @@
 
 <a id="dicephy-f22"></a>
 [dicephy-f22](experimental-time.md#dicephy-f22)
+
+<a id="bpsf-f14"></a>
+[bpsf-f14](experimental-time.md#bpsf-f14)
+
+<a id="bpsf-f15"></a>
+[bpsf-f15](experimental-time.md#bpsf-f15)
+
+<a id="bpsf-f16"></a>
+[bpsf-f16](experimental-time.md#bpsf-f16)
 
 <a id="looppoint-f5"></a>
 [looppoint-f5](experimental-validation.md#looppoint-f5)

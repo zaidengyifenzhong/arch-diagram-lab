@@ -478,3 +478,60 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 同一负载用顺序采样、分布和系统指标三个视图回答不同问题；显式标出失败值及基线，报告均值和尾部而非仅均值。 对读 [F2 目标物理层模型](design-systems.md#dice-model-parameters) 与 [F11 路由器反馈](design-systems.md#dice-router-feedback)，区分目标系统行为与仿真器宿主机运行代价。
 
 </details>
+
+<a id="bpsf-f14"></a>
+## 原图卡：BP-SF：不同负载条件下，均值曲线与估算基线如何分开？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BP-SF F14，三种物理错误率下六种解码配置平均时间，含CPU与GPU估计。](../experimental/assets/hpca-2026-bpsf-F14.png)](../experimental/assets/hpca-2026-bpsf-F14.png)
+
+**F14，物理 p10，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f14) · [原文](https://arxiv.org/pdf/2507.00254v3#page=10)。
+
+**先看图：** 六条曲线都表示同等完备的实际部署吗？黑色虚线表示什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+横轴为物理错误率0.001、0.002、0.003，纵轴每校验子平均时间ms。§VI报告测试GPU为Tesla V100-SXM2、CPU为Xeon E5-2698 v4，每个错误率20,000个校验子；黑虚线BP100仅初始解码、不含后处理，是参考下界而非完整对等方案。紫色GPU_Est利用提前获得的CPU统计数据，结合CUDA-Q计时；若初始成功状态不一致，相关结果被丢弃，所以不能读成完整原生GPU部署实测。F15单独标注的0.003 CPU平均值与本图点的位置并不完全一致，不强行视为同一批样本。
+
+**数据 → 画法：** 离散条件扫描用点线图，仅连接已观察条件；将省略阶段的参考线、实测配置和估计配置明确分开。 对读 [F4 的成功返回与失败后续分支](design-execution.md#success-and-fallback)。
+
+</details>
+
+<a id="bpsf-f15"></a>
+## 原图卡：BP-SF：小提琴图中均值、离群值与长尾各在哪里？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BP-SF F15，五种CPU配置水平小提琴、灰色抖动事件点、均值与最大值。](../experimental/assets/hpca-2026-bpsf-F15.png)](../experimental/assets/hpca-2026-bpsf-F15.png)
+
+**F15，物理 p11，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f15) · [原文](https://arxiv.org/pdf/2507.00254v3#page=11)。
+
+**先看图：** P=8的均值降低，能否说明每次请求都比P=1快？竖线是否是误差条？
+
+<details><summary>核对答案与选图建议</summary>
+
+错误率固定0.003。图注定义横向小提琴为概率密度、灰点为个别事件（竖向抖动仅避遮挡）、竖线为最小值、中位数与最大值；左侧标签才是均值与最大值。红圈是触发OSD后处理的事件标记。横轴以ms对数刻度，P=8平均15.73、最大711.99，串行BP-SF平均28.67、最大4002.08；这是样本极值约5.6×之比，不是P99、确定性最坏界或逐请求配对的收益。§VI说明CPU仅对失败后的候选尝试并行，非输入校验子的跨请求批处理。
+
+**数据 → 画法：** 分布对比可用共用对数轴的水平小提琴，另标均值、极值和后处理事件；小提琴宽度不直接等于原始请求数。 对读 [F4 的成功返回与失败后续分支](design-execution.md#success-and-fallback)。
+
+</details>
+
+<a id="bpsf-f16"></a>
+## 原图卡：BP-SF：平均时延更低，却有更差的样本极值怎么办？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BP-SF F16，GPU版本与GPU_Est版本的小提琴，均值及最大值。](../experimental/assets/hpca-2026-bpsf-F16.png)](../experimental/assets/hpca-2026-bpsf-F16.png)
+
+**F16，物理 p11，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f16) · [原文](https://arxiv.org/pdf/2507.00254v3#page=11)。
+
+**先看图：** 蓝色估计方案的均值较低，是否意味着尾部也更好？
+
+<details><summary>核对答案与选图建议</summary>
+
+图中GPU BP1000-OSD10均值7.37ms、最大39.76ms；BP-SF GPU_Est均值5.47ms、最大73.74ms。均值方向与最大值方向相反；后者不能视为P99或确定性上限。§VI说明GPU_Est依赖CPU预计算并对后续候选使用CUDA-Q逐个解码，且舍弃初始状态不一致的结果。作者讨论进一步并行的可能性不是图中已测到的加速。与F15对照：F16没有同样的灰色逐事件抖动点，不能从轮廓读出实际样本数。
+
+**数据 → 画法：** 不要只选一个均值柱覆盖尾部退化；并列同单位分布并标明统计量，使用对数轴时保留真实单位和估算标签。 对读 [F4 的成功返回与失败后续分支](design-execution.md#success-and-fallback)。
+
+</details>

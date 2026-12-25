@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **305 张实验原图（60 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **308 张实验原图（61 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,9 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **BP-SF：平均时延更低，却有更差的样本极值怎么办？**<br>[<img src="../experimental/assets/hpca-2026-bpsf-F16.png" alt="BP-SF F16，GPU版本与GPU_Est版本的小提琴，均值及最大值。" width="260">](../experimental/assets/hpca-2026-bpsf-F16.png)<br>[读法](experimental-time.md#bpsf-f16) · [署名](../experimental/README.md#bpsf-f16) | 不要只选一个均值柱覆盖尾部退化；并列同单位分布并标明统计量，使用对数轴时保留真实单位和估算标签。 |
+| **BP-SF：小提琴图中均值、离群值与长尾各在哪里？**<br>[<img src="../experimental/assets/hpca-2026-bpsf-F15.png" alt="BP-SF F15，五种CPU配置水平小提琴、灰色抖动事件点、均值与最大值。" width="260">](../experimental/assets/hpca-2026-bpsf-F15.png)<br>[读法](experimental-time.md#bpsf-f15) · [署名](../experimental/README.md#bpsf-f15) | 分布对比可用共用对数轴的水平小提琴，另标均值、极值和后处理事件；小提琴宽度不直接等于原始请求数。 |
+| **BP-SF：不同负载条件下，均值曲线与估算基线如何分开？**<br>[<img src="../experimental/assets/hpca-2026-bpsf-F14.png" alt="BP-SF F14，三种物理错误率下六种解码配置平均时间，含CPU与GPU估计。" width="260">](../experimental/assets/hpca-2026-bpsf-F14.png)<br>[读法](experimental-time.md#bpsf-f14) · [署名](../experimental/README.md#bpsf-f14) | 离散条件扫描用点线图，仅连接已观察条件；将省略阶段的参考线、实测配置和估计配置明确分开。 |
 | **DICE PHY F22：采样时间序列、直方图与 IPC 对照**<br>[<img src="../experimental/assets/isca-2026-dicephy-F22.png" alt="bfs 的采样 flit 延迟、密度直方和三个负载的 IPC 柱" width="260">](../experimental/assets/isca-2026-dicephy-F22.png)<br>[读法](experimental-time.md#dicephy-f22) · [署名](../experimental/README.md#dicephy-f22) | 同一负载用顺序采样、分布和系统指标三个视图回答不同问题；显式标出失败值及基线，报告均值和尾部而非仅均值。 |
 | **Tally F6：负载条件扫描与对齐的运行时间序列**<br>[<img src="../experimental/assets/asplos-2025-tally-F6.png" alt="左侧四个负载扫描面板；右侧按同一秒时间轴对齐请求数、P99 延迟、最佳努力任务吞吐" width="260">](../experimental/assets/asplos-2025-tally-F6.png)<br>[读法](experimental-time.md#tally-f6) · [署名](../experimental/README.md#tally-f6) | 参数扫描与随时间变化是两类横轴；同一事件对应多指标时用共享时间轴的纵向分面，明确聚合窗口和单位。 |
 | **代表性解码批次：GPU与PIM时间线重叠**<br>[<img src="../experimental/assets/isca-2026-chime-F17.png" alt="CHIME F17：GPU与CHIME PIM两行，S0/S1子批的Proj/FF、QKV Gen、ATTENTION和传输时间，横轴μs。" width="260">](../experimental/assets/isca-2026-chime-F17.png)<br>[读法](experimental-time.md#chime-f17) · [署名](../experimental/README.md#chime-f17) | 流水评价图按资源分别画横向时间条，统一时间单位，保留空闲和传输边界并注明层/批次的观察范围；若要证明普遍收益，另给完整工作负载统计与对照。 |

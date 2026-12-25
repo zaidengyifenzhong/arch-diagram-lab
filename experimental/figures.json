@@ -5796,6 +5796,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "图上：(a)按460/3680 GB/s分面，横向NTT规模包含不同合数，纵轴为ms（对数刻度）；(b)横轴明确为log₂规模，纵轴相对LegoZK的speedup，上下两图分别为NTT与MSM，不是绝对耗时；(c)以Basic归一化，§4.3说明第二次优化是在POLY优化之上增加EC优化，因此浅色不是独立EC优化的消融，平均1.4×与后续1.7×也不能当作相加的加速比；(d)每种网络规模有四种HBM带宽，柱内分解POLY/MSM时间（左轴s），橙线为面积（右轴mm²），不可按两条曲线的交点推论等值。§4.1–4.2说明28nm综合估算面积、周期级硬件模拟结合Ramulator估算运行时间，默认1GHz、460GB/s；(d)并非真实流片的规模实验。Table 2的proofs/s/mm²是另一个派生指标，不等同于橙线面积。"
+    },
+    {
+      "id": "hpca-2026-bpsf-f14",
+      "source_id": "hpca-2026-bpsf",
+      "figure": "F14",
+      "physical_page": 10,
+      "asset": "assets/hpca-2026-bpsf-F14.png",
+      "sha256": "c87153be2c09452eccd60ac5154c9ca6e3d004ba675cabbbb4a69d781267ee03",
+      "width": 1278,
+      "height": 966,
+      "crop_box_pdf_points": [
+        324,
+        162,
+        537,
+        323
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "横轴为物理错误率0.001、0.002、0.003，纵轴每校验子平均时间ms。§VI报告测试GPU为Tesla V100-SXM2、CPU为Xeon E5-2698 v4，每个错误率20,000个校验子；黑虚线BP100仅初始解码、不含后处理，是参考下界而非完整对等方案。紫色GPU_Est利用提前获得的CPU统计数据，结合CUDA-Q计时；若初始成功状态不一致，相关结果被丢弃，所以不能读成完整原生GPU部署实测。F15单独标注的0.003 CPU平均值与本图点的位置并不完全一致，不强行视为同一批样本。"
+    },
+    {
+      "id": "hpca-2026-bpsf-f15",
+      "source_id": "hpca-2026-bpsf",
+      "figure": "F15",
+      "physical_page": 11,
+      "asset": "assets/hpca-2026-bpsf-F15.png",
+      "sha256": "4c1999bc1d8a9c76959fb90f8053d265c175a3312f35895c45771e8bcf38d5f2",
+      "width": 1302,
+      "height": 960,
+      "crop_box_pdf_points": [
+        65,
+        54,
+        282,
+        214
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "错误率固定0.003。图注定义横向小提琴为概率密度、灰点为个别事件（竖向抖动仅避遮挡）、竖线为最小值、中位数与最大值；左侧标签才是均值与最大值。红圈是触发OSD后处理的事件标记。横轴以ms对数刻度，P=8平均15.73、最大711.99，串行BP-SF平均28.67、最大4002.08；这是样本极值约5.6×之比，不是P99、确定性最坏界或逐请求配对的收益。§VI说明CPU仅对失败后的候选尝试并行，非输入校验子的跨请求批处理。"
+    },
+    {
+      "id": "hpca-2026-bpsf-f16",
+      "source_id": "hpca-2026-bpsf",
+      "figure": "F16",
+      "physical_page": 11,
+      "asset": "assets/hpca-2026-bpsf-F16.png",
+      "sha256": "3153a73ef51a3829a6ae53a62f7d855fe50cd24f7d509bfa85ecc692841acac5",
+      "width": 1266,
+      "height": 606,
+      "crop_box_pdf_points": [
+        69,
+        394,
+        280,
+        495
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图中GPU BP1000-OSD10均值7.37ms、最大39.76ms；BP-SF GPU_Est均值5.47ms、最大73.74ms。均值方向与最大值方向相反；后者不能视为P99或确定性上限。§VI说明GPU_Est依赖CPU预计算并对后续候选使用CUDA-Q逐个解码，且舍弃初始状态不一致的结果。作者讨论进一步并行的可能性不是图中已测到的加速。与F15对照：F16没有同样的灰色逐事件抖动点，不能从轮廓读出实际样本数。"
     }
   ],
   "sources": {
@@ -7009,6 +7066,23 @@
       "sha256": "c8c75bb1d6f47744c9b699dbc7cb5e75b39f04197238849fb32b57b82da6397e",
       "license_evidence": "Exact version CC BY 4.0 evidenced by https://arxiv.org/abs/2606.03046v1 and existing nonexperimental license record; retrieved PDF SHA-256 matches the existing F4/F6/F7 source. F8 caption and §4.1–4.3 inspected, no separately credited component visible.",
       "modifications": "Whole F8 cropped at 432 dpi; all four panels retained, caption excluded.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "hpca-2026-bpsf": {
+      "title": "Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD",
+      "authors": [
+        "Ming Wang",
+        "Ang Li",
+        "Frank Mueller"
+      ],
+      "version": "arXiv v3, 10 February 2026, 14 pages; not asserted publisher-identical",
+      "doi": "10.48550/arXiv.2507.00254",
+      "url": "https://arxiv.org/pdf/2507.00254v3",
+      "bytes": 3414028,
+      "sha256": "838eb43088022d211919c3d53be27464f617914912b430f2c4ac8cd085444e10",
+      "license_evidence": "Exact version CC BY 4.0 evidenced by https://arxiv.org/abs/2507.00254v3 and existing nonexperimental license record; retrieved PDF SHA-256 matches F1/F4 source. F14–F16 and §VI inspected, no separately credited figure elements visible.",
+      "modifications": "Whole F14–F16 cropped at 432 dpi; legends, points, labels, axes retained.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
