@@ -51,7 +51,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 0／0 | 4／20 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-cost.md#redon-f11) |
 | [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 1／8 | 2／17 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-components.md#crest-f14) |
 | [文件、存储与缓存软件](#experimental-object-文件、存储与缓存软件) | 0／0 | 3／28 | A Logically Disaggregated Cache for Replicated Storage Systems · [F10](../docs/experimental-sensitivity.md#ldc-f10) |
-| [程序与网络分析、测试、追踪工具](#experimental-object-程序与网络分析、测试、追踪工具) | 1／10 | 0／0 | Nugget: Portable Program Snippets · [F2](../docs/experimental-cost-continued.md#nugget-f2) |
+| [程序与网络分析、测试、追踪工具](#experimental-object-程序与网络分析、测试、追踪工具) | 2／13 | 0／0 | Nugget: Portable Program Snippets · [F2](../docs/experimental-cost-continued.md#nugget-f2) |
 | [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／4 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-components.md#fused3s-f7) |
 | [EDA工具与电路设计表示](#experimental-object-eda工具与电路设计表示) | 0／0 | 4／15 | HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization · [F5](../docs/experimental-cost.md#hypas-f5) |
 | [CPU/GPU处理器与执行构件](#experimental-object-cpu-gpu处理器与执行构件) | 1／2 | 0／0 | Analyzing Modern NVIDIA GPU cores · [F4](../docs/experimental-time.md#modern-gpu-f4) |
@@ -362,6 +362,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
 | **Nugget: Portable Program Snippets**<br>唯一 ID：`hpca-2026-nugget`<br>arXiv:2509.02873v2, 31 January 2026, 15-page preprint; not asserted identical to publisher edition | [F2](../docs/experimental-cost-continued.md#nugget-f2) · [F3](../docs/experimental-cost-continued.md#nugget-f3) · [F4](../docs/experimental-sensitivity-continued.md#nugget-f4) · [F5](../docs/experimental-validation.md#nugget-f5) · [F6](../docs/experimental-validation.md#nugget-f6) · [F7](../docs/experimental-validation.md#nugget-f7) · [F8](../docs/experimental-validation.md#nugget-f8) · [F9](../docs/experimental-validation.md#nugget-f9) · [F10](../docs/experimental-validation.md#nugget-f10) · [F11](../docs/experimental-validation.md#nugget-f11) | 未收录同版机制原图 |
+| **ucTrace: A Multi-Layer Profiling Tool for UCX-driven Communication**<br>唯一 ID：`ipdps2026-uctrace`<br>arXiv:2602.19084v1, 22 February 2026, 13-page preprint PDF; exact SHA matches existing F1/F2 gallery source | [F5](../docs/experimental-components-continued.md#uctrace-f5) · [F6](../docs/experimental-components-continued.md#uctrace-f6) · [F7](../docs/experimental-validation.md#uctrace-f7) | [F1](../gallery/papers/ipdps2026-uctrace.md#f1) · [F2](../gallery/papers/ipdps2026-uctrace.md#f2) |
 
 <a id="object-矩阵与张量计算内核"></a>
 

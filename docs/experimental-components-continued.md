@@ -58,3 +58,41 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 同时看总量和参与者分配时用横向绝对量堆叠条，标注每段数值、总量刻度和参与者数；不以100%归一化丢失总吞吐。 对读 [F2/F3硬件收发流水线与配套模块](design-organization.md#balboa-rx-tx-state)。
 
 </details>
+
+<a id="uctrace-f5"></a>
+## 原图卡：通信矩阵和逻辑通信图如何并置以诊断集体通信组织？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ucTrace F5：两种MPI库、三种Allreduce算法的通信矩阵与进程视图，Ring附设备视图。](../experimental/assets/ipdps2026-uctrace-F5.png)](../experimental/assets/ipdps2026-uctrace-F5.png)
+
+**F5，物理 p7，arXiv:2602.19084v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#uctrace-f5) · [原文](https://arxiv.org/pdf/2602.19084v1#page=7)。
+
+**先看图：** 连线更密的OpenMPI图能证明它的物理网络连线更多或运行更快吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-B：MareNostrum 5，8节点每节点4核，配置Recursive Doubling、Reduce Scatter Allgather、Ring三算法；MPICH 4.3.0从源码构建，Open MPI 4.1.5为预构建，作者特意说明不旨在对比库的性能。§III视觉编码：矩阵热图表示进程对之间的数据传输，进程图用节点归属颜色、线条粗细表示通信量；设备视图将GPU/NIC/host分开，箭头是逻辑通信而非物理拓扑。Ring中MPICH通常用一个进程承担节点间通信，Open MPI由多进程分布；设备视图揭示该实验中的NIC发送与接收差异。无数字刻度的色条不宜定量估读，也不能凭边数判定性能。
+
+**数据 → 画法：** 一组通信数据同时呈现矩阵、关系图和必要局部设备视图；各视图保留对象对应、编码与算法/构建条件，用量化指标另证性能。 对读 [F1分层通信架构](design-execution.md#uctrace-layer-paths)及[F2事件记录和归因](design-execution.md#uctrace-recording-flow)。
+
+</details>
+
+<a id="uctrace-f6"></a>
+## 原图卡：怎样用整体实证通信图与四种局部编号模式解释通信瓶颈？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ucTrace F6：Hook_1498与nd24k点对点通信图，四个编号放大示例与传输原语。](../experimental/assets/ipdps2026-uctrace-F6.png)](../experimental/assets/ipdps2026-uctrace-F6.png)
+
+**F6，物理 p8，arXiv:2602.19084v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#uctrace-f6) · [原文](https://arxiv.org/pdf/2602.19084v1#page=8)。
+
+**先看图：** Hook_1498边更粗、nd24k边更密，这是否意味着后者搬运的总字节更多？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-C、表I/II：两种稀疏矩阵用METIS分区、CG中的SpMV触发MPI_Isend/Irecv；图仅过滤P2P。Hook_1498非零元约5937万，nd24k约2872万但更稠密；前者大消息较多，后者覆盖更多对象且更频繁。四个局部例分别是cuda_ipc零拷贝get、rc_mlx5零拷贝get、经gdr_copy与sysv的缓冲复制、经rc_mlx5与gdr_copy的active message。边粗表示通信量，编号1–4是被选中的局部模式，不是单次请求四步或四个硬件层次。表II以传输字节占比和传输次数占比分列，不能混用；例如Hook的cuda_ipc约55.3%字节但仅10.9%次数。
+
+**数据 → 画法：** 对密集实证关系图使用编号、圈选和局部放大，图例注明边权与采样过滤；另外列汇总表区分事件次数与数据量，不把模式编号接成执行路径。 对读 [F1分层通信架构](design-execution.md#uctrace-layer-paths)及[F2事件记录和归因](design-execution.md#uctrace-recording-flow)。
+
+</details>

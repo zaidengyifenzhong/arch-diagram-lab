@@ -2,16 +2,16 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **223 张实验原图（46 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **226 张实验原图（47 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/osdi2026-bodega-F13.png" alt="Bodega F13：读取与写入，以请求完成秒数为横轴，标明节点失效、心跳超时、常规变更。" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/micro-2025-modern-gpu-F5.png" alt="Modern GPU F5：RTX A6000的143个benchmark分别按绝对百分比误差升序排列。" width="240">](experimental-browse.md#browse-validation) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/ipdps2026-uctrace-F7.png" alt="ucTrace F7：同一CG任务有无NUMA绑定的两个节点、三种transport通信图。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/osdi2026-bodega-F15.png" alt="Bodega F15：局部读启用键比例0–100%，读写平均毫秒及阴影。" width="240">](experimental-browse.md#browse-sensitivity) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/osdi2026-balboa-F6.png" alt="BALBOA F6：在1、2、4、8个QP下，每个QP的吞吐段及累计绝对MB/s。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/ipdps2026-uctrace-F6.png" alt="ucTrace F6：Hook_1498与nd24k点对点通信图，四个编号放大示例与传输原语。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/osdi2026-bodega-F16.png" alt="Bodega F16：Uniform和Zipfian两组YCSB，归一化吞吐和绝对读写延迟，图例标一致性差异。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
@@ -20,13 +20,13 @@
 - [缩略图：分解、成本](experimental-browse-analysis.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [时间序列](experimental-time.md)：20 张完整原图。
-- [预测、验证与工作量](experimental-validation.md)：33 张完整原图。
+- [预测、验证与工作量](experimental-validation.md)：34 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：15 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：4 张完整原图。
-- [分解、消融与内部指标（续）](experimental-components-continued.md)：3 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：5 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -308,6 +308,9 @@
 
 <a id="modern-gpu-f5"></a>
 [modern-gpu-f5](experimental-validation.md#modern-gpu-f5)
+
+<a id="uctrace-f7"></a>
+[uctrace-f7](experimental-validation.md#uctrace-f7)
 
 <a id="pipm-f15"></a>
 [pipm-f15](experimental-sensitivity.md#pipm-f15)
@@ -1052,6 +1055,12 @@
 
 <a id="balboa-f6"></a>
 [balboa-f6](experimental-components-continued.md#balboa-f6)
+
+<a id="uctrace-f5"></a>
+[uctrace-f5](experimental-components-continued.md#uctrace-f5)
+
+<a id="uctrace-f6"></a>
+[uctrace-f6](experimental-components-continued.md#uctrace-f6)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

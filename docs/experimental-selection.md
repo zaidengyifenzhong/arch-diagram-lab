@@ -218,6 +218,9 @@
 | 增加响应者时，如何用分组柱显示读写代价的反向变化？ | 离散且有累积语义的配置用分组柱，明确集合增量、平均/标准差及受控负载；不要把累积集合写成独立类别。 | [Bodega F14](experimental-sensitivity-continued.md#bodega-f14) |
 | 固定响应者集合后，键覆盖率参数怎样解释读写权衡？ | 连续或有序比例参数用带标准差阴影的双曲线，明确分子分母与固定配置；与另一个扫描分开，保留局部反例。 | [Bodega F15](experimental-sensitivity-continued.md#bodega-f15) |
 | 多系统宏基准为什么必须在性能图里标注一致性语义？ | 多指标多负载用分面并固定方案编码，图例标语义差异；归一化参照、绝对单位、缺失值与截断注释都保留。性能不能代替正确性证明。 | [Bodega F16](experimental-cost-continued.md#bodega-f16) |
+| 通信矩阵和逻辑通信图如何并置以诊断集体通信组织？ | 一组通信数据同时呈现矩阵、关系图和必要局部设备视图；各视图保留对象对应、编码与算法/构建条件，用量化指标另证性能。 | [ucTrace F5](experimental-components-continued.md#uctrace-f5) |
+| 怎样用整体实证通信图与四种局部编号模式解释通信瓶颈？ | 对密集实证关系图使用编号、圈选和局部放大，图例注明边权与采样过滤；另外列汇总表区分事件次数与数据量，不把模式编号接成执行路径。 | [ucTrace F6](experimental-components-continued.md#uctrace-f6) |
+| NUMA对照图怎样显示实际通信端点变化，而非凭拓扑推断收益？ | 同一任务的优化诊断用相同布局、统一对象编号及必要的过滤条件，标注具体改变的端点/路径；再另给性能测量及适用条件，避免把示意拓扑当成真实通信记录。 | [ucTrace F7](experimental-validation.md#uctrace-f7) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

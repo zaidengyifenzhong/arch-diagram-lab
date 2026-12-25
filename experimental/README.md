@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 46 篇、223 张实验原图：其中固定样本论文 5 篇／25 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 47 篇、226 张实验原图：其中固定样本论文 6 篇／28 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -2911,3 +2911,42 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F16图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F16以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="uctrace-f5"></a>
+## ucTrace F5：通信矩阵和逻辑通信图如何并置以诊断集体通信组织？
+
+[原文物理 p7](https://arxiv.org/pdf/2602.19084v1#page=7) · [读图与统计边界](../docs/experimental-components-continued.md#uctrace-f5)
+
+![ucTrace F5：两种MPI库、三种Allreduce算法的通信矩阵与进程视图，Ring附设备视图。](assets/ipdps2026-uctrace-F5.png)
+
+署名：Emir Gencer、Mohammad Kefah Taha Issa、Ilyas Turimbetov、James D. Trotter、Didem Unat。*ucTrace: A Multi-Layer Profiling Tool for UCX-driven Communication*。[arXiv DOI 10.48550/arXiv.2602.19084](https://doi.org/10.48550/arXiv.2602.19084)。固定样本论文独立实验轨；13页 [arXiv:2602.19084v1](https://arxiv.org/abs/2602.19084v1) PDF，不混用正式会议版图号及许可。源文件 24,568,216 字节，SHA-256 `e8b5bd780665a9452a2879a1f801d59a135a326b0d07f165a505924f260fdee0`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F5图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F5以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="uctrace-f6"></a>
+## ucTrace F6：怎样用整体实证通信图与四种局部编号模式解释通信瓶颈？
+
+[原文物理 p8](https://arxiv.org/pdf/2602.19084v1#page=8) · [读图与统计边界](../docs/experimental-components-continued.md#uctrace-f6)
+
+![ucTrace F6：Hook_1498与nd24k点对点通信图，四个编号放大示例与传输原语。](assets/ipdps2026-uctrace-F6.png)
+
+署名：Emir Gencer、Mohammad Kefah Taha Issa、Ilyas Turimbetov、James D. Trotter、Didem Unat。*ucTrace: A Multi-Layer Profiling Tool for UCX-driven Communication*。[arXiv DOI 10.48550/arXiv.2602.19084](https://doi.org/10.48550/arXiv.2602.19084)。固定样本论文独立实验轨；13页 [arXiv:2602.19084v1](https://arxiv.org/abs/2602.19084v1) PDF，不混用正式会议版图号及许可。源文件 24,568,216 字节，SHA-256 `e8b5bd780665a9452a2879a1f801d59a135a326b0d07f165a505924f260fdee0`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F6图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F6以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="uctrace-f7"></a>
+## ucTrace F7：NUMA对照图怎样显示实际通信端点变化，而非凭拓扑推断收益？
+
+[原文物理 p9](https://arxiv.org/pdf/2602.19084v1#page=9) · [读图与统计边界](../docs/experimental-validation.md#uctrace-f7)
+
+![ucTrace F7：同一CG任务有无NUMA绑定的两个节点、三种transport通信图。](assets/ipdps2026-uctrace-F7.png)
+
+署名：Emir Gencer、Mohammad Kefah Taha Issa、Ilyas Turimbetov、James D. Trotter、Didem Unat。*ucTrace: A Multi-Layer Profiling Tool for UCX-driven Communication*。[arXiv DOI 10.48550/arXiv.2602.19084](https://doi.org/10.48550/arXiv.2602.19084)。固定样本论文独立实验轨；13页 [arXiv:2602.19084v1](https://arxiv.org/abs/2602.19084v1) PDF，不混用正式会议版图号及许可。源文件 24,568,216 字节，SHA-256 `e8b5bd780665a9452a2879a1f801d59a135a326b0d07f165a505924f260fdee0`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F7图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F7以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

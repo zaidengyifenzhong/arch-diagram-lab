@@ -824,7 +824,7 @@ Ci 取任务时先查自己的 Master，空了才查自己的 Auxiliary，取到
 研究对象：程序与网络分析、测试、追踪工具 / ucTrace UCX通信剖析工具
 
 [原文来源](https://arxiv.org/pdf/2602.19084v1)
-图像来自13页arXiv v1作者稿；元数据备注写11页，但PDF含参考文献共13页。以PDF和citation_author中的5位作者署名，不使用网页简介错误的作者人数。 本图库当前收录2张非实验图：F1、F2。
+图像来自13页arXiv v1作者稿；元数据备注写11页，但PDF含参考文献共13页。以PDF和citation_author中的5位作者署名，不使用网页简介错误的作者人数。 本图库当前收录2张非实验图：F1、F2。 独立实验轨另收录同一精确PDF的[F5通信矩阵与进程图](../docs/experimental-components-continued.md#uctrace-f5)、[F6矩阵通信模式](../docs/experimental-components-continued.md#uctrace-f6)及[F7 NUMA配置对照](../docs/experimental-validation.md#uctrace-f7)，这些是ucTrace采样对应的实证通信图，并非硬件拓扑或额外非实验图。
 
 [查看2个已收录图示条目](../gallery/papers/ipdps2026-uctrace.md)
 

@@ -4238,6 +4238,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.4：WAN、10k keys，Uniform所有站点为全键响应者，Zipfian-0.99各地偏好不同、每站仅其热门20%键作为响应者，两种负载和roster同时调整，不能当成单变量消融。五个YCSB workload A/B/C/D/F写比例约50/5/0/5/25%；吞吐以各组PQR (+ Ldr Ls)为归一化基线，读写绝对延迟为ms，超轴值保留标注；C没有写，底排空白不是0ms写。图注明确stale etcd和两种ZK模式非线性一致，不能把其高性能等同于同语义对比；作者解释C中约0.3ms非线性一致读与Bodega约1.2ms也受1ms请求批次影响。§6.4未单独界定所有顶端短线的统计口径，保留原图不猜。"
+    },
+    {
+      "id": "ipdps2026-uctrace-f5",
+      "source_id": "ipdps2026-uctrace",
+      "figure": "F5",
+      "physical_page": 7,
+      "asset": "assets/ipdps2026-uctrace-F5.png",
+      "sha256": "b2549b991f2c1ecc1e3e2bcd546db96b1775d739501cf59abb015571249f209d",
+      "width": 3096,
+      "height": 924,
+      "crop_box_pdf_points": [
+        48,
+        191,
+        564,
+        345
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-B：MareNostrum 5，8节点每节点4核，配置Recursive Doubling、Reduce Scatter Allgather、Ring三算法；MPICH 4.3.0从源码构建，Open MPI 4.1.5为预构建，作者特意说明不旨在对比库的性能。§III视觉编码：矩阵热图表示进程对之间的数据传输，进程图用节点归属颜色、线条粗细表示通信量；设备视图将GPU/NIC/host分开，箭头是逻辑通信而非物理拓扑。Ring中MPICH通常用一个进程承担节点间通信，Open MPI由多进程分布；设备视图揭示该实验中的NIC发送与接收差异。无数字刻度的色条不宜定量估读，也不能凭边数判定性能。"
+    },
+    {
+      "id": "ipdps2026-uctrace-f6",
+      "source_id": "ipdps2026-uctrace",
+      "figure": "F6",
+      "physical_page": 8,
+      "asset": "assets/ipdps2026-uctrace-F6.png",
+      "sha256": "79f7ff627265e13a39893715aca82c2a42d2159309c79f8021ade0d6e5c2776b",
+      "width": 1554,
+      "height": 1902,
+      "crop_box_pdf_points": [
+        48,
+        108,
+        307,
+        425
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-C、表I/II：两种稀疏矩阵用METIS分区、CG中的SpMV触发MPI_Isend/Irecv；图仅过滤P2P。Hook_1498非零元约5937万，nd24k约2872万但更稠密；前者大消息较多，后者覆盖更多对象且更频繁。四个局部例分别是cuda_ipc零拷贝get、rc_mlx5零拷贝get、经gdr_copy与sysv的缓冲复制、经rc_mlx5与gdr_copy的active message。边粗表示通信量，编号1–4是被选中的局部模式，不是单次请求四步或四个硬件层次。表II以传输字节占比和传输次数占比分列，不能混用；例如Hook的cuda_ipc约55.3%字节但仅10.9%次数。"
+    },
+    {
+      "id": "ipdps2026-uctrace-f7",
+      "source_id": "ipdps2026-uctrace",
+      "figure": "F7",
+      "physical_page": 9,
+      "asset": "assets/ipdps2026-uctrace-F7.png",
+      "sha256": "1dcdeb2b041e391a159b87a74f2246ca82f2932a9d6462a16aa0ad2fd0c6d2e8",
+      "width": 1542,
+      "height": 870,
+      "crop_box_pdf_points": [
+        311,
+        49,
+        568,
+        194
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-E：nd24k矩阵，选node0和1，并只显示rc_mlx5、gdr_copy及cuda_copy。未对齐时GPU0跨节点向host进程6/7发送，数据再移至GPU；对齐后图示直接通向node1 GPU2/GPU3，部分cuda_copy消失。图中的逻辑边、注释和节点位置是记录及过滤结果，不是新增/移除物理PCIe连线；过滤外交通不能断言不存在。正文报告未对齐的Allreduce每节点只用1个NIC而对齐用4个，执行约慢5倍；这不是仅从F7边宽读出的速度比，也不能泛化到所有GPU任务。"
     }
   ],
   "sources": {
@@ -5173,6 +5230,25 @@
       "sha256": "d3ef4f49dc6c4160b895cae0b933df67a35e63429a2c2822a5e5887b80f3a9e0",
       "license_evidence": "Exact https://arxiv.org/abs/2503.20481v1 explicitly links CC BY 4.0; F4/F5, captions and §§5.1.2, 7.1–7.2 inspected; no separate third-party attribution or restriction identified for these plots.",
       "modifications": "Whole F4 and F5 individually cropped at 432 dpi; cycle grid, color legend, line labels, axis titles and ticks retained, captions excluded, no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ipdps2026-uctrace": {
+      "title": "ucTrace: A Multi-Layer Profiling Tool for UCX-driven Communication",
+      "authors": [
+        "Emir Gencer",
+        "Mohammad Kefah Taha Issa",
+        "Ilyas Turimbetov",
+        "James D. Trotter",
+        "Didem Unat"
+      ],
+      "version": "arXiv:2602.19084v1, 22 February 2026, 13-page preprint PDF; exact SHA matches existing F1/F2 gallery source",
+      "doi": "10.48550/arXiv.2602.19084",
+      "url": "https://arxiv.org/pdf/2602.19084v1",
+      "bytes": 24568216,
+      "sha256": "e8b5bd780665a9452a2879a1f801d59a135a326b0d07f165a505924f260fdee0",
+      "license_evidence": "Exact https://arxiv.org/abs/2602.19084v1 links CC BY 4.0; F5–F7 are author-generated ucTrace communication data visualizations; figures, captions and §§III, IV-B–E inspected; no separate third-party attribution or restriction identified.",
+      "modifications": "Whole F5–F7 individually cropped at 432 dpi; multi-view diagrams, labels, insets, color coding, arrows retained, captions excluded, no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **223 张实验原图（46 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **226 张实验原图（47 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -55,6 +55,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **NUMA对照图怎样显示实际通信端点变化，而非凭拓扑推断收益？**<br>[<img src="../experimental/assets/ipdps2026-uctrace-F7.png" alt="ucTrace F7：同一CG任务有无NUMA绑定的两个节点、三种transport通信图。" width="260">](../experimental/assets/ipdps2026-uctrace-F7.png)<br>[读法](experimental-validation.md#uctrace-f7) · [署名](../experimental/README.md#uctrace-f7) | 同一任务的优化诊断用相同布局、统一对象编号及必要的过滤条件，标注具体改变的端点/路径；再另给性能测量及适用条件，避免把示意拓扑当成真实通信记录。 |
 | **独立排序的绝对误差曲线如何比较模型，而不伪造逐工作负载配对？**<br>[<img src="../experimental/assets/micro-2025-modern-gpu-F5.png" alt="Modern GPU F5：RTX A6000的143个benchmark分别按绝对百分比误差升序排列。" width="260">](../experimental/assets/micro-2025-modern-gpu-F5.png)<br>[读法](experimental-validation.md#modern-gpu-f5) · [署名](../experimental/README.md#modern-gpu-f5) | 比较误差分布可分别排序后画rank-error线或CDF，标明排序口径；若问题是哪个benchmark改善，需按相同ID配对，不用独立排序的同一rank替代配对。 |
 | **模拟器与实机计数器对齐时，图例和正文冲突怎么办？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F11.png" alt="Nugget F11：六个程序片段中默认gem5、修改后的gem5与实机的内存指令计数对比。" width="260">](../experimental/assets/hpca-2026-nugget-F11.png)<br>[读法](experimental-validation.md#nugget-f11) · [署名](../experimental/README.md#nugget-f11) | 同一片段配对三种计数方式用统一单位的分组柱，保留科学计数法及原始样本ID；核对计数器语义、配置与图例，若正文颜色不符明确记录。用内部计数定位误差不能代替运行时或全面模拟验证。 |
 | **图注说微架构固定，目标配置真的完全相同吗？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F8.png" alt="Nugget F8：Config 3与4五个NPB负载的完整运行speedup基准、K-means及Random预测分组柱。" width="260">](../experimental/assets/hpca-2026-nugget-F8.png)<br>[读法](experimental-validation.md#nugget-f8) · [署名](../experimental/README.md#nugget-f8) | 比较目标硬件先固定配置ID，在图旁列明实际不变量及变化项；同一对象的完整执行结果与预测并排，明确百分比误差和speedup各自的定义。 |

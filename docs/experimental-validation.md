@@ -626,3 +626,22 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 **数据 → 画法：** 比较误差分布可分别排序后画rank-error线或CDF，标明排序口径；若问题是哪个benchmark改善，需按相同ID配对，不用独立排序的同一rank替代配对。 对读 [F2/F3依赖计数器与目标GPU硬件模型](design-organization.md#modern-gpu-shared-local)。
 
 </details>
+
+<a id="uctrace-f7"></a>
+## 原图卡：NUMA对照图怎样显示实际通信端点变化，而非凭拓扑推断收益？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ucTrace F7：同一CG任务有无NUMA绑定的两个节点、三种transport通信图。](../experimental/assets/ipdps2026-uctrace-F7.png)](../experimental/assets/ipdps2026-uctrace-F7.png)
+
+**F7，物理 p9，arXiv:2602.19084v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#uctrace-f7) · [原文](https://arxiv.org/pdf/2602.19084v1#page=9)。
+
+**先看图：** 左右节点布局相同，是否意味着CPU/GPU之间的实际数据路径也相同？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-E：nd24k矩阵，选node0和1，并只显示rc_mlx5、gdr_copy及cuda_copy。未对齐时GPU0跨节点向host进程6/7发送，数据再移至GPU；对齐后图示直接通向node1 GPU2/GPU3，部分cuda_copy消失。图中的逻辑边、注释和节点位置是记录及过滤结果，不是新增/移除物理PCIe连线；过滤外交通不能断言不存在。正文报告未对齐的Allreduce每节点只用1个NIC而对齐用4个，执行约慢5倍；这不是仅从F7边宽读出的速度比，也不能泛化到所有GPU任务。
+
+**数据 → 画法：** 同一任务的优化诊断用相同布局、统一对象编号及必要的过滤条件，标注具体改变的端点/路径；再另给性能测量及适用条件，避免把示意拓扑当成真实通信记录。 对读 [F1分层通信架构](design-execution.md#uctrace-layer-paths)及[F2事件记录和归因](design-execution.md#uctrace-recording-flow)。
+
+</details>
