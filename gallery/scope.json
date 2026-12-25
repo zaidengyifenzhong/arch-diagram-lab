@@ -358,7 +358,10 @@
     "asplos-2026-rteaal-F22-e84816128560e569",
     "asplos-2026-rteaal-F23-3d7fb7b8cb4299c1",
     "arxiv-2026-openrdma-F7-9cfba5eeb8511240",
-    "arxiv-2023-ramulator2-F1-810cead58c27544e"
+    "arxiv-2023-ramulator2-F1-810cead58c27544e",
+    "arxiv-2020-gem5-20-F3-1b3cf7edee9d402d",
+    "arxiv-2020-gem5-20-F4-e27ec366a96776fe",
+    "arxiv-2020-gem5-20-F5-bbaa6dd69c669421"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -397,9 +400,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 86,
-    "entries": 358,
-    "original_figure_entries": 355,
+    "papers": 87,
+    "entries": 361,
+    "original_figure_entries": 358,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -810,6 +813,15 @@
       "fixed_100_sample": false,
       "figure_numbers": [
         1
+      ]
+    },
+    {
+      "paper_id": "arxiv-2020-gem5-20",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        3,
+        4,
+        5
       ]
     }
   ]

@@ -1027,3 +1027,60 @@ F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一
 </details>
 
 [返回仿真工具缩略图](design-browse-runtime.md#browse-simulation-cards)。
+
+<a id="gem5-20-model-boundary"></a>
+## 105. gem5 20.0+：先问被模拟的系统，再问模型怎样拼接
+
+这是2020年成熟模拟器的历史补充，不作当前功能清单。先看[原文F2（物理p5）](https://arxiv.org/pdf/2007.03152v1#page=5)：左边目标双核两级cache结构，中间脚本，右边示例输出；三者不是同一种图。F2含示例数字，只打开放在原文的位置。以下三幅原图分别回答模拟范围、工具内部模型与联合模拟配置。
+
+### F3：原生执行、全系统模拟与系统调用模拟的边界对比
+
+[![gem5 20.0+ F3：三组软件硬件层级，右侧两组标出被模拟系统范围。](../gallery/assets/arxiv-2020-gem5-20-F3-1b3cf7edee9d402d.png)](../gallery/papers/arxiv-2020-gem5-20.md#f3)
+
+*2020年历史补充 · arXiv:2007.03152v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2020-gem5-20.md#f3) · [原文](https://arxiv.org/pdf/2007.03152v1#page=5)*
+
+**先看图：** 三幅图外层框相似，为什么只在中、右图给出被模拟系统括号？哪一层从中图到右图消失？
+
+<details><summary>核对答案与画法</summary>
+
+§1.3：左图是普通App/OS/硬件层；中图FS包含Guest OS与模拟硬件，外部Host OS和实物硬件不属于被模拟系统；右图SE由模拟器提供系统调用模拟。正文提醒 SE 忽略许多系统级效应的时间，例如系统调用、TLB miss、设备访问；不能把两个模式等价为同样完整的时间模型。
+
+**选图建议：** 配对保持相同层序，明确host、guest与系统边界；说明未建模的效应，不把框的上下位置当作计时。
+
+</details>
+
+### F4：模块化模拟器部件类型及共同端口接口
+
+[![gem5 20.0+ F4：多组堆叠的可选模型，中间Port Interface与组件之间的连线。](../gallery/assets/arxiv-2020-gem5-20-F4-e27ec366a96776fe.png)](../gallery/papers/arxiv-2020-gem5-20.md#f4)
+
+*2020年历史补充 · arXiv:2007.03152v1，物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2020-gem5-20.md#f4) · [原文](https://arxiv.org/pdf/2007.03152v1#page=6)*
+
+**先看图：** 每组叠框代表四个CPU或四种可选择的CPU模型？中心箭头能否推出目标内存拓扑？
+
+<details><summary>核对答案与画法</summary>
+
+§1.3.1 与图注：堆叠框表示可选ISA、CPU模型、cache系统、内存与外部模型等种类，不表示同时实例化全部模型。中部Port Interface是供模型互连的API，而非目标芯片中央总线；①–⑨是正文定位的模块类别，不是九个流水阶段。此图仅代表2020年版本描述，不代表当前可用模型列表。
+
+**选图建议：** 工具总览用叠框或分组选项矩阵表达可替换模型，接口名称保留；目标硬件另画实例化拓扑。
+
+</details>
+
+### F5：联合仿真的域边界与三种接口方向
+
+[![gem5 20.0+ F5：gem5/SystemC分界，三幅示例比较请求方向及对应接口类型。](../gallery/assets/arxiv-2020-gem5-20-F5-bbaa6dd69c669421.png)](../gallery/papers/arxiv-2020-gem5-20.md#f5)
+
+*2020年历史补充 · arXiv:2007.03152v1，物理 p15 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2020-gem5-20.md#f5) · [原文](https://arxiv.org/pdf/2007.03152v1#page=15)*
+
+**先看图：** 为什么(a)中的CPU在上而(b)中的CPU在下？虚线是物理机箱或网络层吗？
+
+<details><summary>核对答案与画法</summary>
+
+§2.18.1 和图注：三幅图分别给出gem5到SystemC、SystemC到gem5以及双向结合的可能连接，虚线是两个模拟域的边界。跨域由桥接模块转译接口协议，方向与请求角色有关。面板是三种配置选择，不是时间上的三步操作。原文讨论的额外开销需要单独实验，不能从画出的连接数或层数推算。
+
+**选图建议：** 联合仿真图用固定域标记加接口角色和可选配对说明跨域连接，模型图不代替目标物理拓扑或同步测量。
+
+</details>
+
+对读 [Ramulator 2.0 F1](../gallery/papers/arxiv-2023-ramulator2.md#f1)：接口与实现之间的区分可以推广为设计读图问题，但不能据此断言两个工具的模型对象、行为或模拟准确性等价。
+
+[返回仿真工具缩略图](design-browse-runtime.md#browse-simulation-cards)。

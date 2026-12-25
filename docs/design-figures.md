@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **104 个案例、257 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **105 个案例、260 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -15,12 +15,12 @@
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2504.17584v2-chime-F1-e29cebeefd5a92a9.png" alt="CHIME F1：预填充与解码请求、Decoder层、FC和Attention内部算子展开。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2511.15503v5-dcc-F6-0e38d70a4ce10855.png" alt="DCC F6：Python QKV kernel、QKV_Layer、预加载和GPT-3模型调用的行号示例。" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/asplos-2026-rteaal-F22-e84816128560e569.png" alt="RTeAAL F22：左边A／B数组，右边A／B纤维树保留坐标与载荷。" width="240">](design-browse-runtime.md#browse-state-cards) |
-| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2023-ramulator2-F1-810cead58c27544e.png" alt="Ramulator 2.0 F1：白框具体实现、灰框抽象接口，彩色箭头区分请求、命令及其他软件调用。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
+| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2020-gem5-20-F3-1b3cf7edee9d402d.png" alt="gem5 20.0+ F3：三组软件硬件层级，右侧两组标出被模拟系统范围。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
 - [系统边界、协议与资源表示](design-systems.md)：65 张完整原图卡。
-- [硬件组织、接口与工作划分](design-organization.md)：62 张完整原图卡。
+- [硬件组织、接口与工作划分](design-organization.md)：65 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
 
@@ -448,6 +448,9 @@
 
 <a id="ramulator2-interface-implementation"></a>
 [ramulator2-interface-implementation](design-organization.md#ramulator2-interface-implementation)
+
+<a id="gem5-20-model-boundary"></a>
+[gem5-20-model-boundary](design-organization.md#gem5-20-model-boundary)
 
 <a id="fault-channels"></a>
 [fault-channels](design-execution.md#fault-channels)
