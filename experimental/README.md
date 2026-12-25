@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 36 篇、170 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 36 篇、172 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -2190,3 +2190,31 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10 图内、图注与对应正文未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F10 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="sdr-rdma-f11"></a>
+## SDR-RDMA F11：编码性能与恢复能力怎样放在同一组图里？
+
+[原文物理 p9](https://arxiv.org/pdf/2505.05366v2#page=9) · [读图与统计边界](../docs/experimental-components.md#sdr-rdma-f11)
+
+![SDR-RDMA F11：XOR/MDS 回退概率折线，以及 CPU 线程数与平均编码吞吐柱形图。](assets/arxiv-2025-sdr-rdma-F11.png)
+
+署名：Mikhail Khalilov、Siyuan Shen、Marcin Chrapek、Tiancheng Chen、Kenji Nakano、Peter-Jan Gootzen、Salvatore Di Girolamo、Rami Nudelman、Gil Bloch、Sreevatsa Anantharamu、Mahmoud Elhaddad、Jithin Jose、Abdul Kabbani、Scott Moe、Konstantin Taranov、Zhuolong Yu、Jie Zhang、Nicola Mazzoletti、Torsten Hoefler。*SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication*。[arXiv DOI 10.48550/arXiv.2505.05366](https://doi.org/10.48550/arXiv.2505.05366)。样本外补充；13 页 [arXiv:2505.05366v2](https://arxiv.org/abs/2505.05366v2)，2025-05-10 预印本。源文件 2,406,363 字节，SHA-256 `d90819aa90680ffa6df5a8cd41bdfc8d6b6a0cbe2fc71f99cdcc6dfa4a739b79`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11 图内、图注与对应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F11 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="sdr-rdma-f12"></a>
+## SDR-RDMA F12：相对无损基准归一化后，怎样读链路距离与带宽扫描？
+
+[原文物理 p9](https://arxiv.org/pdf/2505.05366v2#page=9) · [读图与统计边界](../docs/experimental-cost.md#sdr-rdma-f12)
+
+![SDR-RDMA F12：128 MiB Write 的归一化完成时间，左扫跨数据中心距离，右扫带宽。](assets/arxiv-2025-sdr-rdma-F12.png)
+
+署名：Mikhail Khalilov、Siyuan Shen、Marcin Chrapek、Tiancheng Chen、Kenji Nakano、Peter-Jan Gootzen、Salvatore Di Girolamo、Rami Nudelman、Gil Bloch、Sreevatsa Anantharamu、Mahmoud Elhaddad、Jithin Jose、Abdul Kabbani、Scott Moe、Konstantin Taranov、Zhuolong Yu、Jie Zhang、Nicola Mazzoletti、Torsten Hoefler。*SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication*。[arXiv DOI 10.48550/arXiv.2505.05366](https://doi.org/10.48550/arXiv.2505.05366)。样本外补充；13 页 [arXiv:2505.05366v2](https://arxiv.org/abs/2505.05366v2)，2025-05-10 预印本。源文件 2,406,363 字节，SHA-256 `d90819aa90680ffa6df5a8cd41bdfc8d6b6a0cbe2fc71f99cdcc6dfa4a739b79`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F12 图内、图注与对应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F12 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

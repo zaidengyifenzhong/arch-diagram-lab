@@ -781,3 +781,23 @@ F10(a) 固定 Pdrop=10⁻⁵ 改变 Write bytes，纵轴平均完成 ms；(b,c,d
 **独立复现证据：** 对读 [F9 的 SC ’25 审查报告与模型／真机边界](experimental-cost.md#sdr-rdma-f9)，审查者 F19 对应论文 F10；不代表其他硬件制品均已验证。
 
 </details>
+
+
+<a id="sdr-rdma-f11"></a>
+## 原图卡：编码性能与恢复能力怎样放在同一组图里？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SDR-RDMA F11：XOR/MDS 回退概率折线，以及 CPU 线程数与平均编码吞吐柱形图。](../experimental/assets/arxiv-2025-sdr-rdma-F11.png)](../experimental/assets/arxiv-2025-sdr-rdma-F11.png)
+
+**F11，物理 p9，arXiv:2505.05366v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#sdr-rdma-f11) · [原文](https://arxiv.org/pdf/2505.05366v2#page=9)。
+
+**先看图：** 同为32+8的编码能否拥有相同恢复率？右图522 Gbit/s 是否代表网络吞吐？
+
+<details><summary>读法与证据边界</summary>
+
+左图依据 §4.2.3 和 §5.1.1 比较 XOR 与 MDS(32,8) 的消息回退 SR 概率；两个编码虽有相同 k,m，XOR 要求每个模组至多丢一块，MDS 可以恢复任意至多8块丢失。右图是4 GHz Xeon Platinum 8580 的编码吞吐（128 MiB buffer、64 KiB chunk）；线程数 4 时 XOR 522、MDS 209 Gbit/s，8 个线程 MDS 386 Gbit/s。作者正文用4/8 CPU cores 概述隐藏400 Gbit/s链路之编码开销；图横轴标线程，386略低于400，故不将其写作严格的已达线速结论。左图概率不是从右边柱测得的；右图只测编码、不是整个网络或解码时间。二者都是选择可靠性方案时的不同证据。
+
+**数据 → 画法：** 不同维度的取舍应分面：左面概率、右面实测计算吞吐，分别注明概率模型和测试平台；不能用吞吐柱推断完整网络完成时间。 对读 [F9 收益矩阵](experimental-cost.md#sdr-rdma-f9) · [F10 固定条件扫描](experimental-components.md#sdr-rdma-f10) · [F14 真机吞吐](experimental-cost.md#sdr-rdma-f14)。
+
+</details>

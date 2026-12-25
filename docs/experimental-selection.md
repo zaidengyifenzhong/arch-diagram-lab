@@ -165,6 +165,8 @@
 | 跨框架／硬件不同时间层次的配对验证 | 同一面板按配置将预测与真实配对，不同层次和单位用独立纵轴与清晰标题；误差符号与实际方案收益分别标注，不把 MAPE 当作速度提升。 | [IterSim F10](experimental-validation.md#itersim-f10) |
 | 两维参数下均值和尾延迟相对收益 | 多参数与多统计量的比值矩阵，用相同网格、明确分母、单元格数值与共同阈值，均值与尾部单独分面；没有公共色标就不要仅凭色深跨面板比较。 | [SDR-RDMA F9](experimental-cost.md#sdr-rdma-f9) |
 | 二维参数结果的固定行／列机制拆解 | 二维网格指出候选区域，再抽取固定行/列做对数折线；为机制转折添加阈值或事件注释，把完成时间、失败概率与编码开销的分母分别写清。 | [SDR-RDMA F10](experimental-components.md#sdr-rdma-f10) |
+| 编码计算成本与恢复概率 | 不同维度的取舍应分面：左面概率、右面实测计算吞吐，分别注明概率模型和测试平台；不能用吞吐柱推断完整网络完成时间。 | [SDR-RDMA F11](experimental-components.md#sdr-rdma-f11) |
+| 距离／带宽条件相对无损基线 | 归一化折线可突出机制额外成本，但分面明确物理参数、共同基准的定义及逐点分母，保留名义无损参照线；不要跨面板比绝对毫秒。 | [SDR-RDMA F12](experimental-cost.md#sdr-rdma-f12) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

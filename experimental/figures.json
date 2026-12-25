@@ -3231,6 +3231,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F10a fixed chunk drop 1e-5, x Write bytes; b/c/d fixed 128MiB, b/c modeled mean Write ms, d fallback probability. 1/pdrop is number of chunks, must multiply by chunk size for byte axis; BDP 400 Gbit/s ×25ms=1.25GB (~1.16GiB). Text 8GiB smaller than BDP conflicts; preserve rather than correct. 32+8 parity is 25% of payload / 20% of transmitted chunks; not identical denominators."
+    },
+    {
+      "id": "arxiv-2025-sdr-rdma-f11",
+      "source_id": "arxiv-2025-sdr-rdma",
+      "figure": "F11",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2025-sdr-rdma-F11.png",
+      "sha256": "e33a175155f09ad72ab7a6150dd6313c9dc19dcbd49b2e3ad06b9cbf9bfed05c",
+      "width": 1488,
+      "height": 540,
+      "crop_box_pdf_points": [
+        52,
+        375,
+        300,
+        465
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F11, 128MiB, 64KiB chunk, k32 m8. Left model fallback probability, right measured average encoding Gbit/s on 4GHz Xeon Platinum 8580; same 32/8 parity not same loss tolerance. 4 threads XOR522/MDS209; 8 threads MDS386 (<400), prose approximate 4/8 cores, not proven line rate on NIC."
+    },
+    {
+      "id": "arxiv-2025-sdr-rdma-f12",
+      "source_id": "arxiv-2025-sdr-rdma",
+      "figure": "F12",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2025-sdr-rdma-F12.png",
+      "sha256": "adf00b546f99f27d3d842ecc6c1a41e773deb19c9dc06701716e0bb313700b5c",
+      "width": 1488,
+      "height": 540,
+      "crop_box_pdf_points": [
+        52,
+        516,
+        300,
+        606
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F12 modeled 128 MiB writes; distance and link bandwidth separate sweeps, normalization is respective lossless Write completion time. Ratio 1 is no modeled penalty, not 1 ms; differing y scales, no latency absolute values; no separate fixed drop rate specified in caption. Reviewer F20 corresponds to paper F12 (published report p18)."
     }
   ],
   "sources": {
@@ -3770,8 +3808,8 @@
       "url": "https://arxiv.org/pdf/2505.05366v2",
       "bytes": 2406363,
       "sha256": "d90819aa90680ffa6df5a8cd41bdfc8d6b6a0cbe2fc71f99cdcc6dfa4a739b79",
-      "license_evidence": "Exact version https://arxiv.org/abs/2505.05366v2 explicitly links CC BY 4.0; F2/F9/F10/F14/F15/F16 and relevant §§2, 4.2, 5.1–5.4 inspected; no separate third-party figure attribution or restriction.",
-      "modifications": "Whole F2/F9/F10/F14/F15/F16 individually cropped; axes, panels, bars, values, annotations and reference lines retained; numbered main captions excluded; no redraw or recoloring. Individual crop and resolution in figure records.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2505.05366v2 explicitly links CC BY 4.0; F2/F9/F10/F11/F12/F14/F15/F16 and relevant §§2, 4.2, 5.1–5.4 inspected; no separate third-party figure attribution or restriction.",
+      "modifications": "Whole F2/F9/F10/F11/F12/F14/F15/F16 individually cropped; axes, panels, bars, values, annotations and reference lines retained; numbered main captions excluded; no redraw or recoloring. Individual crop and resolution in figure records.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

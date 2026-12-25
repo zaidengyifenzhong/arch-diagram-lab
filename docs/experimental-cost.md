@@ -888,3 +888,23 @@ F5(a) 横轴 G=4、8、16 decode worker，纵轴平均聚合不均衡 token 为�
 **延伸读法：没有 SuperNIC，也能验证哪部分？** [SC ’25 正式版 DOI](https://doi.org/10.1145/3712285.3759902) 的 [独立 Reproducibility Report，物理 p17](https://www.research-collection.ethz.ch/bitstreams/219a3e6d-8662-4f76-a47d-998cbdc31c43/download#page=17) 与 [审查者 F18/F19，物理 p18](https://www.research-collection.ethz.ch/bitstreams/219a3e6d-8662-4f76-a47d-998cbdc31c43/download#page=18) 分别给出制品状态与 F9/F10 对应复现图。审查者在 Dell Precision 5480（i9-13900H）笔记本上安装并运行 A1 模型脚本，报告生成图与论文相符；A2–A4 虽可取得，但未完成独立功能/结果验证，涉及专用硬件、构建指导与权限等限制。三枚徽章由 A1 的结果支撑，报告明确不将其视为对其余制品结果的认可；未复现不等于不可复现。**先想：** F9/F10 复现能否证明 [F14 BlueField-3 的真实包处理性能](experimental-cost.md#sdr-rdma-f14)？不能；它们是不同制品、不同证据层级。这些链接用于读者核验，未运行制品或收录报告原图。当前图库裁图仍来自 arXiv v2，正式版仅作对读证据。
 
 </details>
+
+
+<a id="sdr-rdma-f12"></a>
+## 原图卡：相对无损基准归一化后，怎样读链路距离与带宽扫描？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SDR-RDMA F12：128 MiB Write 的归一化完成时间，左扫跨数据中心距离，右扫带宽。](../experimental/assets/arxiv-2025-sdr-rdma-F12.png)](../experimental/assets/arxiv-2025-sdr-rdma-F12.png)
+
+**F12，物理 p9，arXiv:2505.05366v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#sdr-rdma-f12) · [原文](https://arxiv.org/pdf/2505.05366v2#page=9)。
+
+**先看图：** 归一化值1.3是不是1.3ms？右图与左图两个相同高度的点能否比较绝对时间？
+
+<details><summary>读法与证据边界</summary>
+
+图注规定 128 MiB Write，纵轴为该条件下的算法完成时间除以无损链路完成时间；左横轴是 inter-DC distance（km），右为 inter-DC connection bandwidth（Gbit/s），比较 EC MDS(32,8)、SR RTO(3 RTT)、SR NACK。两个图的纵轴上界不同，同一横轴上的1.5表示相应无损基准的1.5倍，不能跨不同距离/带宽直接换算为相同毫秒或相同额外毫秒。图(a) 指出随距离增大 RTT 影响增大；图(b) 带宽增大时注入时间缩短，SR 超时更难被隐藏；相对无损基准本身也随横轴变化。因此不能凭蓝线下降断言 EC 的绝对时间下降相同百分比。F12 图注未单列固定丢失概率；不能把此前 F10 的10⁻⁵直接当作图注事实。SC ’25 [独立复现报告 p18](https://www.research-collection.ethz.ch/bitstreams/219a3e6d-8662-4f76-a47d-998cbdc31c43/download#page=18) 的审查者 F20 对应论文 F12，复现的是模型曲线，不是对这些距离/带宽的真实跨洲链路测量。
+
+**数据 → 画法：** 归一化折线可突出机制额外成本，但分面明确物理参数、共同基准的定义及逐点分母，保留名义无损参照线；不要跨面板比绝对毫秒。 对读 [F9 收益矩阵](experimental-cost.md#sdr-rdma-f9) · [F10 固定条件扫描](experimental-components.md#sdr-rdma-f10) · [F14 真机吞吐](experimental-cost.md#sdr-rdma-f14)。
+
+</details>
