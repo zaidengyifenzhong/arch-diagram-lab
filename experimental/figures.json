@@ -4884,6 +4884,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "两饼分别以图中108.2、115.3 mm²为总面积，比例不能直接当绝对面积。用展示值估算走线面积（含布局约束冗余）约49.8→25.4 mm²，但整系统总面积略增；Lens约29.2→58.8 mm²。均是舍入百分比乘总面积的近似量，并非从版图重新量测。§VI-A/C和Table IV说明CG/NG采用不同工艺、集成与PFCU数量（8/16），面积由器件尺寸、布局与电路模型估计；它不是两颗实物芯片的面积测量。图注NG的93.5+5.3+16.5=115.3，CG同口径的分类和总量以原图图注为准。"
+    },
+    {
+      "id": "isca-2026-chime-f11",
+      "source_id": "isca-2026-chime",
+      "figure": "F11",
+      "physical_page": 11,
+      "asset": "assets/isca-2026-chime-F11.png",
+      "sha256": "e94fe53c89cb1f328c947ebca762ae07d0a026593ab85ce631ec97028cf377b0",
+      "width": 3018,
+      "height": 564,
+      "crop_box_pdf_points": [
+        49,
+        48,
+        552,
+        142
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注说明常规组以GPU-only吞吐量为1；(a)/(b)的OPT-66B发生GPU OOM，改以CHIME为1，红色OOM不是零吞吐量也不是可用于除法的观测值。§VII-A/B说明使用由GPU roofline及周期级DRAM模拟组合的模拟器，每组从轨迹中抽取1000个请求，吞吐量为输出token总数／执行总时间。真实轨迹不是实际部署硬件测量；(d)是将Dolphin请求文本缩短为十分之一的构造场景。各面板量程不同且局部换分母，不能凭同高的柱跨组比较绝对性能。"
+    },
+    {
+      "id": "isca-2026-chime-f12",
+      "source_id": "isca-2026-chime",
+      "figure": "F12",
+      "physical_page": 11,
+      "asset": "assets/isca-2026-chime-F12.png",
+      "sha256": "5649e52179c267078af3d16babe8acd8e413e938de59ee40f6617ae799841d32",
+      "width": 1506,
+      "height": 522,
+      "crop_box_pdf_points": [
+        312,
+        182,
+        563,
+        269
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注给出C-N%表示可用内存容量百分比，以GPU基线归一化。左轴给平均批量（两子批之和）和输出吞吐量，右轴给平均每批延迟，并非逐请求TTFT或端到端请求的P99。§VII-B正文讨论从10%到100%的趋势，而图上实际显示20%、40%、60%、80%及完整配置；10%点未单独画出，不补齐。不同指标的平均值/分母使柱与折线不能直接相减，也不能把平均批量除平均批延迟当作精确的输出token吞吐量。"
+    },
+    {
+      "id": "isca-2026-chime-f13",
+      "source_id": "isca-2026-chime",
+      "figure": "F13",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-chime-F13.png",
+      "sha256": "d863c7cf3f009ec8834ec4474097e505542eb5603a9fcc935d8108e76ab47b78",
+      "width": 1506,
+      "height": 492,
+      "crop_box_pdf_points": [
+        49,
+        48,
+        300,
+        130
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII-B说明基线为1 rankset、512GB，Bw-only只扩大带宽，Cap-only只扩大容量，Bw-Cap同时扩大两项；在OpenR1上计算1000个请求的平均吞吐量，相对基础配置1×。图中GPT-175B的8×带宽柱约2.28、容量柱约1.01，而正文按“capacity or bandwidth”的排列分别写2.28×与1.01×，图文次序不一致，未替作者调换标签；同步扩展正文报告8.23×。两组图量程也不同，不能据此宣称任意系统资源扩展都线性加速。"
     }
   ],
   "sources": {
@@ -5920,6 +5977,29 @@
       "sha256": "71b9b59e2070275db83ad5b028b2cf35c8593547e3fa5a861b24184cd76cfac9",
       "license_evidence": "Exact v4 CC BY 4.0 at https://arxiv.org/abs/2504.03732v4, matching the earlier F8 source PDF hash and licence record. F4/F13/F14 captions, artwork and §§3.1,7,8.1 inspected; no separate third-party attribution on these charts. Same exact v4 source and CC BY 4.0; F15/F16/F18 charts, captions and §§7,8.1,8.3,8.6 reviewed, no separate third-party material or license exception on these charts.",
       "modifications": "Complete F4/F13/F14, physical pp5/12, cropped and rasterized at 432 dpi; all plotted panels, axes, annotation and legend retained, captions excluded, no redraw. Complete F15/F16/F18 at 432 dpi, physical pp13/14, axes, legend and panel labels retained, caption excluded, no redraw.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "isca-2026-chime": {
+      "title": "CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM",
+      "authors": [
+        "Qingyuan Liu",
+        "Liyan Chen",
+        "Haocheng Wang",
+        "Yanning Yang",
+        "Dong Du",
+        "Zhigang Mao",
+        "Naifeng Jing",
+        "Yubin Xia",
+        "Haibo Chen"
+      ],
+      "version": "arXiv:2504.17584v2, 7 August 2026; not asserted publisher-identical",
+      "doi": "10.48550/arXiv.2504.17584",
+      "url": "https://arxiv.org/pdf/2504.17584v2",
+      "bytes": 1427323,
+      "sha256": "b8d1941104e11cb18c57cc767c788091869ab7bb4056d6ae4dbca499f0ed5f35",
+      "license_evidence": "Exact v2 CC BY 4.0 at https://arxiv.org/abs/2504.17584v2; PDF SHA-256 identical to earlier F6/F7 license records. Complete F11/F12/F13, captions and §VII-A/B inspected; no separate third-party chart attribution.",
+      "modifications": "Whole F11/F12/F13 physical pp11/12 individually cropped and rasterized at 432 dpi; all panels, axes, legends, OOM marks and figure labels retained; captions excluded, no redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

@@ -252,6 +252,9 @@
 | 离线预处理的归一化耗时分解 | 离线/在线成本应分别作图；阶段堆叠注明每组的时间归一化基准，保留总时长或绝对时间表，便于评估一次性成本如何摊销。 | [SAGe F18](experimental-components-continued.md#sage-f18) |
 | 逐项叠加优化：绝对能效几何均值柱 | 顺序增量配置用明确+标签和共同纵轴，图注写明每柱继承左侧优化；若需比较每个机制独立效应，应另外提供逐一关闭或因子实验，不把相邻柱差解释为顺序无关的贡献。 | [PhotoFourier F10](experimental-components-continued.md#photofourier-f10) |
 | 两种面积构成饼图：各自分母与组件绝对面积 | 当每个方案关注自身组成结构时可用并列饼图并标明绝对分母；若结论是跨方案组件的绝对面积变化，使用同单位分组或堆叠柱会更直观。图例保持对象身份一致，不能让扇区比例替代总量。 | [PhotoFourier F11](experimental-components-continued.md#photofourier-f11) |
+| 不同负载的吞吐量：OOM 时更换归一化基线 | 分类负载做成共享图例的小多图，保留失败状态及其原因；若不得不换归一化参照，应在该组直接标出分母或另给绝对吞吐量，使OOM不会被误读成零值。 | [CHIME F11](experimental-sensitivity-continued.md#chime-f11) |
+| 容量扫描中的批量、吞吐量与每批延迟三指标 | 针对容量与性能权衡，可用按容量递增的组柱加右轴折线，明确每个指标、分母、采样粒度及数据点；若要推导请求级体验，另给请求级统计和时延分布。 | [CHIME F12](experimental-sensitivity-continued.md#chime-f12) |
+| 双资源扩展：单独变化和同步变化的分组柱 | 对两个可能瓶颈，画仅改A、仅改B、同时改A/B三组，并标明不变的控制变量；资源倍数放图例，所得吞吐速度比放纵轴。组名、数据和正文复核不一致时保留原始证据。 | [CHIME F13](experimental-sensitivity-continued.md#chime-f13) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

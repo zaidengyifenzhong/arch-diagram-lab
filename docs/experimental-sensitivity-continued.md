@@ -541,3 +541,60 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 资源扩展实验可用按输入分组的多层横轴和共享图例；若跨组求扩展效率，请同时提供共同参照或绝对吞吐量、固定工作量和资源数。 对读 [F12：部署边界](design-specialized.md#sage-integration-boundaries) 与 [F13：端到端性能](experimental-sensitivity-continued.md#sage-f13)。
 
 </details>
+
+<a id="chime-f11"></a>
+## 原图卡：不同负载的吞吐量：OOM 时更换归一化基线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![CHIME F11：四种请求轨迹×三个模型，六种配置的归一化吞吐量；OPT-66B两组GPU OOM。](../experimental/assets/isca-2026-chime-F11.png)](../experimental/assets/isca-2026-chime-F11.png)
+
+**F11，物理 p11，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chime-f11) · [原文](https://arxiv.org/pdf/2504.17584v2#page=11)。
+
+**先看图：** 为什么(a)/(b)中OPT-66B的CHIME柱等于1，却不代表与GPU一样快？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注说明常规组以GPU-only吞吐量为1；(a)/(b)的OPT-66B发生GPU OOM，改以CHIME为1，红色OOM不是零吞吐量也不是可用于除法的观测值。§VII-A/B说明使用由GPU roofline及周期级DRAM模拟组合的模拟器，每组从轨迹中抽取1000个请求，吞吐量为输出token总数／执行总时间。真实轨迹不是实际部署硬件测量；(d)是将Dolphin请求文本缩短为十分之一的构造场景。各面板量程不同且局部换分母，不能凭同高的柱跨组比较绝对性能。
+
+**数据 → 画法：** 分类负载做成共享图例的小多图，保留失败状态及其原因；若不得不换归一化参照，应在该组直接标出分母或另给绝对吞吐量，使OOM不会被误读成零值。 对读 [F6/F7：GPU–DIMM-PIM 分工及局部流水](design-specialized.md#chime-placement-pipeline)。
+
+</details>
+
+<a id="chime-f12"></a>
+## 原图卡：容量扫描中的批量、吞吐量与每批延迟三指标
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![CHIME F12：GPT-175B与QWEN-72B；GPU、HBM-PIM、C-20%至C-80%、CHIME，两种柱和折线。](../experimental/assets/isca-2026-chime-F12.png)](../experimental/assets/isca-2026-chime-F12.png)
+
+**F12，物理 p11，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chime-f12) · [原文](https://arxiv.org/pdf/2504.17584v2#page=11)。
+
+**先看图：** 为何批量持续变大，但吞吐量增长却逐步放缓？右轴折线是请求端延迟还是批延迟？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注给出C-N%表示可用内存容量百分比，以GPU基线归一化。左轴给平均批量（两子批之和）和输出吞吐量，右轴给平均每批延迟，并非逐请求TTFT或端到端请求的P99。§VII-B正文讨论从10%到100%的趋势，而图上实际显示20%、40%、60%、80%及完整配置；10%点未单独画出，不补齐。不同指标的平均值/分母使柱与折线不能直接相减，也不能把平均批量除平均批延迟当作精确的输出token吞吐量。
+
+**数据 → 画法：** 针对容量与性能权衡，可用按容量递增的组柱加右轴折线，明确每个指标、分母、采样粒度及数据点；若要推导请求级体验，另给请求级统计和时延分布。 对读 [F6/F7：GPU–DIMM-PIM 分工及局部流水](design-specialized.md#chime-placement-pipeline)。
+
+</details>
+
+<a id="chime-f13"></a>
+## 原图卡：双资源扩展：单独变化和同步变化的分组柱
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![CHIME F13：GPT-175B与QWEN-72B，Bw-only、Cap-only、Bw-Cap三种资源选择，1/2/4/8×。](../experimental/assets/isca-2026-chime-F13.png)](../experimental/assets/isca-2026-chime-F13.png)
+
+**F13，物理 p12，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chime-f13) · [原文](https://arxiv.org/pdf/2504.17584v2#page=12)。
+
+**先看图：** 8×是资源倍率还是吞吐量倍率？图中GPT-175B的两个单资源组与正文的次序一致吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII-B说明基线为1 rankset、512GB，Bw-only只扩大带宽，Cap-only只扩大容量，Bw-Cap同时扩大两项；在OpenR1上计算1000个请求的平均吞吐量，相对基础配置1×。图中GPT-175B的8×带宽柱约2.28、容量柱约1.01，而正文按“capacity or bandwidth”的排列分别写2.28×与1.01×，图文次序不一致，未替作者调换标签；同步扩展正文报告8.23×。两组图量程也不同，不能据此宣称任意系统资源扩展都线性加速。
+
+**数据 → 画法：** 对两个可能瓶颈，画仅改A、仅改B、同时改A/B三组，并标明不变的控制变量；资源倍数放图例，所得吞吐速度比放纵轴。组名、数据和正文复核不一致时保留原始证据。 对读 [F6/F7：GPU–DIMM-PIM 分工及局部流水](design-specialized.md#chime-placement-pipeline)。
+
+</details>
