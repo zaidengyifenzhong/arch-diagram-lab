@@ -4,9 +4,9 @@
   "counts": {
     "papers": 100,
     "papers_with_selected_figures": 43,
-    "selected_figures": 199,
+    "selected_figures": 202,
     "papers_without_public_figures": 57,
-    "original_figure_entries": 197,
+    "original_figure_entries": 200,
     "mechanism_subregions": 2
   },
   "scope": [
@@ -1498,13 +1498,16 @@
       ],
       "source_version": "arXiv:2504.17584v2, 7 August 2026; not asserted publisher-identical",
       "source_identity": "linked_source_not_asserted_publisher_identical",
-      "source_note": "CHIME · arXiv v2固定版本；不独立断言正式会议身份或出版商版本一致。本轮仅F6/F7，其余图未在本轮审核范围。",
+      "source_note": "CHIME · arXiv v2固定版本；源PDF哈希与既有许可记录匹配；不独立断言正式会议身份或出版商版本一致。非实验F6/F7/F8/F9/F10已收录；实验图另见独立实验轨。其他示意图不在本轮审核范围。",
       "public_gallery": {
         "status": "selected_nonexperimental_figures_only",
-        "figure_count": 2,
+        "figure_count": 5,
         "figure_numbers": [
           6,
-          7
+          7,
+          8,
+          9,
+          10
         ],
         "license_status": "see_selected_figure_licenses",
         "figure_licenses": [

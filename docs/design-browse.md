@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 100 个案例、247 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 101 个案例、250 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -112,6 +112,8 @@
 
 | 原图 | 原图 |
 |---|---|
+| **跨设备同步的子批时序与异步传输**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F10-d7b6c592fc6ece2e.png" alt="CHIME F10：GPU与CHIME-PIM两行，实/虚线区分S0/S1子批，异步QKV/KV/attention传输。" width="240">](../gallery/papers/isca-2026-chime.md#f10)<br>[F10 · p9 · 署名与许可](../gallery/papers/isca-2026-chime.md#f10) · [读法](design-organization.md#chime-layout-overlap) | 用泳道标资源，填色和边框分别承担操作类型与任务身份，异步传输另列小条；若要给实际重叠时长，换成带可核对时间单位的评价图。 |
+| **共享通道下rankset分组与通信/计算并行示意**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F9-0530c71a70a3f097.png" alt="CHIME F9：PCIe、Host、MC、Channel-0/M的rank，右侧Layer-granular Mapping和三组rankset。" width="240">](../gallery/papers/isca-2026-chime.md#f9)<br>[F9 · p8 · 署名与许可](../gallery/papers/isca-2026-chime.md#f9) · [读法](design-organization.md#chime-layout-overlap) | 从物理拓扑切到逻辑分组时保留同名资源，通信与计算用显式角色标注，区分同一时刻并行与流水的时间顺序。 |
 | **RX和TX相反方向的协议层流水线与共享状态**<br>[<img src="../gallery/assets/osdi2026-balboa-F2-239f82d45b36388f.png" alt="BALBOA F2：IP、UDP、InfiniBand层的RX/TX数据与控制流及共享QP状态表。" width="240">](../gallery/papers/osdi2026-balboa.md#f2)<br>[F2 · p5 · 署名与许可](../gallery/papers/osdi2026-balboa.md#f2) · [读法](design-organization.md#balboa-rx-tx-state) | 按方向对称布置不同header处理，复用共享状态居中放置，标注数据、元数据、完成通知及配置入口；不把对称配色误作两份独立硬件。 |
 | **发送NIC逐包选路与封装流水线**<br>[<img src="../gallery/assets/arxiv-2026-openrdma-F6-a044db959fadb3e9.png" alt="OpenRDMA F6：CPU/GPU提交→TX packetizer→EV选择→SRv6封装→出口通道。" width="240">](../gallery/papers/arxiv-2026-openrdma.md#f6)<br>[F6 · p20 · 署名与许可](../gallery/papers/arxiv-2026-openrdma.md#f6) · [读法](design-organization.md#openrdma-path-endpoint) | 在硬件边界内画处理模块，箭头写携带的数据及变换结果，与F5静态报文表示分图；不要从框数推断周期。 |
 | **矩阵分块与芯粒数据供给／输出回收的分面图**<br>[<img src="../gallery/assets/arxiv-2024-chiplet-gym-F5-a8f5004516dd2bfe.png" alt="Chiplet-Gym F5：矩阵按行列分块，蓝色输入、红色输出、灰色空闲与绿色部分和图例。" width="240">](../gallery/papers/arxiv-2024-chiplet-gym.md#f5)<br>[F5 · p7 · 署名与许可](../gallery/papers/arxiv-2024-chiplet-gym.md#f5) · [读法](design-organization.md#chiplet-gym-package-mapping) | 分块用一致的符号和阶段分面，分别画初始化输入与结果回收；图例可标识未用路径，但不能将未出现的连线等同于任何映射都不需要。 |

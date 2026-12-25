@@ -58,6 +58,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **元素与head的芯片内/跨芯片数据重排**<br>[<img src="../gallery/assets/arxiv-2504.17584v2-chime-F8-3c438a7f3c4c76f0.png" alt="CHIME F8：64-bit数据总线、Rank PU及两类head到DRAM芯片映射。" width="240">](../gallery/papers/isca-2026-chime.md#f8)<br>[F8 · p8 · 署名与许可](../gallery/papers/isca-2026-chime.md#f8) · [读法](design-organization.md#chime-layout-overlap) | 用两行或多面板保留相同的元素编号、芯片编号与局部对应方向，明确替代布局而非执行顺序。 |
 | **变长编码的索引表、引导数组及数据数组关联**<br>[<img src="../gallery/assets/arxiv-2504.03732v4-sage-F8-1ab4e6a781f533a6.png" alt="SAGe F8：Association Table、MMPGA与MMPA三种对象及字段对应箭头。" width="240">](../gallery/papers/hpca-2026-sage.md#f8)<br>[F8 · p8 · 署名与许可](../gallery/papers/hpca-2026-sage.md#f8) · [读法](design-organization.md#sage-guide-data-array) | 可变长格式宜并列画控制/引导字段和实际数据，并在独立小表标明字段宽度；用跨行同名标签追踪对应数据，不把位数画作时序，也不要把查表关系当物理布线。 |
 | **QKV投影的虚拟张量映射与物理存储**<br>[<img src="../gallery/assets/osdi2026-vtc-F3-87ed00244a6f114e.png" alt="VTC F3：MatMul调用、索引条件与Q/K/V三个物理存储区。" width="240">](../gallery/papers/osdi2026-vtc.md#f3)<br>[F3 · p5 · 署名与许可](../gallery/papers/osdi2026-vtc.md#f3) · [读法](design-organization.md#vtc-layout-mapping) | 区分逻辑索引、选定指针和物理存储。 |
 | **行优先矩阵不同切分轴的存储连续性**<br>[<img src="../gallery/assets/osdi2026-vtc-F5-286ac73dd28f5163.png" alt="VTC F5：水平与垂直Split、行优先存储中两种颜色连续或交替。" width="240">](../gallery/papers/osdi2026-vtc.md#f5)<br>[F5 · p7 · 署名与许可](../gallery/papers/osdi2026-vtc.md#f5) · [读法](design-organization.md#vtc-layout-mapping) | 共用颜色与存储布局，比较不同切分轴。 |

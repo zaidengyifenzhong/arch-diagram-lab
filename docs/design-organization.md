@@ -833,3 +833,58 @@ F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一
 </details>
 
 [返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)
+
+<a id="chime-layout-overlap"></a>
+## 101. CHIME：分离硬件拓扑、数据布局与跨设备交叠时序
+
+先看[同版F6/F7系统边界与rank/bank内部流水](design-specialized.md#chime-placement-pipeline)，再回答三个层级的问题：数据放在哪里？谁可以同时工作？一次跨设备执行如何协调？最后对照[模拟评价时间线F17](experimental-time.md#chime-f17)，不要把示意图的框长当成测量数据。
+
+### F8 · 元素与head的芯片内/跨芯片数据重排
+
+[![CHIME F8：64-bit数据总线、Rank PU及两类head到DRAM芯片映射。](../gallery/assets/arxiv-2504.17584v2-chime-F8-3c438a7f3c4c76f0.png)](../gallery/papers/isca-2026-chime.md#f8)
+
+*固定样本原图 · arXiv:2504.17584v2，物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/isca-2026-chime.md#f8) · [原文页](https://arxiv.org/pdf/2504.17584v2#page=8)*
+
+**先看图：** 两个重排面板是先后执行的步骤吗？E0与C0是否是同一类对象？
+
+<details><summary>答案与可复用画法</summary>
+
+§V-B中(a)描述按总线传输的元素与芯片关系，左侧表示CPU→Rank PU→Chips的重排位置；(b)/(c)呈现不同head映射方式的替代示例。E0–E127指元素，C0–C7指DRAM芯片；蓝虚线强调粗粒度head映射，橙色虚线强调元素局部重排。不把×8、64bit或FP16当作运行周期、实际测得带宽或资源配置的普适最优解。
+
+**画法：** 用两行或多面板保留相同的元素编号、芯片编号与局部对应方向，明确替代布局而非执行顺序。
+
+</details>
+
+### F9 · 共享通道下rankset分组与通信/计算并行示意
+
+[![CHIME F9：PCIe、Host、MC、Channel-0/M的rank，右侧Layer-granular Mapping和三组rankset。](../gallery/assets/arxiv-2504.17584v2-chime-F9-0530c71a70a3f097.png)](../gallery/papers/isca-2026-chime.md#f9)
+
+*固定样本原图 · arXiv:2504.17584v2，物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/isca-2026-chime.md#f9) · [原文页](https://arxiv.org/pdf/2504.17584v2#page=8)*
+
+**先看图：** 右侧三个rankset是三次串行传输还是独立工作组？Rankset与Channel的关系是什么？
+
+<details><summary>答案与可复用画法</summary>
+
+§VI-A定义一个rankset由每个通道中的一个rank构成。图左是多个通道及rank层级，右边通过按层映射示例让Rankset-0通信、另外两组计算；颜色表示head与层身份及角色。三组为解释任意时刻的并行分工示意，不是三个固定的串行阶段或系统实测2/3吞吐量。PCIe箭头和示例映射不提供实际带宽或完成时间。
+
+**画法：** 从物理拓扑切到逻辑分组时保留同名资源，通信与计算用显式角色标注，区分同一时刻并行与流水的时间顺序。
+
+</details>
+
+### F10 · 跨设备同步的子批时序与异步传输
+
+[![CHIME F10：GPU与CHIME-PIM两行，实/虚线区分S0/S1子批，异步QKV/KV/attention传输。](../gallery/assets/arxiv-2504.17584v2-chime-F10-d7b6c592fc6ece2e.png)](../gallery/papers/isca-2026-chime.md#f10)
+
+*固定样本原图 · arXiv:2504.17584v2，物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/isca-2026-chime.md#f10) · [原文页](https://arxiv.org/pdf/2504.17584v2#page=9)*
+
+**先看图：** 虚线边框是等待、未完成还是另一组子批？中间弧形标记能否直接换算成微秒？
+
+<details><summary>答案与可复用画法</summary>
+
+图例定义实线/虚线边框分别为子批0/1，填色区分Batch、Prefill、Decode；箭头和小框在两设备之间表达异步传输及卸载/返回，长条的相对位置表示对齐意图。§VI-B以预测执行时间进行对齐，图中没有统一数值时间轴、不说明具体请求时延；与F17基于模拟评价抽出的单层时间条不同，F10是调度逻辑示意。
+
+**画法：** 用泳道标资源，填色和边框分别承担操作类型与任务身份，异步传输另列小条；若要给实际重叠时长，换成带可核对时间单位的评价图。
+
+</details>
+
+[返回数据流缩略图](design-browse.md#browse-flow) · [返回状态缩略图](design-browse-runtime.md#browse-state-cards)
