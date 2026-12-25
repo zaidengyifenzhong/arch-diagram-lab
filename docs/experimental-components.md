@@ -921,3 +921,23 @@ Table VI（物理p11）权重[1,1,0.1]下，64/128是搜索上界，选中60/112
 **数据 → 画法：** 不同量纲分面，保持同一方案颜色；明确成本分母分别对应哪类基线，保留不同工艺与良率假设；轴范围及对数坐标清楚标注，图注与图例冲突时回到配置表。 对读 [硬件与工具流程 F4/F6](design-specialized.md#chiplet-gym-hardware-tool-boundary)。
 
 </details>
+
+
+<a id="chiplet-gym-f3"></a>
+## 原图卡：面积、良率、单位良品面积成本与芯粒数延迟如何分轴？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Chiplet-Gym F3：各工艺良率及单位良品面积成本双轴曲线、芯粒数与归一化延迟曲线。](../experimental/assets/arxiv-2024-chiplet-gym-F3.png)](../experimental/assets/arxiv-2024-chiplet-gym-F3.png)
+
+**F3，物理 p5，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#chiplet-gym-f3) · [原文](https://arxiv.org/pdf/2406.00858v1#page=5)。
+
+**先看图：** 左图蓝实线和蓝虚线交叉的位置，是不是说明良率等于成本？
+
+<details><summary>读法与证据边界</summary>
+
+§3.3.1–2：左图共享芯片面积(mm²)，实线读左轴 Yield (%)，虚线读右轴 Normalized cost per yielded area；颜色区分3/5/7/14 nm。式(8–9)以缺陷密度、面积和聚集参数建模良率，单位良品面积成本由单价除良率估计；图面未说明归一化分母的具体货币值。双轴曲线相交由轴范围决定，不能推出两个不同物理量相等。右面改变AI芯粒数，纵轴 normalized latency (a.u.)，作者讨论2D mesh最长路径；不是每次请求时延分布或 ns 值，归一化参照未清楚标明。该图是模型趋势，不是实际晶圆良率测量。
+
+**数据 → 画法：** 确有共享自变量时才用双轴，并让色彩代表配置、线样代表量纲，分别标明坐标和单位；不同自变量另分面。 对读 [F11 多种子最高值](experimental-validation.md#chiplet-gym-f11) · [F12 方案多指标](experimental-components.md#chiplet-gym-f12)。
+
+</details>

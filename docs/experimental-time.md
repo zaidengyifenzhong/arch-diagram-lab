@@ -303,3 +303,43 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 分面展示各算法内同一指标的参数对照；明确横轴 timesteps 与 iterations 的不同含义，放大收敛后波动；若要跨算法比较效率，另报告相同预算与运行时间。 对读 [F11 多种子最高目标值](experimental-validation.md#chiplet-gym-f11)。
 
 </details>
+
+
+<a id="chiplet-gym-f9"></a>
+## 原图卡：十次独立搜索的收敛轨迹怎样同时展示？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Chiplet-Gym F9：64芯粒数上限下十次SA与PPO搜索曲线及各自末段放大图。](../experimental/assets/arxiv-2024-chiplet-gym-F9.png)](../experimental/assets/arxiv-2024-chiplet-gym-F9.png)
+
+**F9，物理 p11，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#chiplet-gym-f9) · [原文](https://arxiv.org/pdf/2406.00858v1#page=11)。
+
+**先看图：** 两面曲线末段看起来都贴在顶端，是否说明所有种子最终找到同一个设计？
+
+<details><summary>读法与证据边界</summary>
+
+§5.3.1场景(i)：最多64个AI芯粒，十个不同种子分别运行SA/PPO，纵轴为目标值cost model value。左面 Iteration(K)，右面 Timesteps(K)；全图早期大量负值压缩后期差异，嵌入放大图分别覆盖400–500K SA迭代与约150–250K PPO步，显示不同运行的末期目标值与波动。没有明确颜色对应种子编号，也不把不同面板同色当作配对种子。目标值接近并不等于配置相同，正文指出多个配置可能得分相近。F11另比较每次运行达到的最大值，非同一时刻末值；运行预算、单位不相同，不按横轴长短认定谁耗时更少。
+
+**数据 → 画法：** 多随机种子曲线保留所有独立运行、局部放大末期区别；为不同算法分别注明步数和运行预算，最终最大值另以重复运行统计图呈现。 对读 [F11 多种子最高值](experimental-validation.md#chiplet-gym-f11) · [F12 方案多指标](experimental-components.md#chiplet-gym-f12)。
+
+</details>
+
+
+<a id="chiplet-gym-f10"></a>
+## 原图卡：扩大搜索上界后，如何比较训练曲线并避免纵轴错觉？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Chiplet-Gym F10：128芯粒数上限下十次SA与PPO独立搜索及末段局部图。](../experimental/assets/arxiv-2024-chiplet-gym-F10.png)](../experimental/assets/arxiv-2024-chiplet-gym-F10.png)
+
+**F10，物理 p11，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#chiplet-gym-f10) · [原文](https://arxiv.org/pdf/2406.00858v1#page=11)。
+
+**先看图：** F10比F9的末段分数更高，是否足以断定128芯粒的系统更实用？
+
+<details><summary>读法与证据边界</summary>
+
+§5.3.1场景(ii)：搜索上界128，十次不同种子SA/PPO；左面到500K迭代，右面到250K训练步，纵轴为同名目标函数，F10全局负值范围不同于F9，嵌入面板也使用不同纵轴。应读带单位的刻度，而非按曲线视觉宽度判断稳定性。正文报告场景(ii)较高目标值，但认为受封装成本影响场景(i)更实用；Table VI的最终选中值为112及60而非128与64，且目标权重固定[1,1,0.1]。这一图不展示真实硬件吞吐或成本细目，F12另给估计值，仍不是物理设备测量。
+
+**数据 → 画法：** 跨场景比较必须检查全局纵轴与局部窗范围；同一目标的多个运行点可另作最大值分布或表格，避免把不同轴尺度的波动说成稳定性提升。 对读 [F11 多种子最高值](experimental-validation.md#chiplet-gym-f11) · [F12 方案多指标](experimental-components.md#chiplet-gym-f12)。
+
+</details>

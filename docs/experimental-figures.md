@@ -2,26 +2,26 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **184 张实验原图（39 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **187 张实验原图（39 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2024-chiplet-gym-F8.png" alt="Chiplet-Gym F8：PPO entropy coefficient 0和0.1的每回合奖励、SA初始温度100和200的目标值。" width="240">](experimental-browse.md#browse-time) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2024-chiplet-gym-F10.png" alt="Chiplet-Gym F10：128芯粒数上限下十次SA与PPO独立搜索及末段局部图。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2024-chiplet-gym-F11.png" alt="Chiplet-Gym F11：两种芯粒数上界下，SA与RL十次运行各自的最高目标值。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2025-sdr-rdma-F2.png" alt="SDR-RDMA F2：四种 UDP payload 大小下对数横轴的丢包率逐试验点图。" width="240">](experimental-browse.md#browse-sensitivity) |
-| [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2024-chiplet-gym-F12.png" alt="Chiplet-Gym F12：60、112芯粒与GPU的五个MLPerf模型吞吐、能效及三类归一化成本。" width="240">](experimental-browse.md#browse-components) |
+| [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2024-chiplet-gym-F3.png" alt="Chiplet-Gym F3：各工艺良率及单位良品面积成本双轴曲线、芯粒数与归一化延迟曲线。" width="240">](experimental-browse.md#browse-components) |
 | [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/arxiv-2025-sdr-rdma-F3.png" alt="SDR-RDMA F3：400 Gbit/s 下消息大小、单程距离和丢失概率的 Mean Slowdown 折线。" width="240">](experimental-browse.md#browse-cost) |
 
 ## 完整选读
 
 - [全部缩略图](experimental-browse.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
-- [时间序列](experimental-time.md)：15 张完整原图。
+- [时间序列](experimental-time.md)：17 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：25 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
-- [分解、消融与内部指标](experimental-components.md)：47 张完整原图。
+- [分解、消融与内部指标](experimental-components.md)：48 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：51 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -154,6 +154,12 @@
 
 <a id="chiplet-gym-f8"></a>
 [chiplet-gym-f8](experimental-time.md#chiplet-gym-f8)
+
+<a id="chiplet-gym-f9"></a>
+[chiplet-gym-f9](experimental-time.md#chiplet-gym-f9)
+
+<a id="chiplet-gym-f10"></a>
+[chiplet-gym-f10](experimental-time.md#chiplet-gym-f10)
 
 <a id="looppoint-f5"></a>
 [looppoint-f5](experimental-validation.md#looppoint-f5)
@@ -709,6 +715,9 @@
 
 <a id="chiplet-gym-f12"></a>
 [chiplet-gym-f12](experimental-components.md#chiplet-gym-f12)
+
+<a id="chiplet-gym-f3"></a>
+[chiplet-gym-f3](experimental-components.md#chiplet-gym-f3)
 
 <a id="isamore-f10"></a>
 [isamore-f10](experimental-cost.md#isamore-f10)

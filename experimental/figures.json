@@ -3497,6 +3497,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F8 PPO entropy coefficient 0 vs .1 mean episodic reward/timesteps, SA temperature 100 vs 200 cost model value/iterations. Distinct response metrics and step units; retain typo ent_cpeff; not equal time, general optimum, or proof of superiority."
+    },
+    {
+      "id": "arxiv-2024-chiplet-gym-f3",
+      "source_id": "arxiv-2024-chiplet-gym",
+      "figure": "F3",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2024-chiplet-gym-F3.png",
+      "sha256": "35d5358af718756a16803eb070fa105e7ea3ba3cdcea19dd538b6d1603f82703",
+      "width": 1512,
+      "height": 618,
+      "crop_box_pdf_points": [
+        48,
+        42,
+        300,
+        145
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F3 dual axes: solid yield percent on left and dashed normalized cost per yielded area on right per node; crossings not equality. Right normalized latency vs chiplet count (a.u.) defined by mesh modeling, baseline not explicit, no measured absolute latency."
+    },
+    {
+      "id": "arxiv-2024-chiplet-gym-f9",
+      "source_id": "arxiv-2024-chiplet-gym",
+      "figure": "F9",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2024-chiplet-gym-F9.png",
+      "sha256": "4e87986dab7d23ff24da82a7b9a1617264a40bd0901e64f76670ccfa0720b437",
+      "width": 1512,
+      "height": 504,
+      "crop_box_pdf_points": [
+        49,
+        247,
+        301,
+        331
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F9 max64 chiplet search, 10 different seed runs of SA/PPO. Full and independently zoomed late-stage traces; SA iterations vs PPO timesteps, no color/seed matching evidence, higher objective not global optimum or equal configuration."
+    },
+    {
+      "id": "arxiv-2024-chiplet-gym-f10",
+      "source_id": "arxiv-2024-chiplet-gym",
+      "figure": "F10",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2024-chiplet-gym-F10.png",
+      "sha256": "f8c93884cfcbf3e49a041aa11d0515fb324bf04a676bd48820d85ddec87cb8c6",
+      "width": 1512,
+      "height": 504,
+      "crop_box_pdf_points": [
+        49,
+        382,
+        301,
+        466
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F10 max128 search, 10 seeds, distinct y scale from F9, SA iterations vs PPO timesteps. Higher objective not universal practicality; Table VI selected 112 (not 128) and 60 (not 64), fixed weights. No physical measurements."
     }
   ],
   "sources": {
@@ -4298,8 +4355,8 @@
       "url": "https://arxiv.org/pdf/2406.00858v1",
       "bytes": 4785595,
       "sha256": "e7c8a4e4336e6e3b5395f11c4d49ab33431506035e9470d71605ba11f0d4e58b",
-      "license_evidence": "Exact https://arxiv.org/abs/2406.00858v1 explicitly links CC BY 4.0; first page, F7/F8/F11/F12, captions and §5.2–5.3 inspected; no separate third-party figure attribution or restriction.",
-      "modifications": "Whole F7/F8/F11/F12 individually cropped at 432 dpi; axes, labels, colors, legend retained; numbered main captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact https://arxiv.org/abs/2406.00858v1 explicitly links CC BY 4.0; first page, F3/F7–F12, captions and §3.3/5.2–5.3 inspected; no separate third-party figure attribution or restriction.",
+      "modifications": "Whole F3/F7–F12 individually cropped at 432 dpi; axes, labels, colors, legend retained; numbered main captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

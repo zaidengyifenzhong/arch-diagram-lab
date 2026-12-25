@@ -179,6 +179,9 @@
 | 多目标分面及各成本类别独立归一化 | 不同量纲分面，保持同一方案颜色；明确成本分母分别对应哪类基线，保留不同工艺与良率假设；轴范围及对数坐标清楚标注，图注与图例冲突时回到配置表。 | [Chiplet-Gym F12](experimental-components.md#chiplet-gym-f12) |
 | 回合长度改变与总奖励归一化 | 使用相同颜色与横轴的并排折线对照累计量和每步量；显式给出除数和放大窗口，跨不同回合长度先比较同一统计单位。 | [Chiplet-Gym F7](experimental-time.md#chiplet-gym-f7) |
 | 不同算法与不同训练步单位 | 分面展示各算法内同一指标的参数对照；明确横轴 timesteps 与 iterations 的不同含义，放大收敛后波动；若要跨算法比较效率，另报告相同预算与运行时间。 | [Chiplet-Gym F8](experimental-time.md#chiplet-gym-f8) |
+| 同一自变量的不同单位与双轴线样 | 确有共享自变量时才用双轴，并让色彩代表配置、线样代表量纲，分别标明坐标和单位；不同自变量另分面。 | [Chiplet-Gym F3](experimental-components.md#chiplet-gym-f3) |
+| 多次搜索收敛轨迹与局部窗口 | 多随机种子曲线保留所有独立运行、局部放大末期区别；为不同算法分别注明步数和运行预算，最终最大值另以重复运行统计图呈现。 | [Chiplet-Gym F9](experimental-time.md#chiplet-gym-f9) |
+| 放宽约束后的跨面板收敛对比 | 跨场景比较必须检查全局纵轴与局部窗范围；同一目标的多个运行点可另作最大值分布或表格，避免把不同轴尺度的波动说成稳定性提升。 | [Chiplet-Gym F10](experimental-time.md#chiplet-gym-f10) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

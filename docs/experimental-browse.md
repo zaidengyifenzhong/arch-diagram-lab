@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **184 张实验原图（39 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **187 张实验原图（39 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **扩大搜索上界后，如何比较训练曲线并避免纵轴错觉？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F10.png" alt="Chiplet-Gym F10：128芯粒数上限下十次SA与PPO独立搜索及末段局部图。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F10.png)<br>[读法](experimental-time.md#chiplet-gym-f10) · [署名](../experimental/README.md#chiplet-gym-f10) | 跨场景比较必须检查全局纵轴与局部窗范围；同一目标的多个运行点可另作最大值分布或表格，避免把不同轴尺度的波动说成稳定性提升。 |
+| **十次独立搜索的收敛轨迹怎样同时展示？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F9.png" alt="Chiplet-Gym F9：64芯粒数上限下十次SA与PPO搜索曲线及各自末段放大图。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F9.png)<br>[读法](experimental-time.md#chiplet-gym-f9) · [署名](../experimental/README.md#chiplet-gym-f9) | 多随机种子曲线保留所有独立运行、局部放大末期区别；为不同算法分别注明步数和运行预算，最终最大值另以重复运行统计图呈现。 |
 | **两种搜索算法的超参数，如何比较收敛而不混淆步数？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F8.png" alt="Chiplet-Gym F8：PPO entropy coefficient 0和0.1的每回合奖励、SA初始温度100和200的目标值。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F8.png)<br>[读法](experimental-time.md#chiplet-gym-f8) · [署名](../experimental/README.md#chiplet-gym-f8) | 分面展示各算法内同一指标的参数对照；明确横轴 timesteps 与 iterations 的不同含义，放大收敛后波动；若要跨算法比较效率，另报告相同预算与运行时间。 |
 | **回合长度改变时，为何总奖励与平均目标值方向相反？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F7.png" alt="Chiplet-Gym F7：PPO三种episode length的总奖励与每步成本模型值，含400–500K局部放大。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F7.png)<br>[读法](experimental-time.md#chiplet-gym-f7) · [署名](../experimental/README.md#chiplet-gym-f7) | 使用相同颜色与横轴的并排折线对照累计量和每步量；显式给出除数和放大窗口，跨不同回合长度先比较同一统计单位。 |
 | **双轴时序图怎样保持用户负载与 P95 延迟的不同单位？**<br>[<img src="../experimental/assets/arxiv-2025-kis-s-F2.png" alt="KIS-S F2：Ramp/Periodic/Random/Spike 四组用户数与 P95 响应时间双轴曲线。" width="260">](../experimental/assets/arxiv-2025-kis-s-F2.png)<br>[读法](experimental-time.md#kis-s-f2) · [署名](../experimental/README.md#kis-s-f2) | 优先同 x 轴上下分图或颜色/标记明确对应的双轴图；在每面标注时间单位、采样窗、各序列和分位数定义、固定部署条件；不以两个异量纲曲线的交点暗示阈值或因果。 |
@@ -135,6 +137,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **面积、良率、单位良品面积成本与芯粒数延迟如何分轴？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F3.png" alt="Chiplet-Gym F3：各工艺良率及单位良品面积成本双轴曲线、芯粒数与归一化延迟曲线。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F3.png)<br>[读法](experimental-components.md#chiplet-gym-f3) · [署名](../experimental/README.md#chiplet-gym-f3) | 确有共享自变量时才用双轴，并让色彩代表配置、线样代表量纲，分别标明坐标和单位；不同自变量另分面。 |
 | **多目标芯粒设计对比，如何避免错读配置与归一化分母？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F12.png" alt="Chiplet-Gym F12：60、112芯粒与GPU的五个MLPerf模型吞吐、能效及三类归一化成本。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F12.png)<br>[读法](experimental-components.md#chiplet-gym-f12) · [署名](../experimental/README.md#chiplet-gym-f12) | 不同量纲分面，保持同一方案颜色；明确成本分母分别对应哪类基线，保留不同工艺与良率假设；轴范围及对数坐标清楚标注，图注与图例冲突时回到配置表。 |
 | **单位相同，为什么三组碳成本不能直接相加？**<br>[<img src="../experimental/assets/arxiv-2023-hi-carbon-F5.png" alt="HI carbon F5：三面堆叠柱分别为制造及封装、单次SP&R设计、摊销后总隐含碳。" width="260">](../experimental/assets/arxiv-2023-hi-carbon-F5.png)<br>[读法](experimental-components.md#hi-carbon-f5) · [署名](../experimental/README.md#hi-carbon-f5) | 分面保留相同配置顺序，但明确纵轴的分母和数量级；比较前将项目级设计支出按迭代次数与产量转换为每件成本，不能直接对同单位但不同统计对象的柱求和。 |
 | **从绝对碳排放到归一化比值，如何比较面积和工艺？**<br>[<img src="../experimental/assets/arxiv-2023-hi-carbon-F3.png" alt="HI carbon F3：左为面积与制造碳成本的色块图，右为四种工艺下单片与四芯粒的归一化柱状图。" width="260">](../experimental/assets/arxiv-2023-hi-carbon-F3.png)<br>[读法](experimental-components.md#hi-carbon-f3) · [署名](../experimental/README.md#hi-carbon-f3) | 绝对量与相对量分面；保留面积单位、良率贡献的原图图例，归一化柱逐组写明分母，不能比较不同分母下谁的绝对碳排放最少。 |
