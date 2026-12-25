@@ -153,3 +153,22 @@
 **数据 → 画法：** 对数坐标以1×为视觉中线可同时展示相对基准更优与更差的结果；注明比值方向、分母及模型/测量来源。如需绝对功耗比较另给W与时间。 对读 [F12：部署边界](design-specialized.md#sage-integration-boundaries) 与 [F13：端到端性能](experimental-sensitivity-continued.md#sage-f13)。
 
 </details>
+
+<a id="chime-f16"></a>
+## 原图卡：通信开销百分比与系统能耗构成：同图不同口径
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![CHIME F16：左六种预填充/解码批量组合的PCIe开销百分比；右四种配置的能耗堆叠，FC、Attn、BG、Other。](../experimental/assets/isca-2026-chime-F16.png)](../experimental/assets/isca-2026-chime-F16.png)
+
+**F16，物理 p12，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chime-f16) · [原文](https://arxiv.org/pdf/2504.17584v2#page=12)。
+
+**先看图：** PCIe开销百分点降低能否直接推出系统能耗降低同样比例？能耗面板的GPU柱真的为1吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+左图P/D标签按图注分别编码预填充与解码的批量及token长度，单位是PCIe开销百分比，并非数据流量或绝对传输时间。§VII-C讨论通信重叠带来的开销降低；右图§VII-D是模拟器与组件模型的能耗分解，不能代入左图百分比推导总焦耳。右图图注声称GPU能耗归一化为1，但可见GPU柱高度约0.86，而HBM-PIM柱约1；保留图内与图注不一致，不自行调换标签或重算文中的40%能耗降低。
+
+**数据 → 画法：** 不同量纲或统计范围并列时加面板标题并明确基准；构成量需用同一绝对或归一化总量的堆叠柱，并且对照正文和图中的基线后才做定量推断。 对读 [F6/F7：目标分工和流水](design-specialized.md#chime-placement-pipeline) 与同版 [F12/F13](experimental-sensitivity-continued.md#chime-f12)。
+
+</details>

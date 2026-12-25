@@ -255,6 +255,9 @@
 | 不同负载的吞吐量：OOM 时更换归一化基线 | 分类负载做成共享图例的小多图，保留失败状态及其原因；若不得不换归一化参照，应在该组直接标出分母或另给绝对吞吐量，使OOM不会被误读成零值。 | [CHIME F11](experimental-sensitivity-continued.md#chime-f11) |
 | 容量扫描中的批量、吞吐量与每批延迟三指标 | 针对容量与性能权衡，可用按容量递增的组柱加右轴折线，明确每个指标、分母、采样粒度及数据点；若要推导请求级体验，另给请求级统计和时延分布。 | [CHIME F12](experimental-sensitivity-continued.md#chime-f12) |
 | 双资源扩展：单独变化和同步变化的分组柱 | 对两个可能瓶颈，画仅改A、仅改B、同时改A/B三组，并标明不变的控制变量；资源倍数放图例，所得吞吐速度比放纵轴。组名、数据和正文复核不一致时保留原始证据。 | [CHIME F13](experimental-sensitivity-continued.md#chime-f13) |
+| 硬件消融：两种注意力类型与超轴延迟标注 | 局部消融用同一参照的低为优延迟柱；大值过轴可标明具体倍率并清晰画出截断，或改用对数尺度；分组注明上下文长度和注意力类型，另提供绝对时长满足跨组比较。 | [CHIME F14](experimental-components-continued.md#chime-f14) |
+| 容量变化下吞吐量与 token 间隔的双指标对照 | 若资源变化同时影响吞吐和延迟，可用图例清晰区分的并列双指标柱或上下共享横轴的小多图；明确1×对应的绝对容量和各指标分母、优化方向，避免双轴同数值造成误读。 | [CHIME F15](experimental-sensitivity-continued.md#chime-f15) |
+| 通信开销百分比与系统能耗构成：同图不同口径 | 不同量纲或统计范围并列时加面板标题并明确基准；构成量需用同一绝对或归一化总量的堆叠柱，并且对照正文和图中的基线后才做定量推断。 | [CHIME F16](experimental-cost-continued.md#chime-f16) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

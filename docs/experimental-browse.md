@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **260 张实验原图（52 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **263 张实验原图（52 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -99,6 +99,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **容量变化下吞吐量与 token 间隔的双指标对照**<br>[<img src="../experimental/assets/isca-2026-chime-F15.png" alt="CHIME F15：GPT-175B和QWEN-72B，1×/1.5×/2×容量，以不同填充符号区分吞吐柱与TBT柱。" width="260">](../experimental/assets/isca-2026-chime-F15.png)<br>[读法](experimental-sensitivity-continued.md#chime-f15) · [署名](../experimental/README.md#chime-f15) | 若资源变化同时影响吞吐和延迟，可用图例清晰区分的并列双指标柱或上下共享横轴的小多图；明确1×对应的绝对容量和各指标分母、优化方向，避免双轴同数值造成误读。 |
 | **双资源扩展：单独变化和同步变化的分组柱**<br>[<img src="../experimental/assets/isca-2026-chime-F13.png" alt="CHIME F13：GPT-175B与QWEN-72B，Bw-only、Cap-only、Bw-Cap三种资源选择，1/2/4/8×。" width="260">](../experimental/assets/isca-2026-chime-F13.png)<br>[读法](experimental-sensitivity-continued.md#chime-f13) · [署名](../experimental/README.md#chime-f13) | 对两个可能瓶颈，画仅改A、仅改B、同时改A/B三组，并标明不变的控制变量；资源倍数放图例，所得吞吐速度比放纵轴。组名、数据和正文复核不一致时保留原始证据。 |
 | **容量扫描中的批量、吞吐量与每批延迟三指标**<br>[<img src="../experimental/assets/isca-2026-chime-F12.png" alt="CHIME F12：GPT-175B与QWEN-72B；GPU、HBM-PIM、C-20%至C-80%、CHIME，两种柱和折线。" width="260">](../experimental/assets/isca-2026-chime-F12.png)<br>[读法](experimental-sensitivity-continued.md#chime-f12) · [署名](../experimental/README.md#chime-f12) | 针对容量与性能权衡，可用按容量递增的组柱加右轴折线，明确每个指标、分母、采样粒度及数据点；若要推导请求级体验，另给请求级统计和时延分布。 |
 | **不同负载的吞吐量：OOM 时更换归一化基线**<br>[<img src="../experimental/assets/isca-2026-chime-F11.png" alt="CHIME F11：四种请求轨迹×三个模型，六种配置的归一化吞吐量；OPT-66B两组GPU OOM。" width="260">](../experimental/assets/isca-2026-chime-F11.png)<br>[读法](experimental-sensitivity-continued.md#chime-f11) · [署名](../experimental/README.md#chime-f11) | 分类负载做成共享图例的小多图，保留失败状态及其原因；若不得不换归一化参照，应在该组直接标出分母或另给绝对吞吐量，使OOM不会被误读成零值。 |

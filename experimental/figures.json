@@ -4941,6 +4941,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VII-B说明基线为1 rankset、512GB，Bw-only只扩大带宽，Cap-only只扩大容量，Bw-Cap同时扩大两项；在OpenR1上计算1000个请求的平均吞吐量，相对基础配置1×。图中GPT-175B的8×带宽柱约2.28、容量柱约1.01，而正文按“capacity or bandwidth”的排列分别写2.28×与1.01×，图文次序不一致，未替作者调换标签；同步扩展正文报告8.23×。两组图量程也不同，不能据此宣称任意系统资源扩展都线性加速。"
+    },
+    {
+      "id": "isca-2026-chime-f14",
+      "source_id": "isca-2026-chime",
+      "figure": "F14",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-chime-F14.png",
+      "sha256": "91d12e5fd0af72cdccdd246c833d498126c07a044426b89606ea81ec45f6ff2e",
+      "width": 1518,
+      "height": 546,
+      "crop_box_pdf_points": [
+        48,
+        161,
+        301,
+        252
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注以CHIME朴素实现Base的时延为1。图内R-DP一系列柱超过显示上限1.2，用红色数字记录实际归一化值；MHA/GQA两组的Base绝对延迟未给出。§VII-C分别讨论数据重排和流水作用，图展示不同配置的完成时间而非独立可加贡献；+号的含义须结合实现说明。CPU重排代价是作者估计的读写访问耗时，整体是模拟评价，不能说是实体硬件测量。"
+    },
+    {
+      "id": "isca-2026-chime-f15",
+      "source_id": "isca-2026-chime",
+      "figure": "F15",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-chime-F15.png",
+      "sha256": "e61384e196c44b609d510795eb6790bf1cbff9dd420a7b2a0a01e3c3fd65cb15",
+      "width": 1512,
+      "height": 456,
+      "crop_box_pdf_points": [
+        311,
+        49,
+        563,
+        125
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注明确1×分别为GPT-175B的2TB和QWEN-72B的1TB。左右轴均为归一化指标，但吞吐量高为优，平均Time-between-Tokens低为优，不等于TTFT或整个请求延迟。图中1× Base两指标显示1，图注并未独立详述每个轴的具体归一化计算。§VII-C讨论两种调度方法及最多70.93%的TBT降低；不是所有配置相同收益。"
+    },
+    {
+      "id": "isca-2026-chime-f16",
+      "source_id": "isca-2026-chime",
+      "figure": "F16",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-chime-F16.png",
+      "sha256": "20d0df90a59498626fc37e1f6c9416544331742819c0b98bbe8a41bca9f68c4f",
+      "width": 1512,
+      "height": 576,
+      "crop_box_pdf_points": [
+        311,
+        171,
+        563,
+        267
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "左图P/D标签按图注分别编码预填充与解码的批量及token长度，单位是PCIe开销百分比，并非数据流量或绝对传输时间。§VII-C讨论通信重叠带来的开销降低；右图§VII-D是模拟器与组件模型的能耗分解，不能代入左图百分比推导总焦耳。右图图注声称GPU能耗归一化为1，但可见GPU柱高度约0.86，而HBM-PIM柱约1；保留图内与图注不一致，不自行调换标签或重算文中的40%能耗降低。"
     }
   ],
   "sources": {
@@ -5998,8 +6055,8 @@
       "url": "https://arxiv.org/pdf/2504.17584v2",
       "bytes": 1427323,
       "sha256": "b8d1941104e11cb18c57cc767c788091869ab7bb4056d6ae4dbca499f0ed5f35",
-      "license_evidence": "Exact v2 CC BY 4.0 at https://arxiv.org/abs/2504.17584v2; PDF SHA-256 identical to earlier F6/F7 license records. Complete F11/F12/F13, captions and §VII-A/B inspected; no separate third-party chart attribution.",
-      "modifications": "Whole F11/F12/F13 physical pp11/12 individually cropped and rasterized at 432 dpi; all panels, axes, legends, OOM marks and figure labels retained; captions excluded, no redraw.",
+      "license_evidence": "Exact v2 CC BY 4.0 at https://arxiv.org/abs/2504.17584v2; PDF SHA-256 identical to earlier F6/F7 license records. Complete F11/F12/F13, captions and §VII-A/B inspected; no separate third-party chart attribution. Matching v2 exact source CC BY 4.0. F14/F15/F16 figures and captions and §VII-C/D reviewed; no separate third-party chart attribution.",
+      "modifications": "Whole F11/F12/F13 physical pp11/12 individually cropped and rasterized at 432 dpi; all panels, axes, legends, OOM marks and figure labels retained; captions excluded, no redraw. Complete F14/F15/F16 printed on physical p12, rasterized at 432 dpi; retain both panels, cutoff labels, axes and legends; exclude captions; no redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

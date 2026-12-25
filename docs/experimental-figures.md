@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **260 张实验原图（52 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **263 张实验原图（52 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,9 +10,9 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/isca-2026-dcc-F15.png" alt="DCC F15：Online/Offline DCC随Batch ID的Speedup轨迹，左侧冷启动区域及局部放大框。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/micro-2025-omnisim-F8.png" alt="OmniSim F8：目标时钟周期、Co-sim与OmniSim模拟秒数、前端编译与核心执行堆叠秒数三面板。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/isca-2026-chime-F13.png" alt="CHIME F13：GPT-175B与QWEN-72B，Bw-only、Cap-only、Bw-Cap三种资源选择，1/2/4/8×。" width="240">](experimental-browse.md#browse-sensitivity) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2022-photofourier-F11.png" alt="PhotoFourier F11：CG与NG面积饼图，合计108.2与115.3平方毫米，Lens、Waveguide routing、CMOS tile等组件百分比。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/hpca-2026-sage-F16.png" alt="SAGe F16：五个输入与GMean，四种配置，0.1、1、10、100对数能耗降低倍数，以1为水平参考。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
+| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/isca-2026-chime-F15.png" alt="CHIME F15：GPT-175B和QWEN-72B，1×/1.5×/2×容量，以不同填充符号区分吞吐柱与TBT柱。" width="240">](experimental-browse.md#browse-sensitivity) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/isca-2026-chime-F14.png" alt="CHIME F14：MHA/GQA两组，Token Length 512–8192，R-DP、Base、+Relayout、+Pipeline四类延迟柱，红字超轴标注。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/isca-2026-chime-F16.png" alt="CHIME F16：左六种预填充/解码批量组合的PCIe开销百分比；右四种配置的能耗堆叠，FC、Attn、BG、Other。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -24,9 +24,9 @@
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
-- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：31 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：8 张完整原图。
-- [分解、消融与内部指标（续）](experimental-components-continued.md)：17 张完整原图。
+- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：32 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：9 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：18 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -1089,6 +1089,9 @@
 <a id="chime-f13"></a>
 [chime-f13](experimental-sensitivity-continued.md#chime-f13)
 
+<a id="chime-f15"></a>
+[chime-f15](experimental-sensitivity-continued.md#chime-f15)
+
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)
 
@@ -1112,6 +1115,9 @@
 
 <a id="sage-f16"></a>
 [sage-f16](experimental-cost-continued.md#sage-f16)
+
+<a id="chime-f16"></a>
+[chime-f16](experimental-cost-continued.md#chime-f16)
 
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)
@@ -1163,6 +1169,9 @@
 
 <a id="photofourier-f11"></a>
 [photofourier-f11](experimental-components-continued.md#photofourier-f11)
+
+<a id="chime-f14"></a>
+[chime-f14](experimental-components-continued.md#chime-f14)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

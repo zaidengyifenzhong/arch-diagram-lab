@@ -324,3 +324,22 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 当每个方案关注自身组成结构时可用并列饼图并标明绝对分母；若结论是跨方案组件的绝对面积变化，使用同单位分组或堆叠柱会更直观。图例保持对象身份一致，不能让扇区比例替代总量。 对读 [F4/F5/F9：光子计算、器件与数据布局](design-systems.md#photofourier-pfcu)。
 
 </details>
+
+<a id="chime-f14"></a>
+## 原图卡：硬件消融：两种注意力类型与超轴延迟标注
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![CHIME F14：MHA/GQA两组，Token Length 512–8192，R-DP、Base、+Relayout、+Pipeline四类延迟柱，红字超轴标注。](../experimental/assets/isca-2026-chime-F14.png)](../experimental/assets/isca-2026-chime-F14.png)
+
+**F14，物理 p12，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chime-f14) · [原文](https://arxiv.org/pdf/2504.17584v2#page=12)。
+
+**先看图：** 红色4.510等数字是柱高1.2还是实际可读的完整相对延迟？为什么不能直接将两种注意力的归一化延迟比较为绝对秒数？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注以CHIME朴素实现Base的时延为1。图内R-DP一系列柱超过显示上限1.2，用红色数字记录实际归一化值；MHA/GQA两组的Base绝对延迟未给出。§VII-C分别讨论数据重排和流水作用，图展示不同配置的完成时间而非独立可加贡献；+号的含义须结合实现说明。CPU重排代价是作者估计的读写访问耗时，整体是模拟评价，不能说是实体硬件测量。
+
+**数据 → 画法：** 局部消融用同一参照的低为优延迟柱；大值过轴可标明具体倍率并清晰画出截断，或改用对数尺度；分组注明上下文长度和注意力类型，另提供绝对时长满足跨组比较。 对读 [F6/F7：目标分工和流水](design-specialized.md#chime-placement-pipeline) 与同版 [F12/F13](experimental-sensitivity-continued.md#chime-f12)。
+
+</details>

@@ -598,3 +598,22 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 对两个可能瓶颈，画仅改A、仅改B、同时改A/B三组，并标明不变的控制变量；资源倍数放图例，所得吞吐速度比放纵轴。组名、数据和正文复核不一致时保留原始证据。 对读 [F6/F7：GPU–DIMM-PIM 分工及局部流水](design-specialized.md#chime-placement-pipeline)。
 
 </details>
+
+<a id="chime-f15"></a>
+## 原图卡：容量变化下吞吐量与 token 间隔的双指标对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![CHIME F15：GPT-175B和QWEN-72B，1×/1.5×/2×容量，以不同填充符号区分吞吐柱与TBT柱。](../experimental/assets/isca-2026-chime-F15.png)](../experimental/assets/isca-2026-chime-F15.png)
+
+**F15，物理 p12，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chime-f15) · [原文](https://arxiv.org/pdf/2504.17584v2#page=12)。
+
+**先看图：** 1×容量在两个模型中等同于同样多的内存吗？为什么吞吐和TBT数值相等时也不能互相替换？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注明确1×分别为GPT-175B的2TB和QWEN-72B的1TB。左右轴均为归一化指标，但吞吐量高为优，平均Time-between-Tokens低为优，不等于TTFT或整个请求延迟。图中1× Base两指标显示1，图注并未独立详述每个轴的具体归一化计算。§VII-C讨论两种调度方法及最多70.93%的TBT降低；不是所有配置相同收益。
+
+**数据 → 画法：** 若资源变化同时影响吞吐和延迟，可用图例清晰区分的并列双指标柱或上下共享横轴的小多图；明确1×对应的绝对容量和各指标分母、优化方向，避免双轴同数值造成误读。 对读 [F6/F7：目标分工和流水](design-specialized.md#chime-placement-pipeline) 与同版 [F12/F13](experimental-sensitivity-continued.md#chime-f12)。
+
+</details>

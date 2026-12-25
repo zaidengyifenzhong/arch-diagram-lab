@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 52 篇、260 张实验原图：其中固定样本论文 11 篇／60 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 52 篇、263 张实验原图：其中固定样本论文 11 篇／63 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -3392,3 +3392,42 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F13图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F13以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="chime-f14"></a>
+## CHIME F14：硬件消融：两种注意力类型与超轴延迟标注
+
+[原文物理 p12](https://arxiv.org/pdf/2504.17584v2#page=12) · [读图与统计边界](../docs/experimental-components-continued.md#chime-f14)
+
+![CHIME F14：MHA/GQA两组，Token Length 512–8192，R-DP、Base、+Relayout、+Pipeline四类延迟柱，红字超轴标注。](assets/isca-2026-chime-F14.png)
+
+署名：Qingyuan Liu、Liyan Chen、Haocheng Wang、Yanning Yang、Dong Du、Zhigang Mao、Naifeng Jing、Yubin Xia、Haibo Chen。*CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM*。[arXiv DOI 10.48550/arXiv.2504.17584](https://doi.org/10.48550/arXiv.2504.17584)。固定样本论文独立实验轨；17页 [arXiv:2504.17584v2](https://arxiv.org/abs/2504.17584v2) PDF，不混用正式会议版图号及许可。源文件 1,427,323 字节，SHA-256 `b8d1941104e11cb18c57cc767c788091869ab7bb4056d6ae4dbca499f0ed5f35`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F14图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F14以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="chime-f15"></a>
+## CHIME F15：容量变化下吞吐量与 token 间隔的双指标对照
+
+[原文物理 p12](https://arxiv.org/pdf/2504.17584v2#page=12) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#chime-f15)
+
+![CHIME F15：GPT-175B和QWEN-72B，1×/1.5×/2×容量，以不同填充符号区分吞吐柱与TBT柱。](assets/isca-2026-chime-F15.png)
+
+署名：Qingyuan Liu、Liyan Chen、Haocheng Wang、Yanning Yang、Dong Du、Zhigang Mao、Naifeng Jing、Yubin Xia、Haibo Chen。*CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM*。[arXiv DOI 10.48550/arXiv.2504.17584](https://doi.org/10.48550/arXiv.2504.17584)。固定样本论文独立实验轨；17页 [arXiv:2504.17584v2](https://arxiv.org/abs/2504.17584v2) PDF，不混用正式会议版图号及许可。源文件 1,427,323 字节，SHA-256 `b8d1941104e11cb18c57cc767c788091869ab7bb4056d6ae4dbca499f0ed5f35`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F15图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F15以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="chime-f16"></a>
+## CHIME F16：通信开销百分比与系统能耗构成：同图不同口径
+
+[原文物理 p12](https://arxiv.org/pdf/2504.17584v2#page=12) · [读图与统计边界](../docs/experimental-cost-continued.md#chime-f16)
+
+![CHIME F16：左六种预填充/解码批量组合的PCIe开销百分比；右四种配置的能耗堆叠，FC、Attn、BG、Other。](assets/isca-2026-chime-F16.png)
+
+署名：Qingyuan Liu、Liyan Chen、Haocheng Wang、Yanning Yang、Dong Du、Zhigang Mao、Naifeng Jing、Yubin Xia、Haibo Chen。*CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM*。[arXiv DOI 10.48550/arXiv.2504.17584](https://doi.org/10.48550/arXiv.2504.17584)。固定样本论文独立实验轨；17页 [arXiv:2504.17584v2](https://arxiv.org/abs/2504.17584v2) PDF，不混用正式会议版图号及许可。源文件 1,427,323 字节，SHA-256 `b8d1941104e11cb18c57cc767c788091869ab7bb4056d6ae4dbca499f0ed5f35`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F16图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F16以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

@@ -873,7 +873,7 @@ Ci 取任务时先查自己的 Master，空了才查自己的 Auxiliary，取到
 [原文来源](https://arxiv.org/pdf/2504.17584v2)
 CHIME · arXiv v2固定版本；不独立断言正式会议身份或出版商版本一致。本轮仅F6/F7，其余图未在本轮审核范围。
 
-[查看2个已收录图示条目](../gallery/papers/isca-2026-chime.md)；独立实验轨：[F11/F12/F13](../docs/experimental-sensitivity-continued.md#chime-f11)（3张原图，OOM归一化、批量与吞吐分解、带宽及容量扩展）。
+[查看2个已收录图示条目](../gallery/papers/isca-2026-chime.md)；独立实验轨：[F11/F12/F13](../docs/experimental-sensitivity-continued.md#chime-f11)、[F14](../docs/experimental-components-continued.md#chime-f14)、[F15](../docs/experimental-sensitivity-continued.md#chime-f15)、[F16](../docs/experimental-cost-continued.md#chime-f16)（6张原图，含归一化、扩展、消融、调度、通信开销及能耗）。
 
 ## DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures
 研究对象：编译器、语言与中间表示 / DCC PIM内核编译器
