@@ -721,3 +721,22 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 **数据 → 画法：** 估计值与测量配对用散点描述关系；如要验证数值校准，再报告匹配单位、残差或相对误差分布，不凭目测相关声称模型准确。 对读 [F3 目标描述](design-execution.md#chassis-target-description) 与 [F1 候选迭代](design-execution.md#chassis-candidate-loop)，设计描述不是性能或精度保证。
 
 </details>
+
+<a id="dicephy-f12"></a>
+## 原图卡：DICE PHY F12：真实芯片与模拟的核间最大延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![真实 AMD EPYC、DICE 与 HG 源核至目标核最大通信延迟曲线](../experimental/assets/isca-2026-dicephy-F12.png)](../experimental/assets/isca-2026-dicephy-F12.png)
+
+**F12，物理 p10，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f12) · [原文](https://arxiv.org/pdf/2607.24221v2#page=10)。
+
+**先看图：** 横轴是经过的时间，还是目标核编号？六条线等于覆盖所有48个源核吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-B1 在 gem5 全系统模式及真实 AMD EPYC 9454P（8 CCD×6核）运行 C2C 基准，用 CPU 亲和性及 Linux 时间戳评估。图中每个模型族展示来自 CCD 0 的6个源核与其余47核配对的最大 C2C 周期数；不是所有源核的全矩阵，也非平均延迟或 P99。排除片内测量后 HG/DICE RMSE 分别141.2/89.5周期，以实际平均最大延迟304.6周期归一化是46.4%/29.4%，差17个百分点而非17%相对降低。邻近表V是平均 C2C 的另一组验证，不能与此图最大延迟混用；文中另说明单个 PHY 参数缺乏独立实测验证。
+
+**数据 → 画法：** 以同一物理映射索引对齐实测与模拟；保留片内／跨片界限和最大值、均值等统计定义，不把索引线图当时间序列。 对读 [F2 目标物理层模型](design-systems.md#dice-model-parameters) 与 [F11 路由器反馈](design-systems.md#dice-router-feedback)，区分目标系统行为与仿真器宿主机运行代价。
+
+</details>

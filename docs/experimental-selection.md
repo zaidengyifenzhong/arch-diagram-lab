@@ -279,6 +279,11 @@
 | Chassis F8：九种目标的精度—速度前沿分面 | 多个平台的同一双目标权衡可以分面，但应写明组内参照及坐标范围；若绝对比较才需要统一单位。 | [Chassis F8](experimental-sensitivity-continued.md#chassis-f8) |
 | Chassis F9：同一数据更换速度比参照 | 相同结果有两种合理基线时并列展示原始基线与比较对象基线，用1区分领先与落后；不能把归一化结果当成新增独立实验。 | [Chassis F9](experimental-sensitivity-continued.md#chassis-f9) |
 | Chassis F10：估计成本与实测时间的散点关系 | 估计值与测量配对用散点描述关系；如要验证数值校准，再报告匹配单位、残差或相对误差分布，不凭目测相关声称模型准确。 | [Chassis F10](experimental-validation.md#chassis-f10) |
+| DICE PHY F3：目标网络延迟分解与 IPC | 同时呈现机制开销和系统结论时用匹配负载顺序的上下分面，分开标注单位与参照；再以实际硬件数据单独验证模型。 | [DICEPHY F3](experimental-components-continued.md#dicephy-f3) |
+| DICE PHY F12：真实芯片与模拟的核间最大延迟 | 以同一物理映射索引对齐实测与模拟；保留片内／跨片界限和最大值、均值等统计定义，不把索引线图当时间序列。 | [DICEPHY F12](experimental-validation.md#dicephy-f12) |
+| DICE PHY F21：宿主机 gem5 运行开销组成 | 宿主机时间分解用100%堆叠呈现各组件份额，若关心模拟速度另报告墙钟秒数及同配置基线；勿混同目标系统周期。 | [DICEPHY F21](experimental-components-continued.md#dicephy-f21) |
+| DICE PHY F22：采样时间序列、直方图与 IPC 对照 | 同一负载用顺序采样、分布和系统指标三个视图回答不同问题；显式标出失败值及基线，报告均值和尾部而非仅均值。 | [DICEPHY F22](experimental-time.md#dicephy-f22) |
+| DICE PHY F23：单线程与多线程的模拟时间归一化 | 多指标并列分面，统一图例；被截断柱保留实际标签，最好另用明确断轴或合适刻度，写清每个线程配置的归一化基准。 | [DICEPHY F23](experimental-components-continued.md#dicephy-f23) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 56 篇、284 张实验原图：其中固定样本论文 15 篇／84 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 57 篇、289 张实验原图：其中固定样本论文 16 篇／89 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -3704,3 +3704,68 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F10以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="dicephy-f3"></a>
+## DICEPHY F3：DICE PHY F3：目标网络延迟分解与 IPC
+
+[原文物理 p2](https://arxiv.org/pdf/2607.24221v2#page=2) · [读图与统计边界](../docs/experimental-components-continued.md#dicephy-f3)
+
+![三种目标系统模型逐负载的分解堆叠柱和 IPC 分组柱](assets/isca-2026-dicephy-F3.png)
+
+署名：Rashid Aligholipour、Stefanos Kaxiras、Yuan Yao。*DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation*。[arXiv DOI 10.48550/arXiv.2607.24221](https://doi.org/10.48550/arXiv.2607.24221)。固定样本论文独立实验轨；15页 [arXiv:2607.24221v2](https://arxiv.org/abs/2607.24221v2) PDF，不混用正式会议版图号及许可。源文件 2,697,425 字节，SHA-256 `51b4500eacf8b0183f528ebd0ce3b18a1510472c892548f51944459883862992`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F3图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F3以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="dicephy-f12"></a>
+## DICEPHY F12：DICE PHY F12：真实芯片与模拟的核间最大延迟
+
+[原文物理 p10](https://arxiv.org/pdf/2607.24221v2#page=10) · [读图与统计边界](../docs/experimental-validation.md#dicephy-f12)
+
+![真实 AMD EPYC、DICE 与 HG 源核至目标核最大通信延迟曲线](assets/isca-2026-dicephy-F12.png)
+
+署名：Rashid Aligholipour、Stefanos Kaxiras、Yuan Yao。*DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation*。[arXiv DOI 10.48550/arXiv.2607.24221](https://doi.org/10.48550/arXiv.2607.24221)。固定样本论文独立实验轨；15页 [arXiv:2607.24221v2](https://arxiv.org/abs/2607.24221v2) PDF，不混用正式会议版图号及许可。源文件 2,697,425 字节，SHA-256 `51b4500eacf8b0183f528ebd0ce3b18a1510472c892548f51944459883862992`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F12图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F12以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="dicephy-f21"></a>
+## DICEPHY F21：DICE PHY F21：宿主机 gem5 运行开销组成
+
+[原文物理 p12](https://arxiv.org/pdf/2607.24221v2#page=12) · [读图与统计边界](../docs/experimental-components-continued.md#dicephy-f21)
+
+![每个负载的百分比堆叠图，区分 Core/Ruby 与 PHY 模拟开销](assets/isca-2026-dicephy-F21.png)
+
+署名：Rashid Aligholipour、Stefanos Kaxiras、Yuan Yao。*DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation*。[arXiv DOI 10.48550/arXiv.2607.24221](https://doi.org/10.48550/arXiv.2607.24221)。固定样本论文独立实验轨；15页 [arXiv:2607.24221v2](https://arxiv.org/abs/2607.24221v2) PDF，不混用正式会议版图号及许可。源文件 2,697,425 字节，SHA-256 `51b4500eacf8b0183f528ebd0ce3b18a1510472c892548f51944459883862992`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F21图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F21以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="dicephy-f22"></a>
+## DICEPHY F22：DICE PHY F22：采样时间序列、直方图与 IPC 对照
+
+[原文物理 p13](https://arxiv.org/pdf/2607.24221v2#page=13) · [读图与统计边界](../docs/experimental-time.md#dicephy-f22)
+
+![bfs 的采样 flit 延迟、密度直方和三个负载的 IPC 柱](assets/isca-2026-dicephy-F22.png)
+
+署名：Rashid Aligholipour、Stefanos Kaxiras、Yuan Yao。*DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation*。[arXiv DOI 10.48550/arXiv.2607.24221](https://doi.org/10.48550/arXiv.2607.24221)。固定样本论文独立实验轨；15页 [arXiv:2607.24221v2](https://arxiv.org/abs/2607.24221v2) PDF，不混用正式会议版图号及许可。源文件 2,697,425 字节，SHA-256 `51b4500eacf8b0183f528ebd0ce3b18a1510472c892548f51944459883862992`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F22图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F22以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="dicephy-f23"></a>
+## DICEPHY F23：DICE PHY F23：单线程与多线程的模拟时间归一化
+
+[原文物理 p13](https://arxiv.org/pdf/2607.24221v2#page=13) · [读图与统计边界](../docs/experimental-components-continued.md#dicephy-f23)
+
+![左平均加载延迟、右执行时间，四种线程与模型组合有超轴标注数值](assets/isca-2026-dicephy-F23.png)
+
+署名：Rashid Aligholipour、Stefanos Kaxiras、Yuan Yao。*DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation*。[arXiv DOI 10.48550/arXiv.2607.24221](https://doi.org/10.48550/arXiv.2607.24221)。固定样本论文独立实验轨；15页 [arXiv:2607.24221v2](https://arxiv.org/abs/2607.24221v2) PDF，不混用正式会议版图号及许可。源文件 2,697,425 字节，SHA-256 `51b4500eacf8b0183f528ebd0ce3b18a1510472c892548f51944459883862992`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F23图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F23以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

@@ -5397,6 +5397,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§7 比较547个基准及9个目标输出的估计成本与实测时间（ms），横轴是目标成本模型的数值，非固定毫秒单位；各子图纵横范围不同。作者只报告中等至较强正相关，并列出异常点可能来自输入相关操作代价、库缓存效果等。没有统一 y=x 校准线、误差界或每目标相关系数，不能从正相关推出逐点准确预测。"
+    },
+    {
+      "id": "isca-2026-dicephy-f3",
+      "source_id": "isca-2026-dicephy",
+      "figure": "F3",
+      "physical_page": 2,
+      "asset": "assets/isca-2026-dicephy-F3.png",
+      "sha256": "7494b9347482d84acfbdd35425ad83ebfde36162bcb4e1cec59f1f2f36d1a961",
+      "width": 1482,
+      "height": 1254,
+      "crop_box_pdf_points": [
+        54,
+        49,
+        301,
+        258
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§I 对比32核单片 Mono、固定延迟 HeteroGarnet (HG) 与详细 PHY 模型 DICE。面板(a)按基准对比归一化平均包延迟分项，包含 NI、Network、Encode、SerDes、Decode；(b)为相对单片的 IPC，不是加速时间百分比。HG 与 DICE 的 IPC 差异随负载改变而非单向；§IV-A 为 gem5 SE 的架构评估，不是量产硬件实测。上方各阶段总和是一项延迟，下方是系统级结果，不能直接把某阶段比例反推为 IPC 损失。"
+    },
+    {
+      "id": "isca-2026-dicephy-f12",
+      "source_id": "isca-2026-dicephy",
+      "figure": "F12",
+      "physical_page": 10,
+      "asset": "assets/isca-2026-dicephy-F12.png",
+      "sha256": "a66aed9bf443a4229ac641cd52fea28d81d59fbbbc2976e2260d2704f7223636",
+      "width": 1488,
+      "height": 696,
+      "crop_box_pdf_points": [
+        317,
+        29,
+        565,
+        145
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-B1 在 gem5 全系统模式及真实 AMD EPYC 9454P（8 CCD×6核）运行 C2C 基准，用 CPU 亲和性及 Linux 时间戳评估。图中每个模型族展示来自 CCD 0 的6个源核与其余47核配对的最大 C2C 周期数；不是所有源核的全矩阵，也非平均延迟或 P99。排除片内测量后 HG/DICE RMSE 分别141.2/89.5周期，以实际平均最大延迟304.6周期归一化是46.4%/29.4%，差17个百分点而非17%相对降低。邻近表V是平均 C2C 的另一组验证，不能与此图最大延迟混用；文中另说明单个 PHY 参数缺乏独立实测验证。"
+    },
+    {
+      "id": "isca-2026-dicephy-f21",
+      "source_id": "isca-2026-dicephy",
+      "figure": "F21",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-dicephy-F21.png",
+      "sha256": "0368e4756d68cb908c823e11c4b239c982cf2b2b2391528faed1f2b598d535df",
+      "width": 1500,
+      "height": 552,
+      "crop_box_pdf_points": [
+        315,
+        48,
+        565,
+        140
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-C 使用 Linux perf_event 对 gem5 宿主机运行进行剖析，35dB基线 SNR 下每柱归一化到对应负载的运行时间，Core+Ruby 为原模拟组件，另外三色来自 DICE 的计算。论文报告新增开销0.3–26.1%、平均9.2%；百分比堆叠反映构成，不能从图直接推定各负载绝对运行时间，亦不能把红色份额当作相对独立 HG 总墙钟时间的精确减速比。F3 的目标包延迟与此图宿主机模拟执行时间是两个层面。"
+    },
+    {
+      "id": "isca-2026-dicephy-f22",
+      "source_id": "isca-2026-dicephy",
+      "figure": "F22",
+      "physical_page": 13,
+      "asset": "assets/isca-2026-dicephy-F22.png",
+      "sha256": "6dc998677dc87f31a34fc9e971b49c13a9c9c7e36af0be7bb5ff6050dc32b294",
+      "width": 1500,
+      "height": 1416,
+      "crop_box_pdf_points": [
+        51,
+        48,
+        301,
+        284
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-D 每50,000个跨片 flit 抽取一次 bfs 访问延迟；横轴是抽样序号，不是墙钟时间。图(a)标注 HG/HG+/DICE 平均32.99/38.25/39.26周期，标准差7.95/9.85/11.74，最大值61/79/104；p13 正文将 HG 与 DICE 的两均值次序写反，此处依原图保留并注明。面板(b)显示密度（%）及采样最大值，不是 CDF 或 P99；面板(c)以 HG 的 IPC 归一化，纵轴从0.85起，bc 的 HG+ 因长积压导致仿真失败，不能当零。三个模型均为仿真；固定均值校准不能说明其分布与性能都吻合。"
+    },
+    {
+      "id": "isca-2026-dicephy-f23",
+      "source_id": "isca-2026-dicephy",
+      "figure": "F23",
+      "physical_page": 13,
+      "asset": "assets/isca-2026-dicephy-F23.png",
+      "sha256": "e3b1248ccea5c96f3f1b1a041c153ed64cbf7ac3ef473d8ffb253a0cbdd4dabb",
+      "width": 1494,
+      "height": 546,
+      "crop_box_pdf_points": [
+        51,
+        336,
+        300,
+        427
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-D 用4 CCD×8核、全局共享 LLC 对比三种负载的单线程／多线程 HG 与 DICE，归一化到 Monolithic。左为平均 load 访问延迟、右为应用执行时间；绝不是相同量。XSBench 多线程 DICE 左侧10.64、右侧9.53，数值标签超出4的轴界，需读标签而非柱高。作者未在图注明确单、多线程参照是否同一绝对时间，不能从归一化值反推线程加速或不同配置的绝对时间。"
     }
   ],
   "sources": {
@@ -6538,6 +6633,23 @@
       "sha256": "5c9ffb562d8987c3421610fb76efb59b090329c57ce20c17335296fc2d7c5a01",
       "license_evidence": "Exact arXiv v3 CC BY 4.0 license previously verified in nonexperimental gallery; exact PDF SHA-256 matches gallery/licenses.json. F7–F10 visual contents, captions and §§6.2–7 checked for separate third-party credits; none found.",
       "modifications": "Whole F7/F8/F9/F10 cropped and rasterized at 432 dpi; captions and adjacent text excluded, figures unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "isca-2026-dicephy": {
+      "title": "DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation",
+      "authors": [
+        "Rashid Aligholipour",
+        "Stefanos Kaxiras",
+        "Yuan Yao"
+      ],
+      "version": "arXiv v2, accepted manuscript",
+      "doi": "10.48550/arXiv.2607.24221",
+      "url": "https://arxiv.org/pdf/2607.24221v2",
+      "bytes": 2697425,
+      "sha256": "51b4500eacf8b0183f528ebd0ce3b18a1510472c892548f51944459883862992",
+      "license_evidence": "Exact arXiv v2 CC BY 4.0 license previously verified; exact PDF SHA-256 matches gallery/licenses.json. F3, F12, F21–F23 visual contents, captions and §§I, IV-B1, IV-C/D reviewed for separate third-party credits; no separate image ownership identified.",
+      "modifications": "Whole F3/F12/F21/F22/F23 cropped and rasterized at 432 dpi; captions and adjacent text excluded, figures unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

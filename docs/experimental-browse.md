@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **284 张实验原图（56 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **289 张实验原图（57 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **DICE PHY F22：采样时间序列、直方图与 IPC 对照**<br>[<img src="../experimental/assets/isca-2026-dicephy-F22.png" alt="bfs 的采样 flit 延迟、密度直方和三个负载的 IPC 柱" width="260">](../experimental/assets/isca-2026-dicephy-F22.png)<br>[读法](experimental-time.md#dicephy-f22) · [署名](../experimental/README.md#dicephy-f22) | 同一负载用顺序采样、分布和系统指标三个视图回答不同问题；显式标出失败值及基线，报告均值和尾部而非仅均值。 |
 | **Tally F6：负载条件扫描与对齐的运行时间序列**<br>[<img src="../experimental/assets/asplos-2025-tally-F6.png" alt="左侧四个负载扫描面板；右侧按同一秒时间轴对齐请求数、P99 延迟、最佳努力任务吞吐" width="260">](../experimental/assets/asplos-2025-tally-F6.png)<br>[读法](experimental-time.md#tally-f6) · [署名](../experimental/README.md#tally-f6) | 参数扫描与随时间变化是两类横轴；同一事件对应多指标时用共享时间轴的纵向分面，明确聚合窗口和单位。 |
 | **代表性解码批次：GPU与PIM时间线重叠**<br>[<img src="../experimental/assets/isca-2026-chime-F17.png" alt="CHIME F17：GPU与CHIME PIM两行，S0/S1子批的Proj/FF、QKV Gen、ATTENTION和传输时间，横轴μs。" width="260">](../experimental/assets/isca-2026-chime-F17.png)<br>[读法](experimental-time.md#chime-f17) · [署名](../experimental/README.md#chime-f17) | 流水评价图按资源分别画横向时间条，统一时间单位，保留空闲和传输边界并注明层/批次的观察范围；若要证明普遍收益，另给完整工作负载统计与对照。 |
 | **在线编译冷启动的序列与局部放大**<br>[<img src="../experimental/assets/isca-2026-dcc-F15.png" alt="DCC F15：Online/Offline DCC随Batch ID的Speedup轨迹，左侧冷启动区域及局部放大框。" width="260">](../experimental/assets/isca-2026-dcc-F15.png)<br>[读法](experimental-time.md#dcc-f15) · [署名](../experimental/README.md#dcc-f15) | 画冷启动或稀疏异常的时间序列时用全程主图+同坐标局部放大、保留下降尖峰；横轴写批次或请求单位并报告总范围，有条件收敛不等于永久稳定。 |
@@ -58,6 +59,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **DICE PHY F12：真实芯片与模拟的核间最大延迟**<br>[<img src="../experimental/assets/isca-2026-dicephy-F12.png" alt="真实 AMD EPYC、DICE 与 HG 源核至目标核最大通信延迟曲线" width="260">](../experimental/assets/isca-2026-dicephy-F12.png)<br>[读法](experimental-validation.md#dicephy-f12) · [署名](../experimental/README.md#dicephy-f12) | 以同一物理映射索引对齐实测与模拟；保留片内／跨片界限和最大值、均值等统计定义，不把索引线图当时间序列。 |
 | **Chassis F10：估计成本与实测时间的散点关系**<br>[<img src="../experimental/assets/asplos-2025-chassis-F10.png" alt="九个目标估计成本对实测运行时间的散点分面" width="260">](../experimental/assets/asplos-2025-chassis-F10.png)<br>[读法](experimental-validation.md#chassis-f10) · [署名](../experimental/README.md#chassis-f10) | 估计值与测量配对用散点描述关系；如要验证数值校准，再报告匹配单位、残差或相对误差分布，不凭目测相关声称模型准确。 |
 | **Tally F5：多任务配对的延迟与吞吐对读**<br>[<img src="../experimental/assets/asplos-2025-tally-F5.png" alt="六种高优先级推理模型各有 P99 延迟与系统吞吐两个面板，横轴六种并发训练任务" width="260">](../experimental/assets/asplos-2025-tally-F5.png)<br>[读法](experimental-validation.md#tally-f5) · [署名](../experimental/README.md#tally-f5) | 多模型配对用同样的横轴顺序和颜色，按指标分行；独立轴范围需明确，保留基准定义与延迟—吞吐权衡。 |
 | **RTeAAL Sim F20：按宿主和目标设计分组的相对速度**<br>[<img src="../experimental/assets/asplos-2026-rteaal-F20.png" alt="四种宿主机、各目标 RTL 设计的三组归一化柱；超轴 ESSENT 柱标真实数值" width="260">](../experimental/assets/asplos-2026-rteaal-F20.png)<br>[读法](experimental-validation.md#rteaal-f20) · [署名](../experimental/README.md#rteaal-f20) | 跨工况归一化用同组基线、明确 1 的含义；若截断超高柱，逐个标数，注明配置选择规则和性能反例。 |

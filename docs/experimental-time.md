@@ -459,3 +459,22 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 参数扫描与随时间变化是两类横轴；同一事件对应多指标时用共享时间轴的纵向分面，明确聚合窗口和单位。 对读 [F3 kernel 执行变换](design-specialized.md#tally-kernel-transform) 与 [F4 调度条件](design-specialized.md#tally-scheduling-conditions)，机制图不能代替隔离效果测量。
 
 </details>
+
+<a id="dicephy-f22"></a>
+## 原图卡：DICE PHY F22：采样时间序列、直方图与 IPC 对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![bfs 的采样 flit 延迟、密度直方和三个负载的 IPC 柱](../experimental/assets/isca-2026-dicephy-F22.png)](../experimental/assets/isca-2026-dicephy-F22.png)
+
+**F22，物理 p13，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f22) · [原文](https://arxiv.org/pdf/2607.24221v2#page=13)。
+
+**先看图：** 将模拟平均延迟调得接近是否就对齐长尾？bc 缺失 HG+ 柱意味着零 IPC 吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-D 每50,000个跨片 flit 抽取一次 bfs 访问延迟；横轴是抽样序号，不是墙钟时间。图(a)标注 HG/HG+/DICE 平均32.99/38.25/39.26周期，标准差7.95/9.85/11.74，最大值61/79/104；p13 正文将 HG 与 DICE 的两均值次序写反，此处依原图保留并注明。面板(b)显示密度（%）及采样最大值，不是 CDF 或 P99；面板(c)以 HG 的 IPC 归一化，纵轴从0.85起，bc 的 HG+ 因长积压导致仿真失败，不能当零。三个模型均为仿真；固定均值校准不能说明其分布与性能都吻合。
+
+**数据 → 画法：** 同一负载用顺序采样、分布和系统指标三个视图回答不同问题；显式标出失败值及基线，报告均值和尾部而非仅均值。 对读 [F2 目标物理层模型](design-systems.md#dice-model-parameters) 与 [F11 路由器反馈](design-systems.md#dice-router-feedback)，区分目标系统行为与仿真器宿主机运行代价。
+
+</details>

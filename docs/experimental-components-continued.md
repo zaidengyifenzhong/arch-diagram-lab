@@ -362,3 +362,60 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 动机分析采用同组相邻的 100% 堆叠柱，明确分类口径；其后配独立耗时或代价图，不把占比当总量。 对读 [F14 工具流程](design-execution.md#rteaal-input-output)，先量化已有模拟器瓶颈，再解释张量表示设计。
 
 </details>
+
+<a id="dicephy-f3"></a>
+## 原图卡：DICE PHY F3：目标网络延迟分解与 IPC
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三种目标系统模型逐负载的分解堆叠柱和 IPC 分组柱](../experimental/assets/isca-2026-dicephy-F3.png)](../experimental/assets/isca-2026-dicephy-F3.png)
+
+**F3，物理 p2，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f3) · [原文](https://arxiv.org/pdf/2607.24221v2#page=2)。
+
+**先看图：** 上方多了 PHY 阶段，下方 IPC 一定按相同比例变化吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§I 对比32核单片 Mono、固定延迟 HeteroGarnet (HG) 与详细 PHY 模型 DICE。面板(a)按基准对比归一化平均包延迟分项，包含 NI、Network、Encode、SerDes、Decode；(b)为相对单片的 IPC，不是加速时间百分比。HG 与 DICE 的 IPC 差异随负载改变而非单向；§IV-A 为 gem5 SE 的架构评估，不是量产硬件实测。上方各阶段总和是一项延迟，下方是系统级结果，不能直接把某阶段比例反推为 IPC 损失。
+
+**数据 → 画法：** 同时呈现机制开销和系统结论时用匹配负载顺序的上下分面，分开标注单位与参照；再以实际硬件数据单独验证模型。 对读 [F2 目标物理层模型](design-systems.md#dice-model-parameters) 与 [F11 路由器反馈](design-systems.md#dice-router-feedback)，区分目标系统行为与仿真器宿主机运行代价。
+
+</details>
+
+<a id="dicephy-f21"></a>
+## 原图卡：DICE PHY F21：宿主机 gem5 运行开销组成
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![每个负载的百分比堆叠图，区分 Core/Ruby 与 PHY 模拟开销](../experimental/assets/isca-2026-dicephy-F21.png)](../experimental/assets/isca-2026-dicephy-F21.png)
+
+**F21，物理 p12，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f21) · [原文](https://arxiv.org/pdf/2607.24221v2#page=12)。
+
+**先看图：** 红色占比是目标芯片的包延迟占比吗？100%柱高为何不能给出每个负载的实际秒数？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-C 使用 Linux perf_event 对 gem5 宿主机运行进行剖析，35dB基线 SNR 下每柱归一化到对应负载的运行时间，Core+Ruby 为原模拟组件，另外三色来自 DICE 的计算。论文报告新增开销0.3–26.1%、平均9.2%；百分比堆叠反映构成，不能从图直接推定各负载绝对运行时间，亦不能把红色份额当作相对独立 HG 总墙钟时间的精确减速比。F3 的目标包延迟与此图宿主机模拟执行时间是两个层面。
+
+**数据 → 画法：** 宿主机时间分解用100%堆叠呈现各组件份额，若关心模拟速度另报告墙钟秒数及同配置基线；勿混同目标系统周期。 对读 [F2 目标物理层模型](design-systems.md#dice-model-parameters) 与 [F11 路由器反馈](design-systems.md#dice-router-feedback)，区分目标系统行为与仿真器宿主机运行代价。
+
+</details>
+
+<a id="dicephy-f23"></a>
+## 原图卡：DICE PHY F23：单线程与多线程的模拟时间归一化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左平均加载延迟、右执行时间，四种线程与模型组合有超轴标注数值](../experimental/assets/isca-2026-dicephy-F23.png)](../experimental/assets/isca-2026-dicephy-F23.png)
+
+**F23，物理 p13，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f23) · [原文](https://arxiv.org/pdf/2607.24221v2#page=13)。
+
+**先看图：** 柱子被截在4以内，XSBench 多线程是否只慢4倍？两种线程的1×参照是同一绝对时间吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-D 用4 CCD×8核、全局共享 LLC 对比三种负载的单线程／多线程 HG 与 DICE，归一化到 Monolithic。左为平均 load 访问延迟、右为应用执行时间；绝不是相同量。XSBench 多线程 DICE 左侧10.64、右侧9.53，数值标签超出4的轴界，需读标签而非柱高。作者未在图注明确单、多线程参照是否同一绝对时间，不能从归一化值反推线程加速或不同配置的绝对时间。
+
+**数据 → 画法：** 多指标并列分面，统一图例；被截断柱保留实际标签，最好另用明确断轴或合适刻度，写清每个线程配置的归一化基准。 对读 [F2 目标物理层模型](design-systems.md#dice-model-parameters) 与 [F11 路由器反馈](design-systems.md#dice-router-feedback)，区分目标系统行为与仿真器宿主机运行代价。
+
+</details>
