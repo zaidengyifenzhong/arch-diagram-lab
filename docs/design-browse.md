@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 88 个案例、215 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 89 个案例、217 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -49,6 +49,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **2.5D与5.5D封装及堆叠连接的分层示意**<br>[<img src="../gallery/assets/arxiv-2024-chiplet-gym-F2-9e2a8bc77d932c6a.png" alt="Chiplet-Gym F2：CPU、AI芯粒、HBM三种布置及CoWoS/EMIB、F2F/F2B连接局部。" width="240">](../gallery/papers/arxiv-2024-chiplet-gym.md#f2)<br>[F2 · p3 · 署名与许可](../gallery/papers/arxiv-2024-chiplet-gym.md#f2) · [读法](design-organization.md#chiplet-gym-package-mapping) | 先画系统边界与模块相对位置，再局部展开连接工艺；用不同线样区分局部展开与真实互连，图注清楚写哪些模块进入模型。 |
 | **主动与被动中介层的路由器位置对比**<br>[<img src="../gallery/assets/arxiv-2023-hi-carbon-F4-99a220567a5ee2ea.png" alt="HI carbon F4：active interposer 路由在中介层，passive interposer 路由在芯粒内。" width="240">](../gallery/papers/arxiv-2023-hi-carbon.md#f4)<br>[F4 · p5 · 署名与许可](../gallery/papers/arxiv-2023-hi-carbon.md#f4) · [读法](design-specialized.md#hi-carbon-package-boundary) | 结构只改变关键模块位置时，可并排保留 Core/NIC 与芯粒边界，突出 router 从芯粒内移到底层的差异；将工艺、面积、良率与成本作为另图或表的证据。 |
 | **四类芯粒封装结构的横截面对照**<br>[<img src="../gallery/assets/arxiv-2023-hi-carbon-F2-7b0d959b8f4e85d6.png" alt="HI carbon F2：RDL Fan-out、局部 silicon bridge、2.5D interposer 与堆叠3D结构。" width="240">](../gallery/papers/arxiv-2023-hi-carbon.md#f2)<br>[F2 · p2 · 署名与许可](../gallery/papers/arxiv-2023-hi-carbon.md#f2) · [读法](design-specialized.md#hi-carbon-package-boundary) | 并排横截面应统一构件配色与标签，并画出封装层和板级边界；只表示相对位置、连接方式，不用示意图大小推断面积或成本。 |
 | **需求取数、缓存填充与 NoFill 状态分离**<br>[<img src="../gallery/assets/arxiv-2023-ras-cache-F2-0a6c81e91c5f0e8c.png" alt="RaS F2：乱序执行、ROB、L1D、L2、Safe History Buffer 与 NoFill 传播路径。" width="240">](../gallery/papers/arxiv-2023-ras-cache.md#f2)<br>[F2 · p5 · 署名与许可](../gallery/papers/arxiv-2023-ras-cache.md#f2) · [读法](design-specialized.md#ras-cache-fill-boundary) | 从图上分开传统结构与新增字段；把数据返回、缓存安装、通知与请求记录画成不同路径，不让同一个箭头兼任数据流和状态更新。 |
@@ -102,6 +103,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **矩阵分块与芯粒数据供给／输出回收的分面图**<br>[<img src="../gallery/assets/arxiv-2024-chiplet-gym-F5-a8f5004516dd2bfe.png" alt="Chiplet-Gym F5：矩阵按行列分块，蓝色输入、红色输出、灰色空闲与绿色部分和图例。" width="240">](../gallery/papers/arxiv-2024-chiplet-gym.md#f5)<br>[F5 · p7 · 署名与许可](../gallery/papers/arxiv-2024-chiplet-gym.md#f5) · [读法](design-organization.md#chiplet-gym-package-mapping) | 分块用一致的符号和阶段分面，分别画初始化输入与结果回收；图例可标识未用路径，但不能将未出现的连线等同于任何映射都不需要。 |
 | **地址历史有效位与两次选择的局部机制**<br>[<img src="../gallery/assets/arxiv-2023-ras-cache-F3-3e42f042af4ed506.png" alt="RaS F3：SHB 插入、有效位/地址条目、选中地址与窗口内 cache set 选择。" width="240">](../gallery/papers/arxiv-2023-ras-cache.md#f3)<br>[F3 · p6 · 署名与许可](../gallery/papers/arxiv-2023-ras-cache.md#f3) · [读法](design-specialized.md#ras-cache-fill-boundary) | 把例示表项、选择操作、输出请求分别画清；同一结构局部放大时，不把条目数量和排列当作所有设计参数的实测值。 |
 | **连续片段在不同交织粒度下的计划通道映射**<br>[<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F8-f6ae8f44705678bd.png" alt="HBF-EventLab F8：前256个64 B 输入片段，4级交织粒度与 CH0–CH3 的类别色带。" width="240">](../gallery/papers/arxiv-2026-hbf-eventlab.md#f8)<br>[F8 · p10 · 来源](../gallery/papers/arxiv-2026-hbf-eventlab.md#f8) · [读法](design-specialized.md#hbf-eventlab-interleave) | 色带为通道身份，编号非时间；映射不代表吞吐结果。 |
 | **根 memory key、消息表和接收缓冲映射**<br>[<img src="../gallery/assets/arxiv-2025-sdr-rdma-F5-36fac5caa8ae4734.png" alt="SDR-RDMA F5：Send table、Indirect Root Mkey、Receive table 与 Buf/Null Mkey。" width="240">](../gallery/papers/arxiv-2025-sdr-rdma.md#f5)<br>[F5 · p5 · 来源](../gallery/papers/arxiv-2025-sdr-rdma.md#f5) · [读法](design-specialized.md#sdr-rdma-address-late-packet) | 虚线是映射关系而非传输。 |

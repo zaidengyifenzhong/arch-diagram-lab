@@ -258,3 +258,39 @@ F9 画出块重叠后，F10 用同名事务、对象和泳道保留最小逆序�
 
 更多练习：[两张机制图怎么对照读](reading-mechanism-pairs.md)、[跨图追踪同一数据](tracing-data-across-figures.md)、[选图指南](figure-selection.md)、[风格约定](style-and-conventions.md)、[练习与答案](exercises.md)。
 
+
+
+<a id="chiplet-gym-package-mapping"></a>
+## 89. Chiplet-Gym：怎样将封装资源图和矩阵通信图对应？
+
+**先看图：** F2的局部放大引线是不是F5中的数据流？为什么F5图例里有部分和却没有绿线？
+
+### F2 · 2.5D与5.5D封装及堆叠连接的分层示意
+
+[![Chiplet-Gym F2：CPU、AI芯粒、HBM三种布置及CoWoS/EMIB、F2F/F2B连接局部。](../gallery/assets/arxiv-2024-chiplet-gym-F2-9e2a8bc77d932c6a.png)](../gallery/papers/arxiv-2024-chiplet-gym.md#f2)
+
+*样本外原图 · arXiv:2406.00858v1，物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2024-chiplet-gym.md#f2) · [原文页](https://arxiv.org/pdf/2406.00858v1#page=3)*
+
+<details><summary>答案与可复用画法</summary>
+
+§2.2与§3.1：(a) CPU、AI、HBM横向排布，蓝色虚线指向2.5D互连的CoWoS中介层与EMIB桥两个示例；(b) HBM叠在CPU及AI逻辑上；(c) AI逻辑叠置，绿色虚线引向F2F/F2B键合局部。后两者是2.5D与3D组合。红色线是物理连接示意，蓝/绿虚线是放大引线，不当作流量方向。正文§3.3说明CPU负责派发，但模型重点是AI芯粒与HBM；图中画了CPU不意味着对CPU微架构进行了详细仿真。产品名表示作者示意的技术类别，不是各产品真实比例剖面。
+
+**画法：** 先画系统边界与模块相对位置，再局部展开连接工艺；用不同线样区分局部展开与真实互连，图注清楚写哪些模块进入模型。
+
+</details>
+
+### F5 · 矩阵分块与芯粒数据供给／输出回收的分面图
+
+[![Chiplet-Gym F5：矩阵按行列分块，蓝色输入、红色输出、灰色空闲与绿色部分和图例。](../gallery/assets/arxiv-2024-chiplet-gym-F5-a8f5004516dd2bfe.png)](../gallery/papers/arxiv-2024-chiplet-gym.md#f5)
+
+*样本外原图 · arXiv:2406.00858v1，物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2024-chiplet-gym.md#f5) · [原文页](https://arxiv.org/pdf/2406.00858v1#page=7)*
+
+<details><summary>答案与可复用画法</summary>
+
+§3.4.1：左面输入按行A–D、权重按列E–H，右两面分别画向8个AI芯粒供给数据和将结果送回DRAM；蓝线与红线分隔阶段，灰色为闲置，绿色图例列出部分和流却未在这个映射中出现。左面矩阵块符号与中间A.E等计算配对能够对应；图中DRAM直接连Ch1/3/5/7，正文初始化列举1/3/5/4，与图略有出入，保留原图和原文，不擅改编号。作者强调该映射无需跨芯粒部分和累加，却需要更高的AI-HBM带宽；这不是所有映射皆无计算期通信，也不表示每条箭头同周期或相同数据量。式(13)按近邻数量估计供给需求，属于分析模型。
+
+**画法：** 分块用一致的符号和阶段分面，分别画初始化输入与结果回收；图例可标识未用路径，但不能将未出现的连线等同于任何映射都不需要。
+
+</details>
+
+[返回硬件资源缩略图](design-browse.md#browse-structure) · [F4/F6目标与搜索流程](design-specialized.md#chiplet-gym-hardware-tool-boundary)

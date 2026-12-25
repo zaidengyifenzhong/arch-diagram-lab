@@ -6,7 +6,7 @@
 
 [固定 PDF](https://arxiv.org/pdf/2406.00858v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2406.00858v1) · [DOI](https://doi.org/10.48550/arXiv.2406.00858)。PDF 4,785,595 字节，SHA-256 `e7c8a4e4336e6e3b5395f11c4d49ab33431506035e9470d71605ba11f0d4e58b`；PDF 不随库发布。
 
-[图号导航 F4](#f4) · [F6](#f6)
+[图号导航 F2](#f2) · [F4](#f4) · [F5](#f5) · [F6](#f6)
 
 ## F4
 
@@ -35,3 +35,31 @@
 署名：Kaniz Mishty, Mehdi Sadi. Chiplet-Gym: Optimizing Chiplet-based AI Accelerator Design with Reinforcement Learning. Version: arXiv:2406.00858v1, 2 June 2024, 14-page preprint. DOI: https://doi.org/10.48550/arXiv.2406.00858. Source: https://arxiv.org/pdf/2406.00858v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[60, 241, 551, 447]` PDF点；432 dpi；2946×1236；PNG SHA-256 `d99e389194ec010daea1abf3f8d27b01efbd23799664034e79830bd4c83541bb`。
+
+## F2
+
+**非实验图 · 2.5D与5.5D封装及堆叠连接的分层示意**
+
+![Chiplet-Gym F2：CPU、AI芯粒、HBM三种布置及CoWoS/EMIB、F2F/F2B连接局部。](../assets/arxiv-2024-chiplet-gym-F2-9e2a8bc77d932c6a.png)
+
+[原文物理 p3](https://arxiv.org/pdf/2406.00858v1#page=3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-organization.md#chiplet-gym-package-mapping)
+
+§2.2与§3.1：(a) CPU、AI、HBM横向排布，蓝色虚线指向2.5D互连的CoWoS中介层与EMIB桥两个示例；(b) HBM叠在CPU及AI逻辑上；(c) AI逻辑叠置，绿色虚线引向F2F/F2B键合局部。后两者是2.5D与3D组合。红色线是物理连接示意，蓝/绿虚线是放大引线，不当作流量方向。正文§3.3说明CPU负责派发，但模型重点是AI芯粒与HBM；图中画了CPU不意味着对CPU微架构进行了详细仿真。产品名表示作者示意的技术类别，不是各产品真实比例剖面。
+
+署名：Kaniz Mishty, Mehdi Sadi. Chiplet-Gym: Optimizing Chiplet-based AI Accelerator Design with Reinforcement Learning. Version: arXiv:2406.00858v1, 2 June 2024, 14-page preprint. DOI: https://doi.org/10.48550/arXiv.2406.00858. Source: https://arxiv.org/pdf/2406.00858v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[48, 44, 564, 241]` PDF点；432 dpi；3096×1182；PNG SHA-256 `9e2a8bc77d932c6af945b37fea2db8daebc82e5e6881630e5873129d3a83da41`。
+
+## F5
+
+**非实验图 · 矩阵分块与芯粒数据供给／输出回收的分面图**
+
+![Chiplet-Gym F5：矩阵按行列分块，蓝色输入、红色输出、灰色空闲与绿色部分和图例。](../assets/arxiv-2024-chiplet-gym-F5-a8f5004516dd2bfe.png)
+
+[原文物理 p7](https://arxiv.org/pdf/2406.00858v1#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-organization.md#chiplet-gym-package-mapping)
+
+§3.4.1：左面输入按行A–D、权重按列E–H，右两面分别画向8个AI芯粒供给数据和将结果送回DRAM；蓝线与红线分隔阶段，灰色为闲置，绿色图例列出部分和流却未在这个映射中出现。左面矩阵块符号与中间A.E等计算配对能够对应；图中DRAM直接连Ch1/3/5/7，正文初始化列举1/3/5/4，与图略有出入，保留原图和原文，不擅改编号。作者强调该映射无需跨芯粒部分和累加，却需要更高的AI-HBM带宽；这不是所有映射皆无计算期通信，也不表示每条箭头同周期或相同数据量。式(13)按近邻数量估计供给需求，属于分析模型。
+
+署名：Kaniz Mishty, Mehdi Sadi. Chiplet-Gym: Optimizing Chiplet-based AI Accelerator Design with Reinforcement Learning. Version: arXiv:2406.00858v1, 2 June 2024, 14-page preprint. DOI: https://doi.org/10.48550/arXiv.2406.00858. Source: https://arxiv.org/pdf/2406.00858v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[54, 44, 562, 148]` PDF点；432 dpi；3048×624；PNG SHA-256 `a8f5004516dd2bfedc03ee0fa60d5160d0ff02422d3c9131d1ce2cc1fd2632de`。

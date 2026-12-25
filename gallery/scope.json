@@ -316,7 +316,9 @@
     "arxiv-2023-hi-carbon-F2-7b0d959b8f4e85d6",
     "arxiv-2023-hi-carbon-F4-99a220567a5ee2ea",
     "arxiv-2024-chiplet-gym-F4-642707cba2ef3d58",
-    "arxiv-2024-chiplet-gym-F6-d99e389194ec010d"
+    "arxiv-2024-chiplet-gym-F6-d99e389194ec010d",
+    "arxiv-2024-chiplet-gym-F2-9e2a8bc77d932c6a",
+    "arxiv-2024-chiplet-gym-F5-a8f5004516dd2bfe"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -356,8 +358,8 @@
   ],
   "coverage": {
     "papers": 79,
-    "entries": 316,
-    "original_figure_entries": 313,
+    "entries": 318,
+    "original_figure_entries": 315,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -730,7 +732,9 @@
       "paper_id": "arxiv-2024-chiplet-gym",
       "fixed_100_sample": false,
       "figure_numbers": [
+        2,
         4,
+        5,
         6
       ]
     }

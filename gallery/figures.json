@@ -6999,6 +6999,50 @@
       "attribution": "Kaniz Mishty, Mehdi Sadi. Chiplet-Gym: Optimizing Chiplet-based AI Accelerator Design with Reinforcement Learning. Version: arXiv:2406.00858v1, 2 June 2024, 14-page preprint. DOI: https://doi.org/10.48550/arXiv.2406.00858. Source: https://arxiv.org/pdf/2406.00858v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "Chiplet-Gym F6：设计空间与约束进入RL/SA优化器，解析模拟器调用吞吐、能耗、成本模型，判断收敛后输出配置。",
       "source_note": "§4和式(17)：上方两个输入框分别是设计空间与约束／目标；Optimizer由RL+SA组成，下方 Analytical Simulator 接收后综合面积/功耗并分解为Throughput/Energy/Cost三个模型，返回结果供收敛判断。No返回优化器重选候选，Yes输出优化参数。这里箭头表达工具的候选生成与评估反馈，不是运行时 chiplet 之间的物理通信；输出是 system prototype 的参数而非制造出的芯片。论文奖励由吞吐、封装成本、通信能耗加权构成；综合后局部模块面积/功率是输入，不等于完成实物系统验证。多次种子搜索到的最佳值不保证全局最优。"
+    },
+    {
+      "id": "arxiv-2024-chiplet-gym-F2-9e2a8bc77d932c6a",
+      "asset": "assets/arxiv-2024-chiplet-gym-F2-9e2a8bc77d932c6a.png",
+      "paper_id": "arxiv-2024-chiplet-gym",
+      "paper_short": "Chiplet-Gym · arXiv v1 · 样本外补充",
+      "paper_title": "Chiplet-Gym: Optimizing Chiplet-based AI Accelerator Design with Reinforcement Learning",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "2.5D与5.5D封装及堆叠连接的分层示意",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 3096,
+      "height": 1182,
+      "source_url": "https://arxiv.org/pdf/2406.00858v1",
+      "source_page_url": "https://arxiv.org/pdf/2406.00858v1#page=3",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Kaniz Mishty, Mehdi Sadi. Chiplet-Gym: Optimizing Chiplet-based AI Accelerator Design with Reinforcement Learning. Version: arXiv:2406.00858v1, 2 June 2024, 14-page preprint. DOI: https://doi.org/10.48550/arXiv.2406.00858. Source: https://arxiv.org/pdf/2406.00858v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Chiplet-Gym F2：CPU、AI芯粒、HBM三种布置及CoWoS/EMIB、F2F/F2B连接局部。",
+      "source_note": "§2.2与§3.1：(a) CPU、AI、HBM横向排布，蓝色虚线指向2.5D互连的CoWoS中介层与EMIB桥两个示例；(b) HBM叠在CPU及AI逻辑上；(c) AI逻辑叠置，绿色虚线引向F2F/F2B键合局部。后两者是2.5D与3D组合。红色线是物理连接示意，蓝/绿虚线是放大引线，不当作流量方向。正文§3.3说明CPU负责派发，但模型重点是AI芯粒与HBM；图中画了CPU不意味着对CPU微架构进行了详细仿真。产品名表示作者示意的技术类别，不是各产品真实比例剖面。"
+    },
+    {
+      "id": "arxiv-2024-chiplet-gym-F5-a8f5004516dd2bfe",
+      "asset": "assets/arxiv-2024-chiplet-gym-F5-a8f5004516dd2bfe.png",
+      "paper_id": "arxiv-2024-chiplet-gym",
+      "paper_short": "Chiplet-Gym · arXiv v1 · 样本外补充",
+      "paper_title": "Chiplet-Gym: Optimizing Chiplet-based AI Accelerator Design with Reinforcement Learning",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "矩阵分块与芯粒数据供给／输出回收的分面图",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 3048,
+      "height": 624,
+      "source_url": "https://arxiv.org/pdf/2406.00858v1",
+      "source_page_url": "https://arxiv.org/pdf/2406.00858v1#page=7",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Kaniz Mishty, Mehdi Sadi. Chiplet-Gym: Optimizing Chiplet-based AI Accelerator Design with Reinforcement Learning. Version: arXiv:2406.00858v1, 2 June 2024, 14-page preprint. DOI: https://doi.org/10.48550/arXiv.2406.00858. Source: https://arxiv.org/pdf/2406.00858v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Chiplet-Gym F5：矩阵按行列分块，蓝色输入、红色输出、灰色空闲与绿色部分和图例。",
+      "source_note": "§3.4.1：左面输入按行A–D、权重按列E–H，右两面分别画向8个AI芯粒供给数据和将结果送回DRAM；蓝线与红线分隔阶段，灰色为闲置，绿色图例列出部分和流却未在这个映射中出现。左面矩阵块符号与中间A.E等计算配对能够对应；图中DRAM直接连Ch1/3/5/7，正文初始化列举1/3/5/4，与图略有出入，保留原图和原文，不擅改编号。作者强调该映射无需跨芯粒部分和累加，却需要更高的AI-HBM带宽；这不是所有映射皆无计算期通信，也不表示每条箭头同周期或相同数据量。式(13)按近邻数量估计供给需求，属于分析模型。"
     }
   ],
   "paper_objects": [
@@ -10382,15 +10426,29 @@
       "primary_object": "EDA工具与电路设计表示",
       "specific_object": "面向芯粒AI加速器架构、封装和资源配置的联合设计空间优化（样本外）",
       "conditional_design_advice": "先明确候选目标硬件的网格、端点及跳数，再用独立工具框图表达参数搜索和解析模型；箭头语义、输出界限分开。",
-      "this_paper_figure_sequence": "F4（p5）网格与HBM放置 → F6（p8）设计空间搜索／解析评估流程；F3/F7–12 属独立实验数据轨。",
+      "this_paper_figure_sequence": "F2（p3）封装组织 → F4（p5）网格和HBM位置 → F5（p7）矩阵分块与输入/输出 → F6（p8）设计搜索；F3/F7–F12 是独立数据图。",
       "source_ambiguity_or_scope": "arXiv:2406.00858v1，2024-06-02，14页预印本；首页为IEEE模板，不声明正式卷期。F4跳数示例不是实测延迟；F6输出不是实现后的硬件。",
       "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2406.00858v1#page=3"
+        },
         {
           "figure_id": "F4",
           "pdf_pages": [
             5
           ],
           "url": "https://arxiv.org/pdf/2406.00858v1#page=5"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://arxiv.org/pdf/2406.00858v1#page=7"
         },
         {
           "figure_id": "F6",
@@ -10402,5 +10460,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录79篇论文的316个非实验图示条目（313个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym 共40篇／133条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录79篇论文的318个非实验图示条目（315个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym 共40篇／135条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
