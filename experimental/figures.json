@@ -3820,6 +3820,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§IV-B1–2：对真实机器直接运行生成的nuggets（不使用模拟），以完整执行的runtime为预测参照；Random选50个样本等权，K-means以50为目标上限，实际簇数可少于50、按簇大小加权。纵轴有符号百分比，图中±15%截断，极大正值保留数字（is-0 x86的Random为2157）；此值不是15%，也不是实际硬件变慢2157%。不同机器、负载的优劣并不一致；正负平均会相互抵消，若关注精度宜另报绝对误差与分布。原图正文未明确给出误差符号公式，不能把符号强行换成特定过/低估定义。"
+    },
+    {
+      "id": "arxiv-2023-dcra-f6",
+      "source_id": "arxiv-2023-dcra",
+      "figure": "F6",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2023-dcra-F6.png",
+      "sha256": "8dc4e56208432d498df7a61f848413b4dd689de78c836b7dce7a28056acdb50e",
+      "width": 1524,
+      "height": 1122,
+      "crop_box_pdf_points": [
+        311,
+        50,
+        565,
+        237
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注与§V：固定64×64 PU、相同chiplet数、总SRAM及二分带宽；1/4/16 PU每tile对应64×64、32×32、16×16 tiles，合并粒度同时改变局部SRAM及网络资源组织。以1 PU/tile为基准，PAGE吞吐增益大，但每瓦吞吐下降；不能将吞吐收益解释为增加PU总数或等同于能效收益。来自模拟与模型，不是硅片测量。"
     }
   ],
   "sources": {

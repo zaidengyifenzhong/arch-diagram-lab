@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **201 张实验原图（42 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **202 张实验原图（42 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -86,6 +86,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **PU总数不变，合并Tile为什么仍可能损失能效？**<br>[<img src="../experimental/assets/arxiv-2023-dcra-F6.png" alt="DCRA F6：三种PU/Tile粒度，WK/R22六应用的吞吐与能效分组柱。" width="260">](../experimental/assets/arxiv-2023-dcra-F6.png)<br>[读法](experimental-sensitivity-continued.md#dcra-f6) · [署名](../experimental/README.md#dcra-f6) | 离散硬件组织方案用共用图例的分面柱状图，同时标注不变量及随配置变化的资源；用吞吐与每瓦吞吐两排揭示取舍，避免仅展示加速比。 |
 | **线程数改变时，归一化耗时的参照也改变了吗？**<br>[<img src="../experimental/assets/hpca-2026-nugget-F4.png" alt="Nugget F4：NPB七程序按1、4、8、16线程分组的区间分析slowdown。" width="260">](../experimental/assets/hpca-2026-nugget-F4.png)<br>[读法](experimental-sensitivity-continued.md#nugget-f4) · [署名](../experimental/README.md#nugget-f4) | 参数扫描分组以共用参照时间为前提；把线程数、输入与基线写清，保留非单调和小变化的负载。 |
 | **队列容量扫描怎样标注倍率与固定基准？**<br>[<img src="../experimental/assets/arxiv-2023-dcra-F10.png" alt="DCRA F10：WK/R22五应用，OQ2容量相对OQ1的1、4、8、16、32倍分组柱。" width="260">](../experimental/assets/arxiv-2023-dcra-F10.png)<br>[读法](experimental-sensitivity-continued.md#dcra-f10) · [署名](../experimental/README.md#dcra-f10) | 离散容量倍率用分组柱；注明基线、槽数单位及固定资源，说明不适用的缺项。 |
 | **固定数据规模的强扩展，为什么吞吐与成本效率要分开看？**<br>[<img src="../experimental/assets/arxiv-2023-dcra-F11.png" alt="DCRA F11：R26固定规模六应用，网格规模对吞吐、带宽、能效、成本及总消息跳数的对数曲线。" width="260">](../experimental/assets/arxiv-2023-dcra-F11.png)<br>[读法](experimental-sensitivity-continued.md#dcra-f11) · [署名](../experimental/README.md#dcra-f11) | 固定工作量强扩展用带实际规模的横轴、对数坐标和同应用分面；区分速率、每瓦/每美元比值与整次计数，另给单位。 |

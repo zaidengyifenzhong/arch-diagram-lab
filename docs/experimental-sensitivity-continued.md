@@ -160,3 +160,23 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 参数扫描分组以共用参照时间为前提；把线程数、输入与基线写清，保留非单调和小变化的负载。 对读 [F2/F3区间分析开销](experimental-cost-continued.md#nugget-f2)。
 
 </details>
+
+
+<a id="dcra-f6"></a>
+## 原图卡：PU总数不变，合并Tile为什么仍可能损失能效？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DCRA F6：三种PU/Tile粒度，WK/R22六应用的吞吐与能效分组柱。](../experimental/assets/arxiv-2023-dcra-F6.png)](../experimental/assets/arxiv-2023-dcra-F6.png)
+
+**F6，物理 p9，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#dcra-f6) · [原文](https://arxiv.org/pdf/2311.15443v1#page=9)。
+
+**先看图：** 黄色方案的PAGE吞吐较高，是否因为系统配置了16倍的PU？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注与§V：固定64×64 PU、相同chiplet数、总SRAM及二分带宽；1/4/16 PU每tile对应64×64、32×32、16×16 tiles，合并粒度同时改变局部SRAM及网络资源组织。以1 PU/tile为基准，PAGE吞吐增益大，但每瓦吞吐下降；不能将吞吐收益解释为增加PU总数或等同于能效收益。来自模拟与模型，不是硅片测量。 图中PAGE的黄色柱接近2.5倍（WK），能效却小于0.5倍；正文将取舍与更大的tile中PU到存储bank距离、延迟及功耗联系起来，而图本身并未独立测量这些中间因素。图注固定的是系统总资源，而非每tile资源；若只从单tile结构推算整机吞吐，会误读实验控制变量。
+
+**数据 → 画法：** 离散硬件组织方案用共用图例的分面柱状图，同时标注不变量及随配置变化的资源；用吞吐与每瓦吞吐两排揭示取舍，避免仅展示加速比。 对读 [F5容量与通道](#dcra-f5) · [F7频率扫描](#dcra-f7) · [F2/F3系统结构](design-organization.md#dcra-hierarchical-torus-package)。
+
+</details>

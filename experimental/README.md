@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 42 篇、201 张实验原图：其中固定样本论文 1 篇／4 张，样本外 41 篇／197 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 42 篇、202 张实验原图：其中固定样本论文 1 篇／4 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -2484,6 +2484,20 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F5 图内、图注及相应正文未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F5 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="dcra-f6"></a>
+## DCRA F6：PU总数不变，合并Tile为什么仍可能损失能效？
+
+[原文物理 p9](https://arxiv.org/pdf/2311.15443v1#page=9) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#dcra-f6)
+
+![DCRA F6：三种PU/Tile粒度，WK/R22六应用的吞吐与能效分组柱。](assets/arxiv-2023-dcra-F6.png)
+
+署名：Marcelo Orenes-Vera、Esin Tureci、Margaret Martonosi、David Wentzlaff。*DCRA: A Distributed Chiplet-based Reconfigurable Architecture for Irregular Applications*。[arXiv DOI 10.48550/arXiv.2311.15443](https://doi.org/10.48550/arXiv.2311.15443)。样本外补充；15页 [arXiv:2311.15443v1](https://arxiv.org/abs/2311.15443v1)，2023-11-26 预印本。源文件 2,103,231 字节，SHA-256 `90dd2e5d472280cd47554280d62c780f8276d921ab5122c62e9840cb8721f690`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F6 图内、图注及相应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F6 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
 
 
 <a id="dcra-f7"></a>
