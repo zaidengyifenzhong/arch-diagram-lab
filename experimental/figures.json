@@ -4732,6 +4732,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.7：作者模拟2000个batch（每批64），MT-NLG-310B输入输出token长度随机取[128,2048]；在线遇到未见tensor shape时增加编译，离线lookup已记录。原图横轴Batch ID，主图可见约0–1200，而正文写2000批、约前160 queries出现惩罚：保留口径差异，不将图中160直接乘64或宣称完整2000批均显示。局部红虚线框及放大窗是同一序列的局部重复，不是第二次实验。两线后期接近1反映本试验下lookup逐步覆盖所遇形状，不证明未来任意分布都无额外编译；图注未明确倍率的全部归一化公式，不推断绝对毫秒。"
+    },
+    {
+      "id": "hpca-2026-sage-f4",
+      "source_id": "hpca-2026-sage",
+      "figure": "F4",
+      "physical_page": 5,
+      "asset": "assets/hpca-2026-sage-F4.png",
+      "sha256": "278bc75798fe98c69438d824544b2227ff3200a682e1dda8f30e520035c04fb7",
+      "width": 1422,
+      "height": 510,
+      "crop_box_pdf_points": [
+        54,
+        232,
+        291,
+        317
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图中每个输入的(N)Spr柱均为1，Ideal的RS3达到28.5而被封顶，末列单列几何平均值。§3.1中吞吐量按(N)Spr归一化，Ideal是消除数据准备瓶颈的理想配置，不是新方案测得的性能；数据准备使用主机测量，而分析阶段取已有加速器论文的吞吐量，端到端采用分阶段批次重叠的口径，不能把整图说成实测完整系统。文中12.3×和4.0×分别相对两种不同参照，并非同一根柱的两个标注。"
+    },
+    {
+      "id": "hpca-2026-sage-f13",
+      "source_id": "hpca-2026-sage",
+      "figure": "F13",
+      "physical_page": 12,
+      "asset": "assets/hpca-2026-sage-F13.png",
+      "sha256": "b5716f4993bd7e27a4c1ee678c9258b29f19f2b80a611cc704d10e7b53d284ca",
+      "width": 3000,
+      "height": 534,
+      "crop_box_pdf_points": [
+        55,
+        620,
+        555,
+        709
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.1的端到端速度比包括数据准备及分析，均相对(N)Spr；图内红虚线1×是参照，PCIe和SATA纵轴上限分别12和6，超轴值保留数字。不能从两侧同样1×推出两种设备的绝对吞吐量相同；两组各按本组参照读。正文还指出某些受外部带宽限制的配置并非总比其他配置快。图例Ideal及正文理想零阶段时间的解释不能当作实际产品；图中是论文评价口径（§7的测量与模型结合），不是所有配置真实硬件的独立部署实测。"
+    },
+    {
+      "id": "hpca-2026-sage-f14",
+      "source_id": "hpca-2026-sage",
+      "figure": "F14",
+      "physical_page": 12,
+      "asset": "assets/hpca-2026-sage-F14.png",
+      "sha256": "4610ac7582a4c5e304d1c76a69ffbd97358da3195482f159170c39fdb99aff44",
+      "width": 1488,
+      "height": 306,
+      "crop_box_pdf_points": [
+        315,
+        405,
+        563,
+        456
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.1明确这里仅数据准备吞吐量，在PCIe SSD系统中以pigz为基线；F13是端到端速度比，以(N)Spr为基线，统计范围与分母均不同。F14以1、10、100为对数刻度，等距离表示等倍数而非相同增量，图没有给出可直接相减的绝对时间。正文对不同基准分别报告91.3×、29.5×、22.3×，不应全部指向pigz。"
     }
   ],
   "sources": {
@@ -5743,6 +5800,31 @@
       "sha256": "5682c7c0c805b3145b15eb5b55a1db81d491211b7fc0155cc919462c657ad349",
       "license_evidence": "Exact PDF SHA-256 matches earlier CC BY 4.0 version record (arXiv HTML v5); F2, F8 and F9, captions, §2 and §5 inspected; no separate third-party attribution or license exception. F10/F11/F12, captions and §5.1–5.3 visually checked from identical v5 PDF; no separate third-party credit or restriction. F13/F14/F15 and captions, §5.4, §5.5, §5.7 inspected; exact matching v5, no separate attribution or restriction.",
       "modifications": "Whole F2/F8/F9 cropped from exact PDF at 432 dpi; all labels, legends, and panel boundaries retained, main captions excluded; no redraw. Complete F10/F11/F12 cropped from exact PDF at 432 dpi, preserving legends, labels, axes and panels. F13/F14/F15 whole figures cropped at 432 dpi; all labels, legends and inset retained, main caption excluded.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "hpca-2026-sage": {
+      "title": "SAGe: A Lightweight Algorithm-Architecture Co-Design for Mitigating the Data Preparation Bottleneck in Large-Scale Genome Sequence Analysis",
+      "authors": [
+        "Nika Mansouri Ghiasi",
+        "Talu Güloglu",
+        "Harun Mustafa",
+        "Can Firtina",
+        "Konstantina Koliogeorgi",
+        "Konstantinos Kanellopoulos",
+        "Haiyu Mao",
+        "Rakesh Nadig",
+        "Mohammad Sadrosadati",
+        "Jisung Park",
+        "Onur Mutlu"
+      ],
+      "version": "arXiv:2504.03732v4, 22 January 2026; not asserted publisher-identical",
+      "doi": "10.48550/arXiv.2504.03732",
+      "url": "https://arxiv.org/pdf/2504.03732v4",
+      "bytes": 1734236,
+      "sha256": "71b9b59e2070275db83ad5b028b2cf35c8593547e3fa5a861b24184cd76cfac9",
+      "license_evidence": "Exact v4 CC BY 4.0 at https://arxiv.org/abs/2504.03732v4, matching the earlier F8 source PDF hash and licence record. F4/F13/F14 captions, artwork and §§3.1,7,8.1 inspected; no separate third-party attribution on these charts.",
+      "modifications": "Complete F4/F13/F14, physical pp5/12, cropped and rasterized at 432 dpi; all plotted panels, axes, annotation and legend retained, captions excluded, no redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

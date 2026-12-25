@@ -465,3 +465,60 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 当从对外系统比较转入局部编译增益，写出新基线名而非只写Baseline；按输出维度分组并用同样色阶标batch，保留非单调情况。 对读[DCC调度与目标硬件](design-execution.md#dcc-draft-trace)及[F8/F9内核GPU-relative基线](experimental-sensitivity-continued.md#dcc-f8)。
 
 </details>
+
+<a id="sage-f4"></a>
+## 原图卡：动机实验：理想基线与五种输入负载的吞吐量对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SAGe F4：RS1至RS5、GMean，pigz、(N)Spr和Ideal三组归一化吞吐量柱，RS3超轴标注28.5。](../experimental/assets/hpca-2026-sage-F4.png)](../experimental/assets/hpca-2026-sage-F4.png)
+
+**F4，物理 p5，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f4) · [原文](https://arxiv.org/pdf/2504.03732v4#page=5)。
+
+**先看图：** Ideal 是实际实现还是反事实参照？RS3 的28.5应当怎样与5的轴上限一起读？
+
+<details><summary>核对答案与选图建议</summary>
+
+图中每个输入的(N)Spr柱均为1，Ideal的RS3达到28.5而被封顶，末列单列几何平均值。§3.1中吞吐量按(N)Spr归一化，Ideal是消除数据准备瓶颈的理想配置，不是新方案测得的性能；数据准备使用主机测量，而分析阶段取已有加速器论文的吞吐量，端到端采用分阶段批次重叠的口径，不能把整图说成实测完整系统。文中12.3×和4.0×分别相对两种不同参照，并非同一根柱的两个标注。
+
+**数据 → 画法：** 动机实验可用同一基线的分组柱加反事实理想上界；异常大值若截断，必须有清楚数字和方向，另用明显分隔的几何平均列；图注交代理想量的定义与测量/模型来源。 对读 [F12：三种集成边界](design-specialized.md#sage-integration-boundaries)，先区分部署位置和性能测量，再看柱高。
+
+</details>
+
+<a id="sage-f13"></a>
+## 原图卡：按接口类型分面展示端到端归一化性能
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SAGe F13：PCIe SSD、SATA SSD两个面板，五种输入与几何平均，八种配置速度比、1×虚线、超轴值。](../experimental/assets/hpca-2026-sage-F13.png)](../experimental/assets/hpca-2026-sage-F13.png)
+
+**F13，物理 p12，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f13) · [原文](https://arxiv.org/pdf/2504.03732v4#page=12)。
+
+**先看图：** 左右面板柱高相近时，可以直接认为绝对速度相同吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.1的端到端速度比包括数据准备及分析，均相对(N)Spr；图内红虚线1×是参照，PCIe和SATA纵轴上限分别12和6，超轴值保留数字。不能从两侧同样1×推出两种设备的绝对吞吐量相同；两组各按本组参照读。正文还指出某些受外部带宽限制的配置并非总比其他配置快。图例Ideal及正文理想零阶段时间的解释不能当作实际产品；图中是论文评价口径（§7的测量与模型结合），不是所有配置真实硬件的独立部署实测。
+
+**数据 → 画法：** 采用共享图例的并排分组柱，同时注明各面板归一化分母、轴范围及基线指示线；若要比较绝对设备速度，另提供共同单位的数值。不要让理想方案与实际方案使用无法区分的标签。 对读 [F12：三种集成边界](design-specialized.md#sage-integration-boundaries)，先区分部署位置和性能测量，再看柱高。
+
+</details>
+
+<a id="sage-f14"></a>
+## 原图卡：局部阶段吞吐量：对数轴及不同归一化参照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SAGe F14：仅数据准备阶段，RS1至RS5、GMean，三种配置，对数speedup轴1、10、100。](../experimental/assets/hpca-2026-sage-F14.png)](../experimental/assets/hpca-2026-sage-F14.png)
+
+**F14，物理 p12，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f14) · [原文](https://arxiv.org/pdf/2504.03732v4#page=12)。
+
+**先看图：** 它为何不能与F13的柱值直接相除来估计其余阶段耗时？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.1明确这里仅数据准备吞吐量，在PCIe SSD系统中以pigz为基线；F13是端到端速度比，以(N)Spr为基线，统计范围与分母均不同。F14以1、10、100为对数刻度，等距离表示等倍数而非相同增量，图没有给出可直接相减的绝对时间。正文对不同基准分别报告91.3×、29.5×、22.3×，不应全部指向pigz。
+
+**数据 → 画法：** 指标跨度大且关注倍数时，可采用对数坐标并明确1×含义；把阶段吞吐量和全系统指标并列时，标题注明范围、分母和坐标变换，若需计算阶段占比另给绝对时长。 对读 [F12：三种集成边界](design-specialized.md#sage-integration-boundaries)，先区分部署位置和性能测量，再看柱高。
+
+</details>

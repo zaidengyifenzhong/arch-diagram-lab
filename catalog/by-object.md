@@ -48,7 +48,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [运行时与调度系统](#experimental-object-运行时与调度系统) | 0／0 | 1／4 | Fix: externalizing network I/O in serverless computing · [F7](../docs/experimental-cost.md#fix-f7) |
 | [模拟器与仿真平台](#experimental-object-模拟器与仿真平台) | 2／12 | 8／39 | Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints · [F5](../docs/experimental-validation.md#looppoint-f5) |
 | [RTL验证、生成与修复工具](#experimental-object-rtl验证、生成与修复工具) | 0／0 | 1／5 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-components.md#vcxlgen-f13) |
-| [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 0／0 | 4／20 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-cost.md#redon-f11) |
+| [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 1／3 | 4／20 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-cost.md#redon-f11) |
 | [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 1／8 | 2／17 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-components.md#crest-f14) |
 | [文件、存储与缓存软件](#experimental-object-文件、存储与缓存软件) | 0／0 | 3／28 | A Logically Disaggregated Cache for Replicated Storage Systems · [F10](../docs/experimental-sensitivity.md#ldc-f10) |
 | [程序与网络分析、测试、追踪工具](#experimental-object-程序与网络分析、测试、追踪工具) | 2／15 | 0／0 | Nugget: Portable Program Snippets · [F2](../docs/experimental-cost-continued.md#nugget-f2) |
@@ -270,6 +270,12 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 - **Optical image sensing · arXiv v1 · 样本外补充**：[F1](../gallery/papers/arxiv-2022-optical-sensing.md#f1)
 
 <a id="experimental-object-专用加速器与可重构-存内计算平台"></a>
+
+### 固定样本实验原图（独立轨道，不改变覆盖口径）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **SAGe: A Lightweight Algorithm-Architecture Co-Design for Mitigating the Data Preparation Bottleneck in Large-Scale Genome Sequence Analysis**<br>唯一 ID：`hpca-2026-sage`<br>arXiv:2504.03732v4, 22 January 2026; not asserted publisher-identical | [F4](../docs/experimental-sensitivity-continued.md#sage-f4) · [F13](../docs/experimental-sensitivity-continued.md#sage-f13) · [F14](../docs/experimental-sensitivity-continued.md#sage-f14) | 未收录同版机制原图 |
 
 ### 样本外实验原图（不计入固定样本统计）
 

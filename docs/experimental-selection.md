@@ -244,6 +244,9 @@
 | 两类PIM后端的计算与重排耗时对照 | 按后端、负载及batch分层，每组固定基线后画堆叠；分量高度同口径，但跨组不比较绝对量；显示标签说明分母。 | [DCC F13](experimental-components-continued.md#dcc-f13) |
 | 能量分解与模拟器能耗模型 | 时间与能量两幅分图可复用阶段颜色及分组，但标题、单位和比较基线必须分开；模型估算明确标注建模条件，若需功率或绝对Joule另给数据。 | [DCC F14](experimental-cost-continued.md#dcc-f14) |
 | 在线编译冷启动的序列与局部放大 | 画冷启动或稀疏异常的时间序列时用全程主图+同坐标局部放大、保留下降尖峰；横轴写批次或请求单位并报告总范围，有条件收敛不等于永久稳定。 | [DCC F15](experimental-time.md#dcc-f15) |
+| 动机实验：理想基线与五种输入负载的吞吐量对照 | 动机实验可用同一基线的分组柱加反事实理想上界；异常大值若截断，必须有清楚数字和方向，另用明显分隔的几何平均列；图注交代理想量的定义与测量/模型来源。 | [SAGe F4](experimental-sensitivity-continued.md#sage-f4) |
+| 按接口类型分面展示端到端归一化性能 | 采用共享图例的并排分组柱，同时注明各面板归一化分母、轴范围及基线指示线；若要比较绝对设备速度，另提供共同单位的数值。不要让理想方案与实际方案使用无法区分的标签。 | [SAGe F13](experimental-sensitivity-continued.md#sage-f13) |
+| 局部阶段吞吐量：对数轴及不同归一化参照 | 指标跨度大且关注倍数时，可采用对数坐标并明确1×含义；把阶段吞吐量和全系统指标并列时，标题注明范围、分母和坐标变换，若需计算阶段占比另给绝对时长。 | [SAGe F14](experimental-sensitivity-continued.md#sage-f14) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

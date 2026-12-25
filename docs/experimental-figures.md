@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **249 张实验原图（50 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **252 张实验原图（51 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,7 +10,7 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/isca-2026-dcc-F15.png" alt="DCC F15：Online/Offline DCC随Batch ID的Speedup轨迹，左侧冷启动区域及局部放大框。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/micro-2025-omnisim-F8.png" alt="OmniSim F8：目标时钟周期、Co-sim与OmniSim模拟秒数、前端编译与核心执行堆叠秒数三面板。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/isca-2026-dcc-F10.png" alt="DCC F10：HBM-PIM与AttAcc分别以默认后端为参照，输出维度与Batch Size 1/2/4/8。" width="240">](experimental-browse.md#browse-sensitivity) |
+| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/hpca-2026-sage-F14.png" alt="SAGe F14：仅数据准备阶段，RS1至RS5、GMean，三种配置，对数speedup轴1、10、100。" width="240">](experimental-browse.md#browse-sensitivity) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/isca-2026-dcc-F13.png" alt="DCC F13：HBM-PIM与AttAcc的不同kernel、B=1/4，归一化计算和重排堆叠时间。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/isca-2026-dcc-F14.png" alt="DCC F14：GPT3-13B和LLaMA2-33B，GPU、AttAccFull、AttAccFull+DCC的归一化能耗与阶段。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
@@ -24,7 +24,7 @@
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
-- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：24 张完整原图。
+- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：27 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：7 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：14 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
@@ -1067,6 +1067,15 @@
 
 <a id="dcc-f10"></a>
 [dcc-f10](experimental-sensitivity-continued.md#dcc-f10)
+
+<a id="sage-f4"></a>
+[sage-f4](experimental-sensitivity-continued.md#sage-f4)
+
+<a id="sage-f13"></a>
+[sage-f13](experimental-sensitivity-continued.md#sage-f13)
+
+<a id="sage-f14"></a>
+[sage-f14](experimental-sensitivity-continued.md#sage-f14)
 
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)

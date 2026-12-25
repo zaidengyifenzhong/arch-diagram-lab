@@ -705,7 +705,7 @@ BP-SF · arXiv v3固定版本；不独立断言正式会议身份或出版商版
 [原文来源](https://arxiv.org/pdf/2504.03732v4)
 SAGe · arXiv v4固定版本；源PDF哈希与既有许可记录匹配；不独立断言正式会议身份或出版商版本一致。收录F5/F8/F11/F12，其余图未纳入此次审核。
 
-[查看4个已收录图示条目](../gallery/papers/hpca-2026-sage.md)
+[查看4个已收录图示条目](../gallery/papers/hpca-2026-sage.md)；独立实验轨：[F4/F13/F14](../docs/experimental-sensitivity-continued.md#sage-f4)（3张原图，理想基线、端到端及阶段吞吐量）。
 
 <a id="reading-guide-hpca-2026-salt"></a>
 
