@@ -554,7 +554,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 **可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
 
-[![Nugget F9：Arm与x86内部配置对分组，真实完整运行speedup与两种采样预测。](../experimental/assets/hpca-2026-nugget-F9.png)](../experimental/assets/hpca-2026-nugget-F9.png)
+[![Nugget F9：Arm与x86内部配置对分组，完整负载模拟运行speedup与两种采样预测。](../experimental/assets/hpca-2026-nugget-F9.png)](../experimental/assets/hpca-2026-nugget-F9.png)
 
 **F9，物理 p12，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f9) · [原文](https://arxiv.org/pdf/2509.02873v2#page=12) · [Table III配置表](https://arxiv.org/pdf/2509.02873v2#page=11)。
 
@@ -586,3 +586,24 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 **数据 → 画法：** 多配置对用颜色表示比较键、分组表达采样法，基准用清楚的外框叠加并注明含义；配置对过多时可拆分面，并保持同一比较键。 对读 [F7硬件验证边界](#nugget-f7) · [F8目标配置](#nugget-f8) · [F9同ISA配置对](#nugget-f9) · [F10跨配置对](#nugget-f10)。
 
 </details>
+
+<a id="nugget-f11"></a>
+## 原图卡：模拟器与实机计数器对齐时，图例和正文冲突怎么办？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Nugget F11：六个程序片段中默认gem5、修改后的gem5与实机的内存指令计数对比。](../experimental/assets/hpca-2026-nugget-F11.png)](../experimental/assets/hpca-2026-nugget-F11.png)
+
+**F11，物理 p13，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f11) · [原文](https://arxiv.org/pdf/2509.02873v2#page=13) · [§V-B文字](https://arxiv.org/pdf/2509.02873v2#page=12)。
+
+**先看图：** ft_127的蓝柱是默认gem5还是修改后gem5？如果直接读正文的颜色描述，会得到同样结论吗？
+
+<details><summary>读法与证据边界</summary>
+
+§V-B对234个nuggets取得硬件计数器并比较gem5统计，随后对少数高误差片段检查trace；F11展示六个选中片段的内存指令次数（纵轴×10^7），不是访存字节、周期、cache miss或整程序运行时。作者发现Arm成对访存指令ldp/stp在不同微编码下计数差异，修改为单microop的实验用于探查原因。图例明确蓝=gem5-default、橙=gem5-modified、绿=native，但物理p12正文把默认与修改颜色反写了；按图例辨认柱、按正文理解实验问题，保留冲突而不自行重绘或宣称准确性全面恢复。ft_127蓝柱显著高于橙绿，其他样本不一定差同样比例。
+
+**数据 → 画法：** 同一片段配对三种计数方式用统一单位的分组柱，保留科学计数法及原始样本ID；核对计数器语义、配置与图例，若正文颜色不符明确记录。用内部计数定位误差不能代替运行时或全面模拟验证。 对读 [F7跨平台验证](#nugget-f7) · [F8目标配置](#nugget-f8) · [gem5配置证据](check-simulator-evidence.md#gem5-ddr-configuration-evidence)。
+
+</details>
+
+**本篇实验轨范围：** 同一精确 arXiv v2 共11个编号图；F2–F11均收录为实验图，F1的工作流仍只链接原文，不将这一缺口计入非实验原图，也不把预印本覆盖等同正式会议版覆盖。

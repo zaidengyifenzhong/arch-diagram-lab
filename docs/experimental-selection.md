@@ -202,6 +202,7 @@
 | 图注说微架构固定，目标配置真的完全相同吗？ | 比较目标硬件先固定配置ID，在图旁列明实际不变量及变化项；同一对象的完整执行结果与预测并排，明确百分比误差和speedup各自的定义。 | [Nugget F8](experimental-validation.md#nugget-f8) |
 | 同ISA配置对，为什么采样误差仍会变化？ | 分组柱保留每组完整运行参照以及配置对标签；若多个硬件属性同时变化，图中所见是该配置组合的结果，不是假想单变量效应。 | [Nugget F9](experimental-validation.md#nugget-f9) |
 | 三组配置对与两种采样法如何共享一个分组柱？ | 多配置对用颜色表示比较键、分组表达采样法，基准用清楚的外框叠加并注明含义；配置对过多时可拆分面，并保持同一比较键。 | [Nugget F10](experimental-validation.md#nugget-f10) |
+| 模拟器与实机计数器对齐时，图例和正文冲突怎么办？ | 同一片段配对三种计数方式用统一单位的分组柱，保留科学计数法及原始样本ID；核对计数器语义、配置与图例，若正文颜色不符明确记录。用内部计数定位误差不能代替运行时或全面模拟验证。 | [Nugget F11](experimental-validation.md#nugget-f11) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

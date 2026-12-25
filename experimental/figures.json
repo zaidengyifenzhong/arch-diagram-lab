@@ -3934,6 +3934,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§V-A2：蓝色Config 3 over 2，橙色Config 1 over 2，绿色Config 1 over 4；每组K/R对应K-means/Random采样法，空心外框是同一配置对的完整运行speedup基准而非缺测，填充柱为预测，数字为有符号预测差异。三种配置比较的参照不一致，不能相互除出额外加速倍率。作者报告平均绝对误差Random 10.8%、K-means 7.9%，其中Config 1 over 4为7.7%/5%；结果说明所选样本对这些微架构差异敏感，和F8/F9共同提供经验比较，而非严格正交的ISA×微架构因果实验。"
+    },
+    {
+      "id": "hpca-2026-nugget-f11",
+      "source_id": "hpca-2026-nugget",
+      "figure": "F11",
+      "physical_page": 13,
+      "asset": "assets/hpca-2026-nugget-F11.png",
+      "sha256": "433aa3bda73cbdfe1c0c63626707d117d7cf772c637c0064921804b7a44aa86b",
+      "width": 1530,
+      "height": 432,
+      "crop_box_pdf_points": [
+        46,
+        50,
+        301,
+        122
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-B对234个nuggets取得硬件计数器并比较gem5统计，随后对少数高误差片段检查trace；F11展示六个选中片段的内存指令次数（纵轴×10^7），不是访存字节、周期、cache miss或整程序运行时。作者发现Arm成对访存指令ldp/stp在不同微编码下计数差异，修改为单microop的实验用于探查原因。图例明确蓝=gem5-default、橙=gem5-modified、绿=native，但物理p12正文把默认与修改颜色反写了；按图例辨认柱、按正文理解实验问题，保留冲突而不自行重绘或宣称准确性全面恢复。ft_127蓝柱显著高于橙绿，其他样本不一定差同样比例。"
     }
   ],
   "sources": {
