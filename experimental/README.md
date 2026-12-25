@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 39 篇、187 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十九份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 40 篇、189 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -2428,3 +2428,31 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10 图内、图注及相应正文未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F10 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="dcra-f8"></a>
+## DCRA F8：同一数据集跨封装方案，成本和能效如何分面？
+
+[原文物理 p10](https://arxiv.org/pdf/2311.15443v1#page=10) · [读图与统计边界](../docs/experimental-components.md#dcra-f8)
+
+![DCRA F8：五种工作负载R25/R26，SRAM、Dalorex、HBM三方案相对每美元吞吐与每瓦吞吐。](assets/arxiv-2023-dcra-F8.png)
+
+署名：Marcelo Orenes-Vera、Esin Tureci、Margaret Martonosi、David Wentzlaff。*DCRA: A Distributed Chiplet-based Reconfigurable Architecture for Irregular Applications*。[arXiv DOI 10.48550/arXiv.2311.15443](https://doi.org/10.48550/arXiv.2311.15443)。样本外补充；15页 [arXiv:2311.15443v1](https://arxiv.org/abs/2311.15443v1)，2023-11-26 预印本。源文件 2,103,231 字节，SHA-256 `90dd2e5d472280cd47554280d62c780f8276d921ab5122c62e9840cb8721f690`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8 图内、图注及相应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F8 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="dcra-f9"></a>
+## DCRA F9：百分比分项图如何说明能耗转移而不是绝对能耗？
+
+[原文物理 p10](https://arxiv.org/pdf/2311.15443v1#page=10) · [读图与统计边界](../docs/experimental-components.md#dcra-f9)
+
+![DCRA F9：上SRAM、下HBM两组逻辑／内存／网络能耗占比，五工作负载与R25/R26。](assets/arxiv-2023-dcra-F9.png)
+
+署名：Marcelo Orenes-Vera、Esin Tureci、Margaret Martonosi、David Wentzlaff。*DCRA: A Distributed Chiplet-based Reconfigurable Architecture for Irregular Applications*。[arXiv DOI 10.48550/arXiv.2311.15443](https://doi.org/10.48550/arXiv.2311.15443)。样本外补充；15页 [arXiv:2311.15443v1](https://arxiv.org/abs/2311.15443v1)，2023-11-26 预印本。源文件 2,103,231 字节，SHA-256 `90dd2e5d472280cd47554280d62c780f8276d921ab5122c62e9840cb8721f690`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9 图内、图注及相应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F9 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

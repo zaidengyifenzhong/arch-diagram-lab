@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **187 张实验原图（39 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **189 张实验原图（40 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -137,6 +137,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **百分比分项图如何说明能耗转移而不是绝对能耗？**<br>[<img src="../experimental/assets/arxiv-2023-dcra-F9.png" alt="DCRA F9：上SRAM、下HBM两组逻辑／内存／网络能耗占比，五工作负载与R25/R26。" width="260">](../experimental/assets/arxiv-2023-dcra-F9.png)<br>[读法](experimental-components.md#dcra-f9) · [署名](../experimental/README.md#dcra-f9) | 同一系统内分项共享分母时可用分组百分比柱或堆叠至100%；跨系统总量不同时明确各自分母，另给绝对总量或效率，Geo汇总不能当作单一组成。 |
+| **同一数据集跨封装方案，成本和能效如何分面？**<br>[<img src="../experimental/assets/arxiv-2023-dcra-F8.png" alt="DCRA F8：五种工作负载R25/R26，SRAM、Dalorex、HBM三方案相对每美元吞吐与每瓦吞吐。" width="260">](../experimental/assets/arxiv-2023-dcra-F8.png)<br>[读法](experimental-components.md#dcra-f8) · [署名](../experimental/README.md#dcra-f8) | 以工作负载和数据集分组，两个指标分面且保持方案编码一致；逐组标注成本模型基准、并行规模与能效分母，不能把每美元吞吐当作绝对吞吐。 |
 | **面积、良率、单位良品面积成本与芯粒数延迟如何分轴？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F3.png" alt="Chiplet-Gym F3：各工艺良率及单位良品面积成本双轴曲线、芯粒数与归一化延迟曲线。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F3.png)<br>[读法](experimental-components.md#chiplet-gym-f3) · [署名](../experimental/README.md#chiplet-gym-f3) | 确有共享自变量时才用双轴，并让色彩代表配置、线样代表量纲，分别标明坐标和单位；不同自变量另分面。 |
 | **多目标芯粒设计对比，如何避免错读配置与归一化分母？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F12.png" alt="Chiplet-Gym F12：60、112芯粒与GPU的五个MLPerf模型吞吐、能效及三类归一化成本。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F12.png)<br>[读法](experimental-components.md#chiplet-gym-f12) · [署名](../experimental/README.md#chiplet-gym-f12) | 不同量纲分面，保持同一方案颜色；明确成本分母分别对应哪类基线，保留不同工艺与良率假设；轴范围及对数坐标清楚标注，图注与图例冲突时回到配置表。 |
 | **单位相同，为什么三组碳成本不能直接相加？**<br>[<img src="../experimental/assets/arxiv-2023-hi-carbon-F5.png" alt="HI carbon F5：三面堆叠柱分别为制造及封装、单次SP&R设计、摊销后总隐含碳。" width="260">](../experimental/assets/arxiv-2023-hi-carbon-F5.png)<br>[读法](experimental-components.md#hi-carbon-f5) · [署名](../experimental/README.md#hi-carbon-f5) | 分面保留相同配置顺序，但明确纵轴的分母和数量级；比较前将项目级设计支出按迭代次数与产量转换为每件成本，不能直接对同单位但不同统计对象的柱求和。 |

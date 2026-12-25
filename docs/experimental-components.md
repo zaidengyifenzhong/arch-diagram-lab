@@ -941,3 +941,43 @@ Table VI（物理p11）权重[1,1,0.1]下，64/128是搜索上界，选中60/112
 **数据 → 画法：** 确有共享自变量时才用双轴，并让色彩代表配置、线样代表量纲，分别标明坐标和单位；不同自变量另分面。 对读 [F11 多种子最高值](experimental-validation.md#chiplet-gym-f11) · [F12 方案多指标](experimental-components.md#chiplet-gym-f12)。
 
 </details>
+
+
+<a id="dcra-f8"></a>
+## 原图卡：同一数据集跨封装方案，成本和能效如何分面？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DCRA F8：五种工作负载R25/R26，SRAM、Dalorex、HBM三方案相对每美元吞吐与每瓦吞吐。](../experimental/assets/arxiv-2023-dcra-F8.png)](../experimental/assets/arxiv-2023-dcra-F8.png)
+
+**F8，物理 p10，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#dcra-f8) · [原文](https://arxiv.org/pdf/2311.15443v1#page=10)。
+
+**先看图：** R26的WCC橙柱在上面高于4，能否说DCRA-HBM跑得比SRAM快4倍？
+
+<details><summary>读法与证据边界</summary>
+
+§V-D与图注：以DCRA-SRAM为每组基线1，分别归一化 TEPS/$ 与 TEPS/Watt。TEPS为每秒遍历边数；SPMV和HISTO分别用非零元素及处理元素计数（§IV）。R25选择能容纳数据的最小网格，DCRA-HBM 32×32、Dalorex 64×64、DCRA-SRAM 128×128；R26各增为4倍Tile数，DCRA-SRAM相对HBM有16倍Tile。Dalorex每Tile 2MB SRAM，DCRA 512KB；图注称8GB HBM2、§IV/Table III称HBM2E，保留版本措辞差异。两种指标不是绝对TEPS；成本基于7nm晶圆、良率、封装和假定HBM价格（7.5美元/GB），排除相同技术NRE，不是实际采购价格。正文总体讨论R25 SRAM能效更好，R26并非所有应用HBM都超过1（如SPMV）；保留例外，不将某一柱推广到全部。
+
+**数据 → 画法：** 以工作负载和数据集分组，两个指标分面且保持方案编码一致；逐组标注成本模型基准、并行规模与能效分母，不能把每美元吞吐当作绝对吞吐。 对读 [F2/F3目标硬件图](design-organization.md#dcra-hierarchical-torus-package) · [F9同配置指标](experimental-components.md#dcra-f9)。
+
+</details>
+
+
+<a id="dcra-f9"></a>
+## 原图卡：百分比分项图如何说明能耗转移而不是绝对能耗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DCRA F9：上SRAM、下HBM两组逻辑／内存／网络能耗占比，五工作负载与R25/R26。](../experimental/assets/arxiv-2023-dcra-F9.png)](../experimental/assets/arxiv-2023-dcra-F9.png)
+
+**F9，物理 p10，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#dcra-f9) · [原文](https://arxiv.org/pdf/2311.15443v1#page=10)。
+
+**先看图：** 下半面内存蓝柱达到80%，是不是证明HBM的绝对内存能耗高于SRAM？
+
+<details><summary>读法与证据边界</summary>
+
+§V-D F9与F8采用同样配置；上面DCRA-SRAM，下方DCRA-HBM，浅蓝为Logic、深蓝斜纹Memory、黄点Network。纵轴为各自总能量百分比，单个工作负载/数据集组三项近似合计100；Geo是单独汇总，不强制加总100。上面网络占比较高、下面内存占比较高；SRAM方案有16倍Tile、更多路由和线能耗，HBM小并行规模下DRAM能耗主导，都是论文模型解释。两个系统总能量分母不同，不能把占比差当作绝对节能；需要同工作量总能耗或F8能效比，并保留数据集、规模及模型假设。§IV使用Dalorex扩展模拟器、NoC周期模型与PU性能模型，能耗并非硬件仪器测量。
+
+**数据 → 画法：** 同一系统内分项共享分母时可用分组百分比柱或堆叠至100%；跨系统总量不同时明确各自分母，另给绝对总量或效率，Geo汇总不能当作单一组成。 对读 [F2/F3目标硬件图](design-organization.md#dcra-hierarchical-torus-package) · [F8同配置指标](experimental-components.md#dcra-f8)。
+
+</details>

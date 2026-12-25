@@ -3554,6 +3554,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F10 max128 search, 10 seeds, distinct y scale from F9, SA iterations vs PPO timesteps. Higher objective not universal practicality; Table VI selected 112 (not 128) and 60 (not 64), fixed weights. No physical measurements."
+    },
+    {
+      "id": "arxiv-2023-dcra-f8",
+      "source_id": "arxiv-2023-dcra",
+      "figure": "F8",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2023-dcra-F8.png",
+      "sha256": "a4ef3f437760bce48d32cb0354908bf7414063540cc64e4f4ca2c9043f308989",
+      "width": 1524,
+      "height": 1374,
+      "crop_box_pdf_points": [
+        311,
+        50,
+        565,
+        279
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F8 each workload/dataset relative SRAM baseline, TEPS/$ and TEPS/Watt separate. R25 HBM32x32/Dalorex64x64/SRAM128x128, R26 fourfold tiles; HBM variants caption HBM2 vs methodology HBM2E. 7.5USD/GB assumed, not measured price, no absolute throughput claim."
+    },
+    {
+      "id": "arxiv-2023-dcra-f9",
+      "source_id": "arxiv-2023-dcra",
+      "figure": "F9",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2023-dcra-F9.png",
+      "sha256": "f1c62434061b26ebf2e592b074d1086e64cef83e967f933d16a7b83eef88148d",
+      "width": 1524,
+      "height": 1344,
+      "crop_box_pdf_points": [
+        311,
+        369,
+        565,
+        593
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F9 top SRAM, bottom HBM; logic/memory/network percentages per configuration total, individual groups approx 100%, Geo aggregate not guaranteed additive. SRAM 16x tiles; energy fractions not absolute. Model results no hardware power measurement."
     }
   ],
   "sources": {
@@ -4357,6 +4395,24 @@
       "sha256": "e7c8a4e4336e6e3b5395f11c4d49ab33431506035e9470d71605ba11f0d4e58b",
       "license_evidence": "Exact https://arxiv.org/abs/2406.00858v1 explicitly links CC BY 4.0; first page, F3/F7–F12, captions and §3.3/5.2–5.3 inspected; no separate third-party figure attribution or restriction.",
       "modifications": "Whole F3/F7–F12 individually cropped at 432 dpi; axes, labels, colors, legend retained; numbered main captions excluded; no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2023-dcra": {
+      "title": "DCRA: A Distributed Chiplet-based Reconfigurable Architecture for Irregular Applications",
+      "authors": [
+        "Marcelo Orenes-Vera",
+        "Esin Tureci",
+        "Margaret Martonosi",
+        "David Wentzlaff"
+      ],
+      "version": "arXiv:2311.15443v1, 26 November 2023, 15-page preprint",
+      "doi": "10.48550/arXiv.2311.15443",
+      "url": "https://arxiv.org/pdf/2311.15443v1",
+      "bytes": 2103231,
+      "sha256": "90dd2e5d472280cd47554280d62c780f8276d921ab5122c62e9840cb8721f690",
+      "license_evidence": "Exact https://arxiv.org/abs/2311.15443v1 explicitly links CC BY 4.0; first page, F8/F9, captions and §IV/§V-D inspected; no separate third-party figure attribution or restriction.",
+      "modifications": "Whole F8/F9 individually cropped at 432 dpi; axes, labels, colors, line patterns, legend retained; numbered main captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
