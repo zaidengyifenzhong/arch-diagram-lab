@@ -438,3 +438,22 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 连续量分布需要说明计数、密度和颜色映射；对比数量级悬殊的组时可用分面，避免把两种颜色标尺当作同一数量级。 对读 [F2 模型参数关系](design-systems.md#dice-model-parameters)、[F11 路由器反馈](design-systems.md#dice-router-feedback) 与 [F12 实机验证](experimental-validation.md#dicephy-f12)。局部建模结果不能代替整机测量。
 
 </details>
+
+<a id="vtc-f2"></a>
+## 原图卡：动机图怎样把计算图与三段实测代价对齐？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![VTC F2：计算图中的三块虚线框，标注原算法与优化后延迟和kernel数。](../experimental/assets/osdi2026-vtc-F2.png)](../experimental/assets/osdi2026-vtc-F2.png)
+
+**F2，物理 p2，arXiv:2604.09558v2，固定样本论文独立数据图轨（F1规格派生数据、F2实测数值与图结构混合）。** [署名与 CC BY 4.0](../experimental/README.md#vtc-f2) · [原文](https://arxiv.org/pdf/2604.09558v2#page=2)。
+
+**先看图：** 红色数字属于节点还是整段子图？为何第一框优化后更慢，整体却仍有收益？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注及§3.1：Llama-3 8B、batch=16、context=4096、query=1、bfloat16，NVIDIA A100。颜色区分数据搬移与计算算子，蓝色编号虚框划分三段；右上数字描述每个框对应的代价而非每条边时间。第一框0.1034→0.1403 ms上升，第二框6个kernel／0.9083 ms→0 kernel／0 ms，第三框0.6892→0.2812 ms（融合kernel）。三个标注相加约1.7009→0.4215 ms，约4.04×仅限这条子图，不能扩大到整层／整模型或设备带宽结论。0 kernel不是没有物理I/O。§7.4明确亦有计算kernel代价上升的情形。本图为混合证据，完整保留在独立数据图轨，非实验图库不计入。
+
+**数据 → 画法：** 若瓶颈来自计算图局部，使用相同的子图框对齐前后耗时和kernel数，颜色编码算子类型，数字明确单位和测量边界；另用端到端图验证整体结果。 参见 [VTC F3：存储映射](../gallery/papers/osdi2026-vtc.md#f3)、[F9端到端延迟](experimental-cost-continued.md#vtc-f9) 与 [F10分解](experimental-components-continued.md#vtc-f10)。
+
+</details>

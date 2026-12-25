@@ -6119,6 +6119,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "图注：(a,b) 各自比较两种编码对象，线型区分对象而颜色/标记区分方法；[[72,12,6]] 码在同随机种子下 BP 与 BP-OSD 有相同错误率，两线重合不表示缺测。面板(c) 切换为电路级噪声与每轮 LER，横轴范围也变。黑虚线是各面板对应参照，并非共同的数值数据系列。"
+    },
+    {
+      "id": "osdi2026-vtc-f1",
+      "source_id": "osdi2026-vtc",
+      "figure": "F1",
+      "physical_page": 2,
+      "asset": "assets/osdi2026-vtc-F1.png",
+      "sha256": "8678be937c4cc9fadd202782a97456821a0f228d62e9582d3a3988bbfeb255f2",
+      "width": 1068,
+      "height": 912,
+      "crop_box_pdf_points": [
+        86,
+        72,
+        264,
+        224
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注给出比值：Tesla GPU采用半精度TFLOPS、Jetson GPU采用INT8 TOPS，分别除以峰值GPU内存带宽(TB/s)。这是设备规格推导的比值趋势，而非运行LLM测到的吞吐或访问延迟。两组计算精度及运算定义不相同，不能用两条线的垂直距离给出同精度跨设备性能结论。六个标记代表不同代际设备，连线便于观察趋势，不代表年内连续采样。"
+    },
+    {
+      "id": "osdi2026-vtc-f2",
+      "source_id": "osdi2026-vtc",
+      "figure": "F2",
+      "physical_page": 2,
+      "asset": "assets/osdi2026-vtc-F2.png",
+      "sha256": "1a8d4ac2668f423f0b889942c4397fc9805e62628220ecac21b28e127f576b07",
+      "width": 1428,
+      "height": 2562,
+      "crop_box_pdf_points": [
+        317,
+        70,
+        555,
+        497
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注及§3.1：Llama-3 8B、batch=16、context=4096、query=1、bfloat16，NVIDIA A100。颜色区分数据搬移与计算算子，蓝色编号虚框划分三段；右上数字描述每个框对应的代价而非每条边时间。第一框0.1034→0.1403 ms上升，第二框6个kernel／0.9083 ms→0 kernel／0 ms，第三框0.6892→0.2812 ms（融合kernel）。三个标注相加约1.7009→0.4215 ms，约4.04×仅限这条子图，不能扩大到整层／整模型或设备带宽结论。0 kernel不是没有物理I/O。§7.4明确亦有计算kernel代价上升的情形。本图为混合证据，完整保留在独立数据图轨，非实验图库不计入。"
     }
   ],
   "sources": {
@@ -6996,8 +7034,8 @@
       "url": "https://arxiv.org/pdf/2604.09558v2",
       "bytes": 856004,
       "sha256": "b12230ae4598d0e12036c521982740705f215db7fcdde1f748b70705a539c526",
-      "license_evidence": "Exact https://arxiv.org/abs/2604.09558v2 explicitly links CC BY 4.0; F9/F10, captions and §§7.1–7.5 inspected; no separate third-party attribution or restriction identified in these plots.",
-      "modifications": "Whole F9 and F10 individually cropped at 432 dpi with axes, labels, patterns and values retained; captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact https://arxiv.org/abs/2604.09558v2 explicitly links CC BY 4.0; F9/F10, captions and §§7.1–7.5 inspected; no separate third-party attribution or restriction identified in these plots. F1/F2 同一精确版本，复核图页、图注、§1、§3.1、§7.4；两图未见第三方图像署名或额外许可例外。F1是由设备规格推导的比例，F2是包含实证数值的混合动机图，并非非实验图。",
+      "modifications": "Whole F9 and F10 individually cropped at 432 dpi with axes, labels, patterns and values retained; captions excluded; no redraw or recoloring. F1/F2 整图裁切栅格化 432 dpi，包含原始图例与数字。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

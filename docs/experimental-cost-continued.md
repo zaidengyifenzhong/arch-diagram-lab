@@ -210,3 +210,22 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 **数据 → 画法：** 同一系列图复用横轴有助对读，但必须重新标明对照条件、单位和色彩含义；可用并列柱直接标绝对差。 对读 [F2数据/控制流水线](design-organization.md#balboa-rx-tx-state) 和[测试拓扑 F9（仅原文链接）](https://arxiv.org/pdf/2507.20412v1#page=11)。
 
 </details>
+
+<a id="vtc-f1"></a>
+## 原图卡：从设备规格推导计算／带宽比：跨精度的两条趋势线能直接比较吗？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![VTC F1：数据中心与边缘GPU的计算／带宽比，按年份和对数纵轴展示。](../experimental/assets/osdi2026-vtc-F1.png)](../experimental/assets/osdi2026-vtc-F1.png)
+
+**F1，物理 p2，arXiv:2604.09558v2，固定样本论文独立数据图轨（F1规格派生数据、F2实测数值与图结构混合）。** [署名与 CC BY 4.0](../experimental/README.md#vtc-f1) · [原文](https://arxiv.org/pdf/2604.09558v2#page=2)。
+
+**先看图：** 蓝色H100和绿色AGX Orin是否能从纵轴直接比较同一种浮点操作的优势？年份之间线段是实测连续历史吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注给出比值：Tesla GPU采用半精度TFLOPS、Jetson GPU采用INT8 TOPS，分别除以峰值GPU内存带宽(TB/s)。这是设备规格推导的比值趋势，而非运行LLM测到的吞吐或访问延迟。两组计算精度及运算定义不相同，不能用两条线的垂直距离给出同精度跨设备性能结论。六个标记代表不同代际设备，连线便于观察趋势，不代表年内连续采样。
+
+**数据 → 画法：** 由设备规格计算的派生指标单独说明公式、运算精度与峰值/有效分母；代际点图用不同形状及直接标签点名设备，不外推两条精度不同的趋势线。 参见 [VTC F3：存储映射](../gallery/papers/osdi2026-vtc.md#f3)、[F9端到端延迟](experimental-cost-continued.md#vtc-f9) 与 [F10分解](experimental-components-continued.md#vtc-f10)。
+
+</details>

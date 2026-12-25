@@ -199,6 +199,8 @@
 | 两条同算法曲线：精度收益有没有成本条件？ | 同时改变多个超参的系列不要称为单变量消融；在图例列组合参数，另图给成本—质量前沿。 | [BP-SF F10](experimental-sensitivity-reliability.md#bpsf-f10) |
 | 跨算法推广：新编码类别是否仍有相近的误差曲线？ | 推广到新对象的图复用方法颜色和轴名称，标题注明对象类别；对近重合系列加差异局部图或表（若有必要）。 | [BP-SF F11](experimental-sensitivity-reliability.md#bpsf-f11) |
 | 三联图的正交编码：比较方法、编码对象与噪声模型 | 多因素折线可让色/形编码方法、线型编码对象，用分面区分不可混同的模型和指标；跨图重用颜色时核对每个图例。 | [BP-SF F17](experimental-sensitivity-reliability.md#bpsf-f17) |
+| 从设备规格推导计算／带宽比：跨精度的两条趋势线能直接比较吗？ | 由设备规格计算的派生指标单独说明公式、运算精度与峰值/有效分母；代际点图用不同形状及直接标签点名设备，不外推两条精度不同的趋势线。 | [VTC F1](experimental-cost-continued.md#vtc-f1) |
+| 动机图怎样把计算图与三段实测代价对齐？ | 若瓶颈来自计算图局部，使用相同的子图框对齐前后耗时和kernel数，颜色编码算子类型，数字明确单位和测量边界；另用端到端图验证整体结果。 | [VTC F2](experimental-components-continued.md#vtc-f2) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

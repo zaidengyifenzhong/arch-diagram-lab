@@ -1372,7 +1372,7 @@ Revelator · arXiv v2固定版本；不独立断言正式会议身份或出版�
 
 读图练习：从候选出边到兼容选择，为什么没有边不等于没有张量或程序没有依赖？这里选择的是虚拟指向关系；没有选择这种关系，张量仍可存放于物理内存，原计算图的依赖也没有因此消失。合法策略与最终性能选择是两个问题。
 
-版本对照：[arXiv:2604.09558v2 §5](https://arxiv.org/html/2604.09558v2#S5)中相应内容为 F7／F8／F9。只对照候选、冲突与合法策略的语义，不沿用正式版图号、页码或假定几何布局相同。本轮另取得精确 arXiv v2 PDF（17页，856004字节，版本页 CC BY 4.0）。实际 PDF 图号为 F6/F7/F8、物理p8/p8/p9，与 HTML F7/F8/F9编号不同；这三张原图已逐图核对并[收录](../gallery/papers/osdi2026-vtc.md)，不把HTML编号沿用到PDF。新增3个固定样本非实验条目；本轮又收录F11/F12（物理p13）两张应用实例，分别是C3K2计算依赖与EfficientViT生成kernel、最终映射。又收录F3（物理p5）与F5（物理p7）两个张量存储映射示意，累计7个固定样本非实验条目，区别于实测F9/F10。另在独立实验轨收录 [PDF F9（物理p12）](../docs/experimental-cost-continued.md#vtc-f9) 与 [PDF F10（物理p13）](../docs/experimental-components-continued.md#vtc-f10)，分别比较组件延迟和绝对毫秒分解，注意表1的组件范围与表3的vLLM基线；实验图不增加非实验覆盖。
+版本对照：[arXiv:2604.09558v2 §5](https://arxiv.org/html/2604.09558v2#S5)中相应内容为 F7／F8／F9。只对照候选、冲突与合法策略的语义，不沿用正式版图号、页码或假定几何布局相同。本轮另取得精确 arXiv v2 PDF（17页，856004字节，版本页 CC BY 4.0）。实际 PDF 图号为 F6/F7/F8、物理p8/p8/p9，与 HTML F7/F8/F9编号不同；这三张原图已逐图核对并[收录](../gallery/papers/osdi2026-vtc.md)，不把HTML编号沿用到PDF。新增3个固定样本非实验条目；本轮又收录F11/F12（物理p13）两张应用实例，分别是C3K2计算依赖与EfficientViT生成kernel、最终映射。又收录F3（物理p5）与F5（物理p7）两个张量存储映射示意，累计7个固定样本非实验条目，区别于实测F9/F10。另在独立实验轨收录 [PDF F9（物理p12）](../docs/experimental-cost-continued.md#vtc-f9) 与 [PDF F10（物理p13）](../docs/experimental-components-continued.md#vtc-f10)，分别比较组件延迟和绝对毫秒分解，注意表1的组件范围与表3的vLLM基线；实验图不增加非实验覆盖。 [PDF F1规格派生比率](../docs/experimental-cost-continued.md#vtc-f1)与[PDF F2动机混合图](../docs/experimental-components-continued.md#vtc-f2)亦在数据图轨保留；前者非运行实测，后者含计算图与分段实测数字，不计入非实验条目。F4总览含独立图标，暂用[精确原文p6定位](https://arxiv.org/pdf/2604.09558v2#page=6)。
 
 来源链接用于定位；不据此声称与出版社版本字节、图号或排版一致。
 

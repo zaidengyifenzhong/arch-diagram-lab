@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 61 篇、322 张实验原图：其中固定样本论文 20 篇／122 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 61 篇、324 张实验原图：其中固定样本论文 20 篇／124 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -4198,3 +4198,29 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F17图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F17以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="vtc-f1"></a>
+## VTC F1：从设备规格推导计算／带宽比：跨精度的两条趋势线能直接比较吗？
+
+[原文物理 p2](https://arxiv.org/pdf/2604.09558v2#page=2) · [读图与统计边界](../docs/experimental-cost-continued.md#vtc-f1)
+
+![VTC F1：数据中心与边缘GPU的计算／带宽比，按年份和对数纵轴展示。](assets/osdi2026-vtc-F1.png)
+
+署名：Muyan Hu、Ahan Gupta、Jiachen Yuan、Vima Gupta、Taeksang Kim、Xin Xu、Janardhan Kulkarni、Ofer Dekel、Vikram Adve、Charith Mendis。*VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination*。[arXiv DOI 10.48550/arXiv.2604.09558](https://doi.org/10.48550/arXiv.2604.09558)。固定样本论文独立数据图轨（F1规格派生数据、F2实测数值与图结构混合）；17页 [arXiv:2604.09558v2](https://arxiv.org/abs/2604.09558v2) PDF，不混用正式会议版图号及许可。源文件 856,004 字节，SHA-256 `b12230ae4598d0e12036c521982740705f215db7fcdde1f748b70705a539c526`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F1图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F1以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="vtc-f2"></a>
+## VTC F2：动机图怎样把计算图与三段实测代价对齐？
+
+[原文物理 p2](https://arxiv.org/pdf/2604.09558v2#page=2) · [读图与统计边界](../docs/experimental-components-continued.md#vtc-f2)
+
+![VTC F2：计算图中的三块虚线框，标注原算法与优化后延迟和kernel数。](assets/osdi2026-vtc-F2.png)
+
+署名：Muyan Hu、Ahan Gupta、Jiachen Yuan、Vima Gupta、Taeksang Kim、Xin Xu、Janardhan Kulkarni、Ofer Dekel、Vikram Adve、Charith Mendis。*VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination*。[arXiv DOI 10.48550/arXiv.2604.09558](https://doi.org/10.48550/arXiv.2604.09558)。固定样本论文独立数据图轨（F1规格派生数据、F2实测数值与图结构混合）；17页 [arXiv:2604.09558v2](https://arxiv.org/abs/2604.09558v2) PDF，不混用正式会议版图号及许可。源文件 856,004 字节，SHA-256 `b12230ae4598d0e12036c521982740705f215db7fcdde1f748b70705a539c526`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F2图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F2以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

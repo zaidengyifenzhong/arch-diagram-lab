@@ -11,6 +11,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **动机图怎样把计算图与三段实测代价对齐？**<br>[<img src="../experimental/assets/osdi2026-vtc-F2.png" alt="VTC F2：计算图中的三块虚线框，标注原算法与优化后延迟和kernel数。" width="260">](../experimental/assets/osdi2026-vtc-F2.png)<br>[读法](experimental-components-continued.md#vtc-f2) · [署名](../experimental/README.md#vtc-f2) | 若瓶颈来自计算图局部，使用相同的子图框对齐前后耗时和kernel数，颜色编码算子类型，数字明确单位和测量边界；另用端到端图验证整体结果。 |
 | **DICE PHY F8：不同信号质量的符号分布与双颜色标尺**<br>[<img src="../experimental/assets/isca-2026-dicephy-F8.png" alt="两种信号质量下符号电压分布、计数和颜色刻度" width="260">](../experimental/assets/isca-2026-dicephy-F8.png)<br>[读法](experimental-components-continued.md#dicephy-f8) · [署名](../experimental/README.md#dicephy-f8) | 连续量分布需要说明计数、密度和颜色映射；对比数量级悬殊的组时可用分面，避免把两种颜色标尺当作同一数量级。 |
 | **DICE PHY F23：单线程与多线程的模拟时间归一化**<br>[<img src="../experimental/assets/isca-2026-dicephy-F23.png" alt="左平均加载延迟、右执行时间，四种线程与模型组合有超轴标注数值" width="260">](../experimental/assets/isca-2026-dicephy-F23.png)<br>[读法](experimental-components-continued.md#dicephy-f23) · [署名](../experimental/README.md#dicephy-f23) | 多指标并列分面，统一图例；被截断柱保留实际标签，最好另用明确断轴或合适刻度，写清每个线程配置的归一化基准。 |
 | **DICE PHY F21：宿主机 gem5 运行开销组成**<br>[<img src="../experimental/assets/isca-2026-dicephy-F21.png" alt="每个负载的百分比堆叠图，区分 Core/Ruby 与 PHY 模拟开销" width="260">](../experimental/assets/isca-2026-dicephy-F21.png)<br>[读法](experimental-components-continued.md#dicephy-f21) · [署名](../experimental/README.md#dicephy-f21) | 宿主机时间分解用100%堆叠呈现各组件份额，若关心模拟速度另报告墙钟秒数及同配置基线；勿混同目标系统周期。 |
@@ -90,6 +91,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **从设备规格推导计算／带宽比：跨精度的两条趋势线能直接比较吗？**<br>[<img src="../experimental/assets/osdi2026-vtc-F1.png" alt="VTC F1：数据中心与边缘GPU的计算／带宽比，按年份和对数纵轴展示。" width="260">](../experimental/assets/osdi2026-vtc-F1.png)<br>[读法](experimental-cost-continued.md#vtc-f1) · [署名](../experimental/README.md#vtc-f1) | 由设备规格计算的派生指标单独说明公式、运算精度与峰值/有效分母；代际点图用不同形状及直接标签点名设备，不外推两条精度不同的趋势线。 |
 | **BALBOA：同样的横轴，比较的却不是同一组基线**<br>[<img src="../experimental/assets/osdi2026-balboa-F11.png" alt="BALBOA F11，FPGA预处理后直达GPU与经CPU内存复制两种延迟，柱间差值标注。" width="260">](../experimental/assets/osdi2026-balboa-F11.png)<br>[读法](experimental-cost-continued.md#balboa-f11) · [署名](../experimental/README.md#balboa-f11) | 同一系列图复用横轴有助对读，但必须重新标明对照条件、单位和色彩含义；可用并列柱直接标绝对差。 |
 | **ZK-Flex：一张组合图怎样区分绝对时间、倍数、消融和面积？**<br>[<img src="../experimental/assets/dac-2026-zkflex-F8.png" alt="ZK-Flex F8，四个面板展示两种带宽下的NTT时间、相对性能、逐级消融及核心数与带宽扫描。" width="260">](../experimental/assets/dac-2026-zkflex-F8.png)<br>[读法](experimental-cost-continued.md#zkflex-f8) · [署名](../experimental/README.md#zkflex-f8) | 多问题复合图采用独立面板，让绝对时延、共同基线倍数、消融状态与资源代价各自保留量纲；双纵轴只在两单位清晰标识时使用。 |
 | **通信开销百分比与系统能耗构成：同图不同口径**<br>[<img src="../experimental/assets/isca-2026-chime-F16.png" alt="CHIME F16：左六种预填充/解码批量组合的PCIe开销百分比；右四种配置的能耗堆叠，FC、Attn、BG、Other。" width="260">](../experimental/assets/isca-2026-chime-F16.png)<br>[读法](experimental-cost-continued.md#chime-f16) · [署名](../experimental/README.md#chime-f16) | 不同量纲或统计范围并列时加面板标题并明确基准；构成量需用同一绝对或归一化总量的堆叠柱，并且对照正文和图中的基线后才做定量推断。 |
