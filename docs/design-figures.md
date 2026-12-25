@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **90 个案例、221 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **91 个案例、223 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -12,15 +12,15 @@
 |---|---|
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2024-chiplet-gym-F4-642707cba2ef3d58.png" alt="Chiplet-Gym F4：四种AI芯粒与HBM布置，标出示例最远路径7、7、6、3 hops。" width="240">](design-browse.md#browse-hardware-tool) |
 | [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2023-dcra-F1-cab833109ec8a90f.png" alt="DCRA F1：仅DCRA的多封装板与DCRA/HBM单封装，局部Die与HBM连接尺寸。" width="240">](design-browse.md#browse-structure) |
-| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2024-chiplet-gym-F5-a8f5004516dd2bfe.png" alt="Chiplet-Gym F5：矩阵按行列分块，蓝色输入、红色输出、灰色空闲与绿色部分和图例。" width="240">](design-browse.md#browse-flow) |
+| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-openrdma-F6-a044db959fadb3e9.png" alt="OpenRDMA F6：CPU/GPU提交→TX packetizer→EV选择→SRv6封装→出口通道。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F5-b032139bb5248a09.png" alt="HBF-EventLab F5：P1 eligibility、FCFS/Fill-open、handoff 是否被接受。" width="240">](design-browse-runtime.md#browse-software-cards) |
-| [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2025-sdr-rdma-F4-46694d5194abd244.png" alt="SDR-RDMA F4：recv/CTS、4个单包 Write-with-Immediate、后端 packet bitmap 与前端两位 chunk bitmap。" width="240">](design-browse-runtime.md#browse-state-cards) |
+| [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-openrdma-F5-b0d09892c6fde30c.png" alt="OpenRDMA F5：外层IPv6的uSID列表、内层源/目的NIC与RDMA负载。" width="240">](design-browse-runtime.md#browse-state-cards) |
 | [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2025-kis-s-F1-48470a10ad538960.png" alt="KIS-S F1：A合成负载、B单节点 KISim、C Kubernetes 控制面与 D KIScaler 伸缩反馈。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
 - [系统边界、协议与资源表示](design-systems.md)：65 张完整原图卡。
-- [硬件组织、接口与工作划分](design-organization.md)：26 张完整原图卡。
+- [硬件组织、接口与工作划分](design-organization.md)：28 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
 
@@ -406,6 +406,9 @@
 
 <a id="dcra-hierarchical-torus-package"></a>
 [dcra-hierarchical-torus-package](design-organization.md#dcra-hierarchical-torus-package)
+
+<a id="openrdma-path-endpoint"></a>
+[openrdma-path-endpoint](design-organization.md#openrdma-path-endpoint)
 
 <a id="fault-channels"></a>
 [fault-channels](design-execution.md#fault-channels)

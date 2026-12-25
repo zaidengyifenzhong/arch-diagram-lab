@@ -322,7 +322,9 @@
     "arxiv-2023-dcra-F2-f33c633332063c69",
     "arxiv-2023-dcra-F3-fa67f3eda675eec4",
     "arxiv-2023-dcra-F1-cab833109ec8a90f",
-    "arxiv-2023-dcra-F12-9946a4e1a30a71b9"
+    "arxiv-2023-dcra-F12-9946a4e1a30a71b9",
+    "arxiv-2026-openrdma-F5-b0d09892c6fde30c",
+    "arxiv-2026-openrdma-F6-a044db959fadb3e9"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -362,8 +364,8 @@
   ],
   "coverage": {
     "papers": 80,
-    "entries": 322,
-    "original_figure_entries": 319,
+    "entries": 324,
+    "original_figure_entries": 321,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -661,7 +663,9 @@
         1,
         2,
         3,
-        4
+        4,
+        5,
+        6
       ]
     },
     {

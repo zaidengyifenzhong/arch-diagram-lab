@@ -6,7 +6,7 @@
 
 [固定 PDF](https://arxiv.org/pdf/2611.07559v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2611.07559v1) · [DOI](https://doi.org/10.48550/arXiv.2611.07559)。PDF 1,092,484 字节，SHA-256 `60fa9285cdd2022d91544a0450caa6e8a28a504aa120e742bf2a8fd08f70e604`；PDF 不随库发布。
 
-[图号导航：F1 控制路径](#f1) · [F2 系统架构](#f2) · [F3 完成通知](#f3) · [F4 信用归还](#f4)
+[图号导航：F1 控制路径](#f1) · [F2 系统架构](#f2) · [F3 完成通知](#f3) · [F4 信用归还](#f4) · [F5 报文封装](#f5) · [F6 发送选路](#f6)
 
 ## F1
 
@@ -65,3 +65,31 @@
 署名：Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[66, 182, 530, 406]` PDF点；432 dpi；2784×1344；PNG SHA-256 `47ae3991c595ed62d71b3363eeb61b5d507d33f0eb6ac90c33c5ca5d67b8e37a`。
+
+## F5
+
+**非实验图 · 外层路径与内层端点分离的报文格式图**
+
+![OpenRDMA F5：外层IPv6的uSID列表、内层源/目的NIC与RDMA负载。](../assets/arxiv-2026-openrdma-F5-b0d09892c6fde30c.png)
+
+[原文物理 p20](https://arxiv.org/pdf/2611.07559v1#page=20) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-organization.md#openrdma-path-endpoint)
+
+§4.3：外层IPv6目的地址编码uSID段列表，网络按已配置转发行为选择路径；内层IPv6保存源/目的NIC端点及负载。不同外层路径可指向相同内层目的地，目的NIC解封装后仍依据内层识别端点。框的宽度不是字段位数，图也未给出完整线速报文头或测得开销。
+
+署名：Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[203, 83, 392, 296]` PDF点；432 dpi；1134×1278；PNG SHA-256 `b0d09892c6fde30c557a0433664eb546b5cee3b3fe9817813b2078b8b78f50d5`。
+
+## F6
+
+**非实验图 · 发送NIC逐包选路与封装流水线**
+
+![OpenRDMA F6：CPU/GPU提交→TX packetizer→EV选择→SRv6封装→出口通道。](../assets/arxiv-2026-openrdma-F6-a044db959fadb3e9.png)
+
+[原文物理 p20](https://arxiv.org/pdf/2611.07559v1#page=20) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-organization.md#openrdma-path-endpoint)
+
+§4.3：发送NIC接收WQE/TX token，TX packetizer产生packet+PSN，EV selector选活跃EV，随后封装SRv6并选择出口通道。低频控制面预先生成每目的地路径模板与EV配置；逐包数据面只查紧凑EV到route/port/channel映射。相邻PSN可选不同EV，图不表示固定四阶段时钟、每包同一路或GPU执行逐包路由。摘要明确FPGA原型在开发中。
+
+署名：Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[73, 355, 522, 431]` PDF点；432 dpi；2694×456；PNG SHA-256 `a044db959fadb3e97c350e7f6d3c3ba3a91f04aa5106b79272d61077afdc7185`。

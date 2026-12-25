@@ -358,3 +358,38 @@ F9 画出块重叠后，F10 用同名事务、对象和泳道保留最小逆序�
 </details>
 
 [返回硬件资源缩略图](design-browse.md#browse-structure)
+
+<a id="openrdma-path-endpoint"></a>
+## 91. OpenRDMA：一张报文结构图与一张硬件流水线如何配合？
+
+**先看图：** F5两层地址哪些可能变、哪些不变？F6箭头上的 packet、PSN 与 EV 为什么不是同一概念？
+
+### F5 · 外层路径与内层端点分离的报文格式图
+
+[![OpenRDMA F5：外层IPv6的uSID列表、内层源/目的NIC与RDMA负载。](../gallery/assets/arxiv-2026-openrdma-F5-b0d09892c6fde30c.png)](../gallery/papers/arxiv-2026-openrdma.md#f5)
+
+*样本外原图 · arXiv:2611.07559v1，物理 p20 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-openrdma.md#f5) · [原文页](https://arxiv.org/pdf/2611.07559v1#page=20)*
+
+<details><summary>答案与可复用画法</summary>
+
+§4.3：外层IPv6目的地址编码uSID段列表，网络按已配置转发行为选择路径；内层IPv6保存源/目的NIC端点及负载。不同外层路径可指向相同内层目的地，目的NIC解封装后仍依据内层识别端点。框的宽度不是字段位数，图也未给出完整线速报文头或测得开销。
+
+**画法：** 报文格式图按封装层分框；路径身份与终端地址用明确标签而非同一箭头表达，位宽另表。
+
+</details>
+
+### F6 · 发送NIC逐包选路与封装流水线
+
+[![OpenRDMA F6：CPU/GPU提交→TX packetizer→EV选择→SRv6封装→出口通道。](../gallery/assets/arxiv-2026-openrdma-F6-a044db959fadb3e9.png)](../gallery/papers/arxiv-2026-openrdma.md#f6)
+
+*样本外原图 · arXiv:2611.07559v1，物理 p20 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-openrdma.md#f6) · [原文页](https://arxiv.org/pdf/2611.07559v1#page=20)*
+
+<details><summary>答案与可复用画法</summary>
+
+§4.3：发送NIC接收WQE/TX token，TX packetizer产生packet+PSN，EV selector选活跃EV，随后封装SRv6并选择出口通道。低频控制面预先生成每目的地路径模板与EV配置；逐包数据面只查紧凑EV到route/port/channel映射。相邻PSN可选不同EV，图不表示固定四阶段时钟、每包同一路或GPU执行逐包路由。摘要明确FPGA原型在开发中。
+
+**画法：** 在硬件边界内画处理模块，箭头写携带的数据及变换结果，与F5静态报文表示分图；不要从框数推断周期。
+
+</details>
+
+[返回协议表示缩略图](design-browse-runtime.md#browse-state-cards) · [返回流水线缩略图](design-browse.md#browse-flow) · [F1/F2系统边界](design-systems.md#openrdma-gpu-nic)

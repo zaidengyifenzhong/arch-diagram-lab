@@ -7131,6 +7131,50 @@
       "attribution": "Marcelo Orenes-Vera, Esin Tureci, Margaret Martonosi, David Wentzlaff. DCRA: A Distributed Chiplet-based Reconfigurable Architecture for Irregular Applications. Version: arXiv:2311.15443v1, 26 November 2023, 15-page preprint. DOI: https://doi.org/10.48550/arXiv.2311.15443. Source: https://arxiv.org/pdf/2311.15443v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 12 cropped from exact arXiv v1 PDF at 432 dpi; original labels, blocks, arrows and colors retained; caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "DCRA F12：稀疏性、偏斜、集群/边缘、数据规模与目标指标映射到SRAM/HBM等配置。",
       "source_note": "图注、§V、§VI：这是作者将评价归纳为设计建议的决策树，不是硬件执行过程。上层以稀疏／稠密与偏斜选择PU数、频率、SRAM；下层区分集群和边缘，根据规模、功耗及性能／成本目标选择I/O、SRAM/HBM。边缘部署取舍是作者预期，不能当作已测结果。Huge/Mid未在树内给统一数值界限；16 chiplets是该分支方案，不是普遍最优。对读F4的三目标对比与F8的成本/能效。"
+    },
+    {
+      "id": "arxiv-2026-openrdma-F5-b0d09892c6fde30c",
+      "asset": "assets/arxiv-2026-openrdma-F5-b0d09892c6fde30c.png",
+      "paper_id": "arxiv-2026-openrdma",
+      "paper_short": "OpenRDMA · arXiv v1 · 样本外补充",
+      "paper_title": "OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "外层路径与内层端点分离的报文格式图",
+      "category": "非实验图",
+      "pdf_page": 20,
+      "width": 1134,
+      "height": 1278,
+      "source_url": "https://arxiv.org/pdf/2611.07559v1",
+      "source_page_url": "https://arxiv.org/pdf/2611.07559v1#page=20",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "OpenRDMA F5：外层IPv6的uSID列表、内层源/目的NIC与RDMA负载。",
+      "source_note": "§4.3：外层IPv6目的地址编码uSID段列表，网络按已配置转发行为选择路径；内层IPv6保存源/目的NIC端点及负载。不同外层路径可指向相同内层目的地，目的NIC解封装后仍依据内层识别端点。框的宽度不是字段位数，图也未给出完整线速报文头或测得开销。"
+    },
+    {
+      "id": "arxiv-2026-openrdma-F6-a044db959fadb3e9",
+      "asset": "assets/arxiv-2026-openrdma-F6-a044db959fadb3e9.png",
+      "paper_id": "arxiv-2026-openrdma",
+      "paper_short": "OpenRDMA · arXiv v1 · 样本外补充",
+      "paper_title": "OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "发送NIC逐包选路与封装流水线",
+      "category": "非实验图",
+      "pdf_page": 20,
+      "width": 2694,
+      "height": 456,
+      "source_url": "https://arxiv.org/pdf/2611.07559v1",
+      "source_page_url": "https://arxiv.org/pdf/2611.07559v1#page=20",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 6 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Ziheng Ji, Chunyu Liu, Weihao Peng, Mingheng Mi, Pu Wang, Hai Zhang. OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture. Version: arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract. DOI: https://doi.org/10.48550/arXiv.2611.07559. Source: https://arxiv.org/pdf/2611.07559v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "OpenRDMA F6：CPU/GPU提交→TX packetizer→EV选择→SRv6封装→出口通道。",
+      "source_note": "§4.3：发送NIC接收WQE/TX token，TX packetizer产生packet+PSN，EV selector选活跃EV，随后封装SRv6并选择出口通道。低频控制面预先生成每目的地路径模板与EV配置；逐包数据面只查紧凑EV到route/port/channel映射。相邻PSN可选不同EV，图不表示固定四阶段时钟、每包同一路或GPU执行逐包路由。摘要明确FPGA原型在开发中。"
     }
   ],
   "paper_objects": [
@@ -10260,8 +10304,8 @@
       "paper_id": "arxiv-2026-openrdma",
       "primary_object": "互连、网络接口与数据通路",
       "specific_object": "GPU 原生 RDMA 的 NIC 提交、四路径可靠传输与软硬件重传分工（样本外）",
-      "conditional_design_advice": "先在固定物理端点上对照每请求控制路径；再单独展开 GPU/NIC/CPU 内部模块、发送/接收/重传条件。",
-      "this_paper_figure_sequence": "F1（p5）控制路径对比 → F2（p10）系统分层与三条数据通路 → F3（p16）每 QP 完成通知 → F4（p17）提交和归还信用",
+      "conditional_design_advice": "先在固定物理端点上对照每请求控制路径；再单独展开 GPU/NIC/CPU 内部模块、发送/接收/重传条件。 静态报文格式与NIC动态处理流水线分图。",
+      "this_paper_figure_sequence": "F1（p5）控制路径对比 → F2（p10）系统分层与三条数据通路 → F3（p16）每 QP 完成通知 → F4（p17）提交和归还信用 → F5（p20）内外层报文 → F6（p20）NIC逐包选路与封装",
       "source_ambiguity_or_scope": "arXiv:2611.07559v1, 5 November 2026, 64-page preprint; FPGA prototype under development according to abstract；架构图为设计与实现目标，原型尚在开发；不以步数、四条网络通道推导实测延迟或吞吐。",
       "source_examples": [
         {
@@ -10291,6 +10335,20 @@
             17
           ],
           "url": "https://arxiv.org/pdf/2611.07559v1#page=17"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            20
+          ],
+          "url": "https://arxiv.org/pdf/2611.07559v1#page=20"
+        },
+        {
+          "figure_id": "F6",
+          "pdf_pages": [
+            20
+          ],
+          "url": "https://arxiv.org/pdf/2611.07559v1#page=20"
         }
       ]
     },
@@ -10591,5 +10649,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录80篇论文的322个非实验图示条目（319个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA 共41篇／139条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录80篇论文的324个非实验图示条目（321个原图条目及3个机制子区域／非整图）。其中固定100篇样本仍为39篇／183条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA 共41篇／141条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
