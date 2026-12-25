@@ -171,6 +171,8 @@
 | 归一化成本与工作负载例外 | 多策略比较先匹配固定硬件参数再看配对基线；保留低于1的例外、离群点与汇总统计，安全性用独立威胁模型和证据而非性能柱表达。 | [RaS F8](experimental-cost.md#ras-cache-f8) |
 | 跨物理参数的相对减速选择 | 相同响应指标在不同物理参数下的单变量扫描可分面画线，每个面板标明固定参数和纵轴数量级；清楚区分相对减速与绝对延迟。 | [SDR-RDMA F3](experimental-cost.md#sdr-rdma-f3) |
 | 多阶段集合通信尾延迟收益 | 阶段数与每阶段数据量同时变化时，用固定总数据量与固定参与者两个互补矩阵，并标清统计分位、比较基线、每格的数值和分母；阶段关系另用机制图或公式表达。 | [SDR-RDMA F13](experimental-components.md#sdr-rdma-f13) |
+| 芯粒数量与制造／封装碳分项 | 总量由互斥可加分项形成时使用堆叠柱；明确总量边界、分项单位、各横轴配置与器件模型，边际收益逐渐减小时也保留全部点。 | [HI carbon F6](experimental-components.md#hi-carbon-f6) |
+| 封装类型和数量交叉的分项成本 | 类别与数量交叉时可在组内堆叠可加分项，组间匹配固定数量并标明工艺；只测一项成本时，不把最低柱当作整机多目标最优。 | [HI carbon F7](experimental-components.md#hi-carbon-f7) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

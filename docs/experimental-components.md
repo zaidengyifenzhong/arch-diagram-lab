@@ -821,3 +821,43 @@ F10(a) 固定 Pdrop=10⁻⁵ 改变 Write bytes，纵轴平均完成 ms；(b,c,d
 **数据 → 画法：** 阶段数与每阶段数据量同时变化时，用固定总数据量与固定参与者两个互补矩阵，并标清统计分位、比较基线、每格的数值和分母；阶段关系另用机制图或公式表达。 对读 [F9 收益矩阵与复现报告](experimental-cost.md#sdr-rdma-f9) · [F10 固定条件扫描](experimental-components.md#sdr-rdma-f10)。
 
 </details>
+
+
+<a id="hi-carbon-f6"></a>
+## 原图卡：Chiplet 数量增加时，总体隐含碳成本如何分解？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![HI carbon F6：GA102 芯粒数量3–16的制造与封装隐含碳排放分项堆叠柱。](../experimental/assets/arxiv-2023-hi-carbon-F6.png)](../experimental/assets/arxiv-2023-hi-carbon-F6.png)
+
+**F6，物理 p8，arXiv:2306.09434v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hi-carbon-f6) · [原文](https://arxiv.org/pdf/2306.09434v1#page=8)。
+
+**先看图：** Nc=16 的柱顶部是不是整张 GPU 生命周期的排放量？黄色分项增加为什么仍可能减少总量？
+
+<details><summary>读法与证据边界</summary>
+
+§IV-B(4)：以 GA102 为例，数字逻辑7 nm 随 Nc 增加被拆为更多小芯粒，模拟情景保留14 nm IO/模拟模块、10 nm 内存。横轴是总 chiplet 数量3–16，不是数字逻辑芯粒数；纵轴为模型估计的 g CO₂ emission。蓝/橙/灰分别为数字逻辑、IO、MEM 制造分项，黄色为封装；顶端总量是制造＋封装，不含 §IV-B(2) 的设计成本摊销或用户运行排放。随着小芯粒良率变化，蓝色分项下降，封装黄色分项增加，总量在后段趋于平坦而非证明越多一定越好。未同时报告带宽、成本、运行功耗，也不是不同真实量产 GPU 的直接碳测量。
+
+**数据 → 画法：** 总量由互斥可加分项形成时使用堆叠柱；明确总量边界、分项单位、各横轴配置与器件模型，边际收益逐渐减小时也保留全部点。 对读 [同文另一口径](experimental-components.md#hi-carbon-f7)。
+
+</details>
+
+
+<a id="hi-carbon-f7"></a>
+## 原图卡：不同封装技术的成本如何在同样芯粒数下比较？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![HI carbon F7：四种封装方式、2/4/6/8 芯粒的 Package 与 Router 隐含碳分项。](../experimental/assets/arxiv-2023-hi-carbon-F7.png)](../experimental/assets/arxiv-2023-hi-carbon-F7.png)
+
+**F7，物理 p8，arXiv:2306.09434v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hi-carbon-f7) · [原文](https://arxiv.org/pdf/2306.09434v1#page=8)。
+
+**先看图：** EMIB 2颗是否能直接与 RDL 8颗作等资源对照？最低碳排柱同时证明带宽最好吗？
+
+<details><summary>读法与证据边界</summary>
+
+§IV-B(5)：将示例500 mm² 数字逻辑单块拆为2/4/6/8颗芯粒，比较 passive/active interposer、RDL、EMIB 四种封装。每组横轴数量一致；蓝色 Package 与橙色 Router 为模型估计的封装相关分项（包面积/空白及路由），纵轴 g CO₂，不是整个 GPU 的制造、设计和运行碳排，也不能将 F6 按相同 Nc 直接加上本图，因为 F6 是完整三类芯粒情景、F7 是数字逻辑单块拆分情景。四种封装基底的互连建模为65 nm；正文解释 active router 在65 nm interposer，passive router 在7 nm chiplet。因此这是带工艺/位置差异的系统方案比较，不是仅改变 router 位置的对照。EMIB 在2/4颗的模型成本最低，RDL 在6/8颗较低，但作者同时指出带宽能力不同；图中未测带宽，不能据此决定整体最佳封装。
+
+**数据 → 画法：** 类别与数量交叉时可在组内堆叠可加分项，组间匹配固定数量并标明工艺；只测一项成本时，不把最低柱当作整机多目标最优。 对读 [同文另一口径](experimental-components.md#hi-carbon-f6)。
+
+</details>

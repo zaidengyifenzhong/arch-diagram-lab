@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 37 篇、176 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 38 篇、178 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -2274,3 +2274,31 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F13 图内、图注与对应正文未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F13 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="hi-carbon-f6"></a>
+## HI carbon F6：Chiplet 数量增加时，总体隐含碳成本如何分解？
+
+[原文物理 p8](https://arxiv.org/pdf/2306.09434v1#page=8) · [读图与统计边界](../docs/experimental-components.md#hi-carbon-f6)
+
+![HI carbon F6：GA102 芯粒数量3–16的制造与封装隐含碳排放分项堆叠柱。](assets/arxiv-2023-hi-carbon-F6.png)
+
+署名：Vidya A. Chhabria、Chetan Choppali Sudarshan、Sarma Vrudhula、Sachin S. Sapatnekar。*Towards Sustainable Computing: Assessing the Carbon Footprint of Heterogeneous Systems*。[arXiv DOI 10.48550/arXiv.2306.09434](https://doi.org/10.48550/arXiv.2306.09434)。样本外补充；9 页 [arXiv:2306.09434v1](https://arxiv.org/abs/2306.09434v1)，2023-06-15 预印本，保留所用版本原名。源文件 1,474,146 字节，SHA-256 `5df40ad5521edd757ec5a7005f2e77846fbe8e9df2b7a82ce034623fb39ce6f8`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F6 图内、图注与对应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F6 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="hi-carbon-f7"></a>
+## HI carbon F7：不同封装技术的成本如何在同样芯粒数下比较？
+
+[原文物理 p8](https://arxiv.org/pdf/2306.09434v1#page=8) · [读图与统计边界](../docs/experimental-components.md#hi-carbon-f7)
+
+![HI carbon F7：四种封装方式、2/4/6/8 芯粒的 Package 与 Router 隐含碳分项。](assets/arxiv-2023-hi-carbon-F7.png)
+
+署名：Vidya A. Chhabria、Chetan Choppali Sudarshan、Sarma Vrudhula、Sachin S. Sapatnekar。*Towards Sustainable Computing: Assessing the Carbon Footprint of Heterogeneous Systems*。[arXiv DOI 10.48550/arXiv.2306.09434](https://doi.org/10.48550/arXiv.2306.09434)。样本外补充；9 页 [arXiv:2306.09434v1](https://arxiv.org/abs/2306.09434v1)，2023-06-15 预印本，保留所用版本原名。源文件 1,474,146 字节，SHA-256 `5df40ad5521edd757ec5a7005f2e77846fbe8e9df2b7a82ce034623fb39ce6f8`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F7 图内、图注与对应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F7 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

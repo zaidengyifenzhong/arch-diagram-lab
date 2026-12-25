@@ -3345,6 +3345,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F13 model ring Allreduce 2N-2 dependent point-to-point stages, left fixed total128MiB / varying DC count, right fixed4 DC / total buffer size. P99.9 completion ratio SR RTO/MDS not per-stage or aggregate throughput, cannot sum/multiply individual P99.9. Reviewer F21 p18 reproduces A1 model not hardware."
+    },
+    {
+      "id": "arxiv-2023-hi-carbon-f6",
+      "source_id": "arxiv-2023-hi-carbon",
+      "figure": "F6",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2023-hi-carbon-F6.png",
+      "sha256": "ff7ad05f0b79468e942157b8e0730c5996f7d902960f464fbad3e944802701b1",
+      "width": 1158,
+      "height": 528,
+      "crop_box_pdf_points": [
+        82,
+        49,
+        275,
+        137
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F6 modeled embodied CO2 grams GA102, Nc 3 to16, digital 7nm split, analog 14nm and memory 10nm retained; manufacturing and packaging only, exclude design amortization and operational emissions; total flattens not necessarily monotonic."
+    },
+    {
+      "id": "arxiv-2023-hi-carbon-f7",
+      "source_id": "arxiv-2023-hi-carbon",
+      "figure": "F7",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2023-hi-carbon-F7.png",
+      "sha256": "8447519fcf5d7c64ca99d39ea04f1bb6c655ff1045d547f3685bc4130d8560be",
+      "width": 1236,
+      "height": 552,
+      "crop_box_pdf_points": [
+        72,
+        158,
+        278,
+        250
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F7 modeled 500mm² GA102 digital logic partition 2/4/6/8 chiplets, four packages. Substrate interconnect 65nm, active-router 65nm vs passive-chiplet-router 7nm. Package and router contributions only, not F6 manufacturing or operational energy. EMIB best at 2/4; RDL at 6/8, bandwidth tradeoffs not plotted."
     }
   ],
   "sources": {
@@ -4114,6 +4152,24 @@
       "sha256": "973649ee8166d372abd3243491be7aa484766d0b15000a54fe518f6e5ba96320",
       "license_evidence": "Exact https://arxiv.org/abs/2309.16172v1 links CC BY 4.0; title page, F7/F8, captions, Table II/III and §VI inspected; no separate third-party attribution/restriction for these figures.",
       "modifications": "Whole F7 and F8 individually cropped at 432 dpi; panels, legend, axes and labels retained; numbered main captions excluded; no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2023-hi-carbon": {
+      "title": "Towards Sustainable Computing: Assessing the Carbon Footprint of Heterogeneous Systems",
+      "authors": [
+        "Vidya A. Chhabria",
+        "Chetan Choppali Sudarshan",
+        "Sarma Vrudhula",
+        "Sachin S. Sapatnekar"
+      ],
+      "version": "arXiv:2306.09434v1, 15 June 2023, 9-page preprint; title and version as published on arXiv v1",
+      "doi": "10.48550/arXiv.2306.09434",
+      "url": "https://arxiv.org/pdf/2306.09434v1",
+      "bytes": 1474146,
+      "sha256": "5df40ad5521edd757ec5a7005f2e77846fbe8e9df2b7a82ce034623fb39ce6f8",
+      "license_evidence": "Exact https://arxiv.org/abs/2306.09434v1 explicitly links CC BY 4.0; first page, F6/F7, captions and §IV-B4/5 inspected, no separate third-party figure attribution or restriction for these figures.",
+      "modifications": "Whole F6 and F7 individually cropped at 432 dpi; axes, labels, colors, legend retained; numbered main captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

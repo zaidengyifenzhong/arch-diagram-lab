@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **176 张实验原图（37 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **178 张实验原图（38 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -11,7 +11,7 @@
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2025-kis-s-F2.png" alt="KIS-S F2：Ramp/Periodic/Random/Spike 四组用户数与 P95 响应时间双轴曲线。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-itersim-F1.png" alt="IterSim F1：DP overlap 与 EP overlap 的实测步时收益以及三个模拟器的预测，红叉表示不支持。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2025-sdr-rdma-F2.png" alt="SDR-RDMA F2：四种 UDP payload 大小下对数横轴的丢包率逐试验点图。" width="240">](experimental-browse.md#browse-sensitivity) |
-| [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2025-sdr-rdma-F13.png" alt="SDR-RDMA F13：ring Allreduce 在不同数据中心数与总 buffer 大小下，MDS EC 相对 SR RTO 的 P99.9 完成时间加速比。" width="240">](experimental-browse.md#browse-components) |
+| [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2023-hi-carbon-F7.png" alt="HI carbon F7：四种封装方式、2/4/6/8 芯粒的 Package 与 Router 隐含碳分项。" width="240">](experimental-browse.md#browse-components) |
 | [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/arxiv-2025-sdr-rdma-F3.png" alt="SDR-RDMA F3：400 Gbit/s 下消息大小、单程距离和丢失概率的 Mean Slowdown 折线。" width="240">](experimental-browse.md#browse-cost) |
 
 ## 完整选读
@@ -21,7 +21,7 @@
 - [时间序列](experimental-time.md)：13 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：24 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
-- [分解、消融与内部指标](experimental-components.md)：42 张完整原图。
+- [分解、消融与内部指标](experimental-components.md)：44 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：51 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -685,6 +685,12 @@
 
 <a id="sdr-rdma-f13"></a>
 [sdr-rdma-f13](experimental-components.md#sdr-rdma-f13)
+
+<a id="hi-carbon-f6"></a>
+[hi-carbon-f6](experimental-components.md#hi-carbon-f6)
+
+<a id="hi-carbon-f7"></a>
+[hi-carbon-f7](experimental-components.md#hi-carbon-f7)
 
 <a id="isamore-f10"></a>
 [isamore-f10](experimental-cost.md#isamore-f10)

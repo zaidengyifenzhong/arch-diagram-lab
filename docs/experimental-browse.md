@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **176 张实验原图（37 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **178 张实验原图（38 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -132,6 +132,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **不同封装技术的成本如何在同样芯粒数下比较？**<br>[<img src="../experimental/assets/arxiv-2023-hi-carbon-F7.png" alt="HI carbon F7：四种封装方式、2/4/6/8 芯粒的 Package 与 Router 隐含碳分项。" width="260">](../experimental/assets/arxiv-2023-hi-carbon-F7.png)<br>[读法](experimental-components.md#hi-carbon-f7) · [署名](../experimental/README.md#hi-carbon-f7) | 类别与数量交叉时可在组内堆叠可加分项，组间匹配固定数量并标明工艺；只测一项成本时，不把最低柱当作整机多目标最优。 |
+| **Chiplet 数量增加时，总体隐含碳成本如何分解？**<br>[<img src="../experimental/assets/arxiv-2023-hi-carbon-F6.png" alt="HI carbon F6：GA102 芯粒数量3–16的制造与封装隐含碳排放分项堆叠柱。" width="260">](../experimental/assets/arxiv-2023-hi-carbon-F6.png)<br>[读法](experimental-components.md#hi-carbon-f6) · [署名](../experimental/README.md#hi-carbon-f6) | 总量由互斥可加分项形成时使用堆叠柱；明确总量边界、分项单位、各横轴配置与器件模型，边际收益逐渐减小时也保留全部点。 |
 | **从点对点到多阶段集合通信，如何画尾延迟收益的条件矩阵？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F13.png" alt="SDR-RDMA F13：ring Allreduce 在不同数据中心数与总 buffer 大小下，MDS EC 相对 SR RTO 的 P99.9 完成时间加速比。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F13.png)<br>[读法](experimental-components.md#sdr-rdma-f13) · [署名](../experimental/README.md#sdr-rdma-f13) | 阶段数与每阶段数据量同时变化时，用固定总数据量与固定参与者两个互补矩阵，并标清统计分位、比较基线、每格的数值和分母；阶段关系另用机制图或公式表达。 |
 | **编码性能与恢复能力怎样放在同一组图里？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F11.png" alt="SDR-RDMA F11：XOR/MDS 回退概率折线，以及 CPU 线程数与平均编码吞吐柱形图。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F11.png)<br>[读法](experimental-components.md#sdr-rdma-f11) · [署名](../experimental/README.md#sdr-rdma-f11) | 不同维度的取舍应分面：左面概率、右面实测计算吞吐，分别注明概率模型和测试平台；不能用吞吐柱推断完整网络完成时间。 |
 | **二维收益图之后，怎样画一维扫描揭示机制转折？**<br>[<img src="../experimental/assets/arxiv-2025-sdr-rdma-F10.png" alt="SDR-RDMA F10：固定丢失率扫描 Write size，以及固定128 MiB扫丢失率，分解 SR 超时与 EC fallback 概率。" width="260">](../experimental/assets/arxiv-2025-sdr-rdma-F10.png)<br>[读法](experimental-components.md#sdr-rdma-f10) · [署名](../experimental/README.md#sdr-rdma-f10) | 二维网格指出候选区域，再抽取固定行/列做对数折线；为机制转折添加阈值或事件注释，把完成时间、失败概率与编码开销的分母分别写清。 |
