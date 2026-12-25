@@ -250,6 +250,8 @@
 | 同一输入下扩大资源数量：多层横轴与对数速度比 | 资源扩展实验可用按输入分组的多层横轴和共享图例；若跨组求扩展效率，请同时提供共同参照或绝对吞吐量、固定工作量和资源数。 | [SAGe F15](experimental-sensitivity-continued.md#sage-f15) |
 | 端到端能耗降低倍数：用对数轴容纳基线两侧 | 对数坐标以1×为视觉中线可同时展示相对基准更优与更差的结果；注明比值方向、分母及模型/测量来源。如需绝对功耗比较另给W与时间。 | [SAGe F16](experimental-cost-continued.md#sage-f16) |
 | 离线预处理的归一化耗时分解 | 离线/在线成本应分别作图；阶段堆叠注明每组的时间归一化基准，保留总时长或绝对时间表，便于评估一次性成本如何摊销。 | [SAGe F18](experimental-components-continued.md#sage-f18) |
+| 逐项叠加优化：绝对能效几何均值柱 | 顺序增量配置用明确+标签和共同纵轴，图注写明每柱继承左侧优化；若需比较每个机制独立效应，应另外提供逐一关闭或因子实验，不把相邻柱差解释为顺序无关的贡献。 | [PhotoFourier F10](experimental-components-continued.md#photofourier-f10) |
+| 两种面积构成饼图：各自分母与组件绝对面积 | 当每个方案关注自身组成结构时可用并列饼图并标明绝对分母；若结论是跨方案组件的绝对面积变化，使用同单位分组或堆叠柱会更直观。图例保持对象身份一致，不能让扇区比例替代总量。 | [PhotoFourier F11](experimental-components-continued.md#photofourier-f11) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

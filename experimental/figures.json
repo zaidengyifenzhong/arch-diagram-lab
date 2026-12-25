@@ -4846,6 +4846,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§8.6强调压缩是主机CPU上的离线、通常一次性的操作，不属于分析在线关键路径。图用两个阶段的堆叠柱展示时间，纵轴归一化到1附近，但图注和§8.6没有独立定义各组的具体归一化分母，不能跨输入按柱高推导绝对秒数。也不能把F18离线耗时和F13速度比直接相加。"
+    },
+    {
+      "id": "arxiv-2022-photofourier-f10",
+      "source_id": "arxiv-2022-photofourier",
+      "figure": "F10",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2022-photofourier-F10.png",
+      "sha256": "ea4f6242d1269885cc036cd88dc43ac5966c8ebc403b00c2be636c4392eef6d6",
+      "width": 1356,
+      "height": 426,
+      "crop_box_pdf_points": [
+        59,
+        49,
+        285,
+        120
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注明确每柱保留所有左侧已有优化，并新增一项，因此柱高是递进组合的整体结果，不是互相独立的单项消融。§VI-B以同五个CNN的FPS/W几何均值比较，沿用CG功耗参数以隔离工艺缩放，最后一柱加入非线性材料这一NG方案的机制，不能直接等同于完整NG系统的能效。693.91÷46.42约14.95倍；柱高是模拟评价的绝对FPS/W几何均值，并非五个百分比、实际芯片实测或每项独立贡献。"
+    },
+    {
+      "id": "arxiv-2022-photofourier-f11",
+      "source_id": "arxiv-2022-photofourier",
+      "figure": "F11",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2022-photofourier-F11.png",
+      "sha256": "b836a251208290ec2c8b6565b9bf577802836117d5dc83aede760110e37711fa",
+      "width": 1266,
+      "height": 612,
+      "crop_box_pdf_points": [
+        66,
+        167,
+        277,
+        269
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "两饼分别以图中108.2、115.3 mm²为总面积，比例不能直接当绝对面积。用展示值估算走线面积（含布局约束冗余）约49.8→25.4 mm²，但整系统总面积略增；Lens约29.2→58.8 mm²。均是舍入百分比乘总面积的近似量，并非从版图重新量测。§VI-A/C和Table IV说明CG/NG采用不同工艺、集成与PFCU数量（8/16），面积由器件尺寸、布局与电路模型估计；它不是两颗实物芯片的面积测量。图注NG的93.5+5.3+16.5=115.3，CG同口径的分类和总量以原图图注为准。"
     }
   ],
   "sources": {
@@ -5446,8 +5484,8 @@
       "url": "https://arxiv.org/pdf/2211.05276v1",
       "bytes": 9730135,
       "sha256": "e65809ee894a1a022ee4d868f8756dd4aa994f9e80938d25cb461adcb4617e6d",
-      "license_evidence": "Exact version https://arxiv.org/abs/2211.05276v1 explicitly links CC BY 4.0. F6/F7/F12/F13, captions and §§V–VI inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F6/F7/F12/F13 individually cropped at 432 dpi; labels, sectors, bars and axes preserved; numbered main captions and surrounding text excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2211.05276v1 explicitly links CC BY 4.0. F6/F7/F12/F13, captions and §§V–VI inspected; no separate third-party figure restriction or attribution. F10/F11 in the same byte-identical v1 CC BY 4.0 PDF reviewed visually, including captions and §VI-A/B/C; charts have no separate third-party credit or license restriction.",
+      "modifications": "Whole F6/F7/F12/F13 individually cropped at 432 dpi; labels, sectors, bars and axes preserved; numbered main captions and surrounding text excluded; no redraw or recoloring. Whole F10/F11 physical p10 additionally cropped and rasterized at 432 dpi, preserving chart labels, bars, sectors and total values, captions excluded; no redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

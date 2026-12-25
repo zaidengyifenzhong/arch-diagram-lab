@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 51 篇、255 张实验原图：其中固定样本论文 10 篇／57 张，样本外 41 篇／198 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 51 篇、257 张实验原图：其中固定样本论文 10 篇／57 张，样本外 41 篇／200 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的五十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -3327,3 +3327,29 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F18图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F18以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="photofourier-f10"></a>
+## PhotoFourier F10：逐项叠加优化：绝对能效几何均值柱
+
+[原文物理 p10](https://arxiv.org/pdf/2211.05276v1#page=10) · [读图与统计边界](../docs/experimental-components-continued.md#photofourier-f10)
+
+![PhotoFourier F10：五个递进优化配置的FPS/W柱，46.42、67.14、114.16、397.51、693.91。](assets/arxiv-2022-photofourier-F10.png)
+
+署名：Shurui Li、Hangbo Yang、Chee Wei Wong、Volker J. Sorger、Puneet Gupta。*PhotoFourier: A Photonic Joint Transform Correlator-Based Neural Network Accelerator*。[arXiv DOI 10.48550/arXiv.2211.05276](https://doi.org/10.48550/arXiv.2211.05276)。样本外补充论文独立实验轨；14页 [arXiv:2211.05276v1](https://arxiv.org/abs/2211.05276v1) PDF，不混用正式会议版图号及许可。源文件 9,730,135 字节，SHA-256 `e65809ee894a1a022ee4d868f8756dd4aa994f9e80938d25cb461adcb4617e6d`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F10以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="photofourier-f11"></a>
+## PhotoFourier F11：两种面积构成饼图：各自分母与组件绝对面积
+
+[原文物理 p10](https://arxiv.org/pdf/2211.05276v1#page=10) · [读图与统计边界](../docs/experimental-components-continued.md#photofourier-f11)
+
+![PhotoFourier F11：CG与NG面积饼图，合计108.2与115.3平方毫米，Lens、Waveguide routing、CMOS tile等组件百分比。](assets/arxiv-2022-photofourier-F11.png)
+
+署名：Shurui Li、Hangbo Yang、Chee Wei Wong、Volker J. Sorger、Puneet Gupta。*PhotoFourier: A Photonic Joint Transform Correlator-Based Neural Network Accelerator*。[arXiv DOI 10.48550/arXiv.2211.05276](https://doi.org/10.48550/arXiv.2211.05276)。样本外补充论文独立实验轨；14页 [arXiv:2211.05276v1](https://arxiv.org/abs/2211.05276v1) PDF，不混用正式会议版图号及许可。源文件 9,730,135 字节，SHA-256 `e65809ee894a1a022ee4d868f8756dd4aa994f9e80938d25cb461adcb4617e6d`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F11以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

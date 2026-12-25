@@ -286,3 +286,41 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 离线/在线成本应分别作图；阶段堆叠注明每组的时间归一化基准，保留总时长或绝对时间表，便于评估一次性成本如何摊销。 对读 [F12：部署边界](design-specialized.md#sage-integration-boundaries) 与 [F13：端到端性能](experimental-sensitivity-continued.md#sage-f13)。
 
 </details>
+
+<a id="photofourier-f10"></a>
+## 原图卡：逐项叠加优化：绝对能效几何均值柱
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PhotoFourier F10：五个递进优化配置的FPS/W柱，46.42、67.14、114.16、397.51、693.91。](../experimental/assets/arxiv-2022-photofourier-F10.png)](../experimental/assets/arxiv-2022-photofourier-F10.png)
+
+**F10，物理 p10，arXiv:2211.05276v1，样本外补充论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#photofourier-f10) · [原文](https://arxiv.org/pdf/2211.05276v1#page=10)。
+
+**先看图：** 第4柱是只启用最后一项优化，还是已经包括前面各项？693.91是否为实测NG系统能效？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注明确每柱保留所有左侧已有优化，并新增一项，因此柱高是递进组合的整体结果，不是互相独立的单项消融。§VI-B以同五个CNN的FPS/W几何均值比较，沿用CG功耗参数以隔离工艺缩放，最后一柱加入非线性材料这一NG方案的机制，不能直接等同于完整NG系统的能效。693.91÷46.42约14.95倍；柱高是模拟评价的绝对FPS/W几何均值，并非五个百分比、实际芯片实测或每项独立贡献。
+
+**数据 → 画法：** 顺序增量配置用明确+标签和共同纵轴，图注写明每柱继承左侧优化；若需比较每个机制独立效应，应另外提供逐一关闭或因子实验，不把相邻柱差解释为顺序无关的贡献。 对读 [F4/F5/F9：光子计算、器件与数据布局](design-systems.md#photofourier-pfcu)。
+
+</details>
+
+<a id="photofourier-f11"></a>
+## 原图卡：两种面积构成饼图：各自分母与组件绝对面积
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PhotoFourier F11：CG与NG面积饼图，合计108.2与115.3平方毫米，Lens、Waveguide routing、CMOS tile等组件百分比。](../experimental/assets/arxiv-2022-photofourier-F11.png)](../experimental/assets/arxiv-2022-photofourier-F11.png)
+
+**F11，物理 p10，arXiv:2211.05276v1，样本外补充论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#photofourier-f11) · [原文](https://arxiv.org/pdf/2211.05276v1#page=10)。
+
+**先看图：** Waveguide routing从46%降至22%，是否可以说总面积降低了一半？
+
+<details><summary>核对答案与选图建议</summary>
+
+两饼分别以图中108.2、115.3 mm²为总面积，比例不能直接当绝对面积。用展示值估算走线面积（含布局约束冗余）约49.8→25.4 mm²，但整系统总面积略增；Lens约29.2→58.8 mm²。均是舍入百分比乘总面积的近似量，并非从版图重新量测。§VI-A/C和Table IV说明CG/NG采用不同工艺、集成与PFCU数量（8/16），面积由器件尺寸、布局与电路模型估计；它不是两颗实物芯片的面积测量。图注NG的93.5+5.3+16.5=115.3，CG同口径的分类和总量以原图图注为准。
+
+**数据 → 画法：** 当每个方案关注自身组成结构时可用并列饼图并标明绝对分母；若结论是跨方案组件的绝对面积变化，使用同单位分组或堆叠柱会更直观。图例保持对象身份一致，不能让扇区比例替代总量。 对读 [F4/F5/F9：光子计算、器件与数据布局](design-systems.md#photofourier-pfcu)。
+
+</details>

@@ -63,3 +63,7 @@
 署名：Shurui Li, Hangbo Yang, Chee Wei Wong, Volker J. Sorger, Puneet Gupta. PhotoFourier: A Photonic Joint Transform Correlator-Based Neural Network Accelerator. Version: arXiv:2211.05276v1, 10 November 2022, 14-page preprint; formal HPCA proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2211.05276. Source: https://arxiv.org/pdf/2211.05276v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 9 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[59, 48, 289, 179]` PDF点；432 dpi；1380×786；PNG SHA-256 `e03e81df59290c154d7628f5c7c75565eea624793be701beab162547f96d6e49`。
+
+## 从结构图到评价图
+
+[F10 递进优化柱](../../docs/experimental-components-continued.md#photofourier-f10) · [F11 面积构成](../../docs/experimental-components-continued.md#photofourier-f11) · [F12 功耗构成](../../docs/experimental-components.md#photofourier-f12)。同版原图：F5先划清 CMOS 与光子器件边界，F10说明评估中优化项逐步叠加，F11和F12则分别回答面积及功耗由谁组成。饼图总量和分母不同，不以面积占比直接推导功耗或性能。
