@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 87 个案例、213 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 88 个案例、215 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -25,6 +25,7 @@
 
 | 目标硬件的组件与互连 | 仿真模型功能与工具流程 |
 |---|---|
+| **不同HBM布置的二维网格最远跳数示意**<br>[<img src="../gallery/assets/arxiv-2024-chiplet-gym-F4-642707cba2ef3d58.png" alt="Chiplet-Gym F4：四种AI芯粒与HBM布置，标出示例最远路径7、7、6、3 hops。" width="240">](../gallery/papers/arxiv-2024-chiplet-gym.md#f4)<br>[F4 · p5 · 来源与许可](../gallery/papers/arxiv-2024-chiplet-gym.md#f4) · [读法](design-specialized.md#chiplet-gym-hardware-tool-boundary) | **设计空间优化器与解析评估器的迭代流程**<br>[<img src="../gallery/assets/arxiv-2024-chiplet-gym-F6-d99e389194ec010d.png" alt="Chiplet-Gym F6：设计空间与约束进入RL/SA优化器，解析模拟器调用吞吐、能耗、成本模型，判断收敛后输出配置。" width="240">](../gallery/papers/arxiv-2024-chiplet-gym.md#f6)<br>[F6 · p8 · 来源与许可](../gallery/papers/arxiv-2024-chiplet-gym.md#f6) · [读法](design-specialized.md#chiplet-gym-hardware-tool-boundary) |
 | **一块物理 GPU 的本地执行与远端模型控制边界**<br>[<img src="../gallery/assets/arxiv-2026-itersim-F2-5370bb3811a0d4dc.png" alt="IterSim F2：Target Rank、Offline Prep、Single-GPU Emulation、Tier1/2、物理 GPU 与 PP Stitch。" width="240">](../gallery/papers/arxiv-2026-itersim.md#f2)<br>[F2 · p4 · 来源](../gallery/papers/arxiv-2026-itersim.md#f2) · [读法](design-specialized.md#itersim-single-gpu-boundary) | 单 GPU 实物边界，不是集群拓扑。 |
 | **通道内逻辑单元与 HBF 目标物理层次**<br>[<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F1-9c342e18e57ed9f2.png" alt="HBF-EventLab F1：4 KiB channel-local DLU、Core Die、TSV、NAND Die/Bank/Block/Page 与 Base Die。" width="240">](../gallery/papers/arxiv-2026-hbf-eventlab.md#f1)<br>[F1 · p2 · 来源与许可](../gallery/papers/arxiv-2026-hbf-eventlab.md#f1) · [读法](design-specialized.md#hbf-eventlab-target-model) | **单 Host Channel 的模拟功能、策略注入及反馈闭环**<br>[<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F2-ffcdf8421ff3c7c8.png" alt="HBF-EventLab F2：Host splitter/send queue、接收缓存、写组装、读控制与窗口、NAND 调度及 P1–P4 反馈。" width="240">](../gallery/papers/arxiv-2026-hbf-eventlab.md#f2)<br>[F2 · p4 · 来源与许可](../gallery/papers/arxiv-2026-hbf-eventlab.md#f2) · [读法](design-specialized.md#hbf-eventlab-target-model) |
 | **如何逐级展开 Tile、Chiplet、Package、Node？**<br>[<img src="../gallery/assets/ispass-2024-muchisim-F1-94156231bf1be12c.png" alt="MuchiSim F1：Tile 内部、计算芯粒、封装、节点与集群五层目标硬件抽象。" width="240">](../gallery/papers/ispass-2024-muchisim.md#f1)<br>[F1 原图与署名](../gallery/papers/ispass-2024-muchisim.md#f1) · [读法](design-systems.md#muchisim-target-hierarchy) | 五级实体层次；展开虚线不是网络连线，DRAM 芯粒不必始终存在。 |

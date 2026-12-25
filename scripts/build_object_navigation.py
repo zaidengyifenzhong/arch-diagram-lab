@@ -26,6 +26,7 @@ SUPPLEMENTAL_LINKS = {
 # Supplemental IDs have no canonical fixed-sample row. These are browsing
 # associations only, not additions to catalog/papers.json or coverage totals.
 EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
+    'arxiv-2024-chiplet-gym': 'EDA工具与电路设计表示',
     'arxiv-2023-hi-carbon': 'EDA工具与电路设计表示',
     'arxiv-2023-ras-cache': '缓存、地址转换与DRAM系统',
     'arxiv-2025-kis-s': '模拟器与仿真平台',

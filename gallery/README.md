@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**78篇 / 314个非实验图示条目（311个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**79篇 / 316个非实验图示条目（313个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -440,3 +440,9 @@ RTL验证、生成与修复工具 / vCXLGen异构缓存一致性协议桥的自�
 EDA工具与电路设计表示 · 异构芯粒封装与路由位置的隐含碳成本建模（样本外） · 2张
 
 [![HI carbon F2：RDL Fan-out、局部 silicon bridge、2.5D interposer 与堆叠3D结构。](assets/arxiv-2023-hi-carbon-F2-7b0d959b8f4e85d6.png)](papers/arxiv-2023-hi-carbon.md)
+
+
+## [Chiplet-Gym · arXiv v1 · 样本外补充](papers/arxiv-2024-chiplet-gym.md)
+EDA工具与电路设计表示 · 面向芯粒AI加速器架构、封装和资源配置的联合设计空间优化（样本外） · 2张
+
+[![Chiplet-Gym F4：四种AI芯粒与HBM布置，标出示例最远路径7、7、6、3 hops。](assets/arxiv-2024-chiplet-gym-F4-642707cba2ef3d58.png)](papers/arxiv-2024-chiplet-gym.md)

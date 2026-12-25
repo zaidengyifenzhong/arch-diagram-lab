@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **87 个案例、213 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **88 个案例、215 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -10,7 +10,7 @@
 
 | 问题入口 | 一张原图预览 |
 |---|---|
-| [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2026-itersim-F2-5370bb3811a0d4dc.png" alt="IterSim F2：Target Rank、Offline Prep、Single-GPU Emulation、Tier1/2、物理 GPU 与 PP Stitch。" width="240">](design-browse.md#browse-hardware-tool) |
+| [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2024-chiplet-gym-F4-642707cba2ef3d58.png" alt="Chiplet-Gym F4：四种AI芯粒与HBM布置，标出示例最远路径7、7、6、3 hops。" width="240">](design-browse.md#browse-hardware-tool) |
 | [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2023-hi-carbon-F4-99a220567a5ee2ea.png" alt="HI carbon F4：active interposer 路由在中介层，passive interposer 路由在芯粒内。" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2023-ras-cache-F3-3e42f042af4ed506.png" alt="RaS F3：SHB 插入、有效位/地址条目、选中地址与窗口内 cache set 选择。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-hbf-eventlab-F5-b032139bb5248a09.png" alt="HBF-EventLab F5：P1 eligibility、FCFS/Fill-open、handoff 是否被接受。" width="240">](design-browse-runtime.md#browse-software-cards) |
@@ -22,7 +22,7 @@
 - [系统边界、协议与资源表示](design-systems.md)：65 张完整原图卡。
 - [硬件组织、接口与工作划分](design-organization.md)：20 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
-- [数据域、专用系统与验证](design-specialized.md)：55 张完整原图卡。
+- [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [读图练习](exercises.md)
 
@@ -943,3 +943,6 @@
 
 <a id="hi-carbon-package-boundary"></a>
 [hi-carbon-package-boundary](design-specialized.md#hi-carbon-package-boundary)
+
+<a id="chiplet-gym-hardware-tool-boundary"></a>
+[chiplet-gym-hardware-tool-boundary](design-specialized.md#chiplet-gym-hardware-tool-boundary)

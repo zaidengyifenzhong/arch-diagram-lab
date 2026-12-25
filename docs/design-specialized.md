@@ -855,3 +855,39 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 </details>
 
 [返回硬件资源缩略图](design-browse.md#browse-structure)
+
+
+<a id="chiplet-gym-hardware-tool-boundary"></a>
+## 88. Chiplet-Gym：目标系统的跳数与优化器的反馈，为什么要分图？
+
+**先看图：** F4红色路径与F6返回箭头是不是同一类连接？从7跳变3跳能否直接计算系统时延收益？
+
+### F4 · 不同HBM布置的二维网格最远跳数示意
+
+[![Chiplet-Gym F4：四种AI芯粒与HBM布置，标出示例最远路径7、7、6、3 hops。](../gallery/assets/arxiv-2024-chiplet-gym-F4-642707cba2ef3d58.png)](../gallery/papers/arxiv-2024-chiplet-gym.md#f4)
+
+*样本外原图 · arXiv:2406.00858v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2024-chiplet-gym.md#f4) · [原文页](https://arxiv.org/pdf/2406.00858v1#page=5)*
+
+<details><summary>答案与可复用画法</summary>
+
+§3.3.2：每块蓝灰矩形是AI芯粒，黑线是2D mesh可连边；红色虚线描画给定最远路径，蓝虚线与(2)是到就近HBM的两跳示例。F4(a)为5列4行的AI阵列：最远角点 m+n−2=7 hops；(b) 单HBM位于侧边，(c) 单HBM叠于芯粒，分别标7与6；(d)五个HBM改布置，标最远3。作者式(11)另包含每跳线延时、router延时、拥塞和序列化；不同2.5D/3D连接的每跳代价也未必相同，不能直接把7→3 hops写成延迟降低57%或实测加速。
+
+**画法：** 并排固定目标阵列，改变端点或连接关系，用显式路径、src/des、单位 hops 说明模型输入。若以延迟作结论，还应给每跳代价与交通条件。
+
+</details>
+
+### F6 · 设计空间优化器与解析评估器的迭代流程
+
+[![Chiplet-Gym F6：设计空间与约束进入RL/SA优化器，解析模拟器调用吞吐、能耗、成本模型，判断收敛后输出配置。](../gallery/assets/arxiv-2024-chiplet-gym-F6-d99e389194ec010d.png)](../gallery/papers/arxiv-2024-chiplet-gym.md#f6)
+
+*样本外原图 · arXiv:2406.00858v1，物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2024-chiplet-gym.md#f6) · [原文页](https://arxiv.org/pdf/2406.00858v1#page=8)*
+
+<details><summary>答案与可复用画法</summary>
+
+§4和式(17)：上方两个输入框分别是设计空间与约束／目标；Optimizer由RL+SA组成，下方 Analytical Simulator 接收后综合面积/功耗并分解为Throughput/Energy/Cost三个模型，返回结果供收敛判断。No返回优化器重选候选，Yes输出优化参数。这里箭头表达工具的候选生成与评估反馈，不是运行时 chiplet 之间的物理通信；输出是 system prototype 的参数而非制造出的芯片。论文奖励由吞吐、封装成本、通信能耗加权构成；综合后局部模块面积/功率是输入，不等于完成实物系统验证。多次种子搜索到的最佳值不保证全局最优。
+
+**画法：** 工具流程需将候选设计、约束、评估器、反馈和终止条件分开。目标硬件拓扑另画，收敛判据/重复次数在方法或实验中明确。
+
+</details>
+
+[返回硬件与工具对读](design-browse.md#browse-hardware-tool)
