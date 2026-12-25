@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **180 张实验原图（38 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **182 张实验原图（39 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -48,6 +48,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **优化算法不同随机种子的最优目标值怎样比较？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F11.png" alt="Chiplet-Gym F11：两种芯粒数上界下，SA与RL十次运行各自的最高目标值。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F11.png)<br>[读法](experimental-validation.md#chiplet-gym-f11) · [署名](../experimental/README.md#chiplet-gym-f11) | 两种预算分面，每个种子或独立运行保留一项最终统计并标明取最大值的过程；连接线用于类别对照，不是收敛曲线；避免把纵轴缩放当作稳定性差异。 |
 | **微小的重叠收益，为什么要同时展示实测与预测？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F1.png" alt="IterSim F1：DP overlap 与 EP overlap 的实测步时收益以及三个模拟器的预测，红叉表示不支持。" width="260">](../experimental/assets/arxiv-2026-itersim-F1.png)<br>[读法](experimental-validation.md#itersim-f1) · [署名](../experimental/README.md#itersim-f1) | 同一配置的重叠开/关配对收益用分组柱，保留零线、明确基线和收益单位；小收益需要额外的不确定性证据，未支持不画作零。 |
 | **跨框架与硬件的模型验证，如何避免把不同层次的时间混为一谈？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F10.png" alt="IterSim F10：MegaKernels kernel latency、TorchTitan step time、8 A100 PCIe step time 的实测与一 GPU 预测分面。" width="260">](../experimental/assets/arxiv-2026-itersim-F10.png)<br>[读法](experimental-validation.md#itersim-f10) · [署名](../experimental/README.md#itersim-f10) | 同一面板按配置将预测与真实配对，不同层次和单位用独立纵轴与清晰标题；误差符号与实际方案收益分别标注，不把 MAPE 当作速度提升。 |
 | **峰值 HBM 的预测值如何与实测、容量上限及失败配置同图？**<br>[<img src="../experimental/assets/arxiv-2026-itersim-F9.png" alt="IterSim F9：分组峰值已分配 HBM，实测菱形折线、三种模拟器、141 GiB 容量线与不支持或超时的红叉。" width="260">](../experimental/assets/arxiv-2026-itersim-F9.png)<br>[读法](experimental-validation.md#itersim-f9) · [署名](../experimental/README.md#itersim-f9) | 分组柱配合实测点和容量参考线，缺失/失败以独立形状标记；偏斜前后保留匹配参照和额外占用的单位，不能以缺失作零或用不同完成分母直接排名。 |
@@ -132,6 +133,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **多目标芯粒设计对比，如何避免错读配置与归一化分母？**<br>[<img src="../experimental/assets/arxiv-2024-chiplet-gym-F12.png" alt="Chiplet-Gym F12：60、112芯粒与GPU的五个MLPerf模型吞吐、能效及三类归一化成本。" width="260">](../experimental/assets/arxiv-2024-chiplet-gym-F12.png)<br>[读法](experimental-components.md#chiplet-gym-f12) · [署名](../experimental/README.md#chiplet-gym-f12) | 不同量纲分面，保持同一方案颜色；明确成本分母分别对应哪类基线，保留不同工艺与良率假设；轴范围及对数坐标清楚标注，图注与图例冲突时回到配置表。 |
 | **单位相同，为什么三组碳成本不能直接相加？**<br>[<img src="../experimental/assets/arxiv-2023-hi-carbon-F5.png" alt="HI carbon F5：三面堆叠柱分别为制造及封装、单次SP&R设计、摊销后总隐含碳。" width="260">](../experimental/assets/arxiv-2023-hi-carbon-F5.png)<br>[读法](experimental-components.md#hi-carbon-f5) · [署名](../experimental/README.md#hi-carbon-f5) | 分面保留相同配置顺序，但明确纵轴的分母和数量级；比较前将项目级设计支出按迭代次数与产量转换为每件成本，不能直接对同单位但不同统计对象的柱求和。 |
 | **从绝对碳排放到归一化比值，如何比较面积和工艺？**<br>[<img src="../experimental/assets/arxiv-2023-hi-carbon-F3.png" alt="HI carbon F3：左为面积与制造碳成本的色块图，右为四种工艺下单片与四芯粒的归一化柱状图。" width="260">](../experimental/assets/arxiv-2023-hi-carbon-F3.png)<br>[读法](experimental-components.md#hi-carbon-f3) · [署名](../experimental/README.md#hi-carbon-f3) | 绝对量与相对量分面；保留面积单位、良率贡献的原图图例，归一化柱逐组写明分母，不能比较不同分母下谁的绝对碳排放最少。 |
 | **不同封装技术的成本如何在同样芯粒数下比较？**<br>[<img src="../experimental/assets/arxiv-2023-hi-carbon-F7.png" alt="HI carbon F7：四种封装方式、2/4/6/8 芯粒的 Package 与 Router 隐含碳分项。" width="260">](../experimental/assets/arxiv-2023-hi-carbon-F7.png)<br>[读法](experimental-components.md#hi-carbon-f7) · [署名](../experimental/README.md#hi-carbon-f7) | 类别与数量交叉时可在组内堆叠可加分项，组间匹配固定数量并标明工艺；只测一项成本时，不把最低柱当作整机多目标最优。 |

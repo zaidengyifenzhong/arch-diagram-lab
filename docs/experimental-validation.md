@@ -451,3 +451,23 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 **数据 → 画法：** 同一面板按配置将预测与真实配对，不同层次和单位用独立纵轴与清晰标题；误差符号与实际方案收益分别标注，不把 MAPE 当作速度提升。 对读 [F8 成对误差与方向](experimental-validation.md#itersim-f8) · [F2/F4 一 GPU 与时间重建](design-specialized.md#itersim-single-gpu-boundary)。
 
 </details>
+
+
+<a id="chiplet-gym-f11"></a>
+## 原图卡：优化算法不同随机种子的最优目标值怎样比较？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Chiplet-Gym F11：两种芯粒数上界下，SA与RL十次运行各自的最高目标值。](../experimental/assets/arxiv-2024-chiplet-gym-F11.png)](../experimental/assets/arxiv-2024-chiplet-gym-F11.png)
+
+**F11，物理 p11，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#chiplet-gym-f11) · [原文](https://arxiv.org/pdf/2406.00858v1#page=11)。
+
+**先看图：** 横轴 Runs #1–#10 是连续迭代吗？橙线较平就等于每次都找到全局最优吗？
+
+<details><summary>读法与证据边界</summary>
+
+§5.3.1：两个场景限制 AI 芯粒数最多64与128，SA 与 RL 各以不同种子进行10次搜索，纵轴为每次搜索达到的最高 cost model value（目标函数，越大越好），不是吞吐量或美元。(a)(b) 的纵轴范围不同；(b) 第4次两线在约188处相交或接近，不把正文“每次更高”演绎为所有点严格大于。Runs 只是编号，线连接相邻运行，不表示时间进展，也不是相同预算下的耗时曲线。正文报告 SA 500K iterations 不到1分钟、PPO 250K timesteps 训练不到20分钟；两类步数与训练/搜索时间不同，不能用相同运行编号证明等预算。更稳定指已观测的最高值波动范围，未报告显著性或全局最优保证。
+
+**数据 → 画法：** 两种预算分面，每个种子或独立运行保留一项最终统计并标明取最大值的过程；连接线用于类别对照，不是收敛曲线；避免把纵轴缩放当作稳定性差异。 对读 [硬件与工具流程 F4/F6](design-specialized.md#chiplet-gym-hardware-tool-boundary)。
+
+</details>

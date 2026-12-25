@@ -890,4 +890,12 @@ F3 展示可用的内核改写，F4 用两个函数表达如何选择：`launch_
 
 </details>
 
+**跨图练习：从设计搜索到实验结果。** [F12](experimental-components.md#chiplet-gym-f12) 图注写128、图例写112，工具实际评估哪一种配置？先自己找证据。
+
+<details><summary>核对表格与评估章节</summary>
+
+[原文 Table VI（p11）](https://arxiv.org/pdf/2406.00858v1#page=11) 明列搜索上界64/128、选中60/112；[§5.3.2（p12）](https://arxiv.org/pdf/2406.00858v1#page=12) 说明评估60及112。图例与图注的冲突保持原样。F6的综合后面积/功耗输入并不意味着整系统已实现：14 nm模块综合结果输入解析模型估计吞吐和能效，成本另以7 nm估计。F4的目标拓扑、F6的搜索流程与F12的模型结果因此形成三种不同证据层。
+
+</details>
+
 [返回硬件与工具对读](design-browse.md#browse-hardware-tool)

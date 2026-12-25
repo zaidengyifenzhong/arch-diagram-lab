@@ -3421,6 +3421,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F5(a) per part manufacturing + RDL packaging, (b) per SP&R design iteration project-level g, (c) manufacturing + packaging + amortized design per part with Np=200000 and Ndes=100; same dimension but different denominators. 8400kg per run ×100/200000 =4.2kg, not full reported ~12kg per part; full accounting requires Eq7–8. No third-party attribution in figure/caption."
+    },
+    {
+      "id": "arxiv-2024-chiplet-gym-f11",
+      "source_id": "arxiv-2024-chiplet-gym",
+      "figure": "F11",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2024-chiplet-gym-F11.png",
+      "sha256": "1401ca6b96c34a9690a0d10a86cbe194fd190329ace8e18a29a3b62f5a298c8e",
+      "width": 1512,
+      "height": 546,
+      "crop_box_pdf_points": [
+        49,
+        624,
+        301,
+        715
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Ten runs under upper bounds 64/128, maximum cost-model objective per run, no common y-axis, run number not training time; overlap near case(ii) run4, no strict higher-every-run inference. Different SA iteration and PPO timestep/time budget."
+    },
+    {
+      "id": "arxiv-2024-chiplet-gym-f12",
+      "source_id": "arxiv-2024-chiplet-gym",
+      "figure": "F12",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2024-chiplet-gym-F12.png",
+      "sha256": "c30dda91b9516ab145aea40343dcabef0f2164f34627b5b1c14694b4cf02c528",
+      "width": 3114,
+      "height": 654,
+      "crop_box_pdf_points": [
+        47,
+        42,
+        566,
+        151
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Legend 112 vs caption 128; Table VI upper bounds 64/128, selected 60/112; weights [1,1,0.1]. §5.3.2 modeled whole-system performance using synthesized 14nm 1GHz unit inputs; estimated 7nm costs; each GPU normalized cost category own denominator, 99/100% yield scenarios separate, not add ratios or infer measurements."
     }
   ],
   "sources": {
@@ -4208,6 +4246,22 @@
       "sha256": "5df40ad5521edd757ec5a7005f2e77846fbe8e9df2b7a82ce034623fb39ce6f8",
       "license_evidence": "Exact https://arxiv.org/abs/2306.09434v1 explicitly links CC BY 4.0; first page, F3/F5/F6/F7, captions and §II-B/IV-B inspected, no separate third-party attribution or restriction for these figures.",
       "modifications": "Whole F3/F5/F6/F7 individually cropped at 432 dpi; axes, labels, colors, legend retained; numbered main captions excluded; no redraw or recoloring.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2024-chiplet-gym": {
+      "title": "Chiplet-Gym: Optimizing Chiplet-based AI Accelerator Design with Reinforcement Learning",
+      "authors": [
+        "Kaniz Mishty",
+        "Mehdi Sadi"
+      ],
+      "version": "arXiv:2406.00858v1, 2 June 2024, 14-page preprint (IEEE journal template, no final volume/issue asserted)",
+      "doi": "10.48550/arXiv.2406.00858",
+      "url": "https://arxiv.org/pdf/2406.00858v1",
+      "bytes": 4785595,
+      "sha256": "e7c8a4e4336e6e3b5395f11c4d49ab33431506035e9470d71605ba11f0d4e58b",
+      "license_evidence": "Exact https://arxiv.org/abs/2406.00858v1 explicitly links CC BY 4.0; first page, F11/F12, captions and §5.3 inspected; no separate third-party figure attribution or restriction.",
+      "modifications": "Whole F11/F12 individually cropped at 432 dpi; axes, labels, colors, legend retained; numbered main captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

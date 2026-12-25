@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 38 篇、180 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 39 篇、182 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的三十九份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -2330,3 +2330,31 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F5 图内、图注及相应正文未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F5 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="chiplet-gym-f11"></a>
+## Chiplet-Gym F11：优化算法不同随机种子的最优目标值怎样比较？
+
+[原文物理 p11](https://arxiv.org/pdf/2406.00858v1#page=11) · [读图与统计边界](../docs/experimental-validation.md#chiplet-gym-f11)
+
+![Chiplet-Gym F11：两种芯粒数上界下，SA与RL十次运行各自的最高目标值。](assets/arxiv-2024-chiplet-gym-F11.png)
+
+署名：Kaniz Mishty、Mehdi Sadi。*Chiplet-Gym: Optimizing Chiplet-based AI Accelerator Design with Reinforcement Learning*。[arXiv DOI 10.48550/arXiv.2406.00858](https://doi.org/10.48550/arXiv.2406.00858)。样本外补充；14页 [arXiv:2406.00858v1](https://arxiv.org/abs/2406.00858v1)，2024-06-02 预印本，不声明正式卷期。源文件 4,785,595 字节，SHA-256 `e7c8a4e4336e6e3b5395f11c4d49ab33431506035e9470d71605ba11f0d4e58b`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11 图内、图注及对应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F11 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="chiplet-gym-f12"></a>
+## Chiplet-Gym F12：多目标芯粒设计对比，如何避免错读配置与归一化分母？
+
+[原文物理 p12](https://arxiv.org/pdf/2406.00858v1#page=12) · [读图与统计边界](../docs/experimental-components.md#chiplet-gym-f12)
+
+![Chiplet-Gym F12：60、112芯粒与GPU的五个MLPerf模型吞吐、能效及三类归一化成本。](assets/arxiv-2024-chiplet-gym-F12.png)
+
+署名：Kaniz Mishty、Mehdi Sadi。*Chiplet-Gym: Optimizing Chiplet-based AI Accelerator Design with Reinforcement Learning*。[arXiv DOI 10.48550/arXiv.2406.00858](https://doi.org/10.48550/arXiv.2406.00858)。样本外补充；14页 [arXiv:2406.00858v1](https://arxiv.org/abs/2406.00858v1)，2024-06-02 预印本，不声明正式卷期。源文件 4,785,595 字节，SHA-256 `e7c8a4e4336e6e3b5395f11c4d49ab33431506035e9470d71605ba11f0d4e58b`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F12 图内、图注及对应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F12 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

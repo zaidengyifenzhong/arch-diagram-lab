@@ -901,3 +901,23 @@ F10(a) 固定 Pdrop=10⁻⁵ 改变 Write bytes，纵轴平均完成 ms；(b,c,d
 **数据 → 画法：** 分面保留相同配置顺序，但明确纵轴的分母和数量级；比较前将项目级设计支出按迭代次数与产量转换为每件成本，不能直接对同单位但不同统计对象的柱求和。 对读 [F6 芯粒数量扫描](experimental-components.md#hi-carbon-f6) · [F7 封装分项](experimental-components.md#hi-carbon-f7)。
 
 </details>
+
+
+<a id="chiplet-gym-f12"></a>
+## 原图卡：多目标芯粒设计对比，如何避免错读配置与归一化分母？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Chiplet-Gym F12：60、112芯粒与GPU的五个MLPerf模型吞吐、能效及三类归一化成本。](../experimental/assets/arxiv-2024-chiplet-gym-F12.png)](../experimental/assets/arxiv-2024-chiplet-gym-F12.png)
+
+**F12，物理 p12，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#chiplet-gym-f12) · [原文](https://arxiv.org/pdf/2406.00858v1#page=12)。
+
+**先看图：** 图注称128 chiplets，而图例称112；实际模型评估的是哪一个？60芯粒的0.013与1.62可以相加得到总成本比吗？
+
+<details><summary>读法与证据边界</summary>
+
+Table VI（物理p11）权重[1,1,0.1]下，64/128是搜索上界，选中60/112个AI芯粒（30/56对3D堆叠；5×6及7×8网格）。F12图例是112，图注写128，§5.3.2（p11–12）明确评估112；保留冲突而非修改原图。(a)五个MLPerf推理任务比较 Inferences/sec，纵轴底部不展示0刻度，不按柱高比直接估算加速；(b) Inferences/joule 为对数轴。(c)每个类别对相应GPU成本归一化，GPU均1；60芯粒的0.013（die cost）与1.62（99% bonding yield 的 package cost）分母不同，不能直接相加得到总成本比。1.28为100%良率模型情景而非误差界，需基准各项金额与相同口径才可计算总成本。正文以14 nm PDK、1 GHz综合模块取得每芯粒峰值吞吐与每MAC能耗，再用于解析模型估计整系统；成本则按7 nm 估计。不是60/112芯粒系统的实物测量，不能由模型柱证明量产成本。
+
+**数据 → 画法：** 不同量纲分面，保持同一方案颜色；明确成本分母分别对应哪类基线，保留不同工艺与良率假设；轴范围及对数坐标清楚标注，图注与图例冲突时回到配置表。 对读 [硬件与工具流程 F4/F6](design-specialized.md#chiplet-gym-hardware-tool-boundary)。
+
+</details>
