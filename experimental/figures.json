@@ -3706,6 +3706,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router，是离散等级而非线性router数；绿色为相对关键路径开销（0、14.08、24.23、73.45、95.75%），红色Slack图例未标单位，图和相邻正文不足以确认其单位或符号约定。两个序列共用纵轴Timing Parameters，但不能将红线解读为百分比，更不能相减或直接比较增长幅度。正文称结果来自Quartus Timing Analyzer报告，脚注4明确为pre-synthesis估计、尚需FPGA实现与后综合时序对照；不是实测端到端时延或安全强度。"
+    },
+    {
+      "id": "arxiv-2023-dcra-f10",
+      "source_id": "arxiv-2023-dcra",
+      "figure": "F10",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2023-dcra-F10.png",
+      "sha256": "0b031335e5b5d677612ea19571d5142cd4c9bd2ec2486b2f4e3c3fe8ebe6f62f",
+      "width": 1518,
+      "height": 768,
+      "crop_box_pdf_points": [
+        47,
+        50,
+        300,
+        178
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注及§V-E：固定64×64 tiles、1 PU/tile、512KB SRAM/tile，OQ1为12条任务调用消息，改变OQ2/OQ1并以相等容量为基线1。横轴各组WK/R22，R22平均32条边/顶点、WK为25（正文）；比值只代表队列槽数配置，而非字节或执行次数。WK中个别配置低于1，SPMV收益较突出，不能宣称所有任务都单调加速。HISTO仅两项任务、两者间仅一OQ，作者明确不绘；缺项不是零收益。"
+    },
+    {
+      "id": "arxiv-2023-dcra-f11",
+      "source_id": "arxiv-2023-dcra",
+      "figure": "F11",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2023-dcra-F11.png",
+      "sha256": "fd729c0799f5f48ce4518ef81470cf8e4c8de77409321f149a23e821c657c5f3",
+      "width": 1584,
+      "height": 1380,
+      "crop_box_pdf_points": [
+        303,
+        50,
+        567,
+        280
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注与§V-E：R26固定数据集，横轴是DCRA grid中的并行PU/tile数量（1024至2^16一PU/tile配置），不是芯粒数或数据集大小。上排TEPS、Operations/s、平均片上内存带宽Bytes/s；下排TEPS/$、TEPS/Watt、整次执行NoC消息总跳数。各排共用对数数值轴但量纲不同；总跳数不是每个消息的hop count，更不是延迟。正文指出末点数据适配32GB SRAM、HBM关断，能耗转移与F9相呼应；效益取舍来自模拟和成本模型，不能将不同单位的曲线垂直差解释为性能差。"
     }
   ],
   "sources": {
@@ -4525,8 +4563,8 @@
       "url": "https://arxiv.org/pdf/2311.15443v1",
       "bytes": 2103231,
       "sha256": "90dd2e5d472280cd47554280d62c780f8276d921ab5122c62e9840cb8721f690",
-      "license_evidence": "Exact https://arxiv.org/abs/2311.15443v1 explicitly links CC BY 4.0; first page, F4/F5/F7/F8/F9, captions and §IV/§V-A–D inspected; no separate third-party figure attribution or restriction.",
-      "modifications": "Whole F4/F5/F7/F8/F9 individually cropped at 432 dpi; axes, labels, colors, line patterns, legend retained; numbered main captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact https://arxiv.org/abs/2311.15443v1 explicitly links CC BY 4.0; first page, F4/F5/F7/F8/F9/F10/F11, captions and §IV/§V inspected; no separate third-party figure attribution or restriction.",
+      "modifications": "Whole F4/F5/F7/F8/F9/F10/F11 individually cropped at 432 dpi; axes, labels, colors, line patterns, legend retained; numbered main captions excluded; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

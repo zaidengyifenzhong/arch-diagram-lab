@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **195 张实验原图（41 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **197 张实验原图（41 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,20 +10,21 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2024-chiplet-gym-F10.png" alt="Chiplet-Gym F10：128芯粒数上限下十次SA与PPO独立搜索及末段局部图。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2024-chiplet-gym-F11.png" alt="Chiplet-Gym F11：两种芯粒数上界下，SA与RL十次运行各自的最高目标值。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2023-obnocs-F14.png" alt="ObNoCs F14：LUTSoC各保护级别的Slack与Critical Path Overhead折线。" width="240">](experimental-browse.md#browse-sensitivity) |
-| [分解、消融与内部指标](experimental-browse.md#browse-components) | [<img src="../experimental/assets/arxiv-2023-dcra-F9.png" alt="DCRA F9：上SRAM、下HBM两组逻辑／内存／网络能耗占比，五工作负载与R25/R26。" width="240">](experimental-browse.md#browse-components) |
-| [性能、成本与多指标](experimental-browse.md#browse-cost) | [<img src="../experimental/assets/arxiv-2023-dcra-F4.png" alt="DCRA F4：Mesh、Torus、分层互连与2GHz配置的三排归一化分组柱。" width="240">](experimental-browse.md#browse-cost) |
+| [参数、规模与负载扫描](experimental-browse.md#browse-sensitivity) | [<img src="../experimental/assets/arxiv-2023-dcra-F10.png" alt="DCRA F10：WK/R22五应用，OQ2容量相对OQ1的1、4、8、16、32倍分组柱。" width="240">](experimental-browse.md#browse-sensitivity) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2023-dcra-F9.png" alt="DCRA F9：上SRAM、下HBM两组逻辑／内存／网络能耗占比，五工作负载与R25/R26。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2023-dcra-F4.png" alt="DCRA F4：Mesh、Torus、分层互连与2GHz配置的三排归一化分组柱。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
 
-- [全部缩略图](experimental-browse.md)。
+- [缩略图：时间、验证、参数](experimental-browse.md)。
+- [缩略图：分解、成本](experimental-browse-analysis.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [时间序列](experimental-time.md)：17 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：25 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
-- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：5 张完整原图。
+- [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：7 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -68,6 +69,12 @@
 
 <a id="成本与效果用什么单位比较"></a>
 [成本与效果用什么单位比较](experimental-browse.md#成本与效果用什么单位比较)
+
+<a id="browse-components-cards"></a>
+[browse-components-cards](experimental-browse-analysis.md#browse-components-cards)
+
+<a id="browse-cost-cards"></a>
+[browse-cost-cards](experimental-browse-analysis.md#browse-cost-cards)
 
 <a id="按问题选图"></a>
 [按问题选图](experimental-selection.md#按问题选图)
@@ -959,6 +966,12 @@
 
 <a id="obnocs-f14"></a>
 [obnocs-f14](experimental-sensitivity-continued.md#obnocs-f14)
+
+<a id="dcra-f10"></a>
+[dcra-f10](experimental-sensitivity-continued.md#dcra-f10)
+
+<a id="dcra-f11"></a>
+[dcra-f11](experimental-sensitivity-continued.md#dcra-f11)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 41 篇、195 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 41 篇、197 张实验原图：均为样本外补充；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的四十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -2540,3 +2540,31 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F14 图内、图注及相应正文未见单独第三方署名或许可例外，无作者背书含义。
 
 修改：完整 F14 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="dcra-f10"></a>
+## DCRA F10：队列容量扫描怎样标注倍率与固定基准？
+
+[原文物理 p11](https://arxiv.org/pdf/2311.15443v1#page=11) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#dcra-f10)
+
+![DCRA F10：WK/R22五应用，OQ2容量相对OQ1的1、4、8、16、32倍分组柱。](assets/arxiv-2023-dcra-F10.png)
+
+署名：Marcelo Orenes-Vera、Esin Tureci、Margaret Martonosi、David Wentzlaff。*DCRA: A Distributed Chiplet-based Reconfigurable Architecture for Irregular Applications*。[arXiv DOI 10.48550/arXiv.2311.15443](https://doi.org/10.48550/arXiv.2311.15443)。样本外补充；15页 [arXiv:2311.15443v1](https://arxiv.org/abs/2311.15443v1)，2023-11-26 预印本。源文件 2,103,231 字节，SHA-256 `90dd2e5d472280cd47554280d62c780f8276d921ab5122c62e9840cb8721f690`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10 图内、图注及相应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F10 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
+
+
+<a id="dcra-f11"></a>
+## DCRA F11：固定数据规模的强扩展，为什么吞吐与成本效率要分开看？
+
+[原文物理 p11](https://arxiv.org/pdf/2311.15443v1#page=11) · [读图与统计边界](../docs/experimental-sensitivity-continued.md#dcra-f11)
+
+![DCRA F11：R26固定规模六应用，网格规模对吞吐、带宽、能效、成本及总消息跳数的对数曲线。](assets/arxiv-2023-dcra-F11.png)
+
+署名：Marcelo Orenes-Vera、Esin Tureci、Margaret Martonosi、David Wentzlaff。*DCRA: A Distributed Chiplet-based Reconfigurable Architecture for Irregular Applications*。[arXiv DOI 10.48550/arXiv.2311.15443](https://doi.org/10.48550/arXiv.2311.15443)。样本外补充；15页 [arXiv:2311.15443v1](https://arxiv.org/abs/2311.15443v1)，2023-11-26 预印本。源文件 2,103,231 字节，SHA-256 `90dd2e5d472280cd47554280d62c780f8276d921ab5122c62e9840cb8721f690`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11 图内、图注及相应正文未见单独第三方署名或许可例外，无作者背书含义。
+
+修改：完整 F11 以432 dpi 裁切栅格化，保留图形、坐标、数字、标注与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。

@@ -98,3 +98,43 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 **数据 → 画法：** 当同一配置下有不同单位的指标，宜分别分面并明确轴单位、基准及估计阶段；若单位缺失，保留缺口，不擅填ns或%。 对读 [F12绝对资源](#obnocs-f12) 与 [F13相对资源开销](#obnocs-f13)。
 
 </details>
+
+
+<a id="dcra-f10"></a>
+## 原图卡：队列容量扫描怎样标注倍率与固定基准？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DCRA F10：WK/R22五应用，OQ2容量相对OQ1的1、4、8、16、32倍分组柱。](../experimental/assets/arxiv-2023-dcra-F10.png)](../experimental/assets/arxiv-2023-dcra-F10.png)
+
+**F10，物理 p11，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#dcra-f10) · [原文](https://arxiv.org/pdf/2311.15443v1#page=11)。
+
+**先看图：** SPMV的收益明显，能否把32倍容量说成32倍吞吐？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注及§V-E：固定64×64 tiles、1 PU/tile、512KB SRAM/tile，OQ1为12条任务调用消息，改变OQ2/OQ1并以相等容量为基线1。横轴各组WK/R22，R22平均32条边/顶点、WK为25（正文）；比值只代表队列槽数配置，而非字节或执行次数。WK中个别配置低于1，SPMV收益较突出，不能宣称所有任务都单调加速。HISTO仅两项任务、两者间仅一OQ，作者明确不绘；缺项不是零收益。
+
+**数据 → 画法：** 离散容量倍率用分组柱；注明基线、槽数单位及固定资源，说明不适用的缺项。 对读 [DCRA F1/F2/F3/F12](design-organization.md#dcra-hierarchical-torus-package) · [F9能耗构成](experimental-components.md#dcra-f9)。
+
+</details>
+
+
+<a id="dcra-f11"></a>
+## 原图卡：固定数据规模的强扩展，为什么吞吐与成本效率要分开看？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DCRA F11：R26固定规模六应用，网格规模对吞吐、带宽、能效、成本及总消息跳数的对数曲线。](../experimental/assets/arxiv-2023-dcra-F11.png)](../experimental/assets/arxiv-2023-dcra-F11.png)
+
+**F11，物理 p11，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#dcra-f11) · [原文](https://arxiv.org/pdf/2311.15443v1#page=11)。
+
+**先看图：** 规模增大时绿色上升、蓝色下排却下降，能否据此认为链路速度变慢？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注与§V-E：R26固定数据集，横轴是DCRA grid中的并行PU/tile数量（1024至2^16一PU/tile配置），不是芯粒数或数据集大小。上排TEPS、Operations/s、平均片上内存带宽Bytes/s；下排TEPS/$、TEPS/Watt、整次执行NoC消息总跳数。各排共用对数数值轴但量纲不同；总跳数不是每个消息的hop count，更不是延迟。正文指出末点数据适配32GB SRAM、HBM关断，能耗转移与F9相呼应；效益取舍来自模拟和成本模型，不能将不同单位的曲线垂直差解释为性能差。
+
+**数据 → 画法：** 固定工作量强扩展用带实际规模的横轴、对数坐标和同应用分面；区分速率、每瓦/每美元比值与整次计数，另给单位。 对读 [DCRA F1/F2/F3/F12](design-organization.md#dcra-hierarchical-torus-package) · [F9能耗构成](experimental-components.md#dcra-f9)。
+
+</details>

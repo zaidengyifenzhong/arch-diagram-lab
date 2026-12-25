@@ -7,10 +7,16 @@ from scripts.reading_navigation import page_routes, combine_pages, verify_routes
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPERIMENTAL_FILES = tuple('docs/experimental-' + name + '.md' for name in (
-    'browse', 'selection', 'time', 'validation', 'sensitivity', 'components', 'cost', 'sensitivity-continued', 'sources'))
-TITLES = ('全部缩略图', '选图矩阵与对读练习', '时间序列', '预测、验证与工作量',
+    'browse', 'browse-analysis', 'selection', 'time', 'validation', 'sensitivity', 'components', 'cost', 'sensitivity-continued', 'sources'))
+TITLES = ('缩略图：时间、验证、参数', '缩略图：分解、成本', '选图矩阵与对读练习', '时间序列', '预测、验证与工作量',
           '参数、规模与负载扫描', '分解、消融与内部指标', '性能、成本与多指标', '参数、规模与负载扫描（续）', '仅原文链接的实验读法')
-GROUPS = ('time', 'validation', 'sensitivity', 'components', 'cost')
+GROUPS = (
+    ('time', '时间序列', 'experimental-browse.md', 'browse-time'),
+    ('validation', '预测、验证与工作量', 'experimental-browse.md', 'browse-validation'),
+    ('sensitivity', '参数、规模与负载扫描', 'experimental-browse.md', 'browse-sensitivity'),
+    ('components', '分解、消融与内部指标', 'experimental-browse-analysis.md', 'browse-components-cards'),
+    ('cost', '性能、成本与多指标', 'experimental-browse-analysis.md', 'browse-cost-cards'),
+)
 MAX_PAGE_BYTES = 100 * 1024
 
 
@@ -38,11 +44,11 @@ def render():
              f'当前展示 **{count} 张实验原图（{papers} 篇论文）**，另保留 **{sources} 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。', '',
              '## 先看图，再选数据问题', '',
              '| 数据问题 | 一张原图预览 |', '|---|---|']
-    for key, title in zip(GROUPS, TITLES[2:7]):
-        section = text.split(f'<a id="browse-{key}"></a>')[1].split('<a id=')[0]
+    for key, title, page, anchor in GROUPS:
+        section = text.split(f'<a id="{anchor}"></a>')[1].split('<a id=')[0]
         image = re.search(r'<img src="([^"]+)" alt="([^"]+)" width="\d+">', section)
         assert image, key
-        target = 'experimental-browse.md#browse-' + key
+        target = page + '#' + anchor
         lines.append(f'| [{title}]({target}) | [<img src="{image[1]}" alt="{image[2]}" width="240">]({target}) |')
     lines += ['', '## 完整选读', '']
     for name, title in zip(EXPERIMENTAL_FILES, TITLES):

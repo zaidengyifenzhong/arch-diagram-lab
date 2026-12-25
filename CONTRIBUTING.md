@@ -37,7 +37,7 @@
 
 资产与署名入库后，还要完成以下入口；可参照 [LoopPoint F3](docs/experimental-time.md#looppoint-f3) 的实际结构：
 
-1. **实验图卡：** 在 `docs/experimental-time.md`、`docs/experimental-validation.md`、`docs/experimental-sensitivity.md`（续册 `docs/experimental-sensitivity-continued.md`）、`docs/experimental-components.md` 或 `docs/experimental-cost.md` 的对应数据问题页放完整图，使用独占的 `<a id="paper-fn"></a>`，下一行标题为 `## 原图卡：…`。在 `docs/experimental-browse.md` 数据问题缩略组中复用同一 PNG（有 alt、宽度 260），链接原图、读法和 `experimental/README.md` 署名；在 `docs/experimental-selection.md` 的 `choose-by-data` 表加入口。仅链接案例留在 `docs/experimental-sources.md` 原文链接区域，不添加图片标签。
+1. **实验图卡：** 在 `docs/experimental-time.md`、`docs/experimental-validation.md`、`docs/experimental-sensitivity.md`（续册 `docs/experimental-sensitivity-continued.md`）、`docs/experimental-components.md` 或 `docs/experimental-cost.md` 的对应数据问题页放完整图，使用独占的 `<a id="paper-fn"></a>`，下一行标题为 `## 原图卡：…`。在 `docs/experimental-browse.md` 或 `docs/experimental-browse-analysis.md`（分解、成本）数据问题缩略组中复用同一 PNG（有 alt、宽度 260），链接原图、读法和 `experimental/README.md` 署名；在 `docs/experimental-selection.md` 的 `choose-by-data` 表加入口。仅链接案例留在 `docs/experimental-sources.md` 原文链接区域，不添加图片标签。
 2. **设计图卡：** 在 `docs/design-systems.md`、`docs/design-organization.md`、`docs/design-execution.md` 或 `docs/design-specialized.md` 的对应案例展示已有 `gallery/assets/` 资产，并在 `docs/design-browse.md` 对应用途组加同图缩略入口（有 alt、宽度 240），链接 `gallery/papers/` 的图号及署名。两轨都同步 `scripts/check_reading_tracks.py` 中相应分组登记；该检查要求完整图卡与缩略图对应，不能仅改数量断言掩盖漏图。
 3. **对象索引：** `experimental/figures.json` 的 `source_id` 使用稳定、准确的论文 ID（小写字母、数字和连字符），`sources[source_id]` 独立登记精确版本及来源。固定样本复用 `catalog/papers.json` 的 ID 和对象分类；样本外论文在 `scripts/build_object_navigation.py` 的 `EXPERIMENTAL_SUPPLEMENTAL_GROUPS` 显式登记一个已有研究对象组，不必加入非实验清单或固定 100 篇。仅当论文 ID 和来源 URL 都与非实验记录完全一致时，索引才显示机制跳转；否则显示“未收录同版机制原图”，实验图仍可独立浏览。不得借用相似标题的 ID、伪填 URL 或把不同版本误配。
 4. **再生并核查：** 按受影响的入口选择下面的命令：对象索引变化时再生并检查对象页；新增实验资产时检查实验清单；图卡或缩略分组变化时检查两轨入口。设计图资产另按下节验证，不必运行实验资产检查。对象页是生成物，不手改；数量变化时核对首页与实际清单，不把仅链接案例计为原图。
@@ -59,7 +59,7 @@ python scripts/check_reading_tracks.py
 
 定向检查：`python -m scripts.build_design_navigation --check`、`python -m scripts.build_object_navigation --check`、`python scripts/check_reading_tracks.py`；迁移涉及生成逻辑时另跑对应现有测试。公开核验必须能读到 GitHub 渲染正文及锚点，raw 文件成功不等于 Preview 成功。
 
-实验轨沿用同一套短页路由规则：编辑 `docs/experimental-browse.md`、`docs/experimental-selection.md` 和对应问题分册；仅链接案例编辑 `docs/experimental-sources.md`。运行 `python -m scripts.build_experimental_navigation` 与对象索引生成器。`docs/experimental-figures.md` 和 `docs/experimental-routes.json` 为生成物；`scripts/experimental_legacy_anchors.json` 保留旧书签，页面同样限制在 100 KiB 内。用 `python -m scripts.build_experimental_navigation --check` 和两轨入口检查核对路由、图卡及数量。
+实验轨沿用同一套短页路由规则：编辑两份缩略图 `docs/experimental-browse.md`、`docs/experimental-browse-analysis.md` 及 `docs/experimental-selection.md` 和对应问题分册；仅链接案例编辑 `docs/experimental-sources.md`。运行 `python -m scripts.build_experimental_navigation` 与对象索引生成器。`docs/experimental-figures.md` 和 `docs/experimental-routes.json` 为生成物；`scripts/experimental_legacy_anchors.json` 保留旧书签，页面同样限制在 100 KiB 内。用 `python -m scripts.build_experimental_navigation --check` 和两轨入口检查核对路由、图卡及数量。
 
 ## 按改动检查，再提交
 
