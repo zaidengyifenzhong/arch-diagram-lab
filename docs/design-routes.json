@@ -127,6 +127,7 @@
   "openrdma-path-endpoint": "docs/design-organization.md#openrdma-path-endpoint",
   "obnocs-topology-switch": "docs/design-organization.md#obnocs-topology-switch",
   "modern-gpu-shared-local": "docs/design-organization.md#modern-gpu-shared-local",
+  "balboa-rx-tx-state": "docs/design-organization.md#balboa-rx-tx-state",
   "fault-channels": "docs/design-execution.md#fault-channels",
   "16-跨层往返功能完成与目标计时分开表达": "docs/design-execution.md#16-跨层往返功能完成与目标计时分开表达",
   "virtuoso-trace-adapter": "docs/design-execution.md#virtuoso-trace-adapter",

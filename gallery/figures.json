@@ -7395,6 +7395,50 @@
       "attribution": "Rodrigo Huerta, Mojtaba Abaie Shoushtary, José-Lorenzo Cruz, Antonio González. Analyzing Modern NVIDIA GPU cores. arXiv:2503.20481v1, March 2025, 15-page author preprint titled Analyzing Modern NVIDIA GPU cores. DOI: https://doi.org/10.48550/arXiv.2503.20481. Source: https://arxiv.org/pdf/2503.20481v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "Modern GPU F3：一个展开sub-core、三个折叠sub-core、共享指令/数据存储及固定与可变延迟路径。",
       "source_note": "§5：绿色外框是SM/Core，四个sub-core中只展开0号，L0 Icache/Stream Buffer、寄存器文件及局部执行结构在子核心内部；L1 Icache/Ccache以及shared memory unit由多个子核心经arbiter连接。Control由固定/可变延迟指令共用，固定延迟路径经Allocate和RF read，变量延迟路径进入局部内存队列等资源；正文明确对issue后流水线的模型不能吻合所有微基准，属于基于实测推断的作者模型，不是NVIDIA公开的RTL或芯片布局。框的尺寸不是容量，箭头数量不是执行周期。"
+    },
+    {
+      "id": "osdi2026-balboa-F2-239f82d45b36388f",
+      "asset": "assets/osdi2026-balboa-F2-239f82d45b36388f.png",
+      "paper_id": "osdi2026-balboa",
+      "paper_short": "BALBOA · OSDI 2026目录 · arXiv v1",
+      "paper_title": "RoCE BALBOA: Service-Enhanced RDMA Offload Engine for Data Center SmartNICs",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "RX和TX相反方向的协议层流水线与共享状态",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1320,
+      "height": 1314,
+      "source_url": "https://arxiv.org/pdf/2507.20412v1",
+      "source_page_url": "https://arxiv.org/pdf/2507.20412v1#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Maximilian Jakob Heer, Benjamin Ramhorst, Yu Zhu, Luhao Liu, Zhiyi Hu, Jonas Dann, Gustavo Alonso. RoCE BALBOA: Service-enhanced Data Center RDMA for SmartNICs. arXiv:2507.20412v1, July 2025, 16-page author preprint titled RoCE BALBOA: Service-enhanced Data Center RDMA for SmartNICs. DOI: https://doi.org/10.48550/arXiv.2507.20412. Source: https://arxiv.org/pdf/2507.20412v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "BALBOA F2：IP、UDP、InfiniBand层的RX/TX数据与控制流及共享QP状态表。",
+      "source_note": "§4.1：红色RX从network向memory剥离IP/UDP/IB报头，绿色TX逆方向生成报头并合并payload；实线DATA与虚线META等控制流分开。Connection、State、MSN等表记录每QP状态，读请求表和transport timer承担具体控制职责。RX不按箭头长度计时，也不能用层数推导单次往返延迟；该图是作者实现组织，实际吞吐另见测量。"
+    },
+    {
+      "id": "osdi2026-balboa-F3-db5fa6c16312fbb8",
+      "asset": "assets/osdi2026-balboa-F3-db5fa6c16312fbb8.png",
+      "paper_id": "osdi2026-balboa",
+      "paper_short": "BALBOA · OSDI 2026目录 · arXiv v1",
+      "paper_title": "RoCE BALBOA: Service-Enhanced RDMA Offload Engine for Data Center SmartNICs",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "流控、重传存储和ICRC流水线的并列局部视图",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1332,
+      "height": 1026,
+      "source_url": "https://arxiv.org/pdf/2507.20412v1",
+      "source_page_url": "https://arxiv.org/pdf/2507.20412v1#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Maximilian Jakob Heer, Benjamin Ramhorst, Yu Zhu, Luhao Liu, Zhiyi Hu, Jonas Dann, Gustavo Alonso. RoCE BALBOA: Service-enhanced Data Center RDMA for SmartNICs. arXiv:2507.20412v1, July 2025, 16-page author preprint titled RoCE BALBOA: Service-enhanced Data Center RDMA for SmartNICs. DOI: https://doi.org/10.48550/arXiv.2507.20412. Source: https://arxiv.org/pdf/2507.20412v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "BALBOA F3：ACK驱动流控、HBM重传逻辑、并行ICRC计算三个编号子图。",
+      "source_note": "图注与§4.2–4.4：①ACK驱动的流控用QPN/PSN Head/Tail和请求缓存表达请求与完成事件；②WRITE和READ RESPONSE数据经仲裁合流，发出的payload保留在专用HBM通道供重传，避免再次从host读取；③Bitmasking后由CRC512、CRC320及若干CRC32分支处理并插入CRC/生成beat。三个子图是配套模块而非一次请求串行经历的①→②→③三阶段；结构图没有测得的资源量、队列深度或逐包延迟。"
     }
   ],
   "paper_objects": [
@@ -7807,6 +7851,11 @@
       "paper_id": "micro-2025-modern-gpu",
       "object_group": "CPU/GPU处理器与执行构件",
       "specific_object": "现代NVIDIA GPU核心及其Accel-sim微架构模型"
+    },
+    {
+      "paper_id": "osdi2026-balboa",
+      "object_group": "互连、网络接口与数据通路",
+      "specific_object": "可扩展RoCE RDMA卸载引擎"
     }
   ],
   "reading_guides": [
@@ -10967,7 +11016,31 @@
           "url": "https://arxiv.org/pdf/2503.20481v1#page=5"
         }
       ]
+    },
+    {
+      "paper_id": "osdi2026-balboa",
+      "primary_object": "互连、网络接口与数据通路",
+      "specific_object": "可扩展RoCE RDMA卸载引擎",
+      "conditional_design_advice": "先总览定位服务槽，再区分收发两向流水线、共享状态和支撑模块；并列局部图不是执行顺序。",
+      "this_paper_figure_sequence": "F1（p4，仅原文链接）FPGA总览 → F2（p5）RX/TX流水线 → F3（p5）流控、重传、ICRC三局部图",
+      "source_ambiguity_or_scope": "arXiv:2507.20412v1, July 2025, 16-page author preprint titled RoCE BALBOA: Service-enhanced Data Center RDMA for SmartNICs；只使用预印本的F2/F3，不声称与OSDI会议版同页同图或同一许可。F1图标来源未独立核实，暂只链接。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2507.20412v1#page=5"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2507.20412v1#page=5"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录82篇论文的334个非实验图示条目（331个原图条目及3个机制子区域／非整图）。其中固定100篇样本为40篇／185条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs 共42篇／149条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录83篇论文的336个非实验图示条目（333个原图条目及3个机制子区域／非整图）。其中固定100篇样本为41篇／187条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs 共42篇／149条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

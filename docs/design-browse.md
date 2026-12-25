@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 93 个案例、233 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 94 个案例、235 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -112,6 +112,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **RX和TX相反方向的协议层流水线与共享状态**<br>[<img src="../gallery/assets/osdi2026-balboa-F2-239f82d45b36388f.png" alt="BALBOA F2：IP、UDP、InfiniBand层的RX/TX数据与控制流及共享QP状态表。" width="240">](../gallery/papers/osdi2026-balboa.md#f2)<br>[F2 · p5 · 署名与许可](../gallery/papers/osdi2026-balboa.md#f2) · [读法](design-organization.md#balboa-rx-tx-state) | 按方向对称布置不同header处理，复用共享状态居中放置，标注数据、元数据、完成通知及配置入口；不把对称配色误作两份独立硬件。 |
 | **发送NIC逐包选路与封装流水线**<br>[<img src="../gallery/assets/arxiv-2026-openrdma-F6-a044db959fadb3e9.png" alt="OpenRDMA F6：CPU/GPU提交→TX packetizer→EV选择→SRv6封装→出口通道。" width="240">](../gallery/papers/arxiv-2026-openrdma.md#f6)<br>[F6 · p20 · 署名与许可](../gallery/papers/arxiv-2026-openrdma.md#f6) · [读法](design-organization.md#openrdma-path-endpoint) | 在硬件边界内画处理模块，箭头写携带的数据及变换结果，与F5静态报文表示分图；不要从框数推断周期。 |
 | **矩阵分块与芯粒数据供给／输出回收的分面图**<br>[<img src="../gallery/assets/arxiv-2024-chiplet-gym-F5-a8f5004516dd2bfe.png" alt="Chiplet-Gym F5：矩阵按行列分块，蓝色输入、红色输出、灰色空闲与绿色部分和图例。" width="240">](../gallery/papers/arxiv-2024-chiplet-gym.md#f5)<br>[F5 · p7 · 署名与许可](../gallery/papers/arxiv-2024-chiplet-gym.md#f5) · [读法](design-organization.md#chiplet-gym-package-mapping) | 分块用一致的符号和阶段分面，分别画初始化输入与结果回收；图例可标识未用路径，但不能将未出现的连线等同于任何映射都不需要。 |
 | **地址历史有效位与两次选择的局部机制**<br>[<img src="../gallery/assets/arxiv-2023-ras-cache-F3-3e42f042af4ed506.png" alt="RaS F3：SHB 插入、有效位/地址条目、选中地址与窗口内 cache set 选择。" width="240">](../gallery/papers/arxiv-2023-ras-cache.md#f3)<br>[F3 · p6 · 署名与许可](../gallery/papers/arxiv-2023-ras-cache.md#f3) · [读法](design-specialized.md#ras-cache-fill-boundary) | 把例示表项、选择操作、输出请求分别画清；同一结构局部放大时，不把条目数量和排列当作所有设计参数的实测值。 |

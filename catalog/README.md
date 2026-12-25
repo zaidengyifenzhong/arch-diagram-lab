@@ -4,11 +4,11 @@
 
 入口核算与未完成清单：[固定100篇原图／图号级导读覆盖](../docs/catalog-access-coverage.md)。这不是全篇完成率。
 
-当前收录40篇论文的185个非实验图示条目（183个原图条目及2个明确标注的机制子区域／非整图）。实验结果、测量照片及未分离的混合整图不纳入；100篇目录不等于100篇研究或授权完成。
+当前收录41篇论文的187个非实验图示条目（185个原图条目及2个明确标注的机制子区域／非整图）。实验结果、测量照片及未分离的混合整图不纳入；100篇目录不等于100篇研究或授权完成。
 
 全图库还包含固定100篇之外的补充文献；[当前整体／固定样本／补充数量及全部补充图页](../docs/catalog-access-coverage.md#gallery-summary)由清单自动汇总，不增加本固定样本或其分类覆盖完成量。
 
-另60篇未收录原图，不代表所有来源与权利证据已穷尽。
+另59篇未收录原图，不代表所有来源与权利证据已穷尽。
 
 <!-- source-linked-guides:start -->
 <a id="source-linked-reading-guides"></a>
@@ -1211,9 +1211,9 @@ Revelator · arXiv v2固定版本；不独立断言正式会议身份或出版�
 
 读者练习：在图 1 中定位一个服务槽，再到图 2 追踪相关收发方向，最后用图 3 的完整子图解释其配套机制。三图依次提供整体组织、处理路径和支撑机制，示意本身不替代性能评估或正确性论证。图 4 是实测／实验图，不纳入本次非实验读图指南。
 
-版本与收录边界：固定 v1 页面所列 CC BY 4.0 许可仅用于该预印本版本，不延伸到正式会议版。本次只发布原文链接与原创说明；尚未完成本轮原图裁剪与图像验收，不附 PNG 或 PDF，不增加原图库图数，也不代表其他图已获逐图审核。
+版本与收录边界：固定 v1 页面所列 CC BY 4.0 许可仅用于该预印本版本，不延伸到正式会议版。本轮取得精确 arXiv v1 PDF（16页、1216058字节），F2/F3（p5）已逐图核对并[收录原图](../gallery/papers/osdi2026-balboa.md)；F1图标来源未独立核实，仍仅原文链接。新增2个固定样本非实验图示条目，非正式会议版全篇覆盖。
 
-正式版补充阅读（独立于上述 arXiv v1）：[OSDI F2（物理p7）](https://www.usenix.org/system/files/osdi26-heer.pdf#page=7) → [F3（物理p8）](https://www.usenix.org/system/files/osdi26-heer.pdf#page=8)。先沿 RX 分组与控制信息追到作者 artifact 的 `roce_stack.sv`，再把 F3 的流控、重传与校验职责分别对照 `rdma_flow.sv`、`rdma_mux_retrans.sv`、`icrc.sv`。[仓库结构说明](https://github.com/fpgasystems/BALBOA_AE#repo-structure)仍沿用 CREED 名称；这是实现职责对照，不表示预印本和正式版的图号、页码或许可通用。本补记采用已核验的出处，未重新下载或收录 BALBOA 图片。
+正式版补充阅读（独立于上述 arXiv v1）：[OSDI F2（物理p7）](https://www.usenix.org/system/files/osdi26-heer.pdf#page=7) → [F3（物理p8）](https://www.usenix.org/system/files/osdi26-heer.pdf#page=8)。先沿 RX 分组与控制信息追到作者 artifact 的 `roce_stack.sv`，再把 F3 的流控、重传与校验职责分别对照 `rdma_flow.sv`、`rdma_mux_retrans.sv`、`icrc.sv`。[仓库结构说明](https://github.com/fpgasystems/BALBOA_AE#repo-structure)仍沿用 CREED 名称；这是实现职责对照，不表示预印本和正式版的图号、页码或许可通用。本补记只对照正式版与artifact的职责，不收录正式版图片。
 
 <a id="reading-guide-osdi2026-bodega"></a>
 

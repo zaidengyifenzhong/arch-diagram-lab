@@ -560,3 +560,42 @@ F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一
 </details>
 
 [返回硬件资源缩略图](design-browse.md#browse-structure) · [返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)
+
+<a id="balboa-rx-tx-state"></a>
+## 94. BALBOA：怎样由协议层流水线进入三个支撑模块？
+
+先看[F1整体服务槽（仅原文链接）](https://arxiv.org/pdf/2507.20412v1#page=4)，再对读F2/F3。与[OpenRDMA F8/F9](#openrdma-path-endpoint)比较两者如何在协议收发路径之外表达可靠性与控制状态；不是同一实现或同一性能测量。
+
+### F2 · RX和TX相反方向的协议层流水线与共享状态
+
+[![BALBOA F2：IP、UDP、InfiniBand层的RX/TX数据与控制流及共享QP状态表。](../gallery/assets/osdi2026-balboa-F2-239f82d45b36388f.png)](../gallery/papers/osdi2026-balboa.md#f2)
+
+*固定样本原图 · arXiv:2507.20412v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/osdi2026-balboa.md#f2) · [原文页](https://arxiv.org/pdf/2507.20412v1#page=5)*
+
+**先看图：** 红色RX和绿色TX的起点分别在哪里？中间状态表是各自复制的还是两个方向共享？
+
+<details><summary>答案与可复用画法</summary>
+
+§4.1：红色RX从network向memory剥离IP/UDP/IB报头，绿色TX逆方向生成报头并合并payload；实线DATA与虚线META等控制流分开。Connection、State、MSN等表记录每QP状态，读请求表和transport timer承担具体控制职责。RX不按箭头长度计时，也不能用层数推导单次往返延迟；该图是作者实现组织，实际吞吐另见测量。
+
+**画法：** 按方向对称布置不同header处理，复用共享状态居中放置，标注数据、元数据、完成通知及配置入口；不把对称配色误作两份独立硬件。
+
+</details>
+
+### F3 · 流控、重传存储和ICRC流水线的并列局部视图
+
+[![BALBOA F3：ACK驱动流控、HBM重传逻辑、并行ICRC计算三个编号子图。](../gallery/assets/osdi2026-balboa-F3-db5fa6c16312fbb8.png)](../gallery/papers/osdi2026-balboa.md#f3)
+
+*固定样本原图 · arXiv:2507.20412v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/osdi2026-balboa.md#f3) · [原文页](https://arxiv.org/pdf/2507.20412v1#page=5)*
+
+**先看图：** 图3的①②③是三段串行流水线，还是三种支撑职责？哪个子图解释了重传时为何不必再次请求主机数据？
+
+<details><summary>答案与可复用画法</summary>
+
+图注与§4.2–4.4：①ACK驱动的流控用QPN/PSN Head/Tail和请求缓存表达请求与完成事件；②WRITE和READ RESPONSE数据经仲裁合流，发出的payload保留在专用HBM通道供重传，避免再次从host读取；③Bitmasking后由CRC512、CRC320及若干CRC32分支处理并插入CRC/生成beat。三个子图是配套模块而非一次请求串行经历的①→②→③三阶段；结构图没有测得的资源量、队列深度或逐包延迟。
+
+**画法：** 每个局部子图明确输入输出、状态与持有资源；并列配套职责以编号标识，避免添加虚假的顺序箭头。
+
+</details>
+
+[返回流水线缩略图](design-browse.md#browse-flow) · [返回协议与状态缩略图](design-browse-runtime.md#browse-state-cards)

@@ -3,10 +3,10 @@
   "title": "体系结构与系统论文来源目录",
   "counts": {
     "papers": 100,
-    "papers_with_selected_figures": 40,
-    "selected_figures": 185,
-    "papers_without_public_figures": 60,
-    "original_figure_entries": 183,
+    "papers_with_selected_figures": 41,
+    "selected_figures": 187,
+    "papers_without_public_figures": 59,
+    "original_figure_entries": 185,
     "mechanism_subregions": 2
   },
   "scope": [
@@ -2216,13 +2216,18 @@
       ],
       "source_version": null,
       "source_identity": "linked_source_not_asserted_publisher_identical",
-      "source_note": "原文链接读图指南：以下图号与物理页码仅对应 16 页的 arXiv:2507.20412v1。该预印本题名为 RoCE BALBOA: Service-enhanced Data Center RDMA for SmartNICs，与本目录保留的正式会议题名不同；不混用两个版本的图号、页码或许可。预印本作者为 Maximilian Jakob Heer、Benjamin Ramhorst、Yu Zhu、Luhao Liu、Zhiyi Hu、Jonas Dann、Gustavo Alonso，来源见 [固定 v1 记录](https://arxiv.org/abs/2507.20412v1)。\n\n建议按 F1 总览 → F2 收发流水线 → F3 支撑机制阅读：先确定服务位于何处，再追踪分组如何经过收发路径，最后回看配套模块怎样支撑这些路径。\n\n- [图 1：FPGA/RoCE 总览与示例服务槽（PDF 物理第 4 页）](https://arxiv.org/pdf/2507.20412v1#page=4)。先辨认 FPGA 与 RoCE 的整体组织，再找到示例服务槽，理解服务与网络处理路径之间的位置关系。总览图交代组织方式，不直接证明吞吐率或时延收益。\n- [图 2：Rx/Tx 分组处理流水线（PDF 物理第 5 页）](https://arxiv.org/pdf/2507.20412v1#page=5)。分开追踪接收与发送方向，按分组流向阅读处理阶段；随后回到图 1，辨认流水线在整体设计中的位置。阶段的布局用于解释处理顺序，不应当作实测耗时比例。\n- [图 3：三个配套模块与支撑机制（PDF 物理第 5 页）](https://arxiv.org/pdf/2507.20412v1#page=5)。结合全部子图阅读三个模块，先看各自承担的职责，再联系图 2 的收发处理路径。不要只挑一个子图代表整幅图，也不要把模块间联系误读为实验结果。\n\n读者练习：在图 1 中定位一个服务槽，再到图 2 追踪相关收发方向，最后用图 3 的完整子图解释其配套机制。三图依次提供整体组织、处理路径和支撑机制，示意本身不替代性能评估或正确性论证。图 4 是实测／实验图，不纳入本次非实验读图指南。\n\n版本与收录边界：固定 v1 页面所列 CC BY 4.0 许可仅用于该预印本版本，不延伸到正式会议版。本次只发布原文链接与原创说明；尚未完成本轮原图裁剪与图像验收，不附 PNG 或 PDF，不增加原图库图数，也不代表其他图已获逐图审核。\n\n正式版补充阅读（独立于上述 arXiv v1）：[OSDI F2（物理p7）](https://www.usenix.org/system/files/osdi26-heer.pdf#page=7) → [F3（物理p8）](https://www.usenix.org/system/files/osdi26-heer.pdf#page=8)。先沿 RX 分组与控制信息追到作者 artifact 的 `roce_stack.sv`，再把 F3 的流控、重传与校验职责分别对照 `rdma_flow.sv`、`rdma_mux_retrans.sv`、`icrc.sv`。[仓库结构说明](https://github.com/fpgasystems/BALBOA_AE#repo-structure)仍沿用 CREED 名称；这是实现职责对照，不表示预印本和正式版的图号、页码或许可通用。本补记采用已核验的出处，未重新下载或收录 BALBOA 图片。",
+      "source_note": "原文链接读图指南：以下图号与物理页码仅对应 16 页的 arXiv:2507.20412v1。该预印本题名为 RoCE BALBOA: Service-enhanced Data Center RDMA for SmartNICs，与本目录保留的正式会议题名不同；不混用两个版本的图号、页码或许可。预印本作者为 Maximilian Jakob Heer、Benjamin Ramhorst、Yu Zhu、Luhao Liu、Zhiyi Hu、Jonas Dann、Gustavo Alonso，来源见 [固定 v1 记录](https://arxiv.org/abs/2507.20412v1)。\n\n建议按 F1 总览 → F2 收发流水线 → F3 支撑机制阅读：先确定服务位于何处，再追踪分组如何经过收发路径，最后回看配套模块怎样支撑这些路径。\n\n- [图 1：FPGA/RoCE 总览与示例服务槽（PDF 物理第 4 页）](https://arxiv.org/pdf/2507.20412v1#page=4)。先辨认 FPGA 与 RoCE 的整体组织，再找到示例服务槽，理解服务与网络处理路径之间的位置关系。总览图交代组织方式，不直接证明吞吐率或时延收益。\n- [图 2：Rx/Tx 分组处理流水线（PDF 物理第 5 页）](https://arxiv.org/pdf/2507.20412v1#page=5)。分开追踪接收与发送方向，按分组流向阅读处理阶段；随后回到图 1，辨认流水线在整体设计中的位置。阶段的布局用于解释处理顺序，不应当作实测耗时比例。\n- [图 3：三个配套模块与支撑机制（PDF 物理第 5 页）](https://arxiv.org/pdf/2507.20412v1#page=5)。结合全部子图阅读三个模块，先看各自承担的职责，再联系图 2 的收发处理路径。不要只挑一个子图代表整幅图，也不要把模块间联系误读为实验结果。\n\n读者练习：在图 1 中定位一个服务槽，再到图 2 追踪相关收发方向，最后用图 3 的完整子图解释其配套机制。三图依次提供整体组织、处理路径和支撑机制，示意本身不替代性能评估或正确性论证。图 4 是实测／实验图，不纳入本次非实验读图指南。\n\n版本与收录边界：固定 v1 页面所列 CC BY 4.0 许可仅用于该预印本版本，不延伸到正式会议版。本轮取得精确 arXiv v1 PDF（16页、1216058字节），F2/F3（p5）已逐图核对并[收录原图](../gallery/papers/osdi2026-balboa.md)；F1图标来源未独立核实，仍仅原文链接。新增2个固定样本非实验图示条目，非正式会议版全篇覆盖。\n\n正式版补充阅读（独立于上述 arXiv v1）：[OSDI F2（物理p7）](https://www.usenix.org/system/files/osdi26-heer.pdf#page=7) → [F3（物理p8）](https://www.usenix.org/system/files/osdi26-heer.pdf#page=8)。先沿 RX 分组与控制信息追到作者 artifact 的 `roce_stack.sv`，再把 F3 的流控、重传与校验职责分别对照 `rdma_flow.sv`、`rdma_mux_retrans.sv`、`icrc.sv`。[仓库结构说明](https://github.com/fpgasystems/BALBOA_AE#repo-structure)仍沿用 CREED 名称；这是实现职责对照，不表示预印本和正式版的图号、页码或许可通用。本补记只对照正式版与artifact的职责，不收录正式版图片。",
       "public_gallery": {
-        "status": "not_in_current_selection",
-        "figure_count": 0,
-        "figure_numbers": [],
-        "license_status": "not_asserted_for_unselected_figures",
-        "figure_licenses": []
+        "status": "selected_nonexperimental_figures_only",
+        "figure_count": 2,
+        "figure_numbers": [
+          2,
+          3
+        ],
+        "license_status": "see_selected_figure_licenses",
+        "figure_licenses": [
+          "CC BY 4.0"
+        ]
       }
     },
     {

@@ -8,11 +8,11 @@
 
 | 口径 | 篇数 |
 |---|---:|
-| 至少一个原图条目 A | 40 |
+| 至少一个原图条目 A | 41 |
 | 至少一个图号级专门导读 B | 64 |
-| 两者重叠 A∩B | 6 |
+| 两者重叠 A∩B | 7 |
 | 只有原图 | 34 |
-| 只有导读 | 58 |
+| 只有导读 | 57 |
 | 至少一种入口 A∪B | 98 |
 | 两者均无 | 2 |
 
@@ -30,7 +30,7 @@
 
 样本集中在 2025–2026，不能据此概括五年演化规律。98/100 表示至少有一种入口，不表示完成读图或取得全篇／全部图像授权。
 
-OSDI＋ATC 的固定样本共 18 篇，其中 18 篇有专门导读、0 篇有本报告口径的非实验原图。入口和可再分发素材的选择会影响读者看到的图，不能据这组覆盖数字推断会议论文的图形特征或图型比例。固定样本保持不变。
+OSDI＋ATC 的固定样本共 18 篇，其中 18 篇有专门导读、1 篇有本报告口径的非实验原图。入口和可再分发素材的选择会影响读者看到的图，不能据这组覆盖数字推断会议论文的图形特征或图型比例。固定样本保持不变。
 
 <a id="gallery-summary"></a>
 
@@ -40,14 +40,14 @@ OSDI＋ATC 的固定样本共 18 篇，其中 18 篇有专门导读、0 篇有�
 
 | 范围 | 论文数 | 图示条目数 |
 |---|---:|---:|
-| 非实验图库合计 | 82 | 334 |
-| 固定100篇样本内 | 40 | 185 |
+| 非实验图库合计 | 83 | 336 |
+| 固定100篇样本内 | 41 | 187 |
 | 样本外补充 | 42 | 149 |
 
 | 单条许可 | 条目数 |
 |---|---:|
 | CC BY 2.5 | 1 |
-| CC BY 4.0 | 317 |
+| CC BY 4.0 | 319 |
 | CC BY-NC-SA 4.0 | 6 |
 | CC0 1.0 | 10 |
 
@@ -163,7 +163,7 @@ OSDI＋ATC 的固定样本共 18 篇，其中 18 篇有专门导读、0 篇有�
 | `micro-2025-stackengine` | [已发布](../gallery/papers/micro-2025-stackengine.md) | — |
 | `micro-2025-streamtensor` | [已发布](../gallery/papers/micro-2025-streamtensor.md) | — |
 | `osdi2026-arca` | — | [图号级导读](../catalog/README.md#reading-guide-osdi2026-arca) |
-| `osdi2026-balboa` | — | [图号级导读](../catalog/README.md#reading-guide-osdi2026-balboa) |
+| `osdi2026-balboa` | [已发布](../gallery/papers/osdi2026-balboa.md) | [图号级导读](../catalog/README.md#reading-guide-osdi2026-balboa) |
 | `osdi2026-bodega` | — | [图号级导读](../catalog/README.md#reading-guide-osdi2026-bodega) |
 | `osdi2026-delfs` | — | [图号级导读](../catalog/README.md#reading-guide-osdi2026-delfs) |
 | `osdi2026-farlock` | — | [图号级导读](../catalog/README.md#reading-guide-osdi2026-farlock) |
