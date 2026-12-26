@@ -30,7 +30,7 @@
 两条原图提交路径相互独立，无需为实验图另收一张机制图：
 
 - **设计／机制原图：** 使用[非实验图库流程](docs/gallery-pipeline.md)，资产与元数据进入 `gallery/assets/` 和 `gallery/figures.json`，生成 `gallery/papers/` 的署名图页。现有导出器仅接受非实验图。
-- **实验原图：** 图片放入 `experimental/assets/`，在 `experimental/figures.json` 记录精确版本、源文件与图片哈希、逐图许可检查、裁框和尺寸，在 `experimental/README.md` 署名，并运行 `python scripts/validate_experimental_gallery.py`。不需要非实验图库中已有该论文。
+- **实验原图：** 图片放入 `experimental/assets/`，在 `experimental/figures.json` 记录精确版本、源文件与图片哈希、逐图许可检查、裁框和尺寸，在 `experimental/credits-<paper_id>.md` 署名（与资产使用同一相对路径），运行 `python scripts/build_experimental_credits.py` 更新兼容图号索引，再运行 `python scripts/validate_experimental_gallery.py`。不需要非实验图库中已有该论文。
 
 不能将实验图标成非实验图，也不计入非实验总数或固定样本覆盖。原生 PNG 与 PDF 裁切来源必须如实区分；实验清单当前为 PDF 裁切，其他来源类型须先补验证支持。
 
@@ -39,7 +39,7 @@
 
 资产与署名入库后，还要完成以下入口；可参照 [LoopPoint F3](docs/experimental-time.md#looppoint-f3) 的实际结构：
 
-1. **实验图卡：** 在 `docs/experimental-time.md`、`docs/experimental-validation.md`、`docs/experimental-sensitivity.md`（续册 `docs/experimental-sensitivity-continued.md`、可靠性 `docs/experimental-sensitivity-reliability.md`）、`docs/experimental-components.md` 或 `docs/experimental-cost.md`（续册 `docs/experimental-cost-continued.md`）的对应数据问题页放完整图，使用独占的 `<a id="paper-fn"></a>`，下一行标题为 `## 原图卡：…`。在 `docs/experimental-browse.md`（时间、验证）、`docs/experimental-browse-sensitivity.md`（参数扫描）或 `docs/experimental-browse-analysis.md`（分解、成本）数据问题缩略组中复用同一 PNG（有 alt、宽度 260），链接原图、读法和 `experimental/README.md` 署名；在 `docs/experimental-selection.md` 的 `choose-by-data` 表加入口。仅链接案例留在 `docs/experimental-sources.md` 原文链接区域，不添加图片标签。
+1. **实验图卡：** 在 `docs/experimental-time.md`、`docs/experimental-validation.md`、`docs/experimental-sensitivity.md`（续册 `docs/experimental-sensitivity-continued.md`、可靠性 `docs/experimental-sensitivity-reliability.md`）、`docs/experimental-components.md` 或 `docs/experimental-cost.md`（续册 `docs/experimental-cost-continued.md`）的对应数据问题页放完整图，使用独占的 `<a id="paper-fn"></a>`，下一行标题为 `## 原图卡：…`。在 `docs/experimental-browse.md`（时间、验证）、`docs/experimental-browse-sensitivity.md`（参数扫描）或 `docs/experimental-browse-analysis.md`（分解、成本）数据问题缩略组中复用同一 PNG（有 alt、宽度 260），链接原图、读法和对应 `experimental/credits-<paper_id>.md#paper-fn` 署名；在 `docs/experimental-selection.md` 的 `choose-by-data` 表加入口。仅链接案例留在 `docs/experimental-sources.md` 原文链接区域，不添加图片标签。
 2. **设计图卡：** 在 `docs/design-systems.md`、`docs/design-organization.md`、`docs/design-execution.md` 或 `docs/design-specialized.md` 的对应案例展示已有 `gallery/assets/` 资产，并在 `docs/design-browse.md` 对应用途组加同图缩略入口（有 alt、宽度 240），链接 `gallery/papers/` 的图号及署名。两轨都同步 `scripts/check_reading_tracks.py` 中相应分组登记；该检查要求完整图卡与缩略图对应，不能仅改数量断言掩盖漏图。
 3. **对象索引：** `experimental/figures.json` 的 `source_id` 使用稳定、准确的论文 ID（小写字母、数字和连字符），`sources[source_id]` 独立登记精确版本及来源。固定样本复用 `catalog/papers.json` 的 ID 和对象分类；样本外论文在 `scripts/build_object_navigation.py` 的 `EXPERIMENTAL_SUPPLEMENTAL_GROUPS` 显式登记一个已有研究对象组，不必加入非实验清单或固定 100 篇。仅当论文 ID、来源 URL 和精确源 PDF SHA-256 都与非实验记录完全一致时，索引才显示机制跳转；否则显示“未收录同版机制原图”，实验图仍可独立浏览。不得借用相似标题的 ID、伪填 URL 或把不同版本误配。
 4. **再生并核查：** 按受影响的入口选择下面的命令：对象索引变化时再生并检查对象页；新增实验资产时检查实验清单；图卡或缩略分组变化时检查两轨入口。设计图资产另按下节验证，不必运行实验资产检查。对象页是生成物，不手改；数量变化时核对首页与实际清单，不把仅链接案例计为原图。

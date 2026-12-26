@@ -14,7 +14,8 @@ def check():
     from scripts.build_experimental_navigation import EXPERIMENTAL_FILES, combined_text as experimental_text, build as build_experimental
     build_experimental(check=True)
     links = 0
-    for name in [*FILES, *DESIGN_FILES, *EXPERIMENTAL_FILES]:
+    for name in [*FILES, *DESIGN_FILES, *EXPERIMENTAL_FILES,
+                 *(str(p.relative_to(ROOT)) for p in (ROOT / "experimental").glob("credits-*.md"))]:
         path = ROOT / name
         text = path.read_text()
         for target in re.findall(r'\]\(([^)]+)\)', text):

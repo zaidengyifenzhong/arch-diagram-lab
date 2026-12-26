@@ -12,7 +12,7 @@ class ExperimentalSourcePageTests(unittest.TestCase):
 
     def test_missing_or_wrong_public_page_is_rejected(self):
         original = Path.read_text
-        target = ROOT / 'experimental/README.md'
+        target = ROOT / 'experimental/credits-taco-2026-looppoint.md'
         source = 'looppoint_taco2026.pdf#page=17'
         for replacement in ('looppoint_taco2026.pdf#page=999',
                             'looppoint_taco2026.pdf'):

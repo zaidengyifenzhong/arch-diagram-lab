@@ -9,7 +9,7 @@
 
 [![VTC F10：A100五组件、两种batch的计算与数据移动算子毫秒堆叠柱，柱内为各自占比。](../experimental/assets/osdi2026-vtc-F10.png)](../experimental/assets/osdi2026-vtc-F10.png)
 
-**F10，物理 p13，arXiv:2604.09558v2 PDF，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vtc-f10) · [原文](https://arxiv.org/pdf/2604.09558v2#page=13)。
+**F10，物理 p13，arXiv:2604.09558v2 PDF，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-vtc.md#vtc-f10) · [原文](https://arxiv.org/pdf/2604.09558v2#page=13)。
 
 **先看图：** Gemma batch 16 的VTC计算占97%，TensorRT仅28%，这能证明计算算子绝对耗时增加了97/28倍吗？
 
@@ -28,7 +28,7 @@
 
 [![BALBOA F5：64B与4kB出站WRITE在五种硬件模块的ns分组柱。](../experimental/assets/osdi2026-balboa-F5.png)](../experimental/assets/osdi2026-balboa-F5.png)
 
-**F5，物理 p9，arXiv:2507.20412v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#balboa-f5) · [原文](https://arxiv.org/pdf/2507.20412v1#page=9)。
+**F5，物理 p9，arXiv:2507.20412v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-balboa.md#balboa-f5) · [原文](https://arxiv.org/pdf/2507.20412v1#page=9)。
 
 **先看图：** 4kB比64B多出的延迟主要出现在哪里？能否用F5的ns直接替换F4的µs？
 
@@ -47,7 +47,7 @@
 
 [![BALBOA F6：在1、2、4、8个QP下，每个QP的吞吐段及累计绝对MB/s。](../experimental/assets/osdi2026-balboa-F6.png)](../experimental/assets/osdi2026-balboa-F6.png)
 
-**F6，物理 p9，arXiv:2507.20412v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#balboa-f6) · [原文](https://arxiv.org/pdf/2507.20412v1#page=9)。
+**F6，物理 p9，arXiv:2507.20412v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-balboa.md#balboa-f6) · [原文](https://arxiv.org/pdf/2507.20412v1#page=9)。
 
 **先看图：** 8个QP中每段约1421MB/s，是否说明单QP性能提升8倍？
 
@@ -66,7 +66,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![ucTrace F5：两种MPI库、三种Allreduce算法的通信矩阵与进程视图，Ring附设备视图。](../experimental/assets/ipdps2026-uctrace-F5.png)](../experimental/assets/ipdps2026-uctrace-F5.png)
 
-**F5，物理 p7，arXiv:2602.19084v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#uctrace-f5) · [原文](https://arxiv.org/pdf/2602.19084v1#page=7)。
+**F5，物理 p7，arXiv:2602.19084v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2026-uctrace.md#uctrace-f5) · [原文](https://arxiv.org/pdf/2602.19084v1#page=7)。
 
 **先看图：** 连线更密的OpenMPI图能证明它的物理网络连线更多或运行更快吗？
 
@@ -85,7 +85,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![ucTrace F6：Hook_1498与nd24k点对点通信图，四个编号放大示例与传输原语。](../experimental/assets/ipdps2026-uctrace-F6.png)](../experimental/assets/ipdps2026-uctrace-F6.png)
 
-**F6，物理 p8，arXiv:2602.19084v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#uctrace-f6) · [原文](https://arxiv.org/pdf/2602.19084v1#page=8)。
+**F6，物理 p8，arXiv:2602.19084v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2026-uctrace.md#uctrace-f6) · [原文](https://arxiv.org/pdf/2602.19084v1#page=8)。
 
 **先看图：** Hook_1498边更粗、nd24k边更密，这是否意味着后者搬运的总字节更多？
 
@@ -104,7 +104,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![ucTrace F4：两台超算上的CUDA-aware MPI_Isend，eager、auto/get RNDV以及get/put过滤视图。](../experimental/assets/ipdps2026-uctrace-F4.png)](../experimental/assets/ipdps2026-uctrace-F4.png)
 
-**F4，物理 p7，arXiv:2602.19084v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#uctrace-f4) · [原文](https://arxiv.org/pdf/2602.19084v1#page=7)。
+**F4，物理 p7，arXiv:2602.19084v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2026-uctrace.md#uctrace-f4) · [原文](https://arxiv.org/pdf/2602.19084v1#page=7)。
 
 **先看图：** 红色虚线框里的等号、加号是否意味着三次独立实验的吞吐可以相加？
 
@@ -123,7 +123,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![VLA Quantum F7：五个负载的SVE intrinsics与Auto-vec，100%堆叠Other、ASIMD、SVE。](../experimental/assets/ipdps2026-vla-quantum-F7.png)](../experimental/assets/ipdps2026-vla-quantum-F7.png)
 
-**F7，物理 p8，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f7) · [原文](https://arxiv.org/pdf/2602.09604v3#page=8)。
+**F7，物理 p8，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2026-vla-quantum.md#vla-quantum-f7) · [原文](https://arxiv.org/pdf/2602.09604v3#page=8)。
 
 **先看图：** SVE intrinsics的绿色占60%左右，是否代表总执行时间的60%用在SVE？
 
@@ -142,7 +142,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![VLA Quantum F8：A64FX两种实现的100%指令类别堆叠柱。](../experimental/assets/ipdps2026-vla-quantum-F8.png)](../experimental/assets/ipdps2026-vla-quantum-F8.png)
 
-**F8，物理 p8，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f8) · [原文](https://arxiv.org/pdf/2602.09604v3#page=8)。
+**F8，物理 p8，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2026-vla-quantum.md#vla-quantum-f8) · [原文](https://arxiv.org/pdf/2602.09604v3#page=8)。
 
 **先看图：** F7/F8都用绿、蓝、橙，能否直接据绿色百分比判断两个CPU谁执行了更多SVE指令？
 
@@ -161,7 +161,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![VLA Quantum F9：五种线路的SVE memory access/FMA/other FP/control四类百分比。](../experimental/assets/ipdps2026-vla-quantum-F9.png)](../experimental/assets/ipdps2026-vla-quantum-F9.png)
 
-**F9，物理 p8，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f9) · [原文](https://arxiv.org/pdf/2602.09604v3#page=8)。
+**F9，物理 p8，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2026-vla-quantum.md#vla-quantum-f9) · [原文](https://arxiv.org/pdf/2602.09604v3#page=8)。
 
 **先看图：** 这里的橙色约50%与F8绿色约40%分母相同吗？
 
@@ -180,7 +180,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![VLA Quantum F12：三个宿主的w all opt、wo SVE、wo buffer、wo fusion四组GFLOPS柱。](../experimental/assets/ipdps2026-vla-quantum-F12.png)](../experimental/assets/ipdps2026-vla-quantum-F12.png)
 
-**F12，物理 p9，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f12) · [原文](https://arxiv.org/pdf/2602.09604v3#page=9)。
+**F12，物理 p9，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2026-vla-quantum.md#vla-quantum-f12) · [原文](https://arxiv.org/pdf/2602.09604v3#page=9)。
 
 **先看图：** 关闭每项优化损失的GFLOPS可以直接相加，重构无优化基线吗？
 
@@ -199,7 +199,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![DCC F2：Reduction与GEMV尺寸/批次组合，T/B/D三种方案的时间堆叠和加速标记。](../experimental/assets/isca-2026-dcc-F2.png)](../experimental/assets/isca-2026-dcc-F2.png)
 
-**F2，物理 p4，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dcc-f2) · [原文](https://arxiv.org/pdf/2511.15503v5#page=4)。
+**F2，物理 p4，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dcc.md#dcc-f2) · [原文](https://arxiv.org/pdf/2511.15503v5#page=4)。
 
 **先看图：** B的蓝色compute段可能比T更高，为什么总时间仍可更短？柱顶1.40×是时间高度还是加速比？
 
@@ -218,7 +218,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![DCC F11：GPT3-13B、LLaMA2-33B按batch及输入/输出长度分面，GPU、AttAccBase/Full与DCC变体五种归一化堆叠。](../experimental/assets/isca-2026-dcc-F11.png)](../experimental/assets/isca-2026-dcc-F11.png)
 
-**F11，物理 p12，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dcc-f11) · [原文](https://arxiv.org/pdf/2511.15503v5#page=12)。
+**F11，物理 p12，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dcc.md#dcc-f11) · [原文](https://arxiv.org/pdf/2511.15503v5#page=12)。
 
 **先看图：** GPU相对于AttAccFull+DCC的大幅速度差，是否只代表同一PIM硬件上换编译器的收益？
 
@@ -237,7 +237,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![DCC F12：MT-NLG-310B，FP16/FP8，batch 16/32/64，含Communication阶段。](../experimental/assets/isca-2026-dcc-F12.png)](../experimental/assets/isca-2026-dcc-F12.png)
 
-**F12，物理 p12，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dcc-f12) · [原文](https://arxiv.org/pdf/2511.15503v5#page=12)。
+**F12，物理 p12，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dcc.md#dcc-f12) · [原文](https://arxiv.org/pdf/2511.15503v5#page=12)。
 
 **先看图：** FP8一组的归一化柱比FP16的高，能据此判断FP8绝对运行更慢吗？
 
@@ -256,7 +256,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![DCC F13：HBM-PIM与AttAcc的不同kernel、B=1/4，归一化计算和重排堆叠时间。](../experimental/assets/isca-2026-dcc-F13.png)](../experimental/assets/isca-2026-dcc-F13.png)
 
-**F13，物理 p12，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dcc-f13) · [原文](https://arxiv.org/pdf/2511.15503v5#page=12)。
+**F13，物理 p12，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dcc.md#dcc-f13) · [原文](https://arxiv.org/pdf/2511.15503v5#page=12)。
 
 **先看图：** F13默认后端的1与前面F2的1相同吗？AttAcc和HBM-PIM柱子一样高说明原始运行时间一样？
 
@@ -275,7 +275,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![SAGe F18：五组输入、三种配置，0–1归一化离线压缩时间堆叠及两个阶段图例。](../experimental/assets/hpca-2026-sage-F18.png)](../experimental/assets/hpca-2026-sage-F18.png)
 
-**F18，物理 p14，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f18) · [原文](https://arxiv.org/pdf/2504.03732v4#page=14)。
+**F18，物理 p14，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-sage.md#sage-f18) · [原文](https://arxiv.org/pdf/2504.03732v4#page=14)。
 
 **先看图：** 为什么这里时间更长的方案未必让F13的在线端到端性能更差？柱高1是不是自动意味着耗时相同？
 
@@ -294,7 +294,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![PhotoFourier F10：五个递进优化配置的FPS/W柱，46.42、67.14、114.16、397.51、693.91。](../experimental/assets/arxiv-2022-photofourier-F10.png)](../experimental/assets/arxiv-2022-photofourier-F10.png)
 
-**F10，物理 p10，arXiv:2211.05276v1，样本外补充论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#photofourier-f10) · [原文](https://arxiv.org/pdf/2211.05276v1#page=10)。
+**F10，物理 p10，arXiv:2211.05276v1，样本外补充论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2022-photofourier.md#photofourier-f10) · [原文](https://arxiv.org/pdf/2211.05276v1#page=10)。
 
 **先看图：** 第4柱是只启用最后一项优化，还是已经包括前面各项？693.91是否为实测NG系统能效？
 
@@ -313,7 +313,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![PhotoFourier F11：CG与NG面积饼图，合计108.2与115.3平方毫米，Lens、Waveguide routing、CMOS tile等组件百分比。](../experimental/assets/arxiv-2022-photofourier-F11.png)](../experimental/assets/arxiv-2022-photofourier-F11.png)
 
-**F11，物理 p10，arXiv:2211.05276v1，样本外补充论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#photofourier-f11) · [原文](https://arxiv.org/pdf/2211.05276v1#page=10)。
+**F11，物理 p10，arXiv:2211.05276v1，样本外补充论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2022-photofourier.md#photofourier-f11) · [原文](https://arxiv.org/pdf/2211.05276v1#page=10)。
 
 **先看图：** Waveguide routing从46%降至22%，是否可以说总面积降低了一半？
 
@@ -332,7 +332,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![CHIME F14：MHA/GQA两组，Token Length 512–8192，R-DP、Base、+Relayout、+Pipeline四类延迟柱，红字超轴标注。](../experimental/assets/isca-2026-chime-F14.png)](../experimental/assets/isca-2026-chime-F14.png)
 
-**F14，物理 p12，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chime-f14) · [原文](https://arxiv.org/pdf/2504.17584v2#page=12)。
+**F14，物理 p12，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-chime.md#chime-f14) · [原文](https://arxiv.org/pdf/2504.17584v2#page=12)。
 
 **先看图：** 红色4.510等数字是柱高1.2还是实际可读的完整相对延迟？为什么不能直接将两种注意力的归一化延迟比较为绝对秒数？
 
@@ -351,7 +351,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![Verilator 与 ESSENT 对八种目标设计的并列百分比堆叠柱，区分前端、错误推测和其他](../experimental/assets/asplos-2026-rteaal-F7.png)](../experimental/assets/asplos-2026-rteaal-F7.png)
 
-**F7，物理 p5，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#rteaal-f7) · [原文](https://arxiv.org/pdf/2601.18140v1#page=5)。
+**F7，物理 p5，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-rteaal.md#rteaal-f7) · [原文](https://arxiv.org/pdf/2601.18140v1#page=5)。
 
 **先看图：** 两根都是 100%，ESSENT 前端比例变小是否证明总模拟时间必然降低？
 
@@ -370,7 +370,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![三种目标系统模型逐负载的分解堆叠柱和 IPC 分组柱](../experimental/assets/isca-2026-dicephy-F3.png)](../experimental/assets/isca-2026-dicephy-F3.png)
 
-**F3，物理 p2，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f3) · [原文](https://arxiv.org/pdf/2607.24221v2#page=2)。
+**F3，物理 p2，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dicephy.md#dicephy-f3) · [原文](https://arxiv.org/pdf/2607.24221v2#page=2)。
 
 **先看图：** 上方多了 PHY 阶段，下方 IPC 一定按相同比例变化吗？
 
@@ -389,7 +389,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![每个负载的百分比堆叠图，区分 Core/Ruby 与 PHY 模拟开销](../experimental/assets/isca-2026-dicephy-F21.png)](../experimental/assets/isca-2026-dicephy-F21.png)
 
-**F21，物理 p12，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f21) · [原文](https://arxiv.org/pdf/2607.24221v2#page=12)。
+**F21，物理 p12，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dicephy.md#dicephy-f21) · [原文](https://arxiv.org/pdf/2607.24221v2#page=12)。
 
 **先看图：** 红色占比是目标芯片的包延迟占比吗？100%柱高为何不能给出每个负载的实际秒数？
 
@@ -408,7 +408,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![左平均加载延迟、右执行时间，四种线程与模型组合有超轴标注数值](../experimental/assets/isca-2026-dicephy-F23.png)](../experimental/assets/isca-2026-dicephy-F23.png)
 
-**F23，物理 p13，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f23) · [原文](https://arxiv.org/pdf/2607.24221v2#page=13)。
+**F23，物理 p13，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dicephy.md#dicephy-f23) · [原文](https://arxiv.org/pdf/2607.24221v2#page=13)。
 
 **先看图：** 柱子被截在4以内，XSBench 多线程是否只慢4倍？两种线程的1×参照是同一绝对时间吗？
 
@@ -427,7 +427,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![两种信号质量下符号电压分布、计数和颜色刻度](../experimental/assets/isca-2026-dicephy-F8.png)](../experimental/assets/isca-2026-dicephy-F8.png)
 
-**F8，物理 p6，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f8) · [原文](https://arxiv.org/pdf/2607.24221v2#page=6)。
+**F8，物理 p6，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dicephy.md#dicephy-f8) · [原文](https://arxiv.org/pdf/2607.24221v2#page=6)。
 
 **先看图：** 同色和同高是否意味着两种信号质量具有相同样本数？
 
@@ -446,7 +446,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![VTC F2：计算图中的三块虚线框，标注原算法与优化后延迟和kernel数。](../experimental/assets/osdi2026-vtc-F2.png)](../experimental/assets/osdi2026-vtc-F2.png)
 
-**F2，物理 p2，arXiv:2604.09558v2，固定样本论文独立数据图轨（F1规格派生数据、F2实测数值与图结构混合）。** [署名与 CC BY 4.0](../experimental/README.md#vtc-f2) · [原文](https://arxiv.org/pdf/2604.09558v2#page=2)。
+**F2，物理 p2，arXiv:2604.09558v2，固定样本论文独立数据图轨（F1规格派生数据、F2实测数值与图结构混合）。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-vtc.md#vtc-f2) · [原文](https://arxiv.org/pdf/2604.09558v2#page=2)。
 
 **先看图：** 红色数字属于节点还是整段子图？为何第一框优化后更慢，整体却仍有收益？
 
@@ -465,7 +465,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![SAGe F17：短、长读段集各五个累积优化设置，错配信息数据尺寸堆叠柱。](../experimental/assets/hpca-2026-sage-F17.png)](../experimental/assets/hpca-2026-sage-F17.png)
 
-**F17，物理 p13，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f17) · [原文](https://arxiv.org/pdf/2504.03732v4#page=13)。
+**F17，物理 p13，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-sage.md#sage-f17) · [原文](https://arxiv.org/pdf/2504.03732v4#page=13)。
 
 **先看图：** 长读段O2→O3时浅蓝错配位置段变高，为什么总柱反而显著降低？两组NO都到1，能比较压缩后绝对字节吗？
 
@@ -484,7 +484,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![GRAINS F15：SSD-G4/G5的FG、MG和GRN各阶段横向秒数条与两组绝对时间标记。](../experimental/assets/isca-2026-grains-F15.png)](../experimental/assets/isca-2026-grains-F15.png)
 
-**F15，物理 p12，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f15) · [原文](https://arxiv.org/pdf/2606.26468v1#page=12)。
+**F15，物理 p12，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-grains.md#grains-f15) · [原文](https://arxiv.org/pdf/2606.26468v1#page=12)。
 
 **先看图：** GRN的三种颜色分别是什么？绿色条与主机处理横条在不同高度，能简单按长度相加获得端到端耗时吗？
 
@@ -503,7 +503,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![GRAINS F16：SSD-G4/G5各三种读段规模、GMean与五种累积配置，含超出轴范围的数值标注。](../experimental/assets/isca-2026-grains-F16.png)](../experimental/assets/isca-2026-grains-F16.png)
 
-**F16，物理 p12，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f16) · [原文](https://arxiv.org/pdf/2606.26468v1#page=12)。
+**F16，物理 p12，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-grains.md#grains-f16) · [原文](https://arxiv.org/pdf/2606.26468v1#page=12)。
 
 **先看图：** GRN-B-S-SCC和GRN-B-S的差别是什么？图中有没有只开启SCC、不带前两种优化的柱？
 
@@ -522,7 +522,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![SCALE-Sim v3 F10：各模型三组请求队列容量与总周期内紫色等待周期。](../experimental/assets/arxiv-2025-scalesim-v3-F10.png)](../experimental/assets/arxiv-2025-scalesim-v3-F10.png)
 
-**F10，物理 p7，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#scale-sim-v3-f10) · [原文](https://arxiv.org/pdf/2504.15377v2#page=7)。
+**F10，物理 p7，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-scalesim-v3.md#scale-sim-v3-f10) · [原文](https://arxiv.org/pdf/2504.15377v2#page=7)。
 
 **先看图：** 浅色总周期与紫色stall周期能相加吗？三个柱在图例没有写的条件是什么？
 
@@ -541,7 +541,7 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 
 [![SCALE-Sim v3 F7：逐层密集存储参照及1:4、2:4、3:4值区和元数据分量。](../experimental/assets/arxiv-2025-scalesim-v3-F7.png)](../experimental/assets/arxiv-2025-scalesim-v3-F7.png)
 
-**F7，物理 p6，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#scale-sim-v3-f7) · [原文](https://arxiv.org/pdf/2504.15377v2#page=6)。
+**F7，物理 p6，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-scalesim-v3.md#scale-sim-v3-f7) · [原文](https://arxiv.org/pdf/2504.15377v2#page=6)。
 
 **先看图：** 同一种颜色的滤波器值段高度能代表稀疏方案全部存储吗？
 

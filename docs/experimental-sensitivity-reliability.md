@@ -11,7 +11,7 @@
 
 [![BP-SF F5：Coprime-BB码的物理误差率与逻辑误差率双对数扫描、虚线LER=p。](../experimental/assets/hpca-2026-bpsf-F5.png)](../experimental/assets/hpca-2026-bpsf-F5.png)
 
-**F5，物理 p6，arXiv:2507.00254v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f5) · [原文](https://arxiv.org/pdf/2507.00254v3#page=6)。
+**F5，物理 p6，arXiv:2507.00254v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-bpsf.md#bpsf-f5) · [原文](https://arxiv.org/pdf/2507.00254v3#page=6)。
 
 **先看图：** 左侧误差下降是否仍沿同一斜率？蓝线少了最左边的点，能当作零吗？
 
@@ -30,7 +30,7 @@
 
 [![BP-SF F6：BB码容量噪声下四个解码器的双对数误差率曲线。](../experimental/assets/hpca-2026-bpsf-F6.png)](../experimental/assets/hpca-2026-bpsf-F6.png)
 
-**F6，物理 p7，arXiv:2507.00254v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f6) · [原文](https://arxiv.org/pdf/2507.00254v3#page=7)。
+**F6，物理 p7，arXiv:2507.00254v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-bpsf.md#bpsf-f6) · [原文](https://arxiv.org/pdf/2507.00254v3#page=7)。
 
 **先看图：** 与 F5 使用同类轴与图例，为什么这里不能继续声称蓝线始终明显优于橙线？
 
@@ -49,7 +49,7 @@
 
 [![BP-SF F7：电路级噪声下BB码每轮逻辑错误率曲线。](../experimental/assets/hpca-2026-bpsf-F7.png)](../experimental/assets/hpca-2026-bpsf-F7.png)
 
-**F7，物理 p7，arXiv:2507.00254v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f7) · [原文](https://arxiv.org/pdf/2507.00254v3#page=7)。
+**F7，物理 p7，arXiv:2507.00254v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-bpsf.md#bpsf-f7) · [原文](https://arxiv.org/pdf/2507.00254v3#page=7)。
 
 **先看图：** F6 和 F7 的纵轴为什么不能直接合并成一条曲线？
 
@@ -68,7 +68,7 @@
 
 [![BP-SF F8：同一解码器的实线与蓝虚线采用不同BP更新方案。](../experimental/assets/hpca-2026-bpsf-F8.png)](../experimental/assets/hpca-2026-bpsf-F8.png)
 
-**F8，物理 p7，arXiv:2507.00254v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f8) · [原文](https://arxiv.org/pdf/2507.00254v3#page=7)。
+**F8，物理 p7，arXiv:2507.00254v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-bpsf.md#bpsf-f8) · [原文](https://arxiv.org/pdf/2507.00254v3#page=7)。
 
 **先看图：** 两条蓝线是不是同一结果的置信区间？黑虚线又代表什么？
 
@@ -87,7 +87,7 @@
 
 [![BP-SF F9：Coprime-BB码在电路级噪声下的每轮逻辑错误率。](../experimental/assets/hpca-2026-bpsf-F9.png)](../experimental/assets/hpca-2026-bpsf-F9.png)
 
-**F9，物理 p8，arXiv:2507.00254v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f9) · [原文](https://arxiv.org/pdf/2507.00254v3#page=8)。
+**F9，物理 p8，arXiv:2507.00254v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-bpsf.md#bpsf-f9) · [原文](https://arxiv.org/pdf/2507.00254v3#page=8)。
 
 **先看图：** 蓝、橙两条曲线是否在整个横轴都与绿色基准相近？
 
@@ -106,7 +106,7 @@
 
 [![BP-SF F10：Coprime-BB码的不同搜索预算与逻辑错误率。](../experimental/assets/hpca-2026-bpsf-F10.png)](../experimental/assets/hpca-2026-bpsf-F10.png)
 
-**F10，物理 p8，arXiv:2507.00254v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f10) · [原文](https://arxiv.org/pdf/2507.00254v3#page=8)。
+**F10，物理 p8，arXiv:2507.00254v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-bpsf.md#bpsf-f10) · [原文](https://arxiv.org/pdf/2507.00254v3#page=8)。
 
 **先看图：** 橙色曲线较低能否独立证明该配置更划算？
 
@@ -125,7 +125,7 @@
 
 [![BP-SF F11：SHYPS码电路噪声下三种解码器的误差率。](../experimental/assets/hpca-2026-bpsf-F11.png)](../experimental/assets/hpca-2026-bpsf-F11.png)
 
-**F11，物理 p8，arXiv:2507.00254v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f11) · [原文](https://arxiv.org/pdf/2507.00254v3#page=8)。
+**F11，物理 p8，arXiv:2507.00254v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-bpsf.md#bpsf-f11) · [原文](https://arxiv.org/pdf/2507.00254v3#page=8)。
 
 **先看图：** 橙、绿两线近乎重合，能说明两个解码器计算代价也相同吗？
 
@@ -144,7 +144,7 @@
 
 [![BP-SF F17：(a,b)码容量LER对照、(c)电路级每轮LER。](../experimental/assets/hpca-2026-bpsf-F17.png)](../experimental/assets/hpca-2026-bpsf-F17.png)
 
-**F17，物理 p13，arXiv:2507.00254v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f17) · [原文](https://arxiv.org/pdf/2507.00254v3#page=13)。
+**F17，物理 p13，arXiv:2507.00254v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-bpsf.md#bpsf-f17) · [原文](https://arxiv.org/pdf/2507.00254v3#page=13)。
 
 **先看图：** 为什么(a,b)的实线和点线不是 F8 的两种更新方案，(c)的纵轴也不能和(a,b)共享？
 
@@ -163,7 +163,7 @@
 
 [![SP2RINT F9：(a)卷积核尺寸、(b)输出通道数，蓝色CE loss与绿色test accuracy。](../experimental/assets/dac-2026-sp2rint-F9.png)](../experimental/assets/dac-2026-sp2rint-F9.png)
 
-**F9，物理 p14，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f9) · [原文](https://arxiv.org/pdf/2505.18377v2#page=14)。
+**F9，物理 p14，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sp2rint.md#sp2rint-f9) · [原文](https://arxiv.org/pdf/2505.18377v2#page=14)。
 
 **先看图：** 图注选3与4；这两个横轴取值都同时使绿线最高、蓝线最低吗？
 
@@ -182,7 +182,7 @@
 
 [![SP2RINT F10：输入端口间距与宽度扫描，每面板双纵轴。](../experimental/assets/dac-2026-sp2rint-F10.png)](../experimental/assets/dac-2026-sp2rint-F10.png)
 
-**F10，物理 p14，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f10) · [原文](https://arxiv.org/pdf/2505.18377v2#page=14)。
+**F10，物理 p14，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sp2rint.md#sp2rint-f10) · [原文](https://arxiv.org/pdf/2505.18377v2#page=14)。
 
 **先看图：** F10(b)选择0.2 µm，但绿色最大值在哪？两条线同时向下是否都意味着变好？
 
@@ -201,7 +201,7 @@
 
 [![SP2RINT F12：32/64/128/160 meta-atom规模的六层归一化L2误差与层位置。](../experimental/assets/dac-2026-sp2rint-F12.png)](../experimental/assets/dac-2026-sp2rint-F12.png)
 
-**F12，物理 p15，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f12) · [原文](https://arxiv.org/pdf/2505.18377v2#page=15)。
+**F12，物理 p15，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sp2rint.md#sp2rint-f12) · [原文](https://arxiv.org/pdf/2505.18377v2#page=15)。
 
 **先看图：** 四个面板共享什么？第一层的误差相近能否说明六层后各规模表现相同？
 
@@ -220,7 +220,7 @@
 
 [![SP2RINT F5：patch尺寸对应归一化L2误差、探测秒数和三种截断带宽示例。](../experimental/assets/dac-2026-sp2rint-F5.png)](../experimental/assets/dac-2026-sp2rint-F5.png)
 
-**F5，物理 p9，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f5) · [原文](https://arxiv.org/pdf/2505.18377v2#page=9)。
+**F5，物理 p9，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sp2rint.md#sp2rint-f5) · [原文](https://arxiv.org/pdf/2505.18377v2#page=9)。
 
 **先看图：** 右图PS=5/15/21的虚线带有何含义？能否从颜色推出右轴的秒数？
 
@@ -239,7 +239,7 @@
 
 [![SP2RINT F7：响应下采样率—性能损失折线，三种逆设计目标的准确率漂移横条。](../experimental/assets/dac-2026-sp2rint-F7.png)](../experimental/assets/dac-2026-sp2rint-F7.png)
 
-**F7，物理 p11，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f7) · [原文](https://arxiv.org/pdf/2505.18377v2#page=11)。
+**F7，物理 p11，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sp2rint.md#sp2rint-f7) · [原文](https://arxiv.org/pdf/2505.18377v2#page=11)。
 
 **先看图：** 左图是否单调上升？右图三个横条能否相加成完整误差分解？
 
@@ -258,7 +258,7 @@
 
 [![GRAINS F17：SSD-G4/G5下1×或2×SSD、三种查询规模和GM的相对加速对照。](../experimental/assets/isca-2026-grains-F17.png)](../experimental/assets/isca-2026-grains-F17.png)
 
-**F17，物理 p12，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f17) · [原文](https://arxiv.org/pdf/2606.26468v1#page=12)。
+**F17，物理 p12，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-grains.md#grains-f17) · [原文](https://arxiv.org/pdf/2606.26468v1#page=12)。
 
 **先看图：** 从1×SSD扩到2×SSD后QS的GRN相对倍率降低，可以断言两块SSD比一块更慢吗？
 
@@ -277,7 +277,7 @@
 
 [![Bodega F8：六面板比较 GEO/WAN 在10%、1%、0%写入下的归一化吞吐与读写延迟，含截断坐标和P99帽。](../experimental/assets/osdi2026-bodega-F8.png)](../experimental/assets/osdi2026-bodega-F8.png)
 
-**F8，物理 p9，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f8) · [原文](https://arxiv.org/pdf/2509.07158v1#page=9)。
+**F8，物理 p9，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-bodega.md#bodega-f8) · [原文](https://arxiv.org/pdf/2509.07158v1#page=9)。
 
 **先看图：** 为什么三列上方的柱不能跨面板按相同像素高度比较，零写入面板为什么没有写延迟？
 
@@ -296,7 +296,7 @@
 
 [![Asterinas F5：Nginx文件大小、Redis操作、SQLite测试编号，三组系统配置对照。](../experimental/assets/atc2025-asterinas-F5.png)](../experimental/assets/atc2025-asterinas-F5.png)
 
-**F5，物理 p10，arXiv:2506.03876v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#asterinas-f5) · [原文](https://arxiv.org/pdf/2506.03876v1#page=10)。
+**F5，物理 p10，arXiv:2506.03876v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-atc2025-asterinas.md#asterinas-f5) · [原文](https://arxiv.org/pdf/2506.03876v1#page=10)。
 
 **先看图：** 第三个面板柱越高是不是性能越好？
 
@@ -315,7 +315,7 @@
 
 [![SCALE-Sim v3 F9：ResNet18各层模拟带宽，1/2/4/8个DRAM通道对照。](../experimental/assets/arxiv-2025-scalesim-v3-F9.png)](../experimental/assets/arxiv-2025-scalesim-v3-F9.png)
 
-**F9，物理 p7，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#scale-sim-v3-f9) · [原文](https://arxiv.org/pdf/2504.15377v2#page=7)。
+**F9，物理 p7，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-scalesim-v3.md#scale-sim-v3-f9) · [原文](https://arxiv.org/pdf/2504.15377v2#page=7)。
 
 **先看图：** 晚期层增加到8通道是否也能得到前几层那么高的带宽？
 
@@ -334,7 +334,7 @@
 
 [![SCALE-Sim v3 F5：三种N:M和容量扫描，周期为对数轴，标注两处接近周期阈值的点。](../experimental/assets/arxiv-2025-scalesim-v3-F5.png)](../experimental/assets/arxiv-2025-scalesim-v3-F5.png)
 
-**F5，物理 p5，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#scale-sim-v3-f5) · [原文](https://arxiv.org/pdf/2504.15377v2#page=5)。
+**F5，物理 p5，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-scalesim-v3.md#scale-sim-v3-f5) · [原文](https://arxiv.org/pdf/2504.15377v2#page=5)。
 
 **先看图：** 降低N与增加SRAM分别改变什么？误差竖线可以直接当作95%置信区间吗？
 
@@ -353,7 +353,7 @@
 
 [![SCALE-Sim v3 F8：不同ViT模型、两类PE阵列设置以及4至32的块大小和N:M比例点图。](../experimental/assets/arxiv-2025-scalesim-v3-F8.png)](../experimental/assets/arxiv-2025-scalesim-v3-F8.png)
 
-**F8，物理 p6，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#scale-sim-v3-f8) · [原文](https://arxiv.org/pdf/2504.15377v2#page=6)。
+**F8，物理 p6，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-scalesim-v3.md#scale-sim-v3-f8) · [原文](https://arxiv.org/pdf/2504.15377v2#page=6)。
 
 **先看图：** 第二组点的改进是否只由更大PE阵列造成？横轴每个类别是否代表相同密度增量？
 
@@ -372,7 +372,7 @@
 
 [![SCALE-Sim v3 F12：IS、WS、OS三面板，带宽档位下不同bank数的有符号柱。](../experimental/assets/arxiv-2025-scalesim-v3-F12.png)](../experimental/assets/arxiv-2025-scalesim-v3-F12.png)
 
-**F12，物理 p8，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#scale-sim-v3-f12) · [原文](https://arxiv.org/pdf/2504.15377v2#page=8)。
+**F12，物理 p8，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-scalesim-v3.md#scale-sim-v3-f12) · [原文](https://arxiv.org/pdf/2504.15377v2#page=8)。
 
 **先看图：** 为什么有负柱？三个面板的柱高可以直接跨图比较吗？
 
@@ -391,7 +391,7 @@
 
 [![SCALE-Sim v3 F13：ViT下IS、WS、OS三面板，bank数与带宽扫描，有正、负和近零柱。](../experimental/assets/arxiv-2025-scalesim-v3-F13.png)](../experimental/assets/arxiv-2025-scalesim-v3-F13.png)
 
-**F13，物理 p8，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#scale-sim-v3-f13) · [原文](https://arxiv.org/pdf/2504.15377v2#page=8)。
+**F13，物理 p8，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-scalesim-v3.md#scale-sim-v3-f13) · [原文](https://arxiv.org/pdf/2504.15377v2#page=8)。
 
 **先看图：** ViT和ResNet18都增加bank，为什么不宜把两图目测柱高作为绝对性能比较？
 
@@ -410,7 +410,7 @@
 
 [![PhotoFourier F2：模拟JTC输出幅度随空间位置变化，左右卷积区域用红箭头标出。](../experimental/assets/arxiv-2022-photofourier-F2.png)](../experimental/assets/arxiv-2022-photofourier-F2.png)
 
-**F2，物理 p2，arXiv:2211.05276v1，样本外光子卷积加速器论文实验／分析轨。** [署名与 CC BY 4.0](../experimental/README.md#photofourier-f2) · [原文](https://arxiv.org/pdf/2211.05276v1#page=2)。
+**F2，物理 p2，arXiv:2211.05276v1，样本外光子卷积加速器论文实验／分析轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2022-photofourier.md#photofourier-f2) · [原文](https://arxiv.org/pdf/2211.05276v1#page=2)。
 
 **先看图：** 横轴是时间还是空间位置？中间高幅区域是不是第三个可用的卷积结果？
 
@@ -429,7 +429,7 @@
 
 [![Beyond Binary Priorities F6：K=1至10分面，四个调度器各P50/P90/P99分组柱。](../experimental/assets/arxiv-2026-beyond-binary-F6.png)](../experimental/assets/arxiv-2026-beyond-binary-F6.png)
 
-**F6，物理 p8，arXiv:2608.16336v1，样本外LLM服务调度模拟实验轨。** [署名与 CC BY 4.0](../experimental/README.md#beyond-binary-f6) · [原文](https://arxiv.org/pdf/2608.16336v1#page=8)。
+**F6，物理 p8，arXiv:2608.16336v1，样本外LLM服务调度模拟实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-beyond-binary.md#beyond-binary-f6) · [原文](https://arxiv.org/pdf/2608.16336v1#page=8)。
 
 **先看图：** 这十组柱高近似，能否推出增加档位没有价值？
 
@@ -448,7 +448,7 @@
 
 [![Beyond Binary Priorities F7：六个分面，K=1至10，Llumlet与Round-Robin的请求/prefill/decode P99与mean。](../experimental/assets/arxiv-2026-beyond-binary-F7.png)](../experimental/assets/arxiv-2026-beyond-binary-F7.png)
 
-**F7，物理 p8，arXiv:2608.16336v1，样本外LLM服务调度模拟实验轨。** [署名与 CC BY 4.0](../experimental/README.md#beyond-binary-f7) · [原文](https://arxiv.org/pdf/2608.16336v1#page=8)。
+**F7，物理 p8，arXiv:2608.16336v1，样本外LLM服务调度模拟实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-beyond-binary.md#beyond-binary-f7) · [原文](https://arxiv.org/pdf/2608.16336v1#page=8)。
 
 **先看图：** 能把prefill P99与decode P99相加，得到请求P99吗？
 
@@ -467,7 +467,7 @@
 
 [![Beyond Binary Priorities F8：高斯采样优先级，K=1/3/5三行，TTFT/TBT CDF和分档E2E小提琴。](../experimental/assets/arxiv-2026-beyond-binary-F8.png)](../experimental/assets/arxiv-2026-beyond-binary-F8.png)
 
-**F8，物理 p11，arXiv:2608.16336v1，样本外LLM服务调度模拟实验轨。** [署名与 CC BY 4.0](../experimental/README.md#beyond-binary-f8) · [原文](https://arxiv.org/pdf/2608.16336v1#page=11)。
+**F8，物理 p11，arXiv:2608.16336v1，样本外LLM服务调度模拟实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-beyond-binary.md#beyond-binary-f8) · [原文](https://arxiv.org/pdf/2608.16336v1#page=11)。
 
 **先看图：** 高优先级更快，是分布中它有更多请求还是更少？小提琴宽度能告诉样本数吗？
 
@@ -486,7 +486,7 @@
 
 [![Beyond Binary Priorities F9：企业型优先级分布的K=1/3/5三行和TTFT/TBT/E2E分布三列。](../experimental/assets/arxiv-2026-beyond-binary-F9.png)](../experimental/assets/arxiv-2026-beyond-binary-F9.png)
 
-**F9，物理 p11，arXiv:2608.16336v1，样本外LLM服务调度模拟实验轨。** [署名与 CC BY 4.0](../experimental/README.md#beyond-binary-f9) · [原文](https://arxiv.org/pdf/2608.16336v1#page=11)。
+**F9，物理 p11，arXiv:2608.16336v1，样本外LLM服务调度模拟实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-beyond-binary.md#beyond-binary-f9) · [原文](https://arxiv.org/pdf/2608.16336v1#page=11)。
 
 **先看图：** Enterprise标签能否证明这些是生产请求的观测记录？
 

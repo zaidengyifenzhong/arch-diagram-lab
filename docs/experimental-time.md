@@ -10,7 +10,7 @@
 
 ![LoopPoint F3：上方全运行 IPC 时间序列，下方代表区域放大；横轴均为 cycles，边界为 PC/count](../experimental/assets/taco-2026-looppoint-F3.png)
 
-**LoopPoint，25 页 ACM TACO 2026 扩展作者稿，F3，物理 p8，§3.3–3.5。** [来源与署名](../experimental/README.md#looppoint-f3)。**问题／数据 → 选图：** 要同时看一次应用运行的阶段变化和抽样边界，给出全程曲线与局部放大，并用连接线标清放大范围。
+**LoopPoint，25 页 ACM TACO 2026 扩展作者稿，F3，物理 p8，§3.3–3.5。** [来源与署名](../experimental/credits-taco-2026-looppoint.md#looppoint-f3)。**问题／数据 → 选图：** 要同时看一次应用运行的阶段变化和抽样边界，给出全程曲线与局部放大，并用连接线标清放大范围。
 
 **先问：** 下图 5M 与上图 500M 是否同一时间跨度？局部波形相似能否证明最终误差小？
 
@@ -33,7 +33,7 @@
 
 [![OpenCXD F3：两种 NAND 在 iodepth=1 的时延序列与模拟参考](../experimental/assets/mascots-2025-opencxd-F3.png)](../experimental/assets/mascots-2025-opencxd-F3.png)
 
-**F3，物理 p3，arXiv:2508.11477v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#opencxd-f3) · [原图](https://arxiv.org/pdf/2508.11477v1#page=3) · [实验设置、Table II，p4](https://arxiv.org/pdf/2508.11477v1#page=4)。
+**F3，物理 p3，arXiv:2508.11477v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-mascots-2025-opencxd.md#opencxd-f3) · [原图](https://arxiv.org/pdf/2508.11477v1#page=3) · [实验设置、Table II，p4](https://arxiv.org/pdf/2508.11477v1#page=4)。
 
 **先看图：** (a) 两条接近水平的虚线代表什么？为何 (b) 中没有虚线？纵轴中间的断开标记会影响我们如何比较读与写吗？
 
@@ -54,7 +54,7 @@
 
 [![OpenCXD F4：两种 NAND 在 iodepth=8 的时延局部序列](../experimental/assets/mascots-2025-opencxd-F4.png)](../experimental/assets/mascots-2025-opencxd-F4.png)
 
-**F4，物理 p4，arXiv:2508.11477v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#opencxd-f4) · [原图、图注、§III-B 与 Table II](https://arxiv.org/pdf/2508.11477v1#page=4)。
+**F4，物理 p4，arXiv:2508.11477v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-mascots-2025-opencxd.md#opencxd-f4) · [原图、图注、§III-B 与 Table II](https://arxiv.org/pdf/2508.11477v1#page=4)。
 
 **先看图：** F4 的 6000–7000 序号是否就是 F3 的同一段数据？与模拟虚线相比，实际延迟的波动幅度透露了什么？
 
@@ -75,7 +75,7 @@
 
 [![BlockLLM F17：多条不同颜色的请求到达时间曲线，横轴请求序号，纵轴到达时间。](../experimental/assets/arxiv-2024-blockllm-F17.png)](../experimental/assets/arxiv-2024-blockllm-F17.png)
 
-**BlockLLM F17，arXiv:2404.18322v2（2024-09-23），物理 p11，样本外预印本。** [署名与 CC BY 4.0](../experimental/README.md#blockllm-f17) · [原图与图注](https://arxiv.org/pdf/2404.18322v2#page=11) · [§7.1 实验设置](https://arxiv.org/pdf/2404.18322v2#page=10)。
+**BlockLLM F17，arXiv:2404.18322v2（2024-09-23），物理 p11，样本外预印本。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2024-blockllm.md#blockllm-f17) · [原图与图注](https://arxiv.org/pdf/2404.18322v2#page=11) · [§7.1 实验设置](https://arxiv.org/pdf/2404.18322v2#page=10)。
 
 横轴 No. of Request 是请求序号，纵轴 Arrival Time 到 1200；图注称 20 分钟 workload，因此纵轴应为秒（图内没有写出单位）。不同颜色的采样点随序号向右上方累积，代表不同请求流的到达时刻；图例未标每种颜色对应哪一个应用，不能凭颜色指认某个模型。§7.1 的合成负载先用均匀分布确定各应用平均速率，再按其权重分配请求，应用内部用 Poisson 过程生成到达时刻；全 trace 20 分钟、400 请求。生产 Twitter trace 另用于波动到达率下的精度研究，不能与这里的 20 分钟合成 workload 混为一谈。
 
@@ -88,7 +88,7 @@
 
 [![Evolving Workloads F4：Random、JSQ、BR-0、BR-H predicted ExactMatch 四面板，各八条 KV workload 随 decode step 变化的轨迹。](../experimental/assets/arxiv-2026-evolving-workloads-F4.png)](../experimental/assets/arxiv-2026-evolving-workloads-F4.png)
 
-**F4，物理 p21，arXiv:2601.17855v3，样本外。** [署名与 CC BY 4.0](../experimental/README.md#evolving-workloads-f4) · [原文](https://arxiv.org/pdf/2601.17855v3#page=21) · §6。
+**F4，物理 p21，arXiv:2601.17855v3，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-evolving-workloads.md#evolving-workloads-f4) · [原文](https://arxiv.org/pdf/2601.17855v3#page=21) · §6。
 
 **数据 → 画法：** 要同时检查多个参与同步的 worker 是否均衡，按策略分面，画每个 worker 的迭代序列，保留颜色与原始坐标。
 
@@ -109,7 +109,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![PCM F7：三发送端 goodput 和 pacer rate 随时间变化、公平性时间线及 ACK 合并 ECDF。](../experimental/assets/arxiv-2026-pcm-F7.png)](../experimental/assets/arxiv-2026-pcm-F7.png)
 
-**F7，物理 p10，arXiv:2610.13130v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#pcm-f7) · [原文](https://arxiv.org/pdf/2610.13130v1#page=10) · §7.3。
+**F7，物理 p10，arXiv:2610.13130v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-pcm.md#pcm-f7) · [原文](https://arxiv.org/pdf/2610.13130v1#page=10) · §7.3。
 
 **先看图：** (a) goodput 与 (b) pacer rate 同用 Gbit/s，是同一个量吗？(d) 的 CDF 是否为请求完成时间？
 
@@ -128,7 +128,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![Laser ONN F32：选定 LA-VCSEL 的 SPSA、CMA-ES、PEPG 收敛 MSE 随时间和 epoch 变化。](../experimental/assets/arxiv-2025-laser-onn-training-F32.png)](../experimental/assets/arxiv-2025-laser-onn-training-F32.png)
 
-**F32，物理 p46，arXiv:2503.16943v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#laser-onn-f32) · [原文](https://arxiv.org/pdf/2503.16943v1#page=46) · §7。
+**F32，物理 p46，arXiv:2503.16943v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-laser-onn-training.md#laser-onn-f32) · [原文](https://arxiv.org/pdf/2503.16943v1#page=46) · §7。
 
 **先看图：** 前100个 epoch 的误差更低，是否必然代表训练更快？
 
@@ -148,7 +148,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![HBF-EventLab F11：FCFS 与 Read-priority 在三种窗口等待下的仿真时间线，含写收集、读窗口、等待与 Bank E/P/S。](../experimental/assets/arxiv-2026-hbf-eventlab-F11.png)](../experimental/assets/arxiv-2026-hbf-eventlab-F11.png)
 
-**F11，物理 p12，arXiv:2611.19861v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hbf-eventlab-f11) · [原文](https://arxiv.org/pdf/2611.19861v1#page=12)。
+**F11，物理 p12，arXiv:2611.19861v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hbf-eventlab.md#hbf-eventlab-f11) · [原文](https://arxiv.org/pdf/2611.19861v1#page=12)。
 
 **先看图：** 六个子图的读延迟箭头与写程序结束数字有相同计时起点和终点吗？增加 50 ns 窗口会使读延迟变长吗？
 
@@ -168,7 +168,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![HBF-EventLab F10：FCFS 与 Fill-open 的 Host handoff、DLU A/B 组装及共享 Bank 操作对照。](../experimental/assets/arxiv-2026-hbf-eventlab-F10.png)](../experimental/assets/arxiv-2026-hbf-eventlab-F10.png)
 
-**F10，物理 p11，arXiv:2611.19861v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hbf-eventlab-f10) · [原文](https://arxiv.org/pdf/2611.19861v1#page=11)。
+**F10，物理 p11，arXiv:2611.19861v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hbf-eventlab.md#hbf-eventlab-f10) · [原文](https://arxiv.org/pdf/2611.19861v1#page=11)。
 
 **先看图：** 两条时间线中 A 的完成与整体最后一个完成事件是否同时前移？蓝色短条、蓝色斜纹与蓝色实心的含义相同吗？
 
@@ -188,7 +188,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![IterSim F3：64 H200 的 overlap off/on 和一 GPU 模拟 on 的 Comp/Comm Nsight 轨迹。](../experimental/assets/arxiv-2026-itersim-F3.png)](../experimental/assets/arxiv-2026-itersim-F3.png)
 
-**F3，物理 p5，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#itersim-f3) · [原文](https://arxiv.org/pdf/2612.21875v1#page=5)。
+**F3，物理 p5，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-itersim.md#itersim-f3) · [原文](https://arxiv.org/pdf/2612.21875v1#page=5)。
 
 **先看图：** 中、下两组重叠期间 GEMM 被拉长，哪组是真实集群？777 µs 与 12 ms 指的是同一个量吗？
 
@@ -208,7 +208,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![UNIFERENCE F2：Voltage 与 Kilovolts 的 trace，all-gather 与 xq 计算由串行改为重叠。](../experimental/assets/arxiv-2026-uniference-F2.png)](../experimental/assets/arxiv-2026-uniference-F2.png)
 
-**F2，物理 p5，arXiv:2603.26469v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#uniference-f2) · [原文](https://arxiv.org/pdf/2603.26469v1#page=5)。
+**F2，物理 p5，arXiv:2603.26469v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-uniference.md#uniference-f2) · [原文](https://arxiv.org/pdf/2603.26469v1#page=5)。
 
 **先看图：** 上下两张 trace 的 all-gather 与 xq 何处重叠？能否依据两张截图的条长得出 16.1% 加速？
 
@@ -230,7 +230,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![KIS-S F3：100 episodes 原始及10点滚动奖励、按负载分组的奖励点与水平参照、7次 update 的策略和价值损失。](../experimental/assets/arxiv-2025-kis-s-F3.png)](../experimental/assets/arxiv-2025-kis-s-F3.png)
 
-**F3，物理 p6，arXiv:2507.07932v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#kis-s-f3) · [原文](https://arxiv.org/pdf/2507.07932v1#page=6)。
+**F3，物理 p6，arXiv:2507.07932v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-kis-s.md#kis-s-f3) · [原文](https://arxiv.org/pdf/2507.07932v1#page=6)。
 
 **先看图：** 哪条曲线的最高值是2.10？为什么条件分组之后的点看起来平稳？最下方的 Update 能否与 Episode 直接对齐？
 
@@ -250,7 +250,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![KIS-S F2：Ramp/Periodic/Random/Spike 四组用户数与 P95 响应时间双轴曲线。](../experimental/assets/arxiv-2025-kis-s-F2.png)](../experimental/assets/arxiv-2025-kis-s-F2.png)
 
-**F2，物理 p5，arXiv:2507.07932v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#kis-s-f2) · [原文](https://arxiv.org/pdf/2507.07932v1#page=5)。
+**F2，物理 p5，arXiv:2507.07932v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-kis-s.md#kis-s-f2) · [原文](https://arxiv.org/pdf/2507.07932v1#page=5)。
 
 **先看图：** 四个面板的红色线含义是否都相同？两条线交叉代表同一数值吗？横轴0到60的周期负载是否代表60秒？
 
@@ -272,7 +272,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![Chiplet-Gym F7：PPO三种episode length的总奖励与每步成本模型值，含400–500K局部放大。](../experimental/assets/arxiv-2024-chiplet-gym-F7.png)](../experimental/assets/arxiv-2024-chiplet-gym-F7.png)
 
-**F7，物理 p10，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#chiplet-gym-f7) · [原文](https://arxiv.org/pdf/2406.00858v1#page=10)。
+**F7，物理 p10，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2024-chiplet-gym.md#chiplet-gym-f7) · [原文](https://arxiv.org/pdf/2406.00858v1#page=10)。
 
 **先看图：** ep_len=10的黄色曲线在(a)更高，为什么(b)反而较低？
 
@@ -292,7 +292,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![Chiplet-Gym F8：PPO entropy coefficient 0和0.1的每回合奖励、SA初始温度100和200的目标值。](../experimental/assets/arxiv-2024-chiplet-gym-F8.png)](../experimental/assets/arxiv-2024-chiplet-gym-F8.png)
 
-**F8，物理 p10，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#chiplet-gym-f8) · [原文](https://arxiv.org/pdf/2406.00858v1#page=10)。
+**F8，物理 p10，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2024-chiplet-gym.md#chiplet-gym-f8) · [原文](https://arxiv.org/pdf/2406.00858v1#page=10)。
 
 **先看图：** 右图更平稳，能否据此判断 SA 比 PPO 收敛更快或更优？
 
@@ -312,7 +312,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![Chiplet-Gym F9：64芯粒数上限下十次SA与PPO搜索曲线及各自末段放大图。](../experimental/assets/arxiv-2024-chiplet-gym-F9.png)](../experimental/assets/arxiv-2024-chiplet-gym-F9.png)
 
-**F9，物理 p11，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#chiplet-gym-f9) · [原文](https://arxiv.org/pdf/2406.00858v1#page=11)。
+**F9，物理 p11，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2024-chiplet-gym.md#chiplet-gym-f9) · [原文](https://arxiv.org/pdf/2406.00858v1#page=11)。
 
 **先看图：** 两面曲线末段看起来都贴在顶端，是否说明所有种子最终找到同一个设计？
 
@@ -332,7 +332,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![Chiplet-Gym F10：128芯粒数上限下十次SA与PPO独立搜索及末段局部图。](../experimental/assets/arxiv-2024-chiplet-gym-F10.png)](../experimental/assets/arxiv-2024-chiplet-gym-F10.png)
 
-**F10，物理 p11，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#chiplet-gym-f10) · [原文](https://arxiv.org/pdf/2406.00858v1#page=11)。
+**F10，物理 p11，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2024-chiplet-gym.md#chiplet-gym-f10) · [原文](https://arxiv.org/pdf/2406.00858v1#page=11)。
 
 **先看图：** F10比F9的末段分数更高，是否足以断定128芯粒的系统更实用？
 
@@ -351,7 +351,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![Bodega F10：一次写干扰的读延迟时序，三种协议及写到达参考线。](../experimental/assets/osdi2026-bodega-F10.png)](../experimental/assets/osdi2026-bodega-F10.png)
 
-**F10，物理 p10，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f10) · [原文](https://arxiv.org/pdf/2509.07158v1#page=10)。
+**F10，物理 p10，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-bodega.md#bodega-f10) · [原文](https://arxiv.org/pdf/2509.07158v1#page=10)。
 
 **先看图：** 红虚线表示写到达，蓝色读延迟点出现在右侧；是否能据此断言蓝色请求是在写到达之后才发出的？
 
@@ -370,7 +370,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![Modern GPU F4：同一sub-core四个warp的三种控制位实验，横轴cycle。](../experimental/assets/micro-2025-modern-gpu-F4.png)](../experimental/assets/micro-2025-modern-gpu-F4.png)
 
-**F4，物理 p6，arXiv:2503.20481v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#modern-gpu-f4) · [原文](https://arxiv.org/pdf/2503.20481v1#page=6)。
+**F4，物理 p6，arXiv:2503.20481v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-modern-gpu.md#modern-gpu-f4) · [原文](https://arxiv.org/pdf/2503.20481v1#page=6)。
 
 **先看图：** 图a的W3为何中途切到W2又回W3？图b末尾的空白格是否代表整个GPU停机？
 
@@ -389,7 +389,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![Bodega F13：读取与写入，以请求完成秒数为横轴，标明节点失效、心跳超时、常规变更。](../experimental/assets/osdi2026-bodega-F13.png)](../experimental/assets/osdi2026-bodega-F13.png)
 
-**F13，物理 p11，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f13) · [原文](https://arxiv.org/pdf/2509.07158v1#page=11)。
+**F13，物理 p11，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-bodega.md#bodega-f13) · [原文](https://arxiv.org/pdf/2509.07158v1#page=11)。
 
 **先看图：** 约2–4.8秒看不到完成点，是否表示所有请求的延迟降到0？
 
@@ -408,7 +408,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![DCC F15：Online/Offline DCC随Batch ID的Speedup轨迹，左侧冷启动区域及局部放大框。](../experimental/assets/isca-2026-dcc-F15.png)](../experimental/assets/isca-2026-dcc-F15.png)
 
-**F15，物理 p14，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dcc-f15) · [原文](https://arxiv.org/pdf/2511.15503v5#page=14)。
+**F15，物理 p14，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dcc.md#dcc-f15) · [原文](https://arxiv.org/pdf/2511.15503v5#page=14)。
 
 **先看图：** 左侧深跌曲线表示系统对所有请求都长期变慢吗？图中Batch ID和正文的queries能直接互换吗？
 
@@ -427,7 +427,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![CHIME F17：GPU与CHIME PIM两行，S0/S1子批的Proj/FF、QKV Gen、ATTENTION和传输时间，横轴μs。](../experimental/assets/isca-2026-chime-F17.png)](../experimental/assets/isca-2026-chime-F17.png)
 
-**F17，物理 p13，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chime-f17) · [原文](https://arxiv.org/pdf/2504.17584v2#page=13)。
+**F17，物理 p13，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-chime.md#chime-f17) · [原文](https://arxiv.org/pdf/2504.17584v2#page=13)。
 
 **先看图：** 这张图是预期流水示意，还是来自评价的代表批次？能从它读到单个问题的端到端延迟吗？
 
@@ -446,7 +446,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![左侧四个负载扫描面板；右侧按同一秒时间轴对齐请求数、P99 延迟、最佳努力任务吞吐](../experimental/assets/asplos-2025-tally-F6.png)](../experimental/assets/asplos-2025-tally-F6.png)
 
-**F6，物理 p11，arXiv:2410.07381v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#tally-f6) · [原文](https://arxiv.org/pdf/2410.07381v3#page=11)。
+**F6，物理 p11，arXiv:2410.07381v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2025-tally.md#tally-f6) · [原文](https://arxiv.org/pdf/2410.07381v3#page=11)。
 
 **先看图：** 左图 10% idle 对应 10% load 吗？右图三个纵轴可以用同一单位读吗？
 
@@ -467,7 +467,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![bfs 的采样 flit 延迟、密度直方和三个负载的 IPC 柱](../experimental/assets/isca-2026-dicephy-F22.png)](../experimental/assets/isca-2026-dicephy-F22.png)
 
-**F22，物理 p13，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f22) · [原文](https://arxiv.org/pdf/2607.24221v2#page=13)。
+**F22，物理 p13，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dicephy.md#dicephy-f22) · [原文](https://arxiv.org/pdf/2607.24221v2#page=13)。
 
 **先看图：** 将模拟平均延迟调得接近是否就对齐长尾？bc 缺失 HG+ 柱意味着零 IPC 吗？
 
@@ -486,7 +486,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![BP-SF F14，三种物理错误率下六种解码配置平均时间，含CPU与GPU估计。](../experimental/assets/hpca-2026-bpsf-F14.png)](../experimental/assets/hpca-2026-bpsf-F14.png)
 
-**F14，物理 p10，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f14) · [原文](https://arxiv.org/pdf/2507.00254v3#page=10)。
+**F14，物理 p10，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-bpsf.md#bpsf-f14) · [原文](https://arxiv.org/pdf/2507.00254v3#page=10)。
 
 **先看图：** 六条曲线都表示同等完备的实际部署吗？黑色虚线表示什么？
 
@@ -505,7 +505,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![BP-SF F15，五种CPU配置水平小提琴、灰色抖动事件点、均值与最大值。](../experimental/assets/hpca-2026-bpsf-F15.png)](../experimental/assets/hpca-2026-bpsf-F15.png)
 
-**F15，物理 p11，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f15) · [原文](https://arxiv.org/pdf/2507.00254v3#page=11)。
+**F15，物理 p11，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-bpsf.md#bpsf-f15) · [原文](https://arxiv.org/pdf/2507.00254v3#page=11)。
 
 **先看图：** P=8的均值降低，能否说明每次请求都比P=1快？竖线是否是误差条？
 
@@ -524,7 +524,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![BP-SF F16，GPU版本与GPU_Est版本的小提琴，均值及最大值。](../experimental/assets/hpca-2026-bpsf-F16.png)](../experimental/assets/hpca-2026-bpsf-F16.png)
 
-**F16，物理 p11，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f16) · [原文](https://arxiv.org/pdf/2507.00254v3#page=11)。
+**F16，物理 p11，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-bpsf.md#bpsf-f16) · [原文](https://arxiv.org/pdf/2507.00254v3#page=11)。
 
 **先看图：** 蓝色估计方案的均值较低，是否意味着尾部也更好？
 
@@ -543,7 +543,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![SP2RINT F8：(a)SVHN迁移学习与从头训练；(b)metaline结构在FMNIST上的训练曲线。](../experimental/assets/dac-2026-sp2rint-F8.png)](../experimental/assets/dac-2026-sp2rint-F8.png)
 
-**F8，物理 p11，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f8) · [原文](https://arxiv.org/pdf/2505.18377v2#page=11)。
+**F8，物理 p11，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sp2rint.md#sp2rint-f8) · [原文](https://arxiv.org/pdf/2505.18377v2#page=11)。
 
 **先看图：** 两面板都画epoch，能把右图当作左图迁移学习的第三条结果吗？
 
@@ -562,7 +562,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![SAGe F1：三个流水执行配置，准备与分析速率、潜在收益和准备瓶颈。](../experimental/assets/hpca-2026-sage-F1.png)](../experimental/assets/hpca-2026-sage-F1.png)
 
-**F1，物理 p2，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f1) · [原文](https://arxiv.org/pdf/2504.03732v4#page=2)。
+**F1，物理 p2，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-sage.md#sage-f1) · [原文](https://arxiv.org/pdf/2504.03732v4#page=2)。
 
 **先看图：** 三个配置中为什么分析从446提高到69200 KRead/s，却不能据此推断端到端快155倍？
 
@@ -581,7 +581,7 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 
 [![Asterinas F7：OSTD TCB与非TCB代码量增长，实线点与虚线预测延伸到2027。](../experimental/assets/atc2025-asterinas-F7.png)](../experimental/assets/atc2025-asterinas-F7.png)
 
-**F7，物理 p12，arXiv:2506.03876v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#asterinas-f7) · [原文](https://arxiv.org/pdf/2506.03876v1#page=12)。
+**F7，物理 p12，arXiv:2506.03876v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-atc2025-asterinas.md#asterinas-f7) · [原文](https://arxiv.org/pdf/2506.03876v1#page=12)。
 
 **先看图：** 2027年的绿线是否代表已经测得的代码量？
 

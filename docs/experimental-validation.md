@@ -10,7 +10,7 @@
 
 ![LoopPoint TACO 2026 F5：Gainestown 与 Inorder 两面板，active/passive 等待策略的运行时间绝对百分比误差](../experimental/assets/taco-2026-looppoint-F5.png)
 
-**LoopPoint，TACO 2026 扩展作者稿，F5，物理 p17。** [原页、作者与许可](../experimental/README.md#f5)。SPEC CPU2017 train、8 线程、unconstrained 模拟；参照是完整应用模拟，与代表区间外推结果比较，不是硅片实测。
+**LoopPoint，TACO 2026 扩展作者稿，F5，物理 p17。** [原页、作者与许可](../experimental/credits-taco-2026-looppoint.md#f5)。SPEC CPU2017 train、8 线程、unconstrained 模拟；参照是完整应用模拟，与代表区间外推结果比较，不是硅片实测。
 
 **先问：** 同一个工作负载的两根柱分别比较什么？小误差能告诉我们预测偏高还是偏低吗？
 
@@ -28,7 +28,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 [![LoopPoint F9：按工作负载对照理论和实际的串行、并行模拟加速比](../experimental/assets/taco-2026-looppoint-F9.png)](../experimental/assets/taco-2026-looppoint-F9.png)
 
-**LoopPoint，25 页 TACO 2026 扩展作者稿，F9，物理 p18，§7.2（续 p19）。** [精确版本、署名与许可](../experimental/README.md#looppoint-f9)。SPEC CPU2017、train 输入、active wait。横轴列工作负载，末项 geomean 是汇总；纵轴为对数刻度的 Speedup。图例先分 Serial／Parallel，再在每类区分 Actual／Theoretical。
+**LoopPoint，25 页 TACO 2026 扩展作者稿，F9，物理 p18，§7.2（续 p19）。** [精确版本、署名与许可](../experimental/credits-taco-2026-looppoint.md#looppoint-f9)。SPEC CPU2017、train 输入、active wait。横轴列工作负载，末项 geomean 是汇总；纵轴为对数刻度的 Speedup。图例先分 Serial／Parallel，再在每类区分 Actual／Theoretical。
 
 **数据 → 选图：** 将“按工作量算出来”与“按运行耗时得到”的结果并列，别只写一个 speedup。Theoretical 按需详细模拟的指令数缩减计算，忽略自旋循环指令；Actual 按相对全应用模拟的耗时缩减计算。Serial 将代表区间逐一模拟，Parallel 假设有足够资源同时模拟各区间。两者都不是目标程序在实体硬件上的提速；并行柱不能保证任意机器都能达到，柱高差也不是重复运行误差。
 
@@ -44,7 +44,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 ![LoopPoint TACO 2026 F8：周期绝对百分比误差、Branch MPKI 绝对差、L2 MPKI 绝对差三个完整面板](../experimental/assets/taco-2026-looppoint-F8.png)
 
-**同一版本，F8，物理 p18。** [原页、作者与许可](../experimental/README.md#f8)。这里比较模拟预测指标；与上图一样保留 active/passive 的配对和工作负载标签。
+**同一版本，F8，物理 p18。** [原页、作者与许可](../experimental/credits-taco-2026-looppoint.md#f8)。这里比较模拟预测指标；与上图一样保留 active/passive 的配对和工作负载标签。
 
 **先问：** (a) 的 2 和 (b) 的 0.2 能否放在同一“误差百分比”排行榜？
 
@@ -62,7 +62,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 [![LoopPoint F11：NPB class A 八线程 full-system 的误差、串行与并行加速三个面板](../experimental/assets/taco-2026-looppoint-F11.png)](../experimental/assets/taco-2026-looppoint-F11.png)
 
-**LoopPoint，25 页 TACO 2026 扩展作者稿，F11，物理 p20，§7.3 跨 p19–20。** [精确原页与署名](../experimental/README.md#looppoint-f11)。同一组 NPB class A、8线程 full-system 实验；图例区分 arm/x86 模拟配置，不是两台实体机器的性能排名。
+**LoopPoint，25 页 TACO 2026 扩展作者稿，F11，物理 p20，§7.3 跨 p19–20。** [精确原页与署名](../experimental/credits-taco-2026-looppoint.md#looppoint-f11)。同一组 NPB class A、8线程 full-system 实验；图例区分 arm/x86 模拟配置，不是两台实体机器的性能排名。
 
 **先问：** (a) 柱越低与 (c) 柱越高是在改善同一指标吗？并行加速的 100 倍可以写成“实测墙钟缩短100倍”吗？
 
@@ -84,7 +84,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 [![LoopPoint F12：sim gainestown 与 ROIperf Broadwell、Skylake 的逐负载绝对预测误差](../experimental/assets/taco-2026-looppoint-F12.png)](../experimental/assets/taco-2026-looppoint-F12.png)
 
-**LoopPoint，25 页 TACO 2026 扩展作者稿，F12，物理 p20，§7.4.1。** [原页与署名](../experimental/README.md#looppoint-f12)。单线程 SPEC CPU2017 train；图例是 `sim:gainestown`、`roiperf:broadwell`、`roiperf:skylake`，纵轴标 `Abs. CPI Error%`。
+**LoopPoint，25 页 TACO 2026 扩展作者稿，F12，物理 p20，§7.4.1。** [原页与署名](../experimental/credits-taco-2026-looppoint.md#looppoint-f12)。单线程 SPEC CPU2017 train；图例是 `sim:gainestown`、`roiperf:broadwell`、`roiperf:skylake`，纵轴标 `Abs. CPI Error%`。
 
 **先问：** 某负载的模拟柱比 Broadwell 柱高，能否说“模拟器比真实 Broadwell 慢”，或“模拟器预测 Broadwell 不准”？
 
@@ -106,7 +106,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 [![Assassyn F15：CPU 的逐工作负载 IPC 与加速器相对 HLS 的加速比](../experimental/assets/isca-2025-assassyn-F15.png)](../experimental/assets/isca-2025-assassyn-F15.png)
 
-**Assassyn，16 页 ISCA 2025 作者稿，F15，物理 p10，Q3；对齐分析见 p11 Q5。** [精确来源、署名与许可](../experimental/README.md#assassyn-f15)。左面板纵轴是目标 CPU 的 Instructions per Cycle，按六个工作负载配对 sodor、gem5、ours，末组 g-mean 是汇总，不是第七个运行样本。正文配置 gem5 为最小化的顺序单发射、单周期访存 CPU；Sodor 与 ours 也非逐项完全相同的设计，作者指出分支预测差异。
+**Assassyn，16 页 ISCA 2025 作者稿，F15，物理 p10，Q3；对齐分析见 p11 Q5。** [精确来源、署名与许可](../experimental/credits-isca-2025-assassyn.md#assassyn-f15)。左面板纵轴是目标 CPU 的 Instructions per Cycle，按六个工作负载配对 sodor、gem5、ours，末组 g-mean 是汇总，不是第七个运行样本。正文配置 gem5 为最小化的顺序单发射、单周期访存 CPU；Sodor 与 ours 也非逐项完全相同的设计，作者指出分支预测差异。
 
 **数据 → 选图：** 比较模型与参考时保留逐工作负载柱，不能只给几何均值。gem5 在部分任务较高、部分较低，汇总接近不能证明行为对齐；具体原因来自正文的执行轨迹分析，柱图本身不能定位流水线错误。这里不是硅片实测。作者另报告生成 Rust 仿真器与对应 RTL 仿真的周期数一致，那项结论也不能由这组三系统柱直接推出。
 
@@ -120,7 +120,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 ![ReDON F4：GELU、ReLU、Tanh、Swish 四组目标与拟合曲线，完整保留模拟设置和图例](../experimental/assets/todaes-2026-redon-F4.png)
 
-**ReDON，18 页作者托管 ACM TODAES 稿，F4，物理 p6，§3.2 见 p6–7。** [精确版本、署名与 CC BY 4.0](../experimental/README.md#redon-f4)。沿用本库带出版字段占位符的作者稿，不混用 arXiv。
+**ReDON，18 页作者托管 ACM TODAES 稿，F4，物理 p6，§3.2 见 p6–7。** [精确版本、署名与 CC BY 4.0](../experimental/credits-todaes-2026-redon.md#redon-f4)。沿用本库带出版字段占位符的作者稿，不混用 arXiv。
 
 **问题／数据 → 选图：** 同一个输入 x 对应目标函数、线性 DONN 与 ReDON 的输出时，把三条曲线叠在同一坐标中；四个目标分面，能看到单个平均误差掩盖的局部偏离。横轴 x 从 0 到 1，是中心输入的相位参数（光场为 exp(jπx)），不是时间或请求排名；纵轴是标量输出 y，不是概率，Swish 面板的上限也与其余不同。
 
@@ -136,7 +136,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 [![LoopPoint F6：完整 NPB 预测误差比较](../experimental/assets/taco-2026-looppoint-F6.png)](../experimental/assets/taco-2026-looppoint-F6.png)
 
-**F6，物理 p17／印刷 37:17，25 页 TACO 扩展作者稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#looppoint-f6) · [§7.1 误差参照，p16](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=16) · [图及 Varying the number of threads，p17](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=17)。
+**F6，物理 p17／印刷 37:17，25 页 TACO 扩展作者稿，样本外。** [署名与 CC BY 4.0](../experimental/credits-taco-2026-looppoint.md#looppoint-f6) · [§7.1 误差参照，p16](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=16) · [图及 Varying the number of threads，p17](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=17)。
 
 横轴是九个 NPB 基准，最后的 **geomean** 是汇总，不是第十个负载。纵轴 **Abs. Runtime Error%** 是代表区间外推运行时间相对完整应用仿真参照的绝对百分比误差，不是模拟器加速、目标硬件减速或重复运行的标准差；绝对值也不保留高估／低估方向。
 
@@ -154,7 +154,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 [![LoopPoint F7：完整双层图例、逐负载模拟加速](../experimental/assets/taco-2026-looppoint-F7.png)](../experimental/assets/taco-2026-looppoint-F7.png)
 
-**F7，25 页 TACO 扩展作者稿，物理 p17，样本外。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#looppoint-f7) · [图注及线程条件](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=17) · [§7.2 定义](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18) · [NPB 结果讨论](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=19)。
+**F7，25 页 TACO 扩展作者稿，物理 p17，样本外。** [精确来源、署名与 CC BY 4.0](../experimental/credits-taco-2026-looppoint.md#looppoint-f7) · [图注及线程条件](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=17) · [§7.2 定义](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18) · [NPB 结果讨论](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=19)。
 
 横轴是 NPB 的九个负载，末项 geomean 为几何平均；纵轴 **Speedup** 为无量纲对数刻度。图例先分 **8 Core／16 Core**，每组再分 **Serial／Parallel**。图注限定 class C 输入与 passive wait；正文以应用 8／16 线程描述配置，并要求不同线程数分别 profiling。
 
@@ -170,7 +170,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 [![LoopPoint F10：完整方法与串并行图例、工作负载及对数加速轴](../experimental/assets/taco-2026-looppoint-F10.png)](../experimental/assets/taco-2026-looppoint-F10.png)
 
-**F10，25 页 TACO 扩展作者稿，物理 p18，样本外。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#looppoint-f10) · [图注与 §7.2 定义](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18) · [验证限制与方法适用性 p19](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=19)。
+**F10，25 页 TACO 扩展作者稿，物理 p18，样本外。** [精确来源、署名与 CC BY 4.0](../experimental/credits-taco-2026-looppoint.md#looppoint-f10) · [图注与 §7.2 定义](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=18) · [验证限制与方法适用性 p19](https://raw.githubusercontent.com/alenks/alenks.github.io/027cf9c84a73616667a9c349c733a39cd4e334da/pdf/looppoint_taco2026.pdf#page=19)。
 
 横轴为 SPEC CPU2017 的各 ref 输入与 geomean，图注限定 passive wait；纵轴 **Speedup** 为无量纲对数刻度。图例先分 LoopPoint／BarrierPoint，每种方法再分 Serial／Parallel。§7.2 定义 theoretical speedup 为需要详细模拟的指令数缩减，忽略 spinloop 指令；Serial 将代表区间接续模拟，Parallel 假定有足够资源同时模拟各区间。不是目标处理器的速度，也不是实际宿主耗时比。
 
@@ -190,7 +190,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 [先读参考热场生成 F2 与模型 F4](design-specialized.md#thermal-data-model)。
 
-**2D-ThermAl F5，arXiv:2512.01163v2（2026-05-02），物理 p8，样本外。** [署名与 CC BY 4.0](../experimental/README.md#thermal-f5) · [原图、图注与 §VI](https://arxiv.org/pdf/2512.01163v2#page=8)。
+**2D-ThermAl F5，arXiv:2512.01163v2（2026-05-02），物理 p8，样本外。** [署名与 CC BY 4.0](../experimental/credits-tcad-2025-thermal.md#thermal-f5) · [原图、图注与 §VI](https://arxiv.org/pdf/2512.01163v2#page=8)。
 
 每一行是一组样例，横向从 Input t=1 到 Intermediate Steps t=5/10/20/50，再到 t=100 的预测 Output、GT 与 Error Map。最后三列用浅蓝边框明确比较对象；误差色条标 20、10、0，但没有在图内注明单位，温度图本身也未给独立色条、空间尺度或物理时间单位。§III、§VI 说明参考场来自模拟而非真实芯片温度测量；作者明确实际测量验证仍有待完成。
 
@@ -205,7 +205,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 [![2D-ThermAl F6：八列样例的初始热场、预测、参考、空间误差四行。](../experimental/assets/tcad-2025-thermal-F6.png)](../experimental/assets/tcad-2025-thermal-F6.png)
 
-**2D-ThermAl F6，arXiv:2512.01163v2（2026-05-02），物理 p8，样本外。** [署名与 CC BY 4.0](../experimental/README.md#thermal-f6) · [原图、图注与 §VI](https://arxiv.org/pdf/2512.01163v2#page=8)。
+**2D-ThermAl F6，arXiv:2512.01163v2（2026-05-02），物理 p8，样本外。** [署名与 CC BY 4.0](../experimental/credits-tcad-2025-thermal.md#thermal-f6) · [原图、图注与 §VI](https://arxiv.org/pdf/2512.01163v2#page=8)。
 
 图内沿列放八组样例，四行标题分别是 Input t=1、Output t=100、GT t=100、Error Map。§VI-B 描述扩展测试集为 100 个电路实例产生的 500 张热场图，覆盖 25–95°C；正文报告平均 RMSE 1.5°C，这个统计量不是从八张样例误差图直接计算的。
 
@@ -220,7 +220,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 [![STRAW F2：48 个代表性字线的 RBER 三面板与 ECC 纠错上限。](../experimental/assets/arxiv-2025-straw-F2.png)](../experimental/assets/arxiv-2025-straw-F2.png)
 
-**F2，物理 p2，arXiv:2501.02517v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#straw-f2) · [原文](https://arxiv.org/pdf/2501.02517v1#page=2) · §II。
+**F2，物理 p2，arXiv:2501.02517v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-straw.md#straw-f2) · [原文](https://arxiv.org/pdf/2501.02517v1#page=2) · §II。
 
 [对读 F6/F7 的计数与条件回收机制](design-systems.md#straw-read-reclaim)。
 
@@ -241,7 +241,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 [![PCM F6：浮点/定点 CWND 时间线、DPA 算术调用率、调度延迟时间线及公平性/完成时间双轴。](../experimental/assets/arxiv-2026-pcm-F6.png)](../experimental/assets/arxiv-2026-pcm-F6.png)
 
-**F6，物理 p9，arXiv:2610.13130v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#pcm-f6) · [原文](https://arxiv.org/pdf/2610.13130v1#page=9) · §7.3。
+**F6，物理 p9，arXiv:2610.13130v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-pcm.md#pcm-f6) · [原文](https://arxiv.org/pdf/2610.13130v1#page=9) · §7.3。
 
 **先看图：** (a)(c) 是模拟时间，(b) 是硬件处理率；它们能不能当一组真机实验？
 
@@ -260,7 +260,7 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 [![PCM F11：注入 RTT 后四种执行方式的非零 CWND adjustment ECDF，横轴带正负值。](../experimental/assets/arxiv-2026-pcm-F11.png)](../experimental/assets/arxiv-2026-pcm-F11.png)
 
-**F11，物理 p16，arXiv:2610.13130v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#pcm-f11) · [原文](https://arxiv.org/pdf/2610.13130v1#page=16)。
+**F11，物理 p16，arXiv:2610.13130v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-pcm.md#pcm-f11) · [原文](https://arxiv.org/pdf/2610.13130v1#page=16)。
 
 **先看图：** 曲线接近是否就证明每个控制更新完全一样？CWND 不变的样本是否在曲线内？
 
@@ -280,7 +280,7 @@ Appendix A 在 UCCL 中每第25次 CC update 注入合成500 µs RTT，比较原
 
 [![Laser ONN F34：固定输出或输入参数数时，PEPG 与 SPSA 的准确率对数参数扫描及数字线性参考。](../experimental/assets/arxiv-2025-laser-onn-training-F34.png)](../experimental/assets/arxiv-2025-laser-onn-training-F34.png)
 
-**F34，物理 p48，arXiv:2503.16943v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#laser-onn-f34) · [原文](https://arxiv.org/pdf/2503.16943v1#page=48) · §7。
+**F34，物理 p48，arXiv:2503.16943v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-laser-onn-training.md#laser-onn-f34) · [原文](https://arxiv.org/pdf/2503.16943v1#page=48) · §7。
 
 **先看图：** 一条参考线在两个面板均为约90%，两边纵轴范围不同，哪个面板的波动更大？
 
@@ -300,7 +300,7 @@ Appendix A 在 UCCL 中每第25次 CC update 注入合成500 µs RTT，比较原
 
 [![Laser ONN F35：MNIST 0–9 的 one-vs-all 测试准确率，PEPG、SPSA、数字线性与 VCSEL off 基线重叠柱。](../experimental/assets/arxiv-2025-laser-onn-training-F35.png)](../experimental/assets/arxiv-2025-laser-onn-training-F35.png)
 
-**F35，物理 p49，arXiv:2503.16943v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#laser-onn-f35) · [原文](https://arxiv.org/pdf/2503.16943v1#page=49) · §7。
+**F35，物理 p49，arXiv:2503.16943v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-laser-onn-training.md#laser-onn-f35) · [原文](https://arxiv.org/pdf/2503.16943v1#page=49) · §7。
 
 **先看图：** 灰、绿、紫、橙的柱条边沿重叠；能否将每种颜色高度相加变为总准确率？
 
@@ -320,7 +320,7 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 
 [![STRAW F4：0K、1K、2K P/E cycles 下四类字线组随相邻字线读取占比变化的最大读次数。](../experimental/assets/arxiv-2025-straw-F4.png)](../experimental/assets/arxiv-2025-straw-F4.png)
 
-**F4，物理 p3，arXiv:2501.02517v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#straw-f4) · [原文](https://arxiv.org/pdf/2501.02517v1#page=3)。
+**F4，物理 p3，arXiv:2501.02517v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-straw.md#straw-f4) · [原文](https://arxiv.org/pdf/2501.02517v1#page=3)。
 
 **先看图：** 一个点的纵坐标代表该组平均读次数，还是组内最差字线的可靠读次数？
 
@@ -340,7 +340,7 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 
 [![Laser ONN F24：SPSA 输入与输出权重的 learning rate、probing ratio、MSE 色阶。](../experimental/assets/arxiv-2025-laser-onn-training-F24.png)](../experimental/assets/arxiv-2025-laser-onn-training-F24.png)
 
-**F24，物理 p40，arXiv:2503.16943v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#laser-onn-f24) · [原文](https://arxiv.org/pdf/2503.16943v1#page=40)。
+**F24，物理 p40，arXiv:2503.16943v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-laser-onn-training.md#laser-onn-f24) · [原文](https://arxiv.org/pdf/2503.16943v1#page=40)。
 
 **先看图：** 两个蓝色低 MSE 区是否能直接叠合，寻找四个超参数的联合最优点？深色面积代表置信区间吗？
 
@@ -360,7 +360,7 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 
 [![Laser ONN F27：PEPG σinit/αμ 二维 MSE 色图和 ασ 训练/测试 MSE 曲线。](../experimental/assets/arxiv-2025-laser-onn-training-F27.png)](../experimental/assets/arxiv-2025-laser-onn-training-F27.png)
 
-**F27，物理 p43，arXiv:2503.16943v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#laser-onn-f27) · [原文](https://arxiv.org/pdf/2503.16943v1#page=43)。
+**F27，物理 p43，arXiv:2503.16943v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-laser-onn-training.md#laser-onn-f27) · [原文](https://arxiv.org/pdf/2503.16943v1#page=43)。
 
 **先看图：** 左图深紫色和右图蓝色是否代表同一东西？能否从右图直接得出三个超参数的全局联合最优？
 
@@ -380,7 +380,7 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 
 [![IterSim F8：overlap 13 对配置的 worst-arm step error 与 speedup error，红叉标符号翻转。](../experimental/assets/arxiv-2026-itersim-F8.png)](../experimental/assets/arxiv-2026-itersim-F8.png)
 
-**F8，物理 p10，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#itersim-f8) · [原文](https://arxiv.org/pdf/2612.21875v1#page=10)。
+**F8，物理 p10，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-itersim.md#itersim-f8) · [原文](https://arxiv.org/pdf/2612.21875v1#page=10)。
 
 **先看图：** 一个模拟器可否在绝对时间有较大偏差的情况下仍预测正确加速方向？17.4 pp 的红叉为何画在约5 pp处？
 
@@ -400,7 +400,7 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 
 [![IterSim F9：分组峰值已分配 HBM，实测菱形折线、三种模拟器、141 GiB 容量线与不支持或超时的红叉。](../experimental/assets/arxiv-2026-itersim-F9.png)](../experimental/assets/arxiv-2026-itersim-F9.png)
 
-**F9，物理 p11，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#itersim-f9) · [原文](https://arxiv.org/pdf/2612.21875v1#page=11)。
+**F9，物理 p11，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-itersim.md#itersim-f9) · [原文](https://arxiv.org/pdf/2612.21875v1#page=11)。
 
 **先看图：** 哪一种标记是资源容量？红叉在零线附近能否说明模拟器只需零 GiB？右侧的红虚线又代表什么？
 
@@ -420,7 +420,7 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 
 [![IterSim F1：DP overlap 与 EP overlap 的实测步时收益以及三个模拟器的预测，红叉表示不支持。](../experimental/assets/arxiv-2026-itersim-F1.png)](../experimental/assets/arxiv-2026-itersim-F1.png)
 
-**F1，物理 p3，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#itersim-f1) · [原文](https://arxiv.org/pdf/2612.21875v1#page=3)。
+**F1，物理 p3，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-itersim.md#itersim-f1) · [原文](https://arxiv.org/pdf/2612.21875v1#page=3)。
 
 **先看图：** 哪两组保持 W=64？红叉是否表示零收益？
 
@@ -440,7 +440,7 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 
 [![IterSim F10：MegaKernels kernel latency、TorchTitan step time、8 A100 PCIe step time 的实测与一 GPU 预测分面。](../experimental/assets/arxiv-2026-itersim-F10.png)](../experimental/assets/arxiv-2026-itersim-F10.png)
 
-**F10，物理 p11，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#itersim-f10) · [原文](https://arxiv.org/pdf/2612.21875v1#page=11)。
+**F10，物理 p11，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-itersim.md#itersim-f10) · [原文](https://arxiv.org/pdf/2612.21875v1#page=11)。
 
 **先看图：** 三个纵轴的指标与单位相同吗？右上红色−21.5%是蓝柱的预测误差吗？
 
@@ -460,7 +460,7 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 
 [![Chiplet-Gym F11：两种芯粒数上界下，SA与RL十次运行各自的最高目标值。](../experimental/assets/arxiv-2024-chiplet-gym-F11.png)](../experimental/assets/arxiv-2024-chiplet-gym-F11.png)
 
-**F11，物理 p11，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#chiplet-gym-f11) · [原文](https://arxiv.org/pdf/2406.00858v1#page=11)。
+**F11，物理 p11，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2024-chiplet-gym.md#chiplet-gym-f11) · [原文](https://arxiv.org/pdf/2406.00858v1#page=11)。
 
 **先看图：** 横轴 Runs #1–#10 是连续迭代吗？橙线较平就等于每次都找到全局最优吗？
 
@@ -480,7 +480,7 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 
 [![Nugget F5：不同工作负载Arm/x86、K-means与Random(50)的有符号预测误差柱。](../experimental/assets/hpca-2026-nugget-F5.png)](../experimental/assets/hpca-2026-nugget-F5.png)
 
-**F5，物理 p9，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f5) · [原文](https://arxiv.org/pdf/2509.02873v2#page=9)。
+**F5，物理 p9，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-nugget.md#nugget-f5) · [原文](https://arxiv.org/pdf/2509.02873v2#page=9)。
 
 **先看图：** 下排is-0的2157能否被15%的轴上限替代？负值能否与正值直接平均来证明准确？
 
@@ -499,7 +499,7 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 
 [![Nugget F6：按工作负载分面的marker hook执行次数占IRBB执行次数比例柱状图。](../experimental/assets/hpca-2026-nugget-F6.png)](../experimental/assets/hpca-2026-nugget-F6.png)
 
-**F6，物理 p10，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f6) · [原文](https://arxiv.org/pdf/2509.02873v2#page=10)。
+**F6，物理 p10，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-nugget.md#nugget-f6) · [原文](https://arxiv.org/pdf/2509.02873v2#page=10)。
 
 **先看图：** is_C柱为19.1%，能否认为程序有19.1%的时间消耗在hook上？
 
@@ -518,7 +518,7 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 
 [![Nugget F7：五个NPB负载的模拟配置对及真实硬件平台对的绝对加速比预测误差点图。](../experimental/assets/hpca-2026-nugget-F7.png)](../experimental/assets/hpca-2026-nugget-F7.png)
 
-**F7，物理 p11，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f7) · [原文](https://arxiv.org/pdf/2509.02873v2#page=11)。
+**F7，物理 p11，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-nugget.md#nugget-f7) · [原文](https://arxiv.org/pdf/2509.02873v2#page=11)。
 
 **先看图：** 橙色点普遍较低时，是否可以认为蓝色误差一定不超过真实硬件误差？
 
@@ -537,7 +537,7 @@ F35 的各柱顶是独立方案的 one-vs-all 测试准确率，不是可加总�
 
 [![Nugget F8：Config 3与4五个NPB负载的完整运行speedup基准、K-means及Random预测分组柱。](../experimental/assets/hpca-2026-nugget-F8.png)](../experimental/assets/hpca-2026-nugget-F8.png)
 
-**F8，物理 p11，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f8) · [原文](https://arxiv.org/pdf/2509.02873v2#page=11) · [Table III配置表](https://arxiv.org/pdf/2509.02873v2#page=11)。
+**F8，物理 p11，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-nugget.md#nugget-f8) · [原文](https://arxiv.org/pdf/2509.02873v2#page=11) · [Table III配置表](https://arxiv.org/pdf/2509.02873v2#page=11)。
 
 **先看图：** F8图注说微架构固定。两边都叫Base OOO，能否写成严格的ISA单因素消融？回到表III找两项仍然变化的配置。
 
@@ -556,7 +556,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![Nugget F9：Arm与x86内部配置对分组，完整负载模拟运行speedup与两种采样预测。](../experimental/assets/hpca-2026-nugget-F9.png)](../experimental/assets/hpca-2026-nugget-F9.png)
 
-**F9，物理 p12，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f9) · [原文](https://arxiv.org/pdf/2509.02873v2#page=12) · [Table III配置表](https://arxiv.org/pdf/2509.02873v2#page=11)。
+**F9，物理 p12，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-nugget.md#nugget-f9) · [原文](https://arxiv.org/pdf/2509.02873v2#page=12) · [Table III配置表](https://arxiv.org/pdf/2509.02873v2#page=11)。
 
 **先看图：** 每个负载的Arm和x86柱，是否都是同一台机器的两种运行模式？
 
@@ -575,7 +575,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![Nugget F10：三组跨ISA及微架构的模拟配置对，按K-means和Random分组的speedup柱。](../experimental/assets/hpca-2026-nugget-F10.png)](../experimental/assets/hpca-2026-nugget-F10.png)
 
-**F10，物理 p12，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f10) · [原文](https://arxiv.org/pdf/2509.02873v2#page=12) · [Table III配置表](https://arxiv.org/pdf/2509.02873v2#page=11)。
+**F10，物理 p12，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-nugget.md#nugget-f10) · [原文](https://arxiv.org/pdf/2509.02873v2#page=12) · [Table III配置表](https://arxiv.org/pdf/2509.02873v2#page=11)。
 
 **先看图：** 轮廓空心的柱是缺失数据还是完整负载基准？K和R表示硬件平台吗？
 
@@ -594,7 +594,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![Nugget F11：六个程序片段中默认gem5、修改后的gem5与实机的内存指令计数对比。](../experimental/assets/hpca-2026-nugget-F11.png)](../experimental/assets/hpca-2026-nugget-F11.png)
 
-**F11，物理 p13，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f11) · [原文](https://arxiv.org/pdf/2509.02873v2#page=13) · [§V-B文字](https://arxiv.org/pdf/2509.02873v2#page=12)。
+**F11，物理 p13，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-nugget.md#nugget-f11) · [原文](https://arxiv.org/pdf/2509.02873v2#page=13) · [§V-B文字](https://arxiv.org/pdf/2509.02873v2#page=12)。
 
 **先看图：** ft_127的蓝柱是默认gem5还是修改后gem5？如果直接读正文的颜色描述，会得到同样结论吗？
 
@@ -615,7 +615,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![Modern GPU F5：RTX A6000的143个benchmark分别按绝对百分比误差升序排列。](../experimental/assets/micro-2025-modern-gpu-F5.png)](../experimental/assets/micro-2025-modern-gpu-F5.png)
 
-**F5，物理 p10，arXiv:2503.20481v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#modern-gpu-f5) · [原文](https://arxiv.org/pdf/2503.20481v1#page=10)。
+**F5，物理 p10，arXiv:2503.20481v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-modern-gpu.md#modern-gpu-f5) · [原文](https://arxiv.org/pdf/2503.20481v1#page=10)。
 
 **先看图：** 排序后的某个横坐标，两条曲线是否必然对应同一个程序和输入？
 
@@ -634,7 +634,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![ucTrace F7：同一CG任务有无NUMA绑定的两个节点、三种transport通信图。](../experimental/assets/ipdps2026-uctrace-F7.png)](../experimental/assets/ipdps2026-uctrace-F7.png)
 
-**F7，物理 p9，arXiv:2602.19084v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#uctrace-f7) · [原文](https://arxiv.org/pdf/2602.19084v1#page=9)。
+**F7，物理 p9，arXiv:2602.19084v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2026-uctrace.md#uctrace-f7) · [原文](https://arxiv.org/pdf/2602.19084v1#page=9)。
 
 **先看图：** 左右节点布局相同，是否意味着CPU/GPU之间的实际数据路径也相同？
 
@@ -653,7 +653,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![OmniSim F8：目标时钟周期、Co-sim与OmniSim模拟秒数、前端编译与核心执行堆叠秒数三面板。](../experimental/assets/micro-2025-omnisim-F8.png)](../experimental/assets/micro-2025-omnisim-F8.png)
 
-**F8，物理 p11，arXiv:2508.19299v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#omnisim-f8) · [原文](https://arxiv.org/pdf/2508.19299v1#page=11)。
+**F8，物理 p11，arXiv:2508.19299v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-omnisim.md#omnisim-f8) · [原文](https://arxiv.org/pdf/2508.19299v1#page=11)。
 
 **先看图：** 同一设计的上、中、下三幅是同一量纲吗？deadlock上方没有柱，是否表示预测零周期？
 
@@ -672,7 +672,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![四种宿主机、各目标 RTL 设计的三组归一化柱；超轴 ESSENT 柱标真实数值](../experimental/assets/asplos-2026-rteaal-F20.png)](../experimental/assets/asplos-2026-rteaal-F20.png)
 
-**F20，物理 p14，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#rteaal-f20) · [原文](https://arxiv.org/pdf/2601.18140v1#page=14)。
+**F20，物理 p14，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-rteaal.md#rteaal-f20) · [原文](https://arxiv.org/pdf/2601.18140v1#page=14)。
 
 **先看图：** 每个横轴组的基线是什么？这张图表示固定一个 RTeAAL kernel 吗？
 
@@ -691,7 +691,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![六种高优先级推理模型各有 P99 延迟与系统吞吐两个面板，横轴六种并发训练任务](../experimental/assets/asplos-2025-tally-F5.png)](../experimental/assets/asplos-2025-tally-F5.png)
 
-**F5，物理 p10，arXiv:2410.07381v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#tally-f5) · [原文](https://arxiv.org/pdf/2410.07381v3#page=10)。
+**F5，物理 p10，arXiv:2410.07381v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2025-tally.md#tally-f5) · [原文](https://arxiv.org/pdf/2410.07381v3#page=10)。
 
 **先看图：** 紫柱 P99 延迟低，是否等于系统吞吐最高？面板里相同的柱高代表相同延迟吗？
 
@@ -710,7 +710,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![九个目标估计成本对实测运行时间的散点分面](../experimental/assets/asplos-2025-chassis-F10.png)](../experimental/assets/asplos-2025-chassis-F10.png)
 
-**F10，物理 p11，arXiv:2410.14025v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chassis-f10) · [原文](https://arxiv.org/pdf/2410.14025v3#page=11)。
+**F10，物理 p11，arXiv:2410.14025v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2025-chassis.md#chassis-f10) · [原文](https://arxiv.org/pdf/2410.14025v3#page=11)。
 
 **先看图：** 点云总体向右上就等于成本模型准确预测了毫秒吗？
 
@@ -729,7 +729,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![真实 AMD EPYC、DICE 与 HG 源核至目标核最大通信延迟曲线](../experimental/assets/isca-2026-dicephy-F12.png)](../experimental/assets/isca-2026-dicephy-F12.png)
 
-**F12，物理 p10，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f12) · [原文](https://arxiv.org/pdf/2607.24221v2#page=10)。
+**F12，物理 p10，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dicephy.md#dicephy-f12) · [原文](https://arxiv.org/pdf/2607.24221v2#page=10)。
 
 **先看图：** 横轴是经过的时间，还是目标核编号？六条线等于覆盖所有48个源核吗？
 
@@ -748,7 +748,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![AIG和映射后网表各自逻辑层级上的平均绝对误差曲线](../experimental/assets/dac-2026-trace-F4.png)](../experimental/assets/dac-2026-trace-F4.png)
 
-**F4，物理 p6，arXiv:2509.21886v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#trace-f4) · [原文](https://arxiv.org/pdf/2509.21886v3#page=6)。
+**F4，物理 p6，arXiv:2509.21886v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-trace.md#trace-f4) · [原文](https://arxiv.org/pdf/2509.21886v3#page=6)。
 
 **先看图：** 横轴是训练轮数、芯片周期还是电路逻辑层级？越深是否每个基准都一定可靠？
 
@@ -767,7 +767,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![两个题库的分题小提琴与单点、比例标注及虚线对照](../experimental/assets/dac-2025-mage-F2.png)](../experimental/assets/dac-2025-mage-F2.png)
 
-**F2，物理 p4，arXiv:2412.07822v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#mage-f2) · [原文](https://arxiv.org/pdf/2412.07822v1#page=4)。
+**F2，物理 p4，arXiv:2412.07822v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-dac-2025-mage.md#mage-f2) · [原文](https://arxiv.org/pdf/2412.07822v1#page=4)。
 
 **先看图：** 紫点和蓝色小提琴都能说明温度单独造成效果差异吗？图中题目是完整基准吗？
 
@@ -786,7 +786,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![采样前后逐题散点与边际分布，以及不同调试回合的分数分布和均值](../experimental/assets/dac-2025-mage-F4.png)](../experimental/assets/dac-2025-mage-F4.png)
 
-**F4，物理 p6，arXiv:2412.07822v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#mage-f4) · [原文](https://arxiv.org/pdf/2412.07822v1#page=6)。
+**F4，物理 p6，arXiv:2412.07822v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-dac-2025-mage.md#mage-f4) · [原文](https://arxiv.org/pdf/2412.07822v1#page=6)。
 
 **先看图：** 平均分数从0.669增加到0.890是否意味着89%的题目已经正确？
 
@@ -805,7 +805,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![BP-SF F2，1000轮预算内两组物理错误率的未收敛比例，纵轴对数刻度。](../experimental/assets/hpca-2026-bpsf-F2.png)](../experimental/assets/hpca-2026-bpsf-F2.png)
 
-**F2，物理 p4，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f2) · [原文](https://arxiv.org/pdf/2507.00254v3#page=4)。
+**F2，物理 p4，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-bpsf.md#bpsf-f2) · [原文](https://arxiv.org/pdf/2507.00254v3#page=4)。
 
 **先看图：** 纵轴下降表示什么？1000轮末的非零值能直接当作端到端逻辑错误率吗？
 
@@ -824,7 +824,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![BP-SF F3，四种物理错误率下命中精确率与召回率。](../experimental/assets/hpca-2026-bpsf-F3.png)](../experimental/assets/hpca-2026-bpsf-F3.png)
 
-**F3，物理 p5，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f3) · [原文](https://arxiv.org/pdf/2507.00254v3#page=5)。
+**F3，物理 p5，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-bpsf.md#bpsf-f3) · [原文](https://arxiv.org/pdf/2507.00254v3#page=5)。
 
 **先看图：** 蓝橙线交点表示二者之和为1吗？高错误率时召回下降是否必然意味着精确率也下降？
 
@@ -843,7 +843,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![SP2RINT F6：同一两层9入4出结构的FDFD参考、SP2RINT估计和LPA估计空间场。](../experimental/assets/dac-2026-sp2rint-F6.png)](../experimental/assets/dac-2026-sp2rint-F6.png)
 
-**F6，物理 p10，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f6) · [原文](https://arxiv.org/pdf/2505.18377v2#page=10)。
+**F6，物理 p10，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sp2rint.md#sp2rint-f6) · [原文](https://arxiv.org/pdf/2505.18377v2#page=10)。
 
 **先看图：** 哪幅是数值参考而不是实物照片？三种彩色强度是否可以直接相减？
 
@@ -862,7 +862,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![SP2RINT F13：32 meta-atoms六层系统的三种空间场及彩色标记切片。](../experimental/assets/dac-2026-sp2rint-F13.png)](../experimental/assets/dac-2026-sp2rint-F13.png)
 
-**F13，物理 p15，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f13) · [原文](https://arxiv.org/pdf/2505.18377v2#page=15)。
+**F13，物理 p15，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sp2rint.md#sp2rint-f13) · [原文](https://arxiv.org/pdf/2505.18377v2#page=15)。
 
 **先看图：** (b) 横轴是时间、层号，还是物理位置？为什么要在(a)的空间图上把剖面位置标出来？
 
@@ -881,7 +881,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![SP2RINT F14：64 meta-atoms空间场与位置切片曲线。](../experimental/assets/dac-2026-sp2rint-F14.png)](../experimental/assets/dac-2026-sp2rint-F14.png)
 
-**F14，物理 p15，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f14) · [原文](https://arxiv.org/pdf/2505.18377v2#page=15)。
+**F14，物理 p15，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sp2rint.md#sp2rint-f14) · [原文](https://arxiv.org/pdf/2505.18377v2#page=15)。
 
 **先看图：** 曲线的振荡更密是否意味着时间频率更高？蓝绿曲线局部接近是否足以替代全系统误差？
 
@@ -900,7 +900,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![SP2RINT F15：128 meta-atoms六层系统的场强图和三条位置切片。](../experimental/assets/dac-2026-sp2rint-F15.png)](../experimental/assets/dac-2026-sp2rint-F15.png)
 
-**F15，物理 p16，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f15) · [原文](https://arxiv.org/pdf/2505.18377v2#page=16)。
+**F15，物理 p16，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sp2rint.md#sp2rint-f15) · [原文](https://arxiv.org/pdf/2505.18377v2#page=16)。
 
 **先看图：** 相比F13/F14，为什么不能从曲线占图高度判断误差幅度更大或更小？
 
@@ -919,7 +919,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![SP2RINT F16：160 meta-atoms六层结构场图及横跨48 µm的切片。](../experimental/assets/dac-2026-sp2rint-F16.png)](../experimental/assets/dac-2026-sp2rint-F16.png)
 
-**F16，物理 p16，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f16) · [原文](https://arxiv.org/pdf/2505.18377v2#page=16)。
+**F16，物理 p16，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sp2rint.md#sp2rint-f16) · [原文](https://arxiv.org/pdf/2505.18377v2#page=16)。
 
 **先看图：** 这个面板可以证明160规模下所有空间位置预测都准确吗？和F15的纵轴范围是否相同？
 
@@ -938,7 +938,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![SAGe F7：四面板，错配位置编码位数、每读段错配数、indel块长度累计占比与indel碱基累计占比。](../experimental/assets/hpca-2026-sage-F7.png)](../experimental/assets/hpca-2026-sage-F7.png)
 
-**F7，物理 p7，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f7) · [原文](https://arxiv.org/pdf/2504.03732v4#page=7)。
+**F7，物理 p7，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-sage.md#sage-f7) · [原文](https://arxiv.org/pdf/2504.03732v4#page=7)。
 
 **先看图：** (c) 和 (d) 都是 1–10 的长度横轴、0–100% 纵轴，为什么长度1处两条累计线的高度差很大？
 
@@ -957,7 +957,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![SAGe F10：匹配位置差分编码位数的百分比频数柱，极小尾部频数逐项标注。](../experimental/assets/hpca-2026-sage-F10.png)](../experimental/assets/hpca-2026-sage-F10.png)
 
-**F10，物理 p9，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f10) · [原文](https://arxiv.org/pdf/2504.03732v4#page=9)。
+**F10，物理 p9，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-sage.md#sage-f10) · [原文](https://arxiv.org/pdf/2504.03732v4#page=9)。
 
 **先看图：** 位数8到14的柱在图上几乎没有高度，能否直接当作0？和F7(a)是同一种数据吗？
 
@@ -976,7 +976,7 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 
 [![Bodega F7：两种五节点网络，WAN CloudLab 和 GEO 模拟网络，边标注双节点 RTT。](../experimental/assets/osdi2026-bodega-F7.png)](../experimental/assets/osdi2026-bodega-F7.png)
 
-**F7，物理 p8，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f7) · [原文](https://arxiv.org/pdf/2509.07158v1#page=8)。
+**F7，物理 p8，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-bodega.md#bodega-f7) · [原文](https://arxiv.org/pdf/2509.07158v1#page=8)。
 
 **先看图：** 两张图是否都是直接租用的全球真实云节点？
 

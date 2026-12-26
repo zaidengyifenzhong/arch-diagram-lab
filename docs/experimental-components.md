@@ -9,7 +9,7 @@
 
 [![ISAMORE F11：AstSize、Default、KDSample、Vector 各自的最大加速比](../experimental/assets/asplos-2026-isamore-F11.png)](../experimental/assets/asplos-2026-isamore-F11.png)
 
-**ISAMORE，ASPLOS 2026，15 页作者稿，F11，物理 p10；样本外补充。** [署名、许可与精确源](../experimental/README.md#isamore-f11) · [§7.1.3 起于 p9](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=9) · [图注、向量访存条件与表 3（p10）](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=10)。横轴为十个负载组，纵轴为相对通用处理器执行的加速比；每根柱是对应模式找到的最大值，不是重复运行的最高一次。All 是组合负载，不是各组的平均柱。总体 speedup 沿用 [§5.4.1 式 2 模型（p8）](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=8)，不是芯片实测或工具运行速度。
+**ISAMORE，ASPLOS 2026，15 页作者稿，F11，物理 p10；样本外补充。** [署名、许可与精确源](../experimental/credits-asplos-2026-isamore.md#isamore-f11) · [§7.1.3 起于 p9](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=9) · [图注、向量访存条件与表 3（p10）](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=10)。横轴为十个负载组，纵轴为相对通用处理器执行的加速比；每根柱是对应模式找到的最大值，不是重复运行的最高一次。All 是组合负载，不是各组的平均柱。总体 speedup 沿用 [§5.4.1 式 2 模型（p8）](https://raw.githubusercontent.com/isamore-group/ISAMORE/5f51b1d432a61d8be01eac0e29445881d80395e2/pdf/isamore-asplos26.pdf#page=8)，不是芯片实测或工具运行速度。
 
 **先问：** Vector 比 Default 高出的部分，能直接说成“向量化算法在同一硬件上的独立贡献”吗？四根柱能相加吗？
 
@@ -31,7 +31,7 @@
 
 ![Fused3S F7：Reddit 和 Pubmed 各自对照重排前后 A30 每个 SM 的 active time，保留四张子图与均值线](../experimental/assets/ics-2025-fused3s-F7.png)
 
-**Fused3S，15 页 ICS 2025 正式会议稿，F7，物理 p12。** [精确来源、署名与许可](../experimental/README.md#fused3s-f7)。这是 A30 GPU 上的逐 SM 对比，横轴为 SM Index，纵轴为 SM Active Time (ms)；正文明确观察 56 个 SM。上排 Reddit、下排 Pubmed，左为 Default，右为 Row Window Reordering。
+**Fused3S，15 页 ICS 2025 正式会议稿，F7，物理 p12。** [精确来源、署名与许可](../experimental/credits-ics-2025-fused3s.md#fused3s-f7)。这是 A30 GPU 上的逐 SM 对比，横轴为 SM Index，纵轴为 SM Active Time (ms)；正文明确观察 56 个 SM。上排 Reddit、下排 Pubmed，左为 Default，右为 Row Window Reordering。
 
 **先问：** 平均值只略微下降时，仍应看哪些柱？这能否直接给出请求 p99，或证明两个数据集一样快？
 
@@ -55,7 +55,7 @@
 
 [![Fused3S F8 完整四面板：A30/H100 端到端推理加速比和 attention 时间占比，含 OOM 与毫秒标注](../experimental/assets/ics-2025-fused3s-F8.png)](../experimental/assets/ics-2025-fused3s-F8.png)
 
-**Fused3S，15 页 ICS 2025 会议稿，F8，物理 p13，§4.4 在 p10。** [原页与逐图署名](../experimental/README.md#fused3s-f8)。图较密，点击图片查看完整分辨率。横轴先按图数据集分组，组内为 embedding dimension；(a)/(b) 是 A30，(c)/(d) 是 H100。不是请求分位数或时间序列。
+**Fused3S，15 页 ICS 2025 会议稿，F8，物理 p13，§4.4 在 p10。** [原页与逐图署名](../experimental/credits-ics-2025-fused3s.md#fused3s-f8)。图较密，点击图片查看完整分辨率。横轴先按图数据集分组，组内为 embedding dimension；(a)/(b) 是 A30，(c)/(d) 是 H100。不是请求分位数或时间序列。
 
 **先问：** (a) 柱高 2 与 (b) 点高 0.2 分别除以什么？缺失的绿色柱能否当作速度为零？
 
@@ -79,7 +79,7 @@
 
 ![PIPM F13：各工作负载的本地内存占用比例与 Avg，区分 PIPM-page 和 PIPM-line](../experimental/assets/asplos-2026-pipm-F13.png)
 
-**PIPM，16 页 ASPLOS 2026 作者稿，F13，物理 p11、§5.3.2。** [精确来源、许可与署名](../experimental/README.md#pipm-f13)。这是 §5.1 模拟评估的占用统计，不是真机测量。
+**PIPM，16 页 ASPLOS 2026 作者稿，F13，物理 p11、§5.3.2。** [精确来源、许可与署名](../experimental/credits-asplos-2026-pipm.md#pipm-f13)。这是 §5.1 模拟评估的占用统计，不是真机测量。
 
 **先问：** 绿色 PIPM-page 与黄色 PIPM-line 的分母相同，为什么不能都叫“搬走的页”？
 
@@ -101,7 +101,7 @@ HW-static 未画在图中不代表零：正文说明其固定映射对应每主�
 
 ![CREST F14：高低倾斜两个面板，FORD、Motor、CREST 的 Exec、Validate、Commit、Others 平均时延堆叠](../experimental/assets/asplos-2026-crest-F14.png)
 
-**CREST，ASPLOS 2026 作者 Git 版，物理 p12（印刷 p521），F14。** [原页、署名与许可](../experimental/README.md#crest-f14)。该版包含 ACM 封面，不能使用去封面后的物理页码。§8.2 的实验平台为五机集群（三个计算节点、两个内存节点）；这里是系统实验的平均时延，不是模拟目标周期，也不是尾延迟分布。
+**CREST，ASPLOS 2026 作者 Git 版，物理 p12（印刷 p521），F14。** [原页、署名与许可](../experimental/credits-asplos-2026-crest.md#crest-f14)。该版包含 ACM 封面，不能使用去封面后的物理页码。§8.2 的实验平台为五机集群（三个计算节点、两个内存节点）；这里是系统实验的平均时延，不是模拟目标周期，也不是尾延迟分布。
 
 **先问：** 图中 15 表示 15 μs 吗？蓝段变矮，能否只凭这张图证明某一机制的独立收益？
 
@@ -121,7 +121,7 @@ HW-static 未画在图中不代表零：正文说明其固定映射对应每主�
 
 ![CREST F15：高低倾斜两个面板，Base、加 Cell-Level、加 Localized 与 MOTOR 的归一化吞吐量比较](../experimental/assets/asplos-2026-crest-F15.png)
 
-**CREST，18 个物理页的 ASPLOS 2026 作者 Git 版，F15，物理 p12（印刷 p521）。** [原页、署名与许可](../experimental/README.md#crest-f15)。延续 [F14 时延分解](#crest-f14)，这次问设计中哪些组合带来吞吐变化；是五机集群上的系统实验，不是仿真结果。
+**CREST，18 个物理页的 ASPLOS 2026 作者 Git 版，F15，物理 p12（印刷 p521）。** [原页、署名与许可](../experimental/credits-asplos-2026-crest.md#crest-f15)。延续 [F14 时延分解](#crest-f14)，这次问设计中哪些组合带来吞吐变化；是五机集群上的系统实验，不是仿真结果。
 
 **先问：** 深红柱一定更高吗？图注的 Base 数字与纵轴是否同一单位？`+ Localized` 能否单独证明 parallel commits 的贡献？
 
@@ -145,7 +145,7 @@ Exp#5 明确 localized execution 与 parallel commits 为正确性必须一起�
 
 [与 F10 对照：先辨认横轴](experimental-selection.md#parameter-or-time)。
 
-**LDC，18 页 EuroSys 2026 作者发布稿，F8，物理 p10；§5.2 延续到 p11。** [精确来源与署名](../experimental/README.md#ldc-f8)。Twig-kv 的 zipfian 混合读写实验，每副本缓存为数据集的 33.3%；比较 OrigCache、移除 tiny queue 的 LDC-no-tq 与 LDC。LDC 从缓存中划出 0.01% 给 tiny queue，主缓存因此略小，并非额外免费空间。
+**LDC，18 页 EuroSys 2026 作者发布稿，F8，物理 p10；§5.2 延续到 p11。** [精确来源与署名](../experimental/credits-eurosys-2026-ldc.md#ldc-f8)。Twig-kv 的 zipfian 混合读写实验，每副本缓存为数据集的 33.3%；比较 OrigCache、移除 tiny queue 的 LDC-no-tq 与 LDC。LDC 从缓存中划出 0.01% 给 tiny queue，主缓存因此略小，并非额外免费空间。
 
 **先问：** 在 50% 写入一组里，(a) 的两根柱接近，是否意味着 (b) 的吞吐也应一样？(d) 是否仍沿横轴扫描写入比例？
 
@@ -171,7 +171,7 @@ Exp#5 明确 localized execution 与 parallel commits 为正确性必须一起�
 
 [先看 F12 的目标运行时间](experimental-sensitivity.md#vcxlgen-f12)：再用下方分桶累积周期解释部分差异，二者不是同一个总量。
 
-**vCXLGen，20 页 ASPLOS 2026 作者固定 Git 稿，F13，物理 p14，§9.5。** [精确署名与许可](../experimental/README.md#vcxlgen-f13)。这是 gem5 SE 模式下的协议比较；Garnet 模拟跨主机通信，不能称为完整 PCIe 传输或实体 CXL 平台测量。
+**vCXLGen，20 页 ASPLOS 2026 作者固定 Git 稿，F13，物理 p14，§9.5。** [精确署名与许可](../experimental/credits-asplos-2026-vcxlgen.md#vcxlgen-f13)。这是 gem5 SE 模式下的协议比较；Garnet 模拟跨主机通信，不能称为完整 PCIe 传输或实体 CXL 平台测量。
 
 **先问：** 高时延部分变高，是否说明同样比例的请求超过 450 ns？横轴的 `histogram` 是图形类型吗？
 
@@ -193,7 +193,7 @@ Exp#5 明确 localized execution 与 parallel commits 为正确性必须一起�
 
 ![Fix F8：左侧单机请求批次，右侧不同系统的集群任务时间及组成；Pheromone 明示仅 map 阶段](../experimental/assets/eurosys-2026-fix-F8.png)
 
-**Fix，16 页 EuroSys 2026 作者固定会议稿，F8，物理 p12；方法见 p11。** [来源与署名](../experimental/README.md#fix-f8)。**问题／数据 → 选图：** 比较 I/O 外置与数据局部性的作用，既保留整任务时间，也分解 user、system、I/O and waiting；对无法完整测量的系统，直接标出缺失的阶段。
+**Fix，16 页 EuroSys 2026 作者固定会议稿，F8，物理 p12；方法见 p11。** [来源与署名](../experimental/credits-eurosys-2026-fix.md#fix-f8)。**问题／数据 → 选图：** 比较 I/O 外置与数据局部性的作用，既保留整任务时间，也分解 user、system、I/O and waiting；对无法完整测量的系统，直接标出缺失的阶段。
 
 **先问：** 灰色 Pheromone 柱可以直接与其他完整任务时间排快慢吗？没有彩色分解是否表示不等待 I/O？
 
@@ -215,7 +215,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 ![HMFS F2 完整三面板：create 延迟分解、文件数与文件名长度的吞吐比较](../experimental/assets/socc-2025-hmfs-F2.png)
 
-**SoCC 2025，14 页作者会议稿，F2，物理 p3，§2.3。** [精确来源、许可与裁切记录](../experimental/README.md#hmfs-f2)。这是作者在 Optane PM 与 ConnectX-5 平台上对 InfiniFS、SingularFS 的测量，不是 HMFS 自身的性能结果。
+**SoCC 2025，14 页作者会议稿，F2，物理 p3，§2.3。** [精确来源、许可与裁切记录](../experimental/credits-socc-2025-hmfs.md#hmfs-f2)。这是作者在 Optane PM 与 ConnectX-5 平台上对 InfiniFS、SingularFS 的测量，不是 HMFS 自身的性能结果。
 
 **问题／数据 → 选图：**想同时看到一次 create 的总延迟与成本组成，用 (a) 的堆叠柱：预装 1.28 亿文件，纵轴为 μs，KV Store 与 Others 分割同一操作计时范围；后者包含解析、RPC、并发控制等其余开销。每根柱内部可相加，不把两套系统的柱相加。图不展示这些内部活动的执行先后或重叠，不能把色块读成串行阶段时间线，也未给出逐请求分布。
 
@@ -231,7 +231,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 ![PIPM F4：完整工作负载与 Avg.，六种策略和间隔、三类分解、1.0 基线与纵轴](../experimental/assets/asplos-2026-pipm-F4.png)
 
-**PIPM，16 页 ASPLOS 2026 作者会议稿，F4，物理 p4，§3.2.2。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#pipm-f4)。这是作者用 Championship 模拟四主机 CXL-DSM、每主机单插槽 CPU 的动机实验，比较 Nomad 与 Memtis；不是 PIPM 方案的性能柱，也不是硬件实测。
+**PIPM，16 页 ASPLOS 2026 作者会议稿，F4，物理 p4，§3.2.2。** [精确来源、署名与 CC BY 4.0](../experimental/credits-asplos-2026-pipm.md#pipm-f4)。这是作者用 Championship 模拟四主机 CXL-DSM、每主机单插槽 CPU 的动机实验，比较 Nomad 与 Memtis；不是 PIPM 方案的性能柱，也不是硬件实测。
 
 **问题／数据 → 选图：** 每个工作负载有两种策略、100／10／1 ms 三种迁移间隔和同一组开销时，用纹理标配置、颜色标组成。纵轴是执行时间／该负载的不迁移执行时间，1.0 表示与不迁移相同，低于 1 才是总时间减少；图中的 ms 是迁移间隔，不是纵轴单位。
 
@@ -249,7 +249,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![PIPM F11：六种方案的本地主机内存命中率](../experimental/assets/asplos-2026-pipm-F11.png)](../experimental/assets/asplos-2026-pipm-F11.png)
 
-**ASPLOS 2026，16 页作者稿，F11 物理 p10；§5.1 方法在 p9，§5.3.1 解释在 p11。** [精确来源、署名与许可](../experimental/README.md#pipm-f11)。横轴是工作负载及 Avg.，六种方案用颜色和纹理区分；纵轴是 **Local Memory Hit Rates (%)**，表示本地主机内存命中率，不是片上缓存命中率或相对某一方案的加速比。它来自周期级、基于轨迹的模拟；真机采集输入轨迹不等于图中比例是真机 CXL 测量。
+**ASPLOS 2026，16 页作者稿，F11 物理 p10；§5.1 方法在 p9，§5.3.1 解释在 p11。** [精确来源、署名与许可](../experimental/credits-asplos-2026-pipm.md#pipm-f11)。横轴是工作负载及 Avg.，六种方案用颜色和纹理区分；纵轴是 **Local Memory Hit Rates (%)**，表示本地主机内存命中率，不是片上缓存命中率或相对某一方案的加速比。它来自周期级、基于轨迹的模拟；真机采集输入轨迹不等于图中比例是真机 CXL 测量。
 
 **数据 → 选图：** 当平均值不足以展示输入差异时，保留逐工作负载分组，再把 Avg. 单列；每个百分比针对该方案和负载的访问，图未给出跨配置相同的访问总次数。正文明确未命中可去 **CXL 内存或另一主机内存**，所以不能将 100% 减去柱高直接标为 CXL 访问比例，更不能据此推算字节流量、时延分布或整体加速比。不同方案同时改变迁移策略和实现，柱高差异不能单独归因于一个机制。
 
@@ -265,7 +265,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![PIPM F5：Nomad 与 Memtis 的有害页迁移比例](../experimental/assets/asplos-2026-pipm-F5.png)](../experimental/assets/asplos-2026-pipm-F5.png)
 
-**16 页 ASPLOS 2026 作者稿，F5 物理 p4，§3.2–3.2.1。** [精确版本、署名与许可](../experimental/README.md#pipm-f5)。横轴是工作负载，末项 Avg. 是汇总；每组比较 Nomad（recency）和 Memtis（frequency），纵轴是 **有害页迁移占比（%）**。正文将“有害”定义为迁移增加整体执行时间：迁入主机的本地访问获益，可能被其他主机访问的代价抵消。
+**16 页 ASPLOS 2026 作者稿，F5 物理 p4，§3.2–3.2.1。** [精确版本、署名与许可](../experimental/credits-asplos-2026-pipm.md#pipm-f5)。横轴是工作负载，末项 Avg. 是汇总；每组比较 Nomad（recency）和 Memtis（frequency），纵轴是 **有害页迁移占比（%）**。正文将“有害”定义为迁移增加整体执行时间：迁入主机的本地访问获益，可能被其他主机访问的代价抵消。
 
 **数据 → 选图：** 要比较被判为有害的事件频率，可用同一百分比轴上的成对柱；若要报告慢了多少，则另看 [F4 的归一化执行时间](#pipm-f4)。34%／29% 的平均有害迁移不能读成慢 34%／29%，也不是失败请求、迁移字节或尾延迟占比。图未给出各组迁移总次数，不能由百分比恢复事件数，也不能把 Avg. 当所有迁移混合后的加权比例。
 
@@ -281,7 +281,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![PIPM F12：跨主机访问停顿周期相对原生基线总执行时间](../experimental/assets/asplos-2026-pipm-F12.png)](../experimental/assets/asplos-2026-pipm-F12.png)
 
-**16 页 ASPLOS 2026 作者稿，F12 物理 p10，§5.3.1 见 p11。** [精确来源、署名与许可](../experimental/README.md#pipm-f12)。横轴按工作负载分组，Avg 是汇总组；纵轴是跨主机内存访问停顿周期的百分比。按图注，分母是该负载 **Native CXL-DSM 的总执行时间**，不是各方案自己的运行时间；这是论文模拟评估，不是真机硬件计数器读数。
+**16 页 ASPLOS 2026 作者稿，F12 物理 p10，§5.3.1 见 p11。** [精确来源、署名与许可](../experimental/credits-asplos-2026-pipm.md#pipm-f12)。横轴按工作负载分组，Avg 是汇总组；纵轴是跨主机内存访问停顿周期的百分比。按图注，分母是该负载 **Native CXL-DSM 的总执行时间**，不是各方案自己的运行时间；这是论文模拟评估，不是真机硬件计数器读数。
 
 **数据 → 选图：** 比较特定等待来源时，用同负载共享基线的分组柱，显式写出分母。柱较低只说明这项归一化等待较少，不能直接换算成总加速比，也不能把不同负载的百分比当相同绝对周期。
 
@@ -295,7 +295,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![CREST F3：两种中止比例的不同分母](../experimental/assets/asplos-2026-crest-F3.png)](../experimental/assets/asplos-2026-crest-F3.png)
 
-**18 页 ASPLOS 2026 作者稿，F3 物理 p4，§2.3。** [精确来源、署名与许可](../experimental/README.md#crest-f3)。这是 FORD／Motor 的 TPC-C 动机测量，不是 CREST 的性能结果。横轴仓库数从 80 减到 20；按正文，这使访问更集中、争用提高，不是增加服务器。
+**18 页 ASPLOS 2026 作者稿，F3 物理 p4，§2.3。** [精确来源、署名与许可](../experimental/credits-asplos-2026-crest.md#crest-f3)。这是 FORD／Motor 的 TPC-C 动机测量，不是 CREST 的性能结果。横轴仓库数从 80 减到 20；按正文，这使访问更集中、争用提高，不是增加服务器。
 
 **数据 → 选图：** (a) 是全部中止执行数／总事务数；(b) 是中止中由假冲突造成的比例。假冲突指访问同一记录的不同列，却被记录级并发控制当作冲突。用两面板分别标清分母，不把两项相加或画成互补堆叠：右图比例下降不等于总体中止率下降，两图刻度和采样点也不完全相同。
 
@@ -309,7 +309,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![XTRA F2：Tigon 内部指标的完整两面板](../experimental/assets/sosp-2026-xtra-F2.png)](../experimental/assets/sosp-2026-xtra-F2.png)
 
-**17 页 XTRA 作者稿，F2 物理 p4，§2.2；平台见 p10 §5.1。** [精确来源、署名与 CC BY 4.0](../experimental/README.md#xtra-f2)。本图测的是 Tigon 基线，不是 XTRA 的性能；平台以单机上的 8 个 VM 共享真实 CXL 2.0 设备来模拟八主机 pod，跨 VM 一致性由物理机提供，不是八台物理主机的 CXL 3.0 部署。
+**17 页 XTRA 作者稿，F2 物理 p4，§2.2；平台见 p10 §5.1。** [精确来源、署名与 CC BY 4.0](../experimental/credits-sosp-2026-xtra.md#xtra-f2)。本图测的是 Tigon 基线，不是 XTRA 的性能；平台以单机上的 8 个 VM 共享真实 CXL 2.0 设备来模拟八主机 pod，跨 VM 一致性由物理机提供，不是八台物理主机的 CXL 3.0 部署。
 
 (a) 改变总键数（百万），每事务访问 10 个键；(b) 固定 1000 万键，改变每事务访问键数。§2.2 给出 Zipf θ=0.7、HCC 200 MB。柱读左轴停顿时间占事务时延的比例，两条线读右轴：Hit Ratio 是逐键命中率，Perfect Hit 是事务的全部远程键访问均命中 HCC、无需迁移的比例。
 
@@ -325,7 +325,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![CREST F4：完整 Motor 阶段耗时双面板](../experimental/assets/asplos-2026-crest-F4.png)](../experimental/assets/asplos-2026-crest-F4.png)
 
-**F4，物理 p5／印刷 p514，18 物理页 ASPLOS 作者固定稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#crest-f4) · [§2.3 设置和统计对象，p4](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=4) · [图及解释，p5](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=5)。
+**F4，物理 p5／印刷 p514，18 物理页 ASPLOS 作者固定稿，样本外。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-crest.md#crest-f4) · [§2.3 设置和统计对象，p4](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=4) · [图及解释，p5](https://raw.githubusercontent.com/millyz/millyz.github.io/e912ce27ad0908808186bdd3156081217e56853b/pubs/asplos26crest.pdf#page=5)。
 
 这是 Motor 的实测已提交事务耗时分解，不是 CREST 的性能图，也不是所有尝试的时延分布。两台计算节点各运行 60 个 coordinators，配两台内存节点；每柱分为 Exec、Validate、Commit，正文说明后两者共同构成提交阶段。
 
@@ -343,7 +343,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![ReDON F3：完整输入编码示意与准确率组合图](../experimental/assets/todaes-2026-redon-F3.png)](../experimental/assets/todaes-2026-redon-F3.png)
 
-**F3，物理 p6，18 页作者托管 TODAES 精确稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#redon-f3) · [§3.2 输入编码，p5](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=5) · [图及图注，p6](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=6) · [§4.1 评估设置，p9](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=9)。
+**F3，物理 p6，18 页作者托管 TODAES 精确稿，样本外。** [署名与 CC BY 4.0](../experimental/credits-todaes-2026-redon.md#redon-f3) · [§3.2 输入编码，p5](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=5) · [图及图注，p6](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=6) · [§4.1 评估设置，p9](https://raw.githubusercontent.com/ScopeX-ASU/ScopeX-ASU.github.io/f5836099359bb3f1341c54efbd1751620590049f/files/publications/ONN_TODAES2026_Gu_ReDON.pdf#page=9)。
 
 四列分别是 Phase、Amplitude、Intensity、Complex 输入编码。上方点形示意与下方类别对齐，不是四组实测光学噪声或延迟分布；下方纵轴是 QuickDraw-10 分类准确率（%），青色和红色分别使用训练集与测试集作为统计对象。这是模型评估，不是实体光学芯片实测。
 
@@ -361,7 +361,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![LDC F3：完整双面板路由比较](../experimental/assets/eurosys-2026-ldc-F3.png)](../experimental/assets/eurosys-2026-ldc-F3.png)
 
-**F3，物理 p4／印刷 p1384，18 页作者 Git 稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#ldc-f3) · [图及上下文，p4](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=4) · [§2.3 解释，p5](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=5)。
+**F3，物理 p4／印刷 p1384，18 页作者 Git 稿，样本外。** [署名与 CC BY 4.0](../experimental/credits-eurosys-2026-ldc.md#ldc-f3) · [图及上下文，p4](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=4) · [§2.3 解释，p5](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=5)。
 
 横轴为 YCSB-C／B／A，分别只读、5% 写、50% 写；图例对比 random 与 key-based 读路由，两者的写入都经所有副本的缓存。左轴 **Cache Similarity** 为 0–1，右轴 **Miss Rate** 为 0–0.4，均为无量纲比率，但统计对象不同、不可相加，也不能按跨面板柱高比较。
 
@@ -377,7 +377,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![LDC F18：完整汇总表与 Twitter trace 散点](../experimental/assets/eurosys-2026-ldc-F18.png)](../experimental/assets/eurosys-2026-ldc-F18.png)
 
-**F18，物理 p13／印刷 p1393，18 页作者 Git 稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#ldc-f18) · [图与 §5.11，p13](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=13) · [模拟方法，p14](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=14)。
+**F18，物理 p13／印刷 p1393，18 页作者 Git 稿，样本外。** [署名与 CC BY 4.0](../experimental/credits-eurosys-2026-ldc.md#ldc-f18) · [图与 §5.11，p13](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=13) · [模拟方法，p14](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=14)。
 
 (a) 按 Twitter／Meta／Alibaba 汇总 47／2／1 条 trace，分别列出 `Avg. lat improve`、`Max lat improve` 倍数及 disk access reduction 百分比，三列不是可加总的阶段。(b) 横轴 **Workload Number** 是 Twitter trace 编号，纵轴保留原标 **Latency improvement (%)**；红虚线 OrigCache 在 100%，不是零改善线。每点对应一个工作负载的平均时延比较，不是一次请求；不能把 200% 写成“时延减少 200%”，也不能从编号跨度反推 trace 数量。
 
@@ -393,7 +393,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![LDC F19：CBA 消融与原系统的完整对照](../experimental/assets/eurosys-2026-ldc-F19.png)](../experimental/assets/eurosys-2026-ldc-F19.png)
 
-**F19，物理 p13／印刷 p1393，18 页作者 Git 稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#ldc-f19) · [图所在页](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=13) · [§5.11–5.12 方法与解释，p14](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=14)。
+**F19，物理 p13／印刷 p1393，18 页作者 Git 稿，样本外。** [署名与 CC BY 4.0](../experimental/credits-eurosys-2026-ldc.md#ldc-f19) · [图所在页](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=13) · [§5.11–5.12 方法与解释，p14](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=14)。
 
 横轴为选取的 Twitter trace **8、17、28、26、48**，不是递增负载或时间；纵轴 **Latency (us)** 是平均时延的绝对微秒值，越低越好，不用不同归一化分母。三组柱为 OrigCache、LDC w/o CBA、LDC；关闭 CBA 的版本不将远端访问的对象接纳进本地缓存，并非简单删掉一段可相加的执行耗时。
 
@@ -409,7 +409,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![LDC F2：五种系统的缓存相似度分组柱图](../experimental/assets/eurosys-2026-ldc-F2.png)](../experimental/assets/eurosys-2026-ldc-F2.png)
 
-**F2，物理 p4／印刷 p1384，18 页作者 Git 稿，样本外。** [署名与 CC BY 4.0](../experimental/README.md#ldc-f2) · [图与 §2.2 设置、解释](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=4) · [Table 1 与 CSF 定义，p3](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=3)。
+**F2，物理 p4／印刷 p1384，18 页作者 Git 稿，样本外。** [署名与 CC BY 4.0](../experimental/credits-eurosys-2026-ldc.md#ldc-f2) · [图与 §2.2 设置、解释](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=4) · [Table 1 与 CSF 定义，p3](https://raw.githubusercontent.com/shreesha00/shreesha00.github.io/9541333a7c61ead35ae2af0d5ad12de6d7e01f60/assets/papers/ldc_eurosys26.pdf#page=3)。
 
 横轴是 YCSB **C、B、D、A、F** 五种工作负载，分别归入只读、读为主、写为主；不是等间隔写比例或时间轴。每组五根柱对应 RethinkDB、RQLite、SplinterDB、Cassandra、HBase，纵轴 **Cache Similarity** 是无量纲 CSF（0–1）。它按各缓存对象集合的并集、总缓存对象容量及副本数归一：完全重复为 1，完全不重叠为 0；不是缓存命中率、重复请求比例或吞吐。
 
@@ -425,7 +425,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![CXL-ClusterSim F6：本地／交错／远端分配与逐节点带宽](../experimental/assets/iiswc-2026-cxlclustersim-F6.png)](../experimental/assets/iiswc-2026-cxlclustersim-F6.png)
 
-**F6，物理 p7，arXiv:2605.27745v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#cxlclustersim-f6) · [原图与 §4.2.2](https://arxiv.org/pdf/2605.27745v1#page=7) · [设置与校准 §4.1–4.2](https://arxiv.org/pdf/2605.27745v1#page=6)。
+**F6，物理 p7，arXiv:2605.27745v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-iiswc-2026-cxlclustersim.md#cxlclustersim-f6) · [原图与 §4.2.2](https://arxiv.org/pdf/2605.27745v1#page=7) · [设置与校准 §4.1–4.2](https://arxiv.org/pdf/2605.27745v1#page=6)。
 
 **先看图：** 为什么 (b) 的远端柱约 46，而 (d) 每个节点的远端柱不到 6？若要比较本地与远端的资源利用，两个数字能使用同一个分母吗？
 
@@ -446,7 +446,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![OpenCXD F5：两种并发下 NAND b 平均读／编程时延分解](../experimental/assets/mascots-2025-opencxd-F5.png)](../experimental/assets/mascots-2025-opencxd-F5.png)
 
-**F5，物理 p4，arXiv:2508.11477v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#opencxd-f5) · [原图与 §III-B](https://arxiv.org/pdf/2508.11477v1#page=4)。
+**F5，物理 p4，arXiv:2508.11477v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-mascots-2025-opencxd.md#opencxd-f5) · [原图与 §III-B](https://arxiv.org/pdf/2508.11477v1#page=4)。
 
 **先看图：** 最下面一条横柱分成三个可见灰段，它们是否代表三次 NAND 操作？能否直接用灰色像素总长除以条长计算占比？
 
@@ -465,7 +465,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![OpenCXD F10：内部操作和缓存未命中时延对比，两个不同单位](../experimental/assets/mascots-2025-opencxd-F10.png)](../experimental/assets/mascots-2025-opencxd-F10.png)
 
-**F10，物理 p7，arXiv:2508.11477v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#opencxd-f10) · [原图、§V-B](https://arxiv.org/pdf/2508.11477v1#page=7) · [设置，p6](https://arxiv.org/pdf/2508.11477v1#page=6)。
+**F10，物理 p7，arXiv:2508.11477v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-mascots-2025-opencxd.md#opencxd-f10) · [原图、§V-B](https://arxiv.org/pdf/2508.11477v1#page=7) · [设置，p6](https://arxiv.org/pdf/2508.11477v1#page=6)。
 
 **先看图：** (a) 2000 的柱值比 (b) 250 大吗？能否把红色柱当作另一项需要加到蓝色柱上的开销？SkyByte 在 (a) 中用哪种颜色？
 
@@ -484,7 +484,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![CaraServe F11：四种方案的水平预填充条及解码迭代条，LoRA Load、Prefill、Decode 三色。](../experimental/assets/arxiv-2024-caraserve-F11.png)](../experimental/assets/arxiv-2024-caraserve-F11.png)
 
-**CaraServe F11，物理 p9，arXiv:2401.11240v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#caraserve-f11) · [原文](https://arxiv.org/pdf/2401.11240v1#page=9) · §7.1–7.2。
+**CaraServe F11，物理 p9，arXiv:2401.11240v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2024-caraserve.md#caraserve-f11) · [原文](https://arxiv.org/pdf/2401.11240v1#page=9) · §7.1–7.2。
 
 **数据 → 画法：** 用分面水平条把预填充迭代与解码迭代分开，标记加载贡献与实际合计；重叠的任务不能直接相加。
 
@@ -505,7 +505,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![CoaXiaL F2：左面板 DDR5 平均与 P90 时延扫描；右面板逐 workload 的服务/排队堆叠延迟和带宽利用率。](../experimental/assets/arxiv-2023-coaxial-F2.png)](../experimental/assets/arxiv-2023-coaxial-F2.png)
 
-**CoaXiaL F2，物理 p4，arXiv:2305.05033v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#coaxial-f2) · [原文](https://arxiv.org/pdf/2305.05033v1#page=4) · §3、§5–6。
+**CoaXiaL F2，物理 p4，arXiv:2305.05033v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-coaxial.md#coaxial-f2) · [原文](https://arxiv.org/pdf/2305.05033v1#page=4) · §3、§5–6。
 
 [目标硬件 F4](design-systems.md#coaxial-target-architecture)：区分被比较的内存系统与 ChampSim 的实现。
 
@@ -528,7 +528,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![Keyformer F10：四种序列长度下归一化 KV 搬运和点积时间，左侧 Keyformer 柱叠加 Gumbel Softmax 开销。](../experimental/assets/arxiv-2024-keyformer-F10.png)](../experimental/assets/arxiv-2024-keyformer-F10.png)
 
-**Keyformer F10，物理 p9，arXiv:2403.09054v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#keyformer-f10) · [原文、§4.2](https://arxiv.org/pdf/2403.09054v2#page=9)。
+**Keyformer F10，物理 p9，arXiv:2403.09054v2，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2024-keyformer.md#keyformer-f10) · [原文、§4.2](https://arxiv.org/pdf/2403.09054v2#page=9)。
 
 [F2/F6 注意力策略与缓存更新机制](design-systems.md#keyformer-attention-state)：区分机制示意与实际计时。
 
@@ -551,7 +551,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![STRAW F8：1K/2K PEC 各六种工作负载下三方案对 BLOCK 归一化的 RR 页复制数量。](../experimental/assets/arxiv-2025-straw-F8.png)](../experimental/assets/arxiv-2025-straw-F8.png)
 
-**F8，物理 p4，arXiv:2501.02517v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#straw-f8) · [原文](https://arxiv.org/pdf/2501.02517v1#page=4) · §IV。
+**F8，物理 p4，arXiv:2501.02517v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-straw.md#straw-f8) · [原文](https://arxiv.org/pdf/2501.02517v1#page=4) · §IV。
 
 **先看图：** 为什么没有 BLOCK 的柱？柱高为 0.2 就意味着总写入量减少 80% 吗？
 
@@ -570,7 +570,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![PhotoFourier F6：单 PFCU 基准功耗构成，DAC 43%、ADC 42%、MRR 11%、互连 3%、激光 1%。](../experimental/assets/arxiv-2022-photofourier-F6.png)](../experimental/assets/arxiv-2022-photofourier-F6.png)
 
-**F6，物理 p7，arXiv:2211.05276v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#photofourier-f6) · [原文](https://arxiv.org/pdf/2211.05276v1#page=7) · §V。
+**F6，物理 p7，arXiv:2211.05276v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2022-photofourier.md#photofourier-f6) · [原文](https://arxiv.org/pdf/2211.05276v1#page=7) · §V。
 
 **先看图：** 85% 的转换器份额能否直接换算成 W？八 PFCU 优化后还会是这个比例吗？
 
@@ -589,7 +589,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![PhotoFourier F12：CG 与 NG 两种模型的功耗组成饼图。](../experimental/assets/arxiv-2022-photofourier-F12.png)](../experimental/assets/arxiv-2022-photofourier-F12.png)
 
-**F12，物理 p10，arXiv:2211.05276v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#photofourier-f12) · [原文](https://arxiv.org/pdf/2211.05276v1#page=10) · §VI。
+**F12，物理 p10，arXiv:2211.05276v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2022-photofourier.md#photofourier-f12) · [原文](https://arxiv.org/pdf/2211.05276v1#page=10) · §VI。
 
 **先看图：** 为什么 NG 的 SRAM 访问份额升到 30%，绝对功耗却可能下降？
 
@@ -608,7 +608,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![OpenRDMA F18：Flag 释放分段堆叠柱及 QP0/QP3 等待随头部延迟变化的折线。](../experimental/assets/arxiv-2026-openrdma-F18.png)](../experimental/assets/arxiv-2026-openrdma-F18.png)
 
-**F18，物理 p60，arXiv:2611.07559v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#openrdma-f18) · [原文](https://arxiv.org/pdf/2611.07559v1#page=60) · §6。
+**F18，物理 p60，arXiv:2611.07559v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-openrdma.md#openrdma-f18) · [原文](https://arxiv.org/pdf/2611.07559v1#page=60) · §6。
 
 **先看图：** 为何 20/0 与 20/20 的柱相差 40 ns？右图先完成的 QP3 却要等更久，顺序错了吗？
 
@@ -627,7 +627,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![PCM F8：数据通路线程扫描、handler 调用率、每调用更新数与 shell 时间分解。](../experimental/assets/arxiv-2026-pcm-F8.png)](../experimental/assets/arxiv-2026-pcm-F8.png)
 
-**F8，物理 p11，arXiv:2610.13130v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#pcm-f8) · [原文](https://arxiv.org/pdf/2610.13130v1#page=11) · §7。
+**F8，物理 p11，arXiv:2610.13130v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-pcm.md#pcm-f8) · [原文](https://arxiv.org/pdf/2610.13130v1#page=11) · §7。
 
 **先看图：** (a) 和 (b) 的折线能否直接相除？(d) 的堆叠柱是否来自相同机器、相同完整网络运行？
 
@@ -646,7 +646,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![Laser ONN F33：SPSA/CMA-ES/PEPG 每 epoch 秒数随参数数变化，右为前向过程耗时堆叠柱。](../experimental/assets/arxiv-2025-laser-onn-training-F33.png)](../experimental/assets/arxiv-2025-laser-onn-training-F33.png)
 
-**F33，物理 p47，arXiv:2503.16943v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#laser-onn-f33) · [原文](https://arxiv.org/pdf/2503.16943v1#page=47) · §7。
+**F33，物理 p47，arXiv:2503.16943v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-laser-onn-training.md#laser-onn-f33) · [原文](https://arxiv.org/pdf/2503.16943v1#page=47) · §7。
 
 **先看图：** 右侧单次 forward pass 的总时长能直接当左侧每 epoch 时间吗？对数图上的 O(N^1.85) 是复杂度证明还是经验拟合？
 
@@ -666,7 +666,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![STRAW F3：两种 P/E 磨损条件、六种负载下 SSDreal 相对 SSDideal 的 RR 页复制数。](../experimental/assets/arxiv-2025-straw-F3.png)](../experimental/assets/arxiv-2025-straw-F3.png)
 
-**F3，物理 p2，arXiv:2501.02517v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#straw-f3) · [原文](https://arxiv.org/pdf/2501.02517v1#page=2)。
+**F3，物理 p2，arXiv:2501.02517v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-straw.md#straw-f3) · [原文](https://arxiv.org/pdf/2501.02517v1#page=2)。
 
 **先看图：** 图中没有 SSDideal 的柱，是否表示理想 SSD 没有发生任何复制？
 
@@ -686,7 +686,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![HBF-EventLab F12：冻结 GPU activity 灰色基准与模拟 HBF 等待蓝色堆叠，TTFT 和 mean TPOT。](../experimental/assets/arxiv-2026-hbf-eventlab-F12.png)](../experimental/assets/arxiv-2026-hbf-eventlab-F12.png)
 
-**F12，物理 p13，arXiv:2611.19861v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hbf-eventlab-f12) · [原文](https://arxiv.org/pdf/2611.19861v1#page=13)。
+**F12，物理 p13，arXiv:2611.19861v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hbf-eventlab.md#hbf-eventlab-f12) · [原文](https://arxiv.org/pdf/2611.19861v1#page=13)。
 
 **先看图：** 灰色基准来自真实 GPU，蓝色是不是实际 HBF 读延迟？F1/F2/F3 标签和论文 Figure 1/2/3 有关吗？
 
@@ -708,7 +708,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![OpenRDMA F16：丢包位置对应的四阶段 drop-to-CQE 堆叠柱以及消息大小两种时延边界。](../experimental/assets/arxiv-2026-openrdma-F16.png)](../experimental/assets/arxiv-2026-openrdma-F16.png)
 
-**F16，物理 p58，arXiv:2611.07559v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#openrdma-f16) · [原文](https://arxiv.org/pdf/2611.07559v1#page=58)。
+**F16，物理 p58，arXiv:2611.07559v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-openrdma.md#openrdma-f16) · [原文](https://arxiv.org/pdf/2611.07559v1#page=58)。
 
 **先看图：** 左图丢包位置越靠后总柱越短，是否代表重传速度更高？右图两条曲线为什么差值会变？
 
@@ -728,7 +728,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![OpenRDMA F17：五种丢包模式的额外 wire bytes 与基线完成时间加恢复增量。](../experimental/assets/arxiv-2026-openrdma-F17.png)](../experimental/assets/arxiv-2026-openrdma-F17.png)
 
-**F17，物理 p59，arXiv:2611.07559v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#openrdma-f17) · [原文](https://arxiv.org/pdf/2611.07559v1#page=59)。
+**F17，物理 p59，arXiv:2611.07559v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-openrdma.md#openrdma-f17) · [原文](https://arxiv.org/pdf/2611.07559v1#page=59)。
 
 **先看图：** Single 和 Near-tail 都增加298 B，为什么右图的完成惩罚不相同？21.1% 是长期链路重传率吗？
 
@@ -748,7 +748,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![IterSim F11：本地争用、到达重建、流水线事件 DAG、两层可信门四组组件消融。](../experimental/assets/arxiv-2026-itersim-F11.png)](../experimental/assets/arxiv-2026-itersim-F11.png)
 
-**F11，物理 p12，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#itersim-f11) · [原文](https://arxiv.org/pdf/2612.21875v1#page=12)。
+**F11，物理 p12，arXiv:2612.21875v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-itersim.md#itersim-f11) · [原文](https://arxiv.org/pdf/2612.21875v1#page=12)。
 
 **先看图：** 左两组的误差柱能否直接比高？45.2% 的柱为什么只到约12%？后面的 All 是另一组独立实验吗？
 
@@ -768,7 +768,7 @@ F8(a) 是另一项单机批次：32 CPU、64 GiB RAM 上的 1,024 次调用，�
 
 [![SDR-RDMA F10：固定丢失率扫描 Write size，以及固定128 MiB扫丢失率，分解 SR 超时与 EC fallback 概率。](../experimental/assets/arxiv-2025-sdr-rdma-F10.png)](../experimental/assets/arxiv-2025-sdr-rdma-F10.png)
 
-**F10，物理 p9，arXiv:2505.05366v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#sdr-rdma-f10) · [原文](https://arxiv.org/pdf/2505.05366v2#page=9)。
+**F10，物理 p9，arXiv:2505.05366v2，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-sdr-rdma.md#sdr-rdma-f10) · [原文](https://arxiv.org/pdf/2505.05366v2#page=9)。
 
 **先看图：** (d) 的 0.5 和 (b) 的 100 ms 可相加吗？32+8 编码的20%与25%分别用什么分母？
 
@@ -790,7 +790,7 @@ F10(a) 固定 Pdrop=10⁻⁵ 改变 Write bytes，纵轴平均完成 ms；(b,c,d
 
 [![SDR-RDMA F11：XOR/MDS 回退概率折线，以及 CPU 线程数与平均编码吞吐柱形图。](../experimental/assets/arxiv-2025-sdr-rdma-F11.png)](../experimental/assets/arxiv-2025-sdr-rdma-F11.png)
 
-**F11，物理 p9，arXiv:2505.05366v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#sdr-rdma-f11) · [原文](https://arxiv.org/pdf/2505.05366v2#page=9)。
+**F11，物理 p9，arXiv:2505.05366v2，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-sdr-rdma.md#sdr-rdma-f11) · [原文](https://arxiv.org/pdf/2505.05366v2#page=9)。
 
 **先看图：** 同为32+8的编码能否拥有相同恢复率？右图522 Gbit/s 是否代表网络吞吐？
 
@@ -810,7 +810,7 @@ F10(a) 固定 Pdrop=10⁻⁵ 改变 Write bytes，纵轴平均完成 ms；(b,c,d
 
 [![SDR-RDMA F13：ring Allreduce 在不同数据中心数与总 buffer 大小下，MDS EC 相对 SR RTO 的 P99.9 完成时间加速比。](../experimental/assets/arxiv-2025-sdr-rdma-F13.png)](../experimental/assets/arxiv-2025-sdr-rdma-F13.png)
 
-**F13，物理 p9，arXiv:2505.05366v2，样本外。** [署名与 CC BY 4.0](../experimental/README.md#sdr-rdma-f13) · [原文](https://arxiv.org/pdf/2505.05366v2#page=9)。
+**F13，物理 p9，arXiv:2505.05366v2，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-sdr-rdma.md#sdr-rdma-f13) · [原文](https://arxiv.org/pdf/2505.05366v2#page=9)。
 
 **先看图：** 左纵轴从4变8时，每阶段消息大小是否保持不变？加速比6.7是否意味着每个阶段都加速6.7倍？
 
@@ -830,7 +830,7 @@ F10(a) 固定 Pdrop=10⁻⁵ 改变 Write bytes，纵轴平均完成 ms；(b,c,d
 
 [![HI carbon F6：GA102 芯粒数量3–16的制造与封装隐含碳排放分项堆叠柱。](../experimental/assets/arxiv-2023-hi-carbon-F6.png)](../experimental/assets/arxiv-2023-hi-carbon-F6.png)
 
-**F6，物理 p8，arXiv:2306.09434v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hi-carbon-f6) · [原文](https://arxiv.org/pdf/2306.09434v1#page=8)。
+**F6，物理 p8，arXiv:2306.09434v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-hi-carbon.md#hi-carbon-f6) · [原文](https://arxiv.org/pdf/2306.09434v1#page=8)。
 
 **先看图：** Nc=16 的柱顶部是不是整张 GPU 生命周期的排放量？黄色分项增加为什么仍可能减少总量？
 
@@ -850,7 +850,7 @@ F10(a) 固定 Pdrop=10⁻⁵ 改变 Write bytes，纵轴平均完成 ms；(b,c,d
 
 [![HI carbon F7：四种封装方式、2/4/6/8 芯粒的 Package 与 Router 隐含碳分项。](../experimental/assets/arxiv-2023-hi-carbon-F7.png)](../experimental/assets/arxiv-2023-hi-carbon-F7.png)
 
-**F7，物理 p8，arXiv:2306.09434v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hi-carbon-f7) · [原文](https://arxiv.org/pdf/2306.09434v1#page=8)。
+**F7，物理 p8，arXiv:2306.09434v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-hi-carbon.md#hi-carbon-f7) · [原文](https://arxiv.org/pdf/2306.09434v1#page=8)。
 
 **先看图：** EMIB 2颗是否能直接与 RDL 8颗作等资源对照？最低碳排柱同时证明带宽最好吗？
 
@@ -870,7 +870,7 @@ F10(a) 固定 Pdrop=10⁻⁵ 改变 Write bytes，纵轴平均完成 ms；(b,c,d
 
 [![HI carbon F3：左为面积与制造碳成本的色块图，右为四种工艺下单片与四芯粒的归一化柱状图。](../experimental/assets/arxiv-2023-hi-carbon-F3.png)](../experimental/assets/arxiv-2023-hi-carbon-F3.png)
 
-**F3，物理 p3，arXiv:2306.09434v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hi-carbon-f3) · [原文](https://arxiv.org/pdf/2306.09434v1#page=3)。
+**F3，物理 p3，arXiv:2306.09434v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-hi-carbon.md#hi-carbon-f3) · [原文](https://arxiv.org/pdf/2306.09434v1#page=3)。
 
 **先看图：** 右面22 nm的橙柱最短，能否断定它的绝对碳排放最低？
 
@@ -890,7 +890,7 @@ F10(a) 固定 Pdrop=10⁻⁵ 改变 Write bytes，纵轴平均完成 ms；(b,c,d
 
 [![HI carbon F5：三面堆叠柱分别为制造及封装、单次SP&R设计、摊销后总隐含碳。](../experimental/assets/arxiv-2023-hi-carbon-F5.png)](../experimental/assets/arxiv-2023-hi-carbon-F5.png)
 
-**F5，物理 p7，arXiv:2306.09434v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#hi-carbon-f5) · [原文](https://arxiv.org/pdf/2306.09434v1#page=7)。
+**F5，物理 p7，arXiv:2306.09434v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-hi-carbon.md#hi-carbon-f5) · [原文](https://arxiv.org/pdf/2306.09434v1#page=7)。
 
 **先看图：** 三面纵轴都写 g CO₂ emission，是否可以把 (a) 与 (b) 的柱直接加起来得到 (c)？
 
@@ -910,7 +910,7 @@ F10(a) 固定 Pdrop=10⁻⁵ 改变 Write bytes，纵轴平均完成 ms；(b,c,d
 
 [![Chiplet-Gym F12：60、112芯粒与GPU的五个MLPerf模型吞吐、能效及三类归一化成本。](../experimental/assets/arxiv-2024-chiplet-gym-F12.png)](../experimental/assets/arxiv-2024-chiplet-gym-F12.png)
 
-**F12，物理 p12，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#chiplet-gym-f12) · [原文](https://arxiv.org/pdf/2406.00858v1#page=12)。
+**F12，物理 p12，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2024-chiplet-gym.md#chiplet-gym-f12) · [原文](https://arxiv.org/pdf/2406.00858v1#page=12)。
 
 **先看图：** 图注称128 chiplets，而图例称112；实际模型评估的是哪一个？60芯粒的0.013与1.62可以相加得到总成本比吗？
 
@@ -930,7 +930,7 @@ Table VI（物理p11）权重[1,1,0.1]下，64/128是搜索上界，选中60/112
 
 [![Chiplet-Gym F3：各工艺良率及单位良品面积成本双轴曲线、芯粒数与归一化延迟曲线。](../experimental/assets/arxiv-2024-chiplet-gym-F3.png)](../experimental/assets/arxiv-2024-chiplet-gym-F3.png)
 
-**F3，物理 p5，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#chiplet-gym-f3) · [原文](https://arxiv.org/pdf/2406.00858v1#page=5)。
+**F3，物理 p5，arXiv:2406.00858v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2024-chiplet-gym.md#chiplet-gym-f3) · [原文](https://arxiv.org/pdf/2406.00858v1#page=5)。
 
 **先看图：** 左图蓝实线和蓝虚线交叉的位置，是不是说明良率等于成本？
 
@@ -950,7 +950,7 @@ Table VI（物理p11）权重[1,1,0.1]下，64/128是搜索上界，选中60/112
 
 [![DCRA F8：五种工作负载R25/R26，SRAM、Dalorex、HBM三方案相对每美元吞吐与每瓦吞吐。](../experimental/assets/arxiv-2023-dcra-F8.png)](../experimental/assets/arxiv-2023-dcra-F8.png)
 
-**F8，物理 p10，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#dcra-f8) · [原文](https://arxiv.org/pdf/2311.15443v1#page=10)。
+**F8，物理 p10，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-dcra.md#dcra-f8) · [原文](https://arxiv.org/pdf/2311.15443v1#page=10)。
 
 **先看图：** R26的WCC橙柱在上面高于4，能否说DCRA-HBM跑得比SRAM快4倍？
 
@@ -972,7 +972,7 @@ Table VI（物理p11）权重[1,1,0.1]下，64/128是搜索上界，选中60/112
 
 [![DCRA F9：上SRAM、下HBM两组逻辑／内存／网络能耗占比，五工作负载与R25/R26。](../experimental/assets/arxiv-2023-dcra-F9.png)](../experimental/assets/arxiv-2023-dcra-F9.png)
 
-**F9，物理 p10，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#dcra-f9) · [原文](https://arxiv.org/pdf/2311.15443v1#page=10)。
+**F9，物理 p10，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-dcra.md#dcra-f9) · [原文](https://arxiv.org/pdf/2311.15443v1#page=10)。
 
 **先看图：** 下半面内存蓝柱达到80%，是不是证明HBM的绝对内存能耗高于SRAM？
 

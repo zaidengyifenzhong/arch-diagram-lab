@@ -28,9 +28,22 @@ def check():
             assert re.fullmatch(r'[0-9a-f]{64}', source['sha256'])
         else:
             assert len(source['git_blob']) == 40
-    readme = (folder / 'README.md').read_text()
-    # Bind each public source-page link to the section containing its image.
-    sections = re.split(r'^## ', readme, flags=re.M)
+    # Bind each public source-page link to the figure's own paper credit page.
+    public_pages = {}
+    for source_id in data['sources']:
+        page = folder / f'credits-{source_id}.md'
+        public_pages[source_id] = re.split(r'^## ', page.read_text(), flags=re.M)
+    expected_pages = {folder / f'credits-{source_id}.md' for source_id in data['sources']}
+    assert set(folder.glob('credits-*.md')) == expected_pages
+    all_public_assets = [
+        asset for sections in public_pages.values() for section in sections
+        for asset in re.findall(r'!\[[^\]]*\]\((assets/[^)]+)\)', section)
+    ]
+    assert sorted(all_public_assets) == sorted(f['asset'] for f in data['figures'])
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from scripts.build_experimental_credits import index
+    assert (folder / 'README.md').read_text() == index(), 'Credits index is stale'
     seen = set()
     paths = set()
     for f in data['figures']:
@@ -49,7 +62,7 @@ def check():
         x0, y0, x1, y1 = f['crop_box_pdf_points']
         assert 0 <= x0 < x1 and 0 <= y0 < y1
         image_pattern = r'!\[[^\]]*\]\(' + re.escape(f['asset']) + r'\)'
-        cards = [section for section in sections if re.search(image_pattern, section)]
+        cards = [section for section in public_pages[f['source_id']] if re.search(image_pattern, section)]
         assert len(cards) == 1, f"{f['id']}: expected one public image section"
         urls = re.findall(r'\]\((https://[^)]+)\)', cards[0])
         page_links = [url for url in urls if urlsplit(url).fragment.startswith('page=')]

@@ -9,7 +9,7 @@
 
 [![Nugget F2：Arm/x86的NPB程序区间分析开销，两排分别为Nugget与LoopPoint。](../experimental/assets/hpca-2026-nugget-F2.png)](../experimental/assets/hpca-2026-nugget-F2.png)
 
-**F2，物理 p7，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f2) · [原文](https://arxiv.org/pdf/2509.02873v2#page=7)。
+**F2，物理 p7，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-nugget.md#nugget-f2) · [原文](https://arxiv.org/pdf/2509.02873v2#page=7)。
 
 **先看图：** 同一个cg的蓝色118与橙色55497，是否能直接按柱子高度比？
 
@@ -28,7 +28,7 @@
 
 [![Nugget F3：不同工作负载区间分析slowdown，单线程和多线程分面，is-0标97.2。](../experimental/assets/hpca-2026-nugget-F3.png)](../experimental/assets/hpca-2026-nugget-F3.png)
 
-**F3，物理 p7，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f3) · [原文](https://arxiv.org/pdf/2509.02873v2#page=7)。
+**F3，物理 p7，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-nugget.md#nugget-f3) · [原文](https://arxiv.org/pdf/2509.02873v2#page=7)。
 
 **先看图：** 下排is-0柱截在50，真实开销是50倍吗？F2中is为何标95？
 
@@ -47,7 +47,7 @@
 
 [![VTC F9：五种模型组件、两种GPU与两种batch组合的绝对毫秒和相对VTC延迟。](../experimental/assets/osdi2026-vtc-F9.png)](../experimental/assets/osdi2026-vtc-F9.png)
 
-**F9，物理 p12，arXiv:2604.09558v2 PDF，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vtc-f9) · [原文](https://arxiv.org/pdf/2604.09558v2#page=12)。
+**F9，物理 p12，arXiv:2604.09558v2 PDF，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-vtc.md#vtc-f9) · [原文](https://arxiv.org/pdf/2604.09558v2#page=12)。
 
 **先看图：** A100、batch 16、Gemma 的 A 柱标32.3×；为什么柱高不是E的32.3倍？能否把五列的柱高直接排序？
 
@@ -66,7 +66,7 @@
 
 [![Bodega F16：Uniform和Zipfian两组YCSB，归一化吞吐和绝对读写延迟，图例标一致性差异。](../experimental/assets/osdi2026-bodega-F16.png)](../experimental/assets/osdi2026-bodega-F16.png)
 
-**F16，物理 p11，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f16) · [原文](https://arxiv.org/pdf/2509.07158v1#page=11)。
+**F16，物理 p11，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-bodega.md#bodega-f16) · [原文](https://arxiv.org/pdf/2509.07158v1#page=11)。
 
 **先看图：** 只看C列最高吞吐柱，能否说 stale etcd 与ZK提供同样的线性一致保证且更快？
 
@@ -85,7 +85,7 @@
 
 [![VLA Quantum F2：Grace GCC14、Grace Clang19、A64FX GCC12的五种量子线路，两组运行时间柱。](../experimental/assets/ipdps2026-vla-quantum-F2.png)](../experimental/assets/ipdps2026-vla-quantum-F2.png)
 
-**F2，物理 p3，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f2) · [原文](https://arxiv.org/pdf/2602.09604v3#page=3)。
+**F2，物理 p3，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2026-vla-quantum.md#vla-quantum-f2) · [原文](https://arxiv.org/pdf/2602.09604v3#page=3)。
 
 **先看图：** 图注称三个ARM平台，三个面板真的对应三种不同处理器吗？两种柱都很接近，意味着已获得加速吗？
 
@@ -104,7 +104,7 @@
 
 [![VLA Quantum F15：Grace 72线程标量 vs 32线程SVE；A64FX 48线程标量 vs 16线程SVE，对数秒轴及带符号百分比。](../experimental/assets/ipdps2026-vla-quantum-F15.png)](../experimental/assets/ipdps2026-vla-quantum-F15.png)
 
-**F15，物理 p11，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f15) · [原文](https://arxiv.org/pdf/2602.09604v3#page=11)。
+**F15，物理 p11，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2026-vla-quantum.md#vla-quantum-f15) · [原文](https://arxiv.org/pdf/2602.09604v3#page=11)。
 
 **先看图：** 两根柱差不多高，是否说明SVE没有收益？顶部正负标注和颜色是否足以说明谁更快？
 
@@ -123,7 +123,7 @@
 
 [![DCC F14：GPT3-13B和LLaMA2-33B，GPU、AttAccFull、AttAccFull+DCC的归一化能耗与阶段。](../experimental/assets/isca-2026-dcc-F14.png)](../experimental/assets/isca-2026-dcc-F14.png)
 
-**F14，物理 p13，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dcc-f14) · [原文](https://arxiv.org/pdf/2511.15503v5#page=13)。
+**F14，物理 p13，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dcc.md#dcc-f14) · [原文](https://arxiv.org/pdf/2511.15503v5#page=13)。
 
 **先看图：** F11是归一化时间，F14形状类似，是否可以据时间下降直接推断能耗同比下降？
 
@@ -142,7 +142,7 @@
 
 [![SAGe F16：五个输入与GMean，四种配置，0.1、1、10、100对数能耗降低倍数，以1为水平参考。](../experimental/assets/hpca-2026-sage-F16.png)](../experimental/assets/hpca-2026-sage-F16.png)
 
-**F16，物理 p13，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f16) · [原文](https://arxiv.org/pdf/2504.03732v4#page=13)。
+**F16，物理 p13，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-sage.md#sage-f16) · [原文](https://arxiv.org/pdf/2504.03732v4#page=13)。
 
 **先看图：** 蓝色柱向下是负能耗还是比参照耗能更多？能否从这里得到实际功率？
 
@@ -161,7 +161,7 @@
 
 [![CHIME F16：左六种预填充/解码批量组合的PCIe开销百分比；右四种配置的能耗堆叠，FC、Attn、BG、Other。](../experimental/assets/isca-2026-chime-F16.png)](../experimental/assets/isca-2026-chime-F16.png)
 
-**F16，物理 p12，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chime-f16) · [原文](https://arxiv.org/pdf/2504.17584v2#page=12)。
+**F16，物理 p12，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-chime.md#chime-f16) · [原文](https://arxiv.org/pdf/2504.17584v2#page=12)。
 
 **先看图：** PCIe开销百分点降低能否直接推出系统能耗降低同样比例？能耗面板的GPU柱真的为1吗？
 
@@ -180,7 +180,7 @@
 
 [![ZK-Flex F8，四个面板展示两种带宽下的NTT时间、相对性能、逐级消融及核心数与带宽扫描。](../experimental/assets/dac-2026-zkflex-F8.png)](../experimental/assets/dac-2026-zkflex-F8.png)
 
-**F8，物理 p6，arXiv:2606.03046v1，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#zkflex-f8) · [原文](https://arxiv.org/pdf/2606.03046v1#page=6)。
+**F8，物理 p6，arXiv:2606.03046v1，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-zkflex.md#zkflex-f8) · [原文](https://arxiv.org/pdf/2606.03046v1#page=6)。
 
 **先看图：** (a)与(b)的横纵轴分别是什么？(c)浅色柱是否是仅启用EC优化？(d)橙色折线是否也以秒为单位？
 
@@ -199,7 +199,7 @@
 
 [![BALBOA F11，FPGA预处理后直达GPU与经CPU内存复制两种延迟，柱间差值标注。](../experimental/assets/osdi2026-balboa-F11.png)](../experimental/assets/osdi2026-balboa-F11.png)
 
-**F11，物理 p12，arXiv:2507.20412v1，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#balboa-f11) · [原文](https://arxiv.org/pdf/2507.20412v1#page=12)。
+**F11，物理 p12，arXiv:2507.20412v1，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-balboa.md#balboa-f11) · [原文](https://arxiv.org/pdf/2507.20412v1#page=12)。
 
 **先看图：** 红柱是F10的CPU预处理版本吗？标记135μs是红柱的总时延还是两柱差值？
 
@@ -218,7 +218,7 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 
 [![VTC F1：数据中心与边缘GPU的计算／带宽比，按年份和对数纵轴展示。](../experimental/assets/osdi2026-vtc-F1.png)](../experimental/assets/osdi2026-vtc-F1.png)
 
-**F1，物理 p2，arXiv:2604.09558v2，固定样本论文独立数据图轨（F1规格派生数据、F2实测数值与图结构混合）。** [署名与 CC BY 4.0](../experimental/README.md#vtc-f1) · [原文](https://arxiv.org/pdf/2604.09558v2#page=2)。
+**F1，物理 p2，arXiv:2604.09558v2，固定样本论文独立数据图轨（F1规格派生数据、F2实测数值与图结构混合）。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-vtc.md#vtc-f1) · [原文](https://arxiv.org/pdf/2604.09558v2#page=2)。
 
 **先看图：** 蓝色H100和绿色AGX Orin是否能从纵轴直接比较同一种浮点操作的优势？年份之间线段是实测连续历史吗？
 
@@ -237,7 +237,7 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 
 [![SP2RINT F11：传递矩阵探测时间随metasurface规模变化的三条系列。](../experimental/assets/dac-2026-sp2rint-F11.png)](../experimental/assets/dac-2026-sp2rint-F11.png)
 
-**F11，物理 p14，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/README.md#sp2rint-f11) · [原文](https://arxiv.org/pdf/2505.18377v2#page=14)。
+**F11，物理 p14，arXiv:2505.18377v2，固定样本论文独立实验轨，精确长版。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sp2rint.md#sp2rint-f11) · [原文](https://arxiv.org/pdf/2505.18377v2#page=14)。
 
 **先看图：** 绿色接近零表示没有计算开销，还是有另一个并行资源假设？
 
@@ -256,7 +256,7 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 
 [![BALBOA F7：主机CPU与NIC数据通路AES处理的延迟柱与吞吐线，纵轴均对数。](../experimental/assets/osdi2026-balboa-F7.png)](../experimental/assets/osdi2026-balboa-F7.png)
 
-**F7，物理 p10，arXiv:2507.20412v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#balboa-f7) · [原文](https://arxiv.org/pdf/2507.20412v1#page=10)。
+**F7，物理 p10，arXiv:2507.20412v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-balboa.md#balboa-f7) · [原文](https://arxiv.org/pdf/2507.20412v1#page=10)。
 
 **先看图：** 柱顶之间的数字是误差线、倍数还是带单位的差值？上下两图的纵轴能直接相加吗？
 
@@ -275,7 +275,7 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 
 [![BALBOA F8：部署或不部署附加服务，两套吞吐折线和延迟柱形，左右独立纵轴。](../experimental/assets/osdi2026-balboa-F8.png)](../experimental/assets/osdi2026-balboa-F8.png)
 
-**F8，物理 p10，arXiv:2507.20412v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#balboa-f8) · [原文](https://arxiv.org/pdf/2507.20412v1#page=10)。
+**F8，物理 p10，arXiv:2507.20412v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-balboa.md#balboa-f8) · [原文](https://arxiv.org/pdf/2507.20412v1#page=10)。
 
 **先看图：** 红蓝折线与红蓝柱形分别对应哪个量？曲线接近能证明额外服务在所有部署下毫无开销吗？
 
@@ -294,7 +294,7 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 
 [![PCM F5：多个传输平台的PCM/native平均时间比及最小最大范围。](../experimental/assets/arxiv-2026-pcm-F5.png)](../experimental/assets/arxiv-2026-pcm-F5.png)
 
-**F5，物理 p8，arXiv:2610.13130v1，样本外独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#pcm-f5) · [原文](https://arxiv.org/pdf/2610.13130v1#page=8)。
+**F5，物理 p8，arXiv:2610.13130v1，样本外独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-pcm.md#pcm-f5) · [原文](https://arxiv.org/pdf/2610.13130v1#page=8)。
 
 **先看图：** 虚线1×对应什么？UCCL的CC I/O和TX+RX柱子能直接相减得到控制面线程耗时吗？
 
@@ -313,7 +313,7 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 
 [![GRAINS F18：SSD-G4/G5下IdealAccMem与GRN的不同查询规模及GMean相对加速柱。](../experimental/assets/isca-2026-grains-F18.png)](../experimental/assets/isca-2026-grains-F18.png)
 
-**F18，物理 p12，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f18) · [原文](https://arxiv.org/pdf/2606.26468v1#page=12)。
+**F18，物理 p12，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-grains.md#grains-f18) · [原文](https://arxiv.org/pdf/2606.26468v1#page=12)。
 
 **先看图：** IdealAccMem是理想内存模型，为什么GRN还可以比它快？F18和F16的倍数可直接相减吗？
 
@@ -332,7 +332,7 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 
 [![GRAINS F13：SSD-G4/G5各三个查询规模、GMean与Fulgor、MetaGraph、GRN-Ext、GRN四种方案，相对加速柱。](../experimental/assets/isca-2026-grains-F13.png)](../experimental/assets/isca-2026-grains-F13.png)
 
-**F13，物理 p11，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f13) · [原文](https://arxiv.org/pdf/2606.26468v1#page=11)。
+**F13，物理 p11，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-grains.md#grains-f13) · [原文](https://arxiv.org/pdf/2606.26468v1#page=11)。
 
 **先看图：** SSD-G5图的GRN倍率小于SSD-G4，能说明G5系统绝对运行时间更长吗？
 
@@ -351,7 +351,7 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 
 [![GRAINS F14：成本优化与性能优化系统的五种方案在QL/QM/QS与GMean上的加速柱。](../experimental/assets/isca-2026-grains-F14.png)](../experimental/assets/isca-2026-grains-F14.png)
 
-**F14，物理 p11，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f14) · [原文](https://arxiv.org/pdf/2606.26468v1#page=11)。
+**F14，物理 p11，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-grains.md#grains-f14) · [原文](https://arxiv.org/pdf/2606.26468v1#page=11)。
 
 **先看图：** 图例中$和$$$能不能当成具体价格来算每美元吞吐？为什么图有三个负载而正文提到代表性QM？
 
@@ -370,7 +370,7 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 
 [![GRAINS F19：无比对read mapping，SSD-G4/G5两面板、QL/QM/QS和GMean的相对加速分组柱。](../experimental/assets/isca-2026-grains-F19.png)](../experimental/assets/isca-2026-grains-F19.png)
 
-**F19，物理 p13，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f19) · [原文](https://arxiv.org/pdf/2606.26468v1#page=13)。
+**F19，物理 p13，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-grains.md#grains-f19) · [原文](https://arxiv.org/pdf/2606.26468v1#page=13)。
 
 **先看图：** F19和F13看起来几乎同型，为什么不能用两张图的柱高证明两种任务的绝对耗时相同？
 
@@ -389,7 +389,7 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 
 [![GRAINS F20：带SeGraM比对的read mapping三种组合，SSD-G4/G5与三种查询规模比较。](../experimental/assets/isca-2026-grains-F20.png)](../experimental/assets/isca-2026-grains-F20.png)
 
-**F20，物理 p13，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f20) · [原文](https://arxiv.org/pdf/2606.26468v1#page=13)。
+**F20，物理 p13，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-grains.md#grains-f20) · [原文](https://arxiv.org/pdf/2606.26468v1#page=13)。
 
 **先看图：** F20中每个方法都加上SeGraM，是三个加速器分别实际部署了吗？能否拿F19与F20的相对柱直接相减？
 
@@ -408,7 +408,7 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 
 [![Asterinas F6：动态映射与池化静态映射下块设备和网络设备带宽。](../experimental/assets/atc2025-asterinas-F6.png)](../experimental/assets/atc2025-asterinas-F6.png)
 
-**F6，物理 p11，arXiv:2506.03876v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#asterinas-f6) · [原文](https://arxiv.org/pdf/2506.03876v1#page=11)。
+**F6，物理 p11，arXiv:2506.03876v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-atc2025-asterinas.md#asterinas-f6) · [原文](https://arxiv.org/pdf/2506.03876v1#page=11)。
 
 **先看图：** 两个面板都是MB/s，是否可以直接用柱高推断两种设备之间的性能差？
 
@@ -427,7 +427,7 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 
 [![SCALE-Sim v3 F3：双对数散点与同配置连接线，分别按计算周期和内存占用优化。](../experimental/assets/arxiv-2025-scalesim-v3-F3.png)](../experimental/assets/arxiv-2025-scalesim-v3-F3.png)
 
-**F3，物理 p4，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#scale-sim-v3-f3) · [原文](https://arxiv.org/pdf/2504.15377v2#page=4)。
+**F3，物理 p4，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-scalesim-v3.md#scale-sim-v3-f3) · [原文](https://arxiv.org/pdf/2504.15377v2#page=4)。
 
 **先看图：** 同一条细线是否代表随时间执行的过程？两个分面的 Best Partition 有相同定义吗？
 
@@ -446,7 +446,7 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 
 [![SCALE-Sim v3 F15：128×128到8×8五种阵列，每组RCNN、ResNet50、ViT三条数据流能耗。](../experimental/assets/arxiv-2025-scalesim-v3-F15.png)](../experimental/assets/arxiv-2025-scalesim-v3-F15.png)
 
-**F15，物理 p10，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#scale-sim-v3-f15) · [原文](https://arxiv.org/pdf/2504.15377v2#page=10)。
+**F15，物理 p10，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-scalesim-v3.md#scale-sim-v3-f15) · [原文](https://arxiv.org/pdf/2504.15377v2#page=10)。
 
 **先看图：** 每个小面板最高的柱是否具有相同能耗？图里是不是仿真工具自身的耗电？
 
@@ -467,7 +467,7 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 
 [![PhotoFourier F8：8、16、32个PFCU的相对功率代理目标随广播数IB变化。](../experimental/assets/arxiv-2022-photofourier-F8.png)](../experimental/assets/arxiv-2022-photofourier-F8.png)
 
-**F8，物理 p7，arXiv:2211.05276v1，样本外光子卷积加速器论文实验／分析轨。** [署名与 CC BY 4.0](../experimental/README.md#photofourier-f8) · [原文](https://arxiv.org/pdf/2211.05276v1#page=7)。
+**F8，物理 p7，arXiv:2211.05276v1，样本外光子卷积加速器论文实验／分析轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2022-photofourier.md#photofourier-f8) · [原文](https://arxiv.org/pdf/2211.05276v1#page=7)。
 
 **先看图：** 32个PFCU的曲线在IB=23附近最低，为什么论文选择16或32，而不是23？
 

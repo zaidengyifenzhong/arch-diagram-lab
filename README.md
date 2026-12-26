@@ -4,7 +4,7 @@
 
 | 实验数据图 | 架构与机制图 |
 |---|---|
-| [<img src="experimental/assets/taco-2026-looppoint-F5.png" alt="LoopPoint F5：同一工作负载的模拟误差比较" width="360">](docs/experimental-validation.md#looppoint-f5)<br>LoopPoint F5 · ACM TACO 2026 作者稿 · CC BY 4.0 · [来源与署名](experimental/README.md#f5) | [<img src="gallery/assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png" alt="PIPM F6：主机、CXL 节点与映射表" width="360">](docs/design-systems.md#overview)<br>PIPM F6 · ASPLOS 2026 作者稿 · CC BY 4.0 · [来源与署名](gallery/papers/asplos-2026-pipm.md#f6) |
+| [<img src="experimental/assets/taco-2026-looppoint-F5.png" alt="LoopPoint F5：同一工作负载的模拟误差比较" width="360">](docs/experimental-validation.md#looppoint-f5)<br>LoopPoint F5 · ACM TACO 2026 作者稿 · CC BY 4.0 · [来源与署名](experimental/credits-taco-2026-looppoint.md#f5) | [<img src="gallery/assets/asplos-2026-pipm-F6-4ba81c7e9fa7bba7.png" alt="PIPM F6：主机、CXL 节点与映射表" width="360">](docs/design-systems.md#overview)<br>PIPM F6 · ASPLOS 2026 作者稿 · CC BY 4.0 · [来源与署名](gallery/papers/asplos-2026-pipm.md#f6) |
 | **[按问题扫览实验原图](docs/experimental-browse.md#browse-experiments)** · [按研究对象](catalog/by-object.md#experimental-by-object) | **[按问题扫览架构与机制原图](docs/design-browse.md#browse-design)** |
 | 原图：基线比较、参数扫描、时间序列、分解、分位数、误差条、[CDF](docs/experimental-sensitivity.md#opencxd-f6) 、[直方图](docs/experimental-sensitivity.md#opencxd-f11)、[箱线图](docs/experimental-sensitivity.md#gnn-stream-f6) 及 [热图](docs/experimental-sensitivity.md#deepserve-f6) | 架构总览、pipeline、数据与控制流、时序协议、局部表示 |
 | 从 [LoopPoint F5：同一工作负载怎样比较误差？](docs/experimental-validation.md#looppoint-f5) 开始 | 从 [PIPM：映射更新何时变成数据搬运？](docs/design-systems.md#overview) 开始 |

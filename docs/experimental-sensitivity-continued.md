@@ -9,7 +9,7 @@
 
 [![DCRA F5：128与32 tiles/HBM通道，七种SRAM配置的三排相对指标分组柱。](../experimental/assets/arxiv-2023-dcra-F5.png)](../experimental/assets/arxiv-2023-dcra-F5.png)
 
-**F5，物理 p9，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#dcra-f5) · [原文](https://arxiv.org/pdf/2311.15443v1#page=9)。
+**F5，物理 p9，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-dcra.md#dcra-f5) · [原文](https://arxiv.org/pdf/2311.15443v1#page=9)。
 
 **先看图：** 同样512KB的绿色与橙色柱，是否只改变了SRAM容量？
 
@@ -28,7 +28,7 @@
 
 [![DCRA F7：四档PU频率，WK/R22分组的吞吐和能效柱状图。](../experimental/assets/arxiv-2023-dcra-F7.png)](../experimental/assets/arxiv-2023-dcra-F7.png)
 
-**F7，物理 p9，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#dcra-f7) · [原文](https://arxiv.org/pdf/2311.15443v1#page=9)。
+**F7，物理 p9，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-dcra.md#dcra-f7) · [原文](https://arxiv.org/pdf/2311.15443v1#page=9)。
 
 **先看图：** 2GHz比1GHz高一倍，Geo两柱是否也相差一倍？
 
@@ -48,7 +48,7 @@
 
 [![ObNoCs F12：三种SoC在级别0–4的功率、ALM数量、逻辑寄存器数量分组柱。](../experimental/assets/arxiv-2023-obnocs-F12.png)](../experimental/assets/arxiv-2023-obnocs-F12.png)
 
-**F12，物理 p16，arXiv:2307.05815v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#obnocs-f12) · [原文](https://arxiv.org/pdf/2307.05815v1#page=16)。
+**F12，物理 p16，arXiv:2307.05815v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-obnocs.md#obnocs-f12) · [原文](https://arxiv.org/pdf/2307.05815v1#page=16)。
 
 **先看图：** 同一级别下三种SoC的柱子相近，能否直接推断相同的面积开销？
 
@@ -68,7 +68,7 @@ Table 1将等级0/I/II/III/IV对应0/2/4/8/16个router，而非等距增加的ro
 
 [![ObNoCs F13：MultiSoC/LUTSoC/FlashSoC分面，功率、逻辑寄存器、ALM相对开销折线。](../experimental/assets/arxiv-2023-obnocs-F13.png)](../experimental/assets/arxiv-2023-obnocs-F13.png)
 
-**F13，物理 p16，arXiv:2307.05815v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#obnocs-f13) · [原文](https://arxiv.org/pdf/2307.05815v1#page=16)。
+**F13，物理 p16，arXiv:2307.05815v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-obnocs.md#obnocs-f13) · [原文](https://arxiv.org/pdf/2307.05815v1#page=16)。
 
 **先看图：** 绿色折线为负，而蓝色为正，哪个结论能从F12进一步确认？
 
@@ -87,7 +87,7 @@ Table 1将等级0/I/II/III/IV对应0/2/4/8/16个router，而非等距增加的ro
 
 [![ObNoCs F14：LUTSoC各保护级别的Slack与Critical Path Overhead折线。](../experimental/assets/arxiv-2023-obnocs-F14.png)](../experimental/assets/arxiv-2023-obnocs-F14.png)
 
-**F14，物理 p17，arXiv:2307.05815v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#obnocs-f14) · [原文](https://arxiv.org/pdf/2307.05815v1#page=17)。
+**F14，物理 p17，arXiv:2307.05815v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-obnocs.md#obnocs-f14) · [原文](https://arxiv.org/pdf/2307.05815v1#page=17)。
 
 **先看图：** 红线11.27与绿线95.75可以相减为84.48个百分点吗？
 
@@ -107,7 +107,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![DCRA F10：WK/R22五应用，OQ2容量相对OQ1的1、4、8、16、32倍分组柱。](../experimental/assets/arxiv-2023-dcra-F10.png)](../experimental/assets/arxiv-2023-dcra-F10.png)
 
-**F10，物理 p11，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#dcra-f10) · [原文](https://arxiv.org/pdf/2311.15443v1#page=11)。
+**F10，物理 p11，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-dcra.md#dcra-f10) · [原文](https://arxiv.org/pdf/2311.15443v1#page=11)。
 
 **先看图：** SPMV的收益明显，能否把32倍容量说成32倍吞吐？
 
@@ -127,7 +127,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![DCRA F11：R26固定规模六应用，网格规模对吞吐、带宽、能效、成本及总消息跳数的对数曲线。](../experimental/assets/arxiv-2023-dcra-F11.png)](../experimental/assets/arxiv-2023-dcra-F11.png)
 
-**F11，物理 p11，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#dcra-f11) · [原文](https://arxiv.org/pdf/2311.15443v1#page=11)。
+**F11，物理 p11，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-dcra.md#dcra-f11) · [原文](https://arxiv.org/pdf/2311.15443v1#page=11)。
 
 **先看图：** 规模增大时绿色上升、蓝色下排却下降，能否据此认为链路速度变慢？
 
@@ -149,7 +149,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![Nugget F4：NPB七程序按1、4、8、16线程分组的区间分析slowdown。](../experimental/assets/hpca-2026-nugget-F4.png)](../experimental/assets/hpca-2026-nugget-F4.png)
 
-**F4，物理 p8，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#nugget-f4) · [原文](https://arxiv.org/pdf/2509.02873v2#page=8)。
+**F4，物理 p8，arXiv:2509.02873v2，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-nugget.md#nugget-f4) · [原文](https://arxiv.org/pdf/2509.02873v2#page=8)。
 
 **先看图：** 4线程ft比1线程更高，能直接说相对各自产生了多少开销吗？
 
@@ -169,7 +169,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![DCRA F6：三种PU/Tile粒度，WK/R22六应用的吞吐与能效分组柱。](../experimental/assets/arxiv-2023-dcra-F6.png)](../experimental/assets/arxiv-2023-dcra-F6.png)
 
-**F6，物理 p9，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/README.md#dcra-f6) · [原文](https://arxiv.org/pdf/2311.15443v1#page=9)。
+**F6，物理 p9，arXiv:2311.15443v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-dcra.md#dcra-f6) · [原文](https://arxiv.org/pdf/2311.15443v1#page=9)。
 
 **先看图：** 黄色方案的PAGE吞吐较高，是否因为系统配置了16倍的PU？
 
@@ -188,7 +188,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![BALBOA F4：READ和WRITE分行，吞吐曲线和延迟分组柱分列，三种端点组合。](../experimental/assets/osdi2026-balboa-F4.png)](../experimental/assets/osdi2026-balboa-F4.png)
 
-**F4，物理 p8，arXiv:2507.20412v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#balboa-f4) · [原文](https://arxiv.org/pdf/2507.20412v1#page=8)。
+**F4，物理 p8，arXiv:2507.20412v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-balboa.md#balboa-f4) · [原文](https://arxiv.org/pdf/2507.20412v1#page=8)。
 
 **先看图：** WRITE吞吐在32KiB附近饱和，为何不能用吞吐的倒数推出同一大小的延迟？
 
@@ -207,7 +207,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![Bodega F9：WAN环境同一key，三种写比例下的读延迟CDF及独立写延迟CDF。](../experimental/assets/osdi2026-bodega-F9.png)](../experimental/assets/osdi2026-bodega-F9.png)
 
-**F9，物理 p10，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f9) · [原文](https://arxiv.org/pdf/2509.07158v1#page=10)。
+**F9，物理 p10，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-bodega.md#bodega-f9) · [原文](https://arxiv.org/pdf/2509.07158v1#page=10)。
 
 **先看图：** 蓝色曲线在约0.8处出现平台，能否说这些点来自一个站点内部的延迟分布？
 
@@ -226,7 +226,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![Bodega F11：四种协议总吞吐随写比例1%–50%的变化。](../experimental/assets/osdi2026-bodega-F11.png)](../experimental/assets/osdi2026-bodega-F11.png)
 
-**F11，物理 p10，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f11) · [原文](https://arxiv.org/pdf/2509.07158v1#page=10)。
+**F11，物理 p10，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-bodega.md#bodega-f11) · [原文](https://arxiv.org/pdf/2509.07158v1#page=10)。
 
 **先看图：** 若PQR曲线近水平，而Bodega明显下降，能否得出PQR在所有写比例上都更好？
 
@@ -245,7 +245,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![Bodega F12：四种协议总请求率随value size的变化，图例与相邻F11共用。](../experimental/assets/osdi2026-bodega-F12.png)](../experimental/assets/osdi2026-bodega-F12.png)
 
-**F12，物理 p10，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f12) · [原文](https://arxiv.org/pdf/2509.07158v1#page=10)。
+**F12，物理 p10，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-bodega.md#bodega-f12) · [原文](https://arxiv.org/pdf/2509.07158v1#page=10)。
 
 **先看图：** F12的蓝线在大value处下降，是否能把它与F11拼成一条写比例曲线？
 
@@ -264,7 +264,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![Bodega F14：WI为起始响应者，逐步增加MA/SC/APT/UT后的读写平均毫秒与离散性。](../experimental/assets/osdi2026-bodega-F14.png)](../experimental/assets/osdi2026-bodega-F14.png)
 
-**F14，物理 p11，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f14) · [原文](https://arxiv.org/pdf/2509.07158v1#page=11)。
+**F14，物理 p11，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-bodega.md#bodega-f14) · [原文](https://arxiv.org/pdf/2509.07158v1#page=11)。
 
 **先看图：** 横轴+SC表示仅有SC负责读，还是在WI和MA基础上继续加入SC？
 
@@ -283,7 +283,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![Bodega F15：局部读启用键比例0–100%，读写平均毫秒及阴影。](../experimental/assets/osdi2026-bodega-F15.png)](../experimental/assets/osdi2026-bodega-F15.png)
 
-**F15，物理 p11，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f15) · [原文](https://arxiv.org/pdf/2509.07158v1#page=11)。
+**F15，物理 p11，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-bodega.md#bodega-f15) · [原文](https://arxiv.org/pdf/2509.07158v1#page=11)。
 
 **先看图：** 60%覆盖率是否表示60%的请求都是读请求？
 
@@ -302,7 +302,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![ucTrace F8：16/8节点和GPU/CPU PME的四组GROMACS通信拓扑视图、NIC放大与NVSHMEM过滤图。](../experimental/assets/ipdps2026-uctrace-F8.png)](../experimental/assets/ipdps2026-uctrace-F8.png)
 
-**F8，物理 p10，arXiv:2602.19084v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#uctrace-f8) · [原文](https://arxiv.org/pdf/2602.19084v1#page=10)。
+**F8，物理 p10，arXiv:2602.19084v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2026-uctrace.md#uctrace-f8) · [原文](https://arxiv.org/pdf/2602.19084v1#page=10)。
 
 **先看图：** 底部CPU PME与顶部GPU PME是不是只改了PME设备？最右NVSHMEM图是否表示系统有另一套物理互连？
 
@@ -321,7 +321,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![VLA Quantum F6：5种线路×3宿主，左轴运行毫秒、右轴性能增益，横轴qubit数。](../experimental/assets/ipdps2026-vla-quantum-F6.png)](../experimental/assets/ipdps2026-vla-quantum-F6.png)
 
-**F6，物理 p8，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f6) · [原文](https://arxiv.org/pdf/2602.09604v3#page=8)。
+**F6，物理 p8，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2026-vla-quantum.md#vla-quantum-f6) · [原文](https://arxiv.org/pdf/2602.09604v3#page=8)。
 
 **先看图：** 三排qubit数的范围是否相同？橙线的倍率是否是A64FX相对Grace的速度？
 
@@ -340,7 +340,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![VLA Quantum F10：三台ARM宿主，fused 2/3/4的归一化运行时间柱。](../experimental/assets/ipdps2026-vla-quantum-F10.png)](../experimental/assets/ipdps2026-vla-quantum-F10.png)
 
-**F10，物理 p9，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f10) · [原文](https://arxiv.org/pdf/2602.09604v3#page=9)。
+**F10，物理 p9，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2026-vla-quantum.md#vla-quantum-f10) · [原文](https://arxiv.org/pdf/2602.09604v3#page=9)。
 
 **先看图：** 哪个融合门数最好？三个面板同一横坐标位置一定是同一线路吗？
 
@@ -359,7 +359,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![VLA Quantum F11：Grace与A64FX上五种线路的fused 2/3/4算术强度。](../experimental/assets/ipdps2026-vla-quantum-F11.png)](../experimental/assets/ipdps2026-vla-quantum-F11.png)
 
-**F11，物理 p9，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f11) · [原文](https://arxiv.org/pdf/2602.09604v3#page=9)。
+**F11，物理 p9，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2026-vla-quantum.md#vla-quantum-f11) · [原文](https://arxiv.org/pdf/2602.09604v3#page=9)。
 
 **先看图：** 算术强度最大的一根柱是否就是F10耗时最低的配置？
 
@@ -378,7 +378,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![VLA Quantum F13：四平台强扩展，五种线路和灰色线性理想参照。](../experimental/assets/ipdps2026-vla-quantum-F13.png)](../experimental/assets/ipdps2026-vla-quantum-F13.png)
 
-**F13，物理 p10，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f13) · [原文](https://arxiv.org/pdf/2602.09604v3#page=10)。
+**F13，物理 p10，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2026-vla-quantum.md#vla-quantum-f13) · [原文](https://arxiv.org/pdf/2602.09604v3#page=10)。
 
 **先看图：** 横轴写qubits，纵轴写Runtime(s)，为什么线越高作者反而认为扩展越好？
 
@@ -397,7 +397,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![VLA Quantum F14：五种量子线路的GPU CUDA和CPU SVE对数runtime(s)曲线。](../experimental/assets/ipdps2026-vla-quantum-F14.png)](../experimental/assets/ipdps2026-vla-quantum-F14.png)
 
-**F14，物理 p11，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#vla-quantum-f14) · [原文](https://arxiv.org/pdf/2602.09604v3#page=11)。
+**F14，物理 p11，arXiv:2602.09604v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2026-vla-quantum.md#vla-quantum-f14) · [原文](https://arxiv.org/pdf/2602.09604v3#page=11)。
 
 **先看图：** Grover的CPU/GPU曲线发生交叉，能否说所有量子线路低于22 qubits时CPU都更快？
 
@@ -416,7 +416,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![DCC F8：ATTN、GEMV、RED三个面板，AttAcc和AttAcc+DCC相对GPU，红线1×。](../experimental/assets/isca-2026-dcc-F8.png)](../experimental/assets/isca-2026-dcc-F8.png)
 
-**F8，物理 p11，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dcc-f8) · [原文](https://arxiv.org/pdf/2511.15503v5#page=11)。
+**F8，物理 p11，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dcc.md#dcc-f8) · [原文](https://arxiv.org/pdf/2511.15503v5#page=11)。
 
 **先看图：** RED在1024时DCC柱0.99，已经接近红线，能否说此时超过GPU？10.35×又是相对谁？
 
@@ -435,7 +435,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![DCC F9：HBM-PIM和HBM-PIM+DCC的GEMV、RED、VA、RELU四面板，GPU-relative speedup。](../experimental/assets/isca-2026-dcc-F9.png)](../experimental/assets/isca-2026-dcc-F9.png)
 
-**F9，物理 p11，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dcc-f9) · [原文](https://arxiv.org/pdf/2511.15503v5#page=11)。
+**F9，物理 p11，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dcc.md#dcc-f9) · [原文](https://arxiv.org/pdf/2511.15503v5#page=11)。
 
 **先看图：** 为什么F8含ATTN而F9不含？F9是否证明每一种负载都比GPU快？
 
@@ -454,7 +454,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![DCC F10：HBM-PIM与AttAcc分别以默认后端为参照，输出维度与Batch Size 1/2/4/8。](../experimental/assets/isca-2026-dcc-F10.png)](../experimental/assets/isca-2026-dcc-F10.png)
 
-**F10，物理 p11，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dcc-f10) · [原文](https://arxiv.org/pdf/2511.15503v5#page=11)。
+**F10，物理 p11，arXiv:2511.15503v5，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dcc.md#dcc-f10) · [原文](https://arxiv.org/pdf/2511.15503v5#page=11)。
 
 **先看图：** F8的红线1×代表GPU；F10的同样红线代表什么？增大batch是否必然提高DCC倍率？
 
@@ -473,7 +473,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![SAGe F4：RS1至RS5、GMean，pigz、(N)Spr和Ideal三组归一化吞吐量柱，RS3超轴标注28.5。](../experimental/assets/hpca-2026-sage-F4.png)](../experimental/assets/hpca-2026-sage-F4.png)
 
-**F4，物理 p5，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f4) · [原文](https://arxiv.org/pdf/2504.03732v4#page=5)。
+**F4，物理 p5，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-sage.md#sage-f4) · [原文](https://arxiv.org/pdf/2504.03732v4#page=5)。
 
 **先看图：** Ideal 是实际实现还是反事实参照？RS3 的28.5应当怎样与5的轴上限一起读？
 
@@ -492,7 +492,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![SAGe F13：PCIe SSD、SATA SSD两个面板，五种输入与几何平均，八种配置速度比、1×虚线、超轴值。](../experimental/assets/hpca-2026-sage-F13.png)](../experimental/assets/hpca-2026-sage-F13.png)
 
-**F13，物理 p12，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f13) · [原文](https://arxiv.org/pdf/2504.03732v4#page=12)。
+**F13，物理 p12，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-sage.md#sage-f13) · [原文](https://arxiv.org/pdf/2504.03732v4#page=12)。
 
 **先看图：** 左右面板柱高相近时，可以直接认为绝对速度相同吗？
 
@@ -511,7 +511,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![SAGe F14：仅数据准备阶段，RS1至RS5、GMean，三种配置，对数speedup轴1、10、100。](../experimental/assets/hpca-2026-sage-F14.png)](../experimental/assets/hpca-2026-sage-F14.png)
 
-**F14，物理 p12，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f14) · [原文](https://arxiv.org/pdf/2504.03732v4#page=12)。
+**F14，物理 p12，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-sage.md#sage-f14) · [原文](https://arxiv.org/pdf/2504.03732v4#page=12)。
 
 **先看图：** 它为何不能与F13的柱值直接相除来估计其余阶段耗时？
 
@@ -530,7 +530,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![SAGe F15：RS1–RS5各含1、2、4个SSD，两种配置的对数速度比柱，分层横轴。](../experimental/assets/hpca-2026-sage-F15.png)](../experimental/assets/hpca-2026-sage-F15.png)
 
-**F15，物理 p13，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f15) · [原文](https://arxiv.org/pdf/2504.03732v4#page=13)。
+**F15，物理 p13，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-sage.md#sage-f15) · [原文](https://arxiv.org/pdf/2504.03732v4#page=13)。
 
 **先看图：** 2×与4×究竟指资源量还是测得的加速比？同一组增加资源一定使柱高翻倍吗？
 
@@ -549,7 +549,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![CHIME F11：四种请求轨迹×三个模型，六种配置的归一化吞吐量；OPT-66B两组GPU OOM。](../experimental/assets/isca-2026-chime-F11.png)](../experimental/assets/isca-2026-chime-F11.png)
 
-**F11，物理 p11，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chime-f11) · [原文](https://arxiv.org/pdf/2504.17584v2#page=11)。
+**F11，物理 p11，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-chime.md#chime-f11) · [原文](https://arxiv.org/pdf/2504.17584v2#page=11)。
 
 **先看图：** 为什么(a)/(b)中OPT-66B的CHIME柱等于1，却不代表与GPU一样快？
 
@@ -568,7 +568,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![CHIME F12：GPT-175B与QWEN-72B；GPU、HBM-PIM、C-20%至C-80%、CHIME，两种柱和折线。](../experimental/assets/isca-2026-chime-F12.png)](../experimental/assets/isca-2026-chime-F12.png)
 
-**F12，物理 p11，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chime-f12) · [原文](https://arxiv.org/pdf/2504.17584v2#page=11)。
+**F12，物理 p11，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-chime.md#chime-f12) · [原文](https://arxiv.org/pdf/2504.17584v2#page=11)。
 
 **先看图：** 为何批量持续变大，但吞吐量增长却逐步放缓？右轴折线是请求端延迟还是批延迟？
 
@@ -587,7 +587,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![CHIME F13：GPT-175B与QWEN-72B，Bw-only、Cap-only、Bw-Cap三种资源选择，1/2/4/8×。](../experimental/assets/isca-2026-chime-F13.png)](../experimental/assets/isca-2026-chime-F13.png)
 
-**F13，物理 p12，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chime-f13) · [原文](https://arxiv.org/pdf/2504.17584v2#page=12)。
+**F13，物理 p12，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-chime.md#chime-f13) · [原文](https://arxiv.org/pdf/2504.17584v2#page=12)。
 
 **先看图：** 8×是资源倍率还是吞吐量倍率？图中GPT-175B的两个单资源组与正文的次序一致吗？
 
@@ -606,7 +606,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![CHIME F15：GPT-175B和QWEN-72B，1×/1.5×/2×容量，以不同填充符号区分吞吐柱与TBT柱。](../experimental/assets/isca-2026-chime-F15.png)](../experimental/assets/isca-2026-chime-F15.png)
 
-**F15，物理 p12，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chime-f15) · [原文](https://arxiv.org/pdf/2504.17584v2#page=12)。
+**F15，物理 p12，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-chime.md#chime-f15) · [原文](https://arxiv.org/pdf/2504.17584v2#page=12)。
 
 **先看图：** 1×容量在两个模型中等同于同样多的内存吗？为什么吞吐和TBT数值相等时也不能互相替换？
 
@@ -625,7 +625,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![CHIME F3：容量GB与带宽TB/s等高色块，红星表示引用的硬件配置，多类器件扩展轨迹，纵轴断开。](../experimental/assets/isca-2026-chime-F3.png)](../experimental/assets/isca-2026-chime-F3.png)
 
-**F3，物理 p5，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chime-f3) · [原文](https://arxiv.org/pdf/2504.17584v2#page=5)。
+**F3，物理 p5，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-chime.md#chime-f3) · [原文](https://arxiv.org/pdf/2504.17584v2#page=5)。
 
 **先看图：** 带宽坐标上的白色断带意味着没有测量数据吗？红星上的值是不是各论文直接测得的性能？
 
@@ -644,7 +644,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![CHIME F4：四面板，同一容量/带宽空间下变化上下文或FC侧GPU，独立吞吐量色标。](../experimental/assets/isca-2026-chime-F4.png)](../experimental/assets/isca-2026-chime-F4.png)
 
-**F4，物理 p5，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chime-f4) · [原文](https://arxiv.org/pdf/2504.17584v2#page=5)。
+**F4，物理 p5，arXiv:2504.17584v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-chime.md#chime-f4) · [原文](https://arxiv.org/pdf/2504.17584v2#page=5)。
 
 **先看图：** (a)与(b)中同样的深紫色是不是相同K tokens/s？(c)/(d)只改了请求长度吗？
 
@@ -663,7 +663,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![四种宿主机、七类内核配置的编译时间和峰值内存两幅对齐折线图](../experimental/assets/asplos-2026-rteaal-F15.png)](../experimental/assets/asplos-2026-rteaal-F15.png)
 
-**F15，物理 p11，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#rteaal-f15) · [原文](https://arxiv.org/pdf/2601.18140v1#page=11)。
+**F15，物理 p11，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-rteaal.md#rteaal-f15) · [原文](https://arxiv.org/pdf/2601.18140v1#page=11)。
 
 **先看图：** 相邻点是实际经过的时间吗？上下两图可以相加吗？
 
@@ -682,7 +682,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![四种宿主机在同一 8 核 RocketChip 目标上的模拟耗时离散配置折线](../experimental/assets/asplos-2026-rteaal-F16.png)](../experimental/assets/asplos-2026-rteaal-F16.png)
 
-**F16，物理 p12，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#rteaal-f16) · [原文](https://arxiv.org/pdf/2601.18140v1#page=12)。
+**F16，物理 p12，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-rteaal.md#rteaal-f16) · [原文](https://arxiv.org/pdf/2601.18140v1#page=12)。
 
 **先看图：** F15 编译最省的配置是否一定模拟最快？哪个配置是所有宿主机的共同最优？
 
@@ -701,7 +701,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![七种内核随模拟 RocketChip 目标核数变化的线性秒数折线，RU 仅首点](../experimental/assets/asplos-2026-rteaal-F17.png)](../experimental/assets/asplos-2026-rteaal-F17.png)
 
-**F17，物理 p12，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#rteaal-f17) · [原文](https://arxiv.org/pdf/2601.18140v1#page=12)。
+**F17，物理 p12，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-rteaal.md#rteaal-f17) · [原文](https://arxiv.org/pdf/2601.18140v1#page=12)。
 
 **先看图：** r1–r24 是宿主机并行度吗？RU 后面的点是零还是缺失？
 
@@ -720,7 +720,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![Verilator、ESSENT 与 PSU 在 1–24 目标核下的模拟时间曲线](../experimental/assets/asplos-2026-rteaal-F18.png)](../experimental/assets/asplos-2026-rteaal-F18.png)
 
-**F18，物理 p13，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#rteaal-f18) · [原文](https://arxiv.org/pdf/2601.18140v1#page=13)。
+**F18，物理 p13，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-rteaal.md#rteaal-f18) · [原文](https://arxiv.org/pdf/2601.18140v1#page=13)。
 
 **先看图：** 同一个目标设计下，F18 的最低线是否意味着完整工具使用时间也最低？
 
@@ -739,7 +739,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![clang -O0 下三种模拟器的目标规模扫描，模拟时间纵轴最高10000秒](../experimental/assets/asplos-2026-rteaal-F19.png)](../experimental/assets/asplos-2026-rteaal-F19.png)
 
-**F19，物理 p13，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#rteaal-f19) · [原文](https://arxiv.org/pdf/2601.18140v1#page=13)。
+**F19，物理 p13，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-rteaal.md#rteaal-f19) · [原文](https://arxiv.org/pdf/2601.18140v1#page=13)。
 
 **先看图：** 与 F18 比较时，哪个变量发生改变？两幅图视觉斜率能直接比较吗？
 
@@ -758,7 +758,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![Intel Xeon 8 核目标 SmallBOOM 的三档 LLC 容量，Verilator=1 的分组柱图](../experimental/assets/asplos-2026-rteaal-F21.png)](../experimental/assets/asplos-2026-rteaal-F21.png)
 
-**F21，物理 p14，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#rteaal-f21) · [原文](https://arxiv.org/pdf/2601.18140v1#page=14)。
+**F21，物理 p14，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-rteaal.md#rteaal-f21) · [原文](https://arxiv.org/pdf/2601.18140v1#page=14)。
 
 **先看图：** LLC 是被模拟的缓存容量吗？三组柱高是否能推出绝对模拟耗时？
 
@@ -787,7 +787,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![两种模拟器在相同八类目标规模上各自的编译秒数和峰值内存 MB，两幅对数轴柱图](../experimental/assets/asplos-2026-rteaal-F8.png)](../experimental/assets/asplos-2026-rteaal-F8.png)
 
-**F8，物理 p5，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#rteaal-f8) · [原文](https://arxiv.org/pdf/2601.18140v1#page=5)。
+**F8，物理 p5，arXiv:2601.18140v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-rteaal.md#rteaal-f8) · [原文](https://arxiv.org/pdf/2601.18140v1#page=5)。
 
 **先看图：** F7 的前端改善伴随什么代价？上下两个数量级可以直接相乘或相加吗？
 
@@ -806,7 +806,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![两种软件分别绘制 SSD-G4、SSD-G5 和 No-I/O，三档输入规模的吞吐柱图](../experimental/assets/isca-2026-grains-F4.png)](../experimental/assets/isca-2026-grains-F4.png)
 
-**F4，物理 p5，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f4) · [原文](https://arxiv.org/pdf/2606.26468v1#page=5)。
+**F4，物理 p5，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-grains.md#grains-f4) · [原文](https://arxiv.org/pdf/2606.26468v1#page=5)。
 
 **先看图：** 两个面板中等高的 1 是同一个绝对吞吐吗？No-I/O 是一款真实 SSD 吗？
 
@@ -825,7 +825,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![两套软件对大小不同的数据库分别绘制三种存储配置的相对吞吐柱图](../experimental/assets/isca-2026-grains-F5.png)](../experimental/assets/isca-2026-grains-F5.png)
 
-**F5，物理 p5，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#grains-f5) · [原文](https://arxiv.org/pdf/2606.26468v1#page=5)。
+**F5，物理 p5，arXiv:2606.26468v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-grains.md#grains-f5) · [原文](https://arxiv.org/pdf/2606.26468v1#page=5)。
 
 **先看图：** F4 和 F5 的横轴分别是什么？(i) 与 (ii) 中左侧数据库的 GB 数为何不同？
 
@@ -844,7 +844,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![四个面板：双轴规模扫描、对数轴消融柱、两张对数横轴参数权衡](../experimental/assets/asplos-2025-tally-F7.png)](../experimental/assets/asplos-2025-tally-F7.png)
 
-**F7，物理 p12，arXiv:2410.07381v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#tally-f7) · [原文](https://arxiv.org/pdf/2410.07381v3#page=12)。
+**F7，物理 p12，arXiv:2410.07381v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2025-tally.md#tally-f7) · [原文](https://arxiv.org/pdf/2410.07381v3#page=12)。
 
 **先看图：** (a) 两条曲线为何不能判断交叉点含义？(b) 与 (c) 改变的是同一个变量吗？
 
@@ -863,7 +863,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![速度—精度曲线与 Clang 多配置对照](../experimental/assets/asplos-2025-chassis-F7.png)](../experimental/assets/asplos-2025-chassis-F7.png)
 
-**F7，物理 p9，arXiv:2410.14025v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chassis-f7) · [原文](https://arxiv.org/pdf/2410.14025v3#page=9)。
+**F7，物理 p9，arXiv:2410.14025v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2025-chassis.md#chassis-f7) · [原文](https://arxiv.org/pdf/2410.14025v3#page=9)。
 
 **先看图：** 曲线上最右点一定最好吗？黑叉和橙色加号为什么不构成同样的连续曲线？
 
@@ -882,7 +882,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![九种目标各自的 Pareto 前沿及输入程序基线](../experimental/assets/asplos-2025-chassis-F8.png)](../experimental/assets/asplos-2025-chassis-F8.png)
 
-**F8，物理 p9，arXiv:2410.14025v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chassis-f8) · [原文](https://arxiv.org/pdf/2410.14025v3#page=9)。
+**F8，物理 p9，arXiv:2410.14025v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2025-chassis.md#chassis-f8) · [原文](https://arxiv.org/pdf/2410.14025v3#page=9)。
 
 **先看图：** 每个面板黑方块的纵值都为1，能据此比较 AVX 与 Python 的绝对耗时吗？
 
@@ -901,7 +901,7 @@ F14仅为LUTSoC。横轴等级0–4对应Table 1的0、2、4、8、16个router�
 
 [![九个按同等精度 Herbie 输出重归一化的速度比面板](../experimental/assets/asplos-2025-chassis-F9.png)](../experimental/assets/asplos-2025-chassis-F9.png)
 
-**F9，物理 p10，arXiv:2410.14025v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#chassis-f9) · [原文](https://arxiv.org/pdf/2410.14025v3#page=10)。
+**F9，物理 p10，arXiv:2410.14025v3，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2025-chassis.md#chassis-f9) · [原文](https://arxiv.org/pdf/2410.14025v3#page=10)。
 
 **先看图：** 同一结果换参照后为什么高精度端可能低于1？
 
@@ -920,7 +920,7 @@ F9 与 F8 使用同一数据，但按达到给定精度的 Herbie 输出程序�
 
 [![三组信号质量、不同冗余字节数下的纠错前后错误率折线](../experimental/assets/isca-2026-dicephy-F5.png)](../experimental/assets/isca-2026-dicephy-F5.png)
 
-**F5，物理 p4，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f5) · [原文](https://arxiv.org/pdf/2607.24221v2#page=4)。
+**F5，物理 p4，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dicephy.md#dicephy-f5) · [原文](https://arxiv.org/pdf/2607.24221v2#page=4)。
 
 **先看图：** 最下方的线近似贴底，能直接把三个子图中的改善量作大小比较吗？
 
@@ -939,7 +939,7 @@ F9 与 F8 使用同一数据，但按达到给定精度的 Herbie 输出程序�
 
 [![纠错前后 flit 错误率随基线信号质量变化的对数折线](../experimental/assets/isca-2026-dicephy-F9.png)](../experimental/assets/isca-2026-dicephy-F9.png)
 
-**F9，物理 p6，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f9) · [原文](https://arxiv.org/pdf/2607.24221v2#page=6)。
+**F9，物理 p6，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dicephy.md#dicephy-f9) · [原文](https://arxiv.org/pdf/2607.24221v2#page=6)。
 
 **先看图：** 对数坐标底部的一串点就是精确零吗？横坐标是包含串扰后的有效信号质量吗？
 
@@ -958,7 +958,7 @@ F9 与 F8 使用同一数据，但按达到给定精度的 Herbie 输出程序�
 
 [![两种信号质量与四种冗余配置的迭代分布小提琴图](../experimental/assets/isca-2026-dicephy-F10.png)](../experimental/assets/isca-2026-dicephy-F10.png)
 
-**F10，物理 p8，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f10) · [原文](https://arxiv.org/pdf/2607.24221v2#page=8)。
+**F10，物理 p8，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dicephy.md#dicephy-f10) · [原文](https://arxiv.org/pdf/2607.24221v2#page=8)。
 
 **先看图：** 低信号质量下迭代少就说明译码更可靠吗？
 
@@ -977,7 +977,7 @@ F9 与 F8 使用同一数据，但按达到给定精度的 Herbie 输出程序�
 
 [![六种基线信号质量下逐应用前置 flit 错误率对数柱组](../experimental/assets/isca-2026-dicephy-F13.png)](../experimental/assets/isca-2026-dicephy-F13.png)
 
-**F13，物理 p10，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f13) · [原文](https://arxiv.org/pdf/2607.24221v2#page=10)。
+**F13，物理 p10，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dicephy.md#dicephy-f13) · [原文](https://arxiv.org/pdf/2607.24221v2#page=10)。
 
 **先看图：** 哪个因素是横轴分类，哪个是图例扫描？绿色柱意味着单独的另一种算法吗？
 
@@ -996,7 +996,7 @@ F9 与 F8 使用同一数据，但按达到给定精度的 Herbie 输出程序�
 
 [![纠错后六种信号质量与各应用的对数柱形图](../experimental/assets/isca-2026-dicephy-F14.png)](../experimental/assets/isca-2026-dicephy-F14.png)
 
-**F14，物理 p10，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f14) · [原文](https://arxiv.org/pdf/2607.24221v2#page=10)。
+**F14，物理 p10，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dicephy.md#dicephy-f14) · [原文](https://arxiv.org/pdf/2607.24221v2#page=10)。
 
 **先看图：** 为何某些柱在纠错后不见了？可否直接用柱高差算被纠正的百分比？
 
@@ -1015,7 +1015,7 @@ F9 与 F8 使用同一数据，但按达到给定精度的 Herbie 输出程序�
 
 [![逐负载分组柱对比2到32 symbols/cycle的目标包延迟](../experimental/assets/isca-2026-dicephy-F15.png)](../experimental/assets/isca-2026-dicephy-F15.png)
 
-**F15，物理 p11，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f15) · [原文](https://arxiv.org/pdf/2607.24221v2#page=11)。
+**F15，物理 p11，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dicephy.md#dicephy-f15) · [原文](https://arxiv.org/pdf/2607.24221v2#page=11)。
 
 **先看图：** 符号每周期与物理线路每秒传输次数可以直接等同吗？
 
@@ -1034,7 +1034,7 @@ F9 与 F8 使用同一数据，但按达到给定精度的 Herbie 输出程序�
 
 [![相同链路配置与负载下的归一化应用执行时间柱](../experimental/assets/isca-2026-dicephy-F16.png)](../experimental/assets/isca-2026-dicephy-F16.png)
 
-**F16，物理 p11，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f16) · [原文](https://arxiv.org/pdf/2607.24221v2#page=11)。
+**F16，物理 p11，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dicephy.md#dicephy-f16) · [原文](https://arxiv.org/pdf/2607.24221v2#page=11)。
 
 **先看图：** F15 包延迟减半是否必然令 F16 程序时间减半？
 
@@ -1053,7 +1053,7 @@ F9 与 F8 使用同一数据，但按达到给定精度的 Herbie 输出程序�
 
 [![1、3、5周期配置下各负载的目标网络延迟分组柱](../experimental/assets/isca-2026-dicephy-F17.png)](../experimental/assets/isca-2026-dicephy-F17.png)
 
-**F17，物理 p11，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f17) · [原文](https://arxiv.org/pdf/2607.24221v2#page=11)。
+**F17，物理 p11，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dicephy.md#dicephy-f17) · [原文](https://arxiv.org/pdf/2607.24221v2#page=11)。
 
 **先看图：** 图注写 IOD link latency，正文讲的是 router latency，能直接当物理链路传播时间看吗？
 
@@ -1072,7 +1072,7 @@ F9 与 F8 使用同一数据，但按达到给定精度的 Herbie 输出程序�
 
 [![同一1、3、5周期配置的归一化执行时间](../experimental/assets/isca-2026-dicephy-F18.png)](../experimental/assets/isca-2026-dicephy-F18.png)
 
-**F18，物理 p11，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f18) · [原文](https://arxiv.org/pdf/2607.24221v2#page=11)。
+**F18，物理 p11，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dicephy.md#dicephy-f18) · [原文](https://arxiv.org/pdf/2607.24221v2#page=11)。
 
 **先看图：** 每个负载都受相同百分比影响吗？1-cycle柱等于程序运行了1周期吗？
 
@@ -1091,7 +1091,7 @@ F9 与 F8 使用同一数据，但按达到给定精度的 Herbie 输出程序�
 
 [![单片、Garnet/DICE及全局/局部共享LLC五组的归一化平均包延迟](../experimental/assets/isca-2026-dicephy-F19.png)](../experimental/assets/isca-2026-dicephy-F19.png)
 
-**F19，物理 p12，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f19) · [原文](https://arxiv.org/pdf/2607.24221v2#page=12)。
+**F19，物理 p12，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dicephy.md#dicephy-f19) · [原文](https://arxiv.org/pdf/2607.24221v2#page=12)。
 
 **先看图：** GS／LS表示模型不同，还是缓存共享组织不同？
 
@@ -1110,7 +1110,7 @@ F9 与 F8 使用同一数据，但按达到给定精度的 Herbie 输出程序�
 
 [![同五组缓存组织及模拟器模型的归一化执行时间](../experimental/assets/isca-2026-dicephy-F20.png)](../experimental/assets/isca-2026-dicephy-F20.png)
 
-**F20，物理 p12，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#dicephy-f20) · [原文](https://arxiv.org/pdf/2607.24221v2#page=12)。
+**F20，物理 p12，arXiv:2607.24221v2，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-dicephy.md#dicephy-f20) · [原文](https://arxiv.org/pdf/2607.24221v2#page=12)。
 
 **先看图：** 为什么 F19 某些平均包延迟高出数倍，F20 的程序时间却不等比例增长？
 
@@ -1129,7 +1129,7 @@ F9 与 F8 使用同一数据，但按达到给定精度的 Herbie 输出程序�
 
 [![BP-SF F12，每轮逻辑错误率反向对数横轴与串行迭代数对数纵轴，成对均值及Worst曲线。](../experimental/assets/hpca-2026-bpsf-F12.png)](../experimental/assets/hpca-2026-bpsf-F12.png)
 
-**F12，物理 p9，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f12) · [原文](https://arxiv.org/pdf/2507.00254v3#page=9)。
+**F12，物理 p9，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-bpsf.md#bpsf-f12) · [原文](https://arxiv.org/pdf/2507.00254v3#page=9)。
 
 **先看图：** 向右走表示错误率增加还是降低？虚线是否像F13一样指后处理阶段平均值？
 
@@ -1148,7 +1148,7 @@ F12横轴从10⁻¹降至10⁻⁴，向右代表更低逻辑错误率；纵轴�
 
 [![BP-SF F13，四种问题规模下两种方法总体平均时间与失败后条件时间。](../experimental/assets/hpca-2026-bpsf-F13.png)](../experimental/assets/hpca-2026-bpsf-F13.png)
 
-**F13，物理 p9，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bpsf-f13) · [原文](https://arxiv.org/pdf/2507.00254v3#page=9)。
+**F13，物理 p9，arXiv:2507.00254v3，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2026-bpsf.md#bpsf-f13) · [原文](https://arxiv.org/pdf/2507.00254v3#page=9)。
 
 **先看图：** 为什么顶部虚线可能比实线高一个数量级？能否把实线减去虚线得到初始阶段的时间？
 
@@ -1167,7 +1167,7 @@ F12横轴从10⁻¹降至10⁻⁴，向右代表更低逻辑错误率；纵轴�
 
 [![BALBOA F10，预处理+传输吞吐随缓冲区大小变化，垂线标两条件差值。](../experimental/assets/osdi2026-balboa-F10.png)](../experimental/assets/osdi2026-balboa-F10.png)
 
-**F10，物理 p12，arXiv:2507.20412v1，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#balboa-f10) · [原文](https://arxiv.org/pdf/2507.20412v1#page=12)。
+**F10，物理 p12，arXiv:2507.20412v1，固定样本论文的独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-osdi2026-balboa.md#balboa-f10) · [原文](https://arxiv.org/pdf/2507.20412v1#page=12)。
 
 **先看图：** 图中竖排的8010MB/s是否为加速比？改变了预处理位置之外还有没有改变传输路径？
 
