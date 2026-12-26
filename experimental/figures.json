@@ -13402,6 +13402,158 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.4、Appendix D.1：epoch100 checkpoint，ρ=16、η=4，第五stage attention输出的梯度幅值。每(method, layer)分别除以其峰值，图显示分布形状而非绝对梯度大小；固定子空间方法边界h=64后被压低，CoverPipe在多方向保持非零信号；F12补其他layer。不能从归一化曲线推出各层绝对梯度或任务精度相同，更不是每个样本统一收到全部方向。"
+    },
+    {
+      "id": "arxiv-2026-coverpipe-f8",
+      "source_id": "arxiv-2026-coverpipe",
+      "figure": "F8",
+      "physical_page": 22,
+      "asset": "assets/arxiv-2026-coverpipe-F8.png",
+      "sha256": "35ff29566c03f50f369ab370e0d00142f7dd7f091446c5abb99c34f8d2491bfa",
+      "width": 2424,
+      "height": 1434,
+      "crop_box_pdf_points": [
+        104,
+        77,
+        508,
+        316
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Appendix D.1说明F8就是F3(a/b)的底层曲线，非另一组重复实验。每方法以tokens seen除以实测平均throughput换为wall-clock，截取10小时；F3末值取近10h的20个记录epoch平均。每行固定模型（Dense200M、MoE690M），每列带宽60/100/200/500Mbps，各选η见Table5。相同估计时间可对应不同token数量与训练进展；该轨迹不表示每一步 wall-clock 被独立计时。"
+    },
+    {
+      "id": "arxiv-2026-coverpipe-f9",
+      "source_id": "arxiv-2026-coverpipe",
+      "figure": "F9",
+      "physical_page": 23,
+      "asset": "assets/arxiv-2026-coverpipe-F9.png",
+      "sha256": "799a1b6faa7be025db4f7e89b8f9f348da7e6e98dc3d9500a4e199a992dc33bd",
+      "width": 1710,
+      "height": 546,
+      "crop_box_pdf_points": [
+        163,
+        78,
+        448,
+        169
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Appendix D.1 F9是F4a底层数据，SSN、ResBM、TokenTopK（即CoverPipe η=0）三面板，每条ρ=8/16/32/64/128；各方法各ρ使用独立调优lr。F4a有无压缩参考线但F9不展示该曲线。120K步约3.9B tokens，D.1 末20记录epoch的EMA(λ=.9)均值用于汇总。不是按真实时间比较收敛，也无需把F9的15条曲线当作15个独立seed。"
+    },
+    {
+      "id": "arxiv-2026-coverpipe-f10",
+      "source_id": "arxiv-2026-coverpipe",
+      "figure": "F10",
+      "physical_page": 23,
+      "asset": "assets/arxiv-2026-coverpipe-F10.png",
+      "sha256": "f87efa6ea1856831d39517c6fa4ebbbdfec356b3a79853550de57e3786d3c684",
+      "width": 2388,
+      "height": 450,
+      "crop_box_pdf_points": [
+        107,
+        221,
+        505,
+        296
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "D.1 F10为F4b底层曲线，ρ=8/16/32/64/128五面板，各η=0/8/16/32/64/128，全部固定lr=.001（包含η=0）。坐标tokens seen B及validation loss，末20记录epoch的EMA(λ=.9)均值形成F4b。η是额外的BF16-sized slots/token，不含在主路径ρ中；固定token实验的单GPU逻辑stage不直接证明低带宽环境额外传输均能藏在空闲窗口。"
+    },
+    {
+      "id": "arxiv-2026-coverpipe-f11",
+      "source_id": "arxiv-2026-coverpipe",
+      "figure": "F11",
+      "physical_page": 23,
+      "asset": "assets/arxiv-2026-coverpipe-F11.png",
+      "sha256": "9728d8d5121bfddfc41162ac33d286aaff2ecea89fe16eb0dc2ec36345745d7d",
+      "width": 1770,
+      "height": 612,
+      "crop_box_pdf_points": [
+        157,
+        463,
+        452,
+        565
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Appendix C.4/Table4、D.1：F11是F5底层曲线，层数4/8/16、H=512/1024/2048、65.1M/205.7M/1028M参数，边界3/7/15；共同ρ=32、η=0和120K步。最佳lr曲线EMA(.9)；模型宽度与深度共同变化。应在每面板内看压缩vs本尺寸baseline差，而非把跨面板绝对loss下降全归因于压缩。F5最终差距0.47→0.31→0.25不构成不同模型训练速度或统计显著性证据。"
+    },
+    {
+      "id": "arxiv-2026-coverpipe-f12",
+      "source_id": "arxiv-2026-coverpipe",
+      "figure": "F12",
+      "physical_page": 24,
+      "asset": "assets/arxiv-2026-coverpipe-F12.png",
+      "sha256": "76cbec625f2612eb877d55596c713971c487339f89d3c198a63f1cf371b0a5ff",
+      "width": 2382,
+      "height": 2322,
+      "crop_box_pdf_points": [
+        110,
+        76,
+        507,
+        463
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "D.1，epoch100，ρ=16、η=4，F7正文称第五stage，F12原图行标0,1,2,3,4,6,7（缺layer5）；编号对应关系不明确，照实保留。每(method,layer)分别峰值归一化；虚线h=64为固定保留子空间界线。图中边缘layer0/7的SSN/ResBM残余梯度分布较中间层更宽，不能说所有层的补空间都为零。不能从这些图推出绝对梯度、跨seed稳定性或所有时间点均成立。"
+    },
+    {
+      "id": "arxiv-2026-coverpipe-f13",
+      "source_id": "arxiv-2026-coverpipe",
+      "figure": "F13",
+      "physical_page": 25,
+      "asset": "assets/arxiv-2026-coverpipe-F13.png",
+      "sha256": "3cf7b652c195487ffb25bc252dfe3cb2dde59aab57b0a7d0e412ba7984bbdab2",
+      "width": 2382,
+      "height": 474,
+      "crop_box_pdf_points": [
+        108,
+        81,
+        505,
+        160
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "D.2 F13与F3同配置。左面板无压缩跨60、100、200、500、100,000 Mbps的平均TPS；左图带宽横轴呈对数间距，应按刻度而非线性距离读数。后四面板分别固定60/100/200/500Mbps，比较SSN、ResBM及TokenTopK η=8/16/32/64，红色虚线是每面板SSN TPS×0.98，不是误差条。按最大仍在阈值之上的η选取 Table5 Dense 8/8/16/32，不能把100,000Mbps参考误读为第五个同配置压缩组。"
+    },
+    {
+      "id": "arxiv-2026-coverpipe-f14",
+      "source_id": "arxiv-2026-coverpipe",
+      "figure": "F14",
+      "physical_page": 25,
+      "asset": "assets/arxiv-2026-coverpipe-F14.png",
+      "sha256": "5a85451020f7da11cd4a2343cceac42c9e2354af2ff9b08b77d5b94524a62a99",
+      "width": 2382,
+      "height": 486,
+      "crop_box_pdf_points": [
+        108,
+        213,
+        505,
+        294
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F14同F13版式，D.1/Table5在60/100/200/500Mbps选η=16/16/32/64，Dense为8/8/16/32；每面板按最大仍不低于SSN TPS×.98选择。MoE top2专家计算时窗增大，容纳较大η；D.2正文误写clear threshold at a smaller η，和Table5较大可选η方向不一致，保留原文与选择规则并分别解释。绝对TPS因模型计算量不同不能用相同带宽直接计算通信方法跨模型加速。"
+    },
+    {
+      "id": "arxiv-2026-coverpipe-f15",
+      "source_id": "arxiv-2026-coverpipe",
+      "figure": "F15",
+      "physical_page": 26,
+      "asset": "assets/arxiv-2026-coverpipe-F15.png",
+      "sha256": "fe2d5e988cdbe70d708f75b6d4988430f65c428809058e2e8d9a35c20f8aa13b",
+      "width": 2388,
+      "height": 780,
+      "crop_box_pdf_points": [
+        107,
+        296,
+        505,
+        426
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "D.2：复用Aboudib等工作浅宽2.03B、8 blocks、H=4096、ρ=100（h=40）、5B tokens配置（约2.5 tokens/param），但数据OpenWebText而非C4、warmup/衰减和clip设置不同；作者明确绝对loss不可跨论文比。F15a 五种模型含AdamW/Muon，顺序匹配（ResBM领先SSN，Muon优于AdamW，uncompressed最好）。F15b CoverPipe统一AdamW、η=0/20/40/81，曲线EMA=.9；是作者实现下的相对结论，不是独立复现实验或硬件吞吐图。"
     }
   ],
   "sources": {
@@ -15661,8 +15813,8 @@
       "url": "https://arxiv.org/pdf/2612.36109v1",
       "bytes": 2591734,
       "sha256": "a6702a12a14446d219f5e0877a4062cb732957a902415514f78c5a23f38233fb",
-      "license_evidence": "Exact v1 CC BY 4.0; F3–F7 inspected; no separate third-party figure attribution indicated.",
-      "modifications": "F3–F7 complete plots cropped at 432dpi; overall captions excluded and panel labels retained.",
+      "license_evidence": "Exact v1 CC BY 4.0; F3–F7 inspected; no separate third-party figure attribution indicated. Same exact arXiv v1 paper-level CC BY 4.0; F8–F15 inspected with no separate third-party figure credit.",
+      "modifications": "F3–F7 complete plots cropped at 432dpi; overall captions excluded and panel labels retained. F8–F15 complete multi-panel figures cropped at 432dpi, overall captions excluded; labels, legends retained.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

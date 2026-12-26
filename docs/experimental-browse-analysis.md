@@ -11,6 +11,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **CoverPipe：各层归一化梯度方向分布**<br>[<img src="../experimental/assets/arxiv-2026-coverpipe-F12.png" alt="七个layer的四方法梯度轮廓矩阵和h=64边界" width="260">](../experimental/assets/arxiv-2026-coverpipe-F12.png)<br>[读法](experimental-system-performance-continued.md#coverpipe-f12) · [署名](../experimental/credits-arxiv-2026-coverpipe.md#coverpipe-f12) | 层×方法矩阵适合展示规律与例外，统一坐标但说明逐面板归一化；保留layer编号与原文映射的不明确处。 |
 | **CoverPipe：隐藏方向激活梯度的归一化空间轮廓**<br>[<img src="../experimental/assets/arxiv-2026-coverpipe-F7.png" alt="四方法第五stage attention输出梯度绝对值随hidden index" width="260">](../experimental/assets/arxiv-2026-coverpipe-F7.png)<br>[读法](experimental-system-performance-continued.md#coverpipe-f7) · [署名](../experimental/credits-arxiv-2026-coverpipe.md#coverpipe-f7) | 按坐标索引的小倍图适合查看集中或抑制的空间模式，但逐曲线归一化必须明示；绝对比较另保留尺度。 |
 | **AgentFS：编程搜索与强化学习的状态编排成本**<br>[<img src="../experimental/assets/arxiv-2026-agentfs-F14.png" alt="不同平台和任务的状态耗时对数柱，对照完整波次和仅checkpoint下界" width="260">](../experimental/assets/arxiv-2026-agentfs-F14.png)<br>[读法](experimental-system-performance-continued.md#agentfs-f14) · [署名](../experimental/credits-arxiv-2026-agentfs.md#agentfs-f14) | 分别给平台和任务分面，操作覆盖范围不同需在标签里注明完整波次与下界，不包装为同工作量平均加速。 |
 | **AgentFS：准入成本与镜像层复用的动机证据**<br>[<img src="../experimental/assets/arxiv-2026-agentfs-F2.png" alt="准入阶段堆叠柱、固定64MiB文件数扫描与层复用容量柱" width="260">](../experimental/assets/arxiv-2026-agentfs-F2.png)<br>[读法](experimental-system-performance-continued.md#agentfs-f2) · [署名](../experimental/credits-arxiv-2026-agentfs.md#agentfs-f2) | 动机页把时间分解、受控参数扫描、数据分布并排，维持独立单位及分母，说明测试层级。 |

@@ -666,3 +666,155 @@ Appendix C.4 Table4、D.1/F11：层数4/8/16、H=512/1024/2048同步变化，维
 **数据 → 画法：** 按坐标索引的小倍图适合查看集中或抑制的空间模式，但逐曲线归一化必须明示；绝对比较另保留尺度。 对读[调度与传播路径原图](../gallery/papers/arxiv-2026-coverpipe.md) F1/F2。
 
 </details>
+
+<a id="coverpipe-f8"></a>
+## 原图卡：CoverPipe：固定时间预算的完整曲线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Dense和MoE各四种带宽的训练loss和转换时间轨迹](../experimental/assets/arxiv-2026-coverpipe-F8.png)](../experimental/assets/arxiv-2026-coverpipe-F8.png)
+
+**F8，物理 p22，arXiv:2612.36109v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coverpipe.md#coverpipe-f8) · [原文](https://arxiv.org/pdf/2612.36109v1#page=22)。
+
+**先看图：** F8与F3是独立重复实验吗？某条曲线相同横坐标意味着处理token数相同吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+Appendix D.1说明F8就是F3(a/b)的底层曲线，非另一组重复实验。每方法以tokens seen除以实测平均throughput换为wall-clock，截取10小时；F3末值取近10h的20个记录epoch平均。每行固定模型（Dense200M、MoE690M），每列带宽60/100/200/500Mbps，各选η见Table5。相同估计时间可对应不同token数量与训练进展；该轨迹不表示每一步 wall-clock 被独立计时。
+
+**数据 → 画法：** 用模型×数据条件的共同轴小倍图展示完整学习曲线，主文摘要末点时链接同一实验和统计汇总窗口。 对读[调度与传播路径原图](../gallery/papers/arxiv-2026-coverpipe.md) F1/F2。
+
+</details>
+
+<a id="coverpipe-f9"></a>
+## 原图卡：CoverPipe：不同压缩比与各方法的完整验证曲线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三个压缩方法，每种五个rho值的validation loss/token折线](../experimental/assets/arxiv-2026-coverpipe-F9.png)](../experimental/assets/arxiv-2026-coverpipe-F9.png)
+
+**F9，物理 p23，arXiv:2612.36109v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coverpipe.md#coverpipe-f9) · [原文](https://arxiv.org/pdf/2612.36109v1#page=23)。
+
+**先看图：** 哪一个面板对应F4a的绿色曲线？为何没有无压缩baseline？
+
+<details><summary>核对答案与选图建议</summary>
+
+Appendix D.1 F9是F4a底层数据，SSN、ResBM、TokenTopK（即CoverPipe η=0）三面板，每条ρ=8/16/32/64/128；各方法各ρ使用独立调优lr。F4a有无压缩参考线但F9不展示该曲线。120K步约3.9B tokens，D.1 末20记录epoch的EMA(λ=.9)均值用于汇总。不是按真实时间比较收敛，也无需把F9的15条曲线当作15个独立seed。
+
+**数据 → 画法：** 多因素算法比较先按方法分面、再用同一颜色强度表达固定压缩参数；如摘要图有额外参考线，注明其不在完整曲线面板中。 对读[调度与传播路径原图](../gallery/papers/arxiv-2026-coverpipe.md) F1/F2。
+
+</details>
+
+<a id="coverpipe-f10"></a>
+## 原图卡：CoverPipe：各固定rho的残差量训练轨迹
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五个固定主路径压缩比面板，分别扫描附加残差量](../experimental/assets/arxiv-2026-coverpipe-F10.png)](../experimental/assets/arxiv-2026-coverpipe-F10.png)
+
+**F10，物理 p23，arXiv:2612.36109v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coverpipe.md#coverpipe-f10) · [原文](https://arxiv.org/pdf/2612.36109v1#page=23)。
+
+**先看图：** 与F9不同，F10各曲线是否重新调优学习率？
+
+<details><summary>核对答案与选图建议</summary>
+
+D.1 F10为F4b底层曲线，ρ=8/16/32/64/128五面板，各η=0/8/16/32/64/128，全部固定lr=.001（包含η=0）。坐标tokens seen B及validation loss，末20记录epoch的EMA(λ=.9)均值形成F4b。η是额外的BF16-sized slots/token，不含在主路径ρ中；固定token实验的单GPU逻辑stage不直接证明低带宽环境额外传输均能藏在空闲窗口。
+
+**数据 → 画法：** 一个因素固定作分面、另一个作曲线，控制学习率与总数据量；不同ρ间不能把相同η当作相同总压缩比例。 对读[调度与传播路径原图](../gallery/papers/arxiv-2026-coverpipe.md) F1/F2。
+
+</details>
+
+<a id="coverpipe-f11"></a>
+## 原图卡：CoverPipe：三模型规模的训练轨迹
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三种层数各两条压缩与无压缩验证loss曲线](../experimental/assets/arxiv-2026-coverpipe-F11.png)](../experimental/assets/arxiv-2026-coverpipe-F11.png)
+
+**F11，物理 p23，arXiv:2612.36109v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coverpipe.md#coverpipe-f11) · [原文](https://arxiv.org/pdf/2612.36109v1#page=23)。
+
+**先看图：** F11与F5的结论是否为不同训练样本？为何3幅曲线的loss绝对值不能归因于压缩？
+
+<details><summary>核对答案与选图建议</summary>
+
+Appendix C.4/Table4、D.1：F11是F5底层曲线，层数4/8/16、H=512/1024/2048、65.1M/205.7M/1028M参数，边界3/7/15；共同ρ=32、η=0和120K步。最佳lr曲线EMA(.9)；模型宽度与深度共同变化。应在每面板内看压缩vs本尺寸baseline差，而非把跨面板绝对loss下降全归因于压缩。F5最终差距0.47→0.31→0.25不构成不同模型训练速度或统计显著性证据。
+
+**数据 → 画法：** 模型规模分面内做同配置对照，主文放末值时保留完整训练曲线与混杂变量表。 对读[调度与传播路径原图](../gallery/papers/arxiv-2026-coverpipe.md) F1/F2。
+
+</details>
+
+<a id="coverpipe-f12"></a>
+## 原图卡：CoverPipe：各层归一化梯度方向分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![七个layer的四方法梯度轮廓矩阵和h=64边界](../experimental/assets/arxiv-2026-coverpipe-F12.png)](../experimental/assets/arxiv-2026-coverpipe-F12.png)
+
+**F12，物理 p24，arXiv:2612.36109v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coverpipe.md#coverpipe-f12) · [原文](https://arxiv.org/pdf/2612.36109v1#page=24)。
+
+**先看图：** 所有小图峰值都为1，能跨行或跨列比较梯度绝对幅值吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+D.1，epoch100，ρ=16、η=4，F7正文称第五stage，F12原图行标0,1,2,3,4,6,7（缺layer5）；编号对应关系不明确，照实保留。每(method,layer)分别峰值归一化；虚线h=64为固定保留子空间界线。图中边缘layer0/7的SSN/ResBM残余梯度分布较中间层更宽，不能说所有层的补空间都为零。不能从这些图推出绝对梯度、跨seed稳定性或所有时间点均成立。
+
+**数据 → 画法：** 层×方法矩阵适合展示规律与例外，统一坐标但说明逐面板归一化；保留layer编号与原文映射的不明确处。 对读[调度与传播路径原图](../gallery/papers/arxiv-2026-coverpipe.md) F1/F2。
+
+</details>
+
+<a id="coverpipe-f13"></a>
+## 原图卡：CoverPipe：Dense吞吐与附加残差量阈值
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![无压缩带宽–TPS曲线与四带宽并排候选方法吞吐柱](../experimental/assets/arxiv-2026-coverpipe-F13.png)](../experimental/assets/arxiv-2026-coverpipe-F13.png)
+
+**F13，物理 p25，arXiv:2612.36109v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coverpipe.md#coverpipe-f13) · [原文](https://arxiv.org/pdf/2612.36109v1#page=25)。
+
+**先看图：** 红色水平虚线是服务SLO或统计误差吗？为什么左面板含100,000Mbps？
+
+<details><summary>核对答案与选图建议</summary>
+
+D.2 F13与F3同配置。左面板无压缩跨60、100、200、500、100,000 Mbps的平均TPS；左图带宽横轴呈对数间距，应按刻度而非线性距离读数。后四面板分别固定60/100/200/500Mbps，比较SSN、ResBM及TokenTopK η=8/16/32/64，红色虚线是每面板SSN TPS×0.98，不是误差条。按最大仍在阈值之上的η选取 Table5 Dense 8/8/16/32，不能把100,000Mbps参考误读为第五个同配置压缩组。
+
+**数据 → 画法：** 将带宽扫描和固定带宽的候选参数柱分开，画出每面板独立阈值并说明其相对基线；选择规则不是测量误差。 对读[调度与传播路径原图](../gallery/papers/arxiv-2026-coverpipe.md) F1/F2。
+
+</details>
+
+<a id="coverpipe-f14"></a>
+## 原图卡：CoverPipe：MoE吞吐阈值与计算窗口
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![MoE无压缩TPS曲线和四带宽带残差参数候选柱](../experimental/assets/arxiv-2026-coverpipe-F14.png)](../experimental/assets/arxiv-2026-coverpipe-F14.png)
+
+**F14，物理 p25，arXiv:2612.36109v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coverpipe.md#coverpipe-f14) · [原文](https://arxiv.org/pdf/2612.36109v1#page=25)。
+
+**先看图：** 相比Dense F13，MoE在相同带宽是否容纳更多附加传输？
+
+<details><summary>核对答案与选图建议</summary>
+
+F14同F13版式，D.1/Table5在60/100/200/500Mbps选η=16/16/32/64，Dense为8/8/16/32；每面板按最大仍不低于SSN TPS×.98选择。MoE top2专家计算时窗增大，容纳较大η；D.2正文误写clear threshold at a smaller η，和Table5较大可选η方向不一致，保留原文与选择规则并分别解释。绝对TPS因模型计算量不同不能用相同带宽直接计算通信方法跨模型加速。
+
+**数据 → 画法：** 相同图形布局适合跨模型对读，但阈值是各模型自己的；正文与图表方向不合时保留核对线索。 对读[调度与传播路径原图](../gallery/papers/arxiv-2026-coverpipe.md) F1/F2。
+
+</details>
+
+<a id="coverpipe-f15"></a>
+## 原图卡：CoverPipe：先工作配置的相对顺序复核与新方法扩展
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![2B浅宽模型在五十亿token预算下的复现曲线与eta扫描](../experimental/assets/arxiv-2026-coverpipe-F15.png)](../experimental/assets/arxiv-2026-coverpipe-F15.png)
+
+**F15，物理 p26，arXiv:2612.36109v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coverpipe.md#coverpipe-f15) · [原文](https://arxiv.org/pdf/2612.36109v1#page=26)。
+
+**先看图：** 作者说复现排名一致，等于复现了原论文完全相同的绝对loss吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+D.2：复用Aboudib等工作浅宽2.03B、8 blocks、H=4096、ρ=100（h=40）、5B tokens配置（约2.5 tokens/param），但数据OpenWebText而非C4、warmup/衰减和clip设置不同；作者明确绝对loss不可跨论文比。F15a 五种模型含AdamW/Muon，顺序匹配（ResBM领先SSN，Muon优于AdamW，uncompressed最好）。F15b CoverPipe统一AdamW、η=0/20/40/81，曲线EMA=.9；是作者实现下的相对结论，不是独立复现实验或硬件吞吐图。
+
+**数据 → 画法：** 在复现实验中把与先工作对齐的对照与新方法扩展分面；列出不一致的训练设置，不用跨论文绝对数值宣称复现。 对读[调度与传播路径原图](../gallery/papers/arxiv-2026-coverpipe.md) F1/F2。
+
+</details>

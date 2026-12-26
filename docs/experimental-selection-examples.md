@@ -253,3 +253,11 @@
 | CoverPipe：模型规模的loss差与压缩惩罚 | 当多个规模维度联动，应给出规模配置表；可加绝对间距标记，不把联合缩放归因于单个自变量。 | [CoverPipe F5](experimental-system-performance-continued.md#coverpipe-f5) |
 | CoverPipe：稀疏设计的训练稳定性消融 | 训练稳定性用完整随工作量的曲线，不仅末值；消融若同时改变多个项，明确这是联合改动而非逐项因果。 | [CoverPipe F6](experimental-system-performance-continued.md#coverpipe-f6) |
 | CoverPipe：隐藏方向激活梯度的归一化空间轮廓 | 按坐标索引的小倍图适合查看集中或抑制的空间模式，但逐曲线归一化必须明示；绝对比较另保留尺度。 | [CoverPipe F7](experimental-system-performance-continued.md#coverpipe-f7) |
+| CoverPipe：固定时间预算的完整曲线 | 用模型×数据条件的共同轴小倍图展示完整学习曲线，主文摘要末点时链接同一实验和统计汇总窗口。 | [CoverPipe F8](experimental-system-performance-continued.md#coverpipe-f8) |
+| CoverPipe：不同压缩比与各方法的完整验证曲线 | 多因素算法比较先按方法分面、再用同一颜色强度表达固定压缩参数；如摘要图有额外参考线，注明其不在完整曲线面板中。 | [CoverPipe F9](experimental-system-performance-continued.md#coverpipe-f9) |
+| CoverPipe：各固定rho的残差量训练轨迹 | 一个因素固定作分面、另一个作曲线，控制学习率与总数据量；不同ρ间不能把相同η当作相同总压缩比例。 | [CoverPipe F10](experimental-system-performance-continued.md#coverpipe-f10) |
+| CoverPipe：三模型规模的训练轨迹 | 模型规模分面内做同配置对照，主文放末值时保留完整训练曲线与混杂变量表。 | [CoverPipe F11](experimental-system-performance-continued.md#coverpipe-f11) |
+| CoverPipe：各层归一化梯度方向分布 | 层×方法矩阵适合展示规律与例外，统一坐标但说明逐面板归一化；保留layer编号与原文映射的不明确处。 | [CoverPipe F12](experimental-system-performance-continued.md#coverpipe-f12) |
+| CoverPipe：Dense吞吐与附加残差量阈值 | 将带宽扫描和固定带宽的候选参数柱分开，画出每面板独立阈值并说明其相对基线；选择规则不是测量误差。 | [CoverPipe F13](experimental-system-performance-continued.md#coverpipe-f13) |
+| CoverPipe：MoE吞吐阈值与计算窗口 | 相同图形布局适合跨模型对读，但阈值是各模型自己的；正文与图表方向不合时保留核对线索。 | [CoverPipe F14](experimental-system-performance-continued.md#coverpipe-f14) |
+| CoverPipe：先工作配置的相对顺序复核与新方法扩展 | 在复现实验中把与先工作对齐的对照与新方法扩展分面；列出不一致的训练设置，不用跨论文绝对数值宣称复现。 | [CoverPipe F15](experimental-system-performance-continued.md#coverpipe-f15) |

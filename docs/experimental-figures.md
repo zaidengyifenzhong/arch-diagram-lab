@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **704 张实验原图（111 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **712 张实验原图（111 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,8 +10,8 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-fedsim-F3.png" alt="不同客户端分配下准确率随虚拟时间变化，标明等工作量与等时间" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-tensorbridge-F6.png" alt="FPMA三个误差案例及2×8尾数组合误差矩阵" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-coverpipe-F6.png" alt="不同前后向选择与完整稀疏设计的training loss随token变化" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-coverpipe-F7.png" alt="四方法第五stage attention输出梯度绝对值随hidden index" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-coverpipe-F15.png" alt="2B浅宽模型在五十亿token预算下的复现曲线与eta扫描" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-coverpipe-F12.png" alt="七个layer的四方法梯度轮廓矩阵和h=64边界" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-agentfs-F16.png" alt="日志容量对冷恢复毫秒折线及逻辑容量对CAS真实磁盘的对数柱" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
@@ -36,7 +36,7 @@
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：56 张完整原图。
 - [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
 - [系统性能、通信与硬件开销](experimental-system-performance.md)：63 张完整原图。
-- [系统性能、通信与硬件开销（续）](experimental-system-performance-continued.md)：35 张完整原图。
+- [系统性能、通信与硬件开销（续）](experimental-system-performance-continued.md)：43 张完整原图。
 - [LLM推理仿真与多层验证](experimental-simulator-validation.md)：47 张完整原图。
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：13 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
@@ -2342,6 +2342,30 @@
 
 <a id="coverpipe-f7"></a>
 [coverpipe-f7](experimental-system-performance-continued.md#coverpipe-f7)
+
+<a id="coverpipe-f8"></a>
+[coverpipe-f8](experimental-system-performance-continued.md#coverpipe-f8)
+
+<a id="coverpipe-f9"></a>
+[coverpipe-f9](experimental-system-performance-continued.md#coverpipe-f9)
+
+<a id="coverpipe-f10"></a>
+[coverpipe-f10](experimental-system-performance-continued.md#coverpipe-f10)
+
+<a id="coverpipe-f11"></a>
+[coverpipe-f11](experimental-system-performance-continued.md#coverpipe-f11)
+
+<a id="coverpipe-f12"></a>
+[coverpipe-f12](experimental-system-performance-continued.md#coverpipe-f12)
+
+<a id="coverpipe-f13"></a>
+[coverpipe-f13](experimental-system-performance-continued.md#coverpipe-f13)
+
+<a id="coverpipe-f14"></a>
+[coverpipe-f14](experimental-system-performance-continued.md#coverpipe-f14)
+
+<a id="coverpipe-f15"></a>
+[coverpipe-f15](experimental-system-performance-continued.md#coverpipe-f15)
 
 <a id="tokensimv3-f7"></a>
 [tokensimv3-f7](experimental-simulator-validation.md#tokensimv3-f7)
