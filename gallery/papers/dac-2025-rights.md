@@ -12,7 +12,7 @@
 
 ## 图号导航
 
-[F1](#f1)
+[F1](#f1) · [F3–F5（实验轨：解答次数频数、分类点图及雷达图）](../../experimental/credits-dac-2025-rights.md)
 
 ## F1
 

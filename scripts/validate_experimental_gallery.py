@@ -18,7 +18,9 @@ def check():
         assert len(source['sha256']) == 64
         if source.get('provenance_type') == 'arxiv_pdf':
             assert re.fullmatch(r'https://arxiv\.org/pdf/\d{4}\.\d{4,5}v[1-9]\d*', source['url'])
-            assert source['license_url'] in ('https://creativecommons.org/licenses/by/4.0/', 'https://creativecommons.org/licenses/by-nc-sa/4.0/', 'https://creativecommons.org/publicdomain/zero/1.0/')
+            assert source['license_url'] in ('https://creativecommons.org/licenses/by/4.0/', 'https://creativecommons.org/licenses/by/2.5/', 'https://creativecommons.org/licenses/by-nc-sa/4.0/', 'https://creativecommons.org/publicdomain/zero/1.0/')
+            if source['license_url'] == 'https://creativecommons.org/licenses/by/2.5/':
+                assert urlsplit(source['license_evidence_url']).scheme == 'https'
             assert 'git_blob' not in source
         elif source.get('provenance_type') == 'author_arxiv_pdf':
             parsed = urlsplit(source['url'])
@@ -66,6 +68,7 @@ def check():
         assert f['review']
         expected_license = {
             'https://creativecommons.org/licenses/by/4.0/': 'CC-BY-4.0',
+            'https://creativecommons.org/licenses/by/2.5/': 'CC-BY-2.5',
             'https://creativecommons.org/licenses/by-nc-sa/4.0/': 'CC-BY-NC-SA-4.0',
             'https://creativecommons.org/publicdomain/zero/1.0/': 'CC0-1.0',
         }.get(data['sources'][f['source_id']].get('license_url'), 'CC-BY-4.0')

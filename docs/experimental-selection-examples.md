@@ -223,3 +223,6 @@
 | Q-Pilot F14｜阵列宽度的条件化最优点 | 按应用和规模分面，颜色/符号表示输入类别；用星标提醒可见最优点，并写明优化目标和搜索范围。 | [Q-Pilot F14](experimental-tradeoffs.md#q-pilot-f14) |
 | Q-Pilot F15｜错误率模型与并行阶段直方图 | 模型参数扫描与经验分布用途不同，用分面明确假设和分母；不要将左右图同位置看成匹配观测。 | [Q-Pilot F15](experimental-tradeoffs.md#q-pilot-f15) |
 | Q-Pilot F16｜应用专用路由器与通用路由器的成对比较 | 机制贡献对照应与端到端跨硬件比较分图，明确基线在同框架内还是跨平台，保持输出指标定义一致。 | [Q-Pilot F16](experimental-tradeoffs.md#q-pilot-f16) |
+| AssertSolver：20次采样下成功数的分布 | 离散计数分布用并列柱；跨数量级可用对数纵轴，务必标出零频数处理与每个样例的重复数。 | [AssertSolver F3](experimental-tradeoffs.md#assertsolver-f3) |
+| AssertSolver：按错误类型和代码长度画分类点图 | 类别对比用小倍图与形状编码；保持同指标刻度可比，报告每组样本量；点图适合避免暗示连续关系。 | [AssertSolver F4](experimental-tradeoffs.md#assertsolver-f4) |
+| AssertSolver：同一类别集合的雷达图比较两种训练模型 | 雷达图适合展示同组类别轮廓，精确差异用并列点图；明确径向起点、指标口径及维度，不能把多边形面积当平均分。 | [AssertSolver F5](experimental-tradeoffs.md#assertsolver-f5) |

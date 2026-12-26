@@ -896,3 +896,60 @@
 **数据 → 画法：** 机制贡献对照应与端到端跨硬件比较分图，明确基线在同框架内还是跨平台，保持输出指标定义一致。 对读 [Q-Pilot 的阵列连接、编译流程和移动调度示意](../gallery/papers/dac-2024-qpilot.md#图号导航)。
 
 </details>
+
+<a id="assertsolver-f3"></a>
+## 原图卡：AssertSolver：20次采样下成功数的分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F3 两模型在每题20次采样中正确解答数 c=0–20 的频数，对数纵轴。](../experimental/assets/dac-2025-rights-F3.png)](../experimental/assets/dac-2025-rights-F3.png)
+
+**F3，物理 p5，arXiv:2503.04057v1，固定样本，RTL断言修复工具实验轨。** [署名与 CC BY 2.5](../experimental/credits-dac-2025-rights.md#assertsolver-f3) · [原文](https://arxiv.org/pdf/2503.04057v1#page=5)。
+
+**先看图：** 两个模型的平均准确率相近时，为什么还要统计每题20次中答对几次？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-D、V RQ1：915个测试样例，每题在温度0.2下生成20份答案。横轴 c 是正确解答数量而非代码长度，纵轴是样例频数（对数刻度，0频数无法直接画出）。c=20 的样例由606增至786，但 c=0 也由58增至84，表现更集中于两端。Table III 的 pass@1 从84.66%升至88.54%，pass@5从91.64%降至90.00%；后者是从20个生成答案中选5个至少一个成功的估计，不是连续5次的实测耗时。
+
+**数据 → 画法：** 离散计数分布用并列柱；跨数量级可用对数纵轴，务必标出零频数处理与每个样例的重复数。 对读 [F1：断言触发位置与错误位置](../gallery/papers/dac-2025-rights.md#f1)，图示是任务语义，指标是测试集上的模型解答情况。
+
+</details>
+
+<a id="assertsolver-f4"></a>
+## 原图卡：AssertSolver：按错误类型和代码长度画分类点图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F4 四模型 pass@1/pass@5 在不同错误类型、代码长度区间的散点对比。](../experimental/assets/dac-2025-rights-F4.png)](../experimental/assets/dac-2025-rights-F4.png)
+
+**F4，物理 p6，arXiv:2503.04057v1，固定样本，RTL断言修复工具实验轨。** [署名与 CC BY 2.5](../experimental/credits-dac-2025-rights.md#assertsolver-f4) · [原文](https://arxiv.org/pdf/2503.04057v1#page=6)。
+
+**先看图：** 四面板的横轴是什么？为什么不把所有点接成一条折线？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V RQ4：上行按7类错误分组，下行按5个代码长度区间；左右分别 pass@1/pass@5，均为百分数。类别不是等距连续量，点间连线容易暗示可插值。正文以10/12概括 pass@5 的领先分组，应回到原图区分两套分类（7+5），它们来自同一批测试样例，不能视作12组独立测试。各组样本数见 Table I/II；不能等权平均各类别恢复整体指标，也不应以视觉位置替代 Table IV 的总体结果。
+
+**数据 → 画法：** 类别对比用小倍图与形状编码；保持同指标刻度可比，报告每组样本量；点图适合避免暗示连续关系。 对读 [F1：断言触发位置与错误位置](../gallery/papers/dac-2025-rights.md#f1)，图示是任务语义，指标是测试集上的模型解答情况。
+
+</details>
+
+<a id="assertsolver-f5"></a>
+## 原图卡：AssertSolver：同一类别集合的雷达图比较两种训练模型
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F5 两模型分别在两套类别集合、pass@1 与 pass@5 上的雷达图。](../experimental/assets/dac-2025-rights-F5.png)](../experimental/assets/dac-2025-rights-F5.png)
+
+**F5，物理 p6，arXiv:2503.04057v1，固定样本，RTL断言修复工具实验轨。** [署名与 CC BY 2.5](../experimental/credits-dac-2025-rights.md#assertsolver-f5) · [原文](https://arxiv.org/pdf/2503.04057v1#page=6)。
+
+**先看图：** 雷达图面积能当综合准确率吗？两行的任务是否相同？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V RQ4：上行 pass@1，下行 pass@5，左为7类错误，右为5个长度组；每个面板橙色 AssertSolver 与青色 SFT。径向刻度并非从0开始，面积受轴顺序、维度和径向范围影响；左右面积不能比。正文指出 pass@1多数场景改善、150–200行区间例外；pass@5部分小幅下降。F5 图注写 STF，正文和图例写 SFT，沿原图保留。
+
+**数据 → 画法：** 雷达图适合展示同组类别轮廓，精确差异用并列点图；明确径向起点、指标口径及维度，不能把多边形面积当平均分。 对读 [F1：断言触发位置与错误位置](../gallery/papers/dac-2025-rights.md#f1)，图示是任务语义，指标是测试集上的模型解答情况。
+
+</details>

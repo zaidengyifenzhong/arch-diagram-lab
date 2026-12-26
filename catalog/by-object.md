@@ -47,7 +47,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [编译器、语言与中间表示](#experimental-object-编译器、语言与中间表示) | 7／41 | 2／9 | Assassyn: A Unified Abstraction for Architectural Simulation and Implementation · [F17](../docs/experimental-cost.md#assassyn-f17) |
 | [运行时与调度系统](#experimental-object-运行时与调度系统) | 2／12 | 1／4 | Fix: externalizing network I/O in serverless computing · [F7](../docs/experimental-cost.md#fix-f7) |
 | [模拟器与仿真平台](#experimental-object-模拟器与仿真平台) | 5／55 | 13／63 | Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints · [F5](../docs/experimental-validation.md#looppoint-f5) |
-| [RTL验证、生成与修复工具](#experimental-object-rtl验证、生成与修复工具) | 1／2 | 1／5 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-components.md#vcxlgen-f13) |
+| [RTL验证、生成与修复工具](#experimental-object-rtl验证、生成与修复工具) | 2／5 | 1／5 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-components.md#vcxlgen-f13) |
 | [操作系统、内存分配与硬件管理层](#experimental-object-操作系统、内存分配与硬件管理层) | 2／9 | 0／0 | ASTERINAS: A Linux ABI-Compatible, Rust-Based Framekernel OS with a Small and Sound TCB · [F5](../docs/experimental-sensitivity-reliability.md#asterinas-f5) |
 | [并发与故障语义模型](#experimental-object-并发与故障语义模型) | 1／1 | 0／0 | A Programming Model for Disaggregated Memory over CXL · [F5](../docs/experimental-cost-continued.md#cxl0-f5) |
 | [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 5／36 | 4／24 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-cost.md#redon-f11) |
@@ -244,6 +244,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
 | **MAGE: A Multi-Agent Engine for Automated RTL Code Generation**<br>唯一 ID：`dac-2025-mage`<br>arXiv v1 author preprint | [F2](../docs/experimental-validation.md#mage-f2) · [F4](../docs/experimental-validation.md#mage-f4) | [F1](../gallery/papers/dac-2025-mage.md#f1) · [F3](../gallery/papers/dac-2025-mage.md#f3) |
+| **Insights from Rights and Wrongs: A Large Language Model for Solving Assertion Failures in RTL Design**<br>唯一 ID：`dac-2025-rights`<br>DAC 2025 author manuscript arXiv:2503.04057v1, 6 March 2025; source matched SHA in gallery/licenses.json | [F3](../docs/experimental-tradeoffs.md#assertsolver-f3) · [F4](../docs/experimental-tradeoffs.md#assertsolver-f4) · [F5](../docs/experimental-tradeoffs.md#assertsolver-f5) | [F1](../gallery/papers/dac-2025-rights.md#f1) |
 
 ### 样本外实验原图（不计入固定样本统计）
 

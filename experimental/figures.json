@@ -9691,6 +9691,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.3：F16比较同一编译框架下application-specific router与generic router，而F12、F13比较三种不同目标硬件基线。量子模拟在图示末端门数约下降1.5×、深度8.8×，QAOA约2.8×与10.1×；这不是两个独立加速因素，且正文在图后另用500–2000Q的编译器运行秒数讨论可扩展性。图上没有实际设备执行时间。"
+    },
+    {
+      "id": "dac-2025-rights-f3",
+      "source_id": "dac-2025-rights",
+      "figure": "F3",
+      "physical_page": 5,
+      "asset": "assets/dac-2025-rights-F3.png",
+      "sha256": "8c30f5318f83c9a65932946d6739d0c9c001e836eed1557171055d4f5e2bd060",
+      "width": 1506,
+      "height": 588,
+      "crop_box_pdf_points": [
+        312,
+        39,
+        563,
+        137
+      ],
+      "dpi": 432,
+      "license": "CC-BY-2.5",
+      "review": "§IV-D、V RQ1：915个测试样例，每题在温度0.2下生成20份答案。横轴 c 是正确解答数量而非代码长度，纵轴是样例频数（对数刻度，0频数无法直接画出）。c=20 的样例由606增至786，但 c=0 也由58增至84，表现更集中于两端。Table III 的 pass@1 从84.66%升至88.54%，pass@5从91.64%降至90.00%；后者是从20个生成答案中选5个至少一个成功的估计，不是连续5次的实测耗时。"
+    },
+    {
+      "id": "dac-2025-rights-f4",
+      "source_id": "dac-2025-rights",
+      "figure": "F4",
+      "physical_page": 6,
+      "asset": "assets/dac-2025-rights-F4.png",
+      "sha256": "f327cf398c9edb784bfac5a88ca0171406ab4c678f4d1b3ede644fcbf0c07778",
+      "width": 1572,
+      "height": 1242,
+      "crop_box_pdf_points": [
+        45,
+        196,
+        307,
+        403
+      ],
+      "dpi": 432,
+      "license": "CC-BY-2.5",
+      "review": "§V RQ4：上行按7类错误分组，下行按5个代码长度区间；左右分别 pass@1/pass@5，均为百分数。类别不是等距连续量，点间连线容易暗示可插值。正文以10/12概括 pass@5 的领先分组，应回到原图区分两套分类（7+5），它们来自同一批测试样例，不能视作12组独立测试。各组样本数见 Table I/II；不能等权平均各类别恢复整体指标，也不应以视觉位置替代 Table IV 的总体结果。"
+    },
+    {
+      "id": "dac-2025-rights-f5",
+      "source_id": "dac-2025-rights",
+      "figure": "F5",
+      "physical_page": 6,
+      "asset": "assets/dac-2025-rights-F5.png",
+      "sha256": "b6d9765c1301d5275424736f2d54ba0573c96b5f4323ef9cad3c800198c31f64",
+      "width": 1506,
+      "height": 1554,
+      "crop_box_pdf_points": [
+        311,
+        40,
+        562,
+        299
+      ],
+      "dpi": 432,
+      "license": "CC-BY-2.5",
+      "review": "§V RQ4：上行 pass@1，下行 pass@5，左为7类错误，右为5个长度组；每个面板橙色 AssertSolver 与青色 SFT。径向刻度并非从0开始，面积受轴顺序、维度和径向范围影响；左右面积不能比。正文指出 pass@1多数场景改善、150–200行区间例外；pass@5部分小幅下降。F5 图注写 STF，正文和图例写 SFT，沿原图保留。"
     }
   ],
   "sources": {
@@ -11400,6 +11457,31 @@
       "provenance_type": "author_arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_evidence_url": "https://arxiv.org/abs/2311.16190v3"
+    },
+    "dac-2025-rights": {
+      "title": "Insights from Rights and Wrongs: A Large Language Model for Solving Assertion Failures in RTL Design",
+      "authors": [
+        "Jie Zhou",
+        "Youshu Ji",
+        "Ning Wang",
+        "Yuchen Hu",
+        "Xinyao Jiao",
+        "Bingkun Yao",
+        "Xinwei Fang",
+        "Shuai Zhao",
+        "Nan Guan",
+        "Zhe Jiang"
+      ],
+      "version": "DAC 2025 author manuscript arXiv:2503.04057v1, 6 March 2025; source matched SHA in gallery/licenses.json",
+      "doi": "10.1109/DAC63849.2025.11133100",
+      "url": "https://arxiv.org/pdf/2503.04057v1",
+      "bytes": 785025,
+      "sha256": "190171f3a991aac3ec799ec88c6a6df8915ba5abf17092856e412a6c2f72ef14",
+      "license_evidence": "Prior verified institutional CC BY 2.5 evidence for matching accepted manuscript (White Rose cover page changes bytes); exact v1 source hash matched gallery/licenses.json. arXiv itself lists non-exclusive distribution, not the CC evidence. Institutional record timed out on this check; no claim of fresh license retrieval. F3–F5 chart pages and captions reviewed, no separate third-party credits.",
+      "modifications": "F3–F5 whole figure crops at 432 dpi, captions excluded.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "license_evidence_url": "https://eprints.whiterose.ac.uk/id/eprint/225387/"
     }
   }
 }

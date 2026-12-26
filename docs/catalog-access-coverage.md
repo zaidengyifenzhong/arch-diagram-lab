@@ -25,19 +25,19 @@
 | 口径 | 篇数 |
 |---|---:|
 | 至少一个非实验原图条目 | 44 |
-| 至少一张实验原图 | 37 |
-| 只有非实验原图 | 9 |
+| 至少一张实验原图 | 38 |
+| 只有非实验原图 | 8 |
 | 只有实验原图 | 2 |
-| 两轨均有原图 | 35 |
+| 两轨均有原图 | 36 |
 | 至少一轨有原图（去重） | 46 |
 | 两轨均无原图 | 54 |
-| 两轨均有原图且存在同源机制链接 | 35 |
+| 两轨均有原图且存在同源机制链接 | 36 |
 
-固定样本实验原图共 271 张；以上是论文ID覆盖，不是图数、科学实验完成度或可再分发授权范围。原有 A∪B=98；如果再加入实验原图入口，则 A∪B∪实验=98。
+固定样本实验原图共 274 张；以上是论文ID覆盖，不是图数、科学实验完成度或可再分发授权范围。原有 A∪B=98；如果再加入实验原图入口，则 A∪B∪实验=98。
 
 同源对读仅要求同一 ID 下至少有一张非实验图，与实验源 PDF 的非空 SHA-256 一致；这一判断和[研究对象双轨入口](../catalog/by-object.md#experimental-by-object)的自动链接使用相同规则，不等于已经逐条证明机制与性能的因果关系。即使两条记录的 arXiv 版本号相同，文件哈希不一致或缺失时也不建立同源链接。
 
-有同源入口的固定样本：[asplos-2025-chassis](../gallery/papers/asplos-2025-chassis.md) · [asplos-2025-fusion](../gallery/papers/asplos-2025-fusion.md) · [asplos-2025-pccheck](../gallery/papers/asplos-2025-pccheck.md) · [asplos-2025-tally](../gallery/papers/asplos-2025-tally.md) · [asplos-2025-virtuoso](../gallery/papers/asplos-2025-virtuoso.md) · [asplos-2026-cxlalloc](../gallery/papers/asplos-2026-cxlalloc.md) · [asplos-2026-cxlmodel](../gallery/papers/asplos-2026-cxlmodel.md) · [asplos-2026-naylor](../gallery/papers/asplos-2026-naylor.md) · [asplos-2026-rteaal](../gallery/papers/asplos-2026-rteaal.md) · [asplos-2026-step](../gallery/papers/asplos-2026-step.md) · [atc2025-asterinas](../gallery/papers/atc2025-asterinas.md) · [dac-2024-qpilot](../gallery/papers/dac-2024-qpilot.md) · [dac-2025-mage](../gallery/papers/dac-2025-mage.md) · [dac-2026-sandwich](../gallery/papers/dac-2026-sandwich.md) · [dac-2026-trace](../gallery/papers/dac-2026-trace.md) · [dac-2026-zkflex](../gallery/papers/dac-2026-zkflex.md) · [hpca-2026-bpsf](../gallery/papers/hpca-2026-bpsf.md) · [hpca-2026-sage](../gallery/papers/hpca-2026-sage.md) · [ipdps2026-uctrace](../gallery/papers/ipdps2026-uctrace.md) · [ipdps2026-vla-quantum](../gallery/papers/ipdps2026-vla-quantum.md) · [isca-2026-chime](../gallery/papers/isca-2026-chime.md) · [isca-2026-dcc](../gallery/papers/isca-2026-dcc.md) · [isca-2026-dicephy](../gallery/papers/isca-2026-dicephy.md) · [isca-2026-grains](../gallery/papers/isca-2026-grains.md) · [isca-2026-revelator](../gallery/papers/isca-2026-revelator.md) · [micro-2025-atr](../gallery/papers/micro-2025-atr.md) · [micro-2025-loopfrog](../gallery/papers/micro-2025-loopfrog.md) · [micro-2025-modern-gpu](../gallery/papers/micro-2025-modern-gpu.md) · [micro-2025-netsparse](../gallery/papers/micro-2025-netsparse.md) · [micro-2025-omnisim](../gallery/papers/micro-2025-omnisim.md) · [micro-2025-quartz](../gallery/papers/micro-2025-quartz.md) · [micro-2025-streamtensor](../gallery/papers/micro-2025-streamtensor.md) · [osdi2026-balboa](../gallery/papers/osdi2026-balboa.md) · [osdi2026-bodega](../gallery/papers/osdi2026-bodega.md) · [osdi2026-vtc](../gallery/papers/osdi2026-vtc.md)。
+有同源入口的固定样本：[asplos-2025-chassis](../gallery/papers/asplos-2025-chassis.md) · [asplos-2025-fusion](../gallery/papers/asplos-2025-fusion.md) · [asplos-2025-pccheck](../gallery/papers/asplos-2025-pccheck.md) · [asplos-2025-tally](../gallery/papers/asplos-2025-tally.md) · [asplos-2025-virtuoso](../gallery/papers/asplos-2025-virtuoso.md) · [asplos-2026-cxlalloc](../gallery/papers/asplos-2026-cxlalloc.md) · [asplos-2026-cxlmodel](../gallery/papers/asplos-2026-cxlmodel.md) · [asplos-2026-naylor](../gallery/papers/asplos-2026-naylor.md) · [asplos-2026-rteaal](../gallery/papers/asplos-2026-rteaal.md) · [asplos-2026-step](../gallery/papers/asplos-2026-step.md) · [atc2025-asterinas](../gallery/papers/atc2025-asterinas.md) · [dac-2024-qpilot](../gallery/papers/dac-2024-qpilot.md) · [dac-2025-mage](../gallery/papers/dac-2025-mage.md) · [dac-2025-rights](../gallery/papers/dac-2025-rights.md) · [dac-2026-sandwich](../gallery/papers/dac-2026-sandwich.md) · [dac-2026-trace](../gallery/papers/dac-2026-trace.md) · [dac-2026-zkflex](../gallery/papers/dac-2026-zkflex.md) · [hpca-2026-bpsf](../gallery/papers/hpca-2026-bpsf.md) · [hpca-2026-sage](../gallery/papers/hpca-2026-sage.md) · [ipdps2026-uctrace](../gallery/papers/ipdps2026-uctrace.md) · [ipdps2026-vla-quantum](../gallery/papers/ipdps2026-vla-quantum.md) · [isca-2026-chime](../gallery/papers/isca-2026-chime.md) · [isca-2026-dcc](../gallery/papers/isca-2026-dcc.md) · [isca-2026-dicephy](../gallery/papers/isca-2026-dicephy.md) · [isca-2026-grains](../gallery/papers/isca-2026-grains.md) · [isca-2026-revelator](../gallery/papers/isca-2026-revelator.md) · [micro-2025-atr](../gallery/papers/micro-2025-atr.md) · [micro-2025-loopfrog](../gallery/papers/micro-2025-loopfrog.md) · [micro-2025-modern-gpu](../gallery/papers/micro-2025-modern-gpu.md) · [micro-2025-netsparse](../gallery/papers/micro-2025-netsparse.md) · [micro-2025-omnisim](../gallery/papers/micro-2025-omnisim.md) · [micro-2025-quartz](../gallery/papers/micro-2025-quartz.md) · [micro-2025-streamtensor](../gallery/papers/micro-2025-streamtensor.md) · [osdi2026-balboa](../gallery/papers/osdi2026-balboa.md) · [osdi2026-bodega](../gallery/papers/osdi2026-bodega.md) · [osdi2026-vtc](../gallery/papers/osdi2026-vtc.md)。
 
 当前两轨均有图的固定样本均有同源入口。
 

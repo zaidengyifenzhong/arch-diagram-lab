@@ -11,6 +11,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **AssertSolver：20次采样下成功数的分布**<br>[<img src="../experimental/assets/dac-2025-rights-F3.png" alt="F3 两模型在每题20次采样中正确解答数 c=0–20 的频数，对数纵轴。" width="260">](../experimental/assets/dac-2025-rights-F3.png)<br>[读法](experimental-tradeoffs.md#assertsolver-f3) · [署名](../experimental/credits-dac-2025-rights.md#assertsolver-f3) | 离散计数分布用并列柱；跨数量级可用对数纵轴，务必标出零频数处理与每个样例的重复数。 |
 | **Q-Pilot F9｜移动时空矩阵与跨对象的分布**<br>[<img src="../experimental/assets/dac-2024-qpilot-F9.png" alt="100量子比特QAOA编译移动序列的三热图和三直方图" width="260">](../experimental/assets/dac-2024-qpilot-F9.png)<br>[读法](experimental-tradeoffs.md#q-pilot-f9) · [署名](../experimental/credits-dac-2024-qpilot.md#q-pilot-f9) | 先用对象×步骤热图显示结构，再用分布图汇总每个对象的特征；标明位置颜色刻度和离散时间语义。 |
 | **Sandwich F10｜平台最优配置的两项优化使用比例**<br>[<img src="../experimental/assets/dac-2026-sandwich-F10.png" alt="三种CPU平台的双层圆环，分别表示Remove与Group的Used/Not Used比例" width="260">](../experimental/assets/dac-2026-sandwich-F10.png)<br>[读法](experimental-tradeoffs.md#sandwich-f10) · [署名](../experimental/credits-dac-2026-sandwich.md#sandwich-f10) | 两项可同时采用的优化分别给采用率，不堆成单一100%；若用双圆环应直接标每圈含义及分母，分组横向柱通常更易读。 |
 | **Sandwich F2｜分阶段性能计数器的雷达图**<br>[<img src="../experimental/assets/dac-2026-sandwich-F2.png" alt="两个阶段、两种模型和三种批量的七轴性能计数器雷达图" width="260">](../experimental/assets/dac-2026-sandwich-F2.png)<br>[读法](experimental-tradeoffs.md#sandwich-f2) · [署名](../experimental/credits-dac-2026-sandwich.md#sandwich-f2) | 多维特征用雷达图仅作模式比较，双面板应优先使用共同归一化参照或补充原始数值；定量比较推荐分面点图。 |
