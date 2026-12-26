@@ -71,13 +71,13 @@
 
 ## Ossim：先确认时间属于谁
 
-这是样本外的读图练习，[F1–F4 已收录原图](../gallery/papers/arxiv-2026-ossim.md)，固定使用 **arXiv:2611.29173v1 的14页扩展版**，不混用短版。依据[官方 HTML 正文及图注](https://arxiv.org/html/2611.29173v1)核对机制与指标，物理页深链沿用该版定位；F1–F4 已按精确PDF逐图审核；F6仍仅链接原文，不据文字推断版式。
+这是样本外的读图练习，[F1–F4 已收录原图](../gallery/papers/arxiv-2026-ossim.md)，固定使用 **arXiv:2611.29173v1 的14页扩展版**，不混用短版。依据[官方 HTML 正文及图注](https://arxiv.org/html/2611.29173v1)核对机制与指标，物理页深链沿用该版定位；F1–F4 已按精确PDF逐图审核；F6已按同一PDF收录实验轨原图，不据文字推断版式。
 
 沿 [F1（物理p4）](https://arxiv.org/pdf/2611.29173v1#page=4) → [F2（p5）](https://arxiv.org/pdf/2611.29173v1#page=5) 读：VM 客体直接执行，软件组件建模设备或网络，宿主 OS 协调调度、客体可见时钟和资源。F2 的两个 VM 与 ns-3 例子同时涉及模拟时间和实际执行时间；skew bound 限制成员可独立前进的模拟时间差，不是规定宿主运行多久。例如，一个成员模拟进度领先过多时，即使宿主 CPU 有空，也可能暂不具备调度资格。
 
-**问题：** [F6(b)（p11）](https://arxiv.org/pdf/2611.29173v1#page=11) 中，目标网络 RTT 与“每模拟一秒所花的宿主秒数”各回答什么？前者检查被模拟网络的往返时延，后者衡量执行模拟的成本；降低后者不能自动证明前者更准确。该评估图仅链接，不进入图库。
+**问题：** [F6(b) 原图与读法](experimental-cost-continued.md#ossim-f6) 中，目标网络 RTT 与“每模拟一秒所花的宿主秒数”各回答什么？前者检查被模拟网络的往返时延，后者衡量执行模拟的成本；降低后者不能自动证明前者更准确。同源实验图已收录，见上述读图卡。
 
-可对照 [Virtuoso F4/F5 导读](reading-virtuoso-figures.md)：问谁执行客体行为、谁为其建模时序，而不是只看是否写着“运行”。再回 [Bodega 练习](../catalog/README.md#reading-guide-osdi2026-bodega)，给机制等待条件、被测请求延迟、处理后的绘图轴分别命名；不要把三者压成同一条时钟。本练习复用已收录的F1/F2，不重复计入原图覆盖，也不涉及 LLMServingSim 分析。
+可对照 [Virtuoso F4/F5 导读](reading-virtuoso-figures.md)：问谁执行客体行为、谁为其建模时序，而不是只看是否写着“运行”。再回 [Bodega 练习](../catalog/README.md#reading-guide-osdi2026-bodega)，给机制等待条件、被测请求延迟、处理后的绘图轴分别命名；不要把三者压成同一条时钟。本练习复用已收录的F1–F4及F6，不重复计入原图覆盖，也不涉及 LLMServingSim 分析。
 
 <a id="accelsim-gpower-events"></a>
 

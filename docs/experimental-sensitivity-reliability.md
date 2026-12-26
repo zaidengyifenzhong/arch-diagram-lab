@@ -630,3 +630,22 @@ F25(a)固定N_out=5625，横轴扫描N_in，准确率在约90–92.5%区间波�
 **数据 → 画法：** 设备表征用物理量曲线配空间模式图，可视化相同对象不同条件；明确模式插图是否定量，并另用学习曲线验证训练表现。 对读 [F17 物理训练反馈](../gallery/papers/arxiv-2025-laser-onn-training.md#f17)。
 
 </details>
+
+<a id="ossim-f5"></a>
+## 原图卡：Ossim F5：按机制拆分验证而非只给全局误差
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![十个实验子图按调度、内存、通信组织，包括吞吐归一化、尾延迟、访存时间、带宽、跳数和各自参考。](../experimental/assets/arxiv-2026-ossim-F5.png)](../experimental/assets/arxiv-2026-ossim-F5.png)
+
+**F5，物理 p10，arXiv:2611.29173v1，样本外集群级全栈模拟器扩展版独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ossim.md#ossim-f5) · [原文](https://arxiv.org/pdf/2611.29173v1#page=10)。
+
+**先看图：** (a)–(e)的1×、(h)的13µs线和(i)的payload max分别是什么参考？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.1–8.3：前三种sysbench与timer/futex在宿主背景任务占0/10/20%时比较stock KVM与Ossim；(a)(b)是相对物理吞吐，(c)–(e)为相对物理时间，(d)为对数量级的最大定时器唤醒延迟，(e)为futex p99，不是同一准确率。内存隔离(f)与每区域缩放(g)以纳秒计量，分别改变邻居VM和CXL region scale；(h)纵轴是RTT减去两倍配置单程链路延迟，13µs是端主机实测贡献，不是整RTT；(h)纵轴40与700µs之间断轴，不能直接用柱长比较倍数；(i) goodput对比有效载荷上限，跨机Ossim可模型化超过实际10Gb/s物理链路的带宽；不是实物网卡测得15/20Gb/s。 (j) ns-3链每跳设置单程100µs，参考斜率是每跳增RTT 200µs；stock KVM无对应两宿主配置。十图参考与单位各异，不能做无条件平均或把(g)模拟缩放当成物理CXL配置实测。
+
+**数据 → 画法：** 复杂模拟器先按机制划分子图组，再统一重复条件和颜色；各图单独标明物理参考、模型目标、误差定义、缺失配置。 对读 [Ossim F1–F4 原生执行、域约束、消息可见时间与多机协调](design-data-paths.md#ossim-live-modeled-time)。
+
+</details>

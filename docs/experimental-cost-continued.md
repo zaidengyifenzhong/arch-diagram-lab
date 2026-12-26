@@ -573,3 +573,22 @@ CHERIoT Sail/no-JIT/JIT为384.0、8840.8、19912.6 KIPS，右图分别1.0、23.0
 **数据 → 画法：** 多器件重复同一比较时采用共享尺度小多图，保留个体差异；用共同目标损失和时间作比较，不把不同对象误当独立重复。 对读 [F17 物理训练反馈](../gallery/papers/arxiv-2025-laser-onn-training.md#f17)。
 
 </details>
+
+<a id="ossim-f6"></a>
+## 原图卡：Ossim F6：执行模拟成本与时间误差的联合权衡
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左图gem5 TimingSimple/O3与Ossim slowdown，右图偏差窗口扫描中RTT与宿主秒数/模拟秒数双轴。](../experimental/assets/arxiv-2026-ossim-F6.png)](../experimental/assets/arxiv-2026-ossim-F6.png)
+
+**F6，物理 p11，arXiv:2611.29173v1，样本外集群级全栈模拟器扩展版独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ossim.md#ossim-f6) · [原文](https://arxiv.org/pdf/2611.29173v1#page=11)。
+
+**先看图：** 右图虚线50µs是RTT目标值还是单程延迟所在的x轴位置？为何更大的skew bound未必更合适？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.3 (a)是执行模拟的慢速倍数，compute-intensive sysbench随着SMP 1–3核变化，图内Ossim标1；分布式负载给每目标host一核，正文报告Ossim 5.5–25宿主秒/模拟秒、TimingSimple 665–1426、O3 3381–9329。前后两组不能按同一个未经说明的分母直接比较柱高。(b)两VM独立gang，设单向链路50µs，横轴skew bound 5–90µs，红线左轴RTT(µs)，蓝线右轴Wall/Vtime(宿主秒/模拟秒，刻度近似倍增)。竖虚线50µs是模型单向链路延迟的x位置，不是目标RTT。5→50µs RTT近118µs而成本0.715→0.160（约4.5倍）；超过50µs后RTT进一步偏高而成本下降有限。正文建议不超过相关最小的模型单程延迟，不能把50µs当作所有体系的通用最优。F5的物理基准精度实验与F6执行成本不可互相替代。
+
+**数据 → 画法：** 采用同一参数横轴但分开表达目标时间和宿主运行成本；双纵轴必须标单位、颜色及尺度，用竖线明确阈值来源，最好再给绝对误差或基线。 对读 [Ossim F1–F4 原生执行、域约束、消息可见时间与多机协调](design-data-paths.md#ossim-live-modeled-time)。
+
+</details>

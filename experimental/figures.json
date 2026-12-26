@@ -7373,6 +7373,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§7说明性能评估采用最优注入锁定条件；F31为两种选定LA-VCSEL的自由运行（蓝）与锁定（红）光谱和模式分布。横轴波长nm、纵轴PSD[dBm]，保留原标签，dBm为对数表示，不能以差值直接当线性功率百分数。(a)约975–979nm，(b)约975–980nm，横轴范围不完全相同；插图补充空间模式对照，没有定量强度色标。两种状态的光谱差异是装置条件证据，不是模型训练误差或算法速度；正文未声明两种器件恰好对应F30特定两个面板。"
+    },
+    {
+      "id": "arxiv-2026-ossim-f5",
+      "source_id": "arxiv-2026-ossim",
+      "figure": "F5",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-ossim-F5.png",
+      "sha256": "4509f228b36a199215a0a1f2dbf82283c1284a24f6d994824643d7d599513ea0",
+      "width": 3036,
+      "height": 1242,
+      "crop_box_pdf_points": [
+        53,
+        74,
+        559,
+        281
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.1–8.3：前三种sysbench与timer/futex在宿主背景任务占0/10/20%时比较stock KVM与Ossim；(a)(b)是相对物理吞吐，(c)–(e)为相对物理时间，(d)为对数量级的最大定时器唤醒延迟，(e)为futex p99，不是同一准确率。内存隔离(f)与每区域缩放(g)以纳秒计量，分别改变邻居VM和CXL region scale；(h)纵轴是RTT减去两倍配置单程链路延迟，13µs是端主机实测贡献，不是整RTT；(h)纵轴40与700µs之间断轴，不能直接用柱长比较倍数；(i) goodput对比有效载荷上限，跨机Ossim可模型化超过实际10Gb/s物理链路的带宽；不是实物网卡测得15/20Gb/s。 (j) ns-3链每跳设置单程100µs，参考斜率是每跳增RTT 200µs；stock KVM无对应两宿主配置。十图参考与单位各异，不能做无条件平均或把(g)模拟缩放当成物理CXL配置实测。"
+    },
+    {
+      "id": "arxiv-2026-ossim-f6",
+      "source_id": "arxiv-2026-ossim",
+      "figure": "F6",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-ossim-F6.png",
+      "sha256": "ef44d1b54bd272d2532d71a4103cd9a50f866560b82881581c304b54503583fe",
+      "width": 1470,
+      "height": 660,
+      "crop_box_pdf_points": [
+        53,
+        69,
+        298,
+        179
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.3 (a)是执行模拟的慢速倍数，compute-intensive sysbench随着SMP 1–3核变化，图内Ossim标1；分布式负载给每目标host一核，正文报告Ossim 5.5–25宿主秒/模拟秒、TimingSimple 665–1426、O3 3381–9329。前后两组不能按同一个未经说明的分母直接比较柱高。(b)两VM独立gang，设单向链路50µs，横轴skew bound 5–90µs，红线左轴RTT(µs)，蓝线右轴Wall/Vtime(宿主秒/模拟秒，刻度近似倍增)。竖虚线50µs是模型单向链路延迟的x位置，不是目标RTT。5→50µs RTT近118µs而成本0.715→0.160（约4.5倍）；超过50µs后RTT进一步偏高而成本下降有限。正文建议不超过相关最小的模型单程延迟，不能把50µs当作所有体系的通用最优。F5的物理基准精度实验与F6执行成本不可互相替代。"
     }
   ],
   "sources": {
@@ -8727,6 +8765,27 @@
       "modifications": "Complete F9–F11 cropped from publisher PDF at 432 dpi, including both plots and the numeric tables under F10/F11; axes, legends, values and asterisks retained; main captions excluded; no redraw or recoloring. Whole F13–F14 cropped at 432 dpi, no redraw.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-ossim": {
+      "title": "Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation",
+      "authors": [
+        "Yiliang Wan",
+        "Jonas Kaufmann",
+        "Yihan Yang",
+        "Chaoyi Ruan",
+        "Haifeng Sun",
+        "Antoine Kaufmann",
+        "Jialin Li"
+      ],
+      "version": "arXiv:2611.29173v1, 22 November 2026, 14-page extended version; PDF title omits Extended Version",
+      "doi": "10.48550/arXiv.2611.29173",
+      "url": "https://arxiv.org/pdf/2611.29173v1",
+      "bytes": 702231,
+      "sha256": "4e38ca04fc4ab36265fa1568fa74240a657e12dc9eee02ff55f88c4824ab342b",
+      "license_evidence": "Exact arXiv version https://arxiv.org/abs/2611.29173v1 explicitly links CC BY 4.0; F5/F6, captions and §8.1–8.3 inspected, no separate figure-specific attribution.",
+      "modifications": "Whole F5/F6 individually cropped at 432 dpi, all panels, axes, legends and baseline guides retained.",
+      "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }

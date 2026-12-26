@@ -12916,7 +12916,7 @@
       "specific_object": "宿主OS协调原生VM、设备模型与网络模型的集群级仿真",
       "conditional_design_advice": "区分原生执行、模型执行与宿主OS的模拟时间管理，再画域约束。",
       "this_paper_figure_sequence": "F1总体架构 → F2域调度 → F3消息可见时间 → F4多机运行流程 → F5/F6实验验证。",
-      "source_ambiguity_or_scope": "14页 arXiv 扩展版，样本外；F1–F4均由同一PDF核对，实验另轨。",
+      "source_ambiguity_or_scope": "14页 arXiv 扩展版，样本外；F1–F4及实验轨F5/F6均由同一PDF核对。",
       "source_examples": [
         {
           "figure_id": "F1",

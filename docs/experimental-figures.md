@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **388 张实验原图（66 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **390 张实验原图（67 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,9 +10,9 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/atc2025-asterinas-F7.png" alt="Asterinas F7：OSTD TCB与非TCB代码量增长，实线点与虚线预测延伸到2027。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-scalesim-tpu-F5.png" alt="SCALE-Sim TPU F5：上加法下ReLU的预测/实测散点，红色理想线与误差指标。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2025-laser-onn-training-F31.png" alt="两种LA-VCSEL的自由运行与注入锁定PSD光谱和模式分布插图" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-ossim-F5.png" alt="十个实验子图按调度、内存、通信组织，包括吞吐归一化、尾延迟、访存时间、带宽、跳数和各自参考。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/ecoop-2025-pydrofoil-F11.png" alt="Pydrofoil F11：两种负载五种JIT相关变体的对数减速柱图与精确数值表。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2025-laser-onn-training-F30.png" alt="SPSA、CMA-ES、PEPG在四种混沌腔LA-VCSEL上的MSE与训练秒数曲线及模式插图" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
+| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-ossim-F6.png" alt="左图gem5 TimingSimple/O3与Ossim slowdown，右图偏差窗口扫描中RTT与宿主秒数/模拟秒数双轴。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -27,8 +27,8 @@
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
-- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：33 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：30 张完整原图。
+- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：34 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：31 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：31 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -1371,6 +1371,9 @@
 <a id="laser-onn-f31"></a>
 [laser-onn-f31](experimental-sensitivity-reliability.md#laser-onn-f31)
 
+<a id="ossim-f5"></a>
+[ossim-f5](experimental-sensitivity-reliability.md#ossim-f5)
+
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)
 
@@ -1460,6 +1463,9 @@
 
 <a id="laser-onn-f30"></a>
 [laser-onn-f30](experimental-cost-continued.md#laser-onn-f30)
+
+<a id="ossim-f6"></a>
+[ossim-f6](experimental-cost-continued.md#ossim-f6)
 
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)

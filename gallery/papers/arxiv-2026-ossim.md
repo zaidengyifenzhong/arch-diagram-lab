@@ -6,7 +6,7 @@
 
 [精确PDF](https://arxiv.org/pdf/2611.29173v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2611.29173v1) · [DOI](https://doi.org/10.48550/arXiv.2611.29173)。14页、702,231字节，SHA-256 `4e38ca04fc4ab36265fa1568fa74240a657e12dc9eee02ff55f88c4824ab342b`。arXiv版本页标题含Extended Version；不混用短版或声明正式会议身份。
 
-[图号导航 F1](#f1) · [F2](#f2) · [F3 可见时间交接](#f3) · [F4 多机控制与数据平面](#f4) · [原文F5–F6](https://arxiv.org/pdf/2611.29173v1#page=10)（实验轨待独立整理）。
+[图号导航 F1](#f1) · [F2](#f2) · [F3 可见时间交接](#f3) · [F4 多机控制与数据平面](#f4) · [F5 各机制验证](../../docs/experimental-sensitivity-reliability.md#ossim-f5) · [F6 成本与精度权衡](../../docs/experimental-cost-continued.md#ossim-f6)（同源实验轨）。
 
 ## F1
 

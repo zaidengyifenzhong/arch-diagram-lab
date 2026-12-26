@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 66 篇、388 张实验原图：其中固定样本论文 22 篇／155 张，样本外 44 篇／233 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 67 篇、390 张实验原图：其中固定样本论文 22 篇／155 张，样本外 45 篇／235 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -78,6 +78,7 @@
 | [SCALE-Sim v3: A modular cycle-accurate systolic accelerator simulator for end-to-end system analysis](credits-arxiv-2025-scalesim-v3.md) | 9 |
 | [SCALE-Sim TPU: Validating and Extending SCALE-Sim for TPUs](credits-arxiv-2026-scalesim-tpu.md) | 4 |
 | [Pydrofoil: Accelerating Sail-Based Instruction Set Simulators](credits-ecoop-2025-pydrofoil.md) | 5 |
+| [Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation](credits-arxiv-2026-ossim.md) | 2 |
 
 ## 图号索引（兼容原有链接）
 
@@ -1379,3 +1380,11 @@
 
 <a id="pydrofoil-f14"></a>
 - [F14 · 物理 p22](credits-ecoop-2025-pydrofoil.md#pydrofoil-f14)
+
+### [Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation](credits-arxiv-2026-ossim.md)
+
+<a id="ossim-f5"></a>
+- [F5 · 物理 p10](credits-arxiv-2026-ossim.md#ossim-f5)
+
+<a id="ossim-f6"></a>
+- [F6 · 物理 p11](credits-arxiv-2026-ossim.md#ossim-f6)
