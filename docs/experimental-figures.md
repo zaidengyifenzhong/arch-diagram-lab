@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **378 张实验原图（66 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **380 张实验原图（66 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -12,7 +12,7 @@
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-scalesim-tpu-F5.png" alt="SCALE-Sim TPU F5：上加法下ReLU的预测/实测散点，红色理想线与误差指标。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-scalesim-tpu-F3.png" alt="SCALE-Sim TPU F3：上1D、下2D张量元素数与bf16加法实测平均微秒、线性拟合。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/ecoop-2025-pydrofoil-F11.png" alt="Pydrofoil F11：两种负载五种JIT相关变体的对数减速柱图与精确数值表。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/ecoop-2025-pydrofoil-F9.png" alt="Pydrofoil F9：两个SPEC负载三种ISS方案，左为KIPS绝对值，右为相对Sail加速，双对数纵轴。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
+| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/ecoop-2025-pydrofoil-F14.png" alt="CHERIoT ISS 的 KIPS 与相对 Sail speedup 双面板" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -28,7 +28,7 @@
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
 - [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：27 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：26 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：28 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：31 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -1430,6 +1430,12 @@
 
 <a id="pydrofoil-f9"></a>
 [pydrofoil-f9](experimental-cost-continued.md#pydrofoil-f9)
+
+<a id="pydrofoil-f13"></a>
+[pydrofoil-f13](experimental-cost-continued.md#pydrofoil-f13)
+
+<a id="pydrofoil-f14"></a>
+[pydrofoil-f14](experimental-cost-continued.md#pydrofoil-f14)
 
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)

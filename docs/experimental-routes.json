@@ -464,6 +464,8 @@
   "scale-sim-v3-f15": "docs/experimental-cost-continued.md#scale-sim-v3-f15",
   "photofourier-f8": "docs/experimental-cost-continued.md#photofourier-f8",
   "pydrofoil-f9": "docs/experimental-cost-continued.md#pydrofoil-f9",
+  "pydrofoil-f13": "docs/experimental-cost-continued.md#pydrofoil-f13",
+  "pydrofoil-f14": "docs/experimental-cost-continued.md#pydrofoil-f14",
   "vtc-f10": "docs/experimental-components-continued.md#vtc-f10",
   "balboa-f5": "docs/experimental-components-continued.md#balboa-f5",
   "balboa-f6": "docs/experimental-components-continued.md#balboa-f6",

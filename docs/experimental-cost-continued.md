@@ -497,3 +497,41 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 **数据 → 画法：** 并列绝对值与归一化比值，保持负载和颜色一致、注明比值分母及截断外推；对数量级明显的差异使用对数纵轴。 对照[同源 F1/F4 编译期和运行期与 F8 模拟内存状态](design-data-paths.md#pydrofoil-compile-runtime)。
 
 </details>
+
+<a id="pydrofoil-f13"></a>
+## 原图卡：Pydrofoil F13：同一 ISA 的绝对模拟吞吐与相对基线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Arm ISS 三个变体的 KIPS 与 Sail 相对加速比，两张对数轴柱状图](../experimental/assets/ecoop-2025-pydrofoil-F13.png)](../experimental/assets/ecoop-2025-pydrofoil-F13.png)
+
+**F13，物理 p22，ECOOP 2025 LIPIcs 333, article 3，样本外指令集模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ecoop-2025-pydrofoil.md#pydrofoil-f13) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf#page=22)。
+
+**先看图：** 右图69.4×是否意味着Arm的模拟吞吐比CHERIoT高？左图的量纲是什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+左图为每秒千条guest指令，右图以同一Arm Sail C backend为1：23.3、452.9、1618.2 KIPS分别对应1.0、19.4、69.4×。两个纵轴是对数轴，柱高差不是线性差值。§4.4使用AMD Ryzen 7宿主，仅启动Linux 6.0.7至init初始化（24.6M指令），并非完整启动或应用运行；不能由加速比推断目标硬件速度或周期准确性。F14使用另一ISA及另一工作负载，不能直接把两个归一化分母当成一个。
+
+**数据 → 画法：** 跨变体绝对吞吐与同工作负载相对加速分别绘面板；标明宿主、guest指令归一化分母和对数轴。 对读 [编译与运行期JIT边界](design-data-paths.md#pydrofoil-compile-runtime)。
+
+</details>
+
+<a id="pydrofoil-f14"></a>
+## 原图卡：Pydrofoil F14：另一 ISA 的同分母编译器比较
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![CHERIoT ISS 的 KIPS 与相对 Sail speedup 双面板](../experimental/assets/ecoop-2025-pydrofoil-F14.png)](../experimental/assets/ecoop-2025-pydrofoil-F14.png)
+
+**F14，物理 p22，ECOOP 2025 LIPIcs 333, article 3，样本外指令集模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ecoop-2025-pydrofoil.md#pydrofoil-f14) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf#page=22)。
+
+**先看图：** 为什么F14的相对加速比低于F13，但绝对KIPS更高？
+
+<details><summary>核对答案与选图建议</summary>
+
+CHERIoT Sail/no-JIT/JIT为384.0、8840.8、19912.6 KIPS，右图分别1.0、23.0、51.9×。F13与F14各以独立Sail为分母；相对提升不同不等于两种目标处理器性能排序。§4.4为AMD Ryzen 7宿主，先启动RTOS（49万指令），再运行 allocation-benchmark（2.74亿指令）；这与Arm至init的24.6M指令不同。正文将结构体表示能力寄存器作为可能原因，不是已隔离的因果实验。另见[作者编号F12的表格](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf#page=21)：它给出逐输入精确秒数、两种相对倍数，使用Ryzen 9并包括Linux启动；星号表示包括输入文件生成，不是F9–F11的外推。表中Spike最大69.7×，正文称96.7×，保留这一差异，不自行修正。
+
+**数据 → 画法：** 跨ISA结果保留各自绝对数值与各自基线；逐工作负载的多列精确数值优先表格，不再重画成柱状图。 对读 [编译与运行期JIT边界](design-data-paths.md#pydrofoil-compile-runtime)。
+
+</details>

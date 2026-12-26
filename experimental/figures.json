@@ -7183,6 +7183,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.2续：no-jit-integer-optimizations禁用RPython JIT的整数优化而不是禁用整个JIT；其1.79×/1.80×也不能当作仅Tristate优化的独立代价，因为包括既有整数优化。no-opt-with-jit*关闭静态优化但保留JIT，和F10累积关闭顺序不同，4.54×/5.25×低于no-jit的12.26×/8.56×；后者还同时关闭内存immutable跟踪。带*方案是前200亿指令外推，不能断言可直接推广至完整运行。表保留精确比值，图上舍入；同一full基准但不把这些不完全独立的变体差异相加。"
+    },
+    {
+      "id": "ecoop-2025-pydrofoil-f13",
+      "source_id": "ecoop-2025-pydrofoil",
+      "figure": "F13",
+      "physical_page": 22,
+      "asset": "assets/ecoop-2025-pydrofoil-F13.png",
+      "sha256": "100999dc0086ad568abe148456ef1827b673660649129c94b07b20bf4737cac3",
+      "width": 2148,
+      "height": 516,
+      "crop_box_pdf_points": [
+        126,
+        98,
+        484,
+        184
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "左图为每秒千条guest指令，右图以同一Arm Sail C backend为1：23.3、452.9、1618.2 KIPS分别对应1.0、19.4、69.4×。两个纵轴是对数轴，柱高差不是线性差值。§4.4使用AMD Ryzen 7宿主，仅启动Linux 6.0.7至init初始化（24.6M指令），并非完整启动或应用运行；不能由加速比推断目标硬件速度或周期准确性。F14使用另一ISA及另一工作负载，不能直接把两个归一化分母当成一个。"
+    },
+    {
+      "id": "ecoop-2025-pydrofoil-f14",
+      "source_id": "ecoop-2025-pydrofoil",
+      "figure": "F14",
+      "physical_page": 22,
+      "asset": "assets/ecoop-2025-pydrofoil-F14.png",
+      "sha256": "f856f6f089a48163270e9bd7a1bd50f85119c167e2501e25808bc632ff7ee492",
+      "width": 2148,
+      "height": 510,
+      "crop_box_pdf_points": [
+        126,
+        241,
+        484,
+        326
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "CHERIoT Sail/no-JIT/JIT为384.0、8840.8、19912.6 KIPS，右图分别1.0、23.0、51.9×。F13与F14各以独立Sail为分母；相对提升不同不等于两种目标处理器性能排序。§4.4为AMD Ryzen 7宿主，先启动RTOS（49万指令），再运行 allocation-benchmark（2.74亿指令）；这与Arm至init的24.6M指令不同。正文将结构体表示能力寄存器作为可能原因，不是已隔离的因果实验。另见[作者编号F12的表格](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf#page=21)：它给出逐输入精确秒数、两种相对倍数，使用Ryzen 9并包括Linux启动；星号表示包括输入文件生成，不是F9–F11的外推。表中Spike最大69.7×，正文称96.7×，保留这一差异，不自行修正。"
     }
   ],
   "sources": {
@@ -8533,8 +8571,8 @@
       "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf",
       "bytes": 1044756,
       "sha256": "de5f3fadcfc39788b9f40c30c352be2586c20aa5c8298c9941de59a826fd70f9",
-      "license_evidence": "Publisher PDF physical p1 explicitly states the authors and CC BY 4.0. Complete F9–F11, caption and §4.1–4.2 inspected; no separate third-party artwork or restriction found.",
-      "modifications": "Complete F9–F11 cropped from publisher PDF at 432 dpi, including both plots and the numeric tables under F10/F11; axes, legends, values and asterisks retained; main captions excluded; no redraw or recoloring.",
+      "license_evidence": "Publisher PDF physical p1 explicitly states the authors and CC BY 4.0. Complete F9–F11, caption and §4.1–4.2 inspected; no separate third-party artwork or restriction found. F13–F14 checked against exact publisher PDF, explicit CC BY 4.0 on p1, captions and §4.4.",
+      "modifications": "Complete F9–F11 cropped from publisher PDF at 432 dpi, including both plots and the numeric tables under F10/F11; axes, legends, values and asterisks retained; main captions excluded; no redraw or recoloring. Whole F13–F14 cropped at 432 dpi, no redraw.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
