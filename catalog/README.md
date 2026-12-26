@@ -621,6 +621,8 @@ arXiv v1 标注的是非独占分发许可，不据此转载论文图。本条�
 <a id="reading-guide-hpca-2025-vrpipe"></a>
 
 ## VR-Pipe: Streamlining Hardware Graphics Pipeline for Volume Rendering
+
+已另收录 [arXiv v1 的 8 张数据原图（F1、F5–F11）及许可](../experimental/credits-hpca-2025-vrpipe.md)，其中 F1 是规格数据而非实测；与下面的作者主页 PDF 不是同一字节版本，不混用证据。
 研究对象：CPU/GPU处理器与执行构件 / VR-Pipe GPU固定功能图形流水线
 
 [原文来源](https://yong2355.github.io/assets/pdf/hpca25-vr-pipe.pdf)

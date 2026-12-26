@@ -272,3 +272,11 @@
 | ACALSim：每个模拟迭代的可并行任务数范围 | 时间分块的min/max可表示并行潜力上下界；注明确分块宽度和被计数对象，与CPU实际利用率分开。 | [ACALSim F9](experimental-time.md#acalsim-f9) |
 | ACALSim：逐层展开两阶段与调度开销的profiling | 多级profiling图保留每张子图的统计对象（每迭代/每线程/线程求和），使用标注解释何者是整体及子分解。 | [ACALSim F10](experimental-system-performance.md#acalsim-f10) |
 | ACALSim：本地任务队列与mutex开销的线程扫描 | 对数指标显式写变换公式、单位和每线程归一化顺序；若希望读者得到速度比，同时给原始单位或报告比值。 | [ACALSim F11](experimental-system-performance.md#acalsim-f11) |
+| VR-Pipe · 归一化规格比较与绝对数 | 跨代规格对比可同时标注绝对数与相对基线；明确不是实验数据。 | [VR-Pipe F1](experimental-system-performance.md#vr-pipe-f1) |
+| VR-Pipe · 双平台分阶段绝对开销 | 双平台阶段开销使用并列堆叠柱与明确单位；跨分面量程不同时直接读数值。 | [VR-Pipe F5](experimental-system-performance.md#vr-pipe-f5) |
+| VR-Pipe · 多硬件单元利用率 | 对多资源压力使用分组柱，分别声明各资源的峰值分母，不堆叠百分比。 | [VR-Pipe F6](experimental-system-performance.md#vr-pipe-f6) |
+| VR-Pipe · 空间片段数量对照热图 | 空间数据对照保留共同色标、位置和条件；另用质量或时间图验证相关结论。 | [VR-Pipe F7](experimental-system-performance.md#vr-pipe-f7) |
+| VR-Pipe · 工作量减少与时间收益 | 工作量倍数与时间倍数可成对画出，但以不同图例区分，不将数量差直接解释为时间。 | [VR-Pipe F8](experimental-system-performance.md#vr-pipe-f8) |
+| VR-Pipe · Warp 内有效线程比例 | 类别之间比较同一口径比例，用零起点百分比轴并写清分母。 | [VR-Pipe F9](experimental-system-performance.md#vr-pipe-f9) |
+| VR-Pipe · 带正确性约束的对数时间比较 | 数量级不同用对数轴，基线为 1；在图注强调所比较实现是否满足相同正确性要求。 | [VR-Pipe F10](experimental-system-performance.md#vr-pipe-f10) |
+| VR-Pipe · 渲染 pass 数量敏感性 | 有序参数扫描用折线并明确 1 倍基线，保留每个场景，不用单一均值掩盖非单调趋势。 | [VR-Pipe F11](experimental-system-performance.md#vr-pipe-f11) |

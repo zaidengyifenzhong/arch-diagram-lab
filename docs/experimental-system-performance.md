@@ -307,3 +307,155 @@
 **数据 → 画法：** 对数指标显式写变换公式、单位和每线程归一化顺序；若希望读者得到速度比，同时给原始单位或报告比值。 对读同版[框架组件F1](../gallery/papers/arxiv-2026-acalsim.md#f1)、[两阶段仿真F2](../gallery/papers/arxiv-2026-acalsim.md#f2)和[系统/设备级模型F6](../gallery/papers/arxiv-2026-acalsim.md#f6)（完整原图，附许可与物理页）。
 
 </details>
+
+<a id="vr-pipe-f1"></a>
+## 原图卡：VR-Pipe · 归一化规格比较与绝对数
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四代 GPU 着色单元与光栅输出单元的归一化柱状图](../experimental/assets/hpca-2025-vrpipe-F1.png)](../experimental/assets/hpca-2025-vrpipe-F1.png)
+
+**F1，物理 p1，arXiv:2502.17078v1，固定样本，独立预印本数据图轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f1) · [原文](https://arxiv.org/pdf/2502.17078v1#page=1)。
+
+**先看图：** 两类柱子都以 GTX 1080 Ti 为 1，为什么不能直接对比两类柱高来获得单元数量比？
+
+<details><summary>核对答案与选图建议</summary>
+
+F1 的轴是相对 GTX 1080 Ti 的单元数，柱上数字才是各代绝对数量：着色单元 3584→16384，ROP 88→176。两系列各自基线不同，柱高比不是着色单元与 ROP 的数量比；规格趋势不是实测吞吐、也未证明 ROP 是所有负载的瓶颈。
+
+**数据 → 画法：** 跨代规格对比可同时标注绝对数与相对基线；明确不是实验数据。 对照同一预印本的 [F12 微架构原文](https://arxiv.org/pdf/2502.17078v1#page=7)，区分设计假设和性能证据。
+
+</details>
+
+<a id="vr-pipe-f5"></a>
+## 原图卡：VR-Pipe · 双平台分阶段绝对开销
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两种 GPU 的 CUDA 与 OpenGL 渲染时间分解](../experimental/assets/hpca-2025-vrpipe-F5.png)](../experimental/assets/hpca-2025-vrpipe-F5.png)
+
+**F5，物理 p4，arXiv:2502.17078v1，固定样本，独立预印本数据图轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f5) · [原文](https://arxiv.org/pdf/2502.17078v1#page=4)。
+
+**先看图：** 同一深色段在两面板中的像素高度可以直接比较吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+F5 两个面板是 Jetson AGX Orin 和 RTX 3090，纵轴分别到 120ms 与 6ms；每场景并排 CUDA/OpenGL、堆叠预处理、Gaussian 排序、光栅化。§III-A 说明软硬件路径的排序方式和光栅化粒度不一样，OpenGL 并非在每一项场景都更快。不同面板的柱高不可直接比较；不能把阶段差异一概归于新 VR-Pipe 硬件。
+
+**数据 → 画法：** 双平台阶段开销使用并列堆叠柱与明确单位；跨分面量程不同时直接读数值。 对照同一预印本的 [F12 微架构原文](https://arxiv.org/pdf/2502.17078v1#page=7)，区分设计假设和性能证据。
+
+</details>
+
+<a id="vr-pipe-f6"></a>
+## 原图卡：VR-Pipe · 多硬件单元利用率
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![OpenGL 渲染期间 PROP CROP Raster Engine SM 吞吐利用率](../experimental/assets/hpca-2025-vrpipe-F6.png)](../experimental/assets/hpca-2025-vrpipe-F6.png)
+
+**F6，物理 p5，arXiv:2502.17078v1，固定样本，独立预印本数据图轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f6) · [原文](https://arxiv.org/pdf/2502.17078v1#page=5)。
+
+**先看图：** PROP 和 SM 的百分比相加可以得到 GPU 总利用率吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+F6 图注将利用率定义为各单元实测吞吐除以其最大吞吐；§III-B 说明 ROP 压力与背压、着色器工作较简单。不同类型单元分母不相同，不可将柱高相加，也不是 SM occupancy 或 GPU 总利用率。图只覆盖所测场景与 pipeline。
+
+**数据 → 画法：** 对多资源压力使用分组柱，分别声明各资源的峰值分母，不堆叠百分比。 对照同一预印本的 [F12 微架构原文](https://arxiv.org/pdf/2502.17078v1#page=7)，区分设计假设和性能证据。
+
+</details>
+
+<a id="vr-pipe-f7"></a>
+## 原图卡：VR-Pipe · 空间片段数量对照热图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Bonsai 场景开启与关闭提前终止的逐像素片段数热图](../experimental/assets/hpca-2025-vrpipe-F7.png)](../experimental/assets/hpca-2025-vrpipe-F7.png)
+
+**F7，物理 p5，arXiv:2502.17078v1，固定样本，独立预印本数据图轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f7) · [原文](https://arxiv.org/pdf/2502.17078v1#page=5)。
+
+**先看图：** 颜色变深意味着画质变差吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+F7 为 Bonsai 场景逐像素片段数量，左右为不开启/开启提前终止；颜色条刻画片段数（不是 RGB 或图像质量）。§III-B 的提前终止在累积 alpha 达阈值后跳过后续片段；共享颜色尺度揭示空间压力差异，不独立证明 FPS 提升或误差不可见。
+
+**数据 → 画法：** 空间数据对照保留共同色标、位置和条件；另用质量或时间图验证相关结论。 对照同一预印本的 [F12 微架构原文](https://arxiv.org/pdf/2502.17078v1#page=7)，区分设计假设和性能证据。
+
+</details>
+
+<a id="vr-pipe-f8"></a>
+## 原图卡：VR-Pipe · 工作量减少与时间收益
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![提前终止的 CUDA 加速比和片段数减少倍数](../experimental/assets/hpca-2025-vrpipe-F8.png)](../experimental/assets/hpca-2025-vrpipe-F8.png)
+
+**F8，物理 p5，arXiv:2502.17078v1，固定样本，独立预印本数据图轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f8) · [原文](https://arxiv.org/pdf/2502.17078v1#page=5)。
+
+**先看图：** 片段数减少约 4 倍，是否一定对应 4 倍加速？
+
+<details><summary>核对答案与选图建议</summary>
+
+F8 同图对比 CUDA 加速与片段数量缩减倍数，两者无单位但分子分母不是同一量。§III-B 说明 warp 锁步使部分已终止线程不能立即节省全部 shader 工作；Train 的收益明显高于多场景，但工作量缩减与加速不等价，且图注未给出额外统计细节。
+
+**数据 → 画法：** 工作量倍数与时间倍数可成对画出，但以不同图例区分，不将数量差直接解释为时间。 对照同一预印本的 [F12 微架构原文](https://arxiv.org/pdf/2502.17078v1#page=7)，区分设计假设和性能证据。
+
+</details>
+
+<a id="vr-pipe-f9"></a>
+## 原图卡：VR-Pipe · Warp 内有效线程比例
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![各场景 warp 内执行混合的平均线程百分比](../experimental/assets/hpca-2025-vrpipe-F9.png)](../experimental/assets/hpca-2025-vrpipe-F9.png)
+
+**F9，物理 p5，arXiv:2502.17078v1，固定样本，独立预印本数据图轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f9) · [原文](https://arxiv.org/pdf/2502.17078v1#page=5)。
+
+**先看图：** 40% 以下是 SM 利用率、warp 占用率，还是线程工作比例？
+
+<details><summary>核对答案与选图建议</summary>
+
+F9 表示 CUDA 软件渲染中一个 warp 内平均参与 blending 的线程比例。§III-B 同时提到 alpha pruning 和提前终止，所有场景不到 40% 线程做有效 blending；这不是每时钟 SM utilization、驻留 warp occupancy 或完全空闲的时间比例，不能直接预测加速比。
+
+**数据 → 画法：** 类别之间比较同一口径比例，用零起点百分比轴并写清分母。 对照同一预印本的 [F12 微架构原文](https://arxiv.org/pdf/2502.17078v1#page=7)，区分设计假设和性能证据。
+
+</details>
+
+<a id="vr-pipe-f10"></a>
+## 原图卡：VR-Pipe · 带正确性约束的对数时间比较
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ROP 与有无交错互斥扩展的 shader 混合归一化时间](../experimental/assets/hpca-2025-vrpipe-F10.png)](../experimental/assets/hpca-2025-vrpipe-F10.png)
+
+**F10，物理 p6，arXiv:2502.17078v1，固定样本，独立预印本数据图轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f10) · [原文](https://arxiv.org/pdf/2502.17078v1#page=6)。
+
+**先看图：** 不加锁曲线接近或低于 1，为什么不能视为正确且最优的方案？
+
+<details><summary>核对答案与选图建议</summary>
+
+F10 的时间以 ROP blending 为基线 1，纵轴为对数刻度，越低越好。§IV-A 说明 fragment shader interlock 保证像素 blending 的顺序和原子性，有锁代价显著；无锁不保证精确混合结果。若不注明正确性约束，归一化时间图会把不同语义的比较误读成可互换实现。
+
+**数据 → 画法：** 数量级不同用对数轴，基线为 1；在图注强调所比较实现是否满足相同正确性要求。 对照同一预印本的 [F12 微架构原文](https://arxiv.org/pdf/2502.17078v1#page=7)，区分设计假设和性能证据。
+
+</details>
+
+<a id="vr-pipe-f11"></a>
+## 原图卡：VR-Pipe · 渲染 pass 数量敏感性
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六个场景随多 pass 渲染次数变化的加速比](../experimental/assets/hpca-2025-vrpipe-F11.png)](../experimental/assets/hpca-2025-vrpipe-F11.png)
+
+**F11，物理 p7，arXiv:2502.17078v1，固定样本，独立预印本数据图轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f11) · [原文](https://arxiv.org/pdf/2502.17078v1#page=7)。
+
+**先看图：** 更多 pass 是否单调提高性能？
+
+<details><summary>核对答案与选图建议</summary>
+
+F11 纵轴为相对于单 pass 原始 OpenGL 方案的 speedup，范围 0.7–1.2，不从零开始。§IV-B 两个相反因素为提前终止减少片段、额外 draw call 增加开销。Train/Truck 有较宽峰值，其他场景后期可低于 1。曲线反映这六场景的软件 multi-pass 方案，不等于硬件方案的加速。
+
+**数据 → 画法：** 有序参数扫描用折线并明确 1 倍基线，保留每个场景，不用单一均值掩盖非单调趋势。 对照同一预印本的 [F12 微架构原文](https://arxiv.org/pdf/2502.17078v1#page=7)，区分设计假设和性能证据。
+
+</details>

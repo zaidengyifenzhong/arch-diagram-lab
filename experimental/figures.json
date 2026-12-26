@@ -10647,6 +10647,158 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.4：V6将过期任务队列本地化以减少lock contention，V1为原对照。图纵轴明确Execution Time (log10(us) / thread)，对数及每线程归一化的具体计算先后未进一步给出；不能直接用显示的纵轴数值求线性加速，也不应声称图等同完整模拟耗时。正文将此局部 profiling与F10(d)、F7/F8整体比较联合支持设计。"
+    },
+    {
+      "id": "hpca-2025-vrpipe-f1",
+      "source_id": "hpca-2025-vrpipe",
+      "figure": "F1",
+      "physical_page": 1,
+      "asset": "assets/hpca-2025-vrpipe-F1.png",
+      "sha256": "caeda80d62680e5115b62c64ab23fcd6a01f754498cdd1ba7822c6180c828478",
+      "width": 1506,
+      "height": 540,
+      "crop_box_pdf_points": [
+        312,
+        189,
+        563,
+        279
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F1 的轴是相对 GTX 1080 Ti 的单元数，柱上数字才是各代绝对数量：着色单元 3584→16384，ROP 88→176。两系列各自基线不同，柱高比不是着色单元与 ROP 的数量比；规格趋势不是实测吞吐、也未证明 ROP 是所有负载的瓶颈。"
+    },
+    {
+      "id": "hpca-2025-vrpipe-f5",
+      "source_id": "hpca-2025-vrpipe",
+      "figure": "F5",
+      "physical_page": 4,
+      "asset": "assets/hpca-2025-vrpipe-F5.png",
+      "sha256": "11168d20c484b8ee8e87237e34a315307b85ed8dc25e4b616738daf487c2cd97",
+      "width": 1506,
+      "height": 576,
+      "crop_box_pdf_points": [
+        312,
+        48,
+        563,
+        144
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F5 两个面板是 Jetson AGX Orin 和 RTX 3090，纵轴分别到 120ms 与 6ms；每场景并排 CUDA/OpenGL、堆叠预处理、Gaussian 排序、光栅化。§III-A 说明软硬件路径的排序方式和光栅化粒度不一样，OpenGL 并非在每一项场景都更快。不同面板的柱高不可直接比较；不能把阶段差异一概归于新 VR-Pipe 硬件。"
+    },
+    {
+      "id": "hpca-2025-vrpipe-f6",
+      "source_id": "hpca-2025-vrpipe",
+      "figure": "F6",
+      "physical_page": 5,
+      "asset": "assets/hpca-2025-vrpipe-F6.png",
+      "sha256": "aaed414f0abbe0efd07cdcd61596ffb5e2f4c66fe637096b5a664111785e9575",
+      "width": 1506,
+      "height": 492,
+      "crop_box_pdf_points": [
+        49,
+        48,
+        300,
+        130
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F6 图注将利用率定义为各单元实测吞吐除以其最大吞吐；§III-B 说明 ROP 压力与背压、着色器工作较简单。不同类型单元分母不相同，不可将柱高相加，也不是 SM occupancy 或 GPU 总利用率。图只覆盖所测场景与 pipeline。"
+    },
+    {
+      "id": "hpca-2025-vrpipe-f7",
+      "source_id": "hpca-2025-vrpipe",
+      "figure": "F7",
+      "physical_page": 5,
+      "asset": "assets/hpca-2025-vrpipe-F7.png",
+      "sha256": "8e2e0912f2d6e0a389eed70c741d9a2ad846f64f97117face9d9fbe204d42da5",
+      "width": 1512,
+      "height": 570,
+      "crop_box_pdf_points": [
+        49,
+        156,
+        301,
+        251
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F7 为 Bonsai 场景逐像素片段数量，左右为不开启/开启提前终止；颜色条刻画片段数（不是 RGB 或图像质量）。§III-B 的提前终止在累积 alpha 达阈值后跳过后续片段；共享颜色尺度揭示空间压力差异，不独立证明 FPS 提升或误差不可见。"
+    },
+    {
+      "id": "hpca-2025-vrpipe-f8",
+      "source_id": "hpca-2025-vrpipe",
+      "figure": "F8",
+      "physical_page": 5,
+      "asset": "assets/hpca-2025-vrpipe-F8.png",
+      "sha256": "9c2e04f9214379f6cd4eb29716e67da5fbd14fbc51813bd8081688b04f410e2d",
+      "width": 1506,
+      "height": 492,
+      "crop_box_pdf_points": [
+        312,
+        48,
+        563,
+        130
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F8 同图对比 CUDA 加速与片段数量缩减倍数，两者无单位但分子分母不是同一量。§III-B 说明 warp 锁步使部分已终止线程不能立即节省全部 shader 工作；Train 的收益明显高于多场景，但工作量缩减与加速不等价，且图注未给出额外统计细节。"
+    },
+    {
+      "id": "hpca-2025-vrpipe-f9",
+      "source_id": "hpca-2025-vrpipe",
+      "figure": "F9",
+      "physical_page": 5,
+      "asset": "assets/hpca-2025-vrpipe-F9.png",
+      "sha256": "207fb2fcb66309534faf63baabba7d3c702baa9ce8cea886fd07b9d716c0c371",
+      "width": 1506,
+      "height": 516,
+      "crop_box_pdf_points": [
+        312,
+        155,
+        563,
+        241
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F9 表示 CUDA 软件渲染中一个 warp 内平均参与 blending 的线程比例。§III-B 同时提到 alpha pruning 和提前终止，所有场景不到 40% 线程做有效 blending；这不是每时钟 SM utilization、驻留 warp occupancy 或完全空闲的时间比例，不能直接预测加速比。"
+    },
+    {
+      "id": "hpca-2025-vrpipe-f10",
+      "source_id": "hpca-2025-vrpipe",
+      "figure": "F10",
+      "physical_page": 6,
+      "asset": "assets/hpca-2025-vrpipe-F10.png",
+      "sha256": "cbb986f7d58825d1a51437830c7592f622450b95cb6594dbe5ac29572a897ccd",
+      "width": 1506,
+      "height": 498,
+      "crop_box_pdf_points": [
+        49,
+        48,
+        300,
+        131
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F10 的时间以 ROP blending 为基线 1，纵轴为对数刻度，越低越好。§IV-A 说明 fragment shader interlock 保证像素 blending 的顺序和原子性，有锁代价显著；无锁不保证精确混合结果。若不注明正确性约束，归一化时间图会把不同语义的比较误读成可互换实现。"
+    },
+    {
+      "id": "hpca-2025-vrpipe-f11",
+      "source_id": "hpca-2025-vrpipe",
+      "figure": "F11",
+      "physical_page": 7,
+      "asset": "assets/hpca-2025-vrpipe-F11.png",
+      "sha256": "34a74e407096a3eb040373ad904192b1fb0cc3811530cd591a37ac50a0b8e4ca",
+      "width": 1506,
+      "height": 492,
+      "crop_box_pdf_points": [
+        49,
+        48,
+        300,
+        130
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F11 纵轴为相对于单 pass 原始 OpenGL 方案的 speedup，范围 0.7–1.2，不从零开始。§IV-B 两个相反因素为提前终止减少片段、额外 draw call 增加开销。Train/Truck 有较宽峰值，其他场景后期可低于 1。曲线反映这六场景的软件 multi-pass 方案，不等于硬件方案的加速。"
     }
   ],
   "sources": {
@@ -12502,6 +12654,24 @@
       "sha256": "0d6bcf0f35e7b12e09f700bbde104e3589be9f59d5913d9777eaecf7f1a2740a",
       "license_evidence": "Exact v1 abs Rights to this article CC BY 4.0 and PDF p1 explicit CC BY 4.0, owner/authors copyright 2026; F3/F7–F11 checked against charts/captions, no separate third-party attribution. PDF last author Yu-Jie Wang, arXiv listing has Yu-Jie Wan; attribution follows source PDF.",
       "modifications": "Complete F3/F7–F11 boundary crops at 432dpi, overall caption excluded and panels, legends, axes retained.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "hpca-2025-vrpipe": {
+      "title": "VR-Pipe: Streamlining Hardware Graphics Pipeline for Volume Rendering",
+      "authors": [
+        "Junseo Lee",
+        "Jaisung Kim",
+        "Junyong Park",
+        "Jaewoong Sim"
+      ],
+      "version": "arXiv:2502.17078v1 (2025-02-24), distinct from the 14-page author-hosted HPCA PDF used in the prior source-link guide",
+      "doi": "10.48550/arXiv.2502.17078",
+      "url": "https://arxiv.org/pdf/2502.17078v1",
+      "bytes": 1600593,
+      "sha256": "aaa89df67706cac228ec89c92224641e62eb71c3abad270478e36d3cc2579dcd",
+      "license_evidence": "精确版本 https://arxiv.org/abs/2502.17078v1 的 Rights to this article 明确 CC BY 4.0；F1、F5–F11 图内、图注和对应正文未见独立第三方图件署名或许可例外；F3 引用 NVIDIA 架构图，不收录。F7 为作者统计的逐像素片段数热图，不是场景原照片。",
+      "modifications": "完整 F1、F5–F11 裁切，432 dpi 栅格化；排除总图注和正文，保留图内面板标签、图例、坐标和内容。F1 为产品规格数据，不是实验测量。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

@@ -1125,7 +1125,7 @@
       ],
       "source_version": null,
       "source_identity": "linked_source_not_asserted_publisher_identical",
-      "source_note": "原文链接读图指南：以下图号与物理页仅针对14页作者PDF，不推定与其他版次相同。\n\n- [F2（物理p2）](https://yong2355.github.io/assets/pdf/hpca25-vr-pipe.pdf#page=2)：沿顶点着色、光栅化、片段着色与光栅操作识别渲染阶段，问哪些工作可编程、哪些由固定功能承担。这是 OpenGL 背景流水线，不把全部阶段当成 VR-Pipe 新增模块。\n\n本轮核对可读正文、图注与PDF页定位，未完成新的逐图视觉审核；这里只提供非实验图的入口，不表示全篇已审，不收录图片或PDF，也不改变许可记录。\n\n来源链接用于定位；不据此声称与出版社版本字节、图号或排版一致。",
+      "source_note": "原文链接读图指南：以下图号与物理页仅针对14页作者PDF，不推定与其他版次相同。\n\n- [F2（物理p2）](https://yong2355.github.io/assets/pdf/hpca25-vr-pipe.pdf#page=2)：沿顶点着色、光栅化、片段着色与光栅操作识别渲染阶段，问哪些工作可编程、哪些由固定功能承担。这是 OpenGL 背景流水线，不把全部阶段当成 VR-Pipe 新增模块。\n\n本轮核对可读正文、图注与PDF页定位，未完成新的逐图视觉审核；这里只提供非实验图的入口，不表示全篇已审，不收录图片或PDF，也不改变许可记录。\n\n来源链接用于定位；不据此声称与出版社版本字节、图号或排版一致。\n\n另已收录 [arXiv v1 的8张数据原图（F1、F5–F11）及许可](../experimental/credits-hpca-2025-vrpipe.md)，其中 F1 为规格数据而非实测；与作者主页 PDF 不同字节版本，实验轨来源单独核验。",
       "public_gallery": {
         "status": "not_in_current_selection",
         "figure_count": 0,
