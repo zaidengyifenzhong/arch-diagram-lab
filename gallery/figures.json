@@ -8691,6 +8691,52 @@
       "attribution": "Carl Friedrich Bolz-Tereick, Luke Panayi, Ferdia McKeogh, Tom Spink, and Martin Berger. Pydrofoil: Accelerating Sail-Based Instruction Set Simulators. ECOOP 2025, LIPIcs 333, article 3, pp. 3:1–3:31, publisher PDF. Copyright 2025 the authors. DOI: https://doi.org/10.4230/LIPIcs.ECOOP.2025.3. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from publisher PDF at 432 dpi; labels, arrows and all diagram boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "Pydrofoil F8：default、immutable、mutable三种状态，read/write、fetch及any自环与迁移。",
       "source_note": "§3.5：每个模拟内存64位字初始default，普通读写不改状态；取指令后转immutable，可对读取常量折叠；若写入改变immutable字，相关宿主生成代码失效并将字标mutable，后续不再对该字读值作常量折叠。图的immutable是ISS内部优化状态，并非guest页的硬件只读权限、缓存一致性状态或物理内存结构，write箭头也不是固定周期。"
+    },
+    {
+      "id": "arxiv-2026-ossim-F1-e5d5bca13b4e8767",
+      "asset": "assets/arxiv-2026-ossim-F1-e5d5bca13b4e8767.png",
+      "paper_id": "arxiv-2026-ossim",
+      "paper_short": "Ossim · arXiv v1 · 样本外补充",
+      "paper_title": "Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "原生VM、用户态模型与宿主内核控制的层次抽象",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1146,
+      "height": 804,
+      "source_url": "https://arxiv.org/pdf/2611.29173v1",
+      "source_page_url": "https://arxiv.org/pdf/2611.29173v1#page=4",
+      "source_version": "arXiv:2611.29173v1, 22 November 2026, 14-page extended version; PDF title omits Extended Version",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and diagram boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Yiliang Wan, Jonas Kaufmann, Yihan Yang, Chaoyi Ruan, Haifeng Sun, Antoine Kaufmann, Jialin Li. Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation. arXiv:2611.29173v1, 22 November 2026, 14-page extended version; PDF title omits Extended Version. DOI: https://doi.org/10.48550/arXiv.2611.29173. Source: https://arxiv.org/pdf/2611.29173v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and diagram boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Ossim F1：左侧Live VM内的应用、系统软件、vCPU和VirtIO设备，右侧用户态建模组件与控制面，底部宿主内核IPC、调度、协调及内存管理。",
+      "source_note": "§3.2：蓝框是目标组件，浅橙框是Ossim模块；左侧VM通过虚拟化原生执行，目标建模逻辑与Ossim daemon在用户态，内核中的scheduling、IPC、coordination和memory management提供共同控制。libossim跨用户空间的模型与控制接口。叠放的Host示意可扩展至多机，不等同目标服务器数量，也不表示物理芯片结构。原生执行不意味着目标时钟等于宿主真实时钟；图未给模型精度、设备带宽或宿主执行速度。"
+    },
+    {
+      "id": "arxiv-2026-ossim-F2-4f099a22c56bb1ef",
+      "asset": "assets/arxiv-2026-ossim-F2-4f099a22c56bb1ef.png",
+      "paper_id": "arxiv-2026-ossim",
+      "paper_short": "Ossim · arXiv v1 · 样本外补充",
+      "paper_title": "Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "域层次、时间约束最小堆与示意调度时序",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1482,
+      "height": 1068,
+      "source_url": "https://arxiv.org/pdf/2611.29173v1",
+      "source_page_url": "https://arxiv.org/pdf/2611.29173v1#page=5",
+      "source_version": "arXiv:2611.29173v1, 22 November 2026, 14-page extended version; PDF title omits Extended Version",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and diagram boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Yiliang Wan, Jonas Kaufmann, Yihan Yang, Chaoyi Ruan, Haifeng Sun, Antoine Kaufmann, Jialin Li. Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation. arXiv:2611.29173v1, 22 November 2026, 14-page extended version; PDF title omits Extended Version. DOI: https://doi.org/10.48550/arXiv.2611.29173. Source: https://arxiv.org/pdf/2611.29173v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and diagram boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Ossim F2：root domain含ns-3和两个VM gang，内有progress/event约束，右上角示意各vtask可在skew bound内前进。",
+      "source_note": "§4.1–4.2：live vtask的vtime由实际执行及映射推进，modeled vtask则由模型逻辑报告进度；宿主线程运行本身不自动推进model-driven vtime。左图层次是调度domain及其约束堆；min-heap最小约束决定domain vtime，成员最多在配置的skew bound内独立推进。右上Dispatch Timeline以physical time为横轴、vtime为纵轴，红蓝live gang与绿色modeled ns-3的推进及报告行为不同；红蓝平段为受约束抢占，绿虚线区分idle／forward vtime／report Δvtime。它是示意，不是测量所得时间序列。暂不活跃vtask移除progress node且保留vtime，定时唤醒由event node记录时间再恢复。正文§8.3要求skew bound与最小交互延迟相匹配；图本身不证明任意bound都准确。"
     }
   ],
   "paper_objects": [
@@ -9153,6 +9199,11 @@
       "paper_id": "ecoop-2025-pydrofoil",
       "object_group": "模拟器与仿真平台",
       "specific_object": "Sail指令集模拟器的静态编译、运行时JIT与模拟内存状态"
+    },
+    {
+      "paper_id": "arxiv-2026-ossim",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "宿主OS协调原生VM、设备模型与网络模型的集群级仿真"
     }
   ],
   "reading_guides": [
@@ -12812,7 +12863,31 @@
           "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf#page=15"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-ossim",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "宿主OS协调原生VM、设备模型与网络模型的集群级仿真",
+      "conditional_design_advice": "区分原生执行、模型执行与宿主OS的模拟时间管理，再画域约束。",
+      "this_paper_figure_sequence": "F1总体架构 → F2域调度 → F3消息可见时间 → F4多机运行流程 → F5/F6实验验证。",
+      "source_ambiguity_or_scope": "14页 arXiv 扩展版，样本外；F3/F4待独立视觉核对，实验另轨。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2611.29173v1#page=4"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2611.29173v1#page=5"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录92篇论文的391个非实验图示条目（388个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／224条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil 共48篇／167条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录93篇论文的393个非实验图示条目（390个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／224条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim 共49篇／169条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

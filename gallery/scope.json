@@ -391,7 +391,9 @@
     "wcet-2023-processor-timing-F2-dfe0f9ae958876c2",
     "ecoop-2025-pydrofoil-F1-b5cead3716936965",
     "ecoop-2025-pydrofoil-F4-9b83f54e5bf771b3",
-    "ecoop-2025-pydrofoil-F8-787102a16781c4d5"
+    "ecoop-2025-pydrofoil-F8-787102a16781c4d5",
+    "arxiv-2026-ossim-F1-e5d5bca13b4e8767",
+    "arxiv-2026-ossim-F2-4f099a22c56bb1ef"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -430,9 +432,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 92,
-    "entries": 391,
-    "original_figure_entries": 388,
+    "papers": 93,
+    "entries": 393,
+    "original_figure_entries": 390,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -889,6 +891,14 @@
         1,
         4,
         8
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-ossim",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2
       ]
     }
   ]

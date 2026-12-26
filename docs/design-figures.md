@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **117 个案例、290 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **118 个案例、292 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -15,7 +15,7 @@
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2025-scalesim-v3-F2-705c0ea43af3629b.png" alt="SCALE-Sim v3 F2：同样的四核网格分别沿Sr／Sc、Sr／T和T／Sc分区。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/atc2025-asterinas-F3-2d7d2d3b5cd364f9.png" alt="Asterinas F3：左侧OSTD资源接口，右侧任务上下文与处理系统调用流程。" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/ecoop-2025-pydrofoil-F8-787102a16781c4d5.png" alt="Pydrofoil F8：default、immutable、mutable三种状态，read/write、fetch及any自环与迁移。" width="240">](design-browse-runtime.md#browse-state-cards) |
-| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/ecoop-2025-pydrofoil-F4-9b83f54e5bf771b3.png" alt="Pydrofoil F4：保留Sail frontend及JIB，用绿色Pydrofoil frontend生成RPython，再由JIT backend与运行中的ISS交换trace。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
+| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-ossim-F2-4f099a22c56bb1ef.png" alt="Ossim F2：root domain含ns-3和两个VM gang，内有progress/event约束，右上角示意各vtask可在skew bound内前进。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
@@ -23,7 +23,7 @@
 - [硬件组织、接口与工作划分](design-organization.md)：66 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
-- [数据表示、存储层次与处理路径](design-data-paths.md)：29 张完整原图卡。
+- [数据表示、存储层次与处理路径](design-data-paths.md)：31 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [读图练习](exercises.md)
 
@@ -1034,3 +1034,6 @@
 
 <a id="pydrofoil-compile-runtime"></a>
 [pydrofoil-compile-runtime](design-data-paths.md#pydrofoil-compile-runtime)
+
+<a id="ossim-live-modeled-time"></a>
+[ossim-live-modeled-time](design-data-paths.md#ossim-live-modeled-time)

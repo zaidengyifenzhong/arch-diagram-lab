@@ -520,3 +520,40 @@ F1、F4保持输入ISA描述与guest binary不变，观察编译期和运行期�
 **同源机制→实验：** 先读 [F10 原图](experimental-components-continued.md#pydrofoil-f10)：哪个消融项直接对应F8，12.26×能归因于仅关闭JIT吗？F10的full→no-mem-immutability是第一步，mcf.0/perlbench.0分别慢2.85×/3.23×；下一项no-jit还保留前一步关闭状态，12.26×/8.56×不能当作独立JIT贡献。两项都是宿主KIPS相对full的减速倍数，不是目标CPU时间。绘制累积消融时，应在柱旁标出哪些功能仍启用；比较相邻两行只能回答该前提下的追加改动，不能代替独立单因素实验。
 
 </details>
+
+<a id="ossim-live-modeled-time"></a>
+## 118. Ossim：原生执行与显式模拟共享一个时间控制边界
+
+先读F1的宿主OS控制层，再用F2解释两种执行组件怎样在统一的模拟时间下同步。
+
+### F1：原生VM、用户态模型与宿主内核控制的层次抽象
+
+[![Ossim F1：左侧Live VM内的应用、系统软件、vCPU和VirtIO设备，右侧用户态建模组件与控制面，底部宿主内核IPC、调度、协调及内存管理。](../gallery/assets/arxiv-2026-ossim-F1-e5d5bca13b4e8767.png)](../gallery/papers/arxiv-2026-ossim.md#f1)
+
+*样本外原图 · arXiv v1 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-ossim.md#f1) · [原文](https://arxiv.org/pdf/2611.29173v1#page=4)*
+
+**先看图：** 哪些框是目标系统，哪些框是宿主仿真机制？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2：蓝框是目标组件，浅橙框是Ossim模块；左侧VM通过虚拟化原生执行，目标建模逻辑与Ossim daemon在用户态，内核中的scheduling、IPC、coordination和memory management提供共同控制。libossim跨用户空间的模型与控制接口。叠放的Host示意可扩展至多机，不等同目标服务器数量，也不表示物理芯片结构。原生执行不意味着目标时钟等于宿主真实时钟；图未给模型精度、设备带宽或宿主执行速度。
+
+**选图建议：** 用两种颜色区分目标组件和模拟器控制；把宿主用户态／内核分隔、原生组件／显式模型分开，避免把控制模块画成目标硬件。
+
+</details>
+
+### F2：域层次、时间约束最小堆与示意调度时序
+
+[![Ossim F2：root domain含ns-3和两个VM gang，内有progress/event约束，右上角示意各vtask可在skew bound内前进。](../gallery/assets/arxiv-2026-ossim-F2-4f099a22c56bb1ef.png)](../gallery/papers/arxiv-2026-ossim.md#f2)
+
+*样本外原图 · arXiv v1 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-ossim.md#f2) · [原文](https://arxiv.org/pdf/2611.29173v1#page=5)*
+
+**先看图：** 同一幅图中域时间、执行线程时间和宿主墙钟是否是同一个量？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1–4.2：live vtask的vtime由实际执行及映射推进，modeled vtask则由模型逻辑报告进度；宿主线程运行本身不自动推进model-driven vtime。左图层次是调度domain及其约束堆；min-heap最小约束决定domain vtime，成员最多在配置的skew bound内独立推进。右上Dispatch Timeline以physical time为横轴、vtime为纵轴，红蓝live gang与绿色modeled ns-3的推进及报告行为不同；红蓝平段为受约束抢占，绿虚线区分idle／forward vtime／report Δvtime。它是示意，不是测量所得时间序列。暂不活跃vtask移除progress node且保留vtime，定时唤醒由event node记录时间再恢复。正文§8.3要求skew bound与最小交互延迟相匹配；图本身不证明任意bound都准确。
+
+**选图建议：** 同图分区表示域的层次结构和执行进度；分别标注共享时间、局部进度、约束窗口，避免把层级连接误读成数据通路。
+
+</details>

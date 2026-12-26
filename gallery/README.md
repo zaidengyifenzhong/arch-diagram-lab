@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**92篇 / 391个非实验图示条目（388个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**93篇 / 393个非实验图示条目（390个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -512,3 +512,8 @@ CPU/GPU处理器与执行构件 · 现代NVIDIA GPU核心及其Accel-sim微架�
 模拟器与仿真平台 · Sail指令集模拟器的静态编译、运行时JIT与模拟内存状态 · 3张
 
 [![Pydrofoil F1：Sail模型经frontend、JIB、backend、C程序与C编译器，形成运行在host的ISS；X binary从下方输入。](assets/ecoop-2025-pydrofoil-F1-b5cead3716936965.png)](papers/ecoop-2025-pydrofoil.md#f1)
+
+## [Ossim · arXiv v1 · 样本外补充](papers/arxiv-2026-ossim.md)
+模拟器与仿真平台 · 宿主OS协调原生VM、设备模型与网络模型的集群级仿真 · 2张
+
+[![Ossim F1：左侧Live VM内的应用、系统软件、vCPU和VirtIO设备，右侧用户态建模组件与控制面，底部宿主内核IPC、调度、协调及内存管理。](assets/arxiv-2026-ossim-F1-e5d5bca13b4e8767.png)](papers/arxiv-2026-ossim.md#f1)
