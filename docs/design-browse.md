@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 109 个案例、270 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 110 个案例、273 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -114,6 +114,9 @@
 
 | 原图 | 原图 |
 |---|---|
+| **两种颜色来自两个独立硬件吗？**<br>[<img src="../gallery/assets/arxiv-2504.03732v4-sage-F9-68d8c44e27ecbed0.png" alt="SAGe F9：嵌合读段的两个共识序列匹配位置及差异标记。" width="240">](../gallery/papers/hpca-2026-sage.md#f9)<br>[F9 · p8 · 完整图与署名](../gallery/papers/hpca-2026-sage.md#f9) · [读法](design-data-paths.md#sage-encoding-before-hardware) | 如果机制的收益来自重新分组或多段匹配，用一个局部反例说明它怎样减少字段，而不是仅画模块名。 |
+| **读段编号与位宽标记各自代表什么？**<br>[<img src="../gallery/assets/arxiv-2504.03732v4-sage-F6-ac03028366abc532.png" alt="SAGe F6：顺序编码差异数据，变长数组与引导数组、参数调整和质量分数压缩。" width="240">](../gallery/papers/hpca-2026-sage.md#f6)<br>[F6 · p6 · 完整图与署名](../gallery/papers/hpca-2026-sage.md#f6) · [读法](design-data-paths.md#sage-encoding-before-hardware) | 先画原始字段、固定宽度和压缩表示三个层次，再让同位置的引导位与数据位对齐；标记说明编码含义，不用块的颜色暗示速度。 |
+| **背景图怎样把字符串压缩问题变成硬件可解码的字段？**<br>[<img src="../gallery/assets/arxiv-2504.03732v4-sage-F3-1824bbf25567c29c.png" alt="SAGe F3：读段、共识序列、匹配位置、差异位置、差异碱基与类型、长度。" width="240">](../gallery/papers/hpca-2026-sage.md#f3)<br>[F3 · p4 · 完整图与署名](../gallery/papers/hpca-2026-sage.md#f3) · [读法](design-data-paths.md#sage-encoding-before-hardware) | 画数据表示时保留一对具体输入和字段输出，用颜色同时指向原字符和字段；不要提前把逻辑字符串画成硬件连线。 |
 | **编号1/2/3是三个必须串行执行的阶段吗？图数据库是SSD内部硬件吗？**<br>[<img src="../gallery/assets/arxiv-2606.26468v1-grains-F2-49a71a2e875da080.png" alt="GRAINS F2：Read Set、K-mers、图数据库和k-mer lookup、两类read mapping。" width="240">](../gallery/papers/isca-2026-grains.md#f2)<br>[F2 · p4 · 完整图与署名](../gallery/papers/isca-2026-grains.md#f2) · [读法](design-data-paths.md#grains-data-semantics) | 为至少两类任务画共用输入和共用数据源，输出分支明确对应任务类别；若后文实验分别比较不同任务，复用同一命名。 |
 | **蓝色虚线Color Bitmap代表真实导线吗？为何F12的Color Index和F11的GST并不在同一块上？**<br>[<img src="../gallery/assets/arxiv-2606.26468v1-grains-F12-2ea39e5487755c9e.png" alt="GRAINS F12：控制器颜色索引及寄存器、各通道Color Bitmap流和die内Select。" width="240">](../gallery/papers/isca-2026-grains.md#f12)<br>[F12 · p9 · 完整图与署名](../gallery/papers/isca-2026-grains.md#f12) · [读法](design-data-paths.md#grains-three-lookup-paths) | 同一个硬件基图做机制变体时，为控制流、数据流、放大引线分别保留语义；重复编号需写明是并行实例或同类动作。 |
 | **左侧的GST是一个die的物理页缓冲吗？与F10相比，右侧新出现的局部功能是什么？**<br>[<img src="../gallery/assets/arxiv-2606.26468v1-grains-F11-9c4f21534ab4c946.png" alt="GRAINS F11：各channel/die对应GST、Light Scheduler、die内shift register与比较单元。" width="240">](../gallery/papers/isca-2026-grains.md#f11)<br>[F11 · p9 · 完整图与署名](../gallery/papers/isca-2026-grains.md#f11) · [读法](design-data-paths.md#grains-three-lookup-paths) | 保持相同物理边界与配色，点明DRAM内元数据、控制器决定与die内操作的归属；需要比较不同机制时只改变有意义的模块。 |

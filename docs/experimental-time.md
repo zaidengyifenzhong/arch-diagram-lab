@@ -554,3 +554,22 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 同任务下比较学习策略用共同准确率及epoch轴；跨数据集/结构分面、注明不同任务与范围，需要证明训练加速时另画达到同一目标的墙钟时间。 回到[局部探测F2的原文读图指南](../catalog/README.md#reading-guide-dac-2026-sp2rint)，再看 [F11规模扫描](experimental-cost-continued.md#sp2rint-f11) 和 [F12逐层误差](experimental-sensitivity-reliability.md#sp2rint-f12)。
 
 </details>
+
+<a id="sage-f1"></a>
+## 原图卡：SAGe：计算加速后暴露的准备瓶颈
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SAGe F1：三个流水执行配置，准备与分析速率、潜在收益和准备瓶颈。](../experimental/assets/hpca-2026-sage-F1.png)](../experimental/assets/hpca-2026-sage-F1.png)
+
+**F1，物理 p2，arXiv:2504.03732v4，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#sage-f1) · [原文](https://arxiv.org/pdf/2504.03732v4#page=2)。
+
+**先看图：** 三个配置中为什么分析从446提高到69200 KRead/s，却不能据此推断端到端快155倍？
+
+<details><summary>核对答案与选图建议</summary>
+
+§1明确使用真实读段集合的读段映射任务，Baseline使用软件分析与软件解压，Acc. Analysis仅替换分析为硬件加速，第三行使用理想数据准备。图例中的2563、446、69200 KRead/s分属阶段，理想准备>69200；流水能够重叠但当准备吞吐低于分析时会形成空闲。横轴无刻度，形状和收益箭头表达相对机制，不能读出实际秒数或精确端到端加速比。§3.1及F4以测量与理想基线继续量化。
+
+**数据 → 画法：** 当一个优化改变流水瓶颈，使用共享时间方向与相同阶段配色，将阶段速率放在图例，并用理想配置说明潜力；若需精确时长，另给带刻度实测图。 对读 [SAGe 编码与硬件边界](design-data-paths.md#sage-encoding-before-hardware)。
+
+</details>

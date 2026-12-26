@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **109 个案例、270 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **110 个案例、273 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -12,7 +12,7 @@
 |---|---|
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2024-chiplet-gym-F4-642707cba2ef3d58.png" alt="Chiplet-Gym F4：四种AI芯粒与HBM布置，标出示例最远路径7、7、6、3 hops。" width="240">](design-browse.md#browse-hardware-tool) |
 | [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2606.26468v1-grains-F3-c835be66ab4ae316.png" alt="GRAINS F3：DRAM、SSD控制器、通道、封装、Die、Plane与Block层次。" width="240">](design-browse.md#browse-structure) |
-| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2606.26468v1-grains-F2-49a71a2e875da080.png" alt="GRAINS F2：Read Set、K-mers、图数据库和k-mer lookup、两类read mapping。" width="240">](design-browse.md#browse-flow) |
+| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2504.03732v4-sage-F9-68d8c44e27ecbed0.png" alt="SAGe F9：嵌合读段的两个共识序列匹配位置及差异标记。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2511.15503v5-dcc-F6-0e38d70a4ce10855.png" alt="DCC F6：Python QKV kernel、QKV_Layer、预加载和GPT-3模型调用的行号示例。" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2606.26468v1-grains-F8-d22b7c18cc26d5c5.png" alt="GRAINS F8：Strings按颜色排列，位图标记颜色边界，C1/C2/C3指向元数据。" width="240">](design-browse-runtime.md#browse-state-cards) |
 | [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2020-gem5-20-F3-1b3cf7edee9d402d.png" alt="gem5 20.0+ F3：三组软件硬件层级，右侧两组标出被模拟系统范围。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
@@ -23,7 +23,7 @@
 - [硬件组织、接口与工作划分](design-organization.md)：66 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
-- [数据表示、存储层次与处理路径](design-data-paths.md)：9 张完整原图卡。
+- [数据表示、存储层次与处理路径](design-data-paths.md)：12 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [读图练习](exercises.md)
 
@@ -1010,3 +1010,6 @@
 
 <a id="grains-data-semantics"></a>
 [grains-data-semantics](design-data-paths.md#grains-data-semantics)
+
+<a id="sage-encoding-before-hardware"></a>
+[sage-encoding-before-hardware](design-data-paths.md#sage-encoding-before-hardware)

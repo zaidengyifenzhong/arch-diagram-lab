@@ -6651,6 +6651,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§12.1说明在GRN、FG、MG各自找到的候选图区域上接入SeGraM，并使用SeGraM论文所报告的alignment吞吐量；F20是组合评价，以FG+SeGraM为基准，而非F19的未带比对FG。原文未声称三种整体组合的硬件都实际部署。F20的面板上限18/12不同，且没有GRN-Ext一栏，不能自行补值。对照可以说明在共同假定下存储路径与比对加速互补；不等价于新实物性能验证。"
+    },
+    {
+      "id": "hpca-2026-sage-f1",
+      "source_id": "hpca-2026-sage",
+      "figure": "F1",
+      "physical_page": 2,
+      "asset": "assets/hpca-2026-sage-F1.png",
+      "sha256": "7fa45bd6a1f7081f10a2d3eae61c5ffc523d2f3c2e525715098020da3e650b36",
+      "width": 1500,
+      "height": 510,
+      "crop_box_pdf_points": [
+        48,
+        54,
+        298,
+        139
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§1明确使用真实读段集合的读段映射任务，Baseline使用软件分析与软件解压，Acc. Analysis仅替换分析为硬件加速，第三行使用理想数据准备。图例中的2563、446、69200 KRead/s分属阶段，理想准备>69200；流水能够重叠但当准备吞吐低于分析时会形成空闲。横轴无刻度，形状和收益箭头表达相对机制，不能读出实际秒数或精确端到端加速比。§3.1及F4以测量与理想基线继续量化。"
     }
   ],
   "sources": {
@@ -7685,8 +7704,8 @@
       "url": "https://arxiv.org/pdf/2504.03732v4",
       "bytes": 1734236,
       "sha256": "71b9b59e2070275db83ad5b028b2cf35c8593547e3fa5a861b24184cd76cfac9",
-      "license_evidence": "Exact v4 CC BY 4.0 at https://arxiv.org/abs/2504.03732v4, matching the earlier F8 source PDF hash and licence record. F4/F13/F14 captions, artwork and §§3.1,7,8.1 inspected; no separate third-party attribution on these charts. Same exact v4 source and CC BY 4.0; F15/F16/F18 charts, captions and §§7,8.1,8.3,8.6 reviewed, no separate third-party material or license exception on these charts. Same precise v4, existing CC BY 4.0 license and PDF hash; F7/F10/F17 plots, captions and §§5.1.1,5.1.3,8.4 inspected; no separate figure-specific third-party credit or license exception observed.",
-      "modifications": "Complete F4/F13/F14, physical pp5/12, cropped and rasterized at 432 dpi; all plotted panels, axes, annotation and legend retained, captions excluded, no redraw. Complete F15/F16/F18 at 432 dpi, physical pp13/14, axes, legend and panel labels retained, caption excluded, no redraw. Whole F7/F10/F17 individually cropped at 432 dpi, physical pp7/9/13, panel labels, axis labels, legend and tiny percentage annotations retained, captions excluded.",
+      "license_evidence": "Exact v4 CC BY 4.0 at https://arxiv.org/abs/2504.03732v4, matching the earlier F8 source PDF hash and licence record. F4/F13/F14 captions, artwork and §§3.1,7,8.1 inspected; no separate third-party attribution on these charts. Same exact v4 source and CC BY 4.0; F15/F16/F18 charts, captions and §§7,8.1,8.3,8.6 reviewed, no separate third-party material or license exception on these charts. Same precise v4, existing CC BY 4.0 license and PDF hash; F7/F10/F17 plots, captions and §§5.1.1,5.1.3,8.4 inspected; no separate figure-specific third-party credit or license exception observed. Same exact v4 PDF and CC BY 4.0; F1 artwork, caption and §1 read, no separate third-party credit or exception observed.",
+      "modifications": "Complete F4/F13/F14, physical pp5/12, cropped and rasterized at 432 dpi; all plotted panels, axes, annotation and legend retained, captions excluded, no redraw. Complete F15/F16/F18 at 432 dpi, physical pp13/14, axes, legend and panel labels retained, caption excluded, no redraw. Whole F7/F10/F17 individually cropped at 432 dpi, physical pp7/9/13, panel labels, axis labels, legend and tiny percentage annotations retained, captions excluded. Entire F1 cropped at 432 dpi; rates, all diagram stages, pattern legend and arrows preserved; caption omitted.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

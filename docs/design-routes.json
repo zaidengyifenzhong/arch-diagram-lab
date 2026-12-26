@@ -324,5 +324,6 @@
   "chiplet-gym-hardware-tool-boundary": "docs/design-specialized.md#chiplet-gym-hardware-tool-boundary",
   "grains-background-mapping": "docs/design-data-paths.md#grains-background-mapping",
   "grains-three-lookup-paths": "docs/design-data-paths.md#grains-three-lookup-paths",
-  "grains-data-semantics": "docs/design-data-paths.md#grains-data-semantics"
+  "grains-data-semantics": "docs/design-data-paths.md#grains-data-semantics",
+  "sage-encoding-before-hardware": "docs/design-data-paths.md#sage-encoding-before-hardware"
 }

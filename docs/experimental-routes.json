@@ -57,6 +57,7 @@
   "bpsf-f15": "docs/experimental-time.md#bpsf-f15",
   "bpsf-f16": "docs/experimental-time.md#bpsf-f16",
   "sp2rint-f8": "docs/experimental-time.md#sp2rint-f8",
+  "sage-f1": "docs/experimental-time.md#sage-f1",
   "looppoint-f5": "docs/experimental-validation.md#looppoint-f5",
   "原图卡同一工作负载如何配对误差": "docs/experimental-validation.md#原图卡同一工作负载如何配对误差",
   "looppoint-f9": "docs/experimental-validation.md#looppoint-f9",

@@ -1241,13 +1241,16 @@
       ],
       "source_version": "arXiv:2504.03732v4, 22 January 2026; not asserted publisher-identical",
       "source_identity": "linked_source_not_asserted_publisher_identical",
-      "source_note": "SAGe · arXiv v4固定版本；源PDF哈希与既有许可记录匹配；不独立断言正式会议身份或出版商版本一致。收录F5/F8/F11/F12，其余图未纳入此次审核。",
+      "source_note": "SAGe · arXiv v4固定版本；源PDF哈希与既有许可记录匹配；不独立断言正式会议身份或出版商版本一致。收录F3/F5/F6/F8/F9/F11/F12；F2含仪器照片，保持原文链接 [F2](https://arxiv.org/pdf/2504.03732v4#page=3)，不作为体系结构原图；其余实验图独立归轨。",
       "public_gallery": {
         "status": "selected_nonexperimental_figures_only",
-        "figure_count": 4,
+        "figure_count": 7,
         "figure_numbers": [
+          3,
           5,
+          6,
           8,
+          9,
           11,
           12
         ],

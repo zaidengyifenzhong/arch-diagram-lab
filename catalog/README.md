@@ -4,7 +4,7 @@
 
 入口核算与未完成清单：[固定100篇原图／图号级导读覆盖](../docs/catalog-access-coverage.md)。这不是全篇完成率。
 
-当前收录43篇论文的216个非实验图示条目（214个原图条目及2个明确标注的机制子区域／非整图）。实验结果、测量照片及未分离的混合整图不纳入；100篇目录不等于100篇研究或授权完成。
+当前收录43篇论文的219个非实验图示条目（217个原图条目及2个明确标注的机制子区域／非整图）。实验结果、测量照片及未分离的混合整图不纳入；100篇目录不等于100篇研究或授权完成。
 
 全图库还包含固定100篇之外的补充文献；[当前整体／固定样本／补充数量及全部补充图页](../docs/catalog-access-coverage.md#gallery-summary)由清单自动汇总，不增加本固定样本或其分类覆盖完成量。
 
@@ -711,9 +711,9 @@ BP-SF · arXiv v3固定版本；不独立断言正式会议身份或出版商版
 研究对象：专用加速器与可重构/存内计算平台 / SAGe基因组数据解压加速平台
 
 [原文来源](https://arxiv.org/pdf/2504.03732v4)
-SAGe · arXiv v4固定版本；源PDF哈希与既有许可记录匹配；不独立断言正式会议身份或出版商版本一致。收录F5/F8/F11/F12，其余图未纳入此次审核。
+SAGe · arXiv v4固定版本；源PDF哈希与既有许可记录匹配；不独立断言正式会议身份或出版商版本一致。收录F3/F5/F6/F8/F9/F11/F12；F2含仪器照片，保持原文链接 [F2](https://arxiv.org/pdf/2504.03732v4#page=3)，不作为体系结构原图；其余实验图独立归轨。
 
-[查看4个已收录图示条目](../gallery/papers/hpca-2026-sage.md)；独立实验轨：[F4/F13/F14/F15](../docs/experimental-sensitivity-continued.md#sage-f4)、[F16](../docs/experimental-cost-continued.md#sage-f16)、[F18](../docs/experimental-components-continued.md#sage-f18)（6张原图，含理想基线、阶段与端到端吞吐量、规模变化、能耗及离线时间）。 另收录 [F7](../docs/experimental-validation.md#sage-f7)、[F10](../docs/experimental-validation.md#sage-f10) 的数据特征分布与 [F17](../docs/experimental-components-continued.md#sage-f17) 的累积优化分解；同版实验轨合计9张，非实验覆盖不变。
+[查看7个已收录图示条目](../gallery/papers/hpca-2026-sage.md)；独立实验轨：[F4/F13/F14/F15](../docs/experimental-sensitivity-continued.md#sage-f4)、[F16](../docs/experimental-cost-continued.md#sage-f16)、[F18](../docs/experimental-components-continued.md#sage-f18)（6张原图，含理想基线、阶段与端到端吞吐量、规模变化、能耗及离线时间）。 另收录 [F7](../docs/experimental-validation.md#sage-f7)、[F10](../docs/experimental-validation.md#sage-f10) 的数据特征分布与 [F17](../docs/experimental-components-continued.md#sage-f17) 的累积优化分解；另收录 [F1](../docs/experimental-time.md#sage-f1) 的瓶颈对比时间线；同版实验轨合计10张，与7张非实验原图分轨，F2只保留原文链接。
 
 <a id="reading-guide-hpca-2026-salt"></a>
 
