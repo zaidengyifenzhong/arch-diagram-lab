@@ -7335,6 +7335,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.1.4固定p=40，F29(a)固定N_out=5625，(b)固定N_in=1。正文称N_in约2500、N_out约5625开始饱和；(a)约90–93.5%，(b)约75–95%不同纵轴范围。对照[F25](experimental-sensitivity-reliability.md#laser-onn-f25)，相同的面板条件和数字线性参考便于看趋势，但不能只比较斜率或断言算法唯一差异：§7指出每轮计算与测量成本不同。这里是分类准确率，不能直接与F22(c)固定时间MSE混作同一曲线；也不能用这些扫描断言最终部署吞吐。"
+    },
+    {
+      "id": "arxiv-2025-laser-onn-training-f30",
+      "source_id": "arxiv-2025-laser-onn-training",
+      "figure": "F30",
+      "physical_page": 45,
+      "asset": "assets/arxiv-2025-laser-onn-training-F30.png",
+      "sha256": "59394a10fdf1a479a86ab98bd155a640cf10a5c18f94670be0ac861b3cc0702d",
+      "width": 2220,
+      "height": 1794,
+      "crop_box_pdf_points": [
+        99,
+        75,
+        469,
+        374
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7明确四面板对应四种不同形状和尺寸的LA-VCSEL，插图辅助识别各对象；颜色区分SPSA、CMA-ES、PEPG，横轴为实际训练秒数（对数），纵轴MSE。作者称PEPG在当前测试比CMA-ES约3–4倍快，但强调任务依赖；此图不是带重复次数或方差的平均结果。SPSA每epoch仅两次测量，种群算法需评价完整种群；更少每轮测量并不自动意味着更快达到相同MSE。F32再对选中的器件绘等秒数、等epoch双轴，不能把F32的约3.3×套给所有器件。插图不带尺寸或色标，不能量化器件面积或强度。"
+    },
+    {
+      "id": "arxiv-2025-laser-onn-training-f31",
+      "source_id": "arxiv-2025-laser-onn-training",
+      "figure": "F31",
+      "physical_page": 45,
+      "asset": "assets/arxiv-2025-laser-onn-training-F31.png",
+      "sha256": "36bae041fb5200ad693726c7d641c5a8acead2ae2306c9b3cb72f17a9a7c13ff",
+      "width": 2220,
+      "height": 924,
+      "crop_box_pdf_points": [
+        99,
+        419,
+        469,
+        573
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7说明性能评估采用最优注入锁定条件；F31为两种选定LA-VCSEL的自由运行（蓝）与锁定（红）光谱和模式分布。横轴波长nm、纵轴PSD[dBm]，保留原标签，dBm为对数表示，不能以差值直接当线性功率百分数。(a)约975–979nm，(b)约975–980nm，横轴范围不完全相同；插图补充空间模式对照，没有定量强度色标。两种状态的光谱差异是装置条件证据，不是模型训练误差或算法速度；正文未声明两种器件恰好对应F30特定两个面板。"
     }
   ],
   "sources": {
@@ -8004,8 +8042,8 @@
       "url": "https://arxiv.org/pdf/2503.16943v1",
       "bytes": 9340664,
       "sha256": "d93a2aafa197e2e49bead25fb0b5c80a10aa3723387c2a5b9de3226fa54b9860",
-      "license_evidence": "Exact version https://arxiv.org/abs/2503.16943v1 explicitly links CC BY 4.0. F24/F27/F32/F33/F34/F35, captions and §§6–7 inspected; no separate third-party figure restriction or attribution. F22/F23 and captions, §6.1.1 inspected in same exact CC BY 4.0 preprint; no separate image attribution. F25/F26/F28/F29, captions and §§6.1.2–6.1.4 inspected in same exact CC BY 4.0 preprint; no separate figure-specific attribution.",
-      "modifications": "Whole F24/F27/F32/F33/F34/F35 individually cropped at 432 dpi, original labels, axes and F32 inset preserved, captions excluded; no redraw or recoloring. Whole F22/F23 cropped at 432 dpi, all curves, axes, colormap and labels preserved. Whole F25/F26/F28/F29 individually cropped at 432 dpi, axes, legends and labels retained.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2503.16943v1 explicitly links CC BY 4.0. F24/F27/F32/F33/F34/F35, captions and §§6–7 inspected; no separate third-party figure restriction or attribution. F22/F23 and captions, §6.1.1 inspected in same exact CC BY 4.0 preprint; no separate image attribution. F25/F26/F28/F29, captions and §§6.1.2–6.1.4 inspected in same exact CC BY 4.0 preprint; no separate figure-specific attribution. F30/F31 and captions, §7 inspected in same exact CC BY 4.0 preprint; optical measurement insets retained as data, no separate figure-specific attribution. Ref [29] cited for injection locking conditions, not a figure credit.",
+      "modifications": "Whole F24/F27/F32/F33/F34/F35 individually cropped at 432 dpi, original labels, axes and F32 inset preserved, captions excluded; no redraw or recoloring. Whole F22/F23 cropped at 432 dpi, all curves, axes, colormap and labels preserved. Whole F25/F26/F28/F29 individually cropped at 432 dpi, axes, legends and labels retained. Whole F30/F31 individually cropped at 432 dpi, all axes, legends and optical mode-profile insets retained.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

@@ -163,3 +163,29 @@
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F29图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F29以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="laser-onn-f30"></a>
+## Laser-ONN F30：Laser ONN F30：不同器件的等秒数收敛小多图
+
+[原文物理 p45](https://arxiv.org/pdf/2503.16943v1#page=45) · [读图与统计边界](../docs/experimental-cost-continued.md#laser-onn-f30)
+
+![SPSA、CMA-ES、PEPG在四种混沌腔LA-VCSEL上的MSE与训练秒数曲线及模式插图](assets/arxiv-2025-laser-onn-training-F30.png)
+
+署名：Anas Skalli、Satoshi Sunada、Mirko Goldmann、Marcin Gebski、Stephan Reitzenstein、James A. Lott、Tomasz Czyszanowski、Daniel Brunner。*Model-free front-to-end training of a large high performance laser neural network*。[arXiv DOI 10.48550/arXiv.2503.16943](https://doi.org/10.48550/arXiv.2503.16943)。样本外光学神经网络训练论文独立实验轨；59页 [arXiv:2503.16943v1](https://arxiv.org/abs/2503.16943v1) PDF，不混用正式会议版图号及许可。源文件 9,340,664 字节，SHA-256 `d93a2aafa197e2e49bead25fb0b5c80a10aa3723387c2a5b9de3226fa54b9860`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F30图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F30以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="laser-onn-f31"></a>
+## Laser-ONN F31：Laser ONN F31：器件光谱与空间模式的配对证据
+
+[原文物理 p45](https://arxiv.org/pdf/2503.16943v1#page=45) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#laser-onn-f31)
+
+![两种LA-VCSEL的自由运行与注入锁定PSD光谱和模式分布插图](assets/arxiv-2025-laser-onn-training-F31.png)
+
+署名：Anas Skalli、Satoshi Sunada、Mirko Goldmann、Marcin Gebski、Stephan Reitzenstein、James A. Lott、Tomasz Czyszanowski、Daniel Brunner。*Model-free front-to-end training of a large high performance laser neural network*。[arXiv DOI 10.48550/arXiv.2503.16943](https://doi.org/10.48550/arXiv.2503.16943)。样本外光学神经网络训练论文独立实验轨；59页 [arXiv:2503.16943v1](https://arxiv.org/abs/2503.16943v1) PDF，不混用正式会议版图号及许可。源文件 9,340,664 字节，SHA-256 `d93a2aafa197e2e49bead25fb0b5c80a10aa3723387c2a5b9de3226fa54b9860`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F31图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F31以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

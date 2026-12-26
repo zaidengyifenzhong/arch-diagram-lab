@@ -263,6 +263,8 @@
 | Laser ONN F26：CMA-ES 标准差与种群大小独立扫描 | 不同性质的敏感性参数应分面且明确指标方向；报告观察到的平坦区域而不是未经统计支持的精确最优点。 | [Laser-ONN F26](experimental-sensitivity-reliability.md#laser-onn-f26) |
 | Laser ONN F28：PEPG 种群大小的准确率平台 | 针对饱和曲线，标出选择点与预算理由；小幅准确率差异可以截短纵轴但应可读，最好明确尺度与误差。 | [Laser-ONN F28](experimental-sensitivity-reliability.md#laser-onn-f28) |
 | Laser ONN F29：PEPG 两种参数维度与参考线 | 需要跨算法比较参数数时保持同一固定另一维、指标和参考线；若纵轴范围不同先统一读数，计算预算不同则另给等秒数比较。 | [Laser-ONN F29](experimental-sensitivity-reliability.md#laser-onn-f29) |
+| Laser ONN F30：不同器件的等秒数收敛小多图 | 多器件重复同一比较时采用共享尺度小多图，保留个体差异；用共同目标损失和时间作比较，不把不同对象误当独立重复。 | [Laser-ONN F30](experimental-cost-continued.md#laser-onn-f30) |
+| Laser ONN F31：器件光谱与空间模式的配对证据 | 设备表征用物理量曲线配空间模式图，可视化相同对象不同条件；明确模式插图是否定量，并另用学习曲线验证训练表现。 | [Laser-ONN F31](experimental-sensitivity-reliability.md#laser-onn-f31) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

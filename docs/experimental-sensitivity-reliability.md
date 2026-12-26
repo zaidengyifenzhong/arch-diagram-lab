@@ -611,3 +611,22 @@ F25(a)固定N_out=5625，横轴扫描N_in，准确率在约90–92.5%区间波�
 **数据 → 画法：** 需要跨算法比较参数数时保持同一固定另一维、指标和参考线；若纵轴范围不同先统一读数，计算预算不同则另给等秒数比较。 对读 [F22/F23：固定轮数与固定秒数](experimental-sensitivity-reliability.md#laser-onn-f22) 及 [F17 训练反馈](../gallery/papers/arxiv-2025-laser-onn-training.md#f17)。
 
 </details>
+
+<a id="laser-onn-f31"></a>
+## 原图卡：Laser ONN F31：器件光谱与空间模式的配对证据
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两种LA-VCSEL的自由运行与注入锁定PSD光谱和模式分布插图](../experimental/assets/arxiv-2025-laser-onn-training-F31.png)](../experimental/assets/arxiv-2025-laser-onn-training-F31.png)
+
+**F31，物理 p45，arXiv:2503.16943v1，样本外光学神经网络训练论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-laser-onn-training.md#laser-onn-f31) · [原文](https://arxiv.org/pdf/2503.16943v1#page=45)。
+
+**先看图：** 红蓝曲线与旁边的模式图片各回答什么？能否将峰值提高直接等同于分类准确率提升？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7说明性能评估采用最优注入锁定条件；F31为两种选定LA-VCSEL的自由运行（蓝）与锁定（红）光谱和模式分布。横轴波长nm、纵轴PSD[dBm]，保留原标签，dBm为对数表示，不能以差值直接当线性功率百分数。(a)约975–979nm，(b)约975–980nm，横轴范围不完全相同；插图补充空间模式对照，没有定量强度色标。两种状态的光谱差异是装置条件证据，不是模型训练误差或算法速度；正文未声明两种器件恰好对应F30特定两个面板。
+
+**数据 → 画法：** 设备表征用物理量曲线配空间模式图，可视化相同对象不同条件；明确模式插图是否定量，并另用学习曲线验证训练表现。 对读 [F17 物理训练反馈](../gallery/papers/arxiv-2025-laser-onn-training.md#f17)。
+
+</details>

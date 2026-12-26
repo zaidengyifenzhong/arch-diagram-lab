@@ -554,3 +554,22 @@ CHERIoT Sail/no-JIT/JIT为384.0、8840.8、19912.6 KIPS，右图分别1.0、23.0
 **数据 → 画法：** 同一算法改变每轮工作量时，同时展示固定轮数终点与相同墙钟时间学习曲线；横轴标明秒数/轮数和取样条件，避免只凭更少epoch宣布速度提升。 对读 [F17/F18 训练反馈与前向信息边界](../gallery/papers/arxiv-2025-laser-onn-training.md#f17)。
 
 </details>
+
+<a id="laser-onn-f30"></a>
+## 原图卡：Laser ONN F30：不同器件的等秒数收敛小多图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SPSA、CMA-ES、PEPG在四种混沌腔LA-VCSEL上的MSE与训练秒数曲线及模式插图](../experimental/assets/arxiv-2025-laser-onn-training-F30.png)](../experimental/assets/arxiv-2025-laser-onn-training-F30.png)
+
+**F30，物理 p45，arXiv:2503.16943v1，样本外光学神经网络训练论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-laser-onn-training.md#laser-onn-f30) · [原文](https://arxiv.org/pdf/2503.16943v1#page=45)。
+
+**先看图：** 四个面板都用MSE和时间；是否可以把四条PEPG曲线当成一次试验的四个重复样本，取平均速度？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7明确四面板对应四种不同形状和尺寸的LA-VCSEL，插图辅助识别各对象；颜色区分SPSA、CMA-ES、PEPG，横轴为实际训练秒数（对数），纵轴MSE。作者称PEPG在当前测试比CMA-ES约3–4倍快，但强调任务依赖；此图不是带重复次数或方差的平均结果。SPSA每epoch仅两次测量，种群算法需评价完整种群；更少每轮测量并不自动意味着更快达到相同MSE。F32再对选中的器件绘等秒数、等epoch双轴，不能把F32的约3.3×套给所有器件。插图不带尺寸或色标，不能量化器件面积或强度。
+
+**数据 → 画法：** 多器件重复同一比较时采用共享尺度小多图，保留个体差异；用共同目标损失和时间作比较，不把不同对象误当独立重复。 对读 [F17 物理训练反馈](../gallery/papers/arxiv-2025-laser-onn-training.md#f17)。
+
+</details>
