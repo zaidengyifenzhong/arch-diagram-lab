@@ -649,3 +649,41 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 耗时跨度大时用对数柱图配精确数值，明确宿主计时与目标时钟，两者不要混用。 对读同版[目标GPU整体F2](../gallery/papers/arxiv-2025-parallel-gpu.md#f2)与[SM组织F3](../gallery/papers/arxiv-2025-parallel-gpu.md#f3)（原图、署名及物理页）。
 
 </details>
+
+<a id="hydra-f11"></a>
+## 原图卡：HyDRA：动态访问需求与实际完成数
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F11 Config-1/mix4下两个frame，每0.1ms epoch实际访问数与需求数、frame完成线。](../experimental/assets/arxiv-2026-hydra-F11.png)](../experimental/assets/arxiv-2026-hydra-F11.png)
+
+**F11，物理 p12，arXiv:2605.08908v1，样本外异构系统共享缓存研究实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hydra.md#hydra-f11) · [原文](https://arxiv.org/pdf/2605.08908v1#page=12)。
+
+**先看图：** 蓝线低于粉线是否意味着该frame最终一定错过deadline？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-C4：横轴为epoch编号、每epoch 0.1ms；纵轴是每个epoch完成／所需的访问次数，不是纳秒、IPC或累计访问数。粉线由剩余进度及deadline条件动态计算，随着时间变化；蓝线波动并不意味着每一epoch独立有硬性deadline。图中的frame完成虚线定义任务边界；10 IPS对应100ms的输入节奏，判断frame是否按期需依据完成界线及deadline。
+
+**数据 → 画法：** 动态控制系统的目标线与实际轨迹应同量纲、同时间分辨率，标记任务边界，避免把局部短缺等同整体失败。 对读同版本[硬件架构F1](../gallery/papers/arxiv-2026-hydra.md#f1)与[进度和重用旁路控制器F7](../gallery/papers/arxiv-2026-hydra.md#f7)。
+
+</details>
+
+<a id="hydra-f14"></a>
+## 原图卡：HyDRA：共享缓存占用的随时间迁移
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F14 Config-1/mix3的核心与加速器缓存行占用轨迹、IPC速度比与frame完成线。](../experimental/assets/arxiv-2026-hydra-F14.png)](../experimental/assets/arxiv-2026-hydra-F14.png)
+
+**F14，物理 p14，arXiv:2605.08908v1，样本外异构系统共享缓存研究实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hydra.md#hydra-f14) · [原文](https://arxiv.org/pdf/2605.08908v1#page=14)。
+
+**先看图：** 最大占用行数的标记是否意味着两类用户同时达到了最大值？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-C7：每epoch 0.1ms，8MB LLC含131072条64B cache line；-C为核心合计，-A为加速器。四种策略分别画两条轨迹；标记为两frame中达到的最大占用量，发生时间可能不同，不能把两个最大值直接相加。蓝色淡线读右轴IPC speedup，相对FIFO-NB；线条起伏非cache line数。图使用mix3，而F11使用mix4，不能将两个trace按横轴直接同步逐点相除。
+
+**数据 → 画法：** 共享资源分配轨迹按实体与策略编码，标清容量上限、左右轴及统计窗口；比较同时刻占用，不相加独立峰值。 对读同版本[硬件架构F1](../gallery/papers/arxiv-2026-hydra.md#f1)与[进度和重用旁路控制器F7](../gallery/papers/arxiv-2026-hydra.md#f7)。
+
+</details>

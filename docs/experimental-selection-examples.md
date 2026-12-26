@@ -235,3 +235,14 @@
 | HyDRA：把约束与性能转成二维目标区域 | 多目标权衡可用散点将约束与效益分轴；区分已测点、目标准域及示意箭头，不将连线宣称为Pareto前沿。 | [HyDRA F3](experimental-tradeoffs.md#hydra-f3) |
 | HyDRA：四维reuse interval特征的PCA投影 | 高维数据先定义原变量，再用投影散点辅助理解；别用二维投影证明原空间全部分类正确，更别把聚类指标替代最终性能。 | [HyDRA F5](experimental-tradeoffs.md#hydra-f5) |
 | HyDRA：多层工作负载的环状构成对照 | 比较不同层的组成比例可用100%堆叠条，若使用多环则需给出层顺序、每环分母与绝对量，纹理辅助灰度辨识。 | [HyDRA F6](experimental-tradeoffs.md#hydra-f6) |
+| HyDRA：多指标策略总览与工作负载拆分 | 多策略比较先概览再分组；三个指标不同分母，避免并列图形被当成同单位，汇总旁保留重要反例。 | [HyDRA F10](experimental-components-continued.md#hydra-f10) |
+| HyDRA：动态访问需求与实际完成数 | 动态控制系统的目标线与实际轨迹应同量纲、同时间分辨率，标记任务边界，避免把局部短缺等同整体失败。 | [HyDRA F11](experimental-time.md#hydra-f11) |
+| HyDRA：跨十种模型与硬件配置的多指标实验 | 复合配置对比应附配置表和各组分母；若检验单项因果，需要固定其余参数另作敏感性扫描。 | [HyDRA F12](experimental-components-continued.md#hydra-f12) |
+| HyDRA：双基线变化率的配对对照 | 多基线变化量用成对标记并在图例写完整分母；保留负值与零线；比例差与相对变化率分别标轴。 | [HyDRA F13](experimental-components-continued.md#hydra-f13) |
+| HyDRA：共享缓存占用的随时间迁移 | 共享资源分配轨迹按实体与策略编码，标清容量上限、左右轴及统计窗口；比较同时刻占用，不相加独立峰值。 | [HyDRA F14](experimental-time.md#hydra-f14) |
+| HyDRA：相似旁路比例不等于相似deadline表现 | 构造对照时要区分输入控制参数与输出测量，不能把相似平均输出当机制等价的证明。 | [HyDRA F15](experimental-components-continued.md#hydra-f15) |
+| HyDRA：LLC容量扫描的独立归一化基线 | 参数扫描若每点重置基线，应显式说明；亦可补一张绝对性能曲线以检查真实扩容收益。 | [HyDRA F16](experimental-tradeoffs.md#hydra-f16) |
+| HyDRA：DRAM类型变化与重新调参的对照 | 跨平台比较保留绝对指标及平台规格；将重新调优版本另设图例，不掩盖额外调参。 | [HyDRA F17](experimental-tradeoffs.md#hydra-f17) |
+| HyDRA：固定缓存分区与动态策略的互作 | 结构开关与策略对比适合双组分面或分组柱；同时给出总容量、分区配额以及不受分区隔离的共享资源。 | [HyDRA F18](experimental-tradeoffs.md#hydra-f18) |
+| HyDRA：预测表容量与哈希策略的组合 | 同时变化两个因素就用交叉分组；配套列出资源开销，区别平均表现和单个最坏例。 | [HyDRA F19](experimental-components-continued.md#hydra-f19) |
+| HyDRA：相近硬件开销下不同预测器的对比 | 比较同量级开销时给出具体字节数和其它机制差异；只有严格固定其它因素的实验才可隔离单一原因。 | [HyDRA F20](experimental-components-continued.md#hydra-f20) |

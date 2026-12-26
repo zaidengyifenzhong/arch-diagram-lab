@@ -1105,3 +1105,60 @@
 **数据 → 画法：** 比较不同层的组成比例可用100%堆叠条，若使用多环则需给出层顺序、每环分母与绝对量，纹理辅助灰度辨识。 对读同版本[异构系统硬件总览F1](../gallery/papers/arxiv-2026-hydra.md#f1)、[LERN聚类方法F4](../gallery/papers/arxiv-2026-hydra.md#f4)与[动态决策F7](../gallery/papers/arxiv-2026-hydra.md#f7)（均为原图，附署名及物理页）。
 
 </details>
+
+<a id="hydra-f16"></a>
+## 原图卡：HyDRA：LLC容量扫描的独立归一化基线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F16 Config-1和Config-3分别扫描1/4/8/16 MB容量；IPC、DMR、bypass率。](../experimental/assets/arxiv-2026-hydra-F16.png)](../experimental/assets/arxiv-2026-hydra-F16.png)
+
+**F16，物理 p16，arXiv:2605.08908v1，样本外异构系统共享缓存研究实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hydra.md#hydra-f16) · [原文](https://arxiv.org/pdf/2605.08908v1#page=16)。
+
+**先看图：** 1MB的1.02柱比8MB的1.04低，能说明绝对IPC只增加2%吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-H2及图注：每个LLC大小分别以该大小的FIFO-NB归一化，基线IPC随容量变化。因此不能直接比较不同容量的柱得到绝对IPC变化。两个面板为不同加速器（Config-1/3），1MB时共享缓存/低层内存制约与较大容量不同。图支持特定容量下的相对策略稳健性，不是绝对容量收益曲线。
+
+**数据 → 画法：** 参数扫描若每点重置基线，应显式说明；亦可补一张绝对性能曲线以检查真实扩容收益。 对读同版本[硬件架构F1](../gallery/papers/arxiv-2026-hydra.md#f1)与[进度和重用旁路控制器F7](../gallery/papers/arxiv-2026-hydra.md#f7)。
+
+</details>
+
+<a id="hydra-f17"></a>
+## 原图卡：HyDRA：DRAM类型变化与重新调参的对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F17 DDR3、DDR4和LPDDR5三类模型下IPC绝对值、DMR及bypass。](../experimental/assets/arxiv-2026-hydra-F17.png)](../experimental/assets/arxiv-2026-hydra-F17.png)
+
+**F17，物理 p17，arXiv:2605.08908v1，样本外异构系统共享缓存研究实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hydra.md#hydra-f17) · [原文](https://arxiv.org/pdf/2605.08908v1#page=17)。
+
+**先看图：** LPDDR5面板中的HyDRA-v1是否意味着只改DRAM，算法完全不动？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-H3：柱为实际合计IPC（非归一化），DDR3/DDR4为8x8 DDR配置，LPDDR5为1x16 BG BL16；burst尺寸、时序与数据总线不同，不是只修改频率。ARP-CS-AL-D-v1仅在LPDDR5上重新选裕量参数（margin_high=10%、margin_low=2%）；正文称改善deadline满足而无IPC损失。原HyDRA与调参后版本须分开读，不能把后者当相同参数直接跨DRAM比较。
+
+**数据 → 画法：** 跨平台比较保留绝对指标及平台规格；将重新调优版本另设图例，不掩盖额外调参。 对读同版本[硬件架构F1](../gallery/papers/arxiv-2026-hydra.md#f1)与[进度和重用旁路控制器F7](../gallery/papers/arxiv-2026-hydra.md#f7)。
+
+</details>
+
+<a id="hydra-f18"></a>
+## 原图卡：HyDRA：固定缓存分区与动态策略的互作
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F18 No Way-Part与2-Way-Part Accelerator两条件，IPC绝对值及DMR/bypass点。](../experimental/assets/arxiv-2026-hydra-F18.png)](../experimental/assets/arxiv-2026-hydra-F18.png)
+
+**F18，物理 p17，arXiv:2605.08908v1，样本外异构系统共享缓存研究实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hydra.md#hydra-f18) · [原文](https://arxiv.org/pdf/2605.08908v1#page=17)。
+
+**先看图：** 2-way是CPU和加速器各分一半缓存，还是从共享16路中划给加速器2路？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-I：gem5共享LLC的2个way给加速器，其余14way在CPU之间共享，并非二等分。图中有/无分区分别比较FIFO-NB、ARP-CS-AS、ARP-CS-AS-D、HyDRA；柱为绝对合计IPC，后两类保留deadline条件。正文比较有分区时HyDRA相对FIFO-NB的4.3%与无分区时3.9%，分母不同；硬分区改善容量隔离，不代表消除所有共享带宽争用。
+
+**数据 → 画法：** 结构开关与策略对比适合双组分面或分组柱；同时给出总容量、分区配额以及不受分区隔离的共享资源。 对读同版本[硬件架构F1](../gallery/papers/arxiv-2026-hydra.md#f1)与[进度和重用旁路控制器F7](../gallery/papers/arxiv-2026-hydra.md#f7)。
+
+</details>

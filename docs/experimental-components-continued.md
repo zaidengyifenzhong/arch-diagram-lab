@@ -894,3 +894,117 @@ F16 是链路遍历次数相对 RR 的几何均值，不是吞吐或能量；同
 **数据 → 画法：** 展示一组互斥的最终分配类别用非满堆叠柱，保留离100%的缺口；精确报告总体分母和未纳入的类别。 同版机制图：[F1推测转换时序与F4/F5/F6机制](../gallery/papers/isca-2026-revelator.md)。
 
 </details>
+
+<a id="hydra-f10"></a>
+## 原图卡：HyDRA：多指标策略总览与工作负载拆分
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F10 Config-1、10 IPS下策略平均表现及12个workload mix的细分表现；IPC柱、DMR和bypass点。](../experimental/assets/arxiv-2026-hydra-F10.png)](../experimental/assets/arxiv-2026-hydra-F10.png)
+
+**F10，物理 p11，arXiv:2605.08908v1，样本外异构系统共享缓存研究实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hydra.md#hydra-f10) · [原文](https://arxiv.org/pdf/2605.08908v1#page=11)。
+
+**先看图：** 为何F10(a)与F10(b)要同时存在？平均1.04是否表示每个mix都改善4%？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-C2/3：增强gem5 SE模式、8核SPEC混合及Config-1 Tiny-YOLO；输入率10 IPS导出deadline。上图汇总IPC以FIFO-NB为1，橙点DMR、绿色加速器bypass率和红色核心bypass率；不同概念使用右侧两根比例轴。下图分12个mix及Mean，只保留选定策略的IPC和DMR。HyDRA平均IPC约1.04；mix1差异在1%内，LI型mix2–5部分更受益，个别mix不增速。正文的50% DMR降低相对FIFO-NB，且并不保证所有mix零deadline miss。
+
+**数据 → 画法：** 多策略比较先概览再分组；三个指标不同分母，避免并列图形被当成同单位，汇总旁保留重要反例。 对读同版本[硬件架构F1](../gallery/papers/arxiv-2026-hydra.md#f1)与[进度和重用旁路控制器F7](../gallery/papers/arxiv-2026-hydra.md#f7)。
+
+</details>
+
+<a id="hydra-f12"></a>
+## 原图卡：HyDRA：跨十种模型与硬件配置的多指标实验
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F12 Config-1至Config-10的归一化IPC、DMR、核心及加速器bypass率。](../experimental/assets/arxiv-2026-hydra-F12.png)](../experimental/assets/arxiv-2026-hydra-F12.png)
+
+**F12，物理 p13，arXiv:2605.08908v1，样本外异构系统共享缓存研究实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hydra.md#hydra-f12) · [原文](https://arxiv.org/pdf/2605.08908v1#page=13)。
+
+**先看图：** 十个Config是在同一芯片只换神经网络吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-C5及Table IV：Config同时变化模型、PE阵列、SRAM容量和数据流；例如Config-1/2同Tiny-YOLO与256×256阵列但OS/WS不同，3/4片上资源缩小，5–10包含不同模型。每组均以该Config的FIFO-NB为IPC分母，柱为跨mix几何均值；DMR和bypass率另外读，不能凭跨Config柱高排序实际绝对IPC或归因于单个参数。
+
+**数据 → 画法：** 复合配置对比应附配置表和各组分母；若检验单项因果，需要固定其余参数另作敏感性扫描。 对读同版本[硬件架构F1](../gallery/papers/arxiv-2026-hydra.md#f1)与[进度和重用旁路控制器F7](../gallery/papers/arxiv-2026-hydra.md#f7)。
+
+</details>
+
+<a id="hydra-f13"></a>
+## 原图卡：HyDRA：双基线变化率的配对对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F13 每Config相对FIFO-NB与ARP-CS-AS-D的IPC变化、DMR差值。](../experimental/assets/arxiv-2026-hydra-F13.png)](../experimental/assets/arxiv-2026-hydra-F13.png)
+
+**F13，物理 p13，arXiv:2605.08908v1，样本外异构系统共享缓存研究实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hydra.md#hydra-f13) · [原文](https://arxiv.org/pdf/2605.08908v1#page=13)。
+
+**先看图：** 为什么同一方案在Config-10可以同时得到7.3%和42.2%？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-C5：白柱以FIFO-NB为分母，黑柱以ARP-CS-AS-D为分母；Config-10分别+7.3%、+42.2%，是两个不同对照。灰圆和黄菱表示基线DMR减去HyDRA DMR的差值（比例值），不是IPC加速、也不是相对降低百分比。Config-4白柱-8.7%而黑柱+4.8%；说明性能与满足deadline之间存在取舍，不能只取较有利的一组归一化结果。
+
+**数据 → 画法：** 多基线变化量用成对标记并在图例写完整分母；保留负值与零线；比例差与相对变化率分别标轴。 对读同版本[硬件架构F1](../gallery/papers/arxiv-2026-hydra.md#f1)与[进度和重用旁路控制器F7](../gallery/papers/arxiv-2026-hydra.md#f7)。
+
+</details>
+
+<a id="hydra-f15"></a>
+## 原图卡：HyDRA：相似旁路比例不等于相似deadline表现
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F15(a)随机选择旁路候选的两种概率与SHIP策略；(b)不同epoch完成进度触发旁路。](../experimental/assets/arxiv-2026-hydra-F15.png)](../experimental/assets/arxiv-2026-hydra-F15.png)
+
+**F15，物理 p15，arXiv:2605.08908v1，样本外异构系统共享缓存研究实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hydra.md#hydra-f15) · [原文](https://arxiv.org/pdf/2605.08908v1#page=15)。
+
+**先看图：** 图里的60%/80%和30%/60%是否是同一个bypass率？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-F/G：F15(a) AFR0.6/0.8是随机选取旁路候选的概率（命中现有缓存块不旁路），不是最终实际bypass比例；右轴绿色点才是观察到的加速器bypass率。(b) ASTh0.3/0.6和AS表示完成本epoch所需访问的30%、60%、100%后开始选择旁路，属于触发条件而非随机概率。两面板均比较各Config相对FIFO-NB的IPC与DMR，实际旁路率接近仍可能有明显DMR差异。
+
+**数据 → 画法：** 构造对照时要区分输入控制参数与输出测量，不能把相似平均输出当机制等价的证明。 对读同版本[硬件架构F1](../gallery/papers/arxiv-2026-hydra.md#f1)与[进度和重用旁路控制器F7](../gallery/papers/arxiv-2026-hydra.md#f7)。
+
+</details>
+
+<a id="hydra-f19"></a>
+## 原图卡：HyDRA：预测表容量与哈希策略的组合
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F19 Config1–10不同L-RPT大小及地址哈希，IPC、DMR和加速器bypass率。](../experimental/assets/arxiv-2026-hydra-F19.png)](../experimental/assets/arxiv-2026-hydra-F19.png)
+
+**F19，物理 p18，arXiv:2605.08908v1，样本外异构系统共享缓存研究实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hydra.md#hydra-f19) · [原文](https://arxiv.org/pdf/2605.08908v1#page=18)。
+
+**先看图：** 四种LOpt方案只是改变表大小吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-J：原L-RPT 512K项，5bit/项约320KB；LOptv1/2是128K/256K项并用17/18bit掩码，v3/4同容量换SplitMix32地址哈希，表容量约80/160KB。两项因素交叉；图中柱为各Config相对FIFO-NB几何均值，橙点/绿点为其他指标。正文指出与未优化HyDRA比IPC最多降2%、个别DMR增加；后者的最差mix并非图上跨mix汇总。
+
+**数据 → 画法：** 同时变化两个因素就用交叉分组；配套列出资源开销，区别平均表现和单个最坏例。 对读同版本[硬件架构F1](../gallery/papers/arxiv-2026-hydra.md#f1)与[进度和重用旁路控制器F7](../gallery/papers/arxiv-2026-hydra.md#f7)。
+
+</details>
+
+<a id="hydra-f20"></a>
+## 原图卡：HyDRA：相近硬件开销下不同预测器的对比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F20 Config-1各workload mix在小SHIP、大SHIP、HyDRA等方案下的归一化IPC与比例点。](../experimental/assets/arxiv-2026-hydra-F20.png)](../experimental/assets/arxiv-2026-hydra-F20.png)
+
+**F20，物理 p18，arXiv:2605.08908v1，样本外异构系统共享缓存研究实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hydra.md#hydra-f20) · [原文](https://arxiv.org/pdf/2605.08908v1#page=18)。
+
+**先看图：** 将SHIP表扩容后，是否可以视作与HyDRA相同的缓存硬件成本与deadline语义？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-K：SHIP采用4K项3bit饱和计数器；Large改为128K项8bit，两个表共256KB，接近但非等于L-RPT 320KB。大表降低核心bypass率但未显著改变加速器bypass率；该SHIP对照是deadline-agnostic，图中不少DMR保持较高，而HyDRA同时引入deadline约束和不同预测器。IPC相近并不意味着deadline效果相近，不能从这个复合对照独立归因于表容量。
+
+**数据 → 画法：** 比较同量级开销时给出具体字节数和其它机制差异；只有严格固定其它因素的实验才可隔离单一原因。 对读同版本[硬件架构F1](../gallery/papers/arxiv-2026-hydra.md#f1)与[进度和重用旁路控制器F7](../gallery/papers/arxiv-2026-hydra.md#f7)。
+
+</details>

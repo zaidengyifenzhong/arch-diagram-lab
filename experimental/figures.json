@@ -9924,6 +9924,215 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§IV-D：Config-3各层的内存访问比例，图注指定从内向外为层的次序。F6(a) Immediate/Near/Far/Remote/No Reuse是重用间隔分类，F6(b) Cold/Light/Moderate/Hot/No Reuse为重用次数类别。两套分类描述同一类访问的不同特征，不能相加。正文指出各层Immediate比例均超过60%，但RC在不同类别仍有较大分散；环面积及宽度不表示访问量，也不是缓存总容量。图中部分小扇区没有数值标签，不应从像素猜精确数。"
+    },
+    {
+      "id": "arxiv-2026-hydra-f10",
+      "source_id": "arxiv-2026-hydra",
+      "figure": "F10",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-hydra-F10.png",
+      "sha256": "6b009f4106c8aa88ce2debb27b8b9a0cd45686f6ee4be075ce0a06785eec9d1a",
+      "width": 3126,
+      "height": 2226,
+      "crop_box_pdf_points": [
+        46,
+        360,
+        567,
+        731
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-C2/3：增强gem5 SE模式、8核SPEC混合及Config-1 Tiny-YOLO；输入率10 IPS导出deadline。上图汇总IPC以FIFO-NB为1，橙点DMR、绿色加速器bypass率和红色核心bypass率；不同概念使用右侧两根比例轴。下图分12个mix及Mean，只保留选定策略的IPC和DMR。HyDRA平均IPC约1.04；mix1差异在1%内，LI型mix2–5部分更受益，个别mix不增速。正文的50% DMR降低相对FIFO-NB，且并不保证所有mix零deadline miss。"
+    },
+    {
+      "id": "arxiv-2026-hydra-f11",
+      "source_id": "arxiv-2026-hydra",
+      "figure": "F11",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-hydra-F11.png",
+      "sha256": "b9e34f69371465d7bc770743cee111727636abe86fa23cee4e4859a3a7293126",
+      "width": 3138,
+      "height": 972,
+      "crop_box_pdf_points": [
+        45,
+        560,
+        568,
+        722
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-C4：横轴为epoch编号、每epoch 0.1ms；纵轴是每个epoch完成／所需的访问次数，不是纳秒、IPC或累计访问数。粉线由剩余进度及deadline条件动态计算，随着时间变化；蓝线波动并不意味着每一epoch独立有硬性deadline。图中的frame完成虚线定义任务边界；10 IPS对应100ms的输入节奏，判断frame是否按期需依据完成界线及deadline。"
+    },
+    {
+      "id": "arxiv-2026-hydra-f12",
+      "source_id": "arxiv-2026-hydra",
+      "figure": "F12",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-hydra-F12.png",
+      "sha256": "7854e8466e6771c57a25cd55d3c43e08ba4a016b38bde1832ed4bfab3c792204",
+      "width": 3126,
+      "height": 900,
+      "crop_box_pdf_points": [
+        46,
+        53,
+        567,
+        203
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-C5及Table IV：Config同时变化模型、PE阵列、SRAM容量和数据流；例如Config-1/2同Tiny-YOLO与256×256阵列但OS/WS不同，3/4片上资源缩小，5–10包含不同模型。每组均以该Config的FIFO-NB为IPC分母，柱为跨mix几何均值；DMR和bypass率另外读，不能凭跨Config柱高排序实际绝对IPC或归因于单个参数。"
+    },
+    {
+      "id": "arxiv-2026-hydra-f13",
+      "source_id": "arxiv-2026-hydra",
+      "figure": "F13",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-hydra-F13.png",
+      "sha256": "4b437b2388d448ff26ad885619e968d95241f49c1f6a1082a378fe851ebfb8c8",
+      "width": 3126,
+      "height": 972,
+      "crop_box_pdf_points": [
+        46,
+        228,
+        567,
+        390
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-C5：白柱以FIFO-NB为分母，黑柱以ARP-CS-AS-D为分母；Config-10分别+7.3%、+42.2%，是两个不同对照。灰圆和黄菱表示基线DMR减去HyDRA DMR的差值（比例值），不是IPC加速、也不是相对降低百分比。Config-4白柱-8.7%而黑柱+4.8%；说明性能与满足deadline之间存在取舍，不能只取较有利的一组归一化结果。"
+    },
+    {
+      "id": "arxiv-2026-hydra-f14",
+      "source_id": "arxiv-2026-hydra",
+      "figure": "F14",
+      "physical_page": 14,
+      "asset": "assets/arxiv-2026-hydra-F14.png",
+      "sha256": "a20201b592ffd69e395fbaff0619c864d01c21efb0ec5d2f87efbe87e40bdd8d",
+      "width": 3126,
+      "height": 1086,
+      "crop_box_pdf_points": [
+        46,
+        53,
+        567,
+        234
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-C7：每epoch 0.1ms，8MB LLC含131072条64B cache line；-C为核心合计，-A为加速器。四种策略分别画两条轨迹；标记为两frame中达到的最大占用量，发生时间可能不同，不能把两个最大值直接相加。蓝色淡线读右轴IPC speedup，相对FIFO-NB；线条起伏非cache line数。图使用mix3，而F11使用mix4，不能将两个trace按横轴直接同步逐点相除。"
+    },
+    {
+      "id": "arxiv-2026-hydra-f15",
+      "source_id": "arxiv-2026-hydra",
+      "figure": "F15",
+      "physical_page": 15,
+      "asset": "assets/arxiv-2026-hydra-F15.png",
+      "sha256": "6aecdde631cf6a5eabeaae9447771efbbbad7c3bc1a8a7a84acabf1ec0d85d48",
+      "width": 3126,
+      "height": 2220,
+      "crop_box_pdf_points": [
+        46,
+        54,
+        567,
+        424
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-F/G：F15(a) AFR0.6/0.8是随机选取旁路候选的概率（命中现有缓存块不旁路），不是最终实际bypass比例；右轴绿色点才是观察到的加速器bypass率。(b) ASTh0.3/0.6和AS表示完成本epoch所需访问的30%、60%、100%后开始选择旁路，属于触发条件而非随机概率。两面板均比较各Config相对FIFO-NB的IPC与DMR，实际旁路率接近仍可能有明显DMR差异。"
+    },
+    {
+      "id": "arxiv-2026-hydra-f16",
+      "source_id": "arxiv-2026-hydra",
+      "figure": "F16",
+      "physical_page": 16,
+      "asset": "assets/arxiv-2026-hydra-F16.png",
+      "sha256": "4165b8e53790a32e976fdaab2ff65ab9df24ee9619dea318e256dcc02125676c",
+      "width": 1542,
+      "height": 1872,
+      "crop_box_pdf_points": [
+        310,
+        53,
+        567,
+        365
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-H2及图注：每个LLC大小分别以该大小的FIFO-NB归一化，基线IPC随容量变化。因此不能直接比较不同容量的柱得到绝对IPC变化。两个面板为不同加速器（Config-1/3），1MB时共享缓存/低层内存制约与较大容量不同。图支持特定容量下的相对策略稳健性，不是绝对容量收益曲线。"
+    },
+    {
+      "id": "arxiv-2026-hydra-f17",
+      "source_id": "arxiv-2026-hydra",
+      "figure": "F17",
+      "physical_page": 17,
+      "asset": "assets/arxiv-2026-hydra-F17.png",
+      "sha256": "1798df27f0c741e61b5d84334532ee909ca8bec86b1c6e497bc441e0037c449e",
+      "width": 1542,
+      "height": 870,
+      "crop_box_pdf_points": [
+        46,
+        52,
+        303,
+        197
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-H3：柱为实际合计IPC（非归一化），DDR3/DDR4为8x8 DDR配置，LPDDR5为1x16 BG BL16；burst尺寸、时序与数据总线不同，不是只修改频率。ARP-CS-AL-D-v1仅在LPDDR5上重新选裕量参数（margin_high=10%、margin_low=2%）；正文称改善deadline满足而无IPC损失。原HyDRA与调参后版本须分开读，不能把后者当相同参数直接跨DRAM比较。"
+    },
+    {
+      "id": "arxiv-2026-hydra-f18",
+      "source_id": "arxiv-2026-hydra",
+      "figure": "F18",
+      "physical_page": 17,
+      "asset": "assets/arxiv-2026-hydra-F18.png",
+      "sha256": "96e6a2737f1f93005c7e43a74ce30819d7531763cddf82701cb4a546048ea478",
+      "width": 1542,
+      "height": 792,
+      "crop_box_pdf_points": [
+        310,
+        52,
+        567,
+        184
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-I：gem5共享LLC的2个way给加速器，其余14way在CPU之间共享，并非二等分。图中有/无分区分别比较FIFO-NB、ARP-CS-AS、ARP-CS-AS-D、HyDRA；柱为绝对合计IPC，后两类保留deadline条件。正文比较有分区时HyDRA相对FIFO-NB的4.3%与无分区时3.9%，分母不同；硬分区改善容量隔离，不代表消除所有共享带宽争用。"
+    },
+    {
+      "id": "arxiv-2026-hydra-f19",
+      "source_id": "arxiv-2026-hydra",
+      "figure": "F19",
+      "physical_page": 18,
+      "asset": "assets/arxiv-2026-hydra-F19.png",
+      "sha256": "54b751da3e8f16b27caad0ea1f1b3c6626a23e187e2681109f9c886572932d02",
+      "width": 3126,
+      "height": 1116,
+      "crop_box_pdf_points": [
+        46,
+        52,
+        567,
+        238
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-J：原L-RPT 512K项，5bit/项约320KB；LOptv1/2是128K/256K项并用17/18bit掩码，v3/4同容量换SplitMix32地址哈希，表容量约80/160KB。两项因素交叉；图中柱为各Config相对FIFO-NB几何均值，橙点/绿点为其他指标。正文指出与未优化HyDRA比IPC最多降2%、个别DMR增加；后者的最差mix并非图上跨mix汇总。"
+    },
+    {
+      "id": "arxiv-2026-hydra-f20",
+      "source_id": "arxiv-2026-hydra",
+      "figure": "F20",
+      "physical_page": 18,
+      "asset": "assets/arxiv-2026-hydra-F20.png",
+      "sha256": "09739ffc25212d5fb90d8eb643fda391039001ea0c82cac39a84cb4402dd6122",
+      "width": 3126,
+      "height": 1092,
+      "crop_box_pdf_points": [
+        46,
+        276,
+        567,
+        458
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-K：SHIP采用4K项3bit饱和计数器；Large改为128K项8bit，两个表共256KB，接近但非等于L-RPT 320KB。大表降低核心bypass率但未显著改变加速器bypass率；该SHIP对照是deadline-agnostic，图中不少DMR保持较高，而HyDRA同时引入deadline约束和不同预测器。IPC相近并不意味着deadline效果相近，不能从这个复合对照独立归因于表容量。"
     }
   ],
   "sources": {
@@ -11689,8 +11898,8 @@
       "url": "https://arxiv.org/pdf/2605.08908v1",
       "bytes": 4220784,
       "sha256": "459f7b79f64e275e9e4ca1f8e7179e26899f655249eae582e6c11c645bc30719",
-      "license_evidence": "Exact abs version specifies CC BY 4.0 (Rights to this article); F2/F3/F5/F6 plots, captions and corresponding sections reviewed, no separate third-party attribution.",
-      "modifications": "Complete F2/F3/F5/F6 boundary crops at 432 dpi; retain all subfigure captions, panel labels, legends and plot markings, exclude overall caption and article text.",
+      "license_evidence": "Exact abs version specifies CC BY 4.0 (Rights to this article); F2/F3/F5/F6 plots, captions and corresponding sections reviewed, no separate third-party attribution. F10–F20 chart and caption inspected in matching exact source PDF; no separate third-party attribution identified; same version CC BY 4.0.",
+      "modifications": "Complete F2/F3/F5/F6 boundary crops at 432 dpi; retain all subfigure captions, panel labels, legends and plot markings, exclude overall caption and article text. Whole F10–F20 crops at 432 dpi; all legends, axes, panel labels and subfigure captions retained, overall caption and prose excluded.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
