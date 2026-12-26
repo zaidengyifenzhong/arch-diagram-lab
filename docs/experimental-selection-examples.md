@@ -280,3 +280,11 @@
 | VR-Pipe · Warp 内有效线程比例 | 类别之间比较同一口径比例，用零起点百分比轴并写清分母。 | [VR-Pipe F9](experimental-system-performance.md#vr-pipe-f9) |
 | VR-Pipe · 带正确性约束的对数时间比较 | 数量级不同用对数轴，基线为 1；在图注强调所比较实现是否满足相同正确性要求。 | [VR-Pipe F10](experimental-system-performance.md#vr-pipe-f10) |
 | VR-Pipe · 渲染 pass 数量敏感性 | 有序参数扫描用折线并明确 1 倍基线，保留每个场景，不用单一均值掩盖非单调趋势。 | [VR-Pipe F11](experimental-system-performance.md#vr-pipe-f11) |
+| VR-Pipe · 两项硬件扩展独立与联合消融 | 两个组件可用四变体并列柱进行消融，明确共同基线与几何均值，避免暗示组件收益可加或可乘。 | [VR-Pipe F16](experimental-system-performance.md#vr-pipe-f16) |
+| VR-Pipe · 端到端加速与 FPS 双轴 | 归一化收益与绝对服务能力可放同图双轴，采用不同符号并清楚声明真实测量/仿真混合估计。 | [VR-Pipe F17](experimental-system-performance.md#vr-pipe-f17) |
+| VR-Pipe · 工作量减少比与消融归因 | 层级减少量如 packet/message、fragment/quad 使用相邻柱和同一倍率定义，不能把互相包含的量堆叠。 | [VR-Pipe F18](experimental-system-performance.md#vr-pipe-f18) |
+| VR-Pipe · 原型近似的能效估计 | 用基线归一化柱比较能效，也要写清工作量、测量窗口及原型近似，不能用能效标签代替能耗或功率定义。 | [VR-Pipe F19](experimental-system-performance.md#vr-pipe-f19) |
+| VR-Pipe · 微基准的容量推断、格式吞吐与粒度 | 微基准拆成容量、吞吐、访问粒度三个面板，共同服务模型参数辨识；在图例标推断阈值，保留重复试验散点。 | [VR-Pipe F20](experimental-system-performance.md#vr-pipe-f20) |
+| VR-Pipe · 多场景视点扫描与不同轴范围 | 多场景重复扫描可用 small multiples；共同分母应明确，轴范围不同需读刻度而非直接比像素高度。 | [VR-Pipe F21](experimental-system-performance.md#vr-pipe-f21) |
+| VR-Pipe · 专用加速器对比的反向比值 | 比较更专用与更通用设计时，如采用 slowdown 需注明越低越好，并解释功能范围差异，避免偷换性能指标。 | [VR-Pipe F22](experimental-system-performance.md#vr-pipe-f22) |
+| VR-Pipe · 大场景资源压力与扩展收益 | 跨规模场景的挑战与收益并排图要标各场景规模和保持条件；右轴截断时明确1倍基线，不能通过柱像素高度比绝对速度比。 | [VR-Pipe F23](experimental-system-performance.md#vr-pipe-f23) |

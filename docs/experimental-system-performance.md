@@ -459,3 +459,155 @@ F11 纵轴为相对于单 pass 原始 OpenGL 方案的 speedup，范围 0.7–1.
 **数据 → 画法：** 有序参数扫描用折线并明确 1 倍基线，保留每个场景，不用单一均值掩盖非单调趋势。 对照同源 [F12 微架构原图](../gallery/papers/hpca-2025-vrpipe.md#f12)，区分设计假设和性能证据。
 
 </details>
+
+<a id="vr-pipe-f16"></a>
+## 原图卡：VR-Pipe · 两项硬件扩展独立与联合消融
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![各场景 Baseline QM HET HET+QM 加速比及几何均值](../experimental/assets/hpca-2025-vrpipe-F16.png)](../experimental/assets/hpca-2025-vrpipe-F16.png)
+
+**F16，物理 p10，arXiv:2502.17078v1，固定样本，同源预印本实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f16) · [原文](https://arxiv.org/pdf/2502.17078v1#page=10)。
+
+**先看图：** HET+QM 的加速能否用 HET 和 QM 的单独加速相乘来预测？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-B 在基线 GPU 模拟配置上比较四个变体：QM 卸载部分混合，HET 在着色前丢弃片段。文中报告 HET 平均1.80倍、联合2.07倍，QM最高1.49倍；末组标 Geomean，四个变体各自相对相同 baseline 测得的模拟渲染性能，不必满足乘法独立性。F17 的端到端比值不是同一测量范围。
+
+**数据 → 画法：** 两个组件可用四变体并列柱进行消融，明确共同基线与几何均值，避免暗示组件收益可加或可乘。 对读同源 [F12 整体微架构](../gallery/papers/hpca-2025-vrpipe.md#f12)、[F13 提前终止](../gallery/papers/hpca-2025-vrpipe.md#f13) 与 [F14 合并](../gallery/papers/hpca-2025-vrpipe.md#f14)。
+
+</details>
+
+<a id="vr-pipe-f17"></a>
+## 原图卡：VR-Pipe · 端到端加速与 FPS 双轴
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![软件和硬件路径端到端归一化时间收益及帧率双轴图](../experimental/assets/hpca-2025-vrpipe-F17.png)](../experimental/assets/hpca-2025-vrpipe-F17.png)
+
+**F17，物理 p10，arXiv:2502.17078v1，固定样本，同源预印本实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f17) · [原文](https://arxiv.org/pdf/2502.17078v1#page=10)。
+
+**先看图：** 菱形标记和柱的高度能直接比较吗？端到端值是整套硬件实测吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-B 给出包含预处理和排序的估计：VR-Pipe 对 CUDA、OpenGL 的平均加速分别2.05倍和1.60倍，图中柱读左轴 speedup（SW-based 为1），菱形读右轴 FPS。脚注6说明预处理与排序使用 AGX Orin 执行时间，排序模拟相关性受 Emerald 限制；不是新芯片整套实测，也不要与 F16 的基线直接混分母。
+
+**数据 → 画法：** 归一化收益与绝对服务能力可放同图双轴，采用不同符号并清楚声明真实测量/仿真混合估计。 对读同源 [F12 整体微架构](../gallery/papers/hpca-2025-vrpipe.md#f12)、[F13 提前终止](../gallery/papers/hpca-2025-vrpipe.md#f13) 与 [F14 合并](../gallery/papers/hpca-2025-vrpipe.md#f14)。
+
+</details>
+
+<a id="vr-pipe-f18"></a>
+## 原图卡：VR-Pipe · 工作量减少比与消融归因
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六场景四变体的 ROP 混合片段数和 quad 数缩减比](../experimental/assets/hpca-2025-vrpipe-F18.png)](../experimental/assets/hpca-2025-vrpipe-F18.png)
+
+**F18，物理 p10，arXiv:2502.17078v1，固定样本，同源预印本实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f18) · [原文](https://arxiv.org/pdf/2502.17078v1#page=10)。
+
+**先看图：** 两类柱都大于1，是否意味着省掉相同数量的工作？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-C：HET 平均减少 fragments 2.52倍、quads 1.90倍，QM 在 HET 上再减少1.30和1.32倍；完整 quad 仅在所有片段终止后才能排除。图中每类数量各自以基线变体为参照，不是速度比也不是减少百分比。对同一类型，若基线/当前=2，当前数量为基线一半；两个数量层次不能相加。
+
+**数据 → 画法：** 层级减少量如 packet/message、fragment/quad 使用相邻柱和同一倍率定义，不能把互相包含的量堆叠。 对读同源 [F12 整体微架构](../gallery/papers/hpca-2025-vrpipe.md#f12)、[F13 提前终止](../gallery/papers/hpca-2025-vrpipe.md#f13) 与 [F14 合并](../gallery/papers/hpca-2025-vrpipe.md#f14)。
+
+</details>
+
+<a id="vr-pipe-f19"></a>
+## 原图卡：VR-Pipe · 原型近似的能效估计
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六场景相对基线能效与几何均值](../experimental/assets/hpca-2025-vrpipe-F19.png)](../experimental/assets/hpca-2025-vrpipe-F19.png)
+
+**F19，物理 p11，arXiv:2502.17078v1，固定样本，同源预印本实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f19) · [原文](https://arxiv.org/pdf/2502.17078v1#page=11)。
+
+**先看图：** 这是 VR-Pipe 芯片流片功耗或仿真能耗吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-D 在 AGX Orin 上模拟 HET 和 QM 的工作量效果：预先计数并使用 stencil buffer，手动加入 warp shuffling/blending/discard，QM 使用模拟器给出的减少比。文中报告平均1.65倍、最高2.15倍能效；是基于现有平台模拟拟议机制效果的估计，不是拟议芯片实测，也不是单纯功率比。原图纵轴未列具体能效单位或充分展开计算口径。
+
+**数据 → 画法：** 用基线归一化柱比较能效，也要写清工作量、测量窗口及原型近似，不能用能效标签代替能耗或功率定义。 对读同源 [F12 整体微架构](../gallery/papers/hpca-2025-vrpipe.md#f12)、[F13 提前终止](../gallery/papers/hpca-2025-vrpipe.md#f13) 与 [F14 合并](../gallery/papers/hpca-2025-vrpipe.md#f14)。
+
+</details>
+
+<a id="vr-pipe-f20"></a>
+## 原图卡：VR-Pipe · 微基准的容量推断、格式吞吐与粒度
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三种微基准：矩形缓存容纳量散点、格式吞吐柱、quad 密度归一化时间](../experimental/assets/hpca-2025-vrpipe-F20.png)](../experimental/assets/hpca-2025-vrpipe-F20.png)
+
+**F20，物理 p11，arXiv:2502.17078v1，固定样本，同源预印本实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f20) · [原文](https://arxiv.org/pdf/2502.17078v1#page=11)。
+
+**先看图：** (a) 16KB 虚线是已知规格、测量上限还是推断容量？(b)(c)能直接相乘吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII-A 使用 OpenGL microbenchmarks 与 Nsight Graphics，限制单 GPC；(a) 随机位置试验产生散点，未观察到容纳量超过16KB，因此推断 CROP cache 可能为16KB，不是独立厂商规格；(b) RGBA8、RGBA16F 分别约16、8 pixels/cycle，格式位数不同；(c) 部分 quad 片段丢弃下的归一化时间支持 quad 粒度解释。三面板分母不同，散点不是置信区间，曲线关联也不是三项可相乘的性能模型。
+
+**数据 → 画法：** 微基准拆成容量、吞吐、访问粒度三个面板，共同服务模型参数辨识；在图例标推断阈值，保留重复试验散点。 对读同源 [F12 整体微架构](../gallery/papers/hpca-2025-vrpipe.md#f12)、[F13 提前终止](../gallery/papers/hpca-2025-vrpipe.md#f13) 与 [F14 合并](../gallery/papers/hpca-2025-vrpipe.md#f14)。
+
+</details>
+
+<a id="vr-pipe-f21"></a>
+## 原图卡：VR-Pipe · 多场景视点扫描与不同轴范围
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六个场景在数据集各视点的提前终止比](../experimental/assets/hpca-2025-vrpipe-F21.png)](../experimental/assets/hpca-2025-vrpipe-F21.png)
+
+**F21，物理 p12，arXiv:2502.17078v1，固定样本，同源预印本实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f21) · [原文](https://arxiv.org/pdf/2502.17078v1#page=12)。
+
+**先看图：** Train 的曲线比 Bonsai 高，是否意味着所有帧耗时也更高？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII-B 对所给视点扫描，early termination ratio 是无提前终止处理的片段数与有提前终止处理片段数之比。不同场景采样点数及纵轴范围不同，横轴是场景视点序号的可见索引而非时间或帧率；作者报告各场景平均比值>1.5，Train 可近4.4倍，说明工作量减少潜力，不是实测加速曲线。
+
+**数据 → 画法：** 多场景重复扫描可用 small multiples；共同分母应明确，轴范围不同需读刻度而非直接比像素高度。 对读同源 [F12 整体微架构](../gallery/papers/hpca-2025-vrpipe.md#f12)、[F13 提前终止](../gallery/papers/hpca-2025-vrpipe.md#f13) 与 [F14 合并](../gallery/papers/hpca-2025-vrpipe.md#f14)。
+
+</details>
+
+<a id="vr-pipe-f22"></a>
+## 原图卡：VR-Pipe · 专用加速器对比的反向比值
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![各场景相对专用 GSCore 加速器的 slowdown](../experimental/assets/hpca-2025-vrpipe-F22.png)](../experimental/assets/hpca-2025-vrpipe-F22.png)
+
+**F22，物理 p12，arXiv:2502.17078v1，固定样本，同源预印本实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f22) · [原文](https://arxiv.org/pdf/2502.17078v1#page=12)。
+
+**先看图：** 柱子约2， 代表 VR-Pipe 比 GSCore 快两倍还是慢两倍？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII-C 图纵轴为 slowdown；文中明确 GSCore 更快，而 VR-Pipe 支持现有标准图形 API 及传统 rasterization。约2的柱表示相对 GSCore 速度劣势，而不是加速；图未同时量化通用性、等面积或等功耗条件，不能仅凭柱判定哪一种硬件普遍更好。
+
+**数据 → 画法：** 比较更专用与更通用设计时，如采用 slowdown 需注明越低越好，并解释功能范围差异，避免偷换性能指标。 对读同源 [F12 整体微架构](../gallery/papers/hpca-2025-vrpipe.md#f12)、[F13 提前终止](../gallery/papers/hpca-2025-vrpipe.md#f13) 与 [F14 合并](../gallery/papers/hpca-2025-vrpipe.md#f14)。
+
+</details>
+
+<a id="vr-pipe-f23"></a>
+## 原图卡：VR-Pipe · 大场景资源压力与扩展收益
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Building Rubble 的四单元利用率及速度比](../experimental/assets/hpca-2025-vrpipe-F23.png)](../experimental/assets/hpca-2025-vrpipe-F23.png)
+
+**F23，物理 p12，arXiv:2502.17078v1，固定样本，同源预印本实验轨。** [署名与 CC BY 4.0](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f23) · [原文](https://arxiv.org/pdf/2502.17078v1#page=12)。
+
+**先看图：** 为何右图柱从1开始？两个大场景能证明任意场景可扩展吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII-C：Building 9.06M、Rubble 5.21M Gaussians，左图资源利用率显示 ROP 压力仍较突出，右图 VR-Pipe 加速量程从1.0起。正文限定几何数据能够放入 GPU 内存；仅两个大场景，不能推定超出内存时泛化，也不是往固定负载连续增加硬件资源的强/弱扩展试验。
+
+**数据 → 画法：** 跨规模场景的挑战与收益并排图要标各场景规模和保持条件；右轴截断时明确1倍基线，不能通过柱像素高度比绝对速度比。 对读同源 [F12 整体微架构](../gallery/papers/hpca-2025-vrpipe.md#f12)、[F13 提前终止](../gallery/papers/hpca-2025-vrpipe.md#f13) 与 [F14 合并](../gallery/papers/hpca-2025-vrpipe.md#f14)。
+
+</details>

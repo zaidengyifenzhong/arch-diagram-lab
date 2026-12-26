@@ -9,6 +9,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **VR-Pipe · 多场景视点扫描与不同轴范围**<br>[<img src="../experimental/assets/hpca-2025-vrpipe-F21.png" alt="六个场景在数据集各视点的提前终止比" width="260">](../experimental/assets/hpca-2025-vrpipe-F21.png)<br>[读法](experimental-system-performance.md#vr-pipe-f21) · [署名](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f21) | 多场景重复扫描可用 small multiples；共同分母应明确，轴范围不同需读刻度而非直接比像素高度。 |
 | **VR-Pipe · 渲染 pass 数量敏感性**<br>[<img src="../experimental/assets/hpca-2025-vrpipe-F11.png" alt="六个场景随多 pass 渲染次数变化的加速比" width="260">](../experimental/assets/hpca-2025-vrpipe-F11.png)<br>[读法](experimental-system-performance.md#vr-pipe-f11) · [署名](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f11) | 有序参数扫描用折线并明确 1 倍基线，保留每个场景，不用单一均值掩盖非单调趋势。 |
 | **PCcheck F14 · DRAM容量与流水分块数的性能取舍**<br>[<img src="../experimental/assets/asplos-2025-pccheck-F14.png" alt="OPT-1.3B检查点缓冲容量与p1/p8/p16分块的吞吐折线" width="260">](../experimental/assets/asplos-2025-pccheck-F14.png)<br>[读法](experimental-tradeoffs.md#pccheck-f14) · [署名](../experimental/credits-asplos-2025-pccheck.md#pccheck-f14) | 连续或有序容量可以折线呈现收益与代价，但窄轴应标清绝对单位；标明资源仅为机制自身使用量而非整机配置。 |
 | **PCcheck F13 · 每检查点复制线程数与并发数的交互**<br>[<img src="../experimental/assets/asplos-2025-pccheck-F13.png" alt="OPT-350M固定间隔10迭代的减速柱，线程数和并发检查点数分维度" width="260">](../experimental/assets/asplos-2025-pccheck-F13.png)<br>[读法](experimental-tradeoffs.md#pccheck-f13) · [署名](../experimental/credits-asplos-2025-pccheck.md#pccheck-f13) | 二维并行配置用不同编码区分任务级与线程级；若某边际收益随另一维度变化应保留整个矩阵，不只报告独立最佳点。 |

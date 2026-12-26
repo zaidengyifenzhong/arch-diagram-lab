@@ -10799,6 +10799,158 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F11 纵轴为相对于单 pass 原始 OpenGL 方案的 speedup，范围 0.7–1.2，不从零开始。§IV-B 两个相反因素为提前终止减少片段、额外 draw call 增加开销。Train/Truck 有较宽峰值，其他场景后期可低于 1。曲线反映这六场景的软件 multi-pass 方案，不等于硬件方案的加速。"
+    },
+    {
+      "id": "hpca-2025-vrpipe-f16",
+      "source_id": "hpca-2025-vrpipe",
+      "figure": "F16",
+      "physical_page": 10,
+      "asset": "assets/hpca-2025-vrpipe-F16.png",
+      "sha256": "b80915aa961e7b22c2758ce99672bff849f1eb55f6848510f97739dd04a4b2fb",
+      "width": 1506,
+      "height": 462,
+      "crop_box_pdf_points": [
+        49,
+        48,
+        300,
+        125
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-B 在基线 GPU 模拟配置上比较四个变体：QM 卸载部分混合，HET 在着色前丢弃片段。文中报告 HET 平均1.80倍、联合2.07倍，QM最高1.49倍；末组标 Geomean，四个变体各自相对相同 baseline 测得的模拟渲染性能，不必满足乘法独立性。F17 的端到端比值不是同一测量范围。"
+    },
+    {
+      "id": "hpca-2025-vrpipe-f17",
+      "source_id": "hpca-2025-vrpipe",
+      "figure": "F17",
+      "physical_page": 10,
+      "asset": "assets/hpca-2025-vrpipe-F17.png",
+      "sha256": "78635ecb610231c9c207f3c6f9513282ad7b876cc3d47f7ad0509083aecaf429",
+      "width": 1506,
+      "height": 462,
+      "crop_box_pdf_points": [
+        312,
+        48,
+        563,
+        125
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-B 给出包含预处理和排序的估计：VR-Pipe 对 CUDA、OpenGL 的平均加速分别2.05倍和1.60倍，图中柱读左轴 speedup（SW-based 为1），菱形读右轴 FPS。脚注6说明预处理与排序使用 AGX Orin 执行时间，排序模拟相关性受 Emerald 限制；不是新芯片整套实测，也不要与 F16 的基线直接混分母。"
+    },
+    {
+      "id": "hpca-2025-vrpipe-f18",
+      "source_id": "hpca-2025-vrpipe",
+      "figure": "F18",
+      "physical_page": 10,
+      "asset": "assets/hpca-2025-vrpipe-F18.png",
+      "sha256": "34306a3c89f94b1984059cd6f03a50cc4b778dd05d9a352e4b785b7b0bdcef1c",
+      "width": 1506,
+      "height": 522,
+      "crop_box_pdf_points": [
+        312,
+        150,
+        563,
+        237
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-C：HET 平均减少 fragments 2.52倍、quads 1.90倍，QM 在 HET 上再减少1.30和1.32倍；完整 quad 仅在所有片段终止后才能排除。图中每类数量各自以基线变体为参照，不是速度比也不是减少百分比。对同一类型，若基线/当前=2，当前数量为基线一半；两个数量层次不能相加。"
+    },
+    {
+      "id": "hpca-2025-vrpipe-f19",
+      "source_id": "hpca-2025-vrpipe",
+      "figure": "F19",
+      "physical_page": 11,
+      "asset": "assets/hpca-2025-vrpipe-F19.png",
+      "sha256": "27ef0cd4fec7b80ee73db75486aa638fdcef235ddf1274049ad07ca9ab75b557",
+      "width": 1506,
+      "height": 468,
+      "crop_box_pdf_points": [
+        49,
+        48,
+        300,
+        126
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-D 在 AGX Orin 上模拟 HET 和 QM 的工作量效果：预先计数并使用 stencil buffer，手动加入 warp shuffling/blending/discard，QM 使用模拟器给出的减少比。文中报告平均1.65倍、最高2.15倍能效；是基于现有平台模拟拟议机制效果的估计，不是拟议芯片实测，也不是单纯功率比。原图纵轴未列具体能效单位或充分展开计算口径。"
+    },
+    {
+      "id": "hpca-2025-vrpipe-f20",
+      "source_id": "hpca-2025-vrpipe",
+      "figure": "F20",
+      "physical_page": 11,
+      "asset": "assets/hpca-2025-vrpipe-F20.png",
+      "sha256": "fd70058c9d200a305148bb3804e4f87f1530e5147149656ad95565f4983d98dd",
+      "width": 1506,
+      "height": 528,
+      "crop_box_pdf_points": [
+        312,
+        48,
+        563,
+        136
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII-A 使用 OpenGL microbenchmarks 与 Nsight Graphics，限制单 GPC；(a) 随机位置试验产生散点，未观察到容纳量超过16KB，因此推断 CROP cache 可能为16KB，不是独立厂商规格；(b) RGBA8、RGBA16F 分别约16、8 pixels/cycle，格式位数不同；(c) 部分 quad 片段丢弃下的归一化时间支持 quad 粒度解释。三面板分母不同，散点不是置信区间，曲线关联也不是三项可相乘的性能模型。"
+    },
+    {
+      "id": "hpca-2025-vrpipe-f21",
+      "source_id": "hpca-2025-vrpipe",
+      "figure": "F21",
+      "physical_page": 12,
+      "asset": "assets/hpca-2025-vrpipe-F21.png",
+      "sha256": "b9d86912bf1e153a137f64feeacf8165ee61cfb779edb08667cd77ba4264d7d2",
+      "width": 1506,
+      "height": 1008,
+      "crop_box_pdf_points": [
+        49,
+        48,
+        300,
+        216
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII-B 对所给视点扫描，early termination ratio 是无提前终止处理的片段数与有提前终止处理片段数之比。不同场景采样点数及纵轴范围不同，横轴是场景视点序号的可见索引而非时间或帧率；作者报告各场景平均比值>1.5，Train 可近4.4倍，说明工作量减少潜力，不是实测加速曲线。"
+    },
+    {
+      "id": "hpca-2025-vrpipe-f22",
+      "source_id": "hpca-2025-vrpipe",
+      "figure": "F22",
+      "physical_page": 12,
+      "asset": "assets/hpca-2025-vrpipe-F22.png",
+      "sha256": "12296231eb6f16fc13bcdedb4b9d7ceef8091b5b76c8d0e2e2c534950ffe9cef",
+      "width": 1506,
+      "height": 462,
+      "crop_box_pdf_points": [
+        312,
+        48,
+        563,
+        125
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII-C 图纵轴为 slowdown；文中明确 GSCore 更快，而 VR-Pipe 支持现有标准图形 API 及传统 rasterization。约2的柱表示相对 GSCore 速度劣势，而不是加速；图未同时量化通用性、等面积或等功耗条件，不能仅凭柱判定哪一种硬件普遍更好。"
+    },
+    {
+      "id": "hpca-2025-vrpipe-f23",
+      "source_id": "hpca-2025-vrpipe",
+      "figure": "F23",
+      "physical_page": 12,
+      "asset": "assets/hpca-2025-vrpipe-F23.png",
+      "sha256": "4999b1f5e15edbef0689d022599d27b56e48e7215ec48f679c431ffd8490193f",
+      "width": 1506,
+      "height": 576,
+      "crop_box_pdf_points": [
+        312,
+        140,
+        563,
+        236
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII-C：Building 9.06M、Rubble 5.21M Gaussians，左图资源利用率显示 ROP 压力仍较突出，右图 VR-Pipe 加速量程从1.0起。正文限定几何数据能够放入 GPU 内存；仅两个大场景，不能推定超出内存时泛化，也不是往固定负载连续增加硬件资源的强/弱扩展试验。"
     }
   ],
   "sources": {
@@ -12670,8 +12822,8 @@
       "url": "https://arxiv.org/pdf/2502.17078v1",
       "bytes": 1600593,
       "sha256": "aaa89df67706cac228ec89c92224641e62eb71c3abad270478e36d3cc2579dcd",
-      "license_evidence": "精确版本 https://arxiv.org/abs/2502.17078v1 的 Rights to this article 明确 CC BY 4.0；F1、F5–F11 图内、图注和对应正文未见独立第三方图件署名或许可例外；F3 引用 NVIDIA 架构图，不收录。F7 为作者统计的逐像素片段数热图，不是场景原照片。",
-      "modifications": "完整 F1、F5–F11 裁切，432 dpi 栅格化；排除总图注和正文，保留图内面板标签、图例、坐标和内容。F1 为产品规格数据，不是实验测量。",
+      "license_evidence": "精确版本 https://arxiv.org/abs/2502.17078v1 的 Rights to this article 明确 CC BY 4.0；F1、F5–F11 图内、图注和对应正文未见独立第三方图件署名或许可例外；F3 引用 NVIDIA 架构图，不收录。F7 为作者统计的逐像素片段数热图，不是场景原照片。 同一精确预印本 F16–F23，已核对图面及正文。F22 是本文制作的性能对比图（比较对象 GSCore [24]，并非复制他处的架构图），未见图件本身单独署名或许可例外。F3 仍为原文链接。",
+      "modifications": "完整 F1、F5–F11 裁切，432 dpi 栅格化；排除总图注和正文，保留图内面板标签、图例、坐标和内容。F1 为产品规格数据，不是实验测量。 补充完整 F16–F23 裁切，432 dpi 栅格化，保留面板、坐标、图例、图内标注；排除外部图注和正文。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

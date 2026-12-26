@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **567 张实验原图（91 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **575 张实验原图（91 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,9 +10,9 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-acalsim-F8.png" alt="F8 GPUSim详细内存建模，1–8线程多策略的CPU利用率与完成时间。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2025-occamy-offload-F12.png" alt="F12 AXPY/ATAX在问题大小和簇数变化下的相对误差热图。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/hpca-2025-vrpipe-F11.png" alt="六个场景随多 pass 渲染次数变化的加速比" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/hpca-2025-vrpipe-F9.png" alt="各场景 warp 内执行混合的平均线程百分比" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/hpca-2025-vrpipe-F10.png" alt="ROP 与有无交错互斥扩展的 shader 混合归一化时间" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/hpca-2025-vrpipe-F21.png" alt="六个场景在数据集各视点的提前终止比" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/hpca-2025-vrpipe-F23.png" alt="Building Rubble 的四单元利用率及速度比" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/hpca-2025-vrpipe-F22.png" alt="各场景相对专用 GSCore 加速器的 slowdown" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -32,7 +32,7 @@
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：57 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：56 张完整原图。
 - [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
-- [系统性能、通信与硬件开销](experimental-system-performance.md)：24 张完整原图。
+- [系统性能、通信与硬件开销](experimental-system-performance.md)：32 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -2096,6 +2096,30 @@
 
 <a id="vr-pipe-f11"></a>
 [vr-pipe-f11](experimental-system-performance.md#vr-pipe-f11)
+
+<a id="vr-pipe-f16"></a>
+[vr-pipe-f16](experimental-system-performance.md#vr-pipe-f16)
+
+<a id="vr-pipe-f17"></a>
+[vr-pipe-f17](experimental-system-performance.md#vr-pipe-f17)
+
+<a id="vr-pipe-f18"></a>
+[vr-pipe-f18](experimental-system-performance.md#vr-pipe-f18)
+
+<a id="vr-pipe-f19"></a>
+[vr-pipe-f19](experimental-system-performance.md#vr-pipe-f19)
+
+<a id="vr-pipe-f20"></a>
+[vr-pipe-f20](experimental-system-performance.md#vr-pipe-f20)
+
+<a id="vr-pipe-f21"></a>
+[vr-pipe-f21](experimental-system-performance.md#vr-pipe-f21)
+
+<a id="vr-pipe-f22"></a>
+[vr-pipe-f22](experimental-system-performance.md#vr-pipe-f22)
+
+<a id="vr-pipe-f23"></a>
+[vr-pipe-f23](experimental-system-performance.md#vr-pipe-f23)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)
