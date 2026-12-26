@@ -326,3 +326,174 @@
 **数据 → 画法：** 多因素分类可用小面板分组柱，写清归一化对象、方向、聚合统计；超轴柱标注实值并明确截断。 对读 [STeP 逻辑 tile 到物理 tile 的转换图](../gallery/papers/asplos-2026-step.md#f18)。
 
 </details>
+
+<a id="atr-f1"></a>
+## 原图卡：ATR F1｜寄存器数量的性能饱和曲线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SPEC2017int 多负载的归一化 IPC 随物理寄存器数量变化折线](../experimental/assets/micro-2025-atr-F1.png)](../experimental/assets/micro-2025-atr-F1.png)
+
+**F1，物理 p2，MICRO 2025 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-atr.md#atr-f1) · [原文](https://hlitz.github.io/papers/atr.pdf#page=2)。
+
+**先看图：** 1.0 是280个寄存器的 IPC，还是无限容量理想参考？
+
+<details><summary>核对答案与选图建议</summary>
+
+§1 指定以无限寄存器配置 IPC 为1.0；64–280 个物理寄存器是横轴离散模拟配置，不是体系结构寄存器数。正文称64个时平均37.7%理想 IPC，要达到理想5%以内需至少280个；图只画各负载，没有平均曲线，因此不从曲线外推每个负载均在5%以内。Golden Cove-like Scarab 模拟，不是实际 Intel 处理器 IPC 计量。
+
+**数据 → 画法：** 有序容量扫描用同轴多曲线，明确无限资源的归一化参照，与相同容量的方案加速图分开。 对读 [ATR 的生命周期、寄存器释放和重命名结构示意](../gallery/papers/micro-2025-atr.md#图号导航)。
+
+</details>
+
+<a id="atr-f4"></a>
+## 原图卡：ATR F4｜寄存器生命周期的时间构成
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![整数与浮点应用的生命周期百分比堆叠柱](../experimental/assets/micro-2025-atr-F4.png)](../experimental/assets/micro-2025-atr-F4.png)
+
+**F4，物理 p4，MICRO 2025 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-atr.md#atr-f4) · [原文](https://hlitz.github.io/papers/atr.pdf#page=4)。
+
+**先看图：** 41.03% 的 unused 时间等于能安全释放41.03%的寄存器吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.1：Scarab 微架构模拟器在类 Golden Cove 配置下统计寄存器生命周期中各状态的周期占比。整数组平均 53.52% in-use、41.03% unused、5.05% verified-unused；正文这三数合计99.60%，未交代差额，不自行补齐或归一化。浮点组正文按 vector register file 叙述，78.27%、18.91%、2.813%，接近100%。unused 代表尚占有但已不使用，仍可能因分支等恢复而需要；verified-unused 是已经确认可提前释放的时间段，不是寄存器数量或IPC收益。
+
+**数据 → 画法：** 构成比适合100%堆叠，写清分母是生命周期周期而非对象数；在图外注明汇总数字与总和的核查边界。 对读 [ATR 的生命周期、寄存器释放和重命名结构示意](../gallery/papers/micro-2025-atr.md#图号导航)。
+
+</details>
+
+<a id="atr-f6"></a>
+## 原图卡：ATR F6｜三个重叠条件的覆盖率
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两组负载的无分支、无异常和原子区域比例柱状对照](../experimental/assets/micro-2025-atr-F6.png)](../experimental/assets/micro-2025-atr-F6.png)
+
+**F6，物理 p5，MICRO 2025 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-atr.md#atr-f6) · [原文](https://hlitz.github.io/papers/atr.pdf#page=5)。
+
+**先看图：** 三种颜色的比例能否堆叠成100%？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.2 分母为已分配物理寄存器总数；无分支区域与无异常区域是不同条件，atomic 同时排除分支、间接跳转及异常指令，是更严格的交集而非第三个互斥分区。文字报告原子区域内分配比例整数 17.04%、浮点13.14%，不等于F4的周期占比，也不是这些寄存器全部当下未用。按重命名顺序识别区域，不由图中横轴得知实际乱序执行先后。
+
+**数据 → 画法：** 有重叠或包含关系的条件使用并列比例柱，不用堆叠；明确总数分母，并标明交集语义。 对读 [ATR 的生命周期、寄存器释放和重命名结构示意](../gallery/papers/micro-2025-atr.md#图号导航)。
+
+</details>
+
+<a id="atr-f10"></a>
+## 原图卡：ATR F10｜两种容量下三方案收益
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![64/224物理寄存器 × 整数/浮点工作负载的四面板相对IPC改善](../experimental/assets/micro-2025-atr-F10.png)](../experimental/assets/micro-2025-atr-F10.png)
+
+**F10，物理 p8，MICRO 2025 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-atr.md#atr-f10) · [原文](https://hlitz.github.io/papers/atr.pdf#page=8)。
+
+**先看图：** 上排柱更高，是否能断言64寄存器配 ATR 比224寄存器的绝对IPC更高？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1–5.2：Scarab 的类 Golden Cove 配置，每应用抽取代表性10M指令片段并先预热10M，结果按片段权重聚合。各面板以同一容量的 baseline 对照，64和224的分母不同；图只画 atomic、nonspec-ER、combined 三种改善值。正文64时 atomic 对整数/浮点平均5.70%/4.69%，224时1.48%/1.11%；摘要和贡献列表另报64整数5.13%，未说明差异，保留出处而不合并。上排轴约0–50%，下排−2–8%，视觉高度不可跨轴直接比较。
+
+**数据 → 画法：** 容量与应用类型用分面，方案用并列柱；标明各面板分母与纵轴范围，保留负改善值。 对读 [ATR 的生命周期、寄存器释放和重命名结构示意](../gallery/papers/micro-2025-atr.md#图号导航)。
+
+</details>
+
+<a id="atr-f11"></a>
+## 原图卡：ATR F11｜容量扫描中的相对收益
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![七种寄存器数量下 atomic 相对对应基线的IPC改善并列柱](../experimental/assets/micro-2025-atr-F11.png)](../experimental/assets/micro-2025-atr-F11.png)
+
+**F11，物理 p9，MICRO 2025 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-atr.md#atr-f11) · [原文](https://hlitz.github.io/papers/atr.pdf#page=9)。
+
+**先看图：** 随着寄存器容量增大，柱高降低能说明绝对 IPC 降低吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3：atomic 与同容量基线比较64、96、128、160、192、224、280个寄存器。64时整数/浮点平均5.70%/4.69%，280时0.93%/0.53%。平均改善递减是额外收益趋小，不等于绝对性能下降；单个负载也不一定单调，如 x264 的96比64更高。F1 以无限容量为基线，不能把 F11 相对改善与它直接相加。
+
+**数据 → 画法：** 横轴为工作负载且颜色为多个容量档时，用并列柱可读异质性；若主问题是随容量的趋势，额外汇总折线更清楚。 对读 [ATR 的生命周期、寄存器释放和重命名结构示意](../gallery/papers/micro-2025-atr.md#图号导航)。
+
+</details>
+
+<a id="atr-f12"></a>
+## 原图卡：ATR F12｜计数器宽度来自消费者分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![整数和浮点负载中原子区域消费者数的100%堆叠柱](../experimental/assets/micro-2025-atr-F12.png)](../experimental/assets/micro-2025-atr-F12.png)
+
+**F12，物理 p10，MICRO 2025 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-atr.md#atr-f12) · [原文](https://hlitz.github.io/papers/atr.pdf#page=10)。
+
+**先看图：** 3-bit 可以表示8个值，为什么只允许最多6个消费者？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.4：3-bit consumer counter 的一个值预留给 no-early-release；结合零消费者计数，普通可追踪消费者上限为6。图中类别为1、2、3、4、5、6、7+。多数区域只有1–2个消费者，namd 有明显多消费者区域；作者称无限计数与3-bit性能差很小，但该图不是计数器宽度的 IPC 消融，而且没有0消费者类别，不能据此推断零消费者区域不存在。
+
+**数据 → 画法：** 离散小计数分布使用100%堆叠，保留长尾7+及未展示的类别说明，另用敏感性实验验证硬件容量选择。 对读 [ATR 的生命周期、寄存器释放和重命名结构示意](../gallery/papers/micro-2025-atr.md#图号导航)。
+
+</details>
+
+<a id="atr-f13"></a>
+## 原图卡：ATR F13｜增加重定义逻辑延迟的敏感性
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两套方案与0/1/2周期延迟对整数及浮点IPC改善的分组柱](../experimental/assets/micro-2025-atr-F13.png)](../experimental/assets/micro-2025-atr-F13.png)
+
+**F13，物理 p10，MICRO 2025 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-atr.md#atr-f13) · [原文](https://hlitz.github.io/papers/atr.pdf#page=10)。
+
+**先看图：** 柱差很小，是否证明额外流水级不改变芯片实际时钟频率？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.5：固定64物理寄存器，模拟重定义逻辑0、1、2周期延迟，分别比较 atomic 与 combined 对基线的 IPC 改善；作者认为延迟影响可忽略，因为消费完成通常晚于重定义（F14）。§4.4 另用 Yosys 及FO4假设估计逻辑延迟；这幅图只比较模拟 IPC，不是频率/实际时间的端到端测量，也没有证明任意增加流水级都无代价。
+
+**数据 → 画法：** 将机制选项与流水延迟作为两层图例，单独保留时钟频率和墙钟性能口径；不可由 IPC 不变推出频率不变。 对读 [ATR 的生命周期、寄存器释放和重命名结构示意](../gallery/papers/micro-2025-atr.md#图号导航)。
+
+</details>
+
+<a id="atr-f14"></a>
+## 原图卡：ATR F14｜以共同起点比较三种事件的平均间隔
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![每个工作负载从I1 rename到I3 redefine、I2 consumed、I3 commit的三柱周期](../experimental/assets/micro-2025-atr-F14.png)](../experimental/assets/micro-2025-atr-F14.png)
+
+**F14，物理 p11，MICRO 2025 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-atr.md#atr-f14) · [原文](https://hlitz.github.io/papers/atr.pdf#page=11)。
+
+**先看图：** 三个柱能相加得到整个寄存器的生命周期吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.5：三柱共享 I1 rename 的起点且对应不同终点，不是三个不重叠阶段。作者观察平均消费往往显著晚于重定义；提前释放须二者同时满足，因此1–2周期的重定义延迟通常不直接推迟释放。但均值不能保证每个动态实例的先后关系；整数轴约200周期、浮点约1000周期，勿跨面板用柱高读比值。
+
+**数据 → 画法：** 共有起点的多个时间间隔用并列柱，不用堆叠；若研究尾部或使能条件，补充配对事件分布而非仅平均。 对读 [ATR 的生命周期、寄存器释放和重命名结构示意](../gallery/papers/micro-2025-atr.md#图号导航)。
+
+</details>
+
+<a id="atr-f15"></a>
+## 原图卡：ATR F15｜同性能约束下的硬件资源收益
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![寄存器数量、运行时功率和核心面积三幅改善比例图](../experimental/assets/micro-2025-atr-F15.png)](../experimental/assets/micro-2025-atr-F15.png)
+
+**F15，物理 p11，MICRO 2025 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-atr.md#atr-f15) · [原文](https://hlitz.github.io/papers/atr.pdf#page=11)。
+
+**先看图：** 30%是 IPC 增长、寄存器数量节省，还是核心面积节省？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.6：以280寄存器 baseline 的IPC为参照，约束性能损失在3%以内；atomic 要204个寄存器（减少27.1%），nonspec-ER 212（24.3%），combined 196（30%）。运行功率与核心面积是 McPAT 分析，atomic分别5.5%/2.7%、combined 5.5%/2.9%。三面板纵轴分别到40%、10%、5%，且分母分别为寄存器数、运行功率、核心面积；不可把资源减少相加或称为真机功耗测量。
+
+**数据 → 画法：** 在明确性能约束的前提下分面展示资源、功耗、面积，直接标百分比并注明各自分母和估算模型。 对读 [ATR 的生命周期、寄存器释放和重命名结构示意](../gallery/papers/micro-2025-atr.md#图号导航)。
+
+</details>

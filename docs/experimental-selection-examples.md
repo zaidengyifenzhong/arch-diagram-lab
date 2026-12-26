@@ -192,3 +192,12 @@
 | STeP F19｜用流量而非周期重画 Pareto 对照 | 同一方案用替代指标画配对图时保留图例、横轴与点标并更新纵轴及图注；流量节省与速度比应独立报告。 | [STeP F19](experimental-tradeoffs.md#step-f19) |
 | STeP F20｜大批量下流量与容量双对数权衡 | 对数轴对比用倍率标注并明确指标，避免把同一 Pareto 点的横纵方向倍率混读。 | [STeP F20](experimental-tradeoffs.md#step-f20) |
 | STeP F21｜动态调度作为归一化分母 | 多因素分类可用小面板分组柱，写清归一化对象、方向、聚合统计；超轴柱标注实值并明确截断。 | [STeP F21](experimental-tradeoffs.md#step-f21) |
+| ATR F1｜寄存器数量的性能饱和曲线 | 有序容量扫描用同轴多曲线，明确无限资源的归一化参照，与相同容量的方案加速图分开。 | [ATR F1](experimental-tradeoffs.md#atr-f1) |
+| ATR F4｜寄存器生命周期的时间构成 | 构成比适合100%堆叠，写清分母是生命周期周期而非对象数；在图外注明汇总数字与总和的核查边界。 | [ATR F4](experimental-tradeoffs.md#atr-f4) |
+| ATR F6｜三个重叠条件的覆盖率 | 有重叠或包含关系的条件使用并列比例柱，不用堆叠；明确总数分母，并标明交集语义。 | [ATR F6](experimental-tradeoffs.md#atr-f6) |
+| ATR F10｜两种容量下三方案收益 | 容量与应用类型用分面，方案用并列柱；标明各面板分母与纵轴范围，保留负改善值。 | [ATR F10](experimental-tradeoffs.md#atr-f10) |
+| ATR F11｜容量扫描中的相对收益 | 横轴为工作负载且颜色为多个容量档时，用并列柱可读异质性；若主问题是随容量的趋势，额外汇总折线更清楚。 | [ATR F11](experimental-tradeoffs.md#atr-f11) |
+| ATR F12｜计数器宽度来自消费者分布 | 离散小计数分布使用100%堆叠，保留长尾7+及未展示的类别说明，另用敏感性实验验证硬件容量选择。 | [ATR F12](experimental-tradeoffs.md#atr-f12) |
+| ATR F13｜增加重定义逻辑延迟的敏感性 | 将机制选项与流水延迟作为两层图例，单独保留时钟频率和墙钟性能口径；不可由 IPC 不变推出频率不变。 | [ATR F13](experimental-tradeoffs.md#atr-f13) |
+| ATR F14｜以共同起点比较三种事件的平均间隔 | 共有起点的多个时间间隔用并列柱，不用堆叠；若研究尾部或使能条件，补充配对事件分布而非仅平均。 | [ATR F14](experimental-tradeoffs.md#atr-f14) |
+| ATR F15｜同性能约束下的硬件资源收益 | 在明确性能约束的前提下分面展示资源、功耗、面积，直接标百分比并注明各自分母和估算模型。 | [ATR F15](experimental-tradeoffs.md#atr-f15) |
