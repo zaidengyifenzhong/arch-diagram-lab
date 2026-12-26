@@ -24,6 +24,16 @@ MISSING_REASONS = {
 }
 
 
+def same_source_mechanisms(data, pid, source):
+    """Same ID plus equal, nonempty source PDF hash; shared by navigation and report."""
+    return sorted(
+        (f for f in data['assets']
+         if f['paper_id'] == pid and
+         data['source_hashes'].get(f['id']) and
+         data['source_hashes'][f['id']] == source.get('sha256')),
+        key=lambda f: f['figure_number'])
+
+
 def load_access():
     papers = json.loads((ROOT / 'catalog/papers.json').read_text())['papers']
     by_id = {p['paper_id']: p for p in papers}
@@ -44,11 +54,21 @@ def load_access():
         assert pid in by_id and (ROOT / path.split('#')[0]).is_file()
     guided = set(guides)
     missing = set(by_id) - originals - guided
+    experimental = json.loads((ROOT / 'experimental/figures.json').read_text())
+    experimental_entries = [f for f in experimental['figures'] if f['source_id'] in by_id]
+    experimental_ids = {f['source_id'] for f in experimental_entries}
+    source_hashes = {f['id']: f.get('source_pdf_sha256') for f in licenses}
+    same_source_ids = {
+        pid for pid in originals & experimental_ids
+        if same_source_mechanisms({'assets': assets, 'source_hashes': source_hashes},
+                                  pid, experimental['sources'][pid])
+    }
     return dict(papers=papers, by_id=by_id, assets=assets, originals=originals,
                 fixed_entries=fixed_entries, supplemental=supplemental,
                 supplemental_ids=supplemental_ids, guides=guides, guided=guided,
                 missing=missing, license_counts=license_counts,
-                source_hashes={f['id']: f.get('source_pdf_sha256') for f in licenses})
+                source_hashes=source_hashes, experimental_entries=experimental_entries,
+                experimental_ids=experimental_ids, same_source_ids=same_source_ids)
 
 
 def render():
@@ -57,12 +77,14 @@ def render():
     originals, fixed_entries, supplemental = (data[k] for k in ('originals', 'fixed_entries', 'supplemental'))
     supplemental_ids, guides, guided, missing, license_counts = (
         data[k] for k in ('supplemental_ids', 'guides', 'guided', 'missing', 'license_counts'))
+    exp, paired = data['experimental_ids'], data['same_source_ids']
+    both = originals & exp
     years = Counter(int(re.search(r'20\d{2}', pid).group()) for pid in by_id)
     usenix = {pid for pid in by_id if pid.startswith(('osdi', 'atc'))}
     lines = ['# 固定100篇：原图与图号级导读入口盘点', '',
              '由 `python scripts/report_catalog_access.py` 按唯一 paper_id 生成；可用 `--check` 检查。', '',
              '本报告的非实验原图口径：gallery/figures.json 中至少有一个已发布条目（沿用项目条目口径，含明确标注的机制子区域）。导读口径：有图号及物理页／官方图锚点的专门原文指南，或下表明确登记的独立／跨论文练习。原图页自身的常规图注不重复算成专门导读。仅有论文首页链接、初读数量或题名不算导读。', '',
-             '这些都是入口覆盖，不是全篇深读、完整视觉审核、科学复现或授权完成率；导读引用的混合／实验图不计入本报告的非实验原图覆盖。已发布实验原图另见[独立实验来源与数量](../experimental/README.md)，不包含在下表中。样本外补充论文不进入固定100篇分母。', '',
+             '这些都是入口覆盖，不是全篇深读、完整视觉审核、科学复现或授权完成率；导读引用的混合／实验图不计入本报告的非实验原图覆盖。以下第一表维持原有非实验原图与图号导读入口口径；实验原图单列于[双轨覆盖](#dual-track-coverage)。样本外补充论文不进入固定100篇分母。', '',
              '| 口径 | 篇数 |', '|---|---:|',
              f'| 至少一个原图条目 A | {len(originals)} |',
              f'| 至少一个图号级专门导读 B | {len(guided)} |',
@@ -71,6 +93,22 @@ def render():
              f'| 只有导读 | {len(guided - originals)} |',
              f'| 至少一种入口 A∪B | {len(originals | guided)} |',
              f'| 两者均无 | {len(missing)} |', '',
+             '<a id="dual-track-coverage"></a>', '',
+             '## 固定样本：双轨原图及同源对读覆盖', '',
+             '按同一100个 paper_id 连接 gallery/figures.json 和 experimental/figures.json。这里的非实验条目含明确标注的机制子区域；实验图按独立清单计数。两者均有原图也只计一篇。', '',
+             '| 口径 | 篇数 |', '|---|---:|',
+             f'| 至少一个非实验原图条目 | {len(originals)} |',
+             f'| 至少一张实验原图 | {len(exp)} |',
+             f'| 只有非实验原图 | {len(originals - exp)} |',
+             f'| 只有实验原图 | {len(exp - originals)} |',
+             f'| 两轨均有原图 | {len(both)} |',
+             f'| 至少一轨有原图（去重） | {len(originals | exp)} |',
+             f'| 两轨均无原图 | {len(set(by_id) - originals - exp)} |',
+             f'| 两轨均有原图且存在同源机制链接 | {len(paired)} |', '',
+             f'固定样本实验原图共 {len(data["experimental_entries"])} 张；以上是论文ID覆盖，不是图数、科学实验完成度或可再分发授权范围。原有 A∪B={len(originals | guided)}；如果再加入实验原图入口，则 A∪B∪实验={len(originals | guided | exp)}。', '',
+             '同源对读仅要求同一 ID 下至少有一张非实验图，与实验源 PDF 的非空 SHA-256 一致；这一判断和[研究对象双轨入口](../catalog/by-object.md#experimental-by-object)的自动链接使用相同规则，不等于已经逐条证明机制与性能的因果关系。即使两条记录的 arXiv 版本号相同，文件哈希不一致或缺失时也不建立同源链接。', '',
+             '有同源入口的固定样本：' + ' · '.join(f'[{pid}](../gallery/papers/{pid}.md)' for pid in sorted(paired)) + '。' if paired else '暂无同源入口。', '',
+             '两轨均有原图但未建立同源链接：' + ' · '.join(f'[{pid}](../gallery/papers/{pid}.md)' for pid in sorted(both - paired)) + '。' if both - paired else '当前两轨均有图的固定样本均有同源入口。', '',
              '## 样本构成与解读边界', '',
              '目录名义范围为 2022–2026；按固定样本唯一 paper_id 的年份核算（不是下载或预印本上传年份）：', '',
              '| 样本年份 | 篇数 |', '|---|---:|',
@@ -89,7 +127,7 @@ def render():
              *[f'| {name} | {count} |' for name, count in sorted(license_counts.items())], '',
              '单图许可与署名仍以[逐图清单](../gallery/licenses.json)为准，许可汇总不改变任何条目的适用条件。样本外论文不计入固定100篇入口覆盖。', '',
              '样本外图页：' + ' · '.join(f'[{pid}](../gallery/papers/{pid}.md)' for pid in sorted(supplemental_ids)) + '。', '',
-             '## 最近一次入口扩充', '',
+             '## 历史入口扩充示例', '',
              '本批将 Modern GPU 作者预印本 arXiv:2503.20481v1 的 F2/F3（物理p5）升级为核验原图入口；F1仍只链接原文。Nugget的F2–F11仅计实验轨，F1仍为图号级链接；固定样本不变。', '',
              '该次入口扩充前：A=39、B=61、交集4、并集96、两者均无4。当前入口与图库数量见上述自动汇总；入口覆盖不表示全篇完成。', '',
              '## 仍无两类入口：精确缺口', '',

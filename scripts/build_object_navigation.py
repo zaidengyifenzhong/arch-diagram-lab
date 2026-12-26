@@ -4,7 +4,7 @@ import json
 import re
 from collections import defaultdict
 from pathlib import Path
-from scripts.report_catalog_access import ROOT, load_access, MISSING_REASONS
+from scripts.report_catalog_access import ROOT, load_access, MISSING_REASONS, same_source_mechanisms
 from scripts.build_design_navigation import combined_text, routes
 from scripts.build_experimental_navigation import combined_text as experimental_text, routes as experimental_routes
 
@@ -145,7 +145,7 @@ def render():
              'GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build_object_navigation` 生成；分类与具体对象取自 catalog/papers.json，入口复用覆盖报告的数据。', '',
              f"固定样本 {len(data['by_id'])} 个唯一 ID、{len(groups)} 个原始研究对象组：{len(a)} 篇有原图（{len(data['fixed_entries'])} 条），{len(b)} 篇有专门图号导读，重叠 {len(a & b)} 篇，至少一种入口 {len(a | b)} 篇。", '',
              '原图链接在 GitHub 图页直接展示已发布资产；专门导读链接提供原文图号／页码及解读，不等于已收图或全篇完成。样本外补充不进入本页计数。', '',
-             '实验原图按精确论文 ID 和版本接入各组下方，图号直达含图片的读法与署名。样本外实验图单列；不计入上方固定样本原图／导读数字，也不收录仅有原文链接的案例。', '',
+             '实验原图按精确论文 ID 和版本接入各组下方，图号直达含图片的读法与署名。样本外实验图单列；不计入上方固定样本原图／导读数字，也不收录仅有原文链接的案例。[两轨去重覆盖及同源对读统计](../docs/catalog-access-coverage.md#dual-track-coverage)。', '',
              ]
     designs = design_links(data)
     design_routes = routes()
@@ -220,12 +220,7 @@ def render():
                 links = ' · '.join(row['links'])
                 # Derive figure-level links from the same published source version.
                 # New mechanism assets become discoverable without another number list.
-                mechanisms = sorted(
-                    (f for f in data['assets']
-                     if f['paper_id'] == pid and
-                     data['source_hashes'].get(f['id']) and
-                     data['source_hashes'][f['id']] == source.get('sha256')),
-                    key=lambda f: f['figure_number'])
+                mechanisms = same_source_mechanisms(data, pid, source)
                 mechanism_links = ' · '.join(
                     f"[F{f['figure_number']}](../gallery/papers/{pid}.md#f{str(f['figure_number']).lower()})"
                     for f in mechanisms)

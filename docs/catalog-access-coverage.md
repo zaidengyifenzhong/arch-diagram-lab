@@ -4,7 +4,7 @@
 
 本报告的非实验原图口径：gallery/figures.json 中至少有一个已发布条目（沿用项目条目口径，含明确标注的机制子区域）。导读口径：有图号及物理页／官方图锚点的专门原文指南，或下表明确登记的独立／跨论文练习。原图页自身的常规图注不重复算成专门导读。仅有论文首页链接、初读数量或题名不算导读。
 
-这些都是入口覆盖，不是全篇深读、完整视觉审核、科学复现或授权完成率；导读引用的混合／实验图不计入本报告的非实验原图覆盖。已发布实验原图另见[独立实验来源与数量](../experimental/README.md)，不包含在下表中。样本外补充论文不进入固定100篇分母。
+这些都是入口覆盖，不是全篇深读、完整视觉审核、科学复现或授权完成率；导读引用的混合／实验图不计入本报告的非实验原图覆盖。以下第一表维持原有非实验原图与图号导读入口口径；实验原图单列于[双轨覆盖](#dual-track-coverage)。样本外补充论文不进入固定100篇分母。
 
 | 口径 | 篇数 |
 |---|---:|
@@ -15,6 +15,31 @@
 | 只有导读 | 55 |
 | 至少一种入口 A∪B | 98 |
 | 两者均无 | 2 |
+
+<a id="dual-track-coverage"></a>
+
+## 固定样本：双轨原图及同源对读覆盖
+
+按同一100个 paper_id 连接 gallery/figures.json 和 experimental/figures.json。这里的非实验条目含明确标注的机制子区域；实验图按独立清单计数。两者均有原图也只计一篇。
+
+| 口径 | 篇数 |
+|---|---:|
+| 至少一个非实验原图条目 | 43 |
+| 至少一张实验原图 | 21 |
+| 只有非实验原图 | 24 |
+| 只有实验原图 | 2 |
+| 两轨均有原图 | 19 |
+| 至少一轨有原图（去重） | 45 |
+| 两轨均无原图 | 55 |
+| 两轨均有原图且存在同源机制链接 | 18 |
+
+固定样本实验原图共 149 张；以上是论文ID覆盖，不是图数、科学实验完成度或可再分发授权范围。原有 A∪B=98；如果再加入实验原图入口，则 A∪B∪实验=98。
+
+同源对读仅要求同一 ID 下至少有一张非实验图，与实验源 PDF 的非空 SHA-256 一致；这一判断和[研究对象双轨入口](../catalog/by-object.md#experimental-by-object)的自动链接使用相同规则，不等于已经逐条证明机制与性能的因果关系。即使两条记录的 arXiv 版本号相同，文件哈希不一致或缺失时也不建立同源链接。
+
+有同源入口的固定样本：[asplos-2025-chassis](../gallery/papers/asplos-2025-chassis.md) · [asplos-2025-tally](../gallery/papers/asplos-2025-tally.md) · [asplos-2026-rteaal](../gallery/papers/asplos-2026-rteaal.md) · [dac-2025-mage](../gallery/papers/dac-2025-mage.md) · [dac-2026-trace](../gallery/papers/dac-2026-trace.md) · [dac-2026-zkflex](../gallery/papers/dac-2026-zkflex.md) · [hpca-2026-bpsf](../gallery/papers/hpca-2026-bpsf.md) · [hpca-2026-sage](../gallery/papers/hpca-2026-sage.md) · [ipdps2026-uctrace](../gallery/papers/ipdps2026-uctrace.md) · [ipdps2026-vla-quantum](../gallery/papers/ipdps2026-vla-quantum.md) · [isca-2026-chime](../gallery/papers/isca-2026-chime.md) · [isca-2026-dcc](../gallery/papers/isca-2026-dcc.md) · [isca-2026-dicephy](../gallery/papers/isca-2026-dicephy.md) · [isca-2026-grains](../gallery/papers/isca-2026-grains.md) · [micro-2025-modern-gpu](../gallery/papers/micro-2025-modern-gpu.md) · [osdi2026-balboa](../gallery/papers/osdi2026-balboa.md) · [osdi2026-bodega](../gallery/papers/osdi2026-bodega.md) · [osdi2026-vtc](../gallery/papers/osdi2026-vtc.md)。
+
+两轨均有原图但未建立同源链接：[micro-2025-omnisim](../gallery/papers/micro-2025-omnisim.md)。
 
 ## 样本构成与解读边界
 
@@ -55,7 +80,7 @@ OSDI＋ATC 的固定样本共 18 篇，其中 18 篇有专门导读、3 篇有�
 
 样本外图页：[arxiv-2020-gem5-20](../gallery/papers/arxiv-2020-gem5-20.md) · [arxiv-2022-optical-sensing](../gallery/papers/arxiv-2022-optical-sensing.md) · [arxiv-2022-photofourier](../gallery/papers/arxiv-2022-photofourier.md) · [arxiv-2023-coaxial](../gallery/papers/arxiv-2023-coaxial.md) · [arxiv-2023-dcra](../gallery/papers/arxiv-2023-dcra.md) · [arxiv-2023-hi-carbon](../gallery/papers/arxiv-2023-hi-carbon.md) · [arxiv-2023-obnocs](../gallery/papers/arxiv-2023-obnocs.md) · [arxiv-2023-ramulator2](../gallery/papers/arxiv-2023-ramulator2.md) · [arxiv-2023-ras-cache](../gallery/papers/arxiv-2023-ras-cache.md) · [arxiv-2024-blockllm](../gallery/papers/arxiv-2024-blockllm.md) · [arxiv-2024-caraserve](../gallery/papers/arxiv-2024-caraserve.md) · [arxiv-2024-chiplet-gym](../gallery/papers/arxiv-2024-chiplet-gym.md) · [arxiv-2024-keyformer](../gallery/papers/arxiv-2024-keyformer.md) · [arxiv-2025-kis-s](../gallery/papers/arxiv-2025-kis-s.md) · [arxiv-2025-laser-onn-training](../gallery/papers/arxiv-2025-laser-onn-training.md) · [arxiv-2025-sdr-rdma](../gallery/papers/arxiv-2025-sdr-rdma.md) · [arxiv-2025-straw](../gallery/papers/arxiv-2025-straw.md) · [arxiv-2026-beyond-binary](../gallery/papers/arxiv-2026-beyond-binary.md) · [arxiv-2026-evolving-workloads](../gallery/papers/arxiv-2026-evolving-workloads.md) · [arxiv-2026-hbf-eventlab](../gallery/papers/arxiv-2026-hbf-eventlab.md) · [arxiv-2026-itersim](../gallery/papers/arxiv-2026-itersim.md) · [arxiv-2026-openrdma](../gallery/papers/arxiv-2026-openrdma.md) · [arxiv-2026-pcm](../gallery/papers/arxiv-2026-pcm.md) · [arxiv-2026-uniference](../gallery/papers/arxiv-2026-uniference.md) · [asplos-2026-crest](../gallery/papers/asplos-2026-crest.md) · [asplos-2026-isamore](../gallery/papers/asplos-2026-isamore.md) · [asplos-2026-pipm](../gallery/papers/asplos-2026-pipm.md) · [asplos-2026-vcxlgen](../gallery/papers/asplos-2026-vcxlgen.md) · [atc-2025-deepserve](../gallery/papers/atc-2025-deepserve.md) · [dac-2026-hypas](../gallery/papers/dac-2026-hypas.md) · [eurosys-2026-fix](../gallery/papers/eurosys-2026-fix.md) · [eurosys-2026-ldc](../gallery/papers/eurosys-2026-ldc.md) · [grades-nda-2025-gnn-stream](../gallery/papers/grades-nda-2025-gnn-stream.md) · [ics-2025-fused3s](../gallery/papers/ics-2025-fused3s.md) · [iiswc-2026-cxlclustersim](../gallery/papers/iiswc-2026-cxlclustersim.md) · [isca-2025-assassyn](../gallery/papers/isca-2025-assassyn.md) · [ispass-2024-muchisim](../gallery/papers/ispass-2024-muchisim.md) · [ispass-2026-gem5-reproducible](../gallery/papers/ispass-2026-gem5-reproducible.md) · [mascots-2025-opencxd](../gallery/papers/mascots-2025-opencxd.md) · [socc-2025-hmfs](../gallery/papers/socc-2025-hmfs.md) · [sosp-2026-xtra](../gallery/papers/sosp-2026-xtra.md) · [taco-2026-looppoint](../gallery/papers/taco-2026-looppoint.md) · [tcad-2025-thermal](../gallery/papers/tcad-2025-thermal.md) · [todaes-2026-redon](../gallery/papers/todaes-2026-redon.md)。
 
-## 最近一次入口扩充
+## 历史入口扩充示例
 
 本批将 Modern GPU 作者预印本 arXiv:2503.20481v1 的 F2/F3（物理p5）升级为核验原图入口；F1仍只链接原文。Nugget的F2–F11仅计实验轨，F1仍为图号级链接；固定样本不变。
 
