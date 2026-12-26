@@ -184,3 +184,7 @@
 | Naviq · 链路带宽时间序列与失败握手热图 | 时间与空间诊断分面，写清窗口和计数口径，保存链路ID供与结构图、事件图对照。 | [Naviq F8](experimental-network-interconnect.md#naviq-f8) |
 | Naviq · AXI4 Stream ready/valid 的局部事件顺序 | 事件泳道保留共同时间轴、状态图例与链路标识；时序缩略图配合完整连接图及独立验证，不能把关联直接当因果。 | [Naviq F9](experimental-network-interconnect.md#naviq-f9) |
 | Naviq · HBM 控制器队列和未完成写操作诊断 | 分别画队列和在途请求的绝对计数，共用时间单位并标观测范围；并行度上限、实际占用和吞吐另明示。 | [Naviq F10](experimental-network-interconnect.md#naviq-f10) |
+| FoldSim · FPGA容量、宿主频率、每目标周期代价与模拟速率 | 容量、频率、周期代价和吞吐优先分面，明确估算/实测/引用以及未能fit的项，不把未运行设计填0或伪造速度。 | [FoldSim F9](experimental-simulator-validation.md#foldsim-f9) |
+| FoldSim · 已布线内核的多类 FPGA 资源分解 | 多类型资源用共享容量分母、分别分面和柱顶合计，局部组件边界单独画；缺少时钟/布线证据不宣称所有设计可部署。 | [FoldSim F10](experimental-simulator-validation.md#foldsim-f10) |
+| FoldSim · 已布线的8-SM FPGA宿主放置结果 | 布局图注明工具输出、宿主器件和颜色含义，别当目标芯片图；把资源及时间结果另图和版本说明。 | [FoldSim F11](experimental-simulator-validation.md#foldsim-f11) |
+| FoldSim · 层级折叠前后的 LUT 对数资源比较 | 用对数绝对资源并标明配对和各倍数分母；将类级统计与整体已布线资源区分，并注明未折叠是估算。 | [FoldSim F12](experimental-simulator-validation.md#foldsim-f12) |

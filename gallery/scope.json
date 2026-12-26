@@ -457,7 +457,12 @@
     "arxiv-2026-gem5-cimd-F2-9b56987007bb3001",
     "arxiv-2026-naviq-F2-7941799e4bac3680",
     "arxiv-2026-naviq-F3-66f04f0b072db5a8",
-    "arxiv-2026-naviq-F4-4e5dbe05ed2679a5"
+    "arxiv-2026-naviq-F4-4e5dbe05ed2679a5",
+    "arxiv-2026-foldsim-F3-1b47d8d2544b5421",
+    "arxiv-2026-foldsim-F4-ef264e7cf539d840",
+    "arxiv-2026-foldsim-F5-1895ae72a7ae73db",
+    "arxiv-2026-foldsim-F6-198e732f868fe281",
+    "arxiv-2026-foldsim-F7-278c920fc6f3217e"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -496,9 +501,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 109,
-    "entries": 457,
-    "original_figure_entries": 454,
+    "papers": 110,
+    "entries": 462,
+    "original_figure_entries": 459,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1103,6 +1108,17 @@
         2,
         3,
         4
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-foldsim",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        3,
+        4,
+        5,
+        6,
+        7
       ]
     }
   ]

@@ -475,3 +475,88 @@ F2 上方由输入程序经 CIM standard library、扩展 x86 opcode 到 CPU pip
 **选图建议：** 用定位色块和放大框把全局资源与局部实验结构对齐，省略路径须在正文注明，不把区域面积当资源利用率。
 
 </details>
+
+<a id="foldsim-target-host"></a>
+## 136. FoldSim：逻辑实例、物理 FPGA 副本与目标周期
+
+先读 F3 三种空间/时间映射，再从 F4 找目标周期和宿主周期、F5 找目标层次与宿主物理副本、F6/F7 找状态搬运与目标内存的时间边界。不要把 FPGA 上执行模拟的逻辑副本数当作目标计算单元数。
+
+### F3：三种RTL映射空间与时间取舍示意图
+
+[![FireSim空间复制、FireAxe分区、FoldSim层次折叠的概念框和面积/时序下界](../gallery/assets/arxiv-2026-foldsim-F3-1b47d8d2544b5421.png)](../gallery/papers/arxiv-2026-foldsim.md#f3)
+
+*样本外原图 · FoldSim · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-foldsim.md#f3) · [原文](https://arxiv.org/pdf/2611.26472v1#page=3)*
+
+**先看图：** 同一个目标设计是否可以从三幅图直接算出哪种模拟器实际最快？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2–3.3：空间复制每实例有逻辑和状态，理想直接映射 H≈1 不代表 FireSim 所有配置；分区将逻辑跨 FPGA 分布，式(3)是聚合面积下界，式(4)是关键路径顺序通信的延迟下界，不含可重叠传输。折叠保留 N_c 份逻辑状态、以 k_c 个副本共享组合逻辑；式(6)的 max ceil(N_c/k_c) 是每目标周期宿主周期下界，不含协调、内存停顿。三幅为说明性公式和方案对照而非实测资源/速度图。
+
+**选图建议：** 把目标实例、物理副本、状态、跨设备传递分色，公式注明理想下界和未计入项；数据比较另用同负载的实证图。
+
+</details>
+
+### F4：静态调度示意与宿主时隙表
+
+[![动态token与静态编译排序、frame counter和schedule table、不同frame重叠的宿主周期](../gallery/assets/arxiv-2026-foldsim-F4-ef264e7cf539d840.png)](../gallery/papers/arxiv-2026-foldsim.md#f4)
+
+*样本外原图 · FoldSim · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-foldsim.md#f4) · [原文](https://arxiv.org/pdf/2611.26472v1#page=4)*
+
+**先看图：** 图中的一个 frame 和一个 host cycle 是不是一个目标 GPU 时钟周期？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1：例为一 core 与四逻辑 slices 分享一个 slice copy，需同一目标周期内的 request 与 ready。F4(a) 动态调度示意约2N host cycles，静态排序 N+1；不是对所有 workload 的测量加速。F4(b) frame counter 每 host slot 从表确定 idle 或实例和 pass，读写对应独立状态。F4(c) 示例 II=4 host cycles，frame 需要6个host cycles但可重叠，II不是单frame延迟；每实例按目标 RTL 顺序更新，编译器检查依赖。
+
+**选图建议：** 区分 target frame、宿主刻度、复制单元及空闲槽，标注可重叠的启动间隔与完成延迟；实测时钟和吞吐另画。
+
+</details>
+
+### F5：层次化逻辑折叠与状态边界图
+
+[![GPU SM class shell、独立state×4、SM logic×1、PB K=0/K=1及FoldSim shell](../gallery/assets/arxiv-2026-foldsim-F5-1895ae72a7ae73db.png)](../gallery/papers/arxiv-2026-foldsim.md#f5)
+
+*样本外原图 · FoldSim · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-foldsim.md#f5) · [原文](https://arxiv.org/pdf/2611.26472v1#page=5)*
+
+**先看图：** 四个目标 SM 是否真的只剩下一个 SM？图中 K=0 和 K=1 是目标核编号吗？
+
+<details><summary>核对答案与画法</summary>
+
+§4.2.2–4.2.5：四个目标 SM 实例共享一份宿主 SM logic，独立 state ×4 与 link registers 保持目标实例语义。PB 类 K=0 与 K=1 是两个物理逻辑副本，每份服务两个实例；其中共享内存银行和访问逻辑继续折叠/融合。底部 FoldSim shell 将 frame control、VM manager、memory endpoint与目标状态分页关联，是模拟基础设施而不是目标 GPU 新增硬件。不能据共享数量推出目标并行资源缩减、真实硬件吞吐或所有类同一副本数。
+
+**选图建议：** 目标层级与宿主映射分别标数量，类共享、状态私有与基础设施用不同框，局部放大不等同数据复制。
+
+</details>
+
+### F6：分页状态虚拟化、预取及气泡时序图
+
+[![VM manager、paged registers和HBM memory rows、宿主周期内分页预取及延迟气泡](../gallery/assets/arxiv-2026-foldsim-F6-198e732f868fe281.png)](../gallery/papers/arxiv-2026-foldsim.md#f6)
+
+*样本外原图 · FoldSim · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-foldsim.md#f6) · [原文](https://arxiv.org/pdf/2611.26472v1#page=6)*
+
+**先看图：** 在宿主 HBM 等待后，目标 DRAM 访问延迟是否增加相同的周期数？
+
+<details><summary>核对答案与画法</summary>
+
+§4.3：状态页随类实例切换读写，VM manager将区域内适配器和交换器聚合到 HBM；图6(b) 示意寄存器分页与槽重叠，(c) 示意目标 memory row 从宿主 HBM 取状态，发现迟到插入 host bubble、停住本位置直至准备完成。气泡不等于目标内存增加的逻辑延迟，图中16、8等例子是示意槽/预取约束而非全部应用实测。目标存储器时序另在 F7。
+
+**选图建议：** 用不同泳道标状态、请求、宿主时隙与 target frame，明确何时产生 bubble、对哪个时间域生效。
+
+</details>
+
+### F7：目标内存时序配置与宿主数据存储分离图
+
+[![HBM2/HBM3/GDDR6目标参数表、可写configuration registers及目标请求队列/日历与宿主HBM](../gallery/assets/arxiv-2026-foldsim-F7-278c920fc6f3217e.png)](../gallery/papers/arxiv-2026-foldsim.md#f7)
+
+*样本外原图 · FoldSim · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-foldsim.md#f7) · [原文](https://arxiv.org/pdf/2611.26472v1#page=7)*
+
+**先看图：** 列出的 32/32/16 通道和时序参数是 FPGA 板上实际 HBM 控制器吗？
+
+<details><summary>核对答案与画法</summary>
+
+§4.4：F7(a) 列的是每个模拟目标机器的标准、bank/channel及 timing 示例，不是宿主 Alveo V80 的实际内存配置。F7(b) configuration registers控制目标 timing engine，队列和 calendar 预留目标命令/数据可见周期；实际数据存在 host HBM，二者分离。若宿主数据尚未到达则停宿主执行，而不是把宿主等待计入目标周期。表中机器示例并非实测性能统计；模型限制（如请求顺序、refresh）须查§4.4与§5.5。
+
+**选图建议：** 目标参数表加模型结构、目标计时事件与宿主数据路径分别标注；不要用板卡 HBM 时序代替可配置目标 DRAM。
+
+</details>

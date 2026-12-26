@@ -250,3 +250,79 @@
 **数据 → 画法：** 参考与预测在同一负载、同单位、同统计量配对，读写独立图例；另列最大/尾部误差、真实硬件验证和运行速度。 同源对读 [F2 模型总览](../gallery/papers/arxiv-2026-naviq.md#f2)、[F3 RTL接入](../gallery/papers/arxiv-2026-naviq.md#f3)、[F4 逻辑配置](../gallery/papers/arxiv-2026-naviq.md#f4)。
 
 </details>
+
+<a id="foldsim-f9"></a>
+## 原图卡：FoldSim · FPGA容量、宿主频率、每目标周期代价与模拟速率
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Mid/Full GPU、4/8 SM及64/1024节点的LUT%、clock MHz、 host cycles/target cycle和rate kHz](../experimental/assets/arxiv-2026-foldsim-F9.png)](../experimental/assets/arxiv-2026-foldsim-F9.png)
+
+**F9，物理 p9，arXiv:2611.26472v1，样本外单 FPGA 层次折叠的 cycle-exact RTL 模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-foldsim.md#foldsim-f9) · [原文](https://arxiv.org/pdf/2611.26472v1#page=9)。
+
+**先看图：** 同一对数轴上的四种颜色柱能否直接比较高低来判断综合性能？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1–5.2：分别是一个 V80的LUT百分比、宿主FPGA时钟MHz、每目标周期所需宿主周期 H、目标模拟速率 kHz；H与时钟共同决定耗时 H/f，四种量纲不宜横比柱高。虚线100%为一FPGA LUT容量；未折叠大型设计超额是资源估算，并没有实际在一张V80跑完。4/8-SM 和 datacenter FoldSim在FPGA实施，small/mid GPU及token baseline结合Verilator测H及routed FPGA clock估算；FireSim datacenter为引用[17]已出版结果，不同FPGA数，不是本实验重新实测。
+
+**数据 → 画法：** 容量、频率、周期代价和吞吐优先分面，明确估算/实测/引用以及未能fit的项，不把未运行设计填0或伪造速度。 同源对读 [F3 映射方案](../gallery/papers/arxiv-2026-foldsim.md#f3)、[F4 目标与宿主周期](../gallery/papers/arxiv-2026-foldsim.md#f4)、[F5 层级折叠](../gallery/papers/arxiv-2026-foldsim.md#f5)、[F6 状态搬运](../gallery/papers/arxiv-2026-foldsim.md#f6)、[F7 目标内存计时](../gallery/papers/arxiv-2026-foldsim.md#f7)。
+
+</details>
+
+<a id="foldsim-f10"></a>
+## 原图卡：FoldSim · 已布线内核的多类 FPGA 资源分解
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四个routed design的LUT、flip-flop、BRAM、UltraRAM及DSP堆叠占单V80各资源百分比](../experimental/assets/arxiv-2026-foldsim-F10.png)](../experimental/assets/arxiv-2026-foldsim-F10.png)
+
+**F10，物理 p9，arXiv:2611.26472v1，样本外单 FPGA 层次折叠的 cycle-exact RTL 模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-foldsim.md#foldsim-f10) · [原文](https://arxiv.org/pdf/2611.26472v1#page=9)。
+
+**先看图：** 柱顶不是100%，可以把堆叠理解为每个设计内部组成比例吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2、表4：每类资源的分母分别是一张V80该资源的可用总量，柱顶表示已使用量而非100%内部组成。颜色区分共享逻辑、独立状态、link memories、调度控制、虚拟化及目标内存模型；class shell轮廓是子集。不同资源百分比不能相加成FPGA整体使用率；柱顶数字是资源绝对数量（如LUT/flip-flop的k单位、RAM/DSP个数），纵轴才是占该资源的比例，不证明设计可仅凭单资源容量完成布线。
+
+**数据 → 画法：** 多类型资源用共享容量分母、分别分面和柱顶合计，局部组件边界单独画；缺少时钟/布线证据不宣称所有设计可部署。 同源对读 [F3 映射方案](../gallery/papers/arxiv-2026-foldsim.md#f3)、[F4 目标与宿主周期](../gallery/papers/arxiv-2026-foldsim.md#f4)、[F5 层级折叠](../gallery/papers/arxiv-2026-foldsim.md#f5)、[F6 状态搬运](../gallery/papers/arxiv-2026-foldsim.md#f6)、[F7 目标内存计时](../gallery/papers/arxiv-2026-foldsim.md#f7)。
+
+</details>
+
+<a id="foldsim-f11"></a>
+## 原图卡：FoldSim · 已布线的8-SM FPGA宿主放置结果
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Alveo V80供8-SM模拟的物理布局输出、三SLR和按折叠部件着色](../experimental/assets/arxiv-2026-foldsim-F11.png)](../experimental/assets/arxiv-2026-foldsim-F11.png)
+
+**F11，物理 p10，arXiv:2611.26472v1，样本外单 FPGA 层次折叠的 cycle-exact RTL 模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-foldsim.md#foldsim-f11) · [原文](https://arxiv.org/pdf/2611.26472v1#page=10)。
+
+**先看图：** 这张布局图是目标GPU的真实芯片显微照片吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2：这是8-SM目标折叠后在宿主V80上的已布线路由设计显示，着色指不同折叠部件；缓存/内存接口接近HBM，跨SLR复制体通过link state storage相接。作者说明跨三个SLR的布线可在计划II=256不增加的条件下实现；这不是目标GPU实际芯片照片、真实目标SM物理放置或目标周期加速证明。与F10资源分配、表4 routed resource和时钟一起读。
+
+**数据 → 画法：** 布局图注明工具输出、宿主器件和颜色含义，别当目标芯片图；把资源及时间结果另图和版本说明。 同源对读 [F3 映射方案](../gallery/papers/arxiv-2026-foldsim.md#f3)、[F4 目标与宿主周期](../gallery/papers/arxiv-2026-foldsim.md#f4)、[F5 层级折叠](../gallery/papers/arxiv-2026-foldsim.md#f5)、[F6 状态搬运](../gallery/papers/arxiv-2026-foldsim.md#f6)、[F7 目标内存计时](../gallery/papers/arxiv-2026-foldsim.md#f7)。
+
+</details>
+
+<a id="foldsim-f12"></a>
+## 原图卡：FoldSim · 层级折叠前后的 LUT 对数资源比较
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![4/8 SM GPU类和64/1024节点datacenter类的unfolded与folded LUT分组柱、各类缩减倍数](../experimental/assets/arxiv-2026-foldsim-F12.png)](../experimental/assets/arxiv-2026-foldsim-F12.png)
+
+**F12，物理 p10，arXiv:2611.26472v1，样本外单 FPGA 层次折叠的 cycle-exact RTL 模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-foldsim.md#foldsim-f12) · [原文](https://arxiv.org/pdf/2611.26472v1#page=10)。
+
+**先看图：** 所有类的9.5×、18×倍数能否相加成整个折叠系统的节省比例？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2：4 SMs→8 SMs 的未折叠逻辑估计7.26M→15.1M LUT，折叠类级 footprint 764k→853k，all classes约9.5×→18×；64→1024节点约15×→193×。该图类级统计不同于包含模拟 shell/内存等的整内核 F9/表4（8SM约16×）；每类节省为本组未折叠/折叠面积比，不能相加或无权求平均。纵轴LUT log，读取实际数量或明确倍率，不由柱高线性差推倍数。
+
+**数据 → 画法：** 用对数绝对资源并标明配对和各倍数分母；将类级统计与整体已布线资源区分，并注明未折叠是估算。 同源对读 [F3 映射方案](../gallery/papers/arxiv-2026-foldsim.md#f3)、[F4 目标与宿主周期](../gallery/papers/arxiv-2026-foldsim.md#f4)、[F5 层级折叠](../gallery/papers/arxiv-2026-foldsim.md#f5)、[F6 状态搬运](../gallery/papers/arxiv-2026-foldsim.md#f6)、[F7 目标内存计时](../gallery/papers/arxiv-2026-foldsim.md#f7)。
+
+</details>

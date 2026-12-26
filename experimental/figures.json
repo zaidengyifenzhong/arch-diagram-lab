@@ -12091,6 +12091,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.6 比较的是所选 Controller 0 四个端口的 queue occupancy（上图）与所选 NMU links 的 outstanding write count（下图），不是模型配置容量或整个HBM并行能力。上图低占用，下图每生成器至多一个未完成写；作者另外查到配置的地址行局部性差与单 outstanding 限制，两条件共同减少内存级并行性。每条波形是目标模拟ns，不是宿主计时，也不能从图直接计算每端口吞吐。"
+    },
+    {
+      "id": "arxiv-2026-foldsim-f9",
+      "source_id": "arxiv-2026-foldsim",
+      "figure": "F9",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-foldsim-F9.png",
+      "sha256": "1dfbb5af28ffc381936ca575c3272f61b26eefe02f14a8a5bfd90d8a1c513192",
+      "width": 3042,
+      "height": 690,
+      "crop_box_pdf_points": [
+        53,
+        82,
+        560,
+        197
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1–5.2：分别是一个 V80的LUT百分比、宿主FPGA时钟MHz、每目标周期所需宿主周期 H、目标模拟速率 kHz；H与时钟共同决定耗时 H/f，四种量纲不宜横比柱高。虚线100%为一FPGA LUT容量；未折叠大型设计超额是资源估算，并没有实际在一张V80跑完。4/8-SM 和 datacenter FoldSim在FPGA实施，small/mid GPU及token baseline结合Verilator测H及routed FPGA clock估算；FireSim datacenter为引用[17]已出版结果，不同FPGA数，不是本实验重新实测。"
+    },
+    {
+      "id": "arxiv-2026-foldsim-f10",
+      "source_id": "arxiv-2026-foldsim",
+      "figure": "F10",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-foldsim-F10.png",
+      "sha256": "9d10c487ad048bb90cb186b6f2369aca1040bb9ef423fb74fbe041c5fac171a4",
+      "width": 1452,
+      "height": 744,
+      "crop_box_pdf_points": [
+        317,
+        384,
+        559,
+        508
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2、表4：每类资源的分母分别是一张V80该资源的可用总量，柱顶表示已使用量而非100%内部组成。颜色区分共享逻辑、独立状态、link memories、调度控制、虚拟化及目标内存模型；class shell轮廓是子集。不同资源百分比不能相加成FPGA整体使用率；柱顶数字是资源绝对数量（如LUT/flip-flop的k单位、RAM/DSP个数），纵轴才是占该资源的比例，不证明设计可仅凭单资源容量完成布线。"
+    },
+    {
+      "id": "arxiv-2026-foldsim-f11",
+      "source_id": "arxiv-2026-foldsim",
+      "figure": "F11",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-foldsim-F11.png",
+      "sha256": "ffca1e79463d7da76cda6b6e4252b58affac75ed2e64e99ac9a716e53bcbac51",
+      "width": 1464,
+      "height": 828,
+      "crop_box_pdf_points": [
+        52,
+        127,
+        296,
+        265
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2：这是8-SM目标折叠后在宿主V80上的已布线路由设计显示，着色指不同折叠部件；缓存/内存接口接近HBM，跨SLR复制体通过link state storage相接。作者说明跨三个SLR的布线可在计划II=256不增加的条件下实现；这不是目标GPU实际芯片照片、真实目标SM物理放置或目标周期加速证明。与F10资源分配、表4 routed resource和时钟一起读。"
+    },
+    {
+      "id": "arxiv-2026-foldsim-f12",
+      "source_id": "arxiv-2026-foldsim",
+      "figure": "F12",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-foldsim-F12.png",
+      "sha256": "92aad6f54f41275a36d48d037a07250abb400a7c07a9c908a5cc4018c16f5b1d",
+      "width": 1470,
+      "height": 918,
+      "crop_box_pdf_points": [
+        52,
+        419,
+        297,
+        572
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2：4 SMs→8 SMs 的未折叠逻辑估计7.26M→15.1M LUT，折叠类级 footprint 764k→853k，all classes约9.5×→18×；64→1024节点约15×→193×。该图类级统计不同于包含模拟 shell/内存等的整内核 F9/表4（8SM约16×）；每类节省为本组未折叠/折叠面积比，不能相加或无权求平均。纵轴LUT log，读取实际数量或明确倍率，不由柱高线性差推倍数。"
     }
   ],
   "sources": {
@@ -14122,6 +14198,26 @@
       "sha256": "6cc12f10982a0b476b757b55f3d678661c7fdb416df1f02c21a2c99b31c37671",
       "license_evidence": "Exact arXiv v1 abstract page https://arxiv.org/abs/2611.02023v1 and first PDF page explicitly declare CC BY 4.0; author-created simulation results and diagnostics, no separate figure credit.",
       "modifications": "Complete F1 and F5–F10 cropped from exact PDF at 432 dpi excluding overall captions, retaining all panels, axes, legends, color scales and signal states; no redraw/recolor.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-foldsim": {
+      "title": "FoldSim: Scaling Cycle-Exact RTL Simulation with Hierarchical Folding and Static Scheduling",
+      "authors": [
+        "Chengxuan Wang",
+        "Nikhil Rout",
+        "Yang-gon Kim",
+        "Jacob Leigh",
+        "Yufan Du",
+        "Blaise Tine"
+      ],
+      "version": "arXiv:2611.26472v1 (2026-11-19)",
+      "doi": "10.48550/arXiv.2611.26472",
+      "url": "https://arxiv.org/pdf/2611.26472v1",
+      "bytes": 3177423,
+      "sha256": "0716a3681369c88274d9009ff553ba5c91b209edaac8fd941c1553e0df1b13c0",
+      "license_evidence": "Exact arXiv v1 abstract page https://arxiv.org/abs/2611.26472v1 declares CC BY 4.0; author-generated estimates, implementation outputs and comparisons, with FireSim published result explicitly credited in F9 caption. No separate third-party image credit.",
+      "modifications": "Complete F9–F12 cropped from exact physical pp9–10 at 432 dpi excluding overall caption; labels, legends, axes and routed-image annotations retained; no redraw or recolor.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

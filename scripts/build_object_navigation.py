@@ -28,6 +28,7 @@ SUPPLEMENTAL_LINKS = {
 EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'arxiv-2025-mqns': '模拟器与仿真平台',
     'arxiv-2026-tokensim-v3': '模拟器与仿真平台',
+    'arxiv-2026-foldsim': '模拟器与仿真平台',
     'arxiv-2026-naviq': '模拟器与仿真平台',
     'arxiv-2026-gem5-cimd': '模拟器与仿真平台',
     'arxiv-2025-mass-ladder': '互连、网络接口与数据通路',
