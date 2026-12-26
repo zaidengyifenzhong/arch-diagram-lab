@@ -126,3 +126,9 @@
 | 数值行为与真机算术代价、模拟延迟容忍度组合 | 多层证据分面：先保留行为参考，再量测实现代价，再把测得开销作为模拟参数检验鲁棒性；在图注逐面注明来源和不同轴。 | [PCM F6](experimental-validation.md#pcm-f6) |
 | 动态流加入退出、控制速率和有效吞吐，附事件量 ECDF | 动态系统以共同时间轴、同一身份颜色及阶段分界呈现输入变化与控制响应，另外以 ECDF 描述事件批量；指标虽同单位也必须分别命名。 | [PCM F7](experimental-time.md#pcm-f7) |
 | 端到端表现、调用合并与独立微基准分解 | 将端到端速率、调用频率、批量分布与独立微基准开销分面；保留各自机器、分母和误差线定义，不能伪造统一实验条件。 | [PCM F8](experimental-components.md#pcm-f8) |
+| LoopFrog F1：跨实机微架构的IPC与提交带宽利用率 | 不同度量随同一组设备变化可用颜色、标志与绑定轴明确区分；有空间时用同序上下对齐的小图避免双轴交点误读。 | [LoopFrog F1](experimental-sensitivity-reliability.md#loopfrog-f1) |
+| LoopFrog F6：全程序加速比与跨基准几何均值 | 跨多负载的相对速度用有清楚1×参照的柱，极端值标数并注明截断；分别报告测试集合几何均值，不把百分比注记误作倍率。 | [LoopFrog F6](experimental-cost-continued.md#loopfrog-f6) |
+| LoopFrog F7：活跃threadlet数量的运行时间组成 | 状态互斥且覆盖全时间用100%堆叠柱；明确是并发度类别而非每个线程各占时间，分组汇总同时写出样本范围。 | [LoopFrog F7](experimental-components-continued.md#loopfrog-f7) |
+| LoopFrog F8：归一化提交活动与错误推测分开计量 | 以同一基线归一化的堆叠柱可超过100%；无效工作用斜纹并保留1×参考，明确总活动与有效工作不是同一指标。 | [LoopFrog F8](experimental-components-continued.md#loopfrog-f8) |
+| LoopFrog F9：容量变化下逐负载的离散敏感性 | 按负载分组的离散容量柱保留默认设置与超轴标签；几何均值说明总体方向，反例另逐负载讨论。 | [LoopFrog F9](experimental-sensitivity-reliability.md#loopfrog-f9) |
+| LoopFrog F10：粒度变大如何改变误冲突代价 | 每幅图一次改变一种设计参数，明确维持的默认配置并保留未画出的正文结果为文献说明，勿补造柱。 | [LoopFrog F10](experimental-sensitivity-reliability.md#loopfrog-f10) |

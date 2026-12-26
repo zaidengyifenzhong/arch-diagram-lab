@@ -744,3 +744,22 @@ F10 上图为 L2 TLB 每千指令未命中数 MPKI，下图为页表遍历 PTW l
 **数据 → 画法：** 同一实验变量跨不同模型用小多图分组柱；标出每面板相同/不同纵轴，用实际单位读性能，避免只挑胜出模型。 对读 [StreamTensor F4 编译流程及 F5 类型契约](../gallery/papers/micro-2025-streamtensor.md#f4)。
 
 </details>
+
+<a id="loopfrog-f6"></a>
+## 原图卡：LoopFrog F6：全程序加速比与跨基准几何均值
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SPEC CPU 2006和2017全程序加速比及超轴柱标](../experimental/assets/micro-2025-loopfrog-F6.png)](../experimental/assets/micro-2025-loopfrog-F6.png)
+
+**F6，物理 p10，MICRO 2025 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-loopfrog.md#loopfrog-f6) · [原文](https://www.cl.cam.ac.uk/~tmj32/papers/docs/erdos25-micro.pdf#page=10)。
+
+**先看图：** 柱顶超过1.3的基准怎么读？几何均值注记是倍率还是增幅？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1 使用 gem5，最多15个 SimPoint，每点250M 指令、50M warmup，结合权重估计整程序运行时间；基线忽略 hint。图截断纵轴从1开始，1.51、1.54、1.87 等超轴值另标；两组 geomean 9.2%、9.5% 是相对1的增幅。§6.2 47个中34个超过1% 加速；这不是仅并行循环的收益，也不是实机跑完整套benchmark的直接计时。
+
+**数据 → 画法：** 跨多负载的相对速度用有清楚1×参照的柱，极端值标数并注明截断；分别报告测试集合几何均值，不把百分比注记误作倍率。 对读 [LoopFrog F2–F5 机制图](../gallery/papers/micro-2025-loopfrog.md#图号导航)。
+
+</details>

@@ -4,7 +4,7 @@
 
 研究对象：CPU/GPU处理器与执行构件 / 支持threadlet的单核乱序处理器
 
-本页仅显示以下非实验图，不包含原论文全部图组。混合图在子图分离复核完成前暂不收录。
+本页仅显示以下非实验图，不包含原论文全部图组。[F1、F6–F10 实验原图](../../experimental/credits-micro-2025-loopfrog.md) 已收录，与 F2–F5 源文件哈希一致；该版10幅 Figure 全部按机制与实验分轨。
 
 版本许可依据：[来源](https://www.cl.cam.ac.uk/~tmj32/papers/docs/erdos25-micro.pdf#page=1)。源PDF SHA256：`3dca51cd1254a234c5777483c0470ea07b2adc8f723813fade1131b239bd0cd4`。PDF不随库分发。
 

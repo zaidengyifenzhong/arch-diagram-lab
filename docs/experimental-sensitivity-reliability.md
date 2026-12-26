@@ -782,3 +782,60 @@ F20 横轴为 restrictive segment 覆盖主存比例（50%–100%），纵轴为
 **数据 → 画法：** 比较多个不同对象的有序分布可用连接点列突出跨度，不要把排名误作连续物理量；如需内存强度相关性，应另给有定量横轴的散点。 对读 [Virtuoso F1–F21 导读](reading-virtuoso-figures.md)。
 
 </details>
+
+<a id="loopfrog-f1"></a>
+## 原图卡：LoopFrog F1：跨实机微架构的IPC与提交带宽利用率
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四代Intel微架构的几何平均IPC与提交利用率双轴图](../experimental/assets/micro-2025-loopfrog-F1.png)](../experimental/assets/micro-2025-loopfrog-F1.png)
+
+**F1，物理 p2，MICRO 2025 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-loopfrog.md#loopfrog-f1) · [原文](https://www.cl.cam.ac.uk/~tmj32/papers/docs/erdos25-micro.pdf#page=2)。
+
+**先看图：** 为何 IPC 随处理器变宽而上升，而提交利用率下降？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2 是商业 Intel 处理器上 SPEC CPU 2017 intrate C/C++ 实测；左轴蓝色 IPC，右轴粉色 commit utilization（已使用的提交带宽比例）。横轴四个不同设计的宽度与名称，并非仅改变宽度的对照实验；连线提示趋势，交点不代表两指标相等。提高 IPC 仍可能降低使用份额；这为并行利用后端闲置资源提供动机，不是 LoopFrog 性能验证。
+
+**数据 → 画法：** 不同度量随同一组设备变化可用颜色、标志与绑定轴明确区分；有空间时用同序上下对齐的小图避免双轴交点误读。 对读 [LoopFrog F2–F5 机制图](../gallery/papers/micro-2025-loopfrog.md#图号导航)。
+
+</details>
+
+<a id="loopfrog-f9"></a>
+## 原图卡：LoopFrog F9：容量变化下逐负载的离散敏感性
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![512B、2KB、8KB、32KB SSB容量扫描](../experimental/assets/micro-2025-loopfrog-F9.png)](../experimental/assets/micro-2025-loopfrog-F9.png)
+
+**F9，物理 p11，MICRO 2025 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-loopfrog.md#loopfrog-f9) · [原文](https://www.cl.cam.ac.uk/~tmj32/papers/docs/erdos25-micro.pdf#page=11)。
+
+**先看图：** 默认8KiB的平均值几乎稳定，是否每个负载都不敏感？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.6 默认8KiB；扩大32KiB geomean提升不到0.1%，减到2KiB影响0.4%，512B仍有6.2%收益但个别负载下降明显。图纵轴截断从1开始且最高柱另标值；容量是 SSB 本身，默认4B granule 下512B只能保存至多128条，不能直接比较整个核心所有缓冲容量。
+
+**数据 → 画法：** 按负载分组的离散容量柱保留默认设置与超轴标签；几何均值说明总体方向，反例另逐负载讨论。 对读 [LoopFrog F2–F5 机制图](../gallery/papers/micro-2025-loopfrog.md#图号导航)。
+
+</details>
+
+<a id="loopfrog-f10"></a>
+## 原图卡：LoopFrog F10：粒度变大如何改变误冲突代价
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![1、4、16、64字节粒度的加速比分组柱](../experimental/assets/micro-2025-loopfrog-F10.png)](../experimental/assets/micro-2025-loopfrog-F10.png)
+
+**F10，物理 p11，MICRO 2025 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-loopfrog.md#loopfrog-f10) · [原文](https://www.cl.cam.ac.uk/~tmj32/papers/docs/erdos25-micro.pdf#page=11)。
+
+**先看图：** 这是否只是把缓存容量从1改到64字节？
+
+<details><summary>核对答案与选图建议</summary>
+
+图改的是 SSB 和 conflict detector 的 granule size，默认4B；图例只给1、4、16、64 B，正文提到8B对x264约5% slowdown却未画该配置，不把它补成第五组。§6.6 更粗粒度引入假别名；16B几何均值6.5%增幅，缓存行粒度降至6%。纵轴从1起且超轴标数字。与F9容量扫描是不同参数，不能混成容量−粒度二维实验。
+
+**数据 → 画法：** 每幅图一次改变一种设计参数，明确维持的默认配置并保留未画出的正文结果为文献说明，勿补造柱。 对读 [LoopFrog F2–F5 机制图](../gallery/papers/micro-2025-loopfrog.md#图号导航)。
+
+</details>

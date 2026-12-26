@@ -723,3 +723,41 @@ F18 只针对 BC，纵轴为 Number of VMAs（区域数量），横轴为 VMA Si
 **数据 → 画法：** 前后容量用并列柱；总耗时用绝对堆叠柱；若一个很小的成分需展开，另画同名细化面板，明确父子关系与不同单位。 对读 [StreamTensor F4 编译流程及 F5 类型契约](../gallery/papers/micro-2025-streamtensor.md#f4)。
 
 </details>
+
+<a id="loopfrog-f7"></a>
+## 原图卡：LoopFrog F7：活跃threadlet数量的运行时间组成
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![有收益的CPU 2017基准中1至4个threadlet的时间份额](../experimental/assets/micro-2025-loopfrog-F7.png)](../experimental/assets/micro-2025-loopfrog-F7.png)
+
+**F7，物理 p10，MICRO 2025 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-loopfrog.md#loopfrog-f7) · [原文](https://www.cl.cam.ac.uk/~tmj32/papers/docs/erdos25-micro.pdf#page=10)。
+
+**先看图：** 柱中的四个颜色是四个线程分别占总执行时间吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+每个颜色表示系统同一时刻活跃 threadlet 数量状态，按整个运行时间分成1、2、3、4个互斥状态，柱合计100%。§6.3 报告有益基准至少2个活跃时占42%，全套29%；四个同时活跃23%是有益集合统计（全套16%）。两个 Average 列的样本集合不能混用；活跃不等于有效提交，也不是核数。
+
+**数据 → 画法：** 状态互斥且覆盖全时间用100%堆叠柱；明确是并发度类别而非每个线程各占时间，分组汇总同时写出样本范围。 对读 [LoopFrog F2–F5 机制图](../gallery/papers/micro-2025-loopfrog.md#图号导航)。
+
+</details>
+
+<a id="loopfrog-f8"></a>
+## 原图卡：LoopFrog F8：归一化提交活动与错误推测分开计量
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![架构threadlet成功推测和错误推测相对基线IPC柱](../experimental/assets/micro-2025-loopfrog-F8.png)](../experimental/assets/micro-2025-loopfrog-F8.png)
+
+**F8，物理 p10，MICRO 2025 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-loopfrog.md#loopfrog-f8) · [原文](https://www.cl.cam.ac.uk/~tmj32/papers/docs/erdos25-micro.pdf#page=10)。
+
+**先看图：** 红色斜纹的推测是否都变成程序架构状态？
+
+<details><summary>核对答案与选图建议</summary>
+
+纵轴为各部分每周期提交活动相对 baseline IPC；红色 misspeculation 是额外执行，最终不贡献 architecturally visible IPC；须把紫色 architectural threadlet 与绿色 successful speculation 同红色区分。§6.3 架构 threadlet 平均慢6%，成功推测弥补后得到收益，另报告每周期额外31%的最终失败推测提交活动。最高4.7标签含错误推测，不是4.7×端到端加速；不同基准可有预取副作用。
+
+**数据 → 画法：** 以同一基线归一化的堆叠柱可超过100%；无效工作用斜纹并保留1×参考，明确总活动与有效工作不是同一指标。 对读 [LoopFrog F2–F5 机制图](../gallery/papers/micro-2025-loopfrog.md#图号导航)。
+
+</details>

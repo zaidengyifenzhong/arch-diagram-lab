@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **413 张实验原图（70 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **419 张实验原图（71 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,9 +10,9 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/atc2025-asterinas-F7.png" alt="Asterinas F7：OSTD TCB与非TCB代码量增长，实线点与虚线预测延伸到2027。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/asplos-2025-virtuoso-F10.png" alt="上下两面板 L2 TLB MPKI 与 PTW cycles，对照实机和准确度点" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/asplos-2025-virtuoso-F3.png" alt="实机不同基准平均页表遍历延迟的有序点列" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/micro-2025-streamtensor-F10.png" alt="中间结果容量对比、RTL生成时间及StreamTensor编译时间分解三面板" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/micro-2025-streamtensor-F9.png" alt="Qwen、Llama、Gemma 三面板不同输入输出长度下的 tokens/J" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/micro-2025-loopfrog-F10.png" alt="1、4、16、64字节粒度的加速比分组柱" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/micro-2025-loopfrog-F8.png" alt="架构threadlet成功推测和错误推测相对基线IPC柱" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/micro-2025-loopfrog-F6.png" alt="SPEC CPU 2006和2017全程序加速比及超轴柱标" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -27,9 +27,9 @@
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
-- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：41 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：39 张完整原图。
-- [分解、消融与内部指标（续）](experimental-components-continued.md)：38 张完整原图。
+- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：44 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：40 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：40 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -1398,6 +1398,15 @@
 <a id="virtuoso-f3"></a>
 [virtuoso-f3](experimental-sensitivity-reliability.md#virtuoso-f3)
 
+<a id="loopfrog-f1"></a>
+[loopfrog-f1](experimental-sensitivity-reliability.md#loopfrog-f1)
+
+<a id="loopfrog-f9"></a>
+[loopfrog-f9](experimental-sensitivity-reliability.md#loopfrog-f9)
+
+<a id="loopfrog-f10"></a>
+[loopfrog-f10](experimental-sensitivity-reliability.md#loopfrog-f10)
+
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)
 
@@ -1515,6 +1524,9 @@
 <a id="streamtensor-f9"></a>
 [streamtensor-f9](experimental-cost-continued.md#streamtensor-f9)
 
+<a id="loopfrog-f6"></a>
+[loopfrog-f6](experimental-cost-continued.md#loopfrog-f6)
+
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)
 
@@ -1628,6 +1640,12 @@
 
 <a id="streamtensor-f10"></a>
 [streamtensor-f10](experimental-components-continued.md#streamtensor-f10)
+
+<a id="loopfrog-f7"></a>
+[loopfrog-f7](experimental-components-continued.md#loopfrog-f7)
+
+<a id="loopfrog-f8"></a>
+[loopfrog-f8](experimental-components-continued.md#loopfrog-f8)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

@@ -7848,6 +7848,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.2.1 F10a 限定单层中间结果，排除模型参数；融合后为原来的14.8%–16.8%，不是全模型容量。F10b 生成 RTL 的总时间分四类（含并行 HLS、并行 profiling 等），约1252–1548 s。F10c 展开其中 StreamTensor 编译阶段，如 GPT-2 39.8 s、Llama 63.4 s；不能再加到 F10b，否则重复计入。F10c 的 HLS_Opt 是编译内的阶段标签，不等同 F10b 的 HLS（Parallel）外部工具时间。正文强调低层阶段更耗时，不是运行目标加速器的延迟。"
+    },
+    {
+      "id": "micro-2025-loopfrog-f1",
+      "source_id": "micro-2025-loopfrog",
+      "figure": "F1",
+      "physical_page": 2,
+      "asset": "assets/micro-2025-loopfrog-F1.png",
+      "sha256": "1b3b3c44474c319dd04c9446a768a450a99972008eff7951be838daee4bde318",
+      "width": 1458,
+      "height": 828,
+      "crop_box_pdf_points": [
+        53,
+        82,
+        296,
+        220
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2 是商业 Intel 处理器上 SPEC CPU 2017 intrate C/C++ 实测；左轴蓝色 IPC，右轴粉色 commit utilization（已使用的提交带宽比例）。横轴四个不同设计的宽度与名称，并非仅改变宽度的对照实验；连线提示趋势，交点不代表两指标相等。提高 IPC 仍可能降低使用份额；这为并行利用后端闲置资源提供动机，不是 LoopFrog 性能验证。"
+    },
+    {
+      "id": "micro-2025-loopfrog-f6",
+      "source_id": "micro-2025-loopfrog",
+      "figure": "F6",
+      "physical_page": 10,
+      "asset": "assets/micro-2025-loopfrog-F6.png",
+      "sha256": "4568cb271a7550d4ae7229693ef3b4e478fe03767d5c2547b9e75652f0104ed8",
+      "width": 3042,
+      "height": 756,
+      "crop_box_pdf_points": [
+        54,
+        82,
+        561,
+        208
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1 使用 gem5，最多15个 SimPoint，每点250M 指令、50M warmup，结合权重估计整程序运行时间；基线忽略 hint。图截断纵轴从1开始，1.51、1.54、1.87 等超轴值另标；两组 geomean 9.2%、9.5% 是相对1的增幅。§6.2 47个中34个超过1% 加速；这不是仅并行循环的收益，也不是实机跑完整套benchmark的直接计时。"
+    },
+    {
+      "id": "micro-2025-loopfrog-f7",
+      "source_id": "micro-2025-loopfrog",
+      "figure": "F7",
+      "physical_page": 10,
+      "asset": "assets/micro-2025-loopfrog-F7.png",
+      "sha256": "9f8395646b7e5e4c723d2c1aaa6ce3188b875956d06e7383503d049f0a7662e7",
+      "width": 1464,
+      "height": 570,
+      "crop_box_pdf_points": [
+        53,
+        237,
+        297,
+        332
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "每个颜色表示系统同一时刻活跃 threadlet 数量状态，按整个运行时间分成1、2、3、4个互斥状态，柱合计100%。§6.3 报告有益基准至少2个活跃时占42%，全套29%；四个同时活跃23%是有益集合统计（全套16%）。两个 Average 列的样本集合不能混用；活跃不等于有效提交，也不是核数。"
+    },
+    {
+      "id": "micro-2025-loopfrog-f8",
+      "source_id": "micro-2025-loopfrog",
+      "figure": "F8",
+      "physical_page": 10,
+      "asset": "assets/micro-2025-loopfrog-F8.png",
+      "sha256": "53ffd6a771e517946ade5e4abd93fce9ffb2dc100fac107a64fba25e082cafa5",
+      "width": 1458,
+      "height": 672,
+      "crop_box_pdf_points": [
+        54,
+        375,
+        297,
+        487
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "纵轴为各部分每周期提交活动相对 baseline IPC；红色 misspeculation 是额外执行，最终不贡献 architecturally visible IPC；须把紫色 architectural threadlet 与绿色 successful speculation 同红色区分。§6.3 架构 threadlet 平均慢6%，成功推测弥补后得到收益，另报告每周期额外31%的最终失败推测提交活动。最高4.7标签含错误推测，不是4.7×端到端加速；不同基准可有预取副作用。"
+    },
+    {
+      "id": "micro-2025-loopfrog-f9",
+      "source_id": "micro-2025-loopfrog",
+      "figure": "F9",
+      "physical_page": 11,
+      "asset": "assets/micro-2025-loopfrog-F9.png",
+      "sha256": "1198dd5652bf8603d1501c34db5c8253386ede0f2eb265614fb4c98749d6899a",
+      "width": 1476,
+      "height": 615,
+      "crop_box_pdf_points": [
+        317,
+        83,
+        563,
+        185.5
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.6 默认8KiB；扩大32KiB geomean提升不到0.1%，减到2KiB影响0.4%，512B仍有6.2%收益但个别负载下降明显。图纵轴截断从1开始且最高柱另标值；容量是 SSB 本身，默认4B granule 下512B只能保存至多128条，不能直接比较整个核心所有缓冲容量。"
+    },
+    {
+      "id": "micro-2025-loopfrog-f10",
+      "source_id": "micro-2025-loopfrog",
+      "figure": "F10",
+      "physical_page": 11,
+      "asset": "assets/micro-2025-loopfrog-F10.png",
+      "sha256": "a79503bed5d54a8b59f6de3382ff717929594fa676195e576c28c86a5e996a4a",
+      "width": 1476,
+      "height": 612,
+      "crop_box_pdf_points": [
+        317,
+        217,
+        563,
+        319
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图改的是 SSB 和 conflict detector 的 granule size，默认4B；图例只给1、4、16、64 B，正文提到8B对x264约5% slowdown却未画该配置，不把它补成第五组。§6.6 更粗粒度引入假别名；16B几何均值6.5%增幅，缓存行粒度降至6%。纵轴从1起且超轴标数字。与F9容量扫描是不同参数，不能混成容量−粒度二维实验。"
     }
   ],
   "sources": {
@@ -9283,6 +9397,30 @@
       "sha256": "7e6ac34e9c492fd1c608e7b5c61db44ffc012f30b3a023eb2ae936a119008620",
       "license_evidence": "Exact PDF p1 CC BY 4.0 notice; p13 F9/F10 ordinary statistical comparisons, §6.2 and §6.2.1–2 checked. No third-party figure exception observed.",
       "modifications": "F9 and F10 whole figure crops at 432dpi, retain all panels and legends, no captions.",
+      "provenance_type": "author_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence_page": 1
+    },
+    "micro-2025-loopfrog": {
+      "title": "LoopFrog: In-Core Hint-Based Loop Parallelization",
+      "authors": [
+        "Márton Erdős",
+        "Utpal Bora",
+        "Akshay Bhosale",
+        "Bob Lytton",
+        "Ali M. Zaidi",
+        "Alexandra W. Chadwick",
+        "Yuxin Guo",
+        "Giacomo Gabrielli",
+        "Timothy M. Jones"
+      ],
+      "version": "14-page MICRO 2025 author manuscript, SHA-256 identical to F2–F5",
+      "doi": "10.1145/3725843.3756051",
+      "url": "https://www.cl.cam.ac.uk/~tmj32/papers/docs/erdos25-micro.pdf",
+      "bytes": 753432,
+      "sha256": "3dca51cd1254a234c5777483c0470ea07b2adc8f723813fade1131b239bd0cd4",
+      "license_evidence": "PDF p1 CC BY 4.0 notice; p2, p10, p11 complete statistical figures F1 and F6–F10, captions and §§2,6.2,6.3,6.6 inspected; no separate attribution or license exception observed.",
+      "modifications": "F1 and F6–F10 whole figures rasterized at 432dpi, captions excluded.",
       "provenance_type": "author_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_evidence_page": 1
