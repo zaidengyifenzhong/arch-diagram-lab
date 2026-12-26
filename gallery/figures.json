@@ -10889,6 +10889,78 @@
       "alt_text": "Geo-4R层级聚合与全互连区域服务器拓扑",
       "source_note": "F2的两面板是同四地区的不同协调方式：(a)集中协调器，(b)服务器间异步互换；斜杠前后是平衡/集中两种客户端分配（总100，香港从25变70），不是连接速率或两轮训练。图注给出单程延迟及悉尼每方向25 Mbps、其余100 Mbps。§VIII-D明确每次传输独立限速，不模拟共享链路争用；连接拓扑不意味着一条画线等同真实独占物理链路。F3的200客户端受控实验与F2的100客户端Geo-4R不是同一规模。",
       "paper_notice": "同一精确预印本 v1 共5幅编号图：F1软件架构、F2目标网络拓扑，F3–F5定量结果。虚拟时间并非宿主实际执行时间；§VIII-D明确网络模型按单传输独立限速，未模拟并发带宽竞争，因此不能把图中区域配置推导为真实 WAN 吞吐。"
+    },
+    {
+      "id": "arxiv-2026-qtss-F1-74a2b56feaf599b2",
+      "asset": "assets/arxiv-2026-qtss-F1-74a2b56feaf599b2.png",
+      "paper_id": "arxiv-2026-qtss",
+      "paper_short": "QTSS",
+      "paper_title": "QTSS: A Preemptive Quantum Time-Sharing System",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "系统控制架构及分层部署图",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1440,
+      "height": 1275,
+      "source_url": "https://arxiv.org/pdf/2612.31901v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.31901v1#page=3",
+      "source_version": "arXiv:2612.31901v1 (2026)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Hongzheng Zhu、Zitai Xu、Junyi Liu、Ji Liu、Jason Nieh、Xiaodi Wu、Runzhou Tao. QTSS: A Preemptive Quantum Time-Sharing System. arXiv:2612.31901v1 (2026). DOI: https://doi.org/10.48550/arXiv.2612.31901. Source: https://arxiv.org/pdf/2612.31901v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.31901v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "用户、编译服务器、设备本地运行时、FPGA控制器及云端备用路径",
+      "source_note": "§3.1把用户提交、准入前异位置编译数据生成与设备本地调度、增量装载分开。运行时持有队列并选择/放置，控制器以load/run/read驱动每qubit的核和共享时间片边界。左下Cloud Backend是在远程接口不开放区域控制时的替代实现，用组合电路提交；不是本地FPGA后续必须经过的阶段。§5.1实际16通道控制器连接数据转换器但不接QPU，156-qubit闭环评估借实测shot时间推进虚拟时钟。",
+      "paper_notice": "精确预印本v1共6幅编号图：F1–F3架构、时序示例、拓扑区域；F4–F6为实验原图。§5.1及表1分开本地16通道控制器（无QPU连接）直接测量的控制与脉冲生成、156-qubit QPU真实shot时间驱动的闭环仿真，以及其物理输出分布。不可将三类证据混称为完整156-qubit QTSS机器的实测。"
+    },
+    {
+      "id": "arxiv-2026-qtss-F2-e5ba8114379870a0",
+      "asset": "assets/arxiv-2026-qtss-F2-e5ba8114379870a0.png",
+      "paper_id": "arxiv-2026-qtss",
+      "paper_short": "QTSS",
+      "paper_title": "QTSS: A Preemptive Quantum Time-Sharing System",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "可重定位门调度时序示例图",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1440,
+      "height": 1208,
+      "source_url": "https://arxiv.org/pdf/2612.31901v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.31901v1#page=4",
+      "source_version": "arXiv:2612.31901v1 (2026)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Hongzheng Zhu、Zitai Xu、Junyi Liu、Ji Liu、Jason Nieh、Xiaodi Wu、Runzhou Tao. QTSS: A Preemptive Quantum Time-Sharing System. arXiv:2612.31901v1 (2026). DOI: https://doi.org/10.48550/arXiv.2612.31901. Source: https://arxiv.org/pdf/2612.31901v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.31901v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "同一量子门程序在CZ为两单位和三单位位置的调度对比",
+      "source_note": "§3.2：输入仅固定门先后，ALAP调度使用每位置校准时长。Anchor门从每qubit表读取起始时刻，chained接着前一门执行。q0与q1第一个anchor仍为0、1；位置A后续为6、4，位置B改为7、5。不同位置的物理耦合器与时序数据在装载时绑定，指令顺序与anchor分类不变。横刻度是示例时间单位，非门实测纳秒或整个job时间。",
+      "paper_notice": "精确预印本v1共6幅编号图：F1–F3架构、时序示例、拓扑区域；F4–F6为实验原图。§5.1及表1分开本地16通道控制器（无QPU连接）直接测量的控制与脉冲生成、156-qubit QPU真实shot时间驱动的闭环仿真，以及其物理输出分布。不可将三类证据混称为完整156-qubit QTSS机器的实测。"
+    },
+    {
+      "id": "arxiv-2026-qtss-F3-97d9d0436f961248",
+      "asset": "assets/arxiv-2026-qtss-F3-97d9d0436f961248.png",
+      "paper_id": "arxiv-2026-qtss",
+      "paper_short": "QTSS",
+      "paper_title": "QTSS: A Preemptive Quantum Time-Sharing System",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "目标QPU物理拓扑与区域逻辑映射图",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1368,
+      "height": 816,
+      "source_url": "https://arxiv.org/pdf/2612.31901v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.31901v1#page=5",
+      "source_version": "arXiv:2612.31901v1 (2026)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Hongzheng Zhu、Zitai Xu、Junyi Liu、Ji Liu、Jason Nieh、Xiaodi Wu、Runzhou Tao. QTSS: A Preemptive Quantum Time-Sharing System. arXiv:2612.31901v1 (2026). DOI: https://doi.org/10.48550/arXiv.2612.31901. Source: https://arxiv.org/pdf/2612.31901v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.31901v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "IBM Heron r2和Nighthawk r2拓扑上的半tile、unit tile、合并块与buffer qubit",
+      "source_note": "§3.4画基于HyperQ思想的区域划分，两种底层拓扑分别为4×4的16个reverse-C tile和12个2×2 tile。绿色半tile仅Heron；蓝为合并相邻tile的区域，包含其间qubit；灰色区通常用于隔离邻区，合并后可纳入区域。颜色表示逻辑分配粒度，不是新制造的物理单元或运行中测得串扰。图不说明所有区域同时执行，实际保真度需读表4等。",
+      "paper_notice": "精确预印本v1共6幅编号图：F1–F3架构、时序示例、拓扑区域；F4–F6为实验原图。§5.1及表1分开本地16通道控制器（无QPU连接）直接测量的控制与脉冲生成、156-qubit QPU真实shot时间驱动的闭环仿真，以及其物理输出分布。不可将三类证据混称为完整156-qubit QTSS机器的实测。"
     }
   ],
   "paper_objects": [
@@ -11476,6 +11548,11 @@
       "paper_id": "arxiv-2026-fedsim",
       "object_group": "模拟器与仿真平台",
       "specific_object": "地理分布式联邦学习的离散事件仿真与协议对比"
+    },
+    {
+      "paper_id": "arxiv-2026-qtss",
+      "object_group": "运行时与调度系统",
+      "specific_object": "量子处理器的设备本地时分共享、门调度与区域映射"
     }
   ],
   "reading_guides": [
@@ -16015,7 +16092,38 @@
           "url": "https://arxiv.org/pdf/2612.37848v1#page=6"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-qtss",
+      "primary_object": "运行时与调度系统",
+      "specific_object": "量子处理器的设备本地时分共享、门调度与区域映射",
+      "conditional_design_advice": "如果论文把调度从远程服务移到设备本地，首图标出两条实现路径、按作业与按时间片的执行频次，再用等比例局部时序和物理拓扑分别解释重定位与资源竞争。",
+      "this_paper_figure_sequence": "F1控制架构→F2同可执行文件、不同位置时序→F3目标QPU区域分配→F4调度类别延迟→F5一次与周期性开销→F6双槽与shot时长敏感性。",
+      "source_ambiguity_or_scope": "精确预印本v1共6幅编号图：F1–F3架构、时序示例、拓扑区域；F4–F6为实验原图。§5.1及表1分开本地16通道控制器（无QPU连接）直接测量的控制与脉冲生成、156-qubit QPU真实shot时间驱动的闭环仿真，以及其物理输出分布。不可将三类证据混称为完整156-qubit QTSS机器的实测。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2612.31901v1#page=3"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2612.31901v1#page=4"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2612.31901v1#page=5"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录117篇论文的481个非实验图示条目（478个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim 共71篇／249条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录118篇论文的484个非实验图示条目（481个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS 共72篇／252条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

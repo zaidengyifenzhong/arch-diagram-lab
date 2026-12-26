@@ -36,6 +36,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'arxiv-2026-rill': '操作系统、内存分配与硬件管理层',
     'arxiv-2026-nexkv': '机器学习训练与推理系统',
     'arxiv-2026-fedsim': '模拟器与仿真平台',
+    'arxiv-2026-qtss': '运行时与调度系统',
     'arxiv-2026-naviq': '模拟器与仿真平台',
     'arxiv-2026-gem5-cimd': '模拟器与仿真平台',
     'arxiv-2025-mass-ladder': '互连、网络接口与数据通路',

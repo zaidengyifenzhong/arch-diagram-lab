@@ -227,3 +227,6 @@
 | FedSim F3｜同虚拟时间／同更新量的排序反转 | 对算法同时报告固定目标时间与固定工作量，若仅测两个点应使用特殊线型并标注等量条件；宿主耗时及目标时间分开。 | [FedSim F3](experimental-simulator-validation.md#fedsim-f3) |
 | FedSim F4｜相同区域结果的不同聚合分母 | 区域/群体效应保留配对散点和零参考线，紧接两种汇总并写出权重；百分点与相对百分比明确区分。 | [FedSim F4](experimental-simulator-validation.md#fedsim-f4) |
 | FedSim F5｜参数扫描及机制触发比例的不同统计口径 | 少量不等距超参可用分类刻度的点与误差棒，并对齐机制诊断行；分别标清样本数、聚合方式及误差定义。 | [FedSim F5](experimental-simulator-validation.md#fedsim-f5) |
+| QTSS F4｜优先级／权重与响应、完成时延的差异 | 有序服务类别可画并列同尺度曲线，显式区分响应和完成的端点定义；不要把优先级数值直接当连续物理量。 | [QTSS F4](experimental-system-performance-continued.md#qtss-f4) |
+| QTSS F5｜一次准入与每片切换两种控制开销 | 对同一系统的固定与循环开销分面，并在标题写明频次、负载状态与统计量；尾部以独立刻线表示，不加到均值堆叠。 | [QTSS F5](experimental-system-performance-continued.md#qtss-f5) |
+| QTSS F6｜控制器双槽装载与两类shot间隔的时间片扫描 | 有不同单次工作量的系统，扫描片长时同时说明物理时间和次数；以阈值线及代价条件说明区间而不只报单点收益。 | [QTSS F6](experimental-system-performance-continued.md#qtss-f6) |

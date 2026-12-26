@@ -12908,6 +12908,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "图注及§VI-D：集中Geo-4R的IID数据，在120虚拟秒以ρ=β/η0扫未缩放反馈；上方点/棒为seeds42–44准确率均值/一倍SD，下方只记录seed42触发最低客户端学习率比例。ρ从0到5准确率57.03%降到35.70%，ρ=5时该seed clipped 78.6%，其余0%；横轴显示离散等距类别，并非实际数值间距线性，也不能由单seed下行推断跨seed的clipping误差。该试验不等同F4的服务器学习率扫描。"
+    },
+    {
+      "id": "arxiv-2026-qtss-f4",
+      "source_id": "arxiv-2026-qtss",
+      "figure": "F4",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-qtss-F4.png",
+      "sha256": "83d55eeb9e9349711d87615c0cb6f6ef47e4ace3d98fb5772c45d5887d5a1a0c",
+      "width": 1344,
+      "height": 687,
+      "crop_box_pdf_points": [
+        63,
+        74,
+        287,
+        188.5
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1–5.2：同49个电路分配4、3、2、1类别，全部同时到达；两图横轴降序类别，响应为提交到首shot开始、完成为提交到最后shot结束。HyperQ忽略分类，响应3.1–3.4s、完成4.5–4.9s；PRIO的4类1.9s响应及2.3s完成，但低优先级更慢。WFQ中高权重先结束后，低权重获得的资源改变，完成时间非权重倒数。图为156-qubit闭环仿真的虚拟时钟结果，包含表3计费，不是完整156-qubit本地控制器实测；真实shot时间与16通道装载模型提供输入。"
+    },
+    {
+      "id": "arxiv-2026-qtss-f5",
+      "source_id": "arxiv-2026-qtss",
+      "figure": "F5",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-qtss-F5.png",
+      "sha256": "3b1a529d96100f49b6669828a05a3ce6f2f14986c46936ccb71c3bb271a9437d",
+      "width": 1278,
+      "height": 953,
+      "crop_box_pdf_points": [
+        67,
+        265,
+        280,
+        423.7
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3在16通道实际控制器测控制路径，(a)逐个到达，每作业一次准入均值135ms，gcc占过半、位置调度约5ms；(b)饱和、100-shot时间片间的平均开销RR/WFQ均0.70ms、FIFO 0.13ms，RR/WFQ主要写程序0.59ms。黑竖刻线是各策略P99，例如RR 2.6ms，不是分解堆叠的一部分或误差棒。(a)/(b)分别按job与切换事件、不同到达条件及横轴尺度；总job成本还依赖切换数量、等待和shot时长。控制器不连接QPU，不能称为量子端到端实测。"
+    },
+    {
+      "id": "arxiv-2026-qtss-f6",
+      "source_id": "arxiv-2026-qtss",
+      "figure": "F6",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-qtss-F6.png",
+      "sha256": "b569dbe56d110956cec41764876aeac5cf790743cf33be8702a10c653e92569a",
+      "width": 1410,
+      "height": 760,
+      "crop_box_pdf_points": [
+        320,
+        74,
+        555,
+        200.6
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3/5.4.2：实测控制器，RR下29电路都已排队，两面板250µs/1µs repetition delay，横轴对数且范围不同。单槽100 shots时间片间占比分别2.5%与35%；双槽在当前片运行时加载下片，若写操作及时完成，切换硬件成本116ns。虚线标记双槽开销占比持续低于1%的shot数，作者指出两者对应约3ms脉冲时间，不是10和300个shot本身有相同总长。双槽额外占用每核内存，且到达或停机最迟多一片生效；占比低不保证响应/完成时延都最优。"
     }
   ],
   "sources": {
@@ -15087,6 +15144,27 @@
       "sha256": "01af467987c9f7b777c2810c598f68d8b54049d0fc360f214b10e12c22a3b713",
       "license_evidence": "Exact v1 abstract page declares CC BY 4.0; F3–F5 examined.",
       "modifications": "Complete F3–F5 cropped at 432 dpi, captions excluded; no redraw.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-qtss": {
+      "title": "QTSS: A Preemptive Quantum Time-Sharing System",
+      "authors": [
+        "Hongzheng Zhu",
+        "Zitai Xu",
+        "Junyi Liu",
+        "Ji Liu",
+        "Jason Nieh",
+        "Xiaodi Wu",
+        "Runzhou Tao"
+      ],
+      "version": "arXiv:2612.31901v1 (2026)",
+      "doi": "10.48550/arXiv.2612.31901",
+      "url": "https://arxiv.org/pdf/2612.31901v1",
+      "bytes": 333495,
+      "sha256": "53211ff6174fa8aacded7656371d42e1ac420a285f66fd3e738f6cbee4d8c178",
+      "license_evidence": "Exact v1 abstract page declares CC BY 4.0; F4–F6 inspected.",
+      "modifications": "Complete F4–F6 cropped at 432 dpi, captions excluded; no redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

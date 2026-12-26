@@ -172,3 +172,60 @@ F4纵轴为各自样本累计比例，横轴对数token数，颜色区分五个t
 **数据 → 画法：** 未来硬件投影与实测分面并显式标注方法及资源假设，保留刻度；不可将预测混入实测平均值。 对读 [NexKV 的架构与机制](design-systems-continued.md#case-nexkv)。
 
 </details>
+
+<a id="qtss-f4"></a>
+## 原图卡：QTSS F4｜优先级／权重与响应、完成时延的差异
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![相同类顺序的响应与完成均值折线](../experimental/assets/arxiv-2026-qtss-F4.png)](../experimental/assets/arxiv-2026-qtss-F4.png)
+
+**F4，物理 p10，arXiv:2612.31901v1，样本外预印本；与非实验轨同一精确PDF。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-qtss.md#qtss-f4) · [原文](https://arxiv.org/pdf/2612.31901v1#page=10)。
+
+**先看图：** 高权重的WFQ响应很快，是否意味着完成时延与权重成反比？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1–5.2：同49个电路分配4、3、2、1类别，全部同时到达；两图横轴降序类别，响应为提交到首shot开始、完成为提交到最后shot结束。HyperQ忽略分类，响应3.1–3.4s、完成4.5–4.9s；PRIO的4类1.9s响应及2.3s完成，但低优先级更慢。WFQ中高权重先结束后，低权重获得的资源改变，完成时间非权重倒数。图为156-qubit闭环仿真的虚拟时钟结果，包含表3计费，不是完整156-qubit本地控制器实测；真实shot时间与16通道装载模型提供输入。
+
+**数据 → 画法：** 有序服务类别可画并列同尺度曲线，显式区分响应和完成的端点定义；不要把优先级数值直接当连续物理量。 对读 [QTSS 的本地控制与区域机制](design-systems-continued.md#case-qtss)。
+
+</details>
+
+<a id="qtss-f5"></a>
+## 原图卡：QTSS F5｜一次准入与每片切换两种控制开销
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![按作业及按时间片的水平分解柱，附切换P99刻度](../experimental/assets/arxiv-2026-qtss-F5.png)](../experimental/assets/arxiv-2026-qtss-F5.png)
+
+**F5，物理 p10，arXiv:2612.31901v1，样本外预印本；与非实验轨同一精确PDF。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-qtss.md#qtss-f5) · [原文](https://arxiv.org/pdf/2612.31901v1#page=10)。
+
+**先看图：** 135 ms与0.70 ms可以直接相加算每个请求成本吗？黑竖线是什么统计量？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3在16通道实际控制器测控制路径，(a)逐个到达，每作业一次准入均值135ms，gcc占过半、位置调度约5ms；(b)饱和、100-shot时间片间的平均开销RR/WFQ均0.70ms、FIFO 0.13ms，RR/WFQ主要写程序0.59ms。黑竖刻线是各策略P99，例如RR 2.6ms，不是分解堆叠的一部分或误差棒。(a)/(b)分别按job与切换事件、不同到达条件及横轴尺度；总job成本还依赖切换数量、等待和shot时长。控制器不连接QPU，不能称为量子端到端实测。
+
+**数据 → 画法：** 对同一系统的固定与循环开销分面，并在标题写明频次、负载状态与统计量；尾部以独立刻线表示，不加到均值堆叠。 对读 [QTSS 的本地控制与区域机制](design-systems-continued.md#case-qtss)。
+
+</details>
+
+<a id="qtss-f6"></a>
+## 原图卡：QTSS F6｜控制器双槽装载与两类shot间隔的时间片扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两种重复延迟下单槽与双槽的时间片间占比曲线](../experimental/assets/arxiv-2026-qtss-F6.png)](../experimental/assets/arxiv-2026-qtss-F6.png)
+
+**F6，物理 p11，arXiv:2612.31901v1，样本外预印本；与非实验轨同一精确PDF。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-qtss.md#qtss-f6) · [原文](https://arxiv.org/pdf/2612.31901v1#page=11)。
+
+**先看图：** 为何双槽低于1%的阈值在左边10 shots而右边300 shots？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3/5.4.2：实测控制器，RR下29电路都已排队，两面板250µs/1µs repetition delay，横轴对数且范围不同。单槽100 shots时间片间占比分别2.5%与35%；双槽在当前片运行时加载下片，若写操作及时完成，切换硬件成本116ns。虚线标记双槽开销占比持续低于1%的shot数，作者指出两者对应约3ms脉冲时间，不是10和300个shot本身有相同总长。双槽额外占用每核内存，且到达或停机最迟多一片生效；占比低不保证响应/完成时延都最优。
+
+**数据 → 画法：** 有不同单次工作量的系统，扫描片长时同时说明物理时间和次数；以阈值线及代价条件说明区间而不只报单点收益。 对读 [QTSS 的本地控制与区域机制](design-systems-continued.md#case-qtss)。
+
+</details>

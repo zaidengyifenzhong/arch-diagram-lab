@@ -11,6 +11,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **QTSS F5｜一次准入与每片切换两种控制开销**<br>[<img src="../experimental/assets/arxiv-2026-qtss-F5.png" alt="按作业及按时间片的水平分解柱，附切换P99刻度" width="260">](../experimental/assets/arxiv-2026-qtss-F5.png)<br>[读法](experimental-system-performance-continued.md#qtss-f5) · [署名](../experimental/credits-arxiv-2026-qtss.md#qtss-f5) | 对同一系统的固定与循环开销分面，并在标题写明频次、负载状态与统计量；尾部以独立刻线表示，不加到均值堆叠。 |
 | **FedSim F4｜相同区域结果的不同聚合分母**<br>[<img src="../experimental/assets/arxiv-2026-fedsim-F4.png" alt="四地区及两种聚合的三seed配对精度差点图" width="260">](../experimental/assets/arxiv-2026-fedsim-F4.png)<br>[读法](experimental-simulator-validation.md#fedsim-f4) · [署名](../experimental/credits-arxiv-2026-fedsim.md#fedsim-f4) | 区域/群体效应保留配对散点和零参考线，紧接两种汇总并写出权重；百分点与相对百分比明确区分。 |
 | **NexKV F13｜prefill 等待占 TTFT 的二维对比**<br>[<img src="../experimental/assets/arxiv-2026-nexkv-F13.png" alt="Qwen3-30B-A3B两种配置的等待占比矩阵" width="260">](../experimental/assets/arxiv-2026-nexkv-F13.png)<br>[读法](experimental-system-performance-continued.md#nexkv-f13) · [署名](../experimental/credits-arxiv-2026-nexkv.md#nexkv-f13) | 归因图保持与总性能图同一参数格；标明百分比各自分母，必要时另报数值时长。 |
 | **Duet：阵列布局与流水线的交互消融**<br>[<img src="../experimental/assets/arxiv-2026-duet-F10.png" alt="两模型和Average，SAGAR、Duet-U、Duet-O的w/o P与w/ P分组柱" width="260">](../experimental/assets/arxiv-2026-duet-F10.png)<br>[读法](experimental-simulator-validation.md#duet-f10) · [署名](../experimental/credits-arxiv-2026-duet.md#duet-f10) | 两因素交互用成对消融、同基准和明确纹理，必要时直接给同方案开关的比值；不把独立收益相加。 |

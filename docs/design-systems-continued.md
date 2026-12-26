@@ -107,3 +107,56 @@ F1的绿色框含宿主CPU/DRAM、GPU及NIC，橙色框将SmartNIC与存储画�
 **选图建议：** 索引论文可在同一局部例子中同时展示高扇出与长链，说明两种结构针对不同访问形状。
 
 </details>
+
+<a id="case-qtss"></a>
+## 144. QTSS：一次编译与每次时间片的控制路径，以及目标区域映射
+
+精确预印本v1共6幅编号图：F1–F3架构、时序示例、拓扑区域；F4–F6为实验原图。§5.1及表1分开本地16通道控制器（无QPU连接）直接测量的控制与脉冲生成、156-qubit QPU真实shot时间驱动的闭环仿真，以及其物理输出分布。不可将三类证据混称为完整156-qubit QTSS机器的实测。
+
+### F1：系统控制架构及分层部署图
+
+[![用户、编译服务器、设备本地运行时、FPGA控制器及云端备用路径](../gallery/assets/arxiv-2026-qtss-F1-74a2b56feaf599b2.png)](../gallery/papers/arxiv-2026-qtss.md#f1)
+
+*样本外原图 · QTSS · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-qtss.md#f1) · [原文](https://arxiv.org/pdf/2612.31901v1#page=3)*
+
+**先看图：** 哪些框是每作业一次，哪些是每个时间片执行？云端和本地FPGA为何并列？
+
+<details><summary>核对答案与画法</summary>
+
+§3.1把用户提交、准入前异位置编译数据生成与设备本地调度、增量装载分开。运行时持有队列并选择/放置，控制器以load/run/read驱动每qubit的核和共享时间片边界。左下Cloud Backend是在远程接口不开放区域控制时的替代实现，用组合电路提交；不是本地FPGA后续必须经过的阶段。§5.1实际16通道控制器连接数据转换器但不接QPU，156-qubit闭环评估借实测shot时间推进虚拟时钟。
+
+**选图建议：** 将边界、执行频次和备用实现放在同一总图，相邻流程不必代表串行执行；实际平台条件另列。
+
+</details>
+
+### F2：可重定位门调度时序示例图
+
+[![同一量子门程序在CZ为两单位和三单位位置的调度对比](../gallery/assets/arxiv-2026-qtss-F2-e5ba8114379870a0.png)](../gallery/papers/arxiv-2026-qtss.md#f2)
+
+*样本外原图 · QTSS · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-qtss.md#f2) · [原文](https://arxiv.org/pdf/2612.31901v1#page=4)*
+
+**先看图：** 为什么CZ时长从2变3，锚点门仍相同但开始时间表变了？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2：输入仅固定门先后，ALAP调度使用每位置校准时长。Anchor门从每qubit表读取起始时刻，chained接着前一门执行。q0与q1第一个anchor仍为0、1；位置A后续为6、4，位置B改为7、5。不同位置的物理耦合器与时序数据在装载时绑定，指令顺序与anchor分类不变。横刻度是示例时间单位，非门实测纳秒或整个job时间。
+
+**选图建议：** 用上下同一时间尺度并排展示变化前后，保持门类型标识、显式列变化的数据表，让读者看清机制不变量。
+
+</details>
+
+### F3：目标QPU物理拓扑与区域逻辑映射图
+
+[![IBM Heron r2和Nighthawk r2拓扑上的半tile、unit tile、合并块与buffer qubit](../gallery/assets/arxiv-2026-qtss-F3-97d9d0436f961248.png)](../gallery/papers/arxiv-2026-qtss.md#f3)
+
+*样本外原图 · QTSS · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-qtss.md#f3) · [原文](https://arxiv.org/pdf/2612.31901v1#page=5)*
+
+**先看图：** 红、绿、蓝框是三种硬件类型还是资源分配粒度？灰色点是否必然永远不使用？
+
+<details><summary>核对答案与画法</summary>
+
+§3.4画基于HyperQ思想的区域划分，两种底层拓扑分别为4×4的16个reverse-C tile和12个2×2 tile。绿色半tile仅Heron；蓝为合并相邻tile的区域，包含其间qubit；灰色区通常用于隔离邻区，合并后可纳入区域。颜色表示逻辑分配粒度，不是新制造的物理单元或运行中测得串扰。图不说明所有区域同时执行，实际保真度需读表4等。
+
+**选图建议：** 在同一底层连接图上叠逻辑区域和隔离边界，标明何时映射变化；不能只以线长推断门耗时或噪声。
+
+</details>
