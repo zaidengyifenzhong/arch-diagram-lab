@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **639 张实验原图（100 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **643 张实验原图（100 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -11,8 +11,8 @@
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-naviq-F10.png" alt="控制器0四端口队列占用及十个NMU链路AXIMM outstanding writes随模拟纳秒变化" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-naviq-F5.png" alt="固定两跳下Naviq和Vivado的读写平均NoC周期随事务payload变化" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-naviq-F6.png" alt="五种DMA writer放置在1、2、4、8、16个流上的聚合Gb/s及端点值" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-foldsim-F11.png" alt="Alveo V80供8-SM模拟的物理布局输出、三SLR和按折叠部件着色" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-foldsim-F12.png" alt="4/8 SM GPU类和64/1024节点datacenter类的unfolded与folded LUT分组柱、各类缩减倍数" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-foldsim-F14.png" alt="Mid GPU和Full GPU两面板的Static/token比值（LUT、FF、wire delay、clock、host cycles）" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-foldsim-F16.png" alt="4/8 SM on-chip对HBM、64/1024节点HBM情况下的state MB、UltraRAM个数、II与H对数柱" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -36,7 +36,7 @@
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：56 张完整原图。
 - [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
 - [系统性能、通信与硬件开销](experimental-system-performance.md)：63 张完整原图。
-- [LLM推理仿真与多层验证](experimental-simulator-validation.md)：17 张完整原图。
+- [LLM推理仿真与多层验证](experimental-simulator-validation.md)：21 张完整原图。
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：13 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -2287,6 +2287,18 @@
 
 <a id="foldsim-f12"></a>
 [foldsim-f12](experimental-simulator-validation.md#foldsim-f12)
+
+<a id="foldsim-f13"></a>
+[foldsim-f13](experimental-simulator-validation.md#foldsim-f13)
+
+<a id="foldsim-f14"></a>
+[foldsim-f14](experimental-simulator-validation.md#foldsim-f14)
+
+<a id="foldsim-f15"></a>
+[foldsim-f15](experimental-simulator-validation.md#foldsim-f15)
+
+<a id="foldsim-f16"></a>
+[foldsim-f16](experimental-simulator-validation.md#foldsim-f16)
 
 <a id="mass-f6"></a>
 [mass-f6](experimental-network-interconnect.md#mass-f6)

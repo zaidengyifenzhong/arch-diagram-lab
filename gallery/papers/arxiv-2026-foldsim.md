@@ -8,7 +8,7 @@
 
 [F3](#f3) · [F4](#f4) · [F5](#f5) · [F6](#f6) · [F7](#f7) · [实验轨](../../experimental/credits-arxiv-2026-foldsim.md)。
 
-精确 v1 共16幅编号图；本次非实验收录 F3–F7、实验收录 F9–F12。F1 框架原图含 FPGA LUT 实现/估算结果（[原文 p1](https://arxiv.org/pdf/2611.26472v1#page=1)）；F2 FAME 分类涉及既有工作图示来源（[原文 p2](https://arxiv.org/pdf/2611.26472v1#page=2)）；F8 自动选择流程含 Beacon 模型与具体 SLR 编译配置（[原文 p8](https://arxiv.org/pdf/2611.26472v1#page=8)），暂仅原文入口。F13–F16 的编译与评估输出待下一批；整图不混入非实验。
+精确 v1 共16幅编号图；非实验收录 F3–F7，实验收录 F9–F16，共13张全文原图。F1 框架原图含 FPGA LUT 实现/估算结果（[原文 p1](https://arxiv.org/pdf/2611.26472v1#page=1)）；F2 FAME 分类涉及既有工作图示来源（[原文 p2](https://arxiv.org/pdf/2611.26472v1#page=2)）；F8 自动选择流程含 Beacon 模型与具体 SLR 编译配置（[原文 p8](https://arxiv.org/pdf/2611.26472v1#page=8)），暂仅原文入口。上述三个编号图为原文入口，不计原图；F13–F16 的编译与评估输出归实验轨。
 
 ## F3
 

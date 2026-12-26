@@ -11159,7 +11159,7 @@
       ],
       "dpi": 432,
       "license": "CC-BY-4.0",
-      "review": "§V-B：两图基线分别为 Comm. Only（仅网络）、Comm. + Compute（计算与通信分离、单模型仿真），数据对照为 CHIPSIM 联合仿真，同质100芯粒 mesh 设置。横轴每 DNN 模型实例完成的推理次数，1次近似无 pipeline，增加推理次数增加利用率和重叠。本文强调相对基线延迟的差异（Table V 同类统计明确以基线为参照），F6 未单独写百分比公式；340% 不是硬件实测 MAPE，也不能解释为“准确率提升340%”。"
+      "review": "§V-B：两图基线分别为 Comm. Only（仅网络）、Comm. + Compute（计算与通信分离、单模型仿真），数据对照为 CHIPSIM 联合仿真，同质100芯粒 mesh 设置。横轴每 DNN 模型实例完成的推理次数，1次近似无 pipeline，增加推理次数增加利用率和重叠。本文强调相对基线延迟的差异（Table V 同类统计明确以基线为参照），F6 未单独写百分比公式；340% 不是硬件实测 MAPE，也不能解释为“准确率提升340%”。 直接用 F7（同为10次推理） 作反查：AlexNet 柱顶约710µs（联合）和240µs（Comm. Only），差值/基线约196%，差值/联合约66%；但 F6 左图同名 AlexNet 在10次处约258%，并不匹配196%。原文未交代足以复原两图聚合换算的细节；不要据此认定F6使用某个分母或两图完全相同的观测。"
     },
     {
       "id": "arxiv-2025-chipsim-f7",
@@ -12167,6 +12167,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.2：4 SMs→8 SMs 的未折叠逻辑估计7.26M→15.1M LUT，折叠类级 footprint 764k→853k，all classes约9.5×→18×；64→1024节点约15×→193×。该图类级统计不同于包含模拟 shell/内存等的整内核 F9/表4（8SM约16×）；每类节省为本组未折叠/折叠面积比，不能相加或无权求平均。纵轴LUT log，读取实际数量或明确倍率，不由柱高线性差推倍数。"
+    },
+    {
+      "id": "arxiv-2026-foldsim-f13",
+      "source_id": "arxiv-2026-foldsim",
+      "figure": "F13",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-foldsim-F13.png",
+      "sha256": "65de0eed00aca59f385e8b2a8dbd6dccbe68bcc5c04c4f0d9a3031a576c59777",
+      "width": 3048,
+      "height": 900,
+      "crop_box_pdf_points": [
+        52,
+        80,
+        560,
+        230
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.6：横条长度为每副本服务实例个数（对数），橙色标注例如 512→4 是目标实例总数→配方给定的物理副本数，而非512个物理单元。4SM/8SM lane每副本128/256，II=128/256，H=128.1/256.0；64节点最大37实例/副本但依赖令 II=45，H=81.6；1024节点状态分页令 II=5119，H=5198。下方 SLR groups、跨链路及 state 记录编译结果，Beacon 预计频率150、150、81 MHz对应建成200、172、85 MHz（a/b/d）；预测并非保证可布线。工程时间和设计吞吐不同。"
+    },
+    {
+      "id": "arxiv-2026-foldsim-f14",
+      "source_id": "arxiv-2026-foldsim",
+      "figure": "F14",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-foldsim-F14.png",
+      "sha256": "e6aa3031bda62a7d1a37d9e0bb0ea3933ccceed789d0af981497d76c3399fa75",
+      "width": 1458,
+      "height": 546,
+      "crop_box_pdf_points": [
+        53,
+        272,
+        296,
+        363
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3：横轴 Static/token，1为token基线；LUT、FF、wire delay、host cycles较低通常有利，但 clock MHz 提高有利，+14%/+21% 不是成本变差。Mid GPU的同类匹配静态II=19、token H=20；Full GPU H=32.1→22.2，正文同时指出两者class配置不同，虽段首称相同class/copy，不能把-31%全归因于排程机制。图中的比值和原始数值不是实测目标CPU速度；H与clock共同决定模拟速率。"
+    },
+    {
+      "id": "arxiv-2026-foldsim-f15",
+      "source_id": "arxiv-2026-foldsim",
+      "figure": "F15",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-foldsim-F15.png",
+      "sha256": "e17608729c0d2f68079549c2b05ad7e25da97dd451aff71c8e189025d78aa1f0",
+      "width": 1470,
+      "height": 888,
+      "crop_box_pdf_points": [
+        52,
+        391,
+        297,
+        539
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1/§5.3：F15(a)纵轴 FireSim 时间/ FoldSim 时间（等价吞吐比），11应用 small 1.12–1.26×、mid 1.06–1.22×，小/中GPU由Verilator H与routed FPGA clock组合；full GPU的FireSim无法fit单V80，虚线无对比值，FoldSim 93.7ns/target cycle单列。F15(b) FireSim引用[17] 256 FPGA、3.42M目标cycles/s vs FoldSim 1 V80、16.3k；每FPGA约13.4k vs16.3k，1.22×是归一化效率，整系统FoldSim吞吐约为FireSim的0.48%。不同设备/节点配置和网络工作负载，非受控同硬件测量；并非目标CPU执行加速。"
+    },
+    {
+      "id": "arxiv-2026-foldsim-f16",
+      "source_id": "arxiv-2026-foldsim",
+      "figure": "F16",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-foldsim-F16.png",
+      "sha256": "059d84f27818a3c7548b707ddc762e383f4cee57a5d043a3644fc473303d50a2",
+      "width": 1458,
+      "height": 534,
+      "crop_box_pdf_points": [
+        317,
+        271,
+        560,
+        360
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4：4SM将大部分状态5.0MB放入HBM节170 UltraRAM，但H 128→195（仅L2数组存HBM的实际routed image H=128.1）；8SM的9.7MB外移节179，H 256→261，较长调度较好隐藏宿主等待。64/1024节点HBM状态119MB/1.9GB，超过V80片内BRAM/URAM共86MB；64节点II45/H81.6，1024节点II5119/H5198。蓝/绿/紫组合是不同量纲（MB、数量、周期），同一log轴不能直接按高度比较；H不是目标DRAM速度，仍需宿主时钟f。"
     }
   ],
   "sources": {
@@ -14216,8 +14292,8 @@
       "url": "https://arxiv.org/pdf/2611.26472v1",
       "bytes": 3177423,
       "sha256": "0716a3681369c88274d9009ff553ba5c91b209edaac8fd941c1553e0df1b13c0",
-      "license_evidence": "Exact arXiv v1 abstract page https://arxiv.org/abs/2611.26472v1 declares CC BY 4.0; author-generated estimates, implementation outputs and comparisons, with FireSim published result explicitly credited in F9 caption. No separate third-party image credit.",
-      "modifications": "Complete F9–F12 cropped from exact physical pp9–10 at 432 dpi excluding overall caption; labels, legends, axes and routed-image annotations retained; no redraw or recolor.",
+      "license_evidence": "Exact arXiv v1 abstract page https://arxiv.org/abs/2611.26472v1 declares CC BY 4.0; author-generated estimates, implementation outputs and comparisons, with FireSim published result explicitly credited in F9 caption. No separate third-party image credit. F13–F16 from the same exact CC BY 4.0 v1 PDF; source and license previously verified. F15(b) combines author FoldSim result with explicitly attributed FireSim published data; author comparison chart, not a reused third-party figure.",
+      "modifications": "Complete F9–F12 cropped from exact physical pp9–10 at 432 dpi excluding overall caption; labels, legends, axes and routed-image annotations retained; no redraw or recolor. Complete F13–F16 cropped from physical p11 at 432 dpi with captions excluded; all panels, axes, legends and numbers retained; no redraw or recolor.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

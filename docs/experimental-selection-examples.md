@@ -188,3 +188,7 @@
 | FoldSim · 已布线内核的多类 FPGA 资源分解 | 多类型资源用共享容量分母、分别分面和柱顶合计，局部组件边界单独画；缺少时钟/布线证据不宣称所有设计可部署。 | [FoldSim F10](experimental-simulator-validation.md#foldsim-f10) |
 | FoldSim · 已布线的8-SM FPGA宿主放置结果 | 布局图注明工具输出、宿主器件和颜色含义，别当目标芯片图；把资源及时间结果另图和版本说明。 | [FoldSim F11](experimental-simulator-validation.md#foldsim-f11) |
 | FoldSim · 层级折叠前后的 LUT 对数资源比较 | 用对数绝对资源并标明配对和各倍数分母；将类级统计与整体已布线资源区分，并注明未折叠是估算。 | [FoldSim F12](experimental-simulator-validation.md#foldsim-f12) |
+| FoldSim · 编译实例复用、计划 II 与实测 H | 配方输入（实例→副本）、编译结果、计划II、真实H与频率预估/实现分别用独立标记；数量跨度大用对数，不把计划排程等同实际性能。 | [FoldSim F13](experimental-simulator-validation.md#foldsim-f13) |
+| FoldSim · 静态调度相对token调度的资源与周期差异 | 归一化柱画出共同1参考线、标指标方向、原始值与配对基线；配置不匹配时显式降格为方案比较，不写成控制变量消融。 | [FoldSim F14](experimental-simulator-validation.md#foldsim-f14) |
+| FoldSim · FireSim 相对吞吐与每 FPGA 归一化 | 相对图注明比值方向、固定负载与缺失基线；总吞吐、设备数量及单位设备成本分面，归一化指标不替代绝对指标。 | [FoldSim F15](experimental-simulator-validation.md#foldsim-f15) |
+| FoldSim · 状态虚拟化的宿主存储与目标周期代价 | 多资源/延迟权衡优先用分面、明确绝对值、存储位置与对照；用II/H对比展示等待开销，避免把计划间隔和实际速率混同。 | [FoldSim F16](experimental-simulator-validation.md#foldsim-f16) |

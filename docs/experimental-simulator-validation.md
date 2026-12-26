@@ -326,3 +326,79 @@
 **数据 → 画法：** 用对数绝对资源并标明配对和各倍数分母；将类级统计与整体已布线资源区分，并注明未折叠是估算。 同源对读 [F3 映射方案](../gallery/papers/arxiv-2026-foldsim.md#f3)、[F4 目标与宿主周期](../gallery/papers/arxiv-2026-foldsim.md#f4)、[F5 层级折叠](../gallery/papers/arxiv-2026-foldsim.md#f5)、[F6 状态搬运](../gallery/papers/arxiv-2026-foldsim.md#f6)、[F7 目标内存计时](../gallery/papers/arxiv-2026-foldsim.md#f7)。
 
 </details>
+
+<a id="foldsim-f13"></a>
+## 原图卡：FoldSim · 编译实例复用、计划 II 与实测 H
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四个规模的编译结果、每副本服务实例数、各class副本数、II/H、SLR跨链路、状态及估算/布线频率](../experimental/assets/arxiv-2026-foldsim-F13.png)](../experimental/assets/arxiv-2026-foldsim-F13.png)
+
+**F13，物理 p11，arXiv:2611.26472v1，样本外单 FPGA 层次折叠的 cycle-exact RTL 模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-foldsim.md#foldsim-f13) · [原文](https://arxiv.org/pdf/2611.26472v1#page=11)。
+
+**先看图：** 每副本服务实例的最大值是否等于整系统实际每目标周期的宿主周期数 H？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.6：横条长度为每副本服务实例个数（对数），橙色标注例如 512→4 是目标实例总数→配方给定的物理副本数，而非512个物理单元。4SM/8SM lane每副本128/256，II=128/256，H=128.1/256.0；64节点最大37实例/副本但依赖令 II=45，H=81.6；1024节点状态分页令 II=5119，H=5198。下方 SLR groups、跨链路及 state 记录编译结果，Beacon 预计频率150、150、81 MHz对应建成200、172、85 MHz（a/b/d）；预测并非保证可布线。工程时间和设计吞吐不同。
+
+**数据 → 画法：** 配方输入（实例→副本）、编译结果、计划II、真实H与频率预估/实现分别用独立标记；数量跨度大用对数，不把计划排程等同实际性能。 同源对读 [F3 映射方案](../gallery/papers/arxiv-2026-foldsim.md#f3)、[F4 目标与宿主周期](../gallery/papers/arxiv-2026-foldsim.md#f4)、[F5 层级折叠](../gallery/papers/arxiv-2026-foldsim.md#f5)、[F6 状态搬运](../gallery/papers/arxiv-2026-foldsim.md#f6)、[F7 目标内存计时](../gallery/papers/arxiv-2026-foldsim.md#f7)。
+
+</details>
+
+<a id="foldsim-f14"></a>
+## 原图卡：FoldSim · 静态调度相对token调度的资源与周期差异
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Mid GPU和Full GPU两面板的Static/token比值（LUT、FF、wire delay、clock、host cycles）](../experimental/assets/arxiv-2026-foldsim-F14.png)](../experimental/assets/arxiv-2026-foldsim-F14.png)
+
+**F14，物理 p11，arXiv:2611.26472v1，样本外单 FPGA 层次折叠的 cycle-exact RTL 模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-foldsim.md#foldsim-f14) · [原文](https://arxiv.org/pdf/2611.26472v1#page=11)。
+
+**先看图：** 每条蓝柱都越小越好吗？Full GPU 的 -31% 是否是严格同类配置的消融？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3：横轴 Static/token，1为token基线；LUT、FF、wire delay、host cycles较低通常有利，但 clock MHz 提高有利，+14%/+21% 不是成本变差。Mid GPU的同类匹配静态II=19、token H=20；Full GPU H=32.1→22.2，正文同时指出两者class配置不同，虽段首称相同class/copy，不能把-31%全归因于排程机制。图中的比值和原始数值不是实测目标CPU速度；H与clock共同决定模拟速率。
+
+**数据 → 画法：** 归一化柱画出共同1参考线、标指标方向、原始值与配对基线；配置不匹配时显式降格为方案比较，不写成控制变量消融。 同源对读 [F3 映射方案](../gallery/papers/arxiv-2026-foldsim.md#f3)、[F4 目标与宿主周期](../gallery/papers/arxiv-2026-foldsim.md#f4)、[F5 层级折叠](../gallery/papers/arxiv-2026-foldsim.md#f5)、[F6 状态搬运](../gallery/papers/arxiv-2026-foldsim.md#f6)、[F7 目标内存计时](../gallery/papers/arxiv-2026-foldsim.md#f7)。
+
+</details>
+
+<a id="foldsim-f15"></a>
+## 原图卡：FoldSim · FireSim 相对吞吐与每 FPGA 归一化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Small/Mid GPU应用逐项FireSim/FoldSim每目标周期时间比，以及1024节点FPGA数、目标周期/s、每FPGA周期/s](../experimental/assets/arxiv-2026-foldsim-F15.png)](../experimental/assets/arxiv-2026-foldsim-F15.png)
+
+**F15，物理 p11，arXiv:2611.26472v1，样本外单 FPGA 层次折叠的 cycle-exact RTL 模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-foldsim.md#foldsim-f15) · [原文](https://arxiv.org/pdf/2611.26472v1#page=11)。
+
+**先看图：** 每FPGA吞吐超过FireSim约1.22×，是否表示1024节点的全系统仿真更快？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1/§5.3：F15(a)纵轴 FireSim 时间/ FoldSim 时间（等价吞吐比），11应用 small 1.12–1.26×、mid 1.06–1.22×，小/中GPU由Verilator H与routed FPGA clock组合；full GPU的FireSim无法fit单V80，虚线无对比值，FoldSim 93.7ns/target cycle单列。F15(b) FireSim引用[17] 256 FPGA、3.42M目标cycles/s vs FoldSim 1 V80、16.3k；每FPGA约13.4k vs16.3k，1.22×是归一化效率，整系统FoldSim吞吐约为FireSim的0.48%。不同设备/节点配置和网络工作负载，非受控同硬件测量；并非目标CPU执行加速。
+
+**数据 → 画法：** 相对图注明比值方向、固定负载与缺失基线；总吞吐、设备数量及单位设备成本分面，归一化指标不替代绝对指标。 同源对读 [F3 映射方案](../gallery/papers/arxiv-2026-foldsim.md#f3)、[F4 目标与宿主周期](../gallery/papers/arxiv-2026-foldsim.md#f4)、[F5 层级折叠](../gallery/papers/arxiv-2026-foldsim.md#f5)、[F6 状态搬运](../gallery/papers/arxiv-2026-foldsim.md#f6)、[F7 目标内存计时](../gallery/papers/arxiv-2026-foldsim.md#f7)。
+
+</details>
+
+<a id="foldsim-f16"></a>
+## 原图卡：FoldSim · 状态虚拟化的宿主存储与目标周期代价
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![4/8 SM on-chip对HBM、64/1024节点HBM情况下的state MB、UltraRAM个数、II与H对数柱](../experimental/assets/arxiv-2026-foldsim-F16.png)](../experimental/assets/arxiv-2026-foldsim-F16.png)
+
+**F16，物理 p11，arXiv:2611.26472v1，样本外单 FPGA 层次折叠的 cycle-exact RTL 模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-foldsim.md#foldsim-f16) · [原文](https://arxiv.org/pdf/2611.26472v1#page=11)。
+
+**先看图：** 把状态从片内迁往HBM，节省UltraRAM是否自动意味着更快模拟？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.4：4SM将大部分状态5.0MB放入HBM节170 UltraRAM，但H 128→195（仅L2数组存HBM的实际routed image H=128.1）；8SM的9.7MB外移节179，H 256→261，较长调度较好隐藏宿主等待。64/1024节点HBM状态119MB/1.9GB，超过V80片内BRAM/URAM共86MB；64节点II45/H81.6，1024节点II5119/H5198。蓝/绿/紫组合是不同量纲（MB、数量、周期），同一log轴不能直接按高度比较；H不是目标DRAM速度，仍需宿主时钟f。
+
+**数据 → 画法：** 多资源/延迟权衡优先用分面、明确绝对值、存储位置与对照；用II/H对比展示等待开销，避免把计划间隔和实际速率混同。 同源对读 [F3 映射方案](../gallery/papers/arxiv-2026-foldsim.md#f3)、[F4 目标与宿主周期](../gallery/papers/arxiv-2026-foldsim.md#f4)、[F5 层级折叠](../gallery/papers/arxiv-2026-foldsim.md#f5)、[F6 状态搬运](../gallery/papers/arxiv-2026-foldsim.md#f6)、[F7 目标内存计时](../gallery/papers/arxiv-2026-foldsim.md#f7)。
+
+</details>
