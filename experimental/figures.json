@@ -9748,6 +9748,106 @@
       "dpi": 432,
       "license": "CC-BY-2.5",
       "review": "§V RQ4：上行 pass@1，下行 pass@5，左为7类错误，右为5个长度组；每个面板橙色 AssertSolver 与青色 SFT。径向刻度并非从0开始，面积受轴顺序、维度和径向范围影响；左右面积不能比。正文指出 pass@1多数场景改善、150–200行区间例外；pass@5部分小幅下降。F5 图注写 STF，正文和图例写 SFT，沿原图保留。"
+    },
+    {
+      "id": "arxiv-2025-parallel-gpu-f1",
+      "source_id": "arxiv-2025-parallel-gpu",
+      "figure": "F1",
+      "physical_page": 1,
+      "asset": "assets/arxiv-2025-parallel-gpu-F1.png",
+      "sha256": "11045f388e61f6d608f34687819bd3f77d33736c2053359fca54fba58a0b4eea",
+      "width": 1446,
+      "height": 624,
+      "crop_box_pdf_points": [
+        318,
+        216,
+        559,
+        320
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§1：每个 workload 的单线程 Accel-Sim 执行时间（秒），并非目标 GPU 的运行秒数。lud 的标签为1200秒，nn为19秒；lavaMD 跨过五天。图内具体数值帮助发现目标模型不同负载的模拟成本跨度。不能把同一工作负载的柱高解释为目标硬件性能。"
+    },
+    {
+      "id": "arxiv-2025-parallel-gpu-f4",
+      "source_id": "arxiv-2025-parallel-gpu",
+      "figure": "F4",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2025-parallel-gpu-F4.png",
+      "sha256": "d70300eb97e6a5a264594dfc3e222980f2ed354aca41c5d16dc4c4d7da1cb1eb",
+      "width": 1446,
+      "height": 576,
+      "crop_box_pdf_points": [
+        318,
+        82,
+        559,
+        178
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§3：Gperftools 在 Table 3 宿主、目标 RTX 3080 Ti、hotspot 负载下采样。main 与 cycle 的99.2%为嵌套调用关系；SM.cycle 93.1%、issueBlocksToSMs 2.9%、memPartition.DramCycle 1.8%、其他1.4%合计99.2%，不是目标GPU硬件时间份额。该测量用于选择并行化热点，不证明对所有工作负载都适用。"
+    },
+    {
+      "id": "arxiv-2025-parallel-gpu-f5",
+      "source_id": "arxiv-2025-parallel-gpu",
+      "figure": "F5",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2025-parallel-gpu-F5.png",
+      "sha256": "4205201090f879a9ff1cb57f9876065d101af24d65a46a3204c18a01c94e09aa",
+      "width": 3036,
+      "height": 1050,
+      "crop_box_pdf_points": [
+        53,
+        81,
+        559,
+        256
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§4.2：2/4/8/16/24线程平均加速分别1.72、2.64、3.95、5.83、7.08倍，基准均为同 workload 单线程模拟；16线程平均效率约5.83/16=0.36，24线程约7.08/24=0.30。lavaMD 16线程约14倍而myocyte几乎不获益。图是宿主模拟吞吐比较，不验证目标硬件模型本身准确性；平均的具体聚合方法原图未注明。"
+    },
+    {
+      "id": "arxiv-2025-parallel-gpu-f6",
+      "source_id": "arxiv-2025-parallel-gpu",
+      "figure": "F6",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2025-parallel-gpu-F6.png",
+      "sha256": "376e8a695315ae8536db2cddbe8f01dce83f2a3309eec196d2bec6d94b725ee6",
+      "width": 3036,
+      "height": 1050,
+      "crop_box_pdf_points": [
+        53,
+        285,
+        559,
+        460
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§4.3：static/dynamic 均使用粒度1。cut_1 两线程静态0.97倍、动态1.61倍；均衡负载例如 lavaMD、cut_2 各线程数量的静态调度更有利，而 sssp 随线程数变化。所有比值均以单线程模拟为分母，不是dynamic/static直接比，更不是目标GPU调度器的效果。"
+    },
+    {
+      "id": "arxiv-2025-parallel-gpu-f7",
+      "source_id": "arxiv-2025-parallel-gpu",
+      "figure": "F7",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2025-parallel-gpu-F7.png",
+      "sha256": "d37dfee574bedf3f46de638d2027359b6bb5a684a8e5d9f35c7d2ab3caf0a125",
+      "width": 1470,
+      "height": 858,
+      "crop_box_pdf_points": [
+        53,
+        500,
+        298,
+        643
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§4.2：myocyte 每个 kernel 仅2个 CTA（线程块）；文中目标 GPU 有80个SM，CTA轮转分配，故仅2个SM活跃时对其余SM的并行执行并无收益。F7纵轴是每kernel CTA数量，不是实际并行运行的宿主线程数量；多kernel如何汇总未由图注明确。F5/F6才是性能测量；高 CTA 数不保证高速度比，因为调度开销和不均衡仍会影响宿主。"
     }
   ],
   "sources": {
@@ -11482,6 +11582,24 @@
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/2.5/",
       "license_evidence_url": "https://eprints.whiterose.ac.uk/id/eprint/225387/"
+    },
+    "arxiv-2025-parallel-gpu": {
+      "title": "Parallelizing a modern GPU simulator",
+      "authors": [
+        "Rodrigo Huerta",
+        "Antonio González"
+      ],
+      "version": "arXiv:2502.14691v1, 20 February 2025, six-page preprint; formal publication edition not asserted",
+      "doi": "10.48550/arXiv.2502.14691",
+      "url": "https://arxiv.org/pdf/2502.14691v1",
+      "bytes": 701556,
+      "sha256": "deb1f61451989556e62fd373a61da007a8553d58e1659365bfa65944085d35a1",
+      "license_evidence": "Exact version abs Rights to this article: CC BY-SA 4.0. F1/F4–F7 chart pages, captions, body checked; no separate third-party credit.",
+      "modifications": "Whole F1/F4–F7 cropped at 432 dpi, captions excluded; cropped rasters and adaptations shared under CC BY-SA 4.0.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license_evidence_url": "https://arxiv.org/abs/2502.14691v1"
     }
   }
 }

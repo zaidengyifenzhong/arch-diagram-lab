@@ -630,3 +630,22 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 若强调总耗时来源，用共同时间轴堆叠事件段，图区分估计执行时间与实际编译耗时；细段应有可辨图例。 对读 [Q-Pilot 的阵列连接、编译流程和移动调度示意](../gallery/papers/dac-2024-qpilot.md#图号导航)。
 
 </details>
+
+<a id="parallel-gpu-f1"></a>
+## 原图卡：Parallel GPU：模拟耗时的数量级跨度
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F1 不同 workload 的单线程宿主运行秒数，对数纵轴。](../experimental/assets/arxiv-2025-parallel-gpu-F1.png)](../experimental/assets/arxiv-2025-parallel-gpu-F1.png)
+
+**F1，物理 p1，arXiv:2502.14691v1，样本外 GPU 模拟器并行化实验轨。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2025-parallel-gpu.md#parallel-gpu-f1) · [原文](https://arxiv.org/pdf/2502.14691v1#page=1)。
+
+**先看图：** 柱高到底表示目标程序执行时间还是模拟器在真实宿主消耗的时间？
+
+<details><summary>核对答案与选图建议</summary>
+
+§1：每个 workload 的单线程 Accel-Sim 执行时间（秒），并非目标 GPU 的运行秒数。lud 的标签为1200秒，nn为19秒；lavaMD 跨过五天。图内具体数值帮助发现目标模型不同负载的模拟成本跨度。不能把同一工作负载的柱高解释为目标硬件性能。
+
+**数据 → 画法：** 耗时跨度大时用对数柱图配精确数值，明确宿主计时与目标时钟，两者不要混用。 对读同版[目标GPU整体F2](../gallery/papers/arxiv-2025-parallel-gpu.md#f2)与[SM组织F3](../gallery/papers/arxiv-2025-parallel-gpu.md#f3)（原图、署名及物理页）。
+
+</details>

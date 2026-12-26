@@ -8857,6 +8857,58 @@
       "source_url": "https://doi.org/10.1145/3779212.3790229",
       "width": 1452,
       "source_note": "附录 B.2：图左逻辑 tile 为 [16,256] 与 [32,256]，输出 [16,32]。图右将其改为适配模型中 16×16 物理计算 tile 的流与张量数据类型；Bufferize、Repeat、Streamify 明示缓冲和重复使用，Map 后 Accum 进行逐元素加法，输出流形状 [4,1,2]、tile [16,16]。左到右的粗箭头是图变换而非一次传输或时间推进。与 §4.5/F8 的 HDL 校验相联系，但图本身没有周期标尺，也没有证明实际硬件中每节点必须是独立流水级。"
+    },
+    {
+      "id": "arxiv-2025-parallel-gpu-F2-746c6b7191b6fdd7",
+      "asset": "assets/arxiv-2025-parallel-gpu-F2-746c6b7191b6fdd7.png",
+      "paper_id": "arxiv-2025-parallel-gpu",
+      "paper_short": "Parallel GPU · arXiv v1 · 样本外补充",
+      "paper_title": "Parallelizing a modern GPU simulator",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "目标GPU的SM—互连—内存分区层级",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 1386,
+      "height": 918,
+      "source_url": "https://arxiv.org/pdf/2502.14691v1",
+      "source_page_url": "https://arxiv.org/pdf/2502.14691v1#page=2",
+      "source_version": "arXiv:2502.14691v1, 20 February 2025, 6-page preprint",
+      "license_name": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; main caption excluded; labels and colors unchanged. Cropped raster and adaptations under CC BY-SA 4.0.",
+      "attribution": "Rodrigo Huerta and Antonio González. Parallelizing a modern GPU simulator. arXiv:2502.14691v1, 20 February 2025, 6-page preprint. DOI: https://doi.org/10.48550/arXiv.2502.14691. Source: https://arxiv.org/pdf/2502.14691v1. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/; exact version page https://arxiv.org/abs/2502.14691v1. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; main caption excluded; labels and colors unchanged. Cropped raster and adaptations under CC BY-SA 4.0. No endorsement implied.",
+      "alt_text": "F2多SM与互连、含两子分区的memory partition及VRAM；红色轮廓圈选SM。",
+      "source_note": "§3：图的上下层级属于目标GPU而非模拟器端的软件实例。各SM连接到共享互连，memory partition分为两个带L2的sub-partition，底端VRAM；省略号表示重复结构，数量需看Table 1（80 SM、24 memory partition），不从画出的格数估计。红框圈选拟并行化的SM；§4.2实际扫描2–24宿主线程，其数量不是80个目标SM。",
+      "reuse_notice": "改编作品须以 CC BY-SA 4.0 相同许可共享。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "paper_notice": "本页F2/F3为完整非实验原图；F1/F4–F7归入独立实验轨。裁切栅格化按 CC BY-SA 4.0 共享。"
+    },
+    {
+      "id": "arxiv-2025-parallel-gpu-F3-12e0e316a88731a2",
+      "asset": "assets/arxiv-2025-parallel-gpu-F3-12e0e316a88731a2.png",
+      "paper_id": "arxiv-2025-parallel-gpu",
+      "paper_short": "Parallel GPU · arXiv v1 · 样本外补充",
+      "paper_title": "Parallelizing a modern GPU simulator",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "SM内部四个重复子核及共享资源",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1104,
+      "height": 1452,
+      "source_url": "https://arxiv.org/pdf/2502.14691v1",
+      "source_page_url": "https://arxiv.org/pdf/2502.14691v1#page=3",
+      "source_version": "arXiv:2502.14691v1, 20 February 2025, 6-page preprint",
+      "license_name": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; main caption excluded; labels and colors unchanged. Cropped raster and adaptations under CC BY-SA 4.0.",
+      "attribution": "Rodrigo Huerta and Antonio González. Parallelizing a modern GPU simulator. arXiv:2502.14691v1, 20 February 2025, 6-page preprint. DOI: https://doi.org/10.48550/arXiv.2502.14691. Source: https://arxiv.org/pdf/2502.14691v1. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/; exact version page https://arxiv.org/abs/2502.14691v1. Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; main caption excluded; labels and colors unchanged. Cropped raster and adaptations under CC BY-SA 4.0. No endorsement implied.",
+      "alt_text": "F3单SM内四个sub-core，每个含L0/Fetch/Decode/Issue Scheduler/Register File/Execution Units，底部共享资源。",
+      "source_note": "§3：四个sub-core各自有取指、译码、发射、寄存器与执行单元，底部L1指令缓存、共享执行单元以及L1数据/纹理缓存/Shared Memory属于共享区域。图以包围和重复表示资源层级；内部无阶段连线，不能把竖直排列当作逐级固定周期，也不能把四个sub-core当成宿主OpenMP线程。Algorithm 1在SM层循环调用，F4测量的是宿主软件调用耗时。",
+      "reuse_notice": "改编作品须以 CC BY-SA 4.0 相同许可共享。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "paper_notice": "本页F2/F3为完整非实验原图；F1/F4–F7归入独立实验轨。裁切栅格化按 CC BY-SA 4.0 共享。"
     }
   ],
   "paper_objects": [
@@ -9329,6 +9381,11 @@
       "paper_id": "dac-2026-gpower",
       "object_group": "模拟器与仿真平台",
       "specific_object": "GPU体系结构事件驱动的功率建模与跨芯片模型迁移"
+    },
+    {
+      "paper_id": "arxiv-2025-parallel-gpu",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "GPU模拟器目标硬件层次与宿主SM并行化"
     }
   ],
   "reading_guides": [
@@ -13057,7 +13114,31 @@
           "url": "https://arxiv.org/pdf/2608.06870v1#page=4"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2025-parallel-gpu",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "GPU模拟器目标硬件层次与宿主SM并行化",
+      "conditional_design_advice": "目标硬件层级与宿主线程映射分开，剖析树充当性能证据而非架构图。",
+      "this_paper_figure_sequence": "F1宿主耗时 → F2 GPU目标架构 → F3 SM局部结构 → F4宿主剖析 → F5/F6宿主线程实验 → F7 CTA数量解释",
+      "source_ambiguity_or_scope": "6页 arXiv v1，F2/F3非实验；F1/F4–F7独立实验轨，不宣称正式会议版。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            2
+          ],
+          "url": "https://arxiv.org/pdf/2502.14691v1#page=2"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2502.14691v1#page=3"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录94篇论文的398个非实验图示条目（395个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／225条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power 共50篇／173条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录95篇论文的400个非实验图示条目（397个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／225条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU 共51篇／175条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

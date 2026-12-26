@@ -336,5 +336,6 @@
   "ossim-live-modeled-time": "docs/design-data-paths.md#ossim-live-modeled-time",
   "ossim-table2-e2e": "docs/design-data-paths.md#ossim-table2-e2e",
   "gpower-model-transfer": "docs/design-data-paths.md#gpower-model-transfer",
-  "step-hierarchical-tiling": "docs/design-data-paths.md#step-hierarchical-tiling"
+  "step-hierarchical-tiling": "docs/design-data-paths.md#step-hierarchical-tiling",
+  "parallel-gpu-hardware-and-host": "docs/design-data-paths.md#parallel-gpu-hardware-and-host"
 }

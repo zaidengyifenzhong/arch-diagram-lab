@@ -10,7 +10,10 @@ from urllib.parse import urlsplit
 
 NC_SA = 'CC BY-NC-SA 4.0'
 NC_NOTICE = '仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。'
+SA = 'CC BY-SA 4.0'
+SA_NOTICE = '改编作品须以 CC BY-SA 4.0 相同许可共享。'
 LICENSES = {
+    SA: 'https://creativecommons.org/licenses/by-sa/4.0/',
     NC_SA: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
     'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
     'CC BY 2.5': 'https://creativecommons.org/licenses/by/2.5/',
@@ -150,6 +153,9 @@ def validate(data, root, approvals=None):
                 fail('NC-SA license URL and explicit public reuse notice required')
             if f.get('adaptation_license_url') != LICENSES[NC_SA]:
                 fail('NC-SA same-license adaptation statement required')
+        if f['license_name'] == SA:
+            if f['license_url'] != LICENSES[SA] or f.get('reuse_notice') != SA_NOTICE or f.get('adaptation_license_url') != LICENSES[SA]:
+                fail('BY-SA same-license adaptation notice required')
         info = png_info(asset_path(root, f['asset']))
         if (info['width'], info['height']) != (f['width'], f['height']):
             fail('PNG dimensions do not match metadata')
@@ -179,6 +185,9 @@ def validate(data, root, approvals=None):
                     fail('NC-SA approval must bind same-license adaptations')
                 if a.get('source_version_license_verified') is not True:
                     fail('exact source version NC-SA license verification required')
+            if f['license_name'] == SA:
+                if a.get('sharealike_compliance') is not True or a.get('source_version_license_verified') is not True or a.get('adaptation_license_url') != LICENSES[SA]:
+                    fail('BY-SA exact-version permission and share-alike approval required')
             if LICENSES.get(f['license_name']) != f['license_url']:
                 fail('license is not in this conservative export policy')
         results.append({'id': f['id'], 'asset': f['asset'], **info})

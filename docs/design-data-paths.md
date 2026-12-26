@@ -664,3 +664,40 @@ F1、F4保持输入ISA描述与guest binary不变，观察编译期和运行期�
 **选图建议：** 需要解释编译或分块变换时，将前后两张图放在同一画面、保留算子名和逻辑/物理形状，在变换箭头上标语义，不用连续时序箭头暗示实际执行。 [对读 F8 的同配置模拟校验](experimental-tradeoffs.md#step-f8)。
 
 </details>
+
+<a id="parallel-gpu-hardware-and-host"></a>
+## 121. Parallel GPU：目标硬件与宿主并行化边界
+
+先看目标GPU和SM内部结构，再去[实验原图](../experimental/credits-arxiv-2025-parallel-gpu.md)确认宿主模拟器花费时间的部分；图中红框不是实验结果。
+
+### F2：目标GPU的SM—互连—内存分区层级
+
+[![F2多SM与互连、含两子分区的memory partition及VRAM；红色轮廓圈选SM。](../gallery/assets/arxiv-2025-parallel-gpu-F2-746c6b7191b6fdd7.png)](../gallery/papers/arxiv-2025-parallel-gpu.md#f2)
+
+*样本外原图 · Parallel GPU · arXiv v1 · 样本外补充 · 物理 p2 · CC BY-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-parallel-gpu.md#f2) · [原文](https://arxiv.org/pdf/2502.14691v1#page=2)*
+
+**先看图：** 红框圈住的SM是并行化对象，是否意味着宿主创建同样数量的线程？
+
+<details><summary>核对答案与画法</summary>
+
+§3：图的上下层级属于目标GPU而非模拟器端的软件实例。各SM连接到共享互连，memory partition分为两个带L2的sub-partition，底端VRAM；省略号表示重复结构，数量需看Table 1（80 SM、24 memory partition），不从画出的格数估计。红框圈选拟并行化的SM；§4.2实际扫描2–24宿主线程，其数量不是80个目标SM。
+
+**选图建议：** 画目标系统总览时先标组件和连接，再以轮廓标指出模型处理区域；宿主线程数量单独说明。
+
+</details>
+
+### F3：SM内部四个重复子核及共享资源
+
+[![F3单SM内四个sub-core，每个含L0/Fetch/Decode/Issue Scheduler/Register File/Execution Units，底部共享资源。](../gallery/assets/arxiv-2025-parallel-gpu-F3-12e0e316a88731a2.png)](../gallery/papers/arxiv-2025-parallel-gpu.md#f3)
+
+*样本外原图 · Parallel GPU · arXiv v1 · 样本外补充 · 物理 p3 · CC BY-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-parallel-gpu.md#f3) · [原文](https://arxiv.org/pdf/2502.14691v1#page=3)*
+
+**先看图：** F3中的四组重复方框表示四个计算阶段，还是同一层级的四个子核？
+
+<details><summary>核对答案与画法</summary>
+
+§3：四个sub-core各自有取指、译码、发射、寄存器与执行单元，底部L1指令缓存、共享执行单元以及L1数据/纹理缓存/Shared Memory属于共享区域。图以包围和重复表示资源层级；内部无阶段连线，不能把竖直排列当作逐级固定周期，也不能把四个sub-core当成宿主OpenMP线程。Algorithm 1在SM层循环调用，F4测量的是宿主软件调用耗时。
+
+**选图建议：** 局部结构放大图保持与总览一致的组件名称；用边界清晰区分私有和共享资源，时序规则另画。
+
+</details>

@@ -18,7 +18,10 @@ def check():
         assert len(source['sha256']) == 64
         if source.get('provenance_type') == 'arxiv_pdf':
             assert re.fullmatch(r'https://arxiv\.org/pdf/\d{4}\.\d{4,5}v[1-9]\d*', source['url'])
-            assert source['license_url'] in ('https://creativecommons.org/licenses/by/4.0/', 'https://creativecommons.org/licenses/by/2.5/', 'https://creativecommons.org/licenses/by-nc-sa/4.0/', 'https://creativecommons.org/publicdomain/zero/1.0/')
+            assert source['license_url'] in ('https://creativecommons.org/licenses/by/4.0/', 'https://creativecommons.org/licenses/by/2.5/', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://creativecommons.org/licenses/by-nc-sa/4.0/', 'https://creativecommons.org/publicdomain/zero/1.0/')
+            if source['license_url'] == 'https://creativecommons.org/licenses/by-sa/4.0/':
+                assert source['adaptation_license_url'] == source['license_url']
+                assert source['license_evidence_url'] == source['url'].replace('/pdf/', '/abs/')
             if source['license_url'] == 'https://creativecommons.org/licenses/by/2.5/':
                 assert urlsplit(source['license_evidence_url']).scheme == 'https'
             assert 'git_blob' not in source
@@ -69,10 +72,13 @@ def check():
         expected_license = {
             'https://creativecommons.org/licenses/by/4.0/': 'CC-BY-4.0',
             'https://creativecommons.org/licenses/by/2.5/': 'CC-BY-2.5',
+            'https://creativecommons.org/licenses/by-sa/4.0/': 'CC-BY-SA-4.0',
             'https://creativecommons.org/licenses/by-nc-sa/4.0/': 'CC-BY-NC-SA-4.0',
             'https://creativecommons.org/publicdomain/zero/1.0/': 'CC0-1.0',
         }.get(data['sources'][f['source_id']].get('license_url'), 'CC-BY-4.0')
         assert f['license'] == expected_license
+        if expected_license == 'CC-BY-SA-4.0':
+            assert f['adaptation_license_url'] == data['sources'][f['source_id']]['license_url']
         assert f['physical_page'] > 0 and f['dpi'] > 0
         x0, y0, x1, y1 = f['crop_box_pdf_points']
         assert 0 <= x0 < x1 and 0 <= y0 < y1

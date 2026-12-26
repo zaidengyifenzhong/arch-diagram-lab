@@ -26,6 +26,7 @@ SUPPLEMENTAL_LINKS = {
 # Supplemental IDs have no canonical fixed-sample row. These are browsing
 # associations only, not additions to catalog/papers.json or coverage totals.
 EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
+    'arxiv-2025-parallel-gpu': '模拟器与仿真平台',
     'dac-2026-gpower': '模拟器与仿真平台',
     'arxiv-2026-scalesim-tpu': '模拟器与仿真平台',
     'wcet-2023-processor-timing': '模拟器与仿真平台',

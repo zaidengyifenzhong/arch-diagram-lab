@@ -226,3 +226,8 @@
 | AssertSolver：20次采样下成功数的分布 | 离散计数分布用并列柱；跨数量级可用对数纵轴，务必标出零频数处理与每个样例的重复数。 | [AssertSolver F3](experimental-tradeoffs.md#assertsolver-f3) |
 | AssertSolver：按错误类型和代码长度画分类点图 | 类别对比用小倍图与形状编码；保持同指标刻度可比，报告每组样本量；点图适合避免暗示连续关系。 | [AssertSolver F4](experimental-tradeoffs.md#assertsolver-f4) |
 | AssertSolver：同一类别集合的雷达图比较两种训练模型 | 雷达图适合展示同组类别轮廓，精确差异用并列点图；明确径向起点、指标口径及维度，不能把多边形面积当平均分。 | [AssertSolver F5](experimental-tradeoffs.md#assertsolver-f5) |
+| Parallel GPU：模拟耗时的数量级跨度 | 耗时跨度大时用对数柱图配精确数值，明确宿主计时与目标时钟，两者不要混用。 | [Parallel-GPU F1](experimental-time.md#parallel-gpu-f1) |
+| Parallel GPU：用宿主剖析树找并行化对象 | 有调用关系的剖析占比用树或火焰图；注明父子节点含义与总分母，不能叠加父层和子层。 | [Parallel-GPU F4](experimental-tradeoffs.md#parallel-gpu-f4) |
+| Parallel GPU：宿主线程数扩展的工作负载分组 | 同一负载的线程扫描用分组柱或线；标记1倍基准，同时报告宿主资源数量而非只给最高速度比。 | [Parallel-GPU F5](experimental-tradeoffs.md#parallel-gpu-f5) |
+| Parallel GPU：调度策略与线程数的交互作用 | 两个因素交叉时在同工作负载下成组显示，注意基准一致并给出反例；避免跨工作负载的平均掩盖交互。 | [Parallel-GPU F6](experimental-tradeoffs.md#parallel-gpu-f6) |
+| Parallel GPU：工作负载可并行性解释图 | 用工作负载描述图解释性能反例，输入/结构性数量与输出性能分开画；说明聚合口径，不把相关当因果。 | [Parallel-GPU F7](experimental-tradeoffs.md#parallel-gpu-f7) |

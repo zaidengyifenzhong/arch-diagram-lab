@@ -953,3 +953,79 @@
 **数据 → 画法：** 雷达图适合展示同组类别轮廓，精确差异用并列点图；明确径向起点、指标口径及维度，不能把多边形面积当平均分。 对读 [F1：断言触发位置与错误位置](../gallery/papers/dac-2025-rights.md#f1)，图示是任务语义，指标是测试集上的模型解答情况。
 
 </details>
+
+<a id="parallel-gpu-f4"></a>
+## 原图卡：Parallel GPU：用宿主剖析树找并行化对象
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F4 宿主 CPU profiler 的 main/cycle/SM 和内存相关函数执行时间占比。](../experimental/assets/arxiv-2025-parallel-gpu-F4.png)](../experimental/assets/arxiv-2025-parallel-gpu-F4.png)
+
+**F4，物理 p3，arXiv:2502.14691v1，样本外 GPU 模拟器并行化实验轨。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2025-parallel-gpu.md#parallel-gpu-f4) · [原文](https://arxiv.org/pdf/2502.14691v1#page=3)。
+
+**先看图：** 为何作者画GPU硬件 F2/F3 后，还要用剖析树指出 SM 的93.1%？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3：Gperftools 在 Table 3 宿主、目标 RTX 3080 Ti、hotspot 负载下采样。main 与 cycle 的99.2%为嵌套调用关系；SM.cycle 93.1%、issueBlocksToSMs 2.9%、memPartition.DramCycle 1.8%、其他1.4%合计99.2%，不是目标GPU硬件时间份额。该测量用于选择并行化热点，不证明对所有工作负载都适用。
+
+**数据 → 画法：** 有调用关系的剖析占比用树或火焰图；注明父子节点含义与总分母，不能叠加父层和子层。 对读同版[目标GPU整体F2](../gallery/papers/arxiv-2025-parallel-gpu.md#f2)与[SM组织F3](../gallery/papers/arxiv-2025-parallel-gpu.md#f3)（原图、署名及物理页）。
+
+</details>
+
+<a id="parallel-gpu-f5"></a>
+## 原图卡：Parallel GPU：宿主线程数扩展的工作负载分组
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F5 五种宿主线程数相对单线程的模拟速度比，末列为Average。](../experimental/assets/arxiv-2025-parallel-gpu-F5.png)](../experimental/assets/arxiv-2025-parallel-gpu-F5.png)
+
+**F5，物理 p5，arXiv:2502.14691v1，样本外 GPU 模拟器并行化实验轨。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2025-parallel-gpu.md#parallel-gpu-f5) · [原文](https://arxiv.org/pdf/2502.14691v1#page=5)。
+
+**先看图：** 最高柱是不是模拟精度更高？16与24线程的速度比如何换算资源效率？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2：2/4/8/16/24线程平均加速分别1.72、2.64、3.95、5.83、7.08倍，基准均为同 workload 单线程模拟；16线程平均效率约5.83/16=0.36，24线程约7.08/24=0.30。lavaMD 16线程约14倍而myocyte几乎不获益。图是宿主模拟吞吐比较，不验证目标硬件模型本身准确性；平均的具体聚合方法原图未注明。
+
+**数据 → 画法：** 同一负载的线程扫描用分组柱或线；标记1倍基准，同时报告宿主资源数量而非只给最高速度比。 对读同版[目标GPU整体F2](../gallery/papers/arxiv-2025-parallel-gpu.md#f2)与[SM组织F3](../gallery/papers/arxiv-2025-parallel-gpu.md#f3)（原图、署名及物理页）。
+
+</details>
+
+<a id="parallel-gpu-f6"></a>
+## 原图卡：Parallel GPU：调度策略与线程数的交互作用
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F6 static/dynamic 两种 OpenMP 调度策略与2/16宿主线程交叉比较。](../experimental/assets/arxiv-2025-parallel-gpu-F6.png)](../experimental/assets/arxiv-2025-parallel-gpu-F6.png)
+
+**F6，物理 p5，arXiv:2502.14691v1，样本外 GPU 模拟器并行化实验轨。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2025-parallel-gpu.md#parallel-gpu-f6) · [原文](https://arxiv.org/pdf/2502.14691v1#page=5)。
+
+**先看图：** 为什么不能仅凭某一组的黄色柱，决定所有负载都使用一种策略？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3：static/dynamic 均使用粒度1。cut_1 两线程静态0.97倍、动态1.61倍；均衡负载例如 lavaMD、cut_2 各线程数量的静态调度更有利，而 sssp 随线程数变化。所有比值均以单线程模拟为分母，不是dynamic/static直接比，更不是目标GPU调度器的效果。
+
+**数据 → 画法：** 两个因素交叉时在同工作负载下成组显示，注意基准一致并给出反例；避免跨工作负载的平均掩盖交互。 对读同版[目标GPU整体F2](../gallery/papers/arxiv-2025-parallel-gpu.md#f2)与[SM组织F3](../gallery/papers/arxiv-2025-parallel-gpu.md#f3)（原图、署名及物理页）。
+
+</details>
+
+<a id="parallel-gpu-f7"></a>
+## 原图卡：Parallel GPU：工作负载可并行性解释图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F7 每个workload每kernel的CTA数量，对数纵轴。](../experimental/assets/arxiv-2025-parallel-gpu-F7.png)](../experimental/assets/arxiv-2025-parallel-gpu-F7.png)
+
+**F7，物理 p5，arXiv:2502.14691v1，样本外 GPU 模拟器并行化实验轨。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2025-parallel-gpu.md#parallel-gpu-f7) · [原文](https://arxiv.org/pdf/2502.14691v1#page=5)。
+
+**先看图：** 为什么 myocyte 的柱很低，而F5的并行加速也接近1？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2：myocyte 每个 kernel 仅2个 CTA（线程块）；文中目标 GPU 有80个SM，CTA轮转分配，故仅2个SM活跃时对其余SM的并行执行并无收益。F7纵轴是每kernel CTA数量，不是实际并行运行的宿主线程数量；多kernel如何汇总未由图注明确。F5/F6才是性能测量；高 CTA 数不保证高速度比，因为调度开销和不均衡仍会影响宿主。
+
+**数据 → 画法：** 用工作负载描述图解释性能反例，输入/结构性数量与输出性能分开画；说明聚合口径，不把相关当因果。 对读同版[目标GPU整体F2](../gallery/papers/arxiv-2025-parallel-gpu.md#f2)与[SM组织F3](../gallery/papers/arxiv-2025-parallel-gpu.md#f3)（原图、署名及物理页）。
+
+</details>
