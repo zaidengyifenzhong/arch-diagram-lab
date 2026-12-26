@@ -11065,6 +11065,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VI-B 控制四个参数，在192线程八 NUMA zone 上每个配置运行10次，选各应用各策略最优平均，与 XGOMPTB 静态负载均衡比较（Table I 给配置）。F7 显示最优结果而非同一默认配置；Fib 的 NA-RP 11.6s 相较静态8.56s 更慢，NA-WS 8.45s 接近基线，作者称除 Fib 外普遍受益。NQueens 有较明显误差棒，正文未给清楚统一的统计区间口径，因此不自行称其为某种 CI。"
+    },
+    {
+      "id": "ipdps2025-xtask-f8",
+      "source_id": "ipdps2025-xtask",
+      "figure": "F8",
+      "physical_page": 11,
+      "asset": "assets/ipdps2025-xtask-F8.png",
+      "sha256": "eb99b260ea925fa5e3e8dac20b7af929a747ff4d88e4a44e2ce8964503267190",
+      "width": 1518,
+      "height": 630,
+      "crop_box_pdf_points": [
+        48,
+        48,
+        301,
+        153
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII：batch=1 时 XGOMPTB 7.8 MH/s、GOMP 0.04 MH/s，同批大小约195倍；各自最高值分别在1024与8192，217与164 MH/s 比较约32%改善，是分别调优后的峰值比较，不是相同 batch 的速度比。大 batch 后出现下降，作者指出负载不均；MH/s 是哈希吞吐，在 batch=1 时才可按每任务一个 hash 理解为任务/秒。横轴采样点按类别等距摆放而非线性批大小间隔。"
+    },
+    {
+      "id": "ipdps2025-xtask-f9",
+      "source_id": "ipdps2025-xtask",
+      "figure": "F9",
+      "physical_page": 11,
+      "asset": "assets/ipdps2025-xtask-F9.png",
+      "sha256": "fe62828982b37135309b2032bc8db9adce805bc00771d89409dc92d01d5f82c6",
+      "width": 1506,
+      "height": 708,
+      "crop_box_pdf_points": [
+        312,
+        47,
+        563,
+        165
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VIII Eq.(1) 定义综合尺度 Ssteal=Nsteal×Nvictim/log10(Tinterval)，横轴两变量均按 log 尺度显示；Task Size 是每 task 的 rdtscp cycles，Z轴为相对于静态负载均衡 XGOMPTB 的 performance improvement。作者观察 NA-RP 对 <10² cycles 小任务反而不利，>10⁴ cycles 的大任务与较大 steal size 才通常呈收益。三角响应面是离散实验点的表面组织，不保证每个连续表面位置均有实测值；1为性能不变而非0。"
+    },
+    {
+      "id": "ipdps2025-xtask-f10",
+      "source_id": "ipdps2025-xtask",
+      "figure": "F10",
+      "physical_page": 11,
+      "asset": "assets/ipdps2025-xtask-F10.png",
+      "sha256": "97e302c30029374214f3845bcbae980c96bceb8ed7535df8c89229e84fdc97ca",
+      "width": 1506,
+      "height": 726,
+      "crop_box_pdf_points": [
+        312,
+        386,
+        563,
+        507
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VIII：正文称 NA-WS，F10 图注写 A-WS，保留此差异；同 F9 两个轴是 task size (rdtscp cycles) 与综合 Ssteal，改善以 XGOMPTB 为分母。作者观察小任务(<10³ cycles)大 steal size 可能退化，其他组合较不敏感。F9 Z轴刻度到4而 F10 刻度约到1.5，色条刻度也不同；同颜色不等于同倍数，不能靠跨图曲面像素高度选策略。"
+    },
+    {
+      "id": "ipdps2025-xtask-f11",
+      "source_id": "ipdps2025-xtask",
+      "figure": "F11",
+      "physical_page": 12,
+      "asset": "assets/ipdps2025-xtask-F11.png",
+      "sha256": "bd98027c1cd1549941c94bbbe5431c62bd09fea6af7d3463bfe29269502a908b",
+      "width": 1530,
+      "height": 660,
+      "crop_box_pdf_points": [
+        47,
+        176,
+        302,
+        286
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VIII 按 Table IV 指南设置参数，F11 实际显示9个 workload（正文说五个应用，保留原文与图面差异）。输入参数与 §VI-B 扫参不同：例如 Fib 42 对40、FFT 536M 对268M、Sort 1B 对268M、UTS small 对tiny。故两图不是同规模同参照的可控制差值。F11 内部静态与两 DLB 可按同 workload 比较绝对秒数；Fib 的 NA-RP 更慢。图中误差棒的具体统计定义不自作推断。"
     }
   ],
   "sources": {
@@ -12957,8 +13033,8 @@
       "url": "https://arxiv.org/pdf/2502.05293v2",
       "bytes": 824848,
       "sha256": "a873e6d5f94dfed27392a6e77d6f55956fa2276e17d990c503ffb275cd9da59b",
-      "license_evidence": "精确版本 https://arxiv.org/abs/2502.05293v2 明确 CC BY 4.0；F1、F3–F7 图面、图注与对应正文未见独立第三方图件署名或许可例外。此前记录是代理隧道传输失败而非取得文件；本次正常 HTTPS 成功取得精确版本 PDF，未改网络或尝试镜像。",
-      "modifications": "F1、F3–F7 完整裁切，432 dpi 栅格化；排除总图注和正文，保留所有面板、坐标、图例、误差棒和图内标注。",
+      "license_evidence": "精确版本 https://arxiv.org/abs/2502.05293v2 明确 CC BY 4.0；F1、F3–F7 图面、图注与对应正文未见独立第三方图件署名或许可例外。此前记录是代理隧道传输失败而非取得文件；本次正常 HTTPS 成功取得精确版本 PDF，未改网络或尝试镜像。 同一精确 v2 PDF，F8–F11 图面、图注与相应正文未见单独第三方署名或许可例外。此前精确版本页明确 CC BY 4.0。",
+      "modifications": "F1、F3–F7 完整裁切，432 dpi 栅格化；排除总图注和正文，保留所有面板、坐标、图例、误差棒和图内标注。 补充完整 F8–F11，432 dpi 裁切栅格化，保留面板、图例、色条、坐标轴及数值、误差棒；排除总图注和正文。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

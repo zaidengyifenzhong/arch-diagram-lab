@@ -294,3 +294,7 @@
 | XTask · 大数量级基线加速与配对消融 | 基线一致的消融 speedup 可使用对数柱与数值标签；明确共同分母和增量收益的计算方法。 | [XTask F5](experimental-system-performance.md#xtask-f5) |
 | XTask · 多负载跨 socket 线程扩展 | 固定 workload 的资源扫描可用一致纵轴的小倍数折线；保留绝对耗时，不能只对所有 workload 求均值掩盖非单调。 | [XTask F6](experimental-system-performance.md#xtask-f6) |
 | XTask · 调参后最优平均值比较与误差棒 | 最优调参比较必须公开搜索空间、每工作负载参数与重复次数，保留异常；误差棒类型不明则明确未标注。 | [XTask F7](experimental-system-performance.md#xtask-f7) |
+| XTask · 批大小对实机吞吐的非单调影响 | 调优参数扫描须区分相同参数条件、各自最佳配置；数据成倍变化时说明横轴采样与每任务操作数。 | [XTask F8](experimental-system-performance.md#xtask-f8) |
+| XTask · 任务规模与综合 steal size 的三维响应面 | 两因素交互可用响应面或热图，明确综合参数公式、log尺度、基线等值线与离散/插值边界。 | [XTask F9](experimental-system-performance.md#xtask-f9) |
+| XTask · NA-WS 响应面与 NA-RP 的颜色范围差异 | 比较不同策略的响应面宜统一颜色尺度及 z 轴，并展示1倍等值面；若缩放不同，则保留各图清晰的色标，先对数值再对外观。 | [XTask F10](experimental-system-performance.md#xtask-f10) |
+| XTask · 参数指南与最优扫参结果的独立比较 | 区分每负载最优搜索结果与按通用指南的独立应用验证，明确工作负载输入大小，不能把不同规模的绝对时间作差。 | [XTask F11](experimental-system-performance.md#xtask-f11) |

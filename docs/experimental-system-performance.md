@@ -725,3 +725,79 @@ F11 纵轴为相对于单 pass 原始 OpenGL 方案的 speedup，范围 0.7–1.
 **数据 → 画法：** 最优调参比较必须公开搜索空间、每工作负载参数与重复次数，保留异常；误差棒类型不明则明确未标注。 对读 [同源 F2 队列组织原图](../gallery/papers/ipdps2025-xtask.md#f2)，区分软件任务队列和实机计时。
 
 </details>
+
+<a id="xtask-f8"></a>
+## 原图卡：XTask · 批大小对实机吞吐的非单调影响
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![192核上 PoSp 吞吐随 batch size 改变，GOMP 与 XGOMPTB 两条实现](../experimental/assets/ipdps2025-xtask-F8.png)](../experimental/assets/ipdps2025-xtask-F8.png)
+
+**F8，物理 p11，arXiv:2502.05293v2，固定样本，同源预印本实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2025-xtask.md#xtask-f8) · [原文](https://arxiv.org/pdf/2502.05293v2#page=11)。
+
+**先看图：** 7.8与0.04给出的195×和217与164的约1.32×是在相同条件下的比较吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII：batch=1 时 XGOMPTB 7.8 MH/s、GOMP 0.04 MH/s，同批大小约195倍；各自最高值分别在1024与8192，217与164 MH/s 比较约32%改善，是分别调优后的峰值比较，不是相同 batch 的速度比。大 batch 后出现下降，作者指出负载不均；MH/s 是哈希吞吐，在 batch=1 时才可按每任务一个 hash 理解为任务/秒。横轴采样点按类别等距摆放而非线性批大小间隔。
+
+**数据 → 画法：** 调优参数扫描须区分相同参数条件、各自最佳配置；数据成倍变化时说明横轴采样与每任务操作数。 对读同源 [F2 队列组织原图](../gallery/papers/ipdps2025-xtask.md#f2)，区分队列机制与计时/吞吐证据。
+
+</details>
+
+<a id="xtask-f9"></a>
+## 原图卡：XTask · 任务规模与综合 steal size 的三维响应面
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![NA-RP redirect-push 在双对数参数平面上的三角化性能响应面](../experimental/assets/ipdps2025-xtask-F9.png)](../experimental/assets/ipdps2025-xtask-F9.png)
+
+**F9，物理 p11，arXiv:2502.05293v2，固定样本，同源预印本实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2025-xtask.md#xtask-f9) · [原文](https://arxiv.org/pdf/2502.05293v2#page=11)。
+
+**先看图：** 图中 Steal Size 是一个简单的“本次偷取多少个任务”的计数吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VIII Eq.(1) 定义综合尺度 Ssteal=Nsteal×Nvictim/log10(Tinterval)，横轴两变量均按 log 尺度显示；Task Size 是每 task 的 rdtscp cycles，Z轴为相对于静态负载均衡 XGOMPTB 的 performance improvement。作者观察 NA-RP 对 <10² cycles 小任务反而不利，>10⁴ cycles 的大任务与较大 steal size 才通常呈收益。三角响应面是离散实验点的表面组织，不保证每个连续表面位置均有实测值；1为性能不变而非0。
+
+**数据 → 画法：** 两因素交互可用响应面或热图，明确综合参数公式、log尺度、基线等值线与离散/插值边界。 对读同源 [F2 队列组织原图](../gallery/papers/ipdps2025-xtask.md#f2)，区分队列机制与计时/吞吐证据。
+
+</details>
+
+<a id="xtask-f10"></a>
+## 原图卡：XTask · NA-WS 响应面与 NA-RP 的颜色范围差异
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![NA-WS 工作窃取策略的 task size × steal size 三维响应面](../experimental/assets/ipdps2025-xtask-F10.png)](../experimental/assets/ipdps2025-xtask-F10.png)
+
+**F10，物理 p11，arXiv:2502.05293v2，固定样本，同源预印本实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2025-xtask.md#xtask-f10) · [原文](https://arxiv.org/pdf/2502.05293v2#page=11)。
+
+**先看图：** F9和F10同样用黄绿色，黄色是否对应相同改善倍数？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VIII：正文称 NA-WS，F10 图注写 A-WS，保留此差异；同 F9 两个轴是 task size (rdtscp cycles) 与综合 Ssteal，改善以 XGOMPTB 为分母。作者观察小任务(<10³ cycles)大 steal size 可能退化，其他组合较不敏感。F9 Z轴刻度到4而 F10 刻度约到1.5，色条刻度也不同；同颜色不等于同倍数，不能靠跨图曲面像素高度选策略。
+
+**数据 → 画法：** 比较不同策略的响应面宜统一颜色尺度及 z 轴，并展示1倍等值面；若缩放不同，则保留各图清晰的色标，先对数值再对外观。 对读同源 [F2 队列组织原图](../gallery/papers/ipdps2025-xtask.md#f2)，区分队列机制与计时/吞吐证据。
+
+</details>
+
+<a id="xtask-f11"></a>
+## 原图卡：XTask · 参数指南与最优扫参结果的独立比较
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![九负载按 Table IV 指南运行的静态 NA-RP NA-WS 绝对时间](../experimental/assets/ipdps2025-xtask-F11.png)](../experimental/assets/ipdps2025-xtask-F11.png)
+
+**F11，物理 p12，arXiv:2502.05293v2，固定样本，同源预印本实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2025-xtask.md#xtask-f11) · [原文](https://arxiv.org/pdf/2502.05293v2#page=12)。
+
+**先看图：** 可以把 F11 和 F7 的柱差直接解释为 Table IV 指南的性能损失吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VIII 按 Table IV 指南设置参数，F11 实际显示9个 workload（正文说五个应用，保留原文与图面差异）。输入参数与 §VI-B 扫参不同：例如 Fib 42 对40、FFT 536M 对268M、Sort 1B 对268M、UTS small 对tiny。故两图不是同规模同参照的可控制差值。F11 内部静态与两 DLB 可按同 workload 比较绝对秒数；Fib 的 NA-RP 更慢。图中误差棒的具体统计定义不自作推断。
+
+**数据 → 画法：** 区分每负载最优搜索结果与按通用指南的独立应用验证，明确工作负载输入大小，不能把不同规模的绝对时间作差。 对读同源 [F2 队列组织原图](../gallery/papers/ipdps2025-xtask.md#f2)，区分队列机制与计时/吞吐证据。
+
+</details>

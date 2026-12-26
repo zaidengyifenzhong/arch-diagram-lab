@@ -79,3 +79,55 @@
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F7图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F7以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="xtask-f8"></a>
+## XTask F8：XTask · 批大小对实机吞吐的非单调影响
+
+[原文物理 p11](https://arxiv.org/pdf/2502.05293v2#page=11) · [读图与统计边界](../docs/experimental-system-performance.md#xtask-f8)
+
+![192核上 PoSp 吞吐随 batch size 改变，GOMP 与 XGOMPTB 两条实现](assets/ipdps2025-xtask-F8.png)
+
+署名：Wenyi Wang、Maxime Gonthier、Poornima Nookala、Haochen Pan、Ian Foster、Ioan Raicu、Kyle Chard。*Optimizing Fine-Grained Parallelism Through Dynamic Load Balancing on Multi-Socket Many-Core Systems*。[arXiv DOI 10.48550/arXiv.2502.05293](https://doi.org/10.48550/arXiv.2502.05293)。固定样本，同源预印本实验轨；13页 [arXiv:2502.05293v2](https://arxiv.org/abs/2502.05293v2) PDF，不混用正式会议版图号及许可。源文件 824,848 字节，SHA-256 `a873e6d5f94dfed27392a6e77d6f55956fa2276e17d990c503ffb275cd9da59b`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="xtask-f9"></a>
+## XTask F9：XTask · 任务规模与综合 steal size 的三维响应面
+
+[原文物理 p11](https://arxiv.org/pdf/2502.05293v2#page=11) · [读图与统计边界](../docs/experimental-system-performance.md#xtask-f9)
+
+![NA-RP redirect-push 在双对数参数平面上的三角化性能响应面](assets/ipdps2025-xtask-F9.png)
+
+署名：Wenyi Wang、Maxime Gonthier、Poornima Nookala、Haochen Pan、Ian Foster、Ioan Raicu、Kyle Chard。*Optimizing Fine-Grained Parallelism Through Dynamic Load Balancing on Multi-Socket Many-Core Systems*。[arXiv DOI 10.48550/arXiv.2502.05293](https://doi.org/10.48550/arXiv.2502.05293)。固定样本，同源预印本实验轨；13页 [arXiv:2502.05293v2](https://arxiv.org/abs/2502.05293v2) PDF，不混用正式会议版图号及许可。源文件 824,848 字节，SHA-256 `a873e6d5f94dfed27392a6e77d6f55956fa2276e17d990c503ffb275cd9da59b`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F9以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="xtask-f10"></a>
+## XTask F10：XTask · NA-WS 响应面与 NA-RP 的颜色范围差异
+
+[原文物理 p11](https://arxiv.org/pdf/2502.05293v2#page=11) · [读图与统计边界](../docs/experimental-system-performance.md#xtask-f10)
+
+![NA-WS 工作窃取策略的 task size × steal size 三维响应面](assets/ipdps2025-xtask-F10.png)
+
+署名：Wenyi Wang、Maxime Gonthier、Poornima Nookala、Haochen Pan、Ian Foster、Ioan Raicu、Kyle Chard。*Optimizing Fine-Grained Parallelism Through Dynamic Load Balancing on Multi-Socket Many-Core Systems*。[arXiv DOI 10.48550/arXiv.2502.05293](https://doi.org/10.48550/arXiv.2502.05293)。固定样本，同源预印本实验轨；13页 [arXiv:2502.05293v2](https://arxiv.org/abs/2502.05293v2) PDF，不混用正式会议版图号及许可。源文件 824,848 字节，SHA-256 `a873e6d5f94dfed27392a6e77d6f55956fa2276e17d990c503ffb275cd9da59b`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F10以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="xtask-f11"></a>
+## XTask F11：XTask · 参数指南与最优扫参结果的独立比较
+
+[原文物理 p12](https://arxiv.org/pdf/2502.05293v2#page=12) · [读图与统计边界](../docs/experimental-system-performance.md#xtask-f11)
+
+![九负载按 Table IV 指南运行的静态 NA-RP NA-WS 绝对时间](assets/ipdps2025-xtask-F11.png)
+
+署名：Wenyi Wang、Maxime Gonthier、Poornima Nookala、Haochen Pan、Ian Foster、Ioan Raicu、Kyle Chard。*Optimizing Fine-Grained Parallelism Through Dynamic Load Balancing on Multi-Socket Many-Core Systems*。[arXiv DOI 10.48550/arXiv.2502.05293](https://doi.org/10.48550/arXiv.2502.05293)。固定样本，同源预印本实验轨；13页 [arXiv:2502.05293v2](https://arxiv.org/abs/2502.05293v2) PDF，不混用正式会议版图号及许可。源文件 824,848 字节，SHA-256 `a873e6d5f94dfed27392a6e77d6f55956fa2276e17d990c503ffb275cd9da59b`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F11以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

@@ -788,7 +788,7 @@ SAGe · arXiv v4固定版本；源PDF哈希与既有许可记录匹配；不独�
 
 ## Optimizing Fine-Grained Parallelism Through Dynamic Load Balancing on Multi-Socket Many-Core Systems
 
-现已通过正常 HTTPS 获取精确 arXiv v2 PDF，并收录 [6 张数据原图（F1、F3–F7）及逐图来源](../experimental/credits-ipdps2025-xtask.md) 和 [F2 队列组织原图](../gallery/papers/ipdps2025-xtask.md#f2)。下方为此前未取得 PDF 时的 HTML 导读记录，非当前来源状态；正式会议版字节一致性仍未断言。
+现已通过正常 HTTPS 获取精确 arXiv v2 PDF，并收录 [10 张数据原图（F1、F3–F11）及逐图来源](../experimental/credits-ipdps2025-xtask.md) 和 [F2 队列组织原图](../gallery/papers/ipdps2025-xtask.md#f2)。下方为此前未取得 PDF 时的 HTML 导读记录，非当前来源状态；正式会议版字节一致性仍未断言。
 研究对象：运行时与调度系统 / XTask/XGOMP OpenMP任务运行时
 
 [原文来源](https://datasys.cs.iit.edu/publications/2025_IPDPS-gnu-xtask-paper.pdf)

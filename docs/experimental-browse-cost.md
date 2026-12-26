@@ -9,6 +9,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **XTask · 参数指南与最优扫参结果的独立比较**<br>[<img src="../experimental/assets/ipdps2025-xtask-F11.png" alt="九负载按 Table IV 指南运行的静态 NA-RP NA-WS 绝对时间" width="260">](../experimental/assets/ipdps2025-xtask-F11.png)<br>[读法](experimental-system-performance.md#xtask-f11) · [署名](../experimental/credits-ipdps2025-xtask.md#xtask-f11) | 区分每负载最优搜索结果与按通用指南的独立应用验证，明确工作负载输入大小，不能把不同规模的绝对时间作差。 |
 | **XTask · 大数量级基线加速与配对消融**<br>[<img src="../experimental/assets/ipdps2025-xtask-F5.png" alt="XGOMP 及 XGOMPTB 相对 GOMP 的加速倍数" width="260">](../experimental/assets/ipdps2025-xtask-F5.png)<br>[读法](experimental-system-performance.md#xtask-f5) · [署名](../experimental/credits-ipdps2025-xtask.md#xtask-f5) | 基线一致的消融 speedup 可使用对数柱与数值标签；明确共同分母和增量收益的计算方法。 |
 | **XTask · 五个运行时与两个新增变体的绝对时间**<br>[<img src="../experimental/assets/ipdps2025-xtask-F4.png" alt="BOTS 九负载五种 OpenMP 实现执行时间" width="260">](../experimental/assets/ipdps2025-xtask-F4.png)<br>[读法](experimental-system-performance.md#xtask-f4) · [署名](../experimental/credits-ipdps2025-xtask.md#xtask-f4) | 消融与外部基线可放同一分组图；如果复用前图的原基线，保留 workload 顺序、图例与计量单位。 |
 | **XTask · OpenMP 实现的对数绝对执行时间**<br>[<img src="../experimental/assets/ipdps2025-xtask-F1.png" alt="九个 BOTS 工作负载的 GOMP LOMP XLOMP 绝对秒数" width="260">](../experimental/assets/ipdps2025-xtask-F1.png)<br>[读法](experimental-system-performance.md#xtask-f1) · [署名](../experimental/credits-ipdps2025-xtask.md#xtask-f1) | 跨数量级绝对时间用 log y 并标出真实单位和线程数，结合各 workload 不要只挑最大差距。 |
