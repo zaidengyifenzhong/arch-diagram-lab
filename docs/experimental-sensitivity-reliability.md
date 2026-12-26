@@ -649,3 +649,22 @@ F25(a)固定N_out=5625，横轴扫描N_in，准确率在约90–92.5%区间波�
 **数据 → 画法：** 复杂模拟器先按机制划分子图组，再统一重复条件和颜色；各图单独标明物理参考、模型目标、误差定义、缺失配置。 对读 [Ossim F1–F4 原生执行、域约束、消息可见时间与多机协调](design-data-paths.md#ossim-live-modeled-time)。
 
 </details>
+
+<a id="virtuoso-f13"></a>
+## 原图卡：Virtuoso：页表设计在碎片设置变化下的遍历改善
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Radix 参照下 ECH/HDC/HT 的 PTW latency 降幅分组柱](../experimental/assets/asplos-2025-virtuoso-F13.png)](../experimental/assets/asplos-2025-virtuoso-F13.png)
+
+**F13，物理 p12，arXiv:2403.04635v2，固定样本 ASPLOS 2025 论文实验轨。** [署名与 CC0 1.0](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f13) · [原文](https://arxiv.org/pdf/2403.04635v2#page=12)。
+
+**先看图：** 横轴100%→90%到底是什么比例？柱增高是否等于整个程序加速？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.4 对“memory fragmentation”使用的操作性定义是空闲2MB页数占全部2MB页数的比例；图横轴从100%降至90%，不要按通常“碎片越多百分数越高”的直觉替换作者定义。纵轴标为相对 Radix 的总 PTW latency 降幅（%），各分组随横轴数值下降柱高增加。尤其注意灰色 Radix 自身在98%–90%时也有非零柱，因此不能断言每组均以同一碎片设置的 Radix 自身归一化；正文未明确共同分母的具体设置，可能采用固定参考，但不能由图唯一确认。应仅比较同组柱高顺序及其标示降幅，不把两柱差写成相对该组 Radix 的精确百分比，更不是绝对遍历延迟或端到端速比。正文把这个趋势写作 decreasing fragmentation levels，解读时以作者给出的百分比口径及实际轴为准。F14 另考察 DRAM row-buffer conflicts，F15 另考察 minor fault latency；不能用 F13 一张图判断所有代价。
+
+**数据 → 画法：** 多方法在多个离散设置比较相对基线时用分组柱图，明确轴上比例的操作性定义、固定或逐组基线及降幅方向；若参照线的自身柱高不为零，应注明归一化的具体参考设置。 对读[同版本机制图 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)与[整篇导读](reading-virtuoso-figures.md)。
+
+</details>

@@ -4,7 +4,7 @@
 
 研究对象：模拟器与仿真平台 / Virtuoso操作系统与体系结构协同仿真平台
 
-本页仅显示以下非实验图，不包含原论文全部图组。另见同版 [F8–F10 实验原图](../../experimental/credits-asplos-2025-virtuoso.md)，源PDF哈希与F4–F7一致。混合图在子图分离复核完成前暂不收录。
+本页仅显示以下非实验图，不包含原论文全部图组。另见同版 [F8–F13 实验原图](../../experimental/credits-asplos-2025-virtuoso.md)，源PDF哈希与F4–F7一致。混合图在子图分离复核完成前暂不收录。
 
 版本许可依据：[来源](https://arxiv.org/abs/2403.04635v2)。源PDF SHA256：`4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9`。PDF不随库分发。
 

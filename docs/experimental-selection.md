@@ -274,6 +274,9 @@
 | Virtuoso：绝对 IPC 与估计准确度 | 同一工作负载下同时展示参照和估计绝对值与无量纲准确度，可用柱和形状不同的点、双轴清楚标单位；给汇总列及公式或链接，避免把准确度差写成 IPC 提升。 | [Virtuoso F8](experimental-cost-continued.md#virtuoso-f8) |
 | Virtuoso：缺页延迟的余弦相似度 | 比较时间采样序列形状时用相似度图并标明计算口径；若还要讨论绝对延迟误差，请补充对应的误差或分布指标。 | [Virtuoso F9](experimental-cost-continued.md#virtuoso-f9) |
 | Virtuoso：从 IPC 验证下钻到地址转换子指标 | 同一批工作负载、不同子系统量纲用对齐的上下分面，并保留共同类别顺序、各自单位和参考数据。以子指标解释总指标，而非合成无依据的平均准确率。 | [Virtuoso F10](experimental-cost-continued.md#virtuoso-f10) |
+| Virtuoso：宿主模拟时间开销和内存倍率 | 同一变体影响宿主时间和内存时，用同序分面、分别注明增幅或倍率与绝对参照，避免将1.45×和20%相加。 | [Virtuoso F11](experimental-cost-continued.md#virtuoso-f11) |
+| Virtuoso：固定总指令下 OS 指令占比与模拟时间 | 参数扫描时标明保持恒定的总工作量、变动的组成和归一化基线；少量点宜保留可见标记，不用无依据的精确模型外推。 | [Virtuoso F12](experimental-cost-continued.md#virtuoso-f12) |
+| Virtuoso：页表设计在碎片设置变化下的遍历改善 | 多方法在多个离散设置比较相对基线时用分组柱图，明确轴上比例的操作性定义、固定或逐组基线及降幅方向；若参照线的自身柱高不为零，应注明归一化的具体参考设置。 | [Virtuoso F13](experimental-sensitivity-reliability.md#virtuoso-f13) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

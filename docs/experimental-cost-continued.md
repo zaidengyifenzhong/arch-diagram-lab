@@ -687,3 +687,41 @@ F10 上图为 L2 TLB 每千指令未命中数 MPKI，下图为页表遍历 PTW l
 **数据 → 画法：** 同一批工作负载、不同子系统量纲用对齐的上下分面，并保留共同类别顺序、各自单位和参考数据。以子指标解释总指标，而非合成无依据的平均准确率。 对读[同版本的 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)和[整篇导读](reading-virtuoso-figures.md)。
 
 </details>
+
+<a id="virtuoso-f11"></a>
+## 原图卡：Virtuoso：宿主模拟时间开销和内存倍率
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![各模拟器加入 MimicOS 及 gem5-FS 的时间百分比与内存倍率](../experimental/assets/asplos-2025-virtuoso-F11.png)](../experimental/assets/asplos-2025-virtuoso-F11.png)
+
+**F11，物理 p12，arXiv:2403.04635v2，固定样本 ASPLOS 2025 论文实验轨。** [署名与 CC0 1.0](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f11) · [原文](https://arxiv.org/pdf/2403.04635v2#page=12)。
+
+**先看图：** 同一组灰柱的20%与1.45×可以相加吗？gem5-FS的77%是相对实际硬件吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.3 选择缺页每千指令数最高的 randacc 作为开销压力场景。上图为加入 MimicOS 的宿主模拟时间相对各自基线的增幅，灰色AVG20%；黄色 gem5-FS 77% 是相对 gem5-SE 的时间增加，不是模拟精度或目标处理器慢速。下图为宿主内存使用相对基线的倍率，平均1.45×；作者还标出 Sniper + MimicOS 0.8GB 与 gem5-FS 1.6GB 的绝对使用量。两种指标具有不同单位与分母，1.45×表示相对基线增加45%，不是增加145%；不能把跨模拟器的独立基线柱视作直接可比的绝对宿主时间。文中称内存受限时较低内存需求可提高并发任务吞吐量，不等同直接测了两倍目标系统性能。
+
+**数据 → 画法：** 同一变体影响宿主时间和内存时，用同序分面、分别注明增幅或倍率与绝对参照，避免将1.45×和20%相加。 对读[同版本机制图 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)与[整篇导读](reading-virtuoso-figures.md)。
+
+</details>
+
+<a id="virtuoso-f12"></a>
+## 原图卡：Virtuoso：固定总指令下 OS 指令占比与模拟时间
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![MimicOS 指令占比对归一化模拟时间的关联折线](../experimental/assets/asplos-2025-virtuoso-F12.png)](../experimental/assets/asplos-2025-virtuoso-F12.png)
+
+**F12，物理 p12，arXiv:2403.04635v2，固定样本 ASPLOS 2025 论文实验轨。** [署名与 CC0 1.0](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f12) · [原文](https://arxiv.org/pdf/2403.04635v2#page=12)。
+
+**先看图：** 横轴占比增大，是否意味着总模拟工作量也同比增大？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.3 使用专门微基准，在 Sniper 中改变 MimicOS 指令数，同时保持总模拟指令数不变；横轴是其指令占比，纵轴为归一化宿主模拟时间。曲线只给少量实验点且连接显示趋势，图内 y=1.5x 标注应结合正文“平均1.5x”解释，不据此重建普适线性公式：图的纵轴从1起且0%位置没有实验点，且横轴数字标为占比，不能把裸数40当40条指令。观察到相关不等于证明所有软件/硬件模拟平台每增加同样占比都会有同样代价。F11 是不同模拟器开销压力场景，不可直接与这一控制试验的纵轴做差。
+
+**数据 → 画法：** 参数扫描时标明保持恒定的总工作量、变动的组成和归一化基线；少量点宜保留可见标记，不用无依据的精确模型外推。 对读[同版本机制图 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)与[整篇导读](reading-virtuoso-figures.md)。
+
+</details>

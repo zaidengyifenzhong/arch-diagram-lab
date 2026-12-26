@@ -7544,6 +7544,63 @@
       "dpi": 432,
       "license": "CC0-1.0",
       "review": "F10 上图为 L2 TLB 每千指令未命中数 MPKI，下图为页表遍历 PTW latency（图内未明示单位），灰／浅蓝两种柱为实机和 Virtuoso+Sniper，红菱形为右轴准确度。§7.2 用与地址翻译紧密相关的长时负载，正文分别报告平均82%和85%准确度；两项度量不同：一次未命中的发生频率不说明每次遍历代价，二者也不能直接推出全部 IPC 变化或端到端运行时间。和 F8 比较时，同一个 workload 标签可辅助追读，但未提供逐点配对误差公式，不能把两项准确度相乘得出综合准确度。"
+    },
+    {
+      "id": "asplos-2025-virtuoso-f11",
+      "source_id": "asplos-2025-virtuoso",
+      "figure": "F11",
+      "physical_page": 12,
+      "asset": "assets/asplos-2025-virtuoso-F11.png",
+      "sha256": "dcbb245a5b29df5041c7e4ac3ff44e693061f7e72197fcd81af39e16df3c0a47",
+      "width": 1476,
+      "height": 906,
+      "crop_box_pdf_points": [
+        51,
+        375,
+        297,
+        526
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§7.3 选择缺页每千指令数最高的 randacc 作为开销压力场景。上图为加入 MimicOS 的宿主模拟时间相对各自基线的增幅，灰色AVG20%；黄色 gem5-FS 77% 是相对 gem5-SE 的时间增加，不是模拟精度或目标处理器慢速。下图为宿主内存使用相对基线的倍率，平均1.45×；作者还标出 Sniper + MimicOS 0.8GB 与 gem5-FS 1.6GB 的绝对使用量。两种指标具有不同单位与分母，1.45×表示相对基线增加45%，不是增加145%；不能把跨模拟器的独立基线柱视作直接可比的绝对宿主时间。文中称内存受限时较低内存需求可提高并发任务吞吐量，不等同直接测了两倍目标系统性能。"
+    },
+    {
+      "id": "asplos-2025-virtuoso-f12",
+      "source_id": "asplos-2025-virtuoso",
+      "figure": "F12",
+      "physical_page": 12,
+      "asset": "assets/asplos-2025-virtuoso-F12.png",
+      "sha256": "9fc63d74208f53799da96a47b463ed89d9366f47808fbea071d1cc03bd7d57c1",
+      "width": 1464,
+      "height": 486,
+      "crop_box_pdf_points": [
+        315,
+        107,
+        559,
+        188
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§7.3 使用专门微基准，在 Sniper 中改变 MimicOS 指令数，同时保持总模拟指令数不变；横轴是其指令占比，纵轴为归一化宿主模拟时间。曲线只给少量实验点且连接显示趋势，图内 y=1.5x 标注应结合正文“平均1.5x”解释，不据此重建普适线性公式：图的纵轴从1起且0%位置没有实验点，且横轴数字标为占比，不能把裸数40当40条指令。观察到相关不等于证明所有软件/硬件模拟平台每增加同样占比都会有同样代价。F11 是不同模拟器开销压力场景，不可直接与这一控制试验的纵轴做差。"
+    },
+    {
+      "id": "asplos-2025-virtuoso-f13",
+      "source_id": "asplos-2025-virtuoso",
+      "figure": "F13",
+      "physical_page": 12,
+      "asset": "assets/asplos-2025-virtuoso-F13.png",
+      "sha256": "5be18e7cbfab623855135289f773a06387fbe3ada062fd6aee33ca1466a305cc",
+      "width": 1470,
+      "height": 570,
+      "crop_box_pdf_points": [
+        315,
+        486,
+        560,
+        581
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§7.4 对“memory fragmentation”使用的操作性定义是空闲2MB页数占全部2MB页数的比例；图横轴从100%降至90%，不要按通常“碎片越多百分数越高”的直觉替换作者定义。纵轴标为相对 Radix 的总 PTW latency 降幅（%），各分组随横轴数值下降柱高增加。尤其注意灰色 Radix 自身在98%–90%时也有非零柱，因此不能断言每组均以同一碎片设置的 Radix 自身归一化；正文未明确共同分母的具体设置，可能采用固定参考，但不能由图唯一确认。应仅比较同组柱高顺序及其标示降幅，不把两柱差写成相对该组 Radix 的精确百分比，更不是绝对遍历延迟或端到端速比。正文把这个趋势写作 decreasing fragmentation levels，解读时以作者给出的百分比口径及实际轴为准。F14 另考察 DRAM row-buffer conflicts，F15 另考察 minor fault latency；不能用 F13 一张图判断所有代价。"
     }
   ],
   "sources": {
@@ -8961,8 +9018,8 @@
       "url": "https://arxiv.org/pdf/2403.04635v2",
       "bytes": 2198935,
       "sha256": "4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9",
-      "license_evidence": "Exact v2 abstract page explicitly specifies CC0 1.0; local PDF SHA-256 matches all four existing nonexperimental F4–F7 source records. F8–F10, captions and §7.2 inspected without separate third-party attribution or license exception.",
-      "modifications": "Complete F8–F10 boundaries cropped and rasterized at 432 dpi, labels and axes unchanged; captions excluded.",
+      "license_evidence": "Exact v2 abstract page explicitly specifies CC0 1.0; local PDF SHA-256 matches all four existing nonexperimental F4–F7 source records. F8–F10, captions and §7.2 inspected without separate third-party attribution or license exception. F11–F13 visually inspected in exact same source with captions and §§7.3–7.4; CC0 1.0; no third-party attribution or license exception identified.",
+      "modifications": "Complete F8–F10 boundaries cropped and rasterized at 432 dpi, labels and axes unchanged; captions excluded. Complete F11–F13 images at 432 dpi; remove captions only, preserve scales and labels.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
