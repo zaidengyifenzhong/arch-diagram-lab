@@ -725,3 +725,117 @@ F2 是 NVIDIA H100 NVL PyTorch CUDA kernels 实机 profiling，按各自峰值83
 **数据 → 画法：** 用small multiples固定指标与基线，显式标可选设计点、约束和轴范围；搜索图不能代替成本与最终端到端性能图。 对读 [F3–7 内块流水线与阵列布局](../gallery/papers/arxiv-2026-duet.md)。
 
 </details>
+
+<a id="duet-f9"></a>
+## 原图卡：Duet：速度、能量、面积和功率的多面板
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![(a)五设计解码速度比与geo mean，(b)Compute/SRAM/DRAM归一化能量堆叠，(c)Duet-O面积/功率饼图](../experimental/assets/arxiv-2026-duet-F9.png)](../experimental/assets/arxiv-2026-duet-F9.png)
+
+**F9，物理 p10，arXiv 2612.35933v1，样本外，模拟/综合及trace replay结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-duet.md#duet-f9) · [原文](https://arxiv.org/pdf/2612.35933v1#page=10)。
+
+**先看图：** (a)1.73×与13.29×是同一分母吗？(b)堆叠和(c)饼图是否都是能量百分比？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-B/C，batch128、各模型及输入输出长度固定比较；(a)柱以各workload SA速度为1，虚线注值1.73×是Duet-O相对SAGAR的跨组汇总，13.29×则相对SA。(b)能量各自SA归一为1，Compute/SRAM/DRAM堆叠为相对能量而非100%份额；Duet-O比Duet-U总能量多2.04%（额外weight reload）但快1.30×。(c)仅Duet-O的绝对面积11.57 mm²和功率38.83 W分解，DRAM power20.38 W计入功率，面积边界不等同。RTL综合28nm、CACTI、DRAMSim3与性能模拟共同产生估计，不是流片实测。
+
+**数据 → 画法：** 多面板同一workload用相同次序，单独标每个指标分母和量纲；面积、功率、能量是三类指标，不能互换。 对读 [F3–7 内块流水线与阵列布局](../gallery/papers/arxiv-2026-duet.md)。
+
+</details>
+
+<a id="duet-f10"></a>
+## 原图卡：Duet：阵列布局与流水线的交互消融
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两模型和Average，SAGAR、Duet-U、Duet-O的w/o P与w/ P分组柱](../experimental/assets/arxiv-2026-duet-F10.png)](../experimental/assets/arxiv-2026-duet-F10.png)
+
+**F10，物理 p10，arXiv 2612.35933v1，样本外，模拟/综合及trace replay结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-duet.md#duet-f10) · [原文](https://arxiv.org/pdf/2612.35933v1#page=10)。
+
+**先看图：** 为什么添加流水线在Duet-U无明显提升，但在Duet-O有？1.87×的分母是Duet-O关闭流水线吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-B，batch256、512 output tokens，Llama-2-7B context3050、Llama-3.1-8B context8K；六配置共用各模型SAGAR无流水线基准。Average中Duet-O从1.45×到1.87×，同配置打开流水线相对关闭约1.29×，不是1.87×；SAGAR和Duet-U近乎不变。均匀片段无法把空闲资源重新分给另一算子，布局和流水线为耦合改动。纵轴自约0.8起，不应用柱视觉长度替代比值。
+
+**数据 → 画法：** 两因素交互用成对消融、同基准和明确纹理，必要时直接给同方案开关的比值；不把独立收益相加。 对读 [F3–7 内块流水线与阵列布局](../gallery/papers/arxiv-2026-duet.md)。
+
+</details>
+
+<a id="duet-f11"></a>
+## 原图卡：Duet：动态trace上的整段完成时间速度比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三种trace每种四LLM的五设计分组柱，箭头相对SAGAR](../experimental/assets/arxiv-2026-duet-F11.png)](../experimental/assets/arxiv-2026-duet-F11.png)
+
+**F11，物理 p11，arXiv 2612.35933v1，样本外，模拟/综合及trace replay结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-duet.md#duet-f11) · [原文](https://arxiv.org/pdf/2612.35933v1#page=11)。
+
+**先看图：** 柱轴基准是SA，箭头为何不是对应绿柱高度？Arxiv和Mooncake都是原始时间戳吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-D 三trace×四模型；Mooncake ToolAgent/Conversation保留真实arrival timestamps与input/output lengths，Arxiv没有timestamps，用Poisson到达、速率按Mooncake调节。柱是整段serve time相对SA速度比；虚线箭头Duet-O相对SAGAR，geo mean1.67×（相对SA14.85×）；不同请求序列不等同独立统一基线。Mixtral假设均衡专家激活，偏斜会削弱收益。不是线上部署的TPOT测量。
+
+**数据 → 画法：** 分面trace组并区分真实输入/合成到达；箭头如用另一个基准，必须标明，后接单请求/单token体验图。 对读 [F3–7 内块流水线与阵列布局](../gallery/papers/arxiv-2026-duet.md)。
+
+</details>
+
+<a id="duet-f12"></a>
+## 原图卡：Duet：trace完成时间、动态batch与token TPOT分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SAGAR与Duet-O同横轴时间尺度的batch线/完成请求长度散点和TPOT分布](../experimental/assets/arxiv-2026-duet-F12.png)](../experimental/assets/arxiv-2026-duet-F12.png)
+
+**F12，物理 p11，arXiv 2612.35933v1，样本外，模拟/综合及trace replay结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-duet.md#duet-f12) · [原文](https://arxiv.org/pdf/2612.35933v1#page=11)。
+
+**先看图：** 上下图的batch纵轴是否同尺度？1.79×和12.5×是同一个性能指标吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+Llama-3.1-8B Mooncake Conversation trace replay。F12(a/b)共用wall-time尺度，左轴active batch上限分别1000/200，绿点为在其完成时刻的请求output length（右轴0–2000），不是到达事件。SAGAR 12,717s、Duet-O 7,119s，总trace完成1.79×；(c) token share分布，平均TPOT 1.83 vs 0.15s（作者报告12.5×，显示值为四舍五入）、P99 2.03 vs0.28s。token粒度不同于请求延迟或trace整体完成比；不能从线高度直接比较batch。作者报告平均batch592 vs84、每迭代1.36 vs0.11s。
+
+**数据 → 画法：** 同一时间尺度显示何时结束，明确双纵轴与各面板尺度；分布另画单位、均值/P99及样本粒度。 对读 [F3–7 内块流水线与阵列布局](../gallery/papers/arxiv-2026-duet.md)。
+
+</details>
+
+<a id="duet-f13"></a>
+## 原图卡：Duet：四种设计灵敏度和跨模型布局矩阵
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三LLM batch吞吐曲线、context速度比、tuned/run-on热图、fission-line预算消融](../experimental/assets/arxiv-2026-duet-F13.png)](../experimental/assets/arxiv-2026-duet-F13.png)
+
+**F13，物理 p12，arXiv 2612.35933v1，样本外，模拟/综合及trace replay结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-duet.md#duet-f13) · [原文](https://arxiv.org/pdf/2612.35933v1#page=12)。
+
+**先看图：** 四幅图都能用同一个纵轴吗？(c)每列100代表什么？(d)是否直接扫了DRAM GB/s？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-E：(a)吞吐相对各模型峰值，batch<32不开流水线，约48后超90%；(b)batch128/1K output，context以K tokens为轴，纵轴相对SAGAR；(c)每列实际运行模型，以本模型专门tuned placement为100，L2-7B布局跑Q3/L3仅68.9/63.1%，Duet-O为92.8/94.2/98.9%；不可按行归一；(d)Mooncake ToolAgent按物理fission-line budget（uniform U16/32/64/128 vs O24）做代理带宽约束，不是实际GB/s直接扫描，w/与w/o统一参照SAGAR。
+
+**数据 → 画法：** 连续参数用折线、两类别交叉用标行列语义和百分比分母的矩阵、离散开关用分组柱；代理变量与物理量不能混称。 对读 [F3–7 内块流水线与阵列布局](../gallery/papers/arxiv-2026-duet.md)。
+
+</details>
+
+<a id="duet-f14"></a>
+## 原图卡：Duet：与等资源异构引擎的对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三LLM和geo mean的异构无/有流水线与Duet-O速度比，箭头相对有流水线异构](../experimental/assets/arxiv-2026-duet-F14.png)](../experimental/assets/arxiv-2026-duet-F14.png)
+
+**F14，物理 p12，arXiv 2612.35933v1，样本外，模拟/综合及trace replay结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-duet.md#duet-f14) · [原文](https://arxiv.org/pdf/2612.35933v1#page=12)。
+
+**先看图：** 三组柱的统一基准是什么，箭头1.34×为何不等于绿色1.73×？等资源是否包含两芯片互连成本？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-F 与Table II：两个独立engine KV32×128+768 GiB/s、FC96×128+256 GiB/s，总128×128与1 TiB/s，Duet-O共享相同总资源。柱归一化到Hetero w/o P，geo mean Hetero w/P1.29×、Duet-O1.73×；箭头Duet-O相对Hetero w/P1.34×。对照没有计独立芯片间互连、封装和重复控制成本，为保守比较，不等同系统总成本完全相同。
+
+**数据 → 画法：** 明确资源等价表和参考箭头分母，区分同一硬件流水线开关与结构变更造成的收益。 对读 [F3–7 内块流水线与阵列布局](../gallery/papers/arxiv-2026-duet.md)。
+
+</details>

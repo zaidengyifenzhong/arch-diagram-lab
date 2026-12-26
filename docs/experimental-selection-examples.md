@@ -209,3 +209,9 @@
 | VC-HBM：峰值温度和符合阈值的通道数量 | 对温度极值类指标同时给满足阈值的资源数量，以文字标注第二指标和分母；避免将计数与温度共用数值轴。 | [VC-HBM F4](experimental-simulator-validation.md#vc-hbm-f4) |
 | Duet：算子类别、batch与两种资源实测利用率 | 两个资源利用率共用百分比轴时显式注明各自峰值，保持相同batch轴，避免把曲线补成100%。 | [Duet F2](experimental-simulator-validation.md#duet-f2) |
 | Duet：FC–KV边界设计搜索与布局对照 | 用small multiples固定指标与基线，显式标可选设计点、约束和轴范围；搜索图不能代替成本与最终端到端性能图。 | [Duet F8](experimental-simulator-validation.md#duet-f8) |
+| Duet：速度、能量、面积和功率的多面板 | 多面板同一workload用相同次序，单独标每个指标分母和量纲；面积、功率、能量是三类指标，不能互换。 | [Duet F9](experimental-simulator-validation.md#duet-f9) |
+| Duet：阵列布局与流水线的交互消融 | 两因素交互用成对消融、同基准和明确纹理，必要时直接给同方案开关的比值；不把独立收益相加。 | [Duet F10](experimental-simulator-validation.md#duet-f10) |
+| Duet：动态trace上的整段完成时间速度比 | 分面trace组并区分真实输入/合成到达；箭头如用另一个基准，必须标明，后接单请求/单token体验图。 | [Duet F11](experimental-simulator-validation.md#duet-f11) |
+| Duet：trace完成时间、动态batch与token TPOT分布 | 同一时间尺度显示何时结束，明确双纵轴与各面板尺度；分布另画单位、均值/P99及样本粒度。 | [Duet F12](experimental-simulator-validation.md#duet-f12) |
+| Duet：四种设计灵敏度和跨模型布局矩阵 | 连续参数用折线、两类别交叉用标行列语义和百分比分母的矩阵、离散开关用分组柱；代理变量与物理量不能混称。 | [Duet F13](experimental-simulator-validation.md#duet-f13) |
+| Duet：与等资源异构引擎的对照 | 明确资源等价表和参考箭头分母，区分同一硬件流水线开关与结构变更造成的收益。 | [Duet F14](experimental-simulator-validation.md#duet-f14) |

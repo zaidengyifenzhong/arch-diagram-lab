@@ -12566,6 +12566,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VI-A 每个点固定FC–KV boundary row、按§V alignment约束搜索FC partition，batch=256；向右意味着给KV更多rows。曲线先升后降是瓶颈从KV转向FC；MHA、GQA-2/4形状改变，四个子图不同横轴范围、纵轴上限。分母都是各模型SAGAR速度（1），平线Duet-U与Duet-128分别均匀和全灵活对照；Duet-O绿色高亮点是优化布局。作者列四模型1.86/2.11/1.69/1.67×及相对Duet-128的保持率，不能把曲线每点误作该最终方案或硬件实测。"
+    },
+    {
+      "id": "arxiv-2026-duet-f9",
+      "source_id": "arxiv-2026-duet",
+      "figure": "F9",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-duet-F9.png",
+      "sha256": "b01789c8782b772cf61b366a2a97822dc8b544156b1cb6c4a5484c99bb15766c",
+      "width": 3108,
+      "height": 1068,
+      "crop_box_pdf_points": [
+        47,
+        51,
+        565,
+        229
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-B/C，batch128、各模型及输入输出长度固定比较；(a)柱以各workload SA速度为1，虚线注值1.73×是Duet-O相对SAGAR的跨组汇总，13.29×则相对SA。(b)能量各自SA归一为1，Compute/SRAM/DRAM堆叠为相对能量而非100%份额；Duet-O比Duet-U总能量多2.04%（额外weight reload）但快1.30×。(c)仅Duet-O的绝对面积11.57 mm²和功率38.83 W分解，DRAM power20.38 W计入功率，面积边界不等同。RTL综合28nm、CACTI、DRAMSim3与性能模拟共同产生估计，不是流片实测。"
+    },
+    {
+      "id": "arxiv-2026-duet-f10",
+      "source_id": "arxiv-2026-duet",
+      "figure": "F10",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-duet-F10.png",
+      "sha256": "7a7f04bda88b42cb3e62e0fea26c9099abd37e5fe162827f5d1f405673195f23",
+      "width": 1524,
+      "height": 660,
+      "crop_box_pdf_points": [
+        48,
+        263,
+        302,
+        373
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-B，batch256、512 output tokens，Llama-2-7B context3050、Llama-3.1-8B context8K；六配置共用各模型SAGAR无流水线基准。Average中Duet-O从1.45×到1.87×，同配置打开流水线相对关闭约1.29×，不是1.87×；SAGAR和Duet-U近乎不变。均匀片段无法把空闲资源重新分给另一算子，布局和流水线为耦合改动。纵轴自约0.8起，不应用柱视觉长度替代比值。"
+    },
+    {
+      "id": "arxiv-2026-duet-f11",
+      "source_id": "arxiv-2026-duet",
+      "figure": "F11",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-duet-F11.png",
+      "sha256": "f3971f500e23ea42da32ad31b8d1c9fdf95122348242d7bbb89e18513b782835",
+      "width": 3096,
+      "height": 576,
+      "crop_box_pdf_points": [
+        48,
+        51,
+        564,
+        147
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-D 三trace×四模型；Mooncake ToolAgent/Conversation保留真实arrival timestamps与input/output lengths，Arxiv没有timestamps，用Poisson到达、速率按Mooncake调节。柱是整段serve time相对SA速度比；虚线箭头Duet-O相对SAGAR，geo mean1.67×（相对SA14.85×）；不同请求序列不等同独立统一基线。Mixtral假设均衡专家激活，偏斜会削弱收益。不是线上部署的TPOT测量。"
+    },
+    {
+      "id": "arxiv-2026-duet-f12",
+      "source_id": "arxiv-2026-duet",
+      "figure": "F12",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-duet-F12.png",
+      "sha256": "6cae3cf20da9f758b6ddffa781012050fce185a8e57cbd3d8c0038fcce83d5fc",
+      "width": 3108,
+      "height": 924,
+      "crop_box_pdf_points": [
+        47,
+        158,
+        565,
+        312
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Llama-3.1-8B Mooncake Conversation trace replay。F12(a/b)共用wall-time尺度，左轴active batch上限分别1000/200，绿点为在其完成时刻的请求output length（右轴0–2000），不是到达事件。SAGAR 12,717s、Duet-O 7,119s，总trace完成1.79×；(c) token share分布，平均TPOT 1.83 vs 0.15s（作者报告12.5×，显示值为四舍五入）、P99 2.03 vs0.28s。token粒度不同于请求延迟或trace整体完成比；不能从线高度直接比较batch。作者报告平均batch592 vs84、每迭代1.36 vs0.11s。"
+    },
+    {
+      "id": "arxiv-2026-duet-f13",
+      "source_id": "arxiv-2026-duet",
+      "figure": "F13",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-duet-F13.png",
+      "sha256": "2d4a87b84414f0258a588db01392143b1c3d87654b880dfa4beca5120c5b5f12",
+      "width": 3108,
+      "height": 690,
+      "crop_box_pdf_points": [
+        47,
+        50,
+        565,
+        165
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-E：(a)吞吐相对各模型峰值，batch<32不开流水线，约48后超90%；(b)batch128/1K output，context以K tokens为轴，纵轴相对SAGAR；(c)每列实际运行模型，以本模型专门tuned placement为100，L2-7B布局跑Q3/L3仅68.9/63.1%，Duet-O为92.8/94.2/98.9%；不可按行归一；(d)Mooncake ToolAgent按物理fission-line budget（uniform U16/32/64/128 vs O24）做代理带宽约束，不是实际GB/s直接扫描，w/与w/o统一参照SAGAR。"
+    },
+    {
+      "id": "arxiv-2026-duet-f14",
+      "source_id": "arxiv-2026-duet",
+      "figure": "F14",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-duet-F14.png",
+      "sha256": "b478e4d2cfafbe12a3bdb23794ccc6788d76e020a15a1ed7bb9e499fa4bd9809",
+      "width": 1536,
+      "height": 594,
+      "crop_box_pdf_points": [
+        309,
+        205,
+        565,
+        304
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-F 与Table II：两个独立engine KV32×128+768 GiB/s、FC96×128+256 GiB/s，总128×128与1 TiB/s，Duet-O共享相同总资源。柱归一化到Hetero w/o P，geo mean Hetero w/P1.29×、Duet-O1.73×；箭头Duet-O相对Hetero w/P1.34×。对照没有计独立芯片间互连、封装和重复控制成本，为保守比较，不等同系统总成本完全相同。"
     }
   ],
   "sources": {
@@ -14689,8 +14803,8 @@
       "url": "https://arxiv.org/pdf/2612.35933v1",
       "bytes": 1828107,
       "sha256": "fc06de9d63841febd25b9675733bc7525c5abedbc706da46cec3a63d70bce9b2",
-      "license_evidence": "Exact arXiv v1 abstract page declares CC BY 4.0; F2 and F8 no separate third-party credit.",
-      "modifications": "Complete F2 and F8 cropped at 432 dpi; captions excluded; labels, ticks, legends retained.",
+      "license_evidence": "Exact arXiv v1 abstract page declares CC BY 4.0; F2 and F8 no separate third-party credit. Exact arXiv v1 license CC BY 4.0; F9–14 no separate third-party credit.",
+      "modifications": "Complete F2 and F8 cropped at 432 dpi; captions excluded; labels, ticks, legends retained. Complete F9–14 cropped at 432 dpi; captions excluded; labels, ticks, legends retained.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

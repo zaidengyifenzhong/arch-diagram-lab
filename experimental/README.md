@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 104 篇、660 张实验原图：其中固定样本论文 40 篇／300 张，样本外 64 篇／360 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百零四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 104 篇、666 张实验原图：其中固定样本论文 40 篇／300 张，样本外 64 篇／366 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百零四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -115,7 +115,7 @@
 | [A Fast Locality Simulator for GEMM Design-Space Exploration on Multi-Chiplet GPUs](credits-arxiv-2026-gpu-locality.md) | 2 |
 | [Enabling Design Space Exploration of DRAM Caches in Emerging Memory Systems](credits-arxiv-2023-dram-cache.md) | 10 |
 | [Verti-Channel HBM for Thermal and Datapath Locality in 3D Memory-on-Processor Stack](credits-arxiv-2026-verti-channel-hbm.md) | 3 |
-| [Duet: Harmonizing Compute and Memory Demands for LLM Decoding](credits-arxiv-2026-duet.md) | 2 |
+| [Duet: Harmonizing Compute and Memory Demands for LLM Decoding](credits-arxiv-2026-duet.md) | 8 |
 
 ## 图号索引（兼容原有链接）
 
@@ -2309,3 +2309,21 @@
 
 <a id="duet-f8"></a>
 - [F8 · 物理 p9](credits-arxiv-2026-duet.md#duet-f8)
+
+<a id="duet-f9"></a>
+- [F9 · 物理 p10](credits-arxiv-2026-duet.md#duet-f9)
+
+<a id="duet-f10"></a>
+- [F10 · 物理 p10](credits-arxiv-2026-duet.md#duet-f10)
+
+<a id="duet-f11"></a>
+- [F11 · 物理 p11](credits-arxiv-2026-duet.md#duet-f11)
+
+<a id="duet-f12"></a>
+- [F12 · 物理 p11](credits-arxiv-2026-duet.md#duet-f12)
+
+<a id="duet-f13"></a>
+- [F13 · 物理 p12](credits-arxiv-2026-duet.md#duet-f13)
+
+<a id="duet-f14"></a>
+- [F14 · 物理 p12](credits-arxiv-2026-duet.md#duet-f14)

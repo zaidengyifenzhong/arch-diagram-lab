@@ -11,6 +11,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **Duet：阵列布局与流水线的交互消融**<br>[<img src="../experimental/assets/arxiv-2026-duet-F10.png" alt="两模型和Average，SAGAR、Duet-U、Duet-O的w/o P与w/ P分组柱" width="260">](../experimental/assets/arxiv-2026-duet-F10.png)<br>[读法](experimental-simulator-validation.md#duet-f10) · [署名](../experimental/credits-arxiv-2026-duet.md#duet-f10) | 两因素交互用成对消融、同基准和明确纹理，必要时直接给同方案开关的比值；不把独立收益相加。 |
 | **VC-HBM：峰值温度和符合阈值的通道数量**<br>[<img src="../experimental/assets/arxiv-2026-verti-channel-hbm-F4.png" alt="五种映射/拓扑各在两个workload中的峰值温度柱，柱顶标低于105°C的通道数" width="260">](../experimental/assets/arxiv-2026-verti-channel-hbm-F4.png)<br>[读法](experimental-simulator-validation.md#vc-hbm-f4) · [署名](../experimental/credits-arxiv-2026-verti-channel-hbm.md#vc-hbm-f4) | 对温度极值类指标同时给满足阈值的资源数量，以文字标注第二指标和分母；避免将计数与温度共用数值轴。 |
 | **DRAM-Cache：近远内存分别拆解利用带宽**<br>[<img src="../experimental/assets/arxiv-2023-dram-cache-F9.png" alt="每workload左右两个堆叠柱分别local read/write和far read/write GB/s" width="260">](../experimental/assets/arxiv-2023-dram-cache-F9.png)<br>[读法](experimental-simulator-validation.md#dram-cache-f9) · [署名](../experimental/credits-arxiv-2023-dram-cache.md#dram-cache-f9) | 每资源独立堆叠，轴保留绝对单位和各自峰值参考，勿跨资源混用分母。 |
 | **DRAM-Cache：HPKI与写命中优化机会**<br>[<img src="../experimental/assets/arxiv-2023-dram-cache-F8.png" alt="每千指令的read-hit与write-hit堆叠柱" width="260">](../experimental/assets/arxiv-2023-dram-cache-F8.png)<br>[读法](experimental-simulator-validation.md#dram-cache-f8) · [署名](../experimental/credits-arxiv-2023-dram-cache.md#dram-cache-f8) | 把机制机会的发生频率与实际性能分开画，用反例说明瓶颈可能转移。 |
