@@ -875,3 +875,22 @@ F16 是链路遍历次数相对 RR 的几何均值，不是吞吐或能量；同
 **数据 → 画法：** 静态/动态功耗分开成柱，面积单独以mm²画同颜色类别；标明综合/模型估算、工艺节点及最坏活动条件，勿混作实测能效。 同版机制图：[F5 RIG 与 F11 系统拓扑](../gallery/papers/micro-2025-netsparse.md#图号导航)。
 
 </details>
+
+<a id="revelator-f11"></a>
+## 原图卡：Revelator F11 · 实机Linux六层哈希分配成功组成
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![11种负载按成功分配tier分解的非满堆叠柱](../experimental/assets/isca-2026-revelator-F11.png)](../experimental/assets/isca-2026-revelator-F11.png)
+
+**F11，物理 p10，arXiv:2508.02007v2（2026-06-25，同非实验图），固定样本，实验轨。** [署名与 CC0 1.0](../experimental/credits-isca-2026-revelator.md#revelator-f11) · [原文](https://arxiv.org/pdf/2508.02007v2#page=10)。
+
+**先看图：** 为何有些柱子没有达到100%？每一层高度是独立重试概率还是最终归属贡献？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2：Linux 6.10.8原型实机，后台分配/释放保持约50%利用率，11种负载含数据库Cassandra/PyMongo/SQLite/Spark等。柱按最终成功分配的hash tier堆叠；第一层3成多至近6成，第1–3层累计约70–85%（作者报告），未达到100%的部分不应归一去掉，意味着不在所示成功tier内。并非每次哈希尝试成功率直接相加，也非§7模拟工作负载集合；不要推断缺口表示程序分配失败。
+
+**数据 → 画法：** 展示一组互斥的最终分配类别用非满堆叠柱，保留离100%的缺口；精确报告总体分母和未纳入的类别。 同版机制图：[F1推测转换时序与F4/F5/F6机制](../gallery/papers/isca-2026-revelator.md)。
+
+</details>

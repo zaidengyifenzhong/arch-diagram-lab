@@ -915,3 +915,41 @@ F10 上图为 L2 TLB 每千指令未命中数 MPKI，下图为页表遍历 PTW l
 **数据 → 画法：** 沿用同一编码对比替代硬件配置，同时声明基准随配置变化；联合不同K的统计不要伪装成图中单K结果。 同版机制图：[F5 RIG 与 F11 系统拓扑](../gallery/papers/micro-2025-netsparse.md#图号导航)。
 
 </details>
+
+<a id="revelator-f12"></a>
+## 原图卡：Revelator F12 · 单次缺页成本增加与端到端时间份额
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![10个负载的 minor page fault 执行时间百分比，含超轴标注](../experimental/assets/isca-2026-revelator-F12.png)](../experimental/assets/isca-2026-revelator-F12.png)
+
+**F12，物理 p10，arXiv:2508.02007v2（2026-06-25，同非实验图），固定样本，实验轨。** [署名与 CC0 1.0](../experimental/credits-isca-2026-revelator.md#revelator-f12) · [原文](https://arxiv.org/pdf/2508.02007v2#page=10)。
+
+**先看图：** 为何 Cassandra 两柱伸出纵轴？0.078%与0.063%说明缺页延迟降低了吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2 比较Linux原型与baseline Linux 的 minor page fault 占总执行时间比例，10种负载；Cassandra 高于0.4%轴上限，以原图箭头标注1.250%和1.063%，不能用被截断高度比较该工作负载。GMEAN 0.078% vs0.063%；正文称基线单次minor fault延迟平均低19%，但长运行负载进入稳态后少有新缺页，因此这项开销占比整体很小。比例小不是单次延迟更低，也不是所有工作负载的绝对耗时变化。
+
+**数据 → 画法：** 若少数高值会压缩其他工作负载，可使用明确超轴箭头和精确数据；平均份额与单次开销分开说明。 同版机制图：[F1推测转换时序与F4/F5/F6机制](../gallery/papers/isca-2026-revelator.md)。
+
+</details>
+
+<a id="revelator-f13"></a>
+## 原图卡：Revelator F13 · 碎片条件下的多基线端到端速度
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![高、中、极低碎片三面板，各11工作负载多基线速度柱](../experimental/assets/isca-2026-revelator-F13.png)](../experimental/assets/isca-2026-revelator-F13.png)
+
+**F13，物理 p11，arXiv:2508.02007v2（2026-06-25，同非实验图），固定样本，实验轨。** [署名与 CC0 1.0](../experimental/credits-isca-2026-revelator.md#revelator-f13) · [原文](https://arxiv.org/pdf/2508.02007v2#page=11)。
+
+**先看图：** 正文说最上面是低碎片，图内标签却写High；这个顺序能否直接照正文改？THP基准和64K TLB分母是否相同？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6/§7.1：Virtuoso迁移到Sniper的模拟，11个地址转换密集负载每个执行300M指令，THP为各条件共同的归一化基准，图中线为1×。高/中/低碎片分别对应可用2MB页10%/50%/90%；碎片化和20%初始利用率不是同一概念。正文首段写top low/bottom high，但图内从上至下明确High/Medium/Very Low，后续正文也称高碎片下Revelator/Rev+THP约25%/26%速度增益，低碎片standalone近持平；按面板实际标签并保留文字冲突。未运行物理硬件上的11个端到端实验，且图中各条件相对THP不能用于直接比较不同碎片条件的绝对指令吞吐。
+
+**数据 → 画法：** 多维条件采用固定图例和同一纵轴分面，基线1×必须标清；每行实验条件以图内文字标注并与摘要交叉核对，避免翻转读图。 同版机制图：[F1推测转换时序与F4/F5/F6机制](../gallery/papers/isca-2026-revelator.md)。
+
+</details>

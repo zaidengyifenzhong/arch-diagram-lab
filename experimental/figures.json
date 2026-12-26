@@ -8551,6 +8551,82 @@
       "dpi": 432,
       "license": "CC0-1.0",
       "review": "§4.4：自定义 allocation-heavy 微基准使用模拟基础设施，固定40%内存已分配，CityHash 在k页粒度选择候选物理区；横轴明确标为1、2¹…2¹⁰连续页，正文写k从1到10，存在记法差异，保留原轴。1–4 tier 表示独立候选尝试数而不是不同缓存层级；增加尝试提升找到可用范围的机会；k=1不要求跨页连续性，按作者分析只依赖空闲页比例。原图图例标为 High/Medium/Small fragmentation，深色 High 曲线在k大时位于上方，而§6高碎片定义为可用2MB页较少，不能未经核验将图例重标或声称高碎片必然帮助连续分配。它支持按k和tier观察边界，不独立证明真实系统的延迟或吞吐。"
+    },
+    {
+      "id": "isca-2026-revelator-f10",
+      "source_id": "isca-2026-revelator",
+      "figure": "F10",
+      "physical_page": 9,
+      "asset": "assets/isca-2026-revelator-F10.png",
+      "sha256": "c644732ff2b5fb2535c3b9aa19f6225044d41d77ef6e6d5118dab6b86e33a9d3",
+      "width": 1518,
+      "height": 468,
+      "crop_box_pdf_points": [
+        313,
+        438,
+        566,
+        516
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§5.1：左面板定义Δt=推测数据到达−PTW解出（ns），负值为推测数据先到、正值为PTW先解出；正文称67%的错误推测请求可在进入L2前取消。右图考察先进入L2的错误推测缓存行，标示平均27ns、中位15ns的短暂存留时间，不是所有内存访问延迟。右轴写 Fraction of Misspeculated Fetches，正文限定为已进入L2的样本；未明确直方分箱和对全部错误推测请求还是条件子集归一，不能把两面板的百分比相乘作为攻击成功率。该图是时间窗口的证据，不证明完全不存在安全风险。"
+    },
+    {
+      "id": "isca-2026-revelator-f11",
+      "source_id": "isca-2026-revelator",
+      "figure": "F11",
+      "physical_page": 10,
+      "asset": "assets/isca-2026-revelator-F11.png",
+      "sha256": "1800210604976fc4c55510017156848bb9493c13da399831ecbb2d4b7973c005",
+      "width": 1518,
+      "height": 460,
+      "crop_box_pdf_points": [
+        46,
+        156,
+        299,
+        232.6
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§5.2：Linux 6.10.8原型实机，后台分配/释放保持约50%利用率，11种负载含数据库Cassandra/PyMongo/SQLite/Spark等。柱按最终成功分配的hash tier堆叠；第一层3成多至近6成，第1–3层累计约70–85%（作者报告），未达到100%的部分不应归一去掉，意味着不在所示成功tier内。并非每次哈希尝试成功率直接相加，也非§7模拟工作负载集合；不要推断缺口表示程序分配失败。"
+    },
+    {
+      "id": "isca-2026-revelator-f12",
+      "source_id": "isca-2026-revelator",
+      "figure": "F12",
+      "physical_page": 10,
+      "asset": "assets/isca-2026-revelator-F12.png",
+      "sha256": "86904bd4a2405446e3645034c548c21eec1ad8b519cce69bb70472d49bd99fb7",
+      "width": 1518,
+      "height": 466,
+      "crop_box_pdf_points": [
+        46,
+        397,
+        299,
+        474.6
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§5.2 比较Linux原型与baseline Linux 的 minor page fault 占总执行时间比例，10种负载；Cassandra 高于0.4%轴上限，以原图箭头标注1.250%和1.063%，不能用被截断高度比较该工作负载。GMEAN 0.078% vs0.063%；正文称基线单次minor fault延迟平均低19%，但长运行负载进入稳态后少有新缺页，因此这项开销占比整体很小。比例小不是单次延迟更低，也不是所有工作负载的绝对耗时变化。"
+    },
+    {
+      "id": "isca-2026-revelator-f13",
+      "source_id": "isca-2026-revelator",
+      "figure": "F13",
+      "physical_page": 11,
+      "asset": "assets/isca-2026-revelator-F13.png",
+      "sha256": "abe585b025897d2d7d8ad2976b7c069d1feb1d83085f8783ce084d211a773134",
+      "width": 3114,
+      "height": 1152,
+      "crop_box_pdf_points": [
+        47,
+        507,
+        566,
+        699
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§6/§7.1：Virtuoso迁移到Sniper的模拟，11个地址转换密集负载每个执行300M指令，THP为各条件共同的归一化基准，图中线为1×。高/中/低碎片分别对应可用2MB页10%/50%/90%；碎片化和20%初始利用率不是同一概念。正文首段写top low/bottom high，但图内从上至下明确High/Medium/Very Low，后续正文也称高碎片下Revelator/Rev+THP约25%/26%速度增益，低碎片standalone近持平；按面板实际标签并保留文字冲突。未运行物理硬件上的11个端到端实验，且图中各条件相对THP不能用于直接比较不同碎片条件的绝对指令吞吐。"
     }
   ],
   "sources": {
@@ -10135,8 +10211,8 @@
       "url": "https://arxiv.org/pdf/2508.02007v2",
       "bytes": 1283536,
       "sha256": "ee7cd925ff1a319679126ee4e09559b2b887d2050f26e0030090f0b110b1aa27",
-      "license_evidence": "Exact version listing https://arxiv.org/abs/2508.02007v2 discloses CC0 1.0; PDF F2/F3/F7, captions and §§2.3/4.4/6 inspected. References to SpOT and CityHash concern compared methods and simulation, no separate third-party figure credit.",
-      "modifications": "Whole F2/F3/F7 cropped at 432 dpi; preserve even caption/legend inconsistencies in source, numbered caption excluded, no redraw.",
+      "license_evidence": "Exact version listing https://arxiv.org/abs/2508.02007v2 discloses CC0 1.0; PDF F2/F3/F7, captions and §§2.3/4.4/6 inspected. References to SpOT and CityHash concern compared methods and simulation, no separate third-party figure credit. F10–F13 p9–11, captions and §§5–7.1 inspected; exact arXiv listing CC0 1.0. No separate third-party figure credit for these panels.",
+      "modifications": "Whole F2/F3/F7 cropped at 432 dpi; preserve even caption/legend inconsistencies in source, numbered caption excluded, no redraw. Whole F10–F13 cropped at 432 dpi, preserve printed axes and text despite source inconsistencies, numbered caption excluded.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }

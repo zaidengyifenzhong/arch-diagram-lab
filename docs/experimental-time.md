@@ -592,3 +592,22 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 用标记加实线表示历史记录，虚线区别模型外推；若展示预测，另说明拟合与置信边界（若原文未报告则不擅自补造）。 另见 [正式版的架构图导读](../catalog/README.md#reading-guide-atc2025-asterinas)，其物理页与预印本不同。
 
 </details>
+
+<a id="revelator-f10"></a>
+## 原图卡：Revelator F10 · 推测结果到达与PTW解出：有符号时差CDF与条件直方图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![相对PTW解出时刻的CDF，及已入L2数据停留时长直方图](../experimental/assets/isca-2026-revelator-F10.png)](../experimental/assets/isca-2026-revelator-F10.png)
+
+**F10，物理 p9，arXiv:2508.02007v2（2026-06-25，同非实验图），固定样本，实验轨。** [署名与 CC0 1.0](../experimental/credits-isca-2026-revelator.md#revelator-f10) · [原文](https://arxiv.org/pdf/2508.02007v2#page=9)。
+
+**先看图：** 两个面板的样本集合一样吗？左面板零时差如何解释？27ns是所有请求的平均时延吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1：左面板定义Δt=推测数据到达−PTW解出（ns），负值为推测数据先到、正值为PTW先解出；正文称67%的错误推测请求可在进入L2前取消。右图考察先进入L2的错误推测缓存行，标示平均27ns、中位15ns的短暂存留时间，不是所有内存访问延迟。右轴写 Fraction of Misspeculated Fetches，正文限定为已进入L2的样本；未明确直方分箱和对全部错误推测请求还是条件子集归一，不能把两面板的百分比相乘作为攻击成功率。该图是时间窗口的证据，不证明完全不存在安全风险。
+
+**数据 → 画法：** CDF适合呈现有符号时差及先后顺序阈值，另用直方图描绘条件子集的时间窗口；严格声明样本、分母与零点含义。 同版机制图：[F1推测转换时序与F4/F5/F6机制](../gallery/papers/isca-2026-revelator.md)。
+
+</details>

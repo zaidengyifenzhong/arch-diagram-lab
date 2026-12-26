@@ -163,3 +163,7 @@
 | Revelator F2 · 覆盖率和准确率分母不同的动机实验 | 覆盖与准确率分图且明确分母；同用百分比也不要将截断轴视觉幅度当作真实数值差异。 | [Revelator F2](experimental-sensitivity-reliability.md#revelator-f2) |
 | Revelator F3 · 分配干扰的四个机制相关实验 | 把干扰量、结构性中间指标与目标成功率分为多个面板；逐一核对图注和坐标，不用重复单位掩盖不同分母与条件。 | [Revelator F3](experimental-sensitivity-reliability.md#revelator-f3) |
 | Revelator F7 · 连续分配粒度与哈希重试数的联合敏感性 | 两个离散参数用一维折线加小多图；保持同一纵轴，图例与实验条件的定义有疑点时标注而非改绘。 | [Revelator F7](experimental-sensitivity-reliability.md#revelator-f7) |
+| Revelator F10 · 推测结果到达与PTW解出：有符号时差CDF与条件直方图 | CDF适合呈现有符号时差及先后顺序阈值，另用直方图描绘条件子集的时间窗口；严格声明样本、分母与零点含义。 | [Revelator F10](experimental-time.md#revelator-f10) |
+| Revelator F11 · 实机Linux六层哈希分配成功组成 | 展示一组互斥的最终分配类别用非满堆叠柱，保留离100%的缺口；精确报告总体分母和未纳入的类别。 | [Revelator F11](experimental-components-continued.md#revelator-f11) |
+| Revelator F12 · 单次缺页成本增加与端到端时间份额 | 若少数高值会压缩其他工作负载，可使用明确超轴箭头和精确数据；平均份额与单次开销分开说明。 | [Revelator F12](experimental-cost-continued.md#revelator-f12) |
+| Revelator F13 · 碎片条件下的多基线端到端速度 | 多维条件采用固定图例和同一纵轴分面，基线1×必须标清；每行实验条件以图内文字标注并与摘要交叉核对，避免翻转读图。 | [Revelator F13](experimental-cost-continued.md#revelator-f13) |

@@ -2,17 +2,17 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **450 张实验原图（77 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **454 张实验原图（77 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/atc2025-asterinas-F7.png" alt="Asterinas F7：OSTD TCB与非TCB代码量增长，实线点与虚线预测延伸到2027。" width="240">](experimental-browse.md#browse-time) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/isca-2026-revelator-F10.png" alt="相对PTW解出时刻的CDF，及已入L2数据停留时长直方图" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/asplos-2025-virtuoso-F10.png" alt="上下两面板 L2 TLB MPKI 与 PTW cycles，对照实机和准确度点" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/isca-2026-revelator-F7.png" alt="固定40%利用率下1–4个哈希层、不同碎片模式与连续页数的折线小多图" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/micro-2025-netsparse-F20.png" alt="静态及最大动态功耗分项柱与面积分项柱" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/micro-2025-netsparse-F21.png" alt="48核心DDR与56核心HBM CPU模型的端到端速度比例及理想线" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/isca-2026-revelator-F11.png" alt="11种负载按成功分配tier分解的非满堆叠柱" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/isca-2026-revelator-F13.png" alt="高、中、极低碎片三面板，各11工作负载多基线速度柱" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -22,15 +22,15 @@
 - [缩略图：性能、成本](experimental-browse-cost.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [选图矩阵：更多原图范例](experimental-selection-examples.md)。
-- [时间序列](experimental-time.md)：30 张完整原图。
+- [时间序列](experimental-time.md)：31 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：56 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
 - [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：61 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：48 张完整原图。
-- [分解、消融与内部指标（续）](experimental-components-continued.md)：46 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：50 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：47 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -216,6 +216,9 @@
 
 <a id="asterinas-f7"></a>
 [asterinas-f7](experimental-time.md#asterinas-f7)
+
+<a id="revelator-f10"></a>
+[revelator-f10](experimental-time.md#revelator-f10)
 
 <a id="looppoint-f5"></a>
 [looppoint-f5](experimental-validation.md#looppoint-f5)
@@ -1603,6 +1606,12 @@
 <a id="netsparse-f21"></a>
 [netsparse-f21](experimental-cost-continued.md#netsparse-f21)
 
+<a id="revelator-f12"></a>
+[revelator-f12](experimental-cost-continued.md#revelator-f12)
+
+<a id="revelator-f13"></a>
+[revelator-f13](experimental-cost-continued.md#revelator-f13)
+
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)
 
@@ -1740,6 +1749,9 @@
 
 <a id="netsparse-f20"></a>
 [netsparse-f20](experimental-components-continued.md#netsparse-f20)
+
+<a id="revelator-f11"></a>
+[revelator-f11](experimental-components-continued.md#revelator-f11)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)
