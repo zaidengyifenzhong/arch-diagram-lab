@@ -304,3 +304,8 @@
 | CHIPSIM · 模拟结束时的空间热分布 | 空间物理量图须保留长度单位、温度色标、时间截面及仿真来源；若需要最大温度另画全程峰值或时间曲线。 | [CHIPSIM F9](experimental-system-performance.md#chipsim-f9) |
 | CHIPSIM · 单实例 ViT-B 的两种模型差异 | 同一任务以独立基线分面，跨任务比较误差时必须同时声明并发程度、硬件、模型与参照。 | [CHIPSIM F10](experimental-system-performance.md#chipsim-f10) |
 | CHIPSIM · 实机带宽标定：单CCD与多CCD | 微基准资源层级不同宜分面，不统一横轴语义；把标定输入和独立验证结果分别画出/列出。 | [CHIPSIM F11](experimental-system-performance.md#chipsim-f11) |
+| Memory Integration · 实机与三层仿真视角的带宽—延迟曲线 | 多层诊断采用共享负载轴和读写色标的并列图，标每层测量起止点、硬件参考与物理上限；不把内部统计当最终应用性能。 | [Memory Integration F2](experimental-system-performance.md#memory-integration-f2) |
+| Memory Integration · 启用时钟比例后的残余误差 | 诊断过程按修正步骤保持同一坐标和负载构成，既展示消失的异常也保留尚未消失的异常；不以单一物理上限通过宣布正确。 | [Memory Integration F3](experimental-system-performance.md#memory-integration-f3) |
+| Memory Integration · 消除时钟取整误差后的残余解耦 | 画修正后对照时将仍不满足的条件写出来：接口正确与应用正确是两项不同判据。 | [Memory Integration F4](experimental-system-performance.md#memory-integration-f4) |
+| Memory Integration · 应用视角与接口视角重新耦合 | 同一图重叠两层统计并明确观察边界的预期差值，区分模型之间的耦合验证与外部实机准确性验证。 | [Memory Integration F8](experimental-system-performance.md#memory-integration-f8) |
+| Memory Integration · 按模型组件逐步改善应用视角 | 逐步修正图应保持负载、图例、坐标口径，并区分绝对变化作用于空载、饱和或曲线形状的哪些部分。 | [Memory Integration F9](experimental-system-performance.md#memory-integration-f9) |

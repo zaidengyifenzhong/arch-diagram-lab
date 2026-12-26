@@ -173,3 +173,72 @@ F2 是引言对 cycle-accurate、disaggregated 和 co-simulation 的视觉定位
 **选图建议：** 在总体流程之外单画具体后端接口，逐条标输入输出、粒度和返回量，以区分可替换架构与特定实现。
 
 </details>
+
+<a id="memory-integration-observation"></a>
+## 130. Memory Integration：三种观察边界与依赖时序不匹配
+
+从 F1 看同一集成模拟器的三个观察边界，再由 F5 的真实依赖约束与 F6 的原模型找出错误根源，F7 展开逐窗口反馈修正。F2–F4、F8、F9 是独立的[数据原图轨](../experimental/credits-iiswc-2026-memory-integration.md)，不能把内部模拟器的往返延迟直接当作应用观察到的 load-to-use latency。
+
+### F1：CPU—内存仿真集成三层观测边界图
+
+[![内存模拟器、内存接口、CPU模拟器及三种延迟观测起点](../gallery/assets/iiswc-2026-memory-integration-F1-c88d24b6c62d3a04.png)](../gallery/papers/iiswc-2026-memory-integration.md#f1)
+
+*样本外原图 · Memory Integration · 物理 p3 · CC0 1.0 · [署名与裁切](../gallery/papers/iiswc-2026-memory-integration.md#f1) · [原文](https://arxiv.org/pdf/2610.15873v1#page=3)*
+
+**先看图：** 测量点1、2、3是三个独立实验配置，还是同一条访问路径上的不同起止边界？
+
+<details><summary>核对答案与画法</summary>
+
+§II：内存模拟器视角捕获 memory-controller round-trip；内存接口视角含集成接口处看到的往返；应用视角覆盖CPU观察到的 load-to-use（core、cache、NoC等）。图上三条箭头的观察跨度不同，不是三条互斥网络路由，也不是三个不同目标硬件；图中 Ramulator 与 ZSim 是示例软件模拟器，框内组件是其模拟对象。§III发现中间统计和应用统计可解耦。
+
+**选图建议：** 仿真集成的系统抽象图可用同一访问路径和不同跨度的标注定义观察量，下一张数据图据此对照而不混用分母。
+
+</details>
+
+### F5：依赖内存访问的硬件参考示意时序图
+
+[![N个依赖请求按上一请求完成才能发出的示意，标89ns与N×89ns](../gallery/assets/iiswc-2026-memory-integration-F5-61eacf46b73e545e.png)](../gallery/papers/iiswc-2026-memory-integration.md#f5)
+
+*样本外原图 · Memory Integration · 物理 p6 · CC0 1.0 · [署名与裁切](../gallery/papers/iiswc-2026-memory-integration.md#f5) · [原文](https://arxiv.org/pdf/2610.15873v1#page=6)*
+
+**先看图：** 89ns 是所有真实系统的固定 DRAM 延迟吗？为什么每次访问必须等待前一请求？
+
+<details><summary>核对答案与画法</summary>
+
+§IV-B 简化 pointer-chase 类依赖访问的参考说明，89ns 来自本文实际系统观察的空载 load-to-use（F2a）；每次下一地址依赖上一次返回值，串行示例总耗时N×89ns。图中方块是对这一具体例子的说明，不是示波器记录，也不推广到独立请求、并行 MLP、排队时延或所有内存。
+
+**选图建议：** 用最小依赖链的可读公式解释正确时间约束；标示具体参考值及适用条件，避免把示意 block 宽度当实测。
+
+</details>
+
+### F6：Bound—Weave集成不匹配的局部执行时序图
+
+[![Bound固定24ns间隔、Weave详细存储延迟与未修正的请求发射时间](../gallery/assets/iiswc-2026-memory-integration-F6-7663c718c6f2e053.png)](../gallery/papers/iiswc-2026-memory-integration.md#f6)
+
+*样本外原图 · Memory Integration · 物理 p6 · CC0 1.0 · [署名与裁切](../gallery/papers/iiswc-2026-memory-integration.md#f6) · [原文](https://arxiv.org/pdf/2610.15873v1#page=6)*
+
+**先看图：** 如果内存模拟器返回了正确的延迟，为什么应用运行时间仍偏小？
+
+<details><summary>核对答案与画法</summary>
+
+§IV-B：Bound 阶段以固定24ns发射依赖请求；Weave 用详细内存模拟返回30ns示例延迟，并调整每请求的局部内存延迟，但原模型不重新调整依赖请求的发射间隔。简化式总时间约(N−1)×24+(24+30)ns，随请求数增长由24ns发射间隔主导，而不是每次累加完整的54ns。图中的固定数字为该示例，编号表示说明步骤而非真实周期数。
+
+**选图建议：** 错误机制可并排绘制假定的初始调度与真实模型回调，再用颜色标“已修正／仍未修正”；用小例子表达偏差累积而非只画正常框架。
+
+</details>
+
+### F7：跨仿真窗口反馈修正机制示意图
+
+[![窗口 i、i+1、i+2 的 Bound/Weave 发射延迟反馈；95%历史估计与5%上一窗口平均值](../gallery/assets/iiswc-2026-memory-integration-F7-3b213e37af16b70d.png)](../gallery/papers/iiswc-2026-memory-integration.md#f7)
+
+*样本外原图 · Memory Integration · 物理 p7 · CC0 1.0 · [署名与裁切](../gallery/papers/iiswc-2026-memory-integration.md#f7) · [原文](https://arxiv.org/pdf/2610.15873v1#page=7)*
+
+**先看图：** 95%与5%的权重是从目标硬件测到的两种时间比例吗？为什么不是一次就得出所有请求的真实时间？
+
+<details><summary>核对答案与画法</summary>
+
+§IV-B 以逐模拟窗口、每模拟 core 的方式更新 issue delay：文中实现结合上一估计95%和上一窗口详细内存平均延迟5%，以缩小 ε 并抑制长期偏差。彩框是修正步骤，不是目标CPU/DRAM功耗占比或真正每条依赖严格完成等待的保证。作者指出目标是减少累计偏差而非单次修正即达到准确发射间隔；最终有效性须看 F8耦合及后续真实硬件比较，不能单凭图认定控制器对所有条件收敛。
+
+**选图建议：** 反馈图将前一窗口状态、输入统计和下一窗口参数明确分开；区分数值权重、时序、目标量及独立验证。
+
+</details>

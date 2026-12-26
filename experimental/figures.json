@@ -11255,6 +11255,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§V-F：LIKWID 实机 load/store 排除计算，单 CCD 读/写饱和约49/27 GB/s；多 CCD 每个8线程开启，聚合读约270 GB/s、写约115 GB/s；单 CCD 的 GMI3 每方向峰值不同，多 CCD 受 IOD/DDR 共享瓶颈。F11 是用于配置 HeteroGarnet 实机带宽标定，不是与模型预测的独立对照；Table VII 才在相同宏内核场景报告模拟与实机延迟差异（四CCD平均2.51%），不代表所有真实 DNN 的误差。四面板 y 轴范围不同。"
+    },
+    {
+      "id": "iiswc-2026-memory-integration-f2",
+      "source_id": "iiswc-2026-memory-integration",
+      "figure": "F2",
+      "physical_page": 4,
+      "asset": "assets/iiswc-2026-memory-integration-F2.png",
+      "sha256": "c0f18f1a916e576a4e851eb978b507e3e8b13415b2a404d9c4ec625d40b4f160",
+      "width": 3108,
+      "height": 576,
+      "crop_box_pdf_points": [
+        47,
+        48,
+        565,
+        144
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§II-C/III：Mess 的 pointer-chase 测量应用 load-to-use，背景流量改变使用带宽及读写组成；(a)真实 Xeon Platinum8160 6×DDR4-2666，(b)Ramulator 内部 controller round-trip，(c)接口，(d)ZSim应用视角。空载分别约89、43、28、25ns，内部和 load-to-use 的观测边界不一样。接口/应用超过128GB/s理论上限，应用延迟几乎平坦，不能只凭(b)大致跟随趋势判定集成正确。颜色从50:50到100:0为读写比例，不是四种系统资源。"
+    },
+    {
+      "id": "iiswc-2026-memory-integration-f3",
+      "source_id": "iiswc-2026-memory-integration",
+      "figure": "F3",
+      "physical_page": 4,
+      "asset": "assets/iiswc-2026-memory-integration-F3.png",
+      "sha256": "49184015dcaa81a1399805740b2855ecd6b96b9bcd38350400dec00fbb1bd66f",
+      "width": 1524,
+      "height": 600,
+      "crop_box_pdf_points": [
+        311,
+        175,
+        565,
+        275
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§IV-A：原接口禁用了跨模拟器时钟比例，CPU 2.1GHz、DRAM 1.333GHz（周期比例约1.57）。启用比例后(F3)接口与应用不再出现之前的超大带宽，但接口空载约56ns，比 F2b 的43ns高；应用仍约27ns，说明时钟错误不是全部原因。因原 freqRatio 取整到2，内存节拍出现偏差。"
+    },
+    {
+      "id": "iiswc-2026-memory-integration-f4",
+      "source_id": "iiswc-2026-memory-integration",
+      "figure": "F4",
+      "physical_page": 4,
+      "asset": "assets/iiswc-2026-memory-integration-F4.png",
+      "sha256": "c1c41fe13635f18e7e7e2c82add088b3ee568831dcf3f49baa2204235a9c66c2",
+      "width": 1524,
+      "height": 582,
+      "crop_box_pdf_points": [
+        311,
+        310,
+        565,
+        407
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§IV-A：更新显式追踪 CPU 与内存时间，分别按476ps和750ps的周期推进，不再将真实1.57比值取整成2。F4a 接口空载约44ns、最大带宽接近 Ramulator F2b；F4b 应用空载仍约25ns且相对平坦。此时接口时钟修复并未解决应用与详细内存模拟的模型不匹配，需看 F6/F7。"
+    },
+    {
+      "id": "iiswc-2026-memory-integration-f8",
+      "source_id": "iiswc-2026-memory-integration",
+      "figure": "F8",
+      "physical_page": 7,
+      "asset": "assets/iiswc-2026-memory-integration-F8.png",
+      "sha256": "b636392be312ff83bba777c22438c37267904e117130ad4cd6c0a707667bce75",
+      "width": 1524,
+      "height": 804,
+      "crop_box_pdf_points": [
+        311,
+        515,
+        565,
+        649
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§IV-B：作者修正 Bound/Weave 的依赖发射时序后，应用视角（红）开始跟随接口（蓝）；可见空载约67ns与43ns，相差24ns。图注解释增量来自模拟 core、cache hierarchy、NoC 的访问路径，不能认作纯DRAM模型误差；尚低于 F2a 实际空载89ns，因此“重新耦合”不等于所有硬件性能已验证。"
+    },
+    {
+      "id": "iiswc-2026-memory-integration-f9",
+      "source_id": "iiswc-2026-memory-integration",
+      "figure": "F9",
+      "physical_page": 8,
+      "asset": "assets/iiswc-2026-memory-integration-F9.png",
+      "sha256": "460c9cb9dba8ce2222a54a78dc6a4b8b2f20b5d249076975696ebb84191fe0dc",
+      "width": 1524,
+      "height": 1062,
+      "crop_box_pdf_points": [
+        311,
+        47,
+        565,
+        224
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§V：(a)纠正物理地址到内存层级映射，修复读写组合排序；(b)真实感更好的 NoC 将空载延迟从67提高到77ns，标10ns；(c)加入L1/L2预取器提高饱和时最大延迟，标最高约37ns。最后一项是饱和区域最大变化，不能与空载增量相加成所有 traffic 的固定延迟，也不等于直接验证终态硬件。"
     }
   ],
   "sources": {
@@ -13171,6 +13266,28 @@
       "modifications": "F6–F11 完整裁切432 dpi；排除总图注、正文与相邻表格，保留各子图、坐标、图例、单位及色条。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "iiswc-2026-memory-integration": {
+      "title": "Integration, Enhancements and Evaluation of Memory Simulators",
+      "authors": [
+        "Pouya Esmaili-Dokht",
+        "Arash Yadegari",
+        "Victor Xirau",
+        "Julian Pavon",
+        "Hamid Sarbazi-Azad",
+        "Adrián Cristal",
+        "Eduard Ayguadé",
+        "Petar Radojković"
+      ],
+      "version": "arXiv:2610.15873v1 (2026-10-11), 16-page author version accepted IISWC 2026 as stated on PDF p1; publisher PDF identity not asserted",
+      "doi": "10.48550/arXiv.2610.15873",
+      "url": "https://arxiv.org/pdf/2610.15873v1",
+      "bytes": 2482068,
+      "sha256": "2e47e139418ecc029b946a1fb1acf42a853d644359ca0dfcca5591fcd8367317",
+      "license_evidence": "精确 arXiv:2610.15873v1 版本页 https://arxiv.org/abs/2610.15873v1 明确 CC0 1.0。PDF首页为 IISWC 2026 accepted author version 说明，未见与该公开许可冲突的限制；F2–F4、F8、F9 图面、图注及正文未见独立第三方图件署名或许可例外。",
+      "modifications": "F2、F3、F4、F8、F9 完整裁切432 dpi；保留面板、坐标、图例、箭头和图内标注。排除总图注、正文。",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
   }
 }

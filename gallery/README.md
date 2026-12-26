@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**103篇 / 440个非实验图示条目（437个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**104篇 / 444个非实验图示条目（441个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -567,3 +567,8 @@ CPU/GPU处理器与执行构件 · VR-Pipe GPU固定功能图形流水线 · 6�
 模拟器与仿真平台 · 多模型芯粒系统计算／通信／热联合模拟器 · 5张
 
 [![非mesh芯粒系统抽象：芯粒、NoI、interposer、ReRAM、SRAM](assets/arxiv-2025-chipsim-F1-fdda80a12f17c4aa.png)](papers/arxiv-2025-chipsim.md#f1)
+
+## [Memory Integration](papers/iiswc-2026-memory-integration.md)
+模拟器与仿真平台 · ZSim与周期级内存模拟器的集成、三层观测与时钟/依赖一致性 · 4张
+
+[![内存模拟器、内存接口、CPU模拟器及三种延迟观测起点](assets/iiswc-2026-memory-integration-F1-c88d24b6c62d3a04.png)](papers/iiswc-2026-memory-integration.md#f1)

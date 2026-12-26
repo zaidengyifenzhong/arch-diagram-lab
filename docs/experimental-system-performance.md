@@ -498,6 +498,19 @@ F11 纵轴为相对于单 pass 原始 OpenGL 方案的 speedup，范围 0.7–1.
 
 </details>
 
+<a id="vr-pipe-parallel-gpu-clock"></a>
+**跨论文练习（[Parallel GPU F5](experimental-tradeoffs.md#parallel-gpu-f5) ↔ [VR-Pipe F16](#vr-pipe-f16) ↔ [F17](#vr-pipe-f17)）：** 两张图纵轴都写 Speedup。Parallel GPU 的 5.83×（16 线程）与 VR-Pipe 的 2.07×（Geomean），分别是谁变快？F17 为什么不能直接用 F16 换算？
+
+<details><summary>展开：先写评价对象、时钟、测量区间、基线</summary>
+
+- Parallel GPU §4.2（[arXiv:2502.14691v1，物理 p4–5](https://arxiv.org/pdf/2502.14691v1#page=4)）：改变执行仿真的**宿主**线程数量；同一 workload 的单线程模拟器执行时间除以多线程模拟执行时间。目标 GPU 参数对应 RTX 3080 Ti，作者报告16宿主线程平均5.83倍；不意味着目标 GPU 真实应用加速。
+- VR-Pipe §VI-A/B（[arXiv:2502.17078v1，物理 p9–10](https://arxiv.org/pdf/2502.17078v1#page=9)）：改变**目标** GPU 的硬件机制；Emerald 中从 draw call 开始到 raster operations 结束的模拟周期，分母为相应设计变体执行周期、参照为基线GPU。F16 的 HET+QM 几何均值2.07倍不是宿主仿真速度，也不是已流片硬件实测。
+- F17 的端到端估计纳入预处理与排序。原文[物理 p10 脚注6](https://arxiv.org/pdf/2502.17078v1#page=10)明确用 AGX Orin 的两项 kernel 执行时间，因为排序 kernel 的模拟相关性受限；其余目标流水线结果来自模拟。左轴柱以 CUDA 路径为1（§VI-B 另报告 VR-Pipe 对 OpenGL 的1.60倍），右轴菱形为 FPS，不是仅将 F16 变换单位。
+
+**画法建议：** 类似的 Speedup 轴应注明 host simulator speed-up、simulated draw-call speed-up 或 end-to-end estimate，并注明基准及测量/仿真阶段。两篇论文的加速数字不可相乘或用于排序其“模拟器性能”。
+
+</details>
+
 <a id="vr-pipe-f18"></a>
 ## 原图卡：VR-Pipe · 工作量减少比与消融归因
 
@@ -913,5 +926,100 @@ F11 纵轴为相对于单 pass 原始 OpenGL 方案的 speedup，范围 0.7–1.
 §V-F：LIKWID 实机 load/store 排除计算，单 CCD 读/写饱和约49/27 GB/s；多 CCD 每个8线程开启，聚合读约270 GB/s、写约115 GB/s；单 CCD 的 GMI3 每方向峰值不同，多 CCD 受 IOD/DDR 共享瓶颈。F11 是用于配置 HeteroGarnet 实机带宽标定，不是与模型预测的独立对照；Table VII 才在相同宏内核场景报告模拟与实机延迟差异（四CCD平均2.51%），不代表所有真实 DNN 的误差。四面板 y 轴范围不同。
 
 **数据 → 画法：** 微基准资源层级不同宜分面，不统一横轴语义；把标定输入和独立验证结果分别画出/列出。 对读同源 [F1 目标芯粒硬件](../gallery/papers/arxiv-2025-chipsim.md#f1)、[F3 联合仿真器](../gallery/papers/arxiv-2025-chipsim.md#f3)、[F4 全局时间协调](../gallery/papers/arxiv-2025-chipsim.md#f4)。
+
+</details>
+
+<a id="memory-integration-f2"></a>
+## 原图卡：Memory Integration · 实机与三层仿真视角的带宽—延迟曲线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四个面板分别是实际 Intel Skylake、内存模拟器、CPU内存接口、应用视角](../experimental/assets/iiswc-2026-memory-integration-F2.png)](../experimental/assets/iiswc-2026-memory-integration-F2.png)
+
+**F2，物理 p4，arXiv:2610.15873v1，样本外内存仿真集成与准确性研究。** [署名与 CC0 1.0](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f2) · [原文](https://arxiv.org/pdf/2610.15873v1#page=4)。
+
+**先看图：** 哪一个面板的延迟直接决定模拟应用性能？为什么内存模拟器统计在正常范围并不足以证明系统模拟可信？
+
+<details><summary>核对答案与选图建议</summary>
+
+§II-C/III：Mess 的 pointer-chase 测量应用 load-to-use，背景流量改变使用带宽及读写组成；(a)真实 Xeon Platinum8160 6×DDR4-2666，(b)Ramulator 内部 controller round-trip，(c)接口，(d)ZSim应用视角。空载分别约89、43、28、25ns，内部和 load-to-use 的观测边界不一样。接口/应用超过128GB/s理论上限，应用延迟几乎平坦，不能只凭(b)大致跟随趋势判定集成正确。颜色从50:50到100:0为读写比例，不是四种系统资源。
+
+**数据 → 画法：** 多层诊断采用共享负载轴和读写色标的并列图，标每层测量起止点、硬件参考与物理上限；不把内部统计当最终应用性能。 对读同源 [F1 三层观察边界](../gallery/papers/iiswc-2026-memory-integration.md#f1) 和 [F6 异常模型](../gallery/papers/iiswc-2026-memory-integration.md#f6)、[F7 修正机制](../gallery/papers/iiswc-2026-memory-integration.md#f7)。
+
+</details>
+
+<a id="memory-integration-f3"></a>
+## 原图卡：Memory Integration · 启用时钟比例后的残余误差
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![启用跨模拟器时钟比例后的接口与应用带宽—延迟曲线](../experimental/assets/iiswc-2026-memory-integration-F3.png)](../experimental/assets/iiswc-2026-memory-integration-F3.png)
+
+**F3，物理 p4，arXiv:2610.15873v1，样本外内存仿真集成与准确性研究。** [署名与 CC0 1.0](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f3) · [原文](https://arxiv.org/pdf/2610.15873v1#page=4)。
+
+**先看图：** 带宽不再超过理论上限，能否宣布模拟已经校准？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-A：原接口禁用了跨模拟器时钟比例，CPU 2.1GHz、DRAM 1.333GHz（周期比例约1.57）。启用比例后(F3)接口与应用不再出现之前的超大带宽，但接口空载约56ns，比 F2b 的43ns高；应用仍约27ns，说明时钟错误不是全部原因。因原 freqRatio 取整到2，内存节拍出现偏差。
+
+**数据 → 画法：** 诊断过程按修正步骤保持同一坐标和负载构成，既展示消失的异常也保留尚未消失的异常；不以单一物理上限通过宣布正确。 对读同源 [F1 三层观察边界](../gallery/papers/iiswc-2026-memory-integration.md#f1) 和 [F6 异常模型](../gallery/papers/iiswc-2026-memory-integration.md#f6)、[F7 修正机制](../gallery/papers/iiswc-2026-memory-integration.md#f7)。
+
+</details>
+
+<a id="memory-integration-f4"></a>
+## 原图卡：Memory Integration · 消除时钟取整误差后的残余解耦
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![更新时钟接口后的内存接口与应用视角曲线](../experimental/assets/iiswc-2026-memory-integration-F4.png)](../experimental/assets/iiswc-2026-memory-integration-F4.png)
+
+**F4，物理 p4，arXiv:2610.15873v1，样本外内存仿真集成与准确性研究。** [署名与 CC0 1.0](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f4) · [原文](https://arxiv.org/pdf/2610.15873v1#page=4)。
+
+**先看图：** F4 中接口带宽与 F2b 相近，为什么应用延迟仍不能信？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-A：更新显式追踪 CPU 与内存时间，分别按476ps和750ps的周期推进，不再将真实1.57比值取整成2。F4a 接口空载约44ns、最大带宽接近 Ramulator F2b；F4b 应用空载仍约25ns且相对平坦。此时接口时钟修复并未解决应用与详细内存模拟的模型不匹配，需看 F6/F7。
+
+**数据 → 画法：** 画修正后对照时将仍不满足的条件写出来：接口正确与应用正确是两项不同判据。 对读同源 [F1 三层观察边界](../gallery/papers/iiswc-2026-memory-integration.md#f1) 和 [F6 异常模型](../gallery/papers/iiswc-2026-memory-integration.md#f6)、[F7 修正机制](../gallery/papers/iiswc-2026-memory-integration.md#f7)。
+
+</details>
+
+<a id="memory-integration-f8"></a>
+## 原图卡：Memory Integration · 应用视角与接口视角重新耦合
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![修正模型不匹配后接口和应用曲线，标出24ns增量](../experimental/assets/iiswc-2026-memory-integration-F8.png)](../experimental/assets/iiswc-2026-memory-integration-F8.png)
+
+**F8，物理 p7，arXiv:2610.15873v1，样本外内存仿真集成与准确性研究。** [署名与 CC0 1.0](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f8) · [原文](https://arxiv.org/pdf/2610.15873v1#page=7)。
+
+**先看图：** 红蓝曲线的24ns差距是误差还是预期额外路径？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-B：作者修正 Bound/Weave 的依赖发射时序后，应用视角（红）开始跟随接口（蓝）；可见空载约67ns与43ns，相差24ns。图注解释增量来自模拟 core、cache hierarchy、NoC 的访问路径，不能认作纯DRAM模型误差；尚低于 F2a 实际空载89ns，因此“重新耦合”不等于所有硬件性能已验证。
+
+**数据 → 画法：** 同一图重叠两层统计并明确观察边界的预期差值，区分模型之间的耦合验证与外部实机准确性验证。 对读同源 [F1 三层观察边界](../gallery/papers/iiswc-2026-memory-integration.md#f1) 和 [F6 异常模型](../gallery/papers/iiswc-2026-memory-integration.md#f6)、[F7 修正机制](../gallery/papers/iiswc-2026-memory-integration.md#f7)。
+
+</details>
+
+<a id="memory-integration-f9"></a>
+## 原图卡：Memory Integration · 按模型组件逐步改善应用视角
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![地址映射、片上网络、预取器三阶段的应用带宽延迟趋势](../experimental/assets/iiswc-2026-memory-integration-F9.png)](../experimental/assets/iiswc-2026-memory-integration-F9.png)
+
+**F9，物理 p8，arXiv:2610.15873v1，样本外内存仿真集成与准确性研究。** [署名与 CC0 1.0](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f9) · [原文](https://arxiv.org/pdf/2610.15873v1#page=8)。
+
+**先看图：** 三面板分别修正了什么？可以把图中10ns与37ns相加当每次访问的固定额外延迟吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V：(a)纠正物理地址到内存层级映射，修复读写组合排序；(b)真实感更好的 NoC 将空载延迟从67提高到77ns，标10ns；(c)加入L1/L2预取器提高饱和时最大延迟，标最高约37ns。最后一项是饱和区域最大变化，不能与空载增量相加成所有 traffic 的固定延迟，也不等于直接验证终态硬件。
+
+**数据 → 画法：** 逐步修正图应保持负载、图例、坐标口径，并区分绝对变化作用于空载、饱和或曲线形状的哪些部分。 对读同源 [F1 三层观察边界](../gallery/papers/iiswc-2026-memory-integration.md#f1) 和 [F6 异常模型](../gallery/papers/iiswc-2026-memory-integration.md#f6)、[F7 修正机制](../gallery/papers/iiswc-2026-memory-integration.md#f7)。
 
 </details>
