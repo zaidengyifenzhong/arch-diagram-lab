@@ -7658,6 +7658,101 @@
       "dpi": 432,
       "license": "CC0-1.0",
       "review": "F16 纵轴为 Page Fault Latency (ns) 的对数尺度。每种 LLM（Bagel-2.8B、Llama-2-7B、Mistral-7B）各比较 BD、ARTHP、CRTHP 与四种 UT 配置；箱形、散点和须给单次缺页延迟分布，彩色菱形及虚线给总缺页延迟，不是中位数、分位数或每次延迟。§7.5 对比 buddy、两种预留THP和 Utopia 段映射；正文称 THP 相比 BD 中位数相近而尾部可增逾1000×，并总结 UT-32MB/16-way 表现最好；然而图中 Best performing 箭头分别指向前两组 UT-32-8 和第三组 UT-512-8 的总延迟标记，不能不加区别把标注统一为正文的32MB/16-way。原图没有给箱须和异常点的具体统计定义，不能硬指定1.5IQR。"
+    },
+    {
+      "id": "asplos-2025-virtuoso-f17",
+      "source_id": "asplos-2025-virtuoso",
+      "figure": "F17",
+      "physical_page": 14,
+      "asset": "assets/asplos-2025-virtuoso-F17.png",
+      "sha256": "e85827cb9889496824a67bdfaacd15a79f73866bb40b9b5d2da32e72ac0424c1",
+      "width": 1482,
+      "height": 444,
+      "crop_box_pdf_points": [
+        51,
+        246,
+        298,
+        320
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§7.6.1 F17 将每个工作负载的总地址转换延迟分成 backend（灰）和 frontend（蓝）两部分，各柱分别归一化为100%。BC 的 frontend 明显超过50%，多数负载低于20%（TC、XS 也明显较高）；不能以占比得出绝对延迟排序或从 F17 直接算出优化后提速。F18 在同一 BC 工作负载上转而展示 VMA 数量及大小；正文用小 VMA 的覆盖和 L2 VLB 3%命中率解释高占比，但 F18 自己不是命中率实验。"
+    },
+    {
+      "id": "asplos-2025-virtuoso-f18",
+      "source_id": "asplos-2025-virtuoso",
+      "figure": "F18",
+      "physical_page": 14,
+      "asset": "assets/asplos-2025-virtuoso-F18.png",
+      "sha256": "c49933860a81aec3353cff6ee22f640ae6558787f8d7afa7bed7729db6966b70",
+      "width": 1458,
+      "height": 504,
+      "crop_box_pdf_points": [
+        53,
+        530,
+        296,
+        614
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "F18 只针对 BC，纵轴为 Number of VMAs（区域数量），横轴为 VMA Size 的非等宽类别（4KB、<128KB等）；末尾 >1GB 的红箭头标注一个77GB区域的实际大小，而不是77个区域或该区域占访问频率77%。§7.6.1 说明其余147个 VMA 范围4KB–1GB，尽管一个大 VMA 可以较有效缓存，很多小 VMA 的覆盖和命中较差。F17 的前端开销是现象，F18 是区域规模分布，3% L2 VLB hit ratio 来自正文；不能把数量分布视作访问分布或独立因果证明。"
+    },
+    {
+      "id": "asplos-2025-virtuoso-f19",
+      "source_id": "asplos-2025-virtuoso",
+      "figure": "F19",
+      "physical_page": 14,
+      "asset": "assets/asplos-2025-virtuoso-F19.png",
+      "sha256": "eebd50a74e84e5487d1ad33d097971d654fc9d5e2903a62d78436547e375a877",
+      "width": 1470,
+      "height": 414,
+      "crop_box_pdf_points": [
+        314,
+        185,
+        559,
+        254
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "F19 的各组对照均为 Utopia 的 8GB RestSeg；16、32、64GB 是替代设置，纵轴是 address translation latency 增幅，不是总程序 slowdown。§7.6.2 讨论 RestSeg 扩大可降低区内数据的页表遍历频率，却使访问转换元数据（RSW）更贵。正文说最大RestSeg相比8GB增加最多10%，但图内一些工作负载64GB柱超过10%（例如 TC）；GMEAN 接近10%，正文未明确这里的“up to”是否只指汇总，不能将10%当逐负载上界。F20 切换了相对 Radix 的分母和横轴，不能将两图增幅直接合并。"
+    },
+    {
+      "id": "asplos-2025-virtuoso-f20",
+      "source_id": "asplos-2025-virtuoso",
+      "figure": "F20",
+      "physical_page": 14,
+      "asset": "assets/asplos-2025-virtuoso-F20.png",
+      "sha256": "f7639b2a236657012127fbe728b7386e0e960123861c3b6c2cbb0d811271f0a3",
+      "width": 1470,
+      "height": 522,
+      "crop_box_pdf_points": [
+        315,
+        525,
+        560,
+        612
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "F20 横轴为 restrictive segment 覆盖主存比例（50%–100%），纵轴为相对 Radix 的模拟目标交换周期；§7.6.2 另说明系统内存占用超过90%才开始向磁盘交换，这不是图中的覆盖比例定义。Virtuoso 接入 Sniper 和 MQSim，论文标出覆盖50%时1.001×、100%时203×，较大限制映射的哈希冲突可导致有空闲内存却无法存放特定数据。这是所报告目标交换周期而非宿主模拟耗时，也不是所有工作负载整体慢203倍。F19 对照8GB RestSeg、单位为延迟增幅；两图分母及指标不同。"
+    },
+    {
+      "id": "asplos-2025-virtuoso-f21",
+      "source_id": "asplos-2025-virtuoso",
+      "figure": "F21",
+      "physical_page": 15,
+      "asset": "assets/asplos-2025-virtuoso-F21.png",
+      "sha256": "e8553a95f15a5e1ed7a5cfa3f67e8b1f2077f36419922fd639630707bc862617",
+      "width": 1476,
+      "height": 456,
+      "crop_box_pdf_points": [
+        52,
+        190,
+        298,
+        266
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§7.6.3 F21 的指标仅为 address translation metadata（连续性信息及页表项）导致的 DRAM row buffer conflicts，比较 RMM 对 Radix 的降幅，不等同 F14 同时含数据行和页表项的总 DRAM 冲突数。§7.6 针对 RMM 将碎片定义为前50个最大未分配连续段大小之和占主存的比例；不是 F13 的可用2MB页比例。正文指出在94%设定仍有平均90%降幅。图轴从80%起、SP若干系列在可见轴域无柱；原图不能确定是低于显示范围还是缺失数值，不能把它们当作0%。其中没有 BC，亦不能把工作负载集合与 F17 直接等同。"
     }
   ],
   "sources": {
@@ -9075,8 +9170,8 @@
       "url": "https://arxiv.org/pdf/2403.04635v2",
       "bytes": 2198935,
       "sha256": "4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9",
-      "license_evidence": "Exact v2 abstract page explicitly specifies CC0 1.0; local PDF SHA-256 matches all four existing nonexperimental F4–F7 source records. F8–F10, captions and §7.2 inspected without separate third-party attribution or license exception. F11–F13 visually inspected in exact same source with captions and §§7.3–7.4; CC0 1.0; no third-party attribution or license exception identified. F14–F16 inspected in exact same version including all charts, legends, captions and §§7.4–7.5; CC0 1.0; no separate third-party attribution or exception identified.",
-      "modifications": "Complete F8–F10 boundaries cropped and rasterized at 432 dpi, labels and axes unchanged; captions excluded. Complete F11–F13 images at 432 dpi; remove captions only, preserve scales and labels. Complete F14–F16 cropped and rasterized at 432 dpi; labels and axes unchanged; total captions excluded.",
+      "license_evidence": "Exact v2 abstract page explicitly specifies CC0 1.0; local PDF SHA-256 matches all four existing nonexperimental F4–F7 source records. F8–F10, captions and §7.2 inspected without separate third-party attribution or license exception. F11–F13 visually inspected in exact same source with captions and §§7.3–7.4; CC0 1.0; no third-party attribution or license exception identified. F14–F16 inspected in exact same version including all charts, legends, captions and §§7.4–7.5; CC0 1.0; no separate third-party attribution or exception identified. F17–F21 visually inspected in precise v2 with complete axes, labels and §§7.6.1–7.6.3; CC0 1.0; no separate third-party attribution or exception identified.",
+      "modifications": "Complete F8–F10 boundaries cropped and rasterized at 432 dpi, labels and axes unchanged; captions excluded. Complete F11–F13 images at 432 dpi; remove captions only, preserve scales and labels. Complete F14–F16 cropped and rasterized at 432 dpi; labels and axes unchanged; total captions excluded. Complete F17–F21 cropped and rasterized at 432 dpi; captions excluded; no content edits.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }

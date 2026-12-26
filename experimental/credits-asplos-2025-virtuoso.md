@@ -118,3 +118,68 @@
 许可：精确版本页明确 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；F16图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F16以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="virtuoso-f17"></a>
+## Virtuoso F17：Virtuoso：前端与后端地址转换延迟占比
+
+[原文物理 p14](https://arxiv.org/pdf/2403.04635v2#page=14) · [读图与统计边界](../docs/experimental-components-continued.md#virtuoso-f17)
+
+![Midgard 各工作负载前端、后端转换延迟的100%堆叠柱图](assets/asplos-2025-virtuoso-F17.png)
+
+署名：Konstantinos Kanellopoulos、Konstantinos Sgouras、F. Nisa Bostanci、Andreas Kosmas Kakolyris、Berkin Kerim Konar、Rahul Bera、Mohammad Sadrosadati、Rakesh Kumar、Nandita Vijaykumar、Onur Mutlu。*Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology*。[arXiv DOI 10.48550/arXiv.2403.04635](https://doi.org/10.48550/arXiv.2403.04635)。固定样本 ASPLOS 2025 论文实验轨；22页 [arXiv:2403.04635v2](https://arxiv.org/abs/2403.04635v2) PDF，不混用正式会议版图号及许可。源文件 2,198,935 字节，SHA-256 `4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9`。
+
+许可：精确版本页明确 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；F17图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F17以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="virtuoso-f18"></a>
+## Virtuoso F18：Virtuoso：用 VMA 大小频次追查前端异常
+
+[原文物理 p14](https://arxiv.org/pdf/2403.04635v2#page=14) · [读图与统计边界](../docs/experimental-components-continued.md#virtuoso-f18)
+
+![BC 工作负载的虚拟内存区域大小区间及数量柱图](assets/asplos-2025-virtuoso-F18.png)
+
+署名：Konstantinos Kanellopoulos、Konstantinos Sgouras、F. Nisa Bostanci、Andreas Kosmas Kakolyris、Berkin Kerim Konar、Rahul Bera、Mohammad Sadrosadati、Rakesh Kumar、Nandita Vijaykumar、Onur Mutlu。*Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology*。[arXiv DOI 10.48550/arXiv.2403.04635](https://doi.org/10.48550/arXiv.2403.04635)。固定样本 ASPLOS 2025 论文实验轨；22页 [arXiv:2403.04635v2](https://arxiv.org/abs/2403.04635v2) PDF，不混用正式会议版图号及许可。源文件 2,198,935 字节，SHA-256 `4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9`。
+
+许可：精确版本页明确 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；F18图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F18以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="virtuoso-f19"></a>
+## Virtuoso F19：Virtuoso：RestSeg 大小的地址转换成本
+
+[原文物理 p14](https://arxiv.org/pdf/2403.04635v2#page=14) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#virtuoso-f19)
+
+![16/32/64GB RestSeg 对 8GB RestSeg 的转换延迟增幅柱图](assets/asplos-2025-virtuoso-F19.png)
+
+署名：Konstantinos Kanellopoulos、Konstantinos Sgouras、F. Nisa Bostanci、Andreas Kosmas Kakolyris、Berkin Kerim Konar、Rahul Bera、Mohammad Sadrosadati、Rakesh Kumar、Nandita Vijaykumar、Onur Mutlu。*Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology*。[arXiv DOI 10.48550/arXiv.2403.04635](https://doi.org/10.48550/arXiv.2403.04635)。固定样本 ASPLOS 2025 论文实验轨；22页 [arXiv:2403.04635v2](https://arxiv.org/abs/2403.04635v2) PDF，不混用正式会议版图号及许可。源文件 2,198,935 字节，SHA-256 `4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9`。
+
+许可：精确版本页明确 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；F19图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F19以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="virtuoso-f20"></a>
+## Virtuoso F20：Virtuoso：限制映射段覆盖比例与交换周期
+
+[原文物理 p14](https://arxiv.org/pdf/2403.04635v2#page=14) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#virtuoso-f20)
+
+![主存限制映射段占比对归一化交换周期的折线](assets/asplos-2025-virtuoso-F20.png)
+
+署名：Konstantinos Kanellopoulos、Konstantinos Sgouras、F. Nisa Bostanci、Andreas Kosmas Kakolyris、Berkin Kerim Konar、Rahul Bera、Mohammad Sadrosadati、Rakesh Kumar、Nandita Vijaykumar、Onur Mutlu。*Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology*。[arXiv DOI 10.48550/arXiv.2403.04635](https://doi.org/10.48550/arXiv.2403.04635)。固定样本 ASPLOS 2025 论文实验轨；22页 [arXiv:2403.04635v2](https://arxiv.org/abs/2403.04635v2) PDF，不混用正式会议版图号及许可。源文件 2,198,935 字节，SHA-256 `4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9`。
+
+许可：精确版本页明确 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；F20图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F20以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="virtuoso-f21"></a>
+## Virtuoso F21：Virtuoso：RMM 连续性方案对转换元数据冲突的改善
+
+[原文物理 p15](https://arxiv.org/pdf/2403.04635v2#page=15) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#virtuoso-f21)
+
+![八种碎片设置下 RMM 相对 Radix 的地址转换元数据行冲突降幅](assets/asplos-2025-virtuoso-F21.png)
+
+署名：Konstantinos Kanellopoulos、Konstantinos Sgouras、F. Nisa Bostanci、Andreas Kosmas Kakolyris、Berkin Kerim Konar、Rahul Bera、Mohammad Sadrosadati、Rakesh Kumar、Nandita Vijaykumar、Onur Mutlu。*Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology*。[arXiv DOI 10.48550/arXiv.2403.04635](https://doi.org/10.48550/arXiv.2403.04635)。固定样本 ASPLOS 2025 论文实验轨；22页 [arXiv:2403.04635v2](https://arxiv.org/abs/2403.04635v2) PDF，不混用正式会议版图号及许可。源文件 2,198,935 字节，SHA-256 `4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9`。
+
+许可：精确版本页明确 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；F21图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F21以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

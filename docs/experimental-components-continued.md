@@ -647,3 +647,41 @@ F15 的纵轴是总 minor page fault (MPF) latency 相对 Radix 的降幅，正�
 **数据 → 画法：** 降幅图必须能表达负收益，最好保留零以下范围或显著带符号标注；附例外负载与机制解释，不让几何截断隐藏反例。 对读[同版本机制图 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)与[整篇导读](reading-virtuoso-figures.md)。
 
 </details>
+
+<a id="virtuoso-f17"></a>
+## 原图卡：Virtuoso：前端与后端地址转换延迟占比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Midgard 各工作负载前端、后端转换延迟的100%堆叠柱图](../experimental/assets/asplos-2025-virtuoso-F17.png)](../experimental/assets/asplos-2025-virtuoso-F17.png)
+
+**F17，物理 p14，arXiv:2403.04635v2，固定样本 ASPLOS 2025 论文实验轨。** [署名与 CC0 1.0](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f17) · [原文](https://arxiv.org/pdf/2403.04635v2#page=14)。
+
+**先看图：** BC 蓝色段显著大于其他工作负载，能说明 BC 的绝对转换延迟也最大吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.6.1 F17 将每个工作负载的总地址转换延迟分成 backend（灰）和 frontend（蓝）两部分，各柱分别归一化为100%。BC 的 frontend 明显超过50%，多数负载低于20%（TC、XS 也明显较高）；不能以占比得出绝对延迟排序或从 F17 直接算出优化后提速。F18 在同一 BC 工作负载上转而展示 VMA 数量及大小；正文用小 VMA 的覆盖和 L2 VLB 3%命中率解释高占比，但 F18 自己不是命中率实验。
+
+**数据 → 画法：** 若问题是每组开销组成而组间总量不同，100%堆叠适合比较份额；还要表达总量时另加绝对值，保留每一柱自己的分母。 对读[同版本机制图 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)和[整篇导读](reading-virtuoso-figures.md)。
+
+</details>
+
+<a id="virtuoso-f18"></a>
+## 原图卡：Virtuoso：用 VMA 大小频次追查前端异常
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BC 工作负载的虚拟内存区域大小区间及数量柱图](../experimental/assets/asplos-2025-virtuoso-F18.png)](../experimental/assets/asplos-2025-virtuoso-F18.png)
+
+**F18，物理 p14，arXiv:2403.04635v2，固定样本 ASPLOS 2025 论文实验轨。** [署名与 CC0 1.0](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f18) · [原文](https://arxiv.org/pdf/2403.04635v2#page=14)。
+
+**先看图：** 末尾红箭头77GB，是有77个区域还是某个区域的规模？
+
+<details><summary>核对答案与选图建议</summary>
+
+F18 只针对 BC，纵轴为 Number of VMAs（区域数量），横轴为 VMA Size 的非等宽类别（4KB、<128KB等）；末尾 >1GB 的红箭头标注一个77GB区域的实际大小，而不是77个区域或该区域占访问频率77%。§7.6.1 说明其余147个 VMA 范围4KB–1GB，尽管一个大 VMA 可以较有效缓存，很多小 VMA 的覆盖和命中较差。F17 的前端开销是现象，F18 是区域规模分布，3% L2 VLB hit ratio 来自正文；不能把数量分布视作访问分布或独立因果证明。
+
+**数据 → 画法：** 计数型大小类别用清晰柱图，分箱宽度不等时不要称为概率密度；异常大对象可标注其真实大小，但必须注明是数量还是大小。 对读[同版本机制图 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)和[整篇导读](reading-virtuoso-figures.md)。
+
+</details>

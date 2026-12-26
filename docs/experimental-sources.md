@@ -128,7 +128,7 @@ F3 是 RTX 4060 表面红外热像示例；F2 是实验装置和被测芯片照�
 <a id="7-归一化每个比值都需要自己的分母"></a><!-- legacy heading -->
 ## 7. 归一化：每个比值都需要自己的分母
 
-**原文链接案例：** Virtuoso，22页 arXiv:2403.04635v2，[F19/F20 物理 p14](https://arxiv.org/pdf/2403.04635v2#page=14)。F19 为翻译延迟相对 Utopia 的 8 GB RestSeg；F20 为模拟交换周期相对 Radix，横轴也从 GB 改为主内存覆盖比例。
+**已升级为原图的对读案例：** [Virtuoso F19/F20 原图](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f19)，22页 arXiv:2403.04635v2，[F19/F20 物理 p14](https://arxiv.org/pdf/2403.04635v2#page=14)。F19 为翻译延迟相对 Utopia 的 8 GB RestSeg；F20 为模拟交换周期相对 Radix，横轴也从 GB 改为主内存覆盖比例。
 
 **怎么画：** 图注写“量／参照”，保留无量纲比值与原始单位的区别；不同基线用分面或表格分列。若没有共同分母和可加绝对量，就不画“总节省”。
 

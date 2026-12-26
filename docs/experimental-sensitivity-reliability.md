@@ -687,3 +687,60 @@ F16 纵轴为 Page Fault Latency (ns) 的对数尺度。每种 LLM（Bagel-2.8B�
 **数据 → 画法：** 单次延迟分布和跨请求累计总量可共图，但必须标明统计对象、对数轴和不同几何编码；标注最优点时明确依据总量还是尾延迟。 对读[同版本机制图 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)与[整篇导读](reading-virtuoso-figures.md)。
 
 </details>
+
+<a id="virtuoso-f19"></a>
+## 原图卡：Virtuoso：RestSeg 大小的地址转换成本
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![16/32/64GB RestSeg 对 8GB RestSeg 的转换延迟增幅柱图](../experimental/assets/asplos-2025-virtuoso-F19.png)](../experimental/assets/asplos-2025-virtuoso-F19.png)
+
+**F19，物理 p14，arXiv:2403.04635v2，固定样本 ASPLOS 2025 论文实验轨。** [署名与 CC0 1.0](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f19) · [原文](https://arxiv.org/pdf/2403.04635v2#page=14)。
+
+**先看图：** 三组柱的分母是各自的 Radix 还是固定 8GB RestSeg？
+
+<details><summary>核对答案与选图建议</summary>
+
+F19 的各组对照均为 Utopia 的 8GB RestSeg；16、32、64GB 是替代设置，纵轴是 address translation latency 增幅，不是总程序 slowdown。§7.6.2 讨论 RestSeg 扩大可降低区内数据的页表遍历频率，却使访问转换元数据（RSW）更贵。正文说最大RestSeg相比8GB增加最多10%，但图内一些工作负载64GB柱超过10%（例如 TC）；GMEAN 接近10%，正文未明确这里的“up to”是否只指汇总，不能将10%当逐负载上界。F20 切换了相对 Radix 的分母和横轴，不能将两图增幅直接合并。
+
+**数据 → 画法：** 多容量设置对固定参照用分组柱图明确 GB 与基线，分开解释汇总与单负载极值；源文本不支持的归一化不要推断。 对读[同版本机制图 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)和[整篇导读](reading-virtuoso-figures.md)。
+
+</details>
+
+<a id="virtuoso-f20"></a>
+## 原图卡：Virtuoso：限制映射段覆盖比例与交换周期
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![主存限制映射段占比对归一化交换周期的折线](../experimental/assets/asplos-2025-virtuoso-F20.png)](../experimental/assets/asplos-2025-virtuoso-F20.png)
+
+**F20，物理 p14，arXiv:2403.04635v2，固定样本 ASPLOS 2025 论文实验轨。** [署名与 CC0 1.0](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f20) · [原文](https://arxiv.org/pdf/2403.04635v2#page=14)。
+
+**先看图：** 50%和90%分别是对主存的覆盖比例还是系统触发交换的内存占用比例？
+
+<details><summary>核对答案与选图建议</summary>
+
+F20 横轴为 restrictive segment 覆盖主存比例（50%–100%），纵轴为相对 Radix 的模拟目标交换周期；§7.6.2 另说明系统内存占用超过90%才开始向磁盘交换，这不是图中的覆盖比例定义。Virtuoso 接入 Sniper 和 MQSim，论文标出覆盖50%时1.001×、100%时203×，较大限制映射的哈希冲突可导致有空闲内存却无法存放特定数据。这是所报告目标交换周期而非宿主模拟耗时，也不是所有工作负载整体慢203倍。F19 对照8GB RestSeg、单位为延迟增幅；两图分母及指标不同。
+
+**数据 → 画法：** 单参数扫描用带点折线，保留极值精确标注与共同参照；明确覆盖比例、触发阈值和运行时间口径，避免把它们混为同一指标。 对读[同版本机制图 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)和[整篇导读](reading-virtuoso-figures.md)。
+
+</details>
+
+<a id="virtuoso-f21"></a>
+## 原图卡：Virtuoso：RMM 连续性方案对转换元数据冲突的改善
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![八种碎片设置下 RMM 相对 Radix 的地址转换元数据行冲突降幅](../experimental/assets/asplos-2025-virtuoso-F21.png)](../experimental/assets/asplos-2025-virtuoso-F21.png)
+
+**F21，物理 p15，arXiv:2403.04635v2，固定样本 ASPLOS 2025 论文实验轨。** [署名与 CC0 1.0](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f21) · [原文](https://arxiv.org/pdf/2403.04635v2#page=15)。
+
+**先看图：** 这张图的90%降幅是所有 DRAM 冲突都减少90%吗？SP 缺少某些柱又意味着什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.6.3 F21 的指标仅为 address translation metadata（连续性信息及页表项）导致的 DRAM row buffer conflicts，比较 RMM 对 Radix 的降幅，不等同 F14 同时含数据行和页表项的总 DRAM 冲突数。§7.6 针对 RMM 将碎片定义为前50个最大未分配连续段大小之和占主存的比例；不是 F13 的可用2MB页比例。正文指出在94%设定仍有平均90%降幅。图轴从80%起、SP若干系列在可见轴域无柱；原图不能确定是低于显示范围还是缺失数值，不能把它们当作0%。其中没有 BC，亦不能把工作负载集合与 F17 直接等同。
+
+**数据 → 画法：** 固定单位、多种配置的小范围降幅可用分组柱，但截断轴需保留基线或注明低于范围的值；正文明确只统计元数据冲突和碎片定义。 对读[同版本机制图 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)和[整篇导读](reading-virtuoso-figures.md)。
+
+</details>

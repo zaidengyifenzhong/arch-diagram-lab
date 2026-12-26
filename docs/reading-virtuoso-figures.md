@@ -2,7 +2,7 @@
 
 [返回已收录原图](../gallery/papers/asplos-2025-virtuoso.md#图号导航)
 
-本案例只使用 **arXiv:2403.04635v2，2025年3月27日的22页作者稿**《Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology》。下列页码均为[该版 PDF](https://arxiv.org/pdf/2403.04635v2)的物理页，不与 ASPLOS 正式版混用。本案例提供原创阅读练习和原文链接；F8–F16 已在独立实验轨收录，其他实验图目前仍为原文链接。
+本案例只使用 **arXiv:2403.04635v2，2025年3月27日的22页作者稿**《Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology》。下列页码均为[该版 PDF](https://arxiv.org/pdf/2403.04635v2)的物理页，不与 ASPLOS 正式版混用。本案例提供原创阅读练习和原文链接；F8–F21 已在独立实验轨收录，F1–F3 尚保留原文链接。
 
 ## 先读 F5 → F9 → F11 → F20：四种不同的问题
 
@@ -52,4 +52,4 @@ F18 本身没有测命中率，也不能仅凭数量柱图证明“小 VMA 必�
 
 ## 使用边界
 
-原导读使用该精确版本链接与图库 F4–F7。2026-12-26 补充同一源 PDF 的 [F8–F16 实验原图](../experimental/credits-asplos-2025-virtuoso.md)，重新取得的22页 PDF SHA-256 与四个既有机制条目完全一致，仍采用 CC0 1.0；固定样本论文一轨覆盖总数不变，增加一篇双轨同源覆盖。其余实验图仍只链接原文，不分发 PDF 或表格。跨图比较前，先写下每幅图的对象、工作负载、基线和单位，尤其分清目标系统周期、模型验证分数与宿主仿真成本。
+原导读使用该精确版本链接与图库 F4–F7。2026-12-26 补充同一源 PDF 的 [F8–F21 实验原图](../experimental/credits-asplos-2025-virtuoso.md)，重新取得的22页 PDF SHA-256 与四个既有机制条目完全一致，仍采用 CC0 1.0；固定样本论文一轨覆盖总数不变，增加一篇双轨同源覆盖。F1–F3 仍只链接原文，尚未独立核查其图形范围；不分发 PDF 或表格。跨图比较前，先写下每幅图的对象、工作负载、基线和单位，尤其分清目标系统周期、模型验证分数与宿主仿真成本。
