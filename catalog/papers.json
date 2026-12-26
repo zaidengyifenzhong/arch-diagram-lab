@@ -386,7 +386,7 @@
       "source_note": "来源链接用于定位；不据此声称与出版社版本字节、图号或排版一致。",
       "public_gallery": {
         "status": "selected_nonexperimental_figures_only",
-        "figure_count": 8,
+        "figure_count": 9,
         "figure_numbers": [
           2,
           3,
@@ -395,7 +395,8 @@
           6,
           7,
           11,
-          16
+          16,
+          18
         ],
         "license_status": "see_selected_figure_licenses",
         "figure_licenses": [

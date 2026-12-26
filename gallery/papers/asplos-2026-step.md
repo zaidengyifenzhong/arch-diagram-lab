@@ -1,6 +1,6 @@
 # Streaming Tensor Programs: A Streaming Abstraction for Dynamic Parallelism
 
-[返回图集](../README.md) · STeP · ASPLOS 2026 · 8张非实验图
+[返回图集](../README.md) · STeP · ASPLOS 2026 · 9张非实验图
 
 研究对象：编译器、语言与中间表示 / STeP动态张量程序流式语言抽象
 
@@ -8,11 +8,11 @@
 
 版本许可依据：[来源](https://weiya711.github.io/publications/asplos2026step.pdf#page=1)。源PDF SHA256：`f14d0a95630b7f0602b150c3d3f28c4227e43556745ca3339387807c2377899b`。PDF不随库分发。
 
-同源实验轨：[F8 模拟器验证](../../docs/experimental-tradeoffs.md#step-f8) · [F9–F10 容量和延迟的 Pareto 对比](../../docs/experimental-tradeoffs.md#step-f9) · [F12–F13 复用资源与延迟](../../docs/experimental-tradeoffs.md#step-f12) · [F14–F15 动态并行](../../docs/experimental-tradeoffs.md#step-f14) · [F17 同资源／同性能基线](../../docs/experimental-tradeoffs.md#step-f17)。F1 的脚注说明复用了前作的数据并取得原作者许可；此处仅提供[原文 p3](https://weiya711.github.io/publications/asplos2026step.pdf#page=3)，不推定该许可自动扩展到本图库。附录 F18–F21 未在本批收录。
+同源实验轨：[F8 模拟器验证](../../docs/experimental-tradeoffs.md#step-f8) · [F9–F10 容量和延迟的 Pareto 对比](../../docs/experimental-tradeoffs.md#step-f9) · [F12–F13 复用资源与延迟](../../docs/experimental-tradeoffs.md#step-f12) · [F14–F15 动态并行](../../docs/experimental-tradeoffs.md#step-f14) · [F17 同资源／同性能基线](../../docs/experimental-tradeoffs.md#step-f17)。F1 的脚注说明复用了前作的数据并取得原作者许可；此处仅提供[原文 p3](https://weiya711.github.io/publications/asplos2026step.pdf#page=3)，不推定该许可自动扩展到本图库。附录 [F18](#f18) 为机制图，[F19–F20](../../docs/experimental-tradeoffs.md#step-f19) 由周期改为流量，[F21](../../docs/experimental-tradeoffs.md#step-f21) 以动态并行为分母。全篇编号 F1–F21 中，现收录 9 个非实验图、11 个实验原图；仅 F1 保持原文链接。
 
 ## 图号导航
 
-[F2](#f2) · [F3](#f3) · [F4](#f4) · [F5](#f5) · [F6](#f6) · [F7](#f7) · [F11](#f11) · [F16](#f16)
+[F2](#f2) · [F3](#f3) · [F4](#f4) · [F5](#f5) · [F6](#f6) · [F7](#f7) · [F11](#f11) · [F16](#f16) · [F18](#f18)
 
 ## F2
 
@@ -118,3 +118,14 @@
 
 修改说明：Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.
 
+## F18
+
+**非实验图 · 逻辑分块到物理分块的图变换**
+
+![STeP F18：左边一个矩阵乘 Map，右边分为 Bufferize、Repeat、Streamify、Map 和 Accum，标注逻辑流形状与 tiles。](../assets/asplos-2026-step-F18-09a3a78b22e38144.png)
+
+[原文物理页 19](https://weiya711.github.io/publications/asplos2026step.pdf#page=19) · [许可证 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [精选读图](../../docs/design-data-paths.md#step-hierarchical-tiling)
+
+署名：Gina Sohn, Genghan Zhang, Konstantin Hossfeld, Jungwoo Kim, Nathan Sobotka, Nathan Zhang, Olivia Hsu, Kunle Olukotun. Streaming Tensor Programs: A Streaming Abstraction for Dynamic Parallelism. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790229. Version: Exact frozen author-hosted ACM-layout 21-page conference manuscript; publisher binary equivalence not asserted. Source: https://weiya711.github.io/publications/asplos2026step.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 18 cropped from the exact author-hosted conference PDF at 432 dpi; main caption excluded, labels and arrows retained, no redraw or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 18 cropped from the exact author-hosted conference PDF at 432 dpi; main caption excluded, labels and arrows retained, no redraw or recoloring.

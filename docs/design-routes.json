@@ -335,5 +335,6 @@
   "pydrofoil-compile-runtime": "docs/design-data-paths.md#pydrofoil-compile-runtime",
   "ossim-live-modeled-time": "docs/design-data-paths.md#ossim-live-modeled-time",
   "ossim-table2-e2e": "docs/design-data-paths.md#ossim-table2-e2e",
-  "gpower-model-transfer": "docs/design-data-paths.md#gpower-model-transfer"
+  "gpower-model-transfer": "docs/design-data-paths.md#gpower-model-transfer",
+  "step-hierarchical-tiling": "docs/design-data-paths.md#step-hierarchical-tiling"
 }

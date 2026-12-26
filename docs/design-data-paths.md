@@ -645,3 +645,22 @@ F1、F4保持输入ISA描述与guest binary不变，观察编译期和运行期�
 </details>
 
 **对读同源实验：** [F8 消融](experimental-components-continued.md#g-power-f8)分别去掉F3聚合或F4微调，两个变体不是累积阶段；[F7预测散点](experimental-validation.md#g-power-f7)检验结果而不直接证明每个组系数的物理意义。
+
+<a id="step-hierarchical-tiling"></a>
+## 120. STeP：从逻辑 tile 到物理 tile
+
+### F18：逻辑分块到物理分块的图变换
+
+[![STeP F18：左边一个矩阵乘 Map，右边分为 Bufferize、Repeat、Streamify、Map 和 Accum，标注逻辑流形状与 tiles。](../gallery/assets/asplos-2026-step-F18-09a3a78b22e38144.png)](../gallery/papers/asplos-2026-step.md#f18)
+
+*固定样本原图 · ASPLOS 2026 作者托管会议版，物理 p19 · CC BY 4.0 · [署名与裁切](../gallery/papers/asplos-2026-step.md#f18) · [原文](https://weiya711.github.io/publications/asplos2026step.pdf#page=19)*
+
+**先看图：** 图左的一个 Map 节点为什么变成图右的多节点流？是增加了真实硬件流水级吗？
+
+<details><summary>核对答案与画法</summary>
+
+附录 B.2：图左逻辑 tile 为 [16,256] 与 [32,256]，输出 [16,32]。图右将其改为适配模型中 16×16 物理计算 tile 的流与张量数据类型；Bufferize、Repeat、Streamify 明示缓冲和重复使用，Map 后 Accum 进行逐元素加法，输出流形状 [4,1,2]、tile [16,16]。左到右的粗箭头是图变换而非一次传输或时间推进。与 §4.5/F8 的 HDL 校验相联系，但图本身没有周期标尺，也没有证明实际硬件中每节点必须是独立流水级。
+
+**选图建议：** 需要解释编译或分块变换时，将前后两张图放在同一画面、保留算子名和逻辑/物理形状，在变换箭头上标语义，不用连续时序箭头暗示实际执行。 [对读 F8 的同配置模拟校验](experimental-tradeoffs.md#step-f8)。
+
+</details>

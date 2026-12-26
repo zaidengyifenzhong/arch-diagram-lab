@@ -189,3 +189,6 @@
 | STeP F14｜请求形状变异与动态调度收益 | 不同输入分布的相对加速用分组柱，写清变异统计和归一化基线；保留1×参考线。 | [STeP F14](experimental-tradeoffs.md#step-f14) |
 | STeP F15｜负载尺度与绝对延迟 | 有序 batch 扫描优先用共同的绝对单位折线，挑特定规模的加速注记，避免把最大值泛化。 | [STeP F15](experimental-tradeoffs.md#step-f15) |
 | STeP F17｜同资源与同性能各自对照 | 用同资源和同性能两个命名基线配对读图；三指标分面、单位独立，不能把全部百分比归于一个基线。 | [STeP F17](experimental-tradeoffs.md#step-f17) |
+| STeP F19｜用流量而非周期重画 Pareto 对照 | 同一方案用替代指标画配对图时保留图例、横轴与点标并更新纵轴及图注；流量节省与速度比应独立报告。 | [STeP F19](experimental-tradeoffs.md#step-f19) |
+| STeP F20｜大批量下流量与容量双对数权衡 | 对数轴对比用倍率标注并明确指标，避免把同一 Pareto 点的横纵方向倍率混读。 | [STeP F20](experimental-tradeoffs.md#step-f20) |
+| STeP F21｜动态调度作为归一化分母 | 多因素分类可用小面板分组柱，写清归一化对象、方向、聚合统计；超轴柱标注实值并明确截断。 | [STeP F21](experimental-tradeoffs.md#step-f21) |

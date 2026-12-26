@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**94篇 / 397个非实验图示条目（394个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**94篇 / 398个非实验图示条目（395个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -75,7 +75,7 @@ RTL验证、生成与修复工具 · MAGE多代理RTL代码生成与调试系统
 [![图 1：目标感知数值编译流程图。原论文 Target-Aware Implementation of Real Expressions，PDF 第 3 页。](assets/asplos-2025-chassis-F1-e7b88dea69c3ccdb.png)](papers/asplos-2025-chassis.md)
 
 ## [STeP · ASPLOS 2026](papers/asplos-2026-step.md)
-编译器、语言与中间表示 · STeP动态张量程序流式语言抽象 · 8张
+编译器、语言与中间表示 · STeP动态张量程序流式语言抽象 · 9张
 
 [![图 2：片外张量流加载示意图。原论文 Streaming Tensor Programs: A Streaming Abstraction for Dynamic Parallelism，PDF 第 5 页。](assets/asplos-2026-step-F2-c679e4a54c282c77.png)](papers/asplos-2026-step.md)
 

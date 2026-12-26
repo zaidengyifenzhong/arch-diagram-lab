@@ -9045,6 +9045,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.5 对 Qwen3-30B-A3B 与 Mixtral8x7B 做完整模型模拟；KV长度采中位标准差，专家路由匹配总体平均变异。相对 memory-matched 静态版本分别可达 Mixtral1.27×、Qwen1.15×；相对 performance-matched 静态版本，片上容量分别降20%、88%，动态仍快1.05×、1.14×。Qwen 的62%等具体资源节省不能与F13的单层值互换，此处正文给出相对 memory-matched 的69%内存、54%计算资源节省。Mixtral 因 batch64 所有专家均激活，未使用配置复用。"
+    },
+    {
+      "id": "asplos-2026-step-f19",
+      "source_id": "asplos-2026-step",
+      "figure": "F19",
+      "physical_page": 19,
+      "asset": "assets/asplos-2026-step-F19.png",
+      "sha256": "9b7e6055e5d6153d67b36ae2385a61321ccc4b2a2f0461bf3e155af8743f39fd",
+      "width": 1428,
+      "height": 768,
+      "crop_box_pdf_points": [
+        319,
+        287,
+        557,
+        415
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录 B.4 指出主文 F9 用周期数，而 F19 用片外传输字节数；在作者模拟的内存受限配置下两者呈相似趋势，并不等价。图注仍把绿色虚线称为 speedup，但图中纵轴明确是流量；勿把 1.58× 或其他流量/容量比较当成周期加速。Qwen 图里 2.1× 与 1.58× 的颜色和斜连接也不宜据此认定纯水平/垂直匹配；参照两端坐标和正文 F9 的独立性能结果。横轴和图中点标是容量/静态 tile size 两种编码。"
+    },
+    {
+      "id": "asplos-2026-step-f20",
+      "source_id": "asplos-2026-step",
+      "figure": "F20",
+      "physical_page": 19,
+      "asset": "assets/asplos-2026-step-F20.png",
+      "sha256": "52a8b429845e2abb914b097edfc41bdefa03ea3e5fcf46e2f42e5052e69db9e6",
+      "width": 1428,
+      "height": 780,
+      "crop_box_pdf_points": [
+        319,
+        507,
+        557,
+        637
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录 B.4：相对于 F19，batch=1024，横纵轴均为对数。12.5× 是 Qwen 动态分块相对于大静态 tile 点的片上容量差，并非两轴共享的同一个因子；F20 纵轴为片外传输 bytes，虽然图注仍称绿色为 speedup，图中的 2.21× 与 1.37× 应按流量坐标解读，而不是 F10 的延迟加速 1.87×。静态 tile 点未覆盖所有可能硬件配置。"
+    },
+    {
+      "id": "asplos-2026-step-f21",
+      "source_id": "asplos-2026-step",
+      "figure": "F21",
+      "physical_page": 21,
+      "asset": "assets/asplos-2026-step-F21.png",
+      "sha256": "f7e0161924cd99ac14fc5603ec180847ad77e0c9bbcac36f93cee86edee588b6",
+      "width": 1476,
+      "height": 498,
+      "crop_box_pdf_points": [
+        50,
+        72,
+        296,
+        155
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录 B.3、B.5：三类 KV 长度变异按时间窗口采样，图注每类取三批并报告几何平均。纵轴归一化周期以动态并行为1，较高表示耗时较多；B=16、B=64，以及 B=64+16（分别大小的 microbatches 流水组合）是三类配置，不是普通 batch80。超出纵轴的 3.4、3.2、3.4 用标注保留，不能把截顶当成2×。相对动态，作者报告静态 interleaved 和 coarse-grained 几何平均慢约1.36×与1.85×。这与 F14 的动态相对静态速度分母不同。"
     }
   ],
   "sources": {
@@ -10669,8 +10726,8 @@
       "url": "https://weiya711.github.io/publications/asplos2026step.pdf",
       "bytes": 1430862,
       "sha256": "f14d0a95630b7f0602b150c3d3f28c4227e43556745ca3339387807c2377899b",
-      "license_evidence": "Exact PDF p1 CC BY 4.0; F8–10, F12–15 and F17 figure/caption and Sections 4.5, 5.1–5.5 inspected. F1 footnote explicitly identifies reproduced prior-work numbers and author permission, so not imported.",
-      "modifications": "Whole F8–10, F12–15, F17 cropped at 432 dpi excluding numbered captions and adjacent text.",
+      "license_evidence": "Exact PDF p1 CC BY 4.0; F8–10, F12–15 and F17 figure/caption and Sections 4.5, 5.1–5.5 inspected. F1 footnote explicitly identifies reproduced prior-work numbers and author permission, so not imported. Appendix F19–21 and Sections B.3–B.5 reviewed in same source; no separate attribution or exception on these figures.",
+      "modifications": "Whole F8–10, F12–15, F17 cropped at 432 dpi excluding numbered captions and adjacent text. Whole F19–21 cropped at 432 dpi excluding numbered captions and adjacent text.",
       "provenance_type": "author_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_evidence_page": 1

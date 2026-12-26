@@ -397,7 +397,8 @@
     "arxiv-2026-ossim-F3-be7ea1c4d8ae96cc",
     "arxiv-2026-ossim-F4-a8abe892642405a5",
     "dac-2026-gpower-F3-db307aacb08cf1e1",
-    "dac-2026-gpower-F4-00c582e11f8db185"
+    "dac-2026-gpower-F4-00c582e11f8db185",
+    "asplos-2026-step-F18-09a3a78b22e38144"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -437,8 +438,8 @@
   ],
   "coverage": {
     "papers": 94,
-    "entries": 397,
-    "original_figure_entries": 394,
+    "entries": 398,
+    "original_figure_entries": 395,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [

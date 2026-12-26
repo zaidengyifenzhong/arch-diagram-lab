@@ -269,3 +269,60 @@
 **数据 → 画法：** 用同资源和同性能两个命名基线配对读图；三指标分面、单位独立，不能把全部百分比归于一个基线。 对读 [STeP 的流形状、配置复用和动态并行图](../gallery/papers/asplos-2026-step.md#图号导航)。
 
 </details>
+
+<a id="step-f19"></a>
+## 原图卡：STeP F19｜用流量而非周期重画 Pareto 对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![batch64 两模型的片外流量与片上容量双散点图](../experimental/assets/asplos-2026-step-F19.png)](../experimental/assets/asplos-2026-step-F19.png)
+
+**F19，物理 p19，ASPLOS 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-step.md#step-f19) · [原文](https://weiya711.github.io/publications/asplos2026step.pdf#page=19)。
+
+**先看图：** F19 和 F9 同一组分块配置，纵轴变化后绿色标注还能解释成加速吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录 B.4 指出主文 F9 用周期数，而 F19 用片外传输字节数；在作者模拟的内存受限配置下两者呈相似趋势，并不等价。图注仍把绿色虚线称为 speedup，但图中纵轴明确是流量；勿把 1.58× 或其他流量/容量比较当成周期加速。Qwen 图里 2.1× 与 1.58× 的颜色和斜连接也不宜据此认定纯水平/垂直匹配；参照两端坐标和正文 F9 的独立性能结果。横轴和图中点标是容量/静态 tile size 两种编码。
+
+**数据 → 画法：** 同一方案用替代指标画配对图时保留图例、横轴与点标并更新纵轴及图注；流量节省与速度比应独立报告。 对读 [STeP 逻辑 tile 到物理 tile 的转换图](../gallery/papers/asplos-2026-step.md#f18)。
+
+</details>
+
+<a id="step-f20"></a>
+## 原图卡：STeP F20｜大批量下流量与容量双对数权衡
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![batch1024 两模型的片外流量与片上容量双对数图](../experimental/assets/asplos-2026-step-F20.png)](../experimental/assets/asplos-2026-step-F20.png)
+
+**F20，物理 p19，ASPLOS 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-step.md#step-f20) · [原文](https://weiya711.github.io/publications/asplos2026step.pdf#page=19)。
+
+**先看图：** 12.5× 是否意味着片外流量与片上容量同时减少 12.5 倍？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录 B.4：相对于 F19，batch=1024，横纵轴均为对数。12.5× 是 Qwen 动态分块相对于大静态 tile 点的片上容量差，并非两轴共享的同一个因子；F20 纵轴为片外传输 bytes，虽然图注仍称绿色为 speedup，图中的 2.21× 与 1.37× 应按流量坐标解读，而不是 F10 的延迟加速 1.87×。静态 tile 点未覆盖所有可能硬件配置。
+
+**数据 → 画法：** 对数轴对比用倍率标注并明确指标，避免把同一 Pareto 点的横纵方向倍率混读。 对读 [STeP 逻辑 tile 到物理 tile 的转换图](../gallery/papers/asplos-2026-step.md#f18)。
+
+</details>
+
+<a id="step-f21"></a>
+## 原图卡：STeP F21｜动态调度作为归一化分母
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三种 batch 配置与 KV 变异下的归一化周期分组柱图](../experimental/assets/asplos-2026-step-F21.png)](../experimental/assets/asplos-2026-step-F21.png)
+
+**F21，物理 p21，ASPLOS 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-step.md#step-f21) · [原文](https://weiya711.github.io/publications/asplos2026step.pdf#page=21)。
+
+**先看图：** 为什么静态柱越高越慢，而不是越快？B=64+16 是 batch80 吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录 B.3、B.5：三类 KV 长度变异按时间窗口采样，图注每类取三批并报告几何平均。纵轴归一化周期以动态并行为1，较高表示耗时较多；B=16、B=64，以及 B=64+16（分别大小的 microbatches 流水组合）是三类配置，不是普通 batch80。超出纵轴的 3.4、3.2、3.4 用标注保留，不能把截顶当成2×。相对动态，作者报告静态 interleaved 和 coarse-grained 几何平均慢约1.36×与1.85×。这与 F14 的动态相对静态速度分母不同。
+
+**数据 → 画法：** 多因素分类可用小面板分组柱，写清归一化对象、方向、聚合统计；超轴柱标注实值并明确截断。 对读 [STeP 逻辑 tile 到物理 tile 的转换图](../gallery/papers/asplos-2026-step.md#f18)。
+
+</details>

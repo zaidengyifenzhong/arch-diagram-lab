@@ -11479,6 +11479,33 @@
       "reuse_notice": "仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "paper_notice": "本图库收录F3/F4两张非实验原图；精确版本页为CC BY-NC-SA 4.0，PDF首页另印CC BY 4.0；本项目采用较严格的许可。"
+    },
+    {
+      "id": "asplos-2026-step-F18-09a3a78b22e38144",
+      "paper_id": "asplos-2026-step",
+      "figure_number": 18,
+      "asset": "assets/asplos-2026-step-F18-09a3a78b22e38144.png",
+      "pdf_page": 19,
+      "source_url": "https://doi.org/10.1145/3779212.3790229",
+      "source_page_url": "https://weiya711.github.io/publications/asplos2026step.pdf#page=19",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Gina Sohn, Genghan Zhang, Konstantin Hossfeld, Jungwoo Kim, Nathan Sobotka, Nathan Zhang, Olivia Hsu, Kunle Olukotun. Streaming Tensor Programs: A Streaming Abstraction for Dynamic Parallelism. ASPLOS 2026. DOI: https://doi.org/10.1145/3779212.3790229. Version: Exact frozen author-hosted ACM-layout 21-page conference manuscript; publisher binary equivalence not asserted. Source: https://weiya711.github.io/publications/asplos2026step.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 18 cropped from the exact author-hosted conference PDF at 432 dpi; main caption excluded, labels and arrows retained, no redraw or recoloring. No endorsement implied.",
+      "modifications": "Complete Figure 18 cropped from the exact author-hosted conference PDF at 432 dpi; main caption excluded, labels and arrows retained, no redraw or recoloring.",
+      "sha256": "09a3a78b22e38144bb9d91c8943d384129078338c74ccea3c31ed3b2ab23a5d5",
+      "git_blob_sha": "b6db4c5da5277fa5f194c85668c652c902c014c0",
+      "size_bytes": 106048,
+      "width": 1452,
+      "height": 1110,
+      "source_pdf_sha256": "f14d0a95630b7f0602b150c3d3f28c4227e43556745ca3339387807c2377899b",
+      "license_evidence_url": "https://weiya711.github.io/publications/asplos2026step.pdf#page=1",
+      "crop_box_pdf_points": [
+        53,
+        492,
+        295,
+        677
+      ],
+      "dpi": 432
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."
