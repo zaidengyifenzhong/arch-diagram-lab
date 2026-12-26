@@ -13174,6 +13174,139 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F9是每turn 1MiB的耐久checkpoint。Testbed B（集群磁盘阵列，C=1–256）与A（本地NVMe，C=1–64，且额外x86-only DeltaFS）是不同硬件和基线集合；§4.3 B端 C=256实测393.3 ckpt/s，10,240次/26.0s、p99=0.68s；A端 C=64为1,387.6 ckpt/s。对相同测试台基线比较，Btrfs 5.8×、OverlayFS-tar 37.8×、XFS 40.5×仅B端C256。星号是+Online GC干扰条件，不是误差或显著性。"
+    },
+    {
+      "id": "arxiv-2026-agentfs-f10",
+      "source_id": "arxiv-2026-agentfs",
+      "figure": "F10",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-agentfs-F10.png",
+      "sha256": "fd4a2178e7a1f9e0896aa23f1ca0c595236cc8d4646fc85c4389caed1fed1ef7",
+      "width": 1458,
+      "height": 828,
+      "crop_box_pdf_points": [
+        53,
+        71,
+        296,
+        209
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F10 Testbed A local NVMe，FS delta固定16MiB、Touched Python Heap 32MiB–1GiB，纵轴log ms。§4.3 durable coupled checkpoint 2.93–8.05ms 对 CRIU 系统12.5–416ms；durable rollback 1.64–6.16ms、对照24.2–160.4ms，后一范围仅32–512MiB；至1GiB hot rollback为11.27ms。DBox* tmpfs 明示不落盘同步，不是同耐久等级对照。AgentFS热回退利用guest内CoW fork，§5大匿名堆跨宿主冷恢复另需序列化或懒加载，不能把该曲线当冷恢复。"
+    },
+    {
+      "id": "arxiv-2026-agentfs-f11",
+      "source_id": "arxiv-2026-agentfs",
+      "figure": "F11",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-agentfs-F11.png",
+      "sha256": "3208d193e73a527e2ec4dea7b5bfd9b2d8010e0f9792cf06506bbfef59bc3eab",
+      "width": 1458,
+      "height": 660,
+      "crop_box_pdf_points": [
+        317,
+        74,
+        560,
+        184
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F11 固定Testbed A NVMe，4KiB到512MiB增量为131,072×，横轴为离散大小（非统一线性距离），纵轴log ms。§4.3 本方法耐久 snapshot 1.64–3.61ms、guest RPC 1.99–4.02ms；对 OverlayFS-tar 最高73.0×。写入期间4KiB脏块已流到日志，提交只封存增量；图不是脏数据生成或完整写入总耗时。w/o Prezero+Spare 去除备段机制是后回退与cold-state提交的对照，图内标(c)仍按完整F11记录。"
+    },
+    {
+      "id": "arxiv-2026-agentfs-f12",
+      "source_id": "arxiv-2026-agentfs",
+      "figure": "F12",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-agentfs-F12.png",
+      "sha256": "2842dc28a008c6514cab453914a706d196afc02b2a6caf7ea1db77a49c330e2f",
+      "width": 1458,
+      "height": 636,
+      "crop_box_pdf_points": [
+        317,
+        259,
+        560,
+        365
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F12 1→G fan-out prep，G=1/4/16/64、五轮中位数、Testbed A NVMe；§4.4 固定69,552文件、3.04GiB rootfs。总准备0.28ms→37.2ms，64个分支平均分摊约0.58ms，并非每分支实际延迟测量；最大并发下相对XFS 86×、DeltaBox pool 3.5×。该图未测VM启动或共享RAM占用，后者来自正文。"
+    },
+    {
+      "id": "arxiv-2026-agentfs-f13",
+      "source_id": "arxiv-2026-agentfs",
+      "figure": "F13",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-agentfs-F13.png",
+      "sha256": "79d724f8585b1b0adc8eef00f88c5a42f8723177a11cb39f6b4d7c12a25308dc",
+      "width": 1458,
+      "height": 648,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        296,
+        178
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F13 Testbed A D=1–100；左归一化600文件stat，参照各方法浅层；OverlayFS在D≈100 mount失败，3.54×标记不能当成功测量，DeltaFS正文2.24×。右图有qcow2+reboot、OvFS+reboot、DBox CRIU及本方法，纵轴log ms且AgentFS绿色随深度上升。§4.4 D100宿主回放<9ms；普通查找脱离历史深度，不等于构建/还原视图也恒定。另10,240-op并发rollback storm C=1–256的0.08–0.10ms中位来自Testbed B，不是F13纵轴。"
+    },
+    {
+      "id": "arxiv-2026-agentfs-f14",
+      "source_id": "arxiv-2026-agentfs",
+      "figure": "F14",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-agentfs-F14.png",
+      "sha256": "3d427db8e96624a1fd019ff94d0088241c98cfa3959892d1c64a27d28a180693",
+      "width": 1458,
+      "height": 720,
+      "crop_box_pdf_points": [
+        317,
+        70,
+        560,
+        190
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F14(a) Testbed A、12 repo、144 live-KVM节点、156 checkpoints及96 backtracks，状态时间2.49s vs OverlayFS-tar+reboot49.8s、DeltaBox CRIU8.98s，20×是状态开销比，不是总任务墙钟；tLLM=0总墙钟87.6s vs volatile tmpfs85.4s是正文另一比较。(b) Testbed B，64×32=2,048轨迹、2,112活跃沙箱，本方法16.1s含fan-out+ckpt+rollback+GC，对比的Btrfs30.1s、OverlayFS-tar196.9s、XFS210.7s仅ckpt，属于其它完整方案可能耗时的下界，不是完整RL训练速度实测。"
+    },
+    {
+      "id": "arxiv-2026-agentfs-f15",
+      "source_id": "arxiv-2026-agentfs",
+      "figure": "F15",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-agentfs-F15.png",
+      "sha256": "f0ec376b6d6a786d44dca150fc243fc57328bd4ff8920110e83c938111afcfcd",
+      "width": 1458,
+      "height": 804,
+      "crop_box_pdf_points": [
+        317,
+        297,
+        560,
+        431
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F15 Testbed A，统一参照uncached stock virtiofsd+OverlayFS的1.0×（虚线），纵轴log speedup。(a) uncached AgentFS 四项1.07–1.25×、git0.95×；immutable缓存3.3–9.7× read-heavy。(b) 每组对2,000文件metadata+read scan，0–20%修改率，AgentFS相对uncached为7.3–10.2×。virtiofsd cache=auto 会缓存mutable文件/目录项，§4.5指出host rollback后可陈旧，故标unsafe；不是同可回退语义基线。"
+    },
+    {
+      "id": "arxiv-2026-agentfs-f16",
+      "source_id": "arxiv-2026-agentfs",
+      "figure": "F16",
+      "physical_page": 14,
+      "asset": "assets/arxiv-2026-agentfs-F16.png",
+      "sha256": "b41b612df60be4e6ae79020d578ceb343f268f4f1a0e21b38a9e466398c6398b",
+      "width": 1458,
+      "height": 720,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        296,
+        190
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F16(a) Testbed A NVMe，64KiB/turn与1MiB/turn，X轴uncompacted journal MiB(log)、Y轴恢复ms线性；§4.6 另报告10 commits 0.17ms至500MiB 12.0ms；图中1MiB/turn最右点约8ms，64KiB/turn最右点约17ms且日志更小，图面并未给出明确的500MiB/12ms对应点。图文口径保留差异，不以文字替代读数。1,200次SIGKILL为userspace daemon崩溃（1,114 post-fdatasync、86 pre-fdatasync），全部无腐坏，但不包含block reordering和完整power-cut模拟。(b) 比较100k sandbox的逻辑解包体积和共享CAS磁盘，正文128–220TiB、19–2,680×减少；是共享去重，不是单镜像压缩率，额外内存/预零化开销另在Table2。"
     }
   ],
   "sources": {
@@ -15416,8 +15549,8 @@
       "url": "https://arxiv.org/pdf/2612.33321v1",
       "bytes": 1440669,
       "sha256": "ba7ca1e66d53ba8b90b77b12f44a43a97de8561b7a36d8634ec2510799952798",
-      "license_evidence": "Exact v1 license CC BY 4.0; F2/F3/F7–F9 inspected, no separate third-party figure credits.",
-      "modifications": "F2/F3/F7–F9 complete plots cropped at 432dpi, captions excluded, no redraw.",
+      "license_evidence": "Exact v1 license CC BY 4.0; F2/F3/F7–F9 inspected, no separate third-party figure credits. Same exact v1 CC BY 4.0; F10–F16 inspected with captions and no separate third-party figure credit.",
+      "modifications": "F2/F3/F7–F9 complete plots cropped at 432dpi, captions excluded, no redraw. F10–F16 complete plots cropped at 432dpi without their overall captions; no redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

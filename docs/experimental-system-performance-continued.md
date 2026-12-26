@@ -438,3 +438,136 @@ F9是每turn 1MiB的耐久checkpoint。Testbed B（集群磁盘阵列，C=1–25
 **数据 → 画法：** 采用平台×指标矩阵小倍图，同时看吞吐与尾延迟；消融用线型，干扰条件用专门标记，不能跨平台直接计算优化倍率。 对读[机制原图](../gallery/papers/arxiv-2026-agentfs.md)中F1、F4–F6。
 
 </details>
+
+<a id="agentfs-f10"></a>
+## 原图卡：AgentFS：耦合进程与文件系统的 checkpoint 和 rollback
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![固定文件系统增量、扫描触达Python堆大小的双面板对数延迟折线](../experimental/assets/arxiv-2026-agentfs-F10.png)](../experimental/assets/arxiv-2026-agentfs-F10.png)
+
+**F10，物理 p12，arXiv:2612.33321v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-agentfs.md#agentfs-f10) · [原文](https://arxiv.org/pdf/2612.33321v1#page=12)。
+
+**先看图：** 两面板的 volatile tmpfs 参考与耐久方案是否满足相同持久性？
+
+<details><summary>核对答案与选图建议</summary>
+
+F10 Testbed A local NVMe，FS delta固定16MiB、Touched Python Heap 32MiB–1GiB，纵轴log ms。§4.3 durable coupled checkpoint 2.93–8.05ms 对 CRIU 系统12.5–416ms；durable rollback 1.64–6.16ms、对照24.2–160.4ms，后一范围仅32–512MiB；至1GiB hot rollback为11.27ms。DBox* tmpfs 明示不落盘同步，不是同耐久等级对照。AgentFS热回退利用guest内CoW fork，§5大匿名堆跨宿主冷恢复另需序列化或懒加载，不能把该曲线当冷恢复。
+
+**数据 → 画法：** 两个操作在相同堆大小与单位下分面，额外固定FS delta；用图例区分不同语义而不是只按最快柱排名。 对读[机制原图](../gallery/papers/arxiv-2026-agentfs.md)中F1、F4–F6。
+
+</details>
+
+<a id="agentfs-f11"></a>
+## 原图卡：AgentFS：脏数据规模扫描与提交路径消融
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![4KiB至512MiB的耐久快照延迟折线，含Guest RPC和宿主耐久点](../experimental/assets/arxiv-2026-agentfs-F11.png)](../experimental/assets/arxiv-2026-agentfs-F11.png)
+
+**F11，物理 p12，arXiv:2612.33321v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-agentfs.md#agentfs-f11) · [原文](https://arxiv.org/pdf/2612.33321v1#page=12)。
+
+**先看图：** 为什么提交延迟很平坦也不等于写入512MiB只需数毫秒？
+
+<details><summary>核对答案与选图建议</summary>
+
+F11 固定Testbed A NVMe，4KiB到512MiB增量为131,072×，横轴为离散大小（非统一线性距离），纵轴log ms。§4.3 本方法耐久 snapshot 1.64–3.61ms、guest RPC 1.99–4.02ms；对 OverlayFS-tar 最高73.0×。写入期间4KiB脏块已流到日志，提交只封存增量；图不是脏数据生成或完整写入总耗时。w/o Prezero+Spare 去除备段机制是后回退与cold-state提交的对照，图内标(c)仍按完整F11记录。
+
+**数据 → 画法：** 把随参数变化的操作延迟与端到端RPC同时画出，标清数据准备在哪一步；消融须明确省掉的是哪部分工作。 对读[机制原图](../gallery/papers/arxiv-2026-agentfs.md)中F1、F4–F6。
+
+</details>
+
+<a id="agentfs-f12"></a>
+## 原图卡：AgentFS：分支扇出的总准备时长
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![按1到64并行分支数的分组对数柱](../experimental/assets/arxiv-2026-agentfs-F12.png)](../experimental/assets/arxiv-2026-agentfs-F12.png)
+
+**F12，物理 p12，arXiv:2612.33321v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-agentfs.md#agentfs-f12) · [原文](https://arxiv.org/pdf/2612.33321v1#page=12)。
+
+**先看图：** G=64时37.2ms是每分支耗时吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+F12 1→G fan-out prep，G=1/4/16/64、五轮中位数、Testbed A NVMe；§4.4 固定69,552文件、3.04GiB rootfs。总准备0.28ms→37.2ms，64个分支平均分摊约0.58ms，并非每分支实际延迟测量；最大并发下相对XFS 86×、DeltaBox pool 3.5×。该图未测VM启动或共享RAM占用，后者来自正文。
+
+**数据 → 画法：** 分组柱适合少量离散并发设置，数量级跨度大可用log轴，并明确 total vs 单操作分摊。 对读[机制原图](../gallery/papers/arxiv-2026-agentfs.md)中F1、F4–F6。
+
+</details>
+
+<a id="agentfs-f13"></a>
+## 原图卡：AgentFS：版本历史深度的普通查找与回退
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![同一历史深度分别画600文件归一化stat和回退毫秒对数图](../experimental/assets/arxiv-2026-agentfs-F13.png)](../experimental/assets/arxiv-2026-agentfs-F13.png)
+
+**F13，物理 p13，arXiv:2612.33321v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-agentfs.md#agentfs-f13) · [原文](https://arxiv.org/pdf/2612.33321v1#page=13)。
+
+**先看图：** 左图查找近似平坦，右图回退也能称为恒定吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+F13 Testbed A D=1–100；左归一化600文件stat，参照各方法浅层；OverlayFS在D≈100 mount失败，3.54×标记不能当成功测量，DeltaFS正文2.24×。右图有qcow2+reboot、OvFS+reboot、DBox CRIU及本方法，纵轴log ms且AgentFS绿色随深度上升。§4.4 D100宿主回放<9ms；普通查找脱离历史深度，不等于构建/还原视图也恒定。另10,240-op并发rollback storm C=1–256的0.08–0.10ms中位来自Testbed B，不是F13纵轴。
+
+**数据 → 画法：** 为不同操作分别画指标，保留归一化和真实时延两种口径；将失败标记为失败。 对读[机制原图](../gallery/papers/arxiv-2026-agentfs.md)中F1、F4–F6。
+
+</details>
+
+<a id="agentfs-f14"></a>
+## 原图卡：AgentFS：编程搜索与强化学习的状态编排成本
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![不同平台和任务的状态耗时对数柱，对照完整波次和仅checkpoint下界](../experimental/assets/arxiv-2026-agentfs-F14.png)](../experimental/assets/arxiv-2026-agentfs-F14.png)
+
+**F14，物理 p13，arXiv:2612.33321v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-agentfs.md#agentfs-f14) · [原文](https://arxiv.org/pdf/2612.33321v1#page=13)。
+
+**先看图：** 右面板中所有 baseline 是否也完成了与本方法相同的整波次？
+
+<details><summary>核对答案与选图建议</summary>
+
+F14(a) Testbed A、12 repo、144 live-KVM节点、156 checkpoints及96 backtracks，状态时间2.49s vs OverlayFS-tar+reboot49.8s、DeltaBox CRIU8.98s，20×是状态开销比，不是总任务墙钟；tLLM=0总墙钟87.6s vs volatile tmpfs85.4s是正文另一比较。(b) Testbed B，64×32=2,048轨迹、2,112活跃沙箱，本方法16.1s含fan-out+ckpt+rollback+GC，对比的Btrfs30.1s、OverlayFS-tar196.9s、XFS210.7s仅ckpt，属于其它完整方案可能耗时的下界，不是完整RL训练速度实测。
+
+**数据 → 画法：** 分别给平台和任务分面，操作覆盖范围不同需在标签里注明完整波次与下界，不包装为同工作量平均加速。 对读[机制原图](../gallery/papers/arxiv-2026-agentfs.md)中F1、F4–F6。
+
+</details>
+
+<a id="agentfs-f15"></a>
+## 原图卡：AgentFS：稳态工作负载与修改比例的I/O加速
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![宏/构建任务分组柱与文件修改比例扫描柱，参考1×](../experimental/assets/arxiv-2026-agentfs-F15.png)](../experimental/assets/arxiv-2026-agentfs-F15.png)
+
+**F15，物理 p13，arXiv:2612.33321v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-agentfs.md#agentfs-f15) · [原文](https://arxiv.org/pdf/2612.33321v1#page=13)。
+
+**先看图：** 第三种缓存策略为什么标 unsafe？速度比可直接当相同功能的替代吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+F15 Testbed A，统一参照uncached stock virtiofsd+OverlayFS的1.0×（虚线），纵轴log speedup。(a) uncached AgentFS 四项1.07–1.25×、git0.95×；immutable缓存3.3–9.7× read-heavy。(b) 每组对2,000文件metadata+read scan，0–20%修改率，AgentFS相对uncached为7.3–10.2×。virtiofsd cache=auto 会缓存mutable文件/目录项，§4.5指出host rollback后可陈旧，故标unsafe；不是同可回退语义基线。
+
+**数据 → 画法：** 统一参考线，按缓存模式与工作负载分组；将语义不等价的高性能参考明确标记。 对读[机制原图](../gallery/papers/arxiv-2026-agentfs.md)中F1、F4–F6。
+
+</details>
+
+<a id="agentfs-f16"></a>
+## 原图卡：AgentFS：冷恢复延迟与跨负载存储成本
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![日志容量对冷恢复毫秒折线及逻辑容量对CAS真实磁盘的对数柱](../experimental/assets/arxiv-2026-agentfs-F16.png)](../experimental/assets/arxiv-2026-agentfs-F16.png)
+
+**F16，物理 p14，arXiv:2612.33321v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-agentfs.md#agentfs-f16) · [原文](https://arxiv.org/pdf/2612.33321v1#page=14)。
+
+**先看图：** 左图时间可直接代表掉电恢复验证吗？右图两种容量为何相差多个数量级？
+
+<details><summary>核对答案与选图建议</summary>
+
+F16(a) Testbed A NVMe，64KiB/turn与1MiB/turn，X轴uncompacted journal MiB(log)、Y轴恢复ms线性；§4.6 另报告10 commits 0.17ms至500MiB 12.0ms；图中1MiB/turn最右点约8ms，64KiB/turn最右点约17ms且日志更小，图面并未给出明确的500MiB/12ms对应点。图文口径保留差异，不以文字替代读数。1,200次SIGKILL为userspace daemon崩溃（1,114 post-fdatasync、86 pre-fdatasync），全部无腐坏，但不包含block reordering和完整power-cut模拟。(b) 比较100k sandbox的逻辑解包体积和共享CAS磁盘，正文128–220TiB、19–2,680×减少；是共享去重，不是单镜像压缩率，额外内存/预零化开销另在Table2。
+
+**数据 → 画法：** 将恢复规模扫描与成本对数柱分面，分别明确横轴数据量和物理/逻辑容量；可靠性结论需注明实际故障模型。 对读[机制原图](../gallery/papers/arxiv-2026-agentfs.md)中F1、F4–F6。
+
+</details>

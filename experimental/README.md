@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 110 篇、692 张实验原图：其中固定样本论文 40 篇／300 张，样本外 70 篇／392 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百一十份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 110 篇、699 张实验原图：其中固定样本论文 40 篇／300 张，样本外 70 篇／399 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百一十份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -121,7 +121,7 @@
 | [FedSim: Topology-Aware Simulation of Geo-Distributed Federated Learning](credits-arxiv-2026-fedsim.md) | 3 |
 | [QTSS: A Preemptive Quantum Time-Sharing System](credits-arxiv-2026-qtss.md) | 3 |
 | [TensorBridge: Bridging Microscaled FP4 Weights to FP8 Tensor Cores for LLM Serving](credits-arxiv-2026-tensorbridge.md) | 6 |
-| [AGENTFS: Rethinking MicroVM Sandbox Filesystems for Stateful AI Agents](credits-arxiv-2026-agentfs.md) | 5 |
+| [AGENTFS: Rethinking MicroVM Sandbox Filesystems for Stateful AI Agents](credits-arxiv-2026-agentfs.md) | 12 |
 
 ## 图号索引（兼容原有链接）
 
@@ -2423,3 +2423,24 @@
 
 <a id="agentfs-f9"></a>
 - [F9 · 物理 p11](credits-arxiv-2026-agentfs.md#agentfs-f9)
+
+<a id="agentfs-f10"></a>
+- [F10 · 物理 p12](credits-arxiv-2026-agentfs.md#agentfs-f10)
+
+<a id="agentfs-f11"></a>
+- [F11 · 物理 p12](credits-arxiv-2026-agentfs.md#agentfs-f11)
+
+<a id="agentfs-f12"></a>
+- [F12 · 物理 p12](credits-arxiv-2026-agentfs.md#agentfs-f12)
+
+<a id="agentfs-f13"></a>
+- [F13 · 物理 p13](credits-arxiv-2026-agentfs.md#agentfs-f13)
+
+<a id="agentfs-f14"></a>
+- [F14 · 物理 p13](credits-arxiv-2026-agentfs.md#agentfs-f14)
+
+<a id="agentfs-f15"></a>
+- [F15 · 物理 p13](credits-arxiv-2026-agentfs.md#agentfs-f15)
+
+<a id="agentfs-f16"></a>
+- [F16 · 物理 p14](credits-arxiv-2026-agentfs.md#agentfs-f16)

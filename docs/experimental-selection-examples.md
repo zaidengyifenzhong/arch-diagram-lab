@@ -241,3 +241,10 @@
 | AgentFS：六类负载的实时MicroVM准入并发扫描 | 数量级相差大的吞吐柱可断轴，但需清楚标记并读刻度，不按可见柱高比计算；区分实测速率与推导总时长。 | [AgentFS F7](experimental-system-performance-continued.md#agentfs-f7) |
 | AgentFS：空存储准入过程的四轨迹 | 同一个过程的多种指标共享进度轴并上下对齐；用消融追踪资源、时延和速率，横轴不标作时间。 | [AgentFS F8](experimental-system-performance-continued.md#agentfs-f8) |
 | AgentFS：双试验平台的并发checkpoint吞吐与尾延迟 | 采用平台×指标矩阵小倍图，同时看吞吐与尾延迟；消融用线型，干扰条件用专门标记，不能跨平台直接计算优化倍率。 | [AgentFS F9](experimental-system-performance-continued.md#agentfs-f9) |
+| AgentFS：耦合进程与文件系统的 checkpoint 和 rollback | 两个操作在相同堆大小与单位下分面，额外固定FS delta；用图例区分不同语义而不是只按最快柱排名。 | [AgentFS F10](experimental-system-performance-continued.md#agentfs-f10) |
+| AgentFS：脏数据规模扫描与提交路径消融 | 把随参数变化的操作延迟与端到端RPC同时画出，标清数据准备在哪一步；消融须明确省掉的是哪部分工作。 | [AgentFS F11](experimental-system-performance-continued.md#agentfs-f11) |
+| AgentFS：分支扇出的总准备时长 | 分组柱适合少量离散并发设置，数量级跨度大可用log轴，并明确 total vs 单操作分摊。 | [AgentFS F12](experimental-system-performance-continued.md#agentfs-f12) |
+| AgentFS：版本历史深度的普通查找与回退 | 为不同操作分别画指标，保留归一化和真实时延两种口径；将失败标记为失败。 | [AgentFS F13](experimental-system-performance-continued.md#agentfs-f13) |
+| AgentFS：编程搜索与强化学习的状态编排成本 | 分别给平台和任务分面，操作覆盖范围不同需在标签里注明完整波次与下界，不包装为同工作量平均加速。 | [AgentFS F14](experimental-system-performance-continued.md#agentfs-f14) |
+| AgentFS：稳态工作负载与修改比例的I/O加速 | 统一参考线，按缓存模式与工作负载分组；将语义不等价的高性能参考明确标记。 | [AgentFS F15](experimental-system-performance-continued.md#agentfs-f15) |
+| AgentFS：冷恢复延迟与跨负载存储成本 | 将恢复规模扫描与成本对数柱分面，分别明确横轴数据量和物理/逻辑容量；可靠性结论需注明实际故障模型。 | [AgentFS F16](experimental-system-performance-continued.md#agentfs-f16) |

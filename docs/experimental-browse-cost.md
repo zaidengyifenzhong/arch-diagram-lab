@@ -9,6 +9,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **AgentFS：冷恢复延迟与跨负载存储成本**<br>[<img src="../experimental/assets/arxiv-2026-agentfs-F16.png" alt="日志容量对冷恢复毫秒折线及逻辑容量对CAS真实磁盘的对数柱" width="260">](../experimental/assets/arxiv-2026-agentfs-F16.png)<br>[读法](experimental-system-performance-continued.md#agentfs-f16) · [署名](../experimental/credits-arxiv-2026-agentfs.md#agentfs-f16) | 将恢复规模扫描与成本对数柱分面，分别明确横轴数据量和物理/逻辑容量；可靠性结论需注明实际故障模型。 |
 | **Duet：与等资源异构引擎的对照**<br>[<img src="../experimental/assets/arxiv-2026-duet-F14.png" alt="三LLM和geo mean的异构无/有流水线与Duet-O速度比，箭头相对有流水线异构" width="260">](../experimental/assets/arxiv-2026-duet-F14.png)<br>[读法](experimental-simulator-validation.md#duet-f14) · [署名](../experimental/credits-arxiv-2026-duet.md#duet-f14) | 明确资源等价表和参考箭头分母，区分同一硬件流水线开关与结构变更造成的收益。 |
 | **Duet：动态trace上的整段完成时间速度比**<br>[<img src="../experimental/assets/arxiv-2026-duet-F11.png" alt="三种trace每种四LLM的五设计分组柱，箭头相对SAGAR" width="260">](../experimental/assets/arxiv-2026-duet-F11.png)<br>[读法](experimental-simulator-validation.md#duet-f11) · [署名](../experimental/credits-arxiv-2026-duet.md#duet-f11) | 分面trace组并区分真实输入/合成到达；箭头如用另一个基准，必须标明，后接单请求/单token体验图。 |
 | **Duet：速度、能量、面积和功率的多面板**<br>[<img src="../experimental/assets/arxiv-2026-duet-F9.png" alt="(a)五设计解码速度比与geo mean，(b)Compute/SRAM/DRAM归一化能量堆叠，(c)Duet-O面积/功率饼图" width="260">](../experimental/assets/arxiv-2026-duet-F9.png)<br>[读法](experimental-simulator-validation.md#duet-f9) · [署名](../experimental/credits-arxiv-2026-duet.md#duet-f9) | 多面板同一workload用相同次序，单独标每个指标分母和量纲；面积、功率、能量是三类指标，不能互换。 |
