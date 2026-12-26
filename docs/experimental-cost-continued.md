@@ -953,3 +953,79 @@ F10 上图为 L2 TLB 每千指令未命中数 MPKI，下图为页表遍历 PTW l
 **数据 → 画法：** 多维条件采用固定图例和同一纵轴分面，基线1×必须标清；每行实验条件以图内文字标注并与摘要交叉核对，避免翻转读图。 同版机制图：[F1推测转换时序与F4/F5/F6机制](../gallery/papers/isca-2026-revelator.md)。
 
 </details>
+
+<a id="revelator-f14"></a>
+## 原图卡：Revelator F14 · 地址翻译与数据获取两个延迟指标
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![中度碎片下11负载的地址翻译和数据获取相对THP improvement 成组柱](../experimental/assets/isca-2026-revelator-F14.png)](../experimental/assets/isca-2026-revelator-F14.png)
+
+**F14，物理 p12，arXiv:2508.02007v2（2026-06-25，同非实验图），固定样本，实验轨。** [署名与 CC0 1.0](../experimental/credits-isca-2026-revelator.md#revelator-f14) · [原文](https://arxiv.org/pdf/2508.02007v2#page=12)。
+
+**先看图：** 为什么上图低于1而下图多高于1？两个比例能简单相乘得出系统性能吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1：Virtuoso/Sniper模拟，medium fragmentation、11负载。上图是地址翻译 improvement over THP，下图是数据获取 improvement；文中 SpOT 和 Revelator 单独使用相对THP地址转换延迟反而增加，Revelator+THP 降13%；预取数据与页表遍历重叠改善数据获取。原图轴采用 improvement 比值，未明确公式，而正文用延迟增加/减少百分比表达，不能随意把1.31×写成31%绝对延迟下降。RND下图标出4.55×/3.08×/2.66×超轴柱，非可直接比较的截断高度。两阶段可能重叠，应分别对读F13整应用速度。
+
+**数据 → 画法：** 针对两种潜在相反的阶段效果用分面同基线柱；比值定义、超轴数值和重叠条件必须明确，不用简单乘法或加法推断端到端。 同版机制图：[F4总体、F6度数过滤、F8虚拟化与F9 NUMA](../gallery/papers/isca-2026-revelator.md)。
+
+</details>
+
+<a id="revelator-f16"></a>
+## 原图卡：Revelator F16 · 模型能耗降幅：正负数值与未显示的柱
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![中度碎片4方案的相对THP能耗减少百分比，负数以文字标出](../experimental/assets/isca-2026-revelator-F16.png)](../experimental/assets/isca-2026-revelator-F16.png)
+
+**F16，物理 p12，arXiv:2508.02007v2（2026-06-25，同非实验图），固定样本，实验轨。** [署名与 CC0 1.0](../experimental/credits-isca-2026-revelator.md#revelator-f16) · [原文](https://arxiv.org/pdf/2508.02007v2#page=12)。
+
+**先看图：** 负的 reduction 在图里为什么没有向下的柱？能耗差是否等同功率差？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1 使用McPAT估算中度碎片11负载的能耗，相对THP；正值节约、负值代表消耗增加。原图纵轴0–10%，一些负值如-5.6%、-7.3%印在底部，不应当作零能耗节约。正文Rev+THP较THP降低5.5%，相对其他系统的百分比使用不同分母。能耗（能量）不是瞬时功率，也不是系统实测功耗；不能据此推出未给出的平台功率。
+
+**数据 → 画法：** 减少率允许负值时应保留零线下的数值；若原图压缩负轴，务必以数字标注；能量和功率不可换用。 同版机制图：[F4总体、F6度数过滤、F8虚拟化与F9 NUMA](../gallery/papers/isca-2026-revelator.md)。
+
+</details>
+
+<a id="revelator-f17"></a>
+## 原图卡：Revelator F17 · 多核速度与MPKI、推测准确率的不同轴
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![4/8/16核各碎片条件速度，与低碎片推测准确率和THP归一化MPKI双轴](../experimental/assets/isca-2026-revelator-F17.png)](../experimental/assets/isca-2026-revelator-F17.png)
+
+**F17，物理 p12，arXiv:2508.02007v2（2026-06-25，同非实验图），固定样本，实验轨。** [署名与 CC0 1.0](../experimental/credits-isca-2026-revelator.md#revelator-f17) · [原文](https://arxiv.org/pdf/2508.02007v2#page=12)。
+
+**先看图：** 右图两条线是不是同一单位？右图能证明高碎片下准确率保持不变吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1：30个来自Google server traces的混合负载，4/8/16核模拟。左图按低、中、高碎片分线，相对THP速度由低碎片4核约1.08×至高碎片16核约1.50×。右图只在低碎片：左轴为Revelator推测准确率（约87–88%），右轴为THP L2 TLB MPKI（相对4核规范化，16核增幅>20%）。两条线的单位、基线、技术对象不同，高碎片准确率没有在此面板展示；左图是各核数对应THP基准而非固定问题规模的核数加速。
+
+**数据 → 画法：** 双轴同时呈现两机制指标时用不同线型、颜色、轴标签且清楚给出归一化基准；多核性能用单独共享条件图，不能把轴间距离当效果差值。 同版机制图：[F4总体、F6度数过滤、F8虚拟化与F9 NUMA](../gallery/papers/isca-2026-revelator.md)。
+
+</details>
+
+<a id="revelator-f18"></a>
+## 原图卡：Revelator F18 · NUMA 远端溢出：速度与隐藏PTW延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![8节点64核不同溢出率的速度比与Hints ON/OFF隐藏PTW延迟折线](../experimental/assets/isca-2026-revelator-F18.png)](../experimental/assets/isca-2026-revelator-F18.png)
+
+**F18，物理 p13，arXiv:2508.02007v2（2026-06-25，同非实验图），固定样本，实验轨。** [署名与 CC0 1.0](../experimental/credits-isca-2026-revelator.md#revelator-f18) · [原文](https://arxiv.org/pdf/2508.02007v2#page=13)。
+
+**先看图：** spillover 是跨节点链路利用率吗？左图和右图共同证明什么，是否都展示Hints OFF？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1：8 NUMA节点64核模拟，30个Google server trace mixes，spillover为应用分配在其dominant node之外的页面比例，非链路利用率。左图是Revelator Hints ON相对SpOT应用速度，0%约1.20×、50%约1.08×；右图是各方法隐藏PTW延迟份额（不是归一化应用速度），Hints在20%附近激活，开启时可在高溢出下保留约85–95%的隐藏份额。左图没有单独的Hints OFF应用速度线，不能从右图百分比推断开关的应用加速差。20%虚线联系F9节点概率阈值，不能解释为物理互连负载。
+
+**数据 → 画法：** 用同一输入轴的两面板并排展示端到端与中间机制指标；若消融只覆盖某指标，应在图注声明缺失的端到端对照。 同版机制图：[F4总体、F6度数过滤、F8虚拟化与F9 NUMA](../gallery/papers/isca-2026-revelator.md)。
+
+</details>

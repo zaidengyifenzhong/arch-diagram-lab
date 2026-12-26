@@ -9,6 +9,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **Revelator F15 · 哈希层数与内存利用率：固定分配策略的敏感性**<br>[<img src="../experimental/assets/isca-2026-revelator-F15.png" alt="中度碎片下0–80%利用率与1–5个分配层的成组柱" width="260">](../experimental/assets/isca-2026-revelator-F15.png)<br>[读法](experimental-sensitivity-reliability.md#revelator-f15) · [署名](../experimental/credits-isca-2026-revelator.md#revelator-f15) | 离散负载压力×资源级别用分组柱保留峰值与负收益点；画出1×参考线并避免掩盖低于基线的档位。 |
 | **Revelator F7 · 连续分配粒度与哈希重试数的联合敏感性**<br>[<img src="../experimental/assets/isca-2026-revelator-F7.png" alt="固定40%利用率下1–4个哈希层、不同碎片模式与连续页数的折线小多图" width="260">](../experimental/assets/isca-2026-revelator-F7.png)<br>[读法](experimental-sensitivity-reliability.md#revelator-f7) · [署名](../experimental/credits-isca-2026-revelator.md#revelator-f7) | 两个离散参数用一维折线加小多图；保持同一纵轴，图例与实验条件的定义有疑点时标注而非改绘。 |
 | **Revelator F3 · 分配干扰的四个机制相关实验**<br>[<img src="../experimental/assets/isca-2026-revelator-F3.png" alt="VMA和共运行应用数量、物理连续段数、连续段缩减和分配粒度四面板" width="260">](../experimental/assets/isca-2026-revelator-F3.png)<br>[读法](experimental-sensitivity-reliability.md#revelator-f3) · [署名](../experimental/credits-isca-2026-revelator.md#revelator-f3) | 把干扰量、结构性中间指标与目标成功率分为多个面板；逐一核对图注和坐标，不用重复单位掩盖不同分母与条件。 |
 | **Revelator F2 · 覆盖率和准确率分母不同的动机实验**<br>[<img src="../experimental/assets/isca-2026-revelator-F2.png" alt="SpOT 在不同碎片化级别下的推测覆盖率和准确率两面板" width="260">](../experimental/assets/isca-2026-revelator-F2.png)<br>[读法](experimental-sensitivity-reliability.md#revelator-f2) · [署名](../experimental/credits-isca-2026-revelator.md#revelator-f2) | 覆盖与准确率分图且明确分母；同用百分比也不要将截断轴视觉幅度当作真实数值差异。 |

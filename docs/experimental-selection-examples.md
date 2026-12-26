@@ -167,3 +167,8 @@
 | Revelator F11 · 实机Linux六层哈希分配成功组成 | 展示一组互斥的最终分配类别用非满堆叠柱，保留离100%的缺口；精确报告总体分母和未纳入的类别。 | [Revelator F11](experimental-components-continued.md#revelator-f11) |
 | Revelator F12 · 单次缺页成本增加与端到端时间份额 | 若少数高值会压缩其他工作负载，可使用明确超轴箭头和精确数据；平均份额与单次开销分开说明。 | [Revelator F12](experimental-cost-continued.md#revelator-f12) |
 | Revelator F13 · 碎片条件下的多基线端到端速度 | 多维条件采用固定图例和同一纵轴分面，基线1×必须标清；每行实验条件以图内文字标注并与摘要交叉核对，避免翻转读图。 | [Revelator F13](experimental-cost-continued.md#revelator-f13) |
+| Revelator F14 · 地址翻译与数据获取两个延迟指标 | 针对两种潜在相反的阶段效果用分面同基线柱；比值定义、超轴数值和重叠条件必须明确，不用简单乘法或加法推断端到端。 | [Revelator F14](experimental-cost-continued.md#revelator-f14) |
+| Revelator F15 · 哈希层数与内存利用率：固定分配策略的敏感性 | 离散负载压力×资源级别用分组柱保留峰值与负收益点；画出1×参考线并避免掩盖低于基线的档位。 | [Revelator F15](experimental-sensitivity-reliability.md#revelator-f15) |
+| Revelator F16 · 模型能耗降幅：正负数值与未显示的柱 | 减少率允许负值时应保留零线下的数值；若原图压缩负轴，务必以数字标注；能量和功率不可换用。 | [Revelator F16](experimental-cost-continued.md#revelator-f16) |
+| Revelator F17 · 多核速度与MPKI、推测准确率的不同轴 | 双轴同时呈现两机制指标时用不同线型、颜色、轴标签且清楚给出归一化基准；多核性能用单独共享条件图，不能把轴间距离当效果差值。 | [Revelator F17](experimental-cost-continued.md#revelator-f17) |
+| Revelator F18 · NUMA 远端溢出：速度与隐藏PTW延迟 | 用同一输入轴的两面板并排展示端到端与中间机制指标；若消融只覆盖某指标，应在图注声明缺失的端到端对照。 | [Revelator F18](experimental-cost-continued.md#revelator-f18) |

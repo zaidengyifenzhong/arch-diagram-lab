@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **454 张实验原图（77 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **459 张实验原图（77 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,9 +10,9 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/isca-2026-revelator-F10.png" alt="相对PTW解出时刻的CDF，及已入L2数据停留时长直方图" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/asplos-2025-virtuoso-F10.png" alt="上下两面板 L2 TLB MPKI 与 PTW cycles，对照实机和准确度点" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/isca-2026-revelator-F7.png" alt="固定40%利用率下1–4个哈希层、不同碎片模式与连续页数的折线小多图" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/isca-2026-revelator-F15.png" alt="中度碎片下0–80%利用率与1–5个分配层的成组柱" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/isca-2026-revelator-F11.png" alt="11种负载按成功分配tier分解的非满堆叠柱" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/isca-2026-revelator-F13.png" alt="高、中、极低碎片三面板，各11工作负载多基线速度柱" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/isca-2026-revelator-F18.png" alt="8节点64核不同溢出率的速度比与Hints ON/OFF隐藏PTW延迟折线" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -28,8 +28,8 @@
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
-- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：61 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：50 张完整原图。
+- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：62 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：54 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：47 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -1462,6 +1462,9 @@
 <a id="revelator-f7"></a>
 [revelator-f7](experimental-sensitivity-reliability.md#revelator-f7)
 
+<a id="revelator-f15"></a>
+[revelator-f15](experimental-sensitivity-reliability.md#revelator-f15)
+
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)
 
@@ -1611,6 +1614,18 @@
 
 <a id="revelator-f13"></a>
 [revelator-f13](experimental-cost-continued.md#revelator-f13)
+
+<a id="revelator-f14"></a>
+[revelator-f14](experimental-cost-continued.md#revelator-f14)
+
+<a id="revelator-f16"></a>
+[revelator-f16](experimental-cost-continued.md#revelator-f16)
+
+<a id="revelator-f17"></a>
+[revelator-f17](experimental-cost-continued.md#revelator-f17)
+
+<a id="revelator-f18"></a>
+[revelator-f18](experimental-cost-continued.md#revelator-f18)
 
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)

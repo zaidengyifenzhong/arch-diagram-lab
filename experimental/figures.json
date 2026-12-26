@@ -8627,6 +8627,101 @@
       "dpi": 432,
       "license": "CC0-1.0",
       "review": "§6/§7.1：Virtuoso迁移到Sniper的模拟，11个地址转换密集负载每个执行300M指令，THP为各条件共同的归一化基准，图中线为1×。高/中/低碎片分别对应可用2MB页10%/50%/90%；碎片化和20%初始利用率不是同一概念。正文首段写top low/bottom high，但图内从上至下明确High/Medium/Very Low，后续正文也称高碎片下Revelator/Rev+THP约25%/26%速度增益，低碎片standalone近持平；按面板实际标签并保留文字冲突。未运行物理硬件上的11个端到端实验，且图中各条件相对THP不能用于直接比较不同碎片条件的绝对指令吞吐。"
+    },
+    {
+      "id": "isca-2026-revelator-f14",
+      "source_id": "isca-2026-revelator",
+      "figure": "F14",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-revelator-F14.png",
+      "sha256": "01846fbeca63321257c799c9fd220dc2b1b78fe2f5b1c0172c275c8551b24b50",
+      "width": 1518,
+      "height": 582,
+      "crop_box_pdf_points": [
+        47,
+        135,
+        300,
+        232
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§7.1：Virtuoso/Sniper模拟，medium fragmentation、11负载。上图是地址翻译 improvement over THP，下图是数据获取 improvement；文中 SpOT 和 Revelator 单独使用相对THP地址转换延迟反而增加，Revelator+THP 降13%；预取数据与页表遍历重叠改善数据获取。原图轴采用 improvement 比值，未明确公式，而正文用延迟增加/减少百分比表达，不能随意把1.31×写成31%绝对延迟下降。RND下图标出4.55×/3.08×/2.66×超轴柱，非可直接比较的截断高度。两阶段可能重叠，应分别对读F13整应用速度。"
+    },
+    {
+      "id": "isca-2026-revelator-f15",
+      "source_id": "isca-2026-revelator",
+      "figure": "F15",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-revelator-F15.png",
+      "sha256": "9604a55540e4ae3e9752dd36306add7a5f3e73bd07f818fef3cd36639e6430ce",
+      "width": 1512,
+      "height": 407,
+      "crop_box_pdf_points": [
+        47,
+        493,
+        299,
+        560.7
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§7.1：11负载模拟，medium fragmentation，改变内存利用率0–80%，分组1至5个tier（候选hash尝试）；以对应THP为基准。空闲充足时一级候选就可能成功，额外候选引入无效推测请求；40%时两级更优，80%时四级可能低于1×，作者报告约4%减速。正文提80%时仍可取得8%平均收益，但图中80%固定档几乎均在1×附近或以下，不能把8%指定给图中的某个固定档。原图0.9起轴会放大差异；与F6动态过滤策略对读，但此图本身不是过滤器消融。"
+    },
+    {
+      "id": "isca-2026-revelator-f16",
+      "source_id": "isca-2026-revelator",
+      "figure": "F16",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-revelator-F16.png",
+      "sha256": "48324bc46eeac0c1c0fec993a9f448d570b3271d1a28d23e1a500673c8af9ba5",
+      "width": 1506,
+      "height": 417,
+      "crop_box_pdf_points": [
+        314,
+        158,
+        565,
+        227.5
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§7.1 使用McPAT估算中度碎片11负载的能耗，相对THP；正值节约、负值代表消耗增加。原图纵轴0–10%，一些负值如-5.6%、-7.3%印在底部，不应当作零能耗节约。正文Rev+THP较THP降低5.5%，相对其他系统的百分比使用不同分母。能耗（能量）不是瞬时功率，也不是系统实测功耗；不能据此推出未给出的平台功率。"
+    },
+    {
+      "id": "isca-2026-revelator-f17",
+      "source_id": "isca-2026-revelator",
+      "figure": "F17",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-revelator-F17.png",
+      "sha256": "6462911b751767789cffed96aafa048dc886f1162bc95bca5e8f260e6a120bb6",
+      "width": 1512,
+      "height": 480,
+      "crop_box_pdf_points": [
+        313,
+        558,
+        565,
+        638
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§7.1：30个来自Google server traces的混合负载，4/8/16核模拟。左图按低、中、高碎片分线，相对THP速度由低碎片4核约1.08×至高碎片16核约1.50×。右图只在低碎片：左轴为Revelator推测准确率（约87–88%），右轴为THP L2 TLB MPKI（相对4核规范化，16核增幅>20%）。两条线的单位、基线、技术对象不同，高碎片准确率没有在此面板展示；左图是各核数对应THP基准而非固定问题规模的核数加速。"
+    },
+    {
+      "id": "isca-2026-revelator-f18",
+      "source_id": "isca-2026-revelator",
+      "figure": "F18",
+      "physical_page": 13,
+      "asset": "assets/isca-2026-revelator-F18.png",
+      "sha256": "7ec77292563f7406e82a48c52cd02ccb11ac5ffd5c84bd0af9876c705660958d",
+      "width": 1506,
+      "height": 588,
+      "crop_box_pdf_points": [
+        48,
+        226,
+        299,
+        324
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§7.1：8 NUMA节点64核模拟，30个Google server trace mixes，spillover为应用分配在其dominant node之外的页面比例，非链路利用率。左图是Revelator Hints ON相对SpOT应用速度，0%约1.20×、50%约1.08×；右图是各方法隐藏PTW延迟份额（不是归一化应用速度），Hints在20%附近激活，开启时可在高溢出下保留约85–95%的隐藏份额。左图没有单独的Hints OFF应用速度线，不能从右图百分比推断开关的应用加速差。20%虚线联系F9节点概率阈值，不能解释为物理互连负载。"
     }
   ],
   "sources": {
@@ -10211,8 +10306,8 @@
       "url": "https://arxiv.org/pdf/2508.02007v2",
       "bytes": 1283536,
       "sha256": "ee7cd925ff1a319679126ee4e09559b2b887d2050f26e0030090f0b110b1aa27",
-      "license_evidence": "Exact version listing https://arxiv.org/abs/2508.02007v2 discloses CC0 1.0; PDF F2/F3/F7, captions and §§2.3/4.4/6 inspected. References to SpOT and CityHash concern compared methods and simulation, no separate third-party figure credit. F10–F13 p9–11, captions and §§5–7.1 inspected; exact arXiv listing CC0 1.0. No separate third-party figure credit for these panels.",
-      "modifications": "Whole F2/F3/F7 cropped at 432 dpi; preserve even caption/legend inconsistencies in source, numbered caption excluded, no redraw. Whole F10–F13 cropped at 432 dpi, preserve printed axes and text despite source inconsistencies, numbered caption excluded.",
+      "license_evidence": "Exact version listing https://arxiv.org/abs/2508.02007v2 discloses CC0 1.0; PDF F2/F3/F7, captions and §§2.3/4.4/6 inspected. References to SpOT and CityHash concern compared methods and simulation, no separate third-party figure credit. F10–F13 p9–11, captions and §§5–7.1 inspected; exact arXiv listing CC0 1.0. No separate third-party figure credit for these panels. F14–F18 p12–13, captions and §7.1 inspected; exact arXiv listing CC0 1.0. No separate third-party figure credit.",
+      "modifications": "Whole F2/F3/F7 cropped at 432 dpi; preserve even caption/legend inconsistencies in source, numbered caption excluded, no redraw. Whole F10–F13 cropped at 432 dpi, preserve printed axes and text despite source inconsistencies, numbered caption excluded. Whole F14–F18 cropped at 432 dpi; all numbered figures F1–F18 now accounted for in two tracks.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }

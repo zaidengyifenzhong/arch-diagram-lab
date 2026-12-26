@@ -1162,3 +1162,22 @@ F20 横轴为 restrictive segment 覆盖主存比例（50%–100%），纵轴为
 **数据 → 画法：** 两个离散参数用一维折线加小多图；保持同一纵轴，图例与实验条件的定义有疑点时标注而非改绘。 同版机制图：[F1传统／推测转换时序及F4/F5/F6机制](../gallery/papers/isca-2026-revelator.md)。
 
 </details>
+
+<a id="revelator-f15"></a>
+## 原图卡：Revelator F15 · 哈希层数与内存利用率：固定分配策略的敏感性
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![中度碎片下0–80%利用率与1–5个分配层的成组柱](../experimental/assets/isca-2026-revelator-F15.png)](../experimental/assets/isca-2026-revelator-F15.png)
+
+**F15，物理 p12，arXiv:2508.02007v2（2026-06-25，同非实验图），固定样本，实验轨。** [署名与 CC0 1.0](../experimental/credits-isca-2026-revelator.md#revelator-f15) · [原文](https://arxiv.org/pdf/2508.02007v2#page=12)。
+
+**先看图：** 最优层数是否随内存占用变化？为什么多哈希层可能反而慢？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1：11负载模拟，medium fragmentation，改变内存利用率0–80%，分组1至5个tier（候选hash尝试）；以对应THP为基准。空闲充足时一级候选就可能成功，额外候选引入无效推测请求；40%时两级更优，80%时四级可能低于1×，作者报告约4%减速。正文提80%时仍可取得8%平均收益，但图中80%固定档几乎均在1×附近或以下，不能把8%指定给图中的某个固定档。原图0.9起轴会放大差异；与F6动态过滤策略对读，但此图本身不是过滤器消融。
+
+**数据 → 画法：** 离散负载压力×资源级别用分组柱保留峰值与负收益点；画出1×参考线并避免掩盖低于基线的档位。 同版机制图：[F4总体、F6度数过滤、F8虚拟化与F9 NUMA](../gallery/papers/isca-2026-revelator.md)。
+
+</details>
