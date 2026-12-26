@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **132 个案例、349 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **133 个案例、352 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -12,10 +12,10 @@
 |---|---|
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2025-chipsim-F1-fdda80a12f17c4aa.png" alt="非mesh芯粒系统抽象：芯粒、NoI、interposer、ReRAM、SRAM" width="240">](design-browse.md#browse-hardware-tool) |
 | [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/hpca-2025-vrpipe-F12-7cfbf719eaea44d5.png" alt="SIMT cluster 中 VPO Rasterizer PROP ROP SM L2 及蓝色新增扩展" width="240">](design-browse.md#browse-structure) |
-| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/hpca-2025-vrpipe-F2-b08ee575a50c81ef.png" alt="OpenGL 渲染流水线、可编程核与固定功能单元以及中间数据" width="240">](design-browse.md#browse-flow) |
+| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2025-mass-ladder-F4-e26b1080ac2adfcf.png" alt="十个Tile与三条分段总线的Topographically crossed / non crossed paths示例" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/iiswc-2026-memory-integration-F14-55da1d970b6bc142.png" alt="论文工件 Git 仓库树，按原始DAMOV、基线、时钟、模型、地址/NoC/预取和可移植后端设置对应论文图号" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-tokensim-v3-F4-5d99699d6bdf5935.png" alt="rank设备容量扣除资源预算后统一物理槽位，配合暂停、恢复、亲和路由和L2/L3存储移动" width="240">](design-browse-runtime.md#browse-state-cards) |
-| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-tokensim-v3-F1-d4246fdd31d22dd7.png" alt="多轮Agent依赖图、异构注意力缓存组和L1 GPU HBM、L2 host DRAM、L3共享存储层次" width="240">](design-browse-runtime.md#browse-simulation-cards) |
+| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2025-mass-ladder-F3-19bfaa7f681f736a.png" alt="MASS设计流程，Cluster Mapping、Scheduler、Path Routing连接仿真器内三个配置模块与Performance Metrics" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
@@ -24,7 +24,7 @@
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
 - [数据表示、存储层次与处理路径](design-data-paths.md)：67 张完整原图卡。
-- [仿真框架、目标模型与执行平台](design-simulators.md)：20 张完整原图卡。
+- [仿真框架、目标模型与执行平台](design-simulators.md)：23 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [读图练习](exercises.md)
 
@@ -1083,3 +1083,6 @@
 
 <a id="tokensim-v3-design"></a>
 [tokensim-v3-design](design-simulators.md#tokensim-v3-design)
+
+<a id="mass-ladder-mapping"></a>
+[mass-ladder-mapping](design-simulators.md#mass-ladder-mapping)

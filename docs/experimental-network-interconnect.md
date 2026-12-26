@@ -1,0 +1,157 @@
+# 互连、通信与能耗取舍
+
+[实验图鉴入口](experimental-figures.md) · [选图矩阵](experimental-selection.md#choose-by-data) · [按问题浏览](experimental-browse.md#browse-experiments)
+
+比较互连不能只看能耗与延迟；首先确认传输了多少有效工作、统计分母以及调度和路由条件，再判断代价和收益。
+
+<a id="mass-f6"></a>
+## 原图卡：MASS · 随机映射与丢包优化的分组柱
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六种SNN应用，50至250次Monte Carlo映射与MASS-SL的spike loss ratio对比](../experimental/assets/arxiv-2025-mass-ladder-F6.png)](../experimental/assets/arxiv-2025-mass-ladder-F6.png)
+
+**F6，物理 p7，arXiv:2506.11286v1，样本外神经形态互连映射、调度与路由研究。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-mass-ladder.md#mass-f6) · [原文](https://arxiv.org/pdf/2506.11286v1#page=7)。
+
+**先看图：** 降低10%丢包，是否说明采用新映射后各应用的丢包率均少10个百分点？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1/§5.1：六应用有不同cluster数（12–96）、网络度和bus lanes（4–10）。F6按随机映射Monte Carlo 50/100/150/200/250次与以减小丢包为目标的MASS-SL（无调度、简单最短路）比较；正文称相对随机映射平均值平均降低10%，并低于Monte Carlo找到的最低丢包百分比。不是每应用同一绝对百分点，也不是随机重复的误差棒类型已确定（精确v1未明确区间统计定义）。纵轴称Spike Loss Ratio，不是精度；这是周期级网络模拟结果。
+
+**数据 → 画法：** 随机方法与启发式比较时，报告样本数、相对或绝对差值并定义误差棒；横轴保留相同工作负载及配置。 对读同源 [F3 软件流程](../gallery/papers/arxiv-2025-mass-ladder.md#f3)、[F4 路径交叉](../gallery/papers/arxiv-2025-mass-ladder.md#f4)、[F5 时间组](../gallery/papers/arxiv-2025-mass-ladder.md#f5)。
+
+</details>
+
+<a id="mass-f7"></a>
+## 原图卡：MASS · 以能耗为目标的映射与随机搜索基线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![MC 50至250与MASS-DE六应用归一化互连能耗比较](../experimental/assets/arxiv-2025-mass-ladder-F7.png)](../experimental/assets/arxiv-2025-mass-ladder-F7.png)
+
+**F7，物理 p7，arXiv:2506.11286v1，样本外神经形态互连映射、调度与路由研究。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-mass-ladder.md#mass-f7) · [原文](https://arxiv.org/pdf/2506.11286v1#page=7)。
+
+**先看图：** 为什么随机搜索在mnist找到的最低能耗仍可能比MASS-DE低？是否能据低能耗直接认定映射更好？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1：MASS-DE以动态能耗为目标且未加入调度；正文报告较Monte Carlo平均能耗降低13.5%，但mnist最低随机能耗仍更低。原因之一是其目标函数不含丢包，丢掉的脉冲不再消耗后续传输能量；少做有效工作可能让能耗表面下降。F7轴标Norm. Energy，但正文/图注未唯一写明归一化参照；不推断具体分母或误差棒统计量，也不直接与F6不同目标的最优结果拼接。
+
+**数据 → 画法：** 低能耗需要与成功送达工作量对读；归一化柱应明确分母，随机搜索误差棒和最值应注明。 对读同源 [F3 软件流程](../gallery/papers/arxiv-2025-mass-ladder.md#f3)、[F4 路径交叉](../gallery/papers/arxiv-2025-mass-ladder.md#f4)、[F5 时间组](../gallery/papers/arxiv-2025-mass-ladder.md#f5)。
+
+</details>
+
+<a id="mass-f8"></a>
+## 原图卡：MASS · 调度和路由对脉冲接收比例的影响
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![MASS-SL/TXS/SPXS/SR四种配置的六应用Spike Received Ratio](../experimental/assets/arxiv-2025-mass-ladder-F8.png)](../experimental/assets/arxiv-2025-mass-ladder-F8.png)
+
+**F8，物理 p7，arXiv:2506.11286v1，样本外神经形态互连映射、调度与路由研究。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-mass-ladder.md#mass-f8) · [原文](https://arxiv.org/pdf/2506.11286v1#page=7)。
+
+**先看图：** MASS-SL与MASS-SR的柱高差异代表只改路由吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2/§5.2：MASS-SL无调度+普通最短路径；TXS加入拓扑交叉检查调度；SPXS用最短路径交叉检查调度；SR基于TXS并使用自定义排序路由。F8为Spike Received Ratio，与丢失比互补（正文），不能把接收比例误作丢包或神经网络识别精度；文中报告SPXS/SR在这六种模拟应用条件下实现零丢包。SL→SR同时改变调度和路由，若要分隔路由贡献应看TXS→SR；不能推出任意输入都零丢包。
+
+**数据 → 画法：** 比较连续机制时保持版本与基线标识，成功送达率与丢失率明确互补方向，并说明是否一次改变多个因素。 对读同源 [F3 软件流程](../gallery/papers/arxiv-2025-mass-ladder.md#f3)、[F4 路径交叉](../gallery/papers/arxiv-2025-mass-ladder.md#f4)、[F5 时间组](../gallery/papers/arxiv-2025-mass-ladder.md#f5)。
+
+</details>
+
+<a id="mass-f9"></a>
+## 原图卡：MASS · 调度延迟代价与接收率对读
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四种调度路由配置在六应用归一化延迟的分组柱](../experimental/assets/arxiv-2025-mass-ladder-F9.png)](../experimental/assets/arxiv-2025-mass-ladder-F9.png)
+
+**F9，物理 p7，arXiv:2506.11286v1，样本外神经形态互连映射、调度与路由研究。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-mass-ladder.md#mass-f9) · [原文](https://arxiv.org/pdf/2506.11286v1#page=7)。
+
+**先看图：** 无调度MASS-SL的延迟柱往往最低，为什么不能据F9单独选择它？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2：F8表明无调度时大量脉冲丢失，F9表明其延迟较低。通过调度把冲突通信分开可增加时延以换取较多有效送达；SR相对SPXS保持零丢包并降低延迟（作者报告）。F9纵轴Norm. Latency，图注和相应正文未明确归一化基线或丢弃脉冲是否进入延迟统计，故不将柱值解释成绝对时延或所有发送脉冲的完成时间；结合F8再判断。
+
+**数据 → 画法：** 将有效送达率和时延并列，说明丢失样本的处理方式及归一化参照；单独平均延迟不足以比较服务质量。 对读同源 [F3 软件流程](../gallery/papers/arxiv-2025-mass-ladder.md#f3)、[F4 路径交叉](../gallery/papers/arxiv-2025-mass-ladder.md#f4)、[F5 时间组](../gallery/papers/arxiv-2025-mass-ladder.md#f5)。
+
+</details>
+
+<a id="mass-f10"></a>
+## 原图卡：MASS · 单脉冲归一化能耗与有效传输
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![无调度与三种调度/路由策略的Norm. Energy per Spike](../experimental/assets/arxiv-2025-mass-ladder-F10.png)](../experimental/assets/arxiv-2025-mass-ladder-F10.png)
+
+**F10，物理 p8，arXiv:2506.11286v1，样本外神经形态互连映射、调度与路由研究。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-mass-ladder.md#mass-f10) · [原文](https://arxiv.org/pdf/2506.11286v1#page=8)。
+
+**先看图：** 为什么总互连能耗较低并不必然意味着每个脉冲的能耗低？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1–5.2：丢包会少消耗后续传输能量，却可能造成已消耗能量浪费。F10报告归一化energy per spike；调度策略总体更低，作者将其联系到F8更少丢包。F7是不同映射目标与随机方法下互连总能耗，F10是调度配置及单位脉冲能耗，不能据两图差值推断每次丢包的能耗。精确v1未在此段明确per spike按发送还是成功接收计数，也未唯一指明归一化基线；按原轴使用，不引入假定。
+
+**数据 → 画法：** 效率图应注明有效工作分母（发送、送达或完成），与丢包率配对；不要将总量能耗和单位能耗视作同一个指标。 对读同源 [F3 软件流程](../gallery/papers/arxiv-2025-mass-ladder.md#f3)、[F4 路径交叉](../gallery/papers/arxiv-2025-mass-ladder.md#f4)、[F5 时间组](../gallery/papers/arxiv-2025-mass-ladder.md#f5)。
+
+</details>
+
+<a id="mass-f11"></a>
+## 原图卡：MASS · 四类互连的归一化能耗比较
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![MeshNoC、ButterflyNoC、NeuSB与MASS-SR六应用归一化总能耗](../experimental/assets/arxiv-2025-mass-ladder-F11.png)](../experimental/assets/arxiv-2025-mass-ladder-F11.png)
+
+**F11，物理 p8，arXiv:2506.11286v1，样本外神经形态互连映射、调度与路由研究。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-mass-ladder.md#mass-f11) · [原文](https://arxiv.org/pdf/2506.11286v1#page=8)。
+
+**先看图：** MASS-SR每组柱都较低，能否说其物理芯片能耗和面积均实测更低？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3：四类架构在同一SNN任务集合的周期级网络模拟，(F11)原图MeshNoC每组约1，符合以Mesh为比较基础（F13正文明确Mesh归一化，F11图注未单独明写其分母）。作者报告MASS-SR平均能耗相对于MeshNoC约低至1/3.48，相对于ButterflyNoC约1/5.47，能耗下降与路由开关数、无缓冲结构相关。F11不是芯片实际能耗或面积测量，且正文的面积讨论不能仅凭图中能耗推出；延迟应另看F12。
+
+**数据 → 画法：** 多架构对比建议相同工作负载下并列归一化量，再明确每组基线；面积和能耗必须分别给出证据。 对读同源 [F3 软件流程](../gallery/papers/arxiv-2025-mass-ladder.md#f3)、[F4 路径交叉](../gallery/papers/arxiv-2025-mass-ladder.md#f4)、[F5 时间组](../gallery/papers/arxiv-2025-mass-ladder.md#f5)。
+
+</details>
+
+<a id="mass-f12"></a>
+## 原图卡：MASS · 四类互连的对数延迟比较
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![MeshNoC、ButterflyNoC、NeuSB与MASS-SR在对数轴的归一化延迟](../experimental/assets/arxiv-2025-mass-ladder-F12.png)](../experimental/assets/arxiv-2025-mass-ladder-F12.png)
+
+**F12，物理 p8，arXiv:2506.11286v1，样本外神经形态互连映射、调度与路由研究。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-mass-ladder.md#mass-f12) · [原文](https://arxiv.org/pdf/2506.11286v1#page=8)。
+
+**先看图：** 柱高相差一截能否视为线性增加？MASS-SR能耗优势是否也意味着时延优势？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3：F12纵轴Normalized Latency (log scale)，MeshNoC各应用约为1，不能用柱高差当线性差值。作者报告MASS-SR平均较MeshNoC延迟为1.24倍、最大约1.7倍，归因于脉冲流量调度；NeuSB延迟最低但需要更多专用线与面积（正文，非F12量化结果）。这些是目标互连模拟延迟，并非运行仿真器花费的时间，也不证明所有采样周期下均可接受。F11与F12优势方向不同。
+
+**数据 → 画法：** 当量级差异大时标清对数轴、归一化参考和实际数值；若能耗和延迟取舍，分开报告，不由其中一个推断另一个。 对读同源 [F3 软件流程](../gallery/papers/arxiv-2025-mass-ladder.md#f3)、[F4 路径交叉](../gallery/papers/arxiv-2025-mass-ladder.md#f4)、[F5 时间组](../gallery/papers/arxiv-2025-mass-ladder.md#f5)。
+
+</details>
+
+<a id="mass-f13"></a>
+## 原图卡：MASS · 能量延迟乘积与两单项指标
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四类互连在六应用归一化EDP对比](../experimental/assets/arxiv-2025-mass-ladder-F13.png)](../experimental/assets/arxiv-2025-mass-ladder-F13.png)
+
+**F13，物理 p8，arXiv:2506.11286v1，样本外神经形态互连映射、调度与路由研究。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-mass-ladder.md#mass-f13) · [原文](https://arxiv.org/pdf/2506.11286v1#page=8)。
+
+**先看图：** EDP较低是否说明能耗和延迟一定都更低？如何与F11/F12对读？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3明确F13以Mesh NoC归一化EDP（energy-delay product）。EDP综合能量和延迟的乘积；较低的EDP可以由能量明显下降而延迟小幅增加得到，F11/F12正展示这种取舍。NeuSB多数应用EDP低于MASS-SR，但正文指出需要较大面积，非本图面积实测；不能以EDP一个数直接宣称MASS-SR每项都最优。也不能将跨应用的平均归一化能耗与平均归一化延迟相乘当作原图每应用的EDP，须匹配同一观测与分母。
+
+**数据 → 画法：** 综合指标说明定义、基线和聚合顺序，并保留两项原始指标；面积等不进入乘积的约束另列。 对读同源 [F3 软件流程](../gallery/papers/arxiv-2025-mass-ladder.md#f3)、[F4 路径交叉](../gallery/papers/arxiv-2025-mass-ladder.md#f4)、[F5 时间组](../gallery/papers/arxiv-2025-mass-ladder.md#f5)。
+
+</details>

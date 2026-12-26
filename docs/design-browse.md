@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 132 个案例、349 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 133 个案例、352 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -128,6 +128,8 @@
 
 | 原图 | 原图 |
 |---|---|
+| **颜色变化是改换了不同硬件，还是同一网络上不同源目的通信配置？**<br>[<img src="../gallery/assets/arxiv-2025-mass-ladder-F4-e26b1080ac2adfcf.png" alt="十个Tile与三条分段总线的Topographically crossed / non crossed paths示例" width="240">](../gallery/papers/arxiv-2025-mass-ladder.md#f4)<br>[F4 · p4 · 完整图与署名](../gallery/papers/arxiv-2025-mass-ladder.md#f4) · [读法](design-simulators.md#mass-ladder-mapping) | 前后对照保持tiles编号、结构与方向一致，只改候选路径；标清图中交叉是算法约束还是实测阻塞。 |
+| **(b)左右两图是两个物理互连实例，还是同一互连执行两个调度组？**<br>[<img src="../gallery/assets/arxiv-2025-mass-ladder-F5-17b385976ae351a2.png" alt="三条同时路径示例及两个先后调度的路径组，保留(a)(b)说明" width="240">](../gallery/papers/arxiv-2025-mass-ladder.md#f5)<br>[F5 · p5 · 完整图与署名](../gallery/papers/arxiv-2025-mass-ladder.md#f5) · [读法](design-simulators.md#mass-ladder-mapping) | 可视化资源冲突重排时，重复同一拓扑并以步骤箭头或时间组标签连接；若要定量延迟，另加有刻度的时间图。 |
 | **蓝、黄两种颜色在 API 流程图里分别代表什么？这就是 VR-Pipe 新硬件吗？**<br>[<img src="../gallery/assets/hpca-2025-vrpipe-F2-b08ee575a50c81ef.png" alt="OpenGL 渲染流水线、可编程核与固定功能单元以及中间数据" width="240">](../gallery/papers/hpca-2025-vrpipe.md#f2)<br>[F2 · p2 · 完整图与署名](../gallery/papers/hpca-2025-vrpipe.md#f2) · [读法](design-data-paths.md#vr-pipe) | 背景流水线可用同一条主路径与少量分支图，颜色承担实现类型，实例框承担输入输出语义。 |
 | **为什么不能把六个图形小框直接画成六个 GPU 硬件模块？**<br>[<img src="../gallery/assets/hpca-2025-vrpipe-F4-e49d669d2841a54f.png" alt="Gaussian splatting 经预处理排序、顶点指定、着色、栅格化和混合的中间表示" width="240">](../gallery/papers/hpca-2025-vrpipe.md#f4)<br>[F4 · p4 · 完整图与署名](../gallery/papers/hpca-2025-vrpipe.md#f4) · [读法](design-data-paths.md#vr-pipe) | 数据表示变化主导的流程图，把同一对象在相邻阶段的可辨识实例画出来，不用仅列动作的空方框。 |
 | **右侧 128-bit merge bitmap 是整个 GPU 的容量，还是图中局部逻辑？**<br>[<img src="../gallery/assets/hpca-2025-vrpipe-F14-9a40d8a35f6eb5dd.png" alt="Tile Grid Coalescing、Quad Reorder 与 Shader Core 的硬件位置和 bins、quad registers、merge bitmap" width="240">](../gallery/papers/hpca-2025-vrpipe.md#f14)<br>[F14 · p8 · 完整图与署名](../gallery/papers/hpca-2025-vrpipe.md#f14) · [读法](design-data-paths.md#vr-pipe) | 把数据结构展开图与所在流水线框用编号对应；区分物理缓冲容量和局部标记字段。 |

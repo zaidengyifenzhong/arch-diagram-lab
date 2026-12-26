@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **619 张实验原图（96 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **627 张实验原图（97 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -81,6 +81,9 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **MASS · 调度和路由对脉冲接收比例的影响**<br>[<img src="../experimental/assets/arxiv-2025-mass-ladder-F8.png" alt="MASS-SL/TXS/SPXS/SR四种配置的六应用Spike Received Ratio" width="260">](../experimental/assets/arxiv-2025-mass-ladder-F8.png)<br>[读法](experimental-network-interconnect.md#mass-f8) · [署名](../experimental/credits-arxiv-2025-mass-ladder.md#mass-f8) | 比较连续机制时保持版本与基线标识，成功送达率与丢失率明确互补方向，并说明是否一次改变多个因素。 |
+| **MASS · 以能耗为目标的映射与随机搜索基线**<br>[<img src="../experimental/assets/arxiv-2025-mass-ladder-F7.png" alt="MC 50至250与MASS-DE六应用归一化互连能耗比较" width="260">](../experimental/assets/arxiv-2025-mass-ladder-F7.png)<br>[读法](experimental-network-interconnect.md#mass-f7) · [署名](../experimental/credits-arxiv-2025-mass-ladder.md#mass-f7) | 低能耗需要与成功送达工作量对读；归一化柱应明确分母，随机搜索误差棒和最值应注明。 |
+| **MASS · 随机映射与丢包优化的分组柱**<br>[<img src="../experimental/assets/arxiv-2025-mass-ladder-F6.png" alt="六种SNN应用，50至250次Monte Carlo映射与MASS-SL的spike loss ratio对比" width="260">](../experimental/assets/arxiv-2025-mass-ladder-F6.png)<br>[读法](experimental-network-interconnect.md#mass-f6) · [署名](../experimental/credits-arxiv-2025-mass-ladder.md#mass-f6) | 随机方法与启发式比较时，报告样本数、相对或绝对差值并定义误差棒；横轴保留相同工作负载及配置。 |
 | **TokenSimV3 · 集合通信拓扑拐点与模拟器扩展成本**<br>[<img src="../experimental/assets/arxiv-2026-tokensim-v3-F10.png" alt="左侧rank扩展和每节点NIC注入带宽敏感性，右侧64次AllReduce的宿主耗时及峰值RSS" width="260">](../experimental/assets/arxiv-2026-tokensim-v3-F10.png)<br>[读法](experimental-simulator-validation.md#tokensimv3-f10) · [署名](../experimental/credits-arxiv-2026-tokensim-v3.md#tokensimv3-f10) | 配图并列目标时延与宿主成本并标不同分量；图注明确基线拓扑，真实测量验证与模型之间对照分别标识。 |
 | **TokenSimV3 · 稀疏算子采样下的预测误差与查询成本**<br>[<img src="../experimental/assets/arxiv-2026-tokensim-v3-F9.png" alt="六类算子中位绝对百分误差、采样比例曲线与长上下文外推" width="260">](../experimental/assets/arxiv-2026-tokensim-v3-F9.png)<br>[读法](experimental-simulator-validation.md#tokensimv3-f9) · [署名](../experimental/credits-arxiv-2026-tokensim-v3.md#tokensimv3-f9) | 预算扫描要说清被采样的对象、训练/留出边界、统计聚合和查询单位；外推图明确训练长度上界与未见形状范围。 |
 | **TokenSimV3 · 单节点、多节点和条件分层验证**<br>[<img src="../experimental/assets/arxiv-2026-tokensim-v3-F7.png" alt="单节点B200/B300吞吐和尾延迟、多节点吞吐与TTFT/E2E延迟、分层条件TTFT p50四组子图" width="260">](../experimental/assets/arxiv-2026-tokensim-v3-F7.png)<br>[读法](experimental-simulator-validation.md#tokensimv3-f7) · [署名](../experimental/credits-arxiv-2026-tokensim-v3.md#tokensimv3-f7) | 把总体吞吐、尾延迟与条件分层验证分成子图，实际值和预测值并列而不混合量纲；跨平台同时标配置和分位数。 |

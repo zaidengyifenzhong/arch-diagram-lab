@@ -332,3 +332,11 @@
 | TokenSimV3 · AF阶段分解、尾延迟、合格吞吐与重叠占比 | 用堆叠绝对时长解释瓶颈，用尾延迟和门限合格吞吐验证服务目标；零基线显示绝对值，不宣称无穷倍，区分耗时减幅与加速比。 | [TokenSimV3 F14](experimental-simulator-validation.md#tokensimv3-f14) |
 | TokenSimV3 · SRAM加速器验证、时延分解及布局可行性 | 将外部测量/拟合点/留出点与纯仿真搜索分面板；可行性过滤明确数量和容量约束，缺点不要填0，阶段分解注明模型来源。 | [TokenSimV3 F15](experimental-simulator-validation.md#tokensimv3-f15) |
 | TokenSimV3 · HBF存储组织与预取预算的多指标取舍 | 资源取舍多图分别标单位及调度基线，区分读等待、命中率、预取效用与写流量；对数量级差异使用对数轴，容量扫描展示收益回落。 | [TokenSimV3 F16](experimental-simulator-validation.md#tokensimv3-f16) |
+| MASS · 随机映射与丢包优化的分组柱 | 随机方法与启发式比较时，报告样本数、相对或绝对差值并定义误差棒；横轴保留相同工作负载及配置。 | [MASS F6](experimental-network-interconnect.md#mass-f6) |
+| MASS · 以能耗为目标的映射与随机搜索基线 | 低能耗需要与成功送达工作量对读；归一化柱应明确分母，随机搜索误差棒和最值应注明。 | [MASS F7](experimental-network-interconnect.md#mass-f7) |
+| MASS · 调度和路由对脉冲接收比例的影响 | 比较连续机制时保持版本与基线标识，成功送达率与丢失率明确互补方向，并说明是否一次改变多个因素。 | [MASS F8](experimental-network-interconnect.md#mass-f8) |
+| MASS · 调度延迟代价与接收率对读 | 将有效送达率和时延并列，说明丢失样本的处理方式及归一化参照；单独平均延迟不足以比较服务质量。 | [MASS F9](experimental-network-interconnect.md#mass-f9) |
+| MASS · 单脉冲归一化能耗与有效传输 | 效率图应注明有效工作分母（发送、送达或完成），与丢包率配对；不要将总量能耗和单位能耗视作同一个指标。 | [MASS F10](experimental-network-interconnect.md#mass-f10) |
+| MASS · 四类互连的归一化能耗比较 | 多架构对比建议相同工作负载下并列归一化量，再明确每组基线；面积和能耗必须分别给出证据。 | [MASS F11](experimental-network-interconnect.md#mass-f11) |
+| MASS · 四类互连的对数延迟比较 | 当量级差异大时标清对数轴、归一化参考和实际数值；若能耗和延迟取舍，分开报告，不由其中一个推断另一个。 | [MASS F12](experimental-network-interconnect.md#mass-f12) |
+| MASS · 能量延迟乘积与两单项指标 | 综合指标说明定义、基线和聚合顺序，并保留两项原始指标；面积等不进入乘积的约束另列。 | [MASS F13](experimental-network-interconnect.md#mass-f13) |

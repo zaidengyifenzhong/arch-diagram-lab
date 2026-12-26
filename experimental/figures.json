@@ -11787,6 +11787,158 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.5：8×B200、128并发32轮Qwen3-30B-A3B、128K上下文的模拟探索；SSD-24为192GB近HBM，HBF-1/2为96GB近HBM且远端容量/带宽也变，不能把差异全部归因于介质。调度组合包括读优先、限写16GB/s、复用准入及工具暂停预取；HBF-1暴露读等待527→5.8s（约91倍），但(a)吞吐与JCT p50不同轴，(b)等待为对数秒、L1命中为百分比。(c)写流量图用TiB（14.5→1.7），正文用十进制TB（15.93→1.87），约相符，不宜混读；预取效用在0.25–1GiB约27%峰值、4–16GiB约16%，不是L1 hit；(d)不同预取/调度的吞吐和JCT曲线为预算扫描，不能直接与(a)单点绝对值混算（正文无相同配置的充分证明）。未报告真实HBF耐久性实测。"
+    },
+    {
+      "id": "arxiv-2025-mass-ladder-f6",
+      "source_id": "arxiv-2025-mass-ladder",
+      "figure": "F6",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2025-mass-ladder-F6.png",
+      "sha256": "d7b90fa8b3c7815f804e609fe9375e51594195a8add77a96bb5e268d7ab845f4",
+      "width": 1518,
+      "height": 618,
+      "crop_box_pdf_points": [
+        37,
+        200,
+        290,
+        303
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1/§5.1：六应用有不同cluster数（12–96）、网络度和bus lanes（4–10）。F6按随机映射Monte Carlo 50/100/150/200/250次与以减小丢包为目标的MASS-SL（无调度、简单最短路）比较；正文称相对随机映射平均值平均降低10%，并低于Monte Carlo找到的最低丢包百分比。不是每应用同一绝对百分点，也不是随机重复的误差棒类型已确定（精确v1未明确区间统计定义）。纵轴称Spike Loss Ratio，不是精度；这是周期级网络模拟结果。"
+    },
+    {
+      "id": "arxiv-2025-mass-ladder-f7",
+      "source_id": "arxiv-2025-mass-ladder",
+      "figure": "F7",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2025-mass-ladder-F7.png",
+      "sha256": "ab8d3643966201b1726ece84f9ee8b0408d96fd9166ec4622b1205f9ea109f88",
+      "width": 1518,
+      "height": 582,
+      "crop_box_pdf_points": [
+        37,
+        442,
+        290,
+        539
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1：MASS-DE以动态能耗为目标且未加入调度；正文报告较Monte Carlo平均能耗降低13.5%，但mnist最低随机能耗仍更低。原因之一是其目标函数不含丢包，丢掉的脉冲不再消耗后续传输能量；少做有效工作可能让能耗表面下降。F7轴标Norm. Energy，但正文/图注未唯一写明归一化参照；不推断具体分母或误差棒统计量，也不直接与F6不同目标的最优结果拼接。"
+    },
+    {
+      "id": "arxiv-2025-mass-ladder-f8",
+      "source_id": "arxiv-2025-mass-ladder",
+      "figure": "F8",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2025-mass-ladder-F8.png",
+      "sha256": "cd8c87552c63ed0d17d2423277fdad46a6ede402bd96f2f145c09f8261a5cbe1",
+      "width": 1524,
+      "height": 546,
+      "crop_box_pdf_points": [
+        305,
+        180,
+        559,
+        271
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2/§5.2：MASS-SL无调度+普通最短路径；TXS加入拓扑交叉检查调度；SPXS用最短路径交叉检查调度；SR基于TXS并使用自定义排序路由。F8为Spike Received Ratio，与丢失比互补（正文），不能把接收比例误作丢包或神经网络识别精度；文中报告SPXS/SR在这六种模拟应用条件下实现零丢包。SL→SR同时改变调度和路由，若要分隔路由贡献应看TXS→SR；不能推出任意输入都零丢包。"
+    },
+    {
+      "id": "arxiv-2025-mass-ladder-f9",
+      "source_id": "arxiv-2025-mass-ladder",
+      "figure": "F9",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2025-mass-ladder-F9.png",
+      "sha256": "597a8f085509162a27470194de2f881b13bd2bbac1edfe3b62c8f0efbdb40bcc",
+      "width": 1524,
+      "height": 582,
+      "crop_box_pdf_points": [
+        305,
+        438,
+        559,
+        535
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2：F8表明无调度时大量脉冲丢失，F9表明其延迟较低。通过调度把冲突通信分开可增加时延以换取较多有效送达；SR相对SPXS保持零丢包并降低延迟（作者报告）。F9纵轴Norm. Latency，图注和相应正文未明确归一化基线或丢弃脉冲是否进入延迟统计，故不将柱值解释成绝对时延或所有发送脉冲的完成时间；结合F8再判断。"
+    },
+    {
+      "id": "arxiv-2025-mass-ladder-f10",
+      "source_id": "arxiv-2025-mass-ladder",
+      "figure": "F10",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2025-mass-ladder-F10.png",
+      "sha256": "96b4134febcfff341eb36738d067356156d2b6e34bf2b92fdc0da51fbb7ece35",
+      "width": 1524,
+      "height": 630,
+      "crop_box_pdf_points": [
+        36,
+        78,
+        290,
+        183
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1–5.2：丢包会少消耗后续传输能量，却可能造成已消耗能量浪费。F10报告归一化energy per spike；调度策略总体更低，作者将其联系到F8更少丢包。F7是不同映射目标与随机方法下互连总能耗，F10是调度配置及单位脉冲能耗，不能据两图差值推断每次丢包的能耗。精确v1未在此段明确per spike按发送还是成功接收计数，也未唯一指明归一化基线；按原轴使用，不引入假定。"
+    },
+    {
+      "id": "arxiv-2025-mass-ladder-f11",
+      "source_id": "arxiv-2025-mass-ladder",
+      "figure": "F11",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2025-mass-ladder-F11.png",
+      "sha256": "990bb9797dad2f297943f5ad5fef49cb8a197ff3120c506a8904eb0b77c813fd",
+      "width": 1524,
+      "height": 660,
+      "crop_box_pdf_points": [
+        36,
+        267,
+        290,
+        377
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3：四类架构在同一SNN任务集合的周期级网络模拟，(F11)原图MeshNoC每组约1，符合以Mesh为比较基础（F13正文明确Mesh归一化，F11图注未单独明写其分母）。作者报告MASS-SR平均能耗相对于MeshNoC约低至1/3.48，相对于ButterflyNoC约1/5.47，能耗下降与路由开关数、无缓冲结构相关。F11不是芯片实际能耗或面积测量，且正文的面积讨论不能仅凭图中能耗推出；延迟应另看F12。"
+    },
+    {
+      "id": "arxiv-2025-mass-ladder-f12",
+      "source_id": "arxiv-2025-mass-ladder",
+      "figure": "F12",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2025-mass-ladder-F12.png",
+      "sha256": "62ffeb54e3cb425f10c4e504cc7020453cf9220deabb24016e448bac22ee5021",
+      "width": 1524,
+      "height": 642,
+      "crop_box_pdf_points": [
+        36,
+        495,
+        290,
+        602
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3：F12纵轴Normalized Latency (log scale)，MeshNoC各应用约为1，不能用柱高差当线性差值。作者报告MASS-SR平均较MeshNoC延迟为1.24倍、最大约1.7倍，归因于脉冲流量调度；NeuSB延迟最低但需要更多专用线与面积（正文，非F12量化结果）。这些是目标互连模拟延迟，并非运行仿真器花费的时间，也不证明所有采样周期下均可接受。F11与F12优势方向不同。"
+    },
+    {
+      "id": "arxiv-2025-mass-ladder-f13",
+      "source_id": "arxiv-2025-mass-ladder",
+      "figure": "F13",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2025-mass-ladder-F13.png",
+      "sha256": "b45b0e248e42dec3852a40db28f33d297c44793219240b739232f152a060c4ab",
+      "width": 1524,
+      "height": 582,
+      "crop_box_pdf_points": [
+        305,
+        78,
+        559,
+        175
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3明确F13以Mesh NoC归一化EDP（energy-delay product）。EDP综合能量和延迟的乘积；较低的EDP可以由能量明显下降而延迟小幅增加得到，F11/F12正展示这种取舍。NeuSB多数应用EDP低于MASS-SR，但正文指出需要较大面积，非本图面积实测；不能以EDP一个数直接宣称MASS-SR每项都最优。也不能将跨应用的平均归一化能耗与平均归一化延迟相乘当作原图每应用的EDP，须匹配同一观测与分母。"
     }
   ],
   "sources": {
@@ -13764,6 +13916,23 @@
       "sha256": "001f45a546b09bc3aa167118f37f633137fcf27e2ea1f3d63d93aca98df8621a",
       "license_evidence": "精确 https://arxiv.org/abs/2611.35704v1 版本明确 CC BY 4.0。F7–F10 为本文数据绘图，图面、图注及§4.1–4.2未见单独第三方图件署名；实验包含实机对照、其他模拟器/模型对照、宿主测量等，分项注明，不将对比对象等同图件作者。 F11–F16 是作者绘制的模拟策略对照、设计空间扫描及LP30外部测量对照；F15参考[30]的测量数据，不是其图件转载。图面、总图注与§4.3–4.5未见单独第三方图件署名。",
       "modifications": "完整 F7–F10 裁切432 dpi，包含所有子图、坐标、图例、标注、颜色、斜排标签，排除总体图注和正文，无重绘。 完整 F11–F16 裁切432 dpi，各组子图、坐标、图例、标注和图内说明保留，仅排除总图注与正文。",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2025-mass-ladder": {
+      "title": "Mapping and Scheduling Spiking Neural Networks On Segmented Ladder Bus Architectures",
+      "authors": [
+        "Phu Khanh Huynh",
+        "Francky Catthoor",
+        "Anup Das"
+      ],
+      "version": "arXiv:2506.11286v1 (2025-06-12), exact 10-page preprint",
+      "doi": "10.48550/arXiv.2506.11286",
+      "url": "https://arxiv.org/pdf/2506.11286v1",
+      "bytes": 1775419,
+      "sha256": "455e770eb71c396650b53394771562bff677662c7295c042e9b7349ff88e61e2",
+      "license_evidence": "精确 https://arxiv.org/abs/2506.11286v1 明确 CC BY 4.0。F6–F13 本文六种SNN工作负载模拟结果图，图面、总图注及对应正文未见单独第三方图件署名；不混用正式期刊版或旧ADIONA图件。",
+      "modifications": "完整 F6–F13 432 dpi 裁切栅格化，保留轴、网格、图例、误差棒及斜排类别标签；排除总图注和正文，不重绘、不改色。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

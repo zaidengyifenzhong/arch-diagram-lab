@@ -10145,6 +10145,78 @@
       "alt_text": "rank设备容量扣除资源预算后统一物理槽位，配合暂停、恢复、亲和路由和L2/L3存储移动",
       "source_note": "§3.2–3.3：预算扣除每rank角色相关的权重、通信、workspace、activation与CUDA graph等，若可用量不正则拒绝；异构KV组共享按最大组页确定的物理槽步长，而组页需求由各自保存窗口决定。(b)标暂停/迁移/恢复与亲和路由，传输过程中固定源并预留目标槽位，避免在传输完成前丢失所有权；正文五种所有权状态包括PINNED_IN_FLIGHT。前者回答能否容纳，后者回答何时在哪层以及谁可用，不是两个带宽数据集，也不是芯片物理版图。",
       "paper_notice": "样本外，精确 arXiv v1 预印本，CC BY 4.0。F1/F3/F4为完整非实验图；F2、F5同时含定量图与机制示意，F6时间线带有§4.4 后续报告的82.7% overlap（不是单纯无数据机制图），分别仅[原文 p2](https://arxiv.org/pdf/2611.35704v1#page=2)、[原文 p5](https://arxiv.org/pdf/2611.35704v1#page=5)；实验轨F7–F16共10张；F1/F3/F4机制原图与F2/F5/F6原文链接，精确v1的16个图号均已归类。"
+    },
+    {
+      "id": "arxiv-2025-mass-ladder-F3-19bfaa7f681f736a",
+      "asset": "assets/arxiv-2025-mass-ladder-F3-19bfaa7f681f736a.png",
+      "paper_id": "arxiv-2025-mass-ladder",
+      "paper_short": "MASS",
+      "paper_title": "Mapping and Scheduling Spiking Neural Networks On Segmented Ladder Bus Architectures",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "映射、调度、路由与仿真接口图",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1524,
+      "height": 456,
+      "source_url": "https://arxiv.org/pdf/2506.11286v1",
+      "source_page_url": "https://arxiv.org/pdf/2506.11286v1#page=3",
+      "source_version": "arXiv:2506.11286v1 (2025-06-12), exact 10-page preprint",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Phu Khanh Huynh、Francky Catthoor、Anup Das. Mapping and Scheduling Spiking Neural Networks On Segmented Ladder Bus Architectures. arXiv:2506.11286v1 (2025-06-12), exact 10-page preprint. DOI: https://doi.org/10.48550/arXiv.2506.11286. Source: https://arxiv.org/pdf/2506.11286v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2506.11286v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "MASS设计流程，Cluster Mapping、Scheduler、Path Routing连接仿真器内三个配置模块与Performance Metrics",
+      "source_note": "§3：应用先完成cluster划分，再映射到实体tiles，安排脉冲时间并选择通信路径。图中上方三个软件步骤依次产生仿真所需的约束/配置，灰底Interconnect Simulator内的架构生成、流量生成及开关配置分别接受对应输入，输出性能指标。Noxim为其SystemC周期级仿真基础。图中三方框不是三段硬件流水线；实际目标开关、总线和tiles应查看背景F1，宿主耗时也不是这些连线的长度。",
+      "paper_notice": "样本外，精确 arXiv v1 预印本，CC BY 4.0。正式刊物 Journal of Systems Architecture 的[DOI 10.1016/j.sysarc.2025.103590](https://doi.org/10.1016/j.sysarc.2025.103590) 与本PDF不是已证实相同版本。背景 F1/F2 关联旧 [ADIONA 论文](https://doi.org/10.1109/LES.2024.3452551)，图件是否同源未独立确认，分别仅链接[原文 p2](https://arxiv.org/pdf/2506.11286v1#page=2)、[原文 p3](https://arxiv.org/pdf/2506.11286v1#page=3)。F3–F5 为本文设计流程与算法示意；F6–F13均为模拟实验图。精确v1的13个图号均已归类。"
+    },
+    {
+      "id": "arxiv-2025-mass-ladder-F4-e26b1080ac2adfcf",
+      "asset": "assets/arxiv-2025-mass-ladder-F4-e26b1080ac2adfcf.png",
+      "paper_id": "arxiv-2025-mass-ladder",
+      "paper_short": "MASS",
+      "paper_title": "Mapping and Scheduling Spiking Neural Networks On Segmented Ladder Bus Architectures",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "同一拓扑的路径交叉与非交叉对照",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1524,
+      "height": 540,
+      "source_url": "https://arxiv.org/pdf/2506.11286v1",
+      "source_page_url": "https://arxiv.org/pdf/2506.11286v1#page=4",
+      "source_version": "arXiv:2506.11286v1 (2025-06-12), exact 10-page preprint",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Phu Khanh Huynh、Francky Catthoor、Anup Das. Mapping and Scheduling Spiking Neural Networks On Segmented Ladder Bus Architectures. arXiv:2506.11286v1 (2025-06-12), exact 10-page preprint. DOI: https://doi.org/10.48550/arXiv.2506.11286. Source: https://arxiv.org/pdf/2506.11286v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2506.11286v1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "十个Tile与三条分段总线的Topographically crossed / non crossed paths示例",
+      "source_note": "§3.1：目标仍为同一梯形总线结构，(a)用红蓝虚线路径示例说明存在拓扑交叉；(b)重排通信关系后示例路径互不交叉。成本函数将跨越条件与脉冲权重结合以减少资源竞争、丢包及开关变化。图中颜色只标示不同路径，不直接编码带宽、能耗或测得的冲突严重度；也不能由一个二维画面推断所有可能路由都冲突，须按正文拓扑规则。",
+      "paper_notice": "样本外，精确 arXiv v1 预印本，CC BY 4.0。正式刊物 Journal of Systems Architecture 的[DOI 10.1016/j.sysarc.2025.103590](https://doi.org/10.1016/j.sysarc.2025.103590) 与本PDF不是已证实相同版本。背景 F1/F2 关联旧 [ADIONA 论文](https://doi.org/10.1109/LES.2024.3452551)，图件是否同源未独立确认，分别仅链接[原文 p2](https://arxiv.org/pdf/2506.11286v1#page=2)、[原文 p3](https://arxiv.org/pdf/2506.11286v1#page=3)。F3–F5 为本文设计流程与算法示意；F6–F13均为模拟实验图。精确v1的13个图号均已归类。"
+    },
+    {
+      "id": "arxiv-2025-mass-ladder-F5-17b385976ae351a2",
+      "asset": "assets/arxiv-2025-mass-ladder-F5-17b385976ae351a2.png",
+      "paper_id": "arxiv-2025-mass-ladder",
+      "paper_short": "MASS",
+      "paper_title": "Mapping and Scheduling Spiking Neural Networks On Segmented Ladder Bus Architectures",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "同拓扑通信按可并行组重新调度图",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1524,
+      "height": 1056,
+      "source_url": "https://arxiv.org/pdf/2506.11286v1",
+      "source_page_url": "https://arxiv.org/pdf/2506.11286v1#page=5",
+      "source_version": "arXiv:2506.11286v1 (2025-06-12), exact 10-page preprint",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Phu Khanh Huynh、Francky Catthoor、Anup Das. Mapping and Scheduling Spiking Neural Networks On Segmented Ladder Bus Architectures. arXiv:2506.11286v1 (2025-06-12), exact 10-page preprint. DOI: https://doi.org/10.48550/arXiv.2506.11286. Source: https://arxiv.org/pdf/2506.11286v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2506.11286v1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "三条同时路径示例及两个先后调度的路径组，保留(a)(b)说明",
+      "source_note": "§3.2：根据原始脉冲时间步，将同时发生的通信链路按脉冲数排序，尝试把不相交且不超可用bus lanes的链路放入同组，并为有交叉的剩余链路建立延后组。(a)原始同时要求，(b)以两个同形拓扑快照表示组内并发、组间延迟；箭头不是跨设备的数据传输，图中横向距离不表示时间长度。调度是启发式，不保证最优或全局零丢包；效果在F8–F10中评估。",
+      "paper_notice": "样本外，精确 arXiv v1 预印本，CC BY 4.0。正式刊物 Journal of Systems Architecture 的[DOI 10.1016/j.sysarc.2025.103590](https://doi.org/10.1016/j.sysarc.2025.103590) 与本PDF不是已证实相同版本。背景 F1/F2 关联旧 [ADIONA 论文](https://doi.org/10.1109/LES.2024.3452551)，图件是否同源未独立确认，分别仅链接[原文 p2](https://arxiv.org/pdf/2506.11286v1#page=2)、[原文 p3](https://arxiv.org/pdf/2506.11286v1#page=3)。F3–F5 为本文设计流程与算法示意；F6–F13均为模拟实验图。精确v1的13个图号均已归类。"
     }
   ],
   "paper_objects": [
@@ -10677,6 +10749,11 @@
       "paper_id": "arxiv-2026-tokensim-v3",
       "object_group": "模拟器与仿真平台",
       "specific_object": "多节点Agentic LLM推理服务、分层KV Cache与硬件软件联合仿真"
+    },
+    {
+      "paper_id": "arxiv-2025-mass-ladder",
+      "object_group": "互连、网络接口与数据通路",
+      "specific_object": "神经形态加速器动态分段梯形总线、脉冲通信映射与调度"
     }
   ],
   "reading_guides": [
@@ -14889,7 +14966,38 @@
           "url": "https://arxiv.org/pdf/2611.35704v1#page=4"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2025-mass-ladder",
+      "primary_object": "互连、网络接口与数据通路",
+      "specific_object": "神经形态加速器动态分段梯形总线、脉冲通信映射与调度",
+      "conditional_design_advice": "如果算法对一类硬件做映射、调度、路由三种优化，先区分目标互连图和软件工具框，利用同一拓扑前后对照表达冲突，再用单独时序分组图说明延后条件，而不是画成三张不同硬件。",
+      "this_paper_figure_sequence": "F1目标拓扑、F2映射例（仅链接）→F3工具流程→F4冲突条件→F5调度重分组→F6–F13丢包、延迟、能耗、体系结构对照。",
+      "source_ambiguity_or_scope": "样本外，精确 arXiv v1 预印本，CC BY 4.0。正式刊物 Journal of Systems Architecture 的[DOI 10.1016/j.sysarc.2025.103590](https://doi.org/10.1016/j.sysarc.2025.103590) 与本PDF不是已证实相同版本。背景 F1/F2 关联旧 [ADIONA 论文](https://doi.org/10.1109/LES.2024.3452551)，图件是否同源未独立确认，分别仅链接[原文 p2](https://arxiv.org/pdf/2506.11286v1#page=2)、[原文 p3](https://arxiv.org/pdf/2506.11286v1#page=3)。F3–F5 为本文设计流程与算法示意；F6–F13均为模拟实验图。精确v1的13个图号均已归类。",
+      "source_examples": [
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2506.11286v1#page=3"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2506.11286v1#page=4"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2506.11286v1#page=5"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录106篇论文的450个非实验图示条目（447个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3 共60篇／218条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录107篇论文的453个非实验图示条目（450个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS 共61篇／221条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

@@ -348,3 +348,56 @@ F2 是引言对 cycle-accurate、disaggregated 和 co-simulation 的视觉定位
 **选图建议：** 容量图明确先扣哪些资源及拒绝条件；状态图在迁移箭头旁写所有权和预留约束，区分容量可行性与运行时延迟。
 
 </details>
+
+<a id="mass-ladder-mapping"></a>
+## 133. MASS：将脉冲通信映射、时序冲突和路径选择分别画清
+
+先看[原图F1 目标8 tiles、3 bus lanes与控制器局部结构](https://arxiv.org/pdf/2506.11286v1#page=2)、[F2 应用图到目标网络路径](https://arxiv.org/pdf/2506.11286v1#page=3)，然后读F3编译期工作流与仿真器接口、F4路径交叉比较和F5时间分组。F1/F2是此前ADIONA架构的背景示例，未确认与旧版图件的关系，故仅保留精确原文入口。
+
+### F3：映射、调度、路由与仿真接口图
+
+[![MASS设计流程，Cluster Mapping、Scheduler、Path Routing连接仿真器内三个配置模块与Performance Metrics](../gallery/assets/arxiv-2025-mass-ladder-F3-19bfaa7f681f736a.png)](../gallery/papers/arxiv-2025-mass-ladder.md#f3)
+
+*样本外原图 · MASS · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-mass-ladder.md#f3) · [原文](https://arxiv.org/pdf/2506.11286v1#page=3)*
+
+**先看图：** 上方三个方框是目标梯形总线上的三个硬件单元还是设计时的软件步骤？
+
+<details><summary>核对答案与画法</summary>
+
+§3：应用先完成cluster划分，再映射到实体tiles，安排脉冲时间并选择通信路径。图中上方三个软件步骤依次产生仿真所需的约束/配置，灰底Interconnect Simulator内的架构生成、流量生成及开关配置分别接受对应输入，输出性能指标。Noxim为其SystemC周期级仿真基础。图中三方框不是三段硬件流水线；实际目标开关、总线和tiles应查看背景F1，宿主耗时也不是这些连线的长度。
+
+**选图建议：** 先以独立拓扑图交代被模拟的硬件，再画方法与仿真模块输入/输出，并用背景色标出仿真器边界。
+
+</details>
+
+### F4：同一拓扑的路径交叉与非交叉对照
+
+[![十个Tile与三条分段总线的Topographically crossed / non crossed paths示例](../gallery/assets/arxiv-2025-mass-ladder-F4-e26b1080ac2adfcf.png)](../gallery/papers/arxiv-2025-mass-ladder.md#f4)
+
+*样本外原图 · MASS · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-mass-ladder.md#f4) · [原文](https://arxiv.org/pdf/2506.11286v1#page=4)*
+
+**先看图：** 颜色变化是改换了不同硬件，还是同一网络上不同源目的通信配置？
+
+<details><summary>核对答案与画法</summary>
+
+§3.1：目标仍为同一梯形总线结构，(a)用红蓝虚线路径示例说明存在拓扑交叉；(b)重排通信关系后示例路径互不交叉。成本函数将跨越条件与脉冲权重结合以减少资源竞争、丢包及开关变化。图中颜色只标示不同路径，不直接编码带宽、能耗或测得的冲突严重度；也不能由一个二维画面推断所有可能路由都冲突，须按正文拓扑规则。
+
+**选图建议：** 前后对照保持tiles编号、结构与方向一致，只改候选路径；标清图中交叉是算法约束还是实测阻塞。
+
+</details>
+
+### F5：同拓扑通信按可并行组重新调度图
+
+[![三条同时路径示例及两个先后调度的路径组，保留(a)(b)说明](../gallery/assets/arxiv-2025-mass-ladder-F5-17b385976ae351a2.png)](../gallery/papers/arxiv-2025-mass-ladder.md#f5)
+
+*样本外原图 · MASS · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-mass-ladder.md#f5) · [原文](https://arxiv.org/pdf/2506.11286v1#page=5)*
+
+**先看图：** (b)左右两图是两个物理互连实例，还是同一互连执行两个调度组？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2：根据原始脉冲时间步，将同时发生的通信链路按脉冲数排序，尝试把不相交且不超可用bus lanes的链路放入同组，并为有交叉的剩余链路建立延后组。(a)原始同时要求，(b)以两个同形拓扑快照表示组内并发、组间延迟；箭头不是跨设备的数据传输，图中横向距离不表示时间长度。调度是启发式，不保证最优或全局零丢包；效果在F8–F10中评估。
+
+**选图建议：** 可视化资源冲突重排时，重复同一拓扑并以步骤箭头或时间组标签连接；若要定量延迟，另加有刻度的时间图。
+
+</details>
