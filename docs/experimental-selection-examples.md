@@ -156,3 +156,7 @@
 | NetSparse F16 · RIG 单元数与收益饱和 | 硬件资源数量的离散档位用单一基准归一化，并显式包括超过默认资源数的饱和点；速度饱和不是完整的设计成本结论。 | [NetSparse F16](experimental-sensitivity-reliability.md#netsparse-f16) |
 | NetSparse F17 · 等待以换取包拼接，过长等待会回退 | 参数既改变合并机会又增加等待时，显示零基线、默认值与极端失效点，避免只报告峰值；同时改动的参数在图注写明。 | [NetSparse F17](experimental-sensitivity-reliability.md#netsparse-f17) |
 | NetSparse F18 · 缓存尺寸扫描：无缓存与无限容量边界 | 多输入共用离散容量轴可展示敏感性和收益上限；理想端点特别标记，避免把类别间斜率解释为每增加1MB的边际收益。 | [NetSparse F18](experimental-sensitivity-reliability.md#netsparse-f18) |
+| NetSparse F19 · 节点活跃数量随通信进度下降 | 随进度的活跃实体数可用相同纵轴小多图显示尾部；横轴若分别归一化到100%，不要用图宽比较绝对持续时间。 | [NetSparse F19](experimental-components-continued.md#netsparse-f19) |
+| NetSparse F20 · SNIC扩展的功耗与面积估算分解 | 静态/动态功耗分开成柱，面积单独以mm²画同颜色类别；标明综合/模型估算、工艺节点及最坏活动条件，勿混作实测能效。 | [NetSparse F20](experimental-components-continued.md#netsparse-f20) |
+| NetSparse F21 · 以CPU替代加速器：同类强扩展的条件变化 | 沿用同一编码对比替代硬件配置，同时声明基准随配置变化；联合不同K的统计不要伪装成图中单K结果。 | [NetSparse F21](experimental-cost-continued.md#netsparse-f21) |
+| NetSparse F22 · 拓扑鲁棒性：同一通信机制在三种网络中的加速 | 用同一工作负载分组的拓扑类别柱图表达鲁棒性，跨度大时对数轴加明确刻度和数值；反例与平均值一同保留。 | [NetSparse F22](experimental-sensitivity-reliability.md#netsparse-f22) |

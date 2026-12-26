@@ -1086,3 +1086,22 @@ F20 横轴为 restrictive segment 覆盖主存比例（50%–100%），纵轴为
 **数据 → 画法：** 多输入共用离散容量轴可展示敏感性和收益上限；理想端点特别标记，避免把类别间斜率解释为每增加1MB的边际收益。 同版机制图：[F4–F9 SNIC、交换机与缓存](../gallery/papers/micro-2025-netsparse.md#图号导航)。
 
 </details>
+
+<a id="netsparse-f22"></a>
+## 原图卡：NetSparse F22 · 拓扑鲁棒性：同一通信机制在三种网络中的加速
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![LeafSpine、HyperX、DragonFly 的对数分组柱图](../experimental/assets/micro-2025-netsparse-F22.png)](../experimental/assets/micro-2025-netsparse-F22.png)
+
+**F22，物理 p14，MICRO 2025 作者托管会议排版 PDF（同非实验图），固定样本，实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-netsparse.md#netsparse-f22) · [原文](https://gergerog.github.io/files/micro25-3.pdf#page=14)。
+
+**先看图：** 横轴的不同拓扑是否只改变了链路带宽？63×与45×能否解释为绝对网络速度之比？
+
+<details><summary>核对答案与选图建议</summary>
+
+§9.6：128节点、K=16，Leaf-Spine、HyperX、Dragonfly 的类似二分带宽、相同每链路延迟；后两者网络直径更大，拓扑与路由条件不同。纵轴是相对 SUOpt 的通信加速（对数轴），不是绝对通信时间；几何平均约63×、45×、57×，stokes 从LeafSpine 11×降到HyperX 4×，作者归因于更多跳数。比较的是机制在各网络的相对收益，不能直接从不同相对分母的柱推断两拓扑原始时间比。
+
+**数据 → 画法：** 用同一工作负载分组的拓扑类别柱图表达鲁棒性，跨度大时对数轴加明确刻度和数值；反例与平均值一同保留。 同版机制图：[F5 RIG 与 F11 系统拓扑](../gallery/papers/micro-2025-netsparse.md#图号导航)。
+
+</details>

@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 76 篇、443 张实验原图：其中固定样本论文 30 篇／204 张，样本外 46 篇／239 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的七十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 76 篇、447 张实验原图：其中固定样本论文 30 篇／208 张，样本外 46 篇／239 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的七十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -87,7 +87,7 @@
 | [A Programming Model for Disaggregated Memory over CXL](credits-asplos-2026-cxlmodel.md) | 1 |
 | [Cxlalloc: Safe and Efficient Memory Allocation for a CXL Pod](credits-asplos-2026-cxlalloc.md) | 6 |
 | [Composing Distributed Computations Through Task and Kernel Fusion](credits-asplos-2025-fusion.md) | 3 |
-| [NetSparse: In-Network Acceleration of Distributed Sparse Kernels](credits-micro-2025-netsparse.md) | 8 |
+| [NetSparse: In-Network Acceleration of Distributed Sparse Kernels](credits-micro-2025-netsparse.md) | 12 |
 
 ## 图号索引（兼容原有链接）
 
@@ -1574,3 +1574,15 @@
 
 <a id="netsparse-f18"></a>
 - [F18 · 物理 p12](credits-micro-2025-netsparse.md#netsparse-f18)
+
+<a id="netsparse-f19"></a>
+- [F19 · 物理 p13](credits-micro-2025-netsparse.md#netsparse-f19)
+
+<a id="netsparse-f20"></a>
+- [F20 · 物理 p13](credits-micro-2025-netsparse.md#netsparse-f20)
+
+<a id="netsparse-f21"></a>
+- [F21 · 物理 p14](credits-micro-2025-netsparse.md#netsparse-f21)
+
+<a id="netsparse-f22"></a>
+- [F22 · 物理 p14](credits-micro-2025-netsparse.md#netsparse-f22)

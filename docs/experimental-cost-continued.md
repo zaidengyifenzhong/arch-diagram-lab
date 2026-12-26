@@ -896,3 +896,22 @@ F10 上图为 L2 TLB 每千指令未命中数 MPKI，下图为页表遍历 PTW l
 **数据 → 画法：** 把机制加速、应用端到端和理论上限分成独立图；只比较相同分母的柱子，若仅展示1→128两个端点则不要暗示已有中间规模数据。 同版机制图：[F1、F4–F9 以及 F11 系统拓扑](../gallery/papers/micro-2025-netsparse.md#图号导航)。
 
 </details>
+
+<a id="netsparse-f21"></a>
+## 原图卡：NetSparse F21 · 以CPU替代加速器：同类强扩展的条件变化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![48核心DDR与56核心HBM CPU模型的端到端速度比例及理想线](../experimental/assets/micro-2025-netsparse-F21.png)](../experimental/assets/micro-2025-netsparse-F21.png)
+
+**F21，物理 p14，MICRO 2025 作者托管会议排版 PDF（同非实验图），固定样本，实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-netsparse.md#netsparse-f21) · [原文](https://gergerog.github.io/files/micro25-3.pdf#page=14)。
+
+**先看图：** 图能证明 HBM 的绝对运行速度比 DDR 慢吗？作者说的53×与42×是图中哪个统计值？
+
+<details><summary>核对答案与选图建议</summary>
+
+§9.6：作者用实机 Intel Sapphire Rapids 上 MKL Inspector-Executor SpMM 校准CPU计算模型（48核DDR及56核HBM），再模拟128节点而不是物理部署128台。F21只画K=128，各自CPU单节点归一，理想无通信端点几何平均标注58×与49×。正文53×/42×是跨K=128和K=16（后者未绘）的NetSparse平均强扩展，不能直接读作F21柱值；两CPU核心数与内存体系同时变化，非受控内存类型对照。HBM本地计算提速使通信更突出，较低的相对扩展比不能推出绝对时间更长。
+
+**数据 → 画法：** 沿用同一编码对比替代硬件配置，同时声明基准随配置变化；联合不同K的统计不要伪装成图中单K结果。 同版机制图：[F5 RIG 与 F11 系统拓扑](../gallery/papers/micro-2025-netsparse.md#图号导航)。
+
+</details>

@@ -837,3 +837,41 @@ F16 是链路遍历次数相对 RR 的几何均值，不是吞吐或能量；同
 **数据 → 画法：** 比较组成用100%堆叠；同时发生的阶段必须声明是否按阶段用时求和归一化，若要证明实际时间节约另给端到端时间或重叠时序图。 同版机制图：[F1、F4–F9 以及 F11 系统拓扑](../gallery/papers/micro-2025-netsparse.md#图号导航)。
 
 </details>
+
+<a id="netsparse-f19"></a>
+## 原图卡：NetSparse F19 · 节点活跃数量随通信进度下降
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五矩阵的活跃节点数与各自执行时间百分比面积图](../experimental/assets/micro-2025-netsparse-F19.png)](../experimental/assets/micro-2025-netsparse-F19.png)
+
+**F19，物理 p13，MICRO 2025 作者托管会议排版 PDF（同非实验图），固定样本，实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-netsparse.md#netsparse-f19) · [原文](https://gergerog.github.io/files/micro25-3.pdf#page=13)。
+
+**先看图：** 面积是否代表网络流量？为何 queen 的末尾仍有大量活跃节点？
+
+<details><summary>核对答案与选图建议</summary>
+
+§9.4：图假定没有计算成本，随每个矩阵各自执行时间归一化进度，统计还在活跃的节点数。多数矩阵较早大量节点完成，剩余尾节点决定完成时间；queen 相对均衡。面积可表示按各自归一化时间积分的节点活跃量，不能直接当字节、队列长度、CPU利用率或比较绝对耗时。论文认为此处不均衡源于矩阵在节点间的划分，而非 NetSparse 硬件创造。
+
+**数据 → 画法：** 随进度的活跃实体数可用相同纵轴小多图显示尾部；横轴若分别归一化到100%，不要用图宽比较绝对持续时间。 同版机制图：[F5 RIG 与 F11 系统拓扑](../gallery/papers/micro-2025-netsparse.md#图号导航)。
+
+</details>
+
+<a id="netsparse-f20"></a>
+## 原图卡：NetSparse F20 · SNIC扩展的功耗与面积估算分解
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![静态及最大动态功耗分项柱与面积分项柱](../experimental/assets/micro-2025-netsparse-F20.png)](../experimental/assets/micro-2025-netsparse-F20.png)
+
+**F20，物理 p13，MICRO 2025 作者托管会议排版 PDF（同非实验图），固定样本，实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-netsparse.md#netsparse-f20) · [原文](https://gergerog.github.io/files/micro25-3.pdf#page=13)。
+
+**先看图：** 哪个模块主导静态功耗、动态功耗、面积？图表示芯片实测还是估计？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.3/§9.5：RIG 管线及拼接模块用 SystemVerilog 实现并综合于45nm，存储用 CACTI，按论文比例方程缩放到10nm；动态为最大活动。F20 估计扩展的最坏合计2.1W、面积1.43mm²，L2主导静态功耗与面积，RIG主导动态功耗。不是整块 NIC 或交换机实物测量；4%相对参考50W NIC、0.5%相对估算300mm²芯片是不同比例分母。原文 p13 Table9 又按 RIG 内部单元拆分面积（Pending PR Table 53%），不能与F20整扩展份额直接相加。
+
+**数据 → 画法：** 静态/动态功耗分开成柱，面积单独以mm²画同颜色类别；标明综合/模型估算、工艺节点及最坏活动条件，勿混作实测能效。 同版机制图：[F5 RIG 与 F11 系统拓扑](../gallery/papers/micro-2025-netsparse.md#图号导航)。
+
+</details>
