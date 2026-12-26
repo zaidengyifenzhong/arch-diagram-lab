@@ -232,3 +232,7 @@
 | QTSS F6｜控制器双槽装载与两类shot间隔的时间片扫描 | 有不同单次工作量的系统，扫描片长时同时说明物理时间和次数；以阈值线及代价条件说明区间而不只报单点收益。 | [QTSS F6](experimental-system-performance-continued.md#qtss-f6) |
 | TensorBridge F1｜批大小与前缀长度下的解码时间组成 | 份额组成用100%堆叠，成对配置必须在局部图例明确；若结论含绝对时间，应另提供总量。 | [TensorBridge F1](experimental-system-performance-continued.md#tensorbridge-f1) |
 | TensorBridge F6｜正常FP编码的逐案例误差与组合矩阵 | 对有限编码状态可用案例和全组合误差矩阵明确适用域，注明值域、误差单位和是否按工作负载频率加权。 | [TensorBridge F6](experimental-system-performance-continued.md#tensorbridge-f6) |
+| TensorBridge：不同 GEMM 形状的归一化性能 | 多个基线、形状和批次采用小倍图并共享基准线；汇总列与各面板标签分离，明确几何平均的样本集合。 | [TensorBridge F11](experimental-system-performance-continued.md#tensorbridge-f11) |
+| TensorBridge：离线 output-token 吞吐随批量变化 | 用批量扫描折线展示不同负载区间；对不同模型保留实际单位与独立纵轴，绝对吞吐和相对增益分开标明。 | [TensorBridge F12](experimental-system-performance-continued.md#tensorbridge-f12) |
+| TensorBridge：在线供给请求率与持续吞吐 | 供给负载作横轴、实际完成吞吐作纵轴，折线显示饱和点；若主张 SLO，应另画请求级联合达标率或延迟随负载曲线。 | [TensorBridge F13](experimental-system-performance-continued.md#tensorbridge-f13) |
+| TensorBridge：Prefill 与 Decode 的管线利用率消融 | 分组柱比较各资源独立利用率，颜色区分实际消融项；不同 regime 以分面和明确形状标明，避免用百分比堆叠混淆重叠。 | [TensorBridge F14](experimental-system-performance-continued.md#tensorbridge-f14) |

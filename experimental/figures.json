@@ -13003,6 +13003,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.2.2的正常E4M3×E2M1计算分析：16个尾数组合中5种发生1 ULP偏差，左边三例分别是精确、不能精确表示时与round-to-even不同、可表示但近似少1 ULP。格子等数不是实际模型输入概率；作者另枚举全部4096编码对，预处理后1584对进入bridge，1092精确、484差1 ULP，subnormal例外另见§4.2.3（这些集合含不同输入条件，不能将数字按图例直接推为模型精度）。F6是计算/枚举误差证据，不是硬件精度测量或任务准确率。"
+    },
+    {
+      "id": "arxiv-2026-tensorbridge-f11",
+      "source_id": "arxiv-2026-tensorbridge",
+      "figure": "F11",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-tensorbridge-F11.png",
+      "sha256": "f2aacb3707731485709367d6c7852aca30788bcf41cf6de750b74be45985fe24",
+      "width": 3036,
+      "height": 1182,
+      "crop_box_pdf_points": [
+        53,
+        73,
+        559,
+        270
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图中四行分别为 M=16、128、512、4096，每行10个模型来源的矩阵形状，最后一列是本行形状几何平均；§5.3 以重复测量中位延迟计算相对 cuBLAS BF16 加速，共40个配置。正文全配置几何平均 1.91× 对 BF16、1.15× 对 CUTLASS W4A8、2.62× 对 NVFP4A16 Marlin，分母不同。DeepSeek-V3 MoE down 在 M=16 和128分别约0.9×、0.8×，并非全面胜出。§5.1 除另注明外为单节点8×H100、PyTorch 2.11.0、CUDA 12.8；这里不是八卡端到端服务吞吐。"
+    },
+    {
+      "id": "arxiv-2026-tensorbridge-f12",
+      "source_id": "arxiv-2026-tensorbridge",
+      "figure": "F12",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-tensorbridge-F12.png",
+      "sha256": "f46bb9e2c2b1a1dc8323e78c6ac6865775615d3f241c3b30e68cfc0b3ca64f98",
+      "width": 1452,
+      "height": 744,
+      "crop_box_pdf_points": [
+        317,
+        305,
+        559,
+        429
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F12 是 vLLM 固定长度离线生成，1024输入、512输出 token，FP8 KV cache、关闭 prefix cache，批量1/4/16/64/256；Llama-3.3-70B TP=2。四个面板纵轴上限不统一，图内 Max vs BF16 表示最优相对增益点，不表示该点的绝对吞吐最大。§5.4.1 全四模型五批量几何平均吞吐比为 BF16 1.64×、FP8 1.09×、W4A8 1.13×、Marlin 1.35×；B=256 时 W4A8 略高，TensorBridge 为其0.98–0.99×。不是在线请求 SLO 或单次响应时长。"
+    },
+    {
+      "id": "arxiv-2026-tensorbridge-f13",
+      "source_id": "arxiv-2026-tensorbridge",
+      "figure": "F13",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-tensorbridge-F13.png",
+      "sha256": "dfba7c536af80de6e4dc5399a89080d13ca534f2b0a79e287d233bc85edf5b23",
+      "width": 1596,
+      "height": 744,
+      "crop_box_pdf_points": [
+        28,
+        74,
+        294,
+        198
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F13 的横轴是 offered request rate，纵轴是 sustained request throughput（均 req/s），四模型横纵轴范围不同。§5.4.2 ShareGPT 回放报告本方法峰值依次73.1、66.7、44.6、19.5 req/s，相对 BF16 1.16–1.63×；图中文字为相对 BF16 的最大增益及对应负载，不是所有点的比率。另文中报道低负载 70B p90 TPOT 20.4ms vs W4A8 22.4ms，但 F13 并未画 TPOT；即使附上边际 p90 也不能推导 TTFT 与 TPOT 的联合请求达标率。"
+    },
+    {
+      "id": "arxiv-2026-tensorbridge-f14",
+      "source_id": "arxiv-2026-tensorbridge",
+      "figure": "F14",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-tensorbridge-F14.png",
+      "sha256": "5d392cec4b64c79793a03fd3ec0464a1a12138ed085f0e393ee2cc3393dbedd0",
+      "width": 1608,
+      "height": 534,
+      "crop_box_pdf_points": [
+        28,
+        242,
+        296,
+        331
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.5 的 prefill GEMM(4096,24576,4096) 中完整内核 TC 活动78.8%、ALU 活动36.8% 可重叠，各分母为本资源峰值，不能堆成115.6%。恢复普通调度 TC74.4%，去预交错布局 TC61.7%、ALU44%。decode GEMM(16,8192,28672) TC活动7.1%；132个SM仅64个输出 tile，去掉 Stream-K 后 DRAM利用率从58.8%降到36.5%，同形状 CUTLASS W4A8 39.7% 是正文另述、非本图曲线。每面板仅选择一个代表形状，不支持所有负载的因果量级。"
     }
   ],
   "sources": {
@@ -15220,8 +15296,8 @@
       "url": "https://arxiv.org/pdf/2612.39491v1",
       "bytes": 1550141,
       "sha256": "6c228988b30311278a0f931377fe0c028f56c198e592ebbba14ef6c6ad118c3c",
-      "license_evidence": "Exact v1 abstract page declares CC BY 4.0; F1 and F6 inspected.",
-      "modifications": "Whole F1 and F6 cropped at 432 dpi; captions excluded; no redraw.",
+      "license_evidence": "Exact v1 abstract page declares CC BY 4.0; F1 and F6 inspected. Same exact v1 and CC BY 4.0 as F1/F6; F11–F14 inspected on physical pp12–13; no separate third-party figure credit indicated.",
+      "modifications": "Whole F1 and F6 cropped at 432 dpi; captions excluded; no redraw. F11–F14 full figure plots cropped at 432 dpi with legends and labels intact.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

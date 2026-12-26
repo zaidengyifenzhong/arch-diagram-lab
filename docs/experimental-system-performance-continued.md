@@ -267,3 +267,79 @@ F1图注及§2.1：vLLM decode-phase推理时间分GEMM、attention、others；�
 **数据 → 画法：** 对有限编码状态可用案例和全组合误差矩阵明确适用域，注明值域、误差单位和是否按工作负载频率加权。 对读 [TensorBridge 的目标GPU与位域/流水线设计](design-specialized-continued.md#case-tensorbridge)。
 
 </details>
+
+<a id="tensorbridge-f11"></a>
+## 原图卡：TensorBridge：不同 GEMM 形状的归一化性能
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四个 M 值内按模型、矩阵形状分组的多基线加速柱状图](../experimental/assets/arxiv-2026-tensorbridge-F11.png)](../experimental/assets/arxiv-2026-tensorbridge-F11.png)
+
+**F11，物理 p12，arXiv:2612.39491v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-tensorbridge.md#tensorbridge-f11) · [原文](https://arxiv.org/pdf/2612.39491v1#page=12)。
+
+**先看图：** 四行为何用同一纵轴？末列和正文报告的 1.91× 是否是同一统计量？
+
+<details><summary>核对答案与选图建议</summary>
+
+图中四行分别为 M=16、128、512、4096，每行10个模型来源的矩阵形状，最后一列是本行形状几何平均；§5.3 以重复测量中位延迟计算相对 cuBLAS BF16 加速，共40个配置。正文全配置几何平均 1.91× 对 BF16、1.15× 对 CUTLASS W4A8、2.62× 对 NVFP4A16 Marlin，分母不同。DeepSeek-V3 MoE down 在 M=16 和128分别约0.9×、0.8×，并非全面胜出。§5.1 除另注明外为单节点8×H100、PyTorch 2.11.0、CUDA 12.8；这里不是八卡端到端服务吞吐。
+
+**数据 → 画法：** 多个基线、形状和批次采用小倍图并共享基准线；汇总列与各面板标签分离，明确几何平均的样本集合。 对照[机制原图与读法](../gallery/papers/arxiv-2026-tensorbridge.md)中 F3–F10。
+
+</details>
+
+<a id="tensorbridge-f12"></a>
+## 原图卡：TensorBridge：离线 output-token 吞吐随批量变化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四模型五批量点的离线生成吞吐折线小倍图](../experimental/assets/arxiv-2026-tensorbridge-F12.png)](../experimental/assets/arxiv-2026-tensorbridge-F12.png)
+
+**F12，物理 p12，arXiv:2612.39491v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-tensorbridge.md#tensorbridge-f12) · [原文](https://arxiv.org/pdf/2612.39491v1#page=12)。
+
+**先看图：** 这些面板纵轴是否同尺度？最低批量的高相对增益等于最大吞吐吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+F12 是 vLLM 固定长度离线生成，1024输入、512输出 token，FP8 KV cache、关闭 prefix cache，批量1/4/16/64/256；Llama-3.3-70B TP=2。四个面板纵轴上限不统一，图内 Max vs BF16 表示最优相对增益点，不表示该点的绝对吞吐最大。§5.4.1 全四模型五批量几何平均吞吐比为 BF16 1.64×、FP8 1.09×、W4A8 1.13×、Marlin 1.35×；B=256 时 W4A8 略高，TensorBridge 为其0.98–0.99×。不是在线请求 SLO 或单次响应时长。
+
+**数据 → 画法：** 用批量扫描折线展示不同负载区间；对不同模型保留实际单位与独立纵轴，绝对吞吐和相对增益分开标明。 对照[机制原图与读法](../gallery/papers/arxiv-2026-tensorbridge.md)中 F3–F10。
+
+</details>
+
+<a id="tensorbridge-f13"></a>
+## 原图卡：TensorBridge：在线供给请求率与持续吞吐
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ShareGPT 四模型在线请求率扫描及持续请求吞吐折线](../experimental/assets/arxiv-2026-tensorbridge-F13.png)](../experimental/assets/arxiv-2026-tensorbridge-F13.png)
+
+**F13，物理 p13，arXiv:2612.39491v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-tensorbridge.md#tensorbridge-f13) · [原文](https://arxiv.org/pdf/2612.39491v1#page=13)。
+
+**先看图：** 哪个轴是提供的请求负载？平台以后仍可推出低延迟或 SLO 达标吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+F13 的横轴是 offered request rate，纵轴是 sustained request throughput（均 req/s），四模型横纵轴范围不同。§5.4.2 ShareGPT 回放报告本方法峰值依次73.1、66.7、44.6、19.5 req/s，相对 BF16 1.16–1.63×；图中文字为相对 BF16 的最大增益及对应负载，不是所有点的比率。另文中报道低负载 70B p90 TPOT 20.4ms vs W4A8 22.4ms，但 F13 并未画 TPOT；即使附上边际 p90 也不能推导 TTFT 与 TPOT 的联合请求达标率。
+
+**数据 → 画法：** 供给负载作横轴、实际完成吞吐作纵轴，折线显示饱和点；若主张 SLO，应另画请求级联合达标率或延迟随负载曲线。 对照[机制原图与读法](../gallery/papers/arxiv-2026-tensorbridge.md)中 F3–F10。
+
+</details>
+
+<a id="tensorbridge-f14"></a>
+## 原图卡：TensorBridge：Prefill 与 Decode 的管线利用率消融
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两种形状分别消融自身关键优化，分组柱比较三个资源的峰值占比](../experimental/assets/arxiv-2026-tensorbridge-F14.png)](../experimental/assets/arxiv-2026-tensorbridge-F14.png)
+
+**F14，物理 p13，arXiv:2612.39491v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-tensorbridge.md#tensorbridge-f14) · [原文](https://arxiv.org/pdf/2612.39491v1#page=13)。
+
+**先看图：** TC、ALU 与 DRAM 的利用率可以相加成一个百分比吗？两面板的去除项相同吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.5 的 prefill GEMM(4096,24576,4096) 中完整内核 TC 活动78.8%、ALU 活动36.8% 可重叠，各分母为本资源峰值，不能堆成115.6%。恢复普通调度 TC74.4%，去预交错布局 TC61.7%、ALU44%。decode GEMM(16,8192,28672) TC活动7.1%；132个SM仅64个输出 tile，去掉 Stream-K 后 DRAM利用率从58.8%降到36.5%，同形状 CUTLASS W4A8 39.7% 是正文另述、非本图曲线。每面板仅选择一个代表形状，不支持所有负载的因果量级。
+
+**数据 → 画法：** 分组柱比较各资源独立利用率，颜色区分实际消融项；不同 regime 以分面和明确形状标明，避免用百分比堆叠混淆重叠。 对照[机制原图与读法](../gallery/papers/arxiv-2026-tensorbridge.md)中 F3–F10。
+
+</details>
