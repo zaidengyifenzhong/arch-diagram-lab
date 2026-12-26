@@ -27,6 +27,7 @@ SUPPLEMENTAL_LINKS = {
 # associations only, not additions to catalog/papers.json or coverage totals.
 EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'arxiv-2026-scalesim-tpu': '模拟器与仿真平台',
+    'wcet-2023-processor-timing': '模拟器与仿真平台',
     'arxiv-2025-scalesim-v3': '模拟器与仿真平台',
     'arxiv-2020-gem5-20': '模拟器与仿真平台',
     'arxiv-2023-ramulator2': '模拟器与仿真平台',

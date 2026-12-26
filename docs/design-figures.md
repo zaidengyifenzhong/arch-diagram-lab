@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **115 个案例、286 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **116 个案例、287 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -15,7 +15,7 @@
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2025-scalesim-v3-F2-705c0ea43af3629b.png" alt="SCALE-Sim v3 F2：同样的四核网格分别沿Sr／Sc、Sr／T和T／Sc分区。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/atc2025-asterinas-F3-2d7d2d3b5cd364f9.png" alt="Asterinas F3：左侧OSTD资源接口，右侧任务上下文与处理系统调用流程。" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-beyond-binary-F2-e6771cb00ba26762.png" alt="Beyond Binary F2：35%运行占用、15%队首需求、20%优先级余量、30%虚拟剩余，及freeness公式。" width="240">](design-browse-runtime.md#browse-state-cards) |
-| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-scalesim-tpu-F1-40f95444faf031b9.png" alt="SCALE-Sim TPU F1：JAX或PyTorch转为StableHLO，解析后分流至逐元素学习模型及GEMM／卷积的SCALE-Sim与解析模型。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
+| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/wcet-2023-processor-timing-F2-dfe0f9ae958876c2.png" alt="WCET 2023 F2：上部Verilog参考模拟产生事件与提交轨迹，模型模拟器回放事件并比较提交；下部由形式模型生成模拟器。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
@@ -23,7 +23,7 @@
 - [硬件组织、接口与工作划分](design-organization.md)：66 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
-- [数据表示、存储层次与处理路径](design-data-paths.md)：25 张完整原图卡。
+- [数据表示、存储层次与处理路径](design-data-paths.md)：26 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [读图练习](exercises.md)
 
@@ -1028,3 +1028,6 @@
 
 <a id="scale-sim-tpu-workflow"></a>
 [scale-sim-tpu-workflow](design-data-paths.md#scale-sim-tpu-workflow)
+
+<a id="wcet-processor-timing-replay"></a>
+[wcet-processor-timing-replay](design-data-paths.md#wcet-processor-timing-replay)

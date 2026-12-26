@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**90篇 / 387个非实验图示条目（384个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**91篇 / 388个非实验图示条目（385个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -502,3 +502,8 @@ CPU/GPU处理器与执行构件 · 现代NVIDIA GPU核心及其Accel-sim微架�
 模拟器与仿真平台 · TPU脉动阵列与逐元素操作延迟建模工具 · 1张
 
 [![SCALE-Sim TPU F1：JAX或PyTorch转为StableHLO，解析后分流至逐元素学习模型及GEMM／卷积的SCALE-Sim与解析模型。](assets/arxiv-2026-scalesim-tpu-F1-40f95444faf031b9.png)](papers/arxiv-2026-scalesim-tpu.md#f1)
+
+## [Processor Timing Validation · WCET 2023 · 样本外补充](papers/wcet-2023-processor-timing.md)
+模拟器与仿真平台 · 形式处理器时序模型的自动模拟器生成与轨迹验证 · 1张
+
+[![WCET 2023 F2：上部Verilog参考模拟产生事件与提交轨迹，模型模拟器回放事件并比较提交；下部由形式模型生成模拟器。](assets/wcet-2023-processor-timing-F2-dfe0f9ae958876c2.png)](papers/wcet-2023-processor-timing.md#f2)

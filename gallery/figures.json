@@ -8597,6 +8597,29 @@
       "attribution": "Jingtian Dang, Ritik Raj, Changhai Man, Jianming Tong, Tushar Krishna. SCALE-Sim TPU: Validating and Extending SCALE-Sim for TPUs. arXiv:2603.22535v1, 23 March 2026, 7-page preprint; conference/journal version not asserted byte-identical. DOI: https://doi.org/10.48550/arXiv.2603.22535. Source: https://arxiv.org/pdf/2603.22535v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, boundaries and legend retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "SCALE-Sim TPU F1：JAX或PyTorch转为StableHLO，解析后分流至逐元素学习模型及GEMM／卷积的SCALE-Sim与解析模型。",
       "source_note": "F1图注将圆形定义为数据文件或数据结构、矩形为处理组件，绿色为完整工具，蓝色虚线为继承的v3组件、橙色虚线为本文贡献。§4.3的解析器提取运算及张量元数据；两路分别估计非脉动阵列逐元素操作和GEMM／卷积，后者从目标周期映射到实测TPU时间。这里表达软件处理及数据依赖，并不是TPU v4的物理资源拓扑或宿主执行时序。卷积预处理与数据布局变换的开销没有在该版本建模；F2–F5验证各操作模型，不能仅凭F1声称整网端到端精度。"
+    },
+    {
+      "id": "wcet-2023-processor-timing-F2-dfe0f9ae958876c2",
+      "asset": "assets/wcet-2023-processor-timing-F2-dfe0f9ae958876c2.png",
+      "paper_id": "wcet-2023-processor-timing",
+      "paper_short": "Processor Timing Validation · WCET 2023 · 样本外补充",
+      "paper_title": "Validation of Processor Timing Models Using Cycle-Accurate Timing Simulators",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "参考RTL模拟、事件回放与提交轨迹对照的验证工作流",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 2400,
+      "height": 1416,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol114-wcet2023/OASIcs.WCET.2023.2/OASIcs.WCET.2023.2.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol114-wcet2023/OASIcs.WCET.2023.2/OASIcs.WCET.2023.2.pdf#page=4",
+      "source_version": "WCET 2023, OASIcs 114, article 2, pp. 2:1–2:12, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from the publisher PDF at 432 dpi; labels, arrows and both dashed boundaries retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Alban Gruin, Thomas Carle, Christine Rochange, and Pascal Sainrat. Validation of Processor Timing Models Using Cycle-Accurate Timing Simulators. WCET 2023, OASIcs 114, article 2, pp. 2:1–2:12, publisher PDF. Copyright 2023 the authors. DOI: https://doi.org/10.4230/OASIcs.WCET.2023.2. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol114-wcet2023/OASIcs.WCET.2023.2/OASIcs.WCET.2023.2.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from the publisher PDF at 432 dpi; labels, arrows and both dashed boundaries retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "WCET 2023 F2：上部Verilog参考模拟产生事件与提交轨迹，模型模拟器回放事件并比较提交；下部由形式模型生成模拟器。",
+      "source_note": "§3把参考路径分成两路：Verilog模拟器记录指令和数据缓存访问、除法、分支错误预测等事件，作为模型模拟器的回放输入；同时记录参考commit轨迹，与模型输出对照。§3末说明比较字段是指令地址和提交周期，并非所有寄存器值或每个流水级状态。下方生成路径由形式模型自动生成C++模拟器（§5），不是运行时的后续硬件阶段。§4.1发现数据依赖、cache miss后空闲周期及CSR限制的模型差异；§4.2明确测试不能保证覆盖全部错误。两路共享参考事件，不是独立预测缓存、分支等行为；一致只支持这些benchmark的回放条件下所比较的提交时序，不是物理芯片实测或形式等价证明。"
     }
   ],
   "paper_objects": [
@@ -9049,6 +9072,11 @@
       "paper_id": "arxiv-2026-scalesim-tpu",
       "object_group": "模拟器与仿真平台",
       "specific_object": "TPU脉动阵列与逐元素操作延迟建模工具"
+    },
+    {
+      "paper_id": "wcet-2023-processor-timing",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "形式处理器时序模型的自动模拟器生成与轨迹验证"
     }
   ],
   "reading_guides": [
@@ -12660,7 +12688,24 @@
           "url": "https://arxiv.org/pdf/2603.22535v1#page=1"
         }
       ]
+    },
+    {
+      "paper_id": "wcet-2023-processor-timing",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "形式处理器时序模型的自动模拟器生成与轨迹验证",
+      "conditional_design_advice": "分开参考模拟、受控事件回放与比较字段；另用虚线边界表示离线生成工具。",
+      "this_paper_figure_sequence": "F1形式逻辑模型（原文链接）→ F2参考与回放流程 → §4模型差异与边界。",
+      "source_ambiguity_or_scope": "出版版物理12页，首页CC BY 4.0；F1注明取自文献[8]，只提供原文链接。F2是方法图，无实验数据。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol114-wcet2023/OASIcs.WCET.2023.2/OASIcs.WCET.2023.2.pdf#page=4"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录90篇论文的387个非实验图示条目（384个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／224条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU 共46篇／163条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录91篇论文的388个非实验图示条目（385个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／224条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation 共47篇／164条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

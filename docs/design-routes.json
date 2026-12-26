@@ -330,5 +330,6 @@
   "scale-sim-v3-target-mapping": "docs/design-data-paths.md#scale-sim-v3-target-mapping",
   "beyond-binary-virtual-capacity": "docs/design-data-paths.md#beyond-binary-virtual-capacity",
   "obnocs-topology-small-multiples": "docs/design-data-paths.md#obnocs-topology-small-multiples",
-  "scale-sim-tpu-workflow": "docs/design-data-paths.md#scale-sim-tpu-workflow"
+  "scale-sim-tpu-workflow": "docs/design-data-paths.md#scale-sim-tpu-workflow",
+  "wcet-processor-timing-replay": "docs/design-data-paths.md#wcet-processor-timing-replay"
 }

@@ -446,3 +446,22 @@ F1图注将圆形定义为数据文件或数据结构、矩形为处理组件，
 **选图建议：** 统一编译IR用数据对象承接不同前端；用框表示处理组件、箭头表示输入输出；区分继承和新增组件。这类流程图和目标硬件资源图各自承担一项任务。后续证据分别是[F2周期到时间校准](experimental-validation.md#scale-tpu-f2)、[F3实测张量尺度与延迟](experimental-sensitivity-reliability.md#scale-tpu-f3)、[F4脉动阵列预测验证](experimental-validation.md#scale-tpu-f4)及[F5逐元素预测验证](experimental-validation.md#scale-tpu-f5)；不要把相关系数、相对误差和宿主模拟速度混成一个数字。
 
 </details>
+
+<a id="wcet-processor-timing-replay"></a>
+## 116. Processor Timing Validation：怎样画出验证模型时的共同输入和可比输出？
+
+### F2：参考RTL模拟、事件回放与提交轨迹对照的验证工作流
+
+[![WCET 2023 F2：上部Verilog参考模拟产生事件与提交轨迹，模型模拟器回放事件并比较提交；下部由形式模型生成模拟器。](../gallery/assets/wcet-2023-processor-timing-F2-dfe0f9ae958876c2.png)](../gallery/papers/wcet-2023-processor-timing.md#f2)
+
+*样本外原图 · WCET 2023 出版版，物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/wcet-2023-processor-timing.md#f2) · [原文页](https://drops.dagstuhl.de/storage/01oasics/oasics-vol114-wcet2023/OASIcs.WCET.2023.2/OASIcs.WCET.2023.2.pdf#page=4)*
+
+**先看图：** 如果上下两条commit轨迹完全一样，就能证明模型对所有工作负载都准确吗？模型模拟器的输入是不是独立产生的？
+
+<details><summary>核对答案与画法</summary>
+
+§3把参考路径分成两路：Verilog模拟器记录指令和数据缓存访问、除法、分支错误预测等事件，作为模型模拟器的回放输入；同时记录参考commit轨迹，与模型输出对照。§3末说明比较字段是指令地址和提交周期，并非所有寄存器值或每个流水级状态。下方生成路径由形式模型自动生成C++模拟器（§5），不是运行时的后续硬件阶段。§4.1发现数据依赖、cache miss后空闲周期及CSR限制的模型差异；§4.2明确测试不能保证覆盖全部错误。两路共享参考事件，不是独立预测缓存、分支等行为；一致只支持这些benchmark的回放条件下所比较的提交时序，不是物理芯片实测或形式等价证明。
+
+**选图建议：** 用一个分叉同时展示参考端给出的受控事件和比较基准，再把输出字段与匹配条件写在比较框旁。对照 [SCALE-Sim TPU F2/F4](experimental-validation.md#scale-tpu-f2)：后者用实测时间建立和检查数值预测；本例用RTL时序模拟回放事件并检查提交轨迹。两者都属于验证，却不是相同参考对象、比较指标或独立性条件。若需要目标硬件抽象，先画流水级与核心资源，再另画这里的工具验证边界。
+
+</details>

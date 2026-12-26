@@ -387,7 +387,8 @@
     "arxiv-2026-beyond-binary-F2-e6771cb00ba26762",
     "arxiv-2026-beyond-binary-F3-9e8d19b20a4a56b6",
     "arxiv-2023-obnocs-F5-c179dd019bf7d879",
-    "arxiv-2026-scalesim-tpu-F1-40f95444faf031b9"
+    "arxiv-2026-scalesim-tpu-F1-40f95444faf031b9",
+    "wcet-2023-processor-timing-F2-dfe0f9ae958876c2"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -426,9 +427,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 90,
-    "entries": 387,
-    "original_figure_entries": 384,
+    "papers": 91,
+    "entries": 388,
+    "original_figure_entries": 385,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -869,6 +870,13 @@
       "fixed_100_sample": false,
       "figure_numbers": [
         1
+      ]
+    },
+    {
+      "paper_id": "wcet-2023-processor-timing",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        2
       ]
     }
   ]
