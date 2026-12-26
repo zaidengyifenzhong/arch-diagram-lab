@@ -818,3 +818,22 @@ F16 是链路遍历次数相对 RR 的几何均值，不是吞吐或能量；同
 **数据 → 画法：** 堆叠绝对W显示组成；若给单部件与系统总量两个可换算刻度，明示数量关系和估计方法，区别瓦特、焦耳及每任务能效。 对读 [Quartz F2–F12 结构与分区](../gallery/papers/micro-2025-quartz.md#图号导航)。
 
 </details>
+
+<a id="netsparse-f14"></a>
+## 原图卡：NetSparse F14 · 通信与计算比例，重叠的阶段不能直接加总墙钟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SAOpt、NetSparse 通信和计算占比分组100%堆叠柱](../experimental/assets/micro-2025-netsparse-F14.png)](../experimental/assets/micro-2025-netsparse-F14.png)
+
+**F14，物理 p11，MICRO 2025 作者托管会议排版 PDF（同非实验图），固定样本，实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-netsparse.md#netsparse-f14) · [原文](https://gergerog.github.io/files/micro25-3.pdf#page=11)。
+
+**先看图：** 100%堆叠图中的 Comm. 和 Comp. 是否表示实际互斥耗时，能否直接求出绝对节约？
+
+<details><summary>核对答案与选图建议</summary>
+
+§9.1 明确指出通信与计算实际部分重叠；F14 是通信／计算时间的比例，不是互斥墙钟片段，归一化分母为图中的两类用时之和。SAOpt 主要受通信瓶颈限制，NetSparse 后 arabic、queen、uk 通信接近或小于计算，europe、stokes 仍有通信改进空间。每组都归一到100%，无法只从比例算绝对时长或推断所有时间互斥；与 F13 的独立端到端结果对照而非将堆叠份额当作实际加速比。
+
+**数据 → 画法：** 比较组成用100%堆叠；同时发生的阶段必须声明是否按阶段用时求和归一化，若要证明实际时间节约另给端到端时间或重叠时序图。 同版机制图：[F1、F4–F9 以及 F11 系统拓扑](../gallery/papers/micro-2025-netsparse.md#图号导航)。
+
+</details>

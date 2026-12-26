@@ -148,3 +148,7 @@
 | Diffuse F10 · 微基准弱扩展：最容易融合与几乎无收益 | 同一规模轴上的两条折线分面呈现正例和负例；固定每设备数据量时标注 weak scaling，不把 GPU 数的提升称为固定工作量加速。 | [Diffuse F10](experimental-sensitivity-reliability.md#diffuse-f10) |
 | Diffuse F11 · 稀疏求解器弱扩展与手工基线 | 多基线折线用一致的图例与线型；若只能对某些应用提供手工版本，就明确保留缺项，不用零填充。 | [Diffuse F11](experimental-sensitivity-reliability.md#diffuse-f11) |
 | Diffuse F12 · 三个实际应用的弱扩展和多GPU融合限制 | 不同应用用小多图保留各自单位范围与基线；稳态趋势用折线、精确启动摊销用表，避免把两种实验混为一个归一化指标。 | [Diffuse F12](experimental-sensitivity-reliability.md#diffuse-f12) |
+| NetSparse F10 · 实测单机软件通信开销，用于校准模拟基线 | 对软件开销模型先展示可控制的实测，再在图注清楚写明测量域、单位和理想条件，避免将基线校准曲线误读为硬件有效性结果。 | [NetSparse F10](experimental-sensitivity-reliability.md#netsparse-f10) |
+| NetSparse F12 · 模拟通信-only 加速：跨数量级对数柱 | 通信加速跨两个数量级时使用对数成组柱，显式画1×基线、标出原数值与工作负载/属性大小，不能将对数柱长度当线性差值。 | [NetSparse F12](experimental-cost-continued.md#netsparse-f12) |
+| NetSparse F13 · 同一模拟系统的端到端强扩展与理想上限 | 把机制加速、应用端到端和理论上限分成独立图；只比较相同分母的柱子，若仅展示1→128两个端点则不要暗示已有中间规模数据。 | [NetSparse F13](experimental-cost-continued.md#netsparse-f13) |
+| NetSparse F14 · 通信与计算比例，重叠的阶段不能直接加总墙钟 | 比较组成用100%堆叠；同时发生的阶段必须声明是否按阶段用时求和归一化，若要证明实际时间节约另给端到端时间或重叠时序图。 | [NetSparse F14](experimental-components-continued.md#netsparse-f14) |

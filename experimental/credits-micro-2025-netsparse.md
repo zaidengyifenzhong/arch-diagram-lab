@@ -1,0 +1,55 @@
+# 实验原图来源与署名 · NetSparse: In-Network Acceleration of Distributed Sparse Kernels
+
+[按论文找来源](README.md) · [实验图卡](../docs/experimental-figures.md) · [逐图机器可读记录](figures.json)
+
+<a id="netsparse-f10"></a>
+## NetSparse F10：NetSparse F10 · 实测单机软件通信开销，用于校准模拟基线
+
+[原文物理 p10](https://gergerog.github.io/files/micro25-3.pdf#page=10) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#netsparse-f10)
+
+![理想 SAOpt goodput 占链路速率百分比对数核数折线](assets/micro-2025-netsparse-F10.png)
+
+署名：Gerasimos Gerogiannis、Dimitrios Merkouriadis、Charles Block、Annus Zulfiqar、Filippos Tofalos、Muhammad Shahbaz、Josep Torrellas。*NetSparse: In-Network Acceleration of Distributed Sparse Kernels*。[DOI 10.1145/3725843.3756076](https://doi.org/10.1145/3725843.3756076)。固定样本，实验轨；17页 [MICRO 2025 作者托管会议排版 PDF（同非实验图）](https://gergerog.github.io/files/micro25-3.pdf) 作者托管会议排版 PDF，不声称与出版商文件字节一致。源文件 1,636,688 字节，SHA-256 `9a5f238a17a19f6f87f1c77c9d33baeed75a6136649870240d9cec3bd556e547`。
+
+许可：PDF首页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F10以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="netsparse-f12"></a>
+## NetSparse F12：NetSparse F12 · 模拟通信-only 加速：跨数量级对数柱
+
+[原文物理 p11](https://gergerog.github.io/files/micro25-3.pdf#page=11) · [读图与统计边界](../docs/experimental-cost-continued.md#netsparse-f12)
+
+![不同属性大小和矩阵的 SAOpt、NetSparse 相对 SUOpt 通信加速柱](assets/micro-2025-netsparse-F12.png)
+
+署名：Gerasimos Gerogiannis、Dimitrios Merkouriadis、Charles Block、Annus Zulfiqar、Filippos Tofalos、Muhammad Shahbaz、Josep Torrellas。*NetSparse: In-Network Acceleration of Distributed Sparse Kernels*。[DOI 10.1145/3725843.3756076](https://doi.org/10.1145/3725843.3756076)。固定样本，实验轨；17页 [MICRO 2025 作者托管会议排版 PDF（同非实验图）](https://gergerog.github.io/files/micro25-3.pdf) 作者托管会议排版 PDF，不声称与出版商文件字节一致。源文件 1,636,688 字节，SHA-256 `9a5f238a17a19f6f87f1c77c9d33baeed75a6136649870240d9cec3bd556e547`。
+
+许可：PDF首页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F12图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F12以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="netsparse-f13"></a>
+## NetSparse F13：NetSparse F13 · 同一模拟系统的端到端强扩展与理想上限
+
+[原文物理 p11](https://gergerog.github.io/files/micro25-3.pdf#page=11) · [读图与统计边界](../docs/experimental-cost-continued.md#netsparse-f13)
+
+![SpMM 128节点相对单节点端到端加速柱及理想虚线](assets/micro-2025-netsparse-F13.png)
+
+署名：Gerasimos Gerogiannis、Dimitrios Merkouriadis、Charles Block、Annus Zulfiqar、Filippos Tofalos、Muhammad Shahbaz、Josep Torrellas。*NetSparse: In-Network Acceleration of Distributed Sparse Kernels*。[DOI 10.1145/3725843.3756076](https://doi.org/10.1145/3725843.3756076)。固定样本，实验轨；17页 [MICRO 2025 作者托管会议排版 PDF（同非实验图）](https://gergerog.github.io/files/micro25-3.pdf) 作者托管会议排版 PDF，不声称与出版商文件字节一致。源文件 1,636,688 字节，SHA-256 `9a5f238a17a19f6f87f1c77c9d33baeed75a6136649870240d9cec3bd556e547`。
+
+许可：PDF首页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F13图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F13以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="netsparse-f14"></a>
+## NetSparse F14：NetSparse F14 · 通信与计算比例，重叠的阶段不能直接加总墙钟
+
+[原文物理 p11](https://gergerog.github.io/files/micro25-3.pdf#page=11) · [读图与统计边界](../docs/experimental-components-continued.md#netsparse-f14)
+
+![SAOpt、NetSparse 通信和计算占比分组100%堆叠柱](assets/micro-2025-netsparse-F14.png)
+
+署名：Gerasimos Gerogiannis、Dimitrios Merkouriadis、Charles Block、Annus Zulfiqar、Filippos Tofalos、Muhammad Shahbaz、Josep Torrellas。*NetSparse: In-Network Acceleration of Distributed Sparse Kernels*。[DOI 10.1145/3725843.3756076](https://doi.org/10.1145/3725843.3756076)。固定样本，实验轨；17页 [MICRO 2025 作者托管会议排版 PDF（同非实验图）](https://gergerog.github.io/files/micro25-3.pdf) 作者托管会议排版 PDF，不声称与出版商文件字节一致。源文件 1,636,688 字节，SHA-256 `9a5f238a17a19f6f87f1c77c9d33baeed75a6136649870240d9cec3bd556e547`。
+
+许可：PDF首页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F14图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F14以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

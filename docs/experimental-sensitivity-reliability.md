@@ -991,3 +991,22 @@ F20 横轴为 restrictive segment 覆盖主存比例（50%–100%），纵轴为
 **数据 → 画法：** 不同应用用小多图保留各自单位范围与基线；稳态趋势用折线、精确启动摊销用表，避免把两种实验混为一个归一化指标。 同版机制图：[F2/F3/F4 分布式 IR 与依赖](design-specialized.md#diffuse-partition-dependencies)；[F1–F8](../gallery/papers/asplos-2025-fusion.md#图号导航)。
 
 </details>
+
+<a id="netsparse-f10"></a>
+## 原图卡：NetSparse F10 · 实测单机软件通信开销，用于校准模拟基线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![理想 SAOpt goodput 占链路速率百分比对数核数折线](../experimental/assets/micro-2025-netsparse-F10.png)](../experimental/assets/micro-2025-netsparse-F10.png)
+
+**F10，物理 p10，MICRO 2025 作者托管会议排版 PDF（同非实验图），固定样本，实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-netsparse.md#netsparse-f10) · [原文](https://gergerog.github.io/files/micro25-3.pdf#page=10)。
+
+**先看图：** 这是在128节点网络上测得的链路吞吐吗？64核端点百分数的分母是什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.1：作者在 NCSA Delta 64 OoO 核节点上进行理想化同节点核间通信，完全均衡、无网络开销；总传输量除以执行时间，再除以忽略包头的线速，得到 GPUT %。64核标注 K=128 为16.62%，K=1为2.25%；K{1,16,128} 对应4/64/512B属性。实测用于估计每个 PR 的软件开销以校准 SAOpt 模拟，不是 NetSparse 实物或跨机网络的实测。如实际存在负载不均衡和链路延迟，不能把此曲线直接移植为真实网络能力。
+
+**数据 → 画法：** 对软件开销模型先展示可控制的实测，再在图注清楚写明测量域、单位和理想条件，避免将基线校准曲线误读为硬件有效性结果。 同版机制图：[F1、F4–F9 以及 F11 系统拓扑](../gallery/papers/micro-2025-netsparse.md#图号导航)。
+
+</details>

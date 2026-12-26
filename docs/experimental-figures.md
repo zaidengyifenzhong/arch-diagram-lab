@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **435 张实验原图（75 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **439 张实验原图（76 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,9 +10,9 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/atc2025-asterinas-F7.png" alt="Asterinas F7：OSTD TCB与非TCB代码量增长，实线点与虚线预测延伸到2027。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/asplos-2025-virtuoso-F10.png" alt="上下两面板 L2 TLB MPKI 与 PTW cycles，对照实机和准确度点" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/asplos-2025-fusion-F12.png" alt="GMG、CFD、TorchSWE 三面板随GPU数量变化的吞吐线" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/micro-2025-quartz-F17.png" alt="各应用各输入的功耗堆叠柱及chiplet power/total power双轴" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/asplos-2026-cxlalloc-F12.png" alt="小分配器两种负载各方案随线程数的吞吐曲线" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/micro-2025-netsparse-F10.png" alt="理想 SAOpt goodput 占链路速率百分比对数核数折线" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/micro-2025-netsparse-F14.png" alt="SAOpt、NetSparse 通信和计算占比分组100%堆叠柱" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/micro-2025-netsparse-F13.png" alt="SpMM 128节点相对单节点端到端加速柱及理想虚线" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -28,9 +28,9 @@
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
-- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：52 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：45 张完整原图。
-- [分解、消融与内部指标（续）](experimental-components-continued.md)：43 张完整原图。
+- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：53 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：47 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：44 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -1432,6 +1432,9 @@
 <a id="diffuse-f12"></a>
 [diffuse-f12](experimental-sensitivity-reliability.md#diffuse-f12)
 
+<a id="netsparse-f10"></a>
+[netsparse-f10](experimental-sensitivity-reliability.md#netsparse-f10)
+
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)
 
@@ -1567,6 +1570,12 @@
 <a id="cxlalloc-f12"></a>
 [cxlalloc-f12](experimental-cost-continued.md#cxlalloc-f12)
 
+<a id="netsparse-f12"></a>
+[netsparse-f12](experimental-cost-continued.md#netsparse-f12)
+
+<a id="netsparse-f13"></a>
+[netsparse-f13](experimental-cost-continued.md#netsparse-f13)
+
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)
 
@@ -1695,6 +1704,9 @@
 
 <a id="quartz-f17"></a>
 [quartz-f17](experimental-components-continued.md#quartz-f17)
+
+<a id="netsparse-f14"></a>
+[netsparse-f14](experimental-components-continued.md#netsparse-f14)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

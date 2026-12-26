@@ -11,6 +11,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **NetSparse F14 · 通信与计算比例，重叠的阶段不能直接加总墙钟**<br>[<img src="../experimental/assets/micro-2025-netsparse-F14.png" alt="SAOpt、NetSparse 通信和计算占比分组100%堆叠柱" width="260">](../experimental/assets/micro-2025-netsparse-F14.png)<br>[读法](experimental-components-continued.md#netsparse-f14) · [署名](../experimental/credits-micro-2025-netsparse.md#netsparse-f14) | 比较组成用100%堆叠；同时发生的阶段必须声明是否按阶段用时求和归一化，若要证明实际时间节约另给端到端时间或重叠时序图。 |
 | **Quartz F17：功耗组成与芯粒、整系统的两种刻度**<br>[<img src="../experimental/assets/micro-2025-quartz-F17.png" alt="各应用各输入的功耗堆叠柱及chiplet power/total power双轴" width="260">](../experimental/assets/micro-2025-quartz-F17.png)<br>[读法](experimental-components-continued.md#quartz-f17) · [署名](../experimental/credits-micro-2025-quartz.md#quartz-f17) | 堆叠绝对W显示组成；若给单部件与系统总量两个可换算刻度，明示数量关系和估计方法，区别瓦特、焦耳及每任务能效。 |
 | **Quartz F16：网络活动更少但性能不一定更高**<br>[<img src="../experimental/assets/micro-2025-quartz-F16.png" alt="六种分区策略的相对NoC链路激活数量" width="260">](../experimental/assets/micro-2025-quartz-F16.png)<br>[读法](experimental-components-continued.md#quartz-f16) · [署名](../experimental/credits-micro-2025-quartz.md#quartz-f16) | 使用完全相同的分组、颜色与条件并列两种互相竞争的度量；不要只画所优化的代理指标，也不把归一化量相乘。 |
 | **Quartz F1：硬件与分区策略的累计配置对照**<br>[<img src="../experimental/assets/micro-2025-quartz-F1.png" alt="Dalorex++、Quartz硬件配旧分区、完整Quartz的归一化吞吐比较" width="260">](../experimental/assets/micro-2025-quartz-F1.png)<br>[读法](experimental-components-continued.md#quartz-f1) · [署名](../experimental/credits-micro-2025-quartz.md#quartz-f1) | 对依赖组合用累计配置分组柱，明确每一步新增项和统一基线，不能据此推导各组件独立效应。 |

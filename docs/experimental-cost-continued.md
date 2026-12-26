@@ -858,3 +858,41 @@ F10 上图为 L2 TLB 每千指令未命中数 MPKI，下图为页表遍历 PTW l
 **数据 → 画法：** 分面比较不同操作混合，图例同时编码实现与硬件假定，明确相对参照以及反转点；对数轴说明数量级差异。 对读 [Cxlalloc F1–F6 机制](../gallery/papers/asplos-2026-cxlalloc.md#图号导航)。
 
 </details>
+
+<a id="netsparse-f12"></a>
+## 原图卡：NetSparse F12 · 模拟通信-only 加速：跨数量级对数柱
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![不同属性大小和矩阵的 SAOpt、NetSparse 相对 SUOpt 通信加速柱](../experimental/assets/micro-2025-netsparse-F12.png)](../experimental/assets/micro-2025-netsparse-F12.png)
+
+**F12，物理 p11，MICRO 2025 作者托管会议排版 PDF（同非实验图），固定样本，实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-netsparse.md#netsparse-f12) · [原文](https://gergerog.github.io/files/micro25-3.pdf#page=11)。
+
+**先看图：** 虚线1×意味着什么？哪些数据低于1？为什么整体32.8×不能直接成为应用的整体加速？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.2/§9.1：SST/Merlin/DRAMSim3 的128节点、400Gbps链路、每rack16节点模型，通信实验将计算成本设为零。F12 按 K=1/16/128 属性大小分组，对 SUOpt（优化的逐项通信基准）归一化；SAOpt 是理想化的软件批处理、拼接、过滤基准，NetSparse 为硬件机制模拟配置。对数轴1×虚线是 SUOpt；例如 stokes K=1 的 SAOpt 0.1×，不是100%负增长或零。gmean 32.8× vs SUOpt、2.3×为SAOpt vs SUOpt；论文报告 NetSparse vs SAOpt 约15×。此处不是包含计算的 SpMM 端到端。
+
+**数据 → 画法：** 通信加速跨两个数量级时使用对数成组柱，显式画1×基线、标出原数值与工作负载/属性大小，不能将对数柱长度当线性差值。 同版机制图：[F1、F4–F9 以及 F11 系统拓扑](../gallery/papers/micro-2025-netsparse.md#图号导航)。
+
+</details>
+
+<a id="netsparse-f13"></a>
+## 原图卡：NetSparse F13 · 同一模拟系统的端到端强扩展与理想上限
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SpMM 128节点相对单节点端到端加速柱及理想虚线](../experimental/assets/micro-2025-netsparse-F13.png)](../experimental/assets/micro-2025-netsparse-F13.png)
+
+**F13，物理 p11，MICRO 2025 作者托管会议排版 PDF（同非实验图），固定样本，实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-netsparse.md#netsparse-f13) · [原文](https://gergerog.github.io/files/micro25-3.pdf#page=11)。
+
+**先看图：** 为什么 F12 的33×与 F13 的38×不能相乘？72×虚线是否是已经实现的系统？
+
+<details><summary>核对答案与选图建议</summary>
+
+§9.1：固定 SpMM 问题规模，从单节点到128节点的强扩展端点比较，包含 SPADE 计算，K=1 因加速器不支持而排除。F13 的三种通信方案同以单节点为分母，SUOpt平均0.7×、SAOpt 3×、NetSparse 38×，理想无通信系统72×；虚线是反事实性能上限，不是测得的系统，也不等于线性的128×。F12 分母为128节点 SUOpt 的通信-only 时间，两图分母、工作条件均不同。
+
+**数据 → 画法：** 把机制加速、应用端到端和理论上限分成独立图；只比较相同分母的柱子，若仅展示1→128两个端点则不要暗示已有中间规模数据。 同版机制图：[F1、F4–F9 以及 F11 系统拓扑](../gallery/papers/micro-2025-netsparse.md#图号导航)。
+
+</details>

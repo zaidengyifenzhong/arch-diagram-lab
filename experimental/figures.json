@@ -8266,6 +8266,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§7.1 原文：GMG 1.2×；CFD 1.8–2.3×，单 GPU 无分区因而可融合更长任务序列，多 GPU 时别名数据的依赖限制机会。TorchSWE 手工向量化基线使用 numpy.vectorize，Diffuse 相对 unfused 的几何平均1.61×，相对 Manually Fused 1.35×。不同面板纵轴不同，不能对曲线斜率或绝对高度直接横向比较。稳态与启动开销分开：F13 实为[物理 p12 的表格](https://rohany.github.io/publications/asplos2025-fusion.pdf#page=12)，8 GPU 的 standard/compiled warmup 与 break-even iterations；CG 99.44、CFD 25.21，不能把表中秒数当每轮时间。Black-Scholes 和 Jacobi 的 N/A 不等于零开销，分别涉及迅速摊销和编译与大核重叠。"
+    },
+    {
+      "id": "micro-2025-netsparse-f10",
+      "source_id": "micro-2025-netsparse",
+      "figure": "F10",
+      "physical_page": 10,
+      "asset": "assets/micro-2025-netsparse-F10.png",
+      "sha256": "673d0101191c027c2396f9237a4aeddce198f346b343ff8d9b724d8f23e43975",
+      "width": 1470,
+      "height": 354,
+      "crop_box_pdf_points": [
+        51,
+        167,
+        296,
+        226
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.1：作者在 NCSA Delta 64 OoO 核节点上进行理想化同节点核间通信，完全均衡、无网络开销；总传输量除以执行时间，再除以忽略包头的线速，得到 GPUT %。64核标注 K=128 为16.62%，K=1为2.25%；K{1,16,128} 对应4/64/512B属性。实测用于估计每个 PR 的软件开销以校准 SAOpt 模拟，不是 NetSparse 实物或跨机网络的实测。如实际存在负载不均衡和链路延迟，不能把此曲线直接移植为真实网络能力。"
+    },
+    {
+      "id": "micro-2025-netsparse-f12",
+      "source_id": "micro-2025-netsparse",
+      "figure": "F12",
+      "physical_page": 11,
+      "asset": "assets/micro-2025-netsparse-F12.png",
+      "sha256": "1385d5a415ed649ef3a400f20ddae6f5ad259df916a9cb6d6a83269de18ce5de",
+      "width": 2934,
+      "height": 657,
+      "crop_box_pdf_points": [
+        61,
+        80,
+        550,
+        189.5
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.2/§9.1：SST/Merlin/DRAMSim3 的128节点、400Gbps链路、每rack16节点模型，通信实验将计算成本设为零。F12 按 K=1/16/128 属性大小分组，对 SUOpt（优化的逐项通信基准）归一化；SAOpt 是理想化的软件批处理、拼接、过滤基准，NetSparse 为硬件机制模拟配置。对数轴1×虚线是 SUOpt；例如 stokes K=1 的 SAOpt 0.1×，不是100%负增长或零。gmean 32.8× vs SUOpt、2.3×为SAOpt vs SUOpt；论文报告 NetSparse vs SAOpt 约15×。此处不是包含计算的 SpMM 端到端。"
+    },
+    {
+      "id": "micro-2025-netsparse-f13",
+      "source_id": "micro-2025-netsparse",
+      "figure": "F13",
+      "physical_page": 11,
+      "asset": "assets/micro-2025-netsparse-F13.png",
+      "sha256": "4d1c4416d48e108c87a284a0c3e1a62f36e8d711cdc8dc2e4fbd3a2b4a3ed15f",
+      "width": 1344,
+      "height": 596,
+      "crop_box_pdf_points": [
+        326,
+        389,
+        550,
+        488.2
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§9.1：固定 SpMM 问题规模，从单节点到128节点的强扩展端点比较，包含 SPADE 计算，K=1 因加速器不支持而排除。F13 的三种通信方案同以单节点为分母，SUOpt平均0.7×、SAOpt 3×、NetSparse 38×，理想无通信系统72×；虚线是反事实性能上限，不是测得的系统，也不等于线性的128×。F12 分母为128节点 SUOpt 的通信-only 时间，两图分母、工作条件均不同。"
+    },
+    {
+      "id": "micro-2025-netsparse-f14",
+      "source_id": "micro-2025-netsparse",
+      "figure": "F14",
+      "physical_page": 11,
+      "asset": "assets/micro-2025-netsparse-F14.png",
+      "sha256": "c3d720a667e44dc97394a50696faa7d0435c7064560bbd7b848e6d6c87515faf",
+      "width": 1464,
+      "height": 363,
+      "crop_box_pdf_points": [
+        316,
+        635,
+        560,
+        695.4
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§9.1 明确指出通信与计算实际部分重叠；F14 是通信／计算时间的比例，不是互斥墙钟片段，归一化分母为图中的两类用时之和。SAOpt 主要受通信瓶颈限制，NetSparse 后 arabic、queen、uk 通信接近或小于计算，europe、stokes 仍有通信改进空间。每组都归一到100%，无法只从比例算绝对时长或推断所有时间互斥；与 F13 的独立端到端结果对照而非将堆叠份额当作实际加速比。"
     }
   ],
   "sources": {
@@ -9805,6 +9881,28 @@
       "sha256": "0eb2eba96c8a4804e454c4ca55e828ce4e612280f7f0281a4d559ca52061e1e0",
       "license_evidence": "Exact PDF p1 explicitly states Creative Commons Attribution International 4.0 License. F10–F12 panels, captions and §7 inspected; no separate third-party attribution on figures.",
       "modifications": "Whole F10–F12 cropped and rasterized at 432 dpi; figure numbers and total captions excluded, all panels/legends/labels retained. F9/F13 are tables (source links only). No experimental rerun.",
+      "provenance_type": "author_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence_page": 1
+    },
+    "micro-2025-netsparse": {
+      "title": "NetSparse: In-Network Acceleration of Distributed Sparse Kernels",
+      "authors": [
+        "Gerasimos Gerogiannis",
+        "Dimitrios Merkouriadis",
+        "Charles Block",
+        "Annus Zulfiqar",
+        "Filippos Tofalos",
+        "Muhammad Shahbaz",
+        "Josep Torrellas"
+      ],
+      "version": "Exact 17-page MICRO 2025 conference-layout author PDF; same source SHA-256 as non-experimental gallery.",
+      "doi": "10.1145/3725843.3756076",
+      "url": "https://gergerog.github.io/files/micro25-3.pdf",
+      "bytes": 1636688,
+      "sha256": "9a5f238a17a19f6f87f1c77c9d33baeed75a6136649870240d9cec3bd556e547",
+      "license_evidence": "Exact author-hosted PDF p1 explicitly states Creative Commons Attribution 4.0 International License. F10/F12–F14 figures and captions and §§8–9 inspected, no separate third-party figure credit.",
+      "modifications": "Whole F10 and F12–F14 cropped at 432 dpi, captions excluded, axes, legends and annotations unchanged; PDF not redistributed.",
       "provenance_type": "author_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_evidence_page": 1
