@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录89篇论文的385个非实验图示条目（382个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／224条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3 共45篇／161条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录89篇论文的386个非实验图示条目（383个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／224条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3 共45篇／162条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -11029,6 +11029,42 @@
       ],
       "dpi": 432,
       "review_note": "Complete Figure 3, physical p5; exact arXiv v1 explicitly CC BY 4.0; figure, caption and §§3.2–3.4 inspected, no separate third-party attribution or exception found. Illustrative/analytical definition, not experimental data."
+    },
+    {
+      "id": "arxiv-2023-obnocs-F5-c179dd019bf7d879",
+      "asset": "assets/arxiv-2023-obnocs-F5-c179dd019bf7d879.png",
+      "paper_id": "arxiv-2023-obnocs",
+      "paper_short": "ObNoCs · arXiv v1 · 样本外补充",
+      "paper_title": "ObNoCs: Protecting Network-on-Chip Fabrics Against Reverse-Engineering Attacks",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "同一互连背景下七种配置的拓扑小多图对照",
+      "category": "非实验图",
+      "pdf_page": 9,
+      "width": 2370,
+      "height": 1938,
+      "source_url": "https://arxiv.org/pdf/2307.05815v1",
+      "source_page_url": "https://arxiv.org/pdf/2307.05815v1#page=9",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and panel markers retained; caption excluded; no redraw or recoloring.",
+      "attribution": "Dipal Halder, Maneesh Merugu, Sandip Ray. ObNoCs: Protecting Network-on-Chip Fabrics Against Reverse-Engineering Attacks. Version: arXiv:2307.05815v1, 11 July 2023, 21-page preprint. DOI: https://doi.org/10.48550/arXiv.2307.05815. Source: https://arxiv.org/pdf/2307.05815v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and panel markers retained; caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "ObNoCs F5：(a)全局树形互连及R1局部放大，(b)–(g)六种替代配置，保留节点及彩色连接。",
+      "source_note": "图注将(a)标作原始拓扑，(b)–(g)为六种替代合法功能拓扑；p10正文称全图展示24种合法拓扑中的七种（含原始），因此不是七个按时序串行阶段，也不是穷举。原图p9底部文字同时提到非功能拓扑，与图注“其余六种合法功能”存在表述张力；p10说明及图注支持六个替代合法例子，不据此判定其余17种或每种功能。局部放大文字列R6，图中节点标R5，p10正文也列R5，保留差异。彩色箭头是连接身份，用相同节点位置隔离变化部分，不是实测带宽或安全性证明。",
+      "sha256": "c179dd019bf7d87912344e755156b10428caa176f1cfe56694da64c4b853e7da",
+      "source_pdf_sha256": "319119e7a0dd235c67c4c3a608b1b39aa8017e734e2027e29f31fcfc61c5bed4",
+      "license_evidence_url": "https://arxiv.org/abs/2307.05815v1",
+      "size_bytes": 290863,
+      "git_blob_sha": "4451b3f55818d700f1357f6c947e6911c8e1edba",
+      "source_version": "arXiv:2307.05815v1, 11 July 2023, 21-page preprint",
+      "crop_box_pdf_points": [
+        46,
+        82,
+        441,
+        405
+      ],
+      "dpi": 432,
+      "review_note": "Complete F5, physical p9; exact arXiv v1 CC BY 4.0 declaration, figure, caption, p9–10 inspected; no separate third-party attribution or restriction. Explanatory alternative topologies; retained R6/R5 and caption/text discrepancies."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."

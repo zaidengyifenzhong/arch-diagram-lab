@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **113 个案例、284 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **114 个案例、285 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -11,7 +11,7 @@
 | 问题入口 | 一张原图预览 |
 |---|---|
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2024-chiplet-gym-F4-642707cba2ef3d58.png" alt="Chiplet-Gym F4：四种AI芯粒与HBM布置，标出示例最远路径7、7、6、3 hops。" width="240">](design-browse.md#browse-hardware-tool) |
-| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2025-scalesim-v3-F4-b857b00e2fdfcba0.png" alt="SCALE-Sim v3 F4：左图输入矩阵按行连接共享L2及多个L1；右图权重矩阵按列连接共享L2及多个L1。" width="240">](design-browse.md#browse-structure) |
+| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2023-obnocs-F5-c179dd019bf7d879.png" alt="ObNoCs F5：(a)全局树形互连及R1局部放大，(b)–(g)六种替代配置，保留节点及彩色连接。" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2025-scalesim-v3-F2-705c0ea43af3629b.png" alt="SCALE-Sim v3 F2：同样的四核网格分别沿Sr／Sc、Sr／T和T／Sc分区。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/atc2025-asterinas-F3-2d7d2d3b5cd364f9.png" alt="Asterinas F3：左侧OSTD资源接口，右侧任务上下文与处理系统调用流程。" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-beyond-binary-F2-e6771cb00ba26762.png" alt="Beyond Binary F2：35%运行占用、15%队首需求、20%优先级余量、30%虚拟剩余，及freeness公式。" width="240">](design-browse-runtime.md#browse-state-cards) |
@@ -23,7 +23,7 @@
 - [硬件组织、接口与工作划分](design-organization.md)：66 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
-- [数据表示、存储层次与处理路径](design-data-paths.md)：23 张完整原图卡。
+- [数据表示、存储层次与处理路径](design-data-paths.md)：24 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [读图练习](exercises.md)
 
@@ -1022,3 +1022,6 @@
 
 <a id="beyond-binary-virtual-capacity"></a>
 [beyond-binary-virtual-capacity](design-data-paths.md#beyond-binary-virtual-capacity)
+
+<a id="obnocs-topology-small-multiples"></a>
+[obnocs-topology-small-multiples](design-data-paths.md#obnocs-topology-small-multiples)

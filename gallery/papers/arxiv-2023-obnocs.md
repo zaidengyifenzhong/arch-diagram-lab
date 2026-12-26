@@ -6,7 +6,7 @@
 
 [固定 PDF](https://arxiv.org/pdf/2307.05815v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2307.05815v1) · [DOI](https://doi.org/10.48550/arXiv.2307.05815)。PDF 2,114,147 字节，SHA-256 `319119e7a0dd235c67c4c3a608b1b39aa8017e734e2027e29f31fcfc61c5bed4`；PDF 不随库发布。
 
-[图号导航 F1](#f1) · [F2](#f2) · [F4](#f4) · [F9](#f9)
+[图号导航 F1](#f1) · [F2](#f2) · [F4](#f4) · [F5](#f5) · [F9](#f9)
 
 ## F1
 
@@ -49,6 +49,20 @@ F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一
 署名：Dipal Halder, Maneesh Merugu, Sandip Ray. ObNoCs: Protecting Network-on-Chip Fabrics Against Reverse-Engineering Attacks. Version: arXiv:2307.05815v1, 11 July 2023, 21-page preprint. DOI: https://doi.org/10.48550/arXiv.2307.05815. Source: https://arxiv.org/pdf/2307.05815v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and panel markers retained; caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[57, 82, 432, 224]` PDF点；432 dpi；2250×852；PNG SHA-256 `23963d26da98884ff38e94ac68411737597d210ce16ab389d69f75a41b08e3c7`。
+
+## F5
+
+**非实验图 · 同一互连背景下七种配置的拓扑小多图对照**
+
+![ObNoCs F5：(a)全局树形互连及R1局部放大，(b)–(g)六种替代配置，保留节点及彩色连接。](../assets/arxiv-2023-obnocs-F5-c179dd019bf7d879.png)
+
+[原文物理 p9](https://arxiv.org/pdf/2307.05815v1#page=9) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-data-paths.md#obnocs-topology-small-multiples)
+
+图注将(a)标作原始拓扑，(b)–(g)为六种替代合法功能拓扑；p10正文称全图展示24种合法拓扑中的七种（含原始），因此不是七个按时序串行阶段，也不是穷举。原图p9底部文字同时提到非功能拓扑，与图注“其余六种合法功能”存在表述张力；p10说明及图注支持六个替代合法例子，不据此判定其余17种或每种功能。局部放大文字列R6，图中节点标R5，p10正文也列R5，保留差异。彩色箭头是连接身份，用相同节点位置隔离变化部分，不是实测带宽或安全性证明。
+
+署名：Dipal Halder, Maneesh Merugu, Sandip Ray. ObNoCs: Protecting Network-on-Chip Fabrics Against Reverse-Engineering Attacks. Version: arXiv:2307.05815v1, 11 July 2023, 21-page preprint. DOI: https://doi.org/10.48550/arXiv.2307.05815. Source: https://arxiv.org/pdf/2307.05815v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and panel markers retained; caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[46, 82, 441, 405]` PDF点；432 dpi；2370×1938；PNG SHA-256 `c179dd019bf7d87912344e755156b10428caa176f1cfe56694da64c4b853e7da`。
 
 ## F9
 

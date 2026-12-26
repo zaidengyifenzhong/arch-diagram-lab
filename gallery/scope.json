@@ -385,7 +385,8 @@
     "arxiv-2025-scalesim-v3-F6-a38ed3a61d0092bd",
     "arxiv-2025-scalesim-v3-F11-9434081c343d5f62",
     "arxiv-2026-beyond-binary-F2-e6771cb00ba26762",
-    "arxiv-2026-beyond-binary-F3-9e8d19b20a4a56b6"
+    "arxiv-2026-beyond-binary-F3-9e8d19b20a4a56b6",
+    "arxiv-2023-obnocs-F5-c179dd019bf7d879"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -425,8 +426,8 @@
   ],
   "coverage": {
     "papers": 89,
-    "entries": 385,
-    "original_figure_entries": 382,
+    "entries": 386,
+    "original_figure_entries": 383,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -832,6 +833,7 @@
         1,
         2,
         4,
+        5,
         9
       ]
     },

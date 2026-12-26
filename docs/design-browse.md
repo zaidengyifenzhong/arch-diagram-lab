@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 113 个案例、284 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 114 个案例、285 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -49,6 +49,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **同一互连背景下七种配置的拓扑小多图对照**<br>[<img src="../gallery/assets/arxiv-2023-obnocs-F5-c179dd019bf7d879.png" alt="ObNoCs F5：(a)全局树形互连及R1局部放大，(b)–(g)六种替代配置，保留节点及彩色连接。" width="240">](../gallery/papers/arxiv-2023-obnocs.md#f5)<br>[F5 · p9 · 署名与许可](../gallery/papers/arxiv-2023-obnocs.md#f5) · [读法](design-data-paths.md#obnocs-topology-small-multiples) | 用同一背景、同一节点位置及同色连接对比结构候选，把唯一变化区域放大；注明展示的是候选子集。实际行为、资源与时序用后续证据分图呈现。 |
 | **同一行和同一列各共享什么？它是不是一张完整的芯片布局图？**<br>[<img src="../gallery/assets/arxiv-2025-scalesim-v3-F4-b857b00e2fdfcba0.png" alt="SCALE-Sim v3 F4：左图输入矩阵按行连接共享L2及多个L1；右图权重矩阵按列连接共享L2及多个L1。" width="240">](../gallery/papers/arxiv-2025-scalesim-v3.md#f4)<br>[F4 · p4 · 来源](../gallery/papers/arxiv-2025-scalesim-v3.md#f4) · [读法](design-data-paths.md#scale-sim-v3-target-mapping) | 共享边界要用一个L2连向多个本地L1而非画多个独立L2；标出分区沿哪个轴复用，再单列带宽与等待实验。 |
 | **绿色设备驱动如何到达底部的外设？**<br>[<img src="../gallery/assets/atc2025-asterinas-F4-492aedf0f037e8ef.png" alt="Asterinas F4：用户进程、OSTD外框、Asterinas服务、底层设备与资源的双向接口。" width="240">](../gallery/papers/atc2025-asterinas.md#f4)<br>[F4 · p8 · 原图与署名](../gallery/papers/atc2025-asterinas.md#f4) · [读法](design-data-paths.md#asterinas-trust-vs-tool) | 总览图保留用户、内核服务、受信接口、硬件四层；用连接对应责任而不是用框面积表示运行开销。 |
 | **右边的非TCB是否搬到了另一个硬件地址空间？**<br>[<img src="../gallery/assets/atc2025-asterinas-F1-12de5e6aa2fcd3dc.png" alt="Asterinas F1：单体内核、微内核和framekernel三种组织，TCB与非TCB颜色、快慢路径。" width="240">](../gallery/papers/atc2025-asterinas.md#f1)<br>[F1 · p2 · 原图与署名](../gallery/papers/atc2025-asterinas.md#f1) · [读法](design-data-paths.md#asterinas-trust-vs-tool) | 对比体系结构时保持三组App及层序一致，以颜色表示信任角色，以线型区分调用方式；不要把示意路径速度当作基准数值。 |
