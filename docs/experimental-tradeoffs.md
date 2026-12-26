@@ -497,3 +497,117 @@
 **数据 → 画法：** 在明确性能约束的前提下分面展示资源、功耗、面积，直接标百分比并注明各自分母和估算模型。 对读 [ATR 的生命周期、寄存器释放和重命名结构示意](../gallery/papers/micro-2025-atr.md#图号导航)。
 
 </details>
+
+<a id="cheri-simt-f6"></a>
+## 原图卡：CHERI-SIMT F6｜执行频率长尾与按操作分类
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![以全部执行指令为分母的 CHERI 指令频率对数柱图](../experimental/assets/asplos-2026-naylor-F6.png)](../experimental/assets/asplos-2026-naylor-F6.png)
+
+**F6，物理 p7，ASPLOS 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-naylor.md#cheri-simt-f6) · [原文](https://www.cl.cam.ac.uk/~tmj32/papers/docs/naylor26-asplos.pdf#page=7)。
+
+**先看图：** 约10%的最高频操作与0.1%的低频操作能否从柱高差直接算倍数？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注采用全部执行指令作为分母，纵轴为对数（0.1%、1%、10%、100%）；这是在§4的单SM FPGA 原型及14种 NoCL 工作负载上的平均频率，不是仅在 CHERI 指令内部归一化的构成。图注称未列出的 CHERI 指令在所分析负载中未执行；这不证明不同程序也不会执行。正文用频率长尾解释资源分配的设计方向，但图不能单独证明资源开销或内存保护强度。
+
+**数据 → 画法：** 跨数量级的离散类别用对数柱；注记未列出的零频率和分母，避免把对数柱长当成线性份额。 对读 [CHERI-SIMT 的单 SM 评估系统](../gallery/papers/asplos-2026-naylor.md#f9)。
+
+</details>
+
+<a id="cheri-simt-f10"></a>
+## 原图卡：CHERI-SIMT F10｜压缩后向量寄存器比例
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![14个负载下通用寄存器与能力元数据寄存器的未压缩向量比例对照](../experimental/assets/asplos-2026-naylor-F10.png)](../experimental/assets/asplos-2026-naylor-F10.png)
+
+**F10，物理 p10，ASPLOS 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-naylor.md#cheri-simt-f10) · [原文](https://www.cl.cam.ac.uk/~tmj32/papers/docs/naylor26-asplos.pdf#page=10)。
+
+**先看图：** 红柱接近0是否表示能力元数据占用的所有存储都接近0？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3：纵轴是寄存器值中需要以未压缩向量留在共享VRF的比例；其余可用SRF中的紧凑标量表示。通用寄存器、能力元数据寄存器及元数据加NVO是三类对照，不是互斥组成，不能相加。NVO后只有BlkStencil元数据仍需要VRF空间；正文认为额外存储主要为SRF，约为基线寄存器文件存储14%。红色0不意味着不需要存储或没有运行时开销。
+
+**数据 → 画法：** 三种数据表示的比例比较用并列柱，明确分母是值而不是字节或面积，突出罕见例外并配独立容量图。 对读 [CHERI-SIMT 的单 SM 评估系统](../gallery/papers/asplos-2026-naylor.md#f9)。
+
+</details>
+
+<a id="cheri-simt-f11"></a>
+## 原图卡：CHERI-SIMT F11｜寄存器容量的实测需求边界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![每线程用于持有能力的寄存器数量绝对值柱图](../experimental/assets/asplos-2026-naylor-F11.png)](../experimental/assets/asplos-2026-naylor-F11.png)
+
+**F11，物理 p10，ASPLOS 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-naylor.md#cheri-simt-f11) · [原文](https://www.cl.cam.ac.uk/~tmj32/papers/docs/naylor26-asplos.pdf#page=10)。
+
+**先看图：** 所有柱低于16，能不能直接证明所有GPU应用只需要一半能力寄存器？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3：每线程总计32个寄存器。分析的14个NoCL benchmark中，没有一个使用超过半数寄存器来持有能力。作者据此提出附带编译器支持的容量调整，估计寄存器文件额外存储可从14%降到7%；这个7%是条件化估计，并非图中每个负载实测的存储比例，更非商用GPU的普遍上界。
+
+**数据 → 画法：** 绝对容量需求用柱图配硬件容量参照线；预期减配收益单独说明条件，不等于已验证的新配置。 对读 [CHERI-SIMT 的单 SM 评估系统](../gallery/papers/asplos-2026-naylor.md#f9)。
+
+</details>
+
+<a id="cheri-simt-f12"></a>
+## 原图卡：CHERI-SIMT F12｜带宽使用量不是带宽上限
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![基线与优化版本在14个NoCL负载下的DRAM带宽使用量柱图](../experimental/assets/asplos-2026-naylor-F12.png)](../experimental/assets/asplos-2026-naylor-F12.png)
+
+**F12，物理 p10，ASPLOS 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-naylor.md#cheri-simt-f12) · [原文](https://www.cl.cam.ac.uk/~tmj32/papers/docs/naylor26-asplos.pdf#page=10)。
+
+**先看图：** 两组柱接近，是否说明多SM商用GPU内存开销为零？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1、4.4：Stratix-10 FPGA 上单个SIMTight SM、DDR4、64 warps ×32线程、无缓存；基线没有CHERI，优化版采用多项优化。图报告DRAM使用率的绝对速率 GB/s，不是流量总字节或可达峰值百分比。BlkStencil的优化版柱更高，其余多接近；作者对多SM和缓存的推断是外推而非实验验证。
+
+**数据 → 画法：** 绝对带宽对照保留GB/s与硬件配置；若要说明额外总流量，另呈现字节数或同周期的测量，不能把使用速率当作开销全貌。 对读 [CHERI-SIMT 的单 SM 评估系统](../gallery/papers/asplos-2026-naylor.md#f9)。
+
+</details>
+
+<a id="cheri-simt-f13"></a>
+## 原图卡：CHERI-SIMT F13｜周期与退休指令开销
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![14个负载优化CHERI相对基线的周期和退休指令开销并列柱](../experimental/assets/asplos-2026-naylor-F13.png)](../experimental/assets/asplos-2026-naylor-F13.png)
+
+**F13，物理 p10，ASPLOS 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-naylor.md#cheri-simt-f13) · [原文](https://www.cl.cam.ac.uk/~tmj32/papers/docs/naylor26-asplos.pdf#page=10)。
+
+**先看图：** 1.6%几何平均周期开销与退休指令开销可以相加吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.5：优化CHERI相对无CHERI基线；正文报告周期数几何平均开销1.6%，BlkStencil为显著例外。Cycles与Instructions Retired分别由各自基线归一化，表示不同测量量纲；不能相加，也不能只凭指令数差推得周期差。实验仅单SM FPGA 原型条件。这不是针对安全攻击成功率的评估，也不应外推成适用于全部商用GPU、全部工作负载的开销。
+
+**数据 → 画法：** 把不同分母的开销用同组并列柱对照并分别标名、注明汇总方法；有离群值时保留逐负载结果。 对读 [CHERI-SIMT 的单 SM 评估系统](../gallery/papers/asplos-2026-naylor.md#f9)。
+
+</details>
+
+<a id="cheri-simt-f14"></a>
+## 原图卡：CHERI-SIMT F14｜软件方案完整版本与单因素对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![同一组NoCL负载的Rust完整版本相对C++执行时间开销](../experimental/assets/asplos-2026-naylor-F14.png)](../experimental/assets/asplos-2026-naylor-F14.png)
+
+**F14，物理 p11，ASPLOS 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-naylor.md#cheri-simt-f14) · [原文](https://www.cl.cam.ac.uk/~tmj32/papers/docs/naylor26-asplos.pdf#page=11)。
+
+**先看图：** 46%平均开销能否与 F13 的1.6%直接算出所有硬件和软件安全机制的普遍性能差？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.7：C++和实验性Rust移植均基于LLVM 19.1.7；图将完整Rust与用于分析的移除边界检查版本相对于C++执行时间对比，文字报告几何平均Rust开销46%、边界检查贡献34%开销。该移植的并行线程语义有局限，不能把两者视为同等完整安全保证；F13 的原型配置和工具链另有差别。因此不能直接将两平均值相除作为安全机制的一般优势，也不把柱间差解释成两个独立可累加的阶段。
+
+**数据 → 画法：** 对照图明确实验分组和约束、共同分母与聚合方式；对不同语言或工具链的结果做语义等价性说明，而非简单排名。 对读 [CHERI-SIMT 的单 SM 评估系统](../gallery/papers/asplos-2026-naylor.md#f9)。
+
+</details>

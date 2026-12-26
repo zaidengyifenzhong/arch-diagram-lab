@@ -9273,6 +9273,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.6：以280寄存器 baseline 的IPC为参照，约束性能损失在3%以内；atomic 要204个寄存器（减少27.1%），nonspec-ER 212（24.3%），combined 196（30%）。运行功率与核心面积是 McPAT 分析，atomic分别5.5%/2.7%、combined 5.5%/2.9%。三面板纵轴分别到40%、10%、5%，且分母分别为寄存器数、运行功率、核心面积；不可把资源减少相加或称为真机功耗测量。"
+    },
+    {
+      "id": "asplos-2026-naylor-f6",
+      "source_id": "asplos-2026-naylor",
+      "figure": "F6",
+      "physical_page": 7,
+      "asset": "assets/asplos-2026-naylor-F6.png",
+      "sha256": "4e77f83fdb096904188812740caa774dbd77da58bcd7616dd6564af6720a89a9",
+      "width": 1470,
+      "height": 582,
+      "crop_box_pdf_points": [
+        50,
+        73,
+        295,
+        170
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注采用全部执行指令作为分母，纵轴为对数（0.1%、1%、10%、100%）；这是在§4的单SM FPGA 原型及14种 NoCL 工作负载上的平均频率，不是仅在 CHERI 指令内部归一化的构成。图注称未列出的 CHERI 指令在所分析负载中未执行；这不证明不同程序也不会执行。正文用频率长尾解释资源分配的设计方向，但图不能单独证明资源开销或内存保护强度。"
+    },
+    {
+      "id": "asplos-2026-naylor-f10",
+      "source_id": "asplos-2026-naylor",
+      "figure": "F10",
+      "physical_page": 10,
+      "asset": "assets/asplos-2026-naylor-F10.png",
+      "sha256": "c20557c29a934c09fe8f8570352739f06fab1b4e9442963a9049ec6c0d015b9e",
+      "width": 1470,
+      "height": 594,
+      "crop_box_pdf_points": [
+        50,
+        71,
+        295,
+        170
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3：纵轴是寄存器值中需要以未压缩向量留在共享VRF的比例；其余可用SRF中的紧凑标量表示。通用寄存器、能力元数据寄存器及元数据加NVO是三类对照，不是互斥组成，不能相加。NVO后只有BlkStencil元数据仍需要VRF空间；正文认为额外存储主要为SRF，约为基线寄存器文件存储14%。红色0不意味着不需要存储或没有运行时开销。"
+    },
+    {
+      "id": "asplos-2026-naylor-f11",
+      "source_id": "asplos-2026-naylor",
+      "figure": "F11",
+      "physical_page": 10,
+      "asset": "assets/asplos-2026-naylor-F11.png",
+      "sha256": "31d2e0fbeb9f80a4295d1f7ec093a9106b4a7e631f5546d8a5cf82f28c2fca58",
+      "width": 1470,
+      "height": 582,
+      "crop_box_pdf_points": [
+        50,
+        248,
+        295,
+        345
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3：每线程总计32个寄存器。分析的14个NoCL benchmark中，没有一个使用超过半数寄存器来持有能力。作者据此提出附带编译器支持的容量调整，估计寄存器文件额外存储可从14%降到7%；这个7%是条件化估计，并非图中每个负载实测的存储比例，更非商用GPU的普遍上界。"
+    },
+    {
+      "id": "asplos-2026-naylor-f12",
+      "source_id": "asplos-2026-naylor",
+      "figure": "F12",
+      "physical_page": 10,
+      "asset": "assets/asplos-2026-naylor-F12.png",
+      "sha256": "8a6707c79b3244d659a9274fd36769657d817df202171639028f249b14264186",
+      "width": 1476,
+      "height": 606,
+      "crop_box_pdf_points": [
+        314,
+        69,
+        560,
+        170
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1、4.4：Stratix-10 FPGA 上单个SIMTight SM、DDR4、64 warps ×32线程、无缓存；基线没有CHERI，优化版采用多项优化。图报告DRAM使用率的绝对速率 GB/s，不是流量总字节或可达峰值百分比。BlkStencil的优化版柱更高，其余多接近；作者对多SM和缓存的推断是外推而非实验验证。"
+    },
+    {
+      "id": "asplos-2026-naylor-f13",
+      "source_id": "asplos-2026-naylor",
+      "figure": "F13",
+      "physical_page": 10,
+      "asset": "assets/asplos-2026-naylor-F13.png",
+      "sha256": "10138ae9acc8a4e89a75c06ca00c8eea3d2bf415598b59c3f856edec2d682048",
+      "width": 1476,
+      "height": 606,
+      "crop_box_pdf_points": [
+        314,
+        196,
+        560,
+        297
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.5：优化CHERI相对无CHERI基线；正文报告周期数几何平均开销1.6%，BlkStencil为显著例外。Cycles与Instructions Retired分别由各自基线归一化，表示不同测量量纲；不能相加，也不能只凭指令数差推得周期差。实验仅单SM FPGA 原型条件。这不是针对安全攻击成功率的评估，也不应外推成适用于全部商用GPU、全部工作负载的开销。"
+    },
+    {
+      "id": "asplos-2026-naylor-f14",
+      "source_id": "asplos-2026-naylor",
+      "figure": "F14",
+      "physical_page": 11,
+      "asset": "assets/asplos-2026-naylor-F14.png",
+      "sha256": "3187e2edd9a04bec4ebdb5127ef44eab11055aecc7ab7ac22a1741b62cdce48d",
+      "width": 1476,
+      "height": 606,
+      "crop_box_pdf_points": [
+        314,
+        69,
+        560,
+        170
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.7：C++和实验性Rust移植均基于LLVM 19.1.7；图将完整Rust与用于分析的移除边界检查版本相对于C++执行时间对比，文字报告几何平均Rust开销46%、边界检查贡献34%开销。该移植的并行线程语义有局限，不能把两者视为同等完整安全保证；F13 的原型配置和工具链另有差别。因此不能直接将两平均值相除作为安全机制的一般优势，也不把柱间差解释成两个独立可累加的阶段。"
     }
   ],
   "sources": {
@@ -10918,6 +11032,27 @@
       "sha256": "6af8ca4e8c245d6a55d26cdd2f0400120a9ec05341494259097d4b327180b94a",
       "license_evidence": "Exact p1 CC BY 4.0; F1,F4,F6,F10–15 figures/captions and sections 1,3.1–3.2,4.4,5.1–5.6 inspected.",
       "modifications": "Whole F1,F4,F6,F10–15 cropped at 432 dpi excluding numbered captions and adjacent text.",
+      "provenance_type": "author_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence_page": 1
+    },
+    "asplos-2026-naylor": {
+      "title": "CHERI-SIMT: Implementing Capability Memory Protection in GPUs",
+      "authors": [
+        "Matthew Naylor",
+        "Alexandre Joannou",
+        "A. Theodore Markettos",
+        "Paul Metzger",
+        "Simon W. Moore",
+        "Timothy M. Jones"
+      ],
+      "version": "Exact frozen author-hosted ACM-layout 17-page conference manuscript; publisher binary equivalence not asserted.",
+      "doi": "10.1145/3760250.3762234",
+      "url": "https://www.cl.cam.ac.uk/~tmj32/papers/docs/naylor26-asplos.pdf",
+      "bytes": 1237866,
+      "sha256": "44b526baa9ff8db9bee6da5677020b7b85af8d1acab9dfb615bda310ceddc0b7",
+      "license_evidence": "Exact PDF p1 CC BY 4.0; F6 and F10–14 figure/caption and sections 3.2–3.3,4.1,4.3–4.7 inspected. Prior-system diagram and textual feature tables not imported in this batch.",
+      "modifications": "Whole F6,F10–14 cropped at 432 dpi excluding numbered captions and adjacent prose.",
       "provenance_type": "author_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_evidence_page": 1

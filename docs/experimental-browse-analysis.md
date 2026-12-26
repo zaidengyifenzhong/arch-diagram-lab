@@ -11,6 +11,8 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **CHERI-SIMT F10｜压缩后向量寄存器比例**<br>[<img src="../experimental/assets/asplos-2026-naylor-F10.png" alt="14个负载下通用寄存器与能力元数据寄存器的未压缩向量比例对照" width="260">](../experimental/assets/asplos-2026-naylor-F10.png)<br>[读法](experimental-tradeoffs.md#cheri-simt-f10) · [署名](../experimental/credits-asplos-2026-naylor.md#cheri-simt-f10) | 三种数据表示的比例比较用并列柱，明确分母是值而不是字节或面积，突出罕见例外并配独立容量图。 |
+| **CHERI-SIMT F6｜执行频率长尾与按操作分类**<br>[<img src="../experimental/assets/asplos-2026-naylor-F6.png" alt="以全部执行指令为分母的 CHERI 指令频率对数柱图" width="260">](../experimental/assets/asplos-2026-naylor-F6.png)<br>[读法](experimental-tradeoffs.md#cheri-simt-f6) · [署名](../experimental/credits-asplos-2026-naylor.md#cheri-simt-f6) | 跨数量级的离散类别用对数柱；注记未列出的零频率和分母，避免把对数柱长当成线性份额。 |
 | **ATR F14｜以共同起点比较三种事件的平均间隔**<br>[<img src="../experimental/assets/micro-2025-atr-F14.png" alt="每个工作负载从I1 rename到I3 redefine、I2 consumed、I3 commit的三柱周期" width="260">](../experimental/assets/micro-2025-atr-F14.png)<br>[读法](experimental-tradeoffs.md#atr-f14) · [署名](../experimental/credits-micro-2025-atr.md#atr-f14) | 共有起点的多个时间间隔用并列柱，不用堆叠；若研究尾部或使能条件，补充配对事件分布而非仅平均。 |
 | **ATR F12｜计数器宽度来自消费者分布**<br>[<img src="../experimental/assets/micro-2025-atr-F12.png" alt="整数和浮点负载中原子区域消费者数的100%堆叠柱" width="260">](../experimental/assets/micro-2025-atr-F12.png)<br>[读法](experimental-tradeoffs.md#atr-f12) · [署名](../experimental/credits-micro-2025-atr.md#atr-f12) | 离散小计数分布使用100%堆叠，保留长尾7+及未展示的类别说明，另用敏感性实验验证硬件容量选择。 |
 | **ATR F6｜三个重叠条件的覆盖率**<br>[<img src="../experimental/assets/micro-2025-atr-F6.png" alt="两组负载的无分支、无异常和原子区域比例柱状对照" width="260">](../experimental/assets/micro-2025-atr-F6.png)<br>[读法](experimental-tradeoffs.md#atr-f6) · [署名](../experimental/credits-micro-2025-atr.md#atr-f6) | 有重叠或包含关系的条件使用并列比例柱，不用堆叠；明确总数分母，并标明交集语义。 |

@@ -201,3 +201,9 @@
 | ATR F13｜增加重定义逻辑延迟的敏感性 | 将机制选项与流水延迟作为两层图例，单独保留时钟频率和墙钟性能口径；不可由 IPC 不变推出频率不变。 | [ATR F13](experimental-tradeoffs.md#atr-f13) |
 | ATR F14｜以共同起点比较三种事件的平均间隔 | 共有起点的多个时间间隔用并列柱，不用堆叠；若研究尾部或使能条件，补充配对事件分布而非仅平均。 | [ATR F14](experimental-tradeoffs.md#atr-f14) |
 | ATR F15｜同性能约束下的硬件资源收益 | 在明确性能约束的前提下分面展示资源、功耗、面积，直接标百分比并注明各自分母和估算模型。 | [ATR F15](experimental-tradeoffs.md#atr-f15) |
+| CHERI-SIMT F6｜执行频率长尾与按操作分类 | 跨数量级的离散类别用对数柱；注记未列出的零频率和分母，避免把对数柱长当成线性份额。 | [CHERI-SIMT F6](experimental-tradeoffs.md#cheri-simt-f6) |
+| CHERI-SIMT F10｜压缩后向量寄存器比例 | 三种数据表示的比例比较用并列柱，明确分母是值而不是字节或面积，突出罕见例外并配独立容量图。 | [CHERI-SIMT F10](experimental-tradeoffs.md#cheri-simt-f10) |
+| CHERI-SIMT F11｜寄存器容量的实测需求边界 | 绝对容量需求用柱图配硬件容量参照线；预期减配收益单独说明条件，不等于已验证的新配置。 | [CHERI-SIMT F11](experimental-tradeoffs.md#cheri-simt-f11) |
+| CHERI-SIMT F12｜带宽使用量不是带宽上限 | 绝对带宽对照保留GB/s与硬件配置；若要说明额外总流量，另呈现字节数或同周期的测量，不能把使用速率当作开销全貌。 | [CHERI-SIMT F12](experimental-tradeoffs.md#cheri-simt-f12) |
+| CHERI-SIMT F13｜周期与退休指令开销 | 把不同分母的开销用同组并列柱对照并分别标名、注明汇总方法；有离群值时保留逐负载结果。 | [CHERI-SIMT F13](experimental-tradeoffs.md#cheri-simt-f13) |
+| CHERI-SIMT F14｜软件方案完整版本与单因素对照 | 对照图明确实验分组和约束、共同分母与聚合方式；对不同语言或工具链的结果做语义等价性说明，而非简单排名。 | [CHERI-SIMT F14](experimental-tradeoffs.md#cheri-simt-f14) |

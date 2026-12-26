@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **488 张实验原图（80 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **494 张实验原图（81 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -11,8 +11,8 @@
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/isca-2026-revelator-F10.png" alt="相对PTW解出时刻的CDF，及已入L2数据停留时长直方图" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/asplos-2026-step-F8.png" alt="两排共享 tile size 横轴的周期数与片外内存流量对照散点图" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/asplos-2025-pccheck-F14.png" alt="OPT-1.3B检查点缓冲容量与p1/p8/p16分块的吞吐折线" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/micro-2025-atr-F14.png" alt="每个工作负载从I1 rename到I3 redefine、I2 consumed、I3 commit的三柱周期" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/micro-2025-atr-F15.png" alt="寄存器数量、运行时功率和核心面积三幅改善比例图" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/asplos-2026-naylor-F10.png" alt="14个负载下通用寄存器与能力元数据寄存器的未压缩向量比例对照" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/asplos-2026-naylor-F14.png" alt="同一组NoCL负载的Rust完整版本相对C++执行时间开销" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -31,7 +31,7 @@
 - [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：62 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：57 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：47 张完整原图。
-- [参数、性能与资源取舍](experimental-tradeoffs.md)：26 张完整原图。
+- [参数、性能与资源取舍](experimental-tradeoffs.md)：32 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -1855,6 +1855,24 @@
 
 <a id="atr-f15"></a>
 [atr-f15](experimental-tradeoffs.md#atr-f15)
+
+<a id="cheri-simt-f6"></a>
+[cheri-simt-f6](experimental-tradeoffs.md#cheri-simt-f6)
+
+<a id="cheri-simt-f10"></a>
+[cheri-simt-f10](experimental-tradeoffs.md#cheri-simt-f10)
+
+<a id="cheri-simt-f11"></a>
+[cheri-simt-f11](experimental-tradeoffs.md#cheri-simt-f11)
+
+<a id="cheri-simt-f12"></a>
+[cheri-simt-f12](experimental-tradeoffs.md#cheri-simt-f12)
+
+<a id="cheri-simt-f13"></a>
+[cheri-simt-f13](experimental-tradeoffs.md#cheri-simt-f13)
+
+<a id="cheri-simt-f14"></a>
+[cheri-simt-f14](experimental-tradeoffs.md#cheri-simt-f14)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

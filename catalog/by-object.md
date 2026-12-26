@@ -51,6 +51,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [操作系统、内存分配与硬件管理层](#experimental-object-操作系统、内存分配与硬件管理层) | 2／9 | 0／0 | ASTERINAS: A Linux ABI-Compatible, Rust-Based Framekernel OS with a Small and Sound TCB · [F5](../docs/experimental-sensitivity-reliability.md#asterinas-f5) |
 | [并发与故障语义模型](#experimental-object-并发与故障语义模型) | 1／1 | 0／0 | A Programming Model for Disaggregated Memory over CXL · [F5](../docs/experimental-cost-continued.md#cxl0-f5) |
 | [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 5／36 | 4／24 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-cost.md#redon-f11) |
+| [内存保护与资源隔离构件](#experimental-object-内存保护与资源隔离构件) | 1／6 | 0／0 | CHERI-SIMT: Implementing Capability Memory Protection in GPUs · [F6](../docs/experimental-tradeoffs.md#cheri-simt-f6) |
 | [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 1／10 | 2／17 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-components.md#crest-f14) |
 | [文件、存储与缓存软件](#experimental-object-文件、存储与缓存软件) | 0／0 | 3／28 | A Logically Disaggregated Cache for Replicated Storage Systems · [F10](../docs/experimental-sensitivity.md#ldc-f10) |
 | [程序与网络分析、测试、追踪工具](#experimental-object-程序与网络分析、测试、追踪工具) | 2／15 | 0／0 | Nugget: Portable Program Snippets · [F2](../docs/experimental-cost-continued.md#nugget-f2) |
@@ -72,7 +73,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 - [操作系统、内存分配与硬件管理层（3 篇）](#object-操作系统、内存分配与硬件管理层) · 含实验原图
 - [并发与故障语义模型（1 篇）](#object-并发与故障语义模型) · 含实验原图
 - [专用加速器与可重构/存内计算平台（11 篇）](#object-专用加速器与可重构-存内计算平台) · 含实验原图
-- [内存保护与资源隔离构件（3 篇）](#object-内存保护与资源隔离构件)
+- [内存保护与资源隔离构件（3 篇）](#object-内存保护与资源隔离构件) · 含实验原图
 - [分布式协议与协调构件（3 篇）](#object-分布式协议与协调构件) · 含实验原图
 - [文件、存储与缓存软件（4 篇）](#object-文件、存储与缓存软件) · 含实验原图
 - [程序与网络分析、测试、追踪工具（6 篇）](#object-程序与网络分析、测试、追踪工具) · 含实验原图
@@ -346,6 +347,14 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | CHERI-SIMT: Implementing Capability Memory Protection in GPUs<br>`asplos-2026-naylor` | CHERI-SIMT GPU能力内存保护构件 | [F1](../gallery/papers/asplos-2026-naylor.md#f1) · [F3](../gallery/papers/asplos-2026-naylor.md#f3) · [F4](../gallery/papers/asplos-2026-naylor.md#f4) · [F8](../gallery/papers/asplos-2026-naylor.md#f8) · [F9](../gallery/papers/asplos-2026-naylor.md#f9) | 无独立导读 |
 | Let-Me-In: (Still) Employing In-pointer Bounds Metadata for Fine-grained GPU Memory Safety<br>`hpca-2025-lmi` | LMI GPU指针边界保护构件 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-hpca-2025-lmi) |
 | DSAssassin: Cross-VM Side-Channel Attacks by Exploiting Intel Data Streaming Accelerator<br>`hpca-2026-dsassassin` | DSA共享资源隔离边界 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-hpca-2026-dsassassin) |
+
+<a id="experimental-object-内存保护与资源隔离构件"></a>
+
+### 固定样本实验原图（独立轨道，不改变覆盖口径）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **CHERI-SIMT: Implementing Capability Memory Protection in GPUs**<br>唯一 ID：`asplos-2026-naylor`<br>Exact frozen author-hosted ACM-layout 17-page conference manuscript; publisher binary equivalence not asserted. | [F6](../docs/experimental-tradeoffs.md#cheri-simt-f6) · [F10](../docs/experimental-tradeoffs.md#cheri-simt-f10) · [F11](../docs/experimental-tradeoffs.md#cheri-simt-f11) · [F12](../docs/experimental-tradeoffs.md#cheri-simt-f12) · [F13](../docs/experimental-tradeoffs.md#cheri-simt-f13) · [F14](../docs/experimental-tradeoffs.md#cheri-simt-f14) | [F1](../gallery/papers/asplos-2026-naylor.md#f1) · [F3](../gallery/papers/asplos-2026-naylor.md#f3) · [F4](../gallery/papers/asplos-2026-naylor.md#f4) · [F8](../gallery/papers/asplos-2026-naylor.md#f8) · [F9](../gallery/papers/asplos-2026-naylor.md#f9) |
 
 <a id="object-分布式协议与协调构件"></a>
 
