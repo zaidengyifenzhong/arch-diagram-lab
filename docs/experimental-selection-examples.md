@@ -145,3 +145,6 @@
 | Cxlalloc F10：二维并发采样与仅一个可行配置点 | 同一代码的二维并发用固定进程数的多曲线、线程数作横轴，保留不可行配置未采样；线性吞吐轴与PSS分面，另写实际触页范围。 | [Cxlalloc F10](experimental-sensitivity-reliability.md#cxlalloc-f10) |
 | Cxlalloc F11：对数轴上的CAS延迟分位与软件近似的适用性 | 按实现分面、共用对数轴，通过同色分位曲线区分典型值和尾部；完成语义与性能结论分别说明。 | [Cxlalloc F11](experimental-sensitivity-reliability.md#cxlalloc-f11) |
 | Cxlalloc F12：真实CXL扩展图中的功能与执行条件反例 | 分面比较不同操作混合，图例同时编码实现与硬件假定，明确相对参照以及反转点；对数轴说明数量级差异。 | [Cxlalloc F12](experimental-cost-continued.md#cxlalloc-f12) |
+| Diffuse F10 · 微基准弱扩展：最容易融合与几乎无收益 | 同一规模轴上的两条折线分面呈现正例和负例；固定每设备数据量时标注 weak scaling，不把 GPU 数的提升称为固定工作量加速。 | [Diffuse F10](experimental-sensitivity-reliability.md#diffuse-f10) |
+| Diffuse F11 · 稀疏求解器弱扩展与手工基线 | 多基线折线用一致的图例与线型；若只能对某些应用提供手工版本，就明确保留缺项，不用零填充。 | [Diffuse F11](experimental-sensitivity-reliability.md#diffuse-f11) |
+| Diffuse F12 · 三个实际应用的弱扩展和多GPU融合限制 | 不同应用用小多图保留各自单位范围与基线；稳态趋势用折线、精确启动摊销用表，避免把两种实验混为一个归一化指标。 | [Diffuse F12](experimental-sensitivity-reliability.md#diffuse-f12) |

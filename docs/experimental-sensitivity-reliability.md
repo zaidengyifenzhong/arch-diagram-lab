@@ -934,3 +934,60 @@ F20 横轴为 restrictive segment 覆盖主存比例（50%–100%），纵轴为
 **数据 → 画法：** 按实现分面、共用对数轴，通过同色分位曲线区分典型值和尾部；完成语义与性能结论分别说明。 对读 [Cxlalloc F1–F6 机制](../gallery/papers/asplos-2026-cxlalloc.md#图号导航)。
 
 </details>
+
+<a id="diffuse-f10"></a>
+## 原图卡：Diffuse F10 · 微基准弱扩展：最容易融合与几乎无收益
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Black-Scholes 和 Jacobi 两幅弱扩展吞吐折线图](../experimental/assets/asplos-2025-fusion-F10.png)](../experimental/assets/asplos-2025-fusion-F10.png)
+
+**F10，物理 p11，ASPLOS 2025 作者托管会议排版 PDF（同非实验图），固定样本，实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2025-fusion.md#diffuse-f10) · [原文](https://rohany.github.io/publications/asplos2025-fusion.pdf#page=11)。
+
+**先看图：** 两张折线的纵轴是否同尺度？GPU 越多时问题规模有无固定？为什么要保留 Jacobi？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7：GPU 数每翻倍时问题规模相应增加、每处理器问题量保持不变，报告稳态每秒迭代数；不是固定总任务的强扩展速度。每点12次去除最快最慢后平均10次，排除预热。Black-Scholes 67个可融合操作，128 GPU 上融合相对未融合 10.7×；Jacobi 主要成本为稠密矩阵向量乘法，融合 0.93–1.08×，不能断言一定加速。两个面板纵轴上限50与100，跨面板比较位置会误导；图中未给误差条。F9 实为[物理 p10 的表格](https://rohany.github.io/publications/asplos2025-fusion.pdf#page=10)，67→1、3→2 是每轮 index task 数，不是 GPU 核时间之比。
+
+**数据 → 画法：** 同一规模轴上的两条折线分面呈现正例和负例；固定每设备数据量时标注 weak scaling，不把 GPU 数的提升称为固定工作量加速。 同版机制图：[F2/F3/F4 分布式 IR 与依赖](design-specialized.md#diffuse-partition-dependencies)；[F1–F8](../gallery/papers/asplos-2025-fusion.md#图号导航)。
+
+</details>
+
+<a id="diffuse-f11"></a>
+## 原图卡：Diffuse F11 · 稀疏求解器弱扩展与手工基线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![CG 与 BiCGSTAB 弱扩展折线，包含 PETSc 等基线](../experimental/assets/asplos-2025-fusion-F11.png)](../experimental/assets/asplos-2025-fusion-F11.png)
+
+**F11，物理 p11，ASPLOS 2025 作者托管会议排版 PDF（同非实验图），固定样本，实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2025-fusion.md#diffuse-f11) · [原文](https://rohany.github.io/publications/asplos2025-fusion.pdf#page=11)。
+
+**先看图：** 为什么 CG 有 Manually Fused 而 BiCGSTAB 没有？是否能从曲线推出所有规模上都胜过 PETSc？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1：CG 比较自然编写的高层程序、Diffuse 自动融合、已有手工融合、PETSc；BiCGSTAB 没有独立手工融合基线。对 PETSc 的比较将 Legate Sparse 的非零元坐标从64位调整为32位，以对齐 PETSc 的局部稀疏坐标优化。BiCGSTAB 相对 unfused 与 PETSc 的跨规模几何平均分别1.31×与1.15×，不能解释为每点最小值或固定规模的速度；相同迭代数也不必然等于完全一致的求解收敛率。
+
+**数据 → 画法：** 多基线折线用一致的图例与线型；若只能对某些应用提供手工版本，就明确保留缺项，不用零填充。 同版机制图：[F2/F3/F4 分布式 IR 与依赖](design-specialized.md#diffuse-partition-dependencies)；[F1–F8](../gallery/papers/asplos-2025-fusion.md#图号导航)。
+
+</details>
+
+<a id="diffuse-f12"></a>
+## 原图卡：Diffuse F12 · 三个实际应用的弱扩展和多GPU融合限制
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GMG、CFD、TorchSWE 三面板随GPU数量变化的吞吐线](../experimental/assets/asplos-2025-fusion-F12.png)](../experimental/assets/asplos-2025-fusion-F12.png)
+
+**F12，物理 p12，ASPLOS 2025 作者托管会议排版 PDF（同非实验图），固定样本，实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2025-fusion.md#diffuse-f12) · [原文](https://rohany.github.io/publications/asplos2025-fusion.pdf#page=12)。
+
+**先看图：** 单 GPU 与多 GPU 相对收益是否相同？为何 TorchSWE 多出一条基线？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1 原文：GMG 1.2×；CFD 1.8–2.3×，单 GPU 无分区因而可融合更长任务序列，多 GPU 时别名数据的依赖限制机会。TorchSWE 手工向量化基线使用 numpy.vectorize，Diffuse 相对 unfused 的几何平均1.61×，相对 Manually Fused 1.35×。不同面板纵轴不同，不能对曲线斜率或绝对高度直接横向比较。稳态与启动开销分开：F13 实为[物理 p12 的表格](https://rohany.github.io/publications/asplos2025-fusion.pdf#page=12)，8 GPU 的 standard/compiled warmup 与 break-even iterations；CG 99.44、CFD 25.21，不能把表中秒数当每轮时间。Black-Scholes 和 Jacobi 的 N/A 不等于零开销，分别涉及迅速摊销和编译与大核重叠。
+
+**数据 → 画法：** 不同应用用小多图保留各自单位范围与基线；稳态趋势用折线、精确启动摊销用表，避免把两种实验混为一个归一化指标。 同版机制图：[F2/F3/F4 分布式 IR 与依赖](design-specialized.md#diffuse-partition-dependencies)；[F1–F8](../gallery/papers/asplos-2025-fusion.md#图号导航)。
+
+</details>

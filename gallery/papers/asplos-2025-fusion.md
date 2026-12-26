@@ -10,6 +10,8 @@
 
 ## 图号导航
 
+**同版实验对读：** [F10 微基准](../../docs/experimental-sensitivity-reliability.md#diffuse-f10) · [F11 求解器](../../docs/experimental-sensitivity-reliability.md#diffuse-f11) · [F12 完整应用](../../docs/experimental-sensitivity-reliability.md#diffuse-f12)。[F9 每轮任务统计表](https://rohany.github.io/publications/asplos2025-fusion.pdf#page=10) 和 [F13 预热时间及摊销表](https://rohany.github.io/publications/asplos2025-fusion.pdf#page=12) 仅链接，不计图像条目。
+
 [F1](#f1) · [F2](#f2) · [F3](#f3) · [F4](#f4) · [F5](#f5) · [F6](#f6) · [F7](#f7) · [F8](#f8)
 
 ## F1

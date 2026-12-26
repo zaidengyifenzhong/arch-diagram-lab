@@ -8209,6 +8209,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.4.2 为物理CXL装置机器上的分配器基准；普通 cxlalloc/ralloc 使用本地DRAM，-hwcc 使用CXL且假设硬件一致性，-mcas 使用NMP原型。图的两个纵轴都是对数吞吐但范围不同。作者报告threadtest cxlalloc-mcas达cxlalloc-hwcc 80%，xmalloc仅1%，因为远程释放每次需要mCAS。低于8线程 ralloc-mcas更快，24线程则cxlalloc-mcas高9.9×。不混同本地/远程释放，不称所有方案实现等价的一致性保障。"
+    },
+    {
+      "id": "asplos-2025-fusion-f10",
+      "source_id": "asplos-2025-fusion",
+      "figure": "F10",
+      "physical_page": 11,
+      "asset": "assets/asplos-2025-fusion-F10.png",
+      "sha256": "c8870fd59971588ebf4b0ac15278281dcc1f589c2623afe5ff8a58c76d6e9d68",
+      "width": 996,
+      "height": 1698,
+      "crop_box_pdf_points": [
+        84,
+        82,
+        250,
+        365
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7：GPU 数每翻倍时问题规模相应增加、每处理器问题量保持不变，报告稳态每秒迭代数；不是固定总任务的强扩展速度。每点12次去除最快最慢后平均10次，排除预热。Black-Scholes 67个可融合操作，128 GPU 上融合相对未融合 10.7×；Jacobi 主要成本为稠密矩阵向量乘法，融合 0.93–1.08×，不能断言一定加速。两个面板纵轴上限50与100，跨面板比较位置会误导；图中未给误差条。F9 实为[物理 p10 的表格](https://rohany.github.io/publications/asplos2025-fusion.pdf#page=10)，67→1、3→2 是每轮 index task 数，不是 GPU 核时间之比。"
+    },
+    {
+      "id": "asplos-2025-fusion-f11",
+      "source_id": "asplos-2025-fusion",
+      "figure": "F11",
+      "physical_page": 11,
+      "asset": "assets/asplos-2025-fusion-F11.png",
+      "sha256": "c253cb1ced818c5fdc9877b7c5b66a527be77e82994a5ef6a0c00ddd4266f04b",
+      "width": 996,
+      "height": 1722,
+      "crop_box_pdf_points": [
+        84,
+        405,
+        250,
+        692
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1：CG 比较自然编写的高层程序、Diffuse 自动融合、已有手工融合、PETSc；BiCGSTAB 没有独立手工融合基线。对 PETSc 的比较将 Legate Sparse 的非零元坐标从64位调整为32位，以对齐 PETSc 的局部稀疏坐标优化。BiCGSTAB 相对 unfused 与 PETSc 的跨规模几何平均分别1.31×与1.15×，不能解释为每点最小值或固定规模的速度；相同迭代数也不必然等于完全一致的求解收敛率。"
+    },
+    {
+      "id": "asplos-2025-fusion-f12",
+      "source_id": "asplos-2025-fusion",
+      "figure": "F12",
+      "physical_page": 12,
+      "asset": "assets/asplos-2025-fusion-F12.png",
+      "sha256": "819f815dfa3fac4b8df2107cead1b46d990a002f66e7ddd004048dd9b9e71cce",
+      "width": 2934,
+      "height": 768,
+      "crop_box_pdf_points": [
+        56,
+        82,
+        545,
+        210
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1 原文：GMG 1.2×；CFD 1.8–2.3×，单 GPU 无分区因而可融合更长任务序列，多 GPU 时别名数据的依赖限制机会。TorchSWE 手工向量化基线使用 numpy.vectorize，Diffuse 相对 unfused 的几何平均1.61×，相对 Manually Fused 1.35×。不同面板纵轴不同，不能对曲线斜率或绝对高度直接横向比较。稳态与启动开销分开：F13 实为[物理 p12 的表格](https://rohany.github.io/publications/asplos2025-fusion.pdf#page=12)，8 GPU 的 standard/compiled warmup 与 break-even iterations；CG 99.44、CFD 25.21，不能把表中秒数当每轮时间。Black-Scholes 和 Jacobi 的 N/A 不等于零开销，分别涉及迅速摊销和编译与大核重叠。"
     }
   ],
   "sources": {
@@ -9726,6 +9783,28 @@
       "sha256": "a9e62da5a59eac73045e7203aa6448c6528f185570c7c0916b22bf46e2ed1454",
       "license_evidence": "PDF p1 CC BY 4.0 notice; F7 and F8 p11/12 and §5.2.1 inspected; Memento/Twitter workload citations refer to data structure/trace not third-party figure artwork. F9–F12 p12–13 and §§5.2.2,5.3,5.4 inspected, no separately attributed figure objects.",
       "modifications": "F7 and F8 complete experimental figures 432dpi, main captions excluded. F9–F12 whole statistical figures rasterized 432dpi, captions excluded.",
+      "provenance_type": "author_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence_page": 1
+    },
+    "asplos-2025-fusion": {
+      "title": "Composing Distributed Computations Through Task and Kernel Fusion",
+      "authors": [
+        "Rohan Yadav",
+        "Shiv Sundram",
+        "Wonchan Lee",
+        "Michael Garland",
+        "Michael Bauer",
+        "Alex Aiken",
+        "Fredrik Kjolstad"
+      ],
+      "version": "Exact 16-page ASPLOS 2025 volume 1 conference-layout author PDF; byte-identical to the non-experimental gallery source.",
+      "doi": "10.1145/3669940.3707216",
+      "url": "https://rohany.github.io/publications/asplos2025-fusion.pdf",
+      "bytes": 847895,
+      "sha256": "0eb2eba96c8a4804e454c4ca55e828ce4e612280f7f0281a4d559ca52061e1e0",
+      "license_evidence": "Exact PDF p1 explicitly states Creative Commons Attribution International 4.0 License. F10–F12 panels, captions and §7 inspected; no separate third-party attribution on figures.",
+      "modifications": "Whole F10–F12 cropped and rasterized at 432 dpi; figure numbers and total captions excluded, all panels/legends/labels retained. F9/F13 are tables (source links only). No experimental rerun.",
       "provenance_type": "author_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_evidence_page": 1
