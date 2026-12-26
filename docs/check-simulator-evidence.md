@@ -1,6 +1,6 @@
 # 怎样判断模拟器的抽象经得住检验？
 
-[返回问题导航](../README.md#从一个问题开始) · [并行模拟的拆分与时间](#parallel-simulation-time) · [gem5 内存配置核对](#gem5-ddr-configuration-evidence)
+[返回问题导航](../README.md#从一个问题开始) · [并行模拟的拆分与时间](#parallel-simulation-time) · [gem5 内存配置核对](#gem5-ddr-configuration-evidence) · [三种模拟器证据对读](#simulator-evidence-three-questions)
 
 先给证据链中的每幅图分配职责：它是在说明为什么需要某种抽象、检查一个部件，还是把最终输出与参考对照？一处接近不能替整条链作证。本练习只讨论这些验证环节；单位、分母和测量阶段的逐项检查见[跨图前先核对基线](check-baselines-across-figures.md)，不在这里重复。
 
@@ -186,3 +186,28 @@ LongSight [§8.2（p11–12）](https://derrickquinn.github.io/LongSight.pdf#pag
 **画法：** 目标硬件图用已核实的对象配置标注通道、内存类型和资源数；工具流程图另画 Python 配置如何生成模拟对象。此例仅核对文档和版本化代码，不运行模拟器，不新增原图库条目。
 
 </details>
+
+
+<a id="simulator-evidence-three-questions"></a>
+
+## 三种模拟器证据对读：功能、时间准确性、模拟效率
+
+**先看三张已有原图，不读答案。** 假设论文声称新模拟器“准确且快”，哪张图可以支持哪部分？分别指出目标硬件的时间、宿主电脑花的时间、参考输入及参考输出。哪些结论还缺图？
+
+| 原图 | 观察任务 |
+|---|---|
+| [<img src="../experimental/assets/ecoop-2025-pydrofoil-F13.png" alt="Pydrofoil F13：KIPS和Sail加速比" width="380">](experimental-cost-continued.md#pydrofoil-f13)<br>Pydrofoil F13 · ECOOP 2025 p22 · [署名](../experimental/credits-ecoop-2025-pydrofoil.md#pydrofoil-f13) | 左右面板的单位不同；右图与左图是两份独立证据吗？ |
+| [<img src="../experimental/assets/micro-2025-omnisim-F8.png" alt="OmniSim F8：目标周期与宿主秒数" width="380">](experimental-validation.md#omnisim-f8)<br>OmniSim F8 · arXiv:2508.19299v1 p11 · [署名](../experimental/credits-micro-2025-omnisim.md#omnisim-f8) | 哪个面板在验证模型输出，哪个面板测宿主时间？死锁怎样表示？ |
+| [<img src="../gallery/assets/wcet-2023-processor-timing-F2-dfe0f9ae958876c2.png" alt="Processor Timing Validation F2：共享事件和提交轨迹" width="380">](design-data-paths.md#wcet-processor-timing-replay)<br>Processor Timing Validation F2 · WCET 2023 p4 · [署名](../gallery/papers/wcet-2023-processor-timing.md#f2) | 哪一条箭头是验证用的输入？哪两条是比较输出？共享输入还能验证什么？ |
+
+<details><summary>核对原文与选图建议</summary>
+
+- **Pydrofoil** 的 KIPS 是每秒执行的千条 guest 指令；F13 的 69.4× 由 1618.2/23.3 得出，用同一 Arm Sail 结果归一化，属于另一种表达而非独立证据。§4.4 只是 Arm Linux 至 init 初始化的宿主运行表现；不涉及目标周期。若换 F14 的 CHERIoT，基线和工作负载均变，不可直接以倍数比较两种物理 CPU。
+- **OmniSim** F8(a) 比较目标周期，(b) 比较宿主端到端秒数，(c) 分解 OmniSim 宿主编译／核心执行时间；Table 3 的功能结果是另一个检查。F2 的 toy timer 即便功能代码可以运行，周期语义仍可能不同。F8 死锁项不能当零周期。注意部分图内设计标签与表3/4不一致，不能强行逐项对应。
+- **Processor Timing Validation** F2 明确把参考 RTL 模拟器记录的 cache、division、branch 等事件作为模型回放输入，比较的是指令地址和提交周期；不是独立预测全部缓存行为，也不验证全部寄存器状态。工作流图证明了验证设计如何组织，但不是某个误差值或模拟速度结果。
+
+**怎样安排自己的图？** 如果目标是功能 ISS，先交代输入程序和功能语义，给出参考输出比对，再以吞吐或宿主用时回答效率。如果主张周期准确模拟，则额外给出对照的目标周期、参考来源及误差定义；如从参考端回放输入，还应明确哪些事件由外部提供。随后才用分阶段宿主时间解释速度变化。第一张目标硬件结构图与这里的验证工作流程图承担不同职责，不建议把所有层次挤在一个大框中。若研究主张变了，图的组合也应该变；这不是三个必备面板的模板。
+
+</details>
+
+原文核对：Pydrofoil §4.4 [p21–22](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf#page=21)；OmniSim [p11 F8/Table 3](https://arxiv.org/pdf/2508.19299v1#page=11)；Processor Timing Validation §3 [p4–5](https://drops.dagstuhl.de/storage/01oasics/oasics-vol114-wcet2023/OASIcs.WCET.2023.2/OASIcs.WCET.2023.2.pdf#page=4)。三份本地 PDF 的哈希与现有收录记录一致。复用已有原图及署名，不重新发表图片，不运行模拟器，不增加图库计数。

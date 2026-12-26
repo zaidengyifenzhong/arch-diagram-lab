@@ -24,7 +24,7 @@
 
 - **什么数据适合什么图？** [实验轨的问题导航](docs/experimental-selection.md#按问题选图)，先写参照、单位与阶段，再选择图形。
 - **图里的箭头究竟是什么？** [设计轨](docs/design-figures.md)沿一个包、一条消息或一个状态看整体与局部。
-- **模拟器怎样表达目标硬件？** 先看 [Assassyn F2／F3 原图对读](docs/design-systems.md#assassyn-target-and-tool)：F2 展示目标硬件流水线及其表达，F3 展示工具输入、转换与产物；再看实现原图 [F9](gallery/papers/isca-2025-assassyn.md#f9)／[F10](gallery/papers/isca-2025-assassyn.md#f10)，深读 [Lotus 原文导读](catalog/README.md#reading-guide-isca-2026-lotus)与[模拟器证据练习](docs/check-simulator-evidence.md)。
+- **模拟器怎样表达目标硬件？** 先看 [Assassyn F2／F3 原图对读](docs/design-systems.md#assassyn-target-and-tool)：F2 展示目标硬件流水线及其表达，F3 展示工具输入、转换与产物；再看实现原图 [F9](gallery/papers/isca-2025-assassyn.md#f9)／[F10](gallery/papers/isca-2025-assassyn.md#f10)，深读 [Lotus 原文导读](catalog/README.md#reading-guide-isca-2026-lotus)与[模拟器证据练习](docs/check-simulator-evidence.md)及[功能、目标时间、宿主效率三图对读](docs/check-simulator-evidence.md#simulator-evidence-three-questions)。
 - **数据换了表示怎样追踪？** [跨图追踪同一数据](docs/tracing-data-across-figures.md)。
 - **设备做完后谁接手？** 对照 [XRT](catalog/README.md#reading-guide-atc2025-xrt)与 [AccelFlow](catalog/README.md#reading-guide-hpca-2026-accelflow)。
 
