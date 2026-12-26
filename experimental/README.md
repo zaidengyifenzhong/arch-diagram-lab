@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 68 篇、394 张实验原图：其中固定样本论文 22 篇／155 张，样本外 46 篇／239 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的六十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 69 篇、397 张实验原图：其中固定样本论文 23 篇／158 张，样本外 46 篇／239 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的六十九份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -80,6 +80,7 @@
 | [Pydrofoil: Accelerating Sail-Based Instruction Set Simulators](credits-ecoop-2025-pydrofoil.md) | 5 |
 | [Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation](credits-arxiv-2026-ossim.md) | 2 |
 | [G-Power: Architecture-level GPU Power Modeling with Aggregated Knowledge Foundations from Known GPUs](credits-dac-2026-gpower.md) | 4 |
+| [Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology](credits-asplos-2025-virtuoso.md) | 3 |
 
 ## 图号索引（兼容原有链接）
 
@@ -1403,3 +1404,14 @@
 
 <a id="g-power-f5"></a>
 - [F5 · 物理 p5](credits-dac-2026-gpower.md#g-power-f5)
+
+### [Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology](credits-asplos-2025-virtuoso.md)
+
+<a id="virtuoso-f8"></a>
+- [F8 · 物理 p11](credits-asplos-2025-virtuoso.md#virtuoso-f8)
+
+<a id="virtuoso-f9"></a>
+- [F9 · 物理 p11](credits-asplos-2025-virtuoso.md#virtuoso-f9)
+
+<a id="virtuoso-f10"></a>
+- [F10 · 物理 p11](credits-asplos-2025-virtuoso.md#virtuoso-f10)

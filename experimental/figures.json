@@ -7487,6 +7487,63 @@
       "dpi": 432,
       "license": "CC-BY-NC-SA-4.0",
       "review": "F5 左图为 MAPE（%），越低通常越好；右图为相关系数 R，无量纲，越接近1代表预测与标签的线性关联越强，并不保证绝对误差小。§4.3 为四个轮换目标GPU的测试场景，每次其余三个来源GPU提供微基准加真实负载的预训练数据，目标GPU只用微基准微调，真实负载作测试；基线同样用目标GPU微基准训练、真实负载测试。§4.1 直接在实际GPU上采集架构事件以隔离功率模型误差，不能据此宣称完整性能模拟器与功率预测联用同样准确。左图有超过坐标上限的 70.4 标注；正文报告平均 MAPE 14% 与 R=0.88，MAPE 的下降需区分百分数差与相对降幅；不将 R、MAPE 当共同量纲或从柱顶估算精确均值。"
+    },
+    {
+      "id": "asplos-2025-virtuoso-f8",
+      "source_id": "asplos-2025-virtuoso",
+      "figure": "F8",
+      "physical_page": 11,
+      "asset": "assets/asplos-2025-virtuoso-F8.png",
+      "sha256": "df2de0fd00a6468f218e6df28294eb1a14ed1cd362d2285014122bf519903e57",
+      "width": 1464,
+      "height": 546,
+      "crop_box_pdf_points": [
+        315,
+        70,
+        559,
+        161
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "F8 的灰／浅蓝／红系列柱对应实机、Virtuoso+Sniper、baseline Sniper IPC（左轴，instructions per cycle）；蓝圆和红三角标相应模型估计准确度（右轴 %）。§7.2 采用长时访存密集型负载，baseline Sniper 使用从实机取得的固定平均 PTW 延迟，Virtuoso 适应各负载动态特性。正文报告 IPC 准确度平均80%与66%，相差14个百分点，称相对提高21%。右侧 GMEAN 为图内汇总；正文未在此处给出逐点准确度计算公式，不从柱高逆推定义，也不将 IPC 本身当成准确率或宿主运行速度。"
+    },
+    {
+      "id": "asplos-2025-virtuoso-f9",
+      "source_id": "asplos-2025-virtuoso",
+      "figure": "F9",
+      "physical_page": 11,
+      "asset": "assets/asplos-2025-virtuoso-F9.png",
+      "sha256": "959139a01e2212e2babf270b1740dcb93c7b348cafe2921fba3c5884510a5dcf",
+      "width": 1458,
+      "height": 438,
+      "crop_box_pdf_points": [
+        316,
+        198,
+        559,
+        271
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§7.2 的 PF（page fault）验证使用短时、缺页开销占主导的负载，实机通过 ftrace 的 handle_mm_fault() 跟踪延迟；图给实机和 Virtuoso+Sniper 延迟的余弦相似度，正文范围60%–79%、平均66%。脚注6说明选择该指标是为考虑延迟随时间的波动，而非 MAE。余弦相似度衡量向量方向一致性，不能据此反推出绝对(ns或cycles)误差、每次缺页预测误差或 1-相似度 的 MAPE；正比例缩放可保持相似度不变。与 F8 的负载集合、指标和参照读取方式不同。"
+    },
+    {
+      "id": "asplos-2025-virtuoso-f10",
+      "source_id": "asplos-2025-virtuoso",
+      "figure": "F10",
+      "physical_page": 11,
+      "asset": "assets/asplos-2025-virtuoso-F10.png",
+      "sha256": "17cc0c81bf4d98f750285406b502b23d0d97892820d664f5c048244bb72e3e3a",
+      "width": 1464,
+      "height": 792,
+      "crop_box_pdf_points": [
+        315,
+        543,
+        559,
+        675
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "F10 上图为 L2 TLB 每千指令未命中数 MPKI，下图为页表遍历 PTW latency（图内未明示单位），灰／浅蓝两种柱为实机和 Virtuoso+Sniper，红菱形为右轴准确度。§7.2 用与地址翻译紧密相关的长时负载，正文分别报告平均82%和85%准确度；两项度量不同：一次未命中的发生频率不说明每次遍历代价，二者也不能直接推出全部 IPC 变化或端到端运行时间。和 F8 比较时，同一个 workload 标签可辅助追读，但未提供逐点配对误差公式，不能把两项准确度相乘得出综合准确度。"
     }
   ],
   "sources": {
@@ -8884,6 +8941,30 @@
       "modifications": "Whole F6–F8 crop and rasterize 432 dpi; no internal changes; exclude captions and surrounding text. Whole F5 cropped at 432 dpi, internal content unchanged; caption excluded.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    "asplos-2025-virtuoso": {
+      "title": "Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology",
+      "authors": [
+        "Konstantinos Kanellopoulos",
+        "Konstantinos Sgouras",
+        "F. Nisa Bostanci",
+        "Andreas Kosmas Kakolyris",
+        "Berkin Kerim Konar",
+        "Rahul Bera",
+        "Mohammad Sadrosadati",
+        "Rakesh Kumar",
+        "Nandita Vijaykumar",
+        "Onur Mutlu"
+      ],
+      "version": "ASPLOS 2025 author preprint, arXiv:2403.04635v2 (2025-03-27), 22 physical pages",
+      "doi": "10.48550/arXiv.2403.04635",
+      "url": "https://arxiv.org/pdf/2403.04635v2",
+      "bytes": 2198935,
+      "sha256": "4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9",
+      "license_evidence": "Exact v2 abstract page explicitly specifies CC0 1.0; local PDF SHA-256 matches all four existing nonexperimental F4–F7 source records. F8–F10, captions and §7.2 inspected without separate third-party attribution or license exception.",
+      "modifications": "Complete F8–F10 boundaries cropped and rasterized at 432 dpi, labels and axes unchanged; captions excluded.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
   }
 }

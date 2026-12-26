@@ -2,14 +2,14 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **394 张实验原图（68 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **397 张实验原图（69 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/atc2025-asterinas-F7.png" alt="Asterinas F7：OSTD TCB与非TCB代码量增长，实线点与虚线预测延伸到2027。" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/dac-2026-gpower-F5.png" alt="三种功率模型对四款GPU的 MAPE 和 R 两面板分组柱图" width="240">](experimental-browse.md#browse-validation) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/asplos-2025-virtuoso-F10.png" alt="上下两面板 L2 TLB MPKI 与 PTW cycles，对照实机和准确度点" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-ossim-F5.png" alt="十个实验子图按调度、内存、通信组织，包括吞吐归一化、尾延迟、访存时间、带宽、跳数和各自参考。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/dac-2026-gpower-F8.png" alt="四款 GPU 上功率预测 MAPE 的消融柱图" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/dac-2026-gpower-F6.png" alt="A6000 工作负载功率分组柱状图" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
@@ -28,7 +28,7 @@
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
 - [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：34 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：33 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：36 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：32 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -1475,6 +1475,15 @@
 
 <a id="g-power-f5"></a>
 [g-power-f5](experimental-cost-continued.md#g-power-f5)
+
+<a id="virtuoso-f8"></a>
+[virtuoso-f8](experimental-cost-continued.md#virtuoso-f8)
+
+<a id="virtuoso-f9"></a>
+[virtuoso-f9](experimental-cost-continued.md#virtuoso-f9)
+
+<a id="virtuoso-f10"></a>
+[virtuoso-f10](experimental-cost-continued.md#virtuoso-f10)
 
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)

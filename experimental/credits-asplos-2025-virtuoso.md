@@ -1,0 +1,42 @@
+# 实验原图来源与署名 · Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology
+
+[按论文找来源](README.md) · [实验图卡](../docs/experimental-figures.md) · [逐图机器可读记录](figures.json)
+
+<a id="virtuoso-f8"></a>
+## Virtuoso F8：Virtuoso：绝对 IPC 与估计准确度
+
+[原文物理 p11](https://arxiv.org/pdf/2403.04635v2#page=11) · [读图与统计边界](../docs/experimental-cost-continued.md#virtuoso-f8)
+
+![实机、两种 Sniper 的每工作负载 IPC 柱及准确度点](assets/asplos-2025-virtuoso-F8.png)
+
+署名：Konstantinos Kanellopoulos、Konstantinos Sgouras、F. Nisa Bostanci、Andreas Kosmas Kakolyris、Berkin Kerim Konar、Rahul Bera、Mohammad Sadrosadati、Rakesh Kumar、Nandita Vijaykumar、Onur Mutlu。*Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology*。[arXiv DOI 10.48550/arXiv.2403.04635](https://doi.org/10.48550/arXiv.2403.04635)。固定样本 ASPLOS 2025 论文实验轨；22页 [arXiv:2403.04635v2](https://arxiv.org/abs/2403.04635v2) PDF，不混用正式会议版图号及许可。源文件 2,198,935 字节，SHA-256 `4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9`。
+
+许可：精确版本页明确 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="virtuoso-f9"></a>
+## Virtuoso F9：Virtuoso：缺页延迟的余弦相似度
+
+[原文物理 p11](https://arxiv.org/pdf/2403.04635v2#page=11) · [读图与统计边界](../docs/experimental-cost-continued.md#virtuoso-f9)
+
+![短时缺页负载各自的余弦相似度绿柱及汇总](assets/asplos-2025-virtuoso-F9.png)
+
+署名：Konstantinos Kanellopoulos、Konstantinos Sgouras、F. Nisa Bostanci、Andreas Kosmas Kakolyris、Berkin Kerim Konar、Rahul Bera、Mohammad Sadrosadati、Rakesh Kumar、Nandita Vijaykumar、Onur Mutlu。*Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology*。[arXiv DOI 10.48550/arXiv.2403.04635](https://doi.org/10.48550/arXiv.2403.04635)。固定样本 ASPLOS 2025 论文实验轨；22页 [arXiv:2403.04635v2](https://arxiv.org/abs/2403.04635v2) PDF，不混用正式会议版图号及许可。源文件 2,198,935 字节，SHA-256 `4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9`。
+
+许可：精确版本页明确 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；F9图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F9以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="virtuoso-f10"></a>
+## Virtuoso F10：Virtuoso：从 IPC 验证下钻到地址转换子指标
+
+[原文物理 p11](https://arxiv.org/pdf/2403.04635v2#page=11) · [读图与统计边界](../docs/experimental-cost-continued.md#virtuoso-f10)
+
+![上下两面板 L2 TLB MPKI 与 PTW cycles，对照实机和准确度点](assets/asplos-2025-virtuoso-F10.png)
+
+署名：Konstantinos Kanellopoulos、Konstantinos Sgouras、F. Nisa Bostanci、Andreas Kosmas Kakolyris、Berkin Kerim Konar、Rahul Bera、Mohammad Sadrosadati、Rakesh Kumar、Nandita Vijaykumar、Onur Mutlu。*Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology*。[arXiv DOI 10.48550/arXiv.2403.04635](https://doi.org/10.48550/arXiv.2403.04635)。固定样本 ASPLOS 2025 论文实验轨；22页 [arXiv:2403.04635v2](https://arxiv.org/abs/2403.04635v2) PDF，不混用正式会议版图号及许可。源文件 2,198,935 字节，SHA-256 `4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9`。
+
+许可：精确版本页明确 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；F10图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F10以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

@@ -630,3 +630,60 @@ F5 左图为 MAPE（%），越低通常越好；右图为相关系数 R，无量
 **数据 → 画法：** 相同实验组、不同量纲和优化方向的两指标采用并列面板，保留方法颜色、设备顺序和独立纵轴；极端值标明实际数值，不强行合成单一分数。 对读[两阶段模型选择与分组微调](design-data-paths.md#gpower-model-transfer)，再看 [F7 散点](experimental-validation.md#g-power-f7)。
 
 </details>
+
+<a id="virtuoso-f8"></a>
+## 原图卡：Virtuoso：绝对 IPC 与估计准确度
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![实机、两种 Sniper 的每工作负载 IPC 柱及准确度点](../experimental/assets/asplos-2025-virtuoso-F8.png)](../experimental/assets/asplos-2025-virtuoso-F8.png)
+
+**F8，物理 p11，arXiv:2403.04635v2，固定样本 ASPLOS 2025 论文实验轨。** [署名与 CC0 1.0](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f8) · [原文](https://arxiv.org/pdf/2403.04635v2#page=11)。
+
+**先看图：** 哪种标记是 IPC，哪种标记是准确度？为什么两者不能混在一个轴？
+
+<details><summary>核对答案与选图建议</summary>
+
+F8 的灰／浅蓝／红系列柱对应实机、Virtuoso+Sniper、baseline Sniper IPC（左轴，instructions per cycle）；蓝圆和红三角标相应模型估计准确度（右轴 %）。§7.2 采用长时访存密集型负载，baseline Sniper 使用从实机取得的固定平均 PTW 延迟，Virtuoso 适应各负载动态特性。正文报告 IPC 准确度平均80%与66%，相差14个百分点，称相对提高21%。右侧 GMEAN 为图内汇总；正文未在此处给出逐点准确度计算公式，不从柱高逆推定义，也不将 IPC 本身当成准确率或宿主运行速度。
+
+**数据 → 画法：** 同一工作负载下同时展示参照和估计绝对值与无量纲准确度，可用柱和形状不同的点、双轴清楚标单位；给汇总列及公式或链接，避免把准确度差写成 IPC 提升。 对读[同版本的 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)和[整篇导读](reading-virtuoso-figures.md)。
+
+</details>
+
+<a id="virtuoso-f9"></a>
+## 原图卡：Virtuoso：缺页延迟的余弦相似度
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![短时缺页负载各自的余弦相似度绿柱及汇总](../experimental/assets/asplos-2025-virtuoso-F9.png)](../experimental/assets/asplos-2025-virtuoso-F9.png)
+
+**F9，物理 p11，arXiv:2403.04635v2，固定样本 ASPLOS 2025 论文实验轨。** [署名与 CC0 1.0](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f9) · [原文](https://arxiv.org/pdf/2403.04635v2#page=11)。
+
+**先看图：** 相似度为0.66，是否意味着每个缺页延迟平均误差34%？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.2 的 PF（page fault）验证使用短时、缺页开销占主导的负载，实机通过 ftrace 的 handle_mm_fault() 跟踪延迟；图给实机和 Virtuoso+Sniper 延迟的余弦相似度，正文范围60%–79%、平均66%。脚注6说明选择该指标是为考虑延迟随时间的波动，而非 MAE。余弦相似度衡量向量方向一致性，不能据此反推出绝对(ns或cycles)误差、每次缺页预测误差或 1-相似度 的 MAPE；正比例缩放可保持相似度不变。与 F8 的负载集合、指标和参照读取方式不同。
+
+**数据 → 画法：** 比较时间采样序列形状时用相似度图并标明计算口径；若还要讨论绝对延迟误差，请补充对应的误差或分布指标。 对读[同版本的 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)和[整篇导读](reading-virtuoso-figures.md)。
+
+</details>
+
+<a id="virtuoso-f10"></a>
+## 原图卡：Virtuoso：从 IPC 验证下钻到地址转换子指标
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![上下两面板 L2 TLB MPKI 与 PTW cycles，对照实机和准确度点](../experimental/assets/asplos-2025-virtuoso-F10.png)](../experimental/assets/asplos-2025-virtuoso-F10.png)
+
+**F10，物理 p11，arXiv:2403.04635v2，固定样本 ASPLOS 2025 论文实验轨。** [署名与 CC0 1.0](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f10) · [原文](https://arxiv.org/pdf/2403.04635v2#page=11)。
+
+**先看图：** 为什么 L2 TLB MPKI 对了，还需要检验 PTW latency？
+
+<details><summary>核对答案与选图建议</summary>
+
+F10 上图为 L2 TLB 每千指令未命中数 MPKI，下图为页表遍历 PTW latency（图内未明示单位），灰／浅蓝两种柱为实机和 Virtuoso+Sniper，红菱形为右轴准确度。§7.2 用与地址翻译紧密相关的长时负载，正文分别报告平均82%和85%准确度；两项度量不同：一次未命中的发生频率不说明每次遍历代价，二者也不能直接推出全部 IPC 变化或端到端运行时间。和 F8 比较时，同一个 workload 标签可辅助追读，但未提供逐点配对误差公式，不能把两项准确度相乘得出综合准确度。
+
+**数据 → 画法：** 同一批工作负载、不同子系统量纲用对齐的上下分面，并保留共同类别顺序、各自单位和参考数据。以子指标解释总指标，而非合成无依据的平均准确率。 对读[同版本的 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)和[整篇导读](reading-virtuoso-figures.md)。
+
+</details>
