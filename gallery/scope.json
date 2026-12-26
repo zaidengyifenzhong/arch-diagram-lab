@@ -445,7 +445,9 @@
     "iiswc-2026-memory-integration-F5-61eacf46b73e545e",
     "iiswc-2026-memory-integration-F6-7663c718c6f2e053",
     "iiswc-2026-memory-integration-F7-3b213e37af16b70d",
-    "iiswc-2026-memory-integration-F14-55da1d970b6bc142"
+    "iiswc-2026-memory-integration-F14-55da1d970b6bc142",
+    "arxiv-2025-mqns-F1-706d3cd5ed03610d",
+    "arxiv-2025-mqns-F3-feb654c741f9844b"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -484,9 +486,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 104,
-    "entries": 445,
-    "original_figure_entries": 442,
+    "papers": 105,
+    "entries": 447,
+    "original_figure_entries": 444,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1049,6 +1051,14 @@
         6,
         7,
         14
+      ]
+    },
+    {
+      "paper_id": "arxiv-2025-mqns",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        3
       ]
     }
   ]

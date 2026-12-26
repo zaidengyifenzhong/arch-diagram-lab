@@ -258,3 +258,40 @@ F2 是引言对 cycle-accurate、disaggregated 和 co-simulation 的视觉定位
 **选图建议：** 论文附录若要说明可复现性，可用浅层目录树和正文图号对应，明确共享配置、每阶段产物与外置数据；不要把目录或预备步骤视为已复现的证据。
 
 </details>
+
+<a id="mqns-timing-and-framework"></a>
+## 131. MQNS：目标网络调度时序与仿真器模块边界
+
+先读 F1 中目标网络的同步/异步时序，再区分 F3 的仿真器组件来源。F2 为量子存储状态机，原文 §4.3 关联参考[8]，当前未独立确认该图的衍生/转载边界，只保留 [原文物理p3](https://arxiv.org/pdf/2512.22937v1#page=3)；可先观察 RAW→ACTIVE→RESERVED→ENTANGLED 后如何由 purity/swap 条件决定释放或继续。F1 图面标题与外图注左右位置互相冲突，图面及正文支持左异步、右同步。数据图 F4–F7 已收录在 [同源实验轨](../experimental/credits-arxiv-2025-mqns.md)。
+
+### F1：目标网络同步/异步事件调度示意图
+
+[![四节点纠缠生成与交换时序，图面左Asynchronous、右Synchronous](../gallery/assets/arxiv-2025-mqns-F1-706d3cd5ed03610d.png)](../gallery/papers/arxiv-2025-mqns.md#f1)
+
+*样本外原图 · MQNS · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-mqns.md#f1) · [原文](https://arxiv.org/pdf/2512.22937v1#page=2)*
+
+**先看图：** 图注与两面板的标题相反，应该如何判断哪边采用分时槽？同时这些虚线能量出真实网络延迟吗？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1 源文本：异步模式邻节点有可用qubit即可开始EPR生成，有可用EPR可按指令swap/purify；同步模式每slot Ts 拆分 Text生成、Tint交换/纯化、Tapp消费。图面右侧标上述slot分相，标题Synchronous，左侧标题Asynchronous；外部图注却称 Synchronous (left) and Asynchronous (right)，保留冲突并按图面/正文辨认。红蓝绿虚线和diamond示意阶段/事件，无量化时间标尺，不是目标网络实测或宿主执行时间；也无依据认为每种调度普遍更快。
+
+**选图建议：** 时序图用共用符号和槽边界说明同步约束与异步事件，给相邻面板直接标题并逐图校对图注左右顺序；定量时间另标单位。
+
+</details>
+
+### F3：仿真器软件模块与来源分层示意图
+
+[![MQNS从SimQN复用、扩展、新引入的模拟器组件分层](../gallery/assets/arxiv-2025-mqns-F3-feb654c741f9844b.png)](../gallery/papers/arxiv-2025-mqns.md#f3)
+
+*样本外原图 · MQNS · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-mqns.md#f3) · [原文](https://arxiv.org/pdf/2512.22937v1#page=5)*
+
+**先看图：** 黄色、橙色、绿色是否表示物理链路类型、量子状态或模块运行得快慢？
+
+<details><summary>核对答案与画法</summary>
+
+§5.1：软件以 SimQN v0.1.5 为基础，颜色只表示 reused（黄）、redesigned/extended（橙）、introduced（绿）。框内为网络工具、EPR转发/生成、随机数/日志、node、memory、qubit、classical/quantum channel与controller、simulator core和链路模型等软件构件。F1才是目标网络事件约束的示意；F3并不连出具体硬件拓扑、时钟或消息执行先后。§7指出异构目前为链路级建模，设备级通过参数间接表示。
+
+**选图建议：** 模块图若要说明代码复用，可将颜色专用于新增/修改/复用，框的位置表达层次；另用拓扑或流程图解释交互与目标硬件，不从并排格子推断通信。
+
+</details>

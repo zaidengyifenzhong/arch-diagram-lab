@@ -11426,6 +11426,82 @@
       "dpi": 432,
       "license": "CC0-1.0",
       "review": "附录A：原DAMOV默认 CPU/cache 模板及DDR4-2400R设置与主文Intel6×DDR4-2666配置不同，理论上限77GB/s。F13内部模拟器空载约42ns，接口与应用仅21、16ns，接口和应用最大带宽超过理论36%。原设置复评支持同类解耦问题并非只由本文集成配置引发；跨F2/F13不能混用128与77GB/s上限或将频宽差归因某个代码改动。"
+    },
+    {
+      "id": "arxiv-2025-mqns-f4",
+      "source_id": "arxiv-2025-mqns",
+      "figure": "F4",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2025-mqns-F4.png",
+      "sha256": "73346c23653e9d879587b2e63bd58b7d9556ad1ac95a86c5967c3283566fd6c5",
+      "width": 3108,
+      "height": 1074,
+      "crop_box_pdf_points": [
+        47,
+        40,
+        565,
+        219
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1：18km、32km两种独立链路，每条1–5 memory pairs，每配置模拟1s；与 SeQUeNCe 对齐尝试历时。尝试数/秒、每次尝试成功概率和产生pair/秒为三个不同的统计口径；在所测高容量机制下尝试数随存储对数增加而成功概率近似恒定，较长链路速率更低。文中指出 MQNS 的尝试数和生成率略高估。§6 说明各图平均1000次运行，误差棒是标准差；这是模拟器互证不是物理装置实测。"
+    },
+    {
+      "id": "arxiv-2025-mqns-f5",
+      "source_id": "arxiv-2025-mqns",
+      "figure": "F5",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2025-mqns-F5.png",
+      "sha256": "7c7ffa93d948dee71514020d1befbc0215fa1102f2c67ac36e0834ff7d7fe5cd",
+      "width": 3108,
+      "height": 1464,
+      "crop_box_pdf_points": [
+        47,
+        238,
+        565,
+        482
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1：两段先前链路、每段一个 memory pair、中间一次 swap，coherence time 2–100ms；理论模型［14］与 SeQUeNCe 作对照。长相干时间趋于一致，2ms 时 MQNS 结果偏高，作者认为可能与 swapping signaling 差异有关，非严格证实。理论假设及仿真器互证不能替代实机验证；作者明确把验证限制在小拓扑与单次 swap。轴为对数秒，误差棒标准差（1000次运行）。"
+    },
+    {
+      "id": "arxiv-2025-mqns-f6",
+      "source_id": "arxiv-2025-mqns",
+      "figure": "F6",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2025-mqns-F6.png",
+      "sha256": "1a8f879d1aec98b9596f8792b25d854f73f063d8cac697f3cdda3d72e58faa01",
+      "width": 3108,
+      "height": 1398,
+      "crop_box_pdf_points": [
+        47,
+        44,
+        565,
+        277
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2：两段30km，节点各六qubit；变的是中心节点向左右链路分配，总量为六，5/10ms两种相干时间；不同 link architecture 组合 SR-SR、SIM-DIM、DIM-SIM 的瓶颈不同。上面板为 E2E 纠缠数/秒，下面为 fidelity，纵轴范围不同且不能把二者平均成一个分数。作者解释向低成功率链路增加存储可减少等待，但此图不证明任意拓扑的全局最优配置；误差棒为标准差。"
+    },
+    {
+      "id": "arxiv-2025-mqns-f7",
+      "source_id": "arxiv-2025-mqns",
+      "figure": "F7",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2025-mqns-F7.png",
+      "sha256": "4f09b2c99f9ff23f80a07826948f7712a7f6351a3a450eea5b39a33a55bdb69a",
+      "width": 3108,
+      "height": 1350,
+      "crop_box_pdf_points": [
+        47,
+        45,
+        565,
+        270
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3：六节点线性路径，五段长度32、18、35、16、24km，每节点6量子存储。两分配 [3,3,3,3,3] 和 [4,2,4,2,4]（链路 qubits 配置；不是每节点总量），五策略为 ASAP、两种balanced order、顺/逆序。均匀配置 baln2 表现优，非均匀配置较长链路获更多资源，ASAP收益更大。该小拓扑展示策略与资源分配交互，不是任何网络的普遍最优策略。横轴真实相干时间ms，误差棒标准差。"
     }
   ],
   "sources": {
@@ -13364,6 +13440,25 @@
       "modifications": "F2、F3、F4、F8、F9 完整裁切432 dpi；保留面板、坐标、图例、箭头和图内标注。排除总图注、正文。 F10–F13 完整裁切432 dpi；保留所有面板、刻度、数值、图例及注解，排除总图注和正文。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "arxiv-2025-mqns": {
+      "title": "Multiverse: A Simulator for Evaluating Entanglement Routing in Quantum Networks",
+      "authors": [
+        "Amar Abane",
+        "Junxiao Shi",
+        "Van Sy Mai",
+        "Abderrahim Amlou",
+        "Abdella Battou"
+      ],
+      "version": "arXiv:2512.22937v1 (2025-12-28), exact 14-page preprint; formal publication not asserted",
+      "doi": "10.48550/arXiv.2512.22937",
+      "url": "https://arxiv.org/pdf/2512.22937v1",
+      "bytes": 890223,
+      "sha256": "92a29ba9fcf8cc07e039db06d9de75d6fbd1deb04c54ab0cc615fa68e61ef905",
+      "license_evidence": "精确版本 https://arxiv.org/abs/2512.22937v1 明确 CC BY 4.0。F4–F7 作者绘制的验证与参数扫描；F5 引用理论模型与对比模拟器，并非单独转载对方图件。图面总图注和对应正文未见单独第三方图件署名。F2 状态机与参考[8]关系待进一步确认，F8 图注指向参考[16]，两者保留原文链接。",
+      "modifications": "完整 F4–F7，432 dpi 裁切栅格化；保留所有子图、坐标、图例、标准差误差棒及面板标签，排除总图注和正文。",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
 }

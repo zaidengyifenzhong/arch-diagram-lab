@@ -313,3 +313,7 @@
 | Memory Integration · 后端可移植性验证及应用误差 | 可移植性证据同时展示曲线形状与跨实现的数值误差，保留真实硬件作为共同参照，避免用“接近”隐藏最差指标。 | [Memory-Integration F11](experimental-system-performance.md#memory-integration-f11) |
 | Memory Integration · 实机预取器对照与饱和行为 | 对照开关配置用同单位的曲线族与统一读写条件，标最大带宽与延迟变化所在区域，不将两项方向合成单一速度排名。 | [Memory-Integration F12](experimental-system-performance.md#memory-integration-f12) |
 | Memory Integration · 原 DAMOV 默认设置的独立复评 | 复评需带上原配置及其物理上限，单独列图；用相同异常模式而非绝对数字比较不同目标硬件。 | [Memory-Integration F13](experimental-system-performance.md#memory-integration-f13) |
+| MQNS · 单链路原语三项统计交叉验证 | 原语验证可同时画输入工作量、单位试验成功比例与总产出率，保持参数和图例一致，不能把成功率与每秒吞吐混为同一量。 | [MQNS F4](experimental-system-performance.md#mqns-f4) |
+| MQNS · 三节点端到端模拟与理论参考 | 模拟器验证应说明参考来源、参数与可比较范围；对数量级跨度用对数横轴，保留极端区域差异和重复试验离散度。 | [MQNS F5](experimental-system-performance.md#mqns-f5) |
+| MQNS · 总存储固定下的两维性能权衡 | 固定预算的资源重分配用成对标签标总量，分别展示吞吐与质量，并使用共享分类顺序；避免把资源移位写成扩大总量。 | [MQNS F6](experimental-system-performance.md#mqns-f6) |
+| MQNS · 五种交换策略与两组内存分配的交互 | 两个控制因素的参数图可分配资源方案分面、策略颜色与图例反复保持一致；记录拓扑及受限总资源，避免推出全局最优。 | [MQNS F7](experimental-system-performance.md#mqns-f7) |

@@ -10025,6 +10025,54 @@
       "alt_text": "论文工件 Git 仓库树，按原始DAMOV、基线、时钟、模型、地址/NoC/预取和可移植后端设置对应论文图号",
       "source_note": "附录B把 Simulator sources、Benchmarks、Experiments 与 Scripts 分开；Experiments 中 00-damov-native 对应 F13，01-baseline 对应 F2，02/03/04 对应 F3/F4/F8，05–07 对应 F9a–c，08–10 对应 F11b–d，11-mem-intensive 对应 F10/F11e。正文说明阶段共享源代码、基准，主要通过配置和少量覆盖区分；目录映射支持定位特定证据和对照阶段。树本身不是目标硬件或模拟器运行时拓扑，也不是复现成功证明；本文说明原始 trace 外置、仓库保存处理后数据和图。本图为作者的资料组织示意，本项目未重新获取其外置 trace、运行实验或验证复现。",
       "paper_notice": "样本外，arXiv v1 精确作者版，版本页 CC0 1.0；PDF p1 说明 IISWC 2026 accepted author version，不声称与出版社PDF字节相同。F1、F5–F7 是解释模型边界和依赖时序的图；F14 为附录复现实验资料目录示意，并非目标硬件结构。F2–F4、F8–F13 共9张原图在独立数据轨；精确版全部14个图号已归类。本项目未运行工件或论文实验。"
+    },
+    {
+      "id": "arxiv-2025-mqns-F1-706d3cd5ed03610d",
+      "asset": "assets/arxiv-2025-mqns-F1-706d3cd5ed03610d.png",
+      "paper_id": "arxiv-2025-mqns",
+      "paper_short": "MQNS",
+      "paper_title": "Multiverse: A Simulator for Evaluating Entanglement Routing in Quantum Networks",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "目标网络同步/异步事件调度示意图",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 3108,
+      "height": 888,
+      "source_url": "https://arxiv.org/pdf/2512.22937v1",
+      "source_page_url": "https://arxiv.org/pdf/2512.22937v1#page=2",
+      "source_version": "arXiv:2512.22937v1 (2025-12-28), exact preprint; formal publication not asserted",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Amar Abane、Junxiao Shi、Van Sy Mai、Abderrahim Amlou、Abdella Battou. Multiverse: A Simulator for Evaluating Entanglement Routing in Quantum Networks. arXiv:2512.22937v1 (2025-12-28), exact preprint; formal publication not asserted. DOI: https://doi.org/10.48550/arXiv.2512.22937. Source: https://arxiv.org/pdf/2512.22937v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2512.22937v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "四节点纠缠生成与交换时序，图面左Asynchronous、右Synchronous",
+      "source_note": "§4.1 源文本：异步模式邻节点有可用qubit即可开始EPR生成，有可用EPR可按指令swap/purify；同步模式每slot Ts 拆分 Text生成、Tint交换/纯化、Tapp消费。图面右侧标上述slot分相，标题Synchronous，左侧标题Asynchronous；外部图注却称 Synchronous (left) and Asynchronous (right)，保留冲突并按图面/正文辨认。红蓝绿虚线和diamond示意阶段/事件，无量化时间标尺，不是目标网络实测或宿主执行时间；也无依据认为每种调度普遍更快。",
+      "paper_notice": "样本外，arXiv v1 精确版本、CC BY 4.0。F1 外部图注称左同步右异步，图面标题与§4.1叙述则左异步右同步；保留原样并提示矛盾。F2 与参考[8]的图件关系未独立确认，仅[原文](https://arxiv.org/pdf/2512.22937v1#page=3)；F8 图注明确引用[16]，仅[原文](https://arxiv.org/pdf/2512.22937v1#page=10)。F3 展示软件模块而非物理网络连线；数据轨 F4–F7 已入库，后续补充附录实验。"
+    },
+    {
+      "id": "arxiv-2025-mqns-F3-feb654c741f9844b",
+      "asset": "assets/arxiv-2025-mqns-F3-feb654c741f9844b.png",
+      "paper_id": "arxiv-2025-mqns",
+      "paper_short": "MQNS",
+      "paper_title": "Multiverse: A Simulator for Evaluating Entanglement Routing in Quantum Networks",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "仿真器软件模块与来源分层示意图",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1464,
+      "height": 1266,
+      "source_url": "https://arxiv.org/pdf/2512.22937v1",
+      "source_page_url": "https://arxiv.org/pdf/2512.22937v1#page=5",
+      "source_version": "arXiv:2512.22937v1 (2025-12-28), exact preprint; formal publication not asserted",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Amar Abane、Junxiao Shi、Van Sy Mai、Abderrahim Amlou、Abdella Battou. Multiverse: A Simulator for Evaluating Entanglement Routing in Quantum Networks. arXiv:2512.22937v1 (2025-12-28), exact preprint; formal publication not asserted. DOI: https://doi.org/10.48550/arXiv.2512.22937. Source: https://arxiv.org/pdf/2512.22937v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2512.22937v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "MQNS从SimQN复用、扩展、新引入的模拟器组件分层",
+      "source_note": "§5.1：软件以 SimQN v0.1.5 为基础，颜色只表示 reused（黄）、redesigned/extended（橙）、introduced（绿）。框内为网络工具、EPR转发/生成、随机数/日志、node、memory、qubit、classical/quantum channel与controller、simulator core和链路模型等软件构件。F1才是目标网络事件约束的示意；F3并不连出具体硬件拓扑、时钟或消息执行先后。§7指出异构目前为链路级建模，设备级通过参数间接表示。",
+      "paper_notice": "样本外，arXiv v1 精确版本、CC BY 4.0。F1 外部图注称左同步右异步，图面标题与§4.1叙述则左异步右同步；保留原样并提示矛盾。F2 与参考[8]的图件关系未独立确认，仅[原文](https://arxiv.org/pdf/2512.22937v1#page=3)；F8 图注明确引用[16]，仅[原文](https://arxiv.org/pdf/2512.22937v1#page=10)。F3 展示软件模块而非物理网络连线；数据轨 F4–F7 已入库，后续补充附录实验。"
     }
   ],
   "paper_objects": [
@@ -10547,6 +10595,11 @@
       "paper_id": "iiswc-2026-memory-integration",
       "object_group": "模拟器与仿真平台",
       "specific_object": "ZSim与周期级内存模拟器的集成、三层观测与时钟/依赖一致性"
+    },
+    {
+      "paper_id": "arxiv-2025-mqns",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "量子中继网络离散事件模拟、时间调度与软件模块"
     }
   ],
   "reading_guides": [
@@ -14704,7 +14757,31 @@
           "url": "https://arxiv.org/pdf/2610.15873v1#page=13"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2025-mqns",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "量子中继网络离散事件模拟、时间调度与软件模块",
+      "conditional_design_advice": "涉及网络调度与事件竞争的模拟器论文可以先用节点行与全局时间展示目标协议约束，再用软件组件框标模型层级与复用边界。若存在符号/图注冲突，保留原始图并明确以正文核对，而不自行改画。",
+      "this_paper_figure_sequence": "F1 同步和异步调度示意 → F2 状态机（仅原文链接） → F3 模块来源 → F4/F5 原语与端到端验证 → F6/F7 存储与策略扫参（数据轨）",
+      "source_ambiguity_or_scope": "样本外，arXiv v1 精确版本、CC BY 4.0。F1 外部图注称左同步右异步，图面标题与§4.1叙述则左异步右同步；保留原样并提示矛盾。F2 与参考[8]的图件关系未独立确认，仅[原文](https://arxiv.org/pdf/2512.22937v1#page=3)；F8 图注明确引用[16]，仅[原文](https://arxiv.org/pdf/2512.22937v1#page=10)。F3 展示软件模块而非物理网络连线；数据轨 F4–F7 已入库，后续补充附录实验。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            2
+          ],
+          "url": "https://arxiv.org/pdf/2512.22937v1#page=2"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2512.22937v1#page=5"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录104篇论文的445个非实验图示条目（442个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration 共58篇／213条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录105篇论文的447个非实验图示条目（444个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS 共59篇／215条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

@@ -1099,3 +1099,79 @@ F11 纵轴为相对于单 pass 原始 OpenGL 方案的 speedup，范围 0.7–1.
 **数据 → 画法：** 复评需带上原配置及其物理上限，单独列图；用相同异常模式而非绝对数字比较不同目标硬件。 对读同源 [F1 三层观测](../gallery/papers/iiswc-2026-memory-integration.md#f1)、[F7 依赖修正](../gallery/papers/iiswc-2026-memory-integration.md#f7)。
 
 </details>
+
+<a id="mqns-f4"></a>
+## 原图卡：MQNS · 单链路原语三项统计交叉验证
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两种链路长度与两模拟器在memory pairs扫描下的尝试数、成功率及纠缠生成率](../experimental/assets/arxiv-2025-mqns-F4.png)](../experimental/assets/arxiv-2025-mqns-F4.png)
+
+**F4，物理 p6，arXiv:2512.22937v1，样本外量子网络离散事件模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-mqns.md#mqns-f4) · [原文](https://arxiv.org/pdf/2512.22937v1#page=6)。
+
+**先看图：** 为什么成功概率基本不变，但单位时间生成的纠缠对数随 memory pairs 增加？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1：18km、32km两种独立链路，每条1–5 memory pairs，每配置模拟1s；与 SeQUeNCe 对齐尝试历时。尝试数/秒、每次尝试成功概率和产生pair/秒为三个不同的统计口径；在所测高容量机制下尝试数随存储对数增加而成功概率近似恒定，较长链路速率更低。文中指出 MQNS 的尝试数和生成率略高估。§6 说明各图平均1000次运行，误差棒是标准差；这是模拟器互证不是物理装置实测。
+
+**数据 → 画法：** 原语验证可同时画输入工作量、单位试验成功比例与总产出率，保持参数和图例一致，不能把成功率与每秒吞吐混为同一量。 对读同版 [F1 时间调度示意](../gallery/papers/arxiv-2025-mqns.md#f1)、[F3 模拟器软件模块](../gallery/papers/arxiv-2025-mqns.md#f3)，区分目标网络传输与宿主仿真。
+
+</details>
+
+<a id="mqns-f5"></a>
+## 原图卡：MQNS · 三节点端到端模拟与理论参考
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三节点路径 E2E纠缠生成率随相干时间变化的模型与两模拟器对照](../experimental/assets/arxiv-2025-mqns-F5.png)](../experimental/assets/arxiv-2025-mqns-F5.png)
+
+**F5，物理 p6，arXiv:2512.22937v1，样本外量子网络离散事件模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-mqns.md#mqns-f5) · [原文](https://arxiv.org/pdf/2512.22937v1#page=6)。
+
+**先看图：** 短相干时间处曲线偏离能够证明 MQNS 整体错误吗？理论模型和比较模拟器是实测真值吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1：两段先前链路、每段一个 memory pair、中间一次 swap，coherence time 2–100ms；理论模型［14］与 SeQUeNCe 作对照。长相干时间趋于一致，2ms 时 MQNS 结果偏高，作者认为可能与 swapping signaling 差异有关，非严格证实。理论假设及仿真器互证不能替代实机验证；作者明确把验证限制在小拓扑与单次 swap。轴为对数秒，误差棒标准差（1000次运行）。
+
+**数据 → 画法：** 模拟器验证应说明参考来源、参数与可比较范围；对数量级跨度用对数横轴，保留极端区域差异和重复试验离散度。 对读同版 [F1 时间调度示意](../gallery/papers/arxiv-2025-mqns.md#f1)、[F3 模拟器软件模块](../gallery/papers/arxiv-2025-mqns.md#f3)，区分目标网络传输与宿主仿真。
+
+</details>
+
+<a id="mqns-f6"></a>
+## 原图卡：MQNS · 总存储固定下的两维性能权衡
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两个相干时间下吞吐和fidelity随左右链路存储分配变化的四面板图](../experimental/assets/arxiv-2025-mqns-F6.png)](../experimental/assets/arxiv-2025-mqns-F6.png)
+
+**F6，物理 p7，arXiv:2512.22937v1，样本外量子网络离散事件模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-mqns.md#mqns-f6) · [原文](https://arxiv.org/pdf/2512.22937v1#page=7)。
+
+**先看图：** 横轴(1,5)→(5,1)是增加总资源吗？吞吐最高时 fidelity 也最高吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2：两段30km，节点各六qubit；变的是中心节点向左右链路分配，总量为六，5/10ms两种相干时间；不同 link architecture 组合 SR-SR、SIM-DIM、DIM-SIM 的瓶颈不同。上面板为 E2E 纠缠数/秒，下面为 fidelity，纵轴范围不同且不能把二者平均成一个分数。作者解释向低成功率链路增加存储可减少等待，但此图不证明任意拓扑的全局最优配置；误差棒为标准差。
+
+**数据 → 画法：** 固定预算的资源重分配用成对标签标总量，分别展示吞吐与质量，并使用共享分类顺序；避免把资源移位写成扩大总量。 对读同版 [F1 时间调度示意](../gallery/papers/arxiv-2025-mqns.md#f1)、[F3 模拟器软件模块](../gallery/papers/arxiv-2025-mqns.md#f3)，区分目标网络传输与宿主仿真。
+
+</details>
+
+<a id="mqns-f7"></a>
+## 原图卡：MQNS · 五种交换策略与两组内存分配的交互
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五种swap策略在5、10、20ms相干时间及两种链路分配模式下的吞吐](../experimental/assets/arxiv-2025-mqns-F7.png)](../experimental/assets/arxiv-2025-mqns-F7.png)
+
+**F7，物理 p8，arXiv:2512.22937v1，样本外量子网络离散事件模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-mqns.md#mqns-f7) · [原文](https://arxiv.org/pdf/2512.22937v1#page=8)。
+
+**先看图：** baln2 局部占优是否表示它应在所有配置中取代 ASAP？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3：六节点线性路径，五段长度32、18、35、16、24km，每节点6量子存储。两分配 [3,3,3,3,3] 和 [4,2,4,2,4]（链路 qubits 配置；不是每节点总量），五策略为 ASAP、两种balanced order、顺/逆序。均匀配置 baln2 表现优，非均匀配置较长链路获更多资源，ASAP收益更大。该小拓扑展示策略与资源分配交互，不是任何网络的普遍最优策略。横轴真实相干时间ms，误差棒标准差。
+
+**数据 → 画法：** 两个控制因素的参数图可分配资源方案分面、策略颜色与图例反复保持一致；记录拓扑及受限总资源，避免推出全局最优。 对读同版 [F1 时间调度示意](../gallery/papers/arxiv-2025-mqns.md#f1)、[F3 模拟器软件模块](../gallery/papers/arxiv-2025-mqns.md#f3)，区分目标网络传输与宿主仿真。
+
+</details>

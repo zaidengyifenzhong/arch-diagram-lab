@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **600 张实验原图（94 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **604 张实验原图（95 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -77,6 +77,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **MQNS · 三节点端到端模拟与理论参考**<br>[<img src="../experimental/assets/arxiv-2025-mqns-F5.png" alt="三节点路径 E2E纠缠生成率随相干时间变化的模型与两模拟器对照" width="260">](../experimental/assets/arxiv-2025-mqns-F5.png)<br>[读法](experimental-system-performance.md#mqns-f5) · [署名](../experimental/credits-arxiv-2025-mqns.md#mqns-f5) | 模拟器验证应说明参考来源、参数与可比较范围；对数量级跨度用对数横轴，保留极端区域差异和重复试验离散度。 |
+| **MQNS · 单链路原语三项统计交叉验证**<br>[<img src="../experimental/assets/arxiv-2025-mqns-F4.png" alt="两种链路长度与两模拟器在memory pairs扫描下的尝试数、成功率及纠缠生成率" width="260">](../experimental/assets/arxiv-2025-mqns-F4.png)<br>[读法](experimental-system-performance.md#mqns-f4) · [署名](../experimental/credits-arxiv-2025-mqns.md#mqns-f4) | 原语验证可同时画输入工作量、单位试验成功比例与总产出率，保持参数和图例一致，不能把成功率与每秒吞吐混为同一量。 |
 | **Memory Integration · 原 DAMOV 默认设置的独立复评**<br>[<img src="../experimental/assets/iiswc-2026-memory-integration-F13.png" alt="原 DAMOV 框架三观察视角的带宽—延迟曲线" width="260">](../experimental/assets/iiswc-2026-memory-integration-F13.png)<br>[读法](experimental-system-performance.md#memory-integration-f13) · [署名](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f13) | 复评需带上原配置及其物理上限，单独列图；用相同异常模式而非绝对数字比较不同目标硬件。 |
 | **Memory Integration · 实机预取器对照与饱和行为**<br>[<img src="../experimental/assets/iiswc-2026-memory-integration-F12.png" alt="实际 Intel Xeon Platinum 8160 有无预取器的带宽—延迟曲线族" width="260">](../experimental/assets/iiswc-2026-memory-integration-F12.png)<br>[读法](experimental-system-performance.md#memory-integration-f12) · [署名](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f12) | 对照开关配置用同单位的曲线族与统一读写条件，标最大带宽与延迟变化所在区域，不将两项方向合成单一速度排名。 |
 | **Memory Integration · 后端可移植性验证及应用误差**<br>[<img src="../experimental/assets/iiswc-2026-memory-integration-F11.png" alt="实际Skylake、ZSim+Ramulator2、DRAMsim3、DRAMSys4延迟曲线及四种后端基准误差" width="260">](../experimental/assets/iiswc-2026-memory-integration-F11.png)<br>[读法](experimental-system-performance.md#memory-integration-f11) · [署名](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f11) | 可移植性证据同时展示曲线形状与跨实现的数值误差，保留真实硬件作为共同参照，避免用“接近”隐藏最差指标。 |
