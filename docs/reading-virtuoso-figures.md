@@ -2,7 +2,7 @@
 
 [返回已收录原图](../gallery/papers/asplos-2025-virtuoso.md#图号导航)
 
-本案例只使用 **arXiv:2403.04635v2，2025年3月27日的22页作者稿**《Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology》。下列页码均为[该版 PDF](https://arxiv.org/pdf/2403.04635v2)的物理页，不与 ASPLOS 正式版混用。本案例提供原创阅读练习和原文链接；F8–F21 已在独立实验轨收录，F1–F3 尚保留原文链接。
+本案例只使用 **arXiv:2403.04635v2，2025年3月27日的22页作者稿**《Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology》。下列页码均为[该版 PDF](https://arxiv.org/pdf/2403.04635v2)的物理页，不与 ASPLOS 正式版混用。本案例提供原创阅读练习和原文链接；F1–F3、F8–F21 已在独立实验轨收录，F4–F7 在非实验轨；同版21幅 Figure 全部有原图条目。
 
 ## 先读 F5 → F9 → F11 → F20：四种不同的问题
 
@@ -18,11 +18,13 @@
 
 ## F1–F21：目的、形式与原文页
 
+动机的实测原图：[F1 两类开销](experimental-components-continued.md#virtuoso-f1) → [F2 长尾](experimental-sensitivity-reliability.md#virtuoso-f2) → [F3 跨负载变化](experimental-sensitivity-reliability.md#virtuoso-f3)。三幅图共同解释为何固定延迟不足以建模，但尚未验证新模拟器；验证见 F8–F10。
+
 | 图号 | 目的与阅读动作 | 表现形式与边界 | 原文物理页 |
 |---|---|---|---|
 | F1 | 对照短、长工作负载，分清翻译与物理内存分配各占多少执行时间。 | 实机开销占比柱图；是问题动机的测量，不是架构。 | [p3](https://arxiv.org/pdf/2403.04635v2#page=3) |
 | F2 | 对比 THP 启用和关闭时 minor fault latency 的分布。 | 分布图，标出分位与离群值；不要用一个固定延迟替代整段分布。 | [p4](https://arxiv.org/pdf/2403.04635v2#page=4) |
-| F3 | 跨应用观察硬件页表遍历延迟如何变化。 | 实机平均 PTW latency 柱图；图注与正文的应用数量有冲突，本文不采用该数量。 | [p4](https://arxiv.org/pdf/2403.04635v2#page=4) |
+| F3 | 跨应用观察硬件页表遍历延迟如何变化。 | 实机平均 PTW latency 有序点列；图注与正文的应用数量有冲突，本文不采用该数量。 | [p4](https://arxiv.org/pdf/2403.04635v2#page=4) |
 | F4 | 找轻量用户态内核、模拟器及两者的接口。 | 总体架构示意；先区分执行工具与被建模对象，可看[已有原图](../gallery/papers/asplos-2025-virtuoso.md#f4)。 | [p6](https://arxiv.org/pdf/2403.04635v2#page=6) |
 | F5 | 沿一次缺页追功能请求、handler 指令与页表遍历恢复。 | 带步骤的工作流；两通道承担不同责任。 | [p8](https://arxiv.org/pdf/2403.04635v2#page=8) |
 | F6 | 展开 MimicOS 如何选择分配和内存管理路径。 | 决策流程图；分支是条件，不是概率，可看[已有原图](../gallery/papers/asplos-2025-virtuoso.md#f6)。 | [p8](https://arxiv.org/pdf/2403.04635v2#page=8) |
@@ -52,4 +54,4 @@ F18 本身没有测命中率，也不能仅凭数量柱图证明“小 VMA 必�
 
 ## 使用边界
 
-原导读使用该精确版本链接与图库 F4–F7。2026-12-26 补充同一源 PDF 的 [F8–F21 实验原图](../experimental/credits-asplos-2025-virtuoso.md)，重新取得的22页 PDF SHA-256 与四个既有机制条目完全一致，仍采用 CC0 1.0；固定样本论文一轨覆盖总数不变，增加一篇双轨同源覆盖。F1–F3 仍只链接原文，尚未独立核查其图形范围；不分发 PDF 或表格。跨图比较前，先写下每幅图的对象、工作负载、基线和单位，尤其分清目标系统周期、模型验证分数与宿主仿真成本。
+原导读使用该精确版本链接与图库 F4–F7。2026-12-26 补充同一源 PDF 的 [F1–F3、F8–F21 实验原图](../experimental/credits-asplos-2025-virtuoso.md)，重新取得的22页 PDF SHA-256 与四个既有机制条目完全一致，仍采用 CC0 1.0；固定样本论文一轨覆盖总数不变，增加一篇双轨同源覆盖。F1–F3 是动机实测而不是混合机制图，已核对图页、正文与 [153] 实机处理器规格引用并收入实验轨；不分发 PDF 或表格。跨图比较前，先写下每幅图的对象、工作负载、基线和单位，尤其分清目标系统周期、模型验证分数与宿主仿真成本。

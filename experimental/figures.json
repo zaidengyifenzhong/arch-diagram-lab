@@ -7753,6 +7753,63 @@
       "dpi": 432,
       "license": "CC0-1.0",
       "review": "§7.6.3 F21 的指标仅为 address translation metadata（连续性信息及页表项）导致的 DRAM row buffer conflicts，比较 RMM 对 Radix 的降幅，不等同 F14 同时含数据行和页表项的总 DRAM 冲突数。§7.6 针对 RMM 将碎片定义为前50个最大未分配连续段大小之和占主存的比例；不是 F13 的可用2MB页比例。正文指出在94%设定仍有平均90%降幅。图轴从80%起、SP若干系列在可见轴域无柱；原图不能确定是低于显示范围还是缺失数值，不能把它们当作0%。其中没有 BC，亦不能把工作负载集合与 F17 直接等同。"
+    },
+    {
+      "id": "asplos-2025-virtuoso-f1",
+      "source_id": "asplos-2025-virtuoso",
+      "figure": "F1",
+      "physical_page": 3,
+      "asset": "assets/asplos-2025-virtuoso-F1.png",
+      "sha256": "ac79e15fb6b06a5b9b0cd0b75797eda2709a5d1320d388fd2567cc57a09ef76a",
+      "width": 1458,
+      "height": 528,
+      "crop_box_pdf_points": [
+        315,
+        420,
+        558,
+        508
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§2 定义长期 >100 s、短期 <1 s；浅色地址翻译、深色物理内存分配，两者以各工作负载总执行时间为分母，柱顶不是整个程序时间。GMEAN 有各自灰色背景；正文报告长期负载翻译25%、分配4.9%，短期分配32%、翻译低于1%。脚注把分配计作缺页处理时间，事先填充页缓存以排除长时间 major fault 的磁盘访问。不能将两个组的 GMEAN 相加成一个总开销，也不是仿真误差。"
+    },
+    {
+      "id": "asplos-2025-virtuoso-f2",
+      "source_id": "asplos-2025-virtuoso",
+      "figure": "F2",
+      "physical_page": 4,
+      "asset": "assets/asplos-2025-virtuoso-F2.png",
+      "sha256": "90de757e4a4a76be261212b3d4be65ca1931e12ab7993a1f0fa1b084e2802057",
+      "width": 1422,
+      "height": 624,
+      "crop_box_pdf_points": [
+        321,
+        120,
+        558,
+        224
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "横轴为 minor page fault latency（µs，对数刻度），上下比较 THP 开启与关闭。作者用超过10 µs 的缺页称为 outliers，红色标签67%和25%指它们对总缺页延迟的贡献而非样本数量；正文报告关闭时25.5%，图上取25%。THP开启的平均2.2 µs、标准差大于50 µs 来自正文而非箱体中心。图注没有给出胡须规则，不把胡须当最大最小或固定百分位。"
+    },
+    {
+      "id": "asplos-2025-virtuoso-f3",
+      "source_id": "asplos-2025-virtuoso",
+      "figure": "F3",
+      "physical_page": 4,
+      "asset": "assets/asplos-2025-virtuoso-F3.png",
+      "sha256": "7f02ff6609a0b9e4e3b84a1e188d2c4cf9ce4c0bab69d97b16408b547acf0796",
+      "width": 1434,
+      "height": 342,
+      "crop_box_pdf_points": [
+        318,
+        293,
+        557,
+        350
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "纵轴各基准平均 PTW latency（cycles），不同负载的点按图中次序排列；左右区域标出低/高内存强度，正文举 I/O 39 cycles 与 SSSP 超180 cycles。横轴不是时间，也没有每点实际内存强度数值；连接线不能建立连续剂量响应。图注明确53个应用，正文称45个，保留原图不替作者统一计数。"
     }
   ],
   "sources": {
@@ -9170,8 +9227,8 @@
       "url": "https://arxiv.org/pdf/2403.04635v2",
       "bytes": 2198935,
       "sha256": "4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9",
-      "license_evidence": "Exact v2 abstract page explicitly specifies CC0 1.0; local PDF SHA-256 matches all four existing nonexperimental F4–F7 source records. F8–F10, captions and §7.2 inspected without separate third-party attribution or license exception. F11–F13 visually inspected in exact same source with captions and §§7.3–7.4; CC0 1.0; no third-party attribution or license exception identified. F14–F16 inspected in exact same version including all charts, legends, captions and §§7.4–7.5; CC0 1.0; no separate third-party attribution or exception identified. F17–F21 visually inspected in precise v2 with complete axes, labels and §§7.6.1–7.6.3; CC0 1.0; no separate third-party attribution or exception identified.",
-      "modifications": "Complete F8–F10 boundaries cropped and rasterized at 432 dpi, labels and axes unchanged; captions excluded. Complete F11–F13 images at 432 dpi; remove captions only, preserve scales and labels. Complete F14–F16 cropped and rasterized at 432 dpi; labels and axes unchanged; total captions excluded. Complete F17–F21 cropped and rasterized at 432 dpi; captions excluded; no content edits.",
+      "license_evidence": "Exact v2 abstract page explicitly specifies CC0 1.0; local PDF SHA-256 matches all four existing nonexperimental F4–F7 source records. F8–F10, captions and §7.2 inspected without separate third-party attribution or license exception. F11–F13 visually inspected in exact same source with captions and §§7.3–7.4; CC0 1.0; no third-party attribution or license exception identified. F14–F16 inspected in exact same version including all charts, legends, captions and §§7.4–7.5; CC0 1.0; no separate third-party attribution or exception identified. F17–F21 visually inspected in precise v2 with complete axes, labels and §§7.6.1–7.6.3; CC0 1.0; no separate third-party attribution or exception identified. F1–F3 图页及 §2 核对，图注 [153] 为实机处理器 Intel Xeon Gold 6226R 规格引用，与 §7.1 实机平台一致，不是第三方图源。",
+      "modifications": "Complete F8–F10 boundaries cropped and rasterized at 432 dpi, labels and axes unchanged; captions excluded. Complete F11–F13 images at 432 dpi; remove captions only, preserve scales and labels. Complete F14–F16 cropped and rasterized at 432 dpi; labels and axes unchanged; total captions excluded. Complete F17–F21 cropped and rasterized at 432 dpi; captions excluded; no content edits. F1–F3 完整统计图裁切，排除总图注。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }

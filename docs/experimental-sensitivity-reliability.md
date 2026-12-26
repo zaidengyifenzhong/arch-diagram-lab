@@ -744,3 +744,41 @@ F20 横轴为 restrictive segment 覆盖主存比例（50%–100%），纵轴为
 **数据 → 画法：** 固定单位、多种配置的小范围降幅可用分组柱，但截断轴需保留基线或注明低于范围的值；正文明确只统计元数据冲突和碎片定义。 对读[同版本机制图 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)和[整篇导读](reading-virtuoso-figures.md)。
 
 </details>
+
+<a id="virtuoso-f2"></a>
+## 原图卡：Virtuoso F2：对数箱图同时显示典型值、尾部与异常值的累计代价
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![THP 启用或关闭时 minor fault latency 对数箱图](../experimental/assets/asplos-2025-virtuoso-F2.png)](../experimental/assets/asplos-2025-virtuoso-F2.png)
+
+**F2，物理 p4，arXiv:2403.04635v2，固定样本，论文实验轨（动机实测）。** [署名与 CC0 1.0](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f2) · [原文](https://arxiv.org/pdf/2403.04635v2#page=4)。
+
+**先看图：** 标注的67%和25%是异常值占样本数的比例吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+横轴为 minor page fault latency（µs，对数刻度），上下比较 THP 开启与关闭。作者用超过10 µs 的缺页称为 outliers，红色标签67%和25%指它们对总缺页延迟的贡献而非样本数量；正文报告关闭时25.5%，图上取25%。THP开启的平均2.2 µs、标准差大于50 µs 来自正文而非箱体中心。图注没有给出胡须规则，不把胡须当最大最小或固定百分位。
+
+**数据 → 画法：** 长尾跨越数个数量级时并列横向箱图；若少量慢请求占总成本很高，另加明确分母的贡献标注，避免用样本占比代替时间占比。 对读 [Virtuoso F1–F21 导读](reading-virtuoso-figures.md)。
+
+</details>
+
+<a id="virtuoso-f3"></a>
+## 原图卡：Virtuoso F3：用有序基准点列展示实机页表遍历延迟跨度
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![实机不同基准平均页表遍历延迟的有序点列](../experimental/assets/asplos-2025-virtuoso-F3.png)](../experimental/assets/asplos-2025-virtuoso-F3.png)
+
+**F3，物理 p4，arXiv:2403.04635v2，固定样本，论文实验轨（动机实测）。** [署名与 CC0 1.0](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f3) · [原文](https://arxiv.org/pdf/2403.04635v2#page=4)。
+
+**先看图：** 左端 I/O stressor 到右端 SSSP 的连线代表时间演化吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+纵轴各基准平均 PTW latency（cycles），不同负载的点按图中次序排列；左右区域标出低/高内存强度，正文举 I/O 39 cycles 与 SSSP 超180 cycles。横轴不是时间，也没有每点实际内存强度数值；连接线不能建立连续剂量响应。图注明确53个应用，正文称45个，保留原图不替作者统一计数。
+
+**数据 → 画法：** 比较多个不同对象的有序分布可用连接点列突出跨度，不要把排名误作连续物理量；如需内存强度相关性，应另给有定量横轴的散点。 对读 [Virtuoso F1–F21 导读](reading-virtuoso-figures.md)。
+
+</details>

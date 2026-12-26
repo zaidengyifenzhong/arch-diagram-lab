@@ -685,3 +685,22 @@ F18 只针对 BC，纵轴为 Number of VMAs（区域数量），横轴为 VMA Si
 **数据 → 画法：** 计数型大小类别用清晰柱图，分箱宽度不等时不要称为概率密度；异常大对象可标注其真实大小，但必须注明是数量还是大小。 对读[同版本机制图 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)和[整篇导读](reading-virtuoso-figures.md)。
 
 </details>
+
+<a id="virtuoso-f1"></a>
+## 原图卡：Virtuoso F1：用部分堆叠柱区分长期与短期负载的两类虚拟内存开销
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![长期与短期负载的总执行时间中两个开销占比](../experimental/assets/asplos-2025-virtuoso-F1.png)](../experimental/assets/asplos-2025-virtuoso-F1.png)
+
+**F1，物理 p3，arXiv:2403.04635v2，固定样本，论文实验轨（动机实测）。** [署名与 CC0 1.0](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f1) · [原文](https://arxiv.org/pdf/2403.04635v2#page=3)。
+
+**先看图：** 短期负载柱为什么没有叠到100%？灰色区域表示什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2 定义长期 >100 s、短期 <1 s；浅色地址翻译、深色物理内存分配，两者以各工作负载总执行时间为分母，柱顶不是整个程序时间。GMEAN 有各自灰色背景；正文报告长期负载翻译25%、分配4.9%，短期分配32%、翻译低于1%。脚注把分配计作缺页处理时间，事先填充页缓存以排除长时间 major fault 的磁盘访问。不能将两个组的 GMEAN 相加成一个总开销，也不是仿真误差。
+
+**数据 → 画法：** 只展示整体中关注的少数份额时，用不填满100%的堆叠柱，明确分母和其余时间未绘制；两组汇总不要混在一起。 对读 [Virtuoso F1–F21 导读](reading-virtuoso-figures.md)。
+
+</details>

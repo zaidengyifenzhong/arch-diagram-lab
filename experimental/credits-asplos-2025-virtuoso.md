@@ -2,6 +2,44 @@
 
 [按论文找来源](README.md) · [实验图卡](../docs/experimental-figures.md) · [逐图机器可读记录](figures.json)
 
+<a id="virtuoso-f1"></a>
+## Virtuoso F1：Virtuoso F1：用部分堆叠柱区分长期与短期负载的两类虚拟内存开销
+
+[原文物理 p3](https://arxiv.org/pdf/2403.04635v2#page=3) · [读图与统计边界](../docs/experimental-components-continued.md#virtuoso-f1)
+
+![长期与短期负载的总执行时间中两个开销占比](assets/asplos-2025-virtuoso-F1.png)
+
+署名：Konstantinos Kanellopoulos、Konstantinos Sgouras、F. Nisa Bostanci、Andreas Kosmas Kakolyris、Berkin Kerim Konar、Rahul Bera、Mohammad Sadrosadati、Rakesh Kumar、Nandita Vijaykumar、Onur Mutlu。*Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology*。[arXiv DOI 10.48550/arXiv.2403.04635](https://doi.org/10.48550/arXiv.2403.04635)。固定样本，论文实验轨（动机实测）；22页 [arXiv:2403.04635v2](https://arxiv.org/abs/2403.04635v2) PDF，不混用正式会议版图号及许可。源文件 2,198,935 字节，SHA-256 `4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9`。
+
+许可：精确版本页明确 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；F1图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F1以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="virtuoso-f2"></a>
+## Virtuoso F2：Virtuoso F2：对数箱图同时显示典型值、尾部与异常值的累计代价
+
+[原文物理 p4](https://arxiv.org/pdf/2403.04635v2#page=4) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#virtuoso-f2)
+
+![THP 启用或关闭时 minor fault latency 对数箱图](assets/asplos-2025-virtuoso-F2.png)
+
+署名：Konstantinos Kanellopoulos、Konstantinos Sgouras、F. Nisa Bostanci、Andreas Kosmas Kakolyris、Berkin Kerim Konar、Rahul Bera、Mohammad Sadrosadati、Rakesh Kumar、Nandita Vijaykumar、Onur Mutlu。*Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology*。[arXiv DOI 10.48550/arXiv.2403.04635](https://doi.org/10.48550/arXiv.2403.04635)。固定样本，论文实验轨（动机实测）；22页 [arXiv:2403.04635v2](https://arxiv.org/abs/2403.04635v2) PDF，不混用正式会议版图号及许可。源文件 2,198,935 字节，SHA-256 `4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9`。
+
+许可：精确版本页明确 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；F2图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F2以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="virtuoso-f3"></a>
+## Virtuoso F3：Virtuoso F3：用有序基准点列展示实机页表遍历延迟跨度
+
+[原文物理 p4](https://arxiv.org/pdf/2403.04635v2#page=4) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#virtuoso-f3)
+
+![实机不同基准平均页表遍历延迟的有序点列](assets/asplos-2025-virtuoso-F3.png)
+
+署名：Konstantinos Kanellopoulos、Konstantinos Sgouras、F. Nisa Bostanci、Andreas Kosmas Kakolyris、Berkin Kerim Konar、Rahul Bera、Mohammad Sadrosadati、Rakesh Kumar、Nandita Vijaykumar、Onur Mutlu。*Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology*。[arXiv DOI 10.48550/arXiv.2403.04635](https://doi.org/10.48550/arXiv.2403.04635)。固定样本，论文实验轨（动机实测）；22页 [arXiv:2403.04635v2](https://arxiv.org/abs/2403.04635v2) PDF，不混用正式会议版图号及许可。源文件 2,198,935 字节，SHA-256 `4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9`。
+
+许可：精确版本页明确 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；F3图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F3以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
 <a id="virtuoso-f8"></a>
 ## Virtuoso F8：Virtuoso：绝对 IPC 与估计准确度
 
