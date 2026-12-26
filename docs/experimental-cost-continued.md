@@ -592,3 +592,22 @@ CHERIoT Sail/no-JIT/JIT为384.0、8840.8、19912.6 KIPS，右图分别1.0、23.0
 **数据 → 画法：** 采用同一参数横轴但分开表达目标时间和宿主运行成本；双纵轴必须标单位、颜色及尺度，用竖线明确阈值来源，最好再给绝对误差或基线。 对读 [Ossim F1–F4 原生执行、域约束、消息可见时间与多机协调](design-data-paths.md#ossim-live-modeled-time)。
 
 </details>
+
+<a id="g-power-f6"></a>
+## 原图卡：G-Power：逐工作负载功率与实测标签
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![A6000 工作负载功率分组柱状图](../experimental/assets/dac-2026-gpower-F6.png)](../experimental/assets/dac-2026-gpower-F6.png)
+
+**F6，物理 p6，arXiv:2608.06870v1，样本外 DAC 2026 论文实验轨。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-dac-2026-gpower.md#g-power-f6) · [原文](https://arxiv.org/pdf/2608.06870v1#page=6)。
+
+**先看图：** 第三根柱是另一种预测，还是独立实测标签？
+
+<details><summary>核对答案与选图建议</summary>
+
+F6 针对 RTX A6000 各真实 GPU 工作负载，以瓦为单位比较 AccelWattch（浅黄）、G-Power（蓝）、Label（浅绿）。§4.1 说明锁定 SM 与显存频率、预热至65°C，使用 NVML 采样，每个 kernel 五次取平均作为功率标签。不是三种测量方法，也不是能耗（焦耳）或同一工作负载重复试验的误差分布。F7 将相近的预测验证问题转换成对角参考散点图。
+
+**数据 → 画法：** 逐工作负载同时比较两种预测和同一参考值，用同轴分组柱状图；密集标签可以分组或横置，保留瓦数和实测参照。 对读[模型输入与测量标签的来源](check-simulator-evidence.md#accel-sim-gpower-model-inputs)。
+
+</details>

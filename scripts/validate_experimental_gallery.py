@@ -18,7 +18,7 @@ def check():
         assert len(source['sha256']) == 64
         if source.get('provenance_type') == 'arxiv_pdf':
             assert re.fullmatch(r'https://arxiv\.org/pdf/\d{4}\.\d{4,5}v[1-9]\d*', source['url'])
-            assert source['license_url'] == 'https://creativecommons.org/licenses/by/4.0/'
+            assert source['license_url'] in ('https://creativecommons.org/licenses/by/4.0/', 'https://creativecommons.org/licenses/by-nc-sa/4.0/')
             assert 'git_blob' not in source
         elif source.get('provenance_type') in ('author_pdf', 'publisher_pdf'):
             parsed = urlsplit(source['url'])
@@ -57,7 +57,12 @@ def check():
         with Image.open(path) as im:
             im.load()
             assert im.format == 'PNG' and im.size == (f['width'], f['height'])
-        assert f['license'] == 'CC-BY-4.0' and f['review']
+        assert f['review']
+        expected_license = {
+            'https://creativecommons.org/licenses/by/4.0/': 'CC-BY-4.0',
+            'https://creativecommons.org/licenses/by-nc-sa/4.0/': 'CC-BY-NC-SA-4.0',
+        }.get(data['sources'][f['source_id']].get('license_url'), 'CC-BY-4.0')
+        assert f['license'] == expected_license
         assert f['physical_page'] > 0 and f['dpi'] > 0
         x0, y0, x1, y1 = f['crop_box_pdf_points']
         assert 0 <= x0 < x1 and 0 <= y0 < y1

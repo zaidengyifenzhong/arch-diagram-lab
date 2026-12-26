@@ -2,17 +2,17 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **390 张实验原图（67 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **393 张实验原图（68 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/atc2025-asterinas-F7.png" alt="Asterinas F7：OSTD TCB与非TCB代码量增长，实线点与虚线预测延伸到2027。" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-scalesim-tpu-F5.png" alt="SCALE-Sim TPU F5：上加法下ReLU的预测/实测散点，红色理想线与误差指标。" width="240">](experimental-browse.md#browse-validation) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/dac-2026-gpower-F7.png" alt="A6000 与 3090 的两种功率预测散点图" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-ossim-F5.png" alt="十个实验子图按调度、内存、通信组织，包括吞吐归一化、尾延迟、访存时间、带宽、跳数和各自参考。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/ecoop-2025-pydrofoil-F11.png" alt="Pydrofoil F11：两种负载五种JIT相关变体的对数减速柱图与精确数值表。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-ossim-F6.png" alt="左图gem5 TimingSimple/O3与Ossim slowdown，右图偏差窗口扫描中RTT与宿主秒数/模拟秒数双轴。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/dac-2026-gpower-F8.png" alt="四款 GPU 上功率预测 MAPE 的消融柱图" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/dac-2026-gpower-F6.png" alt="A6000 工作负载功率分组柱状图" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -22,14 +22,14 @@
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [选图矩阵：更多原图范例](experimental-selection-examples.md)。
 - [时间序列](experimental-time.md)：30 张完整原图。
-- [预测、验证与工作量](experimental-validation.md)：55 张完整原图。
+- [预测、验证与工作量](experimental-validation.md)：56 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
 - [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：34 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：31 张完整原图。
-- [分解、消融与内部指标（续）](experimental-components-continued.md)：31 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：32 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：32 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -410,6 +410,9 @@
 
 <a id="scale-tpu-f5"></a>
 [scale-tpu-f5](experimental-validation.md#scale-tpu-f5)
+
+<a id="g-power-f7"></a>
+[g-power-f7](experimental-validation.md#g-power-f7)
 
 <a id="pipm-f15"></a>
 [pipm-f15](experimental-sensitivity.md#pipm-f15)
@@ -1467,6 +1470,9 @@
 <a id="ossim-f6"></a>
 [ossim-f6](experimental-cost-continued.md#ossim-f6)
 
+<a id="g-power-f6"></a>
+[g-power-f6](experimental-cost-continued.md#g-power-f6)
+
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)
 
@@ -1559,6 +1565,9 @@
 
 <a id="pydrofoil-f11"></a>
 [pydrofoil-f11](experimental-components-continued.md#pydrofoil-f11)
+
+<a id="g-power-f8"></a>
+[g-power-f8](experimental-components-continued.md#g-power-f8)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

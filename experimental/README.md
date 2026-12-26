@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 67 篇、390 张实验原图：其中固定样本论文 22 篇／155 张，样本外 45 篇／235 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 68 篇、393 张实验原图：其中固定样本论文 22 篇／155 张，样本外 46 篇／238 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的六十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -79,6 +79,7 @@
 | [SCALE-Sim TPU: Validating and Extending SCALE-Sim for TPUs](credits-arxiv-2026-scalesim-tpu.md) | 4 |
 | [Pydrofoil: Accelerating Sail-Based Instruction Set Simulators](credits-ecoop-2025-pydrofoil.md) | 5 |
 | [Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation](credits-arxiv-2026-ossim.md) | 2 |
+| [G-Power: Architecture-level GPU Power Modeling with Aggregated Knowledge Foundations from Known GPUs](credits-dac-2026-gpower.md) | 3 |
 
 ## 图号索引（兼容原有链接）
 
@@ -1388,3 +1389,14 @@
 
 <a id="ossim-f6"></a>
 - [F6 · 物理 p11](credits-arxiv-2026-ossim.md#ossim-f6)
+
+### [G-Power: Architecture-level GPU Power Modeling with Aggregated Knowledge Foundations from Known GPUs](credits-dac-2026-gpower.md)
+
+<a id="g-power-f6"></a>
+- [F6 · 物理 p6](credits-dac-2026-gpower.md#g-power-f6)
+
+<a id="g-power-f7"></a>
+- [F7 · 物理 p6](credits-dac-2026-gpower.md#g-power-f7)
+
+<a id="g-power-f8"></a>
+- [F8 · 物理 p6](credits-dac-2026-gpower.md#g-power-f8)

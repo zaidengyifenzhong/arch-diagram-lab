@@ -1044,3 +1044,22 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 **数据 → 画法：** 每种算子采用同语义的实测/预测散点及理想线，正文、图例、统计框按同一算子核对；有冲突先保留，不作确定排名。 对照 [SCALE-Sim v3 目标资源与映射](design-data-paths.md#scale-sim-v3-target-mapping)；两篇源版本、被模拟对象与校准方法不同。
 
 </details>
+
+<a id="g-power-f7"></a>
+## 原图卡：G-Power：预测值对实测值的散点验证
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![A6000 与 3090 的两种功率预测散点图](../experimental/assets/dac-2026-gpower-F7.png)](../experimental/assets/dac-2026-gpower-F7.png)
+
+**F7，物理 p6，arXiv:2608.06870v1，样本外 DAC 2026 论文实验轨。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-dac-2026-gpower.md#g-power-f7) · [原文](https://arxiv.org/pdf/2608.06870v1#page=6)。
+
+**先看图：** 斜线是拟合线吗？哪个指标回答相对趋势，哪个回答误差比例？
+
+<details><summary>核对答案与选图建议</summary>
+
+F7 四面板按 GPU（A6000、3090）与模型（AccelWattch、G-Power）组织，每点代表一个真实 GPU 工作负载的预测，横轴 Ground Truth (W)，纵轴 Prediction (W)，灰线为理想 y=x，不是回归拟合。各面板给出 MAPE 和相关系数 R：高相关不自动保证绝对功率准确，低 MAPE 也不能单独证明排序。两 GPU 和模型之间不可把点数或样本范围当作完全相同的输入集合；§4.1 的实测参照仍是按 kernel 重复测量取得的功率标签。
+
+**数据 → 画法：** 预测值与实测值成对时，散点图配 y=x 参考线、同一单位与误差指标；分面比较不同设备，保留一致轴范围。 对读[模型输入与测量标签的来源](check-simulator-evidence.md#accel-sim-gpower-model-inputs)。
+
+</details>

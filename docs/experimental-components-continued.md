@@ -590,3 +590,22 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 当优化存在相互补偿时，单独增加保留JIT而禁用静态优化的对照，明确哪些开关同时变化；以紧凑表保留精确数值及运行条件。 对照[同源 F1/F4 编译期和运行期与 F8 模拟内存状态](design-data-paths.md#pydrofoil-compile-runtime)。
 
 </details>
+
+<a id="g-power-f8"></a>
+## 原图卡：G-Power：去掉微调或聚合的消融
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四款 GPU 上功率预测 MAPE 的消融柱图](../experimental/assets/dac-2026-gpower-F8.png)](../experimental/assets/dac-2026-gpower-F8.png)
+
+**F8，物理 p6，arXiv:2608.06870v1，样本外 DAC 2026 论文实验轨。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-dac-2026-gpower.md#g-power-f8) · [原文](https://arxiv.org/pdf/2608.06870v1#page=6)。
+
+**先看图：** 这四根柱是在逐步叠加优化吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+F8 横轴四款目标 GPU，纵轴 MAPE%，越低越好；四系列分别为 AccelWattch、G-Power-w/o-FT、G-Power-w/o-Agg、G-Power。§4.5：w/o-FT 直接使用聚合基模型；w/o-Agg 直接选择一个基模型再微调。两种消融均相对完整 G-Power 改变一个环节，不是累计启用的阶段。个别巨大误差柱超过常规坐标上界，原图标出数值，不把柱截断高度误认为实测误差。
+
+**数据 → 画法：** 同一指标下的互斥消融用分组柱状图；写清每个变体移除的功能，超过轴上界时标实际值，不能把独立消融差值相加。 对读[模型输入与测量标签的来源](check-simulator-evidence.md#accel-sim-gpower-model-inputs)。
+
+</details>

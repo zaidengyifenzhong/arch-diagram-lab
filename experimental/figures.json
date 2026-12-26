@@ -7411,6 +7411,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§8.3 (a)是执行模拟的慢速倍数，compute-intensive sysbench随着SMP 1–3核变化，图内Ossim标1；分布式负载给每目标host一核，正文报告Ossim 5.5–25宿主秒/模拟秒、TimingSimple 665–1426、O3 3381–9329。前后两组不能按同一个未经说明的分母直接比较柱高。(b)两VM独立gang，设单向链路50µs，横轴skew bound 5–90µs，红线左轴RTT(µs)，蓝线右轴Wall/Vtime(宿主秒/模拟秒，刻度近似倍增)。竖虚线50µs是模型单向链路延迟的x位置，不是目标RTT。5→50µs RTT近118µs而成本0.715→0.160（约4.5倍）；超过50µs后RTT进一步偏高而成本下降有限。正文建议不超过相关最小的模型单程延迟，不能把50µs当作所有体系的通用最优。F5的物理基准精度实验与F6执行成本不可互相替代。"
+    },
+    {
+      "id": "dac-2026-gpower-f6",
+      "source_id": "dac-2026-gpower",
+      "figure": "F6",
+      "physical_page": 6,
+      "asset": "assets/dac-2026-gpower-F6.png",
+      "sha256": "5b1ec2d230f0d179845997b5f0415a7398498811bd510bb5c86844bfee2c5f10",
+      "width": 3048,
+      "height": 678,
+      "crop_box_pdf_points": [
+        52,
+        85,
+        560,
+        198
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "review": "F6 针对 RTX A6000 各真实 GPU 工作负载，以瓦为单位比较 AccelWattch（浅黄）、G-Power（蓝）、Label（浅绿）。§4.1 说明锁定 SM 与显存频率、预热至65°C，使用 NVML 采样，每个 kernel 五次取平均作为功率标签。不是三种测量方法，也不是能耗（焦耳）或同一工作负载重复试验的误差分布。F7 将相近的预测验证问题转换成对角参考散点图。"
+    },
+    {
+      "id": "dac-2026-gpower-f7",
+      "source_id": "dac-2026-gpower",
+      "figure": "F7",
+      "physical_page": 6,
+      "asset": "assets/dac-2026-gpower-F7.png",
+      "sha256": "4df82d218ec7dfae723dfede5a0321976ecf63748b5118ae20db153ffca7bd2b",
+      "width": 1464,
+      "height": 1338,
+      "crop_box_pdf_points": [
+        53,
+        210,
+        297,
+        433
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "review": "F7 四面板按 GPU（A6000、3090）与模型（AccelWattch、G-Power）组织，每点代表一个真实 GPU 工作负载的预测，横轴 Ground Truth (W)，纵轴 Prediction (W)，灰线为理想 y=x，不是回归拟合。各面板给出 MAPE 和相关系数 R：高相关不自动保证绝对功率准确，低 MAPE 也不能单独证明排序。两 GPU 和模型之间不可把点数或样本范围当作完全相同的输入集合；§4.1 的实测参照仍是按 kernel 重复测量取得的功率标签。"
+    },
+    {
+      "id": "dac-2026-gpower-f8",
+      "source_id": "dac-2026-gpower",
+      "figure": "F8",
+      "physical_page": 6,
+      "asset": "assets/dac-2026-gpower-F8.png",
+      "sha256": "6baa73f0c583327965ff28067dc6d739fe8c05aaafbc6a200349d9d636dd7a8b",
+      "width": 1482,
+      "height": 540,
+      "crop_box_pdf_points": [
+        45,
+        461,
+        292,
+        551
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "review": "F8 横轴四款目标 GPU，纵轴 MAPE%，越低越好；四系列分别为 AccelWattch、G-Power-w/o-FT、G-Power-w/o-Agg、G-Power。§4.5：w/o-FT 直接使用聚合基模型；w/o-Agg 直接选择一个基模型再微调。两种消融均相对完整 G-Power 改变一个环节，不是累计启用的阶段。个别巨大误差柱超过常规坐标上界，原图标出数值，不把柱截断高度误认为实测误差。"
     }
   ],
   "sources": {
@@ -8787,6 +8844,27 @@
       "modifications": "Whole F5/F6 individually cropped at 432 dpi, all panels, axes, legends and baseline guides retained.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "dac-2026-gpower": {
+      "title": "G-Power: Architecture-level GPU Power Modeling with Aggregated Knowledge Foundations from Known GPUs",
+      "authors": [
+        "Qijun Zhang",
+        "Yao Lu",
+        "Shang Liu",
+        "Mengming Li",
+        "Chen Zhang",
+        "Dongbo Wang",
+        "Zhiyao Xie"
+      ],
+      "version": "DAC 2026 author preprint, arXiv:2608.06870v1 (2026-08-07), 7 physical pages",
+      "doi": "10.1145/3770743.3804165",
+      "url": "https://arxiv.org/pdf/2608.06870v1",
+      "bytes": 1387468,
+      "sha256": "d770e146efc31afc512f59e4e1021424007398587eb772d3fc1be79407dcbc94",
+      "license_evidence": "Exact arXiv v1 abstract page specifies CC BY-NC-SA 4.0; PDF p1 also prints CC BY 4.0. Apply stricter CC BY-NC-SA 4.0, with attribution, noncommercial only and share-alike if adapted. Figures 6–8 and corresponding captions/sections show no third-party attribution or exception.",
+      "modifications": "Whole F6–F8 crop and rasterize 432 dpi; no internal changes; exclude captions and surrounding text.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     }
   }
 }

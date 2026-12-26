@@ -267,6 +267,9 @@
 | Laser ONN F31：器件光谱与空间模式的配对证据 | 设备表征用物理量曲线配空间模式图，可视化相同对象不同条件；明确模式插图是否定量，并另用学习曲线验证训练表现。 | [Laser-ONN F31](experimental-sensitivity-reliability.md#laser-onn-f31) |
 | Ossim F5：按机制拆分验证而非只给全局误差 | 复杂模拟器先按机制划分子图组，再统一重复条件和颜色；各图单独标明物理参考、模型目标、误差定义、缺失配置。 | [Ossim F5](experimental-sensitivity-reliability.md#ossim-f5) |
 | Ossim F6：执行模拟成本与时间误差的联合权衡 | 采用同一参数横轴但分开表达目标时间和宿主运行成本；双纵轴必须标单位、颜色及尺度，用竖线明确阈值来源，最好再给绝对误差或基线。 | [Ossim F6](experimental-cost-continued.md#ossim-f6) |
+| G-Power：逐工作负载功率与实测标签 | 逐工作负载同时比较两种预测和同一参考值，用同轴分组柱状图；密集标签可以分组或横置，保留瓦数和实测参照。 | [G-Power F6](experimental-cost-continued.md#g-power-f6) |
+| G-Power：预测值对实测值的散点验证 | 预测值与实测值成对时，散点图配 y=x 参考线、同一单位与误差指标；分面比较不同设备，保留一致轴范围。 | [G-Power F7](experimental-validation.md#g-power-f7) |
+| G-Power：去掉微调或聚合的消融 | 同一指标下的互斥消融用分组柱状图；写清每个变体移除的功能，超过轴上界时标实际值，不能把独立消融差值相加。 | [G-Power F8](experimental-components-continued.md#g-power-f8) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |
