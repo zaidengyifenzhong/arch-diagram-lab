@@ -88,3 +88,88 @@ F1/F2说明并行软件执行与其确定性约束；F4/F5分别从单节点多�
 **选图建议：** 模型图可同时画软件工作粒度和目标硬件层级，但应改变框线语义并标明抽象／省略边界。
 
 </details>
+
+<a id="chipsim-target-vs-engine"></a>
+## 129. CHIPSIM：先画目标异构芯粒，再画联合仿真、全局时间与后端
+
+先看 F1 哪些方块是模拟的被研究对象，再看 F3 哪些方块是运行仿真的软件。F2 只表达定性设计目标，不是性能测量。F4 用一个全局模拟时间解释不同模型的通信重叠，F5 落到选用的后端与热模型接口。独立数据图轨 [F6–F11](../experimental/credits-arxiv-2025-chipsim.md) 区分模型间差异、模拟功率/温度与实机标定。
+
+### F1：异构芯粒目标硬件与计算通信边界图
+
+[![非mesh芯粒系统抽象：芯粒、NoI、interposer、ReRAM、SRAM](../gallery/assets/arxiv-2025-chipsim-F1-fdda80a12f17c4aa.png)](../gallery/papers/arxiv-2025-chipsim.md#f1)
+
+*样本外原图 · CHIPSIM · 物理 p1 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-chipsim.md#f1) · [原文](https://arxiv.org/pdf/2510.25958v1#page=1)*
+
+**先看图：** 图里的芯粒和 NoI 是模拟软件模块，还是目标硬件？这些方块是不是 §V 每一项实验的芯粒配置？
+
+<details><summary>核对答案与画法</summary>
+
+F1 是研究对象：同一 interposer 内的异构 chiplets 和 NoI，外围箭头表示 CHIPSIM 要协调两类模拟。示意标出 ReRAM、SRAM 及互连，但不逐色解释所有方块的硬件角色。§V-A 主实验使用10×10芯粒/mesh等不同设置，§V-F 又切换 AMD CPU 实际平台；该图不是完整封装版图，也不说明每个方块都是仿真宿主线程。
+
+**选图建议：** 仿真论文的目标硬件图先画系统封装、通信媒质与不同资源，标示抽象边界；不把执行模拟的软件运行实体混进去。
+
+</details>
+
+### F2：仿真方法定性权衡雷达示意图
+
+[![四维 accuracy execution speed adaptability ease of use 的定性雷达示意](../gallery/assets/arxiv-2025-chipsim-F2-94afa73686315fb2.png)](../gallery/papers/arxiv-2025-chipsim.md#f2)
+
+*样本外原图 · CHIPSIM · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-chipsim.md#f2) · [原文](https://arxiv.org/pdf/2510.25958v1#page=2)*
+
+**先看图：** 不同多边形面积越大，能否量化为“准确率提高X%”？
+
+<details><summary>核对答案与画法</summary>
+
+F2 是引言对 cycle-accurate、disaggregated 和 co-simulation 的视觉定位，不给数值刻度、归一化基准、测量样本或打分规则。它表达作者要解决的快/准/灵活性冲突，不是实测雷达，不能从面积、半径估算具体性能。F6/F11 分别给模型间对比与实机标定；两者也并非直接支撑 F2 的全部定性维度。
+
+**选图建议：** 定性定位图明确写 illustrative，避免无评分依据的面积排名；如需定量雷达，声明可测指标、正负方向、归一化与参考。
+
+</details>
+
+### F3：联合仿真框架与内部协调器展开图
+
+[![用户输入到 Global Manager，展开 mapper、流量生成器、通信协调器与三个模拟器](../gallery/assets/arxiv-2025-chipsim-F3-345c59fd6f2a1568.png)](../gallery/papers/arxiv-2025-chipsim.md#f3)
+
+*样本外原图 · CHIPSIM · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-chipsim.md#f3) · [原文](https://arxiv.org/pdf/2510.25958v1#page=4)*
+
+**先看图：** 这些框是芯片硬件，还是软件编排？为什么多个计算线程而网络仿真统一协调？
+
+<details><summary>核对答案与画法</summary>
+
+§III：workload/HW configuration/mapping function 产生每层到 chiplet 的映射、分段计算、层间 activation 流量；模型计算分段可由独立模拟线程处理（目标芯粒此处假设独立），但共享 NoI 的通信由单个模拟线程覆盖所有活跃模型，并协调 new 与 existing traffic。右侧是管理器内部逻辑的展开，不是第二块独立硬件。Power Profiles 与热接口记录模型状态，不代表目标芯粒硬件真实电源总线。
+
+**选图建议：** 总览用少量输入与子模拟器框；将共享状态和流量竞争所在的协调器扩展为子图，标明接口返回时间、功率或流量，而非无语义箭头。
+
+</details>
+
+### F4：多模型计算通信交错示意时序图
+
+[![A、B、C 三模型的示意 launch times、计算和通信段及全局模拟时间](../gallery/assets/arxiv-2025-chipsim-F4-b6de9dbeb2c6058b.png)](../gallery/papers/arxiv-2025-chipsim.md#f4)
+
+*样本外原图 · CHIPSIM · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-chipsim.md#f4) · [原文](https://arxiv.org/pdf/2510.25958v1#page=5)*
+
+**先看图：** tB1 前 A仍在通信，此时 B 的计算结束后会怎样处理 NoI？能把块宽当成实测延迟吗？
+
+<details><summary>核对答案与画法</summary>
+
+§III-E：A 在 tA1 完成首层计算后启动通信；B 随后到 tB1 完成计算，A 的通信尚未完成，需把 B 新流量与 A 尚在网络中的流量共同纳入更新；C 类似。tB2 与 tA2 对应各自通信结束后触发下一层计算。图是提出的全局模拟时间示例，含任意 launch offset、无数值单位刻度，不是宿主线程 trace 或实机时间。
+
+**选图建议：** 共享资源竞争若是贡献核心，用共同时间轴横向排列各模型，符号标事件，并明确“示意”而非测量。
+
+</details>
+
+### F5：可替换模拟后端与功率热模型接口图
+
+[![Global Manager 与 CiMLoop、HeteroGarnet、MFIT 之间的输入输出及 Power(t)](../gallery/assets/arxiv-2025-chipsim-F5-4cc0c4ab871adf59.png)](../gallery/papers/arxiv-2025-chipsim.md#f5)
+
+*样本外原图 · CHIPSIM · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-chipsim.md#f5) · [原文](https://arxiv.org/pdf/2510.25958v1#page=6)*
+
+**先看图：** MFIT 返回 Thermal Profile 是否证明温度会立即改变计算后端频率？
+
+<details><summary>核对答案与画法</summary>
+
+§IV：本次 IMC 具体实现用 CiMLoop 输出 compute time/avg power，以 HeteroGarnet 处理层间数据通信并返 latency/avg power，Global Manager 汇集各芯粒及 NoI 的时间功率 profile，再交 MFIT 计算 thermal profile。箭头表示接口而不是任意闭环频率/功耗控制；文中没有由这一箭头证明温度反馈立即修改计算频率。CiMLoop 和 HeteroGarnet 等是软件后端，不是 F1 的硬件模块；§V-F 用实测计算吞吐校准的分析模型替代 CiMLoop。
+
+**选图建议：** 在总体流程之外单画具体后端接口，逐条标输入输出、粒度和返回量，以区分可替换架构与特定实现。
+
+</details>

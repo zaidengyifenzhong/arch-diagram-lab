@@ -2,17 +2,17 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **585 张实验原图（92 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **591 张实验原图（93 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/ipdps2025-xtask-F6.png" alt="九个工作负载随24、64、96、128、192线程的绝对时间扫描" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2025-occamy-offload-F12.png" alt="F12 AXPY/ATAX在问题大小和簇数变化下的相对误差热图。" width="240">](experimental-browse.md#browse-validation) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2025-chipsim-F8.png" alt="三个芯粒的功率时间序列以及全系统功率" width="240">](experimental-browse.md#browse-time) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2025-chipsim-F11.png" alt="AMD Threadripper PRO 7985WX 单CCD线程扫描和多CCD聚合读写带宽" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/ipdps2025-xtask-F10.png" alt="NA-WS 工作窃取策略的 task size × steal size 三维响应面" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/ipdps2025-xtask-F3.png" alt="Fib Sort 每个线程的堆叠状态时长和生成、执行任务计数" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/ipdps2025-xtask-F11.png" alt="九负载按 Table IV 指南运行的静态 NA-RP NA-WS 绝对时间" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2025-chipsim-F9.png" alt="芯粒排列的二维温度热图（坐标毫米）" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2025-chipsim-F10.png" alt="ViT-B/16 每实例推理次数与两种基线百分比差异" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -32,7 +32,7 @@
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：57 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：56 张完整原图。
 - [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
-- [系统性能、通信与硬件开销](experimental-system-performance.md)：42 张完整原图。
+- [系统性能、通信与硬件开销](experimental-system-performance.md)：48 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -2150,6 +2150,24 @@
 
 <a id="xtask-f11"></a>
 [xtask-f11](experimental-system-performance.md#xtask-f11)
+
+<a id="chipsim-f6"></a>
+[chipsim-f6](experimental-system-performance.md#chipsim-f6)
+
+<a id="chipsim-f7"></a>
+[chipsim-f7](experimental-system-performance.md#chipsim-f7)
+
+<a id="chipsim-f8"></a>
+[chipsim-f8](experimental-system-performance.md#chipsim-f8)
+
+<a id="chipsim-f9"></a>
+[chipsim-f9](experimental-system-performance.md#chipsim-f9)
+
+<a id="chipsim-f10"></a>
+[chipsim-f10](experimental-system-performance.md#chipsim-f10)
+
+<a id="chipsim-f11"></a>
+[chipsim-f11](experimental-system-performance.md#chipsim-f11)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

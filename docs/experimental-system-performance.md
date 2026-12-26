@@ -801,3 +801,117 @@ F11 纵轴为相对于单 pass 原始 OpenGL 方案的 speedup，范围 0.7–1.
 **数据 → 画法：** 区分每负载最优搜索结果与按通用指南的独立应用验证，明确工作负载输入大小，不能把不同规模的绝对时间作差。 对读同源 [F2 队列组织原图](../gallery/papers/ipdps2025-xtask.md#f2)，区分队列机制与计时/吞吐证据。
 
 </details>
+
+<a id="chipsim-f6"></a>
+## 原图卡：CHIPSIM · 评估模型误差随每实例推理次数变化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两个基线对照图，四种 CNN 的端到端延迟差异与每实例推理次数](../experimental/assets/arxiv-2025-chipsim-F6.png)](../experimental/assets/arxiv-2025-chipsim-F6.png)
+
+**F6，物理 p7，arXiv:2510.25958v1，样本外芯粒系统联合仿真。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-chipsim.md#chipsim-f6) · [原文](https://arxiv.org/pdf/2510.25958v1#page=7)。
+
+**先看图：** 横轴是同时运行的模型数吗？纵轴340% 是仿真对实测的误差吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-B：两图基线分别为 Comm. Only（仅网络）、Comm. + Compute（计算与通信分离、单模型仿真），数据对照为 CHIPSIM 联合仿真，同质100芯粒 mesh 设置。横轴每 DNN 模型实例完成的推理次数，1次近似无 pipeline，增加推理次数增加利用率和重叠。本文强调相对基线延迟的差异（Table V 同类统计明确以基线为参照），F6 未单独写百分比公式；340% 不是硬件实测 MAPE，也不能解释为“准确率提升340%”。
+
+**数据 → 画法：** 比较不同抽象级的结果宜分面、保持同一 workload 与基线定义；误差百分比应明确参照及分母，区分模型相互差异与硬件误差。 对读同源 [F1 目标芯粒硬件](../gallery/papers/arxiv-2025-chipsim.md#f1)、[F3 联合仿真器](../gallery/papers/arxiv-2025-chipsim.md#f3)、[F4 全局时间协调](../gallery/papers/arxiv-2025-chipsim.md#f4)。
+
+</details>
+
+<a id="chipsim-f7"></a>
+## 原图卡：CHIPSIM · 绝对延迟按计算与通信分解
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![每模型10次推理时三种建模方法的平均模型延迟堆叠柱](../experimental/assets/arxiv-2025-chipsim-F7.png)](../experimental/assets/arxiv-2025-chipsim-F7.png)
+
+**F7，物理 p8，arXiv:2510.25958v1，样本外芯粒系统联合仿真。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-chipsim.md#chipsim-f7) · [原文](https://arxiv.org/pdf/2510.25958v1#page=8)。
+
+**先看图：** 白色柱不是只有计算，为什么 Comm. Only 蓝色柱没有斜线？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-B：三种颜色/填充区分 cocimulation、仅网络、分离 compute+comm 三种模拟；斜线表示 compute，实心表示 communication，Comm. Only 不计算 compute 时间。每模型10次推理，纵轴微秒、平均模型延迟。该快速 IMC 芯粒设置通信占主导，联合仿真显示网络争用；不是一条链上所有工作负载的真实临界路径或芯片实测。对照 F6 的百分比要注意基线及统计范围。
+
+**数据 → 画法：** 组成比较可用不同颜色编码方法、纹理编码组件，共同的计量单位，明确缺失阶段不是零耗时。 对读同源 [F1 目标芯粒硬件](../gallery/papers/arxiv-2025-chipsim.md#f1)、[F3 联合仿真器](../gallery/papers/arxiv-2025-chipsim.md#f3)、[F4 全局时间协调](../gallery/papers/arxiv-2025-chipsim.md#f4)。
+
+</details>
+
+<a id="chipsim-f8"></a>
+## 原图卡：CHIPSIM · 选定芯粒与全系统瞬态功率
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三个芯粒的功率时间序列以及全系统功率](../experimental/assets/arxiv-2025-chipsim-F8.png)](../experimental/assets/arxiv-2025-chipsim-F8.png)
+
+**F8，物理 p9，arXiv:2510.25958v1，样本外芯粒系统联合仿真。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-chipsim.md#chipsim-f8) · [原文](https://arxiv.org/pdf/2510.25958v1#page=9)。
+
+**先看图：** 下图全系统功率是否等于上面三条曲线的和？图中尖峰是实机采样吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-D：每次仿真生成各芯粒功率序列，作者展示3个代表性芯粒1/10/51及整个系统；全系统包含其余芯粒及系统功率口径，不能把三个展示序列相加当成下图；上下纵轴尺度不同（W），横轴为目标模拟时间（µs），实现记录粒度1µs。此图为模拟功率而非真实探头采样，也不是模拟器宿主功耗。
+
+**数据 → 画法：** 时间序列分面明确局部和整体、共同时间轴及分辨率；不同 y 轴须单独读数，报告仿真/测量来源。 对读同源 [F1 目标芯粒硬件](../gallery/papers/arxiv-2025-chipsim.md#f1)、[F3 联合仿真器](../gallery/papers/arxiv-2025-chipsim.md#f3)、[F4 全局时间协调](../gallery/papers/arxiv-2025-chipsim.md#f4)。
+
+</details>
+
+<a id="chipsim-f9"></a>
+## 原图卡：CHIPSIM · 模拟结束时的空间热分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![芯粒排列的二维温度热图（坐标毫米）](../experimental/assets/arxiv-2025-chipsim-F9.png)](../experimental/assets/arxiv-2025-chipsim-F9.png)
+
+**F9，物理 p9，arXiv:2510.25958v1，样本外芯粒系统联合仿真。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-chipsim.md#chipsim-f9) · [原文](https://arxiv.org/pdf/2510.25958v1#page=9)。
+
+**先看图：** 红色位置是全程温度最高的位置，还是某一时刻？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-D 与图注：F9 是仿真结束时的热图，使用 F8 类型的时序功率输入热模型；x/y 是物理毫米坐标，颜色为摄氏温度。非温度实测或全时间峰值地图；热点位置不直接等于单芯粒峰值功率最高者，热扩散、时序与边界条件均相关。
+
+**数据 → 画法：** 空间物理量图须保留长度单位、温度色标、时间截面及仿真来源；若需要最大温度另画全程峰值或时间曲线。 对读同源 [F1 目标芯粒硬件](../gallery/papers/arxiv-2025-chipsim.md#f1)、[F3 联合仿真器](../gallery/papers/arxiv-2025-chipsim.md#f3)、[F4 全局时间协调](../gallery/papers/arxiv-2025-chipsim.md#f4)。
+
+</details>
+
+<a id="chipsim-f10"></a>
+## 原图卡：CHIPSIM · 单实例 ViT-B 的两种模型差异
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ViT-B/16 每实例推理次数与两种基线百分比差异](../experimental/assets/arxiv-2025-chipsim-F10.png)](../experimental/assets/arxiv-2025-chipsim-F10.png)
+
+**F10，物理 p9，arXiv:2510.25958v1，样本外芯粒系统联合仿真。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-chipsim.md#chipsim-f10) · [原文](https://arxiv.org/pdf/2510.25958v1#page=9)。
+
+**先看图：** 为何 F10 的最大差异远低于 F6 的数百个百分点？是否说明 ViT 必然更易仿真？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-E：因权重内存占用只模拟一个 ViT-B/16 模型实例，输入仍 pipelined，无多个模型实例并发。模型权重初始加载一次，计算主要为 IMC；1次推理时未见差异，20次左右两种基线分别约25%、24%。作者将较小差别联系到仅单模型和计算占比等，不能用不同工作负载/内存/并发设置直接宣称某类模型普遍更准确。纵轴仍是与联合仿真结果的百分比差异而非实机 MAPE。
+
+**数据 → 画法：** 同一任务以独立基线分面，跨任务比较误差时必须同时声明并发程度、硬件、模型与参照。 对读同源 [F1 目标芯粒硬件](../gallery/papers/arxiv-2025-chipsim.md#f1)、[F3 联合仿真器](../gallery/papers/arxiv-2025-chipsim.md#f3)、[F4 全局时间协调](../gallery/papers/arxiv-2025-chipsim.md#f4)。
+
+</details>
+
+<a id="chipsim-f11"></a>
+## 原图卡：CHIPSIM · 实机带宽标定：单CCD与多CCD
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![AMD Threadripper PRO 7985WX 单CCD线程扫描和多CCD聚合读写带宽](../experimental/assets/arxiv-2025-chipsim-F11.png)](../experimental/assets/arxiv-2025-chipsim-F11.png)
+
+**F11，物理 p10，arXiv:2510.25958v1，样本外芯粒系统联合仿真。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-chipsim.md#chipsim-f11) · [原文](https://arxiv.org/pdf/2510.25958v1#page=10)。
+
+**先看图：** 上排增加线程，下排增加 CCD，它们可以视作同一横轴吗？这是仿真预测曲线还是实机输入？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-F：LIKWID 实机 load/store 排除计算，单 CCD 读/写饱和约49/27 GB/s；多 CCD 每个8线程开启，聚合读约270 GB/s、写约115 GB/s；单 CCD 的 GMI3 每方向峰值不同，多 CCD 受 IOD/DDR 共享瓶颈。F11 是用于配置 HeteroGarnet 实机带宽标定，不是与模型预测的独立对照；Table VII 才在相同宏内核场景报告模拟与实机延迟差异（四CCD平均2.51%），不代表所有真实 DNN 的误差。四面板 y 轴范围不同。
+
+**数据 → 画法：** 微基准资源层级不同宜分面，不统一横轴语义；把标定输入和独立验证结果分别画出/列出。 对读同源 [F1 目标芯粒硬件](../gallery/papers/arxiv-2025-chipsim.md#f1)、[F3 联合仿真器](../gallery/papers/arxiv-2025-chipsim.md#f3)、[F4 全局时间协调](../gallery/papers/arxiv-2025-chipsim.md#f4)。
+
+</details>

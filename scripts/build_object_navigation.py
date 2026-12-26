@@ -26,6 +26,7 @@ SUPPLEMENTAL_LINKS = {
 # Supplemental IDs have no canonical fixed-sample row. These are browsing
 # associations only, not additions to catalog/papers.json or coverage totals.
 EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
+    'arxiv-2025-chipsim': '模拟器与仿真平台',
     'arxiv-2026-acalsim': '模拟器与仿真平台',
     'arxiv-2026-terapool': 'CPU/GPU处理器与执行构件',
     'arxiv-2025-occamy-offload': '专用加速器与可重构/存内计算平台',

@@ -11141,6 +11141,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VIII 按 Table IV 指南设置参数，F11 实际显示9个 workload（正文说五个应用，保留原文与图面差异）。输入参数与 §VI-B 扫参不同：例如 Fib 42 对40、FFT 536M 对268M、Sort 1B 对268M、UTS small 对tiny。故两图不是同规模同参照的可控制差值。F11 内部静态与两 DLB 可按同 workload 比较绝对秒数；Fib 的 NA-RP 更慢。图中误差棒的具体统计定义不自作推断。"
+    },
+    {
+      "id": "arxiv-2025-chipsim-f6",
+      "source_id": "arxiv-2025-chipsim",
+      "figure": "F6",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2025-chipsim-F6.png",
+      "sha256": "926fa133e55ca9914783e398ca76f23b279401441cf35ed9fac68d6d8d4c10ed",
+      "width": 1524,
+      "height": 756,
+      "crop_box_pdf_points": [
+        311,
+        158,
+        565,
+        284
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-B：两图基线分别为 Comm. Only（仅网络）、Comm. + Compute（计算与通信分离、单模型仿真），数据对照为 CHIPSIM 联合仿真，同质100芯粒 mesh 设置。横轴每 DNN 模型实例完成的推理次数，1次近似无 pipeline，增加推理次数增加利用率和重叠。本文强调相对基线延迟的差异（Table V 同类统计明确以基线为参照），F6 未单独写百分比公式；340% 不是硬件实测 MAPE，也不能解释为“准确率提升340%”。"
+    },
+    {
+      "id": "arxiv-2025-chipsim-f7",
+      "source_id": "arxiv-2025-chipsim",
+      "figure": "F7",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2025-chipsim-F7.png",
+      "sha256": "662ee2f8338f41bef8a1f72373f959672cfa8b6642c5a2570f589c704271ad87",
+      "width": 1512,
+      "height": 864,
+      "crop_box_pdf_points": [
+        49,
+        48,
+        301,
+        192
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-B：三种颜色/填充区分 cocimulation、仅网络、分离 compute+comm 三种模拟；斜线表示 compute，实心表示 communication，Comm. Only 不计算 compute 时间。每模型10次推理，纵轴微秒、平均模型延迟。该快速 IMC 芯粒设置通信占主导，联合仿真显示网络争用；不是一条链上所有工作负载的真实临界路径或芯片实测。对照 F6 的百分比要注意基线及统计范围。"
+    },
+    {
+      "id": "arxiv-2025-chipsim-f8",
+      "source_id": "arxiv-2025-chipsim",
+      "figure": "F8",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2025-chipsim-F8.png",
+      "sha256": "a623ec2a14da10d2ba6da97d0e49457784845c282ce3a02dd1fcd81620bcdb2c",
+      "width": 1518,
+      "height": 798,
+      "crop_box_pdf_points": [
+        48,
+        575,
+        301,
+        708
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-D：每次仿真生成各芯粒功率序列，作者展示3个代表性芯粒1/10/51及整个系统；全系统包含其余芯粒及系统功率口径，不能把三个展示序列相加当成下图；上下纵轴尺度不同（W），横轴为目标模拟时间（µs），实现记录粒度1µs。此图为模拟功率而非真实探头采样，也不是模拟器宿主功耗。"
+    },
+    {
+      "id": "arxiv-2025-chipsim-f9",
+      "source_id": "arxiv-2025-chipsim",
+      "figure": "F9",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2025-chipsim-F9.png",
+      "sha256": "d0b3b11f4e313be80abe4ff7f607b40dbd442af19850e1b285014939e3f81add",
+      "width": 1530,
+      "height": 774,
+      "crop_box_pdf_points": [
+        310,
+        48,
+        565,
+        177
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-D 与图注：F9 是仿真结束时的热图，使用 F8 类型的时序功率输入热模型；x/y 是物理毫米坐标，颜色为摄氏温度。非温度实测或全时间峰值地图；热点位置不直接等于单芯粒峰值功率最高者，热扩散、时序与边界条件均相关。"
+    },
+    {
+      "id": "arxiv-2025-chipsim-f10",
+      "source_id": "arxiv-2025-chipsim",
+      "figure": "F10",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2025-chipsim-F10.png",
+      "sha256": "3661c83808ae1b7817bdf3bd2ba7a7d96f99d5ef2635ab6976c2c52882ee9a47",
+      "width": 1536,
+      "height": 732,
+      "crop_box_pdf_points": [
+        310,
+        520,
+        566,
+        642
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-E：因权重内存占用只模拟一个 ViT-B/16 模型实例，输入仍 pipelined，无多个模型实例并发。模型权重初始加载一次，计算主要为 IMC；1次推理时未见差异，20次左右两种基线分别约25%、24%。作者将较小差别联系到仅单模型和计算占比等，不能用不同工作负载/内存/并发设置直接宣称某类模型普遍更准确。纵轴仍是与联合仿真结果的百分比差异而非实机 MAPE。"
+    },
+    {
+      "id": "arxiv-2025-chipsim-f11",
+      "source_id": "arxiv-2025-chipsim",
+      "figure": "F11",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2025-chipsim-F11.png",
+      "sha256": "d6a65498718963846722587378a4147fbdf1ede48bb57e704465dd0227176815",
+      "width": 1536,
+      "height": 1170,
+      "crop_box_pdf_points": [
+        309,
+        48,
+        565,
+        243
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-F：LIKWID 实机 load/store 排除计算，单 CCD 读/写饱和约49/27 GB/s；多 CCD 每个8线程开启，聚合读约270 GB/s、写约115 GB/s；单 CCD 的 GMI3 每方向峰值不同，多 CCD 受 IOD/DDR 共享瓶颈。F11 是用于配置 HeteroGarnet 实机带宽标定，不是与模型预测的独立对照；Table VII 才在相同宏内核场景报告模拟与实机延迟差异（四CCD平均2.51%），不代表所有真实 DNN 的误差。四面板 y 轴范围不同。"
     }
   ],
   "sources": {
@@ -13035,6 +13149,26 @@
       "sha256": "a873e6d5f94dfed27392a6e77d6f55956fa2276e17d990c503ffb275cd9da59b",
       "license_evidence": "精确版本 https://arxiv.org/abs/2502.05293v2 明确 CC BY 4.0；F1、F3–F7 图面、图注与对应正文未见独立第三方图件署名或许可例外。此前记录是代理隧道传输失败而非取得文件；本次正常 HTTPS 成功取得精确版本 PDF，未改网络或尝试镜像。 同一精确 v2 PDF，F8–F11 图面、图注与相应正文未见单独第三方署名或许可例外。此前精确版本页明确 CC BY 4.0。",
       "modifications": "F1、F3–F7 完整裁切，432 dpi 栅格化；排除总图注和正文，保留所有面板、坐标、图例、误差棒和图内标注。 补充完整 F8–F11，432 dpi 裁切栅格化，保留面板、图例、色条、坐标轴及数值、误差棒；排除总图注和正文。",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2025-chipsim": {
+      "title": "CHIPSIM: A Co-Simulation Framework for Deep Learning on Chiplet-Based Systems",
+      "authors": [
+        "Lukas Pfromm",
+        "Alish Kanani",
+        "Harsh Sharma",
+        "Janardhan Rao Doppa",
+        "Partha Pratim Pande",
+        "Umit Y. Ogras"
+      ],
+      "version": "arXiv:2510.25958v1 (2025-10-29), exact 14-page preprint; formal publication and publisher PDF identity not asserted",
+      "doi": "10.48550/arXiv.2510.25958",
+      "url": "https://arxiv.org/pdf/2510.25958v1",
+      "bytes": 1006808,
+      "sha256": "2a801077cfeb11a7274f6f91497253f6adff84c5371dd15eafa3f958105ebc7a",
+      "license_evidence": "精确版本 https://arxiv.org/abs/2510.25958v1 Rights to this article 明确 CC BY 4.0。F6–F11 图面、总图注与相应正文未见独立第三方图件署名或许可例外。F11 是作者的 LIKWID 微基准实机记录；其他模拟结果不宣称实测。",
+      "modifications": "F6–F11 完整裁切432 dpi；排除总图注、正文与相邻表格，保留各子图、坐标、图例、单位及色条。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

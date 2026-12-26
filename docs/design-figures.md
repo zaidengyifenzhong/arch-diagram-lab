@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **128 个案例、334 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **129 个案例、339 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -10,12 +10,12 @@
 
 | 问题入口 | 一张原图预览 |
 |---|---|
-| [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2024-chiplet-gym-F4-642707cba2ef3d58.png" alt="Chiplet-Gym F4：四种AI芯粒与HBM布置，标出示例最远路径7、7、6、3 hops。" width="240">](design-browse.md#browse-hardware-tool) |
+| [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2025-chipsim-F1-fdda80a12f17c4aa.png" alt="非mesh芯粒系统抽象：芯粒、NoI、interposer、ReRAM、SRAM" width="240">](design-browse.md#browse-hardware-tool) |
 | [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/hpca-2025-vrpipe-F12-7cfbf719eaea44d5.png" alt="SIMT cluster 中 VPO Rasterizer PROP ROP SM L2 及蓝色新增扩展" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/hpca-2025-vrpipe-F2-b08ee575a50c81ef.png" alt="OpenGL 渲染流水线、可编程核与固定功能单元以及中间数据" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/ipdps2025-xtask-F2-4c10871d11bfca8c.png" alt="四核上的 XQueue：每个消费者包含一个 Master 和三个 Auxiliary，四个生产者连接目标队列" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/hpca-2025-vrpipe-F13-17f3985615e8200d.png" alt="ROP 色彩缓存和 Z 缓存，以及 Alpha Test、Termination Update、Termination Test 的逻辑展开" width="240">](design-browse-runtime.md#browse-state-cards) |
-| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-acalsim-F1-07b4cb1843ce51a8.png" alt="F1 SimTop内Thread/TaskManager、共享资源、SimBase模块、SimChannel与SimPort。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
+| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2025-chipsim-F2-94afa73686315fb2.png" alt="四维 accuracy execution speed adaptability ease of use 的定性雷达示意" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
@@ -24,7 +24,7 @@
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
 - [数据表示、存储层次与处理路径](design-data-paths.md)：67 张完整原图卡。
-- [仿真框架、目标模型与执行平台](design-simulators.md)：5 张完整原图卡。
+- [仿真框架、目标模型与执行平台](design-simulators.md)：10 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [读图练习](exercises.md)
 
@@ -1071,3 +1071,6 @@
 
 <a id="acalsim-framework-vs-target"></a>
 [acalsim-framework-vs-target](design-simulators.md#acalsim-framework-vs-target)
+
+<a id="chipsim-target-vs-engine"></a>
+[chipsim-target-vs-engine](design-simulators.md#chipsim-target-vs-engine)

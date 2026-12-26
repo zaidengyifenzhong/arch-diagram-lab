@@ -435,7 +435,12 @@
     "hpca-2025-vrpipe-F13-17f3985615e8200d",
     "hpca-2025-vrpipe-F14-9a40d8a35f6eb5dd",
     "hpca-2025-vrpipe-F15-295b4240d5362b53",
-    "ipdps2025-xtask-F2-4c10871d11bfca8c"
+    "ipdps2025-xtask-F2-4c10871d11bfca8c",
+    "arxiv-2025-chipsim-F1-fdda80a12f17c4aa",
+    "arxiv-2025-chipsim-F2-94afa73686315fb2",
+    "arxiv-2025-chipsim-F3-345c59fd6f2a1568",
+    "arxiv-2025-chipsim-F4-b6de9dbeb2c6058b",
+    "arxiv-2025-chipsim-F5-4cc0c4ab871adf59"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -474,9 +479,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 102,
-    "entries": 435,
-    "original_figure_entries": 432,
+    "papers": 103,
+    "entries": 440,
+    "original_figure_entries": 437,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1017,6 +1022,17 @@
         4,
         5,
         6
+      ]
+    },
+    {
+      "paper_id": "arxiv-2025-chipsim",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5
       ]
     }
   ]

@@ -298,3 +298,9 @@
 | XTask · 任务规模与综合 steal size 的三维响应面 | 两因素交互可用响应面或热图，明确综合参数公式、log尺度、基线等值线与离散/插值边界。 | [XTask F9](experimental-system-performance.md#xtask-f9) |
 | XTask · NA-WS 响应面与 NA-RP 的颜色范围差异 | 比较不同策略的响应面宜统一颜色尺度及 z 轴，并展示1倍等值面；若缩放不同，则保留各图清晰的色标，先对数值再对外观。 | [XTask F10](experimental-system-performance.md#xtask-f10) |
 | XTask · 参数指南与最优扫参结果的独立比较 | 区分每负载最优搜索结果与按通用指南的独立应用验证，明确工作负载输入大小，不能把不同规模的绝对时间作差。 | [XTask F11](experimental-system-performance.md#xtask-f11) |
+| CHIPSIM · 评估模型误差随每实例推理次数变化 | 比较不同抽象级的结果宜分面、保持同一 workload 与基线定义；误差百分比应明确参照及分母，区分模型相互差异与硬件误差。 | [CHIPSIM F6](experimental-system-performance.md#chipsim-f6) |
+| CHIPSIM · 绝对延迟按计算与通信分解 | 组成比较可用不同颜色编码方法、纹理编码组件，共同的计量单位，明确缺失阶段不是零耗时。 | [CHIPSIM F7](experimental-system-performance.md#chipsim-f7) |
+| CHIPSIM · 选定芯粒与全系统瞬态功率 | 时间序列分面明确局部和整体、共同时间轴及分辨率；不同 y 轴须单独读数，报告仿真/测量来源。 | [CHIPSIM F8](experimental-system-performance.md#chipsim-f8) |
+| CHIPSIM · 模拟结束时的空间热分布 | 空间物理量图须保留长度单位、温度色标、时间截面及仿真来源；若需要最大温度另画全程峰值或时间曲线。 | [CHIPSIM F9](experimental-system-performance.md#chipsim-f9) |
+| CHIPSIM · 单实例 ViT-B 的两种模型差异 | 同一任务以独立基线分面，跨任务比较误差时必须同时声明并发程度、硬件、模型与参照。 | [CHIPSIM F10](experimental-system-performance.md#chipsim-f10) |
+| CHIPSIM · 实机带宽标定：单CCD与多CCD | 微基准资源层级不同宜分面，不统一横轴语义；把标定输入和独立验证结果分别画出/列出。 | [CHIPSIM F11](experimental-system-performance.md#chipsim-f11) |
