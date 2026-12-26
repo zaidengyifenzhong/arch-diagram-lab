@@ -425,3 +425,24 @@ F1解释对象与表示，F2解释任务，F8解释颜色这一逻辑字段。�
 **补图边界：** 源文[F7 测试对象示意](https://arxiv.org/pdf/2307.05815v1#page=10)与[F8 仿真输出波形](https://arxiv.org/pdf/2307.05815v1#page=11)的对象集合并不是F5七幅示意的一对一索引；具体实验依据见§4.3。F7/F8为工具环境画面，未引入图库，原文可用于区分比较拓扑与验证行为。
 
 </details>
+
+<a id="scale-sim-tpu-workflow"></a>
+## 115. SCALE-Sim TPU：目标硬件图与模拟器工作流如何配对？
+
+先看[此前的SCALE-Sim v3 F2/F4：核阵列与共享L2](#scale-sim-v3-target-mapping)，再看本图。两篇论文分别提供硬件抽象与工具建模流程；这不是同一版本的硬件验证。
+
+### F1：统一编译IR与分路延迟模型的仿真工具工作流
+
+[![SCALE-Sim TPU F1：JAX或PyTorch转为StableHLO，解析后分流至逐元素学习模型及GEMM／卷积的SCALE-Sim与解析模型。](../gallery/assets/arxiv-2026-scalesim-tpu-F1-40f95444faf031b9.png)](../gallery/papers/arxiv-2026-scalesim-tpu.md#f1)
+
+*样本外原图 · arXiv:2603.22535v1，物理 p1 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-scalesim-tpu.md#f1) · [原文页](https://arxiv.org/pdf/2603.22535v1#page=1)*
+
+**先看图：** 橙色虚线边界是TPU芯片边界吗？两路结果能否直接证明完整模型的端到端延迟精度？
+
+<details><summary>核对答案与画法</summary>
+
+F1图注将圆形定义为数据文件或数据结构、矩形为处理组件，绿色为完整工具，蓝色虚线为继承的v3组件、橙色虚线为本文贡献。§4.3的解析器提取运算及张量元数据；两路分别估计非脉动阵列逐元素操作和GEMM／卷积，后者从目标周期映射到实测TPU时间。这里表达软件处理及数据依赖，并不是TPU v4的物理资源拓扑或宿主执行时序。卷积预处理与数据布局变换的开销没有在该版本建模；F2–F5验证各操作模型，不能仅凭F1声称整网端到端精度。
+
+**选图建议：** 统一编译IR用数据对象承接不同前端；用框表示处理组件、箭头表示输入输出；区分继承和新增组件。这类流程图和目标硬件资源图各自承担一项任务。后续证据分别是[F2周期到时间校准](experimental-validation.md#scale-tpu-f2)、[F3实测张量尺度与延迟](experimental-sensitivity-reliability.md#scale-tpu-f3)、[F4脉动阵列预测验证](experimental-validation.md#scale-tpu-f4)及[F5逐元素预测验证](experimental-validation.md#scale-tpu-f5)；不要把相关系数、相对误差和宿主模拟速度混成一个数字。
+
+</details>

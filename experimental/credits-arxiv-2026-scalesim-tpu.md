@@ -2,6 +2,8 @@
 
 [按论文找来源](README.md) · [实验图卡](../docs/experimental-figures.md) · [逐图机器可读记录](figures.json)
 
+同版本[F1仿真工具工作流与读法](../gallery/papers/arxiv-2026-scalesim-tpu.md#f1)；F1–F5已分别在设计和实验轨收录。
+
 <a id="scale-tpu-f2"></a>
 ## SCALE-TPU F2：预测周期与机器实测时间：回归线是不是时钟频率？
 

@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**89篇 / 386个非实验图示条目（383个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**90篇 / 387个非实验图示条目（384个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -497,3 +497,8 @@ CPU/GPU处理器与执行构件 · 现代NVIDIA GPU核心及其Accel-sim微架�
 模拟器与仿真平台 · 脉动阵列多核映射、共享L2与多bank布局 · 4张
 
 [![SCALE-Sim v3 F2：同样的四核网格分别沿Sr／Sc、Sr／T和T／Sc分区。](assets/arxiv-2025-scalesim-v3-F2-705c0ea43af3629b.png)](papers/arxiv-2025-scalesim-v3.md#f2)
+
+## [SCALE-Sim TPU · arXiv v1 · 样本外补充](papers/arxiv-2026-scalesim-tpu.md)
+模拟器与仿真平台 · TPU脉动阵列与逐元素操作延迟建模工具 · 1张
+
+[![SCALE-Sim TPU F1：JAX或PyTorch转为StableHLO，解析后分流至逐元素学习模型及GEMM／卷积的SCALE-Sim与解析模型。](assets/arxiv-2026-scalesim-tpu-F1-40f95444faf031b9.png)](papers/arxiv-2026-scalesim-tpu.md#f1)

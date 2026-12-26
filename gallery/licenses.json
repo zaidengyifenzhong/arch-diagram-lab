@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录89篇论文的386个非实验图示条目（383个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／224条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3 共45篇／162条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录90篇论文的387个非实验图示条目（384个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／224条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU 共46篇／163条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -11065,6 +11065,42 @@
       ],
       "dpi": 432,
       "review_note": "Complete F5, physical p9; exact arXiv v1 CC BY 4.0 declaration, figure, caption, p9–10 inspected; no separate third-party attribution or restriction. Explanatory alternative topologies; retained R6/R5 and caption/text discrepancies."
+    },
+    {
+      "id": "arxiv-2026-scalesim-tpu-F1-40f95444faf031b9",
+      "asset": "assets/arxiv-2026-scalesim-tpu-F1-40f95444faf031b9.png",
+      "paper_id": "arxiv-2026-scalesim-tpu",
+      "paper_short": "SCALE-Sim TPU · arXiv v1 · 样本外补充",
+      "paper_title": "SCALE-Sim TPU: Validating and Extending SCALE-Sim for TPUs",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "统一编译IR与分路延迟模型的仿真工具工作流",
+      "category": "非实验图",
+      "pdf_page": 1,
+      "width": 1332,
+      "height": 1290,
+      "source_url": "https://arxiv.org/pdf/2603.22535v1",
+      "source_page_url": "https://arxiv.org/pdf/2603.22535v1#page=1",
+      "source_version": "arXiv:2603.22535v1, 23 March 2026, 7-page preprint; conference/journal version not asserted byte-identical",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, boundaries and legend retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Jingtian Dang, Ritik Raj, Changhai Man, Jianming Tong, Tushar Krishna. SCALE-Sim TPU: Validating and Extending SCALE-Sim for TPUs. arXiv:2603.22535v1, 23 March 2026, 7-page preprint; conference/journal version not asserted byte-identical. DOI: https://doi.org/10.48550/arXiv.2603.22535. Source: https://arxiv.org/pdf/2603.22535v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, boundaries and legend retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "SCALE-Sim TPU F1：JAX或PyTorch转为StableHLO，解析后分流至逐元素学习模型及GEMM／卷积的SCALE-Sim与解析模型。",
+      "source_note": "F1图注将圆形定义为数据文件或数据结构、矩形为处理组件，绿色为完整工具，蓝色虚线为继承的v3组件、橙色虚线为本文贡献。§4.3的解析器提取运算及张量元数据；两路分别估计非脉动阵列逐元素操作和GEMM／卷积，后者从目标周期映射到实测TPU时间。这里表达软件处理及数据依赖，并不是TPU v4的物理资源拓扑或宿主执行时序。卷积预处理与数据布局变换的开销没有在该版本建模；F2–F5验证各操作模型，不能仅凭F1声称整网端到端精度。",
+      "sha256": "40f95444faf031b9c1a00da832dc1132668c6e74c77467681f9283c42e0e4225",
+      "source_pdf_sha256": "0f8effdfcee675f0628be1387e23ca4e0cedadbe492b2cb3e4cff633c872998a",
+      "license_evidence_url": "https://arxiv.org/abs/2603.22535v1",
+      "size_bytes": 130249,
+      "git_blob_sha": "77fdd92b9b41fff09001fd848409408af9d0b8fd",
+      "crop_box_pdf_points": [
+        327,
+        219,
+        549,
+        434
+      ],
+      "dpi": 432,
+      "review_note": "Complete F1, physical p1; exact arXiv v1 CC BY 4.0 declaration and original figure, caption and §§4–5 inspected; no separate attribution or figure-specific restriction found. Text-only labeled data and processing nodes; not a physical hardware diagram."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."

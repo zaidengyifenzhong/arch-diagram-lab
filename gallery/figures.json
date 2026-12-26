@@ -8574,6 +8574,29 @@
       "attribution": "Dipal Halder, Maneesh Merugu, Sandip Ray. ObNoCs: Protecting Network-on-Chip Fabrics Against Reverse-Engineering Attacks. Version: arXiv:2307.05815v1, 11 July 2023, 21-page preprint. DOI: https://doi.org/10.48550/arXiv.2307.05815. Source: https://arxiv.org/pdf/2307.05815v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 5 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and panel markers retained; caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "ObNoCs F5：(a)全局树形互连及R1局部放大，(b)–(g)六种替代配置，保留节点及彩色连接。",
       "source_note": "图注将(a)标作原始拓扑，(b)–(g)为六种替代合法功能拓扑；p10正文称全图展示24种合法拓扑中的七种（含原始），因此不是七个按时序串行阶段，也不是穷举。原图p9底部文字同时提到非功能拓扑，与图注“其余六种合法功能”存在表述张力；p10说明及图注支持六个替代合法例子，不据此判定其余17种或每种功能。局部放大文字列R6，图中节点标R5，p10正文也列R5，保留差异。彩色箭头是连接身份，用相同节点位置隔离变化部分，不是实测带宽或安全性证明。"
+    },
+    {
+      "id": "arxiv-2026-scalesim-tpu-F1-40f95444faf031b9",
+      "asset": "assets/arxiv-2026-scalesim-tpu-F1-40f95444faf031b9.png",
+      "paper_id": "arxiv-2026-scalesim-tpu",
+      "paper_short": "SCALE-Sim TPU · arXiv v1 · 样本外补充",
+      "paper_title": "SCALE-Sim TPU: Validating and Extending SCALE-Sim for TPUs",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "统一编译IR与分路延迟模型的仿真工具工作流",
+      "category": "非实验图",
+      "pdf_page": 1,
+      "width": 1332,
+      "height": 1290,
+      "source_url": "https://arxiv.org/pdf/2603.22535v1",
+      "source_page_url": "https://arxiv.org/pdf/2603.22535v1#page=1",
+      "source_version": "arXiv:2603.22535v1, 23 March 2026, 7-page preprint; conference/journal version not asserted byte-identical",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, boundaries and legend retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Jingtian Dang, Ritik Raj, Changhai Man, Jianming Tong, Tushar Krishna. SCALE-Sim TPU: Validating and Extending SCALE-Sim for TPUs. arXiv:2603.22535v1, 23 March 2026, 7-page preprint; conference/journal version not asserted byte-identical. DOI: https://doi.org/10.48550/arXiv.2603.22535. Source: https://arxiv.org/pdf/2603.22535v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, boundaries and legend retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "SCALE-Sim TPU F1：JAX或PyTorch转为StableHLO，解析后分流至逐元素学习模型及GEMM／卷积的SCALE-Sim与解析模型。",
+      "source_note": "F1图注将圆形定义为数据文件或数据结构、矩形为处理组件，绿色为完整工具，蓝色虚线为继承的v3组件、橙色虚线为本文贡献。§4.3的解析器提取运算及张量元数据；两路分别估计非脉动阵列逐元素操作和GEMM／卷积，后者从目标周期映射到实测TPU时间。这里表达软件处理及数据依赖，并不是TPU v4的物理资源拓扑或宿主执行时序。卷积预处理与数据布局变换的开销没有在该版本建模；F2–F5验证各操作模型，不能仅凭F1声称整网端到端精度。"
     }
   ],
   "paper_objects": [
@@ -9021,6 +9044,11 @@
       "paper_id": "arxiv-2025-scalesim-v3",
       "object_group": "模拟器与仿真平台",
       "specific_object": "脉动阵列多核映射、共享L2与多bank布局"
+    },
+    {
+      "paper_id": "arxiv-2026-scalesim-tpu",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "TPU脉动阵列与逐元素操作延迟建模工具"
     }
   ],
   "reading_guides": [
@@ -12615,7 +12643,24 @@
           "url": "https://arxiv.org/pdf/2504.15377v2#page=8"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-scalesim-tpu",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "TPU脉动阵列与逐元素操作延迟建模工具",
+      "conditional_design_advice": "用不同形状区别数据对象与处理模块，分开工具流程图与目标硬件图。",
+      "this_paper_figure_sequence": "F1工具工作流 → F2周期校准 → F3逐元素大小与时间 → F4/F5预测验证。",
+      "source_ambiguity_or_scope": "arXiv v1共7页；非实验F1、实验F2–F5为同一版本，不将组件误差当作完整模型误差。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            1
+          ],
+          "url": "https://arxiv.org/pdf/2603.22535v1#page=1"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录89篇论文的386个非实验图示条目（383个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／224条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3 共45篇／162条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录90篇论文的387个非实验图示条目（384个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／224条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU 共46篇／163条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
