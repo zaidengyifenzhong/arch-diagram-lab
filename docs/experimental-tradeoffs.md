@@ -763,3 +763,136 @@
 **数据 → 画法：** 成对展示性能与调优成本，用独立坐标和统一方法顺序；误差线写统计量，数量级只归于时间指标。 对读 [Sandwich 的执行图切换与 CPU 拓扑抽象](../gallery/papers/dac-2026-sandwich.md#图号导航)。
 
 </details>
+
+<a id="q-pilot-f9"></a>
+## 原图卡：Q-Pilot F9｜移动时空矩阵与跨对象的分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![100量子比特QAOA编译移动序列的三热图和三直方图](../experimental/assets/dac-2024-qpilot-F9.png)](../experimental/assets/dac-2024-qpilot-F9.png)
+
+**F9，物理 p6，arXiv:2311.16190v3 作者托管扩展稿，固定样本，论文实验轨（十页扩展稿）。** [署名与 CC BY 4.0](../experimental/credits-dac-2024-qpilot.md#q-pilot-f9) · [原文](https://scopex-asu.github.io/files/publications/Quant_DAC2024_Gu.pdf#page=6)。
+
+**先看图：** 上排每格是物理时间采样还是离散movement step？下排柱的计数单位是什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+正文物理p5–6：以100-qubit QAOA电路的编译移动序列展示周期性位置变化。上排按AOD ID与离散movement step给每步距离和X/Y位置，未给颜色数值刻度，不能仅凭色深取具体物理距离或时间。下排分别是移动次数、按原子间距归一化的总距离及m/s移动速度的AOD数量分布；正文以参考参数得到典型约0.15m/s，不能当成本文真机测得的运动速度。三个分布不是同一横轴。
+
+**数据 → 画法：** 先用对象×步骤热图显示结构，再用分布图汇总每个对象的特征；标明位置颜色刻度和离散时间语义。 对读 [Q-Pilot 的阵列连接、编译流程和移动调度示意](../gallery/papers/dac-2024-qpilot.md#图号导航)。
+
+</details>
+
+<a id="q-pilot-f11"></a>
+## 原图卡：Q-Pilot F11｜随机电路门数与电路深度
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两种输入门密度下三基线与FPQA的门数和深度点箱图](../experimental/assets/dac-2024-qpilot-F11.png)](../experimental/assets/dac-2024-qpilot-F11.png)
+
+**F11，物理 p6，arXiv:2311.16190v3 作者托管扩展稿，固定样本，论文实验轨（十页扩展稿）。** [署名与 CC BY 4.0](../experimental/credits-dac-2024-qpilot.md#q-pilot-f11) · [原文](https://scopex-asu.github.io/files/publications/Quant_DAC2024_Gu.pdf#page=6)。
+
+**先看图：** 4.2×与1.4×可以相乘得到端到端加速5.88×吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1–4.2：Qiskit optimization level 3编译至IBM Washington重六边形、16×16固定矩形/三角原子阵列，比较Q-Pilot FPQA。输入每量子比特2或10个2Q门，输出指标为native 2Q门数与并行2Q层数定义的深度。100Q、10×输入门密度时正文报告相对最佳基线门数下降4.2×、深度下降1.4×；2×组图上分别3.9×、1.5×。数值不是物理执行时间或硬件错误率，不能相乘。图注说5–100Q，图内左端标记6，保留该差异；图注未定义箱线统计量。
+
+**数据 → 画法：** 两个输出指标分上下，同输入密度分列；标注最佳对照对象和统计量，避免把两个相关指标相乘。 对读 [Q-Pilot 的阵列连接、编译流程和移动调度示意](../gallery/papers/dac-2024-qpilot.md#图号导航)。
+
+</details>
+
+<a id="q-pilot-f12"></a>
+## 原图卡：Q-Pilot F12｜量子模拟输入分布改变门数与深度
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两种Pauli概率下三基线和FPQA的编译门数与深度分面图](../experimental/assets/dac-2024-qpilot-F12.png)](../experimental/assets/dac-2024-qpilot-F12.png)
+
+**F12，物理 p7，arXiv:2311.16190v3 作者托管扩展稿，固定样本，论文实验轨（十页扩展稿）。** [署名与 CC BY 4.0](../experimental/credits-dac-2024-qpilot.md#q-pilot-f12) · [原文](https://scopex-asu.github.io/files/publications/Quant_DAC2024_Gu.pdf#page=7)。
+
+**先看图：** Pauli概率0.5是物理门错误率50%吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1–4.2：量子模拟电路由100条随机Pauli串组成，概率p为某量子位含X/Y/Z而非物理门错误率。两列p=0.1/0.5，上下分别native 2Q gate count与并行2Q层数。100Q、p=0.5时相对最优基线约6.9×门数下降、27.7×深度下降；p=0.1图示6.3×与9.1×。真实分子字符串的Table1另报告1.36×与2.60×的平均下降，不将随机输入收益泛化。各图纵轴范围不同，caption 5–100Q而绘图首档显示6，原文差异保留。
+
+**数据 → 画法：** 按输入分布分面并明确参数语义，比较绝对指标和各自倍率；跨分面不要只用点高判定倍数。 对读 [Q-Pilot 的阵列连接、编译流程和移动调度示意](../gallery/papers/dac-2024-qpilot.md#图号导航)。
+
+</details>
+
+<a id="q-pilot-f13"></a>
+## 原图卡：Q-Pilot F13｜同规模不同图结构的QAOA编译对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![4-regular和边概率0.3的图输入下原生门数与编译深度对照](../experimental/assets/dac-2024-qpilot-F13.png)](../experimental/assets/dac-2024-qpilot-F13.png)
+
+**F13，物理 p7，arXiv:2311.16190v3 作者托管扩展稿，固定样本，论文实验轨（十页扩展稿）。** [署名与 CC BY 4.0](../experimental/credits-dac-2024-qpilot.md#q-pilot-f13) · [原文](https://scopex-asu.github.io/files/publications/Quant_DAC2024_Gu.pdf#page=7)。
+
+**先看图：** 相同100Q是否意味着两种图结构拥有相同输入相互作用数量？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1–4.2：4-regular度约束与随机边概率0.3生成不同的QAOA图结构，节点数（量子比特数）不等于边数或输入门数。图示100Q的4-regular相对最佳基线约7.7×门数与5.7×深度减少；随机密度0.3组约10.0×和6.7×。分母是对应同一输入条件的最佳基线，不能直接比较两列的绝对门数或当成物理运行时加速。
+
+**数据 → 画法：** 同样规模但稀疏结构不同的输入应按结构分面；保留门数、深度各自单位和最优基线。 对读 [Q-Pilot 的阵列连接、编译流程和移动调度示意](../gallery/papers/dac-2024-qpilot.md#图号导航)。
+
+</details>
+
+<a id="q-pilot-f14"></a>
+## 原图卡：Q-Pilot F14｜阵列宽度的条件化最优点
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![50和100量子比特、三类电路、五档列数的深度扫描](../experimental/assets/dac-2024-qpilot-F14.png)](../experimental/assets/dac-2024-qpilot-F14.png)
+
+**F14，物理 p8，arXiv:2311.16190v3 作者托管扩展稿，固定样本，论文实验轨（十页扩展稿）。** [署名与 CC BY 4.0](../experimental/credits-dac-2024-qpilot.md#q-pilot-f14) · [原文](https://scopex-asu.github.io/files/publications/Quant_DAC2024_Gu.pdf#page=8)。
+
+**先看图：** 星标128是否代表所有电路都应选128列？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3：SLM与AOD的阵列列数在8、16、32、64、128扫描，两个规模×三种电路类型为六个分面，每面板还有三种密度/概率条件。星标是作者指示该面板较优列数，不是误差线、也不保证每条系列都在此点最优。正文QAOA倾向128列，随机和量子模拟常见32/64列；这是编译深度取舍，不是器件面积、实际移动时间或所有规模的最优资源。
+
+**数据 → 画法：** 按应用和规模分面，颜色/符号表示输入类别；用星标提醒可见最优点，并写明优化目标和搜索范围。 对读 [Q-Pilot 的阵列连接、编译流程和移动调度示意](../gallery/papers/dac-2024-qpilot.md#图号导航)。
+
+</details>
+
+<a id="q-pilot-f15"></a>
+## 原图卡：Q-Pilot F15｜错误率模型与并行阶段直方图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左模型门错误率扫描，右三种QAOA规模的每阶段并行门数量分布](../experimental/assets/dac-2024-qpilot-F15.png)](../experimental/assets/dac-2024-qpilot-F15.png)
+
+**F15，物理 p8，arXiv:2311.16190v3 作者托管扩展稿，固定样本，论文实验轨（十页扩展稿）。** [署名与 CC BY 4.0](../experimental/credits-dac-2024-qpilot.md#q-pilot-f15) · [原文](https://scopex-asu.github.io/files/publications/Quant_DAC2024_Gu.pdf#page=8)。
+
+**先看图：** 右侧柱的均值与左侧错误率是否来自同一组运行观测？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3：左图用Eq.(5)模型估计总体电路错误率，横轴2Q门错误率对数扫描；作者设参考单门保真、相干时间和移动时间参数，不是设备实验的误差校准。caption称随机6Q而正文称随机5Q，两者不一致；不擅自补全该规模。右图为QAOA 20/50/100Q编译中每阶段并行门数的比例（分母是各规模的总阶段数），平均3.32、4.13、4.90；并非门数份额或测得错误率，左右实验数据条件不相同。
+
+**数据 → 画法：** 模型参数扫描与经验分布用途不同，用分面明确假设和分母；不要将左右图同位置看成匹配观测。 对读 [Q-Pilot 的阵列连接、编译流程和移动调度示意](../gallery/papers/dac-2024-qpilot.md#图号导航)。
+
+</details>
+
+<a id="q-pilot-f16"></a>
+## 原图卡：Q-Pilot F16｜应用专用路由器与通用路由器的成对比较
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![量子模拟和QAOA两应用下门数及深度点箱图](../experimental/assets/dac-2024-qpilot-F16.png)](../experimental/assets/dac-2024-qpilot-F16.png)
+
+**F16，物理 p8，arXiv:2311.16190v3 作者托管扩展稿，固定样本，论文实验轨（十页扩展稿）。** [署名与 CC BY 4.0](../experimental/credits-dac-2024-qpilot.md#q-pilot-f16) · [原文](https://scopex-asu.github.io/files/publications/Quant_DAC2024_Gu.pdf#page=8)。
+
+**先看图：** 这里的1.5×、8.8×与F12的6.9×、27.7×使用同一个基线吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3：F16比较同一编译框架下application-specific router与generic router，而F12、F13比较三种不同目标硬件基线。量子模拟在图示末端门数约下降1.5×、深度8.8×，QAOA约2.8×与10.1×；这不是两个独立加速因素，且正文在图后另用500–2000Q的编译器运行秒数讨论可扩展性。图上没有实际设备执行时间。
+
+**数据 → 画法：** 机制贡献对照应与端到端跨硬件比较分图，明确基线在同框架内还是跨平台，保持输出指标定义一致。 对读 [Q-Pilot 的阵列连接、编译流程和移动调度示意](../gallery/papers/dac-2024-qpilot.md#图号导航)。
+
+</details>

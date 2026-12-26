@@ -20,6 +20,12 @@ def check():
             assert re.fullmatch(r'https://arxiv\.org/pdf/\d{4}\.\d{4,5}v[1-9]\d*', source['url'])
             assert source['license_url'] in ('https://creativecommons.org/licenses/by/4.0/', 'https://creativecommons.org/licenses/by-nc-sa/4.0/', 'https://creativecommons.org/publicdomain/zero/1.0/')
             assert 'git_blob' not in source
+        elif source.get('provenance_type') == 'author_arxiv_pdf':
+            parsed = urlsplit(source['url'])
+            assert parsed.scheme == 'https' and parsed.hostname and parsed.path.endswith('.pdf') and not parsed.fragment
+            assert re.fullmatch(r'https://arxiv\.org/abs/\d{4}\.\d{4,5}v[1-9]\d*', source['license_evidence_url'])
+            assert source['license_url'] == 'https://creativecommons.org/licenses/by/4.0/'
+            assert re.fullmatch(r'[0-9a-f]{64}', source['sha256']) and 'git_blob' not in source
         elif source.get('provenance_type') in ('author_pdf', 'publisher_pdf'):
             parsed = urlsplit(source['url'])
             assert parsed.scheme == 'https' and parsed.hostname and parsed.path.endswith('.pdf')

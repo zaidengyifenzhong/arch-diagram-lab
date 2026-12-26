@@ -2,17 +2,17 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **502 张实验原图（82 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **510 张实验原图（83 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/isca-2026-revelator-F10.png" alt="相对PTW解出时刻的CDF，及已入L2数据停留时长直方图" width="240">](experimental-browse.md#browse-time) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/dac-2024-qpilot-F10.png" alt="三个电路的移动、双量子比特门与单量子比特门执行时间轴" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/asplos-2026-step-F8.png" alt="两排共享 tile size 横轴的周期数与片外内存流量对照散点图" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/asplos-2025-pccheck-F14.png" alt="OPT-1.3B检查点缓冲容量与p1/p8/p16分块的吞吐折线" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/dac-2026-sandwich-F10.png" alt="三种CPU平台的双层圆环，分别表示Remove与Group的Used/Not Used比例" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/dac-2026-sandwich-F11.png" alt="三平台不同编译器归一化核性能（误差线）及对数调优时间" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/dac-2024-qpilot-F9.png" alt="100量子比特QAOA编译移动序列的三热图和三直方图" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/dac-2024-qpilot-F16.png" alt="量子模拟和QAOA两应用下门数及深度点箱图" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -22,7 +22,7 @@
 - [缩略图：性能、成本](experimental-browse-cost.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [选图矩阵：更多原图范例](experimental-selection-examples.md)。
-- [时间序列](experimental-time.md)：31 张完整原图。
+- [时间序列](experimental-time.md)：32 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：56 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
@@ -31,7 +31,7 @@
 - [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：62 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：57 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：47 张完整原图。
-- [参数、性能与资源取舍](experimental-tradeoffs.md)：40 张完整原图。
+- [参数、性能与资源取舍](experimental-tradeoffs.md)：47 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -220,6 +220,9 @@
 
 <a id="revelator-f10"></a>
 [revelator-f10](experimental-time.md#revelator-f10)
+
+<a id="q-pilot-f10"></a>
+[q-pilot-f10](experimental-time.md#q-pilot-f10)
 
 <a id="looppoint-f5"></a>
 [looppoint-f5](experimental-validation.md#looppoint-f5)
@@ -1897,6 +1900,27 @@
 
 <a id="sandwich-f11"></a>
 [sandwich-f11](experimental-tradeoffs.md#sandwich-f11)
+
+<a id="q-pilot-f9"></a>
+[q-pilot-f9](experimental-tradeoffs.md#q-pilot-f9)
+
+<a id="q-pilot-f11"></a>
+[q-pilot-f11](experimental-tradeoffs.md#q-pilot-f11)
+
+<a id="q-pilot-f12"></a>
+[q-pilot-f12](experimental-tradeoffs.md#q-pilot-f12)
+
+<a id="q-pilot-f13"></a>
+[q-pilot-f13](experimental-tradeoffs.md#q-pilot-f13)
+
+<a id="q-pilot-f14"></a>
+[q-pilot-f14](experimental-tradeoffs.md#q-pilot-f14)
+
+<a id="q-pilot-f15"></a>
+[q-pilot-f15](experimental-tradeoffs.md#q-pilot-f15)
+
+<a id="q-pilot-f16"></a>
+[q-pilot-f16](experimental-tradeoffs.md#q-pilot-f16)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

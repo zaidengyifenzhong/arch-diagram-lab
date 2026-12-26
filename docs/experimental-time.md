@@ -611,3 +611,22 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** CDF适合呈现有符号时差及先后顺序阈值，另用直方图描绘条件子集的时间窗口；严格声明样本、分母与零点含义。 同版机制图：[F1推测转换时序与F4/F5/F6机制](../gallery/papers/isca-2026-revelator.md)。
 
 </details>
+
+<a id="q-pilot-f10"></a>
+## 原图卡：Q-Pilot F10｜编译后执行时间轴
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三个电路的移动、双量子比特门与单量子比特门执行时间轴](../experimental/assets/dac-2024-qpilot-F10.png)](../experimental/assets/dac-2024-qpilot-F10.png)
+
+**F10，物理 p6，arXiv:2311.16190v3 作者托管扩展稿，固定样本，论文实验轨（十页扩展稿）。** [署名与 CC BY 4.0](../experimental/credits-dac-2024-qpilot.md#q-pilot-f10) · [原文](https://scopex-asu.github.io/files/publications/Quant_DAC2024_Gu.pdf#page=6)。
+
+**先看图：** 0.0175秒是编译器运行时间还是编译出的量子程序估计运行时间？
+
+<details><summary>核对答案与选图建议</summary>
+
+正文物理p5–6：图给编译后程序的执行timeline，行标签 BV-70、QSIM-10、QAOA-40，横轴秒；颜色分别标移动、2Q、1Q门。作者使用现实运动参数估计执行过程，移动占主要部分；不是编译器的墙钟运行时间，也不是三条同负载的真机计时。图无每阶段误差或真实设备计时证据。
+
+**数据 → 画法：** 若强调总耗时来源，用共同时间轴堆叠事件段，图区分估计执行时间与实际编译耗时；细段应有可辨图例。 对读 [Q-Pilot 的阵列连接、编译流程和移动调度示意](../gallery/papers/dac-2024-qpilot.md#图号导航)。
+
+</details>

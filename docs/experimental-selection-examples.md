@@ -215,3 +215,11 @@
 | Sandwich F9｜请求到达率、SLO达标与双延迟限制 | 多条件SLO实验把阈值达标率和分别的P90时延分面共享请求率，写明为何交点判据可能不同，不能只读一项。 | [Sandwich F9](experimental-tradeoffs.md#sandwich-f9) |
 | Sandwich F10｜平台最优配置的两项优化使用比例 | 两项可同时采用的优化分别给采用率，不堆成单一100%；若用双圆环应直接标每圈含义及分母，分组横向柱通常更易读。 | [Sandwich F10](experimental-tradeoffs.md#sandwich-f10) |
 | Sandwich F11｜编译性能和搜索开销分开度量 | 成对展示性能与调优成本，用独立坐标和统一方法顺序；误差线写统计量，数量级只归于时间指标。 | [Sandwich F11](experimental-tradeoffs.md#sandwich-f11) |
+| Q-Pilot F9｜移动时空矩阵与跨对象的分布 | 先用对象×步骤热图显示结构，再用分布图汇总每个对象的特征；标明位置颜色刻度和离散时间语义。 | [Q-Pilot F9](experimental-tradeoffs.md#q-pilot-f9) |
+| Q-Pilot F10｜编译后执行时间轴 | 若强调总耗时来源，用共同时间轴堆叠事件段，图区分估计执行时间与实际编译耗时；细段应有可辨图例。 | [Q-Pilot F10](experimental-time.md#q-pilot-f10) |
+| Q-Pilot F11｜随机电路门数与电路深度 | 两个输出指标分上下，同输入密度分列；标注最佳对照对象和统计量，避免把两个相关指标相乘。 | [Q-Pilot F11](experimental-tradeoffs.md#q-pilot-f11) |
+| Q-Pilot F12｜量子模拟输入分布改变门数与深度 | 按输入分布分面并明确参数语义，比较绝对指标和各自倍率；跨分面不要只用点高判定倍数。 | [Q-Pilot F12](experimental-tradeoffs.md#q-pilot-f12) |
+| Q-Pilot F13｜同规模不同图结构的QAOA编译对照 | 同样规模但稀疏结构不同的输入应按结构分面；保留门数、深度各自单位和最优基线。 | [Q-Pilot F13](experimental-tradeoffs.md#q-pilot-f13) |
+| Q-Pilot F14｜阵列宽度的条件化最优点 | 按应用和规模分面，颜色/符号表示输入类别；用星标提醒可见最优点，并写明优化目标和搜索范围。 | [Q-Pilot F14](experimental-tradeoffs.md#q-pilot-f14) |
+| Q-Pilot F15｜错误率模型与并行阶段直方图 | 模型参数扫描与经验分布用途不同，用分面明确假设和分母；不要将左右图同位置看成匹配观测。 | [Q-Pilot F15](experimental-tradeoffs.md#q-pilot-f15) |
+| Q-Pilot F16｜应用专用路由器与通用路由器的成对比较 | 机制贡献对照应与端到端跨硬件比较分图，明确基线在同框架内还是跨平台，保持输出指标定义一致。 | [Q-Pilot F16](experimental-tradeoffs.md#q-pilot-f16) |

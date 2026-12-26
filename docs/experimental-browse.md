@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **502 张实验原图（82 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **510 张实验原图（83 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **Q-Pilot F10｜编译后执行时间轴**<br>[<img src="../experimental/assets/dac-2024-qpilot-F10.png" alt="三个电路的移动、双量子比特门与单量子比特门执行时间轴" width="260">](../experimental/assets/dac-2024-qpilot-F10.png)<br>[读法](experimental-time.md#q-pilot-f10) · [署名](../experimental/credits-dac-2024-qpilot.md#q-pilot-f10) | 若强调总耗时来源，用共同时间轴堆叠事件段，图区分估计执行时间与实际编译耗时；细段应有可辨图例。 |
 | **Revelator F10 · 推测结果到达与PTW解出：有符号时差CDF与条件直方图**<br>[<img src="../experimental/assets/isca-2026-revelator-F10.png" alt="相对PTW解出时刻的CDF，及已入L2数据停留时长直方图" width="260">](../experimental/assets/isca-2026-revelator-F10.png)<br>[读法](experimental-time.md#revelator-f10) · [署名](../experimental/credits-isca-2026-revelator.md#revelator-f10) | CDF适合呈现有符号时差及先后顺序阈值，另用直方图描绘条件子集的时间窗口；严格声明样本、分母与零点含义。 |
 | **Asterinas：实测代码量历史与拟合外推**<br>[<img src="../experimental/assets/atc2025-asterinas-F7.png" alt="Asterinas F7：OSTD TCB与非TCB代码量增长，实线点与虚线预测延伸到2027。" width="260">](../experimental/assets/atc2025-asterinas-F7.png)<br>[读法](experimental-time.md#asterinas-f7) · [署名](../experimental/credits-atc2025-asterinas.md#asterinas-f7) | 用标记加实线表示历史记录，虚线区别模型外推；若展示预测，另说明拟合与置信边界（若原文未报告则不擅自补造）。 |
 | **SAGe：计算加速后暴露的准备瓶颈**<br>[<img src="../experimental/assets/hpca-2026-sage-F1.png" alt="SAGe F1：三个流水执行配置，准备与分析速率、潜在收益和准备瓶颈。" width="260">](../experimental/assets/hpca-2026-sage-F1.png)<br>[读法](experimental-time.md#sage-f1) · [署名](../experimental/credits-hpca-2026-sage.md#sage-f1) | 当一个优化改变流水瓶颈，使用共享时间方向与相同阶段配色，将阶段速率放在图例，并用理想配置说明潜力；若需精确时长，另给带刻度实测图。 |

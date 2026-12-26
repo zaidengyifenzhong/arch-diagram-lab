@@ -10,6 +10,8 @@
 
 版本许可依据：[来源](https://arxiv.org/abs/2311.16190v3)。源PDF SHA256：`3cafdce9a205fe6de84497b4446ce0d4fe529e99487c4922bd64dc911e5ee331`。PDF不随库分发。
 
+同源实验轨（相同作者托管扩展稿）：[F9–F10 移动分布与估计执行时间](../../docs/experimental-tradeoffs.md#q-pilot-f9) · [F11–F13 三类电路门数与深度](../../docs/experimental-tradeoffs.md#q-pilot-f11) · [F14–F16 资源扫描、模型误差与路由器对照](../../docs/experimental-tradeoffs.md#q-pilot-f14)。扩展稿编号 F1–F16 已分类：8张非实验图、8张实验图；并不声称六页会议版具有相同图号。
+
 ## 图号导航
 
 [F1](#f1) · [F2](#f2) · [F3](#f3) · [F4](#f4) · [F5](#f5) · [F6](#f6) · [F7](#f7) · [F8](#f8)
@@ -99,6 +101,8 @@
 修改说明：Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.
 
 ## F8
+
+[对读 F9–F10](../../docs/experimental-tradeoffs.md#q-pilot-f9)：离散移动步骤与估计执行时间来自编译结果，不能当成真机的运动录像或计时。
 
 **非实验图 · QAOA单阶段调度**
 

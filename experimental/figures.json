@@ -9539,6 +9539,158 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§8.1、8.3：动态形状kernel性能以TVM为参照，左图虚线1.0、柱带误差线，但图注未明确误差线的统计定义，不自行指定置信区间。右图为调优耗时秒、对数轴10^2–10^7；TVM的黑色高柱和一众方法的核性能不是同一单位。作者讨论性能与TVM相当而调优显著减小、相对Roller调优效率提升；这些是编译工具开销，不是单请求推理速度。各平台及模型范围须保留。"
+    },
+    {
+      "id": "dac-2024-qpilot-f9",
+      "source_id": "dac-2024-qpilot",
+      "figure": "F9",
+      "physical_page": 6,
+      "asset": "assets/dac-2024-qpilot-F9.png",
+      "sha256": "f45956bfa3583c2c764efe10f2faa36571c3847188dc6b0bbd88079cd86fa62e",
+      "width": 1476,
+      "height": 840,
+      "crop_box_pdf_points": [
+        48,
+        248,
+        294,
+        388
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "正文物理p5–6：以100-qubit QAOA电路的编译移动序列展示周期性位置变化。上排按AOD ID与离散movement step给每步距离和X/Y位置，未给颜色数值刻度，不能仅凭色深取具体物理距离或时间。下排分别是移动次数、按原子间距归一化的总距离及m/s移动速度的AOD数量分布；正文以参考参数得到典型约0.15m/s，不能当成本文真机测得的运动速度。三个分布不是同一横轴。"
+    },
+    {
+      "id": "dac-2024-qpilot-f10",
+      "source_id": "dac-2024-qpilot",
+      "figure": "F10",
+      "physical_page": 6,
+      "asset": "assets/dac-2024-qpilot-F10.png",
+      "sha256": "ae0c3c592197efdca832876da3ade0ffd2460214f179b340dd3ea46bbcf7e1f9",
+      "width": 1470,
+      "height": 816,
+      "crop_box_pdf_points": [
+        318,
+        62,
+        563,
+        198
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "正文物理p5–6：图给编译后程序的执行timeline，行标签 BV-70、QSIM-10、QAOA-40，横轴秒；颜色分别标移动、2Q、1Q门。作者使用现实运动参数估计执行过程，移动占主要部分；不是编译器的墙钟运行时间，也不是三条同负载的真机计时。图无每阶段误差或真实设备计时证据。"
+    },
+    {
+      "id": "dac-2024-qpilot-f11",
+      "source_id": "dac-2024-qpilot",
+      "figure": "F11",
+      "physical_page": 6,
+      "asset": "assets/dac-2024-qpilot-F11.png",
+      "sha256": "65ff8298767b179f001e1cf6f00fe8478b32ec38c1d8b982363b9be530cb1c57",
+      "width": 1494,
+      "height": 1020,
+      "crop_box_pdf_points": [
+        316,
+        234,
+        565,
+        404
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1–4.2：Qiskit optimization level 3编译至IBM Washington重六边形、16×16固定矩形/三角原子阵列，比较Q-Pilot FPQA。输入每量子比特2或10个2Q门，输出指标为native 2Q门数与并行2Q层数定义的深度。100Q、10×输入门密度时正文报告相对最佳基线门数下降4.2×、深度下降1.4×；2×组图上分别3.9×、1.5×。数值不是物理执行时间或硬件错误率，不能相乘。图注说5–100Q，图内左端标记6，保留该差异；图注未定义箱线统计量。"
+    },
+    {
+      "id": "dac-2024-qpilot-f12",
+      "source_id": "dac-2024-qpilot",
+      "figure": "F12",
+      "physical_page": 7,
+      "asset": "assets/dac-2024-qpilot-F12.png",
+      "sha256": "1ea907907766629e6f7a50f84d3b20dbb3bcd6183e4e1749bf08f0e632511be1",
+      "width": 1488,
+      "height": 1032,
+      "crop_box_pdf_points": [
+        48,
+        60,
+        296,
+        232
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1–4.2：量子模拟电路由100条随机Pauli串组成，概率p为某量子位含X/Y/Z而非物理门错误率。两列p=0.1/0.5，上下分别native 2Q gate count与并行2Q层数。100Q、p=0.5时相对最优基线约6.9×门数下降、27.7×深度下降；p=0.1图示6.3×与9.1×。真实分子字符串的Table1另报告1.36×与2.60×的平均下降，不将随机输入收益泛化。各图纵轴范围不同，caption 5–100Q而绘图首档显示6，原文差异保留。"
+    },
+    {
+      "id": "dac-2024-qpilot-f13",
+      "source_id": "dac-2024-qpilot",
+      "figure": "F13",
+      "physical_page": 7,
+      "asset": "assets/dac-2024-qpilot-F13.png",
+      "sha256": "b14dd5289ecf2601751891fd98557b4c0954b3af76ff27c8fc1f296606d2eb8f",
+      "width": 1488,
+      "height": 1020,
+      "crop_box_pdf_points": [
+        317,
+        60,
+        565,
+        230
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1–4.2：4-regular度约束与随机边概率0.3生成不同的QAOA图结构，节点数（量子比特数）不等于边数或输入门数。图示100Q的4-regular相对最佳基线约7.7×门数与5.7×深度减少；随机密度0.3组约10.0×和6.7×。分母是对应同一输入条件的最佳基线，不能直接比较两列的绝对门数或当成物理运行时加速。"
+    },
+    {
+      "id": "dac-2024-qpilot-f14",
+      "source_id": "dac-2024-qpilot",
+      "figure": "F14",
+      "physical_page": 8,
+      "asset": "assets/dac-2024-qpilot-F14.png",
+      "sha256": "5ad7f83c2dcaee6e8f9b0043c36021443ba60f235d0f9119e728ed71723525f9",
+      "width": 1488,
+      "height": 1062,
+      "crop_box_pdf_points": [
+        47,
+        60,
+        295,
+        237
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3：SLM与AOD的阵列列数在8、16、32、64、128扫描，两个规模×三种电路类型为六个分面，每面板还有三种密度/概率条件。星标是作者指示该面板较优列数，不是误差线、也不保证每条系列都在此点最优。正文QAOA倾向128列，随机和量子模拟常见32/64列；这是编译深度取舍，不是器件面积、实际移动时间或所有规模的最优资源。"
+    },
+    {
+      "id": "dac-2024-qpilot-f15",
+      "source_id": "dac-2024-qpilot",
+      "figure": "F15",
+      "physical_page": 8,
+      "asset": "assets/dac-2024-qpilot-F15.png",
+      "sha256": "baaabca70bbff7337db6b67a80ec8dfa13cbe413e3059a664cd6af6a6fd2b6ff",
+      "width": 1452,
+      "height": 582,
+      "crop_box_pdf_points": [
+        52,
+        305,
+        294,
+        402
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3：左图用Eq.(5)模型估计总体电路错误率，横轴2Q门错误率对数扫描；作者设参考单门保真、相干时间和移动时间参数，不是设备实验的误差校准。caption称随机6Q而正文称随机5Q，两者不一致；不擅自补全该规模。右图为QAOA 20/50/100Q编译中每阶段并行门数的比例（分母是各规模的总阶段数），平均3.32、4.13、4.90；并非门数份额或测得错误率，左右实验数据条件不相同。"
+    },
+    {
+      "id": "dac-2024-qpilot-f16",
+      "source_id": "dac-2024-qpilot",
+      "figure": "F16",
+      "physical_page": 8,
+      "asset": "assets/dac-2024-qpilot-F16.png",
+      "sha256": "ffbeec461f6edfe5dad08d30c4fb21e34b6a3c2b8aade9d6e26fed7874ee386a",
+      "width": 1470,
+      "height": 750,
+      "crop_box_pdf_points": [
+        318,
+        60,
+        563,
+        185
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3：F16比较同一编译框架下application-specific router与generic router，而F12、F13比较三种不同目标硬件基线。量子模拟在图示末端门数约下降1.5×、深度8.8×，QAOA约2.8×与10.1×；这不是两个独立加速因素，且正文在图后另用500–2000Q的编译器运行秒数讨论可扩展性。图上没有实际设备执行时间。"
     }
   ],
   "sources": {
@@ -11226,6 +11378,28 @@
       "provenance_type": "author_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_evidence_page": 1
+    },
+    "dac-2024-qpilot": {
+      "title": "Q-Pilot: Field Programmable Qubit Array Compilation with Flying Ancillas",
+      "authors": [
+        "Hanrui Wang",
+        "Daniel Bochen Tan",
+        "Pengyu Liu",
+        "Yilian Liu",
+        "Jiaqi Gu",
+        "Jason Cong",
+        "Song Han"
+      ],
+      "version": "Exact author-hosted ten-page extended manuscript self-identified arXiv:2311.16190v3, September 11, 2024; not six-page DAC proceedings edition.",
+      "doi": "10.1145/3649329.3658470",
+      "url": "https://scopex-asu.github.io/files/publications/Quant_DAC2024_Gu.pdf",
+      "bytes": 2023815,
+      "sha256": "3cafdce9a205fe6de84497b4446ce0d4fe529e99487c4922bd64dc911e5ee331",
+      "license_evidence": "Author PDF first page identifies arXiv:2311.16190v3, matching existing frozen figure source SHA. Exact v3 arXiv abs rights metadata rechecked CC BY 4.0; no claim of publisher binary equivalence. F9–16 figures, captions and §§3–4 inspected.",
+      "modifications": "Whole F9–16 cropped at 432 dpi excluding numbered captions and adjacent prose.",
+      "provenance_type": "author_arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence_url": "https://arxiv.org/abs/2311.16190v3"
     }
   }
 }
