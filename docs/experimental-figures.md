@@ -2,15 +2,15 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **658 张实验原图（103 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **660 张实验原图（104 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-naviq-F10.png" alt="控制器0四端口队列占用及十个NMU链路AXIMM outstanding writes随模拟纳秒变化" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2023-dram-cache-F6.png" alt="GAPBS和NPB各workload的DRAM cache miss ratio百分比" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-verti-channel-hbm-F3.png" alt="FLAME-MoE、Llama-3.1-8B两组，3种height和2种拓扑在5档load上的分组柱与105°C线" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-duet-F2.png" alt="Linear projection和Attention QKᵀ两面板，PE/BW利用率随batch变化" width="240">](experimental-browse.md#browse-validation) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-duet-F8.png" alt="四个LLM的归一化速度比、FC region起始row、SAGAR和Duet-U/128参考线及Duet-O点" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-verti-channel-hbm-F4.png" alt="五种映射/拓扑各在两个workload中的峰值温度柱，柱顶标低于105°C的通道数" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2023-dram-cache-F13.png" alt="DDR4与NVM backing两面板，GAPBS/NPB的几何均值speedup" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
@@ -36,7 +36,7 @@
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：56 张完整原图。
 - [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
 - [系统性能、通信与硬件开销](experimental-system-performance.md)：63 张完整原图。
-- [LLM推理仿真与多层验证](experimental-simulator-validation.md)：36 张完整原图。
+- [LLM推理仿真与多层验证](experimental-simulator-validation.md)：38 张完整原图。
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：13 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -2344,6 +2344,12 @@
 
 <a id="vc-hbm-f4"></a>
 [vc-hbm-f4](experimental-simulator-validation.md#vc-hbm-f4)
+
+<a id="duet-f2"></a>
+[duet-f2](experimental-simulator-validation.md#duet-f2)
+
+<a id="duet-f8"></a>
+[duet-f8](experimental-simulator-validation.md#duet-f8)
 
 <a id="mass-f6"></a>
 [mass-f6](experimental-network-interconnect.md#mass-f6)

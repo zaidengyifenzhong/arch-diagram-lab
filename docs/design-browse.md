@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 139 个案例、367 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 140 个案例、372 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -50,6 +50,9 @@
 
 | 原图 | 原图 |
 |---|---|
+| **为什么右侧FC与KV之间用斜虚线，而不是把两个加速器首尾接起来？**<br>[<img src="../gallery/assets/arxiv-2026-duet-F3-b914b4e677ad0e31.png" alt="左图small PE/high BW与large PE array/low BW两设备，右图单PE阵列与共享内存的FC/KV分配" width="240">](../gallery/papers/arxiv-2026-duet.md#f3)<br>[F3 · p3 · 完整图与署名](../gallery/papers/arxiv-2026-duet.md#f3) · [读法](design-specialized-continued.md#case-duet) | 用相同颜色区分资源和算子，在一张对比图中突出共有边界；另画内部依赖以说明并行可行性。 |
+| **Weight Active? 标了0/1，这些位表示活动PE比例还是分裂线？切分是否每次重接线？**<br>[<img src="../gallery/assets/arxiv-2026-duet-F5-39042daad3dbb6f3.png" alt="PE四乘四局部阵列、weight/input/output和fission lines，右侧完整与分割后fragment" width="240">](../gallery/papers/arxiv-2026-duet.md#f5)<br>[F5 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-duet.md#f5) · [读法](design-specialized-continued.md#case-duet) | 局部电路与两个配置并列，用位标记表达可编程控制；标明示意规模与资源公共/独占关系。 |
+| **右侧蓝/绿数字是吞吐量还是KV/FC片段数？Union表示三种模型同时执行吗？**<br>[<img src="../gallery/assets/arxiv-2026-duet-F7-7306e1841319c559.png" alt="128行阵列的全灵活、均匀8行、不同MHA/GQA非均匀布局与边界并集" width="240">](../gallery/papers/arxiv-2026-duet.md#f7)<br>[F7 · p6 · 完整图与署名](../gallery/papers/arxiv-2026-duet.md#f7) · [读法](design-specialized-continued.md#case-duet) | 将方案以同一row轴对齐，把可重用边界的union独立表示；布局图与性能/成本图分开。 |
 | **橙色虚线为什么跟随同一通道穿过多层die？右图是另一个系统还是CH3的放大？零hop是否意味着访存无时延？**<br>[<img src="../gallery/assets/arxiv-2026-verti-channel-hbm-F1-4e3d485fdf7f4f6a.png" alt="16通道HBM三维叠层，虚线突出CH3/CU3并放大两个pseudo-channel内四个bank domain与MUX" width="240">](../gallery/papers/arxiv-2026-verti-channel-hbm.md#f1)<br>[F1 · p2 · 完整图与署名](../gallery/papers/arxiv-2026-verti-channel-hbm.md#f1) · [读法](design-data-paths.md#case-verti-channel-hbm) | 把物理局部性主张画成三维层级及单个路径的放大；虚线或同色追踪同一对象，明确局部/远端边界，不能用示意拷贝数代替仿真配置。 |
 | **左侧有8个 CCD，右侧只有一个；实验结果是哪一个系统的？Case 1&2 与 Case 3 的区别是什么？**<br>[<img src="../gallery/assets/arxiv-2023-dram-cache-F2-456678c2d2b28043.png" alt="左图AMD EPYC-like目标，右图单CCD简化系统以及无缓存、两组近端和远端配置" width="240">](../gallery/papers/arxiv-2023-dram-cache.md#f2)<br>[F2 · p4 · 完整图与署名](../gallery/papers/arxiv-2023-dram-cache.md#f2) · [读法](design-simulators.md#case-dram-cache) | 用相邻面板明确目标与仿真范围；在放大的局部系统中画出实验对照与新增链路。 |
 | **为什么红色短箭头与长箭头都从 GPU 0 出发？这张图是否已经标出 L2 的物理位置？**<br>[<img src="../gallery/assets/arxiv-2026-gpu-locality-F1-bbf8dd47590b00e6.png" alt="四个 GPU 芯粒、各自 HBM 和共享硅中介层，红箭头对比本地与远程访问" width="240">](../gallery/papers/arxiv-2026-gpu-locality.md#f1)<br>[F1 · p1 · 完整图与署名](../gallery/papers/arxiv-2026-gpu-locality.md#f1) · [读法](design-simulators.md#case-gpu-locality) | 重复模块统一颜色，局部/远程路径另用一种强调色；图注声明抽象粒度与未画出的层级。 |
@@ -101,6 +104,8 @@
 
 | 原图 | 原图 |
 |---|---|
+| **在T3与T4中，为什么同一微批不是同时执行FC与KV？T0–T9箭头是否代表等长周期？**<br>[<img src="../gallery/assets/arxiv-2026-duet-F4-0109be49fb89f692.png" alt="(a)batch跨core/transformer block；(b)S0–S3阶段与FC/KV区域；(c)T0–T9蛇形微批时序" width="240">](../gallery/papers/arxiv-2026-duet.md#f4)<br>[F4 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-duet.md#f4) · [读法](design-specialized-continued.md#case-duet) | 把块/阶段映射与时间图分面，持续任务重复标签避免误读；蛇形布局须明显标序号箭头，时间不等长应说明。 |
+| **为什么KV两个head各用1×4，而FC把两行activation放到2×4？这个形状是否能直接套用到GQA？**<br>[<img src="../gallery/assets/arxiv-2026-duet-F6-55c412ad1e7929d4.png" alt="1110 mask的两个1×4和一个2×4片段，以及两个attention head的GEMV和batch=2的FC GEMM" width="240">](../gallery/papers/arxiv-2026-duet.md#f6)<br>[F6 · p6 · 完整图与署名](../gallery/papers/arxiv-2026-duet.md#f6) · [读法](design-specialized-continued.md#case-duet) | 左边给硬件fragment、右边给逻辑矩阵维度并用连线对齐；把共享对象与可复用维度画出来。 |
 | **编号1到8是否表示每个请求必经的八级流水线？三个缓冲区分别在什么条件下使用？**<br>[<img src="../gallery/assets/arxiv-2023-dram-cache-F1-b7861b0c0acda9c1.png" alt="DRAM cache manager 中ORB、CRB、WB Buffer、状态机与近远内存控制器" width="240">](../gallery/papers/arxiv-2023-dram-cache.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/arxiv-2023-dram-cache.md#f1) · [读法](design-simulators.md#case-dram-cache) | 在一个控制器轮廓内画状态和存储分工，跨边界箭头明确到哪个 controller；用编号连接条件文字而非假定固定流水级。 |
 | **两幅子图中绿色 A tile、蓝色 B tile 和灰色 C tile 的关系是什么？右图表示数据已经搬到 GPU0 吗？**<br>[<img src="../gallery/assets/arxiv-2026-gpu-locality-F2-c43fa47a6c46a622.png" alt="左侧GEMM分块、K维归约，右侧 operand 与 CTA 共同放置及L2复用" width="240">](../gallery/papers/arxiv-2026-gpu-locality.md#f2)<br>[F2 · p1 · 完整图与署名](../gallery/papers/arxiv-2026-gpu-locality.md#f2) · [读法](design-simulators.md#case-gpu-locality) | 先用同色维持跨面板语义，再把映射前后的对应关系画出来；不要把逻辑 tile 示意误写成物理 placement 测量。 |
 | **图中的一个 frame 和一个 host cycle 是不是一个目标 GPU 时钟周期？**<br>[<img src="../gallery/assets/arxiv-2026-foldsim-F4-ef264e7cf539d840.png" alt="动态token与静态编译排序、frame counter和schedule table、不同frame重叠的宿主周期" width="240">](../gallery/papers/arxiv-2026-foldsim.md#f4)<br>[F4 · p4 · 完整图与署名](../gallery/papers/arxiv-2026-foldsim.md#f4) · [读法](design-simulators.md#foldsim-target-host) | 区分 target frame、宿主刻度、复制单元及空闲槽，标注可重叠的启动间隔与完成延迟；实测时钟和吞吐另画。 |

@@ -12528,6 +12528,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F4 在8H、1.0 normalized load 评价 centralized TSV、distributed natural/joint、VC-HBM natural/joint。柱是全系统峰值温度，标注是低于105°C的通道计数，以32为分母。FLAME-MoE natural VC-HBM峰值114.2°C但28/32低于阈值；joint 101.3°C且32/32。Llama uniform demand 下 natural/joint均104°C、32/32。FLAME-MoE 的 distributed natural→joint 峰值下降，却从23/32变成20/32，说明降低最大值不一定增加满足阈值的通道数。distributed joint 的任务移动未保证本地数据返回，VC联合映射同时移动数据归属。不是双轴叠加，也不是所有通道的平均温度；峰值压在阈值下才与全计数一致。"
+    },
+    {
+      "id": "arxiv-2026-duet-f2",
+      "source_id": "arxiv-2026-duet",
+      "figure": "F2",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-duet-F2.png",
+      "sha256": "c063178143b0049475be17ac0a73d7543df32c8d866fdcd2ceb3c8b2ad441f3d",
+      "width": 1494,
+      "height": 716,
+      "crop_box_pdf_points": [
+        53,
+        48,
+        302,
+        167.3
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F2 是 NVIDIA H100 NVL PyTorch CUDA kernels 实机 profiling，按各自峰值835 FP16 TFLOPS、3.9 TB/s 归一化；PE与BW分母不同，不是资源构成，不能相加。batch横轴按1、8、64、512、4096非等差排列；linear projection高batch计算利用率图中约65%，图内 Saturated 虚线约70%物理峰值，正文称趋向饱和而非确实100%；attention 带宽曲线约67%物理峰值而PE <1%。这是动机测量，不是 Duet 硬件实测或速度比。"
+    },
+    {
+      "id": "arxiv-2026-duet-f8",
+      "source_id": "arxiv-2026-duet",
+      "figure": "F8",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-duet-F8.png",
+      "sha256": "27f7e5c26bad9ad2a20953f424e8e25c1f4c34c78ea7441bc6ce7167807bfbbf",
+      "width": 1530,
+      "height": 1422,
+      "crop_box_pdf_points": [
+        46,
+        49,
+        301,
+        286
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-A 每个点固定FC–KV boundary row、按§V alignment约束搜索FC partition，batch=256；向右意味着给KV更多rows。曲线先升后降是瓶颈从KV转向FC；MHA、GQA-2/4形状改变，四个子图不同横轴范围、纵轴上限。分母都是各模型SAGAR速度（1），平线Duet-U与Duet-128分别均匀和全灵活对照；Duet-O绿色高亮点是优化布局。作者列四模型1.86/2.11/1.69/1.67×及相对Duet-128的保持率，不能把曲线每点误作该最终方案或硬件实测。"
     }
   ],
   "sources": {
@@ -14630,6 +14668,29 @@
       "sha256": "b254f29d48dcc1841d2ea6c49228c0a608ab2e718cbdb3d0af36c4c9eb755662",
       "license_evidence": "Exact arXiv v1 abstract page declares CC BY 4.0; F2–4 no separate third-party credit.",
       "modifications": "Complete F2–4 cropped at 432 dpi; captions excluded; labels, ticks, legends retained.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-duet": {
+      "title": "Duet: Harmonizing Compute and Memory Demands for LLM Decoding",
+      "authors": [
+        "Cong Guo",
+        "Xuanzeng Song",
+        "Bowen Duan",
+        "Haoxuan Shan",
+        "Chiyue Wei",
+        "Yuzhe Fu",
+        "Adnan Aziz",
+        "Hai “Helen” Li",
+        "Yiran Chen"
+      ],
+      "version": "arXiv:2612.35933v1 (2026-12-21)",
+      "doi": "10.48550/arXiv.2612.35933",
+      "url": "https://arxiv.org/pdf/2612.35933v1",
+      "bytes": 1828107,
+      "sha256": "fc06de9d63841febd25b9675733bc7525c5abedbc706da46cec3a63d70bce9b2",
+      "license_evidence": "Exact arXiv v1 abstract page declares CC BY 4.0; F2 and F8 no separate third-party credit.",
+      "modifications": "Complete F2 and F8 cropped at 432 dpi; captions excluded; labels, ticks, legends retained.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

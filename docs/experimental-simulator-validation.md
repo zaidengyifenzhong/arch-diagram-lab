@@ -687,3 +687,41 @@ F4 在8H、1.0 normalized load 评价 centralized TSV、distributed natural/join
 **数据 → 画法：** 对温度极值类指标同时给满足阈值的资源数量，以文字标注第二指标和分母；避免将计数与温度共用数值轴。 对读 [F1 垂直通道与局部数据路径](../gallery/papers/arxiv-2026-verti-channel-hbm.md#f1)。
 
 </details>
+
+<a id="duet-f2"></a>
+## 原图卡：Duet：算子类别、batch与两种资源实测利用率
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Linear projection和Attention QKᵀ两面板，PE/BW利用率随batch变化](../experimental/assets/arxiv-2026-duet-F2.png)](../experimental/assets/arxiv-2026-duet-F2.png)
+
+**F2，物理 p3，arXiv 2612.35933v1，样本外，F2实机profiling、F8模拟器搜参。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-duet.md#duet-f2) · [原文](https://arxiv.org/pdf/2612.35933v1#page=3)。
+
+**先看图：** 绿色与蓝色加起来是不是100%？左图PE利用率是否真的达到100%？
+
+<details><summary>核对答案与选图建议</summary>
+
+F2 是 NVIDIA H100 NVL PyTorch CUDA kernels 实机 profiling，按各自峰值835 FP16 TFLOPS、3.9 TB/s 归一化；PE与BW分母不同，不是资源构成，不能相加。batch横轴按1、8、64、512、4096非等差排列；linear projection高batch计算利用率图中约65%，图内 Saturated 虚线约70%物理峰值，正文称趋向饱和而非确实100%；attention 带宽曲线约67%物理峰值而PE <1%。这是动机测量，不是 Duet 硬件实测或速度比。
+
+**数据 → 画法：** 两个资源利用率共用百分比轴时显式注明各自峰值，保持相同batch轴，避免把曲线补成100%。 对读 [F3–7 内块流水线与阵列布局](../gallery/papers/arxiv-2026-duet.md)。
+
+</details>
+
+<a id="duet-f8"></a>
+## 原图卡：Duet：FC–KV边界设计搜索与布局对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四个LLM的归一化速度比、FC region起始row、SAGAR和Duet-U/128参考线及Duet-O点](../experimental/assets/arxiv-2026-duet-F8.png)](../experimental/assets/arxiv-2026-duet-F8.png)
+
+**F8，物理 p9，arXiv 2612.35933v1，样本外，F2实机profiling、F8模拟器搜参。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-duet.md#duet-f8) · [原文](https://arxiv.org/pdf/2612.35933v1#page=9)。
+
+**先看图：** 横轴右移是给FC更多行还是给KV更多？四幅子图峰值是否同样的row、同样的纵轴尺度？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-A 每个点固定FC–KV boundary row、按§V alignment约束搜索FC partition，batch=256；向右意味着给KV更多rows。曲线先升后降是瓶颈从KV转向FC；MHA、GQA-2/4形状改变，四个子图不同横轴范围、纵轴上限。分母都是各模型SAGAR速度（1），平线Duet-U与Duet-128分别均匀和全灵活对照；Duet-O绿色高亮点是优化布局。作者列四模型1.86/2.11/1.69/1.67×及相对Duet-128的保持率，不能把曲线每点误作该最终方案或硬件实测。
+
+**数据 → 画法：** 用small multiples固定指标与基线，显式标可选设计点、约束和轴范围；搜索图不能代替成本与最终端到端性能图。 对读 [F3–7 内块流水线与阵列布局](../gallery/papers/arxiv-2026-duet.md)。
+
+</details>

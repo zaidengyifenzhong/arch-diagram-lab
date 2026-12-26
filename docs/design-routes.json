@@ -325,6 +325,7 @@
   "ras-cache-fill-boundary": "docs/design-specialized.md#ras-cache-fill-boundary",
   "hi-carbon-package-boundary": "docs/design-specialized.md#hi-carbon-package-boundary",
   "chiplet-gym-hardware-tool-boundary": "docs/design-specialized.md#chiplet-gym-hardware-tool-boundary",
+  "case-duet": "docs/design-specialized-continued.md#case-duet",
   "grains-background-mapping": "docs/design-data-paths.md#grains-background-mapping",
   "grains-three-lookup-paths": "docs/design-data-paths.md#grains-three-lookup-paths",
   "grains-data-semantics": "docs/design-data-paths.md#grains-data-semantics",

@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **658 张实验原图（103 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **660 张实验原图（104 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -84,6 +84,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **Duet：算子类别、batch与两种资源实测利用率**<br>[<img src="../experimental/assets/arxiv-2026-duet-F2.png" alt="Linear projection和Attention QKᵀ两面板，PE/BW利用率随batch变化" width="260">](../experimental/assets/arxiv-2026-duet-F2.png)<br>[读法](experimental-simulator-validation.md#duet-f2) · [署名](../experimental/credits-arxiv-2026-duet.md#duet-f2) | 两个资源利用率共用百分比轴时显式注明各自峰值，保持相同batch轴，避免把曲线补成100%。 |
 | **DRAM-Cache：miss比例与BIPS配对**<br>[<img src="../experimental/assets/arxiv-2023-dram-cache-F6.png" alt="GAPBS和NPB各workload的DRAM cache miss ratio百分比" width="260">](../experimental/assets/arxiv-2023-dram-cache-F6.png)<br>[读法](experimental-simulator-validation.md#dram-cache-f6) · [署名](../experimental/credits-arxiv-2023-dram-cache.md#dram-cache-f6) | 比例图显式写分母；和跨图对照时注明样本是否一一对应。 |
 | **DRAM-Cache：受控流量验证**<br>[<img src="../experimental/assets/arxiv-2023-dram-cache-F4.png" alt="全hit、全miss-clean、全miss-dirty在三种读写比例下的有效流量GB/s" width="260">](../experimental/assets/arxiv-2023-dram-cache-F4.png)<br>[读法](experimental-simulator-validation.md#dram-cache-f4) · [署名](../experimental/credits-arxiv-2023-dram-cache.md#dram-cache-f4) | 离散流量类型与极端条件用分组柱，写清测点、饱和条件与理论峰值的不同。 |
 | **GPU-Locality：固定放置后的遍历顺序相对流量**<br>[<img src="../experimental/assets/arxiv-2026-gpu-locality-F4.png" alt="两个模型的 row-major、col-major、2D block-swizzle 归一化远程流量对数柱图" width="260">](../experimental/assets/arxiv-2026-gpu-locality-F4.png)<br>[读法](experimental-simulator-validation.md#gpu-locality-f4) · [署名](../experimental/credits-arxiv-2026-gpu-locality.md#gpu-locality-f4) | 跨尺度归一化用对数轴、显式1参考及逐组分母；若论点是最佳策略比较，要另说明 best-1D 的分母与汇总口径。 |

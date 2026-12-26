@@ -766,6 +766,8 @@
   "vc-hbm-f2": "docs/experimental-simulator-validation.md#vc-hbm-f2",
   "vc-hbm-f3": "docs/experimental-simulator-validation.md#vc-hbm-f3",
   "vc-hbm-f4": "docs/experimental-simulator-validation.md#vc-hbm-f4",
+  "duet-f2": "docs/experimental-simulator-validation.md#duet-f2",
+  "duet-f8": "docs/experimental-simulator-validation.md#duet-f8",
   "mass-f6": "docs/experimental-network-interconnect.md#mass-f6",
   "mass-f7": "docs/experimental-network-interconnect.md#mass-f7",
   "mass-f8": "docs/experimental-network-interconnect.md#mass-f8",

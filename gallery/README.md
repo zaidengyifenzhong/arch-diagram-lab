@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**113篇 / 468个非实验图示条目（465个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**114篇 / 473个非实验图示条目（470个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -617,3 +617,8 @@ CPU/GPU处理器与执行构件 · VR-Pipe GPU固定功能图形流水线 · 6�
 缓存、地址转换与DRAM系统 · 3D memory-on-processor 的垂直 HBM channel 与热/数据路径局部性 · 1张
 
 [![16通道HBM三维叠层，虚线突出CH3/CU3并放大两个pseudo-channel内四个bank domain与MUX](assets/arxiv-2026-verti-channel-hbm-F1-4e3d485fdf7f4f6a.png)](papers/arxiv-2026-verti-channel-hbm.md#f1)
+
+## [Duet](papers/arxiv-2026-duet.md)
+专用加速器与可重构/存内计算平台 · LLM decoding FC/KV内块流水线与可分裂systolic array · 5张
+
+[![左图small PE/high BW与large PE array/low BW两设备，右图单PE阵列与共享内存的FC/KV分配](assets/arxiv-2026-duet-F3-b914b4e677ad0e31.png)](papers/arxiv-2026-duet.md#f3)

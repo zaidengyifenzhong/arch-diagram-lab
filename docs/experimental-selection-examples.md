@@ -207,3 +207,5 @@
 | VC-HBM：物理距离与fabric hop热消融 | 不同机制扫描用并列分面各保留单位，共享因变量；标设计点与受控条件；模型温度不可标为实测。 | [VC-HBM F2](experimental-simulator-validation.md#vc-hbm-f2) |
 | VC-HBM：负载-堆叠高度-温度约束 | 阈值型多配置扫描须标水平约束、归一化基准及所有图例；不能将离散点无条件插值为通用容量界限。 | [VC-HBM F3](experimental-simulator-validation.md#vc-hbm-f3) |
 | VC-HBM：峰值温度和符合阈值的通道数量 | 对温度极值类指标同时给满足阈值的资源数量，以文字标注第二指标和分母；避免将计数与温度共用数值轴。 | [VC-HBM F4](experimental-simulator-validation.md#vc-hbm-f4) |
+| Duet：算子类别、batch与两种资源实测利用率 | 两个资源利用率共用百分比轴时显式注明各自峰值，保持相同batch轴，避免把曲线补成100%。 | [Duet F2](experimental-simulator-validation.md#duet-f2) |
+| Duet：FC–KV边界设计搜索与布局对照 | 用small multiples固定指标与基线，显式标可选设计点、约束和轴范围；搜索图不能代替成本与最终端到端性能图。 | [Duet F8](experimental-simulator-validation.md#duet-f8) |

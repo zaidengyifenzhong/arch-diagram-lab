@@ -10577,6 +10577,126 @@
       "alt_text": "16通道HBM三维叠层，虚线突出CH3/CU3并放大两个pseudo-channel内四个bank domain与MUX",
       "source_note": "§III-A 以16 channels 示意，每个 channel 纵向穿越所有 DRAM dies，对齐 compute die 上的归属 CU；模型评估为32 CUs/VCs。右图 VC-BD 给每个 pseudo-channel 四个 bank domains，各有 column path，通过4:1 mux 共享一个32-bit DQ外部接口；C/A共享，CU3例示本地零 inter-CU fabric hop，不是零 DRAM latency。其他 CU 仍可访问，需经过远端 fabric；容量及 bank count 保持，新增路径并非四倍外部 DQ 宽度。",
       "paper_notice": "F1 非实验原图；F2–4 热/负载建模实验原图。同版本共4幅图。F1 为16 channel 示例，§III 的目标模型采用32 CUs/VCs；§IV 热分析用 HotSpot 6.0，能量由模型组成，KV 路径用 Ramulator 2/BookSim 2。图不代表实物芯片测量或新绘图，样本外。"
+    },
+    {
+      "id": "arxiv-2026-duet-F3-b914b4e677ad0e31",
+      "asset": "assets/arxiv-2026-duet-F3-b914b4e677ad0e31.png",
+      "paper_id": "arxiv-2026-duet",
+      "paper_short": "Duet",
+      "paper_title": "Duet: Harmonizing Compute and Memory Demands for LLM Decoding",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "异构双设备与共享阵列资源分配",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1512,
+      "height": 558,
+      "source_url": "https://arxiv.org/pdf/2612.35933v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.35933v1#page=3",
+      "source_version": "arXiv:2612.35933v1 (2026-12-21)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Cong Guo、Xuanzeng Song、Bowen Duan、Haoxuan Shan、Chiyue Wei、Yuzhe Fu、Adnan Aziz、Hai “Helen” Li、Yiran Chen. Duet: Harmonizing Compute and Memory Demands for LLM Decoding. arXiv:2612.35933v1 (2026-12-21). DOI: https://doi.org/10.48550/arXiv.2612.35933. Source: https://arxiv.org/pdf/2612.35933v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.35933v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "左图small PE/high BW与large PE array/low BW两设备，右图单PE阵列与共享内存的FC/KV分配",
+      "source_note": "F3 对比的是资源归属：异构两设备分别按峰值计算或带宽配置；Duet 在同一 array 中适应分配 PE rows 和 memory bandwidth，KV占用较少PE却高带宽，FC反之。斜虚线是分配边界示意，不表示实测 share 比例、传输坡度或固定时序。§II-D 的理想重叠下限接近max(TFC,TKV)，不是两设备无法并行，也不是保证普遍2×。",
+      "paper_notice": "F3–7 为硬件组织、流水线、阵列分裂、映射及布局图；F1 混合机制示意与TPOT数值图，仅供[原文 p2](https://arxiv.org/pdf/2612.35933v1#page=2)查阅。F2 实机动机测量、F8 模拟搜索，已入实验轨；F9–14 待逐图审核。示意4×4阵列与真实建模128×128配置分开；样本外。"
+    },
+    {
+      "id": "arxiv-2026-duet-F4-0109be49fb89f692",
+      "asset": "assets/arxiv-2026-duet-F4-0109be49fb89f692.png",
+      "paper_id": "arxiv-2026-duet",
+      "paper_short": "Duet",
+      "paper_title": "Duet: Harmonizing Compute and Memory Demands for LLM Decoding",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "块间流水线到块内微批调度",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 3108,
+      "height": 684,
+      "source_url": "https://arxiv.org/pdf/2612.35933v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.35933v1#page=5",
+      "source_version": "arXiv:2612.35933v1 (2026-12-21)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Cong Guo、Xuanzeng Song、Bowen Duan、Haoxuan Shan、Chiyue Wei、Yuzhe Fu、Adnan Aziz、Hai “Helen” Li、Yiran Chen. Duet: Harmonizing Compute and Memory Demands for LLM Decoding. arXiv:2612.35933v1 (2026-12-21). DOI: https://doi.org/10.48550/arXiv.2612.35933. Source: https://arxiv.org/pdf/2612.35933v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.35933v1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "(a)batch跨core/transformer block；(b)S0–S3阶段与FC/KV区域；(c)T0–T9蛇形微批时序",
+      "source_note": "§III 四阶段 S0 QKV projection、S1 KV attention、S2 output projection、S3 FFN 保持单微批 RAW 依赖。图4(c)的时间索引沿上排向右再下排向左，MB0先 S0、连续展示S1后才S2/S3；例如T3的MB0:S1与MB1:S0重叠。灰格表示该区域空闲；不同微批并发，完成S3才到next block。§III-C 明确各阶段不等长，KV随context增长；编号是排程步骤不是周期数或实测持续时间。",
+      "paper_notice": "F3–7 为硬件组织、流水线、阵列分裂、映射及布局图；F1 混合机制示意与TPOT数值图，仅供[原文 p2](https://arxiv.org/pdf/2612.35933v1#page=2)查阅。F2 实机动机测量、F8 模拟搜索，已入实验轨；F9–14 待逐图审核。示意4×4阵列与真实建模128×128配置分开；样本外。"
+    },
+    {
+      "id": "arxiv-2026-duet-F5-39042daad3dbb6f3",
+      "asset": "assets/arxiv-2026-duet-F5-39042daad3dbb6f3.png",
+      "paper_id": "arxiv-2026-duet",
+      "paper_short": "Duet",
+      "paper_title": "Duet: Harmonizing Compute and Memory Demands for LLM Decoding",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "可分裂output-stationary阵列与mask",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1482,
+      "height": 888,
+      "source_url": "https://arxiv.org/pdf/2612.35933v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.35933v1#page=5",
+      "source_version": "arXiv:2612.35933v1 (2026-12-21)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Cong Guo、Xuanzeng Song、Bowen Duan、Haoxuan Shan、Chiyue Wei、Yuzhe Fu、Adnan Aziz、Hai “Helen” Li、Yiran Chen. Duet: Harmonizing Compute and Memory Demands for LLM Decoding. arXiv:2612.35933v1 (2026-12-21). DOI: https://doi.org/10.48550/arXiv.2612.35933. Source: https://arxiv.org/pdf/2612.35933v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.35933v1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "PE四乘四局部阵列、weight/input/output和fission lines，右侧完整与分割后fragment",
+      "source_note": "§IV-A/B：weight自上、activation自左、output在tile内累加后送VPU；fission线设位使相邻row分开，各fragment有独立weight流与output路径。右图(b)完整4×4、(c)1×4+2×4+1×4；示例mask1101按图标次序说明。物理fission line位置在设计时确定，runtime mask仅切换预构连接，在无在途work的block同步点生效。数字不是PE数、时钟或测量利用率。",
+      "paper_notice": "F3–7 为硬件组织、流水线、阵列分裂、映射及布局图；F1 混合机制示意与TPOT数值图，仅供[原文 p2](https://arxiv.org/pdf/2612.35933v1#page=2)查阅。F2 实机动机测量、F8 模拟搜索，已入实验轨；F9–14 待逐图审核。示意4×4阵列与真实建模128×128配置分开；样本外。"
+    },
+    {
+      "id": "arxiv-2026-duet-F6-55c412ad1e7929d4",
+      "asset": "assets/arxiv-2026-duet-F6-55c412ad1e7929d4.png",
+      "paper_id": "arxiv-2026-duet",
+      "paper_short": "Duet",
+      "paper_title": "Duet: Harmonizing Compute and Memory Demands for LLM Decoding",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "矩阵shape到fragment的映射",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 1524,
+      "height": 480,
+      "source_url": "https://arxiv.org/pdf/2612.35933v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.35933v1#page=6",
+      "source_version": "arXiv:2612.35933v1 (2026-12-21)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 6 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Cong Guo、Xuanzeng Song、Bowen Duan、Haoxuan Shan、Chiyue Wei、Yuzhe Fu、Adnan Aziz、Hai “Helen” Li、Yiran Chen. Duet: Harmonizing Compute and Memory Demands for LLM Decoding. arXiv:2612.35933v1 (2026-12-21). DOI: https://doi.org/10.48550/arXiv.2612.35933. Source: https://arxiv.org/pdf/2612.35933v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.35933v1. Complete Figure 6 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "1110 mask的两个1×4和一个2×4片段，以及两个attention head的GEMV和batch=2的FC GEMM",
+      "source_note": "§IV-C 的MHA示例，输入Q长度128，K为128×S；KV cache每request私有，增加batch只增加独立GEMV，不提高同一个head的M。FC共享weight矩阵，B=2的activation叠为GEMM、能用高度2片段；图中4列只是阵列局部示意，并不等价于128×S一次装入。§V-B GQA的G个query共享同一个KV head，GEMM M=G，所以不能把1-row固定推及所有注意力。",
+      "paper_notice": "F3–7 为硬件组织、流水线、阵列分裂、映射及布局图；F1 混合机制示意与TPOT数值图，仅供[原文 p2](https://arxiv.org/pdf/2612.35933v1#page=2)查阅。F2 实机动机测量、F8 模拟搜索，已入实验轨；F9–14 待逐图审核。示意4×4阵列与真实建模128×128配置分开；样本外。"
+    },
+    {
+      "id": "arxiv-2026-duet-F7-7306e1841319c559",
+      "asset": "assets/arxiv-2026-duet-F7-7306e1841319c559.png",
+      "paper_id": "arxiv-2026-duet",
+      "paper_short": "Duet",
+      "paper_title": "Duet: Harmonizing Compute and Memory Demands for LLM Decoding",
+      "figure_number": 7,
+      "figure_title": "图 7",
+      "figure_type": "固定可分裂边界及不同attention布局的并集",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 1524,
+      "height": 1200,
+      "source_url": "https://arxiv.org/pdf/2612.35933v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.35933v1#page=6",
+      "source_version": "arXiv:2612.35933v1 (2026-12-21)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 7 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Cong Guo、Xuanzeng Song、Bowen Duan、Haoxuan Shan、Chiyue Wei、Yuzhe Fu、Adnan Aziz、Hai “Helen” Li、Yiran Chen. Duet: Harmonizing Compute and Memory Demands for LLM Decoding. arXiv:2612.35933v1 (2026-12-21). DOI: https://doi.org/10.48550/arXiv.2612.35933. Source: https://arxiv.org/pdf/2612.35933v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.35933v1. Complete Figure 7 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "128行阵列的全灵活、均匀8行、不同MHA/GQA非均匀布局与边界并集",
+      "source_note": "§V 的布局绘图：a 每行可切，b 十六个8-row片段，c 每种注意力的未约束布局及物理切分边界并集，d power-of-two granularity约束后的布局及最终 Duet-O。右侧蓝/绿数字是KV/FC fragment计数，内部数字是row数；Union是可实现这些配置的设计时硬件边界集合，不是各模型同时运行或额外加了128行。作者报告Duet-O 24个fission lines vs Duet-128 128，属于其计数约定；F8才给各row边界速度比和近灵活性能的证据。",
+      "paper_notice": "F3–7 为硬件组织、流水线、阵列分裂、映射及布局图；F1 混合机制示意与TPOT数值图，仅供[原文 p2](https://arxiv.org/pdf/2612.35933v1#page=2)查阅。F2 实机动机测量、F8 模拟搜索，已入实验轨；F9–14 待逐图审核。示意4×4阵列与真实建模128×128配置分开；样本外。"
     }
   ],
   "paper_objects": [
@@ -11144,6 +11264,11 @@
       "paper_id": "arxiv-2026-verti-channel-hbm",
       "object_group": "缓存、地址转换与DRAM系统",
       "specific_object": "3D memory-on-processor 的垂直 HBM channel 与热/数据路径局部性"
+    },
+    {
+      "paper_id": "arxiv-2026-duet",
+      "object_group": "专用加速器与可重构/存内计算平台",
+      "specific_object": "LLM decoding FC/KV内块流水线与可分裂systolic array"
     }
   ],
   "reading_guides": [
@@ -15552,7 +15677,52 @@
           "url": "https://arxiv.org/pdf/2612.32492v1#page=2"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-duet",
+      "primary_object": "专用加速器与可重构/存内计算平台",
+      "specific_object": "LLM decoding FC/KV内块流水线与可分裂systolic array",
+      "conditional_design_advice": "当两类算子资源需求相反时，先明确为何可共享一个硬件，再展开依赖保持的微批流水线、可分割局部结构和具体映射；不要把运行时mask与设计时布线混为一谈。",
+      "this_paper_figure_sequence": "F1 原文动机和混合图 → F2 实测利用率 → F3 两设备/单阵列对比 → F4 内块microbatch → F5 fission控制 → F6 tiling → F7 硬件设计空间布局 → F8 速度比搜索。",
+      "source_ambiguity_or_scope": "F3–7 为硬件组织、流水线、阵列分裂、映射及布局图；F1 混合机制示意与TPOT数值图，仅供[原文 p2](https://arxiv.org/pdf/2612.35933v1#page=2)查阅。F2 实机动机测量、F8 模拟搜索，已入实验轨；F9–14 待逐图审核。示意4×4阵列与真实建模128×128配置分开；样本外。",
+      "source_examples": [
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2612.35933v1#page=3"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2612.35933v1#page=5"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2612.35933v1#page=5"
+        },
+        {
+          "figure_id": "F6",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://arxiv.org/pdf/2612.35933v1#page=6"
+        },
+        {
+          "figure_id": "F7",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://arxiv.org/pdf/2612.35933v1#page=6"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录113篇论文的468个非实验图示条目（465个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM 共67篇／236条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录114篇论文的473个非实验图示条目（470个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet 共68篇／241条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
