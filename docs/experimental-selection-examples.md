@@ -248,3 +248,8 @@
 | AgentFS：编程搜索与强化学习的状态编排成本 | 分别给平台和任务分面，操作覆盖范围不同需在标签里注明完整波次与下界，不包装为同工作量平均加速。 | [AgentFS F14](experimental-system-performance-continued.md#agentfs-f14) |
 | AgentFS：稳态工作负载与修改比例的I/O加速 | 统一参考线，按缓存模式与工作负载分组；将语义不等价的高性能参考明确标记。 | [AgentFS F15](experimental-system-performance-continued.md#agentfs-f15) |
 | AgentFS：冷恢复延迟与跨负载存储成本 | 将恢复规模扫描与成本对数柱分面，分别明确横轴数据量和物理/逻辑容量；可靠性结论需注明实际故障模型。 | [AgentFS F16](experimental-system-performance-continued.md#agentfs-f16) |
+| CoverPipe：固定10小时预算下的低带宽收敛 | 固定耗时预算的损失曲线把通信吞吐与收敛共同呈现；配套绝对差图，注明时间换算方法与每点所选附加通信参数。 | [CoverPipe F3](experimental-system-performance-continued.md#coverpipe-f3) |
+| CoverPipe：固定token预算下的压缩与残差扫描 | 将速度与训练质量拆为固定时间和固定工作量两组图。对参数矩阵用每条曲线一个固定ρ，不能混用学习率比较口径。 | [CoverPipe F4](experimental-system-performance-continued.md#coverpipe-f4) |
+| CoverPipe：模型规模的loss差与压缩惩罚 | 当多个规模维度联动，应给出规模配置表；可加绝对间距标记，不把联合缩放归因于单个自变量。 | [CoverPipe F5](experimental-system-performance-continued.md#coverpipe-f5) |
+| CoverPipe：稀疏设计的训练稳定性消融 | 训练稳定性用完整随工作量的曲线，不仅末值；消融若同时改变多个项，明确这是联合改动而非逐项因果。 | [CoverPipe F6](experimental-system-performance-continued.md#coverpipe-f6) |
+| CoverPipe：隐藏方向激活梯度的归一化空间轮廓 | 按坐标索引的小倍图适合查看集中或抑制的空间模式，但逐曲线归一化必须明示；绝对比较另保留尺度。 | [CoverPipe F7](experimental-system-performance-continued.md#coverpipe-f7) |

@@ -11225,6 +11225,54 @@
       "alt_text": "Agent提交fdatasync及AsyncPublisher后台元数据发布的重叠时序",
       "source_note": "普通内联4KiB更新依次序列化delta、pwrite journal、fdatasync持久点、cache+return OK；后台 descriptor 排队、临时文件、fsync/rename/fsync(dir) 与 LLM 推理时间重叠。§3.2 大私有extent或进程状态超过阈值有先持久化extent的额外屏障；轮转亦需目录同步。seal自身携带恢复所需元数据，并非省略持久性工作。图的时间跨度是示意而非测量；不保证每次提交固定延迟。",
       "paper_notice": "精确预印本 v1 共16幅编号图，4幅非实验原图（F1、F4–F6）及12幅实验原图（F2、F3、F7–F16），全部收录。"
+    },
+    {
+      "id": "arxiv-2026-coverpipe-F1-a74844a96419632d",
+      "asset": "assets/arxiv-2026-coverpipe-F1-a74844a96419632d.png",
+      "paper_id": "arxiv-2026-coverpipe",
+      "paper_short": "CoverPipe",
+      "paper_title": "CoverPipe: A New Communication Protocol for Low-Bandwidth Pipeline Parallelism",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "流水并行调度与通信重叠示意图",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 2388,
+      "height": 792,
+      "source_url": "https://arxiv.org/pdf/2612.36109v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.36109v1#page=5",
+      "source_version": "arXiv:2612.36109v1 (2026)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Hyunji Jung、Jinseok Chung、Namhoon Lee. CoverPipe: A New Communication Protocol for Low-Bandwidth Pipeline Parallelism. arXiv:2612.36109v1 (2026). DOI: https://doi.org/10.48550/arXiv.2612.36109. Source: https://arxiv.org/pdf/2612.36109v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.36109v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "1F1B四stage分别有计算、发送、接收泳道，显示残差重叠转发",
+      "source_note": "图中数字是microbatch ID，横向时间左→右，stage1–4各有comp/send/receive三流；浅蓝forward、浅绿backward，深蓝/深绿是新增残差传输。红箭头示例microbatch1，额外信息从stage ℓ直达ℓ+2，在ℓ+1计算时发送；反向梯度绕过对应计算。§3.2 条件是额外传输落进通信空闲窗口且不与主路径冲突才无额外stall。并非每个方块=固定毫秒；图为四stage示意，Appendix C 评估主模型8stage、8 microbatches×4序列。",
+      "paper_notice": "精确预印本 v1 共15幅编号图，本批收录F1–F2非实验原图与F3–F7实验原图，F8–F15待收录。"
+    },
+    {
+      "id": "arxiv-2026-coverpipe-F2-fb286c8b104f1419",
+      "asset": "assets/arxiv-2026-coverpipe-F2-fb286c8b104f1419.png",
+      "paper_id": "arxiv-2026-coverpipe",
+      "paper_short": "CoverPipe",
+      "paper_title": "CoverPipe: A New Communication Protocol for Low-Bandwidth Pipeline Parallelism",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "跨stage身份路径传播对比图",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 2388,
+      "height": 528,
+      "source_url": "https://arxiv.org/pdf/2612.36109v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.36109v1#page=6",
+      "source_version": "arXiv:2612.36109v1 (2026)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Hyunji Jung、Jinseok Chung、Namhoon Lee. CoverPipe: A New Communication Protocol for Low-Bandwidth Pipeline Parallelism. arXiv:2612.36109v1 (2026). DOI: https://doi.org/10.48550/arXiv.2612.36109. Source: https://arxiv.org/pdf/2612.36109v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.36109v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "完整传播、固定瓶颈子空间和输入自适应连续/绕行路径",
+      "source_note": "F1–F3 是变换模块，图中行表示hidden directions，不同颜色表示输入。无压缩各方向保留直接identity path，固定低维压缩反复保护相同子空间；CoverPipe按每输入选主坐标，虚线表示跨过一stage的补充路径。§3.2 Eq.19 是主路径重建和上一额外信息的加和，额外坐标从未选分量取样；§3.3 强调扩展直接梯度覆盖而非每次传输都全维无损。证明梯度是否广泛还需F7/F12测量，图中色彩不代表实际张量值或物理线路。",
+      "paper_notice": "精确预印本 v1 共15幅编号图，本批收录F1–F2非实验原图与F3–F7实验原图，F8–F15待收录。"
     }
   ],
   "paper_objects": [
@@ -11827,6 +11875,11 @@
       "paper_id": "arxiv-2026-agentfs",
       "object_group": "文件、存储与缓存软件",
       "specific_object": "基于KVM MicroVM的宿主用户态版本化文件系统"
+    },
+    {
+      "paper_id": "arxiv-2026-coverpipe",
+      "object_group": "机器学习训练与推理系统",
+      "specific_object": "低带宽下的流水并行训练与跨stage残差通信"
     }
   ],
   "reading_guides": [
@@ -16494,7 +16547,31 @@
           "url": "https://arxiv.org/pdf/2612.33321v1#page=5"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-coverpipe",
+      "primary_object": "机器学习训练与推理系统",
+      "specific_object": "低带宽下的流水并行训练与跨stage残差通信",
+      "conditional_design_advice": "流水并行协议的设计图需要同时表达依赖和空闲窗口，以及计算图上哪些信息得以跨层传播。",
+      "this_paper_figure_sequence": "F1 对照调度→F2 对照覆盖机制→F3–F7 定时、定token与梯度实证→F8–F15完整训练曲线和吞吐补充。",
+      "source_ambiguity_or_scope": "精确预印本 v1 共15幅编号图，本批收录F1–F2非实验原图与F3–F7实验原图，F8–F15待收录。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2612.36109v1#page=5"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://arxiv.org/pdf/2612.36109v1#page=6"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录120篇论文的495个非实验图示条目（492个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS 共74篇／263条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录121篇论文的497个非实验图示条目（494个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe 共75篇／265条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

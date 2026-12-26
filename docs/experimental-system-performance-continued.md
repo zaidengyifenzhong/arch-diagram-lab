@@ -571,3 +571,98 @@ F16(a) Testbed A NVMe，64KiB/turn与1MiB/turn，X轴uncompacted journal MiB(log
 **数据 → 画法：** 将恢复规模扫描与成本对数柱分面，分别明确横轴数据量和物理/逻辑容量；可靠性结论需注明实际故障模型。 对读[机制原图](../gallery/papers/arxiv-2026-agentfs.md)中F1、F4–F6。
 
 </details>
+
+<a id="coverpipe-f3"></a>
+## 原图卡：CoverPipe：固定10小时预算下的低带宽收敛
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Dense与MoE训练loss随带宽折线及对最优baseline的loss gain柱](../experimental/assets/arxiv-2026-coverpipe-F3.png)](../experimental/assets/arxiv-2026-coverpipe-F3.png)
+
+**F3，物理 p8，arXiv:2612.36109v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coverpipe.md#coverpipe-f3) · [原文](https://arxiv.org/pdf/2612.36109v1#page=8)。
+
+**先看图：** 十小时loss点是每种配置独立实跑十小时得到的单点吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2、Appendix D.1/F8：由训练tokens seen按各方法实测平均TPS换算wall-clock并截到10h，取10小时最近20个记录epoch平均training loss，而非每个点直接10h单次观测。60/100/200/500Mbps、主路径ρ=64；Dense η=8/8/16/32、MoE η=16/16/32/64（Table5，BF16-sized slots/token，实测TPS相对SSN下降≤2%）。C.4 MoE总690M参数、active275M、8专家top2；Dense约205.7M（C.1）。(c)对最佳baseline的绝对loss差为正表示改善，不是百分比或吞吐加速。
+
+**数据 → 画法：** 固定耗时预算的损失曲线把通信吞吐与收敛共同呈现；配套绝对差图，注明时间换算方法与每点所选附加通信参数。 对读[调度与传播路径原图](../gallery/papers/arxiv-2026-coverpipe.md) F1/F2。
+
+</details>
+
+<a id="coverpipe-f4"></a>
+## 原图卡：CoverPipe：固定token预算下的压缩与残差扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![主路径压缩比与附加残差量的两幅validation loss折线](../experimental/assets/arxiv-2026-coverpipe-F4.png)](../experimental/assets/arxiv-2026-coverpipe-F4.png)
+
+**F4，物理 p8，arXiv:2612.36109v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coverpipe.md#coverpipe-f4) · [原文](https://arxiv.org/pdf/2612.36109v1#page=8)。
+
+**先看图：** 为何固定token的F4和固定10小时的F3不能混着排名？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3、C.1/C.2：8个logical stages在单GPU单进程运行，压缩/解压保持一致，固定120K steps≈3.9B tokens（约20 tokens/parameter）。F4a η=0，ρ=8×–128×，各方法每ρ选最优lr；无压缩虚线仍低于压缩。F4b ρ各线、η=0/8/16/32/64/128，D.1/F10固定lr=0.001。汇总loss取EMA(λ=0.9)曲线末20记录epoch均值；不能据末点直接判断达到该loss的真实耗时或吞吐。η是额外wire slots/token，主路径比率不等于总发送比率。
+
+**数据 → 画法：** 将速度与训练质量拆为固定时间和固定工作量两组图。对参数矩阵用每条曲线一个固定ρ，不能混用学习率比较口径。 对读[调度与传播路径原图](../gallery/papers/arxiv-2026-coverpipe.md) F1/F2。
+
+</details>
+
+<a id="coverpipe-f5"></a>
+## 原图卡：CoverPipe：模型规模的loss差与压缩惩罚
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![随层数4、8、16变化的无压缩和压缩validation loss](../experimental/assets/arxiv-2026-coverpipe-F5.png)](../experimental/assets/arxiv-2026-coverpipe-F5.png)
+
+**F5，物理 p8，arXiv:2612.36109v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coverpipe.md#coverpipe-f5) · [原文](https://arxiv.org/pdf/2612.36109v1#page=8)。
+
+**先看图：** 横轴只改变深度吗？差值数字是相对百分比还是绝对loss差？
+
+<details><summary>核对答案与选图建议</summary>
+
+Appendix C.4 Table4、D.1/F11：层数4/8/16、H=512/1024/2048同步变化，维持H/L=128；参数65.1M/205.7M/1028M，压缩边界3/7/15、ρ=32、η=0。三模型均120K步，非每个规模单独调整到相同tokens/parameter。图差约0.47、0.31、0.25是绝对validation loss差；正文提出更大计算窗可能容纳更多残差，但F5不含重叠，也没有隔离深度单变量效应。
+
+**数据 → 画法：** 当多个规模维度联动，应给出规模配置表；可加绝对间距标记，不把联合缩放归因于单个自变量。 对读[调度与传播路径原图](../gallery/papers/arxiv-2026-coverpipe.md) F1/F2。
+
+</details>
+
+<a id="coverpipe-f6"></a>
+## 原图卡：CoverPipe：稀疏设计的训练稳定性消融
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![不同前后向选择与完整稀疏设计的training loss随token变化](../experimental/assets/arxiv-2026-coverpipe-F6.png)](../experimental/assets/arxiv-2026-coverpipe-F6.png)
+
+**F6，物理 p8，arXiv:2612.36109v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coverpipe.md#coverpipe-f6) · [原文](https://arxiv.org/pdf/2612.36109v1#page=8)。
+
+**先看图：** 三条曲线是否能单独确定index compression与norm rescaling各自贡献？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.4、Appendix D.1：8层dense、ρ=64、lr=0.003，独立前后向选择的曲线明显不收敛；复用前向索引的backward matching恢复稳定；完整设计仍无residual overlap，加入索引压缩与保范数rescaling后改善。图不单独拆二者的效应；横轴tokens seen B、纵轴training loss，非validation或实际时间。backward matching编码BF16值和INT32索引，其稀疏范围至少sequence length×hidden dimension。
+
+**数据 → 画法：** 训练稳定性用完整随工作量的曲线，不仅末值；消融若同时改变多个项，明确这是联合改动而非逐项因果。 对读[调度与传播路径原图](../gallery/papers/arxiv-2026-coverpipe.md) F1/F2。
+
+</details>
+
+<a id="coverpipe-f7"></a>
+## 原图卡：CoverPipe：隐藏方向激活梯度的归一化空间轮廓
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四方法第五stage attention输出梯度绝对值随hidden index](../experimental/assets/arxiv-2026-coverpipe-F7.png)](../experimental/assets/arxiv-2026-coverpipe-F7.png)
+
+**F7，物理 p9，arXiv:2612.36109v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coverpipe.md#coverpipe-f7) · [原文](https://arxiv.org/pdf/2612.36109v1#page=9)。
+
+**先看图：** 每条曲线最高点都为1，能否说明不同方法梯度绝对量级相等？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.4、Appendix D.1：epoch100 checkpoint，ρ=16、η=4，第五stage attention输出的梯度幅值。每(method, layer)分别除以其峰值，图显示分布形状而非绝对梯度大小；固定子空间方法边界h=64后被压低，CoverPipe在多方向保持非零信号；F12补其他layer。不能从归一化曲线推出各层绝对梯度或任务精度相同，更不是每个样本统一收到全部方向。
+
+**数据 → 画法：** 按坐标索引的小倍图适合查看集中或抑制的空间模式，但逐曲线归一化必须明示；绝对比较另保留尺度。 对读[调度与传播路径原图](../gallery/papers/arxiv-2026-coverpipe.md) F1/F2。
+
+</details>

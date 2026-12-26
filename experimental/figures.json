@@ -13307,6 +13307,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F16(a) Testbed A NVMe，64KiB/turn与1MiB/turn，X轴uncompacted journal MiB(log)、Y轴恢复ms线性；§4.6 另报告10 commits 0.17ms至500MiB 12.0ms；图中1MiB/turn最右点约8ms，64KiB/turn最右点约17ms且日志更小，图面并未给出明确的500MiB/12ms对应点。图文口径保留差异，不以文字替代读数。1,200次SIGKILL为userspace daemon崩溃（1,114 post-fdatasync、86 pre-fdatasync），全部无腐坏，但不包含block reordering和完整power-cut模拟。(b) 比较100k sandbox的逻辑解包体积和共享CAS磁盘，正文128–220TiB、19–2,680×减少；是共享去重，不是单镜像压缩率，额外内存/预零化开销另在Table2。"
+    },
+    {
+      "id": "arxiv-2026-coverpipe-f3",
+      "source_id": "arxiv-2026-coverpipe",
+      "figure": "F3",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-coverpipe-F3.png",
+      "sha256": "b64e9cffafdd60930e476d6b54f78dd2d490283f2e0dd72de365d74a7cb7a2b7",
+      "width": 2388,
+      "height": 774,
+      "crop_box_pdf_points": [
+        107,
+        82,
+        505,
+        211
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2、Appendix D.1/F8：由训练tokens seen按各方法实测平均TPS换算wall-clock并截到10h，取10小时最近20个记录epoch平均training loss，而非每个点直接10h单次观测。60/100/200/500Mbps、主路径ρ=64；Dense η=8/8/16/32、MoE η=16/16/32/64（Table5，BF16-sized slots/token，实测TPS相对SSN下降≤2%）。C.4 MoE总690M参数、active275M、8专家top2；Dense约205.7M（C.1）。(c)对最佳baseline的绝对loss差为正表示改善，不是百分比或吞吐加速。"
+    },
+    {
+      "id": "arxiv-2026-coverpipe-f4",
+      "source_id": "arxiv-2026-coverpipe",
+      "figure": "F4",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-coverpipe-F4.png",
+      "sha256": "1165033885105e002aeb52cf70a6077f0de2b967b9d5dd9b92f450045ca18428",
+      "width": 1512,
+      "height": 738,
+      "crop_box_pdf_points": [
+        107,
+        277,
+        359,
+        400
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3、C.1/C.2：8个logical stages在单GPU单进程运行，压缩/解压保持一致，固定120K steps≈3.9B tokens（约20 tokens/parameter）。F4a η=0，ρ=8×–128×，各方法每ρ选最优lr；无压缩虚线仍低于压缩。F4b ρ各线、η=0/8/16/32/64/128，D.1/F10固定lr=0.001。汇总loss取EMA(λ=0.9)曲线末20记录epoch均值；不能据末点直接判断达到该loss的真实耗时或吞吐。η是额外wire slots/token，主路径比率不等于总发送比率。"
+    },
+    {
+      "id": "arxiv-2026-coverpipe-f5",
+      "source_id": "arxiv-2026-coverpipe",
+      "figure": "F5",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-coverpipe-F5.png",
+      "sha256": "03182709abf19a0649db0c70c0c5a538c3c9168272d1535940c1deda99ba9efe",
+      "width": 786,
+      "height": 738,
+      "crop_box_pdf_points": [
+        373,
+        277,
+        504,
+        400
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Appendix C.4 Table4、D.1/F11：层数4/8/16、H=512/1024/2048同步变化，维持H/L=128；参数65.1M/205.7M/1028M，压缩边界3/7/15、ρ=32、η=0。三模型均120K步，非每个规模单独调整到相同tokens/parameter。图差约0.47、0.31、0.25是绝对validation loss差；正文提出更大计算窗可能容纳更多残差，但F5不含重叠，也没有隔离深度单变量效应。"
+    },
+    {
+      "id": "arxiv-2026-coverpipe-f6",
+      "source_id": "arxiv-2026-coverpipe",
+      "figure": "F6",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-coverpipe-F6.png",
+      "sha256": "56da4d00f95bb894172a41ebbad8bf11fa8debccdeef35966a5caeaf51a92f8a",
+      "width": 654,
+      "height": 558,
+      "crop_box_pdf_points": [
+        393,
+        581,
+        502,
+        674
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.4、Appendix D.1：8层dense、ρ=64、lr=0.003，独立前后向选择的曲线明显不收敛；复用前向索引的backward matching恢复稳定；完整设计仍无residual overlap，加入索引压缩与保范数rescaling后改善。图不单独拆二者的效应；横轴tokens seen B、纵轴training loss，非validation或实际时间。backward matching编码BF16值和INT32索引，其稀疏范围至少sequence length×hidden dimension。"
+    },
+    {
+      "id": "arxiv-2026-coverpipe-f7",
+      "source_id": "arxiv-2026-coverpipe",
+      "figure": "F7",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-coverpipe-F7.png",
+      "sha256": "84486841870997493560ab5ab3eddb82e23585e118e8d4ecd7667bb2e4d89444",
+      "width": 2412,
+      "height": 450,
+      "crop_box_pdf_points": [
+        105,
+        75,
+        507,
+        150
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.4、Appendix D.1：epoch100 checkpoint，ρ=16、η=4，第五stage attention输出的梯度幅值。每(method, layer)分别除以其峰值，图显示分布形状而非绝对梯度大小；固定子空间方法边界h=64后被压低，CoverPipe在多方向保持非零信号；F12补其他layer。不能从归一化曲线推出各层绝对梯度或任务精度相同，更不是每个样本统一收到全部方向。"
     }
   ],
   "sources": {
@@ -15551,6 +15646,23 @@
       "sha256": "ba7ca1e66d53ba8b90b77b12f44a43a97de8561b7a36d8634ec2510799952798",
       "license_evidence": "Exact v1 license CC BY 4.0; F2/F3/F7–F9 inspected, no separate third-party figure credits. Same exact v1 CC BY 4.0; F10–F16 inspected with captions and no separate third-party figure credit.",
       "modifications": "F2/F3/F7–F9 complete plots cropped at 432dpi, captions excluded, no redraw. F10–F16 complete plots cropped at 432dpi without their overall captions; no redraw.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-coverpipe": {
+      "title": "CoverPipe: A New Communication Protocol for Low-Bandwidth Pipeline Parallelism",
+      "authors": [
+        "Hyunji Jung",
+        "Jinseok Chung",
+        "Namhoon Lee"
+      ],
+      "version": "arXiv:2612.36109v1 (2026)",
+      "doi": "10.48550/arXiv.2612.36109",
+      "url": "https://arxiv.org/pdf/2612.36109v1",
+      "bytes": 2591734,
+      "sha256": "a6702a12a14446d219f5e0877a4062cb732957a902415514f78c5a23f38233fb",
+      "license_evidence": "Exact v1 CC BY 4.0; F3–F7 inspected; no separate third-party figure attribution indicated.",
+      "modifications": "F3–F7 complete plots cropped at 432dpi; overall captions excluded and panel labels retained.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
