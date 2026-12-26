@@ -1992,6 +1992,9 @@
 <a id="parallel-gpu-f6"></a>
 [parallel-gpu-f6](experimental-tradeoffs.md#parallel-gpu-f6)
 
+<a id="parallel-gpu-cross-color"></a>
+[parallel-gpu-cross-color](experimental-tradeoffs.md#parallel-gpu-cross-color)
+
 <a id="parallel-gpu-f7"></a>
 [parallel-gpu-f7](experimental-tradeoffs.md#parallel-gpu-f7)
 

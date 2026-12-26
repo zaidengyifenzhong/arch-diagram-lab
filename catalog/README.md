@@ -4,11 +4,11 @@
 
 入口核算与未完成清单：[固定100篇原图／图号级导读覆盖](../docs/catalog-access-coverage.md)。这不是全篇完成率。
 
-当前收录44篇论文的225个非实验图示条目（223个原图条目及2个明确标注的机制子区域／非整图）。实验结果、测量照片及未分离的混合整图不纳入；100篇目录不等于100篇研究或授权完成。
+当前收录45篇论文的231个非实验图示条目（229个原图条目及2个明确标注的机制子区域／非整图）。实验结果、测量照片及未分离的混合整图不纳入；100篇目录不等于100篇研究或授权完成。
 
 全图库还包含固定100篇之外的补充文献；[当前整体／固定样本／补充数量及全部补充图页](../docs/catalog-access-coverage.md#gallery-summary)由清单自动汇总，不增加本固定样本或其分类覆盖完成量。
 
-另56篇未收录原图，不代表所有来源与权利证据已穷尽。
+另55篇未收录原图，不代表所有来源与权利证据已穷尽。
 
 <!-- source-linked-guides:start -->
 <a id="source-linked-reading-guides"></a>
@@ -622,7 +622,7 @@ arXiv v1 标注的是非独占分发许可，不据此转载论文图。本条�
 
 ## VR-Pipe: Streamlining Hardware Graphics Pipeline for Volume Rendering
 
-已另收录 [arXiv v1 的 8 张数据原图（F1、F5–F11）及许可](../experimental/credits-hpca-2025-vrpipe.md)，其中 F1 是规格数据而非实测；与下面的作者主页 PDF 不是同一字节版本，不混用证据。
+已另收录 [arXiv v1 的 8 张数据原图（F1、F5–F11）及许可](../experimental/credits-hpca-2025-vrpipe.md)，其中 F1 是规格数据而非实测；与下面的作者主页 PDF 不是同一字节版本，不混用证据。 现同一 v1 也收录 [6 张非实验原图（F2、F4、F12–F15）](../gallery/papers/hpca-2025-vrpipe.md)，F3 引自 NVIDIA 材料，仅作原文链接。
 研究对象：CPU/GPU处理器与执行构件 / VR-Pipe GPU固定功能图形流水线
 
 [原文来源](https://yong2355.github.io/assets/pdf/hpca25-vr-pipe.pdf)

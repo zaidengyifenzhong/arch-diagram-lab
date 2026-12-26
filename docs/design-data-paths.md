@@ -1089,3 +1089,104 @@ F1先界定scale-up与scale-out，F2/F4/F5/F6依次从互连原语、PE、Tile�
 **选图建议：** 将地址位域／区域与物理bank层级的映射并排呈现；确定性路径周期标明零负载假设，真实负载延迟另用统计图。
 
 </details>
+
+<a id="vr-pipe"></a>
+## 127. VR-Pipe：从图形 API 流程到目标 GPU 微架构，再展开两种硬件扩展
+
+先观察 [F2](../gallery/papers/hpca-2025-vrpipe.md#f2) 的图形 API 语义层，再对照 [F4](../gallery/papers/hpca-2025-vrpipe.md#f4) 的 Gaussian 输入与中间表示，[F12](../gallery/papers/hpca-2025-vrpipe.md#f12) 则是目标 GPU 的 SIMT cluster 微架构。三个层次不可互换。F13–F15 以局部机制图解释扩展及运行时过程。固定同版 [实验数据图](../experimental/credits-hpca-2025-vrpipe.md)；图中箭头与色块并非自行测得的性能。
+
+### F2：图形 API 背景流水线与阶段示意图
+
+[![OpenGL 渲染流水线、可编程核与固定功能单元以及中间数据](../gallery/assets/hpca-2025-vrpipe-F2-b08ee575a50c81ef.png)](../gallery/papers/hpca-2025-vrpipe.md#f2)
+
+*固定样本原图 · VR-Pipe · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/hpca-2025-vrpipe.md#f2) · [原文](https://arxiv.org/pdf/2502.17078v1#page=2)*
+
+**先看图：** 蓝、黄两种颜色在 API 流程图里分别代表什么？这就是 VR-Pipe 新硬件吗？
+
+<details><summary>核对答案与画法</summary>
+
+§II 的 F2 是 OpenGL 渲染的背景抽象：蓝色顶点与片段 shader 在可编程核，黄色 primitive assembly、clip/cull、raster、raster operations 在固定功能单元；右侧虚线框展示中间数据或操作细节。不是提出的 VR-Pipe 微架构、也不是实际执行周期。
+
+**选图建议：** 背景流水线可用同一条主路径与少量分支图，颜色承担实现类型，实例框承担输入输出语义。
+
+</details>
+
+### F4：输入表示转换与算法映射流程图
+
+[![Gaussian splatting 经预处理排序、顶点指定、着色、栅格化和混合的中间表示](../gallery/assets/hpca-2025-vrpipe-F4-e49d669d2841a54f.png)](../gallery/papers/hpca-2025-vrpipe.md#f4)
+
+*固定样本原图 · VR-Pipe · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/hpca-2025-vrpipe.md#f4) · [原文](https://arxiv.org/pdf/2502.17078v1#page=4)*
+
+**先看图：** 为什么不能把六个图形小框直接画成六个 GPU 硬件模块？
+
+<details><summary>核对答案与画法</summary>
+
+§III-A：先 CUDA kernels 预处理／深度排序，再以椭圆的 OBB 两个三角形表示 splat，经顶点着色转为 screen-space 顶点、栅格化产生片段、fragment shader 求 alpha、ROP 混合。图中是算法和几何表示的变化，不证明每阶段独立硬件或时间相等；注意 F2 的实现层标签和 F4 数据图形语义不同。
+
+**选图建议：** 数据表示变化主导的流程图，把同一对象在相邻阶段的可辨识实例画出来，不用仅列动作的空方框。
+
+</details>
+
+### F12：目标 GPU SIMT cluster 架构及扩展位置图
+
+[![SIMT cluster 中 VPO Rasterizer PROP ROP SM L2 及蓝色新增扩展](../gallery/assets/hpca-2025-vrpipe-F12-7cfbf719eaea44d5.png)](../gallery/papers/hpca-2025-vrpipe.md#f12)
+
+*固定样本原图 · VR-Pipe · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/hpca-2025-vrpipe.md#f12) · [原文](https://arxiv.org/pdf/2502.17078v1#page=7)*
+
+**先看图：** 读图时蓝色现在仍然等于可编程核吗？SM、ROP、L2 属于何种层次？
+
+<details><summary>核对答案与画法</summary>
+
+§V-A 的 F12 聚焦一个 SIMT cluster（GPC）及与 L2 的连接；图例浅色表示 baseline architecture，蓝色表示扩展 HW。Vertex 输出属性存 L2，VPO/TGC/raster/TC/PROP 经提前终止检查，再送 shader cores 和 CROP。F2 蓝表示可编程核，F12 蓝表示新增硬件，两图颜色不能交叉解码；一个 cluster 不是整个 GPU，箭头也不表示总线带宽。
+
+**选图建议：** 硬件整体图先定绘制边界和基线单元，再突出新增模块并用图例说明；若与背景图复用颜色，须明确是否同义。
+
+</details>
+
+### F13：ROP 内部早终止逻辑与状态位示意图
+
+[![ROP 色彩缓存和 Z 缓存，以及 Alpha Test、Termination Update、Termination Test 的逻辑展开](../gallery/assets/hpca-2025-vrpipe-F13-17f3985615e8200d.png)](../gallery/papers/hpca-2025-vrpipe.md#f13)
+
+*固定样本原图 · VR-Pipe · 物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/hpca-2025-vrpipe.md#f13) · [原文](https://arxiv.org/pdf/2502.17078v1#page=8)*
+
+**先看图：** 三个编号扩展是三个必须按顺序经过的固定时钟阶段吗？
+
+<details><summary>核对答案与画法</summary>
+
+§V-B：CROP 混合后仅在 alpha 新跨越阈值时通知 ZROP，按像素坐标在 stencil 值 MSB 设置终止位；之后待着色片段读该位以提前丢弃。1/2/3 对应逻辑职责和局部框，不代表三个每次都执行的独立周期，图也未给出面积/访问时延。
+
+**选图建议：** 状态更新与后续查询不同时间发生时，先画位置／信号，再展开状态位的读写条件。
+
+</details>
+
+### F14：Quad 合并硬件流水线与缓冲组织图
+
+[![Tile Grid Coalescing、Quad Reorder 与 Shader Core 的硬件位置和 bins、quad registers、merge bitmap](../gallery/assets/hpca-2025-vrpipe-F14-9a40d8a35f6eb5dd.png)](../gallery/papers/hpca-2025-vrpipe.md#f14)
+
+*固定样本原图 · VR-Pipe · 物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/hpca-2025-vrpipe.md#f14) · [原文](https://arxiv.org/pdf/2502.17078v1#page=8)*
+
+**先看图：** 右侧 128-bit merge bitmap 是整个 GPU 的容量，还是图中局部逻辑？
+
+<details><summary>核对答案与画法</summary>
+
+§V-C：TGC 让同一 tile grid 的 primitives 更易同时到达后续 TC；PROP 的 quad reorder unit 在 bin 中找可合并的重叠 quads，设置 merge flags；shader cores 通过 shuffle 与 partial blend 完成合并。框中的 128-bit bitmap 为局部合并信息，不是 GPU 总容量。结合式允许保持顺序的重新分组并不允许任意颠倒 fragment blending 顺序。
+
+**选图建议：** 把数据结构展开图与所在流水线框用编号对应；区分物理缓冲容量和局部标记字段。
+
+</details>
+
+### F15：Warp 内 Quad 合并示意时序图
+
+[![两个四线程 Quad 的 alpha 与 RGB 计算、shuffle、混合和丢弃](../gallery/assets/hpca-2025-vrpipe-F15-295b4240d5362b53.png)](../gallery/papers/hpca-2025-vrpipe.md#f15)
+
+*固定样本原图 · VR-Pipe · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/hpca-2025-vrpipe.md#f15) · [原文](https://arxiv.org/pdf/2502.17078v1#page=9)*
+
+**先看图：** 横轴标 time 却没有周期刻度，可以量出省了几个周期吗？
+
+<details><summary>核对答案与画法</summary>
+
+§V-C：Q1 的 threads 4–7 与 Q0 的 0–3 在标志允许的情况下计算颜色与 alpha，shuffle 传递 RGBA，部分混合得到一个 quad 送 ROP，另一个丢弃。该图说明 warp 内任务先后和合并关系，不是实测波形；无绝对周期尺度，也不能凭图宽推断 GPU 的真实速度收益。
+
+**选图建议：** 示意时序用时间方向与线程行表明依赖，不将块宽当定量时间；测量结果另用坐标与单位。
+
+</details>

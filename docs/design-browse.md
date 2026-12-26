@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 126 个案例、327 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 127 个案例、333 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -49,6 +49,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **读图时蓝色现在仍然等于可编程核吗？SM、ROP、L2 属于何种层次？**<br>[<img src="../gallery/assets/hpca-2025-vrpipe-F12-7cfbf719eaea44d5.png" alt="SIMT cluster 中 VPO Rasterizer PROP ROP SM L2 及蓝色新增扩展" width="240">](../gallery/papers/hpca-2025-vrpipe.md#f12)<br>[F12 · p7 · 完整图与署名](../gallery/papers/hpca-2025-vrpipe.md#f12) · [读法](design-data-paths.md#vr-pipe) | 硬件整体图先定绘制边界和基线单元，再突出新增模块并用图例说明；若与背景图复用颜色，须明确是否同义。 |
 | **两种方案改变的是核心数还是共享存储可达范围？**<br>[<img src="../gallery/assets/arxiv-2026-terapool-F1-47a0f13e8da366d4.png" alt="F1(a)共享L1/core及本地NoC整体扩容；(b)增加多个集群并由global NoC连接。" width="240">](../gallery/papers/arxiv-2026-terapool.md#f1)<br>[F1 · p2 · 完整图与署名](../gallery/papers/arxiv-2026-terapool.md#f1) · [读法](design-data-paths.md#terapool-shared-l1-and-hbm) | 并排绘制扩展范式时保持Core/L1/NoC视觉编码一致，突出共享域边界；不要用面积暗示未给出的物理量。 |
 | **上方树的节点是实际存储bank，还是可实例化的路由／仲裁结构？**<br>[<img src="../gallery/assets/arxiv-2026-terapool-F2-4a766bd1a74da3ca.png" alt="F2 Tile含N计算核、K个L1 bank、O路out-tile端口，上方分级树状互连。" width="240">](../gallery/papers/arxiv-2026-terapool.md#f2)<br>[F2 · p3 · 完整图与署名](../gallery/papers/arxiv-2026-terapool.md#f2) · [读法](design-data-paths.md#terapool-shared-l1-and-hbm) | 参数化结构图用符号标重复单元与端口数量，局部树用于解释连接原语；具体实例的数字放在后续图。 |
 | **本地单周期访问的含义是什么？所有远端读取也都是一周期吗？**<br>[<img src="../gallery/assets/arxiv-2026-terapool-F5-3197664f5a75e831.png" alt="F5 八个core-complex、共享FP-DIVSQRT、L1 I$、32个TCDM bank及local/remote req-resp X-BAR。" width="240">](../gallery/papers/arxiv-2026-terapool.md#f5)<br>[F5 · p6 · 完整图与署名](../gallery/papers/arxiv-2026-terapool.md#f5) · [读法](design-data-paths.md#terapool-shared-l1-and-hbm) | 局部结构图同时标私有/共享资源及local/remote边界；时延数字只归属于明确路径与条件。 |
@@ -126,6 +127,9 @@
 
 | 原图 | 原图 |
 |---|---|
+| **蓝、黄两种颜色在 API 流程图里分别代表什么？这就是 VR-Pipe 新硬件吗？**<br>[<img src="../gallery/assets/hpca-2025-vrpipe-F2-b08ee575a50c81ef.png" alt="OpenGL 渲染流水线、可编程核与固定功能单元以及中间数据" width="240">](../gallery/papers/hpca-2025-vrpipe.md#f2)<br>[F2 · p2 · 完整图与署名](../gallery/papers/hpca-2025-vrpipe.md#f2) · [读法](design-data-paths.md#vr-pipe) | 背景流水线可用同一条主路径与少量分支图，颜色承担实现类型，实例框承担输入输出语义。 |
+| **为什么不能把六个图形小框直接画成六个 GPU 硬件模块？**<br>[<img src="../gallery/assets/hpca-2025-vrpipe-F4-e49d669d2841a54f.png" alt="Gaussian splatting 经预处理排序、顶点指定、着色、栅格化和混合的中间表示" width="240">](../gallery/papers/hpca-2025-vrpipe.md#f4)<br>[F4 · p4 · 完整图与署名](../gallery/papers/hpca-2025-vrpipe.md#f4) · [读法](design-data-paths.md#vr-pipe) | 数据表示变化主导的流程图，把同一对象在相邻阶段的可辨识实例画出来，不用仅列动作的空方框。 |
+| **右侧 128-bit merge bitmap 是整个 GPU 的容量，还是图中局部逻辑？**<br>[<img src="../gallery/assets/hpca-2025-vrpipe-F14-9a40d8a35f6eb5dd.png" alt="Tile Grid Coalescing、Quad Reorder 与 Shader Core 的硬件位置和 bins、quad registers、merge bitmap" width="240">](../gallery/papers/hpca-2025-vrpipe.md#f14)<br>[F14 · p8 · 完整图与署名](../gallery/papers/hpca-2025-vrpipe.md#f14) · [读法](design-data-paths.md#vr-pipe) | 把数据结构展开图与所在流水线框用编号对应；区分物理缓冲容量和局部标记字段。 |
 | **蓝色与橙色箭头代表哪种接口？LSU支持乱序是否表示整个核心都是通用乱序处理器？**<br>[<img src="../gallery/assets/arxiv-2026-terapool-F4-dabe145853cb693d.png" alt="F4 FP子系统与Snitch core、scoreboard、out-of-order LSU transaction table的连接。" width="240">](../gallery/papers/arxiv-2026-terapool.md#f4)<br>[F4 · p6 · 完整图与署名](../gallery/papers/arxiv-2026-terapool.md#f4) · [读法](design-data-paths.md#terapool-shared-l1-and-hbm) | 微体系结构局部图用颜色标明确的接口类型；限定功能模块称谓，勿由一个局部特征推断整核调度架构。 |
 | **一个软件配置DMA是否意味着只有一个物理DMA数据通路？**<br>[<img src="../gallery/assets/arxiv-2026-terapool-F7-f5cf728d6020c455.png" alt="F7 从系统接口与HBM2E到Group/SubGroup/Tile的分层AXI4，DMA frontend、midend、backend。" width="240">](../gallery/papers/arxiv-2026-terapool.md#f7)<br>[F7 · p7 · 完整图与署名](../gallery/papers/arxiv-2026-terapool.md#f7) · [读法](design-data-paths.md#terapool-shared-l1-and-hbm) | 控制服务与物理执行支路分开画，注明任务拆分与跨层地址边界；估计吞吐需要独立的验证图。 |
 | **右半图的随机访问层级延迟是实验直方图，还是拓扑路径的确定性标注？左半的区域说明什么？**<br>[<img src="../gallery/assets/arxiv-2026-terapool-F8-060e75f62cd32276.png" alt="F8(a)顺序／交错L1 bank区域与HBM2E通道映射；(b)local至remote Group的零负载访问路径周期。" width="240">](../gallery/papers/arxiv-2026-terapool.md#f8)<br>[F8 · p8 · 完整图与署名](../gallery/papers/arxiv-2026-terapool.md#f8) · [读法](design-data-paths.md#terapool-shared-l1-and-hbm) | 将地址位域／区域与物理bank层级的映射并排呈现；确定性路径周期标明零负载假设，真实负载延迟另用统计图。 |

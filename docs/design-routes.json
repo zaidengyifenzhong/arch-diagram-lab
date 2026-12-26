@@ -342,5 +342,6 @@
   "serverlessllm-storage-and-migration": "docs/design-data-paths.md#serverlessllm-storage-and-migration",
   "occamy-offload-from-topology-to-phases": "docs/design-data-paths.md#occamy-offload-from-topology-to-phases",
   "terapool-shared-l1-and-hbm": "docs/design-data-paths.md#terapool-shared-l1-and-hbm",
+  "vr-pipe": "docs/design-data-paths.md#vr-pipe",
   "acalsim-framework-vs-target": "docs/design-simulators.md#acalsim-framework-vs-target"
 }

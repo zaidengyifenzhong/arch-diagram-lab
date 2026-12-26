@@ -428,7 +428,13 @@
     "arxiv-2026-acalsim-F2-858854e879e96b60",
     "arxiv-2026-acalsim-F4-a17f4cd8949369c1",
     "arxiv-2026-acalsim-F5-cb742c12127d6bef",
-    "arxiv-2026-acalsim-F6-f20fe85ec70c9ca3"
+    "arxiv-2026-acalsim-F6-f20fe85ec70c9ca3",
+    "hpca-2025-vrpipe-F2-b08ee575a50c81ef",
+    "hpca-2025-vrpipe-F4-e49d669d2841a54f",
+    "hpca-2025-vrpipe-F12-7cfbf719eaea44d5",
+    "hpca-2025-vrpipe-F13-17f3985615e8200d",
+    "hpca-2025-vrpipe-F14-9a40d8a35f6eb5dd",
+    "hpca-2025-vrpipe-F15-295b4240d5362b53"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -467,9 +473,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 100,
-    "entries": 428,
-    "original_figure_entries": 425,
+    "papers": 101,
+    "entries": 434,
+    "original_figure_entries": 431,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [

@@ -650,6 +650,7 @@
   "parallel-gpu-f4": "docs/experimental-tradeoffs.md#parallel-gpu-f4",
   "parallel-gpu-f5": "docs/experimental-tradeoffs.md#parallel-gpu-f5",
   "parallel-gpu-f6": "docs/experimental-tradeoffs.md#parallel-gpu-f6",
+  "parallel-gpu-cross-color": "docs/experimental-tradeoffs.md#parallel-gpu-cross-color",
   "parallel-gpu-f7": "docs/experimental-tradeoffs.md#parallel-gpu-f7",
   "hydra-f2": "docs/experimental-tradeoffs.md#hydra-f2",
   "hydra-f3": "docs/experimental-tradeoffs.md#hydra-f3",
