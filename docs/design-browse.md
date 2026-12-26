@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 141 个案例、373 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 142 个案例、378 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -25,6 +25,7 @@
 
 | 目标硬件的组件与互连 | 仿真模型功能与工具流程 |
 |---|---|
+| **绿色和橙色两个框的边界分别是什么？谁负责存储侧管理？**<br>[<img src="../gallery/assets/arxiv-2026-nexkv-F1-88432aab0c4ed9aa.png" alt="计算节点与 SmartNIC 管理 JBOF 的连接图" width="240">](../gallery/papers/arxiv-2026-nexkv.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/arxiv-2026-nexkv.md#f1) · [读法](design-systems-continued.md#case-nexkv) | 硬件抽象首图先划节点边界、保留跨边界协议，之后单独交代实验配置差异。 |
 | **图里的芯粒和 NoI 是模拟软件模块，还是目标硬件？这些方块是不是 §V 每一项实验的芯粒配置？**<br>[<img src="../gallery/assets/arxiv-2025-chipsim-F1-fdda80a12f17c4aa.png" alt="非mesh芯粒系统抽象：芯粒、NoI、interposer、ReRAM、SRAM" width="240">](../gallery/papers/arxiv-2025-chipsim.md#f1)<br>[F1 · p1 · 完整图与署名](../gallery/papers/arxiv-2025-chipsim.md#f1) · [读法](design-simulators.md#chipsim-target-vs-engine) | 仿真论文的目标硬件图先画系统封装、通信媒质与不同资源，标示抽象边界；不把执行模拟的软件运行实体混进去。 |
 | **不同HBM布置的二维网格最远跳数示意**<br>[<img src="../gallery/assets/arxiv-2024-chiplet-gym-F4-642707cba2ef3d58.png" alt="Chiplet-Gym F4：四种AI芯粒与HBM布置，标出示例最远路径7、7、6、3 hops。" width="240">](../gallery/papers/arxiv-2024-chiplet-gym.md#f4)<br>[F4 · p5 · 来源与许可](../gallery/papers/arxiv-2024-chiplet-gym.md#f4) · [读法](design-specialized.md#chiplet-gym-hardware-tool-boundary) | **设计空间优化器与解析评估器的迭代流程**<br>[<img src="../gallery/assets/arxiv-2024-chiplet-gym-F6-d99e389194ec010d.png" alt="Chiplet-Gym F6：设计空间与约束进入RL/SA优化器，解析模拟器调用吞吐、能耗、成本模型，判断收敛后输出配置。" width="240">](../gallery/papers/arxiv-2024-chiplet-gym.md#f6)<br>[F6 · p8 · 来源与许可](../gallery/papers/arxiv-2024-chiplet-gym.md#f6) · [读法](design-specialized.md#chiplet-gym-hardware-tool-boundary) |
 | **一块物理 GPU 的本地执行与远端模型控制边界**<br>[<img src="../gallery/assets/arxiv-2026-itersim-F2-5370bb3811a0d4dc.png" alt="IterSim F2：Target Rank、Offline Prep、Single-GPU Emulation、Tier1/2、物理 GPU 与 PP Stitch。" width="240">](../gallery/papers/arxiv-2026-itersim.md#f2)<br>[F2 · p4 · 来源](../gallery/papers/arxiv-2026-itersim.md#f2) · [读法](design-specialized.md#itersim-single-gpu-boundary) | 单 GPU 实物边界，不是集群拓扑。 |
@@ -50,6 +51,9 @@
 
 | 原图 | 原图 |
 |---|---|
+| **图中哪些资源承担上下文选择，哪些提供数据移动路径？**<br>[<img src="../gallery/assets/arxiv-2026-nexkv-F2-7a2d609fcb244a46.png" alt="ARM、DRAM、加速器与PCIe和RDMA接口" width="240">](../gallery/papers/arxiv-2026-nexkv.md#f2)<br>[F2 · p3 · 完整图与署名](../gallery/papers/arxiv-2026-nexkv.md#f2) · [读法](design-systems-continued.md#case-nexkv) | 节点放大图保持硬件资源、控制接口和数据接口之间的关系，避免把方框面积误认作芯片面积。 |
+| **同一段为何同时画两种区域？摘要为何只出现0、6、42等层？**<br>[<img src="../gallery/assets/arxiv-2026-nexkv-F6-8641d87eb7fe98d4.png" alt="上下文段内摘要区、KV区及两种页结构" width="240">](../gallery/papers/arxiv-2026-nexkv.md#f6)<br>[F6 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-nexkv.md#f6) · [读法](design-systems-continued.md#case-nexkv) | 用同一层号建立摘要与原数据的对应，局部页放大说明字段；若布局图不画物理条带，不把箭头当传输顺序。 |
+| **为什么有的边只有一个段，有的压缩边包含多个段？**<br>[<img src="../gallery/assets/arxiv-2026-nexkv-F7-ea60d5bd461effdc.png" alt="路径压缩树、内联或哈希子项和段地址" width="240">](../gallery/papers/arxiv-2026-nexkv.md#f7)<br>[F7 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-nexkv.md#f7) · [读法](design-systems-continued.md#case-nexkv) | 索引论文可在同一局部例子中同时展示高扇出与长链，说明两种结构针对不同访问形状。 |
 | **为什么右侧FC与KV之间用斜虚线，而不是把两个加速器首尾接起来？**<br>[<img src="../gallery/assets/arxiv-2026-duet-F3-b914b4e677ad0e31.png" alt="左图small PE/high BW与large PE array/low BW两设备，右图单PE阵列与共享内存的FC/KV分配" width="240">](../gallery/papers/arxiv-2026-duet.md#f3)<br>[F3 · p3 · 完整图与署名](../gallery/papers/arxiv-2026-duet.md#f3) · [读法](design-specialized-continued.md#case-duet) | 用相同颜色区分资源和算子，在一张对比图中突出共有边界；另画内部依赖以说明并行可行性。 |
 | **Weight Active? 标了0/1，这些位表示活动PE比例还是分裂线？切分是否每次重接线？**<br>[<img src="../gallery/assets/arxiv-2026-duet-F5-39042daad3dbb6f3.png" alt="PE四乘四局部阵列、weight/input/output和fission lines，右侧完整与分割后fragment" width="240">](../gallery/papers/arxiv-2026-duet.md#f5)<br>[F5 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-duet.md#f5) · [读法](design-specialized-continued.md#case-duet) | 局部电路与两个配置并列，用位标记表达可编程控制；标明示意规模与资源公共/独占关系。 |
 | **右侧蓝/绿数字是吞吐量还是KV/FC片段数？Union表示三种模型同时执行吗？**<br>[<img src="../gallery/assets/arxiv-2026-duet-F7-7306e1841319c559.png" alt="128行阵列的全灵活、均匀8行、不同MHA/GQA非均匀布局与边界并集" width="240">](../gallery/papers/arxiv-2026-duet.md#f7)<br>[F7 · p6 · 完整图与署名](../gallery/papers/arxiv-2026-duet.md#f7) · [读法](design-specialized-continued.md#case-duet) | 将方案以同一row轴对齐，把可重用边界的union独立表示；布局图与性能/成本图分开。 |
@@ -104,6 +108,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **主机的带宽预算与存储端的选择如何接起来？**<br>[<img src="../gallery/assets/arxiv-2026-nexkv-F5-ed96556399222822.png" alt="宿主调度及双带宽需求追踪器、SmartNIC上下文管理" width="240">](../gallery/papers/arxiv-2026-nexkv.md#f5)<br>[F5 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-nexkv.md#f5) · [读法](design-systems-continued.md#case-nexkv) | 把控制决策和大数据路径分开表达，并标出两个争用域，而非只画一个远端KV方框。 |
 | **为什么中间是2 MiB bulk eviction、512×4 KiB slots、up to 256 KiB CLW，但最右只恢复一个4 KiB页？红色路径是否每次都读SSD？**<br>[<img src="../gallery/assets/arxiv-2026-rill-F2-45c20ba62724acf4.png" alt="三列控制信号、host memory/ZRAM/SSD、page fault路径，红色p追踪单4 KiB页" width="240">](../gallery/papers/arxiv-2026-rill.md#f2)<br>[F2 · p3 · 完整图与署名](../gallery/papers/arxiv-2026-rill.md#f2) · [读法](design-systems-continued.md#case-rill) | 用三列将控制与数据分离，标同一对象及不同操作粒度；画清条件恢复分支并注明省略的guest协议，避免把箭头当成时序。 |
 | **在T3与T4中，为什么同一微批不是同时执行FC与KV？T0–T9箭头是否代表等长周期？**<br>[<img src="../gallery/assets/arxiv-2026-duet-F4-0109be49fb89f692.png" alt="(a)batch跨core/transformer block；(b)S0–S3阶段与FC/KV区域；(c)T0–T9蛇形微批时序" width="240">](../gallery/papers/arxiv-2026-duet.md#f4)<br>[F4 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-duet.md#f4) · [读法](design-specialized-continued.md#case-duet) | 把块/阶段映射与时间图分面，持续任务重复标签避免误读；蛇形布局须明显标序号箭头，时间不等长应说明。 |
 | **为什么KV两个head各用1×4，而FC把两行activation放到2×4？这个形状是否能直接套用到GQA？**<br>[<img src="../gallery/assets/arxiv-2026-duet-F6-55c412ad1e7929d4.png" alt="1110 mask的两个1×4和一个2×4片段，以及两个attention head的GEMV和batch=2的FC GEMM" width="240">](../gallery/papers/arxiv-2026-duet.md#f6)<br>[F6 · p6 · 完整图与署名](../gallery/papers/arxiv-2026-duet.md#f6) · [读法](design-specialized-continued.md#case-duet) | 左边给硬件fragment、右边给逻辑矩阵维度并用连线对齐；把共享对象与可复用维度画出来。 |

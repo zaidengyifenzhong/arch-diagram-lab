@@ -12699,6 +12699,158 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F1每个布局768 trajectories，深色点表示该轨迹每一步都有效；§4.1 valid step无timeout（300s cap）、exception、nonzero exit，clean trajectory是全部step有效，不等于benchmark solve rate。Stock THP vs Rill，OSWorld 0→720，WebArena698→751；Table 4原文p5另报valid steps、缺timestamp、PSI、stall、tail latency。§4.2说明swap布局（stock 608GiB ZRAM+独立SSD vs Rill 1024GiB ZRAM+CLW）和socket backlog不同，属整套deployment比较，不能孤立归因。Table 5 p6同host比较native reporting vs Rill handoff，OSWorld Wait RSS下降但next p99上升，WebArena无residency/latency收益；仅common successful successors用于tail。"
+    },
+    {
+      "id": "arxiv-2026-nexkv-f3",
+      "source_id": "arxiv-2026-nexkv",
+      "figure": "F3",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2026-nexkv-F3.png",
+      "sha256": "21b5ad4e48dc2105e5a624d0513ae7891b6e093019d68529d31c37ecf22f3876",
+      "width": 1224,
+      "height": 483,
+      "crop_box_pdf_points": [
+        69,
+        65,
+        273,
+        145.4
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.3定义单GPU所需带宽为每层KV数据量÷上层计算可重叠时间，单请求、两路张量并行。缓存增加使传输量增大，新token增加则增大计算重叠窗口。64K cached/128 new时三模型分别约298、91、50 GB/s。12.5–100 GB/s线是链路能力阈值，低于相应需求的链路可能导致等待；非实测每点网卡吞吐。色条为对数；F4的负载分布解释哪些区域常遇到。"
+    },
+    {
+      "id": "arxiv-2026-nexkv-f4",
+      "source_id": "arxiv-2026-nexkv",
+      "figure": "F4",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2026-nexkv-F4.png",
+      "sha256": "8bd4e494bd5901d0621594c7013a698ab1b7fff2fb0b5020a4d64b03fc6249cf",
+      "width": 1008,
+      "height": 465,
+      "crop_box_pdf_points": [
+        339,
+        65,
+        507,
+        142.4
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F4纵轴为各自样本累计比例，横轴对数token数，颜色区分五个trace，实线Cached、虚线Input。§2.3用它说明典型长缓存、短新增输入的负载背景；图只展示边际CDF，不能从任一分位点推断两变量的联合分布或某一请求的精确cached/new组合，更不能将其等同F3的实测性能。"
+    },
+    {
+      "id": "arxiv-2026-nexkv-f9",
+      "source_id": "arxiv-2026-nexkv",
+      "figure": "F9",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-nexkv-F9.png",
+      "sha256": "d63ddfce93a5af9bb034e7e51ed81a9d4d3e9a425af5a17a5e388af5919e91a3",
+      "width": 1176,
+      "height": 443,
+      "crop_box_pdf_points": [
+        325,
+        66,
+        521,
+        139.8
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2对每个配置加载一个请求上下文、预热并取10个请求的TTFT中位数；每格比较同模型同token配置下Full-Retrieval/NexKV。Mistral 64K cached/64 new处为6.6×，128K/64约6.5×；长上下文达到预算0.1下限后收益趋平。F3需求与此同维度，但F3是所需带宽，F9是端到端时间比。"
+    },
+    {
+      "id": "arxiv-2026-nexkv-f10",
+      "source_id": "arxiv-2026-nexkv",
+      "figure": "F10",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-nexkv-F10.png",
+      "sha256": "93552aedab70c5e7af3fd758621b3e8afbb979f04bf8174e4584da4d39fb7eae",
+      "width": 1314,
+      "height": 348,
+      "crop_box_pdf_points": [
+        316,
+        153.2,
+        535,
+        211.1
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2的TPOT是总decode时间÷输出token数；早期取回开销随输出变长被摊薄。Local-Context全部在HBM，作为仅decode基准；Full-Retrieval和NexKV最终都拥有完整上下文。作者报告256 tokens三模型平均相对Local-Context高8.5%，但每模型纵轴和放大插图的量程不同，不能按高度直接跨模型比较，也不能把TPOT当TTFT。"
+    },
+    {
+      "id": "arxiv-2026-nexkv-f11",
+      "source_id": "arxiv-2026-nexkv",
+      "figure": "F11",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-nexkv-F11.png",
+      "sha256": "27da8be9dcb0cd86405f8cb2b45d8ff829a49b86a79a3a911a72fb159e3d6cb6",
+      "width": 1278,
+      "height": 350,
+      "crop_box_pdf_points": [
+        64,
+        65.8,
+        277,
+        124.0
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1–4.2用Poisson到达的开放环请求率扫描，保持trace前缀共享分布；横轴实际吞吐req/s，纵轴P50 TTFT(ms)为对数。NexKV与Full-Retrieval均完整解码，吞吐近似而中位TTFT较低；NexKV(Sparse)固定0.2预算、只用子集解码，减少每请求占用、批量更大，不能把其吞吐提升视为同等完整上下文质量。表3的goodput用90%请求满足4s TTFT SLO，不能直接从该P50曲线读出。"
+    },
+    {
+      "id": "arxiv-2026-nexkv-f12",
+      "source_id": "arxiv-2026-nexkv",
+      "figure": "F12",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-nexkv-F12.png",
+      "sha256": "588d0adc9b8cfa0decc240d733fd92c06154873de05702c337feb532d95783ae",
+      "width": 894,
+      "height": 351,
+      "crop_box_pdf_points": [
+        97,
+        67,
+        246,
+        125.5
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.5为检索吞吐（非端到端生成吞吐），0.1预算下限，5K请求预热、5次运行中位数；16K/32K/64K上下文各一线。8客户端后趋平，正文称链路仅约5.5/12.5 GB/s且ARM未饱和，因每KV字节在SmartNIC内存一写一读需2倍网络带宽，作者归因为内存带宽。曲线本身只能展示扩展性，瓶颈归因要结合正文。"
+    },
+    {
+      "id": "arxiv-2026-nexkv-f13",
+      "source_id": "arxiv-2026-nexkv",
+      "figure": "F13",
+      "physical_page": 16,
+      "asset": "assets/arxiv-2026-nexkv-F13.png",
+      "sha256": "77a6e5627393c7a7be548e4a4e575f7601558fa4907d035d76140463b42ae550",
+      "width": 912,
+      "height": 441,
+      "crop_box_pdf_points": [
+        347,
+        90,
+        499,
+        163.5
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录E解释每格为GPU等待KV数据的时间占该配置自身TTFT比例。128K cached/64 new时Full为92%、NexKV为53%，差39个百分点，但总TTFT也变化，不能直接按39%计算绝对TTFT减少；需结合F9相同模型配置的时间比。两图共享参数轴，有助于把收益与等待机制对读，但百分比并非绝对时间。"
+    },
+    {
+      "id": "arxiv-2026-nexkv-f14",
+      "source_id": "arxiv-2026-nexkv",
+      "figure": "F14",
+      "physical_page": 17,
+      "asset": "assets/arxiv-2026-nexkv-F14.png",
+      "sha256": "c5778ceb9ebc01a3e5db5826424c21880b0b057559304a6c9dd75f4fecd9f425",
+      "width": 1350,
+      "height": 395,
+      "crop_box_pdf_points": [
+        59,
+        89,
+        284,
+        154.8
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录H明确BF4尚未可用，以BF2实测开销投影到250 GB/s内存、100 GB/s链路的设备；左BF2实测，右BF4模拟，坐标范围和并发点不同。预测64客户端16K/32K/64K约13.5K/6.7K/3.4K req/s，非现实BF4实测，也不是每秒生成token。"
     }
   ],
   "sources": {
@@ -14841,6 +14993,24 @@
       "sha256": "0b96036fcdf079d499c89e87dbae8e0c125f57a3563857a1857ac05812f009f9",
       "license_evidence": "Exact arXiv v1 abstract page declares CC BY 4.0; F1 no separate third-party credit.",
       "modifications": "Complete F1 cropped at 432 dpi; caption excluded; labels and dot grid retained.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-nexkv": {
+      "title": "NexKV: Cost-Efficient Long-Context LLM Serving with SmartNIC-Based Context Memory Storage",
+      "authors": [
+        "Benjamin Reidys",
+        "Shaobo Li",
+        "Yirui Eric Zhou",
+        "Jian Huang"
+      ],
+      "version": "arXiv:2612.33383v1 (2026)",
+      "doi": "10.48550/arXiv.2612.33383",
+      "url": "https://arxiv.org/pdf/2612.33383v1",
+      "bytes": 775977,
+      "sha256": "01812280dab0ac08e144cbb9d82fcb03fa3dfeb7f9e986f2e3038ac1545a3ff2",
+      "license_evidence": "Exact v1 abstract page declares CC BY 4.0; F3,4,9–14 examined.",
+      "modifications": "Complete F3, F4 and F9–F14 cropped at 432 dpi, captions excluded; no redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

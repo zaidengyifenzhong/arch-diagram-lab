@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **667 张实验原图（105 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **675 张实验原图（106 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -85,6 +85,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **NexKV F14｜实测 BF2 与投影 BF4 的并排扩展**<br>[<img src="../experimental/assets/arxiv-2026-nexkv-F14.png" alt="BF2实测与BF4模拟检索吞吐双面板" width="260">](../experimental/assets/arxiv-2026-nexkv-F14.png)<br>[读法](experimental-system-performance-continued.md#nexkv-f14) · [署名](../experimental/credits-arxiv-2026-nexkv.md#nexkv-f14) | 未来硬件投影与实测分面并显式标注方法及资源假设，保留刻度；不可将预测混入实测平均值。 |
+| **NexKV F4｜缓存与输入 token 的边际累计分布**<br>[<img src="../experimental/assets/arxiv-2026-nexkv-F4.png" alt="五种工作负载上 Cached 与 Input 双线型的CDF" width="260">](../experimental/assets/arxiv-2026-nexkv-F4.png)<br>[读法](experimental-system-performance-continued.md#nexkv-f4) · [署名](../experimental/credits-arxiv-2026-nexkv.md#nexkv-f4) | 用配色分来源、线型分字段并保留共同单位；若要判断两变量是否同时出现，需二维联合分布，而非两个边际CDF。 |
 | **Rill：固定分母的轨迹有效性点阵**<br>[<img src="../experimental/assets/arxiv-2026-rill-F1.png" alt="OSWorld/WebArena分别Stock与Rill，四个768点阵及0、720、698、751有效轨迹数" width="260">](../experimental/assets/arxiv-2026-rill-F1.png)<br>[读法](experimental-system-performance-continued.md#rill-f1) · [署名](../experimental/credits-arxiv-2026-rill.md#rill-f1) | 固定分母的小多图点阵让整体完成数立刻可见；用精确计数配图，不凭点位置推断顺序或轨迹ID。多指标与同host对照可用表格而不强制再画图。 |
 | **Duet：算子类别、batch与两种资源实测利用率**<br>[<img src="../experimental/assets/arxiv-2026-duet-F2.png" alt="Linear projection和Attention QKᵀ两面板，PE/BW利用率随batch变化" width="260">](../experimental/assets/arxiv-2026-duet-F2.png)<br>[读法](experimental-simulator-validation.md#duet-f2) · [署名](../experimental/credits-arxiv-2026-duet.md#duet-f2) | 两个资源利用率共用百分比轴时显式注明各自峰值，保持相同batch轴，避免把曲线补成100%。 |
 | **DRAM-Cache：miss比例与BIPS配对**<br>[<img src="../experimental/assets/arxiv-2023-dram-cache-F6.png" alt="GAPBS和NPB各workload的DRAM cache miss ratio百分比" width="260">](../experimental/assets/arxiv-2023-dram-cache-F6.png)<br>[读法](experimental-simulator-validation.md#dram-cache-f6) · [署名](../experimental/credits-arxiv-2023-dram-cache.md#dram-cache-f6) | 比例图显式写分母；和跨图对照时注明样本是否一一对应。 |

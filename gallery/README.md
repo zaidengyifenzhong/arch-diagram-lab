@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**115篇 / 474个非实验图示条目（471个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**116篇 / 479个非实验图示条目（476个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -627,3 +627,8 @@ CPU/GPU处理器与执行构件 · VR-Pipe GPU固定功能图形流水线 · 6�
 操作系统、内存分配与硬件管理层 · Agent microVM 的Linux主机/guest内存回收、压缩与SSD按页恢复 · 1张
 
 [![三列控制信号、host memory/ZRAM/SSD、page fault路径，红色p追踪单4 KiB页](assets/arxiv-2026-rill-F2-45c20ba62724acf4.png)](papers/arxiv-2026-rill.md#f2)
+
+## [NexKV](papers/arxiv-2026-nexkv.md)
+机器学习训练与推理系统 · SmartNIC 管理的远端 KV 上下文存储与选择性取回 · 5张
+
+[![计算节点与 SmartNIC 管理 JBOF 的连接图](assets/arxiv-2026-nexkv-F1-88432aab0c4ed9aa.png)](papers/arxiv-2026-nexkv.md#f1)

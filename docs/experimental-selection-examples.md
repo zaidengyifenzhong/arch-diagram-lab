@@ -216,3 +216,11 @@
 | Duet：四种设计灵敏度和跨模型布局矩阵 | 连续参数用折线、两类别交叉用标行列语义和百分比分母的矩阵、离散开关用分组柱；代理变量与物理量不能混称。 | [Duet F13](experimental-simulator-validation.md#duet-f13) |
 | Duet：与等资源异构引擎的对照 | 明确资源等价表和参考箭头分母，区分同一硬件流水线开关与结构变更造成的收益。 | [Duet F14](experimental-simulator-validation.md#duet-f14) |
 | Rill：固定分母的轨迹有效性点阵 | 固定分母的小多图点阵让整体完成数立刻可见；用精确计数配图，不凭点位置推断顺序或轨迹ID。多指标与同host对照可用表格而不强制再画图。 | [Rill F1](experimental-system-performance-continued.md#rill-f1) |
+| NexKV F3｜新旧 token 二维带宽需求与链路阈值 | 二维参数网格用共享色标，再叠加可实现带宽阈值；明确GB/s与Gbps转换及每GPU/整个节点区别。 | [NexKV F3](experimental-system-performance-continued.md#nexkv-f3) |
+| NexKV F4｜缓存与输入 token 的边际累计分布 | 用配色分来源、线型分字段并保留共同单位；若要判断两变量是否同时出现，需二维联合分布，而非两个边际CDF。 | [NexKV F4](experimental-system-performance-continued.md#nexkv-f4) |
+| NexKV F9｜与全量取回对比的TTFT二维加速比 | 热图复用动机图的行列编码与共同色条，格内标值便于检查极值和边界；明确每一格的基准。 | [NexKV F9](experimental-system-performance-continued.md#nexkv-f9) |
+| NexKV F10｜输出长度摊销首段取回开销 | 长跨度计数用对数横轴，在小差异关键位置配局部放大；旁注量程和分母，避免遗漏首段开销。 | [NexKV F10](experimental-system-performance-continued.md#nexkv-f10) |
+| NexKV F11｜吞吐与中位TTFT的负载曲线 | 服务系统画负载—延迟联合曲线，而非仅给单一峰值；若声称满足SLO，另给相应分位或达标率。 | [NexKV F11](experimental-system-performance-continued.md#nexkv-f11) |
+| NexKV F12｜实际 BF2 的客户端并发扩展 | 并发扩展曲线附关键资源上限及测量证据；切勿以平坦曲线单独判定网卡线速已满。 | [NexKV F12](experimental-system-performance-continued.md#nexkv-f12) |
+| NexKV F13｜prefill 等待占 TTFT 的二维对比 | 归因图保持与总性能图同一参数格；标明百分比各自分母，必要时另报数值时长。 | [NexKV F13](experimental-system-performance-continued.md#nexkv-f13) |
+| NexKV F14｜实测 BF2 与投影 BF4 的并排扩展 | 未来硬件投影与实测分面并显式标注方法及资源假设，保留刻度；不可将预测混入实测平均值。 | [NexKV F14](experimental-system-performance-continued.md#nexkv-f14) |
