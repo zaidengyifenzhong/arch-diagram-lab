@@ -288,3 +288,22 @@
 **数据 → 画法：** 先固定场景、写比例和客户端位置作小多图，再统一算法纹理、基准线和指标单位；有断轴须明确，避免将吞吐柱和P99延迟帽混成同一量纲。 对读 [Bodega 分类与租约承诺](design-organization.md#bodega-lease-classification)。
 
 </details>
+
+<a id="asterinas-f5"></a>
+## 原图卡：Asterinas：同组系统在三个应用上的不同指标
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Asterinas F5：Nginx文件大小、Redis操作、SQLite测试编号，三组系统配置对照。](../experimental/assets/atc2025-asterinas-F5.png)](../experimental/assets/atc2025-asterinas-F5.png)
+
+**F5，物理 p10，arXiv:2506.03876v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#asterinas-f5) · [原文](https://arxiv.org/pdf/2506.03876v1#page=10)。
+
+**先看图：** 第三个面板柱越高是不是性能越好？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1规定比较在 Intel i7-10700、32GB宿主的 QEMU/KVM 单核 VM 中进行，Linux 5.15基线关闭若干 Asterinas 未实现的功能以控制比较条件。F5(a/b)吞吐单位rps，坐标倍率分别10^4和10^5；F5(c)为延迟秒，越短越好。SQLite测试编号是不同实验而非连续工作量，§6.1.2列举VACUUM等操作。IOMMU启用与禁用是Asterinas的两种配置，不是两种Linux。Nginx小文件优势不能推广到所有工作负载；Redis代表性GET 218670对155994 rps，SQLite几何平均归一化性能Linux/Asterinas为0.85。
+
+**数据 → 画法：** 多个应用的指标、单位与优劣方向不同就分面板；让同一组配置共享图例，但不要把原始吞吐和延迟直接平均。 另见 [正式版的架构图导读](../catalog/README.md#reading-guide-atc2025-asterinas)，其物理页与预印本不同。
+
+</details>

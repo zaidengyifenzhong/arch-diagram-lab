@@ -6708,6 +6708,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.1每配置50个闭环客户端、1k个均匀选取的8B键和128B值，写入比10%、1%、0%。每个地点的吞吐以同条件 Leader Leases 为1×（红线）；各面板纵轴范围不同，0%写还使用断轴。读写延迟柱为平均值，上方T帽表示P99，不是标准差或置信区间。0%写入没有写延迟面板，不能当作写延迟0。GEO为模拟RTT，WAN为真实CloudLab站点（F7）；角色标签在不同写比例下有合并组，不能把所有地点视为同一个数据点。"
+    },
+    {
+      "id": "atc2025-asterinas-f5",
+      "source_id": "atc2025-asterinas",
+      "figure": "F5",
+      "physical_page": 10,
+      "asset": "assets/atc2025-asterinas-F5.png",
+      "sha256": "e861369e16201c1e886424e2d07e51f2b97357f69878503b8bdb6ef1ceac0c53",
+      "width": 2958,
+      "height": 594,
+      "crop_box_pdf_points": [
+        61,
+        73,
+        554,
+        172
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1规定比较在 Intel i7-10700、32GB宿主的 QEMU/KVM 单核 VM 中进行，Linux 5.15基线关闭若干 Asterinas 未实现的功能以控制比较条件。F5(a/b)吞吐单位rps，坐标倍率分别10^4和10^5；F5(c)为延迟秒，越短越好。SQLite测试编号是不同实验而非连续工作量，§6.1.2列举VACUUM等操作。IOMMU启用与禁用是Asterinas的两种配置，不是两种Linux。Nginx小文件优势不能推广到所有工作负载；Redis代表性GET 218670对155994 rps，SQLite几何平均归一化性能Linux/Asterinas为0.85。"
+    },
+    {
+      "id": "atc2025-asterinas-f6",
+      "source_id": "atc2025-asterinas",
+      "figure": "F6",
+      "physical_page": 11,
+      "asset": "assets/atc2025-asterinas-F6.png",
+      "sha256": "5fe2ab80f21f6edc508109e0d53667ebcd51d26fb0082e69ddd84d59c4bac7c4",
+      "width": 1422,
+      "height": 636,
+      "crop_box_pdf_points": [
+        53,
+        72,
+        290,
+        178
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1.4使用FIO与bw_tcp分别测试块设备和网络设备，比较动态映射和池化静态映射。左图顺序读写、右图消息大小128与65536（轴本身未注明单位），横轴条件与纵轴尺度不同。两者结果都支持池化提升所在设备的带宽，但不能视同一设备或直接比较不同柱的物理高度；IOMMU机制没有在这张图上关闭。"
+    },
+    {
+      "id": "atc2025-asterinas-f7",
+      "source_id": "atc2025-asterinas",
+      "figure": "F7",
+      "physical_page": 12,
+      "asset": "assets/atc2025-asterinas-F7.png",
+      "sha256": "6bbe8c519eaeb3fe298cd62e6c917ecf7de0a5cdfb134b102b3b91573f221e87",
+      "width": 1434,
+      "height": 558,
+      "crop_box_pdf_points": [
+        54,
+        152,
+        293,
+        245
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "可见实线带点为截至约2025年初的历史样本，之后浅色虚线延伸到2027年。§6.2.2说明曲线拟合用于预期趋势，并没有2027的实测记录；纵轴KLoC为代码量，不是性能或漏洞概率。§6.2.1中表9以Linked Code Size度量运行时TCB，不能从F7两个代码库曲线的比例直接重算表9的14.0%。"
     }
   ],
   "sources": {
@@ -7974,6 +8031,33 @@
       "sha256": "2f8c251d93bc1071f26ec2d093dfd1854a8cf6474a2c3534dcd1ee22c7cec086",
       "license_evidence": "Exact arXiv v2 version page explicitly CC BY 4.0; inspected F9–F12, captions and §VIII A/B; no separate third-party artwork attribution or license exception identified. Do not apply preprint license to other editions. 同一CC BY 4.0精确v2，对F5–F8的图页、图注和§IV C–F复核，未见单独第三方图像署名或额外许可。 同一CC BY 4.0精确v2，复核F13–F16整体空间场及标记剖面、图注、§VIII B；无另行署名或许可。",
       "modifications": "Whole F9–F12 individually cropped at 432 dpi, retaining axes, subfigure labels, points, legend and inset; main caption excluded; no redraw or recoloring. F5–F8整图以432 dpi裁切栅格化，保留图例、插图及内部标记。 F13–F16全部面板裁切为432 dpi，主图注除外，保留剖面位置、各图例及标签。",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "atc2025-asterinas": {
+      "title": "ASTERINAS: A Linux ABI-Compatible, Rust-Based Framekernel OS with a Small and Sound TCB",
+      "authors": [
+        "Yuke Peng",
+        "Hongliang Tian",
+        "Junyang Zhang",
+        "Ruihan Li",
+        "Chengjun Chen",
+        "Jianfeng Jiang",
+        "Jinyi Xian",
+        "Xiaolin Wang",
+        "Chenren Xu",
+        "Diyu Zhou",
+        "Yingwei Luo",
+        "Shoumeng Yan",
+        "Yinqian Zhang"
+      ],
+      "version": "arXiv:2506.03876v1, 4 June 2025; 17-page preprint, not asserted publisher-identical; authors in PDF order",
+      "doi": "10.48550/arXiv.2506.03876",
+      "url": "https://arxiv.org/pdf/2506.03876v1",
+      "bytes": 822298,
+      "sha256": "1cce9b2edfdf3b22d92ee521c425dd487ae7f26bd24350edf6cfbd836ba6124a",
+      "license_evidence": "Exact v1 arXiv version page https://arxiv.org/abs/2506.03876v1 links CC BY 4.0; F5–F7 artwork, captions and §§6.1–6.2 reviewed, no separate third-party artwork credit or exception observed.",
+      "modifications": "Complete F5/F6/F7 individually cropped at 432 dpi, labels, legends, axes, symbols and fitted dashed curves retained; captions excluded, no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

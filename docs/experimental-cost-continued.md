@@ -400,3 +400,22 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 **数据 → 画法：** 组合已有加速器的实验图显式将共同组件写入所有图例，正文交代其参数出处、假定和测量方式。若模型与实测混用则明确标注。 对读 [F1/F2/F8 数据和任务语义](design-data-paths.md#grains-data-semantics)。
 
 </details>
+
+<a id="asterinas-f6"></a>
+## 原图卡：Asterinas：IOMMU映射策略的设备带宽对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Asterinas F6：动态映射与池化静态映射下块设备和网络设备带宽。](../experimental/assets/atc2025-asterinas-F6.png)](../experimental/assets/atc2025-asterinas-F6.png)
+
+**F6，物理 p11，arXiv:2506.03876v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#asterinas-f6) · [原文](https://arxiv.org/pdf/2506.03876v1#page=11)。
+
+**先看图：** 两个面板都是MB/s，是否可以直接用柱高推断两种设备之间的性能差？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1.4使用FIO与bw_tcp分别测试块设备和网络设备，比较动态映射和池化静态映射。左图顺序读写、右图消息大小128与65536（轴本身未注明单位），横轴条件与纵轴尺度不同。两者结果都支持池化提升所在设备的带宽，但不能视同一设备或直接比较不同柱的物理高度；IOMMU机制没有在这张图上关闭。
+
+**数据 → 画法：** 将局部策略消融的效果按设备或测试类型分面板，保留绝对单位与各自基线；不要把消融机制的两个实现说成启用与禁用整体组件。 另见 [正式版的架构图导读](../catalog/README.md#reading-guide-atc2025-asterinas)，其物理页与预印本不同。
+
+</details>

@@ -230,6 +230,9 @@
 | SAGe：计算加速后暴露的准备瓶颈 | 当一个优化改变流水瓶颈，使用共享时间方向与相同阶段配色，将阶段速率放在图例，并用理想配置说明潜力；若需精确时长，另给带刻度实测图。 | [SAGe F1](experimental-time.md#sage-f1) |
 | Bodega：实验网络的真实与模拟输入边界 | 网络拓扑承载实验设置时，直接标注每对节点的输入或测量 RTT 与角色；真实部署和仿真条件并列时，在子图标题与正文均交代来源。 | [Bodega F7](experimental-validation.md#bodega-f7) |
 | Bodega：写比例、客户端地域与三种性能指标 | 先固定场景、写比例和客户端位置作小多图，再统一算法纹理、基准线和指标单位；有断轴须明确，避免将吞吐柱和P99延迟帽混成同一量纲。 | [Bodega F8](experimental-sensitivity-reliability.md#bodega-f8) |
+| Asterinas：同组系统在三个应用上的不同指标 | 多个应用的指标、单位与优劣方向不同就分面板；让同一组配置共享图例，但不要把原始吞吐和延迟直接平均。 | [Asterinas F5](experimental-sensitivity-reliability.md#asterinas-f5) |
+| Asterinas：IOMMU映射策略的设备带宽对照 | 将局部策略消融的效果按设备或测试类型分面板，保留绝对单位与各自基线；不要把消融机制的两个实现说成启用与禁用整体组件。 | [Asterinas F6](experimental-cost-continued.md#asterinas-f6) |
+| Asterinas：实测代码量历史与拟合外推 | 用标记加实线表示历史记录，虚线区别模型外推；若展示预测，另说明拟合与置信边界（若原文未报告则不擅自补造）。 | [Asterinas F7](experimental-time.md#asterinas-f7) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

@@ -94,6 +94,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **Asterinas：IOMMU映射策略的设备带宽对照**<br>[<img src="../experimental/assets/atc2025-asterinas-F6.png" alt="Asterinas F6：动态映射与池化静态映射下块设备和网络设备带宽。" width="260">](../experimental/assets/atc2025-asterinas-F6.png)<br>[读法](experimental-cost-continued.md#asterinas-f6) · [署名](../experimental/README.md#asterinas-f6) | 将局部策略消融的效果按设备或测试类型分面板，保留绝对单位与各自基线；不要把消融机制的两个实现说成启用与禁用整体组件。 |
 | **将另一篇加速器的吞吐量用作模型输入，怎样标清对照条件？**<br>[<img src="../experimental/assets/isca-2026-grains-F20.png" alt="GRAINS F20：带SeGraM比对的read mapping三种组合，SSD-G4/G5与三种查询规模比较。" width="260">](../experimental/assets/isca-2026-grains-F20.png)<br>[读法](experimental-cost-continued.md#grains-f20) · [署名](../experimental/README.md#grains-f20) | 组合已有加速器的实验图显式将共同组件写入所有图例，正文交代其参数出处、假定和测量方式。若模型与实测混用则明确标注。 |
 | **任务从集合查找变成逐读段映射时，基准与输出怎样变化？**<br>[<img src="../experimental/assets/isca-2026-grains-F19.png" alt="GRAINS F19：无比对read mapping，SSD-G4/G5两面板、QL/QM/QS和GMean的相对加速分组柱。" width="260">](../experimental/assets/isca-2026-grains-F19.png)<br>[读法](experimental-cost-continued.md#grains-f19) · [署名](../experimental/README.md#grains-f19) | 跨任务复用同一分组图模板，但必须更改任务名称、单位和基准说明；如要拆任务额外开销，另提供同条件绝对耗时。 |
 | **价格等级与性能对照如何避免被误读为性价比曲线？**<br>[<img src="../experimental/assets/isca-2026-grains-F14.png" alt="GRAINS F14：成本优化与性能优化系统的五种方案在QL/QM/QS与GMean上的加速柱。" width="260">](../experimental/assets/isca-2026-grains-F14.png)<br>[读法](experimental-cost-continued.md#grains-f14) · [署名](../experimental/README.md#grains-f14) | 用颜色区分方法、纹理或线型区分配置等级，图注列出同时改变的资源；若要证明性价比，另提供明确价格、计价日期和相同工作量下的性能/成本。 |

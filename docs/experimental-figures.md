@@ -2,17 +2,17 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **353 张实验原图（62 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **356 张实验原图（63 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/hpca-2026-sage-F1.png" alt="SAGe F1：三个流水执行配置，准备与分析速率、潜在收益和准备瓶颈。" width="240">](experimental-browse.md#browse-time) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/atc2025-asterinas-F7.png" alt="Asterinas F7：OSTD TCB与非TCB代码量增长，实线点与虚线预测延伸到2027。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/osdi2026-bodega-F7.png" alt="Bodega F7：两种五节点网络，WAN CloudLab 和 GEO 模拟网络，边标注双节点 RTT。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/osdi2026-bodega-F8.png" alt="Bodega F8：六面板比较 GEO/WAN 在10%、1%、0%写入下的归一化吞吐与读写延迟，含截断坐标和P99帽。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/atc2025-asterinas-F5.png" alt="Asterinas F5：Nginx文件大小、Redis操作、SQLite测试编号，三组系统配置对照。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/isca-2026-grains-F16.png" alt="GRAINS F16：SSD-G4/G5各三种读段规模、GMean与五种累积配置，含超出轴范围的数值标注。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/isca-2026-grains-F20.png" alt="GRAINS F20：带SeGraM比对的read mapping三种组合，SSD-G4/G5与三种查询规模比较。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
+| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/atc2025-asterinas-F6.png" alt="Asterinas F6：动态映射与池化静态映射下块设备和网络设备带宽。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -21,14 +21,14 @@
 - [缩略图：分解、成本](experimental-browse-analysis.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [选图矩阵：更多原图范例](experimental-selection-examples.md)。
-- [时间序列](experimental-time.md)：29 张完整原图。
+- [时间序列](experimental-time.md)：30 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：52 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
-- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：15 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：21 张完整原图。
+- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：16 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：22 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：27 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -212,6 +212,9 @@
 
 <a id="sage-f1"></a>
 [sage-f1](experimental-time.md#sage-f1)
+
+<a id="asterinas-f7"></a>
+[asterinas-f7](experimental-time.md#asterinas-f7)
 
 <a id="looppoint-f5"></a>
 [looppoint-f5](experimental-validation.md#looppoint-f5)
@@ -1305,6 +1308,9 @@
 <a id="bodega-f8"></a>
 [bodega-f8](experimental-sensitivity-reliability.md#bodega-f8)
 
+<a id="asterinas-f5"></a>
+[asterinas-f5](experimental-sensitivity-reliability.md#asterinas-f5)
+
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)
 
@@ -1367,6 +1373,9 @@
 
 <a id="grains-f20"></a>
 [grains-f20](experimental-cost-continued.md#grains-f20)
+
+<a id="asterinas-f6"></a>
+[asterinas-f6](experimental-cost-continued.md#asterinas-f6)
 
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)

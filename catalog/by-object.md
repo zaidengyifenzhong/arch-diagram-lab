@@ -48,6 +48,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [运行时与调度系统](#experimental-object-运行时与调度系统) | 1／3 | 1／4 | Fix: externalizing network I/O in serverless computing · [F7](../docs/experimental-cost.md#fix-f7) |
 | [模拟器与仿真平台](#experimental-object-模拟器与仿真平台) | 4／38 | 8／39 | Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints · [F5](../docs/experimental-validation.md#looppoint-f5) |
 | [RTL验证、生成与修复工具](#experimental-object-rtl验证、生成与修复工具) | 1／2 | 1／5 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-components.md#vcxlgen-f13) |
+| [操作系统、内存分配与硬件管理层](#experimental-object-操作系统、内存分配与硬件管理层) | 1／3 | 0／0 | ASTERINAS: A Linux ABI-Compatible, Rust-Based Framekernel OS with a Small and Sound TCB · [F5](../docs/experimental-sensitivity-reliability.md#asterinas-f5) |
 | [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 4／30 | 4／22 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-cost.md#redon-f11) |
 | [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 1／10 | 2／17 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-components.md#crest-f14) |
 | [文件、存储与缓存软件](#experimental-object-文件、存储与缓存软件) | 0／0 | 3／28 | A Logically Disaggregated Cache for Replicated Storage Systems · [F10](../docs/experimental-sensitivity.md#ldc-f10) |
@@ -67,7 +68,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 - [运行时与调度系统（8 篇）](#object-运行时与调度系统) · 含实验原图
 - [模拟器与仿真平台（12 篇）](#object-模拟器与仿真平台) · 含实验原图
 - [RTL验证、生成与修复工具（6 篇）](#object-rtl验证、生成与修复工具) · 含实验原图
-- [操作系统、内存分配与硬件管理层（3 篇）](#object-操作系统、内存分配与硬件管理层)
+- [操作系统、内存分配与硬件管理层（3 篇）](#object-操作系统、内存分配与硬件管理层) · 含实验原图
 - [并发与故障语义模型（1 篇）](#object-并发与故障语义模型)
 - [专用加速器与可重构/存内计算平台（11 篇）](#object-专用加速器与可重构-存内计算平台) · 含实验原图
 - [内存保护与资源隔离构件（3 篇）](#object-内存保护与资源隔离构件)
@@ -248,6 +249,14 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | Cxlalloc: Safe and Efficient Memory Allocation for a CXL Pod<br>`asplos-2026-cxlalloc` | cxlalloc CXL共享内存分配器 | [F1](../gallery/papers/asplos-2026-cxlalloc.md#f1) · [F2](../gallery/papers/asplos-2026-cxlalloc.md#f2) · [F3](../gallery/papers/asplos-2026-cxlalloc.md#f3) · [F4](../gallery/papers/asplos-2026-cxlalloc.md#f4) · [F5](../gallery/papers/asplos-2026-cxlalloc.md#f5) · [F6](../gallery/papers/asplos-2026-cxlalloc.md#f6) | 无独立导读 |
 | ASTERINAS: A Linux ABI-Compatible, Rust-Based Framekernel OS with a Small and Sound TCB<br>`atc2025-asterinas` | Asterinas Rust framekernel操作系统 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-atc2025-asterinas) |
 | μShell: A Microkernel-based FPGA Shell Architecture<br>`osdi2026-mushell` | 模块化FPGA shell及其管理层 | 未收录 | [图号级导读](../catalog/README.md#reading-guide-osdi2026-mushell) |
+
+<a id="experimental-object-操作系统、内存分配与硬件管理层"></a>
+
+### 固定样本实验原图（独立轨道，不改变覆盖口径）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **ASTERINAS: A Linux ABI-Compatible, Rust-Based Framekernel OS with a Small and Sound TCB**<br>唯一 ID：`atc2025-asterinas`<br>arXiv:2506.03876v1, 4 June 2025; 17-page preprint, not asserted publisher-identical; authors in PDF order | [F5](../docs/experimental-sensitivity-reliability.md#asterinas-f5) · [F6](../docs/experimental-cost-continued.md#asterinas-f6) · [F7](../docs/experimental-time.md#asterinas-f7) | 未收录同版机制原图 |
 
 <a id="object-并发与故障语义模型"></a>
 

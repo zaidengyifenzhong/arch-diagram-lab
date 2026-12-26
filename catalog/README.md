@@ -250,6 +250,8 @@ F9 是非优化例子：模拟阵列按输入位片产生部分积，数字阵�
 
 来源链接用于定位；不据此声称与出版社版本字节、图号或排版一致。
 
+独立实验轨另取 [17页 arXiv v1](https://arxiv.org/abs/2506.03876v1)（CC BY 4.0），收录 [F5 应用吞吐／延迟](../docs/experimental-sensitivity-reliability.md#asterinas-f5)、[F6 IOMMU策略开销](../docs/experimental-cost-continued.md#asterinas-f6)、[F7 代码量历史与外推](../docs/experimental-time.md#asterinas-f7) 三张完整原图，保留正式版目录身份与原文链接，不互换物理页或许可。
+
 <a id="reading-guide-atc2025-fide"></a>
 
 ## FiDe: Reliable and Fast Crash Failure Detection to Boost Datacenter Coordination

@@ -573,3 +573,22 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 当一个优化改变流水瓶颈，使用共享时间方向与相同阶段配色，将阶段速率放在图例，并用理想配置说明潜力；若需精确时长，另给带刻度实测图。 对读 [SAGe 编码与硬件边界](design-data-paths.md#sage-encoding-before-hardware)。
 
 </details>
+
+<a id="asterinas-f7"></a>
+## 原图卡：Asterinas：实测代码量历史与拟合外推
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Asterinas F7：OSTD TCB与非TCB代码量增长，实线点与虚线预测延伸到2027。](../experimental/assets/atc2025-asterinas-F7.png)](../experimental/assets/atc2025-asterinas-F7.png)
+
+**F7，物理 p12，arXiv:2506.03876v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#asterinas-f7) · [原文](https://arxiv.org/pdf/2506.03876v1#page=12)。
+
+**先看图：** 2027年的绿线是否代表已经测得的代码量？
+
+<details><summary>核对答案与选图建议</summary>
+
+可见实线带点为截至约2025年初的历史样本，之后浅色虚线延伸到2027年。§6.2.2说明曲线拟合用于预期趋势，并没有2027的实测记录；纵轴KLoC为代码量，不是性能或漏洞概率。§6.2.1中表9以Linked Code Size度量运行时TCB，不能从F7两个代码库曲线的比例直接重算表9的14.0%。
+
+**数据 → 画法：** 用标记加实线表示历史记录，虚线区别模型外推；若展示预测，另说明拟合与置信边界（若原文未报告则不擅自补造）。 另见 [正式版的架构图导读](../catalog/README.md#reading-guide-atc2025-asterinas)，其物理页与预印本不同。
+
+</details>
