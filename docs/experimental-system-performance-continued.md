@@ -229,3 +229,41 @@ F4纵轴为各自样本累计比例，横轴对数token数，颜色区分五个t
 **数据 → 画法：** 有不同单次工作量的系统，扫描片长时同时说明物理时间和次数；以阈值线及代价条件说明区间而不只报单点收益。 对读 [QTSS 的本地控制与区域机制](design-systems-continued.md#case-qtss)。
 
 </details>
+
+<a id="tensorbridge-f1"></a>
+## 原图卡：TensorBridge F1｜批大小与前缀长度下的解码时间组成
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两个模型各批大小成对100%堆叠柱](../experimental/assets/arxiv-2026-tensorbridge-F1.png)](../experimental/assets/arxiv-2026-tensorbridge-F1.png)
+
+**F1，物理 p2，arXiv:2612.39491v1，样本外预印本；与非实验轨同一精确PDF。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-tensorbridge.md#tensorbridge-f1) · [原文](https://arxiv.org/pdf/2612.39491v1#page=2)。
+
+**先看图：** 同一batch下一左一右两根柱都等高，是否表示绝对解码时间相同？
+
+<details><summary>核对答案与选图建议</summary>
+
+F1图注及§2.1：vLLM decode-phase推理时间分GEMM、attention、others；两模型每个batch左柱输入前缀128，右柱1024。纵轴Ratio 0–1，各柱按自身总时间归一化；GEMM占比大于70%是优化动机，不能由堆叠高度推导两个前缀的绝对GEMM时间相同或相反，须另报总时长。
+
+**数据 → 画法：** 份额组成用100%堆叠，成对配置必须在局部图例明确；若结论含绝对时间，应另提供总量。 对读 [TensorBridge 的目标GPU与位域/流水线设计](design-specialized-continued.md#case-tensorbridge)。
+
+</details>
+
+<a id="tensorbridge-f6"></a>
+## 原图卡：TensorBridge F6｜正常FP编码的逐案例误差与组合矩阵
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![FPMA三个误差案例及2×8尾数组合误差矩阵](../experimental/assets/arxiv-2026-tensorbridge-F6.png)](../experimental/assets/arxiv-2026-tensorbridge-F6.png)
+
+**F6，物理 p7，arXiv:2612.39491v1，样本外预印本；与非实验轨同一精确PDF。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-tensorbridge.md#tensorbridge-f6) · [原文](https://arxiv.org/pdf/2612.39491v1#page=7)。
+
+**先看图：** 右边矩阵的五个深色格能否解释为实际模型31.25%的权重误差？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2.2的正常E4M3×E2M1计算分析：16个尾数组合中5种发生1 ULP偏差，左边三例分别是精确、不能精确表示时与round-to-even不同、可表示但近似少1 ULP。格子等数不是实际模型输入概率；作者另枚举全部4096编码对，预处理后1584对进入bridge，1092精确、484差1 ULP，subnormal例外另见§4.2.3（这些集合含不同输入条件，不能将数字按图例直接推为模型精度）。F6是计算/枚举误差证据，不是硬件精度测量或任务准确率。
+
+**数据 → 画法：** 对有限编码状态可用案例和全组合误差矩阵明确适用域，注明值域、误差单位和是否按工作负载频率加权。 对读 [TensorBridge 的目标GPU与位域/流水线设计](design-specialized-continued.md#case-tensorbridge)。
+
+</details>

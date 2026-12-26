@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **144 个案例、383 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **145 个案例、390 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -10,9 +10,9 @@
 
 | 问题入口 | 一张原图预览 |
 |---|---|
-| [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2026-nexkv-F1-88432aab0c4ed9aa.png" alt="计算节点与 SmartNIC 管理 JBOF 的连接图" width="240">](design-browse.md#browse-hardware-tool) |
-| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-qtss-F3-97d9d0436f961248.png" alt="IBM Heron r2和Nighthawk r2拓扑上的半tile、unit tile、合并块与buffer qubit" width="240">](design-browse.md#browse-structure) |
-| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-qtss-F1-74a2b56feaf599b2.png" alt="用户、编译服务器、设备本地运行时、FPGA控制器及云端备用路径" width="240">](design-browse.md#browse-flow) |
+| [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2026-tensorbridge-F3-19d187e5149da468.png" alt="GEMM tile到CTA、SM和载入、反量化、MMA三级" width="240">](design-browse.md#browse-hardware-tool) |
+| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-tensorbridge-F5-a38d3667ed242cf3.png" alt="原编码FPMA可能溢出与预折叠scale的位域对比" width="240">](design-browse.md#browse-structure) |
+| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-tensorbridge-F4-a7e99b4e74d4a87d.png" alt="Marlin、LiquidGEMM与CUTLASS反量化及MMA的三条路径" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-naviq-F3-66f04f0b072db5a8.png" alt="RTL输入经Verilator编译、设计AST解析、层级信息和C++ shim生成，Gem5 build flow产生模拟器可执行文件" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-foldsim-F6-198e732f868fe281.png" alt="VM manager、paged registers和HBM memory rows、宿主周期内分页预取及延迟气泡" width="240">](design-browse-runtime.md#browse-state-cards) |
 | [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-fedsim-F1-6a35dd4a0d8adcb7.png" alt="实验配置、协议层、Ray工作池、评价围绕离散事件调度器" width="240">](design-browse-runtime.md#browse-simulation-cards) |
@@ -24,7 +24,7 @@
 - [硬件组织、接口与工作划分](design-organization.md)：67 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
-- [数据域、专用系统与验证（续）](design-specialized-continued.md)：5 张完整原图卡。
+- [数据域、专用系统与验证（续）](design-specialized-continued.md)：12 张完整原图卡。
 - [数据表示、存储层次与处理路径](design-data-paths.md)：68 张完整原图卡。
 - [仿真框架、目标模型与执行平台](design-simulators.md)：39 张完整原图卡。
 
@@ -1025,6 +1025,9 @@
 
 <a id="case-duet"></a>
 [case-duet](design-specialized-continued.md#case-duet)
+
+<a id="case-tensorbridge"></a>
+[case-tensorbridge](design-specialized-continued.md#case-tensorbridge)
 
 <a id="grains-background-mapping"></a>
 [grains-background-mapping](design-data-paths.md#grains-background-mapping)

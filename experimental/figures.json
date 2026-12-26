@@ -12965,6 +12965,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.3/5.4.2：实测控制器，RR下29电路都已排队，两面板250µs/1µs repetition delay，横轴对数且范围不同。单槽100 shots时间片间占比分别2.5%与35%；双槽在当前片运行时加载下片，若写操作及时完成，切换硬件成本116ns。虚线标记双槽开销占比持续低于1%的shot数，作者指出两者对应约3ms脉冲时间，不是10和300个shot本身有相同总长。双槽额外占用每核内存，且到达或停机最迟多一片生效；占比低不保证响应/完成时延都最优。"
+    },
+    {
+      "id": "arxiv-2026-tensorbridge-f1",
+      "source_id": "arxiv-2026-tensorbridge",
+      "figure": "F1",
+      "physical_page": 2,
+      "asset": "assets/arxiv-2026-tensorbridge-F1.png",
+      "sha256": "60c8a2a1895f3bfc818ad185b14c418b4fba3f92fde09b3b95185c48015f3f23",
+      "width": 1446,
+      "height": 560,
+      "crop_box_pdf_points": [
+        317,
+        73,
+        558,
+        166.2
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F1图注及§2.1：vLLM decode-phase推理时间分GEMM、attention、others；两模型每个batch左柱输入前缀128，右柱1024。纵轴Ratio 0–1，各柱按自身总时间归一化；GEMM占比大于70%是优化动机，不能由堆叠高度推导两个前缀的绝对GEMM时间相同或相反，须另报总时长。"
+    },
+    {
+      "id": "arxiv-2026-tensorbridge-f6",
+      "source_id": "arxiv-2026-tensorbridge",
+      "figure": "F6",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-tensorbridge-F6.png",
+      "sha256": "243cfe169f9ce8d46799d46fd2706ac74d7fe152a4c1c9704f05a242b9d68340",
+      "width": 1452,
+      "height": 346,
+      "crop_box_pdf_points": [
+        53,
+        443,
+        295,
+        500.6
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2.2的正常E4M3×E2M1计算分析：16个尾数组合中5种发生1 ULP偏差，左边三例分别是精确、不能精确表示时与round-to-even不同、可表示但近似少1 ULP。格子等数不是实际模型输入概率；作者另枚举全部4096编码对，预处理后1584对进入bridge，1092精确、484差1 ULP，subnormal例外另见§4.2.3（这些集合含不同输入条件，不能将数字按图例直接推为模型精度）。F6是计算/枚举误差证据，不是硬件精度测量或任务准确率。"
     }
   ],
   "sources": {
@@ -15165,6 +15203,25 @@
       "sha256": "53211ff6174fa8aacded7656371d42e1ac420a285f66fd3e738f6cbee4d8c178",
       "license_evidence": "Exact v1 abstract page declares CC BY 4.0; F4–F6 inspected.",
       "modifications": "Complete F4–F6 cropped at 432 dpi, captions excluded; no redraw.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-tensorbridge": {
+      "title": "TensorBridge: Bridging Microscaled FP4 Weights to FP8 Tensor Cores for LLM Serving",
+      "authors": [
+        "Jiaxiang Zou",
+        "Yonghao Chen",
+        "Rui Meng",
+        "Ruilong Wu",
+        "Xinyu Chen"
+      ],
+      "version": "arXiv:2612.39491v1 (2026)",
+      "doi": "10.48550/arXiv.2612.39491",
+      "url": "https://arxiv.org/pdf/2612.39491v1",
+      "bytes": 1550141,
+      "sha256": "6c228988b30311278a0f931377fe0c028f56c198e592ebbba14ef6c6ad118c3c",
+      "license_evidence": "Exact v1 abstract page declares CC BY 4.0; F1 and F6 inspected.",
+      "modifications": "Whole F1 and F6 cropped at 432 dpi; captions excluded; no redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

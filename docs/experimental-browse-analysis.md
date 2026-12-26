@@ -11,6 +11,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **TensorBridge F1｜批大小与前缀长度下的解码时间组成**<br>[<img src="../experimental/assets/arxiv-2026-tensorbridge-F1.png" alt="两个模型各批大小成对100%堆叠柱" width="260">](../experimental/assets/arxiv-2026-tensorbridge-F1.png)<br>[读法](experimental-system-performance-continued.md#tensorbridge-f1) · [署名](../experimental/credits-arxiv-2026-tensorbridge.md#tensorbridge-f1) | 份额组成用100%堆叠，成对配置必须在局部图例明确；若结论含绝对时间，应另提供总量。 |
 | **QTSS F5｜一次准入与每片切换两种控制开销**<br>[<img src="../experimental/assets/arxiv-2026-qtss-F5.png" alt="按作业及按时间片的水平分解柱，附切换P99刻度" width="260">](../experimental/assets/arxiv-2026-qtss-F5.png)<br>[读法](experimental-system-performance-continued.md#qtss-f5) · [署名](../experimental/credits-arxiv-2026-qtss.md#qtss-f5) | 对同一系统的固定与循环开销分面，并在标题写明频次、负载状态与统计量；尾部以独立刻线表示，不加到均值堆叠。 |
 | **FedSim F4｜相同区域结果的不同聚合分母**<br>[<img src="../experimental/assets/arxiv-2026-fedsim-F4.png" alt="四地区及两种聚合的三seed配对精度差点图" width="260">](../experimental/assets/arxiv-2026-fedsim-F4.png)<br>[读法](experimental-simulator-validation.md#fedsim-f4) · [署名](../experimental/credits-arxiv-2026-fedsim.md#fedsim-f4) | 区域/群体效应保留配对散点和零参考线，紧接两种汇总并写出权重；百分点与相对百分比明确区分。 |
 | **NexKV F13｜prefill 等待占 TTFT 的二维对比**<br>[<img src="../experimental/assets/arxiv-2026-nexkv-F13.png" alt="Qwen3-30B-A3B两种配置的等待占比矩阵" width="260">](../experimental/assets/arxiv-2026-nexkv-F13.png)<br>[读法](experimental-system-performance-continued.md#nexkv-f13) · [署名](../experimental/credits-arxiv-2026-nexkv.md#nexkv-f13) | 归因图保持与总性能图同一参数格；标明百分比各自分母，必要时另报数值时长。 |

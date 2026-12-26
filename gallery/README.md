@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**118篇 / 484个非实验图示条目（481个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**119篇 / 491个非实验图示条目（488个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -642,3 +642,8 @@ CPU/GPU处理器与执行构件 · VR-Pipe GPU固定功能图形流水线 · 6�
 运行时与调度系统 · 量子处理器的设备本地时分共享、门调度与区域映射 · 3张
 
 [![用户、编译服务器、设备本地运行时、FPGA控制器及云端备用路径](assets/arxiv-2026-qtss-F1-74a2b56feaf599b2.png)](papers/arxiv-2026-qtss.md#f1)
+
+## [TensorBridge](papers/arxiv-2026-tensorbridge.md)
+矩阵与张量计算内核 · Hopper GPU 上原生 NVFP4 权重到 FP8 Tensor Core 的寄存器桥接与矩阵内核 · 7张
+
+[![GEMM tile到CTA、SM和载入、反量化、MMA三级](assets/arxiv-2026-tensorbridge-F3-19d187e5149da468.png)](papers/arxiv-2026-tensorbridge.md#f3)

@@ -2,16 +2,16 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **681 张实验原图（108 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **683 张实验原图（109 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-fedsim-F3.png" alt="不同客户端分配下准确率随虚拟时间变化，标明等工作量与等时间" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-nexkv-F14.png" alt="BF2实测与BF4模拟检索吞吐双面板" width="240">](experimental-browse.md#browse-validation) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-tensorbridge-F6.png" alt="FPMA三个误差案例及2×8尾数组合误差矩阵" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-qtss-F6.png" alt="两种重复延迟下单槽与双槽的时间片间占比曲线" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-qtss-F5.png" alt="按作业及按时间片的水平分解柱，附切换P99刻度" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-tensorbridge-F1.png" alt="两个模型各批大小成对100%堆叠柱" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-duet-F14.png" alt="三LLM和geo mean的异构无/有流水线与Duet-O速度比，箭头相对有流水线异构" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
@@ -36,7 +36,7 @@
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：56 张完整原图。
 - [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
 - [系统性能、通信与硬件开销](experimental-system-performance.md)：63 张完整原图。
-- [系统性能、通信与硬件开销（续）](experimental-system-performance-continued.md)：12 张完整原图。
+- [系统性能、通信与硬件开销（续）](experimental-system-performance-continued.md)：14 张完整原图。
 - [LLM推理仿真与多层验证](experimental-simulator-validation.md)：47 张完整原图。
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：13 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
@@ -2273,6 +2273,12 @@
 
 <a id="qtss-f6"></a>
 [qtss-f6](experimental-system-performance-continued.md#qtss-f6)
+
+<a id="tensorbridge-f1"></a>
+[tensorbridge-f1](experimental-system-performance-continued.md#tensorbridge-f1)
+
+<a id="tensorbridge-f6"></a>
+[tensorbridge-f6](experimental-system-performance-continued.md#tensorbridge-f6)
 
 <a id="tokensimv3-f7"></a>
 [tokensimv3-f7](experimental-simulator-validation.md#tokensimv3-f7)

@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 144 个案例、383 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 145 个案例、390 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -25,6 +25,7 @@
 
 | 目标硬件的组件与互连 | 仿真模型功能与工具流程 |
 |---|---|
+| **为什么图同时保留队列中的CTA与执行中的CTA？数字1、2、3表示什么？**<br>[<img src="../gallery/assets/arxiv-2026-tensorbridge-F3-19d187e5149da468.png" alt="GEMM tile到CTA、SM和载入、反量化、MMA三级" width="240">](../gallery/papers/arxiv-2026-tensorbridge.md#f3)<br>[F3 · p4 · 完整图与署名](../gallery/papers/arxiv-2026-tensorbridge.md#f3) · [读法](design-specialized-continued.md#case-tensorbridge) | 全局映射→计算节点内部放大→路径编号，先回答算子在哪里执行，再解释其延迟与重叠。 |
 | **绿色和橙色两个框的边界分别是什么？谁负责存储侧管理？**<br>[<img src="../gallery/assets/arxiv-2026-nexkv-F1-88432aab0c4ed9aa.png" alt="计算节点与 SmartNIC 管理 JBOF 的连接图" width="240">](../gallery/papers/arxiv-2026-nexkv.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/arxiv-2026-nexkv.md#f1) · [读法](design-systems-continued.md#case-nexkv) | 硬件抽象首图先划节点边界、保留跨边界协议，之后单独交代实验配置差异。 |
 | **图里的芯粒和 NoI 是模拟软件模块，还是目标硬件？这些方块是不是 §V 每一项实验的芯粒配置？**<br>[<img src="../gallery/assets/arxiv-2025-chipsim-F1-fdda80a12f17c4aa.png" alt="非mesh芯粒系统抽象：芯粒、NoI、interposer、ReRAM、SRAM" width="240">](../gallery/papers/arxiv-2025-chipsim.md#f1)<br>[F1 · p1 · 完整图与署名](../gallery/papers/arxiv-2025-chipsim.md#f1) · [读法](design-simulators.md#chipsim-target-vs-engine) | 仿真论文的目标硬件图先画系统封装、通信媒质与不同资源，标示抽象边界；不把执行模拟的软件运行实体混进去。 |
 | **不同HBM布置的二维网格最远跳数示意**<br>[<img src="../gallery/assets/arxiv-2024-chiplet-gym-F4-642707cba2ef3d58.png" alt="Chiplet-Gym F4：四种AI芯粒与HBM布置，标出示例最远路径7、7、6、3 hops。" width="240">](../gallery/papers/arxiv-2024-chiplet-gym.md#f4)<br>[F4 · p5 · 来源与许可](../gallery/papers/arxiv-2024-chiplet-gym.md#f4) · [读法](design-specialized.md#chiplet-gym-hardware-tool-boundary) | **设计空间优化器与解析评估器的迭代流程**<br>[<img src="../gallery/assets/arxiv-2024-chiplet-gym-F6-d99e389194ec010d.png" alt="Chiplet-Gym F6：设计空间与约束进入RL/SA优化器，解析模拟器调用吞吐、能耗、成本模型，判断收敛后输出配置。" width="240">](../gallery/papers/arxiv-2024-chiplet-gym.md#f6)<br>[F6 · p8 · 来源与许可](../gallery/papers/arxiv-2024-chiplet-gym.md#f6) · [读法](design-specialized.md#chiplet-gym-hardware-tool-boundary) |
@@ -51,6 +52,9 @@
 
 | 原图 | 原图 |
 |---|---|
+| **右侧的0x1C减法为什么不是直接对实数scale减去28？**<br>[<img src="../gallery/assets/arxiv-2026-tensorbridge-F5-a38d3667ed242cf3.png" alt="原编码FPMA可能溢出与预折叠scale的位域对比" width="240">](../gallery/papers/arxiv-2026-tensorbridge.md#f5)<br>[F5 · p6 · 完整图与署名](../gallery/papers/arxiv-2026-tensorbridge.md#f5) · [读法](design-specialized-continued.md#case-tensorbridge) | 位域图明确左边实数语义、右边编码操作的区别，并用局部异常和后续误差证据核对。 |
+| **Y转置等式在图中对应哪两种操作数位置？是不是为了先执行一次物理矩阵转置？**<br>[<img src="../gallery/assets/arxiv-2026-tensorbridge-F8-9cbf3cf490cff1cb.png" alt="WGMMA warp分工、权重与激活的转置索引映射" width="240">](../gallery/papers/arxiv-2026-tensorbridge.md#f8)<br>[F8 · p8 · 完整图与署名](../gallery/papers/arxiv-2026-tensorbridge.md#f8) · [读法](design-specialized-continued.md#case-tensorbridge) | 矩阵映射同时画逻辑等式和warp分工，指示访问轴；若没有实际数据搬移，不用箭头暗示额外复制。 |
+| **64个输出tile对应60个SM时，为何末波利用率低？**<br>[<img src="../gallery/assets/arxiv-2026-tensorbridge-F10-a2e12dbc2553da75.png" alt="输出tile足够、不足以及部分末波时采用不同调度策略" width="240">](../gallery/papers/arxiv-2026-tensorbridge.md#f10)<br>[F10 · p10 · 完整图与署名](../gallery/papers/arxiv-2026-tensorbridge.md#f10) · [读法](design-specialized-continued.md#case-tensorbridge) | 以满波、欠填和残尾三种离散结构解释何时选择并行策略，同时表达恢复占用的附加代价；性能需测量。 |
 | **红、绿、蓝框是三种硬件类型还是资源分配粒度？灰色点是否必然永远不使用？**<br>[<img src="../gallery/assets/arxiv-2026-qtss-F3-97d9d0436f961248.png" alt="IBM Heron r2和Nighthawk r2拓扑上的半tile、unit tile、合并块与buffer qubit" width="240">](../gallery/papers/arxiv-2026-qtss.md#f3)<br>[F3 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-qtss.md#f3) · [读法](design-systems-continued.md#case-qtss) | 在同一底层连接图上叠逻辑区域和隔离边界，标明何时映射变化；不能只以线长推断门耗时或噪声。 |
 | **每个地区框中的25/70或25/10代表什么？连线上的毫秒值是单程还是RTT？**<br>[<img src="../gallery/assets/arxiv-2026-fedsim-F2-e606504e84bdd953.png" alt="Geo-4R层级聚合与全互连区域服务器拓扑" width="240">](../gallery/papers/arxiv-2026-fedsim.md#f2)<br>[F2 · p6 · 完整图与署名](../gallery/papers/arxiv-2026-fedsim.md#f2) · [读法](design-simulators.md#case-fedsim) | 拓扑对比保持节点名称与客户端配置一致，边注明单程延迟、图注补带宽条件；实验结果必须对应具体场景而非按外观推定。 |
 | **图中哪些资源承担上下文选择，哪些提供数据移动路径？**<br>[<img src="../gallery/assets/arxiv-2026-nexkv-F2-7a2d609fcb244a46.png" alt="ARM、DRAM、加速器与PCIe和RDMA接口" width="240">](../gallery/papers/arxiv-2026-nexkv.md#f2)<br>[F2 · p3 · 完整图与署名](../gallery/papers/arxiv-2026-nexkv.md#f2) · [读法](design-systems-continued.md#case-nexkv) | 节点放大图保持硬件资源、控制接口和数据接口之间的关系，避免把方框面积误认作芯片面积。 |
@@ -110,6 +114,9 @@
 
 | 原图 | 原图 |
 |---|---|
+| **三条路径共享哪些阶段，数据位宽差别发生在何处？**<br>[<img src="../gallery/assets/arxiv-2026-tensorbridge-F4-a7e99b4e74d4a87d.png" alt="Marlin、LiquidGEMM与CUTLASS反量化及MMA的三条路径" width="240">](../gallery/papers/arxiv-2026-tensorbridge.md#f4)<br>[F4 · p4 · 完整图与署名](../gallery/papers/arxiv-2026-tensorbridge.md#f4) · [读法](design-specialized-continued.md#case-tensorbridge) | 对比图采用相同阶段边界和数据位宽标签；算法差别沿数据通路可追踪，而不通过颜色暗示性能高低。 |
+| **为何右侧掩码分支从原始打包字出发，而不是等FP8字节生成后再检测？**<br>[<img src="../gallery/assets/arxiv-2026-tensorbridge-F7-3d31d306d357d785.png" alt="并行FPMA解包加scale路径及SNC零检测掩码" width="240">](../gallery/papers/arxiv-2026-tensorbridge.md#f7)<br>[F7 · p8 · 完整图与署名](../gallery/papers/arxiv-2026-tensorbridge.md#f7) · [读法](design-specialized-continued.md#case-tensorbridge) | 位操作流水分支保持lane名和位宽一致，明确何处汇合，画出掩码且不过度依赖颜色。 |
+| **steady-state阶段为何在MMA(k)期间先装载更后面的slice？**<br>[<img src="../gallery/assets/arxiv-2026-tensorbridge-F9-8e2b288d35b24179.png" alt="TMA共享内存、S2R、ALU和Tensor Core活动及barrier" width="240">](../gallery/papers/arxiv-2026-tensorbridge.md#f9)<br>[F9 · p9 · 完整图与署名](../gallery/papers/arxiv-2026-tensorbridge.md#f9) · [读法](design-specialized-continued.md#case-tensorbridge) | 多泳道时序图标出初始和稳态、读数据/算术/发射及barrier依赖；相邻编号应严格区分stage与slice。 |
 | **哪些框是每作业一次，哪些是每个时间片执行？云端和本地FPGA为何并列？**<br>[<img src="../gallery/assets/arxiv-2026-qtss-F1-74a2b56feaf599b2.png" alt="用户、编译服务器、设备本地运行时、FPGA控制器及云端备用路径" width="240">](../gallery/papers/arxiv-2026-qtss.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/arxiv-2026-qtss.md#f1) · [读法](design-systems-continued.md#case-qtss) | 将边界、执行频次和备用实现放在同一总图，相邻流程不必代表串行执行；实际平台条件另列。 |
 | **为什么CZ时长从2变3，锚点门仍相同但开始时间表变了？**<br>[<img src="../gallery/assets/arxiv-2026-qtss-F2-e5ba8114379870a0.png" alt="同一量子门程序在CZ为两单位和三单位位置的调度对比" width="240">](../gallery/papers/arxiv-2026-qtss.md#f2)<br>[F2 · p4 · 完整图与署名](../gallery/papers/arxiv-2026-qtss.md#f2) · [读法](design-systems-continued.md#case-qtss) | 用上下同一时间尺度并排展示变化前后，保持门类型标识、显式列变化的数据表，让读者看清机制不变量。 |
 | **主机的带宽预算与存储端的选择如何接起来？**<br>[<img src="../gallery/assets/arxiv-2026-nexkv-F5-ed96556399222822.png" alt="宿主调度及双带宽需求追踪器、SmartNIC上下文管理" width="240">](../gallery/papers/arxiv-2026-nexkv.md#f5)<br>[F5 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-nexkv.md#f5) · [读法](design-systems-continued.md#case-nexkv) | 把控制决策和大数据路径分开表达，并标出两个争用域，而非只画一个远端KV方框。 |

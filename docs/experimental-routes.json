@@ -742,6 +742,8 @@
   "qtss-f4": "docs/experimental-system-performance-continued.md#qtss-f4",
   "qtss-f5": "docs/experimental-system-performance-continued.md#qtss-f5",
   "qtss-f6": "docs/experimental-system-performance-continued.md#qtss-f6",
+  "tensorbridge-f1": "docs/experimental-system-performance-continued.md#tensorbridge-f1",
+  "tensorbridge-f6": "docs/experimental-system-performance-continued.md#tensorbridge-f6",
   "tokensimv3-f7": "docs/experimental-simulator-validation.md#tokensimv3-f7",
   "tokensimv3-f8": "docs/experimental-simulator-validation.md#tokensimv3-f8",
   "tokensimv3-f9": "docs/experimental-simulator-validation.md#tokensimv3-f9",

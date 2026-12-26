@@ -230,3 +230,5 @@
 | QTSS F4｜优先级／权重与响应、完成时延的差异 | 有序服务类别可画并列同尺度曲线，显式区分响应和完成的端点定义；不要把优先级数值直接当连续物理量。 | [QTSS F4](experimental-system-performance-continued.md#qtss-f4) |
 | QTSS F5｜一次准入与每片切换两种控制开销 | 对同一系统的固定与循环开销分面，并在标题写明频次、负载状态与统计量；尾部以独立刻线表示，不加到均值堆叠。 | [QTSS F5](experimental-system-performance-continued.md#qtss-f5) |
 | QTSS F6｜控制器双槽装载与两类shot间隔的时间片扫描 | 有不同单次工作量的系统，扫描片长时同时说明物理时间和次数；以阈值线及代价条件说明区间而不只报单点收益。 | [QTSS F6](experimental-system-performance-continued.md#qtss-f6) |
+| TensorBridge F1｜批大小与前缀长度下的解码时间组成 | 份额组成用100%堆叠，成对配置必须在局部图例明确；若结论含绝对时间，应另提供总量。 | [TensorBridge F1](experimental-system-performance-continued.md#tensorbridge-f1) |
+| TensorBridge F6｜正常FP编码的逐案例误差与组合矩阵 | 对有限编码状态可用案例和全组合误差矩阵明确适用域，注明值域、误差单位和是否按工作负载频率加权。 | [TensorBridge F6](experimental-system-performance-continued.md#tensorbridge-f6) |

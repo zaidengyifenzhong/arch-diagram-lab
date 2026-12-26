@@ -86,3 +86,120 @@ F3 对比的是资源归属：异构两设备分别按峰值计算或带宽配�
 **选图建议：** 将方案以同一row轴对齐，把可重用边界的union独立表示；布局图与性能/成本图分开。
 
 </details>
+
+<a id="case-tensorbridge"></a>
+## 145. TensorBridge：从执行层级到字节布局、warp流水线与CTA调度
+
+精确预印本 v1 共14幅编号图，当前收录F3–F5、F7–F10非实验原图与F1、F6定量证据，F11–F14待收录。[F2 原文 p3](https://arxiv.org/pdf/2612.39491v1#page=3)是示意roofline和H100/H200规格表，没有完整数值刻度或被测工作点，保留原文链接，不计实验原图。论文页眉会议字样不作为独立核实的正式发表证据。
+
+### F3：目标GPU执行构件与局部放大图
+
+[![GEMM tile到CTA、SM和载入、反量化、MMA三级](../gallery/assets/arxiv-2026-tensorbridge-F3-19d187e5149da468.png)](../gallery/papers/arxiv-2026-tensorbridge.md#f3)
+
+*样本外原图 · TensorBridge · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-tensorbridge.md#f3) · [原文](https://arxiv.org/pdf/2612.39491v1#page=4)*
+
+**先看图：** 为什么图同时保留队列中的CTA与执行中的CTA？数字1、2、3表示什么？
+
+<details><summary>核对答案与画法</summary>
+
+§2.3说明输出tile分配给CTA，由调度器安排至SM；局部插图映射1载入（全局内存/L2→SMEM、TMA）、2 CUDA Core在寄存器反量化、3 Tensor Core做MMA。图示两个SM和四个execute CTA仅为执行模型抽象，非物理SM数量、芯片比例或所有阶段串行耗时。
+
+**选图建议：** 全局映射→计算节点内部放大→路径编号，先回答算子在哪里执行，再解释其延迟与重叠。
+
+</details>
+
+### F4：已有混合精度内核数据通路比较图
+
+[![Marlin、LiquidGEMM与CUTLASS反量化及MMA的三条路径](../gallery/assets/arxiv-2026-tensorbridge-F4-a7e99b4e74d4a87d.png)](../gallery/papers/arxiv-2026-tensorbridge.md#f4)
+
+*样本外原图 · TensorBridge · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-tensorbridge.md#f4) · [原文](https://arxiv.org/pdf/2612.39491v1#page=4)*
+
+**先看图：** 三条路径共享哪些阶段，数据位宽差别发生在何处？
+
+<details><summary>核对答案与画法</summary>
+
+§2.3：Marlin前端将紧凑INT4/FP4权重转换为BF16，A16的Tensor Core乘积再转BF16；LiquidGEMM把INT4解包为INT8，INT32结果按通道scale重缩放；CUTLASS通过查表恢复FP8权重给FP8 Tensor Core。三个图保留CUDA/Tensor/CUDA边界，反量化都在MMA之前。它们是作者对代表性已有实现的概括而非同一硬件上观测的cycle trace。
+
+**选图建议：** 对比图采用相同阶段边界和数据位宽标签；算法差别沿数据通路可追踪，而不通过颜色暗示性能高低。
+
+</details>
+
+### F5：数值编码预处理对比图
+
+[![原编码FPMA可能溢出与预折叠scale的位域对比](../gallery/assets/arxiv-2026-tensorbridge-F5-a38d3667ed242cf3.png)](../gallery/papers/arxiv-2026-tensorbridge.md#f5)
+
+*样本外原图 · TensorBridge · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-tensorbridge.md#f5) · [原文](https://arxiv.org/pdf/2612.39491v1#page=6)*
+
+**先看图：** 右侧的0x1C减法为什么不是直接对实数scale减去28？
+
+<details><summary>核对答案与画法</summary>
+
+§4.2.1结合Eq.4说明0x1C=0x14的编码域范围修正+0x08的FPMA identity bias；把scale缩放近似以及偏差在加载时折叠进字节，tensor全局FP32 scale乘6补偿数值因子。这里只画正常路径；低于安全范围的scale组被置零，误差与例外另见F6、表1。内存执行编码变化而原checkpoint文件不重写，不能说所有运算逐位精确。
+
+**选图建议：** 位域图明确左边实数语义、右边编码操作的区别，并用局部异常和后续误差证据核对。
+
+</details>
+
+### F7：寄存器位域解包与零掩码数据流图
+
+[![并行FPMA解包加scale路径及SNC零检测掩码](../gallery/assets/arxiv-2026-tensorbridge-F7-3d31d306d357d785.png)](../gallery/papers/arxiv-2026-tensorbridge.md#f7)
+
+*样本外原图 · TensorBridge · 物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-tensorbridge.md#f7) · [原文](https://arxiv.org/pdf/2612.39491v1#page=8)*
+
+**先看图：** 为何右侧掩码分支从原始打包字出发，而不是等FP8字节生成后再检测？
+
+<details><summary>核对答案与画法</summary>
+
+§4.2.3及F7说明32-bit word含8个FP4权重，左右两路按nibble解包并以byte-domain addition加入prefolded scale；并行PRMT在原packed word识别零marker，同步排列成低/高字节mask，最终AND清除对应真零。这样避免逐lane分支。在SNC中零与subnormal 0.5重新编码，不能仅从示例色块推导所有输入精确性；F6及正文区分normal与subnormal误差。
+
+**选图建议：** 位操作流水分支保持lane名和位宽一致，明确何处汇合，画出掩码且不过度依赖颜色。
+
+</details>
+
+### F8：WGMMA操作数映射与矩阵tile图
+
+[![WGMMA warp分工、权重与激活的转置索引映射](../gallery/assets/arxiv-2026-tensorbridge-F8-9cbf3cf490cff1cb.png)](../gallery/papers/arxiv-2026-tensorbridge.md#f8)
+
+*样本外原图 · TensorBridge · 物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-tensorbridge.md#f8) · [原文](https://arxiv.org/pdf/2612.39491v1#page=8)*
+
+**先看图：** Y转置等式在图中对应哪两种操作数位置？是不是为了先执行一次物理矩阵转置？
+
+<details><summary>核对答案与画法</summary>
+
+§4.3逻辑Y=XWᵀ改用Yᵀ=WXᵀ令反量化的权重走可由寄存器供给的WGMMA A，激活Xᵀ走共享内存的B。转置是索引选择，不是额外物理transpose kernel。示例B_N=B_K=128、四个k32子迭代，两consumer warp-group覆盖两个64行权重tile；token轴随B_M选择。图的矩阵块尺寸不是GPU单元面积。
+
+**选图建议：** 矩阵映射同时画逻辑等式和warp分工，指示访问轴；若没有实际数据搬移，不用箭头暗示额外复制。
+
+</details>
+
+### F9：生产者消费者重叠流水线图
+
+[![TMA共享内存、S2R、ALU和Tensor Core活动及barrier](../gallery/assets/arxiv-2026-tensorbridge-F9-8e2b288d35b24179.png)](../gallery/papers/arxiv-2026-tensorbridge.md#f9)
+
+*样本外原图 · TensorBridge · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-tensorbridge.md#f9) · [原文](https://arxiv.org/pdf/2612.39491v1#page=9)*
+
+**先看图：** steady-state阶段为何在MMA(k)期间先装载更后面的slice？
+
+<details><summary>核对答案与画法</summary>
+
+§4.4区分两级重叠：producer将activation及packed weights/scales送入SMEM；consumer异步发出WGMMA(k)，转换已装载k+1并读取k+2，最多3个WGMMA groups在飞。扩展FP8只驻留寄存器；F9末个MMA框仍写S[0].k0，与邻近S[1]装载/解包不协调，保留原图标注，不擅改为确定的S[1]执行；具体规律以正文为准。横轴仅Time无数值刻度，不能由框宽量化隐藏比例。
+
+**选图建议：** 多泳道时序图标出初始和稳态、读数据/算术/发射及barrier依赖；相邻编号应严格区分stage与slice。
+
+</details>
+
+### F10：CTA分配与尾波利用率方案对比图
+
+[![输出tile足够、不足以及部分末波时采用不同调度策略](../gallery/assets/arxiv-2026-tensorbridge-F10-a2e12dbc2553da75.png)](../gallery/papers/arxiv-2026-tensorbridge.md#f10)
+
+*样本外原图 · TensorBridge · 物理 p10 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-tensorbridge.md#f10) · [原文](https://arxiv.org/pdf/2612.39491v1#page=10)*
+
+**先看图：** 64个输出tile对应60个SM时，为何末波利用率低？
+
+<details><summary>核对答案与画法</summary>
+
+§4.6 Eq.7给出m_b=ceil(M/B_M)、n_b=ceil(N/B_N)、k_b=ceil(K/B_K)，输出tile数m_b n_b，示例64/120≈0.53（两波仅第二波4个tile）。分割尾部K循环能利用空闲CTA槽，却增加部分和、写回与归约代价。60 SM只是图示，H100当前模式132槽。图中Total CTA用BM*BN写法与正文tile计数小写不同，不能按tile边长相乘计算真实CTA数。
+
+**选图建议：** 以满波、欠填和残尾三种离散结构解释何时选择并行策略，同时表达恢复占用的附加代价；性能需测量。
+
+</details>

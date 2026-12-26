@@ -484,7 +484,14 @@
     "arxiv-2026-fedsim-F2-e606504e84bdd953",
     "arxiv-2026-qtss-F1-74a2b56feaf599b2",
     "arxiv-2026-qtss-F2-e5ba8114379870a0",
-    "arxiv-2026-qtss-F3-97d9d0436f961248"
+    "arxiv-2026-qtss-F3-97d9d0436f961248",
+    "arxiv-2026-tensorbridge-F3-19d187e5149da468",
+    "arxiv-2026-tensorbridge-F4-a7e99b4e74d4a87d",
+    "arxiv-2026-tensorbridge-F5-a38d3667ed242cf3",
+    "arxiv-2026-tensorbridge-F7-3d31d306d357d785",
+    "arxiv-2026-tensorbridge-F8-9cbf3cf490cff1cb",
+    "arxiv-2026-tensorbridge-F9-8e2b288d35b24179",
+    "arxiv-2026-tensorbridge-F10-a2e12dbc2553da75"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -523,9 +530,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 118,
-    "entries": 484,
-    "original_figure_entries": 481,
+    "papers": 119,
+    "entries": 491,
+    "original_figure_entries": 488,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1211,6 +1218,19 @@
         1,
         2,
         3
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-tensorbridge",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
       ]
     }
   ]
