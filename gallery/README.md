@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**97篇 / 410个非实验图示条目（407个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**98篇 / 416个非实验图示条目（413个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -537,3 +537,8 @@ CPU/GPU处理器与执行构件 · 现代NVIDIA GPU核心及其Accel-sim微架�
 机器学习训练与推理系统 · Serverless LLM推理的多层checkpoint加载、迁移与启动感知调度 · 5张
 
 [![F1 controller中的request router与loading scheduler、GPU server内推理进程、存储及推理循环。](assets/arxiv-2024-serverlessllm-F1-debcc35bfc34818f.png)](papers/arxiv-2024-serverlessllm.md#f1)
+
+## [Occamy Offload · arXiv v1 · 样本外补充](papers/arxiv-2025-occamy-offload.md)
+专用加速器与可重构/存内计算平台 · Occamy RISC-V异构SoC内的主机offload、互连多播与完成同步 · 6张
+
+[![F1 Distributor、Redistributor、CPU interface与处理元素PE的抽象连接。](assets/arxiv-2025-occamy-offload-F1-5b0f3acc48a676c5.png)](papers/arxiv-2025-occamy-offload.md#f1)

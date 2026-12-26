@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 87 篇、540 张实验原图：其中固定样本论文 38 篇／274 张，样本外 49 篇／266 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的八十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 88 篇、546 张实验原图：其中固定样本论文 38 篇／274 张，样本外 50 篇／272 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的八十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -99,6 +99,7 @@
 | [Parallelizing a modern GPU simulator](credits-arxiv-2025-parallel-gpu.md) | 5 |
 | [HyDRA: Deadline and Reuse-Aware Cacheability for Hardware Accelerators](credits-arxiv-2026-hydra.md) | 15 |
 | [ServerlessLLM: Low-Latency Serverless Inference for Large Language Models](credits-arxiv-2024-serverlessllm.md) | 7 |
+| [Taming Offload Overheads in a Massively Parallel Open-Source RISC-V MPSoC: Analysis and Optimization](credits-arxiv-2025-occamy-offload.md) | 6 |
 
 ## 图号索引（兼容原有链接）
 
@@ -1898,3 +1899,23 @@
 
 <a id="serverlessllm-f12"></a>
 - [F12 · 物理 p13](credits-arxiv-2024-serverlessllm.md#serverlessllm-f12)
+
+### [Taming Offload Overheads in a Massively Parallel Open-Source RISC-V MPSoC: Analysis and Optimization](credits-arxiv-2025-occamy-offload.md)
+
+<a id="occamy-offload-f7"></a>
+- [F7 · 物理 p8](credits-arxiv-2025-occamy-offload.md#occamy-offload-f7)
+
+<a id="occamy-offload-f8"></a>
+- [F8 · 物理 p8](credits-arxiv-2025-occamy-offload.md#occamy-offload-f8)
+
+<a id="occamy-offload-f9"></a>
+- [F9 · 物理 p9](credits-arxiv-2025-occamy-offload.md#occamy-offload-f9)
+
+<a id="occamy-offload-f10"></a>
+- [F10 · 物理 p9](credits-arxiv-2025-occamy-offload.md#occamy-offload-f10)
+
+<a id="occamy-offload-f11"></a>
+- [F11 · 物理 p10](credits-arxiv-2025-occamy-offload.md#occamy-offload-f11)
+
+<a id="occamy-offload-f12"></a>
+- [F12 · 物理 p11](credits-arxiv-2025-occamy-offload.md#occamy-offload-f12)

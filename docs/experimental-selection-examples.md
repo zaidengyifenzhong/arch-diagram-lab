@@ -253,3 +253,9 @@
 | ServerlessLLM：完整服务系统的模型启动延迟均值 | 系统对比均值用分组柱并配超时成功比例；标注基准配置与延迟边界，跨平台实验不直接做残差分解。 | [ServerlessLLM F10](experimental-tradeoffs.md#serverlessllm-f10) |
 | ServerlessLLM：到达速率的敏感性与过载反例 | 到达率扫描用线图比较趋势及拐点；报告完成吞吐/成功率才可判断实际承载能力，避免隐藏过载样本。 | [ServerlessLLM F11](experimental-components-continued.md#serverlessllm-f11) |
 | ServerlessLLM：资源数量与服务模型数的两种扩展 | 资源扫描与需求扫描分面，明确固定条件；画同延迟目标的资源需求时应同时提供实际资源数、服务模型规模和成功率。 | [ServerlessLLM F12](experimental-components-continued.md#serverlessllm-f12) |
+| Occamy：随加速器簇数增长的绝对offload开销 | 不同任务和资源配置的绝对开销用分组柱；明确差值的两端和统计量，平均旁给出任务差异。 | [Occamy-Offload F7](experimental-system-performance.md#occamy-offload-f7) |
+| Occamy：理想加速比与实现加速比的套叠柱 | 同一基线下实际/理想指标可用轮廓柱和内填，明确这是两个独立比值，不是可加的时间分解。 | [Occamy-Offload F8](experimental-system-performance.md#occamy-offload-f8) |
+| Occamy：固定问题规模的基线、理想与扩展运行时 | 固定规模扫描用多算法/基准折线，单位固定且注明每组问题规模；理想曲线不当作真实测量部署。 | [Occamy-Offload F9](experimental-system-performance.md#occamy-offload-f9) |
+| Occamy：问题大小与并行配置的优化收益 | 对工作量变化的速度比要同时标簇配置及完整基线；分开强扩展、弱扩展和同配置优化收益三类。 | [Occamy-Offload F10](experimental-system-performance.md#occamy-offload-f10) |
+| Occamy：各阶段簇间极值带与平均曲线 | 分解复杂并行任务用同名阶段小倍图，min/max带注明观测对象；均值、路径极值和端到端合成公式单列。 | [Occamy-Offload F11](experimental-system-performance.md#occamy-offload-f11) |
+| Occamy：解析模型与RTL模拟参考的二维误差矩阵 | 两维参数格点上的误差用热图并在格内给精确值；写清参考、分母及误差是否带方向，跨面板保持颜色含义一致。 | [Occamy-Offload F12](experimental-system-performance.md#occamy-offload-f12) |

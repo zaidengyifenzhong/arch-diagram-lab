@@ -339,5 +339,6 @@
   "step-hierarchical-tiling": "docs/design-data-paths.md#step-hierarchical-tiling",
   "parallel-gpu-hardware-and-host": "docs/design-data-paths.md#parallel-gpu-hardware-and-host",
   "hydra-llc-bypass": "docs/design-data-paths.md#hydra-llc-bypass",
-  "serverlessllm-storage-and-migration": "docs/design-data-paths.md#serverlessllm-storage-and-migration"
+  "serverlessllm-storage-and-migration": "docs/design-data-paths.md#serverlessllm-storage-and-migration",
+  "occamy-offload-from-topology-to-phases": "docs/design-data-paths.md#occamy-offload-from-topology-to-phases"
 }

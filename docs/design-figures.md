@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **123 个案例、309 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **124 个案例、315 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -11,10 +11,10 @@
 | 问题入口 | 一张原图预览 |
 |---|---|
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2024-chiplet-gym-F4-642707cba2ef3d58.png" alt="Chiplet-Gym F4：四种AI芯粒与HBM布置，标出示例最远路径7、7、6、3 hops。" width="240">](design-browse.md#browse-hardware-tool) |
-| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2024-serverlessllm-F1-debcc35bfc34818f.png" alt="F1 controller中的request router与loading scheduler、GPU server内推理进程、存储及推理循环。" width="240">](design-browse.md#browse-structure) |
-| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2024-serverlessllm-F2-0591a85ec1786753.png" alt="F2执行文件、tensor索引、binary分区，经加载子系统、GPU内存和直接地址恢复；底部remote/SSD/pinned/GPU的chunk流水。" width="240">](design-browse.md#browse-flow) |
+| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2025-occamy-offload-F1-5b0f3acc48a676c5.png" alt="F1 Distributor、Redistributor、CPU interface与处理元素PE的抽象连接。" width="240">](design-browse.md#browse-structure) |
+| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2025-occamy-offload-F4-f3e8b7d4016ba444.png" alt="F4 四master/slave、address decode、axi demux/mux及彩色互连。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2024-serverlessllm-F5-e402c72c07becb8f.png" alt="F5 controller中router、两类时间估计器、server task queues、可靠KV状态与三台目标服务器。" width="240">](design-browse-runtime.md#browse-software-cards) |
-| [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2024-serverlessllm-F4-6e0555f4fbc712af.png" alt="F4四实体纵向时间轴、七个标注事件、迁移时间及迁移影响区间。" width="240">](design-browse-runtime.md#browse-state-cards) |
+| [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2025-occamy-offload-F3-b3566b39c99a4088.png" alt="F3 2簇Occamy 19条hart轨道，A–I阶段及虚线中断延迟、红色barrier。" width="240">](design-browse-runtime.md#browse-state-cards) |
 | [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2025-parallel-gpu-F2-746c6b7191b6fdd7.png" alt="F2多SM与互连、含两子分区的memory partition及VRAM；红色轮廓圈选SM。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
@@ -23,7 +23,7 @@
 - [硬件组织、接口与工作划分](design-organization.md)：66 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
-- [数据表示、存储层次与处理路径](design-data-paths.md)：48 张完整原图卡。
+- [数据表示、存储层次与处理路径](design-data-paths.md)：54 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [读图练习](exercises.md)
 
@@ -1055,3 +1055,6 @@
 
 <a id="serverlessllm-storage-and-migration"></a>
 [serverlessllm-storage-and-migration](design-data-paths.md#serverlessllm-storage-and-migration)
+
+<a id="occamy-offload-from-topology-to-phases"></a>
+[occamy-offload-from-topology-to-phases](design-data-paths.md#occamy-offload-from-topology-to-phases)

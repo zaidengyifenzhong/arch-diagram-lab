@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 123 个案例、309 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 124 个案例、315 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -49,6 +49,8 @@
 
 | 原图 | 原图 |
 |---|---|
+| **这张图是本文Occamy的硬件总览，还是已有中断架构的背景？**<br>[<img src="../gallery/assets/arxiv-2025-occamy-offload-F1-5b0f3acc48a676c5.png" alt="F1 Distributor、Redistributor、CPU interface与处理元素PE的抽象连接。" width="240">](../gallery/papers/arxiv-2025-occamy-offload.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/arxiv-2025-occamy-offload.md#f1) · [读法](design-data-paths.md#occamy-offload-from-topology-to-phases) | 用于背景对照的组件示意应标明其所属架构和抽象范围；目标系统另画，不混淆不同平台。 |
+| **64b和512b连线分别服务什么类型的请求？省略号究竟省略了哪些层级？**<br>[<img src="../gallery/assets/arxiv-2025-occamy-offload-F2-b69dd78834907b3a.png" alt="F2 CVA6、64/512bit AXI XBAR、scratchpad、多个quadrant与cluster的分层展开。" width="240">](../gallery/papers/arxiv-2025-occamy-offload.md#f2)<br>[F2 · p4 · 完整图与署名](../gallery/papers/arxiv-2025-occamy-offload.md#f2) · [读法](design-data-paths.md#occamy-offload-from-topology-to-phases) | 对多层硬件先画完整层级再展开重复单元；用边界、省略号和明确位宽注释，避免把标称通路宽度当作吞吐。 |
 | **左侧服务系统与右侧token生成循环，是同一条流水线的前后两个阶段吗？**<br>[<img src="../gallery/assets/arxiv-2024-serverlessllm-F1-debcc35bfc34818f.png" alt="F1 controller中的request router与loading scheduler、GPU server内推理进程、存储及推理循环。" width="240">](../gallery/papers/arxiv-2024-serverlessllm.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/arxiv-2024-serverlessllm.md#f1) · [读法](design-data-paths.md#serverlessllm-storage-and-migration) | 系统概览先交代角色和边界，再局部展开算法；机制贡献用虚线标位置，勿与真实数据流混用。 |
 | **蓝色箭头是到同一缓存的路径吗？哪部分是新增的目标硬件机制？**<br>[<img src="../gallery/assets/arxiv-2026-hydra-F1-c967554e3fa5778c.png" alt="F1八个CPU核、加速器、共享LLC控制器和下一级内存；两条蓝色旁路。" width="240">](../gallery/papers/arxiv-2026-hydra.md#f1)<br>[F1 · p1 · 完整图与署名](../gallery/papers/arxiv-2026-hydra.md#f1) · [读法](design-data-paths.md#hydra-llc-bypass) | 概览先画正常数据路径，再用单一强调色表示新增或替代路径；用边界区分物理组件与模拟代码。 |
 | **同一互连背景下七种配置的拓扑小多图对照**<br>[<img src="../gallery/assets/arxiv-2023-obnocs-F5-c179dd019bf7d879.png" alt="ObNoCs F5：(a)全局树形互连及R1局部放大，(b)–(g)六种替代配置，保留节点及彩色连接。" width="240">](../gallery/papers/arxiv-2023-obnocs.md#f5)<br>[F5 · p9 · 署名与许可](../gallery/papers/arxiv-2023-obnocs.md#f5) · [读法](design-data-paths.md#obnocs-topology-small-multiples) | 用同一背景、同一节点位置及同色连接对比结构候选，把唯一变化区域放大；注明展示的是候选子集。实际行为、资源与时序用后续证据分图呈现。 |
@@ -120,6 +122,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **彩色线是否说明四种传输同时发生？**<br>[<img src="../gallery/assets/arxiv-2025-occamy-offload-F4-f3e8b7d4016ba444.png" alt="F4 四master/slave、address decode、axi demux/mux及彩色互连。" width="240">](../gallery/papers/arxiv-2025-occamy-offload.md#f4)<br>[F4 · p6 · 完整图与署名](../gallery/papers/arxiv-2025-occamy-offload.md#f4) · [读法](design-data-paths.md#occamy-offload-from-topology-to-phases) | 局部互连图明确端口方向与选择模块；连接用颜色区分时注明只是结构，不示意实测并发。 |
 | **上方索引中的offset从哪里得到？它与下方层级装载的IO线程是什么关系？**<br>[<img src="../gallery/assets/arxiv-2024-serverlessllm-F2-0591a85ec1786753.png" alt="F2执行文件、tensor索引、binary分区，经加载子系统、GPU内存和直接地址恢复；底部remote/SSD/pinned/GPU的chunk流水。" width="240">](../gallery/papers/arxiv-2024-serverlessllm.md#f2)<br>[F2 · p5 · 完整图与署名](../gallery/papers/arxiv-2024-serverlessllm.md#f2) · [读法](design-data-paths.md#serverlessllm-storage-and-migration) | 格式＋执行组合图中用清晰边界区分持久表示、运行时对象及加载通路，显式标出元数据与数据流。 |
 | **何时只改变模型所在位置，何时会中断正在执行的模型A？打勾是否意味着测试集里100%请求成功？**<br>[<img src="../gallery/assets/arxiv-2024-serverlessllm-F3-d438ec4f5a80b52e.png" alt="F3两服务器GPU/DRAM/SSD模型状态与availability、locality、preemption、live migration四种时间线。" width="240">](../gallery/papers/arxiv-2024-serverlessllm.md#f3)<br>[F3 · p6 · 完整图与署名](../gallery/papers/arxiv-2024-serverlessllm.md#f3) · [读法](design-data-paths.md#serverlessllm-storage-and-migration) | 机制动机适合固定初态、横向并排策略；用事件和依赖说明差异，若给出性能结论另用实测图。 |
 | **F4两条彩色流程的输入从哪来？同一组框是在模拟执行时重复执行吗？**<br>[<img src="../gallery/assets/arxiv-2026-hydra-F4-a3c19b99e1df153b.png" alt="F4网络拓扑、配置输入模拟器，DRAM读写trace转成两套特征并聚类。" width="240">](../gallery/papers/arxiv-2026-hydra.md#f4)<br>[F4 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-hydra.md#f4) · [读法](design-data-paths.md#hydra-llc-bypass) | 把离线学习与运行时查表画成两个阶段，逐一标注输入trace、特征、类别和输出映射。 |

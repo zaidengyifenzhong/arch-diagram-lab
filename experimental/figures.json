@@ -10273,6 +10273,126 @@
       "license": "CC-BY-SA-4.0",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "review": "§7.4 Resource efficiency：(a)改变每服务器可用GPU数；ServerlessLLM 1 GPU/node约4秒，Ray Serve w/Cache 4 GPU/node仍约12秒。不是只增服务器数或同一推理请求的强扩展速度比。(b)固定GPU资源而增加模型数量；缓存、迁移、调度竞争与工作负载改变。两面板横轴物理含义不同；不能将增加可用资源的斜率和增加服务对象的斜率混作同一种系统扩展效率。"
+    },
+    {
+      "id": "arxiv-2025-occamy-offload-f7",
+      "source_id": "arxiv-2025-occamy-offload",
+      "figure": "F7",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2025-occamy-offload-F7.png",
+      "sha256": "ace17a65386fb7c9ed249bfd20e08013710ba9103587653c53809a3e0fa6539d",
+      "width": 1530,
+      "height": 870,
+      "crop_box_pdf_points": [
+        46,
+        48,
+        301,
+        193
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§5.1/5.2：QuestaSim RTL周期级模拟，目标系统时钟1GHz，1ns对应1目标周期，不是宿主模拟耗时或硅片实测。开销通过baseline offload完整运行时间减去同一任务直接在加速器执行的ideal运行时间估计；阶段重叠意味着不能简单相加所有阶段延迟。单簇平均242ns、标准差65；随簇数增加开销和应用差异增大，例如32簇Matmul约1146周期。"
+    },
+    {
+      "id": "arxiv-2025-occamy-offload-f8",
+      "source_id": "arxiv-2025-occamy-offload",
+      "figure": "F8",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2025-occamy-offload-F8.png",
+      "sha256": "019b88a0856e58e7e41b3203731a4b7c2f6e91fef0e84e22e8b8a1219101dd49",
+      "width": 1530,
+      "height": 852,
+      "crop_box_pdf_points": [
+        46,
+        225,
+        301,
+        367
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§5.3/5.4：白色柱为baseline runtime/ideal runtime（假设移除整个offload开销）；彩色填充为baseline runtime/扩展后runtime。比例的两个分母不同，不能把白色留白直接读作开销占原runtime的百分比。Matmul的32簇理想speedup约3.02，而BFS在16簇理想约1.31；任务运行时间长短会改变开销的相对影响。"
+    },
+    {
+      "id": "arxiv-2025-occamy-offload-f9",
+      "source_id": "arxiv-2025-occamy-offload",
+      "figure": "F9",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2025-occamy-offload-F9.png",
+      "sha256": "e52d8aeb10a76526c489e987844732a37ba0594edf6581d377283fbfaee4cf3b",
+      "width": 1530,
+      "height": 828,
+      "crop_box_pdf_points": [
+        46,
+        45,
+        301,
+        183
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§5.3/5.4：问题固定、簇数变化为强扩展设置；AXPY去除offload开销的理想曲线下降后趋缓，ATAX因输入矩阵和向量需要向更多簇顺序广播而在较大簇数升高。扩展版曲线与ideal之间的差不能等同某个单独机制，因为完整目标执行还保留物理传输及同步开销。左右纵轴范围不同，不用斜率像素比较跨任务。"
+    },
+    {
+      "id": "arxiv-2025-occamy-offload-f10",
+      "source_id": "arxiv-2025-occamy-offload",
+      "figure": "F10",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2025-occamy-offload-F10.png",
+      "sha256": "52a15ab4cc12f4939d970dea96aea0a2951594ebfc00d0b709efa1af06609ed7",
+      "width": 1530,
+      "height": 822,
+      "crop_box_pdf_points": [
+        46,
+        216,
+        301,
+        353
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§5.4：F10变化问题大小及选用的4/8/16/32簇，并让不同配置中相应问题的每簇工作量相同（weak scaling），曲线横轴覆盖的实际问题大小因此不同。纵轴为同一问题大小及簇配置的baseline/扩展runtime，不是多簇相对单簇的加速。各配置随问题变大收益下降，说明offload开销相对任务规模减小；ATAX大簇数并非一定更有效。"
+    },
+    {
+      "id": "arxiv-2025-occamy-offload-f11",
+      "source_id": "arxiv-2025-occamy-offload",
+      "figure": "F11",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2025-occamy-offload-F11.png",
+      "sha256": "d9f2548ee886f8bea6a0ced266d3e70ab3aacdc21d251f4a1e827ffc2bdcbcd3",
+      "width": 3114,
+      "height": 1572,
+      "crop_box_pdf_points": [
+        46,
+        46,
+        565,
+        308
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§5.5：每个阶段按簇统计，实线为跨簇平均、带上下界分别为最大/最小runtime，非标准差、置信区间或重复实验误差。部分阶段由host单独执行。阶段间在不同簇存在偏移与重叠，图中B/C/D/H等缩短但E取操作数的扩展版可能更慢；严格完整job运行时间不能从各阶段平均直接相加。§5.6只在较规则的扩展版中利用阶段近同步建立max的近似总和。"
+    },
+    {
+      "id": "arxiv-2025-occamy-offload-f12",
+      "source_id": "arxiv-2025-occamy-offload",
+      "figure": "F12",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2025-occamy-offload-F12.png",
+      "sha256": "1e08bc17f4556ef638a8c465611b4e85977b864f187effc3c522bc808f3b0c7d",
+      "width": 1530,
+      "height": 822,
+      "crop_box_pdf_points": [
+        310,
+        45,
+        565,
+        182
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§5.6以QuestaSim测得目标runtime t与解析模型估计值 t_hat计算 |t−t_hat|/t。热图只显示绝对相对误差，不能判断高估或低估；AXPY横轴N，ATAX横轴M（维持另一问题维度设定），含义不同。最大标注AXPY10.5%、ATAX13.9%，支持所测规模的目标周期估计，并不证明真实芯片时钟或所有工作负载的准确性。"
     }
   ],
   "sources": {
@@ -12065,6 +12185,24 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "license_evidence_url": "https://arxiv.org/abs/2401.14351v2"
+    },
+    "arxiv-2025-occamy-offload": {
+      "title": "Taming Offload Overheads in a Massively Parallel Open-Source RISC-V MPSoC: Analysis and Optimization",
+      "authors": [
+        "Luca Colagrande",
+        "Luca Benini"
+      ],
+      "version": "arXiv:2505.05911v1, 9 May 2025, 13-page preprint",
+      "doi": "10.48550/arXiv.2505.05911",
+      "url": "https://arxiv.org/pdf/2505.05911v1",
+      "bytes": 2184734,
+      "sha256": "c0595246cc5d230d3f89f7e8fc030de4c0a4f8eaeda5c994a16000a63ddb47fd",
+      "license_evidence": "Exact version abs Rights to this article CC BY-SA 4.0; F7–F12 chart pages, captions and body inspected, no separate third-party attribution.",
+      "modifications": "Whole F7–F12 cropped at 432 dpi; axes, legends, labels preserved; overall captions excluded; cropped raster and adaptations under CC BY-SA 4.0.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license_evidence_url": "https://arxiv.org/abs/2505.05911v1"
     }
   }
 }

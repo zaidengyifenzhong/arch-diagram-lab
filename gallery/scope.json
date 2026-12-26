@@ -410,7 +410,13 @@
     "arxiv-2024-serverlessllm-F2-0591a85ec1786753",
     "arxiv-2024-serverlessllm-F3-d438ec4f5a80b52e",
     "arxiv-2024-serverlessllm-F4-6e0555f4fbc712af",
-    "arxiv-2024-serverlessllm-F5-e402c72c07becb8f"
+    "arxiv-2024-serverlessllm-F5-e402c72c07becb8f",
+    "arxiv-2025-occamy-offload-F1-5b0f3acc48a676c5",
+    "arxiv-2025-occamy-offload-F2-b69dd78834907b3a",
+    "arxiv-2025-occamy-offload-F3-b3566b39c99a4088",
+    "arxiv-2025-occamy-offload-F4-f3e8b7d4016ba444",
+    "arxiv-2025-occamy-offload-F5-6adbc3865b847ccf",
+    "arxiv-2025-occamy-offload-F6-c2905b4c02c20757"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -449,9 +455,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 97,
-    "entries": 410,
-    "original_figure_entries": 407,
+    "papers": 98,
+    "entries": 416,
+    "original_figure_entries": 413,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -956,6 +962,18 @@
         3,
         4,
         5
+      ]
+    },
+    {
+      "paper_id": "arxiv-2025-occamy-offload",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
       ]
     }
   ]

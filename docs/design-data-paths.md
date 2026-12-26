@@ -871,3 +871,104 @@ F1、F4保持输入ISA描述与guest binary不变，观察编译期和运行期�
 **选图建议：** 系统控制器图将决策组件、持久状态、队列与目标系统分开，给状态更新与任务发送各自标签。
 
 </details>
+
+<a id="occamy-offload-from-topology-to-phases"></a>
+## 124. Occamy：从64/512位硬件互连到offload阶段剖析
+
+从F2层级目标系统图辨认主核、簇、互连与scratchpad，再读F3端到端的九阶段示意与F4–F6局部机制。F3图注声明按观察定性绘制，不能量化其条长；[F7–F12实验轨](../experimental/credits-arxiv-2025-occamy-offload.md)才是周期级RTL模拟记录及解析模型对照。
+
+### F1：GIC规范中的中断分发抽象
+
+[![F1 Distributor、Redistributor、CPU interface与处理元素PE的抽象连接。](../gallery/assets/arxiv-2025-occamy-offload-F1-5b0f3acc48a676c5.png)](../gallery/papers/arxiv-2025-occamy-offload.md#f1)
+
+*样本外原图 · Occamy Offload · arXiv v1 · 样本外补充 · 物理 p3 · CC BY-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-occamy-offload.md#f1) · [原文](https://arxiv.org/pdf/2505.05911v1#page=3)*
+
+**先看图：** 这张图是本文Occamy的硬件总览，还是已有中断架构的背景？
+
+<details><summary>核对答案与画法</summary>
+
+§2.3结合ARM GIC架构规范描述标准中断分发，左侧Distributor、Redistributor与右侧CPU接口/处理元素给出抽象连接。并非Occamy中使用的CLINT/MCIP路径，也不是对特定ARM芯片物理布线或中断延迟的测量。正文引用了规范，图内无独立第三方图源署名。
+
+**选图建议：** 用于背景对照的组件示意应标明其所属架构和抽象范围；目标系统另画，不混淆不同平台。
+
+</details>
+
+### F2：主机与加速器簇、窄/宽互连分层的目标硬件
+
+[![F2 CVA6、64/512bit AXI XBAR、scratchpad、多个quadrant与cluster的分层展开。](../gallery/assets/arxiv-2025-occamy-offload-F2-b69dd78834907b3a.png)](../gallery/papers/arxiv-2025-occamy-offload.md#f2)
+
+*样本外原图 · Occamy Offload · arXiv v1 · 样本外补充 · 物理 p4 · CC BY-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-occamy-offload.md#f2) · [原文](https://arxiv.org/pdf/2505.05911v1#page=4)*
+
+**先看图：** 64b和512b连线分别服务什么类型的请求？省略号究竟省略了哪些层级？
+
+<details><summary>核对答案与画法</summary>
+
+§3.1：文中配置单CVA6加288个Snitch核，32簇组织为8个quadrant，每quadrant四簇。每簇共享TCDM由32个4KiB bank组成，有8个计算核与DMA用途的核；64位narrow网络处理配置和常规数据访问，512位wide网络服务宽数据及I$/DMA等。图用嵌套边界放大cluster内部；宽度是总线位宽，不代表实测带宽。
+
+**选图建议：** 对多层硬件先画完整层级再展开重复单元；用边界、省略号和明确位宽注释，避免把标称通路宽度当作吞吐。
+
+</details>
+
+### F3：按观察定性绘制的offload A–I阶段时序
+
+[![F3 2簇Occamy 19条hart轨道，A–I阶段及虚线中断延迟、红色barrier。](../gallery/assets/arxiv-2025-occamy-offload-F3-b3566b39c99a4088.png)](../gallery/papers/arxiv-2025-occamy-offload.md#f3)
+
+*样本外原图 · Occamy Offload · arXiv v1 · 样本外补充 · 物理 p5 · CC BY-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-occamy-offload.md#f3) · [原文](https://arxiv.org/pdf/2505.05911v1#page=5)*
+
+**先看图：** F3条带长短能否直接读取实际纳秒？虚线和红线分别表示什么？
+
+<details><summary>核对答案与画法</summary>
+
+图注明确Segments drawn to qualitatively reflect actual observations；图中Hart0是host，其他轨道为两簇执行资源，A–I对应发送job信息、唤醒、获取指针／参数／操作数、执行、写回、完成通知、host恢复。虚线示意中断触发与接收延迟，红线为同步barrier。不同hart开始位置非同时，但无定量时间刻度，不能用像素长短推导速度比；F11是RTL模拟的阶段运行时间统计。
+
+**选图建议：** 定性时序图按角色对齐泳道，显式标依赖、同步及阶段颜色；若非比例时间，清楚声明不可数字读数。
+
+</details>
+
+### F4：4×4 AXI交叉开关的地址解码及多路选择
+
+[![F4 四master/slave、address decode、axi demux/mux及彩色互连。](../gallery/assets/arxiv-2025-occamy-offload-F4-f3e8b7d4016ba444.png)](../gallery/papers/arxiv-2025-occamy-offload.md#f4)
+
+*样本外原图 · Occamy Offload · arXiv v1 · 样本外补充 · 物理 p6 · CC BY-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-occamy-offload.md#f4) · [原文](https://arxiv.org/pdf/2505.05911v1#page=6)*
+
+**先看图：** 彩色线是否说明四种传输同时发生？
+
+<details><summary>核对答案与画法</summary>
+
+§4.2：master连接slave port，目标端slave连接master port；解码依据请求地址与地址映射选择目标，demux转发、mux仲裁。彩色线显示结构连接而非记录某一周期同时活跃的四组事务。作者基于现有XBAR架构讨论多播扩展；图不提供吞吐、拥塞或实际布线信息。
+
+**选图建议：** 局部互连图明确端口方向与选择模块；连接用颜色区分时注明只是结构，不示意实测并发。
+
+</details>
+
+### F5：地址位域和mask的多地址编码算例
+
+[![F5 32位address和mask的位域示意，quadrant idx与cluster idx分别括出。](../gallery/assets/arxiv-2025-occamy-offload-F5-6adbc3865b847ccf.png)](../gallery/papers/arxiv-2025-occamy-offload.md#f5)
+
+*样本外原图 · Occamy Offload · arXiv v1 · 样本外补充 · 物理 p6 · CC BY-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-occamy-offload.md#f5) · [原文](https://arxiv.org/pdf/2505.05911v1#page=6)*
+
+**先看图：** 掩码位为1是将该位固定为1，还是允许多个匹配地址？
+
+<details><summary>核对答案与画法</summary>
+
+§4.2：在文中多播写请求的编码中，mask为1的地址位被视为不关心，在匹配目的地址时可取0或1。因此用mask表达多个在相关位不同的目的位置。图中quadrant和cluster字段展示Occamy的地址空间布局，不是二进制统计，也不是通用地址位域规范。
+
+**选图建议：** 位域算例用上下两行同位对齐、括号标字段；写明mask语义并联系实际地址解码模块，勿用流程箭头替代位级对照。
+
+</details>
+
+### F6：job completion unit的寄存器与计数比较逻辑
+
+[![F6 Offload、Arrivals、MSIP寄存器和写入、比较与完成标志电路逻辑。](../gallery/assets/arxiv-2025-occamy-offload-F6-c2905b4c02c20757.png)](../gallery/papers/arxiv-2025-occamy-offload.md#f6)
+
+*样本外原图 · Occamy Offload · arXiv v1 · 样本外补充 · 物理 p7 · CC BY-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-occamy-offload.md#f6) · [原文](https://arxiv.org/pdf/2505.05911v1#page=7)*
+
+**先看图：** 这是每个计算核的barrier本体，还是跨簇任务完成后向主机通知的逻辑？
+
+<details><summary>核对答案与画法</summary>
+
+§4.3：host为所选簇数量配置Offload寄存器，各簇完成时使Arrivals计数递增，达到指定数量才标job done；MSIP用于通知host，完成后计数复位以备下一job。图为逻辑电路抽象，寄存器位宽是所选配置的实现细节，没有给出总面积、功耗或时序闭合实测；对读F11(H)的完成通知运行时间。
+
+**选图建议：** 控制电路图说明输入事件、状态寄存器、判断条件与输出信号；性能结论需要阶段实验而不是逻辑结构本身。
+
+</details>

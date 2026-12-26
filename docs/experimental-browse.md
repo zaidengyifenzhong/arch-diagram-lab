@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **540 张实验原图（87 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **546 张实验原图（88 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -72,6 +72,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **Occamy：解析模型与RTL模拟参考的二维误差矩阵**<br>[<img src="../experimental/assets/arxiv-2025-occamy-offload-F12.png" alt="F12 AXPY/ATAX在问题大小和簇数变化下的相对误差热图。" width="260">](../experimental/assets/arxiv-2025-occamy-offload-F12.png)<br>[读法](experimental-system-performance.md#occamy-offload-f12) · [署名](../experimental/credits-arxiv-2025-occamy-offload.md#occamy-offload-f12) | 两维参数格点上的误差用热图并在格内给精确值；写清参考、分母及误差是否带方向，跨面板保持颜色含义一致。 |
 | **STeP F8｜同配置双模拟器的趋势校验**<br>[<img src="../experimental/assets/asplos-2026-step-F8.png" alt="两排共享 tile size 横轴的周期数与片外内存流量对照散点图" width="260">](../experimental/assets/asplos-2026-step-F8.png)<br>[读法](experimental-tradeoffs.md#step-f8) · [署名](../experimental/credits-asplos-2026-step.md#step-f8) | 共享分类横轴，上排周期下排流量；以同一位置的配对标记读误差，另报告绝对误差，不能把相关系数当精度。 |
 | **Virtuoso：从 IPC 验证下钻到地址转换子指标**<br>[<img src="../experimental/assets/asplos-2025-virtuoso-F10.png" alt="上下两面板 L2 TLB MPKI 与 PTW cycles，对照实机和准确度点" width="260">](../experimental/assets/asplos-2025-virtuoso-F10.png)<br>[读法](experimental-cost-continued.md#virtuoso-f10) · [署名](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f10) | 同一批工作负载、不同子系统量纲用对齐的上下分面，并保留共同类别顺序、各自单位和参考数据。以子指标解释总指标，而非合成无依据的平均准确率。 |
 | **Virtuoso：缺页延迟的余弦相似度**<br>[<img src="../experimental/assets/asplos-2025-virtuoso-F9.png" alt="短时缺页负载各自的余弦相似度绿柱及汇总" width="260">](../experimental/assets/asplos-2025-virtuoso-F9.png)<br>[读法](experimental-cost-continued.md#virtuoso-f9) · [署名](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f9) | 比较时间采样序列形状时用相似度图并标明计算口径；若还要讨论绝对延迟误差，请补充对应的误差或分布指标。 |
