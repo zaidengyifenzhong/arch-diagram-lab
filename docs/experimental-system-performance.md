@@ -1043,6 +1043,12 @@ F11 纵轴为相对于单 pass 原始 OpenGL 方案的 speedup，范围 0.7–1.
 
 </details>
 
+<details><summary>补充练习：两项基本检查通过，是否够了？</summary>
+
+先想：无负载依赖访问延迟（pointer-chase）和持续带宽（STREAM）都接近实机，是否能保证读写混合、饱和区间的带宽—延迟关系也准确？不能。两类检查约束的是不同端点/负载签名，仍可能漏掉中间曲线、不同读写配比或拥塞行为。作者在 [§VII/Finding 9（物理 pp10–11）](https://arxiv.org/pdf/2610.15873v1#page=10) 建议将二者作为基础健全性检查；误差较大或需要更高置信度时，再以 Mess 曲线补充。其报告的仿真耗时：11条曲线×40点约7小时、5条×15点约1小时。是该研究的运行时间，不含通用配置保证，也不是任何机器上的承诺。若论文结论本身依赖饱和或读写混合，就应直接采样覆盖相关条件，而非只检查端点。未运行新实验。
+
+</details>
+
 <a id="memory-integration-f11"></a>
 ## 原图卡：Memory Integration · 后端可移植性验证及应用误差
 
@@ -1173,5 +1179,43 @@ F11 纵轴为相对于单 pass 原始 OpenGL 方案的 speedup，范围 0.7–1.
 §6.3：六节点线性路径，五段长度32、18、35、16、24km，每节点6量子存储。两分配 [3,3,3,3,3] 和 [4,2,4,2,4]（链路 qubits 配置；不是每节点总量），五策略为 ASAP、两种balanced order、顺/逆序。均匀配置 baln2 表现优，非均匀配置较长链路获更多资源，ASAP收益更大。该小拓扑展示策略与资源分配交互，不是任何网络的普遍最优策略。横轴真实相干时间ms，误差棒标准差。
 
 **数据 → 画法：** 两个控制因素的参数图可分配资源方案分面、策略颜色与图例反复保持一致；记录拓扑及受限总资源，避免推出全局最优。 对读同版 [F1 时间调度示意](../gallery/papers/arxiv-2025-mqns.md#f1)、[F3 模拟器软件模块](../gallery/papers/arxiv-2025-mqns.md#f3)，区分目标网络传输与宿主仿真。
+
+</details>
+
+<a id="mqns-f9"></a>
+## 原图卡：MQNS · 静态缓冲区划分的逐流吞吐分解
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![静态缓冲区复用下各流端到端纠缠速率的堆叠柱图，含无竞争参照与四种竞争组合](../experimental/assets/arxiv-2025-mqns-F9.png)](../experimental/assets/arxiv-2025-mqns-F9.png)
+
+**F9，物理 p11，arXiv:2512.22937v1，样本外量子网络仿真器研究。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-mqns.md#mqns-f9) · [原文](https://arxiv.org/pdf/2512.22937v1#page=11)。
+
+**先看图：** 最左柱的五种颜色是不是五条流同时运行时的吞吐总量？
+
+<details><summary>核对答案与选图建议</summary>
+
+不是。附录 Use Case 3 的 Results 说明每种策略×场景100次不同种子；每条流单独运行的源端端到端生成速率求和，形成最左参照；其他柱是并发组合的逐流贡献（eps=每秒生成纠缠数）。静态策略按活跃流划分竞争链路两端的量子存储；非竞争链路可使用全容量。不同柱的活跃流数与竞争链路均有变化，不能将全部差异解释为某一个资源变量，也不是实机网络吞吐。
+
+**数据 → 画法：** 若贡献有可加的同一单位，可用绝对堆叠柱；明确单独运行求和的参照性质，不把它标成并发满载实测。 对读同源 [F1 目标协议时序](../gallery/papers/arxiv-2025-mqns.md#f1) 与 [F3 仿真软件模块](../gallery/papers/arxiv-2025-mqns.md#f3)。
+
+</details>
+
+<a id="mqns-f10"></a>
+## 原图卡：MQNS · 统计复用的逐流吞吐与参照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![统计复用下五种逐流吞吐堆叠柱对比无竞争单流求和参照](../experimental/assets/arxiv-2025-mqns-F10.png)](../experimental/assets/arxiv-2025-mqns-F10.png)
+
+**F10，物理 p12，arXiv:2512.22937v1，样本外量子网络仿真器研究。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-mqns.md#mqns-f10) · [原文](https://arxiv.org/pdf/2512.22937v1#page=12)。
+
+**先看图：** F10 最右的总量高于 F9，能否直接宣布该策略在任意真实协议下更快且更公平？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录 Use Case 3 对两种策略的相同流组合进行每场景100种子模拟；F10 按最佳努力共享交换机会，而非事先分割内存。五流并发总吞吐高于F9；但最左是各流分别无竞争运行之和，不是实际并发观察。Discussion 特别指出同一共享链路可能出现互相冲突的交换决定，仿真可通过人为协调体现性能上限，现实分布式协议仍要考虑信令、延迟和开销。绝对堆叠也不能单凭柱高证明公平性，更不可将结果外推所有拓扑。
+
+**数据 → 画法：** 成对比较策略时保留同色流、同组合与同一单位；并排或共享轴更利于判断总量，同时单独标识公平性与假设。 对读同源 [F1 目标协议时序](../gallery/papers/arxiv-2025-mqns.md#f1) 与 [F3 仿真软件模块](../gallery/papers/arxiv-2025-mqns.md#f3)。
 
 </details>

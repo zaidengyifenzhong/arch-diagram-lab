@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **604 张实验原图（95 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **609 张实验原图（95 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,9 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **MQNS · 100 qubits 容量的仿真时间量级变化**<br>[<img src="../experimental/assets/arxiv-2025-mqns-F13.png" alt="100 qubits 信道容量的宿主执行时间，SeQUeNCe 与 MQNS 的规模曲线" width="260">](../experimental/assets/arxiv-2025-mqns-F13.png)<br>[读法](experimental-time.md#mqns-f13) · [署名](../experimental/credits-arxiv-2025-mqns.md#mqns-f13) | 跨容量小多图统一纵轴或显著标出不同尺度；用独立标识区分实际完成与外推，保留目标与宿主时间的区分。 |
+| **MQNS · 50 qubits 容量的带截断仿真时间曲线**<br>[<img src="../experimental/assets/arxiv-2025-mqns-F12.png" alt="50 qubits 信道容量的宿主执行秒数，包含超过三小时截断阈值的估算" width="260">](../experimental/assets/arxiv-2025-mqns-F12.png)<br>[读法](experimental-time.md#mqns-f12) · [署名](../experimental/credits-arxiv-2025-mqns.md#mqns-f12) | 对有时间上限的对照实验标出 cutoff；区分完成值和外推值，并在图注解释外推规则。 |
+| **MQNS · 10 qubits 容量的宿主时间扩展曲线**<br>[<img src="../experimental/assets/arxiv-2025-mqns-F11.png" alt="10 qubits 信道容量，16至512节点的仿真墙钟执行秒数对比" width="260">](../experimental/assets/arxiv-2025-mqns-F11.png)<br>[读法](experimental-time.md#mqns-f11) · [署名](../experimental/credits-arxiv-2025-mqns.md#mqns-f11) | 规模曲线应同时标节点、边数与请求规模；纵轴明确是宿主秒数，另行报告固定的目标模拟时长。 |
 | **CHIPSIM · 选定芯粒与全系统瞬态功率**<br>[<img src="../experimental/assets/arxiv-2025-chipsim-F8.png" alt="三个芯粒的功率时间序列以及全系统功率" width="260">](../experimental/assets/arxiv-2025-chipsim-F8.png)<br>[读法](experimental-system-performance.md#chipsim-f8) · [署名](../experimental/credits-arxiv-2025-chipsim.md#chipsim-f8) | 时间序列分面明确局部和整体、共同时间轴及分辨率；不同 y 轴须单独读数，报告仿真/测量来源。 |
 | **XTask · 多负载跨 socket 线程扩展**<br>[<img src="../experimental/assets/ipdps2025-xtask-F6.png" alt="九个工作负载随24、64、96、128、192线程的绝对时间扫描" width="260">](../experimental/assets/ipdps2025-xtask-F6.png)<br>[读法](experimental-system-performance.md#xtask-f6) · [署名](../experimental/credits-ipdps2025-xtask.md#xtask-f6) | 固定 workload 的资源扫描可用一致纵轴的小倍数折线；保留绝对耗时，不能只对所有 workload 求均值掩盖非单调。 |
 | **ACALSim：GPUSim强扩展下资源利用率瓶颈**<br>[<img src="../experimental/assets/arxiv-2026-acalsim-F8.png" alt="F8 GPUSim详细内存建模，1–8线程多策略的CPU利用率与完成时间。" width="260">](../experimental/assets/arxiv-2026-acalsim-F8.png)<br>[读法](experimental-time.md#acalsim-f8) · [署名](../experimental/credits-arxiv-2026-acalsim.md#acalsim-f8) | 比较扩展趋势需区分强/弱扩展与目标模型；报告资源利用与实际完成时间，并对可能的资源瓶颈另做验证。 |

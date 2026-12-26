@@ -317,3 +317,8 @@
 | MQNS · 三节点端到端模拟与理论参考 | 模拟器验证应说明参考来源、参数与可比较范围；对数量级跨度用对数横轴，保留极端区域差异和重复试验离散度。 | [MQNS F5](experimental-system-performance.md#mqns-f5) |
 | MQNS · 总存储固定下的两维性能权衡 | 固定预算的资源重分配用成对标签标总量，分别展示吞吐与质量，并使用共享分类顺序；避免把资源移位写成扩大总量。 | [MQNS F6](experimental-system-performance.md#mqns-f6) |
 | MQNS · 五种交换策略与两组内存分配的交互 | 两个控制因素的参数图可分配资源方案分面、策略颜色与图例反复保持一致；记录拓扑及受限总资源，避免推出全局最优。 | [MQNS F7](experimental-system-performance.md#mqns-f7) |
+| MQNS · 静态缓冲区划分的逐流吞吐分解 | 若贡献有可加的同一单位，可用绝对堆叠柱；明确单独运行求和的参照性质，不把它标成并发满载实测。 | [MQNS F9](experimental-system-performance.md#mqns-f9) |
+| MQNS · 统计复用的逐流吞吐与参照 | 成对比较策略时保留同色流、同组合与同一单位；并排或共享轴更利于判断总量，同时单独标识公平性与假设。 | [MQNS F10](experimental-system-performance.md#mqns-f10) |
+| MQNS · 10 qubits 容量的宿主时间扩展曲线 | 规模曲线应同时标节点、边数与请求规模；纵轴明确是宿主秒数，另行报告固定的目标模拟时长。 | [MQNS F11](experimental-time.md#mqns-f11) |
+| MQNS · 50 qubits 容量的带截断仿真时间曲线 | 对有时间上限的对照实验标出 cutoff；区分完成值和外推值，并在图注解释外推规则。 | [MQNS F12](experimental-time.md#mqns-f12) |
+| MQNS · 100 qubits 容量的仿真时间量级变化 | 跨容量小多图统一纵轴或显著标出不同尺度；用独立标识区分实际完成与外推，保留目标与宿主时间的区分。 | [MQNS F13](experimental-time.md#mqns-f13) |

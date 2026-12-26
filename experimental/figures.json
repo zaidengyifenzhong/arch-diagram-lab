@@ -11502,6 +11502,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.3：六节点线性路径，五段长度32、18、35、16、24km，每节点6量子存储。两分配 [3,3,3,3,3] 和 [4,2,4,2,4]（链路 qubits 配置；不是每节点总量），五策略为 ASAP、两种balanced order、顺/逆序。均匀配置 baln2 表现优，非均匀配置较长链路获更多资源，ASAP收益更大。该小拓扑展示策略与资源分配交互，不是任何网络的普遍最优策略。横轴真实相干时间ms，误差棒标准差。"
+    },
+    {
+      "id": "arxiv-2025-mqns-f9",
+      "source_id": "arxiv-2025-mqns",
+      "figure": "F9",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2025-mqns-F9.png",
+      "sha256": "bfb0e137250ee35f153cdab035f1c1dffeb8b17bc552d11aa3342689a36f91f3",
+      "width": 1476,
+      "height": 1182,
+      "crop_box_pdf_points": [
+        185,
+        44,
+        431,
+        241
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "不是。附录 Use Case 3 的 Results 说明每种策略×场景100次不同种子；每条流单独运行的源端端到端生成速率求和，形成最左参照；其他柱是并发组合的逐流贡献（eps=每秒生成纠缠数）。静态策略按活跃流划分竞争链路两端的量子存储；非竞争链路可使用全容量。不同柱的活跃流数与竞争链路均有变化，不能将全部差异解释为某一个资源变量，也不是实机网络吞吐。"
+    },
+    {
+      "id": "arxiv-2025-mqns-f10",
+      "source_id": "arxiv-2025-mqns",
+      "figure": "F10",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2025-mqns-F10.png",
+      "sha256": "49d3c0ec5fb46316779f3077168173726e06b3dfd4f6ee646d5ca132e7da5f7c",
+      "width": 1500,
+      "height": 1194,
+      "crop_box_pdf_points": [
+        185,
+        44,
+        435,
+        243
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录 Use Case 3 对两种策略的相同流组合进行每场景100种子模拟；F10 按最佳努力共享交换机会，而非事先分割内存。五流并发总吞吐高于F9；但最左是各流分别无竞争运行之和，不是实际并发观察。Discussion 特别指出同一共享链路可能出现互相冲突的交换决定，仿真可通过人为协调体现性能上限，现实分布式协议仍要考虑信令、延迟和开销。绝对堆叠也不能单凭柱高证明公平性，更不可将结果外推所有拓扑。"
+    },
+    {
+      "id": "arxiv-2025-mqns-f11",
+      "source_id": "arxiv-2025-mqns",
+      "figure": "F11",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2025-mqns-F11.png",
+      "sha256": "94ea718b4850d8a4b98499e9f6a0b8549286d3b476c792dddc854b8f129a471e",
+      "width": 1386,
+      "height": 936,
+      "crop_box_pdf_points": [
+        190,
+        40,
+        421,
+        196
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录 Use Case 4：纵轴是宿主墙钟秒数，目标模拟时间固定3秒；随机网络平均节点度约2.5，横轴节点与边数一起增加，端到端请求数量也按网络大小增长。每场景5次，两个容器各绑定一颗独占 EPYC 7H12 2.6 GHz 核。图中10 qubits 容量下 MQNS 用时随规模较慢上升；SeQUeNCe 的物理粒度可更细，作者明确不作普遍优越性主张。图中可见误差棒，所用统计区间未在此段指明，不擅自命名。"
+    },
+    {
+      "id": "arxiv-2025-mqns-f12",
+      "source_id": "arxiv-2025-mqns",
+      "figure": "F12",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2025-mqns-F12.png",
+      "sha256": "fb0c5e97ea1eff3aec23b85da9f0a69808c0441407110a3051d62a678a20c7c9",
+      "width": 1386,
+      "height": 936,
+      "crop_box_pdf_points": [
+        190,
+        219,
+        421,
+        375
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录 Use Case 4：同样模拟3秒目标时长，每场景5次；SeQUeNCe 中仍未完成且墙钟到10,800秒（3小时）的运行被终止，以截止时模拟时间进度外推完整3秒所需的执行秒数。图中虚线处于约10,800秒，曲线超过该线的结果不能都当作完整跑完的实测时间，也不能按图面推断每组有几次被截断。目标模型精细度不同，比较的是该设定下的宿主代价。"
+    },
+    {
+      "id": "arxiv-2025-mqns-f13",
+      "source_id": "arxiv-2025-mqns",
+      "figure": "F13",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2025-mqns-F13.png",
+      "sha256": "55afd7580d8eabccd19d7b9cbcf8d221d055cfbf982af2a26206e609443dc47b",
+      "width": 1386,
+      "height": 936,
+      "crop_box_pdf_points": [
+        190,
+        398,
+        421,
+        554
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "三图固定不同信道存储容量10、50、100 qubits，横轴仍是16–512节点和20–640边，目标模拟时长3秒、5次/场景及单核宿主条件不变；纵轴最高标注刻度为6,000、50,000、120,000秒，量级不同。SeQUeNCe 超3小时的未完成运行按目标时间进度外推，不能把F13高值全当实测，也不能用相对图高推导跨容量倍数。结果展示避免逐光子模拟的条件性扩展优势，不等于相同物理精度或真实网络容量扩展性能。"
     }
   ],
   "sources": {
@@ -13455,8 +13550,8 @@
       "url": "https://arxiv.org/pdf/2512.22937v1",
       "bytes": 890223,
       "sha256": "92a29ba9fcf8cc07e039db06d9de75d6fbd1deb04c54ab0cc615fa68e61ef905",
-      "license_evidence": "精确版本 https://arxiv.org/abs/2512.22937v1 明确 CC BY 4.0。F4–F7 作者绘制的验证与参数扫描；F5 引用理论模型与对比模拟器，并非单独转载对方图件。图面总图注和对应正文未见单独第三方图件署名。F2 状态机与参考[8]关系待进一步确认，F8 图注指向参考[16]，两者保留原文链接。",
-      "modifications": "完整 F4–F7，432 dpi 裁切栅格化；保留所有子图、坐标、图例、标准差误差棒及面板标签，排除总图注和正文。",
+      "license_evidence": "精确版本 https://arxiv.org/abs/2512.22937v1 明确 CC BY 4.0。F4–F7 作者绘制的验证与参数扫描；F5 引用理论模型与对比模拟器，并非单独转载对方图件。图面总图注和对应正文未见单独第三方图件署名。F2 状态机与参考[8]关系待进一步确认，F8 图注指向参考[16]，两者保留原文链接。 补充 F9–F13：由本文模拟结果生成，图面、图注与对应附录未见单独第三方图件署名；对照研究及模拟器并非其图件来源。",
+      "modifications": "完整 F4–F7，432 dpi 裁切栅格化；保留所有子图、坐标、图例、标准差误差棒及面板标签，排除总图注和正文。 完整 F9–F13 同样裁切为432 dpi，保留坐标、斜排标签、图例、曲线及误差棒，不包含总图注。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

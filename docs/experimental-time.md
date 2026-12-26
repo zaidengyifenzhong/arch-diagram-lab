@@ -782,3 +782,60 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 时间分块的min/max可表示并行潜力上下界；注明确分块宽度和被计数对象，与CPU实际利用率分开。 对读同版[框架组件F1](../gallery/papers/arxiv-2026-acalsim.md#f1)、[两阶段仿真F2](../gallery/papers/arxiv-2026-acalsim.md#f2)和[系统/设备级模型F6](../gallery/papers/arxiv-2026-acalsim.md#f6)（完整原图，附许可与物理页）。
 
 </details>
+
+<a id="mqns-f11"></a>
+## 原图卡：MQNS · 10 qubits 容量的宿主时间扩展曲线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![10 qubits 信道容量，16至512节点的仿真墙钟执行秒数对比](../experimental/assets/arxiv-2025-mqns-F11.png)](../experimental/assets/arxiv-2025-mqns-F11.png)
+
+**F11，物理 p13，arXiv:2512.22937v1，样本外量子网络仿真器研究。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-mqns.md#mqns-f11) · [原文](https://arxiv.org/pdf/2512.22937v1#page=13)。
+
+**先看图：** 横轴增加节点和边，纵轴增加的是量子网络完成纠缠的时间，还是仿真程序执行的时间？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录 Use Case 4：纵轴是宿主墙钟秒数，目标模拟时间固定3秒；随机网络平均节点度约2.5，横轴节点与边数一起增加，端到端请求数量也按网络大小增长。每场景5次，两个容器各绑定一颗独占 EPYC 7H12 2.6 GHz 核。图中10 qubits 容量下 MQNS 用时随规模较慢上升；SeQUeNCe 的物理粒度可更细，作者明确不作普遍优越性主张。图中可见误差棒，所用统计区间未在此段指明，不擅自命名。
+
+**数据 → 画法：** 规模曲线应同时标节点、边数与请求规模；纵轴明确是宿主秒数，另行报告固定的目标模拟时长。 对读同源 [F1 目标协议时序](../gallery/papers/arxiv-2025-mqns.md#f1) 与 [F3 仿真软件模块](../gallery/papers/arxiv-2025-mqns.md#f3)。
+
+</details>
+
+<a id="mqns-f12"></a>
+## 原图卡：MQNS · 50 qubits 容量的带截断仿真时间曲线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![50 qubits 信道容量的宿主执行秒数，包含超过三小时截断阈值的估算](../experimental/assets/arxiv-2025-mqns-F12.png)](../experimental/assets/arxiv-2025-mqns-F12.png)
+
+**F12，物理 p13，arXiv:2512.22937v1，样本外量子网络仿真器研究。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-mqns.md#mqns-f12) · [原文](https://arxiv.org/pdf/2512.22937v1#page=13)。
+
+**先看图：** 曲线点超过10,800秒，是否表示每次都实际运行完了这么久？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录 Use Case 4：同样模拟3秒目标时长，每场景5次；SeQUeNCe 中仍未完成且墙钟到10,800秒（3小时）的运行被终止，以截止时模拟时间进度外推完整3秒所需的执行秒数。图中虚线处于约10,800秒，曲线超过该线的结果不能都当作完整跑完的实测时间，也不能按图面推断每组有几次被截断。目标模型精细度不同，比较的是该设定下的宿主代价。
+
+**数据 → 画法：** 对有时间上限的对照实验标出 cutoff；区分完成值和外推值，并在图注解释外推规则。 对读同源 [F1 目标协议时序](../gallery/papers/arxiv-2025-mqns.md#f1) 与 [F3 仿真软件模块](../gallery/papers/arxiv-2025-mqns.md#f3)。
+
+</details>
+
+<a id="mqns-f13"></a>
+## 原图卡：MQNS · 100 qubits 容量的仿真时间量级变化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![100 qubits 信道容量的宿主执行时间，SeQUeNCe 与 MQNS 的规模曲线](../experimental/assets/arxiv-2025-mqns-F13.png)](../experimental/assets/arxiv-2025-mqns-F13.png)
+
+**F13，物理 p13，arXiv:2512.22937v1，样本外量子网络仿真器研究。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-mqns.md#mqns-f13) · [原文](https://arxiv.org/pdf/2512.22937v1#page=13)。
+
+**先看图：** F11、F12、F13 的橙色曲线形状类似，为何不能直接比较其图上高度？
+
+<details><summary>核对答案与选图建议</summary>
+
+三图固定不同信道存储容量10、50、100 qubits，横轴仍是16–512节点和20–640边，目标模拟时长3秒、5次/场景及单核宿主条件不变；纵轴最高标注刻度为6,000、50,000、120,000秒，量级不同。SeQUeNCe 超3小时的未完成运行按目标时间进度外推，不能把F13高值全当实测，也不能用相对图高推导跨容量倍数。结果展示避免逐光子模拟的条件性扩展优势，不等于相同物理精度或真实网络容量扩展性能。
+
+**数据 → 画法：** 跨容量小多图统一纵轴或显著标出不同尺度；用独立标识区分实际完成与外推，保留目标与宿主时间的区分。 对读同源 [F1 目标协议时序](../gallery/papers/arxiv-2025-mqns.md#f1) 与 [F3 仿真软件模块](../gallery/papers/arxiv-2025-mqns.md#f3)。
+
+</details>
