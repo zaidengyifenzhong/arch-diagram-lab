@@ -50,9 +50,9 @@
 **原文链接案例：** DICE arXiv:2607.24221v2，[F22(a/b) 物理 p13](https://arxiv.org/pdf/2607.24221v2#page=13)。35 dB SNRbase 下 bfs 的 HG、HG+、DICE 图标签均值分别为 32.99、38.25、39.26 cycles，样本最大值为 61、79、104；正文有均值名称对调，见[已标注冲突的导读](reading-dicephy-figures.md#fixed-latency-evidence)。
 
 <a id="serverlessllm-cdf"></a>
-**请求延迟与超时边界（样本外原文链接，未收录原图）：** ServerlessLLM 的 [19页 arXiv:2401.14351v2 记录](https://arxiv.org/abs/2401.14351v2)链接 **CC BY-SA 4.0**，不是 CC BY 4.0；以下锁定该预印本，不替换为 OSDI 出版文件。[F8 与 §7.3，物理 p11](https://arxiv.org/pdf/2401.14351v2#page=11)以 OPT-6.7B 比较 GSM8K／ShareGPT 在 0.2／0.8／1.4 RPS 下的请求延迟 CDF，共六面板。横轴为延迟秒，纵轴为累计比例；各面板横轴范围不同，尾部 inset 要按自身刻度读，不能比较曲线的像素位置。固定延迟阈值读比例，或固定比例读分位延迟，都只针对对应面板的观测集合。
+**启动／停顿延迟与超时边界（现已收录原图）：** ServerlessLLM 的 [19页 arXiv:2401.14351v2 记录](https://arxiv.org/abs/2401.14351v2)链接 **CC BY-SA 4.0**，不是 CC BY 4.0；以下锁定该预印本，不替换为 OSDI 出版文件。[F8 与 §7.3，物理 p11](https://arxiv.org/pdf/2401.14351v2#page=11)以 OPT-6.7B 比较 GSM8K／ShareGPT 在 0.2／0.8／1.4 RPS 下的请求延迟 CDF，共六面板。§7.1定义延迟为模型启动时间、有迁移或抢占时加上暂停时间，而非完整请求耗时。横轴为延迟秒，纵轴为累计比例；各面板横轴范围不同，尾部 inset 要按自身刻度读，不能比较曲线的像素位置。固定延迟阈值读比例，或固定比例读分位延迟，都只针对对应面板的观测集合。
 
-**先检查谁进入了曲线：** 最重负载 ShareGPT 1.4 RPS 有超时，CDF 是否包含超时请求未明确，不能把曲线高度直接称为所有提交请求的成功比例。Shepherd* 共享选 GPU 的加载时间估计，却通过 preemption 而非 live migration 处理争用；相对随机调度的分布更集中，不能单独证明迁移耗时或各机制步骤的贡献。机制背景可回看 [F4，物理 p7](https://arxiv.org/pdf/2401.14351v2#page=7)，机制图不替代这个实验边界。此处依据已核对的同版图注与 §7.3 记录提供阅读指引；尚未取得可供逐图权利、完整边界和哈希审核的 PDF 字节，不复制图片、不增加原图计数。
+**先检查谁进入了曲线：** 最重负载 ShareGPT 1.4 RPS 有超时，CDF 是否包含超时请求未明确，不能把曲线高度直接称为所有提交请求的成功比例。Shepherd* 共享选 GPU 的加载时间估计，却通过 preemption 而非 live migration 处理争用；相对随机调度的分布更集中，不能单独证明迁移耗时或各机制步骤的贡献。机制背景可回看 [F4，物理 p7](https://arxiv.org/pdf/2401.14351v2#page=7)，机制图不替代这个实验边界。现已取得同一 v2 PDF 并核对源哈希、许可、图页和最终裁图；[F8 原图卡与署名](experimental-time.md#serverlessllm-f8)，实验轨计数一次，旧阅读入口保留。
 
 <a id="supmario-cdf"></a>
 **CDF 对读（仅原文链接，未收录图片）：** *Dissecting CXL Memory Performance at Scale: Analysis, Modeling, and Optimization*（SupMario），锁定 [arXiv:2409.14317v1 记录](https://arxiv.org/abs/2409.14317v1)与 [F3、§3.3，物理 p5](https://arxiv.org/pdf/2409.14317v1#page=5)。这是样本外预印本；不混作异名且作者列表不同的 ASPLOS 2025 正式版。版本记录的 CC BY 4.0 不替代本项目对具体图稿的入库检查：本轮正常下载精确 PDF 被 HTTP 403 拒绝，未取得字节、未完成本轮裁图与图级版权核验，因此没有内嵌图。

@@ -687,3 +687,41 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 共享资源分配轨迹按实体与策略编码，标清容量上限、左右轴及统计窗口；比较同时刻占用，不相加独立峰值。 对读同版本[硬件架构F1](../gallery/papers/arxiv-2026-hydra.md#f1)与[进度和重用旁路控制器F7](../gallery/papers/arxiv-2026-hydra.md#f7)。
 
 </details>
+
+<a id="serverlessllm-f8"></a>
+## 原图卡：ServerlessLLM：负载扫描的时延CDF及超时分母
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F8 OPT-6.7B在GSM8K/ShareGPT与0.2/0.8/1.4 RPS下的六个CDF。](../experimental/assets/arxiv-2024-serverlessllm-F8.png)](../experimental/assets/arxiv-2024-serverlessllm-F8.png)
+
+**F8，物理 p11，arXiv:2401.14351v2，样本外LLM serverless推理系统实验轨。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2024-serverlessllm.md#serverlessllm-f8) · [原文](https://arxiv.org/pdf/2401.14351v2#page=11)。
+
+**先看图：** 同一横坐标像素对应的延迟是否一致？曲线上0.99是否代表全部请求中99%成功？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1定义主要指标为model startup latency，有migration/preemption时加pause latency；不是完整请求完成时长、TTFT或逐token耗时。§7.3比较随机Serverless、共享加载估计但抢占的Shepherd*、支持迁移的ServerlessLLM。各面板横轴范围不同，尾部inset也有独立刻度；最高负载ShareGPT 1.4 RPS出现超时，原文未明确CDF是否计入全部超时请求，不能当提交请求的成功比例。
+
+**数据 → 画法：** CDF小倍图用于比较分布与尾部；同阈值/分位数读数先确认单位、刻度、样本纳入规则和超时处理。 对读同版[checkpoint加载F2](../gallery/papers/arxiv-2024-serverlessllm.md#f2)、[迁移F4](../gallery/papers/arxiv-2024-serverlessllm.md#f4)及[调度器F5](../gallery/papers/arxiv-2024-serverlessllm.md#f5)（已收录原图，附署名许可）。
+
+</details>
+
+<a id="serverlessllm-f9"></a>
+## 原图卡：ServerlessLLM：模型尺寸与数据集双因素下的CDF
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F9 OPT-13B/30B分别在GSM8K及ShareGPT下的四个CDF。](../experimental/assets/arxiv-2024-serverlessllm-F9.png)](../experimental/assets/arxiv-2024-serverlessllm-F9.png)
+
+**F9，物理 p12，arXiv:2401.14351v2，样本外LLM serverless推理系统实验轨。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2024-serverlessllm.md#serverlessllm-f9) · [原文](https://arxiv.org/pdf/2401.14351v2#page=12)。
+
+**先看图：** 为何同样的调度方案在OPT-30B的ShareGPT场景可能无法像OPT-13B那样低延迟？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.3：OPT-30B的checkpoint约66GB，该测试中主存仅能保留两个模型，减弱本地性调度收益。面板分别是两种模型×两种数据集，横轴范围和inset各异；正文称最大场景下ServerlessLLM相对随机和Shepherd*的P99分别低35%和45%。不能把CDF曲线最高点或单个像素比作整体吞吐；§7.1的延迟为启动及迁移/抢占停顿。
+
+**数据 → 画法：** 比较双因素分布用小倍图和显式相同/不同轴；若尾部压缩，配独立inset且说明内容。 对读同版[checkpoint加载F2](../gallery/papers/arxiv-2024-serverlessllm.md#f2)、[迁移F4](../gallery/papers/arxiv-2024-serverlessllm.md#f4)及[调度器F5](../gallery/papers/arxiv-2024-serverlessllm.md#f5)（已收录原图，附署名许可）。
+
+</details>

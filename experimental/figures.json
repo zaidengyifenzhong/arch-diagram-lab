@@ -10133,6 +10133,146 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VI-K：SHIP采用4K项3bit饱和计数器；Large改为128K项8bit，两个表共256KB，接近但非等于L-RPT 320KB。大表降低核心bypass率但未显著改变加速器bypass率；该SHIP对照是deadline-agnostic，图中不少DMR保持较高，而HyDRA同时引入deadline约束和不同预测器。IPC相近并不意味着deadline效果相近，不能从这个复合对照独立归因于表容量。"
+    },
+    {
+      "id": "arxiv-2024-serverlessllm-f6",
+      "source_id": "arxiv-2024-serverlessllm",
+      "figure": "F6",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2024-serverlessllm-F6.png",
+      "sha256": "91c9b658eeb2c465d42cb82e95c8a941b2bee863bd546c9639ef51d11e50925f",
+      "width": 3036,
+      "height": 822,
+      "crop_box_pdf_points": [
+        54,
+        69,
+        560,
+        206
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§7.2在test bed(i)用RAID0-NVMe、FP16 checkpoints进行冷启动测试，对20份模型副本随机访问。左图是加载均值秒数，OPT-2.7B的ServerlessLLM为0.5秒、PyTorch3.0、Safetensors1.8；LLaMA-2-70B约10.3秒。右图固定LLaMA-2-7B，各介质以本身FIO或MinIO测得带宽为分母，1.00代表接近该介质的实测参考值，不是统一绝对带宽，也不是设备利用率或端到端请求耗时。"
+    },
+    {
+      "id": "arxiv-2024-serverlessllm-f7",
+      "source_id": "arxiv-2024-serverlessllm",
+      "figure": "F7",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2024-serverlessllm-F7.png",
+      "sha256": "833290c5eba3cb8e4d38c83755d2b3f11aae10b14e5eb55b50a5f26ce450b8b3",
+      "width": 1452,
+      "height": 732,
+      "crop_box_pdf_points": [
+        54,
+        47,
+        296,
+        169
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§7.2以RAID0-NVMe进行累积优化。相邻点表示在已有机制上新增一个优化后的实测吞吐（GB/s），横轴是离散优化加入顺序，不是时间。正文给Bulk 1.2倍、Direct I/O 2.1倍、多线程2.3倍、Pinned 1.4倍、Pipeline1.5倍阶段改善；不证明每项单独启用时效果不变。五种OPT模型规模不同，最后接近介质参考吞吐。"
+    },
+    {
+      "id": "arxiv-2024-serverlessllm-f8",
+      "source_id": "arxiv-2024-serverlessllm",
+      "figure": "F8",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2024-serverlessllm-F8.png",
+      "sha256": "0b7e658bcbb3c55ade07655cd1ea929d56ca962e94508e6d1530baf0f3c0cd73",
+      "width": 1458,
+      "height": 1674,
+      "crop_box_pdf_points": [
+        317,
+        48,
+        560,
+        327
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§7.1定义主要指标为model startup latency，有migration/preemption时加pause latency；不是完整请求完成时长、TTFT或逐token耗时。§7.3比较随机Serverless、共享加载估计但抢占的Shepherd*、支持迁移的ServerlessLLM。各面板横轴范围不同，尾部inset也有独立刻度；最高负载ShareGPT 1.4 RPS出现超时，原文未明确CDF是否计入全部超时请求，不能当提交请求的成功比例。"
+    },
+    {
+      "id": "arxiv-2024-serverlessllm-f9",
+      "source_id": "arxiv-2024-serverlessllm",
+      "figure": "F9",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2024-serverlessllm-F9.png",
+      "sha256": "137a9495e2aa7833977c467b76d1d4c15159f945398fdbb4b04042a3d05bb47c",
+      "width": 1458,
+      "height": 1362,
+      "crop_box_pdf_points": [
+        54,
+        69,
+        297,
+        296
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§7.3：OPT-30B的checkpoint约66GB，该测试中主存仅能保留两个模型，减弱本地性调度收益。面板分别是两种模型×两种数据集，横轴范围和inset各异；正文称最大场景下ServerlessLLM相对随机和Shepherd*的P99分别低35%和45%。不能把CDF曲线最高点或单个像素比作整体吞吐；§7.1的延迟为启动及迁移/抢占停顿。"
+    },
+    {
+      "id": "arxiv-2024-serverlessllm-f10",
+      "source_id": "arxiv-2024-serverlessllm",
+      "figure": "F10",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2024-serverlessllm-F10.png",
+      "sha256": "18bfac499a69d6e3a37fac89c4af91510a251b1152102fdf6f355948401b0398",
+      "width": 1458,
+      "height": 726,
+      "crop_box_pdf_points": [
+        317,
+        69,
+        560,
+        190
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§7.4改为四服务器10Gbps test bed(ii)的完整服务系统对照；Ray Serve两个基线使用Safetensors，cache变体有本地SSD LRU，客户端300秒timeout。§7.1定义启动及有迁移/抢占时加入停顿，F6仅单服务器冷加载微基准，平台、系统、工作负载、指标边界不同。GSM8K/OPT6.7B平均0.8秒对12.1/8.2秒，ShareGPT/30B约89.9秒，正文另报告超时内满足比例；均值不能推出所有请求达标。"
+    },
+    {
+      "id": "arxiv-2024-serverlessllm-f11",
+      "source_id": "arxiv-2024-serverlessllm",
+      "figure": "F11",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2024-serverlessllm-F11.png",
+      "sha256": "f9b9bcd9a4eb0c2c7d95dfad4f9e9330f6e1da300d38b2db218fb28eaebb31cc",
+      "width": 1458,
+      "height": 780,
+      "crop_box_pdf_points": [
+        54,
+        69,
+        297,
+        199
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§7.4：横轴为输入RPS、非已完成请求吞吐；两数据集纵轴范围不同。GSM8K的ServerlessLLM约1秒，而高负载ShareGPT的1.4 RPS处延迟开始上升，正文归因为有限GPU资源，大负载超时需另核验。图支持所测平台范围内性能差异，不能外推无限负载或直接把提供RPS等同实现吞吐。"
+    },
+    {
+      "id": "arxiv-2024-serverlessllm-f12",
+      "source_id": "arxiv-2024-serverlessllm",
+      "figure": "F12",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2024-serverlessllm-F12.png",
+      "sha256": "b274475aff9af7fe30fa4900bb75bb7eddf875cd67806c2331d6562cc73d95a6",
+      "width": 1458,
+      "height": 810,
+      "crop_box_pdf_points": [
+        317,
+        69,
+        560,
+        204
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§7.4 Resource efficiency：(a)改变每服务器可用GPU数；ServerlessLLM 1 GPU/node约4秒，Ray Serve w/Cache 4 GPU/node仍约12秒。不是只增服务器数或同一推理请求的强扩展速度比。(b)固定GPU资源而增加模型数量；缓存、迁移、调度竞争与工作负载改变。两面板横轴物理含义不同；不能将增加可用资源的斜率和增加服务对象的斜率混作同一种系统扩展效率。"
     }
   ],
   "sources": {
@@ -11902,6 +12042,29 @@
       "modifications": "Complete F2/F3/F5/F6 boundary crops at 432 dpi; retain all subfigure captions, panel labels, legends and plot markings, exclude overall caption and article text. Whole F10–F20 crops at 432 dpi; all legends, axes, panel labels and subfigure captions retained, overall caption and prose excluded.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2024-serverlessllm": {
+      "title": "ServerlessLLM: Low-Latency Serverless Inference for Large Language Models",
+      "authors": [
+        "Yao Fu",
+        "Leyang Xue",
+        "Yeqi Huang",
+        "Andrei-Octavian Brabete",
+        "Dmitrii Ustiugov",
+        "Yuvraj Patel",
+        "Luo Mai"
+      ],
+      "version": "arXiv:2401.14351v2, 25 July 2024, 19-page preprint",
+      "doi": "10.48550/arXiv.2401.14351",
+      "url": "https://arxiv.org/pdf/2401.14351v2",
+      "bytes": 798652,
+      "sha256": "7b39c246c79218277ac1d1e1af213345721ed7977bb7643ad878ed58b8fc4424",
+      "license_evidence": "Exact version abs Rights to this article linked CC BY-SA 4.0; exact PDF F6–F12 plots, captions and body rechecked, no separate third-party attribution.",
+      "modifications": "Complete F6–F12 cropped at 432 dpi, overall caption excluded, legends, axes, numbers and subfigure labels/captions retained; derivative raster under CC BY-SA 4.0.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license_evidence_url": "https://arxiv.org/abs/2401.14351v2"
     }
   }
 }

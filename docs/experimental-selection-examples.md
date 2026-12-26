@@ -246,3 +246,10 @@
 | HyDRA：固定缓存分区与动态策略的互作 | 结构开关与策略对比适合双组分面或分组柱；同时给出总容量、分区配额以及不受分区隔离的共享资源。 | [HyDRA F18](experimental-tradeoffs.md#hydra-f18) |
 | HyDRA：预测表容量与哈希策略的组合 | 同时变化两个因素就用交叉分组；配套列出资源开销，区别平均表现和单个最坏例。 | [HyDRA F19](experimental-components-continued.md#hydra-f19) |
 | HyDRA：相近硬件开销下不同预测器的对比 | 比较同量级开销时给出具体字节数和其它机制差异；只有严格固定其它因素的实验才可隔离单一原因。 | [HyDRA F20](experimental-components-continued.md#hydra-f20) |
+| ServerlessLLM：checkpoint绝对加载延迟与相对设备带宽 | 并列绝对延迟和设备归一化吞吐可解释为何优化有效；明确两面板模型与分母不同，不用比例替代GB/s。 | [ServerlessLLM F6](experimental-tradeoffs.md#serverlessllm-f6) |
+| ServerlessLLM：逐步累加I/O优化的吞吐变化 | 累积消融可以用分组折线或阶梯柱展示顺序，但明确相邻增量依赖已有上一版本，并配独立消融检查交互。 | [ServerlessLLM F7](experimental-components-continued.md#serverlessllm-f7) |
+| ServerlessLLM：负载扫描的时延CDF及超时分母 | CDF小倍图用于比较分布与尾部；同阈值/分位数读数先确认单位、刻度、样本纳入规则和超时处理。 | [ServerlessLLM F8](experimental-time.md#serverlessllm-f8) |
+| ServerlessLLM：模型尺寸与数据集双因素下的CDF | 比较双因素分布用小倍图和显式相同/不同轴；若尾部压缩，配独立inset且说明内容。 | [ServerlessLLM F9](experimental-time.md#serverlessllm-f9) |
+| ServerlessLLM：完整服务系统的模型启动延迟均值 | 系统对比均值用分组柱并配超时成功比例；标注基准配置与延迟边界，跨平台实验不直接做残差分解。 | [ServerlessLLM F10](experimental-tradeoffs.md#serverlessllm-f10) |
+| ServerlessLLM：到达速率的敏感性与过载反例 | 到达率扫描用线图比较趋势及拐点；报告完成吞吐/成功率才可判断实际承载能力，避免隐藏过载样本。 | [ServerlessLLM F11](experimental-components-continued.md#serverlessllm-f11) |
+| ServerlessLLM：资源数量与服务模型数的两种扩展 | 资源扫描与需求扫描分面，明确固定条件；画同延迟目标的资源需求时应同时提供实际资源数、服务模型规模和成功率。 | [ServerlessLLM F12](experimental-components-continued.md#serverlessllm-f12) |

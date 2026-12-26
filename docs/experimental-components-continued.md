@@ -1008,3 +1008,60 @@ F16 是链路遍历次数相对 RR 的几何均值，不是吞吐或能量；同
 **数据 → 画法：** 比较同量级开销时给出具体字节数和其它机制差异；只有严格固定其它因素的实验才可隔离单一原因。 对读同版本[硬件架构F1](../gallery/papers/arxiv-2026-hydra.md#f1)与[进度和重用旁路控制器F7](../gallery/papers/arxiv-2026-hydra.md#f7)。
 
 </details>
+
+<a id="serverlessllm-f7"></a>
+## 原图卡：ServerlessLLM：逐步累加I/O优化的吞吐变化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F7 不同OPT尺寸在从逐tensor读取到加入Bulk/Direct/Thread/Pinned/Pipeline阶段的吞吐。](../experimental/assets/arxiv-2024-serverlessllm-F7.png)](../experimental/assets/arxiv-2024-serverlessllm-F7.png)
+
+**F7，物理 p11，arXiv:2401.14351v2，样本外LLM serverless推理系统实验轨。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2024-serverlessllm.md#serverlessllm-f7) · [原文](https://arxiv.org/pdf/2401.14351v2#page=11)。
+
+**先看图：** 最后一段斜率是Pipeline相对无优化版本的单项贡献吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.2以RAID0-NVMe进行累积优化。相邻点表示在已有机制上新增一个优化后的实测吞吐（GB/s），横轴是离散优化加入顺序，不是时间。正文给Bulk 1.2倍、Direct I/O 2.1倍、多线程2.3倍、Pinned 1.4倍、Pipeline1.5倍阶段改善；不证明每项单独启用时效果不变。五种OPT模型规模不同，最后接近介质参考吞吐。
+
+**数据 → 画法：** 累积消融可以用分组折线或阶梯柱展示顺序，但明确相邻增量依赖已有上一版本，并配独立消融检查交互。 对读同版[checkpoint加载F2](../gallery/papers/arxiv-2024-serverlessllm.md#f2)、[迁移F4](../gallery/papers/arxiv-2024-serverlessllm.md#f4)及[调度器F5](../gallery/papers/arxiv-2024-serverlessllm.md#f5)（已收录原图，附署名许可）。
+
+</details>
+
+<a id="serverlessllm-f11"></a>
+## 原图卡：ServerlessLLM：到达速率的敏感性与过载反例
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F11 不同RPS下GSM8K和ShareGPT的完整系统平均延迟。](../experimental/assets/arxiv-2024-serverlessllm-F11.png)](../experimental/assets/arxiv-2024-serverlessllm-F11.png)
+
+**F11，物理 p13，arXiv:2401.14351v2，样本外LLM serverless推理系统实验轨。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2024-serverlessllm.md#serverlessllm-f11) · [原文](https://arxiv.org/pdf/2401.14351v2#page=13)。
+
+**先看图：** ServerlessLLM曲线在轻负载平坦，能否说明RPS任意增大都不会退化？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.4：横轴为输入RPS、非已完成请求吞吐；两数据集纵轴范围不同。GSM8K的ServerlessLLM约1秒，而高负载ShareGPT的1.4 RPS处延迟开始上升，正文归因为有限GPU资源，大负载超时需另核验。图支持所测平台范围内性能差异，不能外推无限负载或直接把提供RPS等同实现吞吐。
+
+**数据 → 画法：** 到达率扫描用线图比较趋势及拐点；报告完成吞吐/成功率才可判断实际承载能力，避免隐藏过载样本。 对读同版[checkpoint加载F2](../gallery/papers/arxiv-2024-serverlessllm.md#f2)、[迁移F4](../gallery/papers/arxiv-2024-serverlessllm.md#f4)及[调度器F5](../gallery/papers/arxiv-2024-serverlessllm.md#f5)（已收录原图，附署名许可）。
+
+</details>
+
+<a id="serverlessllm-f12"></a>
+## 原图卡：ServerlessLLM：资源数量与服务模型数的两种扩展
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F12(a)每节点GPU数量1–4；(b)模型个数16–64；平均延迟。](../experimental/assets/arxiv-2024-serverlessllm-F12.png)](../experimental/assets/arxiv-2024-serverlessllm-F12.png)
+
+**F12，物理 p13，arXiv:2401.14351v2，样本外LLM serverless推理系统实验轨。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2024-serverlessllm.md#serverlessllm-f12) · [原文](https://arxiv.org/pdf/2401.14351v2#page=13)。
+
+**先看图：** F12的两张线图是否都在增加GPU资源？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.4 Resource efficiency：(a)改变每服务器可用GPU数；ServerlessLLM 1 GPU/node约4秒，Ray Serve w/Cache 4 GPU/node仍约12秒。不是只增服务器数或同一推理请求的强扩展速度比。(b)固定GPU资源而增加模型数量；缓存、迁移、调度竞争与工作负载改变。两面板横轴物理含义不同；不能将增加可用资源的斜率和增加服务对象的斜率混作同一种系统扩展效率。
+
+**数据 → 画法：** 资源扫描与需求扫描分面，明确固定条件；画同延迟目标的资源需求时应同时提供实际资源数、服务模型规模和成功率。 对读同版[checkpoint加载F2](../gallery/papers/arxiv-2024-serverlessllm.md#f2)、[迁移F4](../gallery/papers/arxiv-2024-serverlessllm.md#f4)及[调度器F5](../gallery/papers/arxiv-2024-serverlessllm.md#f5)（已收录原图，附署名许可）。
+
+</details>

@@ -2,17 +2,17 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **533 张实验原图（86 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **540 张实验原图（87 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-hydra-F14.png" alt="F14 Config-1/mix3的核心与加速器缓存行占用轨迹、IPC速度比与frame完成线。" width="240">](experimental-browse.md#browse-time) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2024-serverlessllm-F9.png" alt="F9 OPT-13B/30B分别在GSM8K及ShareGPT下的四个CDF。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/asplos-2026-step-F8.png" alt="两排共享 tile size 横轴的周期数与片外内存流量对照散点图" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/asplos-2025-pccheck-F14.png" alt="OPT-1.3B检查点缓冲容量与p1/p8/p16分块的吞吐折线" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-hydra-F6.png" alt="F6 Tiny-YOLO各层RI与RC聚类的同心环分布，纹理、色彩编码各类别比例。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-hydra-F20.png" alt="F20 Config-1各workload mix在小SHIP、大SHIP、HyDRA等方案下的归一化IPC与比例点。" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2024-serverlessllm-F7.png" alt="F7 不同OPT尺寸在从逐tensor读取到加入Bulk/Direct/Thread/Pinned/Pipeline阶段的吞吐。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2024-serverlessllm-F12.png" alt="F12(a)每节点GPU数量1–4；(b)模型个数16–64；平均延迟。" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -22,7 +22,7 @@
 - [缩略图：性能、成本](experimental-browse-cost.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [选图矩阵：更多原图范例](experimental-selection-examples.md)。
-- [时间序列](experimental-time.md)：35 张完整原图。
+- [时间序列](experimental-time.md)：37 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：56 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
@@ -30,8 +30,8 @@
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
 - [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：62 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：57 张完整原图。
-- [分解、消融与内部指标（续）](experimental-components-continued.md)：53 张完整原图。
-- [参数、性能与资源取舍](experimental-tradeoffs.md)：61 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：56 张完整原图。
+- [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -232,6 +232,12 @@
 
 <a id="hydra-f14"></a>
 [hydra-f14](experimental-time.md#hydra-f14)
+
+<a id="serverlessllm-f8"></a>
+[serverlessllm-f8](experimental-time.md#serverlessllm-f8)
+
+<a id="serverlessllm-f9"></a>
+[serverlessllm-f9](experimental-time.md#serverlessllm-f9)
 
 <a id="looppoint-f5"></a>
 [looppoint-f5](experimental-validation.md#looppoint-f5)
@@ -1808,6 +1814,15 @@
 <a id="hydra-f20"></a>
 [hydra-f20](experimental-components-continued.md#hydra-f20)
 
+<a id="serverlessllm-f7"></a>
+[serverlessllm-f7](experimental-components-continued.md#serverlessllm-f7)
+
+<a id="serverlessllm-f11"></a>
+[serverlessllm-f11](experimental-components-continued.md#serverlessllm-f11)
+
+<a id="serverlessllm-f12"></a>
+[serverlessllm-f12](experimental-components-continued.md#serverlessllm-f12)
+
 <a id="pccheck-f9"></a>
 [pccheck-f9](experimental-tradeoffs.md#pccheck-f9)
 
@@ -1990,6 +2005,12 @@
 
 <a id="hydra-f18"></a>
 [hydra-f18](experimental-tradeoffs.md#hydra-f18)
+
+<a id="serverlessllm-f6"></a>
+[serverlessllm-f6](experimental-tradeoffs.md#serverlessllm-f6)
+
+<a id="serverlessllm-f10"></a>
+[serverlessllm-f10](experimental-tradeoffs.md#serverlessllm-f10)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

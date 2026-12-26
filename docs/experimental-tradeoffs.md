@@ -1162,3 +1162,41 @@
 **数据 → 画法：** 结构开关与策略对比适合双组分面或分组柱；同时给出总容量、分区配额以及不受分区隔离的共享资源。 对读同版本[硬件架构F1](../gallery/papers/arxiv-2026-hydra.md#f1)与[进度和重用旁路控制器F7](../gallery/papers/arxiv-2026-hydra.md#f7)。
 
 </details>
+
+<a id="serverlessllm-f6"></a>
+## 原图卡：ServerlessLLM：checkpoint绝对加载延迟与相对设备带宽
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F6(a)不同模型checkpoint加载均值秒数；(b)各类存储介质带宽利用率。](../experimental/assets/arxiv-2024-serverlessllm-F6.png)](../experimental/assets/arxiv-2024-serverlessllm-F6.png)
+
+**F6，物理 p10，arXiv:2401.14351v2，样本外LLM serverless推理系统实验轨。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2024-serverlessllm.md#serverlessllm-f6) · [原文](https://arxiv.org/pdf/2401.14351v2#page=10)。
+
+**先看图：** 右图的1.00是否等于所有存储设备都达到同一GB/s？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.2在test bed(i)用RAID0-NVMe、FP16 checkpoints进行冷启动测试，对20份模型副本随机访问。左图是加载均值秒数，OPT-2.7B的ServerlessLLM为0.5秒、PyTorch3.0、Safetensors1.8；LLaMA-2-70B约10.3秒。右图固定LLaMA-2-7B，各介质以本身FIO或MinIO测得带宽为分母，1.00代表接近该介质的实测参考值，不是统一绝对带宽，也不是设备利用率或端到端请求耗时。
+
+**数据 → 画法：** 并列绝对延迟和设备归一化吞吐可解释为何优化有效；明确两面板模型与分母不同，不用比例替代GB/s。 对读同版[checkpoint加载F2](../gallery/papers/arxiv-2024-serverlessllm.md#f2)、[迁移F4](../gallery/papers/arxiv-2024-serverlessllm.md#f4)及[调度器F5](../gallery/papers/arxiv-2024-serverlessllm.md#f5)（已收录原图，附署名许可）。
+
+</details>
+
+<a id="serverlessllm-f10"></a>
+## 原图卡：ServerlessLLM：完整服务系统的模型启动延迟均值
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F10 Ray Serve、Ray Serve w/Cache与ServerlessLLM在两数据集、三模型尺寸下的平均延迟。](../experimental/assets/arxiv-2024-serverlessllm-F10.png)](../experimental/assets/arxiv-2024-serverlessllm-F10.png)
+
+**F10，物理 p12，arXiv:2401.14351v2，样本外LLM serverless推理系统实验轨。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2024-serverlessllm.md#serverlessllm-f10) · [原文](https://arxiv.org/pdf/2401.14351v2#page=12)。
+
+**先看图：** F6与F10的柱都以秒计，为什么不能直接把差值解释成排队时间？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.4改为四服务器10Gbps test bed(ii)的完整服务系统对照；Ray Serve两个基线使用Safetensors，cache变体有本地SSD LRU，客户端300秒timeout。§7.1定义启动及有迁移/抢占时加入停顿，F6仅单服务器冷加载微基准，平台、系统、工作负载、指标边界不同。GSM8K/OPT6.7B平均0.8秒对12.1/8.2秒，ShareGPT/30B约89.9秒，正文另报告超时内满足比例；均值不能推出所有请求达标。
+
+**数据 → 画法：** 系统对比均值用分组柱并配超时成功比例；标注基准配置与延迟边界，跨平台实验不直接做残差分解。 对读同版[checkpoint加载F2](../gallery/papers/arxiv-2024-serverlessllm.md#f2)、[迁移F4](../gallery/papers/arxiv-2024-serverlessllm.md#f4)及[调度器F5](../gallery/papers/arxiv-2024-serverlessllm.md#f5)（已收录原图，附署名许可）。
+
+</details>

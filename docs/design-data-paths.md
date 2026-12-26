@@ -786,3 +786,88 @@ F1、F4保持输入ISA描述与guest binary不变，观察编译期和运行期�
 **选图建议：** 离散状态×动作的映射适合规则矩阵，行标条件、列标动作或阈值；颜色代表枚举类别时不要使用连续热图色条。
 
 </details>
+
+<a id="serverlessllm-storage-and-migration"></a>
+## 123. ServerlessLLM：从GPU存储层级到请求迁移与调度
+
+用F1交代目标集群、模型加载与LLM推理循环的边界，再用F2 F3 F4 F5分别说明数据表示、场景动机、消息顺序、调度服务。对读 [F6–F12实验原图](../experimental/credits-arxiv-2024-serverlessllm.md)；模型启动延迟与迁移暂停不同于完整请求完成时间。
+
+### F1：GPU serverless集群与LLM推理循环的双层总览
+
+[![F1 controller中的request router与loading scheduler、GPU server内推理进程、存储及推理循环。](../gallery/assets/arxiv-2024-serverlessllm-F1-debcc35bfc34818f.png)](../gallery/papers/arxiv-2024-serverlessllm.md#f1)
+
+*样本外原图 · ServerlessLLM · arXiv v2 · 样本外补充 · 物理 p3 · CC BY-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2024-serverlessllm.md#f1) · [原文](https://arxiv.org/pdf/2401.14351v2#page=3)*
+
+**先看图：** 左侧服务系统与右侧token生成循环，是同一条流水线的前后两个阶段吗？
+
+<details><summary>核对答案与画法</summary>
+
+§2.2：请求路由与模型加载调度属于集群控制面，正常推理在各GPU服务器执行；右侧放大的是推理运算中输入、KV Cache、下一token及EOS循环。底部三个方法框以蓝色虚线关联涉及位置，不表示按箭头先后依次执行，也不是软件模拟器框架。图内存储下载、调度指令和token传递有不同语义。
+
+**选图建议：** 系统概览先交代角色和边界，再局部展开算法；机制贡献用虚线标位置，勿与真实数据流混用。
+
+</details>
+
+### F2：checkpoint三部分表示与分层加载的数据路径
+
+[![F2执行文件、tensor索引、binary分区，经加载子系统、GPU内存和直接地址恢复；底部remote/SSD/pinned/GPU的chunk流水。](../gallery/assets/arxiv-2024-serverlessllm-F2-0591a85ec1786753.png)](../gallery/papers/arxiv-2024-serverlessllm.md#f2)
+
+*样本外原图 · ServerlessLLM · arXiv v2 · 样本外补充 · 物理 p5 · CC BY-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2024-serverlessllm.md#f2) · [原文](https://arxiv.org/pdf/2401.14351v2#page=5)*
+
+**先看图：** 上方索引中的offset从哪里得到？它与下方层级装载的IO线程是什么关系？
+
+<details><summary>核对答案与画法</summary>
+
+§4：checkpoint转换后包含模型执行文件、索引映射和按GPU分区排列的二进制文件；索引记录名字、GPU ID、offset、size，初始化模型后用GPU内存基地址加offset恢复tensor地址。下方展开chunk-based多层加载，remote storage→本地SSD→pinned memory→GPU，线程读取数据并实现并行。索引到tensor地址是元数据映射，不是复制一个tensor的同一条物理通道；图示两个GPU不是系统支持数量上限。
+
+**选图建议：** 格式＋执行组合图中用清晰边界区分持久表示、运行时对象及加载通路，显式标出元数据与数据流。
+
+</details>
+
+### F3：固定双服务器场景的四种策略示意时间轴
+
+[![F3两服务器GPU/DRAM/SSD模型状态与availability、locality、preemption、live migration四种时间线。](../gallery/assets/arxiv-2024-serverlessllm-F3-d438ec4f5a80b52e.png)](../gallery/papers/arxiv-2024-serverlessllm.md#f3)
+
+*样本外原图 · ServerlessLLM · arXiv v2 · 样本外补充 · 物理 p6 · CC BY-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2024-serverlessllm.md#f3) · [原文](https://arxiv.org/pdf/2401.14351v2#page=6)*
+
+**先看图：** 何时只改变模型所在位置，何时会中断正在执行的模型A？打勾是否意味着测试集里100%请求成功？
+
+<details><summary>核对答案与画法</summary>
+
+§5.1：示例S1 GPU空闲但Model B在SSD；S2运行A、B在DRAM。仅看可用资源在S1加载B；只看本地性则等待S2上的A完成。preemption令A中断并在S1加载重算，迁移支持方案先在S1加载A再迁移，S2执行B。右栏勾叉属于作者对这个设定的相对时延示意，不是成功比例、实测毫秒或普遍优劣排行。
+
+**选图建议：** 机制动机适合固定初态、横向并排策略；用事件和依赖说明差异，若给出性能结论另用实测图。
+
+</details>
+
+### F4：请求路由、加载调度与源/目标服务器迁移消息时序
+
+[![F4四实体纵向时间轴、七个标注事件、迁移时间及迁移影响区间。](../gallery/assets/arxiv-2024-serverlessllm-F4-6e0555f4fbc712af.png)](../gallery/papers/arxiv-2024-serverlessllm.md#f4)
+
+*样本外原图 · ServerlessLLM · arXiv v2 · 样本外补充 · 物理 p7 · CC BY-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2024-serverlessllm.md#f4) · [原文](https://arxiv.org/pdf/2401.14351v2#page=7)*
+
+**先看图：** 完整迁移时间与用户可感知的暂停时间，为什么图中画成两个区间？
+
+<details><summary>核对答案与画法</summary>
+
+§5.3：1在目标服务器加载A；2/3源收到迁移请求并把中间token发目标以重建KV cache；4目标处理恢复；5源停下当前推理后把全部token返回并标迁移；6调度器释放源模型资源，7路由器更新到目标继续推理。文中2–4可能多轮，源侧在恢复计算期间仍可生成token。左边整体迁移时间与右边推理中断影响不是同一指标；图未声明绝对比例或周期。
+
+**选图建议：** 消息序列图显式标出参与者、循环、交接和观察到的暂停边界；不能凭箭头长度读延迟。
+
+</details>
+
+### F5：启动时间感知的调度器、状态存储和候选GPU
+
+[![F5 controller中router、两类时间估计器、server task queues、可靠KV状态与三台目标服务器。](../gallery/assets/arxiv-2024-serverlessllm-F5-e402c72c07becb8f.png)](../gallery/papers/arxiv-2024-serverlessllm.md#f5)
+
+*样本外原图 · ServerlessLLM · arXiv v2 · 样本外补充 · 物理 p8 · CC BY-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2024-serverlessllm.md#f5) · [原文](https://arxiv.org/pdf/2401.14351v2#page=8)*
+
+**先看图：** 图中A/B标签位于GPU与DRAM/SSD的何处？调度器估计的时间是否等于实测启动时间？
+
+<details><summary>核对答案与画法</summary>
+
+§6–6.2：调度器维护各服务器和GPU、DRAM、SSD状态，分别估计模型加载及迁移时间，并使用按服务器组织的加载任务队列。Model A/B/C在不同服务器的各层存放，A/B圆标对应候选位置或动作的说明，不是硬件地址/时间标签。加载时间估计考虑排队、模型尺寸和带宽（§6.1）；迁移时间估计与token恢复有关。最终实际启动及停顿指标要到F8–F12验证。
+
+**选图建议：** 系统控制器图将决策组件、持久状态、队列与目标系统分开，给状态更新与任务发送各自标签。
+
+</details>
