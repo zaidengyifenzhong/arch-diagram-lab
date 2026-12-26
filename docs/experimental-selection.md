@@ -248,6 +248,10 @@
 | Beyond Binary Priorities：请求、prefill与decode的不同延迟统计 | 若总量与分量不能按统计定义直接相加，就用并排小图；明确每个指标是均值还是分位数，画跨K的固定基线并列曲线。 | [Beyond-Binary F7](experimental-sensitivity-reliability.md#beyond-binary-f7) |
 | Beyond Binary Priorities：高斯优先级下的条件CDF与小提琴 | 分布条件变化时复用同一面板结构但标注档位权重与n；若要跨分布比较分位数，固定坐标和量纲或公布原始数值。 | [Beyond-Binary F8](experimental-sensitivity-reliability.md#beyond-binary-f8) |
 | Beyond Binary Priorities：企业型合成流量与均匀/高斯对读 | 多种输入分布沿用同一行列语法，在图题注明数据来源、采样比例、请求规模；绝对时延与条件分布分别解释。 | [Beyond-Binary F9](experimental-sensitivity-reliability.md#beyond-binary-f9) |
+| 预测周期与机器实测时间：回归线是不是时钟频率？ | 校准用有单位的散点与拟合线，分档注明样本定义、轴范围和拟合误差，再另用F4的理想对角线核对绝对预测。 | [SCALE-TPU F2](experimental-validation.md#scale-tpu-f2) |
+| 同一元素数量的不同形状：以散点展示张量大小与实测延迟 | 分面散点用于展示规模与波动；若主张布局优劣，另在相同元素数、相同数据类型与后端条件下配对，并标采样统计量。 | [SCALE-TPU F3](experimental-sensitivity-reliability.md#scale-tpu-f3) |
+| 预测与实际的对数散点：相关性和相对误差不是同一个指标 | 使用同单位、同标度的预测/实测散点，给理想线而非仅拟合线，区分偏差方向、误差统计和样本选择。 | [SCALE-TPU F4](experimental-validation.md#scale-tpu-f4) |
+| 面板标题与正文统计出现冲突时怎样读预测误差？ | 每种算子采用同语义的实测/预测散点及理想线，正文、图例、统计框按同一算子核对；有冲突先保留，不作确定排名。 | [SCALE-TPU F5](experimental-validation.md#scale-tpu-f5) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

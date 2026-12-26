@@ -497,3 +497,22 @@
 **数据 → 画法：** 多种输入分布沿用同一行列语法，在图题注明数据来源、采样比例、请求规模；绝对时延与条件分布分别解释。 对读 [同源调度与迁移机制](design-systems.md#beyond-binary-scheduler-migration)。
 
 </details>
+
+<a id="scale-tpu-f3"></a>
+## 原图卡：同一元素数量的不同形状：以散点展示张量大小与实测延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SCALE-Sim TPU F3：上1D、下2D张量元素数与bf16加法实测平均微秒、线性拟合。](../experimental/assets/arxiv-2026-scalesim-tpu-F3.png)](../experimental/assets/arxiv-2026-scalesim-tpu-F3.png)
+
+**F3，物理 p5，arXiv:2603.22535v1，样本外加速器模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-scalesim-tpu.md#scale-tpu-f3) · [原文](https://arxiv.org/pdf/2603.22535v1#page=5)。
+
+**先看图：** 2D 点更贴近拟合线，能否说明二维布局一定比一维更快？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2 探索测量：bf16 elementwise add，1D 扫长度32–8192（步32），2D 两维各64–1024（步64）。两图各256个采样点，但最大元素数分别8192及1,048,576；横轴是元素总数不是字节或矩阵边长，纵轴标平均延迟µs。1D和2D坐标范围不同，R²约0.8463与0.9976不能直接比较固定元素数上的速度或泛化。作者指出同元素数的形状可导致延迟差异；后续学习数据对每个形状反复测量取中位数，这是另一个训练协议，不擅自将本图平均值改称中位数。
+
+**数据 → 画法：** 分面散点用于展示规模与波动；若主张布局优劣，另在相同元素数、相同数据类型与后端条件下配对，并标采样统计量。 对照 [SCALE-Sim v3 目标资源与映射](design-data-paths.md#scale-sim-v3-target-mapping)；两篇源版本、被模拟对象与校准方法不同。
+
+</details>

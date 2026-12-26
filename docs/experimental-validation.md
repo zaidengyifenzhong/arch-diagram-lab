@@ -987,3 +987,60 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 **数据 → 画法：** 网络拓扑承载实验设置时，直接标注每对节点的输入或测量 RTT 与角色；真实部署和仿真条件并列时，在子图标题与正文均交代来源。 对读 [Bodega 分类与租约承诺](design-organization.md#bodega-lease-classification)。
 
 </details>
+
+<a id="scale-tpu-f2"></a>
+## 原图卡：预测周期与机器实测时间：回归线是不是时钟频率？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SCALE-Sim TPU F2：三种矩阵规模下预测周期与实测微秒散点、回归线与统计量。](../experimental/assets/arxiv-2026-scalesim-tpu-F2.png)](../experimental/assets/arxiv-2026-scalesim-tpu-F2.png)
+
+**F2，物理 p4，arXiv:2603.22535v1，样本外加速器模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-scalesim-tpu.md#scale-tpu-f2) · [原文](https://arxiv.org/pdf/2603.22535v1#page=4)。
+
+**先看图：** 三图拟合斜率不同，能不能据此判断 TPU 的物理时钟频率变化？
+
+<details><summary>核对答案与选图建议</summary>
+
+横轴是 SCALE-Sim 预测周期，纵轴为 TPU v4 实测核内平均运行时间（µs）。§4.1.1 用128×128 MAC 阵列，分别扫 M/K/N 范围32–128、128–1024、1024–4096，排除 HBM 到 core 的传输耗时，拟合 t̂=α·cycles+β。三面板的坐标范围及拟合样本数（343/512/343）不同，斜率是有效时间/模型周期，不是物理频率测量，截距亦不必等于确切硬件开销。中档插图 R²≈0.940，和正文对中/大档均超过0.97的概括不一致；按原图保留差异。不把回归相关性当成逐形状的预测相等，也不由散点推断整模型误差。
+
+**数据 → 画法：** 校准用有单位的散点与拟合线，分档注明样本定义、轴范围和拟合误差，再另用F4的理想对角线核对绝对预测。 对照 [SCALE-Sim v3 目标资源与映射](design-data-paths.md#scale-sim-v3-target-mapping)；两篇源版本、被模拟对象与校准方法不同。
+
+</details>
+
+<a id="scale-tpu-f4"></a>
+## 原图卡：预测与实际的对数散点：相关性和相对误差不是同一个指标
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SCALE-Sim TPU F4：三档GEMM配置的实际与预测微秒对数散点、理想对角线。](../experimental/assets/arxiv-2026-scalesim-tpu-F4.png)](../experimental/assets/arxiv-2026-scalesim-tpu-F4.png)
+
+**F4，物理 p6，arXiv:2603.22535v1，样本外加速器模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-scalesim-tpu.md#scale-tpu-f4) · [原文](https://arxiv.org/pdf/2603.22535v1#page=6)。
+
+**先看图：** R²=0.893能否解读为预测错误率只有10.7%？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1 双对数轴均为µs，横轴实测 TPU latency，纵轴模型预测，虚线 y=x 为理想预测；上方高估，下方低估。图内 n=150、R²=0.893、MAPE=32.2%，R²不是1减相对误差。颜色按最大维度分档（小<128，中128–1024，大>1024），和§4.1.1 的参数扫描边界写法需区分。中型点偏离理想线明显，正文认为可能与未建模调度、数据移动、融合有关，但图无法单独归因；也没有说明这150配置是否与F2拟合数据完全独立，不声称独立盲测。
+
+**数据 → 画法：** 使用同单位、同标度的预测/实测散点，给理想线而非仅拟合线，区分偏差方向、误差统计和样本选择。 对照 [SCALE-Sim v3 目标资源与映射](design-data-paths.md#scale-sim-v3-target-mapping)；两篇源版本、被模拟对象与校准方法不同。
+
+</details>
+
+<a id="scale-tpu-f5"></a>
+## 原图卡：面板标题与正文统计出现冲突时怎样读预测误差？
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SCALE-Sim TPU F5：上加法下ReLU的预测/实测散点，红色理想线与误差指标。](../experimental/assets/arxiv-2026-scalesim-tpu-F5.png)](../experimental/assets/arxiv-2026-scalesim-tpu-F5.png)
+
+**F5，物理 p7，arXiv:2603.22535v1，样本外加速器模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-scalesim-tpu.md#scale-tpu-f5) · [原文](https://arxiv.org/pdf/2603.22535v1#page=7)。
+
+**先看图：** 两个面板的中位相对误差和§5.2文字是否一一对应？
+
+<details><summary>核对答案与选图建议</summary>
+
+横轴为 measured TPU latency (µs)，纵轴 estimated latency，点是一种张量形状，虚线 y=x。按原图面板标签，上方addition R²=0.9980、中位绝对误差1.65µs、中位相对误差2.55%，下方ReLU为0.9973、1.04µs、1.78%；§5.2正文却把两组统计按相反操作归属。保留图文冲突，不替作者断言哪组正确。两图横纵轴范围也不同；不能凭点贴线或较大R²推出全部形状都低于3%误差。§4.2称用未见过的张量大小验证模型，图区分不同非脉动操作，不是GEMM周期评估。
+
+**数据 → 画法：** 每种算子采用同语义的实测/预测散点及理想线，正文、图例、统计框按同一算子核对；有冲突先保留，不作确定排名。 对照 [SCALE-Sim v3 目标资源与映射](design-data-paths.md#scale-sim-v3-target-mapping)；两篇源版本、被模拟对象与校准方法不同。
+
+</details>

@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **371 张实验原图（64 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **375 张实验原图（65 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -65,6 +65,9 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **面板标题与正文统计出现冲突时怎样读预测误差？**<br>[<img src="../experimental/assets/arxiv-2026-scalesim-tpu-F5.png" alt="SCALE-Sim TPU F5：上加法下ReLU的预测/实测散点，红色理想线与误差指标。" width="260">](../experimental/assets/arxiv-2026-scalesim-tpu-F5.png)<br>[读法](experimental-validation.md#scale-tpu-f5) · [署名](../experimental/credits-arxiv-2026-scalesim-tpu.md#scale-tpu-f5) | 每种算子采用同语义的实测/预测散点及理想线，正文、图例、统计框按同一算子核对；有冲突先保留，不作确定排名。 |
+| **预测与实际的对数散点：相关性和相对误差不是同一个指标**<br>[<img src="../experimental/assets/arxiv-2026-scalesim-tpu-F4.png" alt="SCALE-Sim TPU F4：三档GEMM配置的实际与预测微秒对数散点、理想对角线。" width="260">](../experimental/assets/arxiv-2026-scalesim-tpu-F4.png)<br>[读法](experimental-validation.md#scale-tpu-f4) · [署名](../experimental/credits-arxiv-2026-scalesim-tpu.md#scale-tpu-f4) | 使用同单位、同标度的预测/实测散点，给理想线而非仅拟合线，区分偏差方向、误差统计和样本选择。 |
+| **预测周期与机器实测时间：回归线是不是时钟频率？**<br>[<img src="../experimental/assets/arxiv-2026-scalesim-tpu-F2.png" alt="SCALE-Sim TPU F2：三种矩阵规模下预测周期与实测微秒散点、回归线与统计量。" width="260">](../experimental/assets/arxiv-2026-scalesim-tpu-F2.png)<br>[读法](experimental-validation.md#scale-tpu-f2) · [署名](../experimental/credits-arxiv-2026-scalesim-tpu.md#scale-tpu-f2) | 校准用有单位的散点与拟合线，分档注明样本定义、轴范围和拟合误差，再另用F4的理想对角线核对绝对预测。 |
 | **Bodega：实验网络的真实与模拟输入边界**<br>[<img src="../experimental/assets/osdi2026-bodega-F7.png" alt="Bodega F7：两种五节点网络，WAN CloudLab 和 GEO 模拟网络，边标注双节点 RTT。" width="260">](../experimental/assets/osdi2026-bodega-F7.png)<br>[读法](experimental-validation.md#bodega-f7) · [署名](../experimental/credits-osdi2026-bodega.md#bodega-f7) | 网络拓扑承载实验设置时，直接标注每对节点的输入或测量 RTT 与角色；真实部署和仿真条件并列时，在子图标题与正文均交代来源。 |
 | **长尾类别几乎不可见时，怎样表示小概率与真实零？**<br>[<img src="../experimental/assets/hpca-2026-sage-F10.png" alt="SAGe F10：匹配位置差分编码位数的百分比频数柱，极小尾部频数逐项标注。" width="260">](../experimental/assets/hpca-2026-sage-F10.png)<br>[读法](experimental-validation.md#sage-f10) · [署名](../experimental/credits-hpca-2026-sage.md#sage-f10) | 保留主轴以体现主体比例，用精确小数或科学计数法注释极小尾部；区分明确的0、截断、缺失数据，另标样本集和单位。 |
 | **同一数据的计数分布与加权累计分布怎样区分？**<br>[<img src="../experimental/assets/hpca-2026-sage-F7.png" alt="SAGe F7：四面板，错配位置编码位数、每读段错配数、indel块长度累计占比与indel碱基累计占比。" width="260">](../experimental/assets/hpca-2026-sage-F7.png)<br>[读法](experimental-validation.md#sage-f7) · [署名](../experimental/credits-hpca-2026-sage.md#sage-f7) | 画离散频数用整数位数/计数柱；比较同一长度对事件数和数据量的贡献时，用共享横轴的两张累计曲线，明确各自统计单位与样本集。 |

@@ -2,15 +2,15 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **371 张实验原图（64 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **375 张实验原图（65 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/atc2025-asterinas-F7.png" alt="Asterinas F7：OSTD TCB与非TCB代码量增长，实线点与虚线预测延伸到2027。" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/osdi2026-bodega-F7.png" alt="Bodega F7：两种五节点网络，WAN CloudLab 和 GEO 模拟网络，边标注双节点 RTT。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-beyond-binary-F9.png" alt="Beyond Binary Priorities F9：企业型优先级分布的K=1/3/5三行和TTFT/TBT/E2E分布三列。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-scalesim-tpu-F5.png" alt="SCALE-Sim TPU F5：上加法下ReLU的预测/实测散点，红色理想线与误差指标。" width="240">](experimental-browse.md#browse-validation) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-scalesim-tpu-F3.png" alt="SCALE-Sim TPU F3：上1D、下2D张量元素数与bf16加法实测平均微秒、线性拟合。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2025-scalesim-v3-F7.png" alt="SCALE-Sim v3 F7：逐层密集存储参照及1:4、2:4、3:4值区和元数据分量。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2022-photofourier-F8.png" alt="PhotoFourier F8：8、16、32个PFCU的相对功率代理目标随广播数IB变化。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
@@ -22,12 +22,12 @@
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [选图矩阵：更多原图范例](experimental-selection-examples.md)。
 - [时间序列](experimental-time.md)：30 张完整原图。
-- [预测、验证与工作量](experimental-validation.md)：52 张完整原图。
+- [预测、验证与工作量](experimental-validation.md)：55 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
-- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：26 张完整原图。
+- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：27 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：25 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：29 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
@@ -401,6 +401,15 @@
 
 <a id="bodega-f7"></a>
 [bodega-f7](experimental-validation.md#bodega-f7)
+
+<a id="scale-tpu-f2"></a>
+[scale-tpu-f2](experimental-validation.md#scale-tpu-f2)
+
+<a id="scale-tpu-f4"></a>
+[scale-tpu-f4](experimental-validation.md#scale-tpu-f4)
+
+<a id="scale-tpu-f5"></a>
+[scale-tpu-f5](experimental-validation.md#scale-tpu-f5)
 
 <a id="pipm-f15"></a>
 [pipm-f15](experimental-sensitivity.md#pipm-f15)
@@ -1340,6 +1349,9 @@
 
 <a id="beyond-binary-f9"></a>
 [beyond-binary-f9](experimental-sensitivity-reliability.md#beyond-binary-f9)
+
+<a id="scale-tpu-f3"></a>
+[scale-tpu-f3](experimental-sensitivity-reliability.md#scale-tpu-f3)
 
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)

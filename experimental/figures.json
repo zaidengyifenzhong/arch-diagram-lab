@@ -7050,6 +7050,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.2–4.4、Appendix A：企业型优先级分布的设定约10%关键流量、约70%中档、5–20%后台档；请求长度仍为合成分布，四replica、1250 QPS模拟。与均匀采样[F5](experimental-sensitivity.md#beyond-binary-f5)和高斯采样[F8](experimental-sensitivity-reliability.md#beyond-binary-f8)对读，K=5时档位分布曲线和尾部不同，不能把负载模型当真实生产回放，也不能将三图的不一致轴范围或小提琴宽度直接比较为人数。K=1时只有一档，即使图上形状一样也不是独立实测证明。"
+    },
+    {
+      "id": "arxiv-2026-scalesim-tpu-f2",
+      "source_id": "arxiv-2026-scalesim-tpu",
+      "figure": "F2",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2026-scalesim-tpu-F2.png",
+      "sha256": "9a1c866e8a211ddf4d56ea2e6e03789d145bdad615f609aad7862ccff071b260",
+      "width": 3030,
+      "height": 900,
+      "crop_box_pdf_points": [
+        53,
+        80,
+        558,
+        230
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "横轴是 SCALE-Sim 预测周期，纵轴为 TPU v4 实测核内平均运行时间（µs）。§4.1.1 用128×128 MAC 阵列，分别扫 M/K/N 范围32–128、128–1024、1024–4096，排除 HBM 到 core 的传输耗时，拟合 t̂=α·cycles+β。三面板的坐标范围及拟合样本数（343/512/343）不同，斜率是有效时间/模型周期，不是物理频率测量，截距亦不必等于确切硬件开销。中档插图 R²≈0.940，和正文对中/大档均超过0.97的概括不一致；按原图保留差异。不把回归相关性当成逐形状的预测相等，也不由散点推断整模型误差。"
+    },
+    {
+      "id": "arxiv-2026-scalesim-tpu-f3",
+      "source_id": "arxiv-2026-scalesim-tpu",
+      "figure": "F3",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-scalesim-tpu-F3.png",
+      "sha256": "8afcab4bb49c2d521f6e6b32383f8849433aeeda556682a1eca16f0958d55372",
+      "width": 1446,
+      "height": 2172,
+      "crop_box_pdf_points": [
+        53,
+        81,
+        294,
+        443
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2 探索测量：bf16 elementwise add，1D 扫长度32–8192（步32），2D 两维各64–1024（步64）。两图各256个采样点，但最大元素数分别8192及1,048,576；横轴是元素总数不是字节或矩阵边长，纵轴标平均延迟µs。1D和2D坐标范围不同，R²约0.8463与0.9976不能直接比较固定元素数上的速度或泛化。作者指出同元素数的形状可导致延迟差异；后续学习数据对每个形状反复测量取中位数，这是另一个训练协议，不擅自将本图平均值改称中位数。"
+    },
+    {
+      "id": "arxiv-2026-scalesim-tpu-f4",
+      "source_id": "arxiv-2026-scalesim-tpu",
+      "figure": "F4",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-scalesim-tpu-F4.png",
+      "sha256": "505e51ed09a55231d8d9b925ad9d53a70e4eb8f693ab619abde057893beb2918",
+      "width": 1446,
+      "height": 1248,
+      "crop_box_pdf_points": [
+        317,
+        82,
+        558,
+        290
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1 双对数轴均为µs，横轴实测 TPU latency，纵轴模型预测，虚线 y=x 为理想预测；上方高估，下方低估。图内 n=150、R²=0.893、MAPE=32.2%，R²不是1减相对误差。颜色按最大维度分档（小<128，中128–1024，大>1024），和§4.1.1 的参数扫描边界写法需区分。中型点偏离理想线明显，正文认为可能与未建模调度、数据移动、融合有关，但图无法单独归因；也没有说明这150配置是否与F2拟合数据完全独立，不声称独立盲测。"
+    },
+    {
+      "id": "arxiv-2026-scalesim-tpu-f5",
+      "source_id": "arxiv-2026-scalesim-tpu",
+      "figure": "F5",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-scalesim-tpu-F5.png",
+      "sha256": "016c470c47fc9b812408633b2c46e039cf9b9660c01e0d4901c602ee94905732",
+      "width": 1386,
+      "height": 2448,
+      "crop_box_pdf_points": [
+        58,
+        81,
+        289,
+        489
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "横轴为 measured TPU latency (µs)，纵轴 estimated latency，点是一种张量形状，虚线 y=x。按原图面板标签，上方addition R²=0.9980、中位绝对误差1.65µs、中位相对误差2.55%，下方ReLU为0.9973、1.04µs、1.78%；§5.2正文却把两组统计按相反操作归属。保留图文冲突，不替作者断言哪组正确。两图横纵轴范围也不同；不能凭点贴线或较大R²推出全部形状都低于3%误差。§4.2称用未见过的张量大小验证模型，图区分不同非脉动操作，不是GEMM周期评估。"
     }
   ],
   "sources": {
@@ -8364,6 +8440,25 @@
       "sha256": "17a9efe1631719312431252cd4055035fb6f2c02dadcb4191756f3f623139e58",
       "license_evidence": "Version page https://arxiv.org/abs/2504.15377v2 explicitly links CC BY 4.0; F3/F9/F10 charts, captions and §§III-A, V-B/C reviewed, no separate third-party art credit or exception observed. For F5/F7/F8/F12/F13/F15 exact v2 CC BY 4.0 source, figure artwork, caption and related sections checked; no separately credited artwork.",
       "modifications": "Whole F3, F9, F10 individually cropped at 432 dpi; axes, legends, data symbols, panel labels and connecting lines preserved; captions omitted; no redraw. Complete F5/F7/F8/F12/F13/F15 cropped at 432 dpi, retaining axes, legend and tick labels, omitting main captions; no redraw/recolor.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-scalesim-tpu": {
+      "title": "SCALE-Sim TPU: Validating and Extending SCALE-Sim for TPUs",
+      "authors": [
+        "Jingtian Dang",
+        "Ritik Raj",
+        "Changhai Man",
+        "Jianming Tong",
+        "Tushar Krishna"
+      ],
+      "version": "arXiv:2603.22535v1, 23 March 2026, 7-page preprint; conference/journal version not asserted byte-identical",
+      "doi": "10.48550/arXiv.2603.22535",
+      "url": "https://arxiv.org/pdf/2603.22535v1",
+      "bytes": 3407030,
+      "sha256": "0f8effdfcee675f0628be1387e23ca4e0cedadbe492b2cb3e4cff633c872998a",
+      "license_evidence": "Exact arXiv v1 record explicitly CC BY 4.0; physical pp4–7, captions and §§4–5 inspected, no figure-specific third-party attribution or license exception found.",
+      "modifications": "Complete F2–F5 cropped from exact v1 PDF and rasterized at 432 dpi; main captions excluded; panel labels, axes, legend, regression insets retained; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

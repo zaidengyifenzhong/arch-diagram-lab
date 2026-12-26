@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 64 篇、371 张实验原图：其中固定样本论文 22 篇／155 张，样本外 42 篇／216 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 65 篇、375 张实验原图：其中固定样本论文 22 篇／155 张，样本外 43 篇／220 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十五份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -76,6 +76,7 @@
 | [SP2RINT: Spatially-Decoupled Physics-Inspired ProgRessive INverse OpTimization for Scalable, PDE-Constrained Meta-Optical Neural Network Training](credits-dac-2026-sp2rint.md) | 12 |
 | [ASTERINAS: A Linux ABI-Compatible, Rust-Based Framekernel OS with a Small and Sound TCB](credits-atc2025-asterinas.md) | 3 |
 | [SCALE-Sim v3: A modular cycle-accurate systolic accelerator simulator for end-to-end system analysis](credits-arxiv-2025-scalesim-v3.md) | 9 |
+| [SCALE-Sim TPU: Validating and Extending SCALE-Sim for TPUs](credits-arxiv-2026-scalesim-tpu.md) | 4 |
 
 ## 图号索引（兼容原有链接）
 
@@ -1322,3 +1323,17 @@
 
 <a id="scale-sim-v3-f15"></a>
 - [F15 · 物理 p10](credits-arxiv-2025-scalesim-v3.md#scale-sim-v3-f15)
+
+### [SCALE-Sim TPU: Validating and Extending SCALE-Sim for TPUs](credits-arxiv-2026-scalesim-tpu.md)
+
+<a id="scale-tpu-f2"></a>
+- [F2 · 物理 p4](credits-arxiv-2026-scalesim-tpu.md#scale-tpu-f2)
+
+<a id="scale-tpu-f3"></a>
+- [F3 · 物理 p5](credits-arxiv-2026-scalesim-tpu.md#scale-tpu-f3)
+
+<a id="scale-tpu-f4"></a>
+- [F4 · 物理 p6](credits-arxiv-2026-scalesim-tpu.md#scale-tpu-f4)
+
+<a id="scale-tpu-f5"></a>
+- [F5 · 物理 p7](credits-arxiv-2026-scalesim-tpu.md#scale-tpu-f5)
