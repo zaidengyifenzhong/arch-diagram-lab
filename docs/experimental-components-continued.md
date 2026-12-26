@@ -761,3 +761,60 @@ F18 只针对 BC，纵轴为 Number of VMAs（区域数量），横轴为 VMA Si
 **数据 → 画法：** 以同一基线归一化的堆叠柱可超过100%；无效工作用斜纹并保留1×参考，明确总活动与有效工作不是同一指标。 对读 [LoopFrog F2–F5 机制图](../gallery/papers/micro-2025-loopfrog.md#图号导航)。
 
 </details>
+
+<a id="quartz-f1"></a>
+## 原图卡：Quartz F1：硬件与分区策略的累计配置对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Dalorex++、Quartz硬件配旧分区、完整Quartz的归一化吞吐比较](../experimental/assets/micro-2025-quartz-F1.png)](../experimental/assets/micro-2025-quartz-F1.png)
+
+**F1，物理 p2，MICRO 2025 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-quartz.md#quartz-f1) · [原文](https://people.csail.mit.edu/emer/media/papers/2020s/2025/2025.10.micro.quartz.pdf#page=2)。
+
+**先看图：** 紫柱相对蓝柱是分区本身的独立加速吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+横轴6种应用，绿柱 Dalorex++ 为1×，蓝柱改 Quartz HW 保持 Dalorex partitioning，紫柱再用 Quartz partitioning；是累计配置对比，蓝与紫的差异以新硬件为前提。§6.1 同容量与PE数的周期级模型，基线增强组播/归约；§6.3.1 报告硬件5.7×、分区额外3.7×，摘要整体21.4×。不能把两个倍率相加或称对原版 Dalorex 的裸硬件实测。
+
+**数据 → 画法：** 对依赖组合用累计配置分组柱，明确每一步新增项和统一基线，不能据此推导各组件独立效应。 对读 [Quartz F2–F12 结构与分区](../gallery/papers/micro-2025-quartz.md#图号导航)。
+
+</details>
+
+<a id="quartz-f16"></a>
+## 原图卡：Quartz F16：网络活动更少但性能不一定更高
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六种分区策略的相对NoC链路激活数量](../experimental/assets/micro-2025-quartz-F16.png)](../experimental/assets/micro-2025-quartz-F16.png)
+
+**F16，物理 p12，MICRO 2025 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-quartz.md#quartz-f16) · [原文](https://people.csail.mit.edu/emer/media/papers/2020s/2025/2025.10.micro.quartz.pdf#page=12)。
+
+**先看图：** F15最快的two-phase是否也是F16通信最少的？
+
+<details><summary>核对答案与选图建议</summary>
+
+F16 是链路遍历次数相对 RR 的几何均值，不是吞吐或能量；同样按全活跃情形区分策略适用性。§6.3.2 指 two-phase 比 recursive hypergraph 增加约2.5×流量，但因更好的负载均衡而表现更快，构成“少通信必然更快”的反例。F15/F16 不是互为倒数，同样的负载分组便于对照两个指标。
+
+**数据 → 画法：** 使用完全相同的分组、颜色与条件并列两种互相竞争的度量；不要只画所优化的代理指标，也不把归一化量相乘。 对读 [Quartz F2–F12 结构与分区](../gallery/papers/micro-2025-quartz.md#图号导航)。
+
+</details>
+
+<a id="quartz-f17"></a>
+## 原图卡：Quartz F17：功耗组成与芯粒、整系统的两种刻度
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![各应用各输入的功耗堆叠柱及chiplet power/total power双轴](../experimental/assets/micro-2025-quartz-F17.png)](../experimental/assets/micro-2025-quartz-F17.png)
+
+**F17，物理 p13，MICRO 2025 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-quartz.md#quartz-f17) · [原文](https://people.csail.mit.edu/emer/media/papers/2020s/2025/2025.10.micro.quartz.pdf#page=13)。
+
+**先看图：** 左右W轴是否两组独立测量？柱高是否能直接当能量？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1/表2模拟8个 chiplets（每个2048 tiles）。F17 左轴 W/chiplet 与右轴全系统 W 是同一柱的两个比例尺（右轴对应左轴的8倍；不是两次实验）。§6.5.1 使用7nm SRAM数据缩放、ASAP7综合、DSENT网络估计，不是流片功耗实测。柱内 leakage/SRAM/NoC/compute 为功耗组成；要得能耗须另外有相应时间，SRAM占主导是作者解释。
+
+**数据 → 画法：** 堆叠绝对W显示组成；若给单部件与系统总量两个可换算刻度，明示数量关系和估计方法，区别瓦特、焦耳及每任务能效。 对读 [Quartz F2–F12 结构与分区](../gallery/papers/micro-2025-quartz.md#图号导航)。
+
+</details>

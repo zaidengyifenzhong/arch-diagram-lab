@@ -7962,6 +7962,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "图改的是 SSB 和 conflict detector 的 granule size，默认4B；图例只给1、4、16、64 B，正文提到8B对x264约5% slowdown却未画该配置，不把它补成第五组。§6.6 更粗粒度引入假别名；16B几何均值6.5%增幅，缓存行粒度降至6%。纵轴从1起且超轴标数字。与F9容量扫描是不同参数，不能混成容量−粒度二维实验。"
+    },
+    {
+      "id": "micro-2025-quartz-f1",
+      "source_id": "micro-2025-quartz",
+      "figure": "F1",
+      "physical_page": 2,
+      "asset": "assets/micro-2025-quartz-F1.png",
+      "sha256": "d1a0b3474352e824c278609083ba62485f1b4ec0ebd265dbc3a04a83c06ba164",
+      "width": 1434,
+      "height": 577,
+      "crop_box_pdf_points": [
+        53,
+        85,
+        292,
+        181.1
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "横轴6种应用，绿柱 Dalorex++ 为1×，蓝柱改 Quartz HW 保持 Dalorex partitioning，紫柱再用 Quartz partitioning；是累计配置对比，蓝与紫的差异以新硬件为前提。§6.1 同容量与PE数的周期级模型，基线增强组播/归约；§6.3.1 报告硬件5.7×、分区额外3.7×，摘要整体21.4×。不能把两个倍率相加或称对原版 Dalorex 的裸硬件实测。"
+    },
+    {
+      "id": "micro-2025-quartz-f13",
+      "source_id": "micro-2025-quartz",
+      "figure": "F13",
+      "physical_page": 11,
+      "asset": "assets/micro-2025-quartz-F13.png",
+      "sha256": "069a9bd2c20a4ba1aa59cd0d8781b66de5087bbbd63a7459eccef3bf80ce55f8",
+      "width": 1434,
+      "height": 512,
+      "crop_box_pdf_points": [
+        53,
+        85,
+        292,
+        170.3
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "绿色 Dalorex++、紫色 Quartz；柱高相对各应用自己的 Dalorex++，文字绝对吞吐。图注规定 BFS/SSSP/WCC 是 GTEP/s，CG/CHB/PDHG 是 GFLOP/s；均为各输入几何均值。§6.1 目标硬件周期级模拟，§6.2.1 报告21.4×总体。不同运算量单位不能混作一条绝对轴，亦不是与H100的比较（另见Table4）。"
+    },
+    {
+      "id": "micro-2025-quartz-f14",
+      "source_id": "micro-2025-quartz",
+      "figure": "F14",
+      "physical_page": 11,
+      "asset": "assets/micro-2025-quartz-F14.png",
+      "sha256": "d0a6fa128a04f855209d3d5c4895d9c797912534aaa16e598e476abb592f573a",
+      "width": 1434,
+      "height": 695,
+      "crop_box_pdf_points": [
+        53,
+        228,
+        292,
+        343.8
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2.1 指矩阵按非零元素数量递增排列（各应用组内）；颜色是6类应用，同一数据集名称可跨不同应用出现。纵轴为相对 Dalorex++ 的速度提升，不是绝对吞吐；F13 比应用均值，F14 展开具体输入，正文以 web_Google 的局部性解释其SSSP/WCC表现。没有逐点定量 nnz 刻度，不把横轴等距离当规模。"
+    },
+    {
+      "id": "micro-2025-quartz-f15",
+      "source_id": "micro-2025-quartz",
+      "figure": "F15",
+      "physical_page": 12,
+      "asset": "assets/micro-2025-quartz-F15.png",
+      "sha256": "329637c70906bc39a39608cb1b7fca2efa3fe4d735bd0085f96703eb682c1dfe",
+      "width": 1434,
+      "height": 615,
+      "crop_box_pdf_points": [
+        53,
+        85,
+        292,
+        187.5
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "各柱固定 Quartz 硬件，Round Robin 为归一化基线，non-all-active 三类有 Two-Phase，all-active 三类不适用该策略，故没有对应柱而非零。§6.3.2 各柱为输入几何均值，two-phase 在非全活跃组相对 RR 3.6×、相对 recursive hypergraph 1.4×；不能推广到右半组。"
+    },
+    {
+      "id": "micro-2025-quartz-f16",
+      "source_id": "micro-2025-quartz",
+      "figure": "F16",
+      "physical_page": 12,
+      "asset": "assets/micro-2025-quartz-F16.png",
+      "sha256": "bc1c3e5dfd584b553bbb39905d217d1437dc09995fc59e717735327361b44706",
+      "width": 1434,
+      "height": 613,
+      "crop_box_pdf_points": [
+        53,
+        234,
+        292,
+        336.1
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F16 是链路遍历次数相对 RR 的几何均值，不是吞吐或能量；同样按全活跃情形区分策略适用性。§6.3.2 指 two-phase 比 recursive hypergraph 增加约2.5×流量，但因更好的负载均衡而表现更快，构成“少通信必然更快”的反例。F15/F16 不是互为倒数，同样的负载分组便于对照两个指标。"
+    },
+    {
+      "id": "micro-2025-quartz-f17",
+      "source_id": "micro-2025-quartz",
+      "figure": "F17",
+      "physical_page": 13,
+      "asset": "assets/micro-2025-quartz-F17.png",
+      "sha256": "276adbb04838d8b36437ae778bc5f0ae57d6e4e6c050ba8e472cea6cf94c2f4c",
+      "width": 1494,
+      "height": 627,
+      "crop_box_pdf_points": [
+        49,
+        81,
+        298,
+        185.5
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1/表2模拟8个 chiplets（每个2048 tiles）。F17 左轴 W/chiplet 与右轴全系统 W 是同一柱的两个比例尺（右轴对应左轴的8倍；不是两次实验）。§6.5.1 使用7nm SRAM数据缩放、ASAP7综合、DSENT网络估计，不是流片功耗实测。柱内 leakage/SRAM/NoC/compute 为功耗组成；要得能耗须另外有相应时间，SRAM占主导是作者解释。"
     }
   ],
   "sources": {
@@ -9421,6 +9535,25 @@
       "sha256": "3dca51cd1254a234c5777483c0470ea07b2adc8f723813fade1131b239bd0cd4",
       "license_evidence": "PDF p1 CC BY 4.0 notice; p2, p10, p11 complete statistical figures F1 and F6–F10, captions and §§2,6.2,6.3,6.6 inspected; no separate attribution or license exception observed.",
       "modifications": "F1 and F6–F10 whole figures rasterized at 432dpi, captions excluded.",
+      "provenance_type": "author_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence_page": 1
+    },
+    "micro-2025-quartz": {
+      "title": "Quartz: A Reconfigurable, Distributed-Memory Accelerator for Sparse Applications",
+      "authors": [
+        "Courtney Golden",
+        "Axel Feldmann",
+        "Joel S. Emer",
+        "Daniel Sanchez"
+      ],
+      "version": "15-page author-hosted MICRO 2025 conference-layout PDF, source hash identical to F2–F12",
+      "doi": "10.1145/3725843.3756035",
+      "url": "https://people.csail.mit.edu/emer/media/papers/2020s/2025/2025.10.micro.quartz.pdf",
+      "bytes": 611216,
+      "sha256": "4638759140da6560ae88754036577d228db83bd84dc80ab2aa6e67bcce1e55f0",
+      "license_evidence": "PDF p1 CC BY 4.0; F1, F13–17 full statistical figures, p2, p11–13 and §§1,6.1–6.5; no separate third-party figure attribution/exception.",
+      "modifications": "F1 and F13–F17 whole statistical figures cropped 432dpi without main captions.",
       "provenance_type": "author_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_evidence_page": 1

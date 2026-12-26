@@ -1,6 +1,6 @@
 # 性能、成本与多指标（续）
 
-[实验图鉴总览](experimental-figures.md) · [第一册](experimental-cost.md) · [成本缩略图](experimental-browse-analysis.md#browse-cost-cards)
+[实验图鉴总览](experimental-figures.md) · [第一册](experimental-cost.md) · [成本缩略图](experimental-browse-cost.md#browse-cost-cards)
 
 <a id="nugget-f2"></a>
 ## 原图卡：分析开销跨数量级时，如何比较两组不同纵轴？
@@ -761,5 +761,62 @@ F10 上图为 L2 TLB 每千指令未命中数 MPKI，下图为页表遍历 PTW l
 §6.1 使用 gem5，最多15个 SimPoint，每点250M 指令、50M warmup，结合权重估计整程序运行时间；基线忽略 hint。图截断纵轴从1开始，1.51、1.54、1.87 等超轴值另标；两组 geomean 9.2%、9.5% 是相对1的增幅。§6.2 47个中34个超过1% 加速；这不是仅并行循环的收益，也不是实机跑完整套benchmark的直接计时。
 
 **数据 → 画法：** 跨多负载的相对速度用有清楚1×参照的柱，极端值标数并注明截断；分别报告测试集合几何均值，不把百分比注记误作倍率。 对读 [LoopFrog F2–F5 机制图](../gallery/papers/micro-2025-loopfrog.md#图号导航)。
+
+</details>
+
+<a id="quartz-f13"></a>
+## 原图卡：Quartz F13：相对柱高加绝对吞吐注记同时表达不同量纲
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六类应用归一化加速比及每根柱的绝对GTEP/s或GFLOP/s注记](../experimental/assets/micro-2025-quartz-F13.png)](../experimental/assets/micro-2025-quartz-F13.png)
+
+**F13，物理 p11，MICRO 2025 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-quartz.md#quartz-f13) · [原文](https://people.csail.mit.edu/emer/media/papers/2020s/2025/2025.10.micro.quartz.pdf#page=11)。
+
+**先看图：** 绝对柱注能否跨六个应用直接比较？
+
+<details><summary>核对答案与选图建议</summary>
+
+绿色 Dalorex++、紫色 Quartz；柱高相对各应用自己的 Dalorex++，文字绝对吞吐。图注规定 BFS/SSSP/WCC 是 GTEP/s，CG/CHB/PDHG 是 GFLOP/s；均为各输入几何均值。§6.1 目标硬件周期级模拟，§6.2.1 报告21.4×总体。不同运算量单位不能混作一条绝对轴，亦不是与H100的比较（另见Table4）。
+
+**数据 → 画法：** 不同工作单位的相对改进可以同轴，但注记绝对吞吐须逐组声明单位和基线，避免无意义的跨量纲排名。 对读 [Quartz F2–F12 结构与分区](../gallery/papers/micro-2025-quartz.md#图号导航)。
+
+</details>
+
+<a id="quartz-f14"></a>
+## 原图卡：Quartz F14：展开数据集，避免应用几何均值掩盖个例
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六类应用逐数据集相对Dalorex++速度柱](../experimental/assets/micro-2025-quartz-F14.png)](../experimental/assets/micro-2025-quartz-F14.png)
+
+**F14，物理 p11，MICRO 2025 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-quartz.md#quartz-f14) · [原文](https://people.csail.mit.edu/emer/media/papers/2020s/2025/2025.10.micro.quartz.pdf#page=11)。
+
+**先看图：** 横轴从左到右是单一全局规模扫描吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2.1 指矩阵按非零元素数量递增排列（各应用组内）；颜色是6类应用，同一数据集名称可跨不同应用出现。纵轴为相对 Dalorex++ 的速度提升，不是绝对吞吐；F13 比应用均值，F14 展开具体输入，正文以 web_Google 的局部性解释其SSSP/WCC表现。没有逐点定量 nnz 刻度，不把横轴等距离当规模。
+
+**数据 → 画法：** 先概览各类应用，再展开各输入；按相同应用类别和数据集身份编码，纵轴维持统一相对单位，标清排序变量。 对读 [Quartz F2–F12 结构与分区](../gallery/papers/micro-2025-quartz.md#图号导航)。
+
+</details>
+
+<a id="quartz-f15"></a>
+## 原图卡：Quartz F15：同硬件下不同分区策略的收益及适用边界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六种分区策略在非全活跃和全活跃应用上的归一化性能](../experimental/assets/micro-2025-quartz-F15.png)](../experimental/assets/micro-2025-quartz-F15.png)
+
+**F15，物理 p12，MICRO 2025 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-quartz.md#quartz-f15) · [原文](https://people.csail.mit.edu/emer/media/papers/2020s/2025/2025.10.micro.quartz.pdf#page=12)。
+
+**先看图：** 右边没有粉色 two-phase 柱，是性能为零吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+各柱固定 Quartz 硬件，Round Robin 为归一化基线，non-all-active 三类有 Two-Phase，all-active 三类不适用该策略，故没有对应柱而非零。§6.3.2 各柱为输入几何均值，two-phase 在非全活跃组相对 RR 3.6×、相对 recursive hypergraph 1.4×；不能推广到右半组。
+
+**数据 → 画法：** 比较算法只在适用条件存在时呈现柱，用分区/图注解释不适用，避免填零；固定硬件后才能谈分区策略对照。 对读 [Quartz F2–F12 结构与分区](../gallery/papers/micro-2025-quartz.md#图号导航)。
 
 </details>

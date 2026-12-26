@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **419 张实验原图（71 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **425 张实验原图（72 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -11,14 +11,15 @@
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/atc2025-asterinas-F7.png" alt="Asterinas F7：OSTD TCB与非TCB代码量增长，实线点与虚线预测延伸到2027。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/asplos-2025-virtuoso-F10.png" alt="上下两面板 L2 TLB MPKI 与 PTW cycles，对照实机和准确度点" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/micro-2025-loopfrog-F10.png" alt="1、4、16、64字节粒度的加速比分组柱" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/micro-2025-loopfrog-F8.png" alt="架构threadlet成功推测和错误推测相对基线IPC柱" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/micro-2025-loopfrog-F6.png" alt="SPEC CPU 2006和2017全程序加速比及超轴柱标" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/micro-2025-quartz-F17.png" alt="各应用各输入的功耗堆叠柱及chiplet power/total power双轴" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/micro-2025-quartz-F15.png" alt="六种分区策略在非全活跃和全活跃应用上的归一化性能" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
 - [缩略图：时间与验证](experimental-browse.md)。
 - [缩略图：参数、规模与负载](experimental-browse-sensitivity.md)。
-- [缩略图：分解、成本](experimental-browse-analysis.md)。
+- [缩略图：分解、消融](experimental-browse-analysis.md)。
+- [缩略图：性能、成本](experimental-browse-cost.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [选图矩阵：更多原图范例](experimental-selection-examples.md)。
 - [时间序列](experimental-time.md)：30 张完整原图。
@@ -28,8 +29,8 @@
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
 - [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：44 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：40 张完整原图。
-- [分解、消融与内部指标（续）](experimental-components-continued.md)：40 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：43 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：43 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -82,7 +83,7 @@
 [browse-components-cards](experimental-browse-analysis.md#browse-components-cards)
 
 <a id="browse-cost-cards"></a>
-[browse-cost-cards](experimental-browse-analysis.md#browse-cost-cards)
+[browse-cost-cards](experimental-browse-cost.md#browse-cost-cards)
 
 <a id="按问题选图"></a>
 [按问题选图](experimental-selection.md#按问题选图)
@@ -1527,6 +1528,15 @@
 <a id="loopfrog-f6"></a>
 [loopfrog-f6](experimental-cost-continued.md#loopfrog-f6)
 
+<a id="quartz-f13"></a>
+[quartz-f13](experimental-cost-continued.md#quartz-f13)
+
+<a id="quartz-f14"></a>
+[quartz-f14](experimental-cost-continued.md#quartz-f14)
+
+<a id="quartz-f15"></a>
+[quartz-f15](experimental-cost-continued.md#quartz-f15)
+
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)
 
@@ -1646,6 +1656,15 @@
 
 <a id="loopfrog-f8"></a>
 [loopfrog-f8](experimental-components-continued.md#loopfrog-f8)
+
+<a id="quartz-f1"></a>
+[quartz-f1](experimental-components-continued.md#quartz-f1)
+
+<a id="quartz-f16"></a>
+[quartz-f16](experimental-components-continued.md#quartz-f16)
+
+<a id="quartz-f17"></a>
+[quartz-f17](experimental-components-continued.md#quartz-f17)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

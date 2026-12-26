@@ -4,7 +4,7 @@
 
 研究对象：专用加速器与可重构/存内计算平台 / 分布式SRAM可重构稀疏加速器
 
-本页仅显示以下非实验图，不包含原论文全部图组。混合图在子图分离复核完成前暂不收录。
+本页仅显示以下非实验图，不包含原论文全部图组。[F1、F13–F17 实验原图](../../experimental/credits-micro-2025-quartz.md) 已收录，与 F2–F12 源文件哈希一致；本版17幅 Figure 均按双轨收录。
 
 版本许可依据：[来源](https://people.csail.mit.edu/emer/media/papers/2020s/2025/2025.10.micro.quartz.pdf#page=1)。源PDF SHA256：`4638759140da6560ae88754036577d228db83bd84dc80ab2aa6e67bcce1e55f0`。PDF不随库分发。
 

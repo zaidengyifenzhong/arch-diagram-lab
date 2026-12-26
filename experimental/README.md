@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 71 篇、419 张实验原图：其中固定样本论文 25 篇／180 张，样本外 46 篇／239 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的七十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 72 篇、425 张实验原图：其中固定样本论文 26 篇／186 张，样本外 46 篇／239 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的七十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -83,6 +83,7 @@
 | [Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology](credits-asplos-2025-virtuoso.md) | 17 |
 | [StreamTensor: Make Tensors Stream in Dataflow Accelerators for LLMs](credits-micro-2025-streamtensor.md) | 2 |
 | [LoopFrog: In-Core Hint-Based Loop Parallelization](credits-micro-2025-loopfrog.md) | 6 |
+| [Quartz: A Reconfigurable, Distributed-Memory Accelerator for Sparse Applications](credits-micro-2025-quartz.md) | 6 |
 
 ## 图号索引（兼容原有链接）
 
@@ -1487,3 +1488,23 @@
 
 <a id="loopfrog-f10"></a>
 - [F10 · 物理 p11](credits-micro-2025-loopfrog.md#loopfrog-f10)
+
+### [Quartz: A Reconfigurable, Distributed-Memory Accelerator for Sparse Applications](credits-micro-2025-quartz.md)
+
+<a id="quartz-f1"></a>
+- [F1 · 物理 p2](credits-micro-2025-quartz.md#quartz-f1)
+
+<a id="quartz-f13"></a>
+- [F13 · 物理 p11](credits-micro-2025-quartz.md#quartz-f13)
+
+<a id="quartz-f14"></a>
+- [F14 · 物理 p11](credits-micro-2025-quartz.md#quartz-f14)
+
+<a id="quartz-f15"></a>
+- [F15 · 物理 p12](credits-micro-2025-quartz.md#quartz-f15)
+
+<a id="quartz-f16"></a>
+- [F16 · 物理 p12](credits-micro-2025-quartz.md#quartz-f16)
+
+<a id="quartz-f17"></a>
+- [F17 · 物理 p13](credits-micro-2025-quartz.md#quartz-f17)

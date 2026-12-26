@@ -132,3 +132,9 @@
 | LoopFrog F8：归一化提交活动与错误推测分开计量 | 以同一基线归一化的堆叠柱可超过100%；无效工作用斜纹并保留1×参考，明确总活动与有效工作不是同一指标。 | [LoopFrog F8](experimental-components-continued.md#loopfrog-f8) |
 | LoopFrog F9：容量变化下逐负载的离散敏感性 | 按负载分组的离散容量柱保留默认设置与超轴标签；几何均值说明总体方向，反例另逐负载讨论。 | [LoopFrog F9](experimental-sensitivity-reliability.md#loopfrog-f9) |
 | LoopFrog F10：粒度变大如何改变误冲突代价 | 每幅图一次改变一种设计参数，明确维持的默认配置并保留未画出的正文结果为文献说明，勿补造柱。 | [LoopFrog F10](experimental-sensitivity-reliability.md#loopfrog-f10) |
+| Quartz F1：硬件与分区策略的累计配置对照 | 对依赖组合用累计配置分组柱，明确每一步新增项和统一基线，不能据此推导各组件独立效应。 | [Quartz F1](experimental-components-continued.md#quartz-f1) |
+| Quartz F13：相对柱高加绝对吞吐注记同时表达不同量纲 | 不同工作单位的相对改进可以同轴，但注记绝对吞吐须逐组声明单位和基线，避免无意义的跨量纲排名。 | [Quartz F13](experimental-cost-continued.md#quartz-f13) |
+| Quartz F14：展开数据集，避免应用几何均值掩盖个例 | 先概览各类应用，再展开各输入；按相同应用类别和数据集身份编码，纵轴维持统一相对单位，标清排序变量。 | [Quartz F14](experimental-cost-continued.md#quartz-f14) |
+| Quartz F15：同硬件下不同分区策略的收益及适用边界 | 比较算法只在适用条件存在时呈现柱，用分区/图注解释不适用，避免填零；固定硬件后才能谈分区策略对照。 | [Quartz F15](experimental-cost-continued.md#quartz-f15) |
+| Quartz F16：网络活动更少但性能不一定更高 | 使用完全相同的分组、颜色与条件并列两种互相竞争的度量；不要只画所优化的代理指标，也不把归一化量相乘。 | [Quartz F16](experimental-components-continued.md#quartz-f16) |
+| Quartz F17：功耗组成与芯粒、整系统的两种刻度 | 堆叠绝对W显示组成；若给单部件与系统总量两个可换算刻度，明示数量关系和估计方法，区别瓦特、焦耳及每任务能效。 | [Quartz F17](experimental-components-continued.md#quartz-f17) |
