@@ -740,6 +740,7 @@
   "tokensimv3-f14": "docs/experimental-simulator-validation.md#tokensimv3-f14",
   "tokensimv3-f15": "docs/experimental-simulator-validation.md#tokensimv3-f15",
   "tokensimv3-f16": "docs/experimental-simulator-validation.md#tokensimv3-f16",
+  "gem5-cimd-f4": "docs/experimental-simulator-validation.md#gem5-cimd-f4",
   "mass-f6": "docs/experimental-network-interconnect.md#mass-f6",
   "mass-f7": "docs/experimental-network-interconnect.md#mass-f7",
   "mass-f8": "docs/experimental-network-interconnect.md#mass-f8",

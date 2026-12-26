@@ -351,5 +351,6 @@
   "memory-integration-observation": "docs/design-simulators.md#memory-integration-observation",
   "mqns-timing-and-framework": "docs/design-simulators.md#mqns-timing-and-framework",
   "tokensim-v3-design": "docs/design-simulators.md#tokensim-v3-design",
-  "mass-ladder-mapping": "docs/design-simulators.md#mass-ladder-mapping"
+  "mass-ladder-mapping": "docs/design-simulators.md#mass-ladder-mapping",
+  "gem5-cimd-flow": "docs/design-simulators.md#gem5-cimd-flow"
 }

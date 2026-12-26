@@ -10217,6 +10217,30 @@
       "alt_text": "三条同时路径示例及两个先后调度的路径组，保留(a)(b)说明",
       "source_note": "§3.2：根据原始脉冲时间步，将同时发生的通信链路按脉冲数排序，尝试把不相交且不超可用bus lanes的链路放入同组，并为有交叉的剩余链路建立延后组。(a)原始同时要求，(b)以两个同形拓扑快照表示组内并发、组间延迟；箭头不是跨设备的数据传输，图中横向距离不表示时间长度。调度是启发式，不保证最优或全局零丢包；效果在F8–F10中评估。",
       "paper_notice": "样本外，精确 arXiv v1 预印本，CC BY 4.0。正式刊物 Journal of Systems Architecture 的[DOI 10.1016/j.sysarc.2025.103590](https://doi.org/10.1016/j.sysarc.2025.103590) 与本PDF不是已证实相同版本。背景 F1/F2 关联旧 [ADIONA 论文](https://doi.org/10.1109/LES.2024.3452551)，图件是否同源未独立确认，分别仅链接[原文 p2](https://arxiv.org/pdf/2506.11286v1#page=2)、[原文 p3](https://arxiv.org/pdf/2506.11286v1#page=3)。F3–F5 为本文设计流程与算法示意；F6–F13均为模拟实验图。精确v1的13个图号均已归类。"
+    },
+    {
+      "id": "arxiv-2026-gem5-cimd-F2-9b56987007bb3001",
+      "asset": "assets/arxiv-2026-gem5-cimd-F2-9b56987007bb3001.png",
+      "paper_id": "arxiv-2026-gem5-cimd",
+      "paper_short": "gem5-CIMD",
+      "paper_title": "A gem5-based Simulation Framework for Computing-in-DRAM",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "模拟器指令派发与内存管理流程图",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 2364,
+      "height": 1074,
+      "source_url": "https://arxiv.org/pdf/2610.08186v1",
+      "source_page_url": "https://arxiv.org/pdf/2610.08186v1#page=4",
+      "source_version": "arXiv:2610.08186v1 (2026-10-06)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Alexander Kusnezoff、João Paulo C. de Lima、Jeronimo Castrillon、Asif Ali Khan. A gem5-based Simulation Framework for Computing-in-DRAM. arXiv:2610.08186v1 (2026-10-06). DOI: https://doi.org/10.48550/arXiv.2610.08186. Source: https://arxiv.org/pdf/2610.08186v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2610.08186v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "gem5-CIMD 从输入应用、标准库及 x86 扩展到 CPU 缓存、控制器和 DRAM 子阵列，另画 CIM allocator 及多级页表",
+      "source_note": "F2 上方由输入程序经 CIM standard library、扩展 x86 opcode 到 CPU pipeline/cache；右侧 ROWOP 请求经地址翻译到 Memory Controller，再用 AP/AAP 序列在目标 DRAM subarray 执行。左下虚拟地址与 allocator、页表对应的是内存管理，不是指令依次穿过的硬件管线。§III-B 说明每地址分别 TLB 翻译，缓存脏行先回写及失效；§III-C 要求操作数位于同一 rank、bank 与 subarray。图不提供这些操作的周期刻度、端口位宽、整个 DRAM 的物理连线或并行银行数。",
+      "paper_notice": "本精确 v1 共4幅编号图。非实验收录 F2，实验收录 F4；F1 是文中引用 Ambit [6] 的微程序示意（[原文 p3](https://arxiv.org/pdf/2610.08186v1#page=3)），F3 是两种代码表达的比较、含引用 MIMDRAM 的微程序（[原文 p5](https://arxiv.org/pdf/2610.08186v1#page=5)），均保留原文入口，不作为独立硬件结构原图。"
     }
   ],
   "paper_objects": [
@@ -10754,6 +10778,11 @@
       "paper_id": "arxiv-2025-mass-ladder",
       "object_group": "互连、网络接口与数据通路",
       "specific_object": "神经形态加速器动态分段梯形总线、脉冲通信映射与调度"
+    },
+    {
+      "paper_id": "arxiv-2026-gem5-cimd",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "基于 gem5 的 DRAM 子阵列内计算、ISA 至控制器的请求与地址映射"
     }
   ],
   "reading_guides": [
@@ -14997,7 +15026,24 @@
           "url": "https://arxiv.org/pdf/2506.11286v1#page=5"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-gem5-cimd",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "基于 gem5 的 DRAM 子阵列内计算、ISA 至控制器的请求与地址映射",
+      "conditional_design_advice": "模拟器跨 ISA、内存管理与硬件模型时，用分区框、请求标签与地址转换标注区分软件抽象和目标系统行为；补一张目标 DRAM/子阵列资源图才可讲清物理连接。",
+      "this_paper_figure_sequence": "F1 Ambit 背景 → F2 软件、地址与控制流 → F3 编程抽象对照 → F4 不同操作吞吐；校验周期比较在表 IV，不应混同吞吐图。",
+      "source_ambiguity_or_scope": "本精确 v1 共4幅编号图。非实验收录 F2，实验收录 F4；F1 是文中引用 Ambit [6] 的微程序示意（[原文 p3](https://arxiv.org/pdf/2610.08186v1#page=3)），F3 是两种代码表达的比较、含引用 MIMDRAM 的微程序（[原文 p5](https://arxiv.org/pdf/2610.08186v1#page=5)），均保留原文入口，不作为独立硬件结构原图。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2610.08186v1#page=4"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录107篇论文的453个非实验图示条目（450个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS 共61篇／221条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录108篇论文的454个非实验图示条目（451个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD 共62篇／222条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

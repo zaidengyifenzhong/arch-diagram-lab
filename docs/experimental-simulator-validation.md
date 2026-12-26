@@ -193,3 +193,22 @@
 **数据 → 画法：** 资源取舍多图分别标单位及调度基线，区分读等待、命中率、预取效用与写流量；对数量级差异使用对数轴，容量扫描展示收益回落。 对读同源 [F3 仿真框架](../gallery/papers/arxiv-2026-tokensim-v3.md#f3) 与 [F4 缓存状态](../gallery/papers/arxiv-2026-tokensim-v3.md#f4)。
 
 </details>
+
+<a id="gem5-cimd-f4"></a>
+## 原图卡：gem5-CIMD · 不同位宽及操作数规模的目标吞吐
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![11种CIM工作负载在INT8、INT16和INT32下的8K、40K、500K元素规模分组对数吞吐柱](../experimental/assets/arxiv-2026-gem5-cimd-F4.png)](../experimental/assets/arxiv-2026-gem5-cimd-F4.png)
+
+**F4，物理 p7，arXiv:2610.08186v1，样本外基于 gem5 的 DRAM 子阵列内计算模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-gem5-cimd.md#gem5-cimd-f4) · [原文](https://arxiv.org/pdf/2610.08186v1#page=7)。
+
+**先看图：** 三组柱能否证明 gem5-CIMD 模拟得更快，也能否证明目标 CIM 系统超过 CPU/GPU？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-C：11种 microworkloads，8K/40K/500K 元素及 INT8/16/32，纵轴 GOps/s 是模拟目标端运算吞吐（对数轴），不是运行模拟器的宿主时间或每秒模拟周期。计时含 CIM 操作前脏缓存行回写，40K 元素可放入 L2，影响比较；结果只来自单 bank（§V），没有 CPU/GPU 性能对照。§IV-B 的周期准确性另以分析模型/MIMDRAM 和表 IV 比较，0.2–12% 是特定命令工作负载偏差，不是由本柱图得到的准确率。KNN 是另一个端到端案例，本 F4 不是 KNN 总延迟。
+
+**数据 → 画法：** 位宽改变时分面、数据规模按同一图例分组，量级差距用对数轴；目标吞吐、宿主仿真速度、与参考值的配对误差分图呈现。 同源对读 [F2 指令、地址与控制器流程](../gallery/papers/arxiv-2026-gem5-cimd.md#f2)：模拟目标端吞吐与软件/硬件接口不是同一指标。
+
+</details>

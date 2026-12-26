@@ -401,3 +401,24 @@ F2 是引言对 cycle-accurate、disaggregated 和 co-simulation 的视觉定位
 **选图建议：** 可视化资源冲突重排时，重复同一拓扑并以步骤箭头或时间组标签连接；若要定量延迟，另加有刻度的时间图。
 
 </details>
+
+<a id="gem5-cimd-flow"></a>
+## 134. gem5-CIMD：用机制图解释指令、地址与 DRAM 计算如何接起来
+
+从 [F2 原图](../gallery/papers/arxiv-2026-gem5-cimd.md#f2) 找出两个不同的流程，再对读实验 F4。图中的软件库和模拟硬件模块不是同一层次，图中箭头不自动等于物理互连。
+
+### F2：模拟器指令派发与内存管理流程图
+
+[![gem5-CIMD 从输入应用、标准库及 x86 扩展到 CPU 缓存、控制器和 DRAM 子阵列，另画 CIM allocator 及多级页表](../gallery/assets/arxiv-2026-gem5-cimd-F2-9b56987007bb3001.png)](../gallery/papers/arxiv-2026-gem5-cimd.md#f2)
+
+*样本外原图 · gem5-CIMD · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-gem5-cimd.md#f2) · [原文](https://arxiv.org/pdf/2610.08186v1#page=4)*
+
+**先看图：** 哪条线描述一次 CIM 指令，哪条线描述地址分配？是否画出了目标 DRAM 的物理拓扑？
+
+<details><summary>核对答案与画法</summary>
+
+F2 上方由输入程序经 CIM standard library、扩展 x86 opcode 到 CPU pipeline/cache；右侧 ROWOP 请求经地址翻译到 Memory Controller，再用 AP/AAP 序列在目标 DRAM subarray 执行。左下虚拟地址与 allocator、页表对应的是内存管理，不是指令依次穿过的硬件管线。§III-B 说明每地址分别 TLB 翻译，缓存脏行先回写及失效；§III-C 要求操作数位于同一 rank、bank 与 subarray。图不提供这些操作的周期刻度、端口位宽、整个 DRAM 的物理连线或并行银行数。
+
+**选图建议：** 不同语义的箭头就地标记虚拟地址、物理地址、请求或命令；把目标硬件抽象与软件映射分开，图中只写已建模的边界。
+
+</details>

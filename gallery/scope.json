@@ -453,7 +453,8 @@
     "arxiv-2026-tokensim-v3-F4-5d99699d6bdf5935",
     "arxiv-2025-mass-ladder-F3-19bfaa7f681f736a",
     "arxiv-2025-mass-ladder-F4-e26b1080ac2adfcf",
-    "arxiv-2025-mass-ladder-F5-17b385976ae351a2"
+    "arxiv-2025-mass-ladder-F5-17b385976ae351a2",
+    "arxiv-2026-gem5-cimd-F2-9b56987007bb3001"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -492,9 +493,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 107,
-    "entries": 453,
-    "original_figure_entries": 450,
+    "papers": 108,
+    "entries": 454,
+    "original_figure_entries": 451,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1083,6 +1084,13 @@
         3,
         4,
         5
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-gem5-cimd",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        2
       ]
     }
   ]

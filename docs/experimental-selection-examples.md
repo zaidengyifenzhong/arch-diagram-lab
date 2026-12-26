@@ -176,3 +176,4 @@
 | MASS · 四类互连的对数延迟比较 | 当量级差异大时标清对数轴、归一化参考和实际数值；若能耗和延迟取舍，分开报告，不由其中一个推断另一个。 | [MASS F12](experimental-network-interconnect.md#mass-f12) |
 | MASS · 能量延迟乘积与两单项指标 | 综合指标说明定义、基线和聚合顺序，并保留两项原始指标；面积等不进入乘积的约束另列。 | [MASS F13](experimental-network-interconnect.md#mass-f13) |
 | 同名 EDP 指标，不同工作量、单位和归一化参考 | 同工作负载的能量、延迟和乘积分图；同操作的能量组件和 EDP 可单独双轴。先核评价单位，不跨论文直接乘除或排名。 | [MASS × TeraPool 对读](experimental-network-interconnect.md#mass-terapool-edp) |
+| gem5-CIMD · 不同位宽及操作数规模的目标吞吐 | 位宽改变时分面、数据规模按同一图例分组，量级差距用对数轴；目标吞吐、宿主仿真速度、与参考值的配对误差分图呈现。 | [gem5-CIMD F4](experimental-simulator-validation.md#gem5-cimd-f4) |

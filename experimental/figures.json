@@ -11501,7 +11501,7 @@
       ],
       "dpi": 432,
       "license": "CC-BY-4.0",
-      "review": "§6.3：六节点线性路径，五段长度32、18、35、16、24km，每节点6量子存储。两分配 [3,3,3,3,3] 和 [4,2,4,2,4]（链路 qubits 配置；不是每节点总量），五策略为 ASAP、两种balanced order、顺/逆序。均匀配置 baln2 表现优，非均匀配置较长链路获更多资源，ASAP收益更大。该小拓扑展示策略与资源分配交互，不是任何网络的普遍最优策略。横轴真实相干时间ms，误差棒标准差。"
+      "review": "§6.3：六节点线性路径，五段长度32、18、35、16、24km，每节点6量子存储。两分配 [3,3,3,3,3] 和 [4,2,4,2,4]（每条 channel 的分配数；每个中间节点相邻两项之和仍为6，但五项之和分别为15和16，端点分配也不同；相同每节点安装容量不证明全网络分配总量相同），五策略为 ASAP、两种balanced order、顺/逆序。均匀配置 baln2 表现优，非均匀配置较长链路获更多资源，ASAP收益更大。该小拓扑展示策略与资源分配交互，不是任何网络的普遍最优策略。横轴是被模拟的相干时间 ms。20 ms 时 baln2 与 ASAP 的绘制均值排序跨面板翻转；标准差误差棒不能单独证明差异有统计显著性。"
     },
     {
       "id": "arxiv-2025-mqns-f9",
@@ -11939,6 +11939,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.3明确F13以Mesh NoC归一化EDP（energy-delay product）。EDP综合能量和延迟的乘积；较低的EDP可以由能量明显下降而延迟小幅增加得到，F11/F12正展示这种取舍。NeuSB多数应用EDP低于MASS-SR，但正文指出需要较大面积，非本图面积实测；不能以EDP一个数直接宣称MASS-SR每项都最优。也不能将跨应用的平均归一化能耗与平均归一化延迟相乘当作原图每应用的EDP，须匹配同一观测与分母。"
+    },
+    {
+      "id": "arxiv-2026-gem5-cimd-f4",
+      "source_id": "arxiv-2026-gem5-cimd",
+      "figure": "F4",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-gem5-cimd-F4.png",
+      "sha256": "ce0332b0d99161c3f2dae548153c5b95b2b4256c7bb2211f039ff9f1e96fed1b",
+      "width": 1476,
+      "height": 2652,
+      "crop_box_pdf_points": [
+        51,
+        46,
+        297,
+        488
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-C：11种 microworkloads，8K/40K/500K 元素及 INT8/16/32，纵轴 GOps/s 是模拟目标端运算吞吐（对数轴），不是运行模拟器的宿主时间或每秒模拟周期。计时含 CIM 操作前脏缓存行回写，40K 元素可放入 L2，影响比较；结果只来自单 bank（§V），没有 CPU/GPU 性能对照。§IV-B 的周期准确性另以分析模型/MIMDRAM 和表 IV 比较，0.2–12% 是特定命令工作负载偏差，不是由本柱图得到的准确率。KNN 是另一个端到端案例，本 F4 不是 KNN 总延迟。"
     }
   ],
   "sources": {
@@ -13933,6 +13952,24 @@
       "sha256": "455e770eb71c396650b53394771562bff677662c7295c042e9b7349ff88e61e2",
       "license_evidence": "精确 https://arxiv.org/abs/2506.11286v1 明确 CC BY 4.0。F6–F13 本文六种SNN工作负载模拟结果图，图面、总图注及对应正文未见单独第三方图件署名；不混用正式期刊版或旧ADIONA图件。",
       "modifications": "完整 F6–F13 432 dpi 裁切栅格化，保留轴、网格、图例、误差棒及斜排类别标签；排除总图注和正文，不重绘、不改色。",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-gem5-cimd": {
+      "title": "A gem5-based Simulation Framework for Computing-in-DRAM",
+      "authors": [
+        "Alexander Kusnezoff",
+        "João Paulo C. de Lima",
+        "Jeronimo Castrillon",
+        "Asif Ali Khan"
+      ],
+      "version": "arXiv:2610.08186v1 (2026-10-06)",
+      "doi": "10.48550/arXiv.2610.08186",
+      "url": "https://arxiv.org/pdf/2610.08186v1",
+      "bytes": 836429,
+      "sha256": "b6c17ee49f35cfa2fd408b453188655091e21cf72ad2e9b22d7e04e0443dbd02",
+      "license_evidence": "Exact arXiv v1 abstract page https://arxiv.org/abs/2610.08186v1 declares CC BY 4.0. Figure 4 is author-generated single-bank simulator evaluation; no third-party panel attribution in caption.",
+      "modifications": "Complete F4 cropped from exact PDF physical p7 at 432 dpi excluding overall caption; all panels, labels, axis ticks and legend retained; no redraw/recolor.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
