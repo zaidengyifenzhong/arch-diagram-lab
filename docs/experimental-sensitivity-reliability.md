@@ -421,3 +421,79 @@
 **数据 → 画法：** 信号空间或时间的剖面优先用曲线及明确轴单位，标注目标区和不需要的信号区；示意器件布局和模拟输出分开。 对读 [同源架构及映射图](../gallery/papers/arxiv-2022-photofourier.md)。
 
 </details>
+
+<a id="beyond-binary-f6"></a>
+## 原图卡：Beyond Binary Priorities：十种档数下的整体延迟百分位
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Beyond Binary Priorities F6：K=1至10分面，四个调度器各P50/P90/P99分组柱。](../experimental/assets/arxiv-2026-beyond-binary-F6.png)](../experimental/assets/arxiv-2026-beyond-binary-F6.png)
+
+**F6，物理 p8，arXiv:2608.16336v1，样本外LLM服务调度模拟实验轨。** [署名与 CC BY 4.0](../experimental/README.md#beyond-binary-f6) · [原文](https://arxiv.org/pdf/2608.16336v1#page=8)。
+
+**先看图：** 这十组柱高近似，能否推出增加档位没有价值？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.4、§5.2：4 replica、1000请求、QPS=10，对比四个调度器的模拟全请求P50/P90/P99。K是档数，不是priority ID；每个柱是该次配置汇总的百分位，不是每个档的百分位。低负载下headroom少有机会生效，稳定的整体延迟只支持该条件下没有大幅聚合开销，不能解释高负载分档隔离效果。各子图纵轴截断在非零起点，柱高不能按比例解释绝对延迟。F5/F8/F9才在1250 QPS给出分档分布。
+
+**数据 → 画法：** 总体百分位用一致单位的点线或分组柱；若用截断纵轴要明确标出起点，最好用点线更准确地表达微小差异。将分档百分位与整体百分位分开。 对读 [同源调度与迁移机制](design-systems.md#beyond-binary-scheduler-migration)。
+
+</details>
+
+<a id="beyond-binary-f7"></a>
+## 原图卡：Beyond Binary Priorities：请求、prefill与decode的不同延迟统计
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Beyond Binary Priorities F7：六个分面，K=1至10，Llumlet与Round-Robin的请求/prefill/decode P99与mean。](../experimental/assets/arxiv-2026-beyond-binary-F7.png)](../experimental/assets/arxiv-2026-beyond-binary-F7.png)
+
+**F7，物理 p8，arXiv:2608.16336v1，样本外LLM服务调度模拟实验轨。** [署名与 CC BY 4.0](../experimental/README.md#beyond-binary-f7) · [原文](https://arxiv.org/pdf/2608.16336v1#page=8)。
+
+**先看图：** 能把prefill P99与decode P99相加，得到请求P99吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2同为4 replica、1000请求、QPS=10。图的六个面板是请求、prefill、decode各自P99与mean，纵轴秒、独立刻度，并非同一量纲范围内的六个堆叠分量。对同一请求的总时延若要分解，必须有正确的阶段定义与逐请求对齐；不同边际分布的P99通常不可相加。正文将轻微开销主要归于prefill，decode变化较小；非GPU真机实测。橙色是Round-Robin基线的模拟值，不是1的归一化比值。
+
+**数据 → 画法：** 若总量与分量不能按统计定义直接相加，就用并排小图；明确每个指标是均值还是分位数，画跨K的固定基线并列曲线。 对读 [同源调度与迁移机制](design-systems.md#beyond-binary-scheduler-migration)。
+
+</details>
+
+<a id="beyond-binary-f8"></a>
+## 原图卡：Beyond Binary Priorities：高斯优先级下的条件CDF与小提琴
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Beyond Binary Priorities F8：高斯采样优先级，K=1/3/5三行，TTFT/TBT CDF和分档E2E小提琴。](../experimental/assets/arxiv-2026-beyond-binary-F8.png)](../experimental/assets/arxiv-2026-beyond-binary-F8.png)
+
+**F8，物理 p11，arXiv:2608.16336v1，样本外LLM服务调度模拟实验轨。** [署名与 CC BY 4.0](../experimental/README.md#beyond-binary-f8) · [原文](https://arxiv.org/pdf/2608.16336v1#page=11)。
+
+**先看图：** 高优先级更快，是分布中它有更多请求还是更少？小提琴宽度能告诉样本数吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2/4.4、§5.1与Appendix A：高斯优先级权重集中中间档（中心floor(K/2)、标准差K/4），4 replica、1250 QPS Poisson到达、合成请求长度。作者指出K=5时tier 0较少，预留headroom很少被耗尽，TTFT中位小于0.5秒，而低档尾部恶化；这类条件CDF的快慢不能说明请求样本总量。TBT样本分母、violin宽度归一化或内部统计线定义未明示，不能读出档位占比。分面轴范围不同，模拟而非GPU实测。
+
+**数据 → 画法：** 分布条件变化时复用同一面板结构但标注档位权重与n；若要跨分布比较分位数，固定坐标和量纲或公布原始数值。 对读 [同源调度与迁移机制](design-systems.md#beyond-binary-scheduler-migration)。
+
+</details>
+
+<a id="beyond-binary-f9"></a>
+## 原图卡：Beyond Binary Priorities：企业型合成流量与均匀/高斯对读
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Beyond Binary Priorities F9：企业型优先级分布的K=1/3/5三行和TTFT/TBT/E2E分布三列。](../experimental/assets/arxiv-2026-beyond-binary-F9.png)](../experimental/assets/arxiv-2026-beyond-binary-F9.png)
+
+**F9，物理 p11，arXiv:2608.16336v1，样本外LLM服务调度模拟实验轨。** [署名与 CC BY 4.0](../experimental/README.md#beyond-binary-f9) · [原文](https://arxiv.org/pdf/2608.16336v1#page=11)。
+
+**先看图：** Enterprise标签能否证明这些是生产请求的观测记录？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2–4.4、Appendix A：企业型优先级分布的设定约10%关键流量、约70%中档、5–20%后台档；请求长度仍为合成分布，四replica、1250 QPS模拟。与均匀采样[F5](experimental-sensitivity.md#beyond-binary-f5)和高斯采样[F8](experimental-sensitivity-reliability.md#beyond-binary-f8)对读，K=5时档位分布曲线和尾部不同，不能把负载模型当真实生产回放，也不能将三图的不一致轴范围或小提琴宽度直接比较为人数。K=1时只有一档，即使图上形状一样也不是独立实测证明。
+
+**数据 → 画法：** 多种输入分布沿用同一行列语法，在图题注明数据来源、采样比例、请求规模；绝对时延与条件分布分别解释。 对读 [同源调度与迁移机制](design-systems.md#beyond-binary-scheduler-migration)。
+
+</details>

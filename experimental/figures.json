@@ -6974,6 +6974,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§V-D、Table II：IB为输入广播到的PFCU数，CP为共享ADC的PFCU数，约束IB×CP=N_PFCU；N_TA固定16。纵轴Relative power实际绘制简化目标IB/N_TA+CP，作者假设转换器功率与频率的关系并忽略共同项，并非绝对瓦数或全芯片功耗。32个PFCU时无离散约束的整数扫描最低在23，但合法IB仅为1/2/4/8/16/32，16与32的代理目标相等。因此必须先筛可行点再挑最优，不能将全部曲线采样点当成真实配置。"
+    },
+    {
+      "id": "arxiv-2026-beyond-binary-f6",
+      "source_id": "arxiv-2026-beyond-binary",
+      "figure": "F6",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-beyond-binary-F6.png",
+      "sha256": "d18401288e58176d9a93ef2778983a2722a38a388f18114bcc2e65f78ee5915a",
+      "width": 2820,
+      "height": 1530,
+      "crop_box_pdf_points": [
+        70,
+        52,
+        540,
+        307
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.4、§5.2：4 replica、1000请求、QPS=10，对比四个调度器的模拟全请求P50/P90/P99。K是档数，不是priority ID；每个柱是该次配置汇总的百分位，不是每个档的百分位。低负载下headroom少有机会生效，稳定的整体延迟只支持该条件下没有大幅聚合开销，不能解释高负载分档隔离效果。各子图纵轴截断在非零起点，柱高不能按比例解释绝对延迟。F5/F8/F9才在1250 QPS给出分档分布。"
+    },
+    {
+      "id": "arxiv-2026-beyond-binary-f7",
+      "source_id": "arxiv-2026-beyond-binary",
+      "figure": "F7",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-beyond-binary-F7.png",
+      "sha256": "4f1e29a48b5a1110073a599f9fbfb8550700bb4a73c492bf7785f6f5e3c65a92",
+      "width": 2820,
+      "height": 582,
+      "crop_box_pdf_points": [
+        71,
+        355,
+        541,
+        452
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2同为4 replica、1000请求、QPS=10。图的六个面板是请求、prefill、decode各自P99与mean，纵轴秒、独立刻度，并非同一量纲范围内的六个堆叠分量。对同一请求的总时延若要分解，必须有正确的阶段定义与逐请求对齐；不同边际分布的P99通常不可相加。正文将轻微开销主要归于prefill，decode变化较小；非GPU真机实测。橙色是Round-Robin基线的模拟值，不是1的归一化比值。"
+    },
+    {
+      "id": "arxiv-2026-beyond-binary-f8",
+      "source_id": "arxiv-2026-beyond-binary",
+      "figure": "F8",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-beyond-binary-F8.png",
+      "sha256": "76d123fae401eb2396bc717b7c480c8fd8f6fee824f85019672ee23a2927506f",
+      "width": 2820,
+      "height": 1500,
+      "crop_box_pdf_points": [
+        71,
+        123,
+        541,
+        373
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2/4.4、§5.1与Appendix A：高斯优先级权重集中中间档（中心floor(K/2)、标准差K/4），4 replica、1250 QPS Poisson到达、合成请求长度。作者指出K=5时tier 0较少，预留headroom很少被耗尽，TTFT中位小于0.5秒，而低档尾部恶化；这类条件CDF的快慢不能说明请求样本总量。TBT样本分母、violin宽度归一化或内部统计线定义未明示，不能读出档位占比。分面轴范围不同，模拟而非GPU实测。"
+    },
+    {
+      "id": "arxiv-2026-beyond-binary-f9",
+      "source_id": "arxiv-2026-beyond-binary",
+      "figure": "F9",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-beyond-binary-F9.png",
+      "sha256": "4442f9cdb7c1a4bf7ef2ffec06becf5765451422203e082721902a7decb545a9",
+      "width": 2820,
+      "height": 1542,
+      "crop_box_pdf_points": [
+        71,
+        423,
+        541,
+        680
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2–4.4、Appendix A：企业型优先级分布的设定约10%关键流量、约70%中档、5–20%后台档；请求长度仍为合成分布，四replica、1250 QPS模拟。与均匀采样[F5](experimental-sensitivity.md#beyond-binary-f5)和高斯采样[F8](experimental-sensitivity-reliability.md#beyond-binary-f8)对读，K=5时档位分布曲线和尾部不同，不能把负载模型当真实生产回放，也不能将三图的不一致轴范围或小提琴宽度直接比较为人数。K=1时只有一档，即使图上形状一样也不是独立实测证明。"
     }
   ],
   "sources": {
@@ -7480,8 +7556,8 @@
       "url": "https://arxiv.org/pdf/2608.16336v1",
       "bytes": 8227400,
       "sha256": "4dce2d8b994f62cdabd7e2bbd6b0e1e0a403c379ff4fa976cb7f465ff221b036",
-      "license_evidence": "Exact version https://arxiv.org/abs/2608.16336v1 explicitly links CC BY 4.0. F5, §§4.1–4.4 and 5.1 inspected, no separate third-party figure attribution or restriction.",
-      "modifications": "Complete Figure 5 cropped at 432 dpi, nine panels, axes and legends retained; original raster resolution limits detail; main caption excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2608.16336v1 explicitly links CC BY 4.0. F5, §§4.1–4.4 and 5.1 inspected, no separate third-party figure attribution or restriction. F6–F9 figure artwork, captions, §4.1–4.4, §5.1–5.2 and Appendix A inspected from exact CC BY 4.0 v1, no separately credited artwork.",
+      "modifications": "Complete Figure 5 cropped at 432 dpi, nine panels, axes and legends retained; original raster resolution limits detail; main caption excluded; no redraw or recoloring. F6–F9 complete figures cropped at 432 dpi; all panels, axes, titles and legends retained, original raster limits detail; captions excluded, no redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

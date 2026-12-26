@@ -35,3 +35,5 @@
 署名：Anders Vestrum, Arya Raeesi, Hanna Roed. Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving. Version: arXiv:2608.16336v1, 17 August 2026, 13-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2608.16336. Source: https://arxiv.org/pdf/2608.16336v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; original labels, arrows and legend retained; main caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[315, 55, 540, 181]` PDF点；432 dpi；1350×756；PNG SHA-256 `7f258eb568facecae341d60d6a4fd77ff4989bbfeac46420b4ed3c684f6f28a2`。
+
+同源实验对读：[F6 整体百分位](../../docs/experimental-sensitivity-reliability.md#beyond-binary-f6) · [F7 请求及阶段指标](../../docs/experimental-sensitivity-reliability.md#beyond-binary-f7) · [F8 高斯分布](../../docs/experimental-sensitivity-reliability.md#beyond-binary-f8) · [F9 企业型合成分布](../../docs/experimental-sensitivity-reliability.md#beyond-binary-f9)。F6/F7为低负载10 QPS，F5/F8/F9为1250 QPS；不可混为相同条件。

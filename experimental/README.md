@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 64 篇、367 张实验原图：其中固定样本论文 22 篇／155 张，样本外 42 篇／212 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 64 篇、371 张实验原图：其中固定样本论文 22 篇／155 张，样本外 42 篇／216 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -4783,3 +4783,55 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="beyond-binary-f6"></a>
+## Beyond-Binary F6：Beyond Binary Priorities：十种档数下的整体延迟百分位
+
+[原文物理 p8](https://arxiv.org/pdf/2608.16336v1#page=8) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#beyond-binary-f6)
+
+![Beyond Binary Priorities F6：K=1至10分面，四个调度器各P50/P90/P99分组柱。](assets/arxiv-2026-beyond-binary-F6.png)
+
+署名：Anders Vestrum、Arya Raeesi、Hanna Roed。*Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving*。[arXiv DOI 10.48550/arXiv.2608.16336](https://doi.org/10.48550/arXiv.2608.16336)。样本外LLM服务调度模拟实验轨；13页 [arXiv:2608.16336v1](https://arxiv.org/abs/2608.16336v1) PDF，不混用正式会议版图号及许可。源文件 8,227,400 字节，SHA-256 `4dce2d8b994f62cdabd7e2bbd6b0e1e0a403c379ff4fa976cb7f465ff221b036`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F6图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F6以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="beyond-binary-f7"></a>
+## Beyond-Binary F7：Beyond Binary Priorities：请求、prefill与decode的不同延迟统计
+
+[原文物理 p8](https://arxiv.org/pdf/2608.16336v1#page=8) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#beyond-binary-f7)
+
+![Beyond Binary Priorities F7：六个分面，K=1至10，Llumlet与Round-Robin的请求/prefill/decode P99与mean。](assets/arxiv-2026-beyond-binary-F7.png)
+
+署名：Anders Vestrum、Arya Raeesi、Hanna Roed。*Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving*。[arXiv DOI 10.48550/arXiv.2608.16336](https://doi.org/10.48550/arXiv.2608.16336)。样本外LLM服务调度模拟实验轨；13页 [arXiv:2608.16336v1](https://arxiv.org/abs/2608.16336v1) PDF，不混用正式会议版图号及许可。源文件 8,227,400 字节，SHA-256 `4dce2d8b994f62cdabd7e2bbd6b0e1e0a403c379ff4fa976cb7f465ff221b036`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F7图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F7以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="beyond-binary-f8"></a>
+## Beyond-Binary F8：Beyond Binary Priorities：高斯优先级下的条件CDF与小提琴
+
+[原文物理 p11](https://arxiv.org/pdf/2608.16336v1#page=11) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#beyond-binary-f8)
+
+![Beyond Binary Priorities F8：高斯采样优先级，K=1/3/5三行，TTFT/TBT CDF和分档E2E小提琴。](assets/arxiv-2026-beyond-binary-F8.png)
+
+署名：Anders Vestrum、Arya Raeesi、Hanna Roed。*Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving*。[arXiv DOI 10.48550/arXiv.2608.16336](https://doi.org/10.48550/arXiv.2608.16336)。样本外LLM服务调度模拟实验轨；13页 [arXiv:2608.16336v1](https://arxiv.org/abs/2608.16336v1) PDF，不混用正式会议版图号及许可。源文件 8,227,400 字节，SHA-256 `4dce2d8b994f62cdabd7e2bbd6b0e1e0a403c379ff4fa976cb7f465ff221b036`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="beyond-binary-f9"></a>
+## Beyond-Binary F9：Beyond Binary Priorities：企业型合成流量与均匀/高斯对读
+
+[原文物理 p11](https://arxiv.org/pdf/2608.16336v1#page=11) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#beyond-binary-f9)
+
+![Beyond Binary Priorities F9：企业型优先级分布的K=1/3/5三行和TTFT/TBT/E2E分布三列。](assets/arxiv-2026-beyond-binary-F9.png)
+
+署名：Anders Vestrum、Arya Raeesi、Hanna Roed。*Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving*。[arXiv DOI 10.48550/arXiv.2608.16336](https://doi.org/10.48550/arXiv.2608.16336)。样本外LLM服务调度模拟实验轨；13页 [arXiv:2608.16336v1](https://arxiv.org/abs/2608.16336v1) PDF，不混用正式会议版图号及许可。源文件 8,227,400 字节，SHA-256 `4dce2d8b994f62cdabd7e2bbd6b0e1e0a403c379ff4fa976cb7f465ff221b036`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F9以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

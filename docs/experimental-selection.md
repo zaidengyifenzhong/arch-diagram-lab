@@ -244,6 +244,10 @@
 | SCALE-Sim v3：阵列尺寸和数据流的模型能耗分面 | 多硬件尺寸的能耗分组柱需共享量程或明确独立刻度；与延迟/EDP并列呈现并注明估算方法，避免只凭图形高度挑架构。 | [SCALE-Sim-v3 F15](experimental-cost-continued.md#scale-sim-v3-f15) |
 | PhotoFourier：空间域输出将目标卷积与非卷积项分离 | 信号空间或时间的剖面优先用曲线及明确轴单位，标注目标区和不需要的信号区；示意器件布局和模拟输出分开。 | [PhotoFourier F2](experimental-sensitivity-reliability.md#photofourier-f2) |
 | PhotoFourier：解析目标曲线的最低点不一定可实现 | 画连续或密集参数目标曲线时，另用实心点标可行设计并标最优约束；代理目标应明确单位、公式与假设，不能把它直接叫芯片实测功率。 | [PhotoFourier F8](experimental-cost-continued.md#photofourier-f8) |
+| Beyond Binary Priorities：十种档数下的整体延迟百分位 | 总体百分位用一致单位的点线或分组柱；若用截断纵轴要明确标出起点，最好用点线更准确地表达微小差异。将分档百分位与整体百分位分开。 | [Beyond-Binary F6](experimental-sensitivity-reliability.md#beyond-binary-f6) |
+| Beyond Binary Priorities：请求、prefill与decode的不同延迟统计 | 若总量与分量不能按统计定义直接相加，就用并排小图；明确每个指标是均值还是分位数，画跨K的固定基线并列曲线。 | [Beyond-Binary F7](experimental-sensitivity-reliability.md#beyond-binary-f7) |
+| Beyond Binary Priorities：高斯优先级下的条件CDF与小提琴 | 分布条件变化时复用同一面板结构但标注档位权重与n；若要跨分布比较分位数，固定坐标和量纲或公布原始数值。 | [Beyond-Binary F8](experimental-sensitivity-reliability.md#beyond-binary-f8) |
+| Beyond Binary Priorities：企业型合成流量与均匀/高斯对读 | 多种输入分布沿用同一行列语法，在图题注明数据来源、采样比例、请求规模；绝对时延与条件分布分别解释。 | [Beyond-Binary F9](experimental-sensitivity-reliability.md#beyond-binary-f9) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |
