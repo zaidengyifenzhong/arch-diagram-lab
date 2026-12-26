@@ -1,6 +1,6 @@
 # 可靠性与噪声扫描
 
-[实验图鉴总览](experimental-figures.md) · [参数扫描第一册](experimental-sensitivity.md) · [第二册](experimental-sensitivity-continued.md) · [缩略图](experimental-browse-sensitivity.md#browse-sensitivity-cards)
+[实验图鉴总览](experimental-figures.md) · [参数扫描第一册](experimental-sensitivity.md) · [第二册](experimental-sensitivity-continued.md) · [缩略图](experimental-browse-sensitivity.md#browse-sensitivity-cards) · [新增参数、性能与资源取舍](experimental-tradeoffs.md)
 
 同样的双对数折线也可能使用不同的噪声模型、误差分母、采样范围和线型含义。这里集中展示同一篇论文的系列原图，练习跨面板核对，而非仅临摹绘图风格。
 

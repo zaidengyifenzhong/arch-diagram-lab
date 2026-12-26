@@ -10,7 +10,7 @@
 
 ## 图号导航
 
-**同版实验对读：** [F1 频率与恢复时间](../../docs/experimental-cost-continued.md#pccheck-f1) · [F2 轨迹下有效吞吐](../../docs/experimental-cost-continued.md#pccheck-f2) · [F8 无故障吞吐](../../docs/experimental-cost-continued.md#pccheck-f8)。F9–F14 待补。
+**同版实验对读：** [F1 频率与恢复时间](../../docs/experimental-cost-continued.md#pccheck-f1) · [F2 轨迹下有效吞吐](../../docs/experimental-cost-continued.md#pccheck-f2) · [F8 无故障吞吐](../../docs/experimental-cost-continued.md#pccheck-f8)。[F9 轨迹下六模型](../../docs/experimental-tradeoffs.md#pccheck-f9) · [F10 PMEM](../../docs/experimental-tradeoffs.md#pccheck-f10) · [F11 单检查点微基准](../../docs/experimental-tradeoffs.md#pccheck-f11) · [F12 并发量](../../docs/experimental-tradeoffs.md#pccheck-f12) · [F13 线程量](../../docs/experimental-tradeoffs.md#pccheck-f13) · [F14 DRAM与分块](../../docs/experimental-tradeoffs.md#pccheck-f14)。F1–F14 全部编号原图已整理：5张机制图、9张实验图；表格和代码不计入。
 
 [F3](#f3) · [F4](#f4) · [F5](#f5) · [F6](#f6) · [F7](#f7)
 

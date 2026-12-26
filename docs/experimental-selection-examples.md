@@ -175,3 +175,9 @@
 | PCcheck F1 · 检查点频率的两难：无故障减速与故障恢复时间 | 当同一控制变量带来相反的两种效果，可用对数柱和右轴线，但必须说明双轴两项实验的条件与单位，或用两幅共享横轴的图。 | [PCcheck F1](experimental-cost-continued.md#pccheck-f1) |
 | PCcheck F2 · 故障轨迹下的有效训练吞吐与检查点间隔 | 有恢复成本与正常运行开销的折线应展示理论上限的假设，并报告轨迹来源和goodput对重算的处理；不把理想曲线误解为无任何故障。 | [PCcheck F2](experimental-cost-continued.md#pccheck-f2) |
 | PCcheck F8 · 无故障训练吞吐的六模型小多图与上限 | 绝对吞吐跨量级的多应用分面各用真实单位、上限线与配置标记；不同应用无法跑的基线明确缺项，不补零。与故障goodput另图对照。 | [PCcheck F8](experimental-cost-continued.md#pccheck-f8) |
+| PCcheck F9 · 故障轨迹回放与峰值goodput：两种比较口径 | 比较调参策略时同时报告固定参数公平对照和各方案最优点对照；以多小图保留负载差异。 | [PCcheck F9](experimental-tradeoffs.md#pccheck-f9) |
+| PCcheck F10 · PMEM介质上的BERT吞吐 | 若变更介质同时变更计算设备，按各自无检查点参照比较，不将跨机器差异归于单个部件。 | [PCcheck F10](experimental-tradeoffs.md#pccheck-f10) |
+| PCcheck F11 · 单个检查点持久化时间与端到端吞吐反例 | 微基准跨大小、耗时数量级用对数成组柱；明确不同系统完成事件是否具备相同语义，否则不能把单次时间做完整排名。 | [PCcheck F11](experimental-tradeoffs.md#pccheck-f11) |
+| PCcheck F12 · 并发检查点数量与带宽饱和 | 并发资源扫描用离散档位分组对数柱，保留收益饱和或倒退而非只画最快配置；区分并发任务数与每任务内部并行。 | [PCcheck F12](experimental-tradeoffs.md#pccheck-f12) |
+| PCcheck F13 · 每检查点复制线程数与并发数的交互 | 二维并行配置用不同编码区分任务级与线程级；若某边际收益随另一维度变化应保留整个矩阵，不只报告独立最佳点。 | [PCcheck F13](experimental-tradeoffs.md#pccheck-f13) |
+| PCcheck F14 · DRAM容量与流水分块数的性能取舍 | 连续或有序容量可以折线呈现收益与代价，但窄轴应标清绝对单位；标明资源仅为机制自身使用量而非整机配置。 | [PCcheck F14](experimental-tradeoffs.md#pccheck-f14) |

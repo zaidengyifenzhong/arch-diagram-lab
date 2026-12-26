@@ -8779,6 +8779,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.1/§5.2.1：SSD、A100 GPU，无故障，真实系统训练，每组运行3次平均；VGG16、Transformer-XL、BERT、OPT-1.3B单GPU，OPT-2.7B与BLOOM-7B分别2和6 VM流水并行。Gemini是作者按论文描述实现的分布式基线，只在分布式模型绘制。PCcheck N-p 为并发检查点数N及每检查点并行线程数p，DRAM按2倍检查点大小配置。横轴间隔每1–100迭代，纵轴训练iterations/sec；黑线为各模型无checkpoint吞吐，不是六模型共享的数值。正文OPT-1.3B每50迭代的 slowdown 分别PCcheck 1.02×、GPM 1.9×、CheckFreq 1.17×。频繁checkpoint时所有系统远离黑线，不能声称并发完全消除开销。"
+    },
+    {
+      "id": "asplos-2025-pccheck-f9",
+      "source_id": "asplos-2025-pccheck",
+      "figure": "F9",
+      "physical_page": 11,
+      "asset": "assets/asplos-2025-pccheck-F9.png",
+      "sha256": "b57dd845bdc8ebc6d9fd49c4140cf77c71fdf8556c1933558434101e52e72412",
+      "width": 3036,
+      "height": 1248,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        559,
+        278
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2.3 用Google Cloud A100 spot VM抢占轨迹回放估算有效批次/s，扣除故障恢复及重算，并非六个集群各点重新部署测量。给定OPT-1.3B每10迭代，文中 PCcheck 5587有效迭代 vs CheckFreq3147，约1.77×，即使PCcheck需要重算550次比257次更多，仍能靠高吞吐取胜。论文固定间隔比值最大对CheckFreq 2.86×，而各方法分别取峰值后最多1.25×。F9(f) 两基线的100迭代端点和F2一样略低于零；这是按轨迹和恢复时间计算的估算公式结果，不是实物训练出现负吞吐。"
+    },
+    {
+      "id": "asplos-2025-pccheck-f10",
+      "source_id": "asplos-2025-pccheck",
+      "figure": "F10",
+      "physical_page": 12,
+      "asset": "assets/asplos-2025-pccheck-F10.png",
+      "sha256": "3362d06cd607f0542fe1bce632db8c97b45ac71e495e616f5705ccb3940f4a96",
+      "width": 1452,
+      "height": 546,
+      "crop_box_pdf_points": [
+        53,
+        72,
+        295,
+        163
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2.4 中PMEM机器的GPU计算能力比A100低，PMEM带宽高于SSD，故本图绝对训练throughput与F8跨机器不可直接作为单一介质的受控对比。不同间隔下三方案在BERT上的每秒迭代，红色水平线在图例中未标名，结合F8及正文可解释为无检查点吞吐参考，但这里只视为参照；正文报告PCcheck每10迭代可达CheckFreq每100迭代的相近开销、恢复时间缩短10×。这不是说PMEM读写本身快10×。"
+    },
+    {
+      "id": "asplos-2025-pccheck-f11",
+      "source_id": "asplos-2025-pccheck",
+      "figure": "F11",
+      "physical_page": 12,
+      "asset": "assets/asplos-2025-pccheck-F11.png",
+      "sha256": "fd6119a71e6650eb9bc5b51ad58fd7df606b0719991d5a0299795c972191b613",
+      "width": 1458,
+      "height": 588,
+      "crop_box_pdf_points": [
+        53,
+        208,
+        296,
+        306
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3 在SSD/A100上微基准测单个检查点写入时间，Gemini例外为跨网络复制到内存而不写持久存储。PCcheck优化复制、并行持久化流水，论文称相对CheckFreq/GPM最高1.9×改善；Gemini时间更低但只允许一个检查点在途，且耐久目标不同。F8与F9分别验证无故障吞吐及回放goodput，不能将这里ms除以模型迭代时间直接推导端到端性能。"
+    },
+    {
+      "id": "asplos-2025-pccheck-f12",
+      "source_id": "asplos-2025-pccheck",
+      "figure": "F12",
+      "physical_page": 12,
+      "asset": "assets/asplos-2025-pccheck-F12.png",
+      "sha256": "2b7f18b2ee7afe028ae58689207b90e0b72da013cfe2cd73ee5b81ed17097019",
+      "width": 1464,
+      "height": 570,
+      "crop_box_pdf_points": [
+        316,
+        71,
+        560,
+        166
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4.1：VGG16 SSD设置，横轴为间隔迭代数（图写checkpoint frequency，数值越大保存越少），图例为1/2/4/6/8个并发checkpoint，左轴是相对无checkpoint的slowdown，对数刻度1×为无额外减速。多个检查点普遍好于一个，超过4通常收益有限，作者指出SSD带宽已经饱和且更多线程竞争资源；不能把并发数解释为每次复制的线程数（另见F13）。"
+    },
+    {
+      "id": "asplos-2025-pccheck-f13",
+      "source_id": "asplos-2025-pccheck",
+      "figure": "F13",
+      "physical_page": 12,
+      "asset": "assets/asplos-2025-pccheck-F13.png",
+      "sha256": "bcf4d46d87c2e9012faf31b8e561de013ec3398cdc1b99c89bd30512ea58c89e",
+      "width": 1458,
+      "height": 540,
+      "crop_box_pdf_points": [
+        317,
+        218,
+        560,
+        308
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4.2：OPT-350M，固定每10迭代checkpoint，横轴每checkpoint的1/2/3线程；颜色为1/2/3个并发checkpoint。相对无检查点slowdown（越低越好）。从1线程增至3线程，在并发1、2、3时分别改善1.36×、1.16×、1.13×，说明SSD带宽等共享资源限制。与F12不同模型、固定间隔、不同轴尺度，不能用两图的柱高合并一次扫参。"
+    },
+    {
+      "id": "asplos-2025-pccheck-f14",
+      "source_id": "asplos-2025-pccheck",
+      "figure": "F14",
+      "physical_page": 13,
+      "asset": "assets/asplos-2025-pccheck-F14.png",
+      "sha256": "843c90b7767c23e26db89dc9187e5cfcd236eb34fba5e396d02f9a85a5008966",
+      "width": 1452,
+      "height": 564,
+      "crop_box_pdf_points": [
+        53,
+        72,
+        295,
+        166
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4.3：固定OPT-1.3B每15迭代checkpoint，m表示一个checkpoint的大小，横轴为PCcheck用于该任务的DRAM缓冲容量倍数；p1是1块（未分流水），p8/p16为8/16块。纵轴为训练迭代每秒，约0.685–0.720的窄范围。作者称将2m缓冲缩减至m最多额外7%开销，流水小幅提高吞吐；不是将整台机器DRAM减半，也不能将p16解释成16个并发检查点。"
     }
   ],
   "sources": {
@@ -10380,8 +10494,8 @@
       "url": "https://anakli.inf.ethz.ch/papers/PCcheck_asplos25.pdf",
       "bytes": 11289252,
       "sha256": "263bc02b09b850a99c4adabc2eb9df99606c456dbf62244ccf6a698ddb16cd61",
-      "license_evidence": "Exact PDF p1 states Creative Commons Attribution International 4.0 License. F1/F2/F8 and §§1,5.1/5.2 checked. F2 cites trace data, not a separately credited third-party figure; p1 ACM artifact badges excluded.",
-      "modifications": "Whole F1/F2/F8 cropped and rasterized at 432dpi; no badges, total captions or adjacent text.",
+      "license_evidence": "Exact PDF p1 states Creative Commons Attribution International 4.0 License. F1/F2/F8 and §§1,5.1/5.2 checked. F2 cites trace data, not a separately credited third-party figure; p1 ACM artifact badges excluded. F9–F14 p11–13 and §§5.2–5.4 checked; CC BY4 on p1; F9 cites trace data not third-party chart.",
+      "modifications": "Whole F1/F2/F8 cropped and rasterized at 432dpi; no badges, total captions or adjacent text. Whole F9–F14 cropped at 432dpi; all panels, labels and legends retained.",
       "provenance_type": "author_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_evidence_page": 1

@@ -45,7 +45,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | 研究对象 | 固定样本：篇／图 | 样本外：篇／图 | 第一张真实图卡 |
 |---|---|---|---|
 | [编译器、语言与中间表示](#experimental-object-编译器、语言与中间表示) | 5／22 | 2／9 | Assassyn: A Unified Abstraction for Architectural Simulation and Implementation · [F17](../docs/experimental-cost.md#assassyn-f17) |
-| [运行时与调度系统](#experimental-object-运行时与调度系统) | 2／6 | 1／4 | Fix: externalizing network I/O in serverless computing · [F7](../docs/experimental-cost.md#fix-f7) |
+| [运行时与调度系统](#experimental-object-运行时与调度系统) | 2／12 | 1／4 | Fix: externalizing network I/O in serverless computing · [F7](../docs/experimental-cost.md#fix-f7) |
 | [模拟器与仿真平台](#experimental-object-模拟器与仿真平台) | 5／55 | 13／63 | Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints · [F5](../docs/experimental-validation.md#looppoint-f5) |
 | [RTL验证、生成与修复工具](#experimental-object-rtl验证、生成与修复工具) | 1／2 | 1／5 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-components.md#vcxlgen-f13) |
 | [操作系统、内存分配与硬件管理层](#experimental-object-操作系统、内存分配与硬件管理层) | 2／9 | 0／0 | ASTERINAS: A Linux ABI-Compatible, Rust-Based Framekernel OS with a Small and Sound TCB · [F5](../docs/experimental-sensitivity-reliability.md#asterinas-f5) |
@@ -148,7 +148,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
 | **Tally: Non-Intrusive Performance Isolation for Concurrent Deep Learning Workloads**<br>唯一 ID：`asplos-2025-tally`<br>arXiv:2410.07381v3, 28 February 2025, 17-page ASPLOS conference-layout author manuscript | [F5](../docs/experimental-validation.md#tally-f5) · [F6](../docs/experimental-time.md#tally-f6) · [F7](../docs/experimental-sensitivity-continued.md#tally-f7) | [F1](../gallery/papers/asplos-2025-tally.md#f1) · [F3](../gallery/papers/asplos-2025-tally.md#f3) · [F4](../gallery/papers/asplos-2025-tally.md#f4) |
-| **PCcheck: Persistent Concurrent Checkpointing for ML**<br>唯一 ID：`asplos-2025-pccheck`<br>Exact 17-page ASPLOS 2025 conference-layout author PDF; same SHA as non-experimental gallery. | [F1](../docs/experimental-cost-continued.md#pccheck-f1) · [F2](../docs/experimental-cost-continued.md#pccheck-f2) · [F8](../docs/experimental-cost-continued.md#pccheck-f8) | [F3](../gallery/papers/asplos-2025-pccheck.md#f3) · [F4](../gallery/papers/asplos-2025-pccheck.md#f4) · [F5](../gallery/papers/asplos-2025-pccheck.md#f5) · [F6](../gallery/papers/asplos-2025-pccheck.md#f6) · [F7](../gallery/papers/asplos-2025-pccheck.md#f7) |
+| **PCcheck: Persistent Concurrent Checkpointing for ML**<br>唯一 ID：`asplos-2025-pccheck`<br>Exact 17-page ASPLOS 2025 conference-layout author PDF; same SHA as non-experimental gallery. | [F1](../docs/experimental-cost-continued.md#pccheck-f1) · [F2](../docs/experimental-cost-continued.md#pccheck-f2) · [F8](../docs/experimental-cost-continued.md#pccheck-f8) · [F9](../docs/experimental-tradeoffs.md#pccheck-f9) · [F10](../docs/experimental-tradeoffs.md#pccheck-f10) · [F11](../docs/experimental-tradeoffs.md#pccheck-f11) · [F12](../docs/experimental-tradeoffs.md#pccheck-f12) · [F13](../docs/experimental-tradeoffs.md#pccheck-f13) · [F14](../docs/experimental-tradeoffs.md#pccheck-f14) | [F3](../gallery/papers/asplos-2025-pccheck.md#f3) · [F4](../gallery/papers/asplos-2025-pccheck.md#f4) · [F5](../gallery/papers/asplos-2025-pccheck.md#f5) · [F6](../gallery/papers/asplos-2025-pccheck.md#f6) · [F7](../gallery/papers/asplos-2025-pccheck.md#f7) |
 
 ### 样本外实验原图（不计入固定样本统计）
 

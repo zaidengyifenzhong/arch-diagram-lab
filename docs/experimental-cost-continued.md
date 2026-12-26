@@ -1,6 +1,6 @@
 # 性能、成本与多指标（续）
 
-[实验图鉴总览](experimental-figures.md) · [第一册](experimental-cost.md) · [成本缩略图](experimental-browse-cost.md#browse-cost-cards)
+[实验图鉴总览](experimental-figures.md) · [第一册](experimental-cost.md) · [成本缩略图](experimental-browse-cost.md#browse-cost-cards) · [新增参数、性能与资源取舍](experimental-tradeoffs.md)
 
 <a id="nugget-f2"></a>
 ## 原图卡：分析开销跨数量级时，如何比较两组不同纵轴？

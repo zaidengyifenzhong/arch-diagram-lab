@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **462 张实验原图（78 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **468 张实验原图（78 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,9 +10,9 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/isca-2026-revelator-F10.png" alt="相对PTW解出时刻的CDF，及已入L2数据停留时长直方图" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/asplos-2025-virtuoso-F10.png" alt="上下两面板 L2 TLB MPKI 与 PTW cycles，对照实机和准确度点" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/isca-2026-revelator-F15.png" alt="中度碎片下0–80%利用率与1–5个分配层的成组柱" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/asplos-2025-pccheck-F14.png" alt="OPT-1.3B检查点缓冲容量与p1/p8/p16分块的吞吐折线" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/isca-2026-revelator-F11.png" alt="11种负载按成功分配tier分解的非满堆叠柱" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/asplos-2025-pccheck-F8.png" alt="六个模型在不同检查点间隔的成组柱和无checkpoint黑线" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/asplos-2025-pccheck-F11.png" alt="10MB–10GB检查点处理时间毫秒对数柱" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -31,6 +31,7 @@
 - [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：62 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：57 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：47 张完整原图。
+- [参数、性能与资源取舍](experimental-tradeoffs.md)：6 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -1776,6 +1777,24 @@
 
 <a id="revelator-f11"></a>
 [revelator-f11](experimental-components-continued.md#revelator-f11)
+
+<a id="pccheck-f9"></a>
+[pccheck-f9](experimental-tradeoffs.md#pccheck-f9)
+
+<a id="pccheck-f10"></a>
+[pccheck-f10](experimental-tradeoffs.md#pccheck-f10)
+
+<a id="pccheck-f11"></a>
+[pccheck-f11](experimental-tradeoffs.md#pccheck-f11)
+
+<a id="pccheck-f12"></a>
+[pccheck-f12](experimental-tradeoffs.md#pccheck-f12)
+
+<a id="pccheck-f13"></a>
+[pccheck-f13](experimental-tradeoffs.md#pccheck-f13)
+
+<a id="pccheck-f14"></a>
+[pccheck-f14](experimental-tradeoffs.md#pccheck-f14)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)
