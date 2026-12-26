@@ -8,7 +8,7 @@
 
 F1 地址转换时序对照 → F4 硬件/OS总览 → F5 页表帧哈希分配 → F6 推测度过滤 → F8 虚拟化嵌套页表工作流 → F9 NUMA提示机制
 
-Revelator · arXiv v2固定版本；不独立断言正式会议身份或出版商版本一致。本轮仅F1/F4/F5/F6/F8/F9，其余图未在本轮审核范围。许可为CC0 1.0，不是CC BY。
+Revelator · arXiv v2固定版本；不独立断言正式会议身份或出版商版本一致。非实验收录F1/F4/F5/F6/F8/F9；同源实验新增 [F2 覆盖与准确率](../../docs/experimental-sensitivity-reliability.md#revelator-f2)、[F3 干扰实验](../../docs/experimental-sensitivity-reliability.md#revelator-f3)、[F7 哈希粒度](../../docs/experimental-sensitivity-reliability.md#revelator-f7)，F10–F18 待补。许可为CC0 1.0，不是CC BY。
 
 ## F1
 

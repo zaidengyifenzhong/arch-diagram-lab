@@ -8494,6 +8494,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§9.6：128节点、K=16，Leaf-Spine、HyperX、Dragonfly 的类似二分带宽、相同每链路延迟；后两者网络直径更大，拓扑与路由条件不同。纵轴是相对 SUOpt 的通信加速（对数轴），不是绝对通信时间；几何平均约63×、45×、57×，stokes 从LeafSpine 11×降到HyperX 4×，作者归因于更多跳数。比较的是机制在各网络的相对收益，不能直接从不同相对分母的柱推断两拓扑原始时间比。"
+    },
+    {
+      "id": "isca-2026-revelator-f2",
+      "source_id": "isca-2026-revelator",
+      "figure": "F2",
+      "physical_page": 4,
+      "asset": "assets/isca-2026-revelator-F2.png",
+      "sha256": "931cfb4f6b30d522ca459cf94a26ed25024c31ff1ed348ff79edd17512c724bd",
+      "width": 1512,
+      "height": 426,
+      "crop_box_pdf_points": [
+        47,
+        411,
+        299,
+        482
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§2.3.2：11个地址转换密集型负载上的平均推测覆盖率（被推测的TLB miss 的比例）与准确率（正确推测的比例），在不同内存碎片化条件下考察 SpOT；不是 Revelator 的实机速度。原文在低于1%时准确率接近100%且覆盖率>85%；正文描述10%时覆盖率约40%（图中约47%），并称10–20%时准确率约70%，但图示这两点约93%及87%。50%时覆盖率低于10%，准确率约74%。保留正文与图的差异，不用正文近似值替代图点。两面板轴尺度分别0–100与70–100%，横轴0.04%、0.05%、0.10%、10%等为不等量但等距类别，别把斜率解释成每百分点变化。"
+    },
+    {
+      "id": "isca-2026-revelator-f3",
+      "source_id": "isca-2026-revelator",
+      "figure": "F3",
+      "physical_page": 4,
+      "asset": "assets/isca-2026-revelator-F3.png",
+      "sha256": "36aecaae2182aa44270edb796c595893f3c0c14140def1b92a3977804de58c65",
+      "width": 1530,
+      "height": 1032,
+      "crop_box_pdf_points": [
+        312,
+        263,
+        567,
+        435
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§2.3.3 使用初始利用率<1%的模拟，128GB、round-robin 调度、自定义1GB VMA分配微基准。(a) 多VMA（每VMA 1GB）与多应用两轴分别标示，64应用成功率约5–10%，64 VMA仍在60%以上。(b) 实际纵轴是连续物理段数量，(c) 是最大连续段尺寸缩减比例；总图注把(b)(c)的描述写反，按原面板轴及正文阅读并保留原图。hog rate是后台每前台100个分配页面对应后台分配量，不是CPU占比；(d) 16个并发应用，单次执行轮分配4096→16页，成功率100%→11%；这是分配模式，而非翻译命中率。正文80% hog rate 的约32页并非(c)图上最高40%的点。"
+    },
+    {
+      "id": "isca-2026-revelator-f7",
+      "source_id": "isca-2026-revelator",
+      "figure": "F7",
+      "physical_page": 8,
+      "asset": "assets/isca-2026-revelator-F7.png",
+      "sha256": "3a14252fe70df26a362058a453e21d600f300d2b9143628812235011195e7052",
+      "width": 1524,
+      "height": 828,
+      "crop_box_pdf_points": [
+        46,
+        52,
+        300,
+        190
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§4.4：自定义 allocation-heavy 微基准使用模拟基础设施，固定40%内存已分配，CityHash 在k页粒度选择候选物理区；横轴明确标为1、2¹…2¹⁰连续页，正文写k从1到10，存在记法差异，保留原轴。1–4 tier 表示独立候选尝试数而不是不同缓存层级；增加尝试提升找到可用范围的机会；k=1不要求跨页连续性，按作者分析只依赖空闲页比例。原图图例标为 High/Medium/Small fragmentation，深色 High 曲线在k大时位于上方，而§6高碎片定义为可用2MB页较少，不能未经核验将图例重标或声称高碎片必然帮助连续分配。它支持按k和tier观察边界，不独立证明真实系统的延迟或吞吐。"
     }
   ],
   "sources": {
@@ -10058,6 +10115,30 @@
       "provenance_type": "author_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_evidence_page": 1
+    },
+    "isca-2026-revelator": {
+      "title": "Revelator: Rapid Data Fetching via System-Software-Guided Hash-based Speculative Address Translation",
+      "authors": [
+        "Konstantinos Kanellopoulos",
+        "Konstantinos Sgouras",
+        "Harsh Songara",
+        "Andreas Kosmas Kakolyris",
+        "Vlad-Petru Nitu",
+        "Spiros Galanopoulos",
+        "Rahul Bera",
+        "Konstantina Koliogeorgi",
+        "Rakesh Kumar",
+        "Onur Mutlu"
+      ],
+      "version": "Exact arXiv 2508.02007v2 (25 June 2026), 20 pages, same SHA as non-experimental source; no assertion of conference-final equivalence.",
+      "doi": "10.48550/arXiv.2508.02007",
+      "url": "https://arxiv.org/pdf/2508.02007v2",
+      "bytes": 1283536,
+      "sha256": "ee7cd925ff1a319679126ee4e09559b2b887d2050f26e0030090f0b110b1aa27",
+      "license_evidence": "Exact version listing https://arxiv.org/abs/2508.02007v2 discloses CC0 1.0; PDF F2/F3/F7, captions and §§2.3/4.4/6 inspected. References to SpOT and CityHash concern compared methods and simulation, no separate third-party figure credit.",
+      "modifications": "Whole F2/F3/F7 cropped at 432 dpi; preserve even caption/legend inconsistencies in source, numbered caption excluded, no redraw.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
   }
 }

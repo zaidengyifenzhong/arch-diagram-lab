@@ -160,3 +160,6 @@
 | NetSparse F20 · SNIC扩展的功耗与面积估算分解 | 静态/动态功耗分开成柱，面积单独以mm²画同颜色类别；标明综合/模型估算、工艺节点及最坏活动条件，勿混作实测能效。 | [NetSparse F20](experimental-components-continued.md#netsparse-f20) |
 | NetSparse F21 · 以CPU替代加速器：同类强扩展的条件变化 | 沿用同一编码对比替代硬件配置，同时声明基准随配置变化；联合不同K的统计不要伪装成图中单K结果。 | [NetSparse F21](experimental-cost-continued.md#netsparse-f21) |
 | NetSparse F22 · 拓扑鲁棒性：同一通信机制在三种网络中的加速 | 用同一工作负载分组的拓扑类别柱图表达鲁棒性，跨度大时对数轴加明确刻度和数值；反例与平均值一同保留。 | [NetSparse F22](experimental-sensitivity-reliability.md#netsparse-f22) |
+| Revelator F2 · 覆盖率和准确率分母不同的动机实验 | 覆盖与准确率分图且明确分母；同用百分比也不要将截断轴视觉幅度当作真实数值差异。 | [Revelator F2](experimental-sensitivity-reliability.md#revelator-f2) |
+| Revelator F3 · 分配干扰的四个机制相关实验 | 把干扰量、结构性中间指标与目标成功率分为多个面板；逐一核对图注和坐标，不用重复单位掩盖不同分母与条件。 | [Revelator F3](experimental-sensitivity-reliability.md#revelator-f3) |
+| Revelator F7 · 连续分配粒度与哈希重试数的联合敏感性 | 两个离散参数用一维折线加小多图；保持同一纵轴，图例与实验条件的定义有疑点时标注而非改绘。 | [Revelator F7](experimental-sensitivity-reliability.md#revelator-f7) |

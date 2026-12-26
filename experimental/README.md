@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 76 篇、447 张实验原图：其中固定样本论文 30 篇／208 张，样本外 46 篇／239 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的七十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 77 篇、450 张实验原图：其中固定样本论文 31 篇／211 张，样本外 46 篇／239 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的七十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -88,6 +88,7 @@
 | [Cxlalloc: Safe and Efficient Memory Allocation for a CXL Pod](credits-asplos-2026-cxlalloc.md) | 6 |
 | [Composing Distributed Computations Through Task and Kernel Fusion](credits-asplos-2025-fusion.md) | 3 |
 | [NetSparse: In-Network Acceleration of Distributed Sparse Kernels](credits-micro-2025-netsparse.md) | 12 |
+| [Revelator: Rapid Data Fetching via System-Software-Guided Hash-based Speculative Address Translation](credits-isca-2026-revelator.md) | 3 |
 
 ## 图号索引（兼容原有链接）
 
@@ -1586,3 +1587,14 @@
 
 <a id="netsparse-f22"></a>
 - [F22 · 物理 p14](credits-micro-2025-netsparse.md#netsparse-f22)
+
+### [Revelator: Rapid Data Fetching via System-Software-Guided Hash-based Speculative Address Translation](credits-isca-2026-revelator.md)
+
+<a id="revelator-f2"></a>
+- [F2 · 物理 p4](credits-isca-2026-revelator.md#revelator-f2)
+
+<a id="revelator-f3"></a>
+- [F3 · 物理 p4](credits-isca-2026-revelator.md#revelator-f3)
+
+<a id="revelator-f7"></a>
+- [F7 · 物理 p8](credits-isca-2026-revelator.md#revelator-f7)

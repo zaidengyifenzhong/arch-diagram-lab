@@ -1105,3 +1105,60 @@ F20 横轴为 restrictive segment 覆盖主存比例（50%–100%），纵轴为
 **数据 → 画法：** 用同一工作负载分组的拓扑类别柱图表达鲁棒性，跨度大时对数轴加明确刻度和数值；反例与平均值一同保留。 同版机制图：[F5 RIG 与 F11 系统拓扑](../gallery/papers/micro-2025-netsparse.md#图号导航)。
 
 </details>
+
+<a id="revelator-f2"></a>
+## 原图卡：Revelator F2 · 覆盖率和准确率分母不同的动机实验
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SpOT 在不同碎片化级别下的推测覆盖率和准确率两面板](../experimental/assets/isca-2026-revelator-F2.png)](../experimental/assets/isca-2026-revelator-F2.png)
+
+**F2，物理 p4，arXiv:2508.02007v2（2026-06-25，同非实验图），固定样本，实验轨。** [署名与 CC0 1.0](../experimental/credits-isca-2026-revelator.md#revelator-f2) · [原文](https://arxiv.org/pdf/2508.02007v2#page=4)。
+
+**先看图：** 覆盖率下降与准确率下降是同一事件吗？为什么右面板从70%起而左面板从0起？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.3.2：11个地址转换密集型负载上的平均推测覆盖率（被推测的TLB miss 的比例）与准确率（正确推测的比例），在不同内存碎片化条件下考察 SpOT；不是 Revelator 的实机速度。原文在低于1%时准确率接近100%且覆盖率>85%；正文描述10%时覆盖率约40%（图中约47%），并称10–20%时准确率约70%，但图示这两点约93%及87%。50%时覆盖率低于10%，准确率约74%。保留正文与图的差异，不用正文近似值替代图点。两面板轴尺度分别0–100与70–100%，横轴0.04%、0.05%、0.10%、10%等为不等量但等距类别，别把斜率解释成每百分点变化。
+
+**数据 → 画法：** 覆盖与准确率分图且明确分母；同用百分比也不要将截断轴视觉幅度当作真实数值差异。 同版机制图：[F1传统／推测转换时序及F4/F5/F6机制](../gallery/papers/isca-2026-revelator.md)。
+
+</details>
+
+<a id="revelator-f3"></a>
+## 原图卡：Revelator F3 · 分配干扰的四个机制相关实验
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![VMA和共运行应用数量、物理连续段数、连续段缩减和分配粒度四面板](../experimental/assets/isca-2026-revelator-F3.png)](../experimental/assets/isca-2026-revelator-F3.png)
+
+**F3，物理 p4，arXiv:2508.02007v2（2026-06-25，同非实验图），固定样本，实验轨。** [署名与 CC0 1.0](../experimental/credits-isca-2026-revelator.md#revelator-f3) · [原文](https://arxiv.org/pdf/2508.02007v2#page=4)。
+
+**先看图：** 哪些变量是并发数量，哪些是碎片结构的量化？原图 b/c 的总图注是否与轴匹配？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.3.3 使用初始利用率<1%的模拟，128GB、round-robin 调度、自定义1GB VMA分配微基准。(a) 多VMA（每VMA 1GB）与多应用两轴分别标示，64应用成功率约5–10%，64 VMA仍在60%以上。(b) 实际纵轴是连续物理段数量，(c) 是最大连续段尺寸缩减比例；总图注把(b)(c)的描述写反，按原面板轴及正文阅读并保留原图。hog rate是后台每前台100个分配页面对应后台分配量，不是CPU占比；(d) 16个并发应用，单次执行轮分配4096→16页，成功率100%→11%；这是分配模式，而非翻译命中率。正文80% hog rate 的约32页并非(c)图上最高40%的点。
+
+**数据 → 画法：** 把干扰量、结构性中间指标与目标成功率分为多个面板；逐一核对图注和坐标，不用重复单位掩盖不同分母与条件。 同版机制图：[F1传统／推测转换时序及F4/F5/F6机制](../gallery/papers/isca-2026-revelator.md)。
+
+</details>
+
+<a id="revelator-f7"></a>
+## 原图卡：Revelator F7 · 连续分配粒度与哈希重试数的联合敏感性
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![固定40%利用率下1–4个哈希层、不同碎片模式与连续页数的折线小多图](../experimental/assets/isca-2026-revelator-F7.png)](../experimental/assets/isca-2026-revelator-F7.png)
+
+**F7，物理 p8，arXiv:2508.02007v2（2026-06-25，同非实验图），固定样本，实验轨。** [署名与 CC0 1.0](../experimental/credits-isca-2026-revelator.md#revelator-f7) · [原文](https://arxiv.org/pdf/2508.02007v2#page=8)。
+
+**先看图：** k 是页数还是字节？同一利用率下为什么重试数与连续区域粒度都重要？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.4：自定义 allocation-heavy 微基准使用模拟基础设施，固定40%内存已分配，CityHash 在k页粒度选择候选物理区；横轴明确标为1、2¹…2¹⁰连续页，正文写k从1到10，存在记法差异，保留原轴。1–4 tier 表示独立候选尝试数而不是不同缓存层级；增加尝试提升找到可用范围的机会；k=1不要求跨页连续性，按作者分析只依赖空闲页比例。原图图例标为 High/Medium/Small fragmentation，深色 High 曲线在k大时位于上方，而§6高碎片定义为可用2MB页较少，不能未经核验将图例重标或声称高碎片必然帮助连续分配。它支持按k和tier观察边界，不独立证明真实系统的延迟或吞吐。
+
+**数据 → 画法：** 两个离散参数用一维折线加小多图；保持同一纵轴，图例与实验条件的定义有疑点时标注而非改绘。 同版机制图：[F1传统／推测转换时序及F4/F5/F6机制](../gallery/papers/isca-2026-revelator.md)。
+
+</details>
