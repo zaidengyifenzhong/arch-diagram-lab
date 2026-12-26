@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**91篇 / 388个非实验图示条目（385个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**92篇 / 391个非实验图示条目（388个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -507,3 +507,8 @@ CPU/GPU处理器与执行构件 · 现代NVIDIA GPU核心及其Accel-sim微架�
 模拟器与仿真平台 · 形式处理器时序模型的自动模拟器生成与轨迹验证 · 1张
 
 [![WCET 2023 F2：上部Verilog参考模拟产生事件与提交轨迹，模型模拟器回放事件并比较提交；下部由形式模型生成模拟器。](assets/wcet-2023-processor-timing-F2-dfe0f9ae958876c2.png)](papers/wcet-2023-processor-timing.md#f2)
+
+## [Pydrofoil · ECOOP 2025 · 样本外补充](papers/ecoop-2025-pydrofoil.md)
+模拟器与仿真平台 · Sail指令集模拟器的静态编译、运行时JIT与模拟内存状态 · 3张
+
+[![Pydrofoil F1：Sail模型经frontend、JIB、backend、C程序与C编译器，形成运行在host的ISS；X binary从下方输入。](assets/ecoop-2025-pydrofoil-F1-b5cead3716936965.png)](papers/ecoop-2025-pydrofoil.md#f1)

@@ -465,3 +465,56 @@ F1图注将圆形定义为数据文件或数据结构、矩形为处理组件，
 **选图建议：** 用一个分叉同时展示参考端给出的受控事件和比较基准，再把输出字段与匹配条件写在比较框旁。对照 [SCALE-Sim TPU F2/F4](experimental-validation.md#scale-tpu-f2)：后者用实测时间建立和检查数值预测；本例用RTL时序模拟回放事件并检查提交轨迹。两者都属于验证，却不是相同参考对象、比较指标或独立性条件。若需要目标硬件抽象，先画流水级与核心资源，再另画这里的工具验证边界。
 
 </details>
+
+<a id="pydrofoil-compile-runtime"></a>
+## 117. Pydrofoil：指令集模拟器的编译管线与目标CPU管线并不相同
+
+F1、F4保持输入ISA描述与guest binary不变，观察编译期和运行期改变；F8解释运行期内部的状态元数据。对照[WCET的形式时序模型验证工作流](#wcet-processor-timing-replay)，两者都生成模拟器，但一个是功能ISS，另一个围绕提交时序模型验证。
+
+### F1：静态生成指令集模拟器的编译与运行边界
+
+[![Pydrofoil F1：Sail模型经frontend、JIB、backend、C程序与C编译器，形成运行在host的ISS；X binary从下方输入。](../gallery/assets/ecoop-2025-pydrofoil-F1-b5cead3716936965.png)](../gallery/papers/ecoop-2025-pydrofoil.md#f1)
+
+*样本外原图 · ECOOP 2025 出版版，物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecoop-2025-pydrofoil.md#f1) · [原文页](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf#page=3)*
+
+**先看图：** X binary在图中的右下角，是编译ISS的输入还是运行ISS的输入？
+
+<details><summary>核对答案与画法</summary>
+
+§2.1：Sail是用来表达ISA模型的DSL。F1把ISA描述、编译中间产物与编译器表示为左侧生成流程，右侧ISS解释guest二进制。灰框左右对应编译期和运行期，而非模拟目标CPU的流水级；本图没有周期准确性或真实硬件执行时间的证据。
+
+**选图建议：** 以同一灰色边界标注编译期和执行期，圆形表示代码产物、矩形表示转换组件；把客体程序明确连接至运行时。
+
+</details>
+
+### F4：Sail前端复用与运行时JIT编译边界对照
+
+[![Pydrofoil F4：保留Sail frontend及JIB，用绿色Pydrofoil frontend生成RPython，再由JIT backend与运行中的ISS交换trace。](../gallery/assets/ecoop-2025-pydrofoil-F4-9b83f54e5bf771b3.png)](../gallery/papers/ecoop-2025-pydrofoil.md#f4)
+
+*样本外原图 · ECOOP 2025 出版版，物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecoop-2025-pydrofoil.md#f4) · [原文页](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf#page=9)*
+
+**先看图：** 与F1相比，哪段工具被替换，运行期多了哪条反馈？
+
+<details><summary>核对答案与画法</summary>
+
+§3.1：复用Sail前端并把JIB转换成SSA IR，静态优化后生成RPython程序；RPython工具链生成可选带tracing JIT的二进制。对比F1，JIT backend与运行时ISS交互，红绿框指出路径差异、不是物理处理器组件或线程。F4是功能ISS生成方法，不代表目标芯片cycle-accurate pipeline。§4的KIPS、宿主执行时间比较才是效率证据。
+
+**选图建议：** 配对保持输入与输出位置、节点形状和颜色含义一致，仅替换新增编译路径及运行时双向箭头。
+
+</details>
+
+### F8：模拟内存64位字的JIT状态迁移图
+
+[![Pydrofoil F8：default、immutable、mutable三种状态，read/write、fetch及any自环与迁移。](../gallery/assets/ecoop-2025-pydrofoil-F8-787102a16781c4d5.png)](../gallery/papers/ecoop-2025-pydrofoil.md#f8)
+
+*样本外原图 · ECOOP 2025 出版版，物理 p15 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecoop-2025-pydrofoil.md#f8) · [原文页](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf#page=15)*
+
+**先看图：** immutable字是不是不能写？如果guest自修改代码会发生什么？
+
+<details><summary>核对答案与画法</summary>
+
+§3.5：每个模拟内存64位字初始default，普通读写不改状态；取指令后转immutable，可对读取常量折叠；若写入改变immutable字，相关宿主生成代码失效并将字标mutable，后续不再对该字读值作常量折叠。图的immutable是ISS内部优化状态，并非guest页的硬件只读权限、缓存一致性状态或物理内存结构，write箭头也不是固定周期。
+
+**选图建议：** 用小状态图表示模拟器自己的元数据与条件转换；在文字里补充失效动作和适用粒度，不与目标硬件状态机混画。
+
+</details>
