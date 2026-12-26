@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**110篇 / 462个非实验图示条目（459个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**111篇 / 464个非实验图示条目（461个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -602,3 +602,8 @@ CPU/GPU处理器与执行构件 · VR-Pipe GPU固定功能图形流水线 · 6�
 模拟器与仿真平台 · RTL目标硬件层次折叠、宿主FPGA共享逻辑、静态调度与状态虚拟化 · 5张
 
 [![FireSim空间复制、FireAxe分区、FoldSim层次折叠的概念框和面积/时序下界](assets/arxiv-2026-foldsim-F3-1b47d8d2544b5421.png)](papers/arxiv-2026-foldsim.md#f3)
+
+## [GPU-Locality](papers/arxiv-2026-gpu-locality.md)
+模拟器与仿真平台 · 多芯粒GPU GEMM 局部性功能仿真 · 2张
+
+[![四个 GPU 芯粒、各自 HBM 和共享硅中介层，红箭头对比本地与远程访问](assets/arxiv-2026-gpu-locality-F1-bbf8dd47590b00e6.png)](papers/arxiv-2026-gpu-locality.md#f1)

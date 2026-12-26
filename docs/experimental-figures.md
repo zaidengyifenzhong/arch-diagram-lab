@@ -2,17 +2,17 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **643 张实验原图（100 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **645 张实验原图（101 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-naviq-F10.png" alt="控制器0四端口队列占用及十个NMU链路AXIMM outstanding writes随模拟纳秒变化" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-naviq-F5.png" alt="固定两跳下Naviq和Vivado的读写平均NoC周期随事务payload变化" width="240">](experimental-browse.md#browse-validation) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-gpu-locality-F4.png" alt="两个模型的 row-major、col-major、2D block-swizzle 归一化远程流量对数柱图" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-naviq-F6.png" alt="五种DMA writer放置在1、2、4、8、16个流上的聚合Gb/s及端点值" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-foldsim-F14.png" alt="Mid GPU和Full GPU两面板的Static/token比值（LUT、FF、wire delay、clock、host cycles）" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-foldsim-F16.png" alt="4/8 SM on-chip对HBM、64/1024节点HBM情况下的state MB、UltraRAM个数、II与H对数柱" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-gpu-locality-F3.png" alt="12种GEMM五配置的两面板分组柱图，纵轴远程HBM流量GB" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -36,7 +36,7 @@
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：56 张完整原图。
 - [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
 - [系统性能、通信与硬件开销](experimental-system-performance.md)：63 张完整原图。
-- [LLM推理仿真与多层验证](experimental-simulator-validation.md)：21 张完整原图。
+- [LLM推理仿真与多层验证](experimental-simulator-validation.md)：23 张完整原图。
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：13 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -2299,6 +2299,12 @@
 
 <a id="foldsim-f16"></a>
 [foldsim-f16](experimental-simulator-validation.md#foldsim-f16)
+
+<a id="gpu-locality-f3"></a>
+[gpu-locality-f3](experimental-simulator-validation.md#gpu-locality-f3)
+
+<a id="gpu-locality-f4"></a>
+[gpu-locality-f4](experimental-simulator-validation.md#gpu-locality-f4)
 
 <a id="mass-f6"></a>
 [mass-f6](experimental-network-interconnect.md#mass-f6)

@@ -10433,6 +10433,54 @@
       "alt_text": "HBM2/HBM3/GDDR6目标参数表、可写configuration registers及目标请求队列/日历与宿主HBM",
       "source_note": "§4.4：F7(a) 列的是每个模拟目标机器的标准、bank/channel及 timing 示例，不是宿主 Alveo V80 的实际内存配置。F7(b) configuration registers控制目标 timing engine，队列和 calendar 预留目标命令/数据可见周期；实际数据存在 host HBM，二者分离。若宿主数据尚未到达则停宿主执行，而不是把宿主等待计入目标周期。表中机器示例并非实测性能统计；模型限制（如请求顺序、refresh）须查§4.4与§5.5。",
       "paper_notice": "精确 v1 共16幅编号图；非实验收录 F3–F7，实验收录 F9–F16，共13张全文原图。F1 框架原图含 FPGA LUT 实现/估算结果（[原文 p1](https://arxiv.org/pdf/2611.26472v1#page=1)）；F2 FAME 分类涉及既有工作图示来源（[原文 p2](https://arxiv.org/pdf/2611.26472v1#page=2)）；F8 自动选择流程含 Beacon 模型与具体 SLR 编译配置（[原文 p8](https://arxiv.org/pdf/2611.26472v1#page=8)），暂仅原文入口。上述三个编号图为原文入口，不计原图；F13–F16 的编译与评估输出归实验轨。"
+    },
+    {
+      "id": "arxiv-2026-gpu-locality-F1-bbf8dd47590b00e6",
+      "asset": "assets/arxiv-2026-gpu-locality-F1-bbf8dd47590b00e6.png",
+      "paper_id": "arxiv-2026-gpu-locality",
+      "paper_short": "GPU-Locality",
+      "paper_title": "A Fast Locality Simulator for GEMM Design-Space Exploration on Multi-Chiplet GPUs",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "目标硬件与局部/远程访问路径",
+      "category": "非实验图",
+      "pdf_page": 1,
+      "width": 1350,
+      "height": 450,
+      "source_url": "https://arxiv.org/pdf/2606.11716v1",
+      "source_page_url": "https://arxiv.org/pdf/2606.11716v1#page=1",
+      "source_version": "arXiv:2606.11716v1 (2026-06-10)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Euijun Chung、Hyesoon Kim. A Fast Locality Simulator for GEMM Design-Space Exploration on Multi-Chiplet GPUs. arXiv:2606.11716v1 (2026-06-10). DOI: https://doi.org/10.48550/arXiv.2606.11716. Source: https://arxiv.org/pdf/2606.11716v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2606.11716v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "四个 GPU 芯粒、各自 HBM 和共享硅中介层，红箭头对比本地与远程访问",
+      "source_note": "F1 以 GPU0 的近端 HBM 和其他芯粒远端 HBM 两类路径解释同封装非均匀性；黑色双向连线建立结构，红色箭头强调跨中介层的区别。§II 的每域 76 CUs 与私有 L2 是模型参数，图中没有画 L2，也未画真实 MI300X die 级拓扑、链路宽度或逐跳周期。红箭头长度不表示时延；功能模型也不预测绝对功耗。",
+      "paper_notice": "F1–F2 为目标硬件与数据映射非实验原图；F3–F4 为功能模型远程 HBM 流量实验原图。§II 说明每个 locality domain 76 CUs、私有 8 MB 16-way L2、128 B line；CTA 按 wave 在 K 方向 lockstep，未建模内存侧 LLC，也不输出绝对时延或功率。本版全部四图已分轨收录，非固定100篇样本。"
+    },
+    {
+      "id": "arxiv-2026-gpu-locality-F2-c43fa47a6c46a622",
+      "asset": "assets/arxiv-2026-gpu-locality-F2-c43fa47a6c46a622.png",
+      "paper_id": "arxiv-2026-gpu-locality",
+      "paper_short": "GPU-Locality",
+      "paper_title": "A Fast Locality Simulator for GEMM Design-Space Exploration on Multi-Chiplet GPUs",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "矩阵分块与CTA感知的数据布局",
+      "category": "非实验图",
+      "pdf_page": 1,
+      "width": 1488,
+      "height": 570,
+      "source_url": "https://arxiv.org/pdf/2606.11716v1",
+      "source_page_url": "https://arxiv.org/pdf/2606.11716v1#page=1",
+      "source_version": "arXiv:2606.11716v1 (2026-06-10)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Euijun Chung、Hyesoon Kim. A Fast Locality Simulator for GEMM Design-Space Exploration on Multi-Chiplet GPUs. arXiv:2606.11716v1 (2026-06-10). DOI: https://doi.org/10.48550/arXiv.2606.11716. Source: https://arxiv.org/pdf/2606.11716v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2606.11716v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "左侧GEMM分块、K维归约，右侧 operand 与 CTA 共同放置及L2复用",
+      "source_note": "F2(a) 用相交的行/列区域解释一个 C tile 依赖 A 与 B 的 K 维归约；(b) 将 B 和输出 CTA 对齐，A 的共享区域由 L2 复用。颜色跟随矩阵/操作数而非芯粒编号，虚线箭头展示关联，不是内存传输轨迹或并发时序。§II 指出数据分配、CTA 排布/遍历与缓存过滤共同决定 L2 miss 和 C write 的局部/远程归类；仅凭右图不保证所有实际访问都本地，也不能保证某种放置对所有 GEMM 最优。F3/F4 才是形状依赖的证据。",
+      "paper_notice": "F1–F2 为目标硬件与数据映射非实验原图；F3–F4 为功能模型远程 HBM 流量实验原图。§II 说明每个 locality domain 76 CUs、私有 8 MB 16-way L2、128 B line；CTA 按 wave 在 K 方向 lockstep，未建模内存侧 LLC，也不输出绝对时延或功率。本版全部四图已分轨收录，非固定100篇样本。"
     }
   ],
   "paper_objects": [
@@ -10985,6 +11033,11 @@
       "paper_id": "arxiv-2026-foldsim",
       "object_group": "模拟器与仿真平台",
       "specific_object": "RTL目标硬件层次折叠、宿主FPGA共享逻辑、静态调度与状态虚拟化"
+    },
+    {
+      "paper_id": "arxiv-2026-gpu-locality",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "多芯粒GPU GEMM 局部性功能仿真"
     }
   ],
   "reading_guides": [
@@ -15321,7 +15374,31 @@
           "url": "https://arxiv.org/pdf/2611.26472v1#page=7"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-gpu-locality",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "多芯粒GPU GEMM 局部性功能仿真",
+      "conditional_design_advice": "针对只回答数据移动问题的快速功能模型，先明确内存归属及跨芯粒边界，再展示 CTA 与操作数的映射；不必把未建模的周期事件硬画进去。",
+      "this_paper_figure_sequence": "F1 四芯粒 HBM 访问路径 → F2 GEMM tile / CTA 与数据共同布局 → F3 12 种 GEMM 的绝对远程流量 → F4 固定4 KB RR 比较遍历策略。",
+      "source_ambiguity_or_scope": "F1–F2 为目标硬件与数据映射非实验原图；F3–F4 为功能模型远程 HBM 流量实验原图。§II 说明每个 locality domain 76 CUs、私有 8 MB 16-way L2、128 B line；CTA 按 wave 在 K 方向 lockstep，未建模内存侧 LLC，也不输出绝对时延或功率。本版全部四图已分轨收录，非固定100篇样本。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            1
+          ],
+          "url": "https://arxiv.org/pdf/2606.11716v1#page=1"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            1
+          ],
+          "url": "https://arxiv.org/pdf/2606.11716v1#page=1"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录110篇论文的462个非实验图示条目（459个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim 共64篇／230条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录111篇论文的464个非实验图示条目（461个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality 共65篇／232条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

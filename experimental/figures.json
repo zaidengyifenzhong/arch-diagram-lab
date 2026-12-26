@@ -12243,6 +12243,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.4：4SM将大部分状态5.0MB放入HBM节170 UltraRAM，但H 128→195（仅L2数组存HBM的实际routed image H=128.1）；8SM的9.7MB外移节179，H 256→261，较长调度较好隐藏宿主等待。64/1024节点HBM状态119MB/1.9GB，超过V80片内BRAM/URAM共86MB；64节点II45/H81.6，1024节点II5119/H5198。蓝/绿/紫组合是不同量纲（MB、数量、周期），同一log轴不能直接按高度比较；H不是目标DRAM速度，仍需宿主时钟f。"
+    },
+    {
+      "id": "arxiv-2026-gpu-locality-f3",
+      "source_id": "arxiv-2026-gpu-locality",
+      "figure": "F3",
+      "physical_page": 2,
+      "asset": "assets/arxiv-2026-gpu-locality-F3.png",
+      "sha256": "07a501989e7f47a74016c8f5c76a891d0bc85ca1dc6476c3169bf3dd593cc49e",
+      "width": 2820,
+      "height": 666,
+      "crop_box_pdf_points": [
+        69,
+        52,
+        539,
+        163
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F3 两面板分别 Qwen3-30B MoE 与 Llama3.1-70B MLP，每个六种 FFN GEMM（Up/Down 的 X、dX、dW）。同一形状固定 row-major traversal，比较 4 KB RR 及 row/col data × row/col CTA 四组合；纵轴是绝对远程 HBM GB，不是远程占比、带宽或执行时间。§III 固定 BF16 与 (128,128,32) tile，L2 同时缓存近端与远端访问；作者报告最大约90×减少，非全部工作负载的共同倍数。图中低柱也不能直接取为零；不同 GEMM 形状涉及不同总流量。"
+    },
+    {
+      "id": "arxiv-2026-gpu-locality-f4",
+      "source_id": "arxiv-2026-gpu-locality",
+      "figure": "F4",
+      "physical_page": 2,
+      "asset": "assets/arxiv-2026-gpu-locality-F4.png",
+      "sha256": "941a6f65336cdc4b82031a9a192729044052111a6bdde0419404ac17eb7f8fc9",
+      "width": 1434,
+      "height": 1068,
+      "crop_box_pdf_points": [
+        54,
+        207,
+        293,
+        385
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F4 只改变 CTA traversal，固定4 KB RR，分母是各自 GEMM 的 row-major 远程流量，纵轴 log scale；蓝柱为1，绿柱低表示相对该基准流量下降，1以下不是负值。Qwen Up_dW 绿柱高于1而 Llama Up_dW 明显高于1；须和同组橙柱比较才能判断是否胜过最佳1D。右端 geomean 汇总相对比值；§III 报告对最佳1D最高5.1×、几何均值改善27.5%，并非每根绿柱直接以最佳1D归一。图不证明真实 GPU 延迟/功耗提升；§IV 说明模型功能级、wave lockstep 且无绝对性能预测。"
     }
   ],
   "sources": {
@@ -14294,6 +14332,22 @@
       "sha256": "0716a3681369c88274d9009ff553ba5c91b209edaac8fd941c1553e0df1b13c0",
       "license_evidence": "Exact arXiv v1 abstract page https://arxiv.org/abs/2611.26472v1 declares CC BY 4.0; author-generated estimates, implementation outputs and comparisons, with FireSim published result explicitly credited in F9 caption. No separate third-party image credit. F13–F16 from the same exact CC BY 4.0 v1 PDF; source and license previously verified. F15(b) combines author FoldSim result with explicitly attributed FireSim published data; author comparison chart, not a reused third-party figure.",
       "modifications": "Complete F9–F12 cropped from exact physical pp9–10 at 432 dpi excluding overall caption; labels, legends, axes and routed-image annotations retained; no redraw or recolor. Complete F13–F16 cropped from physical p11 at 432 dpi with captions excluded; all panels, axes, legends and numbers retained; no redraw or recolor.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-gpu-locality": {
+      "title": "A Fast Locality Simulator for GEMM Design-Space Exploration on Multi-Chiplet GPUs",
+      "authors": [
+        "Euijun Chung",
+        "Hyesoon Kim"
+      ],
+      "version": "arXiv:2606.11716v1 (2026-06-10)",
+      "doi": "10.48550/arXiv.2606.11716",
+      "url": "https://arxiv.org/pdf/2606.11716v1",
+      "bytes": 230905,
+      "sha256": "3cd135378b6c5c583f38e0107a5b87f07ce9e92d3a7f6141de935d50ac5c90f6",
+      "license_evidence": "Exact arXiv v1 abstract page declares CC BY 4.0; F3/F4 no separate third-party credit.",
+      "modifications": "Complete F3/F4 cropped at 432 dpi; captions excluded; labels, ticks, legends retained.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

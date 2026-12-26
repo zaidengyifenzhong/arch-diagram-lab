@@ -192,3 +192,5 @@
 | FoldSim · 静态调度相对token调度的资源与周期差异 | 归一化柱画出共同1参考线、标指标方向、原始值与配对基线；配置不匹配时显式降格为方案比较，不写成控制变量消融。 | [FoldSim F14](experimental-simulator-validation.md#foldsim-f14) |
 | FoldSim · FireSim 相对吞吐与每 FPGA 归一化 | 相对图注明比值方向、固定负载与缺失基线；总吞吐、设备数量及单位设备成本分面，归一化指标不替代绝对指标。 | [FoldSim F15](experimental-simulator-validation.md#foldsim-f15) |
 | FoldSim · 状态虚拟化的宿主存储与目标周期代价 | 多资源/延迟权衡优先用分面、明确绝对值、存储位置与对照；用II/H对比展示等待开销，避免把计划间隔和实际速率混同。 | [FoldSim F16](experimental-simulator-validation.md#foldsim-f16) |
+| GPU-Locality：数据布局×CTA分配的绝对远程流量 | 多工作负载、多个离散策略用分组柱与共享绝对单位；保留共同参考，切勿把字节减少直接改称加速比。 | [GPU-Locality F3](experimental-simulator-validation.md#gpu-locality-f3) |
+| GPU-Locality：固定放置后的遍历顺序相对流量 | 跨尺度归一化用对数轴、显式1参考及逐组分母；若论点是最佳策略比较，要另说明 best-1D 的分母与汇总口径。 | [GPU-Locality F4](experimental-simulator-validation.md#gpu-locality-f4) |

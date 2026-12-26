@@ -354,5 +354,6 @@
   "mass-ladder-mapping": "docs/design-simulators.md#mass-ladder-mapping",
   "gem5-cimd-flow": "docs/design-simulators.md#gem5-cimd-flow",
   "naviq-model-vs-target": "docs/design-simulators.md#naviq-model-vs-target",
-  "foldsim-target-host": "docs/design-simulators.md#foldsim-target-host"
+  "foldsim-target-host": "docs/design-simulators.md#foldsim-target-host",
+  "case-gpu-locality": "docs/design-simulators.md#case-gpu-locality"
 }

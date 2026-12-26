@@ -751,6 +751,8 @@
   "foldsim-f14": "docs/experimental-simulator-validation.md#foldsim-f14",
   "foldsim-f15": "docs/experimental-simulator-validation.md#foldsim-f15",
   "foldsim-f16": "docs/experimental-simulator-validation.md#foldsim-f16",
+  "gpu-locality-f3": "docs/experimental-simulator-validation.md#gpu-locality-f3",
+  "gpu-locality-f4": "docs/experimental-simulator-validation.md#gpu-locality-f4",
   "mass-f6": "docs/experimental-network-interconnect.md#mass-f6",
   "mass-f7": "docs/experimental-network-interconnect.md#mass-f7",
   "mass-f8": "docs/experimental-network-interconnect.md#mass-f8",

@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 136 个案例、361 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 137 个案例、363 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -50,6 +50,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **为什么红色短箭头与长箭头都从 GPU 0 出发？这张图是否已经标出 L2 的物理位置？**<br>[<img src="../gallery/assets/arxiv-2026-gpu-locality-F1-bbf8dd47590b00e6.png" alt="四个 GPU 芯粒、各自 HBM 和共享硅中介层，红箭头对比本地与远程访问" width="240">](../gallery/papers/arxiv-2026-gpu-locality.md#f1)<br>[F1 · p1 · 完整图与署名](../gallery/papers/arxiv-2026-gpu-locality.md#f1) · [读法](design-simulators.md#case-gpu-locality) | 重复模块统一颜色，局部/远程路径另用一种强调色；图注声明抽象粒度与未画出的层级。 |
 | **四个目标 SM 是否真的只剩下一个 SM？图中 K=0 和 K=1 是目标核编号吗？**<br>[<img src="../gallery/assets/arxiv-2026-foldsim-F5-1895ae72a7ae73db.png" alt="GPU SM class shell、独立state×4、SM logic×1、PB K=0/K=1及FoldSim shell" width="240">](../gallery/papers/arxiv-2026-foldsim.md#f5)<br>[F5 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-foldsim.md#f5) · [读法](design-simulators.md#foldsim-target-host) | 目标层级与宿主映射分别标数量，类共享、状态私有与基础设施用不同框，局部放大不等同数据复制。 |
 | **左图的彩色区域是不同物理测试机器吗？黄色右图代表一次完成实验的时间序列吗？**<br>[<img src="../gallery/assets/arxiv-2026-naviq-F4-4e5dbe05ed2679a5.png" alt="HBM MC/NMUs、Top/Middle/Bottom SLR及Vertical NMUs、黄色调试设置的M1–M3/S和同步逻辑局部放大" width="240">](../gallery/papers/arxiv-2026-naviq.md#f4)<br>[F4 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-naviq.md#f4) · [读法](design-simulators.md#naviq-model-vs-target) | 用定位色块和放大框把全局资源与局部实验结构对齐，省略路径须在正文注明，不把区域面积当资源利用率。 |
 | **读图时蓝色现在仍然等于可编程核吗？SM、ROP、L2 属于何种层次？**<br>[<img src="../gallery/assets/hpca-2025-vrpipe-F12-7cfbf719eaea44d5.png" alt="SIMT cluster 中 VPO Rasterizer PROP ROP SM L2 及蓝色新增扩展" width="240">](../gallery/papers/hpca-2025-vrpipe.md#f12)<br>[F12 · p7 · 完整图与署名](../gallery/papers/hpca-2025-vrpipe.md#f12) · [读法](design-data-paths.md#vr-pipe) | 硬件整体图先定绘制边界和基线单元，再突出新增模块并用图例说明；若与背景图复用颜色，须明确是否同义。 |
@@ -98,6 +99,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **两幅子图中绿色 A tile、蓝色 B tile 和灰色 C tile 的关系是什么？右图表示数据已经搬到 GPU0 吗？**<br>[<img src="../gallery/assets/arxiv-2026-gpu-locality-F2-c43fa47a6c46a622.png" alt="左侧GEMM分块、K维归约，右侧 operand 与 CTA 共同放置及L2复用" width="240">](../gallery/papers/arxiv-2026-gpu-locality.md#f2)<br>[F2 · p1 · 完整图与署名](../gallery/papers/arxiv-2026-gpu-locality.md#f2) · [读法](design-simulators.md#case-gpu-locality) | 先用同色维持跨面板语义，再把映射前后的对应关系画出来；不要把逻辑 tile 示意误写成物理 placement 测量。 |
 | **图中的一个 frame 和一个 host cycle 是不是一个目标 GPU 时钟周期？**<br>[<img src="../gallery/assets/arxiv-2026-foldsim-F4-ef264e7cf539d840.png" alt="动态token与静态编译排序、frame counter和schedule table、不同frame重叠的宿主周期" width="240">](../gallery/papers/arxiv-2026-foldsim.md#f4)<br>[F4 · p4 · 完整图与署名](../gallery/papers/arxiv-2026-foldsim.md#f4) · [读法](design-simulators.md#foldsim-target-host) | 区分 target frame、宿主刻度、复制单元及空闲槽，标注可重叠的启动间隔与完成延迟；实测时钟和吞吐另画。 |
 | **颜色变化是改换了不同硬件，还是同一网络上不同源目的通信配置？**<br>[<img src="../gallery/assets/arxiv-2025-mass-ladder-F4-e26b1080ac2adfcf.png" alt="十个Tile与三条分段总线的Topographically crossed / non crossed paths示例" width="240">](../gallery/papers/arxiv-2025-mass-ladder.md#f4)<br>[F4 · p4 · 完整图与署名](../gallery/papers/arxiv-2025-mass-ladder.md#f4) · [读法](design-simulators.md#mass-ladder-mapping) | 前后对照保持tiles编号、结构与方向一致，只改候选路径；标清图中交叉是算法约束还是实测阻塞。 |
 | **(b)左右两图是两个物理互连实例，还是同一互连执行两个调度组？**<br>[<img src="../gallery/assets/arxiv-2025-mass-ladder-F5-17b385976ae351a2.png" alt="三条同时路径示例及两个先后调度的路径组，保留(a)(b)说明" width="240">](../gallery/papers/arxiv-2025-mass-ladder.md#f5)<br>[F5 · p5 · 完整图与署名](../gallery/papers/arxiv-2025-mass-ladder.md#f5) · [读法](design-simulators.md#mass-ladder-mapping) | 可视化资源冲突重排时，重复同一拓扑并以步骤箭头或时间组标签连接；若要定量延迟，另加有刻度的时间图。 |

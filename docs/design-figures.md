@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **136 个案例、361 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **137 个案例、363 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -11,8 +11,8 @@
 | 问题入口 | 一张原图预览 |
 |---|---|
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2025-chipsim-F1-fdda80a12f17c4aa.png" alt="非mesh芯粒系统抽象：芯粒、NoI、interposer、ReRAM、SRAM" width="240">](design-browse.md#browse-hardware-tool) |
-| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-foldsim-F5-1895ae72a7ae73db.png" alt="GPU SM class shell、独立state×4、SM logic×1、PB K=0/K=1及FoldSim shell" width="240">](design-browse.md#browse-structure) |
-| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-foldsim-F4-ef264e7cf539d840.png" alt="动态token与静态编译排序、frame counter和schedule table、不同frame重叠的宿主周期" width="240">](design-browse.md#browse-flow) |
+| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-gpu-locality-F1-bbf8dd47590b00e6.png" alt="四个 GPU 芯粒、各自 HBM 和共享硅中介层，红箭头对比本地与远程访问" width="240">](design-browse.md#browse-structure) |
+| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-gpu-locality-F2-c43fa47a6c46a622.png" alt="左侧GEMM分块、K维归约，右侧 operand 与 CTA 共同放置及L2复用" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-naviq-F3-66f04f0b072db5a8.png" alt="RTL输入经Verilator编译、设计AST解析、层级信息和C++ shim生成，Gem5 build flow产生模拟器可执行文件" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-foldsim-F6-198e732f868fe281.png" alt="VM manager、paged registers和HBM memory rows、宿主周期内分页预取及延迟气泡" width="240">](design-browse-runtime.md#browse-state-cards) |
 | [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-foldsim-F3-1b47d8d2544b5421.png" alt="FireSim空间复制、FireAxe分区、FoldSim层次折叠的概念框和面积/时序下界" width="240">](design-browse-runtime.md#browse-simulation-cards) |
@@ -24,7 +24,7 @@
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
 - [数据表示、存储层次与处理路径](design-data-paths.md)：67 张完整原图卡。
-- [仿真框架、目标模型与执行平台](design-simulators.md)：32 张完整原图卡。
+- [仿真框架、目标模型与执行平台](design-simulators.md)：34 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [硬件资源与系统边界（续）](design-browse-structure-continued.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [协议状态（续）](design-browse-state-continued.md) · [读图练习](exercises.md)
 
@@ -1101,3 +1101,6 @@
 
 <a id="foldsim-target-host"></a>
 [foldsim-target-host](design-simulators.md#foldsim-target-host)
+
+<a id="case-gpu-locality"></a>
+[case-gpu-locality](design-simulators.md#case-gpu-locality)

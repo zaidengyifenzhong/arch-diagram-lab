@@ -402,3 +402,41 @@
 **数据 → 画法：** 多资源/延迟权衡优先用分面、明确绝对值、存储位置与对照；用II/H对比展示等待开销，避免把计划间隔和实际速率混同。 同源对读 [F3 映射方案](../gallery/papers/arxiv-2026-foldsim.md#f3)、[F4 目标与宿主周期](../gallery/papers/arxiv-2026-foldsim.md#f4)、[F5 层级折叠](../gallery/papers/arxiv-2026-foldsim.md#f5)、[F6 状态搬运](../gallery/papers/arxiv-2026-foldsim.md#f6)、[F7 目标内存计时](../gallery/papers/arxiv-2026-foldsim.md#f7)。
 
 </details>
+
+<a id="gpu-locality-f3"></a>
+## 原图卡：GPU-Locality：数据布局×CTA分配的绝对远程流量
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![12种GEMM五配置的两面板分组柱图，纵轴远程HBM流量GB](../experimental/assets/arxiv-2026-gpu-locality-F3.png)](../experimental/assets/arxiv-2026-gpu-locality-F3.png)
+
+**F3，物理 p2，arXiv 2606.11716v1，样本外，功能级仿真流量，不是实机测量。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-gpu-locality.md#gpu-locality-f3) · [原文](https://arxiv.org/pdf/2606.11716v1#page=2)。
+
+**先看图：** 橙色在 Up_X 比 RR 小很多，为什么 Down_X 就不再同样占优？能否从柱高推断端到端加速？
+
+<details><summary>核对答案与选图建议</summary>
+
+F3 两面板分别 Qwen3-30B MoE 与 Llama3.1-70B MLP，每个六种 FFN GEMM（Up/Down 的 X、dX、dW）。同一形状固定 row-major traversal，比较 4 KB RR 及 row/col data × row/col CTA 四组合；纵轴是绝对远程 HBM GB，不是远程占比、带宽或执行时间。§III 固定 BF16 与 (128,128,32) tile，L2 同时缓存近端与远端访问；作者报告最大约90×减少，非全部工作负载的共同倍数。图中低柱也不能直接取为零；不同 GEMM 形状涉及不同总流量。
+
+**数据 → 画法：** 多工作负载、多个离散策略用分组柱与共享绝对单位；保留共同参考，切勿把字节减少直接改称加速比。 对读 [F1/F2 目标硬件与数据映射](../gallery/papers/arxiv-2026-gpu-locality.md)。
+
+</details>
+
+<a id="gpu-locality-f4"></a>
+## 原图卡：GPU-Locality：固定放置后的遍历顺序相对流量
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两个模型的 row-major、col-major、2D block-swizzle 归一化远程流量对数柱图](../experimental/assets/arxiv-2026-gpu-locality-F4.png)](../experimental/assets/arxiv-2026-gpu-locality-F4.png)
+
+**F4，物理 p2，arXiv 2606.11716v1，样本外，功能级仿真流量，不是实机测量。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-gpu-locality.md#gpu-locality-f4) · [原文](https://arxiv.org/pdf/2606.11716v1#page=2)。
+
+**先看图：** 为什么所有蓝柱都是1？绿色低于1是否证明它比每一种1D遍历都优？
+
+<details><summary>核对答案与选图建议</summary>
+
+F4 只改变 CTA traversal，固定4 KB RR，分母是各自 GEMM 的 row-major 远程流量，纵轴 log scale；蓝柱为1，绿柱低表示相对该基准流量下降，1以下不是负值。Qwen Up_dW 绿柱高于1而 Llama Up_dW 明显高于1；须和同组橙柱比较才能判断是否胜过最佳1D。右端 geomean 汇总相对比值；§III 报告对最佳1D最高5.1×、几何均值改善27.5%，并非每根绿柱直接以最佳1D归一。图不证明真实 GPU 延迟/功耗提升；§IV 说明模型功能级、wave lockstep 且无绝对性能预测。
+
+**数据 → 画法：** 跨尺度归一化用对数轴、显式1参考及逐组分母；若论点是最佳策略比较，要另说明 best-1D 的分母与汇总口径。 对读 [F1/F2 目标硬件与数据映射](../gallery/papers/arxiv-2026-gpu-locality.md)。
+
+</details>

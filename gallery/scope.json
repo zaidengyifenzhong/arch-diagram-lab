@@ -462,7 +462,9 @@
     "arxiv-2026-foldsim-F4-ef264e7cf539d840",
     "arxiv-2026-foldsim-F5-1895ae72a7ae73db",
     "arxiv-2026-foldsim-F6-198e732f868fe281",
-    "arxiv-2026-foldsim-F7-278c920fc6f3217e"
+    "arxiv-2026-foldsim-F7-278c920fc6f3217e",
+    "arxiv-2026-gpu-locality-F1-bbf8dd47590b00e6",
+    "arxiv-2026-gpu-locality-F2-c43fa47a6c46a622"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -501,9 +503,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 110,
-    "entries": 462,
-    "original_figure_entries": 459,
+    "papers": 111,
+    "entries": 464,
+    "original_figure_entries": 461,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1119,6 +1121,14 @@
         5,
         6,
         7
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-gpu-locality",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2
       ]
     }
   ]

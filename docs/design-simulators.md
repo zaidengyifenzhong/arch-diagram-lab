@@ -560,3 +560,40 @@ F2 上方由输入程序经 CIM standard library、扩展 x86 opcode 到 CPU pip
 **选图建议：** 目标参数表加模型结构、目标计时事件与宿主数据路径分别标注；不要用板卡 HBM 时序代替可配置目标 DRAM。
 
 </details>
+
+<a id="case-gpu-locality"></a>
+## 137. GPU-Locality：先画内存归属，再画软件映射
+
+[arXiv v1](https://arxiv.org/pdf/2606.11716v1) 的四幅图完整分轨：F1/F2 建立目标系统和映射机制，F3/F4 是功能模型统计的远程流量。这是一篇只有三页的样本外短文，不是周期级 GPU 仿真器验证。
+
+### F1：目标硬件与局部/远程访问路径
+
+[![四个 GPU 芯粒、各自 HBM 和共享硅中介层，红箭头对比本地与远程访问](../gallery/assets/arxiv-2026-gpu-locality-F1-bbf8dd47590b00e6.png)](../gallery/papers/arxiv-2026-gpu-locality.md#f1)
+
+*样本外原图 · GPU-Locality · 物理 p1 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-gpu-locality.md#f1) · [原文](https://arxiv.org/pdf/2606.11716v1#page=1)*
+
+**先看图：** 为什么红色短箭头与长箭头都从 GPU 0 出发？这张图是否已经标出 L2 的物理位置？
+
+<details><summary>核对答案与画法</summary>
+
+F1 以 GPU0 的近端 HBM 和其他芯粒远端 HBM 两类路径解释同封装非均匀性；黑色双向连线建立结构，红色箭头强调跨中介层的区别。§II 的每域 76 CUs 与私有 L2 是模型参数，图中没有画 L2，也未画真实 MI300X die 级拓扑、链路宽度或逐跳周期。红箭头长度不表示时延；功能模型也不预测绝对功耗。
+
+**选图建议：** 重复模块统一颜色，局部/远程路径另用一种强调色；图注声明抽象粒度与未画出的层级。
+
+</details>
+
+### F2：矩阵分块与CTA感知的数据布局
+
+[![左侧GEMM分块、K维归约，右侧 operand 与 CTA 共同放置及L2复用](../gallery/assets/arxiv-2026-gpu-locality-F2-c43fa47a6c46a622.png)](../gallery/papers/arxiv-2026-gpu-locality.md#f2)
+
+*样本外原图 · GPU-Locality · 物理 p1 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-gpu-locality.md#f2) · [原文](https://arxiv.org/pdf/2606.11716v1#page=1)*
+
+**先看图：** 两幅子图中绿色 A tile、蓝色 B tile 和灰色 C tile 的关系是什么？右图表示数据已经搬到 GPU0 吗？
+
+<details><summary>核对答案与画法</summary>
+
+F2(a) 用相交的行/列区域解释一个 C tile 依赖 A 与 B 的 K 维归约；(b) 将 B 和输出 CTA 对齐，A 的共享区域由 L2 复用。颜色跟随矩阵/操作数而非芯粒编号，虚线箭头展示关联，不是内存传输轨迹或并发时序。§II 指出数据分配、CTA 排布/遍历与缓存过滤共同决定 L2 miss 和 C write 的局部/远程归类；仅凭右图不保证所有实际访问都本地，也不能保证某种放置对所有 GEMM 最优。F3/F4 才是形状依赖的证据。
+
+**选图建议：** 先用同色维持跨面板语义，再把映射前后的对应关系画出来；不要把逻辑 tile 示意误写成物理 placement 测量。
+
+</details>
