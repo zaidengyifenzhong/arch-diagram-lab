@@ -6,7 +6,7 @@
 
 [固定 PDF](https://arxiv.org/pdf/2608.16336v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2608.16336v1) · [DOI](https://doi.org/10.48550/arXiv.2608.16336)。PDF 8,227,400 字节，SHA-256 `4dce2d8b994f62cdabd7e2bbd6b0e1e0a403c379ff4fa976cb7f465ff221b036`；PDF 不随库发布。
 
-[图号导航：F1 调度结构](#f1) · [F4 迁移时序](#f4) · [F5 分档时延 CDF／小提琴](../../docs/experimental-sensitivity.md#beyond-binary-f5)（实验轨）
+[图号导航：F1 调度结构](#f1) · [F2 虚拟容量](#f2) · [F3 解析预算](#f3) · [F4 迁移时序](#f4) · [F5 分档时延 CDF／小提琴](../../docs/experimental-sensitivity.md#beyond-binary-f5)（实验轨）
 
 ## F1
 
@@ -21,6 +21,34 @@
 署名：Anders Vestrum, Arya Raeesi, Hanna Roed. Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving. Version: arXiv:2608.16336v1, 17 August 2026, 13-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2608.16336. Source: https://arxiv.org/pdf/2608.16336v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 1 cropped from exact arXiv v1 PDF at 432 dpi; original labels, arrows and legend retained; main caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[72, 53, 540, 216]` PDF点；432 dpi；2808×978；PNG SHA-256 `4698fe63b9b95bcf03ace9353634e3ed01ef34a654a48fcedf5bcf6440386fba`。
+
+## F2
+
+**非实验图 · 虚拟KV容量构成与freeness定义示例**
+
+![Beyond Binary F2：35%运行占用、15%队首需求、20%优先级余量、30%虚拟剩余，及freeness公式。](../assets/arxiv-2026-beyond-binary-F2-e6771cb00ba26762.png)
+
+[原文物理 p4](https://arxiv.org/pdf/2608.16336v1#page=4) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-data-paths.md#beyond-binary-virtual-capacity)
+
+35%、15%、20%、30%是单个副本的示例，不是实测 GPU 内存占比；§3.2 式(1)以总 KV block 容量 M 减虚拟占用之和，再除以当前运行 batch size B。HoL 需求及 headroom 是虚拟承诺，不是已实际分配的 KV block；图中虚拟余量30%意味着 F=0.30M/B（B>0），不是可直接读出的物理剩余百分比。§3.4 的 Ffull 用于派发和迁移，Fnormal 排除 headroom 用于扩缩容。
+
+署名：Anders Vestrum, Arya Raeesi, Hanna Roed. Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving. Version: arXiv:2608.16336v1, 17 August 2026, 13-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2608.16336. Source: https://arxiv.org/pdf/2608.16336v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; original labels and formula retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[70, 395, 296, 520]` PDF点；432 dpi；1356×750；PNG SHA-256 `e6771cb00ba26762673562f4f12b596c08938cfe6e461556c50befa7d951906d`。
+
+## F3
+
+**非实验图 · 优先级余量指数衰减的解析参数示意**
+
+![Beyond Binary F3：四档优先级的容量百分比20.0、7.4、2.7、1.0及指数衰减虚线。](../assets/arxiv-2026-beyond-binary-F3-9e8d19b20a4a56b6.png)
+
+[原文物理 p5](https://arxiv.org/pdf/2608.16336v1#page=5) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [返回精选对读](../../docs/design-data-paths.md#beyond-binary-virtual-capacity)
+
+§3.3 式(3)固定 K=4、hmax=0.20、λ=1.0，纵轴为每档 headroom Hp/M，四档是公式代入（20e^−p%），不是实验采样；四档全活跃的总预算约31.1% M。式(4)只在相应优先级存在请求时计入该档完整预算，因此单一请求也可触发该档预算；未必四档均有请求，也不是实际占用或隔离收益。虚线只连接指数衰减关系，p 为离散档位。
+
+署名：Anders Vestrum, Arya Raeesi, Hanna Roed. Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving. Version: arXiv:2608.16336v1, 17 August 2026, 13-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2608.16336. Source: https://arxiv.org/pdf/2608.16336v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; original labels and formula retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[78, 54, 290, 278]` PDF点；432 dpi；1272×1344；PNG SHA-256 `9e8d19b20a4a56b69a1693e337982c069ca5fb0d2e9d1dd65b81dc2c46225999`。
 
 ## F4
 

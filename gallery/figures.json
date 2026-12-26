@@ -8508,6 +8508,50 @@
       "attribution": "Ritik Raj, Sarbartha Banerjee, Nikhil Chandra, Zishen Wan, Jianming Tong, Ananda Samajdar, Tushar Krishna. SCALE-Sim v3: A modular cycle-accurate systolic accelerator simulator for end-to-end system analysis. arXiv:2504.15377v2, 9 May 2025, 13-page preprint. DOI: https://doi.org/10.48550/arXiv.2504.15377. Source: https://arxiv.org/pdf/2504.15377v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 11 cropped from exact arXiv v2 PDF at 432 dpi; internal labels and arrows retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "SCALE-Sim v3 F11：C64 H8 W8逻辑数据、16个bank、跨行及行内嵌套顺序和地址布局。",
       "source_note": "§VI-A/B：作者把多bank存储抽象为二维数组，一条全局行聚合各bank相同索引行；用跨行和行内的嵌套循环把张量索引映射至行、列及bank。不同bank可独立访问，但每bank端口有限，访问冲突与需求共同决定等待；F11没有给出延迟测量。F12/F13原文才比较真实布局模型相对于理想带宽模型的模拟减速。"
+    },
+    {
+      "id": "arxiv-2026-beyond-binary-F2-e6771cb00ba26762",
+      "asset": "assets/arxiv-2026-beyond-binary-F2-e6771cb00ba26762.png",
+      "paper_id": "arxiv-2026-beyond-binary",
+      "paper_short": "Beyond Binary Priorities · arXiv v1 · 样本外补充",
+      "paper_title": "Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "虚拟KV容量构成与freeness定义示例",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1356,
+      "height": 750,
+      "source_url": "https://arxiv.org/pdf/2608.16336v1",
+      "source_page_url": "https://arxiv.org/pdf/2608.16336v1#page=4",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; original labels and formula retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Anders Vestrum, Arya Raeesi, Hanna Roed. Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving. Version: arXiv:2608.16336v1, 17 August 2026, 13-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2608.16336. Source: https://arxiv.org/pdf/2608.16336v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; original labels and formula retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Beyond Binary F2：35%运行占用、15%队首需求、20%优先级余量、30%虚拟剩余，及freeness公式。",
+      "source_note": "35%、15%、20%、30%是单个副本的示例，不是实测 GPU 内存占比；§3.2 式(1)以总 KV block 容量 M 减虚拟占用之和，再除以当前运行 batch size B。HoL 需求及 headroom 是虚拟承诺，不是已实际分配的 KV block；图中虚拟余量30%意味着 F=0.30M/B（B>0），不是可直接读出的物理剩余百分比。§3.4 的 Ffull 用于派发和迁移，Fnormal 排除 headroom 用于扩缩容。"
+    },
+    {
+      "id": "arxiv-2026-beyond-binary-F3-9e8d19b20a4a56b6",
+      "asset": "assets/arxiv-2026-beyond-binary-F3-9e8d19b20a4a56b6.png",
+      "paper_id": "arxiv-2026-beyond-binary",
+      "paper_short": "Beyond Binary Priorities · arXiv v1 · 样本外补充",
+      "paper_title": "Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "优先级余量指数衰减的解析参数示意",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1272,
+      "height": 1344,
+      "source_url": "https://arxiv.org/pdf/2608.16336v1",
+      "source_page_url": "https://arxiv.org/pdf/2608.16336v1#page=5",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; original labels and formula retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Anders Vestrum, Arya Raeesi, Hanna Roed. Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving. Version: arXiv:2608.16336v1, 17 August 2026, 13-page preprint; formal proceedings edition not asserted. DOI: https://doi.org/10.48550/arXiv.2608.16336. Source: https://arxiv.org/pdf/2608.16336v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; original labels and formula retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Beyond Binary F3：四档优先级的容量百分比20.0、7.4、2.7、1.0及指数衰减虚线。",
+      "source_note": "§3.3 式(3)固定 K=4、hmax=0.20、λ=1.0，纵轴为每档 headroom Hp/M，四档是公式代入（20e^−p%），不是实验采样；四档全活跃的总预算约31.1% M。式(4)只在相应优先级存在请求时计入该档完整预算，因此单一请求也可触发该档预算；未必四档均有请求，也不是实际占用或隔离收益。虚线只连接指数衰减关系，p 为离散档位。"
     }
   ],
   "paper_objects": [
@@ -11688,8 +11732,8 @@
       "paper_id": "arxiv-2026-beyond-binary",
       "primary_object": "机器学习训练与推理系统",
       "specific_object": "多档 SLA 的全局调度、replica 局部调度与运行中 KV 缓存迁移（样本外）",
-      "conditional_design_advice": "总览用三种线区分派发、状态回报和迁移，局部泳道再画源执行期间分块复制与提交切换；示意时间无实测尺度。",
-      "this_paper_figure_sequence": "F1（物理p4）两层调度与迁移通路 → F4（物理p5）运行中请求迁移示意 → F5（物理p7，实验轨）按档位时延分布。",
+      "conditional_design_advice": "总览用三种线区分派发、状态回报和迁移，局部泳道再画源执行期间分块复制与提交切换；示意时间无实测尺度。 建议将实际占用与虚拟承诺分开，数值为公式设定时明确参数和分母，不把分析柱图当作实测效果。",
+      "this_paper_figure_sequence": "F1 两层调度（p4）→ F2 虚拟容量定义（p4）→ F3 解析优先级预算（p5）→ F4 迁移示意（p5）→ F5–F9 模拟实验（实验轨）。",
       "source_ambiguity_or_scope": "arXiv:2608.16336v1, 17 August 2026, 13-page preprint; formal proceedings edition not asserted；样本外；Vidur 离散事件模拟中的调度机制，非部署硬件拓扑；F4 为示意时序。",
       "source_examples": [
         {
@@ -11698,6 +11742,20 @@
             4
           ],
           "url": "https://arxiv.org/pdf/2608.16336v1#page=4"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2608.16336v1#page=4"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2608.16336v1#page=5"
         },
         {
           "figure_id": "F4",
@@ -12530,5 +12588,5 @@
       ]
     }
   ],
-  "coverage_note": "当前图库收录89篇论文的383个非实验图示条目（380个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／224条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3 共45篇／159条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录89篇论文的385个非实验图示条目（382个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／224条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3 共45篇／161条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

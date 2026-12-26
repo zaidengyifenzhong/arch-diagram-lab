@@ -367,3 +367,40 @@ F1解释对象与表示，F2解释任务，F8解释颜色这一逻辑字段。�
 **选图建议：** 先列逻辑形状、bank数与布局次序，再明确映射到每bank的行、列；示意图只说明映射，不把地址位置当成时间或实际硅片坐标。
 
 </details>
+
+<a id="beyond-binary-virtual-capacity"></a>
+## 113. Beyond Binary Priorities：有数字的定义图是不是实验图？
+
+[前置调度架构F1及迁移F4](design-systems.md#beyond-binary-scheduler-migration) · [后续实验F5](experimental-sensitivity.md#beyond-binary-f5) · [F6–F9](experimental-sensitivity-reliability.md#beyond-binary-f6)。看清指标的构成再读效果。
+
+### F2：虚拟KV容量构成与freeness定义示例
+
+[![Beyond Binary F2：35%运行占用、15%队首需求、20%优先级余量、30%虚拟剩余，及freeness公式。](../gallery/assets/arxiv-2026-beyond-binary-F2-e6771cb00ba26762.png)](../gallery/papers/arxiv-2026-beyond-binary.md#f2)
+
+*样本外原图 · arXiv:2608.16336v1，物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-beyond-binary.md#f2) · [原文页](https://arxiv.org/pdf/2608.16336v1#page=4)*
+
+**先看图：** 35%右侧总共65%是否都是实际空闲？F又为什么不是30%？
+
+<details><summary>核对答案与画法</summary>
+
+35%、15%、20%、30%是单个副本的示例，不是实测 GPU 内存占比；§3.2 式(1)以总 KV block 容量 M 减虚拟占用之和，再除以当前运行 batch size B。HoL 需求及 headroom 是虚拟承诺，不是已实际分配的 KV block；图中虚拟余量30%意味着 F=0.30M/B（B>0），不是可直接读出的物理剩余百分比。§3.4 的 Ffull 用于派发和迁移，Fnormal 排除 headroom 用于扩缩容。
+
+**选图建议：** 在形式定义图中用括号区分真实占用与虚拟承诺，标注分母和假设值；如果用实测占用，另列采样时刻和实际容量。
+
+</details>
+
+### F3：优先级余量指数衰减的解析参数示意
+
+[![Beyond Binary F3：四档优先级的容量百分比20.0、7.4、2.7、1.0及指数衰减虚线。](../gallery/assets/arxiv-2026-beyond-binary-F3-9e8d19b20a4a56b6.png)](../gallery/papers/arxiv-2026-beyond-binary.md#f3)
+
+*样本外原图 · arXiv:2608.16336v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-beyond-binary.md#f3) · [原文页](https://arxiv.org/pdf/2608.16336v1#page=5)*
+
+**先看图：** 这张有纵坐标和数字的柱状图为何不属于实验数据图？31.1%是不是始终预留在 GPU 上？
+
+<details><summary>核对答案与画法</summary>
+
+§3.3 式(3)固定 K=4、hmax=0.20、λ=1.0，纵轴为每档 headroom Hp/M，四档是公式代入（20e^−p%），不是实验采样；四档全活跃的总预算约31.1% M。式(4)只在相应优先级存在请求时计入该档完整预算，因此单一请求也可触发该档预算；未必四档均有请求，也不是实际占用或隔离收益。虚线只连接指数衰减关系，p 为离散档位。
+
+**选图建议：** 以柱表达离散档位，用虚线提示解析关系，随图给公式、参数、归一化容量和生效条件；另用 F5–9 验证 SLA 达成与延迟，不把参数图当效果证明。
+
+</details>
