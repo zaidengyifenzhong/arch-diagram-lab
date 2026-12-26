@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **613 张实验原图（96 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **619 张实验原图（96 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,9 +10,9 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-tokensim-v3-F8.png" alt="不同LLM模拟器在单CPU核的执行时间及峰值RSS，256 GPU目标规模的固定请求与按GPU增长请求曲线" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-tokensim-v3-F10.png" alt="左侧rank扩展和每节点NIC注入带宽敏感性，右侧64次AllReduce的宿主耗时及峰值RSS" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2025-mqns-F7.png" alt="五种swap策略在5、10、20ms相干时间及两种链路分配模式下的吞吐" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2025-mqns-F10.png" alt="统计复用下五种逐流吞吐堆叠柱对比无竞争单流求和参照" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2025-chipsim-F10.png" alt="ViT-B/16 每实例推理次数与两种基线百分比差异" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-tokensim-v3-F16.png" alt="SSD/HBF不同调度的吞吐和JCT、对数暴露读等待和L1命中、NAND写流量及预取效用与预算结果" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-tokensim-v3-F14.png" alt="四种AF配置的step分解，以及不同并发的ITL p99、40ms合格goodput、256并发重叠/忙碌/JCT指标" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-tokensim-v3-F15.png" alt="Groq LP30实测参照与模拟速度，三种步骤分解，布局/批量扩展和算力效率扫描" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -33,7 +33,7 @@
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：56 张完整原图。
 - [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
 - [系统性能、通信与硬件开销](experimental-system-performance.md)：63 张完整原图。
-- [LLM推理仿真与多层验证](experimental-simulator-validation.md)：4 张完整原图。
+- [LLM推理仿真与多层验证](experimental-simulator-validation.md)：10 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -2238,6 +2238,24 @@
 
 <a id="tokensimv3-f10"></a>
 [tokensimv3-f10](experimental-simulator-validation.md#tokensimv3-f10)
+
+<a id="tokensimv3-f11"></a>
+[tokensimv3-f11](experimental-simulator-validation.md#tokensimv3-f11)
+
+<a id="tokensimv3-f12"></a>
+[tokensimv3-f12](experimental-simulator-validation.md#tokensimv3-f12)
+
+<a id="tokensimv3-f13"></a>
+[tokensimv3-f13](experimental-simulator-validation.md#tokensimv3-f13)
+
+<a id="tokensimv3-f14"></a>
+[tokensimv3-f14](experimental-simulator-validation.md#tokensimv3-f14)
+
+<a id="tokensimv3-f15"></a>
+[tokensimv3-f15](experimental-simulator-validation.md#tokensimv3-f15)
+
+<a id="tokensimv3-f16"></a>
+[tokensimv3-f16](experimental-simulator-validation.md#tokensimv3-f16)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

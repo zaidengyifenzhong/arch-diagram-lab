@@ -79,3 +79,117 @@
 **数据 → 画法：** 配图并列目标时延与宿主成本并标不同分量；图注明确基线拓扑，真实测量验证与模型之间对照分别标识。 对读同源 [F1 目标工作负载](../gallery/papers/arxiv-2026-tokensim-v3.md#f1)、[F3 仿真框架](../gallery/papers/arxiv-2026-tokensim-v3.md#f3)、[F4 缓存状态](../gallery/papers/arxiv-2026-tokensim-v3.md#f4)。
 
 </details>
+
+<a id="tokensimv3-f11"></a>
+## 原图卡：TokenSimV3 · 缓存保留策略与L2容量反转
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![不同KV策略吞吐及TTFT p50双轴，以及3档L2容量下APC与Quota分组柱](../experimental/assets/arxiv-2026-tokensim-v3-F11.png)](../experimental/assets/arxiv-2026-tokensim-v3-F11.png)
+
+**F11，物理 p9，arXiv:2611.35704v1，样本外Agentic LLM服务仿真预印本。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-tokensim-v3.md#tokensimv3-f11) · [原文](https://arxiv.org/pdf/2611.35704v1#page=9)。
+
+**先看图：** 为什么(a)中减少抢占的策略有收益，而(b)中零抢占策略并不是所有容量下都更快？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3：两子图都是8×B200上的模拟DeepSeek-V4-Pro，但不同工作负载：(a)为64棵fan-out agent树，262K共享前缀、4子分支、131K私有token、120s工具暂停；Q-Win使抢占32→1、吞吐34.14→41.07 tok/s、TTFT p50 745.1→494.2s。(b)为32棵deep-research树，每树8个786K子分支；16GiB/rank L2时Quota消除294次抢占，6.31→8.91 tok/s；64–256GiB时较快恢复使APC可更高并行，反而胜保守配额。两个子图不同负载，不能把吞吐绝对值直接相减；(a)吞吐轴从25开始且红线是另一单位，(b)从零开始。
+
+**数据 → 画法：** 策略演进并列性能与副作用，再以分组柱展示资源变化下排序是否反转；注意截断轴及任务规模，并报告抢占次数等机制证据。 对读同源 [F3 仿真框架](../gallery/papers/arxiv-2026-tokensim-v3.md#f3) 与 [F4 缓存状态](../gallery/papers/arxiv-2026-tokensim-v3.md#f4)。
+
+</details>
+
+<a id="tokensimv3-f12"></a>
+## 原图卡：TokenSimV3 · 缓存控制开关消融与跨层写回
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Q/W/R三位组合对吞吐和重计算，以及L3 DRAM/SSD写策略吞吐与写流量](../experimental/assets/arxiv-2026-tokensim-v3-F12.png)](../experimental/assets/arxiv-2026-tokensim-v3-F12.png)
+
+**F12，物理 p9，arXiv:2611.35704v1，样本外Agentic LLM服务仿真预印本。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-tokensim-v3.md#tokensimv3-f12) · [原文](https://arxiv.org/pdf/2611.35704v1#page=9)。
+
+**先看图：** 为什么跳过L1→L2写入反而有害，而选择性L2→L3写回能够降低写流量？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3：(a)按Q/W/R的三位组合展示8种设置，W=1表示跳过L1→L2恢复备份，四组吞吐均下降；重算254→329,214 token约1296倍，41.07→31.99 tok/s。图橙轴单位千token (ktok)，不能将图读数329当成329 token。(b)在L2→L3持久化边界比较四种策略及两种介质的吞吐；保留活跃L2备份而选择性过滤一次性后缀，写流量581.4→87.7 GiB、−85%，不同层的恢复/持久化用途不同。红线并未分别标两介质写流量，不能擅自分配两条对应数值。都是模拟结果，不能泛化为真实设备的耐久收益。
+
+**数据 → 画法：** 消融时展示完整开关组合而非只按开启数量比较；跨层机制应展示各边界及其独立的后果指标，双轴明确标千token或GiB。 对读同源 [F3 仿真框架](../gallery/papers/arxiv-2026-tokensim-v3.md#f3) 与 [F4 缓存状态](../gallery/papers/arxiv-2026-tokensim-v3.md#f4)。
+
+</details>
+
+<a id="tokensimv3-f13"></a>
+## 原图卡：TokenSimV3 · P/D资源配比与AF解耦的条件性收益
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![P/D算力与KV传输带宽比例的2D最优配置矩阵及相对goodput，AF上下文扫描和6轮Agent结果](../experimental/assets/arxiv-2026-tokensim-v3-F13.png)](../experimental/assets/arxiv-2026-tokensim-v3-F13.png)
+
+**F13，物理 p10，arXiv:2611.35704v1，样本外Agentic LLM服务仿真预印本。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-tokensim-v3.md#tokensimv3-f13) · [原文](https://arxiv.org/pdf/2611.35704v1#page=10)。
+
+**先看图：** (a)(b)的1.70×增益是不是所有设备上的通用倍数？(c)(d)还能直接沿用这一分母吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.4：(a)(b)Qwen3-30B-A3B、8 worker同资源预算，横轴P/D KV传输比例r_B、纵轴算力比例r_C。每格标最优P:D及对固定4P:4D的合格goodput比值，0.5/0.5选6P:2D得1.70×；4P:4D只在3/9格最优。注意2.0/2.0格原图标3P:5D(1.13×)，正文写1.18×，保留差异不自行更改。(c)是另一模型DeepSeek-V4-Pro、16×B200，实线吞吐与虚线MFU用不同轴，192K约8569→10204 tok/s，256K接近；(d)六轮Agent goodput/JCT p90又包含异构8GB200+8GB300。后两图的基线是colocated方案，不是固定4P:4D；原图量化是模拟设计探索，不是全部实机测量。
+
+**数据 → 画法：** 二维最优选择用配置文字加相对基线色阶；折线扫参数保留同一参照。不同模型与硬件应单独标明，不能把所有面板当一套分母。 对读同源 [F3 仿真框架](../gallery/papers/arxiv-2026-tokensim-v3.md#f3) 与 [F4 缓存状态](../gallery/papers/arxiv-2026-tokensim-v3.md#f4)。
+
+</details>
+
+<a id="tokensimv3-f14"></a>
+## 原图卡：TokenSimV3 · AF阶段分解、尾延迟、合格吞吐与重叠占比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四种AF配置的step分解，以及不同并发的ITL p99、40ms合格goodput、256并发重叠/忙碌/JCT指标](../experimental/assets/arxiv-2026-tokensim-v3-F14.png)](../experimental/assets/arxiv-2026-tokensim-v3-F14.png)
+
+**F14，物理 p10，arXiv:2611.35704v1，样本外Agentic LLM服务仿真预印本。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-tokensim-v3.md#tokensimv3-f14) · [原文](https://arxiv.org/pdf/2611.35704v1#page=10)。
+
+**先看图：** (a)的2.97×步骤加速、(c)的29.4×合格goodput和(d)的JCT p95降低是同一个指标吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.4：(a)8×B200 6A:2F，步骤时间43.1ms不因仅重叠而降，聚合加重叠成为14.5ms（2.97×），非整个Agent加速。(b–d)为另一12×B200 (4P+4A+4F)，TP抖动CV=0.25、1% fabric重试；(b) ITL p99对40ms SLO，(c)合格token goodput而非总吞吐，256并发异步9334 tok/s对有序317，约29.4×；384并发有序0，不能用零作分母。正文报告ready-first+batch使重叠31.5%→82.7%，JCT p95由2.15到1.65s（时间下降23.6%，与图中约31% speedup分别是减幅和反比增幅，不是矛盾）。(d)横轴三种不同百分比不是可加组成项，F6时间线重复引用82.7%也不是独立实验证据。
+
+**数据 → 画法：** 用堆叠绝对时长解释瓶颈，用尾延迟和门限合格吞吐验证服务目标；零基线显示绝对值，不宣称无穷倍，区分耗时减幅与加速比。 对读同源 [F3 仿真框架](../gallery/papers/arxiv-2026-tokensim-v3.md#f3) 与 [F4 缓存状态](../gallery/papers/arxiv-2026-tokensim-v3.md#f4)。
+
+</details>
+
+<a id="tokensimv3-f15"></a>
+## 原图卡：TokenSimV3 · SRAM加速器验证、时延分解及布局可行性
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Groq LP30实测参照与模拟速度，三种步骤分解，布局/批量扩展和算力效率扫描](../experimental/assets/arxiv-2026-tokensim-v3-F15.png)](../experimental/assets/arxiv-2026-tokensim-v3-F15.png)
+
+**F15，物理 p11，arXiv:2611.35704v1，样本外Agentic LLM服务仿真预印本。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-tokensim-v3.md#tokensimv3-f15) · [原文](https://arxiv.org/pdf/2611.35704v1#page=11)。
+
+**先看图：** 图(a)拟合10K后在100K的预测误差与(c)(d)模拟布局搜索是否是同一类证据？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.5：256-chip Gemma-4-31B，(a)参照Artificial Analysis在10K/100K外部测量；仅10K拟合一个operator-launch参数0.200→0.184μs，再留出100K误差4.66%，不等于所有配置的实测验证。(b)原始模型10K步骤311.8μs中边界205.2μs（65.8%）+集合启动61.0μs（19.6%），不是实机直接分项测量。(c)每chip 500MB容量约束筛36布局，10K 7组、100K 1组可行；缺曲线点未必是0性能。TP16×PP16在B=8的模拟吞吐增加，但MFU仍低于0.6%（右轴）。(d)才改变模型compute效率参数观察敏感性；不代表实际硬件改造。
+
+**数据 → 画法：** 将外部测量/拟合点/留出点与纯仿真搜索分面板；可行性过滤明确数量和容量约束，缺点不要填0，阶段分解注明模型来源。 对读同源 [F3 仿真框架](../gallery/papers/arxiv-2026-tokensim-v3.md#f3) 与 [F4 缓存状态](../gallery/papers/arxiv-2026-tokensim-v3.md#f4)。
+
+</details>
+
+<a id="tokensimv3-f16"></a>
+## 原图卡：TokenSimV3 · HBF存储组织与预取预算的多指标取舍
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SSD/HBF不同调度的吞吐和JCT、对数暴露读等待和L1命中、NAND写流量及预取效用与预算结果](../experimental/assets/arxiv-2026-tokensim-v3-F16.png)](../experimental/assets/arxiv-2026-tokensim-v3-F16.png)
+
+**F16，物理 p11，arXiv:2611.35704v1，样本外Agentic LLM服务仿真预印本。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-tokensim-v3.md#tokensimv3-f16) · [原文](https://arxiv.org/pdf/2611.35704v1#page=11)。
+
+**先看图：** 更大的预取预算会不会总是提高命中效用？图中双轴线分别对应什么单位？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.5：8×B200、128并发32轮Qwen3-30B-A3B、128K上下文的模拟探索；SSD-24为192GB近HBM，HBF-1/2为96GB近HBM且远端容量/带宽也变，不能把差异全部归因于介质。调度组合包括读优先、限写16GB/s、复用准入及工具暂停预取；HBF-1暴露读等待527→5.8s（约91倍），但(a)吞吐与JCT p50不同轴，(b)等待为对数秒、L1命中为百分比。(c)写流量图用TiB（14.5→1.7），正文用十进制TB（15.93→1.87），约相符，不宜混读；预取效用在0.25–1GiB约27%峰值、4–16GiB约16%，不是L1 hit；(d)不同预取/调度的吞吐和JCT曲线为预算扫描，不能直接与(a)单点绝对值混算（正文无相同配置的充分证明）。未报告真实HBF耐久性实测。
+
+**数据 → 画法：** 资源取舍多图分别标单位及调度基线，区分读等待、命中率、预取效用与写流量；对数量级差异使用对数轴，容量扫描展示收益回落。 对读同源 [F3 仿真框架](../gallery/papers/arxiv-2026-tokensim-v3.md#f3) 与 [F4 缓存状态](../gallery/papers/arxiv-2026-tokensim-v3.md#f4)。
+
+</details>

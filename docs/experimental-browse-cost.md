@@ -9,6 +9,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **TokenSimV3 · SRAM加速器验证、时延分解及布局可行性**<br>[<img src="../experimental/assets/arxiv-2026-tokensim-v3-F15.png" alt="Groq LP30实测参照与模拟速度，三种步骤分解，布局/批量扩展和算力效率扫描" width="260">](../experimental/assets/arxiv-2026-tokensim-v3-F15.png)<br>[读法](experimental-simulator-validation.md#tokensimv3-f15) · [署名](../experimental/credits-arxiv-2026-tokensim-v3.md#tokensimv3-f15) | 将外部测量/拟合点/留出点与纯仿真搜索分面板；可行性过滤明确数量和容量约束，缺点不要填0，阶段分解注明模型来源。 |
 | **CHIPSIM · 单实例 ViT-B 的两种模型差异**<br>[<img src="../experimental/assets/arxiv-2025-chipsim-F10.png" alt="ViT-B/16 每实例推理次数与两种基线百分比差异" width="260">](../experimental/assets/arxiv-2025-chipsim-F10.png)<br>[读法](experimental-system-performance.md#chipsim-f10) · [署名](../experimental/credits-arxiv-2025-chipsim.md#chipsim-f10) | 同一任务以独立基线分面，跨任务比较误差时必须同时声明并发程度、硬件、模型与参照。 |
 | **CHIPSIM · 评估模型误差随每实例推理次数变化**<br>[<img src="../experimental/assets/arxiv-2025-chipsim-F6.png" alt="两个基线对照图，四种 CNN 的端到端延迟差异与每实例推理次数" width="260">](../experimental/assets/arxiv-2025-chipsim-F6.png)<br>[读法](experimental-system-performance.md#chipsim-f6) · [署名](../experimental/credits-arxiv-2025-chipsim.md#chipsim-f6) | 比较不同抽象级的结果宜分面、保持同一 workload 与基线定义；误差百分比应明确参照及分母，区分模型相互差异与硬件误差。 |
 | **XTask · 参数指南与最优扫参结果的独立比较**<br>[<img src="../experimental/assets/ipdps2025-xtask-F11.png" alt="九负载按 Table IV 指南运行的静态 NA-RP NA-WS 绝对时间" width="260">](../experimental/assets/ipdps2025-xtask-F11.png)<br>[读法](experimental-system-performance.md#xtask-f11) · [署名](../experimental/credits-ipdps2025-xtask.md#xtask-f11) | 区分每负载最优搜索结果与按通用指南的独立应用验证，明确工作负载输入大小，不能把不同规模的绝对时间作差。 |

@@ -8,7 +8,7 @@
 
 [F1](#f1) · [F3](#f3) · [F4](#f4) · [实验轨](../../experimental/credits-arxiv-2026-tokensim-v3.md)。
 
-样本外，精确 arXiv v1 预印本，CC BY 4.0。F1/F3/F4为完整非实验图；F2、F5同时含定量图与机制示意，F6时间线带有§4.4 后续报告的82.7% overlap（不是单纯无数据机制图），分别仅[原文 p2](https://arxiv.org/pdf/2611.35704v1#page=2)、[原文 p5](https://arxiv.org/pdf/2611.35704v1#page=5)；实验轨F7–F10，F11–F16待补。
+样本外，精确 arXiv v1 预印本，CC BY 4.0。F1/F3/F4为完整非实验图；F2、F5同时含定量图与机制示意，F6时间线带有§4.4 后续报告的82.7% overlap（不是单纯无数据机制图），分别仅[原文 p2](https://arxiv.org/pdf/2611.35704v1#page=2)、[原文 p5](https://arxiv.org/pdf/2611.35704v1#page=5)；实验轨F7–F16共10张；F1/F3/F4机制原图与F2/F5/F6原文链接，精确v1的16个图号均已归类。
 
 ## F1
 

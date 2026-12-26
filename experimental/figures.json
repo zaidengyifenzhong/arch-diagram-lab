@@ -11673,6 +11673,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.2：左两图考查144种拓扑配置的目标通信延迟，8–256 ranks、1–32 nodes与12.5–200 GB/s每节点NIC注入；1N→2N的拐点约0.4→2.6ms，静态表未表达节点注入竞争。此处左图是不同模拟方法对照，实测厂商NCCL留出点的误差另在Table 2（83点，非左图所有点实机）。右两图是64个顺序1MiB AllReduce从8到1024 ranks的单CPU核实际模拟成本：1024 ranks时0.264秒，对ASTRA-sim flat Ring 146.10秒约553×，对hierarchical Ring 22.90秒约86.7×；44.1 MiB对391 MiB峰值RSS。不能把所有拓扑等同或把553×当目标通信快了553倍。"
+    },
+    {
+      "id": "arxiv-2026-tokensim-v3-f11",
+      "source_id": "arxiv-2026-tokensim-v3",
+      "figure": "F11",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-tokensim-v3-F11.png",
+      "sha256": "2c926454294ad04f6209c6c34fe07951b8bf38732118dce5ffe5644e927555b3",
+      "width": 1457,
+      "height": 735,
+      "crop_box_pdf_points": [
+        52.5,
+        82.5,
+        295.3,
+        205.0
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3：两子图都是8×B200上的模拟DeepSeek-V4-Pro，但不同工作负载：(a)为64棵fan-out agent树，262K共享前缀、4子分支、131K私有token、120s工具暂停；Q-Win使抢占32→1、吞吐34.14→41.07 tok/s、TTFT p50 745.1→494.2s。(b)为32棵deep-research树，每树8个786K子分支；16GiB/rank L2时Quota消除294次抢占，6.31→8.91 tok/s；64–256GiB时较快恢复使APC可更高并行，反而胜保守配额。两个子图不同负载，不能把吞吐绝对值直接相减；(a)吞吐轴从25开始且红线是另一单位，(b)从零开始。"
+    },
+    {
+      "id": "arxiv-2026-tokensim-v3-f12",
+      "source_id": "arxiv-2026-tokensim-v3",
+      "figure": "F12",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-tokensim-v3-F12.png",
+      "sha256": "1a3b87724bfb72e8dec9085b7c6b3064d68e2c2891e89763712ffb19404055f3",
+      "width": 1456,
+      "height": 774,
+      "crop_box_pdf_points": [
+        316.8,
+        82.5,
+        559.3,
+        211.5
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3：(a)按Q/W/R的三位组合展示8种设置，W=1表示跳过L1→L2恢复备份，四组吞吐均下降；重算254→329,214 token约1296倍，41.07→31.99 tok/s。图橙轴单位千token (ktok)，不能将图读数329当成329 token。(b)在L2→L3持久化边界比较四种策略及两种介质的吞吐；保留活跃L2备份而选择性过滤一次性后缀，写流量581.4→87.7 GiB、−85%，不同层的恢复/持久化用途不同。红线并未分别标两介质写流量，不能擅自分配两条对应数值。都是模拟结果，不能泛化为真实设备的耐久收益。"
+    },
+    {
+      "id": "arxiv-2026-tokensim-v3-f13",
+      "source_id": "arxiv-2026-tokensim-v3",
+      "figure": "F13",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-tokensim-v3-F13.png",
+      "sha256": "f47c138e7caed4090b1f0774f3b0697482e03a6c17f6322e6239beac1fbb01d8",
+      "width": 1457,
+      "height": 1298,
+      "crop_box_pdf_points": [
+        52.5,
+        82.5,
+        295.2,
+        298.8
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.4：(a)(b)Qwen3-30B-A3B、8 worker同资源预算，横轴P/D KV传输比例r_B、纵轴算力比例r_C。每格标最优P:D及对固定4P:4D的合格goodput比值，0.5/0.5选6P:2D得1.70×；4P:4D只在3/9格最优。注意2.0/2.0格原图标3P:5D(1.13×)，正文写1.18×，保留差异不自行更改。(c)是另一模型DeepSeek-V4-Pro、16×B200，实线吞吐与虚线MFU用不同轴，192K约8569→10204 tok/s，256K接近；(d)六轮Agent goodput/JCT p90又包含异构8GB200+8GB300。后两图的基线是colocated方案，不是固定4P:4D；原图量化是模拟设计探索，不是全部实机测量。"
+    },
+    {
+      "id": "arxiv-2026-tokensim-v3-f14",
+      "source_id": "arxiv-2026-tokensim-v3",
+      "figure": "F14",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-tokensim-v3-F14.png",
+      "sha256": "5c2661687b0bcfc43fd3dcebbf76d465668ad254fa4c98900dc8076013822dcb",
+      "width": 1456,
+      "height": 1305,
+      "crop_box_pdf_points": [
+        316.8,
+        82.5,
+        559.3,
+        300.0
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.4：(a)8×B200 6A:2F，步骤时间43.1ms不因仅重叠而降，聚合加重叠成为14.5ms（2.97×），非整个Agent加速。(b–d)为另一12×B200 (4P+4A+4F)，TP抖动CV=0.25、1% fabric重试；(b) ITL p99对40ms SLO，(c)合格token goodput而非总吞吐，256并发异步9334 tok/s对有序317，约29.4×；384并发有序0，不能用零作分母。正文报告ready-first+batch使重叠31.5%→82.7%，JCT p95由2.15到1.65s（时间下降23.6%，与图中约31% speedup分别是减幅和反比增幅，不是矛盾）。(d)横轴三种不同百分比不是可加组成项，F6时间线重复引用82.7%也不是独立实验证据。"
+    },
+    {
+      "id": "arxiv-2026-tokensim-v3-f15",
+      "source_id": "arxiv-2026-tokensim-v3",
+      "figure": "F15",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-tokensim-v3-F15.png",
+      "sha256": "ff538c8cb025dc5f8bc16ac0431c5e28d9fcb47dc7f98eda83ff5844b4c232af",
+      "width": 1457,
+      "height": 1245,
+      "crop_box_pdf_points": [
+        52.5,
+        82.5,
+        295.2,
+        290.0
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.5：256-chip Gemma-4-31B，(a)参照Artificial Analysis在10K/100K外部测量；仅10K拟合一个operator-launch参数0.200→0.184μs，再留出100K误差4.66%，不等于所有配置的实测验证。(b)原始模型10K步骤311.8μs中边界205.2μs（65.8%）+集合启动61.0μs（19.6%），不是实机直接分项测量。(c)每chip 500MB容量约束筛36布局，10K 7组、100K 1组可行；缺曲线点未必是0性能。TP16×PP16在B=8的模拟吞吐增加，但MFU仍低于0.6%（右轴）。(d)才改变模型compute效率参数观察敏感性；不代表实际硬件改造。"
+    },
+    {
+      "id": "arxiv-2026-tokensim-v3-f16",
+      "source_id": "arxiv-2026-tokensim-v3",
+      "figure": "F16",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-tokensim-v3-F16.png",
+      "sha256": "d6e8daa0ea2441805605d2299274ca80b9da2880ae8229192dacf52358a81150",
+      "width": 1457,
+      "height": 1232,
+      "crop_box_pdf_points": [
+        316.7,
+        82.5,
+        559.4,
+        287.7
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.5：8×B200、128并发32轮Qwen3-30B-A3B、128K上下文的模拟探索；SSD-24为192GB近HBM，HBF-1/2为96GB近HBM且远端容量/带宽也变，不能把差异全部归因于介质。调度组合包括读优先、限写16GB/s、复用准入及工具暂停预取；HBF-1暴露读等待527→5.8s（约91倍），但(a)吞吐与JCT p50不同轴，(b)等待为对数秒、L1命中为百分比。(c)写流量图用TiB（14.5→1.7），正文用十进制TB（15.93→1.87），约相符，不宜混读；预取效用在0.25–1GiB约27%峰值、4–16GiB约16%，不是L1 hit；(d)不同预取/调度的吞吐和JCT曲线为预算扫描，不能直接与(a)单点绝对值混算（正文无相同配置的充分证明）。未报告真实HBF耐久性实测。"
     }
   ],
   "sources": {
@@ -13648,8 +13762,8 @@
       "url": "https://arxiv.org/pdf/2611.35704v1",
       "bytes": 7152800,
       "sha256": "001f45a546b09bc3aa167118f37f633137fcf27e2ea1f3d63d93aca98df8621a",
-      "license_evidence": "精确 https://arxiv.org/abs/2611.35704v1 版本明确 CC BY 4.0。F7–F10 为本文数据绘图，图面、图注及§4.1–4.2未见单独第三方图件署名；实验包含实机对照、其他模拟器/模型对照、宿主测量等，分项注明，不将对比对象等同图件作者。",
-      "modifications": "完整 F7–F10 裁切432 dpi，包含所有子图、坐标、图例、标注、颜色、斜排标签，排除总体图注和正文，无重绘。",
+      "license_evidence": "精确 https://arxiv.org/abs/2611.35704v1 版本明确 CC BY 4.0。F7–F10 为本文数据绘图，图面、图注及§4.1–4.2未见单独第三方图件署名；实验包含实机对照、其他模拟器/模型对照、宿主测量等，分项注明，不将对比对象等同图件作者。 F11–F16 是作者绘制的模拟策略对照、设计空间扫描及LP30外部测量对照；F15参考[30]的测量数据，不是其图件转载。图面、总图注与§4.3–4.5未见单独第三方图件署名。",
+      "modifications": "完整 F7–F10 裁切432 dpi，包含所有子图、坐标、图例、标注、颜色、斜排标签，排除总体图注和正文，无重绘。 完整 F11–F16 裁切432 dpi，各组子图、坐标、图例、标注和图内说明保留，仅排除总图注与正文。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

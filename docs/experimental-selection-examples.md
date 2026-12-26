@@ -326,3 +326,9 @@
 | TokenSimV3 · 宿主仿真时间、峰值内存与规模增长 | 明确宿主核数、目标资源与固定/变化的工作量；峰值RSS写清单位和对应配置，不把仿真速度写成目标性能。 | [TokenSimV3 F8](experimental-simulator-validation.md#tokensimv3-f8) |
 | TokenSimV3 · 稀疏算子采样下的预测误差与查询成本 | 预算扫描要说清被采样的对象、训练/留出边界、统计聚合和查询单位；外推图明确训练长度上界与未见形状范围。 | [TokenSimV3 F9](experimental-simulator-validation.md#tokensimv3-f9) |
 | TokenSimV3 · 集合通信拓扑拐点与模拟器扩展成本 | 配图并列目标时延与宿主成本并标不同分量；图注明确基线拓扑，真实测量验证与模型之间对照分别标识。 | [TokenSimV3 F10](experimental-simulator-validation.md#tokensimv3-f10) |
+| TokenSimV3 · 缓存保留策略与L2容量反转 | 策略演进并列性能与副作用，再以分组柱展示资源变化下排序是否反转；注意截断轴及任务规模，并报告抢占次数等机制证据。 | [TokenSimV3 F11](experimental-simulator-validation.md#tokensimv3-f11) |
+| TokenSimV3 · 缓存控制开关消融与跨层写回 | 消融时展示完整开关组合而非只按开启数量比较；跨层机制应展示各边界及其独立的后果指标，双轴明确标千token或GiB。 | [TokenSimV3 F12](experimental-simulator-validation.md#tokensimv3-f12) |
+| TokenSimV3 · P/D资源配比与AF解耦的条件性收益 | 二维最优选择用配置文字加相对基线色阶；折线扫参数保留同一参照。不同模型与硬件应单独标明，不能把所有面板当一套分母。 | [TokenSimV3 F13](experimental-simulator-validation.md#tokensimv3-f13) |
+| TokenSimV3 · AF阶段分解、尾延迟、合格吞吐与重叠占比 | 用堆叠绝对时长解释瓶颈，用尾延迟和门限合格吞吐验证服务目标；零基线显示绝对值，不宣称无穷倍，区分耗时减幅与加速比。 | [TokenSimV3 F14](experimental-simulator-validation.md#tokensimv3-f14) |
+| TokenSimV3 · SRAM加速器验证、时延分解及布局可行性 | 将外部测量/拟合点/留出点与纯仿真搜索分面板；可行性过滤明确数量和容量约束，缺点不要填0，阶段分解注明模型来源。 | [TokenSimV3 F15](experimental-simulator-validation.md#tokensimv3-f15) |
+| TokenSimV3 · HBF存储组织与预取预算的多指标取舍 | 资源取舍多图分别标单位及调度基线，区分读等待、命中率、预取效用与写流量；对数量级差异使用对数轴，容量扫描展示收益回落。 | [TokenSimV3 F16](experimental-simulator-validation.md#tokensimv3-f16) |
