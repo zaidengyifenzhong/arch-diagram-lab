@@ -557,3 +557,35 @@ F1、F4保持输入ISA描述与guest binary不变，观察编译期和运行期�
 **选图建议：** 同图分区表示域的层次结构和执行进度；分别标注共享时间、局部进度、约束窗口，避免把层级连接误读成数据通路。
 
 </details>
+
+### F3：消息转发与可见时间约束交接示意
+
+[![Ossim F3：上端消息沿sender endpoint→hub→receiver endpoint，底部域堆标出tx/relay/rx安装、到期和移除。](../gallery/assets/arxiv-2026-ossim-F3-be7ea1c4d8ae96cc.png)](../gallery/papers/arxiv-2026-ossim.md#f3)
+
+*样本外原图 · arXiv v1 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-ossim.md#f3) · [原文](https://arxiv.org/pdf/2611.29173v1#page=7)*
+
+**先看图：** 为什么4a要在4b之前？红箭头都是实际传输的数据吗？
+
+<details><summary>核对答案与画法</summary>
+
+§6.1–6.2：hub负责路由、转发和通信模型，端口只提供连接与中继接口；绿色实线箭头是IPC消息，红箭头是vtime控制；黑色小箭头指向域时间约束的最小堆节点，灰色大箭头表示堆的状态变化。发送端先装tx，到期转发；4a在接收域安装下一可见时间的relay约束之后，4b才移除发送域原约束，避免在途消息没有任何域时间限制、仿真进度越过交付时间。7a/7b同类交接在接收端。编号是条件步骤，非固定周期或测量分解；不代表真实网络必须零丢包、物理拓扑只有一跳或所有消息延迟相同。
+
+**选图建议：** 用不同线型分离数据和控制，附同一事务的前后约束状态；关键顺序写成先安装新约束、再释放旧约束，避免只画消息方向。
+
+</details>
+
+### F4：多主机仿真生命周期与内核数据平面
+
+[![Ossim F4：左侧目标配置与YAML，中间controller和两个worker，右侧两宿主的用户态、内核代理hub、跨机IPC及vtime同步。](../gallery/assets/arxiv-2026-ossim-F4-a8abe892642405a5.png)](../gallery/papers/arxiv-2026-ossim.md#f4)
+
+*样本外原图 · arXiv v1 物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-ossim.md#f4) · [原文](https://arxiv.org/pdf/2611.29173v1#page=8)*
+
+**先看图：** 图中两个host是不是两台被模拟的目标服务器？controller是否转发所有模拟消息？
+
+<details><summary>核对答案与画法</summary>
+
+§7.1–7.2：左边配置声明逻辑VM/NIC/hub及其物理放置，图中host-0/host-1是运行仿真的宿主；上方controller/worker负责准备、声明、实例化、执行（实例化通过所有worker就绪的prepare/commit barrier）。绿色是内核IPC，红色是vtime同步，运行时worker内核直接交换frontier更新和带可见时间的消息，而不是经过controller。跨主机hub有Home与Member及proxy endpoint，消息经可靠宿主TCP，模型自身丢包语义仍可保留。§7.2可在客体启动时暂不做vtime同步，ROI之前再同步；本图不证明每段运行都准确、宿主消息带宽或实际网络时延。
+
+**选图建议：** 同时展示目标声明、宿主部署、控制平面与数据平面；用颜色区分消息与时间同步，不把部署流程编号误读成每次请求路径。
+
+</details>

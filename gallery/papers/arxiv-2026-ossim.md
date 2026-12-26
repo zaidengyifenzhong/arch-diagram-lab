@@ -6,7 +6,7 @@
 
 [精确PDF](https://arxiv.org/pdf/2611.29173v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2611.29173v1) · [DOI](https://doi.org/10.48550/arXiv.2611.29173)。14页、702,231字节，SHA-256 `4e38ca04fc4ab36265fa1568fa74240a657e12dc9eee02ff55f88c4824ab342b`。arXiv版本页标题含Extended Version；不混用短版或声明正式会议身份。
 
-[图号导航 F1](#f1) · [F2](#f2) · [原文F3 p7](https://arxiv.org/pdf/2611.29173v1#page=7) · [原文F4 p8](https://arxiv.org/pdf/2611.29173v1#page=8) · [原文F5–F6](https://arxiv.org/pdf/2611.29173v1#page=10)（实验轨待独立整理）。
+[图号导航 F1](#f1) · [F2](#f2) · [F3 可见时间交接](#f3) · [F4 多机控制与数据平面](#f4) · [原文F5–F6](https://arxiv.org/pdf/2611.29173v1#page=10)（实验轨待独立整理）。
 
 ## F1
 
@@ -35,3 +35,31 @@
 署名：Yiliang Wan, Jonas Kaufmann, Yihan Yang, Chaoyi Ruan, Haifeng Sun, Antoine Kaufmann, Jialin Li. Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation. arXiv:2611.29173v1, 22 November 2026, 14-page extended version; PDF title omits Extended Version. DOI: https://doi.org/10.48550/arXiv.2611.29173. Source: https://arxiv.org/pdf/2611.29173v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and diagram boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[316, 73, 563, 251]` PDF点；432 dpi；1482×1068；PNG SHA-256 `4f099a22c56bb1ef80b9edfac6d660ffa0b684a8061ec41899b6d2f3d4313abf`。
+
+## F3
+
+**非实验图 · 消息转发与可见时间约束交接示意**
+
+![Ossim F3：上端消息沿sender endpoint→hub→receiver endpoint，底部域堆标出tx/relay/rx安装、到期和移除。](../assets/arxiv-2026-ossim-F3-be7ea1c4d8ae96cc.png)
+
+[原文物理 p7](https://arxiv.org/pdf/2611.29173v1#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [精选读法](../../docs/design-data-paths.md#ossim-live-modeled-time)
+
+§6.1–6.2：hub负责路由、转发和通信模型，端口只提供连接与中继接口；绿色实线箭头是IPC消息，红箭头是vtime控制；黑色小箭头指向域时间约束的最小堆节点，灰色大箭头表示堆的状态变化。发送端先装tx，到期转发；4a在接收域安装下一可见时间的relay约束之后，4b才移除发送域原约束，避免在途消息没有任何域时间限制、仿真进度越过交付时间。7a/7b同类交接在接收端。编号是条件步骤，非固定周期或测量分解；不代表真实网络必须零丢包、物理拓扑只有一跳或所有消息延迟相同。
+
+署名：Yiliang Wan, Jonas Kaufmann, Yihan Yang, Chaoyi Ruan, Haifeng Sun, Antoine Kaufmann, Jialin Li. Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation. arXiv:2611.29173v1, 22 November 2026, 14-page extended version; PDF title omits Extended Version. DOI: https://doi.org/10.48550/arXiv.2611.29173. Source: https://arxiv.org/pdf/2611.29173v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and diagram boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[75, 70, 273, 219]` PDF点；432 dpi；1188×894；PNG SHA-256 `be7ea1c4d8ae96cc1cf4b2df9ae7b6807b38433a482540a18077faac07273b02`。
+
+## F4
+
+**非实验图 · 多主机仿真生命周期与内核数据平面**
+
+![Ossim F4：左侧目标配置与YAML，中间controller和两个worker，右侧两宿主的用户态、内核代理hub、跨机IPC及vtime同步。](../assets/arxiv-2026-ossim-F4-a8abe892642405a5.png)
+
+[原文物理 p8](https://arxiv.org/pdf/2611.29173v1#page=8) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [精选读法](../../docs/design-data-paths.md#ossim-live-modeled-time)
+
+§7.1–7.2：左边配置声明逻辑VM/NIC/hub及其物理放置，图中host-0/host-1是运行仿真的宿主；上方controller/worker负责准备、声明、实例化、执行（实例化通过所有worker就绪的prepare/commit barrier）。绿色是内核IPC，红色是vtime同步，运行时worker内核直接交换frontier更新和带可见时间的消息，而不是经过controller。跨主机hub有Home与Member及proxy endpoint，消息经可靠宿主TCP，模型自身丢包语义仍可保留。§7.2可在客体启动时暂不做vtime同步，ROI之前再同步；本图不证明每段运行都准确、宿主消息带宽或实际网络时延。
+
+署名：Yiliang Wan, Jonas Kaufmann, Yihan Yang, Chaoyi Ruan, Haifeng Sun, Antoine Kaufmann, Jialin Li. Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation. arXiv:2611.29173v1, 22 November 2026, 14-page extended version; PDF title omits Extended Version. DOI: https://doi.org/10.48550/arXiv.2611.29173. Source: https://arxiv.org/pdf/2611.29173v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and diagram boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
+
+裁框：`[51, 72, 559, 218]` PDF点；432 dpi；3048×876；PNG SHA-256 `a8abe892642405a5095e429d56e634349210926aa00ba022434bdc9e07bd01af`。

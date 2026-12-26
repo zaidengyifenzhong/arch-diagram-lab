@@ -8737,6 +8737,52 @@
       "attribution": "Yiliang Wan, Jonas Kaufmann, Yihan Yang, Chaoyi Ruan, Haifeng Sun, Antoine Kaufmann, Jialin Li. Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation. arXiv:2611.29173v1, 22 November 2026, 14-page extended version; PDF title omits Extended Version. DOI: https://doi.org/10.48550/arXiv.2611.29173. Source: https://arxiv.org/pdf/2611.29173v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and diagram boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "Ossim F2：root domain含ns-3和两个VM gang，内有progress/event约束，右上角示意各vtask可在skew bound内前进。",
       "source_note": "§4.1–4.2：live vtask的vtime由实际执行及映射推进，modeled vtask则由模型逻辑报告进度；宿主线程运行本身不自动推进model-driven vtime。左图层次是调度domain及其约束堆；min-heap最小约束决定domain vtime，成员最多在配置的skew bound内独立推进。右上Dispatch Timeline以physical time为横轴、vtime为纵轴，红蓝live gang与绿色modeled ns-3的推进及报告行为不同；红蓝平段为受约束抢占，绿虚线区分idle／forward vtime／report Δvtime。它是示意，不是测量所得时间序列。暂不活跃vtask移除progress node且保留vtime，定时唤醒由event node记录时间再恢复。正文§8.3要求skew bound与最小交互延迟相匹配；图本身不证明任意bound都准确。"
+    },
+    {
+      "id": "arxiv-2026-ossim-F3-be7ea1c4d8ae96cc",
+      "asset": "assets/arxiv-2026-ossim-F3-be7ea1c4d8ae96cc.png",
+      "paper_id": "arxiv-2026-ossim",
+      "paper_short": "Ossim · arXiv v1 · 样本外补充",
+      "paper_title": "Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "消息转发与可见时间约束交接示意",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 1188,
+      "height": 894,
+      "source_url": "https://arxiv.org/pdf/2611.29173v1",
+      "source_page_url": "https://arxiv.org/pdf/2611.29173v1#page=7",
+      "source_version": "arXiv:2611.29173v1, 22 November 2026, 14-page extended version; PDF title omits Extended Version",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and diagram boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Yiliang Wan, Jonas Kaufmann, Yihan Yang, Chaoyi Ruan, Haifeng Sun, Antoine Kaufmann, Jialin Li. Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation. arXiv:2611.29173v1, 22 November 2026, 14-page extended version; PDF title omits Extended Version. DOI: https://doi.org/10.48550/arXiv.2611.29173. Source: https://arxiv.org/pdf/2611.29173v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and diagram boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Ossim F3：上端消息沿sender endpoint→hub→receiver endpoint，底部域堆标出tx/relay/rx安装、到期和移除。",
+      "source_note": "§6.1–6.2：hub负责路由、转发和通信模型，端口只提供连接与中继接口；绿色实线箭头是IPC消息，红箭头是vtime控制；黑色小箭头指向域时间约束的最小堆节点，灰色大箭头表示堆的状态变化。发送端先装tx，到期转发；4a在接收域安装下一可见时间的relay约束之后，4b才移除发送域原约束，避免在途消息没有任何域时间限制、仿真进度越过交付时间。7a/7b同类交接在接收端。编号是条件步骤，非固定周期或测量分解；不代表真实网络必须零丢包、物理拓扑只有一跳或所有消息延迟相同。"
+    },
+    {
+      "id": "arxiv-2026-ossim-F4-a8abe892642405a5",
+      "asset": "assets/arxiv-2026-ossim-F4-a8abe892642405a5.png",
+      "paper_id": "arxiv-2026-ossim",
+      "paper_short": "Ossim · arXiv v1 · 样本外补充",
+      "paper_title": "Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "多主机仿真生命周期与内核数据平面",
+      "category": "非实验图",
+      "pdf_page": 8,
+      "width": 3048,
+      "height": 876,
+      "source_url": "https://arxiv.org/pdf/2611.29173v1",
+      "source_page_url": "https://arxiv.org/pdf/2611.29173v1#page=8",
+      "source_version": "arXiv:2611.29173v1, 22 November 2026, 14-page extended version; PDF title omits Extended Version",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and diagram boundaries retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Yiliang Wan, Jonas Kaufmann, Yihan Yang, Chaoyi Ruan, Haifeng Sun, Antoine Kaufmann, Jialin Li. Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation. arXiv:2611.29173v1, 22 November 2026, 14-page extended version; PDF title omits Extended Version. DOI: https://doi.org/10.48550/arXiv.2611.29173. Source: https://arxiv.org/pdf/2611.29173v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and diagram boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Ossim F4：左侧目标配置与YAML，中间controller和两个worker，右侧两宿主的用户态、内核代理hub、跨机IPC及vtime同步。",
+      "source_note": "§7.1–7.2：左边配置声明逻辑VM/NIC/hub及其物理放置，图中host-0/host-1是运行仿真的宿主；上方controller/worker负责准备、声明、实例化、执行（实例化通过所有worker就绪的prepare/commit barrier）。绿色是内核IPC，红色是vtime同步，运行时worker内核直接交换frontier更新和带可见时间的消息，而不是经过controller。跨主机hub有Home与Member及proxy endpoint，消息经可靠宿主TCP，模型自身丢包语义仍可保留。§7.2可在客体启动时暂不做vtime同步，ROI之前再同步；本图不证明每段运行都准确、宿主消息带宽或实际网络时延。"
     }
   ],
   "paper_objects": [
@@ -12870,7 +12916,7 @@
       "specific_object": "宿主OS协调原生VM、设备模型与网络模型的集群级仿真",
       "conditional_design_advice": "区分原生执行、模型执行与宿主OS的模拟时间管理，再画域约束。",
       "this_paper_figure_sequence": "F1总体架构 → F2域调度 → F3消息可见时间 → F4多机运行流程 → F5/F6实验验证。",
-      "source_ambiguity_or_scope": "14页 arXiv 扩展版，样本外；F3/F4待独立视觉核对，实验另轨。",
+      "source_ambiguity_or_scope": "14页 arXiv 扩展版，样本外；F1–F4均由同一PDF核对，实验另轨。",
       "source_examples": [
         {
           "figure_id": "F1",
@@ -12885,9 +12931,23 @@
             5
           ],
           "url": "https://arxiv.org/pdf/2611.29173v1#page=5"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://arxiv.org/pdf/2611.29173v1#page=7"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            8
+          ],
+          "url": "https://arxiv.org/pdf/2611.29173v1#page=8"
         }
       ]
     }
   ],
-  "coverage_note": "当前图库收录93篇论文的393个非实验图示条目（390个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／224条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim 共49篇／169条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录93篇论文的395个非实验图示条目（392个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／224条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim 共49篇／171条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
