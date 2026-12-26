@@ -704,3 +704,22 @@ F18 只针对 BC，纵轴为 Number of VMAs（区域数量），横轴为 VMA Si
 **数据 → 画法：** 只展示整体中关注的少数份额时，用不填满100%的堆叠柱，明确分母和其余时间未绘制；两组汇总不要混在一起。 对读 [Virtuoso F1–F21 导读](reading-virtuoso-figures.md)。
 
 </details>
+
+<a id="streamtensor-f10"></a>
+## 原图卡：StreamTensor F10：将中间缓冲区消融、RTL 生成耗时和编译内部开销分层展示
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![中间结果容量对比、RTL生成时间及StreamTensor编译时间分解三面板](../experimental/assets/micro-2025-streamtensor-F10.png)](../experimental/assets/micro-2025-streamtensor-F10.png)
+
+**F10，物理 p13，MICRO 2025 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-streamtensor.md#streamtensor-f10) · [原文](https://hanchenye.com/assets/pdfs/MICRO25_StreamTensor.pdf#page=13)。
+
+**先看图：** F10c 能否加到 F10b 总耗时？F10a 的容量是否包含模型权重？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2.1 F10a 限定单层中间结果，排除模型参数；融合后为原来的14.8%–16.8%，不是全模型容量。F10b 生成 RTL 的总时间分四类（含并行 HLS、并行 profiling 等），约1252–1548 s。F10c 展开其中 StreamTensor 编译阶段，如 GPT-2 39.8 s、Llama 63.4 s；不能再加到 F10b，否则重复计入。F10c 的 HLS_Opt 是编译内的阶段标签，不等同 F10b 的 HLS（Parallel）外部工具时间。正文强调低层阶段更耗时，不是运行目标加速器的延迟。
+
+**数据 → 画法：** 前后容量用并列柱；总耗时用绝对堆叠柱；若一个很小的成分需展开，另画同名细化面板，明确父子关系与不同单位。 对读 [StreamTensor F4 编译流程及 F5 类型契约](../gallery/papers/micro-2025-streamtensor.md#f4)。
+
+</details>

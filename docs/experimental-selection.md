@@ -288,6 +288,8 @@
 | Virtuoso F1：用部分堆叠柱区分长期与短期负载的两类虚拟内存开销 | 只展示整体中关注的少数份额时，用不填满100%的堆叠柱，明确分母和其余时间未绘制；两组汇总不要混在一起。 | [Virtuoso F1](experimental-components-continued.md#virtuoso-f1) |
 | Virtuoso F2：对数箱图同时显示典型值、尾部与异常值的累计代价 | 长尾跨越数个数量级时并列横向箱图；若少量慢请求占总成本很高，另加明确分母的贡献标注，避免用样本占比代替时间占比。 | [Virtuoso F2](experimental-sensitivity-reliability.md#virtuoso-f2) |
 | Virtuoso F3：用有序基准点列展示实机页表遍历延迟跨度 | 比较多个不同对象的有序分布可用连接点列突出跨度，不要把排名误作连续物理量；如需内存强度相关性，应另给有定量横轴的散点。 | [Virtuoso F3](experimental-sensitivity-reliability.md#virtuoso-f3) |
+| StreamTensor F9：按模型和输入输出长度比较绝对能效 | 同一实验变量跨不同模型用小多图分组柱；标出每面板相同/不同纵轴，用实际单位读性能，避免只挑胜出模型。 | [StreamTensor F9](experimental-cost-continued.md#streamtensor-f9) |
+| StreamTensor F10：将中间缓冲区消融、RTL 生成耗时和编译内部开销分层展示 | 前后容量用并列柱；总耗时用绝对堆叠柱；若一个很小的成分需展开，另画同名细化面板，明确父子关系与不同单位。 | [StreamTensor F10](experimental-components-continued.md#streamtensor-f10) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

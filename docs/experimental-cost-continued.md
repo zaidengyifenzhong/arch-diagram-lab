@@ -725,3 +725,22 @@ F10 上图为 L2 TLB 每千指令未命中数 MPKI，下图为页表遍历 PTW l
 **数据 → 画法：** 参数扫描时标明保持恒定的总工作量、变动的组成和归一化基线；少量点宜保留可见标记，不用无依据的精确模型外推。 对读[同版本机制图 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)与[整篇导读](reading-virtuoso-figures.md)。
 
 </details>
+
+<a id="streamtensor-f9"></a>
+## 原图卡：StreamTensor F9：按模型和输入输出长度比较绝对能效
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Qwen、Llama、Gemma 三面板不同输入输出长度下的 tokens/J](../experimental/assets/micro-2025-streamtensor-F9.png)](../experimental/assets/micro-2025-streamtensor-F9.png)
+
+**F9，物理 p13，MICRO 2025 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-streamtensor.md#streamtensor-f9) · [原文](https://hanchenye.com/assets/pdfs/MICRO25_StreamTensor.pdf#page=13)。
+
+**先看图：** 三组柱子能直接比较视觉高度吗？什么模型显示不同趋势？
+
+<details><summary>核对答案与选图建议</summary>
+
+每个面板用同一组 [Input Length:Output Length]，蓝色作者方案、红色 A100，单位 tokens/J（越高越好；虽标在横轴文字里，柱高表示该量），不是相对 A100 的倍率；Gemma 面板最高刻度0.25，另两幅0.4。§6.2 报告 Qwen、Gemma 分别最高1.99×、1.59×，Llama 面板蓝柱低于红柱；正文关联 F10a 更大的中间结果与更保守 FIFO sizing，不能仅靠 F9/F10 确立单变量因果。图未给出功耗计量边界，不能假定含整机/网络。
+
+**数据 → 画法：** 同一实验变量跨不同模型用小多图分组柱；标出每面板相同/不同纵轴，用实际单位读性能，避免只挑胜出模型。 对读 [StreamTensor F4 编译流程及 F5 类型契约](../gallery/papers/micro-2025-streamtensor.md#f4)。
+
+</details>

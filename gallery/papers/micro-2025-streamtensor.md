@@ -4,7 +4,7 @@
 
 研究对象：编译器、语言与中间表示 / 流式张量编译器与itensor IR
 
-本页仅显示以下非实验图，不包含原论文全部图组。混合图在子图分离复核完成前暂不收录。
+本页仅显示以下非实验图，不包含原论文全部图组。[F9–F10 实验原图](../../experimental/credits-micro-2025-streamtensor.md) 已收录，使用与 F1–F8 相同 SHA-256 的16页 PDF；至此该版本10幅 Figure 已完整按双轨归类。
 
 版本许可依据：[来源](https://hanchenye.com/assets/pdfs/MICRO25_StreamTensor.pdf#page=1)。源PDF SHA256：`7e6ac34e9c492fd1c608e7b5c61db44ffc012f30b3a023eb2ae936a119008620`。PDF不随库分发。
 

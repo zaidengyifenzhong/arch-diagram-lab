@@ -7810,6 +7810,44 @@
       "dpi": 432,
       "license": "CC0-1.0",
       "review": "纵轴各基准平均 PTW latency（cycles），不同负载的点按图中次序排列；左右区域标出低/高内存强度，正文举 I/O 39 cycles 与 SSSP 超180 cycles。横轴不是时间，也没有每点实际内存强度数值；连接线不能建立连续剂量响应。图注明确53个应用，正文称45个，保留原图不替作者统一计数。"
+    },
+    {
+      "id": "micro-2025-streamtensor-f9",
+      "source_id": "micro-2025-streamtensor",
+      "figure": "F9",
+      "physical_page": 13,
+      "asset": "assets/micro-2025-streamtensor-F9.png",
+      "sha256": "ec75eced36d1764d9e59c528a6cf8268e16aaafebf91d1fe465c9eb8be68e53b",
+      "width": 2898,
+      "height": 846,
+      "crop_box_pdf_points": [
+        65,
+        85,
+        548,
+        226
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "每个面板用同一组 [Input Length:Output Length]，蓝色作者方案、红色 A100，单位 tokens/J（越高越好；虽标在横轴文字里，柱高表示该量），不是相对 A100 的倍率；Gemma 面板最高刻度0.25，另两幅0.4。§6.2 报告 Qwen、Gemma 分别最高1.99×、1.59×，Llama 面板蓝柱低于红柱；正文关联 F10a 更大的中间结果与更保守 FIFO sizing，不能仅靠 F9/F10 确立单变量因果。图未给出功耗计量边界，不能假定含整机/网络。"
+    },
+    {
+      "id": "micro-2025-streamtensor-f10",
+      "source_id": "micro-2025-streamtensor",
+      "figure": "F10",
+      "physical_page": 13,
+      "asset": "assets/micro-2025-streamtensor-F10.png",
+      "sha256": "8053cda86304ffc49cedfbebfc6f30885eb8bf137f974b4eec848047ab7e0e3d",
+      "width": 2898,
+      "height": 924,
+      "crop_box_pdf_points": [
+        66,
+        264,
+        549,
+        418
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2.1 F10a 限定单层中间结果，排除模型参数；融合后为原来的14.8%–16.8%，不是全模型容量。F10b 生成 RTL 的总时间分四类（含并行 HLS、并行 profiling 等），约1252–1548 s。F10c 展开其中 StreamTensor 编译阶段，如 GPT-2 39.8 s、Llama 63.4 s；不能再加到 F10b，否则重复计入。F10c 的 HLS_Opt 是编译内的阶段标签，不等同 F10b 的 HLS（Parallel）外部工具时间。正文强调低层阶段更耗时，不是运行目标加速器的延迟。"
     }
   ],
   "sources": {
@@ -9231,6 +9269,23 @@
       "modifications": "Complete F8–F10 boundaries cropped and rasterized at 432 dpi, labels and axes unchanged; captions excluded. Complete F11–F13 images at 432 dpi; remove captions only, preserve scales and labels. Complete F14–F16 cropped and rasterized at 432 dpi; labels and axes unchanged; total captions excluded. Complete F17–F21 cropped and rasterized at 432 dpi; captions excluded; no content edits. F1–F3 完整统计图裁切，排除总图注。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "micro-2025-streamtensor": {
+      "title": "StreamTensor: Make Tensors Stream in Dataflow Accelerators for LLMs",
+      "authors": [
+        "Hanchen Ye",
+        "Deming Chen"
+      ],
+      "version": "16-page author-hosted MICRO 2025 conference-layout PDF, identical SHA-256 to selected F1–F8",
+      "doi": "10.1145/3725843.3762817",
+      "url": "https://hanchenye.com/assets/pdfs/MICRO25_StreamTensor.pdf",
+      "bytes": 1604419,
+      "sha256": "7e6ac34e9c492fd1c608e7b5c61db44ffc012f30b3a023eb2ae936a119008620",
+      "license_evidence": "Exact PDF p1 CC BY 4.0 notice; p13 F9/F10 ordinary statistical comparisons, §6.2 and §6.2.1–2 checked. No third-party figure exception observed.",
+      "modifications": "F9 and F10 whole figure crops at 432dpi, retain all panels and legends, no captions.",
+      "provenance_type": "author_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence_page": 1
     }
   }
 }
