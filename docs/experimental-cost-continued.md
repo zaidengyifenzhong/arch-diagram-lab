@@ -1029,3 +1029,60 @@ F10 上图为 L2 TLB 每千指令未命中数 MPKI，下图为页表遍历 PTW l
 **数据 → 画法：** 用同一输入轴的两面板并排展示端到端与中间机制指标；若消融只覆盖某指标，应在图注声明缺失的端到端对照。 同版机制图：[F4总体、F6度数过滤、F8虚拟化与F9 NUMA](../gallery/papers/isca-2026-revelator.md)。
 
 </details>
+
+<a id="pccheck-f1"></a>
+## 原图卡：PCcheck F1 · 检查点频率的两难：无故障减速与故障恢复时间
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BLOOM-7B checkpoint interval 对数减速柱与恢复秒数折线](../experimental/assets/asplos-2025-pccheck-F1.png)](../experimental/assets/asplos-2025-pccheck-F1.png)
+
+**F1，物理 p1，ASPLOS 2025 作者托管会议排版 PDF（同非实验图），固定样本，实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2025-pccheck.md#pccheck-f1) · [原文](https://anakli.inf.ethz.ch/papers/PCcheck_asplos25.pdf#page=1)。
+
+**先看图：** 左轴和右轴分别回答什么问题？间隔增大为什么柱降低但线提高？
+
+<details><summary>核对答案与选图建议</summary>
+
+§1：A100-40GB GPU cluster 的 BLOOM-7B，比 CheckFreq 和 Gemini 相对于不开启检查点的训练 throughput slowdown（左轴对数）；柱来自无故障训练，灰线右轴是发生故障时恢复时间（秒），不是同一实验的互斥时间构成。频率越高越容易造成并发检查点等待，频率越低越可能重算更多训练状态。间隔为迭代次数，不是直接经过的秒数；灰线和柱不能相加或直接比较高度。
+
+**数据 → 画法：** 当同一控制变量带来相反的两种效果，可用对数柱和右轴线，但必须说明双轴两项实验的条件与单位，或用两幅共享横轴的图。 同版机制图：[F3–F7 检查点时序、系统架构与分块流水](../gallery/papers/asplos-2025-pccheck.md#图号导航)。
+
+</details>
+
+<a id="pccheck-f2"></a>
+## 原图卡：PCcheck F2 · 故障轨迹下的有效训练吞吐与检查点间隔
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BLOOM-7B goodput 对比三系统和理想基线折线](../experimental/assets/asplos-2025-pccheck-F2.png)](../experimental/assets/asplos-2025-pccheck-F2.png)
+
+**F2，物理 p2，ASPLOS 2025 作者托管会议排版 PDF（同非实验图），固定样本，实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2025-pccheck.md#pccheck-f2) · [原文](https://anakli.inf.ethz.ch/papers/PCcheck_asplos25.pdf#page=2)。
+
+**先看图：** 为什么理想线也随检查点间隔增加而降低？图里的 batches/sec 与 F1 的减速比相同吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§1：利用 André 等采集的Google Cloud 64 A100 spot VM 16小时资源可用性轨迹，考察BLOOM-7B选择不同间隔的goodput；不是直接以图中每点重新部署64块GPU的现场测量。Goodput定义为扣除故障后重算批次的有效每秒批次；ideal 不为保存checkpoint停顿，但仍需在资源变化时回滚，因此随着间隔增大重算成本仍存在。CheckFreq/Gemini在文中达到理想峰值的66%与58%；100迭代端点两基线画到0以下，这是源图中轨迹回放估算值，§5.2.3 的 (T−恢复时间)/迭代时间/T 可能为负，不能解作物理上负的训练批次吞吐。PCcheck中间间隔优势不能推断每种模型的最优间隔。与F1无故障slowdown分母完全不同。
+
+**数据 → 画法：** 有恢复成本与正常运行开销的折线应展示理论上限的假设，并报告轨迹来源和goodput对重算的处理；不把理想曲线误解为无任何故障。 同版机制图：[F3–F7 检查点时序、系统架构与分块流水](../gallery/papers/asplos-2025-pccheck.md#图号导航)。
+
+</details>
+
+<a id="pccheck-f8"></a>
+## 原图卡：PCcheck F8 · 无故障训练吞吐的六模型小多图与上限
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六个模型在不同检查点间隔的成组柱和无checkpoint黑线](../experimental/assets/asplos-2025-pccheck-F8.png)](../experimental/assets/asplos-2025-pccheck-F8.png)
+
+**F8，物理 p10，ASPLOS 2025 作者托管会议排版 PDF（同非实验图），固定样本，实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2025-pccheck.md#pccheck-f8) · [原文](https://anakli.inf.ethz.ch/papers/PCcheck_asplos25.pdf#page=10)。
+
+**先看图：** 为什么各面板黑线不等高，Gemini只出现在最后两个模型？PCcheck-4-2的数字表示什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1/§5.2.1：SSD、A100 GPU，无故障，真实系统训练，每组运行3次平均；VGG16、Transformer-XL、BERT、OPT-1.3B单GPU，OPT-2.7B与BLOOM-7B分别2和6 VM流水并行。Gemini是作者按论文描述实现的分布式基线，只在分布式模型绘制。PCcheck N-p 为并发检查点数N及每检查点并行线程数p，DRAM按2倍检查点大小配置。横轴间隔每1–100迭代，纵轴训练iterations/sec；黑线为各模型无checkpoint吞吐，不是六模型共享的数值。正文OPT-1.3B每50迭代的 slowdown 分别PCcheck 1.02×、GPM 1.9×、CheckFreq 1.17×。频繁checkpoint时所有系统远离黑线，不能声称并发完全消除开销。
+
+**数据 → 画法：** 绝对吞吐跨量级的多应用分面各用真实单位、上限线与配置标记；不同应用无法跑的基线明确缺项，不补零。与故障goodput另图对照。 同版机制图：[F3–F7 检查点时序、系统架构与分块流水](../gallery/papers/asplos-2025-pccheck.md#图号导航)。
+
+</details>

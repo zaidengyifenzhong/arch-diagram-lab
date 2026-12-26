@@ -8722,6 +8722,63 @@
       "dpi": 432,
       "license": "CC0-1.0",
       "review": "§7.1：8 NUMA节点64核模拟，30个Google server trace mixes，spillover为应用分配在其dominant node之外的页面比例，非链路利用率。左图是Revelator Hints ON相对SpOT应用速度，0%约1.20×、50%约1.08×；右图是各方法隐藏PTW延迟份额（不是归一化应用速度），Hints在20%附近激活，开启时可在高溢出下保留约85–95%的隐藏份额。左图没有单独的Hints OFF应用速度线，不能从右图百分比推断开关的应用加速差。20%虚线联系F9节点概率阈值，不能解释为物理互连负载。"
+    },
+    {
+      "id": "asplos-2025-pccheck-f1",
+      "source_id": "asplos-2025-pccheck",
+      "figure": "F1",
+      "physical_page": 1,
+      "asset": "assets/asplos-2025-pccheck-F1.png",
+      "sha256": "b3c02fe492e81422fc86db673949e45c4a151fc12ae417794377f934df2048b3",
+      "width": 1470,
+      "height": 576,
+      "crop_box_pdf_points": [
+        316,
+        157,
+        561,
+        253
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§1：A100-40GB GPU cluster 的 BLOOM-7B，比 CheckFreq 和 Gemini 相对于不开启检查点的训练 throughput slowdown（左轴对数）；柱来自无故障训练，灰线右轴是发生故障时恢复时间（秒），不是同一实验的互斥时间构成。频率越高越容易造成并发检查点等待，频率越低越可能重算更多训练状态。间隔为迭代次数，不是直接经过的秒数；灰线和柱不能相加或直接比较高度。"
+    },
+    {
+      "id": "asplos-2025-pccheck-f2",
+      "source_id": "asplos-2025-pccheck",
+      "figure": "F2",
+      "physical_page": 2,
+      "asset": "assets/asplos-2025-pccheck-F2.png",
+      "sha256": "786b332214055abcc98ad8b283acb18b359f7e4783f7fc11a37ce032735b3970",
+      "width": 1458,
+      "height": 756,
+      "crop_box_pdf_points": [
+        316,
+        70,
+        559,
+        196
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§1：利用 André 等采集的Google Cloud 64 A100 spot VM 16小时资源可用性轨迹，考察BLOOM-7B选择不同间隔的goodput；不是直接以图中每点重新部署64块GPU的现场测量。Goodput定义为扣除故障后重算批次的有效每秒批次；ideal 不为保存checkpoint停顿，但仍需在资源变化时回滚，因此随着间隔增大重算成本仍存在。CheckFreq/Gemini在文中达到理想峰值的66%与58%；100迭代端点两基线画到0以下，这是源图中轨迹回放估算值，§5.2.3 的 (T−恢复时间)/迭代时间/T 可能为负，不能解作物理上负的训练批次吞吐。PCcheck中间间隔优势不能推断每种模型的最优间隔。与F1无故障slowdown分母完全不同。"
+    },
+    {
+      "id": "asplos-2025-pccheck-f8",
+      "source_id": "asplos-2025-pccheck",
+      "figure": "F8",
+      "physical_page": 10,
+      "asset": "assets/asplos-2025-pccheck-F8.png",
+      "sha256": "c9d156f0eccc713851c2a16417441df8e9cf776739f0e86b1b3b1fe132ceb2e0",
+      "width": 3042,
+      "height": 1488,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        560,
+        318
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1/§5.2.1：SSD、A100 GPU，无故障，真实系统训练，每组运行3次平均；VGG16、Transformer-XL、BERT、OPT-1.3B单GPU，OPT-2.7B与BLOOM-7B分别2和6 VM流水并行。Gemini是作者按论文描述实现的分布式基线，只在分布式模型绘制。PCcheck N-p 为并发检查点数N及每检查点并行线程数p，DRAM按2倍检查点大小配置。横轴间隔每1–100迭代，纵轴训练iterations/sec；黑线为各模型无checkpoint吞吐，不是六模型共享的数值。正文OPT-1.3B每50迭代的 slowdown 分别PCcheck 1.02×、GPM 1.9×、CheckFreq 1.17×。频繁checkpoint时所有系统远离黑线，不能声称并发完全消除开销。"
     }
   ],
   "sources": {
@@ -10310,6 +10367,24 @@
       "modifications": "Whole F2/F3/F7 cropped at 432 dpi; preserve even caption/legend inconsistencies in source, numbered caption excluded, no redraw. Whole F10–F13 cropped at 432 dpi, preserve printed axes and text despite source inconsistencies, numbered caption excluded. Whole F14–F18 cropped at 432 dpi; all numbered figures F1–F18 now accounted for in two tracks.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "asplos-2025-pccheck": {
+      "title": "PCcheck: Persistent Concurrent Checkpointing for ML",
+      "authors": [
+        "Foteini Strati",
+        "Michal Friedman",
+        "Ana Klimovic"
+      ],
+      "version": "Exact 17-page ASPLOS 2025 conference-layout author PDF; same SHA as non-experimental gallery.",
+      "doi": "10.1145/3669940.3707255",
+      "url": "https://anakli.inf.ethz.ch/papers/PCcheck_asplos25.pdf",
+      "bytes": 11289252,
+      "sha256": "263bc02b09b850a99c4adabc2eb9df99606c456dbf62244ccf6a698ddb16cd61",
+      "license_evidence": "Exact PDF p1 states Creative Commons Attribution International 4.0 License. F1/F2/F8 and §§1,5.1/5.2 checked. F2 cites trace data, not a separately credited third-party figure; p1 ACM artifact badges excluded.",
+      "modifications": "Whole F1/F2/F8 cropped and rasterized at 432dpi; no badges, total captions or adjacent text.",
+      "provenance_type": "author_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence_page": 1
     }
   }
 }

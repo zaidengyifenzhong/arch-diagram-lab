@@ -10,6 +10,8 @@
 
 ## 图号导航
 
+**同版实验对读：** [F1 频率与恢复时间](../../docs/experimental-cost-continued.md#pccheck-f1) · [F2 轨迹下有效吞吐](../../docs/experimental-cost-continued.md#pccheck-f2) · [F8 无故障吞吐](../../docs/experimental-cost-continued.md#pccheck-f8)。F9–F14 待补。
+
 [F3](#f3) · [F4](#f4) · [F5](#f5) · [F6](#f6) · [F7](#f7)
 
 ## F3

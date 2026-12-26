@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 77 篇、459 张实验原图：其中固定样本论文 31 篇／220 张，样本外 46 篇／239 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的七十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 78 篇、462 张实验原图：其中固定样本论文 32 篇／223 张，样本外 46 篇／239 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的七十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -89,6 +89,7 @@
 | [Composing Distributed Computations Through Task and Kernel Fusion](credits-asplos-2025-fusion.md) | 3 |
 | [NetSparse: In-Network Acceleration of Distributed Sparse Kernels](credits-micro-2025-netsparse.md) | 12 |
 | [Revelator: Rapid Data Fetching via System-Software-Guided Hash-based Speculative Address Translation](credits-isca-2026-revelator.md) | 12 |
+| [PCcheck: Persistent Concurrent Checkpointing for ML](credits-asplos-2025-pccheck.md) | 3 |
 
 ## 图号索引（兼容原有链接）
 
@@ -1625,3 +1626,14 @@
 
 <a id="revelator-f18"></a>
 - [F18 · 物理 p13](credits-isca-2026-revelator.md#revelator-f18)
+
+### [PCcheck: Persistent Concurrent Checkpointing for ML](credits-asplos-2025-pccheck.md)
+
+<a id="pccheck-f1"></a>
+- [F1 · 物理 p1](credits-asplos-2025-pccheck.md#pccheck-f1)
+
+<a id="pccheck-f2"></a>
+- [F2 · 物理 p2](credits-asplos-2025-pccheck.md#pccheck-f2)
+
+<a id="pccheck-f8"></a>
+- [F8 · 物理 p10](credits-asplos-2025-pccheck.md#pccheck-f8)
