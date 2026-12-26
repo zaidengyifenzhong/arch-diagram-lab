@@ -611,3 +611,117 @@ F11 纵轴为相对于单 pass 原始 OpenGL 方案的 speedup，范围 0.7–1.
 **数据 → 画法：** 跨规模场景的挑战与收益并排图要标各场景规模和保持条件；右轴截断时明确1倍基线，不能通过柱像素高度比绝对速度比。 对读同源 [F12 整体微架构](../gallery/papers/hpca-2025-vrpipe.md#f12)、[F13 提前终止](../gallery/papers/hpca-2025-vrpipe.md#f13) 与 [F14 合并](../gallery/papers/hpca-2025-vrpipe.md#f14)。
 
 </details>
+
+<a id="xtask-f1"></a>
+## 原图卡：XTask · OpenMP 实现的对数绝对执行时间
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![九个 BOTS 工作负载的 GOMP LOMP XLOMP 绝对秒数](../experimental/assets/ipdps2025-xtask-F1.png)](../experimental/assets/ipdps2025-xtask-F1.png)
+
+**F1，物理 p2，arXiv:2502.05293v2，固定样本，独立预印本实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2025-xtask.md#xtask-f1) · [原文](https://arxiv.org/pdf/2502.05293v2#page=2)。
+
+**先看图：** FIB 的 GOMP 柱很高，这是否意味着 GOMP 在所有应用中都慢同样倍数？
+
+<details><summary>核对答案与选图建议</summary>
+
+§II 以192线程运行九个 BOTS workload。FIB GOMP 标9670s，LOMP 10s、XLOMP 2s；SORT 则分别标202、66、62s，差距明显不同。纵轴为对数秒，越低越好；同图标注数值有四舍五入。当前图比较运行时实现，不是相同任务数的每任务延迟，也不是所有场景的平均 speedup。
+
+**数据 → 画法：** 跨数量级绝对时间用 log y 并标出真实单位和线程数，结合各 workload 不要只挑最大差距。 对读 [同源 F2 队列组织原图](../gallery/papers/ipdps2025-xtask.md#f2)，区分软件任务队列和实机计时。
+
+</details>
+
+<a id="xtask-f3"></a>
+## 原图卡：XTask · 每线程状态时间与任务计数对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Fib Sort 每个线程的堆叠状态时长和生成、执行任务计数](../experimental/assets/ipdps2025-xtask-F3.png)](../experimental/assets/ipdps2025-xtask-F3.png)
+
+**F3，物理 p5，arXiv:2502.05293v2，固定样本，独立预印本实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2025-xtask.md#xtask-f3) · [原文](https://arxiv.org/pdf/2502.05293v2#page=5)。
+
+**先看图：** 左图标时间，彩色块真的代表按时间先后执行吗？右图红线又表示什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-A 说明左侧每个横条汇总192线程之一在 TASK、GOMP_TASK（创建）、TASKWAIT、BARRIER、STALL 的状态累积时长，颜色从左向右排布并非逐事件 trace；右侧蓝/绿分别是生成/执行任务数量，标 Max/Min。Fib 任务数约867M、Sort约13.7M，不同分母；正文导入 XGOMPTB，F3 图注明确 XGOMP，此处保留版本表述差异。对同一状态和同一任务量解释负载不均，不把计数差直接等同耗时差。
+
+**数据 → 画法：** 想对照时间构成与工作量分布时可对齐线程顺序并列两组横条，明确累计统计还是实际事件时序，避免用“Timeline”误导。 对读 [同源 F2 队列组织原图](../gallery/papers/ipdps2025-xtask.md#f2)，区分软件任务队列和实机计时。
+
+</details>
+
+<a id="xtask-f4"></a>
+## 原图卡：XTask · 五个运行时与两个新增变体的绝对时间
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BOTS 九负载五种 OpenMP 实现执行时间](../experimental/assets/ipdps2025-xtask-F4.png)](../experimental/assets/ipdps2025-xtask-F4.png)
+
+**F4，物理 p7，arXiv:2502.05293v2，固定样本，独立预印本实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2025-xtask.md#xtask-f4) · [原文](https://arxiv.org/pdf/2502.05293v2#page=7)。
+
+**先看图：** 为什么看 F4 的短柱时仍要同时保留 F1 的原基线？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-A 明确每柱是5次192线程运行的平均，按任务大小从小到大排列负载。图中包含 GOMP、XGOMP（改队列）、XGOMPTB（加分布式 tree barrier）、LOMP、XLOMP 五种实现。F1 和 F4 的原基线显示相近/相同标签，但仅由显示舍入值不能证明两图取自同一次运行。F4 的绝对秒分母可用于对照 F5 的 speedup，不把 XLOMP 当成在 XGOMP 上进一步搭建的新变体。
+
+**数据 → 画法：** 消融与外部基线可放同一分组图；如果复用前图的原基线，保留 workload 顺序、图例与计量单位。 对读 [同源 F2 队列组织原图](../gallery/papers/ipdps2025-xtask.md#f2)，区分软件任务队列和实机计时。
+
+</details>
+
+<a id="xtask-f5"></a>
+## 原图卡：XTask · 大数量级基线加速与配对消融
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![XGOMP 及 XGOMPTB 相对 GOMP 的加速倍数](../experimental/assets/ipdps2025-xtask-F5.png)](../experimental/assets/ipdps2025-xtask-F5.png)
+
+**F5，物理 p8，arXiv:2502.05293v2，固定样本，独立预印本实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2025-xtask.md#xtask-f5) · [原文](https://arxiv.org/pdf/2502.05293v2#page=8)。
+
+**先看图：** 1522.8× 是相对于 XGOMP 还是 GOMP？从柱高怎样读出 barrier 的边际收益？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-A 和图注明确两柱共同参照 GOMP（192线程），报告 XGOMP 最大96.5倍、XGOMPTB 最大1522.8倍。对同一 workload 若要估计加入 barrier 的进一步收益，应对两条共同基线加速比取商，而不是作差，也不是将两值再相乘。对数纵轴下较短柱仍可能超过1；不能把峰值当成所有 workload 的加速。
+
+**数据 → 画法：** 基线一致的消融 speedup 可使用对数柱与数值标签；明确共同分母和增量收益的计算方法。 对读 [同源 F2 队列组织原图](../gallery/papers/ipdps2025-xtask.md#f2)，区分软件任务队列和实机计时。
+
+</details>
+
+<a id="xtask-f6"></a>
+## 原图卡：XTask · 多负载跨 socket 线程扩展
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![九个工作负载随24、64、96、128、192线程的绝对时间扫描](../experimental/assets/ipdps2025-xtask-F6.png)](../experimental/assets/ipdps2025-xtask-F6.png)
+
+**F6，物理 p9，arXiv:2502.05293v2，固定样本，独立预印本实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2025-xtask.md#xtask-f6) · [原文](https://arxiv.org/pdf/2502.05293v2#page=9)。
+
+**先看图：** 线程越多，绝对时间是否必然下降？上行与下行各小图可按像素高度直接比较吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-A 由24线程（一 socket）扩展至192线程（八 socket），比较 GOMP、XGOMP、XGOMPTB，纵轴是对数绝对秒。多数负载改进后比 GOMP 快，但同一实现线程扩展仍可能停滞或变慢。作者将非线性扩展与 work inflation、数据/任务迁移和远端访问等联系，图本身不是因果隔离实验。F4 为192线程横向比较，F6 在各负载内改变线程数和 socket 范围。
+
+**数据 → 画法：** 固定 workload 的资源扫描可用一致纵轴的小倍数折线；保留绝对耗时，不能只对所有 workload 求均值掩盖非单调。 对读 [同源 F2 队列组织原图](../gallery/papers/ipdps2025-xtask.md#f2)，区分软件任务队列和实机计时。
+
+</details>
+
+<a id="xtask-f7"></a>
+## 原图卡：XTask · 调参后最优平均值比较与误差棒
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![静态调度与两种动态负载均衡策略各 workload 最优配置执行时间](../experimental/assets/ipdps2025-xtask-F7.png)](../experimental/assets/ipdps2025-xtask-F7.png)
+
+**F7，物理 p9，arXiv:2502.05293v2，固定样本，独立预印本实验轨。** [署名与 CC BY 4.0](../experimental/credits-ipdps2025-xtask.md#xtask-f7) · [原文](https://arxiv.org/pdf/2502.05293v2#page=9)。
+
+**先看图：** BEST 是预先固定的一套参数，还是每个应用分别扫描后挑出的结果？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-B 控制四个参数，在192线程八 NUMA zone 上每个配置运行10次，选各应用各策略最优平均，与 XGOMPTB 静态负载均衡比较（Table I 给配置）。F7 显示最优结果而非同一默认配置；Fib 的 NA-RP 11.6s 相较静态8.56s 更慢，NA-WS 8.45s 接近基线，作者称除 Fib 外普遍受益。NQueens 有较明显误差棒，正文未给清楚统一的统计区间口径，因此不自行称其为某种 CI。
+
+**数据 → 画法：** 最优调参比较必须公开搜索空间、每工作负载参数与重复次数，保留异常；误差棒类型不明则明确未标注。 对读 [同源 F2 队列组织原图](../gallery/papers/ipdps2025-xtask.md#f2)，区分软件任务队列和实机计时。
+
+</details>

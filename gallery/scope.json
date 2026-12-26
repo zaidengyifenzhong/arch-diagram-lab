@@ -434,7 +434,8 @@
     "hpca-2025-vrpipe-F12-7cfbf719eaea44d5",
     "hpca-2025-vrpipe-F13-17f3985615e8200d",
     "hpca-2025-vrpipe-F14-9a40d8a35f6eb5dd",
-    "hpca-2025-vrpipe-F15-295b4240d5362b53"
+    "hpca-2025-vrpipe-F15-295b4240d5362b53",
+    "ipdps2025-xtask-F2-4c10871d11bfca8c"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -473,9 +474,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 101,
-    "entries": 434,
-    "original_figure_entries": 431,
+    "papers": 102,
+    "entries": 435,
+    "original_figure_entries": 432,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [

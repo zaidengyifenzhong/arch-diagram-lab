@@ -8,11 +8,11 @@
 
 | 口径 | 篇数 |
 |---|---:|
-| 至少一个原图条目 A | 45 |
+| 至少一个原图条目 A | 46 |
 | 至少一个图号级专门导读 B | 64 |
-| 两者重叠 A∩B | 11 |
+| 两者重叠 A∩B | 12 |
 | 只有原图 | 34 |
-| 只有导读 | 53 |
+| 只有导读 | 52 |
 | 至少一种入口 A∪B | 98 |
 | 两者均无 | 2 |
 
@@ -24,20 +24,20 @@
 
 | 口径 | 篇数 |
 |---|---:|
-| 至少一个非实验原图条目 | 45 |
-| 至少一张实验原图 | 39 |
+| 至少一个非实验原图条目 | 46 |
+| 至少一张实验原图 | 40 |
 | 只有非实验原图 | 8 |
 | 只有实验原图 | 2 |
-| 两轨均有原图 | 37 |
-| 至少一轨有原图（去重） | 47 |
-| 两轨均无原图 | 53 |
-| 两轨均有原图且存在同源机制链接 | 37 |
+| 两轨均有原图 | 38 |
+| 至少一轨有原图（去重） | 48 |
+| 两轨均无原图 | 52 |
+| 两轨均有原图且存在同源机制链接 | 38 |
 
-固定样本实验原图共 290 张；以上是论文ID覆盖，不是图数、科学实验完成度或可再分发授权范围。原有 A∪B=98；如果再加入实验原图入口，则 A∪B∪实验=98。
+固定样本实验原图共 296 张；以上是论文ID覆盖，不是图数、科学实验完成度或可再分发授权范围。原有 A∪B=98；如果再加入实验原图入口，则 A∪B∪实验=98。
 
 同源对读仅要求同一 ID 下至少有一张非实验图，与实验源 PDF 的非空 SHA-256 一致；这一判断和[研究对象双轨入口](../catalog/by-object.md#experimental-by-object)的自动链接使用相同规则，不等于已经逐条证明机制与性能的因果关系。即使两条记录的 arXiv 版本号相同，文件哈希不一致或缺失时也不建立同源链接。
 
-有同源入口的固定样本：[asplos-2025-chassis](../gallery/papers/asplos-2025-chassis.md) · [asplos-2025-fusion](../gallery/papers/asplos-2025-fusion.md) · [asplos-2025-pccheck](../gallery/papers/asplos-2025-pccheck.md) · [asplos-2025-tally](../gallery/papers/asplos-2025-tally.md) · [asplos-2025-virtuoso](../gallery/papers/asplos-2025-virtuoso.md) · [asplos-2026-cxlalloc](../gallery/papers/asplos-2026-cxlalloc.md) · [asplos-2026-cxlmodel](../gallery/papers/asplos-2026-cxlmodel.md) · [asplos-2026-naylor](../gallery/papers/asplos-2026-naylor.md) · [asplos-2026-rteaal](../gallery/papers/asplos-2026-rteaal.md) · [asplos-2026-step](../gallery/papers/asplos-2026-step.md) · [atc2025-asterinas](../gallery/papers/atc2025-asterinas.md) · [dac-2024-qpilot](../gallery/papers/dac-2024-qpilot.md) · [dac-2025-mage](../gallery/papers/dac-2025-mage.md) · [dac-2025-rights](../gallery/papers/dac-2025-rights.md) · [dac-2026-sandwich](../gallery/papers/dac-2026-sandwich.md) · [dac-2026-trace](../gallery/papers/dac-2026-trace.md) · [dac-2026-zkflex](../gallery/papers/dac-2026-zkflex.md) · [hpca-2025-vrpipe](../gallery/papers/hpca-2025-vrpipe.md) · [hpca-2026-bpsf](../gallery/papers/hpca-2026-bpsf.md) · [hpca-2026-sage](../gallery/papers/hpca-2026-sage.md) · [ipdps2026-uctrace](../gallery/papers/ipdps2026-uctrace.md) · [ipdps2026-vla-quantum](../gallery/papers/ipdps2026-vla-quantum.md) · [isca-2026-chime](../gallery/papers/isca-2026-chime.md) · [isca-2026-dcc](../gallery/papers/isca-2026-dcc.md) · [isca-2026-dicephy](../gallery/papers/isca-2026-dicephy.md) · [isca-2026-grains](../gallery/papers/isca-2026-grains.md) · [isca-2026-revelator](../gallery/papers/isca-2026-revelator.md) · [micro-2025-atr](../gallery/papers/micro-2025-atr.md) · [micro-2025-loopfrog](../gallery/papers/micro-2025-loopfrog.md) · [micro-2025-modern-gpu](../gallery/papers/micro-2025-modern-gpu.md) · [micro-2025-netsparse](../gallery/papers/micro-2025-netsparse.md) · [micro-2025-omnisim](../gallery/papers/micro-2025-omnisim.md) · [micro-2025-quartz](../gallery/papers/micro-2025-quartz.md) · [micro-2025-streamtensor](../gallery/papers/micro-2025-streamtensor.md) · [osdi2026-balboa](../gallery/papers/osdi2026-balboa.md) · [osdi2026-bodega](../gallery/papers/osdi2026-bodega.md) · [osdi2026-vtc](../gallery/papers/osdi2026-vtc.md)。
+有同源入口的固定样本：[asplos-2025-chassis](../gallery/papers/asplos-2025-chassis.md) · [asplos-2025-fusion](../gallery/papers/asplos-2025-fusion.md) · [asplos-2025-pccheck](../gallery/papers/asplos-2025-pccheck.md) · [asplos-2025-tally](../gallery/papers/asplos-2025-tally.md) · [asplos-2025-virtuoso](../gallery/papers/asplos-2025-virtuoso.md) · [asplos-2026-cxlalloc](../gallery/papers/asplos-2026-cxlalloc.md) · [asplos-2026-cxlmodel](../gallery/papers/asplos-2026-cxlmodel.md) · [asplos-2026-naylor](../gallery/papers/asplos-2026-naylor.md) · [asplos-2026-rteaal](../gallery/papers/asplos-2026-rteaal.md) · [asplos-2026-step](../gallery/papers/asplos-2026-step.md) · [atc2025-asterinas](../gallery/papers/atc2025-asterinas.md) · [dac-2024-qpilot](../gallery/papers/dac-2024-qpilot.md) · [dac-2025-mage](../gallery/papers/dac-2025-mage.md) · [dac-2025-rights](../gallery/papers/dac-2025-rights.md) · [dac-2026-sandwich](../gallery/papers/dac-2026-sandwich.md) · [dac-2026-trace](../gallery/papers/dac-2026-trace.md) · [dac-2026-zkflex](../gallery/papers/dac-2026-zkflex.md) · [hpca-2025-vrpipe](../gallery/papers/hpca-2025-vrpipe.md) · [hpca-2026-bpsf](../gallery/papers/hpca-2026-bpsf.md) · [hpca-2026-sage](../gallery/papers/hpca-2026-sage.md) · [ipdps2025-xtask](../gallery/papers/ipdps2025-xtask.md) · [ipdps2026-uctrace](../gallery/papers/ipdps2026-uctrace.md) · [ipdps2026-vla-quantum](../gallery/papers/ipdps2026-vla-quantum.md) · [isca-2026-chime](../gallery/papers/isca-2026-chime.md) · [isca-2026-dcc](../gallery/papers/isca-2026-dcc.md) · [isca-2026-dicephy](../gallery/papers/isca-2026-dicephy.md) · [isca-2026-grains](../gallery/papers/isca-2026-grains.md) · [isca-2026-revelator](../gallery/papers/isca-2026-revelator.md) · [micro-2025-atr](../gallery/papers/micro-2025-atr.md) · [micro-2025-loopfrog](../gallery/papers/micro-2025-loopfrog.md) · [micro-2025-modern-gpu](../gallery/papers/micro-2025-modern-gpu.md) · [micro-2025-netsparse](../gallery/papers/micro-2025-netsparse.md) · [micro-2025-omnisim](../gallery/papers/micro-2025-omnisim.md) · [micro-2025-quartz](../gallery/papers/micro-2025-quartz.md) · [micro-2025-streamtensor](../gallery/papers/micro-2025-streamtensor.md) · [osdi2026-balboa](../gallery/papers/osdi2026-balboa.md) · [osdi2026-bodega](../gallery/papers/osdi2026-bodega.md) · [osdi2026-vtc](../gallery/papers/osdi2026-vtc.md)。
 
 当前两轨均有图的固定样本均有同源入口。
 
@@ -65,14 +65,14 @@ OSDI＋ATC 的固定样本共 18 篇，其中 18 篇有专门导读、4 篇有�
 
 | 范围 | 论文数 | 图示条目数 |
 |---|---:|---:|
-| 非实验图库合计 | 101 | 434 |
-| 固定100篇样本内 | 45 | 231 |
+| 非实验图库合计 | 102 | 435 |
+| 固定100篇样本内 | 46 | 232 |
 | 样本外补充 | 56 | 203 |
 
 | 单条许可 | 条目数 |
 |---|---:|
 | CC BY 2.5 | 1 |
-| CC BY 4.0 | 394 |
+| CC BY 4.0 | 395 |
 | CC BY-NC-SA 4.0 | 16 |
 | CC BY-SA 4.0 | 13 |
 | CC0 1.0 | 10 |
@@ -153,7 +153,7 @@ OSDI＋ATC 的固定样本共 18 篇，其中 18 篇有专门导读、4 篇有�
 | `hpca-2026-tracertl` | — | [图号级导读](../catalog/README.md#reading-guide-hpca-2026-tracertl) |
 | `ipdps2025-citroen` | — | [图号级导读](../catalog/README.md#reading-guide-ipdps2025-citroen) |
 | `ipdps2025-falcon` | — | [图号级导读](../catalog/README.md#reading-guide-ipdps2025-falcon) |
-| `ipdps2025-xtask` | — | [图号级导读](../catalog/README.md#reading-guide-ipdps2025-xtask) |
+| `ipdps2025-xtask` | [已发布](../gallery/papers/ipdps2025-xtask.md) | [图号级导读](../catalog/README.md#reading-guide-ipdps2025-xtask) |
 | `ipdps2026-evalnet` | — | [图号级导读](../catalog/README.md#reading-guide-ipdps2026-evalnet) |
 | `ipdps2026-move-brain` | — | [图号级导读](../catalog/README.md#reading-guide-ipdps2026-move-brain) |
 | `ipdps2026-uctrace` | [已发布](../gallery/papers/ipdps2026-uctrace.md) | — |

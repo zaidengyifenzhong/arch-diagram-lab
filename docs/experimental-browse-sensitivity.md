@@ -9,6 +9,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **XTask · 调参后最优平均值比较与误差棒**<br>[<img src="../experimental/assets/ipdps2025-xtask-F7.png" alt="静态调度与两种动态负载均衡策略各 workload 最优配置执行时间" width="260">](../experimental/assets/ipdps2025-xtask-F7.png)<br>[读法](experimental-system-performance.md#xtask-f7) · [署名](../experimental/credits-ipdps2025-xtask.md#xtask-f7) | 最优调参比较必须公开搜索空间、每工作负载参数与重复次数，保留异常；误差棒类型不明则明确未标注。 |
 | **VR-Pipe · 多场景视点扫描与不同轴范围**<br>[<img src="../experimental/assets/hpca-2025-vrpipe-F21.png" alt="六个场景在数据集各视点的提前终止比" width="260">](../experimental/assets/hpca-2025-vrpipe-F21.png)<br>[读法](experimental-system-performance.md#vr-pipe-f21) · [署名](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f21) | 多场景重复扫描可用 small multiples；共同分母应明确，轴范围不同需读刻度而非直接比像素高度。 |
 | **VR-Pipe · 渲染 pass 数量敏感性**<br>[<img src="../experimental/assets/hpca-2025-vrpipe-F11.png" alt="六个场景随多 pass 渲染次数变化的加速比" width="260">](../experimental/assets/hpca-2025-vrpipe-F11.png)<br>[读法](experimental-system-performance.md#vr-pipe-f11) · [署名](../experimental/credits-hpca-2025-vrpipe.md#vr-pipe-f11) | 有序参数扫描用折线并明确 1 倍基线，保留每个场景，不用单一均值掩盖非单调趋势。 |
 | **PCcheck F14 · DRAM容量与流水分块数的性能取舍**<br>[<img src="../experimental/assets/asplos-2025-pccheck-F14.png" alt="OPT-1.3B检查点缓冲容量与p1/p8/p16分块的吞吐折线" width="260">](../experimental/assets/asplos-2025-pccheck-F14.png)<br>[读法](experimental-tradeoffs.md#pccheck-f14) · [署名](../experimental/credits-asplos-2025-pccheck.md#pccheck-f14) | 连续或有序容量可以折线呈现收益与代价，但窄轴应标清绝对单位；标明资源仅为机制自身使用量而非整机配置。 |

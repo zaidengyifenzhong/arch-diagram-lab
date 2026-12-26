@@ -1111,3 +1111,24 @@ F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一
 </details>
 
 [返回硬件资源缩略图](design-browse.md#browse-structure)。
+
+<a id="xtask-xqueue"></a>
+## 128. XTask／XGOMP：四核 XQueue 的生产者、消费者与队列归属
+
+以 [F2](../gallery/papers/ipdps2025-xtask.md#f2) 为例，先沿任务指针的投递关系看每个队列归属于谁，再用正文核对消费次序、队列满时的行为。与 [F3 每线程状态时间与任务计数](experimental-system-performance.md#xtask-f3) 对读：结构图仅说明组织关系，不是负载分布测量。
+
+### F2：多生产者多消费者软件队列组织图
+
+[![四核上的 XQueue：每个消费者包含一个 Master 和三个 Auxiliary，四个生产者连接目标队列](../gallery/assets/ipdps2025-xtask-F2-4c10871d11bfca8c.png)](../gallery/papers/ipdps2025-xtask.md#f2)
+
+*固定样本原图 · XTask · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/ipdps2025-xtask.md#f2) · [原文](https://arxiv.org/pdf/2502.05293v2#page=3)*
+
+**先看图：** Pi 要把任务交给另一 worker 的 Ci，任务指针进入谁的哪一条队列？Ci 要先搬回全局队列再执行吗？
+
+<details><summary>核对答案与画法</summary>
+
+§II-B：每个 worker 有一条自己的 SPSC Master 和三条来自其他生产者的 Auxiliary。Pi 可将任务指针投递到自己的 Master 或目标消费者中专供 Pi 的 Auxiliary，按从 Master 开始的轮转选择；目标队列满则立即执行。Ci 先从自己的 Master 出队，取不到才查自己的 Auxiliary，出队后直接执行，没有全局 Master 的中转。线表达逻辑读写关系并不等于物理互连带宽、队列深度或某一时钟事件。此图是既有 XQueue 的组织描述；本文贡献围绕与 GOMP 集成、分布式 barrier 和 NUMA-aware DLB。
+
+**选图建议：** 小实例用重复的所有权框和一条代表路径说明多生产者/消费者映射；可用图例区分 producer→queue 与 queue→consumer；未给出的队列容量、通信成本、时序另证。
+
+</details>

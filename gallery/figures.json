@@ -9761,6 +9761,30 @@
       "alt_text": "两个四线程 Quad 的 alpha 与 RGB 计算、shuffle、混合和丢弃",
       "source_note": "§V-C：Q1 的 threads 4–7 与 Q0 的 0–3 在标志允许的情况下计算颜色与 alpha，shuffle 传递 RGBA，部分混合得到一个 quad 送 ROP，另一个丢弃。该图说明 warp 内任务先后和合并关系，不是实测波形；无绝对周期尺度，也不能凭图宽推断 GPU 的真实速度收益。",
       "paper_notice": "固定样本的两轨原图均来自这一 14 页 arXiv v1（CC BY 4.0），不是此前作者主页 PDF 的相同字节；正式出版版一致性不作承诺。F3 为引自 [36] 的 NVIDIA Ampere 架构图，仅提供 [原文链接](https://arxiv.org/pdf/2502.17078v1#page=3)，不作单独原图分发。F1、F5–F11、F16–F23 共16张属于独立数据图轨（F1 是规格对照而非实测）；连同本页6张机制图及F3原文链接，精确v1的23个正文图号均已有去向。"
+    },
+    {
+      "id": "ipdps2025-xtask-F2-4c10871d11bfca8c",
+      "asset": "assets/ipdps2025-xtask-F2-4c10871d11bfca8c.png",
+      "paper_id": "ipdps2025-xtask",
+      "paper_short": "XTask",
+      "paper_title": "Optimizing Fine-Grained Parallelism Through Dynamic Load Balancing on Multi-Socket Many-Core Systems",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "多生产者多消费者软件队列组织图",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1572,
+      "height": 822,
+      "source_url": "https://arxiv.org/pdf/2502.05293v2",
+      "source_page_url": "https://arxiv.org/pdf/2502.05293v2#page=3",
+      "source_version": "arXiv:2502.05293v2 (2025-03-19); exact preprint PDF, formal IPDPS byte equivalence not asserted",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Wenyi Wang、Maxime Gonthier、Poornima Nookala、Haochen Pan、Ian Foster、Ioan Raicu、Kyle Chard. Optimizing Fine-Grained Parallelism Through Dynamic Load Balancing on Multi-Socket Many-Core Systems. arXiv:2502.05293v2 (2025-03-19); exact preprint PDF, formal IPDPS byte equivalence not asserted. DOI: https://doi.org/10.48550/arXiv.2502.05293. Source: https://arxiv.org/pdf/2502.05293v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2502.05293v2. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "四核上的 XQueue：每个消费者包含一个 Master 和三个 Auxiliary，四个生产者连接目标队列",
+      "source_note": "§II-B：每个 worker 有一条自己的 SPSC Master 和三条来自其他生产者的 Auxiliary。Pi 可将任务指针投递到自己的 Master 或目标消费者中专供 Pi 的 Auxiliary，按从 Master 开始的轮转选择；目标队列满则立即执行。Ci 先从自己的 Master 出队，取不到才查自己的 Auxiliary，出队后直接执行，没有全局 Master 的中转。线表达逻辑读写关系并不等于物理互连带宽、队列深度或某一时钟事件。此图是既有 XQueue 的组织描述；本文贡献围绕与 GOMP 集成、分布式 barrier 和 NUMA-aware DLB。",
+      "paper_notice": "固定样本精确 arXiv v2 PDF 及 CC BY 4.0，先前 HTML 导读对应同版本标识，但当时未取得 PDF 字节；这次普通 HTTPS 已取得精确文件并核验图与正文。不声称会议版字节一致。F2 描述作为既有机制背景的 XQueue，不把 XQueue 本身当作本文首创。F1、F3–F7 已收录于数据图轨。"
     }
   ],
   "paper_objects": [
@@ -10268,6 +10292,11 @@
       "paper_id": "hpca-2025-vrpipe",
       "object_group": "CPU/GPU处理器与执行构件",
       "specific_object": "VR-Pipe GPU固定功能图形流水线"
+    },
+    {
+      "paper_id": "ipdps2025-xtask",
+      "object_group": "运行时与调度系统",
+      "specific_object": "XTask/XGOMP OpenMP任务运行时"
     }
   ],
   "reading_guides": [
@@ -14318,7 +14347,24 @@
           "url": "https://arxiv.org/pdf/2502.17078v1#page=9"
         }
       ]
+    },
+    {
+      "paper_id": "ipdps2025-xtask",
+      "primary_object": "运行时与调度系统",
+      "specific_object": "XTask/XGOMP OpenMP任务运行时",
+      "conditional_design_advice": "若论文关键在软件任务队列所有权和跨 worker 的直接投递，应画出明确的每个生产者/消费者与属主边界；连接线表示逻辑操作路径，并另外用表或文字说明队列满、消费优先级和时序。",
+      "this_paper_figure_sequence": "F2 XQueue 组织与访问关系示意 → F3 线程状态时间与任务计数 → F4/F5 性能 → F6 线程扩展 → F7 动态负载均衡（实验图在独立轨）",
+      "source_ambiguity_or_scope": "固定样本精确 arXiv v2 PDF 及 CC BY 4.0，先前 HTML 导读对应同版本标识，但当时未取得 PDF 字节；这次普通 HTTPS 已取得精确文件并核验图与正文。不声称会议版字节一致。F2 描述作为既有机制背景的 XQueue，不把 XQueue 本身当作本文首创。F1、F3–F7 已收录于数据图轨。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2502.05293v2#page=3"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录101篇论文的434个非实验图示条目（431个原图条目及3个机制子区域／非整图）。其中固定100篇样本为45篇／231条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim 共56篇／203条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录102篇论文的435个非实验图示条目（432个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim 共56篇／203条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

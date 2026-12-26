@@ -2,17 +2,17 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **575 张实验原图（91 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **581 张实验原图（92 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-acalsim-F8.png" alt="F8 GPUSim详细内存建模，1–8线程多策略的CPU利用率与完成时间。" width="240">](experimental-browse.md#browse-time) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/ipdps2025-xtask-F6.png" alt="九个工作负载随24、64、96、128、192线程的绝对时间扫描" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2025-occamy-offload-F12.png" alt="F12 AXPY/ATAX在问题大小和簇数变化下的相对误差热图。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/hpca-2025-vrpipe-F21.png" alt="六个场景在数据集各视点的提前终止比" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/hpca-2025-vrpipe-F23.png" alt="Building Rubble 的四单元利用率及速度比" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/hpca-2025-vrpipe-F22.png" alt="各场景相对专用 GSCore 加速器的 slowdown" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/ipdps2025-xtask-F7.png" alt="静态调度与两种动态负载均衡策略各 workload 最优配置执行时间" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/ipdps2025-xtask-F3.png" alt="Fib Sort 每个线程的堆叠状态时长和生成、执行任务计数" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/ipdps2025-xtask-F5.png" alt="XGOMP 及 XGOMPTB 相对 GOMP 的加速倍数" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -32,7 +32,7 @@
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：57 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：56 张完整原图。
 - [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
-- [系统性能、通信与硬件开销](experimental-system-performance.md)：32 张完整原图。
+- [系统性能、通信与硬件开销](experimental-system-performance.md)：38 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -2120,6 +2120,24 @@
 
 <a id="vr-pipe-f23"></a>
 [vr-pipe-f23](experimental-system-performance.md#vr-pipe-f23)
+
+<a id="xtask-f1"></a>
+[xtask-f1](experimental-system-performance.md#xtask-f1)
+
+<a id="xtask-f3"></a>
+[xtask-f3](experimental-system-performance.md#xtask-f3)
+
+<a id="xtask-f4"></a>
+[xtask-f4](experimental-system-performance.md#xtask-f4)
+
+<a id="xtask-f5"></a>
+[xtask-f5](experimental-system-performance.md#xtask-f5)
+
+<a id="xtask-f6"></a>
+[xtask-f6](experimental-system-performance.md#xtask-f6)
+
+<a id="xtask-f7"></a>
+[xtask-f7](experimental-system-performance.md#xtask-f7)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

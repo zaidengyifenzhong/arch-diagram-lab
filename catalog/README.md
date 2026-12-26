@@ -4,11 +4,11 @@
 
 入口核算与未完成清单：[固定100篇原图／图号级导读覆盖](../docs/catalog-access-coverage.md)。这不是全篇完成率。
 
-当前收录45篇论文的231个非实验图示条目（229个原图条目及2个明确标注的机制子区域／非整图）。实验结果、测量照片及未分离的混合整图不纳入；100篇目录不等于100篇研究或授权完成。
+当前收录46篇论文的232个非实验图示条目（230个原图条目及2个明确标注的机制子区域／非整图）。实验结果、测量照片及未分离的混合整图不纳入；100篇目录不等于100篇研究或授权完成。
 
 全图库还包含固定100篇之外的补充文献；[当前整体／固定样本／补充数量及全部补充图页](../docs/catalog-access-coverage.md#gallery-summary)由清单自动汇总，不增加本固定样本或其分类覆盖完成量。
 
-另55篇未收录原图，不代表所有来源与权利证据已穷尽。
+另54篇未收录原图，不代表所有来源与权利证据已穷尽。
 
 <!-- source-linked-guides:start -->
 <a id="source-linked-reading-guides"></a>
@@ -787,6 +787,8 @@ SAGe · arXiv v4固定版本；源PDF哈希与既有许可记录匹配；不独�
 <a id="reading-guide-ipdps2025-xtask"></a>
 
 ## Optimizing Fine-Grained Parallelism Through Dynamic Load Balancing on Multi-Socket Many-Core Systems
+
+现已通过正常 HTTPS 获取精确 arXiv v2 PDF，并收录 [6 张数据原图（F1、F3–F7）及逐图来源](../experimental/credits-ipdps2025-xtask.md) 和 [F2 队列组织原图](../gallery/papers/ipdps2025-xtask.md#f2)。下方为此前未取得 PDF 时的 HTML 导读记录，非当前来源状态；正式会议版字节一致性仍未断言。
 研究对象：运行时与调度系统 / XTask/XGOMP OpenMP任务运行时
 
 [原文来源](https://datasys.cs.iit.edu/publications/2025_IPDPS-gnu-xtask-paper.pdf)

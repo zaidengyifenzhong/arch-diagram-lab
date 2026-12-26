@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**101篇 / 434个非实验图示条目（431个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**102篇 / 435个非实验图示条目（432个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -557,3 +557,8 @@ CPU/GPU处理器与执行构件 · 1024核RISC-V共享L1存储集群、三级互
 CPU/GPU处理器与执行构件 · VR-Pipe GPU固定功能图形流水线 · 6张
 
 [![OpenGL 渲染流水线、可编程核与固定功能单元以及中间数据](assets/hpca-2025-vrpipe-F2-b08ee575a50c81ef.png)](papers/hpca-2025-vrpipe.md#f2)
+
+## [XTask](papers/ipdps2025-xtask.md)
+运行时与调度系统 · XTask/XGOMP OpenMP任务运行时 · 1张
+
+[![四核上的 XQueue：每个消费者包含一个 Master 和三个 Auxiliary，四个生产者连接目标队列](assets/ipdps2025-xtask-F2-4c10871d11bfca8c.png)](papers/ipdps2025-xtask.md#f2)

@@ -288,3 +288,9 @@
 | VR-Pipe · 多场景视点扫描与不同轴范围 | 多场景重复扫描可用 small multiples；共同分母应明确，轴范围不同需读刻度而非直接比像素高度。 | [VR-Pipe F21](experimental-system-performance.md#vr-pipe-f21) |
 | VR-Pipe · 专用加速器对比的反向比值 | 比较更专用与更通用设计时，如采用 slowdown 需注明越低越好，并解释功能范围差异，避免偷换性能指标。 | [VR-Pipe F22](experimental-system-performance.md#vr-pipe-f22) |
 | VR-Pipe · 大场景资源压力与扩展收益 | 跨规模场景的挑战与收益并排图要标各场景规模和保持条件；右轴截断时明确1倍基线，不能通过柱像素高度比绝对速度比。 | [VR-Pipe F23](experimental-system-performance.md#vr-pipe-f23) |
+| XTask · OpenMP 实现的对数绝对执行时间 | 跨数量级绝对时间用 log y 并标出真实单位和线程数，结合各 workload 不要只挑最大差距。 | [XTask F1](experimental-system-performance.md#xtask-f1) |
+| XTask · 每线程状态时间与任务计数对照 | 想对照时间构成与工作量分布时可对齐线程顺序并列两组横条，明确累计统计还是实际事件时序，避免用“Timeline”误导。 | [XTask F3](experimental-system-performance.md#xtask-f3) |
+| XTask · 五个运行时与两个新增变体的绝对时间 | 消融与外部基线可放同一分组图；如果复用前图的原基线，保留 workload 顺序、图例与计量单位。 | [XTask F4](experimental-system-performance.md#xtask-f4) |
+| XTask · 大数量级基线加速与配对消融 | 基线一致的消融 speedup 可使用对数柱与数值标签；明确共同分母和增量收益的计算方法。 | [XTask F5](experimental-system-performance.md#xtask-f5) |
+| XTask · 多负载跨 socket 线程扩展 | 固定 workload 的资源扫描可用一致纵轴的小倍数折线；保留绝对耗时，不能只对所有 workload 求均值掩盖非单调。 | [XTask F6](experimental-system-performance.md#xtask-f6) |
+| XTask · 调参后最优平均值比较与误差棒 | 最优调参比较必须公开搜索空间、每工作负载参数与重复次数，保留异常；误差棒类型不明则明确未标注。 | [XTask F7](experimental-system-performance.md#xtask-f7) |

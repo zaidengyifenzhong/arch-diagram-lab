@@ -10951,6 +10951,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VII-C：Building 9.06M、Rubble 5.21M Gaussians，左图资源利用率显示 ROP 压力仍较突出，右图 VR-Pipe 加速量程从1.0起。正文限定几何数据能够放入 GPU 内存；仅两个大场景，不能推定超出内存时泛化，也不是往固定负载连续增加硬件资源的强/弱扩展试验。"
+    },
+    {
+      "id": "ipdps2025-xtask-f1",
+      "source_id": "ipdps2025-xtask",
+      "figure": "F1",
+      "physical_page": 2,
+      "asset": "assets/ipdps2025-xtask-F1.png",
+      "sha256": "8ac2cd94db124dbbb9240f90d9272fabb617cf970f45b942364913f16f0d5039",
+      "width": 1512,
+      "height": 750,
+      "crop_box_pdf_points": [
+        311,
+        165,
+        563,
+        290
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§II 以192线程运行九个 BOTS workload。FIB GOMP 标9670s，LOMP 10s、XLOMP 2s；SORT 则分别标202、66、62s，差距明显不同。纵轴为对数秒，越低越好；同图标注数值有四舍五入。当前图比较运行时实现，不是相同任务数的每任务延迟，也不是所有场景的平均 speedup。"
+    },
+    {
+      "id": "ipdps2025-xtask-f3",
+      "source_id": "ipdps2025-xtask",
+      "figure": "F3",
+      "physical_page": 5,
+      "asset": "assets/ipdps2025-xtask-F3.png",
+      "sha256": "1c40153b36d272cf70773b48a693736275d50751d4838ddcff4b5f422b3feb8f",
+      "width": 3096,
+      "height": 1002,
+      "crop_box_pdf_points": [
+        48,
+        48,
+        564,
+        215
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-A 说明左侧每个横条汇总192线程之一在 TASK、GOMP_TASK（创建）、TASKWAIT、BARRIER、STALL 的状态累积时长，颜色从左向右排布并非逐事件 trace；右侧蓝/绿分别是生成/执行任务数量，标 Max/Min。Fib 任务数约867M、Sort约13.7M，不同分母；正文导入 XGOMPTB，F3 图注明确 XGOMP，此处保留版本表述差异。对同一状态和同一任务量解释负载不均，不把计数差直接等同耗时差。"
+    },
+    {
+      "id": "ipdps2025-xtask-f4",
+      "source_id": "ipdps2025-xtask",
+      "figure": "F4",
+      "physical_page": 7,
+      "asset": "assets/ipdps2025-xtask-F4.png",
+      "sha256": "e350817ab09b772c4d343f69f145b9c0c55f1f3ff6c055f6d0d2f753e4b5d68b",
+      "width": 1512,
+      "height": 738,
+      "crop_box_pdf_points": [
+        311,
+        499,
+        563,
+        622
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-A 明确每柱是5次192线程运行的平均，按任务大小从小到大排列负载。图中包含 GOMP、XGOMP（改队列）、XGOMPTB（加分布式 tree barrier）、LOMP、XLOMP 五种实现。F1 和 F4 的原基线显示相近/相同标签，但仅由显示舍入值不能证明两图取自同一次运行。F4 的绝对秒分母可用于对照 F5 的 speedup，不把 XLOMP 当成在 XGOMP 上进一步搭建的新变体。"
+    },
+    {
+      "id": "ipdps2025-xtask-f5",
+      "source_id": "ipdps2025-xtask",
+      "figure": "F5",
+      "physical_page": 8,
+      "asset": "assets/ipdps2025-xtask-F5.png",
+      "sha256": "c5ef59f5f369978f84f3acce6ea107f80ced009ae285edccb5074eb7a7a6c7b9",
+      "width": 1506,
+      "height": 636,
+      "crop_box_pdf_points": [
+        49,
+        48,
+        300,
+        154
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-A 和图注明确两柱共同参照 GOMP（192线程），报告 XGOMP 最大96.5倍、XGOMPTB 最大1522.8倍。对同一 workload 若要估计加入 barrier 的进一步收益，应对两条共同基线加速比取商，而不是作差，也不是将两值再相乘。对数纵轴下较短柱仍可能超过1；不能把峰值当成所有 workload 的加速。"
+    },
+    {
+      "id": "ipdps2025-xtask-f6",
+      "source_id": "ipdps2025-xtask",
+      "figure": "F6",
+      "physical_page": 9,
+      "asset": "assets/ipdps2025-xtask-F6.png",
+      "sha256": "c2c8e973035a7366e15a488c262dcc39fc63119888e64ecaa4637e2a7d83467d",
+      "width": 3090,
+      "height": 900,
+      "crop_box_pdf_points": [
+        48,
+        46,
+        563,
+        196
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-A 由24线程（一 socket）扩展至192线程（八 socket），比较 GOMP、XGOMP、XGOMPTB，纵轴是对数绝对秒。多数负载改进后比 GOMP 快，但同一实现线程扩展仍可能停滞或变慢。作者将非线性扩展与 work inflation、数据/任务迁移和远端访问等联系，图本身不是因果隔离实验。F4 为192线程横向比较，F6 在各负载内改变线程数和 socket 范围。"
+    },
+    {
+      "id": "ipdps2025-xtask-f7",
+      "source_id": "ipdps2025-xtask",
+      "figure": "F7",
+      "physical_page": 9,
+      "asset": "assets/ipdps2025-xtask-F7.png",
+      "sha256": "c67e24f2475d7b5002fd92469128122b3ea97db8a3b2621aaf806e5ea45e8c0f",
+      "width": 1506,
+      "height": 660,
+      "crop_box_pdf_points": [
+        49,
+        370,
+        300,
+        480
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-B 控制四个参数，在192线程八 NUMA zone 上每个配置运行10次，选各应用各策略最优平均，与 XGOMPTB 静态负载均衡比较（Table I 给配置）。F7 显示最优结果而非同一默认配置；Fib 的 NA-RP 11.6s 相较静态8.56s 更慢，NA-WS 8.45s 接近基线，作者称除 Fib 外普遍受益。NQueens 有较明显误差棒，正文未给清楚统一的统计区间口径，因此不自行称其为某种 CI。"
     }
   ],
   "sources": {
@@ -12824,6 +12938,27 @@
       "sha256": "aaa89df67706cac228ec89c92224641e62eb71c3abad270478e36d3cc2579dcd",
       "license_evidence": "精确版本 https://arxiv.org/abs/2502.17078v1 的 Rights to this article 明确 CC BY 4.0；F1、F5–F11 图内、图注和对应正文未见独立第三方图件署名或许可例外；F3 引用 NVIDIA 架构图，不收录。F7 为作者统计的逐像素片段数热图，不是场景原照片。 同一精确预印本 F16–F23，已核对图面及正文。F22 是本文制作的性能对比图（比较对象 GSCore [24]，并非复制他处的架构图），未见图件本身单独署名或许可例外。F3 仍为原文链接。",
       "modifications": "完整 F1、F5–F11 裁切，432 dpi 栅格化；排除总图注和正文，保留图内面板标签、图例、坐标和内容。F1 为产品规格数据，不是实验测量。 补充完整 F16–F23 裁切，432 dpi 栅格化，保留面板、坐标、图例、图内标注；排除外部图注和正文。",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ipdps2025-xtask": {
+      "title": "Optimizing Fine-Grained Parallelism Through Dynamic Load Balancing on Multi-Socket Many-Core Systems",
+      "authors": [
+        "Wenyi Wang",
+        "Maxime Gonthier",
+        "Poornima Nookala",
+        "Haochen Pan",
+        "Ian Foster",
+        "Ioan Raicu",
+        "Kyle Chard"
+      ],
+      "version": "arXiv:2502.05293v2 (2025-03-19), 13-page preprint PDF; same version label as historical HTML guide but not claimed identical to formal IPDPS publisher PDF",
+      "doi": "10.48550/arXiv.2502.05293",
+      "url": "https://arxiv.org/pdf/2502.05293v2",
+      "bytes": 824848,
+      "sha256": "a873e6d5f94dfed27392a6e77d6f55956fa2276e17d990c503ffb275cd9da59b",
+      "license_evidence": "精确版本 https://arxiv.org/abs/2502.05293v2 明确 CC BY 4.0；F1、F3–F7 图面、图注与对应正文未见独立第三方图件署名或许可例外。此前记录是代理隧道传输失败而非取得文件；本次正常 HTTPS 成功取得精确版本 PDF，未改网络或尝试镜像。",
+      "modifications": "F1、F3–F7 完整裁切，432 dpi 栅格化；排除总图注和正文，保留所有面板、坐标、图例、误差棒和图内标注。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
