@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 142 个案例、378 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 143 个案例、380 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -51,6 +51,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **每个地区框中的25/70或25/10代表什么？连线上的毫秒值是单程还是RTT？**<br>[<img src="../gallery/assets/arxiv-2026-fedsim-F2-e606504e84bdd953.png" alt="Geo-4R层级聚合与全互连区域服务器拓扑" width="240">](../gallery/papers/arxiv-2026-fedsim.md#f2)<br>[F2 · p6 · 完整图与署名](../gallery/papers/arxiv-2026-fedsim.md#f2) · [读法](design-simulators.md#case-fedsim) | 拓扑对比保持节点名称与客户端配置一致，边注明单程延迟、图注补带宽条件；实验结果必须对应具体场景而非按外观推定。 |
 | **图中哪些资源承担上下文选择，哪些提供数据移动路径？**<br>[<img src="../gallery/assets/arxiv-2026-nexkv-F2-7a2d609fcb244a46.png" alt="ARM、DRAM、加速器与PCIe和RDMA接口" width="240">](../gallery/papers/arxiv-2026-nexkv.md#f2)<br>[F2 · p3 · 完整图与署名](../gallery/papers/arxiv-2026-nexkv.md#f2) · [读法](design-systems-continued.md#case-nexkv) | 节点放大图保持硬件资源、控制接口和数据接口之间的关系，避免把方框面积误认作芯片面积。 |
 | **同一段为何同时画两种区域？摘要为何只出现0、6、42等层？**<br>[<img src="../gallery/assets/arxiv-2026-nexkv-F6-8641d87eb7fe98d4.png" alt="上下文段内摘要区、KV区及两种页结构" width="240">](../gallery/papers/arxiv-2026-nexkv.md#f6)<br>[F6 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-nexkv.md#f6) · [读法](design-systems-continued.md#case-nexkv) | 用同一层号建立摘要与原数据的对应，局部页放大说明字段；若布局图不画物理条带，不把箭头当传输顺序。 |
 | **为什么有的边只有一个段，有的压缩边包含多个段？**<br>[<img src="../gallery/assets/arxiv-2026-nexkv-F7-ea60d5bd461effdc.png" alt="路径压缩树、内联或哈希子项和段地址" width="240">](../gallery/papers/arxiv-2026-nexkv.md#f7)<br>[F7 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-nexkv.md#f7) · [读法](design-systems-continued.md#case-nexkv) | 索引论文可在同一局部例子中同时展示高扇出与长链，说明两种结构针对不同访问形状。 |

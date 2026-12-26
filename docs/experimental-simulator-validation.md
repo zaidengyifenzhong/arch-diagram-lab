@@ -802,6 +802,19 @@ Llama-3.1-8B Mooncake Conversation trace replay。F12(a/b)共用wall-time尺度�
 
 </details>
 
+
+<details><summary>跨论文练习：只给 Duet 的 token 直方图，能读出 DistServe 的请求达标率吗？</summary>
+
+先自己判断：即使已知每个 token 间隔与请求数，但不知道它们属于哪些请求，仍能否确定 90% 请求的 TTFT 与 TPOT 联合达标点？
+
+对照：Duet [§II-A，物理 p2–3](https://arxiv.org/pdf/2612.35933v1#page=2) 以 prefill/decode 解耦为背景，[参考文献 [76]，p16](https://arxiv.org/pdf/2612.35933v1#page=16) 引用 DistServe；这不表示 Duet 是 DistServe 的实现或二者使用同一实验栈。[Duet F12(c)，p11](https://arxiv.org/pdf/2612.35933v1#page=11) 的频率分母是 token；[DistServe 定义，arXiv:2401.09670v3 物理 p2](https://arxiv.org/pdf/2401.09670v3#page=2) 对每个请求计算首 token 之后的平均生成间隔，而 [F8，p10](https://arxiv.org/pdf/2401.09670v3#page=10) 的纵轴是 TTFT 与该请求 TPOT 同时满足门槛的请求比例。
+
+反例（教学假设，并非两篇论文的数据）：10 个请求，每个请求有 10 个首 token 之后的间隔，TTFT 均达标；合并后都是 90 个 0.10 s、10 个 1.00 s。若长间隔全属于一个请求，9 个请求均值为 0.10 s、1 个为 1.00 s；若每个请求分到一个长间隔，10 个均为 0.19 s。TPOT 门槛 0.15 s 时，联合达标率分别为 90% 与 0%，却拥有完全相同的 token 直方图和输出长度。
+
+**画法检查：** 若要回答每 GPU 能承载多少达标请求，应记录请求 ID、每请求的到达时刻、首 token 返回时刻与后续间隔，固定 TTFT/TPOT 两个阈值及输入请求率的每 GPU 分母，画联合达标率随输入率的曲线。不能将 Duet 的 token 级加速比直接转为 DistServe 的达标率；这也不意味着 Duet 在请求级指标表现差，只是原图未回答该问题。DistServe 此处仅原文链接，不新增原图。
+
+</details>
+
 <a id="duet-f13"></a>
 ## 原图卡：Duet：四种设计灵敏度和跨模型布局矩阵
 
@@ -837,5 +850,62 @@ Llama-3.1-8B Mooncake Conversation trace replay。F12(a/b)共用wall-time尺度�
 §VI-F 与Table II：两个独立engine KV32×128+768 GiB/s、FC96×128+256 GiB/s，总128×128与1 TiB/s，Duet-O共享相同总资源。柱归一化到Hetero w/o P，geo mean Hetero w/P1.29×、Duet-O1.73×；箭头Duet-O相对Hetero w/P1.34×。对照没有计独立芯片间互连、封装和重复控制成本，为保守比较，不等同系统总成本完全相同。
 
 **数据 → 画法：** 明确资源等价表和参考箭头分母，区分同一硬件流水线开关与结构变更造成的收益。 对读 [F3–7 内块流水线与阵列布局](../gallery/papers/arxiv-2026-duet.md)。
+
+</details>
+
+<a id="fedsim-f3"></a>
+## 原图卡：FedSim F3｜同虚拟时间／同更新量的排序反转
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![不同客户端分配下准确率随虚拟时间变化，标明等工作量与等时间](../experimental/assets/arxiv-2026-fedsim-F3.png)](../experimental/assets/arxiv-2026-fedsim-F3.png)
+
+**F3，物理 p7，arXiv:2612.37848v1，样本外预印本；与非实验轨同一精确PDF。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-fedsim.md#fedsim-f3) · [原文](https://arxiv.org/pdf/2612.37848v1#page=7)。
+
+**先看图：** 下方绿色虚线连到520 s，能否解释为中间每个时间点都测过？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII-A/B与表III：受控200客户端、seeds54–58，异步曲线为四区域模型等权平均，图均值与SD；集中140/20/20/20时，在300虚拟秒wave-relative比HierFL高4.75±0.83个百分点；HierFL需520虚拟秒才完成同样每客户端367次更新（总73,400），此时HierFL反高3.48±0.54个百分点。绿色虚线只连接两个评价点，不是每时刻实测；两面板的时间范围不同。作者在§VII-B指出独立限速模型未处理并发竞争：300秒中140客户端服务器上传量隐含约3.40与1.96 Gbps，均超过共享100 Mbps能力。结论是模型中的排序反转，而非真实广域网速度证明。另见表IX（[物理p11](https://arxiv.org/pdf/2612.37848v1#page=11)）宿主CPU/T4耗时，单seed且两引擎分别比较，排除下载等开销，不能用F3虚拟秒算宿主加速比。
+
+**数据 → 画法：** 对算法同时报告固定目标时间与固定工作量，若仅测两个点应使用特殊线型并标注等量条件；宿主耗时及目标时间分开。 对读 [FedSim 模拟器与目标地域拓扑](design-simulators.md#case-fedsim)。
+
+</details>
+
+<a id="fedsim-f4"></a>
+## 原图卡：FedSim F4｜相同区域结果的不同聚合分母
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四地区及两种聚合的三seed配对精度差点图](../experimental/assets/arxiv-2026-fedsim-F4.png)](../experimental/assets/arxiv-2026-fedsim-F4.png)
+
+**F4，物理 p8，arXiv:2612.37848v1，样本外预印本；与非实验轨同一精确PDF。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-fedsim.md#fedsim-f4) · [原文](https://arxiv.org/pdf/2612.37848v1#page=8)。
+
+**先看图：** 为什么加权总体增益5.45点而等权只0.39点，是否存在统计矛盾？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII-C，Geo-4R集中100客户端、每客户端3类，180虚拟秒，seeds42–44，wave-relative下将服务器学习率0.6降到0.1。每个点为同一seed的成对差（百分点）；香港+8.83、巴黎−2.14、加州−3.56、悉尼−1.57，是右侧跨seed均值；等权均值约(+8.83−2.14−3.56−1.57)/4=0.39，按客户端数量70%/10%/10%/10%加权约5.45。两行阴影是相同四模型的不同聚合，不是新增独立实验；所有区域模型在共同测试集上评价，不能推断各地本地分布的用户准确率。
+
+**数据 → 画法：** 区域/群体效应保留配对散点和零参考线，紧接两种汇总并写出权重；百分点与相对百分比明确区分。 对读 [FedSim 模拟器与目标地域拓扑](design-simulators.md#case-fedsim)。
+
+</details>
+
+<a id="fedsim-f5"></a>
+## 原图卡：FedSim F5｜参数扫描及机制触发比例的不同统计口径
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![反馈强度ρ与准确率点标记误差棒，下方最低学习率触发率](../experimental/assets/arxiv-2026-fedsim-F5.png)](../experimental/assets/arxiv-2026-fedsim-F5.png)
+
+**F5，物理 p11，arXiv:2612.37848v1，样本外预印本；与非实验轨同一精确PDF。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-fedsim.md#fedsim-f5) · [原文](https://arxiv.org/pdf/2612.37848v1#page=11)。
+
+**先看图：** 上方误差棒与下方Clipped比例是否来自相同seed集合？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注及§VI-D：集中Geo-4R的IID数据，在120虚拟秒以ρ=β/η0扫未缩放反馈；上方点/棒为seeds42–44准确率均值/一倍SD，下方只记录seed42触发最低客户端学习率比例。ρ从0到5准确率57.03%降到35.70%，ρ=5时该seed clipped 78.6%，其余0%；横轴显示离散等距类别，并非实际数值间距线性，也不能由单seed下行推断跨seed的clipping误差。该试验不等同F4的服务器学习率扫描。
+
+**数据 → 画法：** 少量不等距超参可用分类刻度的点与误差棒，并对齐机制诊断行；分别标清样本数、聚合方式及误差定义。 对读 [FedSim 模拟器与目标地域拓扑](design-simulators.md#case-fedsim)。
 
 </details>

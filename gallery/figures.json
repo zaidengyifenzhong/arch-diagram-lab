@@ -10841,6 +10841,54 @@
       "alt_text": "路径压缩树、内联或哈希子项和段地址",
       "source_note": "§3.2.2：共同前缀共享从根开始的路径，无分支链压缩成一条边；边内段的链式哈希和JBOF地址仍保留。低扇出节点在64字节节点中内联最多2个子项，高扇出用哈希表；图中颜色分别编码节点、哈希项及内联项，箭头表示结构指向，不是查找延迟或物理SSD连线。",
       "paper_notice": "精确预印本 v1 共14幅编号图：F1、F2、F5–F7为非实验原图，F3、F4、F9–F14为定量证据；[F8 原文 p7](https://arxiv.org/pdf/2612.33383v1#page=7) 为接口签名，保留原文链接而非图库图卡。F1是拟采用的 S-JBOF 形态，§4.1测试台 BF2 的SSD却经 NVMe-oF RDMA 访问，并非直接挂接；F14的BF4一侧为投影，不是实测。"
+    },
+    {
+      "id": "arxiv-2026-fedsim-F1-6a35dd4a0d8adcb7",
+      "asset": "assets/arxiv-2026-fedsim-F1-6a35dd4a0d8adcb7.png",
+      "paper_id": "arxiv-2026-fedsim",
+      "paper_short": "FedSim",
+      "paper_title": "FedSim: Topology-Aware Simulation of Geo-Distributed Federated Learning",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "仿真软件架构与共享调度器图",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 2796,
+      "height": 375,
+      "source_url": "https://arxiv.org/pdf/2612.37848v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.37848v1#page=3",
+      "source_version": "arXiv:2612.37848v1 (2026)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Deniz Altunkapan、Maximilian Peresunchak、Viorel Tsigos、Nico Reng、Silas Aidam. FedSim: Topology-Aware Simulation of Geo-Distributed Federated Learning. arXiv:2612.37848v1 (2026). DOI: https://doi.org/10.48550/arXiv.2612.37848. Source: https://arxiv.org/pdf/2612.37848v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.37848v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "实验配置、协议层、Ray工作池、评价围绕离散事件调度器",
+      "source_note": "§IV-B/C与图注明确：协议层实现BaseAsyncServer，HierFL和Spyker共享事件调度、延迟模型；Ray在实际宿主执行独立CPU训练或批量GPU训练。已知训练时长时调度器在虚拟t+Δt先占位，随后可处理更早的事件，到交付时才等待worker返回结果。Evaluation对HierFL评价协调器模型、异步方案评价每区域模型。上方不是四个串行处理阶段，也不是目标硬件节点。",
+      "paper_notice": "同一精确预印本 v1 共5幅编号图：F1软件架构、F2目标网络拓扑，F3–F5定量结果。虚拟时间并非宿主实际执行时间；§VIII-D明确网络模型按单传输独立限速，未模拟并发带宽竞争，因此不能把图中区域配置推导为真实 WAN 吞吐。"
+    },
+    {
+      "id": "arxiv-2026-fedsim-F2-e606504e84bdd953",
+      "asset": "assets/arxiv-2026-fedsim-F2-e606504e84bdd953.png",
+      "paper_id": "arxiv-2026-fedsim",
+      "paper_short": "FedSim",
+      "paper_title": "FedSim: Topology-Aware Simulation of Geo-Distributed Federated Learning",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "仿真目标拓扑与实验配置示意图",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 2796,
+      "height": 609,
+      "source_url": "https://arxiv.org/pdf/2612.37848v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.37848v1#page=6",
+      "source_version": "arXiv:2612.37848v1 (2026)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Deniz Altunkapan、Maximilian Peresunchak、Viorel Tsigos、Nico Reng、Silas Aidam. FedSim: Topology-Aware Simulation of Geo-Distributed Federated Learning. arXiv:2612.37848v1 (2026). DOI: https://doi.org/10.48550/arXiv.2612.37848. Source: https://arxiv.org/pdf/2612.37848v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.37848v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Geo-4R层级聚合与全互连区域服务器拓扑",
+      "source_note": "F2的两面板是同四地区的不同协调方式：(a)集中协调器，(b)服务器间异步互换；斜杠前后是平衡/集中两种客户端分配（总100，香港从25变70），不是连接速率或两轮训练。图注给出单程延迟及悉尼每方向25 Mbps、其余100 Mbps。§VIII-D明确每次传输独立限速，不模拟共享链路争用；连接拓扑不意味着一条画线等同真实独占物理链路。F3的200客户端受控实验与F2的100客户端Geo-4R不是同一规模。",
+      "paper_notice": "同一精确预印本 v1 共5幅编号图：F1软件架构、F2目标网络拓扑，F3–F5定量结果。虚拟时间并非宿主实际执行时间；§VIII-D明确网络模型按单传输独立限速，未模拟并发带宽竞争，因此不能把图中区域配置推导为真实 WAN 吞吐。"
     }
   ],
   "paper_objects": [
@@ -11423,6 +11471,11 @@
       "paper_id": "arxiv-2026-nexkv",
       "object_group": "机器学习训练与推理系统",
       "specific_object": "SmartNIC 管理的远端 KV 上下文存储与选择性取回"
+    },
+    {
+      "paper_id": "arxiv-2026-fedsim",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "地理分布式联邦学习的离散事件仿真与协议对比"
     }
   ],
   "reading_guides": [
@@ -15938,7 +15991,31 @@
           "url": "https://arxiv.org/pdf/2612.33383v1#page=5"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-fedsim",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "地理分布式联邦学习的离散事件仿真与协议对比",
+      "conditional_design_advice": "对同时含事件仿真和真实模型训练的系统，分别画模拟器执行/控制架构、目标地域部署，注明哪些行为受虚拟时间控制、哪些使用宿主CPU/GPU；改变拓扑时不混用计算节点和执行worker。",
+      "this_paper_figure_sequence": "F1统一执行框架→F2目标拓扑及参数→F3同虚拟时间与同工作量比较→F4地区分组与两种聚合→F5反馈参数及最低学习率触发比例。",
+      "source_ambiguity_or_scope": "同一精确预印本 v1 共5幅编号图：F1软件架构、F2目标网络拓扑，F3–F5定量结果。虚拟时间并非宿主实际执行时间；§VIII-D明确网络模型按单传输独立限速，未模拟并发带宽竞争，因此不能把图中区域配置推导为真实 WAN 吞吐。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2612.37848v1#page=3"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://arxiv.org/pdf/2612.37848v1#page=6"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录116篇论文的479个非实验图示条目（476个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV 共70篇／247条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录117篇论文的481个非实验图示条目（478个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim 共71篇／249条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

@@ -360,5 +360,6 @@
   "naviq-model-vs-target": "docs/design-simulators.md#naviq-model-vs-target",
   "foldsim-target-host": "docs/design-simulators.md#foldsim-target-host",
   "case-gpu-locality": "docs/design-simulators.md#case-gpu-locality",
-  "case-dram-cache": "docs/design-simulators.md#case-dram-cache"
+  "case-dram-cache": "docs/design-simulators.md#case-dram-cache",
+  "case-fedsim": "docs/design-simulators.md#case-fedsim"
 }

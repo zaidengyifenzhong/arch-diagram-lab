@@ -9,6 +9,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **FedSim F5｜参数扫描及机制触发比例的不同统计口径**<br>[<img src="../experimental/assets/arxiv-2026-fedsim-F5.png" alt="反馈强度ρ与准确率点标记误差棒，下方最低学习率触发率" width="260">](../experimental/assets/arxiv-2026-fedsim-F5.png)<br>[读法](experimental-simulator-validation.md#fedsim-f5) · [署名](../experimental/credits-arxiv-2026-fedsim.md#fedsim-f5) | 少量不等距超参可用分类刻度的点与误差棒，并对齐机制诊断行；分别标清样本数、聚合方式及误差定义。 |
 | **NexKV F12｜实际 BF2 的客户端并发扩展**<br>[<img src="../experimental/assets/arxiv-2026-nexkv-F12.png" alt="三种上下文长度在BF2上的检索吞吐折线" width="260">](../experimental/assets/arxiv-2026-nexkv-F12.png)<br>[读法](experimental-system-performance-continued.md#nexkv-f12) · [署名](../experimental/credits-arxiv-2026-nexkv.md#nexkv-f12) | 并发扩展曲线附关键资源上限及测量证据；切勿以平坦曲线单独判定网卡线速已满。 |
 | **NexKV F11｜吞吐与中位TTFT的负载曲线**<br>[<img src="../experimental/assets/arxiv-2026-nexkv-F11.png" alt="六种配置三模型的请求吞吐—P50 TTFT曲线" width="260">](../experimental/assets/arxiv-2026-nexkv-F11.png)<br>[读法](experimental-system-performance-continued.md#nexkv-f11) · [署名](../experimental/credits-arxiv-2026-nexkv.md#nexkv-f11) | 服务系统画负载—延迟联合曲线，而非仅给单一峰值；若声称满足SLO，另给相应分位或达标率。 |
 | **NexKV F10｜输出长度摊销首段取回开销**<br>[<img src="../experimental/assets/arxiv-2026-nexkv-F10.png" alt="三个模型每输出token耗时曲线及256-token局部插图" width="260">](../experimental/assets/arxiv-2026-nexkv-F10.png)<br>[读法](experimental-system-performance-continued.md#nexkv-f10) · [署名](../experimental/credits-arxiv-2026-nexkv.md#nexkv-f10) | 长跨度计数用对数横轴，在小差异关键位置配局部放大；旁注量程和分母，避免遗漏首段开销。 |

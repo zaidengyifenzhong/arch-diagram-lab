@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 106 篇、675 张实验原图：其中固定样本论文 40 篇／300 张，样本外 66 篇／375 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百零六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 107 篇、678 张实验原图：其中固定样本论文 40 篇／300 张，样本外 67 篇／378 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百零七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -118,6 +118,7 @@
 | [Duet: Harmonizing Compute and Memory Demands for LLM Decoding](credits-arxiv-2026-duet.md) | 8 |
 | [Rill: Reclaiming Memory from Live Agent MicroVMs](credits-arxiv-2026-rill.md) | 1 |
 | [NexKV: Cost-Efficient Long-Context LLM Serving with SmartNIC-Based Context Memory Storage](credits-arxiv-2026-nexkv.md) | 8 |
+| [FedSim: Topology-Aware Simulation of Geo-Distributed Federated Learning](credits-arxiv-2026-fedsim.md) | 3 |
 
 ## 图号索引（兼容原有链接）
 
@@ -2360,3 +2361,14 @@
 
 <a id="nexkv-f14"></a>
 - [F14 · 物理 p17](credits-arxiv-2026-nexkv.md#nexkv-f14)
+
+### [FedSim: Topology-Aware Simulation of Geo-Distributed Federated Learning](credits-arxiv-2026-fedsim.md)
+
+<a id="fedsim-f3"></a>
+- [F3 · 物理 p7](credits-arxiv-2026-fedsim.md#fedsim-f3)
+
+<a id="fedsim-f4"></a>
+- [F4 · 物理 p8](credits-arxiv-2026-fedsim.md#fedsim-f4)
+
+<a id="fedsim-f5"></a>
+- [F5 · 物理 p11](credits-arxiv-2026-fedsim.md#fedsim-f5)

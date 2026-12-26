@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **675 张实验原图（106 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **678 张实验原图（107 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **FedSim F3｜同虚拟时间／同更新量的排序反转**<br>[<img src="../experimental/assets/arxiv-2026-fedsim-F3.png" alt="不同客户端分配下准确率随虚拟时间变化，标明等工作量与等时间" width="260">](../experimental/assets/arxiv-2026-fedsim-F3.png)<br>[读法](experimental-simulator-validation.md#fedsim-f3) · [署名](../experimental/credits-arxiv-2026-fedsim.md#fedsim-f3) | 对算法同时报告固定目标时间与固定工作量，若仅测两个点应使用特殊线型并标注等量条件；宿主耗时及目标时间分开。 |
 | **Duet：trace完成时间、动态batch与token TPOT分布**<br>[<img src="../experimental/assets/arxiv-2026-duet-F12.png" alt="SAGAR与Duet-O同横轴时间尺度的batch线/完成请求长度散点和TPOT分布" width="260">](../experimental/assets/arxiv-2026-duet-F12.png)<br>[读法](experimental-simulator-validation.md#duet-f12) · [署名](../experimental/credits-arxiv-2026-duet.md#duet-f12) | 同一时间尺度显示何时结束，明确双纵轴与各面板尺度；分布另画单位、均值/P99及样本粒度。 |
 | **Naviq · HBM 控制器队列和未完成写操作诊断**<br>[<img src="../experimental/assets/arxiv-2026-naviq-F10.png" alt="控制器0四端口队列占用及十个NMU链路AXIMM outstanding writes随模拟纳秒变化" width="260">](../experimental/assets/arxiv-2026-naviq-F10.png)<br>[读法](experimental-network-interconnect.md#naviq-f10) · [署名](../experimental/credits-arxiv-2026-naviq.md#naviq-f10) | 分别画队列和在途请求的绝对计数，共用时间单位并标观测范围；并行度上限、实际占用和吞吐另明示。 |
 | **Naviq · AXI4 Stream ready/valid 的局部事件顺序**<br>[<img src="../experimental/assets/arxiv-2026-naviq-F9.png" alt="S6、S4、S2模拟信号状态随µs变化，四种颜色图例为Ready & Valid、Ready Only、Valid Only、Neither" width="260">](../experimental/assets/arxiv-2026-naviq-F9.png)<br>[读法](experimental-network-interconnect.md#naviq-f9) · [署名](../experimental/credits-arxiv-2026-naviq.md#naviq-f9) | 事件泳道保留共同时间轴、状态图例与链路标识；时序缩略图配合完整连接图及独立验证，不能把关联直接当因果。 |

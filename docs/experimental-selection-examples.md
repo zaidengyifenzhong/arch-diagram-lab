@@ -224,3 +224,6 @@
 | NexKV F12｜实际 BF2 的客户端并发扩展 | 并发扩展曲线附关键资源上限及测量证据；切勿以平坦曲线单独判定网卡线速已满。 | [NexKV F12](experimental-system-performance-continued.md#nexkv-f12) |
 | NexKV F13｜prefill 等待占 TTFT 的二维对比 | 归因图保持与总性能图同一参数格；标明百分比各自分母，必要时另报数值时长。 | [NexKV F13](experimental-system-performance-continued.md#nexkv-f13) |
 | NexKV F14｜实测 BF2 与投影 BF4 的并排扩展 | 未来硬件投影与实测分面并显式标注方法及资源假设，保留刻度；不可将预测混入实测平均值。 | [NexKV F14](experimental-system-performance-continued.md#nexkv-f14) |
+| FedSim F3｜同虚拟时间／同更新量的排序反转 | 对算法同时报告固定目标时间与固定工作量，若仅测两个点应使用特殊线型并标注等量条件；宿主耗时及目标时间分开。 | [FedSim F3](experimental-simulator-validation.md#fedsim-f3) |
+| FedSim F4｜相同区域结果的不同聚合分母 | 区域/群体效应保留配对散点和零参考线，紧接两种汇总并写出权重；百分点与相对百分比明确区分。 | [FedSim F4](experimental-simulator-validation.md#fedsim-f4) |
+| FedSim F5｜参数扫描及机制触发比例的不同统计口径 | 少量不等距超参可用分类刻度的点与误差棒，并对齐机制诊断行；分别标清样本数、聚合方式及误差定义。 | [FedSim F5](experimental-simulator-validation.md#fedsim-f5) |

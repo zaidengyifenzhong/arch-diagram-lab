@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **142 个案例、378 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **143 个案例、380 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -11,11 +11,11 @@
 | 问题入口 | 一张原图预览 |
 |---|---|
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2026-nexkv-F1-88432aab0c4ed9aa.png" alt="计算节点与 SmartNIC 管理 JBOF 的连接图" width="240">](design-browse.md#browse-hardware-tool) |
-| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-nexkv-F2-7a2d609fcb244a46.png" alt="ARM、DRAM、加速器与PCIe和RDMA接口" width="240">](design-browse.md#browse-structure) |
+| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-fedsim-F2-e606504e84bdd953.png" alt="Geo-4R层级聚合与全互连区域服务器拓扑" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-nexkv-F5-ed96556399222822.png" alt="宿主调度及双带宽需求追踪器、SmartNIC上下文管理" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-naviq-F3-66f04f0b072db5a8.png" alt="RTL输入经Verilator编译、设计AST解析、层级信息和C++ shim生成，Gem5 build flow产生模拟器可执行文件" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-foldsim-F6-198e732f868fe281.png" alt="VM manager、paged registers和HBM memory rows、宿主周期内分页预取及延迟气泡" width="240">](design-browse-runtime.md#browse-state-cards) |
-| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2023-dram-cache-F3-98a987c7bb60ebe3.png" alt="Linux boot/ROI、100ms warmup、checkpoint及多个详细仿真配置分支" width="240">](design-browse-runtime.md#browse-simulation-cards) |
+| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-fedsim-F1-6a35dd4a0d8adcb7.png" alt="实验配置、协议层、Ray工作池、评价围绕离散事件调度器" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
@@ -26,7 +26,7 @@
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
 - [数据域、专用系统与验证（续）](design-specialized-continued.md)：5 张完整原图卡。
 - [数据表示、存储层次与处理路径](design-data-paths.md)：68 张完整原图卡。
-- [仿真框架、目标模型与执行平台](design-simulators.md)：37 张完整原图卡。
+- [仿真框架、目标模型与执行平台](design-simulators.md)：39 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [硬件资源与系统边界（续）](design-browse-structure-continued.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [协议状态（续）](design-browse-state-continued.md) · [读图练习](exercises.md)
 
@@ -1121,3 +1121,6 @@
 
 <a id="case-dram-cache"></a>
 [case-dram-cache](design-simulators.md#case-dram-cache)
+
+<a id="case-fedsim"></a>
+[case-fedsim](design-simulators.md#case-fedsim)

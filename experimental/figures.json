@@ -12851,6 +12851,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "附录H明确BF4尚未可用，以BF2实测开销投影到250 GB/s内存、100 GB/s链路的设备；左BF2实测，右BF4模拟，坐标范围和并发点不同。预测64客户端16K/32K/64K约13.5K/6.7K/3.4K req/s，非现实BF4实测，也不是每秒生成token。"
+    },
+    {
+      "id": "arxiv-2026-fedsim-f3",
+      "source_id": "arxiv-2026-fedsim",
+      "figure": "F3",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-fedsim-F3.png",
+      "sha256": "cba4b2ff1833df951b80c89f562c1179c65feee28db4d4befbf9af9c0baf13b7",
+      "width": 1350,
+      "height": 1167,
+      "crop_box_pdf_points": [
+        311,
+        181,
+        536,
+        375.5
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII-A/B与表III：受控200客户端、seeds54–58，异步曲线为四区域模型等权平均，图均值与SD；集中140/20/20/20时，在300虚拟秒wave-relative比HierFL高4.75±0.83个百分点；HierFL需520虚拟秒才完成同样每客户端367次更新（总73,400），此时HierFL反高3.48±0.54个百分点。绿色虚线只连接两个评价点，不是每时刻实测；两面板的时间范围不同。作者在§VII-B指出独立限速模型未处理并发竞争：300秒中140客户端服务器上传量隐含约3.40与1.96 Gbps，均超过共享100 Mbps能力。结论是模型中的排序反转，而非真实广域网速度证明。另见表IX（[物理p11](https://arxiv.org/pdf/2612.37848v1#page=11)）宿主CPU/T4耗时，单seed且两引擎分别比较，排除下载等开销，不能用F3虚拟秒算宿主加速比。"
+    },
+    {
+      "id": "arxiv-2026-fedsim-f4",
+      "source_id": "arxiv-2026-fedsim",
+      "figure": "F4",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-fedsim-F4.png",
+      "sha256": "5200b7e83e459f17da629af384c74315fe286db75088e5c42a9bf718233550f1",
+      "width": 1332,
+      "height": 870,
+      "crop_box_pdf_points": [
+        315,
+        288,
+        537,
+        433
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII-C，Geo-4R集中100客户端、每客户端3类，180虚拟秒，seeds42–44，wave-relative下将服务器学习率0.6降到0.1。每个点为同一seed的成对差（百分点）；香港+8.83、巴黎−2.14、加州−3.56、悉尼−1.57，是右侧跨seed均值；等权均值约(+8.83−2.14−3.56−1.57)/4=0.39，按客户端数量70%/10%/10%/10%加权约5.45。两行阴影是相同四模型的不同聚合，不是新增独立实验；所有区域模型在共同测试集上评价，不能推断各地本地分布的用户准确率。"
+    },
+    {
+      "id": "arxiv-2026-fedsim-f5",
+      "source_id": "arxiv-2026-fedsim",
+      "figure": "F5",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-fedsim-F5.png",
+      "sha256": "7aa2c6ada225763dc7af206f9d1b81ad4ab3235d7016afe0e0ae0c304509da1f",
+      "width": 1332,
+      "height": 1026,
+      "crop_box_pdf_points": [
+        77,
+        79,
+        299,
+        250
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注及§VI-D：集中Geo-4R的IID数据，在120虚拟秒以ρ=β/η0扫未缩放反馈；上方点/棒为seeds42–44准确率均值/一倍SD，下方只记录seed42触发最低客户端学习率比例。ρ从0到5准确率57.03%降到35.70%，ρ=5时该seed clipped 78.6%，其余0%；横轴显示离散等距类别，并非实际数值间距线性，也不能由单seed下行推断跨seed的clipping误差。该试验不等同F4的服务器学习率扫描。"
     }
   ],
   "sources": {
@@ -15011,6 +15068,25 @@
       "sha256": "01812280dab0ac08e144cbb9d82fcb03fa3dfeb7f9e986f2e3038ac1545a3ff2",
       "license_evidence": "Exact v1 abstract page declares CC BY 4.0; F3,4,9–14 examined.",
       "modifications": "Complete F3, F4 and F9–F14 cropped at 432 dpi, captions excluded; no redraw.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-fedsim": {
+      "title": "FedSim: Topology-Aware Simulation of Geo-Distributed Federated Learning",
+      "authors": [
+        "Deniz Altunkapan",
+        "Maximilian Peresunchak",
+        "Viorel Tsigos",
+        "Nico Reng",
+        "Silas Aidam"
+      ],
+      "version": "arXiv:2612.37848v1 (2026)",
+      "doi": "10.48550/arXiv.2612.37848",
+      "url": "https://arxiv.org/pdf/2612.37848v1",
+      "bytes": 329258,
+      "sha256": "01af467987c9f7b777c2810c598f68d8b54049d0fc360f214b10e12c22a3b713",
+      "license_evidence": "Exact v1 abstract page declares CC BY 4.0; F3–F5 examined.",
+      "modifications": "Complete F3–F5 cropped at 432 dpi, captions excluded; no redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

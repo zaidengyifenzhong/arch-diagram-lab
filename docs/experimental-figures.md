@@ -2,16 +2,16 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **675 张实验原图（106 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **678 张实验原图（107 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-duet-F12.png" alt="SAGAR与Duet-O同横轴时间尺度的batch线/完成请求长度散点和TPOT分布" width="240">](experimental-browse.md#browse-time) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-fedsim-F3.png" alt="不同客户端分配下准确率随虚拟时间变化，标明等工作量与等时间" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-nexkv-F14.png" alt="BF2实测与BF4模拟检索吞吐双面板" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-nexkv-F12.png" alt="三种上下文长度在BF2上的检索吞吐折线" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-nexkv-F13.png" alt="Qwen3-30B-A3B两种配置的等待占比矩阵" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-fedsim-F5.png" alt="反馈强度ρ与准确率点标记误差棒，下方最低学习率触发率" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-fedsim-F4.png" alt="四地区及两种聚合的三seed配对精度差点图" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-duet-F14.png" alt="三LLM和geo mean的异构无/有流水线与Duet-O速度比，箭头相对有流水线异构" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
@@ -37,7 +37,7 @@
 - [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
 - [系统性能、通信与硬件开销](experimental-system-performance.md)：63 张完整原图。
 - [系统性能、通信与硬件开销（续）](experimental-system-performance-continued.md)：9 张完整原图。
-- [LLM推理仿真与多层验证](experimental-simulator-validation.md)：44 张完整原图。
+- [LLM推理仿真与多层验证](experimental-simulator-validation.md)：47 张完整原图。
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：13 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -2396,6 +2396,15 @@
 
 <a id="duet-f14"></a>
 [duet-f14](experimental-simulator-validation.md#duet-f14)
+
+<a id="fedsim-f3"></a>
+[fedsim-f3](experimental-simulator-validation.md#fedsim-f3)
+
+<a id="fedsim-f4"></a>
+[fedsim-f4](experimental-simulator-validation.md#fedsim-f4)
+
+<a id="fedsim-f5"></a>
+[fedsim-f5](experimental-simulator-validation.md#fedsim-f5)
 
 <a id="mass-f6"></a>
 [mass-f6](experimental-network-interconnect.md#mass-f6)
