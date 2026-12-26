@@ -597,3 +597,56 @@ F2(a) 用相交的行/列区域解释一个 C tile 依赖 A 与 B 的 K 维归�
 **选图建议：** 先用同色维持跨面板语义，再把映射前后的对应关系画出来；不要把逻辑 tile 示意误写成物理 placement 测量。
 
 </details>
+
+<a id="case-dram-cache"></a>
+## 138. DRAM-Cache：控制器抽象、目标规模和仿真分支
+
+[arXiv v1](https://arxiv.org/pdf/2303.13029v1) 的13幅图完整分轨；前三图先说明模型内部结构、目标系统与实际模拟的1/8系统、统一起点的 checkpoint 方法。F4–13 则用于受控流量验证与三组案例研究。
+
+### F1：DRAM缓存管理器与缓冲区
+
+[![DRAM cache manager 中ORB、CRB、WB Buffer、状态机与近远内存控制器](../gallery/assets/arxiv-2023-dram-cache-F1-b7861b0c0acda9c1.png)](../gallery/papers/arxiv-2023-dram-cache.md#f1)
+
+*样本外原图 · DRAM-Cache · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2023-dram-cache.md#f1) · [原文](https://arxiv.org/pdf/2303.13029v1#page=3)*
+
+**先看图：** 编号1到8是否表示每个请求必经的八级流水线？三个缓冲区分别在什么条件下使用？
+
+<details><summary>核对答案与画法</summary>
+
+§II-B 给出的编号是示例策略的条件路径：未冲突请求入 ORB；映射到相同 cache location 的冲突请求入 CRB，等原请求离开 ORB；dirty miss 产生 WB Buffer 写回；read miss 才需读远端 backing store。Tag check、fill 和返回依 hit/miss、read/write 改变；写请求可先 ACK。状态机包含调度逻辑，图中未说明固定时钟周期。DRAM cache manager 在片上 coherence domain 之外，器件时序仍由 gem5 near/far controller 处理；Table I 才给128/32/64 entry。
+
+**选图建议：** 在一个控制器轮廓内画状态和存储分工，跨边界箭头明确到哪个 controller；用编号连接条件文字而非假定固定流水级。
+
+</details>
+
+### F2：目标硬件与模拟子系统分解
+
+[![左图AMD EPYC-like目标，右图单CCD简化系统以及无缓存、两组近端和远端配置](../gallery/assets/arxiv-2023-dram-cache-F2-456678c2d2b28043.png)](../gallery/papers/arxiv-2023-dram-cache.md#f2)
+
+*样本外原图 · DRAM-Cache · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2023-dram-cache.md#f2) · [原文](https://arxiv.org/pdf/2303.13029v1#page=4)*
+
+**先看图：** 左侧有8个 CCD，右侧只有一个；实验结果是哪一个系统的？Case 1&2 与 Case 3 的区别是什么？
+
+<details><summary>核对答案与画法</summary>
+
+§III-A 说明模拟单 socket 的1/8：单 CCD 八核，私有 L1、共享 LLC，单主存通道；缩减原因是整机详细模拟耗时。基线增加 cache manager，接一条 HBM2 channel（两个 pseudo-channel）及 DDR4；case 3 的 far link 延迟被显式建模、可选 DDR4/NVM。左侧仅为 EPYC-like 目标抽象，不是完整真实芯片 I/O die 的物理布线。Table I 给 HBM2 128 MB、32 GB/s 和 far 3 GB、19.2 GB/s，不能按比例外推整机性能。
+
+**选图建议：** 用相邻面板明确目标与仿真范围；在放大的局部系统中画出实验对照与新增链路。
+
+</details>
+
+### F3：checkpoint复用的仿真方法
+
+[![Linux boot/ROI、100ms warmup、checkpoint及多个详细仿真配置分支](../gallery/assets/arxiv-2023-dram-cache-F3-98a987c7bb60ebe3.png)](../gallery/papers/arxiv-2023-dram-cache.md#f3)
+
+*样本外原图 · DRAM-Cache · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2023-dram-cache.md#f3) · [原文](https://arxiv.org/pdf/2303.13029v1#page=5)*
+
+**先看图：** 为什么只有一次 warmup 而后面有 Config. 1…N？100ms 与1s 是宿主运行时间吗？
+
+<details><summary>核对答案与画法</summary>
+
+§III-C 说明每 workload 仅引导并 warm up 一次，在 ROI 后100 ms 的模拟目标时间取 checkpoint；各配置从共同系统状态恢复，之后运行到1 s 模拟时间或 ROI 结束（先到者）。平均3.5%恢复期间 cold-miss ratio 是另一项报告值。相同起点并不保证走到同一程序阶段（后续 bt 即有例外），图宽也不表示实际宿主运行时间或强制并行。
+
+**选图建议：** 用共用前缀和分叉画实验方法；明确起点、停止条件、时间域和各配置对照，避免把流程图当加速证据。
+
+</details>

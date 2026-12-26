@@ -12281,6 +12281,196 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "F4 只改变 CTA traversal，固定4 KB RR，分母是各自 GEMM 的 row-major 远程流量，纵轴 log scale；蓝柱为1，绿柱低表示相对该基准流量下降，1以下不是负值。Qwen Up_dW 绿柱高于1而 Llama Up_dW 明显高于1；须和同组橙柱比较才能判断是否胜过最佳1D。右端 geomean 汇总相对比值；§III 报告对最佳1D最高5.1×、几何均值改善27.5%，并非每根绿柱直接以最佳1D归一。图不证明真实 GPU 延迟/功耗提升；§IV 说明模型功能级、wave lockstep 且无绝对性能预测。"
+    },
+    {
+      "id": "arxiv-2023-dram-cache-f4",
+      "source_id": "arxiv-2023-dram-cache",
+      "figure": "F4",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2023-dram-cache-F4.png",
+      "sha256": "eb09f94016369411203c520e1b83c44b44447c026c3e684f0dcb1588a9638dfd",
+      "width": 1158,
+      "height": 414,
+      "crop_box_pdf_points": [
+        77,
+        151,
+        270,
+        220
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III-C 使用 traffic generator 替代 LLC/CPU，控制读写比例、miss ratio 和 dirty/clean eviction；运行10 ms 模拟时间至饱和。纵轴是 LLC 侧有效流量，非近/远两接口总流量。纯读全hit 29.94 GB/s 接近单 HBM2 通道有效带宽（理论32）；写命中多一次 DRAM cache 访问，全miss 有额外访问。dirty 写回仍发生，只是该配置远侧 DDR4 可承担额外写，而 cache pipeline 已饱和；相似柱高不等于没有写回。无硬件实测对比，验证为受控行为合理性。"
+    },
+    {
+      "id": "arxiv-2023-dram-cache-f5",
+      "source_id": "arxiv-2023-dram-cache",
+      "figure": "F5",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2023-dram-cache-F5.png",
+      "sha256": "b3c5e7036b52a6909399daa94ff0af5a5487d80b003f5ac9bb7159a531104670",
+      "width": 1452,
+      "height": 1278,
+      "crop_box_pdf_points": [
+        316,
+        54,
+        558,
+        267
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV 比较相同1/8目标系统，HBM2 作 cache + DDR4 backing vs DDR4 only；无额外 far link 延迟。上图是 BIPS（giga instructions/s），下图每 workload 的 HBM2-cache BIPS / DDR4-only BIPS，均低于1；bt 因进入不同程序阶段在该比较剔除。F6–9 用 miss、hit类型与接口带宽解释额外访问争用。这里仅为给定 baseline、容量与工作集，不是所有 DRAM cache 架构都变慢。"
+    },
+    {
+      "id": "arxiv-2023-dram-cache-f6",
+      "source_id": "arxiv-2023-dram-cache",
+      "figure": "F6",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2023-dram-cache-F6.png",
+      "sha256": "868c72ff4c70d9bf59232ce033ebae019c36ade27586d67d5f3340613f3b09a8",
+      "width": 1452,
+      "height": 504,
+      "crop_box_pdf_points": [
+        316,
+        342,
+        558,
+        426
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV 定义 miss ratio = miss accesses/(miss+hit accesses)。GAPBS 多在20–50%，NPB 的 cg 接近100%、is 约80%，bt 约50%；F6 保留 bt 的访问特征但 F5 剔除不同程序阶段的性能比较。相同 miss ratio 不代表相同 miss per kilo-instruction，更不推出相同 BIPS；F7 需换分母。20% 是这组观察，不是普适阈值。"
+    },
+    {
+      "id": "arxiv-2023-dram-cache-f7",
+      "source_id": "arxiv-2023-dram-cache",
+      "figure": "F7",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2023-dram-cache-F7.png",
+      "sha256": "7831b31985bd7ff4b94d32d49865b4863a9be3e231e2bf4f7d6549755ac2ea1f",
+      "width": 1446,
+      "height": 660,
+      "crop_box_pdf_points": [
+        317,
+        54,
+        558,
+        164
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F7 堆叠总量是 miss per thousand instructions（MPKI），四种组合按 demand read/write 与被替换 cache line clean/dirty 分类。分段表示每千指令对应数量，总高不是100%；F8 的 HPKI 分母也为千指令，才可在同 workload、同配置条件下对读 miss/hit 的频率。dirty miss 可能增加远端写回；段高不是 DRAM 周期。"
+    },
+    {
+      "id": "arxiv-2023-dram-cache-f8",
+      "source_id": "arxiv-2023-dram-cache",
+      "figure": "F8",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2023-dram-cache-F8.png",
+      "sha256": "59b55177effc24db03608a80140e6f88ce1c391551b5b657da570914f11af4ea",
+      "width": 1446,
+      "height": 636,
+      "crop_box_pdf_points": [
+        317,
+        206,
+        558,
+        312
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F8 是 hit per thousand instructions（HPKI），绿为 write hit、蓝为 read hit；bc 绿段明显、pr 绿段很小，§V 说明 tc 即便 write hit 多，dirty miss 造成 WB buffer backpressure 仍会限制收益，不能只按 write hit 频率排序 F10。BEAR-Wr-Opt 去掉写命中为 tag check 的 DRAM read，Oracle 再优化 clean miss。"
+    },
+    {
+      "id": "arxiv-2023-dram-cache-f9",
+      "source_id": "arxiv-2023-dram-cache",
+      "figure": "F9",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2023-dram-cache-F9.png",
+      "sha256": "f12f74bd688a82eba963a1e715c3fa91acfed36f25234bf1a7439b3c028b17aa",
+      "width": 1476,
+      "height": 780,
+      "crop_box_pdf_points": [
+        314,
+        541,
+        560,
+        671
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F9 用GB/s表示 cache 接口 local read/write 与 backing store far read/write 的传输带宽；不同接口的读写可以分别相加，但不可当成一个接口的利用百分比。§IV 给 HBM2 local 理论峰值32 GB/s、DDR4 far 19.2 GB/s；两者分别比较峰值。额外访问可能造成序列化和两边均不饱和，瓶颈不能从低利用单独推定。"
+    },
+    {
+      "id": "arxiv-2023-dram-cache-f10",
+      "source_id": "arxiv-2023-dram-cache",
+      "figure": "F10",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2023-dram-cache-F10.png",
+      "sha256": "a364d3a529e213e5acc792d40f57110dc0ef7e0d02c4de4f7b71f829ae5e7fd6",
+      "width": 1440,
+      "height": 498,
+      "crop_box_pdf_points": [
+        318,
+        55,
+        558,
+        138
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V 中 BEAR-Wr-Opt 去掉write hit tag-check read，Oracle 使用假设零延迟的更大 SRAM tag/metadata 同时避免 clean miss 的无用读；F10 分母为 baseline DRAM cache 的 BIPS。大于1意味着对原始缓存改进；bt 因 Oracle 进入不同执行阶段而剔除。F11 才换为 no-cache baseline。Oracle 是探索上界的假设，不是已实现的物理成本。"
+    },
+    {
+      "id": "arxiv-2023-dram-cache-f11",
+      "source_id": "arxiv-2023-dram-cache",
+      "figure": "F11",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2023-dram-cache-F11.png",
+      "sha256": "f9fce7d2cf21eb1d6b2b79f48ccba149550e508f2db2e126c1e0aa654c3dfcbd",
+      "width": 1440,
+      "height": 498,
+      "crop_box_pdf_points": [
+        318,
+        55,
+        558,
+        138
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F11 分母换成相同系统无 DRAM cache 的 DDR4-only BIPS，非 baseline cache；所以同一句“speedup”表示不同问题。两种优化仍不超过无缓存对照；Oracle 即便采用零延迟 tag/metadata，也仅在该配置下评价。bt 因不同执行阶段排除。后续高链路延迟改变条件，不能把这个结果外推。"
+    },
+    {
+      "id": "arxiv-2023-dram-cache-f12",
+      "source_id": "arxiv-2023-dram-cache",
+      "figure": "F12",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2023-dram-cache-F12.png",
+      "sha256": "422585a4060aae310b4504a71cd3fc22bc46ef85e377a90bf9fbb787bfc39e99",
+      "width": 1464,
+      "height": 1362,
+      "crop_box_pdf_points": [
+        52,
+        54,
+        296,
+        281
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F12 图例是100/500/1000 ns，§VI 明确为 round-trip link latency；原图注第三档误重复100 ns，此处按图例与正文核对，不改原图。上/下分别 DDR4/NVM far memory，均为每workload的目标模拟 BIPS；两者理论带宽均19.2 GB/s但器件读/写时延不同。高延迟整体下降，NVM 部分 workload 相对差距缩小；bt/sp 在高延迟下受 dirty miss/WB buffer 限制。不要把器件变化当成仅扫描链路参数。"
+    },
+    {
+      "id": "arxiv-2023-dram-cache-f13",
+      "source_id": "arxiv-2023-dram-cache",
+      "figure": "F13",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2023-dram-cache-F13.png",
+      "sha256": "2114a32d141dcf8af9d4d78b5f135e2e2fa2dd7894e4948c488a7f16e2598fb9",
+      "width": 1500,
+      "height": 480,
+      "crop_box_pdf_points": [
+        315,
+        59,
+        565,
+        139
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "原图注明 speedup 使用 workloads throughput 的几何均值，§VI 比较相同 far memory 与相同链路延迟下的有/无 DRAM cache；绿GAPBS、紫NPB，DDR4/NVM 面板不是共同跨器件基准。GAPBS 在远端延迟提高时趋于受益，NVM下三档均超过1；NPB未超过1。几何均值不能证明组内每个workload 都受益，也不是对 F12 不同器件 BIPS 的直接比值。"
     }
   ],
   "sources": {
@@ -14348,6 +14538,23 @@
       "sha256": "3cd135378b6c5c583f38e0107a5b87f07ce9e92d3a7f6141de935d50ac5c90f6",
       "license_evidence": "Exact arXiv v1 abstract page declares CC BY 4.0; F3/F4 no separate third-party credit.",
       "modifications": "Complete F3/F4 cropped at 432 dpi; captions excluded; labels, ticks, legends retained.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2023-dram-cache": {
+      "title": "Enabling Design Space Exploration of DRAM Caches in Emerging Memory Systems",
+      "authors": [
+        "Maryam Babaie",
+        "Ayaz Akram",
+        "Jason Lowe-Power"
+      ],
+      "version": "arXiv:2303.13029v1 (2023-03-23)",
+      "doi": "10.48550/arXiv.2303.13029",
+      "url": "https://arxiv.org/pdf/2303.13029v1",
+      "bytes": 483430,
+      "sha256": "8061bebd3f871be5f8ffbc87be67a605143dcfd56c17b8bc82905ebdabf21812",
+      "license_evidence": "Exact arXiv v1 abstract page declares CC BY 4.0; F4–13 have no separate third-party credit.",
+      "modifications": "Complete F4–13 cropped at 432 dpi; captions excluded; labels, ticks, legends retained.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

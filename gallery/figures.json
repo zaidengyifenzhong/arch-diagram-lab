@@ -10481,6 +10481,78 @@
       "alt_text": "左侧GEMM分块、K维归约，右侧 operand 与 CTA 共同放置及L2复用",
       "source_note": "F2(a) 用相交的行/列区域解释一个 C tile 依赖 A 与 B 的 K 维归约；(b) 将 B 和输出 CTA 对齐，A 的共享区域由 L2 复用。颜色跟随矩阵/操作数而非芯粒编号，虚线箭头展示关联，不是内存传输轨迹或并发时序。§II 指出数据分配、CTA 排布/遍历与缓存过滤共同决定 L2 miss 和 C write 的局部/远程归类；仅凭右图不保证所有实际访问都本地，也不能保证某种放置对所有 GEMM 最优。F3/F4 才是形状依赖的证据。",
       "paper_notice": "F1–F2 为目标硬件与数据映射非实验原图；F3–F4 为功能模型远程 HBM 流量实验原图。§II 说明每个 locality domain 76 CUs、私有 8 MB 16-way L2、128 B line；CTA 按 wave 在 K 方向 lockstep，未建模内存侧 LLC，也不输出绝对时延或功率。本版全部四图已分轨收录，非固定100篇样本。"
+    },
+    {
+      "id": "arxiv-2023-dram-cache-F1-b7861b0c0acda9c1",
+      "asset": "assets/arxiv-2023-dram-cache-F1-b7861b0c0acda9c1.png",
+      "paper_id": "arxiv-2023-dram-cache",
+      "paper_short": "DRAM-Cache",
+      "paper_title": "Enabling Design Space Exploration of DRAM Caches in Emerging Memory Systems",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "DRAM缓存管理器与缓冲区",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1110,
+      "height": 918,
+      "source_url": "https://arxiv.org/pdf/2303.13029v1",
+      "source_page_url": "https://arxiv.org/pdf/2303.13029v1#page=3",
+      "source_version": "arXiv:2303.13029v1 (2023-03-23)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Maryam Babaie、Ayaz Akram、Jason Lowe-Power. Enabling Design Space Exploration of DRAM Caches in Emerging Memory Systems. arXiv:2303.13029v1 (2023-03-23). DOI: https://doi.org/10.48550/arXiv.2303.13029. Source: https://arxiv.org/pdf/2303.13029v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2303.13029v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "DRAM cache manager 中ORB、CRB、WB Buffer、状态机与近远内存控制器",
+      "source_note": "§II-B 给出的编号是示例策略的条件路径：未冲突请求入 ORB；映射到相同 cache location 的冲突请求入 CRB，等原请求离开 ORB；dirty miss 产生 WB Buffer 写回；read miss 才需读远端 backing store。Tag check、fill 和返回依 hit/miss、read/write 改变；写请求可先 ACK。状态机包含调度逻辑，图中未说明固定时钟周期。DRAM cache manager 在片上 coherence domain 之外，器件时序仍由 gem5 near/far controller 处理；Table I 才给128/32/64 entry。",
+      "paper_notice": "F1–3 为控制器、目标硬件与仿真方法示意，F4–13 为实验数据图；同源 v1。F2 明确单 socket 仅模拟1/8 而非整台 EPYC；F3 中100 ms/1 s 是模拟目标时间。作者 §II 以周期级探索为目标，不声称逐周期匹配某个具体设计。未运行实验。样本外。"
+    },
+    {
+      "id": "arxiv-2023-dram-cache-F2-456678c2d2b28043",
+      "asset": "assets/arxiv-2023-dram-cache-F2-456678c2d2b28043.png",
+      "paper_id": "arxiv-2023-dram-cache",
+      "paper_short": "DRAM-Cache",
+      "paper_title": "Enabling Design Space Exploration of DRAM Caches in Emerging Memory Systems",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "目标硬件与模拟子系统分解",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1536,
+      "height": 1176,
+      "source_url": "https://arxiv.org/pdf/2303.13029v1",
+      "source_page_url": "https://arxiv.org/pdf/2303.13029v1#page=4",
+      "source_version": "arXiv:2303.13029v1 (2023-03-23)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Maryam Babaie、Ayaz Akram、Jason Lowe-Power. Enabling Design Space Exploration of DRAM Caches in Emerging Memory Systems. arXiv:2303.13029v1 (2023-03-23). DOI: https://doi.org/10.48550/arXiv.2303.13029. Source: https://arxiv.org/pdf/2303.13029v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2303.13029v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "左图AMD EPYC-like目标，右图单CCD简化系统以及无缓存、两组近端和远端配置",
+      "source_note": "§III-A 说明模拟单 socket 的1/8：单 CCD 八核，私有 L1、共享 LLC，单主存通道；缩减原因是整机详细模拟耗时。基线增加 cache manager，接一条 HBM2 channel（两个 pseudo-channel）及 DDR4；case 3 的 far link 延迟被显式建模、可选 DDR4/NVM。左侧仅为 EPYC-like 目标抽象，不是完整真实芯片 I/O die 的物理布线。Table I 给 HBM2 128 MB、32 GB/s 和 far 3 GB、19.2 GB/s，不能按比例外推整机性能。",
+      "paper_notice": "F1–3 为控制器、目标硬件与仿真方法示意，F4–13 为实验数据图；同源 v1。F2 明确单 socket 仅模拟1/8 而非整台 EPYC；F3 中100 ms/1 s 是模拟目标时间。作者 §II 以周期级探索为目标，不声称逐周期匹配某个具体设计。未运行实验。样本外。"
+    },
+    {
+      "id": "arxiv-2023-dram-cache-F3-98a987c7bb60ebe3",
+      "asset": "assets/arxiv-2023-dram-cache-F3-98a987c7bb60ebe3.png",
+      "paper_id": "arxiv-2023-dram-cache",
+      "paper_short": "DRAM-Cache",
+      "paper_title": "Enabling Design Space Exploration of DRAM Caches in Emerging Memory Systems",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "checkpoint复用的仿真方法",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1092,
+      "height": 390,
+      "source_url": "https://arxiv.org/pdf/2303.13029v1",
+      "source_page_url": "https://arxiv.org/pdf/2303.13029v1#page=5",
+      "source_version": "arXiv:2303.13029v1 (2023-03-23)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Maryam Babaie、Ayaz Akram、Jason Lowe-Power. Enabling Design Space Exploration of DRAM Caches in Emerging Memory Systems. arXiv:2303.13029v1 (2023-03-23). DOI: https://doi.org/10.48550/arXiv.2303.13029. Source: https://arxiv.org/pdf/2303.13029v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2303.13029v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Linux boot/ROI、100ms warmup、checkpoint及多个详细仿真配置分支",
+      "source_note": "§III-C 说明每 workload 仅引导并 warm up 一次，在 ROI 后100 ms 的模拟目标时间取 checkpoint；各配置从共同系统状态恢复，之后运行到1 s 模拟时间或 ROI 结束（先到者）。平均3.5%恢复期间 cold-miss ratio 是另一项报告值。相同起点并不保证走到同一程序阶段（后续 bt 即有例外），图宽也不表示实际宿主运行时间或强制并行。",
+      "paper_notice": "F1–3 为控制器、目标硬件与仿真方法示意，F4–13 为实验数据图；同源 v1。F2 明确单 socket 仅模拟1/8 而非整台 EPYC；F3 中100 ms/1 s 是模拟目标时间。作者 §II 以周期级探索为目标，不声称逐周期匹配某个具体设计。未运行实验。样本外。"
     }
   ],
   "paper_objects": [
@@ -11038,6 +11110,11 @@
       "paper_id": "arxiv-2026-gpu-locality",
       "object_group": "模拟器与仿真平台",
       "specific_object": "多芯粒GPU GEMM 局部性功能仿真"
+    },
+    {
+      "paper_id": "arxiv-2023-dram-cache",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "gem5 全系统 DRAM cache 与远端内存模型"
     }
   ],
   "reading_guides": [
@@ -15398,7 +15475,38 @@
           "url": "https://arxiv.org/pdf/2606.11716v1#page=1"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2023-dram-cache",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "gem5 全系统 DRAM cache 与远端内存模型",
+      "conditional_design_advice": "先画被抽象的控制器和真实目标系统，再画选择的仿真子系统、实验配置分支与统一起点。让读者能追踪模型结果适用于哪一部分系统。",
+      "this_paper_figure_sequence": "F1 DRAM cache manager → F2 目标系统与1/8仿真配置 → F3 checkpoint 流程 → F4 受控输入有效流量 → F5–9 基线机制 → F10–11 优化/不同参考 → F12–13 远端链路敏感性。",
+      "source_ambiguity_or_scope": "F1–3 为控制器、目标硬件与仿真方法示意，F4–13 为实验数据图；同源 v1。F2 明确单 socket 仅模拟1/8 而非整台 EPYC；F3 中100 ms/1 s 是模拟目标时间。作者 §II 以周期级探索为目标，不声称逐周期匹配某个具体设计。未运行实验。样本外。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2303.13029v1#page=3"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2303.13029v1#page=4"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2303.13029v1#page=5"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录111篇论文的464个非实验图示条目（461个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality 共65篇／232条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录112篇论文的467个非实验图示条目（464个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache 共66篇／235条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

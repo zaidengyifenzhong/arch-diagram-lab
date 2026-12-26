@@ -194,3 +194,13 @@
 | FoldSim · 状态虚拟化的宿主存储与目标周期代价 | 多资源/延迟权衡优先用分面、明确绝对值、存储位置与对照；用II/H对比展示等待开销，避免把计划间隔和实际速率混同。 | [FoldSim F16](experimental-simulator-validation.md#foldsim-f16) |
 | GPU-Locality：数据布局×CTA分配的绝对远程流量 | 多工作负载、多个离散策略用分组柱与共享绝对单位；保留共同参考，切勿把字节减少直接改称加速比。 | [GPU-Locality F3](experimental-simulator-validation.md#gpu-locality-f3) |
 | GPU-Locality：固定放置后的遍历顺序相对流量 | 跨尺度归一化用对数轴、显式1参考及逐组分母；若论点是最佳策略比较，要另说明 best-1D 的分母与汇总口径。 | [GPU-Locality F4](experimental-simulator-validation.md#gpu-locality-f4) |
+| DRAM-Cache：受控流量验证 | 离散流量类型与极端条件用分组柱，写清测点、饱和条件与理论峰值的不同。 | [DRAM-Cache F4](experimental-simulator-validation.md#dram-cache-f4) |
+| DRAM-Cache：保留绝对性能与无缓存归一化 | 成对展示绝对值和明确基准的归一化比；保持 workload 次序与剔除规则，帮助读者反查。 | [DRAM-Cache F5](experimental-simulator-validation.md#dram-cache-f5) |
+| DRAM-Cache：miss比例与BIPS配对 | 比例图显式写分母；和跨图对照时注明样本是否一一对应。 | [DRAM-Cache F6](experimental-simulator-validation.md#dram-cache-f6) |
+| DRAM-Cache：MPKI分解四类miss | 对有共同分母的类别用绝对堆叠柱，区分每千指令频率与访问内占比。 | [DRAM-Cache F7](experimental-simulator-validation.md#dram-cache-f7) |
+| DRAM-Cache：HPKI与写命中优化机会 | 把机制机会的发生频率与实际性能分开画，用反例说明瓶颈可能转移。 | [DRAM-Cache F8](experimental-simulator-validation.md#dram-cache-f8) |
+| DRAM-Cache：近远内存分别拆解利用带宽 | 每资源独立堆叠，轴保留绝对单位和各自峰值参考，勿跨资源混用分母。 | [DRAM-Cache F9](experimental-simulator-validation.md#dram-cache-f9) |
+| DRAM-Cache：两种协议优化相对原始缓存 | 优化对比需写明分母，理想化配置另标假设，不能跨参考直接搬运speedup。 | [DRAM-Cache F10](experimental-simulator-validation.md#dram-cache-f10) |
+| DRAM-Cache：相同优化改用无缓存参考 | 同一系列面板改变对照时把参考写在图题和纵轴定义；保留1参考线。 | [DRAM-Cache F11](experimental-simulator-validation.md#dram-cache-f11) |
+| DRAM-Cache：远端链路时延三档扫描 | 固定系统用多档分组柱，改变器件另分面，原图注冲突时记录正文与图例证据。 | [DRAM-Cache F12](experimental-simulator-validation.md#dram-cache-f12) |
+| DRAM-Cache：固定链路档位的无缓存对照 | 分组汇总应写清组内统计、各自对照与1线；保留上一图的逐workload数据避免汇总遮蔽反例。 | [DRAM-Cache F13](experimental-simulator-validation.md#dram-cache-f13) |

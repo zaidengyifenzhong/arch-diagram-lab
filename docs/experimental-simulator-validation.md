@@ -440,3 +440,193 @@ F4 只改变 CTA traversal，固定4 KB RR，分母是各自 GEMM 的 row-major 
 **数据 → 画法：** 跨尺度归一化用对数轴、显式1参考及逐组分母；若论点是最佳策略比较，要另说明 best-1D 的分母与汇总口径。 对读 [F1/F2 目标硬件与数据映射](../gallery/papers/arxiv-2026-gpu-locality.md)。
 
 </details>
+
+<a id="dram-cache-f4"></a>
+## 原图卡：DRAM-Cache：受控流量验证
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![全hit、全miss-clean、全miss-dirty在三种读写比例下的有效流量GB/s](../experimental/assets/arxiv-2023-dram-cache-F4.png)](../experimental/assets/arxiv-2023-dram-cache-F4.png)
+
+**F4，物理 p5，arXiv 2303.13029v1，样本外，gem5 目标系统模拟结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-dram-cache.md#dram-cache-f4) · [原文](https://arxiv.org/pdf/2303.13029v1#page=5)。
+
+**先看图：** 两个miss柱几乎一样高，是否证明dirty写回不增加内存访问？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III-C 使用 traffic generator 替代 LLC/CPU，控制读写比例、miss ratio 和 dirty/clean eviction；运行10 ms 模拟时间至饱和。纵轴是 LLC 侧有效流量，非近/远两接口总流量。纯读全hit 29.94 GB/s 接近单 HBM2 通道有效带宽（理论32）；写命中多一次 DRAM cache 访问，全miss 有额外访问。dirty 写回仍发生，只是该配置远侧 DDR4 可承担额外写，而 cache pipeline 已饱和；相似柱高不等于没有写回。无硬件实测对比，验证为受控行为合理性。
+
+**数据 → 画法：** 离散流量类型与极端条件用分组柱，写清测点、饱和条件与理论峰值的不同。 对读 [F1–3 模型、目标系统与统一 checkpoint](../gallery/papers/arxiv-2023-dram-cache.md)。
+
+</details>
+
+<a id="dram-cache-f5"></a>
+## 原图卡：DRAM-Cache：保留绝对性能与无缓存归一化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![同一组workload上HBM2 cache与DDR4 only的BIPS，以及相对无缓存speedup](../experimental/assets/arxiv-2023-dram-cache-F5.png)](../experimental/assets/arxiv-2023-dram-cache-F5.png)
+
+**F5，物理 p5，arXiv 2303.13029v1，样本外，gem5 目标系统模拟结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-dram-cache.md#dram-cache-f5) · [原文](https://arxiv.org/pdf/2303.13029v1#page=5)。
+
+**先看图：** 为什么32 GB/s的HBM2 cache比19.2 GB/s的DDR4-only慢？下面蓝柱分母是什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV 比较相同1/8目标系统，HBM2 作 cache + DDR4 backing vs DDR4 only；无额外 far link 延迟。上图是 BIPS（giga instructions/s），下图每 workload 的 HBM2-cache BIPS / DDR4-only BIPS，均低于1；bt 因进入不同程序阶段在该比较剔除。F6–9 用 miss、hit类型与接口带宽解释额外访问争用。这里仅为给定 baseline、容量与工作集，不是所有 DRAM cache 架构都变慢。
+
+**数据 → 画法：** 成对展示绝对值和明确基准的归一化比；保持 workload 次序与剔除规则，帮助读者反查。 对读 [F1–3 模型、目标系统与统一 checkpoint](../gallery/papers/arxiv-2023-dram-cache.md)。
+
+</details>
+
+<a id="dram-cache-f6"></a>
+## 原图卡：DRAM-Cache：miss比例与BIPS配对
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GAPBS和NPB各workload的DRAM cache miss ratio百分比](../experimental/assets/arxiv-2023-dram-cache-F6.png)](../experimental/assets/arxiv-2023-dram-cache-F6.png)
+
+**F6，物理 p5，arXiv 2303.13029v1，样本外，gem5 目标系统模拟结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-dram-cache.md#dram-cache-f6) · [原文](https://arxiv.org/pdf/2303.13029v1#page=5)。
+
+**先看图：** miss ratio的分母是指令数还是cache请求数？为什么F6出现F5没有的bt？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV 定义 miss ratio = miss accesses/(miss+hit accesses)。GAPBS 多在20–50%，NPB 的 cg 接近100%、is 约80%，bt 约50%；F6 保留 bt 的访问特征但 F5 剔除不同程序阶段的性能比较。相同 miss ratio 不代表相同 miss per kilo-instruction，更不推出相同 BIPS；F7 需换分母。20% 是这组观察，不是普适阈值。
+
+**数据 → 画法：** 比例图显式写分母；和跨图对照时注明样本是否一一对应。 对读 [F1–3 模型、目标系统与统一 checkpoint](../gallery/papers/arxiv-2023-dram-cache.md)。
+
+</details>
+
+<a id="dram-cache-f7"></a>
+## 原图卡：DRAM-Cache：MPKI分解四类miss
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![每千指令的Read/Clean、Read/Dirty、Write/Clean、Write/Dirty堆叠柱](../experimental/assets/arxiv-2023-dram-cache-F7.png)](../experimental/assets/arxiv-2023-dram-cache-F7.png)
+
+**F7，物理 p6，arXiv 2303.13029v1，样本外，gem5 目标系统模拟结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-dram-cache.md#dram-cache-f7) · [原文](https://arxiv.org/pdf/2303.13029v1#page=6)。
+
+**先看图：** 四种颜色比例是不是四类请求在全部请求中的百分比？能否与F8合并？
+
+<details><summary>核对答案与选图建议</summary>
+
+F7 堆叠总量是 miss per thousand instructions（MPKI），四种组合按 demand read/write 与被替换 cache line clean/dirty 分类。分段表示每千指令对应数量，总高不是100%；F8 的 HPKI 分母也为千指令，才可在同 workload、同配置条件下对读 miss/hit 的频率。dirty miss 可能增加远端写回；段高不是 DRAM 周期。
+
+**数据 → 画法：** 对有共同分母的类别用绝对堆叠柱，区分每千指令频率与访问内占比。 对读 [F1–3 模型、目标系统与统一 checkpoint](../gallery/papers/arxiv-2023-dram-cache.md)。
+
+</details>
+
+<a id="dram-cache-f8"></a>
+## 原图卡：DRAM-Cache：HPKI与写命中优化机会
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![每千指令的read-hit与write-hit堆叠柱](../experimental/assets/arxiv-2023-dram-cache-F8.png)](../experimental/assets/arxiv-2023-dram-cache-F8.png)
+
+**F8，物理 p6，arXiv 2303.13029v1，样本外，gem5 目标系统模拟结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-dram-cache.md#dram-cache-f8) · [原文](https://arxiv.org/pdf/2303.13029v1#page=6)。
+
+**先看图：** 高write-hit频率是不是一定意味着BEAR-Wr-Opt获得高加速？
+
+<details><summary>核对答案与选图建议</summary>
+
+F8 是 hit per thousand instructions（HPKI），绿为 write hit、蓝为 read hit；bc 绿段明显、pr 绿段很小，§V 说明 tc 即便 write hit 多，dirty miss 造成 WB buffer backpressure 仍会限制收益，不能只按 write hit 频率排序 F10。BEAR-Wr-Opt 去掉写命中为 tag check 的 DRAM read，Oracle 再优化 clean miss。
+
+**数据 → 画法：** 把机制机会的发生频率与实际性能分开画，用反例说明瓶颈可能转移。 对读 [F1–3 模型、目标系统与统一 checkpoint](../gallery/papers/arxiv-2023-dram-cache.md)。
+
+</details>
+
+<a id="dram-cache-f9"></a>
+## 原图卡：DRAM-Cache：近远内存分别拆解利用带宽
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![每workload左右两个堆叠柱分别local read/write和far read/write GB/s](../experimental/assets/arxiv-2023-dram-cache-F9.png)](../experimental/assets/arxiv-2023-dram-cache-F9.png)
+
+**F9，物理 p6，arXiv 2303.13029v1，样本外，gem5 目标系统模拟结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-dram-cache.md#dram-cache-f9) · [原文](https://arxiv.org/pdf/2303.13029v1#page=6)。
+
+**先看图：** 为何每个workload画两根堆叠柱而不是一根合并？是否以各自峰值归一？
+
+<details><summary>核对答案与选图建议</summary>
+
+F9 用GB/s表示 cache 接口 local read/write 与 backing store far read/write 的传输带宽；不同接口的读写可以分别相加，但不可当成一个接口的利用百分比。§IV 给 HBM2 local 理论峰值32 GB/s、DDR4 far 19.2 GB/s；两者分别比较峰值。额外访问可能造成序列化和两边均不饱和，瓶颈不能从低利用单独推定。
+
+**数据 → 画法：** 每资源独立堆叠，轴保留绝对单位和各自峰值参考，勿跨资源混用分母。 对读 [F1–3 模型、目标系统与统一 checkpoint](../gallery/papers/arxiv-2023-dram-cache.md)。
+
+</details>
+
+<a id="dram-cache-f10"></a>
+## 原图卡：DRAM-Cache：两种协议优化相对原始缓存
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BEAR-Wr-Opt/Oracle相对baseline DRAM cache的speedup](../experimental/assets/arxiv-2023-dram-cache-F10.png)](../experimental/assets/arxiv-2023-dram-cache-F10.png)
+
+**F10，物理 p7，arXiv 2303.13029v1，样本外，gem5 目标系统模拟结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-dram-cache.md#dram-cache-f10) · [原文](https://arxiv.org/pdf/2303.13029v1#page=7)。
+
+**先看图：** 绿柱超过蓝柱，能否证明它超过没有DRAM cache的机器？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V 中 BEAR-Wr-Opt 去掉write hit tag-check read，Oracle 使用假设零延迟的更大 SRAM tag/metadata 同时避免 clean miss 的无用读；F10 分母为 baseline DRAM cache 的 BIPS。大于1意味着对原始缓存改进；bt 因 Oracle 进入不同执行阶段而剔除。F11 才换为 no-cache baseline。Oracle 是探索上界的假设，不是已实现的物理成本。
+
+**数据 → 画法：** 优化对比需写明分母，理想化配置另标假设，不能跨参考直接搬运speedup。 对读 [F1–3 模型、目标系统与统一 checkpoint](../gallery/papers/arxiv-2023-dram-cache.md)。
+
+</details>
+
+<a id="dram-cache-f11"></a>
+## 原图卡：DRAM-Cache：相同优化改用无缓存参考
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BEAR-Wr-Opt和Oracle相对DDR4 only的speedup](../experimental/assets/arxiv-2023-dram-cache-F11.png)](../experimental/assets/arxiv-2023-dram-cache-F11.png)
+
+**F11，物理 p8，arXiv 2303.13029v1，样本外，gem5 目标系统模拟结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-dram-cache.md#dram-cache-f11) · [原文](https://arxiv.org/pdf/2303.13029v1#page=8)。
+
+**先看图：** 为什么同样两个优化，F10柱高大于1、F11却仍低于1？
+
+<details><summary>核对答案与选图建议</summary>
+
+F11 分母换成相同系统无 DRAM cache 的 DDR4-only BIPS，非 baseline cache；所以同一句“speedup”表示不同问题。两种优化仍不超过无缓存对照；Oracle 即便采用零延迟 tag/metadata，也仅在该配置下评价。bt 因不同执行阶段排除。后续高链路延迟改变条件，不能把这个结果外推。
+
+**数据 → 画法：** 同一系列面板改变对照时把参考写在图题和纵轴定义；保留1参考线。 对读 [F1–3 模型、目标系统与统一 checkpoint](../gallery/papers/arxiv-2023-dram-cache.md)。
+
+</details>
+
+<a id="dram-cache-f12"></a>
+## 原图卡：DRAM-Cache：远端链路时延三档扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DDR4和NVM backing两面板，各workload 100/500/1000ns的BIPS](../experimental/assets/arxiv-2023-dram-cache-F12.png)](../experimental/assets/arxiv-2023-dram-cache-F12.png)
+
+**F12，物理 p9，arXiv 2303.13029v1，样本外，gem5 目标系统模拟结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-dram-cache.md#dram-cache-f12) · [原文](https://arxiv.org/pdf/2303.13029v1#page=9)。
+
+**先看图：** 哪三档是图里的实际链路设定？为什么不能将下图全归因于链接延迟？
+
+<details><summary>核对答案与选图建议</summary>
+
+F12 图例是100/500/1000 ns，§VI 明确为 round-trip link latency；原图注第三档误重复100 ns，此处按图例与正文核对，不改原图。上/下分别 DDR4/NVM far memory，均为每workload的目标模拟 BIPS；两者理论带宽均19.2 GB/s但器件读/写时延不同。高延迟整体下降，NVM 部分 workload 相对差距缩小；bt/sp 在高延迟下受 dirty miss/WB buffer 限制。不要把器件变化当成仅扫描链路参数。
+
+**数据 → 画法：** 固定系统用多档分组柱，改变器件另分面，原图注冲突时记录正文与图例证据。 对读 [F1–3 模型、目标系统与统一 checkpoint](../gallery/papers/arxiv-2023-dram-cache.md)。
+
+</details>
+
+<a id="dram-cache-f13"></a>
+## 原图卡：DRAM-Cache：固定链路档位的无缓存对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DDR4与NVM backing两面板，GAPBS/NPB的几何均值speedup](../experimental/assets/arxiv-2023-dram-cache-F13.png)](../experimental/assets/arxiv-2023-dram-cache-F13.png)
+
+**F13，物理 p9，arXiv 2303.13029v1，样本外，gem5 目标系统模拟结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2023-dram-cache.md#dram-cache-f13) · [原文](https://arxiv.org/pdf/2303.13029v1#page=9)。
+
+**先看图：** F13的每根柱是某单个workload还是整个benchmark组的汇总？
+
+<details><summary>核对答案与选图建议</summary>
+
+原图注明 speedup 使用 workloads throughput 的几何均值，§VI 比较相同 far memory 与相同链路延迟下的有/无 DRAM cache；绿GAPBS、紫NPB，DDR4/NVM 面板不是共同跨器件基准。GAPBS 在远端延迟提高时趋于受益，NVM下三档均超过1；NPB未超过1。几何均值不能证明组内每个workload 都受益，也不是对 F12 不同器件 BIPS 的直接比值。
+
+**数据 → 画法：** 分组汇总应写清组内统计、各自对照与1线；保留上一图的逐workload数据避免汇总遮蔽反例。 对读 [F1–3 模型、目标系统与统一 checkpoint](../gallery/papers/arxiv-2023-dram-cache.md)。
+
+</details>
