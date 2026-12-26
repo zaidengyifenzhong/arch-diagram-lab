@@ -7,9 +7,9 @@ from scripts.reading_navigation import page_routes, combine_pages, verify_routes
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPERIMENTAL_FILES = tuple('docs/experimental-' + name + '.md' for name in (
-    'browse', 'browse-sensitivity', 'browse-analysis', 'browse-cost', 'selection', 'selection-examples', 'time', 'validation', 'sensitivity', 'components', 'cost', 'sensitivity-continued', 'sensitivity-reliability', 'cost-continued', 'components-continued', 'tradeoffs', 'system-performance', 'sources'))
+    'browse', 'browse-sensitivity', 'browse-analysis', 'browse-cost', 'selection', 'selection-examples', 'time', 'validation', 'sensitivity', 'components', 'cost', 'sensitivity-continued', 'sensitivity-reliability', 'cost-continued', 'components-continued', 'tradeoffs', 'system-performance', 'simulator-validation', 'sources'))
 TITLES = ('缩略图：时间与验证', '缩略图：参数、规模与负载', '缩略图：分解、消融', '缩略图：性能、成本', '选图矩阵与对读练习', '选图矩阵：更多原图范例', '时间序列', '预测、验证与工作量',
-          '参数、规模与负载扫描', '分解、消融与内部指标', '性能、成本与多指标', '参数、规模与负载扫描（续）', '可靠性与噪声扫描', '性能、成本与多指标（续）', '分解、消融与内部指标（续）', '参数、性能与资源取舍', '系统性能、通信与硬件开销', '仅原文链接的实验读法')
+          '参数、规模与负载扫描', '分解、消融与内部指标', '性能、成本与多指标', '参数、规模与负载扫描（续）', '可靠性与噪声扫描', '性能、成本与多指标（续）', '分解、消融与内部指标（续）', '参数、性能与资源取舍', '系统性能、通信与硬件开销', 'LLM推理仿真与多层验证', '仅原文链接的实验读法')
 GROUPS = (
     ('time', '时间序列', 'experimental-browse.md', 'browse-time'),
     ('validation', '预测、验证与工作量', 'experimental-browse.md', 'browse-validation'),

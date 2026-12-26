@@ -27,6 +27,7 @@ SUPPLEMENTAL_LINKS = {
 # associations only, not additions to catalog/papers.json or coverage totals.
 EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'arxiv-2025-mqns': '模拟器与仿真平台',
+    'arxiv-2026-tokensim-v3': '模拟器与仿真平台',
     'iiswc-2026-memory-integration': '模拟器与仿真平台',
     'arxiv-2025-chipsim': '模拟器与仿真平台',
     'arxiv-2026-acalsim': '模拟器与仿真平台',

@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**105篇 / 447个非实验图示条目（444个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**106篇 / 450个非实验图示条目（447个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -577,3 +577,8 @@ CPU/GPU处理器与执行构件 · VR-Pipe GPU固定功能图形流水线 · 6�
 模拟器与仿真平台 · 量子中继网络离散事件模拟、时间调度与软件模块 · 2张
 
 [![四节点纠缠生成与交换时序，图面左Asynchronous、右Synchronous](assets/arxiv-2025-mqns-F1-706d3cd5ed03610d.png)](papers/arxiv-2025-mqns.md#f1)
+
+## [TokenSimV3](papers/arxiv-2026-tokensim-v3.md)
+模拟器与仿真平台 · 多节点Agentic LLM推理服务、分层KV Cache与硬件软件联合仿真 · 3张
+
+[![多轮Agent依赖图、异构注意力缓存组和L1 GPU HBM、L2 host DRAM、L3共享存储层次](assets/arxiv-2026-tokensim-v3-F1-d4246fdd31d22dd7.png)](papers/arxiv-2026-tokensim-v3.md#f1)

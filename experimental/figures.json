@@ -11597,6 +11597,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "三图固定不同信道存储容量10、50、100 qubits，横轴仍是16–512节点和20–640边，目标模拟时长3秒、5次/场景及单核宿主条件不变；纵轴最高标注刻度为6,000、50,000、120,000秒，量级不同。SeQUeNCe 超3小时的未完成运行按目标时间进度外推，不能把F13高值全当实测，也不能用相对图高推导跨容量倍数。结果展示避免逐光子模拟的条件性扩展优势，不等于相同物理精度或真实网络容量扩展性能。"
+    },
+    {
+      "id": "arxiv-2026-tokensim-v3-f7",
+      "source_id": "arxiv-2026-tokensim-v3",
+      "figure": "F7",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-tokensim-v3-F7.png",
+      "sha256": "ca16deb43160a7ddc11a0ea3afda6ddb42ee1d4738cb9112f445d5c6a6b90f30",
+      "width": 3042,
+      "height": 903,
+      "crop_box_pdf_points": [
+        52.5,
+        82.5,
+        559.5,
+        233
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1：单节点(a)的吞吐 tok/s、TTFT p90 秒、ITL p90 毫秒是三种不同单位/统计量，同图对数轴不表示可相加；(d)是按上下文区间和Agent行为分层的条件TTFT p50，并非整体p90。(b)(c)比较16×GB200 (8P:8D) 与24×GB300 (8P:16D)不同配置的硬件和模拟结果，吞吐接近程度才是准确性依据；32–256 GB200 lanes及384 GB300 lanes的误差7.1%–9.9%，正文另报七配置MAPE 13.1%，不能理解为所有点都在9.9%以内。B200各条件分层TTFT p50误差0.20%–7.47%，B300范围不同。数据为作者报告的实机/模拟对照，不是复现实验。"
+    },
+    {
+      "id": "arxiv-2026-tokensim-v3-f8",
+      "source_id": "arxiv-2026-tokensim-v3",
+      "figure": "F8",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-tokensim-v3-F8.png",
+      "sha256": "2c6be2d5e0411fad1ae099296f31346406e0277788dba141cea35cb11ec797e1",
+      "width": 1454,
+      "height": 786,
+      "crop_box_pdf_points": [
+        317,
+        271.5,
+        559.2,
+        402.5
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1：左图Llama-3.1-70B、目标4×H100 TP4，不同输入提示词长度与请求到达速率、不同模拟器，测一颗绑定宿主CPU核的wall time和峰值RSS；7.9×–57.3×相对LLMServingSim 2.0，是仿真时间，不是生成速度；Vidur峰值RSS 1637 MiB对本模型182 MiB约9倍。右图是另一模型Qwen3-30B-A3B TP4 replicas：固定512请求 vs每GPU64请求（256 GPU时16384请求）；前者宿主1.94–3.94秒并非传统加速程序的吞吐强扩展，后者45.61秒、1.01 GiB RSS。目标GPU数量增加不意味着宿主用了256核。"
+    },
+    {
+      "id": "arxiv-2026-tokensim-v3-f9",
+      "source_id": "arxiv-2026-tokensim-v3",
+      "figure": "F9",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-tokensim-v3-F9.png",
+      "sha256": "3b23897d0b7a5617dd34d0148c9d541876e8b41f07fc9756b15ebb801245b107",
+      "width": 3042,
+      "height": 924,
+      "crop_box_pdf_points": [
+        52.5,
+        82.5,
+        559.5,
+        236.5
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2：预算是保留候选算子测量训练形状比例，不是删去四分之三目标推理请求。六类算子跨B200/B300共12 strata，25%时TokenSimV3 mean median error 14.87%，不是总体逐请求MAPE；(b)误差随采样比例在25%附近出现转折，38.6μs vs 7.70ms是单次算子预测查询代价而非整次模拟或训练成本；(c)用≤8K或≤16K局部测量外推32K–128K decode-attention，报告MAPE 12.83%/9.92%，与前两图样本/聚合不同，也不直接证明完整1M上下文服务的预测误差。"
+    },
+    {
+      "id": "arxiv-2026-tokensim-v3-f10",
+      "source_id": "arxiv-2026-tokensim-v3",
+      "figure": "F10",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-tokensim-v3-F10.png",
+      "sha256": "11fc0ae5eac4b8e0f6ef3a1c78624b9ad23a24a2c8badfe5fd41a3fabb9e025f",
+      "width": 3035,
+      "height": 802,
+      "crop_box_pdf_points": [
+        52.3,
+        82.4,
+        558,
+        216
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2：左两图考查144种拓扑配置的目标通信延迟，8–256 ranks、1–32 nodes与12.5–200 GB/s每节点NIC注入；1N→2N的拐点约0.4→2.6ms，静态表未表达节点注入竞争。此处左图是不同模拟方法对照，实测厂商NCCL留出点的误差另在Table 2（83点，非左图所有点实机）。右两图是64个顺序1MiB AllReduce从8到1024 ranks的单CPU核实际模拟成本：1024 ranks时0.264秒，对ASTRA-sim flat Ring 146.10秒约553×，对hierarchical Ring 22.90秒约86.7×；44.1 MiB对391 MiB峰值RSS。不能把所有拓扑等同或把553×当目标通信快了553倍。"
     }
   ],
   "sources": {
@@ -13552,6 +13628,28 @@
       "sha256": "92a29ba9fcf8cc07e039db06d9de75d6fbd1deb04c54ab0cc615fa68e61ef905",
       "license_evidence": "精确版本 https://arxiv.org/abs/2512.22937v1 明确 CC BY 4.0。F4–F7 作者绘制的验证与参数扫描；F5 引用理论模型与对比模拟器，并非单独转载对方图件。图面总图注和对应正文未见单独第三方图件署名。F2 状态机与参考[8]关系待进一步确认，F8 图注指向参考[16]，两者保留原文链接。 补充 F9–F13：由本文模拟结果生成，图面、图注与对应附录未见单独第三方图件署名；对照研究及模拟器并非其图件来源。",
       "modifications": "完整 F4–F7，432 dpi 裁切栅格化；保留所有子图、坐标、图例、标准差误差棒及面板标签，排除总图注和正文。 完整 F9–F13 同样裁切为432 dpi，保留坐标、斜排标签、图例、曲线及误差棒，不包含总图注。",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-tokensim-v3": {
+      "title": "TokenSimV3: Full-Stack Simulation for Agentic LLM Serving and Hardware–Software Co-Design",
+      "authors": [
+        "Zhuohang Bian",
+        "Songhan Huang",
+        "Zhuoran Li",
+        "Feiyang Wu",
+        "Chengkai Sheng",
+        "Teng Ma",
+        "Yun Liang",
+        "Youwei Zhuo"
+      ],
+      "version": "arXiv:2611.35704v1 (2026-11-26), 14-page preprint",
+      "doi": "10.48550/arXiv.2611.35704",
+      "url": "https://arxiv.org/pdf/2611.35704v1",
+      "bytes": 7152800,
+      "sha256": "001f45a546b09bc3aa167118f37f633137fcf27e2ea1f3d63d93aca98df8621a",
+      "license_evidence": "精确 https://arxiv.org/abs/2611.35704v1 版本明确 CC BY 4.0。F7–F10 为本文数据绘图，图面、图注及§4.1–4.2未见单独第三方图件署名；实验包含实机对照、其他模拟器/模型对照、宿主测量等，分项注明，不将对比对象等同图件作者。",
+      "modifications": "完整 F7–F10 裁切432 dpi，包含所有子图、坐标、图例、标注、颜色、斜排标签，排除总体图注和正文，无重绘。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

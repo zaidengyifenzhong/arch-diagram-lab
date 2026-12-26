@@ -347,5 +347,6 @@
   "acalsim-framework-vs-target": "docs/design-simulators.md#acalsim-framework-vs-target",
   "chipsim-target-vs-engine": "docs/design-simulators.md#chipsim-target-vs-engine",
   "memory-integration-observation": "docs/design-simulators.md#memory-integration-observation",
-  "mqns-timing-and-framework": "docs/design-simulators.md#mqns-timing-and-framework"
+  "mqns-timing-and-framework": "docs/design-simulators.md#mqns-timing-and-framework",
+  "tokensim-v3-design": "docs/design-simulators.md#tokensim-v3-design"
 }

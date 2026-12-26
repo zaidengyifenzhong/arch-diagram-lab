@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **609 张实验原图（95 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **613 张实验原图（96 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **TokenSimV3 · 宿主仿真时间、峰值内存与规模增长**<br>[<img src="../experimental/assets/arxiv-2026-tokensim-v3-F8.png" alt="不同LLM模拟器在单CPU核的执行时间及峰值RSS，256 GPU目标规模的固定请求与按GPU增长请求曲线" width="260">](../experimental/assets/arxiv-2026-tokensim-v3-F8.png)<br>[读法](experimental-simulator-validation.md#tokensimv3-f8) · [署名](../experimental/credits-arxiv-2026-tokensim-v3.md#tokensimv3-f8) | 明确宿主核数、目标资源与固定/变化的工作量；峰值RSS写清单位和对应配置，不把仿真速度写成目标性能。 |
 | **MQNS · 100 qubits 容量的仿真时间量级变化**<br>[<img src="../experimental/assets/arxiv-2025-mqns-F13.png" alt="100 qubits 信道容量的宿主执行时间，SeQUeNCe 与 MQNS 的规模曲线" width="260">](../experimental/assets/arxiv-2025-mqns-F13.png)<br>[读法](experimental-time.md#mqns-f13) · [署名](../experimental/credits-arxiv-2025-mqns.md#mqns-f13) | 跨容量小多图统一纵轴或显著标出不同尺度；用独立标识区分实际完成与外推，保留目标与宿主时间的区分。 |
 | **MQNS · 50 qubits 容量的带截断仿真时间曲线**<br>[<img src="../experimental/assets/arxiv-2025-mqns-F12.png" alt="50 qubits 信道容量的宿主执行秒数，包含超过三小时截断阈值的估算" width="260">](../experimental/assets/arxiv-2025-mqns-F12.png)<br>[读法](experimental-time.md#mqns-f12) · [署名](../experimental/credits-arxiv-2025-mqns.md#mqns-f12) | 对有时间上限的对照实验标出 cutoff；区分完成值和外推值，并在图注解释外推规则。 |
 | **MQNS · 10 qubits 容量的宿主时间扩展曲线**<br>[<img src="../experimental/assets/arxiv-2025-mqns-F11.png" alt="10 qubits 信道容量，16至512节点的仿真墙钟执行秒数对比" width="260">](../experimental/assets/arxiv-2025-mqns-F11.png)<br>[读法](experimental-time.md#mqns-f11) · [署名](../experimental/credits-arxiv-2025-mqns.md#mqns-f11) | 规模曲线应同时标节点、边数与请求规模；纵轴明确是宿主秒数，另行报告固定的目标模拟时长。 |
@@ -80,6 +81,9 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **TokenSimV3 · 集合通信拓扑拐点与模拟器扩展成本**<br>[<img src="../experimental/assets/arxiv-2026-tokensim-v3-F10.png" alt="左侧rank扩展和每节点NIC注入带宽敏感性，右侧64次AllReduce的宿主耗时及峰值RSS" width="260">](../experimental/assets/arxiv-2026-tokensim-v3-F10.png)<br>[读法](experimental-simulator-validation.md#tokensimv3-f10) · [署名](../experimental/credits-arxiv-2026-tokensim-v3.md#tokensimv3-f10) | 配图并列目标时延与宿主成本并标不同分量；图注明确基线拓扑，真实测量验证与模型之间对照分别标识。 |
+| **TokenSimV3 · 稀疏算子采样下的预测误差与查询成本**<br>[<img src="../experimental/assets/arxiv-2026-tokensim-v3-F9.png" alt="六类算子中位绝对百分误差、采样比例曲线与长上下文外推" width="260">](../experimental/assets/arxiv-2026-tokensim-v3-F9.png)<br>[读法](experimental-simulator-validation.md#tokensimv3-f9) · [署名](../experimental/credits-arxiv-2026-tokensim-v3.md#tokensimv3-f9) | 预算扫描要说清被采样的对象、训练/留出边界、统计聚合和查询单位；外推图明确训练长度上界与未见形状范围。 |
+| **TokenSimV3 · 单节点、多节点和条件分层验证**<br>[<img src="../experimental/assets/arxiv-2026-tokensim-v3-F7.png" alt="单节点B200/B300吞吐和尾延迟、多节点吞吐与TTFT/E2E延迟、分层条件TTFT p50四组子图" width="260">](../experimental/assets/arxiv-2026-tokensim-v3-F7.png)<br>[读法](experimental-simulator-validation.md#tokensimv3-f7) · [署名](../experimental/credits-arxiv-2026-tokensim-v3.md#tokensimv3-f7) | 把总体吞吐、尾延迟与条件分层验证分成子图，实际值和预测值并列而不混合量纲；跨平台同时标配置和分位数。 |
 | **MQNS · 三节点端到端模拟与理论参考**<br>[<img src="../experimental/assets/arxiv-2025-mqns-F5.png" alt="三节点路径 E2E纠缠生成率随相干时间变化的模型与两模拟器对照" width="260">](../experimental/assets/arxiv-2025-mqns-F5.png)<br>[读法](experimental-system-performance.md#mqns-f5) · [署名](../experimental/credits-arxiv-2025-mqns.md#mqns-f5) | 模拟器验证应说明参考来源、参数与可比较范围；对数量级跨度用对数横轴，保留极端区域差异和重复试验离散度。 |
 | **MQNS · 单链路原语三项统计交叉验证**<br>[<img src="../experimental/assets/arxiv-2025-mqns-F4.png" alt="两种链路长度与两模拟器在memory pairs扫描下的尝试数、成功率及纠缠生成率" width="260">](../experimental/assets/arxiv-2025-mqns-F4.png)<br>[读法](experimental-system-performance.md#mqns-f4) · [署名](../experimental/credits-arxiv-2025-mqns.md#mqns-f4) | 原语验证可同时画输入工作量、单位试验成功比例与总产出率，保持参数和图例一致，不能把成功率与每秒吞吐混为同一量。 |
 | **Memory Integration · 原 DAMOV 默认设置的独立复评**<br>[<img src="../experimental/assets/iiswc-2026-memory-integration-F13.png" alt="原 DAMOV 框架三观察视角的带宽—延迟曲线" width="260">](../experimental/assets/iiswc-2026-memory-integration-F13.png)<br>[读法](experimental-system-performance.md#memory-integration-f13) · [署名](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f13) | 复评需带上原配置及其物理上限，单独列图；用相同异常模式而非绝对数字比较不同目标硬件。 |

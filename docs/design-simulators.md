@@ -295,3 +295,56 @@ F2 是引言对 cycle-accurate、disaggregated 和 co-simulation 的视觉定位
 **选图建议：** 模块图若要说明代码复用，可将颜色专用于新增/修改/复用，框的位置表达层次；另用拓扑或流程图解释交互与目标硬件，不从并排格子推断通信。
 
 </details>
+
+<a id="tokensim-v3-design"></a>
+## 132. TokenSimV3：先交代目标工作负载与存储层次，再画软件仿真引擎
+
+图1交代目标系统的依赖和存储层次，图3交代仿真器本身如何把四类输入变成事件，图4展开资源预算与迁移状态，三图不是同一硬件数据流的三个阶段。F2/F5/F6混合机制与数值证据，只以[原文](https://arxiv.org/pdf/2611.35704v1#page=2)定位，不拆作整张非实验原图。
+
+### F1：目标系统工作负载与存储层次图
+
+[![多轮Agent依赖图、异构注意力缓存组和L1 GPU HBM、L2 host DRAM、L3共享存储层次](../gallery/assets/arxiv-2026-tokensim-v3-F1-d4246fdd31d22dd7.png)](../gallery/papers/arxiv-2026-tokensim-v3.md#f1)
+
+*样本外原图 · TokenSimV3 · 物理 p1 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-tokensim-v3.md#f1) · [原文](https://arxiv.org/pdf/2611.35704v1#page=1)*
+
+**先看图：** 上部的Child A/B/C和下部的L1/L2/L3是同一组物理处理器吗？
+
+<details><summary>核对答案与画法</summary>
+
+§1/§3.2：上部表示会话树中父子轮次、工具暂停与join依赖的工作负载抽象；左下表示按不同注意力保存范围切分的KV组，右下表示GPU设备内存、主机DRAM、共享存储的目标资源层次。虚线框和箭头是跨层关系，不是一台设备的物理拓扑或保证所有缓存块依次经过三层。树形依赖不等于GPU硬件并行规模。
+
+**选图建议：** 用不同框域分离任务依赖和资源层次，选一个状态对象连接二者；不要把上层业务节点当作物理芯片。
+
+</details>
+
+### F3：离散事件仿真框架总图
+
+[![工作负载与集群前端、共享虚拟时钟下的离散事件运行时、物理锚定混合延迟引擎](../gallery/assets/arxiv-2026-tokensim-v3-F3-d36ad1b6a8e388b5.png)](../gallery/papers/arxiv-2026-tokensim-v3.md#f3)
+
+*样本外原图 · TokenSimV3 · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-tokensim-v3.md#f3) · [原文](https://arxiv.org/pdf/2611.35704v1#page=4)*
+
+**先看图：** 图中四个输入进入了哪个层？底部延时引擎是目标硬件中的实际电路吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3.1：四类输入是有依赖的Agent DAG轨迹、异构模型图、集群与网络拓扑、稀疏硬件延时锚点。运行时在共享虚拟时钟上推进依赖、路由、批调度、缓存状态和传输；下层混合引擎计算内在服务时间，运行时处理资源队列等待。底部三块是软件仿真后端职责，非目标硬件三个流水级；图中反馈线表示事件与服务时间的接口，不代表宿主和目标共享真实时钟。
+
+**选图建议：** 仿真器总图先标输入、运行时控制、可替换时序模型三域与时钟语义，必要时另画目标硬件；不要把测量锚点当事件执行单元。
+
+</details>
+
+### F4：每rank存储预算与跨层生命周期状态图
+
+[![rank设备容量扣除资源预算后统一物理槽位，配合暂停、恢复、亲和路由和L2/L3存储移动](../gallery/assets/arxiv-2026-tokensim-v3-F4-5d99699d6bdf5935.png)](../gallery/papers/arxiv-2026-tokensim-v3.md#f4)
+
+*样本外原图 · TokenSimV3 · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-tokensim-v3.md#f4) · [原文](https://arxiv.org/pdf/2611.35704v1#page=4)*
+
+**先看图：** (a)中的Uniform Physical Slots与(b)中的L1、L2、L3分别解决什么问题？迁移时是否可立即释放源槽位？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2–3.3：预算扣除每rank角色相关的权重、通信、workspace、activation与CUDA graph等，若可用量不正则拒绝；异构KV组共享按最大组页确定的物理槽步长，而组页需求由各自保存窗口决定。(b)标暂停/迁移/恢复与亲和路由，传输过程中固定源并预留目标槽位，避免在传输完成前丢失所有权；正文五种所有权状态包括PINNED_IN_FLIGHT。前者回答能否容纳，后者回答何时在哪层以及谁可用，不是两个带宽数据集，也不是芯片物理版图。
+
+**选图建议：** 容量图明确先扣哪些资源及拒绝条件；状态图在迁移箭头旁写所有权和预留约束，区分容量可行性与运行时延迟。
+
+</details>

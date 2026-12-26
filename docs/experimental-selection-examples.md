@@ -322,3 +322,7 @@
 | MQNS · 10 qubits 容量的宿主时间扩展曲线 | 规模曲线应同时标节点、边数与请求规模；纵轴明确是宿主秒数，另行报告固定的目标模拟时长。 | [MQNS F11](experimental-time.md#mqns-f11) |
 | MQNS · 50 qubits 容量的带截断仿真时间曲线 | 对有时间上限的对照实验标出 cutoff；区分完成值和外推值，并在图注解释外推规则。 | [MQNS F12](experimental-time.md#mqns-f12) |
 | MQNS · 100 qubits 容量的仿真时间量级变化 | 跨容量小多图统一纵轴或显著标出不同尺度；用独立标识区分实际完成与外推，保留目标与宿主时间的区分。 | [MQNS F13](experimental-time.md#mqns-f13) |
+| TokenSimV3 · 单节点、多节点和条件分层验证 | 把总体吞吐、尾延迟与条件分层验证分成子图，实际值和预测值并列而不混合量纲；跨平台同时标配置和分位数。 | [TokenSimV3 F7](experimental-simulator-validation.md#tokensimv3-f7) |
+| TokenSimV3 · 宿主仿真时间、峰值内存与规模增长 | 明确宿主核数、目标资源与固定/变化的工作量；峰值RSS写清单位和对应配置，不把仿真速度写成目标性能。 | [TokenSimV3 F8](experimental-simulator-validation.md#tokensimv3-f8) |
+| TokenSimV3 · 稀疏算子采样下的预测误差与查询成本 | 预算扫描要说清被采样的对象、训练/留出边界、统计聚合和查询单位；外推图明确训练长度上界与未见形状范围。 | [TokenSimV3 F9](experimental-simulator-validation.md#tokensimv3-f9) |
+| TokenSimV3 · 集合通信拓扑拐点与模拟器扩展成本 | 配图并列目标时延与宿主成本并标不同分量；图注明确基线拓扑，真实测量验证与模型之间对照分别标识。 | [TokenSimV3 F10](experimental-simulator-validation.md#tokensimv3-f10) |

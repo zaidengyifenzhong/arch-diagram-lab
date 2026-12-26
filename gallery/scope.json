@@ -447,7 +447,10 @@
     "iiswc-2026-memory-integration-F7-3b213e37af16b70d",
     "iiswc-2026-memory-integration-F14-55da1d970b6bc142",
     "arxiv-2025-mqns-F1-706d3cd5ed03610d",
-    "arxiv-2025-mqns-F3-feb654c741f9844b"
+    "arxiv-2025-mqns-F3-feb654c741f9844b",
+    "arxiv-2026-tokensim-v3-F1-d4246fdd31d22dd7",
+    "arxiv-2026-tokensim-v3-F3-d36ad1b6a8e388b5",
+    "arxiv-2026-tokensim-v3-F4-5d99699d6bdf5935"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -486,9 +489,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 105,
-    "entries": 447,
-    "original_figure_entries": 444,
+    "papers": 106,
+    "entries": 450,
+    "original_figure_entries": 447,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1059,6 +1062,15 @@
       "figure_numbers": [
         1,
         3
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-tokensim-v3",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        3,
+        4
       ]
     }
   ]
