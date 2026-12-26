@@ -10697,6 +10697,30 @@
       "alt_text": "128行阵列的全灵活、均匀8行、不同MHA/GQA非均匀布局与边界并集",
       "source_note": "§V 的布局绘图：a 每行可切，b 十六个8-row片段，c 每种注意力的未约束布局及物理切分边界并集，d power-of-two granularity约束后的布局及最终 Duet-O。右侧蓝/绿数字是KV/FC fragment计数，内部数字是row数；Union是可实现这些配置的设计时硬件边界集合，不是各模型同时运行或额外加了128行。作者报告Duet-O 24个fission lines vs Duet-128 128，属于其计数约定；F8才给各row边界速度比和近灵活性能的证据。",
       "paper_notice": "F3–7 为硬件组织、流水线、阵列分裂、映射及布局图；F1 混合机制示意与TPOT数值图，仅供[原文 p2](https://arxiv.org/pdf/2612.35933v1#page=2)查阅。F2 实机动机测量，F8 模拟搜索，F9–14 性能/能耗/资源与trace及敏感性数据，均已入实验轨。14幅图均有范围记录：5幅非实验、8幅实验、1幅混合图原文链接。示意4×4阵列与真实建模128×128配置分开；样本外。"
+    },
+    {
+      "id": "arxiv-2026-rill-F2-45c20ba62724acf4",
+      "asset": "assets/arxiv-2026-rill-F2-45c20ba62724acf4.png",
+      "paper_id": "arxiv-2026-rill",
+      "paper_short": "Rill",
+      "paper_title": "Rill: Reclaiming Memory from Live Agent MicroVMs",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "跨层页回收与不对称搬运粒度",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 2544,
+      "height": 1020,
+      "source_url": "https://arxiv.org/pdf/2612.40713v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.40713v1#page=3",
+      "source_version": "arXiv:2612.40713v1 (2026-12-24)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Xinkui Zhao、Yifan Zhang、Ruixin Huang. Rill: Reclaiming Memory from Live Agent MicroVMs. arXiv:2612.40713v1 (2026-12-24). DOI: https://doi.org/10.48550/arXiv.2612.40713. Source: https://arxiv.org/pdf/2612.40713v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.40713v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "三列控制信号、host memory/ZRAM/SSD、page fault路径，红色p追踪单4 KiB页",
+      "source_note": "§3.1–3.3：agent活动与MGLRU页龄用于选择候选，NUMA deficit推动回收，spill/watermark控制写回。完整2 MiB huge page可批量逐页压缩为独立4 KiB索引的ZRAM对象，CLW把冷压缩对象打包成最多256 KiB顺序写；fault按p查其位置，若仍在ZRAM则解压该对象，若已写回则读含p的单4 KiB SSD block。红线追踪同一个逻辑页，不表示512页全部恢复、每次必经SSD或固定时间；控制虚线不是数据搬运。guest已验证的free pages handoff另见§3.4，F2没有画完整guest路径。",
+      "paper_notice": "F1 实验原图，F2 非实验原图，全部两幅均入库。Table 2（p2）写各层操作粒度；Table 4/5（p5–6）区分整套deployment和同host的guest-policy对比，表格仅原文链接。作者§5承认重放/运行顺序等限制；样本外。"
     }
   ],
   "paper_objects": [
@@ -11269,6 +11293,11 @@
       "paper_id": "arxiv-2026-duet",
       "object_group": "专用加速器与可重构/存内计算平台",
       "specific_object": "LLM decoding FC/KV内块流水线与可分裂systolic array"
+    },
+    {
+      "paper_id": "arxiv-2026-rill",
+      "object_group": "操作系统、内存分配与硬件管理层",
+      "specific_object": "Agent microVM 的Linux主机/guest内存回收、压缩与SSD按页恢复"
     }
   ],
   "reading_guides": [
@@ -15722,7 +15751,24 @@
           "url": "https://arxiv.org/pdf/2612.35933v1#page=6"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-rill",
+      "primary_object": "操作系统、内存分配与硬件管理层",
+      "specific_object": "Agent microVM 的Linux主机/guest内存回收、压缩与SSD按页恢复",
+      "conditional_design_advice": "对跨层回收系统，控制选择、内容是否可丢弃、物理数据移动、各层粒度须分清。用同一页 ID 贯穿，而不是画一串所有请求必经的步骤。",
+      "this_paper_figure_sequence": "F1 768 microVM部署的clean trajectory点阵 → F2 沿页p展示控制/主存/ZRAM/SSD与fault分支；Table 2粒度、Table 4/5部署及guest-policy结果另链接。",
+      "source_ambiguity_or_scope": "F1 实验原图，F2 非实验原图，全部两幅均入库。Table 2（p2）写各层操作粒度；Table 4/5（p5–6）区分整套deployment和同host的guest-policy对比，表格仅原文链接。作者§5承认重放/运行顺序等限制；样本外。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2612.40713v1#page=3"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录114篇论文的473个非实验图示条目（470个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet 共68篇／241条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录115篇论文的474个非实验图示条目（471个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill 共69篇／242条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

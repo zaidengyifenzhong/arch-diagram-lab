@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 140 个案例、372 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 141 个案例、373 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -104,6 +104,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **为什么中间是2 MiB bulk eviction、512×4 KiB slots、up to 256 KiB CLW，但最右只恢复一个4 KiB页？红色路径是否每次都读SSD？**<br>[<img src="../gallery/assets/arxiv-2026-rill-F2-45c20ba62724acf4.png" alt="三列控制信号、host memory/ZRAM/SSD、page fault路径，红色p追踪单4 KiB页" width="240">](../gallery/papers/arxiv-2026-rill.md#f2)<br>[F2 · p3 · 完整图与署名](../gallery/papers/arxiv-2026-rill.md#f2) · [读法](design-systems-continued.md#case-rill) | 用三列将控制与数据分离，标同一对象及不同操作粒度；画清条件恢复分支并注明省略的guest协议，避免把箭头当成时序。 |
 | **在T3与T4中，为什么同一微批不是同时执行FC与KV？T0–T9箭头是否代表等长周期？**<br>[<img src="../gallery/assets/arxiv-2026-duet-F4-0109be49fb89f692.png" alt="(a)batch跨core/transformer block；(b)S0–S3阶段与FC/KV区域；(c)T0–T9蛇形微批时序" width="240">](../gallery/papers/arxiv-2026-duet.md#f4)<br>[F4 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-duet.md#f4) · [读法](design-specialized-continued.md#case-duet) | 把块/阶段映射与时间图分面，持续任务重复标签避免误读；蛇形布局须明显标序号箭头，时间不等长应说明。 |
 | **为什么KV两个head各用1×4，而FC把两行activation放到2×4？这个形状是否能直接套用到GQA？**<br>[<img src="../gallery/assets/arxiv-2026-duet-F6-55c412ad1e7929d4.png" alt="1110 mask的两个1×4和一个2×4片段，以及两个attention head的GEMV和batch=2的FC GEMM" width="240">](../gallery/papers/arxiv-2026-duet.md#f6)<br>[F6 · p6 · 完整图与署名](../gallery/papers/arxiv-2026-duet.md#f6) · [读法](design-specialized-continued.md#case-duet) | 左边给硬件fragment、右边给逻辑矩阵维度并用连线对齐；把共享对象与可复用维度画出来。 |
 | **编号1到8是否表示每个请求必经的八级流水线？三个缓冲区分别在什么条件下使用？**<br>[<img src="../gallery/assets/arxiv-2023-dram-cache-F1-b7861b0c0acda9c1.png" alt="DRAM cache manager 中ORB、CRB、WB Buffer、状态机与近远内存控制器" width="240">](../gallery/papers/arxiv-2023-dram-cache.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/arxiv-2023-dram-cache.md#f1) · [读法](design-simulators.md#case-dram-cache) | 在一个控制器轮廓内画状态和存储分工，跨边界箭头明确到哪个 controller；用编号连接条件文字而非假定固定流水级。 |

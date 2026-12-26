@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **140 个案例、372 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **141 个案例、373 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -12,7 +12,7 @@
 |---|---|
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2025-chipsim-F1-fdda80a12f17c4aa.png" alt="非mesh芯粒系统抽象：芯粒、NoI、interposer、ReRAM、SRAM" width="240">](design-browse.md#browse-hardware-tool) |
 | [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-duet-F3-b914b4e677ad0e31.png" alt="左图small PE/high BW与large PE array/low BW两设备，右图单PE阵列与共享内存的FC/KV分配" width="240">](design-browse.md#browse-structure) |
-| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-duet-F4-0109be49fb89f692.png" alt="(a)batch跨core/transformer block；(b)S0–S3阶段与FC/KV区域；(c)T0–T9蛇形微批时序" width="240">](design-browse.md#browse-flow) |
+| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-rill-F2-45c20ba62724acf4.png" alt="三列控制信号、host memory/ZRAM/SSD、page fault路径，红色p追踪单4 KiB页" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-naviq-F3-66f04f0b072db5a8.png" alt="RTL输入经Verilator编译、设计AST解析、层级信息和C++ shim生成，Gem5 build flow产生模拟器可执行文件" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-foldsim-F6-198e732f868fe281.png" alt="VM manager、paged registers和HBM memory rows、宿主周期内分页预取及延迟气泡" width="240">](design-browse-runtime.md#browse-state-cards) |
 | [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2023-dram-cache-F3-98a987c7bb60ebe3.png" alt="Linux boot/ROI、100ms warmup、checkpoint及多个详细仿真配置分支" width="240">](design-browse-runtime.md#browse-simulation-cards) |
@@ -20,6 +20,7 @@
 ## 完整案例分册
 
 - [系统边界、协议与资源表示](design-systems.md)：65 张完整原图卡。
+- [系统边界、协议与资源表示（续）](design-systems-continued.md)：1 张完整原图卡。
 - [硬件组织、接口与工作划分](design-organization.md)：67 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
@@ -301,6 +302,9 @@
 
 <a id="openrdma-gpu-nic"></a>
 [openrdma-gpu-nic](design-systems.md#openrdma-gpu-nic)
+
+<a id="case-rill"></a>
+[case-rill](design-systems-continued.md#case-rill)
 
 <a id="hardware-vs-tool"></a>
 [hardware-vs-tool](design-organization.md#hardware-vs-tool)

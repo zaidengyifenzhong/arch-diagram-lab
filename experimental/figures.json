@@ -12680,6 +12680,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VI-F 与Table II：两个独立engine KV32×128+768 GiB/s、FC96×128+256 GiB/s，总128×128与1 TiB/s，Duet-O共享相同总资源。柱归一化到Hetero w/o P，geo mean Hetero w/P1.29×、Duet-O1.73×；箭头Duet-O相对Hetero w/P1.34×。对照没有计独立芯片间互连、封装和重复控制成本，为保守比较，不等同系统总成本完全相同。"
+    },
+    {
+      "id": "arxiv-2026-rill-f1",
+      "source_id": "arxiv-2026-rill",
+      "figure": "F1",
+      "physical_page": 1,
+      "asset": "assets/arxiv-2026-rill-F1.png",
+      "sha256": "77e7c806497cae25261c83878fc0f22e5cd2e40d47db386cec477f5e0eaf696e",
+      "width": 1278,
+      "height": 624,
+      "crop_box_pdf_points": [
+        332,
+        156,
+        545,
+        260
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F1每个布局768 trajectories，深色点表示该轨迹每一步都有效；§4.1 valid step无timeout（300s cap）、exception、nonzero exit，clean trajectory是全部step有效，不等于benchmark solve rate。Stock THP vs Rill，OSWorld 0→720，WebArena698→751；Table 4原文p5另报valid steps、缺timestamp、PSI、stall、tail latency。§4.2说明swap布局（stock 608GiB ZRAM+独立SSD vs Rill 1024GiB ZRAM+CLW）和socket backlog不同，属整套deployment比较，不能孤立归因。Table 5 p6同host比较native reporting vs Rill handoff，OSWorld Wait RSS下降但next p99上升，WebArena无residency/latency收益；仅common successful successors用于tail。"
     }
   ],
   "sources": {
@@ -14805,6 +14824,23 @@
       "sha256": "fc06de9d63841febd25b9675733bc7525c5abedbc706da46cec3a63d70bce9b2",
       "license_evidence": "Exact arXiv v1 abstract page declares CC BY 4.0; F2 and F8 no separate third-party credit. Exact arXiv v1 license CC BY 4.0; F9–14 no separate third-party credit.",
       "modifications": "Complete F2 and F8 cropped at 432 dpi; captions excluded; labels, ticks, legends retained. Complete F9–14 cropped at 432 dpi; captions excluded; labels, ticks, legends retained.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-rill": {
+      "title": "Rill: Reclaiming Memory from Live Agent MicroVMs",
+      "authors": [
+        "Xinkui Zhao",
+        "Yifan Zhang",
+        "Ruixin Huang"
+      ],
+      "version": "arXiv:2612.40713v1 (2026-12-24)",
+      "doi": "10.48550/arXiv.2612.40713",
+      "url": "https://arxiv.org/pdf/2612.40713v1",
+      "bytes": 637506,
+      "sha256": "0b96036fcdf079d499c89e87dbae8e0c125f57a3563857a1857ac05812f009f9",
+      "license_evidence": "Exact arXiv v1 abstract page declares CC BY 4.0; F1 no separate third-party credit.",
+      "modifications": "Complete F1 cropped at 432 dpi; caption excluded; labels and dot grid retained.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

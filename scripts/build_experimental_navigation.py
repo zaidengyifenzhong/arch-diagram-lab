@@ -7,9 +7,9 @@ from scripts.reading_navigation import page_routes, combine_pages, verify_routes
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPERIMENTAL_FILES = tuple('docs/experimental-' + name + '.md' for name in (
-    'browse', 'browse-sensitivity', 'browse-analysis', 'browse-cost', 'browse-sensitivity-continued', 'browse-cost-continued', 'selection', 'selection-examples', 'selection-examples-continued', 'time', 'validation', 'sensitivity', 'components', 'cost', 'sensitivity-continued', 'sensitivity-reliability', 'cost-continued', 'components-continued', 'tradeoffs', 'system-performance', 'simulator-validation', 'network-interconnect', 'sources'))
+    'browse', 'browse-sensitivity', 'browse-analysis', 'browse-cost', 'browse-sensitivity-continued', 'browse-cost-continued', 'selection', 'selection-examples', 'selection-examples-continued', 'time', 'validation', 'sensitivity', 'components', 'cost', 'sensitivity-continued', 'sensitivity-reliability', 'cost-continued', 'components-continued', 'tradeoffs', 'system-performance', 'system-performance-continued', 'simulator-validation', 'network-interconnect', 'sources'))
 TITLES = ('缩略图：时间与验证', '缩略图：参数、规模与负载', '缩略图：分解、消融', '缩略图：性能、成本', '缩略图：参数、规模与负载（续）', '缩略图：性能、成本（续）', '选图矩阵与对读练习', '选图矩阵：更多原图范例', '选图矩阵：更多原图范例（续）', '时间序列', '预测、验证与工作量',
-          '参数、规模与负载扫描', '分解、消融与内部指标', '性能、成本与多指标', '参数、规模与负载扫描（续）', '可靠性与噪声扫描', '性能、成本与多指标（续）', '分解、消融与内部指标（续）', '参数、性能与资源取舍', '系统性能、通信与硬件开销', 'LLM推理仿真与多层验证', '互连、通信与能耗取舍', '仅原文链接的实验读法')
+          '参数、规模与负载扫描', '分解、消融与内部指标', '性能、成本与多指标', '参数、规模与负载扫描（续）', '可靠性与噪声扫描', '性能、成本与多指标（续）', '分解、消融与内部指标（续）', '参数、性能与资源取舍', '系统性能、通信与硬件开销', '系统性能、通信与硬件开销（续）', 'LLM推理仿真与多层验证', '互连、通信与能耗取舍', '仅原文链接的实验读法')
 GROUPS = (
     ('time', '时间序列', 'experimental-browse.md', 'browse-time'),
     ('validation', '预测、验证与工作量', 'experimental-browse.md', 'browse-validation'),

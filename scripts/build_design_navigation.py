@@ -16,6 +16,7 @@ DESIGN_FILES = (
     'docs/design-browse-state-continued.md',
     'docs/design-browse-runtime.md',
     'docs/design-systems.md',
+    'docs/design-systems-continued.md',
     'docs/design-organization.md',
     'docs/design-execution.md',
     'docs/design-specialized.md',
@@ -23,7 +24,7 @@ DESIGN_FILES = (
     'docs/design-data-paths.md',
     'docs/design-simulators.md',
 )
-TITLES = ('硬件、资源与数据流缩略图', '硬件资源与系统边界缩略图（续）', '协议与状态缩略图（续）', '软件、协议与仿真缩略图', '系统边界、协议与资源表示',
+TITLES = ('硬件、资源与数据流缩略图', '硬件资源与系统边界缩略图（续）', '协议与状态缩略图（续）', '软件、协议与仿真缩略图', '系统边界、协议与资源表示', '系统边界、协议与资源表示（续）',
           '硬件组织、接口与工作划分', '执行、表示与工具流程',
           '数据域、专用系统与验证', '数据域、专用系统与验证（续）', '数据表示、存储层次与处理路径', '仿真框架、目标模型与执行平台')
 GROUPS = ('browse-hardware-tool', 'browse-structure', 'browse-flow',

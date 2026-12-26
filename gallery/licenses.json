@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录114篇论文的473个非实验图示条目（470个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet 共68篇／241条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录115篇论文的474个非实验图示条目（471个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill 共69篇／242条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -14318,6 +14318,43 @@
         49,
         564,
         249
+      ],
+      "dpi": 432,
+      "review_note": "Exact version CC BY 4.0 verified; complete schematic and caption inspected; no separate third-party credits."
+    },
+    {
+      "id": "arxiv-2026-rill-F2-45c20ba62724acf4",
+      "asset": "assets/arxiv-2026-rill-F2-45c20ba62724acf4.png",
+      "paper_id": "arxiv-2026-rill",
+      "paper_short": "Rill",
+      "paper_title": "Rill: Reclaiming Memory from Live Agent MicroVMs",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "跨层页回收与不对称搬运粒度",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 2544,
+      "height": 1020,
+      "source_url": "https://arxiv.org/pdf/2612.40713v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.40713v1#page=3",
+      "source_version": "arXiv:2612.40713v1 (2026-12-24)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Xinkui Zhao、Yifan Zhang、Ruixin Huang. Rill: Reclaiming Memory from Live Agent MicroVMs. arXiv:2612.40713v1 (2026-12-24). DOI: https://doi.org/10.48550/arXiv.2612.40713. Source: https://arxiv.org/pdf/2612.40713v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.40713v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "三列控制信号、host memory/ZRAM/SSD、page fault路径，红色p追踪单4 KiB页",
+      "source_note": "§3.1–3.3：agent活动与MGLRU页龄用于选择候选，NUMA deficit推动回收，spill/watermark控制写回。完整2 MiB huge page可批量逐页压缩为独立4 KiB索引的ZRAM对象，CLW把冷压缩对象打包成最多256 KiB顺序写；fault按p查其位置，若仍在ZRAM则解压该对象，若已写回则读含p的单4 KiB SSD block。红线追踪同一个逻辑页，不表示512页全部恢复、每次必经SSD或固定时间；控制虚线不是数据搬运。guest已验证的free pages handoff另见§3.4，F2没有画完整guest路径。",
+      "paper_notice": "F1 实验原图，F2 非实验原图，全部两幅均入库。Table 2（p2）写各层操作粒度；Table 4/5（p5–6）区分整套deployment和同host的guest-policy对比，表格仅原文链接。作者§5承认重放/运行顺序等限制；样本外。",
+      "sha256": "45c20ba62724acf41ea778478b9550634efb2f96bfea2784b31631081af41f8b",
+      "source_pdf_sha256": "0b96036fcdf079d499c89e87dbae8e0c125f57a3563857a1857ac05812f009f9",
+      "license_evidence_url": "https://arxiv.org/abs/2612.40713v1",
+      "size_bytes": 176095,
+      "git_blob_sha": "e5bec53b378def955a173c5df30b62978ca09a01",
+      "crop_box_pdf_points": [
+        92,
+        69,
+        516,
+        239
       ],
       "dpi": 432,
       "review_note": "Exact version CC BY 4.0 verified; complete schematic and caption inspected; no separate third-party credits."
