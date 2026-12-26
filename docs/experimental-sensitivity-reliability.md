@@ -402,3 +402,22 @@
 **数据 → 画法：** 同类负载比较用共同单位、基线与共享纵轴；若独立纵轴，提供精确数值或注明范围。 对读 [同版本硬件抽象与存储表示](design-data-paths.md#scale-sim-v3-target-mapping)。
 
 </details>
+
+<a id="photofourier-f2"></a>
+## 原图卡：PhotoFourier：空间域输出将目标卷积与非卷积项分离
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PhotoFourier F2：模拟JTC输出幅度随空间位置变化，左右卷积区域用红箭头标出。](../experimental/assets/arxiv-2022-photofourier-F2.png)](../experimental/assets/arxiv-2022-photofourier-F2.png)
+
+**F2，物理 p2，arXiv:2211.05276v1，样本外光子卷积加速器论文实验／分析轨。** [署名与 CC BY 4.0](../experimental/README.md#photofourier-f2) · [原文](https://arxiv.org/pdf/2211.05276v1#page=2)。
+
+**先看图：** 横轴是时间还是空间位置？中间高幅区域是不是第三个可用的卷积结果？
+
+<details><summary>核对答案与选图建议</summary>
+
+§II-A/B及式(1)：用来自CIFAR-10分割并平铺的256元素输入与平铺卷积核，模拟片上JTC输出。横轴X为微米空间坐标，不是时钟；纵轴幅度a.u.为任意单位并采用对数刻度。正文指出两个移开的卷积项与中间非卷积项在该例中没有重叠；探测器取得一个卷积项即可。F1(b)虽然展示制作出的PCB原型，但§II-B明确未做完整实测评估；F2是该输入的模拟结果，不能泛化为所有输入无重叠或等同实测波形。
+
+**数据 → 画法：** 信号空间或时间的剖面优先用曲线及明确轴单位，标注目标区和不需要的信号区；示意器件布局和模拟输出分开。 对读 [同源架构及映射图](../gallery/papers/arxiv-2022-photofourier.md)。
+
+</details>

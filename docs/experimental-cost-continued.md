@@ -454,6 +454,27 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 
 §VII-E、VIII：五个阵列尺寸面板按三种工作负载及OS、WS、IS分组，y轴为目标加速器能耗mJ，各面板量程不同（如128×128到50 mJ，64×64到25 mJ）。作者根据SCALE-Sim的action counts送入Accelergy估算能耗；不是运行模拟器的主机耗电，也不是每个阵列的独立芯片实测。正文描述OS多数情况下较优、WS与IS偏好随阵列尺寸变化；需结合性能周期与EDP才可选总体方案。Table III是另一个有限配置的模型验证，不让F15变成实测。
 
+**再看[原文F14（物理p9）](https://arxiv.org/pdf/2504.15377v2#page=9)：** 如果两次运行读取总次数相同，估计能耗一定相同吗？F14左表的重复读与随机读映射为同一Read动作名，但Data delta、Address delta分别区分参数。右侧YAML片段保存动作、参数和计数而非能耗，箭头表示文件转换，不是硬件传输。§VII-A/C/D/E说明不同动作可有不同单位能耗；还须考虑组件的能耗参考表、MAC等计数，才得到F15的估算值。两次总读取数一样不代表动作构成相同，F14示例无法复算F15某根柱。**表达选择：** 固定字段逐项对应时，翻译表加一段真实输入文件比再画一张含糊的流水线更好。此处只给F14原文链接，不新增原图。
+
 **数据 → 画法：** 多硬件尺寸的能耗分组柱需共享量程或明确独立刻度；与延迟/EDP并列呈现并注明估算方法，避免只凭图形高度挑架构。 对读 [同版本硬件抽象与存储表示](design-data-paths.md#scale-sim-v3-target-mapping)。
+
+</details>
+
+<a id="photofourier-f8"></a>
+## 原图卡：PhotoFourier：解析目标曲线的最低点不一定可实现
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PhotoFourier F8：8、16、32个PFCU的相对功率代理目标随广播数IB变化。](../experimental/assets/arxiv-2022-photofourier-F8.png)](../experimental/assets/arxiv-2022-photofourier-F8.png)
+
+**F8，物理 p7，arXiv:2211.05276v1，样本外光子卷积加速器论文实验／分析轨。** [署名与 CC BY 4.0](../experimental/README.md#photofourier-f8) · [原文](https://arxiv.org/pdf/2211.05276v1#page=7)。
+
+**先看图：** 32个PFCU的曲线在IB=23附近最低，为什么论文选择16或32，而不是23？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-D、Table II：IB为输入广播到的PFCU数，CP为共享ADC的PFCU数，约束IB×CP=N_PFCU；N_TA固定16。纵轴Relative power实际绘制简化目标IB/N_TA+CP，作者假设转换器功率与频率的关系并忽略共同项，并非绝对瓦数或全芯片功耗。32个PFCU时无离散约束的整数扫描最低在23，但合法IB仅为1/2/4/8/16/32，16与32的代理目标相等。因此必须先筛可行点再挑最优，不能将全部曲线采样点当成真实配置。
+
+**数据 → 画法：** 画连续或密集参数目标曲线时，另用实心点标可行设计并标最优约束；代理目标应明确单位、公式与假设，不能把它直接叫芯片实测功率。 对读 [同源架构及映射图](../gallery/papers/arxiv-2022-photofourier.md)。
 
 </details>

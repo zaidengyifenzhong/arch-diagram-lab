@@ -6936,6 +6936,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VII-E、VIII：五个阵列尺寸面板按三种工作负载及OS、WS、IS分组，y轴为目标加速器能耗mJ，各面板量程不同（如128×128到50 mJ，64×64到25 mJ）。作者根据SCALE-Sim的action counts送入Accelergy估算能耗；不是运行模拟器的主机耗电，也不是每个阵列的独立芯片实测。正文描述OS多数情况下较优、WS与IS偏好随阵列尺寸变化；需结合性能周期与EDP才可选总体方案。Table III是另一个有限配置的模型验证，不让F15变成实测。"
+    },
+    {
+      "id": "arxiv-2022-photofourier-f2",
+      "source_id": "arxiv-2022-photofourier",
+      "figure": "F2",
+      "physical_page": 2,
+      "asset": "assets/arxiv-2022-photofourier-F2.png",
+      "sha256": "940a50b31fd83eb6451618c80e0c5292052d362f9877b2da832a4b3261bdfd79",
+      "width": 1386,
+      "height": 396,
+      "crop_box_pdf_points": [
+        319,
+        273,
+        550,
+        339
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§II-A/B及式(1)：用来自CIFAR-10分割并平铺的256元素输入与平铺卷积核，模拟片上JTC输出。横轴X为微米空间坐标，不是时钟；纵轴幅度a.u.为任意单位并采用对数刻度。正文指出两个移开的卷积项与中间非卷积项在该例中没有重叠；探测器取得一个卷积项即可。F1(b)虽然展示制作出的PCB原型，但§II-B明确未做完整实测评估；F2是该输入的模拟结果，不能泛化为所有输入无重叠或等同实测波形。"
+    },
+    {
+      "id": "arxiv-2022-photofourier-f8",
+      "source_id": "arxiv-2022-photofourier",
+      "figure": "F8",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2022-photofourier-F8.png",
+      "sha256": "f3acc36b30c71f271203f62154d3d11e39e142b08f2080774201618b7f174546",
+      "width": 1344,
+      "height": 684,
+      "crop_box_pdf_points": [
+        325,
+        467,
+        549,
+        581
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-D、Table II：IB为输入广播到的PFCU数，CP为共享ADC的PFCU数，约束IB×CP=N_PFCU；N_TA固定16。纵轴Relative power实际绘制简化目标IB/N_TA+CP，作者假设转换器功率与频率的关系并忽略共同项，并非绝对瓦数或全芯片功耗。32个PFCU时无离散约束的整数扫描最低在23，但合法IB仅为1/2/4/8/16/32，16与32的代理目标相等。因此必须先筛可行点再挑最优，不能将全部曲线采样点当成真实配置。"
     }
   ],
   "sources": {
@@ -7536,8 +7574,8 @@
       "url": "https://arxiv.org/pdf/2211.05276v1",
       "bytes": 9730135,
       "sha256": "e65809ee894a1a022ee4d868f8756dd4aa994f9e80938d25cb461adcb4617e6d",
-      "license_evidence": "Exact version https://arxiv.org/abs/2211.05276v1 explicitly links CC BY 4.0. F6/F7/F12/F13, captions and §§V–VI inspected; no separate third-party figure restriction or attribution. F10/F11 in the same byte-identical v1 CC BY 4.0 PDF reviewed visually, including captions and §VI-A/B/C; charts have no separate third-party credit or license restriction.",
-      "modifications": "Whole F6/F7/F12/F13 individually cropped at 432 dpi; labels, sectors, bars and axes preserved; numbered main captions and surrounding text excluded; no redraw or recoloring. Whole F10/F11 physical p10 additionally cropped and rasterized at 432 dpi, preserving chart labels, bars, sectors and total values, captions excluded; no redraw.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2211.05276v1 explicitly links CC BY 4.0. F6/F7/F12/F13, captions and §§V–VI inspected; no separate third-party figure restriction or attribution. F10/F11 in the same byte-identical v1 CC BY 4.0 PDF reviewed visually, including captions and §VI-A/B/C; charts have no separate third-party credit or license restriction. F2/F8 exact v1 CC BY 4.0 source SHA matched; chart, caption, §II-B and §V-D inspected, no separately credited figure artwork.",
+      "modifications": "Whole F6/F7/F12/F13 individually cropped at 432 dpi; labels, sectors, bars and axes preserved; numbered main captions and surrounding text excluded; no redraw or recoloring. Whole F10/F11 physical p10 additionally cropped and rasterized at 432 dpi, preserving chart labels, bars, sectors and total values, captions excluded; no redraw. F2/F8 complete charts cropped at 432 dpi retaining all axes, legend and annotations; captions excluded, no redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

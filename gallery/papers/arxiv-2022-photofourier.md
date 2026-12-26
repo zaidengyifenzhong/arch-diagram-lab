@@ -67,3 +67,5 @@
 ## 从结构图到评价图
 
 [F10 递进优化柱](../../docs/experimental-components-continued.md#photofourier-f10) · [F11 面积构成](../../docs/experimental-components-continued.md#photofourier-f11) · [F12 功耗构成](../../docs/experimental-components.md#photofourier-f12)。同版原图：F5先划清 CMOS 与光子器件边界，F10说明评估中优化项逐步叠加，F11和F12则分别回答面积及功耗由谁组成。饼图总量和分母不同，不以面积占比直接推导功耗或性能。
+
+[F1 原文物理p2](https://arxiv.org/pdf/2211.05276v1#page=2) 同时含版图和制作原型PCB照片，不作为非实验整图收录。同源实验轨新增 [F2空间域模拟剖面](../../docs/experimental-sensitivity-reliability.md#photofourier-f2) 与 [F8解析目标及离散约束](../../docs/experimental-cost-continued.md#photofourier-f8)：分别理解模拟输出、简化目标函数；既不是PCB实测，也不是同一统计口径。

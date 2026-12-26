@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **365 张实验原图（64 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **367 张实验原图（64 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,9 +10,9 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/atc2025-asterinas-F7.png" alt="Asterinas F7：OSTD TCB与非TCB代码量增长，实线点与虚线预测延伸到2027。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/osdi2026-bodega-F7.png" alt="Bodega F7：两种五节点网络，WAN CloudLab 和 GEO 模拟网络，边标注双节点 RTT。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2025-scalesim-v3-F13.png" alt="SCALE-Sim v3 F13：ViT下IS、WS、OS三面板，bank数与带宽扫描，有正、负和近零柱。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2022-photofourier-F2.png" alt="PhotoFourier F2：模拟JTC输出幅度随空间位置变化，左右卷积区域用红箭头标出。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2025-scalesim-v3-F7.png" alt="SCALE-Sim v3 F7：逐层密集存储参照及1:4、2:4、3:4值区和元数据分量。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2025-scalesim-v3-F15.png" alt="SCALE-Sim v3 F15：128×128到8×8五种阵列，每组RCNN、ResNet50、ViT三条数据流能耗。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
+| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2022-photofourier-F8.png" alt="PhotoFourier F8：8、16、32个PFCU的相对功率代理目标随广播数IB变化。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -27,8 +27,8 @@
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
-- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：21 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：24 张完整原图。
+- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：22 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：25 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：29 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -1326,6 +1326,9 @@
 <a id="scale-sim-v3-f13"></a>
 [scale-sim-v3-f13](experimental-sensitivity-reliability.md#scale-sim-v3-f13)
 
+<a id="photofourier-f2"></a>
+[photofourier-f2](experimental-sensitivity-reliability.md#photofourier-f2)
+
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)
 
@@ -1397,6 +1400,9 @@
 
 <a id="scale-sim-v3-f15"></a>
 [scale-sim-v3-f15](experimental-cost-continued.md#scale-sim-v3-f15)
+
+<a id="photofourier-f8"></a>
+[photofourier-f8](experimental-cost-continued.md#photofourier-f8)
 
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)

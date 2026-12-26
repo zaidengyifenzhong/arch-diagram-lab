@@ -242,6 +242,8 @@
 | SCALE-Sim v3：ResNet18布局模型相对带宽模型的有符号差异 | 配对比较相对基准时显示零线和正负；分面轴范围不同需明确标注，写清差值定义及参照。 | [SCALE-Sim-v3 F12](experimental-sensitivity-reliability.md#scale-sim-v3-f12) |
 | SCALE-Sim v3：ViT布局敏感性与ResNet18的条件对照 | 同类负载比较用共同单位、基线与共享纵轴；若独立纵轴，提供精确数值或注明范围。 | [SCALE-Sim-v3 F13](experimental-sensitivity-reliability.md#scale-sim-v3-f13) |
 | SCALE-Sim v3：阵列尺寸和数据流的模型能耗分面 | 多硬件尺寸的能耗分组柱需共享量程或明确独立刻度；与延迟/EDP并列呈现并注明估算方法，避免只凭图形高度挑架构。 | [SCALE-Sim-v3 F15](experimental-cost-continued.md#scale-sim-v3-f15) |
+| PhotoFourier：空间域输出将目标卷积与非卷积项分离 | 信号空间或时间的剖面优先用曲线及明确轴单位，标注目标区和不需要的信号区；示意器件布局和模拟输出分开。 | [PhotoFourier F2](experimental-sensitivity-reliability.md#photofourier-f2) |
+| PhotoFourier：解析目标曲线的最低点不一定可实现 | 画连续或密集参数目标曲线时，另用实心点标可行设计并标最优约束；代理目标应明确单位、公式与假设，不能把它直接叫芯片实测功率。 | [PhotoFourier F8](experimental-cost-continued.md#photofourier-f8) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

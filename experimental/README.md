@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 64 篇、365 张实验原图：其中固定样本论文 22 篇／155 张，样本外 42 篇／210 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 64 篇、367 张实验原图：其中固定样本论文 22 篇／155 张，样本外 42 篇／212 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -4757,3 +4757,29 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F15图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F15以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="photofourier-f2"></a>
+## PhotoFourier F2：PhotoFourier：空间域输出将目标卷积与非卷积项分离
+
+[原文物理 p2](https://arxiv.org/pdf/2211.05276v1#page=2) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#photofourier-f2)
+
+![PhotoFourier F2：模拟JTC输出幅度随空间位置变化，左右卷积区域用红箭头标出。](assets/arxiv-2022-photofourier-F2.png)
+
+署名：Shurui Li、Hangbo Yang、Chee Wei Wong、Volker J. Sorger、Puneet Gupta。*PhotoFourier: A Photonic Joint Transform Correlator-Based Neural Network Accelerator*。[arXiv DOI 10.48550/arXiv.2211.05276](https://doi.org/10.48550/arXiv.2211.05276)。样本外光子卷积加速器论文实验／分析轨；14页 [arXiv:2211.05276v1](https://arxiv.org/abs/2211.05276v1) PDF，不混用正式会议版图号及许可。源文件 9,730,135 字节，SHA-256 `e65809ee894a1a022ee4d868f8756dd4aa994f9e80938d25cb461adcb4617e6d`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F2图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F2以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="photofourier-f8"></a>
+## PhotoFourier F8：PhotoFourier：解析目标曲线的最低点不一定可实现
+
+[原文物理 p7](https://arxiv.org/pdf/2211.05276v1#page=7) · [读图与统计边界](../docs/experimental-cost-continued.md#photofourier-f8)
+
+![PhotoFourier F8：8、16、32个PFCU的相对功率代理目标随广播数IB变化。](assets/arxiv-2022-photofourier-F8.png)
+
+署名：Shurui Li、Hangbo Yang、Chee Wei Wong、Volker J. Sorger、Puneet Gupta。*PhotoFourier: A Photonic Joint Transform Correlator-Based Neural Network Accelerator*。[arXiv DOI 10.48550/arXiv.2211.05276](https://doi.org/10.48550/arXiv.2211.05276)。样本外光子卷积加速器论文实验／分析轨；14页 [arXiv:2211.05276v1](https://arxiv.org/abs/2211.05276v1) PDF，不混用正式会议版图号及许可。源文件 9,730,135 字节，SHA-256 `e65809ee894a1a022ee4d868f8756dd4aa994f9e80938d25cb461adcb4617e6d`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
