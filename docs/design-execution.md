@@ -74,9 +74,9 @@ F5 保留 A/B 通道并展开一次缺页：A 请求处理并恢复遍历，B �
 
 [![OmniSim F2：目标 FIFO 时序与宿主线程调度](../gallery/assets/micro-2025-omnisim-F2-c44d751e21643ef7.png)](../gallery/papers/micro-2025-omnisim.md#f2)
 
-*固定样本既有原图 · arXiv:2508.19299v1，物理 p2 · CC BY 4.0 · [署名、源哈希与裁切说明](../gallery/papers/micro-2025-omnisim.md#f2) · [原文页](https://arxiv.org/pdf/2508.19299v1#page=2)*
+*固定样本原图（与F8同源重新裁切） · arXiv:2508.19299v1，物理 p2 · CC BY 4.0 · [署名、源哈希与裁切说明](../gallery/papers/micro-2025-omnisim.md#f2) · [原文页](https://arxiv.org/pdf/2508.19299v1#page=2)*
 
-**借鉴标注：** F2 把 Real HW behavior 与 C simulation 分区，突出 FIFO 写入与轮询的位置；上方 toy timer 输出 `cycles=3`，下方两种宿主调度可产生 4 或 0，提醒读者软件执行先后不能代替目标硬件时序。这个输出是例子的功能结果，不是完整设计的总延迟，也不是宿主耗时。
+**借鉴标注：** F2 把 Real HW behavior 与 C simulation 分区，突出 FIFO 写入与轮询的位置；上方 toy timer 输出 `cycles=3`，下方两种宿主调度可产生 4 或 0，提醒读者软件执行先后不能代替目标硬件时序。这个输出是例子的功能结果，不是完整设计的总延迟，也不是宿主耗时。接着看[同源F8三面板](experimental-validation.md#omnisim-f8)：fig2_timer可明确对照，但功能输出、完整目标周期、宿主运行秒数和运行阶段时间仍是不同口径。
 
 [![OmniSim F7：功能线程暂停、查询与性能线程反馈](../gallery/assets/micro-2025-omnisim-F7-c8fbf52ba9a2f5f8.png)](../gallery/papers/micro-2025-omnisim.md#f7)
 

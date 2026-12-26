@@ -44,4 +44,4 @@ F6 上下两例以及 F7 不应被写成同一个输入从前到后的连续回�
 | F7 | 看线程协同执行；不是 F6 同一输入的必然后续。 | [p9](https://arxiv.org/pdf/2508.19299v1#page=9) |
 | F8 | 检查目标周期、宿主模拟耗时及阶段分解；保留标签歧义，[实验原图已收录](experimental-validation.md#omnisim-f8)。 | [p11](https://arxiv.org/pdf/2508.19299v1#page=11) |
 
-Table 6 等表独立编号，不增加 Figure 数。非实验图库仍收 F2、F3、F4、F5、F7 共五张。2026-12-25另核验当前精确 v1 PDF 并收录 [F8实验原图](experimental-validation.md#omnisim-f8)：13页、1,133,124字节，SHA-256 `c2dfa06d70004aa1061eaf6aafc2cbfee1f0db3a6ff0942546ced9bcb5a35aa8`；此前非实验原图源PDF哈希为 `1d25e3646769cb92b38c10ce9ef38e095a583ebd4e8adee588e9d25eb93e7b71`，不宣称二者字节相同。既有图未替换。
+Table 6 等表独立编号，不增加 Figure 数。非实验图库仍收 F2、F3、F4、F5、F7 共五张。2026-12-25另核验当前精确 v1 PDF 并收录 [F8实验原图](experimental-validation.md#omnisim-f8)：13页、1,133,124字节，SHA-256 `c2dfa06d70004aa1061eaf6aafc2cbfee1f0db3a6ff0942546ced9bcb5a35aa8`；此前非实验原图源PDF哈希为 `1d25e3646769cb92b38c10ce9ef38e095a583ebd4e8adee588e9d25eb93e7b71`，不宣称二者字节相同。2026-12-26进一步重新裁切F2，使其与F8使用同一份当前PDF；F3/F4/F5/F7仍保留历史源哈希。F2的原图条目ID及路径保持不变，新旧裁切记录见[F2署名页](../gallery/papers/micro-2025-omnisim.md#f2)。

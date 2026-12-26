@@ -10,7 +10,7 @@
 
 未收录图片不代表获得公开再分发许可。 本图库当前收录5张非实验图：F2、F3、F4、F5、F7。
 
-版本许可依据：[来源](https://arxiv.org/abs/2508.19299v1)。源PDF SHA256：`1d25e3646769cb92b38c10ce9ef38e095a583ebd4e8adee588e9d25eb93e7b71`。PDF不随库分发。
+版本许可依据：[来源](https://arxiv.org/abs/2508.19299v1)。F3/F4/F5/F7 的历史源PDF SHA-256：`1d25e3646769cb92b38c10ce9ef38e095a583ebd4e8adee588e9d25eb93e7b71`；F2现由与[F8实验原图](../../experimental/credits-micro-2025-omnisim.md#omnisim-f8)相同的当前13页 v1 PDF重新裁切，SHA-256 `c2dfa06d70004aa1061eaf6aafc2cbfee1f0db3a6ff0942546ced9bcb5a35aa8`。两份源文件不宣称字节相同，PDF均不随库分发。
 
 ## 图号导航
 
@@ -24,9 +24,13 @@
 
 [原文物理页 2](https://arxiv.org/pdf/2508.19299v1#page=2) · [许可证 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-署名：Rishov Sarkar, Cong Hao. OmniSim: Simulating Hardware with C Speed and RTL Accuracy for High-Level Synthesis Designs. MICRO 2025. DOI: https://doi.org/10.1145/3725843.3756033. Version: arXiv:2508.19299v1, 25 Aug 2025; MICRO 2025 conference-layout author manuscript. Copyright 2025 the owner/authors. Source: https://arxiv.org/pdf/2508.19299v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; numbered captions excluded, figure content unchanged. No endorsement implied.
+署名：Rishov Sarkar, Cong Hao. OmniSim: Simulating Hardware with C Speed and RTL Accuracy for High-Level Synthesis Designs. MICRO 2025. DOI: https://doi.org/10.1145/3725843.3756033. Version: arXiv:2508.19299v1, 25 Aug 2025; MICRO 2025 conference-layout author manuscript. Copyright 2025 the owner/authors. Source: https://arxiv.org/pdf/2508.19299v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 re-extracted from the exact current arXiv v1 PDF at 432 dpi; labels, code, and scheduling examples retained; caption excluded; no redraw or recoloring. No endorsement implied.
 
-修改说明：Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.
+修改说明：Complete Figure 2 re-extracted from the exact current arXiv v1 PDF at 432 dpi; labels, code, and scheduling examples retained; caption excluded; no redraw or recoloring.
+
+裁框：`[52, 202, 295, 376]` PDF点；432 dpi；1458×1044；PNG SHA-256 `5832d62c62151ca3bfbe8f36b74e79d598204e826900ebe6ad531f78a572bc5f`。保留原图条目ID及路径，旧240dpi图像与其源记录可在[前一提交](https://github.com/zaidengyifenzhong/arch-diagram-lab/blob/7a2fe5311dded853d4dc7e1b2a7daba5252c1b16/gallery/papers/micro-2025-omnisim.md#f2)查看；旧PNG SHA-256 `f0e8abe8add04782622b2b35087c43499925e6beca2c7be6cac05dca3020028d`。
+
+F2上部的toy timer功能输出为cycles=3，下部两种宿主OS调度可得到4或0。F8(a)是各设计目标硬件周期比较，F8(b)是宿主模拟秒数，F8(c)是OmniSim编译和执行分解，Table 3另查功能输出。同一示例的功能变量不能等同于整个设计周期或宿主耗时；本次F2与已收录F8由同一份当前PDF提取。
 
 ## F3
 

@@ -2,6 +2,8 @@
 
 [按论文找来源](README.md) · [实验图卡](../docs/experimental-figures.md) · [逐图机器可读记录](figures.json)
 
+同源机制图：[F2目标FIFO时序与宿主调度](../gallery/papers/micro-2025-omnisim.md#f2)，由与F8相同的当前PDF重新裁切。
+
 <a id="omnisim-f8"></a>
 ## OmniSim F8：模拟器准确性、宿主端到端耗时与阶段耗时分开表达
 

@@ -130,16 +130,16 @@
     {
       "alt_text": "图 2：硬件时序与线程调度对比图。原论文 OmniSim: Simulating Hardware with C Speed and RTL Accuracy for High-Level Synthesis Designs，PDF 第 2 页。",
       "asset": "assets/micro-2025-omnisim-F2-c44d751e21643ef7.png",
-      "attribution": "Rishov Sarkar, Cong Hao. OmniSim: Simulating Hardware with C Speed and RTL Accuracy for High-Level Synthesis Designs. MICRO 2025. DOI: https://doi.org/10.1145/3725843.3756033. Version: arXiv:2508.19299v1, 25 Aug 2025; MICRO 2025 conference-layout author manuscript. Copyright 2025 the owner/authors. Source: https://arxiv.org/pdf/2508.19299v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Whole figures cropped from this exact PDF and rasterized at 240 dpi; numbered captions excluded, figure content unchanged. No endorsement implied.",
+      "attribution": "Rishov Sarkar, Cong Hao. OmniSim: Simulating Hardware with C Speed and RTL Accuracy for High-Level Synthesis Designs. MICRO 2025. DOI: https://doi.org/10.1145/3725843.3756033. Version: arXiv:2508.19299v1, 25 Aug 2025; MICRO 2025 conference-layout author manuscript. Copyright 2025 the owner/authors. Source: https://arxiv.org/pdf/2508.19299v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 re-extracted from the exact current arXiv v1 PDF at 432 dpi; labels, code, and scheduling examples retained; caption excluded; no redraw or recoloring. No endorsement implied.",
       "category": "非实验图",
       "figure_number": 2,
       "figure_title": "图 2",
       "figure_type": "硬件时序与线程调度对比图",
-      "height": 591,
+      "height": 1044,
       "id": "micro-2025-omnisim-F2-c44d751e21643ef7",
       "license_name": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.",
+      "modifications": "Complete Figure 2 re-extracted from the exact current arXiv v1 PDF at 432 dpi; labels, code, and scheduling examples retained; caption excluded; no redraw or recoloring.",
       "paper_id": "micro-2025-omnisim",
       "paper_notice": "未收录图片不代表获得公开再分发许可。 本图库当前收录5张非实验图：F2、F3、F4、F5、F7。",
       "paper_short": "OmniSim · MICRO 2025",
@@ -147,7 +147,9 @@
       "pdf_page": 2,
       "source_page_url": "https://arxiv.org/pdf/2508.19299v1#page=2",
       "source_url": "https://doi.org/10.1145/3725843.3756033",
-      "width": 804
+      "width": 1458,
+      "source_version": "arXiv:2508.19299v1, 25 August 2025, 13-page conference-layout author manuscript; current retrieved PDF bytes distinct from previously recorded nonexperimental source bytes",
+      "source_note": "F2上部的toy timer功能输出为cycles=3，下部两种宿主OS调度可得到4或0。F8(a)是各设计目标硬件周期比较，F8(b)是宿主模拟秒数，F8(c)是OmniSim编译和执行分解，Table 3另查功能输出。同一示例的功能变量不能等同于整个设计周期或宿主耗时；本次F2与已收录F8由同一份当前PDF提取。"
     },
     {
       "alt_text": "图 3：数据流设计分类表。原论文 OmniSim: Simulating Hardware with C Speed and RTL Accuracy for High-Level Synthesis Designs，PDF 第 4 页。",
