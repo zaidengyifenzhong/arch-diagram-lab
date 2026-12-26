@@ -26,6 +26,7 @@ SUPPLEMENTAL_LINKS = {
 # Supplemental IDs have no canonical fixed-sample row. These are browsing
 # associations only, not additions to catalog/papers.json or coverage totals.
 EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
+    'arxiv-2026-terapool': 'CPU/GPU处理器与执行构件',
     'arxiv-2025-occamy-offload': '专用加速器与可重构/存内计算平台',
     'arxiv-2024-serverlessllm': '机器学习训练与推理系统',
     'arxiv-2026-hydra': '缓存、地址转换与DRAM系统',

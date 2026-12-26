@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**98篇 / 416个非实验图示条目（413个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**99篇 / 423个非实验图示条目（420个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -542,3 +542,8 @@ CPU/GPU处理器与执行构件 · 现代NVIDIA GPU核心及其Accel-sim微架�
 专用加速器与可重构/存内计算平台 · Occamy RISC-V异构SoC内的主机offload、互连多播与完成同步 · 6张
 
 [![F1 Distributor、Redistributor、CPU interface与处理元素PE的抽象连接。](assets/arxiv-2025-occamy-offload-F1-5b0f3acc48a676c5.png)](papers/arxiv-2025-occamy-offload.md#f1)
+
+## [TeraPool · arXiv v1 · 样本外补充](papers/arxiv-2026-terapool.md)
+CPU/GPU处理器与执行构件 · 1024核RISC-V共享L1存储集群、三级互连与高带宽主存接口 · 7张
+
+[![F1(a)共享L1/core及本地NoC整体扩容；(b)增加多个集群并由global NoC连接。](assets/arxiv-2026-terapool-F1-47a0f13e8da366d4.png)](papers/arxiv-2026-terapool.md#f1)

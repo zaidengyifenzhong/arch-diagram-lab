@@ -2,17 +2,17 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **546 张实验原图（88 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **553 张实验原图（89 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2024-serverlessllm-F9.png" alt="F9 OPT-13B/30B分别在GSM8K及ShareGPT下的四个CDF。" width="240">](experimental-browse.md#browse-time) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-terapool-F14.png" alt="F14(a)各kernel的instruction/stall per cycle构成，(b)双缓冲计算与HBM2E读写timing。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2025-occamy-offload-F12.png" alt="F12 AXPY/ATAX在问题大小和簇数变化下的相对误差热图。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/asplos-2025-pccheck-F14.png" alt="OPT-1.3B检查点缓冲容量与p1/p8/p16分块的吞吐折线" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2025-occamy-offload-F11.png" alt="F11 A–I九个阶段运行时间随簇数变化，蓝/橙为baseline/扩展，阴影为跨簇最小至最大。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2025-occamy-offload-F10.png" alt="F10 AXPY及ATAX多个簇数下，扩展版本相对baseline的速度比随问题大小变化。" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-terapool-F13.png" alt="F13 不同remote Group访问周期配置、操作及指令类型的能量分解；红点为EDP。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-terapool-F9.png" alt="F9 不同目标时钟与HBM2E数据率配置的4MiB读写时间、L2带宽利用率。" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -32,7 +32,7 @@
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：57 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：56 张完整原图。
 - [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
-- [系统性能、通信与硬件开销](experimental-system-performance.md)：6 张完整原图。
+- [系统性能、通信与硬件开销](experimental-system-performance.md)：13 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -2030,6 +2030,27 @@
 
 <a id="occamy-offload-f12"></a>
 [occamy-offload-f12](experimental-system-performance.md#occamy-offload-f12)
+
+<a id="terapool-f3"></a>
+[terapool-f3](experimental-system-performance.md#terapool-f3)
+
+<a id="terapool-f9"></a>
+[terapool-f9](experimental-system-performance.md#terapool-f9)
+
+<a id="terapool-f10"></a>
+[terapool-f10](experimental-system-performance.md#terapool-f10)
+
+<a id="terapool-f11"></a>
+[terapool-f11](experimental-system-performance.md#terapool-f11)
+
+<a id="terapool-f12"></a>
+[terapool-f12](experimental-system-performance.md#terapool-f12)
+
+<a id="terapool-f13"></a>
+[terapool-f13](experimental-system-performance.md#terapool-f13)
+
+<a id="terapool-f14"></a>
+[terapool-f14](experimental-system-performance.md#terapool-f14)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

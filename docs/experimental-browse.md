@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **546 张实验原图（88 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **553 张实验原图（89 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **TeraPool：核周期构成与双缓冲计算/传输重叠**<br>[<img src="../experimental/assets/arxiv-2026-terapool-F14.png" alt="F14(a)各kernel的instruction/stall per cycle构成，(b)双缓冲计算与HBM2E读写timing。" width="260">](../experimental/assets/arxiv-2026-terapool-F14.png)<br>[读法](experimental-system-performance.md#terapool-f14) · [署名](../experimental/credits-arxiv-2026-terapool.md#terapool-f14) | 上栏周期构成用100%堆叠条，下栏重叠关系用阶段时间轴；明确分母、批次与是否有重叠。 |
 | **ServerlessLLM：模型尺寸与数据集双因素下的CDF**<br>[<img src="../experimental/assets/arxiv-2024-serverlessllm-F9.png" alt="F9 OPT-13B/30B分别在GSM8K及ShareGPT下的四个CDF。" width="260">](../experimental/assets/arxiv-2024-serverlessllm-F9.png)<br>[读法](experimental-time.md#serverlessllm-f9) · [署名](../experimental/credits-arxiv-2024-serverlessllm.md#serverlessllm-f9) | 比较双因素分布用小倍图和显式相同/不同轴；若尾部压缩，配独立inset且说明内容。 |
 | **ServerlessLLM：负载扫描的时延CDF及超时分母**<br>[<img src="../experimental/assets/arxiv-2024-serverlessllm-F8.png" alt="F8 OPT-6.7B在GSM8K/ShareGPT与0.2/0.8/1.4 RPS下的六个CDF。" width="260">](../experimental/assets/arxiv-2024-serverlessllm-F8.png)<br>[读法](experimental-time.md#serverlessllm-f8) · [署名](../experimental/credits-arxiv-2024-serverlessllm.md#serverlessllm-f8) | CDF小倍图用于比较分布与尾部；同阈值/分位数读数先确认单位、刻度、样本纳入规则和超时处理。 |
 | **HyDRA：共享缓存占用的随时间迁移**<br>[<img src="../experimental/assets/arxiv-2026-hydra-F14.png" alt="F14 Config-1/mix3的核心与加速器缓存行占用轨迹、IPC速度比与frame完成线。" width="260">](../experimental/assets/arxiv-2026-hydra-F14.png)<br>[读法](experimental-time.md#hydra-f14) · [署名](../experimental/credits-arxiv-2026-hydra.md#hydra-f14) | 共享资源分配轨迹按实体与策略编码，标清容量上限、左右轴及统计窗口；比较同时刻占用，不相加独立峰值。 |

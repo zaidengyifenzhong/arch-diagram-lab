@@ -10393,6 +10393,146 @@
       "license": "CC-BY-SA-4.0",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "review": "§5.6以QuestaSim测得目标runtime t与解析模型估计值 t_hat计算 |t−t_hat|/t。热图只显示绝对相对误差，不能判断高估或低估；AXPY横轴N，ATAX横轴M（维持另一问题维度设定），含义不同。最大标注AXPY10.5%、ATAX13.9%，支持所测规模的目标周期估计，并不证明真实芯片时钟或所有工作负载的准确性。"
+    },
+    {
+      "id": "arxiv-2026-terapool-f3",
+      "source_id": "arxiv-2026-terapool",
+      "figure": "F3",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-terapool-F3.png",
+      "sha256": "dcb1e51f4ebf552819f2a64d052eb10638ed49d1a5a7fb9ac48fb3e39410dd84",
+      "width": 1512,
+      "height": 882,
+      "crop_box_pdf_points": [
+        48,
+        306,
+        300,
+        453
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§3.2与Table 3：GF12nm、13M工艺约束下评估不同规模logarithmic-staged crossbar的物理布线；色条为routing tracks overflow，最高标50+为饱和区，大于2048后布线资源溢出显著。不是运行时包队列拥塞、平均访存延迟或可直接测出的硅片功耗；Table3量化设计复杂度、overflow及临界路径等指标。"
+    },
+    {
+      "id": "arxiv-2026-terapool-f9",
+      "source_id": "arxiv-2026-terapool",
+      "figure": "F9",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-terapool-F9.png",
+      "sha256": "75a3fd36b5af45852463e2c3d489aa6a8278a2bfcc5896255a6cbfe1152132ad",
+      "width": 1536,
+      "height": 1068,
+      "crop_box_pdf_points": [
+        310,
+        42,
+        566,
+        220
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§5.3/5.4：采用cycle-accurate DRAMSys5.0与RTL模块联合仿真，图为4MiB数据经HBML从/到16个HBM2E通道。读/写绿色和蓝色柱为传输时间μs，红色点用右轴表示各HBM2E配置的带宽利用率并标绝对GBps。500MHz时受cluster频率限制；700–900MHz接近对应理论峰值97%，900MHz最高896GB/s。相同利用率不代表相同GB/s；这是模型结果而非实际HBM芯片测量。"
+    },
+    {
+      "id": "arxiv-2026-terapool-f10",
+      "source_id": "arxiv-2026-terapool",
+      "figure": "F10",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-terapool-F10.png",
+      "sha256": "9cc64ad6d74501f7c4d2a9bdddaec4809d050ba1ad42cbc88bd99842ce36170d",
+      "width": 3114,
+      "height": 1032,
+      "crop_box_pdf_points": [
+        46,
+        47,
+        565,
+        219
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§6.1明确为physical layout snapshot：SubGroup实现面积3.03mm²，8个Tiles的SPM macros按U-shape分布；完整cluster视图标9.04×4.18mm并显示Group/SubGroup、跨层通路布局。该图为布局布线软件的输出而非真实芯片显微照片；层级放大可追踪模块定位，但彩色区域没有给出各模块功能耗时或实际功耗。"
+    },
+    {
+      "id": "arxiv-2026-terapool-f11",
+      "source_id": "arxiv-2026-terapool",
+      "figure": "F11",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-terapool-F11.png",
+      "sha256": "2c564e6a1007cb5a9f2ad151ffed3154b688af01aaadf6f2edb8d15ebe9840dd",
+      "width": 1536,
+      "height": 648,
+      "crop_box_pdf_points": [
+        46,
+        294,
+        302,
+        402
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§6.1：EDA Group实现时间相对参考配置归一化，五段代表物理实现工具阶段。16C-8T-8G整体约3.5倍且route阶段约慢5.5倍，不能达到500MHz目标；8C-8T-4SG-4G系列分别标1.2、1.0、1.0。柱代表设计流程时间，不是目标周期、软件应用延迟或能耗；单个阶段不能从总柱比直接推断。"
+    },
+    {
+      "id": "arxiv-2026-terapool-f12",
+      "source_id": "arxiv-2026-terapool",
+      "figure": "F12",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-terapool-F12.png",
+      "sha256": "6d45e5257e883d55e8091a1e36f5a706512eb2da44026852934c1990a21012fc",
+      "width": 1530,
+      "height": 546,
+      "crop_box_pdf_points": [
+        310,
+        459,
+        565,
+        550
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§6.2与图注：面板面积单位MGE（million gate equivalents），Cluster总226.0MGE；下一层为225.9MGE Group总和，进一步拆为221.0MGE的16个SubGroups、分层互连及HBML等。百分比是各自立即父级component的分母，不是全部cluster。比如SPM与FP-SS在子层的份额不能直接与上层互连份额相加；需要乘父级占比并注意四舍五入。"
+    },
+    {
+      "id": "arxiv-2026-terapool-f13",
+      "source_id": "arxiv-2026-terapool",
+      "figure": "F13",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-terapool-F13.png",
+      "sha256": "c4f8bb2404d4fdb066ab501992eaf32711ff9f7ec95e4b38fd32502754ae0654",
+      "width": 3120,
+      "height": 600,
+      "crop_box_pdf_points": [
+        46,
+        42,
+        566,
+        142
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§6.3：典型0.80V/25°C，配置远端Group路径7/9/11周期分别对应不同频率目标，堆叠能量单位pJ/Inst./Core（DIVSQRT按unit），红菱为EDP pJ·ns。访存指令区分local Tile/SubGroup/Group/remote Group；运算区分整数、半/单精度等。不同频率/延迟会影响EDP，优化单操作EDP不保证所有应用的能量或处理时间最优。分析来自实现设计和活动估计，非实测芯片电能。"
+    },
+    {
+      "id": "arxiv-2026-terapool-f14",
+      "source_id": "arxiv-2026-terapool",
+      "figure": "F14",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-terapool-F14.png",
+      "sha256": "738cbd06b3fdeb9f5a233784b76ccac4d7a1bc19276e623d4ba01111f11f672c",
+      "width": 1530,
+      "height": 1380,
+      "crop_box_pdf_points": [
+        46,
+        46,
+        301,
+        276
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§7：上半图按benchmark及精度列出指令与stall所占总周期的比例，绿色IPC部分同时标AMAT，左侧另给size、功耗和energy efficiency。下半图示双缓冲时连续两批T(N)/T(N+1)中计算和主存传输相对时间，单位和分母不同；重叠用于掩盖传输，不可将两色简单相加或由IPC比例推得端到端吞吐。文中AXPY/DOTP偏本地且高IPC，FFT/SpMMadd非顺序访问有不同stall来源。"
     }
   ],
   "sources": {
@@ -12203,6 +12343,31 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "license_evidence_url": "https://arxiv.org/abs/2505.05911v1"
+    },
+    "arxiv-2026-terapool": {
+      "title": "TeraPool: A Physical Design Aware, 1024 RISC-V Cores Shared-L1-Memory Scaled-up Cluster Design with High Bandwidth Main Memory Link",
+      "authors": [
+        "Yichao Zhang",
+        "Marco Bertuletti",
+        "Chi Zhang",
+        "Samuel Riedel",
+        "Diyou Shen",
+        "Bowen Wang",
+        "Alessandro Vanelli-Coralli",
+        "Luca Benini"
+      ],
+      "version": "arXiv:2603.01629v1, 2 March 2026, 14-page author PDF with IEEE TC header; not asserted publisher-identical",
+      "doi": "10.48550/arXiv.2603.01629",
+      "url": "https://arxiv.org/pdf/2603.01629v1",
+      "bytes": 19109272,
+      "sha256": "2dd30d29e568120584df36965f25f185c77e167a71d62700c07a3695b894a260",
+      "license_evidence": "Exact v1 abs page explicitly CC BY-NC-SA 4.0. PDF contains submission notice about possible later copyright transfer; this is the exact author-hosted preprint, not a publisher copy. No figure-specific third-party attribution in F3/F9–F14. NC-SA applied to crops.",
+      "modifications": "Complete F3/F9–F14 crops at 432 dpi; caption excluded, scales, annotations, panels, legends retained. Physical design generated-layout F10 is an implementation output, not photographed fabricated hardware.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_evidence_url": "https://arxiv.org/abs/2603.01629v1",
+      "reuse_notice": "仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。"
     }
   }
 }

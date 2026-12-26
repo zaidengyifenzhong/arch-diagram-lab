@@ -972,3 +972,120 @@ F1、F4保持输入ISA描述与guest binary不变，观察编译期和运行期�
 **选图建议：** 控制电路图说明输入事件、状态寄存器、判断条件与输出信号；性能结论需要阶段实验而不是逻辑结构本身。
 
 </details>
+
+<a id="terapool-shared-l1-and-hbm"></a>
+## 125. TeraPool：千核目标硬件的层级互连与内存映射
+
+F1先界定scale-up与scale-out，F2/F4/F5/F6依次从互连原语、PE、Tile与Cluster展开。再沿F7/F8理解主存高带宽接口和地址映射；[F3/F9–F14实验轨](../experimental/credits-arxiv-2026-terapool.md)提供布局布线、模拟传输与指标对照。
+
+### F1：共享L1集群scale-up与多集群scale-out对比
+
+[![F1(a)共享L1/core及本地NoC整体扩容；(b)增加多个集群并由global NoC连接。](../gallery/assets/arxiv-2026-terapool-F1-47a0f13e8da366d4.png)](../gallery/papers/arxiv-2026-terapool.md#f1)
+
+*样本外原图 · TeraPool · arXiv v1 · 样本外补充 · 物理 p2 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-terapool.md#f1) · [原文](https://arxiv.org/pdf/2603.01629v1#page=2)*
+
+**先看图：** 两种方案改变的是核心数还是共享存储可达范围？
+
+<details><summary>核对答案与画法</summary>
+
+§2.1/2.2：scale-up扩大同一共享L1集群、核心与bank都增加；scale-out增加独立集群数，并通过全局NoC交换数据。图中块大小和格数为示意，不代表精确规模、面积比例或延迟。差别在数据共享范围和跨集群复制/同步需求，后续F3及分析比较才提供物理约束证据。
+
+**选图建议：** 并排绘制扩展范式时保持Core/L1/NoC视觉编码一致，突出共享域边界；不要用面积暗示未给出的物理量。
+
+</details>
+
+### F2：Tile Building Block与logarithmic-staged crossbar互连
+
+[![F2 Tile含N计算核、K个L1 bank、O路out-tile端口，上方分级树状互连。](../gallery/assets/arxiv-2026-terapool-F2-4a766bd1a74da3ca.png)](../gallery/papers/arxiv-2026-terapool.md#f2)
+
+*样本外原图 · TeraPool · arXiv v1 · 样本外补充 · 物理 p3 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-terapool.md#f2) · [原文](https://arxiv.org/pdf/2603.01629v1#page=3)*
+
+**先看图：** 上方树的节点是实际存储bank，还是可实例化的路由／仲裁结构？
+
+<details><summary>核对答案与画法</summary>
+
+§3：每个Tile内部N个core及K个分布式bank通过本地crossbar连接，O个端口提供跨Tile互连。上方示意logarithmic-staged互连中routing/arbitration树交错，用组合复用/解复用实现；右侧Hier Interco连接M Tiles。符号是参数化模型，不是最终1024核布局图；端口乘积描述结构，不代表运行时功率/带宽。
+
+**选图建议：** 参数化结构图用符号标重复单元与端口数量，局部树用于解释连接原语；具体实例的数字放在后续图。
+
+</details>
+
+### F4：Snitch Core-Complex中LSU与浮点单元的数据路径
+
+[![F4 FP子系统与Snitch core、scoreboard、out-of-order LSU transaction table的连接。](../gallery/assets/arxiv-2026-terapool-F4-dabe145853cb693d.png)](../gallery/papers/arxiv-2026-terapool.md#f4)
+
+*样本外原图 · TeraPool · arXiv v1 · 样本外补充 · 物理 p6 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-terapool.md#f4) · [原文](https://arxiv.org/pdf/2603.01629v1#page=6)*
+
+**先看图：** 蓝色与橙色箭头代表哪种接口？LSU支持乱序是否表示整个核心都是通用乱序处理器？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1：PE为单发射、单级RISC-V Snitch；FP子系统与整数、取指/译码及LSU分别配合，图例区分data response、data request、instruction cache。事务表用于追踪未完成load/store，scoreboard处理数据相关；LSU可以乱序处理访存事务，不应把该特征扩张为核心支持通用乱序发射。
+
+**选图建议：** 微体系结构局部图用颜色标明确的接口类型；限定功能模块称谓，勿由一个局部特征推断整核调度架构。
+
+</details>
+
+### F5：Tile内计算复合体、TCDM与local/remote互连
+
+[![F5 八个core-complex、共享FP-DIVSQRT、L1 I$、32个TCDM bank及local/remote req-resp X-BAR。](../gallery/assets/arxiv-2026-terapool-F5-3197664f5a75e831.png)](../gallery/papers/arxiv-2026-terapool.md#f5)
+
+*样本外原图 · TeraPool · arXiv v1 · 样本外补充 · 物理 p6 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-terapool.md#f5) · [原文](https://arxiv.org/pdf/2603.01629v1#page=6)*
+
+**先看图：** 本地单周期访问的含义是什么？所有远端读取也都是一周期吗？
+
+<details><summary>核对答案与画法</summary>
+
+§4.2：每Tile八个CC，两个共享FP-DIVSQRT单元；共享L1 I$与32-bank TCDM。local crossbar提供1-cycle本地访问，远端request/response经第二crossbar与更高层互连连接，不能由局部一周期推论远端相同。remote arbiter与端口重复标记体现层级路由资源，非实测访问率。
+
+**选图建议：** 局部结构图同时标私有/共享资源及local/remote边界；时延数字只归属于明确路径与条件。
+
+</details>
+
+### F6：4 Group×4 SubGroup×8 Tile的千核互连层次
+
+[![F6 Cluster层级示意，四Group、每Group四SG、每SG八Tile；8×8/32×32跨层互连及7/9/11周期。](../gallery/assets/arxiv-2026-terapool-F6-c7221211bf7770e7.png)](../gallery/papers/arxiv-2026-terapool.md#f6)
+
+*样本外原图 · TeraPool · arXiv v1 · 样本外补充 · 物理 p6 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-terapool.md#f6) · [原文](https://arxiv.org/pdf/2603.01629v1#page=6)*
+
+**先看图：** 图中的“7/9/11 cycles”是访问所有bank的平均值吗？重复结构如何与1024个PE对应？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2及4.3：每Tile8 PE，8 Tile/SG、4 SG/Group、4 Group/Cluster，总数8×8×4×4=1024。数字表示层级路径的配置延迟；local tile1、同SG3、同Group5、remote Group7/9/11取决于spill registers及频率权衡。图注的layout view为层级连接抽象，不是F10 EDA工具实际PnR布局，也不能据此计算真实负载AMAT。
+
+**选图建议：** 总体拓扑同时保留重复单元的数量、跨层连接和不同路径条件；与物理布局结果分开展示。
+
+</details>
+
+### F7：HBML的分层AXI4与模块化DMA前中后端
+
+[![F7 从系统接口与HBM2E到Group/SubGroup/Tile的分层AXI4，DMA frontend、midend、backend。](../gallery/assets/arxiv-2026-terapool-F7-f5cf728d6020c455.png)](../gallery/papers/arxiv-2026-terapool.md#f7)
+
+*样本外原图 · TeraPool · arXiv v1 · 样本外补充 · 物理 p7 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-terapool.md#f7) · [原文](https://arxiv.org/pdf/2603.01629v1#page=7)*
+
+**先看图：** 一个软件配置DMA是否意味着只有一个物理DMA数据通路？
+
+<details><summary>核对答案与画法</summary>
+
+§5.1/5.2：统一物理地址空间允许程序以单一DMA接口指定源、目的和长度，frontend向midend提交，midend按SubGroup的L1地址边界拆成子任务，backend负责L2与AXI4系统互连之间传输并连接L1 SPM bank。图中的多个backend为分布式数据路径，控制面仍统一。标称接口宽度和master数不等价于F9测量的有效带宽。
+
+**选图建议：** 控制服务与物理执行支路分开画，注明任务拆分与跨层地址边界；估计吞吐需要独立的验证图。
+
+</details>
+
+### F8：混合地址映射与层次访问的零负载周期示意
+
+[![F8(a)顺序／交错L1 bank区域与HBM2E通道映射；(b)local至remote Group的零负载访问路径周期。](../gallery/assets/arxiv-2026-terapool-F8-060e75f62cd32276.png)](../gallery/papers/arxiv-2026-terapool.md#f8)
+
+*样本外原图 · TeraPool · arXiv v1 · 样本外补充 · 物理 p8 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-terapool.md#f8) · [原文](https://arxiv.org/pdf/2603.01629v1#page=8)*
+
+**先看图：** 右半图的随机访问层级延迟是实验直方图，还是拓扑路径的确定性标注？左半的区域说明什么？
+
+<details><summary>核对答案与画法</summary>
+
+§5.4：4MiB L1 SPM默认分512KiB顺序区与3.5MiB交错区，可在设计时配置；顺序区就近分配、交错区分散访问。正文明确右图为随机访问地址时的zero-load latency示意，用层级线条和周期数说明距离，未显示样本频数或负载扫描。不是实测带宽或AMAT分布，也不意味不同地址区域完全没有竞争；对读F9的传输实验。
+
+**选图建议：** 将地址位域／区域与物理bank层级的映射并排呈现；确定性路径周期标明零负载假设，真实负载延迟另用统计图。
+
+</details>

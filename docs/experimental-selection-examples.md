@@ -259,3 +259,10 @@
 | Occamy：问题大小与并行配置的优化收益 | 对工作量变化的速度比要同时标簇配置及完整基线；分开强扩展、弱扩展和同配置优化收益三类。 | [Occamy-Offload F10](experimental-system-performance.md#occamy-offload-f10) |
 | Occamy：各阶段簇间极值带与平均曲线 | 分解复杂并行任务用同名阶段小倍图，min/max带注明观测对象；均值、路径极值和端到端合成公式单列。 | [Occamy-Offload F11](experimental-system-performance.md#occamy-offload-f11) |
 | Occamy：解析模型与RTL模拟参考的二维误差矩阵 | 两维参数格点上的误差用热图并在格内给精确值；写清参考、分母及误差是否带方向，跨面板保持颜色含义一致。 | [Occamy-Offload F12](experimental-system-performance.md#occamy-offload-f12) |
+| TeraPool：物理布线复杂度与拥塞热图 | 物理布局结果用共用热图色条比较空间热点；注明色条上界饱和及EDA条件，不把空间像素当性能样本。 | [TeraPool F3](experimental-system-performance.md#terapool-f3) |
+| TeraPool：L1与HBM2E传输时间和带宽利用率 | 时间与利用率同图需分轴、标绝对峰值及输入数据量；测试不同配置不要用不同峰值的百分数直接排序绝对速度。 | [TeraPool F9](experimental-system-performance.md#terapool-f9) |
+| TeraPool：布局布线后的物理层级放大图 | 布局结果使用同名模块标注、物理尺度和逐级放大；逻辑拓扑与实际floorplan的配对让物理限制清晰可见。 | [TeraPool F10](experimental-system-performance.md#terapool-f10) |
+| TeraPool：不同分层配置的EDA流程时间分解 | 耗时绝对分解可用堆叠柱；当纵轴归一化时明确总分母，各色段不要解读为单独归一化阶段比值。 | [TeraPool F11](experimental-system-performance.md#terapool-f11) |
+| TeraPool：多层面积分解与父级分母 | 分层构成图用明确父子关系和绝对面积标签；如需整系统占比，逐级换算到同一总面积分母。 | [TeraPool F12](experimental-system-performance.md#terapool-f12) |
+| TeraPool：每指令能源构成与延迟相关EDP | 能量与EDP分别标轴，并注明评价单位、工况和操作类别；不要将单位指令指标当整任务指标。 | [TeraPool F13](experimental-system-performance.md#terapool-f13) |
+| TeraPool：核周期构成与双缓冲计算/传输重叠 | 上栏周期构成用100%堆叠条，下栏重叠关系用阶段时间轴；明确分母、批次与是否有重叠。 | [TeraPool F14](experimental-system-performance.md#terapool-f14) |

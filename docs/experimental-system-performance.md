@@ -117,3 +117,136 @@
 **数据 → 画法：** 两维参数格点上的误差用热图并在格内给精确值；写清参考、分母及误差是否带方向，跨面板保持颜色含义一致。 对读同版[目标硬件层级F2](../gallery/papers/arxiv-2025-occamy-offload.md#f2)和[九个offload阶段F3](../gallery/papers/arxiv-2025-occamy-offload.md#f3)（原图、署名及物理页）。
 
 </details>
+
+<a id="terapool-f3"></a>
+## 原图卡：TeraPool：物理布线复杂度与拥塞热图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F3 八种复杂度的logarithmic crossbar布线overflow热图，统一颜色刻度。](../experimental/assets/arxiv-2026-terapool-F3.png)](../experimental/assets/arxiv-2026-terapool-F3.png)
+
+**F3，物理 p5，arXiv:2603.01629v1，样本外千核共享L1架构物理设计与系统性能实验轨。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-terapool.md#terapool-f3) · [原文](https://arxiv.org/pdf/2603.01629v1#page=5)。
+
+**先看图：** 颜色红的面积是否等同于访存时的网络拥塞几率？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.2与Table 3：GF12nm、13M工艺约束下评估不同规模logarithmic-staged crossbar的物理布线；色条为routing tracks overflow，最高标50+为饱和区，大于2048后布线资源溢出显著。不是运行时包队列拥塞、平均访存延迟或可直接测出的硅片功耗；Table3量化设计复杂度、overflow及临界路径等指标。
+
+**数据 → 画法：** 物理布局结果用共用热图色条比较空间热点；注明色条上界饱和及EDA条件，不把空间像素当性能样本。 对读同版[分层Cluster F6](../gallery/papers/arxiv-2026-terapool.md#f6)与[高带宽内存接口 F7](../gallery/papers/arxiv-2026-terapool.md#f7)（原图、署名及物理页）。
+
+</details>
+
+<a id="terapool-f9"></a>
+## 原图卡：TeraPool：L1与HBM2E传输时间和带宽利用率
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F9 不同目标时钟与HBM2E数据率配置的4MiB读写时间、L2带宽利用率。](../experimental/assets/arxiv-2026-terapool-F9.png)](../experimental/assets/arxiv-2026-terapool-F9.png)
+
+**F9，物理 p8，arXiv:2603.01629v1，样本外千核共享L1架构物理设计与系统性能实验轨。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-terapool.md#terapool-f9) · [原文](https://arxiv.org/pdf/2603.01629v1#page=8)。
+
+**先看图：** 红色百分比为同一绝对带宽分母吗？绿色柱越短说明什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3/5.4：采用cycle-accurate DRAMSys5.0与RTL模块联合仿真，图为4MiB数据经HBML从/到16个HBM2E通道。读/写绿色和蓝色柱为传输时间μs，红色点用右轴表示各HBM2E配置的带宽利用率并标绝对GBps。500MHz时受cluster频率限制；700–900MHz接近对应理论峰值97%，900MHz最高896GB/s。相同利用率不代表相同GB/s；这是模型结果而非实际HBM芯片测量。
+
+**数据 → 画法：** 时间与利用率同图需分轴、标绝对峰值及输入数据量；测试不同配置不要用不同峰值的百分数直接排序绝对速度。 对读同版[分层Cluster F6](../gallery/papers/arxiv-2026-terapool.md#f6)与[高带宽内存接口 F7](../gallery/papers/arxiv-2026-terapool.md#f7)（原图、署名及物理页）。
+
+</details>
+
+<a id="terapool-f10"></a>
+## 原图卡：TeraPool：布局布线后的物理层级放大图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F10 Tile／SubGroup／Cluster层级的placed-and-routed layout视图与模块标注。](../experimental/assets/arxiv-2026-terapool-F10.png)](../experimental/assets/arxiv-2026-terapool-F10.png)
+
+**F10，物理 p9，arXiv:2603.01629v1，样本外千核共享L1架构物理设计与系统性能实验轨。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-terapool.md#terapool-f10) · [原文](https://arxiv.org/pdf/2603.01629v1#page=9)。
+
+**先看图：** 这些颜色和边框是逻辑数据流图，还是EDA物理实现的输出？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1明确为physical layout snapshot：SubGroup实现面积3.03mm²，8个Tiles的SPM macros按U-shape分布；完整cluster视图标9.04×4.18mm并显示Group/SubGroup、跨层通路布局。该图为布局布线软件的输出而非真实芯片显微照片；层级放大可追踪模块定位，但彩色区域没有给出各模块功能耗时或实际功耗。
+
+**数据 → 画法：** 布局结果使用同名模块标注、物理尺度和逐级放大；逻辑拓扑与实际floorplan的配对让物理限制清晰可见。 对读同版[分层Cluster F6](../gallery/papers/arxiv-2026-terapool.md#f6)与[高带宽内存接口 F7](../gallery/papers/arxiv-2026-terapool.md#f7)（原图、署名及物理页）。
+
+</details>
+
+<a id="terapool-f11"></a>
+## 原图卡：TeraPool：不同分层配置的EDA流程时间分解
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F11 不同Group配置下synthesis/place-opt/CTS/route/route-opt堆叠相对EDA运行时间。](../experimental/assets/arxiv-2026-terapool-F11.png)](../experimental/assets/arxiv-2026-terapool-F11.png)
+
+**F11，物理 p9，arXiv:2603.01629v1，样本外千核共享L1架构物理设计与系统性能实验轨。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-terapool.md#terapool-f11) · [原文](https://arxiv.org/pdf/2603.01629v1#page=9)。
+
+**先看图：** 3.5×是芯片运行慢3.5倍，还是设计工具运行时间更多？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1：EDA Group实现时间相对参考配置归一化，五段代表物理实现工具阶段。16C-8T-8G整体约3.5倍且route阶段约慢5.5倍，不能达到500MHz目标；8C-8T-4SG-4G系列分别标1.2、1.0、1.0。柱代表设计流程时间，不是目标周期、软件应用延迟或能耗；单个阶段不能从总柱比直接推断。
+
+**数据 → 画法：** 耗时绝对分解可用堆叠柱；当纵轴归一化时明确总分母，各色段不要解读为单独归一化阶段比值。 对读同版[分层Cluster F6](../gallery/papers/arxiv-2026-terapool.md#f6)与[高带宽内存接口 F7](../gallery/papers/arxiv-2026-terapool.md#f7)（原图、署名及物理页）。
+
+</details>
+
+<a id="terapool-f12"></a>
+## 原图卡：TeraPool：多层面积分解与父级分母
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F12 cluster至Group/SubGroup及组件的分层面积条，右侧标MGE。](../experimental/assets/arxiv-2026-terapool-F12.png)](../experimental/assets/arxiv-2026-terapool-F12.png)
+
+**F12，物理 p9，arXiv:2603.01629v1，样本外千核共享L1架构物理设计与系统性能实验轨。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-terapool.md#terapool-f12) · [原文](https://arxiv.org/pdf/2603.01629v1#page=9)。
+
+**先看图：** 不同层的百分比能否直接相加得到整芯片面积分配？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2与图注：面板面积单位MGE（million gate equivalents），Cluster总226.0MGE；下一层为225.9MGE Group总和，进一步拆为221.0MGE的16个SubGroups、分层互连及HBML等。百分比是各自立即父级component的分母，不是全部cluster。比如SPM与FP-SS在子层的份额不能直接与上层互连份额相加；需要乘父级占比并注意四舍五入。
+
+**数据 → 画法：** 分层构成图用明确父子关系和绝对面积标签；如需整系统占比，逐级换算到同一总面积分母。 对读同版[分层Cluster F6](../gallery/papers/arxiv-2026-terapool.md#f6)与[高带宽内存接口 F7](../gallery/papers/arxiv-2026-terapool.md#f7)（原图、署名及物理页）。
+
+</details>
+
+<a id="terapool-f13"></a>
+## 原图卡：TeraPool：每指令能源构成与延迟相关EDP
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F13 不同remote Group访问周期配置、操作及指令类型的能量分解；红点为EDP。](../experimental/assets/arxiv-2026-terapool-F13.png)](../experimental/assets/arxiv-2026-terapool-F13.png)
+
+**F13，物理 p10，arXiv:2603.01629v1，样本外千核共享L1架构物理设计与系统性能实验轨。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-terapool.md#terapool-f13) · [原文](https://arxiv.org/pdf/2603.01629v1#page=10)。
+
+**先看图：** 右轴红色EDP点是否可以作为整应用的总能耗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3：典型0.80V/25°C，配置远端Group路径7/9/11周期分别对应不同频率目标，堆叠能量单位pJ/Inst./Core（DIVSQRT按unit），红菱为EDP pJ·ns。访存指令区分local Tile/SubGroup/Group/remote Group；运算区分整数、半/单精度等。不同频率/延迟会影响EDP，优化单操作EDP不保证所有应用的能量或处理时间最优。分析来自实现设计和活动估计，非实测芯片电能。
+
+**数据 → 画法：** 能量与EDP分别标轴，并注明评价单位、工况和操作类别；不要将单位指令指标当整任务指标。 对读同版[分层Cluster F6](../gallery/papers/arxiv-2026-terapool.md#f6)与[高带宽内存接口 F7](../gallery/papers/arxiv-2026-terapool.md#f7)（原图、署名及物理页）。
+
+</details>
+
+<a id="terapool-f14"></a>
+## 原图卡：TeraPool：核周期构成与双缓冲计算/传输重叠
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F14(a)各kernel的instruction/stall per cycle构成，(b)双缓冲计算与HBM2E读写timing。](../experimental/assets/arxiv-2026-terapool-F14.png)](../experimental/assets/arxiv-2026-terapool-F14.png)
+
+**F14，物理 p11，arXiv:2603.01629v1，样本外千核共享L1架构物理设计与系统性能实验轨。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-terapool.md#terapool-f14) · [原文](https://arxiv.org/pdf/2603.01629v1#page=11)。
+
+**先看图：** 左半图的IPC分数与下方绿色计算占比能直接相乘推出端到端速度吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7：上半图按benchmark及精度列出指令与stall所占总周期的比例，绿色IPC部分同时标AMAT，左侧另给size、功耗和energy efficiency。下半图示双缓冲时连续两批T(N)/T(N+1)中计算和主存传输相对时间，单位和分母不同；重叠用于掩盖传输，不可将两色简单相加或由IPC比例推得端到端吞吐。文中AXPY/DOTP偏本地且高IPC，FFT/SpMMadd非顺序访问有不同stall来源。
+
+**数据 → 画法：** 上栏周期构成用100%堆叠条，下栏重叠关系用阶段时间轴；明确分母、批次与是否有重叠。 对读同版[分层Cluster F6](../gallery/papers/arxiv-2026-terapool.md#f6)与[高带宽内存接口 F7](../gallery/papers/arxiv-2026-terapool.md#f7)（原图、署名及物理页）。
+
+</details>
