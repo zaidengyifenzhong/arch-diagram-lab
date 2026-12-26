@@ -839,3 +839,22 @@ F10 上图为 L2 TLB 每千指令未命中数 MPKI，下图为页表遍历 PTW l
 **数据 → 画法：** 多个原语×访问路径可用纹理和颜色分组柱，明确缺失是不可测，附测量统计量；抽象定义与硬件实证分图。 对读 [CXL0 F1–F4 语义与系统模型](../gallery/papers/asplos-2026-cxlmodel.md#图号导航)。
 
 </details>
+
+<a id="cxlalloc-f12"></a>
+## 原图卡：Cxlalloc F12：真实CXL扩展图中的功能与执行条件反例
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![小分配器两种负载各方案随线程数的吞吐曲线](../experimental/assets/asplos-2026-cxlalloc-F12.png)](../experimental/assets/asplos-2026-cxlalloc-F12.png)
+
+**F12，物理 p13，ASPLOS 2026 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-cxlalloc.md#cxlalloc-f12) · [原文](https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf#page=13)。
+
+**先看图：** threadtest中80%的结论能否用于xmalloc？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.4.2 为物理CXL装置机器上的分配器基准；普通 cxlalloc/ralloc 使用本地DRAM，-hwcc 使用CXL且假设硬件一致性，-mcas 使用NMP原型。图的两个纵轴都是对数吞吐但范围不同。作者报告threadtest cxlalloc-mcas达cxlalloc-hwcc 80%，xmalloc仅1%，因为远程释放每次需要mCAS。低于8线程 ralloc-mcas更快，24线程则cxlalloc-mcas高9.9×。不混同本地/远程释放，不称所有方案实现等价的一致性保障。
+
+**数据 → 画法：** 分面比较不同操作混合，图例同时编码实现与硬件假定，明确相对参照以及反转点；对数轴说明数量级差异。 对读 [Cxlalloc F1–F6 机制](../gallery/papers/asplos-2026-cxlalloc.md#图号导航)。
+
+</details>

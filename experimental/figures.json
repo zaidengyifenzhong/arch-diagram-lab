@@ -8133,6 +8133,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.2 是两路 Ice Lake DRAM 工作负载而非实体CXL pod；线程<=40单socket单NUMA，超过40（灰区）跨两个socket，内存仍绑NUMA0。每列负载上方画对数吞吐，下方PSS（GiB），不同列纵轴刻度可能不同，10次试验标准差误差线。Lightning PSS因过大未画；cxl-shm在MC-12/37不支持>1KiB分配而崩溃，并非0；mimalloc 不跨进程共享，仅作性能参照。正文报告Cxlalloc平均达 mimalloc 的93.9%性能，不是所有点。"
+    },
+    {
+      "id": "asplos-2026-cxlalloc-f9",
+      "source_id": "asplos-2026-cxlalloc",
+      "figure": "F9",
+      "physical_page": 12,
+      "asset": "assets/asplos-2026-cxlalloc-F9.png",
+      "sha256": "640503c0ba71bf87f281b5bbfc940024250540326c8d8c42d6767a309446d5fe",
+      "width": 1458,
+      "height": 942,
+      "crop_box_pdf_points": [
+        52,
+        312,
+        295,
+        469
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2.2 固定小对象，threadtest 主要为线程本地操作，xmalloc 为生产者消费者跨线程释放，需同步；均为 Ice Lake DRAM 平台10进程，线程超过40的灰区涉及双socket。吞吐上图对数轴，下图PSS GiB；作者报告threadtest Cxlalloc达mimalloc的47%、ralloc41%，xmalloc则81%与106%。这些是所报平均比率，不代表每个线程点。两组程序不同，不能据图分离某条CAS指令的独立代价。"
+    },
+    {
+      "id": "asplos-2026-cxlalloc-f10",
+      "source_id": "asplos-2026-cxlalloc",
+      "figure": "F10",
+      "physical_page": 12,
+      "asset": "assets/asplos-2026-cxlalloc-F10.png",
+      "sha256": "cc6cd8de9ab81e05443d2ba27940e8c4410bbed3ec95c9b4a9cf996f074e9d26",
+      "width": 1452,
+      "height": 942,
+      "crop_box_pdf_points": [
+        316,
+        312,
+        558,
+        469
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3 固定1GiB对象与9.6M次操作；对比不同进程数（1/2/10/40/80）和线程数，80进程仅80线程一个点，不能虚构更小线程点。无其他分配器柱线，因为均崩溃或30分钟内未完成。图中PSS很小是微基准不访问完整分配数据，只主要反映元数据；不是9.6M GiB实物驻留。作者解释本地NUMA中映射开销制约扩展，跨NUMA的80线程代价不同。"
+    },
+    {
+      "id": "asplos-2026-cxlalloc-f11",
+      "source_id": "asplos-2026-cxlalloc",
+      "figure": "F11",
+      "physical_page": 13,
+      "asset": "assets/asplos-2026-cxlalloc-F11.png",
+      "sha256": "64c55a116d94e1dcd1c929feceebaf1364f205850b56992e1816db7318770c35",
+      "width": 1452,
+      "height": 846,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        295,
+        211
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4.1 三面板为CPU sw_cas、flush后CAS的软件近似 sw_flush_cas、设备近内存 hw_cas。四条百分位曲线在同一对数ns尺度；测到低延迟不等于跨主机原子性，前两个依赖HWcc，在无跨主机一致性的pod中不安全；第三为作者原型。16线程 hw_cas 相对 sw_flush_cas 的p50降低17.4%、p99降低20%；1线程反而更慢（p50 2.3µs、p99 2.8µs）。不能把模拟近似的语义和真实设备原语等同。"
+    },
+    {
+      "id": "asplos-2026-cxlalloc-f12",
+      "source_id": "asplos-2026-cxlalloc",
+      "figure": "F12",
+      "physical_page": 13,
+      "asset": "assets/asplos-2026-cxlalloc-F12.png",
+      "sha256": "4ab569dcb5bb9f9f5ce72359779668552c3d67ef03cda1aff4fe0bbe31cd800d",
+      "width": 1464,
+      "height": 564,
+      "crop_box_pdf_points": [
+        316,
+        70,
+        560,
+        164
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4.2 为物理CXL装置机器上的分配器基准；普通 cxlalloc/ralloc 使用本地DRAM，-hwcc 使用CXL且假设硬件一致性，-mcas 使用NMP原型。图的两个纵轴都是对数吞吐但范围不同。作者报告threadtest cxlalloc-mcas达cxlalloc-hwcc 80%，xmalloc仅1%，因为远程释放每次需要mCAS。低于8线程 ralloc-mcas更快，24线程则cxlalloc-mcas高9.9×。不混同本地/远程释放，不称所有方案实现等价的一致性保障。"
     }
   ],
   "sources": {
@@ -9648,8 +9724,8 @@
       "url": "https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf",
       "bytes": 866541,
       "sha256": "a9e62da5a59eac73045e7203aa6448c6528f185570c7c0916b22bf46e2ed1454",
-      "license_evidence": "PDF p1 CC BY 4.0 notice; F7 and F8 p11/12 and §5.2.1 inspected; Memento/Twitter workload citations refer to data structure/trace not third-party figure artwork.",
-      "modifications": "F7 and F8 complete experimental figures 432dpi, main captions excluded.",
+      "license_evidence": "PDF p1 CC BY 4.0 notice; F7 and F8 p11/12 and §5.2.1 inspected; Memento/Twitter workload citations refer to data structure/trace not third-party figure artwork. F9–F12 p12–13 and §§5.2.2,5.3,5.4 inspected, no separately attributed figure objects.",
+      "modifications": "F7 and F8 complete experimental figures 432dpi, main captions excluded. F9–F12 whole statistical figures rasterized 432dpi, captions excluded.",
       "provenance_type": "author_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_evidence_page": 1

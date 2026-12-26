@@ -877,3 +877,60 @@ F20 横轴为 restrictive segment 覆盖主存比例（50%–100%），纵轴为
 **数据 → 画法：** 同一线程轴配对性能和空间，两种单位独立刻度；标记拓扑变化、失败或省略结果，避免把不可比功能和缺测当胜负。 对读 [Cxlalloc F1–F6 分配器与一致性](../gallery/papers/asplos-2026-cxlalloc.md#图号导航)。
 
 </details>
+
+<a id="cxlalloc-f9"></a>
+## 原图卡：Cxlalloc F9：线程本地与跨线程释放的性能、内存对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![small heap threadtest与xmalloc吞吐和PSS随线程数变化](../experimental/assets/asplos-2026-cxlalloc-F9.png)](../experimental/assets/asplos-2026-cxlalloc-F9.png)
+
+**F9，物理 p12，ASPLOS 2026 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-cxlalloc.md#cxlalloc-f9) · [原文](https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf#page=12)。
+
+**先看图：** 两个面板都叫小分配，能否把差异归于线程数本身？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2.2 固定小对象，threadtest 主要为线程本地操作，xmalloc 为生产者消费者跨线程释放，需同步；均为 Ice Lake DRAM 平台10进程，线程超过40的灰区涉及双socket。吞吐上图对数轴，下图PSS GiB；作者报告threadtest Cxlalloc达mimalloc的47%、ralloc41%，xmalloc则81%与106%。这些是所报平均比率，不代表每个线程点。两组程序不同，不能据图分离某条CAS指令的独立代价。
+
+**数据 → 画法：** 按操作局部性划分负载面板，同一横轴上下对齐吞吐/内存，读清误差线、不同尺度和硬件拓扑变化。 对读 [Cxlalloc F1–F6 机制](../gallery/papers/asplos-2026-cxlalloc.md#图号导航)。
+
+</details>
+
+<a id="cxlalloc-f10"></a>
+## 原图卡：Cxlalloc F10：二维并发采样与仅一个可行配置点
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![huge allocation在不同进程数和线程数下的吞吐及PSS](../experimental/assets/asplos-2026-cxlalloc-F10.png)](../experimental/assets/asplos-2026-cxlalloc-F10.png)
+
+**F10，物理 p12，ASPLOS 2026 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-cxlalloc.md#cxlalloc-f10) · [原文](https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf#page=12)。
+
+**先看图：** 为何80进程只有一个点？内存使用小意味着实际1GiB对象都驻留吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3 固定1GiB对象与9.6M次操作；对比不同进程数（1/2/10/40/80）和线程数，80进程仅80线程一个点，不能虚构更小线程点。无其他分配器柱线，因为均崩溃或30分钟内未完成。图中PSS很小是微基准不访问完整分配数据，只主要反映元数据；不是9.6M GiB实物驻留。作者解释本地NUMA中映射开销制约扩展，跨NUMA的80线程代价不同。
+
+**数据 → 画法：** 同一代码的二维并发用固定进程数的多曲线、线程数作横轴，保留不可行配置未采样；线性吞吐轴与PSS分面，另写实际触页范围。 对读 [Cxlalloc F1–F6 机制](../gallery/papers/asplos-2026-cxlalloc.md#图号导航)。
+
+</details>
+
+<a id="cxlalloc-f11"></a>
+## 原图卡：Cxlalloc F11：对数轴上的CAS延迟分位与软件近似的适用性
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三种CAS实现的p50/p90/p99/p99.9随线程数变化](../experimental/assets/asplos-2026-cxlalloc-F11.png)](../experimental/assets/asplos-2026-cxlalloc-F11.png)
+
+**F11，物理 p13，ASPLOS 2026 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-cxlalloc.md#cxlalloc-f11) · [原文](https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf#page=13)。
+
+**先看图：** 最快曲线的CAS是否就能在无跨主机HWcc的CXL pod保证原子性？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.4.1 三面板为CPU sw_cas、flush后CAS的软件近似 sw_flush_cas、设备近内存 hw_cas。四条百分位曲线在同一对数ns尺度；测到低延迟不等于跨主机原子性，前两个依赖HWcc，在无跨主机一致性的pod中不安全；第三为作者原型。16线程 hw_cas 相对 sw_flush_cas 的p50降低17.4%、p99降低20%；1线程反而更慢（p50 2.3µs、p99 2.8µs）。不能把模拟近似的语义和真实设备原语等同。
+
+**数据 → 画法：** 按实现分面、共用对数轴，通过同色分位曲线区分典型值和尾部；完成语义与性能结论分别说明。 对读 [Cxlalloc F1–F6 机制](../gallery/papers/asplos-2026-cxlalloc.md#图号导航)。
+
+</details>

@@ -141,3 +141,7 @@
 | CXL0 F5：区分抽象原语、访问路径与不可测条件 | 多个原语×访问路径可用纹理和颜色分组柱，明确缺失是不可测，附测量统计量；抽象定义与硬件实证分图。 | [CXL0 F5](experimental-cost-continued.md#cxl0-f5) |
 | Cxlalloc F7：故障恢复时间与内存泄漏不能混成同一代价 | 故障测试按次数分组、按数据结构分面；若某方案牺牲了其他指标，绝对时间柱旁需附该代价的独立单位，而不是仅按最快排序。 | [Cxlalloc F7](experimental-sensitivity-reliability.md#cxlalloc-f7) |
 | Cxlalloc F8：多负载吞吐与内存随线程数变化的成对小多图 | 同一线程轴配对性能和空间，两种单位独立刻度；标记拓扑变化、失败或省略结果，避免把不可比功能和缺测当胜负。 | [Cxlalloc F8](experimental-sensitivity-reliability.md#cxlalloc-f8) |
+| Cxlalloc F9：线程本地与跨线程释放的性能、内存对照 | 按操作局部性划分负载面板，同一横轴上下对齐吞吐/内存，读清误差线、不同尺度和硬件拓扑变化。 | [Cxlalloc F9](experimental-sensitivity-reliability.md#cxlalloc-f9) |
+| Cxlalloc F10：二维并发采样与仅一个可行配置点 | 同一代码的二维并发用固定进程数的多曲线、线程数作横轴，保留不可行配置未采样；线性吞吐轴与PSS分面，另写实际触页范围。 | [Cxlalloc F10](experimental-sensitivity-reliability.md#cxlalloc-f10) |
+| Cxlalloc F11：对数轴上的CAS延迟分位与软件近似的适用性 | 按实现分面、共用对数轴，通过同色分位曲线区分典型值和尾部；完成语义与性能结论分别说明。 | [Cxlalloc F11](experimental-sensitivity-reliability.md#cxlalloc-f11) |
+| Cxlalloc F12：真实CXL扩展图中的功能与执行条件反例 | 分面比较不同操作混合，图例同时编码实现与硬件假定，明确相对参照以及反转点；对数轴说明数量级差异。 | [Cxlalloc F12](experimental-cost-continued.md#cxlalloc-f12) |

@@ -4,7 +4,7 @@
 
 研究对象：操作系统、内存分配与硬件管理层 / cxlalloc CXL共享内存分配器
 
-本页仅显示以下非实验图，不包含原论文全部图组。[F7–F8 实验原图](../../experimental/credits-asplos-2026-cxlalloc.md) 已同源收录；F9–F12 尚保留原文入口。
+本页仅显示以下非实验图，不包含原论文全部图组。[F7–F12 实验原图](../../experimental/credits-asplos-2026-cxlalloc.md) 已同源收录；同版12幅 Figure 全部按双轨收录。
 
 版本许可依据：[来源](https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf#page=1)。源PDF SHA256：`a9e62da5a59eac73045e7203aa6448c6528f185570c7c0916b22bf46e2ed1454`。PDF不随库分发。
 
