@@ -589,3 +589,42 @@ F1、F4保持输入ISA描述与guest binary不变，观察编译期和运行期�
 **选图建议：** 同时展示目标声明、宿主部署、控制平面与数据平面；用颜色区分消息与时间同步，不把部署流程编号误读成每次请求路径。
 
 </details>
+
+<a id="gpower-model-transfer"></a>
+## 119. G-Power：将跨芯片的模型选择与目标芯片的参数更新分开
+
+先分清 F3 选择哪些来源模型，然后看 F4 如何在目标GPU上调节组系数。二者是功率模型的构建机制，不是目标GPU的物理结构。
+
+### F3：基础功率模型的相似度筛选和加权聚合
+
+[![G-Power F3：上半部对一个目标query与三组key计算余弦相似度并筛选，下半部将保留的模型按相似度聚合。](../gallery/assets/dac-2026-gpower-F3-db307aacb08cf1e1.png)](../gallery/papers/dac-2026-gpower.md#f3)
+
+*样本外原图 · arXiv v1 物理 p4 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/dac-2026-gpower.md#f3) · [原文](https://arxiv.org/pdf/2608.06870v1#page=4)*
+
+**先看图：** 阈值筛掉的是目标GPU事件，还是某个来源GPU的基础模型？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2.2：同一个目标GPU query与各来源GPU的key比较余弦相似度，按阈值判别informative或uninformative；图中第二组被剔除。下部对应来源的基础模型经softmax归一化相似度加权聚合，而非按事件次序或数据流时钟执行。key与query由微基准生成（§3.2.1），用于迁移相似度；基础模型的训练数据还包含来源GPU的真实工作负载。图不表示物理GPU之间互连、传输权重或实测功率，也不证明第三组的聚合权重大于第一组。
+
+**选图建议：** 在上下两块之间保持来源索引一致，用勾、叉和箭头分清筛选条件及聚合数据，避免将任意连线画成测量流水线。
+
+</details>
+
+### F4：特征组共享可训练系数与固定基础权重
+
+[![G-Power F4：架构事件分组乘以冻结的基础系数，求和后乘各组可训练knob，再加空闲功率截距。](../gallery/assets/dac-2026-gpower-F4-00c582e11f8db185.png)](../gallery/papers/dac-2026-gpower.md#f4)
+
+*样本外原图 · arXiv v1 物理 p4 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/dac-2026-gpower.md#f4) · [原文](https://arxiv.org/pdf/2608.06870v1#page=4)*
+
+**先看图：** 每个事件的基础参数都被独立训练吗？哪一层系数共享？
+
+<details><summary>核对答案与画法</summary>
+
+§3.3.1–3.3.2：下方事件特征 e_i 与冻结基础系数 p_i 相乘，同组求和为 g_j，再乘可训练的组系数 α_j；各组贡献与可训练截距 p_idle 相加得到 P。训练时保持组内原有系数比例，而非逐事件独立调整。表1划分 SM array、NoC & L2Cache、global memory 三个架构域；进一步对SM域的20个特征进行数据驱动聚类。图中Group0/3/5仅示意，不是固定的硬件分区，也不表示能直接测量每个组的物理瓦数。训练后将 α_j 乘回基础系数形成目标GPU模型，和 F3 来源筛选不是同一个训练步骤。
+
+**选图建议：** 同时画参数冻结与可更新层，保持每组的相同边界和共享系数；公式节点表示数学运算，不用硬件流水级语义解释。
+
+</details>
+
+**对读同源实验：** [F8 消融](experimental-components-continued.md#g-power-f8)分别去掉F3聚合或F4微调，两个变体不是累积阶段；[F7预测散点](experimental-validation.md#g-power-f7)检验结果而不直接证明每个组系数的物理意义。

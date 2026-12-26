@@ -91,7 +91,7 @@
 
 **再查输入与标签。** G-Power 固定为 **arXiv:2608.06870v1**：[Table 1 与 Eq. (1)（p2）](https://arxiv.org/pdf/2608.06870v1#page=2)将 `L2Cache Read Miss` 列为架构事件，计数按执行时间归一化后作为 `e_i`，与模型系数相乘、和其他事件项及空闲功率相加；计数本身不是瓦数。[F2（p3）](https://arxiv.org/pdf/2608.06870v1#page=3)展示预训练、聚合与微调流程。[§4.1（p5）](https://arxiv.org/pdf/2608.06870v1#page=5)说明实验事件由 Nsight Compute 在实际 GPU 上采集，功耗标签由 NVML 测量；复用 65 个 AccelWattch 微基准不证明它与 Accel-Sim 2.0 存在数据管线。两篇分别帮助读者追踪“请求走了哪里”和“模型输入及标签从哪里来”，不能把某个标签检查直接等同于另一篇事件计数的完整口径。
 
-早期练习仅核对固定版本正文、图注与文本页定位。现已核验 G-Power 精确 v1 PDF，并把 F6–F8 的实验原图与许可分别收录于[独立实验轨](../experimental/credits-dac-2026-gpower.md)，Accel-Sim 2.0 仍仅保留原文链接，固定100篇覆盖不变。
+早期练习仅核对固定版本正文、图注与文本页定位。现已核验 G-Power 精确 v1 PDF，并把 F3/F4 的[机制原图](../gallery/papers/dac-2026-gpower.md)与 F6–F8 的实验原图及许可分别收录于[独立实验轨](../experimental/credits-dac-2026-gpower.md)，Accel-Sim 2.0 仍仅保留原文链接，固定100篇覆盖不变。
 
 <a id="simthesizer-cxl-model-boundaries"></a>
 

@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**93篇 / 395个非实验图示条目（392个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**94篇 / 397个非实验图示条目（394个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -517,3 +517,8 @@ CPU/GPU处理器与执行构件 · 现代NVIDIA GPU核心及其Accel-sim微架�
 模拟器与仿真平台 · 宿主OS协调原生VM、设备模型与网络模型的集群级仿真 · 4张
 
 [![Ossim F1：左侧Live VM内的应用、系统软件、vCPU和VirtIO设备，右侧用户态建模组件与控制面，底部宿主内核IPC、调度、协调及内存管理。](assets/arxiv-2026-ossim-F1-e5d5bca13b4e8767.png)](papers/arxiv-2026-ossim.md#f1)
+
+## [G-Power · DAC 2026 · 样本外补充](papers/dac-2026-gpower.md)
+模拟器与仿真平台 · GPU体系结构事件驱动的功率建模与跨芯片模型迁移 · 2张
+
+[![G-Power F3：上半部对一个目标query与三组key计算余弦相似度并筛选，下半部将保留的模型按相似度聚合。](assets/dac-2026-gpower-F3-db307aacb08cf1e1.png)](papers/dac-2026-gpower.md#f3)
