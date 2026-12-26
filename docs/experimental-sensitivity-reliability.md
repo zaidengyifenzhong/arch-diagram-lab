@@ -839,3 +839,41 @@ F20 横轴为 restrictive segment 覆盖主存比例（50%–100%），纵轴为
 **数据 → 画法：** 每幅图一次改变一种设计参数，明确维持的默认配置并保留未画出的正文结果为文献说明，勿补造柱。 对读 [LoopFrog F2–F5 机制图](../gallery/papers/micro-2025-loopfrog.md#图号导航)。
 
 </details>
+
+<a id="cxlalloc-f7"></a>
+## 原图卡：Cxlalloc F7：故障恢复时间与内存泄漏不能混成同一代价
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![队列和哈希表在0至2个线程崩溃下的执行时间与泄漏标注](../experimental/assets/asplos-2026-cxlalloc-F7.png)](../experimental/assets/asplos-2026-cxlalloc-F7.png)
+
+**F7，物理 p11，ASPLOS 2026 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-cxlalloc.md#cxlalloc-f7) · [原文](https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf#page=11)。
+
+**先看图：** ralloc-leak柱为什么不一定最高？红字 KiB 和 GC% 能否相加？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2.1 在 Memento recoverable queue/hashmap 中插入并删除1M个8B–1KiB对象，插入期使0、1或2个线程崩溃。柱高是实验总秒数，两面板纵轴尺度不同；ralloc-leak 的红字为泄漏KiB，ralloc-gc 的红字为GC时间百分比，二者不能当同一单位。黑色Cxlalloc在该实验中不泄漏也不阻塞恢复；不是所有故障模式证明。基于§5.2 的 Ice Lake DRAM 设置，物理CXL实验见后续§5.4。
+
+**数据 → 画法：** 故障测试按次数分组、按数据结构分面；若某方案牺牲了其他指标，绝对时间柱旁需附该代价的独立单位，而不是仅按最快排序。 对读 [Cxlalloc F1–F6 分配器与一致性](../gallery/papers/asplos-2026-cxlalloc.md#图号导航)。
+
+</details>
+
+<a id="cxlalloc-f8"></a>
+## 原图卡：Cxlalloc F8：多负载吞吐与内存随线程数变化的成对小多图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![七个YCSB/Twitter负载分别绘吞吐和PSS随线程数变化](../experimental/assets/asplos-2026-cxlalloc-F8.png)](../experimental/assets/asplos-2026-cxlalloc-F8.png)
+
+**F8，物理 p12，ASPLOS 2026 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-cxlalloc.md#cxlalloc-f8) · [原文](https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf#page=12)。
+
+**先看图：** 灰区代表什么？没有 lightning PSS 或某些 cxl-shm 曲线的位置是零吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2 是两路 Ice Lake DRAM 工作负载而非实体CXL pod；线程<=40单socket单NUMA，超过40（灰区）跨两个socket，内存仍绑NUMA0。每列负载上方画对数吞吐，下方PSS（GiB），不同列纵轴刻度可能不同，10次试验标准差误差线。Lightning PSS因过大未画；cxl-shm在MC-12/37不支持>1KiB分配而崩溃，并非0；mimalloc 不跨进程共享，仅作性能参照。正文报告Cxlalloc平均达 mimalloc 的93.9%性能，不是所有点。
+
+**数据 → 画法：** 同一线程轴配对性能和空间，两种单位独立刻度；标记拓扑变化、失败或省略结果，避免把不可比功能和缺测当胜负。 对读 [Cxlalloc F1–F6 分配器与一致性](../gallery/papers/asplos-2026-cxlalloc.md#图号导航)。
+
+</details>

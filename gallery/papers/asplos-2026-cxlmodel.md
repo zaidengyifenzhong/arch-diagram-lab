@@ -4,7 +4,7 @@
 
 研究对象：并发与故障语义模型 / CXL0并发与故障编程语义模型
 
-本页仅显示以下非实验图，不包含原论文全部图组。混合图在子图分离复核完成前暂不收录。
+本页仅显示以下非实验图，不包含原论文全部图组。[F5 实验原图](../../experimental/credits-asplos-2026-cxlmodel.md) 已同源收录；同版5幅 Figure 均已分类。
 
 版本许可依据：[来源](https://www.cs.tau.ac.il/~orilahav/papers/asplos26.pdf#page=1)。源PDF SHA256：`a48a89e102bc9be9710d2e72dd20489db3f93502b1a6269fb1e574b797084942`。PDF不随库分发。
 

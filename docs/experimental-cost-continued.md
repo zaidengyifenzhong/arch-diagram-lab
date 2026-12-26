@@ -820,3 +820,22 @@ F10 上图为 L2 TLB 每千指令未命中数 MPKI，下图为页表遍历 PTW l
 **数据 → 画法：** 比较算法只在适用条件存在时呈现柱，用分区/图注解释不适用，避免填零；固定硬件后才能谈分区策略对照。 对读 [Quartz F2–F12 结构与分区](../gallery/papers/micro-2025-quartz.md#图号导航)。
 
 </details>
+
+<a id="cxl0-f5"></a>
+## 原图卡：CXL0 F5：区分抽象原语、访问路径与不可测条件
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六种抽象原语在主机、设备和内存偏置组合下的绝对时延柱](../experimental/assets/asplos-2026-cxlmodel-F5.png)](../experimental/assets/asplos-2026-cxlmodel-F5.png)
+
+**F5，物理 p10，ASPLOS 2026 作者托管会议排版稿，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-cxlmodel.md#cxl0-f5) · [原文](https://www.cs.tau.ac.il/~orilahav/papers/asplos26.pdf#page=10)。
+
+**先看图：** 空缺柱是零延迟吗？Device to HDM in Host-Bias 是否同 Device-Bias？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2 为一台 x86 主机和 FPGA 的 CXL 1.1 实测，5种路径（2类发起端与不同内存/偏置），每个柱为1000次顺序访问中位数，LOAD 初始无有效缓存行、STORE 整行写；CPU LATTester，FPGA 按 AXI 记周期。Host-Bias 的设备HDM访问需主机许可，不能等同Device-Bias；RStore与LFlush有明确 not measurable 标记，理由见§5.1及表1（硬件/ISA不提供相应控制），非0 ns。F1讲语义而F5讲该实现的可测时延，不证明所有CXL平台同值。
+
+**数据 → 画法：** 多个原语×访问路径可用纹理和颜色分组柱，明确缺失是不可测，附测量统计量；抽象定义与硬件实证分图。 对读 [CXL0 F1–F4 语义与系统模型](../gallery/papers/asplos-2026-cxlmodel.md#图号导航)。
+
+</details>

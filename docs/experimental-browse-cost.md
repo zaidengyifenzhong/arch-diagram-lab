@@ -9,6 +9,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **CXL0 F5：区分抽象原语、访问路径与不可测条件**<br>[<img src="../experimental/assets/asplos-2026-cxlmodel-F5.png" alt="六种抽象原语在主机、设备和内存偏置组合下的绝对时延柱" width="260">](../experimental/assets/asplos-2026-cxlmodel-F5.png)<br>[读法](experimental-cost-continued.md#cxl0-f5) · [署名](../experimental/credits-asplos-2026-cxlmodel.md#cxl0-f5) | 多个原语×访问路径可用纹理和颜色分组柱，明确缺失是不可测，附测量统计量；抽象定义与硬件实证分图。 |
 | **Quartz F15：同硬件下不同分区策略的收益及适用边界**<br>[<img src="../experimental/assets/micro-2025-quartz-F15.png" alt="六种分区策略在非全活跃和全活跃应用上的归一化性能" width="260">](../experimental/assets/micro-2025-quartz-F15.png)<br>[读法](experimental-cost-continued.md#quartz-f15) · [署名](../experimental/credits-micro-2025-quartz.md#quartz-f15) | 比较算法只在适用条件存在时呈现柱，用分区/图注解释不适用，避免填零；固定硬件后才能谈分区策略对照。 |
 | **Quartz F14：展开数据集，避免应用几何均值掩盖个例**<br>[<img src="../experimental/assets/micro-2025-quartz-F14.png" alt="六类应用逐数据集相对Dalorex++速度柱" width="260">](../experimental/assets/micro-2025-quartz-F14.png)<br>[读法](experimental-cost-continued.md#quartz-f14) · [署名](../experimental/credits-micro-2025-quartz.md#quartz-f14) | 先概览各类应用，再展开各输入；按相同应用类别和数据集身份编码，纵轴维持统一相对单位，标清排序变量。 |
 | **Quartz F13：相对柱高加绝对吞吐注记同时表达不同量纲**<br>[<img src="../experimental/assets/micro-2025-quartz-F13.png" alt="六类应用归一化加速比及每根柱的绝对GTEP/s或GFLOP/s注记" width="260">](../experimental/assets/micro-2025-quartz-F13.png)<br>[读法](experimental-cost-continued.md#quartz-f13) · [署名](../experimental/credits-micro-2025-quartz.md#quartz-f13) | 不同工作单位的相对改进可以同轴，但注记绝对吞吐须逐组声明单位和基线，避免无意义的跨量纲排名。 |

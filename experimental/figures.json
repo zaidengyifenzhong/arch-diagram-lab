@@ -8076,6 +8076,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.1/表2模拟8个 chiplets（每个2048 tiles）。F17 左轴 W/chiplet 与右轴全系统 W 是同一柱的两个比例尺（右轴对应左轴的8倍；不是两次实验）。§6.5.1 使用7nm SRAM数据缩放、ASAP7综合、DSENT网络估计，不是流片功耗实测。柱内 leakage/SRAM/NoC/compute 为功耗组成；要得能耗须另外有相应时间，SRAM占主导是作者解释。"
+    },
+    {
+      "id": "asplos-2026-cxlmodel-f5",
+      "source_id": "asplos-2026-cxlmodel",
+      "figure": "F5",
+      "physical_page": 10,
+      "asset": "assets/asplos-2026-cxlmodel-F5.png",
+      "sha256": "2bccde941b90bbb1aadac39bfcf838effcbf365e9473a7d738176b3f1060607c",
+      "width": 1446,
+      "height": 528,
+      "crop_box_pdf_points": [
+        319,
+        72,
+        560,
+        160
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2 为一台 x86 主机和 FPGA 的 CXL 1.1 实测，5种路径（2类发起端与不同内存/偏置），每个柱为1000次顺序访问中位数，LOAD 初始无有效缓存行、STORE 整行写；CPU LATTester，FPGA 按 AXI 记周期。Host-Bias 的设备HDM访问需主机许可，不能等同Device-Bias；RStore与LFlush有明确 not measurable 标记，理由见§5.1及表1（硬件/ISA不提供相应控制），非0 ns。F1讲语义而F5讲该实现的可测时延，不证明所有CXL平台同值。"
+    },
+    {
+      "id": "asplos-2026-cxlalloc-f7",
+      "source_id": "asplos-2026-cxlalloc",
+      "figure": "F7",
+      "physical_page": 11,
+      "asset": "assets/asplos-2026-cxlalloc-F7.png",
+      "sha256": "9bbf3a7c3d6d1bf7d81eee80c1419c636fbbd413c82019c89921d864865a9af1",
+      "width": 1458,
+      "height": 972,
+      "crop_box_pdf_points": [
+        53,
+        71,
+        296,
+        233
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2.1 在 Memento recoverable queue/hashmap 中插入并删除1M个8B–1KiB对象，插入期使0、1或2个线程崩溃。柱高是实验总秒数，两面板纵轴尺度不同；ralloc-leak 的红字为泄漏KiB，ralloc-gc 的红字为GC时间百分比，二者不能当同一单位。黑色Cxlalloc在该实验中不泄漏也不阻塞恢复；不是所有故障模式证明。基于§5.2 的 Ice Lake DRAM 设置，物理CXL实验见后续§5.4。"
+    },
+    {
+      "id": "asplos-2026-cxlalloc-f8",
+      "source_id": "asplos-2026-cxlalloc",
+      "figure": "F8",
+      "physical_page": 12,
+      "asset": "assets/asplos-2026-cxlalloc-F8.png",
+      "sha256": "2e9ac87e0b2a4c48dea4203d7fccfeb24e28d315304b246597f59fea41b35647",
+      "width": 3042,
+      "height": 1020,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        560,
+        240
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2 是两路 Ice Lake DRAM 工作负载而非实体CXL pod；线程<=40单socket单NUMA，超过40（灰区）跨两个socket，内存仍绑NUMA0。每列负载上方画对数吞吐，下方PSS（GiB），不同列纵轴刻度可能不同，10次试验标准差误差线。Lightning PSS因过大未画；cxl-shm在MC-12/37不支持>1KiB分配而崩溃，并非0；mimalloc 不跨进程共享，仅作性能参照。正文报告Cxlalloc平均达 mimalloc 的93.9%性能，不是所有点。"
     }
   ],
   "sources": {
@@ -9554,6 +9611,45 @@
       "sha256": "4638759140da6560ae88754036577d228db83bd84dc80ab2aa6e67bcce1e55f0",
       "license_evidence": "PDF p1 CC BY 4.0; F1, F13–17 full statistical figures, p2, p11–13 and §§1,6.1–6.5; no separate third-party figure attribution/exception.",
       "modifications": "F1 and F13–F17 whole statistical figures cropped 432dpi without main captions.",
+      "provenance_type": "author_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence_page": 1
+    },
+    "asplos-2026-cxlmodel": {
+      "title": "A Programming Model for Disaggregated Memory over CXL",
+      "authors": [
+        "Gal Assa",
+        "Moritz Lumme",
+        "Lucas Bürgi",
+        "Michal Friedman",
+        "Ori Lahav"
+      ],
+      "version": "18-page author-hosted ASPLOS 2026 conference-layout PDF identical to F1–F4 source",
+      "doi": "10.1145/3779212.3790121",
+      "url": "https://www.cs.tau.ac.il/~orilahav/papers/asplos26.pdf",
+      "bytes": 858798,
+      "sha256": "a48a89e102bc9be9710d2e72dd20489db3f93502b1a6269fb1e574b797084942",
+      "license_evidence": "PDF p1 CC BY 4.0, F5 p10 and §§5.1–5.2 inspected; no separately attributed image or licensing exception.",
+      "modifications": "F5 full experimental figure at 432dpi, main caption excluded.",
+      "provenance_type": "author_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence_page": 1
+    },
+    "asplos-2026-cxlalloc": {
+      "title": "Cxlalloc: Safe and Efficient Memory Allocation for a CXL Pod",
+      "authors": [
+        "Newton Ni",
+        "Yan Sun",
+        "Zhiting Zhu",
+        "Emmett Witchel"
+      ],
+      "version": "18-page author-hosted ASPLOS 2026 conference-layout PDF identical to F1–F6 source",
+      "doi": "10.1145/3779212.3790149",
+      "url": "https://www.cs.utexas.edu/~witchel/pubs/ni26asplos-cxlalloc.pdf",
+      "bytes": 866541,
+      "sha256": "a9e62da5a59eac73045e7203aa6448c6528f185570c7c0916b22bf46e2ed1454",
+      "license_evidence": "PDF p1 CC BY 4.0 notice; F7 and F8 p11/12 and §5.2.1 inspected; Memento/Twitter workload citations refer to data structure/trace not third-party figure artwork.",
+      "modifications": "F7 and F8 complete experimental figures 432dpi, main captions excluded.",
       "provenance_type": "author_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_evidence_page": 1

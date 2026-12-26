@@ -138,3 +138,6 @@
 | Quartz F15：同硬件下不同分区策略的收益及适用边界 | 比较算法只在适用条件存在时呈现柱，用分区/图注解释不适用，避免填零；固定硬件后才能谈分区策略对照。 | [Quartz F15](experimental-cost-continued.md#quartz-f15) |
 | Quartz F16：网络活动更少但性能不一定更高 | 使用完全相同的分组、颜色与条件并列两种互相竞争的度量；不要只画所优化的代理指标，也不把归一化量相乘。 | [Quartz F16](experimental-components-continued.md#quartz-f16) |
 | Quartz F17：功耗组成与芯粒、整系统的两种刻度 | 堆叠绝对W显示组成；若给单部件与系统总量两个可换算刻度，明示数量关系和估计方法，区别瓦特、焦耳及每任务能效。 | [Quartz F17](experimental-components-continued.md#quartz-f17) |
+| CXL0 F5：区分抽象原语、访问路径与不可测条件 | 多个原语×访问路径可用纹理和颜色分组柱，明确缺失是不可测，附测量统计量；抽象定义与硬件实证分图。 | [CXL0 F5](experimental-cost-continued.md#cxl0-f5) |
+| Cxlalloc F7：故障恢复时间与内存泄漏不能混成同一代价 | 故障测试按次数分组、按数据结构分面；若某方案牺牲了其他指标，绝对时间柱旁需附该代价的独立单位，而不是仅按最快排序。 | [Cxlalloc F7](experimental-sensitivity-reliability.md#cxlalloc-f7) |
+| Cxlalloc F8：多负载吞吐与内存随线程数变化的成对小多图 | 同一线程轴配对性能和空间，两种单位独立刻度；标记拓扑变化、失败或省略结果，避免把不可比功能和缺测当胜负。 | [Cxlalloc F8](experimental-sensitivity-reliability.md#cxlalloc-f8) |

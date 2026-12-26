@@ -48,7 +48,8 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [运行时与调度系统](#experimental-object-运行时与调度系统) | 1／3 | 1／4 | Fix: externalizing network I/O in serverless computing · [F7](../docs/experimental-cost.md#fix-f7) |
 | [模拟器与仿真平台](#experimental-object-模拟器与仿真平台) | 5／55 | 13／63 | Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints · [F5](../docs/experimental-validation.md#looppoint-f5) |
 | [RTL验证、生成与修复工具](#experimental-object-rtl验证、生成与修复工具) | 1／2 | 1／5 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-components.md#vcxlgen-f13) |
-| [操作系统、内存分配与硬件管理层](#experimental-object-操作系统、内存分配与硬件管理层) | 1／3 | 0／0 | ASTERINAS: A Linux ABI-Compatible, Rust-Based Framekernel OS with a Small and Sound TCB · [F5](../docs/experimental-sensitivity-reliability.md#asterinas-f5) |
+| [操作系统、内存分配与硬件管理层](#experimental-object-操作系统、内存分配与硬件管理层) | 2／5 | 0／0 | ASTERINAS: A Linux ABI-Compatible, Rust-Based Framekernel OS with a Small and Sound TCB · [F5](../docs/experimental-sensitivity-reliability.md#asterinas-f5) |
+| [并发与故障语义模型](#experimental-object-并发与故障语义模型) | 1／1 | 0／0 | A Programming Model for Disaggregated Memory over CXL · [F5](../docs/experimental-cost-continued.md#cxl0-f5) |
 | [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 5／36 | 4／24 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-cost.md#redon-f11) |
 | [分布式协议与协调构件](#experimental-object-分布式协议与协调构件) | 1／10 | 2／17 | CREST: High-Performance Contention Resolution for Disaggregated Transactions · [F14](../docs/experimental-components.md#crest-f14) |
 | [文件、存储与缓存软件](#experimental-object-文件、存储与缓存软件) | 0／0 | 3／28 | A Logically Disaggregated Cache for Replicated Storage Systems · [F10](../docs/experimental-sensitivity.md#ldc-f10) |
@@ -69,7 +70,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 - [模拟器与仿真平台（12 篇）](#object-模拟器与仿真平台) · 含实验原图
 - [RTL验证、生成与修复工具（6 篇）](#object-rtl验证、生成与修复工具) · 含实验原图
 - [操作系统、内存分配与硬件管理层（3 篇）](#object-操作系统、内存分配与硬件管理层) · 含实验原图
-- [并发与故障语义模型（1 篇）](#object-并发与故障语义模型)
+- [并发与故障语义模型（1 篇）](#object-并发与故障语义模型) · 含实验原图
 - [专用加速器与可重构/存内计算平台（11 篇）](#object-专用加速器与可重构-存内计算平台) · 含实验原图
 - [内存保护与资源隔离构件（3 篇）](#object-内存保护与资源隔离构件)
 - [分布式协议与协调构件（3 篇）](#object-分布式协议与协调构件) · 含实验原图
@@ -264,6 +265,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
 | **ASTERINAS: A Linux ABI-Compatible, Rust-Based Framekernel OS with a Small and Sound TCB**<br>唯一 ID：`atc2025-asterinas`<br>arXiv:2506.03876v1, 4 June 2025; 17-page preprint, not asserted publisher-identical; authors in PDF order | [F5](../docs/experimental-sensitivity-reliability.md#asterinas-f5) · [F6](../docs/experimental-cost-continued.md#asterinas-f6) · [F7](../docs/experimental-time.md#asterinas-f7) | [F1](../gallery/papers/atc2025-asterinas.md#f1) · [F2](../gallery/papers/atc2025-asterinas.md#f2) · [F3](../gallery/papers/atc2025-asterinas.md#f3) · [F4](../gallery/papers/atc2025-asterinas.md#f4) · [F8](../gallery/papers/atc2025-asterinas.md#f8) |
+| **Cxlalloc: Safe and Efficient Memory Allocation for a CXL Pod**<br>唯一 ID：`asplos-2026-cxlalloc`<br>18-page author-hosted ASPLOS 2026 conference-layout PDF identical to F1–F6 source | [F7](../docs/experimental-sensitivity-reliability.md#cxlalloc-f7) · [F8](../docs/experimental-sensitivity-reliability.md#cxlalloc-f8) | [F1](../gallery/papers/asplos-2026-cxlalloc.md#f1) · [F2](../gallery/papers/asplos-2026-cxlalloc.md#f2) · [F3](../gallery/papers/asplos-2026-cxlalloc.md#f3) · [F4](../gallery/papers/asplos-2026-cxlalloc.md#f4) · [F5](../gallery/papers/asplos-2026-cxlalloc.md#f5) · [F6](../gallery/papers/asplos-2026-cxlalloc.md#f6) |
 
 <a id="object-并发与故障语义模型"></a>
 
@@ -274,6 +276,14 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | 论文（唯一 ID） | 具体研究对象 | GitHub 原图 | 专门图号导读 |
 |---|---|---|---|
 | A Programming Model for Disaggregated Memory over CXL<br>`asplos-2026-cxlmodel` | CXL0并发与故障编程语义模型 | [F1](../gallery/papers/asplos-2026-cxlmodel.md#f1) · [F2](../gallery/papers/asplos-2026-cxlmodel.md#f2) · [F3](../gallery/papers/asplos-2026-cxlmodel.md#f3) · [F4](../gallery/papers/asplos-2026-cxlmodel.md#f4) | 无独立导读 |
+
+<a id="experimental-object-并发与故障语义模型"></a>
+
+### 固定样本实验原图（独立轨道，不改变覆盖口径）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **A Programming Model for Disaggregated Memory over CXL**<br>唯一 ID：`asplos-2026-cxlmodel`<br>18-page author-hosted ASPLOS 2026 conference-layout PDF identical to F1–F4 source | [F5](../docs/experimental-cost-continued.md#cxl0-f5) | [F1](../gallery/papers/asplos-2026-cxlmodel.md#f1) · [F2](../gallery/papers/asplos-2026-cxlmodel.md#f2) · [F3](../gallery/papers/asplos-2026-cxlmodel.md#f3) · [F4](../gallery/papers/asplos-2026-cxlmodel.md#f4) |
 
 <a id="object-专用加速器与可重构-存内计算平台"></a>
 
