@@ -1010,3 +1010,79 @@ F20 横轴为 restrictive segment 覆盖主存比例（50%–100%），纵轴为
 **数据 → 画法：** 对软件开销模型先展示可控制的实测，再在图注清楚写明测量域、单位和理想条件，避免将基线校准曲线误读为硬件有效性结果。 同版机制图：[F1、F4–F9 以及 F11 系统拓扑](../gallery/papers/micro-2025-netsparse.md#图号导航)。
 
 </details>
+
+<a id="netsparse-f15"></a>
+## 原图卡：NetSparse F15 · 批大小扫描：控制软件开销和负载均衡
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五矩阵按 RIG batch size 分组的相对16k基线柱图](../experimental/assets/micro-2025-netsparse-F15.png)](../experimental/assets/micro-2025-netsparse-F15.png)
+
+**F15，物理 p12，MICRO 2025 作者托管会议排版 PDF（同非实验图），固定样本，实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-netsparse.md#netsparse-f15) · [原文](https://gergerog.github.io/files/micro25-3.pdf#page=12)。
+
+**先看图：** batch 越大越好吗？32k 是所有输入的最优值吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§9.3：128节点、K=16（64B属性）的模拟参数实验；batch 指每条 RIG 命令的非零元数，2k–128k，不是字节或交换机包大小；每个工作负载以其16k配置为分母。小 batch 增大软件开销，大 batch 可能增大 SNIC 线程不均衡。论文默认 arabic/queen/stokes 为32k，europe/uk 为8k，不保证每个输入都恰为最优。不同工作负载归一化基准不共享绝对时间。
+
+**数据 → 画法：** 离散工作负载下多档参数用组柱保留中间峰值；图注明确单位及默认参数为何可能随输入变化。 同版机制图：[F4–F9 SNIC、交换机与缓存](../gallery/papers/micro-2025-netsparse.md#图号导航)。
+
+</details>
+
+<a id="netsparse-f16"></a>
+## 原图卡：NetSparse F16 · RIG 单元数与收益饱和
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![2、4、8、16、32、64 个 RIG 单元的速度比例柱](../experimental/assets/micro-2025-netsparse-F16.png)](../experimental/assets/micro-2025-netsparse-F16.png)
+
+**F16，物理 p12，MICRO 2025 作者托管会议排版 PDF（同非实验图），固定样本，实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-netsparse.md#netsparse-f16) · [原文](https://gergerog.github.io/files/micro25-3.pdf#page=12)。
+
+**先看图：** 默认32个 RIG 单元为何合理？64个是否一定2×于32个？
+
+<details><summary>核对答案与选图建议</summary>
+
+§9.3 同128节点、K=16 模拟。以2个 RIG（1 server + 1 client）的配置为各矩阵基准，与 F15 的16k batch 分母完全不同。性能增长至默认32个单元后，64没有显著额外收益。此图能说明给定工作负载的速度饱和，但不能说明单元数增长的面积、能耗或硬件临界路径代价；应与 F20 成本图对照（[原文p13](https://gergerog.github.io/files/micro25-3.pdf#page=13)）。
+
+**数据 → 画法：** 硬件资源数量的离散档位用单一基准归一化，并显式包括超过默认资源数的饱和点；速度饱和不是完整的设计成本结论。 同版机制图：[F4–F9 SNIC、交换机与缓存](../gallery/papers/micro-2025-netsparse.md#图号导航)。
+
+</details>
+
+<a id="netsparse-f17"></a>
+## 原图卡：NetSparse F17 · 等待以换取包拼接，过长等待会回退
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![不同 CQ 最大拼接等待周期相对无拼接的分组柱图](../experimental/assets/micro-2025-netsparse-F17.png)](../experimental/assets/micro-2025-netsparse-F17.png)
+
+**F17，物理 p12，MICRO 2025 作者托管会议排版 PDF（同非实验图），固定样本，实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-netsparse.md#netsparse-f17) · [原文](https://gergerog.github.io/files/micro25-3.pdf#page=12)。
+
+**先看图：** 拼接等待为什么不是越长越好？0周期和500周期分别表示什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+§9.3：128节点、K=16，扫描 PR 在 Concatenation Queue 中允许等待的最大值0至50000周期，以无拼接为基准；图中周期指 SNIC delay cycles，交换机等待也随之缩放，故不是只改变单个硬件时钟的受控实验。默认500周期；初期更多 PR 可拼接、改善流量开销，但过长等待可慢于无拼接。queen 的远端目的地时间局部性更高，收益最大；europe 最低。0周期不代表物理链路时延为零。
+
+**数据 → 画法：** 参数既改变合并机会又增加等待时，显示零基线、默认值与极端失效点，避免只报告峰值；同时改动的参数在图注写明。 同版机制图：[F4–F9 SNIC、交换机与缓存](../gallery/papers/micro-2025-netsparse.md#图号导航)。
+
+</details>
+
+<a id="netsparse-f18"></a>
+## 原图卡：NetSparse F18 · 缓存尺寸扫描：无缓存与无限容量边界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五个稀疏矩阵随每交换机缓存容量变化的多折线](../experimental/assets/micro-2025-netsparse-F18.png)](../experimental/assets/micro-2025-netsparse-F18.png)
+
+**F18，物理 p12，MICRO 2025 作者托管会议排版 PDF（同非实验图），固定样本，实验轨。** [署名与 CC BY 4.0](../experimental/credits-micro-2025-netsparse.md#netsparse-f18) · [原文](https://gergerog.github.io/files/micro25-3.pdf#page=12)。
+
+**先看图：** 横轴 no cache、2、8、32、inf cache 是线性容量轴吗？所有工作负载都能从大缓存获益吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§9.3：仍是128节点、K=16 的模拟，纵轴相对于无 Property Cache 配置，容量从无缓存到每交换机2/8/32 MB及理想无限缓存。默认32 MB；arabic 最大约40%提升、stokes 即使无限缓存也几乎无收益，说明需求差异不能只按容量解决。两端 no cache/infinite 是类别边界，绝不是等距 MB 或真实可实现的无穷容量；容量档位间折线连接不构成连续测量。
+
+**数据 → 画法：** 多输入共用离散容量轴可展示敏感性和收益上限；理想端点特别标记，避免把类别间斜率解释为每增加1MB的边际收益。 同版机制图：[F4–F9 SNIC、交换机与缓存](../gallery/papers/micro-2025-netsparse.md#图号导航)。
+
+</details>

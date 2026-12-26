@@ -152,3 +152,7 @@
 | NetSparse F12 · 模拟通信-only 加速：跨数量级对数柱 | 通信加速跨两个数量级时使用对数成组柱，显式画1×基线、标出原数值与工作负载/属性大小，不能将对数柱长度当线性差值。 | [NetSparse F12](experimental-cost-continued.md#netsparse-f12) |
 | NetSparse F13 · 同一模拟系统的端到端强扩展与理想上限 | 把机制加速、应用端到端和理论上限分成独立图；只比较相同分母的柱子，若仅展示1→128两个端点则不要暗示已有中间规模数据。 | [NetSparse F13](experimental-cost-continued.md#netsparse-f13) |
 | NetSparse F14 · 通信与计算比例，重叠的阶段不能直接加总墙钟 | 比较组成用100%堆叠；同时发生的阶段必须声明是否按阶段用时求和归一化，若要证明实际时间节约另给端到端时间或重叠时序图。 | [NetSparse F14](experimental-components-continued.md#netsparse-f14) |
+| NetSparse F15 · 批大小扫描：控制软件开销和负载均衡 | 离散工作负载下多档参数用组柱保留中间峰值；图注明确单位及默认参数为何可能随输入变化。 | [NetSparse F15](experimental-sensitivity-reliability.md#netsparse-f15) |
+| NetSparse F16 · RIG 单元数与收益饱和 | 硬件资源数量的离散档位用单一基准归一化，并显式包括超过默认资源数的饱和点；速度饱和不是完整的设计成本结论。 | [NetSparse F16](experimental-sensitivity-reliability.md#netsparse-f16) |
+| NetSparse F17 · 等待以换取包拼接，过长等待会回退 | 参数既改变合并机会又增加等待时，显示零基线、默认值与极端失效点，避免只报告峰值；同时改动的参数在图注写明。 | [NetSparse F17](experimental-sensitivity-reliability.md#netsparse-f17) |
+| NetSparse F18 · 缓存尺寸扫描：无缓存与无限容量边界 | 多输入共用离散容量轴可展示敏感性和收益上限；理想端点特别标记，避免把类别间斜率解释为每增加1MB的边际收益。 | [NetSparse F18](experimental-sensitivity-reliability.md#netsparse-f18) |

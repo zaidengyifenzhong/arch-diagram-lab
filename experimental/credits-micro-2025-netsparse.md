@@ -53,3 +53,55 @@
 许可：PDF首页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F14图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F14以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="netsparse-f15"></a>
+## NetSparse F15：NetSparse F15 · 批大小扫描：控制软件开销和负载均衡
+
+[原文物理 p12](https://gergerog.github.io/files/micro25-3.pdf#page=12) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#netsparse-f15)
+
+![五矩阵按 RIG batch size 分组的相对16k基线柱图](assets/micro-2025-netsparse-F15.png)
+
+署名：Gerasimos Gerogiannis、Dimitrios Merkouriadis、Charles Block、Annus Zulfiqar、Filippos Tofalos、Muhammad Shahbaz、Josep Torrellas。*NetSparse: In-Network Acceleration of Distributed Sparse Kernels*。[DOI 10.1145/3725843.3756076](https://doi.org/10.1145/3725843.3756076)。固定样本，实验轨；17页 [MICRO 2025 作者托管会议排版 PDF（同非实验图）](https://gergerog.github.io/files/micro25-3.pdf) 作者托管会议排版 PDF，不声称与出版商文件字节一致。源文件 1,636,688 字节，SHA-256 `9a5f238a17a19f6f87f1c77c9d33baeed75a6136649870240d9cec3bd556e547`。
+
+许可：PDF首页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F15图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F15以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="netsparse-f16"></a>
+## NetSparse F16：NetSparse F16 · RIG 单元数与收益饱和
+
+[原文物理 p12](https://gergerog.github.io/files/micro25-3.pdf#page=12) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#netsparse-f16)
+
+![2、4、8、16、32、64 个 RIG 单元的速度比例柱](assets/micro-2025-netsparse-F16.png)
+
+署名：Gerasimos Gerogiannis、Dimitrios Merkouriadis、Charles Block、Annus Zulfiqar、Filippos Tofalos、Muhammad Shahbaz、Josep Torrellas。*NetSparse: In-Network Acceleration of Distributed Sparse Kernels*。[DOI 10.1145/3725843.3756076](https://doi.org/10.1145/3725843.3756076)。固定样本，实验轨；17页 [MICRO 2025 作者托管会议排版 PDF（同非实验图）](https://gergerog.github.io/files/micro25-3.pdf) 作者托管会议排版 PDF，不声称与出版商文件字节一致。源文件 1,636,688 字节，SHA-256 `9a5f238a17a19f6f87f1c77c9d33baeed75a6136649870240d9cec3bd556e547`。
+
+许可：PDF首页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F16图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F16以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="netsparse-f17"></a>
+## NetSparse F17：NetSparse F17 · 等待以换取包拼接，过长等待会回退
+
+[原文物理 p12](https://gergerog.github.io/files/micro25-3.pdf#page=12) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#netsparse-f17)
+
+![不同 CQ 最大拼接等待周期相对无拼接的分组柱图](assets/micro-2025-netsparse-F17.png)
+
+署名：Gerasimos Gerogiannis、Dimitrios Merkouriadis、Charles Block、Annus Zulfiqar、Filippos Tofalos、Muhammad Shahbaz、Josep Torrellas。*NetSparse: In-Network Acceleration of Distributed Sparse Kernels*。[DOI 10.1145/3725843.3756076](https://doi.org/10.1145/3725843.3756076)。固定样本，实验轨；17页 [MICRO 2025 作者托管会议排版 PDF（同非实验图）](https://gergerog.github.io/files/micro25-3.pdf) 作者托管会议排版 PDF，不声称与出版商文件字节一致。源文件 1,636,688 字节，SHA-256 `9a5f238a17a19f6f87f1c77c9d33baeed75a6136649870240d9cec3bd556e547`。
+
+许可：PDF首页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F17图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F17以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="netsparse-f18"></a>
+## NetSparse F18：NetSparse F18 · 缓存尺寸扫描：无缓存与无限容量边界
+
+[原文物理 p12](https://gergerog.github.io/files/micro25-3.pdf#page=12) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#netsparse-f18)
+
+![五个稀疏矩阵随每交换机缓存容量变化的多折线](assets/micro-2025-netsparse-F18.png)
+
+署名：Gerasimos Gerogiannis、Dimitrios Merkouriadis、Charles Block、Annus Zulfiqar、Filippos Tofalos、Muhammad Shahbaz、Josep Torrellas。*NetSparse: In-Network Acceleration of Distributed Sparse Kernels*。[DOI 10.1145/3725843.3756076](https://doi.org/10.1145/3725843.3756076)。固定样本，实验轨；17页 [MICRO 2025 作者托管会议排版 PDF（同非实验图）](https://gergerog.github.io/files/micro25-3.pdf) 作者托管会议排版 PDF，不声称与出版商文件字节一致。源文件 1,636,688 字节，SHA-256 `9a5f238a17a19f6f87f1c77c9d33baeed75a6136649870240d9cec3bd556e547`。
+
+许可：PDF首页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F18图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F18以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

@@ -8342,6 +8342,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§9.1 明确指出通信与计算实际部分重叠；F14 是通信／计算时间的比例，不是互斥墙钟片段，归一化分母为图中的两类用时之和。SAOpt 主要受通信瓶颈限制，NetSparse 后 arabic、queen、uk 通信接近或小于计算，europe、stokes 仍有通信改进空间。每组都归一到100%，无法只从比例算绝对时长或推断所有时间互斥；与 F13 的独立端到端结果对照而非将堆叠份额当作实际加速比。"
+    },
+    {
+      "id": "micro-2025-netsparse-f15",
+      "source_id": "micro-2025-netsparse",
+      "figure": "F15",
+      "physical_page": 12,
+      "asset": "assets/micro-2025-netsparse-F15.png",
+      "sha256": "10376f4b920b65cb82dd37239d2ac25bdf0679a83afc762153dabcc4750d2b3f",
+      "width": 1488,
+      "height": 378,
+      "crop_box_pdf_points": [
+        312,
+        80,
+        560,
+        142.9
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§9.3：128节点、K=16（64B属性）的模拟参数实验；batch 指每条 RIG 命令的非零元数，2k–128k，不是字节或交换机包大小；每个工作负载以其16k配置为分母。小 batch 增大软件开销，大 batch 可能增大 SNIC 线程不均衡。论文默认 arabic/queen/stokes 为32k，europe/uk 为8k，不保证每个输入都恰为最优。不同工作负载归一化基准不共享绝对时间。"
+    },
+    {
+      "id": "micro-2025-netsparse-f16",
+      "source_id": "micro-2025-netsparse",
+      "figure": "F16",
+      "physical_page": 12,
+      "asset": "assets/micro-2025-netsparse-F16.png",
+      "sha256": "ae766dc2b278533b61eef4effaa432bb1aa607e128d8ac5ecbfc4b1566cb00b2",
+      "width": 1488,
+      "height": 384,
+      "crop_box_pdf_points": [
+        312,
+        220,
+        560,
+        283.9
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§9.3 同128节点、K=16 模拟。以2个 RIG（1 server + 1 client）的配置为各矩阵基准，与 F15 的16k batch 分母完全不同。性能增长至默认32个单元后，64没有显著额外收益。此图能说明给定工作负载的速度饱和，但不能说明单元数增长的面积、能耗或硬件临界路径代价；应与 F20 成本图对照（[原文p13](https://gergerog.github.io/files/micro25-3.pdf#page=13)）。"
+    },
+    {
+      "id": "micro-2025-netsparse-f17",
+      "source_id": "micro-2025-netsparse",
+      "figure": "F17",
+      "physical_page": 12,
+      "asset": "assets/micro-2025-netsparse-F17.png",
+      "sha256": "a3c2b366a2048e1e792b9bc10975bf98542c31cf4929098607cad0dbc2665564",
+      "width": 1488,
+      "height": 374,
+      "crop_box_pdf_points": [
+        312,
+        351,
+        560,
+        413.3
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§9.3：128节点、K=16，扫描 PR 在 Concatenation Queue 中允许等待的最大值0至50000周期，以无拼接为基准；图中周期指 SNIC delay cycles，交换机等待也随之缩放，故不是只改变单个硬件时钟的受控实验。默认500周期；初期更多 PR 可拼接、改善流量开销，但过长等待可慢于无拼接。queen 的远端目的地时间局部性更高，收益最大；europe 最低。0周期不代表物理链路时延为零。"
+    },
+    {
+      "id": "micro-2025-netsparse-f18",
+      "source_id": "micro-2025-netsparse",
+      "figure": "F18",
+      "physical_page": 12,
+      "asset": "assets/micro-2025-netsparse-F18.png",
+      "sha256": "2eebc60ffdaaca2568fba841d87806611a55837ea7b56b250fec20a0a4f80862",
+      "width": 1482,
+      "height": 366,
+      "crop_box_pdf_points": [
+        314,
+        556,
+        561,
+        616.9
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§9.3：仍是128节点、K=16 的模拟，纵轴相对于无 Property Cache 配置，容量从无缓存到每交换机2/8/32 MB及理想无限缓存。默认32 MB；arabic 最大约40%提升、stokes 即使无限缓存也几乎无收益，说明需求差异不能只按容量解决。两端 no cache/infinite 是类别边界，绝不是等距 MB 或真实可实现的无穷容量；容量档位间折线连接不构成连续测量。"
     }
   ],
   "sources": {
@@ -9901,8 +9977,8 @@
       "url": "https://gergerog.github.io/files/micro25-3.pdf",
       "bytes": 1636688,
       "sha256": "9a5f238a17a19f6f87f1c77c9d33baeed75a6136649870240d9cec3bd556e547",
-      "license_evidence": "Exact author-hosted PDF p1 explicitly states Creative Commons Attribution 4.0 International License. F10/F12–F14 figures and captions and §§8–9 inspected, no separate third-party figure credit.",
-      "modifications": "Whole F10 and F12–F14 cropped at 432 dpi, captions excluded, axes, legends and annotations unchanged; PDF not redistributed.",
+      "license_evidence": "Exact author-hosted PDF p1 explicitly states Creative Commons Attribution 4.0 International License. F10/F12–F14 figures and captions and §§8–9 inspected, no separate third-party figure credit. F15–F18 exact source p12 panels, captions and §9.3 inspected; CC BY4 on PDF p1. No separate third-party figure credit.",
+      "modifications": "Whole F10 and F12–F14 cropped at 432 dpi, captions excluded, axes, legends and annotations unchanged; PDF not redistributed. F15–F18 whole figures cropped at 432 dpi; preserve all axes, legends and annotations.",
       "provenance_type": "author_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_evidence_page": 1

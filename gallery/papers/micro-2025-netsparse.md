@@ -10,7 +10,7 @@
 
 ## 图号导航
 
-**同版实验对读：** [F10 软件基线校准](../../docs/experimental-sensitivity-reliability.md#netsparse-f10) · [F12 纯通信加速](../../docs/experimental-cost-continued.md#netsparse-f12) · [F13 端到端强扩展](../../docs/experimental-cost-continued.md#netsparse-f13) · [F14 计算和通信分解](../../docs/experimental-components-continued.md#netsparse-f14)。实验 F15–F22 待补；F11 是模拟系统拓扑，不是实测网络。
+**同版实验对读：** [F10 软件基线校准](../../docs/experimental-sensitivity-reliability.md#netsparse-f10) · [F12 纯通信加速](../../docs/experimental-cost-continued.md#netsparse-f12) · [F13 端到端强扩展](../../docs/experimental-cost-continued.md#netsparse-f13) · [F14 计算和通信分解](../../docs/experimental-components-continued.md#netsparse-f14)。[F15 批大小](../../docs/experimental-sensitivity-reliability.md#netsparse-f15) · [F16 单元数](../../docs/experimental-sensitivity-reliability.md#netsparse-f16) · [F17 拼接等待](../../docs/experimental-sensitivity-reliability.md#netsparse-f17) · [F18 缓存容量](../../docs/experimental-sensitivity-reliability.md#netsparse-f18)；实验 F19–F22 待补。F11 是模拟系统拓扑，不是实测网络。
 
 [F1](#f1) · [F2](#f2) · [F3](#f3) · [F4](#f4) · [F5](#f5) · [F6](#f6) · [F7](#f7) · [F8](#f8) · [F9](#f9) · [F11](#f11)
 
