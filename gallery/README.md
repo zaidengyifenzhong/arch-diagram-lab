@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**108篇 / 454个非实验图示条目（451个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**109篇 / 457个非实验图示条目（454个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -592,3 +592,8 @@ CPU/GPU处理器与执行构件 · VR-Pipe GPU固定功能图形流水线 · 6�
 模拟器与仿真平台 · 基于 gem5 的 DRAM 子阵列内计算、ISA 至控制器的请求与地址映射 · 1张
 
 [![gem5-CIMD 从输入应用、标准库及 x86 扩展到 CPU 缓存、控制器和 DRAM 子阵列，另画 CIM allocator 及多级页表](assets/arxiv-2026-gem5-cimd-F2-9b56987007bb3001.png)](papers/arxiv-2026-gem5-cimd.md#f2)
+
+## [Naviq](papers/arxiv-2026-naviq.md)
+模拟器与仿真平台 · 面向 Versal FPGA SoC 的混合 C++／RTL 周期级 NoC、内存及加速器全系统模拟 · 3张
+
+[![用户JSON/Vivado配置、测试控制器、C++ NoC模型及gem5内存、C++或Verilator节点](assets/arxiv-2026-naviq-F2-7941799e4bac3680.png)](papers/arxiv-2026-naviq.md#f2)

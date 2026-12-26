@@ -422,3 +422,56 @@ F2 上方由输入程序经 CIM standard library、扩展 x86 opcode 到 CPU pip
 **选图建议：** 不同语义的箭头就地标记虚拟地址、物理地址、请求或命令；把目标硬件抽象与软件映射分开，图中只写已建模的边界。
 
 </details>
+
+<a id="naviq-model-vs-target"></a>
+## 135. Naviq：模型、RTL 集成工具与被模拟 SoC 的三张图
+
+对照 F2、F3、F4：先找软件模型与输入边界，再找 RTL 如何接入，最后定位被模拟 SoC 的资源和实验设置。将 F5 的目标事务周期与 F1 的宿主模拟时间分开。
+
+### F2：仿真器模型和目标节点接口总览图
+
+[![用户JSON/Vivado配置、测试控制器、C++ NoC模型及gem5内存、C++或Verilator节点](../gallery/assets/arxiv-2026-naviq-F2-7941799e4bac3680.png)](../gallery/papers/arxiv-2026-naviq.md#f2)
+
+*样本外原图 · Naviq · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-naviq.md#f2) · [原文](https://arxiv.org/pdf/2611.02023v1#page=3)*
+
+**先看图：** 哪些框是输入工具，哪些是在目标 SoC 中建模的资源？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1：左为 connection JSON 与 Vivado 生成的拓扑/路由输入，中间 Test Controller 与 C++ NoC Model（NPS、NMU、NSU、I/F），右接 gem5 DRAM/HBM、C++硬件模型或 SystemVerilog Verilator。NPS 等表示目标网络资源的抽象；Test Controller、图形生成和流量监控是仿真工具功能，不是 Versal 物理模块。模型接口可选 AXI4-MM 或 AXI4-S，§4.1.2 端点最多每周期收/发一个 flit；图不能据此推断真实布局、频率或所有链路容量。
+
+**选图建议：** 用区域或图例标清输入、宿主工具、目标资源和模型后端，方向及接口单独表示。
+
+</details>
+
+### F3：RTL 自动分析与生成包装流程图
+
+[![RTL输入经Verilator编译、设计AST解析、层级信息和C++ shim生成，Gem5 build flow产生模拟器可执行文件](../gallery/assets/arxiv-2026-naviq-F3-66f04f0b072db5a8.png)](../gallery/papers/arxiv-2026-naviq.md#f3)
+
+*样本外原图 · Naviq · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-naviq.md#f3) · [原文](https://arxiv.org/pdf/2611.02023v1#page=4)*
+
+**先看图：** 红色与蓝色流程是否代表目标数据通路中的流水级？
+
+<details><summary>核对答案与画法</summary>
+
+§4.3.1：Verilator 输出 C++ 模型及 AST，解析 AST 获得 NMU/NSU 层次，生成访问这些接口的 C++ shim；模板库、AXI 模块/其他 wrappers、Verilated Model 经 gem5 build flow 组成可执行文件。此图的箭头是源码到构建产物，不是每个模拟周期的 AXI 数据传输；图不提供构建耗时、自动支持所有 RTL 的证据。
+
+**选图建议：** 用工具、产物、现成库的不同框或色块表示构建语义；不要把代码生成流程画作目标硬件的 pipeline。
+
+</details>
+
+### F4：目标SoC逻辑资源与多实验配置图
+
+[![HBM MC/NMUs、Top/Middle/Bottom SLR及Vertical NMUs、黄色调试设置的M1–M3/S和同步逻辑局部放大](../gallery/assets/arxiv-2026-naviq-F4-4e5dbe05ed2679a5.png)](../gallery/papers/arxiv-2026-naviq.md#f4)
+
+*样本外原图 · Naviq · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-naviq.md#f4) · [原文](https://arxiv.org/pdf/2611.02023v1#page=5)*
+
+**先看图：** 左图的彩色区域是不同物理测试机器吗？黄色右图代表一次完成实验的时间序列吗？
+
+<details><summary>核对答案与画法</summary>
+
+图示同一 Versal 类模拟目标内的逻辑设置及各 case study 的位置，§5.2 用 HBM-local、top/middle/bottom 与 vertical NMU 的放置比较吞吐。§5.5 黄色区域与右侧放大显示控制单元、三个 master、下游 slave、同步逻辑；控制路径 C 为清晰而省略，不能从省略得出不连接。位置与链路指的是逻辑配置而非芯片测量照片或一次运行的事件序列；数值结果回到 F6/F8/F9。
+
+**选图建议：** 用定位色块和放大框把全局资源与局部实验结构对齐，省略路径须在正文注明，不把区域面积当资源利用率。
+
+</details>

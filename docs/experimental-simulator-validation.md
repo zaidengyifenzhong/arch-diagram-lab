@@ -212,3 +212,41 @@
 **数据 → 画法：** 位宽改变时分面、数据规模按同一图例分组，量级差距用对数轴；目标吞吐、宿主仿真速度、与参考值的配对误差分图呈现。 同源对读 [F2 指令、地址与控制器流程](../gallery/papers/arxiv-2026-gem5-cimd.md#f2)：模拟目标端吞吐与软件/硬件接口不是同一指标。
 
 </details>
+
+<a id="naviq-f1"></a>
+## 原图卡：Naviq · Vivado 模拟宿主成本与传输规模
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BRAM端点不同hop count及RTL/SystemC模式下总传输KB与仿真分钟数](../experimental/assets/arxiv-2026-naviq-F1.png)](../experimental/assets/arxiv-2026-naviq-F1.png)
+
+**F1，物理 p3，arXiv:2611.02023v1，样本外 FPGA SoC 混合 C++／RTL 周期级模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-naviq.md#naviq-f1) · [原文](https://arxiv.org/pdf/2611.02023v1#page=3)。
+
+**先看图：** 红色32-hop RTL曲线的45分钟，是被模拟的BRAM访问耗时吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3：Vivado 2025.1 在24-core Xeon 8168、64GB宿主上运行，AXI4-MM traffic generator 与 BRAM endpoint 之间改变 hop 数、数据总量和模型。32 hop、1MB 用 RTL 约45分钟、SystemC约15分钟，是宿主仿真成本而非目标延迟；较快 SystemC 模型不能自动提供相同准确性。F1 还没有 Naviq 数据，因此不能从这里计算其81–182倍加速；该结果在表1的另一组验证。
+
+**数据 → 画法：** 动机图可按传输总量扫描，模型及距离分色/线型；宿主计时单位和目标端计量独立标明，不跨实验重算倍数。 同源对读 [F2 模型总览](../gallery/papers/arxiv-2026-naviq.md#f2)、[F3 RTL接入](../gallery/papers/arxiv-2026-naviq.md#f3)、[F4 逻辑配置](../gallery/papers/arxiv-2026-naviq.md#f4)。
+
+</details>
+
+<a id="naviq-f5"></a>
+## 原图卡：Naviq · 对照 RTL 参照的平均事务延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![固定两跳下Naviq和Vivado的读写平均NoC周期随事务payload变化](../experimental/assets/arxiv-2026-naviq-F5.png)](../experimental/assets/arxiv-2026-naviq-F5.png)
+
+**F5，物理 p5，arXiv:2611.02023v1，样本外 FPGA SoC 混合 C++／RTL 周期级模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-naviq.md#naviq-f5) · [原文](https://arxiv.org/pdf/2611.02023v1#page=5)。
+
+**先看图：** 四条线接近，是否意味着真实硬件的每笔事务都预测准确？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1：固定两跳，2B–1KB，每个尺寸200读和200写，绘制平均 NoC cycles；两类平均差1.03/1.04周期，最大延迟未画。参照是 Vivado RTL NoC 模型，不是实测实物。随后20个更复杂配置为冻结参数后的独立评估，表1按式(1)以 max(Naviq,Vivado) 为相对差分母，类别平均延迟准确率至少97.6%、带宽99.9%，宿主仿真加速81–182倍，不是F5各点或通用实测误差。
+
+**数据 → 画法：** 参考与预测在同一负载、同单位、同统计量配对，读写独立图例；另列最大/尾部误差、真实硬件验证和运行速度。 同源对读 [F2 模型总览](../gallery/papers/arxiv-2026-naviq.md#f2)、[F3 RTL接入](../gallery/papers/arxiv-2026-naviq.md#f3)、[F4 逻辑配置](../gallery/papers/arxiv-2026-naviq.md#f4)。
+
+</details>

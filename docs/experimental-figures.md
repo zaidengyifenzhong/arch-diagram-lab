@@ -2,16 +2,16 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **628 张实验原图（98 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **635 张实验原图（99 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-tokensim-v3-F8.png" alt="不同LLM模拟器在单CPU核的执行时间及峰值RSS，256 GPU目标规模的固定请求与按GPU增长请求曲线" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2025-mass-ladder-F8.png" alt="MASS-SL/TXS/SPXS/SR四种配置的六应用Spike Received Ratio" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-gem5-cimd-F4.png" alt="11种CIM工作负载在INT8、INT16和INT32下的8K、40K、500K元素规模分组对数吞吐柱" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-tokensim-v3-F14.png" alt="四种AF配置的step分解，以及不同并发的ITL p99、40ms合格goodput、256并发重叠/忙碌/JCT指标" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-naviq-F10.png" alt="控制器0四端口队列占用及十个NMU链路AXIMM outstanding writes随模拟纳秒变化" width="240">](experimental-browse.md#browse-time) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-naviq-F5.png" alt="固定两跳下Naviq和Vivado的读写平均NoC周期随事务payload变化" width="240">](experimental-browse.md#browse-validation) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-naviq-F6.png" alt="五种DMA writer放置在1、2、4、8、16个流上的聚合Gb/s及端点值" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-naviq-F7.png" alt="Bad Path、High Overlap、Diverse Path及Shortest Path的四幅占用空间热图" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2025-mass-ladder-F13.png" alt="四类互连在六应用归一化EDP对比" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
@@ -36,8 +36,8 @@
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：56 张完整原图。
 - [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
 - [系统性能、通信与硬件开销](experimental-system-performance.md)：63 张完整原图。
-- [LLM推理仿真与多层验证](experimental-simulator-validation.md)：11 张完整原图。
-- [互连、通信与能耗取舍](experimental-network-interconnect.md)：8 张完整原图。
+- [LLM推理仿真与多层验证](experimental-simulator-validation.md)：13 张完整原图。
+- [互连、通信与能耗取舍](experimental-network-interconnect.md)：13 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -2270,6 +2270,12 @@
 <a id="gem5-cimd-f4"></a>
 [gem5-cimd-f4](experimental-simulator-validation.md#gem5-cimd-f4)
 
+<a id="naviq-f1"></a>
+[naviq-f1](experimental-simulator-validation.md#naviq-f1)
+
+<a id="naviq-f5"></a>
+[naviq-f5](experimental-simulator-validation.md#naviq-f5)
+
 <a id="mass-f6"></a>
 [mass-f6](experimental-network-interconnect.md#mass-f6)
 
@@ -2296,6 +2302,21 @@
 
 <a id="mass-terapool-edp"></a>
 [mass-terapool-edp](experimental-network-interconnect.md#mass-terapool-edp)
+
+<a id="naviq-f6"></a>
+[naviq-f6](experimental-network-interconnect.md#naviq-f6)
+
+<a id="naviq-f7"></a>
+[naviq-f7](experimental-network-interconnect.md#naviq-f7)
+
+<a id="naviq-f8"></a>
+[naviq-f8](experimental-network-interconnect.md#naviq-f8)
+
+<a id="naviq-f9"></a>
+[naviq-f9](experimental-network-interconnect.md#naviq-f9)
+
+<a id="naviq-f10"></a>
+[naviq-f10](experimental-network-interconnect.md#naviq-f10)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

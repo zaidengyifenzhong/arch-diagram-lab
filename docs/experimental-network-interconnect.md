@@ -178,3 +178,98 @@
 **数据 → 画法：** 如果同一工作负载的两项指标与乘积都重要，采用 MASS 的三幅对齐分图，保留各分母和图例；如果要说明不同能量组件以及同一个操作的综合取舍，采用 TeraPool 的堆叠柱配独立 EDP 点，标清双轴、工况与评价单位。如果原始能量和延迟并非同一次观测或对同一对象聚合，先解决指标定义，不能直接相乘构造对照图。原图已分别入库，本练习不新增或重绘图片。
 
 </details>
+
+<a id="naviq-f6"></a>
+## 原图卡：Naviq · HBM NMU 位置与流数扩展
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五种DMA writer放置在1、2、4、8、16个流上的聚合Gb/s及端点值](../experimental/assets/arxiv-2026-naviq-F6.png)](../experimental/assets/arxiv-2026-naviq-F6.png)
+
+**F6，物理 p6，arXiv:2611.02023v1，样本外 FPGA SoC 混合 C++／RTL 周期级模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-naviq.md#naviq-f6) · [原文](https://arxiv.org/pdf/2611.02023v1#page=6)。
+
+**先看图：** 16流的1338 Gb/s是一个HBM端口速率，还是整体工作负载吞吐？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2：每个独立flow 1MB，1–16 flow；AES RTL 400MHz、NoC 1GHz，模拟CPU先配置，计时从traffic generator释放到最后AXI4-MM write response，排除CPU setup。16流 HBM-local 1338 Gb/s、top/middle/bottom 863/600/554，vertical约191并在4流后平台期。聚合写吞吐不是单端口带宽或每流速度，16是此次测试的上限；不同配置的路由共享及放置会同时影响结果，不是所有拓扑同一最优。
+
+**数据 → 画法：** 扩展曲线标明每流还是固定总工作量、聚合范围、终点和排除阶段；位置用系列保持其图例，与目标连接图对读。 同源对读 [F2 模型总览](../gallery/papers/arxiv-2026-naviq.md#f2)、[F3 RTL接入](../gallery/papers/arxiv-2026-naviq.md#f3)、[F4 逻辑配置](../gallery/papers/arxiv-2026-naviq.md#f4)。
+
+</details>
+
+<a id="naviq-f7"></a>
+## 原图卡：Naviq · 路由策略的时间平均缓冲占用热图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Bad Path、High Overlap、Diverse Path及Shortest Path的四幅占用空间热图](../experimental/assets/arxiv-2026-naviq-F7.png)](../experimental/assets/arxiv-2026-naviq-F7.png)
+
+**F7，物理 p7，arXiv:2611.02023v1，样本外 FPGA SoC 混合 C++／RTL 周期级模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-naviq.md#naviq-f7) · [原文](https://arxiv.org/pdf/2611.02023v1#page=7)。
+
+**先看图：** 亮色更集中是否直接给出每条路径的P99事务延迟？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.4：tornado流量；端点放置、源目的映射、生成器不变，比较四路由策略。每seed四源各5000读写，3个matched seeds，per-source/direction池化15000事务计算P99。F7是空间平滑的时间平均router buffer occupancy共享色标示意，图未显示定量色条，因此不能读精确占用数，也不是延迟分布。表3分别列最坏源读写P99与平均hop；diverse平均44.5 hops较shortest 43.0更长但P99较低，非所有流量的普遍因果。
+
+**数据 → 画法：** 空间热图标明统计量、空间平滑、时间范围及共享色标，最好给完整数值刻度；延迟P99和资源占用不可互相替代。 同源对读 [F2 模型总览](../gallery/papers/arxiv-2026-naviq.md#f2)、[F3 RTL接入](../gallery/papers/arxiv-2026-naviq.md#f3)、[F4 逻辑配置](../gallery/papers/arxiv-2026-naviq.md#f4)。
+
+</details>
+
+<a id="naviq-f8"></a>
+## 原图卡：Naviq · 链路带宽时间序列与失败握手热图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![700周期窗口的AXIS带宽与节点失败握手空间计数](../experimental/assets/arxiv-2026-naviq-F8.png)](../experimental/assets/arxiv-2026-naviq-F8.png)
+
+**F8，物理 p7，arXiv:2611.02023v1，样本外 FPGA SoC 混合 C++／RTL 周期级模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-naviq.md#naviq-f8) · [原文](https://arxiv.org/pdf/2611.02023v1#page=7)。
+
+**先看图：** 左图带宽下降和右图热点足以唯一定位故障吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.5：人为注入同步FIFO功能故障的调试案例。左为700 cycles窗口平均、模拟时间 µs、MB/s，若干链路约1.5µs后下降，右为空间失败握手计数（0–6k色标），不代表持续时间或丢包率；与F4配置交叉定位 M1.2/M2.2/M3.2，再查F9具体信号。两图缩小排查范围，但不能仅凭热点证明根因；原文用RTL检查确认。
+
+**数据 → 画法：** 时间与空间诊断分面，写清窗口和计数口径，保存链路ID供与结构图、事件图对照。 同源对读 [F2 模型总览](../gallery/papers/arxiv-2026-naviq.md#f2)、[F3 RTL接入](../gallery/papers/arxiv-2026-naviq.md#f3)、[F4 逻辑配置](../gallery/papers/arxiv-2026-naviq.md#f4)。
+
+</details>
+
+<a id="naviq-f9"></a>
+## 原图卡：Naviq · AXI4 Stream ready/valid 的局部事件顺序
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![S6、S4、S2模拟信号状态随µs变化，四种颜色图例为Ready & Valid、Ready Only、Valid Only、Neither](../experimental/assets/arxiv-2026-naviq-F9.png)](../experimental/assets/arxiv-2026-naviq-F9.png)
+
+**F9，物理 p7，arXiv:2611.02023v1，样本外 FPGA SoC 混合 C++／RTL 周期级模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-naviq.md#naviq-f9) · [原文](https://arxiv.org/pdf/2611.02023v1#page=7)。
+
+**先看图：** S6较早停顿是否仅凭一张状态图便能证明其内部逻辑故障？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.5：F9 是模拟器输出的局部 ready/valid 状态图，S6先于S4/S2降低ready；黄色 Valid Only 段表示当前未握手，图仅展示选定时间窗口和三条链路。结合F8与F4定位附近问题，但先后顺序本身不是根因证明；作者另检查 RTL 后确认注入故障。不是硬件示波器实测波形，也不是全系统执行序列。
+
+**数据 → 画法：** 事件泳道保留共同时间轴、状态图例与链路标识；时序缩略图配合完整连接图及独立验证，不能把关联直接当因果。 同源对读 [F2 模型总览](../gallery/papers/arxiv-2026-naviq.md#f2)、[F3 RTL接入](../gallery/papers/arxiv-2026-naviq.md#f3)、[F4 逻辑配置](../gallery/papers/arxiv-2026-naviq.md#f4)。
+
+</details>
+
+<a id="naviq-f10"></a>
+## 原图卡：Naviq · HBM 控制器队列和未完成写操作诊断
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![控制器0四端口队列占用及十个NMU链路AXIMM outstanding writes随模拟纳秒变化](../experimental/assets/arxiv-2026-naviq-F10.png)](../experimental/assets/arxiv-2026-naviq-F10.png)
+
+**F10，物理 p8，arXiv:2611.02023v1，样本外 FPGA SoC 混合 C++／RTL 周期级模拟器。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-naviq.md#naviq-f10) · [原文](https://arxiv.org/pdf/2611.02023v1#page=8)。
+
+**先看图：** 两图上限低是否说明整个HBM控制器只有两个队列槽或仅一个端口？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.6 比较的是所选 Controller 0 四个端口的 queue occupancy（上图）与所选 NMU links 的 outstanding write count（下图），不是模型配置容量或整个HBM并行能力。上图低占用，下图每生成器至多一个未完成写；作者另外查到配置的地址行局部性差与单 outstanding 限制，两条件共同减少内存级并行性。每条波形是目标模拟ns，不是宿主计时，也不能从图直接计算每端口吞吐。
+
+**数据 → 画法：** 分别画队列和在途请求的绝对计数，共用时间单位并标观测范围；并行度上限、实际占用和吞吐另明示。 同源对读 [F2 模型总览](../gallery/papers/arxiv-2026-naviq.md#f2)、[F3 RTL接入](../gallery/papers/arxiv-2026-naviq.md#f3)、[F4 逻辑配置](../gallery/papers/arxiv-2026-naviq.md#f4)。
+
+</details>

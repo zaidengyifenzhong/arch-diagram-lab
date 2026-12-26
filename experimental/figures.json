@@ -11958,6 +11958,139 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§IV-C：11种 microworkloads，8K/40K/500K 元素及 INT8/16/32，纵轴 GOps/s 是模拟目标端运算吞吐（对数轴），不是运行模拟器的宿主时间或每秒模拟周期。计时含 CIM 操作前脏缓存行回写，40K 元素可放入 L2，影响比较；结果只来自单 bank（§V），没有 CPU/GPU 性能对照。§IV-B 的周期准确性另以分析模型/MIMDRAM 和表 IV 比较，0.2–12% 是特定命令工作负载偏差，不是由本柱图得到的准确率。KNN 是另一个端到端案例，本 F4 不是 KNN 总延迟。"
+    },
+    {
+      "id": "arxiv-2026-naviq-f1",
+      "source_id": "arxiv-2026-naviq",
+      "figure": "F1",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-naviq-F1.png",
+      "sha256": "9bb85119c3d4c7b6d003ce20f576180691eb1674a226475f9a42166bbc004470",
+      "width": 1152,
+      "height": 1164,
+      "crop_box_pdf_points": [
+        78,
+        84,
+        270,
+        278
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3：Vivado 2025.1 在24-core Xeon 8168、64GB宿主上运行，AXI4-MM traffic generator 与 BRAM endpoint 之间改变 hop 数、数据总量和模型。32 hop、1MB 用 RTL 约45分钟、SystemC约15分钟，是宿主仿真成本而非目标延迟；较快 SystemC 模型不能自动提供相同准确性。F1 还没有 Naviq 数据，因此不能从这里计算其81–182倍加速；该结果在表1的另一组验证。"
+    },
+    {
+      "id": "arxiv-2026-naviq-f5",
+      "source_id": "arxiv-2026-naviq",
+      "figure": "F5",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-naviq-F5.png",
+      "sha256": "fb57d6f8bd1ef588af267b2ea397082b32a8037ba8f841afe26cffc02fb833eb",
+      "width": 1440,
+      "height": 912,
+      "crop_box_pdf_points": [
+        320,
+        271,
+        560,
+        423
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1：固定两跳，2B–1KB，每个尺寸200读和200写，绘制平均 NoC cycles；两类平均差1.03/1.04周期，最大延迟未画。参照是 Vivado RTL NoC 模型，不是实测实物。随后20个更复杂配置为冻结参数后的独立评估，表1按式(1)以 max(Naviq,Vivado) 为相对差分母，类别平均延迟准确率至少97.6%、带宽99.9%，宿主仿真加速81–182倍，不是F5各点或通用实测误差。"
+    },
+    {
+      "id": "arxiv-2026-naviq-f6",
+      "source_id": "arxiv-2026-naviq",
+      "figure": "F6",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-naviq-F6.png",
+      "sha256": "7bb598785ca488d967aba4a7ae4a777fe2fcd781627b3713846b0db8dea6b0ab",
+      "width": 1458,
+      "height": 912,
+      "crop_box_pdf_points": [
+        53,
+        190,
+        296,
+        342
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2：每个独立flow 1MB，1–16 flow；AES RTL 400MHz、NoC 1GHz，模拟CPU先配置，计时从traffic generator释放到最后AXI4-MM write response，排除CPU setup。16流 HBM-local 1338 Gb/s、top/middle/bottom 863/600/554，vertical约191并在4流后平台期。聚合写吞吐不是单端口带宽或每流速度，16是此次测试的上限；不同配置的路由共享及放置会同时影响结果，不是所有拓扑同一最优。"
+    },
+    {
+      "id": "arxiv-2026-naviq-f7",
+      "source_id": "arxiv-2026-naviq",
+      "figure": "F7",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-naviq-F7.png",
+      "sha256": "54adf2e1ca1ad87ea63762ecfb74dee3869620c069e159d56aa06d07ca568f1b",
+      "width": 1380,
+      "height": 1302,
+      "crop_box_pdf_points": [
+        323,
+        85,
+        553,
+        302
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4：tornado流量；端点放置、源目的映射、生成器不变，比较四路由策略。每seed四源各5000读写，3个matched seeds，per-source/direction池化15000事务计算P99。F7是空间平滑的时间平均router buffer occupancy共享色标示意，图未显示定量色条，因此不能读精确占用数，也不是延迟分布。表3分别列最坏源读写P99与平均hop；diverse平均44.5 hops较shortest 43.0更长但P99较低，非所有流量的普遍因果。"
+    },
+    {
+      "id": "arxiv-2026-naviq-f8",
+      "source_id": "arxiv-2026-naviq",
+      "figure": "F8",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-naviq-F8.png",
+      "sha256": "40a73f7cec217aa5e50522bb9b8e61042e4c2f9b189948bbcebb1248bea42f9e",
+      "width": 1416,
+      "height": 1062,
+      "crop_box_pdf_points": [
+        320,
+        328,
+        556,
+        505
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.5：人为注入同步FIFO功能故障的调试案例。左为700 cycles窗口平均、模拟时间 µs、MB/s，若干链路约1.5µs后下降，右为空间失败握手计数（0–6k色标），不代表持续时间或丢包率；与F4配置交叉定位 M1.2/M2.2/M3.2，再查F9具体信号。两图缩小排查范围，但不能仅凭热点证明根因；原文用RTL检查确认。"
+    },
+    {
+      "id": "arxiv-2026-naviq-f9",
+      "source_id": "arxiv-2026-naviq",
+      "figure": "F9",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-naviq-F9.png",
+      "sha256": "fe0342cb9f8116ee603379ca7fe22a7ff32df638a426b25cc84ea03a253024aa",
+      "width": 1272,
+      "height": 510,
+      "crop_box_pdf_points": [
+        332,
+        526,
+        544,
+        611
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.5：F9 是模拟器输出的局部 ready/valid 状态图，S6先于S4/S2降低ready；黄色 Valid Only 段表示当前未握手，图仅展示选定时间窗口和三条链路。结合F8与F4定位附近问题，但先后顺序本身不是根因证明；作者另检查 RTL 后确认注入故障。不是硬件示波器实测波形，也不是全系统执行序列。"
+    },
+    {
+      "id": "arxiv-2026-naviq-f10",
+      "source_id": "arxiv-2026-naviq",
+      "figure": "F10",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-naviq-F10.png",
+      "sha256": "70814c96e2a004d854095be0ec5a1d3fc013c3d8f8d991e1bccdf36d00d8c54b",
+      "width": 1470,
+      "height": 1422,
+      "crop_box_pdf_points": [
+        316,
+        81,
+        561,
+        318
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.6 比较的是所选 Controller 0 四个端口的 queue occupancy（上图）与所选 NMU links 的 outstanding write count（下图），不是模型配置容量或整个HBM并行能力。上图低占用，下图每生成器至多一个未完成写；作者另外查到配置的地址行局部性差与单 outstanding 限制，两条件共同减少内存级并行性。每条波形是目标模拟ns，不是宿主计时，也不能从图直接计算每端口吞吐。"
     }
   ],
   "sources": {
@@ -13970,6 +14103,25 @@
       "sha256": "b6c17ee49f35cfa2fd408b453188655091e21cf72ad2e9b22d7e04e0443dbd02",
       "license_evidence": "Exact arXiv v1 abstract page https://arxiv.org/abs/2610.08186v1 declares CC BY 4.0. Figure 4 is author-generated single-bank simulator evaluation; no third-party panel attribution in caption.",
       "modifications": "Complete F4 cropped from exact PDF physical p7 at 432 dpi excluding overall caption; all panels, labels, axis ticks and legend retained; no redraw/recolor.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-naviq": {
+      "title": "Naviq: An Open-Source System-on-Chip Simulator for Rapid Prototyping, Verification, and Design Space Exploration",
+      "authors": [
+        "Scott Smith",
+        "Lukas Zscherpel",
+        "Alyssa Huang",
+        "Marissa Lanz",
+        "Deming Chen"
+      ],
+      "version": "arXiv:2611.02023v1 (2026-11-01；PDF 标注 ASPDAC 2027 与 DOI 10.1145/3840404.3848214，未声称已开会或与最终版本相同)",
+      "doi": "10.48550/arXiv.2611.02023",
+      "url": "https://arxiv.org/pdf/2611.02023v1",
+      "bytes": 1388956,
+      "sha256": "6cc12f10982a0b476b757b55f3d678661c7fdb416df1f02c21a2c99b31c37671",
+      "license_evidence": "Exact arXiv v1 abstract page https://arxiv.org/abs/2611.02023v1 and first PDF page explicitly declare CC BY 4.0; author-created simulation results and diagnostics, no separate figure credit.",
+      "modifications": "Complete F1 and F5–F10 cropped from exact PDF at 432 dpi excluding overall captions, retaining all panels, axes, legends, color scales and signal states; no redraw/recolor.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **134 个案例、353 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **135 个案例、356 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -11,11 +11,11 @@
 | 问题入口 | 一张原图预览 |
 |---|---|
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2025-chipsim-F1-fdda80a12f17c4aa.png" alt="非mesh芯粒系统抽象：芯粒、NoI、interposer、ReRAM、SRAM" width="240">](design-browse.md#browse-hardware-tool) |
-| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/hpca-2025-vrpipe-F12-7cfbf719eaea44d5.png" alt="SIMT cluster 中 VPO Rasterizer PROP ROP SM L2 及蓝色新增扩展" width="240">](design-browse.md#browse-structure) |
+| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-naviq-F4-4e5dbe05ed2679a5.png" alt="HBM MC/NMUs、Top/Middle/Bottom SLR及Vertical NMUs、黄色调试设置的M1–M3/S和同步逻辑局部放大" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2025-mass-ladder-F4-e26b1080ac2adfcf.png" alt="十个Tile与三条分段总线的Topographically crossed / non crossed paths示例" width="240">](design-browse.md#browse-flow) |
-| [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/iiswc-2026-memory-integration-F14-55da1d970b6bc142.png" alt="论文工件 Git 仓库树，按原始DAMOV、基线、时钟、模型、地址/NoC/预取和可移植后端设置对应论文图号" width="240">](design-browse-runtime.md#browse-software-cards) |
+| [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-naviq-F3-66f04f0b072db5a8.png" alt="RTL输入经Verilator编译、设计AST解析、层级信息和C++ shim生成，Gem5 build flow产生模拟器可执行文件" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-tokensim-v3-F4-5d99699d6bdf5935.png" alt="rank设备容量扣除资源预算后统一物理槽位，配合暂停、恢复、亲和路由和L2/L3存储移动" width="240">](design-browse-runtime.md#browse-state-cards) |
-| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-gem5-cimd-F2-9b56987007bb3001.png" alt="gem5-CIMD 从输入应用、标准库及 x86 扩展到 CPU 缓存、控制器和 DRAM 子阵列，另画 CIM allocator 及多级页表" width="240">](design-browse-runtime.md#browse-simulation-cards) |
+| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-naviq-F2-7941799e4bac3680.png" alt="用户JSON/Vivado配置、测试控制器、C++ NoC模型及gem5内存、C++或Verilator节点" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
@@ -24,7 +24,7 @@
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
 - [数据表示、存储层次与处理路径](design-data-paths.md)：67 张完整原图卡。
-- [仿真框架、目标模型与执行平台](design-simulators.md)：24 张完整原图卡。
+- [仿真框架、目标模型与执行平台](design-simulators.md)：27 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [硬件资源与系统边界（续）](design-browse-structure-continued.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [协议状态（续）](design-browse-state-continued.md) · [读图练习](exercises.md)
 
@@ -1095,3 +1095,6 @@
 
 <a id="gem5-cimd-flow"></a>
 [gem5-cimd-flow](design-simulators.md#gem5-cimd-flow)
+
+<a id="naviq-model-vs-target"></a>
+[naviq-model-vs-target](design-simulators.md#naviq-model-vs-target)

@@ -177,3 +177,10 @@
 | MASS · 能量延迟乘积与两单项指标 | 综合指标说明定义、基线和聚合顺序，并保留两项原始指标；面积等不进入乘积的约束另列。 | [MASS F13](experimental-network-interconnect.md#mass-f13) |
 | 同名 EDP 指标，不同工作量、单位和归一化参考 | 同工作负载的能量、延迟和乘积分图；同操作的能量组件和 EDP 可单独双轴。先核评价单位，不跨论文直接乘除或排名。 | [MASS × TeraPool 对读](experimental-network-interconnect.md#mass-terapool-edp) |
 | gem5-CIMD · 不同位宽及操作数规模的目标吞吐 | 位宽改变时分面、数据规模按同一图例分组，量级差距用对数轴；目标吞吐、宿主仿真速度、与参考值的配对误差分图呈现。 | [gem5-CIMD F4](experimental-simulator-validation.md#gem5-cimd-f4) |
+| Naviq · Vivado 模拟宿主成本与传输规模 | 动机图可按传输总量扫描，模型及距离分色/线型；宿主计时单位和目标端计量独立标明，不跨实验重算倍数。 | [Naviq F1](experimental-simulator-validation.md#naviq-f1) |
+| Naviq · 对照 RTL 参照的平均事务延迟 | 参考与预测在同一负载、同单位、同统计量配对，读写独立图例；另列最大/尾部误差、真实硬件验证和运行速度。 | [Naviq F5](experimental-simulator-validation.md#naviq-f5) |
+| Naviq · HBM NMU 位置与流数扩展 | 扩展曲线标明每流还是固定总工作量、聚合范围、终点和排除阶段；位置用系列保持其图例，与目标连接图对读。 | [Naviq F6](experimental-network-interconnect.md#naviq-f6) |
+| Naviq · 路由策略的时间平均缓冲占用热图 | 空间热图标明统计量、空间平滑、时间范围及共享色标，最好给完整数值刻度；延迟P99和资源占用不可互相替代。 | [Naviq F7](experimental-network-interconnect.md#naviq-f7) |
+| Naviq · 链路带宽时间序列与失败握手热图 | 时间与空间诊断分面，写清窗口和计数口径，保存链路ID供与结构图、事件图对照。 | [Naviq F8](experimental-network-interconnect.md#naviq-f8) |
+| Naviq · AXI4 Stream ready/valid 的局部事件顺序 | 事件泳道保留共同时间轴、状态图例与链路标识；时序缩略图配合完整连接图及独立验证，不能把关联直接当因果。 | [Naviq F9](experimental-network-interconnect.md#naviq-f9) |
+| Naviq · HBM 控制器队列和未完成写操作诊断 | 分别画队列和在途请求的绝对计数，共用时间单位并标观测范围；并行度上限、实际占用和吞吐另明示。 | [Naviq F10](experimental-network-interconnect.md#naviq-f10) |

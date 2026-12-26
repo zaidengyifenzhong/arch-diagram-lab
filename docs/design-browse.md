@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 134 个案例、353 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 135 个案例、356 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -50,6 +50,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **左图的彩色区域是不同物理测试机器吗？黄色右图代表一次完成实验的时间序列吗？**<br>[<img src="../gallery/assets/arxiv-2026-naviq-F4-4e5dbe05ed2679a5.png" alt="HBM MC/NMUs、Top/Middle/Bottom SLR及Vertical NMUs、黄色调试设置的M1–M3/S和同步逻辑局部放大" width="240">](../gallery/papers/arxiv-2026-naviq.md#f4)<br>[F4 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-naviq.md#f4) · [读法](design-simulators.md#naviq-model-vs-target) | 用定位色块和放大框把全局资源与局部实验结构对齐，省略路径须在正文注明，不把区域面积当资源利用率。 |
 | **读图时蓝色现在仍然等于可编程核吗？SM、ROP、L2 属于何种层次？**<br>[<img src="../gallery/assets/hpca-2025-vrpipe-F12-7cfbf719eaea44d5.png" alt="SIMT cluster 中 VPO Rasterizer PROP ROP SM L2 及蓝色新增扩展" width="240">](../gallery/papers/hpca-2025-vrpipe.md#f12)<br>[F12 · p7 · 完整图与署名](../gallery/papers/hpca-2025-vrpipe.md#f12) · [读法](design-data-paths.md#vr-pipe) | 硬件整体图先定绘制边界和基线单元，再突出新增模块并用图例说明；若与背景图复用颜色，须明确是否同义。 |
 | **两种方案改变的是核心数还是共享存储可达范围？**<br>[<img src="../gallery/assets/arxiv-2026-terapool-F1-47a0f13e8da366d4.png" alt="F1(a)共享L1/core及本地NoC整体扩容；(b)增加多个集群并由global NoC连接。" width="240">](../gallery/papers/arxiv-2026-terapool.md#f1)<br>[F1 · p2 · 完整图与署名](../gallery/papers/arxiv-2026-terapool.md#f1) · [读法](design-data-paths.md#terapool-shared-l1-and-hbm) | 并排绘制扩展范式时保持Core/L1/NoC视觉编码一致，突出共享域边界；不要用面积暗示未给出的物理量。 |
 | **上方树的节点是实际存储bank，还是可实例化的路由／仲裁结构？**<br>[<img src="../gallery/assets/arxiv-2026-terapool-F2-4a766bd1a74da3ca.png" alt="F2 Tile含N计算核、K个L1 bank、O路out-tile端口，上方分级树状互连。" width="240">](../gallery/papers/arxiv-2026-terapool.md#f2)<br>[F2 · p3 · 完整图与署名](../gallery/papers/arxiv-2026-terapool.md#f2) · [读法](design-data-paths.md#terapool-shared-l1-and-hbm) | 参数化结构图用符号标重复单元与端口数量，局部树用于解释连接原语；具体实例的数字放在后续图。 |

@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **628 张实验原图（98 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **635 张实验原图（99 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,9 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **Naviq · HBM 控制器队列和未完成写操作诊断**<br>[<img src="../experimental/assets/arxiv-2026-naviq-F10.png" alt="控制器0四端口队列占用及十个NMU链路AXIMM outstanding writes随模拟纳秒变化" width="260">](../experimental/assets/arxiv-2026-naviq-F10.png)<br>[读法](experimental-network-interconnect.md#naviq-f10) · [署名](../experimental/credits-arxiv-2026-naviq.md#naviq-f10) | 分别画队列和在途请求的绝对计数，共用时间单位并标观测范围；并行度上限、实际占用和吞吐另明示。 |
+| **Naviq · AXI4 Stream ready/valid 的局部事件顺序**<br>[<img src="../experimental/assets/arxiv-2026-naviq-F9.png" alt="S6、S4、S2模拟信号状态随µs变化，四种颜色图例为Ready & Valid、Ready Only、Valid Only、Neither" width="260">](../experimental/assets/arxiv-2026-naviq-F9.png)<br>[读法](experimental-network-interconnect.md#naviq-f9) · [署名](../experimental/credits-arxiv-2026-naviq.md#naviq-f9) | 事件泳道保留共同时间轴、状态图例与链路标识；时序缩略图配合完整连接图及独立验证，不能把关联直接当因果。 |
+| **Naviq · 链路带宽时间序列与失败握手热图**<br>[<img src="../experimental/assets/arxiv-2026-naviq-F8.png" alt="700周期窗口的AXIS带宽与节点失败握手空间计数" width="260">](../experimental/assets/arxiv-2026-naviq-F8.png)<br>[读法](experimental-network-interconnect.md#naviq-f8) · [署名](../experimental/credits-arxiv-2026-naviq.md#naviq-f8) | 时间与空间诊断分面，写清窗口和计数口径，保存链路ID供与结构图、事件图对照。 |
 | **TokenSimV3 · 宿主仿真时间、峰值内存与规模增长**<br>[<img src="../experimental/assets/arxiv-2026-tokensim-v3-F8.png" alt="不同LLM模拟器在单CPU核的执行时间及峰值RSS，256 GPU目标规模的固定请求与按GPU增长请求曲线" width="260">](../experimental/assets/arxiv-2026-tokensim-v3-F8.png)<br>[读法](experimental-simulator-validation.md#tokensimv3-f8) · [署名](../experimental/credits-arxiv-2026-tokensim-v3.md#tokensimv3-f8) | 明确宿主核数、目标资源与固定/变化的工作量；峰值RSS写清单位和对应配置，不把仿真速度写成目标性能。 |
 | **MQNS · 100 qubits 容量的仿真时间量级变化**<br>[<img src="../experimental/assets/arxiv-2025-mqns-F13.png" alt="100 qubits 信道容量的宿主执行时间，SeQUeNCe 与 MQNS 的规模曲线" width="260">](../experimental/assets/arxiv-2025-mqns-F13.png)<br>[读法](experimental-time.md#mqns-f13) · [署名](../experimental/credits-arxiv-2025-mqns.md#mqns-f13) | 跨容量小多图统一纵轴或显著标出不同尺度；用独立标识区分实际完成与外推，保留目标与宿主时间的区分。 |
 | **MQNS · 50 qubits 容量的带截断仿真时间曲线**<br>[<img src="../experimental/assets/arxiv-2025-mqns-F12.png" alt="50 qubits 信道容量的宿主执行秒数，包含超过三小时截断阈值的估算" width="260">](../experimental/assets/arxiv-2025-mqns-F12.png)<br>[读法](experimental-time.md#mqns-f12) · [署名](../experimental/credits-arxiv-2025-mqns.md#mqns-f12) | 对有时间上限的对照实验标出 cutoff；区分完成值和外推值，并在图注解释外推规则。 |
@@ -81,6 +84,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **Naviq · 对照 RTL 参照的平均事务延迟**<br>[<img src="../experimental/assets/arxiv-2026-naviq-F5.png" alt="固定两跳下Naviq和Vivado的读写平均NoC周期随事务payload变化" width="260">](../experimental/assets/arxiv-2026-naviq-F5.png)<br>[读法](experimental-simulator-validation.md#naviq-f5) · [署名](../experimental/credits-arxiv-2026-naviq.md#naviq-f5) | 参考与预测在同一负载、同单位、同统计量配对，读写独立图例；另列最大/尾部误差、真实硬件验证和运行速度。 |
 | **MASS · 调度和路由对脉冲接收比例的影响**<br>[<img src="../experimental/assets/arxiv-2025-mass-ladder-F8.png" alt="MASS-SL/TXS/SPXS/SR四种配置的六应用Spike Received Ratio" width="260">](../experimental/assets/arxiv-2025-mass-ladder-F8.png)<br>[读法](experimental-network-interconnect.md#mass-f8) · [署名](../experimental/credits-arxiv-2025-mass-ladder.md#mass-f8) | 比较连续机制时保持版本与基线标识，成功送达率与丢失率明确互补方向，并说明是否一次改变多个因素。 |
 | **MASS · 以能耗为目标的映射与随机搜索基线**<br>[<img src="../experimental/assets/arxiv-2025-mass-ladder-F7.png" alt="MC 50至250与MASS-DE六应用归一化互连能耗比较" width="260">](../experimental/assets/arxiv-2025-mass-ladder-F7.png)<br>[读法](experimental-network-interconnect.md#mass-f7) · [署名](../experimental/credits-arxiv-2025-mass-ladder.md#mass-f7) | 低能耗需要与成功送达工作量对读；归一化柱应明确分母，随机搜索误差棒和最值应注明。 |
 | **MASS · 随机映射与丢包优化的分组柱**<br>[<img src="../experimental/assets/arxiv-2025-mass-ladder-F6.png" alt="六种SNN应用，50至250次Monte Carlo映射与MASS-SL的spike loss ratio对比" width="260">](../experimental/assets/arxiv-2025-mass-ladder-F6.png)<br>[读法](experimental-network-interconnect.md#mass-f6) · [署名](../experimental/credits-arxiv-2025-mass-ladder.md#mass-f6) | 随机方法与启发式比较时，报告样本数、相对或绝对差值并定义误差棒；横轴保留相同工作负载及配置。 |
