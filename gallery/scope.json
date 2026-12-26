@@ -400,7 +400,12 @@
     "dac-2026-gpower-F4-00c582e11f8db185",
     "asplos-2026-step-F18-09a3a78b22e38144",
     "arxiv-2025-parallel-gpu-F2-746c6b7191b6fdd7",
-    "arxiv-2025-parallel-gpu-F3-12e0e316a88731a2"
+    "arxiv-2025-parallel-gpu-F3-12e0e316a88731a2",
+    "arxiv-2026-hydra-F1-c967554e3fa5778c",
+    "arxiv-2026-hydra-F4-a3c19b99e1df153b",
+    "arxiv-2026-hydra-F7-05fc930f786b1ace",
+    "arxiv-2026-hydra-F8-086695f4bb575e22",
+    "arxiv-2026-hydra-F9-76f60f9d872c3c25"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -439,9 +444,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 95,
-    "entries": 400,
-    "original_figure_entries": 397,
+    "papers": 96,
+    "entries": 405,
+    "original_figure_entries": 402,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -924,6 +929,17 @@
       "figure_numbers": [
         2,
         3
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-hydra",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        4,
+        7,
+        8,
+        9
       ]
     }
   ]

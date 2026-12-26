@@ -9848,6 +9848,82 @@
       "license": "CC-BY-SA-4.0",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "review": "§4.2：myocyte 每个 kernel 仅2个 CTA（线程块）；文中目标 GPU 有80个SM，CTA轮转分配，故仅2个SM活跃时对其余SM的并行执行并无收益。F7纵轴是每kernel CTA数量，不是实际并行运行的宿主线程数量；多kernel如何汇总未由图注明确。F5/F6才是性能测量；高 CTA 数不保证高速度比，因为调度开销和不均衡仍会影响宿主。"
+    },
+    {
+      "id": "arxiv-2026-hydra-f2",
+      "source_id": "arxiv-2026-hydra",
+      "figure": "F2",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-hydra-F2.png",
+      "sha256": "099dd84cc42f935ebf150df6865bd862c5f1b8fde1eccce835384ea1cc46fd2e",
+      "width": 1524,
+      "height": 2478,
+      "crop_box_pdf_points": [
+        311,
+        50,
+        565,
+        463
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III：8个CPU核，两种SPEC组合和Tiny-YOLO Config-1；deadline由10 IPS导出。柱为相对FIFO-NB的CPU总IPC速度比，右轴橙点为加速器未满足deadline的输入数/已执行输入总数。F2(a)切换FIFO/ARP与核心bypass；ARP相关柱约0.88而DMR近0。F2(b)独立预测器速度比1.04但DMR高。F2(c)引入deadline-aware的两方案DMR近0且CPU速度比降至0.94/0.93；正文描述具体组合的均值与变化，不能用CPU指标替代加速器SLO。"
+    },
+    {
+      "id": "arxiv-2026-hydra-f3",
+      "source_id": "arxiv-2026-hydra",
+      "figure": "F3",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2026-hydra-F3.png",
+      "sha256": "29466fd552bf103781c2af73ef2b46d2dfe4e656d28762713190335c48d6e010",
+      "width": 1530,
+      "height": 1248,
+      "crop_box_pdf_points": [
+        311,
+        443,
+        566,
+        651
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III和图注：F2 速度比转换为百分数增益，1.04约为+4%；同一基线FIFO-NB位于0%且DMR约1。红色虚线和挑战编号概括方案间不足，绿色区域表示追求的低DMR、正增益目标，非实际可行域测量；没有从图中证明其任意一点可达到。F2/F3不是独立重复实验，不能重复计数为额外验证。"
+    },
+    {
+      "id": "arxiv-2026-hydra-f5",
+      "source_id": "arxiv-2026-hydra",
+      "figure": "F5",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-hydra-F5.png",
+      "sha256": "ee400c143e77e24cca73afaae229c4d7e57ffaebf1009067b66b868fd47b597b",
+      "width": 1524,
+      "height": 1884,
+      "crop_box_pdf_points": [
+        311,
+        53,
+        565,
+        367
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-C/D：K-means 对归一化的四维RI特征进行四类聚类，PCA只将高维特征投影到二维以观察可分性。Conv-1子图标注silhouette score>90%，Conv-7>75%；这与实际reuse预测准确率不同。黑菱形为聚类中心，颜色说明特征f1–f4，横纵轴均为PCA分量，不是周期或命中率。正文说明增加类别可能改善分离但引入硬件开销；§IV-D另报告不同配置预测准确率。"
+    },
+    {
+      "id": "arxiv-2026-hydra-f6",
+      "source_id": "arxiv-2026-hydra",
+      "figure": "F6",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-hydra-F6.png",
+      "sha256": "5539bb74475a16711a0e50c753d4978e5b5a3ebe7f0a313d0c37d1608e2967ea",
+      "width": 1512,
+      "height": 2262,
+      "crop_box_pdf_points": [
+        48,
+        50,
+        300,
+        427
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-D：Config-3各层的内存访问比例，图注指定从内向外为层的次序。F6(a) Immediate/Near/Far/Remote/No Reuse是重用间隔分类，F6(b) Cold/Light/Moderate/Hot/No Reuse为重用次数类别。两套分类描述同一类访问的不同特征，不能相加。正文指出各层Immediate比例均超过60%，但RC在不同类别仍有较大分散；环面积及宽度不表示访问量，也不是缓存总容量。图中部分小扇区没有数值标签，不应从像素猜精确数。"
     }
   ],
   "sources": {
@@ -11600,6 +11676,23 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "license_evidence_url": "https://arxiv.org/abs/2502.14691v1"
+    },
+    "arxiv-2026-hydra": {
+      "title": "HyDRA: Deadline and Reuse-Aware Cacheability for Hardware Accelerators",
+      "authors": [
+        "Ayushi Agarwal",
+        "Anannya Mathur",
+        "Preeti Ranjan Panda"
+      ],
+      "version": "arXiv:2605.08908v1, 9 May 2026, 21-page preprint",
+      "doi": "10.48550/arXiv.2605.08908",
+      "url": "https://arxiv.org/pdf/2605.08908v1",
+      "bytes": 4220784,
+      "sha256": "459f7b79f64e275e9e4ca1f8e7179e26899f655249eae582e6c11c645bc30719",
+      "license_evidence": "Exact abs version specifies CC BY 4.0 (Rights to this article); F2/F3/F5/F6 plots, captions and corresponding sections reviewed, no separate third-party attribution.",
+      "modifications": "Complete F2/F3/F5/F6 boundary crops at 432 dpi; retain all subfigure captions, panel labels, legends and plot markings, exclude overall caption and article text.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
 }

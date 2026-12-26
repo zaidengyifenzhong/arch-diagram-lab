@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 85 篇、518 张实验原图：其中固定样本论文 38 篇／274 张，样本外 47 篇／244 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的八十五份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 86 篇、522 张实验原图：其中固定样本论文 38 篇／274 张，样本外 48 篇／248 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的八十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -97,6 +97,7 @@
 | [Q-Pilot: Field Programmable Qubit Array Compilation with Flying Ancillas](credits-dac-2024-qpilot.md) | 8 |
 | [Insights from Rights and Wrongs: A Large Language Model for Solving Assertion Failures in RTL Design](credits-dac-2025-rights.md) | 3 |
 | [Parallelizing a modern GPU simulator](credits-arxiv-2025-parallel-gpu.md) | 5 |
+| [HyDRA: Deadline and Reuse-Aware Cacheability for Hardware Accelerators](credits-arxiv-2026-hydra.md) | 4 |
 
 ## 图号索引（兼容原有链接）
 
@@ -1826,3 +1827,17 @@
 
 <a id="parallel-gpu-f7"></a>
 - [F7 · 物理 p5](credits-arxiv-2025-parallel-gpu.md#parallel-gpu-f7)
+
+### [HyDRA: Deadline and Reuse-Aware Cacheability for Hardware Accelerators](credits-arxiv-2026-hydra.md)
+
+<a id="hydra-f2"></a>
+- [F2 · 物理 p3](credits-arxiv-2026-hydra.md#hydra-f2)
+
+<a id="hydra-f3"></a>
+- [F3 · 物理 p4](credits-arxiv-2026-hydra.md#hydra-f3)
+
+<a id="hydra-f5"></a>
+- [F5 · 物理 p6](credits-arxiv-2026-hydra.md#hydra-f5)
+
+<a id="hydra-f6"></a>
+- [F6 · 物理 p7](credits-arxiv-2026-hydra.md#hydra-f6)

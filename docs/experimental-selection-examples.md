@@ -231,3 +231,7 @@
 | Parallel GPU：宿主线程数扩展的工作负载分组 | 同一负载的线程扫描用分组柱或线；标记1倍基准，同时报告宿主资源数量而非只给最高速度比。 | [Parallel-GPU F5](experimental-tradeoffs.md#parallel-gpu-f5) |
 | Parallel GPU：调度策略与线程数的交互作用 | 两个因素交叉时在同工作负载下成组显示，注意基准一致并给出反例；避免跨工作负载的平均掩盖交互。 | [Parallel-GPU F6](experimental-tradeoffs.md#parallel-gpu-f6) |
 | Parallel GPU：工作负载可并行性解释图 | 用工作负载描述图解释性能反例，输入/结构性数量与输出性能分开画；说明聚合口径，不把相关当因果。 | [Parallel-GPU F7](experimental-tradeoffs.md#parallel-gpu-f7) |
+| HyDRA：双指标对照如何表现吞吐与deadline约束 | 双指标若共用一张图，要直接标明不同编码与轴；当指标方向相反，用并列小图或约束散点更清晰。 | [HyDRA F2](experimental-tradeoffs.md#hydra-f2) |
+| HyDRA：把约束与性能转成二维目标区域 | 多目标权衡可用散点将约束与效益分轴；区分已测点、目标准域及示意箭头，不将连线宣称为Pareto前沿。 | [HyDRA F3](experimental-tradeoffs.md#hydra-f3) |
+| HyDRA：四维reuse interval特征的PCA投影 | 高维数据先定义原变量，再用投影散点辅助理解；别用二维投影证明原空间全部分类正确，更别把聚类指标替代最终性能。 | [HyDRA F5](experimental-tradeoffs.md#hydra-f5) |
+| HyDRA：多层工作负载的环状构成对照 | 比较不同层的组成比例可用100%堆叠条，若使用多环则需给出层顺序、每环分母与绝对量，纹理辅助灰度辨识。 | [HyDRA F6](experimental-tradeoffs.md#hydra-f6) |

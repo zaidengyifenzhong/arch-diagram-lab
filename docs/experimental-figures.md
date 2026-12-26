@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **518 张实验原图（85 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **522 张实验原图（86 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -11,8 +11,8 @@
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2025-parallel-gpu-F1.png" alt="F1 不同 workload 的单线程宿主运行秒数，对数纵轴。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/asplos-2026-step-F8.png" alt="两排共享 tile size 横轴的周期数与片外内存流量对照散点图" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/asplos-2025-pccheck-F14.png" alt="OPT-1.3B检查点缓冲容量与p1/p8/p16分块的吞吐折线" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2025-parallel-gpu-F7.png" alt="F7 每个workload每kernel的CTA数量，对数纵轴。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2025-parallel-gpu-F6.png" alt="F6 static/dynamic 两种 OpenMP 调度策略与2/16宿主线程交叉比较。" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-hydra-F6.png" alt="F6 Tiny-YOLO各层RI与RC聚类的同心环分布，纹理、色彩编码各类别比例。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-hydra-F3.png" alt="F3 横轴DMR，纵轴相对FIFO-NB的CPU速度变化百分比，标注已有策略及绿色目标区域。" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -31,7 +31,7 @@
 - [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：62 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：57 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：47 张完整原图。
-- [参数、性能与资源取舍](experimental-tradeoffs.md)：54 张完整原图。
+- [参数、性能与资源取舍](experimental-tradeoffs.md)：58 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -1945,6 +1945,18 @@
 
 <a id="parallel-gpu-f7"></a>
 [parallel-gpu-f7](experimental-tradeoffs.md#parallel-gpu-f7)
+
+<a id="hydra-f2"></a>
+[hydra-f2](experimental-tradeoffs.md#hydra-f2)
+
+<a id="hydra-f3"></a>
+[hydra-f3](experimental-tradeoffs.md#hydra-f3)
+
+<a id="hydra-f5"></a>
+[hydra-f5](experimental-tradeoffs.md#hydra-f5)
+
+<a id="hydra-f6"></a>
+[hydra-f6](experimental-tradeoffs.md#hydra-f6)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

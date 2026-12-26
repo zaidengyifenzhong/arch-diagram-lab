@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **121 个案例、299 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **122 个案例、304 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -11,10 +11,10 @@
 | 问题入口 | 一张原图预览 |
 |---|---|
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2024-chiplet-gym-F4-642707cba2ef3d58.png" alt="Chiplet-Gym F4：四种AI芯粒与HBM布置，标出示例最远路径7、7、6、3 hops。" width="240">](design-browse.md#browse-hardware-tool) |
-| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2023-obnocs-F5-c179dd019bf7d879.png" alt="ObNoCs F5：(a)全局树形互连及R1局部放大，(b)–(g)六种替代配置，保留节点及彩色连接。" width="240">](design-browse.md#browse-structure) |
-| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2025-scalesim-v3-F2-705c0ea43af3629b.png" alt="SCALE-Sim v3 F2：同样的四核网格分别沿Sr／Sc、Sr／T和T／Sc分区。" width="240">](design-browse.md#browse-flow) |
+| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-hydra-F1-c967554e3fa5778c.png" alt="F1八个CPU核、加速器、共享LLC控制器和下一级内存；两条蓝色旁路。" width="240">](design-browse.md#browse-structure) |
+| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-hydra-F4-a3c19b99e1df153b.png" alt="F4网络拓扑、配置输入模拟器，DRAM读写trace转成两套特征并聚类。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/asplos-2026-step-F18-09a3a78b22e38144.png" alt="STeP F18：左边一个矩阵乘 Map，右边分为 Bufferize、Repeat、Streamify、Map 和 Accum，标注逻辑流形状与 tiles。" width="240">](design-browse-runtime.md#browse-software-cards) |
-| [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/ecoop-2025-pydrofoil-F8-787102a16781c4d5.png" alt="Pydrofoil F8：default、immutable、mutable三种状态，read/write、fetch及any自环与迁移。" width="240">](design-browse-runtime.md#browse-state-cards) |
+| [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-hydra-F8-086695f4bb575e22.png" alt="F8在miss rate与进度条件、剩余时间阈值下选择不同的需求估计公式。" width="240">](design-browse-runtime.md#browse-state-cards) |
 | [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2025-parallel-gpu-F2-746c6b7191b6fdd7.png" alt="F2多SM与互连、含两子分区的memory partition及VRAM；红色轮廓圈选SM。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
@@ -23,7 +23,7 @@
 - [硬件组织、接口与工作划分](design-organization.md)：66 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
-- [数据表示、存储层次与处理路径](design-data-paths.md)：38 张完整原图卡。
+- [数据表示、存储层次与处理路径](design-data-paths.md)：43 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [读图练习](exercises.md)
 
@@ -1049,3 +1049,6 @@
 
 <a id="parallel-gpu-hardware-and-host"></a>
 [parallel-gpu-hardware-and-host](design-data-paths.md#parallel-gpu-hardware-and-host)
+
+<a id="hydra-llc-bypass"></a>
+[hydra-llc-bypass](design-data-paths.md#hydra-llc-bypass)

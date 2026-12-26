@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**95篇 / 400个非实验图示条目（397个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**96篇 / 405个非实验图示条目（402个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -527,3 +527,8 @@ CPU/GPU处理器与执行构件 · 现代NVIDIA GPU核心及其Accel-sim微架�
 模拟器与仿真平台 · GPU模拟器目标硬件层次与宿主SM并行化 · 2张
 
 [![F2多SM与互连、含两子分区的memory partition及VRAM；红色轮廓圈选SM。](assets/arxiv-2025-parallel-gpu-F2-746c6b7191b6fdd7.png)](papers/arxiv-2025-parallel-gpu.md#f2)
+
+## [HyDRA · arXiv v1 · 样本外补充](papers/arxiv-2026-hydra.md)
+缓存、地址转换与DRAM系统 · 异构SoC共享LLC、加速器重用预测与deadline约束旁路 · 5张
+
+[![F1八个CPU核、加速器、共享LLC控制器和下一级内存；两条蓝色旁路。](assets/arxiv-2026-hydra-F1-c967554e3fa5778c.png)](papers/arxiv-2026-hydra.md#f1)

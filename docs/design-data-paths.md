@@ -701,3 +701,88 @@ F1、F4保持输入ISA描述与guest binary不变，观察编译期和运行期�
 **选图建议：** 局部结构放大图保持与总览一致的组件名称；用边界清晰区分私有和共享资源，时序规则另画。
 
 </details>
+
+<a id="hydra-llc-bypass"></a>
+## 122. HyDRA：从全系统路径定位控制器中的动态旁路规则
+
+从共享LLC的正常访问路径与蓝色旁路出发，理解训练时的特征分类如何变成在线查表和时间约束。F2/F3提出性能冲突，F5/F6验证特征分离与分布；完整来源与实验图见[独立实验轨](../experimental/credits-arxiv-2026-hydra.md)。
+
+### F1：异构目标SoC的共享LLC、写请求与响应旁路
+
+[![F1八个CPU核、加速器、共享LLC控制器和下一级内存；两条蓝色旁路。](../gallery/assets/arxiv-2026-hydra-F1-c967554e3fa5778c.png)](../gallery/papers/arxiv-2026-hydra.md#f1)
+
+*样本外原图 · HyDRA · arXiv v1 · 样本外补充 · 物理 p1 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-hydra.md#f1) · [原文](https://arxiv.org/pdf/2605.08908v1#page=1)*
+
+**先看图：** 蓝色箭头是到同一缓存的路径吗？哪部分是新增的目标硬件机制？
+
+<details><summary>核对答案与画法</summary>
+
+§I、VI-A：左侧CPU核及其私有L1/L2、加速器的请求队列接入共享LLC控制器；蓝色箭头区分写请求向下一级内存的旁路和从内存返回的响应旁路。请求队列仍有FIFO/ARP仲裁；蓝线并非所有请求必走的路径。作者增强gem5以模拟集成加速器的共享缓存及新增路径；图是目标系统抽象，不是gem5的程序组件图，未给具体周期。
+
+**选图建议：** 概览先画正常数据路径，再用单一强调色表示新增或替代路径；用边界区分物理组件与模拟代码。
+
+</details>
+
+### F4：从加速器trace到RC/RI两条离线聚类流程
+
+[![F4网络拓扑、配置输入模拟器，DRAM读写trace转成两套特征并聚类。](../gallery/assets/arxiv-2026-hydra-F4-a3c19b99e1df153b.png)](../gallery/papers/arxiv-2026-hydra.md#f4)
+
+*样本外原图 · HyDRA · arXiv v1 · 样本外补充 · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-hydra.md#f4) · [原文](https://arxiv.org/pdf/2605.08908v1#page=5)*
+
+**先看图：** F4两条彩色流程的输入从哪来？同一组框是在模拟执行时重复执行吗？
+
+<details><summary>核对答案与画法</summary>
+
+§IV-A–C：模型拓扑及加速器配置进入模拟器生成DRAM读写trace，形成地址级训练样本。在离线RC（重用次数）与RI（重用间隔）两条特征支路中分别聚类；RC单维计数，RI四个区间的频数特征，两支均聚成四类，单次出现者另标无重用。底部轮廓示意四种特征类别，不是F5实测散点；分类映射在在线predictor表中使用，不意味着运行时每次访问都执行K-means。
+
+**选图建议：** 把离线学习与运行时查表画成两个阶段，逐一标注输入trace、特征、类别和输出映射。
+
+</details>
+
+### F7：进度约束到LLC旁路判定的控制器结构
+
+[![F7(a)三段示意epoch和访问分类；(b)进度监视、LERN表、旁路决策及四条路径。](../gallery/assets/arxiv-2026-hydra-F7-05fc930f786b1ace.png)](../gallery/papers/arxiv-2026-hydra.md#f7)
+
+*样本外原图 · HyDRA · arXiv v1 · 样本外补充 · 物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-hydra.md#f7) · [原文](https://arxiv.org/pdf/2605.08908v1#page=8)*
+
+**先看图：** 上半图的三段时间曲线和下半图的4条路径，哪些是示意、哪些是控制／数据关系？
+
+<details><summary>核对答案与画法</summary>
+
+§V：上半图表达三个示例epoch，实际进度相对需求从充足到临近再到不足，阈值改动使两个示例访问走不同的旁路/不旁路路径。这不是采集到的真实时间序列。下半图中APM输出阈值，LERN预测两类reuse类别，决策模块选择写请求路径1/2、响应路径3/4；编号分属两类访问路径，不是一个请求的四个连续周期。底部表为查表结构。
+
+**选图建议：** 同一组合图可用上方小算例解释条件，下方硬件图将编号绑定互斥路径；实测时间序列单独展示。
+
+</details>
+
+### F8：安全裕量估计的条件分支与公式
+
+[![F8在miss rate与进度条件、剩余时间阈值下选择不同的需求估计公式。](../gallery/assets/arxiv-2026-hydra-F8-086695f4bb575e22.png)](../gallery/papers/arxiv-2026-hydra.md#f8)
+
+*样本外原图 · HyDRA · arXiv v1 · 样本外补充 · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-hydra.md#f8) · [原文](https://arxiv.org/pdf/2605.08908v1#page=9)*
+
+**先看图：** 四个带编号的输出是四个循环阶段，还是条件分支的不同终点？
+
+<details><summary>核对答案与画法</summary>
+
+§V-A1：树先判断LLC miss rate和历史进度，再在相应分支比较剩余时间与两个裕量，选定每epoch所需完成的访问数估计公式。输出1–4为互斥条件下的估计，不是依次执行，也不是测量的访问量分布；公式中的剩余时间与每epoch时长是时间量，而输出是访问数量估计。
+
+**选图建议：** 决策树用条件框与清晰YES/NO路径，叶子标结果；明确变量单位，避免把决策树读成流水线。
+
+</details>
+
+### F9：进度区间映射到两类重用阈值的规则矩阵
+
+[![F9各进度区间、BYPASS/DON’T BYPASS类别组合及RI/RC阈值。](../gallery/assets/arxiv-2026-hydra-F9-76f60f9d872c3c25.png)](../gallery/papers/arxiv-2026-hydra.md#f9)
+
+*样本外原图 · HyDRA · arXiv v1 · 样本外补充 · 物理 p10 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-hydra.md#f9) · [原文](https://arxiv.org/pdf/2605.08908v1#page=10)*
+
+**先看图：** 颜色是否代表实际访问比例？每行数值是否可以读成加速器性能？
+
+<details><summary>核对答案与画法</summary>
+
+§V-A3、V-C：表格形式的figure列出不同进度条件下两类簇的旁路选择及阈值；绿色数字对应RC类别，红色数字对应RI类别，-1标无重用。相同类别ID在不同进度行可能被划入不同处理路径；这是设计规则矩阵，色块不表示测量幅度或概率。表中的阈值是类别边界而非周期。
+
+**选图建议：** 离散状态×动作的映射适合规则矩阵，行标条件、列标动作或阈值；颜色代表枚举类别时不要使用连续热图色条。
+
+</details>

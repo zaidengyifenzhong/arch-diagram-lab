@@ -1029,3 +1029,79 @@
 **数据 → 画法：** 用工作负载描述图解释性能反例，输入/结构性数量与输出性能分开画；说明聚合口径，不把相关当因果。 对读同版[目标GPU整体F2](../gallery/papers/arxiv-2025-parallel-gpu.md#f2)与[SM组织F3](../gallery/papers/arxiv-2025-parallel-gpu.md#f3)（原图、署名及物理页）。
 
 </details>
+
+<a id="hydra-f2"></a>
+## 原图卡：HyDRA：双指标对照如何表现吞吐与deadline约束
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F2 缓存仲裁、共享或独立reuse predictor、deadline awareness三个对照，柱为核吞吐速度比，橙点为DMR。](../experimental/assets/arxiv-2026-hydra-F2.png)](../experimental/assets/arxiv-2026-hydra-F2.png)
+
+**F2，物理 p3，arXiv:2605.08908v1，样本外异构系统共享缓存研究实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hydra.md#hydra-f2) · [原文](https://arxiv.org/pdf/2605.08908v1#page=3)。
+
+**先看图：** 为什么 1.04 的柱不能直接称作最优系统方案？同一画布里的橙点表示什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III：8个CPU核，两种SPEC组合和Tiny-YOLO Config-1；deadline由10 IPS导出。柱为相对FIFO-NB的CPU总IPC速度比，右轴橙点为加速器未满足deadline的输入数/已执行输入总数。F2(a)切换FIFO/ARP与核心bypass；ARP相关柱约0.88而DMR近0。F2(b)独立预测器速度比1.04但DMR高。F2(c)引入deadline-aware的两方案DMR近0且CPU速度比降至0.94/0.93；正文描述具体组合的均值与变化，不能用CPU指标替代加速器SLO。
+
+**数据 → 画法：** 双指标若共用一张图，要直接标明不同编码与轴；当指标方向相反，用并列小图或约束散点更清晰。 对读同版本[异构系统硬件总览F1](../gallery/papers/arxiv-2026-hydra.md#f1)、[LERN聚类方法F4](../gallery/papers/arxiv-2026-hydra.md#f4)与[动态决策F7](../gallery/papers/arxiv-2026-hydra.md#f7)（均为原图，附署名及物理页）。
+
+</details>
+
+<a id="hydra-f3"></a>
+## 原图卡：HyDRA：把约束与性能转成二维目标区域
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F3 横轴DMR，纵轴相对FIFO-NB的CPU速度变化百分比，标注已有策略及绿色目标区域。](../experimental/assets/arxiv-2026-hydra-F3.png)](../experimental/assets/arxiv-2026-hydra-F3.png)
+
+**F3，物理 p4，arXiv:2605.08908v1，样本外异构系统共享缓存研究实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hydra.md#hydra-f3) · [原文](https://arxiv.org/pdf/2605.08908v1#page=4)。
+
+**先看图：**  F2的1.04在此图是哪个位置？绿色目标区域是否代表已经测得的所有可行解？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III和图注：F2 速度比转换为百分数增益，1.04约为+4%；同一基线FIFO-NB位于0%且DMR约1。红色虚线和挑战编号概括方案间不足，绿色区域表示追求的低DMR、正增益目标，非实际可行域测量；没有从图中证明其任意一点可达到。F2/F3不是独立重复实验，不能重复计数为额外验证。
+
+**数据 → 画法：** 多目标权衡可用散点将约束与效益分轴；区分已测点、目标准域及示意箭头，不将连线宣称为Pareto前沿。 对读同版本[异构系统硬件总览F1](../gallery/papers/arxiv-2026-hydra.md#f1)、[LERN聚类方法F4](../gallery/papers/arxiv-2026-hydra.md#f4)与[动态决策F7](../gallery/papers/arxiv-2026-hydra.md#f7)（均为原图，附署名及物理页）。
+
+</details>
+
+<a id="hydra-f5"></a>
+## 原图卡：HyDRA：四维reuse interval特征的PCA投影
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F5 对Tiny-YOLO Conv-1/Conv-7两层四维RI特征二维投影，黑菱形为聚类中心。](../experimental/assets/arxiv-2026-hydra-F5.png)](../experimental/assets/arxiv-2026-hydra-F5.png)
+
+**F5，物理 p6，arXiv:2605.08908v1，样本外异构系统共享缓存研究实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hydra.md#hydra-f5) · [原文](https://arxiv.org/pdf/2605.08908v1#page=6)。
+
+**先看图：** 散点可视分离好，是否等于缓存命中率高或预测准确率超过90%？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-C/D：K-means 对归一化的四维RI特征进行四类聚类，PCA只将高维特征投影到二维以观察可分性。Conv-1子图标注silhouette score>90%，Conv-7>75%；这与实际reuse预测准确率不同。黑菱形为聚类中心，颜色说明特征f1–f4，横纵轴均为PCA分量，不是周期或命中率。正文说明增加类别可能改善分离但引入硬件开销；§IV-D另报告不同配置预测准确率。
+
+**数据 → 画法：** 高维数据先定义原变量，再用投影散点辅助理解；别用二维投影证明原空间全部分类正确，更别把聚类指标替代最终性能。 对读同版本[异构系统硬件总览F1](../gallery/papers/arxiv-2026-hydra.md#f1)、[LERN聚类方法F4](../gallery/papers/arxiv-2026-hydra.md#f4)与[动态决策F7](../gallery/papers/arxiv-2026-hydra.md#f7)（均为原图，附署名及物理页）。
+
+</details>
+
+<a id="hydra-f6"></a>
+## 原图卡：HyDRA：多层工作负载的环状构成对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F6 Tiny-YOLO各层RI与RC聚类的同心环分布，纹理、色彩编码各类别比例。](../experimental/assets/arxiv-2026-hydra-F6.png)](../experimental/assets/arxiv-2026-hydra-F6.png)
+
+**F6，物理 p7，arXiv:2605.08908v1，样本外异构系统共享缓存研究实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hydra.md#hydra-f6) · [原文](https://arxiv.org/pdf/2605.08908v1#page=7)。
+
+**先看图：** 两个圆环组是在比较相同的类别吗？某个环的面积能否作为内存容量？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-D：Config-3各层的内存访问比例，图注指定从内向外为层的次序。F6(a) Immediate/Near/Far/Remote/No Reuse是重用间隔分类，F6(b) Cold/Light/Moderate/Hot/No Reuse为重用次数类别。两套分类描述同一类访问的不同特征，不能相加。正文指出各层Immediate比例均超过60%，但RC在不同类别仍有较大分散；环面积及宽度不表示访问量，也不是缓存总容量。图中部分小扇区没有数值标签，不应从像素猜精确数。
+
+**数据 → 画法：** 比较不同层的组成比例可用100%堆叠条，若使用多环则需给出层顺序、每环分母与绝对量，纹理辅助灰度辨识。 对读同版本[异构系统硬件总览F1](../gallery/papers/arxiv-2026-hydra.md#f1)、[LERN聚类方法F4](../gallery/papers/arxiv-2026-hydra.md#f4)与[动态决策F7](../gallery/papers/arxiv-2026-hydra.md#f7)（均为原图，附署名及物理页）。
+
+</details>

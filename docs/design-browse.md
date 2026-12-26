@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 121 个案例、299 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 122 个案例、304 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -49,6 +49,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **蓝色箭头是到同一缓存的路径吗？哪部分是新增的目标硬件机制？**<br>[<img src="../gallery/assets/arxiv-2026-hydra-F1-c967554e3fa5778c.png" alt="F1八个CPU核、加速器、共享LLC控制器和下一级内存；两条蓝色旁路。" width="240">](../gallery/papers/arxiv-2026-hydra.md#f1)<br>[F1 · p1 · 完整图与署名](../gallery/papers/arxiv-2026-hydra.md#f1) · [读法](design-data-paths.md#hydra-llc-bypass) | 概览先画正常数据路径，再用单一强调色表示新增或替代路径；用边界区分物理组件与模拟代码。 |
 | **同一互连背景下七种配置的拓扑小多图对照**<br>[<img src="../gallery/assets/arxiv-2023-obnocs-F5-c179dd019bf7d879.png" alt="ObNoCs F5：(a)全局树形互连及R1局部放大，(b)–(g)六种替代配置，保留节点及彩色连接。" width="240">](../gallery/papers/arxiv-2023-obnocs.md#f5)<br>[F5 · p9 · 署名与许可](../gallery/papers/arxiv-2023-obnocs.md#f5) · [读法](design-data-paths.md#obnocs-topology-small-multiples) | 用同一背景、同一节点位置及同色连接对比结构候选，把唯一变化区域放大；注明展示的是候选子集。实际行为、资源与时序用后续证据分图呈现。 |
 | **同一行和同一列各共享什么？它是不是一张完整的芯片布局图？**<br>[<img src="../gallery/assets/arxiv-2025-scalesim-v3-F4-b857b00e2fdfcba0.png" alt="SCALE-Sim v3 F4：左图输入矩阵按行连接共享L2及多个L1；右图权重矩阵按列连接共享L2及多个L1。" width="240">](../gallery/papers/arxiv-2025-scalesim-v3.md#f4)<br>[F4 · p4 · 来源](../gallery/papers/arxiv-2025-scalesim-v3.md#f4) · [读法](design-data-paths.md#scale-sim-v3-target-mapping) | 共享边界要用一个L2连向多个本地L1而非画多个独立L2；标出分区沿哪个轴复用，再单列带宽与等待实验。 |
 | **绿色设备驱动如何到达底部的外设？**<br>[<img src="../gallery/assets/atc2025-asterinas-F4-492aedf0f037e8ef.png" alt="Asterinas F4：用户进程、OSTD外框、Asterinas服务、底层设备与资源的双向接口。" width="240">](../gallery/papers/atc2025-asterinas.md#f4)<br>[F4 · p8 · 原图与署名](../gallery/papers/atc2025-asterinas.md#f4) · [读法](design-data-paths.md#asterinas-trust-vs-tool) | 总览图保留用户、内核服务、受信接口、硬件四层；用连接对应责任而不是用框面积表示运行开销。 |
@@ -118,6 +119,8 @@
 
 | 原图 | 原图 |
 |---|---|
+| **F4两条彩色流程的输入从哪来？同一组框是在模拟执行时重复执行吗？**<br>[<img src="../gallery/assets/arxiv-2026-hydra-F4-a3c19b99e1df153b.png" alt="F4网络拓扑、配置输入模拟器，DRAM读写trace转成两套特征并聚类。" width="240">](../gallery/papers/arxiv-2026-hydra.md#f4)<br>[F4 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-hydra.md#f4) · [读法](design-data-paths.md#hydra-llc-bypass) | 把离线学习与运行时查表画成两个阶段，逐一标注输入trace、特征、类别和输出映射。 |
+| **上半图的三段时间曲线和下半图的4条路径，哪些是示意、哪些是控制／数据关系？**<br>[<img src="../gallery/assets/arxiv-2026-hydra-F7-05fc930f786b1ace.png" alt="F7(a)三段示意epoch和访问分类；(b)进度监视、LERN表、旁路决策及四条路径。" width="240">](../gallery/papers/arxiv-2026-hydra.md#f7)<br>[F7 · p8 · 完整图与署名](../gallery/papers/arxiv-2026-hydra.md#f7) · [读法](design-data-paths.md#hydra-llc-bypass) | 同一组合图可用上方小算例解释条件，下方硬件图将编号绑定互斥路径；实测时间序列单独展示。 |
 | **图中三个四核网格是否表示三种处理器物理拓扑？**<br>[<img src="../gallery/assets/arxiv-2025-scalesim-v3-F2-705c0ea43af3629b.png" alt="SCALE-Sim v3 F2：同样的四核网格分别沿Sr／Sc、Sr／T和T／Sc分区。" width="240">](../gallery/papers/arxiv-2025-scalesim-v3.md#f2)<br>[F2 · p3 · 来源](../gallery/papers/arxiv-2025-scalesim-v3.md#f2) · [读法](design-data-paths.md#scale-sim-v3-target-mapping) | 先固定资源框的形状，再用相同核色与边界更换映射轴；将不同数据流的符号映射放在表中，避免重复画整机。 |
 | **图上连续的逻辑维度等于连续的物理bank吗？**<br>[<img src="../gallery/assets/arxiv-2025-scalesim-v3-F11-9434081c343d5f62.png" alt="SCALE-Sim v3 F11：C64 H8 W8逻辑数据、16个bank、跨行及行内嵌套顺序和地址布局。" width="240">](../gallery/papers/arxiv-2025-scalesim-v3.md#f11)<br>[F11 · p8 · 来源](../gallery/papers/arxiv-2025-scalesim-v3.md#f11) · [读法](design-data-paths.md#scale-sim-v3-target-mapping) | 先列逻辑形状、bank数与布局次序，再明确映射到每bank的行、列；示意图只说明映射，不把地址位置当成时间或实际硅片坐标。 |
 | **看起来像桑基图，带宽是否代表某种资源消耗量？**<br>[<img src="../gallery/assets/atc2025-asterinas-F2-a0b01fa23c8b3bfb.png" alt="Asterinas F2：CPU、内存和设备资源在框架侧分类，再通向服务侧。" width="240">](../gallery/papers/atc2025-asterinas.md#f2)<br>[F2 · p5 · 原图与署名](../gallery/papers/atc2025-asterinas.md#f2) · [读法](design-data-paths.md#asterinas-trust-vs-tool) | 需要同时说明多级分类及其服务归属时，可用定性带状连接，但图注应标明边与宽度是否定量；后续用资源API图说明如何访问。 |
