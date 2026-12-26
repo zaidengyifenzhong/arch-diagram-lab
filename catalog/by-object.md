@@ -58,7 +58,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [矩阵与张量计算内核](#experimental-object-矩阵与张量计算内核) | 0／0 | 1／4 | Fused3S: Fast Sparse Attention on Tensor Cores · [F7](../docs/experimental-components.md#fused3s-f7) |
 | [EDA工具与电路设计表示](#experimental-object-eda工具与电路设计表示) | 1／1 | 4／15 | HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization · [F5](../docs/experimental-cost.md#hypas-f5) |
 | [CPU/GPU处理器与执行构件](#experimental-object-cpu-gpu处理器与执行构件) | 3／17 | 0／0 | Analyzing Modern NVIDIA GPU cores · [F4](../docs/experimental-time.md#modern-gpu-f4) |
-| [机器学习训练与推理系统](#experimental-object-机器学习训练与推理系统) | 0／0 | 7／16 | DeepServe: Serverless Large Language Model Serving at Scale · [F6](../docs/experimental-sensitivity.md#deepserve-f6) |
+| [机器学习训练与推理系统](#experimental-object-机器学习训练与推理系统) | 1／8 | 7／16 | DeepServe: Serverless Large Language Model Serving at Scale · [F6](../docs/experimental-sensitivity.md#deepserve-f6) |
 | [光学模型训练与逆设计系统](#experimental-object-光学模型训练与逆设计系统) | 1／12 | 1／14 | Model-free front-to-end training of a large high performance laser neural network · [F32](../docs/experimental-time.md#laser-onn-f32) |
 | [互连、网络接口与数据通路](#experimental-object-互连、网络接口与数据通路) | 2／19 | 4／27 | SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication · [F15](../docs/experimental-cost.md#sdr-rdma-f15) |
 | [缓存、地址转换与DRAM系统](#experimental-object-缓存、地址转换与dram系统) | 1／12 | 3／13 | PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory · [F15](../docs/experimental-sensitivity.md#pipm-f15) |
@@ -542,6 +542,12 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 - **Evolving Workloads · arXiv v3 · 样本外补充**：[F2](../gallery/papers/arxiv-2026-evolving-workloads.md#f2) · [F3](../gallery/papers/arxiv-2026-evolving-workloads.md#f3)
 
 <a id="experimental-object-机器学习训练与推理系统"></a>
+
+### 固定样本实验原图（独立轨道，不改变覆盖口径）
+
+| 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
+|---|---|---|
+| **Sandwich: Joint Configuration Search and Hot-Switching for Efficient CPU LLM Serving**<br>唯一 ID：`dac-2026-sandwich`<br>Exact frozen author-hosted ACM-layout 7-page conference manuscript; publisher binary equivalence not asserted. | [F2](../docs/experimental-tradeoffs.md#sandwich-f2) · [F3](../docs/experimental-tradeoffs.md#sandwich-f3) · [F4](../docs/experimental-tradeoffs.md#sandwich-f4) · [F7](../docs/experimental-tradeoffs.md#sandwich-f7) · [F8](../docs/experimental-tradeoffs.md#sandwich-f8) · [F9](../docs/experimental-tradeoffs.md#sandwich-f9) · [F10](../docs/experimental-tradeoffs.md#sandwich-f10) · [F11](../docs/experimental-tradeoffs.md#sandwich-f11) | [F1](../gallery/papers/dac-2026-sandwich.md#f1) · [F5](../gallery/papers/dac-2026-sandwich.md#f5) · [F6](../gallery/papers/dac-2026-sandwich.md#f6) |
 
 ### 样本外实验原图（不计入固定样本统计）
 

@@ -207,3 +207,11 @@
 | CHERI-SIMT F12｜带宽使用量不是带宽上限 | 绝对带宽对照保留GB/s与硬件配置；若要说明额外总流量，另呈现字节数或同周期的测量，不能把使用速率当作开销全貌。 | [CHERI-SIMT F12](experimental-tradeoffs.md#cheri-simt-f12) |
 | CHERI-SIMT F13｜周期与退休指令开销 | 把不同分母的开销用同组并列柱对照并分别标名、注明汇总方法；有离群值时保留逐负载结果。 | [CHERI-SIMT F13](experimental-tradeoffs.md#cheri-simt-f13) |
 | CHERI-SIMT F14｜软件方案完整版本与单因素对照 | 对照图明确实验分组和约束、共同分母与聚合方式；对不同语言或工具链的结果做语义等价性说明，而非简单排名。 | [CHERI-SIMT F14](experimental-tradeoffs.md#cheri-simt-f14) |
+| Sandwich F2｜分阶段性能计数器的雷达图 | 多维特征用雷达图仅作模式比较，双面板应优先使用共同归一化参照或补充原始数值；定量比较推荐分面点图。 | [Sandwich F2](experimental-tradeoffs.md#sandwich-f2) |
+| Sandwich F3｜核数相同而拓扑不同的延迟比较 | 分类方案用绝对秒数并列柱，匹配核数的比较要显示具体分配策略；跨平台分面且标清纵轴范围。 | [Sandwich F3](experimental-tradeoffs.md#sandwich-f3) |
+| Sandwich F4｜单线程局部最优与多线程整体最优 | 对相同候选同时给单线程和全配置性能，扫描双参数时用响应面或热图；图例必须固定元组顺序。 | [Sandwich F4](experimental-tradeoffs.md#sandwich-f4) |
+| Sandwich F7｜SLO严格程度与满足率曲线 | 阈值扫描用折线与目标水平线/交点垂线；标明严格方向及尺度参照，不把达标率、P90与延迟倍率混用。 | [Sandwich F7](experimental-tradeoffs.md#sandwich-f7) |
+| Sandwich F8｜跨平台输出token绝对吞吐 | 跨平台与模型的绝对吞吐用分面并列柱，标明精度、负载和单位；汇总加速同时保留逐平台原始值。 | [Sandwich F8](experimental-tradeoffs.md#sandwich-f8) |
+| Sandwich F9｜请求到达率、SLO达标与双延迟限制 | 多条件SLO实验把阈值达标率和分别的P90时延分面共享请求率，写明为何交点判据可能不同，不能只读一项。 | [Sandwich F9](experimental-tradeoffs.md#sandwich-f9) |
+| Sandwich F10｜平台最优配置的两项优化使用比例 | 两项可同时采用的优化分别给采用率，不堆成单一100%；若用双圆环应直接标每圈含义及分母，分组横向柱通常更易读。 | [Sandwich F10](experimental-tradeoffs.md#sandwich-f10) |
+| Sandwich F11｜编译性能和搜索开销分开度量 | 成对展示性能与调优成本，用独立坐标和统一方法顺序；误差线写统计量，数量级只归于时间指标。 | [Sandwich F11](experimental-tradeoffs.md#sandwich-f11) |

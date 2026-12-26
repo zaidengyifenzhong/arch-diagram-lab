@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 81 篇、494 张实验原图：其中固定样本论文 35 篇／255 张，样本外 46 篇／239 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的八十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 82 篇、502 张实验原图：其中固定样本论文 36 篇／263 张，样本外 46 篇／239 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的八十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -93,6 +93,7 @@
 | [Streaming Tensor Programs: A Streaming Abstraction for Dynamic Parallelism](credits-asplos-2026-step.md) | 11 |
 | [ATR: Out-of-Order Register Release Exploiting Atomic Regions](credits-micro-2025-atr.md) | 9 |
 | [CHERI-SIMT: Implementing Capability Memory Protection in GPUs](credits-asplos-2026-naylor.md) | 6 |
+| [Sandwich: Joint Configuration Search and Hot-Switching for Efficient CPU LLM Serving](credits-dac-2026-sandwich.md) | 8 |
 
 ## 图号索引（兼容原有链接）
 
@@ -1742,3 +1743,29 @@
 
 <a id="cheri-simt-f14"></a>
 - [F14 · 物理 p11](credits-asplos-2026-naylor.md#cheri-simt-f14)
+
+### [Sandwich: Joint Configuration Search and Hot-Switching for Efficient CPU LLM Serving](credits-dac-2026-sandwich.md)
+
+<a id="sandwich-f2"></a>
+- [F2 · 物理 p2](credits-dac-2026-sandwich.md#sandwich-f2)
+
+<a id="sandwich-f3"></a>
+- [F3 · 物理 p3](credits-dac-2026-sandwich.md#sandwich-f3)
+
+<a id="sandwich-f4"></a>
+- [F4 · 物理 p3](credits-dac-2026-sandwich.md#sandwich-f4)
+
+<a id="sandwich-f7"></a>
+- [F7 · 物理 p6](credits-dac-2026-sandwich.md#sandwich-f7)
+
+<a id="sandwich-f8"></a>
+- [F8 · 物理 p6](credits-dac-2026-sandwich.md#sandwich-f8)
+
+<a id="sandwich-f9"></a>
+- [F9 · 物理 p6](credits-dac-2026-sandwich.md#sandwich-f9)
+
+<a id="sandwich-f10"></a>
+- [F10 · 物理 p6](credits-dac-2026-sandwich.md#sandwich-f10)
+
+<a id="sandwich-f11"></a>
+- [F11 · 物理 p6](credits-dac-2026-sandwich.md#sandwich-f11)

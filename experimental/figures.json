@@ -9387,6 +9387,158 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.7：C++和实验性Rust移植均基于LLVM 19.1.7；图将完整Rust与用于分析的移除边界检查版本相对于C++执行时间对比，文字报告几何平均Rust开销46%、边界检查贡献34%开销。该移植的并行线程语义有局限，不能把两者视为同等完整安全保证；F13 的原型配置和工具链另有差别。因此不能直接将两平均值相除作为安全机制的一般优势，也不把柱间差解释成两个独立可累加的阶段。"
+    },
+    {
+      "id": "dac-2026-sandwich-f2",
+      "source_id": "dac-2026-sandwich",
+      "figure": "F2",
+      "physical_page": 2,
+      "asset": "assets/dac-2026-sandwich-F2.png",
+      "sha256": "1e8017e2e507d62f0ae34dd519383d14a5a191c770172d0b7d5ce9e3f9002d5b",
+      "width": 1434,
+      "height": 606,
+      "crop_box_pdf_points": [
+        54,
+        82,
+        293,
+        183
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.1：双路Xeon Platinum 8275CL（每路24核、2个NUMA节点），用NUMA-aware vLLM运行BF16 Llama3.2-1B/3B，ShareGPT请求 batch1、4、16。七轴计数器包括IPC、每千指令LLC load、DTLB Miss 比率、远端访问比、内存控制器 load、不均衡、bus cycles。每阶段雷达图旁标有不同轴刻度：IPC约1.14 vs0.261，BUSPKI约12.1 vs39.7；归一化圆同位置不代表相同原始值，正文认为prefill更计算受限而decode更偏内存，下结论须结合各轴原始单位。面积没有可解释的共同单位，图不能测出模型的端到端速度。"
+    },
+    {
+      "id": "dac-2026-sandwich-f3",
+      "source_id": "dac-2026-sandwich",
+      "figure": "F3",
+      "physical_page": 3,
+      "asset": "assets/dac-2026-sandwich-F3.png",
+      "sha256": "def79c657d36f35c83211b8dbf3482e0be587fefb014fb0bca68b66c779d4fc7",
+      "width": 1440,
+      "height": 414,
+      "crop_box_pdf_points": [
+        54,
+        85,
+        294,
+        154
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3：Kunpeng-920有8 NUMA节点、192核，SC-RM每4核去掉1核以及NUMA-RM去掉相同数量但集中在节点末尾，图示196.63s、197.75s；Fast/Slow NUMA图示283.6/300.62s，而正文Fast约283.5s，保留图上标注。右图EPYC7H12 TP-8 为383.12s，TP-16为639.05s，但左右是不同平台与配置，不是统一对照的硬件排名。SC-RM与NUMA-RM更适合观察相同核数时拓扑位置的差异，不能从此估算任意核数的性能。"
+    },
+    {
+      "id": "dac-2026-sandwich-f4",
+      "source_id": "dac-2026-sandwich",
+      "figure": "F4",
+      "physical_page": 3,
+      "asset": "assets/dac-2026-sandwich-F4.png",
+      "sha256": "250e2e35e3ac1cd5a7cbb09319bd4b1e25fb5796b3bd9664bde5204b766f9456",
+      "width": 1452,
+      "height": 588,
+      "crop_box_pdf_points": [
+        316,
+        87,
+        558,
+        185
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3 Observation #3：底层搜索得到(64,96,576)，正文元组顺序 bM,bN,bK，图例则按 bM,bK,bN 标号；单线程性能最高但只利用24/32线程。两个相同代价模型的尺寸组合表现不同，总体最优(64,144,576)与单线程不同。右侧3D响应面显示 bM、bN 联合改变的GFLOPS，未把颜色作为第三个可独立指标；不是整个LLM的吞吐率。"
+    },
+    {
+      "id": "dac-2026-sandwich-f7",
+      "source_id": "dac-2026-sandwich",
+      "figure": "F7",
+      "physical_page": 6,
+      "asset": "assets/dac-2026-sandwich-F7.png",
+      "sha256": "f0312c1c1de15d6ee576bd984fdaf383c78637f5af2d6778ae9ae8c54697ee3c",
+      "width": 3036,
+      "height": 630,
+      "crop_box_pdf_points": [
+        53,
+        85,
+        559,
+        190
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.1–8.2：单请求场景使用顺序采样ShareGPT序列（图中两模型都标ShareGPT）；横轴SLO Scale从宽松向严格递减（每面板刻度不同），纵轴SLO attainment为百分比。水平虚线90%是达标率目标，垂直线标各系统满足该目标的尺度。以EPYC右侧为例3.47/0.78≈4.45是可承受SLO尺度之比，而非每个请求延迟加速4.45倍；8275CL右图2.04/0.60=3.40。没有从相对尺度推定绝对毫秒数。"
+    },
+    {
+      "id": "dac-2026-sandwich-f8",
+      "source_id": "dac-2026-sandwich",
+      "figure": "F8",
+      "physical_page": 6,
+      "asset": "assets/dac-2026-sandwich-F8.png",
+      "sha256": "629233b57ea0127f47cddddc55cadc2605154ce184904149538a5dd9a88df6e2",
+      "width": 2862,
+      "height": 582,
+      "crop_box_pdf_points": [
+        67,
+        203,
+        544,
+        300
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.1–8.2：单请求 serving，F8左为 Llama-1.3b/ShareGPT，右为 Llama3-8b/LMsys-Chat（不同于F7右图标的ShareGPT）；横轴四平台及指令集，纵轴token/s，左右范围约30和8不能直接按柱高比较。作者报告相较 vendor/open-source 方案的平均2.01×，并非所有配置一律2.01×。§8.1 在支持AVX512的CPU使用BF16，其余AVX2/Kunpeng用FP32，不把平台比较解释成等精度、等资源的芯片对照。"
+    },
+    {
+      "id": "dac-2026-sandwich-f9",
+      "source_id": "dac-2026-sandwich",
+      "figure": "F9",
+      "physical_page": 6,
+      "asset": "assets/dac-2026-sandwich-F9.png",
+      "sha256": "20ffd5079f24434338c101df0ea2e9744b8e781adf5b0567cd5a3cc3322c6ee4",
+      "width": 1446,
+      "height": 1380,
+      "crop_box_pdf_points": [
+        53,
+        320,
+        294,
+        550
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.1–8.2：批处理请求按Poisson到达、vLLM默认批调度；Gold6151 Llama160m与Gold6230 Llama1.3b两组。上部达标率与下部P90 TTFT/TPOT是不同统计量；下图的两条延迟阈值均需考虑。作者报告可同时满足TPOT与TTFT要求的请求率1.84、0.92/s（下图标注），上图90%达标线的标注约1.83、0.82/s；保留不同图上的读数，不替换为同一个goodput。原vLLM在正文叙述持续不能满足TTFT需求；缺失后续点并不能当作零时延或零请求。"
+    },
+    {
+      "id": "dac-2026-sandwich-f10",
+      "source_id": "dac-2026-sandwich",
+      "figure": "F10",
+      "physical_page": 6,
+      "asset": "assets/dac-2026-sandwich-F10.png",
+      "sha256": "27f3b7fc147f5eb362005ad3123e05447872483466d7c14932215b737e2cdd80",
+      "width": 1422,
+      "height": 402,
+      "crop_box_pdf_points": [
+        54,
+        567,
+        291,
+        634
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.2 Findings讨论160M、1.3B、3B、8B模型的最优服务配置组成：Remove为核心减少、Group含非NUMA划分或核子簇分组。内外两圈由实色与斜线、Used/Not Used颜色区分，表示策略是否被选用的分布，不是机器核心占有率、内存份额或运行时占比。文中称Intel 8272（图标）对这些策略需求较少，AMD与Kunpeng的子簇结构使之更重要。样本仅列4种模型，图没有明确逐圈分母及重复方案加权，不能自行反推样本计数；§8.1平台列表写8272CL，F2等却写8275CL，不强行统一。"
+    },
+    {
+      "id": "dac-2026-sandwich-f11",
+      "source_id": "dac-2026-sandwich",
+      "figure": "F11",
+      "physical_page": 6,
+      "asset": "assets/dac-2026-sandwich-F11.png",
+      "sha256": "4ec2d1a8cbe9ccfac596c61db95fbb844457bedd00942b929c62f40d5fc7258a",
+      "width": 1452,
+      "height": 600,
+      "crop_box_pdf_points": [
+        317,
+        320,
+        559,
+        420
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.1、8.3：动态形状kernel性能以TVM为参照，左图虚线1.0、柱带误差线，但图注未明确误差线的统计定义，不自行指定置信区间。右图为调优耗时秒、对数轴10^2–10^7；TVM的黑色高柱和一众方法的核性能不是同一单位。作者讨论性能与TVM相当而调优显著减小、相对Roller调优效率提升；这些是编译工具开销，不是单请求推理速度。各平台及模型范围须保留。"
     }
   ],
   "sources": {
@@ -11053,6 +11205,24 @@
       "sha256": "44b526baa9ff8db9bee6da5677020b7b85af8d1acab9dfb615bda310ceddc0b7",
       "license_evidence": "Exact PDF p1 CC BY 4.0; F6 and F10–14 figure/caption and sections 3.2–3.3,4.1,4.3–4.7 inspected. Prior-system diagram and textual feature tables not imported in this batch.",
       "modifications": "Whole F6,F10–14 cropped at 432 dpi excluding numbered captions and adjacent prose.",
+      "provenance_type": "author_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence_page": 1
+    },
+    "dac-2026-sandwich": {
+      "title": "Sandwich: Joint Configuration Search and Hot-Switching for Efficient CPU LLM Serving",
+      "authors": [
+        "Juntao Zhao",
+        "Jiuru Li",
+        "Chuan Wu"
+      ],
+      "version": "Exact frozen author-hosted ACM-layout 7-page conference manuscript; publisher binary equivalence not asserted.",
+      "doi": "10.1145/3770743.3803931",
+      "url": "https://i.cs.hku.hk/~cwu/papers/jtzhao-dac26.pdf",
+      "bytes": 1051564,
+      "sha256": "fbfdbb92fe29b3860cbf7012df097e6129f6a466bb965c6bf3b266ac50304409",
+      "license_evidence": "Exact PDF p1 CC BY 4.0; F2–4,F7–11, captions and sections 2.1,3,8.1–8.3 inspected.",
+      "modifications": "Whole F2–4,F7–11 cropped at 432 dpi excluding numbered captions and adjacent prose.",
       "provenance_type": "author_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_evidence_page": 1

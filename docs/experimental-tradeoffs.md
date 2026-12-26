@@ -611,3 +611,155 @@
 **数据 → 画法：** 对照图明确实验分组和约束、共同分母与聚合方式；对不同语言或工具链的结果做语义等价性说明，而非简单排名。 对读 [CHERI-SIMT 的单 SM 评估系统](../gallery/papers/asplos-2026-naylor.md#f9)。
 
 </details>
+
+<a id="sandwich-f2"></a>
+## 原图卡：Sandwich F2｜分阶段性能计数器的雷达图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两个阶段、两种模型和三种批量的七轴性能计数器雷达图](../experimental/assets/dac-2026-sandwich-F2.png)](../experimental/assets/dac-2026-sandwich-F2.png)
+
+**F2，物理 p2，DAC 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sandwich.md#sandwich-f2) · [原文](https://i.cs.hku.hk/~cwu/papers/jtzhao-dac26.pdf#page=2)。
+
+**先看图：** 两张雷达图相同方向的1.0是否代表相同绝对值？面积是否可当成整体性能？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.1：双路Xeon Platinum 8275CL（每路24核、2个NUMA节点），用NUMA-aware vLLM运行BF16 Llama3.2-1B/3B，ShareGPT请求 batch1、4、16。七轴计数器包括IPC、每千指令LLC load、DTLB Miss 比率、远端访问比、内存控制器 load、不均衡、bus cycles。每阶段雷达图旁标有不同轴刻度：IPC约1.14 vs0.261，BUSPKI约12.1 vs39.7；归一化圆同位置不代表相同原始值，正文认为prefill更计算受限而decode更偏内存，下结论须结合各轴原始单位。面积没有可解释的共同单位，图不能测出模型的端到端速度。
+
+**数据 → 画法：** 多维特征用雷达图仅作模式比较，双面板应优先使用共同归一化参照或补充原始数值；定量比较推荐分面点图。 对读 [Sandwich 的执行图切换与 CPU 拓扑抽象](../gallery/papers/dac-2026-sandwich.md#图号导航)。
+
+</details>
+
+<a id="sandwich-f3"></a>
+## 原图卡：Sandwich F3｜核数相同而拓扑不同的延迟比较
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Kunpeng 五种核分配策略与EPYC四种TP划分的端到端延迟并列柱](../experimental/assets/dac-2026-sandwich-F3.png)](../experimental/assets/dac-2026-sandwich-F3.png)
+
+**F3，物理 p3，DAC 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sandwich.md#sandwich-f3) · [原文](https://i.cs.hku.hk/~cwu/papers/jtzhao-dac26.pdf#page=3)。
+
+**先看图：** 图中最小柱196.63秒与另一面板383.12秒可以直接比较硬件优劣吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3：Kunpeng-920有8 NUMA节点、192核，SC-RM每4核去掉1核以及NUMA-RM去掉相同数量但集中在节点末尾，图示196.63s、197.75s；Fast/Slow NUMA图示283.6/300.62s，而正文Fast约283.5s，保留图上标注。右图EPYC7H12 TP-8 为383.12s，TP-16为639.05s，但左右是不同平台与配置，不是统一对照的硬件排名。SC-RM与NUMA-RM更适合观察相同核数时拓扑位置的差异，不能从此估算任意核数的性能。
+
+**数据 → 画法：** 分类方案用绝对秒数并列柱，匹配核数的比较要显示具体分配策略；跨平台分面且标清纵轴范围。 对读 [Sandwich 的执行图切换与 CPU 拓扑抽象](../gallery/papers/dac-2026-sandwich.md#图号导航)。
+
+</details>
+
+<a id="sandwich-f4"></a>
+## 原图卡：Sandwich F4｜单线程局部最优与多线程整体最优
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![单线程/多线程 GFLOPS 对照柱及双块尺寸的三维响应面](../experimental/assets/dac-2026-sandwich-F4.png)](../experimental/assets/dac-2026-sandwich-F4.png)
+
+**F4，物理 p3，DAC 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sandwich.md#sandwich-f4) · [原文](https://i.cs.hku.hk/~cwu/papers/jtzhao-dac26.pdf#page=3)。
+
+**先看图：** 峰值单线程配置是否就是总体多线程的最快配置？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3 Observation #3：底层搜索得到(64,96,576)，正文元组顺序 bM,bN,bK，图例则按 bM,bK,bN 标号；单线程性能最高但只利用24/32线程。两个相同代价模型的尺寸组合表现不同，总体最优(64,144,576)与单线程不同。右侧3D响应面显示 bM、bN 联合改变的GFLOPS，未把颜色作为第三个可独立指标；不是整个LLM的吞吐率。
+
+**数据 → 画法：** 对相同候选同时给单线程和全配置性能，扫描双参数时用响应面或热图；图例必须固定元组顺序。 对读 [Sandwich 的执行图切换与 CPU 拓扑抽象](../gallery/papers/dac-2026-sandwich.md#图号导航)。
+
+</details>
+
+<a id="sandwich-f7"></a>
+## 原图卡：Sandwich F7｜SLO严格程度与满足率曲线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两个模型三平台的90% SLO满足率阈值扫描六面板](../experimental/assets/dac-2026-sandwich-F7.png)](../experimental/assets/dac-2026-sandwich-F7.png)
+
+**F7，物理 p6，DAC 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sandwich.md#sandwich-f7) · [原文](https://i.cs.hku.hk/~cwu/papers/jtzhao-dac26.pdf#page=6)。
+
+**先看图：** 图中90%横线对应的是第90百分位延迟，还是90%请求满足SLO？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.1–8.2：单请求场景使用顺序采样ShareGPT序列（图中两模型都标ShareGPT）；横轴SLO Scale从宽松向严格递减（每面板刻度不同），纵轴SLO attainment为百分比。水平虚线90%是达标率目标，垂直线标各系统满足该目标的尺度。以EPYC右侧为例3.47/0.78≈4.45是可承受SLO尺度之比，而非每个请求延迟加速4.45倍；8275CL右图2.04/0.60=3.40。没有从相对尺度推定绝对毫秒数。
+
+**数据 → 画法：** 阈值扫描用折线与目标水平线/交点垂线；标明严格方向及尺度参照，不把达标率、P90与延迟倍率混用。 对读 [Sandwich 的执行图切换与 CPU 拓扑抽象](../gallery/papers/dac-2026-sandwich.md#图号导航)。
+
+</details>
+
+<a id="sandwich-f8"></a>
+## 原图卡：Sandwich F8｜跨平台输出token绝对吞吐
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两个模型四CPU平台的多个系统输出 token/s 分组柱](../experimental/assets/dac-2026-sandwich-F8.png)](../experimental/assets/dac-2026-sandwich-F8.png)
+
+**F8，物理 p6，DAC 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sandwich.md#sandwich-f8) · [原文](https://i.cs.hku.hk/~cwu/papers/jtzhao-dac26.pdf#page=6)。
+
+**先看图：** 2.01×平均吞吐提升是否说明每个平台每种模型都提升两倍？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.1–8.2：单请求 serving，F8左为 Llama-1.3b/ShareGPT，右为 Llama3-8b/LMsys-Chat（不同于F7右图标的ShareGPT）；横轴四平台及指令集，纵轴token/s，左右范围约30和8不能直接按柱高比较。作者报告相较 vendor/open-source 方案的平均2.01×，并非所有配置一律2.01×。§8.1 在支持AVX512的CPU使用BF16，其余AVX2/Kunpeng用FP32，不把平台比较解释成等精度、等资源的芯片对照。
+
+**数据 → 画法：** 跨平台与模型的绝对吞吐用分面并列柱，标明精度、负载和单位；汇总加速同时保留逐平台原始值。 对读 [Sandwich 的执行图切换与 CPU 拓扑抽象](../gallery/papers/dac-2026-sandwich.md#图号导航)。
+
+</details>
+
+<a id="sandwich-f9"></a>
+## 原图卡：Sandwich F9｜请求到达率、SLO达标与双延迟限制
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两个模型平台的SLO满足率和P90 TTFT、TPOT随请求率变化的四组曲线](../experimental/assets/dac-2026-sandwich-F9.png)](../experimental/assets/dac-2026-sandwich-F9.png)
+
+**F9，物理 p6，DAC 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sandwich.md#sandwich-f9) · [原文](https://i.cs.hku.hk/~cwu/papers/jtzhao-dac26.pdf#page=6)。
+
+**先看图：** 能否从P90 TPOT到阈值的交点直接得到同时满足全部SLO的goodput？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.1–8.2：批处理请求按Poisson到达、vLLM默认批调度；Gold6151 Llama160m与Gold6230 Llama1.3b两组。上部达标率与下部P90 TTFT/TPOT是不同统计量；下图的两条延迟阈值均需考虑。作者报告可同时满足TPOT与TTFT要求的请求率1.84、0.92/s（下图标注），上图90%达标线的标注约1.83、0.82/s；保留不同图上的读数，不替换为同一个goodput。原vLLM在正文叙述持续不能满足TTFT需求；缺失后续点并不能当作零时延或零请求。
+
+**数据 → 画法：** 多条件SLO实验把阈值达标率和分别的P90时延分面共享请求率，写明为何交点判据可能不同，不能只读一项。 对读 [Sandwich 的执行图切换与 CPU 拓扑抽象](../gallery/papers/dac-2026-sandwich.md#图号导航)。
+
+</details>
+
+<a id="sandwich-f10"></a>
+## 原图卡：Sandwich F10｜平台最优配置的两项优化使用比例
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三种CPU平台的双层圆环，分别表示Remove与Group的Used/Not Used比例](../experimental/assets/dac-2026-sandwich-F10.png)](../experimental/assets/dac-2026-sandwich-F10.png)
+
+**F10，物理 p6，DAC 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sandwich.md#sandwich-f10) · [原文](https://i.cs.hku.hk/~cwu/papers/jtzhao-dac26.pdf#page=6)。
+
+**先看图：** 100%表示所有CPU核心被使用，还是所有被归入这项统计的配置采用该优化？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.2 Findings讨论160M、1.3B、3B、8B模型的最优服务配置组成：Remove为核心减少、Group含非NUMA划分或核子簇分组。内外两圈由实色与斜线、Used/Not Used颜色区分，表示策略是否被选用的分布，不是机器核心占有率、内存份额或运行时占比。文中称Intel 8272（图标）对这些策略需求较少，AMD与Kunpeng的子簇结构使之更重要。样本仅列4种模型，图没有明确逐圈分母及重复方案加权，不能自行反推样本计数；§8.1平台列表写8272CL，F2等却写8275CL，不强行统一。
+
+**数据 → 画法：** 两项可同时采用的优化分别给采用率，不堆成单一100%；若用双圆环应直接标每圈含义及分母，分组横向柱通常更易读。 对读 [Sandwich 的执行图切换与 CPU 拓扑抽象](../gallery/papers/dac-2026-sandwich.md#图号导航)。
+
+</details>
+
+<a id="sandwich-f11"></a>
+## 原图卡：Sandwich F11｜编译性能和搜索开销分开度量
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三平台不同编译器归一化核性能（误差线）及对数调优时间](../experimental/assets/dac-2026-sandwich-F11.png)](../experimental/assets/dac-2026-sandwich-F11.png)
+
+**F11，物理 p6，DAC 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-dac-2026-sandwich.md#sandwich-f11) · [原文](https://i.cs.hku.hk/~cwu/papers/jtzhao-dac26.pdf#page=6)。
+
+**先看图：** 调优更快三个数量级是否等于执行更快三个数量级？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.1、8.3：动态形状kernel性能以TVM为参照，左图虚线1.0、柱带误差线，但图注未明确误差线的统计定义，不自行指定置信区间。右图为调优耗时秒、对数轴10^2–10^7；TVM的黑色高柱和一众方法的核性能不是同一单位。作者讨论性能与TVM相当而调优显著减小、相对Roller调优效率提升；这些是编译工具开销，不是单请求推理速度。各平台及模型范围须保留。
+
+**数据 → 画法：** 成对展示性能与调优成本，用独立坐标和统一方法顺序；误差线写统计量，数量级只归于时间指标。 对读 [Sandwich 的执行图切换与 CPU 拓扑抽象](../gallery/papers/dac-2026-sandwich.md#图号导航)。
+
+</details>

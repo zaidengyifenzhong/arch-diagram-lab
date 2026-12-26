@@ -8,6 +8,8 @@
 
 版本许可依据：[来源](https://i.cs.hku.hk/~cwu/papers/jtzhao-dac26.pdf#page=1)。源PDF SHA256：`fbfdbb92fe29b3860cbf7012df097e6129f6a466bb965c6bf3b266ac50304409`。PDF不随库分发。
 
+同源实验轨：[F2 prefill/decode特征](../../docs/experimental-tradeoffs.md#sandwich-f2) · [F3 拓扑分配](../../docs/experimental-tradeoffs.md#sandwich-f3) · [F4 kernel尺寸搜索](../../docs/experimental-tradeoffs.md#sandwich-f4) · [F7–F9 服务性能](../../docs/experimental-tradeoffs.md#sandwich-f7) · [F10–F11 策略分布与编译代价](../../docs/experimental-tradeoffs.md#sandwich-f10)。全篇编号 F1–F11 已分类：3张非实验图、8张实验原图。
+
 ## 图号导航
 
 [F1](#f1) · [F5](#f5) · [F6](#f6)
@@ -45,6 +47,8 @@ S1 从硬件信息解析基本 TopoTree，经探索和解释生成共享并行�
 修改说明：Cropped from the author-hosted DAC 2026 formatted paper and rasterized at 240 dpi; captions excluded and diagram content unchanged.
 
 ## F6
+
+[对读 F3](../../docs/experimental-tradeoffs.md#sandwich-f3) 的相同核数不同位置的延迟，[F10](../../docs/experimental-tradeoffs.md#sandwich-f10) 的最优配置采用比例。
 
 **非实验图 · 硬件层次到树变换再到配置的抽象映射**
 
