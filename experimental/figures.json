@@ -6822,6 +6822,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§V-C.3与图注分别定义每组柱为32、128、512 entries的读/写请求队列。纵轴是目标模拟执行周期（×10^7）；紫色等待是总执行周期的一部分，柱的外缘表示总周期，不应再叠加紫色。论文所说的 stall 是阵列等待scratchpad数据的周期；它不等于宿主程序的运行秒数或全部访存延迟。F9的层级带宽也不能直接推出F10的端到端周期。"
+    },
+    {
+      "id": "arxiv-2025-scalesim-v3-f5",
+      "source_id": "arxiv-2025-scalesim-v3",
+      "figure": "F5",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2025-scalesim-v3-F5.png",
+      "sha256": "68b1c9021a33602b1d422e991b9415dc561338428edc99c02a1687c62075c175",
+      "width": 1518,
+      "height": 1008,
+      "crop_box_pdf_points": [
+        311,
+        49,
+        564,
+        217
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-C、IX-B：ResNet-18的1:4、2:4和4:4是每M个元素中保留N个非零值的比例（4:4是稠密参照），横轴片上内存kB，纵轴含内存等待的模拟目标周期（对数），不是宿主耗时。IX-B以250k周期为约束，文本比较稠密约3 MB与2:4约768 kB；图标注(3072.02,249836.17)及(768.00,203626.50)，不是两点周期完全相等，也不是面积测量。图注及相应段落未说明伸展竖线的统计定义，不把它读成置信区间。"
+    },
+    {
+      "id": "arxiv-2025-scalesim-v3-f7",
+      "source_id": "arxiv-2025-scalesim-v3",
+      "figure": "F7",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2025-scalesim-v3-F7.png",
+      "sha256": "2a4cbeeb0b6a2bbbee9a0516a5399e106b2c2a626dbe66bc237b2e7491fb67ab",
+      "width": 1518,
+      "height": 768,
+      "crop_box_pdf_points": [
+        48,
+        48,
+        301,
+        176
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-C与F6：按ResNet-18层比较稠密值区与三种N:M密度下的非零滤波器和元数据储量，纵轴以words为单位，科学计数倍率10^6。每种稀疏方案的总储量应读该柱两个分量之和。这里是模拟配置的数据表示容量，不是DRAM流量、时延或真实内存芯片容量，不能把元数据省略。"
+    },
+    {
+      "id": "arxiv-2025-scalesim-v3-f8",
+      "source_id": "arxiv-2025-scalesim-v3",
+      "figure": "F8",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2025-scalesim-v3-F8.png",
+      "sha256": "2ba75b24d805a3e02ed1bc2fd05158a856196b8318ca84ec6db7e9f25d98a696",
+      "width": 1518,
+      "height": 846,
+      "crop_box_pdf_points": [
+        48,
+        205,
+        301,
+        346
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-C：第一组同时改变阵列4×4、8×8、16×16、32×32且块大小等于阵列维度；第二组固定32×32并改块大小M=4/8/16/32。横轴是各M下N:M的枚举点，间隔不能视为统一连续密度，纵轴计算周期对数，给定ViT前馈层情况。对两组需按相同密度、模型及其他配置做局部对比；图不是硬件运行实测也不证明独立控制其他因素后的因果。"
+    },
+    {
+      "id": "arxiv-2025-scalesim-v3-f12",
+      "source_id": "arxiv-2025-scalesim-v3",
+      "figure": "F12",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2025-scalesim-v3-F12.png",
+      "sha256": "5dbbf0d8e619eb56f84cfe1066e888ae745d8106a312ce69cd3a2a0c9f69cf25",
+      "width": 1524,
+      "height": 570,
+      "crop_box_pdf_points": [
+        310,
+        36,
+        564,
+        131
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-B：128×128阵列下ResNet18，三种数据流、带宽64/128/256/512/1024和bank数1/2/4/8/16。纵轴Slowdown vs BW model，以v2仅带宽建模为参照；图以0表示相对无差异，负柱不是负延迟，表示该有符号相对指标低于参照。正文没有明确写出作图归一化差值公式，不自行断言精确百分比。每个面板纵轴范围不同；在相同带宽、数据流中比较bank数量，而不是将其当成增加总带宽的实验。"
+    },
+    {
+      "id": "arxiv-2025-scalesim-v3-f13",
+      "source_id": "arxiv-2025-scalesim-v3",
+      "figure": "F13",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2025-scalesim-v3-F13.png",
+      "sha256": "1912e8ade116eff0e8df889b32290e6b78bc2cce5b14e63e4d0147e0a505cf73",
+      "width": 1524,
+      "height": 570,
+      "crop_box_pdf_points": [
+        310,
+        171,
+        564,
+        266
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-B同样128×128阵列和布局／理想带宽模型对比，但工作负载改为ViT。图中IS与OS在高带宽档位多处接近0，WS低档位出现负柱；不能理解为实际零请求或负周期。相较[F12](experimental-sensitivity-reliability.md#scale-sim-v3-f12)，各面板y轴量程独立；跨负载的相对差异不能推断两者绝对延迟。正文以给定带宽下更多bank改善访问灵活性解释差异，不证明所有负载绝对单调。"
+    },
+    {
+      "id": "arxiv-2025-scalesim-v3-f15",
+      "source_id": "arxiv-2025-scalesim-v3",
+      "figure": "F15",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2025-scalesim-v3-F15.png",
+      "sha256": "d00531a78d1eabc990223bb1a52b5a2e766021b32652278dca21fc9fae2909b5",
+      "width": 1518,
+      "height": 618,
+      "crop_box_pdf_points": [
+        48,
+        48,
+        301,
+        151
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII-E、VIII：五个阵列尺寸面板按三种工作负载及OS、WS、IS分组，y轴为目标加速器能耗mJ，各面板量程不同（如128×128到50 mJ，64×64到25 mJ）。作者根据SCALE-Sim的action counts送入Accelergy估算能耗；不是运行模拟器的主机耗电，也不是每个阵列的独立芯片实测。正文描述OS多数情况下较优、WS与IS偏好随阵列尺寸变化；需结合性能周期与EDP才可选总体方案。Table III是另一个有限配置的模型验证，不让F15变成实测。"
     }
   ],
   "sources": {
@@ -8134,8 +8248,8 @@
       "url": "https://arxiv.org/pdf/2504.15377v2",
       "bytes": 1820133,
       "sha256": "17a9efe1631719312431252cd4055035fb6f2c02dadcb4191756f3f623139e58",
-      "license_evidence": "Version page https://arxiv.org/abs/2504.15377v2 explicitly links CC BY 4.0; F3/F9/F10 charts, captions and §§III-A, V-B/C reviewed, no separate third-party art credit or exception observed.",
-      "modifications": "Whole F3, F9, F10 individually cropped at 432 dpi; axes, legends, data symbols, panel labels and connecting lines preserved; captions omitted; no redraw.",
+      "license_evidence": "Version page https://arxiv.org/abs/2504.15377v2 explicitly links CC BY 4.0; F3/F9/F10 charts, captions and §§III-A, V-B/C reviewed, no separate third-party art credit or exception observed. For F5/F7/F8/F12/F13/F15 exact v2 CC BY 4.0 source, figure artwork, caption and related sections checked; no separately credited artwork.",
+      "modifications": "Whole F3, F9, F10 individually cropped at 432 dpi; axes, legends, data symbols, panel labels and connecting lines preserved; captions omitted; no redraw. Complete F5/F7/F8/F12/F13/F15 cropped at 432 dpi, retaining axes, legend and tick labels, omitting main captions; no redraw/recolor.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

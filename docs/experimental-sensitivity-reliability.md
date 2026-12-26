@@ -326,3 +326,79 @@
 **数据 → 画法：** 工作负载层次明显时保留逐层柱而非只报全网平均；同配置配色，并指出哪些层不再从额外资源获益。 跨论文对读 [Ramulator 2.0 的接口与实现边界](design-organization.md#ramulator2-interface-implementation)，不声称两篇使用完全一致的版本或配置。
 
 </details>
+
+<a id="scale-sim-v3-f5"></a>
+## 原图卡：SCALE-Sim v3：片上容量、稀疏度与目标模拟周期
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SCALE-Sim v3 F5：三种N:M和容量扫描，周期为对数轴，标注两处接近周期阈值的点。](../experimental/assets/arxiv-2025-scalesim-v3-F5.png)](../experimental/assets/arxiv-2025-scalesim-v3-F5.png)
+
+**F5，物理 p5，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#scale-sim-v3-f5) · [原文](https://arxiv.org/pdf/2504.15377v2#page=5)。
+
+**先看图：** 降低N与增加SRAM分别改变什么？误差竖线可以直接当作95%置信区间吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-C、IX-B：ResNet-18的1:4、2:4和4:4是每M个元素中保留N个非零值的比例（4:4是稠密参照），横轴片上内存kB，纵轴含内存等待的模拟目标周期（对数），不是宿主耗时。IX-B以250k周期为约束，文本比较稠密约3 MB与2:4约768 kB；图标注(3072.02,249836.17)及(768.00,203626.50)，不是两点周期完全相等，也不是面积测量。图注及相应段落未说明伸展竖线的统计定义，不把它读成置信区间。
+
+**数据 → 画法：** 目标周期跨度大时用对数纵轴；标出可行阈值和候选点，定义误差线，避免把容量减少直接称为芯片面积节省。 对读 [同版本硬件抽象与存储表示](design-data-paths.md#scale-sim-v3-target-mapping)。
+
+</details>
+
+<a id="scale-sim-v3-f8"></a>
+## 原图卡：SCALE-Sim v3：块大小与阵列尺寸分离的非等距参数扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SCALE-Sim v3 F8：不同ViT模型、两类PE阵列设置以及4至32的块大小和N:M比例点图。](../experimental/assets/arxiv-2025-scalesim-v3-F8.png)](../experimental/assets/arxiv-2025-scalesim-v3-F8.png)
+
+**F8，物理 p6，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#scale-sim-v3-f8) · [原文](https://arxiv.org/pdf/2504.15377v2#page=6)。
+
+**先看图：** 第二组点的改进是否只由更大PE阵列造成？横轴每个类别是否代表相同密度增量？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-C：第一组同时改变阵列4×4、8×8、16×16、32×32且块大小等于阵列维度；第二组固定32×32并改块大小M=4/8/16/32。横轴是各M下N:M的枚举点，间隔不能视为统一连续密度，纵轴计算周期对数，给定ViT前馈层情况。对两组需按相同密度、模型及其他配置做局部对比；图不是硬件运行实测也不证明独立控制其他因素后的因果。
+
+**数据 → 画法：** 将两种控制变量方案成对标注，分面保留块大小和阵列维度；参数步长不等时用真实数值轴或明确类别间距。 对读 [同版本硬件抽象与存储表示](design-data-paths.md#scale-sim-v3-target-mapping)。
+
+</details>
+
+<a id="scale-sim-v3-f12"></a>
+## 原图卡：SCALE-Sim v3：ResNet18布局模型相对带宽模型的有符号差异
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SCALE-Sim v3 F12：IS、WS、OS三面板，带宽档位下不同bank数的有符号柱。](../experimental/assets/arxiv-2025-scalesim-v3-F12.png)](../experimental/assets/arxiv-2025-scalesim-v3-F12.png)
+
+**F12，物理 p8，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#scale-sim-v3-f12) · [原文](https://arxiv.org/pdf/2504.15377v2#page=8)。
+
+**先看图：** 为什么有负柱？三个面板的柱高可以直接跨图比较吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-B：128×128阵列下ResNet18，三种数据流、带宽64/128/256/512/1024和bank数1/2/4/8/16。纵轴Slowdown vs BW model，以v2仅带宽建模为参照；图以0表示相对无差异，负柱不是负延迟，表示该有符号相对指标低于参照。正文没有明确写出作图归一化差值公式，不自行断言精确百分比。每个面板纵轴范围不同；在相同带宽、数据流中比较bank数量，而不是将其当成增加总带宽的实验。
+
+**数据 → 画法：** 配对比较相对基准时显示零线和正负；分面轴范围不同需明确标注，写清差值定义及参照。 对读 [同版本硬件抽象与存储表示](design-data-paths.md#scale-sim-v3-target-mapping)。
+
+</details>
+
+<a id="scale-sim-v3-f13"></a>
+## 原图卡：SCALE-Sim v3：ViT布局敏感性与ResNet18的条件对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SCALE-Sim v3 F13：ViT下IS、WS、OS三面板，bank数与带宽扫描，有正、负和近零柱。](../experimental/assets/arxiv-2025-scalesim-v3-F13.png)](../experimental/assets/arxiv-2025-scalesim-v3-F13.png)
+
+**F13，物理 p8，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#scale-sim-v3-f13) · [原文](https://arxiv.org/pdf/2504.15377v2#page=8)。
+
+**先看图：** ViT和ResNet18都增加bank，为什么不宜把两图目测柱高作为绝对性能比较？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-B同样128×128阵列和布局／理想带宽模型对比，但工作负载改为ViT。图中IS与OS在高带宽档位多处接近0，WS低档位出现负柱；不能理解为实际零请求或负周期。相较[F12](experimental-sensitivity-reliability.md#scale-sim-v3-f12)，各面板y轴量程独立；跨负载的相对差异不能推断两者绝对延迟。正文以给定带宽下更多bank改善访问灵活性解释差异，不证明所有负载绝对单调。
+
+**数据 → 画法：** 同类负载比较用共同单位、基线与共享纵轴；若独立纵轴，提供精确数值或注明范围。 对读 [同版本硬件抽象与存储表示](design-data-paths.md#scale-sim-v3-target-mapping)。
+
+</details>

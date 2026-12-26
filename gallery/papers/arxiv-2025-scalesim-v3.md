@@ -6,7 +6,7 @@
 
 [精确 PDF](https://arxiv.org/pdf/2504.15377v2) · [版本与许可声明](https://arxiv.org/abs/2504.15377v2) · [DOI](https://doi.org/10.48550/arXiv.2504.15377)。13页，1,820,133 字节，SHA-256 `17a9efe1631719312431252cd4055035fb6f2c02dadcb4191756f3f623139e58`；PDF不随库发布。
 
-F1为总体目标硬件与工具的组合示意，含图标，本次仅给[原文物理p2](https://arxiv.org/pdf/2504.15377v2#page=2)，未将独立图形来源不明的整图复制进库。F3/F9/F10同版本实验图另见[实验轨](../../docs/experimental-cost-continued.md#scale-sim-v3-f3)。
+F1为总体目标硬件与工具的组合示意，含图标，本次仅给[原文物理p2](https://arxiv.org/pdf/2504.15377v2#page=2)，未将独立图形来源不明的整图复制进库。同版本 F3/F5/F7/F8/F9/F10/F12/F13/F15 共9张实验图另见[实验轨入口](../../docs/experimental-cost-continued.md#scale-sim-v3-f3)。F14含操作类型翻译表与数值YAML示例，仅给[原文物理p9](https://arxiv.org/pdf/2504.15377v2#page=9)，不作为纯机制整图。
 
 ## F2
 

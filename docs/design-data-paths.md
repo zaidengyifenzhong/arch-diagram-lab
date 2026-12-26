@@ -302,7 +302,7 @@ F1解释对象与表示，F2解释任务，F8解释颜色这一逻辑字段。�
 <a id="scale-sim-v3-target-mapping"></a>
 ## 112. SCALE-Sim v3：从目标阵列的分区、共享存储到逻辑地址映射
 
-先看[原文F1](https://arxiv.org/pdf/2504.15377v2#page=2)中绿色目标加速器与右侧 workload、mapping、report 的工具流程，再用 F2、F4、F11 解释被模拟系统的特定抽象层。对读同版[F3 分区代价](experimental-cost-continued.md#scale-sim-v3-f3)、[F9 DRAM吞吐](experimental-sensitivity-reliability.md#scale-sim-v3-f9)、[F10 队列等待](experimental-components-continued.md#scale-sim-v3-f10)。
+先看[原文F1](https://arxiv.org/pdf/2504.15377v2#page=2)中绿色目标加速器与右侧 workload、mapping、report 的工具流程，再用 F2、F4、F11 解释被模拟系统的特定抽象层。对读同版[F3 分区代价](experimental-cost-continued.md#scale-sim-v3-f3)、[F9 DRAM吞吐](experimental-sensitivity-reliability.md#scale-sim-v3-f9)、[F10 队列等待](experimental-components-continued.md#scale-sim-v3-f10)。继续同源对读[F5 容量与周期](experimental-sensitivity-reliability.md#scale-sim-v3-f5)、[F7 稀疏值与元数据](experimental-components-continued.md#scale-sim-v3-f7)、[F8 块大小](experimental-sensitivity-reliability.md#scale-sim-v3-f8)、[F12/F13 布局相对差异](experimental-sensitivity-reliability.md#scale-sim-v3-f12)及[F15 估算能耗](experimental-cost-continued.md#scale-sim-v3-f15)。
 
 ### F2：同一核阵列的空间与时空维度划分
 

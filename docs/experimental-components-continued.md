@@ -533,3 +533,22 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 对层内等待占比同时关心绝对执行代价时，用共同零点的总量柱加内含分量颜色，明确总量包含分量；容量条件宜直接标在每组三柱下方。 跨论文对读 [Ramulator 2.0 的接口与实现边界](design-organization.md#ramulator2-interface-implementation)，不声称两篇使用完全一致的版本或配置。
 
 </details>
+
+<a id="scale-sim-v3-f7"></a>
+## 原图卡：SCALE-Sim v3：压缩后的值与元数据必须一起计量
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SCALE-Sim v3 F7：逐层密集存储参照及1:4、2:4、3:4值区和元数据分量。](../experimental/assets/arxiv-2025-scalesim-v3-F7.png)](../experimental/assets/arxiv-2025-scalesim-v3-F7.png)
+
+**F7，物理 p6，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#scale-sim-v3-f7) · [原文](https://arxiv.org/pdf/2504.15377v2#page=6)。
+
+**先看图：** 同一种颜色的滤波器值段高度能代表稀疏方案全部存储吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-C与F6：按ResNet-18层比较稠密值区与三种N:M密度下的非零滤波器和元数据储量，纵轴以words为单位，科学计数倍率10^6。每种稀疏方案的总储量应读该柱两个分量之和。这里是模拟配置的数据表示容量，不是DRAM流量、时延或真实内存芯片容量，不能把元数据省略。
+
+**数据 → 画法：** 逐层总容量用分组堆叠柱，稠密基线独立颜色，值和元数据使用同色系区分；同时报告word位宽或解释归一化单位。 对读 [同版本硬件抽象与存储表示](design-data-paths.md#scale-sim-v3-target-mapping)。
+
+</details>

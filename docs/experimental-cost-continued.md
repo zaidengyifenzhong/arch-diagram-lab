@@ -438,3 +438,22 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 **数据 → 画法：** 用形状区分策略、细连线连接同条件配对，若分面切换优化目标，标题与图注都说明最佳点的判据；不要按跨条件最左点选通用最优。 跨论文对读 [Ramulator 2.0 的接口与实现边界](design-organization.md#ramulator2-interface-implementation)，不声称两篇使用完全一致的版本或配置。
 
 </details>
+
+<a id="scale-sim-v3-f15"></a>
+## 原图卡：SCALE-Sim v3：阵列尺寸和数据流的模型能耗分面
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SCALE-Sim v3 F15：128×128到8×8五种阵列，每组RCNN、ResNet50、ViT三条数据流能耗。](../experimental/assets/arxiv-2025-scalesim-v3-F15.png)](../experimental/assets/arxiv-2025-scalesim-v3-F15.png)
+
+**F15，物理 p10，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#scale-sim-v3-f15) · [原文](https://arxiv.org/pdf/2504.15377v2#page=10)。
+
+**先看图：** 每个小面板最高的柱是否具有相同能耗？图里是不是仿真工具自身的耗电？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII-E、VIII：五个阵列尺寸面板按三种工作负载及OS、WS、IS分组，y轴为目标加速器能耗mJ，各面板量程不同（如128×128到50 mJ，64×64到25 mJ）。作者根据SCALE-Sim的action counts送入Accelergy估算能耗；不是运行模拟器的主机耗电，也不是每个阵列的独立芯片实测。正文描述OS多数情况下较优、WS与IS偏好随阵列尺寸变化；需结合性能周期与EDP才可选总体方案。Table III是另一个有限配置的模型验证，不让F15变成实测。
+
+**数据 → 画法：** 多硬件尺寸的能耗分组柱需共享量程或明确独立刻度；与延迟/EDP并列呈现并注明估算方法，避免只凭图形高度挑架构。 对读 [同版本硬件抽象与存储表示](design-data-paths.md#scale-sim-v3-target-mapping)。
+
+</details>
