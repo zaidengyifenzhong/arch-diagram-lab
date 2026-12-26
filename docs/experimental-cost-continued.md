@@ -419,3 +419,22 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 **数据 → 画法：** 将局部策略消融的效果按设备或测试类型分面板，保留绝对单位与各自基线；不要把消融机制的两个实现说成启用与禁用整体组件。 另见 [正式版的架构图导读](../catalog/README.md#reading-guide-atc2025-asterinas)，其物理页与预印本不同。
 
 </details>
+
+<a id="scale-sim-v3-f3"></a>
+## 原图卡：SCALE-Sim v3：同配置多种划分的周期／容量权衡
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SCALE-Sim v3 F3：双对数散点与同配置连接线，分别按计算周期和内存占用优化。](../experimental/assets/arxiv-2025-scalesim-v3-F3.png)](../experimental/assets/arxiv-2025-scalesim-v3-F3.png)
+
+**F3，物理 p4，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#scale-sim-v3-f3) · [原文](https://arxiv.org/pdf/2504.15377v2#page=4)。
+
+**先看图：** 同一条细线是否代表随时间执行的过程？两个分面的 Best Partition 有相同定义吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III-A场景取M/N/K三维各3种大小，总计27种GEMM工作量，阵列边长8/16/32，scale-out核数16/32/64。连线连接相同工作量、阵列大小、核数的不同划分；(a)先按计算周期优化Pr/Pc，再比较所连三点的内存占用；(b)先按内存占用优化，再比较计算周期。空心圆标出同条件下相应最佳点，横纵均对数。不是运行时间轨迹或全局Pareto前沿，也不是实物芯片测量。
+
+**数据 → 画法：** 用形状区分策略、细连线连接同条件配对，若分面切换优化目标，标题与图注都说明最佳点的判据；不要按跨条件最左点选通用最优。 跨论文对读 [Ramulator 2.0 的接口与实现边界](design-organization.md#ramulator2-interface-implementation)，不声称两篇使用完全一致的版本或配置。
+
+</details>

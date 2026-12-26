@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **356 张实验原图（63 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **359 张实验原图（64 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,9 +10,9 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/atc2025-asterinas-F7.png" alt="Asterinas F7：OSTD TCB与非TCB代码量增长，实线点与虚线预测延伸到2027。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/osdi2026-bodega-F7.png" alt="Bodega F7：两种五节点网络，WAN CloudLab 和 GEO 模拟网络，边标注双节点 RTT。" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/atc2025-asterinas-F5.png" alt="Asterinas F5：Nginx文件大小、Redis操作、SQLite测试编号，三组系统配置对照。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/isca-2026-grains-F16.png" alt="GRAINS F16：SSD-G4/G5各三种读段规模、GMean与五种累积配置，含超出轴范围的数值标注。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/atc2025-asterinas-F6.png" alt="Asterinas F6：动态映射与池化静态映射下块设备和网络设备带宽。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2025-scalesim-v3-F9.png" alt="SCALE-Sim v3 F9：ResNet18各层模拟带宽，1/2/4/8个DRAM通道对照。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2025-scalesim-v3-F10.png" alt="SCALE-Sim v3 F10：各模型三组请求队列容量与总周期内紫色等待周期。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2025-scalesim-v3-F3.png" alt="SCALE-Sim v3 F3：双对数散点与同配置连接线，分别按计算周期和内存占用优化。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -27,9 +27,9 @@
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
-- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：16 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：22 张完整原图。
-- [分解、消融与内部指标（续）](experimental-components-continued.md)：27 张完整原图。
+- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：17 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：23 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：28 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -1311,6 +1311,9 @@
 <a id="asterinas-f5"></a>
 [asterinas-f5](experimental-sensitivity-reliability.md#asterinas-f5)
 
+<a id="scale-sim-v3-f9"></a>
+[scale-sim-v3-f9](experimental-sensitivity-reliability.md#scale-sim-v3-f9)
+
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)
 
@@ -1376,6 +1379,9 @@
 
 <a id="asterinas-f6"></a>
 [asterinas-f6](experimental-cost-continued.md#asterinas-f6)
+
+<a id="scale-sim-v3-f3"></a>
+[scale-sim-v3-f3](experimental-cost-continued.md#scale-sim-v3-f3)
 
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)
@@ -1457,6 +1463,9 @@
 
 <a id="grains-f16"></a>
 [grains-f16](experimental-components-continued.md#grains-f16)
+
+<a id="scale-sim-v3-f10"></a>
+[scale-sim-v3-f10](experimental-components-continued.md#scale-sim-v3-f10)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

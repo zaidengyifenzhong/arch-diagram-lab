@@ -514,3 +514,22 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 累计消融要标明每一列启用的机制，若缺少独立组合应明确说明；比较面板时共享刻度或显式标出单位和上界，超界值标注而不是裁掉。 对读 [GRAINS F6 主机、SSD控制器与闪存die的边界](design-execution.md#grains-host-device)。
 
 </details>
+
+<a id="scale-sim-v3-f10"></a>
+## 原图卡：SCALE-Sim v3：总执行周期内的访存等待周期
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SCALE-Sim v3 F10：各模型三组请求队列容量与总周期内紫色等待周期。](../experimental/assets/arxiv-2025-scalesim-v3-F10.png)](../experimental/assets/arxiv-2025-scalesim-v3-F10.png)
+
+**F10，物理 p7，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#scale-sim-v3-f10) · [原文](https://arxiv.org/pdf/2504.15377v2#page=7)。
+
+**先看图：** 浅色总周期与紫色stall周期能相加吗？三个柱在图例没有写的条件是什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-C.3与图注分别定义每组柱为32、128、512 entries的读/写请求队列。纵轴是目标模拟执行周期（×10^7）；紫色等待是总执行周期的一部分，柱的外缘表示总周期，不应再叠加紫色。论文所说的 stall 是阵列等待scratchpad数据的周期；它不等于宿主程序的运行秒数或全部访存延迟。F9的层级带宽也不能直接推出F10的端到端周期。
+
+**数据 → 画法：** 对层内等待占比同时关心绝对执行代价时，用共同零点的总量柱加内含分量颜色，明确总量包含分量；容量条件宜直接标在每组三柱下方。 跨论文对读 [Ramulator 2.0 的接口与实现边界](design-organization.md#ramulator2-interface-implementation)，不声称两篇使用完全一致的版本或配置。
+
+</details>

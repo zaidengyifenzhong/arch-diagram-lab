@@ -9,6 +9,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **SCALE-Sim v3：逐层内存吞吐随DRAM通道变化**<br>[<img src="../experimental/assets/arxiv-2025-scalesim-v3-F9.png" alt="SCALE-Sim v3 F9：ResNet18各层模拟带宽，1/2/4/8个DRAM通道对照。" width="260">](../experimental/assets/arxiv-2025-scalesim-v3-F9.png)<br>[读法](experimental-sensitivity-reliability.md#scale-sim-v3-f9) · [署名](../experimental/README.md#scale-sim-v3-f9) | 工作负载层次明显时保留逐层柱而非只报全网平均；同配置配色，并指出哪些层不再从额外资源获益。 |
 | **Asterinas：同组系统在三个应用上的不同指标**<br>[<img src="../experimental/assets/atc2025-asterinas-F5.png" alt="Asterinas F5：Nginx文件大小、Redis操作、SQLite测试编号，三组系统配置对照。" width="260">](../experimental/assets/atc2025-asterinas-F5.png)<br>[读法](experimental-sensitivity-reliability.md#asterinas-f5) · [署名](../experimental/README.md#asterinas-f5) | 多个应用的指标、单位与优劣方向不同就分面板；让同一组配置共享图例，但不要把原始吞吐和延迟直接平均。 |
 | **Bodega：写比例、客户端地域与三种性能指标**<br>[<img src="../experimental/assets/osdi2026-bodega-F8.png" alt="Bodega F8：六面板比较 GEO/WAN 在10%、1%、0%写入下的归一化吞吐与读写延迟，含截断坐标和P99帽。" width="260">](../experimental/assets/osdi2026-bodega-F8.png)<br>[读法](experimental-sensitivity-reliability.md#bodega-f8) · [署名](../experimental/README.md#bodega-f8) | 先固定场景、写比例和客户端位置作小多图，再统一算法纹理、基准线和指标单位；有断轴须明确，避免将吞吐柱和P99延迟帽混成同一量纲。 |
 | **增加SSD数量时相对收益降低，是否意味着系统不扩展？**<br>[<img src="../experimental/assets/isca-2026-grains-F17.png" alt="GRAINS F17：SSD-G4/G5下1×或2×SSD、三种查询规模和GM的相对加速对照。" width="260">](../experimental/assets/isca-2026-grains-F17.png)<br>[读法](experimental-sensitivity-reliability.md#grains-f17) · [署名](../experimental/README.md#grains-f17) | 对资源扩展同时给绝对吞吐或时间，以及归一化基准；两个面板和两种资源组用明确配置标签，不把相对基准收益曲线当扩展效率。 |

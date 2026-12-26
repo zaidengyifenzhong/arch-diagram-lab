@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 63 篇、356 张实验原图：其中固定样本论文 22 篇／155 张，样本外 41 篇／201 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 64 篇、359 张实验原图：其中固定样本论文 22 篇／155 张，样本外 42 篇／204 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -4640,3 +4640,42 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F7图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F7以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="scale-sim-v3-f3"></a>
+## SCALE-Sim-v3 F3：SCALE-Sim v3：同配置多种划分的周期／容量权衡
+
+[原文物理 p4](https://arxiv.org/pdf/2504.15377v2#page=4) · [读图与统计边界](../docs/experimental-cost-continued.md#scale-sim-v3-f3)
+
+![SCALE-Sim v3 F3：双对数散点与同配置连接线，分别按计算周期和内存占用优化。](assets/arxiv-2025-scalesim-v3-F3.png)
+
+署名：Ritik Raj、Sarbartha Banerjee、Nikhil Chandra、Zishen Wan、Jianming Tong、Ananda Samajdar、Tushar Krishna。*SCALE-Sim v3: A modular cycle-accurate systolic accelerator simulator for end-to-end system analysis*。[arXiv DOI 10.48550/arXiv.2504.15377](https://doi.org/10.48550/arXiv.2504.15377)。样本外模拟器论文独立实验轨；13页 [arXiv:2504.15377v2](https://arxiv.org/abs/2504.15377v2) PDF，不混用正式会议版图号及许可。源文件 1,820,133 字节，SHA-256 `17a9efe1631719312431252cd4055035fb6f2c02dadcb4191756f3f623139e58`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F3图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F3以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="scale-sim-v3-f9"></a>
+## SCALE-Sim-v3 F9：SCALE-Sim v3：逐层内存吞吐随DRAM通道变化
+
+[原文物理 p7](https://arxiv.org/pdf/2504.15377v2#page=7) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#scale-sim-v3-f9)
+
+![SCALE-Sim v3 F9：ResNet18各层模拟带宽，1/2/4/8个DRAM通道对照。](assets/arxiv-2025-scalesim-v3-F9.png)
+
+署名：Ritik Raj、Sarbartha Banerjee、Nikhil Chandra、Zishen Wan、Jianming Tong、Ananda Samajdar、Tushar Krishna。*SCALE-Sim v3: A modular cycle-accurate systolic accelerator simulator for end-to-end system analysis*。[arXiv DOI 10.48550/arXiv.2504.15377](https://doi.org/10.48550/arXiv.2504.15377)。样本外模拟器论文独立实验轨；13页 [arXiv:2504.15377v2](https://arxiv.org/abs/2504.15377v2) PDF，不混用正式会议版图号及许可。源文件 1,820,133 字节，SHA-256 `17a9efe1631719312431252cd4055035fb6f2c02dadcb4191756f3f623139e58`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F9以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="scale-sim-v3-f10"></a>
+## SCALE-Sim-v3 F10：SCALE-Sim v3：总执行周期内的访存等待周期
+
+[原文物理 p7](https://arxiv.org/pdf/2504.15377v2#page=7) · [读图与统计边界](../docs/experimental-components-continued.md#scale-sim-v3-f10)
+
+![SCALE-Sim v3 F10：各模型三组请求队列容量与总周期内紫色等待周期。](assets/arxiv-2025-scalesim-v3-F10.png)
+
+署名：Ritik Raj、Sarbartha Banerjee、Nikhil Chandra、Zishen Wan、Jianming Tong、Ananda Samajdar、Tushar Krishna。*SCALE-Sim v3: A modular cycle-accurate systolic accelerator simulator for end-to-end system analysis*。[arXiv DOI 10.48550/arXiv.2504.15377](https://doi.org/10.48550/arXiv.2504.15377)。样本外模拟器论文独立实验轨；13页 [arXiv:2504.15377v2](https://arxiv.org/abs/2504.15377v2) PDF，不混用正式会议版图号及许可。源文件 1,820,133 字节，SHA-256 `17a9efe1631719312431252cd4055035fb6f2c02dadcb4191756f3f623139e58`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F10以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

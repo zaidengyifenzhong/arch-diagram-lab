@@ -307,3 +307,22 @@
 **数据 → 画法：** 多个应用的指标、单位与优劣方向不同就分面板；让同一组配置共享图例，但不要把原始吞吐和延迟直接平均。 另见 [正式版的架构图导读](../catalog/README.md#reading-guide-atc2025-asterinas)，其物理页与预印本不同。
 
 </details>
+
+<a id="scale-sim-v3-f9"></a>
+## 原图卡：SCALE-Sim v3：逐层内存吞吐随DRAM通道变化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SCALE-Sim v3 F9：ResNet18各层模拟带宽，1/2/4/8个DRAM通道对照。](../experimental/assets/arxiv-2025-scalesim-v3-F9.png)](../experimental/assets/arxiv-2025-scalesim-v3-F9.png)
+
+**F9，物理 p7，arXiv:2504.15377v2，样本外模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#scale-sim-v3-f9) · [原文](https://arxiv.org/pdf/2504.15377v2#page=7)。
+
+**先看图：** 晚期层增加到8通道是否也能得到前几层那么高的带宽？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-B/C说明先生成访存trace，由Ramulator计算访存往返延迟，再运行带有限请求队列的阵列模型。设置包括Google TPU模型、读写队列各128 entries及DDR4模型；F9以ResNet18各层为横轴比较不同通道数。前几层吞吐随通道增加明显，后期层趋于饱和。单位MB/s是模拟有效内存吞吐，不等于总线峰值或模型运行速度，更不是实测DRAM器件带宽。
+
+**数据 → 画法：** 工作负载层次明显时保留逐层柱而非只报全网平均；同配置配色，并指出哪些层不再从额外资源获益。 跨论文对读 [Ramulator 2.0 的接口与实现边界](design-organization.md#ramulator2-interface-implementation)，不声称两篇使用完全一致的版本或配置。
+
+</details>
