@@ -1083,6 +1083,14 @@ F4(a)展开互连区域中的配置加载寄存器及选择信号；(b)把同一
 
 对读 [Ramulator 2.0 F1](../gallery/papers/arxiv-2023-ramulator2.md#f1)：接口与实现之间的区分可以推广为设计读图问题，但不能据此断言两个工具的模型对象、行为或模拟准确性等价。
 
+**延伸练习：SPEC 真的在测哪台机器？** 打开 [SPEC CPU 2026 的 835.gem5_s 正式公开结果](https://www.spec.org/cpu2026/results/res2026q2/cpu2026-20260210-00227.html)，先看 235 s 与 4.84 两列，再对照 [SPEC 的工作负载说明](https://open.spec.org/cpu2026/docs/benchmarks/835.gem5_s/835.gem5_s.html)。哪台机器被计时？哪个数字能告诉你 RISC-V 真机的速度？
+
+<details><summary>核对：宿主时间、目标模型、核验输出</summary>
+
+表中受测宿主是 AMD EPYC 9755，835.gem5_s 的中位运行时间为 235 s、比值为 4.84。[结果字段定义](https://www.spec.org/auto/cpu2026/Docs/result-fields.html)说明 SPECspeed 的比值为参考机器用时除以受测机器用时；这不是目标模型内部的加速比。工作负载说明将 SPEC 版 gem5 的目标 ISA 限定为 RISC-V，并单独提取模拟统计量到 `stats.out` 进行输出校验。结果不量化 RISC-V 实物性能，输出校验也不是与 RISC-V 芯片对照的准确性评估。这里只连接公开结果和说明，不运行测试、不复制结果表、不给图库计数。
+
+</details>
+
 [返回仿真工具缩略图](design-browse-runtime.md#browse-simulation-cards)。
 
 <a id="chiplet-gym-pe-array-abstraction"></a>

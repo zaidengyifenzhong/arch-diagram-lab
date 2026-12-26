@@ -4,11 +4,11 @@
 
 入口核算与未完成清单：[固定100篇原图／图号级导读覆盖](../docs/catalog-access-coverage.md)。这不是全篇完成率。
 
-当前收录43篇论文的219个非实验图示条目（217个原图条目及2个明确标注的机制子区域／非整图）。实验结果、测量照片及未分离的混合整图不纳入；100篇目录不等于100篇研究或授权完成。
+当前收录44篇论文的224个非实验图示条目（222个原图条目及2个明确标注的机制子区域／非整图）。实验结果、测量照片及未分离的混合整图不纳入；100篇目录不等于100篇研究或授权完成。
 
 全图库还包含固定100篇之外的补充文献；[当前整体／固定样本／补充数量及全部补充图页](../docs/catalog-access-coverage.md#gallery-summary)由清单自动汇总，不增加本固定样本或其分类覆盖完成量。
 
-另57篇未收录原图，不代表所有来源与权利证据已穷尽。
+另56篇未收录原图，不代表所有来源与权利证据已穷尽。
 
 <!-- source-linked-guides:start -->
 <a id="source-linked-reading-guides"></a>
@@ -250,7 +250,7 @@ F9 是非优化例子：模拟阵列按输入位片产生部分积，数字阵�
 
 来源链接用于定位；不据此声称与出版社版本字节、图号或排版一致。
 
-独立实验轨另取 [17页 arXiv v1](https://arxiv.org/abs/2506.03876v1)（CC BY 4.0），收录 [F5 应用吞吐／延迟](../docs/experimental-sensitivity-reliability.md#asterinas-f5)、[F6 IOMMU策略开销](../docs/experimental-cost-continued.md#asterinas-f6)、[F7 代码量历史与外推](../docs/experimental-time.md#asterinas-f7) 三张完整原图，保留正式版目录身份与原文链接，不互换物理页或许可。
+[查看5个非实验原图条目](../gallery/papers/atc2025-asterinas.md)（同版 F1/F2/F3/F4/F8）；独立实验轨另取 [17页 arXiv v1](https://arxiv.org/abs/2506.03876v1)（CC BY 4.0），收录 [F5 应用吞吐／延迟](../docs/experimental-sensitivity-reliability.md#asterinas-f5)、[F6 IOMMU策略开销](../docs/experimental-cost-continued.md#asterinas-f6)、[F7 代码量历史与外推](../docs/experimental-time.md#asterinas-f7) 三张完整原图，保留正式版目录身份与原文链接，不互换物理页或许可。
 
 <a id="reading-guide-atc2025-fide"></a>
 

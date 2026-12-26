@@ -213,3 +213,88 @@ F1解释对象与表示，F2解释任务，F8解释颜色这一逻辑字段。�
 **选图建议：** 如果机制的收益来自重新分组或多段匹配，用一个局部反例说明它怎样减少字段，而不是仅画模块名。
 
 </details>
+
+<a id="asterinas-trust-vs-tool"></a>
+## 111. Asterinas：信任边界、资源关系与验证工具三种图
+
+先识别红与绿，在 F1/F4 是TCB与非TCB，在 F2 是资源分类，在 F8 颜色语义发生改变。对照 F3 可沿接口判断责任归属。
+
+### F1：三种内核组织与信任边界比较
+
+[![Asterinas F1：单体内核、微内核和framekernel三种组织，TCB与非TCB颜色、快慢路径。](../gallery/assets/atc2025-asterinas-F1-12de5e6aa2fcd3dc.png)](../gallery/papers/atc2025-asterinas.md#f1)
+
+*固定样本原图 · arXiv v1，物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/atc2025-asterinas.md#f1) · [原文](https://arxiv.org/pdf/2506.03876v1#page=2)*
+
+**先看图：** 右边的非TCB是否搬到了另一个硬件地址空间？
+
+<details><summary>核对答案与画法</summary>
+
+图中红色表示TCB、绿色表示非TCB；外层框表示framekernel的受信框架。§1说明framekernel仍在单一地址空间，只有特权框架允许unsafe Rust，服务从安全API访问资源。图例快慢路径是调用方式的比较，不给出测得延迟或内存安全证明。
+
+**选图建议：** 对比体系结构时保持三组App及层序一致，以颜色表示信任角色，以线型区分调用方式；不要把示意路径速度当作基准数值。
+
+</details>
+
+### F2：资源分类与封装关系图
+
+[![Asterinas F2：CPU、内存和设备资源在框架侧分类，再通向服务侧。](../gallery/assets/atc2025-asterinas-F2-a0b01fa23c8b3bfb.png)](../gallery/papers/atc2025-asterinas.md#f2)
+
+*固定样本原图 · arXiv v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/atc2025-asterinas.md#f2) · [原文](https://arxiv.org/pdf/2506.03876v1#page=5)*
+
+**先看图：** 看起来像桑基图，带宽是否代表某种资源消耗量？
+
+<details><summary>核对答案与画法</summary>
+
+§3图注明确节点是操作系统资源，边是分类与封装关系。CPU、Memory、Devices在框架侧分解；红绿区分低层敏感与高层非敏感资源，面向用户空间、内核逻辑、外设驱动提供抽象。图没有定量流量标尺，带宽不是访问次数、容量或代码占比，也不能仅凭颜色证明隔离。
+
+**选图建议：** 需要同时说明多级分类及其服务归属时，可用定性带状连接，但图注应标明边与宽度是否定量；后续用资源API图说明如何访问。
+
+</details>
+
+### F3：跨信任边界的系统调用API示意
+
+[![Asterinas F3：左侧OSTD资源接口，右侧任务上下文与处理系统调用流程。](../gallery/assets/atc2025-asterinas-F3-2d7d2d3b5cd364f9.png)](../gallery/papers/atc2025-asterinas.md#f3)
+
+*固定样本原图 · arXiv v1，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/atc2025-asterinas.md#f3) · [原文](https://arxiv.org/pdf/2506.03876v1#page=5)*
+
+**先看图：** 虚线Uses和绿色内部箭头能否串成统一指令流水线？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1与图注：OSTD的Task管理上下文，UserMode、UserContext、VmSpace提供安全用户态与内核交互抽象，右侧绿色步骤由OSTD client执行；虚线关联不同API，右图实线才是示意控制流程。左侧接口并不是硬件单元或每次调用固定的延时阶段。
+
+**选图建议：** 用两列分别画对象API和调用方的流程；不同连线明确调用、管理、控制流程三种关系，避免把抽象API连线冒充硬件信号。
+
+</details>
+
+### F4：操作系统整体分层与资源接口
+
+[![Asterinas F4：用户进程、OSTD外框、Asterinas服务、底层设备与资源的双向接口。](../gallery/assets/atc2025-asterinas-F4-492aedf0f037e8ef.png)](../gallery/papers/atc2025-asterinas.md#f4)
+
+*固定样本原图 · arXiv v1，物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/atc2025-asterinas.md#f4) · [原文](https://arxiv.org/pdf/2506.03876v1#page=8)*
+
+**先看图：** 绿色设备驱动如何到达底部的外设？
+
+<details><summary>核对答案与画法</summary>
+
+§5：上层Asterinas服务在OSTD提供的安全API上实现，图中绿色驱动、文件系统、调度等服务位于禁止unsafe Rust的区域；粉色接口连接CPU/内存/核心设备及外设。红框是软件权限与信任边界，不是单独芯片或新的物理地址空间；底部设备只是目标资源分类，不是实现拓扑。
+
+**选图建议：** 总览图保留用户、内核服务、受信接口、硬件四层；用连接对应责任而不是用框面积表示运行开销。
+
+</details>
+
+### F8：软件验证工具的既有与新增模块
+
+[![Asterinas F8：灰色Miri模块及绿色KernMiri新增物理内存模拟、分页和shims。](../gallery/assets/atc2025-asterinas-F8-cd79d258ffeb1fd9.png)](../gallery/papers/atc2025-asterinas.md#f8)
+
+*固定样本原图 · arXiv v1，物理 p12 · CC BY 4.0 · [署名与裁切](../gallery/papers/atc2025-asterinas.md#f8) · [原文](https://arxiv.org/pdf/2506.03876v1#page=12)*
+
+**先看图：** 绿色物理内存模拟框是被测试操作系统的实体硬件吗？
+
+<details><summary>核对答案与画法</summary>
+
+§6.3说明KernMiri继承Miri解释器和未定义行为检测逻辑，增加物理内存及分页模型与同步shims，解析OSTD的测试执行。灰绿图例表示工具原有与扩展部件，不是F1/F4的TCB信任颜色。Table 10才报告所选模块测试覆盖与解读时间；F8并非目标硬件，也不独立证明全部内存安全。
+
+**选图建议：** 当论文同时提出系统与验证工具，用独立工具图标明已有/新增组件、输入和结果；不要复用系统权限图图例来表达工具实现。
+
+</details>

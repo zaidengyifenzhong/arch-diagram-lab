@@ -3,10 +3,10 @@
   "title": "体系结构与系统论文来源目录",
   "counts": {
     "papers": 100,
-    "papers_with_selected_figures": 43,
-    "selected_figures": 207,
-    "papers_without_public_figures": 57,
-    "original_figure_entries": 205,
+    "papers_with_selected_figures": 44,
+    "selected_figures": 224,
+    "papers_without_public_figures": 56,
+    "original_figure_entries": 222,
     "mechanism_subregions": 2
   },
   "scope": [
@@ -434,13 +434,21 @@
       ],
       "source_version": null,
       "source_identity": "linked_source_not_asserted_publisher_identical",
-      "source_note": "原文链接读图指南：以下图号与物理页仅针对18页USENIX正式PDF，不推定与其他版次相同。\n\n- [F1（物理p3）](https://www.usenix.org/system/files/atc25-peng-yuke.pdf#page=3)：对照单体内核、微内核和 framekernel：后者仍在同一地址空间，以受信框架的安全接口承接服务与底层资源之间的交互。问哪些操作必须经过框架；这幅架构比较不是性能或安全性证明。\n\n本轮核对可读正文、图注与PDF页定位，未完成新的逐图视觉审核；这里只提供非实验图的入口，不表示全篇已审，不收录图片或PDF，也不改变许可记录。\n\n来源链接用于定位；不据此声称与出版社版本字节、图号或排版一致。",
+      "source_note": "原文链接读图指南：以下图号与物理页仅针对18页USENIX正式PDF，不推定与其他版次相同。\n\n- [F1（物理p3）](https://www.usenix.org/system/files/atc25-peng-yuke.pdf#page=3)：对照单体内核、微内核和 framekernel：后者仍在同一地址空间，以受信框架的安全接口承接服务与底层资源之间的交互。问哪些操作必须经过框架；这幅架构比较不是性能或安全性证明。\n\n本轮核对可读正文、图注与PDF页定位，未完成新的逐图视觉审核；这里只提供非实验图的入口，不表示全篇已审，不收录图片或PDF，也不改变许可记录。\n\n来源链接用于定位；不据此声称与出版社版本字节、图号或排版一致。\n\n精确 arXiv v1（17页、CC BY 4.0）同源实验及非实验原图已分别收录F1/F2/F3/F4/F8和F5/F6/F7；正式版链接和页码独立保留。F9/F10为代码示例，仅原文链接。",
       "public_gallery": {
-        "status": "not_in_current_selection",
-        "figure_count": 0,
-        "figure_numbers": [],
-        "license_status": "not_asserted_for_unselected_figures",
-        "figure_licenses": []
+        "status": "selected_nonexperimental_figures_only",
+        "figure_count": 5,
+        "figure_numbers": [
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "license_status": "see_selected_figure_licenses",
+        "figure_licenses": [
+          "CC BY 4.0"
+        ]
       }
     },
     {

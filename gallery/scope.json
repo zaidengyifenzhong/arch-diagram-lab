@@ -374,7 +374,12 @@
     "arxiv-2606.26468v1-grains-F8-d22b7c18cc26d5c5",
     "arxiv-2504.03732v4-sage-F3-1824bbf25567c29c",
     "arxiv-2504.03732v4-sage-F6-ac03028366abc532",
-    "arxiv-2504.03732v4-sage-F9-68d8c44e27ecbed0"
+    "arxiv-2504.03732v4-sage-F9-68d8c44e27ecbed0",
+    "atc2025-asterinas-F1-12de5e6aa2fcd3dc",
+    "atc2025-asterinas-F2-a0b01fa23c8b3bfb",
+    "atc2025-asterinas-F3-2d7d2d3b5cd364f9",
+    "atc2025-asterinas-F4-492aedf0f037e8ef",
+    "atc2025-asterinas-F8-cd79d258ffeb1fd9"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -413,9 +418,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 87,
-    "entries": 374,
-    "original_figure_entries": 371,
+    "papers": 88,
+    "entries": 379,
+    "original_figure_entries": 376,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [

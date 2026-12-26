@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**87篇 / 374个非实验图示条目（371个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**88篇 / 379个非实验图示条目（376个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -487,3 +487,8 @@ CPU/GPU处理器与执行构件 · 现代NVIDIA GPU核心及其Accel-sim微架�
 模拟器与仿真平台 · 全系统／系统调用模拟边界、模块化模拟器、联合模拟（2020年历史补充） · 3张
 
 [![gem5 20.0+ F3：三组软件硬件层级，右侧两组标出被模拟系统范围。](assets/arxiv-2020-gem5-20-F3-1b3cf7edee9d402d.png)](papers/arxiv-2020-gem5-20.md#f3)
+
+## [Asterinas · ATC 2025目录 · arXiv v1](papers/atc2025-asterinas.md)
+操作系统、内存分配与硬件管理层 · Asterinas Rust framekernel操作系统 · 5张非实验图
+
+[![Asterinas F1：单体内核、微内核和framekernel三种组织，TCB与非TCB颜色、快慢路径。](assets/atc2025-asterinas-F1-12de5e6aa2fcd3dc.png)](papers/atc2025-asterinas.md)

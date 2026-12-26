@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 110 个案例、273 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 111 个案例、278 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -49,6 +49,8 @@
 
 | 原图 | 原图 |
 |---|---|
+| **绿色设备驱动如何到达底部的外设？**<br>[<img src="../gallery/assets/atc2025-asterinas-F4-492aedf0f037e8ef.png" alt="Asterinas F4：用户进程、OSTD外框、Asterinas服务、底层设备与资源的双向接口。" width="240">](../gallery/papers/atc2025-asterinas.md#f4)<br>[F4 · p8 · 原图与署名](../gallery/papers/atc2025-asterinas.md#f4) · [读法](design-data-paths.md#asterinas-trust-vs-tool) | 总览图保留用户、内核服务、受信接口、硬件四层；用连接对应责任而不是用框面积表示运行开销。 |
+| **右边的非TCB是否搬到了另一个硬件地址空间？**<br>[<img src="../gallery/assets/atc2025-asterinas-F1-12de5e6aa2fcd3dc.png" alt="Asterinas F1：单体内核、微内核和framekernel三种组织，TCB与非TCB颜色、快慢路径。" width="240">](../gallery/papers/atc2025-asterinas.md#f1)<br>[F1 · p2 · 原图与署名](../gallery/papers/atc2025-asterinas.md#f1) · [读法](design-data-paths.md#asterinas-trust-vs-tool) | 对比体系结构时保持三组App及层序一致，以颜色表示信任角色，以线型区分调用方式；不要把示意路径速度当作基准数值。 |
 | **右侧Plane及Block的虚线放大是不是数据传输？同一个channel下多个die能同时占用channel吗？**<br>[<img src="../gallery/assets/arxiv-2606.26468v1-grains-F3-c835be66ab4ae316.png" alt="GRAINS F3：DRAM、SSD控制器、通道、封装、Die、Plane与Block层次。" width="240">](../gallery/papers/isca-2026-grains.md#f3)<br>[F3 · p4 · 完整图与署名](../gallery/papers/isca-2026-grains.md#f3) · [读法](design-data-paths.md#grains-background-mapping) | 先用共享边界与一级放大交代目标资源和竞争位置，再到F6画新功能放置；避免在硬件总览上混入软件时序。 |
 | **单AI芯粒内部PE阵列与存储／计算层级**<br>[<img src="../gallery/assets/arxiv-2024-chiplet-gym-F1-7e73b0aaee86451c.png" alt="Chiplet-Gym F1：Global Buffer、SFU、PE Core、SRAM Buffer与PE Unit（寄存器和MAC）。" width="240">](../gallery/papers/arxiv-2024-chiplet-gym.md#f1)<br>[F1 · p2 · 来源与许可](../gallery/papers/arxiv-2024-chiplet-gym.md#f1) · [读法](design-organization.md#chiplet-gym-pe-array-abstraction) | 嵌套边界区分PE单元、阵列、SRAM和Global Buffer。 |
 | **SM共享资源和子核心内部的局部执行路径**<br>[<img src="../gallery/assets/micro-2025-modern-gpu-F3-e6a5144383da4169.png" alt="Modern GPU F3：一个展开sub-core、三个折叠sub-core、共享指令/数据存储及固定与可变延迟路径。" width="240">](../gallery/papers/micro-2025-modern-gpu.md#f3)<br>[F3 · p5 · 署名与许可](../gallery/papers/micro-2025-modern-gpu.md#f3) · [读法](design-organization.md#modern-gpu-shared-local) | 硬件概览以清楚的包含关系划分局部/共享资源，展开一个重复模块而保留其余实例的连接；局部路径只画可从证据支持的抽象，注明建模假设。 |
@@ -114,6 +116,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **看起来像桑基图，带宽是否代表某种资源消耗量？**<br>[<img src="../gallery/assets/atc2025-asterinas-F2-a0b01fa23c8b3bfb.png" alt="Asterinas F2：CPU、内存和设备资源在框架侧分类，再通向服务侧。" width="240">](../gallery/papers/atc2025-asterinas.md#f2)<br>[F2 · p5 · 原图与署名](../gallery/papers/atc2025-asterinas.md#f2) · [读法](design-data-paths.md#asterinas-trust-vs-tool) | 需要同时说明多级分类及其服务归属时，可用定性带状连接，但图注应标明边与宽度是否定量；后续用资源API图说明如何访问。 |
 | **两种颜色来自两个独立硬件吗？**<br>[<img src="../gallery/assets/arxiv-2504.03732v4-sage-F9-68d8c44e27ecbed0.png" alt="SAGe F9：嵌合读段的两个共识序列匹配位置及差异标记。" width="240">](../gallery/papers/hpca-2026-sage.md#f9)<br>[F9 · p8 · 完整图与署名](../gallery/papers/hpca-2026-sage.md#f9) · [读法](design-data-paths.md#sage-encoding-before-hardware) | 如果机制的收益来自重新分组或多段匹配，用一个局部反例说明它怎样减少字段，而不是仅画模块名。 |
 | **读段编号与位宽标记各自代表什么？**<br>[<img src="../gallery/assets/arxiv-2504.03732v4-sage-F6-ac03028366abc532.png" alt="SAGe F6：顺序编码差异数据，变长数组与引导数组、参数调整和质量分数压缩。" width="240">](../gallery/papers/hpca-2026-sage.md#f6)<br>[F6 · p6 · 完整图与署名](../gallery/papers/hpca-2026-sage.md#f6) · [读法](design-data-paths.md#sage-encoding-before-hardware) | 先画原始字段、固定宽度和压缩表示三个层次，再让同位置的引导位与数据位对齐；标记说明编码含义，不用块的颜色暗示速度。 |
 | **背景图怎样把字符串压缩问题变成硬件可解码的字段？**<br>[<img src="../gallery/assets/arxiv-2504.03732v4-sage-F3-1824bbf25567c29c.png" alt="SAGe F3：读段、共识序列、匹配位置、差异位置、差异碱基与类型、长度。" width="240">](../gallery/papers/hpca-2026-sage.md#f3)<br>[F3 · p4 · 完整图与署名](../gallery/papers/hpca-2026-sage.md#f3) · [读法](design-data-paths.md#sage-encoding-before-hardware) | 画数据表示时保留一对具体输入和字段输出，用颜色同时指向原字符和字段；不要提前把逻辑字符串画成硬件连线。 |

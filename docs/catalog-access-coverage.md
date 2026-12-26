@@ -8,11 +8,11 @@
 
 | 口径 | 篇数 |
 |---|---:|
-| 至少一个原图条目 A | 43 |
+| 至少一个原图条目 A | 44 |
 | 至少一个图号级专门导读 B | 64 |
-| 两者重叠 A∩B | 9 |
+| 两者重叠 A∩B | 10 |
 | 只有原图 | 34 |
-| 只有导读 | 55 |
+| 只有导读 | 54 |
 | 至少一种入口 A∪B | 98 |
 | 两者均无 | 2 |
 
@@ -24,20 +24,20 @@
 
 | 口径 | 篇数 |
 |---|---:|
-| 至少一个非实验原图条目 | 43 |
+| 至少一个非实验原图条目 | 44 |
 | 至少一张实验原图 | 22 |
 | 只有非实验原图 | 24 |
-| 只有实验原图 | 3 |
-| 两轨均有原图 | 19 |
+| 只有实验原图 | 2 |
+| 两轨均有原图 | 20 |
 | 至少一轨有原图（去重） | 46 |
 | 两轨均无原图 | 54 |
-| 两轨均有原图且存在同源机制链接 | 18 |
+| 两轨均有原图且存在同源机制链接 | 19 |
 
 固定样本实验原图共 155 张；以上是论文ID覆盖，不是图数、科学实验完成度或可再分发授权范围。原有 A∪B=98；如果再加入实验原图入口，则 A∪B∪实验=98。
 
 同源对读仅要求同一 ID 下至少有一张非实验图，与实验源 PDF 的非空 SHA-256 一致；这一判断和[研究对象双轨入口](../catalog/by-object.md#experimental-by-object)的自动链接使用相同规则，不等于已经逐条证明机制与性能的因果关系。即使两条记录的 arXiv 版本号相同，文件哈希不一致或缺失时也不建立同源链接。
 
-有同源入口的固定样本：[asplos-2025-chassis](../gallery/papers/asplos-2025-chassis.md) · [asplos-2025-tally](../gallery/papers/asplos-2025-tally.md) · [asplos-2026-rteaal](../gallery/papers/asplos-2026-rteaal.md) · [dac-2025-mage](../gallery/papers/dac-2025-mage.md) · [dac-2026-trace](../gallery/papers/dac-2026-trace.md) · [dac-2026-zkflex](../gallery/papers/dac-2026-zkflex.md) · [hpca-2026-bpsf](../gallery/papers/hpca-2026-bpsf.md) · [hpca-2026-sage](../gallery/papers/hpca-2026-sage.md) · [ipdps2026-uctrace](../gallery/papers/ipdps2026-uctrace.md) · [ipdps2026-vla-quantum](../gallery/papers/ipdps2026-vla-quantum.md) · [isca-2026-chime](../gallery/papers/isca-2026-chime.md) · [isca-2026-dcc](../gallery/papers/isca-2026-dcc.md) · [isca-2026-dicephy](../gallery/papers/isca-2026-dicephy.md) · [isca-2026-grains](../gallery/papers/isca-2026-grains.md) · [micro-2025-modern-gpu](../gallery/papers/micro-2025-modern-gpu.md) · [osdi2026-balboa](../gallery/papers/osdi2026-balboa.md) · [osdi2026-bodega](../gallery/papers/osdi2026-bodega.md) · [osdi2026-vtc](../gallery/papers/osdi2026-vtc.md)。
+有同源入口的固定样本：[asplos-2025-chassis](../gallery/papers/asplos-2025-chassis.md) · [asplos-2025-tally](../gallery/papers/asplos-2025-tally.md) · [asplos-2026-rteaal](../gallery/papers/asplos-2026-rteaal.md) · [atc2025-asterinas](../gallery/papers/atc2025-asterinas.md) · [dac-2025-mage](../gallery/papers/dac-2025-mage.md) · [dac-2026-trace](../gallery/papers/dac-2026-trace.md) · [dac-2026-zkflex](../gallery/papers/dac-2026-zkflex.md) · [hpca-2026-bpsf](../gallery/papers/hpca-2026-bpsf.md) · [hpca-2026-sage](../gallery/papers/hpca-2026-sage.md) · [ipdps2026-uctrace](../gallery/papers/ipdps2026-uctrace.md) · [ipdps2026-vla-quantum](../gallery/papers/ipdps2026-vla-quantum.md) · [isca-2026-chime](../gallery/papers/isca-2026-chime.md) · [isca-2026-dcc](../gallery/papers/isca-2026-dcc.md) · [isca-2026-dicephy](../gallery/papers/isca-2026-dicephy.md) · [isca-2026-grains](../gallery/papers/isca-2026-grains.md) · [micro-2025-modern-gpu](../gallery/papers/micro-2025-modern-gpu.md) · [osdi2026-balboa](../gallery/papers/osdi2026-balboa.md) · [osdi2026-bodega](../gallery/papers/osdi2026-bodega.md) · [osdi2026-vtc](../gallery/papers/osdi2026-vtc.md)。
 
 两轨均有原图但未建立同源链接：[micro-2025-omnisim](../gallery/papers/micro-2025-omnisim.md)。
 
@@ -55,7 +55,7 @@
 
 样本集中在 2025–2026，不能据此概括五年演化规律。98/100 表示至少有一种入口，不表示完成读图或取得全篇／全部图像授权。
 
-OSDI＋ATC 的固定样本共 18 篇，其中 18 篇有专门导读、3 篇有本报告口径的非实验原图。入口和可再分发素材的选择会影响读者看到的图，不能据这组覆盖数字推断会议论文的图形特征或图型比例。固定样本保持不变。
+OSDI＋ATC 的固定样本共 18 篇，其中 18 篇有专门导读、4 篇有本报告口径的非实验原图。入口和可再分发素材的选择会影响读者看到的图，不能据这组覆盖数字推断会议论文的图形特征或图型比例。固定样本保持不变。
 
 <a id="gallery-summary"></a>
 
@@ -65,14 +65,14 @@ OSDI＋ATC 的固定样本共 18 篇，其中 18 篇有专门导读、3 篇有�
 
 | 范围 | 论文数 | 图示条目数 |
 |---|---:|---:|
-| 非实验图库合计 | 87 | 374 |
-| 固定100篇样本内 | 43 | 219 |
+| 非实验图库合计 | 88 | 379 |
+| 固定100篇样本内 | 44 | 224 |
 | 样本外补充 | 44 | 155 |
 
 | 单条许可 | 条目数 |
 |---|---:|
 | CC BY 2.5 | 1 |
-| CC BY 4.0 | 356 |
+| CC BY 4.0 | 361 |
 | CC BY-NC-SA 4.0 | 7 |
 | CC0 1.0 | 10 |
 
@@ -112,7 +112,7 @@ OSDI＋ATC 的固定样本共 18 篇，其中 18 篇有专门导读、3 篇有�
 | `asplos-2026-rteaal` | [已发布](../gallery/papers/asplos-2026-rteaal.md) | [图号级导读](../docs/tracing-data-across-figures.md) |
 | `asplos-2026-step` | [已发布](../gallery/papers/asplos-2026-step.md) | — |
 | `asplos-2026-xpdl` | — | [图号级导读](../catalog/README.md#reading-guide-asplos-2026-xpdl) |
-| `atc2025-asterinas` | — | [图号级导读](../catalog/README.md#reading-guide-atc2025-asterinas) |
+| `atc2025-asterinas` | [已发布](../gallery/papers/atc2025-asterinas.md) | [图号级导读](../catalog/README.md#reading-guide-atc2025-asterinas) |
 | `atc2025-fide` | — | [图号级导读](../catalog/README.md#reading-guide-atc2025-fide) |
 | `atc2025-hotrap` | — | [图号级导读](../docs/reading-storage-figures.md) |
 | `atc2025-leocraft` | — | [图号级导读](../catalog/README.md#reading-guide-atc2025-leocraft) |
