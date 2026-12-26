@@ -611,3 +611,22 @@ F6 针对 RTX A6000 各真实 GPU 工作负载，以瓦为单位比较 AccelWatt
 **数据 → 画法：** 逐工作负载同时比较两种预测和同一参考值，用同轴分组柱状图；密集标签可以分组或横置，保留瓦数和实测参照。 对读[模型输入与测量标签的来源](check-simulator-evidence.md#accel-sim-gpower-model-inputs)。
 
 </details>
+
+<a id="g-power-f5"></a>
+## 原图卡：G-Power：四种目标GPU的误差与相关性
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三种功率模型对四款GPU的 MAPE 和 R 两面板分组柱图](../experimental/assets/dac-2026-gpower-F5.png)](../experimental/assets/dac-2026-gpower-F5.png)
+
+**F5，物理 p5，arXiv:2608.06870v1，样本外 DAC 2026 论文实验轨。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-dac-2026-gpower.md#g-power-f5) · [原文](https://arxiv.org/pdf/2608.06870v1#page=5)。
+
+**先看图：** 同一种方法为何在左图希望柱更低，右图却希望更高？
+
+<details><summary>核对答案与选图建议</summary>
+
+F5 左图为 MAPE（%），越低通常越好；右图为相关系数 R，无量纲，越接近1代表预测与标签的线性关联越强，并不保证绝对误差小。§4.3 为四个轮换目标GPU的测试场景，每次其余三个来源GPU提供微基准加真实负载的预训练数据，目标GPU只用微基准微调，真实负载作测试；基线同样用目标GPU微基准训练、真实负载测试。§4.1 直接在实际GPU上采集架构事件以隔离功率模型误差，不能据此宣称完整性能模拟器与功率预测联用同样准确。左图有超过坐标上限的 70.4 标注；正文报告平均 MAPE 14% 与 R=0.88，MAPE 的下降需区分百分数差与相对降幅；不将 R、MAPE 当共同量纲或从柱顶估算精确均值。
+
+**数据 → 画法：** 相同实验组、不同量纲和优化方向的两指标采用并列面板，保留方法颜色、设备顺序和独立纵轴；极端值标明实际数值，不强行合成单一分数。 对读[两阶段模型选择与分组微调](design-data-paths.md#gpower-model-transfer)，再看 [F7 散点](experimental-validation.md#g-power-f7)。
+
+</details>

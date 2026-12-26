@@ -63,3 +63,5 @@
 署名：Yiliang Wan, Jonas Kaufmann, Yihan Yang, Chaoyi Ruan, Haifeng Sun, Antoine Kaufmann, Jialin Li. Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation. arXiv:2611.29173v1, 22 November 2026, 14-page extended version; PDF title omits Extended Version. DOI: https://doi.org/10.48550/arXiv.2611.29173. Source: https://arxiv.org/pdf/2611.29173v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows, colors and diagram boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[51, 72, 559, 218]` PDF点；432 dpi；3048×876；PNG SHA-256 `a8abe892642405a5095e429d56e634349210926aa00ba022434bdc9e07bd01af`。
+
+[补充练习：Table 2 的端到端误差与 F5/F6 的关系](../../docs/design-data-paths.md#ossim-table2-e2e)。表格仅链接原文，不计原图。

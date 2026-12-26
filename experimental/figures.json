@@ -7468,6 +7468,25 @@
       "dpi": 432,
       "license": "CC-BY-NC-SA-4.0",
       "review": "F8 横轴四款目标 GPU，纵轴 MAPE%，越低越好；四系列分别为 AccelWattch、G-Power-w/o-FT、G-Power-w/o-Agg、G-Power。§4.5：w/o-FT 直接使用聚合基模型；w/o-Agg 直接选择一个基模型再微调。两种消融均相对完整 G-Power 改变一个环节，不是累计启用的阶段。个别巨大误差柱超过常规坐标上界，原图标出数值，不把柱截断高度误认为实测误差。"
+    },
+    {
+      "id": "dac-2026-gpower-f5",
+      "source_id": "dac-2026-gpower",
+      "figure": "F5",
+      "physical_page": 5,
+      "asset": "assets/dac-2026-gpower-F5.png",
+      "sha256": "8279c8bd103ca59c4adfa687f4733882d42c9d9b1f5cbd62129e9fba82d0ab20",
+      "width": 1452,
+      "height": 533,
+      "crop_box_pdf_points": [
+        316,
+        82,
+        558,
+        170.7
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "review": "F5 左图为 MAPE（%），越低通常越好；右图为相关系数 R，无量纲，越接近1代表预测与标签的线性关联越强，并不保证绝对误差小。§4.3 为四个轮换目标GPU的测试场景，每次其余三个来源GPU提供微基准加真实负载的预训练数据，目标GPU只用微基准微调，真实负载作测试；基线同样用目标GPU微基准训练、真实负载测试。§4.1 直接在实际GPU上采集架构事件以隔离功率模型误差，不能据此宣称完整性能模拟器与功率预测联用同样准确。左图有超过坐标上限的 70.4 标注；正文报告平均 MAPE 14% 与 R=0.88，MAPE 的下降需区分百分数差与相对降幅；不将 R、MAPE 当共同量纲或从柱顶估算精确均值。"
     }
   ],
   "sources": {
@@ -8861,8 +8880,8 @@
       "url": "https://arxiv.org/pdf/2608.06870v1",
       "bytes": 1387468,
       "sha256": "d770e146efc31afc512f59e4e1021424007398587eb772d3fc1be79407dcbc94",
-      "license_evidence": "Exact arXiv v1 abstract page specifies CC BY-NC-SA 4.0; PDF p1 also prints CC BY 4.0. Apply stricter CC BY-NC-SA 4.0, with attribution, noncommercial only and share-alike if adapted. Figures 6–8 and corresponding captions/sections show no third-party attribution or exception.",
-      "modifications": "Whole F6–F8 crop and rasterize 432 dpi; no internal changes; exclude captions and surrounding text.",
+      "license_evidence": "Exact arXiv v1 abstract page specifies CC BY-NC-SA 4.0; PDF p1 also prints CC BY 4.0. Apply stricter CC BY-NC-SA 4.0, with attribution, noncommercial only and share-alike if adapted. Figures 6–8 and corresponding captions/sections show no third-party attribution or exception. F5 inspected in exact same version and caption; no separate third-party attribution or exception identified. CC BY-NC-SA applies, notwithstanding PDF p1 CC BY notice.",
+      "modifications": "Whole F6–F8 crop and rasterize 432 dpi; no internal changes; exclude captions and surrounding text. Whole F5 cropped at 432 dpi, internal content unchanged; caption excluded.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     }

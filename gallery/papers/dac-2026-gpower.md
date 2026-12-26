@@ -6,7 +6,7 @@
 
 [精确 PDF](https://arxiv.org/pdf/2608.06870v1) · [精确版本与许可声明](https://arxiv.org/abs/2608.06870v1) · [论文 DOI](https://doi.org/10.1145/3770743.3804165)。7页，1,387,468字节，SHA-256 `d770e146efc31afc512f59e4e1021424007398587eb772d3fc1be79407dcbc94`。版本页为 CC BY-NC-SA 4.0，PDF 首页另印 CC BY 4.0；本项目采用较严格的 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)，仅限非商业使用，改编须以相同许可共享。
 
-[图号导航 F3](#f3) · [F4](#f4) · [F6–F8 实验原图](../../experimental/credits-dac-2026-gpower.md)。F1/F2含尚未单独核实权利来源的图标，仅作[原文链接阅读](../../docs/check-simulator-evidence.md#accel-sim-gpower-model-inputs)；F5为实验图。
+[图号导航 F3](#f3) · [F4](#f4) · [F5–F8 实验原图](../../experimental/credits-dac-2026-gpower.md)。F1/F2含尚未单独核实权利来源的图标，仅作[原文链接阅读](../../docs/check-simulator-evidence.md#accel-sim-gpower-model-inputs)；F5–F8 为同源实验图。
 
 ## F3
 

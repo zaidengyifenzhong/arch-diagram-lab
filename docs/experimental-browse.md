@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **393 张实验原图（68 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **394 张实验原图（68 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -65,6 +65,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **G-Power：四种目标GPU的误差与相关性**<br>[<img src="../experimental/assets/dac-2026-gpower-F5.png" alt="三种功率模型对四款GPU的 MAPE 和 R 两面板分组柱图" width="260">](../experimental/assets/dac-2026-gpower-F5.png)<br>[读法](experimental-cost-continued.md#g-power-f5) · [署名](../experimental/credits-dac-2026-gpower.md#g-power-f5) | 相同实验组、不同量纲和优化方向的两指标采用并列面板，保留方法颜色、设备顺序和独立纵轴；极端值标明实际数值，不强行合成单一分数。 |
 | **G-Power：预测值对实测值的散点验证**<br>[<img src="../experimental/assets/dac-2026-gpower-F7.png" alt="A6000 与 3090 的两种功率预测散点图" width="260">](../experimental/assets/dac-2026-gpower-F7.png)<br>[读法](experimental-validation.md#g-power-f7) · [署名](../experimental/credits-dac-2026-gpower.md#g-power-f7) | 预测值与实测值成对时，散点图配 y=x 参考线、同一单位与误差指标；分面比较不同设备，保留一致轴范围。 |
 | **面板标题与正文统计出现冲突时怎样读预测误差？**<br>[<img src="../experimental/assets/arxiv-2026-scalesim-tpu-F5.png" alt="SCALE-Sim TPU F5：上加法下ReLU的预测/实测散点，红色理想线与误差指标。" width="260">](../experimental/assets/arxiv-2026-scalesim-tpu-F5.png)<br>[读法](experimental-validation.md#scale-tpu-f5) · [署名](../experimental/credits-arxiv-2026-scalesim-tpu.md#scale-tpu-f5) | 每种算子采用同语义的实测/预测散点及理想线，正文、图例、统计框按同一算子核对；有冲突先保留，不作确定排名。 |
 | **预测与实际的对数散点：相关性和相对误差不是同一个指标**<br>[<img src="../experimental/assets/arxiv-2026-scalesim-tpu-F4.png" alt="SCALE-Sim TPU F4：三档GEMM配置的实际与预测微秒对数散点、理想对角线。" width="260">](../experimental/assets/arxiv-2026-scalesim-tpu-F4.png)<br>[读法](experimental-validation.md#scale-tpu-f4) · [署名](../experimental/credits-arxiv-2026-scalesim-tpu.md#scale-tpu-f4) | 使用同单位、同标度的预测/实测散点，给理想线而非仅拟合线，区分偏差方向、误差统计和样本选择。 |
