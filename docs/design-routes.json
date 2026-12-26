@@ -326,5 +326,6 @@
   "grains-three-lookup-paths": "docs/design-data-paths.md#grains-three-lookup-paths",
   "grains-data-semantics": "docs/design-data-paths.md#grains-data-semantics",
   "sage-encoding-before-hardware": "docs/design-data-paths.md#sage-encoding-before-hardware",
-  "asterinas-trust-vs-tool": "docs/design-data-paths.md#asterinas-trust-vs-tool"
+  "asterinas-trust-vs-tool": "docs/design-data-paths.md#asterinas-trust-vs-tool",
+  "scale-sim-v3-target-mapping": "docs/design-data-paths.md#scale-sim-v3-target-mapping"
 }

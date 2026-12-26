@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**88篇 / 379个非实验图示条目（376个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**89篇 / 383个非实验图示条目（380个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -492,3 +492,8 @@ CPU/GPU处理器与执行构件 · 现代NVIDIA GPU核心及其Accel-sim微架�
 操作系统、内存分配与硬件管理层 · Asterinas Rust framekernel操作系统 · 5张非实验图
 
 [![Asterinas F1：单体内核、微内核和framekernel三种组织，TCB与非TCB颜色、快慢路径。](assets/atc2025-asterinas-F1-12de5e6aa2fcd3dc.png)](papers/atc2025-asterinas.md)
+
+## [SCALE-Sim v3 · arXiv v2 · 样本外补充](papers/arxiv-2025-scalesim-v3.md)
+模拟器与仿真平台 · 脉动阵列多核映射、共享L2与多bank布局 · 4张
+
+[![SCALE-Sim v3 F2：同样的四核网格分别沿Sr／Sc、Sr／T和T／Sc分区。](assets/arxiv-2025-scalesim-v3-F2-705c0ea43af3629b.png)](papers/arxiv-2025-scalesim-v3.md#f2)

@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **111 个案例、278 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **112 个案例、282 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -11,10 +11,10 @@
 | 问题入口 | 一张原图预览 |
 |---|---|
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2024-chiplet-gym-F4-642707cba2ef3d58.png" alt="Chiplet-Gym F4：四种AI芯粒与HBM布置，标出示例最远路径7、7、6、3 hops。" width="240">](design-browse.md#browse-hardware-tool) |
-| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/atc2025-asterinas-F4-492aedf0f037e8ef.png" alt="Asterinas F4：用户进程、OSTD外框、Asterinas服务、底层设备与资源的双向接口。" width="240">](design-browse.md#browse-structure) |
-| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/atc2025-asterinas-F2-a0b01fa23c8b3bfb.png" alt="Asterinas F2：CPU、内存和设备资源在框架侧分类，再通向服务侧。" width="240">](design-browse.md#browse-flow) |
+| [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2025-scalesim-v3-F4-b857b00e2fdfcba0.png" alt="SCALE-Sim v3 F4：左图输入矩阵按行连接共享L2及多个L1；右图权重矩阵按列连接共享L2及多个L1。" width="240">](design-browse.md#browse-structure) |
+| [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2025-scalesim-v3-F2-705c0ea43af3629b.png" alt="SCALE-Sim v3 F2：同样的四核网格分别沿Sr／Sc、Sr／T和T／Sc分区。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/atc2025-asterinas-F3-2d7d2d3b5cd364f9.png" alt="Asterinas F3：左侧OSTD资源接口，右侧任务上下文与处理系统调用流程。" width="240">](design-browse-runtime.md#browse-software-cards) |
-| [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2606.26468v1-grains-F8-d22b7c18cc26d5c5.png" alt="GRAINS F8：Strings按颜色排列，位图标记颜色边界，C1/C2/C3指向元数据。" width="240">](design-browse-runtime.md#browse-state-cards) |
+| [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2025-scalesim-v3-F6-a38ed3a61d0092bd.png" alt="SCALE-Sim v3 F6：左侧带空格原矩阵，右侧紧凑值区与紫色索引元数据。" width="240">](design-browse-runtime.md#browse-state-cards) |
 | [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/atc2025-asterinas-F8-cd79d258ffeb1fd9.png" alt="Asterinas F8：灰色Miri模块及绿色KernMiri新增物理内存模拟、分页和shims。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
@@ -23,7 +23,7 @@
 - [硬件组织、接口与工作划分](design-organization.md)：66 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
-- [数据表示、存储层次与处理路径](design-data-paths.md)：17 张完整原图卡。
+- [数据表示、存储层次与处理路径](design-data-paths.md)：21 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [读图练习](exercises.md)
 
@@ -1016,3 +1016,6 @@
 
 <a id="asterinas-trust-vs-tool"></a>
 [asterinas-trust-vs-tool](design-data-paths.md#asterinas-trust-vs-tool)
+
+<a id="scale-sim-v3-target-mapping"></a>
+[scale-sim-v3-target-mapping](design-data-paths.md#scale-sim-v3-target-mapping)

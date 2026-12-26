@@ -298,3 +298,72 @@ F1解释对象与表示，F2解释任务，F8解释颜色这一逻辑字段。�
 **选图建议：** 当论文同时提出系统与验证工具，用独立工具图标明已有/新增组件、输入和结果；不要复用系统权限图图例来表达工具实现。
 
 </details>
+
+<a id="scale-sim-v3-target-mapping"></a>
+## 112. SCALE-Sim v3：从目标阵列的分区、共享存储到逻辑地址映射
+
+先看[原文F1](https://arxiv.org/pdf/2504.15377v2#page=2)中绿色目标加速器与右侧 workload、mapping、report 的工具流程，再用 F2、F4、F11 解释被模拟系统的特定抽象层。对读同版[F3 分区代价](experimental-cost-continued.md#scale-sim-v3-f3)、[F9 DRAM吞吐](experimental-sensitivity-reliability.md#scale-sim-v3-f9)、[F10 队列等待](experimental-components-continued.md#scale-sim-v3-f10)。
+
+### F2：同一核阵列的空间与时空维度划分
+
+[![SCALE-Sim v3 F2：同样的四核网格分别沿Sr／Sc、Sr／T和T／Sc分区。](../gallery/assets/arxiv-2025-scalesim-v3-F2-705c0ea43af3629b.png)](../gallery/papers/arxiv-2025-scalesim-v3.md#f2)
+
+*样本外原图 · arXiv v2，物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-scalesim-v3.md#f2) · [原文](https://arxiv.org/pdf/2504.15377v2#page=3)*
+
+**先看图：** 图中三个四核网格是否表示三种处理器物理拓扑？
+
+<details><summary>核对答案与画法</summary>
+
+§III-A、Table II、式(1)–(3)：同一Pr×Pc核组织可沿两条空间维度或一条空间、一条时间维度分割工作；Sr、Sc、T是数据流映射维度，具体对应M/N/K随IS、WS、OS而变化。图的左右位置不是执行顺序，T/Pc不是时钟周期。F3才对同一配置比较计算周期与存储占用。
+
+**选图建议：** 先固定资源框的形状，再用相同核色与边界更换映射轴；将不同数据流的符号映射放在表中，避免重复画整机。
+
+</details>
+
+### F4：行列共享L2与每核本地L1
+
+[![SCALE-Sim v3 F4：左图输入矩阵按行连接共享L2及多个L1；右图权重矩阵按列连接共享L2及多个L1。](../gallery/assets/arxiv-2025-scalesim-v3-F4-b857b00e2fdfcba0.png)](../gallery/papers/arxiv-2025-scalesim-v3.md#f4)
+
+*样本外原图 · arXiv v2，物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-scalesim-v3.md#f4) · [原文](https://arxiv.org/pdf/2504.15377v2#page=4)*
+
+**先看图：** 同一行和同一列各共享什么？它是不是一张完整的芯片布局图？
+
+<details><summary>核对答案与画法</summary>
+
+§III-B：同一行核心接收相同输入分区，同一列核心接收相同权重分区，只有本地L1会出现副本；作者用共享L2缓解重复。上部脉动阵列图是局部消费对象，左右是输入与权重两种共享视图，不是两个按顺序执行的芯片。L2需要容纳相应分区才可避免这部分等待，L1大小仍影响miss。图未给出物理尺寸、端口数或全局互连时序。
+
+**选图建议：** 共享边界要用一个L2连向多个本地L1而非画多个独立L2；标出分区沿哪个轴复用，再单列带宽与等待实验。
+
+</details>
+
+### F6：稀疏矩阵与Blocked ELLPACK表示转换
+
+[![SCALE-Sim v3 F6：左侧带空格原矩阵，右侧紧凑值区与紫色索引元数据。](../gallery/assets/arxiv-2025-scalesim-v3-F6-a38ed3a61d0092bd.png)](../gallery/papers/arxiv-2025-scalesim-v3.md#f6)
+
+*样本外原图 · arXiv v2，物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-scalesim-v3.md#f6) · [原文](https://arxiv.org/pdf/2504.15377v2#page=5)*
+
+**先看图：** 绿色值区是全部压缩开销吗？
+
+<details><summary>核对答案与画法</summary>
+
+§IV-C：作者在稀疏实验选择Blocked ELLPACK，F6展示原矩阵与块式表示。紫色值是表示中的索引元数据；比较存储成本必须计入值及元数据，不能只按非零元素数得到整个存储开销。F6是示例编码，不是测量结果或硬件路径。
+
+**选图建议：** 用同色保留元素身份，单列索引；将表示图和存储容量实证图分开。
+
+</details>
+
+### F11：多bank片上存储的维度到地址映射
+
+[![SCALE-Sim v3 F11：C64 H8 W8逻辑数据、16个bank、跨行及行内嵌套顺序和地址布局。](../gallery/assets/arxiv-2025-scalesim-v3-F11-9434081c343d5f62.png)](../gallery/papers/arxiv-2025-scalesim-v3.md#f11)
+
+*样本外原图 · arXiv v2，物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2025-scalesim-v3.md#f11) · [原文](https://arxiv.org/pdf/2504.15377v2#page=8)*
+
+**先看图：** 图上连续的逻辑维度等于连续的物理bank吗？
+
+<details><summary>核对答案与画法</summary>
+
+§VI-A/B：作者把多bank存储抽象为二维数组，一条全局行聚合各bank相同索引行；用跨行和行内的嵌套循环把张量索引映射至行、列及bank。不同bank可独立访问，但每bank端口有限，访问冲突与需求共同决定等待；F11没有给出延迟测量。F12/F13原文才比较真实布局模型相对于理想带宽模型的模拟减速。
+
+**选图建议：** 先列逻辑形状、bank数与布局次序，再明确映射到每bank的行、列；示意图只说明映射，不把地址位置当成时间或实际硅片坐标。
+
+</details>

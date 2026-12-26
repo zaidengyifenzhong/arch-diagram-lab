@@ -8416,6 +8416,98 @@
       "attribution": "Yuke Peng, Hongliang Tian, Junyang Zhang, Ruihan Li, Chengjun Chen, Jianfeng Jiang, Jinyi Xian, Xiaolin Wang, Chenren Xu, Diyu Zhou, Yingwei Luo, Shoumeng Yan, Yinqian Zhang. ASTERINAS: A Linux ABI-Compatible, Rust-Based Framekernel OS with a Small and Sound TCB. arXiv:2506.03876v1, 4 June 2025; 17-page preprint, not asserted publisher-identical; authors in PDF order. DOI: https://doi.org/10.48550/arXiv.2506.03876. Source: https://arxiv.org/pdf/2506.03876v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 8 cropped from exact arXiv v1 PDF at 432 dpi; diagram labels, legend and arrows retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
       "alt_text": "Asterinas F8：灰色Miri模块及绿色KernMiri新增物理内存模拟、分页和shims。",
       "source_note": "§6.3说明KernMiri继承Miri解释器和未定义行为检测逻辑，增加物理内存及分页模型与同步shims，解析OSTD的测试执行。灰绿图例表示工具原有与扩展部件，不是F1/F4的TCB信任颜色。Table 10才报告所选模块测试覆盖与解读时间；F8并非目标硬件，也不独立证明全部内存安全。"
+    },
+    {
+      "id": "arxiv-2025-scalesim-v3-F2-705c0ea43af3629b",
+      "asset": "assets/arxiv-2025-scalesim-v3-F2-705c0ea43af3629b.png",
+      "paper_id": "arxiv-2025-scalesim-v3",
+      "paper_short": "SCALE-Sim v3 · arXiv v2 · 样本外补充",
+      "paper_title": "SCALE-Sim v3: A modular cycle-accurate systolic accelerator simulator for end-to-end system analysis",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "同一核阵列的空间与时空维度划分",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1530,
+      "height": 552,
+      "source_url": "https://arxiv.org/pdf/2504.15377v2",
+      "source_page_url": "https://arxiv.org/pdf/2504.15377v2#page=3",
+      "source_version": "arXiv:2504.15377v2, 9 May 2025, 13-page preprint",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact arXiv v2 PDF at 432 dpi; internal labels and arrows retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Ritik Raj, Sarbartha Banerjee, Nikhil Chandra, Zishen Wan, Jianming Tong, Ananda Samajdar, Tushar Krishna. SCALE-Sim v3: A modular cycle-accurate systolic accelerator simulator for end-to-end system analysis. arXiv:2504.15377v2, 9 May 2025, 13-page preprint. DOI: https://doi.org/10.48550/arXiv.2504.15377. Source: https://arxiv.org/pdf/2504.15377v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 2 cropped from exact arXiv v2 PDF at 432 dpi; internal labels and arrows retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "SCALE-Sim v3 F2：同样的四核网格分别沿Sr／Sc、Sr／T和T／Sc分区。",
+      "source_note": "§III-A、Table II、式(1)–(3)：同一Pr×Pc核组织可沿两条空间维度或一条空间、一条时间维度分割工作；Sr、Sc、T是数据流映射维度，具体对应M/N/K随IS、WS、OS而变化。图的左右位置不是执行顺序，T/Pc不是时钟周期。F3才对同一配置比较计算周期与存储占用。"
+    },
+    {
+      "id": "arxiv-2025-scalesim-v3-F4-b857b00e2fdfcba0",
+      "asset": "assets/arxiv-2025-scalesim-v3-F4-b857b00e2fdfcba0.png",
+      "paper_id": "arxiv-2025-scalesim-v3",
+      "paper_short": "SCALE-Sim v3 · arXiv v2 · 样本外补充",
+      "paper_title": "SCALE-Sim v3: A modular cycle-accurate systolic accelerator simulator for end-to-end system analysis",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "行列共享L2与每核本地L1",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1110,
+      "height": 630,
+      "source_url": "https://arxiv.org/pdf/2504.15377v2",
+      "source_page_url": "https://arxiv.org/pdf/2504.15377v2#page=4",
+      "source_version": "arXiv:2504.15377v2, 9 May 2025, 13-page preprint",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact arXiv v2 PDF at 432 dpi; internal labels and arrows retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Ritik Raj, Sarbartha Banerjee, Nikhil Chandra, Zishen Wan, Jianming Tong, Ananda Samajdar, Tushar Krishna. SCALE-Sim v3: A modular cycle-accurate systolic accelerator simulator for end-to-end system analysis. arXiv:2504.15377v2, 9 May 2025, 13-page preprint. DOI: https://doi.org/10.48550/arXiv.2504.15377. Source: https://arxiv.org/pdf/2504.15377v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 4 cropped from exact arXiv v2 PDF at 432 dpi; internal labels and arrows retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "SCALE-Sim v3 F4：左图输入矩阵按行连接共享L2及多个L1；右图权重矩阵按列连接共享L2及多个L1。",
+      "source_note": "§III-B：同一行核心接收相同输入分区，同一列核心接收相同权重分区，只有本地L1会出现副本；作者用共享L2缓解重复。上部脉动阵列图是局部消费对象，左右是输入与权重两种共享视图，不是两个按顺序执行的芯片。L2需要容纳相应分区才可避免这部分等待，L1大小仍影响miss。图未给出物理尺寸、端口数或全局互连时序。"
+    },
+    {
+      "id": "arxiv-2025-scalesim-v3-F6-a38ed3a61d0092bd",
+      "asset": "assets/arxiv-2025-scalesim-v3-F6-a38ed3a61d0092bd.png",
+      "paper_id": "arxiv-2025-scalesim-v3",
+      "paper_short": "SCALE-Sim v3 · arXiv v2 · 样本外补充",
+      "paper_title": "SCALE-Sim v3: A modular cycle-accurate systolic accelerator simulator for end-to-end system analysis",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "稀疏矩阵与Blocked ELLPACK表示转换",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1530,
+      "height": 174,
+      "source_url": "https://arxiv.org/pdf/2504.15377v2",
+      "source_page_url": "https://arxiv.org/pdf/2504.15377v2#page=5",
+      "source_version": "arXiv:2504.15377v2, 9 May 2025, 13-page preprint",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 6 cropped from exact arXiv v2 PDF at 432 dpi; internal labels and arrows retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Ritik Raj, Sarbartha Banerjee, Nikhil Chandra, Zishen Wan, Jianming Tong, Ananda Samajdar, Tushar Krishna. SCALE-Sim v3: A modular cycle-accurate systolic accelerator simulator for end-to-end system analysis. arXiv:2504.15377v2, 9 May 2025, 13-page preprint. DOI: https://doi.org/10.48550/arXiv.2504.15377. Source: https://arxiv.org/pdf/2504.15377v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 6 cropped from exact arXiv v2 PDF at 432 dpi; internal labels and arrows retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "SCALE-Sim v3 F6：左侧带空格原矩阵，右侧紧凑值区与紫色索引元数据。",
+      "source_note": "§IV-C：作者在稀疏实验选择Blocked ELLPACK，F6展示原矩阵与块式表示。紫色值是表示中的索引元数据；比较存储成本必须计入值及元数据，不能只按非零元素数得到整个存储开销。F6是示例编码，不是测量结果或硬件路径。"
+    },
+    {
+      "id": "arxiv-2025-scalesim-v3-F11-9434081c343d5f62",
+      "asset": "assets/arxiv-2025-scalesim-v3-F11-9434081c343d5f62.png",
+      "paper_id": "arxiv-2025-scalesim-v3",
+      "paper_short": "SCALE-Sim v3 · arXiv v2 · 样本外补充",
+      "paper_title": "SCALE-Sim v3: A modular cycle-accurate systolic accelerator simulator for end-to-end system analysis",
+      "figure_number": 11,
+      "figure_title": "图 11",
+      "figure_type": "多bank片上存储的维度到地址映射",
+      "category": "非实验图",
+      "pdf_page": 8,
+      "width": 1488,
+      "height": 1098,
+      "source_url": "https://arxiv.org/pdf/2504.15377v2",
+      "source_page_url": "https://arxiv.org/pdf/2504.15377v2#page=8",
+      "source_version": "arXiv:2504.15377v2, 9 May 2025, 13-page preprint",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 11 cropped from exact arXiv v2 PDF at 432 dpi; internal labels and arrows retained; main caption excluded; no redraw or recoloring.",
+      "attribution": "Ritik Raj, Sarbartha Banerjee, Nikhil Chandra, Zishen Wan, Jianming Tong, Ananda Samajdar, Tushar Krishna. SCALE-Sim v3: A modular cycle-accurate systolic accelerator simulator for end-to-end system analysis. arXiv:2504.15377v2, 9 May 2025, 13-page preprint. DOI: https://doi.org/10.48550/arXiv.2504.15377. Source: https://arxiv.org/pdf/2504.15377v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 11 cropped from exact arXiv v2 PDF at 432 dpi; internal labels and arrows retained; main caption excluded; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "SCALE-Sim v3 F11：C64 H8 W8逻辑数据、16个bank、跨行及行内嵌套顺序和地址布局。",
+      "source_note": "§VI-A/B：作者把多bank存储抽象为二维数组，一条全局行聚合各bank相同索引行；用跨行和行内的嵌套循环把张量索引映射至行、列及bank。不同bank可独立访问，但每bank端口有限，访问冲突与需求共同决定等待；F11没有给出延迟测量。F12/F13原文才比较真实布局模型相对于理想带宽模型的模拟减速。"
     }
   ],
   "paper_objects": [
@@ -8858,6 +8950,11 @@
       "paper_id": "atc2025-asterinas",
       "object_group": "操作系统、内存分配与硬件管理层",
       "specific_object": "Asterinas Rust framekernel操作系统"
+    },
+    {
+      "paper_id": "arxiv-2025-scalesim-v3",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "脉动阵列多核映射、共享L2与多bank布局"
     }
   ],
   "reading_guides": [
@@ -12393,7 +12490,45 @@
           "url": "https://arxiv.org/pdf/2506.03876v1#page=12"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2025-scalesim-v3",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "脉动阵列多核映射、共享L2与多bank布局",
+      "conditional_design_advice": "先判别目标硬件与工具，再分别画资源共享、工作映射与存储地址表示。",
+      "this_paper_figure_sequence": "F1（原文链接）→ F2核分区 → F4共享L2 → F6稀疏表示 → F11 bank布局；同源F3/F9/F10实验轨。",
+      "source_ambiguity_or_scope": "arXiv v2 13页，CC BY 4.0，样本外；F1图标来源未独立核实暂仅链接。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2504.15377v2#page=3"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2504.15377v2#page=4"
+        },
+        {
+          "figure_id": "F6",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2504.15377v2#page=5"
+        },
+        {
+          "figure_id": "F11",
+          "pdf_pages": [
+            8
+          ],
+          "url": "https://arxiv.org/pdf/2504.15377v2#page=8"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录88篇论文的379个非实验图示条目（376个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／224条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+ 共44篇／155条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录89篇论文的383个非实验图示条目（380个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／224条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3 共45篇／159条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
