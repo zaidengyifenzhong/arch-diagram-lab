@@ -11,7 +11,7 @@
 <a id="先看图按数据问题浏览已收录原图"></a><!-- legacy heading -->
 ## 先看图：按数据问题浏览已收录原图
 
-点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。图册分三页，各组链接进入已显示原图；[仅有原文链接的七类练习](experimental-sources.md#source-only-cases)仍放在完整图卡之后。
+点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。图册按五类数据问题分六页，各组链接进入已显示原图；[仅有原文链接的七类练习](experimental-sources.md#source-only-cases)仍放在完整图卡之后。
 
 [运行期间何时出现变化？](#browse-time) · [预测是否准确，参照是谁？](#browse-validation) · [输入或资源改变后，结果怎样变？](#browse-sensitivity) · [总量由什么组成，机制改变什么？](#browse-components) · [成本与效果用什么单位比较？](#browse-cost)
 

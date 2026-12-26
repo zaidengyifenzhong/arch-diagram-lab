@@ -12,6 +12,8 @@ from scripts.reading_navigation import page_routes, combine_pages, verify_routes
 ROOT = Path(__file__).resolve().parents[1]
 DESIGN_FILES = (
     'docs/design-browse.md',
+    'docs/design-browse-structure-continued.md',
+    'docs/design-browse-state-continued.md',
     'docs/design-browse-runtime.md',
     'docs/design-systems.md',
     'docs/design-organization.md',
@@ -20,7 +22,7 @@ DESIGN_FILES = (
     'docs/design-data-paths.md',
     'docs/design-simulators.md',
 )
-TITLES = ('硬件、资源与数据流缩略图', '软件、协议与仿真缩略图', '系统边界、协议与资源表示',
+TITLES = ('硬件、资源与数据流缩略图', '硬件资源与系统边界缩略图（续）', '协议与状态缩略图（续）', '软件、协议与仿真缩略图', '系统边界、协议与资源表示',
           '硬件组织、接口与工作划分', '执行、表示与工具流程',
           '数据域、专用系统与验证', '数据表示、存储层次与处理路径', '仿真框架、目标模型与执行平台')
 GROUPS = ('browse-hardware-tool', 'browse-structure', 'browse-flow',
@@ -51,7 +53,7 @@ def render():
              '## 先按问题看图', '',
              '点击预览进入对应缩略图组，再沿“读法”进入完整案例。', '',
              '| 问题入口 | 一张原图预览 |', '|---|---|']
-    browse = re.sub(r'<a id="[^"]+"></a><!-- legacy heading -->\n', '', combine_pages(ROOT, DESIGN_FILES[:2]))
+    browse = re.sub(r'<a id="[^"]+"></a><!-- legacy heading -->\n', '', combine_pages(ROOT, DESIGN_FILES[:4]))
     for group, title in zip(GROUPS, GROUP_TITLES):
         section = browse.split(f'<a id="{group}"></a>')[1].split('<a id=')[0]
         image = re.search(r'<img src="([^"]+)" alt="([^"]+)" width="\d+">', section)
@@ -59,10 +61,10 @@ def render():
         target = mapping[group].removeprefix('docs/')
         lines.append(f'| [{title}]({target}) | [<img src="{image[1]}" alt="{image[2]}" width="240">]({target}) |')
     lines += ['', '## 完整案例分册', '']
-    for name, title in zip(DESIGN_FILES[2:], TITLES[2:]):
+    for name, title in zip(DESIGN_FILES[4:], TITLES[4:]):
         count = len(re.findall(r'!\[', (ROOT / name).read_text()))
         lines.append(f'- [{title}]({Path(name).name})：{count} 张完整原图卡。')
-    lines += ['', '[硬件、资源与数据流缩略图](design-browse.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [读图练习](exercises.md)', '',
+    lines += ['', '[硬件、资源与数据流缩略图](design-browse.md) · [硬件资源与系统边界（续）](design-browse-structure-continued.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [协议状态（续）](design-browse-state-continued.md) · [读图练习](exercises.md)', '',
               '[单列技术资料：CloudSim Plus 工具模块／模拟对象对读](../technical/README.md#cloudsimplus-f1)（作者白皮书原图；不计论文图库或设计精选）', '',
               '## 旧链接兼容入口', '',
               '既有书签仍定位到下面的原 ID；点击对应链接进入新页。GitHub Markdown 不执行自动重定向。', '']

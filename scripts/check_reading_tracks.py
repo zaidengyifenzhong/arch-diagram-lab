@@ -68,15 +68,20 @@ def check():
         assert f"](#{legacy}-cards)" in exp
     for fragment, anchors in thumbnail_groups.items():
         assert f'](#{fragment})' in exp
-        group = exp.split(f'<a id="{fragment}"></a>')[1].split('<a id=')[0]
+        sections = [exp.split(f'<a id="{fragment}"></a>')[1].split('<a id=')[0]]
+        continued = f'<a id="{fragment}-continued"></a>'
+        if continued in exp:
+            sections.append(exp.split(continued)[1].split('<a id=')[0])
+        group = '\n'.join(sections)
         assert group.count('<img ') == len(anchors)
         assert all(f'[读法](#{anchor})' in group for anchor in anchors)
-        rows = group.splitlines()
-        header = rows.index('|---|---|')
-        # Blank lines must not detach image rows from the Markdown table.
-        assert all('<img ' in row and row.startswith('| ') and row.endswith(' |')
-                   for row in rows[header + 1:header + 1 + (len(anchors) + 1) // 2])
-        assert '[返回图册分组](#browse-experiments)' in group
+        for section in sections:
+            rows = section.splitlines()
+            header = rows.index('|---|---|')
+            last_image = max(i for i, row in enumerate(rows) if '<img ' in row)
+            assert all('<img ' in row and row.startswith('| ') and row.endswith(' |')
+                       for row in rows[header + 1:last_image + 1])
+            assert '[返回图册分组](#browse-experiments)' in section
     navigation = exp.split('<a id="choose-by-data"></a>')[1].split('<a id="looppoint-f5"></a>')[0]
     assert exp.index('<a id="browse-experiments"></a>') < exp.index('<a id="choose-by-data"></a>') < exp.index('## 原图卡：')
     assert exp.count('<a id="按问题选图"></a>') == 1
@@ -103,14 +108,19 @@ def check():
     browse = design.split('<a id="browse-design"></a>')[1].split('按名称找：')[0]
     for fragment, assets in purpose_groups.items():
         assert f'](#{fragment})' in browse
-        section = browse.split(f'<a id="{fragment}"></a>')[1].split('<a id=')[0]
+        sections = [browse.split(f'<a id="{fragment}"></a>')[1].split('<a id=')[0]]
+        continued = f'<a id="{fragment}-continued"></a>'
+        if continued in browse:
+            sections.append(browse.split(continued)[1].split('<a id=')[0])
+        section = '\n'.join(sections)
         assert section.count('<img ') == len(assets)
         assert all(f'/assets/{asset}-' in section for asset in assets)
-        rows = section.splitlines()
-        header = rows.index('|---|---|')
-        last_image = max(i for i, row in enumerate(rows) if '<img ' in row)
-        assert all(row.startswith('| ') and row.endswith(' |')
-                   for row in rows[header + 1:last_image + 1]), 'Design thumbnails must remain in one Markdown table'
+        for section in sections:
+            rows = section.splitlines()
+            header = rows.index('|---|---|')
+            last_image = max(i for i, row in enumerate(rows) if '<img ' in row)
+            assert all(row.startswith('| ') and row.endswith(' |')
+                       for row in rows[header + 1:last_image + 1]), 'Design thumbnails must remain in a continuous Markdown table'
 
 
     from PIL import Image

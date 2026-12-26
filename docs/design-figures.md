@@ -26,7 +26,7 @@
 - [数据表示、存储层次与处理路径](design-data-paths.md)：67 张完整原图卡。
 - [仿真框架、目标模型与执行平台](design-simulators.md)：23 张完整原图卡。
 
-[硬件、资源与数据流缩略图](design-browse.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [读图练习](exercises.md)
+[硬件、资源与数据流缩略图](design-browse.md) · [硬件资源与系统边界（续）](design-browse-structure-continued.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [协议状态（续）](design-browse-state-continued.md) · [读图练习](exercises.md)
 
 [单列技术资料：CloudSim Plus 工具模块／模拟对象对读](../technical/README.md#cloudsimplus-f1)（作者白皮书原图；不计论文图库或设计精选）
 
@@ -78,6 +78,12 @@
 
 <a id="仿真工具与执行工作流"></a>
 [仿真工具与执行工作流](design-browse.md#仿真工具与执行工作流)
+
+<a id="browse-structure-continued"></a>
+[browse-structure-continued](design-browse-structure-continued.md#browse-structure-continued)
+
+<a id="browse-state-cards-continued"></a>
+[browse-state-cards-continued](design-browse-state-continued.md#browse-state-cards-continued)
 
 <a id="browse-software-cards"></a>
 [browse-software-cards](design-browse-runtime.md#browse-software-cards)

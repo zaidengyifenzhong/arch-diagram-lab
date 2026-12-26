@@ -155,3 +155,26 @@
 **数据 → 画法：** 综合指标说明定义、基线和聚合顺序，并保留两项原始指标；面积等不进入乘积的约束另列。 对读同源 [F3 软件流程](../gallery/papers/arxiv-2025-mass-ladder.md#f3)、[F4 路径交叉](../gallery/papers/arxiv-2025-mass-ladder.md#f4)、[F5 时间组](../gallery/papers/arxiv-2025-mass-ladder.md#f5)。
 
 </details>
+
+<a id="mass-terapool-edp"></a>
+## 对读练习：同叫 EDP，为什么一篇画三张图，另一篇画双轴？
+
+先打开 [MASS F11 能耗](#mass-f11)、[F12 延迟](#mass-f12)、[F13 EDP](#mass-f13) 与 [TeraPool F13 指令能量分解及 EDP](experimental-system-performance.md#terapool-f13)。在看正文之前，尝试回答：
+
+- 两篇 EDP 的纵轴都可以直接互相比较吗？分别对什么对象统计？
+- MASS-SR 的 EDP 优于传统 NoC，能否画成“能耗和延迟同时降低”的一张图？
+- TeraPool 采用 9-cycle remote Group 访存配置，红色点能否直接替代后面的应用级性能评价？
+
+<details><summary>展开：按图核对、回查原文，再决定怎么画</summary>
+
+| 比较层次 | MASS | TeraPool |
+|---|---|---|
+| 横轴的实验对象 | 六个 SNN 应用；每个应用比较四类互连架构 | 不同访存位置或计算指令；每种比较 7/9/11-cycle remote Group 访问配置 |
+| 能量与延迟的表示 | F11 与 F12 分图，F13 明示以 Mesh NoC 作 EDP 归一化参考 | F13 左轴按能量来源堆叠，右轴红菱是每种指令的 EDP（pJ·ns）；典型 0.80 V、25 °C |
+| 可以支持的判断 | §5.3 指出 MASS-SR 延迟平均为 Mesh NoC 的 1.24 倍，仍可能凭较低能量获得较低 EDP；能否满足应用采样周期和面积约束是其他问题 | §6.3 指出 9-cycle、850 MHz 配置对多数操作给出较好的能量/延迟取舍；F14 才另外考察该配置的 kernel 性能、停顿及指令组成 |
+
+**核对原文：** [MASS v1，物理第8页，§5.3](https://arxiv.org/pdf/2506.11286v1#page=8)；[TeraPool v1，物理第10页，§6.3](https://arxiv.org/pdf/2603.01629v1#page=10)。TeraPool 的指令能量来自实现设计分析，不是实测芯片功耗；MASS 是目标互连模拟比较。两者不是同一工作集或同一基准，不做跨论文 EDP 数值排名。
+
+**数据 → 画法：** 如果同一工作负载的两项指标与乘积都重要，采用 MASS 的三幅对齐分图，保留各分母和图例；如果要说明不同能量组件以及同一个操作的综合取舍，采用 TeraPool 的堆叠柱配独立 EDP 点，标清双轴、工况与评价单位。如果原始能量和延迟并非同一次观测或对同一对象聚合，先解决指标定义，不能直接相乘构造对照图。原图已分别入库，本练习不新增或重绘图片。
+
+</details>

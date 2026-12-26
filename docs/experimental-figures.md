@@ -20,8 +20,11 @@
 - [缩略图：参数、规模与负载](experimental-browse-sensitivity.md)。
 - [缩略图：分解、消融](experimental-browse-analysis.md)。
 - [缩略图：性能、成本](experimental-browse-cost.md)。
+- [缩略图：参数、规模与负载（续）](experimental-browse-sensitivity-continued.md)。
+- [缩略图：性能、成本（续）](experimental-browse-cost-continued.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [选图矩阵：更多原图范例](experimental-selection-examples.md)。
+- [选图矩阵：更多原图范例（续）](experimental-selection-examples-continued.md)。
 - [时间序列](experimental-time.md)：43 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：56 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
@@ -88,6 +91,12 @@
 
 <a id="browse-cost-cards"></a>
 [browse-cost-cards](experimental-browse-cost.md#browse-cost-cards)
+
+<a id="browse-sensitivity-cards-continued"></a>
+[browse-sensitivity-cards-continued](experimental-browse-sensitivity-continued.md#browse-sensitivity-cards-continued)
+
+<a id="browse-cost-cards-continued"></a>
+[browse-cost-cards-continued](experimental-browse-cost-continued.md#browse-cost-cards-continued)
 
 <a id="按问题选图"></a>
 [按问题选图](experimental-selection.md#按问题选图)
@@ -2281,6 +2290,9 @@
 
 <a id="mass-f13"></a>
 [mass-f13](experimental-network-interconnect.md#mass-f13)
+
+<a id="mass-terapool-edp"></a>
+[mass-terapool-edp](experimental-network-interconnect.md#mass-terapool-edp)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)
