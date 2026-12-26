@@ -9,6 +9,7 @@
 
 | 原图 | 读图边界 |
 |---|---|
+| **红绿路径中的数字是否可以跨颜色合并成一条时间序列？**<br>[<img src="../gallery/assets/arxiv-2026-sbox-F1-e3d76197784aad98.png" alt="CPU、用户进程、内核和可信监控组件及快慢两条系统调用路线" width="240">](../gallery/papers/arxiv-2026-sbox.md#f1)<br>[F1 · p4 · 完整图与署名](../gallery/papers/arxiv-2026-sbox.md#f1) · [读法](design-systems-continued.md#case-sbox) | 把快慢路径编号分开，信任及执行层级用边框与图例编码；数字不是时间，安全证明和开销数据另列。 |
 | **两行虚线返回路径分别回到哪一阶段？**<br>[<img src="../gallery/assets/arxiv-2026-agentfs-F1-b04430f38ed611cf.png" alt="RL rollout与迭代编码两种有状态沙箱生命周期" width="240">](../gallery/papers/arxiv-2026-agentfs.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/arxiv-2026-agentfs.md#f1) · [读法](design-systems-continued.md#case-agentfs) | 用两条同层流程并排共享阶段语法，用虚线解释回边，并明确不同任务模式的输入与终点。 |
 | **哪个组件只存在全局一份，哪个随沙箱扩展？线型区分什么？**<br>[<img src="../gallery/assets/arxiv-2026-agentfs-F4-aec8a66cb8e15dc0.png" alt="AgentFS跨OCI admission、宿主共享层及per-sandbox状态与MicroVM的边界" width="240">](../gallery/papers/arxiv-2026-agentfs.md#f4)<br>[F4 · p4 · 完整图与署名](../gallery/papers/arxiv-2026-agentfs.md#f4) · [读法](design-systems-continued.md#case-agentfs) | 用全局/每实例及宿主/Guest双边界表达共享成本，图例分别标数据和控制，不把两台VM理解为物理服务器数。 |
 | **红色与蓝色流程是否代表目标数据通路中的流水级？**<br>[<img src="../gallery/assets/arxiv-2026-naviq-F3-66f04f0b072db5a8.png" alt="RTL输入经Verilator编译、设计AST解析、层级信息和C++ shim生成，Gem5 build flow产生模拟器可执行文件" width="240">](../gallery/papers/arxiv-2026-naviq.md#f3)<br>[F3 · p4 · 完整图与署名](../gallery/papers/arxiv-2026-naviq.md#f3) · [读法](design-simulators.md#naviq-model-vs-target) | 用工具、产物、现成库的不同框或色块表示构建语义；不要把代码生成流程画作目标硬件的 pipeline。 |

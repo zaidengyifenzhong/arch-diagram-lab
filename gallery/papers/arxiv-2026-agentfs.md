@@ -32,7 +32,7 @@
 
 [原文物理 p4](https://arxiv.org/pdf/2612.33321v1#page=4) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [精选读法](../../docs/design-systems-continued.md#case-agentfs)。
 
-左侧 admission 将OCI层去重并生成flat namespace，落入宿主全局 immutable pool；右侧每沙箱 CoW overlay、version cache、pre-zeroed journal 和 AsyncPublisher，经 vhost-user virtiofs 连接标准客户机内核。MicroVM 中 supervisor、CoW-Fork、proc obj 负责进程侧状态；实线数据与虚线控制/元数据区分路径。§3五个原语 admit/spawn/commit/rollback/gc 对应生命周期。图不证明真实驻留字节、无竞争或所有外部副作用可恢复；§3.6外部网络副作用另需补偿。
+左侧 admission 将OCI层去重并生成flat namespace，落入宿主全局 immutable pool；右侧每沙箱 CoW overlay、version cache、pre-zeroed journal 和 AsyncPublisher，经 vhost-user virtiofs 连接标准客户机内核。MicroVM 中 supervisor、CoW-Fork、proc obj 负责进程侧状态；实线数据与虚线控制/元数据区分路径。§3五个原语 admit/spawn/commit/rollback/gc 对应生命周期。图不证明真实驻留字节、无竞争或所有外部副作用可恢复；§5外部网络副作用另需补偿。
 
 署名：Yifan Zhang、Xinkui Zhao、Hengxuan Lou、Siying Sun、Xiaoyi Li、Ruixin Huang、Naibo Wang、Chang Liu、Guanjie Cheng、Yanbin Wang、Min Chen. AGENTFS: Rethinking MicroVM Sandbox Filesystems for Stateful AI Agents. arXiv:2612.33321v1 (2026). DOI: https://doi.org/10.48550/arXiv.2612.33321. Source: https://arxiv.org/pdf/2612.33321v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.33321v1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.
 

@@ -261,3 +261,8 @@
 | CoverPipe：Dense吞吐与附加残差量阈值 | 将带宽扫描和固定带宽的候选参数柱分开，画出每面板独立阈值并说明其相对基线；选择规则不是测量误差。 | [CoverPipe F13](experimental-system-performance-continued.md#coverpipe-f13) |
 | CoverPipe：MoE吞吐阈值与计算窗口 | 相同图形布局适合跨模型对读，但阈值是各模型自己的；正文与图表方向不合时保留核对线索。 | [CoverPipe F14](experimental-system-performance-continued.md#coverpipe-f14) |
 | CoverPipe：先工作配置的相对顺序复核与新方法扩展 | 在复现实验中把与先工作对齐的对照与新方法扩展分面；列出不一致的训练设置，不用跨论文绝对数值宣称复现。 | [CoverPipe F15](experimental-system-performance-continued.md#coverpipe-f15) |
+| SBox：四语言运行时的FaaS端到端延迟 | 不同范围可分面或断轴，并标记失败；给出绝对时延和共同baseline，不按截断柱长算倍率。 | [SBox F3](experimental-system-performance-continued.md#sbox-f3) |
+| SBox：PKRU-Safe与拦截组合的延迟 | 基线语义弱于新增保护时显式写出，使用绝对延迟柱和同工作负载分组，别只报最低延迟。 | [SBox F4](experimental-system-performance-continued.md#sbox-f4) |
+| SBox：简化用户态内核场景的拦截开销 | 当拦截成本跨数量级用log百分比轴，注明基线与排除setup的测量边界；不要用简化组件测试声称整体系统等价。 | [SBox F5](experimental-system-performance-continued.md#sbox-f5) |
+| SBox：文件系统sandbox的相对开销 | 对数百分比柱仍保留负载定义以及native分母；开销转换为总时长时加1，比较频繁/稀少拦截场景。 | [SBox F6](experimental-system-performance-continued.md#sbox-f6) |
+| SBox：Redis与Lighttpd实际服务吞吐 | 服务吞吐按任务及大小小倍图、保持统一单位；若需尾延迟或带宽，另画相应真实数据。 | [SBox F7](experimental-system-performance-continued.md#sbox-f7) |

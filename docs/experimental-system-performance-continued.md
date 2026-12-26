@@ -818,3 +818,98 @@ D.2：复用Aboudib等工作浅宽2.03B、8 blocks、H=4096、ρ=100（h=40）�
 **数据 → 画法：** 在复现实验中把与先工作对齐的对照与新方法扩展分面；列出不一致的训练设置，不用跨论文绝对数值宣称复现。 对读[调度与传播路径原图](../gallery/papers/arxiv-2026-coverpipe.md) F1/F2。
 
 </details>
+
+<a id="sbox-f3"></a>
+## 原图卡：SBox：四语言运行时的FaaS端到端延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两组带断轴的多基线平均延迟柱状图，叉号表示不支持](../experimental/assets/arxiv-2026-sbox-F3.png)](../experimental/assets/arxiv-2026-sbox-F3.png)
+
+**F3，物理 p11，arXiv:2612.39046v1，固定100篇之外补充案例。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2026-sbox.md#sbox-f3) · [原文](https://arxiv.org/pdf/2612.39046v1#page=11)。
+
+**先看图：** 左面板顶端3255和若干叉号该如何读？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2 单台Xeon Gold6530、64物理核、128GB DDR5、Debian13/Linux6.12，关闭超线程与turbo；§5.4 SeBS。F3左Python纵轴断裂表示超高值（ptrace py/ffmpeg约3255ms），右侧Node.js/Rust/Go采用另一纵轴；叉号表示Secpoline某配置未完成或不兼容，不是0ms。正文Python SBox平均7.75% overhead（pagerank例外），其它语言平均12%，相对vanilla。图中误差线的精确定义未在该节交代，不能解释为置信区间。§5.3微基准Table2冷暖路径开销与端到端不同。
+
+**数据 → 画法：** 不同范围可分面或断轴，并标记失败；给出绝对时延和共同baseline，不按截断柱长算倍率。 对读[可信边界与快慢路径F1](../gallery/papers/arxiv-2026-sbox.md#f1)。
+
+</details>
+
+<a id="sbox-f4"></a>
+## 原图卡：SBox：PKRU-Safe与拦截组合的延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四FaaS任务比较无拦截、SBox及ptrace组合平均时延](../experimental/assets/arxiv-2026-sbox-F4.png)](../experimental/assets/arxiv-2026-sbox-F4.png)
+
+**F4，物理 p12，arXiv:2612.39046v1，固定100篇之外补充案例。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2026-sbox.md#sbox-f4) · [原文](https://arxiv.org/pdf/2612.39046v1#page=12)。
+
+**先看图：** pink baseline表示完整受保护且语义等价的配置吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.5 Rust PKRU-Safe case study，四个函数分别pagerank/file-hashing/compression/thumbnailer，粉色默认PKRU-Safe无拦截，SBox与ptrace补系统调用政策；作者指出默认配置并不具备该层保护。相对默认平均SBox增加5%、ptrace增加349%。Secpoline独占MPK，seccomp无法以PKRU区分部件，因此未画；不能将缺失条视为零成本。误差线定义未在图注交代。
+
+**数据 → 画法：** 基线语义弱于新增保护时显式写出，使用绝对延迟柱和同工作负载分组，别只报最低延迟。 对读[可信边界与快慢路径F1](../gallery/papers/arxiv-2026-sbox.md#f1)。
+
+</details>
+
+<a id="sbox-f5"></a>
+## 原图卡：SBox：简化用户态内核场景的拦截开销
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四函数相对unsandboxed百分比开销的对数分组柱](../experimental/assets/arxiv-2026-sbox-F5.png)](../experimental/assets/arxiv-2026-sbox-F5.png)
+
+**F5，物理 p12，arXiv:2612.39046v1，固定100篇之外补充案例。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2026-sbox.md#sbox-f5) · [原文](https://arxiv.org/pdf/2612.39046v1#page=12)。
+
+**先看图：** 为何SBox结果不能当完整gVisor替代的端到端结论？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.5 将四函数静态链接，至多18种系统调用；从namespace建立后计时排除setup，SBox仅移植gVisor部分沙箱功能控制变量，不是完整等价实现。图纵轴 Overhead in % 的对数刻度，分母为unsandboxed执行，不是加速比。作者报告SBox四项<3.8%，systrap pagerank14.9%、thumbnailer28.8%；file-hashing/compression正文称2.27×/3.73×，图中对应约127%/273%附加开销（总时长为2.27×/3.73×），不要把百分比开销直接读成总倍率。
+
+**数据 → 画法：** 当拦截成本跨数量级用log百分比轴，注明基线与排除setup的测量边界；不要用简化组件测试声称整体系统等价。 对读[可信边界与快慢路径F1](../gallery/papers/arxiv-2026-sbox.md#f1)。
+
+</details>
+
+<a id="sbox-f6"></a>
+## 原图卡：SBox：文件系统sandbox的相对开销
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![gzip、curl与untar三任务的百分比对数柱](../experimental/assets/arxiv-2026-sbox-F6.png)](../experimental/assets/arxiv-2026-sbox-F6.png)
+
+**F6，物理 p12，arXiv:2612.39046v1，固定100篇之外补充案例。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2026-sbox.md#sbox-f6) · [原文](https://arxiv.org/pdf/2612.39046v1#page=12)。
+
+**先看图：** 118% overhead是否代表运行时间仅为原生的1.18×？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.5 将mbox原政策与sanitization逻辑移植到SBox monitor；分母为native unsandboxed执行。gzip压缩Linux源码，SBox<1%、seccomp13.5%；curl从本地服务器下载1GB，约2% vs7.9%；untar解包源码，图文报告约3% vs118%。118%是额外时间（相对原生2.18×总时长），不是1.18×；操作频率和计算/网络比例解释差异来自正文，不是柱本身测出的因果分解。
+
+**数据 → 画法：** 对数百分比柱仍保留负载定义以及native分母；开销转换为总时长时加1，比较频繁/稀少拦截场景。 对读[可信边界与快慢路径F1](../gallery/papers/arxiv-2026-sbox.md#f1)。
+
+</details>
+
+<a id="sbox-f7"></a>
+## 原图卡：SBox：Redis与Lighttpd实际服务吞吐
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![分面比较四Redis操作和三个HTTP响应大小的千请求每秒](../experimental/assets/arxiv-2026-sbox-F7.png)](../experimental/assets/arxiv-2026-sbox-F7.png)
+
+**F7，物理 p12，arXiv:2612.39046v1，固定100篇之外补充案例。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2026-sbox.md#sbox-f7) · [原文](https://arxiv.org/pdf/2612.39046v1#page=12)。
+
+**先看图：** 同是千请求每秒，不同Redis操作和HTTP响应大小能直接合并吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.5 Redis-benchmark分别set/get/lpush/lpop，Lighttpd用ab对552B、11KB、123KB内容发1M请求、并发10、重复5轮。图是各工作负载的绝对吞吐（kreq/s），相同工作负载内比较 vanilla 与四拦截方法；正文Lighttpd552B SBox降低约3.7%、Secpoline5.7%，响应更大时相对差异减小。不同操作或响应大小请求所含服务工作量不同，不等价于字节带宽，也不支持p99或请求级SLO。
+
+**数据 → 画法：** 服务吞吐按任务及大小小倍图、保持统一单位；若需尾延迟或带宽，另画相应真实数据。 对读[可信边界与快慢路径F1](../gallery/papers/arxiv-2026-sbox.md#f1)。
+
+</details>

@@ -192,7 +192,7 @@ F1的绿色框含宿主CPU/DRAM、GPU及NIC，橙色框将SmartNIC与存储画�
 
 <details><summary>核对答案与画法</summary>
 
-左侧 admission 将OCI层去重并生成flat namespace，落入宿主全局 immutable pool；右侧每沙箱 CoW overlay、version cache、pre-zeroed journal 和 AsyncPublisher，经 vhost-user virtiofs 连接标准客户机内核。MicroVM 中 supervisor、CoW-Fork、proc obj 负责进程侧状态；实线数据与虚线控制/元数据区分路径。§3五个原语 admit/spawn/commit/rollback/gc 对应生命周期。图不证明真实驻留字节、无竞争或所有外部副作用可恢复；§3.6外部网络副作用另需补偿。
+左侧 admission 将OCI层去重并生成flat namespace，落入宿主全局 immutable pool；右侧每沙箱 CoW overlay、version cache、pre-zeroed journal 和 AsyncPublisher，经 vhost-user virtiofs 连接标准客户机内核。MicroVM 中 supervisor、CoW-Fork、proc obj 负责进程侧状态；实线数据与虚线控制/元数据区分路径。§3五个原语 admit/spawn/commit/rollback/gc 对应生命周期。图不证明真实驻留字节、无竞争或所有外部副作用可恢复；§5外部网络副作用另需补偿。
 
 **选图建议：** 用全局/每实例及宿主/Guest双边界表达共享成本，图例分别标数据和控制，不把两台VM理解为物理服务器数。
 
@@ -230,6 +230,12 @@ F1的绿色框含宿主CPU/DRAM、GPU及NIC，橙色框将SmartNIC与存储画�
 
 </details>
 
+<details><summary>串图练习：日志已封存但描述文件尚未发布时崩溃，应该到哪里找证据？</summary>
+
+F5 的未提交尾部与 F6 的 fdatasync 持久点给出了两个不同窗口。读 [§4.6（物理 p14）](https://arxiv.org/pdf/2612.33321v1#page=14)：作者报告 86 次 pre-fdatasync 进程终止恢复先前封存版本；1,114 次 post-fdatasync、AsyncPublisher 前终止恢复已提交文件。这两个分母相加为 1,200 次 daemon SIGKILL，而 [F16](experimental-system-performance-continued.md#agentfs-f16) 画的是恢复延迟和存储成本，不能从曲线推出正确性试验数量或断电验证。[§5（物理 p15）](https://arxiv.org/pdf/2612.33321v1#page=15) 又明确外部副作用不随本地沙箱回退。类比：本地项目回滚不会撤销已经推送的远端 GitHub commit；应分开核对本地、远端状态。这只是边界类比，不代表本项目使用 AgentFS。
+
+</details>
+
 <a id="case-coverpipe"></a>
 ## 147. CoverPipe：用时间泳道与传播路径解释流水通信
 
@@ -264,5 +270,26 @@ F1的绿色框含宿主CPU/DRAM、GPU及NIC，橙色框将SmartNIC与存储画�
 F1–F3 是变换模块，图中行表示hidden directions，不同颜色表示输入。无压缩各方向保留直接identity path，固定低维压缩反复保护相同子空间；CoverPipe按每输入选主坐标，虚线表示跨过一stage的补充路径。§3.2 Eq.19 是主路径重建和上一额外信息的加和，额外坐标从未选分量取样；§3.3 强调扩展直接梯度覆盖而非每次传输都全维无损。证明梯度是否广泛还需F7/F12测量，图中色彩不代表实际张量值或物理线路。
 
 **选图建议：** 同形状布局只替换各设计的传播边，明确颜色语义与虚线条件，便于比较哪些信息路径被保留。
+
+</details>
+
+<a id="case-sbox"></a>
+## 148. SBox：系统调用快慢路径与可信边界
+
+精确预印本 v1 共7幅编号图，F1为架构原图、F3–F7为实验原图；F2为威胁场景插图，仅保留[原文页](https://arxiv.org/pdf/2612.39046v1#page=5)，不计设计/实验原图。原图及裁切按CC BY-SA 4.0 共享，改编须沿用相同许可。
+
+### F1：用户态拦截与可信快慢路径图
+
+[![CPU、用户进程、内核和可信监控组件及快慢两条系统调用路线](../gallery/assets/arxiv-2026-sbox-F1-e3d76197784aad98.png)](../gallery/papers/arxiv-2026-sbox.md#f1)
+
+*样本外原图 · SBox · 物理 p4 · CC BY-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-sbox.md#f1) · [原文](https://arxiv.org/pdf/2612.39046v1#page=4)*
+
+**先看图：** 红绿路径中的数字是否可以跨颜色合并成一条时间序列？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2 图示区分首次拦截 slow path（红色）和已处理调用 fast path（绿色），用户进程、CPU和内核是三种不同边界，蓝/粉为信任归属。可信用户态monitor与内核validator承担不同职责；数字仅表示各路径内部步骤。§3.1 假定monitor正确及底层可信，侧信道、硬件故障与fault injection不在评估范围内。图不能证明性能、安全性或所有应用兼容；表2与F3–F7是实证，威胁模型也需单独阅读。
+
+**选图建议：** 把快慢路径编号分开，信任及执行层级用边框与图例编码；数字不是时间，安全证明和开销数据另列。
 
 </details>

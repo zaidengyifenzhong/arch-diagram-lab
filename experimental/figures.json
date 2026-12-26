@@ -13554,6 +13554,106 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "D.2：复用Aboudib等工作浅宽2.03B、8 blocks、H=4096、ρ=100（h=40）、5B tokens配置（约2.5 tokens/param），但数据OpenWebText而非C4、warmup/衰减和clip设置不同；作者明确绝对loss不可跨论文比。F15a 五种模型含AdamW/Muon，顺序匹配（ResBM领先SSN，Muon优于AdamW，uncompressed最好）。F15b CoverPipe统一AdamW、η=0/20/40/81，曲线EMA=.9；是作者实现下的相对结论，不是独立复现实验或硬件吞吐图。"
+    },
+    {
+      "id": "arxiv-2026-sbox-f3",
+      "source_id": "arxiv-2026-sbox",
+      "figure": "F3",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-sbox-F3.png",
+      "sha256": "f636eb11953b3c0682ecce9c19d75fe32dec3261e58b8abfee9b90bb21e772c8",
+      "width": 2430,
+      "height": 858,
+      "crop_box_pdf_points": [
+        102,
+        70,
+        507,
+        213
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "review": "§5.2 单台Xeon Gold6530、64物理核、128GB DDR5、Debian13/Linux6.12，关闭超线程与turbo；§5.4 SeBS。F3左Python纵轴断裂表示超高值（ptrace py/ffmpeg约3255ms），右侧Node.js/Rust/Go采用另一纵轴；叉号表示Secpoline某配置未完成或不兼容，不是0ms。正文Python SBox平均7.75% overhead（pagerank例外），其它语言平均12%，相对vanilla。图中误差线的精确定义未在该节交代，不能解释为置信区间。§5.3微基准Table2冷暖路径开销与端到端不同。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "arxiv-2026-sbox-f4",
+      "source_id": "arxiv-2026-sbox",
+      "figure": "F4",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-sbox-F4.png",
+      "sha256": "1fa2e8e4f42f9a9cf5a0e2cee7dd77ffc52448102b30a8279706a9403b0580f8",
+      "width": 816,
+      "height": 648,
+      "crop_box_pdf_points": [
+        53,
+        73,
+        189,
+        181
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "review": "§5.5 Rust PKRU-Safe case study，四个函数分别pagerank/file-hashing/compression/thumbnailer，粉色默认PKRU-Safe无拦截，SBox与ptrace补系统调用政策；作者指出默认配置并不具备该层保护。相对默认平均SBox增加5%、ptrace增加349%。Secpoline独占MPK，seccomp无法以PKRU区分部件，因此未画；不能将缺失条视为零成本。误差线定义未在图注交代。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "arxiv-2026-sbox-f5",
+      "source_id": "arxiv-2026-sbox",
+      "figure": "F5",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-sbox-F5.png",
+      "sha256": "6871e873a6e3be2f7abeac6753493ba975edc0ad89f1f9ea3b458af37d6352aa",
+      "width": 774,
+      "height": 648,
+      "crop_box_pdf_points": [
+        191,
+        73,
+        320,
+        181
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "review": "§5.5 将四函数静态链接，至多18种系统调用；从namespace建立后计时排除setup，SBox仅移植gVisor部分沙箱功能控制变量，不是完整等价实现。图纵轴 Overhead in % 的对数刻度，分母为unsandboxed执行，不是加速比。作者报告SBox四项<3.8%，systrap pagerank14.9%、thumbnailer28.8%；file-hashing/compression正文称2.27×/3.73×，图中对应约127%/273%附加开销（总时长为2.27×/3.73×），不要把百分比开销直接读成总倍率。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "arxiv-2026-sbox-f6",
+      "source_id": "arxiv-2026-sbox",
+      "figure": "F6",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-sbox-F6.png",
+      "sha256": "efe511c89f2254dc2c1c57a348176b9a7837da1395762cf0042de382dcc9a7c9",
+      "width": 558,
+      "height": 636,
+      "crop_box_pdf_points": [
+        324,
+        74,
+        417,
+        180
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "review": "§5.5 将mbox原政策与sanitization逻辑移植到SBox monitor；分母为native unsandboxed执行。gzip压缩Linux源码，SBox<1%、seccomp13.5%；curl从本地服务器下载1GB，约2% vs7.9%；untar解包源码，图文报告约3% vs118%。118%是额外时间（相对原生2.18×总时长），不是1.18×；操作频率和计算/网络比例解释差异来自正文，不是柱本身测出的因果分解。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "arxiv-2026-sbox-f7",
+      "source_id": "arxiv-2026-sbox",
+      "figure": "F7",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-sbox-F7.png",
+      "sha256": "17b014d94c23beca30825ed86df5b3bc3288a1d3a8eaa191a081504291deaa38",
+      "width": 828,
+      "height": 660,
+      "crop_box_pdf_points": [
+        421,
+        71,
+        559,
+        181
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "review": "§5.5 Redis-benchmark分别set/get/lpush/lpop，Lighttpd用ab对552B、11KB、123KB内容发1M请求、并发10、重复5轮。图是各工作负载的绝对吞吐（kreq/s），相同工作负载内比较 vanilla 与四拦截方法；正文Lighttpd552B SBox降低约3.7%、Secpoline5.7%，响应更大时相对差异减小。不同操作或响应大小请求所含服务工作量不同，不等价于字节带宽，也不支持p99或请求级SLO。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
     }
   ],
   "sources": {
@@ -15817,6 +15917,27 @@
       "modifications": "F3–F7 complete plots cropped at 432dpi; overall captions excluded and panel labels retained. F8–F15 complete multi-panel figures cropped at 432dpi, overall captions excluded; labels, legends retained.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-sbox": {
+      "title": "SBox: System Call Interposition for User-Space Sandboxing",
+      "authors": [
+        "Miguel Lourenço",
+        "Rudi Horn",
+        "Matthias Neugschwandtner",
+        "Nuno Santos",
+        "Rodrigo Bruno"
+      ],
+      "version": "arXiv:2612.39046v1 (2026)",
+      "doi": "10.48550/arXiv.2612.39046",
+      "url": "https://arxiv.org/pdf/2612.39046v1",
+      "bytes": 412170,
+      "sha256": "3a73d2f04be62744c648df8be7e5c6911bd9075af6d814fff9fcda703be6c46e",
+      "license_evidence": "Exact v1 CC BY-SA 4.0; F3–F7 inspected, no separate third-party figure credits.",
+      "modifications": "F3–F7 complete plots at 432 dpi with general captions excluded; cropped raster and adaptations shared under CC BY-SA 4.0.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license_evidence_url": "https://arxiv.org/abs/2612.39046v1"
     }
   }
 }

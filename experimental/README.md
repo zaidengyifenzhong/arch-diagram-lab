@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 111 篇、712 张实验原图：其中固定样本论文 40 篇／300 张，样本外 71 篇／412 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百一十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 112 篇、717 张实验原图：其中固定样本论文 40 篇／300 张，样本外 72 篇／417 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百一十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -123,6 +123,7 @@
 | [TensorBridge: Bridging Microscaled FP4 Weights to FP8 Tensor Cores for LLM Serving](credits-arxiv-2026-tensorbridge.md) | 6 |
 | [AGENTFS: Rethinking MicroVM Sandbox Filesystems for Stateful AI Agents](credits-arxiv-2026-agentfs.md) | 12 |
 | [CoverPipe: A New Communication Protocol for Low-Bandwidth Pipeline Parallelism](credits-arxiv-2026-coverpipe.md) | 13 |
+| [SBox: System Call Interposition for User-Space Sandboxing](credits-arxiv-2026-sbox.md) | 5 |
 
 ## 图号索引（兼容原有链接）
 
@@ -2486,3 +2487,20 @@
 
 <a id="coverpipe-f15"></a>
 - [F15 · 物理 p26](credits-arxiv-2026-coverpipe.md#coverpipe-f15)
+
+### [SBox: System Call Interposition for User-Space Sandboxing](credits-arxiv-2026-sbox.md)
+
+<a id="sbox-f3"></a>
+- [F3 · 物理 p11](credits-arxiv-2026-sbox.md#sbox-f3)
+
+<a id="sbox-f4"></a>
+- [F4 · 物理 p12](credits-arxiv-2026-sbox.md#sbox-f4)
+
+<a id="sbox-f5"></a>
+- [F5 · 物理 p12](credits-arxiv-2026-sbox.md#sbox-f5)
+
+<a id="sbox-f6"></a>
+- [F6 · 物理 p12](credits-arxiv-2026-sbox.md#sbox-f6)
+
+<a id="sbox-f7"></a>
+- [F7 · 物理 p12](credits-arxiv-2026-sbox.md#sbox-f7)
