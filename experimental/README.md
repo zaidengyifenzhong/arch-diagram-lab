@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 66 篇、382 张实验原图：其中固定样本论文 22 篇／155 张，样本外 44 篇／227 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 66 篇、386 张实验原图：其中固定样本论文 22 篇／155 张，样本外 44 篇／231 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -43,7 +43,7 @@
 | [PhotoFourier: A Photonic Joint Transform Correlator-Based Neural Network Accelerator](credits-arxiv-2022-photofourier.md) | 8 |
 | [OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture](credits-arxiv-2026-openrdma.md) | 7 |
 | [PCM: Programmable Congestion Management for Terabit RDMA NICs](credits-arxiv-2026-pcm.md) | 7 |
-| [Model-free front-to-end training of a large high performance laser neural network](credits-arxiv-2025-laser-onn-training.md) | 8 |
+| [Model-free front-to-end training of a large high performance laser neural network](credits-arxiv-2025-laser-onn-training.md) | 12 |
 | [HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash](credits-arxiv-2026-hbf-eventlab.md) | 5 |
 | [IterSim: Rethinking Training Simulation in the Agent Era](credits-arxiv-2026-itersim.md) | 9 |
 | [UNIFERENCE: A Discrete Event Simulation Framework for Developing Distributed AI Models](credits-arxiv-2026-uniference.md) | 1 |
@@ -648,6 +648,18 @@
 
 <a id="laser-onn-f23"></a>
 - [F23 · 物理 p39](credits-arxiv-2025-laser-onn-training.md#laser-onn-f23)
+
+<a id="laser-onn-f25"></a>
+- [F25 · 物理 p41](credits-arxiv-2025-laser-onn-training.md#laser-onn-f25)
+
+<a id="laser-onn-f26"></a>
+- [F26 · 物理 p42](credits-arxiv-2025-laser-onn-training.md#laser-onn-f26)
+
+<a id="laser-onn-f28"></a>
+- [F28 · 物理 p43](credits-arxiv-2025-laser-onn-training.md#laser-onn-f28)
+
+<a id="laser-onn-f29"></a>
+- [F29 · 物理 p44](credits-arxiv-2025-laser-onn-training.md#laser-onn-f29)
 
 ### [HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash](credits-arxiv-2026-hbf-eventlab.md)
 

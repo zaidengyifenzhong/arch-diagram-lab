@@ -111,3 +111,55 @@
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F23图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F23以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="laser-onn-f25"></a>
+## Laser-ONN F25：Laser ONN F25：SPSA 的输入与输出参数数量扫描
+
+[原文物理 p41](https://arxiv.org/pdf/2503.16943v1#page=41) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#laser-onn-f25)
+
+![SPSA训练与测试准确率，两面板分别扫输入参数数Nin和输出参数数Nout](assets/arxiv-2025-laser-onn-training-F25.png)
+
+署名：Anas Skalli、Satoshi Sunada、Mirko Goldmann、Marcin Gebski、Stephan Reitzenstein、James A. Lott、Tomasz Czyszanowski、Daniel Brunner。*Model-free front-to-end training of a large high performance laser neural network*。[arXiv DOI 10.48550/arXiv.2503.16943](https://doi.org/10.48550/arXiv.2503.16943)。样本外光学神经网络训练论文独立实验轨；59页 [arXiv:2503.16943v1](https://arxiv.org/abs/2503.16943v1) PDF，不混用正式会议版图号及许可。源文件 9,340,664 字节，SHA-256 `d93a2aafa197e2e49bead25fb0b5c80a10aa3723387c2a5b9de3226fa54b9860`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F25图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F25以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="laser-onn-f26"></a>
+## Laser-ONN F26：Laser ONN F26：CMA-ES 标准差与种群大小独立扫描
+
+[原文物理 p42](https://arxiv.org/pdf/2503.16943v1#page=42) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#laser-onn-f26)
+
+![CMA-ES 初始标准差对MSE，种群大小对分类准确率](assets/arxiv-2025-laser-onn-training-F26.png)
+
+署名：Anas Skalli、Satoshi Sunada、Mirko Goldmann、Marcin Gebski、Stephan Reitzenstein、James A. Lott、Tomasz Czyszanowski、Daniel Brunner。*Model-free front-to-end training of a large high performance laser neural network*。[arXiv DOI 10.48550/arXiv.2503.16943](https://doi.org/10.48550/arXiv.2503.16943)。样本外光学神经网络训练论文独立实验轨；59页 [arXiv:2503.16943v1](https://arxiv.org/abs/2503.16943v1) PDF，不混用正式会议版图号及许可。源文件 9,340,664 字节，SHA-256 `d93a2aafa197e2e49bead25fb0b5c80a10aa3723387c2a5b9de3226fa54b9860`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F26图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F26以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="laser-onn-f28"></a>
+## Laser-ONN F28：Laser ONN F28：PEPG 种群大小的准确率平台
+
+[原文物理 p43](https://arxiv.org/pdf/2503.16943v1#page=43) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#laser-onn-f28)
+
+![PEPG 种群大小与训练、测试准确率及数字线性参考折线](assets/arxiv-2025-laser-onn-training-F28.png)
+
+署名：Anas Skalli、Satoshi Sunada、Mirko Goldmann、Marcin Gebski、Stephan Reitzenstein、James A. Lott、Tomasz Czyszanowski、Daniel Brunner。*Model-free front-to-end training of a large high performance laser neural network*。[arXiv DOI 10.48550/arXiv.2503.16943](https://doi.org/10.48550/arXiv.2503.16943)。样本外光学神经网络训练论文独立实验轨；59页 [arXiv:2503.16943v1](https://arxiv.org/abs/2503.16943v1) PDF，不混用正式会议版图号及许可。源文件 9,340,664 字节，SHA-256 `d93a2aafa197e2e49bead25fb0b5c80a10aa3723387c2a5b9de3226fa54b9860`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F28图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F28以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="laser-onn-f29"></a>
+## Laser-ONN F29：Laser ONN F29：PEPG 两种参数维度与参考线
+
+[原文物理 p44](https://arxiv.org/pdf/2503.16943v1#page=44) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#laser-onn-f29)
+
+![PEPG输入参数数及输出参数数独立扫描，训练测试准确率和数字线性参考](assets/arxiv-2025-laser-onn-training-F29.png)
+
+署名：Anas Skalli、Satoshi Sunada、Mirko Goldmann、Marcin Gebski、Stephan Reitzenstein、James A. Lott、Tomasz Czyszanowski、Daniel Brunner。*Model-free front-to-end training of a large high performance laser neural network*。[arXiv DOI 10.48550/arXiv.2503.16943](https://doi.org/10.48550/arXiv.2503.16943)。样本外光学神经网络训练论文独立实验轨；59页 [arXiv:2503.16943v1](https://arxiv.org/abs/2503.16943v1) PDF，不混用正式会议版图号及许可。源文件 9,340,664 字节，SHA-256 `d93a2aafa197e2e49bead25fb0b5c80a10aa3723387c2a5b9de3226fa54b9860`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F29图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F29以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

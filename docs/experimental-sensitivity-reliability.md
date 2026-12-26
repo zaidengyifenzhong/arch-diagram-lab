@@ -535,3 +535,79 @@
 **数据 → 画法：** 二维参数组合用有色标的面板，一维解释用折线；在每个独立面板注明固定秒数或固定epoch数，不让同一MSE纵轴掩盖预算不同。 对读 [F17/F18 训练反馈与前向信息边界](../gallery/papers/arxiv-2025-laser-onn-training.md#f17)。
 
 </details>
+
+<a id="laser-onn-f25"></a>
+## 原图卡：Laser ONN F25：SPSA 的输入与输出参数数量扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SPSA训练与测试准确率，两面板分别扫输入参数数Nin和输出参数数Nout](../experimental/assets/arxiv-2025-laser-onn-training-F25.png)](../experimental/assets/arxiv-2025-laser-onn-training-F25.png)
+
+**F25，物理 p41，arXiv:2503.16943v1，样本外光学神经网络训练论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-laser-onn-training.md#laser-onn-f25) · [原文](https://arxiv.org/pdf/2503.16943v1#page=41)。
+
+**先看图：** 增加输入参数的折线变化与增加输出参数的变化是否可以直接对比斜率？
+
+<details><summary>核对答案与选图建议</summary>
+
+F25(a)固定N_out=5625，横轴扫描N_in，准确率在约90–92.5%区间波动；(b)固定N_in=1，扫描N_out，约2500后趋稳。横轴均对数，但纵轴范围分别约89.5–92.5%和80–92%；绿色虚线为Digital Linear Test，不是两条蓝红曲线的归一化分母。§6.1.2说输入数量没有清楚趋势，输出数量更能受益；正文称lower MSE，然而F25明示Accuracy [%]，没有MSE轴，不把准确率曲线换算成损失。正文讨论固定epoch与每epoch测量数，不证明相同墙钟时间下的优势。
+
+**数据 → 画法：** 控制变量写在面板内；即使都是准确率也标明不同纵轴范围，损失和准确率不能互换。 对读 [F22/F23：固定轮数与固定秒数](experimental-sensitivity-reliability.md#laser-onn-f22) 及 [F17 训练反馈](../gallery/papers/arxiv-2025-laser-onn-training.md#f17)。
+
+</details>
+
+<a id="laser-onn-f26"></a>
+## 原图卡：Laser ONN F26：CMA-ES 标准差与种群大小独立扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![CMA-ES 初始标准差对MSE，种群大小对分类准确率](../experimental/assets/arxiv-2025-laser-onn-training-F26.png)](../experimental/assets/arxiv-2025-laser-onn-training-F26.png)
+
+**F26，物理 p42，arXiv:2503.16943v1，样本外光学神经网络训练论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-laser-onn-training.md#laser-onn-f26) · [原文](https://arxiv.org/pdf/2503.16943v1#page=42)。
+
+**先看图：** 为什么左图的谷底和右图平台期不能直接用同一纵轴来画？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1.3以N_out=2500、N_in=2500讨论两个超参数。左图横轴初始σ_init，纵轴MSE，作者称约0.2稳定；蓝色和红色训练/测试曲线低值在该区间附近。右图横轴种群大小p，纵轴Accuracy [%]，绿虚线为Digital linear test，正文说p约40–60后趋稳。较大种群耗费更多评估；作者没有明确做CMA-ES参数数量缩放研究，不能用此图推出每增加一个权重的计算代价，也不代表统计上的唯一最优。
+
+**数据 → 画法：** 不同性质的敏感性参数应分面且明确指标方向；报告观察到的平坦区域而不是未经统计支持的精确最优点。 对读 [F22/F23：固定轮数与固定秒数](experimental-sensitivity-reliability.md#laser-onn-f22) 及 [F17 训练反馈](../gallery/papers/arxiv-2025-laser-onn-training.md#f17)。
+
+</details>
+
+<a id="laser-onn-f28"></a>
+## 原图卡：Laser ONN F28：PEPG 种群大小的准确率平台
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PEPG 种群大小与训练、测试准确率及数字线性参考折线](../experimental/assets/arxiv-2025-laser-onn-training-F28.png)](../experimental/assets/arxiv-2025-laser-onn-training-F28.png)
+
+**F28，物理 p43，arXiv:2503.16943v1，样本外光学神经网络训练论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-laser-onn-training.md#laser-onn-f28) · [原文](https://arxiv.org/pdf/2503.16943v1#page=43)。
+
+**先看图：** p=60的训练曲线高于p=40，为什么作者后续选择40而不是60？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1.4在N_in=N_out=2500时扫描种群大小p。F28训练准确率最高的采样点约60，但测试准确率40和60几乎相同；正文指出约40进入平台，并固定p=40以减少测量时间。绿色Digital Linear是参考，不是100%上界。作者称40约为5000维的1%，精确算式40/5000=0.8%；这是参数选择的近似量级，不是推导的通用规则。约88–94%的截短纵轴突出小差异，不能当作从0起算巨大提升。未见误差条，不可宣称40和60统计等效。
+
+**数据 → 画法：** 针对饱和曲线，标出选择点与预算理由；小幅准确率差异可以截短纵轴但应可读，最好明确尺度与误差。 对读 [F22/F23：固定轮数与固定秒数](experimental-sensitivity-reliability.md#laser-onn-f22) 及 [F17 训练反馈](../gallery/papers/arxiv-2025-laser-onn-training.md#f17)。
+
+</details>
+
+<a id="laser-onn-f29"></a>
+## 原图卡：Laser ONN F29：PEPG 两种参数维度与参考线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PEPG输入参数数及输出参数数独立扫描，训练测试准确率和数字线性参考](../experimental/assets/arxiv-2025-laser-onn-training-F29.png)](../experimental/assets/arxiv-2025-laser-onn-training-F29.png)
+
+**F29，物理 p44，arXiv:2503.16943v1，样本外光学神经网络训练论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-laser-onn-training.md#laser-onn-f29) · [原文](https://arxiv.org/pdf/2503.16943v1#page=44)。
+
+**先看图：** 与F25相同的轴语义能否证明PEPG对输入权重更敏感？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1.4固定p=40，F29(a)固定N_out=5625，(b)固定N_in=1。正文称N_in约2500、N_out约5625开始饱和；(a)约90–93.5%，(b)约75–95%不同纵轴范围。对照[F25](experimental-sensitivity-reliability.md#laser-onn-f25)，相同的面板条件和数字线性参考便于看趋势，但不能只比较斜率或断言算法唯一差异：§7指出每轮计算与测量成本不同。这里是分类准确率，不能直接与F22(c)固定时间MSE混作同一曲线；也不能用这些扫描断言最终部署吞吐。
+
+**数据 → 画法：** 需要跨算法比较参数数时保持同一固定另一维、指标和参考线；若纵轴范围不同先统一读数，计算预算不同则另给等秒数比较。 对读 [F22/F23：固定轮数与固定秒数](experimental-sensitivity-reliability.md#laser-onn-f22) 及 [F17 训练反馈](../gallery/papers/arxiv-2025-laser-onn-training.md#f17)。
+
+</details>
