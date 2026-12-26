@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录112篇论文的467个非实验图示条目（464个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache 共66篇／235条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录113篇论文的468个非实验图示条目（465个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM 共67篇／236条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -14096,6 +14096,43 @@
         48,
         265,
         113
+      ],
+      "dpi": 432,
+      "review_note": "Exact version CC BY 4.0 verified; complete schematic and caption inspected; no separate third-party credits."
+    },
+    {
+      "id": "arxiv-2026-verti-channel-hbm-F1-4e3d485fdf7f4f6a",
+      "asset": "assets/arxiv-2026-verti-channel-hbm-F1-4e3d485fdf7f4f6a.png",
+      "paper_id": "arxiv-2026-verti-channel-hbm",
+      "paper_short": "VC-HBM",
+      "paper_title": "Verti-Channel HBM for Thermal and Datapath Locality in 3D Memory-on-Processor Stack",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "三维堆叠结构及通道内部局部数据路径",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 1560,
+      "height": 822,
+      "source_url": "https://arxiv.org/pdf/2612.32492v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.32492v1#page=2",
+      "source_version": "arXiv:2612.32492v1 (2026-12-19)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Tharunya Yogananda、Zirui Wang、Weilun Wang、Wantong Li. Verti-Channel HBM for Thermal and Datapath Locality in 3D Memory-on-Processor Stack. arXiv:2612.32492v1 (2026-12-19). DOI: https://doi.org/10.48550/arXiv.2612.32492. Source: https://arxiv.org/pdf/2612.32492v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.32492v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "16通道HBM三维叠层，虚线突出CH3/CU3并放大两个pseudo-channel内四个bank domain与MUX",
+      "source_note": "§III-A 以16 channels 示意，每个 channel 纵向穿越所有 DRAM dies，对齐 compute die 上的归属 CU；模型评估为32 CUs/VCs。右图 VC-BD 给每个 pseudo-channel 四个 bank domains，各有 column path，通过4:1 mux 共享一个32-bit DQ外部接口；C/A共享，CU3例示本地零 inter-CU fabric hop，不是零 DRAM latency。其他 CU 仍可访问，需经过远端 fabric；容量及 bank count 保持，新增路径并非四倍外部 DQ 宽度。",
+      "paper_notice": "F1 非实验原图；F2–4 热/负载建模实验原图。同版本共4幅图。F1 为16 channel 示例，§III 的目标模型采用32 CUs/VCs；§IV 热分析用 HotSpot 6.0，能量由模型组成，KV 路径用 Ramulator 2/BookSim 2。图不代表实物芯片测量或新绘图，样本外。",
+      "sha256": "4e3d485fdf7f4f6aa62e78b84162dda88b1321f46447896e53d00e82ccf24374",
+      "source_pdf_sha256": "b254f29d48dcc1841d2ea6c49228c0a608ab2e718cbdb3d0af36c4c9eb755662",
+      "license_evidence_url": "https://arxiv.org/abs/2612.32492v1",
+      "size_bytes": 140748,
+      "git_blob_sha": "206c98c99db4f8eaee921479cd3208fcaef6f38b",
+      "crop_box_pdf_points": [
+        36,
+        68,
+        296,
+        205
       ],
       "dpi": 432,
       "review_note": "Exact version CC BY 4.0 verified; complete schematic and caption inspected; no separate third-party credits."

@@ -630,3 +630,60 @@ F12 图例是100/500/1000 ns，§VI 明确为 round-trip link latency；原图�
 **数据 → 画法：** 分组汇总应写清组内统计、各自对照与1线；保留上一图的逐workload数据避免汇总遮蔽反例。 对读 [F1–3 模型、目标系统与统一 checkpoint](../gallery/papers/arxiv-2023-dram-cache.md)。
 
 </details>
+
+<a id="vc-hbm-f2"></a>
+## 原图卡：VC-HBM：物理距离与fabric hop热消融
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左右两面板分别bank-to-TSV长度／堆叠高度、per-hop fabric energy／hop数的峰值DRAM温度](../experimental/assets/arxiv-2026-verti-channel-hbm-F2.png)](../experimental/assets/arxiv-2026-verti-channel-hbm-F2.png)
+
+**F2，物理 p3，arXiv 2612.32492v1，样本外，热仿真/能量模型结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-verti-channel-hbm.md#vc-hbm-f2) · [原文](https://arxiv.org/pdf/2612.32492v1#page=3)。
+
+**先看图：** 左图 VC-HBM、distributed TSV、planar HBM 的位置表示什么；右图的零hop曲线为何水平？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-C 消融条件120 W logic、40 W原始 planar movement、15.7 Tb/s。F2(a) 横轴 bank-to-TSV route μm，曲线为4H/8H/12H；8H 下1850→200 μm 对应140.8→118.4°C，925 μm 为中间方案。F2(b) 横轴每hop能量 pJ/bit/hop、曲线0–3 hops；纵轴两面板均为模型峰值 DRAM温度。零hop不发生额外inter-CU hop热量，非能耗或访问时延为零。F3 系统评价的基准 load 和数据率不同，不能把这里的绝对温度直接相减。
+
+**数据 → 画法：** 不同机制扫描用并列分面各保留单位，共享因变量；标设计点与受控条件；模型温度不可标为实测。 对读 [F1 垂直通道与局部数据路径](../gallery/papers/arxiv-2026-verti-channel-hbm.md#f1)。
+
+</details>
+
+<a id="vc-hbm-f3"></a>
+## 原图卡：VC-HBM：负载-堆叠高度-温度约束
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![FLAME-MoE、Llama-3.1-8B两组，3种height和2种拓扑在5档load上的分组柱与105°C线](../experimental/assets/arxiv-2026-verti-channel-hbm-F3.png)](../experimental/assets/arxiv-2026-verti-channel-hbm-F3.png)
+
+**F3，物理 p4，arXiv 2612.32492v1，样本外，热仿真/能量模型结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-verti-channel-hbm.md#vc-hbm-f3) · [原文](https://arxiv.org/pdf/2612.32492v1#page=4)。
+
+**先看图：** 105°C虚线是模型误差线还是保留阈值？normalized load=1.0有何物理条件？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-C 系统评价以120 W逻辑、8.8 Tb/s 为 normalized load 1.0（消融15.7 Tb/s，不能混用）。F3 按4H/8H/12H 和 centralized planar/VC-HBM 比较峰值DRAM温度，橙色虚线105°C retention cap。§IV-D 报告 VC 在该 cap 支持 centralized planar 的1.28× normalized load，distributed planar 的1.07×；后者不在本图两套柱里。柱顶越过线仅说明该配置的峰值超出热约束，不是所有通道都超限或芯片失效。
+
+**数据 → 画法：** 阈值型多配置扫描须标水平约束、归一化基准及所有图例；不能将离散点无条件插值为通用容量界限。 对读 [F1 垂直通道与局部数据路径](../gallery/papers/arxiv-2026-verti-channel-hbm.md#f1)。
+
+</details>
+
+<a id="vc-hbm-f4"></a>
+## 原图卡：VC-HBM：峰值温度和符合阈值的通道数量
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五种映射/拓扑各在两个workload中的峰值温度柱，柱顶标低于105°C的通道数](../experimental/assets/arxiv-2026-verti-channel-hbm-F4.png)](../experimental/assets/arxiv-2026-verti-channel-hbm-F4.png)
+
+**F4，物理 p4，arXiv 2612.32492v1，样本外，热仿真/能量模型结果。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-verti-channel-hbm.md#vc-hbm-f4) · [原文](https://arxiv.org/pdf/2612.32492v1#page=4)。
+
+**先看图：** 为何FLAME-MoE natural VC-HBM仍高于105°C，但顶上写28/32？32/32又代表什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+F4 在8H、1.0 normalized load 评价 centralized TSV、distributed natural/joint、VC-HBM natural/joint。柱是全系统峰值温度，标注是低于105°C的通道计数，以32为分母。FLAME-MoE natural VC-HBM峰值114.2°C但28/32低于阈值；joint 101.3°C且32/32。Llama uniform demand 下 natural/joint均104°C、32/32。FLAME-MoE 的 distributed natural→joint 峰值下降，却从23/32变成20/32，说明降低最大值不一定增加满足阈值的通道数。distributed joint 的任务移动未保证本地数据返回，VC联合映射同时移动数据归属。不是双轴叠加，也不是所有通道的平均温度；峰值压在阈值下才与全计数一致。
+
+**数据 → 画法：** 对温度极值类指标同时给满足阈值的资源数量，以文字标注第二指标和分母；避免将计数与温度共用数值轴。 对读 [F1 垂直通道与局部数据路径](../gallery/papers/arxiv-2026-verti-channel-hbm.md#f1)。
+
+</details>

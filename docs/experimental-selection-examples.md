@@ -204,3 +204,6 @@
 | DRAM-Cache：相同优化改用无缓存参考 | 同一系列面板改变对照时把参考写在图题和纵轴定义；保留1参考线。 | [DRAM-Cache F11](experimental-simulator-validation.md#dram-cache-f11) |
 | DRAM-Cache：远端链路时延三档扫描 | 固定系统用多档分组柱，改变器件另分面，原图注冲突时记录正文与图例证据。 | [DRAM-Cache F12](experimental-simulator-validation.md#dram-cache-f12) |
 | DRAM-Cache：固定链路档位的无缓存对照 | 分组汇总应写清组内统计、各自对照与1线；保留上一图的逐workload数据避免汇总遮蔽反例。 | [DRAM-Cache F13](experimental-simulator-validation.md#dram-cache-f13) |
+| VC-HBM：物理距离与fabric hop热消融 | 不同机制扫描用并列分面各保留单位，共享因变量；标设计点与受控条件；模型温度不可标为实测。 | [VC-HBM F2](experimental-simulator-validation.md#vc-hbm-f2) |
+| VC-HBM：负载-堆叠高度-温度约束 | 阈值型多配置扫描须标水平约束、归一化基准及所有图例；不能将离散点无条件插值为通用容量界限。 | [VC-HBM F3](experimental-simulator-validation.md#vc-hbm-f3) |
+| VC-HBM：峰值温度和符合阈值的通道数量 | 对温度极值类指标同时给满足阈值的资源数量，以文字标注第二指标和分母；避免将计数与温度共用数值轴。 | [VC-HBM F4](experimental-simulator-validation.md#vc-hbm-f4) |

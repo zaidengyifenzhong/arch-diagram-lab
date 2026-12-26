@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 138 个案例、366 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 139 个案例、367 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -50,6 +50,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **橙色虚线为什么跟随同一通道穿过多层die？右图是另一个系统还是CH3的放大？零hop是否意味着访存无时延？**<br>[<img src="../gallery/assets/arxiv-2026-verti-channel-hbm-F1-4e3d485fdf7f4f6a.png" alt="16通道HBM三维叠层，虚线突出CH3/CU3并放大两个pseudo-channel内四个bank domain与MUX" width="240">](../gallery/papers/arxiv-2026-verti-channel-hbm.md#f1)<br>[F1 · p2 · 完整图与署名](../gallery/papers/arxiv-2026-verti-channel-hbm.md#f1) · [读法](design-data-paths.md#case-verti-channel-hbm) | 把物理局部性主张画成三维层级及单个路径的放大；虚线或同色追踪同一对象，明确局部/远端边界，不能用示意拷贝数代替仿真配置。 |
 | **左侧有8个 CCD，右侧只有一个；实验结果是哪一个系统的？Case 1&2 与 Case 3 的区别是什么？**<br>[<img src="../gallery/assets/arxiv-2023-dram-cache-F2-456678c2d2b28043.png" alt="左图AMD EPYC-like目标，右图单CCD简化系统以及无缓存、两组近端和远端配置" width="240">](../gallery/papers/arxiv-2023-dram-cache.md#f2)<br>[F2 · p4 · 完整图与署名](../gallery/papers/arxiv-2023-dram-cache.md#f2) · [读法](design-simulators.md#case-dram-cache) | 用相邻面板明确目标与仿真范围；在放大的局部系统中画出实验对照与新增链路。 |
 | **为什么红色短箭头与长箭头都从 GPU 0 出发？这张图是否已经标出 L2 的物理位置？**<br>[<img src="../gallery/assets/arxiv-2026-gpu-locality-F1-bbf8dd47590b00e6.png" alt="四个 GPU 芯粒、各自 HBM 和共享硅中介层，红箭头对比本地与远程访问" width="240">](../gallery/papers/arxiv-2026-gpu-locality.md#f1)<br>[F1 · p1 · 完整图与署名](../gallery/papers/arxiv-2026-gpu-locality.md#f1) · [读法](design-simulators.md#case-gpu-locality) | 重复模块统一颜色，局部/远程路径另用一种强调色；图注声明抽象粒度与未画出的层级。 |
 | **四个目标 SM 是否真的只剩下一个 SM？图中 K=0 和 K=1 是目标核编号吗？**<br>[<img src="../gallery/assets/arxiv-2026-foldsim-F5-1895ae72a7ae73db.png" alt="GPU SM class shell、独立state×4、SM logic×1、PB K=0/K=1及FoldSim shell" width="240">](../gallery/papers/arxiv-2026-foldsim.md#f5)<br>[F5 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-foldsim.md#f5) · [读法](design-simulators.md#foldsim-target-host) | 目标层级与宿主映射分别标数量，类共享、状态私有与基础设施用不同框，局部放大不等同数据复制。 |

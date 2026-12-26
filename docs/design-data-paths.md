@@ -1190,3 +1190,24 @@ F1先界定scale-up与scale-out，F2/F4/F5/F6依次从互连原语、PE、Tile�
 **选图建议：** 示意时序用时间方向与线程行表明依赖，不将块宽当定量时间；测量结果另用坐标与单位。
 
 </details>
+
+<a id="case-verti-channel-hbm"></a>
+## 139. VC-HBM：从三维堆叠放大到bank域数据路径
+
+[arXiv v1](https://arxiv.org/pdf/2612.32492v1) 四幅图完整分轨：F1 用三维结构和细粒度路径把物理局部性连接到控制器接口；F2–4 以热仿真结果依次检查机制、负载和联合映射。
+
+### F1：三维堆叠结构及通道内部局部数据路径
+
+[![16通道HBM三维叠层，虚线突出CH3/CU3并放大两个pseudo-channel内四个bank domain与MUX](../gallery/assets/arxiv-2026-verti-channel-hbm-F1-4e3d485fdf7f4f6a.png)](../gallery/papers/arxiv-2026-verti-channel-hbm.md#f1)
+
+*样本外原图 · VC-HBM · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-verti-channel-hbm.md#f1) · [原文](https://arxiv.org/pdf/2612.32492v1#page=2)*
+
+**先看图：** 橙色虚线为什么跟随同一通道穿过多层die？右图是另一个系统还是CH3的放大？零hop是否意味着访存无时延？
+
+<details><summary>核对答案与画法</summary>
+
+§III-A 以16 channels 示意，每个 channel 纵向穿越所有 DRAM dies，对齐 compute die 上的归属 CU；模型评估为32 CUs/VCs。右图 VC-BD 给每个 pseudo-channel 四个 bank domains，各有 column path，通过4:1 mux 共享一个32-bit DQ外部接口；C/A共享，CU3例示本地零 inter-CU fabric hop，不是零 DRAM latency。其他 CU 仍可访问，需经过远端 fabric；容量及 bank count 保持，新增路径并非四倍外部 DQ 宽度。
+
+**选图建议：** 把物理局部性主张画成三维层级及单个路径的放大；虚线或同色追踪同一对象，明确局部/远端边界，不能用示意拷贝数代替仿真配置。
+
+</details>

@@ -31,6 +31,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'arxiv-2026-foldsim': '模拟器与仿真平台',
     'arxiv-2026-gpu-locality': '模拟器与仿真平台',
     'arxiv-2023-dram-cache': '模拟器与仿真平台',
+    'arxiv-2026-verti-channel-hbm': '缓存、地址转换与DRAM系统',
     'arxiv-2026-naviq': '模拟器与仿真平台',
     'arxiv-2026-gem5-cimd': '模拟器与仿真平台',
     'arxiv-2025-mass-ladder': '互连、网络接口与数据通路',

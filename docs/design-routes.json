@@ -346,6 +346,7 @@
   "occamy-offload-from-topology-to-phases": "docs/design-data-paths.md#occamy-offload-from-topology-to-phases",
   "terapool-shared-l1-and-hbm": "docs/design-data-paths.md#terapool-shared-l1-and-hbm",
   "vr-pipe": "docs/design-data-paths.md#vr-pipe",
+  "case-verti-channel-hbm": "docs/design-data-paths.md#case-verti-channel-hbm",
   "acalsim-framework-vs-target": "docs/design-simulators.md#acalsim-framework-vs-target",
   "chipsim-target-vs-engine": "docs/design-simulators.md#chipsim-target-vs-engine",
   "memory-integration-observation": "docs/design-simulators.md#memory-integration-observation",

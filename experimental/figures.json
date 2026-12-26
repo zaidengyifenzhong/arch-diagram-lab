@@ -12471,6 +12471,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "原图注明 speedup 使用 workloads throughput 的几何均值，§VI 比较相同 far memory 与相同链路延迟下的有/无 DRAM cache；绿GAPBS、紫NPB，DDR4/NVM 面板不是共同跨器件基准。GAPBS 在远端延迟提高时趋于受益，NVM下三档均超过1；NPB未超过1。几何均值不能证明组内每个workload 都受益，也不是对 F12 不同器件 BIPS 的直接比值。"
+    },
+    {
+      "id": "arxiv-2026-verti-channel-hbm-f2",
+      "source_id": "arxiv-2026-verti-channel-hbm",
+      "figure": "F2",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-verti-channel-hbm-F2.png",
+      "sha256": "38723db9835fec523f5435b3aab58a6b125cf4c17dc968c48f45a79149ca3ec2",
+      "width": 1566,
+      "height": 696,
+      "crop_box_pdf_points": [
+        302,
+        67,
+        563,
+        183
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-C 消融条件120 W logic、40 W原始 planar movement、15.7 Tb/s。F2(a) 横轴 bank-to-TSV route μm，曲线为4H/8H/12H；8H 下1850→200 μm 对应140.8→118.4°C，925 μm 为中间方案。F2(b) 横轴每hop能量 pJ/bit/hop、曲线0–3 hops；纵轴两面板均为模型峰值 DRAM温度。零hop不发生额外inter-CU hop热量，非能耗或访问时延为零。F3 系统评价的基准 load 和数据率不同，不能把这里的绝对温度直接相减。"
+    },
+    {
+      "id": "arxiv-2026-verti-channel-hbm-f3",
+      "source_id": "arxiv-2026-verti-channel-hbm",
+      "figure": "F3",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2026-verti-channel-hbm-F3.png",
+      "sha256": "a84558de8e121d377af53168fc34d88485ca4d4665750175365483c2fc4688a8",
+      "width": 1566,
+      "height": 930,
+      "crop_box_pdf_points": [
+        35,
+        70,
+        296,
+        225
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-C 系统评价以120 W逻辑、8.8 Tb/s 为 normalized load 1.0（消融15.7 Tb/s，不能混用）。F3 按4H/8H/12H 和 centralized planar/VC-HBM 比较峰值DRAM温度，橙色虚线105°C retention cap。§IV-D 报告 VC 在该 cap 支持 centralized planar 的1.28× normalized load，distributed planar 的1.07×；后者不在本图两套柱里。柱顶越过线仅说明该配置的峰值超出热约束，不是所有通道都超限或芯片失效。"
+    },
+    {
+      "id": "arxiv-2026-verti-channel-hbm-f4",
+      "source_id": "arxiv-2026-verti-channel-hbm",
+      "figure": "F4",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2026-verti-channel-hbm-F4.png",
+      "sha256": "7eb6604d5c6f5b235661c7ea81c28d4a6b983e4d10d92b1e87c353fc5a5c6f80",
+      "width": 1566,
+      "height": 750,
+      "crop_box_pdf_points": [
+        35,
+        266,
+        296,
+        391
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F4 在8H、1.0 normalized load 评价 centralized TSV、distributed natural/joint、VC-HBM natural/joint。柱是全系统峰值温度，标注是低于105°C的通道计数，以32为分母。FLAME-MoE natural VC-HBM峰值114.2°C但28/32低于阈值；joint 101.3°C且32/32。Llama uniform demand 下 natural/joint均104°C、32/32。FLAME-MoE 的 distributed natural→joint 峰值下降，却从23/32变成20/32，说明降低最大值不一定增加满足阈值的通道数。distributed joint 的任务移动未保证本地数据返回，VC联合映射同时移动数据归属。不是双轴叠加，也不是所有通道的平均温度；峰值压在阈值下才与全计数一致。"
     }
   ],
   "sources": {
@@ -14555,6 +14612,24 @@
       "sha256": "8061bebd3f871be5f8ffbc87be67a605143dcfd56c17b8bc82905ebdabf21812",
       "license_evidence": "Exact arXiv v1 abstract page declares CC BY 4.0; F4–13 have no separate third-party credit.",
       "modifications": "Complete F4–13 cropped at 432 dpi; captions excluded; labels, ticks, legends retained.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-verti-channel-hbm": {
+      "title": "Verti-Channel HBM for Thermal and Datapath Locality in 3D Memory-on-Processor Stack",
+      "authors": [
+        "Tharunya Yogananda",
+        "Zirui Wang",
+        "Weilun Wang",
+        "Wantong Li"
+      ],
+      "version": "arXiv:2612.32492v1 (2026-12-19)",
+      "doi": "10.48550/arXiv.2612.32492",
+      "url": "https://arxiv.org/pdf/2612.32492v1",
+      "bytes": 354963,
+      "sha256": "b254f29d48dcc1841d2ea6c49228c0a608ab2e718cbdb3d0af36c4c9eb755662",
+      "license_evidence": "Exact arXiv v1 abstract page declares CC BY 4.0; F2–4 no separate third-party credit.",
+      "modifications": "Complete F2–4 cropped at 432 dpi; captions excluded; labels, ticks, legends retained.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
