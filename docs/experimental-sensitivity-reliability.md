@@ -516,3 +516,22 @@
 **数据 → 画法：** 分面散点用于展示规模与波动；若主张布局优劣，另在相同元素数、相同数据类型与后端条件下配对，并标采样统计量。 对照 [SCALE-Sim v3 目标资源与映射](design-data-paths.md#scale-sim-v3-target-mapping)；两篇源版本、被模拟对象与校准方法不同。
 
 </details>
+
+<a id="laser-onn-f22"></a>
+## 原图卡：Laser ONN F22：不同训练预算下的参数敏感性
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![有限差分训练的四面板：学习率、扰动比例与输出权重数色图、输出权重数、每epoch探测权重数](../experimental/assets/arxiv-2025-laser-onn-training-F22.png)](../experimental/assets/arxiv-2025-laser-onn-training-F22.png)
+
+**F22，物理 p38，arXiv:2503.16943v1，样本外光学神经网络训练论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-laser-onn-training.md#laser-onn-f22) · [原文](https://arxiv.org/pdf/2503.16943v1#page=38)。
+
+**先看图：** (c)和(d)都是横轴增加权重相关数量，能否据此说更大模型或更多探测权重一定更好？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1.1： (a)扫描学习率α_out，作者称0.5在扫描内合适；(b)是扰动幅度ϵ与输出参数数量N_out的二维MSE色图，低MSE区对应的ϵ约0.5，正文说所需ϵ并未随N_out增大而改变；注意原图(b)纵轴标为ϵ_in，图注与§6.1.1却称输出权重扫描，本项目保留这一命名差异，不自行改成ϵ_out；(c)作者在固定训练时间下观察N_out约400最合适；(d)比较的是固定epoch数时N_probe增加，训练／测试MSE下降。逐个探测权重有真实时间成本，故不能把(d)换成固定秒数结论。图中(c)只见一个蓝系列，不自行补测试曲线或误差条。所有结果限于此装置和有限差分设置，非一般软件模型超参数最优。
+
+**数据 → 画法：** 二维参数组合用有色标的面板，一维解释用折线；在每个独立面板注明固定秒数或固定epoch数，不让同一MSE纵轴掩盖预算不同。 对读 [F17/F18 训练反馈与前向信息边界](../gallery/papers/arxiv-2025-laser-onn-training.md#f17)。
+
+</details>

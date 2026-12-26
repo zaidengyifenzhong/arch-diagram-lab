@@ -6,7 +6,7 @@
 
 [固定 PDF](https://arxiv.org/pdf/2503.16943v1) · [版本与 CC BY 4.0 声明](https://arxiv.org/abs/2503.16943v1) · [DOI](https://doi.org/10.48550/arXiv.2503.16943)。PDF 9,340,664 字节，SHA-256 `d93a2aafa197e2e49bead25fb0b5c80a10aa3723387c2a5b9de3226fa54b9860`；PDF 不随库发布。
 
-[图号导航：F17 训练反馈](#f17) · [F18 前向抽象](#f18) · [F19 输入权重校准](#f19)
+[图号导航：F17 训练反馈](#f17) · [F18 前向抽象](#f18) · [F19 输入权重校准](#f19) · [F22 超参数与固定轮数](../../docs/experimental-sensitivity-reliability.md#laser-onn-f22) · [F23 固定训练秒数](../../docs/experimental-cost-continued.md#laser-onn-f23)
 
 ## F17
 

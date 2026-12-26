@@ -535,3 +535,22 @@ CHERIoT Sail/no-JIT/JIT为384.0、8840.8、19912.6 KIPS，右图分别1.0、23.0
 **数据 → 画法：** 跨ISA结果保留各自绝对数值与各自基线；逐工作负载的多列精确数值优先表格，不再重画成柱状图。 对读 [编译与运行期JIT边界](design-data-paths.md#pydrofoil-compile-runtime)。
 
 </details>
+
+<a id="laser-onn-f23"></a>
+## 原图卡：Laser ONN F23：以真实时间重新对齐学习曲线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![不同每epoch探测权重数Nprobe的MSE-训练时间曲线，秒数对数轴](../experimental/assets/arxiv-2025-laser-onn-training-F23.png)](../experimental/assets/arxiv-2025-laser-onn-training-F23.png)
+
+**F23，物理 p39，arXiv:2503.16943v1，样本外光学神经网络训练论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-laser-onn-training.md#laser-onn-f23) · [原文](https://arxiv.org/pdf/2503.16943v1#page=39)。
+
+**先看图：** F22(d)中探测越多MSE越低；若改用同样的训练秒数，优势还存在吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1.1：N_probe个权重逐个扰动，随后共同更新梯度；每epoch探测20个相对1个，作者说明需要约20倍时间。F23横轴是实际训练秒数（对数），六条N_probe=1、3、5、10、15、20的曲线趋近同一MSE范围。正文因此指出，在同等时间下1和20应达到近似水平。这不是严格统计等效或普遍最优结论，图未给置信区间，也未明确曲线是训练或测试MSE，不能自行标注。与F22(d)固定epoch比较形成反例：较好每轮结果不证明更快达成目标。
+
+**数据 → 画法：** 同一算法改变每轮工作量时，同时展示固定轮数终点与相同墙钟时间学习曲线；横轴标明秒数/轮数和取样条件，避免只凭更少epoch宣布速度提升。 对读 [F17/F18 训练反馈与前向信息边界](../gallery/papers/arxiv-2025-laser-onn-training.md#f17)。
+
+</details>

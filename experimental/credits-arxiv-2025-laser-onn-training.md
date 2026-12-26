@@ -85,3 +85,29 @@
 修改：完整 F27 以 432 dpi 裁切栅格化，保留图形、坐标、颜色条、标签与图例，不重绘、不改色；排除总图注及正文。裁框、尺寸及 PNG 哈希见[清单](figures.json)。未运行论文实验，PDF 不分发。
 
 
+
+<a id="laser-onn-f22"></a>
+## Laser-ONN F22：Laser ONN F22：不同训练预算下的参数敏感性
+
+[原文物理 p38](https://arxiv.org/pdf/2503.16943v1#page=38) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#laser-onn-f22)
+
+![有限差分训练的四面板：学习率、扰动比例与输出权重数色图、输出权重数、每epoch探测权重数](assets/arxiv-2025-laser-onn-training-F22.png)
+
+署名：Anas Skalli、Satoshi Sunada、Mirko Goldmann、Marcin Gebski、Stephan Reitzenstein、James A. Lott、Tomasz Czyszanowski、Daniel Brunner。*Model-free front-to-end training of a large high performance laser neural network*。[arXiv DOI 10.48550/arXiv.2503.16943](https://doi.org/10.48550/arXiv.2503.16943)。样本外光学神经网络训练论文独立实验轨；59页 [arXiv:2503.16943v1](https://arxiv.org/abs/2503.16943v1) PDF，不混用正式会议版图号及许可。源文件 9,340,664 字节，SHA-256 `d93a2aafa197e2e49bead25fb0b5c80a10aa3723387c2a5b9de3226fa54b9860`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F22图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F22以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="laser-onn-f23"></a>
+## Laser-ONN F23：Laser ONN F23：以真实时间重新对齐学习曲线
+
+[原文物理 p39](https://arxiv.org/pdf/2503.16943v1#page=39) · [读图与统计边界](../docs/experimental-cost-continued.md#laser-onn-f23)
+
+![不同每epoch探测权重数Nprobe的MSE-训练时间曲线，秒数对数轴](assets/arxiv-2025-laser-onn-training-F23.png)
+
+署名：Anas Skalli、Satoshi Sunada、Mirko Goldmann、Marcin Gebski、Stephan Reitzenstein、James A. Lott、Tomasz Czyszanowski、Daniel Brunner。*Model-free front-to-end training of a large high performance laser neural network*。[arXiv DOI 10.48550/arXiv.2503.16943](https://doi.org/10.48550/arXiv.2503.16943)。样本外光学神经网络训练论文独立实验轨；59页 [arXiv:2503.16943v1](https://arxiv.org/abs/2503.16943v1) PDF，不混用正式会议版图号及许可。源文件 9,340,664 字节，SHA-256 `d93a2aafa197e2e49bead25fb0b5c80a10aa3723387c2a5b9de3226fa54b9860`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F23图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F23以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

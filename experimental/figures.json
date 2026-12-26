@@ -7221,6 +7221,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "CHERIoT Sail/no-JIT/JIT为384.0、8840.8、19912.6 KIPS，右图分别1.0、23.0、51.9×。F13与F14各以独立Sail为分母；相对提升不同不等于两种目标处理器性能排序。§4.4为AMD Ryzen 7宿主，先启动RTOS（49万指令），再运行 allocation-benchmark（2.74亿指令）；这与Arm至init的24.6M指令不同。正文将结构体表示能力寄存器作为可能原因，不是已隔离的因果实验。另见[作者编号F12的表格](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf#page=21)：它给出逐输入精确秒数、两种相对倍数，使用Ryzen 9并包括Linux启动；星号表示包括输入文件生成，不是F9–F11的外推。表中Spike最大69.7×，正文称96.7×，保留这一差异，不自行修正。"
+    },
+    {
+      "id": "arxiv-2025-laser-onn-training-f22",
+      "source_id": "arxiv-2025-laser-onn-training",
+      "figure": "F22",
+      "physical_page": 38,
+      "asset": "assets/arxiv-2025-laser-onn-training-F22.png",
+      "sha256": "746536a777abf8d765d8305c06085c5db13207bfd38f5d26ba182dfdb100f8cd",
+      "width": 2250,
+      "height": 1758,
+      "crop_box_pdf_points": [
+        123,
+        242,
+        498,
+        535
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1.1： (a)扫描学习率α_out，作者称0.5在扫描内合适；(b)是扰动幅度ϵ与输出参数数量N_out的二维MSE色图，低MSE区对应的ϵ约0.5，正文说所需ϵ并未随N_out增大而改变；注意原图(b)纵轴标为ϵ_in，图注与§6.1.1却称输出权重扫描，本项目保留这一命名差异，不自行改成ϵ_out；(c)作者在固定训练时间下观察N_out约400最合适；(d)比较的是固定epoch数时N_probe增加，训练／测试MSE下降。逐个探测权重有真实时间成本，故不能把(d)换成固定秒数结论。图中(c)只见一个蓝系列，不自行补测试曲线或误差条。所有结果限于此装置和有限差分设置，非一般软件模型超参数最优。"
+    },
+    {
+      "id": "arxiv-2025-laser-onn-training-f23",
+      "source_id": "arxiv-2025-laser-onn-training",
+      "figure": "F23",
+      "physical_page": 39,
+      "asset": "assets/arxiv-2025-laser-onn-training-F23.png",
+      "sha256": "7589388569263320767f330d2eff154ff923dfa031002273467b935a6ac2ce59",
+      "width": 2028,
+      "height": 1056,
+      "crop_box_pdf_points": [
+        103,
+        426,
+        441,
+        602
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1.1：N_probe个权重逐个扰动，随后共同更新梯度；每epoch探测20个相对1个，作者说明需要约20倍时间。F23横轴是实际训练秒数（对数），六条N_probe=1、3、5、10、15、20的曲线趋近同一MSE范围。正文因此指出，在同等时间下1和20应达到近似水平。这不是严格统计等效或普遍最优结论，图未给置信区间，也未明确曲线是训练或测试MSE，不能自行标注。与F22(d)固定epoch比较形成反例：较好每轮结果不证明更快达成目标。"
     }
   ],
   "sources": {
@@ -7890,8 +7928,8 @@
       "url": "https://arxiv.org/pdf/2503.16943v1",
       "bytes": 9340664,
       "sha256": "d93a2aafa197e2e49bead25fb0b5c80a10aa3723387c2a5b9de3226fa54b9860",
-      "license_evidence": "Exact version https://arxiv.org/abs/2503.16943v1 explicitly links CC BY 4.0. F24/F27/F32/F33/F34/F35, captions and §§6–7 inspected; no separate third-party figure restriction or attribution.",
-      "modifications": "Whole F24/F27/F32/F33/F34/F35 individually cropped at 432 dpi, original labels, axes and F32 inset preserved, captions excluded; no redraw or recoloring.",
+      "license_evidence": "Exact version https://arxiv.org/abs/2503.16943v1 explicitly links CC BY 4.0. F24/F27/F32/F33/F34/F35, captions and §§6–7 inspected; no separate third-party figure restriction or attribution. F22/F23 and captions, §6.1.1 inspected in same exact CC BY 4.0 preprint; no separate image attribution.",
+      "modifications": "Whole F24/F27/F32/F33/F34/F35 individually cropped at 432 dpi, original labels, axes and F32 inset preserved, captions excluded; no redraw or recoloring. Whole F22/F23 cropped at 432 dpi, all curves, axes, colormap and labels preserved.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

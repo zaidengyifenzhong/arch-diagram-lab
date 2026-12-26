@@ -257,6 +257,8 @@
 | Pydrofoil：非累积消融如何补充JIT与静态优化的比较 | 当优化存在相互补偿时，单独增加保留JIT而禁用静态优化的对照，明确哪些开关同时变化；以紧凑表保留精确数值及运行条件。 | [Pydrofoil F11](experimental-components-continued.md#pydrofoil-f11) |
 | Pydrofoil F13：同一 ISA 的绝对模拟吞吐与相对基线 | 跨变体绝对吞吐与同工作负载相对加速分别绘面板；标明宿主、guest指令归一化分母和对数轴。 | [Pydrofoil F13](experimental-cost-continued.md#pydrofoil-f13) |
 | Pydrofoil F14：另一 ISA 的同分母编译器比较 | 跨ISA结果保留各自绝对数值与各自基线；逐工作负载的多列精确数值优先表格，不再重画成柱状图。 | [Pydrofoil F14](experimental-cost-continued.md#pydrofoil-f14) |
+| Laser ONN F22：不同训练预算下的参数敏感性 | 二维参数组合用有色标的面板，一维解释用折线；在每个独立面板注明固定秒数或固定epoch数，不让同一MSE纵轴掩盖预算不同。 | [Laser-ONN F22](experimental-sensitivity-reliability.md#laser-onn-f22) |
+| Laser ONN F23：以真实时间重新对齐学习曲线 | 同一算法改变每轮工作量时，同时展示固定轮数终点与相同墙钟时间学习曲线；横轴标明秒数/轮数和取样条件，避免只凭更少epoch宣布速度提升。 | [Laser-ONN F23](experimental-cost-continued.md#laser-onn-f23) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |
