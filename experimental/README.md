@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 62 篇、351 张实验原图：其中固定样本论文 21 篇／150 张，样本外 41 篇／201 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 62 篇、353 张实验原图：其中固定样本论文 21 篇／152 张，样本外 41 篇／201 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。PDF 不随仓库发布。图片来自此前已取得的六十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 ## LoopPoint：F5 / F8
 
@@ -4575,3 +4575,29 @@ Copyright 2025 owner/authors；物理 p1 明示 [CC BY 4.0](https://creativecomm
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F1图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F1以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bodega-f7"></a>
+## Bodega F7：Bodega：实验网络的真实与模拟输入边界
+
+[原文物理 p8](https://arxiv.org/pdf/2509.07158v1#page=8) · [读图与统计边界](../docs/experimental-validation.md#bodega-f7)
+
+![Bodega F7：两种五节点网络，WAN CloudLab 和 GEO 模拟网络，边标注双节点 RTT。](assets/osdi2026-bodega-F7.png)
+
+署名：Guanzhou Hu、Andrea C. Arpaci-Dusseau、Remzi H. Arpaci-Dusseau。*Bodega: Serving Linearizable Reads Locally from Anywhere at Anytime via Roster Leases*。[arXiv DOI 10.48550/arXiv.2509.07158](https://doi.org/10.48550/arXiv.2509.07158)。固定样本论文独立实验轨；32页 [arXiv:2509.07158v1](https://arxiv.org/abs/2509.07158v1) PDF，不混用正式会议版图号及许可。源文件 2,556,101 字节，SHA-256 `f37de434b77272787681312202f7a3dc9c9c9005ad84d43086da7d57282709fe`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F7图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F7以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="bodega-f8"></a>
+## Bodega F8：Bodega：写比例、客户端地域与三种性能指标
+
+[原文物理 p9](https://arxiv.org/pdf/2509.07158v1#page=9) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#bodega-f8)
+
+![Bodega F8：六面板比较 GEO/WAN 在10%、1%、0%写入下的归一化吞吐与读写延迟，含截断坐标和P99帽。](assets/osdi2026-bodega-F8.png)
+
+署名：Guanzhou Hu、Andrea C. Arpaci-Dusseau、Remzi H. Arpaci-Dusseau。*Bodega: Serving Linearizable Reads Locally from Anywhere at Anytime via Roster Leases*。[arXiv DOI 10.48550/arXiv.2509.07158](https://doi.org/10.48550/arXiv.2509.07158)。固定样本论文独立实验轨；32页 [arXiv:2509.07158v1](https://arxiv.org/abs/2509.07158v1) PDF，不混用正式会议版图号及许可。源文件 2,556,101 字节，SHA-256 `f37de434b77272787681312202f7a3dc9c9c9005ad84d43086da7d57282709fe`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

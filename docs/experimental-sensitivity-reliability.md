@@ -269,3 +269,22 @@
 **数据 → 画法：** 对资源扩展同时给绝对吞吐或时间，以及归一化基准；两个面板和两种资源组用明确配置标签，不把相对基准收益曲线当扩展效率。 对读 [F6 主机与SSD内计算边界](design-execution.md#grains-host-device)。
 
 </details>
+
+<a id="bodega-f8"></a>
+## 原图卡：Bodega：写比例、客户端地域与三种性能指标
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Bodega F8：六面板比较 GEO/WAN 在10%、1%、0%写入下的归一化吞吐与读写延迟，含截断坐标和P99帽。](../experimental/assets/osdi2026-bodega-F8.png)](../experimental/assets/osdi2026-bodega-F8.png)
+
+**F8，物理 p9，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f8) · [原文](https://arxiv.org/pdf/2509.07158v1#page=9)。
+
+**先看图：** 为什么三列上方的柱不能跨面板按相同像素高度比较，零写入面板为什么没有写延迟？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1每配置50个闭环客户端、1k个均匀选取的8B键和128B值，写入比10%、1%、0%。每个地点的吞吐以同条件 Leader Leases 为1×（红线）；各面板纵轴范围不同，0%写还使用断轴。读写延迟柱为平均值，上方T帽表示P99，不是标准差或置信区间。0%写入没有写延迟面板，不能当作写延迟0。GEO为模拟RTT，WAN为真实CloudLab站点（F7）；角色标签在不同写比例下有合并组，不能把所有地点视为同一个数据点。
+
+**数据 → 画法：** 先固定场景、写比例和客户端位置作小多图，再统一算法纹理、基准线和指标单位；有断轴须明确，避免将吞吐柱和P99延迟帽混成同一量纲。 对读 [Bodega 分类与租约承诺](design-organization.md#bodega-lease-classification)。
+
+</details>

@@ -6670,6 +6670,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§1明确使用真实读段集合的读段映射任务，Baseline使用软件分析与软件解压，Acc. Analysis仅替换分析为硬件加速，第三行使用理想数据准备。图例中的2563、446、69200 KRead/s分属阶段，理想准备>69200；流水能够重叠但当准备吞吐低于分析时会形成空闲。横轴无刻度，形状和收益箭头表达相对机制，不能读出实际秒数或精确端到端加速比。§3.1及F4以测量与理想基线继续量化。"
+    },
+    {
+      "id": "osdi2026-bodega-f7",
+      "source_id": "osdi2026-bodega",
+      "figure": "F7",
+      "physical_page": 8,
+      "asset": "assets/osdi2026-bodega-F7.png",
+      "sha256": "b896f0f0b2b98bc33dd6909809691936f7bbdb7562ee4d298f975bb279ff63fb",
+      "width": 1458,
+      "height": 456,
+      "crop_box_pdf_points": [
+        316,
+        69,
+        559,
+        145
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图(a)是五个 CloudLab 站点的 WAN；图(b)标注 GCP [133], emulated。§6 Experimental Setup 说明 GEO 使用 CloudLab c220g5 节点、Linux netem 模拟既有研究给出的 Google Cloud RTT。橙色节点代表 leader，红色为其他 responders；边标数值是成对 RTT 毫秒数，不是单向时间、吞吐、物理链路带宽或请求延迟。F8依照这些角色和场景比较。"
+    },
+    {
+      "id": "osdi2026-bodega-f8",
+      "source_id": "osdi2026-bodega",
+      "figure": "F8",
+      "physical_page": 9,
+      "asset": "assets/osdi2026-bodega-F8.png",
+      "sha256": "1db4528e35f60e5344c5b2b3bab48c3003a3890ca576e20a17fcc192ab745e5e",
+      "width": 3036,
+      "height": 1626,
+      "crop_box_pdf_points": [
+        53,
+        68,
+        559,
+        339
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1每配置50个闭环客户端、1k个均匀选取的8B键和128B值，写入比10%、1%、0%。每个地点的吞吐以同条件 Leader Leases 为1×（红线）；各面板纵轴范围不同，0%写还使用断轴。读写延迟柱为平均值，上方T帽表示P99，不是标准差或置信区间。0%写入没有写延迟面板，不能当作写延迟0。GEO为模拟RTT，WAN为真实CloudLab站点（F7）；角色标签在不同写比例下有合并组，不能把所有地点视为同一个数据点。"
     }
   ],
   "sources": {
@@ -7585,8 +7623,8 @@
       "url": "https://arxiv.org/pdf/2509.07158v1",
       "bytes": 2556101,
       "sha256": "f37de434b77272787681312202f7a3dc9c9c9005ad84d43086da7d57282709fe",
-      "license_evidence": "Exact https://arxiv.org/abs/2509.07158v1 explicitly links CC BY 4.0; F9–F12, captions and §6.2 inspected; no separate third-party attribution or restriction identified in these plots. F13–F16, captions and §§6.3–6.4 of the same CC BY 4.0 PDF inspected; no separate third-party attribution or restriction identified in these plots.",
-      "modifications": "Whole F9/F10/F11/F12 individually cropped at 432 dpi; F12 refers to neighboring F11 legend as in original; axes, labels and panels retained, captions excluded, no redraw or recoloring. Whole F13–F16 individually cropped at 432 dpi; axes, annotations, error markers, legends and panel labels retained, captions excluded, no redraw or recoloring.",
+      "license_evidence": "Exact https://arxiv.org/abs/2509.07158v1 explicitly links CC BY 4.0; F9–F12, captions and §6.2 inspected; no separate third-party attribution or restriction identified in these plots. F13–F16, captions and §§6.3–6.4 of the same CC BY 4.0 PDF inspected; no separate third-party attribution or restriction identified in these plots. Exact CC BY 4.0 v1 PDF; F7–F8 artwork, captions and §§6–6.1 reviewed; F7(b) uses RTT reported by reference [133] as emulation inputs, not a third-party figure; no separate artwork credit or license exception observed.",
+      "modifications": "Whole F9/F10/F11/F12 individually cropped at 432 dpi; F12 refers to neighboring F11 legend as in original; axes, labels and panels retained, captions excluded, no redraw or recoloring. Whole F13–F16 individually cropped at 432 dpi; axes, annotations, error markers, legends and panel labels retained, captions excluded, no redraw or recoloring. Complete F7/F8 at 432 dpi, all panels, labels, RTT values, axis scales and plot keys retained; exclude main captions; no redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },

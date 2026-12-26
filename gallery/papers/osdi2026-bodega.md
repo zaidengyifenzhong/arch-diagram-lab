@@ -33,3 +33,7 @@
 署名：Guanzhou Hu, Andrea C. Arpaci-Dusseau, Remzi H. Arpaci-Dusseau. Bodega: Serving Linearizable Reads Locally from Anywhere at Anytime via Roster Leases. arXiv:2509.07158v1, September 2025, 32-page author preprint titled Bodega: Serving Linearizable Reads Locally from Anywhere at Anytime via Roster Leases. DOI: https://doi.org/10.48550/arXiv.2509.07158. Source: https://arxiv.org/pdf/2509.07158v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Complete Figure 3 cropped from exact arXiv v1 PDF at 432 dpi; labels, arrows and panel boundaries retained; main caption excluded; no redraw or recoloring. No endorsement implied.
 
 裁框：`[316, 70, 560, 186]` PDF点；432 dpi；1464×696；PNG SHA-256 `336a7a8563a97c0fd249c073fc958828b0ea6067cfbafe0d47ba0db1b0349364`。
+
+## 同源实验与附录
+
+[实验设置 F7](../../docs/experimental-validation.md#bodega-f7) 区分真实 WAN 和模拟 GEO RTT；[实验 F8](../../docs/experimental-sensitivity-reliability.md#bodega-f8) 按写比例、客户端位置和指标拆分对照。附录 [F17（p19）](https://arxiv.org/pdf/2509.07158v1#page=19) 是完整算法伪代码，可核对 F2 约束，不计图卡。

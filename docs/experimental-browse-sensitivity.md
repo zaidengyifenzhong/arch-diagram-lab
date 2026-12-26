@@ -9,6 +9,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **Bodega：写比例、客户端地域与三种性能指标**<br>[<img src="../experimental/assets/osdi2026-bodega-F8.png" alt="Bodega F8：六面板比较 GEO/WAN 在10%、1%、0%写入下的归一化吞吐与读写延迟，含截断坐标和P99帽。" width="260">](../experimental/assets/osdi2026-bodega-F8.png)<br>[读法](experimental-sensitivity-reliability.md#bodega-f8) · [署名](../experimental/README.md#bodega-f8) | 先固定场景、写比例和客户端位置作小多图，再统一算法纹理、基准线和指标单位；有断轴须明确，避免将吞吐柱和P99延迟帽混成同一量纲。 |
 | **增加SSD数量时相对收益降低，是否意味着系统不扩展？**<br>[<img src="../experimental/assets/isca-2026-grains-F17.png" alt="GRAINS F17：SSD-G4/G5下1×或2×SSD、三种查询规模和GM的相对加速对照。" width="260">](../experimental/assets/isca-2026-grains-F17.png)<br>[读法](experimental-sensitivity-reliability.md#grains-f17) · [署名](../experimental/README.md#grains-f17) | 对资源扩展同时给绝对吞吐或时间，以及归一化基准；两个面板和两种资源组用明确配置标签，不把相对基准收益曲线当扩展效率。 |
 | **下采样与投影目标：连续响应和三个独立方案为何用不同图？**<br>[<img src="../experimental/assets/dac-2026-sp2rint-F7.png" alt="SP2RINT F7：响应下采样率—性能损失折线，三种逆设计目标的准确率漂移横条。" width="260">](../experimental/assets/dac-2026-sp2rint-F7.png)<br>[读法](experimental-sensitivity-reliability.md#sp2rint-f7) · [署名](../experimental/README.md#sp2rint-f7) | 扫描单一离散参数用带采样位置的折线呈现趋势；不具自然顺序的互斥方案用横条对照，轴上标清百分点、百分比或归一化误差的来源，不当作堆叠。 |
 | **双轴扫描加矩阵热图：哪部分是成本，哪部分是近似误差？**<br>[<img src="../experimental/assets/dac-2026-sp2rint-F5.png" alt="SP2RINT F5：patch尺寸对应归一化L2误差、探测秒数和三种截断带宽示例。" width="260">](../experimental/assets/dac-2026-sp2rint-F5.png)<br>[读法](experimental-sensitivity-reliability.md#sp2rint-f5) · [署名](../experimental/README.md#sp2rint-f5) | 双轴可配辅助空间图，用一致的参数标签把成本—精度曲线与矩阵形态联系起来；若要量化逐像素差别，应给色标与统一归一化。 |

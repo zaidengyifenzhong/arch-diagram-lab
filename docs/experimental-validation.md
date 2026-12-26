@@ -968,3 +968,22 @@ F8图注写微架构固定、改变ISA；但同页Table III中Config 3为x86 4-c
 **数据 → 画法：** 保留主轴以体现主体比例，用精确小数或科学计数法注释极小尾部；区分明确的0、截断、缺失数据，另标样本集和单位。 对读 [F8 可变长字段与引导数组](design-organization.md#sage-guide-data-array)、[F11 扫描和构建硬件](design-specialized.md#sage-unit-paths)。
 
 </details>
+
+<a id="bodega-f7"></a>
+## 原图卡：Bodega：实验网络的真实与模拟输入边界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Bodega F7：两种五节点网络，WAN CloudLab 和 GEO 模拟网络，边标注双节点 RTT。](../experimental/assets/osdi2026-bodega-F7.png)](../experimental/assets/osdi2026-bodega-F7.png)
+
+**F7，物理 p8，arXiv:2509.07158v1，固定样本论文独立实验轨。** [署名与 CC BY 4.0](../experimental/README.md#bodega-f7) · [原文](https://arxiv.org/pdf/2509.07158v1#page=8)。
+
+**先看图：** 两张图是否都是直接租用的全球真实云节点？
+
+<details><summary>核对答案与选图建议</summary>
+
+图(a)是五个 CloudLab 站点的 WAN；图(b)标注 GCP [133], emulated。§6 Experimental Setup 说明 GEO 使用 CloudLab c220g5 节点、Linux netem 模拟既有研究给出的 Google Cloud RTT。橙色节点代表 leader，红色为其他 responders；边标数值是成对 RTT 毫秒数，不是单向时间、吞吐、物理链路带宽或请求延迟。F8依照这些角色和场景比较。
+
+**数据 → 画法：** 网络拓扑承载实验设置时，直接标注每对节点的输入或测量 RTT 与角色；真实部署和仿真条件并列时，在子图标题与正文均交代来源。 对读 [Bodega 分类与租约承诺](design-organization.md#bodega-lease-classification)。
+
+</details>

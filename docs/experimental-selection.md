@@ -228,6 +228,8 @@
 | 任务从集合查找变成逐读段映射时，基准与输出怎样变化？ | 跨任务复用同一分组图模板，但必须更改任务名称、单位和基准说明；如要拆任务额外开销，另提供同条件绝对耗时。 | [GRAINS F19](experimental-cost-continued.md#grains-f19) |
 | 将另一篇加速器的吞吐量用作模型输入，怎样标清对照条件？ | 组合已有加速器的实验图显式将共同组件写入所有图例，正文交代其参数出处、假定和测量方式。若模型与实测混用则明确标注。 | [GRAINS F20](experimental-cost-continued.md#grains-f20) |
 | SAGe：计算加速后暴露的准备瓶颈 | 当一个优化改变流水瓶颈，使用共享时间方向与相同阶段配色，将阶段速率放在图例，并用理想配置说明潜力；若需精确时长，另给带刻度实测图。 | [SAGe F1](experimental-time.md#sage-f1) |
+| Bodega：实验网络的真实与模拟输入边界 | 网络拓扑承载实验设置时，直接标注每对节点的输入或测量 RTT 与角色；真实部署和仿真条件并列时，在子图标题与正文均交代来源。 | [Bodega F7](experimental-validation.md#bodega-f7) |
+| Bodega：写比例、客户端地域与三种性能指标 | 先固定场景、写比例和客户端位置作小多图，再统一算法纹理、基准线和指标单位；有断轴须明确，避免将吞吐柱和P99延迟帽混成同一量纲。 | [Bodega F8](experimental-sensitivity-reliability.md#bodega-f8) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |
