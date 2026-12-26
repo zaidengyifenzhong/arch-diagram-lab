@@ -8893,6 +8893,158 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.4.3：固定OPT-1.3B每15迭代checkpoint，m表示一个checkpoint的大小，横轴为PCcheck用于该任务的DRAM缓冲容量倍数；p1是1块（未分流水），p8/p16为8/16块。纵轴为训练迭代每秒，约0.685–0.720的窄范围。作者称将2m缓冲缩减至m最多额外7%开销，流水小幅提高吞吐；不是将整台机器DRAM减半，也不能将p16解释成16个并发检查点。"
+    },
+    {
+      "id": "asplos-2026-step-f8",
+      "source_id": "asplos-2026-step",
+      "figure": "F8",
+      "physical_page": 10,
+      "asset": "assets/asplos-2026-step-F8.png",
+      "sha256": "fd049c942a8404ec06b24c7b8797c41d8cb27efcd6edc779ba06cb55621e303f",
+      "width": 1446,
+      "height": 1014,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        294,
+        239
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.5 在同一 SwiGLU 层上比较 STeP 近似周期模拟器与 Bluesim HDL 周期精确模型；两者使用同一 Ramulator2 HBM2（8 stacks）配置，片上带宽 256 bytes/cycle，执行时间从首次片外读到最后一次片外写。变动的是 tile size 三元组，而完整维度为 64、256、512。正文报告周期数 Pearson 相关系数 0.99，不是 99% 绝对精度，更不是实测硬件误差；下排 片外流量是另一量纲（图上标 MB）。"
+    },
+    {
+      "id": "asplos-2026-step-f9",
+      "source_id": "asplos-2026-step",
+      "figure": "F9",
+      "physical_page": 10,
+      "asset": "assets/asplos-2026-step-F9.png",
+      "sha256": "bf7ea20a61e942cb22d9827ffd5b05ac107f29769dd4ea3cdce18fc9955d184a",
+      "width": 1470,
+      "height": 690,
+      "crop_box_pdf_points": [
+        314,
+        200,
+        559,
+        315
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2：Mixtral8x7B 的动态分块在与静态 tile=16 相同片上容量下约 1.65× 加速；相对 tile=32 的近似同延迟点，容量下降 1.33×（周期差在 +0.26% 内）。Qwen3-30B-A3B 相比 tile=8 约 1.69× 加速、2.1× 更少容量；相比 tile=64 同等性能（+0.76% 周期）约 5.05× 容量节省。蓝点数字为 tile size，不是容量或请求数。§5.1 使用同一 STeP 框架实现 Revet 可表达的基线，而非运行原 Revet 硬件；两模型纵轴数量级不同。"
+    },
+    {
+      "id": "asplos-2026-step-f10",
+      "source_id": "asplos-2026-step",
+      "figure": "F10",
+      "physical_page": 11,
+      "asset": "assets/asplos-2026-step-F10.png",
+      "sha256": "3221566bfb00816a118a63e2cbf7a0a804482082658f63b784387b67d98da35c",
+      "width": 1470,
+      "height": 654,
+      "crop_box_pdf_points": [
+        51,
+        71,
+        296,
+        180
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "相较 F9，batch 从 64 变为 1024，图轴改为对数，不能按图上距离推算百分比。§5.2：Mixtral 动态分块相对 tile=128 加速 1.86× 但容量多 1.79×；相对 tile=256 容量相同且加速 1.87×。Qwen 动态分块相对 tile=1024 的最佳静态性能点只快 1.12×，但片上容量减少 12.5×，与相对 tile=64 的 1.87× 延迟改进是两个比较。"
+    },
+    {
+      "id": "asplos-2026-step-f12",
+      "source_id": "asplos-2026-step",
+      "figure": "F12",
+      "physical_page": 12,
+      "asset": "assets/asplos-2026-step-F12.png",
+      "sha256": "6463676830c1b4100a1642225e0a969de42e6ecc969254ea539b15463ead787c",
+      "width": 1476,
+      "height": 768,
+      "crop_box_pdf_points": [
+        50,
+        69,
+        296,
+        197
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3：Qwen3-30B-A3B MoE batch64，静态 tile=32；横轴并行区数量由128降到4，括号为每区共享专家数而非另一个扫描变量。静态填充造成总 FLOPs 是动态的3.81×，因此不能单凭利用率比较有效工作。作者报告静态配置复用利用率增益2.64×且延迟开销<1%，动态2.51×且约5%开销；红色注记是性能开销而非利用率。过度复用后片外带宽不饱和（见F13）。"
+    },
+    {
+      "id": "asplos-2026-step-f13",
+      "source_id": "asplos-2026-step",
+      "figure": "F13",
+      "physical_page": 12,
+      "asset": "assets/asplos-2026-step-F13.png",
+      "sha256": "6b663093bd5c3ae569295eda9efaca125da9cf288aaeb0822c4613996f56db3e",
+      "width": 1344,
+      "height": 1002,
+      "crop_box_pdf_points": [
+        60,
+        295,
+        284,
+        462
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3 比较同一 Qwen MoE batch64、tile32 随专家共享并行区而变化。上排分别是周期、片上内存 KB、分配的计算能力 FLOPs/cycle，减少46%和62%是可重新分配的资源，不是速度提升或利用率下降。下排片外带宽利用率与周期共同变化；当区数过少，无法饱和带宽，延迟上升。这是模拟配置资源量，不是芯片面积或功耗实测。"
+    },
+    {
+      "id": "asplos-2026-step-f14",
+      "source_id": "asplos-2026-step",
+      "figure": "F14",
+      "physical_page": 13,
+      "asset": "assets/asplos-2026-step-F14.png",
+      "sha256": "7785a45cb71bc72a1013ff22e7058103c34064374e4cf3348fb14116c6ec9e26",
+      "width": 1032,
+      "height": 588,
+      "crop_box_pdf_points": [
+        55,
+        78,
+        227,
+        176
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4 使用不同 KV cache 长度分布，batch=64；低变异时动态调度相对静态交错调度约1.14–1.26×，高变异约1.47–1.57×。横轴为长度变异而非长度均值或固定 token 数；每个柱的比较对象是静态 interleaved，而非 F15 的 coarse-grained。纵轴起点低于1×（未从0起），读柱高须以 1× 为无收益参照。"
+    },
+    {
+      "id": "asplos-2026-step-f15",
+      "source_id": "asplos-2026-step",
+      "figure": "F15",
+      "physical_page": 13,
+      "asset": "assets/asplos-2026-step-F15.png",
+      "sha256": "cf16aa35b030c810cabc4d1e6435b9e132f09e296db6276ba60a05bf62035f9b",
+      "width": 846,
+      "height": 630,
+      "crop_box_pdf_points": [
+        234,
+        71,
+        375,
+        176
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4 比较静态 coarse-grained 和动态并行；静态把请求固定分配到区域，动态按区域空闲状态派发。batch16 时静态多个区域空闲，动态加速2.72×；batch64 此静态方案仍慢1.43×。纵轴是绝对模拟周期，×10^4，不能与 F14 的不同交错基线直接拼接。"
+    },
+    {
+      "id": "asplos-2026-step-f17",
+      "source_id": "asplos-2026-step",
+      "figure": "F17",
+      "physical_page": 13,
+      "asset": "assets/asplos-2026-step-F17.png",
+      "sha256": "4186b7dadfa78c366a618a9eefeb5dbcbffd37cdd72e9b88a84743c169138e92",
+      "width": 1458,
+      "height": 636,
+      "crop_box_pdf_points": [
+        53,
+        245,
+        296,
+        351
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.5 对 Qwen3-30B-A3B 与 Mixtral8x7B 做完整模型模拟；KV长度采中位标准差，专家路由匹配总体平均变异。相对 memory-matched 静态版本分别可达 Mixtral1.27×、Qwen1.15×；相对 performance-matched 静态版本，片上容量分别降20%、88%，动态仍快1.05×、1.14×。Qwen 的62%等具体资源节省不能与F13的单层值互换，此处正文给出相对 memory-matched 的69%内存、54%计算资源节省。Mixtral 因 batch64 所有专家均激活，未使用配置复用。"
     }
   ],
   "sources": {
@@ -10496,6 +10648,29 @@
       "sha256": "263bc02b09b850a99c4adabc2eb9df99606c456dbf62244ccf6a698ddb16cd61",
       "license_evidence": "Exact PDF p1 states Creative Commons Attribution International 4.0 License. F1/F2/F8 and §§1,5.1/5.2 checked. F2 cites trace data, not a separately credited third-party figure; p1 ACM artifact badges excluded. F9–F14 p11–13 and §§5.2–5.4 checked; CC BY4 on p1; F9 cites trace data not third-party chart.",
       "modifications": "Whole F1/F2/F8 cropped and rasterized at 432dpi; no badges, total captions or adjacent text. Whole F9–F14 cropped at 432dpi; all panels, labels and legends retained.",
+      "provenance_type": "author_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence_page": 1
+    },
+    "asplos-2026-step": {
+      "title": "Streaming Tensor Programs: A Streaming Abstraction for Dynamic Parallelism",
+      "authors": [
+        "Gina Sohn",
+        "Genghan Zhang",
+        "Konstantin Hossfeld",
+        "Jungwoo Kim",
+        "Nathan Sobotka",
+        "Nathan Zhang",
+        "Olivia Hsu",
+        "Kunle Olukotun"
+      ],
+      "version": "Exact frozen author-hosted ACM-layout 21-page conference manuscript; publisher binary equivalence not asserted.",
+      "doi": "10.1145/3779212.3790229",
+      "url": "https://weiya711.github.io/publications/asplos2026step.pdf",
+      "bytes": 1430862,
+      "sha256": "f14d0a95630b7f0602b150c3d3f28c4227e43556745ca3339387807c2377899b",
+      "license_evidence": "Exact PDF p1 CC BY 4.0; F8–10, F12–15 and F17 figure/caption and Sections 4.5, 5.1–5.5 inspected. F1 footnote explicitly identifies reproduced prior-work numbers and author permission, so not imported.",
+      "modifications": "Whole F8–10, F12–15, F17 cropped at 432 dpi excluding numbered captions and adjacent text.",
       "provenance_type": "author_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_evidence_page": 1

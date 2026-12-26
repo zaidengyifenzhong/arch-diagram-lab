@@ -117,3 +117,155 @@
 **数据 → 画法：** 连续或有序容量可以折线呈现收益与代价，但窄轴应标清绝对单位；标明资源仅为机制自身使用量而非整机配置。 同版机制图：[F3–F7 检查点时序、系统架构与分块流水](../gallery/papers/asplos-2025-pccheck.md#图号导航)。
 
 </details>
+
+<a id="step-f8"></a>
+## 原图卡：STeP F8｜同配置双模拟器的趋势校验
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两排共享 tile size 横轴的周期数与片外内存流量对照散点图](../experimental/assets/asplos-2026-step-F8.png)](../experimental/assets/asplos-2026-step-F8.png)
+
+**F8，物理 p10，ASPLOS 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-step.md#step-f8) · [原文](https://weiya711.github.io/publications/asplos2026step.pdf#page=10)。
+
+**先看图：** 两条序列相近，能否直接说模拟器在真机上达到 99% 精度？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.5 在同一 SwiGLU 层上比较 STeP 近似周期模拟器与 Bluesim HDL 周期精确模型；两者使用同一 Ramulator2 HBM2（8 stacks）配置，片上带宽 256 bytes/cycle，执行时间从首次片外读到最后一次片外写。变动的是 tile size 三元组，而完整维度为 64、256、512。正文报告周期数 Pearson 相关系数 0.99，不是 99% 绝对精度，更不是实测硬件误差；下排 片外流量是另一量纲（图上标 MB）。
+
+**数据 → 画法：** 共享分类横轴，上排周期下排流量；以同一位置的配对标记读误差，另报告绝对误差，不能把相关系数当精度。 对读 [STeP 的流形状、配置复用和动态并行图](../gallery/papers/asplos-2026-step.md#图号导航)。
+
+</details>
+
+<a id="step-f9"></a>
+## 原图卡：STeP F9｜延迟与片上容量的两个匹配基线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![batch64 两模型的延迟-容量 Pareto 散点与静态分块曲线](../experimental/assets/asplos-2026-step-F9.png)](../experimental/assets/asplos-2026-step-F9.png)
+
+**F9，物理 p10，ASPLOS 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-step.md#step-f9) · [原文](https://weiya711.github.io/publications/asplos2026step.pdf#page=10)。
+
+**先看图：** 同一橙点的 1.65× 和 1.33× 是同一个比较吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2：Mixtral8x7B 的动态分块在与静态 tile=16 相同片上容量下约 1.65× 加速；相对 tile=32 的近似同延迟点，容量下降 1.33×（周期差在 +0.26% 内）。Qwen3-30B-A3B 相比 tile=8 约 1.69× 加速、2.1× 更少容量；相比 tile=64 同等性能（+0.76% 周期）约 5.05× 容量节省。蓝点数字为 tile size，不是容量或请求数。§5.1 使用同一 STeP 框架实现 Revet 可表达的基线，而非运行原 Revet 硬件；两模型纵轴数量级不同。
+
+**数据 → 画法：** 同时变化的两个资源维度用 Pareto 图，而非两个排序不同的柱图；水平和垂直匹配线分开标注基线。 对读 [STeP 的流形状、配置复用和动态并行图](../gallery/papers/asplos-2026-step.md#图号导航)。
+
+</details>
+
+<a id="step-f10"></a>
+## 原图卡：STeP F10｜扩大批量后新的 Pareto 边界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![batch1024 双模型对数坐标的资源延迟权衡图](../experimental/assets/asplos-2026-step-F10.png)](../experimental/assets/asplos-2026-step-F10.png)
+
+**F10，物理 p11，ASPLOS 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-step.md#step-f10) · [原文](https://weiya711.github.io/publications/asplos2026step.pdf#page=11)。
+
+**先看图：** 12.5× 是吞吐、延迟，还是资源节省？
+
+<details><summary>核对答案与选图建议</summary>
+
+相较 F9，batch 从 64 变为 1024，图轴改为对数，不能按图上距离推算百分比。§5.2：Mixtral 动态分块相对 tile=128 加速 1.86× 但容量多 1.79×；相对 tile=256 容量相同且加速 1.87×。Qwen 动态分块相对 tile=1024 的最佳静态性能点只快 1.12×，但片上容量减少 12.5×，与相对 tile=64 的 1.87× 延迟改进是两个比较。
+
+**数据 → 画法：** 同一算法跨规模扫描时保持指标定义，若用对数轴标清；资源收益和性能收益必须写明各自对照点。 对读 [STeP 的流形状、配置复用和动态并行图](../gallery/papers/asplos-2026-step.md#图号导航)。
+
+</details>
+
+<a id="step-f12"></a>
+## 原图卡：STeP F12｜利用率与延迟为何不总同向
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![静态与动态 tiling 两面板的利用率与周期双轴曲线](../experimental/assets/asplos-2026-step-F12.png)](../experimental/assets/asplos-2026-step-F12.png)
+
+**F12，物理 p12，ASPLOS 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-step.md#step-f12) · [原文](https://weiya711.github.io/publications/asplos2026step.pdf#page=12)。
+
+**先看图：** 动态 tiling 的计算利用率较低，是否代表它比静态方案差？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3：Qwen3-30B-A3B MoE batch64，静态 tile=32；横轴并行区数量由128降到4，括号为每区共享专家数而非另一个扫描变量。静态填充造成总 FLOPs 是动态的3.81×，因此不能单凭利用率比较有效工作。作者报告静态配置复用利用率增益2.64×且延迟开销<1%，动态2.51×且约5%开销；红色注记是性能开销而非利用率。过度复用后片外带宽不饱和（见F13）。
+
+**数据 → 画法：** 双轴可展示延迟和利用率共变，但指标分属不同分母；最好明确每个轴的单位和有效工作量。 对读 [STeP 的流形状、配置复用和动态并行图](../gallery/papers/asplos-2026-step.md#图号导航)。
+
+</details>
+
+<a id="step-f13"></a>
+## 原图卡：STeP F13｜资源分配与资源利用率的区别
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![并行区扫描中的周期、片上内存、分配计算能力和片外带宽利用率](../experimental/assets/asplos-2026-step-F13.png)](../experimental/assets/asplos-2026-step-F13.png)
+
+**F13，物理 p12，ASPLOS 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-step.md#step-f13) · [原文](https://weiya711.github.io/publications/asplos2026step.pdf#page=12)。
+
+**先看图：** 标注46%与62%都是利用率减少吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3 比较同一 Qwen MoE batch64、tile32 随专家共享并行区而变化。上排分别是周期、片上内存 KB、分配的计算能力 FLOPs/cycle，减少46%和62%是可重新分配的资源，不是速度提升或利用率下降。下排片外带宽利用率与周期共同变化；当区数过少，无法饱和带宽，延迟上升。这是模拟配置资源量，不是芯片面积或功耗实测。
+
+**数据 → 画法：** 分上下组展示容量/分配与带宽使用率；多轴明确配色，资源节省与性能保持分别标注。 对读 [STeP 的流形状、配置复用和动态并行图](../gallery/papers/asplos-2026-step.md#图号导航)。
+
+</details>
+
+<a id="step-f14"></a>
+## 原图卡：STeP F14｜请求形状变异与动态调度收益
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![batch64 不同 KV cache 长度变异类别的加速比柱状图](../experimental/assets/asplos-2026-step-F14.png)](../experimental/assets/asplos-2026-step-F14.png)
+
+**F14，物理 p13，ASPLOS 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-step.md#step-f14) · [原文](https://weiya711.github.io/publications/asplos2026step.pdf#page=13)。
+
+**先看图：** 分组的 Low、Med、High 是平均 KV 长度变大还是变异变大？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.4 使用不同 KV cache 长度分布，batch=64；低变异时动态调度相对静态交错调度约1.14–1.26×，高变异约1.47–1.57×。横轴为长度变异而非长度均值或固定 token 数；每个柱的比较对象是静态 interleaved，而非 F15 的 coarse-grained。纵轴起点低于1×（未从0起），读柱高须以 1× 为无收益参照。
+
+**数据 → 画法：** 不同输入分布的相对加速用分组柱，写清变异统计和归一化基线；保留1×参考线。 对读 [STeP 的流形状、配置复用和动态并行图](../gallery/papers/asplos-2026-step.md#图号导航)。
+
+</details>
+
+<a id="step-f15"></a>
+## 原图卡：STeP F15｜负载尺度与绝对延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四种批量下静态粗粒度与动态调度的周期折线](../experimental/assets/asplos-2026-step-F15.png)](../experimental/assets/asplos-2026-step-F15.png)
+
+**F15，物理 p13，ASPLOS 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-step.md#step-f15) · [原文](https://weiya711.github.io/publications/asplos2026step.pdf#page=13)。
+
+**先看图：** 2.72× 是否是在所有 batch 下同一个加速？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.4 比较静态 coarse-grained 和动态并行；静态把请求固定分配到区域，动态按区域空闲状态派发。batch16 时静态多个区域空闲，动态加速2.72×；batch64 此静态方案仍慢1.43×。纵轴是绝对模拟周期，×10^4，不能与 F14 的不同交错基线直接拼接。
+
+**数据 → 画法：** 有序 batch 扫描优先用共同的绝对单位折线，挑特定规模的加速注记，避免把最大值泛化。 对读 [STeP 的流形状、配置复用和动态并行图](../gallery/papers/asplos-2026-step.md#图号导航)。
+
+</details>
+
+<a id="step-f17"></a>
+## 原图卡：STeP F17｜同资源与同性能各自对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两种完整模型的相对加速、片上容量和分配计算能力三组柱状图](../experimental/assets/asplos-2026-step-F17.png)](../experimental/assets/asplos-2026-step-F17.png)
+
+**F17，物理 p13，ASPLOS 2026 作者托管会议版，固定样本，论文实验轨。** [署名与 CC BY 4.0](../experimental/credits-asplos-2026-step.md#step-f17) · [原文](https://weiya711.github.io/publications/asplos2026step.pdf#page=13)。
+
+**先看图：** 20%和88%的内存节省与1.27×、1.15×的速度用的是同一套静态基线吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.5 对 Qwen3-30B-A3B 与 Mixtral8x7B 做完整模型模拟；KV长度采中位标准差，专家路由匹配总体平均变异。相对 memory-matched 静态版本分别可达 Mixtral1.27×、Qwen1.15×；相对 performance-matched 静态版本，片上容量分别降20%、88%，动态仍快1.05×、1.14×。Qwen 的62%等具体资源节省不能与F13的单层值互换，此处正文给出相对 memory-matched 的69%内存、54%计算资源节省。Mixtral 因 batch64 所有专家均激活，未使用配置复用。
+
+**数据 → 画法：** 用同资源和同性能两个命名基线配对读图；三指标分面、单位独立，不能把全部百分比归于一个基线。 对读 [STeP 的流形状、配置复用和动态并行图](../gallery/papers/asplos-2026-step.md#图号导航)。
+
+</details>

@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 78 篇、468 张实验原图：其中固定样本论文 32 篇／229 张，样本外 46 篇／239 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的七十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 79 篇、476 张实验原图：其中固定样本论文 33 篇／237 张，样本外 46 篇／239 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的七十九份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -90,6 +90,7 @@
 | [NetSparse: In-Network Acceleration of Distributed Sparse Kernels](credits-micro-2025-netsparse.md) | 12 |
 | [Revelator: Rapid Data Fetching via System-Software-Guided Hash-based Speculative Address Translation](credits-isca-2026-revelator.md) | 12 |
 | [PCcheck: Persistent Concurrent Checkpointing for ML](credits-asplos-2025-pccheck.md) | 9 |
+| [Streaming Tensor Programs: A Streaming Abstraction for Dynamic Parallelism](credits-asplos-2026-step.md) | 8 |
 
 ## 图号索引（兼容原有链接）
 
@@ -1655,3 +1656,29 @@
 
 <a id="pccheck-f14"></a>
 - [F14 · 物理 p13](credits-asplos-2025-pccheck.md#pccheck-f14)
+
+### [Streaming Tensor Programs: A Streaming Abstraction for Dynamic Parallelism](credits-asplos-2026-step.md)
+
+<a id="step-f8"></a>
+- [F8 · 物理 p10](credits-asplos-2026-step.md#step-f8)
+
+<a id="step-f9"></a>
+- [F9 · 物理 p10](credits-asplos-2026-step.md#step-f9)
+
+<a id="step-f10"></a>
+- [F10 · 物理 p11](credits-asplos-2026-step.md#step-f10)
+
+<a id="step-f12"></a>
+- [F12 · 物理 p12](credits-asplos-2026-step.md#step-f12)
+
+<a id="step-f13"></a>
+- [F13 · 物理 p12](credits-asplos-2026-step.md#step-f13)
+
+<a id="step-f14"></a>
+- [F14 · 物理 p13](credits-asplos-2026-step.md#step-f14)
+
+<a id="step-f15"></a>
+- [F15 · 物理 p13](credits-asplos-2026-step.md#step-f15)
+
+<a id="step-f17"></a>
+- [F17 · 物理 p13](credits-asplos-2026-step.md#step-f17)

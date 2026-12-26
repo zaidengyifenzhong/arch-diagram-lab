@@ -8,6 +8,8 @@
 
 版本许可依据：[来源](https://weiya711.github.io/publications/asplos2026step.pdf#page=1)。源PDF SHA256：`f14d0a95630b7f0602b150c3d3f28c4227e43556745ca3339387807c2377899b`。PDF不随库分发。
 
+同源实验轨：[F8 模拟器验证](../../docs/experimental-tradeoffs.md#step-f8) · [F9–F10 容量和延迟的 Pareto 对比](../../docs/experimental-tradeoffs.md#step-f9) · [F12–F13 复用资源与延迟](../../docs/experimental-tradeoffs.md#step-f12) · [F14–F15 动态并行](../../docs/experimental-tradeoffs.md#step-f14) · [F17 同资源／同性能基线](../../docs/experimental-tradeoffs.md#step-f17)。F1 的脚注说明复用了前作的数据并取得原作者许可；此处仅提供[原文 p3](https://weiya711.github.io/publications/asplos2026step.pdf#page=3)，不推定该许可自动扩展到本图库。附录 F18–F21 未在本批收录。
+
 ## 图号导航
 
 [F2](#f2) · [F3](#f3) · [F4](#f4) · [F5](#f5) · [F6](#f6) · [F7](#f7) · [F11](#f11) · [F16](#f16)
@@ -90,6 +92,8 @@
 
 ## F11
 
+[对读 F12 的资源利用率](../../docs/experimental-tradeoffs.md#step-f12) · [F13 的资源分配与延迟](../../docs/experimental-tradeoffs.md#step-f13)。时分复用机制本身不是利用率或周期的测量。
+
 **非实验图 · 专家配置时分复用计算图**
 
 ![图 11：专家配置时分复用计算图。原论文 Streaming Tensor Programs: A Streaming Abstraction for Dynamic Parallelism，PDF 第 11 页。](../assets/asplos-2026-step-F11-af79c33a0ac35f9d.png)
@@ -101,6 +105,8 @@
 修改说明：Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.
 
 ## F16
+
+[对读 F14 的输入变异扫描](../../docs/experimental-tradeoffs.md#step-f14) · [F15 的 batch 扫描](../../docs/experimental-tradeoffs.md#step-f15)。注意两图使用不同静态基线。
 
 **非实验图 · 动态并行注意力计算图**
 

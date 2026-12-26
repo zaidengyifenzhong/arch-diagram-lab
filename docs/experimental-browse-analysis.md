@@ -11,6 +11,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **STeP F13｜资源分配与资源利用率的区别**<br>[<img src="../experimental/assets/asplos-2026-step-F13.png" alt="并行区扫描中的周期、片上内存、分配计算能力和片外带宽利用率" width="260">](../experimental/assets/asplos-2026-step-F13.png)<br>[读法](experimental-tradeoffs.md#step-f13) · [署名](../experimental/credits-asplos-2026-step.md#step-f13) | 分上下组展示容量/分配与带宽使用率；多轴明确配色，资源节省与性能保持分别标注。 |
 | **Revelator F11 · 实机Linux六层哈希分配成功组成**<br>[<img src="../experimental/assets/isca-2026-revelator-F11.png" alt="11种负载按成功分配tier分解的非满堆叠柱" width="260">](../experimental/assets/isca-2026-revelator-F11.png)<br>[读法](experimental-components-continued.md#revelator-f11) · [署名](../experimental/credits-isca-2026-revelator.md#revelator-f11) | 展示一组互斥的最终分配类别用非满堆叠柱，保留离100%的缺口；精确报告总体分母和未纳入的类别。 |
 | **NetSparse F20 · SNIC扩展的功耗与面积估算分解**<br>[<img src="../experimental/assets/micro-2025-netsparse-F20.png" alt="静态及最大动态功耗分项柱与面积分项柱" width="260">](../experimental/assets/micro-2025-netsparse-F20.png)<br>[读法](experimental-components-continued.md#netsparse-f20) · [署名](../experimental/credits-micro-2025-netsparse.md#netsparse-f20) | 静态/动态功耗分开成柱，面积单独以mm²画同颜色类别；标明综合/模型估算、工艺节点及最坏活动条件，勿混作实测能效。 |
 | **NetSparse F19 · 节点活跃数量随通信进度下降**<br>[<img src="../experimental/assets/micro-2025-netsparse-F19.png" alt="五矩阵的活跃节点数与各自执行时间百分比面积图" width="260">](../experimental/assets/micro-2025-netsparse-F19.png)<br>[读法](experimental-components-continued.md#netsparse-f19) · [署名](../experimental/credits-micro-2025-netsparse.md#netsparse-f19) | 随进度的活跃实体数可用相同纵轴小多图显示尾部；横轴若分别归一化到100%，不要用图宽比较绝对持续时间。 |

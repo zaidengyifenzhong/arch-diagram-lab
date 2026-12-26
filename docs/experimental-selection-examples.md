@@ -181,3 +181,11 @@
 | PCcheck F12 · 并发检查点数量与带宽饱和 | 并发资源扫描用离散档位分组对数柱，保留收益饱和或倒退而非只画最快配置；区分并发任务数与每任务内部并行。 | [PCcheck F12](experimental-tradeoffs.md#pccheck-f12) |
 | PCcheck F13 · 每检查点复制线程数与并发数的交互 | 二维并行配置用不同编码区分任务级与线程级；若某边际收益随另一维度变化应保留整个矩阵，不只报告独立最佳点。 | [PCcheck F13](experimental-tradeoffs.md#pccheck-f13) |
 | PCcheck F14 · DRAM容量与流水分块数的性能取舍 | 连续或有序容量可以折线呈现收益与代价，但窄轴应标清绝对单位；标明资源仅为机制自身使用量而非整机配置。 | [PCcheck F14](experimental-tradeoffs.md#pccheck-f14) |
+| STeP F8｜同配置双模拟器的趋势校验 | 共享分类横轴，上排周期下排流量；以同一位置的配对标记读误差，另报告绝对误差，不能把相关系数当精度。 | [STeP F8](experimental-tradeoffs.md#step-f8) |
+| STeP F9｜延迟与片上容量的两个匹配基线 | 同时变化的两个资源维度用 Pareto 图，而非两个排序不同的柱图；水平和垂直匹配线分开标注基线。 | [STeP F9](experimental-tradeoffs.md#step-f9) |
+| STeP F10｜扩大批量后新的 Pareto 边界 | 同一算法跨规模扫描时保持指标定义，若用对数轴标清；资源收益和性能收益必须写明各自对照点。 | [STeP F10](experimental-tradeoffs.md#step-f10) |
+| STeP F12｜利用率与延迟为何不总同向 | 双轴可展示延迟和利用率共变，但指标分属不同分母；最好明确每个轴的单位和有效工作量。 | [STeP F12](experimental-tradeoffs.md#step-f12) |
+| STeP F13｜资源分配与资源利用率的区别 | 分上下组展示容量/分配与带宽使用率；多轴明确配色，资源节省与性能保持分别标注。 | [STeP F13](experimental-tradeoffs.md#step-f13) |
+| STeP F14｜请求形状变异与动态调度收益 | 不同输入分布的相对加速用分组柱，写清变异统计和归一化基线；保留1×参考线。 | [STeP F14](experimental-tradeoffs.md#step-f14) |
+| STeP F15｜负载尺度与绝对延迟 | 有序 batch 扫描优先用共同的绝对单位折线，挑特定规模的加速注记，避免把最大值泛化。 | [STeP F15](experimental-tradeoffs.md#step-f15) |
+| STeP F17｜同资源与同性能各自对照 | 用同资源和同性能两个命名基线配对读图；三指标分面、单位独立，不能把全部百分比归于一个基线。 | [STeP F17](experimental-tradeoffs.md#step-f17) |
