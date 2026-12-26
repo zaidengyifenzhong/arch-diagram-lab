@@ -668,3 +668,22 @@ F25(a)固定N_out=5625，横轴扫描N_in，准确率在约90–92.5%区间波�
 **数据 → 画法：** 多方法在多个离散设置比较相对基线时用分组柱图，明确轴上比例的操作性定义、固定或逐组基线及降幅方向；若参照线的自身柱高不为零，应注明归一化的具体参考设置。 对读[同版本机制图 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)与[整篇导读](reading-virtuoso-figures.md)。
 
 </details>
+
+<a id="virtuoso-f16"></a>
+## 原图卡：Virtuoso：三类 LLM 的单次缺页分布与总缺页延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![七种分配策略在三种 LLM 中的缺页延迟箱形图与累计延迟菱形](../experimental/assets/asplos-2025-virtuoso-F16.png)](../experimental/assets/asplos-2025-virtuoso-F16.png)
+
+**F16，物理 p13，arXiv:2403.04635v2，固定样本 ASPLOS 2025 论文实验轨。** [署名与 CC0 1.0](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f16) · [原文](https://arxiv.org/pdf/2403.04635v2#page=13)。
+
+**先看图：** 箱形中位数与彩色菱形是否都是同一次缺页的统计？箭头一定指向正文统一推荐的配置吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+F16 纵轴为 Page Fault Latency (ns) 的对数尺度。每种 LLM（Bagel-2.8B、Llama-2-7B、Mistral-7B）各比较 BD、ARTHP、CRTHP 与四种 UT 配置；箱形、散点和须给单次缺页延迟分布，彩色菱形及虚线给总缺页延迟，不是中位数、分位数或每次延迟。§7.5 对比 buddy、两种预留THP和 Utopia 段映射；正文称 THP 相比 BD 中位数相近而尾部可增逾1000×，并总结 UT-32MB/16-way 表现最好；然而图中 Best performing 箭头分别指向前两组 UT-32-8 和第三组 UT-512-8 的总延迟标记，不能不加区别把标注统一为正文的32MB/16-way。原图没有给箱须和异常点的具体统计定义，不能硬指定1.5IQR。
+
+**数据 → 画法：** 单次延迟分布和跨请求累计总量可共图，但必须标明统计对象、对数轴和不同几何编码；标注最优点时明确依据总量还是尾延迟。 对读[同版本机制图 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)与[整篇导读](reading-virtuoso-figures.md)。
+
+</details>

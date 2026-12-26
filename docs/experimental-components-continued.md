@@ -609,3 +609,41 @@ F8 横轴四款目标 GPU，纵轴 MAPE%，越低越好；四系列分别为 Acc
 **数据 → 画法：** 同一指标下的互斥消融用分组柱状图；写清每个变体移除的功能，超过轴上界时标实际值，不能把独立消融差值相加。 对读[模型输入与测量标签的来源](check-simulator-evidence.md#accel-sim-gpower-model-inputs)。
 
 </details>
+
+<a id="virtuoso-f14"></a>
+## 原图卡：Virtuoso：页表设计的 DRAM 行缓冲冲突
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ECH/HDC/HT 对 Radix 的归一化 DRAM 冲突柱图](../experimental/assets/asplos-2025-virtuoso-F14.png)](../experimental/assets/asplos-2025-virtuoso-F14.png)
+
+**F14，物理 p13，arXiv:2403.04635v2，固定样本 ASPLOS 2025 论文实验轨。** [署名与 CC0 1.0](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f14) · [原文](https://arxiv.org/pdf/2403.04635v2#page=13)。
+
+**先看图：** 红线1.0表示无冲突还是与参照相同？超过纵轴的两根柱怎么读？
+
+<details><summary>核对答案与选图建议</summary>
+
+F14 以 Radix 为参照归一化 DRAM row buffer conflicts，1.0红虚线代表参照，不是零冲突。§7.4 说明冲突计算包括数据行及页表项访问，ECH 在遍历时探测多个 Cuckoo nest 引入内存干扰。RND／SP 的 ECH 柱超出轴范围，标注2.5×、2.7×；不能当成1.8×。尤其注意正文称 HDC/HT 冲突分别降低5%/7%，但 GMEAN 末列这两个柱在红线1.0上方：二者方向不一致，保留原图和原文差异，不能未经原始数据核对就选择其中一个为真实结果。F13 的 PTW latency 降幅与此处冲突倍率不同。
+
+**数据 → 画法：** 归一化资源干扰图画清1.0参照线，对超轴值给精确标注；若图与文字方向冲突应先核对数据，不修饰柱图以迎合结论。 对读[同版本机制图 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)与[整篇导读](reading-virtuoso-figures.md)。
+
+</details>
+
+<a id="virtuoso-f15"></a>
+## 原图卡：Virtuoso：页表遍历优化也可能增加缺页代价
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ECH/HDC/HT minor page fault latency 降幅比较图](../experimental/assets/asplos-2025-virtuoso-F15.png)](../experimental/assets/asplos-2025-virtuoso-F15.png)
+
+**F15，物理 p13，arXiv:2403.04635v2，固定样本 ASPLOS 2025 论文实验轨。** [署名与 CC0 1.0](../experimental/credits-asplos-2025-virtuoso.md#virtuoso-f15) · [原文](https://arxiv.org/pdf/2403.04635v2#page=13)。
+
+**先看图：** RND 的红色−6%为何不能理解为缺页变快6%？
+
+<details><summary>核对答案与选图建议</summary>
+
+F15 的纵轴是总 minor page fault (MPF) latency 相对 Radix 的降幅，正值是减少，RND 的 ECH 标为−6%，表示该项反而增加6%，图用红向下箭头表达负值而非正柱。§7.4 解释 hash-based PT 可大块分配/扩展页表，但 ECH 碰撞时插入可能多次访存；作者报告 ECH/HDC/HT 平均降幅9%/18%/19%，HDC/HT 所示各负载均改善，ECH 不是普遍改善。F13 PTW latency、F14 行缓冲冲突、F15 minor fault latency 是不同结果；PTW 优化不能推出缺页一定更快。
+
+**数据 → 画法：** 降幅图必须能表达负收益，最好保留零以下范围或显著带符号标注；附例外负载与机制解释，不让几何截断隐藏反例。 对读[同版本机制图 F4–F7](../gallery/papers/asplos-2025-virtuoso.md)与[整篇导读](reading-virtuoso-figures.md)。
+
+</details>

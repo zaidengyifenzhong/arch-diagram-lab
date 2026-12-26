@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **400 张实验原图（69 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **403 张实验原图（69 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,8 +10,8 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/atc2025-asterinas-F7.png" alt="Asterinas F7：OSTD TCB与非TCB代码量增长，实线点与虚线预测延伸到2027。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/asplos-2025-virtuoso-F10.png" alt="上下两面板 L2 TLB MPKI 与 PTW cycles，对照实机和准确度点" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/asplos-2025-virtuoso-F13.png" alt="Radix 参照下 ECH/HDC/HT 的 PTW latency 降幅分组柱" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/dac-2026-gpower-F8.png" alt="四款 GPU 上功率预测 MAPE 的消融柱图" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/asplos-2025-virtuoso-F16.png" alt="七种分配策略在三种 LLM 中的缺页延迟箱形图与累计延迟菱形" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/asplos-2025-virtuoso-F15.png" alt="ECH/HDC/HT minor page fault latency 降幅比较图" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/asplos-2025-virtuoso-F12.png" alt="MimicOS 指令占比对归一化模拟时间的关联折线" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
@@ -27,9 +27,9 @@
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
-- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：35 张完整原图。
+- [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：36 张完整原图。
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：38 张完整原图。
-- [分解、消融与内部指标（续）](experimental-components-continued.md)：32 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：34 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -1380,6 +1380,9 @@
 <a id="virtuoso-f13"></a>
 [virtuoso-f13](experimental-sensitivity-reliability.md#virtuoso-f13)
 
+<a id="virtuoso-f16"></a>
+[virtuoso-f16](experimental-sensitivity-reliability.md#virtuoso-f16)
+
 <a id="nugget-f2"></a>
 [nugget-f2](experimental-cost-continued.md#nugget-f2)
 
@@ -1589,6 +1592,12 @@
 
 <a id="g-power-f8"></a>
 [g-power-f8](experimental-components-continued.md#g-power-f8)
+
+<a id="virtuoso-f14"></a>
+[virtuoso-f14](experimental-components-continued.md#virtuoso-f14)
+
+<a id="virtuoso-f15"></a>
+[virtuoso-f15](experimental-components-continued.md#virtuoso-f15)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

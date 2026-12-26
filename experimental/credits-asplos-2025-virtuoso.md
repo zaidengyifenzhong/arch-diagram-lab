@@ -79,3 +79,42 @@
 许可：精确版本页明确 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；F13图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F13以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="virtuoso-f14"></a>
+## Virtuoso F14：Virtuoso：页表设计的 DRAM 行缓冲冲突
+
+[原文物理 p13](https://arxiv.org/pdf/2403.04635v2#page=13) · [读图与统计边界](../docs/experimental-components-continued.md#virtuoso-f14)
+
+![ECH/HDC/HT 对 Radix 的归一化 DRAM 冲突柱图](assets/asplos-2025-virtuoso-F14.png)
+
+署名：Konstantinos Kanellopoulos、Konstantinos Sgouras、F. Nisa Bostanci、Andreas Kosmas Kakolyris、Berkin Kerim Konar、Rahul Bera、Mohammad Sadrosadati、Rakesh Kumar、Nandita Vijaykumar、Onur Mutlu。*Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology*。[arXiv DOI 10.48550/arXiv.2403.04635](https://doi.org/10.48550/arXiv.2403.04635)。固定样本 ASPLOS 2025 论文实验轨；22页 [arXiv:2403.04635v2](https://arxiv.org/abs/2403.04635v2) PDF，不混用正式会议版图号及许可。源文件 2,198,935 字节，SHA-256 `4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9`。
+
+许可：精确版本页明确 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；F14图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F14以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="virtuoso-f15"></a>
+## Virtuoso F15：Virtuoso：页表遍历优化也可能增加缺页代价
+
+[原文物理 p13](https://arxiv.org/pdf/2403.04635v2#page=13) · [读图与统计边界](../docs/experimental-components-continued.md#virtuoso-f15)
+
+![ECH/HDC/HT minor page fault latency 降幅比较图](assets/asplos-2025-virtuoso-F15.png)
+
+署名：Konstantinos Kanellopoulos、Konstantinos Sgouras、F. Nisa Bostanci、Andreas Kosmas Kakolyris、Berkin Kerim Konar、Rahul Bera、Mohammad Sadrosadati、Rakesh Kumar、Nandita Vijaykumar、Onur Mutlu。*Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology*。[arXiv DOI 10.48550/arXiv.2403.04635](https://doi.org/10.48550/arXiv.2403.04635)。固定样本 ASPLOS 2025 论文实验轨；22页 [arXiv:2403.04635v2](https://arxiv.org/abs/2403.04635v2) PDF，不混用正式会议版图号及许可。源文件 2,198,935 字节，SHA-256 `4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9`。
+
+许可：精确版本页明确 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；F15图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F15以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="virtuoso-f16"></a>
+## Virtuoso F16：Virtuoso：三类 LLM 的单次缺页分布与总缺页延迟
+
+[原文物理 p13](https://arxiv.org/pdf/2403.04635v2#page=13) · [读图与统计边界](../docs/experimental-sensitivity-reliability.md#virtuoso-f16)
+
+![七种分配策略在三种 LLM 中的缺页延迟箱形图与累计延迟菱形](assets/asplos-2025-virtuoso-F16.png)
+
+署名：Konstantinos Kanellopoulos、Konstantinos Sgouras、F. Nisa Bostanci、Andreas Kosmas Kakolyris、Berkin Kerim Konar、Rahul Bera、Mohammad Sadrosadati、Rakesh Kumar、Nandita Vijaykumar、Onur Mutlu。*Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology*。[arXiv DOI 10.48550/arXiv.2403.04635](https://doi.org/10.48550/arXiv.2403.04635)。固定样本 ASPLOS 2025 论文实验轨；22页 [arXiv:2403.04635v2](https://arxiv.org/abs/2403.04635v2) PDF，不混用正式会议版图号及许可。源文件 2,198,935 字节，SHA-256 `4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9`。
+
+许可：精确版本页明确 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；F16图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F16以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

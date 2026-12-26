@@ -277,6 +277,9 @@
 | Virtuoso：宿主模拟时间开销和内存倍率 | 同一变体影响宿主时间和内存时，用同序分面、分别注明增幅或倍率与绝对参照，避免将1.45×和20%相加。 | [Virtuoso F11](experimental-cost-continued.md#virtuoso-f11) |
 | Virtuoso：固定总指令下 OS 指令占比与模拟时间 | 参数扫描时标明保持恒定的总工作量、变动的组成和归一化基线；少量点宜保留可见标记，不用无依据的精确模型外推。 | [Virtuoso F12](experimental-cost-continued.md#virtuoso-f12) |
 | Virtuoso：页表设计在碎片设置变化下的遍历改善 | 多方法在多个离散设置比较相对基线时用分组柱图，明确轴上比例的操作性定义、固定或逐组基线及降幅方向；若参照线的自身柱高不为零，应注明归一化的具体参考设置。 | [Virtuoso F13](experimental-sensitivity-reliability.md#virtuoso-f13) |
+| Virtuoso：页表设计的 DRAM 行缓冲冲突 | 归一化资源干扰图画清1.0参照线，对超轴值给精确标注；若图与文字方向冲突应先核对数据，不修饰柱图以迎合结论。 | [Virtuoso F14](experimental-components-continued.md#virtuoso-f14) |
+| Virtuoso：页表遍历优化也可能增加缺页代价 | 降幅图必须能表达负收益，最好保留零以下范围或显著带符号标注；附例外负载与机制解释，不让几何截断隐藏反例。 | [Virtuoso F15](experimental-components-continued.md#virtuoso-f15) |
+| Virtuoso：三类 LLM 的单次缺页分布与总缺页延迟 | 单次延迟分布和跨请求累计总量可共图，但必须标明统计对象、对数轴和不同几何编码；标注最优点时明确依据总量还是尾延迟。 | [Virtuoso F16](experimental-sensitivity-reliability.md#virtuoso-f16) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |

@@ -7601,6 +7601,63 @@
       "dpi": 432,
       "license": "CC0-1.0",
       "review": "§7.4 对“memory fragmentation”使用的操作性定义是空闲2MB页数占全部2MB页数的比例；图横轴从100%降至90%，不要按通常“碎片越多百分数越高”的直觉替换作者定义。纵轴标为相对 Radix 的总 PTW latency 降幅（%），各分组随横轴数值下降柱高增加。尤其注意灰色 Radix 自身在98%–90%时也有非零柱，因此不能断言每组均以同一碎片设置的 Radix 自身归一化；正文未明确共同分母的具体设置，可能采用固定参考，但不能由图唯一确认。应仅比较同组柱高顺序及其标示降幅，不把两柱差写成相对该组 Radix 的精确百分比，更不是绝对遍历延迟或端到端速比。正文把这个趋势写作 decreasing fragmentation levels，解读时以作者给出的百分比口径及实际轴为准。F14 另考察 DRAM row-buffer conflicts，F15 另考察 minor fault latency；不能用 F13 一张图判断所有代价。"
+    },
+    {
+      "id": "asplos-2025-virtuoso-f14",
+      "source_id": "asplos-2025-virtuoso",
+      "figure": "F14",
+      "physical_page": 13,
+      "asset": "assets/asplos-2025-virtuoso-F14.png",
+      "sha256": "fc564afed30aaafda3087ce681af6625c66a859a6b72c43e5a7bfb6426e73755",
+      "width": 1464,
+      "height": 420,
+      "crop_box_pdf_points": [
+        52,
+        69,
+        296,
+        139
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "F14 以 Radix 为参照归一化 DRAM row buffer conflicts，1.0红虚线代表参照，不是零冲突。§7.4 说明冲突计算包括数据行及页表项访问，ECH 在遍历时探测多个 Cuckoo nest 引入内存干扰。RND／SP 的 ECH 柱超出轴范围，标注2.5×、2.7×；不能当成1.8×。尤其注意正文称 HDC/HT 冲突分别降低5%/7%，但 GMEAN 末列这两个柱在红线1.0上方：二者方向不一致，保留原图和原文差异，不能未经原始数据核对就选择其中一个为真实结果。F13 的 PTW latency 降幅与此处冲突倍率不同。"
+    },
+    {
+      "id": "asplos-2025-virtuoso-f15",
+      "source_id": "asplos-2025-virtuoso",
+      "figure": "F15",
+      "physical_page": 13,
+      "asset": "assets/asplos-2025-virtuoso-F15.png",
+      "sha256": "c75ab59cb2a8294d18cc426d8eb9630ddb7e43c36012027cc8d6e1513cca39f2",
+      "width": 1470,
+      "height": 486,
+      "crop_box_pdf_points": [
+        52,
+        442,
+        297,
+        523
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "F15 的纵轴是总 minor page fault (MPF) latency 相对 Radix 的降幅，正值是减少，RND 的 ECH 标为−6%，表示该项反而增加6%，图用红向下箭头表达负值而非正柱。§7.4 解释 hash-based PT 可大块分配/扩展页表，但 ECH 碰撞时插入可能多次访存；作者报告 ECH/HDC/HT 平均降幅9%/18%/19%，HDC/HT 所示各负载均改善，ECH 不是普遍改善。F13 PTW latency、F14 行缓冲冲突、F15 minor fault latency 是不同结果；PTW 优化不能推出缺页一定更快。"
+    },
+    {
+      "id": "asplos-2025-virtuoso-f16",
+      "source_id": "asplos-2025-virtuoso",
+      "figure": "F16",
+      "physical_page": 13,
+      "asset": "assets/asplos-2025-virtuoso-F16.png",
+      "sha256": "412b9346e3953df9fc26407733ed793678f14afa081b94fcfeddebdf90c0f7c1",
+      "width": 1464,
+      "height": 564,
+      "crop_box_pdf_points": [
+        316,
+        324,
+        560,
+        418
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "F16 纵轴为 Page Fault Latency (ns) 的对数尺度。每种 LLM（Bagel-2.8B、Llama-2-7B、Mistral-7B）各比较 BD、ARTHP、CRTHP 与四种 UT 配置；箱形、散点和须给单次缺页延迟分布，彩色菱形及虚线给总缺页延迟，不是中位数、分位数或每次延迟。§7.5 对比 buddy、两种预留THP和 Utopia 段映射；正文称 THP 相比 BD 中位数相近而尾部可增逾1000×，并总结 UT-32MB/16-way 表现最好；然而图中 Best performing 箭头分别指向前两组 UT-32-8 和第三组 UT-512-8 的总延迟标记，不能不加区别把标注统一为正文的32MB/16-way。原图没有给箱须和异常点的具体统计定义，不能硬指定1.5IQR。"
     }
   ],
   "sources": {
@@ -9018,8 +9075,8 @@
       "url": "https://arxiv.org/pdf/2403.04635v2",
       "bytes": 2198935,
       "sha256": "4e02b4c93066ef4891ddf3730aebb46c0caeae329b63afd72f4ca84f480b61f9",
-      "license_evidence": "Exact v2 abstract page explicitly specifies CC0 1.0; local PDF SHA-256 matches all four existing nonexperimental F4–F7 source records. F8–F10, captions and §7.2 inspected without separate third-party attribution or license exception. F11–F13 visually inspected in exact same source with captions and §§7.3–7.4; CC0 1.0; no third-party attribution or license exception identified.",
-      "modifications": "Complete F8–F10 boundaries cropped and rasterized at 432 dpi, labels and axes unchanged; captions excluded. Complete F11–F13 images at 432 dpi; remove captions only, preserve scales and labels.",
+      "license_evidence": "Exact v2 abstract page explicitly specifies CC0 1.0; local PDF SHA-256 matches all four existing nonexperimental F4–F7 source records. F8–F10, captions and §7.2 inspected without separate third-party attribution or license exception. F11–F13 visually inspected in exact same source with captions and §§7.3–7.4; CC0 1.0; no third-party attribution or license exception identified. F14–F16 inspected in exact same version including all charts, legends, captions and §§7.4–7.5; CC0 1.0; no separate third-party attribution or exception identified.",
+      "modifications": "Complete F8–F10 boundaries cropped and rasterized at 432 dpi, labels and axes unchanged; captions excluded. Complete F11–F13 images at 432 dpi; remove captions only, preserve scales and labels. Complete F14–F16 cropped and rasterized at 432 dpi; labels and axes unchanged; total captions excluded.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
