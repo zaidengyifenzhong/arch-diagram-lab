@@ -242,3 +242,19 @@ F2 是引言对 cycle-accurate、disaggregated 和 co-simulation 的视觉定位
 **选图建议：** 反馈图将前一窗口状态、输入统计和下一窗口参数明确分开；区分数值权重、时序、目标量及独立验证。
 
 </details>
+
+### F14：复现实验工件目录与图号映射图
+
+[![论文工件 Git 仓库树，按原始DAMOV、基线、时钟、模型、地址/NoC/预取和可移植后端设置对应论文图号](../gallery/assets/iiswc-2026-memory-integration-F14-55da1d970b6bc142.png)](../gallery/papers/iiswc-2026-memory-integration.md#f14)
+
+*样本外原图 · Memory Integration · 物理 p13 · CC0 1.0 · [署名与裁切](../gallery/papers/iiswc-2026-memory-integration.md#f14) · [原文](https://arxiv.org/pdf/2610.15873v1#page=13)*
+
+**先看图：** 这张目录树能证明论文所有实验已成功复现吗？为什么把不同修正阶段与图号一一对应比单纯放一张代码目录图更有用？
+
+<details><summary>核对答案与画法</summary>
+
+附录B把 Simulator sources、Benchmarks、Experiments 与 Scripts 分开；Experiments 中 00-damov-native 对应 F13，01-baseline 对应 F2，02/03/04 对应 F3/F4/F8，05–07 对应 F9a–c，08–10 对应 F11b–d，11-mem-intensive 对应 F10/F11e。正文说明阶段共享源代码、基准，主要通过配置和少量覆盖区分；目录映射支持定位特定证据和对照阶段。树本身不是目标硬件或模拟器运行时拓扑，也不是复现成功证明；本文说明原始 trace 外置、仓库保存处理后数据和图。本图为作者的资料组织示意，本项目未重新获取其外置 trace、运行实验或验证复现。
+
+**选图建议：** 论文附录若要说明可复现性，可用浅层目录树和正文图号对应，明确共享配置、每阶段产物与外置数据；不要把目录或预备步骤视为已复现的证据。
+
+</details>

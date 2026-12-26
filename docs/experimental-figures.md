@@ -2,14 +2,14 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **596 张实验原图（94 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **600 张实验原图（94 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2025-chipsim-F8.png" alt="三个芯粒的功率时间序列以及全系统功率" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/iiswc-2026-memory-integration-F9.png" alt="地址映射、片上网络、预取器三阶段的应用带宽延迟趋势" width="240">](experimental-browse.md#browse-validation) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/iiswc-2026-memory-integration-F13.png" alt="原 DAMOV 框架三观察视角的带宽—延迟曲线" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/ipdps2025-xtask-F10.png" alt="NA-WS 工作窃取策略的 task size × steal size 三维响应面" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2025-chipsim-F9.png" alt="芯粒排列的二维温度热图（坐标毫米）" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2025-chipsim-F10.png" alt="ViT-B/16 每实例推理次数与两种基线百分比差异" width="240">](experimental-browse-cost.md#browse-cost-cards) |
@@ -32,7 +32,7 @@
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：57 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：56 张完整原图。
 - [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
-- [系统性能、通信与硬件开销](experimental-system-performance.md)：53 张完整原图。
+- [系统性能、通信与硬件开销](experimental-system-performance.md)：57 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -2186,6 +2186,18 @@
 
 <a id="memory-integration-f9"></a>
 [memory-integration-f9](experimental-system-performance.md#memory-integration-f9)
+
+<a id="memory-integration-f10"></a>
+[memory-integration-f10](experimental-system-performance.md#memory-integration-f10)
+
+<a id="memory-integration-f11"></a>
+[memory-integration-f11](experimental-system-performance.md#memory-integration-f11)
+
+<a id="memory-integration-f12"></a>
+[memory-integration-f12](experimental-system-performance.md#memory-integration-f12)
+
+<a id="memory-integration-f13"></a>
+[memory-integration-f13](experimental-system-performance.md#memory-integration-f13)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

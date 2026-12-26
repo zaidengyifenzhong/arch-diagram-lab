@@ -6,9 +6,9 @@
 
 [精确PDF](https://arxiv.org/pdf/2610.15873v1) · [版本及 CC0 1.0 声明](https://arxiv.org/abs/2610.15873v1) · [DOI](https://doi.org/10.48550/arXiv.2610.15873)。16页，2,482,068 字节，SHA-256 `2e47e139418ecc029b946a1fb1acf42a853d644359ca0dfcca5591fcd8367317`；PDF不随库发布。
 
-[F1](#f1) · [F5](#f5) · [F6](#f6) · [F7](#f7) · [实验轨](../../experimental/credits-iiswc-2026-memory-integration.md)。
+[F1](#f1) · [F5](#f5) · [F6](#f6) · [F7](#f7) · [F14](#f14) · [实验轨](../../experimental/credits-iiswc-2026-memory-integration.md)。
 
-样本外，arXiv v1 精确作者版，版本页 CC0 1.0；PDF p1 说明 IISWC 2026 accepted author version，不声称与出版社PDF字节相同。F1、F5–F7 是解释模型边界和依赖时序的图，不是独立实测曲线。F2–F4、F8、F9 数据轨已入库。
+样本外，arXiv v1 精确作者版，版本页 CC0 1.0；PDF p1 说明 IISWC 2026 accepted author version，不声称与出版社PDF字节相同。F1、F5–F7 是解释模型边界和依赖时序的图；F14 为附录复现实验资料目录示意，并非目标硬件结构。F2–F4、F8–F13 共9张原图在独立数据轨；精确版全部14个图号已归类。本项目未运行工件或论文实验。
 
 ## F1
 
@@ -65,3 +65,17 @@
 署名：Pouya Esmaili-Dokht、Arash Yadegari、Victor Xirau、Julian Pavon、Hamid Sarbazi-Azad、Adrián Cristal、Eduard Ayguadé、Petar Radojković. Integration, Enhancements and Evaluation of Memory Simulators. arXiv:2610.15873v1 (2026-10-11); author version accepted IISWC 2026 as stated on page 1. DOI: https://doi.org/10.48550/arXiv.2610.15873. Source: https://arxiv.org/pdf/2610.15873v1. CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/; exact version page https://arxiv.org/abs/2610.15873v1. Complete Figure 7 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.
 
 修改说明：Complete Figure 7 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.
+
+## F14
+
+**非实验图 · 复现实验工件目录与图号映射图（附录复现资料，不是架构图）**
+
+![论文工件 Git 仓库树，按原始DAMOV、基线、时钟、模型、地址/NoC/预取和可移植后端设置对应论文图号](../assets/iiswc-2026-memory-integration-F14-55da1d970b6bc142.png)
+
+[原文物理 p13](https://arxiv.org/pdf/2610.15873v1#page=13) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) · [精选读法](../../docs/design-simulators.md#memory-integration-observation)。
+
+附录B把 Simulator sources、Benchmarks、Experiments 与 Scripts 分开；Experiments 中 00-damov-native 对应 F13，01-baseline 对应 F2，02/03/04 对应 F3/F4/F8，05–07 对应 F9a–c，08–10 对应 F11b–d，11-mem-intensive 对应 F10/F11e。正文说明阶段共享源代码、基准，主要通过配置和少量覆盖区分；目录映射支持定位特定证据和对照阶段。树本身不是目标硬件或模拟器运行时拓扑，也不是复现成功证明；本文说明原始 trace 外置、仓库保存处理后数据和图。本图为作者的资料组织示意，本项目未重新获取其外置 trace、运行实验或验证复现。
+
+署名：Pouya Esmaili-Dokht、Arash Yadegari、Victor Xirau、Julian Pavon、Hamid Sarbazi-Azad、Adrián Cristal、Eduard Ayguadé、Petar Radojković. Integration, Enhancements and Evaluation of Memory Simulators. arXiv:2610.15873v1 (2026-10-11); author version accepted IISWC 2026 as stated on page 1. DOI: https://doi.org/10.48550/arXiv.2610.15873. Source: https://arxiv.org/pdf/2610.15873v1. CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/; exact version page https://arxiv.org/abs/2610.15873v1. Complete Figure 14 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 14 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.

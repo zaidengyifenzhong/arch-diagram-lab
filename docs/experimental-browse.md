@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **596 张实验原图（94 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **600 张实验原图（94 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -77,6 +77,10 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **Memory Integration · 原 DAMOV 默认设置的独立复评**<br>[<img src="../experimental/assets/iiswc-2026-memory-integration-F13.png" alt="原 DAMOV 框架三观察视角的带宽—延迟曲线" width="260">](../experimental/assets/iiswc-2026-memory-integration-F13.png)<br>[读法](experimental-system-performance.md#memory-integration-f13) · [署名](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f13) | 复评需带上原配置及其物理上限，单独列图；用相同异常模式而非绝对数字比较不同目标硬件。 |
+| **Memory Integration · 实机预取器对照与饱和行为**<br>[<img src="../experimental/assets/iiswc-2026-memory-integration-F12.png" alt="实际 Intel Xeon Platinum 8160 有无预取器的带宽—延迟曲线族" width="260">](../experimental/assets/iiswc-2026-memory-integration-F12.png)<br>[读法](experimental-system-performance.md#memory-integration-f12) · [署名](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f12) | 对照开关配置用同单位的曲线族与统一读写条件，标最大带宽与延迟变化所在区域，不将两项方向合成单一速度排名。 |
+| **Memory Integration · 后端可移植性验证及应用误差**<br>[<img src="../experimental/assets/iiswc-2026-memory-integration-F11.png" alt="实际Skylake、ZSim+Ramulator2、DRAMsim3、DRAMSys4延迟曲线及四种后端基准误差" width="260">](../experimental/assets/iiswc-2026-memory-integration-F11.png)<br>[读法](experimental-system-performance.md#memory-integration-f11) · [署名](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f11) | 可移植性证据同时展示曲线形状与跨实现的数值误差，保留真实硬件作为共同参照，避免用“接近”隐藏最差指标。 |
+| **Memory Integration · 分阶段的基准签名误差**<br>[<img src="../experimental/assets/iiswc-2026-memory-integration-F10.png" alt="STREAM四内核带宽及pointer-chase时延在七个修正阶段相对实机的有符号偏差" width="260">](../experimental/assets/iiswc-2026-memory-integration-F10.png)<br>[读法](experimental-system-performance.md#memory-integration-f10) · [署名](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f10) | 跨修正阶段用零轴双向柱表示高估与低估，明确各指标的硬件分母；在轴上标实际量是吞吐还是延迟，不以同一方向当统一“更好”。 |
 | **Memory Integration · 按模型组件逐步改善应用视角**<br>[<img src="../experimental/assets/iiswc-2026-memory-integration-F9.png" alt="地址映射、片上网络、预取器三阶段的应用带宽延迟趋势" width="260">](../experimental/assets/iiswc-2026-memory-integration-F9.png)<br>[读法](experimental-system-performance.md#memory-integration-f9) · [署名](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f9) | 逐步修正图应保持负载、图例、坐标口径，并区分绝对变化作用于空载、饱和或曲线形状的哪些部分。 |
 | **Memory Integration · 应用视角与接口视角重新耦合**<br>[<img src="../experimental/assets/iiswc-2026-memory-integration-F8.png" alt="修正模型不匹配后接口和应用曲线，标出24ns增量" width="260">](../experimental/assets/iiswc-2026-memory-integration-F8.png)<br>[读法](experimental-system-performance.md#memory-integration-f8) · [署名](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f8) | 同一图重叠两层统计并明确观察边界的预期差值，区分模型之间的耦合验证与外部实机准确性验证。 |
 | **Memory Integration · 消除时钟取整误差后的残余解耦**<br>[<img src="../experimental/assets/iiswc-2026-memory-integration-F4.png" alt="更新时钟接口后的内存接口与应用视角曲线" width="260">](../experimental/assets/iiswc-2026-memory-integration-F4.png)<br>[读法](experimental-system-performance.md#memory-integration-f4) · [署名](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f4) | 画修正后对照时将仍不满足的条件写出来：接口正确与应用正确是两项不同判据。 |

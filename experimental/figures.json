@@ -11350,6 +11350,82 @@
       "dpi": 432,
       "license": "CC0-1.0",
       "review": "§V：(a)纠正物理地址到内存层级映射，修复读写组合排序；(b)真实感更好的 NoC 将空载延迟从67提高到77ns，标10ns；(c)加入L1/L2预取器提高饱和时最大延迟，标最高约37ns。最后一项是饱和区域最大变化，不能与空载增量相加成所有 traffic 的固定延迟，也不等于直接验证终态硬件。"
+    },
+    {
+      "id": "iiswc-2026-memory-integration-f10",
+      "source_id": "iiswc-2026-memory-integration",
+      "figure": "F10",
+      "physical_page": 9,
+      "asset": "assets/iiswc-2026-memory-integration-F10.png",
+      "sha256": "2877e93bbf0eb26d6a6e5c3fd6e80f65b51e1026978ee6437e232c05576296a1",
+      "width": 3108,
+      "height": 696,
+      "crop_box_pdf_points": [
+        47,
+        48,
+        565,
+        164
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§VI-A：F10 同图报告不同指标相对硬件的有符号偏差，上方表示模拟的带宽或延迟较高，下方表示较低。初始 STREAM 高估约66%–77%，pointer-chase低估约72%；时钟修正后带宽误差大幅收敛但时延仍偏低，依赖模型修正将 pointer-chase 从−72%改善到−28%。地址映射修正使不同读写组合排序更真实，但 STREAM 平均误差可变差，说明趋势正确与单benchmark误差是不同目标。最终四内核与 pointer-chase 仍需分别判断，无论正负均不是应用实际性能提升。"
+    },
+    {
+      "id": "iiswc-2026-memory-integration-f11",
+      "source_id": "iiswc-2026-memory-integration",
+      "figure": "F11",
+      "physical_page": 9,
+      "asset": "assets/iiswc-2026-memory-integration-F11.png",
+      "sha256": "346d3f349e51f6780d26286e85b2ac0359ee83027640161889e394f7061bf3d1",
+      "width": 1536,
+      "height": 1632,
+      "crop_box_pdf_points": [
+        309,
+        192,
+        565,
+        464
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§VI-B：前三个模拟面板展示修正后的 Ramulator2、DRAMsim3、DRAMSys4 与实际89ns参考，模拟初始延迟约76、78、78ns。最后面板还包括原 Ramulator 的四种 STREAM 内核及 pointer-chase，后者约−15%至−18%，STREAM 多数误差低于5%但并非全部。相同ZSim前端/配置与不同内存后端结果接近，不说明所有研究配置均同样准确；尤其满带宽下仍有差异。"
+    },
+    {
+      "id": "iiswc-2026-memory-integration-f12",
+      "source_id": "iiswc-2026-memory-integration",
+      "figure": "F12",
+      "physical_page": 10,
+      "asset": "assets/iiswc-2026-memory-integration-F12.png",
+      "sha256": "28d9f5b8026ff8c190439d59b48d271d7588cf743615028475e8055c805a122c",
+      "width": 1530,
+      "height": 720,
+      "crop_box_pdf_points": [
+        310,
+        48,
+        565,
+        168
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§VI-C：实际硬件关闭预取器后，最大带宽降低6–14GB/s，同时最大延迟降低74–164ns（各读写组合范围）；红为无预取器、蓝为有预取器。低饱和延迟可能源于更少的内存流量和较低吞吐；数据不单独支持应用更快。这是实机控制设置对照，用于解释模型缺少激进预取时饱和区域差异，不是模拟器的预测误差百分比。"
+    },
+    {
+      "id": "iiswc-2026-memory-integration-f13",
+      "source_id": "iiswc-2026-memory-integration",
+      "figure": "F13",
+      "physical_page": 12,
+      "asset": "assets/iiswc-2026-memory-integration-F13.png",
+      "sha256": "59b54a1b0da127950a7377f59b9ed514f041f00393d167aeca38d437907897b5",
+      "width": 1530,
+      "height": 1122,
+      "crop_box_pdf_points": [
+        310,
+        180,
+        565,
+        367
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "附录A：原DAMOV默认 CPU/cache 模板及DDR4-2400R设置与主文Intel6×DDR4-2666配置不同，理论上限77GB/s。F13内部模拟器空载约42ns，接口与应用仅21、16ns，接口和应用最大带宽超过理论36%。原设置复评支持同类解耦问题并非只由本文集成配置引发；跨F2/F13不能混用128与77GB/s上限或将频宽差归因某个代码改动。"
     }
   ],
   "sources": {
@@ -13284,8 +13360,8 @@
       "url": "https://arxiv.org/pdf/2610.15873v1",
       "bytes": 2482068,
       "sha256": "2e47e139418ecc029b946a1fb1acf42a853d644359ca0dfcca5591fcd8367317",
-      "license_evidence": "精确 arXiv:2610.15873v1 版本页 https://arxiv.org/abs/2610.15873v1 明确 CC0 1.0。PDF首页为 IISWC 2026 accepted author version 说明，未见与该公开许可冲突的限制；F2–F4、F8、F9 图面、图注及正文未见独立第三方图件署名或许可例外。",
-      "modifications": "F2、F3、F4、F8、F9 完整裁切432 dpi；保留面板、坐标、图例、箭头和图内标注。排除总图注、正文。",
+      "license_evidence": "精确 arXiv:2610.15873v1 版本页 https://arxiv.org/abs/2610.15873v1 明确 CC0 1.0。PDF首页为 IISWC 2026 accepted author version 说明，未见与该公开许可冲突的限制；F2–F4、F8、F9 图面、图注及正文未见独立第三方图件署名或许可例外。 同一精确 CC0 1.0 作者版。补充 F10–F13 图面、图注与正文未见独立第三方图件署名或许可例外。F12 为实机有/无预取器对照，F13 为原 DAMOV 复评结果，不混用硬件配置。",
+      "modifications": "F2、F3、F4、F8、F9 完整裁切432 dpi；保留面板、坐标、图例、箭头和图内标注。排除总图注、正文。 F10–F13 完整裁切432 dpi；保留所有面板、刻度、数值、图例及注解，排除总图注和正文。",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }

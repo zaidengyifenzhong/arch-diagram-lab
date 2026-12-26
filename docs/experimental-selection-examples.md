@@ -309,3 +309,7 @@
 | Memory Integration · 消除时钟取整误差后的残余解耦 | 画修正后对照时将仍不满足的条件写出来：接口正确与应用正确是两项不同判据。 | [Memory Integration F4](experimental-system-performance.md#memory-integration-f4) |
 | Memory Integration · 应用视角与接口视角重新耦合 | 同一图重叠两层统计并明确观察边界的预期差值，区分模型之间的耦合验证与外部实机准确性验证。 | [Memory Integration F8](experimental-system-performance.md#memory-integration-f8) |
 | Memory Integration · 按模型组件逐步改善应用视角 | 逐步修正图应保持负载、图例、坐标口径，并区分绝对变化作用于空载、饱和或曲线形状的哪些部分。 | [Memory Integration F9](experimental-system-performance.md#memory-integration-f9) |
+| Memory Integration · 分阶段的基准签名误差 | 跨修正阶段用零轴双向柱表示高估与低估，明确各指标的硬件分母；在轴上标实际量是吞吐还是延迟，不以同一方向当统一“更好”。 | [Memory-Integration F10](experimental-system-performance.md#memory-integration-f10) |
+| Memory Integration · 后端可移植性验证及应用误差 | 可移植性证据同时展示曲线形状与跨实现的数值误差，保留真实硬件作为共同参照，避免用“接近”隐藏最差指标。 | [Memory-Integration F11](experimental-system-performance.md#memory-integration-f11) |
+| Memory Integration · 实机预取器对照与饱和行为 | 对照开关配置用同单位的曲线族与统一读写条件，标最大带宽与延迟变化所在区域，不将两项方向合成单一速度排名。 | [Memory-Integration F12](experimental-system-performance.md#memory-integration-f12) |
+| Memory Integration · 原 DAMOV 默认设置的独立复评 | 复评需带上原配置及其物理上限，单独列图；用相同异常模式而非绝对数字比较不同目标硬件。 | [Memory-Integration F13](experimental-system-performance.md#memory-integration-f13) |

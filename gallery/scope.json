@@ -444,7 +444,8 @@
     "iiswc-2026-memory-integration-F1-c88d24b6c62d3a04",
     "iiswc-2026-memory-integration-F5-61eacf46b73e545e",
     "iiswc-2026-memory-integration-F6-7663c718c6f2e053",
-    "iiswc-2026-memory-integration-F7-3b213e37af16b70d"
+    "iiswc-2026-memory-integration-F7-3b213e37af16b70d",
+    "iiswc-2026-memory-integration-F14-55da1d970b6bc142"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -484,8 +485,8 @@
   ],
   "coverage": {
     "papers": 104,
-    "entries": 444,
-    "original_figure_entries": 441,
+    "entries": 445,
+    "original_figure_entries": 442,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1046,7 +1047,8 @@
         1,
         5,
         6,
-        7
+        7,
+        14
       ]
     }
   ]

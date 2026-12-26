@@ -1023,3 +1023,79 @@ F11 纵轴为相对于单 pass 原始 OpenGL 方案的 speedup，范围 0.7–1.
 **数据 → 画法：** 逐步修正图应保持负载、图例、坐标口径，并区分绝对变化作用于空载、饱和或曲线形状的哪些部分。 对读同源 [F1 三层观察边界](../gallery/papers/iiswc-2026-memory-integration.md#f1) 和 [F6 异常模型](../gallery/papers/iiswc-2026-memory-integration.md#f6)、[F7 修正机制](../gallery/papers/iiswc-2026-memory-integration.md#f7)。
 
 </details>
+
+<a id="memory-integration-f10"></a>
+## 原图卡：Memory Integration · 分阶段的基准签名误差
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![STREAM四内核带宽及pointer-chase时延在七个修正阶段相对实机的有符号偏差](../experimental/assets/iiswc-2026-memory-integration-F10.png)](../experimental/assets/iiswc-2026-memory-integration-F10.png)
+
+**F10，物理 p9，arXiv:2610.15873v1，样本外内存仿真集成与准确性研究。** [署名与 CC0 1.0](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f10) · [原文](https://arxiv.org/pdf/2610.15873v1#page=9)。
+
+**先看图：** 为什么正的 STREAM 偏差与负的 pointer-chase 偏差可能都意味着同一种“模拟过于乐观”？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-A：F10 同图报告不同指标相对硬件的有符号偏差，上方表示模拟的带宽或延迟较高，下方表示较低。初始 STREAM 高估约66%–77%，pointer-chase低估约72%；时钟修正后带宽误差大幅收敛但时延仍偏低，依赖模型修正将 pointer-chase 从−72%改善到−28%。地址映射修正使不同读写组合排序更真实，但 STREAM 平均误差可变差，说明趋势正确与单benchmark误差是不同目标。最终四内核与 pointer-chase 仍需分别判断，无论正负均不是应用实际性能提升。
+
+**数据 → 画法：** 跨修正阶段用零轴双向柱表示高估与低估，明确各指标的硬件分母；在轴上标实际量是吞吐还是延迟，不以同一方向当统一“更好”。 对读同源 [F1 三层观测](../gallery/papers/iiswc-2026-memory-integration.md#f1)、[F7 依赖修正](../gallery/papers/iiswc-2026-memory-integration.md#f7)。
+
+</details>
+
+<a id="memory-integration-f11"></a>
+## 原图卡：Memory Integration · 后端可移植性验证及应用误差
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![实际Skylake、ZSim+Ramulator2、DRAMsim3、DRAMSys4延迟曲线及四种后端基准误差](../experimental/assets/iiswc-2026-memory-integration-F11.png)](../experimental/assets/iiswc-2026-memory-integration-F11.png)
+
+**F11，物理 p9，arXiv:2610.15873v1，样本外内存仿真集成与准确性研究。** [署名与 CC0 1.0](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f11) · [原文](https://arxiv.org/pdf/2610.15873v1#page=9)。
+
+**先看图：** 三个替换后端都贴近实机带宽趋势，能否说它们在每个工作负载上误差都小于5%？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-B：前三个模拟面板展示修正后的 Ramulator2、DRAMsim3、DRAMSys4 与实际89ns参考，模拟初始延迟约76、78、78ns。最后面板还包括原 Ramulator 的四种 STREAM 内核及 pointer-chase，后者约−15%至−18%，STREAM 多数误差低于5%但并非全部。相同ZSim前端/配置与不同内存后端结果接近，不说明所有研究配置均同样准确；尤其满带宽下仍有差异。
+
+**数据 → 画法：** 可移植性证据同时展示曲线形状与跨实现的数值误差，保留真实硬件作为共同参照，避免用“接近”隐藏最差指标。 对读同源 [F1 三层观测](../gallery/papers/iiswc-2026-memory-integration.md#f1)、[F7 依赖修正](../gallery/papers/iiswc-2026-memory-integration.md#f7)。
+
+</details>
+
+<a id="memory-integration-f12"></a>
+## 原图卡：Memory Integration · 实机预取器对照与饱和行为
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![实际 Intel Xeon Platinum 8160 有无预取器的带宽—延迟曲线族](../experimental/assets/iiswc-2026-memory-integration-F12.png)](../experimental/assets/iiswc-2026-memory-integration-F12.png)
+
+**F12，物理 p10，arXiv:2610.15873v1，样本外内存仿真集成与准确性研究。** [署名与 CC0 1.0](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f12) · [原文](https://arxiv.org/pdf/2610.15873v1#page=10)。
+
+**先看图：** 关预取器后最大延迟降了，是否必然意味着新设置运行真实应用更好？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-C：实际硬件关闭预取器后，最大带宽降低6–14GB/s，同时最大延迟降低74–164ns（各读写组合范围）；红为无预取器、蓝为有预取器。低饱和延迟可能源于更少的内存流量和较低吞吐；数据不单独支持应用更快。这是实机控制设置对照，用于解释模型缺少激进预取时饱和区域差异，不是模拟器的预测误差百分比。
+
+**数据 → 画法：** 对照开关配置用同单位的曲线族与统一读写条件，标最大带宽与延迟变化所在区域，不将两项方向合成单一速度排名。 对读同源 [F1 三层观测](../gallery/papers/iiswc-2026-memory-integration.md#f1)、[F7 依赖修正](../gallery/papers/iiswc-2026-memory-integration.md#f7)。
+
+</details>
+
+<a id="memory-integration-f13"></a>
+## 原图卡：Memory Integration · 原 DAMOV 默认设置的独立复评
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![原 DAMOV 框架三观察视角的带宽—延迟曲线](../experimental/assets/iiswc-2026-memory-integration-F13.png)](../experimental/assets/iiswc-2026-memory-integration-F13.png)
+
+**F13，物理 p12，arXiv:2610.15873v1，样本外内存仿真集成与准确性研究。** [署名与 CC0 1.0](../experimental/credits-iiswc-2026-memory-integration.md#memory-integration-f13) · [原文](https://arxiv.org/pdf/2610.15873v1#page=12)。
+
+**先看图：** F13的77GB/s参考线能直接与F2的128GB/s作差，说明修正改变了物理带宽吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录A：原DAMOV默认 CPU/cache 模板及DDR4-2400R设置与主文Intel6×DDR4-2666配置不同，理论上限77GB/s。F13内部模拟器空载约42ns，接口与应用仅21、16ns，接口和应用最大带宽超过理论36%。原设置复评支持同类解耦问题并非只由本文集成配置引发；跨F2/F13不能混用128与77GB/s上限或将频宽差归因某个代码改动。
+
+**数据 → 画法：** 复评需带上原配置及其物理上限，单独列图；用相同异常模式而非绝对数字比较不同目标硬件。 对读同源 [F1 三层观测](../gallery/papers/iiswc-2026-memory-integration.md#f1)、[F7 依赖修正](../gallery/papers/iiswc-2026-memory-integration.md#f7)。
+
+</details>
