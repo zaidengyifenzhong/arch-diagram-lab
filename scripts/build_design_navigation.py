@@ -18,10 +18,11 @@ DESIGN_FILES = (
     'docs/design-execution.md',
     'docs/design-specialized.md',
     'docs/design-data-paths.md',
+    'docs/design-simulators.md',
 )
 TITLES = ('硬件、资源与数据流缩略图', '软件、协议与仿真缩略图', '系统边界、协议与资源表示',
           '硬件组织、接口与工作划分', '执行、表示与工具流程',
-          '数据域、专用系统与验证', '数据表示、存储层次与处理路径')
+          '数据域、专用系统与验证', '数据表示、存储层次与处理路径', '仿真框架、目标模型与执行平台')
 GROUPS = ('browse-hardware-tool', 'browse-structure', 'browse-flow',
           'browse-software-cards', 'browse-state-cards', 'browse-simulation-cards')
 GROUP_TITLES = ('硬件还是工具', '资源与系统边界', '数据流与任务映射',

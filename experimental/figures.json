@@ -10533,6 +10533,120 @@
       "license": "CC-BY-NC-SA-4.0",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "review": "§7：上半图按benchmark及精度列出指令与stall所占总周期的比例，绿色IPC部分同时标AMAT，左侧另给size、功耗和energy efficiency。下半图示双缓冲时连续两批T(N)/T(N+1)中计算和主存传输相对时间，单位和分母不同；重叠用于掩盖传输，不可将两色简单相加或由IPC比例推得端到端吞吐。文中AXPY/DOTP偏本地且高IPC，FFT/SpMMadd非顺序访问有不同stall来源。"
+    },
+    {
+      "id": "arxiv-2026-acalsim-f3",
+      "source_id": "arxiv-2026-acalsim",
+      "figure": "F3",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-acalsim-F3.png",
+      "sha256": "95a2010c803746565c85cb480d2cfd6c36d29b4aa6d0b6f08040443db96c86ff",
+      "width": 1446,
+      "height": 792,
+      "crop_box_pdf_points": [
+        120,
+        88,
+        361,
+        220
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.8：mesh NoC的PE网格与共享cache/内存，固定注入总流量而增加PE数量，使工作分散到更多simulator。纵轴宿主执行模拟的总秒数，不是目标PE的运行周期。两种方式均只在Phase1运行活跃simulator；pool方式以宿主线程池减小频繁切换开销，简单方式每simulator一个线程。误差条显示但图注未定义统计量或重复数，不能擅称95%置信区间。"
+    },
+    {
+      "id": "arxiv-2026-acalsim-f7",
+      "source_id": "arxiv-2026-acalsim",
+      "figure": "F7",
+      "physical_page": 17,
+      "asset": "assets/arxiv-2026-acalsim-F7.png",
+      "sha256": "3c5931e1c1d0911d6d9fe6dbe56fb670afd6ddb4c8cee95c0a64e339d416ee62",
+      "width": 1584,
+      "height": 960,
+      "crop_box_pdf_points": [
+        111,
+        287,
+        375,
+        447
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5：DGXSim系统级8GPU配置、1066个SimBase，简化内存，F7为弱扩展实验，问题规模随计算资源变化。散点轨迹读左轴宿主CPU利用率（多核累计百分比可超过100%），而连线上的完成时间圆点须用横轴宿主wall-clock秒与右轴线程数量来读；连线连接不同运行的结束点，不是瞬时线程变化。不同thread manager下利用率与最终耗时不必同步。"
+    },
+    {
+      "id": "arxiv-2026-acalsim-f8",
+      "source_id": "arxiv-2026-acalsim",
+      "figure": "F8",
+      "physical_page": 18,
+      "asset": "assets/arxiv-2026-acalsim-F8.png",
+      "sha256": "b499d31c85d2dd38a35bb4bb6c81870e617ba9a9cb05c44e32152a879d1d3d40",
+      "width": 1584,
+      "height": 972,
+      "crop_box_pdf_points": [
+        111,
+        82,
+        375,
+        244
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5：GPUSim使用159个SimBase建模单GPU细粒度内存系统，F8是固定问题的强扩展；F7则是弱扩展且不同系统级模型。详细内存模拟产生更高频事件与包操作，正文指出即使平均约30+个simulator就绪，宿主CPU利用率仍低于250%，缓存与内存争用会抵消并行收益。图的右轴表示线程数，而非目标核数。"
+    },
+    {
+      "id": "arxiv-2026-acalsim-f9",
+      "source_id": "arxiv-2026-acalsim",
+      "figure": "F9",
+      "physical_page": 18,
+      "asset": "assets/arxiv-2026-acalsim-F9.png",
+      "sha256": "1c852ca3cc0d005666ffdeddddcf3ac6d1b4878c64e8e6441a8b87581b6bb21e",
+      "width": 1584,
+      "height": 528,
+      "crop_box_pdf_points": [
+        111,
+        264,
+        375,
+        352
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5：GPUSim共159个simulator，图中每个节点代表520个模拟周期（横轴标Simulated Cycle），红/绿为chunk max/min并行度。不可将某个图中x读数未经单位确认直接当宿主秒数，也不可用极值范围当误差棒或计算精确平均。该图显示可用并行度并随迭代变化，但可并行任务数不等于实际同时运行的宿主线程数。"
+    },
+    {
+      "id": "arxiv-2026-acalsim-f10",
+      "source_id": "arxiv-2026-acalsim",
+      "figure": "F10",
+      "physical_page": 19,
+      "asset": "assets/arxiv-2026-acalsim-F10.png",
+      "sha256": "5c90a46d0cc3d0fafecd9d167561b9c5bc6dd184e76149cefff7c692bda16760",
+      "width": 2160,
+      "height": 1494,
+      "crop_box_pdf_points": [
+        64,
+        81,
+        424,
+        330
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3/5.4：F10(a)按iteration给总体Phase1/Phase2；(b)为Phase1 all threads汇总执行/空闲/调度开销；(c)按iteration给Phase2内部更新；(d)每线程Phase1调度费用。层级与统计对象不同，(b)线程间重叠部分不能当作wall-clock、(d)是(a)中部分原因而非额外总时长。图中16线程一些版本存在非单调扩展，特别Phase2 V3达到较高值，不能把正文“consistent overhead”当所有配置完全不变。"
+    },
+    {
+      "id": "arxiv-2026-acalsim-f11",
+      "source_id": "arxiv-2026-acalsim",
+      "figure": "F11",
+      "physical_page": 20,
+      "asset": "assets/arxiv-2026-acalsim-F11.png",
+      "sha256": "00f7045f8a528e3a6de938c955b63b34a2ca0e9dcb0ab84a424ba43b1fab1d36",
+      "width": 1440,
+      "height": 798,
+      "crop_box_pdf_points": [
+        121,
+        89,
+        361,
+        222
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4：V6将过期任务队列本地化以减少lock contention，V1为原对照。图纵轴明确Execution Time (log10(us) / thread)，对数及每线程归一化的具体计算先后未进一步给出；不能直接用显示的纵轴数值求线性加速，也不应声称图等同完整模拟耗时。正文将此局部 profiling与F10(d)、F7/F8整体比较联合支持设计。"
     }
   ],
   "sources": {
@@ -12368,6 +12482,28 @@
       "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "license_evidence_url": "https://arxiv.org/abs/2603.01629v1",
       "reuse_notice": "仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。"
+    },
+    "arxiv-2026-acalsim": {
+      "title": "ACALSim: A Scalable Parallel Simulation Framework for High-Performance System Design Space Exploration",
+      "authors": [
+        "Wei-Fen Lin",
+        "Jen-Chien Chang",
+        "Yen-Po Chen",
+        "Zi-Yi Tai",
+        "Yu-Cheng Chang",
+        "Chia-Pao Chiang",
+        "Yu-Yang Lee",
+        "Yu-Jie Wang"
+      ],
+      "version": "arXiv:2605.22936v1, 21 May 2026, 24-page PDF with PACM MACS Vol.10 No.2 Article28 June2026 header and DOI 10.1145/3805626; last author as printed Yu-Jie Wang",
+      "doi": "10.48550/arXiv.2605.22936",
+      "url": "https://arxiv.org/pdf/2605.22936v1",
+      "bytes": 4194756,
+      "sha256": "0d6bcf0f35e7b12e09f700bbde104e3589be9f59d5913d9777eaecf7f1a2740a",
+      "license_evidence": "Exact v1 abs Rights to this article CC BY 4.0 and PDF p1 explicit CC BY 4.0, owner/authors copyright 2026; F3/F7–F11 checked against charts/captions, no separate third-party attribution. PDF last author Yu-Jie Wang, arXiv listing has Yu-Jie Wan; attribution follows source PDF.",
+      "modifications": "Complete F3/F7–F11 boundary crops at 432dpi, overall caption excluded and panels, legends, axes retained.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
 }

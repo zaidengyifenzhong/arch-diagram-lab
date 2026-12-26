@@ -2,17 +2,17 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **553 张实验原图（89 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **559 张实验原图（90 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-terapool-F14.png" alt="F14(a)各kernel的instruction/stall per cycle构成，(b)双缓冲计算与HBM2E读写timing。" width="240">](experimental-browse.md#browse-time) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-acalsim-F8.png" alt="F8 GPUSim详细内存建模，1–8线程多策略的CPU利用率与完成时间。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2025-occamy-offload-F12.png" alt="F12 AXPY/ATAX在问题大小和簇数变化下的相对误差热图。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/asplos-2025-pccheck-F14.png" alt="OPT-1.3B检查点缓冲容量与p1/p8/p16分块的吞吐折线" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-terapool-F13.png" alt="F13 不同remote Group访问周期配置、操作及指令类型的能量分解；红点为EDP。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-terapool-F9.png" alt="F9 不同目标时钟与HBM2E数据率配置的4MiB读写时间、L2带宽利用率。" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-acalsim-F10.png" alt="F10四面板逐迭代执行时间、Phase1全部线程汇总、Phase2逐迭代、Phase1每线程调度开销。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-acalsim-F11.png" alt="F11 V1/V6在1–8宿主线程下Task Queue Mutex Overhead折线。" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -22,7 +22,7 @@
 - [缩略图：性能、成本](experimental-browse-cost.md)。
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [选图矩阵：更多原图范例](experimental-selection-examples.md)。
-- [时间序列](experimental-time.md)：37 张完整原图。
+- [时间序列](experimental-time.md)：40 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：56 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
@@ -32,7 +32,7 @@
 - [性能、成本与多指标（续）](experimental-cost-continued.md)：57 张完整原图。
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：56 张完整原图。
 - [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
-- [系统性能、通信与硬件开销](experimental-system-performance.md)：13 张完整原图。
+- [系统性能、通信与硬件开销](experimental-system-performance.md)：16 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -239,6 +239,15 @@
 
 <a id="serverlessllm-f9"></a>
 [serverlessllm-f9](experimental-time.md#serverlessllm-f9)
+
+<a id="acalsim-f7"></a>
+[acalsim-f7](experimental-time.md#acalsim-f7)
+
+<a id="acalsim-f8"></a>
+[acalsim-f8](experimental-time.md#acalsim-f8)
+
+<a id="acalsim-f9"></a>
+[acalsim-f9](experimental-time.md#acalsim-f9)
 
 <a id="looppoint-f5"></a>
 [looppoint-f5](experimental-validation.md#looppoint-f5)
@@ -2051,6 +2060,15 @@
 
 <a id="terapool-f14"></a>
 [terapool-f14](experimental-system-performance.md#terapool-f14)
+
+<a id="acalsim-f3"></a>
+[acalsim-f3](experimental-system-performance.md#acalsim-f3)
+
+<a id="acalsim-f10"></a>
+[acalsim-f10](experimental-system-performance.md#acalsim-f10)
+
+<a id="acalsim-f11"></a>
+[acalsim-f11](experimental-system-performance.md#acalsim-f11)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

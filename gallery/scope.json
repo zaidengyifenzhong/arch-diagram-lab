@@ -423,7 +423,12 @@
     "arxiv-2026-terapool-F5-3197664f5a75e831",
     "arxiv-2026-terapool-F6-c7221211bf7770e7",
     "arxiv-2026-terapool-F7-f5cf728d6020c455",
-    "arxiv-2026-terapool-F8-060e75f62cd32276"
+    "arxiv-2026-terapool-F8-060e75f62cd32276",
+    "arxiv-2026-acalsim-F1-07b4cb1843ce51a8",
+    "arxiv-2026-acalsim-F2-858854e879e96b60",
+    "arxiv-2026-acalsim-F4-a17f4cd8949369c1",
+    "arxiv-2026-acalsim-F5-cb742c12127d6bef",
+    "arxiv-2026-acalsim-F6-f20fe85ec70c9ca3"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -462,9 +467,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 99,
-    "entries": 423,
-    "original_figure_entries": 420,
+    "papers": 100,
+    "entries": 428,
+    "original_figure_entries": 425,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -994,6 +999,17 @@
         6,
         7,
         8
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-acalsim",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2,
+        4,
+        5,
+        6
       ]
     }
   ]

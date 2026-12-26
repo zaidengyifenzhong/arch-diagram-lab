@@ -725,3 +725,60 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 比较双因素分布用小倍图和显式相同/不同轴；若尾部压缩，配独立inset且说明内容。 对读同版[checkpoint加载F2](../gallery/papers/arxiv-2024-serverlessllm.md#f2)、[迁移F4](../gallery/papers/arxiv-2024-serverlessllm.md#f4)及[调度器F5](../gallery/papers/arxiv-2024-serverlessllm.md#f5)（已收录原图，附署名许可）。
 
 </details>
+
+<a id="acalsim-f7"></a>
+## 原图卡：ACALSim：DGXSim宿主CPU利用率与完成时间
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F7 不同线程管理器、线程数下的CPU利用率时间序列和各次执行完成点。](../experimental/assets/arxiv-2026-acalsim-F7.png)](../experimental/assets/arxiv-2026-acalsim-F7.png)
+
+**F7，物理 p17，arXiv:2605.22936v1，样本外并行系统仿真框架实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-acalsim.md#acalsim-f7) · [原文](https://arxiv.org/pdf/2605.22936v1#page=17)。
+
+**先看图：** 超过100%的CPU utilization说明目标GPU超负荷了吗？右轴实线能否当成同一次运行的时间变化？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5：DGXSim系统级8GPU配置、1066个SimBase，简化内存，F7为弱扩展实验，问题规模随计算资源变化。散点轨迹读左轴宿主CPU利用率（多核累计百分比可超过100%），而连线上的完成时间圆点须用横轴宿主wall-clock秒与右轴线程数量来读；连线连接不同运行的结束点，不是瞬时线程变化。不同thread manager下利用率与最终耗时不必同步。
+
+**数据 → 画法：** 把资源利用时间序列和不同配置的完成时间放同图时，为两类标记分别定义轴；优先分面避免读者误把连接线当运行轨迹。 对读同版[框架组件F1](../gallery/papers/arxiv-2026-acalsim.md#f1)、[两阶段仿真F2](../gallery/papers/arxiv-2026-acalsim.md#f2)和[系统/设备级模型F6](../gallery/papers/arxiv-2026-acalsim.md#f6)（完整原图，附许可与物理页）。
+
+</details>
+
+<a id="acalsim-f8"></a>
+## 原图卡：ACALSim：GPUSim强扩展下资源利用率瓶颈
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F8 GPUSim详细内存建模，1–8线程多策略的CPU利用率与完成时间。](../experimental/assets/arxiv-2026-acalsim-F8.png)](../experimental/assets/arxiv-2026-acalsim-F8.png)
+
+**F8，物理 p18，arXiv:2605.22936v1，样本外并行系统仿真框架实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-acalsim.md#acalsim-f8) · [原文](https://arxiv.org/pdf/2605.22936v1#page=18)。
+
+**先看图：** 和F7对照，为什么F8增加线程后CPU利用率仍可能不足250%？两图速度比可直接比较吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5：GPUSim使用159个SimBase建模单GPU细粒度内存系统，F8是固定问题的强扩展；F7则是弱扩展且不同系统级模型。详细内存模拟产生更高频事件与包操作，正文指出即使平均约30+个simulator就绪，宿主CPU利用率仍低于250%，缓存与内存争用会抵消并行收益。图的右轴表示线程数，而非目标核数。
+
+**数据 → 画法：** 比较扩展趋势需区分强/弱扩展与目标模型；报告资源利用与实际完成时间，并对可能的资源瓶颈另做验证。 对读同版[框架组件F1](../gallery/papers/arxiv-2026-acalsim.md#f1)、[两阶段仿真F2](../gallery/papers/arxiv-2026-acalsim.md#f2)和[系统/设备级模型F6](../gallery/papers/arxiv-2026-acalsim.md#f6)（完整原图，附许可与物理页）。
+
+</details>
+
+<a id="acalsim-f9"></a>
+## 原图卡：ACALSim：每个模拟迭代的可并行任务数范围
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F9 GPUSim parallelism degree随模拟进程变化，红色Chunk Max、绿色Chunk Min。](../experimental/assets/arxiv-2026-acalsim-F9.png)](../experimental/assets/arxiv-2026-acalsim-F9.png)
+
+**F9，物理 p18，arXiv:2605.22936v1，样本外并行系统仿真框架实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-acalsim.md#acalsim-f9) · [原文](https://arxiv.org/pdf/2605.22936v1#page=18)。
+
+**先看图：** 红线和绿线是两种thread manager的实验结果，还是同一分块内的极值？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5：GPUSim共159个simulator，图中每个节点代表520个模拟周期（横轴标Simulated Cycle），红/绿为chunk max/min并行度。不可将某个图中x读数未经单位确认直接当宿主秒数，也不可用极值范围当误差棒或计算精确平均。该图显示可用并行度并随迭代变化，但可并行任务数不等于实际同时运行的宿主线程数。
+
+**数据 → 画法：** 时间分块的min/max可表示并行潜力上下界；注明确分块宽度和被计数对象，与CPU实际利用率分开。 对读同版[框架组件F1](../gallery/papers/arxiv-2026-acalsim.md#f1)、[两阶段仿真F2](../gallery/papers/arxiv-2026-acalsim.md#f2)和[系统/设备级模型F6](../gallery/papers/arxiv-2026-acalsim.md#f6)（完整原图，附许可与物理页）。
+
+</details>

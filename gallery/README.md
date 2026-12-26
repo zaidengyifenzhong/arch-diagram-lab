@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**99篇 / 423个非实验图示条目（420个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
+**100篇 / 428个非实验图示条目（425个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序与形式定义；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -547,3 +547,8 @@ CPU/GPU处理器与执行构件 · 现代NVIDIA GPU核心及其Accel-sim微架�
 CPU/GPU处理器与执行构件 · 1024核RISC-V共享L1存储集群、三级互连与高带宽主存接口 · 7张
 
 [![F1(a)共享L1/core及本地NoC整体扩容；(b)增加多个集群并由global NoC连接。](assets/arxiv-2026-terapool-F1-47a0f13e8da366d4.png)](papers/arxiv-2026-terapool.md#f1)
+
+## [ACALSim · arXiv v1 · 样本外补充](papers/arxiv-2026-acalsim.md)
+模拟器与仿真平台 · 模块化并行离散事件仿真、线程调度与SST多GPU协同 · 5张
+
+[![F1 SimTop内Thread/TaskManager、共享资源、SimBase模块、SimChannel与SimPort。](assets/arxiv-2026-acalsim-F1-07b4cb1843ce51a8.png)](papers/arxiv-2026-acalsim.md#f1)

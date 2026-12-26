@@ -9497,6 +9497,126 @@
       "paper_notice": "F1/F2/F4–F8为非实验架构／机制原图；F8右侧为零负载层级访问周期的确定性示意，不是随机请求trace或测量分布。F3/F9–F14为独立实验轨，F10是EDA布局布线输出而非制造后芯片照片。14张均已分类。v1记录明确CC BY-NC-SA 4.0；仅非商业用途，改编须同许可。PDF首页有投稿后可能转让版权的提示，不声称与正式期刊PDF一致。",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "reuse_notice": "仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。"
+    },
+    {
+      "id": "arxiv-2026-acalsim-F1-07b4cb1843ce51a8",
+      "asset": "assets/arxiv-2026-acalsim-F1-07b4cb1843ce51a8.png",
+      "paper_id": "arxiv-2026-acalsim",
+      "paper_short": "ACALSim · arXiv v1 · 样本外补充",
+      "paper_title": "ACALSim: A Scalable Parallel Simulation Framework for High-Performance System Design Space Exploration",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "仿真框架组件与宿主线程映射",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1788,
+      "height": 996,
+      "source_url": "https://arxiv.org/pdf/2605.22936v1",
+      "source_page_url": "https://arxiv.org/pdf/2605.22936v1#page=5",
+      "source_version": "arXiv:2605.22936v1, 21 May 2026, 24-page PDF with PACM MACS Vol.10 No.2 Article28 June2026 header; DOI 10.1145/3805626; last author as printed Yu-Jie Wang",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Wei-Fen Lin、Jen-Chien Chang、Yen-Po Chen、Zi-Yi Tai、Yu-Cheng Chang、Chia-Pao Chiang、Yu-Yang Lee、Yu-Jie Wang. ACALSim: A Scalable Parallel Simulation Framework for High-Performance System Design Space Exploration. arXiv:2605.22936v1, 21 May 2026, 24-page PDF with PACM MACS Vol.10 No.2 Article28 June2026 header; DOI 10.1145/3805626; last author as printed Yu-Jie Wang. DOI: https://doi.org/10.48550/arXiv.2605.22936. Source: https://arxiv.org/pdf/2605.22936v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2605.22936v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "F1 SimTop内Thread/TaskManager、共享资源、SimBase模块、SimChannel与SimPort。",
+      "source_note": "§2.1、2.4–2.8：SimTop维护全局模拟时钟、调度和同步；ThreadManager把软件线程映射到宿主硬件线程，TaskManager调度活跃SimBase任务。共享资源含全局时钟、数据、对象复用与trace；通信由SimChannel ping/pong缓冲及SimPort队列表达组件间关系。图是框架内部软件结构，不是A100硬件架构，也不由对象数量推得目标GPU单元数量。",
+      "paper_notice": "F1/F2/F4/F5/F6为非实验原图；F3/F7–F11为独立实验轨。固定v1 24页全11张图已分类；CC BY 4.0声明在源PDF首页及版本页均明确。末位作者按源PDF署名Yu-Jie Wang，arXiv摘要条目拼为Wan。Table 5为原文链接，非原图条目。"
+    },
+    {
+      "id": "arxiv-2026-acalsim-F2-858854e879e96b60",
+      "asset": "assets/arxiv-2026-acalsim-F2-858854e879e96b60.png",
+      "paper_id": "arxiv-2026-acalsim",
+      "paper_short": "ACALSim · arXiv v1 · 样本外补充",
+      "paper_title": "ACALSim: A Scalable Parallel Simulation Framework for High-Performance System Design Space Exploration",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "并行Phase1与串行Phase2的仿真迭代时序",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 1788,
+      "height": 900,
+      "source_url": "https://arxiv.org/pdf/2605.22936v1",
+      "source_page_url": "https://arxiv.org/pdf/2605.22936v1#page=6",
+      "source_version": "arXiv:2605.22936v1, 21 May 2026, 24-page PDF with PACM MACS Vol.10 No.2 Article28 June2026 header; DOI 10.1145/3805626; last author as printed Yu-Jie Wang",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Wei-Fen Lin、Jen-Chien Chang、Yen-Po Chen、Zi-Yi Tai、Yu-Cheng Chang、Chia-Pao Chiang、Yu-Yang Lee、Yu-Jie Wang. ACALSim: A Scalable Parallel Simulation Framework for High-Performance System Design Space Exploration. arXiv:2605.22936v1, 21 May 2026, 24-page PDF with PACM MACS Vol.10 No.2 Article28 June2026 header; DOI 10.1145/3805626; last author as printed Yu-Jie Wang. DOI: https://doi.org/10.48550/arXiv.2605.22936. Source: https://arxiv.org/pdf/2605.22936v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2605.22936v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "F2 SimTop控制线程、SimBase模拟器线程及Phase1/Phase2调用关系。",
+      "source_note": "§2.2–2.3：Phase1活跃simulator并行处理入站channel、事件队列与step；Phase2控制线程在任务暂停后处理端口同步、迭代间更新并推进全局时钟，允许跳越无事件周期。上下示意时间条用于说明执行约束，不带实测时间刻度；不是目标GPU计算pipeline，也不能直接由条长度计算并行速度上限。F10是宿主profiling。",
+      "paper_notice": "F1/F2/F4/F5/F6为非实验原图；F3/F7–F11为独立实验轨。固定v1 24页全11张图已分类；CC BY 4.0声明在源PDF首页及版本页均明确。末位作者按源PDF署名Yu-Jie Wang，arXiv摘要条目拼为Wan。Table 5为原文链接，非原图条目。"
+    },
+    {
+      "id": "arxiv-2026-acalsim-F4-a17f4cd8949369c1",
+      "asset": "assets/arxiv-2026-acalsim-F4-a17f4cd8949369c1.png",
+      "paper_id": "arxiv-2026-acalsim",
+      "paper_short": "ACALSim · arXiv v1 · 样本外补充",
+      "paper_title": "ACALSim: A Scalable Parallel Simulation Framework for High-Performance System Design Space Exploration",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "SST系统级协调与每GPU独立ACALSim进程的混合仿真",
+      "category": "非实验图",
+      "pdf_page": 13,
+      "width": 1692,
+      "height": 1878,
+      "source_url": "https://arxiv.org/pdf/2605.22936v1",
+      "source_page_url": "https://arxiv.org/pdf/2605.22936v1#page=13",
+      "source_version": "arXiv:2605.22936v1, 21 May 2026, 24-page PDF with PACM MACS Vol.10 No.2 Article28 June2026 header; DOI 10.1145/3805626; last author as printed Yu-Jie Wang",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Wei-Fen Lin、Jen-Chien Chang、Yen-Po Chen、Zi-Yi Tai、Yu-Cheng Chang、Chia-Pao Chiang、Yu-Yang Lee、Yu-Jie Wang. ACALSim: A Scalable Parallel Simulation Framework for High-Performance System Design Space Exploration. arXiv:2605.22936v1, 21 May 2026, 24-page PDF with PACM MACS Vol.10 No.2 Article28 June2026 header; DOI 10.1145/3805626; last author as printed Yu-Jie Wang. DOI: https://doi.org/10.48550/arXiv.2605.22936. Source: https://arxiv.org/pdf/2605.22936v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2605.22936v1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "F4 SST HostScheduler、GPUDeviceComponent和NVLink端口连接四个独立A100 ACALSim进程。",
+      "source_note": "§2.10、4：上方SST进程协调job分布与系统级互连，GPUDeviceComponent封装作业口、NVLink端口，图中的NVLink表达被模拟GPU间通信；下方四个独立ACALSim A100进程负责单设备的时序模型与周期级执行，TCP为跨软件进程的控制/数据交换接口。图不证明宿主有四块物理A100，也不证明模型对任意负载周期准确。",
+      "paper_notice": "F1/F2/F4/F5/F6为非实验原图；F3/F7–F11为独立实验轨。固定v1 24页全11张图已分类；CC BY 4.0声明在源PDF首页及版本页均明确。末位作者按源PDF署名Yu-Jie Wang，arXiv摘要条目拼为Wan。Table 5为原文链接，非原图条目。"
+    },
+    {
+      "id": "arxiv-2026-acalsim-F5-cb742c12127d6bef",
+      "asset": "assets/arxiv-2026-acalsim-F5-cb742c12127d6bef.png",
+      "paper_id": "arxiv-2026-acalsim",
+      "paper_short": "ACALSim · arXiv v1 · 样本外补充",
+      "paper_title": "ACALSim: A Scalable Parallel Simulation Framework for High-Performance System Design Space Exploration",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "两个SST rank上的四GPU模型部署",
+      "category": "非实验图",
+      "pdf_page": 14,
+      "width": 1692,
+      "height": 1698,
+      "source_url": "https://arxiv.org/pdf/2605.22936v1",
+      "source_page_url": "https://arxiv.org/pdf/2605.22936v1#page=14",
+      "source_version": "arXiv:2605.22936v1, 21 May 2026, 24-page PDF with PACM MACS Vol.10 No.2 Article28 June2026 header; DOI 10.1145/3805626; last author as printed Yu-Jie Wang",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Wei-Fen Lin、Jen-Chien Chang、Yen-Po Chen、Zi-Yi Tai、Yu-Cheng Chang、Chia-Pao Chiang、Yu-Yang Lee、Yu-Jie Wang. ACALSim: A Scalable Parallel Simulation Framework for High-Performance System Design Space Exploration. arXiv:2605.22936v1, 21 May 2026, 24-page PDF with PACM MACS Vol.10 No.2 Article28 June2026 header; DOI 10.1145/3805626; last author as printed Yu-Jie Wang. DOI: https://doi.org/10.48550/arXiv.2605.22936. Source: https://arxiv.org/pdf/2605.22936v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2605.22936v1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "F5 外部workload coordinator通过TCP连接两rank，每rank内两GPU及跨rank NVLink模型。",
+      "source_note": "§4：示例将4个GPU模型分配到2个SST rank（各2 GPU），外部协调进程进行全局任务分布和流水/张量并行调度。图上的TCP是宿主通信端点，目标跨rank的NVLink由SST link表达模拟通信，rank分配不等于目标机器新拓扑。2rank/4GPU只是部署示例，不是扩展上限或实际物理GPU数量。",
+      "paper_notice": "F1/F2/F4/F5/F6为非实验原图；F3/F7–F11为独立实验轨。固定v1 24页全11张图已分类；CC BY 4.0声明在源PDF首页及版本页均明确。末位作者按源PDF署名Yu-Jie Wang，arXiv摘要条目拼为Wan。Table 5为原文链接，非原图条目。"
+    },
+    {
+      "id": "arxiv-2026-acalsim-F6-f20fe85ec70c9ca3",
+      "asset": "assets/arxiv-2026-acalsim-F6-f20fe85ec70c9ca3.png",
+      "paper_id": "arxiv-2026-acalsim",
+      "paper_short": "ACALSim · arXiv v1 · 样本外补充",
+      "paper_title": "ACALSim: A Scalable Parallel Simulation Framework for High-Performance System Design Space Exploration",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "NVSim模型套件中的系统、设备与warp图模型",
+      "category": "非实验图",
+      "pdf_page": 17,
+      "width": 1692,
+      "height": 1062,
+      "source_url": "https://arxiv.org/pdf/2605.22936v1",
+      "source_page_url": "https://arxiv.org/pdf/2605.22936v1#page=17",
+      "source_version": "arXiv:2605.22936v1, 21 May 2026, 24-page PDF with PACM MACS Vol.10 No.2 Article28 June2026 header; DOI 10.1145/3805626; last author as printed Yu-Jie Wang",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 6 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Wei-Fen Lin、Jen-Chien Chang、Yen-Po Chen、Zi-Yi Tai、Yu-Cheng Chang、Chia-Pao Chiang、Yu-Yang Lee、Yu-Jie Wang. ACALSim: A Scalable Parallel Simulation Framework for High-Performance System Design Space Exploration. arXiv:2605.22936v1, 21 May 2026, 24-page PDF with PACM MACS Vol.10 No.2 Article28 June2026 header; DOI 10.1145/3805626; last author as printed Yu-Jie Wang. DOI: https://doi.org/10.48550/arXiv.2605.22936. Source: https://arxiv.org/pdf/2605.22936v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2605.22936v1. Complete Figure 6 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "F6 HostCPU的model/kernel graph调度、GPUSim中的GPC/SM互连及HBM、SM级threadblock/warp调度和计算/存储资源。",
+      "source_note": "§5：NVSim为基于框架的教学/分析模型套件，保留Hopper相关的带宽、互连延迟及计算资源利用等特征，省略复杂细节。左侧HostCPU调度model graph，中间GPUSim模拟设备GPC与内存互连，右侧放大threadblock/warp scheduler、SM resource manager及SMEM/register/CUDA/Tensor/LSU/TMA抽象。红色graph为软件模型工作组织，不是物理硬件单元连线。正文对单设备场景使用NVSim/GPUSim两名称；不由图推断两个独立硬件型号。",
+      "paper_notice": "F1/F2/F4/F5/F6为非实验原图；F3/F7–F11为独立实验轨。固定v1 24页全11张图已分类；CC BY 4.0声明在源PDF首页及版本页均明确。末位作者按源PDF署名Yu-Jie Wang，arXiv摘要条目拼为Wan。Table 5为原文链接，非原图条目。"
     }
   ],
   "paper_objects": [
@@ -9994,6 +10114,11 @@
       "paper_id": "arxiv-2026-terapool",
       "object_group": "CPU/GPU处理器与执行构件",
       "specific_object": "1024核RISC-V共享L1存储集群、三级互连与高带宽主存接口"
+    },
+    {
+      "paper_id": "arxiv-2026-acalsim",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "模块化并行离散事件仿真、线程调度与SST多GPU协同"
     }
   ],
   "reading_guides": [
@@ -13947,7 +14072,52 @@
           "url": "https://arxiv.org/pdf/2603.01629v1#page=8"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-acalsim",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "模块化并行离散事件仿真、线程调度与SST多GPU协同",
+      "conditional_design_advice": "框架软件对象图、宿主线程/进程部署及目标设备资源层级需要不同的边界；用两阶段事件流程解释确定性，并从实验区分宿主速度与目标周期精度。",
+      "this_paper_figure_sequence": "F1框架总览 → F2两阶段执行 → F3宿主thread manager实验 → F4混合多GPU模型 → F5多rank部署 → F6 NVSim系统级模型 → F7/F8宿主资源利用/扩展 → F9并行潜力 → F10/F11 profiling",
+      "source_ambiguity_or_scope": "F1/F2/F4/F5/F6为非实验原图；F3/F7–F11为独立实验轨。固定v1 24页全11张图已分类；CC BY 4.0声明在源PDF首页及版本页均明确。末位作者按源PDF署名Yu-Jie Wang，arXiv摘要条目拼为Wan。Table 5为原文链接，非原图条目。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2605.22936v1#page=5"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://arxiv.org/pdf/2605.22936v1#page=6"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            13
+          ],
+          "url": "https://arxiv.org/pdf/2605.22936v1#page=13"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            14
+          ],
+          "url": "https://arxiv.org/pdf/2605.22936v1#page=14"
+        },
+        {
+          "figure_id": "F6",
+          "pdf_pages": [
+            17
+          ],
+          "url": "https://arxiv.org/pdf/2605.22936v1#page=17"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录99篇论文的423个非实验图示条目（420个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／225条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool 共55篇／198条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录100篇论文的428个非实验图示条目（425个原图条目及3个机制子区域／非整图）。其中固定100篇样本为44篇／225条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim 共56篇／203条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

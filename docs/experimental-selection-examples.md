@@ -266,3 +266,9 @@
 | TeraPool：多层面积分解与父级分母 | 分层构成图用明确父子关系和绝对面积标签；如需整系统占比，逐级换算到同一总面积分母。 | [TeraPool F12](experimental-system-performance.md#terapool-f12) |
 | TeraPool：每指令能源构成与延迟相关EDP | 能量与EDP分别标轴，并注明评价单位、工况和操作类别；不要将单位指令指标当整任务指标。 | [TeraPool F13](experimental-system-performance.md#terapool-f13) |
 | TeraPool：核周期构成与双缓冲计算/传输重叠 | 上栏周期构成用100%堆叠条，下栏重叠关系用阶段时间轴；明确分母、批次与是否有重叠。 | [TeraPool F14](experimental-system-performance.md#terapool-f14) |
+| ACALSim：固定流量与目标组件数量的调度耗时 | 组件规模扫描应明确固定业务量与资源数；若比较误差条，必须给重复次数和统计含义。 | [ACALSim F3](experimental-system-performance.md#acalsim-f3) |
+| ACALSim：DGXSim宿主CPU利用率与完成时间 | 把资源利用时间序列和不同配置的完成时间放同图时，为两类标记分别定义轴；优先分面避免读者误把连接线当运行轨迹。 | [ACALSim F7](experimental-time.md#acalsim-f7) |
+| ACALSim：GPUSim强扩展下资源利用率瓶颈 | 比较扩展趋势需区分强/弱扩展与目标模型；报告资源利用与实际完成时间，并对可能的资源瓶颈另做验证。 | [ACALSim F8](experimental-time.md#acalsim-f8) |
+| ACALSim：每个模拟迭代的可并行任务数范围 | 时间分块的min/max可表示并行潜力上下界；注明确分块宽度和被计数对象，与CPU实际利用率分开。 | [ACALSim F9](experimental-time.md#acalsim-f9) |
+| ACALSim：逐层展开两阶段与调度开销的profiling | 多级profiling图保留每张子图的统计对象（每迭代/每线程/线程求和），使用标注解释何者是整体及子分解。 | [ACALSim F10](experimental-system-performance.md#acalsim-f10) |
+| ACALSim：本地任务队列与mutex开销的线程扫描 | 对数指标显式写变换公式、单位和每线程归一化顺序；若希望读者得到速度比，同时给原始单位或报告比值。 | [ACALSim F11](experimental-system-performance.md#acalsim-f11) |

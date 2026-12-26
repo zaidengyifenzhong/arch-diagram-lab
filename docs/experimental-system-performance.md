@@ -250,3 +250,60 @@
 **数据 → 画法：** 上栏周期构成用100%堆叠条，下栏重叠关系用阶段时间轴；明确分母、批次与是否有重叠。 对读同版[分层Cluster F6](../gallery/papers/arxiv-2026-terapool.md#f6)与[高带宽内存接口 F7](../gallery/papers/arxiv-2026-terapool.md#f7)（原图、署名及物理页）。
 
 </details>
+
+<a id="acalsim-f3"></a>
+## 原图卡：ACALSim：固定流量与目标组件数量的调度耗时
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F3 PE数量扫描下thread pooling与simple thread manager的宿主仿真总时间。](../experimental/assets/arxiv-2026-acalsim-F3.png)](../experimental/assets/arxiv-2026-acalsim-F3.png)
+
+**F3，物理 p8，arXiv:2605.22936v1，样本外并行系统仿真框架实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-acalsim.md#acalsim-f3) · [原文](https://arxiv.org/pdf/2605.22936v1#page=8)。
+
+**先看图：** PE数量增加是否同时增大了总模拟业务量？误差条是什么统计量？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.8：mesh NoC的PE网格与共享cache/内存，固定注入总流量而增加PE数量，使工作分散到更多simulator。纵轴宿主执行模拟的总秒数，不是目标PE的运行周期。两种方式均只在Phase1运行活跃simulator；pool方式以宿主线程池减小频繁切换开销，简单方式每simulator一个线程。误差条显示但图注未定义统计量或重复数，不能擅称95%置信区间。
+
+**数据 → 画法：** 组件规模扫描应明确固定业务量与资源数；若比较误差条，必须给重复次数和统计含义。 对读同版[框架组件F1](../gallery/papers/arxiv-2026-acalsim.md#f1)、[两阶段仿真F2](../gallery/papers/arxiv-2026-acalsim.md#f2)和[系统/设备级模型F6](../gallery/papers/arxiv-2026-acalsim.md#f6)（完整原图，附许可与物理页）。
+
+</details>
+
+<a id="acalsim-f10"></a>
+## 原图卡：ACALSim：逐层展开两阶段与调度开销的profiling
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F10四面板逐迭代执行时间、Phase1全部线程汇总、Phase2逐迭代、Phase1每线程调度开销。](../experimental/assets/arxiv-2026-acalsim-F10.png)](../experimental/assets/arxiv-2026-acalsim-F10.png)
+
+**F10，物理 p19，arXiv:2605.22936v1，样本外并行系统仿真框架实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-acalsim.md#acalsim-f10) · [原文](https://arxiv.org/pdf/2605.22936v1#page=19)。
+
+**先看图：** 四幅图的时间都标μs，能否将它们相加作为一个迭代的运行时间？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3/5.4：F10(a)按iteration给总体Phase1/Phase2；(b)为Phase1 all threads汇总执行/空闲/调度开销；(c)按iteration给Phase2内部更新；(d)每线程Phase1调度费用。层级与统计对象不同，(b)线程间重叠部分不能当作wall-clock、(d)是(a)中部分原因而非额外总时长。图中16线程一些版本存在非单调扩展，特别Phase2 V3达到较高值，不能把正文“consistent overhead”当所有配置完全不变。
+
+**数据 → 画法：** 多级profiling图保留每张子图的统计对象（每迭代/每线程/线程求和），使用标注解释何者是整体及子分解。 对读同版[框架组件F1](../gallery/papers/arxiv-2026-acalsim.md#f1)、[两阶段仿真F2](../gallery/papers/arxiv-2026-acalsim.md#f2)和[系统/设备级模型F6](../gallery/papers/arxiv-2026-acalsim.md#f6)（完整原图，附许可与物理页）。
+
+</details>
+
+<a id="acalsim-f11"></a>
+## 原图卡：ACALSim：本地任务队列与mutex开销的线程扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![F11 V1/V6在1–8宿主线程下Task Queue Mutex Overhead折线。](../experimental/assets/arxiv-2026-acalsim-F11.png)](../experimental/assets/arxiv-2026-acalsim-F11.png)
+
+**F11，物理 p20，arXiv:2605.22936v1，样本外并行系统仿真框架实验轨。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-acalsim.md#acalsim-f11) · [原文](https://arxiv.org/pdf/2605.22936v1#page=20)。
+
+**先看图：** 纵轴数字8和6.5能否直接用8/6.5算开销倍数？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.4：V6将过期任务队列本地化以减少lock contention，V1为原对照。图纵轴明确Execution Time (log10(us) / thread)，对数及每线程归一化的具体计算先后未进一步给出；不能直接用显示的纵轴数值求线性加速，也不应声称图等同完整模拟耗时。正文将此局部 profiling与F10(d)、F7/F8整体比较联合支持设计。
+
+**数据 → 画法：** 对数指标显式写变换公式、单位和每线程归一化顺序；若希望读者得到速度比，同时给原始单位或报告比值。 对读同版[框架组件F1](../gallery/papers/arxiv-2026-acalsim.md#f1)、[两阶段仿真F2](../gallery/papers/arxiv-2026-acalsim.md#f2)和[系统/设备级模型F6](../gallery/papers/arxiv-2026-acalsim.md#f6)（完整原图，附许可与物理页）。
+
+</details>

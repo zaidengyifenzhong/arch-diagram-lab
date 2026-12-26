@@ -341,5 +341,6 @@
   "hydra-llc-bypass": "docs/design-data-paths.md#hydra-llc-bypass",
   "serverlessllm-storage-and-migration": "docs/design-data-paths.md#serverlessllm-storage-and-migration",
   "occamy-offload-from-topology-to-phases": "docs/design-data-paths.md#occamy-offload-from-topology-to-phases",
-  "terapool-shared-l1-and-hbm": "docs/design-data-paths.md#terapool-shared-l1-and-hbm"
+  "terapool-shared-l1-and-hbm": "docs/design-data-paths.md#terapool-shared-l1-and-hbm",
+  "acalsim-framework-vs-target": "docs/design-simulators.md#acalsim-framework-vs-target"
 }

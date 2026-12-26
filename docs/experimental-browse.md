@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **553 张实验原图（89 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **559 张实验原图（90 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **ACALSim：GPUSim强扩展下资源利用率瓶颈**<br>[<img src="../experimental/assets/arxiv-2026-acalsim-F8.png" alt="F8 GPUSim详细内存建模，1–8线程多策略的CPU利用率与完成时间。" width="260">](../experimental/assets/arxiv-2026-acalsim-F8.png)<br>[读法](experimental-time.md#acalsim-f8) · [署名](../experimental/credits-arxiv-2026-acalsim.md#acalsim-f8) | 比较扩展趋势需区分强/弱扩展与目标模型；报告资源利用与实际完成时间，并对可能的资源瓶颈另做验证。 |
+| **ACALSim：DGXSim宿主CPU利用率与完成时间**<br>[<img src="../experimental/assets/arxiv-2026-acalsim-F7.png" alt="F7 不同线程管理器、线程数下的CPU利用率时间序列和各次执行完成点。" width="260">](../experimental/assets/arxiv-2026-acalsim-F7.png)<br>[读法](experimental-time.md#acalsim-f7) · [署名](../experimental/credits-arxiv-2026-acalsim.md#acalsim-f7) | 把资源利用时间序列和不同配置的完成时间放同图时，为两类标记分别定义轴；优先分面避免读者误把连接线当运行轨迹。 |
 | **TeraPool：核周期构成与双缓冲计算/传输重叠**<br>[<img src="../experimental/assets/arxiv-2026-terapool-F14.png" alt="F14(a)各kernel的instruction/stall per cycle构成，(b)双缓冲计算与HBM2E读写timing。" width="260">](../experimental/assets/arxiv-2026-terapool-F14.png)<br>[读法](experimental-system-performance.md#terapool-f14) · [署名](../experimental/credits-arxiv-2026-terapool.md#terapool-f14) | 上栏周期构成用100%堆叠条，下栏重叠关系用阶段时间轴；明确分母、批次与是否有重叠。 |
 | **ServerlessLLM：模型尺寸与数据集双因素下的CDF**<br>[<img src="../experimental/assets/arxiv-2024-serverlessllm-F9.png" alt="F9 OPT-13B/30B分别在GSM8K及ShareGPT下的四个CDF。" width="260">](../experimental/assets/arxiv-2024-serverlessllm-F9.png)<br>[读法](experimental-time.md#serverlessllm-f9) · [署名](../experimental/credits-arxiv-2024-serverlessllm.md#serverlessllm-f9) | 比较双因素分布用小倍图和显式相同/不同轴；若尾部压缩，配独立inset且说明内容。 |
 | **ServerlessLLM：负载扫描的时延CDF及超时分母**<br>[<img src="../experimental/assets/arxiv-2024-serverlessllm-F8.png" alt="F8 OPT-6.7B在GSM8K/ShareGPT与0.2/0.8/1.4 RPS下的六个CDF。" width="260">](../experimental/assets/arxiv-2024-serverlessllm-F8.png)<br>[读法](experimental-time.md#serverlessllm-f8) · [署名](../experimental/credits-arxiv-2024-serverlessllm.md#serverlessllm-f8) | CDF小倍图用于比较分布与尾部；同阈值/分位数读数先确认单位、刻度、样本纳入规则和超时处理。 |

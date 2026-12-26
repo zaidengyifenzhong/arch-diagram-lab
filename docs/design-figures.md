@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **125 个案例、322 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **126 个案例、327 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -15,7 +15,7 @@
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-terapool-F4-dabe145853cb693d.png" alt="F4 FP子系统与Snitch core、scoreboard、out-of-order LSU transaction table的连接。" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2024-serverlessllm-F5-e402c72c07becb8f.png" alt="F5 controller中router、两类时间估计器、server task queues、可靠KV状态与三台目标服务器。" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2025-occamy-offload-F3-b3566b39c99a4088.png" alt="F3 2簇Occamy 19条hart轨道，A–I阶段及虚线中断延迟、红色barrier。" width="240">](design-browse-runtime.md#browse-state-cards) |
-| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2025-parallel-gpu-F2-746c6b7191b6fdd7.png" alt="F2多SM与互连、含两子分区的memory partition及VRAM；红色轮廓圈选SM。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
+| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-acalsim-F1-07b4cb1843ce51a8.png" alt="F1 SimTop内Thread/TaskManager、共享资源、SimBase模块、SimChannel与SimPort。" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
@@ -24,6 +24,7 @@
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
 - [数据表示、存储层次与处理路径](design-data-paths.md)：61 张完整原图卡。
+- [仿真框架、目标模型与执行平台](design-simulators.md)：5 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [读图练习](exercises.md)
 
@@ -1061,3 +1062,6 @@
 
 <a id="terapool-shared-l1-and-hbm"></a>
 [terapool-shared-l1-and-hbm](design-data-paths.md#terapool-shared-l1-and-hbm)
+
+<a id="acalsim-framework-vs-target"></a>
+[acalsim-framework-vs-target](design-simulators.md#acalsim-framework-vs-target)

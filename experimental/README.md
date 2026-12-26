@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 89 篇、553 张实验原图：其中固定样本论文 38 篇／274 张，样本外 51 篇／279 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的八十九份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 90 篇、559 张实验原图：其中固定样本论文 38 篇／274 张，样本外 52 篇／285 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的九十份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -101,6 +101,7 @@
 | [ServerlessLLM: Low-Latency Serverless Inference for Large Language Models](credits-arxiv-2024-serverlessllm.md) | 7 |
 | [Taming Offload Overheads in a Massively Parallel Open-Source RISC-V MPSoC: Analysis and Optimization](credits-arxiv-2025-occamy-offload.md) | 6 |
 | [TeraPool: A Physical Design Aware, 1024 RISC-V Cores Shared-L1-Memory Scaled-up Cluster Design with High Bandwidth Main Memory Link](credits-arxiv-2026-terapool.md) | 7 |
+| [ACALSim: A Scalable Parallel Simulation Framework for High-Performance System Design Space Exploration](credits-arxiv-2026-acalsim.md) | 6 |
 
 ## 图号索引（兼容原有链接）
 
@@ -1943,3 +1944,23 @@
 
 <a id="terapool-f14"></a>
 - [F14 · 物理 p11](credits-arxiv-2026-terapool.md#terapool-f14)
+
+### [ACALSim: A Scalable Parallel Simulation Framework for High-Performance System Design Space Exploration](credits-arxiv-2026-acalsim.md)
+
+<a id="acalsim-f3"></a>
+- [F3 · 物理 p8](credits-arxiv-2026-acalsim.md#acalsim-f3)
+
+<a id="acalsim-f7"></a>
+- [F7 · 物理 p17](credits-arxiv-2026-acalsim.md#acalsim-f7)
+
+<a id="acalsim-f8"></a>
+- [F8 · 物理 p18](credits-arxiv-2026-acalsim.md#acalsim-f8)
+
+<a id="acalsim-f9"></a>
+- [F9 · 物理 p18](credits-arxiv-2026-acalsim.md#acalsim-f9)
+
+<a id="acalsim-f10"></a>
+- [F10 · 物理 p19](credits-arxiv-2026-acalsim.md#acalsim-f10)
+
+<a id="acalsim-f11"></a>
+- [F11 · 物理 p20](credits-arxiv-2026-acalsim.md#acalsim-f11)
