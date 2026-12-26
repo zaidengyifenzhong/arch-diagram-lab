@@ -38,6 +38,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'arxiv-2026-fedsim': '模拟器与仿真平台',
     'arxiv-2026-qtss': '运行时与调度系统',
     'arxiv-2026-tensorbridge': '矩阵与张量计算内核',
+    'arxiv-2026-agentfs': '文件、存储与缓存软件',
     'arxiv-2026-naviq': '模拟器与仿真平台',
     'arxiv-2026-gem5-cimd': '模拟器与仿真平台',
     'arxiv-2025-mass-ladder': '互连、网络接口与数据通路',

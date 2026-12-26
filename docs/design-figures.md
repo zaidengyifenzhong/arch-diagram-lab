@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **145 个案例、390 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **146 个案例、394 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -13,14 +13,14 @@
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2026-tensorbridge-F3-19d187e5149da468.png" alt="GEMM tile到CTA、SM和载入、反量化、MMA三级" width="240">](design-browse.md#browse-hardware-tool) |
 | [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-tensorbridge-F5-a38d3667ed242cf3.png" alt="原编码FPMA可能溢出与预折叠scale的位域对比" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-tensorbridge-F4-a7e99b4e74d4a87d.png" alt="Marlin、LiquidGEMM与CUTLASS反量化及MMA的三条路径" width="240">](design-browse.md#browse-flow) |
-| [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-naviq-F3-66f04f0b072db5a8.png" alt="RTL输入经Verilator编译、设计AST解析、层级信息和C++ shim生成，Gem5 build flow产生模拟器可执行文件" width="240">](design-browse-runtime.md#browse-software-cards) |
-| [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-foldsim-F6-198e732f868fe281.png" alt="VM manager、paged registers和HBM memory rows、宿主周期内分页预取及延迟气泡" width="240">](design-browse-runtime.md#browse-state-cards) |
+| [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-agentfs-F1-b04430f38ed611cf.png" alt="RL rollout与迭代编码两种有状态沙箱生命周期" width="240">](design-browse-runtime.md#browse-software-cards) |
+| [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-agentfs-F5-ed758c1538c273b6.png" alt="不可变前缀、追加区域、未提交尾部及32字节版本seal头" width="240">](design-browse-runtime.md#browse-state-cards) |
 | [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-fedsim-F1-6a35dd4a0d8adcb7.png" alt="实验配置、协议层、Ray工作池、评价围绕离散事件调度器" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
 - [系统边界、协议与资源表示](design-systems.md)：65 张完整原图卡。
-- [系统边界、协议与资源表示（续）](design-systems-continued.md)：9 张完整原图卡。
+- [系统边界、协议与资源表示（续）](design-systems-continued.md)：13 张完整原图卡。
 - [硬件组织、接口与工作划分](design-organization.md)：67 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
@@ -311,6 +311,9 @@
 
 <a id="case-qtss"></a>
 [case-qtss](design-systems-continued.md#case-qtss)
+
+<a id="case-agentfs"></a>
+[case-agentfs](design-systems-continued.md#case-agentfs)
 
 <a id="hardware-vs-tool"></a>
 [hardware-vs-tool](design-organization.md#hardware-vs-tool)

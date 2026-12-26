@@ -236,3 +236,8 @@
 | TensorBridge：离线 output-token 吞吐随批量变化 | 用批量扫描折线展示不同负载区间；对不同模型保留实际单位与独立纵轴，绝对吞吐和相对增益分开标明。 | [TensorBridge F12](experimental-system-performance-continued.md#tensorbridge-f12) |
 | TensorBridge：在线供给请求率与持续吞吐 | 供给负载作横轴、实际完成吞吐作纵轴，折线显示饱和点；若主张 SLO，应另画请求级联合达标率或延迟随负载曲线。 | [TensorBridge F13](experimental-system-performance-continued.md#tensorbridge-f13) |
 | TensorBridge：Prefill 与 Decode 的管线利用率消融 | 分组柱比较各资源独立利用率，颜色区分实际消融项；不同 regime 以分面和明确形状标明，避免用百分比堆叠混淆重叠。 | [TensorBridge F14](experimental-system-performance-continued.md#tensorbridge-f14) |
+| AgentFS：准入成本与镜像层复用的动机证据 | 动机页把时间分解、受控参数扫描、数据分布并排，维持独立单位及分母，说明测试层级。 | [AgentFS F2](experimental-system-performance-continued.md#agentfs-f2) |
+| AgentFS：并发耐久争用与历史深度扫描 | 分别画并发和历史深度敏感性，失败点标为不可用而不是填高延迟；保留真实单位、归一化基准与面板差异。 | [AgentFS F3](experimental-system-performance-continued.md#agentfs-f3) |
+| AgentFS：六类负载的实时MicroVM准入并发扫描 | 数量级相差大的吞吐柱可断轴，但需清楚标记并读刻度，不按可见柱高比计算；区分实测速率与推导总时长。 | [AgentFS F7](experimental-system-performance-continued.md#agentfs-f7) |
+| AgentFS：空存储准入过程的四轨迹 | 同一个过程的多种指标共享进度轴并上下对齐；用消融追踪资源、时延和速率，横轴不标作时间。 | [AgentFS F8](experimental-system-performance-continued.md#agentfs-f8) |
+| AgentFS：双试验平台的并发checkpoint吞吐与尾延迟 | 采用平台×指标矩阵小倍图，同时看吞吐与尾延迟；消融用线型，干扰条件用专门标记，不能跨平台直接计算优化倍率。 | [AgentFS F9](experimental-system-performance-continued.md#agentfs-f9) |

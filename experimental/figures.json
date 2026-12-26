@@ -13079,6 +13079,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.5 的 prefill GEMM(4096,24576,4096) 中完整内核 TC 活动78.8%、ALU 活动36.8% 可重叠，各分母为本资源峰值，不能堆成115.6%。恢复普通调度 TC74.4%，去预交错布局 TC61.7%、ALU44%。decode GEMM(16,8192,28672) TC活动7.1%；132个SM仅64个输出 tile，去掉 Stream-K 后 DRAM利用率从58.8%降到36.5%，同形状 CUTLASS W4A8 39.7% 是正文另述、非本图曲线。每面板仅选择一个代表形状，不支持所有负载的因果量级。"
+    },
+    {
+      "id": "arxiv-2026-agentfs-f2",
+      "source_id": "arxiv-2026-agentfs",
+      "figure": "F2",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-agentfs-F2.png",
+      "sha256": "f3403dcae58006a0ea003b8d2eba5315c1d5c9b3830f17b71bfd5ae4fdd8e6b3",
+      "width": 1452,
+      "height": 798,
+      "crop_box_pdf_points": [
+        54,
+        278,
+        296,
+        411
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.3、F2(a1) 每批1、4、6冷启动的两个堆叠柱依次Kuasar virtiofs及本地Firecracker ext4，分解 import/unpack/launch/mkfs，单位秒；(a2) 固定64MiB，仅改变文件数64/1k/16k，比较 buffered 与 syncfs 后的毫秒对数轴；(b) 六个suite按唯一/重复压缩字节堆叠、单位GiB。SWE-bench Verified 73.5%重复、MLAgentBench 82.0%，R2E-Gym 4.6%为文本报告；不是缓存命中率。§4.1 Testbed A 为i9-14900K与本地NVMe，100k准入suite按510公开manifest的统计构造镜像，不是直接运行510个原始镜像。"
+    },
+    {
+      "id": "arxiv-2026-agentfs-f3",
+      "source_id": "arxiv-2026-agentfs",
+      "figure": "F3",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-agentfs-F3.png",
+      "sha256": "f985029520faf9cdcc6617c2cea180ddc0a2b45f4f4cab660a64736db5d258da",
+      "width": 1452,
+      "height": 630,
+      "crop_box_pdf_points": [
+        317,
+        271,
+        559,
+        376
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F3左面板画耐久checkpoint p99（1MiB/turn，C=1–64，log ms），§2.3 由C=1到64，DeltaFS 8.5→64ms、Btrfs 9.4ms→1.6s、XFS20ms→6.5s；各自倍率7.5/173/325×。右面板为600文件stat查找延迟，随版本深度相对自身浅层归一化，OverlayFS到深层升3.54×，D≈100有mount失败叉号，不应将该点当测量值；DeltaFS升2.24×。图内标(c)/(d)，总图注称(a)/(b)，按左右实际内容读。"
+    },
+    {
+      "id": "arxiv-2026-agentfs-f7",
+      "source_id": "arxiv-2026-agentfs",
+      "figure": "F7",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-agentfs-F7.png",
+      "sha256": "10b19e367fdeec57bcddefc155da3baaa0978efda28c1e8eca0b1ee1001cb6ed",
+      "width": 3036,
+      "height": 1122,
+      "crop_box_pdf_points": [
+        54,
+        74,
+        560,
+        261
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2 Testbed B为双Kunpeng 950（384逻辑CPU、1TiB、21TiB LVM ext4）；多批实际KVM启动、验证可写Guest，以稳态实测吞吐推导100k完成时间，并非每柱完整实跑100k。B=8–256，F7每面板有断轴与不同取值范围；B=256 AgentFS两VMM跨suite 96.3k–196.3k VMs/h，约0.51–1.04h/100k，Nydus分母1.59–8.30×。§4.1 镜像根据公开manifest统计构建。与F8仅storage/runtime-pool无VMM不同。"
+    },
+    {
+      "id": "arxiv-2026-agentfs-f8",
+      "source_id": "arxiv-2026-agentfs",
+      "figure": "F8",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-agentfs-F8.png",
+      "sha256": "f90e9f8949a824ed10e2f84da59016924e2d98073f936cdbfbd822bb26096faf",
+      "width": 1446,
+      "height": 1656,
+      "crop_box_pdf_points": [
+        53,
+        71,
+        294,
+        347
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2 F8是100,096沙箱流的起始10,240个、96 unique bases、B=256、Testbed B，横轴已完成沙箱（千），不含VMM启动。四轨分别cold miss比例、log disk累计量、median task latency与pool throughput；约6.9k任务吸收完初始cold base，全文100,096 storage任务7.61min、789.7k/h全程平均、warm稳态1.2–1.35M/h。去共享层或ShardGroupWal改变曲线；与F7 live KVM 吞吐不是同一口径。不能从进度轴推断等时间间距。"
+    },
+    {
+      "id": "arxiv-2026-agentfs-f9",
+      "source_id": "arxiv-2026-agentfs",
+      "figure": "F9",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-agentfs-F9.png",
+      "sha256": "b81e12b0ee7d858b4e4309fb2511b29bef32fcf7c0d15928c37d3adac15ff28c",
+      "width": 1458,
+      "height": 1212,
+      "crop_box_pdf_points": [
+        317,
+        205,
+        560,
+        407
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F9是每turn 1MiB的耐久checkpoint。Testbed B（集群磁盘阵列，C=1–256）与A（本地NVMe，C=1–64，且额外x86-only DeltaFS）是不同硬件和基线集合；§4.3 B端 C=256实测393.3 ckpt/s，10,240次/26.0s、p99=0.68s；A端 C=64为1,387.6 ckpt/s。对相同测试台基线比较，Btrfs 5.8×、OverlayFS-tar 37.8×、XFS 40.5×仅B端C256。星号是+Online GC干扰条件，不是误差或显著性。"
     }
   ],
   "sources": {
@@ -15298,6 +15393,31 @@
       "sha256": "6c228988b30311278a0f931377fe0c028f56c198e592ebbba14ef6c6ad118c3c",
       "license_evidence": "Exact v1 abstract page declares CC BY 4.0; F1 and F6 inspected. Same exact v1 and CC BY 4.0 as F1/F6; F11–F14 inspected on physical pp12–13; no separate third-party figure credit indicated.",
       "modifications": "Whole F1 and F6 cropped at 432 dpi; captions excluded; no redraw. F11–F14 full figure plots cropped at 432 dpi with legends and labels intact.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-agentfs": {
+      "title": "AGENTFS: Rethinking MicroVM Sandbox Filesystems for Stateful AI Agents",
+      "authors": [
+        "Yifan Zhang",
+        "Xinkui Zhao",
+        "Hengxuan Lou",
+        "Siying Sun",
+        "Xiaoyi Li",
+        "Ruixin Huang",
+        "Naibo Wang",
+        "Chang Liu",
+        "Guanjie Cheng",
+        "Yanbin Wang",
+        "Min Chen"
+      ],
+      "version": "arXiv:2612.33321v1 (2026)",
+      "doi": "10.48550/arXiv.2612.33321",
+      "url": "https://arxiv.org/pdf/2612.33321v1",
+      "bytes": 1440669,
+      "sha256": "ba7ca1e66d53ba8b90b77b12f44a43a97de8561b7a36d8634ec2510799952798",
+      "license_evidence": "Exact v1 license CC BY 4.0; F2/F3/F7–F9 inspected, no separate third-party figure credits.",
+      "modifications": "F2/F3/F7–F9 complete plots cropped at 432dpi, captions excluded, no redraw.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

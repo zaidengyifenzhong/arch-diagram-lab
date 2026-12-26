@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**119篇 / 491个非实验图示条目（488个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**120篇 / 495个非实验图示条目（492个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -647,3 +647,8 @@ CPU/GPU处理器与执行构件 · VR-Pipe GPU固定功能图形流水线 · 6�
 矩阵与张量计算内核 · Hopper GPU 上原生 NVFP4 权重到 FP8 Tensor Core 的寄存器桥接与矩阵内核 · 7张
 
 [![GEMM tile到CTA、SM和载入、反量化、MMA三级](assets/arxiv-2026-tensorbridge-F3-19d187e5149da468.png)](papers/arxiv-2026-tensorbridge.md#f3)
+
+## [AgentFS](papers/arxiv-2026-agentfs.md)
+文件、存储与缓存软件 · 基于KVM MicroVM的宿主用户态版本化文件系统 · 4张
+
+[![RL rollout与迭代编码两种有状态沙箱生命周期](assets/arxiv-2026-agentfs-F1-b04430f38ed611cf.png)](papers/arxiv-2026-agentfs.md#f1)

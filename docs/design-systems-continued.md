@@ -160,3 +160,72 @@ F1的绿色框含宿主CPU/DRAM、GPU及NIC，橙色框将SmartNIC与存储画�
 **选图建议：** 在同一底层连接图上叠逻辑区域和隔离边界，标明何时映射变化；不能只以线长推断门耗时或噪声。
 
 </details>
+
+<a id="case-agentfs"></a>
+## 146. AgentFS：从有状态沙箱生命周期到持久提交边界
+
+精确预印本 v1 共16幅编号图，本批收录F1、F4–F6非实验原图与F2、F3、F7–F9实验原图，F10–F16待收录。
+
+### F1：有状态任务生命周期流程图
+
+[![RL rollout与迭代编码两种有状态沙箱生命周期](../gallery/assets/arxiv-2026-agentfs-F1-b04430f38ed611cf.png)](../gallery/papers/arxiv-2026-agentfs.md#f1)
+
+*样本外原图 · AgentFS · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-agentfs.md#f1) · [原文](https://arxiv.org/pdf/2612.33321v1#page=3)*
+
+**先看图：** 两行虚线返回路径分别回到哪一阶段？
+
+<details><summary>核对答案与画法</summary>
+
+上方并发任务先OCI admission、VM boot、seal，再1→N分支进入并行 rollout，retry 回到 LLM action；下方已有 snapshot、恢复并就绪后进入搜索/撤销，undo 同样回到 LLM action。阶段方块并不代表运行时间，Reward 与 Patch 是不同工作产物；图未给出实际分支数或失败重试比例。
+
+**选图建议：** 用两条同层流程并排共享阶段语法，用虚线解释回边，并明确不同任务模式的输入与终点。
+
+</details>
+
+### F4：宿主与客户机系统架构图
+
+[![AgentFS跨OCI admission、宿主共享层及per-sandbox状态与MicroVM的边界](../gallery/assets/arxiv-2026-agentfs-F4-aec8a66cb8e15dc0.png)](../gallery/papers/arxiv-2026-agentfs.md#f4)
+
+*样本外原图 · AgentFS · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-agentfs.md#f4) · [原文](https://arxiv.org/pdf/2612.33321v1#page=4)*
+
+**先看图：** 哪个组件只存在全局一份，哪个随沙箱扩展？线型区分什么？
+
+<details><summary>核对答案与画法</summary>
+
+左侧 admission 将OCI层去重并生成flat namespace，落入宿主全局 immutable pool；右侧每沙箱 CoW overlay、version cache、pre-zeroed journal 和 AsyncPublisher，经 vhost-user virtiofs 连接标准客户机内核。MicroVM 中 supervisor、CoW-Fork、proc obj 负责进程侧状态；实线数据与虚线控制/元数据区分路径。§3五个原语 admit/spawn/commit/rollback/gc 对应生命周期。图不证明真实驻留字节、无竞争或所有外部副作用可恢复；§3.6外部网络副作用另需补偿。
+
+**选图建议：** 用全局/每实例及宿主/Guest双边界表达共享成本，图例分别标数据和控制，不把两台VM理解为物理服务器数。
+
+</details>
+
+### F5：磁盘日志与版本分支布局图
+
+[![不可变前缀、追加区域、未提交尾部及32字节版本seal头](../gallery/assets/arxiv-2026-agentfs-F5-ed758c1538c273b6.png)](../gallery/papers/arxiv-2026-agentfs.md#f5)
+
+*样本外原图 · AgentFS · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-agentfs.md#f5) · [原文](https://arxiv.org/pdf/2612.33321v1#page=5)*
+
+**先看图：** 回退 v1 后为何不能覆盖原来 v2 所在的日志？
+
+<details><summary>核对答案与画法</summary>
+
+图上 epoch-1 在 off_1/off_2 已封存 v1/v2，未提交尾部崩溃时丢弃；回退 v1 借 SpareSegmentPool 预零化备用文件重命名进新 epoch，保留祖先前缀。32B header 8+4+8+4+8，含 magic、kind、length、payload CRC 与 header CRC/pad；§3.2 指日志段上限1GiB。O(1) 描述分支切段操作，不代表任意回放、数据写盘或GC均为恒定时间；§3.2轮转还有目录持久化。
+
+**选图建议：** 用地址偏移、封存边界和斜线/虚线将存储状态与恢复动作分开；格式细节放局部展开。
+
+</details>
+
+### F6：持久提交临界路径与异步工作时序图
+
+[![Agent提交fdatasync及AsyncPublisher后台元数据发布的重叠时序](../gallery/assets/arxiv-2026-agentfs-F6-0ad67294a2f481b6.png)](../gallery/papers/arxiv-2026-agentfs.md#f6)
+
+*样本外原图 · AgentFS · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-agentfs.md#f6) · [原文](https://arxiv.org/pdf/2612.33321v1#page=5)*
+
+**先看图：** 哪个节点返回 OK，为什么后面的 fsync 不在这条提交临界路径？
+
+<details><summary>核对答案与画法</summary>
+
+普通内联4KiB更新依次序列化delta、pwrite journal、fdatasync持久点、cache+return OK；后台 descriptor 排队、临时文件、fsync/rename/fsync(dir) 与 LLM 推理时间重叠。§3.2 大私有extent或进程状态超过阈值有先持久化extent的额外屏障；轮转亦需目录同步。seal自身携带恢复所需元数据，并非省略持久性工作。图的时间跨度是示意而非测量；不保证每次提交固定延迟。
+
+**选图建议：** 采用双泳道、明确返回与耐久边界，异步后台活动并列而非删掉；特殊路径另在正文标注。
+
+</details>

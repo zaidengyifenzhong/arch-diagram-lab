@@ -343,3 +343,98 @@ F13 的横轴是 offered request rate，纵轴是 sustained request throughput�
 **数据 → 画法：** 分组柱比较各资源独立利用率，颜色区分实际消融项；不同 regime 以分面和明确形状标明，避免用百分比堆叠混淆重叠。 对照[机制原图与读法](../gallery/papers/arxiv-2026-tensorbridge.md)中 F3–F10。
 
 </details>
+
+<a id="agentfs-f2"></a>
+## 原图卡：AgentFS：准入成本与镜像层复用的动机证据
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![准入阶段堆叠柱、固定64MiB文件数扫描与层复用容量柱](../experimental/assets/arxiv-2026-agentfs-F2.png)](../experimental/assets/arxiv-2026-agentfs-F2.png)
+
+**F2，物理 p3，arXiv:2612.33321v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-agentfs.md#agentfs-f2) · [原文](https://arxiv.org/pdf/2612.33321v1#page=3)。
+
+**先看图：** 为何三个面板不能直接比较柱或曲线高度？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.3、F2(a1) 每批1、4、6冷启动的两个堆叠柱依次Kuasar virtiofs及本地Firecracker ext4，分解 import/unpack/launch/mkfs，单位秒；(a2) 固定64MiB，仅改变文件数64/1k/16k，比较 buffered 与 syncfs 后的毫秒对数轴；(b) 六个suite按唯一/重复压缩字节堆叠、单位GiB。SWE-bench Verified 73.5%重复、MLAgentBench 82.0%，R2E-Gym 4.6%为文本报告；不是缓存命中率。§4.1 Testbed A 为i9-14900K与本地NVMe，100k准入suite按510公开manifest的统计构造镜像，不是直接运行510个原始镜像。
+
+**数据 → 画法：** 动机页把时间分解、受控参数扫描、数据分布并排，维持独立单位及分母，说明测试层级。 对读[机制原图](../gallery/papers/arxiv-2026-agentfs.md)中F1、F4–F6。
+
+</details>
+
+<a id="agentfs-f3"></a>
+## 原图卡：AgentFS：并发耐久争用与历史深度扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![checkpoint p99对数轴与600文件stat归一化查找延迟](../experimental/assets/arxiv-2026-agentfs-F3.png)](../experimental/assets/arxiv-2026-agentfs-F3.png)
+
+**F3，物理 p3，arXiv:2612.33321v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-agentfs.md#agentfs-f3) · [原文](https://arxiv.org/pdf/2612.33321v1#page=3)。
+
+**先看图：** 右图叉号是一个已测延迟值还是不可测条件？
+
+<details><summary>核对答案与选图建议</summary>
+
+F3左面板画耐久checkpoint p99（1MiB/turn，C=1–64，log ms），§2.3 由C=1到64，DeltaFS 8.5→64ms、Btrfs 9.4ms→1.6s、XFS20ms→6.5s；各自倍率7.5/173/325×。右面板为600文件stat查找延迟，随版本深度相对自身浅层归一化，OverlayFS到深层升3.54×，D≈100有mount失败叉号，不应将该点当测量值；DeltaFS升2.24×。图内标(c)/(d)，总图注称(a)/(b)，按左右实际内容读。
+
+**数据 → 画法：** 分别画并发和历史深度敏感性，失败点标为不可用而不是填高延迟；保留真实单位、归一化基准与面板差异。 对读[机制原图](../gallery/papers/arxiv-2026-agentfs.md)中F1、F4–F6。
+
+</details>
+
+<a id="agentfs-f7"></a>
+## 原图卡：AgentFS：六类负载的实时MicroVM准入并发扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六面板断轴分组柱展示请求并发与VM每小时准入吞吐](../experimental/assets/arxiv-2026-agentfs-F7.png)](../experimental/assets/arxiv-2026-agentfs-F7.png)
+
+**F7，物理 p10，arXiv:2612.33321v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-agentfs.md#agentfs-f7) · [原文](https://arxiv.org/pdf/2612.33321v1#page=10)。
+
+**先看图：** 10万沙箱是每个柱实际运行十万次吗？断轴可用柱高比例读加速吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2 Testbed B为双Kunpeng 950（384逻辑CPU、1TiB、21TiB LVM ext4）；多批实际KVM启动、验证可写Guest，以稳态实测吞吐推导100k完成时间，并非每柱完整实跑100k。B=8–256，F7每面板有断轴与不同取值范围；B=256 AgentFS两VMM跨suite 96.3k–196.3k VMs/h，约0.51–1.04h/100k，Nydus分母1.59–8.30×。§4.1 镜像根据公开manifest统计构建。与F8仅storage/runtime-pool无VMM不同。
+
+**数据 → 画法：** 数量级相差大的吞吐柱可断轴，但需清楚标记并读刻度，不按可见柱高比计算；区分实测速率与推导总时长。 对读[机制原图](../gallery/papers/arxiv-2026-agentfs.md)中F1、F4–F6。
+
+</details>
+
+<a id="agentfs-f8"></a>
+## 原图卡：AgentFS：空存储准入过程的四轨迹
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![冷缺失率、累积磁盘、任务中位延迟、吞吐及消融同步轨迹](../experimental/assets/arxiv-2026-agentfs-F8.png)](../experimental/assets/arxiv-2026-agentfs-F8.png)
+
+**F8，物理 p11，arXiv:2612.33321v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-agentfs.md#agentfs-f8) · [原文](https://arxiv.org/pdf/2612.33321v1#page=11)。
+
+**先看图：** 横轴10k是时间还是已完成任务？冷缺失下降与累计容量持平分别证明什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2 F8是100,096沙箱流的起始10,240个、96 unique bases、B=256、Testbed B，横轴已完成沙箱（千），不含VMM启动。四轨分别cold miss比例、log disk累计量、median task latency与pool throughput；约6.9k任务吸收完初始cold base，全文100,096 storage任务7.61min、789.7k/h全程平均、warm稳态1.2–1.35M/h。去共享层或ShardGroupWal改变曲线；与F7 live KVM 吞吐不是同一口径。不能从进度轴推断等时间间距。
+
+**数据 → 画法：** 同一个过程的多种指标共享进度轴并上下对齐；用消融追踪资源、时延和速率，横轴不标作时间。 对读[机制原图](../gallery/papers/arxiv-2026-agentfs.md)中F1、F4–F6。
+
+</details>
+
+<a id="agentfs-f9"></a>
+## 原图卡：AgentFS：双试验平台的并发checkpoint吞吐与尾延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![双平台分面比较吞吐、p99、AsyncPublisher消融与在线GC](../experimental/assets/arxiv-2026-agentfs-F9.png)](../experimental/assets/arxiv-2026-agentfs-F9.png)
+
+**F9，物理 p11，arXiv:2612.33321v1，固定100篇之外补充案例。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-agentfs.md#agentfs-f9) · [原文](https://arxiv.org/pdf/2612.33321v1#page=11)。
+
+**先看图：** A、B两个平台的吞吐曲线能直接当作架构加速比吗？星号代表什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+F9是每turn 1MiB的耐久checkpoint。Testbed B（集群磁盘阵列，C=1–256）与A（本地NVMe，C=1–64，且额外x86-only DeltaFS）是不同硬件和基线集合；§4.3 B端 C=256实测393.3 ckpt/s，10,240次/26.0s、p99=0.68s；A端 C=64为1,387.6 ckpt/s。对相同测试台基线比较，Btrfs 5.8×、OverlayFS-tar 37.8×、XFS 40.5×仅B端C256。星号是+Online GC干扰条件，不是误差或显著性。
+
+**数据 → 画法：** 采用平台×指标矩阵小倍图，同时看吞吐与尾延迟；消融用线型，干扰条件用专门标记，不能跨平台直接计算优化倍率。 对读[机制原图](../gallery/papers/arxiv-2026-agentfs.md)中F1、F4–F6。
+
+</details>
