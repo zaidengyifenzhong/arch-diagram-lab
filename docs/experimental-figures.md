@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **375 张实验原图（65 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **378 张实验原图（66 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -11,8 +11,8 @@
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/atc2025-asterinas-F7.png" alt="Asterinas F7：OSTD TCB与非TCB代码量增长，实线点与虚线预测延伸到2027。" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-scalesim-tpu-F5.png" alt="SCALE-Sim TPU F5：上加法下ReLU的预测/实测散点，红色理想线与误差指标。" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-scalesim-tpu-F3.png" alt="SCALE-Sim TPU F3：上1D、下2D张量元素数与bf16加法实测平均微秒、线性拟合。" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2025-scalesim-v3-F7.png" alt="SCALE-Sim v3 F7：逐层密集存储参照及1:4、2:4、3:4值区和元数据分量。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2022-photofourier-F8.png" alt="PhotoFourier F8：8、16、32个PFCU的相对功率代理目标随广播数IB变化。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/ecoop-2025-pydrofoil-F11.png" alt="Pydrofoil F11：两种负载五种JIT相关变体的对数减速柱图与精确数值表。" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-analysis.md#browse-cost-cards) | [<img src="../experimental/assets/ecoop-2025-pydrofoil-F9.png" alt="Pydrofoil F9：两个SPEC负载三种ISS方案，左为KIPS绝对值，右为相对Sail加速，双对数纵轴。" width="240">](experimental-browse-analysis.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -28,8 +28,8 @@
 - [性能、成本与多指标](experimental-cost.md)：52 张完整原图。
 - [参数、规模与负载扫描（续）](experimental-sensitivity-continued.md)：61 张完整原图。
 - [可靠性与噪声扫描](experimental-sensitivity-reliability.md)：27 张完整原图。
-- [性能、成本与多指标（续）](experimental-cost-continued.md)：25 张完整原图。
-- [分解、消融与内部指标（续）](experimental-components-continued.md)：29 张完整原图。
+- [性能、成本与多指标（续）](experimental-cost-continued.md)：26 张完整原图。
+- [分解、消融与内部指标（续）](experimental-components-continued.md)：31 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -1428,6 +1428,9 @@
 <a id="photofourier-f8"></a>
 [photofourier-f8](experimental-cost-continued.md#photofourier-f8)
 
+<a id="pydrofoil-f9"></a>
+[pydrofoil-f9](experimental-cost-continued.md#pydrofoil-f9)
+
 <a id="vtc-f10"></a>
 [vtc-f10](experimental-components-continued.md#vtc-f10)
 
@@ -1514,6 +1517,12 @@
 
 <a id="scale-sim-v3-f7"></a>
 [scale-sim-v3-f7](experimental-components-continued.md#scale-sim-v3-f7)
+
+<a id="pydrofoil-f10"></a>
+[pydrofoil-f10](experimental-components-continued.md#pydrofoil-f10)
+
+<a id="pydrofoil-f11"></a>
+[pydrofoil-f11](experimental-components-continued.md#pydrofoil-f11)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

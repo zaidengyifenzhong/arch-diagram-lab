@@ -7126,6 +7126,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "横轴为 measured TPU latency (µs)，纵轴 estimated latency，点是一种张量形状，虚线 y=x。按原图面板标签，上方addition R²=0.9980、中位绝对误差1.65µs、中位相对误差2.55%，下方ReLU为0.9973、1.04µs、1.78%；§5.2正文却把两组统计按相反操作归属。保留图文冲突，不替作者断言哪组正确。两图横纵轴范围也不同；不能凭点贴线或较大R²推出全部形状都低于3%误差。§4.2称用未见过的张量大小验证模型，图区分不同非脉动操作，不是GEMM周期评估。"
+    },
+    {
+      "id": "ecoop-2025-pydrofoil-f9",
+      "source_id": "ecoop-2025-pydrofoil",
+      "figure": "F9",
+      "physical_page": 18,
+      "asset": "assets/ecoop-2025-pydrofoil-F9.png",
+      "sha256": "da1782716d11b4788de41481c85fd7d75d29fc35f1bae293b3c38b4dcf028531",
+      "width": 2376,
+      "height": 654,
+      "crop_box_pdf_points": [
+        108,
+        99,
+        504,
+        208
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1在TaiShan宿主跑两个任意选择的SPEC负载，左图KIPS是每秒执行的千条guest指令，右图以同负载Sail为1归一化；两面板都为对数纵轴，右图由左图的吞吐比得到。Sail*太慢，只执行前200亿条指令并外推；Pydrofoil运行至完成。233.4×和255.1×针对这两个负载/参考ISS，no-jit仍19.0×/29.8×；不是对所有程序的普遍加速、物理CPU IPC、目标周期或宿主相对目标处理器速度。右面板未增加一次独立实验。"
+    },
+    {
+      "id": "ecoop-2025-pydrofoil-f10",
+      "source_id": "ecoop-2025-pydrofoil",
+      "figure": "F10",
+      "physical_page": 19,
+      "asset": "assets/ecoop-2025-pydrofoil-F10.png",
+      "sha256": "af3d73dcf3aa9aee3e08521a4b62c958f7a02a21d28537ff3a014720ac95ce5d",
+      "width": 2184,
+      "height": 1620,
+      "crop_box_pdf_points": [
+        104,
+        100,
+        468,
+        370
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2从full起逐步禁用：先关内存immutable跟踪，再额外关JIT，再依次关bitvector/integer静态优化、内联/特化及其他静态优化。图和表均以各负载full KIPS为参考基准，计算 KIPS_full/KIPS_variant（分子为full、分母为消融版本），所以slowdown越大越慢。no-jit的12.26×/8.56×包含已禁用内存跟踪，不能拆成JIT独立效果；no-mem-immutability的2.85×/3.23×才是相对full的第一步。后三个带*慢方案仅前200亿指令外推，其余运行完成。表列精确数值；柱高对数尺度不适合按柱高差算时间或相加成总贡献。"
+    },
+    {
+      "id": "ecoop-2025-pydrofoil-f11",
+      "source_id": "ecoop-2025-pydrofoil",
+      "figure": "F11",
+      "physical_page": 20,
+      "asset": "assets/ecoop-2025-pydrofoil-F11.png",
+      "sha256": "0ba60536f976fa32fa22c80b2d4f36968ac0f71c51eba7a2a54fe0d327495ae1",
+      "width": 2394,
+      "height": 1614,
+      "crop_box_pdf_points": [
+        104,
+        100,
+        503,
+        369
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2续：no-jit-integer-optimizations禁用RPython JIT的整数优化而不是禁用整个JIT；其1.79×/1.80×也不能当作仅Tristate优化的独立代价，因为包括既有整数优化。no-opt-with-jit*关闭静态优化但保留JIT，和F10累积关闭顺序不同，4.54×/5.25×低于no-jit的12.26×/8.56×；后者还同时关闭内存immutable跟踪。带*方案是前200亿指令外推，不能断言可直接推广至完整运行。表保留精确比值，图上舍入；同一full基准但不把这些不完全独立的变体差异相加。"
     }
   ],
   "sources": {
@@ -8460,6 +8517,26 @@
       "license_evidence": "Exact arXiv v1 record explicitly CC BY 4.0; physical pp4–7, captions and §§4–5 inspected, no figure-specific third-party attribution or license exception found.",
       "modifications": "Complete F2–F5 cropped from exact v1 PDF and rasterized at 432 dpi; main captions excluded; panel labels, axes, legend, regression insets retained; no redraw or recoloring.",
       "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ecoop-2025-pydrofoil": {
+      "title": "Pydrofoil: Accelerating Sail-Based Instruction Set Simulators",
+      "authors": [
+        "Carl Friedrich Bolz-Tereick",
+        "Luke Panayi",
+        "Ferdia McKeogh",
+        "Tom Spink",
+        "Martin Berger"
+      ],
+      "version": "ECOOP 2025, LIPIcs 333, article 3, pp. 3:1–3:31, publisher PDF",
+      "doi": "10.4230/LIPIcs.ECOOP.2025.3",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf",
+      "bytes": 1044756,
+      "sha256": "de5f3fadcfc39788b9f40c30c352be2586c20aa5c8298c9941de59a826fd70f9",
+      "license_evidence": "Publisher PDF physical p1 explicitly states the authors and CC BY 4.0. Complete F9–F11, caption and §4.1–4.2 inspected; no separate third-party artwork or restriction found.",
+      "modifications": "Complete F9–F11 cropped from publisher PDF at 432 dpi, including both plots and the numeric tables under F10/F11; axes, legends, values and asterisks retained; main captions excluded; no redraw or recoloring.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }

@@ -6,7 +6,7 @@
 
 [出版版 PDF](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf) · [首页许可声明](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf#page=1) · [DOI](https://doi.org/10.4230/LIPIcs.ECOOP.2025.3)。31页，1,044,756 字节，SHA-256 `de5f3fadcfc39788b9f40c30c352be2586c20aa5c8298c9941de59a826fd70f9`；PDF不随库发布。
 
-F2注明源自RISC-V指令格式文献[76]，仅给[原文 p4](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf#page=4)；F3、F5–F7是代码示例，暂不作为架构图；F9–F14实验图待独立整理。
+F2注明源自RISC-V指令格式文献[76]，仅给[原文 p4](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf#page=4)；F3、F5–F7是代码示例，暂不作为架构图；同版 [F9–F11 实验原图](../../experimental/credits-ecoop-2025-pydrofoil.md) 已收录；F12–F14待独立整理。
 
 
 ## F1

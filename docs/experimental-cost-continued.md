@@ -478,3 +478,22 @@ F11的图例两者均是BALBOA上进行预处理，区别于F10的CPU预处理�
 **数据 → 画法：** 画连续或密集参数目标曲线时，另用实心点标可行设计并标最优约束；代理目标应明确单位、公式与假设，不能把它直接叫芯片实测功率。 对读 [同源架构及映射图](../gallery/papers/arxiv-2022-photofourier.md)。
 
 </details>
+
+<a id="pydrofoil-f9"></a>
+## 原图卡：Pydrofoil：绝对模拟吞吐与相对Sail加速怎样并列
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Pydrofoil F9：两个SPEC负载三种ISS方案，左为KIPS绝对值，右为相对Sail加速，两面板纵轴均为对数尺度。](../experimental/assets/ecoop-2025-pydrofoil-F9.png)](../experimental/assets/ecoop-2025-pydrofoil-F9.png)
+
+**F9，物理 p18，ECOOP 2025 出版版，样本外功能指令集模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ecoop-2025-pydrofoil.md#pydrofoil-f9) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf#page=18)。
+
+**先看图：** full的233.4×/255.1×是不是宿主CPU相对目标芯片的速度？左、右图能否读成两次独立验证？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1在TaiShan宿主跑两个任意选择的SPEC负载，左图KIPS是每秒执行的千条guest指令，右图以同负载Sail为1归一化；两面板都为对数纵轴，右图由左图的吞吐比得到。Sail*太慢，只执行前200亿条指令并外推；Pydrofoil运行至完成。233.4×和255.1×针对这两个负载/参考ISS，no-jit仍19.0×/29.8×；不是对所有程序的普遍加速、物理CPU IPC、目标周期或宿主相对目标处理器速度。右面板未增加一次独立实验。
+
+**数据 → 画法：** 并列绝对值与归一化比值，保持负载和颜色一致、注明比值分母及截断外推；对数量级明显的差异使用对数纵轴。 对照[同源 F1/F4 编译期和运行期与 F8 模拟内存状态](design-data-paths.md#pydrofoil-compile-runtime)。
+
+</details>

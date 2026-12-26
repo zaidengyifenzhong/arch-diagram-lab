@@ -552,3 +552,41 @@ F6/§6.3：32kB RDMA READ，64个批次执行，100次重复；横轴为累计�
 **数据 → 画法：** 逐层总容量用分组堆叠柱，稠密基线独立颜色，值和元数据使用同色系区分；同时报告word位宽或解释归一化单位。 对读 [同版本硬件抽象与存储表示](design-data-paths.md#scale-sim-v3-target-mapping)。
 
 </details>
+
+<a id="pydrofoil-f10"></a>
+## 原图卡：Pydrofoil：累积消融为何不等于各模块独立贡献
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Pydrofoil F10：六个逐步关闭优化的版本，两个SPEC负载的相对最优减速柱状图与KIPS数值表。](../experimental/assets/ecoop-2025-pydrofoil-F10.png)](../experimental/assets/ecoop-2025-pydrofoil-F10.png)
+
+**F10，物理 p19，ECOOP 2025 出版版，样本外功能指令集模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ecoop-2025-pydrofoil.md#pydrofoil-f10) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf#page=19)。
+
+**先看图：** no-jit一项的12.26×是否只来自JIT本身？表下星号表示什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2从full起逐步禁用：先关内存immutable跟踪，再额外关JIT，再依次关bitvector/integer静态优化、内联/特化及其他静态优化。图和表均以各负载full KIPS为参考基准，计算 KIPS_full/KIPS_variant（分子为full、分母为消融版本），所以slowdown越大越慢。no-jit的12.26×/8.56×包含已禁用内存跟踪，不能拆成JIT独立效果；no-mem-immutability的2.85×/3.23×才是相对full的第一步。后三个带*慢方案仅前200亿指令外推，其余运行完成。表列精确数值；柱高对数尺度不适合按柱高差算时间或相加成总贡献。
+
+**数据 → 画法：** 采用同一基准和有序分组柱表配对，注明每档额外禁用项及星号外推，表列精确KIPS与比值；明确累积消融不是逐项独立消融。 对照[同源 F1/F4 编译期和运行期与 F8 模拟内存状态](design-data-paths.md#pydrofoil-compile-runtime)。
+
+</details>
+
+<a id="pydrofoil-f11"></a>
+## 原图卡：Pydrofoil：非累积消融如何补充JIT与静态优化的比较
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Pydrofoil F11：两种负载五种JIT相关变体的对数减速柱图与精确数值表。](../experimental/assets/ecoop-2025-pydrofoil-F11.png)](../experimental/assets/ecoop-2025-pydrofoil-F11.png)
+
+**F11，物理 p20，ECOOP 2025 出版版，样本外功能指令集模拟器论文独立实验轨。** [署名与 CC BY 4.0](../experimental/credits-ecoop-2025-pydrofoil.md#pydrofoil-f11) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf#page=20)。
+
+**先看图：** no-jit-integer-optimizations是不是关闭整个JIT？no-opt-with-jit为什么必须在F10之外单独出现？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2续：no-jit-integer-optimizations禁用RPython JIT的整数优化而不是禁用整个JIT；其1.79×/1.80×也不能当作仅Tristate优化的独立代价，因为包括既有整数优化。no-opt-with-jit*关闭静态优化但保留JIT，和F10累积关闭顺序不同，4.54×/5.25×低于no-jit的12.26×/8.56×；后者还同时关闭内存immutable跟踪。带*方案是前200亿指令外推，不能断言可直接推广至完整运行。表保留精确比值，图上舍入；同一full基准但不把这些不完全独立的变体差异相加。
+
+**数据 → 画法：** 当优化存在相互补偿时，单独增加保留JIT而禁用静态优化的对照，明确哪些开关同时变化；以紧凑表保留精确数值及运行条件。 对照[同源 F1/F4 编译期和运行期与 F8 模拟内存状态](design-data-paths.md#pydrofoil-compile-runtime)。
+
+</details>

@@ -252,6 +252,9 @@
 | 同一元素数量的不同形状：以散点展示张量大小与实测延迟 | 分面散点用于展示规模与波动；若主张布局优劣，另在相同元素数、相同数据类型与后端条件下配对，并标采样统计量。 | [SCALE-TPU F3](experimental-sensitivity-reliability.md#scale-tpu-f3) |
 | 预测与实际的对数散点：相关性和相对误差不是同一个指标 | 使用同单位、同标度的预测/实测散点，给理想线而非仅拟合线，区分偏差方向、误差统计和样本选择。 | [SCALE-TPU F4](experimental-validation.md#scale-tpu-f4) |
 | 面板标题与正文统计出现冲突时怎样读预测误差？ | 每种算子采用同语义的实测/预测散点及理想线，正文、图例、统计框按同一算子核对；有冲突先保留，不作确定排名。 | [SCALE-TPU F5](experimental-validation.md#scale-tpu-f5) |
+| Pydrofoil：绝对模拟吞吐与相对Sail加速怎样并列 | 并列绝对值与归一化比值，保持负载和颜色一致、注明比值分母及截断外推；对数量级明显的差异使用对数纵轴。 | [Pydrofoil F9](experimental-cost-continued.md#pydrofoil-f9) |
+| Pydrofoil：累积消融为何不等于各模块独立贡献 | 采用同一基准和有序分组柱表配对，注明每档额外禁用项及星号外推，表列精确KIPS与比值；明确累积消融不是逐项独立消融。 | [Pydrofoil F10](experimental-components-continued.md#pydrofoil-f10) |
+| Pydrofoil：非累积消融如何补充JIT与静态优化的比较 | 当优化存在相互补偿时，单独增加保留JIT而禁用静态优化的对照，明确哪些开关同时变化；以紧凑表保留精确数值及运行条件。 | [Pydrofoil F11](experimental-components-continued.md#pydrofoil-f11) |
 | 跨论文不同量纲、数量级、缺失数据与评估口径 | 跨数量级性能用分面分组对数柱；注明缺失值、指标方向与口径，必要时另表记录来源、估读和归一化条件。 | [PhotoFourier F13](experimental-cost.md#photofourier-f13) |
 | 离散精度配置与非同类无量化参考 | 分组柱保留精度百分比与参考类别，明确非零原点；选择深度还需要器件成本等其他指标。 | [PhotoFourier F7](experimental-cost.md#photofourier-f7) |
 | 内部冗余指标与性能在不同分布下的关系 | 保留同配置配对，但将无量纲指标和吞吐分面；不能假定内部指标越低始终越好 | [LDC F7：只读分布与选择性冗余](experimental-sensitivity.md#ldc-f7) |
