@@ -687,3 +687,88 @@ F2的两面板是同四地区的不同协调方式：(a)集中协调器，(b)服
 **选图建议：** 拓扑对比保持节点名称与客户端配置一致，边注明单程延迟、图注补带宽条件；实验结果必须对应具体场景而非按外观推定。
 
 </details>
+
+<a id="case-amisim"></a>
+## 149. AMISim：先画目标求逆电路，再画算法与模型的边界
+
+样本外预印本。F1/F2 目标电路及非理想性，F3 数值算法，F4 共享电路的系统组织，F5 性能模型。F6–F8 验证与应用实验另见[实验轨](../experimental/credits-arxiv-2026-amisim.md)，不是实测芯片照片或已实现 RTL。
+
+### F1：目标求逆电路结构
+
+[![正值全局反馈 INV 与 kj-shift 扩展实值求逆电路](../gallery/assets/arxiv-2026-amisim-F1-d7c3c78d108c18d0.png)](../gallery/papers/arxiv-2026-amisim.md#f1)
+
+*样本外原图 · AMISim · 物理 p2 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-amisim.md#f1) · [原文](https://arxiv.org/pdf/2612.22502v1#page=2)*
+
+**先看图：** 下图新增行列是重复整个阵列吗？
+
+<details><summary>核对答案与画法</summary>
+
+F1(a) 中阵列和 OPA 形成全局反馈；(b) 用 X=A+kJ 加偏置并扩展一行一列容纳实值矩阵。§II-A 明确不同于双阵列方案。图中红框是电路组织，不给出物理尺寸、闭环建立时间或精度。
+
+**选图建议：** 先用同一电路符号并列基线与改动，标出新增行列；不将阵列示意画成芯片实物。
+
+</details>
+
+### F2：非理想性在目标电路中的位置
+
+[![阵列及OPA电路中IR-drop、OPA偏置、器件/热噪声和量化误差](../gallery/assets/arxiv-2026-amisim-F2-23fcee59b1dcc2d2.png)](../gallery/papers/arxiv-2026-amisim.md#f2)
+
+*样本外原图 · AMISim · 物理 p3 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-amisim.md#f2) · [原文](https://arxiv.org/pdf/2612.22502v1#page=3)*
+
+**先看图：** 每个蓝框是独立测量结果吗？
+
+<details><summary>核对答案与画法</summary>
+
+§III-A 将器件电导采样、热噪声、行列电阻、DAC/ADC 量化与 OPA 偏置加入节点方程。蓝色虚线框是机制标注和示意分布，并非五次测量。模型采用线性电导近似；F6 才是对 SPICE 的数值对照。
+
+**选图建议：** 用同一目标拓扑标非理想性发生处，颜色及虚线区分机制注释与真实导线。
+
+</details>
+
+### F3：数值迭代与递归分块流程
+
+[![HP-INV残差迭代与BlockAMC矩阵分块算法两面板](../gallery/assets/arxiv-2026-amisim-F3-79b91ada6ab3db96.png)](../gallery/papers/arxiv-2026-amisim.md#f3)
+
+*样本外原图 · AMISim · 物理 p3 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-amisim.md#f3) · [原文](https://arxiv.org/pdf/2612.22502v1#page=3)*
+
+**先看图：** 一个绿色方框就代表一个硬件流水级吗？
+
+<details><summary>核对答案与画法</summary>
+
+§III-B，HP-INV 用 LP-INV 和 HP-MVM 更新解与残差，满足精度 P 或最大迭代 M 时退出；BlockAMC 由三个 INV、两个 MVM 顺序求解分块并递归至最小块，A11 在两个求逆步骤复用。流程节点不代表硬件数量或固定周期。
+
+**选图建议：** 将迭代回边和矩阵依赖分别画成流程；在后续硬件映射图解释块、阵列及复用。
+
+</details>
+
+### F4：算法与共享电路的系统组织
+
+[![AMISim控制器、ALU、LP-INV/HP-MVM、BlockAMC逐层分块与复用电路阵列](../gallery/assets/arxiv-2026-amisim-F4-2b0b8a52fddc4d9a.png)](../gallery/papers/arxiv-2026-amisim.md#f4)
+
+*样本外原图 · AMISim · 物理 p4 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-amisim.md#f4) · [原文](https://arxiv.org/pdf/2612.22502v1#page=4)*
+
+**先看图：** (b) 的每个 INV 或 MVM 块都需要独立物理阵列吗？
+
+<details><summary>核对答案与画法</summary>
+
+F4(a) 黑箭头数据、蓝箭头控制，红虚线迭代区域；(b) 表示逻辑分块数量和大小；(c) 是 N_slices 个共享阵列、DAC/OPA/ADC 与移位累加。§III-B 说明按顺序执行的最小块复用同组电路，HP-MVM 位切片并行，不能按(b)逻辑块数乘出物理阵列面积。
+
+**选图建议：** 用虚线放大连接和不同箭头图例分离算法图与目标硬件；明确逻辑块与实体共享资源。
+
+</details>
+
+### F5：跨层性能模型聚合图
+
+[![MVM/INV电路面积延迟能量模型及系统级数字模块树](../gallery/assets/arxiv-2026-amisim-F5-5ffbdcc4ac947b6b.png)](../gallery/papers/arxiv-2026-amisim.md#f5)
+
+*样本外原图 · AMISim · 物理 p4 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-amisim.md#f5) · [原文](https://arxiv.org/pdf/2612.22502v1#page=4)*
+
+**先看图：** 为什么 INV 的延迟树只有闭环收敛和ADC读出？
+
+<details><summary>核对答案与画法</summary>
+
+§IV-A：MVM 开环，按组件模型聚合；INV 闭环，收敛时间依赖矩阵和 OPA 参数，再加 ADC 时间，而面积按组件求和。§IV-B 共享阵列面积与所有逻辑操作的延迟/能量汇总不同；F5 是模型依赖树，不是数值测量或硬件流水线。
+
+**选图建议：** 针对不同指标分别画聚合树；共享资源只计面积一次，操作次数参与时间/能量公式。
+
+</details>

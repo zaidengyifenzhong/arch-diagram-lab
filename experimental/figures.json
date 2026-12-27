@@ -13654,6 +13654,66 @@
       "license": "CC-BY-SA-4.0",
       "review": "§5.5 Redis-benchmark分别set/get/lpush/lpop，Lighttpd用ab对552B、11KB、123KB内容发1M请求、并发10、重复5轮。图是各工作负载的绝对吞吐（kreq/s），相同工作负载内比较 vanilla 与四拦截方法；正文Lighttpd552B SBox降低约3.7%、Secpoline5.7%，响应更大时相对差异减小。不同操作或响应大小请求所含服务工作量不同，不等价于字节带宽，也不支持p99或请求级SLO。",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "arxiv-2026-amisim-f6",
+      "source_id": "arxiv-2026-amisim",
+      "figure": "F6",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-amisim-F6.png",
+      "sha256": "96138e241f279bea3b0bcec06c3bdb6d4006013298998c1c4b509fd398b56289",
+      "width": 1422,
+      "height": 1092,
+      "crop_box_pdf_points": [
+        310,
+        151,
+        547,
+        333
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "review": "§V-A 的 1300 个稳态算例包括 600 个尺寸–条件数、500 个单因素及 200 个联合随机算例；(a) 颜色为匹配电压对的计数，(b/c) 为相对 L2 误差分位统计，不能互换；(d) 纵轴对数刻度、横轴矩阵大小，线为中位墙钟仿真时间、带为 P10–P90，不是目标电路延迟或均值置信区间。参考是 LTspice DC 解，并非芯片实测。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    {
+      "id": "arxiv-2026-amisim-f7",
+      "source_id": "arxiv-2026-amisim",
+      "figure": "F7",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-amisim-F7.png",
+      "sha256": "c39b68992a9cc9127c89e6a1b3f16e2cb49fc75de4e6ee5c56dacefc3954b3fd",
+      "width": 1350,
+      "height": 582,
+      "crop_box_pdf_points": [
+        45,
+        58,
+        270,
+        155
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "review": "§V-A：(a) 360 个 N×κ 网格瞬态案例，在相同误差阈值比较 AMISim 与 LTspice 收敛时间；OPA 参数取 OPA690；图示同阈值 MAPE 为28.3%，R²为0.933，不可将相关性解读成零误差。(b) 500 个 4×4、κ(A)=1.6 矩阵的 AMISim 相对理想解误差分布；正文与先前硬件结果比较的是分布，不是这500次物理测量。能量由分析模型估计，未由此验证。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    {
+      "id": "arxiv-2026-amisim-f8",
+      "source_id": "arxiv-2026-amisim",
+      "figure": "F8",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-amisim-F8.png",
+      "sha256": "9746ce18b452458f789a1560f18cfc6a38c0ce27bcefefe733f54b04736d02c1",
+      "width": 1386,
+      "height": 678,
+      "crop_box_pdf_points": [
+        312,
+        181,
+        543,
+        294
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "review": "§VI：CPU Xeon Gold6330 与 GPU RTX4090 oneMKL/cuSOLVER 实测，模拟 INV 由 AMISim 估计延迟/能量；共同求 N+1 个右手项，数字 FP32、模拟 24bit 定点，正文报告数量级 10⁻⁸ 相对误差。N=1024 估计相对 GPU/CPU 吞吐倍率 3.61/12.87，能效3.82/24.35。不能解释成真实模拟芯片基准，亦非墙钟仿真速度。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     }
   ],
   "sources": {
@@ -15938,6 +15998,25 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "license_evidence_url": "https://arxiv.org/abs/2612.39046v1"
+    },
+    "arxiv-2026-amisim": {
+      "title": "AMISim: A Circuit-to-System Modeling Framework for Precise and Scalable Analog Matrix Inversion Architectures",
+      "authors": [
+        "Junbin Long",
+        "Saitao Zhang",
+        "Zhong Sun"
+      ],
+      "version": "arXiv:2612.22502v1 (2026), 7 physical pages",
+      "doi": "10.48550/arXiv.2612.22502",
+      "url": "https://arxiv.org/pdf/2612.22502v1",
+      "bytes": 1426343,
+      "sha256": "4d3d25c02dd136a136b1c71a1f6b084614cb73114270372664a5918a9e4ce24f",
+      "license_evidence": "Exact arXiv v1 abstract page declares CC BY-NC-SA 4.0, noncommercial and share-alike. F6–F8 figures and captions have no separate third-party credit; F7(b) is AMISim Monte Carlo, not republished hardware measurement.",
+      "modifications": "Whole F6–F8 at 432 dpi, internal labels/colors intact; exclude captions and adjacent text. Cropped rasters remain CC BY-NC-SA 4.0.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_evidence_url": "https://arxiv.org/abs/2612.22502v1"
     }
   }
 }

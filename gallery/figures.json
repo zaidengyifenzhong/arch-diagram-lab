@@ -11298,6 +11298,136 @@
       "source_note": "§3.2 图示区分首次拦截 slow path（红色）和已处理调用 fast path（绿色），用户进程、CPU和内核是三种不同边界，蓝/粉为信任归属。可信用户态monitor与内核validator承担不同职责；数字仅表示各路径内部步骤。§3.1 假定monitor正确及底层可信，侧信道、硬件故障与fault injection不在评估范围内。图不能证明性能、安全性或所有应用兼容；表2与F3–F7是实证，威胁模型也需单独阅读。",
       "paper_notice": "精确预印本 v1 共7幅编号图，F1为架构原图、F3–F7为实验原图；F2为威胁场景插图，仅保留[原文页](https://arxiv.org/pdf/2612.39046v1#page=5)，不计设计/实验原图。原图及裁切按CC BY-SA 4.0 共享，改编须沿用相同许可。",
       "reuse_notice": "改编作品须以 CC BY-SA 4.0 相同许可共享。"
+    },
+    {
+      "id": "arxiv-2026-amisim-F1-d7c3c78d108c18d0",
+      "asset": "assets/arxiv-2026-amisim-F1-d7c3c78d108c18d0.png",
+      "paper_id": "arxiv-2026-amisim",
+      "paper_short": "AMISim",
+      "paper_title": "AMISim: A Circuit-to-System Modeling Framework for Precise and Scalable Analog Matrix Inversion Architectures",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "目标求逆电路结构",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 912,
+      "height": 1308,
+      "source_url": "https://arxiv.org/pdf/2612.22502v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.22502v1#page=2",
+      "source_version": "arXiv:2612.22502v1 (2026), 7 physical pages",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. Cropped raster and adaptations under CC BY-NC-SA 4.0.",
+      "attribution": "Junbin Long、Saitao Zhang、Zhong Sun. AMISim: A Circuit-to-System Modeling Framework for Precise and Scalable Analog Matrix Inversion Architectures. arXiv:2612.22502v1 (2026), 7 physical pages. DOI: https://doi.org/10.48550/arXiv.2612.22502. Source: https://arxiv.org/pdf/2612.22502v1. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/; exact version page https://arxiv.org/abs/2612.22502v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied. Cropped raster and adaptations under CC BY-NC-SA 4.0; noncommercial only, share-alike.",
+      "alt_text": "正值全局反馈 INV 与 kj-shift 扩展实值求逆电路",
+      "source_note": "F1(a) 中阵列和 OPA 形成全局反馈；(b) 用 X=A+kJ 加偏置并扩展一行一列容纳实值矩阵。§II-A 明确不同于双阵列方案。图中红框是电路组织，不给出物理尺寸、闭环建立时间或精度。",
+      "paper_notice": "本精确预印本 F1–F5 收入非实验轨，F6–F8 收入实验轨；仅限非商业用途，裁切图及改编须保持 CC BY-NC-SA 4.0。文中 HP-INV、BlockAMC 和 kj-shift 引用先前算法；图示与各自文献引用不等于本项目验证电路功能。",
+      "reuse_notice": "仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    {
+      "id": "arxiv-2026-amisim-F2-23fcee59b1dcc2d2",
+      "asset": "assets/arxiv-2026-amisim-F2-23fcee59b1dcc2d2.png",
+      "paper_id": "arxiv-2026-amisim",
+      "paper_short": "AMISim",
+      "paper_title": "AMISim: A Circuit-to-System Modeling Framework for Precise and Scalable Analog Matrix Inversion Architectures",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "非理想性在目标电路中的位置",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1404,
+      "height": 978,
+      "source_url": "https://arxiv.org/pdf/2612.22502v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.22502v1#page=3",
+      "source_version": "arXiv:2612.22502v1 (2026), 7 physical pages",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. Cropped raster and adaptations under CC BY-NC-SA 4.0.",
+      "attribution": "Junbin Long、Saitao Zhang、Zhong Sun. AMISim: A Circuit-to-System Modeling Framework for Precise and Scalable Analog Matrix Inversion Architectures. arXiv:2612.22502v1 (2026), 7 physical pages. DOI: https://doi.org/10.48550/arXiv.2612.22502. Source: https://arxiv.org/pdf/2612.22502v1. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/; exact version page https://arxiv.org/abs/2612.22502v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied. Cropped raster and adaptations under CC BY-NC-SA 4.0; noncommercial only, share-alike.",
+      "alt_text": "阵列及OPA电路中IR-drop、OPA偏置、器件/热噪声和量化误差",
+      "source_note": "§III-A 将器件电导采样、热噪声、行列电阻、DAC/ADC 量化与 OPA 偏置加入节点方程。蓝色虚线框是机制标注和示意分布，并非五次测量。模型采用线性电导近似；F6 才是对 SPICE 的数值对照。",
+      "paper_notice": "本精确预印本 F1–F5 收入非实验轨，F6–F8 收入实验轨；仅限非商业用途，裁切图及改编须保持 CC BY-NC-SA 4.0。文中 HP-INV、BlockAMC 和 kj-shift 引用先前算法；图示与各自文献引用不等于本项目验证电路功能。",
+      "reuse_notice": "仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    {
+      "id": "arxiv-2026-amisim-F3-79b91ada6ab3db96",
+      "asset": "assets/arxiv-2026-amisim-F3-79b91ada6ab3db96.png",
+      "paper_id": "arxiv-2026-amisim",
+      "paper_short": "AMISim",
+      "paper_title": "AMISim: A Circuit-to-System Modeling Framework for Precise and Scalable Analog Matrix Inversion Architectures",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "数值迭代与递归分块流程",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1278,
+      "height": 942,
+      "source_url": "https://arxiv.org/pdf/2612.22502v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.22502v1#page=3",
+      "source_version": "arXiv:2612.22502v1 (2026), 7 physical pages",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. Cropped raster and adaptations under CC BY-NC-SA 4.0.",
+      "attribution": "Junbin Long、Saitao Zhang、Zhong Sun. AMISim: A Circuit-to-System Modeling Framework for Precise and Scalable Analog Matrix Inversion Architectures. arXiv:2612.22502v1 (2026), 7 physical pages. DOI: https://doi.org/10.48550/arXiv.2612.22502. Source: https://arxiv.org/pdf/2612.22502v1. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/; exact version page https://arxiv.org/abs/2612.22502v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied. Cropped raster and adaptations under CC BY-NC-SA 4.0; noncommercial only, share-alike.",
+      "alt_text": "HP-INV残差迭代与BlockAMC矩阵分块算法两面板",
+      "source_note": "§III-B，HP-INV 用 LP-INV 和 HP-MVM 更新解与残差，满足精度 P 或最大迭代 M 时退出；BlockAMC 由三个 INV、两个 MVM 顺序求解分块并递归至最小块，A11 在两个求逆步骤复用。流程节点不代表硬件数量或固定周期。",
+      "paper_notice": "本精确预印本 F1–F5 收入非实验轨，F6–F8 收入实验轨；仅限非商业用途，裁切图及改编须保持 CC BY-NC-SA 4.0。文中 HP-INV、BlockAMC 和 kj-shift 引用先前算法；图示与各自文献引用不等于本项目验证电路功能。",
+      "reuse_notice": "仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    {
+      "id": "arxiv-2026-amisim-F4-2b0b8a52fddc4d9a",
+      "asset": "assets/arxiv-2026-amisim-F4-2b0b8a52fddc4d9a.png",
+      "paper_id": "arxiv-2026-amisim",
+      "paper_short": "AMISim",
+      "paper_title": "AMISim: A Circuit-to-System Modeling Framework for Precise and Scalable Analog Matrix Inversion Architectures",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "算法与共享电路的系统组织",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 2940,
+      "height": 996,
+      "source_url": "https://arxiv.org/pdf/2612.22502v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.22502v1#page=4",
+      "source_version": "arXiv:2612.22502v1 (2026), 7 physical pages",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. Cropped raster and adaptations under CC BY-NC-SA 4.0.",
+      "attribution": "Junbin Long、Saitao Zhang、Zhong Sun. AMISim: A Circuit-to-System Modeling Framework for Precise and Scalable Analog Matrix Inversion Architectures. arXiv:2612.22502v1 (2026), 7 physical pages. DOI: https://doi.org/10.48550/arXiv.2612.22502. Source: https://arxiv.org/pdf/2612.22502v1. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/; exact version page https://arxiv.org/abs/2612.22502v1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied. Cropped raster and adaptations under CC BY-NC-SA 4.0; noncommercial only, share-alike.",
+      "alt_text": "AMISim控制器、ALU、LP-INV/HP-MVM、BlockAMC逐层分块与复用电路阵列",
+      "source_note": "F4(a) 黑箭头数据、蓝箭头控制，红虚线迭代区域；(b) 表示逻辑分块数量和大小；(c) 是 N_slices 个共享阵列、DAC/OPA/ADC 与移位累加。§III-B 说明按顺序执行的最小块复用同组电路，HP-MVM 位切片并行，不能按(b)逻辑块数乘出物理阵列面积。",
+      "paper_notice": "本精确预印本 F1–F5 收入非实验轨，F6–F8 收入实验轨；仅限非商业用途，裁切图及改编须保持 CC BY-NC-SA 4.0。文中 HP-INV、BlockAMC 和 kj-shift 引用先前算法；图示与各自文献引用不等于本项目验证电路功能。",
+      "reuse_notice": "仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    {
+      "id": "arxiv-2026-amisim-F5-5ffbdcc4ac947b6b",
+      "asset": "assets/arxiv-2026-amisim-F5-5ffbdcc4ac947b6b.png",
+      "paper_id": "arxiv-2026-amisim",
+      "paper_short": "AMISim",
+      "paper_title": "AMISim: A Circuit-to-System Modeling Framework for Precise and Scalable Analog Matrix Inversion Architectures",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "跨层性能模型聚合图",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 2364,
+      "height": 990,
+      "source_url": "https://arxiv.org/pdf/2612.22502v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.22502v1#page=4",
+      "source_version": "arXiv:2612.22502v1 (2026), 7 physical pages",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. Cropped raster and adaptations under CC BY-NC-SA 4.0.",
+      "attribution": "Junbin Long、Saitao Zhang、Zhong Sun. AMISim: A Circuit-to-System Modeling Framework for Precise and Scalable Analog Matrix Inversion Architectures. arXiv:2612.22502v1 (2026), 7 physical pages. DOI: https://doi.org/10.48550/arXiv.2612.22502. Source: https://arxiv.org/pdf/2612.22502v1. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/; exact version page https://arxiv.org/abs/2612.22502v1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied. Cropped raster and adaptations under CC BY-NC-SA 4.0; noncommercial only, share-alike.",
+      "alt_text": "MVM/INV电路面积延迟能量模型及系统级数字模块树",
+      "source_note": "§IV-A：MVM 开环，按组件模型聚合；INV 闭环，收敛时间依赖矩阵和 OPA 参数，再加 ADC 时间，而面积按组件求和。§IV-B 共享阵列面积与所有逻辑操作的延迟/能量汇总不同；F5 是模型依赖树，不是数值测量或硬件流水线。",
+      "paper_notice": "本精确预印本 F1–F5 收入非实验轨，F6–F8 收入实验轨；仅限非商业用途，裁切图及改编须保持 CC BY-NC-SA 4.0。文中 HP-INV、BlockAMC 和 kj-shift 引用先前算法；图示与各自文献引用不等于本项目验证电路功能。",
+      "reuse_notice": "仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     }
   ],
   "paper_objects": [
@@ -11910,6 +12040,11 @@
       "paper_id": "arxiv-2026-sbox",
       "object_group": "内存保护与资源隔离构件",
       "specific_object": "用户态沙箱系统调用拦截与可信认证边界"
+    },
+    {
+      "paper_id": "arxiv-2026-amisim",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "模拟矩阵求逆电路与跨层建模框架"
     }
   ],
   "reading_guides": [
@@ -16618,7 +16753,52 @@
           "url": "https://arxiv.org/pdf/2612.39046v1#page=4"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-amisim",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "模拟矩阵求逆电路与跨层建模框架",
+      "conditional_design_advice": "模拟器论文应按目标对象、假设/非理想性、算法、软件模型和指标聚合分层；如果不共享实际电路，则不能直接复用 F4 的面积统计方式。",
+      "this_paper_figure_sequence": "F1 正值/实值电路 → F2 非理想性 → F3 HP-INV/BlockAMC 数值流程 → F4 算法映射到复用组件 → F5 面积/时间/能量模型 → F6–F8 独立验证与应用。",
+      "source_ambiguity_or_scope": "本精确预印本 F1–F5 收入非实验轨，F6–F8 收入实验轨；仅限非商业用途，裁切图及改编须保持 CC BY-NC-SA 4.0。文中 HP-INV、BlockAMC 和 kj-shift 引用先前算法；图示与各自文献引用不等于本项目验证电路功能。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            2
+          ],
+          "url": "https://arxiv.org/pdf/2612.22502v1#page=2"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2612.22502v1#page=3"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2612.22502v1#page=3"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2612.22502v1#page=4"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2612.22502v1#page=4"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录122篇论文的498个非实验图示条目（495个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox 共76篇／266条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录123篇论文的503个非实验图示条目（500个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim 共77篇／271条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

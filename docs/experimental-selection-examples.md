@@ -266,3 +266,6 @@
 | SBox：简化用户态内核场景的拦截开销 | 当拦截成本跨数量级用log百分比轴，注明基线与排除setup的测量边界；不要用简化组件测试声称整体系统等价。 | [SBox F5](experimental-system-performance-continued.md#sbox-f5) |
 | SBox：文件系统sandbox的相对开销 | 对数百分比柱仍保留负载定义以及native分母；开销转换为总时长时加1，比较频繁/稀少拦截场景。 | [SBox F6](experimental-system-performance-continued.md#sbox-f6) |
 | SBox：Redis与Lighttpd实际服务吞吐 | 服务吞吐按任务及大小小倍图、保持统一单位；若需尾延迟或带宽，另画相应真实数据。 | [SBox F7](experimental-system-performance-continued.md#sbox-f7) |
+| AMISim F6：精度与仿真耗时四面板 | 模型校验用 parity、扫参热图、仿真速度图分别回答一致性、误差覆盖与运行成本；注明每面板颜色、样本和统计量。 | [AMISim F6](experimental-simulator-validation.md#amisim-f6) |
+| AMISim F7：闭环收敛校验与误差分布 | 将连续时间 parity 与误差概率直方图分面，明确参考解、阈值和样本条件。 | [AMISim F7](experimental-simulator-validation.md#amisim-f7) |
+| AMISim F8：等效吞吐与能效 | 同一负载的等效吞吐和能效分面共享规模轴；用图注或线型明示实测与模型估计。 | [AMISim F8](experimental-simulator-validation.md#amisim-f8) |

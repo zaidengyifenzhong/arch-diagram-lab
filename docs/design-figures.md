@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **148 个案例、397 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **149 个案例、402 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -15,7 +15,7 @@
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-tensorbridge-F4-a7e99b4e74d4a87d.png" alt="Marlin、LiquidGEMM与CUTLASS反量化及MMA的三条路径" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-sbox-F1-e3d76197784aad98.png" alt="CPU、用户进程、内核和可信监控组件及快慢两条系统调用路线" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-coverpipe-F1-a74844a96419632d.png" alt="1F1B四stage分别有计算、发送、接收泳道，显示残差重叠转发" width="240">](design-browse-runtime.md#browse-state-cards) |
-| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-fedsim-F1-6a35dd4a0d8adcb7.png" alt="实验配置、协议层、Ray工作池、评价围绕离散事件调度器" width="240">](design-browse-runtime.md#browse-simulation-cards) |
+| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-amisim-F1-d7c3c78d108c18d0.png" alt="正值全局反馈 INV 与 kj-shift 扩展实值求逆电路" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
@@ -26,7 +26,7 @@
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
 - [数据域、专用系统与验证（续）](design-specialized-continued.md)：12 张完整原图卡。
 - [数据表示、存储层次与处理路径](design-data-paths.md)：68 张完整原图卡。
-- [仿真框架、目标模型与执行平台](design-simulators.md)：39 张完整原图卡。
+- [仿真框架、目标模型与执行平台](design-simulators.md)：44 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [硬件资源与系统边界（续）](design-browse-structure-continued.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [协议状态（续）](design-browse-state-continued.md) · [读图练习](exercises.md)
 
@@ -1139,3 +1139,6 @@
 
 <a id="case-fedsim"></a>
 [case-fedsim](design-simulators.md#case-fedsim)
+
+<a id="case-amisim"></a>
+[case-amisim](design-simulators.md#case-amisim)

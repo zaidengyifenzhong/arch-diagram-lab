@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **717 张实验原图（112 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **720 张实验原图（113 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -88,6 +88,9 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **AMISim F8：等效吞吐与能效**<br>[<img src="../experimental/assets/arxiv-2026-amisim-F8.png" alt="Kalman 联合求解矩阵维度扫描，CPU/GPU与模拟模拟电路的等效吞吐和能效折线" width="260">](../experimental/assets/arxiv-2026-amisim-F8.png)<br>[读法](experimental-simulator-validation.md#amisim-f8) · [署名](../experimental/credits-arxiv-2026-amisim.md#amisim-f8) | 同一负载的等效吞吐和能效分面共享规模轴；用图注或线型明示实测与模型估计。 |
+| **AMISim F7：闭环收敛校验与误差分布**<br>[<img src="../experimental/assets/arxiv-2026-amisim-F7.png" alt="SPICE建立时间与预测时间散点以及AMISim蒙特卡洛相对误差直方图" width="260">](../experimental/assets/arxiv-2026-amisim-F7.png)<br>[读法](experimental-simulator-validation.md#amisim-f7) · [署名](../experimental/credits-arxiv-2026-amisim.md#amisim-f7) | 将连续时间 parity 与误差概率直方图分面，明确参考解、阈值和样本条件。 |
+| **AMISim F6：精度与仿真耗时四面板**<br>[<img src="../experimental/assets/arxiv-2026-amisim-F6.png" alt="六边形计数一致性图、误差热图、单因素热图、仿真用时折线" width="260">](../experimental/assets/arxiv-2026-amisim-F6.png)<br>[读法](experimental-simulator-validation.md#amisim-f6) · [署名](../experimental/credits-arxiv-2026-amisim.md#amisim-f6) | 模型校验用 parity、扫参热图、仿真速度图分别回答一致性、误差覆盖与运行成本；注明每面板颜色、样本和统计量。 |
 | **TensorBridge F6｜正常FP编码的逐案例误差与组合矩阵**<br>[<img src="../experimental/assets/arxiv-2026-tensorbridge-F6.png" alt="FPMA三个误差案例及2×8尾数组合误差矩阵" width="260">](../experimental/assets/arxiv-2026-tensorbridge-F6.png)<br>[读法](experimental-system-performance-continued.md#tensorbridge-f6) · [署名](../experimental/credits-arxiv-2026-tensorbridge.md#tensorbridge-f6) | 对有限编码状态可用案例和全组合误差矩阵明确适用域，注明值域、误差单位和是否按工作负载频率加权。 |
 | **NexKV F14｜实测 BF2 与投影 BF4 的并排扩展**<br>[<img src="../experimental/assets/arxiv-2026-nexkv-F14.png" alt="BF2实测与BF4模拟检索吞吐双面板" width="260">](../experimental/assets/arxiv-2026-nexkv-F14.png)<br>[读法](experimental-system-performance-continued.md#nexkv-f14) · [署名](../experimental/credits-arxiv-2026-nexkv.md#nexkv-f14) | 未来硬件投影与实测分面并显式标注方法及资源假设，保留刻度；不可将预测混入实测平均值。 |
 | **NexKV F4｜缓存与输入 token 的边际累计分布**<br>[<img src="../experimental/assets/arxiv-2026-nexkv-F4.png" alt="五种工作负载上 Cached 与 Input 双线型的CDF" width="260">](../experimental/assets/arxiv-2026-nexkv-F4.png)<br>[读法](experimental-system-performance-continued.md#nexkv-f4) · [署名](../experimental/credits-arxiv-2026-nexkv.md#nexkv-f4) | 用配色分来源、线型分字段并保留共同单位；若要判断两变量是否同时出现，需二维联合分布，而非两个边际CDF。 |

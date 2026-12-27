@@ -2,14 +2,14 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **717 张实验原图（112 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **720 张实验原图（113 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-sbox-F4.png" alt="四FaaS任务比较无拦截、SBox及ptrace组合平均时延" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-tensorbridge-F6.png" alt="FPMA三个误差案例及2×8尾数组合误差矩阵" width="240">](experimental-browse.md#browse-validation) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-amisim-F8.png" alt="Kalman 联合求解矩阵维度扫描，CPU/GPU与模拟模拟电路的等效吞吐和能效折线" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-coverpipe-F15.png" alt="2B浅宽模型在五十亿token预算下的复现曲线与eta扫描" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-sbox-F7.png" alt="分面比较四Redis操作和三个HTTP响应大小的千请求每秒" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-agentfs-F16.png" alt="日志容量对冷恢复毫秒折线及逻辑容量对CAS真实磁盘的对数柱" width="240">](experimental-browse-cost.md#browse-cost-cards) |
@@ -37,7 +37,7 @@
 - [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
 - [系统性能、通信与硬件开销](experimental-system-performance.md)：63 张完整原图。
 - [系统性能、通信与硬件开销（续）](experimental-system-performance-continued.md)：48 张完整原图。
-- [LLM推理仿真与多层验证](experimental-simulator-validation.md)：47 张完整原图。
+- [LLM推理仿真与多层验证](experimental-simulator-validation.md)：50 张完整原图。
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：13 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -2522,6 +2522,15 @@
 
 <a id="fedsim-f5"></a>
 [fedsim-f5](experimental-simulator-validation.md#fedsim-f5)
+
+<a id="amisim-f6"></a>
+[amisim-f6](experimental-simulator-validation.md#amisim-f6)
+
+<a id="amisim-f7"></a>
+[amisim-f7](experimental-simulator-validation.md#amisim-f7)
+
+<a id="amisim-f8"></a>
+[amisim-f8](experimental-simulator-validation.md#amisim-f8)
 
 <a id="mass-f6"></a>
 [mass-f6](experimental-network-interconnect.md#mass-f6)

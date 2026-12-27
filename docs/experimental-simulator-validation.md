@@ -915,3 +915,60 @@ Llama-3.1-8B Mooncake Conversation trace replay。F12(a/b)共用wall-time尺度�
 **数据 → 画法：** 少量不等距超参可用分类刻度的点与误差棒，并对齐机制诊断行；分别标清样本数、聚合方式及误差定义。 对读 [FedSim 模拟器与目标地域拓扑](design-simulators.md#case-fedsim)。
 
 </details>
+
+<a id="amisim-f6"></a>
+## 原图卡：AMISim F6：精度与仿真耗时四面板
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六边形计数一致性图、误差热图、单因素热图、仿真用时折线](../experimental/assets/arxiv-2026-amisim-F6.png)](../experimental/assets/arxiv-2026-amisim-F6.png)
+
+**F6，物理 p5，arXiv:2612.22502v1，样本外预印本，未经本项目复现实验；非商业、相同许可共享。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-amisim.md#amisim-f6) · [原文](https://arxiv.org/pdf/2612.22502v1#page=5)。
+
+**先看图：** 左上点的颜色与右上热图颜色测量的是同一个量吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-A 的 1300 个稳态算例包括 600 个尺寸–条件数、500 个单因素及 200 个联合随机算例；(a) 颜色为匹配电压对的计数，(b/c) 为相对 L2 误差分位统计，不能互换；(d) 纵轴对数刻度、横轴矩阵大小，线为中位墙钟仿真时间、带为 P10–P90，不是目标电路延迟或均值置信区间。参考是 LTspice DC 解，并非芯片实测。
+
+**数据 → 画法：** 模型校验用 parity、扫参热图、仿真速度图分别回答一致性、误差覆盖与运行成本；注明每面板颜色、样本和统计量。 对读 [F1–F5 电路与建模结构](design-simulators.md#case-amisim)。
+
+</details>
+
+<a id="amisim-f7"></a>
+## 原图卡：AMISim F7：闭环收敛校验与误差分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SPICE建立时间与预测时间散点以及AMISim蒙特卡洛相对误差直方图](../experimental/assets/arxiv-2026-amisim-F7.png)](../experimental/assets/arxiv-2026-amisim-F7.png)
+
+**F7，物理 p6，arXiv:2612.22502v1，样本外预印本，未经本项目复现实验；非商业、相同许可共享。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-amisim.md#amisim-f7) · [原文](https://arxiv.org/pdf/2612.22502v1#page=6)。
+
+**先看图：** 两张图都是和 SPICE 的误差一致性实验吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-A：(a) 360 个 N×κ 网格瞬态案例，在相同误差阈值比较 AMISim 与 LTspice 收敛时间；OPA 参数取 OPA690；图示同阈值 MAPE 为28.3%，R²为0.933，不可将相关性解读成零误差。(b) 500 个 4×4、κ(A)=1.6 矩阵的 AMISim 相对理想解误差分布；正文与先前硬件结果比较的是分布，不是这500次物理测量。能量由分析模型估计，未由此验证。
+
+**数据 → 画法：** 将连续时间 parity 与误差概率直方图分面，明确参考解、阈值和样本条件。 对读 [F1–F5 电路与建模结构](design-simulators.md#case-amisim)。
+
+</details>
+
+<a id="amisim-f8"></a>
+## 原图卡：AMISim F8：等效吞吐与能效
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Kalman 联合求解矩阵维度扫描，CPU/GPU与模拟 INV 电路的等效吞吐和能效折线](../experimental/assets/arxiv-2026-amisim-F8.png)](../experimental/assets/arxiv-2026-amisim-F8.png)
+
+**F8，物理 p6，arXiv:2612.22502v1，样本外预印本，未经本项目复现实验；非商业、相同许可共享。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-amisim.md#amisim-f8) · [原文](https://arxiv.org/pdf/2612.22502v1#page=6)。
+
+**先看图：** 三条曲线是否全是实测芯片数据？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI：CPU Xeon Gold6330 与 GPU RTX4090 oneMKL/cuSOLVER 实测，模拟 INV 由 AMISim 估计延迟/能量；共同求 N+1 个右手项，数字 FP32、模拟 24bit 定点，正文报告数量级 10⁻⁸ 相对误差。N=1024 估计相对 GPU/CPU 吞吐倍率 3.61/12.87，能效3.82/24.35。不能解释成真实模拟芯片基准，亦非墙钟仿真速度。
+
+**数据 → 画法：** 同一负载的等效吞吐和能效分面共享规模轴；用图注或线型明示实测与模型估计。 对读 [F1–F5 电路与建模结构](design-simulators.md#case-amisim)。
+
+</details>
