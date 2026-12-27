@@ -1,6 +1,6 @@
 # 推理服务与质量—成本取舍
 
-[实验图鉴总览](experimental-figures.md) · [按数据问题扫图](experimental-browse.md#browse-experiments)
+[实验图鉴总览](experimental-figures.md) · [按数据问题扫图](experimental-browse.md#browse-experiments) · [继续浏览下一册](experimental-inference-serving-continued.md)
 
 
 <a id="brace-f1"></a>

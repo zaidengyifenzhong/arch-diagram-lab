@@ -1019,6 +1019,8 @@
   "shortprompts-f5": "docs/experimental-inference-serving.md#shortprompts-f5",
   "shortprompts-f6": "docs/experimental-inference-serving.md#shortprompts-f6",
   "shortprompts-f7": "docs/experimental-inference-serving.md#shortprompts-f7",
+  "loopxpu-f3": "docs/experimental-inference-serving-continued.md#loopxpu-f3",
+  "loopxpu-f5": "docs/experimental-inference-serving-continued.md#loopxpu-f5",
   "reflex-f9": "docs/experimental-distributed-verification.md#reflex-f9",
   "reflex-f10": "docs/experimental-distributed-verification.md#reflex-f10",
   "reflex-f11": "docs/experimental-distributed-verification.md#reflex-f11",

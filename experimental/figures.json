@@ -18430,6 +18430,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VII-F：TPU v6e Pallas kernel，输入已在VMEM（仿佛与前置矩阵积融合），device time不计固定调用开销；模型分别选择两阶段与多阶段，expected recall≥.90。相对exact bitonic 8.1–125×，相对两阶段2.7–8.8×，绿色标后一种；exact条断轴按数字读。同N262144 K4096硬件ALU utilization 76%且零cross-lane wait，exact32%、两阶段36%；不是整个LLM decode的加速，也非同一个Ara2 RTL参数模型的周期换算。"
+    },
+    {
+      "id": "arxiv-2026-loop-xpu-f3",
+      "source_id": "arxiv-2026-loop-xpu",
+      "figure": "F3",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2026-loop-xpu-F3.png",
+      "sha256": "7c0153706ce9d75be47964f428ad698399d8adebf96e61857b06449c5b18e794",
+      "width": 1458,
+      "height": 768,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        296,
+        198
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.1：(a)Snapdragon 8 Elite Gen5，在cross-loop SSD baseline上CopyLoop对fib code +16.0%、counting +5.8%，创意和说明文−2.7/−12.1%；dual branching创意+8.9%，其余−1.9/−10.2/−6.6%。相对同任务吞吐百分比，不是acceptance率。(b)Ouro-2.6B在8 Elite和8 Elite Gen5，step latency随batch增大变化，4→5转换HVX→HMX的增量+4.6/+5.9ms，之后趋平。不是每token生成时延，且profile用于估计、仍依赖活跃loop和KV。"
+    },
+    {
+      "id": "arxiv-2026-loop-xpu-f5",
+      "source_id": "arxiv-2026-loop-xpu",
+      "figure": "F5",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-loop-xpu-F5.png",
+      "sha256": "94ce11ce8af0dd1a89f42e5767a339c1d07d56e2052ef00fd1ccc8a983913115",
+      "width": 1458,
+      "height": 768,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        296,
+        198
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.3：(a)Ouro-2.6B prompt116→1501，mean step80.8→136.6ms，非固定token数整段latency。(b)Ouro-1.4B固定block预算每次只筛一个intermediate loop，MultiFieldQA full KV87.2%，loop1/2/3=86.2/89.4/88.3%；Qasper83.6%对82.2/87.3/75.6%，非任务F1分数。(c)retrieval task fixed early-window相对full KV，1.4/1.8/2.6B每步降20.2/17.4/18.7%，总decode降13.7/3.2/10.9%；reject增加steps抵消部分收益。(d)8 Elite，idle6.69s、60ms周期6.64s、持续reordering8.40s，仅对应测试间隔和任务，不能断言GPU永不竞争。"
     }
   ],
   "sources": {
@@ -21459,6 +21497,28 @@
       "bytes": 739679,
       "sha256": "786b971936823c38cb14b9c4007ad182b88327e854f52f84dbea3ac5b2a17ba2",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F3–F11 figures and captions inspected; no separate figure license or adapted-image attribution identified. F6(b) is a source-attributed hardware parameter table. F1/F2 mixed source-only; 3 design and 6 experimental originals; no separate figure licensing or adapted-image indication for the included figures.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-loop-xpu": {
+      "title": "Loop.xpu: Efficient Looped Language Model Inference on Heterogeneous Mobile SoCs",
+      "authors": [
+        "Hailong Zou",
+        "Taohong Han",
+        "Maoliang Li",
+        "Yuze Lei",
+        "Jiayu Chen",
+        "Zihao Zheng",
+        "Jiawei Yang",
+        "Xiang Chen"
+      ],
+      "version": "arXiv 2612.32117v1",
+      "doi": "10.48550/arXiv.2612.32117",
+      "url": "https://arxiv.org/pdf/2612.32117v1",
+      "bytes": 2584751,
+      "sha256": "45ec209fcabdd2f1b998b2199834e46ecfdc318326d43732835b74098fafac62",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F7 figures and captions inspected; no separate figure license or adapted-image attribution identified for included figures. F4 mixed whole source link only; F8–F18 pending.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

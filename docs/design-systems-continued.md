@@ -1065,3 +1065,72 @@ F2以同一CPU执行框图叠加live与replay两种模式，突出模型网络�
 **选图建议：** 记录/回放图用同一硬件边界、不同线型或颜色标替换的外部依赖，并画结果验收和测量入口；不要把软件recorder当周期精确硬件模拟。
 
 </details>
+
+<a id="case-loop-xpu"></a>
+## 189. Loop.xpu：从循环模型的硬件抽象到跨循环批处理与共享内存运行时
+
+F1以三组冲突提出问题，F2将模型、token时间序列与移动SoC硬件边界并排，F6逐项映射设计机会，F7汇合成生成主路径和系统支持。对读[实验轨 F3/F5](../experimental/credits-arxiv-2026-loop-xpu.md)；F4 混合内存示意与测量，仅保留[原文 p4](https://arxiv.org/pdf/2612.32117v1#page=4)。F8–F10细节图、F11–F18实验后续收录。
+
+### F1：跨循环投机的三种瓶颈问题图
+
+[![三段挑战：错误候选、NPU变批成本、重复前缀和workspace、GPU/NPU共享LPDDR](../gallery/assets/arxiv-2026-loop-xpu-F1-c3a82bf1249420aa.png)](../gallery/papers/arxiv-2026-loop-xpu.md#f1)
+
+*样本外原图 · LoopXPU · 物理 p1 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-loop-xpu.md#f1) · [原文](https://arxiv.org/pdf/2612.32117v1#page=1)*
+
+**先看图：** 为什么候选接受率高也可能不加速？图中的idle workspace是否代表真的并行执行？
+
+<details><summary>核对答案与画法</summary>
+
+§1/§3：C1 draft匹配最终预测才有用，NPU batch 4→5与5→6的增量成本不同；C2候选共享已提交前缀、动态graph各自预留workspace造成容量冗余，但串行graph不同时使用scratch；C3每loop各KV历史，NPU decoding和GPU KV selection竞争共享LPDDR带宽。条带与箭头是问题示意，不是容量、时延或实测带宽（实证F3–F5）。
+
+**选图建议：** 动机图在同一系统对象上把具体冲突、代价及发生条件可视化，后续每个设计模块应能对应一项证据；不要在示意条长度上读数。
+
+</details>
+
+### F2：LoopLM 共享权重、跨循环token调度与异构SoC抽象
+
+[![(a)共享Transformer权重/各loop KV；(b)loop×step对齐及reject/flush；(c)CPU/GPU/NPU/LPDDR/UFS/VTCM](../gallery/assets/arxiv-2026-loop-xpu-F2-ce7010eb7a779eb3.png)](../gallery/papers/arxiv-2026-loop-xpu.md#f2)
+
+*样本外原图 · LoopXPU · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-loop-xpu.md#f2) · [原文](https://arxiv.org/pdf/2612.32117v1#page=3)*
+
+**先看图：** 共享权重是否表示KV cache也共享？(b) s3三行是三个独立输入并行吗？
+
+<details><summary>核对答案与画法</summary>
+
+§2：同一stack反复执行R个loop，中间hidden state与每loop KV不同，计算RL个逻辑block却只存L个物理layer权重。早loop draft先执行后续token，final loop核验；同一步batch含不同token、不同loop深度，同权重共享投影但各行因果mask/KV独立。例s3三行，s5 reject后flush衍生draft，正确token hot后两步无commit；最终按顺序提交。图(c)抽象共享DRAM/Flash与Hexagon HVX、HMX、VTCM、DMA，不是板级拓扑和峰值硬件带宽；CPU/GPU/NPU图标表示计算资源。lossless保持serial greedy输出要求已保留状态与verified prefix一致、相同计算和attention context，数值差异除外。
+
+**选图建议：** 背景图把数学抽象、时序和物理资源并排并让同一token读者可追踪；明确何物共享、何物独立、何时回滚，不把step编号当ns。
+
+</details>
+
+### F6：三类异构执行机会的对应图
+
+[![CPU反馈/时延profile、graph与KV复用、GPU/NPU流量和近似早层筛选](../gallery/assets/arxiv-2026-loop-xpu-F6-72a8e85ad3d4eedd.png)](../gallery/papers/arxiv-2026-loop-xpu.md#f6)
+
+*样本外原图 · LoopXPU · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-loop-xpu.md#f6) · [原文](https://arxiv.org/pdf/2612.32117v1#page=5)*
+
+**先看图：** 异构机会图是否已经给出完整软件架构？早期筛选KV后verification还用同一子集吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3.4：CPU依据verification feedback和NPU profile择候选深度/分支；NPU recurring shape支持graph缓存，顺序执行允许共workspace，分支共享前缀且各loop预填合法区域；GPU异步用recent keys评分，近似模式在早loop选择KV block，verification仍用完整上下文。图未说明反馈阈值、缓存key、同步发布、回滚，F7–F10展开。流量条仅示意，不代表重叠百分比。
+
+**选图建议：** 让每项机会对应前面的瓶颈图与实测证据，再汇到统一架构；不把设计机会当已验证性能结论。
+
+</details>
+
+### F7：Loop.xpu 整体生成路径与系统支持架构
+
+[![上层CPU admission / NPU batch-shared stack/readout，下层shape plan/KV bank和GPU bitmap，反馈及profile](../gallery/assets/arxiv-2026-loop-xpu-F7-e6aa65dec25ef395.png)](../gallery/papers/arxiv-2026-loop-xpu.md#f7)
+
+*样本外原图 · LoopXPU · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-loop-xpu.md#f7) · [原文](https://arxiv.org/pdf/2612.32117v1#page=6)*
+
+**先看图：** 哪些是每步主路径，哪些是异步支持？Loop2 promote是否就等于final commit？
+
+<details><summary>核对答案与画法</summary>
+
+§4：CPU先组required ready rows再选draft，NPU从形状相关graph执行共享Transformer，早期输出可promote候选，final-loop才commit verified prefix。下层缓存plan共享临时workspace，speculative state保存在各loop已有KV bank预留槽；prefill local view。GPU仅近似模式异步评分历史KV（recent keys代理、sampled layers），发布有效bitmap供早loop；deeper verification仍full-context。但早loop裁剪可改变hidden state，全量verification不能保证等同serial greedy；GPU可禁用而其他两机制保留。图中profile、mask和verification feedback是不同类型控制/状态边，不是全部物理总线。
+
+**选图建议：** 系统总览要分主生成流与资源/状态支持层，标CPU/NPU/GPU角色、异步发布、候选promote和commit差异；用虚实线区分反馈及条件路径。
+
+</details>

@@ -329,3 +329,5 @@
 | TopKVector F9：固定时延与固定SRAM双约束Pareto前沿 | 资源预算用成对前沿图，明确固定项、横轴单位和支配方向，区别峰值容量与交通量；不把离散前沿连线当所有中间点都可运行。 | [TopKVector F9](experimental-specialized-performance.md#topkvector-f9) |
 | TopKVector F10：应用质量误差与预期召回关系 | 下游质量用相对基线、明确重采样单位和置信区间；把模型recall与实际端任务验证分开，不把不显著误当等价证明。 | [TopKVector F10](experimental-specialized-performance.md#topkvector-f10) |
 | TopKVector F11：TPU实际kernel延迟及近似方案同recall比较 | 真实设备移植验证用与模拟实验匹配的问题尺寸、相同近似质量与清楚的计时边界；倍数贴参考组，避免混同两种baseline与端到端结果。 | [TopKVector F11](experimental-specialized-performance.md#topkvector-f11) |
+| Loop.xpu F3：工作负载依赖的草稿收益与批量NPU代价 | 正负条展示策略反例，再用绝对latency扫描解释同一增量batch不同成本；标设备、模型、横轴转折及不同分母。 | [LoopXPU F3](experimental-inference-serving-continued.md#loopxpu-f3) |
+| Loop.xpu F5：KV 压力、逐loop召回影响与异构竞争 | 组合实验分开步长、接受率、总时间与设备竞争；每分面标测试条件与绝对/相对分母，不把每步缩短当同等端到端改善。 | [LoopXPU F5](experimental-inference-serving-continued.md#loopxpu-f5) |
