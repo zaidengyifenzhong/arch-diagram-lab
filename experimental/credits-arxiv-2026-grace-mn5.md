@@ -92,3 +92,120 @@
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="gracemn5-f9"></a>
+## GraceMN5 F9：Grace MN5 F9：点到点带宽随消息大小变化
+
+[原文物理 p17](https://arxiv.org/pdf/2612.39342v1#page=17) · [读图与统计边界](../docs/experimental-hpc-energy.md#gracemn5-f9)
+
+![两平台osu_bw，消息KiB对数轴、GB/s与NDR200 25GB/s参考线](assets/arxiv-2026-grace-mn5-F9.png)
+
+署名：Majesa Trimmel、Fabio Banchelli、David Vicente、Bibek Chapagain、Filippo Spiga、Filippo Mantovani、Marta Garcia-Gasulla。*Evaluating Energy and Performance on a MareNostrum Partition Based on NVIDIA Grace*。[arXiv DOI 10.48550/arXiv.2612.39342](https://doi.org/10.48550/arXiv.2612.39342)。样本外；32页 [arXiv 2612.39342v1](https://arxiv.org/abs/2612.39342v1) PDF，不混用正式会议版图号及许可。源文件 2,633,641 字节，SHA-256 `657d3a8b4d2cb7e7d8b8420ce84a644bf7ef63163e8eeccf6b89060df4ca25e6`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F9以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="gracemn5-f10"></a>
+## GraceMN5 F10：Grace MN5 F10：点到点时延与消息大小扫描
+
+[原文物理 p17](https://arxiv.org/pdf/2612.39342v1#page=17) · [读图与统计边界](../docs/experimental-hpc-energy.md#gracemn5-f10)
+
+![两平台osu_latency曲线，消息大小与微秒均为对数轴](assets/arxiv-2026-grace-mn5-F10.png)
+
+署名：Majesa Trimmel、Fabio Banchelli、David Vicente、Bibek Chapagain、Filippo Spiga、Filippo Mantovani、Marta Garcia-Gasulla。*Evaluating Energy and Performance on a MareNostrum Partition Based on NVIDIA Grace*。[arXiv DOI 10.48550/arXiv.2612.39342](https://doi.org/10.48550/arXiv.2612.39342)。样本外；32页 [arXiv 2612.39342v1](https://arxiv.org/abs/2612.39342v1) PDF，不混用正式会议版图号及许可。源文件 2,633,641 字节，SHA-256 `657d3a8b4d2cb7e7d8b8420ce84a644bf7ef63163e8eeccf6b89060df4ca25e6`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F10以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="gracemn5-f11"></a>
+## GraceMN5 F11：Grace MN5 F11：同一平台不同MPI库的带宽曲线
+
+[原文物理 p18](https://arxiv.org/pdf/2612.39342v1#page=18) · [读图与统计边界](../docs/experimental-hpc-energy.md#gracemn5-f11)
+
+![两平台和五种MPI实现，消息尺寸扫描与链路峰值参考](assets/arxiv-2026-grace-mn5-F11.png)
+
+署名：Majesa Trimmel、Fabio Banchelli、David Vicente、Bibek Chapagain、Filippo Spiga、Filippo Mantovani、Marta Garcia-Gasulla。*Evaluating Energy and Performance on a MareNostrum Partition Based on NVIDIA Grace*。[arXiv DOI 10.48550/arXiv.2612.39342](https://doi.org/10.48550/arXiv.2612.39342)。样本外；32页 [arXiv 2612.39342v1](https://arxiv.org/abs/2612.39342v1) PDF，不混用正式会议版图号及许可。源文件 2,633,641 字节，SHA-256 `657d3a8b4d2cb7e7d8b8420ce84a644bf7ef63163e8eeccf6b89060df4ca25e6`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F11以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="gracemn5-f12"></a>
+## GraceMN5 F12：Grace MN5 F12：不同MPI协议路径的点到点时延
+
+[原文物理 p18](https://arxiv.org/pdf/2612.39342v1#page=18) · [读图与统计边界](../docs/experimental-hpc-energy.md#gracemn5-f12)
+
+![五种库/平台组合的消息尺寸—时延曲线，双log轴](assets/arxiv-2026-grace-mn5-F12.png)
+
+署名：Majesa Trimmel、Fabio Banchelli、David Vicente、Bibek Chapagain、Filippo Spiga、Filippo Mantovani、Marta Garcia-Gasulla。*Evaluating Energy and Performance on a MareNostrum Partition Based on NVIDIA Grace*。[arXiv DOI 10.48550/arXiv.2612.39342](https://doi.org/10.48550/arXiv.2612.39342)。样本外；32页 [arXiv 2612.39342v1](https://arxiv.org/abs/2612.39342v1) PDF，不混用正式会议版图号及许可。源文件 2,633,641 字节，SHA-256 `657d3a8b4d2cb7e7d8b8420ce84a644bf7ef63163e8eeccf6b89060df4ca25e6`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F12图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F12以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="gracemn5-f13"></a>
+## GraceMN5 F13：Grace MN5 F13：三种集合通信随节点数扩展
+
+[原文物理 p18](https://arxiv.org/pdf/2612.39342v1#page=18) · [读图与统计边界](../docs/experimental-hpc-energy.md#gracemn5-f13)
+
+![Alltoall、Alltoallv、Allreduce三个小图，五种平台/库组合，1MiB消息](assets/arxiv-2026-grace-mn5-F13.png)
+
+署名：Majesa Trimmel、Fabio Banchelli、David Vicente、Bibek Chapagain、Filippo Spiga、Filippo Mantovani、Marta Garcia-Gasulla。*Evaluating Energy and Performance on a MareNostrum Partition Based on NVIDIA Grace*。[arXiv DOI 10.48550/arXiv.2612.39342](https://doi.org/10.48550/arXiv.2612.39342)。样本外；32页 [arXiv 2612.39342v1](https://arxiv.org/abs/2612.39342v1) PDF，不混用正式会议版图号及许可。源文件 2,633,641 字节，SHA-256 `657d3a8b4d2cb7e7d8b8420ce84a644bf7ef63163e8eeccf6b89060df4ca25e6`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F13图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F13以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="gracemn5-f14"></a>
+## GraceMN5 F14：Grace MN5 F14：配置频率与实际持续频率的FMA吞吐
+
+[原文物理 p19](https://arxiv.org/pdf/2612.39342v1#page=19) · [读图与统计边界](../docs/experimental-hpc-energy.md#gracemn5-f14)
+
+![整节点DP FMA吞吐 vs 配置GHz，点标注实测持续频率，虚线理想线性](assets/arxiv-2026-grace-mn5-F14.png)
+
+署名：Majesa Trimmel、Fabio Banchelli、David Vicente、Bibek Chapagain、Filippo Spiga、Filippo Mantovani、Marta Garcia-Gasulla。*Evaluating Energy and Performance on a MareNostrum Partition Based on NVIDIA Grace*。[arXiv DOI 10.48550/arXiv.2612.39342](https://doi.org/10.48550/arXiv.2612.39342)。样本外；32页 [arXiv 2612.39342v1](https://arxiv.org/abs/2612.39342v1) PDF，不混用正式会议版图号及许可。源文件 2,633,641 字节，SHA-256 `657d3a8b4d2cb7e7d8b8420ce84a644bf7ef63163e8eeccf6b89060df4ca25e6`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F14图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F14以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="gracemn5-f15"></a>
+## GraceMN5 F15：Grace MN5 F15：计算能效与配置频率的最优点
+
+[原文物理 p19](https://arxiv.org/pdf/2612.39342v1#page=19) · [读图与统计边界](../docs/experimental-hpc-energy.md#gracemn5-f15)
+
+![整节点FMA GFlop/J，频率扫描及实际持续频率标签](assets/arxiv-2026-grace-mn5-F15.png)
+
+署名：Majesa Trimmel、Fabio Banchelli、David Vicente、Bibek Chapagain、Filippo Spiga、Filippo Mantovani、Marta Garcia-Gasulla。*Evaluating Energy and Performance on a MareNostrum Partition Based on NVIDIA Grace*。[arXiv DOI 10.48550/arXiv.2612.39342](https://doi.org/10.48550/arXiv.2612.39342)。样本外；32页 [arXiv 2612.39342v1](https://arxiv.org/abs/2612.39342v1) PDF，不混用正式会议版图号及许可。源文件 2,633,641 字节，SHA-256 `657d3a8b4d2cb7e7d8b8420ce84a644bf7ef63163e8eeccf6b89060df4ca25e6`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F15图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F15以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="gracemn5-f16"></a>
+## GraceMN5 F16：Grace MN5 F16：配置频率对主存带宽的影响
+
+[原文物理 p20](https://arxiv.org/pdf/2612.39342v1#page=20) · [读图与统计边界](../docs/experimental-hpc-energy.md#gracemn5-f16)
+
+![整节点STREAM Triad，频率扫描、持续频率点标与理论带宽虚线](assets/arxiv-2026-grace-mn5-F16.png)
+
+署名：Majesa Trimmel、Fabio Banchelli、David Vicente、Bibek Chapagain、Filippo Spiga、Filippo Mantovani、Marta Garcia-Gasulla。*Evaluating Energy and Performance on a MareNostrum Partition Based on NVIDIA Grace*。[arXiv DOI 10.48550/arXiv.2612.39342](https://doi.org/10.48550/arXiv.2612.39342)。样本外；32页 [arXiv 2612.39342v1](https://arxiv.org/abs/2612.39342v1) PDF，不混用正式会议版图号及许可。源文件 2,633,641 字节，SHA-256 `657d3a8b4d2cb7e7d8b8420ce84a644bf7ef63163e8eeccf6b89060df4ca25e6`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F16图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F16以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="gracemn5-f17"></a>
+## GraceMN5 F17：Grace MN5 F17：内存能效随配置频率扫描
+
+[原文物理 p20](https://arxiv.org/pdf/2612.39342v1#page=20) · [读图与统计边界](../docs/experimental-hpc-energy.md#gracemn5-f17)
+
+![整节点STREAM GB/J，双平台曲线，实测持续频率标注](assets/arxiv-2026-grace-mn5-F17.png)
+
+署名：Majesa Trimmel、Fabio Banchelli、David Vicente、Bibek Chapagain、Filippo Spiga、Filippo Mantovani、Marta Garcia-Gasulla。*Evaluating Energy and Performance on a MareNostrum Partition Based on NVIDIA Grace*。[arXiv DOI 10.48550/arXiv.2612.39342](https://doi.org/10.48550/arXiv.2612.39342)。样本外；32页 [arXiv 2612.39342v1](https://arxiv.org/abs/2612.39342v1) PDF，不混用正式会议版图号及许可。源文件 2,633,641 字节，SHA-256 `657d3a8b4d2cb7e7d8b8420ce84a644bf7ef63163e8eeccf6b89060df4ca25e6`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F17图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F17以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

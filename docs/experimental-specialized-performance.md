@@ -458,11 +458,11 @@ F1是分析模型：989 TFLOP/s除以3.35 TB/s得到约295 FLOP/Byte分界；dec
 
 **F2，物理 p8，arXiv 2612.37941v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-amx-xmx.md#amxxmx-f2) · [原文](https://arxiv.org/pdf/2612.37941v1#page=8)。
 
-**先看图：** 曲线纵轴是bit mismatch probability吗？B200误差6×10⁻³代表实机的每个乘加结果都错0.6%？
+**先看图：** 曲线纵轴是bit mismatch probability吗？B200误差6×10⁻³代表实机的每个乘加结果都错0.6%？ [F1](design-specialized-continued.md#case-amx-xmx) 的双累加链能直接解释F2的Intel PVC曲线吗？
 
 <details><summary>核对答案与选图建议</summary>
 
-§VII：每长度k=10²…10⁶，用100组[0,1)非负输入并按fp16/bf16舍入，产品参考FP64补偿求和，比较各MATLAB模型按块FP32累加的mean absolute relative error。h=2⁻²⁴，灰线kh及sqrt(k)h为增长参照。k=10⁶ B200约6×10⁻³，PVC约6×10⁻⁴、MI300X约10⁻⁵；纵轴绝对值不提供符号，偏小结论来自正文的舍入分析。不是硬件随机mismatch验证：§VI是10⁶独立点积、零观察mismatch、uniform先验下99.9999% posterior置信的上界约1.38×10⁻⁵（限采样分布）。不是一个确定性证明，也不能推出任意符号/模型上的误差或吞吐。
+§VII：每长度k=10²…10⁶，用100组[0,1)非负输入并按fp16/bf16舍入，产品参考FP64补偿求和，比较各MATLAB模型按块FP32累加的mean absolute relative error。h=2⁻²⁴，灰线kh及sqrt(k)h为增长参照。k=10⁶ B200约6×10⁻³，PVC约6×10⁻⁴、MI300X约10⁻⁵；纵轴绝对值不提供符号，偏小结论来自正文的舍入分析。 **跨图反例：** F1是CPU Xeon AMX，F2仅含GPU模型（Intel PVC XMX、B200、MI300X）和顺序FP32累加，没有AMX曲线。[§IV-A / Algorithm 1](https://arxiv.org/pdf/2612.37941v1#page=4) 的XMX BF16/FP16 DPAS采用一链从c起、一链从0起，成对乘积对齐后向下舍入并累加；F1的AMX两链均从0开始并在合并后另加c。不能仅凭同为Intel或双链就从F1解释F2。若要以图支撑偏差方向，应补有符号相对误差的统计，不能把绝对值曲线当成负偏差。不是硬件随机mismatch验证：§VI是10⁶独立点积、零观察mismatch、uniform先验下99.9999% posterior置信的上界约1.38×10⁻⁵（限采样分布）。不是一个确定性证明，也不能推出任意符号/模型上的误差或吞吐。
 
 **数据 → 画法：** 长度跨度大用log-log双精度面板，灰线注明模型参照而非测量；标参考精度、输入分布与均值绝对相对误差定义，分开报告位一致性统计。 对读 [机制图](design-specialized-continued.md#case-amx-xmx)。
 

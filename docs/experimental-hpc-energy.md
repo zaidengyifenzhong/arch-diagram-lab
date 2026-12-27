@@ -137,3 +137,174 @@
 **数据 → 画法：** 保留原图但在解释中突出传感器口径差异，若重新设计实验图应将估算、实测和差额项明确标识，不用同色暗示同定义。 对读 [机制图](design-specialized-continued.md#case-grace-mn5)。
 
 </details>
+
+<a id="gracemn5-f9"></a>
+## 原图卡：Grace MN5 F9：点到点带宽随消息大小变化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两平台osu_bw，消息KiB对数轴、GB/s与NDR200 25GB/s参考线](../experimental/assets/arxiv-2026-grace-mn5-F9.png)](../experimental/assets/arxiv-2026-grace-mn5-F9.png)
+
+**F9，物理 p17，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f9) · [原文](https://arxiv.org/pdf/2612.39342v1#page=17)。
+
+**先看图：** GPP超25GB/s的误差条是否说明单条NDR200超出物理峰值？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.5.1/4.1.3，两节点各一MPI进程，NGP与GPP同类NDR200，8KiB约7 vs14GB/s，到64KiB汇合；NGP约8KiB为eager→rendezvous。GPP五轮中三轮24.7、两轮29.8GB/s，正文指出与tray/rack/island放置有关，不能用此推断单条链路超峰值。图条为五次重复min–max。
+
+**数据 → 画法：** 带宽曲线加物理链路参考、消息大小与拓扑/协议条件；出现超峰值时检查链路数、路由、测量聚合。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f10"></a>
+## 原图卡：Grace MN5 F10：点到点时延与消息大小扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两平台osu_latency曲线，消息大小与微秒均为对数轴](../experimental/assets/arxiv-2026-grace-mn5-F10.png)](../experimental/assets/arxiv-2026-grace-mn5-F10.png)
+
+**F10，物理 p17，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f10) · [原文](https://arxiv.org/pdf/2612.39342v1#page=17)。
+
+**先看图：** 小消息延时差是否和F9峰值带宽同一原因？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1.3：NGP小消息约2.6µs vs GPP1.5µs，约128KiB第二次协议转换前NGP更慢，大消息接近。F9是带宽微基准，F10是单独时延微基准，不用message size/峰值直接代替测得延时；变更协议解释来自正文而非折线形状独证。
+
+**数据 → 画法：** 在相同大小点并读带宽与时延，按协议断点注明设置与单位，尤其避免将log轴等距误读为线性变化。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f11"></a>
+## 原图卡：Grace MN5 F11：同一平台不同MPI库的带宽曲线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两平台和五种MPI实现，消息尺寸扫描与链路峰值参考](../experimental/assets/arxiv-2026-grace-mn5-F11.png)](../experimental/assets/arxiv-2026-grace-mn5-F11.png)
+
+**F11，物理 p18，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f11) · [原文](https://arxiv.org/pdf/2612.39342v1#page=18)。
+
+**先看图：** 中等消息MPICH差是否能证明NGP硬件链路带宽差？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1.3：NGP Open MPI与NVIDIA HPC SDK几乎相同；MPICH 8–16KiB约7GB/s，其他约13.5。大消息均约24.7，GPP也有两库。改变MPI实现会改变所见吞吐，因此不能从中等消息单一曲线归因物理链路。对照F12时延。
+
+**数据 → 画法：** 同平台比较库实现时采用同一轴、线型区分平台、颜色区分库，写精确版本和消息区间。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f12"></a>
+## 原图卡：Grace MN5 F12：不同MPI协议路径的点到点时延
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五种库/平台组合的消息尺寸—时延曲线，双log轴](../experimental/assets/arxiv-2026-grace-mn5-F12.png)](../experimental/assets/arxiv-2026-grace-mn5-F12.png)
+
+**F12，物理 p18，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f12) · [原文](https://arxiv.org/pdf/2612.39342v1#page=18)。
+
+**先看图：** F11带宽最慢的MPICH是否所有消息的延时也最高？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1.3：NGP MPICH在64–128KiB时延最低，没有另外两库的第二个协议断点；GPP Intel MPI所有尺寸低于Open MPI（小消息1.26 vs1.45µs）。带宽与时延受协议和测量模式影响，不是单一能力排名。
+
+**数据 → 画法：** 同一数据问题对读F11/12，保留完整图例和实测范围，按消息大小比较，不只挑单一极值。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f13"></a>
+## 原图卡：Grace MN5 F13：三种集合通信随节点数扩展
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Alltoall、Alltoallv、Allreduce三个小图，五种平台/库组合，1MiB消息](../experimental/assets/arxiv-2026-grace-mn5-F13.png)](../experimental/assets/arxiv-2026-grace-mn5-F13.png)
+
+**F13，物理 p18，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f13) · [原文](https://arxiv.org/pdf/2612.39342v1#page=18)。
+
+**先看图：** 两个all-to-all的排名是否一定适用于Allreduce？非2次幂节点为何值得单列？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1.3每节点一MPI进程，2–32节点，消息1MiB。32节点Alltoall GPP约2900µs、NGP约1470–1850；MPICH在NGP Alltoall最慢而Alltoallv最快。Allreduce Open MPI GPP最快，NVIDIA HPC SDK最慢；21和27节点跳升32下降，作者归因算法对非2次幂的行为，并非推断网络在21节点坏掉。三个面板纵轴范围不同。
+
+**数据 → 画法：** 按集合操作分面且明确每进程消息大小/进程映射；保留非2次幂节点做反例，比较同一面板数值不比较不同轴的线高。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f14"></a>
+## 原图卡：Grace MN5 F14：配置频率与实际持续频率的FMA吞吐
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![整节点DP FMA吞吐 vs 配置GHz，点标注实测持续频率，虚线理想线性](../experimental/assets/arxiv-2026-grace-mn5-F14.png)](../experimental/assets/arxiv-2026-grace-mn5-F14.png)
+
+**F14，物理 p19，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f14) · [原文](https://arxiv.org/pdf/2612.39342v1#page=19)。
+
+**先看图：** 配置3.8GHz是否代表GPP每核实际运行3.8GHz？虚线是实测替代方案？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1.4：NGP 3.42GHz设置下持续3.15；GPP设置2.5以上持续2.42–2.49，作者认为与AVX512全核turbo上限有关。虚线代表线性扩展假设，不是执行过的配置；两台整节点144/112核且执行不同SIMD。
+
+**数据 → 画法：** 频率扫描显式区分设定值与实际观察值；标点注释可避免把请求频率当实机运行频率，附同轴理想趋势作为参照。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f15"></a>
+## 原图卡：Grace MN5 F15：计算能效与配置频率的最优点
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![整节点FMA GFlop/J，频率扫描及实际持续频率标签](../experimental/assets/arxiv-2026-grace-mn5-F15.png)](../experimental/assets/arxiv-2026-grace-mn5-F15.png)
+
+**F15，物理 p19，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f15) · [原文](https://arxiv.org/pdf/2612.39342v1#page=19)。
+
+**先看图：** 最大吞吐配置是否就是能效最优？100MHz能耗最低是否一定效率最高？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1.4：NGP 2GHz能效29.14 GFlop/J，近最高设置的两倍；100MHz仅4.31，GPP1.5GHz峰值12.02、此后10.23–12.02。低频固定基线功率降低吞吐，不能仅按W判断能效；F14显示GPP计算吞吐更高。
+
+**数据 → 画法：** 同一频率轴并读性能和能效，保留两端非单调现象；若目标是deadline或任务能量，需要另外测应用。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f16"></a>
+## 原图卡：Grace MN5 F16：配置频率对主存带宽的影响
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![整节点STREAM Triad，频率扫描、持续频率点标与理论带宽虚线](../experimental/assets/arxiv-2026-grace-mn5-F16.png)](../experimental/assets/arxiv-2026-grace-mn5-F16.png)
+
+**F16，物理 p20，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f16) · [原文](https://arxiv.org/pdf/2612.39342v1#page=20)。
+
+**先看图：** F14中的FMA吞吐随频率变化规律是否也适用于内存带宽？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1.4：GPP约400GB/s平坦，作者指出uncore频率独立管理；STREAM负载频率不超过3.0GHz。NGP 0.1GHz已581.9GB/s（53%理论峰值），最高约900GB/s、实际3.29GHz高于FMA的3.15GHz，负载/功率上限不同。不能把FMA频率标签直接复制到STREAM。
+
+**数据 → 画法：** 相同平台不同微基准频率扫描共享配置轴但标各自实测运行频率，理论峰值线注明是带宽而非计算吞吐。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f17"></a>
+## 原图卡：Grace MN5 F17：内存能效随配置频率扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![整节点STREAM GB/J，双平台曲线，实测持续频率标注](../experimental/assets/arxiv-2026-grace-mn5-F17.png)](../experimental/assets/arxiv-2026-grace-mn5-F17.png)
+
+**F17，物理 p20，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f17) · [原文](https://arxiv.org/pdf/2612.39342v1#page=20)。
+
+**先看图：** NGP低频内存能效最高能推出所有HPC应用都应降低频率吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1.4：NGP低频约4GB/J、最高频约1.85，节点功率126→450W；GPP带宽近不变、功率747→960W，能效约.53→.43。只对STREAM带宽/节点功率，F15 FMA计算能效反而在2GHz峰值。混合负载、运行时间和通信会改变任务能量最优；不可用微基准结论直接设置所有应用频率。
+
+**数据 → 画法：** 把计算密集与内存密集曲线分别展示，标成本函数是能效还是任务能量，后者需用实际应用数据。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>

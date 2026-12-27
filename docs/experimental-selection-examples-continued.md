@@ -180,3 +180,12 @@
 | Grace MN5 F6：主存带宽与线程数扫描对理论峰值 | 带宽扫描画理论上界为虚线、实测为点线，标线程绑定、阵列尺寸和重复聚合；按满核比较和按等线程比较分开。 | [GraceMN5 F6](experimental-hpc-energy.md#gracemn5-f6) |
 | Grace MN5 F7：STREAM主存能效与线程规模 | 将比值和原始分子、分母对读；不同线程最佳能效点与最大带宽点可能不同，不只展示满配值。 | [GraceMN5 F7](experimental-hpc-energy.md#gracemn5-f7) |
 | Grace MN5 F8：STREAM节点功率的测量边界 | 保留原图但在解释中突出传感器口径差异，若重新设计实验图应将估算、实测和差额项明确标识，不用同色暗示同定义。 | [GraceMN5 F8](experimental-hpc-energy.md#gracemn5-f8) |
+| Grace MN5 F9：点到点带宽随消息大小变化 | 带宽曲线加物理链路参考、消息大小与拓扑/协议条件；出现超峰值时检查链路数、路由、测量聚合。 | [GraceMN5 F9](experimental-hpc-energy.md#gracemn5-f9) |
+| Grace MN5 F10：点到点时延与消息大小扫描 | 在相同大小点并读带宽与时延，按协议断点注明设置与单位，尤其避免将log轴等距误读为线性变化。 | [GraceMN5 F10](experimental-hpc-energy.md#gracemn5-f10) |
+| Grace MN5 F11：同一平台不同MPI库的带宽曲线 | 同平台比较库实现时采用同一轴、线型区分平台、颜色区分库，写精确版本和消息区间。 | [GraceMN5 F11](experimental-hpc-energy.md#gracemn5-f11) |
+| Grace MN5 F12：不同MPI协议路径的点到点时延 | 同一数据问题对读F11/12，保留完整图例和实测范围，按消息大小比较，不只挑单一极值。 | [GraceMN5 F12](experimental-hpc-energy.md#gracemn5-f12) |
+| Grace MN5 F13：三种集合通信随节点数扩展 | 按集合操作分面且明确每进程消息大小/进程映射；保留非2次幂节点做反例，比较同一面板数值不比较不同轴的线高。 | [GraceMN5 F13](experimental-hpc-energy.md#gracemn5-f13) |
+| Grace MN5 F14：配置频率与实际持续频率的FMA吞吐 | 频率扫描显式区分设定值与实际观察值；标点注释可避免把请求频率当实机运行频率，附同轴理想趋势作为参照。 | [GraceMN5 F14](experimental-hpc-energy.md#gracemn5-f14) |
+| Grace MN5 F15：计算能效与配置频率的最优点 | 同一频率轴并读性能和能效，保留两端非单调现象；若目标是deadline或任务能量，需要另外测应用。 | [GraceMN5 F15](experimental-hpc-energy.md#gracemn5-f15) |
+| Grace MN5 F16：配置频率对主存带宽的影响 | 相同平台不同微基准频率扫描共享配置轴但标各自实测运行频率，理论峰值线注明是带宽而非计算吞吐。 | [GraceMN5 F16](experimental-hpc-energy.md#gracemn5-f16) |
+| Grace MN5 F17：内存能效随配置频率扫描 | 把计算密集与内存密集曲线分别展示，标成本函数是能效还是任务能量，后者需用实际应用数据。 | [GraceMN5 F17](experimental-hpc-energy.md#gracemn5-f17) |

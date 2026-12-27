@@ -12723,7 +12723,7 @@
       "attribution": "Majesa Trimmel、Fabio Banchelli、David Vicente、Bibek Chapagain、Filippo Spiga、Filippo Mantovani、Marta Garcia-Gasulla. Evaluating Energy and Performance on a MareNostrum Partition Based on NVIDIA Grace. arXiv 2612.39342v1. DOI: https://doi.org/10.48550/arXiv.2612.39342. Source: https://arxiv.org/pdf/2612.39342v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.39342v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
       "alt_text": "全局效率分成并行效率及计算可扩展性，后者及通信子指标灰色表示未使用",
       "source_note": "§3.4/F1：父指标是子指标乘积，绿色并行效率含LB=avg(U)/max(U)、Comm=max(U)/T，蓝色CompScal=sum(Uref)/sum(U)；U为MPI进程计算（MPI外）时间，T为总时间，参考常用最少进程。灰色指标未在本文使用。通信效率包含通信和依赖，不能直接当网络耗时占比。固定问题理想CompScal=1，>1也可能出现（缓存减小计算时间）。这是POP数学层级，非物理/执行路径。",
-      "paper_notice": "精确版本30张编号图；本批收录F1非实验指标层级图，F2–F8七张微基准实验原图。其余F9–F30留待逐图核对，不计已收录。F1沿POP指标体系（正文文献[23]）绘制，非芯片/软件执行流程。实验为公开论文的实机结果，非本图库复现实验。"
+      "paper_notice": "精确版本30张编号图；已收录F1非实验指标层级图，F2–F17十六张微基准实验原图。F18–F30应用级扩展和能耗图留待逐图核对，不计已收录。F1沿POP指标体系（正文文献[23]）绘制，非芯片/软件执行流程。实验为公开论文的实机结果，非本图库复现实验。"
     }
   ],
   "paper_objects": [
@@ -18717,7 +18717,7 @@
       "specific_object": "MareNostrum 5 Grace与Sapphire Rapids节点的实机性能、能耗与并行效率",
       "conditional_design_advice": "当多个性能指标间存在确定的乘积分解时用树形关系图，明确测量集合及数学含义；不要把指标的分支画成工作流的时间序列或芯片互连。",
       "this_paper_figure_sequence": "F1效率定义 → F2–F4计算吞吐、节点功率及能效 → F5–F8内存层次、带宽、能效与节点功率。",
-      "source_ambiguity_or_scope": "精确版本30张编号图；本批收录F1非实验指标层级图，F2–F8七张微基准实验原图。其余F9–F30留待逐图核对，不计已收录。F1沿POP指标体系（正文文献[23]）绘制，非芯片/软件执行流程。实验为公开论文的实机结果，非本图库复现实验。",
+      "source_ambiguity_or_scope": "精确版本30张编号图；已收录F1非实验指标层级图，F2–F17十六张微基准实验原图。F18–F30应用级扩展和能耗图留待逐图核对，不计已收录。F1沿POP指标体系（正文文献[23]）绘制，非芯片/软件执行流程。实验为公开论文的实机结果，非本图库复现实验。",
       "source_examples": [
         {
           "figure_id": "F1",
