@@ -1,0 +1,27 @@
+# 实验缩略图：时间和验证（续）
+
+[返回图册分组](experimental-browse.md#browse-experiments) · [按已有数据选图](experimental-selection.md#choose-by-data)
+
+<a id="browse-time-continued"></a>
+## 运行期间何时出现变化？（续）
+
+[时间图第一册](experimental-browse.md#browse-time)
+
+| 原图与读法 | 比较边界 |
+|---|---|
+| **PerfGuard F16：局部修复与重新调优的触发**<br>[<img src="../experimental/assets/arxiv-2026-perfguard-F16.png" alt="10→75%负载切换，p95与witness时间序列及retune区间" width="260">](../experimental/assets/arxiv-2026-perfguard-F16.png)<br>[读法](experimental-distributed-verification.md#perfguard-f16) · [署名](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f16) | 用持续越阈值与重新调优区段表达二级控制环，缺失与真实零值视觉区分。 |
+| **PerfGuard F15：qdisc动态切换前后与单次事件轨迹**<br>[<img src="../experimental/assets/arxiv-2026-perfguard-F15.png" alt="左平均/p99 FCT分面，右工作负载变化后的mean FCT和witness" width="260">](../experimental/assets/arxiv-2026-perfguard-F15.png)<br>[读法](experimental-distributed-verification.md#perfguard-f15) · [署名](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f15) | 配汇总和单次轨迹，标事件、对象和统计单位ms/s、触发条件与断轴。 |
+| **PerfGuard F11：单次PELT修复状态和witness动态**<br>[<img src="../experimental/assets/arxiv-2026-perfguard-F11.png" alt="左half-life(ms)时间轨迹，右witness阈值，结束标签27.8/34.9/48.3s" width="260">](../experimental/assets/arxiv-2026-perfguard-F11.png)<br>[读法](experimental-distributed-verification.md#perfguard-f11) · [署名](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f11) | 将调参实际动作和反馈分面，标完成时刻及默认参照，不把参数单位和任务时长混同。 |
+
+[返回图册分组](experimental-browse.md#browse-experiments) · [按已有数据选图](experimental-selection.md#choose-by-data)
+
+<a id="browse-validation-continued"></a>
+## 预测是否准确，参照是谁？（续）
+
+[验证图第一册](experimental-browse.md#browse-validation)
+
+| 原图与读法 | 比较边界 |
+|---|---|
+| **PerfGuard F12：不满足归因及相关性的witness反例**<br>[<img src="../experimental/assets/arxiv-2026-perfguard-F12.png" alt="90% Redis负载，tuning/post-tuning p95柱，右witness-p95散点分面" width="260">](../experimental/assets/arxiv-2026-perfguard-F12.png)<br>[读法](experimental-distributed-verification.md#perfguard-f12) · [署名](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f12) | 反例验证用witness与实际指标的联合散点，明确错误信号/错误动作两种独立干预及断轴。 |
+
+[返回图册分组](experimental-browse.md#browse-experiments) · [按已有数据选图](experimental-selection.md#choose-by-data)

@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **881 张实验原图（138 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **892 张实验原图（138 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -11,7 +11,7 @@
 <a id="先看图按数据问题浏览已收录原图"></a><!-- legacy heading -->
 ## 先看图：按数据问题浏览已收录原图
 
-点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。图册按五类数据问题分六页，各组链接进入已显示原图；[仅有原文链接的七类练习](experimental-sources.md#source-only-cases)仍放在完整图卡之后。
+点击小图打开完整 PNG；“读法”解释坐标和限制，“署名”查看精确版本与许可。图册按五类数据问题分七页，各组链接进入已显示原图；[仅有原文链接的七类练习](experimental-sources.md#source-only-cases)仍放在完整图卡之后。
 
 [运行期间何时出现变化？](#browse-time) · [预测是否准确，参照是谁？](#browse-validation) · [输入或资源改变后，结果怎样变？](#browse-sensitivity) · [总量由什么组成，机制改变什么？](#browse-components) · [成本与效果用什么单位比较？](#browse-cost)
 
@@ -88,7 +88,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 | **整段运行中，抽样区域在哪里？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F3.png" alt="LoopPoint F3：完整运行 IPC 周期序列与选中区域放大，保留 PC/count 边界" width="260">](../experimental/assets/taco-2026-looppoint-F3.png)<br>[读法](experimental-time.md#looppoint-f3) · [署名](../experimental/credits-taco-2026-looppoint.md#looppoint-f3) | 全程与放大图的横轴尺度不同；局部形状不证明整体预测准确。 |
 | **实测波动与静态模拟参照有何差异？**<br>[<img src="../experimental/assets/mascots-2025-opencxd-F3.png" alt="OpenCXD F3：iodepth=1的观测序列与模拟参考，包含断轴" width="260">](../experimental/assets/mascots-2025-opencxd-F3.png)<br>[读法](experimental-time.md#opencxd-f3) · [署名](../experimental/credits-mascots-2025-opencxd.md#opencxd-f3) | **提高并发后，局部序列还平稳吗？**<br>[<img src="../experimental/assets/mascots-2025-opencxd-F4.png" alt="OpenCXD F4：iodepth=8的独立观测序列局部范围" width="260">](../experimental/assets/mascots-2025-opencxd-F4.png)<br>[读法](experimental-time.md#opencxd-f4) · [署名](../experimental/credits-mascots-2025-opencxd.md#opencxd-f4) |
 
-[返回图册分组](#browse-experiments) · [按已有数据选图](experimental-selection.md#choose-by-data)
+[继续浏览新增时间图](experimental-browse-time-validation-continued.md#browse-time-continued) · [返回图册分组](#browse-experiments) · [按已有数据选图](experimental-selection.md#choose-by-data)
 
 <a id="browse-validation"></a>
 <a id="预测是否准确参照是谁"></a><!-- legacy heading -->
@@ -202,7 +202,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 | **汇总接近，逐项也对齐吗？**<br>[<img src="../experimental/assets/isca-2025-assassyn-F15.png" alt="Assassyn F15：逐工作负载 IPC 与几何均值，另列加速器相对 HLS 的加速比" width="260">](../experimental/assets/isca-2025-assassyn-F15.png)<br>[读法](experimental-validation.md#assassyn-f15) · [署名](../experimental/credits-isca-2025-assassyn.md#assassyn-f15) | 配对看同一工作负载；均值接近不等于模拟行为一致，更不是硅片验证。 |
 | **少模拟多少指令，就能快多少吗？**<br>[<img src="../experimental/assets/taco-2026-looppoint-F9.png" alt="LoopPoint F9：Actual 与 Theoretical、Serial 与 Parallel 四组模拟加速比" width="260">](../experimental/assets/taco-2026-looppoint-F9.png)<br>[读法](experimental-validation.md#looppoint-f9) · [署名](../experimental/credits-taco-2026-looppoint.md#looppoint-f9) | 理论指令缩减与实际模拟耗时分开；并行情形假设资源充足。 |
 
-[返回图册分组](#browse-experiments) · [按已有数据选图](experimental-selection.md#choose-by-data)
+[继续浏览新增验证图](experimental-browse-time-validation-continued.md#browse-validation-continued) · [返回图册分组](#browse-experiments) · [按已有数据选图](experimental-selection.md#choose-by-data)
 
 <a id="browse-sensitivity"></a>
 <a id="输入或资源改变后结果怎样变"></a><!-- legacy heading -->

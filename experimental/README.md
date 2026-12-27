@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 138 篇、881 张实验原图：其中固定样本论文 40 篇／300 张，样本外 98 篇／581 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百三十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 138 篇、892 张实验原图：其中固定样本论文 40 篇／300 张，样本外 98 篇／592 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百三十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -149,7 +149,7 @@
 | [SnapWeave: Cross-Snapshot Page Sharing for Agent Sandboxes](credits-arxiv-2026-snapweave.md) | 8 |
 | [Scalable Decentralized Training on Heterogeneous GPU Clusters](credits-arxiv-2026-heterogeneous-diloco.md) | 5 |
 | [MoE-Suika: Reusing Quantized Draft Weights for Lossless MoE Expert Offloading](credits-arxiv-2026-moe-suika.md) | 12 |
-| [Runtime Performance Introspection for Specialized OS Policies](credits-arxiv-2026-perfguard.md) | 6 |
+| [Runtime Performance Introspection for Specialized OS Policies](credits-arxiv-2026-perfguard.md) | 17 |
 
 ## 图号索引（兼容原有链接）
 

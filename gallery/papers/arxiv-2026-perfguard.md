@@ -8,7 +8,7 @@
 
 [F5](#f5) · [F6](#f6) · [实验轨](../../experimental/credits-arxiv-2026-perfguard.md)。
 
-精确版本19张编号图，本轮收录F1–F8（F5/F6设计，F1–F4/F7/F8实验）；F9–F19后续整理。目标策略的witness应满足Attribution/Correlation等条件，修复不降性能的论证要求工作负载在repair期间stationary，不代表任何扰动下端到端保证。
+精确版本19张编号图全部收录（F5/F6设计，F1–F4/F7–F19实验）。目标策略的witness应满足Attribution/Correlation等条件，修复不降性能的论证要求工作负载在repair期间stationary，不代表任何扰动下端到端保证。
 
 ## F5
 

@@ -496,3 +496,212 @@ Appendix E：sending smoltcp→Linux和receiving反向独立bench，10轮中位�
 **数据 → 画法：** 双轴对齐触发与状态窗口，阈值、候选试用/回退和非触发峰值都标清；压缩时间段明确标断轴。 对读 [机制图](design-systems-continued.md#case-perfguard)。
 
 </details>
+
+<a id="perfguard-f9"></a>
+## 原图卡：PerfGuard F9：tuning最坏窗口与最终配置分面对比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![memcached/Redis在不同offered load下p50/p95，左探索期间右最优配置](../experimental/assets/arxiv-2026-perfguard-F9.png)](../experimental/assets/arxiv-2026-perfguard-F9.png)
+
+**F9，物理 p9，arXiv 2612.29785v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f9) · [原文](https://arxiv.org/pdf/2612.29785v1#page=9)。
+
+**先看图：** 最坏tuning窗口的p95能否代表最终配置？Redis最高50×收益对应哪个统计量？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1.2：10个30s tuning windows再运行最佳配置；左选最坏窗口，右最终配置，虚线p50实线p95，Redis对数轴。探索期间高load下memcached回归削减82–94%，Redis最坏窗口median 15→0.3ms约50×，p95 24→16ms约1.5×；最终Redis两tuner均可达相比默认Linux的最高50×收益，非所有负载时延都50×。offered load为每工作负载最大可持续负载的比例，并非相同绝对QPS。
+
+**数据 → 画法：** 探索风险与最终效果分面，分别标窗口选择、负载分母、尾部统计及轴尺度。 对读 [架构机制](design-systems-continued.md#case-perfguard)。
+
+</details>
+
+<a id="perfguard-f10"></a>
+## 原图卡：PerfGuard F10：错误witness和无评估修复的负结果
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四并行负载、多种方案在0%基准两侧箱线图](../experimental/assets/arxiv-2026-perfguard-F10.png)](../experimental/assets/arxiv-2026-perfguard-F10.png)
+
+**F10，物理 p9，arXiv 2612.29785v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f10) · [原文](https://arxiv.org/pdf/2612.29785v1#page=9)。
+
+**先看图：** 绿色正确witness方案是否每次运行都快？箱须能否读作95% CI？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2.1：默认32ms PELT/no PerfGuard为相对比较基准；四负载12–20 threads。正确witness用runnable-time估计准确度，实际median runtime减少1–12%；running-time受后续调度决策影响，可能不归因；无评估counterfactual修复可能更差。箱/须展示运行分布但正文/图注未给明确箱须统计定义，不标CI；speedup百分数正负非绝对运行秒数。
+
+**数据 → 画法：** 对照正确和故意破坏原则的变体，用零基准分布图而非只报最优值；注明统计定义及负值。 对读 [架构机制](design-systems-continued.md#case-perfguard)。
+
+</details>
+
+<a id="perfguard-f11"></a>
+## 原图卡：PerfGuard F11：单次PELT修复状态和witness动态
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左half-life(ms)时间轨迹，右witness阈值，结束标签27.8/34.9/48.3s](../experimental/assets/arxiv-2026-perfguard-F11.png)](../experimental/assets/arxiv-2026-perfguard-F11.png)
+
+**F11，物理 p10，arXiv 2612.29785v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f11) · [原文](https://arxiv.org/pdf/2612.29785v1#page=10)。
+
+**先看图：** 正确方案witness没有超过bound，是否失败？左线8–16ms是否代表实际任务运行时长？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2.1：NPB UA单次运行，默认完成33s。左是PELT decay half-life参数（ms），绿调至8–16ms，27.8s比默认约16%更短（原文称17% faster）；右witness虽持续低于bound但有所改善，对应性能提高。红running-time witness一直above bound却34.9s；蓝无评估128ms导致witness变差且48.3s约46%更长。三线结束时间非固定窗口，不能与F10多run中位直接等同。
+
+**数据 → 画法：** 将调参实际动作和反馈分面，标完成时刻及默认参照，不把参数单位和任务时长混同。 对读 [架构机制](design-systems-continued.md#case-perfguard)。
+
+</details>
+
+<a id="perfguard-f12"></a>
+## 原图卡：PerfGuard F12：不满足归因及相关性的witness反例
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![90% Redis负载，tuning/post-tuning p95柱，右witness-p95散点分面](../experimental/assets/arxiv-2026-perfguard-F12.png)](../experimental/assets/arxiv-2026-perfguard-F12.png)
+
+**F12，物理 p11，arXiv 2612.29785v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f12) · [原文](https://arxiv.org/pdf/2612.29785v1#page=11)。
+
+**先看图：** 左断轴柱高能直接比毫秒差吗？右同一个witness值对应不同p95意味着什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2.2：正确方案探索p95约0.5ms、终态0.4ms；只监测网络路径、扣除thread调度延迟使witness不适用于同时tuning base_slice，探索14.6ms、终态14.1ms。无评估回退探索15.0ms、终态0.4ms。右散点上下比较正确与错误witness，多个相近值对应健康与退化p95，违反Correlation；不是训练/test分类准确率。左断轴、右对数轴均不能以线性柱高/距离推比。
+
+**数据 → 画法：** 反例验证用witness与实际指标的联合散点，明确错误信号/错误动作两种独立干预及断轴。 对读 [架构机制](design-systems-continued.md#case-perfguard)。
+
+</details>
+
+<a id="perfguard-f13"></a>
+## 原图卡：PerfGuard F13：compaction双目标权衡与自适应选择
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![hugetlb yield与thpfault p99二维散点，左上较优](../experimental/assets/arxiv-2026-perfguard-F13.png)](../experimental/assets/arxiv-2026-perfguard-F13.png)
+
+**F13，物理 p11，arXiv 2612.29785v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f13) · [原文](https://arxiv.org/pdf/2612.29785v1#page=11)。
+
+**先看图：** 绿色39.8ms及100%是否来自一次同时运行的双目标任务？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3：顺序运行hugetlb resize（yield）与thpfault（latency）两个microbenchmarks；patch2达100% yield但79.5ms，patch1为26%/38.3ms，默认27%/41.1ms；guard择适合负载的patch得100%/39.8ms。这是负载自适应组合两实验的坐标，不是一个静态patch同时获得该点，也不是所有可能策略的Pareto frontier。
+
+**数据 → 画法：** 二维目标图标优选方向及各坐标来源；动态选策略和固定方案用不同marker，避免把跨负载组合解释成同一测量。 对读 [架构机制](design-systems-continued.md#case-perfguard)。
+
+</details>
+
+<a id="perfguard-f14"></a>
+## 原图卡：PerfGuard F14：可压缩度变化与OOM失败
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![random bytes比例及压缩率，zswap开启的相对速度和失败/触发标记](../experimental/assets/arxiv-2026-perfguard-F14.png)](../experimental/assets/arxiv-2026-perfguard-F14.png)
+
+**F14，物理 p11，arXiv 2612.29785v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f14) · [原文](https://arxiv.org/pdf/2612.29785v1#page=11)。
+
+**先看图：** 50/70%处红叉是不是0×可比较的正常运行？随机字节比例是否等同压缩率？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3：3GiB cgroup内4.5GiB匿名内存、NVMe swap，始终有压力；改变每页随机字节比例。10–30%可压缩保留1.65–1.74×；50–70%开启zswap OOM，guard关闭zswap避免OOM；90–100%减少退化。红叉为未完成而非0吞吐；随机字节比例与括号下压缩率（6.1×到none）不同，不表示所有内存负载的OOM边界。
+
+**数据 → 画法：** 参数扫描保留失败类别和触发星号，明确横轴输入与派生压缩率、成功样本的速度基准。 对读 [架构机制](design-systems-continued.md#case-perfguard)。
+
+</details>
+
+<a id="perfguard-f15"></a>
+## 原图卡：PerfGuard F15：qdisc动态切换前后与单次事件轨迹
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左平均/p99 FCT分面，右工作负载变化后的mean FCT和witness](../experimental/assets/arxiv-2026-perfguard-F15.png)](../experimental/assets/arxiv-2026-perfguard-F15.png)
+
+**F15，物理 p12，arXiv 2612.29785v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f15) · [原文](https://arxiv.org/pdf/2612.29785v1#page=12)。
+
+**先看图：** 左降低15×和右343→77ms是否来自同一统计口径？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3：20条各300s MAWI traces，工作负载切换使分类器准确率下降；左前后PRIO/DRR/guarded均值与p99，切换后guarded相对PRIO mean 580→101ms（约5.7×）、p99 15.4→1.05s（约14.7×）。右单次示例22s内切至DRR，mean small-flow FCT343→77ms，witness为误分类small-flow时间比例、bound0.2。均值和尾部、多个trace汇总与单次窗口不可混用；左p99断轴。
+
+**数据 → 画法：** 配汇总和单次轨迹，标事件、对象和统计单位ms/s、触发条件与断轴。 对读 [架构机制](design-systems-continued.md#case-perfguard)。
+
+</details>
+
+<a id="perfguard-f16"></a>
+## 原图卡：PerfGuard F16：局部修复与重新调优的触发
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![10→75%负载切换，p95与witness时间序列及retune区间](../experimental/assets/arxiv-2026-perfguard-F16.png)](../experimental/assets/arxiv-2026-perfguard-F16.png)
+
+**F16，物理 p12，arXiv 2612.29785v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f16) · [原文](https://arxiv.org/pdf/2612.29785v1#page=12)。
+
+**先看图：** 空白witness是否表示已经降到0？局部修复成功后为什么还触发重新调优？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3：原10%负载tuned配置到75%后p95约790µs（默认约250的3.16×）；guard局部修复使之约250µs，但witness仍反复越90µs bound。持续违例触发新一轮TuxBot调优，得到约227µs。gap表示guard inactive不是0，p95为30s window；上轴断轴，绿阴影retune，不是整个部署时间的统一优化。
+
+**数据 → 画法：** 用持续越阈值与重新调优区段表达二级控制环，缺失与真实零值视觉区分。 对读 [架构机制](design-systems-continued.md#case-perfguard)。
+
+</details>
+
+<a id="perfguard-f17"></a>
+## 原图卡：PerfGuard F17：相同block plug witness跨设备复用
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![HDD FIO吞吐、NVMe RocksDB吞吐和p50/p95四面板](../experimental/assets/arxiv-2026-perfguard-F17.png)](../experimental/assets/arxiv-2026-perfguard-F17.png)
+
+**F17，物理 p12，arXiv 2612.29785v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f17) · [原文](https://arxiv.org/pdf/2612.29785v1#page=12)。
+
+**先看图：** HDD写23.9×是否也能预期NVMe吞吐相同倍数？NVMe latency是否均按比例改善？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.4：同PerfGuard检查merging是否开启和last128 I/Os可合并比例，在HDD选择最大plug而NVMe最小。HDD read 20.2→44.9MiB/s约2.2×，write2.4→57.3约23.9×；NVMe RocksDB 47.1→49.6kops/s约5.3%，p50/p95图示接近（非吞吐同比）。不同设备用不同workload和指标，不能做直接受控介质对比。
+
+**数据 → 画法：** 各设备/工作负载分面、用原始单位及精确数值展示可迁移策略；不把不同任务的速比当同一硬件比较。 对读 [架构机制](design-systems-continued.md#case-perfguard)。
+
+</details>
+
+<a id="perfguard-f18"></a>
+## 原图卡：PerfGuard F18：monitor数量与采样率的开销扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两种oversubscription，左monitor数右windows/s，medians和min-max](../experimental/assets/arxiv-2026-perfguard-F18.png)](../experimental/assets/arxiv-2026-perfguard-F18.png)
+
+**F18，物理 p12，arXiv 2612.29785v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f18) · [原文](https://arxiv.org/pdf/2612.29785v1#page=12)。
+
+**先看图：** 负slowdown是否证明监控提高性能？两面板能否把开销直接相加？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.5：16CPU hackbench 2×与34× oversubscribed；每guard采两个字段，不触发repair。三run中位和min-max。2×无一致slowdown（−12%至+8%），34×两guard+8%、4–16 guard +15–17%；采样增长至500 windows/s约+11%。不同单变量扫描不可相加推全部组合；论文其他case单guard、≤100 windows/s，非极限配置。
+
+**数据 → 画法：** 数量与频率分别扫描，用0参考及重复范围，区分monitor-only与实际修复运行。 对读 [架构机制](design-systems-continued.md#case-perfguard)。
+
+</details>
+
+<a id="perfguard-f19"></a>
+## 原图卡：PerfGuard F19：内核内同步计算及逐事件导出的消融
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![最坏stall µs及daemon CPU百分比，各两方案](../experimental/assets/arxiv-2026-perfguard-F19.png)](../experimental/assets/arxiv-2026-perfguard-F19.png)
+
+**F19，物理 p12，arXiv 2612.29785v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f19) · [原文](https://arxiv.org/pdf/2612.29785v1#page=12)。
+
+**先看图：** 100% daemon CPU代表整机100%且处理完事件吗？右图为何还标90–96% lost？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.5：每100ms window witness计算1ms时，kernel同步在scheduler tick处导致worst stall1038µs vs noGuard281µs（3.7×），hybrid340µs。右scheduler tick15k/s、ctx switch1.6M/s、syscall11.3M/s；逐event export占9%至100%单core且后两者丢90%/96%，in-kernel aggregate仅0.1–0.2%单core。daemon CPU与事件覆盖需一起读，非整机CPU或完整观测。
+
+**数据 → 画法：** 机制消融用不同对象单位分面（绝对stall、单核CPU百分比），饱和时还必须标测量丢失。 对读 [架构机制](design-systems-continued.md#case-perfguard)。
+
+</details>

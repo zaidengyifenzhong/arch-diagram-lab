@@ -16777,6 +16777,215 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.1.1：witness是冷wakeup线程等待≤30% runnable time的比例，阈值0.8；约22s violation试默认但witness不改善故回滚，约43s再试默认使witness回到1。约65s p99再高但witness正常，故不归因于scheduler。蓝右轴log p99(ms)、绿左轴分数，两轴不可相减；100s后压缩时间，余200s默认LAVD且无violation，不能把断轴长度读作事件持续时间。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-f9",
+      "source_id": "arxiv-2026-perfguard",
+      "figure": "F9",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-perfguard-F9.png",
+      "sha256": "f059a8670553be91253b8305b860751f61c334af671e55ab0e772e1ed8fb1eb2",
+      "width": 3030,
+      "height": 570,
+      "crop_box_pdf_points": [
+        53,
+        298,
+        558,
+        393
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1.2：10个30s tuning windows再运行最佳配置；左选最坏窗口，右最终配置，虚线p50实线p95，Redis对数轴。探索期间高load下memcached回归削减82–94%，Redis最坏窗口median 15→0.3ms约50×，p95 24→16ms约1.5×；最终Redis两tuner均可达相比默认Linux的最高50×收益，非所有负载时延都50×。offered load为每工作负载最大可持续负载的比例，并非相同绝对QPS。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-f10",
+      "source_id": "arxiv-2026-perfguard",
+      "figure": "F10",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-perfguard-F10.png",
+      "sha256": "3227e1dde996e37f2b92fbdad85d06e4fcb7cb2af9999448e404ebb4159c4eb6",
+      "width": 1452,
+      "height": 558,
+      "crop_box_pdf_points": [
+        316,
+        423,
+        558,
+        516
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2.1：默认32ms PELT/no PerfGuard为相对比较基准；四负载12–20 threads。正确witness用runnable-time估计准确度，实际median runtime减少1–12%；running-time受后续调度决策影响，可能不归因；无评估counterfactual修复可能更差。箱/须展示运行分布但正文/图注未给明确箱须统计定义，不标CI；speedup百分数正负非绝对运行秒数。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-f11",
+      "source_id": "arxiv-2026-perfguard",
+      "figure": "F11",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-perfguard-F11.png",
+      "sha256": "ec644c28dc539c4b6c838db4d6bf804679a75e8c9f512ccc4c28b4fd9dfe5a46",
+      "width": 1458,
+      "height": 462,
+      "crop_box_pdf_points": [
+        53,
+        69,
+        296,
+        146
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2.1：NPB UA单次运行，默认完成33s。左是PELT decay half-life参数（ms），绿调至8–16ms，27.8s比默认约16%更短（原文称17% faster）；右witness虽持续低于bound但有所改善，对应性能提高。红running-time witness一直above bound却34.9s；蓝无评估128ms导致witness变差且48.3s约46%更长。三线结束时间非固定窗口，不能与F10多run中位直接等同。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-f12",
+      "source_id": "arxiv-2026-perfguard",
+      "figure": "F12",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-perfguard-F12.png",
+      "sha256": "e754923e15e230d0a2ee562f5fbe144435361c08760cb53d63d67452bb03ea85",
+      "width": 1338,
+      "height": 708,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        276,
+        188
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2.2：正确方案探索p95约0.5ms、终态0.4ms；只监测网络路径、扣除thread调度延迟使witness不适用于同时tuning base_slice，探索14.6ms、终态14.1ms。无评估回退探索15.0ms、终态0.4ms。右散点上下比较正确与错误witness，多个相近值对应健康与退化p95，违反Correlation；不是训练/test分类准确率。左断轴、右对数轴均不能以线性柱高/距离推比。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-f13",
+      "source_id": "arxiv-2026-perfguard",
+      "figure": "F13",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-perfguard-F13.png",
+      "sha256": "0ed702440e00ed3d11f9203b0ce7b21656a121ea76b37bce9a82923060745aff",
+      "width": 810,
+      "height": 630,
+      "crop_box_pdf_points": [
+        279,
+        70,
+        414,
+        175
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3：顺序运行hugetlb resize（yield）与thpfault（latency）两个microbenchmarks；patch2达100% yield但79.5ms，patch1为26%/38.3ms，默认27%/41.1ms；guard择适合负载的patch得100%/39.8ms。这是负载自适应组合两实验的坐标，不是一个静态patch同时获得该点，也不是所有可能策略的Pareto frontier。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-f14",
+      "source_id": "arxiv-2026-perfguard",
+      "figure": "F14",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-perfguard-F14.png",
+      "sha256": "ef620d30acfdbd22d2cf97f881bd3604c4b3cecec1aa76c00f8b05a652428c01",
+      "width": 840,
+      "height": 630,
+      "crop_box_pdf_points": [
+        418,
+        70,
+        558,
+        175
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3：3GiB cgroup内4.5GiB匿名内存、NVMe swap，始终有压力；改变每页随机字节比例。10–30%可压缩保留1.65–1.74×；50–70%开启zswap OOM，guard关闭zswap避免OOM；90–100%减少退化。红叉为未完成而非0吞吐；随机字节比例与括号下压缩率（6.1×到none）不同，不表示所有内存负载的OOM边界。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-f15",
+      "source_id": "arxiv-2026-perfguard",
+      "figure": "F15",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-perfguard-F15.png",
+      "sha256": "43158710a8d792a95db2398e6951c0b70f5f17e58474ad44c98c7e49856ee98a",
+      "width": 1380,
+      "height": 792,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        283,
+        202
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3：20条各300s MAWI traces，工作负载切换使分类器准确率下降；左前后PRIO/DRR/guarded均值与p99，切换后guarded相对PRIO mean 580→101ms（约5.7×）、p99 15.4→1.05s（约14.7×）。右单次示例22s内切至DRR，mean small-flow FCT343→77ms，witness为误分类small-flow时间比例、bound0.2。均值和尾部、多个trace汇总与单次窗口不可混用；左p99断轴。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-f16",
+      "source_id": "arxiv-2026-perfguard",
+      "figure": "F16",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-perfguard-F16.png",
+      "sha256": "72f0bcd1cb06ee858de26e7e5c32f062fb2ababa6f29cd696007bc160db1a95c",
+      "width": 972,
+      "height": 720,
+      "crop_box_pdf_points": [
+        284,
+        69,
+        446,
+        189
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3：原10%负载tuned配置到75%后p95约790µs（默认约250的3.16×）；guard局部修复使之约250µs，但witness仍反复越90µs bound。持续违例触发新一轮TuxBot调优，得到约227µs。gap表示guard inactive不是0，p95为30s window；上轴断轴，绿阴影retune，不是整个部署时间的统一优化。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-f17",
+      "source_id": "arxiv-2026-perfguard",
+      "figure": "F17",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-perfguard-F17.png",
+      "sha256": "af2b691fcf7307f5bd371c8ff941b6c8193c670b8ab765111bcd767568afd496",
+      "width": 660,
+      "height": 714,
+      "crop_box_pdf_points": [
+        448,
+        69,
+        558,
+        188
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.4：同PerfGuard检查merging是否开启和last128 I/Os可合并比例，在HDD选择最大plug而NVMe最小。HDD read 20.2→44.9MiB/s约2.2×，write2.4→57.3约23.9×；NVMe RocksDB 47.1→49.6kops/s约5.3%，p50/p95图示接近（非吞吐同比）。不同设备用不同workload和指标，不能做直接受控介质对比。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-f18",
+      "source_id": "arxiv-2026-perfguard",
+      "figure": "F18",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-perfguard-F18.png",
+      "sha256": "97d730e5f88edbb5553efa609c1a4b16c46540b5ca81861b960fb9eb5743ff06",
+      "width": 1464,
+      "height": 498,
+      "crop_box_pdf_points": [
+        51,
+        252,
+        295,
+        335
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.5：16CPU hackbench 2×与34× oversubscribed；每guard采两个字段，不触发repair。三run中位和min-max。2×无一致slowdown（−12%至+8%），34×两guard+8%、4–16 guard +15–17%；采样增长至500 windows/s约+11%。不同单变量扫描不可相加推全部组合；论文其他case单guard、≤100 windows/s，非极限配置。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-f19",
+      "source_id": "arxiv-2026-perfguard",
+      "figure": "F19",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-perfguard-F19.png",
+      "sha256": "df75c3f79a716d6151af56d2b1b83a65a081731b42f36108b9088052714a885b",
+      "width": 1464,
+      "height": 576,
+      "crop_box_pdf_points": [
+        315,
+        259,
+        559,
+        355
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.5：每100ms window witness计算1ms时，kernel同步在scheduler tick处导致worst stall1038µs vs noGuard281µs（3.7×），hybrid340µs。右scheduler tick15k/s、ctx switch1.6M/s、syscall11.3M/s；逐event export占9%至100%单core且后两者丢90%/96%，in-kernel aggregate仅0.1–0.2%单core。daemon CPU与事件覆盖需一起读，非整机CPU或完整观测。"
     }
   ],
   "sources": {
@@ -19571,7 +19780,7 @@
       "url": "https://arxiv.org/pdf/2612.29785v1",
       "bytes": 780559,
       "sha256": "c049cfeaaae9638d28dc6164fcdd9763031ede4eef2ab3e4757dbb48244d4054",
-      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F1–F8 diagrams reviewed with captions; F9–F19 pending.",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; All F1–F19 diagrams reviewed with captions; no separate third-party credits identified.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

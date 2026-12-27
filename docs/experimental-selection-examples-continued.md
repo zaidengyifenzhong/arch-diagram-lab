@@ -242,3 +242,14 @@
 | PerfGuard F4：采样频率的监测成本 | 监控开销图同时标健康阶段与干预阶段，说明采样率分母、单位和同配置比较时段。 | [PerfGuard F4](experimental-distributed-verification.md#perfguard-f4) |
 | PerfGuard F7：归一化p99增益和退化的跨负载对比 | 相对延迟以1为基准并标反向比例、训练样本和触发；若窗口不同必须在柱旁或caption明确。 | [PerfGuard F7](experimental-distributed-verification.md#perfguard-f7) |
 | PerfGuard F8：单次修复过程witness与p99双轴 | 双轴对齐触发与状态窗口，阈值、候选试用/回退和非触发峰值都标清；压缩时间段明确标断轴。 | [PerfGuard F8](experimental-distributed-verification.md#perfguard-f8) |
+| PerfGuard F9：tuning最坏窗口与最终配置分面对比 | 探索风险与最终效果分面，分别标窗口选择、负载分母、尾部统计及轴尺度。 | [PerfGuard F9](experimental-distributed-verification.md#perfguard-f9) |
+| PerfGuard F10：错误witness和无评估修复的负结果 | 对照正确和故意破坏原则的变体，用零基准分布图而非只报最优值；注明统计定义及负值。 | [PerfGuard F10](experimental-distributed-verification.md#perfguard-f10) |
+| PerfGuard F11：单次PELT修复状态和witness动态 | 将调参实际动作和反馈分面，标完成时刻及默认参照，不把参数单位和任务时长混同。 | [PerfGuard F11](experimental-distributed-verification.md#perfguard-f11) |
+| PerfGuard F12：不满足归因及相关性的witness反例 | 反例验证用witness与实际指标的联合散点，明确错误信号/错误动作两种独立干预及断轴。 | [PerfGuard F12](experimental-distributed-verification.md#perfguard-f12) |
+| PerfGuard F13：compaction双目标权衡与自适应选择 | 二维目标图标优选方向及各坐标来源；动态选策略和固定方案用不同marker，避免把跨负载组合解释成同一测量。 | [PerfGuard F13](experimental-distributed-verification.md#perfguard-f13) |
+| PerfGuard F14：可压缩度变化与OOM失败 | 参数扫描保留失败类别和触发星号，明确横轴输入与派生压缩率、成功样本的速度基准。 | [PerfGuard F14](experimental-distributed-verification.md#perfguard-f14) |
+| PerfGuard F15：qdisc动态切换前后与单次事件轨迹 | 配汇总和单次轨迹，标事件、对象和统计单位ms/s、触发条件与断轴。 | [PerfGuard F15](experimental-distributed-verification.md#perfguard-f15) |
+| PerfGuard F16：局部修复与重新调优的触发 | 用持续越阈值与重新调优区段表达二级控制环，缺失与真实零值视觉区分。 | [PerfGuard F16](experimental-distributed-verification.md#perfguard-f16) |
+| PerfGuard F17：相同block plug witness跨设备复用 | 各设备/工作负载分面、用原始单位及精确数值展示可迁移策略；不把不同任务的速比当同一硬件比较。 | [PerfGuard F17](experimental-distributed-verification.md#perfguard-f17) |
+| PerfGuard F18：monitor数量与采样率的开销扫描 | 数量与频率分别扫描，用0参考及重复范围，区分monitor-only与实际修复运行。 | [PerfGuard F18](experimental-distributed-verification.md#perfguard-f18) |
+| PerfGuard F19：内核内同步计算及逐事件导出的消融 | 机制消融用不同对象单位分面（绝对stall、单核CPU百分比），饱和时还必须标测量丢失。 | [PerfGuard F19](experimental-distributed-verification.md#perfguard-f19) |

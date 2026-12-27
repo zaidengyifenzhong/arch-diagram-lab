@@ -683,7 +683,7 @@ F1机制图描述leader收集完整pseudo-gradient，F2/F3把实验资源配置�
 <a id="case-perfguard"></a>
 ## 174. PerfGuard：把监控信号、目标策略和修复闭环分开
 
-F1–F4先用反例说明监控、回退和采样权衡，F5界定PerfGuard概念，F6展开用户态/内核态运行时；F7/F8回到实验。参见[实验轨](../experimental/credits-arxiv-2026-perfguard.md)，F9–F19后续整理。
+F1–F4先用反例说明监控、回退和采样权衡，F5界定PerfGuard概念，F6展开用户态/内核态运行时；F7/F8回到实验。参见[实验轨](../experimental/credits-arxiv-2026-perfguard.md)，F9–F19亦已全部收录。
 
 ### F5：运行时策略监控与修复的概念边界
 
