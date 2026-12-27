@@ -15936,7 +15936,7 @@
       ],
       "dpi": 432,
       "license": "CC-BY-4.0",
-      "review": "§4.2.3：NGP节点功率约570W、GPP约930W；GPP近似理想扩展使总任务能量近乎不变，NGP能量随规模增长，32节点差距很小。单节点NGP约七倍更低的是EDP，结合更低功率与更短时间；32节点GPP EDP.24 vs NGP.32 GJ·s。指标上不同的最佳选择取决于用户强调时间还是能量。"
+      "review": "§4.2.3：NGP节点功率约570W、GPP约930W；GPP近似理想扩展使总任务能量近乎不变，NGP能量随规模增长，32节点差距很小。单节点NGP约七倍更低的是EDP，结合更低功率与更短时间；32节点GPP EDP.24 vs NGP.32 GJ·s。指标上不同的最佳选择取决于用户强调时间还是能量。 **传感器边界反例：** §5.1（物理 p28）NGP记录的node power实为Grace Superchip模块范围，遗漏网络适配器和机箱风扇；GPP为BMC节点读数。同用EAR并不等于同传感器边界。作者估计32节点OpenFOAM每个NGP节点仅需额外53W就抹平任务能量优势，这不是测得的修正量。F17的GB/J分母同样是报告的节点功率，非DRAM功率；EDP沿同一EAR作业时长而非独立无仪器时间中位数。"
     },
     {
       "id": "arxiv-2026-grace-mn5-f27",
@@ -16033,6 +16033,66 @@
       "license": "CC-BY-SA-4.0",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "review": "§IV-E：同GPT-5.4 Sol；MAGE、ROME默认最多100轮，DeRTL每模块最多一次行为修复，协议预算不等同。AES MAGE1/2、ROME和DeRTL2/2；FPU3/7、4/7、7/7。log token AES DeRTL85.6k vs ROME1.54M/MAGE6.22M，FPU217.5k vs589.8k/2.99M；repair为报告的次数。FPU Yosys/ABC Nangate45 typical 1.10V25°C，mapping delay target5ns，OpenSTA pre-layout reference clock10ns，DeRTL估计184.19MHz vs14.53/12.71；其他FPU功能未完整，不能把PPA点当等功能或流片实测，也不能由token推出wall-clock。"
+    },
+    {
+      "id": "arxiv-2026-plateautree-f1",
+      "source_id": "arxiv-2026-plateautree",
+      "figure": "F1",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2026-plateautree-F1.png",
+      "sha256": "9b6fed642291a2c1d2572c094f70f83d9c80a971debccb6a72d9d6ce3dd7ad5d",
+      "width": 2844,
+      "height": 1464,
+      "crop_box_pdf_points": [
+        69,
+        71,
+        543,
+        315
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§2.3/Table1/8，Ascend 950DT TP1，Qwen3.8-27B 64层dense projection，排除GDN与MoE fanout。M=56→60约48% cliff，176→192下降7.74ms为CANN模板切换；B32 stock M=192已在校准plateau，uniform M352额外117.4%投影时延。M11/12 live尾tile惩罚来自Table8完整serving：35.64/36.30ms vs M16 34.28ms；孤立投影Table1 M11相对stock仅+.6%，不能将两实验混为一个曲线。plateau依硬件/精度/B校准，非普遍16倍数规则。"
+    },
+    {
+      "id": "arxiv-2026-plateautree-f6",
+      "source_id": "arxiv-2026-plateautree",
+      "figure": "F6",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-plateautree-F6.png",
+      "sha256": "e898bea114ef21a2a35d6496b8bbe4d05005a1d157560f187ca5956e74a7cc62",
+      "width": 2844,
+      "height": 1164,
+      "crop_box_pdf_points": [
+        69,
+        450,
+        543,
+        644
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§5.2–5.3/Table6：Qwen3.8-27B BF16 c1 FULL_DECODE_ONLY，stock30.7ms、eager37.7、one-graph36.6、zero-sync33.4，最终相对stock+8.8%每step，但接受token数提升补偿，MMMU n49 E2E 127.8→135.5 tok/s +6.0%（准确率.429/.408；非完全相同答题结果）。右为各自stock基准上每step附加开销：Qwen+2.70ms含GDN净1.51，Glimmer+0.65ms且GDN为0，不是总step或等模型横评。左呈现逐版完整堆叠而非传统浮动waterfall，右不能和左绝对高度比。"
+    },
+    {
+      "id": "arxiv-2026-plateautree-f7",
+      "source_id": "arxiv-2026-plateautree",
+      "figure": "F7",
+      "physical_page": 14,
+      "asset": "assets/arxiv-2026-plateautree-F7.png",
+      "sha256": "e951e7e4882a18e4e249e611bfdc70315150e282904539a00b388144db0b88f3",
+      "width": 2844,
+      "height": 1152,
+      "crop_box_pdf_points": [
+        69,
+        240,
+        543,
+        432
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§3.2/5.5/Table8：左上48层in-graph B1 T16，Triton BV128 1.75ms、native AIV 2.10ms、MIX Tree-WY 1.62ms但80–85% scalar stall及BF16 state drift，live122.5 vs138.6 tok/s且τ4.35 vs4.78。左下另一次1层msprof op：42.9µs vs60.7µs，69.7%AIV vec/2.06%带宽与33.3%SFU是各自工具指标，不能当互斥百分比分项。右轴为相对原linear的Δt_step%和Δτ%，吞吐近似τ/t_step时Eq1得到Δτ>Δt判定，y=x理论边界；正接受提升仍可能落fallback。紫箭头跨模型、draft与confidence gate同时变，非一变量控制试验。"
     }
   ],
   "sources": {
@@ -18696,6 +18756,25 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "license_evidence_url": "https://arxiv.org/abs/2612.40697v1"
+    },
+    "arxiv-2026-plateautree": {
+      "title": "PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs",
+      "authors": [
+        "Ahmet Emin Yetkin",
+        "Huang Zijun",
+        "Li Jinxi"
+      ],
+      "version": "arXiv 2612.40521v1",
+      "doi": "10.48550/arXiv.2612.40521",
+      "url": "https://arxiv.org/pdf/2612.40521v1",
+      "bytes": 725414,
+      "sha256": "f7529f5b65626be9e79188f4abc2a65e548dd0fef1c6dc574b72afcdf9034e72",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY-SA 4.0; internal manuscript header V2.0; F1, F6, F7 author-created quantitative figures. Mixed F2–F5 retained as exact source links; adaptations shared under CC BY-SA 4.0.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license_evidence_url": "https://arxiv.org/abs/2612.40521v1"
     }
   }
 }

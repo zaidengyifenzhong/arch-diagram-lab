@@ -203,3 +203,6 @@
 | Grace MN5 F29：Quantum ESPRESSO节点规模、任务能量与EDP | 区分每节点功率、全作业能量、最短时间配置及EDP最优配置；给出不同目标的不同选择，别只报最大集群。 | [GraceMN5 F29](experimental-hpc-energy.md#gracemn5-f29) |
 | Grace MN5 F30：同一应用跨编译器与规模对比 | 同应用同输入的编译器对照按平台/编译器双编码，失败构建标为缺测，不把公平的统一编译器基准偷换成各平台最好成绩。 | [GraceMN5 F30](experimental-hpc-energy.md#gracemn5-f30) |
 | DeRTL F4：完整度、token、修复次数及估计PPA | 联合展示正确性和成本，每点标通过分子分母，再为不同功能完整度的PPA点加清楚标记；说明综合与pre-layout STA范围以及独立验证。 | [DeRTL F4](experimental-distributed-verification.md#dertl-f4) |
+| PlateauTree F1：核级矩阵乘时延台阶、波次突变和模板切换 | 非单调扫描保留台阶与局部下降；用绿区和标注说明约束，区分本曲线的核级测量与引用其他现场实验的注释。 | [PlateauTree F1](experimental-inference-serving.md#plateautree-f1) |
+| PlateauTree F6：逐版本step时延堆叠与两模型附加开销 | 同配置的逐步优化用绝对堆叠显示各阶段；若新增开销用另面板，明示相对自己的baseline。用接受token/step与step latency一起判断吞吐。 | [PlateauTree F6](experimental-inference-serving.md#plateautree-f6) |
+| PlateauTree F7：单层与48层GDN核开销、接受收益折衷相图 | 把核级与端到端证据分开并标层数与单位，二维阈值图标公式与适用条件；若箭头连接多个配置，说明改变了哪些因素。 | [PlateauTree F7](experimental-inference-serving.md#plateautree-f7) |

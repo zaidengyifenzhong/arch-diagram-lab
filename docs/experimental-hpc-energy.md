@@ -470,11 +470,11 @@
 
 **F26，物理 p24，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f26) · [原文](https://arxiv.org/pdf/2612.39342v1#page=24)。
 
-**先看图：** 32节点仍应选NGP吗？单节点优势的七倍指能量还是EDP？
+**先看图：** 32节点仍应选NGP吗？单节点优势的七倍指能量还是EDP？ 若漏算一部分节点功率，32节点的能量优势有多稳健？
 
 <details><summary>核对答案与选图建议</summary>
 
-§4.2.3：NGP节点功率约570W、GPP约930W；GPP近似理想扩展使总任务能量近乎不变，NGP能量随规模增长，32节点差距很小。单节点NGP约七倍更低的是EDP，结合更低功率与更短时间；32节点GPP EDP.24 vs NGP.32 GJ·s。指标上不同的最佳选择取决于用户强调时间还是能量。
+§4.2.3：NGP节点功率约570W、GPP约930W；GPP近似理想扩展使总任务能量近乎不变，NGP能量随规模增长，32节点差距很小。单节点NGP约七倍更低的是EDP，结合更低功率与更短时间；32节点GPP EDP.24 vs NGP.32 GJ·s。指标上不同的最佳选择取决于用户强调时间还是能量。 **传感器边界反例：** [§5.1（物理 p28）](https://arxiv.org/pdf/2612.39342v1#page=28) NGP记录的node power实为Grace Superchip模块范围，遗漏网络适配器和机箱风扇；GPP为BMC节点读数。同用EAR并不等于同传感器边界（[§3.3 p7–8](https://arxiv.org/pdf/2612.39342v1#page=7)）。作者估计32节点OpenFOAM每个NGP节点仅需额外53W就抹平任务能量优势，这不是测得的修正量。[F17](#gracemn5-f17)的GB/J分母同样是报告的节点功率，非DRAM功率；EDP沿同一EAR作业时长而非独立无仪器时间中位数。
 
 **数据 → 画法：** 绘制绝对任务能量与EDP时分别标优化方向，双轴颜色与平台一致但编码分开；不得用两根不同轴的高度比直接换算。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
 

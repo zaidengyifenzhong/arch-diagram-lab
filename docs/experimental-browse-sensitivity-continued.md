@@ -9,6 +9,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **PlateauTree F1：核级矩阵乘时延台阶、波次突变和模板切换**<br>[<img src="../experimental/assets/arxiv-2026-plateautree-F1.png" alt="64层BF16 MatMulV3随总验证token M的时延，标平台、uniform-11点与局部放大" width="260">](../experimental/assets/arxiv-2026-plateautree-F1.png)<br>[读法](experimental-inference-serving.md#plateautree-f1) · [署名](../experimental/credits-arxiv-2026-plateautree.md#plateautree-f1) | 非单调扫描保留台阶与局部下降；用绿区和标注说明约束，区分本曲线的核级测量与引用其他现场实验的注释。 |
 | **Grace MN5 F28：Quantum ESPRESSO负载平衡成为主要限制**<br>[<img src="../experimental/assets/arxiv-2026-grace-mn5-F28.png" alt="三种TALP效率随节点数变化，颜色分指标、线型分平台" width="260">](../experimental/assets/arxiv-2026-grace-mn5-F28.png)<br>[读法](experimental-hpc-energy.md#gracemn5-f28) · [署名](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f28) | 相同定义的跨应用分面能显露反例；先看所有效率项再定位主导约束，并联系F27总时间。 |
 | **Grace MN5 F27：Quantum ESPRESSO扩展饱和与退化**<br>[<img src="../experimental/assets/arxiv-2026-grace-mn5-F27.png" alt="两平台1–32节点执行时间和理想线，双log轴" width="260">](../experimental/assets/arxiv-2026-grace-mn5-F27.png)<br>[读法](experimental-hpc-energy.md#gracemn5-f27) · [署名](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f27) | 扫描要保留饱和后退化点并标最小时间，而非止于单调增长区域；理想线仅参考。 |
 | **Grace MN5 F25：OpenFOAM通信效率下降与超线性**<br>[<img src="../experimental/assets/arxiv-2026-grace-mn5-F25.png" alt="三个TALP效率随节点数变化，实线NGP、虚线GPP" width="260">](../experimental/assets/arxiv-2026-grace-mn5-F25.png)<br>[读法](experimental-hpc-energy.md#gracemn5-f25) · [署名](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f25) | 分量与总指标用图F1定义树配套，明确理想参考；一个效率因子不等于互斥时间占比。 |

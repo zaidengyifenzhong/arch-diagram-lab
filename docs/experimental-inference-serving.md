@@ -401,3 +401,60 @@ Appendix N.3：上下文池不同且random来自sibling campaign；纵轴范围�
 **数据 → 画法：** 同题配对的不同变更来源用并列柱，分开文本和任务决策；量化变化、确定的配置差异及运行内随机性不要统称噪声。 对读 [机制图](design-systems-continued.md#case-ndguard)。
 
 </details>
+
+<a id="plateautree-f1"></a>
+## 原图卡：PlateauTree F1：核级矩阵乘时延台阶、波次突变和模板切换
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![64层BF16 MatMulV3随总验证token M的时延，标平台、uniform-11点与局部放大](../experimental/assets/arxiv-2026-plateautree-F1.png)](../experimental/assets/arxiv-2026-plateautree-F1.png)
+
+**F1，物理 p4，arXiv 2612.40521v1，样本外预印本，未复现。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2026-plateautree.md#plateautree-f1) · [原文](https://arxiv.org/pdf/2612.40521v1#page=4)。
+
+**先看图：** M∗=192之后还能免费增加树token吗？M=11、12比16慢是否由蓝线实测得出？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.3/Table1/8，Ascend 950DT TP1，Qwen3.8-27B 64层dense projection，排除GDN与MoE fanout。M=56→60约48% cliff，176→192下降7.74ms为CANN模板切换；B32 stock M=192已在校准plateau，uniform M352额外117.4%投影时延。M11/12 live尾tile惩罚来自Table8完整serving：35.64/36.30ms vs M16 34.28ms；孤立投影Table1 M11相对stock仅+.6%，不能将两实验混为一个曲线。plateau依硬件/精度/B校准，非普遍16倍数规则。
+
+**数据 → 画法：** 非单调扫描保留台阶与局部下降；用绿区和标注说明约束，区分本曲线的核级测量与引用其他现场实验的注释。
+
+</details>
+
+<a id="plateautree-f6"></a>
+## 原图卡：PlateauTree F6：逐版本step时延堆叠与两模型附加开销
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左stock、pre-async、一次graph commit、zero-sync四组绝对ms，右两模型额外tree开销堆叠](../experimental/assets/arxiv-2026-plateautree-F6.png)](../experimental/assets/arxiv-2026-plateautree-F6.png)
+
+**F6，物理 p12，arXiv 2612.40521v1，样本外预印本，未复现。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2026-plateautree.md#plateautree-f6) · [原文](https://arxiv.org/pdf/2612.40521v1#page=12)。
+
+**先看图：** step从30.7升到33.4ms为何仍可能提升端到端吞吐？右.65ms是不是新模型完整step时间？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2–5.3/Table6：Qwen3.8-27B BF16 c1 FULL_DECODE_ONLY，stock30.7ms、eager37.7、one-graph36.6、zero-sync33.4，最终相对stock+8.8%每step，但接受token数提升补偿，MMMU n49 E2E 127.8→135.5 tok/s +6.0%（准确率.429/.408；非完全相同答题结果）。右为各自stock基准上每step附加开销：Qwen+2.70ms含GDN净1.51，Glimmer+0.65ms且GDN为0，不是总step或等模型横评。左呈现逐版完整堆叠而非传统浮动waterfall，右不能和左绝对高度比。
+
+**数据 → 画法：** 同配置的逐步优化用绝对堆叠显示各阶段；若新增开销用另面板，明示相对自己的baseline。用接受token/step与step latency一起判断吞吐。
+
+</details>
+
+<a id="plateautree-f7"></a>
+## 原图卡：PlateauTree F7：单层与48层GDN核开销、接受收益折衷相图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左上48层ms与左下单层µs对照、右Δstep百分比与Δτ百分比盈亏区](../experimental/assets/arxiv-2026-plateautree-F7.png)](../experimental/assets/arxiv-2026-plateautree-F7.png)
+
+**F7，物理 p14，arXiv 2612.40521v1，样本外预印本，未复现。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2026-plateautree.md#plateautree-f7) · [原文](https://arxiv.org/pdf/2612.40521v1#page=14)。
+
+**先看图：** 左上MIX-core更快是否就能推出端到端更快？右y=x是经验拟合还是公式阈值？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.2/5.5/Table8：左上48层in-graph B1 T16，Triton BV128 1.75ms、native AIV 2.10ms、MIX Tree-WY 1.62ms但80–85% scalar stall及BF16 state drift，live122.5 vs138.6 tok/s且τ4.35 vs4.78。左下另一次1层msprof op：42.9µs vs60.7µs，69.7%AIV vec/2.06%带宽与33.3%SFU是各自工具指标，不能当互斥百分比分项。右轴为相对原linear的Δt_step%和Δτ%，吞吐近似τ/t_step时Eq1得到Δτ>Δt判定，y=x理论边界；正接受提升仍可能落fallback。紫箭头跨模型、draft与confidence gate同时变，非一变量控制试验。
+
+**数据 → 画法：** 把核级与端到端证据分开并标层数与单位，二维阈值图标公式与适用条件；若箭头连接多个配置，说明改变了哪些因素。
+
+</details>
