@@ -14702,6 +14702,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§H.2 32GiB强制NCCL_ALGO，Ring 696≈695GB/s、Tree 540/601，NVLS 841/925。+21%与+33%均为各规模NVLS相对Ring，非68相对8的扩展倍率。NCCL2.29.2 NVLSTree这几操作无法强制（ncclInvalidUsage），未画不代表零。限同NVL72 domain，不外推x86 IB；F11反例。"
+    },
+    {
+      "id": "arxiv-2026-llm-codec-f1",
+      "source_id": "arxiv-2026-llm-codec",
+      "figure": "F1",
+      "physical_page": 1,
+      "asset": "assets/arxiv-2026-llm-codec-F1.png",
+      "sha256": "63578790f6096d2a0bbe2819fb7ee20539dc5b50b26a82064420b087e9e81860",
+      "width": 1488,
+      "height": 546,
+      "crop_box_pdf_points": [
+        307,
+        139,
+        555,
+        230
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F1是分析模型：989 TFLOP/s除以3.35 TB/s得到约295 FLOP/Byte分界；decode各点仍在带宽斜线上，prefill位于计算上限附近；点按128到8K上下文标注。强度增加表示每字节运算量变化而非实际吞吐保证，在线转换开销、重叠与实现成本需要F8另证。"
+    },
+    {
+      "id": "arxiv-2026-llm-codec-f2",
+      "source_id": "arxiv-2026-llm-codec",
+      "figure": "F2",
+      "physical_page": 2,
+      "asset": "assets/arxiv-2026-llm-codec-F2.png",
+      "sha256": "9f0a03f52f766353c0925875641b6782b253d840f02eac94110d52a22dd86e6c",
+      "width": 2760,
+      "height": 816,
+      "crop_box_pdf_points": [
+        75,
+        58,
+        535,
+        194
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III：a上下文增长导致通信能耗占比扩大；b原向量、旋转、残差的概率密度比较采用对数纵轴；c是Qwen3.5代表性层头在|xi−μ|>4σ条件下的绝对计数（如L47-H0为543/157），不是所有层的离群率。三类数据口径不同；不能从计数直接推压缩率或能耗。"
+    },
+    {
+      "id": "arxiv-2026-llm-codec-f6",
+      "source_id": "arxiv-2026-llm-codec",
+      "figure": "F6",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-llm-codec-F6.png",
+      "sha256": "40fcd914fd4a93a1f74d275b3365eddc578a2aa8d0191198d1f81e581504528d",
+      "width": 1476,
+      "height": 552,
+      "crop_box_pdf_points": [
+        304,
+        53,
+        550,
+        145
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-A/B：GF22nm 500MHz综合，左面积10³µm²与post-quantization error×10⁻³为不同轴；密集旋转317.1→三轮55.4（约82.5%减少），轮数增加后误差改善趋缓。图标签Dense FP16但正文称dense BF16 rotation，保留差异，不擅自统一。右图按七位宽归一化，正文乘法器11251→4275µm²约62%面积减少；单元与整个codec面积不同。"
+    },
+    {
+      "id": "arxiv-2026-llm-codec-f7",
+      "source_id": "arxiv-2026-llm-codec",
+      "figure": "F7",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-llm-codec-F7.png",
+      "sha256": "ef0d990b1759f025a018fd273cc5f419363bc986398553bdb8ddab4331024e67",
+      "width": 1488,
+      "height": 936,
+      "crop_box_pdf_points": [
+        44,
+        596,
+        292,
+        752
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-A/V-C：固定向量维度的12005候选先用采样向量筛误差再综合；图横轴估计面积mm²、纵轴95百分位向量NMSE；误差阈值约0.04，面积预算约0.5（图读数），右侧虽误差低也可能超预算。支配定义为面积及误差均不增且一项严格减。论文选medium {5,2,4,2}趋近膝部，表I实际总面积0.6904mm²；图中估计面积与表中最终综合总面积的口径未对齐，不能把两者当同一约束。"
+    },
+    {
+      "id": "arxiv-2026-llm-codec-f8",
+      "source_id": "arxiv-2026-llm-codec",
+      "figure": "F8",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-llm-codec-F8.png",
+      "sha256": "1b253d69001473e3ba41f93d628605e73c775fb7d889dc0fb096f2fe2e6505f7",
+      "width": 3000,
+      "height": 798,
+      "crop_box_pdf_points": [
+        50,
+        54,
+        550,
+        187
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-A/D使用RTL综合参数嵌入NeuSim，非部署实测。8K GPU 19.237/5.956≈3.23；kernel fusion 20.368/5.956≈3.42；TPU 26.5/10.8≈2.46。GPU前三面板0–25ms/token，TPU纵轴0–30；不同色块表达计算、量化和KV读写。不是每一上下文都同速比，图不能独立证明所有时间重叠。"
+    },
+    {
+      "id": "arxiv-2026-llm-codec-f9",
+      "source_id": "arxiv-2026-llm-codec",
+      "figure": "F9",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-llm-codec-F9.png",
+      "sha256": "a1569bb8eadeb1b18cbe0ff32b86837bea30eba1b53e386a03f04f7b3b221fcd",
+      "width": 1464,
+      "height": 828,
+      "crop_box_pdf_points": [
+        47,
+        603,
+        291,
+        741
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-E在Qwen3.5-27B 8K的仿真：TPU BF16 3.88→medium2.07 J/token（约46.6%），H100 2.51→1.13（约55%）；inset mJ/token仅codec，medium4.85/2.79，高精度8.31/4.75。低精度能耗更低但准确率条件不同，TableIII另查。纵轴单位相差1000倍；分子总量包括计算、通信、SRAM和codec，不应将小插图视为系统总量。"
     }
   ],
   "sources": {
@@ -17172,6 +17286,23 @@
       "bytes": 680873,
       "sha256": "c8b6329732fa4ff9ff0b95c24cad93417ab6b4de3b231107bf658d6b6477ac90",
       "license_evidence": "Exact arXiv v1 abstract page explicitly CC BY 4.0; fourteen original author-drawn figures and their captions reviewed. F11 is an original analysis plot of imported historical operational sweeps plus direct two-node reproduction, not an independently rerun full 512-GPU experiment. Provenance retained.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-llm-codec": {
+      "title": "LLM-Codec: Energy-Aware Hardware IP for High-Throughput LLM KV Cache Quantization",
+      "authors": [
+        "Miao Sun",
+        "Umit Yusuf Ogras",
+        "Partha Pratim Pande"
+      ],
+      "version": "arXiv 2612.30101v1",
+      "doi": "10.48550/arXiv.2612.30101",
+      "url": "https://arxiv.org/pdf/2612.30101v1",
+      "bytes": 2872932,
+      "sha256": "3a45292144dea5c7dbce4f1f1350af4f074e4cfb3d546a817fcf706ab4c19dad",
+      "license_evidence": "Exact arXiv v1 abstract page explicitly CC BY 4.0; eight author figures inspected. F3 mixed flow/plots and model marks remains link-only. System-level results are simulation with RTL synthesis characteristics, not physical deployment.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

@@ -766,3 +766,40 @@ Appendix B.3：A可备选来自TMEM，B留SMEM。tcgen05.mma将累加器归于TM
 **选图建议：** 为原生指令模型按operand、compute、accumulator、drain分层，实线必经、虚线可选；与输出路径图通过相同术语对读。
 
 </details>
+
+<a id="case-llm-codec"></a>
+## 159. LLM-Codec：先画系统插入点，再放大内部数据通路
+
+F4 用同色箭头对照GPU和TPU中codec的放置位置，F5再把编码/解码路径放大成十个模块与三处局部设计。其余[6张数据图](../experimental/credits-arxiv-2026-llm-codec.md)分别描绘屋顶模型、动机数据、硬件误差权衡和系统仿真。
+
+### F4：GPU/TPU平台内KV硬件IP插入点
+
+[![H100共享L2之后与TPU HBM-facing DMA扩展并列，编码/解码和non-KV bypass路径](../gallery/assets/arxiv-2026-llm-codec-F4-5880626a410f8904.png)](../gallery/papers/arxiv-2026-llm-codec.md#f4)
+
+*样本外原图 · LLMCodec · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-llm-codec.md#f4) · [原文](https://arxiv.org/pdf/2612.30101v1#page=4)*
+
+**先看图：** 哪条箭头代表非KV访问；codec是否插在GPU算子内部？
+
+<details><summary>核对答案与画法</summary>
+
+§IV-B：GPU在共享L2与memory-partition/NVLink fabric之间；TPU在on-chip memory与HBM/ICI fabric之间。绿编码向下、粉解码向上、灰非KV绕过；不是SM内部的算子，也不意味着所有流量均压缩。两平台共享抽象接口，但物理布线未给出。
+
+**选图建议：** 跨平台统一画层次和三类箭头，保留不同平台专有组件与bypass，注明逻辑接口不是实测延迟。
+
+</details>
+
+### F5：编码解码十模块及局部设计放大图
+
+[![左1–10模块级流程，右(i)多轮Hadamard (ii)精度截断及最近中心 (iii)可绕过的独立码本](../gallery/assets/arxiv-2026-llm-codec-F5-2dc3d15d22a21a51.png)](../gallery/papers/arxiv-2026-llm-codec.md#f5)
+
+*样本外原图 · LLMCodec · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-llm-codec.md#f5) · [原文](https://arxiv.org/pdf/2612.30101v1#page=4)*
+
+**先看图：** 右侧三个放大图是三个串行处理步骤，还是对左侧不同模块的局部说明？
+
+<details><summary>核对答案与画法</summary>
+
+§IV-B：1–6编码和打包；7–10解包、双码本重构、逆旋转、输出；(i)放大2/9，(ii)放大3/4/5，(iii)放大8。虚线残差可禁用，不是每个向量必须执行，两码本查找并行且合并重构。尾数位宽与旋转轮数设计期选定。编号为逻辑阶段，箭头不提供时钟周期。
+
+**选图建议：** 用同色扇形定位局部放大，用编号维持全局方向；可选支路标虚线，不把放大图误当成独立流水级。
+
+</details>

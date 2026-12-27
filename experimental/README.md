@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 121 篇、772 张实验原图：其中固定样本论文 40 篇／300 张，样本外 81 篇／472 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百二十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 122 篇、778 张实验原图：其中固定样本论文 40 篇／300 张，样本外 82 篇／478 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百二十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -133,6 +133,7 @@
 | [Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool](credits-arxiv-2026-unison.md) | 5 |
 | [Matrix Multiplier Unit Based on LUTRAM Memory-Distributed Systolic Arrays on FPGAs](credits-arxiv-2026-lutram.md) | 1 |
 | [Dissecting NVIDIA Blackwell: Tensor Memory And The Limits Of Isolated Kernel Benchmarks](credits-arxiv-2026-blackwell-study.md) | 12 |
+| [LLM-Codec: Energy-Aware Hardware IP for High-Throughput LLM KV Cache Quantization](credits-arxiv-2026-llm-codec.md) | 6 |
 
 ## 图号索引（兼容原有链接）
 
@@ -2696,3 +2697,23 @@
 
 <a id="blackwellstudy-f14"></a>
 - [F14 · 物理 p53](credits-arxiv-2026-blackwell-study.md#blackwellstudy-f14)
+
+### [LLM-Codec: Energy-Aware Hardware IP for High-Throughput LLM KV Cache Quantization](credits-arxiv-2026-llm-codec.md)
+
+<a id="llmcodec-f1"></a>
+- [F1 · 物理 p1](credits-arxiv-2026-llm-codec.md#llmcodec-f1)
+
+<a id="llmcodec-f2"></a>
+- [F2 · 物理 p2](credits-arxiv-2026-llm-codec.md#llmcodec-f2)
+
+<a id="llmcodec-f6"></a>
+- [F6 · 物理 p5](credits-arxiv-2026-llm-codec.md#llmcodec-f6)
+
+<a id="llmcodec-f7"></a>
+- [F7 · 物理 p5](credits-arxiv-2026-llm-codec.md#llmcodec-f7)
+
+<a id="llmcodec-f8"></a>
+- [F8 · 物理 p6](credits-arxiv-2026-llm-codec.md#llmcodec-f8)
+
+<a id="llmcodec-f9"></a>
+- [F9 · 物理 p6](credits-arxiv-2026-llm-codec.md#llmcodec-f9)

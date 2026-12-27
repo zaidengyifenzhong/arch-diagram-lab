@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **772 张实验原图（121 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **778 张实验原图（122 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,9 +10,9 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-unison-F10.png" alt="上下时间轴对齐，rollout worker数阶梯及trainer stall的离散同步点，停止与恢复标记" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-archeval-F12.png" alt="三任务两种prompt的best-so-far阶梯曲线，与设计流程提示下各次预测相对误差散点/中位趋势" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-blackwell-study-F13.png" alt="GB200 NVL72跨节点4到68 ranks的multimem.ld reduce aggregate曲线、746渐近线" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-llm-codec-F8.png" alt="H100 BF16、GPU kernel fusion、codec的堆叠时延及TPU两方案并列" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-lutram-F5.png" alt="左LUT DSP FF资源利用百分比除以输出数量，右每输出平均cycles阶段柱" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-blackwell-study-F14.png" alt="GB200 NVL72 8和68 GPU各Ring Tree NVLS all-reduce busbw，NVLS相对Ring增幅" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-llm-codec-F9.png" alt="TPU/H100四配置的J/token堆叠柱与codec mJ/token插图" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -39,7 +39,7 @@
 - [系统性能、通信与硬件开销（续）](experimental-system-performance-continued.md)：67 张完整原图。
 - [LLM推理仿真与多层验证](experimental-simulator-validation.md)：59 张完整原图。
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：20 张完整原图。
-- [专用硬件、封装与系统性能](experimental-specialized-performance.md)：17 张完整原图。
+- [专用硬件、封装与系统性能](experimental-specialized-performance.md)：23 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -2730,6 +2730,24 @@
 
 <a id="blackwellstudy-f7"></a>
 [blackwellstudy-f7](experimental-specialized-performance.md#blackwellstudy-f7)
+
+<a id="llmcodec-f1"></a>
+[llmcodec-f1](experimental-specialized-performance.md#llmcodec-f1)
+
+<a id="llmcodec-f2"></a>
+[llmcodec-f2](experimental-specialized-performance.md#llmcodec-f2)
+
+<a id="llmcodec-f6"></a>
+[llmcodec-f6](experimental-specialized-performance.md#llmcodec-f6)
+
+<a id="llmcodec-f7"></a>
+[llmcodec-f7](experimental-specialized-performance.md#llmcodec-f7)
+
+<a id="llmcodec-f8"></a>
+[llmcodec-f8](experimental-specialized-performance.md#llmcodec-f8)
+
+<a id="llmcodec-f9"></a>
+[llmcodec-f9](experimental-specialized-performance.md#llmcodec-f9)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

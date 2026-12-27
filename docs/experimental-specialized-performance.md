@@ -324,3 +324,117 @@ Appendix C：全GPU aggregate L2较H100增约2.3–2.6×，HBM约2.2–2.3×，p
 **数据 → 画法：** 并列绝对单位的层级带宽，跨代共享图例，注明时钟、访问层和跨设备误差；不可因柱高排序直接断言工艺原因。 对读 [机制图](design-specialized-continued.md#case-blackwell-study)。
 
 </details>
+
+<a id="llmcodec-f1"></a>
+## 原图卡：LLM-Codec F1：roofline与上下文长度的工作点
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![log-log Roofline，H100 3.35 TB/s、989 TFLOP/s，decode和prefill工作点](../experimental/assets/arxiv-2026-llm-codec-F1.png)](../experimental/assets/arxiv-2026-llm-codec-F1.png)
+
+**F1，物理 p1，arXiv 2612.30101v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-llm-codec.md#llmcodec-f1) · [原文](https://arxiv.org/pdf/2612.30101v1#page=1)。
+
+**先看图：** 红色codec点沿屋顶向右移动就证明了3.23倍实测加速吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+F1是分析模型：989 TFLOP/s除以3.35 TB/s得到约295 FLOP/Byte分界；decode各点仍在带宽斜线上，prefill位于计算上限附近；点按128到8K上下文标注。强度增加表示每字节运算量变化而非实际吞吐保证，在线转换开销、重叠与实现成本需要F8另证。
+
+**数据 → 画法：** 用log-log roofline明确斜率、平台、拐点与工作点条件；区分理论可达值与真实测量点。 对读 [机制图](design-specialized-continued.md#case-llm-codec)。
+
+</details>
+
+<a id="llmcodec-f2"></a>
+## 原图卡：LLM-Codec F2：从通信能耗到数值分布与K/V不对称
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三分面：J/token随上下文的堆叠柱、对数概率密度、代表层头的K/V离群计数小表](../experimental/assets/arxiv-2026-llm-codec-F2.png)](../experimental/assets/arxiv-2026-llm-codec-F2.png)
+
+**F2，物理 p2，arXiv 2612.30101v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-llm-codec.md#llmcodec-f2) · [原文](https://arxiv.org/pdf/2612.30101v1#page=2)。
+
+**先看图：** 三个面板是否共享同一个分母，可以从(c)直接计算能耗节省？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III：a上下文增长导致通信能耗占比扩大；b原向量、旋转、残差的概率密度比较采用对数纵轴；c是Qwen3.5代表性层头在|xi−μ|>4σ条件下的绝对计数（如L47-H0为543/157），不是所有层的离群率。三类数据口径不同；不能从计数直接推压缩率或能耗。
+
+**数据 → 画法：** 按动机问题而非图形相似性分面：成本占比用绝对堆叠，尾部分布用对数密度，小样本精确计数用表并保留选择条件。 对读 [机制图](design-specialized-continued.md#case-llm-codec)。
+
+</details>
+
+<a id="llmcodec-f6"></a>
+## 原图卡：LLM-Codec F6：旋转轮数与尾数位宽的面积误差权衡
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左旋转面积柱加误差折线双轴，右归一化算术单元面积与尾数位宽](../experimental/assets/arxiv-2026-llm-codec-F6.png)](../experimental/assets/arxiv-2026-llm-codec-F6.png)
+
+**F6，物理 p5，arXiv 2612.30101v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-llm-codec.md#llmcodec-f6) · [原文](https://arxiv.org/pdf/2612.30101v1#page=5)。
+
+**先看图：** 左图柱和折线交点有共同物理单位吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-A/B：GF22nm 500MHz综合，左面积10³µm²与post-quantization error×10⁻³为不同轴；密集旋转317.1→三轮55.4（约82.5%减少），轮数增加后误差改善趋缓。图标签Dense FP16但正文称dense BF16 rotation，保留差异，不擅自统一。右图按七位宽归一化，正文乘法器11251→4275µm²约62%面积减少；单元与整个codec面积不同。
+
+**数据 → 画法：** 以双轴注明量纲并避免把交点当最优点；位宽敏感性用同一组件归一化，保留绝对综合值作锚。 对读 [机制图](design-specialized-continued.md#case-llm-codec)。
+
+</details>
+
+<a id="llmcodec-f7"></a>
+## 原图卡：LLM-Codec F7：误差预算下的Pareto前沿
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![估计面积对95th-percentile向量NMSE散点，错误/面积预算和前沿](../experimental/assets/arxiv-2026-llm-codec-F7.png)](../experimental/assets/arxiv-2026-llm-codec-F7.png)
+
+**F7，物理 p5，arXiv 2612.30101v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-llm-codec.md#llmcodec-f7) · [原文](https://arxiv.org/pdf/2612.30101v1#page=5)。
+
+**先看图：** 右下角靠近零误差的点是否必然更优，应不应该全部保留？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-A/V-C：固定向量维度的12005候选先用采样向量筛误差再综合；图横轴估计面积mm²、纵轴95百分位向量NMSE；误差阈值约0.04，面积预算约0.5（图读数），右侧虽误差低也可能超预算。支配定义为面积及误差均不增且一项严格减。论文选medium {5,2,4,2}趋近膝部，表I实际总面积0.6904mm²；图中估计面积与表中最终综合总面积的口径未对齐，不能把两者当同一约束。
+
+**数据 → 画法：** 用预算线明确不可行区域与Pareto前沿，区分代理估计和最终综合值，避免只按最低误差选设计。 对读 [机制图](design-specialized-continued.md#case-llm-codec)。
+
+</details>
+
+<a id="llmcodec-f8"></a>
+## 原图卡：LLM-Codec F8：同上下文长度的仿真时延分解
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![H100 BF16、GPU kernel fusion、codec的堆叠时延及TPU两方案并列](../experimental/assets/arxiv-2026-llm-codec-F8.png)](../experimental/assets/arxiv-2026-llm-codec-F8.png)
+
+**F8，物理 p6，arXiv 2612.30101v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-llm-codec.md#llmcodec-f8) · [原文](https://arxiv.org/pdf/2612.30101v1#page=6)。
+
+**先看图：** 8K时的3.23×来自真实H100测试还是NeuSim模拟？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-A/D使用RTL综合参数嵌入NeuSim，非部署实测。8K GPU 19.237/5.956≈3.23；kernel fusion 20.368/5.956≈3.42；TPU 26.5/10.8≈2.46。GPU前三面板0–25ms/token，TPU纵轴0–30；不同色块表达计算、量化和KV读写。不是每一上下文都同速比，图不能独立证明所有时间重叠。
+
+**数据 → 画法：** 同任务同长度按绝对ms/token分面并给基线值；明确模型/硬件参数来源，标出不同纵轴尺度。 对读 [机制图](design-specialized-continued.md#case-llm-codec)。
+
+</details>
+
+<a id="llmcodec-f9"></a>
+## 原图卡：LLM-Codec F9：系统总能量与微小codec代价放大
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![TPU/H100四配置的J/token堆叠柱与codec mJ/token插图](../experimental/assets/arxiv-2026-llm-codec-F9.png)](../experimental/assets/arxiv-2026-llm-codec-F9.png)
+
+**F9，物理 p6，arXiv 2612.30101v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-llm-codec.md#llmcodec-f9) · [原文](https://arxiv.org/pdf/2612.30101v1#page=6)。
+
+**先看图：** 中精度codec代价4.85/2.79mJ/token是否意味着整系统只耗这些能量？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-E在Qwen3.5-27B 8K的仿真：TPU BF16 3.88→medium2.07 J/token（约46.6%），H100 2.51→1.13（约55%）；inset mJ/token仅codec，medium4.85/2.79，高精度8.31/4.75。低精度能耗更低但准确率条件不同，TableIII另查。纵轴单位相差1000倍；分子总量包括计算、通信、SRAM和codec，不应将小插图视为系统总量。
+
+**数据 → 画法：** 绝对堆叠柱显示总能耗与构成，小分量单独放大并显式换单位；配合准确率/时延证据选配置。 对读 [机制图](design-specialized-continued.md#case-llm-codec)。
+
+</details>

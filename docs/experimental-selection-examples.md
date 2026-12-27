@@ -321,3 +321,9 @@
 | Blackwell F12：节点规模的离散带宽平台与未解因果 | 非单调异常逐节点采样而非只画2的幂；颜色仅表示观察分组，把反例和待验证原因写清。 | [BlackwellStudy F12](experimental-network-interconnect.md#blackwellstudy-f12) |
 | Blackwell F13：单个multicast对象的原语聚合带宽上限 | 单原语扩展曲线标明对象数和聚合边界，以渐近参考表达饱和；和多channel框架比较时单独标单位和层级。 | [BlackwellStudy F13](experimental-network-interconnect.md#blackwellstudy-f13) |
 | Blackwell F14：同机架强制NCCL算法的两规模对照 | 比较算法的成对尺度用同组参考与绝对柱值，空缺解释为未能执行而非性能零，标代码版本与强制配置。 | [BlackwellStudy F14](experimental-network-interconnect.md#blackwellstudy-f14) |
+| LLM-Codec F1：roofline与上下文长度的工作点 | 用log-log roofline明确斜率、平台、拐点与工作点条件；区分理论可达值与真实测量点。 | [LLMCodec F1](experimental-specialized-performance.md#llmcodec-f1) |
+| LLM-Codec F2：从通信能耗到数值分布与K/V不对称 | 按动机问题而非图形相似性分面：成本占比用绝对堆叠，尾部分布用对数密度，小样本精确计数用表并保留选择条件。 | [LLMCodec F2](experimental-specialized-performance.md#llmcodec-f2) |
+| LLM-Codec F6：旋转轮数与尾数位宽的面积误差权衡 | 以双轴注明量纲并避免把交点当最优点；位宽敏感性用同一组件归一化，保留绝对综合值作锚。 | [LLMCodec F6](experimental-specialized-performance.md#llmcodec-f6) |
+| LLM-Codec F7：误差预算下的Pareto前沿 | 用预算线明确不可行区域与Pareto前沿，区分代理估计和最终综合值，避免只按最低误差选设计。 | [LLMCodec F7](experimental-specialized-performance.md#llmcodec-f7) |
+| LLM-Codec F8：同上下文长度的仿真时延分解 | 同任务同长度按绝对ms/token分面并给基线值；明确模型/硬件参数来源，标出不同纵轴尺度。 | [LLMCodec F8](experimental-specialized-performance.md#llmcodec-f8) |
+| LLM-Codec F9：系统总能量与微小codec代价放大 | 绝对堆叠柱显示总能耗与构成，小分量单独放大并显式换单位；配合准确率/时延证据选配置。 | [LLMCodec F9](experimental-specialized-performance.md#llmcodec-f9) |
