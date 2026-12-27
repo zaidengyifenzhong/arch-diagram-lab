@@ -12850,6 +12850,30 @@
       "alt_text": "Matrix/Vector unit、Unpacker/Packer、dst寄存器、1.5MiB SRAM圆形缓冲和三控制组",
       "source_note": "§2–2.1：unpacker从SRAM搬入单元寄存器并转换；packer从dst回写SRAM，FPU和SFPU共写dst，但SFPU可读，FPU读专用双缓冲srcA/srcB。F2两处控制器都标RISC-V 3，而F1 compute.cpp连接2/3/4；图与正文未给出一致的逐编号映射，不把重复标签改写成确定物理核号。此图是Metalium可见的compute engine局部抽象，不表示物理寄存器路由或测量周期；reader/compute/writer经SRAM circular buffer FIFO进行同步，程序员还需控制kernel dispatch、跨Tensix semaphore及dst所有权。",
       "paper_notice": "精确版本共3张编号图，F1/F2非实验架构图；F3含xDSL、MLIR标志与设备照片，第三方视觉素材未单独核实，因此整图仅原文链接。实验性能主要由表格报告，本次没有实验原图收录。"
+    },
+    {
+      "id": "arxiv-2026-epyc-power-F1-3ae33bc19d3f0439",
+      "asset": "assets/arxiv-2026-epyc-power-F1-3ae33bc19d3f0439.png",
+      "paper_id": "arxiv-2026-epyc-power",
+      "paper_short": "EPYCPower",
+      "paper_title": "Runtime and Power Prediction for OpenFOAM on New AMD EPYC Processors with Gaussian Process Surrogates",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "四类EPYC CCD/CCX共享L3和核心数量对照",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 2388,
+      "height": 1464,
+      "source_url": "https://arxiv.org/pdf/2612.38911v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.38911v1#page=4",
+      "source_version": "arXiv 2612.38911v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Marcin Lawenda、Łukasz Szustak. Runtime and Power Prediction for OpenFOAM on New AMD EPYC Processors with Gaussian Process Surrogates. arXiv 2612.38911v1. DOI: https://doi.org/10.48550/arXiv.2612.38911. Source: https://arxiv.org/pdf/2612.38911v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.38911v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Genoa/Genoa-X/Turin各8core CCX，Turin-c 16core，Genoa-X加64MB 3D L3",
+      "source_note": "§3.1/Table1：Genoa与Turin的8核CCX共享32MB，名义4MB/core；Genoa-X每CCD叠64MB 3D V-Cache，共96MB约12MB/core；Turin-c 16核共享32MB，名义2MB/core。实际共享容量随活动核心、placement等变化，不能当每核私有定额。图示局部CCX，不画整socket所有CCD、内存控制器或实际带宽。",
+      "paper_notice": "精确版本4张编号图，F1非实验缓存层级图，F2–F4实验图。实验用五种实际系统上的OpenFOAM motorBike八种mesh，功率是aggregate socket package，不等于整节点功率。四种图示结构对应五种处理器（Turin96/128同类CCX）。"
     }
   ],
   "paper_objects": [
@@ -13562,6 +13586,11 @@
       "paper_id": "arxiv-2026-tensix-pragmas",
       "object_group": "编译器、语言与中间表示",
       "specific_object": "Tenstorrent Blackhole目标芯片、Tensix计算引擎和HPC编译器抽象"
+    },
+    {
+      "paper_id": "arxiv-2026-epyc-power",
+      "object_group": "CPU/GPU处理器与执行构件",
+      "specific_object": "Zen4/Zen5 EPYC的CCX/CCD共享缓存及OpenFOAM节点数与MPI绑定性能预测"
     }
   ],
   "reading_guides": [
@@ -18918,7 +18947,24 @@
           "url": "https://arxiv.org/pdf/2612.39925v1#page=2"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-epyc-power",
+      "primary_object": "CPU/GPU处理器与执行构件",
+      "specific_object": "Zen4/Zen5 EPYC的CCX/CCD共享缓存及OpenFOAM节点数与MPI绑定性能预测",
+      "conditional_design_advice": "同型芯片对照图保持共享资源和核心粒度一致；旁注哪些变化关联到MPI placement与模型输入，但须另用实验及受控条件证明性能。",
+      "this_paper_figure_sequence": "F1 CCX容量与核心数 → F2按rank负载和节点数比较模型预测 → F3对未见硬件的误差与覆盖 → F4模型特征敏感性。",
+      "source_ambiguity_or_scope": "精确版本4张编号图，F1非实验缓存层级图，F2–F4实验图。实验用五种实际系统上的OpenFOAM motorBike八种mesh，功率是aggregate socket package，不等于整节点功率。四种图示结构对应五种处理器（Turin96/128同类CCX）。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2612.38911v1#page=4"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录142篇论文的562个非实验图示条目（559个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix 共96篇／330条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录143篇论文的563个非实验图示条目（560个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower 共97篇／331条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

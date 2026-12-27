@@ -555,3 +555,60 @@
 **数据 → 画法：** 同应用同输入的编译器对照按平台/编译器双编码，失败构建标为缺测，不把公平的统一编译器基准偷换成各平台最好成绩。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
 
 </details>
+
+<a id="epycpower-f2"></a>
+## 原图卡：EPYC F2：每rank工作集与实测/预测CVOPTS的分面散点
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![1、2、4节点三面板，不同处理器颜色，圆点实测叉号预测](../experimental/assets/arxiv-2026-epyc-power-F2.png)](../experimental/assets/arxiv-2026-epyc-power-F2.png)
+
+**F2，物理 p8，arXiv 2612.38911v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-epyc-power.md#epycpower-f2) · [原文](https://arxiv.org/pdf/2612.38911v1#page=8)。
+
+**先看图：** CVOPTS越高是否必然任务总时间越短？三个面板的同一横坐标值代表相同mesh吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.4/3.5/5：CVOPTS=(mesh cells/total MPI ranks)/(elapsed runtime/199)，单位cells/rank/s，run为200 iterations含启动与读写，常数199延续早期口径。相同cells/rank可由不同mesh与rank组合产生；总吞吐还需乘rank数。图2每配置实测dot与预测cross，三面板节点数不同、纵轴上限不同；14个处理器×节点可用组中模型选择CVOPTS最高配置10组正中实测最优，其他在13%内，不等于所有点预测误差≤13%。随机分层CV仍是在已见处理器上的验证，另见F3未见硬件。
+
+**数据 → 画法：** 测量与预测在同一轴用不同marker，工作负载规模和资源配置分面；若排名目标是总时间，应另报elapsed runtime而非只用每rank效率。 对读 [机制图](design-specialized-continued.md#case-epyc-power)。
+
+</details>
+
+<a id="epycpower-f3"></a>
+## 原图卡：EPYC F3：逐步适应未见处理器的误差与区间覆盖
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左k次补测后四模型runtime相对RMSE，右五处理器95%预测区间覆盖及标称线](../experimental/assets/arxiv-2026-epyc-power-F3.png)](../experimental/assets/arxiv-2026-epyc-power-F3.png)
+
+**F3，物理 p10，arXiv 2612.38911v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-epyc-power.md#epycpower-f3) · [原文](https://arxiv.org/pdf/2612.38911v1#page=10)。
+
+**先看图：** 加入几次新测量是否保证误差单调下降？95%区间覆盖不是95%准确率吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1–7.3/Table7/9：leave-one-processor-out，五子集/五seed分层sweep在新处理器逐步加入k=0,3,5,10,15,20次；左为相对RMSE（图示阴影定义未明确，不能默认95%CI），GP 0次约50.5%、3次约60%、20次19.5%，早期特征尺度变化可恶化外推；log-target trees初始29.6%、20次18.6。右为各处理器的真实观测落在95% runtime预测区间的覆盖比例，非点预测准确率；k20运行选择约95%最优与预测区间95%也是不同统计量。仅五处理器（部分同代），不是新一代保证。
+
+**数据 → 画法：** 适应过程同时画点误差与区间覆盖，标名义覆盖线、k定义及留出边界；早期恶化也是信息，勿把曲线平滑成单调。 对读 [机制图](design-specialized-continued.md#case-epyc-power)。
+
+</details>
+
+<a id="epycpower-f4"></a>
+## 原图卡：EPYC F4：运行时间和功率模型的置换敏感性热图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![按处理器列与特征行，左右runtime/power各自归一热图及数字](../experimental/assets/arxiv-2026-epyc-power-F4.png)](../experimental/assets/arxiv-2026-epyc-power-F4.png)
+
+**F4，物理 p13，arXiv 2612.38911v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-epyc-power.md#epycpower-f4) · [原文](https://arxiv.org/pdf/2612.38911v1#page=13)。
+
+**先看图：** 1.00是否为100%贡献，行和能否当作组成？某特征越敏感是否意味着改硬件会产生同等因果效果？
+
+<details><summary>核对答案与选图建议</summary>
+
+§9：随机split的每test fold打乱一个输入，测log-target误差增加，在各处理器内相对最强特征归一，故runtime cells/rank和power node count的1.00是相对最大值，不是可加百分比；两面板不同目标，列归一不能比较绝对误差。Genoa-X的L3/core .37与缓存条件一致，但五种处理器硬件描述共线，只表示模型依赖分配，不是控制变量的硬件因果。功率为AMD µProf socket package总和，排除内存、网卡、风扇、供电损耗，不应与整节点W直接比较。 §3.3–3.4 此文使用独立power run每秒采样的平均socket功率乘elapsed runtime（常来自另一timing run）；[Grace MN5 F26](#gracemn5-f26)的EAR能量和EDP使用对应EAR作业时长且传感边界不同，不能将两篇能效数字直接拼表。
+
+**数据 → 画法：** 热图数值＋固定色标适合展示相对敏感性，标归一轴、置换协议、误差目标及非因果；跨设备功率先匹配传感边界。 对读 [机制图](design-specialized-continued.md#case-epyc-power)。
+
+</details>

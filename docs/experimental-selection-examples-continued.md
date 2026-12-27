@@ -206,3 +206,6 @@
 | PlateauTree F1：核级矩阵乘时延台阶、波次突变和模板切换 | 非单调扫描保留台阶与局部下降；用绿区和标注说明约束，区分本曲线的核级测量与引用其他现场实验的注释。 | [PlateauTree F1](experimental-inference-serving.md#plateautree-f1) |
 | PlateauTree F6：逐版本step时延堆叠与两模型附加开销 | 同配置的逐步优化用绝对堆叠显示各阶段；若新增开销用另面板，明示相对自己的baseline。用接受token/step与step latency一起判断吞吐。 | [PlateauTree F6](experimental-inference-serving.md#plateautree-f6) |
 | PlateauTree F7：单层与48层GDN核开销、接受收益折衷相图 | 把核级与端到端证据分开并标层数与单位，二维阈值图标公式与适用条件；若箭头连接多个配置，说明改变了哪些因素。 | [PlateauTree F7](experimental-inference-serving.md#plateautree-f7) |
+| EPYC F2：每rank工作集与实测/预测CVOPTS的分面散点 | 测量与预测在同一轴用不同marker，工作负载规模和资源配置分面；若排名目标是总时间，应另报elapsed runtime而非只用每rank效率。 | [EPYCPower F2](experimental-hpc-energy.md#epycpower-f2) |
+| EPYC F3：逐步适应未见处理器的误差与区间覆盖 | 适应过程同时画点误差与区间覆盖，标名义覆盖线、k定义及留出边界；早期恶化也是信息，勿把曲线平滑成单调。 | [EPYCPower F3](experimental-hpc-energy.md#epycpower-f3) |
+| EPYC F4：运行时间和功率模型的置换敏感性热图 | 热图数值＋固定色标适合展示相对敏感性，标归一轴、置换协议、误差目标及非因果；跨设备功率先匹配传感边界。 | [EPYCPower F4](experimental-hpc-energy.md#epycpower-f4) |

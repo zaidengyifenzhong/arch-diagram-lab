@@ -882,3 +882,24 @@ F1从Blackhole芯片网格缩放到单Tensix，F2再将计算引擎放大成Meta
 **选图建议：** 放大局部图写清读写方向与缓冲归属；另在算法/编译器图画如何保证同步，不用箭头长度暗示时延。
 
 </details>
+
+<a id="case-epyc-power"></a>
+## 169. EPYC：从CCX的共享缓存容量到MPI rank映射
+
+F1在相同核心复合体粒度对照四种EPYC布局；[F2–F4](../experimental/credits-arxiv-2026-epyc-power.md)进一步讨论实测数据、代理模型预测、未见处理器适应和特征敏感性。
+
+### F1：四类EPYC CCD/CCX共享L3和核心数量对照
+
+[![Genoa/Genoa-X/Turin各8core CCX，Turin-c 16core，Genoa-X加64MB 3D L3](../gallery/assets/arxiv-2026-epyc-power-F1-3ae33bc19d3f0439.png)](../gallery/papers/arxiv-2026-epyc-power.md#f1)
+
+*样本外原图 · EPYCPower · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-epyc-power.md#f1) · [原文](https://arxiv.org/pdf/2612.38911v1#page=4)*
+
+**先看图：** 相同32MB L3是否意味着每个核平均共享容量一样？Genoa-X的额外64MB是否是另一个私有缓存层？
+
+<details><summary>核对答案与画法</summary>
+
+§3.1/Table1：Genoa与Turin的8核CCX共享32MB，名义4MB/core；Genoa-X每CCD叠64MB 3D V-Cache，共96MB约12MB/core；Turin-c 16核共享32MB，名义2MB/core。实际共享容量随活动核心、placement等变化，不能当每核私有定额。图示局部CCX，不画整socket所有CCD、内存控制器或实际带宽。
+
+**选图建议：** 画同层级局部结构并标共享与私有；在实验图另列每CCX rank数与总rank数，并注明相同CCX图可以对应不同socket总核数。
+
+</details>

@@ -16093,6 +16093,63 @@
       "license": "CC-BY-SA-4.0",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "review": "§3.2/5.5/Table8：左上48层in-graph B1 T16，Triton BV128 1.75ms、native AIV 2.10ms、MIX Tree-WY 1.62ms但80–85% scalar stall及BF16 state drift，live122.5 vs138.6 tok/s且τ4.35 vs4.78。左下另一次1层msprof op：42.9µs vs60.7µs，69.7%AIV vec/2.06%带宽与33.3%SFU是各自工具指标，不能当互斥百分比分项。右轴为相对原linear的Δt_step%和Δτ%，吞吐近似τ/t_step时Eq1得到Δτ>Δt判定，y=x理论边界；正接受提升仍可能落fallback。紫箭头跨模型、draft与confidence gate同时变，非一变量控制试验。"
+    },
+    {
+      "id": "arxiv-2026-epyc-power-f2",
+      "source_id": "arxiv-2026-epyc-power",
+      "figure": "F2",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-epyc-power-F2.png",
+      "sha256": "a9830bef091b452a6267d2f4703f49131d1eea3b7ccb5e2fd770b11239b06aa4",
+      "width": 3114,
+      "height": 1050,
+      "crop_box_pdf_points": [
+        39,
+        49,
+        558,
+        224
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.4/3.5/5：CVOPTS=(mesh cells/total MPI ranks)/(elapsed runtime/199)，单位cells/rank/s，run为200 iterations含启动与读写，常数199延续早期口径。相同cells/rank可由不同mesh与rank组合产生；总吞吐还需乘rank数。图2每配置实测dot与预测cross，三面板节点数不同、纵轴上限不同；14个处理器×节点可用组中模型选择CVOPTS最高配置10组正中实测最优，其他在13%内，不等于所有点预测误差≤13%。随机分层CV仍是在已见处理器上的验证，另见F3未见硬件。"
+    },
+    {
+      "id": "arxiv-2026-epyc-power-f3",
+      "source_id": "arxiv-2026-epyc-power",
+      "figure": "F3",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-epyc-power-F3.png",
+      "sha256": "b29321220f52b72e3c35d3c15f50d1e9f99f080bdb5663e7d6316882ff50c2d6",
+      "width": 3102,
+      "height": 1182,
+      "crop_box_pdf_points": [
+        40,
+        300,
+        557,
+        497
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1–7.3/Table7/9：leave-one-processor-out，五子集/五seed分层sweep在新处理器逐步加入k=0,3,5,10,15,20次；左为相对RMSE（图示阴影定义未明确，不能默认95%CI），GP 0次约50.5%、3次约60%、20次19.5%，早期特征尺度变化可恶化外推；log-target trees初始29.6%、20次18.6。右为各处理器的真实观测落在95% runtime预测区间的覆盖比例，非点预测准确率；k20运行选择约95%最优与预测区间95%也是不同统计量。仅五处理器（部分同代），不是新一代保证。"
+    },
+    {
+      "id": "arxiv-2026-epyc-power-f4",
+      "source_id": "arxiv-2026-epyc-power",
+      "figure": "F4",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-epyc-power-F4.png",
+      "sha256": "0dcf25daea5e660628e4c1ea3fbcb719b1d099b6af0420d5c8a936032e13708f",
+      "width": 3096,
+      "height": 1272,
+      "crop_box_pdf_points": [
+        42,
+        80,
+        558,
+        292
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§9：随机split的每test fold打乱一个输入，测log-target误差增加，在各处理器内相对最强特征归一，故runtime cells/rank和power node count的1.00是相对最大值，不是可加百分比；两面板不同目标，列归一不能比较绝对误差。Genoa-X的L3/core .37与缓存条件一致，但五种处理器硬件描述共线，只表示模型依赖分配，不是控制变量的硬件因果。功率为AMD µProf socket package总和，排除内存、网卡、风扇、供电损耗，不应与整节点W直接比较。 §3.3–3.4 此文使用独立power run每秒采样的平均socket功率乘elapsed runtime（常来自另一timing run）；Grace MN5的EAR能量和EDP使用对应EAR作业时长且传感边界不同，不能将两篇能效数字直接拼表。"
     }
   ],
   "sources": {
@@ -18775,6 +18832,22 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "license_evidence_url": "https://arxiv.org/abs/2612.40521v1"
+    },
+    "arxiv-2026-epyc-power": {
+      "title": "Runtime and Power Prediction for OpenFOAM on New AMD EPYC Processors with Gaussian Process Surrogates",
+      "authors": [
+        "Marcin Lawenda",
+        "Łukasz Szustak"
+      ],
+      "version": "arXiv 2612.38911v1",
+      "doi": "10.48550/arXiv.2612.38911",
+      "url": "https://arxiv.org/pdf/2612.38911v1",
+      "bytes": 358881,
+      "sha256": "dabcf829fe9a4fe4b29d5ac3e76406bed78141d60e936bc66631946fb9783698",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; all four numbered author-paper figures and captions reviewed. F1 schematic CCD/CCX; F2–F4 quantitative measurements and surrogate evaluations.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
 }

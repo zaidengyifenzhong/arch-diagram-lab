@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **168 个案例、461 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **169 个案例、462 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -24,7 +24,7 @@
 - [硬件组织、接口与工作划分](design-organization.md)：67 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
-- [数据域、专用系统与验证（续）](design-specialized-continued.md)：51 张完整原图卡。
+- [数据域、专用系统与验证（续）](design-specialized-continued.md)：52 张完整原图卡。
 - [数据表示、存储层次与处理路径](design-data-paths.md)：68 张完整原图卡。
 - [仿真框架、目标模型与执行平台](design-simulators.md)：53 张完整原图卡。
 
@@ -1088,6 +1088,9 @@
 
 <a id="case-pragmas-tensix"></a>
 [case-pragmas-tensix](design-specialized-continued.md#case-pragmas-tensix)
+
+<a id="case-epyc-power"></a>
+[case-epyc-power](design-specialized-continued.md#case-epyc-power)
 
 <a id="grains-background-mapping"></a>
 [grains-background-mapping](design-data-paths.md#grains-background-mapping)
