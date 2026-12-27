@@ -62,6 +62,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'arxiv-2026-tensix-pragmas': '编译器、语言与中间表示',
     'arxiv-2026-epyc-power': 'CPU/GPU处理器与执行构件',
     'arxiv-2026-gyres': '文件、存储与缓存软件',
+    'arxiv-2026-snapweave': '文件、存储与缓存软件',
     'arxiv-2026-decompresso': '专用加速器与可重构/存内计算平台',
     'arxiv-2026-amisim': '模拟器与仿真平台',
     'arxiv-2026-sbox': '内存保护与资源隔离构件',

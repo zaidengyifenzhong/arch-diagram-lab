@@ -12898,6 +12898,102 @@
       "alt_text": "memory/disk到block、WAL、page、file/dir、fs_ops模块及L1至L5抽象对齐",
       "source_note": "§4.2/F4：上行一排概括模块组成，下面L1块设备、L2 WAL、L3逻辑页、L4 inode、L5系统接口是证明抽象。模块可依赖本层及更低层且无环；上层通过公开操作和保证复用下层证明，disk和memory图示不等于每次请求并行I/O。opaque隐藏表示但保留类型，internal不向上层公开；硬件原子块写、host I/O等环境假设仍需声明。该图不是时序图，也不能单独证明端到端正确性。",
       "paper_notice": "精确版本6张编号图；F4为非实验模块层级，F5/F6为实验；F1/F2图中人物图标未单独核实、F3为代码示例，均只链接原文。本文验证目标是安全Rust中的顺序功能正确性与崩溃安全，不涵盖并发正确性、活性或unsafe低层代码。"
+    },
+    {
+      "id": "arxiv-2026-snapweave-F1-0bb22cc585ef3b16",
+      "asset": "assets/arxiv-2026-snapweave-F1-0bb22cc585ef3b16.png",
+      "paper_id": "arxiv-2026-snapweave",
+      "paper_short": "SnapWeave",
+      "paper_title": "SnapWeave: Cross-Snapshot Page Sharing for Agent Sandboxes",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "基线与跨快照页缓存共享层级对照",
+      "category": "非实验图",
+      "pdf_page": 1,
+      "width": 1440,
+      "height": 606,
+      "source_url": "https://arxiv.org/pdf/2612.30388v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.30388v1#page=1",
+      "source_version": "arXiv 2612.30388v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Zhanbo Wang、Kai Lv、Jiangyun Zhu、Chengguang Xu、Feng Jin、Mingyu Li. SnapWeave: Cross-Snapshot Page Sharing for Agent Sandboxes. arXiv 2612.30388v1. DOI: https://doi.org/10.48550/arXiv.2612.30388. Source: https://arxiv.org/pdf/2612.30388v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.30388v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "同一磁盘extent上两不同inode的重复page cache与canonical source共享",
+      "source_note": "§1/§2：Linux缓存按文件inode与offset索引，磁盘extent共用不等于缓存项共用。不可变快照的私有映射把缺页路由到相同来源S0的offset以共享干净页；guest写入通过MAP_PRIVATE CoW隔离，而不是开放共享可写内存。两个p是重复缓存，不代表磁盘块也重复；图没有量化节省。",
+      "paper_notice": "精确版本F1–F12齐全；F1–F3/F8机制图，F4–F7/F9–F12实验图。基于不可变且MAP_PRIVATE的快照、XFS reflink 与共同来源inode；运行时写入仍CoW。实验是重放既定代理轨迹而非评测任务的成功率。"
+    },
+    {
+      "id": "arxiv-2026-snapweave-F2-45bd6ae35de7507f",
+      "asset": "assets/arxiv-2026-snapweave-F2-45bd6ae35de7507f.png",
+      "paper_id": "arxiv-2026-snapweave",
+      "paper_short": "SnapWeave",
+      "paper_title": "SnapWeave: Cross-Snapshot Page Sharing for Agent Sandboxes",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "单VMA多来源manifest与缺页路由",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1446,
+      "height": 972,
+      "source_url": "https://arxiv.org/pdf/2612.30388v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.30388v1#page=5",
+      "source_version": "arXiv 2612.30388v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Zhanbo Wang、Kai Lv、Jiangyun Zhu、Chengguang Xu、Feng Jin、Mingyu Li. SnapWeave: Cross-Snapshot Page Sharing for Agent Sandboxes. arXiv 2612.30388v1. DOI: https://doi.org/10.48550/arXiv.2612.30388. Source: https://arxiv.org/pdf/2612.30388v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.30388v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "两个VM的X1/X2默认快照，Y通过override指向共同S0",
+      "source_note": "§4.2–4.4：每guest memory region一个私有VMA；manifest默认snapshot file/base offset，override为区间与来源ID/offset。区间lookup路由读fault至对应source+offset，Y共用S0，X1/X2默认各自S1/S2。不是复制diff，也不要求每run独立VMA。readahead/fault-around必须限制在当前source run的边界，写入仍正常CoW。",
+      "paper_notice": "精确版本F1–F12齐全；F1–F3/F8机制图，F4–F7/F9–F12实验图。基于不可变且MAP_PRIVATE的快照、XFS reflink 与共同来源inode；运行时写入仍CoW。实验是重放既定代理轨迹而非评测任务的成功率。"
+    },
+    {
+      "id": "arxiv-2026-snapweave-F3-88ccd8c622b332c2",
+      "asset": "assets/arxiv-2026-snapweave-F3-88ccd8c622b332c2.png",
+      "paper_id": "arxiv-2026-snapweave",
+      "paper_short": "SnapWeave",
+      "paper_title": "SnapWeave: Cross-Snapshot Page Sharing for Agent Sandboxes",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "文件页回收的逆向索引与CoW分支",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 1458,
+      "height": 978,
+      "source_url": "https://arxiv.org/pdf/2612.30388v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.30388v1#page=6",
+      "source_version": "arXiv 2612.30388v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Zhanbo Wang、Kai Lv、Jiangyun Zhu、Chengguang Xu、Feng Jin、Mingyu Li. SnapWeave: Cross-Snapshot Page Sharing for Agent Sandboxes. arXiv 2612.30388v1. DOI: https://doi.org/10.48550/arXiv.2612.30388. Source: https://arxiv.org/pdf/2612.30388v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.30388v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "source S0 reverse index、布局复用、VMA A B C逐PTE确认",
+      "source_note": "§4.5：source file reverse index按file offset查matching runs，定位layout和各成员VMA中的候选地址；比较实际PTE是否仍指向被回收folio P。A/B还映射P所以清除PTE；C已变为CoW P′故跳过。相同layout只复用映射元数据，非相同PTE，CoW由匿名rmap处理。",
+      "paper_notice": "精确版本F1–F12齐全；F1–F3/F8机制图，F4–F7/F9–F12实验图。基于不可变且MAP_PRIVATE的快照、XFS reflink 与共同来源inode；运行时写入仍CoW。实验是重放既定代理轨迹而非评测任务的成功率。"
+    },
+    {
+      "id": "arxiv-2026-snapweave-F8-d7e0c32c8b1d5c28",
+      "asset": "assets/arxiv-2026-snapweave-F8-d7e0c32c8b1d5c28.png",
+      "paper_id": "arxiv-2026-snapweave",
+      "paper_short": "SnapWeave",
+      "paper_title": "SnapWeave: Cross-Snapshot Page Sharing for Agent Sandboxes",
+      "figure_number": 8,
+      "figure_title": "图 8",
+      "figure_type": "快照谱系和实验分叉拓扑",
+      "category": "非实验图",
+      "pdf_page": 9,
+      "width": 1308,
+      "height": 576,
+      "source_url": "https://arxiv.org/pdf/2612.30388v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.30388v1#page=9",
+      "source_version": "arXiv 2612.30388v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 8 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Zhanbo Wang、Kai Lv、Jiangyun Zhu、Chengguang Xu、Feng Jin、Mingyu Li. SnapWeave: Cross-Snapshot Page Sharing for Agent Sandboxes. arXiv 2612.30388v1. DOI: https://doi.org/10.48550/arXiv.2612.30388. Source: https://arxiv.org/pdf/2612.30388v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.30388v1. Complete Figure 8 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "根P分三支，A1进一步分叉D1/E1，A2/A3延续",
+      "source_note": "§6.2.2：siblings A1/B1/C1；mixed A1/B2/C1；further D1/E1/B2。新continuations从A1/A2/A3的20/40/60 calls或steps各自生成。D1/E1从A1分支，并非从A3。拓扑是实验成员的谱系而非性能时间线；Django与FreeCAD共用拓扑但重放长度分别十commands和二十steps。",
+      "paper_notice": "精确版本F1–F12齐全；F1–F3/F8机制图，F4–F7/F9–F12实验图。基于不可变且MAP_PRIVATE的快照、XFS reflink 与共同来源inode；运行时写入仍CoW。实验是重放既定代理轨迹而非评测任务的成功率。"
     }
   ],
   "paper_objects": [
@@ -13620,6 +13716,11 @@
       "paper_id": "arxiv-2026-gyres",
       "object_group": "文件、存储与缓存软件",
       "specific_object": "VeroFS文件系统模块层级、生成验证流程和逐步演化开销"
+    },
+    {
+      "paper_id": "arxiv-2026-snapweave",
+      "object_group": "文件、存储与缓存软件",
+      "specific_object": "虚拟机快照谱系、Linux页缓存共享、缺页路由及内存回收"
     }
   ],
   "reading_guides": [
@@ -19010,7 +19111,45 @@
           "url": "https://arxiv.org/pdf/2612.32969v1#page=7"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-snapweave",
+      "primary_object": "文件、存储与缓存软件",
+      "specific_object": "虚拟机快照谱系、Linux页缓存共享、缺页路由及内存回收",
+      "conditional_design_advice": "机制图对齐相同层级和标识；分别画物理共享、虚拟映射和条件回收，另外以快照谱系明确实验分组，不能将共享机会当性能证据。",
+      "this_paper_figure_sequence": "F1共享机会 → F2缺页路由 → F3回收条件 → F4–F7收益与运行开销 → F8–F9分叉拓扑与分组 → F10内存预算 → F11共享布局 → F12并发创建成本。",
+      "source_ambiguity_or_scope": "精确版本F1–F12齐全；F1–F3/F8机制图，F4–F7/F9–F12实验图。基于不可变且MAP_PRIVATE的快照、XFS reflink 与共同来源inode；运行时写入仍CoW。实验是重放既定代理轨迹而非评测任务的成功率。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            1
+          ],
+          "url": "https://arxiv.org/pdf/2612.30388v1#page=1"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2612.30388v1#page=5"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://arxiv.org/pdf/2612.30388v1#page=6"
+        },
+        {
+          "figure_id": "F8",
+          "pdf_pages": [
+            9
+          ],
+          "url": "https://arxiv.org/pdf/2612.30388v1#page=9"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录144篇论文的564个非实验图示条目（561个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres 共98篇／332条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录145篇论文的568个非实验图示条目（565个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave 共99篇／336条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

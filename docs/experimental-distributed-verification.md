@@ -230,3 +230,155 @@ Appendix E：sending smoltcp→Linux和receiving反向独立bench，10轮中位�
 **数据 → 画法：** 选对数分组柱图展示跨数量级运行时间；对比基线和同一系统演化用分面，明确持久化、验证与线程约束，标缺失阶段。 对读 [机制图](design-systems-continued.md#case-gyres)。
 
 </details>
+
+<a id="snapweave-f4"></a>
+## 原图卡：SnapWeave F4：十个任务的内存占用相对节省
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![相对Vanilla百分比，十任务，min-max误差线](../experimental/assets/arxiv-2026-snapweave-F4.png)](../experimental/assets/arxiv-2026-snapweave-F4.png)
+
+**F4，物理 p8，arXiv 2612.30388v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-snapweave.md#snapweave-f4) · [原文](https://arxiv.org/pdf/2612.30388v1#page=8)。
+
+**先看图：** 30% reduction是实际共享物理页比例吗？误差线是置信区间吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1–6.2.1：三VM从同轨迹三个checkpoint并发重放，主机Cube parent-cgroup扣pre-restore baseline的时间加权平均内存占用；9.9–30.6%节省。五次重放均值和min-max，不是CI。包括sandbox service与各sandbox cgroup内存，非仅guest物理页；Own-source消融在1.2%内。
+
+**数据 → 画法：** 用单基线相对柱图比较任务，写出基线、时间窗口、内存计量边界及误差线定义。 对读 [机制图](design-systems-continued.md#case-snapweave)。
+
+</details>
+
+<a id="snapweave-f5"></a>
+## 原图卡：SnapWeave F5：重放期间内存曲线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Django、Flight Search、FreeCAD三分面内存MB随时间](../experimental/assets/arxiv-2026-snapweave-F5.png)](../experimental/assets/arxiv-2026-snapweave-F5.png)
+
+**F5，物理 p8，arXiv 2612.30388v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-snapweave.md#snapweave-f5) · [原文](https://arxiv.org/pdf/2612.30388v1#page=8)。
+
+**先看图：** 最终点10.9%、19.6%、29.3%能直接作为F4平均百分比吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2.1：曲线显示restore后差异持续至结束，末点相对Vanilla节省10.9%、19.6%、29.3%，与全窗口加权平均不同；三面板时长和纵轴尺度不同，不能比较视觉斜率或以末点替代均值。
+
+**数据 → 画法：** 时间序列用原始单位加分面反映演化，另报时均/末点统计，明确共同时间原点与轴范围。 对读 [机制图](design-systems-continued.md#case-snapweave)。
+
+</details>
+
+<a id="snapweave-f6"></a>
+## 原图卡：SnapWeave F6：固定谱系复制数与不同checkpoint数扩展
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两面板，绝对节省MB柱和相对Reduction折线双轴](../experimental/assets/arxiv-2026-snapweave-F6.png)](../experimental/assets/arxiv-2026-snapweave-F6.png)
+
+**F6，物理 p8，arXiv 2612.30388v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-snapweave.md#snapweave-f6) · [原文](https://arxiv.org/pdf/2612.30388v1#page=8)。
+
+**先看图：** 为什么左加VM时百分比降低而绝对节省近似持平？右边是否是相同的扩展实验？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2.1：左固定3 checkpoints增加replicas，Vanilla已能共享同文件缓存，绝对节省近乎平；分母总内存随VM增加故相对降。右一VM一个distinct checkpoint，从2到8（包含root）节省584→4367MB，相对21.5→39.4%。横轴同为VM数量但checkpoint基数不同；MB柱与百分比线不共轴。
+
+**数据 → 画法：** 对不同扩展协议用分面，绝对与相对量并列时明确双轴及分母。 对读 [机制图](design-systems-continued.md#case-snapweave)。
+
+</details>
+
+<a id="snapweave-f7"></a>
+## 原图卡：SnapWeave F7：相对步骤延迟变化及误差范围
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![以0为基准的有符号延迟变化%，均值与min-max](../experimental/assets/arxiv-2026-snapweave-F7.png)](../experimental/assets/arxiv-2026-snapweave-F7.png)
+
+**F7，物理 p9，arXiv 2612.30388v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-snapweave.md#snapweave-f7) · [原文](https://arxiv.org/pdf/2612.30388v1#page=9)。
+
+**先看图：** 九类任务均值接近0，能否证明没有延迟代价？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1–6.2.1：五次重复均值及min-max；平均step execution变化−1.8%至+2.1%，排除SCP Crawl（抓取live web）。排除recorded waits；不是端到端agent任务成功时间。误差跨0非统计等效检验，也不代表尾延迟相同。
+
+**数据 → 画法：** 相对开销用零参考线且保留正负；注明缺失任务与理由，延迟尾部另报。 对读 [机制图](design-systems-continued.md#case-snapweave)。
+
+</details>
+
+<a id="snapweave-f9"></a>
+## 原图卡：SnapWeave F9：不同谱系分组的内存占用
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Django与FreeCAD分面，Vanilla/SnapWeave并列柱加相对差](../experimental/assets/arxiv-2026-snapweave-F9.png)](../experimental/assets/arxiv-2026-snapweave-F9.png)
+
+**F9，物理 p9，arXiv 2612.30388v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-snapweave.md#snapweave-f9) · [原文](https://arxiv.org/pdf/2612.30388v1#page=9)。
+
+**先看图：** 四种分组是同一谱系的四个节点吗？百分比可直接相加吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2.2/F8：三组siblings A1/B1/C1、mixed A1/B2/C1、further D1/E1/B2；new continuations从A1/A2/A3新后续。Django三组节省6.7–12.4%，FreeCAD26.4–28.1%，新后续14.8%/31.2%。每组以自身Vanilla为分母，比例不可相加；不同任务面板纵轴不同，重放长度各十commands/二十steps。
+
+**数据 → 画法：** 分组柱用谱系图定义比较对象，绝对和百分比同时展示，但各组分母不能混用。 对读 [机制图](design-systems-continued.md#case-snapweave)。
+
+</details>
+
+<a id="snapweave-f10"></a>
+## 原图卡：SnapWeave F10：受限host内存预算下的创建与步骤延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![共享预算横轴，创建均值、step中位数和P95三分面](../experimental/assets/arxiv-2026-snapweave-F10.png)](../experimental/assets/arxiv-2026-snapweave-F10.png)
+
+**F10，物理 p10，arXiv 2612.30388v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-snapweave.md#snapweave-f10) · [原文](https://arxiv.org/pdf/2612.30388v1#page=10)。
+
+**先看图：** 20GB下Vanilla P95陡增是否包括失败session？19GB为什么没点？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2.4：32 closed-loop desktop slots/16-core parent cgroup，swap禁用，每轮cold cache，测前约40个完成session。创建均值与匹配成功session的step latency；20GB Vanilla四session失败，P95 15.18s vs SnapWeave5.21s，中位0.74 vs .39s。19/18GB两者不能可靠完成窗口，故无可比点。成功样本统计不表示失败的尾延迟。∞是uncapped类别，不是数值极限拟合；三个轴纵尺度不同。
+
+**数据 → 画法：** 预算扫描同时展示中心和尾部、失败/不可测条件，区别创建与处理延迟，不能外推到缺失区间。 对读 [机制图](design-systems-continued.md#case-snapweave)。
+
+</details>
+
+<a id="snapweave-f11"></a>
+## 原图卡：SnapWeave F11：按guest地址bin分解共享extent来源
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四任务S0/S1/S2地址条带按最早观察snapshot来源着色，留白未分配](../experimental/assets/arxiv-2026-snapweave-F11.png)](../experimental/assets/arxiv-2026-snapweave-F11.png)
+
+**F11，物理 p10，arXiv 2612.30388v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-snapweave.md#snapweave-f11) · [原文](https://arxiv.org/pdf/2612.30388v1#page=10)。
+
+**先看图：** 某色占比是否就是运行时省下的内存？水平条带表示访问先后吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3.1：横轴guest地址顺序、每bin纵向高度为最早观察该物理block的snapshot来源份额，白=未分配。此为offline extent布局，不等于瞬时物理驻留、访问次数或时间。Table4中A/U为端点已实现物理副本节省/分配机会5.2–19.0%；F4 cgroup时均节省还包含跨时段复用和限制readahead。
+
+**数据 → 画法：** 地址空间分布适用条带/堆叠，明确bin和来源判定；另列实际驻留和性能，防止将空间构成误读为时序或节省率。 对读 [机制图](design-systems-continued.md#case-snapweave)。
+
+</details>
+
+<a id="snapweave-f12"></a>
+## 原图卡：SnapWeave F12：并发创建VM数的设置开销
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Django与FreeCAD分面，Vanilla、Multi-VMA、SnapWeave三折线](../experimental/assets/arxiv-2026-snapweave-F12.png)](../experimental/assets/arxiv-2026-snapweave-F12.png)
+
+**F12，物理 p11，arXiv 2612.30388v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-snapweave.md#snapweave-f12) · [原文](https://arxiv.org/pdf/2612.30388v1#page=11)。
+
+**先看图：** 64VM的2.1×优势是运行期间step速度吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.4：Django checkpoint S2 2GB/14,377 source runs，FreeCAD 4GB/47,642 source runs；1–64并发创建，启动前warm snapshot restore，五次均值；SnapWeave64为380 vs362ms（+4.8%）及1117 vs1114ms（+0.3%），Multi-VMA 781/2394ms，对应2.06×/2.14×。测的是配置与创建时间，不是工具step或cold restore；离线manifest预建时间另报。
+
+**数据 → 画法：** 配同一资源配置对照并发创建开销，分面标快照大小与run数量；区分warm/cold和离线预处理。 对读 [机制图](design-systems-continued.md#case-snapweave)。
+
+</details>

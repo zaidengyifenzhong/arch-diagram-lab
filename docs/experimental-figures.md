@@ -2,16 +2,16 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **850 张实验原图（134 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **858 张实验原图（135 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-ndguard-F10.png" alt="两芯片各五个20调用块，无guard、一canary、三canary轨迹" width="240">](experimental-browse.md#browse-time) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-snapweave-F5.png" alt="Django、Flight Search、FreeCAD三分面内存MB随时间" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-epyc-power-F4.png" alt="按处理器列与特征行，左右runtime/power各自归一热图及数字" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-heterogeneity-F3.png" alt="横轴wafer-scale compute efficiency，异构80.5/19.5曲线、同构MI300X基线、假设.30标线" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-grace-mn5-F8.png" alt="按线程数双平台三项绝对功率堆叠，误差条" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-snapweave-F11.png" alt="四任务S0/S1/S2地址条带按最早观察snapshot来源着色，留白未分配" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-checkmatertl-F3.png" alt="9B与27B两训练曲线左general reward，右syntax/stimulus/checking六奖励分面及逻辑门控箭头" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
@@ -41,7 +41,7 @@
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：20 张完整原图。
 - [专用硬件、封装与系统性能](experimental-specialized-performance.md)：27 张完整原图。
 - [推理服务与质量—成本取舍](experimental-inference-serving.md)：24 张完整原图。
-- [分布式系统验证与性能](experimental-distributed-verification.md)：12 张完整原图。
+- [分布式系统验证与性能](experimental-distributed-verification.md)：20 张完整原图。
 - [HPC 实机性能、功率与能效](experimental-hpc-energy.md)：32 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 

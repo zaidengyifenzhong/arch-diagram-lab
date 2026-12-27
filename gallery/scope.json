@@ -564,7 +564,11 @@
     "arxiv-2026-tensix-pragmas-F1-3211ac67120a4acc",
     "arxiv-2026-tensix-pragmas-F2-e5b43357ff7e78a8",
     "arxiv-2026-epyc-power-F1-3ae33bc19d3f0439",
-    "arxiv-2026-gyres-F4-40d7ade39ccc9668"
+    "arxiv-2026-gyres-F4-40d7ade39ccc9668",
+    "arxiv-2026-snapweave-F1-0bb22cc585ef3b16",
+    "arxiv-2026-snapweave-F2-45bd6ae35de7507f",
+    "arxiv-2026-snapweave-F3-88ccd8c622b332c2",
+    "arxiv-2026-snapweave-F8-d7e0c32c8b1d5c28"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -603,9 +607,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 144,
-    "entries": 564,
-    "original_figure_entries": 561,
+    "papers": 145,
+    "entries": 568,
+    "original_figure_entries": 565,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1527,6 +1531,16 @@
       "fixed_100_sample": false,
       "figure_numbers": [
         4
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-snapweave",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2,
+        3,
+        8
       ]
     }
   ]

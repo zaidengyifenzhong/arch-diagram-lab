@@ -16188,6 +16188,158 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.3–6.4/Table3：四负载在SSD单客户端线程；large/small混合读写，xv6编译，qemu复制文件。左FSCQ/Yxv6/DFSCQ、ext4(data=journal,async)、VeroFS性能；VeroFS用户态FUSE，ext4成熟内核实现，不是同一证明范围或并发条件。右从内存版到SSD+WAL崩溃安全显著变慢，随后GC、Mapping、Inode、Dir Cache、Extents逐步优化；第七项POSIX metadata未在右图独立标出。对数轴相邻十倍，不能用柱高差直接当秒差；不同演化阶段保证与持久化条件不同，较慢不代表设计错误。"
+    },
+    {
+      "id": "arxiv-2026-snapweave-f4",
+      "source_id": "arxiv-2026-snapweave",
+      "figure": "F4",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-snapweave-F4.png",
+      "sha256": "2408295bc7440ae20f95cb7000a32db31a9c19217578151ed9684b6355075e93",
+      "width": 1452,
+      "height": 768,
+      "crop_box_pdf_points": [
+        52,
+        70,
+        294,
+        198
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1–6.2.1：三VM从同轨迹三个checkpoint并发重放，主机Cube parent-cgroup扣pre-restore baseline的时间加权平均内存占用；9.9–30.6%节省。五次重放均值和min-max，不是CI。包括sandbox service与各sandbox cgroup内存，非仅guest物理页；Own-source消融在1.2%内。"
+    },
+    {
+      "id": "arxiv-2026-snapweave-f5",
+      "source_id": "arxiv-2026-snapweave",
+      "figure": "F5",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-snapweave-F5.png",
+      "sha256": "a62881bdf4bd58b3102b939217d33becaf9e522f5649211bbd3e9fcf860f9ec0",
+      "width": 1440,
+      "height": 696,
+      "crop_box_pdf_points": [
+        318,
+        70,
+        558,
+        186
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2.1：曲线显示restore后差异持续至结束，末点相对Vanilla节省10.9%、19.6%、29.3%，与全窗口加权平均不同；三面板时长和纵轴尺度不同，不能比较视觉斜率或以末点替代均值。"
+    },
+    {
+      "id": "arxiv-2026-snapweave-f6",
+      "source_id": "arxiv-2026-snapweave",
+      "figure": "F6",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-snapweave-F6.png",
+      "sha256": "8bbbd25e1ce5f954b3b3a110881554d4afd6925f768ea146aa161483228ffa61",
+      "width": 1440,
+      "height": 648,
+      "crop_box_pdf_points": [
+        318,
+        220,
+        558,
+        328
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2.1：左固定3 checkpoints增加replicas，Vanilla已能共享同文件缓存，绝对节省近乎平；分母总内存随VM增加故相对降。右一VM一个distinct checkpoint，从2到8（包含root）节省584→4367MB，相对21.5→39.4%。横轴同为VM数量但checkpoint基数不同；MB柱与百分比线不共轴。"
+    },
+    {
+      "id": "arxiv-2026-snapweave-f7",
+      "source_id": "arxiv-2026-snapweave",
+      "figure": "F7",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-snapweave-F7.png",
+      "sha256": "f6840ad60f8dea6bcdcee9ba31b49080c18a875bdcfe287cd9f6605289182647",
+      "width": 1446,
+      "height": 780,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        294,
+        200
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1–6.2.1：五次重复均值及min-max；平均step execution变化−1.8%至+2.1%，排除SCP Crawl（抓取live web）。排除recorded waits；不是端到端agent任务成功时间。误差跨0非统计等效检验，也不代表尾延迟相同。"
+    },
+    {
+      "id": "arxiv-2026-snapweave-f9",
+      "source_id": "arxiv-2026-snapweave",
+      "figure": "F9",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-snapweave-F9.png",
+      "sha256": "7d1d9dcebf4078adf175d7c4b9de5825850af2e038c70befe53c5c1c29c08b9d",
+      "width": 1446,
+      "height": 1320,
+      "crop_box_pdf_points": [
+        317,
+        70,
+        558,
+        290
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2.2/F8：三组siblings A1/B1/C1、mixed A1/B2/C1、further D1/E1/B2；new continuations从A1/A2/A3新后续。Django三组节省6.7–12.4%，FreeCAD26.4–28.1%，新后续14.8%/31.2%。每组以自身Vanilla为分母，比例不可相加；不同任务面板纵轴不同，重放长度各十commands/二十steps。"
+    },
+    {
+      "id": "arxiv-2026-snapweave-f10",
+      "source_id": "arxiv-2026-snapweave",
+      "figure": "F10",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-snapweave-F10.png",
+      "sha256": "e04fb97f1e79a2767ffab41f29e122f086da4e41f48a2ceb7ca908168576faf6",
+      "width": 1440,
+      "height": 672,
+      "crop_box_pdf_points": [
+        54,
+        73,
+        294,
+        185
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2.4：32 closed-loop desktop slots/16-core parent cgroup，swap禁用，每轮cold cache，测前约40个完成session。创建均值与匹配成功session的step latency；20GB Vanilla四session失败，P95 15.18s vs SnapWeave5.21s，中位0.74 vs .39s。19/18GB两者不能可靠完成窗口，故无可比点。成功样本统计不表示失败的尾延迟。∞是uncapped类别，不是数值极限拟合；三个轴纵尺度不同。"
+    },
+    {
+      "id": "arxiv-2026-snapweave-f11",
+      "source_id": "arxiv-2026-snapweave",
+      "figure": "F11",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-snapweave-F11.png",
+      "sha256": "f98519dd8b388463e12db786edb65ed3666afb8c66a2808dd38c67b64cf7c5c1",
+      "width": 1440,
+      "height": 876,
+      "crop_box_pdf_points": [
+        318,
+        70,
+        558,
+        216
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3.1：横轴guest地址顺序、每bin纵向高度为最早观察该物理block的snapshot来源份额，白=未分配。此为offline extent布局，不等于瞬时物理驻留、访问次数或时间。Table4中A/U为端点已实现物理副本节省/分配机会5.2–19.0%；F4 cgroup时均节省还包含跨时段复用和限制readahead。"
+    },
+    {
+      "id": "arxiv-2026-snapweave-f12",
+      "source_id": "arxiv-2026-snapweave",
+      "figure": "F12",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-snapweave-F12.png",
+      "sha256": "18404d50d4b46ed7b439845c0776ec7b67a46c71e591becb519ca0aa8e77c2b2",
+      "width": 1440,
+      "height": 756,
+      "crop_box_pdf_points": [
+        318,
+        72,
+        558,
+        198
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.4：Django checkpoint S2 2GB/14,377 source runs，FreeCAD 4GB/47,642 source runs；1–64并发创建，启动前warm snapshot restore，五次均值；SnapWeave64为380 vs362ms（+4.8%）及1117 vs1114ms（+0.3%），Multi-VMA 781/2394ms，对应2.06×/2.14×。测的是配置与创建时间，不是工具step或cold restore；离线manifest预建时间另报。"
     }
   ],
   "sources": {
@@ -18901,6 +19053,26 @@
       "bytes": 821266,
       "sha256": "a8d54ff0ad95dc90c0a867ce9cc084c710fc7b3df834f152738c79f4ab622895",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F4–F6 inspected; F1/F2 icons and F3 code kept source-only.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-snapweave": {
+      "title": "SnapWeave: Cross-Snapshot Page Sharing for Agent Sandboxes",
+      "authors": [
+        "Zhanbo Wang",
+        "Kai Lv",
+        "Jiangyun Zhu",
+        "Chengguang Xu",
+        "Feng Jin",
+        "Mingyu Li"
+      ],
+      "version": "arXiv 2612.30388v1",
+      "doi": "10.48550/arXiv.2612.30388",
+      "url": "https://arxiv.org/pdf/2612.30388v1",
+      "bytes": 600232,
+      "sha256": "ee7b776dc6f148a22332d505b4f0c53cc7f2059097d371b14f074324009b278c",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. All 12 numbered captions and diagrams reviewed; no separate third-party attribution identified.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

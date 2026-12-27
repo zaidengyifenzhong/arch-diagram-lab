@@ -211,3 +211,11 @@
 | EPYC F4：运行时间和功率模型的置换敏感性热图 | 热图数值＋固定色标适合展示相对敏感性，标归一轴、置换协议、误差目标及非因果；跨设备功率先匹配传感边界。 | [EPYCPower F4](experimental-hpc-energy.md#epycpower-f4) |
 | Gyres F5：不同模型的累计生成成本和未完成运行 | 累积成本图适合多阶段工程，标阶段、失败终点、坐标范围及完成条件。比较成本只对齐成功终点，未完成单独报告。 | [Gyres F5](experimental-distributed-verification.md#gyres-f5) |
 | Gyres F6：四种工作负载的文件系统对照及演化 | 选对数分组柱图展示跨数量级运行时间；对比基线和同一系统演化用分面，明确持久化、验证与线程约束，标缺失阶段。 | [Gyres F6](experimental-distributed-verification.md#gyres-f6) |
+| SnapWeave F4：十个任务的内存占用相对节省 | 用单基线相对柱图比较任务，写出基线、时间窗口、内存计量边界及误差线定义。 | [SnapWeave F4](experimental-distributed-verification.md#snapweave-f4) |
+| SnapWeave F5：重放期间内存曲线 | 时间序列用原始单位加分面反映演化，另报时均/末点统计，明确共同时间原点与轴范围。 | [SnapWeave F5](experimental-distributed-verification.md#snapweave-f5) |
+| SnapWeave F6：固定谱系复制数与不同checkpoint数扩展 | 对不同扩展协议用分面，绝对与相对量并列时明确双轴及分母。 | [SnapWeave F6](experimental-distributed-verification.md#snapweave-f6) |
+| SnapWeave F7：相对步骤延迟变化及误差范围 | 相对开销用零参考线且保留正负；注明缺失任务与理由，延迟尾部另报。 | [SnapWeave F7](experimental-distributed-verification.md#snapweave-f7) |
+| SnapWeave F9：不同谱系分组的内存占用 | 分组柱用谱系图定义比较对象，绝对和百分比同时展示，但各组分母不能混用。 | [SnapWeave F9](experimental-distributed-verification.md#snapweave-f9) |
+| SnapWeave F10：受限host内存预算下的创建与步骤延迟 | 预算扫描同时展示中心和尾部、失败/不可测条件，区别创建与处理延迟，不能外推到缺失区间。 | [SnapWeave F10](experimental-distributed-verification.md#snapweave-f10) |
+| SnapWeave F11：按guest地址bin分解共享extent来源 | 地址空间分布适用条带/堆叠，明确bin和来源判定；另列实际驻留和性能，防止将空间构成误读为时序或节省率。 | [SnapWeave F11](experimental-distributed-verification.md#snapweave-f11) |
+| SnapWeave F12：并发创建VM数的设置开销 | 配同一资源配置对照并发创建开销，分面标快照大小与run数量；区分warm/cold和离线预处理。 | [SnapWeave F12](experimental-distributed-verification.md#snapweave-f12) |

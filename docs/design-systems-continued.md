@@ -520,3 +520,72 @@ F1总流程，F2明确模块级三契约和依赖，F3放大多级静态门及�
 **选图建议：** 把模块框与抽象层标签对齐，标清箭头语义和公开接口边界；验证输入与运行时对象另图表达。
 
 </details>
+
+<a id="case-snapweave"></a>
+## 171. SnapWeave：区分共享磁盘块、缓存页与私有映射
+
+用相同层级对比基线与方案，再展开缺页路由、逆向索引回收，以及快照谱系。配合[实验轨八图](../experimental/credits-arxiv-2026-snapweave.md)判断共享机会与实际节省是否一致。
+
+### F1：基线与跨快照页缓存共享层级对照
+
+[![同一磁盘extent上两不同inode的重复page cache与canonical source共享](../gallery/assets/arxiv-2026-snapweave-F1-0bb22cc585ef3b16.png)](../gallery/papers/arxiv-2026-snapweave.md#f1)
+
+*样本外原图 · SnapWeave · 物理 p1 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-snapweave.md#f1) · [原文](https://arxiv.org/pdf/2612.30388v1#page=1)*
+
+**先看图：** 两快照在磁盘已共享extent，为什么左侧还需要两个p？右侧两个VM会互相看到写入吗？
+
+<details><summary>核对答案与画法</summary>
+
+§1/§2：Linux缓存按文件inode与offset索引，磁盘extent共用不等于缓存项共用。不可变快照的私有映射把缺页路由到相同来源S0的offset以共享干净页；guest写入通过MAP_PRIVATE CoW隔离，而不是开放共享可写内存。两个p是重复缓存，不代表磁盘块也重复；图没有量化节省。
+
+**选图建议：** 同一对象粒度分四层画VM、page cache、文件和磁盘，保持颜色/标识一致；明确读共享与写隔离。
+
+</details>
+
+### F2：单VMA多来源manifest与缺页路由
+
+[![两个VM的X1/X2默认快照，Y通过override指向共同S0](../gallery/assets/arxiv-2026-snapweave-F2-45bd6ae35de7507f.png)](../gallery/papers/arxiv-2026-snapweave.md#f2)
+
+*样本外原图 · SnapWeave · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-snapweave.md#f2) · [原文](https://arxiv.org/pdf/2612.30388v1#page=5)*
+
+**先看图：** Y和私有X1/X2是否必须每段建立一个VMA？图中是否做了实际内存复制？
+
+<details><summary>核对答案与画法</summary>
+
+§4.2–4.4：每guest memory region一个私有VMA；manifest默认snapshot file/base offset，override为区间与来源ID/offset。区间lookup路由读fault至对应source+offset，Y共用S0，X1/X2默认各自S1/S2。不是复制diff，也不要求每run独立VMA。readahead/fault-around必须限制在当前source run的边界，写入仍正常CoW。
+
+**选图建议：** 画输入虚拟地址范围、默认/覆盖分支与共享底层资源；只画必要映射，不把箭头画成复制。
+
+</details>
+
+### F3：文件页回收的逆向索引与CoW分支
+
+[![source S0 reverse index、布局复用、VMA A B C逐PTE确认](../gallery/assets/arxiv-2026-snapweave-F3-88ccd8c622b332c2.png)](../gallery/papers/arxiv-2026-snapweave.md#f3)
+
+*样本外原图 · SnapWeave · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-snapweave.md#f3) · [原文](https://arxiv.org/pdf/2612.30388v1#page=6)*
+
+**先看图：** 为什么C也注册了同一run却不能一起unmap？共享layout等同共享PTE吗？
+
+<details><summary>核对答案与画法</summary>
+
+§4.5：source file reverse index按file offset查matching runs，定位layout和各成员VMA中的候选地址；比较实际PTE是否仍指向被回收folio P。A/B还映射P所以清除PTE；C已变为CoW P′故跳过。相同layout只复用映射元数据，非相同PTE，CoW由匿名rmap处理。
+
+**选图建议：** 把候选集合与最终状态检查分层画；用一个反例分支表达条件，不能把登记关系等同当前物理页关系。
+
+</details>
+
+### F8：快照谱系和实验分叉拓扑
+
+[![根P分三支，A1进一步分叉D1/E1，A2/A3延续](../gallery/assets/arxiv-2026-snapweave-F8-d7e0c32c8b1d5c28.png)](../gallery/papers/arxiv-2026-snapweave.md#f8)
+
+*样本外原图 · SnapWeave · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-snapweave.md#f8) · [原文](https://arxiv.org/pdf/2612.30388v1#page=9)*
+
+**先看图：** Siblings、mixed progress、further branching对应哪些节点？箭头长度能解释耗时吗？
+
+<details><summary>核对答案与画法</summary>
+
+§6.2.2：siblings A1/B1/C1；mixed A1/B2/C1；further D1/E1/B2。新continuations从A1/A2/A3的20/40/60 calls或steps各自生成。D1/E1从A1分支，并非从A3。拓扑是实验成员的谱系而非性能时间线；Django与FreeCAD共用拓扑但重放长度分别十commands和二十steps。
+
+**选图建议：** 实验分组依赖历史状态时先画谱系、再给数据分面，列精确节点组合；不以箭头长度编码未定义时长。
+
+</details>
