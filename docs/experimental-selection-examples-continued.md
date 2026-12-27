@@ -259,3 +259,12 @@
 | SelfSamplingGVR F10：跨GPU实测速比和两种模型MAPE | 实测速比和预测误差分面，注明相对基线、聚合口径、独立硬件参考和配对连接线语义。 | [SelfSamplingGVR F10](experimental-specialized-performance.md#selfsamplinggvr-f10) |
 | SelfSamplingGVR F11：实测用户增益与投影服务frontier | 配对实测散点与模型投影分面，明确排除、连续分配假设和可交付指标边界；不把frontier读成实测生产SLO。 | [SelfSamplingGVR F11](experimental-specialized-performance.md#selfsamplinggvr-f11) |
 | SelfSamplingGVR F12：两模型的roof效率和绝对时间配对 | 统一图形编码和独立roof基准，分面写K/N/B及不支持配置；同时展示均值、峰值与绝对延迟，避免跨模型“峰值”替代总体。 | [SelfSamplingGVR F12](experimental-specialized-performance.md#selfsamplinggvr-f12) |
+| MIA F5：三部署四到达率的TTFT与JCT | 按部署和指标分面、匹配到达率，明确请求/作业统计边界与竞争baseline，不以一个指标的最大改进泛化另一个。 | [MIA F5](experimental-inference-serving.md#mia-f5) |
+| MIA F6：长时域任务的latency柱图 | 绝对延迟分面要明确零点；比较长短工作负载时标不同trace、时间尺度和资源条件。 | [MIA F6](experimental-inference-serving.md#mia-f6) |
+| MIA F7：典型和尾部延迟四面板 | 分位数曲线按统计量分面，注明请求还是job、单位和负载；罕见尾部或单项回归不由两分位数排除。 | [MIA F7](experimental-inference-serving.md#mia-f7) |
+| MIA F8：五次独立服务运行重复性 | 重复性用run散点或配对标记，若连线要注明序号非时间，保留异常/反例并避免自称CI。 | [MIA F8](experimental-inference-serving.md#mia-f8) |
+| MIA F9：Hint生命周期计数 | 生命周期计数用水平条列绝对数量与条件分母，参与、实际操作、效果三个层次分开。 | [MIA F9](experimental-inference-serving.md#mia-f9) |
+| MIA F10：三条实际业务请求事件轨迹 | 事件条带放同一时间原点，区分区间与瞬时marker，明确末事件含义；示例不代替汇总样本统计。 | [MIA F10](experimental-inference-serving.md#mia-f10) |
+| MIA F11：有限trace业务输出速率柱图 | 吞吐柱图明确分子只业务tokens且分母包含哪些阶段；另报稳态饱和吞吐或请求延迟。 | [MIA F11](experimental-inference-serving.md#mia-f11) |
+| MIA F12：有限trace输出速率随到达率变化 | 负载扫描注明有限/稳态窗口，绝对速率和延迟同时阅读；不同系统纵轴及工作量不能用视觉高度替代比较。 | [MIA F12](experimental-inference-serving.md#mia-f12) |
+| MIA F13：HBM KV容量扫描与回归点 | 参数扫描保留实际退化和相同模型的匹配cap，不把逻辑block数量当物理容量，并说明不同y轴/指标。 | [MIA F13](experimental-inference-serving.md#mia-f13) |

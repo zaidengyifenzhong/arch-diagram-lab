@@ -686,3 +686,174 @@ Appendix N.3：上下文池不同且random来自sibling campaign；纵轴范围�
 **数据 → 画法：** 资源准入失败要标实际原因并留缺失值；吞吐用每配置成对比较，区分worker数量和每worker并发，跨backend指标不可直接相除。 对读 [架构机制](design-systems-continued.md#case-moe-suika)。
 
 </details>
+
+<a id="mia-f5"></a>
+## 原图卡：MIA F5：三部署四到达率的TTFT与JCT
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![2×3分面，TTFT和JCT秒，横轴JPS jobs/s](../experimental/assets/arxiv-2026-mia-advisor-F5.png)](../experimental/assets/arxiv-2026-mia-advisor-F5.png)
+
+**F5，物理 p8，arXiv 2612.33167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-mia-advisor.md#mia-f5) · [原文](https://arxiv.org/pdf/2612.33167v1#page=8)。
+
+**先看图：** 这里JPS是LLM每秒requests数吗？TTFT降28.7%能直接推JCT也降28.7%吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1–4.2：Terminal40 40非图像trace、1895 business requests，强制解码原输出且保留tool waits；四job arrival rates 0.020–0.035 JPS，不是request QPS。TTFT business-request start→first token；JCT scheduled job arrival→completion（含工具wait）；12个vLLM-MIA配对mean TTFT降1.6–28.7%，JCT降1.7–9.1%。vLLM本身Mooncake-backed层级缓存，Continuum是论文复现，MIA辅助推理计入端到端成本。各面板y范围不同且非零起点，不直接比较视觉斜率。
+
+**数据 → 画法：** 按部署和指标分面、匹配到达率，明确请求/作业统计边界与竞争baseline，不以一个指标的最大改进泛化另一个。 对读 [机制图](design-systems-continued.md#case-mia-advisor)。
+
+</details>
+
+<a id="mia-f6"></a>
+## 原图卡：MIA F6：长时域任务的latency柱图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Common28两个A100部署，mean TTFT/JCT四面板且非零轴](../experimental/assets/arxiv-2026-mia-advisor-F6.png)](../experimental/assets/arxiv-2026-mia-advisor-F6.png)
+
+**F6，物理 p8，arXiv 2612.33167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-mia-advisor.md#mia-f6) · [原文](https://arxiv.org/pdf/2612.33167v1#page=8)。
+
+**先看图：** 柱高比能直接计算34%改善吗？这和F5的到达率、数据集相同吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3：Common28 28 Trace Commons、4354 requests、4020 rounds；200k上下文限/160k sliding window，JPS0.002；两A100 mean TTFT降18.8–34.0%、JCT降2.0–8.7%。四面板非零y轴（TTFT或千秒级JCT），不能依视觉柱高比例算倍数；长任务不同trace、到达率和上下文设置，与F5不构成单变量holdout。
+
+**数据 → 画法：** 绝对延迟分面要明确零点；比较长短工作负载时标不同trace、时间尺度和资源条件。 对读 [机制图](design-systems-continued.md#case-mia-advisor)。
+
+</details>
+
+<a id="mia-f7"></a>
+## 原图卡：MIA F7：典型和尾部延迟四面板
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![A100 9B，TTFT/JCT P50和P90随JPS](../experimental/assets/arxiv-2026-mia-advisor-F7.png)](../experimental/assets/arxiv-2026-mia-advisor-F7.png)
+
+**F7，物理 p8，arXiv 2612.33167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-mia-advisor.md#mia-f7) · [原文](https://arxiv.org/pdf/2612.33167v1#page=8)。
+
+**先看图：** P90是否是P50的百分百增长？四个面板差异证明所有用户都有收益吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.4：A100 9B Terminal40四JPS仅vLLM/MIA；每负载P50/P90 TTFT/JCT均较低，P90为请求/作业相应分位数，不是P50相对量。不是每个个体都更快、不证明P99或其他部署尾延迟；均值见F5，样本聚合对象不同。
+
+**数据 → 画法：** 分位数曲线按统计量分面，注明请求还是job、单位和负载；罕见尾部或单项回归不由两分位数排除。 对读 [机制图](design-systems-continued.md#case-mia-advisor)。
+
+</details>
+
+<a id="mia-f8"></a>
+## 原图卡：MIA F8：五次独立服务运行重复性
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![固定A1009B Terminal40 JPS .030，两指标五run序号](../experimental/assets/arxiv-2026-mia-advisor-F8.png)](../experimental/assets/arxiv-2026-mia-advisor-F8.png)
+
+**F8，物理 p13，arXiv 2612.33167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-mia-advisor.md#mia-f8) · [原文](https://arxiv.org/pdf/2612.33167v1#page=13)。
+
+**先看图：** 连线是否代表一个运行随时间学习到的改善？5个点能当95%置信区间吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+AppendixB.1：五次独立service runs，x为run序号而非实时时间/训练步；相应method的mean TTFT与JCT复测，MIA TTFT在第4次接近/略高于vLLM，不能说每个重复都改善两指标。未报CI或显著性检验，线连接离散run仅帮助对读。
+
+**数据 → 画法：** 重复性用run散点或配对标记，若连线要注明序号非时间，保留异常/反例并避免自称CI。 对读 [机制图](design-systems-continued.md#case-mia-advisor)。
+
+</details>
+
+<a id="mia-f9"></a>
+## 原图卡：MIA F9：Hint生命周期计数
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![提交231、返回197、有效197、decision用了170 handles](../experimental/assets/arxiv-2026-mia-advisor-F9.png)](../experimental/assets/arxiv-2026-mia-advisor-F9.png)
+
+**F9，物理 p13，arXiv 2612.33167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-mia-advisor.md#mia-f9) · [原文](https://arxiv.org/pdf/2612.33167v1#page=13)。
+
+**先看图：** 197 valid是所有231提交100%有效吗？170 used能推导588次收益吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+AppendixB.2/Table4：197 returned全部valid（返回者分母），valid/submitted=197/231≈85.3%；170/197≈86.3% handles参与决策。588 full-policy applications与588 demote-order events是不同对象与分母，并非每Hint产生因果收益或588次hint-only gains。辅助inference 180053 tokens及policy开销另见Table3，ablation见Table2。
+
+**数据 → 画法：** 生命周期计数用水平条列绝对数量与条件分母，参与、实际操作、效果三个层次分开。 对读 [机制图](design-systems-continued.md#case-mia-advisor)。
+
+</details>
+
+<a id="mia-f10"></a>
+## 原图卡：MIA F10：三条实际业务请求事件轨迹
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![enqueue、lookup、GET API区段、first engine token，0.463/0.481/2.057s](../experimental/assets/arxiv-2026-mia-advisor-F10.png)](../experimental/assets/arxiv-2026-mia-advisor-F10.png)
+
+**F10，物理 p14，arXiv 2612.33167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-mia-advisor.md#mia-f10) · [原文](https://arxiv.org/pdf/2612.33167v1#page=14)。
+
+**先看图：** 第3条蓝GET条段等于完整业务TTFT吗？是否能据三条轨迹推算总体平均？
+
+<details><summary>核对答案与选图建议</summary>
+
+AppendixB F10：三条observed MIA request traces，时间原点client request start，diamond为first engine token（不一定客户端收到token）；第一条未见GET条段，第二短GET、第三近2s长GET。其余间隔可能包括其他等待；GET API区段非整个TTFT或纯PCIe传输；三条示例非随机总体，不能估计均值或相对baseline收益。
+
+**数据 → 画法：** 事件条带放同一时间原点，区分区间与瞬时marker，明确末事件含义；示例不代替汇总样本统计。 对读 [机制图](design-systems-continued.md#case-mia-advisor)。
+
+</details>
+
+<a id="mia-f11"></a>
+## 原图卡：MIA F11：有限trace业务输出速率柱图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![A1009B Terminal40 JPS .030，三方法output tokens/s](../experimental/assets/arxiv-2026-mia-advisor-F11.png)](../experimental/assets/arxiv-2026-mia-advisor-F11.png)
+
+**F11，物理 p14，arXiv 2612.33167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-mia-advisor.md#mia-f11) · [原文](https://arxiv.org/pdf/2612.33167v1#page=14)。
+
+**先看图：** MIA吞吐柱更高，是否等于饱和稳态decode tokens/s？辅助Hint tokens是否也算业务输出？
+
+<details><summary>核对答案与选图建议</summary>
+
+AppendixB.3：business output tokens/从测量开始至最后completion的区间（包括arrivals、drain），不包括Hint计算token作分子（辅助推理占服务资源仍计成本）；该值受固定trace时长、tool wait、到达和尾部收尾影响，不是纯GPU decode throughput或无限持续load容量。
+
+**数据 → 画法：** 吞吐柱图明确分子只业务tokens且分母包含哪些阶段；另报稳态饱和吞吐或请求延迟。 对读 [机制图](design-systems-continued.md#case-mia-advisor)。
+
+</details>
+
+<a id="mia-f12"></a>
+## 原图卡：MIA F12：有限trace输出速率随到达率变化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三部署四JPS，业务output tok/s](../experimental/assets/arxiv-2026-mia-advisor-F12.png)](../experimental/assets/arxiv-2026-mia-advisor-F12.png)
+
+**F12，物理 p14，arXiv 2612.33167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-mia-advisor.md#mia-f12) · [原文](https://arxiv.org/pdf/2612.33167v1#page=14)。
+
+**先看图：** 曲线随JPS接近平坦，是否证明这就是服务器极限吞吐？
+
+<details><summary>核对答案与选图建议</summary>
+
+AppendixB.3/F12：同Terminal40有限trace业务outputs/(arrivals+drain测量窗)，不是饱和测试；三部署分面（RTX4090纵轴范围与A100不同），可评价完成既定trace的业务速率，不能证明极限capacity、SLO goodput或每用户速率。F11对应A1009B .030其中一点。
+
+**数据 → 画法：** 负载扫描注明有限/稳态窗口，绝对速率和延迟同时阅读；不同系统纵轴及工作量不能用视觉高度替代比较。 对读 [机制图](design-systems-continued.md#case-mia-advisor)。
+
+</details>
+
+<a id="mia-f13"></a>
+## 原图卡：MIA F13：HBM KV容量扫描与回归点
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![9B 512–1536及35B-A3B 224–448 blocks各五点，TTFT/JCT四分面](../experimental/assets/arxiv-2026-mia-advisor-F13.png)](../experimental/assets/arxiv-2026-mia-advisor-F13.png)
+
+**F13，物理 p15，arXiv 2612.33167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-mia-advisor.md#mia-f13) · [原文](https://arxiv.org/pdf/2612.33167v1#page=15)。
+
+**先看图：** 两个模型同block数就意味着相同显存吗？高容量意味着MIA必然改善吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+AppendixB.4：A100 Terminal40 JPS .030，9B五cap512/640/768/1024/1536，35B224/256/320/384/448，各自block layout不同，不能直接比较物理bytes。保留35B低容量TTFT及9B 1536 block JCT回归；高cap时原native策略已经能保留更多KV，可能抵消语义建议收益，图只显示关联且无单独因果控制。
+
+**数据 → 画法：** 参数扫描保留实际退化和相同模型的匹配cap，不把逻辑block数量当物理容量，并说明不同y轴/指标。 对读 [机制图](design-systems-continued.md#case-mia-advisor)。
+
+</details>

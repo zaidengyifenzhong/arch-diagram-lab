@@ -13306,6 +13306,102 @@
       "alt_text": "CTA局部h、merge和prefix offsets、前a输出槽及边界bin K−a",
       "source_note": "§4.4 Eq12：merge各h_j得crossing bin j*及其上a个赢家；每CTA的上方赢家数w_c做prefix得o_c，各写disjoint范围，最后填剩余K−a。cluster用DSMEM，split main在global workspace发布计数/candidates、increment arrival word并最后CTA归并重置。只有output slots免atomic，不等于无跨CTA同步或计数atomic。",
       "paper_notice": "精确arXiv v1摘要页及PDF metadata为Self-Sampling Guess-Verify-Refine，PDF首页题目为Generalizing Guess–Verify–Refine: Self-Sampling for Exact Top-K in Long-Context Sparse Attention Across GPU Generations；同一PDF哈希。13张编号图，F1–F6设计、F7–F12实验共12张原图；F13混合warp机制与实测GPU速度，保留原文链接。F1与F3的曲线/直方图是示意，不是测量。"
+    },
+    {
+      "id": "arxiv-2026-mia-advisor-F1-a37b54aec62cf331",
+      "asset": "assets/arxiv-2026-mia-advisor-F1-a37b54aec62cf331.png",
+      "paper_id": "arxiv-2026-mia-advisor",
+      "paper_short": "MIA",
+      "paper_title": "Model as Inference Advisor: Leveraging LLM Semantics for Agentic KV Cache Scheduling",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "分层KV cache共享替换与早晚迁移对照",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 2364,
+      "height": 1044,
+      "source_url": "https://arxiv.org/pdf/2612.33167v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.33167v1#page=2",
+      "source_version": "arXiv 2612.33167v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Zewen Huang、Xiangwen Zhuge、Yingkun Hu、Zheng Yang、Yunhao Liu. Model as Inference Advisor: Leveraging LLM Semantics for Agentic KV Cache Scheduling. arXiv 2612.33167v1. DOI: https://doi.org/10.48550/arXiv.2612.33167. Source: https://arxiv.org/pdf/2612.33167v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.33167v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "HBM/RAM A/B/C三快照，offload/prefetch及时、过早、过晚六时间线",
+      "source_note": "§2.2：HBM两个槽、RAM一个槽示意，C到达时offload B，再预测B将返回时offload A/prefetch B。相同Request1/2事件对齐，offload太早使cold hit、太晚占用HBM；prefetch太早抢驻留、太晚暴露restore stall。时间线无刻度，是条件示意，不是容量实测或stall统计。",
+      "paper_notice": "精确版本13张编号图全部收录，F1–F4机制图，F5–F13实验图。Terminal40/Common28强制解码保留原业务输出与工具wait，衡量serving而非自主任务成功率；vLLM baseline亦采用Mooncake层级缓存，Continuum为依论文复现版本。"
+    },
+    {
+      "id": "arxiv-2026-mia-advisor-F2-842f42a7b263bfe4",
+      "asset": "assets/arxiv-2026-mia-advisor-F2-842f42a7b263bfe4.png",
+      "paper_id": "arxiv-2026-mia-advisor",
+      "paper_short": "MIA",
+      "paper_title": "Model as Inference Advisor: Leveraging LLM Semantics for Agentic KV Cache Scheduling",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "KV控制的四种信息接口对照",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 2364,
+      "height": 1020,
+      "source_url": "https://arxiv.org/pdf/2612.33167v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.33167v1#page=3",
+      "source_version": "arXiv 2612.33167v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Zewen Huang、Xiangwen Zhuge、Yingkun Hu、Zheng Yang、Yunhao Liu. Model as Inference Advisor: Leveraging LLM Semantics for Agentic KV Cache Scheduling. arXiv 2612.33167v1. DOI: https://doi.org/10.48550/arXiv.2612.33167. Source: https://arxiv.org/pdf/2612.33167v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.33167v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "runtime状态、工具统计、应用可编程KV接口、模型语义Hint四架构并排",
+      "source_note": "§1–2.3：runtime only依赖本地state；statistical加入工具统计；programmable由harness传KV preferences到API；semantic advice则LLM输出结构化Hint经runtime statistics/calibration，最终KV scheduler仍管理HBM/RAM，非模型直接控制缓存。图表示信息路径，不是四方法共享同一测量。",
+      "paper_notice": "精确版本13张编号图全部收录，F1–F4机制图，F5–F13实验图。Terminal40/Common28强制解码保留原业务输出与工具wait，衡量serving而非自主任务成功率；vLLM baseline亦采用Mooncake层级缓存，Continuum为依论文复现版本。"
+    },
+    {
+      "id": "arxiv-2026-mia-advisor-F3-5b8cac4475c1e6d6",
+      "asset": "assets/arxiv-2026-mia-advisor-F3-5b8cac4475c1e6d6.png",
+      "paper_id": "arxiv-2026-mia-advisor",
+      "paper_short": "MIA",
+      "paper_title": "Model as Inference Advisor: Leveraging LLM Semantics for Agentic KV Cache Scheduling",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "同一工具的调用语义与性能特征映射",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1212,
+      "height": 762,
+      "source_url": "https://arxiv.org/pdf/2612.33167v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.33167v1#page=4",
+      "source_version": "arXiv 2612.33167v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Zewen Huang、Xiangwen Zhuge、Yingkun Hu、Zheng Yang、Yunhao Liu. Model as Inference Advisor: Leveraging LLM Semantics for Agentic KV Cache Scheduling. arXiv 2612.33167v1. DOI: https://doi.org/10.48550/arXiv.2612.33167. Source: https://arxiv.org/pdf/2612.33167v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.33167v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Bash示例status query、selected tests、full rebuild，对应Immediate/Short/Long",
+      "source_note": "§2.3/§3.2：三种命令仅是语义差异示例，并非实测时长；LLM描述op/scope/mode、soft window、confidence，whole build和后台handle返回语义不同。窗口是从dispatch起的总等待软预测而非确定界限。运行时融合历史与校准，故不以工具名字/LLM标签直接做物理调度。",
+      "paper_notice": "精确版本13张编号图全部收录，F1–F4机制图，F5–F13实验图。Terminal40/Common28强制解码保留原业务输出与工具wait，衡量serving而非自主任务成功率；vLLM baseline亦采用Mooncake层级缓存，Continuum为依论文复现版本。"
+    },
+    {
+      "id": "arxiv-2026-mia-advisor-F4-0e28fd3d9694b227",
+      "asset": "assets/arxiv-2026-mia-advisor-F4-0e28fd3d9694b227.png",
+      "paper_id": "arxiv-2026-mia-advisor",
+      "paper_short": "MIA",
+      "paper_title": "Model as Inference Advisor: Leveraging LLM Semantics for Agentic KV Cache Scheduling",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "模型提示-统计融合-在线校准-缓存调度闭环",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 2376,
+      "height": 678,
+      "source_url": "https://arxiv.org/pdf/2612.33167v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.33167v1#page=5",
+      "source_version": "arXiv 2612.33167v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Zewen Huang、Xiangwen Zhuge、Yingkun Hu、Zheng Yang、Yunhao Liu. Model as Inference Advisor: Leveraging LLM Semantics for Agentic KV Cache Scheduling. arXiv 2612.33167v1. DOI: https://doi.org/10.48550/arXiv.2612.33167. Source: https://arxiv.org/pdf/2612.33167v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.33167v1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "generation grammar hint、tool statistics、feature fusion、return distribution和HBM/RAM",
+      "source_note": "§3.2–3.4 Eq1–3：Hint soft window从dispatch总wait，calibrated F_i是total-wait CDF，按已等待a且尚未返回条件化为G(r|a)=[F(a+r)−F(a)]/[1−F(a)]，未有效Hint或残差历史回统计prior；尾部分布仍可超窗口，不是[10,120]硬限。在线校准由completed wait误差更新。调度结合HBM usage、KV state与latency cost，只在收益超过其他session损害且通过安全检查时改变native行动。",
+      "paper_notice": "精确版本13张编号图全部收录，F1–F4机制图，F5–F13实验图。Terminal40/Common28强制解码保留原业务输出与工具wait，衡量serving而非自主任务成功率；vLLM baseline亦采用Mooncake层级缓存，Continuum为依论文复现版本。"
     }
   ],
   "paper_objects": [
@@ -14053,6 +14149,11 @@
       "paper_id": "arxiv-2026-self-sampling-gvr",
       "object_group": "CPU/GPU处理器与执行构件",
       "specific_object": "长上下文稀疏注意力GPU Top-K选择、内存sector与CTA执行计划"
+    },
+    {
+      "paper_id": "arxiv-2026-mia-advisor",
+      "object_group": "机器学习训练与推理系统",
+      "specific_object": "Agentic LLM分层KV缓存、工具返回时间预测与offload/prefetch调度"
     }
   ],
   "reading_guides": [
@@ -19612,7 +19713,45 @@
           "url": "https://arxiv.org/pdf/2612.38217v1#page=10"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-mia-advisor",
+      "primary_object": "机器学习训练与推理系统",
+      "specific_object": "Agentic LLM分层KV缓存、工具返回时间预测与offload/prefetch调度",
+      "conditional_design_advice": "层级缓存图分开虚拟会话、实体HBM/RAM、传输、状态及控制建议；示意时间线明确事件与驻留，不应和实测trace混为同一种证据。",
+      "this_paper_figure_sequence": "F1共享缓存和时机→F2信息接口→F3工具语义→F4融合/校准/调度→F5–F8延迟→F9 hint流转→F10事件→F11/F12吞吐→F13容量敏感性。",
+      "source_ambiguity_or_scope": "精确版本13张编号图全部收录，F1–F4机制图，F5–F13实验图。Terminal40/Common28强制解码保留原业务输出与工具wait，衡量serving而非自主任务成功率；vLLM baseline亦采用Mooncake层级缓存，Continuum为依论文复现版本。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            2
+          ],
+          "url": "https://arxiv.org/pdf/2612.33167v1#page=2"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2612.33167v1#page=3"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2612.33167v1#page=4"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2612.33167v1#page=5"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录149篇论文的581个非实验图示条目（578个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR 共103篇／349条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录150篇论文的585个非实验图示条目（582个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA 共104篇／353条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

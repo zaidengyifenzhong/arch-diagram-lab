@@ -716,3 +716,72 @@ F1–F4先用反例说明监控、回退和采样权衡，F5界定PerfGuard概�
 **选图建议：** 用水平分界表示kernel/user-space，编号表示设计组件而非请求时序；标采样与评估两个时间粒度和条件触发。
 
 </details>
+
+<a id="case-mia-advisor"></a>
+## 176. MIA：缓存移动时序、模型语义建议与运行时最终控制
+
+F1用同一到达轨迹说明缓存移动的早晚风险，F2对比信息路径，F3举例调用语义，F4展示软提示融合和调度闭环。配合[实验轨](../experimental/credits-arxiv-2026-mia-advisor.md)F5–F13核对重放延迟、稳定性、实际事件、有限trace吞吐和容量反例。
+
+### F1：分层KV cache共享替换与早晚迁移对照
+
+[![HBM/RAM A/B/C三快照，offload/prefetch及时、过早、过晚六时间线](../gallery/assets/arxiv-2026-mia-advisor-F1-a37b54aec62cf331.png)](../gallery/papers/arxiv-2026-mia-advisor.md#f1)
+
+*样本外原图 · MIA · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-mia-advisor.md#f1) · [原文](https://arxiv.org/pdf/2612.33167v1#page=2)*
+
+**先看图：** 预取越早越好吗？颜色块宽度能直接用来估计传输毫秒数？
+
+<details><summary>核对答案与画法</summary>
+
+§2.2：HBM两个槽、RAM一个槽示意，C到达时offload B，再预测B将返回时offload A/prefetch B。相同Request1/2事件对齐，offload太早使cold hit、太晚占用HBM；prefetch太早抢驻留、太晚暴露restore stall。时间线无刻度，是条件示意，不是容量实测或stall统计。
+
+**选图建议：** 同时画跨会话共享状态与同到达事件下迁移时序；对齐请求边界，区分transfers、resident、浪费驻留和真实stall。
+
+</details>
+
+### F2：KV控制的四种信息接口对照
+
+[![runtime状态、工具统计、应用可编程KV接口、模型语义Hint四架构并排](../gallery/assets/arxiv-2026-mia-advisor-F2-842f42a7b263bfe4.png)](../gallery/papers/arxiv-2026-mia-advisor.md#f2)
+
+*样本外原图 · MIA · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-mia-advisor.md#f2) · [原文](https://arxiv.org/pdf/2612.33167v1#page=3)*
+
+**先看图：** 模型语义建议是否允许模型直接选物理缓存块或无条件驱逐？
+
+<details><summary>核对答案与画法</summary>
+
+§1–2.3：runtime only依赖本地state；statistical加入工具统计；programmable由harness传KV preferences到API；semantic advice则LLM输出结构化Hint经runtime statistics/calibration，最终KV scheduler仍管理HBM/RAM，非模型直接控制缓存。图表示信息路径，不是四方法共享同一测量。
+
+**选图建议：** 同层级对比固定harness/model/infra框，突出新增信息方向和谁最终作决策。
+
+</details>
+
+### F3：同一工具的调用语义与性能特征映射
+
+[![Bash示例status query、selected tests、full rebuild，对应Immediate/Short/Long](../gallery/assets/arxiv-2026-mia-advisor-F3-5b8cac4475c1e6d6.png)](../gallery/papers/arxiv-2026-mia-advisor.md#f3)
+
+*样本外原图 · MIA · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-mia-advisor.md#f3) · [原文](https://arxiv.org/pdf/2612.33167v1#page=4)*
+
+**先看图：** Immediate是不是所有git status都保证毫秒级完成？同tool名称能否作为完整预测？
+
+<details><summary>核对答案与画法</summary>
+
+§2.3/§3.2：三种命令仅是语义差异示例，并非实测时长；LLM描述op/scope/mode、soft window、confidence，whole build和后台handle返回语义不同。窗口是从dispatch起的总等待软预测而非确定界限。运行时融合历史与校准，故不以工具名字/LLM标签直接做物理调度。
+
+**选图建议：** 用少量具体调用场景让抽象字段可理解，预估类别不应当作实际延迟或绝对保证。
+
+</details>
+
+### F4：模型提示-统计融合-在线校准-缓存调度闭环
+
+[![generation grammar hint、tool statistics、feature fusion、return distribution和HBM/RAM](../gallery/assets/arxiv-2026-mia-advisor-F4-0e28fd3d9694b227.png)](../gallery/papers/arxiv-2026-mia-advisor.md#f4)
+
+*样本外原图 · MIA · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-mia-advisor.md#f4) · [原文](https://arxiv.org/pdf/2612.33167v1#page=5)*
+
+**先看图：** F_i(t)是剩余等待还是总等待？[10,120]是硬性超时吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2–3.4 Eq1–3：Hint soft window从dispatch总wait，calibrated F_i是total-wait CDF，按已等待a且尚未返回条件化为G(r|a)=[F(a+r)−F(a)]/[1−F(a)]，未有效Hint或残差历史回统计prior；尾部分布仍可超窗口，不是[10,120]硬限。在线校准由completed wait误差更新。调度结合HBM usage、KV state与latency cost，只在收益超过其他session损害且通过安全检查时改变native行动。
+
+**选图建议：** 用虚实箭头表示反馈/数据流程，标输出是总等待分布且运行时需条件化；物理offload/prefetch与提示本身分开。
+
+</details>

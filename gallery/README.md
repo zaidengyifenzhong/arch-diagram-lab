@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**149篇 / 581个非实验图示条目（578个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**150篇 / 585个非实验图示条目（582个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -797,3 +797,8 @@ CPU/GPU处理器与执行构件 · Zen4/Zen5 EPYC的CCX/CCD共享缓存及OpenFO
 CPU/GPU处理器与执行构件 · 长上下文稀疏注意力GPU Top-K选择、内存sector与CTA执行计划 · 6张
 
 [![非增阶梯C(t)、真实边界τ、T可行区、K/E/D(T)分解](assets/arxiv-2026-self-sampling-gvr-F1-172f261d4cbfa901.png)](papers/arxiv-2026-self-sampling-gvr.md#f1)
+
+## [MIA](papers/arxiv-2026-mia-advisor.md)
+机器学习训练与推理系统 · Agentic LLM分层KV缓存、工具返回时间预测与offload/prefetch调度 · 4张
+
+[![HBM/RAM A/B/C三快照，offload/prefetch及时、过早、过晚六时间线](assets/arxiv-2026-mia-advisor-F1-a37b54aec62cf331.png)](papers/arxiv-2026-mia-advisor.md#f1)

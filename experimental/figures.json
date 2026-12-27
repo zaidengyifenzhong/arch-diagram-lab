@@ -17100,6 +17100,177 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.3/Appendix C/F12/Table13：Flash和V3.2 B1024各模型跨行长度平均ρ40.6/42.2%、峰75.1/63.7%；F9 Pro均38.4%。ρ是Qmin/(7.17TB/s×t)非实际DRAM计数；不同K及最长N（Flash262127、V3.2 163775），左扫描固定B右固定N，右one-read dotted为最低参考，GPU kernel time对数。HPC-Ops仅支持K512/2048，故在F12可见而Pro1024 F9无对应。"
+    },
+    {
+      "id": "arxiv-2026-mia-advisor-f5",
+      "source_id": "arxiv-2026-mia-advisor",
+      "figure": "F5",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-mia-advisor-F5.png",
+      "sha256": "17ee6c70ede5e8f17e0a47e50deffaa080ab30b8a4b350e1720a5c0d562fcf73",
+      "width": 2370,
+      "height": 1464,
+      "crop_box_pdf_points": [
+        109,
+        82,
+        504,
+        326
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1–4.2：Terminal40 40非图像trace、1895 business requests，强制解码原输出且保留tool waits；四job arrival rates 0.020–0.035 JPS，不是request QPS。TTFT business-request start→first token；JCT scheduled job arrival→completion（含工具wait）；12个vLLM-MIA配对mean TTFT降1.6–28.7%，JCT降1.7–9.1%。vLLM本身Mooncake-backed层级缓存，Continuum是论文复现，MIA辅助推理计入端到端成本。各面板y范围不同且非零起点，不直接比较视觉斜率。"
+    },
+    {
+      "id": "arxiv-2026-mia-advisor-f6",
+      "source_id": "arxiv-2026-mia-advisor",
+      "figure": "F6",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-mia-advisor-F6.png",
+      "sha256": "4b1552ff1a1d75d2376c33ccd4ce47ee795baecda71d611fbc3dac9d694abd21",
+      "width": 2370,
+      "height": 720,
+      "crop_box_pdf_points": [
+        109,
+        367,
+        504,
+        487
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3：Common28 28 Trace Commons、4354 requests、4020 rounds；200k上下文限/160k sliding window，JPS0.002；两A100 mean TTFT降18.8–34.0%、JCT降2.0–8.7%。四面板非零y轴（TTFT或千秒级JCT），不能依视觉柱高比例算倍数；长任务不同trace、到达率和上下文设置，与F5不构成单变量holdout。"
+    },
+    {
+      "id": "arxiv-2026-mia-advisor-f7",
+      "source_id": "arxiv-2026-mia-advisor",
+      "figure": "F7",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-mia-advisor-F7.png",
+      "sha256": "346a5fdf1f928f8fb2e974cec0192edb44b677aa6ce6fc39b349c14792e97ffd",
+      "width": 2370,
+      "height": 762,
+      "crop_box_pdf_points": [
+        109,
+        514,
+        504,
+        641
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.4：A100 9B Terminal40四JPS仅vLLM/MIA；每负载P50/P90 TTFT/JCT均较低，P90为请求/作业相应分位数，不是P50相对量。不是每个个体都更快、不证明P99或其他部署尾延迟；均值见F5，样本聚合对象不同。"
+    },
+    {
+      "id": "arxiv-2026-mia-advisor-f8",
+      "source_id": "arxiv-2026-mia-advisor",
+      "figure": "F8",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-mia-advisor-F8.png",
+      "sha256": "37a19cb5b5d5ade98a44b702c329b5fc6cbeb14e6f2a03fbb38bccf1120f2f1e",
+      "width": 2364,
+      "height": 750,
+      "crop_box_pdf_points": [
+        109,
+        84,
+        503,
+        209
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "AppendixB.1：五次独立service runs，x为run序号而非实时时间/训练步；相应method的mean TTFT与JCT复测，MIA TTFT在第4次接近/略高于vLLM，不能说每个重复都改善两指标。未报CI或显著性检验，线连接离散run仅帮助对读。"
+    },
+    {
+      "id": "arxiv-2026-mia-advisor-f9",
+      "source_id": "arxiv-2026-mia-advisor",
+      "figure": "F9",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-mia-advisor-F9.png",
+      "sha256": "4ab6fd97b4b0c76013aa288779220678b2f4e765e2fcadaaf9cf50b278bf47ee",
+      "width": 1806,
+      "height": 792,
+      "crop_box_pdf_points": [
+        155,
+        445,
+        456,
+        577
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "AppendixB.2/Table4：197 returned全部valid（返回者分母），valid/submitted=197/231≈85.3%；170/197≈86.3% handles参与决策。588 full-policy applications与588 demote-order events是不同对象与分母，并非每Hint产生因果收益或588次hint-only gains。辅助inference 180053 tokens及policy开销另见Table3，ablation见Table2。"
+    },
+    {
+      "id": "arxiv-2026-mia-advisor-f10",
+      "source_id": "arxiv-2026-mia-advisor",
+      "figure": "F10",
+      "physical_page": 14,
+      "asset": "assets/arxiv-2026-mia-advisor-F10.png",
+      "sha256": "df07a1be38924a57c24fa81d405365d5928de0813457f2fd7b5bea45c3e769bf",
+      "width": 2370,
+      "height": 1014,
+      "crop_box_pdf_points": [
+        109,
+        81,
+        504,
+        250
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "AppendixB F10：三条observed MIA request traces，时间原点client request start，diamond为first engine token（不一定客户端收到token）；第一条未见GET条段，第二短GET、第三近2s长GET。其余间隔可能包括其他等待；GET API区段非整个TTFT或纯PCIe传输；三条示例非随机总体，不能估计均值或相对baseline收益。"
+    },
+    {
+      "id": "arxiv-2026-mia-advisor-f11",
+      "source_id": "arxiv-2026-mia-advisor",
+      "figure": "F11",
+      "physical_page": 14,
+      "asset": "assets/arxiv-2026-mia-advisor-F11.png",
+      "sha256": "2c6aa7f621b08d1099e066889cc50f392e883c5ae1262dcadd266a36f57e6d70",
+      "width": 1986,
+      "height": 762,
+      "crop_box_pdf_points": [
+        140,
+        281,
+        471,
+        408
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "AppendixB.3：business output tokens/从测量开始至最后completion的区间（包括arrivals、drain），不包括Hint计算token作分子（辅助推理占服务资源仍计成本）；该值受固定trace时长、tool wait、到达和尾部收尾影响，不是纯GPU decode throughput或无限持续load容量。"
+    },
+    {
+      "id": "arxiv-2026-mia-advisor-f12",
+      "source_id": "arxiv-2026-mia-advisor",
+      "figure": "F12",
+      "physical_page": 14,
+      "asset": "assets/arxiv-2026-mia-advisor-F12.png",
+      "sha256": "1daa05743c49d0560b59f1c785e605a06bd8ab35de21cd10ef6697496549f25a",
+      "width": 2370,
+      "height": 798,
+      "crop_box_pdf_points": [
+        109,
+        439,
+        504,
+        572
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "AppendixB.3/F12：同Terminal40有限trace业务outputs/(arrivals+drain测量窗)，不是饱和测试；三部署分面（RTX4090纵轴范围与A100不同），可评价完成既定trace的业务速率，不能证明极限capacity、SLO goodput或每用户速率。F11对应A1009B .030其中一点。"
+    },
+    {
+      "id": "arxiv-2026-mia-advisor-f13",
+      "source_id": "arxiv-2026-mia-advisor",
+      "figure": "F13",
+      "physical_page": 15,
+      "asset": "assets/arxiv-2026-mia-advisor-F13.png",
+      "sha256": "b1cfafe8a30bfe05fc9dc683b2bf801ae2aed5b3ac3d2d5923934c8071c24873",
+      "width": 2370,
+      "height": 780,
+      "crop_box_pdf_points": [
+        109,
+        81,
+        504,
+        211
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "AppendixB.4：A100 Terminal40 JPS .030，9B五cap512/640/768/1024/1536，35B224/256/320/384/448，各自block layout不同，不能直接比较物理bytes。保留35B低容量TTFT及9B 1536 block JCT回归；高cap时原native策略已经能保留更多KV，可能抵消语义建议收益，图只显示关联且无单独因果控制。"
     }
   ],
   "sources": {
@@ -19921,6 +20092,25 @@
       "bytes": 838032,
       "sha256": "ef0606ac295040fb314df51bb7493995316a31b02f1cd9cb288a2428fa7a3d29",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F13 reviewed against physical pages; F13 mixed figure source-only. PDF front-page title differs from arXiv abstract metadata, same exact PDF.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-mia-advisor": {
+      "title": "Model as Inference Advisor: Leveraging LLM Semantics for Agentic KV Cache Scheduling",
+      "authors": [
+        "Zewen Huang",
+        "Xiangwen Zhuge",
+        "Yingkun Hu",
+        "Zheng Yang",
+        "Yunhao Liu"
+      ],
+      "version": "arXiv 2612.33167v1",
+      "doi": "10.48550/arXiv.2612.33167",
+      "url": "https://arxiv.org/pdf/2612.33167v1",
+      "bytes": 415887,
+      "sha256": "6fc815192e9ef23c5f44d2bc4054ad463154e2a5816eeaefc63e8fa34fdc80ee",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F13 and captions reviewed; no separate third-party attribution identified.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
