@@ -255,3 +255,40 @@ F1提供目标阵列的数据流与绑定，F2对照固定位置与随机位置�
 **选图建议：** 拆开入向端口、GPU SM与出向端口，显式画生产者完成和消费者启动，三方案用相同任务规模示意；保留未消除的等待。
 
 </details>
+
+<a id="case-starinfer"></a>
+## 196. StarInfer：机架级副本与内存资源边界，先解释为什么跨GPU重取
+
+F1对比本地驱逐、慢层卸载与scale-up domain内GPU副本池化；F8将router、directory、驱逐、GPU副本及copy engine画到同一相对空间。对读[实验F2–F7](../experimental/credits-arxiv-2026-starinfer.md)，从带宽、时间、cache机会及并发干扰理解约束。后续F9–F28分批整理。
+
+### F1：副本本地驱逐、共享慢层与机架内GPU池化对照
+
+[![a两副本各自完整weights与KV、b卸载到共享host/SSD、c跨GPU共享KV和部分weights及chunk调度](../gallery/assets/arxiv-2026-starinfer-F1-60af30569a900c74.png)](../gallery/papers/arxiv-2026-starinfer.md#f1)
+
+*样本外原图 · StarInfer · 物理 p1 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-starinfer.md#f1) · [原文](https://arxiv.org/pdf/2612.35240v1#page=1)*
+
+**先看图：** c是否表示整个机架只有一个模型副本，远端KV每一步都从NVLink直接计算？
+
+<details><summary>核对答案与画法</summary>
+
+§1/§3：每replica仍可执行完整模型；a本地eviction无跨replica可见性，b共享慢层但GPU eviction局部，c通过distributed eviction决定保留哪些状态，各副本可fetch其他GPU的KV及缺失权重。§3.2强调远端状态先搬到本地HBM再复用，不为每token反复远读；prefill仅保留子集、decode保留完整weights，illustration两副本是资源比较而非所有节点都有相同角色。无带宽或容量比例信息。
+
+**选图建议：** 先用同构副本图表明本地资源、共享层、变化后的权重／缓存，区分访问发生位置及数据搬运，别用图框大小量化容量。
+
+</details>
+
+### F8：机架router、分布式目录与副本内执行架构
+
+[![全局router含routing/central directory/eviction planner；prefill A与decode B、inventory/local scheduler/copy engine/host memory，五个编号](../gallery/assets/arxiv-2026-starinfer-F8-02348fbc01e6d59d.png)](../gallery/papers/arxiv-2026-starinfer.md#f8)
+
+*样本外原图 · StarInfer · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-starinfer.md#f8) · [原文](https://arxiv.org/pdf/2612.35240v1#page=5)*
+
+**先看图：** 中央目录是否保存完整KV与权重？A的p被驱逐是否意味着全机架p不可再用？
+
+<details><summary>核对答案与画法</summary>
+
+§3.1–3.3：1各replica暴露inventory metadata，router聚合KV/recurrence checkpoint位置；A有p KV但B有checkpoint时只fetch缺失部分，source pin与destination reservation共同保护搬运。2 prefill持有部分weights，fetch缺层；3 copy engine按ready time/deadline分块；4 eviction planner评估跨副本复用边界，移除不会丢失有效前缀的重复状态，如A逐出p而B仍保有；5 routing同时考虑负载、prefix与预期weight stall。目录是元数据而非实际KV存储；host offload亦纳入决策。图编号为示例流程不是必经五步或周期。
+
+**选图建议：** 先画global router与本地数据/控制边界，在同一示例标p跨副本变化、控制元数据与数据传输箭头，标注非每步必经。
+
+</details>

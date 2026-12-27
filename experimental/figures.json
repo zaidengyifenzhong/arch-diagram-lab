@@ -19330,6 +19330,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.5：匹配每模型最佳128KB anisotropic grid的精度，再看128KB／所需模型数据内存，越右越省；均值/范围3划分，MLP仅split0，非CI。KAN高维8模型节省7.2–39×，CP仅5/8达到目标且有时更省；gasz7小MLP约76×而KAN约15×。某方法无标记不是0×。同等目标精度的内存比不能代替实际延迟、总RAM或最高精度对比；作者在§6明确后验规则未经预先预测验证。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f2",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F2",
+      "physical_page": 2,
+      "asset": "assets/arxiv-2026-starinfer-F2.png",
+      "sha256": "64b06371d6ff6978871af44a8330082db2731a457b3e1d34b2f2f1725eb7d0b0",
+      "width": 1446,
+      "height": 714,
+      "crop_box_pdf_points": [
+        54,
+        75,
+        295,
+        194
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§1/2.1：a各资源不同GPU类别相对H100提升百分比（不是绝对速率或同一实验），正文跨GPU带宽从H100+RDMA到GB300 NVL72约17×，未来产品曲线不是实测统一benchmark。b机架传输size扫描中host–GPU 225GB/s、GPU–GPU 900GB/s为公开每方向上限，实测大块GPU–GPU相对host约3.4×，不是任何size固定。容量、HBM带宽、compute与互连不同量纲分别归一，不能相加。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f3",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F3",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-starinfer-F3.png",
+      "sha256": "daedde2ca933a1667e4c340ba5fe1f5ec2f6d8ce7734dd14cfb62c92c7d6a1a6",
+      "width": 1464,
+      "height": 636,
+      "crop_box_pdf_points": [
+        53,
+        71,
+        297,
+        177
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.1：Kimi K3 vLLM于一GB300 tray，前缀128K重算约10s、其他GPU搬运3.5ms、host搬运17.7ms为恢复阶段；b为不同路径相对本地cache hit的TTFT增幅，不是a搬运时间的比值，TTFT还含未命中tail及其他调度计算。GPU同tray/跨tray/host区别保留，不能把阶段速度比作端到端。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f4",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F4",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-starinfer-F4.png",
+      "sha256": "a3e87b794edbb66d2049c06242fc7f6f71be6b03956ce682d057608044172a00",
+      "width": 1458,
+      "height": 636,
+      "crop_box_pdf_points": [
+        317,
+        71,
+        560,
+        177
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.1及图注：两个GB300 trays各一Kimi K3 vLLM replica；纵轴NVLink TXutil，a以10ms windows平均观察14s，b是20ms prefill内50µs采样，瞬时有高尖峰，粗粒度会平滑；between trays曲线描述跨tray流，不是GPU局部通信率。不能从一条轨迹推出所有负载均有可用余量。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f5",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F5",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-starinfer-F5.png",
+      "sha256": "b21b1b9cb20cc849b8e6922134d4b7e6c879178efc166cde50e2bd96275f8b8d",
+      "width": 1458,
+      "height": 546,
+      "crop_box_pdf_points": [
+        317,
+        204,
+        560,
+        295
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.1：B300节点，通信与NCCL all-reduce（128KiB BF16/rank、50µs gaps）并发，copy engine为cudaMemcpyBatchAsync，不消耗SM tile但共享HBM和link；TMA约需32 CTA接近copy engine带宽并可令all-reduce p99慢1.5×，register copy为1024threads/CTA×每线程8个16B向量。横轴限制copy CTA而非copy engine占用资源量，不代表全模型时延。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f6",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F6",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2026-starinfer-F6.png",
+      "sha256": "7581e26425dcbc9d9824a4389bb736f2879590782be387489ba2bfb256b50367",
+      "width": 1470,
+      "height": 576,
+      "crop_box_pdf_points": [
+        52,
+        70,
+        297,
+        166
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.2：GB200 NVL16上两K3 TP8/EP8 replicas、缓存16GB/GPU，vLLM默认平衡路由。a只在本地miss提示tokens中算peer可复用份额（6–42%）；b在任一副本已留存的不同KV token集合中算两者都有的份额（51–88%）。不同分母、单位非bytes，不能相加，不代表直接释放等比例HBM（需考虑层、checkpoint、活跃引用及搬运）。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f7",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F7",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-starinfer-F7.png",
+      "sha256": "16ca8d9d393b4785656cf6c561fa0f0efcd149017330f137170eabd91d10dc9a",
+      "width": 3066,
+      "height": 684,
+      "crop_box_pdf_points": [
+        50,
+        65,
+        561,
+        179
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.3：a vLLM产生八个responses同时接收prefill KV，marker为prefill instance数、线型为KV block tokens；最多损失59% decode吞吐。b–d前台P0→D每5ms调度192MiB/GPU KV，在不同push/pull端点安排下并发背景，b四个12GB transfer从1.03到25.04ms约24×，源推或不同receiver拉的c/d仍涨30–45%，但机制不同；b串行阻塞，c/d重叠争用。不同子图的量纲与纵轴尺度都不同，不能当统一窗口。"
     }
   ],
   "sources": {
@@ -22504,6 +22618,28 @@
       "bytes": 517972,
       "sha256": "93b2c28db6890055d0de858b2195475e90a31a840299eaaee7d960e6c5143579",
       "license_evidence": "Exact arXiv v1 page declares CC BY 4.0. F2–6 plots and captions inspected, no separate third-party credit found. F1 illustration + analytic memory model retained as source link, not empirical data.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-starinfer": {
+      "title": "StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains",
+      "authors": [
+        "Ziming Mao",
+        "Zhongjie Chen",
+        "Jiaxiang Yu",
+        "William X. Zheng",
+        "Yifan Qiao",
+        "Yang Zhou",
+        "Scott Shenker",
+        "Ion Stoica"
+      ],
+      "version": "arXiv 2612.35240v1",
+      "doi": "10.48550/arXiv.2612.35240",
+      "url": "https://arxiv.org/pdf/2612.35240v1",
+      "bytes": 1401572,
+      "sha256": "44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc",
+      "license_evidence": "Exact arXiv v1 page explicitly CC BY 4.0. F1–F8 inspected; F2(a) is a reported GPU-generation resource comparison and F2(b) labels advertised rates as references, not copied third-party figures. No separate figure attribution found.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

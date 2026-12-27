@@ -1,0 +1,81 @@
+# 实验原图来源与署名 · StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains
+
+[按论文找来源](README.md) · [实验图卡](../docs/experimental-figures.md) · [逐图机器可读记录](figures.json)
+
+<a id="starinfer-f2"></a>
+## StarInfer F2：StarInfer F2：跨GPU代际资源趋势与机架传输带宽
+
+[原文物理 p2](https://arxiv.org/pdf/2612.35240v1#page=2) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f2)
+
+![a per-GPU H100相对提升、b随传输size H2D/D2H/GPU–GPU带宽与公开规格虚线](assets/arxiv-2026-starinfer-F2.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F2图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F2以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="starinfer-f3"></a>
+## StarInfer F3：StarInfer F3：重算前缀与多种缓存恢复路径
+
+[原文物理 p3](https://arxiv.org/pdf/2612.35240v1#page=3) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f3)
+
+![a不同prefix长度的绝对恢复时间对数；b比本地cache hit增加TTFT (%)](assets/arxiv-2026-starinfer-F3.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F3图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F3以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="starinfer-f4"></a>
+## StarInfer F4：StarInfer F4：两副本NVLink发送利用率在两个时间尺度
+
+[原文物理 p3](https://arxiv.org/pdf/2612.35240v1#page=3) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f4)
+
+![a14s内10ms均值，tray发送及between trays；b单prefill 20ms、50µs采样](assets/arxiv-2026-starinfer-F4.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F4图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F4以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="starinfer-f5"></a>
+## StarInfer F5：StarInfer F5：Copy Engine与SM copy资源竞争
+
+[原文物理 p3](https://arxiv.org/pdf/2612.35240v1#page=3) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f5)
+
+![a sender带宽每pair、b并发NCCL all-reduce p99 slowdown，横轴copy CTA limit](assets/arxiv-2026-starinfer-F5.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F5图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F5以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="starinfer-f6"></a>
+## StarInfer F6：StarInfer F6：本地miss可由peer满足与两副本KV重复的不同构成
+
+[原文物理 p4](https://arxiv.org/pdf/2612.35240v1#page=4) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f6)
+
+![五工作负载双横条，a peer可复用tokens／local-miss tokens，b两副本共同KV／任一副本KV](assets/arxiv-2026-starinfer-F6.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F6图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F6以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="starinfer-f7"></a>
+## StarInfer F7：StarInfer F7：前台KV与背景传输、解码吞吐干扰
+
+[原文物理 p5](https://arxiv.org/pdf/2612.35240v1#page=5) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f7)
+
+![a接收KV下decode吞吐损失；b–d背景传输数量和前台延迟，分别所有source被D拉、多个receiver拉P0、各source推D](assets/arxiv-2026-starinfer-F7.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F7图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F7以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

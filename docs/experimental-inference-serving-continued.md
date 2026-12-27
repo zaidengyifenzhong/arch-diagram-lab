@@ -343,3 +343,117 @@
 **数据 → 画法：** 递进消融显示每个阶段准确配置、独立baseline和同单位绝对量；标倍数的参照以及训练、精度或数据路径变化，避免归因独立。 对读 [架构机制](design-systems-continued.md#case-edge-loop-spec)。
 
 </details>
+
+<a id="starinfer-f2"></a>
+## 原图卡：StarInfer F2：跨GPU代际资源趋势与机架传输带宽
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![a per-GPU H100相对提升、b随传输size H2D/D2H/GPU–GPU带宽与公开规格虚线](../experimental/assets/arxiv-2026-starinfer-F2.png)](../experimental/assets/arxiv-2026-starinfer-F2.png)
+
+**F2，物理 p2，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f2) · [原文](https://arxiv.org/pdf/2612.35240v1#page=2)。
+
+**先看图：** a的3000%是否是3000×？b虚线900/225是否是每个copy实际达到值？
+
+<details><summary>核对答案与选图建议</summary>
+
+§1/2.1：a各资源不同GPU类别相对H100提升百分比（不是绝对速率或同一实验），正文跨GPU带宽从H100+RDMA到GB300 NVL72约17×，未来产品曲线不是实测统一benchmark。b机架传输size扫描中host–GPU 225GB/s、GPU–GPU 900GB/s为公开每方向上限，实测大块GPU–GPU相对host约3.4×，不是任何size固定。容量、HBM带宽、compute与互连不同量纲分别归一，不能相加。
+
+**数据 → 画法：** 规格演进用明确参考的百分比图，实际带宽随size另图并标规格上限；勿混淆理论与实测或跨代速度提升。 对读 [机制图](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f3"></a>
+## 原图卡：StarInfer F3：重算前缀与多种缓存恢复路径
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![a不同prefix长度的绝对恢复时间对数；b比本地cache hit增加TTFT (%)](../experimental/assets/arxiv-2026-starinfer-F3.png)](../experimental/assets/arxiv-2026-starinfer-F3.png)
+
+**F3，物理 p3，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f3) · [原文](https://arxiv.org/pdf/2612.35240v1#page=3)。
+
+**先看图：** 128K前缀重算10s、peer copy 3.5ms是否就代表最终请求快约2857×？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.1：Kimi K3 vLLM于一GB300 tray，前缀128K重算约10s、其他GPU搬运3.5ms、host搬运17.7ms为恢复阶段；b为不同路径相对本地cache hit的TTFT增幅，不是a搬运时间的比值，TTFT还含未命中tail及其他调度计算。GPU同tray/跨tray/host区别保留，不能把阶段速度比作端到端。
+
+**数据 → 画法：** 同时给绝对阶段时间和端到端相对代价，用不同纵轴和基准，解释两者之间非线性关系。 对读 [机制图](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f4"></a>
+## 原图卡：StarInfer F4：两副本NVLink发送利用率在两个时间尺度
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![a14s内10ms均值，tray发送及between trays；b单prefill 20ms、50µs采样](../experimental/assets/arxiv-2026-starinfer-F4.png)](../experimental/assets/arxiv-2026-starinfer-F4.png)
+
+**F4，物理 p3，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f4) · [原文](https://arxiv.org/pdf/2612.35240v1#page=3)。
+
+**先看图：** a曲线低值能否证明微秒尺度从不出现饱和？between trays近零是否全部是网络闲置？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.1及图注：两个GB300 trays各一Kimi K3 vLLM replica；纵轴NVLink TXutil，a以10ms windows平均观察14s，b是20ms prefill内50µs采样，瞬时有高尖峰，粗粒度会平滑；between trays曲线描述跨tray流，不是GPU局部通信率。不能从一条轨迹推出所有负载均有可用余量。
+
+**数据 → 画法：** 并列粗、细采样间隔及观察窗口，展示利用率聚合造成的遮蔽，明确发送方向和拓扑边界。 对读 [机制图](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f5"></a>
+## 原图卡：StarInfer F5：Copy Engine与SM copy资源竞争
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![a sender带宽每pair、b并发NCCL all-reduce p99 slowdown，横轴copy CTA limit](../experimental/assets/arxiv-2026-starinfer-F5.png)](../experimental/assets/arxiv-2026-starinfer-F5.png)
+
+**F5，物理 p3，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f5) · [原文](https://arxiv.org/pdf/2612.35240v1#page=3)。
+
+**先看图：** Copy engine水平线是否意味着带宽不受HBM与互连竞争？CTA数量可直接等同实测occupancy吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.1：B300节点，通信与NCCL all-reduce（128KiB BF16/rank、50µs gaps）并发，copy engine为cudaMemcpyBatchAsync，不消耗SM tile但共享HBM和link；TMA约需32 CTA接近copy engine带宽并可令all-reduce p99慢1.5×，register copy为1024threads/CTA×每线程8个16B向量。横轴限制copy CTA而非copy engine占用资源量，不代表全模型时延。
+
+**数据 → 画法：** 配对画吞吐和并发干扰的尾部代价，控制消息和调度条件，避免仅看快拷贝就选SM-consuming kernel。 对读 [机制图](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f6"></a>
+## 原图卡：StarInfer F6：本地miss可由peer满足与两副本KV重复的不同构成
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五工作负载双横条，a peer可复用tokens／local-miss tokens，b两副本共同KV／任一副本KV](../experimental/assets/arxiv-2026-starinfer-F6.png)](../experimental/assets/arxiv-2026-starinfer-F6.png)
+
+**F6，物理 p4，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f6) · [原文](https://arxiv.org/pdf/2612.35240v1#page=4)。
+
+**先看图：** 两面板的24.8%与75.4%能否相加视作收益？b 88.3%是否已经获得同量的机架容量回收？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.2：GB200 NVL16上两K3 TP8/EP8 replicas、缓存16GB/GPU，vLLM默认平衡路由。a只在本地miss提示tokens中算peer可复用份额（6–42%）；b在任一副本已留存的不同KV token集合中算两者都有的份额（51–88%）。不同分母、单位非bytes，不能相加，不代表直接释放等比例HBM（需考虑层、checkpoint、活跃引用及搬运）。
+
+**数据 → 画法：** 并排条形对比时把分母直接放轴名，跨面板不相加；实际优化要另用memory容量和性能指标验证。 对读 [机制图](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f7"></a>
+## 原图卡：StarInfer F7：前台KV与背景传输、解码吞吐干扰
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![a接收KV下decode吞吐损失；b–d背景传输数量和前台延迟，分别所有source被D拉、多个receiver拉P0、各source推D](../experimental/assets/arxiv-2026-starinfer-F7.png)](../experimental/assets/arxiv-2026-starinfer-F7.png)
+
+**F7，物理 p5，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f7) · [原文](https://arxiv.org/pdf/2612.35240v1#page=5)。
+
+**先看图：** a的横纵轴与b–d能否统一看作一个延迟曲线？4个后台传输是否都会增加24×延迟？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.3：a vLLM产生八个responses同时接收prefill KV，marker为prefill instance数、线型为KV block tokens；最多损失59% decode吞吐。b–d前台P0→D每5ms调度192MiB/GPU KV，在不同push/pull端点安排下并发背景，b四个12GB transfer从1.03到25.04ms约24×，源推或不同receiver拉的c/d仍涨30–45%，但机制不同；b串行阻塞，c/d重叠争用。不同子图的量纲与纵轴尺度都不同，不能当统一窗口。
+
+**数据 → 画法：** 四分面把应用吞吐与单传输延迟区分，明确push/pull及端点、背景数据量与前台节奏，避免只画并发数隐藏拓扑。 对读 [机制图](design-systems-continued-2.md#case-starinfer)。
+
+</details>

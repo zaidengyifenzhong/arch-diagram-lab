@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**169篇 / 637个非实验图示条目（634个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**170篇 / 639个非实验图示条目（636个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -897,3 +897,8 @@ EDA工具与电路设计表示 · 物理反馈驱动的芯片宏单元布局生�
 互连、网络接口与数据通路 · 多GPU PCIe拓扑、端口互斥及LLM推理通信调度 · 7张
 
 [![PIX单级共享switch、PXB多switch、NODE不同host bridge；橙/蓝分流](assets/arxiv-2026-coordflow-F1-662c6e3ae436ecb2.png)](papers/arxiv-2026-coordflow.md#f1)
+
+## [StarInfer](papers/arxiv-2026-starinfer.md)
+机器学习训练与推理系统 · 机架内GPU内存池化、跨副本KV和权重共享通信 · 2张
+
+[![a两副本各自完整weights与KV、b卸载到共享host/SSD、c跨GPU共享KV和部分weights及chunk调度](assets/arxiv-2026-starinfer-F1-60af30569a900c74.png)](papers/arxiv-2026-starinfer.md#f1)

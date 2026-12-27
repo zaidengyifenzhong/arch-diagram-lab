@@ -14658,6 +14658,54 @@
       "alt_text": "三面板各In port、GPU、Out port；dispatch peer G1–G3、GPU tile与return；Idle阴影",
       "source_note": "§5.2.2：隔离版round→全部compute→return有stage barrier；仅重叠版出阶段并发dispatch且整个dispatch完成后才能计算，return与计算重叠；zero-idle用专用copy engine按conflict-free dispatch round交付数据、逐source completion触发对应expert计算，输出就绪后out端口可stream return，剩余空隙给ready低优先chunk。不同方向端口可独立，但同方向每轮最多一个peer；图仍有初始GPU wait与资源先后约束。横轴是示意顺序而非真实trace，定量对照F7。",
       "paper_notice": "精确2026 arXiv v1（ACM模板会议名、DOI为占位，非正式发表依据）。F1/F2/F8/F10–13七张非实验及F3–7/F14–20十二张实验已整理；F9机制及测量数值混合整图，保留原文链接；Algorithm 1为伪代码，保留原文。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-F1-60af30569a900c74",
+      "asset": "assets/arxiv-2026-starinfer-F1-60af30569a900c74.png",
+      "paper_id": "arxiv-2026-starinfer",
+      "paper_short": "StarInfer",
+      "paper_title": "StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "副本本地驱逐、共享慢层与机架内GPU池化对照",
+      "category": "非实验图",
+      "pdf_page": 1,
+      "width": 1458,
+      "height": 1080,
+      "source_url": "https://arxiv.org/pdf/2612.35240v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.35240v1#page=1",
+      "source_version": "arXiv 2612.35240v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica. StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains. arXiv 2612.35240v1. DOI: https://doi.org/10.48550/arXiv.2612.35240. Source: https://arxiv.org/pdf/2612.35240v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.35240v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "a两副本各自完整weights与KV、b卸载到共享host/SSD、c跨GPU共享KV和部分weights及chunk调度",
+      "source_note": "§1/§3：每replica仍可执行完整模型；a本地eviction无跨replica可见性，b共享慢层但GPU eviction局部，c通过distributed eviction决定保留哪些状态，各副本可fetch其他GPU的KV及缺失权重。§3.2强调远端状态先搬到本地HBM再复用，不为每token反复远读；prefill仅保留子集、decode保留完整weights，illustration两副本是资源比较而非所有节点都有相同角色。无带宽或容量比例信息。",
+      "paper_notice": "精确arXiv v1，26页，CC BY 4.0。第一批F1/F8机制、F2–F7实验/规格对照已整理。后续F9–F28尚待分批；F2(a)系统规格演进不是统一实机评测。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-F8-02348fbc01e6d59d",
+      "asset": "assets/arxiv-2026-starinfer-F8-02348fbc01e6d59d.png",
+      "paper_id": "arxiv-2026-starinfer",
+      "paper_short": "StarInfer",
+      "paper_title": "StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains",
+      "figure_number": 8,
+      "figure_title": "图 8",
+      "figure_type": "机架router、分布式目录与副本内执行架构",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1470,
+      "height": 996,
+      "source_url": "https://arxiv.org/pdf/2612.35240v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.35240v1#page=5",
+      "source_version": "arXiv 2612.35240v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 8 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica. StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains. arXiv 2612.35240v1. DOI: https://doi.org/10.48550/arXiv.2612.35240. Source: https://arxiv.org/pdf/2612.35240v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.35240v1. Complete Figure 8 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "全局router含routing/central directory/eviction planner；prefill A与decode B、inventory/local scheduler/copy engine/host memory，五个编号",
+      "source_note": "§3.1–3.3：1各replica暴露inventory metadata，router聚合KV/recurrence checkpoint位置；A有p KV但B有checkpoint时只fetch缺失部分，source pin与destination reservation共同保护搬运。2 prefill持有部分weights，fetch缺层；3 copy engine按ready time/deadline分块；4 eviction planner评估跨副本复用边界，移除不会丢失有效前缀的重复状态，如A逐出p而B仍保有；5 routing同时考虑负载、prefix与预期weight stall。目录是元数据而非实际KV存储；host offload亦纳入决策。图编号为示例流程不是必经五步或周期。",
+      "paper_notice": "精确arXiv v1，26页，CC BY 4.0。第一批F1/F8机制、F2–F7实验/规格对照已整理。后续F9–F28尚待分批；F2(a)系统规格演进不是统一实机评测。"
     }
   ],
   "paper_objects": [
@@ -15505,6 +15553,11 @@
       "paper_id": "arxiv-2026-coordflow",
       "object_group": "互连、网络接口与数据通路",
       "specific_object": "多GPU PCIe拓扑、端口互斥及LLM推理通信调度"
+    },
+    {
+      "paper_id": "arxiv-2026-starinfer",
+      "object_group": "机器学习训练与推理系统",
+      "specific_object": "机架内GPU内存池化、跨副本KV和权重共享通信"
     }
   ],
   "reading_guides": [
@@ -21656,7 +21709,31 @@
           "url": "https://arxiv.org/pdf/2612.33453v1#page=8"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-starinfer",
+      "primary_object": "机器学习训练与推理系统",
+      "specific_object": "机架内GPU内存池化、跨副本KV和权重共享通信",
+      "conditional_design_advice": "资源对照图先统一副本边界、缓存层与数据方向；后续架构图把全局元数据与数据搬运、驱逐及恢复准备明确分开。",
+      "this_paper_figure_sequence": "F1不同资源组织示意→F2–F7带宽/缓存机会/干扰→F8全局目录与设备副本→后续F9–F28。",
+      "source_ambiguity_or_scope": "精确arXiv v1，26页，CC BY 4.0。第一批F1/F8机制、F2–F7实验/规格对照已整理。后续F9–F28尚待分批；F2(a)系统规格演进不是统一实机评测。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            1
+          ],
+          "url": "https://arxiv.org/pdf/2612.35240v1#page=1"
+        },
+        {
+          "figure_id": "F8",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2612.35240v1#page=5"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录169篇论文的637个非实验图示条目（634个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow 共123篇／405条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录170篇论文的639个非实验图示条目（636个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer 共124篇／407条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
