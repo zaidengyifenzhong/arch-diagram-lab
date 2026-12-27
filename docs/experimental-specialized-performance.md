@@ -562,3 +562,79 @@ F1是分析模型：989 TFLOP/s除以3.35 TB/s得到约295 FLOP/Byte分界；dec
 **数据 → 画法：** 并列CDF时明确样本筛选、分母、单位/对数轴、关键资格阈值，并用实际耗时核对局部规模改进。 对读 [机制图](design-specialized-continued.md#case-self-sampling-gvr)。
 
 </details>
+
+<a id="selfsamplinggvr-f9"></a>
+## 原图卡：SelfSamplingGVR F9：算子带宽roof占比与批大小延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![V4Pro B1024随N扫描rho、固定N262127随B扫描kernel µs及one-read roof](../experimental/assets/arxiv-2026-self-sampling-gvr-F9.png)](../experimental/assets/arxiv-2026-self-sampling-gvr-F9.png)
+
+**F9，物理 p14，arXiv 2612.38217v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-self-sampling-gvr.md#selfsamplinggvr-f9) · [原文](https://arxiv.org/pdf/2612.38217v1#page=14)。
+
+**先看图：** ρ接近66%是否说明Nsight DRAM利用率就是66%？小B时roof低但实际时间高意味着带宽不够吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.6 Eq(10–11)/§5.3：FP32 minimum traffic Qmin=4B(N+K)（单输入读+index写），ρ=Qmin/(7.17 TB/s×kernel time)，分母来自独立测得的B200 read bandwidth，不是峰值实际DRAM流量。N=262127,K=1024,B1024，Qmin约1.078GB、理想约150.3µs、实测228.2µs约1.52×roof，ρ≈65.9%。B1/64/1024实测9.2/22.1/228.2µs；小batch受dispatch、同步和SM并行度限制。Nsight三长行B1024实际peak DRAM利用67.6–84.0%，计入额外流量且不同分母。
+
+**数据 → 画法：** 用归一化效率及绝对时间的双面板，同时标独立roof测量和最小字节假设；不要把实际硬件流量率与最小流量效率混用。 对读 [架构机制](design-specialized-continued.md#case-self-sampling-gvr)。
+
+</details>
+
+<a id="selfsamplinggvr-f10"></a>
+## 原图卡：SelfSamplingGVR F10：跨GPU实测速比和两种模型MAPE
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左相对B200四种B/N分组，右四GPU clock与active SM×clock MAPE](../experimental/assets/arxiv-2026-self-sampling-gvr-F10.png)](../experimental/assets/arxiv-2026-self-sampling-gvr-F10.png)
+
+**F10，物理 p14，arXiv 2612.38217v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-self-sampling-gvr.md#selfsamplinggvr-f10) · [原文](https://arxiv.org/pdf/2612.38217v1#page=14)。
+
+**先看图：** H20-3e最高同GPU radix加速6.10×，是否说明比B200更快？右侧配对点的线是误差条吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.4/Table6/Eq13：左TB200/Ttarget，small B≤32/large≥64、short≤64K/long≥128K；H20同GPU radix/GVR6.10×但GVR总体仅0.92×B200速度。右560 streaming inputs B1024相同样本，模型把最低传输权重w=Q/(BWB TB)截为≤1，再将剩余时间按clock或activeSM×clock预测；连线表示同GPU两规则的MAPE差，非误差条/置信区间。R100 die-local read参考下4.90% vs21.14%，另paired full-launch retest改变read参考16.887→13.959TB/s将差收窄16.1→2.2pp；不能把校准差解释为硬件本性。
+
+**数据 → 画法：** 实测速比和预测误差分面，注明相对基线、聚合口径、独立硬件参考和配对连接线语义。 对读 [架构机制](design-specialized-continued.md#case-self-sampling-gvr)。
+
+</details>
+
+<a id="selfsamplinggvr-f11"></a>
+## 原图卡：SelfSamplingGVR F11：实测用户增益与投影服务frontier
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左81个匹配配置散点median +6.5%，右连续GPU分配投影每用户/每GPU吞吐](../experimental/assets/arxiv-2026-self-sampling-gvr-F11.png)](../experimental/assets/arxiv-2026-self-sampling-gvr-F11.png)
+
+**F11，物理 p16，arXiv 2612.38217v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-self-sampling-gvr.md#selfsamplinggvr-f11) · [原文](https://arxiv.org/pdf/2612.38217v1#page=16)。
+
+**先看图：** 右+10.6%是实际部署中第82个测量点吗？右边每GPU和每用户速率能否直接相除当并发数？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.5/Eq14/AppendixF：AgentX NVFP4 V4Pro GB300 context/generation分离；左81 valid generation pairs匹配拓扑、speculation depth、concurrency，median+6.5%，一generation及一context配置因不稳定排除。另21 valid context configs测得median throughput/GPU+2.7%、P90 TTFT−3.5%。右以各测得generation Q和context a（2.215/2.265 requests/s/GPU），输出长度L，Y=Q/[G+Q/(La)]连续GPU allocation投影；1000 output tok/s/GPU水平线处每user120.9→133.7（+10.6%），非直接测量、允许fractional GPU、不检验request-level latency SLO。
+
+**数据 → 画法：** 配对实测散点与模型投影分面，明确排除、连续分配假设和可交付指标边界；不把frontier读成实测生产SLO。 对读 [架构机制](design-specialized-continued.md#case-self-sampling-gvr)。
+
+</details>
+
+<a id="selfsamplinggvr-f12"></a>
+## 原图卡：SelfSamplingGVR F12：两模型的roof效率和绝对时间配对
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![V4Flash K512与V3.2 K2048四面板，ρ及固定最长行batch扫描](../experimental/assets/arxiv-2026-self-sampling-gvr-F12.png)](../experimental/assets/arxiv-2026-self-sampling-gvr-F12.png)
+
+**F12，物理 p23，arXiv 2612.38217v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-self-sampling-gvr.md#selfsamplinggvr-f12) · [原文](https://arxiv.org/pdf/2612.38217v1#page=23)。
+
+**先看图：** 75.1%与63.7%可否直接比较两个模型实际DRAM吞吐？与F9 Pro的38.4%均值何异？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3/Appendix C/F12/Table13：Flash和V3.2 B1024各模型跨行长度平均ρ40.6/42.2%、峰75.1/63.7%；F9 Pro均38.4%。ρ是Qmin/(7.17TB/s×t)非实际DRAM计数；不同K及最长N（Flash262127、V3.2 163775），左扫描固定B右固定N，右one-read dotted为最低参考，GPU kernel time对数。HPC-Ops仅支持K512/2048，故在F12可见而Pro1024 F9无对应。
+
+**数据 → 画法：** 统一图形编码和独立roof基准，分面写K/N/B及不支持配置；同时展示均值、峰值与绝对延迟，避免跨模型“峰值”替代总体。 对读 [架构机制](design-specialized-continued.md#case-self-sampling-gvr)。
+
+</details>

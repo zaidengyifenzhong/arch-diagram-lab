@@ -255,3 +255,7 @@
 | PerfGuard F19：内核内同步计算及逐事件导出的消融 | 机制消融用不同对象单位分面（绝对stall、单核CPU百分比），饱和时还必须标测量丢失。 | [PerfGuard F19](experimental-distributed-verification.md#perfguard-f19) |
 | SelfSamplingGVR F7：B200算子基线几何均值及局部反例热图 | 同页总体几何均值+二维参数热图，并以圈标局部例外，注明基线集合差异、计时边界、缺失支持。 | [SelfSamplingGVR F7](experimental-specialized-performance.md#selfsamplinggvr-f7) |
 | SelfSamplingGVR F8：边界bin占用CDF和首轮admission CDF | 并列CDF时明确样本筛选、分母、单位/对数轴、关键资格阈值，并用实际耗时核对局部规模改进。 | [SelfSamplingGVR F8](experimental-specialized-performance.md#selfsamplinggvr-f8) |
+| SelfSamplingGVR F9：算子带宽roof占比与批大小延迟 | 用归一化效率及绝对时间的双面板，同时标独立roof测量和最小字节假设；不要把实际硬件流量率与最小流量效率混用。 | [SelfSamplingGVR F9](experimental-specialized-performance.md#selfsamplinggvr-f9) |
+| SelfSamplingGVR F10：跨GPU实测速比和两种模型MAPE | 实测速比和预测误差分面，注明相对基线、聚合口径、独立硬件参考和配对连接线语义。 | [SelfSamplingGVR F10](experimental-specialized-performance.md#selfsamplinggvr-f10) |
+| SelfSamplingGVR F11：实测用户增益与投影服务frontier | 配对实测散点与模型投影分面，明确排除、连续分配假设和可交付指标边界；不把frontier读成实测生产SLO。 | [SelfSamplingGVR F11](experimental-specialized-performance.md#selfsamplinggvr-f11) |
+| SelfSamplingGVR F12：两模型的roof效率和绝对时间配对 | 统一图形编码和独立roof基准，分面写K/N/B及不支持配置；同时展示均值、峰值与绝对延迟，避免跨模型“峰值”替代总体。 | [SelfSamplingGVR F12](experimental-specialized-performance.md#selfsamplinggvr-f12) |

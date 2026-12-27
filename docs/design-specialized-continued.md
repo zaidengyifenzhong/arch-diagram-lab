@@ -907,7 +907,7 @@ F1在相同核心复合体粒度对照四种EPYC布局；[F2–F4](../experiment
 <a id="case-self-sampling-gvr"></a>
 ## 175. Self-sampling GVR：从数学边界到sector、CTA与精确恢复
 
-F1给出数学可行区间，F2/F3说明预测和精确验证，F4/F5/F6分别展示sector、执行族选择和跨CTA输出。转入[实验轨](../experimental/credits-arxiv-2026-self-sampling-gvr.md)F7/F8；F9–F13后续整理。
+F1给出数学可行区间，F2/F3说明预测和精确验证，F4/F5/F6分别展示sector、执行族选择和跨CTA输出。转入[实验轨](../experimental/credits-arxiv-2026-self-sampling-gvr.md)F7/F8；F9–F12亦已收录；[F13混合图原文](https://arxiv.org/pdf/2612.38217v1#page=23)。F13(a) Hopper tall-batch的1 producer warp、16 consumer warps、1 planner warp及4×32KiB ring是角色图；其使用率19.4%出自132-SM GPU的FP32 cases。F13(b) R100 212-SM full launch对照两104-SM die-local split，B1024 560 inputs kernel span速比1.058×，全9746 grid仅0.948×（短输入的launch stagger抵消收益）。这是两个不同实验集合与不同GPU，不能把Hopper wrapper和R100 split画为同一性能因果链。
 
 ### F1：Top-K尾计数与可行阈值示意
 

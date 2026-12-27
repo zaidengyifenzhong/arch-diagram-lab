@@ -8,7 +8,7 @@
 
 [F1](#f1) · [F2](#f2) · [F3](#f3) · [F4](#f4) · [F5](#f5) · [F6](#f6) · [实验轨](../../experimental/credits-arxiv-2026-self-sampling-gvr.md)。
 
-精确arXiv v1摘要页及PDF metadata为Self-Sampling Guess-Verify-Refine，PDF首页题目为Generalizing Guess–Verify–Refine: Self-Sampling for Exact Top-K in Long-Context Sparse Attention Across GPU Generations；同一PDF哈希。13张编号图，本轮F1–F6设计、F7/F8实验，其余待核对。F1与F3的曲线/直方图是示意，不是测量。
+精确arXiv v1摘要页及PDF metadata为Self-Sampling Guess-Verify-Refine，PDF首页题目为Generalizing Guess–Verify–Refine: Self-Sampling for Exact Top-K in Long-Context Sparse Attention Across GPU Generations；同一PDF哈希。13张编号图，F1–F6设计、F7–F12实验共12张原图；F13混合warp机制与实测GPU速度，保留原文链接。F1与F3的曲线/直方图是示意，不是测量。
 
 ## F1
 

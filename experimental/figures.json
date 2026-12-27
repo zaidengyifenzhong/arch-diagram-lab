@@ -17024,6 +17024,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.3/Table5：F8a同一2342 first-pass successes，560 distinct rows，固定candidate set和256bins，仅换upper edge从exact max到sample H使median94→11，P90=55，99.9%≤288 direct-ranking上限；实际该消融GM1.028×，非8.55×。F8b全2372 nonsplit streaming row-batch cases，values<1需重试，30/2372（1.26%）underfill来自10 distinct rows×3 batch sizes。分母不同，重试是保正确性的成本，不是错误答案；median admission=1.57K。"
+    },
+    {
+      "id": "arxiv-2026-self-sampling-gvr-f9",
+      "source_id": "arxiv-2026-self-sampling-gvr",
+      "figure": "F9",
+      "physical_page": 14,
+      "asset": "assets/arxiv-2026-self-sampling-gvr-F9.png",
+      "sha256": "7332e58f5e2bd228e9c66aa97772516a0a555305800e4145140138c5390dff5a",
+      "width": 2406,
+      "height": 1146,
+      "crop_box_pdf_points": [
+        98,
+        94,
+        499,
+        285
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.6 Eq(10–11)/§5.3：FP32 minimum traffic Qmin=4B(N+K)（单输入读+index写），ρ=Qmin/(7.17 TB/s×kernel time)，分母来自独立测得的B200 read bandwidth，不是峰值实际DRAM流量。N=262127,K=1024,B1024，Qmin约1.078GB、理想约150.3µs、实测228.2µs约1.52×roof，ρ≈65.9%。B1/64/1024实测9.2/22.1/228.2µs；小batch受dispatch、同步和SM并行度限制。Nsight三长行B1024实际peak DRAM利用67.6–84.0%，计入额外流量且不同分母。"
+    },
+    {
+      "id": "arxiv-2026-self-sampling-gvr-f10",
+      "source_id": "arxiv-2026-self-sampling-gvr",
+      "figure": "F10",
+      "physical_page": 14,
+      "asset": "assets/arxiv-2026-self-sampling-gvr-F10.png",
+      "sha256": "372cdffca86f48d99eb02a9f5ac192a4a7d9651252c80f2ebcf0d56b8f66a70f",
+      "width": 2388,
+      "height": 1110,
+      "crop_box_pdf_points": [
+        99,
+        522,
+        497,
+        707
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4/Table6/Eq13：左TB200/Ttarget，small B≤32/large≥64、short≤64K/long≥128K；H20同GPU radix/GVR6.10×但GVR总体仅0.92×B200速度。右560 streaming inputs B1024相同样本，模型把最低传输权重w=Q/(BWB TB)截为≤1，再将剩余时间按clock或activeSM×clock预测；连线表示同GPU两规则的MAPE差，非误差条/置信区间。R100 die-local read参考下4.90% vs21.14%，另paired full-launch retest改变read参考16.887→13.959TB/s将差收窄16.1→2.2pp；不能把校准差解释为硬件本性。"
+    },
+    {
+      "id": "arxiv-2026-self-sampling-gvr-f11",
+      "source_id": "arxiv-2026-self-sampling-gvr",
+      "figure": "F11",
+      "physical_page": 16,
+      "asset": "assets/arxiv-2026-self-sampling-gvr-F11.png",
+      "sha256": "6b7803c671cd10fb410185b2e2664d535cc635253c6e4778386bab0da2141bfe",
+      "width": 2400,
+      "height": 1098,
+      "crop_box_pdf_points": [
+        98,
+        94,
+        498,
+        277
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.5/Eq14/AppendixF：AgentX NVFP4 V4Pro GB300 context/generation分离；左81 valid generation pairs匹配拓扑、speculation depth、concurrency，median+6.5%，一generation及一context配置因不稳定排除。另21 valid context configs测得median throughput/GPU+2.7%、P90 TTFT−3.5%。右以各测得generation Q和context a（2.215/2.265 requests/s/GPU），输出长度L，Y=Q/[G+Q/(La)]连续GPU allocation投影；1000 output tok/s/GPU水平线处每user120.9→133.7（+10.6%），非直接测量、允许fractional GPU、不检验request-level latency SLO。"
+    },
+    {
+      "id": "arxiv-2026-self-sampling-gvr-f12",
+      "source_id": "arxiv-2026-self-sampling-gvr",
+      "figure": "F12",
+      "physical_page": 23,
+      "asset": "assets/arxiv-2026-self-sampling-gvr-F12.png",
+      "sha256": "6f9bada2ea918d7fddac3d7b5a86086873720f6206fb2dc7ef359ee64b6471ad",
+      "width": 2256,
+      "height": 1980,
+      "crop_box_pdf_points": [
+        112,
+        94,
+        488,
+        424
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3/Appendix C/F12/Table13：Flash和V3.2 B1024各模型跨行长度平均ρ40.6/42.2%、峰75.1/63.7%；F9 Pro均38.4%。ρ是Qmin/(7.17TB/s×t)非实际DRAM计数；不同K及最长N（Flash262127、V3.2 163775），左扫描固定B右固定N，右one-read dotted为最低参考，GPU kernel time对数。HPC-Ops仅支持K512/2048，故在F12可见而Pro1024 F9无对应。"
     }
   ],
   "sources": {
@@ -19844,7 +19920,7 @@
       "url": "https://arxiv.org/pdf/2612.38217v1",
       "bytes": 838032,
       "sha256": "ef0606ac295040fb314df51bb7493995316a31b02f1cd9cb288a2428fa7a3d29",
-      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F8 reviewed against physical pages; F9–F13 pending. PDF front-page title differs from arXiv abstract metadata, same exact PDF.",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F13 reviewed against physical pages; F13 mixed figure source-only. PDF front-page title differs from arXiv abstract metadata, same exact PDF.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

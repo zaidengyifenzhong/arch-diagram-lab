@@ -22,6 +22,7 @@
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **SelfSamplingGVR F10：跨GPU实测速比和两种模型MAPE**<br>[<img src="../experimental/assets/arxiv-2026-self-sampling-gvr-F10.png" alt="左相对B200四种B/N分组，右四GPU clock与active SM×clock MAPE" width="260">](../experimental/assets/arxiv-2026-self-sampling-gvr-F10.png)<br>[读法](experimental-specialized-performance.md#selfsamplinggvr-f10) · [署名](../experimental/credits-arxiv-2026-self-sampling-gvr.md#selfsamplinggvr-f10) | 实测速比和预测误差分面，注明相对基线、聚合口径、独立硬件参考和配对连接线语义。 |
 | **SelfSamplingGVR F8：边界bin占用CDF和首轮admission CDF**<br>[<img src="../experimental/assets/arxiv-2026-self-sampling-gvr-F8.png" alt="左log候选bin size的4CDF，右3K条件admitted/K分布" width="260">](../experimental/assets/arxiv-2026-self-sampling-gvr-F8.png)<br>[读法](experimental-specialized-performance.md#selfsamplinggvr-f8) · [署名](../experimental/credits-arxiv-2026-self-sampling-gvr.md#selfsamplinggvr-f8) | 并列CDF时明确样本筛选、分母、单位/对数轴、关键资格阈值，并用实际耗时核对局部规模改进。 |
 | **PerfGuard F12：不满足归因及相关性的witness反例**<br>[<img src="../experimental/assets/arxiv-2026-perfguard-F12.png" alt="90% Redis负载，tuning/post-tuning p95柱，右witness-p95散点分面" width="260">](../experimental/assets/arxiv-2026-perfguard-F12.png)<br>[读法](experimental-distributed-verification.md#perfguard-f12) · [署名](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f12) | 反例验证用witness与实际指标的联合散点，明确错误信号/错误动作两种独立干预及断轴。 |
 
