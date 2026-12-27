@@ -6,9 +6,9 @@
 
 [精确PDF](https://arxiv.org/pdf/2612.33453v1) · [版本及 CC BY 4.0 声明](https://arxiv.org/abs/2612.33453v1) · [DOI](https://doi.org/10.48550/arXiv.2612.33453)。14页，1,182,587 字节，SHA-256 `4add2441f9169f4a5d2cdb19178af716ce6eb5df81df230b29f89f00260f5da4`；PDF不随库发布。
 
-[F1](#f1) · [F2](#f2) · [F8](#f8) · [实验轨](../../experimental/credits-arxiv-2026-coordflow.md)。
+[F1](#f1) · [F2](#f2) · [F8](#f8) · [F10](#f10) · [F11](#f11) · [F12](#f12) · [F13](#f13) · [实验轨](../../experimental/credits-arxiv-2026-coordflow.md)。
 
-2026 arXiv v1 预印本，页脚 ACM 模板会议名/DOI 为占位，不作为正式会议归属。当前F1/F2/F8非实验和F3–F7实验已归档；F9–F20尚待后续分批。F9含数据标注且为混合整图，先保留原文链接。
+精确2026 arXiv v1（ACM模板会议名、DOI为占位，非正式发表依据）。F1/F2/F8/F10–13七张非实验已整理；F3–7五张实验已整理，F14–20尚待分批。F9机制及测量数值混合整图，保留原文链接；Algorithm 1为代码/公式，保留原文。
 
 ## F1
 
@@ -51,3 +51,61 @@
 署名：Desen Sun、Sihang Liu. CoordFlow: Taming PCIe Contention Collapse via Time-Shared Link Scheduling for LLM Serving. arXiv 2612.33453v1. DOI: https://doi.org/10.48550/arXiv.2612.33453. Source: https://arxiv.org/pdf/2612.33453v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.33453v1. Complete Figure 8 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.
 
 修改说明：Complete Figure 8 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.
+
+**原文链接补充：** [F9（p5）](https://arxiv.org/pdf/2612.33453v1#page=5) 为机制与测量数值的混合整图，未复制；[Algorithm 1（p6）](https://arxiv.org/pdf/2612.33453v1#page=6) 给出round分解伪代码。
+
+## F10
+
+**非实验图 · 偏斜流量的固定轮转与分块匹配**
+
+![同4个source GPU，两种配对时间排程，Idle灰块与peer目的列](../assets/arxiv-2026-coordflow-F10-674c27301568977e.png)
+
+[原文物理 p6](https://arxiv.org/pdf/2612.33453v1#page=6) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [精选读法](../../docs/design-systems-continued-2.md#case-coordflow)。
+
+§5.1.1：均匀流量同pair速率的循环轮转可达到最忙port负载下界L；不均匀时一round完成取最长pair，短传输等待。以实测独立pair速率b换算chunk时长Q、补齐dummy idle到最忙port负载Lq，再按matching提取round，长传输可分段。图只演示特定四GPU偏斜矩阵，不代表所有port永不空闲；若负载不均或受共享root路径、launch和实际并发带宽限制，还会有空闲。无量化时间坐标。
+
+署名：Desen Sun、Sihang Liu. CoordFlow: Taming PCIe Contention Collapse via Time-Shared Link Scheduling for LLM Serving. arXiv 2612.33453v1. DOI: https://doi.org/10.48550/arXiv.2612.33453. Source: https://arxiv.org/pdf/2612.33453v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.33453v1. Complete Figure 10 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 10 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.
+
+## F11
+
+**非实验图 · 整块host copy与分块后抢占的时间关系**
+
+![GPU计算/等待/collective和PCIe Host copy/Comm两泳道，蓝红依赖箭头](../assets/arxiv-2026-coordflow-F11-db95c3f394f7e53d.png)
+
+[原文物理 p7](https://arxiv.org/pdf/2612.33453v1#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [精选读法](../../docs/design-systems-continued-2.md#case-coordflow)。
+
+§5.2.1：GPU下层collective阻塞下一层；整块异步host copy服务更晚消费者但占住PCIe使集体通信等待。切分成多个descriptor后，优先级高的D2D等当前一个chunk完成即可开始（抢占只在chunk边界），余下host chunks到之后gap恢复。蓝红箭头是不同consumer deadline，不是实际传输时长或DMA取消指令。
+
+署名：Desen Sun、Sihang Liu. CoordFlow: Taming PCIe Contention Collapse via Time-Shared Link Scheduling for LLM Serving. arXiv 2612.33453v1. DOI: https://doi.org/10.48550/arXiv.2612.33453. Source: https://arxiv.org/pdf/2612.33453v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.33453v1. Complete Figure 11 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 11 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.
+
+## F12
+
+**非实验图 · 优先队列、间隙估计、分块与适配判断**
+
+![框架D2D/CPU-GPU、high queue直达PCIe、low queue经adaptive chunk、interval profiler、fitness checker](../assets/arxiv-2026-coordflow-F12-b56cbd06cfade74b.png)
+
+[原文物理 p7](https://arxiv.org/pdf/2612.33453v1#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [精选读法](../../docs/design-systems-continued-2.md#case-coordflow)。
+
+§5.2.1：高优先同步D2D在当前chunk完成后优先，低优先包括H2D/D2H和异步D2D migration；interval profiler估计collective间隙，适配决定发送或延期；过大chunk可能阻塞下一个collective，太小有DMA launch开销。EDF按consumer deadline排序，每间隙有remaining bytes／remaining intervals的最低份额，可覆盖fitness判断；deadline到时残余任务提升为realtime，在消费者kernel前推进。图本身未画这个例外，需正文补足；测量gap的估计不保证实际deadline全部命中。
+
+署名：Desen Sun、Sihang Liu. CoordFlow: Taming PCIe Contention Collapse via Time-Shared Link Scheduling for LLM Serving. arXiv 2612.33453v1. DOI: https://doi.org/10.48550/arXiv.2612.33453. Source: https://arxiv.org/pdf/2612.33453v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.33453v1. Complete Figure 12 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 12 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.
+
+## F13
+
+**非实验图 · 三种隔离／重叠方案的端口和计算并行时间线**
+
+![三面板各In port、GPU、Out port；dispatch peer G1–G3、GPU tile与return；Idle阴影](../assets/arxiv-2026-coordflow-F13-0a9e8805865dd8c7.png)
+
+[原文物理 p8](https://arxiv.org/pdf/2612.33453v1#page=8) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [精选读法](../../docs/design-systems-continued-2.md#case-coordflow)。
+
+§5.2.2：隔离版round→全部compute→return有stage barrier；仅重叠版出阶段并发dispatch且整个dispatch完成后才能计算，return与计算重叠；zero-idle用专用copy engine按conflict-free dispatch round交付数据、逐source completion触发对应expert计算，输出就绪后out端口可stream return，剩余空隙给ready低优先chunk。不同方向端口可独立，但同方向每轮最多一个peer；图仍有初始GPU wait与资源先后约束。横轴是示意顺序而非真实trace，定量对照F7。
+
+署名：Desen Sun、Sihang Liu. CoordFlow: Taming PCIe Contention Collapse via Time-Shared Link Scheduling for LLM Serving. arXiv 2612.33453v1. DOI: https://doi.org/10.48550/arXiv.2612.33453. Source: https://arxiv.org/pdf/2612.33453v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.33453v1. Complete Figure 13 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 13 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.

@@ -132,7 +132,7 @@ F1提供目标阵列的数据流与绑定，F2对照固定位置与随机位置�
 <a id="case-coordflow"></a>
 ## 195. CoordFlow：先画清GPU–Host物理路径，再解释端口时间共享
 
-先对读F1和F2以明确不同拓扑的共享资源，再看F8如何把物理边界变为调度边界。与[实验F3–F7](../experimental/credits-arxiv-2026-coordflow.md)对读。后续F9–F20分批整理；F9同时有机制与数值对照，目前保留原文链接。
+先对读F1和F2以明确不同拓扑的共享资源，再看F8如何把物理边界变为调度边界。与[实验F3–F7](../experimental/credits-arxiv-2026-coordflow.md)对读。再读F10–F13调度机制。[F9（p5）](https://arxiv.org/pdf/2612.33453v1#page=5)同时有机制与数值对照，仅链接；F14–F20实验后续分批整理。
 
 ### F1：三种PCIe连接拓扑及CPU–GPU／GPU–GPU路径
 
@@ -179,5 +179,79 @@ F1提供目标阵列的数据流与绑定，F2对照固定位置与随机位置�
 §4.2：离线profiling端口方向、pair带宽并构造冲突免除round模板；静态模式可固定，动态MoE或迁移产生偏斜矩阵需在线实例化bytes分配。在线high queue承载同步临界D2D，low queue包含host copy及后台D2D；gate对活跃collective排他，interval profiler与adaptive chunk按间隙/截止时间调度，zero-idle依赖每round计算和传输。三个机制是协调策略，不是物理硬件三级pipeline。底部CPU、Host memory、PCIe、GPU是真正目标资源抽象。
 
 **选图建议：** 系统图将软件角色与硬件资源分层，清楚标注offline模板与online动态分配，队列对应不同流及优先级。
+
+</details>
+
+### F9：从同流端口匹配到不同流的互斥（仅 [原文 p5](https://arxiv.org/pdf/2612.33453v1#page=5)）
+
+**先看图：** a中GPU之间的彩色箭头和b中Gate的含义是否相同？2.7/18.1GB/s是否就是所有拓扑的可预测值？
+
+<details><summary>核对答案与读法</summary>
+
+§5.1：a中三个D2D round的matching约束为每个out/in port分别唯一peer；b中因H2D读请求也占out、D2H可阻塞D2D，在线gate对同GPU的两个方向端口实施host copy与collective互斥。二者分别解决同流、跨流问题。图a标注带宽示例并非普适pair速率，实验见F3–F5。原图含机制及带宽数值，仅提供原文链接。
+
+</details>
+
+### F10：偏斜流量的固定轮转与分块匹配
+
+[![同4个source GPU，两种配对时间排程，Idle灰块与peer目的列](../gallery/assets/arxiv-2026-coordflow-F10-674c27301568977e.png)](../gallery/papers/arxiv-2026-coordflow.md#f10)
+
+*样本外原图 · CoordFlow · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-coordflow.md#f10) · [原文](https://arxiv.org/pdf/2612.33453v1#page=6)*
+
+**先看图：** 右图没有灰块是否证明任意流量和拓扑都可完全利用所有PCIe端口？
+
+<details><summary>核对答案与画法</summary>
+
+§5.1.1：均匀流量同pair速率的循环轮转可达到最忙port负载下界L；不均匀时一round完成取最长pair，短传输等待。以实测独立pair速率b换算chunk时长Q、补齐dummy idle到最忙port负载Lq，再按matching提取round，长传输可分段。图只演示特定四GPU偏斜矩阵，不代表所有port永不空闲；若负载不均或受共享root路径、launch和实际并发带宽限制，还会有空闲。无量化时间坐标。
+
+**选图建议：** 并列同一流量与资源泳道，标明确Idle、peer与round边界；理论下界依赖独立pair rate及端口排他模型，不能把示意长短当实测毫秒。
+
+</details>
+
+### F11：整块host copy与分块后抢占的时间关系
+
+[![GPU计算/等待/collective和PCIe Host copy/Comm两泳道，蓝红依赖箭头](../gallery/assets/arxiv-2026-coordflow-F11-db95c3f394f7e53d.png)](../gallery/papers/arxiv-2026-coordflow.md#f11)
+
+*样本外原图 · CoordFlow · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-coordflow.md#f11) · [原文](https://arxiv.org/pdf/2612.33453v1#page=7)*
+
+**先看图：** Early stop host copy是否允许硬件中途暂停一个在飞DMA descriptor？
+
+<details><summary>核对答案与画法</summary>
+
+§5.2.1：GPU下层collective阻塞下一层；整块异步host copy服务更晚消费者但占住PCIe使集体通信等待。切分成多个descriptor后，优先级高的D2D等当前一个chunk完成即可开始（抢占只在chunk边界），余下host chunks到之后gap恢复。蓝红箭头是不同consumer deadline，不是实际传输时长或DMA取消指令。
+
+**选图建议：** 示意调度图用独立GPU/PCIe泳道，标明消费者依赖与抢占粒度，尤其注明当前descriptor不可抢占。
+
+</details>
+
+### F12：优先队列、间隙估计、分块与适配判断
+
+[![框架D2D/CPU-GPU、high queue直达PCIe、low queue经adaptive chunk、interval profiler、fitness checker](../gallery/assets/arxiv-2026-coordflow-F12-b56cbd06cfade74b.png)](../gallery/papers/arxiv-2026-coordflow.md#f12)
+
+*样本外原图 · CoordFlow · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-coordflow.md#f12) · [原文](https://arxiv.org/pdf/2612.33453v1#page=7)*
+
+**先看图：** low queue能否被持续高优先级请求无限饿死？适配判断是否等于实际完成时间保证？
+
+<details><summary>核对答案与画法</summary>
+
+§5.2.1：高优先同步D2D在当前chunk完成后优先，低优先包括H2D/D2H和异步D2D migration；interval profiler估计collective间隙，适配决定发送或延期；过大chunk可能阻塞下一个collective，太小有DMA launch开销。EDF按consumer deadline排序，每间隙有remaining bytes／remaining intervals的最低份额，可覆盖fitness判断；deadline到时残余任务提升为realtime，在消费者kernel前推进。图本身未画这个例外，需正文补足；测量gap的估计不保证实际deadline全部命中。
+
+**选图建议：** 队列流程图把测量反馈、fit/不fit分支与截止期例外分开；明确图中省略的防饥饿策略，以免误读绝对优先级。
+
+</details>
+
+### F13：三种隔离／重叠方案的端口和计算并行时间线
+
+[![三面板各In port、GPU、Out port；dispatch peer G1–G3、GPU tile与return；Idle阴影](../gallery/assets/arxiv-2026-coordflow-F13-0a9e8805865dd8c7.png)](../gallery/papers/arxiv-2026-coordflow.md#f13)
+
+*样本外原图 · CoordFlow · 物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-coordflow.md#f13) · [原文](https://arxiv.org/pdf/2612.33453v1#page=8)*
+
+**先看图：** Zero-idle 是否完全消除了GPU wait？in和out能否在同一方向叠加多peer？
+
+<details><summary>核对答案与画法</summary>
+
+§5.2.2：隔离版round→全部compute→return有stage barrier；仅重叠版出阶段并发dispatch且整个dispatch完成后才能计算，return与计算重叠；zero-idle用专用copy engine按conflict-free dispatch round交付数据、逐source completion触发对应expert计算，输出就绪后out端口可stream return，剩余空隙给ready低优先chunk。不同方向端口可独立，但同方向每轮最多一个peer；图仍有初始GPU wait与资源先后约束。横轴是示意顺序而非真实trace，定量对照F7。
+
+**选图建议：** 拆开入向端口、GPU SM与出向端口，显式画生产者完成和消费者启动，三方案用相同任务规模示意；保留未消除的等待。
 
 </details>

@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**169篇 / 633个非实验图示条目（630个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**169篇 / 637个非实验图示条目（634个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -894,6 +894,6 @@ EDA工具与电路设计表示 · 物理反馈驱动的芯片宏单元布局生�
 [![PE坐标、B各元素、Input SRAM送A、累加方向向下、C写回Accumulator SRAM](assets/arxiv-2026-endure-F1-bc6fa748a6480268.png)](papers/arxiv-2026-endure.md#f1)
 
 ## [CoordFlow](papers/arxiv-2026-coordflow.md)
-互连、网络接口与数据通路 · 多GPU PCIe拓扑、端口互斥及LLM推理通信调度 · 3张
+互连、网络接口与数据通路 · 多GPU PCIe拓扑、端口互斥及LLM推理通信调度 · 7张
 
 [![PIX单级共享switch、PXB多switch、NODE不同host bridge；橙/蓝分流](assets/arxiv-2026-coordflow-F1-662c6e3ae436ecb2.png)](papers/arxiv-2026-coordflow.md#f1)

@@ -633,7 +633,11 @@
     "arxiv-2026-endure-F3-001abf2790cd485e",
     "arxiv-2026-coordflow-F1-662c6e3ae436ecb2",
     "arxiv-2026-coordflow-F2-5ac9aaef583c6b6c",
-    "arxiv-2026-coordflow-F8-8bc7f15f8da058f3"
+    "arxiv-2026-coordflow-F8-8bc7f15f8da058f3",
+    "arxiv-2026-coordflow-F10-674c27301568977e",
+    "arxiv-2026-coordflow-F11-db95c3f394f7e53d",
+    "arxiv-2026-coordflow-F12-b56cbd06cfade74b",
+    "arxiv-2026-coordflow-F13-0a9e8805865dd8c7"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -673,8 +677,8 @@
   ],
   "coverage": {
     "papers": 169,
-    "entries": 633,
-    "original_figure_entries": 630,
+    "entries": 637,
+    "original_figure_entries": 634,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1814,7 +1818,11 @@
       "figure_numbers": [
         1,
         2,
-        8
+        8,
+        10,
+        11,
+        12,
+        13
       ]
     }
   ]
