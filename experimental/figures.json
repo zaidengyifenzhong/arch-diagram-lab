@@ -19615,6 +19615,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.3.3/F19：Qwen3-235B NarrativeQA、16 GB200。标签为引擎数量×(attention并行方式,MoE并行方式)，4×(TP4,EP4)用4个4 GPU引擎。a和b的吞吐分母不同：input vs output tokens/s。c/d由torch profiler取每DP group一个rank的每请求kernel时间，不是全机架求和或端到端时间；图注未定义箱须具体分位数。TP1相比TP4的attention时间长3.5–4×；EP16 token exchange约2倍于tray内，不能据此说所有decode情形wide-EP差。多副本缓存复用与并行度也共同影响TTFT。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f20",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F20",
+      "physical_page": 22,
+      "asset": "assets/arxiv-2026-starinfer-F20.png",
+      "sha256": "80d11e642fbc4cc1edd138732bf5a35baca87dfe77bb418e9f4a59925268af6e",
+      "width": 1452,
+      "height": 684,
+      "crop_box_pdf_points": [
+        317,
+        111,
+        559,
+        225
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "补充§B/F20：分布是请求输入/输出token长度而非系统延迟。统一用Kimi K3 token计数；NarrativeQA、Mooncake、Claude Code取一个Kimi K3 rate point的预热和测量请求；SWE-bench Pro为重放Codex轨迹每请求。文中NarrativeQA/Claude Code/SWE-bench Pro大多20k–130k输入，Mooncake约一半输入<10k，后两agent负载输出限64，请求数CDF不是累计token量。平均NarrativeQA 12来自正文，非由一个中位数代替平均；不据此比较架构速度。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f21",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F21",
+      "physical_page": 23,
+      "asset": "assets/arxiv-2026-starinfer-F21.png",
+      "sha256": "d430700557fce20fd114aedb0d85bfb014d390919c3a8d6752c2574d649228e3",
+      "width": 1464,
+      "height": 558,
+      "crop_box_pdf_points": [
+        53,
+        72,
+        297,
+        165
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "补充§B/F21：Poisson会话到达下的路由模拟，对比fewest-outstanding load balance与同会话sticky；(a)(b) base rate，marker size表示4/8/16副本。(a) load balance重复KV 29–97%，sticky≤17%；(b) 16副本时若干trace最忙副本达均值1.2–1.4×。(c) 两种策略都关prefix reuse以隔离路由，8副本、五种arrival seed的均值±标准差；纵轴sticky/LB TPOT并非ms，Claude Code中等负载可到1.36×。不能把重复减少视为实际硬件绝对性能提升或将误差棒当CI。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f22",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F22",
+      "physical_page": 23,
+      "asset": "assets/arxiv-2026-starinfer-F22.png",
+      "sha256": "b1e5512b08d596a6a8567e15304c16957673793f0e150526f89b1b0d2a69421d",
+      "width": 1464,
+      "height": 552,
+      "crop_box_pdf_points": [
+        53,
+        228,
+        297,
+        320
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "补充§B/F22：DeepSeek-V3.2 NarrativeQA、16 GB200 3P1D，三系统均无host memory；StarInfer保持全权重驻留，不跨副本取cache，local LRU，取消chunking。TTFT、吞吐介于两个基线之间，生成每token时间相近，因此提供“收益并非仅基础引擎更快”的对照，不证明整个引擎完全等价或隔离每个新机制。F15双方都有125GB host缓存，实验条件不同不可无说明拼接。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f23",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F23",
+      "physical_page": 23,
+      "asset": "assets/arxiv-2026-starinfer-F23.png",
+      "sha256": "fce5b60eab353156916ae10c3baa2a624cfd0415def36d1b97eed4559d4dc8dd",
+      "width": 1452,
+      "height": 558,
+      "crop_box_pdf_points": [
+        317,
+        72,
+        559,
+        165
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "补充§B/F23：DeepSeek-V3.2 L-Eval、GB200 NVL16平台，1至3个prefill共享1个decode；文中StarInfer在平均TTFT≤1.1s可持续13/36/48 req/s，对vLLM 8/16/18 req/s。图横轴是token/s非上述req/s；不同图面横轴最大值不同。普通LB使vLLM hit ratio 81→73%，prefix-aware可恢复但3P1D因共享decode延迟而不再扩展；StarInfer还把短tail送decode。不能称纯硬件强/弱扩展、也不是各副本无限独立。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f24",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F24",
+      "physical_page": 23,
+      "asset": "assets/arxiv-2026-starinfer-F24.png",
+      "sha256": "462e566ee35ca303277dc12099e74b533809c8b6b668e8a1854daedd4d09ec7f",
+      "width": 1452,
+      "height": 648,
+      "crop_box_pdf_points": [
+        317,
+        230,
+        559,
+        338
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "补充§B/F24：48-layer K3 TP4 B300。(a) partial prefill每forward fetch10层，点是单步weight wait占forward时间比例，包括serving steps与isolated spans；L-Eval服务合计仅0.6% prefill GPU时间等weights，因为各步长短/时长不同。(b) decode跑16 requests，每250ms送一个span，两次run/size及均值；32–512 tokens使TPOT增5–23%，虚线64-token阈值，不是左图1K虚线同单位的边界或普适最优。短span计算不足以隐藏fetch，但送太多至decode又抢占其计算。"
     }
   ],
   "sources": {

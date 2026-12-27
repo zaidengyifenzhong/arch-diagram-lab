@@ -38,3 +38,8 @@
 | StarInfer F17：给定TTFT目标的host memory容量—goodput | 容量扫描应写清固定SLO与goodput筛选规则，同时保留真实横轴单位、各方法平台和未达目标的情况；不要把平均SLO宣称为每请求保证。 | [StarInfer F17](experimental-inference-serving-continued.md#starinfer-f17) |
 | StarInfer F18：跨副本fetch、驱逐、路由阈值及驻留比例的成组消融 | 把不同机制消融与参数扫描分行，成对画TTFT/TPOT、归一收益/绝对等待占比，标清工作负载及固定请求率；避免把归一值当时间、把折中参数当通用最优。 | [StarInfer F18](experimental-inference-serving-continued.md#starinfer-f18) |
 | StarInfer F19：部署并行度组合的端到端和GPU核时间对读 | 以相同硬件总数比较多个并行部署，用端到端曲线加核时间分布解释机制，标题写明输入/输出、每rank或每group的统计口径，勿把两个箱图直接拼成请求耗时。 | [StarInfer F19](experimental-inference-serving-continued.md#starinfer-f19) |
+| StarInfer F20：宏基准输入与输出长度CDF | 用同一请求计数分母将输入与输出长度分别分面，在长尾时采用log-x；标明tokenizer、选取负载和截断，和实际测得的请求延迟分开。 | [StarInfer F20](experimental-inference-serving-continued.md#starinfer-f20) |
+| StarInfer F21：缓存冗余、路由负载不均和decode代价 | 将重复率与负载不均放在同一二维散点，分别扫描副本数和负载；独立控制是否复用，并说明模拟、种子、归一基准和误差棒。 | [StarInfer F21](experimental-inference-serving-continued.md#starinfer-f21) |
+| StarInfer F22：移除GPU池化后基础引擎的对照 | 新系统与基线比时可加关闭整组创新机制的对照，固定硬件与存储预算；同时展示pre/decode指标，避免把框架实现差异伪装成全部机制收益。 | [StarInfer F22](experimental-inference-serving-continued.md#starinfer-f22) |
+| StarInfer F23：共享decode条件下prefill副本扩展 | 扩展实验用三面板和同一延迟阈值，标清共享瓶颈、伸缩资源和请求率/吞吐口径，报告不扩展的对照与原因。 | [StarInfer F23](experimental-inference-serving-continued.md#starinfer-f23) |
+| StarInfer F24：短prefill span的权重等待与decode慢化折中 | 用左图散点保留每步波动、右图均值与重复点展示另一侧代价；标明每步与全程分母不同，阈值应对应政策而非声称普适最优。 | [StarInfer F24](experimental-inference-serving-continued.md#starinfer-f24) |

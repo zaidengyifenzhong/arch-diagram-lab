@@ -628,3 +628,98 @@
 **数据 → 画法：** 以相同硬件总数比较多个并行部署，用端到端曲线加核时间分布解释机制，标题写明输入/输出、每rank或每group的统计口径，勿把两个箱图直接拼成请求耗时。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
 
 </details>
+
+<a id="starinfer-f20"></a>
+## 原图卡：StarInfer F20：宏基准输入与输出长度CDF
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两个log-x累计请求比例，ISL与OSL，四负载](../experimental/assets/arxiv-2026-starinfer-F20.png)](../experimental/assets/arxiv-2026-starinfer-F20.png)
+
+**F20，物理 p22，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f20) · [原文](https://arxiv.org/pdf/2612.35240v1#page=22)。
+
+**先看图：** 曲线更靠右是否表示系统更慢？NarrativeQA的12-token均值能从CDF的阶跃直接读出吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+补充§B/F20：分布是请求输入/输出token长度而非系统延迟。统一用Kimi K3 token计数；NarrativeQA、Mooncake、Claude Code取一个Kimi K3 rate point的预热和测量请求；SWE-bench Pro为重放Codex轨迹每请求。文中NarrativeQA/Claude Code/SWE-bench Pro大多20k–130k输入，Mooncake约一半输入<10k，后两agent负载输出限64，请求数CDF不是累计token量。平均NarrativeQA 12来自正文，非由一个中位数代替平均；不据此比较架构速度。
+
+**数据 → 画法：** 用同一请求计数分母将输入与输出长度分别分面，在长尾时采用log-x；标明tokenizer、选取负载和截断，和实际测得的请求延迟分开。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f21"></a>
+## 原图卡：StarInfer F21：缓存冗余、路由负载不均和decode代价
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![(a) 重复KV与max/mean load散点含尺寸，(b) 副本数扫描，(c) sticky/LB TPOT均值±标准差](../experimental/assets/arxiv-2026-starinfer-F21.png)](../experimental/assets/arxiv-2026-starinfer-F21.png)
+
+**F21，物理 p23，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f21) · [原文](https://arxiv.org/pdf/2612.35240v1#page=23)。
+
+**先看图：** sticky是否减少重复又同时降低最大副本负载？(c)是在打开prefix reuse的同一实验吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+补充§B/F21：Poisson会话到达下的路由模拟，对比fewest-outstanding load balance与同会话sticky；(a)(b) base rate，marker size表示4/8/16副本。(a) load balance重复KV 29–97%，sticky≤17%；(b) 16副本时若干trace最忙副本达均值1.2–1.4×。(c) 两种策略都关prefix reuse以隔离路由，8副本、五种arrival seed的均值±标准差；纵轴sticky/LB TPOT并非ms，Claude Code中等负载可到1.36×。不能把重复减少视为实际硬件绝对性能提升或将误差棒当CI。
+
+**数据 → 画法：** 将重复率与负载不均放在同一二维散点，分别扫描副本数和负载；独立控制是否复用，并说明模拟、种子、归一基准和误差棒。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f22"></a>
+## 原图卡：StarInfer F22：移除GPU池化后基础引擎的对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三引擎两面板，平均TTFT与每输出token时间相对吞吐](../experimental/assets/arxiv-2026-starinfer-F22.png)](../experimental/assets/arxiv-2026-starinfer-F22.png)
+
+**F22，物理 p23，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f22) · [原文](https://arxiv.org/pdf/2612.35240v1#page=23)。
+
+**先看图：** F22是否证明StarInfer的base engine本身比所有对手快？与F15能否直接叠成一张曲线？
+
+<details><summary>核对答案与选图建议</summary>
+
+补充§B/F22：DeepSeek-V3.2 NarrativeQA、16 GB200 3P1D，三系统均无host memory；StarInfer保持全权重驻留，不跨副本取cache，local LRU，取消chunking。TTFT、吞吐介于两个基线之间，生成每token时间相近，因此提供“收益并非仅基础引擎更快”的对照，不证明整个引擎完全等价或隔离每个新机制。F15双方都有125GB host缓存，实验条件不同不可无说明拼接。
+
+**数据 → 画法：** 新系统与基线比时可加关闭整组创新机制的对照，固定硬件与存储预算；同时展示pre/decode指标，避免把框架实现差异伪装成全部机制收益。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f23"></a>
+## 原图卡：StarInfer F23：共享decode条件下prefill副本扩展
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三面板1P1D、2P1D、3P1D，平均TTFT—token/s曲线，vLLM前缀感知仅2/3P1D](../experimental/assets/arxiv-2026-starinfer-F23.png)](../experimental/assets/arxiv-2026-starinfer-F23.png)
+
+**F23，物理 p23，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f23) · [原文](https://arxiv.org/pdf/2612.35240v1#page=23)。
+
+**先看图：** 添加一个prefill副本是否必然近线性提高所有系统吞吐？红线恢复hit ratio就能继续扩展吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+补充§B/F23：DeepSeek-V3.2 L-Eval、GB200 NVL16平台，1至3个prefill共享1个decode；文中StarInfer在平均TTFT≤1.1s可持续13/36/48 req/s，对vLLM 8/16/18 req/s。图横轴是token/s非上述req/s；不同图面横轴最大值不同。普通LB使vLLM hit ratio 81→73%，prefix-aware可恢复但3P1D因共享decode延迟而不再扩展；StarInfer还把短tail送decode。不能称纯硬件强/弱扩展、也不是各副本无限独立。
+
+**数据 → 画法：** 扩展实验用三面板和同一延迟阈值，标清共享瓶颈、伸缩资源和请求率/吞吐口径，报告不扩展的对照与原因。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f24"></a>
+## 原图卡：StarInfer F24：短prefill span的权重等待与decode慢化折中
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两面板prefill步token数与权重等待份额、送decode span与TPOT slowdown，散点/均值](../experimental/assets/arxiv-2026-starinfer-F24.png)](../experimental/assets/arxiv-2026-starinfer-F24.png)
+
+**F24，物理 p23，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f24) · [原文](https://arxiv.org/pdf/2612.35240v1#page=23)。
+
+**先看图：** 左图50%是半数请求卡住还是一次forward时间份额？64-token路由阈值是否由图唯一决定？
+
+<details><summary>核对答案与选图建议</summary>
+
+补充§B/F24：48-layer K3 TP4 B300。(a) partial prefill每forward fetch10层，点是单步weight wait占forward时间比例，包括serving steps与isolated spans；L-Eval服务合计仅0.6% prefill GPU时间等weights，因为各步长短/时长不同。(b) decode跑16 requests，每250ms送一个span，两次run/size及均值；32–512 tokens使TPOT增5–23%，虚线64-token阈值，不是左图1K虚线同单位的边界或普适最优。短span计算不足以隐藏fetch，但送太多至decode又抢占其计算。
+
+**数据 → 画法：** 用左图散点保留每步波动、右图均值与重复点展示另一侧代价；标明每步与全程分母不同，阈值应对应政策而非声称普适最优。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
+
+</details>
