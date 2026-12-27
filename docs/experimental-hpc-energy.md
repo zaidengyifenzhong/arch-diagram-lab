@@ -308,3 +308,250 @@
 **数据 → 画法：** 把计算密集与内存密集曲线分别展示，标成本函数是能效还是任务能量，后者需用实际应用数据。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
 
 </details>
+
+<a id="gracemn5-f18"></a>
+## 原图卡：Grace MN5 F18：Alya强扩展、反转与等核比较
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![8–32节点运行时间双log轴，两个各自8节点基准理想线](../experimental/assets/arxiv-2026-grace-mn5-F18.png)](../experimental/assets/arxiv-2026-grace-mn5-F18.png)
+
+**F18，物理 p20，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f18) · [原文](https://arxiv.org/pdf/2612.39342v1#page=20)。
+
+**先看图：** 8节点时NGP更快，32节点是否仍更快？理想线是否共用一个基准？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.5/4.2.1：Alya固定问题，从8而非1节点开始。各理想线基于各自8节点实测T8×8/n；8节点NGP快1.85倍，32节点自身加速NGP1.78、GPP4.08，故NGP反而慢约1.24倍。等节点数并非等核（144 vs112），21 NGP与27 GPP都3024核，NGP仍慢1.18倍；27节点NGP运行波动大。3次无仪器运行中位数、min–max。
+
+**数据 → 画法：** 强扩展图同时画真实时间和各自基线理想趋势，标固定问题与起始资源，跨机器再补等核对照。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f19"></a>
+## 原图卡：Grace MN5 F19：Alya强扩展的三种效率指标
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三种效率颜色，实线NGP、虚线GPP，纵轴从.2起](../experimental/assets/arxiv-2026-grace-mn5-F19.png)](../experimental/assets/arxiv-2026-grace-mn5-F19.png)
+
+**F19，物理 p20，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f19) · [原文](https://arxiv.org/pdf/2612.39342v1#page=20)。
+
+**先看图：** 哪项解释F18反转？计算可扩展性大于1是否是错误？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.4/F1 与§4.2.1：LB和CompScal两平台走势近，计算可扩展性>1允许（总useful time下降，如缓存收益）。NGP通信效率.79→.32，GPP .92→.87（8→32节点）。Comm=max_p U_p/T，含通信与进程依赖；与F9/F10小消息特征一致但不单独证明网络瓶颈因果。这里是TALP另组运行，纵轴截断.2、线型表示平台，与F18虚线意义不同。
+
+**数据 → 画法：** 同轴画定义相容的效率分量并标统一理想值1；从定义树解释>1及线型，别把每个指标当百分比时间份额。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f20"></a>
+## 原图卡：Grace MN5 F20：Alya任务能量与能量延迟积
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![能量MJ线与EDP GJ·s柱双纵轴，8–32节点](../experimental/assets/arxiv-2026-grace-mn5-F20.png)](../experimental/assets/arxiv-2026-grace-mn5-F20.png)
+
+**F20，物理 p21，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f20) · [原文](https://arxiv.org/pdf/2612.39342v1#page=21)。
+
+**先看图：** 32节点NGP能量更低是否也有更低EDP？这个图能直接读出每节点W吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.3/3.5/4.2.1：左轴全作业energy to solution（MJ），右轴EDP=E×T（GJ·s）。32节点NGP能量仍低，EDP却1436 vs GPP1309，速度劣势抵消。正文另述536–562W vs875–918W并引用F20，但图本身不直接画节点W。27节点GPP异常波动与通信效率.59–.90相关；EDP由EAR作业配套T计算，不能把F18无仪器中位数直接乘此能量。
+
+**数据 → 画法：** 异单位双轴用线/柱、轴标签明确编码；如果重点是比较两个指标的最优配置，可拆上下分面。记得报告对应作业时间。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f21"></a>
+## 原图卡：Grace MN5 F21：GROMACS强扩展与单节点参考
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![1–32节点两平台运行时间及各自理想线](../experimental/assets/arxiv-2026-grace-mn5-F21.png)](../experimental/assets/arxiv-2026-grace-mn5-F21.png)
+
+**F21，物理 p22，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f21) · [原文](https://arxiv.org/pdf/2612.39342v1#page=22)。
+
+**先看图：** 1节点两边接近是否表示32节点性能相等？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2.2，GCC两平台，固定问题，32节点自身加速24.02（GPP）、12.95（NGP），分别75%、41%强扩展效率；GPP比NGP快1.88倍，等3024核时差2.10倍。4节点GPP波动SD约245s，图条仍是min–max不是SD。F30(b)说明单节点接近依赖GCC。
+
+**数据 → 画法：** 从单节点绝对时间出发画各自理想参考，附自加速和跨平台绝对加速的不同分母。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f22"></a>
+## 原图卡：Grace MN5 F22：GROMACS三种效率指标与局部波动
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![负载平衡、通信效率、计算可扩展性，实/虚线平台，轴从.5起](../experimental/assets/arxiv-2026-grace-mn5-F22.png)](../experimental/assets/arxiv-2026-grace-mn5-F22.png)
+
+**F22，物理 p22，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f22) · [原文](https://arxiv.org/pdf/2612.39342v1#page=22)。
+
+**先看图：** 2、4节点GPP负载平衡较低是否说明NGP在全部规模扩展更好？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2.2：NGP LB始终不低于GPP；16节点后通信效率NGP比GPP低.09–.21，解释整体扩展差距。GPP 2/4节点LB及2节点计算可扩展性偏低与运行波动相符，非稳定规律。TALP测量是另组作业；注意纵轴从.5起，与F19的.2不同。
+
+**数据 → 画法：** 跨应用比较分量曲线应统一纵轴范围或明确不同起点；不能只按局部一项指标排名，结合总运行时间。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f23"></a>
+## 原图卡：Grace MN5 F23：GROMACS能量与EDP的最优点不同
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![任务能量MJ折线和EDP GJ·s柱，1–32节点](../experimental/assets/arxiv-2026-grace-mn5-F23.png)](../experimental/assets/arxiv-2026-grace-mn5-F23.png)
+
+**F23，物理 p23，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f23) · [原文](https://arxiv.org/pdf/2612.39342v1#page=23)。
+
+**先看图：** 哪边能量较低？更低EDP的机器是否一定能量也最低？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2.2：NGP任务能量整体较低，27节点几乎相等；GPP 8节点能量局部最低4.78MJ，8节点EDP 3.26 vs NGP4.93 GJ·s，从8节点起GPP EDP更好，最低在27节点。节点功率与任务能量不同，EDP使用同一EAR作业时间；论文正文报告EDP SD最大4.84 GJ·s，图带min–max。
+
+**数据 → 画法：** 同图对齐节点数和两指标，标清各自单位和优化目标；一条曲线最低点不代表另一指标最低点。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f24"></a>
+## 原图卡：Grace MN5 F24：OpenFOAM单节点优势与规模反转
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![1–32节点时间和理想强扩展双log折线](../experimental/assets/arxiv-2026-grace-mn5-F24.png)](../experimental/assets/arxiv-2026-grace-mn5-F24.png)
+
+**F24，物理 p23，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f24) · [原文](https://arxiv.org/pdf/2612.39342v1#page=23)。
+
+**先看图：** 单节点2.10倍优势为何满规模反转？理想扩展可以超过吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2.3：GCC运行，NGP单节点快2.10倍，32节点自身加速11.6，GPP32.84（略超理想32）所以GPP最终快1.34倍；21节点两平台接近。超线性不自动等于测量错误，可由计算可扩展性变化解释，见F25。
+
+**数据 → 画法：** 画各平台各自理想线和实际曲线交点，强调这是同一问题的强扩展，不是倍增工作量的弱扩展。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f25"></a>
+## 原图卡：Grace MN5 F25：OpenFOAM通信效率下降与超线性
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三个TALP效率随节点数变化，实线NGP、虚线GPP](../experimental/assets/arxiv-2026-grace-mn5-F25.png)](../experimental/assets/arxiv-2026-grace-mn5-F25.png)
+
+**F25，物理 p23，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f25) · [原文](https://arxiv.org/pdf/2612.39342v1#page=23)。
+
+**先看图：** 通信效率为.25是否表示恰有75%时间用于网络通信？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.4/4.2.3：NGP Comm .91→.25，GPP32节点.61；CompScal两边>1且GPP更高，可解释F24超线性。Comm=max(U)/T覆盖通信和依赖造成的等待，不是网络计时；LB与Comm相乘是并行效率，计算可扩展性另乘，不把三项相加。
+
+**数据 → 画法：** 分量与总指标用图F1定义树配套，明确理想参考；一个效率因子不等于互斥时间占比。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f26"></a>
+## 原图卡：Grace MN5 F26：OpenFOAM任务能量与延迟积的尺度取舍
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![同一节点数，左轴能量MJ，右轴EDP GJ·s双编码](../experimental/assets/arxiv-2026-grace-mn5-F26.png)](../experimental/assets/arxiv-2026-grace-mn5-F26.png)
+
+**F26，物理 p24，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f26) · [原文](https://arxiv.org/pdf/2612.39342v1#page=24)。
+
+**先看图：** 32节点仍应选NGP吗？单节点优势的七倍指能量还是EDP？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2.3：NGP节点功率约570W、GPP约930W；GPP近似理想扩展使总任务能量近乎不变，NGP能量随规模增长，32节点差距很小。单节点NGP约七倍更低的是EDP，结合更低功率与更短时间；32节点GPP EDP.24 vs NGP.32 GJ·s。指标上不同的最佳选择取决于用户强调时间还是能量。
+
+**数据 → 画法：** 绘制绝对任务能量与EDP时分别标优化方向，双轴颜色与平台一致但编码分开；不得用两根不同轴的高度比直接换算。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f27"></a>
+## 原图卡：Grace MN5 F27：Quantum ESPRESSO扩展饱和与退化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两平台1–32节点执行时间和理想线，双log轴](../experimental/assets/arxiv-2026-grace-mn5-F27.png)](../experimental/assets/arxiv-2026-grace-mn5-F27.png)
+
+**F27，物理 p24，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f27) · [原文](https://arxiv.org/pdf/2612.39342v1#page=24)。
+
+**先看图：** 是否增加节点总能缩短时间？32节点比最快节点有何不同？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2.4：NGP单节点快1.70倍；NGP最短时间在8节点、GPP在16节点，之后反而变慢；32节点自身加速2.42和4.46，GPP仅快1.08倍。不同于前三例，二者都扩展差，应把最快节点与最大资源点分开。
+
+**数据 → 画法：** 扫描要保留饱和后退化点并标最小时间，而非止于单调增长区域；理想线仅参考。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f28"></a>
+## 原图卡：Grace MN5 F28：Quantum ESPRESSO负载平衡成为主要限制
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三种TALP效率随节点数变化，颜色分指标、线型分平台](../experimental/assets/arxiv-2026-grace-mn5-F28.png)](../experimental/assets/arxiv-2026-grace-mn5-F28.png)
+
+**F28，物理 p24，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f28) · [原文](https://arxiv.org/pdf/2612.39342v1#page=24)。
+
+**先看图：** 从F19/F22/F25能直接得出所有HPC程序瓶颈都是通信吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2.4/F28反例：两平台负载平衡32节点降至约.2，成为主要约束；通信效率也下降且NGP更明显，计算可扩展性随节点数波动。相比其他应用，本例网络不是唯一或主要共同限制。指标来源是TALP独立作业，不把低LB推成硬件有问题。
+
+**数据 → 画法：** 相同定义的跨应用分面能显露反例；先看所有效率项再定位主导约束，并联系F27总时间。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f29"></a>
+## 原图卡：Grace MN5 F29：Quantum ESPRESSO节点规模、任务能量与EDP
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![双轴能源折线、EDP柱，显示超配时总能量上升](../experimental/assets/arxiv-2026-grace-mn5-F29.png)](../experimental/assets/arxiv-2026-grace-mn5-F29.png)
+
+**F29，物理 p25，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f29) · [原文](https://arxiv.org/pdf/2612.39342v1#page=25)。
+
+**先看图：** NGP平均节点功率下降是否意味着32节点任务总能量更小？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2.4：NGP单节点455W降至32节点333W，GPP688–740W；低LB使等待核心功率降低，但节点数增加、总时间不按比例下降，两平台任务能量均增长。NGP每个节点数能源和EDP较低，NGP最低EDP在2节点、GPP在4节点，均早于最快执行节点（F27）。
+
+**数据 → 画法：** 区分每节点功率、全作业能量、最短时间配置及EDP最优配置；给出不同目标的不同选择，别只报最大集群。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>
+
+<a id="gracemn5-f30"></a>
+## 原图卡：Grace MN5 F30：同一应用跨编译器与规模对比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四应用2×2分面，NGP4种、GPP2种编译器，不同平台和线型，双log轴](../experimental/assets/arxiv-2026-grace-mn5-F30.png)](../experimental/assets/arxiv-2026-grace-mn5-F30.png)
+
+**F30，物理 p26，arXiv 2612.39342v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-grace-mn5.md#gracemn5-f30) · [原文](https://arxiv.org/pdf/2612.39342v1#page=26)。
+
+**先看图：** F21单节点GROMACS相近是否对任意编译器都成立？QE缺两条线等于零性能吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2.5：四应用的前面主结果均GCC，F30另比较ACfL/LLVM/NVIDIA及oneAPI。GROMACS GPP oneAPI单节点相对最快NGP LLVM快1.42倍，GCC单节点接近不再成立；NGP NVIDIA 32节点比GCC慢1.56倍。QE的ACfL/LLVM NGP构建失败，并非零或未知时间点补线。32节点GPP oneAPI比GCC快1.42倍，NGP NVIDIA比GCC慢1.40倍。四面板轴范围不同。
+
+**数据 → 画法：** 同应用同输入的编译器对照按平台/编译器双编码，失败构建标为缺测，不把公平的统一编译器基准偷换成各平台最好成绩。 对读 [指标层级](design-specialized-continued.md#case-grace-mn5)。
+
+</details>

@@ -15766,6 +15766,253 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.1.4：NGP低频约4GB/J、最高频约1.85，节点功率126→450W；GPP带宽近不变、功率747→960W，能效约.53→.43。只对STREAM带宽/节点功率，F15 FMA计算能效反而在2GHz峰值。混合负载、运行时间和通信会改变任务能量最优；不可用微基准结论直接设置所有应用频率。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f18",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F18",
+      "physical_page": 20,
+      "asset": "assets/arxiv-2026-grace-mn5-F18.png",
+      "sha256": "5adc9b0ceb631c764d8338a582d58e17e5a7ffaa675732b78409d10c20514433",
+      "width": 1350,
+      "height": 876,
+      "crop_box_pdf_points": [
+        72,
+        560,
+        297,
+        706
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.5/4.2.1：Alya固定问题，从8而非1节点开始。各理想线基于各自8节点实测T8×8/n；8节点NGP快1.85倍，32节点自身加速NGP1.78、GPP4.08，故NGP反而慢约1.24倍。等节点数并非等核（144 vs112），21 NGP与27 GPP都3024核，NGP仍慢1.18倍；27节点NGP运行波动大。3次无仪器运行中位数、min–max。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f19",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F19",
+      "physical_page": 20,
+      "asset": "assets/arxiv-2026-grace-mn5-F19.png",
+      "sha256": "445c21128064856e3f83ed0523349db8e89f19be9276aa75fd73735f1888708f",
+      "width": 1356,
+      "height": 876,
+      "crop_box_pdf_points": [
+        298,
+        560,
+        524,
+        706
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.4/F1 与§4.2.1：LB和CompScal两平台走势近，计算可扩展性>1允许（总useful time下降，如缓存收益）。NGP通信效率.79→.32，GPP .92→.87（8→32节点）。Comm=max_p U_p/T，含通信与进程依赖；与F9/F10小消息特征一致但不单独证明网络瓶颈因果。这里是TALP另组运行，纵轴截断.2、线型表示平台，与F18虚线意义不同。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f20",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F20",
+      "physical_page": 21,
+      "asset": "assets/arxiv-2026-grace-mn5-F20.png",
+      "sha256": "dab02e6bb50804afe6d9e17f8de7292a6f6a337334aa1e45c8a6e6b38e7f3e41",
+      "width": 2712,
+      "height": 1686,
+      "crop_box_pdf_points": [
+        72,
+        241,
+        524,
+        522
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.3/3.5/4.2.1：左轴全作业energy to solution（MJ），右轴EDP=E×T（GJ·s）。32节点NGP能量仍低，EDP却1436 vs GPP1309，速度劣势抵消。正文另述536–562W vs875–918W并引用F20，但图本身不直接画节点W。27节点GPP异常波动与通信效率.59–.90相关；EDP由EAR作业配套T计算，不能把F18无仪器中位数直接乘此能量。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f21",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F21",
+      "physical_page": 22,
+      "asset": "assets/arxiv-2026-grace-mn5-F21.png",
+      "sha256": "950e611bd1451787312a9a58ab9696da85f183e8b4f6685fe7154c47af02db6e",
+      "width": 1350,
+      "height": 870,
+      "crop_box_pdf_points": [
+        72,
+        132,
+        297,
+        277
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2.2，GCC两平台，固定问题，32节点自身加速24.02（GPP）、12.95（NGP），分别75%、41%强扩展效率；GPP比NGP快1.88倍，等3024核时差2.10倍。4节点GPP波动SD约245s，图条仍是min–max不是SD。F30(b)说明单节点接近依赖GCC。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f22",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F22",
+      "physical_page": 22,
+      "asset": "assets/arxiv-2026-grace-mn5-F22.png",
+      "sha256": "4ad949e4ec977b801260314dec772248753eb6f75996b58f35d435d0cf2649f6",
+      "width": 1356,
+      "height": 870,
+      "crop_box_pdf_points": [
+        298,
+        132,
+        524,
+        277
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2.2：NGP LB始终不低于GPP；16节点后通信效率NGP比GPP低.09–.21，解释整体扩展差距。GPP 2/4节点LB及2节点计算可扩展性偏低与运行波动相符，非稳定规律。TALP测量是另组作业；注意纵轴从.5起，与F19的.2不同。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f23",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F23",
+      "physical_page": 23,
+      "asset": "assets/arxiv-2026-grace-mn5-F23.png",
+      "sha256": "90f9683cc37dc162cf3ea52ac4a35c2f5c7bb3fa1f1ff7ea58883bf413c6d4a7",
+      "width": 2712,
+      "height": 1692,
+      "crop_box_pdf_points": [
+        72,
+        68,
+        524,
+        350
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2.2：NGP任务能量整体较低，27节点几乎相等；GPP 8节点能量局部最低4.78MJ，8节点EDP 3.26 vs NGP4.93 GJ·s，从8节点起GPP EDP更好，最低在27节点。节点功率与任务能量不同，EDP使用同一EAR作业时间；论文正文报告EDP SD最大4.84 GJ·s，图带min–max。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f24",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F24",
+      "physical_page": 23,
+      "asset": "assets/arxiv-2026-grace-mn5-F24.png",
+      "sha256": "753d029eed7b75c8309acbf1567b56e524bab3e5f2bf0e5ac838895f72c2ed86",
+      "width": 1350,
+      "height": 870,
+      "crop_box_pdf_points": [
+        72,
+        416,
+        297,
+        561
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2.3：GCC运行，NGP单节点快2.10倍，32节点自身加速11.6，GPP32.84（略超理想32）所以GPP最终快1.34倍；21节点两平台接近。超线性不自动等于测量错误，可由计算可扩展性变化解释，见F25。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f25",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F25",
+      "physical_page": 23,
+      "asset": "assets/arxiv-2026-grace-mn5-F25.png",
+      "sha256": "b7c6530e7bb58dbca4cc37edb8fa1da2a633059847be5534a910f27ef6d3b012",
+      "width": 1356,
+      "height": 870,
+      "crop_box_pdf_points": [
+        298,
+        416,
+        524,
+        561
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.4/4.2.3：NGP Comm .91→.25，GPP32节点.61；CompScal两边>1且GPP更高，可解释F24超线性。Comm=max(U)/T覆盖通信和依赖造成的等待，不是网络计时；LB与Comm相乘是并行效率，计算可扩展性另乘，不把三项相加。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f26",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F26",
+      "physical_page": 24,
+      "asset": "assets/arxiv-2026-grace-mn5-F26.png",
+      "sha256": "165b267c3b71ec91fe6bfd81d68dae8e6cd94f2d8f934e7370b34992ea40e65c",
+      "width": 2712,
+      "height": 1692,
+      "crop_box_pdf_points": [
+        72,
+        68,
+        524,
+        350
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2.3：NGP节点功率约570W、GPP约930W；GPP近似理想扩展使总任务能量近乎不变，NGP能量随规模增长，32节点差距很小。单节点NGP约七倍更低的是EDP，结合更低功率与更短时间；32节点GPP EDP.24 vs NGP.32 GJ·s。指标上不同的最佳选择取决于用户强调时间还是能量。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f27",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F27",
+      "physical_page": 24,
+      "asset": "assets/arxiv-2026-grace-mn5-F27.png",
+      "sha256": "c6b5b1b9e9f5331a285e183082d6439e307ade9aebde7be80d6732072af9bb23",
+      "width": 1350,
+      "height": 864,
+      "crop_box_pdf_points": [
+        72,
+        574,
+        297,
+        718
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2.4：NGP单节点快1.70倍；NGP最短时间在8节点、GPP在16节点，之后反而变慢；32节点自身加速2.42和4.46，GPP仅快1.08倍。不同于前三例，二者都扩展差，应把最快节点与最大资源点分开。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f28",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F28",
+      "physical_page": 24,
+      "asset": "assets/arxiv-2026-grace-mn5-F28.png",
+      "sha256": "ef631389e03c3da5cda6bd2ec40f34a07a51afcfed5eb8b9214342e1e2e156f1",
+      "width": 1356,
+      "height": 864,
+      "crop_box_pdf_points": [
+        298,
+        574,
+        524,
+        718
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2.4/F28反例：两平台负载平衡32节点降至约.2，成为主要约束；通信效率也下降且NGP更明显，计算可扩展性随节点数波动。相比其他应用，本例网络不是唯一或主要共同限制。指标来源是TALP独立作业，不把低LB推成硬件有问题。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f29",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F29",
+      "physical_page": 25,
+      "asset": "assets/arxiv-2026-grace-mn5-F29.png",
+      "sha256": "8dafb9abf597c09eca6f6fa5ab4a505dc783a2db41dceb84fe9fa9a614250468",
+      "width": 2712,
+      "height": 1668,
+      "crop_box_pdf_points": [
+        72,
+        190,
+        524,
+        468
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2.4：NGP单节点455W降至32节点333W，GPP688–740W；低LB使等待核心功率降低，但节点数增加、总时间不按比例下降，两平台任务能量均增长。NGP每个节点数能源和EDP较低，NGP最低EDP在2节点、GPP在4节点，均早于最快执行节点（F27）。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f30",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F30",
+      "physical_page": 26,
+      "asset": "assets/arxiv-2026-grace-mn5-F30.png",
+      "sha256": "0f0c15715716eaf2f26290521a686f29e96138c66af6830777637e8f276ade68",
+      "width": 2712,
+      "height": 1896,
+      "crop_box_pdf_points": [
+        72,
+        267,
+        524,
+        583
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2.5：四应用的前面主结果均GCC，F30另比较ACfL/LLVM/NVIDIA及oneAPI。GROMACS GPP oneAPI单节点相对最快NGP LLVM快1.42倍，GCC单节点接近不再成立；NGP NVIDIA 32节点比GCC慢1.56倍。QE的ACfL/LLVM NGP构建失败，并非零或未知时间点补线。32节点GPP oneAPI比GCC快1.42倍，NGP NVIDIA比GCC慢1.40倍。四面板轴范围不同。"
     }
   ],
   "sources": {
@@ -18405,7 +18652,7 @@
       "url": "https://arxiv.org/pdf/2612.39342v1",
       "bytes": 2633641,
       "sha256": "657d3a8b4d2cb7e7d8b8420ce84a644bf7ef63163e8eeccf6b89060df4ca25e6",
-      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F1–F17 reviewed with captions and §3.3–4.1. F1 depicts POP metric taxonomy referenced by the authors, not a separately credited image; all quantitative figures show author measurements.",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F1–F30 reviewed with captions and §3.3–4.2. F1 depicts POP metric taxonomy referenced by the authors, not a separately credited image; all quantitative figures show author measurements.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

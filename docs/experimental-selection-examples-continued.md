@@ -189,3 +189,16 @@
 | Grace MN5 F15：计算能效与配置频率的最优点 | 同一频率轴并读性能和能效，保留两端非单调现象；若目标是deadline或任务能量，需要另外测应用。 | [GraceMN5 F15](experimental-hpc-energy.md#gracemn5-f15) |
 | Grace MN5 F16：配置频率对主存带宽的影响 | 相同平台不同微基准频率扫描共享配置轴但标各自实测运行频率，理论峰值线注明是带宽而非计算吞吐。 | [GraceMN5 F16](experimental-hpc-energy.md#gracemn5-f16) |
 | Grace MN5 F17：内存能效随配置频率扫描 | 把计算密集与内存密集曲线分别展示，标成本函数是能效还是任务能量，后者需用实际应用数据。 | [GraceMN5 F17](experimental-hpc-energy.md#gracemn5-f17) |
+| Grace MN5 F18：Alya强扩展、反转与等核比较 | 强扩展图同时画真实时间和各自基线理想趋势，标固定问题与起始资源，跨机器再补等核对照。 | [GraceMN5 F18](experimental-hpc-energy.md#gracemn5-f18) |
+| Grace MN5 F19：Alya强扩展的三种效率指标 | 同轴画定义相容的效率分量并标统一理想值1；从定义树解释>1及线型，别把每个指标当百分比时间份额。 | [GraceMN5 F19](experimental-hpc-energy.md#gracemn5-f19) |
+| Grace MN5 F20：Alya任务能量与能量延迟积 | 异单位双轴用线/柱、轴标签明确编码；如果重点是比较两个指标的最优配置，可拆上下分面。记得报告对应作业时间。 | [GraceMN5 F20](experimental-hpc-energy.md#gracemn5-f20) |
+| Grace MN5 F21：GROMACS强扩展与单节点参考 | 从单节点绝对时间出发画各自理想参考，附自加速和跨平台绝对加速的不同分母。 | [GraceMN5 F21](experimental-hpc-energy.md#gracemn5-f21) |
+| Grace MN5 F22：GROMACS三种效率指标与局部波动 | 跨应用比较分量曲线应统一纵轴范围或明确不同起点；不能只按局部一项指标排名，结合总运行时间。 | [GraceMN5 F22](experimental-hpc-energy.md#gracemn5-f22) |
+| Grace MN5 F23：GROMACS能量与EDP的最优点不同 | 同图对齐节点数和两指标，标清各自单位和优化目标；一条曲线最低点不代表另一指标最低点。 | [GraceMN5 F23](experimental-hpc-energy.md#gracemn5-f23) |
+| Grace MN5 F24：OpenFOAM单节点优势与规模反转 | 画各平台各自理想线和实际曲线交点，强调这是同一问题的强扩展，不是倍增工作量的弱扩展。 | [GraceMN5 F24](experimental-hpc-energy.md#gracemn5-f24) |
+| Grace MN5 F25：OpenFOAM通信效率下降与超线性 | 分量与总指标用图F1定义树配套，明确理想参考；一个效率因子不等于互斥时间占比。 | [GraceMN5 F25](experimental-hpc-energy.md#gracemn5-f25) |
+| Grace MN5 F26：OpenFOAM任务能量与延迟积的尺度取舍 | 绘制绝对任务能量与EDP时分别标优化方向，双轴颜色与平台一致但编码分开；不得用两根不同轴的高度比直接换算。 | [GraceMN5 F26](experimental-hpc-energy.md#gracemn5-f26) |
+| Grace MN5 F27：Quantum ESPRESSO扩展饱和与退化 | 扫描要保留饱和后退化点并标最小时间，而非止于单调增长区域；理想线仅参考。 | [GraceMN5 F27](experimental-hpc-energy.md#gracemn5-f27) |
+| Grace MN5 F28：Quantum ESPRESSO负载平衡成为主要限制 | 相同定义的跨应用分面能显露反例；先看所有效率项再定位主导约束，并联系F27总时间。 | [GraceMN5 F28](experimental-hpc-energy.md#gracemn5-f28) |
+| Grace MN5 F29：Quantum ESPRESSO节点规模、任务能量与EDP | 区分每节点功率、全作业能量、最短时间配置及EDP最优配置；给出不同目标的不同选择，别只报最大集群。 | [GraceMN5 F29](experimental-hpc-energy.md#gracemn5-f29) |
+| Grace MN5 F30：同一应用跨编译器与规模对比 | 同应用同输入的编译器对照按平台/编译器双编码，失败构建标为缺测，不把公平的统一编译器基准偷换成各平台最好成绩。 | [GraceMN5 F30](experimental-hpc-energy.md#gracemn5-f30) |
