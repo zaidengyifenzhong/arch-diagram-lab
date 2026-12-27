@@ -13786,6 +13786,102 @@
       "alt_text": "1360问题、8rollout分类、hint/variant校准；在线B8 G8原组保留，K≤2 extra groups，GRPO丢弃无spread组",
       "source_note": "§III/IV：离线从1360 verified corpus按base policy 8 rollouts分no-pass、mixed、all-pass（partial-only排除），候选hint/variant经仿真及策略校准；0.2–0.7/0.3–0.8为8 rollout平均奖励的启发式校准带，不是完整通过的p。在线B=8问题、G=8 rollout每组，所有plain组按原GRPO规则进入训练，至多K=2 extras同step（每类一槽可转用），总采样最多80次，平均78.4非每步必满；σ=0无更新。仿真reward为所有outputs匹配的周期比例，完整正确需reward1，非形式化等价。",
       "paper_notice": "精确版本一张编号机制图已收录，无编号实验图。表格只链接原文，不重绘。模拟验证奖励是testbench输出周期匹配，不是全输入形式等价或PPA。"
+    },
+    {
+      "id": "arxiv-2026-subcubic-llm-F1-ee22e8c3fcf4f1b4",
+      "asset": "assets/arxiv-2026-subcubic-llm-F1-ee22e8c3fcf4f1b4.png",
+      "paper_id": "arxiv-2026-subcubic-llm",
+      "paper_short": "SubCubicLLM",
+      "paper_title": "Faster Inference and Training of Large Language Models using Strassen-like Matrix Multiplication Algorithms",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "CPU权重预计算与GPU可回收缓冲的系统抽象",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 1224,
+      "height": 1608,
+      "source_url": "https://arxiv.org/pdf/2612.40290v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.40290v1#page=2",
+      "source_version": "arXiv 2612.40290v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Abhinav Jangda. Faster Inference and Training of Large Language Models using Strassen-like Matrix Multiplication Algorithms. arXiv 2612.40290v1. DOI: https://doi.org/10.48550/arXiv.2612.40290. Source: https://arxiv.org/pdf/2612.40290v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.40290v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "B,S request、CPU RAM weights In-Sum、PCIe、GPU HBM weights/KVCache/In-Sums及cubic cutoff",
+      "source_note": "§6：静态weights input sums在CPU预计算，GPU reclaimable HBM缓存可随KV需要grow/shrink，非额外固定大块而降低最大batch/KV。小token数B×S的cubics性能更好，§6.1按rows<128切换，tensor instruction shape因素；图展示分支策略而非正确性错误或实测阈值曲线。CPU数据移动PCIe，megakernel Hide AllReduce/A2A指重叠尝试而非通信成本为0。",
+      "paper_notice": "精确版本七幅编号图中F1/F3–F5非实验，F6/F7实验，F2纯公式原文链接。F5时间单位为tile waves的计划示意，非实机trace。"
+    },
+    {
+      "id": "arxiv-2026-subcubic-llm-F3-cd5555cec6ed474b",
+      "asset": "assets/arxiv-2026-subcubic-llm-F3-cd5555cec6ed474b.png",
+      "paper_id": "arxiv-2026-subcubic-llm",
+      "paper_short": "SubCubicLLM",
+      "paper_title": "Faster Inference and Training of Large Language Models using Strassen-like Matrix Multiplication Algorithms",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "SwiGLU两权重列重排与epilogue融合",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1386,
+      "height": 954,
+      "source_url": "https://arxiv.org/pdf/2612.40290v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.40290v1#page=5",
+      "source_version": "arXiv 2612.40290v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Abhinav Jangda. Faster Inference and Training of Large Language Models using Strassen-like Matrix Multiplication Algorithms. arXiv 2612.40290v1. DOI: https://doi.org/10.48550/arXiv.2612.40290. Source: https://arxiv.org/pdf/2612.40290v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.40290v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Wup/Wgate交错，计算tile在registers，分次搬shared memory，Up×SiLU(Gate)输出",
+      "source_note": "§4.1–4.2：将Wup/Wgate concat的对应ET_N/2列交织，使最终output-sum tile中的up和gate对应值在同一次epilogue迭代搬到SMEM并可本地完成GLU。输入权重重排不是交换语义输出，初始化完成；原图表示register-to-shared和输出布局，非真实执行时长或两倍吞吐。",
+      "paper_notice": "精确版本七幅编号图中F1/F3–F5非实验，F6/F7实验，F2纯公式原文链接。F5时间单位为tile waves的计划示意，非实机trace。"
+    },
+    {
+      "id": "arxiv-2026-subcubic-llm-F4-5e27ad69a966bbe0",
+      "asset": "assets/arxiv-2026-subcubic-llm-F4-5e27ad69a966bbe0.png",
+      "paper_id": "arxiv-2026-subcubic-llm",
+      "paper_short": "SubCubicLLM",
+      "paper_title": "Faster Inference and Training of Large Language Models using Strassen-like Matrix Multiplication Algorithms",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "跨sub-cubic matmul的量化和tile重排",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 3030,
+      "height": 1194,
+      "source_url": "https://arxiv.org/pdf/2612.40290v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.40290v1#page=6",
+      "source_version": "arXiv 2612.40290v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Abhinav Jangda. Faster Inference and Training of Large Language Models using Strassen-like Matrix Multiplication Algorithms. arXiv 2612.40290v1. DOI: https://doi.org/10.48550/arXiv.2612.40290. Source: https://arxiv.org/pdf/2612.40290v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.40290v1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "X行按TM/2重排与量化，M0–M6不同输入-sum tiles及Y的output sums，逆置换映射",
+      "source_note": "§4.3：X按半块行交织，W按半块列交织；最终output-sum tile同时容纳四quarter-matrix对应元素，因此能计算下一次matmul input sums、量化并inverse-permute成正常位置。M0–M6是S-W的七个submatmul任务，不是物理GPU编号；量化需要相应scale范围，非绘图颜色推算具体bytes或cycle。",
+      "paper_notice": "精确版本七幅编号图中F1/F3–F5非实验，F6/F7实验，F2纯公式原文链接。F5时间单位为tile waves的计划示意，非实机trace。"
+    },
+    {
+      "id": "arxiv-2026-subcubic-llm-F5-450a946e6659b3b5",
+      "asset": "assets/arxiv-2026-subcubic-llm-F5-450a946e6659b3b5.png",
+      "paper_id": "arxiv-2026-subcubic-llm",
+      "paper_short": "SubCubicLLM",
+      "paper_title": "Faster Inference and Training of Large Language Models using Strassen-like Matrix Multiplication Algorithms",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "通信专用warp与submatmul tile overlap排程",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 3042,
+      "height": 654,
+      "source_url": "https://arxiv.org/pdf/2612.40290v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.40290v1#page=7",
+      "source_version": "arXiv 2612.40290v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Abhinav Jangda. Faster Inference and Training of Large Language Models using Strassen-like Matrix Multiplication Algorithms. arXiv 2612.40290v1. DOI: https://doi.org/10.48550/arXiv.2612.40290. Source: https://arxiv.org/pdf/2612.40290v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.40290v1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "一SM上W0–7计算、W8通信，AllReduce输出（左）和AllToAll输入（右），warmup及steady state",
+      "source_note": "§5：1-SM抽象，W0–7为计算warp、W8通信，左延后部分M4/M5到下tile计算期间，使输出发送稳态交错；右必须先接收输入tile的quarter-matrix rows，接收后依submatmul-inner/tile-outer次序计算。Mi^j是第i submatmul第j tile，Yi^j/Xi^j表示相应通信。依赖图合法交织，说明图中稳态标7K/2 tile waves；正文按输出tile或迭代另给7K/8=0.875K overlap，不是按图测得ns或带宽、也非所有通信完全隐藏。",
+      "paper_notice": "精确版本七幅编号图中F1/F3–F5非实验，F6/F7实验，F2纯公式原文链接。F5时间单位为tile waves的计划示意，非实机trace。"
     }
   ],
   "paper_objects": [
@@ -14578,6 +14674,11 @@
       "paper_id": "arxiv-2026-hiva-grpo",
       "object_group": "RTL验证、生成与修复工具",
       "specific_object": "Verilog生成训练、仿真奖励与难度校准"
+    },
+    {
+      "paper_id": "arxiv-2026-subcubic-llm",
+      "object_group": "矩阵与张量计算内核",
+      "specific_object": "LLM sub-cubic矩阵乘、精度融合、GPU通信与调度"
     }
   ],
   "reading_guides": [
@@ -20367,7 +20468,45 @@
           "url": "https://arxiv.org/pdf/2612.40506v1#page=3"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-subcubic-llm",
+      "primary_object": "矩阵与张量计算内核",
+      "specific_object": "LLM sub-cubic矩阵乘、精度融合、GPU通信与调度",
+      "conditional_design_advice": "从系统状态及kernel cutoff开始，再画输入—中间—输出布局的映射与epilogue、通信warp的任务依赖；时间排程与实测kernel/runtime分开。",
+      "this_paper_figure_sequence": "F1CPU/GPU存储与路由→F2公式（仅链接）→F3激活融合→F4跨matmul量化重排→F5通信warp调度→F6 prefill kernel→F7训练kernel。",
+      "source_ambiguity_or_scope": "精确版本七幅编号图中F1/F3–F5非实验，F6/F7实验，F2纯公式原文链接。F5时间单位为tile waves的计划示意，非实机trace。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            2
+          ],
+          "url": "https://arxiv.org/pdf/2612.40290v1#page=2"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2612.40290v1#page=5"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://arxiv.org/pdf/2612.40290v1#page=6"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://arxiv.org/pdf/2612.40290v1#page=7"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录158篇论文的601个非实验图示条目（598个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO 共112篇／369条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录159篇论文的605个非实验图示条目（602个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM 共113篇／373条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

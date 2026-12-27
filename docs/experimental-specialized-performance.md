@@ -790,3 +790,41 @@ Appendix E/Fig7：27B校准set IDs0–19，offset仅改τ，P scale448和row-res
 **数据 → 画法：** 画参数扫描的两个冲突目标，标选择点和固定参数、试验集与独立评估集；以log轴表示稀有可跳块。 对读 [机制图](design-specialized-continued.md#case-sffs)。
 
 </details>
+
+<a id="subcubicllm-f6"></a>
+## 原图卡：SubCubicLLM F6：三种kernel融合配置的运行时间下降
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三模型，only matmul／SwiGLU quantization fusion／communication overlap三分面，B×512 tokens](../experimental/assets/arxiv-2026-subcubic-llm-F6.png)](../experimental/assets/arxiv-2026-subcubic-llm-F6.png)
+
+**F6，物理 p10，arXiv 2612.40290v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-subcubic-llm.md#subcubicllm-f6) · [原文](https://arxiv.org/pdf/2612.40290v1#page=10)。
+
+**先看图：** 图的26%是1.26×端到端加速吗？三面板能作为完全相同baseline的逐步消融吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.2.1：随机输入输出，对one MLP/MoE block、disaggregated prefill、每batch sequence512，MoE假定均衡token routing。权重input sums假设已缓存在GPU，可节省预计算，否则512 tokens最高5%开销。only matmul运行时间相对FlashInfer降约2–15%；融合面板至约23%、通信至约26%。纵轴是runtime reduction%，不是倍速；26%减少对应1/0.74≈1.35×该条件下的kernel倍率。FlashInfer不同模型和精度融合支持不同，不能将面板差值当独立可加加速，更非完整LLM TTFT。Table4另测P90。
+
+**数据 → 画法：** 随批量变化的相对图明示工作量B×S、基线支持范围、缓存预热和单位；分开kernel百分比减少、速度倍数与端到端延迟。 对读 [机制图](design-specialized-continued.md#case-subcubic-llm)。
+
+</details>
+
+<a id="subcubicllm-f7"></a>
+## 原图卡：SubCubicLLM F7：训练MLP与AllGather重叠的kernel性能
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Qwen2.5/3.5，batches=1–16，runtime reduction%相对PyTorchFSDP](../experimental/assets/arxiv-2026-subcubic-llm-F7.png)](../experimental/assets/arxiv-2026-subcubic-llm-F7.png)
+
+**F7，物理 p10，arXiv 2612.40290v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-subcubic-llm.md#subcubicllm-f7) · [原文](https://arxiv.org/pdf/2612.40290v1#page=10)。
+
+**先看图：** batch2附近约34%峰值能否代表整个epoch提升34%？两模型长batch下降是性能本身下降吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.3：LoRA训练场景的overlapped MLP sub-cubic kernels+AllGather相对PyTorchFSDP；峰值约34%缩时后趋于15%，指相对差，不说明绝对runtime随batch反而降低。作者认为专用通信warp相对PyTorch多stream重叠带来额外改善，不能从此图单独拆解通信与算术的独立因果增益。完整训练1 epoch另外Table6最高约12%快，不把kernel改善直接移植为训练整体。
+
+**数据 → 画法：** 训练kernel扫batch时标明collective、分布策略基线与相对减少分母；峰值和稳定区分开，完整epoch另报。 对读 [机制图](design-specialized-continued.md#case-subcubic-llm)。
+
+</details>

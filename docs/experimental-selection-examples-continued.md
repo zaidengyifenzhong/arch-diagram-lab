@@ -305,3 +305,5 @@
 | SFFS F5：元素省略、注意力质量与块空稀疏的层级关联 | 同一机制用三种分母的独立曲线与细粒度散点展示非线性转化，保留混合尺度和模型/长度覆盖差异。 | [SFFS F5](experimental-specialized-performance.md#sffs-f5) |
 | SFFS F6：固定FP8方案下的稀疏执行对召回差异 | 方法差异用配对差及零线，写明重采样单位和CI方法；零观测和区间跨零均不宣称严格等价。 | [SFFS F6](experimental-specialized-performance.md#sffs-f6) |
 | SFFS F7：校准阈值的召回与块稀疏权衡 | 画参数扫描的两个冲突目标，标选择点和固定参数、试验集与独立评估集；以log轴表示稀有可跳块。 | [SFFS F7](experimental-specialized-performance.md#sffs-f7) |
+| SubCubicLLM F6：三种kernel融合配置的运行时间下降 | 随批量变化的相对图明示工作量B×S、基线支持范围、缓存预热和单位；分开kernel百分比减少、速度倍数与端到端延迟。 | [SubCubicLLM F6](experimental-specialized-performance.md#subcubicllm-f6) |
+| SubCubicLLM F7：训练MLP与AllGather重叠的kernel性能 | 训练kernel扫batch时标明collective、分布策略基线与相对减少分母；峰值和稳定区分开，完整epoch另报。 | [SubCubicLLM F7](experimental-specialized-performance.md#subcubicllm-f7) |

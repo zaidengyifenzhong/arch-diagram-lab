@@ -1154,3 +1154,72 @@ F1把离线构造、校准以及在线训练步并列；论文只有这一幅编
 不是。Table VI的分母是训练group：vanilla 1,600组与HiVa 1,960组（新增186 hint+174 variant），在200步的平均rollout数64与78.4。mixed为同时含通过和失败rollout，仅说明该组能得到正确性对比信号，不是测试集pass@1；39.8%→48.1%为+8.3个百分点，并有组数变化。Table V另比较rollout-matched vanilla和full，VerilogEval v2 pass@1 29.6→32.4、RTLLM v2 38.4→42.8，+2.8/+4.4pp；匹配的是生成次数而非墙钟、输入token或成本。replace而非add反而低于vanilla（28.5 vs29.3、36.9 vs38.1）。这几组是不同消融与预算的定量结果，表格保留精确数值比把所有数值转成一个“综合准确率”更有用。F1的模拟门槛不是形式验证，测试pass@k也不是可综合PPA保证。
 
 </details>
+
+<a id="case-subcubic-llm"></a>
+## 185. SubCubicLLM：系统选择、tile重排、通信重叠
+
+F1抽象CPU/GPU存储和kernel选择；F2为编号的代数公式流程，[原文p3](https://arxiv.org/pdf/2612.40290v1#page=3)可读但不作为原图卡；F3/F4布局融合、F5通信排程。F6/F7是kernel性能，不是完整模型延迟，端到端结果见Table4/6。
+
+### F1：CPU权重预计算与GPU可回收缓冲的系统抽象
+
+[![B,S request、CPU RAM weights In-Sum、PCIe、GPU HBM weights/KVCache/In-Sums及cubic cutoff](../gallery/assets/arxiv-2026-subcubic-llm-F1-ee22e8c3fcf4f1b4.png)](../gallery/papers/arxiv-2026-subcubic-llm.md#f1)
+
+*样本外原图 · SubCubicLLM · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-subcubic-llm.md#f1) · [原文](https://arxiv.org/pdf/2612.40290v1#page=2)*
+
+**先看图：** 为什么把权重input-sum缓存标在KV cache旁边？小输入直接调用传统matmul意味着算法不正确吗？
+
+<details><summary>核对答案与画法</summary>
+
+§6：静态weights input sums在CPU预计算，GPU reclaimable HBM缓存可随KV需要grow/shrink，非额外固定大块而降低最大batch/KV。小token数B×S的cubics性能更好，§6.1按rows<128切换，tensor instruction shape因素；图展示分支策略而非正确性错误或实测阈值曲线。CPU数据移动PCIe，megakernel Hide AllReduce/A2A指重叠尝试而非通信成本为0。
+
+**选图建议：** 系统抽象先区分物理存储层、可回收资源和决策阈值；标控制分支与硬件数据移动方向，不在结构图承诺速度。
+
+</details>
+
+### F3：SwiGLU两权重列重排与epilogue融合
+
+[![Wup/Wgate交错，计算tile在registers，分次搬shared memory，Up×SiLU(Gate)输出](../gallery/assets/arxiv-2026-subcubic-llm-F3-cd5555cec6ed474b.png)](../gallery/papers/arxiv-2026-subcubic-llm.md#f3)
+
+*样本外原图 · SubCubicLLM · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-subcubic-llm.md#f3) · [原文](https://arxiv.org/pdf/2612.40290v1#page=5)*
+
+**先看图：** 颜色相同是否表示已经计算出SwiGLU？为什么调整weights列顺序能让epilogue每次完成非线性？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1–4.2：将Wup/Wgate concat的对应ET_N/2列交织，使最终output-sum tile中的up和gate对应值在同一次epilogue迭代搬到SMEM并可本地完成GLU。输入权重重排不是交换语义输出，初始化完成；原图表示register-to-shared和输出布局，非真实执行时长或两倍吞吐。
+
+**选图建议：** 用颜色保持逻辑元素配对并区分register tile与shared epilogue子块，说明置换和输出语义；与性能测量分开。
+
+</details>
+
+### F4：跨sub-cubic matmul的量化和tile重排
+
+[![X行按TM/2重排与量化，M0–M6不同输入-sum tiles及Y的output sums，逆置换映射](../gallery/assets/arxiv-2026-subcubic-llm-F4-5e27ad69a966bbe0.png)](../gallery/papers/arxiv-2026-subcubic-llm.md#f4)
+
+*样本外原图 · SubCubicLLM · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-subcubic-llm.md#f4) · [原文](https://arxiv.org/pdf/2612.40290v1#page=6)*
+
+**先看图：** 为什么上一算子输出不简单按完整Y写回再量化？图中各小矩阵是否是7颗GPU？
+
+<details><summary>核对答案与画法</summary>
+
+§4.3：X按半块行交织，W按半块列交织；最终output-sum tile同时容纳四quarter-matrix对应元素，因此能计算下一次matmul input sums、量化并inverse-permute成正常位置。M0–M6是S-W的七个submatmul任务，不是物理GPU编号；量化需要相应scale范围，非绘图颜色推算具体bytes或cycle。
+
+**选图建议：** 用颜色追踪quarter-matrix及tile映射，明确前置/后置融合步骤，避免把代数分解块视作硬件器件。
+
+</details>
+
+### F5：通信专用warp与submatmul tile overlap排程
+
+[![一SM上W0–7计算、W8通信，AllReduce输出（左）和AllToAll输入（右），warmup及steady state](../gallery/assets/arxiv-2026-subcubic-llm-F5-450a946e6659b3b5.png)](../gallery/papers/arxiv-2026-subcubic-llm.md#f5)
+
+*样本外原图 · SubCubicLLM · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-subcubic-llm.md#f5) · [原文](https://arxiv.org/pdf/2612.40290v1#page=7)*
+
+**先看图：** 横轴格子能当真实纳秒？左侧M4/M5跨tile移动是否改变矩阵结果？
+
+<details><summary>核对答案与画法</summary>
+
+§5：1-SM抽象，W0–7为计算warp、W8通信，左延后部分M4/M5到下tile计算期间，使输出发送稳态交错；右必须先接收输入tile的quarter-matrix rows，接收后依submatmul-inner/tile-outer次序计算。Mi^j是第i submatmul第j tile，Yi^j/Xi^j表示相应通信。依赖图合法交织，说明图中稳态标7K/2 tile waves；正文按输出tile或迭代另给7K/8=0.875K overlap，不是按图测得ns或带宽、也非所有通信完全隐藏。
+
+**选图建议：** 将通信与计算分泳道，标输入/输出依赖、warmup与稳态，并注明时间单位tile waves；实际加速须用匹配baseline测量。
+
+</details>

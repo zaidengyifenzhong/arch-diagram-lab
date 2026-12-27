@@ -17974,6 +17974,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Appendix E/Fig7：27B校准set IDs0–19，offset仅改τ，P scale448和row-rescale固定；降低cutoff保留更多低分项可能提高recall但减少全零块，右轴对数百分比。8K最佳Δ−3(53.5%)对应τ−9.238，16K最佳Δ−3.76(61.5%)对应约−10；最优点基于选择数据，不是hold-out结果，F3/Table2另给IDs20–99。不同长度最优阈值不同，不能强行共用。"
+    },
+    {
+      "id": "arxiv-2026-subcubic-llm-f6",
+      "source_id": "arxiv-2026-subcubic-llm",
+      "figure": "F6",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-subcubic-llm-F6.png",
+      "sha256": "4ffe93ad5714952ad9d680585c797bf6c2275edb05cba3df11efa266537e326d",
+      "width": 3042,
+      "height": 828,
+      "crop_box_pdf_points": [
+        53,
+        69,
+        560,
+        207
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.2.1：随机输入输出，对one MLP/MoE block、disaggregated prefill、每batch sequence512，MoE假定均衡token routing。权重input sums假设已缓存在GPU，可节省预计算，否则512 tokens最高5%开销。only matmul运行时间相对FlashInfer降约2–15%；融合面板至约23%、通信至约26%。纵轴是runtime reduction%，不是倍速；26%减少对应1/0.74≈1.35×该条件下的kernel倍率。FlashInfer不同模型和精度融合支持不同，不能将面板差值当独立可加加速，更非完整LLM TTFT。Table4另测P90。"
+    },
+    {
+      "id": "arxiv-2026-subcubic-llm-f7",
+      "source_id": "arxiv-2026-subcubic-llm",
+      "figure": "F7",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-subcubic-llm-F7.png",
+      "sha256": "d769519e97c61cda4ba1a7eb1a4063087572c466378fb6328dfeef5848e18354",
+      "width": 1452,
+      "height": 864,
+      "crop_box_pdf_points": [
+        53,
+        411,
+        295,
+        555
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.3：LoRA训练场景的overlapped MLP sub-cubic kernels+AllGather相对PyTorchFSDP；峰值约34%缩时后趋于15%，指相对差，不说明绝对runtime随batch反而降低。作者认为专用通信warp相对PyTorch多stream重叠带来额外改善，不能从此图单独拆解通信与算术的独立因果增益。完整训练1 epoch另外Table6最高约12%快，不把kernel改善直接移植为训练整体。"
     }
   ],
   "sources": {
@@ -20925,6 +20963,21 @@
       "bytes": 742186,
       "sha256": "e62bc16f9ad23393dd95c8e10315a96596aa0d87760b1af55197cb9c6f8b52c5",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F7 and captions visually inspected; no separate third-party attribution identified.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-subcubic-llm": {
+      "title": "Faster Inference and Training of Large Language Models using Strassen-like Matrix Multiplication Algorithms",
+      "authors": [
+        "Abhinav Jangda"
+      ],
+      "version": "arXiv 2612.40290v1",
+      "doi": "10.48550/arXiv.2612.40290",
+      "url": "https://arxiv.org/pdf/2612.40290v1",
+      "bytes": 442403,
+      "sha256": "3f9189b27434d4857a37338b4f299acaff94092a66dffce2739ebe8138592773",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F7/captions inspected; F2 formula-only source link; F1/F3–F7 no separate third-party attribution identified.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
