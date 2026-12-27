@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **163 个案例、453 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **164 个案例、454 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -15,12 +15,12 @@
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-decompresso-F2-fc5dc85e64bfb5d1.png" alt="operand tile 中 segment、record、seek point、压缩数据与原始格式对照" width="240">](design-browse.md#browse-flow) |
 | [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-ndguard-F14-fa8f1ed97aba99ff.png" alt="传感器事实经检索、belief、模型重排、gate、bounded merge得到发布决策，设备状态另由事实直达" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-coverpipe-F1-a74844a96419632d.png" alt="1F1B四stage分别有计算、发送、接收泳道，显示残差重叠转发" width="240">](design-browse-runtime.md#browse-state-cards) |
-| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-rpc-accel-sched-F11-a64684500be9a011.png" alt="主线程、预生成线程、polling、terminate与modelled accelerator执行路径" width="240">](design-browse-runtime.md#browse-simulation-cards) |
+| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-stimforge-F1-058a8f436140e7d9.png" alt="三栏policy/coverage grader循环、停滞节点分支树、leaf reward归一及训练反馈，底部明确推理无树" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
 - [系统边界、协议与资源表示](design-systems.md)：65 张完整原图卡。
-- [系统边界、协议与资源表示（续）](design-systems-continued.md)：22 张完整原图卡。
+- [系统边界、协议与资源表示（续）](design-systems-continued.md)：23 张完整原图卡。
 - [硬件组织、接口与工作划分](design-organization.md)：67 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
@@ -329,6 +329,9 @@
 
 <a id="case-ndguard"></a>
 [case-ndguard](design-systems-continued.md#case-ndguard)
+
+<a id="case-stimforge"></a>
+[case-stimforge](design-systems-continued.md#case-stimforge)
 
 <a id="hardware-vs-tool"></a>
 [hardware-vs-tool](design-organization.md#hardware-vs-tool)

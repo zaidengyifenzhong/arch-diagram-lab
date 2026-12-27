@@ -357,3 +357,4 @@
 | NDGuard F12：模型输出到应用决策的逐层差异计数 | 共享相同事件ID的层级比较用对齐横条，不累计；标缺测区别于零，配机制图显示隔离路径。 | [NDGuard F12](experimental-inference-serving.md#ndguard-f12) |
 | NDGuard F15：每个prompt的替代token序列复现分布 | 分类堆叠要标分类互斥关系、跨面板含义、分母；若比较风险率而非数量应补充总调用数。 | [NDGuard F15](experimental-inference-serving.md#ndguard-f15) |
 | NDGuard F16：量化格式变化与线程差异的双层对照 | 同题配对的不同变更来源用并列柱，分开文本和任务决策；量化变化、确定的配置差异及运行内随机性不要统称噪声。 | [NDGuard F16](experimental-inference-serving.md#ndguard-f16) |
+| StimForge F2：训练wall-clock构成与优化上限 | 只回答单次运行份额时可用有标签环图；跨配置同时比较绝对时间与组成宜并列堆叠柱，注明重叠与统计窗口。 | [StimForge F2](experimental-distributed-verification.md#stimforge-f2) |

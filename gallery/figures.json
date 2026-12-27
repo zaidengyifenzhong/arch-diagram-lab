@@ -12652,6 +12652,30 @@
       "alt_text": "传感器事实经检索、belief、模型重排、gate、bounded merge得到发布决策，设备状态另由事实直达",
       "source_note": "附录C/F14：灰框为确定性程序，唯一蓝框是模型重排。gate检查引用事实是否由代码生成，merge限制模型调整排名的幅度；plant state与escalation只由事实决定。不是硬件流水线、不是对模型正确性的证明。与F12的逐层差异计数对读才能观察隔离效果。",
       "paper_notice": "16张编号图：F14非实验机制图；F1/4–10/12/15/16为11张实验原图。F2含实测代价和风险模型示意，混合整图仅链接；F3为设备照片，F11为题目和生成回答文本（未转载）；F13为代码清单，均保留原文入口。F14物理14页早于F13物理16页，按原编号不重排。"
+    },
+    {
+      "id": "arxiv-2026-stimforge-F1-058a8f436140e7d9",
+      "asset": "assets/arxiv-2026-stimforge-F1-058a8f436140e7d9.png",
+      "paper_id": "arxiv-2026-stimforge",
+      "paper_short": "StimForge",
+      "paper_title": "StimForge: Branched Simulator-in-the-Loop Reinforcement Learning for Coverage Closure",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "覆盖闭合RL：模拟器反馈、训练轨迹分支与奖励更新",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 3096,
+      "height": 1044,
+      "source_url": "https://arxiv.org/pdf/2612.40530v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.40530v1#page=3",
+      "source_version": "arXiv 2612.40530v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Armin Abdollahi、Negin Ashrafi、Mehdi Kamal、Massoud Pedram. StimForge: Branched Simulator-in-the-Loop Reinforcement Learning for Coverage Closure. arXiv 2612.40530v1. DOI: https://doi.org/10.48550/arXiv.2612.40530. Source: https://arxiv.org/pdf/2612.40530v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.40530v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "三栏policy/coverage grader循环、停滞节点分支树、leaf reward归一及训练反馈，底部明确推理无树",
+      "source_note": "§III：输入设计提示，policy写完整testbench，grader只收集DUT的block/expression/toggle/FSM覆盖；C为存在指标的均值。最多初始一次＋两次refine，只有最后testbench的reward。训练M=10独立run、L=2轮，每轮优先选覆盖最低的K=6停滞点，C<1且增益≤.01；不足6个时从非停滞点随机补齐。C<1用于分支，而reward分段阈值γ=.9，不是同一条件。分支从同Sk重写当前testbench，共享此前前缀；不是把失败testbench再追加为第四轮。22=10+2×6条run，每条至多3次模拟，66是保守上界，共享前缀可省调用。叶reward在完整树归一，共享prefix累计经过它的run advantage；推理仅单run，无树或训练奖励。示例60/85/70等数字非实验。",
+      "paper_notice": "精确版本两张编号图。F1数值是说明分支与奖励的流程示例，不是覆盖率实验；F2为训练wall-clock组成。使用真实设计DUT的覆盖反馈训练生成testbench，不是目标芯片硬件结构或模拟器微架构。"
     }
   ],
   "paper_objects": [
@@ -13339,6 +13363,11 @@
       "paper_id": "arxiv-2026-ndguard",
       "object_group": "机器学习训练与推理系统",
       "specific_object": "边缘NPU推理非确定性、HVX/HMX读写交接及应用决策隔离"
+    },
+    {
+      "paper_id": "arxiv-2026-stimforge",
+      "object_group": "RTL验证、生成与修复工具",
+      "specific_object": "RTL覆盖闭合、模拟器反馈、训练阶段分支采样与共享轨迹信用分配"
     }
   ],
   "reading_guides": [
@@ -18589,7 +18618,24 @@
           "url": "https://arxiv.org/pdf/2612.40881v1#page=14"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-stimforge",
+      "primary_object": "RTL验证、生成与修复工具",
+      "specific_object": "RTL覆盖闭合、模拟器反馈、训练阶段分支采样与共享轨迹信用分配",
+      "conditional_design_advice": "有训练和部署不同的工作流时，先画单次闭环的状态、动作和外部工具返回，再明确新增路径只在训练期存在。若画共享前缀，标分支从同状态重写而非把前一次低覆盖率当成物理资源。",
+      "this_paper_figure_sequence": "F1(a)闭合与DUT覆盖反馈→F1(b)停滞分支→F1(c)共享testbench信用分配→F2训练阶段耗时组成。",
+      "source_ambiguity_or_scope": "精确版本两张编号图。F1数值是说明分支与奖励的流程示例，不是覆盖率实验；F2为训练wall-clock组成。使用真实设计DUT的覆盖反馈训练生成testbench，不是目标芯片硬件结构或模拟器微架构。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2612.40530v1#page=3"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录137篇论文的554个非实验图示条目（551个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard 共91篇／322条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录138篇论文的555个非实验图示条目（552个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge 共92篇／323条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

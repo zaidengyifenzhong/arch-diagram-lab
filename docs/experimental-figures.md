@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **808 张实验原图（127 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **809 张实验原图（128 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -11,7 +11,7 @@
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-ndguard-F10.png" alt="两芯片各五个20调用块，无guard、一canary、三canary轨迹" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-ndguard-F9.png" alt="四种等待量，每格温度—变化份额点及Wilson区间、冻结曲线" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-ndguard-F16.png" alt="五模型两面板比较文本和top diagnosis变化，80 prompts分母" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-ndguard-F15.png" alt="两芯片二十个prompt变化计数堆叠，最常见/其他与跨芯片出现色深" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-stimforge-F2.png" alt="环形图生成84.7%、梯度更新5.3%、模拟4.1%、验证3.7%、其他2.2%" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-checkmatertl-F3.png" alt="9B与27B两训练曲线左general reward，右syntax/stimulus/checking六奖励分面及逻辑门控箭头" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
@@ -41,12 +41,12 @@
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：20 张完整原图。
 - [专用硬件、封装与系统性能](experimental-specialized-performance.md)：24 张完整原图。
 - [推理服务与质量—成本取舍](experimental-inference-serving.md)：21 张完整原图。
-- [分布式系统验证与性能](experimental-distributed-verification.md)：8 张完整原图。
+- [分布式系统验证与性能](experimental-distributed-verification.md)：9 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
 
-原书签仍定位到同名 ID；点击链接进入新页。GitHub Markdown 不执行自动重定向。
+保留已发布的原书签；点击链接进入分册。新增图卡直接链接至分册，不再扩张此兼容区。GitHub Markdown 不执行自动重定向。
 
 <a id="实验数据图什么数据用什么图"></a>
 [实验数据图什么数据用什么图](experimental-browse.md#实验数据图什么数据用什么图)

@@ -554,7 +554,8 @@
     "arxiv-2026-reflex-F5-e4c2d3b9964f3451",
     "arxiv-2026-reflex-F8-5ceac29868df7968",
     "arxiv-2026-amx-xmx-F1-05796553d21f06c4",
-    "arxiv-2026-ndguard-F14-fa8f1ed97aba99ff"
+    "arxiv-2026-ndguard-F14-fa8f1ed97aba99ff",
+    "arxiv-2026-stimforge-F1-058a8f436140e7d9"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -593,9 +594,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 137,
-    "entries": 554,
-    "original_figure_entries": 551,
+    "papers": 138,
+    "entries": 555,
+    "original_figure_entries": 552,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1465,6 +1466,13 @@
       "fixed_100_sample": false,
       "figure_numbers": [
         14
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-stimforge",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1
       ]
     }
   ]

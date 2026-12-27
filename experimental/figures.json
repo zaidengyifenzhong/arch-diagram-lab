@@ -15386,6 +15386,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "附录K：同80 agent prompts，蓝比较4bit和16bit（†是8bit），红比较同4bit文件默认和单线程；正文明确四模型的红色含固定差异而非随机变动。上层措辞、下层top diagnosis；小Qwen2.5 0.5B常按位置选，69/80诊断差别不等于69错误。"
+    },
+    {
+      "id": "arxiv-2026-stimforge-f2",
+      "source_id": "arxiv-2026-stimforge",
+      "figure": "F2",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-stimforge-F2.png",
+      "sha256": "aab8e1311c4c5126254afaa96d740d7a8e116a0fbe5d0d530f2b32c196686d83",
+      "width": 1512,
+      "height": 438,
+      "crop_box_pdf_points": [
+        312,
+        48,
+        564,
+        121
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-E：五部分相加100%，分母是训练wall-clock，不是调用数、GPU-hours或DUT目标执行时间。84.7%为testbench生成、模拟含coverage只有4.1%。假设其他阶段完全不变且可加，单独把模拟时间降为零，整体仅有1/(1−.041)≈1.043×的理想上界；这是读图条件推算，不是作者测量speedup。分支还共享生成前缀，因此完整机制可能改变其他阶段。TableVI的L4/A100/H100 GPU-hours未做换算，不宜从中直接推出成本比较。"
     }
   ],
   "sources": {
@@ -17971,6 +17990,24 @@
       "bytes": 861570,
       "sha256": "54ae6632b2cb1bfa3539fdea71444e1c58c5217b5e743ad3d946ffceba75b131",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. Figure 14 and eleven quantitative figures reviewed; exclude mixed F2, apparatus F3, text example F11 and code F13.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-stimforge": {
+      "title": "StimForge: Branched Simulator-in-the-Loop Reinforcement Learning for Coverage Closure",
+      "authors": [
+        "Armin Abdollahi",
+        "Negin Ashrafi",
+        "Mehdi Kamal",
+        "Massoud Pedram"
+      ],
+      "version": "arXiv 2612.40530v1",
+      "doi": "10.48550/arXiv.2612.40530",
+      "url": "https://arxiv.org/pdf/2612.40530v1",
+      "bytes": 326567,
+      "sha256": "ef7690d22f531292e05fcc350050f8fa9a9662ec8e1f1b1a4d05bdb88ab467cd",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F1 and F2 author-created figures and captions inspected. F1 illustrative coverage and reward values; F2 reported average training wall-clock decomposition.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

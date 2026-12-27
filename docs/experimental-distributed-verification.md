@@ -154,3 +154,22 @@ Appendix E：sending smoltcp→Linux和receiving反向独立bench，10轮中位�
 **数据 → 画法：** 将聚合目标和各子目标放在同横轴小面板，标逻辑门控及各y轴尺度，区分训练指标与外部任务测试；不要把箭头当执行训练的阶段时间线。
 
 </details>
+
+<a id="stimforge-f2"></a>
+## 原图卡：StimForge F2：训练wall-clock构成与优化上限
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![环形图生成84.7%、梯度更新5.3%、模拟4.1%、验证3.7%、其他2.2%](../experimental/assets/arxiv-2026-stimforge-F2.png)](../experimental/assets/arxiv-2026-stimforge-F2.png)
+
+**F2，物理 p6，arXiv 2612.40530v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-stimforge.md#stimforge-f2) · [原文](https://arxiv.org/pdf/2612.40530v1#page=6)。
+
+**先看图：** 66次模拟上界是否等于模拟占84.7%？若模拟瞬时完成，总训练时间可缩短到几分之一？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-E：五部分相加100%，分母是训练wall-clock，不是调用数、GPU-hours或DUT目标执行时间。84.7%为testbench生成、模拟含coverage只有4.1%。假设其他阶段完全不变且可加，单独把模拟时间降为零，整体仅有1/(1−.041)≈1.043×的理想上界；这是读图条件推算，不是作者测量speedup。分支还共享生成前缀，因此完整机制可能改变其他阶段。TableVI的L4/A100/H100 GPU-hours未做换算，不宜从中直接推出成本比较。
+
+**数据 → 画法：** 只回答单次运行份额时可用有标签环图；跨配置同时比较绝对时间与组成宜并列堆叠柱，注明重叠与统计窗口。 对读 [机制图](design-systems-continued.md#case-stimforge)。
+
+</details>

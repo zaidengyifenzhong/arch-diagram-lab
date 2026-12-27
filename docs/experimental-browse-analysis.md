@@ -11,6 +11,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **StimForge F2：训练wall-clock构成与优化上限**<br>[<img src="../experimental/assets/arxiv-2026-stimforge-F2.png" alt="环形图生成84.7%、梯度更新5.3%、模拟4.1%、验证3.7%、其他2.2%" width="260">](../experimental/assets/arxiv-2026-stimforge-F2.png)<br>[读法](experimental-distributed-verification.md#stimforge-f2) · [署名](../experimental/credits-arxiv-2026-stimforge.md#stimforge-f2) | 只回答单次运行份额时可用有标签环图；跨配置同时比较绝对时间与组成宜并列堆叠柱，注明重叠与统计窗口。 |
 | **NDGuard F15：每个prompt的替代token序列复现分布**<br>[<img src="../experimental/assets/arxiv-2026-ndguard-F15.png" alt="两芯片二十个prompt变化计数堆叠，最常见/其他与跨芯片出现色深" width="260">](../experimental/assets/arxiv-2026-ndguard-F15.png)<br>[读法](experimental-inference-serving.md#ndguard-f15) · [署名](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f15) | 分类堆叠要标分类互斥关系、跨面板含义、分母；若比较风险率而非数量应补充总调用数。 |
 | **NDGuard F12：模型输出到应用决策的逐层差异计数**<br>[<img src="../experimental/assets/arxiv-2026-ndguard-F12.png" alt="两芯片四层差异tick数，gate/merge标注与固定配置零差异" width="260">](../experimental/assets/arxiv-2026-ndguard-F12.png)<br>[读法](experimental-inference-serving.md#ndguard-f12) · [署名](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f12) | 共享相同事件ID的层级比较用对齐横条，不累计；标缺测区别于零，配机制图显示隔离路径。 |
 | **NDGuard F8：线程数、局部交接干预与竞争解释排查**<br>[<img src="../experimental/assets/arxiv-2026-ndguard-F8.png" alt="(a)两芯片两模型线程扫描，(b)局部单线程干预及全部固定，(c)排查表" width="260">](../experimental/assets/arxiv-2026-ndguard-F8.png)<br>[读法](experimental-inference-serving.md#ndguard-f8) · [署名](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f8) | 用线程扫描先定位触发条件，再用局部干预柱指出哪一段必要、最后列可证伪替代解释；复用相同分母时也要说明参考对象。 |

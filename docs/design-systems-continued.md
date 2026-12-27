@@ -404,3 +404,24 @@ F2展示标准精化映射，F4提出批处理反例，F5引入ghost log补齐�
 **选图建议：** 用色区别不确定模块与确定模块；核心是画清旁路、输出范围与合并边界，别把事实验证画成硬件流水线。
 
 </details>
+
+<a id="case-stimforge"></a>
+## 164. StimForge：把模拟器反馈闭环、训练树和推理路径分开
+
+F1左侧是单个覆盖闭合run，中央为训练阶段停滞触发的分支树，右侧为归一化后信用分配；[F2](../docs/experimental-distributed-verification.md#stimforge-f2)才是实测训练耗时组成。
+
+### F1：覆盖闭合RL：模拟器反馈、训练轨迹分支与奖励更新
+
+[![三栏policy/coverage grader循环、停滞节点分支树、leaf reward归一及训练反馈，底部明确推理无树](../gallery/assets/arxiv-2026-stimforge-F1-058a8f436140e7d9.png)](../gallery/papers/arxiv-2026-stimforge.md#f1)
+
+*样本外原图 · StimForge · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-stimforge.md#f1) · [原文](https://arxiv.org/pdf/2612.40530v1#page=3)*
+
+**先看图：** 红虚线是把低覆盖testbench作为新起点继续执行吗？22个叶和≤66次模拟是不是推理成本？
+
+<details><summary>核对答案与画法</summary>
+
+§III：输入设计提示，policy写完整testbench，grader只收集DUT的block/expression/toggle/FSM覆盖；C为存在指标的均值。最多初始一次＋两次refine，只有最后testbench的reward。训练M=10独立run、L=2轮，每轮优先选覆盖最低的K=6停滞点，C<1且增益≤.01；不足6个时从非停滞点随机补齐。C<1用于分支，而reward分段阈值γ=.9，不是同一条件。分支从同Sk重写当前testbench，共享此前前缀；不是把失败testbench再追加为第四轮。22=10+2×6条run，每条至多3次模拟，66是保守上界，共享前缀可省调用。叶reward在完整树归一，共享prefix累计经过它的run advantage；推理仅单run，无树或训练奖励。示例60/85/70等数字非实验。
+
+**选图建议：** 左面板表达闭环及观测，中央用树画共享前缀，右面板才画更新；明确每阶段重复次数和训练/推理边界，不混入硬件性能数据。
+
+</details>

@@ -30,7 +30,7 @@ def combined_text(root=ROOT):
 
 def check_routes():
     return verify_routes(ROOT, EXPERIMENTAL_FILES, 'docs/experimental-figures.md',
-                         'scripts/experimental_legacy_anchors.json')
+                         'scripts/experimental_legacy_anchors.json', legacy_only=True)
 
 
 def render():
@@ -56,8 +56,11 @@ def render():
         suffix = f'：{count} 张完整原图。' if count else '。'
         lines.append(f'- [{title}]({Path(name).name}){suffix}')
     lines += ['', '## 旧链接兼容入口', '',
-              '原书签仍定位到同名 ID；点击链接进入新页。GitHub Markdown 不执行自动重定向。', '']
+              '保留已发布的原书签；点击链接进入分册。新增图卡直接链接至分册，不再扩张此兼容区。GitHub Markdown 不执行自动重定向。', '']
+    legacy = set(json.loads((ROOT / 'scripts/experimental_legacy_anchors.json').read_text()))
     for anchor, target in routes().items():
+        if anchor not in legacy:
+            continue
         lines += [f'<a id="{anchor}"></a>', f'[{anchor}]({target.removeprefix("docs/")})', '']
     return '\n'.join(lines).rstrip() + '\n'
 

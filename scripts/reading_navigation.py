@@ -22,7 +22,7 @@ def combine_pages(root, files):
     return text
 
 
-def verify_routes(root, files, landing_name, legacy_name):
+def verify_routes(root, files, landing_name, legacy_name, *, legacy_only=False):
     """Check every legacy route and every repository Markdown link into the split guide."""
     mapping = page_routes(root, files)
     legacy = json.loads((root / legacy_name).read_text())
@@ -31,8 +31,9 @@ def verify_routes(root, files, landing_name, legacy_name):
     for anchor, target in mapping.items():
         path, fragment = target.split('#', 1)
         assert f'id="{fragment}"' in (root / path).read_text()
-        assert f'<a id="{anchor}"></a>' in landing
-        assert '](' + target.removeprefix('docs/') + ')' in landing
+        if not legacy_only or anchor in legacy:
+            assert f'<a id="{anchor}"></a>' in landing
+            assert '](' + target.removeprefix('docs/') + ')' in landing
     destinations = {(root / name).resolve() for name in (*files, landing_name)}
     checked = 0
     for path in root.rglob('*.md'):
