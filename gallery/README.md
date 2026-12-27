@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**143篇 / 563个非实验图示条目（560个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**144篇 / 564个非实验图示条目（561个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -767,3 +767,8 @@ RTL验证、生成与修复工具 · RTL生成流程的结构、协议、功能�
 CPU/GPU处理器与执行构件 · Zen4/Zen5 EPYC的CCX/CCD共享缓存及OpenFOAM节点数与MPI绑定性能预测 · 1张
 
 [![Genoa/Genoa-X/Turin各8core CCX，Turin-c 16core，Genoa-X加64MB 3D L3](assets/arxiv-2026-epyc-power-F1-3ae33bc19d3f0439.png)](papers/arxiv-2026-epyc-power.md#f1)
+
+## [Gyres](papers/arxiv-2026-gyres.md)
+文件、存储与缓存软件 · VeroFS文件系统模块层级、生成验证流程和逐步演化开销 · 1张
+
+[![memory/disk到block、WAL、page、file/dir、fs_ops模块及L1至L5抽象对齐](assets/arxiv-2026-gyres-F4-40d7ade39ccc9668.png)](papers/arxiv-2026-gyres.md#f4)

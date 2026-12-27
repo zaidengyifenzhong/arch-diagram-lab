@@ -16150,6 +16150,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§9：随机split的每test fold打乱一个输入，测log-target误差增加，在各处理器内相对最强特征归一，故runtime cells/rank和power node count的1.00是相对最大值，不是可加百分比；两面板不同目标，列归一不能比较绝对误差。Genoa-X的L3/core .37与缓存条件一致，但五种处理器硬件描述共线，只表示模型依赖分配，不是控制变量的硬件因果。功率为AMD µProf socket package总和，排除内存、网卡、风扇、供电损耗，不应与整节点W直接比较。 §3.3–3.4 此文使用独立power run每秒采样的平均socket功率乘elapsed runtime（常来自另一timing run）；Grace MN5的EAR能量和EDP使用对应EAR作业时长且传感边界不同，不能将两篇能效数字直接拼表。"
+    },
+    {
+      "id": "arxiv-2026-gyres-f5",
+      "source_id": "arxiv-2026-gyres",
+      "figure": "F5",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-gyres-F5.png",
+      "sha256": "7e24a9f074958c69e97ce6c13625e890e272f1425a36b95416e2fe3deae6b4dc",
+      "width": 1392,
+      "height": 540,
+      "crop_box_pdf_points": [
+        326,
+        68,
+        558,
+        158
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1/Table3：左三模型从64函数内存核心、129函数崩溃安全到171函数15模块，方框与菱形标阶段，点划线为后续演化。右两模型初始阶段即超时（叉），不是完整任务的低成本结果；左右轴范围不同，且图为累计时间/累计token，斜率为局部消耗速度而非验证正确率。DS与Qwen/GLM用Pi，Sol/Astra用Codex，代理框架条件不同。最终三强模型均由Verus检查与人工审核规格/定理，不能仅从曲线证明规格正确。"
+    },
+    {
+      "id": "arxiv-2026-gyres-f6",
+      "source_id": "arxiv-2026-gyres",
+      "figure": "F6",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-gyres-F6.png",
+      "sha256": "b39dd42f4b10f979335e3407340b9ef1c8fcc32d977d77e8d7904433dc267766",
+      "width": 1452,
+      "height": 612,
+      "crop_box_pdf_points": [
+        317,
+        69,
+        559,
+        171
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3–6.4/Table3：四负载在SSD单客户端线程；large/small混合读写，xv6编译，qemu复制文件。左FSCQ/Yxv6/DFSCQ、ext4(data=journal,async)、VeroFS性能；VeroFS用户态FUSE，ext4成熟内核实现，不是同一证明范围或并发条件。右从内存版到SSD+WAL崩溃安全显著变慢，随后GC、Mapping、Inode、Dir Cache、Extents逐步优化；第七项POSIX metadata未在右图独立标出。对数轴相邻十倍，不能用柱高差直接当秒差；不同演化阶段保证与持久化条件不同，较慢不代表设计错误。"
     }
   ],
   "sources": {
@@ -18845,6 +18883,24 @@
       "bytes": 358881,
       "sha256": "dabcf829fe9a4fe4b29d5ac3e76406bed78141d60e936bc66631946fb9783698",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; all four numbered author-paper figures and captions reviewed. F1 schematic CCD/CCX; F2–F4 quantitative measurements and surrogate evaluations.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-gyres": {
+      "title": "From Developer Intent to Verified File Systems via Joint Code-and-Proof Generation",
+      "authors": [
+        "Hengbin Zhang",
+        "Jiutao Mao",
+        "Yubin Xia",
+        "Dong Du"
+      ],
+      "version": "arXiv 2612.32969v1",
+      "doi": "10.48550/arXiv.2612.32969",
+      "url": "https://arxiv.org/pdf/2612.32969v1",
+      "bytes": 821266,
+      "sha256": "a8d54ff0ad95dc90c0a867ce9cc084c710fc7b3df834f152738c79f4ab622895",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F4–F6 inspected; F1/F2 icons and F3 code kept source-only.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

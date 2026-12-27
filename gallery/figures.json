@@ -12874,6 +12874,30 @@
       "alt_text": "Genoa/Genoa-X/Turin各8core CCX，Turin-c 16core，Genoa-X加64MB 3D L3",
       "source_note": "§3.1/Table1：Genoa与Turin的8核CCX共享32MB，名义4MB/core；Genoa-X每CCD叠64MB 3D V-Cache，共96MB约12MB/core；Turin-c 16核共享32MB，名义2MB/core。实际共享容量随活动核心、placement等变化，不能当每核私有定额。图示局部CCX，不画整socket所有CCD、内存控制器或实际带宽。",
       "paper_notice": "精确版本4张编号图，F1非实验缓存层级图，F2–F4实验图。实验用五种实际系统上的OpenFOAM motorBike八种mesh，功率是aggregate socket package，不等于整节点功率。四种图示结构对应五种处理器（Turin96/128同类CCX）。"
+    },
+    {
+      "id": "arxiv-2026-gyres-F4-40d7ade39ccc9668",
+      "asset": "assets/arxiv-2026-gyres-F4-40d7ade39ccc9668.png",
+      "paper_id": "arxiv-2026-gyres",
+      "paper_short": "Gyres",
+      "paper_title": "From Developer Intent to Verified File Systems via Joint Code-and-Proof Generation",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "验证模块依赖与五层抽象对照",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 1440,
+      "height": 318,
+      "source_url": "https://arxiv.org/pdf/2612.32969v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.32969v1#page=7",
+      "source_version": "arXiv 2612.32969v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Hengbin Zhang、Jiutao Mao、Yubin Xia、Dong Du. From Developer Intent to Verified File Systems via Joint Code-and-Proof Generation. arXiv 2612.32969v1. DOI: https://doi.org/10.48550/arXiv.2612.32969. Source: https://arxiv.org/pdf/2612.32969v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.32969v1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "memory/disk到block、WAL、page、file/dir、fs_ops模块及L1至L5抽象对齐",
+      "source_note": "§4.2/F4：上行一排概括模块组成，下面L1块设备、L2 WAL、L3逻辑页、L4 inode、L5系统接口是证明抽象。模块可依赖本层及更低层且无环；上层通过公开操作和保证复用下层证明，disk和memory图示不等于每次请求并行I/O。opaque隐藏表示但保留类型，internal不向上层公开；硬件原子块写、host I/O等环境假设仍需声明。该图不是时序图，也不能单独证明端到端正确性。",
+      "paper_notice": "精确版本6张编号图；F4为非实验模块层级，F5/F6为实验；F1/F2图中人物图标未单独核实、F3为代码示例，均只链接原文。本文验证目标是安全Rust中的顺序功能正确性与崩溃安全，不涵盖并发正确性、活性或unsafe低层代码。"
     }
   ],
   "paper_objects": [
@@ -13591,6 +13615,11 @@
       "paper_id": "arxiv-2026-epyc-power",
       "object_group": "CPU/GPU处理器与执行构件",
       "specific_object": "Zen4/Zen5 EPYC的CCX/CCD共享缓存及OpenFOAM节点数与MPI绑定性能预测"
+    },
+    {
+      "paper_id": "arxiv-2026-gyres",
+      "object_group": "文件、存储与缓存软件",
+      "specific_object": "VeroFS文件系统模块层级、生成验证流程和逐步演化开销"
     }
   ],
   "reading_guides": [
@@ -18964,7 +18993,24 @@
           "url": "https://arxiv.org/pdf/2612.38911v1#page=4"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-gyres",
+      "primary_object": "文件、存储与缓存软件",
+      "specific_object": "VeroFS文件系统模块层级、生成验证流程和逐步演化开销",
+      "conditional_design_advice": "验证型系统论文可把模块依赖与层抽象平行对齐，箭头必须注明是依赖/保证关系还是运行时数据流；生成器框图、验证对象和结果数据分开画。",
+      "this_paper_figure_sequence": "F1方法对比 → F2框架 → F3规格/代码 → F4模块依赖与抽象 → F5生成与演化累计成本 → F6文件系统实际运行性能。",
+      "source_ambiguity_or_scope": "精确版本6张编号图；F4为非实验模块层级，F5/F6为实验；F1/F2图中人物图标未单独核实、F3为代码示例，均只链接原文。本文验证目标是安全Rust中的顺序功能正确性与崩溃安全，不涵盖并发正确性、活性或unsafe低层代码。",
+      "source_examples": [
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://arxiv.org/pdf/2612.32969v1#page=7"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录143篇论文的563个非实验图示条目（560个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower 共97篇／331条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录144篇论文的564个非实验图示条目（561个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres 共98篇／332条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

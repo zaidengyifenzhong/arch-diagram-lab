@@ -499,3 +499,24 @@ F1总流程，F2明确模块级三契约和依赖，F3放大多级静态门及�
 **选图建议：** 分测试构造、双执行验证、故障归因三个粒度，标注bounded条件和失败分支；不要用SAT或绿色接受箭头暗示规格证明。
 
 </details>
+
+<a id="case-gyres"></a>
+## 170. Gyres：把文件系统模块依赖和证明抽象分别画出
+
+先看[F1三种生成流程](https://arxiv.org/pdf/2612.32969v1#page=1)与[F2框架](https://arxiv.org/pdf/2612.32969v1#page=4)，再看[F3三栏插入操作代码](https://arxiv.org/pdf/2612.32969v1#page=6)及F4文件系统的实际模块层级。F1/F2图中人物图标来源未单独核实，F3为代码示例，三图仅链接原文。F5/F6置于[实验轨](../experimental/credits-arxiv-2026-gyres.md)。
+
+### F4：验证模块依赖与五层抽象对照
+
+[![memory/disk到block、WAL、page、file/dir、fs_ops模块及L1至L5抽象对齐](../gallery/assets/arxiv-2026-gyres-F4-40d7ade39ccc9668.png)](../gallery/papers/arxiv-2026-gyres.md#f4)
+
+*样本外原图 · Gyres · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-gyres.md#f4) · [原文](https://arxiv.org/pdf/2612.32969v1#page=7)*
+
+**先看图：** 图中memory与disk分支是否代表每次I/O都会同时访问二者？为何不画从fs_ops直达物理块？
+
+<details><summary>核对答案与画法</summary>
+
+§4.2/F4：上行一排概括模块组成，下面L1块设备、L2 WAL、L3逻辑页、L4 inode、L5系统接口是证明抽象。模块可依赖本层及更低层且无环；上层通过公开操作和保证复用下层证明，disk和memory图示不等于每次请求并行I/O。opaque隐藏表示但保留类型，internal不向上层公开；硬件原子块写、host I/O等环境假设仍需声明。该图不是时序图，也不能单独证明端到端正确性。
+
+**选图建议：** 把模块框与抽象层标签对齐，标清箭头语义和公开接口边界；验证输入与运行时对象另图表达。
+
+</details>

@@ -209,3 +209,5 @@
 | EPYC F2：每rank工作集与实测/预测CVOPTS的分面散点 | 测量与预测在同一轴用不同marker，工作负载规模和资源配置分面；若排名目标是总时间，应另报elapsed runtime而非只用每rank效率。 | [EPYCPower F2](experimental-hpc-energy.md#epycpower-f2) |
 | EPYC F3：逐步适应未见处理器的误差与区间覆盖 | 适应过程同时画点误差与区间覆盖，标名义覆盖线、k定义及留出边界；早期恶化也是信息，勿把曲线平滑成单调。 | [EPYCPower F3](experimental-hpc-energy.md#epycpower-f3) |
 | EPYC F4：运行时间和功率模型的置换敏感性热图 | 热图数值＋固定色标适合展示相对敏感性，标归一轴、置换协议、误差目标及非因果；跨设备功率先匹配传感边界。 | [EPYCPower F4](experimental-hpc-energy.md#epycpower-f4) |
+| Gyres F5：不同模型的累计生成成本和未完成运行 | 累积成本图适合多阶段工程，标阶段、失败终点、坐标范围及完成条件。比较成本只对齐成功终点，未完成单独报告。 | [Gyres F5](experimental-distributed-verification.md#gyres-f5) |
+| Gyres F6：四种工作负载的文件系统对照及演化 | 选对数分组柱图展示跨数量级运行时间；对比基线和同一系统演化用分面，明确持久化、验证与线程约束，标缺失阶段。 | [Gyres F6](experimental-distributed-verification.md#gyres-f6) |

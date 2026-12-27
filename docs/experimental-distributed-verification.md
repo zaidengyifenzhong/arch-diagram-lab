@@ -192,3 +192,41 @@ Appendix E：sending smoltcp→Linux和receiving反向独立bench，10轮中位�
 **数据 → 画法：** 联合展示正确性和成本，每点标通过分子分母，再为不同功能完整度的PPA点加清楚标记；说明综合与pre-layout STA范围以及独立验证。 对读 [机制图](design-systems-continued.md#case-dertl)。
 
 </details>
+
+<a id="gyres-f5"></a>
+## 原图卡：Gyres F5：不同模型的累计生成成本和未完成运行
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![双面板累计时间与累计token，左三强模型完整流程，右两弱模型初始生成，叉号超时](../experimental/assets/arxiv-2026-gyres-F5.png)](../experimental/assets/arxiv-2026-gyres-F5.png)
+
+**F5，物理 p10，arXiv 2612.32969v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-gyres.md#gyres-f5) · [原文](https://arxiv.org/pdf/2612.32969v1#page=10)。
+
+**先看图：** 右侧Qwen或GLM token更少，是否意味着完成相同验证任务的成本更低？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1/Table3：左三模型从64函数内存核心、129函数崩溃安全到171函数15模块，方框与菱形标阶段，点划线为后续演化。右两模型初始阶段即超时（叉），不是完整任务的低成本结果；左右轴范围不同，且图为累计时间/累计token，斜率为局部消耗速度而非验证正确率。DS与Qwen/GLM用Pi，Sol/Astra用Codex，代理框架条件不同。最终三强模型均由Verus检查与人工审核规格/定理，不能仅从曲线证明规格正确。
+
+**数据 → 画法：** 累积成本图适合多阶段工程，标阶段、失败终点、坐标范围及完成条件。比较成本只对齐成功终点，未完成单独报告。 对读 [机制图](design-systems-continued.md#case-gyres)。
+
+</details>
+
+<a id="gyres-f6"></a>
+## 原图卡：Gyres F6：四种工作负载的文件系统对照及演化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![共享对数秒轴，左五文件系统，右同VeroFS逐步恢复性能的七阶段](../experimental/assets/arxiv-2026-gyres-F6.png)](../experimental/assets/arxiv-2026-gyres-F6.png)
+
+**F6，物理 p11，arXiv 2612.32969v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-gyres.md#gyres-f6) · [原文](https://arxiv.org/pdf/2612.32969v1#page=11)。
+
+**先看图：** 右侧初始内存版本最快，是否说明加入WAL是一项失败优化？左侧ext4能否代表同等验证保证？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3–6.4/Table3：四负载在SSD单客户端线程；large/small混合读写，xv6编译，qemu复制文件。左FSCQ/Yxv6/DFSCQ、ext4(data=journal,async)、VeroFS性能；VeroFS用户态FUSE，ext4成熟内核实现，不是同一证明范围或并发条件。右从内存版到SSD+WAL崩溃安全显著变慢，随后GC、Mapping、Inode、Dir Cache、Extents逐步优化；第七项POSIX metadata未在右图独立标出。对数轴相邻十倍，不能用柱高差直接当秒差；不同演化阶段保证与持久化条件不同，较慢不代表设计错误。
+
+**数据 → 画法：** 选对数分组柱图展示跨数量级运行时间；对比基线和同一系统演化用分面，明确持久化、验证与线程约束，标缺失阶段。 对读 [机制图](design-systems-continued.md#case-gyres)。
+
+</details>

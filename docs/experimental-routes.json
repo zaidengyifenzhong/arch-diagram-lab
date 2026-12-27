@@ -938,6 +938,8 @@
   "checkmatertl-f3": "docs/experimental-distributed-verification.md#checkmatertl-f3",
   "stimforge-f2": "docs/experimental-distributed-verification.md#stimforge-f2",
   "dertl-f4": "docs/experimental-distributed-verification.md#dertl-f4",
+  "gyres-f5": "docs/experimental-distributed-verification.md#gyres-f5",
+  "gyres-f6": "docs/experimental-distributed-verification.md#gyres-f6",
   "gracemn5-f2": "docs/experimental-hpc-energy.md#gracemn5-f2",
   "gracemn5-f3": "docs/experimental-hpc-energy.md#gracemn5-f3",
   "gracemn5-f4": "docs/experimental-hpc-energy.md#gracemn5-f4",
