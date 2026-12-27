@@ -275,3 +275,10 @@
 | RampMeter F7：生产trace会话calls分布与单session时序 | 将工作负载输入分布与一条可解释轨迹同页呈现，注明样本数和逻辑数据量/实际计算差异。 | [RampMeter F7](experimental-inference-serving.md#rampmeter-f7) |
 | RampMeter F8：稳态到达率-完成率饱和与崩溃对照 | 对照稳态曲线用y=x基准和无限资源参照，说明每组归一分母；再以burst时间线确认是否持久失效。 | [RampMeter F8](experimental-inference-serving.md#rampmeter-f8) |
 | RampMeter F9：暂时burst结束后的goodput恢复对比 | 对齐突发背景与恢复轨迹，标goodput合格条件、窗口和无限资源反事实；不能把达标吞吐为零等同服务完全停止。 | [RampMeter F9](experimental-inference-serving.md#rampmeter-f9) |
+| RampMeter F11：突发强度与长度的亚稳态发生计数 | 二维条件扫描用原始崩溃次数/总runs标签，以相同色标比较比例并保留不同采样数量，避免外推到未测阈值。 | [RampMeter F11](experimental-inference-serving.md#rampmeter-f11) |
+| RampMeter F12：两个agentic trace的goodput和prefix hit崩溃 | 将机制代理指标与业务goodput同步成对，标事件、seed聚合和同session反事实；分清中位图与单次结果。 | [RampMeter F12](experimental-inference-serving.md#rampmeter-f12) |
+| RampMeter F13：KV物理占用、预期需求与命中率三层监测 | 同一事件对齐物理占用、风险估计和实际结果，分别标阈值及对象，预警能力需报告漏报与误报。 | [RampMeter F13](experimental-inference-serving.md#rampmeter-f13) |
+| RampMeter F14：30分钟未来复用working set与崩溃关联 | 用容量水平线与不同seed实点/叉号展示不确定过渡区；oracle离线证据与在线估计需明确区分。 | [RampMeter F14](experimental-inference-serving.md#rampmeter-f14) |
+| RampMeter F16：会话准入的SLO与goodput代价 | 汇报恢复与新session等待代价，统一事件时轴且分别标达标比例和实际goodput单位；不得只展示收益忽略准入损失。 | [RampMeter F16](experimental-inference-serving.md#rampmeter-f16) |
+| RampMeter F17：host KV层大小与突发持续时间敏感性 | 容量扫描按burst时长和trace分面，标分母GPU KV budget、统计恢复窗口和no-burst参考，保留失败/未恢复点。 | [RampMeter F17](experimental-inference-serving.md#rampmeter-f17) |
+| RampMeter F18：真实服务器与同session模拟器的burst对照 | 三条件统一实际/模拟线型，报告同输入、硬件、等待量等独立可对照读数，验证范围与未校准条件明确。 | [RampMeter F18](experimental-inference-serving.md#rampmeter-f18) |

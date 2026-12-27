@@ -13425,7 +13425,7 @@
       "attribution": "Euijun Chung、Jae Hyung Ju、Junhyeok Park、Moinuddin Qureshi、Hyesoon Kim. Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving. arXiv 2612.38927v1. DOI: https://doi.org/10.48550/arXiv.2612.38927. Source: https://arxiv.org/pdf/2612.38927v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.38927v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
       "alt_text": "左A/B/C占据GPU KV、D等待；右A offload至host且返回reuse",
       "source_note": "§2.2–2.3：活跃请求增长占用HBM KV budget，D等活跃请求完成释放空间再准入。agentic session A工具等待时可从GPU offload到host，下一调用若仍缓存则restore复用而非重算；host pool满时才可能驱逐。图块宽高只示意时间和容量，未给绝对GB或延迟；独立call和跨call session不是同一资源生命周期。",
-      "paper_notice": "精确版本23张编号图；本轮F2/F10/F15非实验、F3–F9实验，F1混合整图只链接原文，余下F11–F14及F16–F23待整理。区分op-level实测拟合、trace驱动AISimulate、实机验证；F2/F10/F15无实测坐标。"
+      "paper_notice": "精确版本23张编号图；F2/F10/F15非实验、F3–F9/F11–F14/F16–F18实验，F1混合整图只链接原文；F19–F23待整理。区分op-level实测拟合、trace驱动AISimulate、实机验证；F2/F10/F15无实测坐标。"
     },
     {
       "id": "arxiv-2026-rampmeter-F10-fed7a00920488a73",
@@ -13449,7 +13449,7 @@
       "attribution": "Euijun Chung、Jae Hyung Ju、Junhyeok Park、Moinuddin Qureshi、Hyesoon Kim. Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving. arXiv 2612.38927v1. DOI: https://doi.org/10.48550/arXiv.2612.38927. Source: https://arxiv.org/pdf/2612.38927v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.38927v1. Complete Figure 10 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
       "alt_text": "new sessions burst进入环：活跃竞争、prefix evict、recompute、延迟、寿命延长",
       "source_note": "§5.2：burst增加open sessions，当未来会复用的prefix被驱逐，后续call需prefill重算，GPU时间上升、latency延长、session更久不结束，进一步竞争pool并增加驱逐。负载回落后反馈可持续；依赖burst强度/持续、缓存大小与trace，F11–F14/F23量化不同条件，环本身不是永久或普遍崩溃的证明。",
-      "paper_notice": "精确版本23张编号图；本轮F2/F10/F15非实验、F3–F9实验，F1混合整图只链接原文，余下F11–F14及F16–F23待整理。区分op-level实测拟合、trace驱动AISimulate、实机验证；F2/F10/F15无实测坐标。"
+      "paper_notice": "精确版本23张编号图；F2/F10/F15非实验、F3–F9/F11–F14/F16–F18实验，F1混合整图只链接原文；F19–F23待整理。区分op-level实测拟合、trace驱动AISimulate、实机验证；F2/F10/F15无实测坐标。"
     },
     {
       "id": "arxiv-2026-rampmeter-F15-09d4cf2f68cf7f0d",
@@ -13473,7 +13473,7 @@
       "attribution": "Euijun Chung、Jae Hyung Ju、Junhyeok Park、Moinuddin Qureshi、Hyesoon Kim. Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving. arXiv 2612.38927v1. DOI: https://doi.org/10.48550/arXiv.2612.38927. Source: https://arxiv.org/pdf/2612.38927v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.38927v1. Complete Figure 15 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
       "alt_text": "offline trace profile、open sessions KV×P(return)、新session gate、scheduler/engine/GPU+CPU KV",
       "source_note": "§5.3/§6 Eq1：S(t)=Σw_s(t)v_s；active/waiting calls权重1，idle用给定idle time未来24h内返回概率；v_s含最长已见prompt及预期增长，离线用与评估分离trace拟合。S+new demand>C_pool时仅延迟新session首call，later calls已计入需求且直接进scheduler，避免延长存量会话。add/remove instance是可向autoscaler发信号的扩展，非本文实测自动扩缩容保证；示意曲线不是真实概率数值。",
-      "paper_notice": "精确版本23张编号图；本轮F2/F10/F15非实验、F3–F9实验，F1混合整图只链接原文，余下F11–F14及F16–F23待整理。区分op-level实测拟合、trace驱动AISimulate、实机验证；F2/F10/F15无实测坐标。"
+      "paper_notice": "精确版本23张编号图；F2/F10/F15非实验、F3–F9/F11–F14/F16–F18实验，F1混合整图只链接原文；F19–F23待整理。区分op-level实测拟合、trace驱动AISimulate、实机验证；F2/F10/F15无实测坐标。"
     }
   ],
   "paper_objects": [
@@ -19835,7 +19835,7 @@
       "specific_object": "Agentic LLM服务KV容量、前缀复用与亚稳态崩溃防护",
       "conditional_design_advice": "亚稳态图应把缓存占用约束、请求/会话不同准入语义、反馈环与实测恢复曲线分开；容量风险以未来需求而非当前驻留为信号。",
       "this_paper_figure_sequence": "F1动机→F2容量机制→F3/F4解析拟合→F5/F6恢复/SLO→F7–F9 trace现象→F10反馈→F11–F14证据→F15准入→F16–F23实验及补充验证。",
-      "source_ambiguity_or_scope": "精确版本23张编号图；本轮F2/F10/F15非实验、F3–F9实验，F1混合整图只链接原文，余下F11–F14及F16–F23待整理。区分op-level实测拟合、trace驱动AISimulate、实机验证；F2/F10/F15无实测坐标。",
+      "source_ambiguity_or_scope": "精确版本23张编号图；F2/F10/F15非实验、F3–F9/F11–F14/F16–F18实验，F1混合整图只链接原文；F19–F23待整理。区分op-level实测拟合、trace驱动AISimulate、实机验证；F2/F10/F15无实测坐标。",
       "source_examples": [
         {
           "figure_id": "F2",

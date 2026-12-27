@@ -8,7 +8,7 @@
 
 [F2](#f2) · [F10](#f10) · [F15](#f15) · [实验轨](../../experimental/credits-arxiv-2026-rampmeter.md)。
 
-精确版本23张编号图；本轮F2/F10/F15非实验、F3–F9实验，F1混合整图只链接原文，余下F11–F14及F16–F23待整理。区分op-level实测拟合、trace驱动AISimulate、实机验证；F2/F10/F15无实测坐标。
+精确版本23张编号图；F2/F10/F15非实验、F3–F9/F11–F14/F16–F18实验，F1混合整图只链接原文；F19–F23待整理。区分op-level实测拟合、trace驱动AISimulate、实机验证；F2/F10/F15无实测坐标。
 
 ## F2
 

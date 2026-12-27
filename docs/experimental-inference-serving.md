@@ -990,3 +990,136 @@ AppendixB.4：A100 Terminal40 JPS .030，9B五cap512/640/768/1024/1536，35B224/
 **数据 → 画法：** 对齐突发背景与恢复轨迹，标goodput合格条件、窗口和无限资源反事实；不能把达标吞吐为零等同服务完全停止。 对读 [机制图](design-systems-continued.md#case-rampmeter)。
 
 </details>
+
+<a id="rampmeter-f11"></a>
+## 原图卡：RampMeter F11：突发强度与长度的亚稳态发生计数
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![FreeInference与Azure热图，单元格持久崩溃runs/seed总数](../experimental/assets/arxiv-2026-rampmeter-F11.png)](../experimental/assets/arxiv-2026-rampmeter-F11.png)
+
+**F11，物理 p7，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f11) · [原文](https://arxiv.org/pdf/2612.38927v1#page=7)。
+
+**先看图：** 5/5是否证明发生概率100%？ρ>1为何不与F4的0–1限制矛盾？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2：burst期间ρ标offered load（非平衡完成吞吐份额），duration扫描。FreeInference 5min即ρ3也是0/5；≥30min且ρ≥2为5/5。Azure ρ1.27所有测试0/4；ρ2.55 15min为2/4、20/30min 4/4。每格仅4或5 seeds的观测比例，不是严格概率界；两trace强度/时长采样点不同。F4ρ的≤1来自稳定均衡模型，过载offered可以超1。
+
+**数据 → 画法：** 二维条件扫描用原始崩溃次数/总runs标签，以相同色标比较比例并保留不同采样数量，避免外推到未测阈值。 对读 [架构机制](design-systems-continued.md#case-rampmeter)。
+
+</details>
+
+<a id="rampmeter-f12"></a>
+## 原图卡：RampMeter F12：两个agentic trace的goodput和prefix hit崩溃
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![2×2同步时轴，无burst黑与burst橙，阴影标burst](../experimental/assets/arxiv-2026-rampmeter-F12.png)](../experimental/assets/arxiv-2026-rampmeter-F12.png)
+
+**F12，物理 p7，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f12) · [原文](https://arxiv.org/pdf/2612.38927v1#page=7)。
+
+**先看图：** goodput零与hit rate零是不是同一指标？两图说明是所有个别seed均崩溃吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2：同session集合有/无burst，FreeInference总offered load ρ2.0×20min，Azure沿§5.1配置，汇报14与4 seeds中位。burst后两trace median goodput低至零，prefix hit从约90%降至近零；命中率与SLO达标calls/s不是相同量，低hit导致recompute但不能只凭相关曲线证明完整反馈因果。后续F16中FreeInference部分seed恢复；median不可当逐seed全失败。
+
+**数据 → 画法：** 将机制代理指标与业务goodput同步成对，标事件、seed聚合和同session反事实；分清中位图与单次结果。 对读 [架构机制](design-systems-continued.md#case-rampmeter)。
+
+</details>
+
+<a id="rampmeter-f13"></a>
+## 原图卡：RampMeter F13：KV物理占用、预期需求与命中率三层监测
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![一个FreeInference burst run，GPU/CPU occupancy、expected demand/pool和follow-up/all-call hit](../experimental/assets/arxiv-2026-rampmeter-F13.png)](../experimental/assets/arxiv-2026-rampmeter-F13.png)
+
+**F13，物理 p8，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f13) · [原文](https://arxiv.org/pdf/2612.38927v1#page=8)。
+
+**先看图：** GPU和CPU物理占用接近满载时为何预测压力还会超过1？预警在掉命中之前多久？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3/Eq1：该单次例中两tier已99.4–100%满，在stable和metastable均近满，当前占用无区分力。estimated demand是open sessions按未来KV和返回概率加权总量、除pool容量可>1，不是物理存储超容量。跨run超过pool发生于burst后1.3–6.1min，相对follow-up hit掉落中位预警10min；466 runs中60次崩溃全预警到，但不报告全部false positives，非100%分类准确率。all-call包含初次请求，与follow-up hit不同。
+
+**数据 → 画法：** 同一事件对齐物理占用、风险估计和实际结果，分别标阈值及对象，预警能力需报告漏报与误报。 对读 [架构机制](design-systems-continued.md#case-rampmeter)。
+
+</details>
+
+<a id="rampmeter-f14"></a>
+## 原图卡：RampMeter F14：30分钟未来复用working set与崩溃关联
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五session seeds，每分钟incoming calls对reuse KV token，叉标collapsed，GPU及GPU+CPU容量线](../experimental/assets/arxiv-2026-rampmeter-F14.png)](../experimental/assets/arxiv-2026-rampmeter-F14.png)
+
+**F14，物理 p8，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f14) · [原文](https://arxiv.org/pdf/2612.38927v1#page=8)。
+
+**先看图：** 这些reuse KV能实时直接观测吗？超过pool是否一定崩溃？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3：在每时刻统计call进行中或未来30min会返回的session KV，是未来信息的oracle working set，在线不可直接获知。五sets均值拟合非本文；低于pool0.6的runs都健康，首个collapsed点0.64–1.72×pool，seed有在1.16×仍健康，所以非硬阈值。x incoming calls/min非session arrival rate，纵轴token非GB；风险模型Eq1用24h条件返回概率近似未来需求，而不是实时知道30min结果。
+
+**数据 → 画法：** 用容量水平线与不同seed实点/叉号展示不确定过渡区；oracle离线证据与在线估计需明确区分。 对读 [架构机制](design-systems-continued.md#case-rampmeter)。
+
+</details>
+
+<a id="rampmeter-f16"></a>
+## 原图卡：RampMeter F16：会话准入的SLO与goodput代价
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两trace×attainment/goodput，burst阴影，baseline橙/RampMeter蓝/无burst虚线](../experimental/assets/arxiv-2026-rampmeter-F16.png)](../experimental/assets/arxiv-2026-rampmeter-F16.png)
+
+**F16，物理 p9，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f16) · [原文](https://arxiv.org/pdf/2612.38927v1#page=9)。
+
+**先看图：** 恢复no-burst-level是否表示burst期间新session也都达标？FreeInference baseline为何末尾回到38%？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6：SLO attainment=每5min到达calls中TTFT达标比例，held call等待计入TTFT。baseline在Azure到0、FreeInference约6%，后者6/14 seeds恢复使汇总回38%。RampMeter burst期间跌至64–70%，Azure65min/FreeInference135min后回no-burst；新sessions median waiting22–35min（baseline约1min），首call多miss，存量later calls不hold。goodput右轴calls/min（F12 calls/s）；no-burst虚线各method对照，非另一个SLO门槛。无burst仅2/181 FreeInference sessions短hold、Azure无hold。
+
+**数据 → 画法：** 汇报恢复与新session等待代价，统一事件时轴且分别标达标比例和实际goodput单位；不得只展示收益忽略准入损失。 对读 [架构机制](design-systems-continued.md#case-rampmeter)。
+
+</details>
+
+<a id="rampmeter-f17"></a>
+## 原图卡：RampMeter F17：host KV层大小与突发持续时间敏感性
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![2×2 trace/10或20min cap扫描，host tier相对于GPU budget](../experimental/assets/arxiv-2026-rampmeter-F17.png)](../experimental/assets/arxiv-2026-rampmeter-F17.png)
+
+**F17，物理 p9，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f17) · [原文](https://arxiv.org/pdf/2612.38927v1#page=9)。
+
+**先看图：** host tier=0代表无任何KV吗？每点是突发期间还是长期恢复窗口？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6：host tier 0–2×GPU KV budget；0仍有GPU KV，不是无KV。SLO attainment统计burst start后130–190min到达calls，非burst期间或整个run。Azure各tier RampMeter距no-burst≤7pp，FreeInference改善38–87pp但≤1×host可能仍距无burst35pp；baseline仅Azure10min/2×host恢复。 across35 burst sizes/lengths，RampMeter160 runs中1个仍collapsed，不是无条件永不崩溃。
+
+**数据 → 画法：** 容量扫描按burst时长和trace分面，标分母GPU KV budget、统计恢复窗口和no-burst参考，保留失败/未恢复点。 对读 [架构机制](design-systems-continued.md#case-rampmeter)。
+
+</details>
+
+<a id="rampmeter-f18"></a>
+## 原图卡：RampMeter F18：真实服务器与同session模拟器的burst对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三条件（无burst/基线burst/准入burst）×goodput/attainment，实线真实、虚线模拟](../experimental/assets/arxiv-2026-rampmeter-F18.png)](../experimental/assets/arxiv-2026-rampmeter-F18.png)
+
+**F18，物理 p10，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f18) · [原文](https://arxiv.org/pdf/2612.38927v1#page=10)。
+
+**先看图：** 模拟虚线接近真实实线，能否宣称所有模型和拓扑的绝对延迟都精确？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6/AppendixE：实机vLLM Qwen3-30B-A3B 单H200+CPU KV tier，RampMeter在engine前拦new session不用改vLLM；同sessions驱动sim。10×20min burst，baseline约10min内collapse；guarded dip约65%后回90%。无burst二者goodput0.444 calls/s；guard burst new-session median wait2795s实机/2785s模拟。三条件验证趋势和该统计量，非通用误差界；§3声明sim不含全部framework overhead，不能将F16多trace模拟当同一硬件实验。
+
+**数据 → 画法：** 三条件统一实际/模拟线型，报告同输入、硬件、等待量等独立可对照读数，验证范围与未校准条件明确。 对读 [架构机制](design-systems-continued.md#case-rampmeter)。
+
+</details>

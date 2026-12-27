@@ -17404,6 +17404,139 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.1：稳态baseline r0=.82λSLO，Chutes arrival tenfold、Azure 10λSLO 20min新sessions后回r0。goodput为5min窗TTFT达5×unloaded且cap20s的calls/s，与§3双SLO总体口径区分。橙线0意味着无达标goodput，不等于所有请求零完成；Chutes13–30min回升，Azure限KV持续退化；不限KV模拟无prefix eviction约20min恢复，非无限资源真实硬件。两面板不同负载与y轴，不拿绝对rate直接对比。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f11",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F11",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-rampmeter-F11.png",
+      "sha256": "24228b67a44d14991cdf1e09340ad3106c68cec46af7b0a2c8ace294d24dfe2f",
+      "width": 1464,
+      "height": 684,
+      "crop_box_pdf_points": [
+        307,
+        69,
+        551,
+        183
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2：burst期间ρ标offered load（非平衡完成吞吐份额），duration扫描。FreeInference 5min即ρ3也是0/5；≥30min且ρ≥2为5/5。Azure ρ1.27所有测试0/4；ρ2.55 15min为2/4、20/30min 4/4。每格仅4或5 seeds的观测比例，不是严格概率界；两trace强度/时长采样点不同。F4ρ的≤1来自稳定均衡模型，过载offered可以超1。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f12",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F12",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-rampmeter-F12.png",
+      "sha256": "1b7603f9adbf45997035d445f31d87b957111f8866b6a866c109c0b557f717e7",
+      "width": 1464,
+      "height": 1146,
+      "crop_box_pdf_points": [
+        307,
+        221,
+        551,
+        412
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2：同session集合有/无burst，FreeInference总offered load ρ2.0×20min，Azure沿§5.1配置，汇报14与4 seeds中位。burst后两trace median goodput低至零，prefix hit从约90%降至近零；命中率与SLO达标calls/s不是相同量，低hit导致recompute但不能只凭相关曲线证明完整反馈因果。后续F16中FreeInference部分seed恢复；median不可当逐seed全失败。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f13",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F13",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-rampmeter-F13.png",
+      "sha256": "927fcc6db2f91d9a62615da51831ad9b0ff478715f2118de19dfe89f7f5dba92",
+      "width": 1422,
+      "height": 858,
+      "crop_box_pdf_points": [
+        54,
+        70,
+        291,
+        213
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3/Eq1：该单次例中两tier已99.4–100%满，在stable和metastable均近满，当前占用无区分力。estimated demand是open sessions按未来KV和返回概率加权总量、除pool容量可>1，不是物理存储超容量。跨run超过pool发生于burst后1.3–6.1min，相对follow-up hit掉落中位预警10min；466 runs中60次崩溃全预警到，但不报告全部false positives，非100%分类准确率。all-call包含初次请求，与follow-up hit不同。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f14",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F14",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-rampmeter-F14.png",
+      "sha256": "0e496c8cb3c9de4c5460ddc727e30de7c3c4b07e574c4d98720f4d5e8d0ee63a",
+      "width": 1464,
+      "height": 678,
+      "crop_box_pdf_points": [
+        307,
+        70,
+        551,
+        183
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3：在每时刻统计call进行中或未来30min会返回的session KV，是未来信息的oracle working set，在线不可直接获知。五sets均值拟合非本文；低于pool0.6的runs都健康，首个collapsed点0.64–1.72×pool，seed有在1.16×仍健康，所以非硬阈值。x incoming calls/min非session arrival rate，纵轴token非GB；风险模型Eq1用24h条件返回概率近似未来需求，而不是实时知道30min结果。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f16",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F16",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-rampmeter-F16.png",
+      "sha256": "0a2a1e309749c992cd90ccbb20c1f0b1fe8fc2dce06e82deec7e669102d2c0e6",
+      "width": 1464,
+      "height": 1200,
+      "crop_box_pdf_points": [
+        307,
+        70,
+        551,
+        270
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6：SLO attainment=每5min到达calls中TTFT达标比例，held call等待计入TTFT。baseline在Azure到0、FreeInference约6%，后者6/14 seeds恢复使汇总回38%。RampMeter burst期间跌至64–70%，Azure65min/FreeInference135min后回no-burst；新sessions median waiting22–35min（baseline约1min），首call多miss，存量later calls不hold。goodput右轴calls/min（F12 calls/s）；no-burst虚线各method对照，非另一个SLO门槛。无burst仅2/181 FreeInference sessions短hold、Azure无hold。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f17",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F17",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-rampmeter-F17.png",
+      "sha256": "1ed1a611ec86e9b0b355205248a8a5f84d97da349fd73ea7782d03b2a0d914a8",
+      "width": 1464,
+      "height": 954,
+      "crop_box_pdf_points": [
+        307,
+        321,
+        551,
+        480
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6：host tier 0–2×GPU KV budget；0仍有GPU KV，不是无KV。SLO attainment统计burst start后130–190min到达calls，非burst期间或整个run。Azure各tier RampMeter距no-burst≤7pp，FreeInference改善38–87pp但≤1×host可能仍距无burst35pp；baseline仅Azure10min/2×host恢复。 across35 burst sizes/lengths，RampMeter160 runs中1个仍collapsed，不是无条件永不崩溃。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f18",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F18",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-rampmeter-F18.png",
+      "sha256": "b0fd0de9dfce3af9057fa77ba3d3bb81ec0bbc3d4d8407667a2e2e8e329f1040",
+      "width": 1476,
+      "height": 1092,
+      "crop_box_pdf_points": [
+        54,
+        70,
+        300,
+        252
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6/AppendixE：实机vLLM Qwen3-30B-A3B 单H200+CPU KV tier，RampMeter在engine前拦new session不用改vLLM；同sessions驱动sim。10×20min burst，baseline约10min内collapse；guarded dip约65%后回90%。无burst二者goodput0.444 calls/s；guard burst new-session median wait2795s实机/2785s模拟。三条件验证趋势和该统计量，非通用误差界；§3声明sim不含全部framework overhead，不能将F16多trace模拟当同一硬件实验。"
     }
   ],
   "sources": {
@@ -20262,7 +20395,7 @@
       "url": "https://arxiv.org/pdf/2612.38927v1",
       "bytes": 947081,
       "sha256": "38560724e4639212c9230826f2f7965f32944cd05795604d34f3fe84f9aae567",
-      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F2–F10/F15 reviewed. F1 mixed source-only, remaining F11–F14/F16–F23 pending.",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F2–F18 reviewed. F1 mixed source-only, remaining F19–F23 pending.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
