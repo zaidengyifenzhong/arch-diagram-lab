@@ -131,3 +131,68 @@
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F13图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F13以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="starinfer-f15"></a>
+## StarInfer F15：StarInfer F15：四种模型×四种负载的吞吐量—首token延迟矩阵
+
+[原文物理 p10](https://arxiv.org/pdf/2612.35240v1#page=10) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f15)
+
+![16个小图，五种引擎，四模型两类硬件配置及四负载，横轴吞吐tokens/s，纵轴平均TTFT(s)](assets/arxiv-2026-starinfer-F15.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F15图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F15以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="starinfer-f16"></a>
+## StarInfer F16：StarInfer F16：端到端TTFT与通信p99配对的分块消融
+
+[原文物理 p10](https://arxiv.org/pdf/2612.35240v1#page=10) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f16)
+
+![五负载同列对齐，上排平均首token延迟(log)，下排所施压通信类型p99延迟(ms)](assets/arxiv-2026-starinfer-F16.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F16图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F16以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="starinfer-f17"></a>
+## StarInfer F17：StarInfer F17：给定TTFT目标的host memory容量—goodput
+
+[原文物理 p11](https://arxiv.org/pdf/2612.35240v1#page=11) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f17)
+
+![两负载GLM-5.3 Mooncake/Claude Code，容量0–180 GB每prefill GPU，goodput tokens/s](assets/arxiv-2026-starinfer-F17.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F17图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F17以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="starinfer-f18"></a>
+## StarInfer F18：StarInfer F18：跨副本fetch、驱逐、路由阈值及驻留比例的成组消融
+
+[原文物理 p12](https://arxiv.org/pdf/2612.35240v1#page=12) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f18)
+
+![六面板，(a/b)绝对TTFT-吞吐，(c/d)阈值-平均TTFT/TPOT，(e/f)驻留率-归一TTFT/权重等待份额](assets/arxiv-2026-starinfer-F18.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F18图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F18以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="starinfer-f19"></a>
+## StarInfer F19：StarInfer F19：部署并行度组合的端到端和GPU核时间对读
+
+[原文物理 p12](https://arxiv.org/pdf/2612.35240v1#page=12) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f19)
+
+![(a/b) prefill TTFT vs input、decode TPOT vs output throughput，(c/d) attention与MoE communication kernel-time boxplots](assets/arxiv-2026-starinfer-F19.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F19图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F19以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

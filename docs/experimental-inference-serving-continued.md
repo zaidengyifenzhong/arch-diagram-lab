@@ -533,3 +533,98 @@
 **数据 → 画法：** 比较多个缓存策略时用相同横轴各方法分面并注清归一分母；若要绝对命中，还应展示原始hit ratio和offline方法限制。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
 
 </details>
+
+<a id="starinfer-f15"></a>
+## 原图卡：StarInfer F15：四种模型×四种负载的吞吐量—首token延迟矩阵
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![16个小图，五种引擎，四模型两类硬件配置及四负载，横轴吞吐tokens/s，纵轴平均TTFT(s)](../experimental/assets/arxiv-2026-starinfer-F15.png)](../experimental/assets/arxiv-2026-starinfer-F15.png)
+
+**F15，物理 p10，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f15) · [原文](https://arxiv.org/pdf/2612.35240v1#page=10)。
+
+**先看图：** 哪个负载更受益？顶部三角形是否是恰好5s的数据？能否将每格横轴长度比较成同一提升倍数？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2.1/F15和§5.1：每系统每prefill GPU配置125 GB host memory，前缀感知prefill路由相同；四模型和四负载各面板横轴范围、刻度不同。三角标第一处越界点，不是恰好5s。NarrativeQA、SWE-bench Pro工作集超出单副本GPU+host时，缓存命中差异大；Mooncake和Claude Code有时工作集能放进两层，命中相近但跨GPU命中与host命中代价不同。文中NarrativeQA在GB200 DeepSeek/GLM达最佳基线峰值吞吐5.5–6.5×，不是所有16格同样快。没有尾延迟或等预算跨型号性能结论。
+
+**数据 → 画法：** 多模型多负载用行列分面共享方法图例与纵轴指标，同时保留每格真实吞吐范围和越界符号说明；横轴若混用线性/对数须逐格辨认，避免由图内水平距离估算跨格速度倍数。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f16"></a>
+## 原图卡：StarInfer F16：端到端TTFT与通信p99配对的分块消融
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五负载同列对齐，上排平均首token延迟(log)，下排所施压通信类型p99延迟(ms)](../experimental/assets/arxiv-2026-starinfer-F16.png)](../experimental/assets/arxiv-2026-starinfer-F16.png)
+
+**F16，物理 p10，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f16) · [原文](https://arxiv.org/pdf/2612.35240v1#page=10)。
+
+**先看图：** 下排是否都是同一种端到端请求尾延迟？为何Claude Code的通信明显改善，平均TTFT只降4%？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3.1/F16：2P1D GB200 NVL16、DeepSeek-V3.2，对照有/无deadline-aware chunking。上排平均TTFT对数刻度；下排分别all-reduce、P→D KV copy、short-request KV copy、P→D copy等通信p99，横轴都是req/s但取值不同。NarrativeQA有长缓存故事、短计算，通信占比大；Claude Code prefill compute主导，端到端TTFT降3–4%，两曲线9 req/s均越过5s。下排不是端到端p99；TPOT基本不变据正文。箭头百分比对应特定负载与负荷点，不是整条曲线常数。
+
+**数据 → 画法：** 按负载将用户指标和机制指标上下配对，保持同列请求率一致，独立标清平均/分位数、通信类型及单位；若机制大幅改善而总耗时变化小，解释占比而非隐藏反例。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f17"></a>
+## 原图卡：StarInfer F17：给定TTFT目标的host memory容量—goodput
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两负载GLM-5.3 Mooncake/Claude Code，容量0–180 GB每prefill GPU，goodput tokens/s](../experimental/assets/arxiv-2026-starinfer-F17.png)](../experimental/assets/arxiv-2026-starinfer-F17.png)
+
+**F17，物理 p11，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f17) · [原文](https://arxiv.org/pdf/2612.35240v1#page=11)。
+
+**先看图：** goodput是否等于任意请求率下的最高吞吐？0GB是否表示整个系统没有内存？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2.2/F17：GLM-5.3、16 GB200、3P1D。定义goodput为平均TTFT≤1s时的最高吞吐，不等于F15未设相同SLO的峰值；横轴仅每prefill GPU用于缓存的host memory，不含HBM或主机其他用途。Claude Code StarInfer在8–16 GB达平台，SGLang约96GB才匹配，vLLM(Mooncake)虽在64GB保持自己的goodput但平台不同。两面板纵轴刻度不同，且非全线性，不能看斜率直比。
+
+**数据 → 画法：** 容量扫描应写清固定SLO与goodput筛选规则，同时保留真实横轴单位、各方法平台和未达目标的情况；不要把平均SLO宣称为每请求保证。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f18"></a>
+## 原图卡：StarInfer F18：跨副本fetch、驱逐、路由阈值及驻留比例的成组消融
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六面板，(a/b)绝对TTFT-吞吐，(c/d)阈值-平均TTFT/TPOT，(e/f)驻留率-归一TTFT/权重等待份额](../experimental/assets/arxiv-2026-starinfer-F18.png)](../experimental/assets/arxiv-2026-starinfer-F18.png)
+
+**F18，物理 p12，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f18) · [原文](https://arxiv.org/pdf/2612.35240v1#page=12)。
+
+**先看图：** 降低权重驻留比例是否对TTFT和TPOT都单调有利？(e)的0.6是否等于0.6秒？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3.2/F18：2P1D GB200、DeepSeek-V3.2；(a/b) NarrativeQA，关闭cross-replica weight fetch恢复每副本完整权重、cache缩小；本地LRU+peer fetch和local LRU only拆开驱逐与跨副本取数。(c/d) L-Eval门限τ为未缓存tail token数；24 req/s时τ=64平均TTFT约0.24s，对τ=0为13s，TPOT从9.6升12.1ms；τ=256又升15.2ms。(e/f) r扫描：TTFT归一基准为同工作负载r=1非秒，stall为prefill时间等待streamed weights百分比；不同工作负载采用1或2 req/s，较低r释放缓存但等待不必为零。不能推出全部负载最佳τ/r。
+
+**数据 → 画法：** 把不同机制消融与参数扫描分行，成对画TTFT/TPOT、归一收益/绝对等待占比，标清工作负载及固定请求率；避免把归一值当时间、把折中参数当通用最优。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f19"></a>
+## 原图卡：StarInfer F19：部署并行度组合的端到端和GPU核时间对读
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![(a/b) prefill TTFT vs input、decode TPOT vs output throughput，(c/d) attention与MoE communication kernel-time boxplots](../experimental/assets/arxiv-2026-starinfer-F19.png)](../experimental/assets/arxiv-2026-starinfer-F19.png)
+
+**F19，物理 p12，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f19) · [原文](https://arxiv.org/pdf/2612.35240v1#page=12)。
+
+**先看图：** 4×(TP4,EP4)是否表示整个机架只有4张GPU？能否直接把(c/d)的箱图中位数相加当TTFT？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3.3/F19：Qwen3-235B NarrativeQA、16 GB200。标签为引擎数量×(attention并行方式,MoE并行方式)，4×(TP4,EP4)用4个4 GPU引擎。a和b的吞吐分母不同：input vs output tokens/s。c/d由torch profiler取每DP group一个rank的每请求kernel时间，不是全机架求和或端到端时间；图注未定义箱须具体分位数。TP1相比TP4的attention时间长3.5–4×；EP16 token exchange约2倍于tray内，不能据此说所有decode情形wide-EP差。多副本缓存复用与并行度也共同影响TTFT。
+
+**数据 → 画法：** 以相同硬件总数比较多个并行部署，用端到端曲线加核时间分布解释机制，标题写明输入/输出、每rank或每group的统计口径，勿把两个箱图直接拼成请求耗时。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
+
+</details>

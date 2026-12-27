@@ -4,6 +4,8 @@
 
 这里讨论架构、机制、流程和设计对比图，**不包含实验结果曲线或性能柱状图**。下述流程与检查项是本项目的教学建议，不是所有会议或论文共同遵守的强制标准。具体投稿格式应查对应会议当年的官方指南；不要把某篇论文的配色当作行业规范。
 
+**第一次来？** 先做[5 分钟原图练习：目标硬件，还是工具？](exercises.md#assassyn-first-look)。写下一条图中可见的证据，以及一件必须查正文的事，再展开答案。想继续跨论文对读，再看[Orca → Sarathi-Serve](exercises.md#orca-sarathi-pipeline-bubbles)。
+
 ## 0. 先知道你在学什么
 
 一张好的机制图是一个经过取舍的解释，而不是系统的缩小照片。
@@ -33,7 +35,7 @@
 | [Ray 图4，PDF第6页](https://www.usenix.org/system/files/osdi18-moritz.pdf#page=6) 与 [图6，第8页](https://www.usenix.org/system/files/osdi18-moritz.pdf#page=8) | 图4用不同边型区别依赖；图6的线宽被图注赋予请求率含义 | 先读视觉编码的语义，再决定能否简化；不能“统一美化”为全部同粗实线 |
 | [AIFM 图4，PDF第5页](https://www.usenix.org/system/files/osdi20-ruan.pdf#page=5) 与 [图5，第8页](https://www.usenix.org/system/files/osdi20-ruan.pdf#page=8) | 表示格式需要位号与对齐基准；组织结构可以接局部对象放大 | 贡献涉及位域就画格式，涉及多尺度组织就分尺度；不是所有机制都适合流程箭头 |
 
-项目现有范围已扩展为**六篇十八图**：上述三篇九图仍称“种子组”；另有 Eyeriss、RowClone、Plasticine 三篇九图，见 [架构论文对照](../corpus/expert-comparisons.md)；两组结论与反例见 [跨组复核](../corpus/synthesis-review.md)。新增样本反驳了几条容易误学的死规矩：Plasticine 的局部图先于芯片总览，说明论文不必先总览；RowClone 与 Eyeriss 的关联放大说明一图可以有多个明确关联的尺度；密集 datapath 也可能是解释所需，并非“框越少越专业”。六篇仍是有目的的小样本，不是领域普查。
+这项早期对照分析用了**六篇论文、十八张图**（上述三篇九图为“种子组”）。双轨图库的现有覆盖另见[汇总](catalog-access-coverage.md#gallery-summary)。另一组是 Eyeriss、RowClone、Plasticine 三篇九图，见 [架构论文对照](../corpus/expert-comparisons.md)；两组结论与反例见 [跨组复核](../corpus/synthesis-review.md)。新增样本反驳了几条容易误学的死规矩：Plasticine 的局部图先于芯片总览，说明论文不必先总览；RowClone 与 Eyeriss 的关联放大说明一图可以有多个明确关联的尺度；密集 datapath 也可能是解释所需，并非“框越少越专业”。六篇仍是有目的的小样本，不是领域普查。
 
 从这些样本可练习的共同判断是：**视觉形式服从所解释的关系，细节数量服从论点，比较与边界有明确基准。**这是基于小样本的可检验启发，不是审稿人打分公式。图的质量也不能从作者出身推断；要检查它是否让读者准确理解贡献。
 

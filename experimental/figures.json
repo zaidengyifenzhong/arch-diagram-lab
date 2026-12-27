@@ -19520,6 +19520,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§3.2/F13：两replicas Kimi K3 hybrid KDA/MLA，纵轴每策略的token hit ratio／best offline search result百分比，不是绝对hit rate或理论最优oracle；横轴每GPU GiB非机架总内存。各策略与workload基于其同一容量的offline结果。StarInfer跨副本并按hybrid状态复用边界驱逐，接近offline结果并非所有输入都已缓存；曲线差别不证明相同绝对百分点。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f15",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F15",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-starinfer-F15.png",
+      "sha256": "4804567139f71150ab3413277b023b058021a2b9659abbf6a48376d1cffb8dda",
+      "width": 2784,
+      "height": 1848,
+      "crop_box_pdf_points": [
+        73,
+        71,
+        537,
+        379
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2.1/F15和§5.1：每系统每prefill GPU配置125 GB host memory，前缀感知prefill路由相同；四模型和四负载各面板横轴范围、刻度不同。三角标第一处越界点，不是恰好5s。NarrativeQA、SWE-bench Pro工作集超出单副本GPU+host时，缓存命中差异大；Mooncake和Claude Code有时工作集能放进两层，命中相近但跨GPU命中与host命中代价不同。文中NarrativeQA在GB200 DeepSeek/GLM达最佳基线峰值吞吐5.5–6.5×，不是所有16格同样快。没有尾延迟或等预算跨型号性能结论。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f16",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F16",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-starinfer-F16.png",
+      "sha256": "ed9c6914e00e52e725ad2be10810fe3d92430cd91f9d1222b834415c64bd7873",
+      "width": 3036,
+      "height": 1026,
+      "crop_box_pdf_points": [
+        53,
+        399,
+        559,
+        570
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3.1/F16：2P1D GB200 NVL16、DeepSeek-V3.2，对照有/无deadline-aware chunking。上排平均TTFT对数刻度；下排分别all-reduce、P→D KV copy、short-request KV copy、P→D copy等通信p99，横轴都是req/s但取值不同。NarrativeQA有长缓存故事、短计算，通信占比大；Claude Code prefill compute主导，端到端TTFT降3–4%，两曲线9 req/s均越过5s。下排不是端到端p99；TPOT基本不变据正文。箭头百分比对应特定负载与负荷点，不是整条曲线常数。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f17",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F17",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-starinfer-F17.png",
+      "sha256": "99f0df492224019ba8f8b3f62f89dff9b2d6d2b4e8b74c59801bbdf28c4b0aa0",
+      "width": 1452,
+      "height": 582,
+      "crop_box_pdf_points": [
+        317,
+        71,
+        559,
+        168
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2.2/F17：GLM-5.3、16 GB200、3P1D。定义goodput为平均TTFT≤1s时的最高吞吐，不等于F15未设相同SLO的峰值；横轴仅每prefill GPU用于缓存的host memory，不含HBM或主机其他用途。Claude Code StarInfer在8–16 GB达平台，SGLang约96GB才匹配，vLLM(Mooncake)虽在64GB保持自己的goodput但平台不同。两面板纵轴刻度不同，且非全线性，不能看斜率直比。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f18",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F18",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-starinfer-F18.png",
+      "sha256": "5f76e3b40deb3720cbe0d127911fbad58848babd0bd56f16c1fa9c6d0566dcf4",
+      "width": 1464,
+      "height": 1764,
+      "crop_box_pdf_points": [
+        53,
+        71,
+        297,
+        365
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3.2/F18：2P1D GB200、DeepSeek-V3.2；(a/b) NarrativeQA，关闭cross-replica weight fetch恢复每副本完整权重、cache缩小；本地LRU+peer fetch和local LRU only拆开驱逐与跨副本取数。(c/d) L-Eval门限τ为未缓存tail token数；24 req/s时τ=64平均TTFT约0.24s，对τ=0为13s，TPOT从9.6升12.1ms；τ=256又升15.2ms。(e/f) r扫描：TTFT归一基准为同工作负载r=1非秒，stall为prefill时间等待streamed weights百分比；不同工作负载采用1或2 req/s，较低r释放缓存但等待不必为零。不能推出全部负载最佳τ/r。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f19",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F19",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-starinfer-F19.png",
+      "sha256": "6baac5ffae4a44441c9438508be9ab784e298c78c4997a7c1f2173af6f74c6cf",
+      "width": 1452,
+      "height": 1182,
+      "crop_box_pdf_points": [
+        317,
+        71,
+        559,
+        268
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3.3/F19：Qwen3-235B NarrativeQA、16 GB200。标签为引擎数量×(attention并行方式,MoE并行方式)，4×(TP4,EP4)用4个4 GPU引擎。a和b的吞吐分母不同：input vs output tokens/s。c/d由torch profiler取每DP group一个rank的每请求kernel时间，不是全机架求和或端到端时间；图注未定义箱须具体分位数。TP1相比TP4的attention时间长3.5–4×；EP16 token exchange约2倍于tray内，不能据此说所有decode情形wide-EP差。多副本缓存复用与并行度也共同影响TTFT。"
     }
   ],
   "sources": {

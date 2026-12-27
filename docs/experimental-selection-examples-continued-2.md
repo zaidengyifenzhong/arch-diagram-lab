@@ -33,3 +33,8 @@
 | StarInfer F10：大KV传输对权重截止期的影响 | 同一forward三泳道对齐ready及deadline，标消费者实测等待并报告背景流是否仍满足其时限；不要只优化一种flow。 | [StarInfer F10](experimental-inference-serving-continued.md#starinfer-f10) |
 | StarInfer F11：all-reduce被weight copy干扰与分块后避让 | 允许通信图中明确避免重叠的理由，用同一起点显示两种排程及shared-resource干扰指标，而不把无重叠当低效率。 | [StarInfer F11](experimental-inference-serving-continued.md#starinfer-f11) |
 | StarInfer F13：缓存容量扫描下多工作负载的命中比 | 比较多个缓存策略时用相同横轴各方法分面并注清归一分母；若要绝对命中，还应展示原始hit ratio和offline方法限制。 | [StarInfer F13](experimental-inference-serving-continued.md#starinfer-f13) |
+| StarInfer F15：四种模型×四种负载的吞吐量—首token延迟矩阵 | 多模型多负载用行列分面共享方法图例与纵轴指标，同时保留每格真实吞吐范围和越界符号说明；横轴若混用线性/对数须逐格辨认，避免由图内水平距离估算跨格速度倍数。 | [StarInfer F15](experimental-inference-serving-continued.md#starinfer-f15) |
+| StarInfer F16：端到端TTFT与通信p99配对的分块消融 | 按负载将用户指标和机制指标上下配对，保持同列请求率一致，独立标清平均/分位数、通信类型及单位；若机制大幅改善而总耗时变化小，解释占比而非隐藏反例。 | [StarInfer F16](experimental-inference-serving-continued.md#starinfer-f16) |
+| StarInfer F17：给定TTFT目标的host memory容量—goodput | 容量扫描应写清固定SLO与goodput筛选规则，同时保留真实横轴单位、各方法平台和未达目标的情况；不要把平均SLO宣称为每请求保证。 | [StarInfer F17](experimental-inference-serving-continued.md#starinfer-f17) |
+| StarInfer F18：跨副本fetch、驱逐、路由阈值及驻留比例的成组消融 | 把不同机制消融与参数扫描分行，成对画TTFT/TPOT、归一收益/绝对等待占比，标清工作负载及固定请求率；避免把归一值当时间、把折中参数当通用最优。 | [StarInfer F18](experimental-inference-serving-continued.md#starinfer-f18) |
+| StarInfer F19：部署并行度组合的端到端和GPU核时间对读 | 以相同硬件总数比较多个并行部署，用端到端曲线加核时间分布解释机制，标题写明输入/输出、每rank或每group的统计口径，勿把两个箱图直接拼成请求耗时。 | [StarInfer F19](experimental-inference-serving-continued.md#starinfer-f19) |
