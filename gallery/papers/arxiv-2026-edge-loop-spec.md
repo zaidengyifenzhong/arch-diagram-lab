@@ -8,7 +8,7 @@
 
 [F2](#f2) · [F4](#f4) · [F5](#f5) · [实验轨](../../experimental/credits-arxiv-2026-edge-loop-spec.md)。
 
-精确2026 arXiv v1 CC BY 4.0。PDF声明已提交IEEE且版权未来可能转让，不代表正式发表，也非本版现行的另行转载禁令。F2/F4/F5机制；F1/F6实验；F3公式链接；F7–F12待整理。共享KV通常读取最后LI的K/V、保留敏感token的per-LI entries并微调；不同于仅让投机分支共享同一loop的历史。
+精确2026 arXiv v1 CC BY 4.0。PDF声明已提交IEEE且版权未来可能转让，不代表正式发表，也非本版现行的另行转载禁令。F2/F4/F5机制；F1/F6–F12实验（8张）；F3公式链接；F1–F12均有入口。共享KV通常读取最后LI的K/V、保留敏感token的per-LI entries并微调；不同于仅让投机分支共享同一loop的历史。
 
 ## F2
 

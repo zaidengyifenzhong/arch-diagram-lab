@@ -229,3 +229,117 @@
 **数据 → 画法：** 把roofline的资源瓶颈与同一step的能量观察配对；标峰值、实测区间、单位及数据来源，避免拿per-step结果替代per-accepted-token。 对读 [机制图](design-systems-continued.md#case-edge-loop-spec)。
 
 </details>
+
+<a id="edgeloopspec-f7"></a>
+## 原图卡：EdgeLoopSpec F7：BF16共享KV的能效、流量和接受率解释
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左能量/accepted token随context；中4K/32K访问GB堆叠及a、tokens/s；右容量曲线](../experimental/assets/arxiv-2026-edge-loop-spec-F7.png)](../experimental/assets/arxiv-2026-edge-loop-spec-F7.png)
+
+**F7，物理 p7，arXiv 2612.34918v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-edge-loop-spec.md#edgeloopspec-f7) · [原文](https://arxiv.org/pdf/2612.34918v1#page=7)。
+
+**先看图：** 为什么32K的shared KV与per-LI LoopSpec a同为0.59，却有截然不同的速度？中间16.2 GB是否是驻留KV容量？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-B：Ouro-1.4B BF16，只启用共享KV技术➊。32K LoopSpec per-LI读41.3GB/accepted token、a=.59、5.8 tok/s，共享16.2GB、a=.59、14.6 tok/s；每步平均读取cache个数3.3→1.04，访存/accepted token降2.6×，J/token降约2.5×。4K a .64→.71，5.0 vs8.4GB/token。DtV单step仅1个LI，无类似cache traffic降幅。右容量图比较per-LI与shared（另含权重），不是单step流量；左板级能耗还含idle。
+
+**数据 → 画法：** 把同一系统上下文扫描与选定条件的指标分解对齐；标accepted token、decode step、容量三类分母，解释性能相近的接受率不意味着同样吞吐。 对读 [架构机制](design-systems-continued.md#case-edge-loop-spec)。
+
+</details>
+
+<a id="edgeloopspec-f8"></a>
+## 原图卡：EdgeLoopSpec F8：循环与非循环模型的长上下文板级能耗
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![1K到32K，Ouro-1.4B LoopSpec、Qwen3-4B AR、四技术组合J/accepted token](../experimental/assets/arxiv-2026-edge-loop-spec-F8.png)](../experimental/assets/arxiv-2026-edge-loop-spec-F8.png)
+
+**F8，物理 p7，arXiv 2612.34918v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-edge-loop-spec.md#edgeloopspec-f8) · [原文](https://arxiv.org/pdf/2612.34918v1#page=7)。
+
+**先看图：** 绿线2K→8K降低，是否证明更长上下文总更省能耗？可否将两个不同模型当同质量同输入严格消融？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-F：三条均6.5-bit quantization，Ouro共享KV+其他三技术使相对相似准确率的Qwen3-4B AR优势从约2K扩到32K。LongBench prompts随context变化；作者将绿线2K→8K降低归因更多copies与early-exit机会，非N单变量受控证明。虽每step能耗增长，每accepted token还依赖a；不同模型、不同解码方法，不能当纯模型结构因果或逐任务质量等价。
+
+**数据 → 画法：** 上下文扫描标能耗分母、模型和精度，说明不同prompt长度改变可预测性；不把跨模型比较写成同模型消融。 对读 [架构机制](design-systems-continued.md#case-edge-loop-spec)。
+
+</details>
+
+<a id="edgeloopspec-f9"></a>
+## 原图卡：EdgeLoopSpec F9：早退与逐LI位宽的质量—每步能耗Pareto图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三种marker位宽/早退、mean accuracy阈值、Pareto front与10.5%箭头](../experimental/assets/arxiv-2026-edge-loop-spec-F9.png)](../experimental/assets/arxiv-2026-edge-loop-spec-F9.png)
+
+**F9，物理 p7，arXiv 2612.34918v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-edge-loop-spec.md#edgeloopspec-f9) · [原文](https://arxiv.org/pdf/2612.34918v1#page=7)。
+
+**先看图：** 最低J/step就是推荐配置吗？accuracy limit是95%置信区间？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-C：32K Ouro-1.4B shared-KV，不同KV位宽设置各自QAT；横轴J/decode step，纵轴五项推理与编码任务mean accuracy，水平虚线为相对原BF16均值下降≤1.5个百分点的作者阈值，非CI。KV4-4-4-6与early exit阈值0.9满足界限，较6-6-6-6每步省10.5%；3-3-3-6无早退节能不足，最低能量3-3-3-3不满足准确率。4-4-4-4虽不读低位但在Pareto front下。早退改变输出，均值界限不是逐任务保证。
+
+**数据 → 画法：** 约束优化画可接受区域、配置编码和Pareto front；指明横轴per-step不是per-token、阈值和候选训练差异，不把最低能量直接称最优。 对读 [架构机制](design-systems-continued.md#case-edge-loop-spec)。
+
+</details>
+
+<a id="edgeloopspec-f10"></a>
+## 原图卡：EdgeLoopSpec F10：相同page预算下的每步KV流量与准确率标记
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![HiKV channels、Quest pages；三cache/selection组合GB/step，虚线no-selection和下降箭头](../experimental/assets/arxiv-2026-edge-loop-spec-F10.png)](../experimental/assets/arxiv-2026-edge-loop-spec-F10.png)
+
+**F10，物理 p8，arXiv 2612.34918v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-edge-loop-spec.md#edgeloopspec-f10) · [原文](https://arxiv.org/pdf/2612.34918v1#page=8)。
+
+**先看图：** Quest55%选页意味着总流量必然下降45%吗？HiKV共享选择流量最低是否可取？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-D/Table III：32K、6.5-bit Ouro-1.4B，F10为每pipelined step KV DRAM accesses；per-LI no selection10.5GB、shared no selection2.7GB；Quest55% shared-cache per-LI selection 2.1→shared selection1.8GB（−15%相对蓝bar），并非总weights+KV traffic−45%。Quest55%共选满足mean accuracy阈值，50%不满足；HiKV共channels即使更少读量也accuracy崩坏。作者以previous step的R queries估计求和，KV整页保token，非eviction；比例分母为pages或channels，读GB受重叠/敏感位置影响。
+
+**数据 → 画法：** 同预算法并列每query选与统一选择的总实际读量，标no-selection绝对基线及质量约束；不把元素比例当总I/O比例。 对读 [架构机制](design-systems-continued.md#case-edge-loop-spec)。
+
+</details>
+
+<a id="edgeloopspec-f11"></a>
+## 原图卡：EdgeLoopSpec F11：投机集合单项收益与联合边际收益
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![(a)32K各drafting set独立正负节能、(b)在已选择两组上再添加的边际变化、(c)4K/32K实测能耗及a](../experimental/assets/arxiv-2026-edge-loop-spec-F11.png)](../experimental/assets/arxiv-2026-edge-loop-spec-F11.png)
+
+**F11，物理 p9，arXiv 2612.34918v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-edge-loop-spec.md#edgeloopspec-f11) · [原文](https://arxiv.org/pdf/2612.34918v1#page=9)。
+
+**先看图：** (a)独立为正的集合加入后为何(a)和(b)符号可能相反？+all sets接受率最高是否最低能耗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-E：shared KV削减intermediate refill DRAM导致每避免一步节能变小，extra draft计算能耗占比变大。静态offline基于记录draft选择LI-3 top1、LI-1 top2，(a)单集合与(b)在选定两组之上添加的条件不同；例如LI-1 top4单独正收益但新增在shared下降3.7个百分点，因为避免同一restart可重合。右LongBench绝对板级J/accepted token与a；shared baseline 1.15/2.82 J在4K/32K，选定+copies降到.92/2.49（20.1%/11.7%），all 1.81/4.24且a更大。DtV+copies为另一baseline。不能把各set独立节能相加或把accepts/step当能效。
+
+**数据 → 画法：** 特征选择消融同时显示独立收益、条件边际和最终组合实测，允许负收益并保留a等机制指标；明确每个百分比的参照。 对读 [架构机制](design-systems-continued.md#case-edge-loop-spec)。
+
+</details>
+
+<a id="edgeloopspec-f12"></a>
+## 原图卡：EdgeLoopSpec F12：四项技术递进叠加的能耗与吞吐
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![4K/32K两分面，横条mJ/accepted token、右侧tokens/s同配置；LoopSpec/LoopCache及累积四技术](../experimental/assets/arxiv-2026-edge-loop-spec-F12.png)](../experimental/assets/arxiv-2026-edge-loop-spec-F12.png)
+
+**F12，物理 p9，arXiv 2612.34918v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-edge-loop-spec.md#edgeloopspec-f12) · [原文](https://arxiv.org/pdf/2612.34918v1#page=9)。
+
+**先看图：** 2.1×和1.8×的分母是LoopSpec还是LoopCache？每步改动是否独立、一项不受另一项影响？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-F：同LongBench prompts与6.5-bit、Jetson Thor batch1，LoopCache和LoopSpec per-LI baseline同原模型、kernels/prompts；➊用shared-KV微调模型，➋起用最终优化模型，后续累积，非独立单因素。32K LoopSpec7171 mJ/accepted token、LoopCache3997，➊2819→➋2544→➌2147→➍1942，吞吐12.5/22.6→42.4；4K LoopCache1532→873，吞吐49.5→82.9。2.1×、1.8×相对LoopCache，非整板功率减少同倍；能耗=功率/吞吐。最终Ouro-1.4B mean accuracy较原BF16−.8pp（表IV），不等严格lossless。
+
+**数据 → 画法：** 递进消融显示每个阶段准确配置、独立baseline和同单位绝对量；标倍数的参照以及训练、精度或数据路径变化，避免归因独立。 对读 [架构机制](design-systems-continued.md#case-edge-loop-spec)。
+
+</details>

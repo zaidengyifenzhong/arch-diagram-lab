@@ -18658,6 +18658,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§IV-C：Ouro-1.4B 1K–32K context、batch1 Jetson Thor；peak compute113TFLOP/s、DRAM273 GB/s，测得解码step处于memory-bound，81–88%峰值带宽。右图每decode step的DRAM访问GB和能量J呈近线性；实测功率整板含idle，不能解释成单DRAM器件能耗，也不是J/accepted token（还需接受率a）。在本批量、推理模式与context支持Eq(1)的分析前提，非普遍性能定律。"
+    },
+    {
+      "id": "arxiv-2026-edge-loop-spec-f7",
+      "source_id": "arxiv-2026-edge-loop-spec",
+      "figure": "F7",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-edge-loop-spec-F7.png",
+      "sha256": "a75bb43f0d1a242d31edf98f65add4156040973fa8a208e3517f62a96a21acc0",
+      "width": 3108,
+      "height": 744,
+      "crop_box_pdf_points": [
+        47,
+        48,
+        565,
+        172
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-B：Ouro-1.4B BF16，只启用共享KV技术➊。32K LoopSpec per-LI读41.3GB/accepted token、a=.59、5.8 tok/s，共享16.2GB、a=.59、14.6 tok/s；每步平均读取cache个数3.3→1.04，访存/accepted token降2.6×，J/token降约2.5×。4K a .64→.71，5.0 vs8.4GB/token。DtV单step仅1个LI，无类似cache traffic降幅。右容量图比较per-LI与shared（另含权重），不是单step流量；左板级能耗还含idle。"
+    },
+    {
+      "id": "arxiv-2026-edge-loop-spec-f8",
+      "source_id": "arxiv-2026-edge-loop-spec",
+      "figure": "F8",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-edge-loop-spec-F8.png",
+      "sha256": "efa939edb537cac004b40ffe3219308b69e9181bacc17329604cabebcd65785f",
+      "width": 1530,
+      "height": 522,
+      "crop_box_pdf_points": [
+        47,
+        197,
+        302,
+        284
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-F：三条均6.5-bit quantization，Ouro共享KV+其他三技术使相对相似准确率的Qwen3-4B AR优势从约2K扩到32K。LongBench prompts随context变化；作者将绿线2K→8K降低归因更多copies与early-exit机会，非N单变量受控证明。虽每step能耗增长，每accepted token还依赖a；不同模型、不同解码方法，不能当纯模型结构因果或逐任务质量等价。"
+    },
+    {
+      "id": "arxiv-2026-edge-loop-spec-f9",
+      "source_id": "arxiv-2026-edge-loop-spec",
+      "figure": "F9",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-edge-loop-spec-F9.png",
+      "sha256": "cce247f24574e81846948ecc61b5d319c59415e7c977e8641bbfb5cd06ae31c6",
+      "width": 1530,
+      "height": 900,
+      "crop_box_pdf_points": [
+        310,
+        197,
+        565,
+        347
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-C：32K Ouro-1.4B shared-KV，不同KV位宽设置各自QAT；横轴J/decode step，纵轴五项推理与编码任务mean accuracy，水平虚线为相对原BF16均值下降≤1.5个百分点的作者阈值，非CI。KV4-4-4-6与early exit阈值0.9满足界限，较6-6-6-6每步省10.5%；3-3-3-6无早退节能不足，最低能量3-3-3-3不满足准确率。4-4-4-4虽不读低位但在Pareto front下。早退改变输出，均值界限不是逐任务保证。"
+    },
+    {
+      "id": "arxiv-2026-edge-loop-spec-f10",
+      "source_id": "arxiv-2026-edge-loop-spec",
+      "figure": "F10",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-edge-loop-spec-F10.png",
+      "sha256": "3669ab2238ebd282236d90bc4079cd7c64f0c78b9b6f1aa99344e8e62b3cd345",
+      "width": 1530,
+      "height": 858,
+      "crop_box_pdf_points": [
+        310,
+        48,
+        565,
+        191
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-D/Table III：32K、6.5-bit Ouro-1.4B，F10为每pipelined step KV DRAM accesses；per-LI no selection10.5GB、shared no selection2.7GB；Quest55% shared-cache per-LI selection 2.1→shared selection1.8GB（−15%相对蓝bar），并非总weights+KV traffic−45%。Quest55%共选满足mean accuracy阈值，50%不满足；HiKV共channels即使更少读量也accuracy崩坏。作者以previous step的R queries估计求和，KV整页保token，非eviction；比例分母为pages或channels，读GB受重叠/敏感位置影响。"
+    },
+    {
+      "id": "arxiv-2026-edge-loop-spec-f11",
+      "source_id": "arxiv-2026-edge-loop-spec",
+      "figure": "F11",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-edge-loop-spec-F11.png",
+      "sha256": "879c58ad9e8d39593f520c86116bd853d74e705dd9a841f17ecc44cdfd143b4d",
+      "width": 3108,
+      "height": 630,
+      "crop_box_pdf_points": [
+        47,
+        48,
+        565,
+        153
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-E：shared KV削减intermediate refill DRAM导致每避免一步节能变小，extra draft计算能耗占比变大。静态offline基于记录draft选择LI-3 top1、LI-1 top2，(a)单集合与(b)在选定两组之上添加的条件不同；例如LI-1 top4单独正收益但新增在shared下降3.7个百分点，因为避免同一restart可重合。右LongBench绝对板级J/accepted token与a；shared baseline 1.15/2.82 J在4K/32K，选定+copies降到.92/2.49（20.1%/11.7%），all 1.81/4.24且a更大。DtV+copies为另一baseline。不能把各set独立节能相加或把accepts/step当能效。"
+    },
+    {
+      "id": "arxiv-2026-edge-loop-spec-f12",
+      "source_id": "arxiv-2026-edge-loop-spec",
+      "figure": "F12",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-edge-loop-spec-F12.png",
+      "sha256": "52563a623efa959fbdb5189185af067394c77382a04197ae0f7ca143615a0029",
+      "width": 1530,
+      "height": 972,
+      "crop_box_pdf_points": [
+        47,
+        186,
+        302,
+        348
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-F：同LongBench prompts与6.5-bit、Jetson Thor batch1，LoopCache和LoopSpec per-LI baseline同原模型、kernels/prompts；➊用shared-KV微调模型，➋起用最终优化模型，后续累积，非独立单因素。32K LoopSpec7171 mJ/accepted token、LoopCache3997，➊2819→➋2544→➌2147→➍1942，吞吐12.5/22.6→42.4；4K LoopCache1532→873，吞吐49.5→82.9。2.1×、1.8×相对LoopCache，非整板功率减少同倍；能耗=功率/吞吐。最终Ouro-1.4B mean accuracy较原BF16−.8pp（表IV），不等严格lossless。"
     }
   ],
   "sources": {
@@ -21726,7 +21840,7 @@
       "url": "https://arxiv.org/pdf/2612.34918v1",
       "bytes": 622831,
       "sha256": "ec606329551aa7ce781b2b8d3741ce248296aaf3ca76370f68bf7c28eaccb6f0",
-      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. PDF says submitted to IEEE and copyright may be transferred in future; no present exclusive redistribution restriction stated for the exact version. F1–F6 figures/captions inspected; no separate figure license or adapted-image indication for included figures. F3 equation source link; F7–F12 pending.",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. PDF says submitted to IEEE and copyright may be transferred in future; no present exclusive redistribution restriction stated for the exact version. F1–F12 figures/captions inspected; no separate figure license or adapted-image indication for included figures. F3 equation source link; All 12 figure numbers accounted for: 3 design originals, 8 experimental originals, F3 equation source link.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

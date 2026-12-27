@@ -1186,7 +1186,7 @@ F1以三组冲突提出问题，F2将模型、token时间序列与移动SoC硬�
 <a id="case-edge-loop-spec"></a>
 ## 190. EdgeLoopSpec：跨循环共享 KV 和流水线的 DRAM 访问边界
 
-F2在同一4-LI模型上比较pipeline与draft-then-verify，F4把硬件数据路径同测量链分面，F5展开early exit、proposal/copy和共享page selection。与[实验轨 F1/F6](../experimental/credits-arxiv-2026-edge-loop-spec.md)对读。F3仅公式图，[原文 p3](https://arxiv.org/pdf/2612.34918v1#page=3)；F7–F12后续。
+F2在同一4-LI模型上比较pipeline与draft-then-verify，F4把硬件数据路径同测量链分面，F5展开early exit、proposal/copy和共享page selection。与[实验轨 F1/F6–F12](../experimental/credits-arxiv-2026-edge-loop-spec.md)对读。F3仅公式图，[原文 p3](https://arxiv.org/pdf/2612.34918v1#page=3)；F7–F12能耗、容量与质量取舍均已整理。
 
 ### F2：共享权重与 per-LI/共享KV的流水线访存对照
 

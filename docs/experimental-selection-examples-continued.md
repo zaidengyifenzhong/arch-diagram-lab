@@ -341,3 +341,9 @@
 | Loop.xpu F18：保留中段KV块数与稀疏loop选择扫描 | 将预算大小与机制放置拆成独立扫描，标dense参照、百分比子集分母和固定变量；拒绝数与任务质量需独立衡量。 | [LoopXPU F18](experimental-inference-serving-continued.md#loopxpu-f18) |
 | EdgeLoopSpec F1：DRAM访问量/容量与任务准确率—能耗 | 同一单位若含不同物理口径应分面；能效—质量散点标每个点模型/context、baseline和取舍方向，避免把跨模型、不同阶段倍数相乘。 | [EdgeLoopSpec F1](experimental-inference-serving-continued.md#edgeloopspec-f1) |
 | EdgeLoopSpec F6：Roofline与DRAM流量—整板每步能耗关联 | 把roofline的资源瓶颈与同一step的能量观察配对；标峰值、实测区间、单位及数据来源，避免拿per-step结果替代per-accepted-token。 | [EdgeLoopSpec F6](experimental-inference-serving-continued.md#edgeloopspec-f6) |
+| EdgeLoopSpec F7：BF16共享KV的能效、流量和接受率解释 | 把同一系统上下文扫描与选定条件的指标分解对齐；标accepted token、decode step、容量三类分母，解释性能相近的接受率不意味着同样吞吐。 | [EdgeLoopSpec F7](experimental-inference-serving-continued.md#edgeloopspec-f7) |
+| EdgeLoopSpec F8：循环与非循环模型的长上下文板级能耗 | 上下文扫描标能耗分母、模型和精度，说明不同prompt长度改变可预测性；不把跨模型比较写成同模型消融。 | [EdgeLoopSpec F8](experimental-inference-serving-continued.md#edgeloopspec-f8) |
+| EdgeLoopSpec F9：早退与逐LI位宽的质量—每步能耗Pareto图 | 约束优化画可接受区域、配置编码和Pareto front；指明横轴per-step不是per-token、阈值和候选训练差异，不把最低能量直接称最优。 | [EdgeLoopSpec F9](experimental-inference-serving-continued.md#edgeloopspec-f9) |
+| EdgeLoopSpec F10：相同page预算下的每步KV流量与准确率标记 | 同预算法并列每query选与统一选择的总实际读量，标no-selection绝对基线及质量约束；不把元素比例当总I/O比例。 | [EdgeLoopSpec F10](experimental-inference-serving-continued.md#edgeloopspec-f10) |
+| EdgeLoopSpec F11：投机集合单项收益与联合边际收益 | 特征选择消融同时显示独立收益、条件边际和最终组合实测，允许负收益并保留a等机制指标；明确每个百分比的参照。 | [EdgeLoopSpec F11](experimental-inference-serving-continued.md#edgeloopspec-f11) |
+| EdgeLoopSpec F12：四项技术递进叠加的能耗与吞吐 | 递进消融显示每个阶段准确配置、独立baseline和同单位绝对量；标倍数的参照以及训练、精度或数据路径变化，避免归因独立。 | [EdgeLoopSpec F12](experimental-inference-serving-continued.md#edgeloopspec-f12) |
