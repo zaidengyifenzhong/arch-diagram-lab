@@ -210,3 +210,22 @@
 **数据 → 画法：** 训练质量用step而非wall-time作横轴，说明平滑窗口并区分相同seed与seed敏感性；需额外重复才能证明更广泛统计等价。 对读 [机制图](design-specialized-continued.md#case-unison)。
 
 </details>
+
+<a id="lutram-f5"></a>
+## 原图卡：LUTRAM F5：每输出元素的资源开销和周期消融
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左LUT DSP FF资源利用百分比除以输出数量，右每输出平均cycles阶段柱](../experimental/assets/arxiv-2026-lutram-F5.png)](../experimental/assets/arxiv-2026-lutram-F5.png)
+
+**F5，物理 p4，arXiv 2612.33878v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lutram.md#lutram-f5) · [原文](https://arxiv.org/pdf/2612.33878v1#page=4)。
+
+**先看图：** 图5右侧baseline写16.48；能据此直接得到最终对baseline 5.74倍吞吐提升吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+不能。§V与Table I：8×8 baseline 279 cycles/64 outputs≈4.36；32×32末级2091–2943/1024≈2.04–2.87，正文称1.5–2.1×效率改善；同尺寸最终8×8为170–226 cycles。F5右图baseline却写16.48，与Table I及正文冲突，且caption说Moutputs/s折线/右轴，图内实际只有cycles柱，不能补造曲线或选16.48作基线。左图为各类FPGA资源百分比/输出元素，不是总资源占用同分母相加。均是Vitis HLS 2023.2综合/估算，AMD KV260目标300MHz，16-bit；并非本文展示的真实业务端到端测量。
+
+**数据 → 画法：** 逐步消融须在图、表、正文一致地写输出元素数及最坏/最好周期。资源百分比与资源百分比每output分别标记，发现冲突直接指出而不自行修图。 对读 [机制图](design-specialized-continued.md#case-lutram)。
+
+</details>

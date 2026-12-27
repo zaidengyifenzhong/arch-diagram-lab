@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**130篇 / 539个非实验图示条目（536个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**131篇 / 543个非实验图示条目（540个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -702,3 +702,8 @@ CPU/GPU处理器与执行构件 · VR-Pipe GPU固定功能图形流水线 · 6�
 机器学习训练与推理系统 · CXL共享内存池上的强化学习训练offload、权重同步、条带映射与稀疏更新 · 6张
 
 [![上veRL的reload/gather/broadcast，下Unison共同池存储权重、梯度和优化器state，rollout读新权重](assets/arxiv-2026-unison-F1-89b6071081562ece.png)](papers/arxiv-2026-unison.md#f1)
+
+## [LUTRAM](papers/arxiv-2026-lutram.md)
+专用加速器与可重构/存内计算平台 · FPGA脉动阵列的矩阵分块、LUTRAM移位寄存器供给与HLS资源配置 · 4张
+
+[![4×4 A/B矩阵与两种A行tile、B列tile的示例配对](assets/arxiv-2026-lutram-F1-3798523763f46c19.png)](papers/arxiv-2026-lutram.md#f1)

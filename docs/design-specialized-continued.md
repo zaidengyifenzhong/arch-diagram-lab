@@ -660,3 +660,72 @@ F6(a) chunk streamer 根据prev/target PPTE及CV读取编码chunk；编码指数
 **选图建议：** 在两面板固定GPU/PCIe/CPU/CXL/pool纵层，突出改变的小盒及必经链路；状态驻留用同一颜色保持可比。
 
 </details>
+
+<a id="case-lutram"></a>
+## 157. LUTRAM：从矩阵分块到本地存储供给的FPGA脉动阵列
+
+F1是算法块的逻辑划分，F2/F3解释本地存储结构，F4补完整AXI至阵列路径。F5是[定量评估图](../experimental/credits-arxiv-2026-lutram.md)，不能将示意图的零延迟标注当作端到端实测。
+
+### F1：矩阵分块与输入行列选择示意图
+
+[![4×4 A/B矩阵与两种A行tile、B列tile的示例配对](../gallery/assets/arxiv-2026-lutram-F1-3798523763f46c19.png)](../gallery/papers/arxiv-2026-lutram.md#f1)
+
+*样本外原图 · LUTRAM · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-lutram.md#f1) · [原文](https://arxiv.org/pdf/2612.33878v1#page=2)*
+
+**先看图：** 两组A/B块是否已经画完计算整个输出矩阵需要的所有配对？
+
+<details><summary>核对答案与画法</summary>
+
+§IV-A：4×4输入，TILE SIZE=2。A按行取2×4，B按列取4×2，每对产生2×2输出块；图只演示两种配对，其他交叉配对未展开（图注TILE FACTOR=2但未画）。编号表示数据元素，颜色区分原矩阵行，不是PE阵列位置或搬运时序。
+
+**选图建议：** 从全输入开始，保持元素编号与颜色，再放大代表性的行列块；注明省略的组合和块大小。
+
+</details>
+
+### F2：集中BRAM与分布式LUTRAM供给结构对照
+
+[![上中央BRAM供给四PE、stall示意，下串联移位寄存器LUTRAM各供PE](../gallery/assets/arxiv-2026-lutram-F2-d9db33c274b79270.png)](../gallery/papers/arxiv-2026-lutram.md#f2)
+
+*样本外原图 · LUTRAM · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-lutram.md#f2) · [原文](https://arxiv.org/pdf/2612.33878v1#page=2)*
+
+**先看图：** 图中Zero-Lat Access能否证明目标阵列每一个完整操作零周期？
+
+<details><summary>核对答案与画法</summary>
+
+§IV-B 映射局部input channels至SRL及distributed LUTRAM，文字为零或单周期访问，图中Zero-Lat指PE本地供给路径，非全部计算零延迟。Table I的shift-register阶段BRAM36%→2%，但总cycles5405→6041，说明存储结构改善与全设计延迟须分开读。
+
+**选图建议：** 同一PE数量和位置复用上下对照，突出中央供给与分布供给；若标零/一周期应明确到端点及路径，而非整机。
+
+</details>
+
+### F3：分块BRAM至处理元件的存储层次简图
+
+[![共享BRAM包含四个chunks，各箭头指向PE集合](../gallery/assets/arxiv-2026-lutram-F3-e4fc7ba870f9b6e7.png)](../gallery/papers/arxiv-2026-lutram.md#f3)
+
+*样本外原图 · LUTRAM · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-lutram.md#f3) · [原文](https://arxiv.org/pdf/2612.33878v1#page=2)*
+
+**先看图：** 四个chunk是否代表四个独立BRAM硬件端口？
+
+<details><summary>核对答案与画法</summary>
+
+§IV-C 用array partition将非活动片段保留BRAM，减轻全数组寄存器压力；示例仅四个逻辑chunk到PE集合，未指明4物理端口、bank数量或同时访问周期。Table I partition后FF23→17%、LUT70→45%、BRAM0→36%，并非资源总量都下降。
+
+**选图建议：** 用同一存储边界内的逻辑分区说明容量组织，只有端口确有定义才画物理端口或注明并发约束。
+
+</details>
+
+### F4：AXI与局部矩阵缓冲及并行脉动乘法器系统图
+
+[![AXI连接两条输入burst read、A/B local memory、tile并行脉动阵列、C缓冲及burst write](../gallery/assets/arxiv-2026-lutram-F4-3706518c7afd689a.png)](../gallery/papers/arxiv-2026-lutram.md#f4)
+
+*样本外原图 · LUTRAM · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-lutram.md#f4) · [原文](https://arxiv.org/pdf/2612.33878v1#page=3)*
+
+**先看图：** AXI、bus read、local memory与最后的tile-layer堆叠分别属于哪个层次？
+
+<details><summary>核对答案与画法</summary>
+
+§IV末：AXI及burst read/write连接处理系统和可编程逻辑；A/B读入局部存储，乘法块按tile执行并行，C经局部存储写回；叠层表示TILE FACTOR次并行执行的计算块，不是3D物理堆叠，顶底色格说明线性/二维表示转换而非测得带宽。图未展示精确PE数、端口数量或管理时序。
+
+**选图建议：** 系统级图保留主机到逻辑接口与数据返程，分别画局部存储和计算块；用旁注表示并行实例数或省略阵列内部。
+
+</details>

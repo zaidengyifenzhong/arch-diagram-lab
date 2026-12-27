@@ -308,3 +308,4 @@
 | Unison F9：训练优化逐步消融及局部回退 | 逐步变化的消融表用绝对秒数加相邻变化率，编号每项并保留负优化，区分累积效果和单项变化。 | [Unison F9](experimental-specialized-performance.md#unison-f9) |
 | Unison F10：rollout重启和训练停顿事件对照 | 共享事件时间轴，上面状态下面事件指标，注明stop至join时间与join单次stall，避免将恢复总时长误作同步时间。 | [Unison F10](experimental-specialized-performance.md#unison-f10) |
 | Unison F11：相同种子训练奖励及不同种子对照 | 训练质量用step而非wall-time作横轴，说明平滑窗口并区分相同seed与seed敏感性；需额外重复才能证明更广泛统计等价。 | [Unison F11](experimental-specialized-performance.md#unison-f11) |
+| LUTRAM F5：每输出元素的资源开销和周期消融 | 逐步消融须在图、表、正文一致地写输出元素数及最坏/最好周期。资源百分比与资源百分比每output分别标记，发现冲突直接指出而不自行修图。 | [LUTRAM F5](experimental-specialized-performance.md#lutram-f5) |

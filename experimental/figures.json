@@ -14455,6 +14455,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.7 两系统相同seed给相同prompt顺序，100步平均reward 0.562和0.559；相同seed每step差的标准差0.033，veRL两seed差0.157。图为10-step window均值，不是全部原始点或置信区间；仅7B该任务和种子对照支持稀疏同步质量检查。不同seed虚线是第二次实际run，不是方差带。"
+    },
+    {
+      "id": "arxiv-2026-lutram-f5",
+      "source_id": "arxiv-2026-lutram",
+      "figure": "F5",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2026-lutram-F5.png",
+      "sha256": "96826f33eb6ab7998521ca8f45caa9bdbe6e6e9c5917a9f855aeed97fc6c0dd5",
+      "width": 3090,
+      "height": 1218,
+      "crop_box_pdf_points": [
+        40,
+        48,
+        555,
+        251
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "不能。§V与Table I：8×8 baseline 279 cycles/64 outputs≈4.36；32×32末级2091–2943/1024≈2.04–2.87，正文称1.5–2.1×效率改善；同尺寸最终8×8为170–226 cycles。F5右图baseline却写16.48，与Table I及正文冲突，且caption说Moutputs/s折线/右轴，图内实际只有cycles柱，不能补造曲线或选16.48作基线。左图为各类FPGA资源百分比/输出元素，不是总资源占用同分母相加。均是Vitis HLS 2023.2综合/估算，AMD KV260目标300MHz，16-bit；并非本文展示的真实业务端到端测量。"
     }
   ],
   "sources": {
@@ -16889,6 +16908,25 @@
       "bytes": 407975,
       "sha256": "d0705c661092ce357acc4b8a0654c8320ce962b61cabed00038517d6d0d2d0db",
       "license_evidence": "Exact arXiv v1 abstract page CC BY 4.0; all eleven figures and captions inspected, no separate third-party figure attribution or licensing exception noted. Actual CXL evaluation distinguished from illustrative layout diagrams.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-lutram": {
+      "title": "Matrix Multiplier Unit Based on LUTRAM Memory-Distributed Systolic Arrays on FPGAs",
+      "authors": [
+        "Jhon Gaitán Aguilar",
+        "Paulo C. Cordero Villalobos",
+        "Fabián A. Picado García",
+        "Luis G. León-Vega",
+        "Jorge Castro-Godínez"
+      ],
+      "version": "arXiv 2612.33878v1",
+      "doi": "10.48550/arXiv.2612.33878",
+      "url": "https://arxiv.org/pdf/2612.33878v1",
+      "bytes": 223496,
+      "sha256": "d59122d1653b1e9574cf72eb7de28b11b7039dc79db091706c82c84ac119880d",
+      "license_evidence": "Exact arXiv v1 abstract page CC BY 4.0; five figures including captions reviewed, no separate third-party figure attribution or license exception. F5 literal chart differs from same PDF caption and Table I; source preserved with explanatory caution.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

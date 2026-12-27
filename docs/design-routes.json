@@ -338,6 +338,7 @@
   "case-mocha": "docs/design-specialized-continued.md#case-mocha",
   "case-bulkcommit": "docs/design-specialized-continued.md#case-bulkcommit",
   "case-unison": "docs/design-specialized-continued.md#case-unison",
+  "case-lutram": "docs/design-specialized-continued.md#case-lutram",
   "grains-background-mapping": "docs/design-data-paths.md#grains-background-mapping",
   "grains-three-lookup-paths": "docs/design-data-paths.md#grains-three-lookup-paths",
   "grains-data-semantics": "docs/design-data-paths.md#grains-data-semantics",
