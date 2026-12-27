@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **176 个案例、484 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **177 个案例、487 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -20,7 +20,7 @@
 ## 完整案例分册
 
 - [系统边界、协议与资源表示](design-systems.md)：65 张完整原图卡。
-- [系统边界、协议与资源表示（续）](design-systems-continued.md)：43 张完整原图卡。
+- [系统边界、协议与资源表示（续）](design-systems-continued.md)：46 张完整原图卡。
 - [硬件组织、接口与工作划分](design-organization.md)：67 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
@@ -356,6 +356,9 @@
 
 <a id="case-mia-advisor"></a>
 [case-mia-advisor](design-systems-continued.md#case-mia-advisor)
+
+<a id="case-rampmeter"></a>
+[case-rampmeter](design-systems-continued.md#case-rampmeter)
 
 <a id="hardware-vs-tool"></a>
 [hardware-vs-tool](design-organization.md#hardware-vs-tool)

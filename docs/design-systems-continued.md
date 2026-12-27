@@ -785,3 +785,56 @@ F1用同一到达轨迹说明缓存移动的早晚风险，F2对比信息路径�
 **选图建议：** 用虚实箭头表示反馈/数据流程，标输出是总等待分布且运行时需条件化；物理offload/prefetch与提示本身分开。
 
 </details>
+
+<a id="case-rampmeter"></a>
+## 177. RampMeter：从有限KV驻留画到亚稳态反馈与会话准入
+
+[F1动机混合图](https://arxiv.org/pdf/2612.38927v1#page=2)保留原文链接。F2区分活跃和idle KV，F10解释positive feedback，F15给出会话准入机制。[实验轨](../experimental/credits-arxiv-2026-rampmeter.md)本轮F3–F9，余下F11–F14及F16–F23后续整理。
+
+### F2：GPU KV准入约束与空闲会话host缓存
+
+[![左A/B/C占据GPU KV、D等待；右A offload至host且返回reuse](../gallery/assets/arxiv-2026-rampmeter-F2-f6051aab8e8e1a55.png)](../gallery/papers/arxiv-2026-rampmeter.md#f2)
+
+*样本外原图 · RampMeter · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-rampmeter.md#f2) · [原文](https://arxiv.org/pdf/2612.38927v1#page=2)*
+
+**先看图：** A转移至host是否意味着其KV被丢弃？D何时才可进入？
+
+<details><summary>核对答案与画法</summary>
+
+§2.2–2.3：活跃请求增长占用HBM KV budget，D等活跃请求完成释放空间再准入。agentic session A工具等待时可从GPU offload到host，下一调用若仍缓存则restore复用而非重算；host pool满时才可能驱逐。图块宽高只示意时间和容量，未给绝对GB或延迟；独立call和跨call session不是同一资源生命周期。
+
+**选图建议：** 绘制GPU/host分层、等待及恢复的状态条带，标清缓存迁移而非丢弃，并把请求与会话准入区分。
+
+</details>
+
+### F10：KV驱逐重算的亚稳态正反馈示意
+
+[![new sessions burst进入环：活跃竞争、prefix evict、recompute、延迟、寿命延长](../gallery/assets/arxiv-2026-rampmeter-F10-fed7a00920488a73.png)](../gallery/papers/arxiv-2026-rampmeter.md#f10)
+
+*样本外原图 · RampMeter · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-rampmeter.md#f10) · [原文](https://arxiv.org/pdf/2612.38927v1#page=7)*
+
+**先看图：** 为何负载回落后仍可能不恢复？这个环是否意味着所有过载都必然永久崩溃？
+
+<details><summary>核对答案与画法</summary>
+
+§5.2：burst增加open sessions，当未来会复用的prefix被驱逐，后续call需prefill重算，GPU时间上升、latency延长、session更久不结束，进一步竞争pool并增加驱逐。负载回落后反馈可持续；依赖burst强度/持续、缓存大小与trace，F11–F14/F23量化不同条件，环本身不是永久或普遍崩溃的证明。
+
+**选图建议：** 正反馈图让外部触发与内部持续循环分开，标变量方向与额外工作来源；用事件时间线和反例另行验证。
+
+</details>
+
+### F15：RampMeter会话准入和KV pressure估计架构
+
+[![offline trace profile、open sessions KV×P(return)、新session gate、scheduler/engine/GPU+CPU KV](../gallery/assets/arxiv-2026-rampmeter-F15-09d4cf2f68cf7f0d.png)](../gallery/papers/arxiv-2026-rampmeter.md#f15)
+
+*样本外原图 · RampMeter · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-rampmeter.md#f15) · [原文](https://arxiv.org/pdf/2612.38927v1#page=9)*
+
+**先看图：** later calls为何绕过gate？KV pressure model是当前物理占用还是预测未来复用需求？
+
+<details><summary>核对答案与画法</summary>
+
+§5.3/§6 Eq1：S(t)=Σw_s(t)v_s；active/waiting calls权重1，idle用给定idle time未来24h内返回概率；v_s含最长已见prompt及预期增长，离线用与评估分离trace拟合。S+new demand>C_pool时仅延迟新session首call，later calls已计入需求且直接进scheduler，避免延长存量会话。add/remove instance是可向autoscaler发信号的扩展，非本文实测自动扩缩容保证；示意曲线不是真实概率数值。
+
+**选图建议：** 在系统架构图明确估计量与观测量、准入边界（new vs later call）、反馈路径及执行器；实测保护能力另图。
+
+</details>

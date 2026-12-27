@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**150篇 / 585个非实验图示条目（582个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**151篇 / 588个非实验图示条目（585个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -802,3 +802,8 @@ CPU/GPU处理器与执行构件 · 长上下文稀疏注意力GPU Top-K选择、
 机器学习训练与推理系统 · Agentic LLM分层KV缓存、工具返回时间预测与offload/prefetch调度 · 4张
 
 [![HBM/RAM A/B/C三快照，offload/prefetch及时、过早、过晚六时间线](assets/arxiv-2026-mia-advisor-F1-a37b54aec62cf331.png)](papers/arxiv-2026-mia-advisor.md#f1)
+
+## [RampMeter](papers/arxiv-2026-rampmeter.md)
+机器学习训练与推理系统 · Agentic LLM服务KV容量、前缀复用与亚稳态崩溃防护 · 3张
+
+[![左A/B/C占据GPU KV、D等待；右A offload至host且返回reuse](assets/arxiv-2026-rampmeter-F2-f6051aab8e8e1a55.png)](papers/arxiv-2026-rampmeter.md#f2)

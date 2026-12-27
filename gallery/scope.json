@@ -585,7 +585,10 @@
     "arxiv-2026-mia-advisor-F1-a37b54aec62cf331",
     "arxiv-2026-mia-advisor-F2-842f42a7b263bfe4",
     "arxiv-2026-mia-advisor-F3-5b8cac4475c1e6d6",
-    "arxiv-2026-mia-advisor-F4-0e28fd3d9694b227"
+    "arxiv-2026-mia-advisor-F4-0e28fd3d9694b227",
+    "arxiv-2026-rampmeter-F2-f6051aab8e8e1a55",
+    "arxiv-2026-rampmeter-F10-fed7a00920488a73",
+    "arxiv-2026-rampmeter-F15-09d4cf2f68cf7f0d"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -624,9 +627,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 150,
-    "entries": 585,
-    "original_figure_entries": 582,
+    "papers": 151,
+    "entries": 588,
+    "original_figure_entries": 585,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1605,6 +1608,15 @@
         2,
         3,
         4
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-rampmeter",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        2,
+        10,
+        15
       ]
     }
   ]

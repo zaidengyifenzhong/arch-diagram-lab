@@ -68,6 +68,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'arxiv-2026-perfguard': '操作系统、内存分配与硬件管理层',
     'arxiv-2026-self-sampling-gvr': 'CPU/GPU处理器与执行构件',
     'arxiv-2026-mia-advisor': '机器学习训练与推理系统',
+    'arxiv-2026-rampmeter': '机器学习训练与推理系统',
     'arxiv-2026-decompresso': '专用加速器与可重构/存内计算平台',
     'arxiv-2026-amisim': '模拟器与仿真平台',
     'arxiv-2026-sbox': '内存保护与资源隔离构件',

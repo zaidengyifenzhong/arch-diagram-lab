@@ -268,3 +268,10 @@
 | MIA F11：有限trace业务输出速率柱图 | 吞吐柱图明确分子只业务tokens且分母包含哪些阶段；另报稳态饱和吞吐或请求延迟。 | [MIA F11](experimental-inference-serving.md#mia-f11) |
 | MIA F12：有限trace输出速率随到达率变化 | 负载扫描注明有限/稳态窗口，绝对速率和延迟同时阅读；不同系统纵轴及工作量不能用视觉高度替代比较。 | [MIA F12](experimental-inference-serving.md#mia-f12) |
 | MIA F13：HBM KV容量扫描与回归点 | 参数扫描保留实际退化和相同模型的匹配cap，不把逻辑block数量当物理容量，并说明不同y轴/指标。 | [MIA F13](experimental-inference-serving.md#mia-f13) |
+| RampMeter F3：decode step model与op-level kernel实测 | 组件拟合堆叠与实测散点叠加，标拟合/测量来源、容量限制和误差评估集合。 | [RampMeter F3](experimental-inference-serving.md#rampmeter-f3) |
+| RampMeter F4：解析吞吐-KV需求关系及容量截点 | 模型预测曲线标参数条件和可部署容量线，区分无量纲吞吐份额与HBM占用。 | [RampMeter F4](experimental-inference-serving.md#rampmeter-f4) |
+| RampMeter F5：短burst恢复常数和KV满载后的线性排队 | 恢复图用模型常数与真实时间轨迹配对，标clear定义、起始backlog和是否命中容量限制。 | [RampMeter F5](experimental-inference-serving.md#rampmeter-f5) |
+| RampMeter F6：相同平均到达率下的SLO安全headroom | 用相同occupancy横轴分面，在阈值线上标工作负载与SLO定义，区分模型趋势与实际/仿真运行点。 | [RampMeter F6](experimental-inference-serving.md#rampmeter-f6) |
+| RampMeter F7：生产trace会话calls分布与单session时序 | 将工作负载输入分布与一条可解释轨迹同页呈现，注明样本数和逻辑数据量/实际计算差异。 | [RampMeter F7](experimental-inference-serving.md#rampmeter-f7) |
+| RampMeter F8：稳态到达率-完成率饱和与崩溃对照 | 对照稳态曲线用y=x基准和无限资源参照，说明每组归一分母；再以burst时间线确认是否持久失效。 | [RampMeter F8](experimental-inference-serving.md#rampmeter-f8) |
+| RampMeter F9：暂时burst结束后的goodput恢复对比 | 对齐突发背景与恢复轨迹，标goodput合格条件、窗口和无限资源反事实；不能把达标吞吐为零等同服务完全停止。 | [RampMeter F9](experimental-inference-serving.md#rampmeter-f9) |

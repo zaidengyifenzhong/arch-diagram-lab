@@ -857,3 +857,136 @@ AppendixB.4：A100 Terminal40 JPS .030，9B五cap512/640/768/1024/1536，35B224/
 **数据 → 画法：** 参数扫描保留实际退化和相同模型的匹配cap，不把逻辑block数量当物理容量，并说明不同y轴/指标。 对读 [机制图](design-systems-continued.md#case-mia-advisor)。
 
 </details>
+
+<a id="rampmeter-f3"></a>
+## 原图卡：RampMeter F3：decode step model与op-level kernel实测
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三模型32K context，α+βB+f(B)堆叠拟合与实测点、HBM容量红线](../experimental/assets/arxiv-2026-rampmeter-F3.png)](../experimental/assets/arxiv-2026-rampmeter-F3.png)
+
+**F3，物理 p4，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f3) · [原文](https://arxiv.org/pdf/2612.38927v1#page=4)。
+
+**先看图：** 堆叠色带代表直接测得各组件运行时间吗？0.7–2.0% MAPE可否说整个系统仿真误差<2%？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1：TBT(B)=α+βB+f(B)，α固定权重读/网络、βB按request KV读取、f(B)MoE活跃experts开销（dense为0，较大batch饱和）。按模型、TP、context分别拟合，points为vLLM0.24 op-level GPU kernel时间和，非端到端；MAPE0.7/1.9/2.0%是此拟合对点吻合，非独立系统预测或所有设置误差。红竖线为KV budget对应最大可容纳batch，非GPU算力峰值。
+
+**数据 → 画法：** 组件拟合堆叠与实测散点叠加，标拟合/测量来源、容量限制和误差评估集合。 对读 [机制图](design-systems-continued.md#case-rampmeter)。
+
+</details>
+
+<a id="rampmeter-f4"></a>
+## 原图卡：RampMeter F4：解析吞吐-KV需求关系及容量截点
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![3模型×3 context的KV/每GPU GB随normalized throughput ρ，红线KV容量](../experimental/assets/arxiv-2026-rampmeter-F4.png)](../experimental/assets/arxiv-2026-rampmeter-F4.png)
+
+**F4，物理 p4，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f4) · [原文](https://arxiv.org/pdf/2612.38927v1#page=4)。
+
+**先看图：** ρ=0.5是否指HBM占用50%？为什么KV需求增长超线性？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1：dense定长恒定到达平衡B/(Lout*TBT)=λ，ρ=βLoutλ=βB/TBT即per-request工作时间比例，C(λ)=kα/β·ρ/(1−ρ)；不是显存利用率或GPU occupancy。MoE扩展见AppendixA。不同context和TP影响k、α、β；32K时Llama约ρ.65填满KV，Qwen3约.43–.55。线是模型需求不等于实际分配GB，红线容量来自模型资源设定。
+
+**数据 → 画法：** 模型预测曲线标参数条件和可部署容量线，区分无量纲吞吐份额与HBM占用。 对读 [机制图](design-systems-continued.md#case-rampmeter)。
+
+</details>
+
+<a id="rampmeter-f5"></a>
+## 原图卡：RampMeter F5：短burst恢复常数和KV满载后的线性排队
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左模型/测点秒对ρ，右backlog归一百分比随时间](../experimental/assets/arxiv-2026-rampmeter-F5.png)](../experimental/assets/arxiv-2026-rampmeter-F5.png)
+
+**F5，物理 p5，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f5) · [原文](https://arxiv.org/pdf/2612.38927v1#page=5)。
+
+**先看图：** 右边两条是不是都显示同一burst大小的恢复？左恢复时间是不是直到所有请求都结束？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2：headroom内小扰动exponential时间常数τ/T*=1/(1−ρ)，T*=Lout*TBT*是平衡request服务时间，不是全部backlog清零时间；模型在ρ≤.5和测点约10%内，ρ=.6测约短18%（扩展含MoE/prefill）。右同Qwen3 32K/2K及0.9ρcap，短burst未填满KV；10min双倍到达者填满池后固定spare capacity线性排空，burst size不同。百分比backlog不等于绝对请求数。
+
+**数据 → 画法：** 恢复图用模型常数与真实时间轨迹配对，标clear定义、起始backlog和是否命中容量限制。 对读 [机制图](design-systems-continued.md#case-rampmeter)。
+
+</details>
+
+<a id="rampmeter-f6"></a>
+## 原图卡：RampMeter F6：相同平均到达率下的SLO安全headroom
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![3模型，上SLO violation对均值KV占用，下ρ对占用及1/5/10%点](../experimental/assets/arxiv-2026-rampmeter-F6.png)](../experimental/assets/arxiv-2026-rampmeter-F6.png)
+
+**F6，物理 p5，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f6) · [原文](https://arxiv.org/pdf/2612.38927v1#page=5)。
+
+**先看图：** KV平均占用30%是不是普遍SLO安全阈值？下黑线和上测点是否同一指标？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3/4.3：32K/2K，Poisson/gamma/lognormal CV2/recurring burst(每30min 5min double rate)均值匹配；TTFT及TBT SLO为各自单请求unloaded 5×，违反任一或窗口未完成计violation。λSLO是<5% violation最大mean rate。Poisson约29–36% mean occupancy失效，recurring23–25%、gamma3–9%；不代表任意输入或业务SLO固定阈值。下黑线解析归一ρ与occupancy，marker是不同SLO level对应的运行点，不是上图比例。
+
+**数据 → 画法：** 用相同occupancy横轴分面，在阈值线上标工作负载与SLO定义，区分模型趋势与实际/仿真运行点。 对读 [机制图](design-systems-continued.md#case-rampmeter)。
+
+</details>
+
+<a id="rampmeter-f7"></a>
+## 原图卡：RampMeter F7：生产trace会话calls分布与单session时序
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左两trace calls/session CDF，右各一session prefix/new input/output条](../experimental/assets/arxiv-2026-rampmeter-F7.png)](../experimental/assets/arxiv-2026-rampmeter-F7.png)
+
+**F7，物理 p6，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f7) · [原文](https://arxiv.org/pdf/2612.38927v1#page=6)。
+
+**先看图：** 右侧token量是缓存命中后的实际prefill计算量吗？能用一session图代表整个trace分布吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3/Table1：FreeInference259 sessions、Azure Copilot22492；median39/16 calls，median input167K/53K、new670/721 tokens，输入prefix reuse占98/95%。右bar覆盖每call起止，颜色区分逻辑prefix/new/output，gap工具/用户时间；prefix可复用并不代表运行中必命中，容量限制下需重算。两个示例非典型性证明，左CDF才是全session分布。
+
+**数据 → 画法：** 将工作负载输入分布与一条可解释轨迹同页呈现，注明样本数和逻辑数据量/实际计算差异。 对读 [机制图](design-systems-continued.md#case-rampmeter)。
+
+</details>
+
+<a id="rampmeter-f8"></a>
+## 原图卡：RampMeter F8：稳态到达率-完成率饱和与崩溃对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Chutes conversational与FreeInference agentic，限容量与unlimited对照、y=x](../experimental/assets/arxiv-2026-rampmeter-F8.png)](../experimental/assets/arxiv-2026-rampmeter-F8.png)
+
+**F8，物理 p6，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f8) · [原文](https://arxiv.org/pdf/2612.38927v1#page=6)。
+
+**先看图：** 归一化1是不是同一绝对calls/s？agentic崩溃后输入仍增大为什么完成率反而降低？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1：同Llama3.1-70B replica、host211.5GB/GPU，each run固定session start rate；两轴按同session集合unlimited KV最大completion rate归一，每trace基准可能不同。Chutes不共享prefix，过载平台；FreeInference限KV在≈.55服务速率knee后completion降至.12–.20，unlimited约.87–1.0；额外prefix recomputation增加单call工作。稳态扫描非同一次burst轨迹，completion包括非SLO达标请求，不等同goodput，均为trace驱动模拟。
+
+**数据 → 画法：** 对照稳态曲线用y=x基准和无限资源参照，说明每组归一分母；再以burst时间线确认是否持久失效。 对读 [机制图](design-systems-continued.md#case-rampmeter)。
+
+</details>
+
+<a id="rampmeter-f9"></a>
+## 原图卡：RampMeter F9：暂时burst结束后的goodput恢复对比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![会话/单次请求两trace，no burst与burst限/不限KV，阴影burst](../experimental/assets/arxiv-2026-rampmeter-F9.png)](../experimental/assets/arxiv-2026-rampmeter-F9.png)
+
+**F9，物理 p7，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f9) · [原文](https://arxiv.org/pdf/2612.38927v1#page=7)。
+
+**先看图：** burst后橙线长期为0意味着没有请求完成吗？不限KV绿线能否当实际硬件部署？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1：稳态baseline r0=.82λSLO，Chutes arrival tenfold、Azure 10λSLO 20min新sessions后回r0。goodput为5min窗TTFT达5×unloaded且cap20s的calls/s，与§3双SLO总体口径区分。橙线0意味着无达标goodput，不等于所有请求零完成；Chutes13–30min回升，Azure限KV持续退化；不限KV模拟无prefix eviction约20min恢复，非无限资源真实硬件。两面板不同负载与y轴，不拿绝对rate直接对比。
+
+**数据 → 画法：** 对齐突发背景与恢复轨迹，标goodput合格条件、窗口和无限资源反事实；不能把达标吞吐为零等同服务完全停止。 对读 [机制图](design-systems-continued.md#case-rampmeter)。
+
+</details>

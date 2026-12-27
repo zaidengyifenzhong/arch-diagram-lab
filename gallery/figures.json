@@ -13402,6 +13402,78 @@
       "alt_text": "generation grammar hint、tool statistics、feature fusion、return distribution和HBM/RAM",
       "source_note": "§3.2–3.4 Eq1–3：Hint soft window从dispatch总wait，calibrated F_i是total-wait CDF，按已等待a且尚未返回条件化为G(r|a)=[F(a+r)−F(a)]/[1−F(a)]，未有效Hint或残差历史回统计prior；尾部分布仍可超窗口，不是[10,120]硬限。在线校准由completed wait误差更新。调度结合HBM usage、KV state与latency cost，只在收益超过其他session损害且通过安全检查时改变native行动。",
       "paper_notice": "精确版本13张编号图全部收录，F1–F4机制图，F5–F13实验图。Terminal40/Common28强制解码保留原业务输出与工具wait，衡量serving而非自主任务成功率；vLLM baseline亦采用Mooncake层级缓存，Continuum为依论文复现版本。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-F2-f6051aab8e8e1a55",
+      "asset": "assets/arxiv-2026-rampmeter-F2-f6051aab8e8e1a55.png",
+      "paper_id": "arxiv-2026-rampmeter",
+      "paper_short": "RampMeter",
+      "paper_title": "Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "GPU KV准入约束与空闲会话host缓存",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 1452,
+      "height": 516,
+      "source_url": "https://arxiv.org/pdf/2612.38927v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.38927v1#page=2",
+      "source_version": "arXiv 2612.38927v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Euijun Chung、Jae Hyung Ju、Junhyeok Park、Moinuddin Qureshi、Hyesoon Kim. Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving. arXiv 2612.38927v1. DOI: https://doi.org/10.48550/arXiv.2612.38927. Source: https://arxiv.org/pdf/2612.38927v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.38927v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "左A/B/C占据GPU KV、D等待；右A offload至host且返回reuse",
+      "source_note": "§2.2–2.3：活跃请求增长占用HBM KV budget，D等活跃请求完成释放空间再准入。agentic session A工具等待时可从GPU offload到host，下一调用若仍缓存则restore复用而非重算；host pool满时才可能驱逐。图块宽高只示意时间和容量，未给绝对GB或延迟；独立call和跨call session不是同一资源生命周期。",
+      "paper_notice": "精确版本23张编号图；本轮F2/F10/F15非实验、F3–F9实验，F1混合整图只链接原文，余下F11–F14及F16–F23待整理。区分op-level实测拟合、trace驱动AISimulate、实机验证；F2/F10/F15无实测坐标。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-F10-fed7a00920488a73",
+      "asset": "assets/arxiv-2026-rampmeter-F10-fed7a00920488a73.png",
+      "paper_id": "arxiv-2026-rampmeter",
+      "paper_short": "RampMeter",
+      "paper_title": "Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving",
+      "figure_number": 10,
+      "figure_title": "图 10",
+      "figure_type": "KV驱逐重算的亚稳态正反馈示意",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 1422,
+      "height": 738,
+      "source_url": "https://arxiv.org/pdf/2612.38927v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.38927v1#page=7",
+      "source_version": "arXiv 2612.38927v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 10 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Euijun Chung、Jae Hyung Ju、Junhyeok Park、Moinuddin Qureshi、Hyesoon Kim. Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving. arXiv 2612.38927v1. DOI: https://doi.org/10.48550/arXiv.2612.38927. Source: https://arxiv.org/pdf/2612.38927v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.38927v1. Complete Figure 10 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "new sessions burst进入环：活跃竞争、prefix evict、recompute、延迟、寿命延长",
+      "source_note": "§5.2：burst增加open sessions，当未来会复用的prefix被驱逐，后续call需prefill重算，GPU时间上升、latency延长、session更久不结束，进一步竞争pool并增加驱逐。负载回落后反馈可持续；依赖burst强度/持续、缓存大小与trace，F11–F14/F23量化不同条件，环本身不是永久或普遍崩溃的证明。",
+      "paper_notice": "精确版本23张编号图；本轮F2/F10/F15非实验、F3–F9实验，F1混合整图只链接原文，余下F11–F14及F16–F23待整理。区分op-level实测拟合、trace驱动AISimulate、实机验证；F2/F10/F15无实测坐标。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-F15-09d4cf2f68cf7f0d",
+      "asset": "assets/arxiv-2026-rampmeter-F15-09d4cf2f68cf7f0d.png",
+      "paper_id": "arxiv-2026-rampmeter",
+      "paper_short": "RampMeter",
+      "paper_title": "Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving",
+      "figure_number": 15,
+      "figure_title": "图 15",
+      "figure_type": "RampMeter会话准入和KV pressure估计架构",
+      "category": "非实验图",
+      "pdf_page": 9,
+      "width": 1476,
+      "height": 942,
+      "source_url": "https://arxiv.org/pdf/2612.38927v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.38927v1#page=9",
+      "source_version": "arXiv 2612.38927v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 15 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Euijun Chung、Jae Hyung Ju、Junhyeok Park、Moinuddin Qureshi、Hyesoon Kim. Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving. arXiv 2612.38927v1. DOI: https://doi.org/10.48550/arXiv.2612.38927. Source: https://arxiv.org/pdf/2612.38927v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.38927v1. Complete Figure 15 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "offline trace profile、open sessions KV×P(return)、新session gate、scheduler/engine/GPU+CPU KV",
+      "source_note": "§5.3/§6 Eq1：S(t)=Σw_s(t)v_s；active/waiting calls权重1，idle用给定idle time未来24h内返回概率；v_s含最长已见prompt及预期增长，离线用与评估分离trace拟合。S+new demand>C_pool时仅延迟新session首call，later calls已计入需求且直接进scheduler，避免延长存量会话。add/remove instance是可向autoscaler发信号的扩展，非本文实测自动扩缩容保证；示意曲线不是真实概率数值。",
+      "paper_notice": "精确版本23张编号图；本轮F2/F10/F15非实验、F3–F9实验，F1混合整图只链接原文，余下F11–F14及F16–F23待整理。区分op-level实测拟合、trace驱动AISimulate、实机验证；F2/F10/F15无实测坐标。"
     }
   ],
   "paper_objects": [
@@ -14154,6 +14226,11 @@
       "paper_id": "arxiv-2026-mia-advisor",
       "object_group": "机器学习训练与推理系统",
       "specific_object": "Agentic LLM分层KV缓存、工具返回时间预测与offload/prefetch调度"
+    },
+    {
+      "paper_id": "arxiv-2026-rampmeter",
+      "object_group": "机器学习训练与推理系统",
+      "specific_object": "Agentic LLM服务KV容量、前缀复用与亚稳态崩溃防护"
     }
   ],
   "reading_guides": [
@@ -19751,7 +19828,38 @@
           "url": "https://arxiv.org/pdf/2612.33167v1#page=5"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-rampmeter",
+      "primary_object": "机器学习训练与推理系统",
+      "specific_object": "Agentic LLM服务KV容量、前缀复用与亚稳态崩溃防护",
+      "conditional_design_advice": "亚稳态图应把缓存占用约束、请求/会话不同准入语义、反馈环与实测恢复曲线分开；容量风险以未来需求而非当前驻留为信号。",
+      "this_paper_figure_sequence": "F1动机→F2容量机制→F3/F4解析拟合→F5/F6恢复/SLO→F7–F9 trace现象→F10反馈→F11–F14证据→F15准入→F16–F23实验及补充验证。",
+      "source_ambiguity_or_scope": "精确版本23张编号图；本轮F2/F10/F15非实验、F3–F9实验，F1混合整图只链接原文，余下F11–F14及F16–F23待整理。区分op-level实测拟合、trace驱动AISimulate、实机验证；F2/F10/F15无实测坐标。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            2
+          ],
+          "url": "https://arxiv.org/pdf/2612.38927v1#page=2"
+        },
+        {
+          "figure_id": "F10",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://arxiv.org/pdf/2612.38927v1#page=7"
+        },
+        {
+          "figure_id": "F15",
+          "pdf_pages": [
+            9
+          ],
+          "url": "https://arxiv.org/pdf/2612.38927v1#page=9"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录150篇论文的585个非实验图示条目（582个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA 共104篇／353条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录151篇论文的588个非实验图示条目（585个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter 共105篇／356条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

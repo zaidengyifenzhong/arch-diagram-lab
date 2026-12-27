@@ -17271,6 +17271,139 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "AppendixB.4：A100 Terminal40 JPS .030，9B五cap512/640/768/1024/1536，35B224/256/320/384/448，各自block layout不同，不能直接比较物理bytes。保留35B低容量TTFT及9B 1536 block JCT回归；高cap时原native策略已经能保留更多KV，可能抵消语义建议收益，图只显示关联且无单独因果控制。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f3",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F3",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2026-rampmeter-F3.png",
+      "sha256": "8bd33a47a10871c501f0183e1fb15c6e30db0d9812a22fb37412c651036e359a",
+      "width": 1458,
+      "height": 552,
+      "crop_box_pdf_points": [
+        54,
+        181,
+        297,
+        273
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1：TBT(B)=α+βB+f(B)，α固定权重读/网络、βB按request KV读取、f(B)MoE活跃experts开销（dense为0，较大batch饱和）。按模型、TP、context分别拟合，points为vLLM0.24 op-level GPU kernel时间和，非端到端；MAPE0.7/1.9/2.0%是此拟合对点吻合，非独立系统预测或所有设置误差。红竖线为KV budget对应最大可容纳batch，非GPU算力峰值。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f4",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F4",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2026-rampmeter-F4.png",
+      "sha256": "c9e67c09238cb6110fca00e24cb0d2ffc1242af37b5f740755e8cbc9c3967f8e",
+      "width": 1464,
+      "height": 462,
+      "crop_box_pdf_points": [
+        307,
+        71,
+        551,
+        148
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1：dense定长恒定到达平衡B/(Lout*TBT)=λ，ρ=βLoutλ=βB/TBT即per-request工作时间比例，C(λ)=kα/β·ρ/(1−ρ)；不是显存利用率或GPU occupancy。MoE扩展见AppendixA。不同context和TP影响k、α、β；32K时Llama约ρ.65填满KV，Qwen3约.43–.55。线是模型需求不等于实际分配GB，红线容量来自模型资源设定。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f5",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F5",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-rampmeter-F5.png",
+      "sha256": "8647230fb88e88bd4a98fb83d0eb2b80ae66790e8d59974ddbb2c6332e6a817f",
+      "width": 1446,
+      "height": 630,
+      "crop_box_pdf_points": [
+        54,
+        71,
+        295,
+        176
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2：headroom内小扰动exponential时间常数τ/T*=1/(1−ρ)，T*=Lout*TBT*是平衡request服务时间，不是全部backlog清零时间；模型在ρ≤.5和测点约10%内，ρ=.6测约短18%（扩展含MoE/prefill）。右同Qwen3 32K/2K及0.9ρcap，短burst未填满KV；10min双倍到达者填满池后固定spare capacity线性排空，burst size不同。百分比backlog不等于绝对请求数。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f6",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F6",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-rampmeter-F6.png",
+      "sha256": "ea4e76e2ddbecd9352c2bdd4ca1737d820daa5accd0966aebe876feaf7212d02",
+      "width": 1464,
+      "height": 996,
+      "crop_box_pdf_points": [
+        307,
+        71,
+        551,
+        237
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3/4.3：32K/2K，Poisson/gamma/lognormal CV2/recurring burst(每30min 5min double rate)均值匹配；TTFT及TBT SLO为各自单请求unloaded 5×，违反任一或窗口未完成计violation。λSLO是<5% violation最大mean rate。Poisson约29–36% mean occupancy失效，recurring23–25%、gamma3–9%；不代表任意输入或业务SLO固定阈值。下黑线解析归一ρ与occupancy，marker是不同SLO level对应的运行点，不是上图比例。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f7",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F7",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-rampmeter-F7.png",
+      "sha256": "d5b424908bed8afde878f947efc98e0782eb04b9bda82c63a610084ff4124876",
+      "width": 1452,
+      "height": 444,
+      "crop_box_pdf_points": [
+        54,
+        70,
+        296,
+        144
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3/Table1：FreeInference259 sessions、Azure Copilot22492；median39/16 calls，median input167K/53K、new670/721 tokens，输入prefix reuse占98/95%。右bar覆盖每call起止，颜色区分逻辑prefix/new/output，gap工具/用户时间；prefix可复用并不代表运行中必命中，容量限制下需重算。两个示例非典型性证明，左CDF才是全session分布。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f8",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F8",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-rampmeter-F8.png",
+      "sha256": "dc0566956e62bffbb0fcba36e3b56a6fb8053fb81ec672b411f7473cfde82fab",
+      "width": 1464,
+      "height": 678,
+      "crop_box_pdf_points": [
+        307,
+        70,
+        551,
+        183
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1：同Llama3.1-70B replica、host211.5GB/GPU，each run固定session start rate；两轴按同session集合unlimited KV最大completion rate归一，每trace基准可能不同。Chutes不共享prefix，过载平台；FreeInference限KV在≈.55服务速率knee后completion降至.12–.20，unlimited约.87–1.0；额外prefix recomputation增加单call工作。稳态扫描非同一次burst轨迹，completion包括非SLO达标请求，不等同goodput，均为trace驱动模拟。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f9",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F9",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-rampmeter-F9.png",
+      "sha256": "b69fb1df01bae75477e724da831f437f45da5344dc612b2973ddba1c0d33e043",
+      "width": 1452,
+      "height": 696,
+      "crop_box_pdf_points": [
+        54,
+        70,
+        296,
+        186
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1：稳态baseline r0=.82λSLO，Chutes arrival tenfold、Azure 10λSLO 20min新sessions后回r0。goodput为5min窗TTFT达5×unloaded且cap20s的calls/s，与§3双SLO总体口径区分。橙线0意味着无达标goodput，不等于所有请求零完成；Chutes13–30min回升，Azure限KV持续退化；不限KV模拟无prefix eviction约20min恢复，非无限资源真实硬件。两面板不同负载与y轴，不拿绝对rate直接对比。"
     }
   ],
   "sources": {
@@ -20111,6 +20244,25 @@
       "bytes": 415887,
       "sha256": "6fc815192e9ef23c5f44d2bc4054ad463154e2a5816eeaefc63e8fa34fdc80ee",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F13 and captions reviewed; no separate third-party attribution identified.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-rampmeter": {
+      "title": "Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving",
+      "authors": [
+        "Euijun Chung",
+        "Jae Hyung Ju",
+        "Junhyeok Park",
+        "Moinuddin Qureshi",
+        "Hyesoon Kim"
+      ],
+      "version": "arXiv 2612.38927v1",
+      "doi": "10.48550/arXiv.2612.38927",
+      "url": "https://arxiv.org/pdf/2612.38927v1",
+      "bytes": 947081,
+      "sha256": "38560724e4639212c9230826f2f7965f32944cd05795604d34f3fe84f9aae567",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F2–F10/F15 reviewed. F1 mixed source-only, remaining F11–F14/F16–F23 pending.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
