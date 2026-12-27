@@ -1029,6 +1029,8 @@
   "loopxpu-f16": "docs/experimental-inference-serving-continued.md#loopxpu-f16",
   "loopxpu-f17": "docs/experimental-inference-serving-continued.md#loopxpu-f17",
   "loopxpu-f18": "docs/experimental-inference-serving-continued.md#loopxpu-f18",
+  "edgeloopspec-f1": "docs/experimental-inference-serving-continued.md#edgeloopspec-f1",
+  "edgeloopspec-f6": "docs/experimental-inference-serving-continued.md#edgeloopspec-f6",
   "reflex-f9": "docs/experimental-distributed-verification.md#reflex-f9",
   "reflex-f10": "docs/experimental-distributed-verification.md#reflex-f10",
   "reflex-f11": "docs/experimental-distributed-verification.md#reflex-f11",

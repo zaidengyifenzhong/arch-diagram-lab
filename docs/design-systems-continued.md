@@ -1182,3 +1182,70 @@ F1以三组冲突提出问题，F2将模型、token时间序列与移动SoC硬�
 **选图建议：** 异步图画生产者/消费者、实际存储与可见mask、发布原子边界、回滚失效和fallback；重叠时间示意不写实测百分比。
 
 </details>
+
+<a id="case-edge-loop-spec"></a>
+## 190. EdgeLoopSpec：跨循环共享 KV 和流水线的 DRAM 访问边界
+
+F2在同一4-LI模型上比较pipeline与draft-then-verify，F4把硬件数据路径同测量链分面，F5展开early exit、proposal/copy和共享page selection。与[实验轨 F1/F6](../experimental/credits-arxiv-2026-edge-loop-spec.md)对读。F3仅公式图，[原文 p3](https://arxiv.org/pdf/2612.34918v1#page=3)；F7–F12后续。
+
+### F2：共享权重与 per-LI/共享KV的流水线访存对照
+
+[![上24层堆栈复用4LI；下LoopSpec和DtV八步相同一错draft示例、访问数/accepted tokens](../gallery/assets/arxiv-2026-edge-loop-spec-F2-a7d04c7aaf1fe66d.png)](../gallery/papers/arxiv-2026-edge-loop-spec.md#f2)
+
+*样本外原图 · EdgeLoopSpec · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-edge-loop-spec.md#f2) · [原文](https://arxiv.org/pdf/2612.34918v1#page=2)*
+
+**先看图：** LoopSpec共享权重后是否天然减少所有DRAM访问？8步对应8个接受token吗？
+
+<details><summary>核对答案与画法</summary>
+
+§II/III-A：LoopSpec每step上不同token位于不同LI，例八步权重8次/5接受=1.6，per-LI KV读取26/5=5.2，若共享则8/5=1.6；wrong draft重启流水线。DtV先LI1拟5个draft、其余LI验证，八次weight/4=2，KV 8/4=2（共享前后均读1 cache/step）。共享KV减少两者存储，但只在pipelined schedule中减少每step重复读多个cache；最后LI KV跨loop读需微调恢复准确性，首部及最近敏感token仍per-LI。数字是示意访问次数/已接受token，不是GB/s、周期或实际trace均值。
+
+**选图建议：** 固定LI数、统一decode step横轴和相同错误事件，列各step资源访问数与接受token数，区别平均访存次数、存储容量和实际测量。
+
+</details>
+
+### F4：目标边缘SoC硬件映射与测量/分析流程
+
+[![左LPDDR5X内权重/页minmax/KV高低位、CPU controller与GPU SM/L2；右输入矩阵及计数、时延、整板功耗、accuracy汇合](../gallery/assets/arxiv-2026-edge-loop-spec-F4-a328418873e4dbd6.png)](../gallery/papers/arxiv-2026-edge-loop-spec.md#f4)
+
+*样本外原图 · EdgeLoopSpec · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-edge-loop-spec.md#f4) · [原文](https://arxiv.org/pdf/2612.34918v1#page=4)*
+
+**先看图：** CPU speculation controller和GPU CUDA/Tensor cores的分工是什么？右图board power是GPU kernel energy吗？
+
+<details><summary>核对答案与画法</summary>
+
+§IV：Jetson AGX Thor共享128GB LPDDR5X、峰值273GB/s，CPU14 cores做speculation controller，GPU20 SM做CUDA kernels。图示首4与末128 per-LI敏感token、其他共享，4高bit与2低bit分置；页min/max供页评分。右侧输入模型、方法、context、precision；同GPU batch1，LongBench decode phase循环至少30s、至少3 runs平均，每100ms读整板输入功率（含28.4W idle），吞吐=accepted tokens/run duration，J/token=mean power/throughput。DRAM accesses由访问量计数，accuracy另7 benchmarks；Eq(1)连接分析而非实际hardware wire。MAXN且GPU固定1575MHz。
+
+**选图建议：** 硬件抽象图标存储、数据流和计算单元；相邻分面画测量输入、计数器与分析口径，别把整板功耗误写GPU局部功耗。
+
+</details>
+
+### F5：共享KV的早退、提议复用、分页选择联合机制
+
+[![上pipeline含early exit和queued final-LI pass、proposal/copies；下per-LI分页并集与shared selection](../gallery/assets/arxiv-2026-edge-loop-spec-F5-10e7581b0d4ec14a.png)](../gallery/papers/arxiv-2026-edge-loop-spec.md#f5)
+
+*样本外原图 · EdgeLoopSpec · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-edge-loop-spec.md#f5) · [原文](https://arxiv.org/pdf/2612.34918v1#page=4)*
+
+**先看图：** early exit跳最后LI后该token最后LI的KV也不再计算吗？每LI选3/6 pages为何总读5/6？
+
+<details><summary>核对答案与画法</summary>
+
+§III-B–D：早退需LI2/3预测相同且LI3 top1概率≥阈值，敏感token保6-bit；不做最后LI即时验证可改变输出，但该token最后LI K/V仍入队，在另一token到最后LI时补算，正好已经读6-bit。仅无token到last LI的step才以低bit节省访存。图(a)proposal “is”避免重启，copies “Red Sea”延长，8 step接受10 token，weight8/10=.8；KV用6-bit等价读量6.7/10=.67，不是GB。图(b)每LI各自选3页，读4组并集5/6；(c)按各query汇总score统一3/6页，每LI看同一子集。页为16 token、KV仍存在DRAM，不是eviction；静态offline选择有净能效的draft sets，不是每step动态最优。
+
+**选图建议：** 把跳过计算、延期补状态和避免额外访存分别画；页选择用同一页阵列与查询连线显示并集，不把每query固定比例当总读比例。
+
+</details>
+
+### 对读：同样写“共享 KV”，究竟共享谁的状态？
+
+**先看图：** 将 [Loop.xpu F9](../gallery/papers/arxiv-2026-loop-xpu.md#f9) 与 [EdgeLoopSpec F2](../gallery/papers/arxiv-2026-edge-loop-spec.md#f2)、[F4](../gallery/papers/arxiv-2026-edge-loop-spec.md#f4) 放在一起。两个系统是否都是把 4 个 loop 的 KV bank 合并成一个？如果只看术语“共享”，会错读哪个实验的内存分母？
+
+<details><summary>核对答案和原文</summary>
+
+- Loop.xpu §4.2 [物理 p8](https://arxiv.org/pdf/2612.32117v1#page=8)：KV 依然按 loop 划分 bank，相同 loop 的 fork 共享已提交的 prefix；compatible graph 顺序复用临时 workspace。Full 在受测输入比较 serial greedy，Sparse 额外裁早期 loop 的注意力。
+- EdgeLoopSpec §III-A [物理 p3](https://arxiv.org/pdf/2612.34918v1#page=3)：通常让全部 LI 使用末 LI 的历史 K/V，通过蒸馏微调恢复准确性，敏感首尾位置保留 per-LI entries；early exit 可影响输出。F3 的 C 表示每步读取的 cache 数，不是 runtime workspace 数。
+- 由此，Loop.xpu [F14](../docs/experimental-inference-serving-continued.md#loopxpu-f14) 的三类 runtime buffer allocation（MiB），与本篇 [F1](../docs/experimental-inference-serving-continued.md#edgeloopspec-f1) 的每 accepted token 流量和驻留权重/KV（GB）不是同一分母。也不是同一芯片、相同上下文或相同精度设置的直接比拼。
+
+**画法：** 先明确状态所有者（loop、token、branch、graph），再画何物真正共用、何物仍分离、何时验证和释放。相同词汇不能替代状态映射。
+
+</details>

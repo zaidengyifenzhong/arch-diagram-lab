@@ -191,3 +191,41 @@
 **数据 → 画法：** 将预算大小与机制放置拆成独立扫描，标dense参照、百分比子集分母和固定变量；拒绝数与任务质量需独立衡量。 对读 [架构机制](design-systems-continued.md#case-loop-xpu)。
 
 </details>
+
+<a id="edgeloopspec-f1"></a>
+## 原图卡：EdgeLoopSpec F1：DRAM访问量/容量与任务准确率—能耗
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![上两组GB绝对堆叠按context；下不同模型各方法准确率对J/accepted token对数散点](../experimental/assets/arxiv-2026-edge-loop-spec-F1.png)](../experimental/assets/arxiv-2026-edge-loop-spec-F1.png)
+
+**F1，物理 p1，arXiv 2612.34918v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-edge-loop-spec.md#edgeloopspec-f1) · [原文](https://arxiv.org/pdf/2612.34918v1#page=1)。
+
+**先看图：** 访问量和required storage是否同一种GB？2.6×、3.1×与下方2–3.5×能否连乘？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III/§V-B/G：上图Ouro-1.4B，32K shared KV使pipelined DRAM访问/accepted token相对per-LI LoopSpec减少2.6×，required storage约3.1×降低；前者按接受token累积传输，后者为驻留权重/KV容量，不能互换。下图对LoopCache比较全部四项技术的能效/mean accuracy，三Ouro在32K、Huginn在4K，energy J/accepted token含整板idle；Huginn因最大context4K且32 LI，非同context横比。对LoopCache energy低2.0–3.5×，mean accuracy相对原BF16变化−0.1至−1.3个百分点（表IV），不是所有任务无损；y轴断轴、x轴log。各倍数分母和配置不同不连乘。
+
+**数据 → 画法：** 同一单位若含不同物理口径应分面；能效—质量散点标每个点模型/context、baseline和取舍方向，避免把跨模型、不同阶段倍数相乘。 对读 [机制图](design-systems-continued.md#case-edge-loop-spec)。
+
+</details>
+
+<a id="edgeloopspec-f6"></a>
+## 原图卡：EdgeLoopSpec F6：Roofline与DRAM流量—整板每步能耗关联
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左对数roofline五解码方法不同context、右每step GB到J散点线](../experimental/assets/arxiv-2026-edge-loop-spec-F6.png)](../experimental/assets/arxiv-2026-edge-loop-spec-F6.png)
+
+**F6，物理 p6，arXiv 2612.34918v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-edge-loop-spec.md#edgeloopspec-f6) · [原文](https://arxiv.org/pdf/2612.34918v1#page=6)。
+
+**先看图：** 所有点memory-bound是否证明任意decode、batch、设备都线性？右图J是每token吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-C：Ouro-1.4B 1K–32K context、batch1 Jetson Thor；peak compute113TFLOP/s、DRAM273 GB/s，测得解码step处于memory-bound，81–88%峰值带宽。右图每decode step的DRAM访问GB和能量J呈近线性；实测功率整板含idle，不能解释成单DRAM器件能耗，也不是J/accepted token（还需接受率a）。在本批量、推理模式与context支持Eq(1)的分析前提，非普遍性能定律。
+
+**数据 → 画法：** 把roofline的资源瓶颈与同一step的能量观察配对；标峰值、实测区间、单位及数据来源，避免拿per-step结果替代per-accepted-token。 对读 [机制图](design-systems-continued.md#case-edge-loop-spec)。
+
+</details>

@@ -18620,6 +18620,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.5：Ouro-1.4B在loop1–2扫保留middle块预算K。K2/4/8剪61.2–81.0%仅middle区（另保sink/recent），bitmap mask而非删除KV；reject24–31比dense12高，生成96tokens需156–175 steps vs115。K12/16 reject10/6、steps109–117，throughput14.74–14.84 vs dense11.60 tok/s。底图固定K8改变loop位置，1–2→2–3保 drafting及final验证全context，reject24→14、steps156→97、吞吐11.86→14.76（非改变K）；dense baseline 11.60。Sparse可能改变hidden states，reject更少不等质量更高、非严格greedy等价；任务F1另见§6.4.3。"
+    },
+    {
+      "id": "arxiv-2026-edge-loop-spec-f1",
+      "source_id": "arxiv-2026-edge-loop-spec",
+      "figure": "F1",
+      "physical_page": 1,
+      "asset": "assets/arxiv-2026-edge-loop-spec-F1.png",
+      "sha256": "6525978e1a6bc8054412b4da3ea1547edb009d6e3bbcc158442da59884cc5992",
+      "width": 1530,
+      "height": 1296,
+      "crop_box_pdf_points": [
+        310,
+        205,
+        565,
+        421
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III/§V-B/G：上图Ouro-1.4B，32K shared KV使pipelined DRAM访问/accepted token相对per-LI LoopSpec减少2.6×，required storage约3.1×降低；前者按接受token累积传输，后者为驻留权重/KV容量，不能互换。下图对LoopCache比较全部四项技术的能效/mean accuracy，三Ouro在32K、Huginn在4K，energy J/accepted token含整板idle；Huginn因最大context4K且32 LI，非同context横比。对LoopCache energy低2.0–3.5×，mean accuracy相对原BF16变化−0.1至−1.3个百分点（表IV），不是所有任务无损；y轴断轴、x轴log。各倍数分母和配置不同不连乘。"
+    },
+    {
+      "id": "arxiv-2026-edge-loop-spec-f6",
+      "source_id": "arxiv-2026-edge-loop-spec",
+      "figure": "F6",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-edge-loop-spec-F6.png",
+      "sha256": "8e1b5b009f60f74d4d08259f07479ad73cb344b961c114f5bb7ef36fc3fa65fa",
+      "width": 1530,
+      "height": 774,
+      "crop_box_pdf_points": [
+        47,
+        48,
+        302,
+        177
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-C：Ouro-1.4B 1K–32K context、batch1 Jetson Thor；peak compute113TFLOP/s、DRAM273 GB/s，测得解码step处于memory-bound，81–88%峰值带宽。右图每decode step的DRAM访问GB和能量J呈近线性；实测功率整板含idle，不能解释成单DRAM器件能耗，也不是J/accepted token（还需接受率a）。在本批量、推理模式与context支持Eq(1)的分析前提，非普遍性能定律。"
     }
   ],
   "sources": {
@@ -21671,6 +21709,24 @@
       "bytes": 2584751,
       "sha256": "45ec209fcabdd2f1b998b2199834e46ecfdc318326d43732835b74098fafac62",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F18 figures and captions inspected; no separate figure license or adapted-image attribution identified for included figures. F4 mixed whole source link only; All 18 figures accounted for: 7 design originals, 10 experimental originals, F4 mixed source-only.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-edge-loop-spec": {
+      "title": "Enabling DRAM- and Energy-Efficient Pipelined Self-Speculative Decoding of Looped Transformers on an Edge GPU",
+      "authors": [
+        "Stef Cuyckens",
+        "Robin Geens",
+        "Chao Fang",
+        "Marian Verhelst"
+      ],
+      "version": "arXiv 2612.34918v1",
+      "doi": "10.48550/arXiv.2612.34918",
+      "url": "https://arxiv.org/pdf/2612.34918v1",
+      "bytes": 622831,
+      "sha256": "ec606329551aa7ce781b2b8d3741ce248296aaf3ca76370f68bf7c28eaccb6f0",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. PDF says submitted to IEEE and copyright may be transferred in future; no present exclusive redistribution restriction stated for the exact version. F1–F6 figures/captions inspected; no separate figure license or adapted-image indication for included figures. F3 equation source link; F7–F12 pending.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

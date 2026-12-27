@@ -339,3 +339,5 @@
 | Loop.xpu F16：shape-aware graph管理的递进消融 | 递进消融为每项设计选择最有关联的响应指标，同时保留不利副作用；各子图标有数据的具体阶段而非暗示每项指标全测。 | [LoopXPU F16](experimental-inference-serving-continued.md#loopxpu-f16) |
 | Loop.xpu F17：prefill chunk大小的工作区与TTFT折中 | 共同参数横向对齐资源与时延绝对值，标推荐点和边际代价；勿将配色高亮当统计显著性或唯一最优。 | [LoopXPU F17](experimental-inference-serving-continued.md#loopxpu-f17) |
 | Loop.xpu F18：保留中段KV块数与稀疏loop选择扫描 | 将预算大小与机制放置拆成独立扫描，标dense参照、百分比子集分母和固定变量；拒绝数与任务质量需独立衡量。 | [LoopXPU F18](experimental-inference-serving-continued.md#loopxpu-f18) |
+| EdgeLoopSpec F1：DRAM访问量/容量与任务准确率—能耗 | 同一单位若含不同物理口径应分面；能效—质量散点标每个点模型/context、baseline和取舍方向，避免把跨模型、不同阶段倍数相乘。 | [EdgeLoopSpec F1](experimental-inference-serving-continued.md#edgeloopspec-f1) |
+| EdgeLoopSpec F6：Roofline与DRAM流量—整板每步能耗关联 | 把roofline的资源瓶颈与同一step的能量观察配对；标峰值、实测区间、单位及数据来源，避免拿per-step结果替代per-accepted-token。 | [EdgeLoopSpec F6](experimental-inference-serving-continued.md#edgeloopspec-f6) |
