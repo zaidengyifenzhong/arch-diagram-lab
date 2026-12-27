@@ -425,3 +425,24 @@ F1左侧是单个覆盖闭合run，中央为训练阶段停滞触发的分支树
 **选图建议：** 左面板表达闭环及观测，中央用树画共享前缀，右面板才画更新；明确每阶段重复次数和训练/推理边界，不混入硬件性能数据。
 
 </details>
+
+<a id="case-heterogeneity-dse"></a>
+## 165. Heterogeneity DSE：搜索、合法性检查与目标体系结构评估的边界
+
+F1把搜索策略、硬件配置合法性检查、等功率资源配置、模型中的计算和互连约束分开；[F2–F4](../experimental/credits-arxiv-2026-heterogeneity.md)展示解析模型得分、敏感性和搜索结果，而不是采购后集群实测。
+
+### F1：异构AI/HPC解析设计空间探索框架与约束反馈
+
+[![左搜索基线或LLM团队，中validator及解析器，右得分与方法学，拒绝和合法反馈路径](../gallery/assets/arxiv-2026-heterogeneity-F1-b8c04f31064eb8ff.png)](../gallery/papers/arxiv-2026-heterogeneity.md#f1)
+
+*样本外原图 · HeterogeneityDSE · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-heterogeneity.md#f1) · [原文](https://arxiv.org/pdf/2612.39325v1#page=3)*
+
+**先看图：** 图里planner、device specialist就是硬件设备吗？被拒绝的候选是否也消耗评估预算？
+
+<details><summary>核对答案与画法</summary>
+
+§III–VI：随机、hill climb、BO或LLM planner产生设计JSON；agent role是搜索程序，不是目标硬件。validator检查device/fabric、附着、功率，拒绝返回错误但计一次evaluation；合法进入等1MW provisioning及训练/serving/FP64/coupled的解析模型。Result含相对H100加权几何得分及各工作负载、瓶颈等；agent有更丰富反馈，随机基线只获标量分数。不同于目标模拟时序，校准范围有限。
+
+**选图建议：** 用虚线标失败返回和计数，用分区图区别软件探索流程与待评估系统参数；如需硬件抽象还要另画真实partition、设备与fabric连接。
+
+</details>

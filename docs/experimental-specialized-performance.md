@@ -467,3 +467,60 @@ F1是分析模型：989 TFLOP/s除以3.35 TB/s得到约295 FLOP/Byte分界；dec
 **数据 → 画法：** 长度跨度大用log-log双精度面板，灰线注明模型参照而非测量；标参考精度、输入分布与均值绝对相对误差定义，分开报告位一致性统计。 对读 [机制图](design-specialized-continued.md#case-amx-xmx)。
 
 </details>
+
+<a id="heterogeneitydse-f2"></a>
+## 原图卡：Heterogeneity DSE F2：搜索预算曲线与固定系统的逐负载取舍
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左双硬件目录best-so-far搜索曲线及seed范围，右四种等功率配置六负载相对H100速度](../experimental/assets/arxiv-2026-heterogeneity-F2.png)](../experimental/assets/arxiv-2026-heterogeneity-F2.png)
+
+**F2，物理 p8，arXiv 2612.39325v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-heterogeneity.md#heterogeneitydse-f2) · [原文](https://arxiv.org/pdf/2612.39325v1#page=8)。
+
+**先看图：** 左同一高度意味着每个负载都得到同等加速吗？右19.5%是设备数量比例吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI–VIII，1MW同功率相对H100+NVLink4+IB-NDR；六负载各独占系统，按.25/.30/.10/.10/.10/.15加权几何平均，不是并发混合吞吐。左横轴evaluation（拒绝也计），曲线为均值，阴影为跨seed范围（非CI），full含B200/NVLink5而same-generation剔除它们，保留2024–25非GPU设备。仅画前100次，full基线全部收敛到1.72的结论需TableV 1000次。右19.5%是WSE功率份额，不是设备数，coupled受益但其他负载损失GPU资源；右柱均以H100为1，正文2.4×是相对同构MI300X的加速而非右柱高度；1.36 vs1.34为舍入显示，原文以未舍入值报约1.3%。未校准全系统，不是实测提升。
+
+**数据 → 画法：** 连用budget曲线、固定配置逐工作负载柱；标分母、目录、约束、聚合公式和随机带含义，避免从总分读出每项都提升。 对读 [机制图](design-systems-continued.md#case-heterogeneity-dse)。
+
+</details>
+
+<a id="heterogeneitydse-f3"></a>
+## 原图卡：Heterogeneity DSE F3：固定异构方案的效率假设扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![横轴wafer-scale compute efficiency，异构80.5/19.5曲线、同构MI300X基线、假设.30标线](../experimental/assets/arxiv-2026-heterogeneity-F3.png)](../experimental/assets/arxiv-2026-heterogeneity-F3.png)
+
+**F3，物理 p8，arXiv 2612.39325v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-heterogeneity.md#heterogeneitydse-f3) · [原文](https://arxiv.org/pdf/2612.39325v1#page=8)。
+
+**先看图：** 横轴是在采购清单中替换不同代设备？.24交叉是测量误差界吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII固定1MW设计把80.5%功率给MI300X、19.5%给WSE，同用IB XDR。只扫wafer-scale计算效率µ，.30是假设值，约.24为与同构MI300X相交的模型预测；.60约提高10%。不是实测效率或置信界。多参数200次扰动是另一实验，80.5/19.5胜同构150/200，整个候选池最佳异构胜最佳同构64%，不可混为F3交点的置信度。
+
+**数据 → 画法：** 参数不确定性用固定配置曲线＋基线交点，同时另报多参数扰动范围或样本分布，标实际假设值。 对读 [机制图](design-systems-continued.md#case-heterogeneity-dse)。
+
+</details>
+
+<a id="heterogeneitydse-f4"></a>
+## 原图卡：Heterogeneity DSE F4：等评估次数的planner搜索结果与运行差异
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![8模型平均最佳得分、单次seed点与误差条、同构及random100参照](../experimental/assets/arxiv-2026-heterogeneity-F4.png)](../experimental/assets/arxiv-2026-heterogeneity-F4.png)
+
+**F4，物理 p9，arXiv 2612.39325v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-heterogeneity.md#heterogeneitydse-f4) · [原文](https://arxiv.org/pdf/2612.39325v1#page=9)。
+
+**先看图：** 随机搜索参照和planner预算一致吗？均值高能推出更快找到设计？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI/VIII各planner约50次evaluation预算（可能提前停，TableVI部分均值52与标称50预算存在出入，原因未明确）；随机虚线是100 evaluations，同构线为1.34。柱为seed均值，点为单个run，F4图注未定义误差条统计量，不能默认为95%CI。多数3 seeds，muse六次；118个agent runs还包含其他消融，不是每根柱的样本数。Planner有设备约束和瓶颈反馈、基线只有标量，TableVI模型耗时3.3–108.7min；1000 BO约6s解析器，评价数非等wall-clock。
+
+**数据 → 画法：** 均值柱与原始点同画，并注明目标预算、是否提前终止与参照采用不同预算；搜索效率应另报告时间/调用费用及信息可见性。 对读 [机制图](design-systems-continued.md#case-heterogeneity-dse)。
+
+</details>

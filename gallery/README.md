@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**138篇 / 555个非实验图示条目（552个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**139篇 / 556个非实验图示条目（553个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -742,3 +742,8 @@ CPU/GPU处理器与执行构件 · Intel Xeon AMX与XMX矩阵乘加数值路径�
 RTL验证、生成与修复工具 · RTL覆盖闭合、模拟器反馈、训练阶段分支采样与共享轨迹信用分配 · 1张
 
 [![三栏policy/coverage grader循环、停滞节点分支树、leaf reward归一及训练反馈，底部明确推理无树](assets/arxiv-2026-stimforge-F1-058a8f436140e7d9.png)](papers/arxiv-2026-stimforge.md#f1)
+
+## [HeterogeneityDSE](papers/arxiv-2026-heterogeneity.md)
+模拟器与仿真平台 · AI/HPC异构系统等功率设计空间搜索与约束感知解析评估器 · 1张
+
+[![左搜索基线或LLM团队，中validator及解析器，右得分与方法学，拒绝和合法反馈路径](assets/arxiv-2026-heterogeneity-F1-b8c04f31064eb8ff.png)](papers/arxiv-2026-heterogeneity.md#f1)

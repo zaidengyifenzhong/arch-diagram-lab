@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **809 张实验原图（128 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **812 张实验原图（129 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -93,6 +93,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **Heterogeneity DSE F4：等评估次数的planner搜索结果与运行差异**<br>[<img src="../experimental/assets/arxiv-2026-heterogeneity-F4.png" alt="8模型平均最佳得分、单次seed点与误差条、同构及random100参照" width="260">](../experimental/assets/arxiv-2026-heterogeneity-F4.png)<br>[读法](experimental-specialized-performance.md#heterogeneitydse-f4) · [署名](../experimental/credits-arxiv-2026-heterogeneity.md#heterogeneitydse-f4) | 均值柱与原始点同画，并注明目标预算、是否提前终止与参照采用不同预算；搜索效率应另报告时间/调用费用及信息可见性。 |
 | **NDGuard F9：冻结风险模型与按温度分箱的留出验证**<br>[<img src="../experimental/assets/arxiv-2026-ndguard-F9.png" alt="四种等待量，每格温度—变化份额点及Wilson区间、冻结曲线" width="260">](../experimental/assets/arxiv-2026-ndguard-F9.png)<br>[读法](experimental-inference-serving.md#ndguard-f9) · [署名](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f9) | 多条件共享小面板坐标，点和线分别标留出测量与冻结预测，显示整组计数及分箱不确定性。 |
 | **NDGuard F4：不同运行时文本变化率与分母**<br>[<img src="../experimental/assets/arxiv-2026-ndguard-F4.png" alt="横向比率条形图附变化调用数与总调用数" width="260">](../experimental/assets/arxiv-2026-ndguard-F4.png)<br>[读法](experimental-inference-serving.md#ndguard-f4) · [署名](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f4) | 比例横条同时写分子分母，明确每组触发条件；若叫跨平台公平比较需匹配模型、负载、温度与运行时。 |
 | **ArchEval F12：设计流程提示消融与预测误差**<br>[<img src="../experimental/assets/arxiv-2026-archeval-F12.png" alt="三任务两种prompt的best-so-far阶梯曲线，与设计流程提示下各次预测相对误差散点/中位趋势" width="260">](../experimental/assets/arxiv-2026-archeval-F12.png)<br>[读法](experimental-simulator-validation.md#archeval-f12) · [署名](../experimental/credits-arxiv-2026-archeval.md#archeval-f12) | 同任务/模型/预算保留默认与修改提示两线；绝对查询数、最优成绩、预测误差与最终held-out得分分别记录。 |

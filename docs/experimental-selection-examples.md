@@ -358,3 +358,6 @@
 | NDGuard F15：每个prompt的替代token序列复现分布 | 分类堆叠要标分类互斥关系、跨面板含义、分母；若比较风险率而非数量应补充总调用数。 | [NDGuard F15](experimental-inference-serving.md#ndguard-f15) |
 | NDGuard F16：量化格式变化与线程差异的双层对照 | 同题配对的不同变更来源用并列柱，分开文本和任务决策；量化变化、确定的配置差异及运行内随机性不要统称噪声。 | [NDGuard F16](experimental-inference-serving.md#ndguard-f16) |
 | StimForge F2：训练wall-clock构成与优化上限 | 只回答单次运行份额时可用有标签环图；跨配置同时比较绝对时间与组成宜并列堆叠柱，注明重叠与统计窗口。 | [StimForge F2](experimental-distributed-verification.md#stimforge-f2) |
+| Heterogeneity DSE F2：搜索预算曲线与固定系统的逐负载取舍 | 连用budget曲线、固定配置逐工作负载柱；标分母、目录、约束、聚合公式和随机带含义，避免从总分读出每项都提升。 | [HeterogeneityDSE F2](experimental-specialized-performance.md#heterogeneitydse-f2) |
+| Heterogeneity DSE F3：固定异构方案的效率假设扫描 | 参数不确定性用固定配置曲线＋基线交点，同时另报多参数扰动范围或样本分布，标实际假设值。 | [HeterogeneityDSE F3](experimental-specialized-performance.md#heterogeneitydse-f3) |
+| Heterogeneity DSE F4：等评估次数的planner搜索结果与运行差异 | 均值柱与原始点同画，并注明目标预算、是否提前终止与参照采用不同预算；搜索效率应另报告时间/调用费用及信息可见性。 | [HeterogeneityDSE F4](experimental-specialized-performance.md#heterogeneitydse-f4) |

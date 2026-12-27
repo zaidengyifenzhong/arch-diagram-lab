@@ -15405,6 +15405,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§V-E：五部分相加100%，分母是训练wall-clock，不是调用数、GPU-hours或DUT目标执行时间。84.7%为testbench生成、模拟含coverage只有4.1%。假设其他阶段完全不变且可加，单独把模拟时间降为零，整体仅有1/(1−.041)≈1.043×的理想上界；这是读图条件推算，不是作者测量speedup。分支还共享生成前缀，因此完整机制可能改变其他阶段。TableVI的L4/A100/H100 GPU-hours未做换算，不宜从中直接推出成本比较。"
+    },
+    {
+      "id": "arxiv-2026-heterogeneity-f2",
+      "source_id": "arxiv-2026-heterogeneity",
+      "figure": "F2",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-heterogeneity-F2.png",
+      "sha256": "902b34c61bceb150779473b456710ee8472dfb18ab9e2eb1a04f6e3fcf308bff",
+      "width": 3096,
+      "height": 996,
+      "crop_box_pdf_points": [
+        48,
+        61,
+        564,
+        227
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI–VIII，1MW同功率相对H100+NVLink4+IB-NDR；六负载各独占系统，按.25/.30/.10/.10/.10/.15加权几何平均，不是并发混合吞吐。左横轴evaluation（拒绝也计），曲线为均值，阴影为跨seed范围（非CI），full含B200/NVLink5而same-generation剔除它们，保留2024–25非GPU设备。仅画前100次，full基线全部收敛到1.72的结论需TableV 1000次。右19.5%是WSE功率份额，不是设备数，coupled受益但其他负载损失GPU资源；右柱均以H100为1，正文2.4×是相对同构MI300X的加速而非右柱高度；1.36 vs1.34为舍入显示，原文以未舍入值报约1.3%。未校准全系统，不是实测提升。"
+    },
+    {
+      "id": "arxiv-2026-heterogeneity-f3",
+      "source_id": "arxiv-2026-heterogeneity",
+      "figure": "F3",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-heterogeneity-F3.png",
+      "sha256": "4b3952712134f91014c381796354d6970c89df9c8ace52c657cf15ff15f6a812",
+      "width": 1506,
+      "height": 732,
+      "crop_box_pdf_points": [
+        49,
+        276,
+        300,
+        398
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII固定1MW设计把80.5%功率给MI300X、19.5%给WSE，同用IB XDR。只扫wafer-scale计算效率µ，.30是假设值，约.24为与同构MI300X相交的模型预测；.60约提高10%。不是实测效率或置信界。多参数200次扰动是另一实验，80.5/19.5胜同构150/200，整个候选池最佳异构胜最佳同构64%，不可混为F3交点的置信度。"
+    },
+    {
+      "id": "arxiv-2026-heterogeneity-f4",
+      "source_id": "arxiv-2026-heterogeneity",
+      "figure": "F4",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-heterogeneity-F4.png",
+      "sha256": "13fca3c46a95954105109dfb7ed4b2e3c0cea7e9213b5e6bb118056306d587bc",
+      "width": 1506,
+      "height": 804,
+      "crop_box_pdf_points": [
+        49,
+        52,
+        300,
+        186
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI/VIII各planner约50次evaluation预算（可能提前停，TableVI部分均值52与标称50预算存在出入，原因未明确）；随机虚线是100 evaluations，同构线为1.34。柱为seed均值，点为单个run，F4图注未定义误差条统计量，不能默认为95%CI。多数3 seeds，muse六次；118个agent runs还包含其他消融，不是每根柱的样本数。Planner有设备约束和瓶颈反馈、基线只有标量，TableVI模型耗时3.3–108.7min；1000 BO约6s解析器，评价数非等wall-clock。"
     }
   ],
   "sources": {
@@ -18008,6 +18065,22 @@
       "bytes": 326567,
       "sha256": "ef7690d22f531292e05fcc350050f8fa9a9662ec8e1f1b1a4d05bdb88ab467cd",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F1 and F2 author-created figures and captions inspected. F1 illustrative coverage and reward values; F2 reported average training wall-clock decomposition.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-heterogeneity": {
+      "title": "Making Heterogeneity Count: Agentic Design-Space Exploration for AI and HPC Systems",
+      "authors": [
+        "Kashyap Manjusha",
+        "Murali Emani"
+      ],
+      "version": "arXiv 2612.39325v1",
+      "doi": "10.48550/arXiv.2612.39325",
+      "url": "https://arxiv.org/pdf/2612.39325v1",
+      "bytes": 2296989,
+      "sha256": "c83e118cf757044adfb0fd9d17198111246ff41cd5e9078f3f5785533fed16a1",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; all four numbered author figures reviewed. F1 workflow; F2–4 analytical evaluator/search experiments, not cluster measurements.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

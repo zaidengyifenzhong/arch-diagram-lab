@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录138篇论文的555个非实验图示条目（552个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge 共92篇／323条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录139篇论文的556个非实验图示条目（553个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE 共93篇／324条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -17363,6 +17363,43 @@
         48,
         564,
         222
+      ],
+      "dpi": 432,
+      "review_note": "Exact version CC BY 4.0 verified; complete schematic and caption inspected; no separate third-party credits."
+    },
+    {
+      "id": "arxiv-2026-heterogeneity-F1-b8c04f31064eb8ff",
+      "asset": "assets/arxiv-2026-heterogeneity-F1-b8c04f31064eb8ff.png",
+      "paper_id": "arxiv-2026-heterogeneity",
+      "paper_short": "HeterogeneityDSE",
+      "paper_title": "Making Heterogeneity Count: Agentic Design-Space Exploration for AI and HPC Systems",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "异构AI/HPC解析设计空间探索框架与约束反馈",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 3096,
+      "height": 1134,
+      "source_url": "https://arxiv.org/pdf/2612.39325v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.39325v1#page=3",
+      "source_version": "arXiv 2612.39325v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Kashyap Manjusha、Murali Emani. Making Heterogeneity Count: Agentic Design-Space Exploration for AI and HPC Systems. arXiv 2612.39325v1. DOI: https://doi.org/10.48550/arXiv.2612.39325. Source: https://arxiv.org/pdf/2612.39325v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.39325v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "左搜索基线或LLM团队，中validator及解析器，右得分与方法学，拒绝和合法反馈路径",
+      "source_note": "§III–VI：随机、hill climb、BO或LLM planner产生设计JSON；agent role是搜索程序，不是目标硬件。validator检查device/fabric、附着、功率，拒绝返回错误但计一次evaluation；合法进入等1MW provisioning及训练/serving/FP64/coupled的解析模型。Result含相对H100加权几何得分及各工作负载、瓶颈等；agent有更丰富反馈，随机基线只获标量分数。不同于目标模拟时序，校准范围有限。",
+      "paper_notice": "精确版本4张编号图，F1非实验框架图，F2–F4实验图。目标硬件通过device archetype及fabric模型抽象表达，框图不是具体集群的物理互连拓扑。§IV明确仅H100测量及单个wafer-scale点做端到端校准，MI300X/B200、新fabric及coupled工作负载未测量验证。",
+      "sha256": "b8c04f31064eb8ffd3fe1a8f9239d664346547ae5574cf69eb4eae81d532796c",
+      "source_pdf_sha256": "c83e118cf757044adfb0fd9d17198111246ff41cd5e9078f3f5785533fed16a1",
+      "license_evidence_url": "https://arxiv.org/abs/2612.39325v1",
+      "size_bytes": 2568832,
+      "git_blob_sha": "29b208f766854d40f72f52a7f8d5e58c7664d132",
+      "crop_box_pdf_points": [
+        48,
+        48,
+        564,
+        237
       ],
       "dpi": 432,
       "review_note": "Exact version CC BY 4.0 verified; complete schematic and caption inspected; no separate third-party credits."
