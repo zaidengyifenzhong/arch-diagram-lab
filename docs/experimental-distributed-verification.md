@@ -743,3 +743,60 @@ Appendix E：sending smoltcp→Linux和receiving反向独立bench，10轮中位�
 **数据 → 画法：** 展示条件分布需同时给纳入/排除样本、终点定义、log轴与中位，和F3失败计数及包含排队的独立延迟指标配读。 对读 [机制图](design-systems-continued.md#case-rushhour)。
 
 </details>
+
+<a id="lpfid-f4"></a>
+## 原图卡：LPFid F4：已判断模块行中的范围遗漏比率
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![3组点+Wilson 95%区间及分子分母：4/49、9/632、13/681](../experimental/assets/arxiv-2026-lpfid-F4.png)](../experimental/assets/arxiv-2026-lpfid-F4.png)
+
+**F4，物理 p13，arXiv 2612.30076v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lpfid.md#lpfid-f4) · [原文](https://arxiv.org/pdf/2612.30076v1#page=13)。
+
+**先看图：** 4/49与9/632能作为两个独立发行版的总体漏洞率比较吗？为什么图标All但不包括Oracle？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1/Table4：仅纳入scope判定complete或遗漏的module rows，openEuler x86-64 4/49=8.16%，其他五发行版 pooled9/632=1.42%，汇总13/681=1.91%。同fix的累计发布重复计row，作者明确Wilson95%仅描述row而非发行版总体率；Oracle Ksplice单位不是module，未并入；partial header、未评分项不在分母。不能把13行看成13个独立漏洞，更不能以点值排列产品安全性。
+
+**数据 → 画法：** 比例图直接标事件/样本分母和区间方法，说明排除对象、重复单位和汇总非独立性，避免用发行版行数作因果比较。 对读 [机制图](design-systems-continued.md#case-lpfid)。
+
+</details>
+
+<a id="lpfid-f6"></a>
+## 原图卡：LPFid F6：检测率分组与loader结果组成
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左按故障类型画不同检查和Wilson区间，右5231 operator mutants绝对数堆叠](../experimental/assets/arxiv-2026-lpfid-F6.png)](../experimental/assets/arxiv-2026-lpfid-F6.png)
+
+**F6，物理 p19，arXiv 2612.30076v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lpfid.md#lpfid-f6) · [原文](https://arxiv.org/pdf/2612.30076v1#page=19)。
+
+**先看图：** 左蓝点接近100%是否证明所有故障均被同一检查捕获？右侧4494表示已正确修复吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3–5.4：右5231个real-fix operator mutant中4494加载/启用/transition完成（85.9%），其他为349 crash、58 not enabled、325 load reject、5 transition not done；该“accepted”不是正确修复。左每operator检测比例，真实fix module与fixture不同；PS3仅评14/123模块，不能直接与全样本百分比当完全匹配。binding检查不能检测不改变relocation的constant类，immediate check另覆盖1111 body mutants；样本含一等价mutant，后文非等价5230。
+
+**数据 → 画法：** 分面展示检测能力和接受状态，注明注入分母、检查适用范围和置信区间；保留覆盖盲区，不把loader通过当真阳性。 对读 [机制图](design-systems-continued.md#case-lpfid)。
+
+</details>
+
+<a id="lpfid-f7"></a>
+## 原图卡：LPFid F7：参考工具链距离与误报率
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![同build、同版本异build、GCC差一大版本的两检查 false-alarm率和Wilson95%](../experimental/assets/arxiv-2026-lpfid-F7.png)](../experimental/assets/arxiv-2026-lpfid-F7.png)
+
+**F7，物理 p21，arXiv 2612.30076v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lpfid.md#lpfid-f7) · [原文](https://arxiv.org/pdf/2612.30076v1#page=21)。
+
+**先看图：** 横轴三个类别距离能当线性numeric变量外推？误报率是所有受影响真实故障漏检比例吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.4：在未修改real-fix modules上测false alarm，不是漏检或真实故障率；当compiler差一个大版本，binding alarm18/33=54.5%，同build参照显著更低。两类check分别比较不同对象；Wilson95%反映该样本。横轴是三级类别，线只帮助比较，不可据等距斜率推其它GCC版本；参考须用模块自身toolchain。本图与F6注入样本检测率互补。
+
+**数据 → 画法：** 验证图把无故障误报与注入故障检出分开，按参考构建匹配条件分组，分类轴不伪装为连续尺度。 对读 [机制图](design-systems-continued.md#case-lpfid)。
+
+</details>

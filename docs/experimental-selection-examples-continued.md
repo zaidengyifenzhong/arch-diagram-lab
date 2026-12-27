@@ -294,3 +294,6 @@
 | ShortPrompts F7：session cap和可容纳工作集边界 | 同一事件图显示截幅与实际峰值、容量带的计算口径；cap策略需要同时报告客户端排队、未完成或未准入，不能仅看服务器队列。 | [ShortPrompts F7](experimental-inference-serving.md#shortprompts-f7) |
 | RushHour F3：未正确结束的四类结果计数 | 堆叠计数按互斥结果分类，注明相同分母及省略的成功类别，标总数不把未显示的正确停止误称修复成功。 | [RushHour F3](experimental-distributed-verification.md#rushhour-f3) |
 | RushHour F4：条件正确终点的耗时点阵分布 | 展示条件分布需同时给纳入/排除样本、终点定义、log轴与中位，和F3失败计数及包含排队的独立延迟指标配读。 | [RushHour F4](experimental-distributed-verification.md#rushhour-f4) |
+| LPFid F4：已判断模块行中的范围遗漏比率 | 比例图直接标事件/样本分母和区间方法，说明排除对象、重复单位和汇总非独立性，避免用发行版行数作因果比较。 | [LPFid F4](experimental-distributed-verification.md#lpfid-f4) |
+| LPFid F6：检测率分组与loader结果组成 | 分面展示检测能力和接受状态，注明注入分母、检查适用范围和置信区间；保留覆盖盲区，不把loader通过当真阳性。 | [LPFid F6](experimental-distributed-verification.md#lpfid-f6) |
+| LPFid F7：参考工具链距离与误报率 | 验证图把无故障误报与注入故障检出分开，按参考构建匹配条件分组，分类轴不伪装为连续尺度。 | [LPFid F7](experimental-distributed-verification.md#lpfid-f7) |

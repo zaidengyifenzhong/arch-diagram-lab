@@ -922,3 +922,56 @@ F1画出login node、compute nodes与外部推理服务的结构及权限边界�
 **选图建议：** 用泳道分别标请求/返回、错误、分支和依赖future，明确allocation持续边界；时刻/耗时须另用测量图。
 
 </details>
+
+<a id="case-lpfid"></a>
+## 181. LPFid：从补丁加载成功到修复一致性检查
+
+F1用已公开、作者称厂商已修复的案例区分补丁模块含有代码与内核实际使用代码；F2把研究问题与证据位置映射到生成、交付、加载和独立参照链；F3画scope check的三次编译和候选分流。F5含机制和运行count混合，保留[原文物理p17](https://arxiv.org/pdf/2612.30076v1#page=17)链接。实验轨F4/F6/F7给分母、置信区间与工具链敏感性。
+
+### F1：已修正公开案例的模块／内核关系示意
+
+[![运行内核与已加载模块双栏，wrapper/clone及replacement表，红未使用/绿重定向](../gallery/assets/arxiv-2026-lpfid-F1-f47d373ca306690b.png)](../gallery/papers/arxiv-2026-lpfid.md#f1)
+
+*样本外原图 · LPFid · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-lpfid.md#f1) · [原文](https://arxiv.org/pdf/2612.30076v1#page=2)*
+
+**先看图：** 模块里包含修复代码且显示enabled，是否意味着运行路径必然已修复？
+
+<details><summary>核对答案与画法</summary>
+
+引言/F1：作者描述一个已公开并被厂商修正案例；左运行内核、右补丁模块，模块中有修正后的函数体但实际路由不使用，与另一个已正确重定向的函数对照。图表明模块存在不等于运行时实际调用；红/绿箭头表示此案例的语义，不是故障率或所有架构的表现。
+
+**选图建议：** 把正在运行的实现和候选替代实现分栏，用同一入口和重定向表说明差异；状态成功标志另作证据。
+
+</details>
+
+### F2：修复生命周期与独立一致性检查结构图
+
+[![source fix→生成器→module→shipped→running kernel，上游独立compile和kernel image进入LPFid检查，RQ标记](../gallery/assets/arxiv-2026-lpfid-F2-70385a6a1a6a5ad7.png)](../gallery/papers/arxiv-2026-lpfid.md#f2)
+
+*样本外原图 · LPFid · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-lpfid.md#f2) · [原文](https://arxiv.org/pdf/2612.30076v1#page=3)*
+
+**先看图：** 为什么先生成再加载的顺序不能代替独立参考？图内RQ1–RQ4是四个必须执行的阶段吗？
+
+<details><summary>核对答案与画法</summary>
+
+§1/§3：主链描述交付流程，副链用独立编译的patched source与目标kernel image校对module；scope/binding/position/immediate等是静态检查维度，输出每函数一致/差异而非安全性全部证明。RQ标签标研究问题所观察位置，非顺序阶段；加载确认仅说明accepted。不同工具链引入的差异可能导致误报（F7）。
+
+**选图建议：** 主链和独立证据支路使用不同颜色，区分输入版本与运行状态，并明确check输出粒度。
+
+</details>
+
+### F3：三份编译产物计算变更范围的检查流程
+
+[![O未修补、P修补、L保留行号修补，FΔ与Fm集合，line check和候选分类](../gallery/assets/arxiv-2026-lpfid-F3-58afc8d29148c73c.png)](../gallery/papers/arxiv-2026-lpfid.md#f3)
+
+*样本外原图 · LPFid · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-lpfid.md#f3) · [原文](https://arxiv.org/pdf/2612.30076v1#page=9)*
+
+**先看图：** FΔ不属于Fm的函数是否都是一个独立已确认缺陷？为什么要第三份编译？
+
+<details><summary>核对答案与画法</summary>
+
+§3.4.1/F3：O与行号保持的L用于比较代码差异，P检查移除line directives后与L等价，避免行号宏等构建差异干扰；FΔ是改动函数集合，Fm为模块替换表。FΔ∖Fm还需分类为不能替换的init/exit函数、notrace、规则排除或候选，后者人工和运行内核进一步核查。scope complete不说明binding正确，反之亦然；作者明确不覆盖特定side tables、patch state或LTO。
+
+**选图建议：** 用可辨别的集合符号、编译版本与候选分支说明检查范围，不把候选筛选等同最终缺陷或完整证明。
+
+</details>

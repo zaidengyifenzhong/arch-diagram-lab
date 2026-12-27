@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**154篇 / 595个非实验图示条目（592个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**155篇 / 598个非实验图示条目（595个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -822,3 +822,8 @@ CPU/GPU处理器与执行构件 · 长上下文稀疏注意力GPU Top-K选择、
 运行时与调度系统 · HPC工作流运行时、pilot job内恢复与修复正确性验证 · 2张
 
 [![login node上的workflow、router/WMS/records/policy/context/correctness checker/repairer，compute nodes的workers与environment reader，LLM外部服务](assets/arxiv-2026-rushhour-F1-da4eaffec7c116cf.png)](papers/arxiv-2026-rushhour.md#f1)
+
+## [LPFid](papers/arxiv-2026-lpfid.md)
+操作系统、内存分配与硬件管理层 · Linux livepatch二进制模块、参考编译与修复一致性检查 · 3张
+
+[![运行内核与已加载模块双栏，wrapper/clone及replacement表，红未使用/绿重定向](assets/arxiv-2026-lpfid-F1-f47d373ca306690b.png)](papers/arxiv-2026-lpfid.md#f1)

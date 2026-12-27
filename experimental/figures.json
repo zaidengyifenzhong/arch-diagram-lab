@@ -17765,6 +17765,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§V-B/C：只选4545中3845个正确repair或stop的run，每点一run，堆叠避免遮挡，不是Cdf；x对数，从first task failure到修复后workflow结束或stop决定，排除queue wait。颜色分别为正确修复/正确停止，非同任务同样时长；失败700个未进入该图。Table III按LLM报告条件中位shell-free 100–111s，不能把F4所有LLM汇总中位与单组直接比较；requeue baseline修复发生allocation外，省core-hours却可能增加真实排队。"
+    },
+    {
+      "id": "arxiv-2026-lpfid-f4",
+      "source_id": "arxiv-2026-lpfid",
+      "figure": "F4",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-lpfid-F4.png",
+      "sha256": "a2175590caab4b07fef97d60cf9f95107552b6381b5784548878fc712c34d546",
+      "width": 2334,
+      "height": 528,
+      "crop_box_pdf_points": [
+        48,
+        86,
+        437,
+        174
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1/Table4：仅纳入scope判定complete或遗漏的module rows，openEuler x86-64 4/49=8.16%，其他五发行版 pooled9/632=1.42%，汇总13/681=1.91%。同fix的累计发布重复计row，作者明确Wilson95%仅描述row而非发行版总体率；Oracle Ksplice单位不是module，未并入；partial header、未评分项不在分母。不能把13行看成13个独立漏洞，更不能以点值排列产品安全性。"
+    },
+    {
+      "id": "arxiv-2026-lpfid-f6",
+      "source_id": "arxiv-2026-lpfid",
+      "figure": "F6",
+      "physical_page": 19,
+      "asset": "assets/arxiv-2026-lpfid-F6.png",
+      "sha256": "33440f8dcc53d36e68a64330f6abab6318dfec7dc594abebe10e1f8e64d4da50",
+      "width": 2382,
+      "height": 1044,
+      "crop_box_pdf_points": [
+        45,
+        86,
+        442,
+        260
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3–5.4：右5231个real-fix operator mutant中4494加载/启用/transition完成（85.9%），其他为349 crash、58 not enabled、325 load reject、5 transition not done；该“accepted”不是正确修复。左每operator检测比例，真实fix module与fixture不同；PS3仅评14/123模块，不能直接与全样本百分比当完全匹配。binding检查不能检测不改变relocation的constant类，immediate check另覆盖1111 body mutants；样本含一等价mutant，后文非等价5230。"
+    },
+    {
+      "id": "arxiv-2026-lpfid-f7",
+      "source_id": "arxiv-2026-lpfid",
+      "figure": "F7",
+      "physical_page": 21,
+      "asset": "assets/arxiv-2026-lpfid-F7.png",
+      "sha256": "a4a56ee51ee635932f02de288d26874fe324580c97c608c6628cbe9f217fbd24",
+      "width": 1764,
+      "height": 1200,
+      "crop_box_pdf_points": [
+        97,
+        86,
+        391,
+        286
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4：在未修改real-fix modules上测false alarm，不是漏检或真实故障率；当compiler差一个大版本，binding alarm18/33=54.5%，同build参照显著更低。两类check分别比较不同对象；Wilson95%反映该样本。横轴是三级类别，线只帮助比较，不可据等距斜率推其它GCC版本；参考须用模块自身toolchain。本图与F6注入样本检测率互补。"
     }
   ],
   "sources": {
@@ -20661,6 +20718,21 @@
       "bytes": 283620,
       "sha256": "777962f0b8e1c66b327214730e885393c042af3bd20b6b602c039079ab9a79f4",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F1–F4 figures/captions reviewed; no separate third-party attribution identified.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-lpfid": {
+      "title": "Loaded but Not Fixed: An Empirical Study of Livepatch Fidelity in Linux",
+      "authors": [
+        "S. Kazuru (Seke Kazuru)"
+      ],
+      "version": "arXiv 2612.30076v1",
+      "doi": "10.48550/arXiv.2612.30076",
+      "url": "https://arxiv.org/pdf/2612.30076v1",
+      "bytes": 1372630,
+      "sha256": "c22cba113b2b4733d0c2b58a01ffde67c9a164e9f9c2b81da532dace8006424b",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F7 inspected; F5 mixed mechanism and experiment source-only. Authors use initials in PDF and full name in version-page metadata.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
