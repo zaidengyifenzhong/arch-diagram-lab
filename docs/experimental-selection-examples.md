@@ -345,3 +345,4 @@
 | ReFlex F15：应用完成时间与局部进度跟踪边界 | 完整应用使用绝对秒数与配对柱、注明worker数；局部遥测与应用表现并列证据，不强行合并成总加速。 | [ReFlex F15](experimental-distributed-verification.md#reflex-f15) |
 | CheckmateRTL F2：等价检查的未排除样本随时间变化 | 用退减式曲线描绘求解进展时给出末端互斥状态拆分和未分类定义；时间轴写总墙钟/每任务限时，不能把未解决当通过。 | [CheckmateRTL F2](experimental-distributed-verification.md#checkmatertl-f2) |
 | CheckmateRTL F3：六个可验证训练奖励的分面 | 将聚合目标和各子目标放在同横轴小面板，标逻辑门控及各y轴尺度，区分训练指标与外部任务测试；不要把箭头当执行训练的阶段时间线。 | [CheckmateRTL F3](experimental-distributed-verification.md#checkmatertl-f3) |
+| AMX/XMX F2：长点积均值相对误差与舍入参考增长趋势 | 长度跨度大用log-log双精度面板，灰线注明模型参照而非测量；标参考精度、输入分布与均值绝对相对误差定义，分开报告位一致性统计。 | [AMXXMX F2](experimental-specialized-performance.md#amxxmx-f2) |

@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **796 张实验原图（125 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **797 张实验原图（126 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,7 +10,7 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-unison-F10.png" alt="上下时间轴对齐，rollout worker数阶梯及trainer stall的离散同步点，停止与恢复标记" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-archeval-F12.png" alt="三任务两种prompt的best-so-far阶梯曲线，与设计流程提示下各次预测相对误差散点/中位趋势" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-checkmatertl-F2.png" alt="112 workers、860对golden DUT/mutation，横轴对数时间，纵轴剩余突变数" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-amx-xmx-F2.png" alt="fp16/bf16双log-log分面，三个GPU位精确模型与顺序FP32，kh及sqrt(k)h参考" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-lutram-F5.png" alt="左LUT DSP FF资源利用百分比除以输出数量，右每输出平均cycles阶段柱" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-checkmatertl-F3.png" alt="9B与27B两训练曲线左general reward，右syntax/stimulus/checking六奖励分面及逻辑门控箭头" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
@@ -39,7 +39,7 @@
 - [系统性能、通信与硬件开销（续）](experimental-system-performance-continued.md)：67 张完整原图。
 - [LLM推理仿真与多层验证](experimental-simulator-validation.md)：59 张完整原图。
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：20 张完整原图。
-- [专用硬件、封装与系统性能](experimental-specialized-performance.md)：23 张完整原图。
+- [专用硬件、封装与系统性能](experimental-specialized-performance.md)：24 张完整原图。
 - [推理服务与质量—成本取舍](experimental-inference-serving.md)：10 张完整原图。
 - [分布式系统验证与性能](experimental-distributed-verification.md)：8 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
@@ -2750,6 +2750,9 @@
 
 <a id="llmcodec-f9"></a>
 [llmcodec-f9](experimental-specialized-performance.md#llmcodec-f9)
+
+<a id="amxxmx-f2"></a>
+[amxxmx-f2](experimental-specialized-performance.md#amxxmx-f2)
 
 <a id="brace-f1"></a>
 [brace-f1](experimental-inference-serving.md#brace-f1)

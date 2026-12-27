@@ -803,3 +803,24 @@ F4 用同色箭头对照GPU和TPU中codec的放置位置，F5再把编码/解码
 **选图建议：** 用同色扇形定位局部放大，用编号维持全局方向；可选支路标虚线，不把放大图误当成独立流水级。
 
 </details>
+
+<a id="case-amx-xmx"></a>
+## 162. AMX/XMX：用累加链画数值语义，而非猜测物理流水线
+
+F1明确一个AMX指令内部的两条累加链、两次舍入加法与指令之间的accumulator反馈。F2则是[bit-accurate模型生成的长向量误差图](../experimental/credits-arxiv-2026-amx-xmx.md)，并非AMX吞吐或真实机上测量。
+
+### F1：AMX BF16乘加双累加链与舍入边界
+
+[![TDPBF16PS单输出元素k32，偶数X奇数Y从0起步，x+y及加c分开，d反馈到下一指令](../gallery/assets/arxiv-2026-amx-xmx-F1-05796553d21f06c4.png)](../gallery/papers/arxiv-2026-amx-xmx.md#f1)
+
+*样本外原图 · AMXXMX · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-amx-xmx.md#f1) · [原文](https://arxiv.org/pdf/2612.37941v1#page=6)*
+
+**先看图：** 输入accumulator c是否是两条FMA链中的一条初值？两条链是否证明芯片有32级物理流水线？
+
+<details><summary>核对答案与画法</summary>
+
+§IV/F1：X/Y均从0开始，偶/奇索引各16项FP32 FMA per-step RNE，先将X+Y做一次FP32 RNE加法、再加c另舍入，输出d作为下一指令c。FTZ标于最终加法；并非把c放链头。图是一个输出元素的计算/数值语义模型，省略FMA中间项并不表示真实物理并行度、周期或32个独立FMA单元。这与XMX的成对product步骤及c放首链不同，不能套用。
+
+**选图建议：** 用虚框标单指令范围，用色分两条逻辑链，在每处舍入标精度模式，跨指令反馈明确越过边界。不要把操作数顺序图称为测量时序。
+
+</details>

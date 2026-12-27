@@ -154,6 +154,16 @@
 
 </details>
 
+**进阶读图：109 倍究竟是哪两根柱？** 不看摘要，先在 F8(a) 找模型、稀疏条件、基线和网速，再到 F8(b) 找同组完整步耗时；最后找一个同步更快但完整步反而更慢的反例。
+
+<details><summary>展开柱值与因果边界</summary>
+
+同一份 *Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool*（[arXiv:2612.18092v1 F8、§5.2，物理 p10](https://arxiv.org/pdf/2612.18092v1#page=10)），30B sparse 中 400 Gbps NeMo-DCR 54.5 s 对 Unison 0.50 s，54.5/0.50=109；不是相邻的200 Gbps 49.0 s。F8两处有断轴，使用印刷数值而不是柱高。相同条件完整 RL step 是 91.4/37.1≈2.46 倍。更接近的控制是 RDMA-Store+CS 同样把 change-set 检测移入 optimizer；400 Gbps 的同步优势较小（§5.3 基线约为 Unison 时间的 1.0–1.24 倍）。检测工作仍存在，不能把移出同步窗口等同于消除。
+
+72B sparse 对 RDMA-Store+CS 400 Gbps 的完整步反转：Unison 207 s、基线157 s，约慢32%，尽管同步2.07 s 优于2.57 s。正文解释 trainer state 访问路径较慢；回看[机制 F6](https://arxiv.org/pdf/2612.18092v1#page=7)、[§5.2–5.3](https://arxiv.org/pdf/2612.18092v1#page=11)及[F9 trainer-only 消融](https://arxiv.org/pdf/2612.18092v1#page=12)，后者的百分比相对上一配置，非原始 FSDP2。这里是论文自身的解释与证据链，不是本图库重新归因或复现。
+
+</details>
+
 <a id="unison-f9"></a>
 ## 原图卡：Unison F9：训练优化逐步消融及局部回退
 
@@ -436,5 +446,24 @@ F1是分析模型：989 TFLOP/s除以3.35 TB/s得到约295 FLOP/Byte分界；dec
 §V-E在Qwen3.5-27B 8K的仿真：TPU BF16 3.88→medium2.07 J/token（约46.6%），H100 2.51→1.13（约55%）；inset mJ/token仅codec，medium4.85/2.79，高精度8.31/4.75。低精度能耗更低但准确率条件不同，TableIII另查。纵轴单位相差1000倍；分子总量包括计算、通信、SRAM和codec，不应将小插图视为系统总量。
 
 **数据 → 画法：** 绝对堆叠柱显示总能耗与构成，小分量单独放大并显式换单位；配合准确率/时延证据选配置。 对读 [机制图](design-specialized-continued.md#case-llm-codec)。
+
+</details>
+
+<a id="amxxmx-f2"></a>
+## 原图卡：AMX/XMX F2：长点积均值相对误差与舍入参考增长趋势
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![fp16/bf16双log-log分面，三个GPU位精确模型与顺序FP32，kh及sqrt(k)h参考](../experimental/assets/arxiv-2026-amx-xmx-F2.png)](../experimental/assets/arxiv-2026-amx-xmx-F2.png)
+
+**F2，物理 p8，arXiv 2612.37941v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-amx-xmx.md#amxxmx-f2) · [原文](https://arxiv.org/pdf/2612.37941v1#page=8)。
+
+**先看图：** 曲线纵轴是bit mismatch probability吗？B200误差6×10⁻³代表实机的每个乘加结果都错0.6%？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII：每长度k=10²…10⁶，用100组[0,1)非负输入并按fp16/bf16舍入，产品参考FP64补偿求和，比较各MATLAB模型按块FP32累加的mean absolute relative error。h=2⁻²⁴，灰线kh及sqrt(k)h为增长参照。k=10⁶ B200约6×10⁻³，PVC约6×10⁻⁴、MI300X约10⁻⁵；纵轴绝对值不提供符号，偏小结论来自正文的舍入分析。不是硬件随机mismatch验证：§VI是10⁶独立点积、零观察mismatch、uniform先验下99.9999% posterior置信的上界约1.38×10⁻⁵（限采样分布）。不是一个确定性证明，也不能推出任意符号/模型上的误差或吞吐。
+
+**数据 → 画法：** 长度跨度大用log-log双精度面板，灰线注明模型参照而非测量；标参考精度、输入分布与均值绝对相对误差定义，分开报告位一致性统计。 对读 [机制图](design-specialized-continued.md#case-amx-xmx)。
 
 </details>

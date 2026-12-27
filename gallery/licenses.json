@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录135篇论文的552个非实验图示条目（549个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex 共89篇／320条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录136篇论文的553个非实验图示条目（550个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX 共90篇／321条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -17252,6 +17252,43 @@
         65,
         576,
         190
+      ],
+      "dpi": 432,
+      "review_note": "Exact version CC BY 4.0 verified; complete schematic and caption inspected; no separate third-party credits."
+    },
+    {
+      "id": "arxiv-2026-amx-xmx-F1-05796553d21f06c4",
+      "asset": "assets/arxiv-2026-amx-xmx-F1-05796553d21f06c4.png",
+      "paper_id": "arxiv-2026-amx-xmx",
+      "paper_short": "AMXXMX",
+      "paper_title": "Accurate Models of Intel XMX and Xeon AMX Floating-Point Matrix Multipliers",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "AMX BF16乘加双累加链与舍入边界",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 1368,
+      "height": 1182,
+      "source_url": "https://arxiv.org/pdf/2612.37941v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.37941v1#page=6",
+      "source_version": "arXiv 2612.37941v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Faizan A. Khattak、Mantas Mikaitis. Accurate Models of Intel XMX and Xeon AMX Floating-Point Matrix Multipliers. arXiv 2612.37941v1. DOI: https://doi.org/10.48550/arXiv.2612.37941. Source: https://arxiv.org/pdf/2612.37941v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.37941v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "TDPBF16PS单输出元素k32，偶数X奇数Y从0起步，x+y及加c分开，d反馈到下一指令",
+      "source_note": "§IV/F1：X/Y均从0开始，偶/奇索引各16项FP32 FMA per-step RNE，先将X+Y做一次FP32 RNE加法、再加c另舍入，输出d作为下一指令c。FTZ标于最终加法；并非把c放链头。图是一个输出元素的计算/数值语义模型，省略FMA中间项并不表示真实物理并行度、周期或32个独立FMA单元。这与XMX的成对product步骤及c放首链不同，不能套用。",
+      "paper_notice": "精确版本2张编号图。F1非实验数值机制图，F2实验模型对比。§VI另用硬件随机向量验证位精确模型；该验证与§VII长向量数值实验口径不同。F1和Intel文档伪代码一致，但不是实际物理网表。样本外预印本。",
+      "sha256": "05796553d21f06c4ff4da0cb9783816a542fbedfe9eb07bab2b85fdd2c8cbc43",
+      "source_pdf_sha256": "84c728ff64c10d330da9880e6ffab8e575da7509b6b4356fa5ae4440de3faa5e",
+      "license_evidence_url": "https://arxiv.org/abs/2612.37941v1",
+      "size_bytes": 86158,
+      "git_blob_sha": "22eaa88f919282c44ffafdd2ea17ec4dbb1fbca8",
+      "crop_box_pdf_points": [
+        61,
+        407,
+        289,
+        604
       ],
       "dpi": 432,
       "review_note": "Exact version CC BY 4.0 verified; complete schematic and caption inspected; no separate third-party credits."
