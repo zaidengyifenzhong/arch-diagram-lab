@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **748 张实验原图（117 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **754 张实验原图（118 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -10,9 +10,9 @@
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-archeval-F10.png" alt="CUDA Model Suite首run的阶段轨迹、局部15分钟放大与多run平均100%比例条" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-archeval-F12.png" alt="三任务两种prompt的best-so-far阶梯曲线，与设计流程提示下各次预测相对误差散点/中位趋势" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-archeval-F8.png" alt="任务说明词数和代码行数对baseline beaten的散点、最小二乘拟合与95%带" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-archeval-F9.png" alt="152个问题划分infrastructure/architecture后关闭与保留的Sankey计数" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-archeval-F7.png" alt="6面板比较每run小时、token、USD与pairwise win rate/Beat-Improved" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-mocha-F9.png" alt="短/长序列分面，四种封装在1/2/4/8层下的归一化tCDP" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-mocha-F5.png" alt="总阶段、prefill、decode的三项功率堆叠柱与红色归一化延迟点线" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-mocha-F7.png" alt="短128/128与长768/7168输入输出token两个分面，8B单芯片和405B八芯片各四封装" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -39,6 +39,7 @@
 - [系统性能、通信与硬件开销（续）](experimental-system-performance-continued.md)：67 张完整原图。
 - [LLM推理仿真与多层验证](experimental-simulator-validation.md)：59 张完整原图。
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：13 张完整原图。
+- [专用硬件、封装与系统性能](experimental-specialized-performance.md)：6 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -2657,6 +2658,24 @@
 
 <a id="naviq-f10"></a>
 [naviq-f10](experimental-network-interconnect.md#naviq-f10)
+
+<a id="mocha-f4"></a>
+[mocha-f4](experimental-specialized-performance.md#mocha-f4)
+
+<a id="mocha-f5"></a>
+[mocha-f5](experimental-specialized-performance.md#mocha-f5)
+
+<a id="mocha-f6"></a>
+[mocha-f6](experimental-specialized-performance.md#mocha-f6)
+
+<a id="mocha-f7"></a>
+[mocha-f7](experimental-specialized-performance.md#mocha-f7)
+
+<a id="mocha-f8"></a>
+[mocha-f8](experimental-specialized-performance.md#mocha-f8)
+
+<a id="mocha-f9"></a>
+[mocha-f9](experimental-specialized-performance.md#mocha-f9)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

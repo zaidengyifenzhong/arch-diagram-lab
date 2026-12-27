@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**127篇 / 523个非实验图示条目（520个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**128篇 / 526个非实验图示条目（523个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -687,3 +687,8 @@ CPU/GPU处理器与执行构件 · VR-Pipe GPU固定功能图形流水线 · 6�
 程序与网络分析、测试、追踪工具 · 体系结构设计任务的评估基准、约束验证和工具查询测量 · 1张
 
 [![多位任务作者提供五种元素、coding agents、checks、GitHub PR、maintainer复核与基准集合](assets/arxiv-2026-archeval-F4-a6b6218cdbd8879c.png)](papers/arxiv-2026-archeval.md#f4)
+
+## [MOCHA](papers/arxiv-2026-mocha.md)
+专用加速器与可重构/存内计算平台 · 混合键合3D DRAM-on-logic加速器、封装制造与生命周期碳模型 · 3张
+
+[![并列单片DRAM-on-logic、3D芯粒及带硅中介层的3.5D CoWoS封装透视图](assets/arxiv-2026-mocha-F1-49212dcabd56bb34.png)](papers/arxiv-2026-mocha.md#f1)

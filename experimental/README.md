@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 117 篇、748 张实验原图：其中固定样本论文 40 篇／300 张，样本外 77 篇／448 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百一十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 118 篇、754 张实验原图：其中固定样本论文 40 篇／300 张，样本外 78 篇／454 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百一十八份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -129,6 +129,7 @@
 | [Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference](credits-arxiv-2026-page-parcels.md) | 3 |
 | [Remote Procedure Call Accelerator Scheduling for Hyperscale Workloads](credits-arxiv-2026-rpc-accel-sched.md) | 6 |
 | [Evaluating AI Agents on Open-Ended Computer Architecture Design](credits-arxiv-2026-archeval.md) | 9 |
+| [MOCHA: Modeling and Optimization of Carbon for Hybrid-Bonded LLM Accelerators](credits-arxiv-2026-mocha.md) | 6 |
 
 ## 图号索引（兼容原有链接）
 
@@ -2612,3 +2613,23 @@
 
 <a id="archeval-f12"></a>
 - [F12 · 物理 p10](credits-arxiv-2026-archeval.md#archeval-f12)
+
+### [MOCHA: Modeling and Optimization of Carbon for Hybrid-Bonded LLM Accelerators](credits-arxiv-2026-mocha.md)
+
+<a id="mocha-f4"></a>
+- [F4 · 物理 p6](credits-arxiv-2026-mocha.md#mocha-f4)
+
+<a id="mocha-f5"></a>
+- [F5 · 物理 p6](credits-arxiv-2026-mocha.md#mocha-f5)
+
+<a id="mocha-f6"></a>
+- [F6 · 物理 p7](credits-arxiv-2026-mocha.md#mocha-f6)
+
+<a id="mocha-f7"></a>
+- [F7 · 物理 p8](credits-arxiv-2026-mocha.md#mocha-f7)
+
+<a id="mocha-f8"></a>
+- [F8 · 物理 p8](credits-arxiv-2026-mocha.md#mocha-f8)
+
+<a id="mocha-f9"></a>
+- [F9 · 物理 p8](credits-arxiv-2026-mocha.md#mocha-f9)

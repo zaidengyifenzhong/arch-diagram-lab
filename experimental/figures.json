@@ -14246,6 +14246,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.4.1：GPT-6.1 Sol三次运行/每prompt，在开发集按最强基线做分数比；左横轴log query，显示median最终分数与次数，右为每个预测相对于实测工具结果误差及中位数。查询减少但设计分数有升有降；Table6给held-out测试，不能从开发集阶梯直接推held-out胜率。该图不代表所有agent或当前费用。"
+    },
+    {
+      "id": "arxiv-2026-mocha-f4",
+      "source_id": "arxiv-2026-mocha",
+      "figure": "F4",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-mocha-F4.png",
+      "sha256": "2ef748b5f0cb39dbe8a076cb0463244153e2ff97f9187fc62f33f5aded3ad5fe",
+      "width": 1488,
+      "height": 726,
+      "crop_box_pdf_points": [
+        312,
+        82,
+        560,
+        203
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1–4.2 每柱为估计每封装芯片的总embodied kg CO2e，非百分比。假设键合良率0.95、台湾电网583 g CO2e/kWh、N5逻辑与1γ DRAM。相同工序3D chiplet相对monolithic最多降39.8%，较小die良率高；DoD有利低die良率，WoW适合高die良率。CoWoS和EMIB的平面制造开销平均71.5与45.1kg。降低总量不表示每组成项都下降。"
+    },
+    {
+      "id": "arxiv-2026-mocha-f5",
+      "source_id": "arxiv-2026-mocha",
+      "figure": "F5",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-mocha-F5.png",
+      "sha256": "154722e3357fe0cde05efe755db6b3ff09a813b7c9fc21826471710572ac20e8",
+      "width": 1488,
+      "height": 822,
+      "crop_box_pdf_points": [
+        312,
+        233,
+        560,
+        370
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3 每柱W，纹理区分compute/DRAM/NoC，封装用颜色；红折线读右侧正常化latency。总场景3D chiplet功率低43.5%，但延迟高80.4%；能量要按同一执行区间积分，运行碳还乘碳强度。prefill偏计算，decode偏内存，NoC相对功率上升。不同阶段功率不能直接相加，总功率是聚合值而非两柱之和。均为MOCHA模型估计，不是现场功率测量。"
+    },
+    {
+      "id": "arxiv-2026-mocha-f6",
+      "source_id": "arxiv-2026-mocha",
+      "figure": "F6",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-mocha-F6.png",
+      "sha256": "227fb8ddeba043e2f90783cb053465c5c849730ead61da060a3a42e29b8d3ec6",
+      "width": 1488,
+      "height": 720,
+      "crop_box_pdf_points": [
+        53,
+        83,
+        301,
+        203
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5 tCDP=芯片总生命周期碳×目标负载执行时间；横轴为归一化delay，纵轴为总碳g CO2e。乘积最小对应偏好左下，等积线不是拟合趋势；仅Llama3 8B单芯片128/128 tokens、DoW假设。F6图注明示制造主导80%、运行主导90%，正文§5却说制造约90%、运行约80%；原文不一致，不能擅自确定唯一数值。排序可读：左3.5D EMIB最优，右monolithic最优。"
+    },
+    {
+      "id": "arxiv-2026-mocha-f7",
+      "source_id": "arxiv-2026-mocha",
+      "figure": "F7",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-mocha-F7.png",
+      "sha256": "a635286921d168c07e6224697608e632d37d330e4223b94cf7c490a874239b7c",
+      "width": 1494,
+      "height": 678,
+      "crop_box_pdf_points": [
+        52,
+        83,
+        301,
+        196
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2 两种模型和短长分别比较封装，横向分别单chip 8B和8-chip 405B（TP4 PP2）。各组monolithic标1；不同面板y轴范围明显不同，因此不能用柱像素高度比较绝对tCDP。长序列3D chiplet受带宽限制，monolithic在8B与405B分别最多优势5.28×与2.25×；短序列405B chiplet可降低制造碳。此为制造碳主导场景，不是所有部署的统一结论。"
+    },
+    {
+      "id": "arxiv-2026-mocha-f8",
+      "source_id": "arxiv-2026-mocha",
+      "figure": "F8",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-mocha-F8.png",
+      "sha256": "b7dc7786a90225bd4e4a218d686537de232aefbf005e932c1e115f79bffb8c5a",
+      "width": 1494,
+      "height": 816,
+      "crop_box_pdf_points": [
+        52,
+        270,
+        301,
+        406
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3 星标表示该DRAM高度下四种封装总制造碳的最高与最低，不是误差条；3D chiplet一直最低。1-/2-Hi的最高CoWoS随4-/8-Hi切为monolithic；良率连乘使深堆叠键合开销上升。横轴虽按1,2,4,8分组，但柱间距离不编码层数比例；模型并未实测各芯片生产碳。"
+    },
+    {
+      "id": "arxiv-2026-mocha-f9",
+      "source_id": "arxiv-2026-mocha",
+      "figure": "F9",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-mocha-F9.png",
+      "sha256": "a80ce33fe6fdd674e60133f00dc0f6b620415699a8ac8fb7a2ea09b4cb11f3fb",
+      "width": 1488,
+      "height": 582,
+      "crop_box_pdf_points": [
+        312,
+        83,
+        560,
+        180
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3 Llama3 8B单芯片，1/2/4/8层模型带宽分别2.4/4.8/9.6/19.2 TB/s。图中单片1-Hi为1而4-Hi不都为1；正文另用4-Hi作层数变化比较（8-Hi平均恶化54.5%，长序列2-Hi平均改善12.8%），不可把柱直接与1相比得到这些变化率。该结论限所设带宽、制造碳主导与工作负载。"
     }
   ],
   "sources": {
@@ -16640,6 +16754,24 @@
       "bytes": 2122410,
       "sha256": "d9cdadcf1d12ed64270a07b95e5c0dccc99915b27851304b47aaa83d01ad2024",
       "license_evidence": "Exact arXiv v1 abstract page CC BY 4.0; all nine quantitative figures and captions inspected; no separate third-party figure attribution or license exception. The model names are reported as in source.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-mocha": {
+      "title": "MOCHA: Modeling and Optimization of Carbon for Hybrid-Bonded LLM Accelerators",
+      "authors": [
+        "Hongbang Wu",
+        "Yuan Xie",
+        "Chen Bai",
+        "Wei Zhang"
+      ],
+      "version": "arXiv 2612.22383v1",
+      "doi": "10.48550/arXiv.2612.22383",
+      "url": "https://arxiv.org/pdf/2612.22383v1",
+      "bytes": 3612043,
+      "sha256": "6f5a518ae6c4fc843df2bd9a6b1a24ec8f4938ea4b33247d9e9e0a5cbf198715",
+      "license_evidence": "Exact arXiv v1 abstract page explicitly CC BY 4.0; all nine figures and relevant captions inspected, with no separate third-party figure attribution or license exceptions. F6 caption versus section 5 share mismatch retained.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

@@ -335,6 +335,7 @@
   "case-tensorbridge": "docs/design-specialized-continued.md#case-tensorbridge",
   "case-decompresso": "docs/design-specialized-continued.md#case-decompresso",
   "case-page-parcels": "docs/design-specialized-continued.md#case-page-parcels",
+  "case-mocha": "docs/design-specialized-continued.md#case-mocha",
   "grains-background-mapping": "docs/design-data-paths.md#grains-background-mapping",
   "grains-three-lookup-paths": "docs/design-data-paths.md#grains-three-lookup-paths",
   "grains-data-semantics": "docs/design-data-paths.md#grains-data-semantics",

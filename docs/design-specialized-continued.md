@@ -389,3 +389,56 @@ F6(a) chunk streamer 根据prev/target PPTE及CV读取编码chunk；编码指数
 **选图建议：** 读写结构分面，对应字段和缓冲边界；旁路无需修改的数值位，与映射查找/存储位置控制分别表示。
 
 </details>
+
+<a id="case-mocha"></a>
+## 154. MOCHA：从封装截面、制造流程到阶段感知碳模型
+
+三张原图对应三层抽象：物理封装、工序粒度、生命周期建模；后续六张[实验图](../experimental/credits-arxiv-2026-mocha.md)比较模型输出。先分清图1所示结构与图3的制造顺序，再看图2中两种碳排放的计算边界。
+
+### F1：3D堆叠和3.5D封装方案并列图
+
+[![并列单片DRAM-on-logic、3D芯粒及带硅中介层的3.5D CoWoS封装透视图](../gallery/assets/arxiv-2026-mocha-F1-49212dcabd56bb34.png)](../gallery/papers/arxiv-2026-mocha.md#f1)
+
+*样本外原图 · MOCHA · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-mocha.md#f1) · [原文](https://arxiv.org/pdf/2612.22383v1#page=2)*
+
+**先看图：** 第三幅的灰色层与第一幅的底部封装基板是同一物体吗？
+
+<details><summary>核对答案与画法</summary>
+
+图例区分silicon interposer与package substrate；a是单片逻辑上堆DRAM，b分割逻辑和DRAM为较小chiplets，c把堆叠chiplets经硅中介层集成（正文另比较EMIB桥；c具体画CoWoS）。垂直箭头为hybrid bonding，不是数据流；图中尺度和层间空隙不提供带宽、面积或封装速度。
+
+**选图建议：** 对多个封装方案用相同视角、共享材料图例与底部基板，先固定对照边界再突出独有中介层。
+
+</details>
+
+### F2：生命周期碳建模输入与输出框图
+
+[![技术节点成本比、键合良率封装规格、架构及LLM规格输入三个子模型，输出制造碳和运行碳](../gallery/assets/arxiv-2026-mocha-F2-d2940d748d9aa41e.png)](../gallery/papers/arxiv-2026-mocha.md#f2)
+
+*样本外原图 · MOCHA · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-mocha.md#f2) · [原文](https://arxiv.org/pdf/2612.22383v1#page=3)*
+
+**先看图：** embodied carbon及operational carbon是模型的同一次计算结果吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3前两盒为两阶段embodied模型：先估逻辑/DRAM裸片与键合单次碳，再按工序、封装与2.5D整合累计。右盒按LLM负载、NoC和DRAM模型估运行能量，再按时间与电网碳强度积分。两输出共享研究对象但不是同一数量，也不是芯片的数据通路。
+
+**选图建议：** 框图以输入、模型、输出三层排布，标章节号；把分支输出与共享模型框相区别，不把箭头画成硬件数据搬运。
+
+</details>
+
+### F3：三种晶圆与裸片键合工艺对比流程图
+
+[![DoD先切两种晶圆再键合，DoW先切DRAM后与逻辑晶圆键合，WoW晶圆键合后切割，均指向KGD](../gallery/assets/arxiv-2026-mocha-F3-8beb71e7c6f088f2.png)](../gallery/papers/arxiv-2026-mocha.md#f3)
+
+*样本外原图 · MOCHA · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-mocha.md#f3) · [原文](https://arxiv.org/pdf/2612.22383v1#page=4)*
+
+**先看图：** 三行流程都有KGD出口，能否说明三种流程都在键合前筛选良品？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2说明DoD先切并筛选KGD再逐die键合；DoW选择DRAM良品放置在逻辑晶圆上，最后dicing；WoW整片键合后切割，不支持键合前逐die KGD筛选。底部KGD是最终输出，不代表同一筛选时点。WoW批处理开销低但良率假设不同，单从图不能判定成本或良率。
+
+**选图建议：** 对工艺比较复用dicing、bonding等标签颜色与输入输出图标，仅改变其先后及处理粒度；最终输出一致但须在图注说明筛选条件。
+
+</details>

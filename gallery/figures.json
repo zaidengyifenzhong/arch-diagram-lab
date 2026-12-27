@@ -11908,6 +11908,78 @@
       "alt_text": "多位任务作者提供五种元素、coding agents、checks、GitHub PR、maintainer复核与基准集合",
       "source_note": "Fig.4 与§5：贡献包含 specification、tools、workloads、baselines、design grader 等元素，工程实现经检查后由maintainer审查PR；红色changes requested返回作者，任务只有通过检查并合并才进入基准。图示的是任务构建过程，不是运行某个模拟器的硬件拓扑，也不是证明所有任务不存在遗漏。 图中 GitHub 标志仅用于标识原图的PR服务，单独商标权利不因论文CC许可转移。",
       "paper_notice": "精确版本12张编号图：F1/F3混合整图仅提供来源页链接；F4非实验，F2/F5–F12九张定量图。不是本仓库执行的模型评估或排行榜，模型名称及结果仅描述论文在该版本中的实验。"
+    },
+    {
+      "id": "arxiv-2026-mocha-F1-49212dcabd56bb34",
+      "asset": "assets/arxiv-2026-mocha-F1-49212dcabd56bb34.png",
+      "paper_id": "arxiv-2026-mocha",
+      "paper_short": "MOCHA",
+      "paper_title": "MOCHA: Modeling and Optimization of Carbon for Hybrid-Bonded LLM Accelerators",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "3D堆叠和3.5D封装方案并列图",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 3024,
+      "height": 714,
+      "source_url": "https://arxiv.org/pdf/2612.22383v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.22383v1#page=2",
+      "source_version": "arXiv 2612.22383v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Hongbang Wu、Yuan Xie、Chen Bai、Wei Zhang. MOCHA: Modeling and Optimization of Carbon for Hybrid-Bonded LLM Accelerators. arXiv 2612.22383v1. DOI: https://doi.org/10.48550/arXiv.2612.22383. Source: https://arxiv.org/pdf/2612.22383v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.22383v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "并列单片DRAM-on-logic、3D芯粒及带硅中介层的3.5D CoWoS封装透视图",
+      "source_note": "图例区分silicon interposer与package substrate；a是单片逻辑上堆DRAM，b分割逻辑和DRAM为较小chiplets，c把堆叠chiplets经硅中介层集成（正文另比较EMIB桥；c具体画CoWoS）。垂直箭头为hybrid bonding，不是数据流；图中尺度和层间空隙不提供带宽、面积或封装速度。",
+      "paper_notice": "精确版本9张编号图：F1–F3结构与流程，F4–F9为建模评估。为样本外预印本，不宣称会议发表或复现。F6图注明示80%/90%的主导碳份额，与正文§5的90%/80%相反；保留原图和歧义，不代修。"
+    },
+    {
+      "id": "arxiv-2026-mocha-F2-d2940d748d9aa41e",
+      "asset": "assets/arxiv-2026-mocha-F2-d2940d748d9aa41e.png",
+      "paper_id": "arxiv-2026-mocha",
+      "paper_short": "MOCHA",
+      "paper_title": "MOCHA: Modeling and Optimization of Carbon for Hybrid-Bonded LLM Accelerators",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "生命周期碳建模输入与输出框图",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1488,
+      "height": 618,
+      "source_url": "https://arxiv.org/pdf/2612.22383v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.22383v1#page=3",
+      "source_version": "arXiv 2612.22383v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Hongbang Wu、Yuan Xie、Chen Bai、Wei Zhang. MOCHA: Modeling and Optimization of Carbon for Hybrid-Bonded LLM Accelerators. arXiv 2612.22383v1. DOI: https://doi.org/10.48550/arXiv.2612.22383. Source: https://arxiv.org/pdf/2612.22383v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.22383v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "技术节点成本比、键合良率封装规格、架构及LLM规格输入三个子模型，输出制造碳和运行碳",
+      "source_note": "§3前两盒为两阶段embodied模型：先估逻辑/DRAM裸片与键合单次碳，再按工序、封装与2.5D整合累计。右盒按LLM负载、NoC和DRAM模型估运行能量，再按时间与电网碳强度积分。两输出共享研究对象但不是同一数量，也不是芯片的数据通路。",
+      "paper_notice": "精确版本9张编号图：F1–F3结构与流程，F4–F9为建模评估。为样本外预印本，不宣称会议发表或复现。F6图注明示80%/90%的主导碳份额，与正文§5的90%/80%相反；保留原图和歧义，不代修。"
+    },
+    {
+      "id": "arxiv-2026-mocha-F3-8beb71e7c6f088f2",
+      "asset": "assets/arxiv-2026-mocha-F3-8beb71e7c6f088f2.png",
+      "paper_id": "arxiv-2026-mocha",
+      "paper_short": "MOCHA",
+      "paper_title": "MOCHA: Modeling and Optimization of Carbon for Hybrid-Bonded LLM Accelerators",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "三种晶圆与裸片键合工艺对比流程图",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1530,
+      "height": 594,
+      "source_url": "https://arxiv.org/pdf/2612.22383v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.22383v1#page=4",
+      "source_version": "arXiv 2612.22383v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Hongbang Wu、Yuan Xie、Chen Bai、Wei Zhang. MOCHA: Modeling and Optimization of Carbon for Hybrid-Bonded LLM Accelerators. arXiv 2612.22383v1. DOI: https://doi.org/10.48550/arXiv.2612.22383. Source: https://arxiv.org/pdf/2612.22383v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.22383v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "DoD先切两种晶圆再键合，DoW先切DRAM后与逻辑晶圆键合，WoW晶圆键合后切割，均指向KGD",
+      "source_note": "§3.2说明DoD先切并筛选KGD再逐die键合；DoW选择DRAM良品放置在逻辑晶圆上，最后dicing；WoW整片键合后切割，不支持键合前逐die KGD筛选。底部KGD是最终输出，不代表同一筛选时点。WoW批处理开销低但良率假设不同，单从图不能判定成本或良率。",
+      "paper_notice": "精确版本9张编号图：F1–F3结构与流程，F4–F9为建模评估。为样本外预印本，不宣称会议发表或复现。F6图注明示80%/90%的主导碳份额，与正文§5的90%/80%相反；保留原图和歧义，不代修。"
     }
   ],
   "paper_objects": [
@@ -12545,6 +12617,11 @@
       "paper_id": "arxiv-2026-archeval",
       "object_group": "程序与网络分析、测试、追踪工具",
       "specific_object": "体系结构设计任务的评估基准、约束验证和工具查询测量"
+    },
+    {
+      "paper_id": "arxiv-2026-mocha",
+      "object_group": "专用加速器与可重构/存内计算平台",
+      "specific_object": "混合键合3D DRAM-on-logic加速器、封装制造与生命周期碳模型"
     }
   ],
   "reading_guides": [
@@ -17478,7 +17555,38 @@
           "url": "https://arxiv.org/pdf/2612.21142v1#page=6"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-mocha",
+      "primary_object": "专用加速器与可重构/存内计算平台",
+      "specific_object": "混合键合3D DRAM-on-logic加速器、封装制造与生命周期碳模型",
+      "conditional_design_advice": "硬件可持续性研究首先给出实体封装构成与比较对象，再分离制造过程、生命周期模型与定量结果。空间层间距或框顺序不能替代良率、碳排或latency数据；模型和实际制造测量分别标记。",
+      "this_paper_figure_sequence": "F1 三种封装结构 → F2 两类碳模型与输入 → F3 三种键合工艺步序 → F4 F5 制造碳/运行功率 → F6 场景取舍 → F7 序列长度 → F8 F9 DRAM高度扫描。",
+      "source_ambiguity_or_scope": "精确版本9张编号图：F1–F3结构与流程，F4–F9为建模评估。为样本外预印本，不宣称会议发表或复现。F6图注明示80%/90%的主导碳份额，与正文§5的90%/80%相反；保留原图和歧义，不代修。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            2
+          ],
+          "url": "https://arxiv.org/pdf/2612.22383v1#page=2"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2612.22383v1#page=3"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2612.22383v1#page=4"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录127篇论文的523个非实验图示条目（520个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval 共81篇／291条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录128篇论文的526个非实验图示条目（523个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA 共82篇／294条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

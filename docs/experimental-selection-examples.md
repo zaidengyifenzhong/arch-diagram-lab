@@ -297,3 +297,9 @@
 | ArchEval F10：真实执行时间线与阶段比例 | 左时间线看单run行为，右百分比看聚合构成；放大框明确分钟轴和原窗口，说明类别与分类误差。 | [ArchEval F10](experimental-simulator-validation.md#archeval-f10) |
 | ArchEval F11：开发集查询数与最佳设计进度 | 跨数量级累积进度用log轴，颜色图例表达状态，标终点实际次数；开发与评估数据须分开。 | [ArchEval F11](experimental-simulator-validation.md#archeval-f11) |
 | ArchEval F12：设计流程提示消融与预测误差 | 同任务/模型/预算保留默认与修改提示两线；绝对查询数、最优成绩、预测误差与最终held-out得分分别记录。 | [ArchEval F12](experimental-simulator-validation.md#archeval-f12) |
+| MOCHA F4：封装×工序的制造碳绝对堆叠柱 | 多因子分类使用同一组序和固定堆叠图例，纵轴写每芯片绝对排放量，明确工艺假设；不与运行功率相加。 | [MOCHA F4](experimental-specialized-performance.md#mocha-f4) |
+| MOCHA F5：不同推理阶段功率与延迟双轴图 | 若必须双轴，轴色与标记一致，阶段明确分隔；能量和延迟不能用两个不同轴的像素高度比较，必要时分面。 | [MOCHA F5](experimental-specialized-performance.md#mocha-f5) |
+| MOCHA F6：生命周期碳与延迟的对数等积取舍 | 两场景用同一符号映射，明确乘积等值线的定义和单位；图注与实验配置的比例必须一致，否则保留歧义。 | [MOCHA F6](experimental-specialized-performance.md#mocha-f6) |
+| MOCHA F7：序列长度改变封装tCDP排序 | 对不同负载分面并重申同组基线；如果轴范围不同写清刻度，保持颜色、顺序一致并避免跨组绝对量推断。 | [MOCHA F7](experimental-specialized-performance.md#mocha-f7) |
+| MOCHA F8：堆叠高度与制造碳组成 | 层数×设计的分组堆叠柱可以同时比较组成与总量，在组内极值加星标并说明含义；不要把模型参数当误差范围。 | [MOCHA F8](experimental-specialized-performance.md#mocha-f8) |
+| MOCHA F9：DRAM堆叠高度与tCDP敏感性 | 参数扫描固定其它条件、并列工作负载，单独说明绘图归一化参考与正文相对变化基准；两者不同时不能共用倍率。 | [MOCHA F9](experimental-specialized-performance.md#mocha-f9) |
