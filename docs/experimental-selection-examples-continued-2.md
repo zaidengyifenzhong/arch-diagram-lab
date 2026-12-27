@@ -29,3 +29,7 @@
 | StarInfer F5：Copy Engine与SM copy资源竞争 | 配对画吞吐和并发干扰的尾部代价，控制消息和调度条件，避免仅看快拷贝就选SM-consuming kernel。 | [StarInfer F5](experimental-inference-serving-continued.md#starinfer-f5) |
 | StarInfer F6：本地miss可由peer满足与两副本KV重复的不同构成 | 并排条形对比时把分母直接放轴名，跨面板不相加；实际优化要另用memory容量和性能指标验证。 | [StarInfer F6](experimental-inference-serving-continued.md#starinfer-f6) |
 | StarInfer F7：前台KV与背景传输、解码吞吐干扰 | 四分面把应用吞吐与单传输延迟区分，明确push/pull及端点、背景数据量与前台节奏，避免只画并发数隐藏拓扑。 | [StarInfer F7](experimental-inference-serving-continued.md#starinfer-f7) |
+| StarInfer F9：大权重fetch阻塞小KV的时间线实证 | 同一起点双泳道时间线分出在飞块和等待，标绝对等待时间及CPU发起成本，避免把等待改进混为端到端提速。 | [StarInfer F9](experimental-inference-serving-continued.md#starinfer-f9) |
+| StarInfer F10：大KV传输对权重截止期的影响 | 同一forward三泳道对齐ready及deadline，标消费者实测等待并报告背景流是否仍满足其时限；不要只优化一种flow。 | [StarInfer F10](experimental-inference-serving-continued.md#starinfer-f10) |
+| StarInfer F11：all-reduce被weight copy干扰与分块后避让 | 允许通信图中明确避免重叠的理由，用同一起点显示两种排程及shared-resource干扰指标，而不把无重叠当低效率。 | [StarInfer F11](experimental-inference-serving-continued.md#starinfer-f11) |
+| StarInfer F13：缓存容量扫描下多工作负载的命中比 | 比较多个缓存策略时用相同横轴各方法分面并注清归一分母；若要绝对命中，还应展示原始hit ratio和offline方法限制。 | [StarInfer F13](experimental-inference-serving-continued.md#starinfer-f13) |

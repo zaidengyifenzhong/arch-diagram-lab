@@ -79,3 +79,55 @@
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F7图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F7以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="starinfer-f9"></a>
+## StarInfer F9：StarInfer F9：大权重fetch阻塞小KV的时间线实证
+
+[原文物理 p6](https://arxiv.org/pdf/2612.35240v1#page=6) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f9)
+
+![两面板D→P weights与P→D KV，KV ready为t=0，等待8.34/0.65ms](assets/arxiv-2026-starinfer-F9.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F9以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="starinfer-f10"></a>
+## StarInfer F10：StarInfer F10：大KV传输对权重截止期的影响
+
+[原文物理 p6](https://arxiv.org/pdf/2612.35240v1#page=6) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f10)
+
+![GPU0层、GPU1→0 weights、GPU2→0 KV三泳道，ready/deadline和1.7ms等待](assets/arxiv-2026-starinfer-F10.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F10以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="starinfer-f11"></a>
+## StarInfer F11：StarInfer F11：all-reduce被weight copy干扰与分块后避让
+
+[原文物理 p7](https://arxiv.org/pdf/2612.35240v1#page=7) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f11)
+
+![t=0 collective start，−0.4到+0.4ms，weight复制与TP all-reduce重叠/非重叠，323µs／139µs](assets/arxiv-2026-starinfer-F11.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F11以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="starinfer-f13"></a>
+## StarInfer F13：StarInfer F13：缓存容量扫描下多工作负载的命中比
+
+[原文物理 p7](https://arxiv.org/pdf/2612.35240v1#page=7) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f13)
+
+![三策略StarInfer/LRU/LFU分面，七workloads，cache 16/64/184 GiB per GPU，% of offline best](assets/arxiv-2026-starinfer-F13.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F13图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F13以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

@@ -19444,6 +19444,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§2.3：a vLLM产生八个responses同时接收prefill KV，marker为prefill instance数、线型为KV block tokens；最多损失59% decode吞吐。b–d前台P0→D每5ms调度192MiB/GPU KV，在不同push/pull端点安排下并发背景，b四个12GB transfer从1.03到25.04ms约24×，源推或不同receiver拉的c/d仍涨30–45%，但机制不同；b串行阻塞，c/d重叠争用。不同子图的量纲与纵轴尺度都不同，不能当统一窗口。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f9",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F9",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-starinfer-F9.png",
+      "sha256": "a7abcb8f005d42d3f652c7032044e7d933b1a950dece6d23f818604bb9074e77",
+      "width": 1470,
+      "height": 756,
+      "crop_box_pdf_points": [
+        52,
+        180,
+        297,
+        306
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.1/F9：整层4.3GB copy在飞令KV等8.34ms；deadline-aware weight chunk后等下一小块完成，再发KV，等待0.65ms，其中0.57ms为CPU发起copy时间。这里是从KV ready算起的等待而非整个request TTFT，也不是0.65ms全部硬件排队；chunk为非抢占time slice，不能暂停在飞descriptor。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f10",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F10",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-starinfer-F10.png",
+      "sha256": "7199cdf0f4f1f9a7436120ad2506092262f851c2c580a421e52a0cf4ac423d41",
+      "width": 1458,
+      "height": 864,
+      "crop_box_pdf_points": [
+        317,
+        180,
+        560,
+        324
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.1/F10：整KV传输阻塞四次1GB weight fetch使第13层等1.7ms；分块让更紧迫weights及时插入，KV仍在deadline前到达。图中KV标4 GiB而图注写4 GB，保留两种标注不擅自换算；横轴单次forward ms，deadline为消费者需要，但不证明所有负载零miss。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f11",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F11",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-starinfer-F11.png",
+      "sha256": "8e6096fcd01c1e637e0debd3d5a42647de493c20f8e38f5da7b8539f2a28fc2b",
+      "width": 1470,
+      "height": 684,
+      "crop_box_pdf_points": [
+        52,
+        71,
+        297,
+        185
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.1/F11：all-reduce在SM critical path，copy engine虽不占SM但共享link/HBM；整layer copy重叠令collective 323µs，相比chunk且不重叠139µs慢2.3×，后者匹配无并发copy对照。计算stream标记即将发生collective，暂停发新chunk而不取消在飞。时间围绕collective start，测量仅all-reduce延迟非整个weight transfer/TTFT。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f13",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F13",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-starinfer-F13.png",
+      "sha256": "bd122a6c3f4fba73fa27c0612be7416a2f597d9aa8f71b5cc9f72428fbdaa9e9",
+      "width": 1458,
+      "height": 684,
+      "crop_box_pdf_points": [
+        317,
+        71,
+        560,
+        185
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.2/F13：两replicas Kimi K3 hybrid KDA/MLA，纵轴每策略的token hit ratio／best offline search result百分比，不是绝对hit rate或理论最优oracle；横轴每GPU GiB非机架总内存。各策略与workload基于其同一容量的offline结果。StarInfer跨副本并按hybrid状态复用边界驱逐，接近offline结果并非所有输入都已缓存；曲线差别不证明相同绝对百分点。"
     }
   ],
   "sources": {

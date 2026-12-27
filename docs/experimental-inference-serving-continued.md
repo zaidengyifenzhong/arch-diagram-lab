@@ -457,3 +457,79 @@
 **数据 → 画法：** 四分面把应用吞吐与单传输延迟区分，明确push/pull及端点、背景数据量与前台节奏，避免只画并发数隐藏拓扑。 对读 [机制图](design-systems-continued-2.md#case-starinfer)。
 
 </details>
+
+<a id="starinfer-f9"></a>
+## 原图卡：StarInfer F9：大权重fetch阻塞小KV的时间线实证
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两面板D→P weights与P→D KV，KV ready为t=0，等待8.34/0.65ms](../experimental/assets/arxiv-2026-starinfer-F9.png)](../experimental/assets/arxiv-2026-starinfer-F9.png)
+
+**F9，物理 p6，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f9) · [原文](https://arxiv.org/pdf/2612.35240v1#page=6)。
+
+**先看图：** 0.65ms是否是纯硬件传输时间？分块是否抢占正在飞的copy descriptor？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.1/F9：整层4.3GB copy在飞令KV等8.34ms；deadline-aware weight chunk后等下一小块完成，再发KV，等待0.65ms，其中0.57ms为CPU发起copy时间。这里是从KV ready算起的等待而非整个request TTFT，也不是0.65ms全部硬件排队；chunk为非抢占time slice，不能暂停在飞descriptor。
+
+**数据 → 画法：** 同一起点双泳道时间线分出在飞块和等待，标绝对等待时间及CPU发起成本，避免把等待改进混为端到端提速。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f10"></a>
+## 原图卡：StarInfer F10：大KV传输对权重截止期的影响
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GPU0层、GPU1→0 weights、GPU2→0 KV三泳道，ready/deadline和1.7ms等待](../experimental/assets/arxiv-2026-starinfer-F10.png)](../experimental/assets/arxiv-2026-starinfer-F10.png)
+
+**F10，物理 p6，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f10) · [原文](https://arxiv.org/pdf/2612.35240v1#page=6)。
+
+**先看图：** 4 GiB KV发完越早是否总意味着层计算越快？分块是否必须牺牲KV deadline？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.1/F10：整KV传输阻塞四次1GB weight fetch使第13层等1.7ms；分块让更紧迫weights及时插入，KV仍在deadline前到达。图中KV标4 GiB而图注写4 GB，保留两种标注不擅自换算；横轴单次forward ms，deadline为消费者需要，但不证明所有负载零miss。
+
+**数据 → 画法：** 同一forward三泳道对齐ready及deadline，标消费者实测等待并报告背景流是否仍满足其时限；不要只优化一种flow。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f11"></a>
+## 原图卡：StarInfer F11：all-reduce被weight copy干扰与分块后避让
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![t=0 collective start，−0.4到+0.4ms，weight复制与TP all-reduce重叠/非重叠，323µs／139µs](../experimental/assets/arxiv-2026-starinfer-F11.png)](../experimental/assets/arxiv-2026-starinfer-F11.png)
+
+**F11，物理 p7，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f11) · [原文](https://arxiv.org/pdf/2612.35240v1#page=7)。
+
+**先看图：** 提高通信吞吐是否一定应尽量复制与collective重叠？139 µs是否是整个权重fetch完成时长？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.1/F11：all-reduce在SM critical path，copy engine虽不占SM但共享link/HBM；整layer copy重叠令collective 323µs，相比chunk且不重叠139µs慢2.3×，后者匹配无并发copy对照。计算stream标记即将发生collective，暂停发新chunk而不取消在飞。时间围绕collective start，测量仅all-reduce延迟非整个weight transfer/TTFT。
+
+**数据 → 画法：** 允许通信图中明确避免重叠的理由，用同一起点显示两种排程及shared-resource干扰指标，而不把无重叠当低效率。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f13"></a>
+## 原图卡：StarInfer F13：缓存容量扫描下多工作负载的命中比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三策略StarInfer/LRU/LFU分面，七workloads，cache 16/64/184 GiB per GPU，% of offline best](../experimental/assets/arxiv-2026-starinfer-F13.png)](../experimental/assets/arxiv-2026-starinfer-F13.png)
+
+**F13，物理 p7，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f13) · [原文](https://arxiv.org/pdf/2612.35240v1#page=7)。
+
+**先看图：** 100%是否等于所有提示token命中？图能否直接读出GPU缓存总字节数？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.2/F13：两replicas Kimi K3 hybrid KDA/MLA，纵轴每策略的token hit ratio／best offline search result百分比，不是绝对hit rate或理论最优oracle；横轴每GPU GiB非机架总内存。各策略与workload基于其同一容量的offline结果。StarInfer跨副本并按hybrid状态复用边界驱逐，接近offline结果并非所有输入都已缓存；曲线差别不证明相同绝对百分点。
+
+**数据 → 画法：** 比较多个缓存策略时用相同横轴各方法分面并注清归一分母；若要绝对命中，还应展示原始hit ratio和offline方法限制。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
+
+</details>

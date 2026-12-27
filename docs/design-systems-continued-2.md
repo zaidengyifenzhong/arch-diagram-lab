@@ -259,7 +259,7 @@ F1提供目标阵列的数据流与绑定，F2对照固定位置与随机位置�
 <a id="case-starinfer"></a>
 ## 196. StarInfer：机架级副本与内存资源边界，先解释为什么跨GPU重取
 
-F1对比本地驱逐、慢层卸载与scale-up domain内GPU副本池化；F8将router、directory、驱逐、GPU副本及copy engine画到同一相对空间。对读[实验F2–F7](../experimental/credits-arxiv-2026-starinfer.md)，从带宽、时间、cache机会及并发干扰理解约束。后续F9–F28分批整理。
+F1/F8抽象机架级资源和router/directory，F12/F14解释复用边界、权重驻留与路由。对读[实验原图](../experimental/credits-arxiv-2026-starinfer.md)，理解带宽、等待、缓存及并发干扰。F1不同资源组织示意→F2–F7带宽、缓存机会及干扰→F8全局目录与设备副本→F9–F11传输冲突及chunk时序→F12分布式复用边界→F13驱逐策略效果→F14权重驻留与路由。F15–28待后续整理。
 
 ### F1：副本本地驱逐、共享慢层与机架内GPU池化对照
 
@@ -290,5 +290,37 @@ F1对比本地驱逐、慢层卸载与scale-up domain内GPU副本池化；F8将r
 §3.1–3.3：1各replica暴露inventory metadata，router聚合KV/recurrence checkpoint位置；A有p KV但B有checkpoint时只fetch缺失部分，source pin与destination reservation共同保护搬运。2 prefill持有部分weights，fetch缺层；3 copy engine按ready time/deadline分块；4 eviction planner评估跨副本复用边界，移除不会丢失有效前缀的重复状态，如A逐出p而B仍保有；5 routing同时考虑负载、prefix与预期weight stall。目录是元数据而非实际KV存储；host offload亦纳入决策。图编号为示例流程不是必经五步或周期。
 
 **选图建议：** 先画global router与本地数据/控制边界，在同一示例标p跨副本变化、控制元数据与数据传输箭头，标注非每步必经。
+
+</details>
+
+### F12：混合注意力模型的分布式复用边界
+
+[![Request X token位置、A的保留与驱逐KV/CP、B保留KV、4k→3k边界](../gallery/assets/arxiv-2026-starinfer-F12-e80e715ea23031ee.png)](../gallery/papers/arxiv-2026-starinfer.md#f12)
+
+*样本外原图 · StarInfer · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-starinfer.md#f12) · [原文](https://arxiv.org/pdf/2612.35240v1#page=7)*
+
+**先看图：** A驱逐2k–4k段KV是否意味着全机架前缀复用必降到2k？保有checkpoint是否足以恢复前缀？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2：同一模型与token prefix，每层所需状态在resume位置全部覆盖才有reuse boundary。混合attention需attention KV及recurrent checkpoint，二者可跨replica；B已驱逐0–2k重复KV（A仍有），A驱逐部分KV和4k CP后，其自身局部只能2k，B保有2–3k KV且A保有3k CP，故全局合至3k而非2k。单独CP不带匹配KV亦不能恢复，远端GPU或host state搬入本地后计算。横轴是token位置非时间与容量比例。
+
+**选图建议：** 画同一token坐标轴、两副本各状态和驱逐的交叉标记，再标边界前后；把组合可用性与每副本命中分开。
+
+</details>
+
+### F14：权重驻留率与预取可隐藏性及路由阈值
+
+[![A/B各r=3/4，A从B取4/7/11层；长prefill计算盖过fetch，短tail红等待→r=1](../gallery/assets/arxiv-2026-starinfer-F14-59ddf9580a2dfff9.png)](../gallery/papers/arxiv-2026-starinfer.md#f14)
+
+*样本外原图 · StarInfer · 物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-starinfer.md#f14) · [原文](https://arxiv.org/pdf/2612.35240v1#page=8)*
+
+**先看图：** r=3/4是否表示每个replica只执行75%的层？短tail是否等价于短总上下文？
+
+<details><summary>核对答案与画法</summary>
+
+§3.3：A/B以不同layer集合永久驻留3/4，其余本地暂时fetch，A仍计算所有层（缺层4/7/11从B搬入）。长prefill未缓存tokens多有计算时间隐藏传输，短tail可能是长prompt大量prefix hit后仅少量未缓存tokens；阈值τ比较未缓存tokens而非整个prompt长度，预计短tail路由到全驻留r=1 replica（例如decode）。r选取基于额外cache节省与weights stall时间的权衡，图的宽度为示意，不是性能数据或任意模型最优3/4。
+
+**选图建议：** 用一组同层编号连通资源驻留与时间排程，在长短tail对照中用同样fetch路径，仅改计算间隙并明确路由条件。
 
 </details>
