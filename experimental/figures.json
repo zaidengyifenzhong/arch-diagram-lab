@@ -18126,6 +18126,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.5：五节点每点替换一个CNN encoder为SNN，20%即1/5、100%即5/5，中心decoder相同。三易/中等场景变化小，两困难场景Style-B/CurveFault-B质量损失约11.9/11.2pp（见右标），不同输入难度有退化。该图只展示SSIM质量，不是测量整个异构阵列能耗，不能当每一种替换次序都同样表现。"
+    },
+    {
+      "id": "arxiv-2026-sisyphus-f1",
+      "source_id": "arxiv-2026-sisyphus",
+      "figure": "F1",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-sisyphus-F1.png",
+      "sha256": "e90429703b65d90cf00a552fe3a5ca095871e328e5e8273963e85f542a0eb06c",
+      "width": 1512,
+      "height": 612,
+      "crop_box_pdf_points": [
+        47,
+        239,
+        299,
+        341
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2：8随机任务、SWEA+GLM及OC+GLM，四真实provider按每LLM call测2.7/2.6/1.3/0.7s排。E2E分别473→82秒、142→44秒中位，CPU份额13.1→67.3%及26.2→50.3%。分母是E2E总wall-clock，CPU执行本文定义为harness/tool活跃wall-clock；份额上升不等于CPU时间同比上升。每provider执行自己生成的trajectory，图只显示趋势，非控制变量。箱Q1–Q3、whisker1.5倍IQR，红标两agent中位平均而非额外样本。"
+    },
+    {
+      "id": "arxiv-2026-sisyphus-f3",
+      "source_id": "arxiv-2026-sisyphus",
+      "figure": "F3",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-sisyphus-F3.png",
+      "sha256": "651c829528cf3e2621eab8a96327cb3fd13dbadfcf13d8f9f6e51f55f72e983e",
+      "width": 3102,
+      "height": 1314,
+      "crop_box_pdf_points": [
+        48,
+        53,
+        565,
+        272
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4/§6：36任务×3 agents=108，top R1对live只含106通过validity，bottom R2对R1只含两次都通过103。每点一trajectory，灰带预先定义IPC相对±3%、category share绝对±3pp，不是CI。IPC为全部active window instructions/cycles（100ms内退休≥百万指令），不包括LLM等待窗口；Top-Down按slots权重，非全wall-clock。验收先检查patch及结果，无法通过者不计图，不能把灰带内点当全部失败率或所有指令计数逐点相等。"
+    },
+    {
+      "id": "arxiv-2026-sisyphus-f4",
+      "source_id": "arxiv-2026-sisyphus",
+      "figure": "F4",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-sisyphus-F4.png",
+      "sha256": "ab593c59340c7f5b7ef8e04ae2402b876ff534d9a4c2a253773e65377994c28b",
+      "width": 1512,
+      "height": 594,
+      "crop_box_pdf_points": [
+        47,
+        361,
+        299,
+        460
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6/7.1.1：IPC median SPEC26 2.44、Server1.62、SWEA+GLM1.65、OC+GLM1.24、OC+Opus1.15；violin最小–最大、内部Q1–Q3和中位。Top-Down为active 100ms window按微操作slots权重四类后统计均值，frontend-bound是空slots份额非wall-clock等待占比；IPC为指令/周期、slots为微操作容量且统计不同。frontend+bad speculation分别48.3/45.7/44.5% vs SPEC26 29.9%、Server29.0%。"
+    },
+    {
+      "id": "arxiv-2026-sisyphus-f5",
+      "source_id": "arxiv-2026-sisyphus",
+      "figure": "F5",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-sisyphus-F5.png",
+      "sha256": "bb3f80ba4ab8722fe04112cb7ebf9dc4a2f243de4b2f6d1580f33cc91cb15de6",
+      "width": 1512,
+      "height": 1248,
+      "crop_box_pdf_points": [
+        47,
+        52,
+        299,
+        260
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1.2：MPKI=每千retired instructions misses（各计数事件定义不同），branch direction是mispredict子类，micro-op cache coverage为微操作供给份额而非每千指令。三agent branch MPKI4.59/5.89/5.90，SPEC26 1.24、Server1.61；BTB1.38–1.77 vs SPEC26 .0184、Server .785；L1I 15.4–22.0 vs Server20.0。harness相同OC两模型各median差不超过1.1 MPKI或1.4pp。分面轴尺度不同，不能叠加百分比和计数。"
+    },
+    {
+      "id": "arxiv-2026-sisyphus-f6",
+      "source_id": "arxiv-2026-sisyphus",
+      "figure": "F6",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-sisyphus-F6.png",
+      "sha256": "926192f059768953882be4d9941e91753419b415e5045031cb9cac83a86a5a73",
+      "width": 1512,
+      "height": 1056,
+      "crop_box_pdf_points": [
+        313,
+        219,
+        565,
+        395
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1.2/脚注7：LBR采样distinct taken branch按source address，footprint为执行过的distinct64B code lines；采样为下界（Server采样数更多），所以绝对值不等全部执行。红线为x86 Golden Cove及参考Lion Cove/Zen5容量，非三机器实测；CDF排除return且按热度排序，假设最热12,288 branches常驻覆盖87.1–88.6%（Server99.7%），不是实际miss率，BTB替换及进程切换改变。90%覆盖估需14.4–17.4K vs Server更少；L1I footprint与BTB容量均非充分瓶颈模型。"
     }
   ],
   "sources": {
@@ -21112,6 +21207,31 @@
       "bytes": 2079709,
       "sha256": "731828c302dacef667f7e9fc9b0aa0121f6c792646ad0aab68f7f72dc5a6a89d",
       "license_evidence": "Exact arXiv v1 and PDF front matter explicitly CC BY 4.0. F1/F4–F8 and captions inspected, generated outputs and scientific diagnostic plots from OpenFWI and synthetic input, no separate third-party image attribution. F2 mixed, F3 device marks source-only.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-sisyphus": {
+      "title": "Demystifying the Microarchitectural Bottlenecks of Agentic Coding Workloads using Sisyphus: Characterization, Analysis, and Implications for Future CPUs",
+      "authors": [
+        "Jeferson Morales Mariciano",
+        "Tianrui Hu",
+        "Giulio Ferraro",
+        "Alesio Demiri",
+        "Jianming Cheng",
+        "Cheng Zhang",
+        "Bingyang Liu",
+        "Konstantinos Kanellopoulos",
+        "Onur Mutlu",
+        "Javier Picorel",
+        "Rahul Bera"
+      ],
+      "version": "arXiv 2612.31724v1",
+      "doi": "10.48550/arXiv.2612.31724",
+      "url": "https://arxiv.org/pdf/2612.31724v1",
+      "bytes": 1083145,
+      "sha256": "0fb8f589dc56b9d072e3176c2fba6757cd80efc80168594e338c3cac85496f2b",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F6 figures/captions inspected, no separate third-party attribution identified. F7–F11 pending.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

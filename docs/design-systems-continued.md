@@ -1044,3 +1044,24 @@ F1用同一查询对比传统计算存储与多site方法；F2说明逻辑查询
 **选图建议：** 架构图把计算放置、存储和连接画在一条实际I/O路径上，标带宽的相对参考；不同site是否可编程及设计目标和原型验证分别表达。
 
 </details>
+
+<a id="case-sisyphus"></a>
+## 187. Sisyphus：live agent轨迹和CPU性能计数的可重复回放
+
+F2以同一CPU执行框图叠加live与replay两种模式，突出模型网络替换与CPU实际执行。与[实验轨](../experimental/credits-arxiv-2026-sisyphus.md)F1动机、F3回放验证与F4–F6前端/微架构诊断对读，F7–F11后续整理。
+
+### F2：live与replay执行架构、域边界和验收
+
+[![蓝live run、橙replay、Trajectory Recorder、Model Gateway、CPU harness/tool domain、Replay Engine/Profiler](../gallery/assets/arxiv-2026-sisyphus-F2-12d788054d021c5e.png)](../gallery/papers/arxiv-2026-sisyphus.md#f2)
+
+*样本外原图 · Sisyphus · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-sisyphus.md#f2) · [原文](https://arxiv.org/pdf/2612.31724v1#page=4)*
+
+**先看图：** Replay是否把CPU工具也模拟掉了？两种颜色的1–4编号是否指同一次连续的8步？
+
+<details><summary>核对答案与画法</summary>
+
+§5：live Model Gateway转发LLM调用并记录响应与完整响应延迟，同时CPU实际执行harness及工具；replay在无外部网络的新容器中返回录制响应并保留延迟、工具仍在真实CPU执行。流程编号分别属于两种运行，非连续8步。验收最终代码patch与官方测试evaluation result都等于live run；不控制工具自身时序波动。此外harness代码域、tool calls（含in-process）与profiling分开，不代表独立硬件。
+
+**选图建议：** 记录/回放图用同一硬件边界、不同线型或颜色标替换的外部依赖，并画结果验收和测量入口；不要把软件recorder当周期精确硬件模拟。
+
+</details>

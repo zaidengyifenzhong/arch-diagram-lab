@@ -313,3 +313,8 @@
 | SpikesNeeded F6：噪声下重建质量与膜电位轨迹 | 用同样本多条件的结果图、汇总曲线和中间机制trace配对，标每层统计对象与SNR，不把说明性个案当一般保证。 | [SpikesNeeded F6](experimental-specialized-performance.md#spikesneeded-f6) |
 | SpikesNeeded F7：芯片动态能量与完整节点能量边界 | 能耗图按组件和静态/动态拆分、画明确边界线，匹配相同receiver需求；外推容量、续航和实机测量分开。 | [SpikesNeeded F7](experimental-specialized-performance.md#spikesneeded-f7) |
 | SpikesNeeded F8：异构五节点逐步替换的质量变化 | 渐进部署扫描要标离散节点数、同decoder、场景难度与百分点变化；单一质量曲线不能代替能源及通信成本。 | [SpikesNeeded F8](experimental-specialized-performance.md#spikesneeded-f8) |
+| Sisyphus F1：四真实LLM provider下agent延迟和CPU时间份额 | 延迟绝对量与占比放并列图、标各自分母与log轴；真实服务变化的非确定轨迹需注明不能当纯延迟操控。 | [Sisyphus F1](experimental-specialized-performance.md#sisyphus-f1) |
+| Sisyphus F3：live-replay和replay-replay的微架构重现验证 | 验证散点以identity line、明确绝对/相对误差带、同轨迹配对与过滤数量展示，区分输出正确性验收与性能复现误差。 | [Sisyphus F3](experimental-specialized-performance.md#sisyphus-f3) |
+| Sisyphus F4：IPC分布与Top-Down槽位分解 | 绝对指标分布与组成统计分开，标median/mean及微架构计数分母，不能把slots份额当elapsed time。 | [Sisyphus F4](experimental-specialized-performance.md#sisyphus-f4) |
+| Sisyphus F5：六种分支和取指诊断指标分布 | 微架构诊断并列分布并直接标中位与计数单位，避免不同结构的事件数、覆盖百分比互相扣减；比较同harness/同模型组合。 | [Sisyphus F5](experimental-specialized-performance.md#sisyphus-f5) |
+| Sisyphus F6：LBR采样的分支容量和指令footprint | 容量参考线加散点和热度CDF明确采样下界、静态理想覆盖与实际miss的区别；真实硬件验证独立进行。 | [Sisyphus F6](experimental-specialized-performance.md#sisyphus-f6) |

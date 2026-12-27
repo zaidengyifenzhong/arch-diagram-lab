@@ -942,3 +942,98 @@ Appendix E/Fig7：27B校准set IDs0–19，offset仅改τ，P scale448和row-res
 **数据 → 画法：** 渐进部署扫描要标离散节点数、同decoder、场景难度与百分点变化；单一质量曲线不能代替能源及通信成本。
 
 </details>
+
+<a id="sisyphus-f1"></a>
+## 原图卡：Sisyphus F1：四真实LLM provider下agent延迟和CPU时间份额
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两harness×四provider，E2E log秒和CPU百分比箱形图，红方为两agent中位均值](../experimental/assets/arxiv-2026-sisyphus-F1.png)](../experimental/assets/arxiv-2026-sisyphus-F1.png)
+
+**F1，物理 p3，arXiv 2612.31724v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-sisyphus.md#sisyphus-f1) · [原文](https://arxiv.org/pdf/2612.31724v1#page=3)。
+
+**先看图：** CPU份额从13.1%升到67.3%能证明同一任务CPU实际时间增加5倍吗？四provider是严格单变量latency实验吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2：8随机任务、SWEA+GLM及OC+GLM，四真实provider按每LLM call测2.7/2.6/1.3/0.7s排。E2E分别473→82秒、142→44秒中位，CPU份额13.1→67.3%及26.2→50.3%。分母是E2E总wall-clock，CPU执行本文定义为harness/tool活跃wall-clock；份额上升不等于CPU时间同比上升。每provider执行自己生成的trajectory，图只显示趋势，非控制变量。箱Q1–Q3、whisker1.5倍IQR，红标两agent中位平均而非额外样本。
+
+**数据 → 画法：** 延迟绝对量与占比放并列图、标各自分母与log轴；真实服务变化的非确定轨迹需注明不能当纯延迟操控。 对读 [机制图](design-systems-continued.md#case-sisyphus)。
+
+</details>
+
+<a id="sisyphus-f3"></a>
+## 原图卡：Sisyphus F3：live-replay和replay-replay的微架构重现验证
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![2×5散点，106与103通过validity的trajectories，IPC和四类Top-Down share，容忍带](../experimental/assets/arxiv-2026-sisyphus-F3.png)](../experimental/assets/arxiv-2026-sisyphus-F3.png)
+
+**F3，物理 p6，arXiv 2612.31724v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-sisyphus.md#sisyphus-f3) · [原文](https://arxiv.org/pdf/2612.31724v1#page=6)。
+
+**先看图：** 灰带是95%置信区间吗？总108条trajectory为什么只有106/103样本？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.4/§6：36任务×3 agents=108，top R1对live只含106通过validity，bottom R2对R1只含两次都通过103。每点一trajectory，灰带预先定义IPC相对±3%、category share绝对±3pp，不是CI。IPC为全部active window instructions/cycles（100ms内退休≥百万指令），不包括LLM等待窗口；Top-Down按slots权重，非全wall-clock。验收先检查patch及结果，无法通过者不计图，不能把灰带内点当全部失败率或所有指令计数逐点相等。
+
+**数据 → 画法：** 验证散点以identity line、明确绝对/相对误差带、同轨迹配对与过滤数量展示，区分输出正确性验收与性能复现误差。 对读 [机制图](design-systems-continued.md#case-sisyphus)。
+
+</details>
+
+<a id="sisyphus-f4"></a>
+## 原图卡：Sisyphus F4：IPC分布与Top-Down槽位分解
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五工作负载组violin IPC中位、100%堆叠四类slots均值](../experimental/assets/arxiv-2026-sisyphus-F4.png)](../experimental/assets/arxiv-2026-sisyphus-F4.png)
+
+**F4，物理 p7，arXiv 2612.31724v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-sisyphus.md#sisyphus-f4) · [原文](https://arxiv.org/pdf/2612.31724v1#page=7)。
+
+**先看图：** IPC violin中位可由右边retiring百分比直接推吗？右图30% frontend-bound代表总时间30%等待前端吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6/7.1.1：IPC median SPEC26 2.44、Server1.62、SWEA+GLM1.65、OC+GLM1.24、OC+Opus1.15；violin最小–最大、内部Q1–Q3和中位。Top-Down为active 100ms window按微操作slots权重四类后统计均值，frontend-bound是空slots份额非wall-clock等待占比；IPC为指令/周期、slots为微操作容量且统计不同。frontend+bad speculation分别48.3/45.7/44.5% vs SPEC26 29.9%、Server29.0%。
+
+**数据 → 画法：** 绝对指标分布与组成统计分开，标median/mean及微架构计数分母，不能把slots份额当elapsed time。 对读 [机制图](design-systems-continued.md#case-sisyphus)。
+
+</details>
+
+<a id="sisyphus-f5"></a>
+## 原图卡：Sisyphus F5：六种分支和取指诊断指标分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![2列×3行 violin branch direction/BTB/L1I/micro-op cache MPKI及覆盖率，顶端median标签](../experimental/assets/arxiv-2026-sisyphus-F5.png)](../experimental/assets/arxiv-2026-sisyphus-F5.png)
+
+**F5，物理 p8，arXiv 2612.31724v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-sisyphus.md#sisyphus-f5) · [原文](https://arxiv.org/pdf/2612.31724v1#page=8)。
+
+**先看图：** BTB MPKI是命中率百分比吗？同图的micro-op cache coverage可跟MPKI直接相减？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1.2：MPKI=每千retired instructions misses（各计数事件定义不同），branch direction是mispredict子类，micro-op cache coverage为微操作供给份额而非每千指令。三agent branch MPKI4.59/5.89/5.90，SPEC26 1.24、Server1.61；BTB1.38–1.77 vs SPEC26 .0184、Server .785；L1I 15.4–22.0 vs Server20.0。harness相同OC两模型各median差不超过1.1 MPKI或1.4pp。分面轴尺度不同，不能叠加百分比和计数。
+
+**数据 → 画法：** 微架构诊断并列分布并直接标中位与计数单位，避免不同结构的事件数、覆盖百分比互相扣减；比较同harness/同模型组合。 对读 [机制图](design-systems-continued.md#case-sisyphus)。
+
+</details>
+
+<a id="sisyphus-f6"></a>
+## 原图卡：Sisyphus F6：LBR采样的分支容量和指令footprint
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BTB miss对unique branches、L1I miss对code footprint散点、indirect targets箱图及non-return branch热度CDF](../experimental/assets/arxiv-2026-sisyphus-F6.png)](../experimental/assets/arxiv-2026-sisyphus-F6.png)
+
+**F6，物理 p8，arXiv 2612.31724v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-sisyphus.md#sisyphus-f6) · [原文](https://arxiv.org/pdf/2612.31724v1#page=8)。
+
+**先看图：** CDF中12,288 entries覆盖约88%能直接推出BTB miss率12%吗？红线是实际部署的三种CPU测量？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1.2/脚注7：LBR采样distinct taken branch按source address，footprint为执行过的distinct64B code lines；采样为下界（Server采样数更多），所以绝对值不等全部执行。红线为x86 Golden Cove及参考Lion Cove/Zen5容量，非三机器实测；CDF排除return且按热度排序，假设最热12,288 branches常驻覆盖87.1–88.6%（Server99.7%），不是实际miss率，BTB替换及进程切换改变。90%覆盖估需14.4–17.4K vs Server更少；L1I footprint与BTB容量均非充分瓶颈模型。
+
+**数据 → 画法：** 容量参考线加散点和热度CDF明确采样下界、静态理想覆盖与实际miss的区别；真实硬件验证独立进行。 对读 [机制图](design-systems-continued.md#case-sisyphus)。
+
+</details>

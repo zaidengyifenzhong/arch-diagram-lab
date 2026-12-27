@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**160篇 / 608个非实验图示条目（605个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**161篇 / 609个非实验图示条目（606个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -852,3 +852,8 @@ RTL验证、生成与修复工具 · Verilog生成训练、仿真奖励与难度
 文件、存储与缓存软件 · 可编程计算存储SSD、多site I/O数据流与内带宽 · 3张
 
 [![host/device/flash 双图、f1/f2/f3位置、原始与处理数据、虚线控制流](assets/arxiv-2026-macs-ssd-F1-e759659cfbf645fc.png)](papers/arxiv-2026-macs-ssd.md#f1)
+
+## [Sisyphus](papers/arxiv-2026-sisyphus.md)
+程序与网络分析、测试、追踪工具 · Agentic coding CPU微架构剖析、运行轨迹回放与验证 · 1张
+
+[![蓝live run、橙replay、Trajectory Recorder、Model Gateway、CPU harness/tool domain、Replay Engine/Profiler](assets/arxiv-2026-sisyphus-F2-12d788054d021c5e.png)](papers/arxiv-2026-sisyphus.md#f2)
