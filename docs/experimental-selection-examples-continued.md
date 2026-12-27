@@ -318,3 +318,8 @@
 | Sisyphus F4：IPC分布与Top-Down槽位分解 | 绝对指标分布与组成统计分开，标median/mean及微架构计数分母，不能把slots份额当elapsed time。 | [Sisyphus F4](experimental-specialized-performance.md#sisyphus-f4) |
 | Sisyphus F5：六种分支和取指诊断指标分布 | 微架构诊断并列分布并直接标中位与计数单位，避免不同结构的事件数、覆盖百分比互相扣减；比较同harness/同模型组合。 | [Sisyphus F5](experimental-specialized-performance.md#sisyphus-f5) |
 | Sisyphus F6：LBR采样的分支容量和指令footprint | 容量参考线加散点和热度CDF明确采样下界、静态理想覆盖与实际miss的区别；真实硬件验证独立进行。 | [Sisyphus F6](experimental-specialized-performance.md#sisyphus-f6) |
+| Sisyphus F7：三级数据cache load-MPKI和DRAM带宽的分布 | 按层级保留同一工作负载组，区分每指令事件计数与时间单位资源消耗；报告并行利用率来解释看似矛盾的指标。 | [Sisyphus F7](experimental-specialized-performance.md#sisyphus-f7) |
+| Sisyphus F8：地址转换缺失和page-walk进行周期份额 | 区分地址转换的数据/指令路径以及事件强度、周期占用两个口径，保留参照对象和非互斥状态。 | [Sisyphus F8](experimental-specialized-performance.md#sisyphus-f8) |
+| Sisyphus F9：活跃CPU工作域和上下文切换粒度 | 在同一图清楚标live/replay证据来源、工具域定义、每CPU时间和事件间指令；调用计数、持续时间、份额分开。 | [Sisyphus F9](experimental-specialized-performance.md#sisyphus-f9) |
+| Sisyphus F10：8C/4C/4C+SMT资源扫描及利用率解释 | 资源消融同时报端到端、利用率和微架构指标，标物理核/硬件线程、busy time分母及同输入回放约束；保留尾部异常。 | [Sisyphus F10](experimental-specialized-performance.md#sisyphus-f10) |
+| Sisyphus F11：x86和ARM上的相对微架构压力 | 跨平台先按本机基线归一化，列原硬件差异、不可比较指标及对数参考线；不要把归一化横比替代绝对硬件速度或单独ISA效应。 | [Sisyphus F11](experimental-specialized-performance.md#sisyphus-f11) |

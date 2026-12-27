@@ -18221,6 +18221,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§7.1.2/脚注7：LBR采样distinct taken branch按source address，footprint为执行过的distinct64B code lines；采样为下界（Server采样数更多），所以绝对值不等全部执行。红线为x86 Golden Cove及参考Lion Cove/Zen5容量，非三机器实测；CDF排除return且按热度排序，假设最热12,288 branches常驻覆盖87.1–88.6%（Server99.7%），不是实际miss率，BTB替换及进程切换改变。90%覆盖估需14.4–17.4K vs Server更少；L1I footprint与BTB容量均非充分瓶颈模型。"
+    },
+    {
+      "id": "arxiv-2026-sisyphus-f7",
+      "source_id": "arxiv-2026-sisyphus",
+      "figure": "F7",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-sisyphus-F7.png",
+      "sha256": "a63851d4d703a9c1d4b4ad2a1b821f543e42fa224c47a44eb8c065ed96e67792",
+      "width": 1512,
+      "height": 876,
+      "crop_box_pdf_points": [
+        47,
+        416,
+        299,
+        562
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1.3：x86三agent median L1D load-MPKI4.84–8.89，OC两组L2 3.61/3.76，SWEA .999，SPEC26 1.01/Server .616；LLC .392–.925 vs .124/.235。DRAM read bandwidth .288–.494 GB/s vs Server6.15，Server median忙6.3 CPUs、agent .5–.7；每busy CPU差缩到1.2–2.6×。不同层级load miss非互斥事件，不作简单相加，GB/s分母时间与MPKI每千指令不同；对数分面、顶部median标签。"
+    },
+    {
+      "id": "arxiv-2026-sisyphus-f8",
+      "source_id": "arxiv-2026-sisyphus",
+      "figure": "F8",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-sisyphus-F8.png",
+      "sha256": "7acd2d5621cb58bae3015eda0301bfeac2516a3bd5346a52d1a0c1b0e0f8a4f8",
+      "width": 1512,
+      "height": 912,
+      "crop_box_pdf_points": [
+        313,
+        394,
+        565,
+        546
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1.3：4KB页，dTLB median 10.3–11.2近Server11.8；iTLB .184–.332 vs SPEC26 .00226、Server1.08，比例对不同baseline相反。data page-walk in-progress周期份额OC4.6–4.8%、SWEA1.9%、SPEC26 .9%、Server6.5%；code walk的进行中周期不等同stall周期，各事件可能重叠。MPKI与cycle share不同分母，均不是E2E时延直接损失。"
+    },
+    {
+      "id": "arxiv-2026-sisyphus-f9",
+      "source_id": "arxiv-2026-sisyphus",
+      "figure": "F9",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-sisyphus-F9.png",
+      "sha256": "21ba64483993043bedc4c0ca979cf2560ad72f382f609eaeb33975cad9ea430e",
+      "width": 1512,
+      "height": 978,
+      "crop_box_pdf_points": [
+        47,
+        405,
+        299,
+        568
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.2.1：a–c为live，d–e为replay；SWEA/OC+GLM/OC+Opus中位tool share78.6/33.9/53.8%，calls接近36.5–42.0，但每call中位时长234.6ms vs35–48ms，SWEA每工具shell，OC许多in-process被计入harness。CPU-second不是全wall-clock；context switch663–4747/CPU-s vs SPEC4.55、Server13049；两switch间中位975K–9.36M instructions，Server515K、SPEC2.60G。执行间隔和每CPU秒归一化不同，不能以中位互相倒数。"
+    },
+    {
+      "id": "arxiv-2026-sisyphus-f10",
+      "source_id": "arxiv-2026-sisyphus",
+      "figure": "F10",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-sisyphus-F10.png",
+      "sha256": "d6885f075cf292bc6e4a227576f0bf2a5b50982746ff15f186f215d678322a95",
+      "width": 1512,
+      "height": 1008,
+      "crop_box_pdf_points": [
+        47,
+        88,
+        299,
+        256
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.2.2：同trajectory固定录制LLM response时延；8C=8物理核×1线程、4C=4×1、4C+SMT=4×2。相对8C E2E中位4C 0.1–0.3%（最大8.7%），4C+SMT 0.2–0.3%（最大19.9%），少数与replay波动相关；8C单CPU占busy time75.8–88.1%，>4仅2.9–3.6%，CPU忙只占E2E19.7–40.4%。busy窗口100ms中CPU至少忙2ms，不是整个wall-clock。SMT相对4C IPC/thread中位SWEA降2.7%，OC降10.4/12.3%，即使E2E变化小也不能宣称SMT不影响单线程。"
+    },
+    {
+      "id": "arxiv-2026-sisyphus-f11",
+      "source_id": "arxiv-2026-sisyphus",
+      "figure": "F11",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-sisyphus-F11.png",
+      "sha256": "8d990b7074a27ad8866e6f6dc6026e6fe58ec4ea8a78526858aec0667d0d283e",
+      "width": 1512,
+      "height": 888,
+      "crop_box_pdf_points": [
+        47,
+        52,
+        299,
+        200
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.3：两平台同时改变ISA与微架构，Top-Down slots/cycle 10 vs6且指令不同，作者明确不直接比absolute IPC/MPKI；(a)各机内slot分解，(b)每agent/同机Server归一化，1是该机baseline不是x86。ARM前端+bad speculation33.3–38.0% vs SPEC27.7、Server26.7，比1.2–1.4×；x86比1.5–1.7×。ARM agent相对Server branch MPKI3.4–4.2× vs x862.8–3.7×（不是绝对跨机比），LLC和bandwidth参照亦同机。不能凭这张图隔离ISA本身的因果影响。"
     }
   ],
   "sources": {
@@ -21231,7 +21326,7 @@
       "url": "https://arxiv.org/pdf/2612.31724v1",
       "bytes": 1083145,
       "sha256": "0fb8f589dc56b9d072e3176c2fba6757cd80efc80168594e338c3cac85496f2b",
-      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F6 figures/captions inspected, no separate third-party attribution identified. F7–F11 pending.",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F11 complete figures/captions inspected; no separate third-party attribution identified.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

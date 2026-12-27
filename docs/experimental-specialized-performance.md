@@ -1037,3 +1037,98 @@ Appendix E/Fig7：27B校准set IDs0–19，offset仅改τ，P scale448和row-res
 **数据 → 画法：** 容量参考线加散点和热度CDF明确采样下界、静态理想覆盖与实际miss的区别；真实硬件验证独立进行。 对读 [机制图](design-systems-continued.md#case-sisyphus)。
 
 </details>
+
+<a id="sisyphus-f7"></a>
+## 原图卡：Sisyphus F7：三级数据cache load-MPKI和DRAM带宽的分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![2×2 violin五组工作负载，L1D/L2/LLC load-MPKI及DRAM read GB/s](../experimental/assets/arxiv-2026-sisyphus-F7.png)](../experimental/assets/arxiv-2026-sisyphus-F7.png)
+
+**F7，物理 p9，arXiv 2612.31724v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-sisyphus.md#sisyphus-f7) · [原文](https://arxiv.org/pdf/2612.31724v1#page=9)。
+
+**先看图：** 为何LLC miss更多却DRAM read bandwidth更低？这些MPKI可否按三级相加为总缺失率？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1.3：x86三agent median L1D load-MPKI4.84–8.89，OC两组L2 3.61/3.76，SWEA .999，SPEC26 1.01/Server .616；LLC .392–.925 vs .124/.235。DRAM read bandwidth .288–.494 GB/s vs Server6.15，Server median忙6.3 CPUs、agent .5–.7；每busy CPU差缩到1.2–2.6×。不同层级load miss非互斥事件，不作简单相加，GB/s分母时间与MPKI每千指令不同；对数分面、顶部median标签。
+
+**数据 → 画法：** 按层级保留同一工作负载组，区分每指令事件计数与时间单位资源消耗；报告并行利用率来解释看似矛盾的指标。 对读 [架构机制](design-systems-continued.md#case-sisyphus)。
+
+</details>
+
+<a id="sisyphus-f8"></a>
+## 原图卡：Sisyphus F8：地址转换缺失和page-walk进行周期份额
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![dTLB/iTLB MPKI、data/code page walk cycles share四分面](../experimental/assets/arxiv-2026-sisyphus-F8.png)](../experimental/assets/arxiv-2026-sisyphus-F8.png)
+
+**F8，物理 p9，arXiv 2612.31724v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-sisyphus.md#sisyphus-f8) · [原文](https://arxiv.org/pdf/2612.31724v1#page=9)。
+
+**先看图：** iTLB MPKI大约100倍，是否意味着100倍整体延迟？数据与代码page walk份额能当互斥总时延相加吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1.3：4KB页，dTLB median 10.3–11.2近Server11.8；iTLB .184–.332 vs SPEC26 .00226、Server1.08，比例对不同baseline相反。data page-walk in-progress周期份额OC4.6–4.8%、SWEA1.9%、SPEC26 .9%、Server6.5%；code walk的进行中周期不等同stall周期，各事件可能重叠。MPKI与cycle share不同分母，均不是E2E时延直接损失。
+
+**数据 → 画法：** 区分地址转换的数据/指令路径以及事件强度、周期占用两个口径，保留参照对象和非互斥状态。 对读 [架构机制](design-systems-continued.md#case-sisyphus)。
+
+</details>
+
+<a id="sisyphus-f9"></a>
+## 原图卡：Sisyphus F9：活跃CPU工作域和上下文切换粒度
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![顶排三agent tool share/calls/duration；底排五组per CPU-second context switches和两切换间instructions](../experimental/assets/arxiv-2026-sisyphus-F9.png)](../experimental/assets/arxiv-2026-sisyphus-F9.png)
+
+**F9，物理 p10，arXiv 2612.31724v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-sisyphus.md#sisyphus-f9) · [原文](https://arxiv.org/pdf/2612.31724v1#page=10)。
+
+**先看图：** 同样工具调用次数是否意味着同样CPU tool share？底部per CPU-second可直接换算实际E2E每秒吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.2.1：a–c为live，d–e为replay；SWEA/OC+GLM/OC+Opus中位tool share78.6/33.9/53.8%，calls接近36.5–42.0，但每call中位时长234.6ms vs35–48ms，SWEA每工具shell，OC许多in-process被计入harness。CPU-second不是全wall-clock；context switch663–4747/CPU-s vs SPEC4.55、Server13049；两switch间中位975K–9.36M instructions，Server515K、SPEC2.60G。执行间隔和每CPU秒归一化不同，不能以中位互相倒数。
+
+**数据 → 画法：** 在同一图清楚标live/replay证据来源、工具域定义、每CPU时间和事件间指令；调用计数、持续时间、份额分开。 对读 [架构机制](design-systems-continued.md#case-sisyphus)。
+
+</details>
+
+<a id="sisyphus-f10"></a>
+## 原图卡：Sisyphus F10：8C/4C/4C+SMT资源扫描及利用率解释
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![(a)相对8C E2E变化箱图，(b)busy窗口CPU数堆叠，(c)IPC/thread，(d)/(e)slots前端/后端](../experimental/assets/arxiv-2026-sisyphus-F10.png)](../experimental/assets/arxiv-2026-sisyphus-F10.png)
+
+**F10，物理 p11，arXiv 2612.31724v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-sisyphus.md#sisyphus-f10) · [原文](https://arxiv.org/pdf/2612.31724v1#page=11)。
+
+**先看图：** 4C和4C+SMT是否本质等同8物理核？总体E2E差小是否说明每个任务、每线程IPC都不变？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.2.2：同trajectory固定录制LLM response时延；8C=8物理核×1线程、4C=4×1、4C+SMT=4×2。相对8C E2E中位4C 0.1–0.3%（最大8.7%），4C+SMT 0.2–0.3%（最大19.9%），少数与replay波动相关；8C单CPU占busy time75.8–88.1%，>4仅2.9–3.6%，CPU忙只占E2E19.7–40.4%。busy窗口100ms中CPU至少忙2ms，不是整个wall-clock。SMT相对4C IPC/thread中位SWEA降2.7%，OC降10.4/12.3%，即使E2E变化小也不能宣称SMT不影响单线程。
+
+**数据 → 画法：** 资源消融同时报端到端、利用率和微架构指标，标物理核/硬件线程、busy time分母及同输入回放约束；保留尾部异常。 对读 [架构机制](design-systems-continued.md#case-sisyphus)。
+
+</details>
+
+<a id="sisyphus-f11"></a>
+## 原图卡：Sisyphus F11：x86和ARM上的相对微架构压力
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五工作负载组×两平台Top-Down分解，底部各agent相对同机Server指标的log ratio](../experimental/assets/arxiv-2026-sisyphus-F11.png)](../experimental/assets/arxiv-2026-sisyphus-F11.png)
+
+**F11，物理 p12，arXiv 2612.31724v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-sisyphus.md#sisyphus-f11) · [原文](https://arxiv.org/pdf/2612.31724v1#page=12)。
+
+**先看图：** ARM的MPKI与x86能否直接作绝对比？底图ratio 0.1是否是ARM比x86少90%？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.3：两平台同时改变ISA与微架构，Top-Down slots/cycle 10 vs6且指令不同，作者明确不直接比absolute IPC/MPKI；(a)各机内slot分解，(b)每agent/同机Server归一化，1是该机baseline不是x86。ARM前端+bad speculation33.3–38.0% vs SPEC27.7、Server26.7，比1.2–1.4×；x86比1.5–1.7×。ARM agent相对Server branch MPKI3.4–4.2× vs x862.8–3.7×（不是绝对跨机比），LLC和bandwidth参照亦同机。不能凭这张图隔离ISA本身的因果影响。
+
+**数据 → 画法：** 跨平台先按本机基线归一化，列原硬件差异、不可比较指标及对数参考线；不要把归一化横比替代绝对硬件速度或单独ISA效应。 对读 [架构机制](design-systems-continued.md#case-sisyphus)。
+
+</details>

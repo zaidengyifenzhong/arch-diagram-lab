@@ -19356,7 +19356,7 @@
       "attribution": "Jeferson Morales Mariciano、Tianrui Hu、Giulio Ferraro、Alesio Demiri、Jianming Cheng、Cheng Zhang、Bingyang Liu、Konstantinos Kanellopoulos、Onur Mutlu、Javier Picorel、Rahul Bera. Demystifying the Microarchitectural Bottlenecks of Agentic Coding Workloads using Sisyphus: Characterization, Analysis, and Implications for Future CPUs. arXiv 2612.31724v1. DOI: https://doi.org/10.48550/arXiv.2612.31724. Source: https://arxiv.org/pdf/2612.31724v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.31724v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
       "alt_text": "蓝live run、橙replay、Trajectory Recorder、Model Gateway、CPU harness/tool domain、Replay Engine/Profiler",
       "source_note": "§5：live Model Gateway转发LLM调用并记录响应与完整响应延迟，同时CPU实际执行harness及工具；replay在无外部网络的新容器中返回录制响应并保留延迟、工具仍在真实CPU执行。流程编号分别属于两种运行，非连续8步。验收最终代码patch与官方测试evaluation result都等于live run；不控制工具自身时序波动。此外harness代码域、tool calls（含in-process）与profiling分开，不代表独立硬件。",
-      "paper_notice": "精确预印本F2非实验；F1/F3–F6实验，F7–F11待整理。以真实CPU上agent工具重复回放而非硬件模拟器；系统只控制LLM轨迹、记录延迟和网络依赖，不保证所有实时因素相同。",
+      "paper_notice": "精确预印本11张编号图全部收录：F2非实验，F1/F3–F11实验。以真实CPU上agent工具重复回放而非硬件模拟器；系统只控制LLM轨迹、记录延迟和网络依赖，不保证所有实时因素相同。",
       "sha256": "12d788054d021c5e7f0daafb969fee5ea36433e64dcceac55a5ac0a2add432ed",
       "source_pdf_sha256": "0fb8f589dc56b9d072e3176c2fba6757cd80efc80168594e338c3cac85496f2b",
       "license_evidence_url": "https://arxiv.org/abs/2612.31724v1",

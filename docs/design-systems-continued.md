@@ -1048,7 +1048,7 @@ F1用同一查询对比传统计算存储与多site方法；F2说明逻辑查询
 <a id="case-sisyphus"></a>
 ## 187. Sisyphus：live agent轨迹和CPU性能计数的可重复回放
 
-F2以同一CPU执行框图叠加live与replay两种模式，突出模型网络替换与CPU实际执行。与[实验轨](../experimental/credits-arxiv-2026-sisyphus.md)F1动机、F3回放验证与F4–F6前端/微架构诊断对读，F7–F11后续整理。
+F2以同一CPU执行框图叠加live与replay两种模式，突出模型网络替换与CPU实际执行。与[实验轨](../experimental/credits-arxiv-2026-sisyphus.md)F1动机、F3回放验证与F4–F6前端/微架构诊断对读，F7–F11补齐内存层级、地址转换、进程域、核数与跨ISA分析。
 
 ### F2：live与replay执行架构、域边界和验收
 
