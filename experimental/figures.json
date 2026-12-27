@@ -18810,6 +18810,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§IV-C/Table II：冻结ChiPBench训练模型到ICCAD2015 Superblue7/10/16/18。图(a)DREAMPlace4.0，(b)direct ScorePlace，(c)以(a)初始化细化；显示实际macro位置而非可读布线路径/标定热图。表II各有K=1、K=16和指标，原图未具体标该实例K/seed，不能用布局视觉密度反推均值WNS或拥塞。作者报告两ScorePlace modes四电路均改善相对DREAMPlace4.0 mean WNS/TNS；K16细化在10/16/18最佳三个指标；LaMPlace在7领先WNS/TNS且7在其训练split。unseen指ScorePlace的split，不是全baseline同样测试曝光。"
+    },
+    {
+      "id": "arxiv-2026-lightspeed-f4",
+      "source_id": "arxiv-2026-lightspeed",
+      "figure": "F4",
+      "physical_page": 14,
+      "asset": "assets/arxiv-2026-lightspeed-F4.png",
+      "sha256": "61df75fd4ef7171c6fbf0aa30555fa7e2ce940f663e5e4c5065da3a0c62c6204",
+      "width": 1452,
+      "height": 1152,
+      "crop_box_pdf_points": [
+        317,
+        80,
+        559,
+        272
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.7：12月22日中期14个SOL-ExecBench问题（各14–20 shapes）、RTX5090固定clock；各问题shape geomean，再跨问题geomean。最佳前三seed已3.53×，final4.24×（+20%相对seed）；002–014 seed以published B200 kernel为起点，001从头。该batch按最高观测值选best非paired verdict，重复同代码≈0.7%漂移，<1%视tie，final尚未复测。002 FP16用于FP32问题、006修改persistent L2 limit未恢复，均违反§3且以‡标；剔除两者余12 geomean4.29×。003/007 robustness部分缺结果，部分write-back可能挪到timed window外。数据未从存储重算，基准为PyTorch reference而非最快PyTorch，不是SOL score。"
+    },
+    {
+      "id": "arxiv-2026-lightspeed-f5",
+      "source_id": "arxiv-2026-lightspeed",
+      "figure": "F5",
+      "physical_page": 15,
+      "asset": "assets/arxiv-2026-lightspeed-F5.png",
+      "sha256": "05707e4089722be5ee55d2986937507e0207fa32cfc7c569290b222e803c5c61",
+      "width": 1458,
+      "height": 888,
+      "crop_box_pdf_points": [
+        317,
+        289,
+        560,
+        437
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.7/Table14：纵轴当前speedup相对该问题六小时报告final speedup（不是相对baseline净提升额），每问题终点分母不同，蓝为14问题geomean，1h91.7%、5h99.4%。002中期受两个>95min children拖慢，5h97%，007约96%，002最终违反精度协议；后期batch最高观测值选择，微小改进可能只是计时噪音，非每次配对通过。14问题seed多数来自发布kernel，起点差异不能推所有agent通用收敛速度。"
+    },
+    {
+      "id": "arxiv-2026-lightspeed-f6",
+      "source_id": "arxiv-2026-lightspeed",
+      "figure": "F6",
+      "physical_page": 22,
+      "asset": "assets/arxiv-2026-lightspeed-F6.png",
+      "sha256": "d127c4a7bb08c96016f34ad3585295c38410323119aad2fe3517d51b49a14b6d",
+      "width": 1452,
+      "height": 978,
+      "crop_box_pdf_points": [
+        317,
+        454,
+        559,
+        617
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录D及§8.7：13共同问题，早批次不含002、未固定clock且独立reference timings；六小时批次固定clock，13问题geomean约+10%，004−3%且损失156min；作者明确几个百分点差异不可靠。006+39%受最终kernel改变device-wide persistent L2 limit且未恢复影响，违反主协议。不是同环境复现或单变量预算扫描，不能用柱高推可靠优化率。"
     }
   ],
   "sources": {
@@ -21895,6 +21952,21 @@
       "bytes": 5446999,
       "sha256": "dd276eba890e88699617069eb75a74e0ef8f4d88e064be323ed42f4082b4cfa3",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F3 exact figures and captions inspected; no separate figure license or adapted-image attribution identified. F3 layout render outputs, not externally sourced photos.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-lightspeed": {
+      "title": "Lightspeed: Trustworthy Feedback for Agentic Improvement Loops, Tested on CUDA Kernel Optimization",
+      "authors": [
+        "Sicheng Zhao"
+      ],
+      "version": "arXiv 2612.37458v1",
+      "doi": "10.48550/arXiv.2612.37458",
+      "url": "https://arxiv.org/pdf/2612.37458v1",
+      "bytes": 681245,
+      "sha256": "a2f2a4f48f4a031edd6af2cbc927714c063c0dfd782aede5f5f38727b1b852e6",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. All F1–F6 figures/captions inspected; no separate figure license or adapted-image indication identified. F4–F6 interim data and author limitations retained.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

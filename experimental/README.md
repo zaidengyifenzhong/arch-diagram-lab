@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 153 篇、988 张实验原图：其中固定样本论文 40 篇／300 张，样本外 113 篇／688 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百五十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 154 篇、991 张实验原图：其中固定样本论文 40 篇／300 张，样本外 114 篇／691 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百五十四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -165,6 +165,7 @@
 | [Loop.xpu: Efficient Looped Language Model Inference on Heterogeneous Mobile SoCs](credits-arxiv-2026-loop-xpu.md) | 10 |
 | [Enabling DRAM- and Energy-Efficient Pipelined Self-Speculative Decoding of Looped Transformers on an Edge GPU](credits-arxiv-2026-edge-loop-spec.md) | 8 |
 | [ScorePlace: Physical-Feedback Score-Based Diffusion for Timing-Aware Chip Placement](credits-arxiv-2026-scoreplace.md) | 2 |
+| [Lightspeed: Trustworthy Feedback for Agentic Improvement Loops, Tested on CUDA Kernel Optimization](credits-arxiv-2026-lightspeed.md) | 3 |
 
 ## 图号索引（兼容原有链接）
 

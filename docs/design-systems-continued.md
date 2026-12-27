@@ -1,6 +1,6 @@
 # 系统边界、协议与资源表示（续）
 
-[设计精选总览](design-figures.md) · [按问题扫图](design-browse.md#browse-design) · [第一册](design-systems.md)
+[设计精选总览](design-figures.md) · [按问题扫图](design-browse.md#browse-design) · [第一册](design-systems.md) · [第三册](design-systems-continued-2.md)
 
 <a id="case-rill"></a>
 ## 141. Rill：用一个4 KiB页贯穿多个粒度与控制边界

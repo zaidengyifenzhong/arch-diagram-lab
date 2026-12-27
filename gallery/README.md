@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**165篇 / 623个非实验图示条目（620个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**166篇 / 626个非实验图示条目（623个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -877,3 +877,8 @@ RTL验证、生成与修复工具 · Verilog生成训练、仿真奖励与难度
 EDA工具与电路设计表示 · 物理反馈驱动的芯片宏单元布局生成、预算内布线评估与冻结模型跨电路细化 · 1张
 
 [![上self-generated candidates、budget acquisition、post-GRT eval、Pareto archive、score learning；下held-out circuit、frozen diffusion、合法化和选择](assets/arxiv-2026-scoreplace-F1-db02aba2d5882db9.png)](papers/arxiv-2026-scoreplace.md#f1)
+
+## [Lightspeed](papers/arxiv-2026-lightspeed.md)
+程序与网络分析、测试、追踪工具 · CUDA kernel 搜索优化器、配对测量验收和代码域合并 · 3张
+
+[![round0 seed lines、每轮LLM控制、focus workload、lane、stitch与record；底部配对验收和隔离](assets/arxiv-2026-lightspeed-F1-900afb28f81574ad.png)](papers/arxiv-2026-lightspeed.md#f1)

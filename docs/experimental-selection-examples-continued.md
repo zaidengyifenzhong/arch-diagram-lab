@@ -349,3 +349,6 @@
 | EdgeLoopSpec F12：四项技术递进叠加的能耗与吞吐 | 递进消融显示每个阶段准确配置、独立baseline和同单位绝对量；标倍数的参照以及训练、精度或数据路径变化，避免归因独立。 | [EdgeLoopSpec F12](experimental-inference-serving-continued.md#edgeloopspec-f12) |
 | ScorePlace F2：预算调用数与相对hypervolume收敛 | 用累积阶梯描述有限查询预算收益，标经验终点归一化、trace/seed及跨电路差异；pilot与正式评估为何预算不同应明示。 | [ScorePlace F2](experimental-specialized-performance-continued.md#scoreplace-f2) |
 | ScorePlace F3：同一unseen电路三种宏布局结果 | 实际布局渲染并排固定画布与对象语义；关联量化表、注明训练曝光、选样规则与评价阶段，不能把视觉上更均匀作为时序证据。 | [ScorePlace F3](experimental-specialized-performance-continued.md#scoreplace-f3) |
+| Lightspeed F4：最佳seed与六小时search末期的速度对照 | 种子与最终用配对点/连线体现改进来源，直接标未满足评价协议的点并给排除口径；别用聚合优势掩盖具体失效。 | [Lightspeed F4](experimental-specialized-performance-continued.md#lightspeed-f4) |
+| Lightspeed F5：搜索进展占六小时最终速度的比例 | 时间进展图标各轨迹归一化的经验终点、统计聚合和未结束/失败情况；不要把达到最终速度比例与提升量占比混用。 | [Lightspeed F5](experimental-specialized-performance-continued.md#lightspeed-f5) |
+| Lightspeed F6：六小时和较早50分钟批次比较 | 历史批次对比展示全部正负结果，但在图旁注明环境与protocol变化、缺失项目和违规样本；若要因果预算实验应同基线、时钟、seed条件与配对测量。 | [Lightspeed F6](experimental-specialized-performance-continued.md#lightspeed-f6) |
