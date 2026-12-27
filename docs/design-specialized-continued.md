@@ -442,3 +442,120 @@ F6(a) chunk streamer 根据prev/target PPTE及CV读取编码chunk；编码指数
 **选图建议：** 对工艺比较复用dicing、bonding等标签颜色与输入输出图标，仅改变其先后及处理粒度；最终输出一致但须在图注说明筛选条件。
 
 </details>
+
+<a id="case-bulkcommit"></a>
+## 155. BulkCommit：RTL接口、credit与tile时序的七张原图
+
+这篇设计教学稿用相同计算场景对照传统credit FIFO与窗口提交SRAM，用接口图交代硬件，用时间线和例示状态解释容量约束，再给验证不变量。没有实测或仿真结果；所有数字是给定参数下的教学推导。
+
+### F1：传统信贷FIFO接口与往返延迟分解
+
+[![Sender credit counter/TX gate、前向retimer、接收FIFO、返回retimer的闭环路径](../gallery/assets/arxiv-2026-bulkcommit-F1-1a716bfe3db7a1a6.png)](../gallery/papers/arxiv-2026-bulkcommit.md#f1)
+
+*样本外原图 · BulkCommit · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-bulkcommit.md#f1) · [原文](https://arxiv.org/pdf/2612.27735v1#page=2)*
+
+**先看图：** 浅蓝前向与橙色返回箭头各自上承什么信息？LSR与LRS可否当作同一条路径？
+
+<details><summary>核对答案与画法</summary>
+
+§II-A Valid与data前向经过LSR retimer，FIFO pop触发返回Credit经LRS retimer；Sender处理延迟LS和Receiver处理延迟LR一起构成L=LS+LSR+LR+LRS。初始C≤FIFO Depth防溢出、C≥ceil(LB)才可持续目标吞吐（一个credit对应一个payload）。图例区分模块与连接；没有按比例尺画周期。
+
+**选图建议：** 画传统基线时同时展示数据前向和返回控制闭环，把retimer和内部处理延迟分开标注，配单独实体图例。
+
+</details>
+
+### F4：信贷数不足与充分的周期级时序对照
+
+[![L=4、B=1时C=4和C=2两张同一周期轴的payload阶段表](../gallery/assets/arxiv-2026-bulkcommit-F4-dd5d1599eaa15849.png)](../gallery/papers/arxiv-2026-bulkcommit.md#f4)
+
+*样本外原图 · BulkCommit · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-bulkcommit.md#f4) · [原文](https://arxiv.org/pdf/2612.27735v1#page=6)*
+
+**先看图：** C=2时是FIFO写满造成停顿，还是Sender没有credit？
+
+<details><summary>核对答案与画法</summary>
+
+§II-B/Table II：C=4时连续发送，D0 credit在cycle4可再用；C=2发送D0和D1后cycles2、3无credit停顿，随后重复。图示假设Receiver每周期pop一份，4段延迟各1；Sender额度不足造成underflow bubbles，不代表接收FIFO实测溢出。100%与50%是构造时序的长期速率。
+
+**选图建议：** 同一横轴周期、同一payload行与颜色图例对照两种容量，单列link output和credit余额，使停顿与原因可同时定位。
+
+</details>
+
+### F5：四指针窗口提交循环SRAM硬件接口图
+
+[![无ROB Sender、带offset写入和批量commit前向总线、Tile Done返回、64-entry四tile SRAM与四指针](../gallery/assets/arxiv-2026-bulkcommit-F5-a72cd4a73f2f4b5e.png)](../gallery/papers/arxiv-2026-bulkcommit.md#f5)
+
+*样本外原图 · BulkCommit · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-bulkcommit.md#f5) · [原文](https://arxiv.org/pdf/2612.27735v1#page=7)*
+
+**先看图：** AWP/CWP和ARP/CRP都在直接寻址SRAM吗？何时读窗扩大、何时空间真正释放？
+
+<details><summary>核对答案与画法</summary>
+
+§III A–C：AWP=(CWP+write offset) mod N用于随机写，ARP=(CRP+read offset) mod N用于读；CWP/CRP是提交和回收边界。Sender先预分配tile再发HBM请求，整批到达才推进CWP，compute可重复读[CRP,CWP)；tile处理完成推进CRP并返回Tile Done恢复额度。图中4×16 slots是例示，不是所有流的固定配置。
+
+**选图建议：** 把控制窗口指针与物理读写地址分成不同模块，数据、提交、回收不同色和箭头，标示commit后才可见且tile done后才释放。
+
+</details>
+
+### F6：提交边界HoL与四类同时占用容量图
+
+[![Panel A offset0慢请求阻塞其余15条已到数据可见性，Panel B 64与48条目四桶占用和12 payload flight需求](../gallery/assets/arxiv-2026-bulkcommit-F6-a52717fe8689351f.png)](../gallery/papers/arxiv-2026-bulkcommit.md#f6)
+
+*样本外原图 · BulkCommit · 物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-bulkcommit.md#f6) · [原文](https://arxiv.org/pdf/2612.27735v1#page=8)*
+
+**先看图：** 15个已落位payload已经可以被compute读了吗？52为什么最终配置是64而不是52？
+
+<details><summary>核对答案与画法</summary>
+
+§IV-B/C：当同一批offset0迟到、其他1–15写入后，连续批尚未commit，未进入可见窗口。四桶示例Ntile=16、Kcommit=16、Δskew=8、ceil(12×1)=12，共52；容量按16-entry tile向上取整为64。48只留8 flight位置，与12需求差4。这里是一个给定参数的最忙状态容量下界，非实际占用曲线。
+
+**选图建议：** 上图用逐slot状态显示data arrival与visibility不同，下图用相同物理SRAM尺度对照四类同时占用，标写容量公式及对齐规则。
+
+</details>
+
+### F7：快计算情形双缓冲与三缓冲时序图
+
+[![相同时间轴上两tile漏供12周期、三tile无straggler连续compute的时间线](../gallery/assets/arxiv-2026-bulkcommit-F7-608c4a78ca164a93.png)](../gallery/papers/arxiv-2026-bulkcommit.md#f7)
+
+*样本外原图 · BulkCommit · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-bulkcommit.md#f7) · [原文](https://arxiv.org/pdf/2612.27735v1#page=9)*
+
+**先看图：** tile done发出后能否立刻覆盖原tile？为什么16cycle计算的双缓冲不够？
+
+<details><summary>核对答案与画法</summary>
+
+§IV-B link为1 payload/cycle，tile16，往返flight12，无straggler refill需28cycle。2-tile时T0释放后T1只算16cycle，T0重填还差12，导致starved段；3-tile 48例示用第三tile桥接此等待。8-cycle straggler时四桶下界52、需4 tile；不能据无straggler面板推任意延迟都不饿死。
+
+**选图建议：** 按tile分别画活跃读、RTT、refill、ready，用单独的compute行标空闲段，比较条件一致并明示截断窗口。
+
+</details>
+
+### F8：慢计算双缓冲与straggler时间线对照
+
+[![相同48-cycle compute下28与36 cycle refill，剩余ready余量20与12周期](../gallery/assets/arxiv-2026-bulkcommit-F8-19c25b80bee77bcd.png)](../gallery/papers/arxiv-2026-bulkcommit.md#f8)
+
+*样本外原图 · BulkCommit · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-bulkcommit.md#f8) · [原文](https://arxiv.org/pdf/2612.27735v1#page=9)*
+
+**先看图：** 发送端停顿时Receiver计算一定也停了吗？
+
+<details><summary>核对答案与画法</summary>
+
+§IV-B compute每tile48cycle，refill在无straggler28、有8-cycle straggler时36cycle，两者均≤48。下一tile能在当前计算结束前ready，Sender在余下20或12 cycle停新请求但compute继续运行，Beff=min(1,16/48)≈0.33 payload/cycle。100%是该理想周期例示的compute利用率，不是link利用率或性能实测。
+
+**选图建议：** 用同一compute时间轴展示有无慢响应差异，清楚标示ready余量；link idle与compute idle使用不同状态而不都画红色故障。
+
+</details>
+
+### F9：RTL失败模式与不变量反例图
+
+[![上Panel A丢credit脉冲造成额度泄漏与断言，下Panel B同周期写/commit顺序及未读区域被覆盖](../gallery/assets/arxiv-2026-bulkcommit-F9-57422fb44cf9faf3.png)](../gallery/papers/arxiv-2026-bulkcommit.md#f9)
+
+*样本外原图 · BulkCommit · 物理 p11 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-bulkcommit.md#f9) · [原文](https://arxiv.org/pdf/2612.27735v1#page=11)*
+
+**先看图：** credit counter长期小于C与同周期commit更新指针是同一类故障吗？
+
+<details><summary>核对答案与画法</summary>
+
+§VI：前者违反守恒，停止流量且全部在途清空时credit应复原为C；后者是写地址取old/new CWP的优先级歧义，需明确定义并验证。循环窗口另须区分空满、保护未释放区，wrap bit用于区分指针圈次。图为反例教学与检查清单，不是已经执行的断言或测得故障率。
+
+**选图建议：** 反例用初态→错误→后果→检查结构，并列故障机理；把需验证的性质和表示上的地址窗口分清，避免笼统称死锁。
+
+</details>

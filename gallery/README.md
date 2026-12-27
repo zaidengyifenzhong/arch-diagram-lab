@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**128篇 / 526个非实验图示条目（523个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**129篇 / 533个非实验图示条目（530个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -692,3 +692,8 @@ CPU/GPU处理器与执行构件 · VR-Pipe GPU固定功能图形流水线 · 6�
 专用加速器与可重构/存内计算平台 · 混合键合3D DRAM-on-logic加速器、封装制造与生命周期碳模型 · 3张
 
 [![并列单片DRAM-on-logic、3D芯粒及带硅中介层的3.5D CoWoS封装透视图](assets/arxiv-2026-mocha-F1-49212dcabd56bb34.png)](papers/arxiv-2026-mocha.md#f1)
+
+## [BulkCommit](papers/arxiv-2026-bulkcommit.md)
+互连、网络接口与数据通路 · 信贷流控与窗口提交接口、四指针循环SRAM和tile缓冲容量 · 7张
+
+[![Sender credit counter/TX gate、前向retimer、接收FIFO、返回retimer的闭环路径](assets/arxiv-2026-bulkcommit-F1-1a716bfe3db7a1a6.png)](papers/arxiv-2026-bulkcommit.md#f1)
