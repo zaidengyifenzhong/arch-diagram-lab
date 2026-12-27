@@ -173,3 +173,22 @@ Appendix E：sending smoltcp→Linux和receiving反向独立bench，10轮中位�
 **数据 → 画法：** 只回答单次运行份额时可用有标签环图；跨配置同时比较绝对时间与组成宜并列堆叠柱，注明重叠与统计窗口。 对读 [机制图](design-systems-continued.md#case-stimforge)。
 
 </details>
+
+<a id="dertl-f4"></a>
+## 原图卡：DeRTL F4：完整度、token、修复次数及估计PPA
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四面板AES/FPU通过模块比例、log token、repair及FPU面积频率散点](../experimental/assets/arxiv-2026-dertl-F4.png)](../experimental/assets/arxiv-2026-dertl-F4.png)
+
+**F4，物理 p7，arXiv 2612.40697v1，样本外预印本，未复现。** [署名与 CC BY-SA 4.0](../experimental/credits-arxiv-2026-dertl.md#dertl-f4) · [原文](https://arxiv.org/pdf/2612.40697v1#page=7)。
+
+**先看图：** 最右面板DeRTL的面积频率优于其他系统是否表示同等功能RTL的物理芯片性能更好？接近99%省token是否等同99%加速？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-E：同GPT-5.4 Sol；MAGE、ROME默认最多100轮，DeRTL每模块最多一次行为修复，协议预算不等同。AES MAGE1/2、ROME和DeRTL2/2；FPU3/7、4/7、7/7。log token AES DeRTL85.6k vs ROME1.54M/MAGE6.22M，FPU217.5k vs589.8k/2.99M；repair为报告的次数。FPU Yosys/ABC Nangate45 typical 1.10V25°C，mapping delay target5ns，OpenSTA pre-layout reference clock10ns，DeRTL估计184.19MHz vs14.53/12.71；其他FPU功能未完整，不能把PPA点当等功能或流片实测，也不能由token推出wall-clock。
+
+**数据 → 画法：** 联合展示正确性和成本，每点标通过分子分母，再为不同功能完整度的PPA点加清楚标记；说明综合与pre-layout STA范围以及独立验证。 对读 [机制图](design-systems-continued.md#case-dertl)。
+
+</details>

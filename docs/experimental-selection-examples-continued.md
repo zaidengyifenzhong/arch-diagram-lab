@@ -202,3 +202,4 @@
 | Grace MN5 F28：Quantum ESPRESSO负载平衡成为主要限制 | 相同定义的跨应用分面能显露反例；先看所有效率项再定位主导约束，并联系F27总时间。 | [GraceMN5 F28](experimental-hpc-energy.md#gracemn5-f28) |
 | Grace MN5 F29：Quantum ESPRESSO节点规模、任务能量与EDP | 区分每节点功率、全作业能量、最短时间配置及EDP最优配置；给出不同目标的不同选择，别只报最大集群。 | [GraceMN5 F29](experimental-hpc-energy.md#gracemn5-f29) |
 | Grace MN5 F30：同一应用跨编译器与规模对比 | 同应用同输入的编译器对照按平台/编译器双编码，失败构建标为缺测，不把公平的统一编译器基准偷换成各平台最好成绩。 | [GraceMN5 F30](experimental-hpc-energy.md#gracemn5-f30) |
+| DeRTL F4：完整度、token、修复次数及估计PPA | 联合展示正确性和成本，每点标通过分子分母，再为不同功能完整度的PPA点加清楚标记；说明综合与pre-layout STA范围以及独立验证。 | [DeRTL F4](experimental-distributed-verification.md#dertl-f4) |

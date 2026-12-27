@@ -16013,6 +16013,26 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.2.5：四应用的前面主结果均GCC，F30另比较ACfL/LLVM/NVIDIA及oneAPI。GROMACS GPP oneAPI单节点相对最快NGP LLVM快1.42倍，GCC单节点接近不再成立；NGP NVIDIA 32节点比GCC慢1.56倍。QE的ACfL/LLVM NGP构建失败，并非零或未知时间点补线。32节点GPP oneAPI比GCC快1.42倍，NGP NVIDIA比GCC慢1.40倍。四面板轴范围不同。"
+    },
+    {
+      "id": "arxiv-2026-dertl-f4",
+      "source_id": "arxiv-2026-dertl",
+      "figure": "F4",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-dertl-F4.png",
+      "sha256": "a864dea2863bddb9e9db883ee23f5ecd7bc038292046c09b642b05fb26034024",
+      "width": 3096,
+      "height": 780,
+      "crop_box_pdf_points": [
+        48,
+        48,
+        564,
+        178
+      ],
+      "dpi": 432,
+      "license": "CC-BY-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review": "§IV-E：同GPT-5.4 Sol；MAGE、ROME默认最多100轮，DeRTL每模块最多一次行为修复，协议预算不等同。AES MAGE1/2、ROME和DeRTL2/2；FPU3/7、4/7、7/7。log token AES DeRTL85.6k vs ROME1.54M/MAGE6.22M，FPU217.5k vs589.8k/2.99M；repair为报告的次数。FPU Yosys/ABC Nangate45 typical 1.10V25°C，mapping delay target5ns，OpenSTA pre-layout reference clock10ns，DeRTL估计184.19MHz vs14.53/12.71；其他FPU功能未完整，不能把PPA点当等功能或流片实测，也不能由token推出wall-clock。"
     }
   ],
   "sources": {
@@ -18656,6 +18676,26 @@
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-dertl": {
+      "title": "DeRTL: Decoupling Design Reasoning from Implementation for Agentic RTL Generation",
+      "authors": [
+        "Yan Tan",
+        "Xiangchen Meng",
+        "Zijun Jiang",
+        "Yangdi Lyu"
+      ],
+      "version": "arXiv 2612.40697v1",
+      "doi": "10.48550/arXiv.2612.40697",
+      "url": "https://arxiv.org/pdf/2612.40697v1",
+      "bytes": 1170968,
+      "sha256": "431e288bc854d009743a375544911b4e6d4af921210fe02aa8980103b2a682a6",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY-SA 4.0. All four author-paper figures and captions reviewed; F1–F2 use generic agent symbols without third-party branding or independent credit. Adaptations shared under same CC BY-SA 4.0.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license_evidence_url": "https://arxiv.org/abs/2612.40697v1"
     }
   }
 }

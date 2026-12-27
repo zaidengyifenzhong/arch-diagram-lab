@@ -57,6 +57,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'arxiv-2026-stimforge': 'RTL验证、生成与修复工具',
     'arxiv-2026-heterogeneity': '模拟器与仿真平台',
     'arxiv-2026-grace-mn5': 'CPU/GPU处理器与执行构件',
+    'arxiv-2026-dertl': 'RTL验证、生成与修复工具',
     'arxiv-2026-decompresso': '专用加速器与可重构/存内计算平台',
     'arxiv-2026-amisim': '模拟器与仿真平台',
     'arxiv-2026-sbox': '内存保护与资源隔离构件',
