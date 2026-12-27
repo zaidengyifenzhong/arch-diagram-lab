@@ -183,3 +183,68 @@
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F18图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F18以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="rampmeter-f19"></a>
+## RampMeter F19：RampMeter F19：输入／输出长度对SLO吞吐与KV占用的影响
+
+[原文物理 p15](https://arxiv.org/pdf/2612.38927v1#page=15) · [读图与统计边界](../docs/experimental-inference-serving.md#rampmeter-f19)
+
+![三种模型，上排固定输出2K扫输入长度（对数纵轴），下排固定输入8K扫输出长度（线性纵轴），模型曲线和SLO星号](assets/arxiv-2026-rampmeter-F19.png)
+
+署名：Euijun Chung、Jae Hyung Ju、Junhyeok Park、Moinuddin Qureshi、Hyesoon Kim。*Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving*。[arXiv DOI 10.48550/arXiv.2612.38927](https://doi.org/10.48550/arXiv.2612.38927)。样本外；18页 [arXiv 2612.38927v1](https://arxiv.org/abs/2612.38927v1) PDF，不混用正式会议版图号及许可。源文件 947,081 字节，SHA-256 `38560724e4639212c9230826f2f7965f32944cd05795604d34f3fe84f9aae567`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F19图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F19以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="rampmeter-f20"></a>
+## RampMeter F20：RampMeter F20：容量归一化吞吐与KV headroom
+
+[原文物理 p15](https://arxiv.org/pdf/2612.38927v1#page=15) · [读图与统计边界](../docs/experimental-inference-serving.md#rampmeter-f20)
+
+![三模型的归一化吞吐，2K/8K/32K输入；星号为TTFT违反比例，虚线投影至占用轴](assets/arxiv-2026-rampmeter-F20.png)
+
+署名：Euijun Chung、Jae Hyung Ju、Junhyeok Park、Moinuddin Qureshi、Hyesoon Kim。*Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving*。[arXiv DOI 10.48550/arXiv.2612.38927](https://doi.org/10.48550/arXiv.2612.38927)。样本外；18页 [arXiv 2612.38927v1](https://arxiv.org/abs/2612.38927v1) PDF，不混用正式会议版图号及许可。源文件 947,081 字节，SHA-256 `38560724e4639212c9230826f2f7965f32944cd05795604d34f3fe84f9aae567`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F20图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F20以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="rampmeter-f21"></a>
+## RampMeter F21：RampMeter F21：多节点池化对单节点SLO负载的影响
+
+[原文物理 p16](https://arxiv.org/pdf/2612.38927v1#page=16) · [读图与统计边界](../docs/experimental-inference-serving.md#rampmeter-f21)
+
+![三模型TP1/4/8各自1、2、4、8节点，蓝线中位、阴影10–90百分位](assets/arxiv-2026-rampmeter-F21.png)
+
+署名：Euijun Chung、Jae Hyung Ju、Junhyeok Park、Moinuddin Qureshi、Hyesoon Kim。*Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving*。[arXiv DOI 10.48550/arXiv.2612.38927](https://doi.org/10.48550/arXiv.2612.38927)。样本外；18页 [arXiv 2612.38927v1](https://arxiv.org/abs/2612.38927v1) PDF，不混用正式会议版图号及许可。源文件 947,081 字节，SHA-256 `38560724e4639212c9230826f2f7965f32944cd05795604d34f3fe84f9aae567`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F21图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F21以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="rampmeter-f22"></a>
+## RampMeter F22：RampMeter F22：复用前缀Token的剩余尾部
+
+[原文物理 p17](https://arxiv.org/pdf/2612.38927v1#page=17) · [读图与统计边界](../docs/experimental-inference-serving.md#rampmeter-f22)
+
+![FreeInference所有会话的累积复用prefix token占比，横轴gap对数、纵轴每格剩余份额十倍下降](assets/arxiv-2026-rampmeter-F22.png)
+
+署名：Euijun Chung、Jae Hyung Ju、Junhyeok Park、Moinuddin Qureshi、Hyesoon Kim。*Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving*。[arXiv DOI 10.48550/arXiv.2612.38927](https://doi.org/10.48550/arXiv.2612.38927)。样本外；18页 [arXiv 2612.38927v1](https://arxiv.org/abs/2612.38927v1) PDF，不混用正式会议版图号及许可。源文件 947,081 字节，SHA-256 `38560724e4639212c9230826f2f7965f32944cd05795604d34f3fe84f9aae567`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F22图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F22以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="rampmeter-f23"></a>
+## RampMeter F23：RampMeter F23：亚稳态反馈链的两个实证关联
+
+[原文物理 p18](https://arxiv.org/pdf/2612.38927v1#page=18) · [读图与统计边界](../docs/experimental-inference-serving.md#rampmeter-f23)
+
+![一副本Azure Copilot Llama3.1-70B，5分钟bin中位，左KV需求/池对hit率，右call延迟对open sessions](assets/arxiv-2026-rampmeter-F23.png)
+
+署名：Euijun Chung、Jae Hyung Ju、Junhyeok Park、Moinuddin Qureshi、Hyesoon Kim。*Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving*。[arXiv DOI 10.48550/arXiv.2612.38927](https://doi.org/10.48550/arXiv.2612.38927)。样本外；18页 [arXiv 2612.38927v1](https://arxiv.org/abs/2612.38927v1) PDF，不混用正式会议版图号及许可。源文件 947,081 字节，SHA-256 `38560724e4639212c9230826f2f7965f32944cd05795604d34f3fe84f9aae567`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F23图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F23以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

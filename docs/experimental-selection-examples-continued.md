@@ -282,3 +282,8 @@
 | RampMeter F16：会话准入的SLO与goodput代价 | 汇报恢复与新session等待代价，统一事件时轴且分别标达标比例和实际goodput单位；不得只展示收益忽略准入损失。 | [RampMeter F16](experimental-inference-serving.md#rampmeter-f16) |
 | RampMeter F17：host KV层大小与突发持续时间敏感性 | 容量扫描按burst时长和trace分面，标分母GPU KV budget、统计恢复窗口和no-burst参考，保留失败/未恢复点。 | [RampMeter F17](experimental-inference-serving.md#rampmeter-f17) |
 | RampMeter F18：真实服务器与同session模拟器的burst对照 | 三条件统一实际/模拟线型，报告同输入、硬件、等待量等独立可对照读数，验证范围与未校准条件明确。 | [RampMeter F18](experimental-inference-serving.md#rampmeter-f18) |
+| RampMeter F19：输入／输出长度对SLO吞吐与KV占用的影响 | 两组独立控制变量按行分面，同一模型按列；标固定长度、吞吐单位、轴尺度与服务目标点，避免把短输出与短输入混为同一工作量。 | [RampMeter F19](experimental-inference-serving.md#rampmeter-f19) |
+| RampMeter F20：容量归一化吞吐与KV headroom | 绝对吞吐和容量比例分别作图，标每条曲线的分母、SLO类型及投影规则；保留不同模型的阈值范围。 | [RampMeter F20](experimental-inference-serving.md#rampmeter-f20) |
+| RampMeter F21：多节点池化对单节点SLO负载的影响 | 规模扫描同时标每节点或全局统计口径、扩展轴及路由/共享资源条件；中位与分位带区分，不把归一化负载当绝对吞吐。 | [RampMeter F21](experimental-inference-serving.md#rampmeter-f21) |
+| RampMeter F22：复用前缀Token的剩余尾部 | 长尾CDF用剩余份额十倍刻度强调稀有尾部，清楚标加权对象和时间起止；区分token质量分布和session事件概率。 | [RampMeter F22](experimental-inference-serving.md#rampmeter-f22) |
+| RampMeter F23：亚稳态反馈链的两个实证关联 | 将机制中连续两个中间变量分别关联下一变量，使用事件阶段同色与明确聚合口径；与反事实组/时间序列F12对读，不把相关折线当严格因果证明。 | [RampMeter F23](experimental-inference-serving.md#rampmeter-f23) |

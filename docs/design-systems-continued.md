@@ -789,7 +789,7 @@ F1用同一到达轨迹说明缓存移动的早晚风险，F2对比信息路径�
 <a id="case-rampmeter"></a>
 ## 177. RampMeter：从有限KV驻留画到亚稳态反馈与会话准入
 
-[F1动机混合图](https://arxiv.org/pdf/2612.38927v1#page=2)保留原文链接。F2区分活跃和idle KV，F10解释positive feedback，F15给出会话准入机制。[实验轨](../experimental/credits-arxiv-2026-rampmeter.md)已收录F3–F9/F11–F14/F16–F18，余下F19–F23后续整理。
+[F1动机混合图](https://arxiv.org/pdf/2612.38927v1#page=2)保留原文链接。F2区分活跃和idle KV，F10解释positive feedback，F15给出会话准入机制。[实验轨](../experimental/credits-arxiv-2026-rampmeter.md)已收录F3–F9/F11–F14/F16–F23，共19张实验原图。
 
 ### F2：GPU KV准入约束与空闲会话host缓存
 

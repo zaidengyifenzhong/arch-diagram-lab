@@ -1123,3 +1123,98 @@ AppendixB.4：A100 Terminal40 JPS .030，9B五cap512/640/768/1024/1536，35B224/
 **数据 → 画法：** 三条件统一实际/模拟线型，报告同输入、硬件、等待量等独立可对照读数，验证范围与未校准条件明确。 对读 [架构机制](design-systems-continued.md#case-rampmeter)。
 
 </details>
+
+<a id="rampmeter-f19"></a>
+## 原图卡：RampMeter F19：输入／输出长度对SLO吞吐与KV占用的影响
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三种模型，上排固定输出2K扫输入长度（对数纵轴），下排固定输入8K扫输出长度（线性纵轴），模型曲线和SLO星号](../experimental/assets/arxiv-2026-rampmeter-F19.png)](../experimental/assets/arxiv-2026-rampmeter-F19.png)
+
+**F19，物理 p15，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f19) · [原文](https://arxiv.org/pdf/2612.38927v1#page=15)。
+
+**先看图：** 为什么输入变长、输出变长的影响并不相同？上下两排星号的垂直距离能直接比较吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录C：Poisson到达，上排输出2K，输入2K→32K时SLO合规输出吞吐下降7–14倍，prefill工作和KV需求增加；下排输入8K，输出1K→4K分摊prefill，吞吐最多提高2.1倍，8K比4K下降6–11%，因为请求更久占用KV。上排纵轴对数而下排线性，不能比较像素距离；曲线是分析模型而星号标1%／5% SLO违反 operating point，不应将整条曲线称为实机测量。
+
+**数据 → 画法：** 两组独立控制变量按行分面，同一模型按列；标固定长度、吞吐单位、轴尺度与服务目标点，避免把短输出与短输入混为同一工作量。 对读 [架构机制](design-systems-continued.md#case-rampmeter)。
+
+</details>
+
+<a id="rampmeter-f20"></a>
+## 原图卡：RampMeter F20：容量归一化吞吐与KV headroom
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三模型的归一化吞吐，2K/8K/32K输入；星号为TTFT违反比例，虚线投影至占用轴](../experimental/assets/arxiv-2026-rampmeter-F20.png)](../experimental/assets/arxiv-2026-rampmeter-F20.png)
+
+**F20，物理 p15，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f20) · [原文](https://arxiv.org/pdf/2612.38927v1#page=15)。
+
+**先看图：** 纵轴0.9是否表示GPU利用率90%？5% TTFT违反点为何在KV占用远低于100%？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录C：纵轴ρ/ρcap是对应容量极限的归一化吞吐，不是实际HBM忙碌率或KV物理占用。TTFT SLO在0.86–0.97ρcap处失效，均值KV占预算55–79%；虚线只将5%标记投影到横轴，不证明所有工作负载共享一个固定headroom阈值。F19用绝对输出K tokens/s，F20换成相对容量，且图注明确TTFT（不能直接套回F6联合TTFT/TBT目标）。
+
+**数据 → 画法：** 绝对吞吐和容量比例分别作图，标每条曲线的分母、SLO类型及投影规则；保留不同模型的阈值范围。 对读 [架构机制](design-systems-continued.md#case-rampmeter)。
+
+</details>
+
+<a id="rampmeter-f21"></a>
+## 原图卡：RampMeter F21：多节点池化对单节点SLO负载的影响
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三模型TP1/4/8各自1、2、4、8节点，蓝线中位、阴影10–90百分位](../experimental/assets/arxiv-2026-rampmeter-F21.png)](../experimental/assets/arxiv-2026-rampmeter-F21.png)
+
+**F21，物理 p16，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f21) · [原文](https://arxiv.org/pdf/2612.38927v1#page=16)。
+
+**先看图：** 从1到8节点，纵轴增加34–53%是否就是八节点总吞吐只提高34–53%？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录D：每节点重放Azure Copilot trace的不同时间窗口，同每节点负载，least-outstanding router把calls分配至共享host tier的节点。1→8节点的每节点5% SLO违反ρ提高34–53%，不是集群总tokens/s倍率，更不是单节点硬件升级。每模型TP度不同且ρ归一化基准不同；阴影10–90百分位不是置信区间。解释机制是异步burst与路由池化，需要该trace条件。
+
+**数据 → 画法：** 规模扫描同时标每节点或全局统计口径、扩展轴及路由/共享资源条件；中位与分位带区分，不把归一化负载当绝对吞吐。 对读 [架构机制](design-systems-continued.md#case-rampmeter)。
+
+</details>
+
+<a id="rampmeter-f22"></a>
+## 原图卡：RampMeter F22：复用前缀Token的剩余尾部
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![FreeInference所有会话的累积复用prefix token占比，横轴gap对数、纵轴每格剩余份额十倍下降](../experimental/assets/arxiv-2026-rampmeter-F22.png)](../experimental/assets/arxiv-2026-rampmeter-F22.png)
+
+**F22，物理 p17，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f22) · [原文](https://arxiv.org/pdf/2612.38927v1#page=17)。
+
+**先看图：** 90→99→99.9%的纵向步长是否代表相同百分点？这条曲线可直接作为单个idle session未来返回概率吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录F：gap从前一call结束至下一call开始，按下一call复用的前缀token数量加权；99%在12min内，99.9%在3.4h内，99.99%在15.6h内。纵轴每格未复用剩余份额10倍下降，不能按等百分点读。Eq1返回概率是按idle年龄区间的时间加权条件事件（24h内有下一call），最终无限idle段仅计分母；与本图token加权CDF分母不同。作者以不同trace days估计增长/返回表与评估。
+
+**数据 → 画法：** 长尾CDF用剩余份额十倍刻度强调稀有尾部，清楚标加权对象和时间起止；区分token质量分布和session事件概率。 对读 [架构机制](design-systems-continued.md#case-rampmeter)。
+
+</details>
+
+<a id="rampmeter-f23"></a>
+## 原图卡：RampMeter F23：亚稳态反馈链的两个实证关联
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![一副本Azure Copilot Llama3.1-70B，5分钟bin中位，左KV需求/池对hit率，右call延迟对open sessions](../experimental/assets/arxiv-2026-rampmeter-F23.png)](../experimental/assets/arxiv-2026-rampmeter-F23.png)
+
+**F23，物理 p18，arXiv 2612.38927v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rampmeter.md#rampmeter-f23) · [原文](https://arxiv.org/pdf/2612.38927v1#page=18)。
+
+**先看图：** KV open sessions/pool超过1表示物理缓存写到容量之外吗？两张关联图足以证明所有trace都有同一因果阈值吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录G：基线burst前绿、期间黄、之后橙，灰色为无burst/有RampMeter。open-session KV需求超过约1.6×pool后hit率落零（不是物理存储越界）；中位call latency 2.6s→540s，open sessions中位11→159。无burst/guarded runs保持低于半池且call快。两面板同为5min bins中位，右横轴对数，展示特定trace的一副本反馈链关联，不独立证明通用因果阈值或逐请求延迟。
+
+**数据 → 画法：** 将机制中连续两个中间变量分别关联下一变量，使用事件阶段同色与明确聚合口径；与反事实组/时间序列F12对读，不把相关折线当严格因果证明。 对读 [架构机制](design-systems-continued.md#case-rampmeter)。
+
+</details>

@@ -17537,6 +17537,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6/AppendixE：实机vLLM Qwen3-30B-A3B 单H200+CPU KV tier，RampMeter在engine前拦new session不用改vLLM；同sessions驱动sim。10×20min burst，baseline约10min内collapse；guarded dip约65%后回90%。无burst二者goodput0.444 calls/s；guard burst new-session median wait2795s实机/2785s模拟。三条件验证趋势和该统计量，非通用误差界；§3声明sim不含全部framework overhead，不能将F16多trace模拟当同一硬件实验。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f19",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F19",
+      "physical_page": 15,
+      "asset": "assets/arxiv-2026-rampmeter-F19.png",
+      "sha256": "22fae450248da6f3485be233d44ba8a2b64bff5301b5ec59ad0184e2e74d6f40",
+      "width": 1470,
+      "height": 828,
+      "crop_box_pdf_points": [
+        307,
+        68,
+        552,
+        206
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录C：Poisson到达，上排输出2K，输入2K→32K时SLO合规输出吞吐下降7–14倍，prefill工作和KV需求增加；下排输入8K，输出1K→4K分摊prefill，吞吐最多提高2.1倍，8K比4K下降6–11%，因为请求更久占用KV。上排纵轴对数而下排线性，不能比较像素距离；曲线是分析模型而星号标1%／5% SLO违反 operating point，不应将整条曲线称为实机测量。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f20",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F20",
+      "physical_page": 15,
+      "asset": "assets/arxiv-2026-rampmeter-F20.png",
+      "sha256": "7fdad0dcc7294a0b1e697bfd68850b4f82aab9bb85ee6c8d33aa6320c63085d5",
+      "width": 1470,
+      "height": 708,
+      "crop_box_pdf_points": [
+        307,
+        263,
+        552,
+        381
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录C：纵轴ρ/ρcap是对应容量极限的归一化吞吐，不是实际HBM忙碌率或KV物理占用。TTFT SLO在0.86–0.97ρcap处失效，均值KV占预算55–79%；虚线只将5%标记投影到横轴，不证明所有工作负载共享一个固定headroom阈值。F19用绝对输出K tokens/s，F20换成相对容量，且图注明确TTFT（不能直接套回F6联合TTFT/TBT目标）。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f21",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F21",
+      "physical_page": 16,
+      "asset": "assets/arxiv-2026-rampmeter-F21.png",
+      "sha256": "c4dd849f0bef48d3ab1f683c690ca2cac40146a94f47357269995a2a755bc1d9",
+      "width": 1470,
+      "height": 582,
+      "crop_box_pdf_points": [
+        54,
+        68,
+        299,
+        165
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录D：每节点重放Azure Copilot trace的不同时间窗口，同每节点负载，least-outstanding router把calls分配至共享host tier的节点。1→8节点的每节点5% SLO违反ρ提高34–53%，不是集群总tokens/s倍率，更不是单节点硬件升级。每模型TP度不同且ρ归一化基准不同；阴影10–90百分位不是置信区间。解释机制是异步burst与路由池化，需要该trace条件。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f22",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F22",
+      "physical_page": 17,
+      "asset": "assets/arxiv-2026-rampmeter-F22.png",
+      "sha256": "c5d7b53b06939ef219dc8ff3d840f8828fd907a1af018ad6cb11922c4babbd79",
+      "width": 858,
+      "height": 618,
+      "crop_box_pdf_points": [
+        101,
+        68,
+        244,
+        171
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录F：gap从前一call结束至下一call开始，按下一call复用的前缀token数量加权；99%在12min内，99.9%在3.4h内，99.99%在15.6h内。纵轴每格未复用剩余份额10倍下降，不能按等百分点读。Eq1返回概率是按idle年龄区间的时间加权条件事件（24h内有下一call），最终无限idle段仅计分母；与本图token加权CDF分母不同。作者以不同trace days估计增长/返回表与评估。"
+    },
+    {
+      "id": "arxiv-2026-rampmeter-f23",
+      "source_id": "arxiv-2026-rampmeter",
+      "figure": "F23",
+      "physical_page": 18,
+      "asset": "assets/arxiv-2026-rampmeter-F23.png",
+      "sha256": "07e779c12865b4719d69c18f96b42e6a4cdcdab64e181f2791663b4abdf7cd0d",
+      "width": 1458,
+      "height": 582,
+      "crop_box_pdf_points": [
+        54,
+        143,
+        297,
+        240
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录G：基线burst前绿、期间黄、之后橙，灰色为无burst/有RampMeter。open-session KV需求超过约1.6×pool后hit率落零（不是物理存储越界）；中位call latency 2.6s→540s，open sessions中位11→159。无burst/guarded runs保持低于半池且call快。两面板同为5min bins中位，右横轴对数，展示特定trace的一副本反馈链关联，不独立证明通用因果阈值或逐请求延迟。"
     }
   ],
   "sources": {
@@ -20395,7 +20490,7 @@
       "url": "https://arxiv.org/pdf/2612.38927v1",
       "bytes": 947081,
       "sha256": "38560724e4639212c9230826f2f7965f32944cd05795604d34f3fe84f9aae567",
-      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F2–F18 reviewed. F1 mixed source-only, remaining F19–F23 pending.",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F2–F23 reviewed; F1 mixed source-only.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
