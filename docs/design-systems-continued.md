@@ -679,3 +679,40 @@ F1机制图描述leader收集完整pseudo-gradient，F2/F3把实验资源配置�
 **选图建议：** 用前后状态条带标有效前缀、修改区域与可复用空间，箭头注明增量边界；实际显存与耗时另图。
 
 </details>
+
+<a id="case-perfguard"></a>
+## 174. PerfGuard：把监控信号、目标策略和修复闭环分开
+
+F1–F4先用反例说明监控、回退和采样权衡，F5界定PerfGuard概念，F6展开用户态/内核态运行时；F7/F8回到实验。参见[实验轨](../experimental/credits-arxiv-2026-perfguard.md)，F9–F19后续整理。
+
+### F5：运行时策略监控与修复的概念边界
+
+[![kernel内其他策略、target policy及环境，PerfGuard property评估与repair反馈](../gallery/assets/arxiv-2026-perfguard-F5-1f914e5e91fa222a.png)](../gallery/papers/arxiv-2026-perfguard.md#f5)
+
+*样本外原图 · PerfGuard · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-perfguard.md#f5) · [原文](https://arxiv.org/pdf/2612.29785v1#page=4)*
+
+**先看图：** Property读取的是应用所有端到端延迟吗？箭头指向target policy是否意味着检测到问题必然切换到默认？
+
+<details><summary>核对答案与画法</summary>
+
+§3–4：G=(π,P,R)，P由OS-visible witness与阈值评估，目标是归因于target policy，而非只看应用端到端性能。R探索候选配置/实现，用同witness评价，若无改善保留原策略；attribution要求固定target输入/动作时witness独立于其他策略，correlation要求其他策略正常时witness改善不恶化端到端性能。非降级结论依赖stationary工作负载等条件，图只是概念接口。
+
+**选图建议：** 画清被监控对象、信号源、判断及修复反馈、环境边界；另用故障反例与阈值图佐证归因。
+
+</details>
+
+### F6：PerfGuard编译、eBPF采样与运行时修复架构
+
+[![PDL编译器、MonitorPlan IR、kernel eBPF probes/statistics store、daemon/store及repair](../gallery/assets/arxiv-2026-perfguard-F6-53a2a549a5d5c1b6.png)](../gallery/papers/arxiv-2026-perfguard.md#f6)
+
+*样本外原图 · PerfGuard · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-perfguard.md#f6) · [原文](https://arxiv.org/pdf/2612.29785v1#page=7)*
+
+**先看图：** 编号1–4是否是每次请求必经四级流水？用户态评估和内核采样为何分开？
+
+<details><summary>核对答案与画法</summary>
+
+§5.1–5.2：PDL经编译器生成monitor plan，附模板eBPF probes至kernel函数/tracepoints。采样统计在内核聚合，用户态daemon按eval period drain windows并结合procfs/sysfs写入store，P评估和R读取复用数据。R被violation触发，而非每个应用请求执行；采样window与eval period独立（示例2s窗/6s评估），平衡信息粒度与传输/评估开销。
+
+**选图建议：** 用水平分界表示kernel/user-space，编号表示设计组件而非请求时序；标采样与评估两个时间粒度和条件触发。
+
+</details>

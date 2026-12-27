@@ -16663,6 +16663,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.5：4 RTX4090，每worker24GiB设备预算、host251GiB、各自pin expert bank；Specter K2 NUMA局部准入失败、K4超总容量，叉非0GiB。compact K4峰149GiB vs DF11约198GiB少49GiB。下C++在共同measurement window计所有worker tokens，K=1/2/4且B=1为13.0/25.6/51.2 tok/s（约3.94×扩展）；K4 B4 67.8tok/s/stock41.3≈1.64×，同时改变B不是相同batch强扩展。上内存PyTorch，下吞吐native C++，不能直接算同运行的tok/s/GiB。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-f1",
+      "source_id": "arxiv-2026-perfguard",
+      "figure": "F1",
+      "physical_page": 1,
+      "asset": "assets/arxiv-2026-perfguard-F1.png",
+      "sha256": "089040f411614bbd736bdc5a6d90bd885735469cd9a30c3cf3449f5a8075a7e0",
+      "width": 1440,
+      "height": 582,
+      "crop_box_pdf_points": [
+        319,
+        184,
+        559,
+        281
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§1：RocksDB co-runner时evolved p99较默认降低3.3×；t=300s切换sysbench、其他不变，evolved p99达默认925倍。guarded触发切回默认；每点5s period的schbench wakeup p99，阴影表示三run的variance（未指明CI/准确上下界）。对数轴不能用垂直距离当毫秒差；触发前后条件不同。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-f2",
+      "source_id": "arxiv-2026-perfguard",
+      "figure": "F2",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-perfguard-F2.png",
+      "sha256": "d69de473f81b3193e8336e8bb0984332be0d5fd5d72e6019561cd4c16e58d081",
+      "width": 1458,
+      "height": 846,
+      "crop_box_pdf_points": [
+        53,
+        69,
+        296,
+        210
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.1：memcached网络延迟注入后端到端p99恶化，但线程mean wakeup仍在bound附近之下。按app延迟切EEVDF，未改善memcached而RocksDB mean吞吐相对保留evolved降15%；按scheduler-local witness避免这次回退。top/middle对数延迟、bottom kops/s，指标非同一个对象，阴影统计定义图注未细化。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-f3",
+      "source_id": "arxiv-2026-perfguard",
+      "figure": "F3",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-perfguard-F3.png",
+      "sha256": "78af976bbce5beaa3f6ae0210667698e6adbc5c7b88259b30a3b4369b4a21c83",
+      "width": 1458,
+      "height": 732,
+      "crop_box_pdf_points": [
+        53,
+        285,
+        296,
+        407
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.2：t=42s换co-runner，默认LAVD使memcached read p99高于保留evolved 4.4×；t≈45s切换后thread mean wakeup进一步上升，评估回退的版本撤销。绿线仍可能高于故障前，说明修复相对触发配置非降级，不保证恢复最优或无开销。两个面板对数轴、红绿对应不同策略实验。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-f4",
+      "source_id": "arxiv-2026-perfguard",
+      "figure": "F4",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-perfguard-F4.png",
+      "sha256": "d88650f312811f5583636060cac6ea6bbcd55a5bd18a5d9e0d7205bc6dbc1b7d",
+      "width": 1452,
+      "height": 360,
+      "crop_box_pdf_points": [
+        318,
+        69,
+        560,
+        129
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.3：同TuxBot两采样率1/16与1/64，较密采样有时更快/相当触发；最初同配置时memcached p95约300→330µs（约10%增幅）。虚线为干预而非所有延迟峰值。不同配置阶段不可把曲线差全部归于采样成本。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-f7",
+      "source_id": "arxiv-2026-perfguard",
+      "figure": "F7",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-perfguard-F7.png",
+      "sha256": "e3c7db635904eca15f7c8553b8c73a48e990b5f752a7b063e137714ae654ab94",
+      "width": 1458,
+      "height": 690,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        296,
+        185
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1.1/F7：speedup=默认p99/方案p99，越高越好；1/1647和1/2405代表严重变慢，非负数也非加速。训练条件为closed-loop+sysbench（灰区）；星号两工作负载21–34s触发，guarded柱仅repair后p99，降级约1.4–1.5×默认。未触发柱保留1.9–9.6×收益。切勿把post-repair与全运行p99当完全同一窗口；纵轴含断轴/对数。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-f8",
+      "source_id": "arxiv-2026-perfguard",
+      "figure": "F8",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-perfguard-F8.png",
+      "sha256": "134829b48d3dbe3ac16a23a1b0e2f367381933c595472ac33838487ed352903d",
+      "width": 1446,
+      "height": 546,
+      "crop_box_pdf_points": [
+        318,
+        69,
+        559,
+        160
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1.1：witness是冷wakeup线程等待≤30% runnable time的比例，阈值0.8；约22s violation试默认但witness不改善故回滚，约43s再试默认使witness回到1。约65s p99再高但witness正常，故不归因于scheduler。蓝右轴log p99(ms)、绿左轴分数，两轴不可相减；100s后压缩时间，余200s默认LAVD且无violation，不能把断轴长度读作事件持续时间。"
     }
   ],
   "sources": {
@@ -19436,6 +19550,28 @@
       "bytes": 1248224,
       "sha256": "75298c91ae9959e1ad3f88cfbab6879d5982a83285448f5352fdd8ceed3e5a5f",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F2–F5,F7–F16 reviewed; F1/F6 mixed kept source-only.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-perfguard": {
+      "title": "Runtime Performance Introspection for Specialized OS Policies",
+      "authors": [
+        "Divyanshu Saxena",
+        "Eric Hayden Campbell",
+        "Sujay Yadalam",
+        "Shruti Narwaney",
+        "Diego Wearden",
+        "Rishabh Iyer",
+        "Isil Dillig",
+        "Aditya Akella"
+      ],
+      "version": "arXiv 2612.29785v1",
+      "doi": "10.48550/arXiv.2612.29785",
+      "url": "https://arxiv.org/pdf/2612.29785v1",
+      "bytes": 780559,
+      "sha256": "c049cfeaaae9638d28dc6164fcdd9763031ede4eef2ab3e4757dbb48244d4054",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F1–F8 diagrams reviewed with captions; F9–F19 pending.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

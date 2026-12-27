@@ -13114,6 +13114,54 @@
       "alt_text": "两轮token位置，target BF16 prefix、新delta与draft FP16 mirror/复用尾段",
       "source_note": "§4：target BF16 KV、draft FP16 mirror已预分配（Qwen3 batch1 96KiB/token）；每轮verify只cast/appends m个新committed positions，丢弃拒绝tail，避免整段n_ctx重cast。O(m)指该项同步，不是模型推理复杂度；未提交的可复用tail不等同已提交prefix。横轴token position而非墙钟时间。",
       "paper_notice": "精确版本共16张图；F5/F8设计、F2–F4/F7/F9–F16实验共14张原图。F1/F6混合型整图只提供原文链接。lossless指条件sidecar与相匹配的live W4 Q/S可恢复目标原始位模式，不代表draft近似等于target。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-F5-1f914e5e91fa222a",
+      "asset": "assets/arxiv-2026-perfguard-F5-1f914e5e91fa222a.png",
+      "paper_id": "arxiv-2026-perfguard",
+      "paper_short": "PerfGuard",
+      "paper_title": "Runtime Performance Introspection for Specialized OS Policies",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "运行时策略监控与修复的概念边界",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1458,
+      "height": 444,
+      "source_url": "https://arxiv.org/pdf/2612.29785v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.29785v1#page=4",
+      "source_version": "arXiv 2612.29785v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Divyanshu Saxena、Eric Hayden Campbell、Sujay Yadalam、Shruti Narwaney、Diego Wearden、Rishabh Iyer、Isil Dillig、Aditya Akella. Runtime Performance Introspection for Specialized OS Policies. arXiv 2612.29785v1. DOI: https://doi.org/10.48550/arXiv.2612.29785. Source: https://arxiv.org/pdf/2612.29785v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.29785v1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "kernel内其他策略、target policy及环境，PerfGuard property评估与repair反馈",
+      "source_note": "§3–4：G=(π,P,R)，P由OS-visible witness与阈值评估，目标是归因于target policy，而非只看应用端到端性能。R探索候选配置/实现，用同witness评价，若无改善保留原策略；attribution要求固定target输入/动作时witness独立于其他策略，correlation要求其他策略正常时witness改善不恶化端到端性能。非降级结论依赖stationary工作负载等条件，图只是概念接口。",
+      "paper_notice": "精确版本19张编号图，本轮收录F1–F8（F5/F6设计，F1–F4/F7/F8实验）；F9–F19后续整理。目标策略的witness应满足Attribution/Correlation等条件，修复不降性能的论证要求工作负载在repair期间stationary，不代表任何扰动下端到端保证。"
+    },
+    {
+      "id": "arxiv-2026-perfguard-F6-53a2a549a5d5c1b6",
+      "asset": "assets/arxiv-2026-perfguard-F6-53a2a549a5d5c1b6.png",
+      "paper_id": "arxiv-2026-perfguard",
+      "paper_short": "PerfGuard",
+      "paper_title": "Runtime Performance Introspection for Specialized OS Policies",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "PerfGuard编译、eBPF采样与运行时修复架构",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 1458,
+      "height": 558,
+      "source_url": "https://arxiv.org/pdf/2612.29785v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.29785v1#page=7",
+      "source_version": "arXiv 2612.29785v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 6 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Divyanshu Saxena、Eric Hayden Campbell、Sujay Yadalam、Shruti Narwaney、Diego Wearden、Rishabh Iyer、Isil Dillig、Aditya Akella. Runtime Performance Introspection for Specialized OS Policies. arXiv 2612.29785v1. DOI: https://doi.org/10.48550/arXiv.2612.29785. Source: https://arxiv.org/pdf/2612.29785v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.29785v1. Complete Figure 6 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "PDL编译器、MonitorPlan IR、kernel eBPF probes/statistics store、daemon/store及repair",
+      "source_note": "§5.1–5.2：PDL经编译器生成monitor plan，附模板eBPF probes至kernel函数/tracepoints。采样统计在内核聚合，用户态daemon按eval period drain windows并结合procfs/sysfs写入store，P评估和R读取复用数据。R被violation触发，而非每个应用请求执行；采样window与eval period独立（示例2s窗/6s评估），平衡信息粒度与传输/评估开销。",
+      "paper_notice": "精确版本19张编号图，本轮收录F1–F8（F5/F6设计，F1–F4/F7/F8实验）；F9–F19后续整理。目标策略的witness应满足Attribution/Correlation等条件，修复不降性能的论证要求工作负载在repair期间stationary，不代表任何扰动下端到端保证。"
     }
   ],
   "paper_objects": [
@@ -13851,6 +13899,11 @@
       "paper_id": "arxiv-2026-moe-suika",
       "object_group": "机器学习训练与推理系统",
       "specific_object": "MoE专家CPU/GPU卸载、量化draft条件压缩、KV增量镜像"
+    },
+    {
+      "paper_id": "arxiv-2026-perfguard",
+      "object_group": "操作系统、内存分配与硬件管理层",
+      "specific_object": "Linux内核策略的运行时监测、归因、修复和eBPF采样"
     }
   ],
   "reading_guides": [
@@ -19334,7 +19387,31 @@
           "url": "https://arxiv.org/pdf/2612.32217v1#page=7"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-perfguard",
+      "primary_object": "操作系统、内存分配与硬件管理层",
+      "specific_object": "Linux内核策略的运行时监测、归因、修复和eBPF采样",
+      "conditional_design_advice": "把被监控策略、其他策略、环境与闭环分开；监控信号的归因、阈值、修复评估和回退是不同语义，必须由数据和条件支撑。",
+      "this_paper_figure_sequence": "F1–F4性能退化与反例 → F5属性与修复 → F6用户态/内核态实现 → F7跨工作负载 → F8单次动态修复 → F9–F19详细评估。",
+      "source_ambiguity_or_scope": "精确版本19张编号图，本轮收录F1–F8（F5/F6设计，F1–F4/F7/F8实验）；F9–F19后续整理。目标策略的witness应满足Attribution/Correlation等条件，修复不降性能的论证要求工作负载在repair期间stationary，不代表任何扰动下端到端保证。",
+      "source_examples": [
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2612.29785v1#page=4"
+        },
+        {
+          "figure_id": "F6",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://arxiv.org/pdf/2612.29785v1#page=7"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录147篇论文的573个非实验图示条目（570个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika 共101篇／341条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录148篇论文的575个非实验图示条目（572个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard 共102篇／343条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

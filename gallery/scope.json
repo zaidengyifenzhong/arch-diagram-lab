@@ -573,7 +573,9 @@
     "arxiv-2026-heterogeneous-diloco-F2-a8a83b78e2e27782",
     "arxiv-2026-heterogeneous-diloco-F3-9044472aba50e6cb",
     "arxiv-2026-moe-suika-F5-a5a6bd31d9d10e3b",
-    "arxiv-2026-moe-suika-F8-a3f0a13ab4ad129e"
+    "arxiv-2026-moe-suika-F8-a3f0a13ab4ad129e",
+    "arxiv-2026-perfguard-F5-1f914e5e91fa222a",
+    "arxiv-2026-perfguard-F6-53a2a549a5d5c1b6"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -612,9 +614,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 147,
-    "entries": 573,
-    "original_figure_entries": 570,
+    "papers": 148,
+    "entries": 575,
+    "original_figure_entries": 572,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1563,6 +1565,14 @@
       "figure_numbers": [
         5,
         8
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-perfguard",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        5,
+        6
       ]
     }
   ]

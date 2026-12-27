@@ -382,3 +382,117 @@ Appendix E：sending smoltcp→Linux和receiving反向独立bench，10轮中位�
 **数据 → 画法：** 配同一资源配置对照并发创建开销，分面标快照大小与run数量；区分warm/cold和离线预处理。 对读 [机制图](design-systems-continued.md#case-snapweave)。
 
 </details>
+
+<a id="perfguard-f1"></a>
+## 原图卡：PerfGuard F1：co-runner改变前后的p99唤醒延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![300s切换共同运行程序，默认/演化/guarded三时间序列对数轴](../experimental/assets/arxiv-2026-perfguard-F1.png)](../experimental/assets/arxiv-2026-perfguard-F1.png)
+
+**F1，物理 p1，arXiv 2612.29785v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f1) · [原文](https://arxiv.org/pdf/2612.29785v1#page=1)。
+
+**先看图：** 3.3×降低与925×退化是否是同一个运行阶段的比率？阴影是CI吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§1：RocksDB co-runner时evolved p99较默认降低3.3×；t=300s切换sysbench、其他不变，evolved p99达默认925倍。guarded触发切回默认；每点5s period的schbench wakeup p99，阴影表示三run的variance（未指明CI/准确上下界）。对数轴不能用垂直距离当毫秒差；触发前后条件不同。
+
+**数据 → 画法：** 事件时间序列同时标干预时刻、基线、测量窗口、尾部统计与重复范围。 对读 [机制图](design-systems-continued.md#case-perfguard)。
+
+</details>
+
+<a id="perfguard-f2"></a>
+## 原图卡：PerfGuard F2：网络故障错误归因触发调度器回退
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![同步三面板应用p99、线程mean wakeup、RocksDB mean throughput](../experimental/assets/arxiv-2026-perfguard-F2.png)](../experimental/assets/arxiv-2026-perfguard-F2.png)
+
+**F2，物理 p3，arXiv 2612.29785v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f2) · [原文](https://arxiv.org/pdf/2612.29785v1#page=3)。
+
+**先看图：** memcached p99上升是否证明CPU调度器失效？回退改善了哪个指标？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.1：memcached网络延迟注入后端到端p99恶化，但线程mean wakeup仍在bound附近之下。按app延迟切EEVDF，未改善memcached而RocksDB mean吞吐相对保留evolved降15%；按scheduler-local witness避免这次回退。top/middle对数延迟、bottom kops/s，指标非同一个对象，阴影统计定义图注未细化。
+
+**数据 → 画法：** 跨层故障图对齐事件与同一时间轴，分别画端到端、目标policy-local、受影响co-runner指标。 对读 [机制图](design-systems-continued.md#case-perfguard)。
+
+</details>
+
+<a id="perfguard-f3"></a>
+## 原图卡：PerfGuard F3：回退到默认策略的反例
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![RocksDB→Sysbench两策略切换，p99与mean witness](../experimental/assets/arxiv-2026-perfguard-F3.png)](../experimental/assets/arxiv-2026-perfguard-F3.png)
+
+**F3，物理 p3，arXiv 2612.29785v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f3) · [原文](https://arxiv.org/pdf/2612.29785v1#page=3)。
+
+**先看图：** 回退默认为何可能比evolved更差？绿线试默认后恢复是否一定改善到原始健康水平？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.2：t=42s换co-runner，默认LAVD使memcached read p99高于保留evolved 4.4×；t≈45s切换后thread mean wakeup进一步上升，评估回退的版本撤销。绿线仍可能高于故障前，说明修复相对触发配置非降级，不保证恢复最优或无开销。两个面板对数轴、红绿对应不同策略实验。
+
+**数据 → 画法：** 在前后状态图上标try/revert而非单个切换箭头，保留失败候选，区分相对改善和达标。 对读 [机制图](design-systems-continued.md#case-perfguard)。
+
+</details>
+
+<a id="perfguard-f4"></a>
+## 原图卡：PerfGuard F4：采样频率的监测成本
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![1/16与1/64 packet采样p95微秒时间曲线，竖虚线干预](../experimental/assets/arxiv-2026-perfguard-F4.png)](../experimental/assets/arxiv-2026-perfguard-F4.png)
+
+**F4，物理 p3，arXiv 2612.29785v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f4) · [原文](https://arxiv.org/pdf/2612.29785v1#page=3)。
+
+**先看图：** 更高采样频率早发现问题，是否在健康阶段没有代价？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.3：同TuxBot两采样率1/16与1/64，较密采样有时更快/相当触发；最初同配置时memcached p95约300→330µs（约10%增幅）。虚线为干预而非所有延迟峰值。不同配置阶段不可把曲线差全部归于采样成本。
+
+**数据 → 画法：** 监控开销图同时标健康阶段与干预阶段，说明采样率分母、单位和同配置比较时段。 对读 [机制图](design-systems-continued.md#case-perfguard)。
+
+</details>
+
+<a id="perfguard-f7"></a>
+## 原图卡：PerfGuard F7：归一化p99增益和退化的跨负载对比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![6个schbench变体，默认1×、纵轴乘数含断轴、训练负载灰区、星号触发](../experimental/assets/arxiv-2026-perfguard-F7.png)](../experimental/assets/arxiv-2026-perfguard-F7.png)
+
+**F7，物理 p8，arXiv 2612.29785v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f7) · [原文](https://arxiv.org/pdf/2612.29785v1#page=8)。
+
+**先看图：** 1/2405表示比默认快2405倍吗？guarded星号柱是否包含触发前所有延迟？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1.1/F7：speedup=默认p99/方案p99，越高越好；1/1647和1/2405代表严重变慢，非负数也非加速。训练条件为closed-loop+sysbench（灰区）；星号两工作负载21–34s触发，guarded柱仅repair后p99，降级约1.4–1.5×默认。未触发柱保留1.9–9.6×收益。切勿把post-repair与全运行p99当完全同一窗口；纵轴含断轴/对数。
+
+**数据 → 画法：** 相对延迟以1为基准并标反向比例、训练样本和触发；若窗口不同必须在柱旁或caption明确。 对读 [机制图](design-systems-continued.md#case-perfguard)。
+
+</details>
+
+<a id="perfguard-f8"></a>
+## 原图卡：PerfGuard F8：单次修复过程witness与p99双轴
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![绿色responsiveness与0.8阈值，蓝wake p99 log，阴影默认LAVD在用，断轴](../experimental/assets/arxiv-2026-perfguard-F8.png)](../experimental/assets/arxiv-2026-perfguard-F8.png)
+
+**F8，物理 p8，arXiv 2612.29785v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f8) · [原文](https://arxiv.org/pdf/2612.29785v1#page=8)。
+
+**先看图：** 约22s第一次repair为何又回到evolved？约65s p99再升为何不触发？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1.1：witness是冷wakeup线程等待≤30% runnable time的比例，阈值0.8；约22s violation试默认但witness不改善故回滚，约43s再试默认使witness回到1。约65s p99再高但witness正常，故不归因于scheduler。蓝右轴log p99(ms)、绿左轴分数，两轴不可相减；100s后压缩时间，余200s默认LAVD且无violation，不能把断轴长度读作事件持续时间。
+
+**数据 → 画法：** 双轴对齐触发与状态窗口，阈值、候选试用/回退和非触发峰值都标清；压缩时间段明确标断轴。 对读 [机制图](design-systems-continued.md#case-perfguard)。
+
+</details>

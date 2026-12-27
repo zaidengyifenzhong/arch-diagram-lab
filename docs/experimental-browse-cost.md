@@ -141,7 +141,7 @@
 | **NetSparse F21 · 以CPU替代加速器：同类强扩展的条件变化**<br>[<img src="../experimental/assets/micro-2025-netsparse-F21.png" alt="48核心DDR与56核心HBM CPU模型的端到端速度比例及理想线" width="260">](../experimental/assets/micro-2025-netsparse-F21.png)<br>[读法](experimental-cost-continued.md#netsparse-f21) · [署名](../experimental/credits-micro-2025-netsparse.md#netsparse-f21) | 沿用同一编码对比替代硬件配置，同时声明基准随配置变化；联合不同K的统计不要伪装成图中单K结果。 |
 | **NetSparse F13 · 同一模拟系统的端到端强扩展与理想上限**<br>[<img src="../experimental/assets/micro-2025-netsparse-F13.png" alt="SpMM 128节点相对单节点端到端加速柱及理想虚线" width="260">](../experimental/assets/micro-2025-netsparse-F13.png)<br>[读法](experimental-cost-continued.md#netsparse-f13) · [署名](../experimental/credits-micro-2025-netsparse.md#netsparse-f13) | 把机制加速、应用端到端和理论上限分成独立图；只比较相同分母的柱子，若仅展示1→128两个端点则不要暗示已有中间规模数据。 |
 
-[成本与效果：继续浏览其余 115 张原图 →](experimental-browse-cost-continued.md#browse-cost-cards-continued)
+[成本与效果：继续浏览其余 116 张原图 →](experimental-browse-cost-continued.md#browse-cost-cards-continued)
 
 [返回图册分组](experimental-browse.md#browse-experiments) · [按已有数据选图](experimental-selection.md#choose-by-data)
 

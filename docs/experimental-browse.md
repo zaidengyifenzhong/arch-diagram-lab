@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **875 张实验原图（137 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **881 张实验原图（138 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,10 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **PerfGuard F8：单次修复过程witness与p99双轴**<br>[<img src="../experimental/assets/arxiv-2026-perfguard-F8.png" alt="绿色responsiveness与0.8阈值，蓝wake p99 log，阴影默认LAVD在用，断轴" width="260">](../experimental/assets/arxiv-2026-perfguard-F8.png)<br>[读法](experimental-distributed-verification.md#perfguard-f8) · [署名](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f8) | 双轴对齐触发与状态窗口，阈值、候选试用/回退和非触发峰值都标清；压缩时间段明确标断轴。 |
+| **PerfGuard F3：回退到默认策略的反例**<br>[<img src="../experimental/assets/arxiv-2026-perfguard-F3.png" alt="RocksDB→Sysbench两策略切换，p99与mean witness" width="260">](../experimental/assets/arxiv-2026-perfguard-F3.png)<br>[读法](experimental-distributed-verification.md#perfguard-f3) · [署名](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f3) | 在前后状态图上标try/revert而非单个切换箭头，保留失败候选，区分相对改善和达标。 |
+| **PerfGuard F2：网络故障错误归因触发调度器回退**<br>[<img src="../experimental/assets/arxiv-2026-perfguard-F2.png" alt="同步三面板应用p99、线程mean wakeup、RocksDB mean throughput" width="260">](../experimental/assets/arxiv-2026-perfguard-F2.png)<br>[读法](experimental-distributed-verification.md#perfguard-f2) · [署名](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f2) | 跨层故障图对齐事件与同一时间轴，分别画端到端、目标policy-local、受影响co-runner指标。 |
+| **PerfGuard F1：co-runner改变前后的p99唤醒延迟**<br>[<img src="../experimental/assets/arxiv-2026-perfguard-F1.png" alt="300s切换共同运行程序，默认/演化/guarded三时间序列对数轴" width="260">](../experimental/assets/arxiv-2026-perfguard-F1.png)<br>[读法](experimental-distributed-verification.md#perfguard-f1) · [署名](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f1) | 事件时间序列同时标干预时刻、基线、测量窗口、尾部统计与重复范围。 |
 | **SnapWeave F5：重放期间内存曲线**<br>[<img src="../experimental/assets/arxiv-2026-snapweave-F5.png" alt="Django、Flight Search、FreeCAD三分面内存MB随时间" width="260">](../experimental/assets/arxiv-2026-snapweave-F5.png)<br>[读法](experimental-distributed-verification.md#snapweave-f5) · [署名](../experimental/credits-arxiv-2026-snapweave.md#snapweave-f5) | 时间序列用原始单位加分面反映演化，另报时均/末点统计，明确共同时间原点与轴范围。 |
 | **NDGuard F10：在线切换前后按调用块变化数**<br>[<img src="../experimental/assets/arxiv-2026-ndguard-F10.png" alt="两芯片各五个20调用块，无guard、一canary、三canary轨迹" width="260">](../experimental/assets/arxiv-2026-ndguard-F10.png)<br>[读法](experimental-inference-serving.md#ndguard-f10) · [署名](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f10) | 按块画事件前后轨迹，标切换点和检测窗口；不要把变化数归零说成零检测延迟。 |
 | **NDGuard F6：随机冷热分组和冷启动时间轨迹**<br>[<img src="../experimental/assets/arxiv-2026-ndguard-F6.png" alt="冷热随机分组柱与两芯片连续调用块折线，左右指标相反" width="260">](../experimental/assets/arxiv-2026-ndguard-F6.png)<br>[读法](experimental-inference-serving.md#ndguard-f6) · [署名](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f6) | 用对照组检验条件影响，再用连续时间图揭示失效何时发生；分开纵轴符号与统计单位。 |

@@ -236,3 +236,9 @@
 | MoE-Suika F14：长上下文容量下降导致layout反转 | 统一横轴分面比相对吞吐与绝对流量；标分母、置信区间与容量约束，结合容量机制解释反转而不是相加百分比。 | [MoESuika F14](experimental-inference-serving.md#moesuika-f14) |
 | MoE-Suika F15：C++单请求消融与多请求并发 | 不同实验harness分面，显式区分单请求与aggregate吞吐、batch/并发以及各自的matched baseline。 | [MoESuika F15](experimental-inference-serving.md#moesuika-f15) |
 | MoE-Suika F16：四GPU主机内存准入与C++吞吐扩展 | 资源准入失败要标实际原因并留缺失值；吞吐用每配置成对比较，区分worker数量和每worker并发，跨backend指标不可直接相除。 | [MoESuika F16](experimental-inference-serving.md#moesuika-f16) |
+| PerfGuard F1：co-runner改变前后的p99唤醒延迟 | 事件时间序列同时标干预时刻、基线、测量窗口、尾部统计与重复范围。 | [PerfGuard F1](experimental-distributed-verification.md#perfguard-f1) |
+| PerfGuard F2：网络故障错误归因触发调度器回退 | 跨层故障图对齐事件与同一时间轴，分别画端到端、目标policy-local、受影响co-runner指标。 | [PerfGuard F2](experimental-distributed-verification.md#perfguard-f2) |
+| PerfGuard F3：回退到默认策略的反例 | 在前后状态图上标try/revert而非单个切换箭头，保留失败候选，区分相对改善和达标。 | [PerfGuard F3](experimental-distributed-verification.md#perfguard-f3) |
+| PerfGuard F4：采样频率的监测成本 | 监控开销图同时标健康阶段与干预阶段，说明采样率分母、单位和同配置比较时段。 | [PerfGuard F4](experimental-distributed-verification.md#perfguard-f4) |
+| PerfGuard F7：归一化p99增益和退化的跨负载对比 | 相对延迟以1为基准并标反向比例、训练样本和触发；若窗口不同必须在柱旁或caption明确。 | [PerfGuard F7](experimental-distributed-verification.md#perfguard-f7) |
+| PerfGuard F8：单次修复过程witness与p99双轴 | 双轴对齐触发与状态窗口，阈值、候选试用/回退和非触发峰值都标清；压缩时间段明确标断轴。 | [PerfGuard F8](experimental-distributed-verification.md#perfguard-f8) |
