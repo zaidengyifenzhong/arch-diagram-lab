@@ -370,5 +370,6 @@
   "case-dram-cache": "docs/design-simulators.md#case-dram-cache",
   "case-fedsim": "docs/design-simulators.md#case-fedsim",
   "case-amisim": "docs/design-simulators.md#case-amisim",
-  "case-hyperrpcbench": "docs/design-simulators.md#case-hyperrpcbench"
+  "case-hyperrpcbench": "docs/design-simulators.md#case-hyperrpcbench",
+  "case-archeval": "docs/design-simulators.md#case-archeval"
 }

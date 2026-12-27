@@ -42,6 +42,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'arxiv-2026-coverpipe': '机器学习训练与推理系统',
     'arxiv-2026-page-parcels': '缓存、地址转换与DRAM系统',
     'arxiv-2026-rpc-accel-sched': '运行时与调度系统',
+    'arxiv-2026-archeval': '程序与网络分析、测试、追踪工具',
     'arxiv-2026-decompresso': '专用加速器与可重构/存内计算平台',
     'arxiv-2026-amisim': '模拟器与仿真平台',
     'arxiv-2026-sbox': '内存保护与资源隔离构件',

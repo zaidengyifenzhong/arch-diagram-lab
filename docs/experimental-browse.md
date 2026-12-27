@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **739 张实验原图（116 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **748 张实验原图（117 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **ArchEval F10：真实执行时间线与阶段比例**<br>[<img src="../experimental/assets/arxiv-2026-archeval-F10.png" alt="CUDA Model Suite首run的阶段轨迹、局部15分钟放大与多run平均100%比例条" width="260">](../experimental/assets/arxiv-2026-archeval-F10.png)<br>[读法](experimental-simulator-validation.md#archeval-f10) · [署名](../experimental/credits-arxiv-2026-archeval.md#archeval-f10) | 左时间线看单run行为，右百分比看聚合构成；放大框明确分钟轴和原窗口，说明类别与分类误差。 |
 | **SBox：PKRU-Safe与拦截组合的延迟**<br>[<img src="../experimental/assets/arxiv-2026-sbox-F4.png" alt="四FaaS任务比较无拦截、SBox及ptrace组合平均时延" width="260">](../experimental/assets/arxiv-2026-sbox-F4.png)<br>[读法](experimental-system-performance-continued.md#sbox-f4) · [署名](../experimental/credits-arxiv-2026-sbox.md#sbox-f4) | 基线语义弱于新增保护时显式写出，使用绝对延迟柱和同工作负载分组，别只报最低延迟。 |
 | **SBox：四语言运行时的FaaS端到端延迟**<br>[<img src="../experimental/assets/arxiv-2026-sbox-F3.png" alt="两组带断轴的多基线平均延迟柱状图，叉号表示不支持" width="260">](../experimental/assets/arxiv-2026-sbox-F3.png)<br>[读法](experimental-system-performance-continued.md#sbox-f3) · [署名](../experimental/credits-arxiv-2026-sbox.md#sbox-f3) | 不同范围可分面或断轴，并标记失败；给出绝对时延和共同baseline，不按截断柱长算倍率。 |
 | **FedSim F3｜同虚拟时间／同更新量的排序反转**<br>[<img src="../experimental/assets/arxiv-2026-fedsim-F3.png" alt="不同客户端分配下准确率随虚拟时间变化，标明等工作量与等时间" width="260">](../experimental/assets/arxiv-2026-fedsim-F3.png)<br>[读法](experimental-simulator-validation.md#fedsim-f3) · [署名](../experimental/credits-arxiv-2026-fedsim.md#fedsim-f3) | 对算法同时报告固定目标时间与固定工作量，若仅测两个点应使用特殊线型并标注等量条件；宿主耗时及目标时间分开。 |
@@ -88,6 +89,10 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **ArchEval F12：设计流程提示消融与预测误差**<br>[<img src="../experimental/assets/arxiv-2026-archeval-F12.png" alt="三任务两种prompt的best-so-far阶梯曲线，与设计流程提示下各次预测相对误差散点/中位趋势" width="260">](../experimental/assets/arxiv-2026-archeval-F12.png)<br>[读法](experimental-simulator-validation.md#archeval-f12) · [署名](../experimental/credits-arxiv-2026-archeval.md#archeval-f12) | 同任务/模型/预算保留默认与修改提示两线；绝对查询数、最优成绩、预测误差与最终held-out得分分别记录。 |
+| **ArchEval F11：开发集查询数与最佳设计进度**<br>[<img src="../experimental/assets/arxiv-2026-archeval-F11.png" alt="两任务各agent中位run的log查询轴分段条，颜色为最佳设计所处基线区间" width="260">](../experimental/assets/arxiv-2026-archeval-F11.png)<br>[读法](experimental-simulator-validation.md#archeval-f11) · [署名](../experimental/credits-arxiv-2026-archeval.md#archeval-f11) | 跨数量级累积进度用log轴，颜色图例表达状态，标终点实际次数；开发与评估数据须分开。 |
+| **ArchEval F6：正确运行的两基线归一化热图**<br>[<img src="../experimental/assets/arxiv-2026-archeval-F6.png" alt="11个同时有两种基线任务的agent正确运行中位成绩，色深、红叉与粗体最佳标记" width="260">](../experimental/assets/arxiv-2026-archeval-F6.png)<br>[读法](experimental-simulator-validation.md#archeval-f6) · [署名](../experimental/credits-arxiv-2026-archeval.md#archeval-f6) | 数值与颜色同时编码，特殊状态单独标注；以同一行两基线归一化，避免误用跨任务数值尺度。 |
+| **ArchEval F5：每任务三次运行的基线胜负**<br>[<img src="../experimental/assets/arxiv-2026-archeval-F5.png" alt="逐任务逐agent的三次运行符号矩阵，胜两级基线与错误分开" width="260">](../experimental/assets/arxiv-2026-archeval-F5.png)<br>[读法](experimental-simulator-validation.md#archeval-f5) · [署名](../experimental/credits-arxiv-2026-archeval.md#archeval-f5) | 小重复次数用一run一符号展示原始离散结果；基线缺失和错误各自编码，不只展示总体平均。 |
 | **HyperRPCBench F14：纳入实测线程成本的模型校验**<br>[<img src="../experimental/assets/arxiv-2026-rpc-accel-sched-F14.png" alt="P5与P3更新模型的average turnaround，与F13同样到达条件" width="260">](../experimental/assets/arxiv-2026-rpc-accel-sched-F14.png)<br>[读法](experimental-simulator-validation.md#hyperrpcbench-f14) · [署名](../experimental/credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f14) | 模型与原型采用相同策略、payload、资源、观测量和到达条件；同时报告校准数据和误差定义。 |
 | **HyperRPCBench F13：x86 proof-of-concept 的平均周转**<br>[<img src="../experimental/assets/arxiv-2026-rpc-accel-sched-F13.png" alt="P5与P3八个payload窗口在x86原型中的平均周转时间折线" width="260">](../experimental/assets/arxiv-2026-rpc-accel-sched-F13.png)<br>[读法](experimental-simulator-validation.md#hyperrpcbench-f13) · [署名](../experimental/credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f13) | 用反例负载分面展示算法边界，保持横轴策略相同并标不同纵轴倍率；写明原型模拟的资源。 |
 | **HyperRPCBench F10：mean/P99调度折线与CPU基线比较**<br>[<img src="../experimental/assets/arxiv-2026-rpc-accel-sched-F10.png" alt="P5双加速器理想模型下平均及P99周转，右侧分别相对CPU改善百分比" width="260">](../experimental/assets/arxiv-2026-rpc-accel-sched-F10.png)<br>[读法](experimental-simulator-validation.md#hyperrpcbench-f10) · [署名](../experimental/credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f10) | 分开均值与尾延迟曲线并共享到达轴；双指标tradeoff图保留相同策略/条件及各自基准。 |

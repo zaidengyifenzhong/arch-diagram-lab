@@ -913,3 +913,24 @@ F8(a) 由CPU管理加速器，(b) 先在CPU执行再kill及重做，(c) 不允�
 **选图建议：** 主线程/worker用swimlane表示并标signal start/end/kill，避免把软件线程当物理资源。
 
 </details>
+
+<a id="case-archeval"></a>
+## 153. ArchEval：任务定义、开发验证与评估数据的边界
+
+样本外预印本。F1 的工作流与评估结果同图，只保留[原文链接](https://arxiv.org/pdf/2612.21142v1#page=3)；F3 同时含检查统计与机制，同样[链接](https://arxiv.org/pdf/2612.21142v1#page=4)。F4 为任务贡献和审查工作流；其余9张定量图在[实验轨](../experimental/credits-arxiv-2026-archeval.md)。
+
+### F4：基准任务贡献与审查工作流
+
+[![多位任务作者提供五种元素、coding agents、checks、GitHub PR、maintainer复核与基准集合](../gallery/assets/arxiv-2026-archeval-F4-a6b6218cdbd8879c.png)](../gallery/papers/arxiv-2026-archeval.md#f4)
+
+*样本外原图 · ArchEval · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-archeval.md#f4) · [原文](https://arxiv.org/pdf/2612.21142v1#page=6)*
+
+**先看图：** 通过自动检查后任务就一定直接进入基准吗？
+
+<details><summary>核对答案与画法</summary>
+
+Fig.4 与§5：贡献包含 specification、tools、workloads、baselines、design grader 等元素，工程实现经检查后由maintainer审查PR；红色changes requested返回作者，任务只有通过检查并合并才进入基准。图示的是任务构建过程，不是运行某个模拟器的硬件拓扑，也不是证明所有任务不存在遗漏。 图中 GitHub 标志仅用于标识原图的PR服务，单独商标权利不因论文CC许可转移。
+
+**选图建议：** 用同一行模板显示贡献者流程，用回边表示人工复审，基准已合并集合与未完成PR分开。
+
+</details>

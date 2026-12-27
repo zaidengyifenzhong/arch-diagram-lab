@@ -288,3 +288,12 @@
 | HyperRPCBench F10：mean/P99调度折线与CPU基线比较 | 分开均值与尾延迟曲线并共享到达轴；双指标tradeoff图保留相同策略/条件及各自基准。 | [HyperRPCBench F10](experimental-simulator-validation.md#hyperrpcbench-f10) |
 | HyperRPCBench F13：x86 proof-of-concept 的平均周转 | 用反例负载分面展示算法边界，保持横轴策略相同并标不同纵轴倍率；写明原型模拟的资源。 | [HyperRPCBench F13](experimental-simulator-validation.md#hyperrpcbench-f13) |
 | HyperRPCBench F14：纳入实测线程成本的模型校验 | 模型与原型采用相同策略、payload、资源、观测量和到达条件；同时报告校准数据和误差定义。 | [HyperRPCBench F14](experimental-simulator-validation.md#hyperrpcbench-f14) |
+| ArchEval F2：任务代码规模与人时估计 | 估计与实测用不同标记，并列分面展示规模与成本；明确统计方法、轴尺度及不同计数覆盖。 | [ArchEval F2](experimental-system-performance-continued.md#archeval-f2) |
+| ArchEval F5：每任务三次运行的基线胜负 | 小重复次数用一run一符号展示原始离散结果；基线缺失和错误各自编码，不只展示总体平均。 | [ArchEval F5](experimental-simulator-validation.md#archeval-f5) |
+| ArchEval F6：正确运行的两基线归一化热图 | 数值与颜色同时编码，特殊状态单独标注；以同一行两基线归一化，避免误用跨任务数值尺度。 | [ArchEval F6](experimental-simulator-validation.md#archeval-f6) |
+| ArchEval F7：费用和成绩的Pareto前沿 | 不同成本单位分面共用成绩轴，前沿定义写清，注明价格基准时间、任务分母和是否比较相同agent集合。 | [ArchEval F7](experimental-system-performance-continued.md#archeval-f7) |
+| ArchEval F8：任务规模与成绩相关性 | 散点以真实任务为单位，log横轴与回归带区分秩相关统计；说明特殊打分分支。 | [ArchEval F8](experimental-system-performance-continued.md#archeval-f8) |
+| ArchEval F9：检查发现问题的去向流图 | 对离散对象去向用Sankey并写每层计数，明确最后分流是上层子集而不是新的样本。 | [ArchEval F9](experimental-system-performance-continued.md#archeval-f9) |
+| ArchEval F10：真实执行时间线与阶段比例 | 左时间线看单run行为，右百分比看聚合构成；放大框明确分钟轴和原窗口，说明类别与分类误差。 | [ArchEval F10](experimental-simulator-validation.md#archeval-f10) |
+| ArchEval F11：开发集查询数与最佳设计进度 | 跨数量级累积进度用log轴，颜色图例表达状态，标终点实际次数；开发与评估数据须分开。 | [ArchEval F11](experimental-simulator-validation.md#archeval-f11) |
+| ArchEval F12：设计流程提示消融与预测误差 | 同任务/模型/预算保留默认与修改提示两线；绝对查询数、最优成绩、预测误差与最终held-out得分分别记录。 | [ArchEval F12](experimental-simulator-validation.md#archeval-f12) |

@@ -2,17 +2,17 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **739 张实验原图（116 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **748 张实验原图（117 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-sbox-F4.png" alt="四FaaS任务比较无拦截、SBox及ptrace组合平均时延" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-rpc-accel-sched-F14.png" alt="P5与P3更新模型的average turnaround，与F13同样到达条件" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-page-parcels-F8.png" alt="Qwen3、Llama3.1和Gemma2的profile prompt到apply prompt矩阵与共同色条" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-rpc-accel-sched-F6.png" alt="Intel Xeon Skylake 8175M EC2各program与fleet压缩箱线图，ns×1e5" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-page-parcels-F7.png" alt="同一模型原始容量为100%的BF16和FP8分组柱与ZipNN参考线" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-archeval-F10.png" alt="CUDA Model Suite首run的阶段轨迹、局部15分钟放大与多run平均100%比例条" width="240">](experimental-browse.md#browse-time) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-archeval-F12.png" alt="三任务两种prompt的best-so-far阶梯曲线，与设计流程提示下各次预测相对误差散点/中位趋势" width="240">](experimental-browse.md#browse-validation) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-archeval-F8.png" alt="任务说明词数和代码行数对baseline beaten的散点、最小二乘拟合与95%带" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-archeval-F9.png" alt="152个问题划分infrastructure/architecture后关闭与保留的Sankey计数" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-archeval-F7.png" alt="6面板比较每run小时、token、USD与pairwise win rate/Beat-Improved" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -36,8 +36,8 @@
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：56 张完整原图。
 - [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
 - [系统性能、通信与硬件开销](experimental-system-performance.md)：63 张完整原图。
-- [系统性能、通信与硬件开销（续）](experimental-system-performance-continued.md)：63 张完整原图。
-- [LLM推理仿真与多层验证](experimental-simulator-validation.md)：54 张完整原图。
+- [系统性能、通信与硬件开销（续）](experimental-system-performance-continued.md)：67 张完整原图。
+- [LLM推理仿真与多层验证](experimental-simulator-validation.md)：59 张完整原图。
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：13 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -2427,6 +2427,18 @@
 <a id="hyperrpcbench-f6"></a>
 [hyperrpcbench-f6](experimental-system-performance-continued.md#hyperrpcbench-f6)
 
+<a id="archeval-f2"></a>
+[archeval-f2](experimental-system-performance-continued.md#archeval-f2)
+
+<a id="archeval-f7"></a>
+[archeval-f7](experimental-system-performance-continued.md#archeval-f7)
+
+<a id="archeval-f8"></a>
+[archeval-f8](experimental-system-performance-continued.md#archeval-f8)
+
+<a id="archeval-f9"></a>
+[archeval-f9](experimental-system-performance-continued.md#archeval-f9)
+
 <a id="tokensimv3-f7"></a>
 [tokensimv3-f7](experimental-simulator-validation.md#tokensimv3-f7)
 
@@ -2588,6 +2600,21 @@
 
 <a id="hyperrpcbench-f14"></a>
 [hyperrpcbench-f14](experimental-simulator-validation.md#hyperrpcbench-f14)
+
+<a id="archeval-f5"></a>
+[archeval-f5](experimental-simulator-validation.md#archeval-f5)
+
+<a id="archeval-f6"></a>
+[archeval-f6](experimental-simulator-validation.md#archeval-f6)
+
+<a id="archeval-f10"></a>
+[archeval-f10](experimental-simulator-validation.md#archeval-f10)
+
+<a id="archeval-f11"></a>
+[archeval-f11](experimental-simulator-validation.md#archeval-f11)
+
+<a id="archeval-f12"></a>
+[archeval-f12](experimental-simulator-validation.md#archeval-f12)
 
 <a id="mass-f6"></a>
 [mass-f6](experimental-network-interconnect.md#mass-f6)

@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **152 个案例、421 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **153 个案例、422 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -13,7 +13,7 @@
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2026-tensorbridge-F3-19d187e5149da468.png" alt="GEMM tile到CTA、SM和载入、反量化、MMA三级" width="240">](design-browse.md#browse-hardware-tool) |
 | [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-decompresso-F1-2a5885934fa41807.png" alt="DRAM、核间网络、路由器、本地 L1 SRAM 与矩阵单元上的三种解压位置" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-decompresso-F2-fc5dc85e64bfb5d1.png" alt="operand tile 中 segment、record、seek point、压缩数据与原始格式对照" width="240">](design-browse.md#browse-flow) |
-| [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-rpc-accel-sched-F4-2fe13b689e969f6e.png" alt="客户端、N连接、synthetic request/response、分布延迟、日志与可同机server" width="240">](design-browse-runtime.md#browse-software-cards) |
+| [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-archeval-F4-a6b6218cdbd8879c.png" alt="多位任务作者提供五种元素、coding agents、checks、GitHub PR、maintainer复核与基准集合" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-coverpipe-F1-a74844a96419632d.png" alt="1F1B四stage分别有计算、发送、接收泳道，显示残差重叠转发" width="240">](design-browse-runtime.md#browse-state-cards) |
 | [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-rpc-accel-sched-F11-a64684500be9a011.png" alt="主线程、预生成线程、polling、terminate与modelled accelerator执行路径" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
@@ -26,7 +26,7 @@
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
 - [数据域、专用系统与验证（续）](design-specialized-continued.md)：23 张完整原图卡。
 - [数据表示、存储层次与处理路径](design-data-paths.md)：68 张完整原图卡。
-- [仿真框架、目标模型与执行平台](design-simulators.md)：52 张完整原图卡。
+- [仿真框架、目标模型与执行平台](design-simulators.md)：53 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [硬件资源与系统边界（续）](design-browse-structure-continued.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [协议状态（续）](design-browse-state-continued.md) · [读图练习](exercises.md)
 
@@ -1151,3 +1151,6 @@
 
 <a id="case-hyperrpcbench"></a>
 [case-hyperrpcbench](design-simulators.md#case-hyperrpcbench)
+
+<a id="case-archeval"></a>
+[case-archeval](design-simulators.md#case-archeval)

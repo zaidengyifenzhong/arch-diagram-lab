@@ -1048,3 +1048,98 @@ Llama-3.1-8B Mooncake Conversation trace replay。F12(a/b)共用wall-time尺度�
 **数据 → 画法：** 模型与原型采用相同策略、payload、资源、观测量和到达条件；同时报告校准数据和误差定义。 对读 [机制图](design-simulators.md#case-hyperrpcbench)。
 
 </details>
+
+<a id="archeval-f5"></a>
+## 原图卡：ArchEval F5：每任务三次运行的基线胜负
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![逐任务逐agent的三次运行符号矩阵，胜两级基线与错误分开](../experimental/assets/arxiv-2026-archeval-F5.png)](../experimental/assets/arxiv-2026-archeval-F5.png)
+
+**F5，物理 p7，arXiv:2612.21142v1 (2026-12-13), 14 physical pages，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-archeval.md#archeval-f5) · [原文](https://arxiv.org/pdf/2612.21142v1#page=7)。
+
+**先看图：** 实心、半实心、空心与红叉分别计入哪个分母？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1 六个agent×15任务×3 runs；本图仅12个有improved baseline的任务，实心超改进、半实心仅超已发表、空心两者未超、红叉不正确。Joint BP/BTB/LLC无published baseline，只计improved的胜负。任务按每run击败基线数排序，不能按行序解释复杂度或当所有15任务的正确率。
+
+**数据 → 画法：** 小重复次数用一run一符号展示原始离散结果；基线缺失和错误各自编码，不只展示总体平均。 对读 [机制图](design-simulators.md#case-archeval)。
+
+</details>
+
+<a id="archeval-f6"></a>
+## 原图卡：ArchEval F6：正确运行的两基线归一化热图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![11个同时有两种基线任务的agent正确运行中位成绩，色深、红叉与粗体最佳标记](../experimental/assets/arxiv-2026-archeval-F6.png)](../experimental/assets/arxiv-2026-archeval-F6.png)
+
+**F6，物理 p7，arXiv:2612.21142v1 (2026-12-13), 14 physical pages，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-archeval.md#archeval-f6) · [原文](https://arxiv.org/pdf/2612.21142v1#page=7)。
+
+**先看图：** 负值代表任务没有正确的运行吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1：0=最强published，1=最强improved，以正确运行的中位数绘制；小于0仍可能正确，只是弱于已发表。叉号无正确运行，粗体是行最优1%内；基线接近可使比值极大或极小，不能跨任务线性平均成通用加速。论文60个非空成绩中的27个≥1、12个<0，其余21个在二者之间。
+
+**数据 → 画法：** 数值与颜色同时编码，特殊状态单独标注；以同一行两基线归一化，避免误用跨任务数值尺度。 对读 [机制图](design-simulators.md#case-archeval)。
+
+</details>
+
+<a id="archeval-f10"></a>
+## 原图卡：ArchEval F10：真实执行时间线与阶段比例
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![CUDA Model Suite首run的阶段轨迹、局部15分钟放大与多run平均100%比例条](../experimental/assets/arxiv-2026-archeval-F10.png)](../experimental/assets/arxiv-2026-archeval-F10.png)
+
+**F10，物理 p9，arXiv:2612.21142v1 (2026-12-13), 14 physical pages，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-archeval.md#archeval-f10) · [原文](https://arxiv.org/pdf/2612.21142v1#page=9)。
+
+**先看图：** 左边总时长与右边比例是一一对应吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3：左CUDA Model Suite每agent run1的小时轴与GPT-6.1 Sol最初15min局部，三角是workload characterization事件；右每agent5任务15次的平均时间份额（Argon/Carbon各14），等待后台模拟计入查询。自动分类与285个人工标注约80%一致；平均比例不能乘左侧某个run的总时长得右边绝对值。
+
+**数据 → 画法：** 左时间线看单run行为，右百分比看聚合构成；放大框明确分钟轴和原窗口，说明类别与分类误差。 对读 [机制图](design-simulators.md#case-archeval)。
+
+</details>
+
+<a id="archeval-f11"></a>
+## 原图卡：ArchEval F11：开发集查询数与最佳设计进度
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两任务各agent中位run的log查询轴分段条，颜色为最佳设计所处基线区间](../experimental/assets/arxiv-2026-archeval-F11.png)](../experimental/assets/arxiv-2026-archeval-F11.png)
+
+**F11，物理 p9，arXiv:2612.21142v1 (2026-12-13), 14 physical pages，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-archeval.md#archeval-f11) · [原文](https://arxiv.org/pdf/2612.21142v1#page=9)。
+
+**先看图：** 每个颜色段的像素面积就是查询次数吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3：每条为开发工作负载上的中位run，条终点标中位查询数，分段颜色为截至查询得到的median best-so-far相对两基线的区间。log轴段宽不是线性查询数或时长；只有Accelerator DSE和DRAM Scheduler在所有开发负载记录两种基线，不能解释为held-out胜率。
+
+**数据 → 画法：** 跨数量级累积进度用log轴，颜色图例表达状态，标终点实际次数；开发与评估数据须分开。 对读 [机制图](design-simulators.md#case-archeval)。
+
+</details>
+
+<a id="archeval-f12"></a>
+## 原图卡：ArchEval F12：设计流程提示消融与预测误差
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三任务两种prompt的best-so-far阶梯曲线，与设计流程提示下各次预测相对误差散点/中位趋势](../experimental/assets/arxiv-2026-archeval-F12.png)](../experimental/assets/arxiv-2026-archeval-F12.png)
+
+**F12，物理 p10，arXiv:2612.21142v1 (2026-12-13), 14 physical pages，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-archeval.md#archeval-f12) · [原文](https://arxiv.org/pdf/2612.21142v1#page=10)。
+
+**先看图：** 改写prompt后少查询是否总能提升held-out score？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.4.1：GPT-6.1 Sol三次运行/每prompt，在开发集按最强基线做分数比；左横轴log query，显示median最终分数与次数，右为每个预测相对于实测工具结果误差及中位数。查询减少但设计分数有升有降；Table6给held-out测试，不能从开发集阶梯直接推held-out胜率。该图不代表所有agent或当前费用。
+
+**数据 → 画法：** 同任务/模型/预算保留默认与修改提示两线；绝对查询数、最优成绩、预测误差与最终held-out得分分别记录。 对读 [机制图](design-simulators.md#case-archeval)。
+
+</details>

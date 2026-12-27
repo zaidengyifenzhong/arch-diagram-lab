@@ -14075,6 +14075,177 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§V-C用原型测得的调度、取消、启动延迟填入更新模型，重跑同一payload stream；到达间隔覆盖1–8µs。正文报告全程序/类型/竞争情况下平均周转差<17%，并非各点误差棒、P99准确率或独立硬件验证；面板依然有不同×10⁵/×10⁴刻度，且图例颜色发生改变（F13 CPU为粉、ULTD为灰，F14 CPU为棕、ULTD为粉，RAND未绘出）；必须按策略名匹配。与F10理想双加速器10000样本不能直接逐点对齐。"
+    },
+    {
+      "id": "arxiv-2026-archeval-f2",
+      "source_id": "arxiv-2026-archeval",
+      "figure": "F2",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-archeval-F2.png",
+      "sha256": "de64bbca2bf66b877c47cc547c959be60766d64cfc913c23aa5e544a2ea90b14",
+      "width": 1458,
+      "height": 918,
+      "crop_box_pdf_points": [
+        52,
+        319,
+        295,
+        472
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2：灰段手工构建用两种估计法（写作/审查价格及已发表基准构建工作量比例），范围为低高估计、数字是中心值；蓝色来自实际任务作者时间。点图的代码基准计数范围不完全相同，SWE-bench等只部分相同规则。对数轴不可从像素长度线性相减；不是随机对照耗时或每任务精确倍率。"
+    },
+    {
+      "id": "arxiv-2026-archeval-f5",
+      "source_id": "arxiv-2026-archeval",
+      "figure": "F5",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-archeval-F5.png",
+      "sha256": "11386100dfb0dac8313d54a2a566ccea15ba3df0c17fdd6026e65258551ca351",
+      "width": 1428,
+      "height": 900,
+      "crop_box_pdf_points": [
+        58,
+        265,
+        296,
+        415
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1 六个agent×15任务×3 runs；本图仅12个有improved baseline的任务，实心超改进、半实心仅超已发表、空心两者未超、红叉不正确。Joint BP/BTB/LLC无published baseline，只计improved的胜负。任务按每run击败基线数排序，不能按行序解释复杂度或当所有15任务的正确率。"
+    },
+    {
+      "id": "arxiv-2026-archeval-f6",
+      "source_id": "arxiv-2026-archeval",
+      "figure": "F6",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-archeval-F6.png",
+      "sha256": "c54f09ce3118a54606cf593a41a64d28407d5ea45e9b4972e6c04062ed6d2084",
+      "width": 1446,
+      "height": 852,
+      "crop_box_pdf_points": [
+        318,
+        265,
+        559,
+        407
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1：0=最强published，1=最强improved，以正确运行的中位数绘制；小于0仍可能正确，只是弱于已发表。叉号无正确运行，粗体是行最优1%内；基线接近可使比值极大或极小，不能跨任务线性平均成通用加速。论文60个非空成绩中的27个≥1、12个<0，其余21个在二者之间。"
+    },
+    {
+      "id": "arxiv-2026-archeval-f7",
+      "source_id": "arxiv-2026-archeval",
+      "figure": "F7",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-archeval-F7.png",
+      "sha256": "934c523a51632b7915292a6e76862835894455fc37fac689a9833fcaba67c4a9",
+      "width": 1470,
+      "height": 930,
+      "crop_box_pdf_points": [
+        51,
+        84,
+        296,
+        239
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1 和Table5：每点一个agent，虚线连接未被同时更便宜且更优的点；pairwise win rate按同任务配对、每任务等权，<1%差视为tie计半胜；Beat-Improved限12个任务且无此tie margin。美元成本取论文规定价格，部分模型用第三方list price，且运行时间/工具版本不一致；不是现在的套餐消费报价。"
+    },
+    {
+      "id": "arxiv-2026-archeval-f8",
+      "source_id": "arxiv-2026-archeval",
+      "figure": "F8",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-archeval-F8.png",
+      "sha256": "813f36ad612425267ae076ad171a2a157ee5f9172da20771ad64d457d7ae15dc",
+      "width": 1464,
+      "height": 624,
+      "crop_box_pdf_points": [
+        52,
+        302,
+        296,
+        406
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "12个有improved baseline的任务，每点一个任务；每run击败改进计2、仅已发表计1、其他0，无published的Joint BP/BTB/LLC只0或2。代码行包括grader与baselines；论文Spearman −0.65/−0.69，区间−0.91至−0.08、−0.93至−0.19。拟合95%带不是个别任务预测、也非因果或模型普遍规律。"
+    },
+    {
+      "id": "arxiv-2026-archeval-f9",
+      "source_id": "arxiv-2026-archeval",
+      "figure": "F9",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-archeval-F9.png",
+      "sha256": "edda45cb70b8aa0f77d8dee5f81ffdce46f19ed2b14d73f170a4773f2b7c1a09",
+      "width": 1464,
+      "height": 570,
+      "crop_box_pdf_points": [
+        315,
+        84,
+        559,
+        179
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2 across drafts：152个漏洞分类为110 infrastructure和42 architecture；114在任何agent使用之前关闭、17试运行后关闭、21最终仍开放，其中4在评估中有使用记录、17未找到使用。这里计漏洞而非run；正文9/270 runs命中4项，不能将9与4相加，未找到不证明绝无使用。"
+    },
+    {
+      "id": "arxiv-2026-archeval-f10",
+      "source_id": "arxiv-2026-archeval",
+      "figure": "F10",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-archeval-F10.png",
+      "sha256": "424623fc595727657ac67db8c1cf094718aa58e5968c6fe70383ab71bfb24542",
+      "width": 3042,
+      "height": 1128,
+      "crop_box_pdf_points": [
+        52,
+        85,
+        559,
+        273
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3：左CUDA Model Suite每agent run1的小时轴与GPT-6.1 Sol最初15min局部，三角是workload characterization事件；右每agent5任务15次的平均时间份额（Argon/Carbon各14），等待后台模拟计入查询。自动分类与285个人工标注约80%一致；平均比例不能乘左侧某个run的总时长得右边绝对值。"
+    },
+    {
+      "id": "arxiv-2026-archeval-f11",
+      "source_id": "arxiv-2026-archeval",
+      "figure": "F11",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-archeval-F11.png",
+      "sha256": "13b568916796314fd3c0eaf78d76a25f84b2bc6c1bcd7f73cbaffb06612ae413",
+      "width": 1464,
+      "height": 924,
+      "crop_box_pdf_points": [
+        315,
+        330,
+        559,
+        484
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3：每条为开发工作负载上的中位run，条终点标中位查询数，分段颜色为截至查询得到的median best-so-far相对两基线的区间。log轴段宽不是线性查询数或时长；只有Accelerator DSE和DRAM Scheduler在所有开发负载记录两种基线，不能解释为held-out胜率。"
+    },
+    {
+      "id": "arxiv-2026-archeval-f12",
+      "source_id": "arxiv-2026-archeval",
+      "figure": "F12",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-archeval-F12.png",
+      "sha256": "613f3efa7cae5b17b9fabbb61bb1a0b5f0ac4520e963f73318e35cd934f80289",
+      "width": 1470,
+      "height": 1224,
+      "crop_box_pdf_points": [
+        315,
+        254,
+        560,
+        458
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.4.1：GPT-6.1 Sol三次运行/每prompt，在开发集按最强基线做分数比；左横轴log query，显示median最终分数与次数，右为每个预测相对于实测工具结果误差及中位数。查询减少但设计分数有升有降；Table6给held-out测试，不能从开发集阶梯直接推held-out胜率。该图不代表所有agent或当前费用。"
     }
   ],
   "sources": {
@@ -16433,6 +16604,42 @@
       "bytes": 649322,
       "sha256": "651e2777f0d30b48075a36ff8abd8ca115bc80854af3a7da04c2b6524c278a22",
       "license_evidence": "Exact arXiv v1 page CC BY 4.0; F5/F6/F9/F10/F13/F14 inspected; references describe workload or evaluation platforms, no separately attributed figure or license exception.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-archeval": {
+      "title": "Evaluating AI Agents on Open-Ended Computer Architecture Design",
+      "authors": [
+        "Chenyu Wang",
+        "Zishen Wan",
+        "Andrew Cheng",
+        "Minxing Chu",
+        "Steven Dillmann",
+        "Haebin Do",
+        "Varun Gohil",
+        "Haiyue Ma",
+        "Jeffrey Ma",
+        "Shvetank Prakash",
+        "Zhenting Qi",
+        "Jiahe Shi",
+        "Genhao Zhang",
+        "Yichong Zhang",
+        "Yiwei Zhao",
+        "David Brooks",
+        "Gu-Yeon Wei",
+        "Abraham Gonzalez",
+        "Akanksha Jain",
+        "Parthasarathy Ranganathan",
+        "Yilun Du",
+        "Vijay Janapa Reddi"
+      ],
+      "version": "arXiv:2612.21142v1 (2026-12-13), 14 physical pages",
+      "doi": "10.48550/arXiv.2612.21142",
+      "url": "https://arxiv.org/pdf/2612.21142v1",
+      "bytes": 2122410,
+      "sha256": "d9cdadcf1d12ed64270a07b95e5c0dccc99915b27851304b47aaa83d01ad2024",
+      "license_evidence": "Exact arXiv v1 abstract page CC BY 4.0; all nine quantitative figures and captions inspected; no separate third-party figure attribution or license exception. The model names are reported as in source.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

@@ -1198,3 +1198,79 @@ F12(a) 标为 FP8 weights and KV cache，虚线分隔 kernels 与 steps；(b) �
 **数据 → 画法：** 跨平台并列分布图若刻度不同，将倍率显著标注；不能按视觉柱高推跨平台speedup。 对读 [机制图](design-simulators.md#case-hyperrpcbench)。
 
 </details>
+
+<a id="archeval-f2"></a>
+## 原图卡：ArchEval F2：任务代码规模与人时估计
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![多基准任务代码行数的对数点图，人工工时估计和工具辅助实测工时范围](../experimental/assets/arxiv-2026-archeval-F2.png)](../experimental/assets/arxiv-2026-archeval-F2.png)
+
+**F2，物理 p3，arXiv:2612.21142v1 (2026-12-13), 14 physical pages，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-archeval.md#archeval-f2) · [原文](https://arxiv.org/pdf/2612.21142v1#page=3)。
+
+**先看图：** 174–401h和3–13h是同一任务的配对计时吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2：灰段手工构建用两种估计法（写作/审查价格及已发表基准构建工作量比例），范围为低高估计、数字是中心值；蓝色来自实际任务作者时间。点图的代码基准计数范围不完全相同，SWE-bench等只部分相同规则。对数轴不可从像素长度线性相减；不是随机对照耗时或每任务精确倍率。
+
+**数据 → 画法：** 估计与实测用不同标记，并列分面展示规模与成本；明确统计方法、轴尺度及不同计数覆盖。 对读 [机制图](design-simulators.md#case-archeval)。
+
+</details>
+
+<a id="archeval-f7"></a>
+## 原图卡：ArchEval F7：费用和成绩的Pareto前沿
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![6面板比较每run小时、token、USD与pairwise win rate/Beat-Improved](../experimental/assets/arxiv-2026-archeval-F7.png)](../experimental/assets/arxiv-2026-archeval-F7.png)
+
+**F7，物理 p8，arXiv:2612.21142v1 (2026-12-13), 14 physical pages，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-archeval.md#archeval-f7) · [原文](https://arxiv.org/pdf/2612.21142v1#page=8)。
+
+**先看图：** 成本最低的agent一定在所有前沿上吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1 和Table5：每点一个agent，虚线连接未被同时更便宜且更优的点；pairwise win rate按同任务配对、每任务等权，<1%差视为tie计半胜；Beat-Improved限12个任务且无此tie margin。美元成本取论文规定价格，部分模型用第三方list price，且运行时间/工具版本不一致；不是现在的套餐消费报价。
+
+**数据 → 画法：** 不同成本单位分面共用成绩轴，前沿定义写清，注明价格基准时间、任务分母和是否比较相同agent集合。 对读 [机制图](design-simulators.md#case-archeval)。
+
+</details>
+
+<a id="archeval-f8"></a>
+## 原图卡：ArchEval F8：任务规模与成绩相关性
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![任务说明词数和代码行数对baseline beaten的散点、最小二乘拟合与95%带](../experimental/assets/arxiv-2026-archeval-F8.png)](../experimental/assets/arxiv-2026-archeval-F8.png)
+
+**F8，物理 p8，arXiv:2612.21142v1 (2026-12-13), 14 physical pages，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-archeval.md#archeval-f8) · [原文](https://arxiv.org/pdf/2612.21142v1#page=8)。
+
+**先看图：** 拟合带是否意味着增大代码量一定导致失败？
+
+<details><summary>核对答案与选图建议</summary>
+
+12个有improved baseline的任务，每点一个任务；每run击败改进计2、仅已发表计1、其他0，无published的Joint BP/BTB/LLC只0或2。代码行包括grader与baselines；论文Spearman −0.65/−0.69，区间−0.91至−0.08、−0.93至−0.19。拟合95%带不是个别任务预测、也非因果或模型普遍规律。
+
+**数据 → 画法：** 散点以真实任务为单位，log横轴与回归带区分秩相关统计；说明特殊打分分支。 对读 [机制图](design-simulators.md#case-archeval)。
+
+</details>
+
+<a id="archeval-f9"></a>
+## 原图卡：ArchEval F9：检查发现问题的去向流图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![152个问题划分infrastructure/architecture后关闭与保留的Sankey计数](../experimental/assets/arxiv-2026-archeval-F9.png)](../experimental/assets/arxiv-2026-archeval-F9.png)
+
+**F9，物理 p8，arXiv:2612.21142v1 (2026-12-13), 14 physical pages，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-archeval.md#archeval-f9) · [原文](https://arxiv.org/pdf/2612.21142v1#page=8)。
+
+**先看图：** 152条带代表152个任务或152次agent运行吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2 across drafts：152个漏洞分类为110 infrastructure和42 architecture；114在任何agent使用之前关闭、17试运行后关闭、21最终仍开放，其中4在评估中有使用记录、17未找到使用。这里计漏洞而非run；正文9/270 runs命中4项，不能将9与4相加，未找到不证明绝无使用。
+
+**数据 → 画法：** 对离散对象去向用Sankey并写每层计数，明确最后分流是上层子集而不是新的样本。 对读 [机制图](design-simulators.md#case-archeval)。
+
+</details>

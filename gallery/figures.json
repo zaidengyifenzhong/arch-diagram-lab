@@ -11884,6 +11884,30 @@
       "alt_text": "四条主线程与预生成worker的生命周期及中断后重做",
       "source_note": "§V-A 图中pre-spawned thread负责可取消CPU工作，(c)正常信号完成，(d)中断并在主线程上模拟加速器重做；(a)(b)仅主线程。线程行不是物理核拓扑；框长不表实测时间。面板内部解释说明不同条件；F13/F14才给平均周转对照。",
       "paper_notice": "精确版本14张编号图全部收录，8张非实验、6张实验。FireSim的目标SoC、AWS EC2 x86测量、理想调度模型和x86模拟加速器原型是不同层次；不是一套物理异构系统。"
+    },
+    {
+      "id": "arxiv-2026-archeval-F4-a6b6218cdbd8879c",
+      "asset": "assets/arxiv-2026-archeval-F4-a6b6218cdbd8879c.png",
+      "paper_id": "arxiv-2026-archeval",
+      "paper_short": "ArchEval",
+      "paper_title": "Evaluating AI Agents on Open-Ended Computer Architecture Design",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "基准任务贡献与审查工作流",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 1464,
+      "height": 594,
+      "source_url": "https://arxiv.org/pdf/2612.21142v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.21142v1#page=6",
+      "source_version": "arXiv:2612.21142v1 (2026-12-13), 14 physical pages",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Chenyu Wang、Zishen Wan、Andrew Cheng、Minxing Chu、Steven Dillmann、Haebin Do、Varun Gohil、Haiyue Ma、Jeffrey Ma、Shvetank Prakash、Zhenting Qi、Jiahe Shi、Genhao Zhang、Yichong Zhang、Yiwei Zhao、David Brooks、Gu-Yeon Wei、Abraham Gonzalez、Akanksha Jain、Parthasarathy Ranganathan、Yilun Du、Vijay Janapa Reddi. Evaluating AI Agents on Open-Ended Computer Architecture Design. arXiv:2612.21142v1 (2026-12-13), 14 physical pages. DOI: https://doi.org/10.48550/arXiv.2612.21142. Source: https://arxiv.org/pdf/2612.21142v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.21142v1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "多位任务作者提供五种元素、coding agents、checks、GitHub PR、maintainer复核与基准集合",
+      "source_note": "Fig.4 与§5：贡献包含 specification、tools、workloads、baselines、design grader 等元素，工程实现经检查后由maintainer审查PR；红色changes requested返回作者，任务只有通过检查并合并才进入基准。图示的是任务构建过程，不是运行某个模拟器的硬件拓扑，也不是证明所有任务不存在遗漏。 图中 GitHub 标志仅用于标识原图的PR服务，单独商标权利不因论文CC许可转移。",
+      "paper_notice": "精确版本12张编号图：F1/F3混合整图仅提供来源页链接；F4非实验，F2/F5–F12九张定量图。不是本仓库执行的模型评估或排行榜，模型名称及结果仅描述论文在该版本中的实验。"
     }
   ],
   "paper_objects": [
@@ -12516,6 +12540,11 @@
       "paper_id": "arxiv-2026-rpc-accel-sched",
       "object_group": "运行时与调度系统",
       "specific_object": "RPC组件专用加速器调度、代表负载和运行时建模"
+    },
+    {
+      "paper_id": "arxiv-2026-archeval",
+      "object_group": "程序与网络分析、测试、追踪工具",
+      "specific_object": "体系结构设计任务的评估基准、约束验证和工具查询测量"
     }
   ],
   "reading_guides": [
@@ -17432,7 +17461,24 @@
           "url": "https://arxiv.org/pdf/2612.20499v1#page=9"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-archeval",
+      "primary_object": "程序与网络分析、测试、追踪工具",
+      "specific_object": "体系结构设计任务的评估基准、约束验证和工具查询测量",
+      "conditional_design_advice": "设计基准论文需要区分任务定义、工具/目标硬件、验证流程以及结果。F4是贡献工作流，F1/F3中定量面板不应误收为全部非实验；F5–F12的分母和基线不能混用。",
+      "this_paper_figure_sequence": "F1 混合总览→F2任务规模→F3混合检查/sidecar→F4贡献审查→F5/F6任务成绩→F7/F8成本与规模→F9检查流向→F10/F11过程日志→F12提示消融与预测误差。",
+      "source_ambiguity_or_scope": "精确版本12张编号图：F1/F3混合整图仅提供来源页链接；F4非实验，F2/F5–F12九张定量图。不是本仓库执行的模型评估或排行榜，模型名称及结果仅描述论文在该版本中的实验。",
+      "source_examples": [
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://arxiv.org/pdf/2612.21142v1#page=6"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录126篇论文的522个非实验图示条目（519个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench 共80篇／290条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录127篇论文的523个非实验图示条目（520个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval 共81篇／291条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
