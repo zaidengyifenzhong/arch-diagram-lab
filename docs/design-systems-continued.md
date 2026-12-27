@@ -646,7 +646,7 @@ F1机制图描述leader收集完整pseudo-gradient，F2/F3把实验资源配置�
 <a id="case-moe-suika"></a>
 ## 173. MoE-Suika：压缩残差驻留与原生权重恢复的系统边界
 
-[F1动机](https://arxiv.org/pdf/2612.32217v1#page=1)和[F6位域/解码示例](https://arxiv.org/pdf/2612.32217v1#page=5)混合了设计与量化bpw结果，暂留原文链接。F5拆分GPU/CPU边界，F8聚焦KV状态推进；[实验轨](../experimental/credits-arxiv-2026-moe-suika.md)已收录F2–F4/F7/F9，F10–F16后续整理。
+[F1动机](https://arxiv.org/pdf/2612.32217v1#page=1)和[F6位域/解码示例](https://arxiv.org/pdf/2612.32217v1#page=5)混合了设计与量化bpw结果，暂留原文链接。F5拆分GPU/CPU边界，F8聚焦KV状态推进；[实验轨](../experimental/credits-arxiv-2026-moe-suika.md)已收录F2–F4/F7/F9–F16。
 
 ### F5：条件专家卸载的CPU/GPU系统架构
 

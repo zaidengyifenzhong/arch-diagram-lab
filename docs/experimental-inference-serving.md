@@ -553,3 +553,136 @@ Appendix N.3：上下文池不同且random来自sibling campaign；纵轴范围�
 **数据 → 画法：** 九宫格按硬件与模型分面，统一配色、标真实资源预算、聚合公式和每面板最快对照；避免把最大倍数泛化。 对读 [机制图](design-systems-continued.md#case-moe-suika)。
 
 </details>
+
+<a id="moesuika-f10"></a>
+## 原图卡：MoE-Suika F10：H2D流量比例与按需cache命中率
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![同六配置两面板，H2D是Specter百分比，标注DFloat11相对减少/命中率pp](../experimental/assets/arxiv-2026-moe-suika-F10.png)](../experimental/assets/arxiv-2026-moe-suika-F10.png)
+
+**F10，物理 p9，arXiv 2612.32217v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-moe-suika.md#moesuika-f10) · [原文](https://arxiv.org/pdf/2612.32217v1#page=9)。
+
+**先看图：** 上图27%与下图+2.4pp能否加总？Mixtral缺的柱是否等于0？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3：同A100 runtime固定路由lookahead、verification、LRU、prefetch；上图每committed token专家H2D bytes归一到Specter100，标注compact相对DFloat11的27–54%下降，并非与Specter的百分点差。下图按需命中率绝对百分比，标注compact较DFloat11增益pp（Qwen3 32GiB 4K +16.3pp）。Mixtral32GiB所有布局<0.2%而省略；DS/Mix未画parallel，不能当作零。F7单miss payload下降不是每token总H2D，一并受命中率影响。
+
+**数据 → 画法：** 分面显示流量与命中率，标归一baseline和增益分母，缺失/省略与零区分。 对读 [架构机制](design-systems-continued.md#case-moe-suika)。
+
+</details>
+
+<a id="moesuika-f11"></a>
+## 原图卡：MoE-Suika F11：GPU显存预算与PCIe条件下的布局选择
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三分面绝对吞吐tok/s，固定layout线与startup-selected菱形](../experimental/assets/arxiv-2026-moe-suika-F11.png)](../experimental/assets/arxiv-2026-moe-suika-F11.png)
+
+**F11，物理 p10，arXiv 2612.32217v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-moe-suika.md#moesuika-f11) · [原文](https://arxiv.org/pdf/2612.32217v1#page=10)。
+
+**先看图：** 减少10GiB箭头是否表示每个配置显存都缩小？菱形是不是纯模型预测？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.4：各面板固定GPU/PCIe试不同cap、同cap比较固定layout；Gen4×4时compact在22–32GiB领先；全Gen5×16和A100在高cap parallel更优，32GiB RTX5090比compact高17.4%。−10GiB箭头对比22GiB MoE-Suika和32GiB uncompressed Specter吞吐，非同配置显存改变量。后两面板7个蓝菱形为live startup选择后实测，距两固定布局较快者不超1.1%；A100还有40GiB点，各面板y轴截断范围不同。
+
+**数据 → 画法：** 在预算扫描图上明确横向等吞吐对照与纵向同预算比较；真实自动选择点与固定策略分样式。 对读 [架构机制](design-systems-continued.md#case-moe-suika)。
+
+</details>
+
+<a id="moesuika-f12"></a>
+## 原图卡：MoE-Suika F12：启动评分阈值与实际赢家
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![x对数startup score，y compact/parallel throughput，阈值与分区](../experimental/assets/arxiv-2026-moe-suika-F12.png)](../experimental/assets/arxiv-2026-moe-suika-F12.png)
+
+**F12，物理 p10，arXiv 2612.32217v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-moe-suika.md#moesuika-f12) · [原文](https://arxiv.org/pdf/2612.32217v1#page=10)。
+
+**先看图：** 0/11错误意味着所有新模型都能100%选择正确吗？两个阈值线的含义相同吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.4 Eq(6–7)/§5.4：Rio=(1−估计hit率)×compact平均payload/(PCIe带宽×compact restore latency)，估计miss传输时间/恢复时间的无量纲比；x≥1选compact（非拟合回归），y≥1表示测得compact不慢。11个Qwen3部署落在一致象限，τ∈[.88,1.30]这些观测选择相同，不是普适阈值置信区间、独立验证集或新模型保证。F11七个live点距固定赢家≤1.1%是另一统计量。
+
+**数据 → 画法：** 决策分数对实际收益用散点、水平/垂直阈值及正确/错误区域，报告样本数与阈值敏感范围，不把样本命中率泛化。 对读 [架构机制](design-systems-continued.md#case-moe-suika)。
+
+</details>
+
+<a id="moesuika-f13"></a>
+## 原图卡：MoE-Suika F13：Nsight解码窗口的四种互斥状态
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![每布局100%堆叠，H2D only、H2D+kernel、kernel only、neither](../experimental/assets/arxiv-2026-moe-suika-F13.png)](../experimental/assets/arxiv-2026-moe-suika-F13.png)
+
+**F13，物理 p10，arXiv 2612.32217v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-moe-suika.md#moesuika-f13) · [原文](https://arxiv.org/pdf/2612.32217v1#page=10)。
+
+**先看图：** compact的kernel only 51.7%比parallel 38.0%高，能说GPU kernel绝对时间多13.7ms吗？Neither就是CPU空闲吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.4/F13：各条归一到各自Nsight捕获decode窗口，DFloat11 H2D-only13.5%、overlap14.5%、kernel-only36.0%、neither36.0%；compact H2D-only4.8%、kernel-only51.7%，parallel kernel-only38.0%。share差13.7pp不是绝对毫秒；H2D+kernel重叠只计一个区间，不能相加两类再称总时长；neither只表示没有记录kernel或H2D，不能判定CPU空闲或GPU无其他工作。
+
+**数据 → 画法：** 将时间线按互斥活动状态归一，明确窗口长度与重叠计数；若要解释绝对耗时需另列原始时间。 对读 [架构机制](design-systems-continued.md#case-moe-suika)。
+
+</details>
+
+<a id="moesuika-f14"></a>
+## 原图卡：MoE-Suika F14：长上下文容量下降导致layout反转
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![4K–32K相对DF11吞吐和每token H2D GiB分面](../experimental/assets/arxiv-2026-moe-suika-F14.png)](../experimental/assets/arxiv-2026-moe-suika-F14.png)
+
+**F14，物理 p11，arXiv 2612.32217v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-moe-suika.md#moesuika-f14) · [原文](https://arxiv.org/pdf/2612.32217v1#page=11)。
+
+**先看图：** 为何32K compact流量相对DF11少30%，比4K少53%反而更适合compact？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.5/F2：同RTX5090/32GiB和matched expert-pool budgets，compact slots2423→423，demand hit70.8→12.5%。4K parallel1.19× vs compact1.11×；8K趋近，16–32K compact领先18.1–20.8%（相对parallel），吞吐相对DF11的1.41×/1.39×/1.33×另一分母，配对95%CI。DF11 traffic2.8→59.8GiB/committed token，32K compact少18.1GiB/tok（较parallel少8.8），即使比例下降，绝对miss流量仍大；两面板都非cache hit率。
+
+**数据 → 画法：** 统一横轴分面比相对吞吐与绝对流量；标分母、置信区间与容量约束，结合容量机制解释反转而不是相加百分比。 对读 [架构机制](design-systems-continued.md#case-moe-suika)。
+
+</details>
+
+<a id="moesuika-f15"></a>
+## 原图卡：MoE-Suika F15：C++单请求消融与多请求并发
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![上四预算/链路配置的stock BF16、+Demand、+Shared-Q4，下两GPU aggregate吞吐B扫描](../experimental/assets/arxiv-2026-moe-suika-F15.png)](../experimental/assets/arxiv-2026-moe-suika-F15.png)
+
+**F15，物理 p11，arXiv 2612.32217v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-moe-suika.md#moesuika-f15) · [原文](https://arxiv.org/pdf/2612.32217v1#page=11)。
+
+**先看图：** 上图1.68×能否直接和下图1.27×比较？B=4 aggregate tok/s是每请求速度吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.5：上native C++/llama.cpp CLI单请求，+Demand条件压缩无lookahead，+Shared-Q4复用draft同时恢复与多步prefetch；相对stock四配置1.32–1.68×。下为32GiB multi-batch server harness，B=1/2/4同时请求，预分配KV与调度槽，B=4相对stock A100 1.14×/5090 1.27×。aggregate为所有请求合计，非单请求吞吐或延迟，上下不同harness和基线条件不可直接作差。
+
+**数据 → 画法：** 不同实验harness分面，显式区分单请求与aggregate吞吐、batch/并发以及各自的matched baseline。 对读 [架构机制](design-systems-continued.md#case-moe-suika)。
+
+</details>
+
+<a id="moesuika-f16"></a>
+## 原图卡：MoE-Suika F16：四GPU主机内存准入与C++吞吐扩展
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![上PyTorch主机RAM及失败，下面C++按(K,B)配对散点](../experimental/assets/arxiv-2026-moe-suika-F16.png)](../experimental/assets/arxiv-2026-moe-suika-F16.png)
+
+**F16，物理 p11，arXiv 2612.32217v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-moe-suika.md#moesuika-f16) · [原文](https://arxiv.org/pdf/2612.32217v1#page=11)。
+
+**先看图：** K=2 Specter失败而主机251GiB未耗尽，原因是什么？K=4 B=4能否当作单GPU→四GPU固定batch扩展？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.5：4 RTX4090，每worker24GiB设备预算、host251GiB、各自pin expert bank；Specter K2 NUMA局部准入失败、K4超总容量，叉非0GiB。compact K4峰149GiB vs DF11约198GiB少49GiB。下C++在共同measurement window计所有worker tokens，K=1/2/4且B=1为13.0/25.6/51.2 tok/s（约3.94×扩展）；K4 B4 67.8tok/s/stock41.3≈1.64×，同时改变B不是相同batch强扩展。上内存PyTorch，下吞吐native C++，不能直接算同运行的tok/s/GiB。
+
+**数据 → 画法：** 资源准入失败要标实际原因并留缺失值；吞吐用每配置成对比较，区分worker数量和每worker并发，跨backend指标不可直接相除。 对读 [架构机制](design-systems-continued.md#case-moe-suika)。
+
+</details>

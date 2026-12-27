@@ -229,3 +229,10 @@
 | MoE-Suika F4：PCIe链路宽度的速度反转与恢复中位延迟 | 用同GPU控制链路及微基准面板解释性能反转，明确各自单位与基线，不把局部加速倍数当全请求。 | [MoESuika F4](experimental-inference-serving.md#moesuika-f4) |
 | MoE-Suika F7：全专家bank序列化位数构成 | 堆叠位数对比序列化格式，注明计量边界、所有元数据与共享先验，另图区分压缩率/传输量/速度。 | [MoESuika F7](experimental-inference-serving.md#moesuika-f7) |
 | MoE-Suika F9：三GPU×三MoE完整请求吞吐 | 九宫格按硬件与模型分面，统一配色、标真实资源预算、聚合公式和每面板最快对照；避免把最大倍数泛化。 | [MoESuika F9](experimental-inference-serving.md#moesuika-f9) |
+| MoE-Suika F10：H2D流量比例与按需cache命中率 | 分面显示流量与命中率，标归一baseline和增益分母，缺失/省略与零区分。 | [MoESuika F10](experimental-inference-serving.md#moesuika-f10) |
+| MoE-Suika F11：GPU显存预算与PCIe条件下的布局选择 | 在预算扫描图上明确横向等吞吐对照与纵向同预算比较；真实自动选择点与固定策略分样式。 | [MoESuika F11](experimental-inference-serving.md#moesuika-f11) |
+| MoE-Suika F12：启动评分阈值与实际赢家 | 决策分数对实际收益用散点、水平/垂直阈值及正确/错误区域，报告样本数与阈值敏感范围，不把样本命中率泛化。 | [MoESuika F12](experimental-inference-serving.md#moesuika-f12) |
+| MoE-Suika F13：Nsight解码窗口的四种互斥状态 | 将时间线按互斥活动状态归一，明确窗口长度与重叠计数；若要解释绝对耗时需另列原始时间。 | [MoESuika F13](experimental-inference-serving.md#moesuika-f13) |
+| MoE-Suika F14：长上下文容量下降导致layout反转 | 统一横轴分面比相对吞吐与绝对流量；标分母、置信区间与容量约束，结合容量机制解释反转而不是相加百分比。 | [MoESuika F14](experimental-inference-serving.md#moesuika-f14) |
+| MoE-Suika F15：C++单请求消融与多请求并发 | 不同实验harness分面，显式区分单请求与aggregate吞吐、batch/并发以及各自的matched baseline。 | [MoESuika F15](experimental-inference-serving.md#moesuika-f15) |
+| MoE-Suika F16：四GPU主机内存准入与C++吞吐扩展 | 资源准入失败要标实际原因并留缺失值；吞吐用每配置成对比较，区分worker数量和每worker并发，跨backend指标不可直接相除。 | [MoESuika F16](experimental-inference-serving.md#moesuika-f16) |

@@ -8,7 +8,7 @@
 
 [F5](#f5) · [F8](#f8) · [实验轨](../../experimental/credits-arxiv-2026-moe-suika.md)。
 
-精确版本共16张图；本轮F5/F8设计、F2–F4/F7/F9实验。F1/F6混合型整图只提供原文；余下F10–F16尚未进入图库。lossless指条件sidecar与相匹配的live W4 Q/S可恢复目标原始位模式，不代表draft近似等于target。
+精确版本共16张图；F5/F8设计、F2–F4/F7/F9–F16实验共14张原图。F1/F6混合型整图只提供原文链接。lossless指条件sidecar与相匹配的live W4 Q/S可恢复目标原始位模式，不代表draft近似等于target。
 
 ## F5
 

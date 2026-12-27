@@ -16530,6 +16530,139 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.1–5.2：3个模型×RTX5090/4090/A100，五数据集GK/WT/HE/GP/C4；AVG=所有运行总committed tokens/总request wall time，含prefill+decode，排除加载/warmup，不是5柱简单平均。每面板标签均相对该面板最快baseline，可能不同；Mixtral RTX4090所有方法同一48GiB卡限32607MiB，非所有RTX4090本来32GiB。不同面板纵轴量程不同，不能直接比较柱高。"
+    },
+    {
+      "id": "arxiv-2026-moe-suika-f10",
+      "source_id": "arxiv-2026-moe-suika",
+      "figure": "F10",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-moe-suika-F10.png",
+      "sha256": "84b85b3d6639829102ea75990dfb784c835d4e8a59a7ca0fac3534bff0940ad4",
+      "width": 1452,
+      "height": 1188,
+      "crop_box_pdf_points": [
+        53,
+        72,
+        295,
+        270
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3：同A100 runtime固定路由lookahead、verification、LRU、prefetch；上图每committed token专家H2D bytes归一到Specter100，标注compact相对DFloat11的27–54%下降，并非与Specter的百分点差。下图按需命中率绝对百分比，标注compact较DFloat11增益pp（Qwen3 32GiB 4K +16.3pp）。Mixtral32GiB所有布局<0.2%而省略；DS/Mix未画parallel，不能当作零。F7单miss payload下降不是每token总H2D，一并受命中率影响。"
+    },
+    {
+      "id": "arxiv-2026-moe-suika-f11",
+      "source_id": "arxiv-2026-moe-suika",
+      "figure": "F11",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-moe-suika-F11.png",
+      "sha256": "a3c8b663c5908d8e4c258345be283c8e74351275d29da9873c6342e0c2a3ec05",
+      "width": 3036,
+      "height": 888,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        559,
+        218
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4：各面板固定GPU/PCIe试不同cap、同cap比较固定layout；Gen4×4时compact在22–32GiB领先；全Gen5×16和A100在高cap parallel更优，32GiB RTX5090比compact高17.4%。−10GiB箭头对比22GiB MoE-Suika和32GiB uncompressed Specter吞吐，非同配置显存改变量。后两面板7个蓝菱形为live startup选择后实测，距两固定布局较快者不超1.1%；A100还有40GiB点，各面板y轴截断范围不同。"
+    },
+    {
+      "id": "arxiv-2026-moe-suika-f12",
+      "source_id": "arxiv-2026-moe-suika",
+      "figure": "F12",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-moe-suika-F12.png",
+      "sha256": "5917d6ed87d1cec15edfc485c9831437d9feca96344cd485706e38b681579158",
+      "width": 1452,
+      "height": 888,
+      "crop_box_pdf_points": [
+        53,
+        235,
+        295,
+        383
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.4 Eq(6–7)/§5.4：Rio=(1−估计hit率)×compact平均payload/(PCIe带宽×compact restore latency)，估计miss传输时间/恢复时间的无量纲比；x≥1选compact（非拟合回归），y≥1表示测得compact不慢。11个Qwen3部署落在一致象限，τ∈[.88,1.30]这些观测选择相同，不是普适阈值置信区间、独立验证集或新模型保证。F11七个live点距固定赢家≤1.1%是另一统计量。"
+    },
+    {
+      "id": "arxiv-2026-moe-suika-f13",
+      "source_id": "arxiv-2026-moe-suika",
+      "figure": "F13",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-moe-suika-F13.png",
+      "sha256": "058476e5363eed2795f69d1b3728930b5b6334a4f3b0f60e82274da90dac2cb3",
+      "width": 1458,
+      "height": 552,
+      "crop_box_pdf_points": [
+        53,
+        426,
+        296,
+        518
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4/F13：各条归一到各自Nsight捕获decode窗口，DFloat11 H2D-only13.5%、overlap14.5%、kernel-only36.0%、neither36.0%；compact H2D-only4.8%、kernel-only51.7%，parallel kernel-only38.0%。share差13.7pp不是绝对毫秒；H2D+kernel重叠只计一个区间，不能相加两类再称总时长；neither只表示没有记录kernel或H2D，不能判定CPU空闲或GPU无其他工作。"
+    },
+    {
+      "id": "arxiv-2026-moe-suika-f14",
+      "source_id": "arxiv-2026-moe-suika",
+      "figure": "F14",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-moe-suika-F14.png",
+      "sha256": "58c4b57b3d2d546c4c318c0030eba5c2323fe5f7e2923e3f9d50d6a198416aaf",
+      "width": 1458,
+      "height": 1464,
+      "crop_box_pdf_points": [
+        53,
+        71,
+        296,
+        315
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.5/F2：同RTX5090/32GiB和matched expert-pool budgets，compact slots2423→423，demand hit70.8→12.5%。4K parallel1.19× vs compact1.11×；8K趋近，16–32K compact领先18.1–20.8%（相对parallel），吞吐相对DF11的1.41×/1.39×/1.33×另一分母，配对95%CI。DF11 traffic2.8→59.8GiB/committed token，32K compact少18.1GiB/tok（较parallel少8.8），即使比例下降，绝对miss流量仍大；两面板都非cache hit率。"
+    },
+    {
+      "id": "arxiv-2026-moe-suika-f15",
+      "source_id": "arxiv-2026-moe-suika",
+      "figure": "F15",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-moe-suika-F15.png",
+      "sha256": "9f0f089a7eba0bcab45a6ee8d4bcaee9e432cf9eaecaa5c1eaab54f4ec29d8df",
+      "width": 1452,
+      "height": 1224,
+      "crop_box_pdf_points": [
+        317,
+        71,
+        559,
+        275
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.5：上native C++/llama.cpp CLI单请求，+Demand条件压缩无lookahead，+Shared-Q4复用draft同时恢复与多步prefetch；相对stock四配置1.32–1.68×。下为32GiB multi-batch server harness，B=1/2/4同时请求，预分配KV与调度槽，B=4相对stock A100 1.14×/5090 1.27×。aggregate为所有请求合计，非单请求吞吐或延迟，上下不同harness和基线条件不可直接作差。"
+    },
+    {
+      "id": "arxiv-2026-moe-suika-f16",
+      "source_id": "arxiv-2026-moe-suika",
+      "figure": "F16",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-moe-suika-F16.png",
+      "sha256": "79a7b4a7d5507983f4718bc5ce28442f33092f2eb05e26deb02b118594984d2f",
+      "width": 1452,
+      "height": 1122,
+      "crop_box_pdf_points": [
+        317,
+        466,
+        559,
+        653
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.5：4 RTX4090，每worker24GiB设备预算、host251GiB、各自pin expert bank；Specter K2 NUMA局部准入失败、K4超总容量，叉非0GiB。compact K4峰149GiB vs DF11约198GiB少49GiB。下C++在共同measurement window计所有worker tokens，K=1/2/4且B=1为13.0/25.6/51.2 tok/s（约3.94×扩展）；K4 B4 67.8tok/s/stock41.3≈1.64×，同时改变B不是相同batch强扩展。上内存PyTorch，下吞吐native C++，不能直接算同运行的tok/s/GiB。"
     }
   ],
   "sources": {
@@ -19302,7 +19435,7 @@
       "url": "https://arxiv.org/pdf/2612.32217v1",
       "bytes": 1248224,
       "sha256": "75298c91ae9959e1ad3f88cfbab6879d5982a83285448f5352fdd8ceed3e5a5f",
-      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F2–F5,F7–F9 reviewed; F1/F6 mixed kept source-only and F10–F16 pending.",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F2–F5,F7–F16 reviewed; F1/F6 mixed kept source-only.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
