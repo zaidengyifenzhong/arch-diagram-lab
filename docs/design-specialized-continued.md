@@ -1004,3 +1004,66 @@ F1给出数学可行区间，F2/F3说明预测和精确验证，F4/F5/F6分别�
 **选图建议：** 输出数据结构图明确每段边界、共享通信介质及归并依赖，限定免原子的具体阶段。
 
 </details>
+
+<a id="case-fpga-tangent"></a>
+## 178. FPGATangent：从精度契约、位段到定点数据通路
+
+F1先定义误差契约，F2将输入映射成位段，F3画出实际LUT、加法、对齐、归一化、乘积以及输出选择。F4由作者明确改编自早期论文[17]，仅[链接原文p7](https://arxiv.org/pdf/2612.39113v1#page=7)。Table 1以表格给出post-fit资源/fmax/时钟周期，未将表重绘为实验图。
+
+### F1：浮点舍入契约与误差界示意
+
+[![数轴长刻度为浮点数，短刻度为中点，FR和CR箭头，ULP及even标记](../gallery/assets/arxiv-2026-fpga-tangent-F1-2d099cb4e43deb29.png)](../gallery/papers/arxiv-2026-fpga-tangent.md#f1)
+
+*样本外原图 · FPGATangent · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-fpga-tangent.md#f1) · [原文](https://arxiv.org/pdf/2612.39113v1#page=2)*
+
+**先看图：** 为什么图中同一个绿色输入对应两个FR方向，却只有一个CR方向？能否用箭头数量计算实际误差概率？
+
+<details><summary>核对答案与画法</summary>
+
+§2：CR为round-to-nearest，中点ties-to-even选偶significand，目标至多0.5 ulp；FR允许用包围精确结果的两相邻浮点值之一，误差至多1 ulp。箭头标允许结果而非分布或实验次数；图中ULP是局部间隔，不等于固定实数宽度。§3限定binary32输入范围，全范围还需要额外range reduction。
+
+**选图建议：** 机制论文先用数轴定义数值契约，分别标表示点、中点、方向与误差尺度；不要把许可分支画成统计概率。
+
+</details>
+
+### F2：36位定点输入分解示意
+
+[![由高到低c 9bit、a 9bit、b 18bit，固定小数点](../gallery/assets/arxiv-2026-fpga-tangent-F2-38c3a6644709aef0.png)](../gallery/papers/arxiv-2026-fpga-tangent.md#f2)
+
+*样本外原图 · FPGATangent · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-fpga-tangent.md#f2) · [原文](https://arxiv.org/pdf/2612.39113v1#page=3)*
+
+**先看图：** 9+9+18=36位是否说明算法直接输入36位IEEE浮点？为什么并不是三等长段？
+
+<details><summary>核对答案与画法</summary>
+
+§3、§4：binary32输入在小输入旁路之外的区间先转为36位定点；c[35:27]、a[26:18]、b[17:0]。c/a为两个9位查表索引，低18位很小（b<2^-17），采用tan(b)≈b。原IEEE输入仍为32位；位段长度来自近似精度和嵌入存储/算术映射，并非三次独立请求。
+
+**选图建议：** 明确位宽和高低位顺序，再将索引与数值余项绑定到下一张数据通路；避免把位段图当真实硬件总线时序。
+
+</details>
+
+### F3：固定点tangent数据通路及异常选择
+
+[![X输入，两个512×37 LUT，分子与分母分支、LZC/对齐、倒数和乘积、极点LUT及小输入旁路](../gallery/assets/arxiv-2026-fpga-tangent-F3-9abf527ba4fec259.png)](../gallery/papers/arxiv-2026-fpga-tangent.md#f3)
+
+*样本外原图 · FPGATangent · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-fpga-tangent.md#f3) · [原文](https://arxiv.org/pdf/2612.39113v1#page=5)*
+
+**先看图：** 图中LUT是输出完整浮点tangent吗？左右两条分支是否是必须依次完成的两个时钟阶段？
+
+<details><summary>核对答案与画法</summary>
+
+§4：36位切片后共享tan(a)+b，左分子C+S对齐/归一化，右分母1−CS归一化→倒数（512段PPA见§4.1）再与分子乘积，指数修正和舍入。小输入biased exp<115走原值旁路，距π/2前256 ulp走额外LUT，输出符号取X。图中两个LUT标512×37，正文tan(c)存储格式称34位；这是表字段与图示宽度差异，不把图的37位当精度证明。无寄存器周期标记，不可据垂直深度推出38 cycles。
+
+**选图建议：** 共享信号分叉明确数值格式和归一化方向，旁路、边界表和最终MUX一并画出；周期、fmax、精度另用验证与表格证据。
+
+</details>
+
+### 不画数据图的反例：何时表格比柱图更好
+
+**先看 [Table 1（物理 p8）](https://arxiv.org/pdf/2612.39113v1#page=8)：** split-range 28 cycles 是否同时意味着吞吐高于 37-cycle hard FP？厂商 tan(πx) 的 51 cycles 是否是同一输入契约？
+
+<details><summary>核对答案</summary>
+
+§5.1：同一 Agilex 7 目标、单 seed Quartus post-fit，hard FP 770.42 MHz、37 cycles，split-range 746.83 MHz、28 cycles，对应约48.0和37.5 ns。每拍接收一个输入的条件下，后者反而有更低的最大输入速率；两者同为9个物理DSP，split-range多116.9 ALMs与2个M20K。vendor tan(πx) 输入半圈为单位且含range reduction，前两者输入弧度、限制范围，不能当等价替换。§4.1约6万输入中误差最大距离为1与10个可表示步，样本最大值不是最坏界；§4.2 split-range 对105,451,483个正输入穷举的是算术模型，RTL仅82,810向量比对，不等于全输入RTL证明。路由频率、时钟周期、面积、误差保证有独立分母/条件，表格保留精确多指标，比用一个“综合性能”柱图更容易发现交叉取舍。
+
+</details>

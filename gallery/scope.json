@@ -588,7 +588,10 @@
     "arxiv-2026-mia-advisor-F4-0e28fd3d9694b227",
     "arxiv-2026-rampmeter-F2-f6051aab8e8e1a55",
     "arxiv-2026-rampmeter-F10-fed7a00920488a73",
-    "arxiv-2026-rampmeter-F15-09d4cf2f68cf7f0d"
+    "arxiv-2026-rampmeter-F15-09d4cf2f68cf7f0d",
+    "arxiv-2026-fpga-tangent-F1-2d099cb4e43deb29",
+    "arxiv-2026-fpga-tangent-F2-38c3a6644709aef0",
+    "arxiv-2026-fpga-tangent-F3-9abf527ba4fec259"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -627,9 +630,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 151,
-    "entries": 588,
-    "original_figure_entries": 585,
+    "papers": 152,
+    "entries": 591,
+    "original_figure_entries": 588,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1617,6 +1620,15 @@
         2,
         10,
         15
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-fpga-tangent",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2,
+        3
       ]
     }
   ]
