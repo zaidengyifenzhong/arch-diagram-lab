@@ -18468,6 +18468,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§3.3：(a)Ouro-2.6B prompt116→1501，mean step80.8→136.6ms，非固定token数整段latency。(b)Ouro-1.4B固定block预算每次只筛一个intermediate loop，MultiFieldQA full KV87.2%，loop1/2/3=86.2/89.4/88.3%；Qasper83.6%对82.2/87.3/75.6%，非任务F1分数。(c)retrieval task fixed early-window相对full KV，1.4/1.8/2.6B每步降20.2/17.4/18.7%，总decode降13.7/3.2/10.9%；reject增加steps抵消部分收益。(d)8 Elite，idle6.69s、60ms周期6.64s、持续reordering8.40s，仅对应测试间隔和任务，不能断言GPU永不竞争。"
+    },
+    {
+      "id": "arxiv-2026-loop-xpu-f11",
+      "source_id": "arxiv-2026-loop-xpu",
+      "figure": "F11",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-loop-xpu-F11.png",
+      "sha256": "d0abffa281ac137f19d10d9194b8c4b69957cab1fdd81c9ab7a6a72550896919",
+      "width": 3036,
+      "height": 1368,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        559,
+        298
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1/6.2：每设备、模型、任务独立归一到同组OpenCL GPU TPOT=1，越低越好，不能比较两芯片absolute速度。GSM8K/MBPP/CNN-DailyMail用Full（全上下文）；LongBench用Sparse（早loop近似）。Full前三任务跨模型平台geomean相对Serial-NPU 2.03×，相对 LOON 1.57×；Sparse LongBench相对LOON 1.57×，不是同quality条件。Full仅在受测输入greedy输出与Serial-NPU核验一致；Sparse另看F1 score。baseline同权重量化，LoopTransX/LOON是作者在Hexagon backend重实现。"
+    },
+    {
+      "id": "arxiv-2026-loop-xpu-f12",
+      "source_id": "arxiv-2026-loop-xpu",
+      "figure": "F12",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-loop-xpu-F12.png",
+      "sha256": "3386829927fc0fb0b17c0b7a4623c8f1a1d526d2207fff93479b1be84c24a59d",
+      "width": 1458,
+      "height": 1026,
+      "crop_box_pdf_points": [
+        53,
+        318,
+        296,
+        489
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2：Snapdragon 8 Elite Gen5；各模型任务指标分别归一到LOON。CNN/DailyMail Full的TTFT 1.54–1.73×、E2E 1.49–1.87×；LongBench Sparse的TTFT1.93–2.14×、E2E1.60–2.02×；红字是LOON延迟/本方法延迟，与bar的归一化互为倒数，两个分母分别是TTFT和全请求时间，不能作减法得到decode。Serial-NPU/SelfSpec-NPU有时TTFT更低但后续decode更慢；LongBench模式近似，F1质量另核验。"
+    },
+    {
+      "id": "arxiv-2026-loop-xpu-f13",
+      "source_id": "arxiv-2026-loop-xpu",
+      "figure": "F13",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-loop-xpu-F13.png",
+      "sha256": "8b459da2a0365e3fb480ab0a63a7ff81decda0c45c95933a7405f3756bdf8357",
+      "width": 3036,
+      "height": 870,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        559,
+        215
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3：8 Elite Gen5选定LongBench样本；OrbitLM Full NPU74.2ms/step、commit0.94 tok/step、TPOT84.4ms/tok，Sparse52.5/0.66/83.2；每步更快但提交率更低，端口径不成比例。74.2/0.94≈78.9只用NPU执行时间除提交率，不包含其他runtime耗时，非实测84.4；中间各项统计与实际执行路径不同。Full较LOON NPU步时减少26.3–40.8%，commit少2.1–14.2%，仍实测TPOT低15.2–40.1%。Sparse不保证lossless。"
+    },
+    {
+      "id": "arxiv-2026-loop-xpu-f14",
+      "source_id": "arxiv-2026-loop-xpu",
+      "figure": "F14",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-loop-xpu-F14.png",
+      "sha256": "6b0a0a596c941913c750423516e531fde009c35a36db943ecb9e612e2a60f10d",
+      "width": 1458,
+      "height": 864,
+      "crop_box_pdf_points": [
+        53,
+        231,
+        296,
+        375
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3：8 Elite Gen5选定LongBench，Full和Sparse三类allocation相同故共享一根Ours bar，并非相加。三组总量2090.1→1558.2、2978.2→1758.9、3518.1→2986.2MiB，减531.9/1219.3/531.9MiB，相对各自LOON15.1–40.9%。共享workspace与chunk prefill使HTP workspace下降78.8–80.9%，OrbitLM1458.0→308.8MiB；优化后KV占已报告runtime buffer81.2–95.6%。不是设备总内存或完整常驻模型大小。"
     }
   ],
   "sources": {
@@ -21518,7 +21594,7 @@
       "url": "https://arxiv.org/pdf/2612.32117v1",
       "bytes": 2584751,
       "sha256": "45ec209fcabdd2f1b998b2199834e46ecfdc318326d43732835b74098fafac62",
-      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F7 figures and captions inspected; no separate figure license or adapted-image attribution identified for included figures. F4 mixed whole source link only; F8–F18 pending.",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F14 figures and captions inspected; no separate figure license or adapted-image attribution identified for included figures. F4 mixed whole source link only; F15–F18 pending.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

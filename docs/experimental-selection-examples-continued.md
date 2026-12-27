@@ -331,3 +331,7 @@
 | TopKVector F11：TPU实际kernel延迟及近似方案同recall比较 | 真实设备移植验证用与模拟实验匹配的问题尺寸、相同近似质量与清楚的计时边界；倍数贴参考组，避免混同两种baseline与端到端结果。 | [TopKVector F11](experimental-specialized-performance.md#topkvector-f11) |
 | Loop.xpu F3：工作负载依赖的草稿收益与批量NPU代价 | 正负条展示策略反例，再用绝对latency扫描解释同一增量batch不同成本；标设备、模型、横轴转折及不同分母。 | [LoopXPU F3](experimental-inference-serving-continued.md#loopxpu-f3) |
 | Loop.xpu F5：KV 压力、逐loop召回影响与异构竞争 | 组合实验分开步长、接受率、总时间与设备竞争；每分面标测试条件与绝对/相对分母，不把每步缩短当同等端到端改善。 | [LoopXPU F5](experimental-inference-serving-continued.md#loopxpu-f5) |
+| Loop.xpu F11：两款SoC上的归一化解码TPOT | 多设备与多模型分面统一各自baseline标识，标模式差异和归一化分母；跨设备真实速度另报原始ms/token或tokens/s，不能直接比柱高。 | [LoopXPU F11](experimental-inference-serving-continued.md#loopxpu-f11) |
+| Loop.xpu F12：TTFT与端到端延迟双指标比较 | 将prefill与全请求latency同任务同baseline分面展示；红字标speedup的参照，不把独立归一化相加减。 | [LoopXPU F12](experimental-inference-serving-continued.md#loopxpu-f12) |
+| Loop.xpu F13：NPU步时、每步提交token数和实测TPOT | 机制收益拆成单步成本、有效成果/步与最终单位成果耗时；三组各标单位、保持同任务与方法排序，勿以简化除法替代实测。 | [LoopXPU F13](experimental-inference-serving-continued.md#loopxpu-f13) |
+| Loop.xpu F14：运行时buffer容量与组成的绝对堆叠图 | 绝对堆叠同时标总量与组成；相同绝对差可能因baseline不同而有不同百分比；注明统计范围和两配置共享同一柱的原因。 | [LoopXPU F14](experimental-inference-serving-continued.md#loopxpu-f14) |

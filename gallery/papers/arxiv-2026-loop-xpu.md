@@ -6,9 +6,9 @@
 
 [精确PDF](https://arxiv.org/pdf/2612.32117v1) · [版本及 CC BY 4.0 声明](https://arxiv.org/abs/2612.32117v1) · [DOI](https://doi.org/10.48550/arXiv.2612.32117)。15页，2,584,751 字节，SHA-256 `45ec209fcabdd2f1b998b2199834e46ecfdc318326d43732835b74098fafac62`；PDF不随库发布。
 
-[F1](#f1) · [F2](#f2) · [F6](#f6) · [F7](#f7) · [实验轨](../../experimental/credits-arxiv-2026-loop-xpu.md)。
+[F1](#f1) · [F2](#f2) · [F6](#f6) · [F7](#f7) · [F8](#f8) · [F9](#f9) · [F10](#f10) · [实验轨](../../experimental/credits-arxiv-2026-loop-xpu.md)。
 
-精确2026 arXiv预印本，不标未经核实的会议名称。F1/F2/F6/F7机制；F3/F5实验；F4混合整图链接原文；F8–F18待整理。共享权重不等于共享不同loop的KV；近似模式仅早期loop裁KV，不等同lossless。
+精确2026 arXiv预印本，不标未经核实的会议名称。F1/F2/F6–F10机制；F3/F5/F11–F14实验；F4混合整图链接原文；F15–F18后续整理。共享权重不等于共享不同loop的KV；近似模式仅早期loop裁KV，不等同lossless。
 
 ## F1
 
@@ -65,3 +65,45 @@
 署名：Hailong Zou、Taohong Han、Maoliang Li、Yuze Lei、Jiayu Chen、Zihao Zheng、Jiawei Yang、Xiang Chen. Loop.xpu: Efficient Looped Language Model Inference on Heterogeneous Mobile SoCs. arXiv 2612.32117v1. DOI: https://doi.org/10.48550/arXiv.2612.32117. Source: https://arxiv.org/pdf/2612.32117v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.32117v1. Complete Figure 7 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.
 
 修改说明：Complete Figure 7 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.
+
+## F8
+
+**非实验图 · 草稿接纳深度、宽度与暂时提升状态流程**
+
+![上方required/optional batch rows及profile，中部depth copy/width branch，下方provisional promotion与commit](../assets/arxiv-2026-loop-xpu-F8-18921923fd78bf52.png)
+
+[原文物理 p7](https://arxiv.org/pdf/2612.32117v1#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [精选读法](../../docs/design-systems-continued.md#case-loop-xpu)。
+
+§4.1：先required rows，依据profile Δ(B)=T(B+1)−T(B)和反馈考虑可选draft；depth取prompt、已提交或provisional路径中最近一次最长suffix match，匹配≥g且copy不超Ls等约束；loop1 mismatch截断依赖后续，但copy仍要final-loop验证。没有copy时才考虑breadth，logit-gap阈值按batch成本区域，并分别积累promotion反馈/cooldown；alternative仅一batch，≥3 loops时parent loop2可选、2 loops在final验证选；promotion只暂定，最终按序commit。默认g=2，可变3，图中的cost line不是测量曲线。
+
+署名：Hailong Zou、Taohong Han、Maoliang Li、Yuze Lei、Jiayu Chen、Zihao Zheng、Jiawei Yang、Xiang Chen. Loop.xpu: Efficient Looped Language Model Inference on Heterogeneous Mobile SoCs. arXiv 2612.32117v1. DOI: https://doi.org/10.48550/arXiv.2612.32117. Source: https://arxiv.org/pdf/2612.32117v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.32117v1. Complete Figure 8 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 8 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.
+
+## F9
+
+**非实验图 · 缓存plan、共用workspace及每loop KV地址状态**
+
+![签名κs与compatibility；plan hit/miss、共享arena/offset；reserved tail membership、prefill局部view与readout](../assets/arxiv-2026-loop-xpu-F9-aa879988eb1cf2dd.png)
+
+[原文物理 p7](https://arxiv.org/pdf/2612.32117v1#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [精选读法](../../docs/design-systems-continued.md#case-loop-xpu)。
+
+§4.2：κs=(B,U,O,b)分别batch大小、逻辑序列数、需词表投影行数、KV view base；还核对input/KV extent/readout。兼容plan顺序执行，独立scheduler与offset但临时物理buffer可按maxWi；持久KV及metadata不在该workspace，buffer类型/数/容量不匹配则slot invalid、退主scheduler。KV按R个C槽bank，首bank尾部δ暂存alternative，所有loop普通context上限C−δ；membership共享parent历史，reject清transient并free，promote迁到普通槽但仍暂定，tail full动态placement。prefill逐chunk做完R loops，兼容单loop view按G粒度对齐，mixed loop保留general；readout仅需要的行。
+
+署名：Hailong Zou、Taohong Han、Maoliang Li、Yuze Lei、Jiayu Chen、Zihao Zheng、Jiawei Yang、Xiang Chen. Loop.xpu: Efficient Looped Language Model Inference on Heterogeneous Mobile SoCs. arXiv 2612.32117v1. DOI: https://doi.org/10.48550/arXiv.2612.32117. Source: https://arxiv.org/pdf/2612.32117v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.32117v1. Complete Figure 9 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 9 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.
+
+## F10
+
+**非实验图 · 近似KV异步评分、位图双缓冲与回滚**
+
+![顶部NPU/GPU重叠示意和触发规则，下方64-token block summary、recent-key proxy、top-K与双缓冲atomic swap](../assets/arxiv-2026-loop-xpu-F10-b697a642af7faab2.png)
+
+[原文物理 p9](https://arxiv.org/pdf/2612.32117v1#page=9) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [精选读法](../../docs/design-systems-continued.md#case-loop-xpu)。
+
+§4.3：GPU只读sampled layers的cached keys，64连续token block完成后求dequant key均值并缓存summary；最近至多16 keys均值作query proxy，不等待真实query；score含非负对齐和λ幅值，保留sink/recent/top-K中段。inactive buffer生成后atomic swap，NPU读latest valid，刚附加位置可见；bitmap 0仅mask，KV仍存。rollback使相关summary和bitmap失效、弃旧待处理请求/结果、重算refresh；无valid bitmap先full attention不等待。budget内skip/stride或block completion refresh限制共享DRAM访问；仅approximate mode早loop，verification full context但不能保证数值或greedy等价。
+
+署名：Hailong Zou、Taohong Han、Maoliang Li、Yuze Lei、Jiayu Chen、Zihao Zheng、Jiawei Yang、Xiang Chen. Loop.xpu: Efficient Looped Language Model Inference on Heterogeneous Mobile SoCs. arXiv 2612.32117v1. DOI: https://doi.org/10.48550/arXiv.2612.32117. Source: https://arxiv.org/pdf/2612.32117v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.32117v1. Complete Figure 10 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.
+
+修改说明：Complete Figure 10 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.

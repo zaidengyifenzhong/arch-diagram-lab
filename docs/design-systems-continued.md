@@ -1069,7 +1069,7 @@ F2以同一CPU执行框图叠加live与replay两种模式，突出模型网络�
 <a id="case-loop-xpu"></a>
 ## 189. Loop.xpu：从循环模型的硬件抽象到跨循环批处理与共享内存运行时
 
-F1以三组冲突提出问题，F2将模型、token时间序列与移动SoC硬件边界并排，F6逐项映射设计机会，F7汇合成生成主路径和系统支持。对读[实验轨 F3/F5](../experimental/credits-arxiv-2026-loop-xpu.md)；F4 混合内存示意与测量，仅保留[原文 p4](https://arxiv.org/pdf/2612.32117v1#page=4)。F8–F10细节图、F11–F18实验后续收录。
+F1以三组冲突提出问题，F2将模型、token时间序列与移动SoC硬件边界并排，F6逐项映射设计机会，F7汇合成生成主路径和系统支持。对读[实验轨 F3/F5/F11–F14](../experimental/credits-arxiv-2026-loop-xpu.md)；F4 混合内存示意与测量，仅保留[原文 p4](https://arxiv.org/pdf/2612.32117v1#page=4)。下方 F8–F10 展开细节；实验轨增加 F11–F14 整体性能与分解，F15–F18 后续收录。
 
 ### F1：跨循环投机的三种瓶颈问题图
 
@@ -1132,5 +1132,53 @@ F1以三组冲突提出问题，F2将模型、token时间序列与移动SoC硬�
 §4：CPU先组required ready rows再选draft，NPU从形状相关graph执行共享Transformer，早期输出可promote候选，final-loop才commit verified prefix。下层缓存plan共享临时workspace，speculative state保存在各loop已有KV bank预留槽；prefill local view。GPU仅近似模式异步评分历史KV（recent keys代理、sampled layers），发布有效bitmap供早loop；deeper verification仍full-context。但早loop裁剪可改变hidden state，全量verification不能保证等同serial greedy；GPU可禁用而其他两机制保留。图中profile、mask和verification feedback是不同类型控制/状态边，不是全部物理总线。
 
 **选图建议：** 系统总览要分主生成流与资源/状态支持层，标CPU/NPU/GPU角色、异步发布、候选promote和commit差异；用虚实线区分反馈及条件路径。
+
+</details>
+
+### F8：草稿接纳深度、宽度与暂时提升状态流程
+
+[![上方required/optional batch rows及profile，中部depth copy/width branch，下方provisional promotion与commit](../gallery/assets/arxiv-2026-loop-xpu-F8-18921923fd78bf52.png)](../gallery/papers/arxiv-2026-loop-xpu.md#f8)
+
+*样本外原图 · LoopXPU · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-loop-xpu.md#f8) · [原文](https://arxiv.org/pdf/2612.32117v1#page=7)*
+
+**先看图：** Loop2选中alternative是否可以马上提交？生成多个候选后是否一定把下一批填满？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1：先required rows，依据profile Δ(B)=T(B+1)−T(B)和反馈考虑可选draft；depth取prompt、已提交或provisional路径中最近一次最长suffix match，匹配≥g且copy不超Ls等约束；loop1 mismatch截断依赖后续，但copy仍要final-loop验证。没有copy时才考虑breadth，logit-gap阈值按batch成本区域，并分别积累promotion反馈/cooldown；alternative仅一batch，≥3 loops时parent loop2可选、2 loops在final验证选；promotion只暂定，最终按序commit。默认g=2，可变3，图中的cost line不是测量曲线。
+
+**选图建议：** 流程图同时画资源占位、决策边界、失败回退和最终验收；把不同反馈回路分颜色，不把中间确认写成提交。
+
+</details>
+
+### F9：缓存plan、共用workspace及每loop KV地址状态
+
+[![签名κs与compatibility；plan hit/miss、共享arena/offset；reserved tail membership、prefill局部view与readout](../gallery/assets/arxiv-2026-loop-xpu-F9-aa879988eb1cf2dd.png)](../gallery/papers/arxiv-2026-loop-xpu.md#f9)
+
+*样本外原图 · LoopXPU · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-loop-xpu.md#f9) · [原文](https://arxiv.org/pdf/2612.32117v1#page=7)*
+
+**先看图：** 为什么工作区可由ΣWi降到maxWi，是否意味着所有KV也共享？在tail满、plan不兼容时如何回退？
+
+<details><summary>核对答案与画法</summary>
+
+§4.2：κs=(B,U,O,b)分别batch大小、逻辑序列数、需词表投影行数、KV view base；还核对input/KV extent/readout。兼容plan顺序执行，独立scheduler与offset但临时物理buffer可按maxWi；持久KV及metadata不在该workspace，buffer类型/数/容量不匹配则slot invalid、退主scheduler。KV按R个C槽bank，首bank尾部δ暂存alternative，所有loop普通context上限C−δ；membership共享parent历史，reject清transient并free，promote迁到普通槽但仍暂定，tail full动态placement。prefill逐chunk做完R loops，兼容单loop view按G粒度对齐，mixed loop保留general；readout仅需要的行。
+
+**选图建议：** 用地址映射、槽位占用、状态生命周期与回退共同描述存储设计；共享临时空间与持久状态分画，不用共享框声称容量零成本。
+
+</details>
+
+### F10：近似KV异步评分、位图双缓冲与回滚
+
+[![顶部NPU/GPU重叠示意和触发规则，下方64-token block summary、recent-key proxy、top-K与双缓冲atomic swap](../gallery/assets/arxiv-2026-loop-xpu-F10-b697a642af7faab2.png)](../gallery/papers/arxiv-2026-loop-xpu.md#f10)
+
+*样本外原图 · LoopXPU · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-loop-xpu.md#f10) · [原文](https://arxiv.org/pdf/2612.32117v1#page=9)*
+
+**先看图：** bitmap 0是否删除KV？rollback时如果GPU旧结果还没回来，NPU必须等待吗？
+
+<details><summary>核对答案与画法</summary>
+
+§4.3：GPU只读sampled layers的cached keys，64连续token block完成后求dequant key均值并缓存summary；最近至多16 keys均值作query proxy，不等待真实query；score含非负对齐和λ幅值，保留sink/recent/top-K中段。inactive buffer生成后atomic swap，NPU读latest valid，刚附加位置可见；bitmap 0仅mask，KV仍存。rollback使相关summary和bitmap失效、弃旧待处理请求/结果、重算refresh；无valid bitmap先full attention不等待。budget内skip/stride或block completion refresh限制共享DRAM访问；仅approximate mode早loop，verification full context但不能保证数值或greedy等价。
+
+**选图建议：** 异步图画生产者/消费者、实际存储与可见mask、发布原子边界、回滚失效和fallback；重叠时间示意不写实测百分比。
 
 </details>
