@@ -325,3 +325,7 @@
 | Sisyphus F11：x86和ARM上的相对微架构压力 | 跨平台先按本机基线归一化，列原硬件差异、不可比较指标及对数参考线；不要把归一化横比替代绝对硬件速度或单独ISA效应。 | [Sisyphus F11](experimental-specialized-performance.md#sisyphus-f11) |
 | TopKVector F4：分数排列对召回理论预测的验证 | 预测—实测图用identity line并按机制区分点形、颜色；明确取样范围和可接受一侧，说明随机性假设，不把单侧验证当普遍保证。 | [TopKVector F4](experimental-specialized-performance.md#topkvector-f4) |
 | TopKVector F7：硬件成本优化器排序与有限随机预算对照 | 优化器验证把绝对误差、候选相对排序与固定搜索预算下收益分开；明确比较对象、held-out口径、随机基准和仿真层级。 | [TopKVector F7](experimental-specialized-performance.md#topkvector-f7) |
+| TopKVector F8：固定八 lane RTL 上的算法深度和召回扫描 | 问题大小和要求质量分面，区分算法与数据流baseline；极高baseline给确切标签并标断轴，写明仿真而非物理测量。 | [TopKVector F8](experimental-specialized-performance.md#topkvector-f8) |
+| TopKVector F9：固定时延与固定SRAM双约束Pareto前沿 | 资源预算用成对前沿图，明确固定项、横轴单位和支配方向，区别峰值容量与交通量；不把离散前沿连线当所有中间点都可运行。 | [TopKVector F9](experimental-specialized-performance.md#topkvector-f9) |
+| TopKVector F10：应用质量误差与预期召回关系 | 下游质量用相对基线、明确重采样单位和置信区间；把模型recall与实际端任务验证分开，不把不显著误当等价证明。 | [TopKVector F10](experimental-specialized-performance.md#topkvector-f10) |
+| TopKVector F11：TPU实际kernel延迟及近似方案同recall比较 | 真实设备移植验证用与模拟实验匹配的问题尺寸、相同近似质量与清楚的计时边界；倍数贴参考组，避免混同两种baseline与端到端结果。 | [TopKVector F11](experimental-specialized-performance.md#topkvector-f11) |

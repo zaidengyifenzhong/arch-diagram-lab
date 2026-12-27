@@ -1170,3 +1170,79 @@ Appendix E/Fig7：27B校准set IDs0–19，offset仅改τ，P scale448和row-res
 **数据 → 画法：** 优化器验证把绝对误差、候选相对排序与固定搜索预算下收益分开；明确比较对象、held-out口径、随机基准和仿真层级。 对读 [机制图](design-specialized-continued.md#case-topk-vector)。
 
 </details>
+
+<a id="topkvector-f8"></a>
+## 原图卡：TopKVector F8：固定八 lane RTL 上的算法深度和召回扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两种输入规模、四种K/N；exact、两阶段与多阶段；kCycles柱图、超轴数字](../experimental/assets/arxiv-2026-topk-vector-F8.png)](../experimental/assets/arxiv-2026-topk-vector-F8.png)
+
+**F8，物理 p8，arXiv 2612.34744v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-topk-vector.md#topkvector-f8) · [原文](https://arxiv.org/pdf/2612.34744v1#page=8)。
+
+**先看图：** 四列K/N不变吗？E[recall]下降后green更快是不是同质量的无条件speedup？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII-C：N=16,384或262,144，K/N=1/128、1/64、1/32、1/16，固定8-lane Ara2 RTL；exact只在recall=1，近似配置在.99/.95/.90/.80目标比较。相同召回要求内可比，不能把.8与exact=1当等质量。最快exact配置相对multi-stage为2.4–30×，两阶段桶并行为1.1–6.1×较慢；26/32多级chain在K处结束免最终exact。举例N262144、K/N1/128、.90：两阶段改数据流1.3×，进一步多级融合3.9×；两个基准顺次而非同一倍数。超轴baseline数字应读标签，非截断柱高；周期来自RTL仿真、recall与footprint解析计算。
+
+**数据 → 画法：** 问题大小和要求质量分面，区分算法与数据流baseline；极高baseline给确切标签并标断轴，写明仿真而非物理测量。 对读 [架构机制](design-specialized-continued.md#case-topk-vector)。
+
+</details>
+
+<a id="topkvector-f9"></a>
+## 原图卡：TopKVector F9：固定时延与固定SRAM双约束Pareto前沿
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三种N/K，两列成对约束：左峰值SRAM、右RTL latency，expected recall纵轴](../experimental/assets/arxiv-2026-topk-vector-F9.png)](../experimental/assets/arxiv-2026-topk-vector-F9.png)
+
+**F9，物理 p8，arXiv 2612.34744v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-topk-vector.md#topkvector-f9) · [原文](https://arxiv.org/pdf/2612.34744v1#page=8)。
+
+**先看图：** 左图和右图曲线是在同一横轴上吗？最右点的recall=0.99是否可解释为所有预算都达到？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII-D：每个N/K的左图固定100/100/10000 kCycles，比较峰值SRAM/batch element；右图固定8/8/128kB，比较 RTL latency，横轴不同。纵轴expected recall，高且左优；多级融合绿色各case前沿支配并达到.99，但仅是给定预算中的可行配置，不是任何预算.99。最后大规模case左边仅桶并行需1.4× SRAM；右边桶并行均不足.99，元素并行可达到，多级最高1.8×快于两阶段。footprint按峰值活跃池及spill，不含固定VRF；不是芯片面积或总设备内存。
+
+**数据 → 画法：** 资源预算用成对前沿图，明确固定项、横轴单位和支配方向，区别峰值容量与交通量；不把离散前沿连线当所有中间点都可运行。 对读 [架构机制](design-specialized-continued.md#case-topk-vector)。
+
+</details>
+
+<a id="topkvector-f10"></a>
+## 原图卡：TopKVector F10：应用质量误差与预期召回关系
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PG-19 perplexity相对变化点和95% book-bootstrap CI，baseline三次运行差异](../experimental/assets/arxiv-2026-topk-vector-F10.png)](../experimental/assets/arxiv-2026-topk-vector-F10.png)
+
+**F10，物理 p9，arXiv 2612.34744v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-topk-vector.md#topkvector-f10) · [原文](https://arxiv.org/pdf/2612.34744v1#page=9)。
+
+**先看图：** 95%区间跨0能证明完全等价吗？recall逐个点是实测还是模型？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII-E：每个近似家族10条chain，模型预计recall .70–.99；对DeepSeek-V4-Flash全部稀疏注意力层替换exact top-512，PG-19测试100本/10.97M tokens、141 chunks至131k，前4096 tokens仍exact，后续teacher-forced perplexity。横轴expected recall而非每点实测，20配置实测均超过预期。误差棒为100本书2,000次重采样的95% CI；灰块是original exact三次运行差异。近似变化与重复baseline相当，但区间跨0不等统计等价或其他任务质量无损。
+
+**数据 → 画法：** 下游质量用相对基线、明确重采样单位和置信区间；把模型recall与实际端任务验证分开，不把不显著误当等价证明。 对读 [架构机制](design-specialized-continued.md#case-topk-vector)。
+
+</details>
+
+<a id="topkvector-f11"></a>
+## 原图卡：TopKVector F11：TPU实际kernel延迟及近似方案同recall比较
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![N两组×K四点，recall 0.90，exact bitonic超轴标注、两阶段/多阶段绿色倍数](../experimental/assets/arxiv-2026-topk-vector-F11.png)](../experimental/assets/arxiv-2026-topk-vector-F11.png)
+
+**F11，物理 p9，arXiv 2612.34744v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-topk-vector.md#topkvector-f11) · [原文](https://arxiv.org/pdf/2612.34744v1#page=9)。
+
+**先看图：** 绿色2.7–8.8×的分母是什么？能与F8 RTL cycle数直接换算吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII-F：TPU v6e Pallas kernel，输入已在VMEM（仿佛与前置矩阵积融合），device time不计固定调用开销；模型分别选择两阶段与多阶段，expected recall≥.90。相对exact bitonic 8.1–125×，相对两阶段2.7–8.8×，绿色标后一种；exact条断轴按数字读。同N262144 K4096硬件ALU utilization 76%且零cross-lane wait，exact32%、两阶段36%；不是整个LLM decode的加速，也非同一个Ara2 RTL参数模型的周期换算。
+
+**数据 → 画法：** 真实设备移植验证用与模拟实验匹配的问题尺寸、相同近似质量与清楚的计时边界；倍数贴参考组，避免混同两种baseline与端到端结果。 对读 [架构机制](design-specialized-continued.md#case-topk-vector)。
+
+</details>

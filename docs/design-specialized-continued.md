@@ -1239,7 +1239,7 @@ F1抽象CPU/GPU存储和kernel选择；F2为编号的代数公式流程，[原�
 <a id="case-topk-vector"></a>
 ## 188. TopKVector：算法候选池、向量 lane 调度与硬件抽象三层对照
 
-F3先画候选生存集，F5在同一4-lane模型上画执行与寄存器融合，F6把lane和VRF抽象为优化器参数；读者可继续看[实验轨 F4、F7](../experimental/credits-arxiv-2026-topk-vector.md)。F1/F2分别混合贡献、机理与实证，保留[原文 p1](https://arxiv.org/pdf/2612.34744v1#page=1)、[p3](https://arxiv.org/pdf/2612.34744v1#page=3)跳转，不当纯机制图。
+F3先画候选生存集，F5在同一4-lane模型上画执行与寄存器融合，F6把lane和VRF抽象为优化器参数；读者可继续看[实验轨 F4、F7–F11](../experimental/credits-arxiv-2026-topk-vector.md)。F1/F2分别混合贡献、机理与实证，保留[原文 p1](https://arxiv.org/pdf/2612.34744v1#page=1)、[p3](https://arxiv.org/pdf/2612.34744v1#page=3)跳转，不当纯机制图。
 
 ### F3：多级近似筛选与候选池缩减对比
 

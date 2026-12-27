@@ -18354,6 +18354,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VII-A/B：校准与独立held-out chain分开，408条验证chains绝对cycle预测中位误差12%；左图同(N,K)下两chain按速度排序，Ara2及Ocelot3各91%配对排名正确，误排差异RTL latency中位10%/14%。右图模型每dataflow选一个chain、取三个最优，与预算12次RTL随机样本的最佳相比；1×是随机预算baseline，非exact top-k。图中点为不同problem，标中位。RTL仿真而非真实Ara2芯片测量。"
+    },
+    {
+      "id": "arxiv-2026-topk-vector-f8",
+      "source_id": "arxiv-2026-topk-vector",
+      "figure": "F8",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-topk-vector-F8.png",
+      "sha256": "be008e8e1a1dd0e820313c922568ce8425b29984a56874012602abab4a7b37ec",
+      "width": 3108,
+      "height": 1074,
+      "crop_box_pdf_points": [
+        47,
+        48,
+        565,
+        227
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII-C：N=16,384或262,144，K/N=1/128、1/64、1/32、1/16，固定8-lane Ara2 RTL；exact只在recall=1，近似配置在.99/.95/.90/.80目标比较。相同召回要求内可比，不能把.8与exact=1当等质量。最快exact配置相对multi-stage为2.4–30×，两阶段桶并行为1.1–6.1×较慢；26/32多级chain在K处结束免最终exact。举例N262144、K/N1/128、.90：两阶段改数据流1.3×，进一步多级融合3.9×；两个基准顺次而非同一倍数。超轴baseline数字应读标签，非截断柱高；周期来自RTL仿真、recall与footprint解析计算。"
+    },
+    {
+      "id": "arxiv-2026-topk-vector-f9",
+      "source_id": "arxiv-2026-topk-vector",
+      "figure": "F9",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-topk-vector-F9.png",
+      "sha256": "706e56f9e9064034a1d50920b7013e3a27bf1925cfdae2df49765dba94cf9160",
+      "width": 3108,
+      "height": 762,
+      "crop_box_pdf_points": [
+        47,
+        272,
+        565,
+        399
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII-D：每个N/K的左图固定100/100/10000 kCycles，比较峰值SRAM/batch element；右图固定8/8/128kB，比较 RTL latency，横轴不同。纵轴expected recall，高且左优；多级融合绿色各case前沿支配并达到.99，但仅是给定预算中的可行配置，不是任何预算.99。最后大规模case左边仅桶并行需1.4× SRAM；右边桶并行均不足.99，元素并行可达到，多级最高1.8×快于两阶段。footprint按峰值活跃池及spill，不含固定VRF；不是芯片面积或总设备内存。"
+    },
+    {
+      "id": "arxiv-2026-topk-vector-f10",
+      "source_id": "arxiv-2026-topk-vector",
+      "figure": "F10",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-topk-vector-F10.png",
+      "sha256": "9b589be399982c65843167f42e93337904b5287552736abeca524ca531f788a4",
+      "width": 1530,
+      "height": 504,
+      "crop_box_pdf_points": [
+        47,
+        48,
+        302,
+        132
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII-E：每个近似家族10条chain，模型预计recall .70–.99；对DeepSeek-V4-Flash全部稀疏注意力层替换exact top-512，PG-19测试100本/10.97M tokens、141 chunks至131k，前4096 tokens仍exact，后续teacher-forced perplexity。横轴expected recall而非每点实测，20配置实测均超过预期。误差棒为100本书2,000次重采样的95% CI；灰块是original exact三次运行差异。近似变化与重复baseline相当，但区间跨0不等统计等价或其他任务质量无损。"
+    },
+    {
+      "id": "arxiv-2026-topk-vector-f11",
+      "source_id": "arxiv-2026-topk-vector",
+      "figure": "F11",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-topk-vector-F11.png",
+      "sha256": "9e0bc421904c48e9278f763a17ba804bc47991e738ef2d380f078d7d5c883e33",
+      "width": 1530,
+      "height": 618,
+      "crop_box_pdf_points": [
+        310,
+        48,
+        565,
+        151
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII-F：TPU v6e Pallas kernel，输入已在VMEM（仿佛与前置矩阵积融合），device time不计固定调用开销；模型分别选择两阶段与多阶段，expected recall≥.90。相对exact bitonic 8.1–125×，相对两阶段2.7–8.8×，绿色标后一种；exact条断轴按数字读。同N262144 K4096硬件ALU utilization 76%且零cross-lane wait，exact32%、两阶段36%；不是整个LLM decode的加速，也非同一个Ara2 RTL参数模型的周期换算。"
     }
   ],
   "sources": {
@@ -21382,7 +21458,7 @@
       "url": "https://arxiv.org/pdf/2612.34744v1",
       "bytes": 739679,
       "sha256": "786b971936823c38cb14b9c4007ad182b88327e854f52f84dbea3ac5b2a17ba2",
-      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F3–F7 figures and captions inspected; no separate figure license or adapted-image attribution identified. F6(b) is a source-attributed hardware parameter table. F1/F2 mixed source-only; F8–F11 pending.",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F3–F11 figures and captions inspected; no separate figure license or adapted-image attribution identified. F6(b) is a source-attributed hardware parameter table. F1/F2 mixed source-only; 3 design and 6 experimental originals; no separate figure licensing or adapted-image indication for the included figures.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

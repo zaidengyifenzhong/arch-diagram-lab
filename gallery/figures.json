@@ -14001,7 +14001,7 @@
       "attribution": "Simon Haepers、Robin Geens、Chao Fang、Marian Verhelst. Multi-Stage Approximate Top-k Selection with Hardware-Aware Optimizer on Vector Processors. arXiv 2612.34744v1. DOI: https://doi.org/10.48550/arXiv.2612.34744. Source: https://arxiv.org/pdf/2612.34744v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.34744v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
       "alt_text": "三列相同12项输入，桶内K′筛选、最终exact K，末尾三种成本维度",
       "source_note": "§IV：N=12示意三种分桶。两阶段(a) B=4,K′=2，8个候选进最终exact；(b) B=2,K′=3，6候选但每桶更重。多阶段(c) B1=4,K′1=2 → 8 survivors，B2=2,K′2=3 → 6 survivors，最后 K=4 exact；同一输入展示两种成本折中，非三方案真实recall保证，候选可能丢失。一般 Ni=BiK′i 严格递减，Bi整除前一阶段桶数；各级生存相关，不能简单乘独立recall。",
-      "paper_notice": "精确预印本页眉为 submitted to ISPASS 2027，并非已录用会议版。F3/F5/F6设计；F4/F7实验，F8–F11待整理；F1/F2混合整图仅链接原文。F6(b)是带来源与缺项的硬件模型参数表，含标明实测的速率，不是同条件性能实验。"
+      "paper_notice": "精确预印本页眉为 submitted to ISPASS 2027，并非已录用会议版。F3/F5/F6设计；F4/F7–F11实验（共6张）；F1/F2混合整图仅链接原文。F6(b)是带来源与缺项的硬件模型参数表，含标明实测的速率，不是同条件性能实验。"
     },
     {
       "id": "arxiv-2026-topk-vector-F5-4af041a02d0ba57d",
@@ -14025,7 +14025,7 @@
       "attribution": "Simon Haepers、Robin Geens、Chao Fang、Marian Verhelst. Multi-Stage Approximate Top-k Selection with Hardware-Aware Optimizer on Vector Processors. arXiv 2612.34744v1. DOI: https://doi.org/10.48550/arXiv.2612.34744. Source: https://arxiv.org/pdf/2612.34744v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.34744v1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
       "alt_text": "顶部两阶段配置、四条lane各ld/st和ALU横轴时间；右侧伪代码",
       "source_note": "§V：同一两阶段、L=4，(a)一桶一lane逐元素插入，后级少桶导致空闲，候选经内存往返；(b)桶内和桶间并行，跨lane par_merge仍写回中间池；(c)producer仅算所需survivors，用reshape在寄存器中直接给下级，避免的是阶段间池的内存往返，不是所有输入/输出访存，也不是前置GEMM融合。融合宽度受末级较窄并行度约束，实际收益依赖硬件和融合边界。图是调度示意，横向长度不是标定的RTL周期或ns。",
-      "paper_notice": "精确预印本页眉为 submitted to ISPASS 2027，并非已录用会议版。F3/F5/F6设计；F4/F7实验，F8–F11待整理；F1/F2混合整图仅链接原文。F6(b)是带来源与缺项的硬件模型参数表，含标明实测的速率，不是同条件性能实验。"
+      "paper_notice": "精确预印本页眉为 submitted to ISPASS 2027，并非已录用会议版。F3/F5/F6设计；F4/F7–F11实验（共6张）；F1/F2混合整图仅链接原文。F6(b)是带来源与缺项的硬件模型参数表，含标明实测的速率，不是同条件性能实验。"
     },
     {
       "id": "arxiv-2026-topk-vector-F6-9894e362b435287e",
@@ -14049,7 +14049,7 @@
       "attribution": "Simon Haepers、Robin Geens、Chao Fang、Marian Verhelst. Multi-Stage Approximate Top-k Selection with Hardware-Aware Optimizer on Vector Processors. arXiv 2612.34744v1. DOI: https://doi.org/10.48550/arXiv.2612.34744. Source: https://arxiv.org/pdf/2612.34744v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.34744v1. Complete Figure 6 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
       "alt_text": "VRF、lane ALU、跨lane、片上memory、速率及九款处理器参数",
       "source_note": "§VI-A/§VII-A：L是模型lane数，r个向量寄存器、每寄存器V字并按V/L分布，slide在寄存器内跨lane交换；μ、μstrided以每lane每周期字数描述片上memory传输。TPU v6e每条向量指令覆盖8×128个32位字，所以抽象L=1024；不等于独立CPU核心数。右表*是恒定、?未报告、†实测；TPU kernel不访问stride，模型设μstrided=μ。表含不同缺项和出处，不能当跨平台同口径benchmark。成本模型另有per-operation、issue overhead等校准常数。",
-      "paper_notice": "精确预印本页眉为 submitted to ISPASS 2027，并非已录用会议版。F3/F5/F6设计；F4/F7实验，F8–F11待整理；F1/F2混合整图仅链接原文。F6(b)是带来源与缺项的硬件模型参数表，含标明实测的速率，不是同条件性能实验。"
+      "paper_notice": "精确预印本页眉为 submitted to ISPASS 2027，并非已录用会议版。F3/F5/F6设计；F4/F7–F11实验（共6张）；F1/F2混合整图仅链接原文。F6(b)是带来源与缺项的硬件模型参数表，含标明实测的速率，不是同条件性能实验。"
     }
   ],
   "paper_objects": [
@@ -20743,8 +20743,8 @@
       "primary_object": "矩阵与张量计算内核",
       "specific_object": "向量处理器近似 top-k 多级筛选、寄存器融合与参数化硬件成本模型",
       "conditional_design_advice": "分别以候选集生存、硬件资源映射、参数模型回答三种问题；同一输入和阶段配置对照，保留融合边界与资源限制；不要让调度示意直接替代 RTL 仿真或商业 TPU 测量。",
-      "this_paper_figure_sequence": "F1/F2原文动机和剖析→F3算法→F4召回校验→F5 lane数据流→F6硬件模型→F7优化器验证；F8–F11后续。",
-      "source_ambiguity_or_scope": "精确预印本页眉为 submitted to ISPASS 2027，并非已录用会议版。F3/F5/F6设计；F4/F7实验，F8–F11待整理；F1/F2混合整图仅链接原文。F6(b)是带来源与缺项的硬件模型参数表，含标明实测的速率，不是同条件性能实验。",
+      "this_paper_figure_sequence": "F1/F2原文动机和剖析→F3算法→F4召回校验→F5 lane数据流→F6硬件模型→F7优化器验证→F8 RTL周期→F9预算前沿→F10端任务质量→F11实际TPU kernel。",
+      "source_ambiguity_or_scope": "精确预印本页眉为 submitted to ISPASS 2027，并非已录用会议版。F3/F5/F6设计；F4/F7–F11实验（共6张）；F1/F2混合整图仅链接原文。F6(b)是带来源与缺项的硬件模型参数表，含标明实测的速率，不是同条件性能实验。",
       "source_examples": [
         {
           "figure_id": "F3",
