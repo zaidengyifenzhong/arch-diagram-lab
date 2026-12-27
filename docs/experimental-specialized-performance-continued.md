@@ -96,3 +96,117 @@
 **数据 → 画法：** 历史批次对比展示全部正负结果，但在图旁注明环境与protocol变化、缺失项目和违规样本；若要因果预算实验应同基线、时钟、seed条件与配对测量。 对读 [机制图](design-systems-continued-2.md#case-lightspeed)。
 
 </details>
+
+<a id="endure-f5"></a>
+## 原图卡：ENDURE F5：不同模型和间歇率的损伤漏检次数
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四种模型并排柱，横轴8个离散间歇率ρ，纵轴次数](../experimental/assets/arxiv-2026-endure-F5.png)](../experimental/assets/arxiv-2026-endure-F5.png)
+
+**F5，物理 p9，arXiv 2612.32094v1，样本外预印本，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-endure.md#endure-f5) · [原文](https://arxiv.org/pdf/2612.32094v1#page=9)。
+
+**先看图：** 19.3%是否是实际硬件故障漏检概率？20%间歇率是否意味着20%的模型发生损伤？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI/VII-A：4模型各320故障配置（10个选定site×8个ρ×4个PE/seed组合），共1280软件注入训练。损伤为最终验证PPL比同seed无故障基线高>10%或NaN/Inf；检测包含阈值警报、非有限值及最终PPL>100%的实践者判定。90/467损伤run漏检，15/27/15/33分模型；不是90/1280这一分母，也不是现场故障率，故障配置选择影响结果。2%–100%是活跃率范围，不能等同损伤概率。
+
+**数据 → 画法：** 对离散实验条件分组绘制次数，明确选样格点和各组分母；若要概率还需代表性故障样本及不确定性。 对读 [机制图](design-systems-continued-2.md#case-endure)。
+
+</details>
+
+<a id="endure-f6"></a>
+## 原图卡：ENDURE F6：跨越质量阈值到首个警报的迟滞
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![按模型堆叠迟检run次数，图例以总训练步数的百分比分桶](../experimental/assets/arxiv-2026-endure-F6.png)](../experimental/assets/arxiv-2026-endure-F6.png)
+
+**F6，物理 p9，arXiv 2612.32094v1，样本外预印本，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-endure.md#endure-f6) · [原文](https://arxiv.org/pdf/2612.32094v1#page=9)。
+
+**先看图：** 20–40%是否是模型质量损失比例？这59个案例占所有损伤run百分之多少？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII-B：分析375最终触发警报run内，59（15.7%）在首报前最后验证时已较同seed基线PPL高>10%；图分桶是从首次超过+10%质量阈值到首报间的步数／本run总训练步数，并非PPL变化。中位26%、8%–77%，20/59迟滞>40%。停止注入后延续原预算59均未回到10%以内；未测试更早检查点重启。F5另含两实践者判定run，不强行从图推总体报警率。
+
+**数据 → 画法：** 延迟分布按明确起止事件和归一化基准分桶，避免阈值跨越、质量损失与真实墙钟时间混称。 对读 [机制图](design-systems-continued-2.md#case-endure)。
+
+</details>
+
+<a id="endure-f7"></a>
+## 原图卡：ENDURE F7：损伤run与无故障训练loss轨迹
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![灰色无故障池、虚线基线、红单个损伤漏检run，训练步进比例](../experimental/assets/arxiv-2026-endure-F7.png)](../experimental/assets/arxiv-2026-endure-F7.png)
+
+**F7，物理 p10，arXiv 2612.32094v1，样本外预印本，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-endure.md#endure-f7) · [原文](https://arxiv.org/pdf/2612.32094v1#page=10)。
+
+**先看图：** 红线平滑是否表示模型没有故障或最终PPL仅按红色loss图读出？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII-C：红线是322M DeepSeek-V3代表性run最终验证PPL高16%，并非整个损伤群体均值；纵轴训练loss而非验证PPL。22条无故障池含4基线seed与18调参不佳但最终PPL不超过基线+100%的run；训练缺陷从step0间歇激活，损伤可平滑提升loss而没有尖峰。横轴各run总训练步的比例不是时间。
+
+**数据 → 画法：** 同一图保留代表轨迹、正常变化范围与基线；标明代表性单样本，避免把视觉重叠当统计等效。 对读 [机制图](design-systems-continued-2.md#case-endure)。
+
+</details>
+
+<a id="endure-f8"></a>
+## 原图卡：ENDURE F8：检测阈值扫描的漏检和误报权衡
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两面板B和对数α，红损伤runs、蓝无故障池、虚线零误报设置](../experimental/assets/arxiv-2026-endure-F8.png)](../experimental/assets/arxiv-2026-endure-F8.png)
+
+**F8，物理 p10，arXiv 2612.32094v1，样本外预印本，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-endure.md#endure-f8) · [原文](https://arxiv.org/pdf/2612.32094v1#page=10)。
+
+**先看图：** 降低B与增大α是否都是提高检测敏感度？零误报标记能否推未来部署零误报？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII-C：面板a预clip梯度范数bound B横轴从大到小，减小B提高灵敏度；b更新幅值α为log轴，增大α提高灵敏度。红蓝分母分别为322M模型所有损伤runs及22个无故障校准池；虚线B̂26.3、α̂0.0064是在该池无误报的最敏感设置，仍漏检，其他阈值折衷。作者指出故障从step0可污染warmup估计；无独立部署零误报保证。
+
+**数据 → 画法：** 分母不同的两类覆盖率各用曲线，标注阈值方向及校准点；避免将校准样本表现外推为真实告警精度。 对读 [机制图](design-systems-continued-2.md#case-endure)。
+
+</details>
+
+<a id="endure-f9"></a>
+## 原图卡：ENDURE F9：操作数相关与无关误差采样的结局
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两个离散注入模型列、四种Transformer标记，+10%线与NaN/Inf顶端](../experimental/assets/arxiv-2026-endure-F9.png)](../experimental/assets/arxiv-2026-endure-F9.png)
+
+**F9，物理 p10，arXiv 2612.32094v1，样本外预印本，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-endure.md#endure-f9) · [原文](https://arxiv.org/pdf/2612.32094v1#page=10)。
+
+**先看图：** NaN/Inf点能否按纵轴100%参与普通平均？75/90代表任意故障的发散率吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VIII-A：仅选择ENDURE完整操作数key LUT下90个损伤漏检run，对照相同硬件映射及激活条件，改为按site分布独立抽取误差模式；75/90变为NaN发散，因忽略当前乘积操作数导致夸大误差。NaN/Inf是分类带，不是100%数值，不能均值。此为特定条件子集的建模敏感性，不是总体发散率。
+
+**数据 → 画法：** 点图对比离散方法及模型组，同图注明选中子集、阈值与非有限结果专用区域，不强行把NaN编码为有限值。 对读 [机制图](design-systems-continued-2.md#case-endure)。
+
+</details>
+
+<a id="endure-f10"></a>
+## 原图卡：ENDURE F10：静态绑定和随机位置的损伤与检测结局
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![同一178个run，左损伤/无损伤、右检测/未检出两个边际计数](../experimental/assets/arxiv-2026-endure-F10.png)](../experimental/assets/arxiv-2026-endure-F10.png)
+
+**F10，物理 p11，arXiv 2612.32094v1，样本外预印本，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-endure.md#endure-f10) · [原文](https://arxiv.org/pdf/2612.32094v1#page=11)。
+
+**先看图：** 右图173未检出是否全部是有损伤而漏检？左与右的颜色能否直接配对？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VIII-B：178个基于硬件映射已损伤run（90漏检、88检测且PPL增幅≤100%），随机位置改后138仍损伤、40不损伤，5检测、173未检出。两个边际图不是交叉列联表；173含无损伤run。正文另给88原检测中63仍损伤但漏检；90原漏检中18降至阈值以下。按同一选中case保持活跃条件，只改变误差位置，不是实际故障群体的检测率。
+
+**数据 → 画法：** 同选样分组的两对堆叠横条展现边际差异；要回答损伤与检测联合结局应另给交叉表或流向图，禁止从边际自行配对。 对读 [机制图](design-systems-continued-2.md#case-endure)。
+
+</details>

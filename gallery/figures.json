@@ -14412,6 +14412,84 @@
       "paper_notice": "精确v1为CC BY-NC-SA 4.0，仅非商业；F1含小图标保留原文链接。F2及F3图示与图注未见单独第三方署名。实验为事件驱动模拟，RF轨迹为测量校准的半合成输入，非完整实机测量。",
       "reuse_notice": "仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    {
+      "id": "arxiv-2026-endure-F1-bc6fa748a6480268",
+      "asset": "assets/arxiv-2026-endure-F1-bc6fa748a6480268.png",
+      "paper_id": "arxiv-2026-endure",
+      "paper_short": "ENDURE",
+      "paper_title": "Intermittent Hardware Faults in ML Training: Modeling Fidelity and Detection Gaps",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "Weight-stationary 目标阵列与张量索引",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1476,
+      "height": 864,
+      "source_url": "https://arxiv.org/pdf/2612.32094v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.32094v1#page=3",
+      "source_version": "arXiv 2612.32094v1",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Anubhav Bhatla、Vincent Quentin Ulitzsch、Peter W. Deutsch、Sudhanva Gurumurthi、Vilas Sridharan、Joel S. Emer、Mengjia Yan. Intermittent Hardware Faults in ML Training: Modeling Fidelity and Detection Gaps. arXiv 2612.32094v1. DOI: https://doi.org/10.48550/arXiv.2612.32094. Source: https://arxiv.org/pdf/2612.32094v1. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/; exact version page https://arxiv.org/abs/2612.32094v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied. Noncommercial use only; adaptations shared under CC BY-NC-SA 4.0.",
+      "alt_text": "PE坐标、B各元素、Input SRAM送A、累加方向向下、C写回Accumulator SRAM",
+      "source_note": "§II-A/V-C/VI：F1只是WS数据流例子，权重B预装，A从左流入，各列部分和向下，PE空间坐标绑定k1,n1，时间循环遍历m及k/n tile；固定映射下同PE对应重复张量坐标但不是单一MAC。实验模拟128×128阵列，BF16乘法器；F1并非实测芯片。",
+      "paper_notice": "精确 arXiv v1 CC BY-NC-SA 4.0，仅非商业，改编同许可。F1–3机制与F5–10实验读图；F4代码仅原文。目标128×128 WS PE阵列为软件故障注入模型，实际训练执行不等于被建模加速器的实机故障。",
+      "reuse_notice": "仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    {
+      "id": "arxiv-2026-endure-F2-02d39fe32972f891",
+      "asset": "assets/arxiv-2026-endure-F2-02d39fe32972f891.png",
+      "paper_id": "arxiv-2026-endure",
+      "paper_short": "ENDURE",
+      "paper_title": "Intermittent Hardware Faults in ML Training: Modeling Fidelity and Detection Gaps",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "固定故障PE与随机位置误差传播示意",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1404,
+      "height": 1104,
+      "source_url": "https://arxiv.org/pdf/2612.32094v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.32094v1#page=5",
+      "source_version": "arXiv 2612.32094v1",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Anubhav Bhatla、Vincent Quentin Ulitzsch、Peter W. Deutsch、Sudhanva Gurumurthi、Vilas Sridharan、Joel S. Emer、Mengjia Yan. Intermittent Hardware Faults in ML Training: Modeling Fidelity and Detection Gaps. arXiv 2612.32094v1. DOI: https://doi.org/10.48550/arXiv.2612.32094. Source: https://arxiv.org/pdf/2612.32094v1. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/; exact version page https://arxiv.org/abs/2612.32094v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied. Noncommercial use only; adaptations shared under CC BY-NC-SA 4.0.",
+      "alt_text": "同样三个GEMM、上固定对角PE并反复使用d列、下随机位置、红渐深及注入点",
+      "source_note": "§IV-B：F2为机制例，非测量。固定PE(d,d)使列d的部分和反复受到同一缺陷，下一GEMM将已有误差作为流式A操作数，再作用在对角PE；可能放大，也受掩蔽、分块、操作数和活跃时段影响。随机位置版本保持示例误差但破坏相关性，不等于真实同一物理故障。实际训练差异见F10及§VIII-B。",
+      "paper_notice": "精确 arXiv v1 CC BY-NC-SA 4.0，仅非商业，改编同许可。F1–3机制与F5–10实验读图；F4代码仅原文。目标128×128 WS PE阵列为软件故障注入模型，实际训练执行不等于被建模加速器的实机故障。",
+      "reuse_notice": "仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    {
+      "id": "arxiv-2026-endure-F3-001abf2790cd485e",
+      "asset": "assets/arxiv-2026-endure-F3-001abf2790cd485e.png",
+      "paper_id": "arxiv-2026-endure",
+      "paper_short": "ENDURE",
+      "paper_title": "Intermittent Hardware Faults in ML Training: Modeling Fidelity and Detection Gaps",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "硬件时空与张量坐标对齐的四阶段注入框架",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 3114,
+      "height": 1008,
+      "source_url": "https://arxiv.org/pdf/2612.32094v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.32094v1#page=7",
+      "source_version": "arXiv 2612.32094v1",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Anubhav Bhatla、Vincent Quentin Ulitzsch、Peter W. Deutsch、Sudhanva Gurumurthi、Vilas Sridharan、Joel S. Emer、Mengjia Yan. Intermittent Hardware Faults in ML Training: Modeling Fidelity and Detection Gaps. arXiv 2612.32094v1. DOI: https://doi.org/10.48550/arXiv.2612.32094. Source: https://arxiv.org/pdf/2612.32094v1. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/; exact version page https://arxiv.org/abs/2612.32094v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied. Noncommercial use only; adaptations shared under CC BY-NC-SA 4.0.",
+      "alt_text": "上方PE×逻辑time格、下方A/B/C，M、A、ΔC三次中间量，黑框追踪同一MAC",
+      "source_note": "§V：先按反向绑定取得缺陷PE的全部MAC集合M，再用间歇活跃过程筛出A⊆M；活跃不保证输出被破坏（电路掩蔽）。离线由网表得到操作数相关误差模式LUT，运行时对当前操作数查得数值误差δ，按输出坐标累积ΔC，软件算出Cfaulty；图示2×2和两个k/n tile，时间是映射逻辑步而非实测ns。每次训练前后向GEMM执行这套抽象，不是在目标PE上新增四段硬件pipeline。F4循环定义与公式2说明空间/时间绑定；实际尺寸补齐后跳过越界坐标。",
+      "paper_notice": "精确 arXiv v1 CC BY-NC-SA 4.0，仅非商业，改编同许可。F1–3机制与F5–10实验读图；F4代码仅原文。目标128×128 WS PE阵列为软件故障注入模型，实际训练执行不等于被建模加速器的实机故障。",
+      "reuse_notice": "仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     }
   ],
   "paper_objects": [
@@ -15249,6 +15327,11 @@
       "paper_id": "arxiv-2026-shine",
       "object_group": "运行时与调度系统",
       "specific_object": "RF能量采集、间歇供电下传感流与HDC推理运行时"
+    },
+    {
+      "paper_id": "arxiv-2026-endure",
+      "object_group": "程序与网络分析、测试、追踪工具",
+      "specific_object": "PE阵列间歇硬件故障的软件注入模型、训练异常检测"
     }
   ],
   "reading_guides": [
@@ -21310,7 +21393,38 @@
           "url": "https://arxiv.org/pdf/2612.35729v1#page=2"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-endure",
+      "primary_object": "程序与网络分析、测试、追踪工具",
+      "specific_object": "PE阵列间歇硬件故障的软件注入模型、训练异常检测",
+      "conditional_design_advice": "注入建模应把目标硬件映射、故障激活、数值误差机制及应用观察分开；不要用随机位置替代有结构的绑定后仍按真实故障解释。",
+      "this_paper_figure_sequence": "F1硬件数据流→F2静态绑定与随机注入机制对照→F3四阶段映射→F4循环定义（原文）→F5/F6检测缺口→F7/F8检测阈值→F9/F10模型近似的影响。",
+      "source_ambiguity_or_scope": "精确 arXiv v1 CC BY-NC-SA 4.0，仅非商业，改编同许可。F1–3机制与F5–10实验读图；F4代码仅原文。目标128×128 WS PE阵列为软件故障注入模型，实际训练执行不等于被建模加速器的实机故障。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2612.32094v1#page=3"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2612.32094v1#page=5"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://arxiv.org/pdf/2612.32094v1#page=7"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录167篇论文的627个非实验图示条目（624个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE 共121篇／395条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录168篇论文的630个非实验图示条目（627个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE 共122篇／398条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

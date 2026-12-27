@@ -75,3 +75,56 @@ F1将搜索主线和测量/隔离基座分层；F2把单lane诊断、预测与�
 **选图建议：** 状态机用不同箭头区分正常进度、能量等待和恢复；给每种阈值精确定义，明确物理输入与可恢复程序状态边界。
 
 </details>
+
+<a id="case-endure"></a>
+## 194. ENDURE：从固定硬件故障到逻辑MAC再到训练异常的抽象边界
+
+F1提供目标阵列的数据流与绑定，F2对照固定位置与随机位置的误差传播，F3同时用硬件时空视图与张量视图跟踪一个MAC。F4为[原文循环代码（p7）](https://arxiv.org/pdf/2612.32094v1#page=7)，仅原文链接。结合[实验F5–F10](../experimental/credits-arxiv-2026-endure.md)看注入简化如何改变检测结论。
+
+### F1：Weight-stationary 目标阵列与张量索引
+
+[![PE坐标、B各元素、Input SRAM送A、累加方向向下、C写回Accumulator SRAM](../gallery/assets/arxiv-2026-endure-F1-bc6fa748a6480268.png)](../gallery/papers/arxiv-2026-endure.md#f1)
+
+*样本外原图 · ENDURE · 物理 p3 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-endure.md#f1) · [原文](https://arxiv.org/pdf/2612.32094v1#page=3)*
+
+**先看图：** 3×3阵列是否就是论文实验的实际芯片大小？同一个PE只计算一个固定MAC吗？
+
+<details><summary>核对答案与画法</summary>
+
+§II-A/V-C/VI：F1只是WS数据流例子，权重B预装，A从左流入，各列部分和向下，PE空间坐标绑定k1,n1，时间循环遍历m及k/n tile；固定映射下同PE对应重复张量坐标但不是单一MAC。实验模拟128×128阵列，BF16乘法器；F1并非实测芯片。
+
+**选图建议：** 硬件抽象画PE坐标、张量索引、数据移动和输出累加；分清示例阵列尺寸与实际配置，保留时空绑定的入口。
+
+</details>
+
+### F2：固定故障PE与随机位置误差传播示意
+
+[![同样三个GEMM、上固定对角PE并反复使用d列、下随机位置、红渐深及注入点](../gallery/assets/arxiv-2026-endure-F2-02d39fe32972f891.png)](../gallery/papers/arxiv-2026-endure.md#f2)
+
+*样本外原图 · ENDURE · 物理 p5 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-endure.md#f2) · [原文](https://arxiv.org/pdf/2612.32094v1#page=5)*
+
+**先看图：** 红色渐深是否是按实测PPL或固定误差数值映射的热力图？随机注入的点更分散是否一定更严重？
+
+<details><summary>核对答案与画法</summary>
+
+§IV-B：F2为机制例，非测量。固定PE(d,d)使列d的部分和反复受到同一缺陷，下一GEMM将已有误差作为流式A操作数，再作用在对角PE；可能放大，也受掩蔽、分块、操作数和活跃时段影响。随机位置版本保持示例误差但破坏相关性，不等于真实同一物理故障。实际训练差异见F10及§VIII-B。
+
+**选图建议：** 对照图保持同一运算序列、张量形状和误差标记，突出单一改变的映射条件；定性颜色不当成量化热力图。
+
+</details>
+
+### F3：硬件时空与张量坐标对齐的四阶段注入框架
+
+[![上方PE×逻辑time格、下方A/B/C，M、A、ΔC三次中间量，黑框追踪同一MAC](../gallery/assets/arxiv-2026-endure-F3-001abf2790cd485e.png)](../gallery/papers/arxiv-2026-endure.md#f3)
+
+*样本外原图 · ENDURE · 物理 p7 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-endure.md#f3) · [原文](https://arxiv.org/pdf/2612.32094v1#page=7)*
+
+**先看图：** 所有经过缺陷PE的MAC是否都会得到非零错误？四阶段框是目标阵列每个周期都执行的硬件电路吗？
+
+<details><summary>核对答案与画法</summary>
+
+§V：先按反向绑定取得缺陷PE的全部MAC集合M，再用间歇活跃过程筛出A⊆M；活跃不保证输出被破坏（电路掩蔽）。离线由网表得到操作数相关误差模式LUT，运行时对当前操作数查得数值误差δ，按输出坐标累积ΔC，软件算出Cfaulty；图示2×2和两个k/n tile，时间是映射逻辑步而非实测ns。每次训练前后向GEMM执行这套抽象，不是在目标PE上新增四段硬件pipeline。F4循环定义与公式2说明空间/时间绑定；实际尺寸补齐后跳过越界坐标。
+
+**选图建议：** 同一颜色贯穿硬件事件、语义坐标和数值更新；分别标缺陷绑定、活跃子集和实际误差，不将软件注入过程误画成硬件执行周期。
+
+</details>

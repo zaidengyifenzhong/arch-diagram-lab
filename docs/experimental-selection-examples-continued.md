@@ -353,3 +353,9 @@
 | Lightspeed F5：搜索进展占六小时最终速度的比例 | 时间进展图标各轨迹归一化的经验终点、统计聚合和未结束/失败情况；不要把达到最终速度比例与提升量占比混用。 | [Lightspeed F5](experimental-specialized-performance-continued.md#lightspeed-f5) |
 | Lightspeed F6：六小时和较早50分钟批次比较 | 历史批次对比展示全部正负结果，但在图旁注明环境与protocol变化、缺失项目和违规样本；若要因果预算实验应同基线、时钟、seed条件与配对测量。 | [Lightspeed F6](experimental-specialized-performance-continued.md#lightspeed-f6) |
 | SHINE F3：不同射频供能下的运行计划构成 | 组成比较用共基线100%堆叠、纹理和行内标签，注明每行分母与类别互斥；另一张表报告计划内完成率及发布后准确率，避免混淆。 | [SHINE F3](experimental-components-continued.md#shine-f3) |
+| ENDURE F5：不同模型和间歇率的损伤漏检次数 | 对离散实验条件分组绘制次数，明确选样格点和各组分母；若要概率还需代表性故障样本及不确定性。 | [ENDURE F5](experimental-specialized-performance-continued.md#endure-f5) |
+| ENDURE F6：跨越质量阈值到首个警报的迟滞 | 延迟分布按明确起止事件和归一化基准分桶，避免阈值跨越、质量损失与真实墙钟时间混称。 | [ENDURE F6](experimental-specialized-performance-continued.md#endure-f6) |
+| ENDURE F7：损伤run与无故障训练loss轨迹 | 同一图保留代表轨迹、正常变化范围与基线；标明代表性单样本，避免把视觉重叠当统计等效。 | [ENDURE F7](experimental-specialized-performance-continued.md#endure-f7) |
+| ENDURE F8：检测阈值扫描的漏检和误报权衡 | 分母不同的两类覆盖率各用曲线，标注阈值方向及校准点；避免将校准样本表现外推为真实告警精度。 | [ENDURE F8](experimental-specialized-performance-continued.md#endure-f8) |
+| ENDURE F9：操作数相关与无关误差采样的结局 | 点图对比离散方法及模型组，同图注明选中子集、阈值与非有限结果专用区域，不强行把NaN编码为有限值。 | [ENDURE F9](experimental-specialized-performance-continued.md#endure-f9) |
+| ENDURE F10：静态绑定和随机位置的损伤与检测结局 | 同选样分组的两对堆叠横条展现边际差异；要回答损伤与检测联合结局应另给交叉表或流向图，禁止从边际自行配对。 | [ENDURE F10](experimental-specialized-performance-continued.md#endure-f10) |

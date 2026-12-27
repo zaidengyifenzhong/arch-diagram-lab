@@ -18887,6 +18887,126 @@
       "license": "CC-BY-NC-SA-4.0",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "review": "§III-B：分母是对应工作负载和RF条件下的输入数量，统计SHINE选择四种计划的份额；并非采集样本比、预测准确率、能量份额。Weak下Minimal分别81%和82%；表I中PAMAP2计划同时改变采样率、长度、HDC维数，KTH固定全clip长度改变帧率和维数；表II计划输入完成率以每个所选计划的预定样本为分母，SHINE的79.07%/63.58%不等于相对High的样本保留比例。实验是10ms步进事件模拟，三小时RF轨迹测量校准但半合成，6折与独立测试集，不是实机部署。"
+    },
+    {
+      "id": "arxiv-2026-endure-f5",
+      "source_id": "arxiv-2026-endure",
+      "figure": "F5",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-endure-F5.png",
+      "sha256": "05b6be3639a860f03193855a30c1407b3a2ed0703eb1dbafb3cec1523b73f0f6",
+      "width": 1530,
+      "height": 636,
+      "crop_box_pdf_points": [
+        46,
+        51,
+        301,
+        157
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§VI/VII-A：4模型各320故障配置（10个选定site×8个ρ×4个PE/seed组合），共1280软件注入训练。损伤为最终验证PPL比同seed无故障基线高>10%或NaN/Inf；检测包含阈值警报、非有限值及最终PPL>100%的实践者判定。90/467损伤run漏检，15/27/15/33分模型；不是90/1280这一分母，也不是现场故障率，故障配置选择影响结果。2%–100%是活跃率范围，不能等同损伤概率。"
+    },
+    {
+      "id": "arxiv-2026-endure-f6",
+      "source_id": "arxiv-2026-endure",
+      "figure": "F6",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-endure-F6.png",
+      "sha256": "717bfb82551458e9cc4e05965ed36e2349ce049fd776f99daea93944237923cf",
+      "width": 1512,
+      "height": 600,
+      "crop_box_pdf_points": [
+        311,
+        49,
+        563,
+        149
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§VII-B：分析375最终触发警报run内，59（15.7%）在首报前最后验证时已较同seed基线PPL高>10%；图分桶是从首次超过+10%质量阈值到首报间的步数／本run总训练步数，并非PPL变化。中位26%、8%–77%，20/59迟滞>40%。停止注入后延续原预算59均未回到10%以内；未测试更早检查点重启。F5另含两实践者判定run，不强行从图推总体报警率。"
+    },
+    {
+      "id": "arxiv-2026-endure-f7",
+      "source_id": "arxiv-2026-endure",
+      "figure": "F7",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-endure-F7.png",
+      "sha256": "47253f157c77d15814113b5a6da4b68a7b8c027025d12ee64290a41ca496a428",
+      "width": 1524,
+      "height": 648,
+      "crop_box_pdf_points": [
+        48,
+        48,
+        302,
+        156
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§VII-C：红线是322M DeepSeek-V3代表性run最终验证PPL高16%，并非整个损伤群体均值；纵轴训练loss而非验证PPL。22条无故障池含4基线seed与18调参不佳但最终PPL不超过基线+100%的run；训练缺陷从step0间歇激活，损伤可平滑提升loss而没有尖峰。横轴各run总训练步的比例不是时间。"
+    },
+    {
+      "id": "arxiv-2026-endure-f8",
+      "source_id": "arxiv-2026-endure",
+      "figure": "F8",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-endure-F8.png",
+      "sha256": "a60ff67afa1c62c0fa613de0e73da2831d269f73d606991ca0e10fe8637da817",
+      "width": 1530,
+      "height": 702,
+      "crop_box_pdf_points": [
+        47,
+        192,
+        302,
+        309
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§VII-C：面板a预clip梯度范数bound B横轴从大到小，减小B提高灵敏度；b更新幅值α为log轴，增大α提高灵敏度。红蓝分母分别为322M模型所有损伤runs及22个无故障校准池；虚线B̂26.3、α̂0.0064是在该池无误报的最敏感设置，仍漏检，其他阈值折衷。作者指出故障从step0可污染warmup估计；无独立部署零误报保证。"
+    },
+    {
+      "id": "arxiv-2026-endure-f9",
+      "source_id": "arxiv-2026-endure",
+      "figure": "F9",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-endure-F9.png",
+      "sha256": "5a18047069b3534eb64e97e4150128dbbcbaa839945e2ce1f2ceb9df88a96b2b",
+      "width": 1518,
+      "height": 648,
+      "crop_box_pdf_points": [
+        311,
+        48,
+        564,
+        156
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§VIII-A：仅选择ENDURE完整操作数key LUT下90个损伤漏检run，对照相同硬件映射及激活条件，改为按site分布独立抽取误差模式；75/90变为NaN发散，因忽略当前乘积操作数导致夸大误差。NaN/Inf是分类带，不是100%数值，不能均值。此为特定条件子集的建模敏感性，不是总体发散率。"
+    },
+    {
+      "id": "arxiv-2026-endure-f10",
+      "source_id": "arxiv-2026-endure",
+      "figure": "F10",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-endure-F10.png",
+      "sha256": "1d2be95c891c44e1a5270042d00b47a9cdc0ae2d64d624f3023867a8bf4994dd",
+      "width": 1518,
+      "height": 504,
+      "crop_box_pdf_points": [
+        48,
+        54,
+        301,
+        138
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§VIII-B：178个基于硬件映射已损伤run（90漏检、88检测且PPL增幅≤100%），随机位置改后138仍损伤、40不损伤，5检测、173未检出。两个边际图不是交叉列联表；173含无损伤run。正文另给88原检测中63仍损伤但漏检；90原漏检中18降至阈值以下。按同一选中case保持活跃条件，只改变误差位置，不是实际故障群体的检测率。"
     }
   ],
   "sources": {
@@ -22010,6 +22130,29 @@
       "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "license_evidence_url": "https://arxiv.org/abs/2612.35729v1"
+    },
+    "arxiv-2026-endure": {
+      "title": "Intermittent Hardware Faults in ML Training: Modeling Fidelity and Detection Gaps",
+      "authors": [
+        "Anubhav Bhatla",
+        "Vincent Quentin Ulitzsch",
+        "Peter W. Deutsch",
+        "Sudhanva Gurumurthi",
+        "Vilas Sridharan",
+        "Joel S. Emer",
+        "Mengjia Yan"
+      ],
+      "version": "arXiv 2612.32094v1",
+      "doi": "10.48550/arXiv.2612.32094",
+      "url": "https://arxiv.org/pdf/2612.32094v1",
+      "bytes": 832335,
+      "sha256": "86ec054c67c36b91988b5944d07854eba2959d152c0bd020382eb932944d6234",
+      "license_evidence": "Exact arXiv v1 abstract declares CC BY-NC-SA 4.0, noncommercial share-alike. F1–3 and F5–10 figures/captions inspected; no separate third-party figure attribution identified; F4 code link only.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_evidence_url": "https://arxiv.org/abs/2612.32094v1"
     }
   }
 }
