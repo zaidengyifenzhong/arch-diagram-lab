@@ -856,3 +856,79 @@
 **数据 → 画法：** 多租户收益图同时显示主任务SLO和额外工作吞吐；明确动态/静态配置、基线在相似SLO水平的点，不跨场景复用百分比。 对读 [机制图](design-systems-continued-2.md#case-sandglass)。
 
 </details>
+
+<a id="sandglass-f10"></a>
+## 原图卡：Sandglass F10：四个prefill batch内的SM动态分配时序
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两行实际prefill分配，蓝132 SM、橙PD-Mux table条目及SM标数，横轴ms](../experimental/assets/arxiv-2026-sandglass-F10.png)](../experimental/assets/arxiv-2026-sandglass-F10.png)
+
+**F10，物理 p9，arXiv 2612.31910v1，样本外预印本，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-sandglass.md#sandglass-f10) · [原文](https://arxiv.org/pdf/2612.31910v1#page=9)。
+
+**先看图：** 蓝色条的长度是否直接表示132 SM都忙？水平空白是否是GPU整个机架闲置？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.4/F10：四个连续prefill batch的实测分配trace，每bar一批，Sandglass在full-GPU和table-based分配间切换七次，较PD-Mux batch completion time降16–28%。PD-Mux整批固定，Sandglass根据decode剩余时间预算改变资源上限。蓝色标全部132 SM可分配，橙色为规则给出的SM数，不是实测各SM忙度；条带空档不能断言全GPU空闲，因为decode另有工作。
+
+**数据 → 画法：** 运行时分配用同一时间轴将不同策略的每批资源条带对齐，标资源数和切换条件；图区分分配和实际occupancy，避免把示意F3与实测F10混淆。 对读 [架构机制](design-systems-continued-2.md#case-sandglass)。
+
+</details>
+
+<a id="sandglass-f11"></a>
+## 原图卡：Sandglass F11：在线改变SLO时的服务连续性
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两面板0–120s累计输出token、按请求提交时间累积违约数，40s目标变化线](../experimental/assets/arxiv-2026-sandglass-F11.png)](../experimental/assets/arxiv-2026-sandglass-F11.png)
+
+**F11，物理 p10，arXiv 2612.31910v1，样本外预印本，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-sandglass.md#sandglass-f11) · [原文](https://arxiv.org/pdf/2612.31910v1#page=10)。
+
+**先看图：** 目标变更后累计违约曲线平缓是否等于恢复时延小于60µs？Restart的43s是不是每个请求延迟？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.4/F11：40s将SGLang服务目标由TTFT改inter-token latency，需要新SM分配表；Sandglass安装表<60µs，据正文后续211请求中仅1–4违约，保留旧表则138。重启原生server首token延迟43s；hot standby故障运行漏171请求、另一无故障运行100请求。图a为累计输出非瞬时吞吐，b按提交时间统计累计SLO misses不是每请求延迟，表安装耗时不等于所有请求恢复时间。
+
+**数据 → 画法：** 在线重配置用显眼事件线、累计有用产出及累计违约配对，另报告控制动作的安装时间和服务恢复延迟；注明重启/故障假设。 对读 [架构机制](design-systems-continued-2.md#case-sandglass)。
+
+</details>
+
+<a id="sandglass-f12"></a>
+## 原图卡：Sandglass F12：同一资源政策下不同实施机制的延迟—吞吐
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三个政策pause、shrink by load、fixed share；foreground p99微秒(log-x)、归一GEMM吞吐，绿色为对应allocation点](../experimental/assets/arxiv-2026-sandglass-F12.png)](../experimental/assets/arxiv-2026-sandglass-F12.png)
+
+**F12，物理 p10，arXiv 2612.31910v1，样本外预印本，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-sandglass.md#sandglass-f12) · [原文](https://arxiv.org/pdf/2612.31910v1#page=10)。
+
+**先看图：** 能否把三面板各最优点相除称为某一机制的加速？固定share为何改善很小？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1/§6.5/F12：主测试H100 NVL，固定allocation rule只变执行机制；背景throughput相对solo execution，前景p99为绝对µs，log刻度。pause时相近GEMM吞吐，Sandglass前景p99较host gating低64%；shrink时文中1.86× streaming吞吐伴随19%更高p99，不能将streaming数字改标为图中GEMM数据；fixed sharing两者相近。绿色点按native allocation设定，不是任意优化后的最优点，面板标题为不同policy。原图legend文字有轻微相贴，保留原样。
+
+**数据 → 画法：** 想隔离机制效果，就固定分配规则与baseline点，按policy分面展示两指标的trade-off；用颜色/marker区分实施机制，图例空间留足。 对读 [架构机制](design-systems-continued-2.md#case-sandglass)。
+
+</details>
+
+<a id="sandglass-f13"></a>
+## 原图卡：Sandglass F13：stream-order与submit/poll信号的机制消融
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三面板让出时间µs、满足1.5×延迟的step份额、run-ahead背景归一吞吐；纹理区分yield边界](../experimental/assets/arxiv-2026-sandglass-F13.png)](../experimental/assets/arxiv-2026-sandglass-F13.png)
+
+**F13，物理 p10，arXiv 2612.31910v1，样本外预印本，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-sandglass.md#sandglass-f13) · [原文](https://arxiv.org/pdf/2612.31910v1#page=10)。
+
+**先看图：** Submit的yield最短为何不一定最优？(b)接近1是所有请求绝对延迟均等吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.5/F13：相同strict-priority 16-SM window应用到GEMM，stream/poll/early submit不同通知方式。poll较Sandglass晚26µs释放SM；submit可早于GPU实际执行，提前限制background。(c)前景step提前1.2ms提交，stream-order保留solo背景吞吐60–65%，submit仅35–36%。(b)是foreground steps满足≤1.5× solo p99的比例（均至少99.9%），非请求平均值或每请求同一耗时；(a)响应更快不是保证总吞吐最高。
+
+**数据 → 画法：** 同政策下拆分控制延迟、SLO达成及背景效率，明确host提交与device执行的时间差；把不同粒度用纹理区分，三面板各自保留单位。 对读 [架构机制](design-systems-continued-2.md#case-sandglass)。
+
+</details>

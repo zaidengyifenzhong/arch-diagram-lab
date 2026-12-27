@@ -328,7 +328,7 @@ F1/F8抽象机架级资源和router/directory，F12/F14解释复用边界、权�
 <a id="case-sandglass"></a>
 ## 197. Sandglass：GPU资源上限、调度策略与执行边界是三个不同层次
 
-先看[原文F1 p1](https://arxiv.org/pdf/2612.31910v1#page=1)、[F2 p2](https://arxiv.org/pdf/2612.31910v1#page=2)、[F4 p4](https://arxiv.org/pdf/2612.31910v1#page=4)，含图标先保留链接；[F6 p7 为代码](https://arxiv.org/pdf/2612.31910v1#page=7)。F3/F5对读[实验原图](../experimental/credits-arxiv-2026-sandglass.md)，理解资源窗口和执行机制。F1策略重配置对照(链接)→F2分层架构(链接)→F3资源窗口→F4信号与回收workflow(链接)→F5三种yield边界→F6策略模块代码(链接)→F7–9性能折中。F10–17待整理。
+先看[原文F1 p1](https://arxiv.org/pdf/2612.31910v1#page=1)、[F2 p2](https://arxiv.org/pdf/2612.31910v1#page=2)、[F4 p4](https://arxiv.org/pdf/2612.31910v1#page=4)，含图标先保留链接；[F6 p7 为代码](https://arxiv.org/pdf/2612.31910v1#page=7)。F3/F5对读[实验原图](../experimental/credits-arxiv-2026-sandglass.md)，理解资源窗口和执行机制。F1策略重配置对照(链接)→F2分层架构(链接)→F3资源窗口→F4信号与回收workflow(链接)→F5三种yield边界→F6策略模块代码(链接)→F7–9性能折中。F10–13实际分配、在线更新及同政策机制消融；F14–17待整理。
 
 ### F3：GPU资源窗口：空闲上限、紧迫触发与响应目标
 

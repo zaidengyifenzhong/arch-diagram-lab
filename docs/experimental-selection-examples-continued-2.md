@@ -50,3 +50,7 @@
 | Sandglass F7：前景SLO违约与背景吞吐折中 | 两目标用吞吐–违约二维散点并画硬预算线，比较可行点而非只取最右；分别写明负载/单位，保留未达预算的方案。 | [Sandglass F7](experimental-inference-serving-continued.md#sandglass-f7) |
 | Sandglass F8：三种负载的SLO达成率点图 | 相同百分比尺度下用对齐点图与直接标注百分点，避免截断条形产生面积错觉；明确比较对象、达成率分母和绝对水平。 | [Sandglass F8](experimental-inference-serving-continued.md#sandglass-f8) |
 | Sandglass F9：三个tenant共GPU时的SLO与embedding吞吐 | 多租户收益图同时显示主任务SLO和额外工作吞吐；明确动态/静态配置、基线在相似SLO水平的点，不跨场景复用百分比。 | [Sandglass F9](experimental-inference-serving-continued.md#sandglass-f9) |
+| Sandglass F10：四个prefill batch内的SM动态分配时序 | 运行时分配用同一时间轴将不同策略的每批资源条带对齐，标资源数和切换条件；图区分分配和实际occupancy，避免把示意F3与实测F10混淆。 | [Sandglass F10](experimental-inference-serving-continued.md#sandglass-f10) |
+| Sandglass F11：在线改变SLO时的服务连续性 | 在线重配置用显眼事件线、累计有用产出及累计违约配对，另报告控制动作的安装时间和服务恢复延迟；注明重启/故障假设。 | [Sandglass F11](experimental-inference-serving-continued.md#sandglass-f11) |
+| Sandglass F12：同一资源政策下不同实施机制的延迟—吞吐 | 想隔离机制效果，就固定分配规则与baseline点，按policy分面展示两指标的trade-off；用颜色/marker区分实施机制，图例空间留足。 | [Sandglass F12](experimental-inference-serving-continued.md#sandglass-f12) |
+| Sandglass F13：stream-order与submit/poll信号的机制消融 | 同政策下拆分控制延迟、SLO达成及背景效率，明确host提交与device执行的时间差；把不同粒度用纹理区分，三面板各自保留单位。 | [Sandglass F13](experimental-inference-serving-continued.md#sandglass-f13) |

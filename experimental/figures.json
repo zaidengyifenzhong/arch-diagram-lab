@@ -19846,6 +19846,86 @@
       "license": "CC-BY-NC-SA-4.0",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "review": "§6.3/F9：Azure morning ramp，PD-Multiplexing仍管理prefill/decode，另一policy在prefill压力时缩embedding至8 SM。Sandglass 1260 passages/s且98.3% SLO attainment即约1.7% misses；相比4-SM Green Context 98.0% attainment时吞吐4×。static MPS与Green Context为多容量扫描连线，其他policy单点。F7对象ResNet且1%预算，本图Qwen serving无同一预算线，不能直比两倍数或称零违约。"
+    },
+    {
+      "id": "arxiv-2026-sandglass-f10",
+      "source_id": "arxiv-2026-sandglass",
+      "figure": "F10",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-sandglass-F10.png",
+      "sha256": "0db151449a3db13b048330c3b6b9d353dd180937110240cc4f129f7135a3063e",
+      "width": 1458,
+      "height": 462,
+      "crop_box_pdf_points": [
+        317,
+        202,
+        560,
+        279
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§6.4/F10：四个连续prefill batch的实测分配trace，每bar一批，Sandglass在full-GPU和table-based分配间切换七次，较PD-Mux batch completion time降16–28%。PD-Mux整批固定，Sandglass根据decode剩余时间预算改变资源上限。蓝色标全部132 SM可分配，橙色为规则给出的SM数，不是实测各SM忙度；条带空档不能断言全GPU空闲，因为decode另有工作。"
+    },
+    {
+      "id": "arxiv-2026-sandglass-f11",
+      "source_id": "arxiv-2026-sandglass",
+      "figure": "F11",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-sandglass-F11.png",
+      "sha256": "652cfb98d291c04e2d13077b5082be942a54cdd742889670c126b783fadf9955",
+      "width": 1464,
+      "height": 522,
+      "crop_box_pdf_points": [
+        53,
+        71,
+        297,
+        158
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§6.4/F11：40s将SGLang服务目标由TTFT改inter-token latency，需要新SM分配表；Sandglass安装表<60µs，据正文后续211请求中仅1–4违约，保留旧表则138。重启原生server首token延迟43s；hot standby故障运行漏171请求、另一无故障运行100请求。图a为累计输出非瞬时吞吐，b按提交时间统计累计SLO misses不是每请求延迟，表安装耗时不等于所有请求恢复时间。"
+    },
+    {
+      "id": "arxiv-2026-sandglass-f12",
+      "source_id": "arxiv-2026-sandglass",
+      "figure": "F12",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-sandglass-F12.png",
+      "sha256": "bc1f94383a4e652e223aa20c3e55399cab7a183a228a382bc3dc07a1ab6c3999",
+      "width": 1458,
+      "height": 516,
+      "crop_box_pdf_points": [
+        317,
+        71,
+        560,
+        157
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§6.1/§6.5/F12：主测试H100 NVL，固定allocation rule只变执行机制；背景throughput相对solo execution，前景p99为绝对µs，log刻度。pause时相近GEMM吞吐，Sandglass前景p99较host gating低64%；shrink时文中1.86× streaming吞吐伴随19%更高p99，不能将streaming数字改标为图中GEMM数据；fixed sharing两者相近。绿色点按native allocation设定，不是任意优化后的最优点，面板标题为不同policy。原图legend文字有轻微相贴，保留原样。"
+    },
+    {
+      "id": "arxiv-2026-sandglass-f13",
+      "source_id": "arxiv-2026-sandglass",
+      "figure": "F13",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-sandglass-F13.png",
+      "sha256": "ffc028d14c18eac3e056069a80a78c7d29f5bd123798ec5d605ad2d1c9fc479c",
+      "width": 1458,
+      "height": 582,
+      "crop_box_pdf_points": [
+        317,
+        193,
+        560,
+        290
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§6.5/F13：相同strict-priority 16-SM window应用到GEMM，stream/poll/early submit不同通知方式。poll较Sandglass晚26µs释放SM；submit可早于GPU实际执行，提前限制background。(c)前景step提前1.2ms提交，stream-order保留solo背景吞吐60–65%，submit仅35–36%。(b)是foreground steps满足≤1.5× solo p99的比例（均至少99.9%），非请求平均值或每请求同一耗时；(a)响应更快不是保证总吞吐最高。"
     }
   ],
   "sources": {
