@@ -975,3 +975,72 @@ F1用已公开、作者称厂商已修复的案例区分补丁模块含有代码
 **选图建议：** 用可辨别的集合符号、编译版本与候选分支说明检查范围，不把候选筛选等同最终缺陷或完整证明。
 
 </details>
+
+### 原文对读：Async RL 中分配节点和权重版本间隙（仅原文）
+
+[Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness](https://arxiv.org/abs/2612.39594v1) · [F1 p1](https://arxiv.org/pdf/2612.39594v1#page=1) · [F2 p5](https://arxiv.org/pdf/2612.39594v1#page=5) · [F3 p9](https://arxiv.org/pdf/2612.39594v1#page=9) · [F5 p11](https://arxiv.org/pdf/2612.39594v1#page=11) · [F7 p13](https://arxiv.org/pdf/2612.39594v1#page=13)。Kazuki Fujii 等，arXiv 2612.39594v1，PDF 38页、1,320,156字节、SHA-256 `1e90d67972cbe3c88aa18051c37446291513fe002b8f37fa75652e20ca2b1e5b`。版本页CC BY 4.0，但精确PDF首页含 NVIDIA © 2026 All rights reserved，许可文字冲突，因此仅原文链接，未复制图像或计入收录原图。
+
+**先看图：** F2为什么FIFO中较老的数据可能被送回rollout，而不是更新trainer？F1/F5的maximum weight staleness相同，意味着实际训练样本年龄与每步耗时相同吗？
+
+<details><summary>核对答案</summary>
+
+§3/F2：rollout独立节点生成并评分prompt groups，trainer从FIFO取有效batch；权重版本差 S 超过Wmax的group重新生成。训练端每optimizer update广播权重。Eq2每步耗时近似训练和rollout阶段（含各自非重叠开销）两者的最大值，不是简单相加。F3用固定8节点改变train:rollout数量，Qwen3-4B 1:7 train-bound平均338s到2:6约157s（2.15×更新速率），3:5则rollout-bound约167s；标注的近似balance point由两时间曲线取得，并非另一个实测配置。Qwen3-30B-A3B未开R3时2:6和3:5约268s但前者更旧，R3改变rollout时间导致平衡点改变。
+
+§5.2/F5：1:7中增Wmax，trainer速率仍是瓶颈，mean step time近似不变而实际训练数据staleness上升至有限buffer边界；2:6在Wmax≥4后约2.8–3.2，Wmax=2时约17% group被丢回重生成，耗时升至201s。误差棒为±1σ、shade为p10–p90，不是95%置信区间。F7用sample-level/token-level loss切换说明同数据staleness可出现不同准确率结果，乃所测配置的稳定性边界而非通用阈值。F4训练到目标的墙钟速度还取决于每步准确率改善，不只更新吞吐。
+
+这与[HiVa-GRPO的训练预算对读](design-specialized-continued.md#case-hiva-grpo)共同说明：标称训练步数、采样rollout数量、分组有效性、实际版本间隙和墙钟时间彼此不同。画跨节点训练流水线应同时标物理节点比、FIFO/丢弃反馈、各阶段服务时间、实际数据年龄及独立收敛结果。两篇论文工作负载和任务不同，不作绝对性能比较。
+
+</details>
+
+<a id="case-macs-ssd"></a>
+## 186. MACS：从SSD查询卸载到可编程片内数据通路
+
+F1用同一查询对比传统计算存储与多site方法；F2说明逻辑查询依赖；F3展开实际设备内部抽象、RISC-V控制和带宽配置。F4为单site Helvara原型板照片，[原文p9](https://arxiv.org/pdf/2612.35765v1#page=9)仅链接，不入图库。
+
+### F1：同Parquet-to-Arrow查询的传统计算SSD与MACS比较
+
+[![host/device/flash 双图、f1/f2/f3位置、原始与处理数据、虚线控制流](../gallery/assets/arxiv-2026-macs-ssd-F1-e759659cfbf645fc.png)](../gallery/papers/arxiv-2026-macs-ssd.md#f1)
+
+*样本外原图 · MACS · 物理 p1 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-macs-ssd.md#f1) · [原文](https://arxiv.org/pdf/2612.35765v1#page=1)*
+
+**先看图：** 两个系统都在存储端处理数据，为什么MACS说能减少host介入？是否图里每条箭头都是一次PCIe DMA？
+
+<details><summary>核对答案与画法</summary>
+
+§1：同一查询f2读取Parquet metadata并协调，标准设备由host控制读取和卸载，f1/f3离线/firmware运行；MACS把f2移到Aggregation site，并让f1（过滤）靠近flash、f3（格式转换）靠近DMA沿数据路径处理。颜色区分raw/processed data、虚线是control；数字步骤是查询示例，不是每箭头一次实际DMA或测量字节。
+
+**选图建议：** 固定应用与物理组件，比较控制放置和data path变化；保留图例、操作编号以及host/device边界，不将路径数量直接变成性能倍数。
+
+</details>
+
+### F2：Parquet筛选与Arrow生成的逻辑依赖
+
+[![f2读footer与选择page，f1过滤值，f3向host写array；右Parquet row group及metadata](../gallery/assets/arxiv-2026-macs-ssd-F2-2722078be436db08.png)](../gallery/papers/arxiv-2026-macs-ssd.md#f2)
+
+*样本外原图 · MACS · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-macs-ssd.md#f2) · [原文](https://arxiv.org/pdf/2612.35765v1#page=2)*
+
+**先看图：** f2与f1/f3的虚线是数据在DRAM里的拷贝吗？处理的位置是否已由此图规定？
+
+<details><summary>核对答案与画法</summary>
+
+§2.1：f2读footer/page index判断哪些row group可能命中，f1读取/解码/过滤列a并识别匹配行，f3读取列b保留匹配行并写host Arrow buffers。紫色数据箭头与虚控制分开，图以逻辑依赖说明为何协调者也应靠近数据；F3才给硬件site映射。方框大小和连线不意味着必然一次内存读取或物理存储容量。
+
+**选图建议：** 逻辑查询先明确元数据依赖、索引和输出格式，再在硬件图映射职责，防止把控制流和数据复制混画。
+
+</details>
+
+### F3：MACS多site硬件抽象与相对带宽配置
+
+[![DMA、Aggregation、Interconnect、Flash、Device memory及PCIe；可编程core、configurable和fixed-function单元](../gallery/assets/arxiv-2026-macs-ssd-F3-d4a8f2afc9fa8f48.png)](../gallery/papers/arxiv-2026-macs-ssd.md#f3)
+
+*样本外原图 · MACS · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-macs-ssd.md#f3) · [原文](https://arxiv.org/pdf/2612.35765v1#page=4)*
+
+**先看图：** 图中1×、n×、≥3n×是否是实测链路Gb/s？Interconnect运行同样的RISC-V程序吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3：PCIe前端设为1×，后端flash总能力n×，各site到device memory至少n×，连接Flash/Aggregation/memory的NoC cross-bandwidth至少3n×（设计尺寸关系）。DMA/Aggregation/Flash采用按site角色定制RISC-V控制及辅助固定/可配单元；Interconnect无这类core，为NoC路由。默认NVMe可沿存储路径转发，offload可在内部经过Aggregation或循环而不达host。§7仍需集成各site原型，不把这张结构图及标称比率说成完整可用SSD测得带宽。
+
+**选图建议：** 架构图把计算放置、存储和连接画在一条实际I/O路径上，标带宽的相对参考；不同site是否可编程及设计目标和原型验证分别表达。
+
+</details>

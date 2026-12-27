@@ -78,6 +78,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'arxiv-2026-hiva-grpo': 'RTL验证、生成与修复工具',
     'arxiv-2026-subcubic-llm': '矩阵与张量计算内核',
     'arxiv-2026-spikes-needed': '专用加速器与可重构/存内计算平台',
+    'arxiv-2026-macs-ssd': '文件、存储与缓存软件',
     'arxiv-2026-decompresso': '专用加速器与可重构/存内计算平台',
     'arxiv-2026-amisim': '模拟器与仿真平台',
     'arxiv-2026-sbox': '内存保护与资源隔离构件',

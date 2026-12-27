@@ -13882,6 +13882,78 @@
       "alt_text": "一SM上W0–7计算、W8通信，AllReduce输出（左）和AllToAll输入（右），warmup及steady state",
       "source_note": "§5：1-SM抽象，W0–7为计算warp、W8通信，左延后部分M4/M5到下tile计算期间，使输出发送稳态交错；右必须先接收输入tile的quarter-matrix rows，接收后依submatmul-inner/tile-outer次序计算。Mi^j是第i submatmul第j tile，Yi^j/Xi^j表示相应通信。依赖图合法交织，说明图中稳态标7K/2 tile waves；正文按输出tile或迭代另给7K/8=0.875K overlap，不是按图测得ns或带宽、也非所有通信完全隐藏。",
       "paper_notice": "精确版本七幅编号图中F1/F3–F5非实验，F6/F7实验，F2纯公式原文链接。F5时间单位为tile waves的计划示意，非实机trace。"
+    },
+    {
+      "id": "arxiv-2026-macs-ssd-F1-e759659cfbf645fc",
+      "asset": "assets/arxiv-2026-macs-ssd-F1-e759659cfbf645fc.png",
+      "paper_id": "arxiv-2026-macs-ssd",
+      "paper_short": "MACS",
+      "paper_title": "MACS: One SSD, Many Places to Compute",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "同Parquet-to-Arrow查询的传统计算SSD与MACS比较",
+      "category": "非实验图",
+      "pdf_page": 1,
+      "width": 1452,
+      "height": 1158,
+      "source_url": "https://arxiv.org/pdf/2612.35765v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.35765v1#page=1",
+      "source_version": "arXiv 2612.35765v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Alberto Lerner、Philippe Bonnet、Kibin Park、Sangjin Lee. MACS: One SSD, Many Places to Compute. arXiv 2612.35765v1. DOI: https://doi.org/10.48550/arXiv.2612.35765. Source: https://arxiv.org/pdf/2612.35765v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.35765v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "host/device/flash 双图、f1/f2/f3位置、原始与处理数据、虚线控制流",
+      "source_note": "§1：同一查询f2读取Parquet metadata并协调，标准设备由host控制读取和卸载，f1/f3离线/firmware运行；MACS把f2移到Aggregation site，并让f1（过滤）靠近flash、f3（格式转换）靠近DMA沿数据路径处理。颜色区分raw/processed data、虚线是control；数字步骤是查询示例，不是每箭头一次实际DMA或测量字节。",
+      "paper_notice": "精确版本页及PDF首页明确CC BY 4.0，正文标CIDR 2027（会议尚未召开），本库按2026预印本版本。F1–F3非实验原图，F4照片仅链接。F3带宽相对设计目标，非已完成整机性能测量，论文表述site原型集成仍属未来工作。"
+    },
+    {
+      "id": "arxiv-2026-macs-ssd-F2-2722078be436db08",
+      "asset": "assets/arxiv-2026-macs-ssd-F2-2722078be436db08.png",
+      "paper_id": "arxiv-2026-macs-ssd",
+      "paper_short": "MACS",
+      "paper_title": "MACS: One SSD, Many Places to Compute",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "Parquet筛选与Arrow生成的逻辑依赖",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 1476,
+      "height": 516,
+      "source_url": "https://arxiv.org/pdf/2612.35765v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.35765v1#page=2",
+      "source_version": "arXiv 2612.35765v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Alberto Lerner、Philippe Bonnet、Kibin Park、Sangjin Lee. MACS: One SSD, Many Places to Compute. arXiv 2612.35765v1. DOI: https://doi.org/10.48550/arXiv.2612.35765. Source: https://arxiv.org/pdf/2612.35765v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.35765v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "f2读footer与选择page，f1过滤值，f3向host写array；右Parquet row group及metadata",
+      "source_note": "§2.1：f2读footer/page index判断哪些row group可能命中，f1读取/解码/过滤列a并识别匹配行，f3读取列b保留匹配行并写host Arrow buffers。紫色数据箭头与虚控制分开，图以逻辑依赖说明为何协调者也应靠近数据；F3才给硬件site映射。方框大小和连线不意味着必然一次内存读取或物理存储容量。",
+      "paper_notice": "精确版本页及PDF首页明确CC BY 4.0，正文标CIDR 2027（会议尚未召开），本库按2026预印本版本。F1–F3非实验原图，F4照片仅链接。F3带宽相对设计目标，非已完成整机性能测量，论文表述site原型集成仍属未来工作。"
+    },
+    {
+      "id": "arxiv-2026-macs-ssd-F3-d4a8f2afc9fa8f48",
+      "asset": "assets/arxiv-2026-macs-ssd-F3-d4a8f2afc9fa8f48.png",
+      "paper_id": "arxiv-2026-macs-ssd",
+      "paper_short": "MACS",
+      "paper_title": "MACS: One SSD, Many Places to Compute",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "MACS多site硬件抽象与相对带宽配置",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 3048,
+      "height": 702,
+      "source_url": "https://arxiv.org/pdf/2612.35765v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.35765v1#page=4",
+      "source_version": "arXiv 2612.35765v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Alberto Lerner、Philippe Bonnet、Kibin Park、Sangjin Lee. MACS: One SSD, Many Places to Compute. arXiv 2612.35765v1. DOI: https://doi.org/10.48550/arXiv.2612.35765. Source: https://arxiv.org/pdf/2612.35765v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.35765v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "DMA、Aggregation、Interconnect、Flash、Device memory及PCIe；可编程core、configurable和fixed-function单元",
+      "source_note": "§3：PCIe前端设为1×，后端flash总能力n×，各site到device memory至少n×，连接Flash/Aggregation/memory的NoC cross-bandwidth至少3n×（设计尺寸关系）。DMA/Aggregation/Flash采用按site角色定制RISC-V控制及辅助固定/可配单元；Interconnect无这类core，为NoC路由。默认NVMe可沿存储路径转发，offload可在内部经过Aggregation或循环而不达host。§7仍需集成各site原型，不把这张结构图及标称比率说成完整可用SSD测得带宽。",
+      "paper_notice": "精确版本页及PDF首页明确CC BY 4.0，正文标CIDR 2027（会议尚未召开），本库按2026预印本版本。F1–F3非实验原图，F4照片仅链接。F3带宽相对设计目标，非已完成整机性能测量，论文表述site原型集成仍属未来工作。"
     }
   ],
   "paper_objects": [
@@ -14679,6 +14751,11 @@
       "paper_id": "arxiv-2026-subcubic-llm",
       "object_group": "矩阵与张量计算内核",
       "specific_object": "LLM sub-cubic矩阵乘、精度融合、GPU通信与调度"
+    },
+    {
+      "paper_id": "arxiv-2026-macs-ssd",
+      "object_group": "文件、存储与缓存软件",
+      "specific_object": "可编程计算存储SSD、多site I/O数据流与内带宽"
     }
   ],
   "reading_guides": [
@@ -20506,7 +20583,38 @@
           "url": "https://arxiv.org/pdf/2612.40290v1#page=7"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-macs-ssd",
+      "primary_object": "文件、存储与缓存软件",
+      "specific_object": "可编程计算存储SSD、多site I/O数据流与内带宽",
+      "conditional_design_advice": "先用相同查询比较数据路径，再展示功能依赖和真实硬件site抽象；将数据/控制、相对带宽配置与实测系统分开。",
+      "this_paper_figure_sequence": "F1标准设备与MACS的操作路径→F2Parquet查询控制流与数据流→F3四site内部结构与带宽→F4单site硬件照片（源链接）。",
+      "source_ambiguity_or_scope": "精确版本页及PDF首页明确CC BY 4.0，正文标CIDR 2027（会议尚未召开），本库按2026预印本版本。F1–F3非实验原图，F4照片仅链接。F3带宽相对设计目标，非已完成整机性能测量，论文表述site原型集成仍属未来工作。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            1
+          ],
+          "url": "https://arxiv.org/pdf/2612.35765v1#page=1"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            2
+          ],
+          "url": "https://arxiv.org/pdf/2612.35765v1#page=2"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2612.35765v1#page=4"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录159篇论文的605个非实验图示条目（602个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM 共113篇／373条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录160篇论文的608个非实验图示条目（605个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS 共114篇／376条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
