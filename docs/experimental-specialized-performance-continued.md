@@ -210,3 +210,98 @@
 **数据 → 画法：** 同选样分组的两对堆叠横条展现边际差异；要回答损伤与检测联合结局应另给交叉表或流向图，禁止从边际自行配对。 对读 [机制图](design-systems-continued-2.md#case-endure)。
 
 </details>
+
+<a id="kantables-f2"></a>
+## 原图卡：KANtables F2：等模型内存预算的测试RMSE曲线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![4种物理模型log-log折线；5种方法，3个数据划分均值及范围，预算虚线](../experimental/assets/arxiv-2026-kan-tables-F2.png)](../experimental/assets/arxiv-2026-kan-tables-F2.png)
+
+**F2，物理 p5，arXiv 2612.29703v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-kan-tables.md#kantables-f2) · [原文](https://arxiv.org/pdf/2612.29703v1#page=5)。
+
+**先看图：** 蓝线低是否意味着已经战胜所有查表方法？内存是设备总RAM还是模型数据大小？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.2–3.3、5.1：模型内存仅C kernel储存表/权重/scale，不含code、stack、临时buffer、vendor workspace；每预算按validation挑选，测试RMSE除以该模型最佳128KB anisotropic grid的测试RMSE。线为3划分均值，带为min–max非置信区间，MLP仅split0前四种shape。此图不含后来加入的sparse grid；§5.2在128KB sparse grid于8个高维模型中4–6个胜过KAN，否定了普适等内存胜利。
+
+**数据 → 画法：** 双对数展示多个数量级内存和误差，标各自归一参考及模型数据内存范围；图旁说明对照族的遗漏与后续反例。
+
+</details>
+
+<a id="kantables-f3"></a>
+## 原图卡：KANtables F3：误差—单次调用延迟Pareto前沿
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PV模块和MSIS7两个log-log图，分方法前沿包括稀疏网格](../experimental/assets/arxiv-2026-kan-tables-F3.png)](../experimental/assets/arxiv-2026-kan-tables-F3.png)
+
+**F3，物理 p6，arXiv 2612.29703v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-kan-tables.md#kantables-f3) · [原文](https://arxiv.org/pdf/2612.29703v1#page=6)。
+
+**先看图：** F2和F3是否可以直接对同一模型数据大小排序？图中点连起来是否表示随运行时间不断训练？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.3/5.2：F3只split0，Cortex-A53（1.416GHz）单次调用延迟中位数；纵轴同一模型最佳128KB anisotropic grid归一的测试RMSE。各点为候选配置Pareto边界，不是训练历程。PV sparse grid>10µs可达到最低误差；MSIS7相较sparse grid KAN更快且更准确，但图中更慢MLP的低误差点仍存在，不能断言KAN支配所有MLP。等时和等误差比较与F2等内存比较回答不同问题。
+
+**数据 → 画法：** 用Pareto前沿呈现可选方案的两指标取舍；注明候选如何筛选、实测延迟统计、数据划分，勿当时序曲线。
+
+</details>
+
+<a id="kantables-f4"></a>
+## 原图卡：KANtables F4：固定模型变输入维数的对照与阈值
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![MSIS自由输入3–7，灰三splits蓝均值，128KB误差比与阈值虚线](../experimental/assets/arxiv-2026-kan-tables-F4.png)](../experimental/assets/arxiv-2026-kan-tables-F4.png)
+
+**F4，物理 p6，arXiv 2612.29703v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-kan-tables.md#kantables-f4) · [原文](https://arxiv.org/pdf/2612.29703v1#page=6)。
+
+**先看图：** 比值1.2是否等同KAN的RMSE降低20%？维数扫描是否换了五种物理模型？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4/5.3：MSIS仅让前d个输入自由，其余固定到box中心，保持同一物理模型。分子为已纳入的最佳grid/CP/GA2M表RMSE、分母KAN RMSE；KAN=0.8×对手时比值1.25，阈值不是1.2；三个数据划分灰点、蓝均值。3/4输入比值0.67–0.83，5输入1.19–1.29接近阈值，6/7为1.59–1.95，rank相关0.90。此原规则不包含后续sparse grid，不能泛化所有表或噪声数据。
+
+**数据 → 画法：** 固定模型只改变自由度，画独立划分及均值、注明胜利阈值的分母换算；用后续反例说明适用边界。
+
+</details>
+
+<a id="kantables-f5"></a>
+## 原图卡：KANtables F5：三个嵌入平台的误差—时延Pareto前沿
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Cortex-A53 NEON、ESP32 RAM、Cortex-M4 flash三图，msis7 split0](../experimental/assets/arxiv-2026-kan-tables-F5.png)](../experimental/assets/arxiv-2026-kan-tables-F5.png)
+
+**F5，物理 p7，arXiv 2612.29703v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-kan-tables.md#kantables-f5) · [原文](https://arxiv.org/pdf/2612.29703v1#page=7)。
+
+**先看图：** 相同µs单位是否可以把RAM与flash的差异全归因于处理器微架构？单点最低误差是否对应最快配置？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.3/5.4：同msis7 split0，板卡CPU频率、NEON、存储位置和kernel均不同；A53 1.416GHz（图约1.4）、ESP32 240MHz RAM、M4 84MHz flash。延迟单次调用中位数，MLP取自行/vendor kernel更快者；同一128KB anisotropic grid误差为基线。F5未绘sparse grids，最低延迟和误差的Pareto点分开，不能据此推CPU纯微架构倍率；F3包含sparse grid。
+
+**数据 → 画法：** 跨平台Pareto分面标题明确频率、向量化及模型位置；若比较硬件差异需另匹配软件、存储和运行条件。
+
+</details>
+
+<a id="kantables-f6"></a>
+## 原图卡：KANtables F6：匹配目标误差后节省的模型内存
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![各物理模型横向点和范围，记号区分KAN、sparse grid、CP、MLP、polynomial，log memory saved](../experimental/assets/arxiv-2026-kan-tables-F6.png)](../experimental/assets/arxiv-2026-kan-tables-F6.png)
+
+**F6，物理 p7，arXiv 2612.29703v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-kan-tables.md#kantables-f6) · [原文](https://arxiv.org/pdf/2612.29703v1#page=7)。
+
+**先看图：** 哪种方法最省内存是否已经证明它最快？无点是0×还是没给可比结果？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.5：匹配每模型最佳128KB anisotropic grid的精度，再看128KB／所需模型数据内存，越右越省；均值/范围3划分，MLP仅split0，非CI。KAN高维8模型节省7.2–39×，CP仅5/8达到目标且有时更省；gasz7小MLP约76×而KAN约15×。某方法无标记不是0×。同等目标精度的内存比不能代替实际延迟、总RAM或最高精度对比；作者在§6明确后验规则未经预先预测验证。
+
+**数据 → 画法：** 在固定目标质量后画横向dot-range及对数内存比；缺失值不画0，并说明均值范围和未达到目标的方案。
+
+</details>

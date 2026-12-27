@@ -19235,6 +19235,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§7.5：a扩大host DRAM experts比例，H2D与collective压力及vLLM阻塞增加；b缩短EPLB周期意味着更频繁设备间专家迁移，vLLM中断处理，CoordFlow近恒定；两个不同机制/workload，b仅列vLLM与CoordFlow（FluxMoE未列，不代表零），纵轴是NODE配置的平均绝对TTFT秒，不是所有平台归一化加速比。图注未给两个小图更细负载设置，不能用于跨工作负载效果比较。"
+    },
+    {
+      "id": "arxiv-2026-kan-tables-f2",
+      "source_id": "arxiv-2026-kan-tables",
+      "figure": "F2",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-kan-tables-F2.png",
+      "sha256": "23e3ef4ccf7f9bb1ee24d1f8d1bb1168318388839b6d0b49b21adc5e8542eb9b",
+      "width": 3102,
+      "height": 2178,
+      "crop_box_pdf_points": [
+        48,
+        55,
+        565,
+        418
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.2–3.3、5.1：模型内存仅C kernel储存表/权重/scale，不含code、stack、临时buffer、vendor workspace；每预算按validation挑选，测试RMSE除以该模型最佳128KB anisotropic grid的测试RMSE。线为3划分均值，带为min–max非置信区间，MLP仅split0前四种shape。此图不含后来加入的sparse grid；§5.2在128KB sparse grid于8个高维模型中4–6个胜过KAN，否定了普适等内存胜利。"
+    },
+    {
+      "id": "arxiv-2026-kan-tables-f3",
+      "source_id": "arxiv-2026-kan-tables",
+      "figure": "F3",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-kan-tables-F3.png",
+      "sha256": "c51ae917c21a55a652e5a3685ce02e8c9bfeff99fdd7135afcb7db0439ba90fa",
+      "width": 3108,
+      "height": 1116,
+      "crop_box_pdf_points": [
+        48,
+        55,
+        566,
+        241
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.3/5.2：F3只split0，Cortex-A53（1.416GHz）单次调用延迟中位数；纵轴同一模型最佳128KB anisotropic grid归一的测试RMSE。各点为候选配置Pareto边界，不是训练历程。PV sparse grid>10µs可达到最低误差；MSIS7相较sparse grid KAN更快且更准确，但图中更慢MLP的低误差点仍存在，不能断言KAN支配所有MLP。等时和等误差比较与F2等内存比较回答不同问题。"
+    },
+    {
+      "id": "arxiv-2026-kan-tables-f4",
+      "source_id": "arxiv-2026-kan-tables",
+      "figure": "F4",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-kan-tables-F4.png",
+      "sha256": "104175ad5b665795d2948ed80308af9200f17991c712b75e787fb7df3e7e532a",
+      "width": 1512,
+      "height": 1062,
+      "crop_box_pdf_points": [
+        49,
+        524,
+        301,
+        701
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4/5.3：MSIS仅让前d个输入自由，其余固定到box中心，保持同一物理模型。分子为已纳入的最佳grid/CP/GA2M表RMSE、分母KAN RMSE；KAN=0.8×对手时比值1.25，阈值不是1.2；三个数据划分灰点、蓝均值。3/4输入比值0.67–0.83，5输入1.19–1.29接近阈值，6/7为1.59–1.95，rank相关0.90。此原规则不包含后续sparse grid，不能泛化所有表或噪声数据。"
+    },
+    {
+      "id": "arxiv-2026-kan-tables-f5",
+      "source_id": "arxiv-2026-kan-tables",
+      "figure": "F5",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-kan-tables-F5.png",
+      "sha256": "3b747957e817758d99ba7c6081562626b73b86a86bb747527d90445540820b9b",
+      "width": 3102,
+      "height": 1116,
+      "crop_box_pdf_points": [
+        48,
+        55,
+        565,
+        241
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.3/5.4：同msis7 split0，板卡CPU频率、NEON、存储位置和kernel均不同；A53 1.416GHz（图约1.4）、ESP32 240MHz RAM、M4 84MHz flash。延迟单次调用中位数，MLP取自行/vendor kernel更快者；同一128KB anisotropic grid误差为基线。F5未绘sparse grids，最低延迟和误差的Pareto点分开，不能据此推CPU纯微架构倍率；F3包含sparse grid。"
+    },
+    {
+      "id": "arxiv-2026-kan-tables-f6",
+      "source_id": "arxiv-2026-kan-tables",
+      "figure": "F6",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-kan-tables-F6.png",
+      "sha256": "6a5bd50a935d3a84f806b2beb3c75722b5dbfd4b48727d962d58ef2220d8cc4b",
+      "width": 1524,
+      "height": 1548,
+      "crop_box_pdf_points": [
+        50,
+        452,
+        304,
+        710
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.5：匹配每模型最佳128KB anisotropic grid的精度，再看128KB／所需模型数据内存，越右越省；均值/范围3划分，MLP仅split0，非CI。KAN高维8模型节省7.2–39×，CP仅5/8达到目标且有时更省；gasz7小MLP约76×而KAN约15×。某方法无标记不是0×。同等目标精度的内存比不能代替实际延迟、总RAM或最高精度对比；作者在§6明确后验规则未经预先预测验证。"
     }
   ],
   "sources": {
@@ -22394,6 +22489,21 @@
       "bytes": 1182587,
       "sha256": "4add2441f9169f4a5d2cdb19178af716ce6eb5df81df230b29f89f00260f5da4",
       "license_evidence": "Exact arXiv v1 page declares CC BY 4.0; F1–8 captions and content inspected, no separate third-party credit identified. ACM template footer has placeholder DOI/ISBN, no distinct copyright restriction observed. F9 mixed annotation held.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-kan-tables": {
+      "title": "KAN Tables for Firmware: When to Replace Lookup Tables of Physics Models",
+      "authors": [
+        "Stanislav Yankovskiy"
+      ],
+      "version": "arXiv 2612.29703v1",
+      "doi": "10.48550/arXiv.2612.29703",
+      "url": "https://arxiv.org/pdf/2612.29703v1",
+      "bytes": 517972,
+      "sha256": "93b2c28db6890055d0de858b2195475e90a31a840299eaaee7d960e6c5143579",
+      "license_evidence": "Exact arXiv v1 page declares CC BY 4.0. F2–6 plots and captions inspected, no separate third-party credit found. F1 illustration + analytic memory model retained as source link, not empirical data.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
