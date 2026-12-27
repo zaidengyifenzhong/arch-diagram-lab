@@ -524,3 +524,41 @@ F1是分析模型：989 TFLOP/s除以3.35 TB/s得到约295 FLOP/Byte分界；dec
 **数据 → 画法：** 均值柱与原始点同画，并注明目标预算、是否提前终止与参照采用不同预算；搜索效率应另报告时间/调用费用及信息可见性。 对读 [机制图](design-systems-continued.md#case-heterogeneity-dse)。
 
 </details>
+
+<a id="selfsamplinggvr-f7"></a>
+## 原图卡：SelfSamplingGVR F7：B200算子基线几何均值及局部反例热图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左各模型基线/GVR GM，右三个N×B性能格与圈标case loss](../experimental/assets/arxiv-2026-self-sampling-gvr-F7.png)](../experimental/assets/arxiv-2026-self-sampling-gvr-F7.png)
+
+**F7，物理 p11，arXiv 2612.38217v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-self-sampling-gvr.md#selfsamplinggvr-f7) · [原文](https://arxiv.org/pdf/2612.38217v1#page=11)。
+
+**先看图：** 右图所有格均≥1是否表示每一层都赢？左SGLang柱和右最快baseline是否同口径？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1–5.2/Table4：886 captured rows×11 B=9746 cases，GPU kernel time十次cold-call均值（eviction outside NVTX、排除host work），ratio baseline/GVR GM。左共同case/model，SGLang含plan、HPC-Ops缺V4Pro K1024；右每case fastest stateless（SGLang transform-only，排除temporal）再层均值GM，275 (N,B)格均≥1.03，但18格圈中有43单case loss（9746中9703赢，99.56%、GM1.49×）；radix全胜且GM5.57×是另一基线。SGLang条件精确且阈值bin overflow未重扫。不能用层均值代替逐case或端到端性能。
+
+**数据 → 画法：** 同页总体几何均值+二维参数热图，并以圈标局部例外，注明基线集合差异、计时边界、缺失支持。 对读 [机制图](design-specialized-continued.md#case-self-sampling-gvr)。
+
+</details>
+
+<a id="selfsamplinggvr-f8"></a>
+## 原图卡：SelfSamplingGVR F8：边界bin占用CDF和首轮admission CDF
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左log候选bin size的4CDF，右3K条件admitted/K分布](../experimental/assets/arxiv-2026-self-sampling-gvr-F8.png)](../experimental/assets/arxiv-2026-self-sampling-gvr-F8.png)
+
+**F8，物理 p13，arXiv 2612.38217v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-self-sampling-gvr.md#selfsamplinggvr-f8) · [原文](https://arxiv.org/pdf/2612.38217v1#page=13)。
+
+**先看图：** 左median11 vs94是否直接证明算子快8.5倍？右首轮失败是否表示最后top-K有错误？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3/Table5：F8a同一2342 first-pass successes，560 distinct rows，固定candidate set和256bins，仅换upper edge从exact max到sample H使median94→11，P90=55，99.9%≤288 direct-ranking上限；实际该消融GM1.028×，非8.55×。F8b全2372 nonsplit streaming row-batch cases，values<1需重试，30/2372（1.26%）underfill来自10 distinct rows×3 batch sizes。分母不同，重试是保正确性的成本，不是错误答案；median admission=1.57K。
+
+**数据 → 画法：** 并列CDF时明确样本筛选、分母、单位/对数轴、关键资格阈值，并用实际耗时核对局部规模改进。 对读 [机制图](design-specialized-continued.md#case-self-sampling-gvr)。
+
+</details>

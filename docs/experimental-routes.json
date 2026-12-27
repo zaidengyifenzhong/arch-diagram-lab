@@ -911,6 +911,8 @@
   "heterogeneitydse-f2": "docs/experimental-specialized-performance.md#heterogeneitydse-f2",
   "heterogeneitydse-f3": "docs/experimental-specialized-performance.md#heterogeneitydse-f3",
   "heterogeneitydse-f4": "docs/experimental-specialized-performance.md#heterogeneitydse-f4",
+  "selfsamplinggvr-f7": "docs/experimental-specialized-performance.md#selfsamplinggvr-f7",
+  "selfsamplinggvr-f8": "docs/experimental-specialized-performance.md#selfsamplinggvr-f8",
   "brace-f1": "docs/experimental-inference-serving.md#brace-f1",
   "brace-f2": "docs/experimental-inference-serving.md#brace-f2",
   "brace-f4": "docs/experimental-inference-serving.md#brace-f4",

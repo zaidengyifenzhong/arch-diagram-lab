@@ -16986,6 +16986,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.5：每100ms window witness计算1ms时，kernel同步在scheduler tick处导致worst stall1038µs vs noGuard281µs（3.7×），hybrid340µs。右scheduler tick15k/s、ctx switch1.6M/s、syscall11.3M/s；逐event export占9%至100%单core且后两者丢90%/96%，in-kernel aggregate仅0.1–0.2%单core。daemon CPU与事件覆盖需一起读，非整机CPU或完整观测。"
+    },
+    {
+      "id": "arxiv-2026-self-sampling-gvr-f7",
+      "source_id": "arxiv-2026-self-sampling-gvr",
+      "figure": "F7",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-self-sampling-gvr-F7.png",
+      "sha256": "14ffbef09c1e2c89d86a0a3dfbe88fdbebe767e693403f07a6fc566ff824aa51",
+      "width": 2844,
+      "height": 846,
+      "crop_box_pdf_points": [
+        61,
+        109,
+        535,
+        250
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1–5.2/Table4：886 captured rows×11 B=9746 cases，GPU kernel time十次cold-call均值（eviction outside NVTX、排除host work），ratio baseline/GVR GM。左共同case/model，SGLang含plan、HPC-Ops缺V4Pro K1024；右每case fastest stateless（SGLang transform-only，排除temporal）再层均值GM，275 (N,B)格均≥1.03，但18格圈中有43单case loss（9746中9703赢，99.56%、GM1.49×）；radix全胜且GM5.57×是另一基线。SGLang条件精确且阈值bin overflow未重扫。不能用层均值代替逐case或端到端性能。"
+    },
+    {
+      "id": "arxiv-2026-self-sampling-gvr-f8",
+      "source_id": "arxiv-2026-self-sampling-gvr",
+      "figure": "F8",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-self-sampling-gvr-F8.png",
+      "sha256": "ad20c64a4c8422656e22291011b2a6e9e3b7dbe3989faec74b694ec1277672c5",
+      "width": 2232,
+      "height": 1134,
+      "crop_box_pdf_points": [
+        118,
+        90,
+        490,
+        279
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3/Table5：F8a同一2342 first-pass successes，560 distinct rows，固定candidate set和256bins，仅换upper edge从exact max到sample H使median94→11，P90=55，99.9%≤288 direct-ranking上限；实际该消融GM1.028×，非8.55×。F8b全2372 nonsplit streaming row-batch cases，values<1需重试，30/2372（1.26%）underfill来自10 distinct rows×3 batch sizes。分母不同，重试是保正确性的成本，不是错误答案；median admission=1.57K。"
     }
   ],
   "sources": {
@@ -19781,6 +19819,32 @@
       "bytes": 780559,
       "sha256": "c049cfeaaae9638d28dc6164fcdd9763031ede4eef2ab3e4757dbb48244d4054",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; All F1–F19 diagrams reviewed with captions; no separate third-party credits identified.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-self-sampling-gvr": {
+      "title": "Self-Sampling Guess-Verify-Refine: Fast and Exact Top-K Selection for Long-Context Sparse Attention across GPU Generations",
+      "authors": [
+        "Long Cheng",
+        "Ritchie Zhao",
+        "Yue Weng",
+        "Min Li",
+        "Timmy Liu",
+        "Xianjie Qiao",
+        "Kefeng Duan",
+        "Meng Wang",
+        "Yu-Jung Chen",
+        "Xiaoming Chen",
+        "Bita Darvish Rouhani",
+        "June Yang"
+      ],
+      "version": "arXiv 2612.38217v1",
+      "doi": "10.48550/arXiv.2612.38217",
+      "url": "https://arxiv.org/pdf/2612.38217v1",
+      "bytes": 838032,
+      "sha256": "ef0606ac295040fb314df51bb7493995316a31b02f1cd9cb288a2428fa7a3d29",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F8 reviewed against physical pages; F9–F13 pending. PDF front-page title differs from arXiv abstract metadata, same exact PDF.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

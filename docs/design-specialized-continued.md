@@ -903,3 +903,104 @@ F1在相同核心复合体粒度对照四种EPYC布局；[F2–F4](../experiment
 **选图建议：** 画同层级局部结构并标共享与私有；在实验图另列每CCX rank数与总rank数，并注明相同CCX图可以对应不同socket总核数。
 
 </details>
+
+<a id="case-self-sampling-gvr"></a>
+## 175. Self-sampling GVR：从数学边界到sector、CTA与精确恢复
+
+F1给出数学可行区间，F2/F3说明预测和精确验证，F4/F5/F6分别展示sector、执行族选择和跨CTA输出。转入[实验轨](../experimental/credits-arxiv-2026-self-sampling-gvr.md)F7/F8；F9–F13后续整理。
+
+### F1：Top-K尾计数与可行阈值示意
+
+[![非增阶梯C(t)、真实边界τ、T可行区、K/E/D(T)分解](../gallery/assets/arxiv-2026-self-sampling-gvr-F1-172f261d4cbfa901.png)](../gallery/papers/arxiv-2026-self-sampling-gvr.md#f1)
+
+*样本外原图 · SelfSamplingGVR · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-self-sampling-gvr.md#f1) · [原文](https://arxiv.org/pdf/2612.38217v1#page=4)*
+
+**先看图：** 阈值T越低是否一定越好？绿区域的纵轴是实际CDF样本吗？
+
+<details><summary>核对答案与画法</summary>
+
+§2.2 Eq(1–2)：C(t)=count(x>=t)。要同时覆盖K并fit Bc，需要K≤C(T)≤Bc；C(T)=K+E+D(T)，E为τ边界多余ties，D为T≤x<τ额外shell。T降低减少underfill风险但扩大候选，甚至overflow。图是构造示意，非样本分布，τ的多重tie产生阶梯跳跃；精确选择仍需正确处理tie。
+
+**选图建议：** 先画约束与分解，再画算法与数据；示意曲线明确数学含义与可行边界，不伪装成经验CDF。
+
+</details>
+
+### F2：历史阈值估计与当前行自采样对照
+
+[![两条预测路径共享exact full-row counts目标](../gallery/assets/arxiv-2026-self-sampling-gvr-F2-fb31256bceb30de5.png)](../gallery/papers/arxiv-2026-self-sampling-gvr.md#f2)
+
+*样本外原图 · SelfSamplingGVR · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-self-sampling-gvr.md#f2) · [原文](https://arxiv.org/pdf/2612.38217v1#page=4)*
+
+**先看图：** 两条线最终都数完整行，为何新的猜测仍可能获益？是否需要上一轮decode索引？
+
+<details><summary>核对答案与画法</summary>
+
+§2.3：temporal GVR gather上一轮top-K位置的本轮分数，需per-request history且scattered memory；self-sampling取当前行均匀对齐windows，给T/T_K/T_floor，prefill和decode均可用，不需history。两者都使用exact完整行计数认证，猜测坏只增加工作量，不应牺牲正确性。
+
+**选图建议：** 对照框图对齐输入/估计/验证三个层次，标不同数据依赖和共同后继。
+
+</details>
+
+### F3：精确猜测、计数暂存、条件恢复与refine流程
+
+[![对齐采样256bins、fused count/stage、refine/underfill/overflow](../gallery/assets/arxiv-2026-self-sampling-gvr-F3-88120609bffc5534.png)](../gallery/papers/arxiv-2026-self-sampling-gvr.md#f3)
+
+*样本外原图 · SelfSamplingGVR · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-self-sampling-gvr.md#f3) · [原文](https://arxiv.org/pdf/2612.38217v1#page=5)*
+
+**先看图：** 用sample选T后是否可以省去未采样score？只要count≥K便可返回吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3/Algorithm1：32B windows sample rank r_A/r_K/2r_A给T/T_K/T_floor，H集中256bins在边界附近，超过H仍入最后bin；完整行count并stage (x,i)。只有Σh>=K且所有candidate均已stage才refine：上方a个+crossing bin j*的exact top(K−a)。underfill降低floor重试，overflow需全行精确恢复；register-resident family略过sample但仍精确check。示意histogram不表示实测quantile。
+
+**选图建议：** 画三阶段输入/中间状态/分支，明确两个必要验证条件和失败补救；用同一候选颜色连接真实输出。
+
+</details>
+
+### F4：32B内存sector使用率和warp候选暂存
+
+[![单4B分数与8个FP32对照，lane mask/prefix/atomic slot/stage](../gallery/assets/arxiv-2026-self-sampling-gvr-F4-ec6286ca6d8c3b0b.png)](../gallery/papers/arxiv-2026-self-sampling-gvr.md#f4)
+
+*样本外原图 · SelfSamplingGVR · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-self-sampling-gvr.md#f4) · [原文](https://arxiv.org/pdf/2612.38217v1#page=9)*
+
+**先看图：** 一sector只用一个FP32是否表示总带宽必低8倍？每个候选是否仍需做一次slot atomic？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1–4.2：8相邻FP32=32B一对齐sector，两次16B load；一score仅占4/32B是示意有效字节，不是实测总带宽。warp基于mask/popcount prefix合并一次shared atomic reserve q slots，lane i写base+d_i，bin计数仍独立更新atomic。staging slab为4096–16384 pair/row，部分配置只存index再读score。
+
+**选图建议：** 局部硬件资源图标单位、访问粒度及lane角色；分清slot reservation与histogram atomics，不直接宣称吞吐倍率。
+
+</details>
+
+### F5：B200执行族和批大小/行长的类别映射
+
+[![三K分面、B和N参数格，颜色reg/reg_clus/clus/main split/main，数字CTA数](../gallery/assets/arxiv-2026-self-sampling-gvr-F5-f1b5115fe75f52e6.png)](../gallery/papers/arxiv-2026-self-sampling-gvr.md#f5)
+
+*样本外原图 · SelfSamplingGVR · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-self-sampling-gvr.md#f5) · [原文](https://arxiv.org/pdf/2612.38217v1#page=9)*
+
+**先看图：** 深色区域是否性能更高？每个格的数字是不是延迟或每CTA线程数？
+
+<details><summary>核对答案与画法</summary>
+
+§4.3/Table3：planner按B,N_pad,K、score type、deterministic mode、架构与SM count选择四执行族；reg resident短行，reg_clus cluster寄存器/DSM、clus stream cluster、main单CTA或跨CTA split workspace。色是离散类别，数字CTA/row；B=1,N262127的main split为64 CTA约4100scores/CTA。不是实测时间heatmap；reg family全行片上跳过sample。
+
+**选图建议：** 策略映射可用离散色格+资源数量标签，图例说明类别而非数值色标；后续独立画实测性能热图。
+
+</details>
+
+### F6：跨CTA直方图归并与无输出原子操作布局
+
+[![CTA局部h、merge和prefix offsets、前a输出槽及边界bin K−a](../gallery/assets/arxiv-2026-self-sampling-gvr-F6-f7ec60e12eaf0828.png)](../gallery/papers/arxiv-2026-self-sampling-gvr.md#f6)
+
+*样本外原图 · SelfSamplingGVR · 物理 p10 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-self-sampling-gvr.md#f6) · [原文](https://arxiv.org/pdf/2612.38217v1#page=10)*
+
+**先看图：** 没有output atomic是否表示所有阶段都无atomic/sync？各CTA的输出会不会重叠？
+
+<details><summary>核对答案与画法</summary>
+
+§4.4 Eq12：merge各h_j得crossing bin j*及其上a个赢家；每CTA的上方赢家数w_c做prefix得o_c，各写disjoint范围，最后填剩余K−a。cluster用DSMEM，split main在global workspace发布计数/candidates、increment arrival word并最后CTA归并重置。只有output slots免atomic，不等于无跨CTA同步或计数atomic。
+
+**选图建议：** 输出数据结构图明确每段边界、共享通信介质及归并依赖，限定免原子的具体阶段。
+
+</details>

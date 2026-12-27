@@ -253,3 +253,5 @@
 | PerfGuard F17：相同block plug witness跨设备复用 | 各设备/工作负载分面、用原始单位及精确数值展示可迁移策略；不把不同任务的速比当同一硬件比较。 | [PerfGuard F17](experimental-distributed-verification.md#perfguard-f17) |
 | PerfGuard F18：monitor数量与采样率的开销扫描 | 数量与频率分别扫描，用0参考及重复范围，区分monitor-only与实际修复运行。 | [PerfGuard F18](experimental-distributed-verification.md#perfguard-f18) |
 | PerfGuard F19：内核内同步计算及逐事件导出的消融 | 机制消融用不同对象单位分面（绝对stall、单核CPU百分比），饱和时还必须标测量丢失。 | [PerfGuard F19](experimental-distributed-verification.md#perfguard-f19) |
+| SelfSamplingGVR F7：B200算子基线几何均值及局部反例热图 | 同页总体几何均值+二维参数热图，并以圈标局部例外，注明基线集合差异、计时边界、缺失支持。 | [SelfSamplingGVR F7](experimental-specialized-performance.md#selfsamplinggvr-f7) |
+| SelfSamplingGVR F8：边界bin占用CDF和首轮admission CDF | 并列CDF时明确样本筛选、分母、单位/对数轴、关键资格阈值，并用实际耗时核对局部规模改进。 | [SelfSamplingGVR F8](experimental-specialized-performance.md#selfsamplinggvr-f8) |
