@@ -15120,6 +15120,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6/F15四worker单机BFS、exchange、hash join、PageRank、union-find的median完成时间，正文称在原版2%之内。F11测试1/4/16worker定速提交并测frontier p99；范围和指标不同，不可认为所有worker的局部开销均为零。图误差棒具体统计口径未由图注明确，不擅称CI。"
+    },
+    {
+      "id": "arxiv-2026-checkmatertl-f2",
+      "source_id": "arxiv-2026-checkmatertl",
+      "figure": "F2",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-checkmatertl-F2.png",
+      "sha256": "1e5a09c4a3b1d8a3fbe22adfb32ac789ab0879f0a211a1d3ab9fe6c8e63d52da",
+      "width": 1104,
+      "height": 690,
+      "crop_box_pdf_points": [
+        86,
+        414,
+        270,
+        529
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III-B及F2图注：初始860均未分类；末端32证实等价、23单solver在2h限时、31报错，共86未被排除为不等价；774/860=90%证实非等价。图例写Equivalent mutations，但不应将未排除（包含timeout/error）一律称等价。总墙钟横轴7h也不是单solver2h。这只是小规模验证假设，非全部236880候选都接受形式检查。"
+    },
+    {
+      "id": "arxiv-2026-checkmatertl-f3",
+      "source_id": "arxiv-2026-checkmatertl",
+      "figure": "F3",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2026-checkmatertl-F3.png",
+      "sha256": "c4911acc7ce20808114961b67f004a6c4c206572bc3395ee1cb58b83135adac3",
+      "width": 2958,
+      "height": 1290,
+      "crop_box_pdf_points": [
+        73,
+        27,
+        566,
+        242
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III-D/E：六信号在RLVR训练中相加，箭头是奖励计算逻辑门控：先编译、在golden DUT通过，才能评估后续stimulus/checking。Icarus Compile/Verilator Lint各0或0.5，Test Pass范围0–2，Line Coverage 0–1，Emission最高0.5。Mutation Kill对可编译故障杀死+0.15、生存−0.08，20个全杀3、全存−1.6。两模型学习率不同，曲线不是控制变量实验；总体reward升高不是Pass@1。TableII同9B消融去checking rewards的cid013为0.4%、有则23.0%，F1原文另给pass@1 benchmark。"
     }
   ],
   "sources": {
@@ -17647,6 +17685,28 @@
       "bytes": 614145,
       "sha256": "279d6bf86142bcb23046c47bce1438bb78e13feb1fd796cc86efc48173fc7921",
       "license_evidence": "Exact arXiv v1 abstract page explicitly CC BY 4.0; ten author-drawn state/event and measurement figures visually inspected. Five code/text figures remain linked to the original rather than duplicated.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-checkmatertl": {
+      "title": "From Coverage to Checking: A Post-Training Recipe for SystemVerilog Testbench Stimulus and Checking",
+      "authors": [
+        "Cristian Gutierrez-Gomez",
+        "Arnau Ayguade",
+        "Bernat Homs",
+        "Emanuele Parisi",
+        "Razine Moundir Ghorab",
+        "Gokcen Kestor",
+        "Miquel Moreto",
+        "Dario Garcia-Gasulla"
+      ],
+      "version": "arXiv 2612.17179v1",
+      "doi": "10.48550/arXiv.2612.17179",
+      "url": "https://arxiv.org/pdf/2612.17179v1",
+      "bytes": 321024,
+      "sha256": "06cb5c677d95f79bd88ab9d9faa6cc989326008a6e45b423ae29eae37bacc0f3",
+      "license_evidence": "Exact arXiv v1 abstract page explicitly CC BY 4.0; F2/F3 author-produced data figures inspected, no separate third-party mark. F1 contains model logos and remains original link only.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

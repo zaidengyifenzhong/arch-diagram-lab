@@ -116,3 +116,41 @@ Appendix E：sending smoltcp→Linux和receiving反向独立bench，10轮中位�
 **数据 → 画法：** 完整应用使用绝对秒数与配对柱、注明worker数；局部遥测与应用表现并列证据，不强行合并成总加速。 对读 [机制图](design-systems-continued.md#case-reflex)。
 
 </details>
+
+<a id="checkmatertl-f2"></a>
+## 原图卡：CheckmateRTL F2：等价检查的未排除样本随时间变化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![112 workers、860对golden DUT/mutation，横轴对数时间，纵轴剩余突变数](../experimental/assets/arxiv-2026-checkmatertl-F2.png)](../experimental/assets/arxiv-2026-checkmatertl-F2.png)
+
+**F2，物理 p3，arXiv 2612.17179v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-checkmatertl.md#checkmatertl-f2) · [原文](https://arxiv.org/pdf/2612.17179v1#page=3)。
+
+**先看图：** 7h时曲线末端可否称为已经证明等价的所有突变数？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III-B及F2图注：初始860均未分类；末端32证实等价、23单solver在2h限时、31报错，共86未被排除为不等价；774/860=90%证实非等价。图例写Equivalent mutations，但不应将未排除（包含timeout/error）一律称等价。总墙钟横轴7h也不是单solver2h。这只是小规模验证假设，非全部236880候选都接受形式检查。
+
+**数据 → 画法：** 用退减式曲线描绘求解进展时给出末端互斥状态拆分和未分类定义；时间轴写总墙钟/每任务限时，不能把未解决当通过。
+
+</details>
+
+<a id="checkmatertl-f3"></a>
+## 原图卡：CheckmateRTL F3：六个可验证训练奖励的分面
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![9B与27B两训练曲线左general reward，右syntax/stimulus/checking六奖励分面及逻辑门控箭头](../experimental/assets/arxiv-2026-checkmatertl-F3.png)](../experimental/assets/arxiv-2026-checkmatertl-F3.png)
+
+**F3，物理 p4，arXiv 2612.17179v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-checkmatertl.md#checkmatertl-f3) · [原文](https://arxiv.org/pdf/2612.17179v1#page=4)。
+
+**先看图：** 箭头表示训练过程依次切换了三个不重叠阶段吗？General reward上涨是否就是实际测试正确率？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III-D/E：六信号在RLVR训练中相加，箭头是奖励计算逻辑门控：先编译、在golden DUT通过，才能评估后续stimulus/checking。Icarus Compile/Verilator Lint各0或0.5，Test Pass范围0–2，Line Coverage 0–1，Emission最高0.5。Mutation Kill对可编译故障杀死+0.15、生存−0.08，20个全杀3、全存−1.6。两模型学习率不同，曲线不是控制变量实验；总体reward升高不是Pass@1。TableII同9B消融去checking rewards的cid013为0.4%、有则23.0%，F1原文另给pass@1 benchmark。
+
+**数据 → 画法：** 将聚合目标和各子目标放在同横轴小面板，标逻辑门控及各y轴尺度，区分训练指标与外部任务测试；不要把箭头当执行训练的阶段时间线。
+
+</details>

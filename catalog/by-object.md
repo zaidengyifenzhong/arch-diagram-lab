@@ -47,7 +47,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | [编译器、语言与中间表示](#experimental-object-编译器、语言与中间表示) | 7／41 | 2／9 | Assassyn: A Unified Abstraction for Architectural Simulation and Implementation · [F17](../docs/experimental-cost.md#assassyn-f17) |
 | [运行时与调度系统](#experimental-object-运行时与调度系统) | 3／22 | 3／13 | Fix: externalizing network I/O in serverless computing · [F7](../docs/experimental-cost.md#fix-f7) |
 | [模拟器与仿真平台](#experimental-object-模拟器与仿真平台) | 5／55 | 26／142 | Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints · [F5](../docs/experimental-validation.md#looppoint-f5) |
-| [RTL验证、生成与修复工具](#experimental-object-rtl验证、生成与修复工具) | 2／5 | 1／5 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-components.md#vcxlgen-f13) |
+| [RTL验证、生成与修复工具](#experimental-object-rtl验证、生成与修复工具) | 2／5 | 2／7 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-components.md#vcxlgen-f13) |
 | [操作系统、内存分配与硬件管理层](#experimental-object-操作系统、内存分配与硬件管理层) | 2／9 | 1／1 | ASTERINAS: A Linux ABI-Compatible, Rust-Based Framekernel OS with a Small and Sound TCB · [F5](../docs/experimental-sensitivity-reliability.md#asterinas-f5) |
 | [并发与故障语义模型](#experimental-object-并发与故障语义模型) | 1／1 | 0／0 | A Programming Model for Disaggregated Memory over CXL · [F5](../docs/experimental-cost-continued.md#cxl0-f5) |
 | [专用加速器与可重构/存内计算平台](#experimental-object-专用加速器与可重构-存内计算平台) | 5／36 | 10／61 | ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity · [F11](../docs/experimental-cost.md#redon-f11) |
@@ -267,6 +267,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 | 论文与精确版本 | 可直接看实验原图及读法 | 同文机制原图 |
 |---|---|---|
 | **vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures**<br>唯一 ID：`asplos-2026-vcxlgen`<br>20-page ASPLOS 2026 author Git manuscript | [F13](../docs/experimental-components.md#vcxlgen-f13) · [F12](../docs/experimental-sensitivity.md#vcxlgen-f12) · [F11](../docs/experimental-cost.md#vcxlgen-f11) · [F15](../docs/experimental-sensitivity.md#vcxlgen-f15) · [F14](../docs/experimental-sensitivity.md#vcxlgen-f14) | [F1](../gallery/papers/asplos-2026-vcxlgen.md#f1) · [F2](../gallery/papers/asplos-2026-vcxlgen.md#f2) · [F3](../gallery/papers/asplos-2026-vcxlgen.md#f3) · [F4](../gallery/papers/asplos-2026-vcxlgen.md#f4) · [F5](../gallery/papers/asplos-2026-vcxlgen.md#f5) · [F6](../gallery/papers/asplos-2026-vcxlgen.md#f6) · [F8](../gallery/papers/asplos-2026-vcxlgen.md#f8) |
+| **From Coverage to Checking: A Post-Training Recipe for SystemVerilog Testbench Stimulus and Checking**<br>唯一 ID：`arxiv-2026-checkmatertl`<br>arXiv 2612.17179v1 | [F2](../docs/experimental-distributed-verification.md#checkmatertl-f2) · [F3](../docs/experimental-distributed-verification.md#checkmatertl-f3) | 未收录同版机制原图 |
 
 <a id="object-操作系统、内存分配与硬件管理层"></a>
 

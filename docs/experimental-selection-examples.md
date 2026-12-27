@@ -343,3 +343,5 @@
 | ReFlex F13：TiKV不同验证覆盖率和工作负载 | 小分面适合多个工作负载，保留共同并发点和验证模块范围，区分事务/操作计量与range/CI。 | [ReFlex F13](experimental-distributed-verification.md#reflex-f13) |
 | ReFlex F14：网络发送接收与MTU／缓冲条件对照 | 双向路径分面且保留条件分组，标明故障作用方向、单位与独立重复分布，勿把发送接收分别测得的数直接相加。 | [ReFlex F14](experimental-distributed-verification.md#reflex-f14) |
 | ReFlex F15：应用完成时间与局部进度跟踪边界 | 完整应用使用绝对秒数与配对柱、注明worker数；局部遥测与应用表现并列证据，不强行合并成总加速。 | [ReFlex F15](experimental-distributed-verification.md#reflex-f15) |
+| CheckmateRTL F2：等价检查的未排除样本随时间变化 | 用退减式曲线描绘求解进展时给出末端互斥状态拆分和未分类定义；时间轴写总墙钟/每任务限时，不能把未解决当通过。 | [CheckmateRTL F2](experimental-distributed-verification.md#checkmatertl-f2) |
+| CheckmateRTL F3：六个可验证训练奖励的分面 | 将聚合目标和各子目标放在同横轴小面板，标逻辑门控及各y轴尺度，区分训练指标与外部任务测试；不要把箭头当执行训练的阶段时间线。 | [CheckmateRTL F3](experimental-distributed-verification.md#checkmatertl-f3) |
