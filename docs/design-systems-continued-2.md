@@ -128,3 +128,56 @@ F1提供目标阵列的数据流与绑定，F2对照固定位置与随机位置�
 **选图建议：** 同一颜色贯穿硬件事件、语义坐标和数值更新；分别标缺陷绑定、活跃子集和实际误差，不将软件注入过程误画成硬件执行周期。
 
 </details>
+
+<a id="case-coordflow"></a>
+## 195. CoordFlow：先画清GPU–Host物理路径，再解释端口时间共享
+
+先对读F1和F2以明确不同拓扑的共享资源，再看F8如何把物理边界变为调度边界。与[实验F3–F7](../experimental/credits-arxiv-2026-coordflow.md)对读。后续F9–F20分批整理；F9同时有机制与数值对照，目前保留原文链接。
+
+### F1：三种PCIe连接拓扑及CPU–GPU／GPU–GPU路径
+
+[![PIX单级共享switch、PXB多switch、NODE不同host bridge；橙/蓝分流](../gallery/assets/arxiv-2026-coordflow-F1-662c6e3ae436ecb2.png)](../gallery/papers/arxiv-2026-coordflow.md#f1)
+
+*样本外原图 · CoordFlow · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-coordflow.md#f1) · [原文](https://arxiv.org/pdf/2612.33453v1#page=2)*
+
+**先看图：** 同样两个GPU是否意味着相同D2D路径和Host拷贝争用？橙色与蓝色是否代表两条独立专用物理链路？
+
+<details><summary>核对答案与画法</summary>
+
+§2.2：PIX经单共享switch直达peer，PXB经级联switch直达peer，两种的host流仍共享上行并与同GPU peer流竞争本地端口；NODE同一NUMA node下不同host bridge，D2D经CPU内部互连，而非所有GPU跨socket。颜色区分流路径不是专用线路；双向PCIe入/出端口，H2D DMA读请求走out、completion data走in，所以不能仅凭数据方向判断无冲突。示意不表示实际链路速率或带宽。
+
+**选图建议：** 用同一组GPU、CPU和颜色规范并排对比拓扑，只改变桥/switch路径；在后续图给每种路径的实测带宽。
+
+</details>
+
+### F2：四GPU混合PIX/PXB拓扑及共享上行
+
+[![Root switch与三个下游switch、GPU2/3同leaf、其他跨leaf；CPU-GPU/GPU-GPU路经](../gallery/assets/arxiv-2026-coordflow-F2-5ac9aaef583c6b6c.png)](../gallery/papers/arxiv-2026-coordflow.md#f2)
+
+*样本外原图 · CoordFlow · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-coordflow.md#f2) · [原文](https://arxiv.org/pdf/2612.33453v1#page=3)*
+
+**先看图：** 是否应该把这个节点称为四个GPU都属于PIX？GPU2与GPU3的局部D2D路径是否必须经过root switch？
+
+<details><summary>核对答案与画法</summary>
+
+§2.2/F2：GPU2和GPU3通过同一个下游switch是PIX，其余通过多个switch的组合路径为PXB；CPU–GPU流共享root uplink，跨switch的D2D可能还和host流共享子树上行。nvidia-smi连接类型为GPU对属性，不是所有GPU统一标签。这里只表示路径，不能按箭头数量计算带宽。
+
+**选图建议：** 实际系统常混合多种pair拓扑，用根/叶switch和局部连接类型标清，不只写PCIe互联。
+
+</details>
+
+### F8：离线拓扑感知规划与在线chunk级调度架构
+
+[![模型/拓扑→planner与round模板；服务框架D2D/host流两队列→gate/priority/zero-idle→PCIe设备](../gallery/assets/arxiv-2026-coordflow-F8-8bc7f15f8da058f3.png)](../gallery/papers/arxiv-2026-coordflow.md#f8)
+
+*样本外原图 · CoordFlow · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-coordflow.md#f8) · [原文](https://arxiv.org/pdf/2612.33453v1#page=5)*
+
+**先看图：** 离线规划是否固定运行时所有传输顺序？图中的三个模块是三段串联PCIe硬件流水线吗？
+
+<details><summary>核对答案与画法</summary>
+
+§4.2：离线profiling端口方向、pair带宽并构造冲突免除round模板；静态模式可固定，动态MoE或迁移产生偏斜矩阵需在线实例化bytes分配。在线high queue承载同步临界D2D，low queue包含host copy及后台D2D；gate对活跃collective排他，interval profiler与adaptive chunk按间隙/截止时间调度，zero-idle依赖每round计算和传输。三个机制是协调策略，不是物理硬件三级pipeline。底部CPU、Host memory、PCIe、GPU是真正目标资源抽象。
+
+**选图建议：** 系统图将软件角色与硬件资源分层，清楚标注offline模板与online动态分配，队列对应不同流及优先级。
+
+</details>

@@ -501,3 +501,98 @@ Appendix H.1 cudaMemcpy测量local约211/194 GB/s、remote约126/124（图读数
 **数据 → 画法：** 配对指标重用分面顺序、图例与配置标签，正文解释数学/统计关系；若高度冗余可正文留主要指标、附录保留辅助曲线。 对读 [机制图](design-systems-continued.md#case-heterogeneous-diloco)。
 
 </details>
+
+<a id="coordflow-f3"></a>
+## 原图卡：CoordFlow F3：A2A并发与三round P2P的端口实测带宽
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![NODE与PIX/PXB分面，4MB/32MB均匀及MoE均匀/偏斜，A2A/P2P组柱与实测链路率虚线](../experimental/assets/arxiv-2026-coordflow-F3.png)](../experimental/assets/arxiv-2026-coordflow-F3.png)
+
+**F3，物理 p3，arXiv 2612.33453v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coordflow.md#coordflow-f3) · [原文](https://arxiv.org/pdf/2612.33453v1#page=3)。
+
+**先看图：** 顺序P2P带宽更高是否表示总数据量较小？虚线是否PCIe理论峰值？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.1：两种四GPU PCIe4.0系统用NCCL，对同一数据量比较全对并发与每GPU每轮收发一peer的三轮P2P，纵轴每GPU口聚合入向带宽；虚线为measured link rate非理论峰。NODE跨host bridge并发吞吐大降；PIX/PXB近链路率，小消息P2P固定启动开销。拓扑和路由分布各有条件，不能推所有PCIe拓扑下串行必胜。
+
+**数据 → 画法：** 按拓扑分面、相同流量配对方式并用真实测得链路率作参照；明确每port、方向与聚合口径。 对读 [机制图](design-systems-continued-2.md#case-coordflow)。
+
+</details>
+
+<a id="coordflow-f4"></a>
+## 原图卡：CoordFlow F4：单流及并发下每端口带宽与饥饿
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![NODE和PIX/PXB；CPU→GPU、GPU→CPU分块；H2D/D2H及D2D组成柱、实测link虚线](../experimental/assets/arxiv-2026-coordflow-F4.png)](../experimental/assets/arxiv-2026-coordflow-F4.png)
+
+**F4，物理 p3，arXiv 2612.33453v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coordflow.md#coordflow-f4) · [原文](https://arxiv.org/pdf/2612.33453v1#page=3)。
+
+**先看图：** 能否将H2D+D2D与D2H+D2D的柱子理解成完全同时完成的双向总速率？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.2及图注：四GPU同时开展各流，D2D是四GPU ring；NODE隔离H2D24.4和D2D24.8 GB/s/port，并发总18.6且H2D1.6，低于两单流。D2H优先期间D2D不前进，图注明确GPU→CPU仅统计D2H阶段，不把之后D2D纳入。交换拓扑H2D与D2D无总损失，host上行共享使全GPU host拷贝约为每GPU链路率1/4。纵轴per-port非所有GPU带宽和；两方向不是可相加同时结果。
+
+**数据 → 画法：** 按端口方向分组、叠色显示不同流但同时说明观测窗口，尤其延后执行的流不可混入同期吞吐。 对读 [机制图](design-systems-continued-2.md#case-coordflow)。
+
+</details>
+
+<a id="coordflow-f5"></a>
+## 原图卡：CoordFlow F5：单GPU流对与D2D速率扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![a第二流类型与两流带宽，b D2D push速率与总带宽、时间共享模型线和带宽损失阴影](../experimental/assets/arxiv-2026-coordflow-F5.png)](../experimental/assets/arxiv-2026-coordflow-F5.png)
+
+**F5，物理 p4，arXiv 2612.33453v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coordflow.md#coordflow-f5) · [原文](https://arxiv.org/pdf/2612.33453v1#page=4)。
+
+**先看图：** 总带宽下降是否只是单流分到的份额减少？所有H2D同时并发都会出现collapse？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.2：在NODE固定GPU0 H2D，第二流为读取peer、写host或写peer。两个入向流共享入port仍保存总吞吐，host双向亦然；H2D入向+写peer出向则两个流都退化。b速率受控D2D push增加，聚合带宽近线性下降、偏离无损基线，而非仅重新分配固定容量；可能因为跨host桥出向阻塞H2D读请求，但该机制为解释而非直接测得内部因果。
+
+**数据 → 画法：** 先用最小流对隔离竞争，再扫并发强度，绘制无损参考和实测偏离；把测量事实与猜测的微结构原因分开。 对读 [机制图](design-systems-continued-2.md#case-coordflow)。
+
+</details>
+
+<a id="coordflow-f6"></a>
+## 原图卡：CoordFlow F6：传输可提前完成的余量与重载时长
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![a D2D/H2D完成到消费的slack频率，b 对数均值计算间隙与KV reload时间](../experimental/assets/arxiv-2026-coordflow-F6.png)](../experimental/assets/arxiv-2026-coordflow-F6.png)
+
+**F6，物理 p4，arXiv 2612.33453v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coordflow.md#coordflow-f6) · [原文](https://arxiv.org/pdf/2612.33453v1#page=4)。
+
+**先看图：** 133 ms是否是TTFT？H2D余量大是否表示整个传输都能装进一次计算空隙？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1：slack为当前传输完成到第一次使用之间的时间，D2D临界collective近零，预取H2D可有数十/百ms；b均值完整reload133ms vs collectives间计算gap1.9ms（约70×），不同时间量，均不是TTFT。a频率图按各流样本归一，样本数及完整设置在图注未提供，不能当普适分布。DMA描述符不能中途抢占故需要chunk边界。
+
+**数据 → 画法：** 同文用分布表达不同任务紧迫性、用对数绝对值表达时间尺度差；明确两个时间的起止，勿把余量等同拷贝持续时间。 对读 [机制图](design-systems-continued-2.md#case-coordflow)。
+
+</details>
+
+<a id="coordflow-f7"></a>
+## 原图卡：CoordFlow F7：逐MoE层计算与通信重叠组成
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三策略水平堆叠，Compute only、Compute+link、Link only](../experimental/assets/arxiv-2026-coordflow-F7.png)](../experimental/assets/arxiv-2026-coordflow-F7.png)
+
+**F7，物理 p5，arXiv 2612.33453v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coordflow.md#coordflow-f7) · [原文](https://arxiv.org/pdf/2612.33453v1#page=5)。
+
+**先看图：** Compute+link部分是否应分别算进两次总时延？零空闲是否等于通信耗时为零？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1：分别比较仅隔离、仅重叠及zero-idle；横条以层wall latency分成纯计算、重叠、暴露链路三段，重叠只计一次。隔离去除竞争但无重叠，单纯重叠仅隐藏部分通信，细粒度round/pipeline提高重叠比例并填补空隙；图仍有暴露通信。图及邻近正文没有该小图独立具体负载/重复统计，不能按普适倍数或全请求TTFT解释。
+
+**数据 → 画法：** 画互斥时间状态比直接相加compute time和transfer time更能解释整体延迟；要比较整个系统还需端到端图与完整配置。 对读 [机制图](design-systems-continued-2.md#case-coordflow)。
+
+</details>

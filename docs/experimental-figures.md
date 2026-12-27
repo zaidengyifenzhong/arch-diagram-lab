@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **998 张实验原图（156 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **1003 张实验原图（157 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -27,6 +27,7 @@
 - [选图矩阵与对读练习](experimental-selection.md)。
 - [选图矩阵：更多原图范例](experimental-selection-examples.md)。
 - [选图矩阵：更多原图范例（续）](experimental-selection-examples-continued.md)。
+- [选图矩阵：更多原图范例（第三册）](experimental-selection-examples-continued-2.md)。
 - [时间序列](experimental-time.md)：43 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：56 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
@@ -40,7 +41,7 @@
 - [系统性能、通信与硬件开销](experimental-system-performance.md)：63 张完整原图。
 - [系统性能、通信与硬件开销（续）](experimental-system-performance-continued.md)：67 张完整原图。
 - [LLM推理仿真与多层验证](experimental-simulator-validation.md)：59 张完整原图。
-- [互连、通信与能耗取舍](experimental-network-interconnect.md)：25 张完整原图。
+- [互连、通信与能耗取舍](experimental-network-interconnect.md)：30 张完整原图。
 - [专用硬件、封装与系统性能](experimental-specialized-performance.md)：65 张完整原图。
 - [专用硬件、封装与系统性能（续）](experimental-specialized-performance-continued.md)：11 张完整原图。
 - [推理服务与质量—成本取舍](experimental-inference-serving.md)：69 张完整原图。

@@ -19007,6 +19007,101 @@
       "license": "CC-BY-NC-SA-4.0",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "review": "§VIII-B：178个基于硬件映射已损伤run（90漏检、88检测且PPL增幅≤100%），随机位置改后138仍损伤、40不损伤，5检测、173未检出。两个边际图不是交叉列联表；173含无损伤run。正文另给88原检测中63仍损伤但漏检；90原漏检中18降至阈值以下。按同一选中case保持活跃条件，只改变误差位置，不是实际故障群体的检测率。"
+    },
+    {
+      "id": "arxiv-2026-coordflow-f3",
+      "source_id": "arxiv-2026-coordflow",
+      "figure": "F3",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-coordflow-F3.png",
+      "sha256": "fc46089476ebfb1a576ac65f6a3748e0b7b2f64495137957b23d0c1268eb05f4",
+      "width": 1614,
+      "height": 660,
+      "crop_box_pdf_points": [
+        27,
+        233,
+        296,
+        343
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.1：两种四GPU PCIe4.0系统用NCCL，对同一数据量比较全对并发与每GPU每轮收发一peer的三轮P2P，纵轴每GPU口聚合入向带宽；虚线为measured link rate非理论峰。NODE跨host bridge并发吞吐大降；PIX/PXB近链路率，小消息P2P固定启动开销。拓扑和路由分布各有条件，不能推所有PCIe拓扑下串行必胜。"
+    },
+    {
+      "id": "arxiv-2026-coordflow-f4",
+      "source_id": "arxiv-2026-coordflow",
+      "figure": "F4",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-coordflow-F4.png",
+      "sha256": "4597a12e30d8070e7ef588fe378c2d95614334e635435724ee5a92f06cf9d7d9",
+      "width": 1494,
+      "height": 690,
+      "crop_box_pdf_points": [
+        316,
+        81,
+        565,
+        196
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.2及图注：四GPU同时开展各流，D2D是四GPU ring；NODE隔离H2D24.4和D2D24.8 GB/s/port，并发总18.6且H2D1.6，低于两单流。D2H优先期间D2D不前进，图注明确GPU→CPU仅统计D2H阶段，不把之后D2D纳入。交换拓扑H2D与D2D无总损失，host上行共享使全GPU host拷贝约为每GPU链路率1/4。纵轴per-port非所有GPU带宽和；两方向不是可相加同时结果。"
+    },
+    {
+      "id": "arxiv-2026-coordflow-f5",
+      "source_id": "arxiv-2026-coordflow",
+      "figure": "F5",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2026-coordflow-F5.png",
+      "sha256": "dd40d8607a842f4243f3bc3528d2debfad7ea72f373879c47d221e18d64698d1",
+      "width": 1668,
+      "height": 810,
+      "crop_box_pdf_points": [
+        27,
+        80,
+        305,
+        215
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.2：在NODE固定GPU0 H2D，第二流为读取peer、写host或写peer。两个入向流共享入port仍保存总吞吐，host双向亦然；H2D入向+写peer出向则两个流都退化。b速率受控D2D push增加，聚合带宽近线性下降、偏离无损基线，而非仅重新分配固定容量；可能因为跨host桥出向阻塞H2D读请求，但该机制为解释而非直接测得内部因果。"
+    },
+    {
+      "id": "arxiv-2026-coordflow-f6",
+      "source_id": "arxiv-2026-coordflow",
+      "figure": "F6",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2026-coordflow-F6.png",
+      "sha256": "d86409c61c19ae3bccb58ce6727a66ddf8dcc9cbb41f1a15dae5b7d6cc18a22b",
+      "width": 1476,
+      "height": 642,
+      "crop_box_pdf_points": [
+        316,
+        81,
+        562,
+        188
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1：slack为当前传输完成到第一次使用之间的时间，D2D临界collective近零，预取H2D可有数十/百ms；b均值完整reload133ms vs collectives间计算gap1.9ms（约70×），不同时间量，均不是TTFT。a频率图按各流样本归一，样本数及完整设置在图注未提供，不能当普适分布。DMA描述符不能中途抢占故需要chunk边界。"
+    },
+    {
+      "id": "arxiv-2026-coordflow-f7",
+      "source_id": "arxiv-2026-coordflow",
+      "figure": "F7",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-coordflow-F7.png",
+      "sha256": "a4cddd5c8f33441a52ef7299f9c2396c9222eaef53154c5846fda234ecec9199",
+      "width": 570,
+      "height": 672,
+      "crop_box_pdf_points": [
+        30,
+        80,
+        125,
+        192
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1：分别比较仅隔离、仅重叠及zero-idle；横条以层wall latency分成纯计算、重叠、暴露链路三段，重叠只计一次。隔离去除竞争但无重叠，单纯重叠仅隐藏部分通信，细粒度round/pipeline提高重叠比例并填补空隙；图仍有暴露通信。图及邻近正文没有该小图独立具体负载/重复统计，不能按普适倍数或全请求TTFT解释。"
     }
   ],
   "sources": {
@@ -22153,6 +22248,22 @@
       "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "license_evidence_url": "https://arxiv.org/abs/2612.32094v1"
+    },
+    "arxiv-2026-coordflow": {
+      "title": "CoordFlow: Taming PCIe Contention Collapse via Time-Shared Link Scheduling for LLM Serving",
+      "authors": [
+        "Desen Sun",
+        "Sihang Liu"
+      ],
+      "version": "arXiv 2612.33453v1",
+      "doi": "10.48550/arXiv.2612.33453",
+      "url": "https://arxiv.org/pdf/2612.33453v1",
+      "bytes": 1182587,
+      "sha256": "4add2441f9169f4a5d2cdb19178af716ce6eb5df81df230b29f89f00260f5da4",
+      "license_evidence": "Exact arXiv v1 page declares CC BY 4.0; F1–8 captions and content inspected, no separate third-party credit identified. ACM template footer has placeholder DOI/ISBN, no distinct copyright restriction observed. F9 mixed annotation held.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
 }

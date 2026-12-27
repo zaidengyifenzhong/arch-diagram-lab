@@ -1,6 +1,6 @@
 # 实验选图矩阵：更多原图范例（续）
 
-[返回选图矩阵](experimental-selection.md#choose-by-data) · [返回持续更新的范例](experimental-selection-examples.md)
+[返回选图矩阵](experimental-selection.md#choose-by-data) · [返回持续更新的范例](experimental-selection-examples.md) · [第三册](experimental-selection-examples-continued-2.md)
 
 按数据与问题查找已收录原图及标注的原文链接，保留原有读法。
 

@@ -87,6 +87,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'arxiv-2026-lightspeed': '程序与网络分析、测试、追踪工具',
     'arxiv-2026-shine': '运行时与调度系统',
     'arxiv-2026-endure': '程序与网络分析、测试、追踪工具',
+    'arxiv-2026-coordflow': '互连、网络接口与数据通路',
     'arxiv-2026-decompresso': '专用加速器与可重构/存内计算平台',
     'arxiv-2026-amisim': '模拟器与仿真平台',
     'arxiv-2026-sbox': '内存保护与资源隔离构件',
