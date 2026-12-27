@@ -15462,6 +15462,139 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VI/VIII各planner约50次evaluation预算（可能提前停，TableVI部分均值52与标称50预算存在出入，原因未明确）；随机虚线是100 evaluations，同构线为1.34。柱为seed均值，点为单个run，F4图注未定义误差条统计量，不能默认为95%CI。多数3 seeds，muse六次；118个agent runs还包含其他消融，不是每根柱的样本数。Planner有设备约束和瓶颈反馈、基线只有标量，TableVI模型耗时3.3–108.7min；1000 BO约6s解析器，评价数非等wall-clock。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f2",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F2",
+      "physical_page": 14,
+      "asset": "assets/arxiv-2026-grace-mn5-F2.png",
+      "sha256": "b85e9267064aa37ef9f9b7392cbeeb033ed04ad30c6cc85e0ade654856c96a40",
+      "width": 2706,
+      "height": 1692,
+      "crop_box_pdf_points": [
+        73,
+        68,
+        524,
+        350
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.5.1、§4.1.1：无依赖FMA汇编微核，NGP144核、GPP112核，默认频率（GPP turbo）。NEON/SVE128位，AVX2 256位，AVX512有512位。Table5 DP SVE vs AVX512 单核52.2 vs79.6 GFlop/s，整节点7303.8 vs8795.0 GFlop/s；整节点比约1.2而单核约1.52。NGP NEON/SVE共享4条128位管线，AVX512有降频，不能只按位宽比例预测吞吐。5次重复中位数、min–max误差条，不是标准差。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f3",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F3",
+      "physical_page": 14,
+      "asset": "assets/arxiv-2026-grace-mn5-F3.png",
+      "sha256": "b6e85b313586ec283e5e22c16570de39ebaaa51d2b1aceb81bde5da7a1f576df",
+      "width": 1344,
+      "height": 864,
+      "crop_box_pdf_points": [
+        73,
+        510,
+        297,
+        654
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.3、§4.1.1：SVE/AVX512 DP FMA，节点整机功率153→489W（NGP 1→144核），GPP约393→738W（1→112核），不能相加为一台机器。CPU计量口径包含两个CPU；NGP的DRAM由EAR相减，多为regulator loss，GPP RAPL直接测DRAM，分项不严格可比。5次中位数与min–max；GPP FPU某些8–11s点仅约一个node-power采样。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f4",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F4",
+      "physical_page": 14,
+      "asset": "assets/arxiv-2026-grace-mn5-F4.png",
+      "sha256": "5412c86cbd995274f5cca32a1c68c63b773ca15dda389efedf4dcd58cd02bc3d",
+      "width": 1362,
+      "height": 864,
+      "crop_box_pdf_points": [
+        298,
+        510,
+        525,
+        654
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1.1：能效=吞吐/整节点功率=GFlop/J，整节点NGP14.98 vs GPP11.73，约1.28倍。F2显示最快DP向量扩展下GPP整节点吞吐反而更高；两结果可同时成立。1到全节点活跃核数不同，不能把单位GFlop/J变成科学应用的energy to solution。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f5",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F5",
+      "physical_page": 15,
+      "asset": "assets/arxiv-2026-grace-mn5-F5.png",
+      "sha256": "d6aa7a1b6a89873a5a3d23badc58bb2ec14da8493eeb715dc8ecc6dce1ff101e",
+      "width": 2712,
+      "height": 1782,
+      "crop_box_pdf_points": [
+        72,
+        183,
+        524,
+        480
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.5.1/4.1.2 lat_mem_rd依赖pointer-chase，数组512B–5MB、stride16–256B、各自默认核心频率，cycles不能直接等同ns。NGP小stride约4周期、较大stride也≤14周期，GPP 256B stride L3达61周期。正文将NGP平坦曲线解释为可能的NeoverseV2间接预取效果，非缓存裸延迟直接测量。分界按容量，非曲线必须台阶变化。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f6",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F6",
+      "physical_page": 16,
+      "asset": "assets/arxiv-2026-grace-mn5-F6.png",
+      "sha256": "7d08f46da3426629ec105650725d20eb9b6a92048b118e54416dfb72e88da1fc",
+      "width": 1344,
+      "height": 858,
+      "crop_box_pdf_points": [
+        72,
+        104,
+        296,
+        247
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.5.1/4.1.2：STREAM Triad三数组超LLC，OMP_PROC_BIND=spread、OMP_PLACES=sockets，1线程/核。NGP全节点144线程882GB/s（约81%理论），GPP112线程404GB/s（约66%），约2.2倍；72线程填一Grace CPU后波动增大，标准差最高98.35GB/s，图条为min-max。每run内部多次kernel取best，再以5次独立run中位数画图，非峰值规格。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f7",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F7",
+      "physical_page": 16,
+      "asset": "assets/arxiv-2026-grace-mn5-F7.png",
+      "sha256": "98b793c24ebf447260b240872092b380e67860f44eca73c4897a1371fe85b5e5",
+      "width": 1362,
+      "height": 858,
+      "crop_box_pdf_points": [
+        298,
+        104,
+        525,
+        247
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1.2：F6带宽除F8整节点功率，单位GB/J（非DRAM传感器单独计算）。NGP约80线程达2GB/J附近且各run波动，GPP满节点约0.43，NGP满节点超过GPP四倍；不是所有程序都省四倍能量。折线变化同时受带宽和总功率影响。"
+    },
+    {
+      "id": "arxiv-2026-grace-mn5-f8",
+      "source_id": "arxiv-2026-grace-mn5",
+      "figure": "F8",
+      "physical_page": 17,
+      "asset": "assets/arxiv-2026-grace-mn5-F8.png",
+      "sha256": "fa92735c653cd07b54ba85aa12216febedcf0eebda8b367f1fa5f3232a0c9592",
+      "width": 2712,
+      "height": 1692,
+      "crop_box_pdf_points": [
+        73,
+        68,
+        525,
+        350
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.3/4.1.2：节点162→约450W（NGP）、551→944W（GPP），不同FMA微核的基线；GPP DRAM直接测6.5–19W。NGP未单独测DRAM，EAR相减值含调压损耗；按NVIDIA流量系数估计DRAM3–25W、调压损耗44–62W。柱的组成不能直接按颜色比较实际内存耗电；整节点计量可用于F7。"
     }
   ],
   "sources": {
@@ -18081,6 +18214,27 @@
       "bytes": 2296989,
       "sha256": "c83e118cf757044adfb0fd9d17198111246ff41cd5e9078f3f5785533fed16a1",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; all four numbered author figures reviewed. F1 workflow; F2–4 analytical evaluator/search experiments, not cluster measurements.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-grace-mn5": {
+      "title": "Evaluating Energy and Performance on a MareNostrum Partition Based on NVIDIA Grace",
+      "authors": [
+        "Majesa Trimmel",
+        "Fabio Banchelli",
+        "David Vicente",
+        "Bibek Chapagain",
+        "Filippo Spiga",
+        "Filippo Mantovani",
+        "Marta Garcia-Gasulla"
+      ],
+      "version": "arXiv 2612.39342v1",
+      "doi": "10.48550/arXiv.2612.39342",
+      "url": "https://arxiv.org/pdf/2612.39342v1",
+      "bytes": 2633641,
+      "sha256": "657d3a8b4d2cb7e7d8b8420ce84a644bf7ef63163e8eeccf6b89060df4ca25e6",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F1–F8 reviewed with captions and §3.3–4.1. F1 depicts POP metric taxonomy referenced by the authors, not a separately credited image; all quantitative figures show author measurements.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

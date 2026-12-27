@@ -173,3 +173,10 @@
 | Revelator F17 · 多核速度与MPKI、推测准确率的不同轴 | 双轴同时呈现两机制指标时用不同线型、颜色、轴标签且清楚给出归一化基准；多核性能用单独共享条件图，不能把轴间距离当效果差值。 | [Revelator F17](experimental-cost-continued.md#revelator-f17) |
 | Revelator F18 · NUMA 远端溢出：速度与隐藏PTW延迟 | 用同一输入轴的两面板并排展示端到端与中间机制指标；若消融只覆盖某指标，应在图注声明缺失的端到端对照。 | [Revelator F18](experimental-cost-continued.md#revelator-f18) |
 | PCcheck F1 · 检查点频率的两难：无故障减速与故障恢复时间 | 当同一控制变量带来相反的两种效果，可用对数柱和右轴线，但必须说明双轴两项实验的条件与单位，或用两幅共享横轴的图。 | [PCcheck F1](experimental-cost-continued.md#pccheck-f1) |
+| Grace MN5 F2：不同ISA与精度的整节点FMA吞吐 | x轴成对列实际指令集与精度，标核心数、频率及未测组合，峰值微核和应用表现分别展示。 | [GraceMN5 F2](experimental-hpc-energy.md#gracemn5-f2) |
+| Grace MN5 F3：FMA活跃核数与节点功率组成 | 功率分解堆叠同时标平台颜色与组成颜色；突出传感器定义及差额估计，跨设备先匹配分项意义。 | [GraceMN5 F3](experimental-hpc-energy.md#gracemn5-f3) |
+| Grace MN5 F4：FMA能效随活跃核数变化 | 性能功率比单独画，并与同配置吞吐和功率图交叉核对；逆指标J/GFlop方向相反，必须标向好方向。 | [GraceMN5 F4](experimental-hpc-energy.md#gracemn5-f4) |
+| Grace MN5 F5：访问跨度与工作集的缓存延迟扫描 | 工作集跨度大用log横轴，按stride分线和cache容量竖线。报告周期、频率与预取状态，避免把预取后的可观测访存延迟写成原始硬件latency。 | [GraceMN5 F5](experimental-hpc-energy.md#gracemn5-f5) |
+| Grace MN5 F6：主存带宽与线程数扫描对理论峰值 | 带宽扫描画理论上界为虚线、实测为点线，标线程绑定、阵列尺寸和重复聚合；按满核比较和按等线程比较分开。 | [GraceMN5 F6](experimental-hpc-energy.md#gracemn5-f6) |
+| Grace MN5 F7：STREAM主存能效与线程规模 | 将比值和原始分子、分母对读；不同线程最佳能效点与最大带宽点可能不同，不只展示满配值。 | [GraceMN5 F7](experimental-hpc-energy.md#gracemn5-f7) |
+| Grace MN5 F8：STREAM节点功率的测量边界 | 保留原图但在解释中突出传感器口径差异，若重新设计实验图应将估算、实测和差额项明确标识，不用同色暗示同定义。 | [GraceMN5 F8](experimental-hpc-energy.md#gracemn5-f8) |

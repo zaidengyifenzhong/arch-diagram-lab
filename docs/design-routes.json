@@ -347,6 +347,7 @@
   "case-blackwell-study": "docs/design-specialized-continued.md#case-blackwell-study",
   "case-llm-codec": "docs/design-specialized-continued.md#case-llm-codec",
   "case-amx-xmx": "docs/design-specialized-continued.md#case-amx-xmx",
+  "case-grace-mn5": "docs/design-specialized-continued.md#case-grace-mn5",
   "grains-background-mapping": "docs/design-data-paths.md#grains-background-mapping",
   "grains-three-lookup-paths": "docs/design-data-paths.md#grains-three-lookup-paths",
   "grains-data-semantics": "docs/design-data-paths.md#grains-data-semantics",

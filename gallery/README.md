@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**139篇 / 556个非实验图示条目（553个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**140篇 / 557个非实验图示条目（554个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -747,3 +747,8 @@ RTL验证、生成与修复工具 · RTL覆盖闭合、模拟器反馈、训练�
 模拟器与仿真平台 · AI/HPC异构系统等功率设计空间搜索与约束感知解析评估器 · 1张
 
 [![左搜索基线或LLM团队，中validator及解析器，右得分与方法学，拒绝和合法反馈路径](assets/arxiv-2026-heterogeneity-F1-b8c04f31064eb8ff.png)](papers/arxiv-2026-heterogeneity.md#f1)
+
+## [GraceMN5](papers/arxiv-2026-grace-mn5.md)
+CPU/GPU处理器与执行构件 · MareNostrum 5 Grace与Sapphire Rapids节点的实机性能、能耗与并行效率 · 1张
+
+[![全局效率分成并行效率及计算可扩展性，后者及通信子指标灰色表示未使用](assets/arxiv-2026-grace-mn5-F1-b40328795298a2a7.png)](papers/arxiv-2026-grace-mn5.md#f1)
