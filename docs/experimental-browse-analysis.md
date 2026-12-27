@@ -188,6 +188,8 @@
 | **逐键命中率能代表整笔事务吗？**<br>[<img src="../experimental/assets/sosp-2026-xtra-F2.png" alt="XTRA F2：Tigon 的逐键命中、Perfect Hit 与停顿占比" width="260">](../experimental/assets/sosp-2026-xtra-F2.png)<br>[读法](experimental-components.md#xtra-f2) · [署名](../experimental/credits-sosp-2026-xtra.md#xtra-f2) | 同为百分比，统计对象分别是访问、事务和时间，不是三个可加阶段。 |
 | **两个百分比能相加吗？**<br>[<img src="../experimental/assets/asplos-2026-crest-F3.png" alt="CREST F3：总中止率与中止原因比例，分母不同" width="260">](../experimental/assets/asplos-2026-crest-F3.png)<br>[读法](experimental-components.md#crest-f3) · [署名](../experimental/credits-asplos-2026-crest.md#crest-f3) | 左图以全部事务为分母，右图以中止为分母。 |
 
+[继续浏览分解、消融与内部指标原图（续）](experimental-browse-analysis-continued.md#browse-components-cards-continued)
+
 [返回图册分组](experimental-browse.md#browse-experiments) · [按已有数据选图](experimental-selection.md#choose-by-data)
 
 <a id="browse-cost-cards" name="browse-cost-cards"></a>

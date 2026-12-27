@@ -363,6 +363,7 @@
   "case-epyc-power": "docs/design-specialized-continued.md#case-epyc-power",
   "case-self-sampling-gvr": "docs/design-specialized-continued.md#case-self-sampling-gvr",
   "case-fpga-tangent": "docs/design-specialized-continued.md#case-fpga-tangent",
+  "case-root-rtl": "docs/design-specialized-continued.md#case-root-rtl",
   "grains-background-mapping": "docs/design-data-paths.md#grains-background-mapping",
   "grains-three-lookup-paths": "docs/design-data-paths.md#grains-three-lookup-paths",
   "grains-data-semantics": "docs/design-data-paths.md#grains-data-semantics",

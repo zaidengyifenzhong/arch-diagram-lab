@@ -638,3 +638,41 @@ F1是分析模型：989 TFLOP/s除以3.35 TB/s得到约295 FLOP/Byte分界；dec
 **数据 → 画法：** 统一图形编码和独立roof基准，分面写K/N/B及不支持配置；同时展示均值、峰值与绝对延迟，避免跨模型“峰值”替代总体。 对读 [架构机制](design-specialized-continued.md#case-self-sampling-gvr)。
 
 </details>
+
+<a id="rootrtl-f3"></a>
+## 原图卡：ROOTRTL F3：三阶段训练损失及目标切换
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Train Loss和Validation Loss全局epoch曲线，阶段边界虚线](../experimental/assets/arxiv-2026-root-rtl-F3.png)](../experimental/assets/arxiv-2026-root-rtl-F3.png)
+
+**F3，物理 p7，arXiv 2612.36620v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-root-rtl.md#rootrtl-f3) · [原文](https://arxiv.org/pdf/2612.36620v1#page=7)。
+
+**先看图：** 阶段2开始损失跳升是否等于训练失败？能否跨不同阶段直接比较总损失并推断综合QoR？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III-E/IV：训练节点定位、规则专门化、轨迹refinement三阶段，不同优化目标，用前阶段best checkpoint继承。F3在边界变化负载目标，阶段内相对稳定；Table V报告各阶段best validation checkpoint和节点/规则准确率/Top-k/progress，阶段2规则准确47.99%但节点23.60%，阶段3规则34.93%、节点44.87%、progress40.23%，并非所有单指标同增。损失尺度不直接代表ADP或推理时间，综合结果由独立表格给出。
+
+**数据 → 画法：** 在训练曲线标目标切换边界及不同阶段的绝对/条件指标；优化损失和硬件QoR分开，勿把全局epoch连线当同一个固定目标。 对读 [机制图](design-specialized-continued.md#case-root-rtl)。
+
+</details>
+
+<a id="rootrtl-f4"></a>
+## 原图卡：ROOTRTL F4：学习轨迹中的规则选择频数
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![各表达式重写rule横向频数柱，部分带占比标签](../experimental/assets/arxiv-2026-root-rtl-F4.png)](../experimental/assets/arxiv-2026-root-rtl-F4.png)
+
+**F4，物理 p8，arXiv 2612.36620v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-root-rtl.md#rootrtl-f4) · [原文](https://arxiv.org/pdf/2612.36620v1#page=8)。
+
+**先看图：** 最常见规则是不是单独降低ADP最多？频数分母能否视为芯片数？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV trajectory analysis：横轴是学习优化轨迹中被选择的rewrite steps数量，常用结构性规则可为后续变换打开表达式空间；低频针对代数或实现级优化。精确PDF图中首条451旁百分比在原图边缘截断，保留原样，不补画。选择频数不是单独的ADP边际收益、独立设计计数或真实执行事件；同一轨迹多个step重复计。需单独对照综合QoR表及消融Table VI，不能把排序视为使用收益排名。
+
+**数据 → 画法：** 规则频数用水平条容纳长标签并明确计数对象，将操作分布与单独因果收益/综合QoR区别展示。 对读 [机制图](design-specialized-continued.md#case-root-rtl)。
+
+</details>

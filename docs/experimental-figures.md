@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **936 张实验原图（144 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **938 张实验原图（145 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -19,6 +19,7 @@
 - [缩略图：时间与验证](experimental-browse.md)。
 - [缩略图：参数、规模与负载](experimental-browse-sensitivity.md)。
 - [缩略图：分解、消融](experimental-browse-analysis.md)。
+- [缩略图：分解、消融（续）](experimental-browse-analysis-continued.md)。
 - [缩略图：性能、成本](experimental-browse-cost.md)。
 - [缩略图：参数、规模与负载（续）](experimental-browse-sensitivity-continued.md)。
 - [缩略图：性能、成本（续）](experimental-browse-cost-continued.md)。
@@ -40,7 +41,7 @@
 - [系统性能、通信与硬件开销（续）](experimental-system-performance-continued.md)：67 张完整原图。
 - [LLM推理仿真与多层验证](experimental-simulator-validation.md)：59 张完整原图。
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：25 张完整原图。
-- [专用硬件、封装与系统性能](experimental-specialized-performance.md)：33 张完整原图。
+- [专用硬件、封装与系统性能](experimental-specialized-performance.md)：35 张完整原图。
 - [推理服务与质量—成本取舍](experimental-inference-serving.md)：69 张完整原图。
 - [分布式系统验证与性能](experimental-distributed-verification.md)：42 张完整原图。
 - [HPC 实机性能、功率与能效](experimental-hpc-energy.md)：32 张完整原图。

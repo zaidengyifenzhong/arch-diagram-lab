@@ -1067,3 +1067,38 @@ F1先定义误差契约，F2将输入映射成位段，F3画出实际LUT、加�
 §5.1：同一 Agilex 7 目标、单 seed Quartus post-fit，hard FP 770.42 MHz、37 cycles，split-range 746.83 MHz、28 cycles，对应约48.0和37.5 ns。每拍接收一个输入的条件下，后者反而有更低的最大输入速率；两者同为9个物理DSP，split-range多116.9 ALMs与2个M20K。vendor tan(πx) 输入半圈为单位且含range reduction，前两者输入弧度、限制范围，不能当等价替换。§4.1约6万输入中误差最大距离为1与10个可表示步，样本最大值不是最坏界；§4.2 split-range 对105,451,483个正输入穷举的是算术模型，RTL仅82,810向量比对，不等于全输入RTL证明。路由频率、时钟周期、面积、误差保证有独立分母/条件，表格保留精确多指标，比用一个“综合性能”柱图更容易发现交叉取舍。
 
 </details>
+
+<a id="case-root-rtl"></a>
+## 182. ROOTRTL：e-graph等价类如何形成重写轨迹
+
+F1用三步展示e-graph结构变化；F2总流程包含工具标识（未独立核验第三方图标许可），保留[原文p4](https://arxiv.org/pdf/2612.36620v1#page=4)；F3训练阶段损失和F4学习到的重写频次分别回答训练问题与策略选择。
+
+### F1：e-graph结构与等价饱和示意
+
+[![三阶段e-class虚线、蓝新增term、红修改class，乘法及shift等价示例](../gallery/assets/arxiv-2026-root-rtl-F1-abb295b2cfdd5484.png)](../gallery/papers/arxiv-2026-root-rtl.md#f1)
+
+*样本外原图 · ROOTRTL · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-root-rtl.md#f1) · [原文](https://arxiv.org/pdf/2612.36620v1#page=2)*
+
+**先看图：** 蓝色term表示替换并销毁旧表达式吗？饱和是否等价于所有表达式都已综合？
+
+<details><summary>核对答案与画法</summary>
+
+§II-A：原表达式(a×2)≫1；适用规则在合法位宽和语义条件下引入左移等价表达式，继而合并已有等价类；蓝节点是新增term、红虚线表示修改的equivalence class，旧候选在共享结构中保留。饱和是对规则及当前空间的状态描述，不表示所有候选经过物理综合或全局最小ADP。有限位宽溢出与shift规则条件不能从图省略而推广到任何RTL。
+
+**选图建议：** 规则示意使用稳定节点标识和不同线型区分新增、等价类合并；区分语义等价、搜索范围与后续QoR评估。
+
+</details>
+
+### 原文对读：SLICE 的暂停与恢复点（仅链接）
+
+[SLICE, arXiv 2612.37948v1](https://arxiv.org/abs/2612.37948v1) · [F2，物理 p8](https://arxiv.org/pdf/2612.37948v1#page=8) · [F3，p10](https://arxiv.org/pdf/2612.37948v1#page=10) · [F6，p22](https://arxiv.org/pdf/2612.37948v1#page=22)。Bobby Labonite、Gonzalo Hartstein、Sepehr Tabrizchi、Arman Roohi。精确PDF 25页，2,205,984字节，SHA-256 `7494e02b7dd2766332dd63be496826d5df2888ac95efa517483e19c6ed3a4ac2`。版本页标CC BY-NC-SA 4.0，但PDF首页包含不同的ACM再分发条件，原图许可尚未厘清；仅链接，不纳入收录数量。
+
+**先看图：** F2的每个stop point都是一个已成功保存的recovery point吗？F3两种数据流所需的活跃状态相同吗？F6两次断电说明CNN每个layer内部均经真实断电测试吗？
+
+<details><summary>核对答案</summary>
+
+§3.1–3.3：F2把离线模型导出、MCU内工作单元、应用分配工作预算和请求checkpoint分开。Stop point是工作区一致边界，只有成功持久化所需状态后才成为recovery point。F3 output-stationary无跨boundary打开的partial sum；input-stationary仍有未完成的partial sums；已消费输入仅在后续无依赖时可释放。Eq1的每slot最大容量与单次写入bytes不是同一个量。F6使用受控电压profile、同步显示generator command/储能电压/MCU rail和固件事件，短事件宽度设最小显示值，不可按像素宽度估实际运行时间。§4.5.2这两次实机掉电均在采集/推理之前，不在CNN层内；模型内恢复另外由host sweep及reset campaign验证。因此论文图示“应用作业跨掉电”不是“每个CNN层已实机断电验证”。F1耐久度基于观测写入及额定次数的分析投影，不是长年实测。
+
+**画法建议：** 先画硬件的易失/非易失状态边界，再画数据流存活范围，最后将断电刺激、实际电源轨和状态事件严格对齐。跨图明确证明边界。
+
+</details>

@@ -297,3 +297,5 @@
 | LPFid F4：已判断模块行中的范围遗漏比率 | 比例图直接标事件/样本分母和区间方法，说明排除对象、重复单位和汇总非独立性，避免用发行版行数作因果比较。 | [LPFid F4](experimental-distributed-verification.md#lpfid-f4) |
 | LPFid F6：检测率分组与loader结果组成 | 分面展示检测能力和接受状态，注明注入分母、检查适用范围和置信区间；保留覆盖盲区，不把loader通过当真阳性。 | [LPFid F6](experimental-distributed-verification.md#lpfid-f6) |
 | LPFid F7：参考工具链距离与误报率 | 验证图把无故障误报与注入故障检出分开，按参考构建匹配条件分组，分类轴不伪装为连续尺度。 | [LPFid F7](experimental-distributed-verification.md#lpfid-f7) |
+| ROOTRTL F3：三阶段训练损失及目标切换 | 在训练曲线标目标切换边界及不同阶段的绝对/条件指标；优化损失和硬件QoR分开，勿把全局epoch连线当同一个固定目标。 | [ROOTRTL F3](experimental-specialized-performance.md#rootrtl-f3) |
+| ROOTRTL F4：学习轨迹中的规则选择频数 | 规则频数用水平条容纳长标签并明确计数对象，将操作分布与单独因果收益/综合QoR区别展示。 | [ROOTRTL F4](experimental-specialized-performance.md#rootrtl-f4) |

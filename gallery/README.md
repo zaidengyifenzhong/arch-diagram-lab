@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**155篇 / 598个非实验图示条目（595个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**156篇 / 599个非实验图示条目（596个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -827,3 +827,8 @@ CPU/GPU处理器与执行构件 · 长上下文稀疏注意力GPU Top-K选择、
 操作系统、内存分配与硬件管理层 · Linux livepatch二进制模块、参考编译与修复一致性检查 · 3张
 
 [![运行内核与已加载模块双栏，wrapper/clone及replacement表，红未使用/绿重定向](assets/arxiv-2026-lpfid-F1-f47d373ca306690b.png)](papers/arxiv-2026-lpfid.md#f1)
+
+## [ROOTRTL](papers/arxiv-2026-root-rtl.md)
+RTL验证、生成与修复工具 · RTL等价重写、综合指导的轨迹提取与学习 · 1张
+
+[![三阶段e-class虚线、蓝新增term、红修改class，乘法及shift等价示例](assets/arxiv-2026-root-rtl-F1-abb295b2cfdd5484.png)](papers/arxiv-2026-root-rtl.md#f1)
