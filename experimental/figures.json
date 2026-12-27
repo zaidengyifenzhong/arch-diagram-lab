@@ -18316,6 +18316,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§7.3：两平台同时改变ISA与微架构，Top-Down slots/cycle 10 vs6且指令不同，作者明确不直接比absolute IPC/MPKI；(a)各机内slot分解，(b)每agent/同机Server归一化，1是该机baseline不是x86。ARM前端+bad speculation33.3–38.0% vs SPEC27.7、Server26.7，比1.2–1.4×；x86比1.5–1.7×。ARM agent相对Server branch MPKI3.4–4.2× vs x862.8–3.7×（不是绝对跨机比），LLC和bandwidth参照亦同机。不能凭这张图隔离ISA本身的因果影响。"
+    },
+    {
+      "id": "arxiv-2026-topk-vector-f4",
+      "source_id": "arxiv-2026-topk-vector",
+      "figure": "F4",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-topk-vector-F4.png",
+      "sha256": "a59bb08a2bc09131c42d836e8e6eaf51bb81c6f768fe57e381d67eb99c59315a",
+      "width": 1530,
+      "height": 684,
+      "crop_box_pdf_points": [
+        47,
+        48,
+        302,
+        162
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-B：DeepSeek-V4-Flash indexer scores，N=4096–32768，K=512；96条chain中bit-reversal达到或超过预计recall。recall分母为真实top-K元素数，图比较期望与实测；绿色是y≥x区域，不是CI也不代表recall=1。理论假设原输入中true top-K位置近均匀、兄弟桶近独立；原始顺序聚集使recall下降，interlacing在深链重新聚合 survivors时失效。结果非所有分布的数学保证，实测与模型差别亦不能解释为时间收益。"
+    },
+    {
+      "id": "arxiv-2026-topk-vector-f7",
+      "source_id": "arxiv-2026-topk-vector",
+      "figure": "F7",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-topk-vector-F7.png",
+      "sha256": "2094dc6ac9f9bf5d3b3e5b5d27f18607272a98d45d4568cb3fa3e82af4bff1bf",
+      "width": 1530,
+      "height": 642,
+      "crop_box_pdf_points": [
+        47,
+        219,
+        302,
+        326
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VII-A/B：校准与独立held-out chain分开，408条验证chains绝对cycle预测中位误差12%；左图同(N,K)下两chain按速度排序，Ara2及Ocelot3各91%配对排名正确，误排差异RTL latency中位10%/14%。右图模型每dataflow选一个chain、取三个最优，与预算12次RTL随机样本的最佳相比；1×是随机预算baseline，非exact top-k。图中点为不同problem，标中位。RTL仿真而非真实Ara2芯片测量。"
     }
   ],
   "sources": {
@@ -21327,6 +21365,24 @@
       "bytes": 1083145,
       "sha256": "0fb8f589dc56b9d072e3176c2fba6757cd80efc80168594e338c3cac85496f2b",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F11 complete figures/captions inspected; no separate third-party attribution identified.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-topk-vector": {
+      "title": "Multi-Stage Approximate Top-k Selection with Hardware-Aware Optimizer on Vector Processors",
+      "authors": [
+        "Simon Haepers",
+        "Robin Geens",
+        "Chao Fang",
+        "Marian Verhelst"
+      ],
+      "version": "arXiv 2612.34744v1",
+      "doi": "10.48550/arXiv.2612.34744",
+      "url": "https://arxiv.org/pdf/2612.34744v1",
+      "bytes": 739679,
+      "sha256": "786b971936823c38cb14b9c4007ad182b88327e854f52f84dbea3ac5b2a17ba2",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F3–F7 figures and captions inspected; no separate figure license or adapted-image attribution identified. F6(b) is a source-attributed hardware parameter table. F1/F2 mixed source-only; F8–F11 pending.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**161篇 / 609个非实验图示条目（606个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**162篇 / 612个非实验图示条目（609个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -857,3 +857,8 @@ RTL验证、生成与修复工具 · Verilog生成训练、仿真奖励与难度
 程序与网络分析、测试、追踪工具 · Agentic coding CPU微架构剖析、运行轨迹回放与验证 · 1张
 
 [![蓝live run、橙replay、Trajectory Recorder、Model Gateway、CPU harness/tool domain、Replay Engine/Profiler](assets/arxiv-2026-sisyphus-F2-12d788054d021c5e.png)](papers/arxiv-2026-sisyphus.md#f2)
+
+## [TopKVector](papers/arxiv-2026-topk-vector.md)
+矩阵与张量计算内核 · 向量处理器近似 top-k 多级筛选、寄存器融合与参数化硬件成本模型 · 3张
+
+[![三列相同12项输入，桶内K′筛选、最终exact K，末尾三种成本维度](assets/arxiv-2026-topk-vector-F3-1381f79f294a9cdb.png)](papers/arxiv-2026-topk-vector.md#f3)

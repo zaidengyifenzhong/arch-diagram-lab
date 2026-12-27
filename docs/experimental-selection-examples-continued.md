@@ -323,3 +323,5 @@
 | Sisyphus F9：活跃CPU工作域和上下文切换粒度 | 在同一图清楚标live/replay证据来源、工具域定义、每CPU时间和事件间指令；调用计数、持续时间、份额分开。 | [Sisyphus F9](experimental-specialized-performance.md#sisyphus-f9) |
 | Sisyphus F10：8C/4C/4C+SMT资源扫描及利用率解释 | 资源消融同时报端到端、利用率和微架构指标，标物理核/硬件线程、busy time分母及同输入回放约束；保留尾部异常。 | [Sisyphus F10](experimental-specialized-performance.md#sisyphus-f10) |
 | Sisyphus F11：x86和ARM上的相对微架构压力 | 跨平台先按本机基线归一化，列原硬件差异、不可比较指标及对数参考线；不要把归一化横比替代绝对硬件速度或单独ISA效应。 | [Sisyphus F11](experimental-specialized-performance.md#sisyphus-f11) |
+| TopKVector F4：分数排列对召回理论预测的验证 | 预测—实测图用identity line并按机制区分点形、颜色；明确取样范围和可接受一侧，说明随机性假设，不把单侧验证当普遍保证。 | [TopKVector F4](experimental-specialized-performance.md#topkvector-f4) |
+| TopKVector F7：硬件成本优化器排序与有限随机预算对照 | 优化器验证把绝对误差、候选相对排序与固定搜索预算下收益分开；明确比较对象、held-out口径、随机基准和仿真层级。 | [TopKVector F7](experimental-specialized-performance.md#topkvector-f7) |

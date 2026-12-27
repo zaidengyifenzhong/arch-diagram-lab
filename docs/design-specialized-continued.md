@@ -1235,3 +1235,56 @@ F1抽象CPU/GPU存储和kernel选择；F2为编号的代数公式流程，[原�
 §3.2：edge node有host CPU、neuromorphic coprocessor，连续型卷积stem、membrane-augmented readout仍在host，encoding LIF和两ChannelLIF层映射Loihi 2 neurocores，中央共享decoder重建velocity map。切换逻辑依据窗口估计SNR及剩余能量，控制示意图与真实电源测量的边界不同。F7在8 receiver测片上17.65mJ、完整edge node48.2mJ（含host与link），不含中心解码服务整个阵列成本；图示14 receiver部署不是单板14 receiver实测。F2的CPU/neuromorphic功率对照是执行模型示意，静态功耗仍存在，实际能耗与静态功耗见F7，不可把脉冲占空比直接映射为节点能耗。硬件抽象图必须保留被移出加速器的计算和通信，否则会夸大能效优势。
 
 </details>
+
+<a id="case-topk-vector"></a>
+## 188. TopKVector：算法候选池、向量 lane 调度与硬件抽象三层对照
+
+F3先画候选生存集，F5在同一4-lane模型上画执行与寄存器融合，F6把lane和VRF抽象为优化器参数；读者可继续看[实验轨 F4、F7](../experimental/credits-arxiv-2026-topk-vector.md)。F1/F2分别混合贡献、机理与实证，保留[原文 p1](https://arxiv.org/pdf/2612.34744v1#page=1)、[p3](https://arxiv.org/pdf/2612.34744v1#page=3)跳转，不当纯机制图。
+
+### F3：多级近似筛选与候选池缩减对比
+
+[![三列相同12项输入，桶内K′筛选、最终exact K，末尾三种成本维度](../gallery/assets/arxiv-2026-topk-vector-F3-1381f79f294a9cdb.png)](../gallery/papers/arxiv-2026-topk-vector.md#f3)
+
+*样本外原图 · TopKVector · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-topk-vector.md#f3) · [原文](https://arxiv.org/pdf/2612.34744v1#page=4)*
+
+**先看图：** (a)和(b)哪个阶段更贵？(c)是否凭不同输入获得优势？
+
+<details><summary>核对答案与画法</summary>
+
+§IV：N=12示意三种分桶。两阶段(a) B=4,K′=2，8个候选进最终exact；(b) B=2,K′=3，6候选但每桶更重。多阶段(c) B1=4,K′1=2 → 8 survivors，B2=2,K′2=3 → 6 survivors，最后 K=4 exact；同一输入展示两种成本折中，非三方案真实recall保证，候选可能丢失。一般 Ni=BiK′i 严格递减，Bi整除前一阶段桶数；各级生存相关，不能简单乘独立recall。
+
+**选图建议：** 用同一输入、相同最终K和阶段中间候选数量做算法对照，标平行度与局部/收尾成本各自来源；示意大小不等实测延迟。
+
+</details>
+
+### F5：跨桶、桶内并行与寄存器融合时序图
+
+[![顶部两阶段配置、四条lane各ld/st和ALU横轴时间；右侧伪代码](../gallery/assets/arxiv-2026-topk-vector-F5-4af041a02d0ba57d.png)](../gallery/papers/arxiv-2026-topk-vector.md#f5)
+
+*样本外原图 · TopKVector · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-topk-vector.md#f5) · [原文](https://arxiv.org/pdf/2612.34744v1#page=5)*
+
+**先看图：** (c)是把筛选与前一个GEMM融合吗？为何仍有ld/st？
+
+<details><summary>核对答案与画法</summary>
+
+§V：同一两阶段、L=4，(a)一桶一lane逐元素插入，后级少桶导致空闲，候选经内存往返；(b)桶内和桶间并行，跨lane par_merge仍写回中间池；(c)producer仅算所需survivors，用reshape在寄存器中直接给下级，避免的是阶段间池的内存往返，不是所有输入/输出访存，也不是前置GEMM融合。融合宽度受末级较窄并行度约束，实际收益依赖硬件和融合边界。图是调度示意，横向长度不是标定的RTL周期或ns。
+
+**选图建议：** 用相同资源行和阶段颜色画不融合/融合对照，把数据存放位置、空闲lane和内存往返与直接寄存器交接区分；右侧短伪代码帮助验证循环结构。
+
+</details>
+
+### F6：向量处理器参数化硬件抽象与实例表
+
+[![VRF、lane ALU、跨lane、片上memory、速率及九款处理器参数](../gallery/assets/arxiv-2026-topk-vector-F6-9894e362b435287e.png)](../gallery/papers/arxiv-2026-topk-vector.md#f6)
+
+*样本外原图 · TopKVector · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-topk-vector.md#f6) · [原文](https://arxiv.org/pdf/2612.34744v1#page=7)*
+
+**先看图：** L=1024能解释TPU有1024个物理独立核心吗？表格问号/星号代表零吗？
+
+<details><summary>核对答案与画法</summary>
+
+§VI-A/§VII-A：L是模型lane数，r个向量寄存器、每寄存器V字并按V/L分布，slide在寄存器内跨lane交换；μ、μstrided以每lane每周期字数描述片上memory传输。TPU v6e每条向量指令覆盖8×128个32位字，所以抽象L=1024；不等于独立CPU核心数。右表*是恒定、?未报告、†实测；TPU kernel不访问stride，模型设μstrided=μ。表含不同缺项和出处，不能当跨平台同口径benchmark。成本模型另有per-operation、issue overhead等校准常数。
+
+**选图建议：** 硬件抽象用资源、数据路径和边界参数对应成本公式；列实际实例与缺失、测量来源，明确抽象lane与芯片物理核不同。
+
+</details>

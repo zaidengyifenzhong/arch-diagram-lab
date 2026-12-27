@@ -1132,3 +1132,41 @@ Appendix E/Fig7：27B校准set IDs0–19，offset仅改τ，P scale448和row-res
 **数据 → 画法：** 跨平台先按本机基线归一化，列原硬件差异、不可比较指标及对数参考线；不要把归一化横比替代绝对硬件速度或单独ISA效应。 对读 [架构机制](design-systems-continued.md#case-sisyphus)。
 
 </details>
+
+<a id="topkvector-f4"></a>
+## 原图卡：TopKVector F4：分数排列对召回理论预测的验证
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![横轴 expected recall 纵轴 measured recall，三分数排列；绿区实测≥预测](../experimental/assets/arxiv-2026-topk-vector-F4.png)](../experimental/assets/arxiv-2026-topk-vector-F4.png)
+
+**F4，物理 p5，arXiv 2612.34744v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-topk-vector.md#topkvector-f4) · [原文](https://arxiv.org/pdf/2612.34744v1#page=5)。
+
+**先看图：** 所有蓝点都在y=x上方能证明近似top-k永不丢元素吗？绿色区域是置信区间？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-B：DeepSeek-V4-Flash indexer scores，N=4096–32768，K=512；96条chain中bit-reversal达到或超过预计recall。recall分母为真实top-K元素数，图比较期望与实测；绿色是y≥x区域，不是CI也不代表recall=1。理论假设原输入中true top-K位置近均匀、兄弟桶近独立；原始顺序聚集使recall下降，interlacing在深链重新聚合 survivors时失效。结果非所有分布的数学保证，实测与模型差别亦不能解释为时间收益。
+
+**数据 → 画法：** 预测—实测图用identity line并按机制区分点形、颜色；明确取样范围和可接受一侧，说明随机性假设，不把单侧验证当普遍保证。 对读 [机制图](design-specialized-continued.md#case-topk-vector)。
+
+</details>
+
+<a id="topkvector-f7"></a>
+## 原图卡：TopKVector F7：硬件成本优化器排序与有限随机预算对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左模型预测和RTL仿真speedup散点，正确排序区；右不同lane数相对12次随机采样最优speedup](../experimental/assets/arxiv-2026-topk-vector-F7.png)](../experimental/assets/arxiv-2026-topk-vector-F7.png)
+
+**F7，物理 p7，arXiv 2612.34744v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-topk-vector.md#topkvector-f7) · [原文](https://arxiv.org/pdf/2612.34744v1#page=7)。
+
+**先看图：** 91%是绝对周期预测准确率吗？右图2.48×意味着比精确top-k快2.48×吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VII-A/B：校准与独立held-out chain分开，408条验证chains绝对cycle预测中位误差12%；左图同(N,K)下两chain按速度排序，Ara2及Ocelot3各91%配对排名正确，误排差异RTL latency中位10%/14%。右图模型每dataflow选一个chain、取三个最优，与预算12次RTL随机样本的最佳相比；1×是随机预算baseline，非exact top-k。图中点为不同problem，标中位。RTL仿真而非真实Ara2芯片测量。
+
+**数据 → 画法：** 优化器验证把绝对误差、候选相对排序与固定搜索预算下收益分开；明确比较对象、held-out口径、随机基准和仿真层级。 对读 [机制图](design-specialized-continued.md#case-topk-vector)。
+
+</details>
