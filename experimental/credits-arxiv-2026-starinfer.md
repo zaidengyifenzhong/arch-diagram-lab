@@ -261,3 +261,55 @@
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F24图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F24以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="starinfer-f25"></a>
+## StarInfer F25：StarInfer F25：驱逐打分CPU开销与请求TTFT
+
+[原文物理 p24](https://arxiv.org/pdf/2612.35240v1#page=24) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f25)
+
+![累积优化横向log条形、median(p10–p90)，右图TTFT—每pass打分ms](assets/arxiv-2026-starinfer-F25.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F25图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F25以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="starinfer-f26"></a>
+## StarInfer F26：StarInfer F26：fetch卡住时两端内存占用引发的准入延迟
+
+[原文物理 p24](https://arxiv.org/pdf/2612.35240v1#page=24) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f26)
+
+![source/destination并排，横轴排队后时间s、纵轴delay ms，No pause/Naive/Revocation](assets/arxiv-2026-starinfer-F26.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F26图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F26以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="starinfer-f27"></a>
+## StarInfer F27：StarInfer F27：chunk粒度影响CPU/传输时间占比及有效带宽
+
+[原文物理 p24](https://arxiv.org/pdf/2612.35240v1#page=24) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f27)
+
+![15种chunk大小，百分比堆叠柱+有效带宽折线，单次4GB peer DMA](assets/arxiv-2026-starinfer-F27.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F27图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F27以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="starinfer-f28"></a>
+## StarInfer F28：StarInfer F28：固定分块本身与deadline调度的反例
+
+[原文物理 p25](https://arxiv.org/pdf/2612.35240v1#page=25) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#starinfer-f28)
+
+![相同NarrativeQA请求率扫描，平均TTFT(ms)与p99 all-reduce(ms)，三种策略](assets/arxiv-2026-starinfer-F28.png)
+
+署名：Ziming Mao、Zhongjie Chen、Jiaxiang Yu、William X. Zheng、Yifan Qiao、Yang Zhou、Scott Shenker、Ion Stoica。*StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains*。[arXiv DOI 10.48550/arXiv.2612.35240](https://doi.org/10.48550/arXiv.2612.35240)。样本外；26页 [arXiv 2612.35240v1](https://arxiv.org/abs/2612.35240v1) PDF，不混用正式会议版图号及许可。源文件 1,401,572 字节，SHA-256 `44b3ca48c6bb4586c971b4e54db3e2448e48d4513d0f3e6eed1cb40faecd3fdc`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F28图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F28以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

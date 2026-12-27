@@ -19710,6 +19710,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "补充§B/F24：48-layer K3 TP4 B300。(a) partial prefill每forward fetch10层，点是单步weight wait占forward时间比例，包括serving steps与isolated spans；L-Eval服务合计仅0.6% prefill GPU时间等weights，因为各步长短/时长不同。(b) decode跑16 requests，每250ms送一个span，两次run/size及均值；32–512 tokens使TPOT增5–23%，虚线64-token阈值，不是左图1K虚线同单位的边界或普适最优。短span计算不足以隐藏fetch，但送太多至decode又抢占其计算。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f25",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F25",
+      "physical_page": 24,
+      "asset": "assets/arxiv-2026-starinfer-F25.png",
+      "sha256": "1d1161452a0546445836cac779e9f23c6a84cdbc8183b4138e8a5e2326393648",
+      "width": 1464,
+      "height": 624,
+      "crop_box_pdf_points": [
+        53,
+        71,
+        297,
+        175
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "补充§B/F25：(a) 20次重放64个SWE-smith reclamation batch，累积优化，median(p10–p90)，不是独立消融；规划每evicting request从4.6s降12ms约400×，victim不变；skip duplicates贡献140→12ms。虚线是L-Eval serving平均GPU forward time/request，scoring在host线程并发，不是CPU SLO。(b) 横轴每次scoring pass时间，与(a)每request分母不同；TTFT仍随打分时间变，因为准入时GPU可能等驱逐计划。off-path从0.51降0.43s按正文，不能把(a)规划降幅等同TTFT降幅。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f26",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F26",
+      "physical_page": 24,
+      "asset": "assets/arxiv-2026-starinfer-F26.png",
+      "sha256": "4ae705249cd5d3a91c70a9f0801d22d9ded71e9fb5ad04445b438293cf59cc24",
+      "width": 1452,
+      "height": 516,
+      "crop_box_pdf_points": [
+        317,
+        71,
+        559,
+        157
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "补充§B/F26：人为暂停KV fetch，source pin及destination reservation会占内存，阻塞本地请求准入；No pause仅不人为暂停fetch。naive两端准入等552/653ms；revocation在10ms持续内存压力后释放两端hold，观测等待降27/26ms，原fetch请求改为重算其prefix。10ms为触发条件而非最终等待上界；图是故障注入场景，不是普通流量p99或实际故障率。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f27",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F27",
+      "physical_page": 24,
+      "asset": "assets/arxiv-2026-starinfer-F27.png",
+      "sha256": "8b363b1bb4b7085f1436d231177c0272858fee911af14c30475db7c83178d910",
+      "width": 1452,
+      "height": 540,
+      "crop_box_pdf_points": [
+        317,
+        220,
+        559,
+        310
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "补充§B/F27：B300 NVLink，经deadline-DMA issuer独立4GB peer transfer；64KiB至4GB共15种granularity。(a)每粒度该传输墙钟时间100%拆为实际Copy Engine DMA、CPU submit、CPU completion/poll，分母随粒度变化，不是绝对时长。(b) 4GB总传输的有效bandwidth，256MiB 752GB/s约unchunked 826GB/s的91%，512MiB 789约96%。粒度细的每块固定CPU成本高；单次无其他flow的带宽不是理论link峰值或混合工作负载最佳粒度。"
+    },
+    {
+      "id": "arxiv-2026-starinfer-f28",
+      "source_id": "arxiv-2026-starinfer",
+      "figure": "F28",
+      "physical_page": 25,
+      "asset": "assets/arxiv-2026-starinfer-F28.png",
+      "sha256": "097695141f693dba801dbe78ed56e62afbeb1be5888daeb3b57dc30aa6a9a7f3",
+      "width": 1464,
+      "height": 570,
+      "crop_box_pdf_points": [
+        53,
+        72,
+        297,
+        167
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "补充§B/F28：F16相同设置与NarrativeQA；chunking only仅把每个transfer切256MiB并轮转ready flow，不识别deadline和all-reduce/decode需要。可让KV插在weights间，但因仍同collective重叠，p99 all-reduce达StarInfer 2.3–4.1×、且高于无分块；forward等weights时间增15–23%、mean TTFT高9–12%据正文。F28平均TTFT为ms，F16为s且范围/刻度不同；机制指标与端到端折中可不一致。"
     }
   ],
   "sources": {

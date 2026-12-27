@@ -723,3 +723,79 @@
 **数据 → 画法：** 用左图散点保留每步波动、右图均值与重复点展示另一侧代价；标明每步与全程分母不同，阈值应对应政策而非声称普适最优。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
 
 </details>
+
+<a id="starinfer-f25"></a>
+## 原图卡：StarInfer F25：驱逐打分CPU开销与请求TTFT
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![累积优化横向log条形、median(p10–p90)，右图TTFT—每pass打分ms](../experimental/assets/arxiv-2026-starinfer-F25.png)](../experimental/assets/arxiv-2026-starinfer-F25.png)
+
+**F25，物理 p24，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f25) · [原文](https://arxiv.org/pdf/2612.35240v1#page=24)。
+
+**先看图：** 优化后CPU规划12ms是否等于每请求增加12ms？虚线是驱逐规划时间的SLO吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+补充§B/F25：(a) 20次重放64个SWE-smith reclamation batch，累积优化，median(p10–p90)，不是独立消融；规划每evicting request从4.6s降12ms约400×，victim不变；skip duplicates贡献140→12ms。虚线是L-Eval serving平均GPU forward time/request，scoring在host线程并发，不是CPU SLO。(b) 横轴每次scoring pass时间，与(a)每request分母不同；TTFT仍随打分时间变，因为准入时GPU可能等驱逐计划。off-path从0.51降0.43s按正文，不能把(a)规划降幅等同TTFT降幅。
+
+**数据 → 画法：** 累积算法优化用log条形并标注误差口径；若声称重叠隐藏开销，另画端到端随该开销变化，清楚区分per request和per pass。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f26"></a>
+## 原图卡：StarInfer F26：fetch卡住时两端内存占用引发的准入延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![source/destination并排，横轴排队后时间s、纵轴delay ms，No pause/Naive/Revocation](../experimental/assets/arxiv-2026-starinfer-F26.png)](../experimental/assets/arxiv-2026-starinfer-F26.png)
+
+**F26，物理 p24，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f26) · [原文](https://arxiv.org/pdf/2612.35240v1#page=24)。
+
+**先看图：** 10ms内存压力阈值是否意味着所有请求最多只等待10ms？No pause是否代表完全没有传输？
+
+<details><summary>核对答案与选图建议</summary>
+
+补充§B/F26：人为暂停KV fetch，source pin及destination reservation会占内存，阻塞本地请求准入；No pause仅不人为暂停fetch。naive两端准入等552/653ms；revocation在10ms持续内存压力后释放两端hold，观测等待降27/26ms，原fetch请求改为重算其prefix。10ms为触发条件而非最终等待上界；图是故障注入场景，不是普通流量p99或实际故障率。
+
+**数据 → 画法：** 同轴并排两端受害请求，明确人为暂停和正常对照、检测阈值与实测恢复时延，并说明被取消工作如何补救。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f27"></a>
+## 原图卡：StarInfer F27：chunk粒度影响CPU/传输时间占比及有效带宽
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![15种chunk大小，百分比堆叠柱+有效带宽折线，单次4GB peer DMA](../experimental/assets/arxiv-2026-starinfer-F27.png)](../experimental/assets/arxiv-2026-starinfer-F27.png)
+
+**F27，物理 p24，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f27) · [原文](https://arxiv.org/pdf/2612.35240v1#page=24)。
+
+**先看图：** 柱的蓝色越长是否表示传输耗时越大？256MiB的752GB/s是否是机架理论峰值？
+
+<details><summary>核对答案与选图建议</summary>
+
+补充§B/F27：B300 NVLink，经deadline-DMA issuer独立4GB peer transfer；64KiB至4GB共15种granularity。(a)每粒度该传输墙钟时间100%拆为实际Copy Engine DMA、CPU submit、CPU completion/poll，分母随粒度变化，不是绝对时长。(b) 4GB总传输的有效bandwidth，256MiB 752GB/s约unchunked 826GB/s的91%，512MiB 789约96%。粒度细的每块固定CPU成本高；单次无其他flow的带宽不是理论link峰值或混合工作负载最佳粒度。
+
+**数据 → 画法：** 参数扫同时画时间成分百分比和绝对带宽，把每柱分母与固定传输字节写进图注；不能只凭蓝色份额判断绝对等待或带宽。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
+
+</details>
+
+<a id="starinfer-f28"></a>
+## 原图卡：StarInfer F28：固定分块本身与deadline调度的反例
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![相同NarrativeQA请求率扫描，平均TTFT(ms)与p99 all-reduce(ms)，三种策略](../experimental/assets/arxiv-2026-starinfer-F28.png)](../experimental/assets/arxiv-2026-starinfer-F28.png)
+
+**F28，物理 p25，arXiv 2612.35240v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-starinfer.md#starinfer-f28) · [原文](https://arxiv.org/pdf/2612.35240v1#page=25)。
+
+**先看图：** 任何分块是否总比不分块有更低collective尾延迟？图的TTFT与F16是否使用相同单位？
+
+<details><summary>核对答案与选图建议</summary>
+
+补充§B/F28：F16相同设置与NarrativeQA；chunking only仅把每个transfer切256MiB并轮转ready flow，不识别deadline和all-reduce/decode需要。可让KV插在weights间，但因仍同collective重叠，p99 all-reduce达StarInfer 2.3–4.1×、且高于无分块；forward等weights时间增15–23%、mean TTFT高9–12%据正文。F28平均TTFT为ms，F16为s且范围/刻度不同；机制指标与端到端折中可不一致。
+
+**数据 → 画法：** 给最朴素的机制替代方案单独一条曲线，与完整机制和禁用对照；同时画用户延迟与内部尾延迟，保留反直觉次序以说明为何还要调度。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
+
+</details>

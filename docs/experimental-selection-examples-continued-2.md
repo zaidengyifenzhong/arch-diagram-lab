@@ -43,3 +43,7 @@
 | StarInfer F22：移除GPU池化后基础引擎的对照 | 新系统与基线比时可加关闭整组创新机制的对照，固定硬件与存储预算；同时展示pre/decode指标，避免把框架实现差异伪装成全部机制收益。 | [StarInfer F22](experimental-inference-serving-continued.md#starinfer-f22) |
 | StarInfer F23：共享decode条件下prefill副本扩展 | 扩展实验用三面板和同一延迟阈值，标清共享瓶颈、伸缩资源和请求率/吞吐口径，报告不扩展的对照与原因。 | [StarInfer F23](experimental-inference-serving-continued.md#starinfer-f23) |
 | StarInfer F24：短prefill span的权重等待与decode慢化折中 | 用左图散点保留每步波动、右图均值与重复点展示另一侧代价；标明每步与全程分母不同，阈值应对应政策而非声称普适最优。 | [StarInfer F24](experimental-inference-serving-continued.md#starinfer-f24) |
+| StarInfer F25：驱逐打分CPU开销与请求TTFT | 累积算法优化用log条形并标注误差口径；若声称重叠隐藏开销，另画端到端随该开销变化，清楚区分per request和per pass。 | [StarInfer F25](experimental-inference-serving-continued.md#starinfer-f25) |
+| StarInfer F26：fetch卡住时两端内存占用引发的准入延迟 | 同轴并排两端受害请求，明确人为暂停和正常对照、检测阈值与实测恢复时延，并说明被取消工作如何补救。 | [StarInfer F26](experimental-inference-serving-continued.md#starinfer-f26) |
+| StarInfer F27：chunk粒度影响CPU/传输时间占比及有效带宽 | 参数扫同时画时间成分百分比和绝对带宽，把每柱分母与固定传输字节写进图注；不能只凭蓝色份额判断绝对等待或带宽。 | [StarInfer F27](experimental-inference-serving-continued.md#starinfer-f27) |
+| StarInfer F28：固定分块本身与deadline调度的反例 | 给最朴素的机制替代方案单独一条曲线，与完整机制和禁用对照；同时画用户延迟与内部尾延迟，保留反直觉次序以说明为何还要调度。 | [StarInfer F28](experimental-inference-serving-continued.md#starinfer-f28) |
