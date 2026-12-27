@@ -398,3 +398,56 @@ F1将源程序、后端代码和运行时block shape选择区别；F2固定一�
 **选图建议：** 流程图可直接服务评价，给每阶段真实函数、括号画清计时归属，一次性与重复操作分开；留出阶段外开销，避免把两计时器当完整wall time。
 
 </details>
+
+<a id="case-hepscore-energy"></a>
+## 199. HEPscore：从物理计量边界、软件接口到可用性决策
+
+F1画外部参考计量链路，F2说明统一接口与后端实现，F7说明选择条件；对读[实验F3–F6](../experimental/credits-arxiv-2026-hepscore-energy.md)，特别适合看“高度相关”与“数值一致”为什么不是一回事。
+
+### F1：整机参考计量与采集回传的物理边界
+
+[![Load、供电线、电流电压ADC、能量计算模块、UART隔离、Arduino与USB回传](../gallery/assets/arxiv-2026-hepscore-energy-F1-daa1222c84e15281.png)](../gallery/papers/arxiv-2026-hepscore-energy.md#f1)
+
+*样本外原图 · HEPscore · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-hepscore-energy.md#f1) · [原文](https://arxiv.org/pdf/2612.30449v1#page=5)*
+
+**先看图：** 橙色USB箭头是否是被测供电路径？此图为何不足以证明RAPL测量准确？
+
+<details><summary>核对答案与画法</summary>
+
+§2.1–2.2：外部PZEM在供电线路测整机，Arduino经USB回传；被测电脑同时运行HEPscore并收集RAPL数据。图画参考仪器链路而非CPU/GPU微架构，RAPL内部计数器未展开。软件与外表每秒采集用于对齐，但计量域不同（RAPL文中为CPU/内存，PZEM含电源损耗、外围设备等）；单靠连线图无法验证同步精度或计量一致性。
+
+**选图建议：** 测量架构宜用不同线型区分供电、传感、数字回传，明确参考系统与受测系统边界，并在图中标出第二种测量域；不要仅靠颜色表示语义。
+
+</details>
+
+### F2：统一能量测量接口与三类后端的类关系图
+
+[![EnergyMeasurement uses EnergyReader，MSR/Powercap/Perf与Future Readers，方法签名](../gallery/assets/arxiv-2026-hepscore-energy-F2-b88b89b729e08be9.png)](../gallery/papers/arxiv-2026-hepscore-energy.md#f2)
+
+*样本外原图 · HEPscore · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-hepscore-energy.md#f2) · [原文](https://arxiv.org/pdf/2612.30449v1#page=7)*
+
+**先看图：** Future Readers是否已经实现？四条箭头表示四路同时测量吗？
+
+<details><summary>核对答案与画法</summary>
+
+§2.3/§3.1：EnergyMeasurement封装统一start/stop/get_energy/is_supported；三个具体reader访问同一底层RAPL计数器，选择可用后端而不是把三个传感值相加。MSR需root，powercap/perf可在适当配置下非管理员使用。Future Readers是PMC及ARM扩展占位，不是现有实现或已验证设备。
+
+**选图建议：** 类图可表达接口、方法签名和实现边界；用虚线/独立标注区分尚未实现的扩展点，选择顺序另用流程图；不用类继承箭头表达数据时序。
+
+</details>
+
+### F7：计量接口可用性与优先级流程图
+
+[![START、MSR/PCAP/perf三次菱形判断、三个Reader、Apply selected method](../gallery/assets/arxiv-2026-hepscore-energy-F7-1e5f91ea23b442a9.png)](../gallery/papers/arxiv-2026-hepscore-energy.md#f7)
+
+*样本外原图 · HEPscore · 物理 p14 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-hepscore-energy.md#f7) · [原文](https://arxiv.org/pdf/2612.30449v1#page=14)*
+
+**先看图：** 三个接口全不可用时图中明确显示什么结果？三个yes分支有无清楚的汇合边？
+
+<details><summary>核对答案与画法</summary>
+
+§3.4规定依次检查MSR、powercap、perf，前一项不可用才继续；§3.1强调权限/配置要求。原图三个yes分支端到reader，未明确画出reader到Apply的汇合，perf全不可用的no分支也未画；不能由此推得必有可用接口、更不能将Future Readers视为自动实现。原图保留该缺口，提醒需核源码或明确异常路径。
+
+**选图建议：** 条件流程宜标每个yes/no、失败终点和成功汇合，权限不可用与传感器本身缺失分开表达；把逻辑优先级与运行时间区分。
+
+</details>

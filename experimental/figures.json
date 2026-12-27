@@ -20120,6 +20120,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.1/§7.5/F8：同20 nodes/160 GCD、1440³ replay，灰柱kernel单独、halo柱为每rank halo时间成分，标签还给每rank send GB；与F7按三因子标签配对而非位置（F7按intra量排序）。最佳划分SENGA2 5×8×4 kernel少23.0s、halo少4.9s；TGV-SN少2.9/2.3s；CL3D 4×40×1少7.0/3.1s，但wall-time总收益15.9s中5.8s在两计时器之外。MPI sendrecv不区分节点内外时间，相关性推断非直接测量；y轴范围各自不同，每decomp单次，1–2%差异勿解释。"
+    },
+    {
+      "id": "arxiv-2026-hepscore-energy-f3",
+      "source_id": "arxiv-2026-hepscore-energy",
+      "figure": "F3",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-hepscore-energy-F3.png",
+      "sha256": "a379f00164325f1886b74a10ab8036fd84e1e70f115a0cbf0d5124ccef7fc88d",
+      "width": 2016,
+      "height": 1662,
+      "crop_box_pdf_points": [
+        166,
+        77,
+        502,
+        354
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.5/§3.2–3.3：五种HEP负载，每种15次，测试为Intel i7-8565U+16GB DDR4。图示r=0.9997、回归PZEM=1.4266×RAPL−248.20，显著偏离y=x；表3给平均相对误差38.29%（文中解释为测量域差异、非传感器误差）。PZEM整机而RAPL为CPU/内存；p值显示0.00000000是格式化，不是精确零。相关支持此条件下相对变化强，不能把r当准确率，也不能无校准外推其他硬件。"
+    },
+    {
+      "id": "arxiv-2026-hepscore-energy-f4",
+      "source_id": "arxiv-2026-hepscore-energy",
+      "figure": "F4",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-hepscore-energy-F4.png",
+      "sha256": "3e25be70e8925fb091651958703c303aa717efc862c21dbd37a4898f46ff7611",
+      "width": 1944,
+      "height": 1554,
+      "crop_box_pdf_points": [
+        165,
+        468,
+        489,
+        727
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.2表3/§3.3：均值差5211.26 J，差值SD 2687.51 J，上下界10478.77及−56.25 J约均值±1.96SD。散点差随能量水平增大，且最高点略超上界；不是误差百分比，也不是回归置信区间。计量范围不同，不能凭多数点在界内判定等效；应根据用途给可接受误差、检查比例偏差及不同负载/硬件的重复验证。"
+    },
+    {
+      "id": "arxiv-2026-hepscore-energy-f5",
+      "source_id": "arxiv-2026-hepscore-energy",
+      "figure": "F5",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-hepscore-energy-F5.png",
+      "sha256": "7da1cfa4c3eb1fd05acab9112a97addcb0d9430a35a428ccd1f6fe55a1e02d2f",
+      "width": 2076,
+      "height": 1374,
+      "crop_box_pdf_points": [
+        166,
+        130,
+        512,
+        359
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.5/§3.2表2与§3.3：atlas-kv约1.2702，其余约1.39–1.43；分母是RAPL能量，不是PZEM。论文以中位为主要统计并计算相对标准差，F5未明示误差棒具体口径，不能擅称95%CI。两套测量域不同；仅本测试平台及5负载，短atlas-kv也可能受首轮功耗状态影响。比例不是普适换算常数。"
+    },
+    {
+      "id": "arxiv-2026-hepscore-energy-f6",
+      "source_id": "arxiv-2026-hepscore-energy",
+      "figure": "F6",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-hepscore-energy-F6.png",
+      "sha256": "687dca864fac5a40367c62b830e10422a2791705f4ea4ec0dc0dcb5abc4518f0",
+      "width": 1998,
+      "height": 1326,
+      "crop_box_pdf_points": [
+        165,
+        473,
+        498,
+        694
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.5/§3.3/§4：横轴15次连续benchmark的运行序号，纵轴是每次总能量J，不是每秒采样或功率W。未专门预热；首轮冷态/功耗管理过渡使能耗约高4.7%（作者解释），后续趋稳。红差值不是第三种测量。中位减轻离群影响但不能消除系统偏差；标准预热或分开冷/热阶段的实验仍需补充，不能无协议删除首轮。"
     }
   ],
   "sources": {
@@ -23353,6 +23429,22 @@
       "bytes": 1065610,
       "sha256": "2db74bb87a8f8692ad4786bd47838d8a347943c84288d59d2b717ea154f06983",
       "license_evidence": "Exact arXiv 2612.33690v1 abstract declares CC BY 4.0. Figures 1–8 and corresponding captions inspected; no separate third-party attribution or license exclusion identified.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-hepscore-energy": {
+      "title": "Enrichment of the HEPscore Benchmark by Energy Consumption Assessment",
+      "authors": [
+        "Taras V. Panchenko",
+        "Nikita D. Piatygorskiy"
+      ],
+      "version": "arXiv 2612.30449v1",
+      "doi": "10.48550/arXiv.2612.30449",
+      "url": "https://arxiv.org/pdf/2612.30449v1",
+      "bytes": 997671,
+      "sha256": "f625fdd816bf3954a7623b3689ae40b6c4f605b79870ed8865e76eb830e2c7f1",
+      "license_evidence": "Exact arXiv 2612.30449v1 abstract declares CC BY 4.0. Figures 1–7 and captions inspected; no separate third-party credit or exclusion identified. PDF also declares CC BY.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

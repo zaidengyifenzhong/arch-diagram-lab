@@ -64,3 +64,7 @@
 | OPSStencil F6：规模与候选分解双分面性能矩阵 | 用两维矩阵同时标配置+指标，明确候选排名随列变化、规模协议及两层baseline；缺值透明，不能把每列最佳当一个可部署固定方案。 | [OPSStencil F6](experimental-hpc-energy.md#opsstencil-f6) |
 | OPSStencil F7：跨节点与节点内halo数据量及通信时间反例 | 将通信量按实际路径分组，两条独立系列加标签显示总量相对变化，另列时间；明确映射与估计，保留不同应用反例，别把总字节当传输时长。 | [OPSStencil F7](experimental-hpc-energy.md#opsstencil-f7) |
 | OPSStencil F8：kernel柱与halo内部构成的并列分解 | 将单一kernel柱与halo堆叠紧贴，同列写配置、时间和字节单位；与前图按配置ID对读，并报告未计时wall-time成分，避免把局部计时器相加当总运行时间。 | [OPSStencil F8](experimental-hpc-energy.md#opsstencil-f8) |
+| HEPscore F3：相关散点、回归线与恒等线 | 相关散点应同时画y=x和回归线，绝对单位/样本域明确；相关系数不能替代一致性或误差分布，用下一图补足。 | [HEPscore F3](experimental-hpc-energy.md#hepscore-f3) |
+| HEPscore F4：Bland–Altman均值—差值图 | 比较两测量方法是否一致时用均值—差值图与恒等线散点配对，明确差值符号、单位和界限计算，显示超界点而非只报相关。 | [HEPscore F4](experimental-hpc-energy.md#hepscore-f4) |
+| HEPscore F5：按负载的整机/组件能量比 | 比率柱用1标等量参考，明确以哪种方法为分母，同时解释误差棒及重复次数；显示例外而非强行统一因子。 | [HEPscore F5](experimental-hpc-energy.md#hepscore-f5) |
+| HEPscore F6：重复测量的冷态首轮与差值轨迹 | 重复实验保留序号、首轮状态、两方法差值与相同单位；必要时把冷/热阶段分区而不是把时间序列图当独立样本。 | [HEPscore F6](experimental-hpc-energy.md#hepscore-f6) |

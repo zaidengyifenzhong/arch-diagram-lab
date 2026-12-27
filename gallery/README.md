@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**172篇 / 645个非实验图示条目（642个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**173篇 / 648个非实验图示条目（645个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -912,3 +912,8 @@ EDA工具与电路设计表示 · 物理反馈驱动的芯片宏单元布局生�
 运行时与调度系统 · 结构化网格stencil的GPU block形状选择、MPI域划分与运行时通信 · 2张
 
 [![Fortran/C/C++、共同Loop表示、三类代码生成模板、conventional compiler、二进制、MPI decomposition、OPS runtime selector三模式](assets/arxiv-2026-ops-stencil-F1-5a646573b1a27e7f.png)](papers/arxiv-2026-ops-stencil.md#f1)
+
+## [HEPscore](papers/arxiv-2026-hepscore-energy.md)
+程序与网络分析、测试、追踪工具 · HEPscore软件能量测量、整机参考计量边界与跨接口适配 · 3张
+
+[![Load、供电线、电流电压ADC、能量计算模块、UART隔离、Arduino与USB回传](assets/arxiv-2026-hepscore-energy-F1-daa1222c84e15281.png)](papers/arxiv-2026-hepscore-energy.md#f1)

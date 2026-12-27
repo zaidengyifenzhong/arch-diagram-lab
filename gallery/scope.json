@@ -645,7 +645,10 @@
     "arxiv-2026-sandglass-F3-02286a1a71da93ff",
     "arxiv-2026-sandglass-F5-cc18e9c95d2738a3",
     "arxiv-2026-ops-stencil-F1-5a646573b1a27e7f",
-    "arxiv-2026-ops-stencil-F2-1e31926436cdbeec"
+    "arxiv-2026-ops-stencil-F2-1e31926436cdbeec",
+    "arxiv-2026-hepscore-energy-F1-daa1222c84e15281",
+    "arxiv-2026-hepscore-energy-F2-b88b89b729e08be9",
+    "arxiv-2026-hepscore-energy-F7-1e5f91ea23b442a9"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -684,9 +687,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 172,
-    "entries": 645,
-    "original_figure_entries": 642,
+    "papers": 173,
+    "entries": 648,
+    "original_figure_entries": 645,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1857,6 +1860,15 @@
       "figure_numbers": [
         1,
         2
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-hepscore-energy",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2,
+        7
       ]
     }
   ]

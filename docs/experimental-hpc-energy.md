@@ -726,3 +726,79 @@
 **数据 → 画法：** 将单一kernel柱与halo堆叠紧贴，同列写配置、时间和字节单位；与前图按配置ID对读，并报告未计时wall-time成分，避免把局部计时器相加当总运行时间。 对读 [机制图](design-systems-continued-2.md#case-opsstencil)。
 
 </details>
+
+<a id="hepscore-f3"></a>
+## 原图卡：HEPscore F3：相关散点、回归线与恒等线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![横RAPL J、纵PZEM J，蓝散点、红回归、黑y=x，r=0.9997](../experimental/assets/arxiv-2026-hepscore-energy-F3.png)](../experimental/assets/arxiv-2026-hepscore-energy-F3.png)
+
+**F3，物理 p12，arXiv 2612.30449v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hepscore-energy.md#hepscore-f3) · [原文](https://arxiv.org/pdf/2612.30449v1#page=12)。
+
+**先看图：** r接近1是否意味着两种计量结果相差0.03%？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.5/§3.2–3.3：五种HEP负载，每种15次，测试为Intel i7-8565U+16GB DDR4。图示r=0.9997、回归PZEM=1.4266×RAPL−248.20，显著偏离y=x；表3给平均相对误差38.29%（文中解释为测量域差异、非传感器误差）。PZEM整机而RAPL为CPU/内存；p值显示0.00000000是格式化，不是精确零。相关支持此条件下相对变化强，不能把r当准确率，也不能无校准外推其他硬件。
+
+**数据 → 画法：** 相关散点应同时画y=x和回归线，绝对单位/样本域明确；相关系数不能替代一致性或误差分布，用下一图补足。 对读 [机制图](design-systems-continued-2.md#case-hepscore-energy)。
+
+</details>
+
+<a id="hepscore-f4"></a>
+## 原图卡：HEPscore F4：Bland–Altman均值—差值图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![横两方法平均J、纵PZEM−RAPL J，中央差值均值5211.26 J和上下界虚线](../experimental/assets/arxiv-2026-hepscore-energy-F4.png)](../experimental/assets/arxiv-2026-hepscore-energy-F4.png)
+
+**F4，物理 p12，arXiv 2612.30449v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hepscore-energy.md#hepscore-f4) · [原文](https://arxiv.org/pdf/2612.30449v1#page=12)。
+
+**先看图：** 散点大多落于一致性界限内，是否说明两计量方法可互换？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.2表3/§3.3：均值差5211.26 J，差值SD 2687.51 J，上下界10478.77及−56.25 J约均值±1.96SD。散点差随能量水平增大，且最高点略超上界；不是误差百分比，也不是回归置信区间。计量范围不同，不能凭多数点在界内判定等效；应根据用途给可接受误差、检查比例偏差及不同负载/硬件的重复验证。
+
+**数据 → 画法：** 比较两测量方法是否一致时用均值—差值图与恒等线散点配对，明确差值符号、单位和界限计算，显示超界点而非只报相关。 对读 [机制图](design-systems-continued-2.md#case-hepscore-energy)。
+
+</details>
+
+<a id="hepscore-f5"></a>
+## 原图卡：HEPscore F5：按负载的整机/组件能量比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五负载PZEM/RAPL比率柱，1虚线及小误差棒](../experimental/assets/arxiv-2026-hepscore-energy-F5.png)](../experimental/assets/arxiv-2026-hepscore-energy-F5.png)
+
+**F5，物理 p13，arXiv 2612.30449v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hepscore-energy.md#hepscore-f5) · [原文](https://arxiv.org/pdf/2612.30449v1#page=13)。
+
+**先看图：** 约1.4是否表示RAPL在所有系统低估整机40%，误差棒是否为95%置信区间？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.5/§3.2表2与§3.3：atlas-kv约1.2702，其余约1.39–1.43；分母是RAPL能量，不是PZEM。论文以中位为主要统计并计算相对标准差，F5未明示误差棒具体口径，不能擅称95%CI。两套测量域不同；仅本测试平台及5负载，短atlas-kv也可能受首轮功耗状态影响。比例不是普适换算常数。
+
+**数据 → 画法：** 比率柱用1标等量参考，明确以哪种方法为分母，同时解释误差棒及重复次数；显示例外而非强行统一因子。 对读 [机制图](design-systems-continued-2.md#case-hepscore-energy)。
+
+</details>
+
+<a id="hepscore-f6"></a>
+## 原图卡：HEPscore F6：重复测量的冷态首轮与差值轨迹
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![atlas-gen-bmk，measurement index 0–14，PZEM、RAPL、红虚线二者相减](../experimental/assets/arxiv-2026-hepscore-energy-F6.png)](../experimental/assets/arxiv-2026-hepscore-energy-F6.png)
+
+**F6，物理 p13，arXiv 2612.30449v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-hepscore-energy.md#hepscore-f6) · [原文](https://arxiv.org/pdf/2612.30449v1#page=13)。
+
+**先看图：** 横轴是不是一次运行内每秒功率？首点高出为何不能直接删掉？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.5/§3.3/§4：横轴15次连续benchmark的运行序号，纵轴是每次总能量J，不是每秒采样或功率W。未专门预热；首轮冷态/功耗管理过渡使能耗约高4.7%（作者解释），后续趋稳。红差值不是第三种测量。中位减轻离群影响但不能消除系统偏差；标准预热或分开冷/热阶段的实验仍需补充，不能无协议删除首轮。
+
+**数据 → 画法：** 重复实验保留序号、首轮状态、两方法差值与相同单位；必要时把冷/热阶段分区而不是把时间序列图当独立样本。 对读 [机制图](design-systems-continued-2.md#case-hepscore-energy)。
+
+</details>
