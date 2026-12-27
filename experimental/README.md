@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 123 篇、788 张实验原图：其中固定样本论文 40 篇／300 张，样本外 83 篇／488 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百二十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 124 篇、794 张实验原图：其中固定样本论文 40 篇／300 张，样本外 84 篇／494 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百二十四份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -135,10 +135,13 @@
 | [Dissecting NVIDIA Blackwell: Tensor Memory And The Limits Of Isolated Kernel Benchmarks](credits-arxiv-2026-blackwell-study.md) | 12 |
 | [LLM-Codec: Energy-Aware Hardware IP for High-Throughput LLM KV Cache Quantization](credits-arxiv-2026-llm-codec.md) | 6 |
 | [BRACE: Distortion-Budgeted KV-Cache Communication and Repair for Efficient Multi-Agent LLM Serving](credits-arxiv-2026-brace.md) | 10 |
+| [ReFlex: Verifying Real-World Distributed Systems in Rust through Refinement](credits-arxiv-2026-reflex.md) | 6 |
 
 ## 图号索引（兼容原有链接）
 
-### [Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints](credits-taco-2026-looppoint.md)
+旧书签跳转保留；新论文直接从上表进入完整署名页。
+
+### [taco-2026-looppoint](credits-taco-2026-looppoint.md)
 
 <a id="f5"></a>
 - [F5 · 物理 p17](credits-taco-2026-looppoint.md#f5)
@@ -173,7 +176,7 @@
 <a id="looppointf5--f8"></a>
 - [LoopPoint F5/F8 共同来源与署名](credits-taco-2026-looppoint.md)
 
-### [PIPM: Partial and Incremental Page Migration for Multi-host CXL Disaggregated Shared Memory](credits-asplos-2026-pipm.md)
+### [asplos-2026-pipm](credits-asplos-2026-pipm.md)
 
 <a id="pipm-f15"></a>
 - [F15 · 物理 p11](credits-asplos-2026-pipm.md#pipm-f15)
@@ -202,7 +205,7 @@
 <a id="pipm-f10"></a>
 - [F10 · 物理 p10](credits-asplos-2026-pipm.md#pipm-f10)
 
-### [CREST: High-Performance Contention Resolution for Disaggregated Transactions](credits-asplos-2026-crest.md)
+### [asplos-2026-crest](credits-asplos-2026-crest.md)
 
 <a id="crest-f14"></a>
 - [F14 · 物理 p12](credits-asplos-2026-crest.md#crest-f14)
@@ -234,7 +237,7 @@
 <a id="crest-f2"></a>
 - [F2 · 物理 p4](credits-asplos-2026-crest.md#crest-f2)
 
-### [Fused3S: Fast Sparse Attention on Tensor Cores](credits-ics-2025-fused3s.md)
+### [ics-2025-fused3s](credits-ics-2025-fused3s.md)
 
 <a id="fused3s-f7"></a>
 - [F7 · 物理 p12](credits-ics-2025-fused3s.md#fused3s-f7)
@@ -248,7 +251,7 @@
 <a id="fused3s-f6"></a>
 - [F6 · 物理 p11](credits-ics-2025-fused3s.md#fused3s-f6)
 
-### [A Logically Disaggregated Cache for Replicated Storage Systems](credits-eurosys-2026-ldc.md)
+### [eurosys-2026-ldc](credits-eurosys-2026-ldc.md)
 
 <a id="ldc-f10"></a>
 - [F10 · 物理 p11](credits-eurosys-2026-ldc.md#ldc-f10)
@@ -289,7 +292,7 @@
 <a id="ldc-f7"></a>
 - [F7 · 物理 p10](credits-eurosys-2026-ldc.md#ldc-f7)
 
-### [Accelerating Distributed Filesystem Metadata Service via Decoupling Directory Semantics from Metadata Indexing](credits-socc-2025-hmfs.md)
+### [socc-2025-hmfs](credits-socc-2025-hmfs.md)
 
 <a id="hmfs-f9"></a>
 - [F9 · 物理 p9](credits-socc-2025-hmfs.md#hmfs-f9)
@@ -321,7 +324,7 @@
 <a id="hmfs-f7"></a>
 - [F7 · 物理 p8](credits-socc-2025-hmfs.md#hmfs-f7)
 
-### [Fix: externalizing network I/O in serverless computing](credits-eurosys-2026-fix.md)
+### [eurosys-2026-fix](credits-eurosys-2026-fix.md)
 
 <a id="fix-f7"></a>
 - [F7 · 物理 p10](credits-eurosys-2026-fix.md#fix-f7)
@@ -335,7 +338,7 @@
 <a id="fix-f10"></a>
 - [F10 · 物理 p13](credits-eurosys-2026-fix.md#fix-f10)
 
-### [XTRA: Unifying Cache Coherence and Concurrency Control for Distributed Transactions in a CXL Pod](credits-sosp-2026-xtra.md)
+### [sosp-2026-xtra](credits-sosp-2026-xtra.md)
 
 <a id="xtra-f9"></a>
 - [F9 · 物理 p11](credits-sosp-2026-xtra.md#xtra-f9)
@@ -358,7 +361,7 @@
 <a id="xtra-f1"></a>
 - [F1 · 物理 p4](credits-sosp-2026-xtra.md#xtra-f1)
 
-### [vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures](credits-asplos-2026-vcxlgen.md)
+### [asplos-2026-vcxlgen](credits-asplos-2026-vcxlgen.md)
 
 <a id="vcxlgen-f13"></a>
 - [F13 · 物理 p14](credits-asplos-2026-vcxlgen.md#vcxlgen-f13)
@@ -375,7 +378,7 @@
 <a id="vcxlgen-f14"></a>
 - [F14 · 物理 p15](credits-asplos-2026-vcxlgen.md#vcxlgen-f14)
 
-### [Assassyn: A Unified Abstraction for Architectural Simulation and Implementation](credits-isca-2025-assassyn.md)
+### [isca-2025-assassyn](credits-isca-2025-assassyn.md)
 
 <a id="assassyn-f17"></a>
 - [F17 · 物理 p12](credits-isca-2025-assassyn.md#assassyn-f17)
@@ -395,7 +398,7 @@
 <a id="assassyn-f12"></a>
 - [F12 · 物理 p10](credits-isca-2025-assassyn.md#assassyn-f12)
 
-### [ReDON: Recurrent Diffractive Optical Neural Processor with Reconfigurable Self-Modulated Nonlinearity](credits-todaes-2026-redon.md)
+### [todaes-2026-redon](credits-todaes-2026-redon.md)
 
 <a id="redon-f11"></a>
 - [F11 · 物理 p12](credits-todaes-2026-redon.md#redon-f11)
@@ -418,7 +421,7 @@
 <a id="redon-f7"></a>
 - [F7 · 物理 p9](credits-todaes-2026-redon.md#redon-f7)
 
-### [HyPAS: A Hybrid Optimization Framework for Placement and Sizing Co-Optimization](credits-dac-2026-hypas.md)
+### [dac-2026-hypas](credits-dac-2026-hypas.md)
 
 <a id="hypas-f5"></a>
 - [F5 · 物理 p6](credits-dac-2026-hypas.md#hypas-f5)
@@ -426,7 +429,7 @@
 <a id="hypas-f6"></a>
 - [F6 · 物理 p6](credits-dac-2026-hypas.md#hypas-f6)
 
-### [Finding Reusable Instructions via E-Graph Anti-Unification](credits-asplos-2026-isamore.md)
+### [asplos-2026-isamore](credits-asplos-2026-isamore.md)
 
 <a id="isamore-f10"></a>
 - [F10 · 物理 p10](credits-asplos-2026-isamore.md#isamore-f10)
@@ -437,12 +440,12 @@
 <a id="isamore-f12"></a>
 - [F12 · 物理 p11](credits-asplos-2026-isamore.md#isamore-f12)
 
-### [CXL-ClusterSim: Modeling CXL-based Disaggregated Memory Cluster for Pooling and Sharing using gem5 and SST](credits-iiswc-2026-cxlclustersim.md)
+### [iiswc-2026-cxlclustersim](credits-iiswc-2026-cxlclustersim.md)
 
 <a id="cxlclustersim-f6"></a>
 - [F6 · 物理 p7](credits-iiswc-2026-cxlclustersim.md#cxlclustersim-f6)
 
-### [OpenCXD: An Open Real-Device-Guided Hybrid Evaluation Framework for CXL-SSDs](credits-mascots-2025-opencxd.md)
+### [mascots-2025-opencxd](credits-mascots-2025-opencxd.md)
 
 <a id="opencxd-f6"></a>
 - [F6 · 物理 p4](credits-mascots-2025-opencxd.md#opencxd-f6)
@@ -465,7 +468,7 @@
 <a id="opencxd-f12"></a>
 - [F12 · 物理 p7](credits-mascots-2025-opencxd.md#opencxd-f12)
 
-### [DeepServe: Serverless Large Language Model Serving at Scale](credits-atc-2025-deepserve.md)
+### [atc-2025-deepserve](credits-atc-2025-deepserve.md)
 
 <a id="deepserve-f6"></a>
 - [F6 · 物理 p9](credits-atc-2025-deepserve.md#deepserve-f6)
@@ -473,7 +476,7 @@
 <a id="deepserve-f4"></a>
 - [F4 · 物理 p7](credits-atc-2025-deepserve.md#deepserve-f4)
 
-### [MuchiSim: A Simulation Framework for Design Exploration of Multi-Chip Manycore Systems](credits-ispass-2024-muchisim.md)
+### [ispass-2024-muchisim](credits-ispass-2024-muchisim.md)
 
 <a id="muchisim-f2"></a>
 - [F2 · 物理 p8](credits-ispass-2024-muchisim.md#muchisim-f2)
@@ -484,7 +487,7 @@
 <a id="muchisim-f4"></a>
 - [F4 · 物理 p9](credits-ispass-2024-muchisim.md#muchisim-f4)
 
-### [Bridging GNN Inference and Dataflow Stream Processing: Challenges and Opportunities](credits-grades-nda-2025-gnn-stream.md)
+### [grades-nda-2025-gnn-stream](credits-grades-nda-2025-gnn-stream.md)
 
 <a id="gnn-stream-f6"></a>
 - [F6 · 物理 p8](credits-grades-nda-2025-gnn-stream.md#gnn-stream-f6)
@@ -492,7 +495,7 @@
 <a id="gnn-stream-f8"></a>
 - [F8 · 物理 p8](credits-grades-nda-2025-gnn-stream.md#gnn-stream-f8)
 
-### [2D-ThermAl: Physics-Informed Framework for Thermal Analysis of Circuits using Generative AI](credits-tcad-2025-thermal.md)
+### [tcad-2025-thermal](credits-tcad-2025-thermal.md)
 
 <a id="thermal-f5"></a>
 - [F5 · 物理 p8](credits-tcad-2025-thermal.md#thermal-f5)
@@ -500,7 +503,7 @@
 <a id="thermal-f6"></a>
 - [F6 · 物理 p8](credits-tcad-2025-thermal.md#thermal-f6)
 
-### [BlockLLM: Multi-tenant Finer-grained Serving for Large Language Models](credits-arxiv-2024-blockllm.md)
+### [arxiv-2024-blockllm](credits-arxiv-2024-blockllm.md)
 
 <a id="blockllm-f17"></a>
 - [F17 · 物理 p11](credits-arxiv-2024-blockllm.md#blockllm-f17)
@@ -508,7 +511,7 @@
 <a id="blockllm-f18"></a>
 - [F18 · 物理 p11](credits-arxiv-2024-blockllm.md#blockllm-f18)
 
-### [CaraServe: CPU-Assisted and Rank-Aware LoRA Serving for Generative LLM Inference](credits-arxiv-2024-caraserve.md)
+### [arxiv-2024-caraserve](credits-arxiv-2024-caraserve.md)
 
 <a id="caraserve-f10"></a>
 - [F10 · 物理 p9](credits-arxiv-2024-caraserve.md#caraserve-f10)
@@ -516,7 +519,7 @@
 <a id="caraserve-f11"></a>
 - [F11 · 物理 p9](credits-arxiv-2024-caraserve.md#caraserve-f11)
 
-### [Load Balancing with Evolving Workloads in Large-Scale Language Model Serving](credits-arxiv-2026-evolving-workloads.md)
+### [arxiv-2026-evolving-workloads](credits-arxiv-2026-evolving-workloads.md)
 
 <a id="evolving-workloads-f4"></a>
 - [F4 · 物理 p21](credits-arxiv-2026-evolving-workloads.md#evolving-workloads-f4)
@@ -524,7 +527,7 @@
 <a id="evolving-workloads-f5"></a>
 - [F5 · 物理 p23](credits-arxiv-2026-evolving-workloads.md#evolving-workloads-f5)
 
-### [A Case for CXL-Centric Server Processors](credits-arxiv-2023-coaxial.md)
+### [arxiv-2023-coaxial](credits-arxiv-2023-coaxial.md)
 
 <a id="coaxial-f2"></a>
 - [F2 · 物理 p4](credits-arxiv-2023-coaxial.md#coaxial-f2)
@@ -532,12 +535,12 @@
 <a id="coaxial-f6"></a>
 - [F6 · 物理 p9](credits-arxiv-2023-coaxial.md#coaxial-f6)
 
-### [Keyformer: KV Cache Reduction through Key Tokens Selection for Efficient Generative Inference](credits-arxiv-2024-keyformer.md)
+### [arxiv-2024-keyformer](credits-arxiv-2024-keyformer.md)
 
 <a id="keyformer-f10"></a>
 - [F10 · 物理 p9](credits-arxiv-2024-keyformer.md#keyformer-f10)
 
-### [Beyond Binary Priorities: Multi-Tier SLA Scheduling for Large Language Model Serving](credits-arxiv-2026-beyond-binary.md)
+### [arxiv-2026-beyond-binary](credits-arxiv-2026-beyond-binary.md)
 
 <a id="beyond-binary-f5"></a>
 - [F5 · 物理 p7](credits-arxiv-2026-beyond-binary.md#beyond-binary-f5)
@@ -554,7 +557,7 @@
 <a id="beyond-binary-f9"></a>
 - [F9 · 物理 p11](credits-arxiv-2026-beyond-binary.md#beyond-binary-f9)
 
-### [SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication](credits-arxiv-2025-sdr-rdma.md)
+### [arxiv-2025-sdr-rdma](credits-arxiv-2025-sdr-rdma.md)
 
 <a id="sdr-rdma-f15"></a>
 - [F15 · 物理 p10](credits-arxiv-2025-sdr-rdma.md#sdr-rdma-f15)
@@ -586,7 +589,7 @@
 <a id="sdr-rdma-f13"></a>
 - [F13 · 物理 p9](credits-arxiv-2025-sdr-rdma.md#sdr-rdma-f13)
 
-### [STRAW: A Stress-Aware WL-Based Read Reclaim Technique for High-Density NAND Flash-Based SSDs](credits-arxiv-2025-straw.md)
+### [arxiv-2025-straw](credits-arxiv-2025-straw.md)
 
 <a id="straw-f2"></a>
 - [F2 · 物理 p2](credits-arxiv-2025-straw.md#straw-f2)
@@ -603,12 +606,12 @@
 <a id="straw-f4"></a>
 - [F4 · 物理 p3](credits-arxiv-2025-straw.md#straw-f4)
 
-### [Image sensing with multilayer, nonlinear optical neural networks](credits-arxiv-2022-optical-sensing.md)
+### [arxiv-2022-optical-sensing](credits-arxiv-2022-optical-sensing.md)
 
 <a id="optical-sensing-f4"></a>
 - [F4 · 物理 p10](credits-arxiv-2022-optical-sensing.md#optical-sensing-f4)
 
-### [PhotoFourier: A Photonic Joint Transform Correlator-Based Neural Network Accelerator](credits-arxiv-2022-photofourier.md)
+### [arxiv-2022-photofourier](credits-arxiv-2022-photofourier.md)
 
 <a id="photofourier-f6"></a>
 - [F6 · 物理 p7](credits-arxiv-2022-photofourier.md#photofourier-f6)
@@ -634,7 +637,7 @@
 <a id="photofourier-f8"></a>
 - [F8 · 物理 p7](credits-arxiv-2022-photofourier.md#photofourier-f8)
 
-### [OpenRDMA: A GPU-Native Multi-Path Reliable RDMA Transport Architecture](credits-arxiv-2026-openrdma.md)
+### [arxiv-2026-openrdma](credits-arxiv-2026-openrdma.md)
 
 <a id="openrdma-f12"></a>
 - [F12 · 物理 p53](credits-arxiv-2026-openrdma.md#openrdma-f12)
@@ -657,7 +660,7 @@
 <a id="openrdma-f17"></a>
 - [F17 · 物理 p59](credits-arxiv-2026-openrdma.md#openrdma-f17)
 
-### [PCM: Programmable Congestion Management for Terabit RDMA NICs](credits-arxiv-2026-pcm.md)
+### [arxiv-2026-pcm](credits-arxiv-2026-pcm.md)
 
 <a id="pcm-f6"></a>
 - [F6 · 物理 p9](credits-arxiv-2026-pcm.md#pcm-f6)
@@ -680,7 +683,7 @@
 <a id="pcm-f5"></a>
 - [F5 · 物理 p8](credits-arxiv-2026-pcm.md#pcm-f5)
 
-### [Model-free front-to-end training of a large high performance laser neural network](credits-arxiv-2025-laser-onn-training.md)
+### [arxiv-2025-laser-onn-training](credits-arxiv-2025-laser-onn-training.md)
 
 <a id="laser-onn-f32"></a>
 - [F32 · 物理 p46](credits-arxiv-2025-laser-onn-training.md#laser-onn-f32)
@@ -724,7 +727,7 @@
 <a id="laser-onn-f31"></a>
 - [F31 · 物理 p45](credits-arxiv-2025-laser-onn-training.md#laser-onn-f31)
 
-### [HBF-EventLab: A Discrete-Event Simulator for Studying Host-Device Coordination in High Bandwidth Flash](credits-arxiv-2026-hbf-eventlab.md)
+### [arxiv-2026-hbf-eventlab](credits-arxiv-2026-hbf-eventlab.md)
 
 <a id="hbf-eventlab-f7"></a>
 - [F7 · 物理 p9](credits-arxiv-2026-hbf-eventlab.md#hbf-eventlab-f7)
@@ -741,7 +744,7 @@
 <a id="hbf-eventlab-f10"></a>
 - [F10 · 物理 p11](credits-arxiv-2026-hbf-eventlab.md#hbf-eventlab-f10)
 
-### [IterSim: Rethinking Training Simulation in the Agent Era](credits-arxiv-2026-itersim.md)
+### [arxiv-2026-itersim](credits-arxiv-2026-itersim.md)
 
 <a id="itersim-f6"></a>
 - [F6 · 物理 p9](credits-arxiv-2026-itersim.md#itersim-f6)
@@ -770,12 +773,12 @@
 <a id="itersim-f10"></a>
 - [F10 · 物理 p11](credits-arxiv-2026-itersim.md#itersim-f10)
 
-### [UNIFERENCE: A Discrete Event Simulation Framework for Developing Distributed AI Models](credits-arxiv-2026-uniference.md)
+### [arxiv-2026-uniference](credits-arxiv-2026-uniference.md)
 
 <a id="uniference-f2"></a>
 - [F2 · 物理 p5](credits-arxiv-2026-uniference.md#uniference-f2)
 
-### [KIS-S: A GPU-Aware Kubernetes Inference Simulator with RL-Based Auto-Scaling](credits-arxiv-2025-kis-s.md)
+### [arxiv-2025-kis-s](credits-arxiv-2025-kis-s.md)
 
 <a id="kis-s-f3"></a>
 - [F3 · 物理 p6](credits-arxiv-2025-kis-s.md#kis-s-f3)
@@ -786,7 +789,7 @@
 <a id="kis-s-f2"></a>
 - [F2 · 物理 p5](credits-arxiv-2025-kis-s.md#kis-s-f2)
 
-### [Random and Safe Cache Architecture to Defeat Cache Timing Attacks](credits-arxiv-2023-ras-cache.md)
+### [arxiv-2023-ras-cache](credits-arxiv-2023-ras-cache.md)
 
 <a id="ras-cache-f7"></a>
 - [F7 · 物理 p10](credits-arxiv-2023-ras-cache.md#ras-cache-f7)
@@ -794,7 +797,7 @@
 <a id="ras-cache-f8"></a>
 - [F8 · 物理 p11](credits-arxiv-2023-ras-cache.md#ras-cache-f8)
 
-### [Towards Sustainable Computing: Assessing the Carbon Footprint of Heterogeneous Systems](credits-arxiv-2023-hi-carbon.md)
+### [arxiv-2023-hi-carbon](credits-arxiv-2023-hi-carbon.md)
 
 <a id="hi-carbon-f6"></a>
 - [F6 · 物理 p8](credits-arxiv-2023-hi-carbon.md#hi-carbon-f6)
@@ -808,7 +811,7 @@
 <a id="hi-carbon-f5"></a>
 - [F5 · 物理 p7](credits-arxiv-2023-hi-carbon.md#hi-carbon-f5)
 
-### [Chiplet-Gym: Optimizing Chiplet-based AI Accelerator Design with Reinforcement Learning](credits-arxiv-2024-chiplet-gym.md)
+### [arxiv-2024-chiplet-gym](credits-arxiv-2024-chiplet-gym.md)
 
 <a id="chiplet-gym-f11"></a>
 - [F11 · 物理 p11](credits-arxiv-2024-chiplet-gym.md#chiplet-gym-f11)
@@ -831,7 +834,7 @@
 <a id="chiplet-gym-f10"></a>
 - [F10 · 物理 p11](credits-arxiv-2024-chiplet-gym.md#chiplet-gym-f10)
 
-### [DCRA: A Distributed Chiplet-based Reconfigurable Architecture for Irregular Applications](credits-arxiv-2023-dcra.md)
+### [arxiv-2023-dcra](credits-arxiv-2023-dcra.md)
 
 <a id="dcra-f8"></a>
 - [F8 · 物理 p10](credits-arxiv-2023-dcra.md#dcra-f8)
@@ -857,7 +860,7 @@
 <a id="dcra-f6"></a>
 - [F6 · 物理 p9](credits-arxiv-2023-dcra.md#dcra-f6)
 
-### [ObNoCs: Protecting Network-on-Chip Fabrics Against Reverse-Engineering Attacks](credits-arxiv-2023-obnocs.md)
+### [arxiv-2023-obnocs](credits-arxiv-2023-obnocs.md)
 
 <a id="obnocs-f12"></a>
 - [F12 · 物理 p16](credits-arxiv-2023-obnocs.md#obnocs-f12)
@@ -868,7 +871,7 @@
 <a id="obnocs-f14"></a>
 - [F14 · 物理 p17](credits-arxiv-2023-obnocs.md#obnocs-f14)
 
-### [Nugget: Portable Program Snippets](credits-hpca-2026-nugget.md)
+### [hpca-2026-nugget](credits-hpca-2026-nugget.md)
 
 <a id="nugget-f2"></a>
 - [F2 · 物理 p7](credits-hpca-2026-nugget.md#nugget-f2)
@@ -900,7 +903,7 @@
 <a id="nugget-f11"></a>
 - [F11 · 物理 p13](credits-hpca-2026-nugget.md#nugget-f11)
 
-### [VTC: DNN Compilation with Virtual Tensors for Data Movement Elimination](credits-osdi2026-vtc.md)
+### [osdi2026-vtc](credits-osdi2026-vtc.md)
 
 <a id="vtc-f9"></a>
 - [F9 · 物理 p12](credits-osdi2026-vtc.md#vtc-f9)
@@ -914,7 +917,7 @@
 <a id="vtc-f2"></a>
 - [F2 · 物理 p2](credits-osdi2026-vtc.md#vtc-f2)
 
-### [RoCE BALBOA: Service-enhanced Data Center RDMA for SmartNICs](credits-osdi2026-balboa.md)
+### [osdi2026-balboa](credits-osdi2026-balboa.md)
 
 <a id="balboa-f4"></a>
 - [F4 · 物理 p8](credits-osdi2026-balboa.md#balboa-f4)
@@ -937,7 +940,7 @@
 <a id="balboa-f8"></a>
 - [F8 · 物理 p10](credits-osdi2026-balboa.md#balboa-f8)
 
-### [Bodega: Serving Linearizable Reads Locally from Anywhere at Anytime via Roster Leases](credits-osdi2026-bodega.md)
+### [osdi2026-bodega](credits-osdi2026-bodega.md)
 
 <a id="bodega-f9"></a>
 - [F9 · 物理 p10](credits-osdi2026-bodega.md#bodega-f9)
@@ -969,7 +972,7 @@
 <a id="bodega-f8"></a>
 - [F8 · 物理 p9](credits-osdi2026-bodega.md#bodega-f8)
 
-### [Analyzing Modern NVIDIA GPU cores](credits-micro-2025-modern-gpu.md)
+### [micro-2025-modern-gpu](credits-micro-2025-modern-gpu.md)
 
 <a id="modern-gpu-f4"></a>
 - [F4 · 物理 p6](credits-micro-2025-modern-gpu.md#modern-gpu-f4)
@@ -977,7 +980,7 @@
 <a id="modern-gpu-f5"></a>
 - [F5 · 物理 p10](credits-micro-2025-modern-gpu.md#modern-gpu-f5)
 
-### [ucTrace: A Multi-Layer Profiling Tool for UCX-driven Communication](credits-ipdps2026-uctrace.md)
+### [ipdps2026-uctrace](credits-ipdps2026-uctrace.md)
 
 <a id="uctrace-f5"></a>
 - [F5 · 物理 p7](credits-ipdps2026-uctrace.md#uctrace-f5)
@@ -994,7 +997,7 @@
 <a id="uctrace-f8"></a>
 - [F8 · 物理 p10](credits-ipdps2026-uctrace.md#uctrace-f8)
 
-### [High-performance Vector-length Agnostic Quantum Circuit Simulations on ARM Processors](credits-ipdps2026-vla-quantum.md)
+### [ipdps2026-vla-quantum](credits-ipdps2026-vla-quantum.md)
 
 <a id="vla-quantum-f2"></a>
 - [F2 · 物理 p3](credits-ipdps2026-vla-quantum.md#vla-quantum-f2)
@@ -1029,12 +1032,12 @@
 <a id="vla-quantum-f15"></a>
 - [F15 · 物理 p11](credits-ipdps2026-vla-quantum.md#vla-quantum-f15)
 
-### [OmniSim: Simulating Hardware with C Speed and RTL Accuracy for High-Level Synthesis Designs](credits-micro-2025-omnisim.md)
+### [micro-2025-omnisim](credits-micro-2025-omnisim.md)
 
 <a id="omnisim-f8"></a>
 - [F8 · 物理 p11](credits-micro-2025-omnisim.md#omnisim-f8)
 
-### [DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures](credits-isca-2026-dcc.md)
+### [isca-2026-dcc](credits-isca-2026-dcc.md)
 
 <a id="dcc-f2"></a>
 - [F2 · 物理 p4](credits-isca-2026-dcc.md#dcc-f2)
@@ -1063,7 +1066,7 @@
 <a id="dcc-f15"></a>
 - [F15 · 物理 p14](credits-isca-2026-dcc.md#dcc-f15)
 
-### [SAGe: A Lightweight Algorithm-Architecture Co-Design for Mitigating the Data Preparation Bottleneck in Large-Scale Genome Sequence Analysis](credits-hpca-2026-sage.md)
+### [hpca-2026-sage](credits-hpca-2026-sage.md)
 
 <a id="sage-f4"></a>
 - [F4 · 物理 p5](credits-hpca-2026-sage.md#sage-f4)
@@ -1095,7 +1098,7 @@
 <a id="sage-f1"></a>
 - [F1 · 物理 p2](credits-hpca-2026-sage.md#sage-f1)
 
-### [CHIME: A Case for Efficient Long-Context Attention-FC Disaggregated Inference with DIMM-PIM](credits-isca-2026-chime.md)
+### [isca-2026-chime](credits-isca-2026-chime.md)
 
 <a id="chime-f11"></a>
 - [F11 · 物理 p11](credits-isca-2026-chime.md#chime-f11)
@@ -1124,7 +1127,7 @@
 <a id="chime-f17"></a>
 - [F17 · 物理 p13](credits-isca-2026-chime.md#chime-f17)
 
-### [RTeAAL Sim: Using Tensor Algebra to Represent and Accelerate RTL Simulation (Extended Version)](credits-asplos-2026-rteaal.md)
+### [asplos-2026-rteaal](credits-asplos-2026-rteaal.md)
 
 <a id="rteaal-f15"></a>
 - [F15 · 物理 p11](credits-asplos-2026-rteaal.md#rteaal-f15)
@@ -1153,7 +1156,7 @@
 <a id="rteaal-f8"></a>
 - [F8 · 物理 p5](credits-asplos-2026-rteaal.md#rteaal-f8)
 
-### [GRAINS: Storage-Aware Algorithm-Architecture Co-Design Enabling High-Performance and Low-Cost Graph-Based Genome Analysis](credits-isca-2026-grains.md)
+### [isca-2026-grains](credits-isca-2026-grains.md)
 
 <a id="grains-f4"></a>
 - [F4 · 物理 p5](credits-isca-2026-grains.md#grains-f4)
@@ -1185,7 +1188,7 @@
 <a id="grains-f20"></a>
 - [F20 · 物理 p13](credits-isca-2026-grains.md#grains-f20)
 
-### [Tally: Non-Intrusive Performance Isolation for Concurrent Deep Learning Workloads](credits-asplos-2025-tally.md)
+### [asplos-2025-tally](credits-asplos-2025-tally.md)
 
 <a id="tally-f5"></a>
 - [F5 · 物理 p10](credits-asplos-2025-tally.md#tally-f5)
@@ -1196,7 +1199,7 @@
 <a id="tally-f7"></a>
 - [F7 · 物理 p12](credits-asplos-2025-tally.md#tally-f7)
 
-### [Target-Aware Implementation of Real Expressions](credits-asplos-2025-chassis.md)
+### [asplos-2025-chassis](credits-asplos-2025-chassis.md)
 
 <a id="chassis-f7"></a>
 - [F7 · 物理 p9](credits-asplos-2025-chassis.md#chassis-f7)
@@ -1210,7 +1213,7 @@
 <a id="chassis-f10"></a>
 - [F10 · 物理 p11](credits-asplos-2025-chassis.md#chassis-f10)
 
-### [DICE: Detailed Inter-Chiplet End-to-End PHY Modeling for Accurate Chiplet Simulation](credits-isca-2026-dicephy.md)
+### [isca-2026-dicephy](credits-isca-2026-dicephy.md)
 
 <a id="dicephy-f3"></a>
 - [F3 · 物理 p2](credits-isca-2026-dicephy.md#dicephy-f3)
@@ -1263,12 +1266,12 @@
 <a id="dicephy-f20"></a>
 - [F20 · 物理 p12](credits-isca-2026-dicephy.md#dicephy-f20)
 
-### [TRACE: Learning to Compute on Circuit Graphs](credits-dac-2026-trace.md)
+### [dac-2026-trace](credits-dac-2026-trace.md)
 
 <a id="trace-f4"></a>
 - [F4 · 物理 p6](credits-dac-2026-trace.md#trace-f4)
 
-### [MAGE: A Multi-Agent Engine for Automated RTL Code Generation](credits-dac-2025-mage.md)
+### [dac-2025-mage](credits-dac-2025-mage.md)
 
 <a id="mage-f2"></a>
 - [F2 · 物理 p4](credits-dac-2025-mage.md#mage-f2)
@@ -1276,12 +1279,12 @@
 <a id="mage-f4"></a>
 - [F4 · 物理 p6](credits-dac-2025-mage.md#mage-f4)
 
-### [ZK-Flex: A Flexible and Scalable Framework for Accelerating Zero-Knowledge Proofs](credits-dac-2026-zkflex.md)
+### [dac-2026-zkflex](credits-dac-2026-zkflex.md)
 
 <a id="zkflex-f8"></a>
 - [F8 · 物理 p6](credits-dac-2026-zkflex.md#zkflex-f8)
 
-### [Fully Parallelized BP Decoding for Quantum LDPC Codes Can Outperform BP-OSD](credits-hpca-2026-bpsf.md)
+### [hpca-2026-bpsf](credits-hpca-2026-bpsf.md)
 
 <a id="bpsf-f14"></a>
 - [F14 · 物理 p10](credits-hpca-2026-bpsf.md#bpsf-f14)
@@ -1328,7 +1331,7 @@
 <a id="bpsf-f17"></a>
 - [F17 · 物理 p13](credits-hpca-2026-bpsf.md#bpsf-f17)
 
-### [SP2RINT: Spatially-Decoupled Physics-Inspired ProgRessive INverse OpTimization for Scalable, PDE-Constrained Meta-Optical Neural Network Training](credits-dac-2026-sp2rint.md)
+### [dac-2026-sp2rint](credits-dac-2026-sp2rint.md)
 
 <a id="sp2rint-f9"></a>
 - [F9 · 物理 p14](credits-dac-2026-sp2rint.md#sp2rint-f9)
@@ -1366,7 +1369,7 @@
 <a id="sp2rint-f16"></a>
 - [F16 · 物理 p16](credits-dac-2026-sp2rint.md#sp2rint-f16)
 
-### [ASTERINAS: A Linux ABI-Compatible, Rust-Based Framekernel OS with a Small and Sound TCB](credits-atc2025-asterinas.md)
+### [atc2025-asterinas](credits-atc2025-asterinas.md)
 
 <a id="asterinas-f5"></a>
 - [F5 · 物理 p10](credits-atc2025-asterinas.md#asterinas-f5)
@@ -1377,7 +1380,7 @@
 <a id="asterinas-f7"></a>
 - [F7 · 物理 p12](credits-atc2025-asterinas.md#asterinas-f7)
 
-### [SCALE-Sim v3: A modular cycle-accurate systolic accelerator simulator for end-to-end system analysis](credits-arxiv-2025-scalesim-v3.md)
+### [arxiv-2025-scalesim-v3](credits-arxiv-2025-scalesim-v3.md)
 
 <a id="scale-sim-v3-f3"></a>
 - [F3 · 物理 p4](credits-arxiv-2025-scalesim-v3.md#scale-sim-v3-f3)
@@ -1406,7 +1409,7 @@
 <a id="scale-sim-v3-f15"></a>
 - [F15 · 物理 p10](credits-arxiv-2025-scalesim-v3.md#scale-sim-v3-f15)
 
-### [SCALE-Sim TPU: Validating and Extending SCALE-Sim for TPUs](credits-arxiv-2026-scalesim-tpu.md)
+### [arxiv-2026-scalesim-tpu](credits-arxiv-2026-scalesim-tpu.md)
 
 <a id="scale-tpu-f2"></a>
 - [F2 · 物理 p4](credits-arxiv-2026-scalesim-tpu.md#scale-tpu-f2)
@@ -1420,7 +1423,7 @@
 <a id="scale-tpu-f5"></a>
 - [F5 · 物理 p7](credits-arxiv-2026-scalesim-tpu.md#scale-tpu-f5)
 
-### [Pydrofoil: Accelerating Sail-Based Instruction Set Simulators](credits-ecoop-2025-pydrofoil.md)
+### [ecoop-2025-pydrofoil](credits-ecoop-2025-pydrofoil.md)
 
 <a id="pydrofoil-f9"></a>
 - [F9 · 物理 p18](credits-ecoop-2025-pydrofoil.md#pydrofoil-f9)
@@ -1437,7 +1440,7 @@
 <a id="pydrofoil-f14"></a>
 - [F14 · 物理 p22](credits-ecoop-2025-pydrofoil.md#pydrofoil-f14)
 
-### [Ossim: OS-Driven Live Simulation for Cluster-Scale Full-Stack Evaluation](credits-arxiv-2026-ossim.md)
+### [arxiv-2026-ossim](credits-arxiv-2026-ossim.md)
 
 <a id="ossim-f5"></a>
 - [F5 · 物理 p10](credits-arxiv-2026-ossim.md#ossim-f5)
@@ -1445,7 +1448,7 @@
 <a id="ossim-f6"></a>
 - [F6 · 物理 p11](credits-arxiv-2026-ossim.md#ossim-f6)
 
-### [G-Power: Architecture-level GPU Power Modeling with Aggregated Knowledge Foundations from Known GPUs](credits-dac-2026-gpower.md)
+### [dac-2026-gpower](credits-dac-2026-gpower.md)
 
 <a id="g-power-f6"></a>
 - [F6 · 物理 p6](credits-dac-2026-gpower.md#g-power-f6)
@@ -1459,7 +1462,7 @@
 <a id="g-power-f5"></a>
 - [F5 · 物理 p5](credits-dac-2026-gpower.md#g-power-f5)
 
-### [Virtuoso: Enabling Fast and Accurate Virtual Memory Research via an Imitation-based Operating System Simulation Methodology](credits-asplos-2025-virtuoso.md)
+### [asplos-2025-virtuoso](credits-asplos-2025-virtuoso.md)
 
 <a id="virtuoso-f8"></a>
 - [F8 · 物理 p11](credits-asplos-2025-virtuoso.md#virtuoso-f8)
@@ -1512,7 +1515,7 @@
 <a id="virtuoso-f3"></a>
 - [F3 · 物理 p4](credits-asplos-2025-virtuoso.md#virtuoso-f3)
 
-### [StreamTensor: Make Tensors Stream in Dataflow Accelerators for LLMs](credits-micro-2025-streamtensor.md)
+### [micro-2025-streamtensor](credits-micro-2025-streamtensor.md)
 
 <a id="streamtensor-f9"></a>
 - [F9 · 物理 p13](credits-micro-2025-streamtensor.md#streamtensor-f9)
@@ -1520,7 +1523,7 @@
 <a id="streamtensor-f10"></a>
 - [F10 · 物理 p13](credits-micro-2025-streamtensor.md#streamtensor-f10)
 
-### [LoopFrog: In-Core Hint-Based Loop Parallelization](credits-micro-2025-loopfrog.md)
+### [micro-2025-loopfrog](credits-micro-2025-loopfrog.md)
 
 <a id="loopfrog-f1"></a>
 - [F1 · 物理 p2](credits-micro-2025-loopfrog.md#loopfrog-f1)
@@ -1540,7 +1543,7 @@
 <a id="loopfrog-f10"></a>
 - [F10 · 物理 p11](credits-micro-2025-loopfrog.md#loopfrog-f10)
 
-### [Quartz: A Reconfigurable, Distributed-Memory Accelerator for Sparse Applications](credits-micro-2025-quartz.md)
+### [micro-2025-quartz](credits-micro-2025-quartz.md)
 
 <a id="quartz-f1"></a>
 - [F1 · 物理 p2](credits-micro-2025-quartz.md#quartz-f1)
@@ -1560,12 +1563,12 @@
 <a id="quartz-f17"></a>
 - [F17 · 物理 p13](credits-micro-2025-quartz.md#quartz-f17)
 
-### [A Programming Model for Disaggregated Memory over CXL](credits-asplos-2026-cxlmodel.md)
+### [asplos-2026-cxlmodel](credits-asplos-2026-cxlmodel.md)
 
 <a id="cxl0-f5"></a>
 - [F5 · 物理 p10](credits-asplos-2026-cxlmodel.md#cxl0-f5)
 
-### [Cxlalloc: Safe and Efficient Memory Allocation for a CXL Pod](credits-asplos-2026-cxlalloc.md)
+### [asplos-2026-cxlalloc](credits-asplos-2026-cxlalloc.md)
 
 <a id="cxlalloc-f7"></a>
 - [F7 · 物理 p11](credits-asplos-2026-cxlalloc.md#cxlalloc-f7)
@@ -1585,7 +1588,7 @@
 <a id="cxlalloc-f12"></a>
 - [F12 · 物理 p13](credits-asplos-2026-cxlalloc.md#cxlalloc-f12)
 
-### [Composing Distributed Computations Through Task and Kernel Fusion](credits-asplos-2025-fusion.md)
+### [asplos-2025-fusion](credits-asplos-2025-fusion.md)
 
 <a id="diffuse-f10"></a>
 - [F10 · 物理 p11](credits-asplos-2025-fusion.md#diffuse-f10)
@@ -1596,7 +1599,7 @@
 <a id="diffuse-f12"></a>
 - [F12 · 物理 p12](credits-asplos-2025-fusion.md#diffuse-f12)
 
-### [NetSparse: In-Network Acceleration of Distributed Sparse Kernels](credits-micro-2025-netsparse.md)
+### [micro-2025-netsparse](credits-micro-2025-netsparse.md)
 
 <a id="netsparse-f10"></a>
 - [F10 · 物理 p10](credits-micro-2025-netsparse.md#netsparse-f10)
@@ -1634,7 +1637,7 @@
 <a id="netsparse-f22"></a>
 - [F22 · 物理 p14](credits-micro-2025-netsparse.md#netsparse-f22)
 
-### [Revelator: Rapid Data Fetching via System-Software-Guided Hash-based Speculative Address Translation](credits-isca-2026-revelator.md)
+### [isca-2026-revelator](credits-isca-2026-revelator.md)
 
 <a id="revelator-f2"></a>
 - [F2 · 物理 p4](credits-isca-2026-revelator.md#revelator-f2)
@@ -1672,7 +1675,7 @@
 <a id="revelator-f18"></a>
 - [F18 · 物理 p13](credits-isca-2026-revelator.md#revelator-f18)
 
-### [PCcheck: Persistent Concurrent Checkpointing for ML](credits-asplos-2025-pccheck.md)
+### [asplos-2025-pccheck](credits-asplos-2025-pccheck.md)
 
 <a id="pccheck-f1"></a>
 - [F1 · 物理 p1](credits-asplos-2025-pccheck.md#pccheck-f1)
@@ -1701,7 +1704,7 @@
 <a id="pccheck-f14"></a>
 - [F14 · 物理 p13](credits-asplos-2025-pccheck.md#pccheck-f14)
 
-### [Streaming Tensor Programs: A Streaming Abstraction for Dynamic Parallelism](credits-asplos-2026-step.md)
+### [asplos-2026-step](credits-asplos-2026-step.md)
 
 <a id="step-f8"></a>
 - [F8 · 物理 p10](credits-asplos-2026-step.md#step-f8)
@@ -1736,7 +1739,7 @@
 <a id="step-f21"></a>
 - [F21 · 物理 p21](credits-asplos-2026-step.md#step-f21)
 
-### [ATR: Out-of-Order Register Release Exploiting Atomic Regions](credits-micro-2025-atr.md)
+### [micro-2025-atr](credits-micro-2025-atr.md)
 
 <a id="atr-f1"></a>
 - [F1 · 物理 p2](credits-micro-2025-atr.md#atr-f1)
@@ -1765,7 +1768,7 @@
 <a id="atr-f15"></a>
 - [F15 · 物理 p11](credits-micro-2025-atr.md#atr-f15)
 
-### [CHERI-SIMT: Implementing Capability Memory Protection in GPUs](credits-asplos-2026-naylor.md)
+### [asplos-2026-naylor](credits-asplos-2026-naylor.md)
 
 <a id="cheri-simt-f6"></a>
 - [F6 · 物理 p7](credits-asplos-2026-naylor.md#cheri-simt-f6)
@@ -1785,7 +1788,7 @@
 <a id="cheri-simt-f14"></a>
 - [F14 · 物理 p11](credits-asplos-2026-naylor.md#cheri-simt-f14)
 
-### [Sandwich: Joint Configuration Search and Hot-Switching for Efficient CPU LLM Serving](credits-dac-2026-sandwich.md)
+### [dac-2026-sandwich](credits-dac-2026-sandwich.md)
 
 <a id="sandwich-f2"></a>
 - [F2 · 物理 p2](credits-dac-2026-sandwich.md#sandwich-f2)
@@ -1811,7 +1814,7 @@
 <a id="sandwich-f11"></a>
 - [F11 · 物理 p6](credits-dac-2026-sandwich.md#sandwich-f11)
 
-### [Q-Pilot: Field Programmable Qubit Array Compilation with Flying Ancillas](credits-dac-2024-qpilot.md)
+### [dac-2024-qpilot](credits-dac-2024-qpilot.md)
 
 <a id="q-pilot-f9"></a>
 - [F9 · 物理 p6](credits-dac-2024-qpilot.md#q-pilot-f9)
@@ -1837,7 +1840,7 @@
 <a id="q-pilot-f16"></a>
 - [F16 · 物理 p8](credits-dac-2024-qpilot.md#q-pilot-f16)
 
-### [Insights from Rights and Wrongs: A Large Language Model for Solving Assertion Failures in RTL Design](credits-dac-2025-rights.md)
+### [dac-2025-rights](credits-dac-2025-rights.md)
 
 <a id="assertsolver-f3"></a>
 - [F3 · 物理 p5](credits-dac-2025-rights.md#assertsolver-f3)
@@ -1848,7 +1851,7 @@
 <a id="assertsolver-f5"></a>
 - [F5 · 物理 p6](credits-dac-2025-rights.md#assertsolver-f5)
 
-### [Parallelizing a modern GPU simulator](credits-arxiv-2025-parallel-gpu.md)
+### [arxiv-2025-parallel-gpu](credits-arxiv-2025-parallel-gpu.md)
 
 <a id="parallel-gpu-f1"></a>
 - [F1 · 物理 p1](credits-arxiv-2025-parallel-gpu.md#parallel-gpu-f1)
@@ -1865,7 +1868,7 @@
 <a id="parallel-gpu-f7"></a>
 - [F7 · 物理 p5](credits-arxiv-2025-parallel-gpu.md#parallel-gpu-f7)
 
-### [HyDRA: Deadline and Reuse-Aware Cacheability for Hardware Accelerators](credits-arxiv-2026-hydra.md)
+### [arxiv-2026-hydra](credits-arxiv-2026-hydra.md)
 
 <a id="hydra-f2"></a>
 - [F2 · 物理 p3](credits-arxiv-2026-hydra.md#hydra-f2)
@@ -1912,7 +1915,7 @@
 <a id="hydra-f20"></a>
 - [F20 · 物理 p18](credits-arxiv-2026-hydra.md#hydra-f20)
 
-### [ServerlessLLM: Low-Latency Serverless Inference for Large Language Models](credits-arxiv-2024-serverlessllm.md)
+### [arxiv-2024-serverlessllm](credits-arxiv-2024-serverlessllm.md)
 
 <a id="serverlessllm-f6"></a>
 - [F6 · 物理 p10](credits-arxiv-2024-serverlessllm.md#serverlessllm-f6)
@@ -1935,7 +1938,7 @@
 <a id="serverlessllm-f12"></a>
 - [F12 · 物理 p13](credits-arxiv-2024-serverlessllm.md#serverlessllm-f12)
 
-### [Taming Offload Overheads in a Massively Parallel Open-Source RISC-V MPSoC: Analysis and Optimization](credits-arxiv-2025-occamy-offload.md)
+### [arxiv-2025-occamy-offload](credits-arxiv-2025-occamy-offload.md)
 
 <a id="occamy-offload-f7"></a>
 - [F7 · 物理 p8](credits-arxiv-2025-occamy-offload.md#occamy-offload-f7)
@@ -1955,7 +1958,7 @@
 <a id="occamy-offload-f12"></a>
 - [F12 · 物理 p11](credits-arxiv-2025-occamy-offload.md#occamy-offload-f12)
 
-### [TeraPool: A Physical Design Aware, 1024 RISC-V Cores Shared-L1-Memory Scaled-up Cluster Design with High Bandwidth Main Memory Link](credits-arxiv-2026-terapool.md)
+### [arxiv-2026-terapool](credits-arxiv-2026-terapool.md)
 
 <a id="terapool-f3"></a>
 - [F3 · 物理 p5](credits-arxiv-2026-terapool.md#terapool-f3)
@@ -1978,7 +1981,7 @@
 <a id="terapool-f14"></a>
 - [F14 · 物理 p11](credits-arxiv-2026-terapool.md#terapool-f14)
 
-### [ACALSim: A Scalable Parallel Simulation Framework for High-Performance System Design Space Exploration](credits-arxiv-2026-acalsim.md)
+### [arxiv-2026-acalsim](credits-arxiv-2026-acalsim.md)
 
 <a id="acalsim-f3"></a>
 - [F3 · 物理 p8](credits-arxiv-2026-acalsim.md#acalsim-f3)
@@ -1998,7 +2001,7 @@
 <a id="acalsim-f11"></a>
 - [F11 · 物理 p20](credits-arxiv-2026-acalsim.md#acalsim-f11)
 
-### [VR-Pipe: Streamlining Hardware Graphics Pipeline for Volume Rendering](credits-hpca-2025-vrpipe.md)
+### [hpca-2025-vrpipe](credits-hpca-2025-vrpipe.md)
 
 <a id="vr-pipe-f1"></a>
 - [F1 · 物理 p1](credits-hpca-2025-vrpipe.md#vr-pipe-f1)
@@ -2048,7 +2051,7 @@
 <a id="vr-pipe-f23"></a>
 - [F23 · 物理 p12](credits-hpca-2025-vrpipe.md#vr-pipe-f23)
 
-### [Optimizing Fine-Grained Parallelism Through Dynamic Load Balancing on Multi-Socket Many-Core Systems](credits-ipdps2025-xtask.md)
+### [ipdps2025-xtask](credits-ipdps2025-xtask.md)
 
 <a id="xtask-f1"></a>
 - [F1 · 物理 p2](credits-ipdps2025-xtask.md#xtask-f1)
@@ -2080,7 +2083,7 @@
 <a id="xtask-f11"></a>
 - [F11 · 物理 p12](credits-ipdps2025-xtask.md#xtask-f11)
 
-### [CHIPSIM: A Co-Simulation Framework for Deep Learning on Chiplet-Based Systems](credits-arxiv-2025-chipsim.md)
+### [arxiv-2025-chipsim](credits-arxiv-2025-chipsim.md)
 
 <a id="chipsim-f6"></a>
 - [F6 · 物理 p7](credits-arxiv-2025-chipsim.md#chipsim-f6)
@@ -2100,7 +2103,7 @@
 <a id="chipsim-f11"></a>
 - [F11 · 物理 p10](credits-arxiv-2025-chipsim.md#chipsim-f11)
 
-### [Integration, Enhancements and Evaluation of Memory Simulators](credits-iiswc-2026-memory-integration.md)
+### [iiswc-2026-memory-integration](credits-iiswc-2026-memory-integration.md)
 
 <a id="memory-integration-f2"></a>
 - [F2 · 物理 p4](credits-iiswc-2026-memory-integration.md#memory-integration-f2)
@@ -2129,7 +2132,7 @@
 <a id="memory-integration-f13"></a>
 - [F13 · 物理 p12](credits-iiswc-2026-memory-integration.md#memory-integration-f13)
 
-### [Multiverse: A Simulator for Evaluating Entanglement Routing in Quantum Networks](credits-arxiv-2025-mqns.md)
+### [arxiv-2025-mqns](credits-arxiv-2025-mqns.md)
 
 <a id="mqns-f4"></a>
 - [F4 · 物理 p6](credits-arxiv-2025-mqns.md#mqns-f4)
@@ -2158,7 +2161,7 @@
 <a id="mqns-f13"></a>
 - [F13 · 物理 p13](credits-arxiv-2025-mqns.md#mqns-f13)
 
-### [TokenSimV3: Full-Stack Simulation for Agentic LLM Serving and Hardware–Software Co-Design](credits-arxiv-2026-tokensim-v3.md)
+### [arxiv-2026-tokensim-v3](credits-arxiv-2026-tokensim-v3.md)
 
 <a id="tokensimv3-f7"></a>
 - [F7 · 物理 p6](credits-arxiv-2026-tokensim-v3.md#tokensimv3-f7)
@@ -2190,7 +2193,7 @@
 <a id="tokensimv3-f16"></a>
 - [F16 · 物理 p11](credits-arxiv-2026-tokensim-v3.md#tokensimv3-f16)
 
-### [Mapping and Scheduling Spiking Neural Networks On Segmented Ladder Bus Architectures](credits-arxiv-2025-mass-ladder.md)
+### [arxiv-2025-mass-ladder](credits-arxiv-2025-mass-ladder.md)
 
 <a id="mass-f6"></a>
 - [F6 · 物理 p7](credits-arxiv-2025-mass-ladder.md#mass-f6)
@@ -2216,12 +2219,12 @@
 <a id="mass-f13"></a>
 - [F13 · 物理 p8](credits-arxiv-2025-mass-ladder.md#mass-f13)
 
-### [A gem5-based Simulation Framework for Computing-in-DRAM](credits-arxiv-2026-gem5-cimd.md)
+### [arxiv-2026-gem5-cimd](credits-arxiv-2026-gem5-cimd.md)
 
 <a id="gem5-cimd-f4"></a>
 - [F4 · 物理 p7](credits-arxiv-2026-gem5-cimd.md#gem5-cimd-f4)
 
-### [Naviq: An Open-Source System-on-Chip Simulator for Rapid Prototyping, Verification, and Design Space Exploration](credits-arxiv-2026-naviq.md)
+### [arxiv-2026-naviq](credits-arxiv-2026-naviq.md)
 
 <a id="naviq-f1"></a>
 - [F1 · 物理 p3](credits-arxiv-2026-naviq.md#naviq-f1)
@@ -2244,7 +2247,7 @@
 <a id="naviq-f10"></a>
 - [F10 · 物理 p8](credits-arxiv-2026-naviq.md#naviq-f10)
 
-### [FoldSim: Scaling Cycle-Exact RTL Simulation with Hierarchical Folding and Static Scheduling](credits-arxiv-2026-foldsim.md)
+### [arxiv-2026-foldsim](credits-arxiv-2026-foldsim.md)
 
 <a id="foldsim-f9"></a>
 - [F9 · 物理 p9](credits-arxiv-2026-foldsim.md#foldsim-f9)
@@ -2270,7 +2273,7 @@
 <a id="foldsim-f16"></a>
 - [F16 · 物理 p11](credits-arxiv-2026-foldsim.md#foldsim-f16)
 
-### [A Fast Locality Simulator for GEMM Design-Space Exploration on Multi-Chiplet GPUs](credits-arxiv-2026-gpu-locality.md)
+### [arxiv-2026-gpu-locality](credits-arxiv-2026-gpu-locality.md)
 
 <a id="gpu-locality-f3"></a>
 - [F3 · 物理 p2](credits-arxiv-2026-gpu-locality.md#gpu-locality-f3)
@@ -2278,7 +2281,7 @@
 <a id="gpu-locality-f4"></a>
 - [F4 · 物理 p2](credits-arxiv-2026-gpu-locality.md#gpu-locality-f4)
 
-### [Enabling Design Space Exploration of DRAM Caches in Emerging Memory Systems](credits-arxiv-2023-dram-cache.md)
+### [arxiv-2023-dram-cache](credits-arxiv-2023-dram-cache.md)
 
 <a id="dram-cache-f4"></a>
 - [F4 · 物理 p5](credits-arxiv-2023-dram-cache.md#dram-cache-f4)
@@ -2310,7 +2313,7 @@
 <a id="dram-cache-f13"></a>
 - [F13 · 物理 p9](credits-arxiv-2023-dram-cache.md#dram-cache-f13)
 
-### [Verti-Channel HBM for Thermal and Datapath Locality in 3D Memory-on-Processor Stack](credits-arxiv-2026-verti-channel-hbm.md)
+### [arxiv-2026-verti-channel-hbm](credits-arxiv-2026-verti-channel-hbm.md)
 
 <a id="vc-hbm-f2"></a>
 - [F2 · 物理 p3](credits-arxiv-2026-verti-channel-hbm.md#vc-hbm-f2)
@@ -2321,7 +2324,7 @@
 <a id="vc-hbm-f4"></a>
 - [F4 · 物理 p4](credits-arxiv-2026-verti-channel-hbm.md#vc-hbm-f4)
 
-### [Duet: Harmonizing Compute and Memory Demands for LLM Decoding](credits-arxiv-2026-duet.md)
+### [arxiv-2026-duet](credits-arxiv-2026-duet.md)
 
 <a id="duet-f2"></a>
 - [F2 · 物理 p3](credits-arxiv-2026-duet.md#duet-f2)
@@ -2347,12 +2350,12 @@
 <a id="duet-f14"></a>
 - [F14 · 物理 p12](credits-arxiv-2026-duet.md#duet-f14)
 
-### [Rill: Reclaiming Memory from Live Agent MicroVMs](credits-arxiv-2026-rill.md)
+### [arxiv-2026-rill](credits-arxiv-2026-rill.md)
 
 <a id="rill-f1"></a>
 - [F1 · 物理 p1](credits-arxiv-2026-rill.md#rill-f1)
 
-### [NexKV: Cost-Efficient Long-Context LLM Serving with SmartNIC-Based Context Memory Storage](credits-arxiv-2026-nexkv.md)
+### [arxiv-2026-nexkv](credits-arxiv-2026-nexkv.md)
 
 <a id="nexkv-f3"></a>
 - [F3 · 物理 p4](credits-arxiv-2026-nexkv.md#nexkv-f3)
@@ -2378,7 +2381,7 @@
 <a id="nexkv-f14"></a>
 - [F14 · 物理 p17](credits-arxiv-2026-nexkv.md#nexkv-f14)
 
-### [FedSim: Topology-Aware Simulation of Geo-Distributed Federated Learning](credits-arxiv-2026-fedsim.md)
+### [arxiv-2026-fedsim](credits-arxiv-2026-fedsim.md)
 
 <a id="fedsim-f3"></a>
 - [F3 · 物理 p7](credits-arxiv-2026-fedsim.md#fedsim-f3)
@@ -2389,7 +2392,7 @@
 <a id="fedsim-f5"></a>
 - [F5 · 物理 p11](credits-arxiv-2026-fedsim.md#fedsim-f5)
 
-### [QTSS: A Preemptive Quantum Time-Sharing System](credits-arxiv-2026-qtss.md)
+### [arxiv-2026-qtss](credits-arxiv-2026-qtss.md)
 
 <a id="qtss-f4"></a>
 - [F4 · 物理 p10](credits-arxiv-2026-qtss.md#qtss-f4)
@@ -2400,7 +2403,7 @@
 <a id="qtss-f6"></a>
 - [F6 · 物理 p11](credits-arxiv-2026-qtss.md#qtss-f6)
 
-### [TensorBridge: Bridging Microscaled FP4 Weights to FP8 Tensor Cores for LLM Serving](credits-arxiv-2026-tensorbridge.md)
+### [arxiv-2026-tensorbridge](credits-arxiv-2026-tensorbridge.md)
 
 <a id="tensorbridge-f1"></a>
 - [F1 · 物理 p2](credits-arxiv-2026-tensorbridge.md#tensorbridge-f1)
@@ -2420,7 +2423,7 @@
 <a id="tensorbridge-f14"></a>
 - [F14 · 物理 p13](credits-arxiv-2026-tensorbridge.md#tensorbridge-f14)
 
-### [AGENTFS: Rethinking MicroVM Sandbox Filesystems for Stateful AI Agents](credits-arxiv-2026-agentfs.md)
+### [arxiv-2026-agentfs](credits-arxiv-2026-agentfs.md)
 
 <a id="agentfs-f2"></a>
 - [F2 · 物理 p3](credits-arxiv-2026-agentfs.md#agentfs-f2)
@@ -2458,7 +2461,7 @@
 <a id="agentfs-f16"></a>
 - [F16 · 物理 p14](credits-arxiv-2026-agentfs.md#agentfs-f16)
 
-### [CoverPipe: A New Communication Protocol for Low-Bandwidth Pipeline Parallelism](credits-arxiv-2026-coverpipe.md)
+### [arxiv-2026-coverpipe](credits-arxiv-2026-coverpipe.md)
 
 <a id="coverpipe-f3"></a>
 - [F3 · 物理 p8](credits-arxiv-2026-coverpipe.md#coverpipe-f3)
@@ -2499,7 +2502,7 @@
 <a id="coverpipe-f15"></a>
 - [F15 · 物理 p26](credits-arxiv-2026-coverpipe.md#coverpipe-f15)
 
-### [SBox: System Call Interposition for User-Space Sandboxing](credits-arxiv-2026-sbox.md)
+### [arxiv-2026-sbox](credits-arxiv-2026-sbox.md)
 
 <a id="sbox-f3"></a>
 - [F3 · 物理 p11](credits-arxiv-2026-sbox.md#sbox-f3)
@@ -2516,7 +2519,7 @@
 <a id="sbox-f7"></a>
 - [F7 · 物理 p12](credits-arxiv-2026-sbox.md#sbox-f7)
 
-### [AMISim: A Circuit-to-System Modeling Framework for Precise and Scalable Analog Matrix Inversion Architectures](credits-arxiv-2026-amisim.md)
+### [arxiv-2026-amisim](credits-arxiv-2026-amisim.md)
 
 <a id="amisim-f6"></a>
 - [F6 · 物理 p5](credits-arxiv-2026-amisim.md#amisim-f6)
@@ -2527,7 +2530,7 @@
 <a id="amisim-f8"></a>
 - [F8 · 物理 p6](credits-arxiv-2026-amisim.md#amisim-f8)
 
-### [Accelerating Tiled Programs with Lazy Hardware (De)compression](credits-arxiv-2026-decompresso.md)
+### [arxiv-2026-decompresso](credits-arxiv-2026-decompresso.md)
 
 <a id="decompresso-f4"></a>
 - [F4 · 物理 p6](credits-arxiv-2026-decompresso.md#decompresso-f4)
@@ -2559,7 +2562,7 @@
 <a id="decompresso-f16"></a>
 - [F16 · 物理 p11](credits-arxiv-2026-decompresso.md#decompresso-f16)
 
-### [Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference](credits-arxiv-2026-page-parcels.md)
+### [arxiv-2026-page-parcels](credits-arxiv-2026-page-parcels.md)
 
 <a id="page-parcels-f7"></a>
 - [F7 · 物理 p15](credits-arxiv-2026-page-parcels.md#page-parcels-f7)
@@ -2570,7 +2573,7 @@
 <a id="page-parcels-f9"></a>
 - [F9 · 物理 p19](credits-arxiv-2026-page-parcels.md#page-parcels-f9)
 
-### [Remote Procedure Call Accelerator Scheduling for Hyperscale Workloads](credits-arxiv-2026-rpc-accel-sched.md)
+### [arxiv-2026-rpc-accel-sched](credits-arxiv-2026-rpc-accel-sched.md)
 
 <a id="hyperrpcbench-f5"></a>
 - [F5 · 物理 p5](credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f5)
@@ -2590,7 +2593,7 @@
 <a id="hyperrpcbench-f14"></a>
 - [F14 · 物理 p10](credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f14)
 
-### [Evaluating AI Agents on Open-Ended Computer Architecture Design](credits-arxiv-2026-archeval.md)
+### [arxiv-2026-archeval](credits-arxiv-2026-archeval.md)
 
 <a id="archeval-f2"></a>
 - [F2 · 物理 p3](credits-arxiv-2026-archeval.md#archeval-f2)
@@ -2619,7 +2622,7 @@
 <a id="archeval-f12"></a>
 - [F12 · 物理 p10](credits-arxiv-2026-archeval.md#archeval-f12)
 
-### [MOCHA: Modeling and Optimization of Carbon for Hybrid-Bonded LLM Accelerators](credits-arxiv-2026-mocha.md)
+### [arxiv-2026-mocha](credits-arxiv-2026-mocha.md)
 
 <a id="mocha-f4"></a>
 - [F4 · 物理 p6](credits-arxiv-2026-mocha.md#mocha-f4)
@@ -2639,7 +2642,7 @@
 <a id="mocha-f9"></a>
 - [F9 · 物理 p8](credits-arxiv-2026-mocha.md#mocha-f9)
 
-### [Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool](credits-arxiv-2026-unison.md)
+### [arxiv-2026-unison](credits-arxiv-2026-unison.md)
 
 <a id="unison-f7"></a>
 - [F7 · 物理 p8](credits-arxiv-2026-unison.md#unison-f7)
@@ -2656,12 +2659,12 @@
 <a id="unison-f11"></a>
 - [F11 · 物理 p12](credits-arxiv-2026-unison.md#unison-f11)
 
-### [Matrix Multiplier Unit Based on LUTRAM Memory-Distributed Systolic Arrays on FPGAs](credits-arxiv-2026-lutram.md)
+### [arxiv-2026-lutram](credits-arxiv-2026-lutram.md)
 
 <a id="lutram-f5"></a>
 - [F5 · 物理 p4](credits-arxiv-2026-lutram.md#lutram-f5)
 
-### [Dissecting NVIDIA Blackwell: Tensor Memory And The Limits Of Isolated Kernel Benchmarks](credits-arxiv-2026-blackwell-study.md)
+### [arxiv-2026-blackwell-study](credits-arxiv-2026-blackwell-study.md)
 
 <a id="blackwellstudy-f2"></a>
 - [F2 · 物理 p5](credits-arxiv-2026-blackwell-study.md#blackwellstudy-f2)
@@ -2699,7 +2702,7 @@
 <a id="blackwellstudy-f14"></a>
 - [F14 · 物理 p53](credits-arxiv-2026-blackwell-study.md#blackwellstudy-f14)
 
-### [LLM-Codec: Energy-Aware Hardware IP for High-Throughput LLM KV Cache Quantization](credits-arxiv-2026-llm-codec.md)
+### [arxiv-2026-llm-codec](credits-arxiv-2026-llm-codec.md)
 
 <a id="llmcodec-f1"></a>
 - [F1 · 物理 p1](credits-arxiv-2026-llm-codec.md#llmcodec-f1)
@@ -2719,7 +2722,7 @@
 <a id="llmcodec-f9"></a>
 - [F9 · 物理 p6](credits-arxiv-2026-llm-codec.md#llmcodec-f9)
 
-### [BRACE: Distortion-Budgeted KV-Cache Communication and Repair for Efficient Multi-Agent LLM Serving](credits-arxiv-2026-brace.md)
+### [arxiv-2026-brace](credits-arxiv-2026-brace.md)
 
 <a id="brace-f1"></a>
 - [F1 · 物理 p2](credits-arxiv-2026-brace.md#brace-f1)

@@ -1,0 +1,118 @@
+# 分布式系统验证与性能
+
+[实验图鉴总览](experimental-figures.md) · [按数据问题扫图](experimental-browse.md#browse-experiments)
+
+
+<a id="reflex-f9"></a>
+## 原图卡：ReFlex F9：Raft吞吐—尾延迟与持久化对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![OpenRaft、raft-rs双面板，disk/mem的原始/验证版log-log曲线](../experimental/assets/arxiv-2026-reflex-F9.png)](../experimental/assets/arxiv-2026-reflex-F9.png)
+
+**F9，物理 p11，arXiv 2612.17672v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-reflex.md#reflex-f9) · [原文](https://arxiv.org/pdf/2612.17672v1#page=11)。
+
+**先看图：** 内存版与disk版能否视为同一负载下的验证开销对照？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6三副本分机器，第四台机器发写，closed-loop clients 1–4096。disk同步到本机NVMe，memory不持久化，是不同配置；同配置verified vs original。OpenRaft吞吐±4%、p99±3%，raft-rs±6%/±5%。图横轴achieved throughput，单位千entries/s，非offered rate；95% bootstrap CI，不是吞吐单一误差率。
+
+**数据 → 画法：** 对同功能版本按持久化方式配对，绝对吞吐/尾延迟log-log，说明每个点的client配置。 对读 [机制图](design-systems-continued.md#case-reflex)。
+
+</details>
+
+<a id="reflex-f10"></a>
+## 原图卡：ReFlex F10：Kademlia冷启动纠错收益与稳态开销
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![冷启动600次lookup秒数log轴；稳态300次lookup毫秒线性轴，原版/补丁/验证](../experimental/assets/arxiv-2026-reflex-F10.png)](../experimental/assets/arxiv-2026-reflex-F10.png)
+
+**F10，物理 p12，arXiv 2612.17672v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-reflex.md#reflex-f10) · [原文](https://arxiv.org/pdf/2612.17672v1#page=12)。
+
+**先看图：** 冷启动10.9→0.4 s是否说明精化验证本身使算法加速约27倍？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6：冷启动稀疏routing tables中reply先到但标记未及时更新造成等待timeout，verified修复KAD-09。100节点同机，600 lookup每批8个，10.9→0.4s主要是纠错而非验证编译优化。稳态300次lookup，对原版加同一bug fix得到patched baseline；verified在其2%内。两面板不同任务计数与单位，误差棒95% bootstrap CI。
+
+**数据 → 画法：** 性能论文如果修了bug，保留original与patched baseline，冷/热分别注明样本数和单位，不能跨面板比较柱高。 对读 [机制图](design-systems-continued.md#case-reflex)。
+
+</details>
+
+<a id="reflex-f11"></a>
+## 原图卡：ReFlex F11：流处理进度跟踪p99时延
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![offered rate百万records/s对p99 µs，1/4/16 workers原版虚线和验证实线](../experimental/assets/arxiv-2026-reflex-F11.png)](../experimental/assets/arxiv-2026-reflex-F11.png)
+
+**F11，物理 p12，arXiv 2612.17672v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-reflex.md#reflex-f11) · [原文](https://arxiv.org/pdf/2612.17672v1#page=12)。
+
+**先看图：** 纵轴是否表示一条记录完整计算的端到端耗时？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6：progress latency从提交record到frontier越过该record；不是应用完成时长。单机1/4 workers平均p99增量≤1.1µs；16workers平均4.1µs（8%）最高12%；作者将不安全SmallVec替换为可验证safe Rust。独立F15才是五数据流完成时间。
+
+**数据 → 画法：** 用匹配worker色标加实虚线表达验证开销，纵轴明示何时开始/结束计时，实际应用另用绝对时间图。 对读 [机制图](design-systems-continued.md#case-reflex)。
+
+</details>
+
+<a id="reflex-f13"></a>
+## 原图卡：ReFlex F13：TiKV不同验证覆盖率和工作负载
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Sysbench点选/读写/改索引与YCSB四种比例，原版、verified txn、verified txn+Raft](../experimental/assets/arxiv-2026-reflex-F13.png)](../experimental/assets/arxiv-2026-reflex-F13.png)
+
+**F13，物理 p21，arXiv 2612.17672v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-reflex.md#reflex-f13) · [原文](https://arxiv.org/pdf/2612.17672v1#page=21)。
+
+**先看图：** 三组曲线重叠是否证明全部TiKV模块均被verified或者测试了所有负载？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6及Appendix E：三节点TiKV，两个verified范围分别事务层与事务+raft-rs；Sysbench经TiDB发事务、YCSB经事务API。各点为16/64/256 clients，三轮median和range；上横轴千transactions/s，下千operations/s，不可直接比较。范围和7个workloads都有限。
+
+**数据 → 画法：** 小分面适合多个工作负载，保留共同并发点和验证模块范围，区分事务/操作计量与range/CI。 对读 [机制图](design-systems-continued.md#case-reflex)。
+
+</details>
+
+<a id="reflex-f14"></a>
+## 原图卡：ReFlex F14：网络发送接收与MTU／缓冲条件对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![smoltcp与Linux TCP双向吞吐柱，MTU1500/9000与buffer及delay/loss](../experimental/assets/arxiv-2026-reflex-F14.png)](../experimental/assets/arxiv-2026-reflex-F14.png)
+
+**F14，物理 p21，arXiv 2612.17672v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-reflex.md#reflex-f14) · [原文](https://arxiv.org/pdf/2612.17672v1#page=21)。
+
+**先看图：** 两行可否直接相加来证明全双工峰值，loss是否双向施加？
+
+<details><summary>核对答案与选图建议</summary>
+
+Appendix E：sending smoltcp→Linux和receiving反向独立bench，10轮中位与95% bootstrap CI；末三组固定MTU1500、socket buffer1MiB，delay/loss只施加在Linux发送的packet。吞吐Gb/s，不能假定两方向同时运行或网络线速。§6中位差异约±2%。
+
+**数据 → 画法：** 双向路径分面且保留条件分组，标明故障作用方向、单位与独立重复分布，勿把发送接收分别测得的数直接相加。 对读 [机制图](design-systems-continued.md#case-reflex)。
+
+</details>
+
+<a id="reflex-f15"></a>
+## 原图卡：ReFlex F15：应用完成时间与局部进度跟踪边界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五种单机数据流四worker original/verified并列秒数](../experimental/assets/arxiv-2026-reflex-F15.png)](../experimental/assets/arxiv-2026-reflex-F15.png)
+
+**F15，物理 p22，arXiv 2612.17672v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-reflex.md#reflex-f15) · [原文](https://arxiv.org/pdf/2612.17672v1#page=22)。
+
+**先看图：** 五个应用耗时近似是否否定F11十六worker时的进度跟踪开销？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6/F15四worker单机BFS、exchange、hash join、PageRank、union-find的median完成时间，正文称在原版2%之内。F11测试1/4/16worker定速提交并测frontier p99；范围和指标不同，不可认为所有worker的局部开销均为零。图误差棒具体统计口径未由图注明确，不擅称CI。
+
+**数据 → 画法：** 完整应用使用绝对秒数与配对柱、注明worker数；局部遥测与应用表现并列证据，不强行合并成总加速。 对读 [机制图](design-systems-continued.md#case-reflex)。
+
+</details>

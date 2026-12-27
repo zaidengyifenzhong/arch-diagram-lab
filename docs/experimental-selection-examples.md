@@ -337,3 +337,9 @@
 | BRACE F9：链路传输与重算的交叉点 | 给基线1水平线和对数带宽，明确实测与模型混合来源；交叉点是条件化决策边界，不是普遍常数。 | [BRACE F9](experimental-inference-serving.md#brace-f9) |
 | BRACE F10：跨读误差关系与排序泛化 | 把跨样本校准和排序泛化分面，标清保留样本类别；不要用一个相关系数替代两种验证。 | [BRACE F10](experimental-inference-serving.md#brace-f10) |
 | BRACE F11：不同上下文池的修复质量曲线 | 多个上下文池用独立分面，注明数据是否同一campaign；显示不确定性并把正式配对检验与视觉趋势分开。 | [BRACE F11](experimental-inference-serving.md#brace-f11) |
+| ReFlex F9：Raft吞吐—尾延迟与持久化对照 | 对同功能版本按持久化方式配对，绝对吞吐/尾延迟log-log，说明每个点的client配置。 | [ReFlex F9](experimental-distributed-verification.md#reflex-f9) |
+| ReFlex F10：Kademlia冷启动纠错收益与稳态开销 | 性能论文如果修了bug，保留original与patched baseline，冷/热分别注明样本数和单位，不能跨面板比较柱高。 | [ReFlex F10](experimental-distributed-verification.md#reflex-f10) |
+| ReFlex F11：流处理进度跟踪p99时延 | 用匹配worker色标加实虚线表达验证开销，纵轴明示何时开始/结束计时，实际应用另用绝对时间图。 | [ReFlex F11](experimental-distributed-verification.md#reflex-f11) |
+| ReFlex F13：TiKV不同验证覆盖率和工作负载 | 小分面适合多个工作负载，保留共同并发点和验证模块范围，区分事务/操作计量与range/CI。 | [ReFlex F13](experimental-distributed-verification.md#reflex-f13) |
+| ReFlex F14：网络发送接收与MTU／缓冲条件对照 | 双向路径分面且保留条件分组，标明故障作用方向、单位与独立重复分布，勿把发送接收分别测得的数直接相加。 | [ReFlex F14](experimental-distributed-verification.md#reflex-f14) |
+| ReFlex F15：应用完成时间与局部进度跟踪边界 | 完整应用使用绝对秒数与配对柱、注明worker数；局部遥测与应用表现并列证据，不强行合并成总加速。 | [ReFlex F15](experimental-distributed-verification.md#reflex-f15) |

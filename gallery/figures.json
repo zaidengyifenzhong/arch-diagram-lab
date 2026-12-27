@@ -12508,6 +12508,102 @@
       "alt_text": "发送端消息/特征、token scorer、distortion predictor、plan selector、KV/TEXT路径以及接收端selective prefill；下为离线profiling",
       "source_note": "§2.1–2.4：蓝格是需在reader重算的token-layer cells，灰色复用；sender按context signature、token prioritization与cost预测在传输前选计划。TEXT只发token IDs，cache方案发sender KV；无cache的外部工具结果走TEXT。receiver按选定集合执行，不再次选择。离线模型和repair profile加载并不属于每次消息的传输成本。示意小柱只是priority不是实验数据。",
       "paper_notice": "精确版本11张编号图；F3为非实验设计总图，其余10张为实验或分析图。F3为示意流程，不是测量。F7策略回放、F9模型化网络敏感性与F2 A100服务测量不可混同。样本外预印本，未复现。"
+    },
+    {
+      "id": "arxiv-2026-reflex-F2-151f04c6e629e416",
+      "asset": "assets/arxiv-2026-reflex-F2-151f04c6e629e416.png",
+      "paper_id": "arxiv-2026-reflex",
+      "paper_short": "ReFlex",
+      "paper_title": "ReFlex: Verifying Real-World Distributed Systems in Rust through Refinement",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "抽象规格与具体状态的精化映射",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1392,
+      "height": 396,
+      "source_url": "https://arxiv.org/pdf/2612.17672v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.17672v1#page=3",
+      "source_version": "arXiv 2612.17672v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Zihao Zhang、Zeyu Yang、Omar Chowdhury、Tianyin Xu、Shuai Mu. ReFlex: Verifying Real-World Distributed Systems in Rust through Refinement. arXiv 2612.17672v1. DOI: https://doi.org/10.48550/arXiv.2612.17672. Source: https://arxiv.org/pdf/2612.17672v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.17672v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Spec S0→S4与Impl C0→C6两行，虚线上映射",
+      "source_note": "§2.2：C1/C2均映射到S1，为stuttering；C2→C3对应S1→S2→S3。单个代码步骤可对应零或多spec步骤。图是合法性关系示意，不暗示每箭头固定运行时间或物理状态机。",
+      "paper_notice": "精确版本15张编号图。F2/F4/F5/F8为非实验状态、事件/逻辑关系图；F9–F11/F13–F15为实验图。F1 [spec代码](https://arxiv.org/pdf/2612.17672v1#page=2)、F3 [实现代码](https://arxiv.org/pdf/2612.17672v1#page=3)、F6 [instrumentation代码](https://arxiv.org/pdf/2612.17672v1#page=6)、F7 [contracts代码](https://arxiv.org/pdf/2612.17672v1#page=7)、F12 [消息字段文本](https://arxiv.org/pdf/2612.17672v1#page=20)保留原文阅读跳转，不列为设计图。样本外预印本；未运行验证或实验。"
+    },
+    {
+      "id": "arxiv-2026-reflex-F4-cc847f922333c67a",
+      "asset": "assets/arxiv-2026-reflex-F4-cc847f922333c67a.png",
+      "paper_id": "arxiv-2026-reflex",
+      "paper_short": "ReFlex",
+      "paper_title": "ReFlex: Verifying Real-World Distributed Systems in Rust through Refinement",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "批量append/flush打破逐步对应的反例",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1452,
+      "height": 480,
+      "source_url": "https://arxiv.org/pdf/2612.17672v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.17672v1#page=3",
+      "source_version": "arXiv 2612.17672v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Zihao Zhang、Zeyu Yang、Omar Chowdhury、Tianyin Xu、Shuai Mu. ReFlex: Verifying Real-World Distributed Systems in Rust through Refinement. arXiv 2612.17672v1. DOI: https://doi.org/10.48550/arXiv.2612.17672. Source: https://arxiv.org/pdf/2612.17672v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.17672v1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "上spec逐项HAE及ack，下impl分两批append后flush与ack2/4",
+      "source_note": "§3.1：C2尚未持久化确认，S4已发四个ack；C3虽同样完成四条，具体只发送ack2/ack4。中间状态和可观测消息历史均不同，直接逐步映射不成立。双行展示逻辑顺序而非物理耗时。",
+      "paper_notice": "精确版本15张编号图。F2/F4/F5/F8为非实验状态、事件/逻辑关系图；F9–F11/F13–F15为实验图。F1 [spec代码](https://arxiv.org/pdf/2612.17672v1#page=2)、F3 [实现代码](https://arxiv.org/pdf/2612.17672v1#page=3)、F6 [instrumentation代码](https://arxiv.org/pdf/2612.17672v1#page=6)、F7 [contracts代码](https://arxiv.org/pdf/2612.17672v1#page=7)、F12 [消息字段文本](https://arxiv.org/pdf/2612.17672v1#page=20)保留原文阅读跳转，不列为设计图。样本外预印本；未运行验证或实验。"
+    },
+    {
+      "id": "arxiv-2026-reflex-F5-e4c2d3b9964f3451",
+      "asset": "assets/arxiv-2026-reflex-F5-e4c2d3b9964f3451.png",
+      "paper_id": "arxiv-2026-reflex",
+      "paper_short": "ReFlex",
+      "paper_title": "ReFlex: Verifying Real-World Distributed Systems in Rust through Refinement",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "ghost log连接实现I/O与规约的事件重组",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1680,
+      "height": 804,
+      "source_url": "https://arxiv.org/pdf/2612.17672v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.17672v1#page=4",
+      "source_version": "arXiv 2612.17672v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Zihao Zhang、Zeyu Yang、Omar Chowdhury、Tianyin Xu、Shuai Mu. ReFlex: Verifying Real-World Distributed Systems in Rust through Refinement. arXiv 2612.17672v1. DOI: https://doi.org/10.48550/arXiv.2612.17672. Source: https://arxiv.org/pdf/2612.17672v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.17672v1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Spec、grouped、ghost log、Impl、I/O五行，按事件segment着色，抽象ack虚框",
+      "source_note": "§3.2：I/O wrapper记录真实batch receive和ack2/4；ghost log将single-entry逻辑recv与append/ack记录下来，ack1/3虚框仅抽象send。重组须保留事件、replay等价状态与send-before-receive顺序，grouped段对应合法spec动作。标①对应实现/日志，②重组，③规格合法性，Close省略。ghost instrumentation编译时擦除，不是运行时新增日志网络成本。",
+      "paper_notice": "精确版本15张编号图。F2/F4/F5/F8为非实验状态、事件/逻辑关系图；F9–F11/F13–F15为实验图。F1 [spec代码](https://arxiv.org/pdf/2612.17672v1#page=2)、F3 [实现代码](https://arxiv.org/pdf/2612.17672v1#page=3)、F6 [instrumentation代码](https://arxiv.org/pdf/2612.17672v1#page=6)、F7 [contracts代码](https://arxiv.org/pdf/2612.17672v1#page=7)、F12 [消息字段文本](https://arxiv.org/pdf/2612.17672v1#page=20)保留原文阅读跳转，不列为设计图。样本外预印本；未运行验证或实验。"
+    },
+    {
+      "id": "arxiv-2026-reflex-F8-5ceac29868df7968",
+      "asset": "assets/arxiv-2026-reflex-F8-5ceac29868df7968.png",
+      "paper_id": "arxiv-2026-reflex",
+      "paper_short": "ReFlex",
+      "paper_title": "ReFlex: Verifying Real-World Distributed Systems in Rust through Refinement",
+      "figure_number": 8,
+      "figure_title": "图 8",
+      "figure_type": "并发独立行锁、共享持久化及ghost log重组",
+      "category": "非实验图",
+      "pdf_page": 8,
+      "width": 1632,
+      "height": 750,
+      "source_url": "https://arxiv.org/pdf/2612.17672v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.17672v1#page=8",
+      "source_version": "arXiv 2612.17672v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 8 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Zihao Zhang、Zeyu Yang、Omar Chowdhury、Tianyin Xu、Shuai Mu. ReFlex: Verifying Real-World Distributed Systems in Rust through Refinement. arXiv 2612.17672v1. DOI: https://doi.org/10.48550/arXiv.2612.17672. Source: https://arxiv.org/pdf/2612.17672v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.17672v1. Complete Figure 8 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "两线程row1/2 lock, update, persist both, ack unlock，以及ghost log和grouped",
+      "source_note": "§4.4：A/B分别持有row1/2独立锁，各自维护local StateMatch；persist后ack和Close，IOMatch等共享条件以atomic invariant保护。grouped把同一更新事件相邻化，不表示实际互斥执行顺序。不能由横向距离推等待时间。",
+      "paper_notice": "精确版本15张编号图。F2/F4/F5/F8为非实验状态、事件/逻辑关系图；F9–F11/F13–F15为实验图。F1 [spec代码](https://arxiv.org/pdf/2612.17672v1#page=2)、F3 [实现代码](https://arxiv.org/pdf/2612.17672v1#page=3)、F6 [instrumentation代码](https://arxiv.org/pdf/2612.17672v1#page=6)、F7 [contracts代码](https://arxiv.org/pdf/2612.17672v1#page=7)、F12 [消息字段文本](https://arxiv.org/pdf/2612.17672v1#page=20)保留原文阅读跳转，不列为设计图。样本外预印本；未运行验证或实验。"
     }
   ],
   "paper_objects": [
@@ -13180,6 +13276,11 @@
       "paper_id": "arxiv-2026-brace",
       "object_group": "机器学习训练与推理系统",
       "specific_object": "多Agent推理服务中发送端预测、接收端选择性KV重算与通信成本"
+    },
+    {
+      "paper_id": "arxiv-2026-reflex",
+      "object_group": "分布式协议与协调构件",
+      "specific_object": "Rust分布式系统优化实现、ghost log与规约精化验证"
     }
   ],
   "reading_guides": [
@@ -18358,7 +18459,45 @@
           "url": "https://arxiv.org/pdf/2612.17590v1#page=4"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-reflex",
+      "primary_object": "分布式协议与协调构件",
+      "specific_object": "Rust分布式系统优化实现、ghost log与规约精化验证",
+      "conditional_design_advice": "精化证明的图先用平行状态链说明对应关系，再画破坏直接对应的反例，最后引入中间层与I/O证据；逻辑顺序、具体消息和抽象事件必须独立编码。性能验证使用真正匹配的baseline，纠错收益不能冒充证明工具加速。",
+      "this_paper_figure_sequence": "F2传统映射 → F4优化反例 → F5 ghost log三层证据 → F8并发 → F9/F13性能保持、F10修复bug的patched对照、F11/F15 latency与应用时间、F14网络条件。",
+      "source_ambiguity_or_scope": "精确版本15张编号图。F2/F4/F5/F8为非实验状态、事件/逻辑关系图；F9–F11/F13–F15为实验图。F1 [spec代码](https://arxiv.org/pdf/2612.17672v1#page=2)、F3 [实现代码](https://arxiv.org/pdf/2612.17672v1#page=3)、F6 [instrumentation代码](https://arxiv.org/pdf/2612.17672v1#page=6)、F7 [contracts代码](https://arxiv.org/pdf/2612.17672v1#page=7)、F12 [消息字段文本](https://arxiv.org/pdf/2612.17672v1#page=20)保留原文阅读跳转，不列为设计图。样本外预印本；未运行验证或实验。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2612.17672v1#page=3"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2612.17672v1#page=3"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2612.17672v1#page=4"
+        },
+        {
+          "figure_id": "F8",
+          "pdf_pages": [
+            8
+          ],
+          "url": "https://arxiv.org/pdf/2612.17672v1#page=8"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录134篇论文的548个非实验图示条目（545个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE 共88篇／316条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录135篇论文的552个非实验图示条目（549个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex 共89篇／320条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

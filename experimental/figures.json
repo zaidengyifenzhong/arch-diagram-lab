@@ -15006,6 +15006,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Appendix N.3：上下文池不同且random来自sibling campaign；纵轴范围不同。原始池10% scorer77.3%接近TEXT77.7%，另一个池需看其单独TEXT参考；误差棒与点差不能直接当配对等价检验。正文另给配对差区间与3pp阈值；避免从跨面板像素距离推出泛化。"
+    },
+    {
+      "id": "arxiv-2026-reflex-f9",
+      "source_id": "arxiv-2026-reflex",
+      "figure": "F9",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-reflex-F9.png",
+      "sha256": "1489b7ecb7f3d33ce1f81220636dad5be58650ba7678633d56ed64ddc030816c",
+      "width": 1464,
+      "height": 558,
+      "crop_box_pdf_points": [
+        316,
+        68,
+        560,
+        161
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6三副本分机器，第四台机器发写，closed-loop clients 1–4096。disk同步到本机NVMe，memory不持久化，是不同配置；同配置verified vs original。OpenRaft吞吐±4%、p99±3%，raft-rs±6%/±5%。图横轴achieved throughput，单位千entries/s，非offered rate；95% bootstrap CI，不是吞吐单一误差率。"
+    },
+    {
+      "id": "arxiv-2026-reflex-f10",
+      "source_id": "arxiv-2026-reflex",
+      "figure": "F10",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-reflex-F10.png",
+      "sha256": "31cba28397cf4b1b3675fd702ab2d0b9f2204c00e4999c562f68ae09af806248",
+      "width": 1452,
+      "height": 630,
+      "crop_box_pdf_points": [
+        318,
+        69,
+        560,
+        174
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6：冷启动稀疏routing tables中reply先到但标记未及时更新造成等待timeout，verified修复KAD-09。100节点同机，600 lookup每批8个，10.9→0.4s主要是纠错而非验证编译优化。稳态300次lookup，对原版加同一bug fix得到patched baseline；verified在其2%内。两面板不同任务计数与单位，误差棒95% bootstrap CI。"
+    },
+    {
+      "id": "arxiv-2026-reflex-f11",
+      "source_id": "arxiv-2026-reflex",
+      "figure": "F11",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-reflex-F11.png",
+      "sha256": "2a451b264b339cb6df669d46d8c25beec626c57aaea40f2ecd3507a8024608ba",
+      "width": 1446,
+      "height": 570,
+      "crop_box_pdf_points": [
+        319,
+        228,
+        560,
+        323
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6：progress latency从提交record到frontier越过该record；不是应用完成时长。单机1/4 workers平均p99增量≤1.1µs；16workers平均4.1µs（8%）最高12%；作者将不安全SmallVec替换为可验证safe Rust。独立F15才是五数据流完成时间。"
+    },
+    {
+      "id": "arxiv-2026-reflex-f13",
+      "source_id": "arxiv-2026-reflex",
+      "figure": "F13",
+      "physical_page": 21,
+      "asset": "assets/arxiv-2026-reflex-F13.png",
+      "sha256": "7f53295b1ebc6e4fb7199ed6a16cdb6057b79d38537957d8680f0f64c8bf55f2",
+      "width": 1452,
+      "height": 1038,
+      "crop_box_pdf_points": [
+        318,
+        258,
+        560,
+        431
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6及Appendix E：三节点TiKV，两个verified范围分别事务层与事务+raft-rs；Sysbench经TiDB发事务、YCSB经事务API。各点为16/64/256 clients，三轮median和range；上横轴千transactions/s，下千operations/s，不可直接比较。范围和7个workloads都有限。"
+    },
+    {
+      "id": "arxiv-2026-reflex-f14",
+      "source_id": "arxiv-2026-reflex",
+      "figure": "F14",
+      "physical_page": 21,
+      "asset": "assets/arxiv-2026-reflex-F14.png",
+      "sha256": "65bbbfc06b223d5eb81a1f16e7d2bac29481fbf856634b4be9f8a49219ec44d4",
+      "width": 1452,
+      "height": 912,
+      "crop_box_pdf_points": [
+        318,
+        498,
+        560,
+        650
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Appendix E：sending smoltcp→Linux和receiving反向独立bench，10轮中位与95% bootstrap CI；末三组固定MTU1500、socket buffer1MiB，delay/loss只施加在Linux发送的packet。吞吐Gb/s，不能假定两方向同时运行或网络线速。§6中位差异约±2%。"
+    },
+    {
+      "id": "arxiv-2026-reflex-f15",
+      "source_id": "arxiv-2026-reflex",
+      "figure": "F15",
+      "physical_page": 22,
+      "asset": "assets/arxiv-2026-reflex-F15.png",
+      "sha256": "8d390ccb87dc2ed316ca9f08e08ed81a409cebb4f23d743a60aa125b022a0f9d",
+      "width": 1482,
+      "height": 648,
+      "crop_box_pdf_points": [
+        183,
+        65,
+        430,
+        173
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6/F15四worker单机BFS、exchange、hash join、PageRank、union-find的median完成时间，正文称在原版2%之内。F11测试1/4/16worker定速提交并测frontier p99；范围和指标不同，不可认为所有worker的局部开销均为零。图误差棒具体统计口径未由图注明确，不擅称CI。"
     }
   ],
   "sources": {
@@ -17514,6 +17628,25 @@
       "bytes": 805574,
       "sha256": "f27997922afe638e37ee01603878e6b978e809d565586d553978265f03959eae",
       "license_evidence": "Exact arXiv v1 abstract page explicitly CC BY 4.0; all eleven numbered author figures inspected. F7 is cost-model replay, F9 modeled network sensitivity combined with measured GPU cost, separate from A100 serving measurement.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-reflex": {
+      "title": "ReFlex: Verifying Real-World Distributed Systems in Rust through Refinement",
+      "authors": [
+        "Zihao Zhang",
+        "Zeyu Yang",
+        "Omar Chowdhury",
+        "Tianyin Xu",
+        "Shuai Mu"
+      ],
+      "version": "arXiv 2612.17672v1",
+      "doi": "10.48550/arXiv.2612.17672",
+      "url": "https://arxiv.org/pdf/2612.17672v1",
+      "bytes": 614145,
+      "sha256": "279d6bf86142bcb23046c47bce1438bb78e13feb1fd796cc86efc48173fc7921",
+      "license_evidence": "Exact arXiv v1 abstract page explicitly CC BY 4.0; ten author-drawn state/event and measurement figures visually inspected. Five code/text figures remain linked to the original rather than duplicated.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

@@ -314,3 +314,72 @@ F1–F3 是变换模块，图中行表示hidden directions，不同颜色表示�
 **选图建议：** 用图例分开payload、online control、offline profiling、模型加载；动作矩阵轴标position和depth，不把重算格当成网络传输字节。
 
 </details>
+
+<a id="case-reflex"></a>
+## 161. ReFlex：画清规格状态、实现状态与验证中间表示
+
+F2展示标准精化映射，F4提出批处理反例，F5引入ghost log补齐逻辑效果并重组，F8将同一思路用于并发。另有[6张系统性能原图](../experimental/credits-arxiv-2026-reflex.md)用于区分验证开销和性能纠错；不是验证证明的替代。
+
+### F2：抽象规格与具体状态的精化映射
+
+[![Spec S0→S4与Impl C0→C6两行，虚线上映射](../gallery/assets/arxiv-2026-reflex-F2-151f04c6e629e416.png)](../gallery/papers/arxiv-2026-reflex.md#f2)
+
+*样本外原图 · ReFlex · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-reflex.md#f2) · [原文](https://arxiv.org/pdf/2612.17672v1#page=3)*
+
+**先看图：** C1→C2为何没有新增spec步骤，C2→C3为何跨了两个？
+
+<details><summary>核对答案与画法</summary>
+
+§2.2：C1/C2均映射到S1，为stuttering；C2→C3对应S1→S2→S3。单个代码步骤可对应零或多spec步骤。图是合法性关系示意，不暗示每箭头固定运行时间或物理状态机。
+
+**选图建议：** 用两行不同符号保持抽象层次，映射用虚线、各自合法顺序用实线，明确零到多而非强制一一对应。
+
+</details>
+
+### F4：批量append/flush打破逐步对应的反例
+
+[![上spec逐项HAE及ack，下impl分两批append后flush与ack2/4](../gallery/assets/arxiv-2026-reflex-F4-cc847f922333c67a.png)](../gallery/papers/arxiv-2026-reflex.md#f4)
+
+*样本外原图 · ReFlex · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-reflex.md#f4) · [原文](https://arxiv.org/pdf/2612.17672v1#page=3)*
+
+**先看图：** C2和S4都有四条entries，是否已经足以证明观察行为等价？
+
+<details><summary>核对答案与画法</summary>
+
+§3.1：C2尚未持久化确认，S4已发四个ack；C3虽同样完成四条，具体只发送ack2/ack4。中间状态和可观测消息历史均不同，直接逐步映射不成立。双行展示逻辑顺序而非物理耗时。
+
+**选图建议：** 反例图保留共同状态字段及不同副作用，使读者能定位哪一约束失效，不只画优化前后功能框。
+
+</details>
+
+### F5：ghost log连接实现I/O与规约的事件重组
+
+[![Spec、grouped、ghost log、Impl、I/O五行，按事件segment着色，抽象ack虚框](../gallery/assets/arxiv-2026-reflex-F5-e4c2d3b9964f3451.png)](../gallery/papers/arxiv-2026-reflex.md#f5)
+
+*样本外原图 · ReFlex · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-reflex.md#f5) · [原文](https://arxiv.org/pdf/2612.17672v1#page=4)*
+
+**先看图：** ghost log里的ack1/ack3是否是真实发送过的网络消息？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2：I/O wrapper记录真实batch receive和ack2/4；ghost log将single-entry逻辑recv与append/ack记录下来，ack1/3虚框仅抽象send。重组须保留事件、replay等价状态与send-before-receive顺序，grouped段对应合法spec动作。标①对应实现/日志，②重组，③规格合法性，Close省略。ghost instrumentation编译时擦除，不是运行时新增日志网络成本。
+
+**选图建议：** 用独立lane画证据边界，并按同一segment着色，虚框区分抽象事件；用编号指向不同证明义务，而非将grouped顺序当成执行时间线。
+
+</details>
+
+### F8：并发独立行锁、共享持久化及ghost log重组
+
+[![两线程row1/2 lock, update, persist both, ack unlock，以及ghost log和grouped](../gallery/assets/arxiv-2026-reflex-F8-5ceac29868df7968.png)](../gallery/papers/arxiv-2026-reflex.md#f8)
+
+*样本外原图 · ReFlex · 物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-reflex.md#f8) · [原文](https://arxiv.org/pdf/2612.17672v1#page=8)*
+
+**先看图：** 两个线程共享persist，是否意味着它们需要一个全表互斥锁？
+
+<details><summary>核对答案与画法</summary>
+
+§4.4：A/B分别持有row1/2独立锁，各自维护local StateMatch；persist后ack和Close，IOMatch等共享条件以atomic invariant保护。grouped把同一更新事件相邻化，不表示实际互斥执行顺序。不能由横向距离推等待时间。
+
+**选图建议：** 并发lane保留资源边界，把共享事件用跨lane标记、逻辑归组单放上层，颜色标对应事务而非时间。
+
+</details>

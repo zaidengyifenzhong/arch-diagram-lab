@@ -12,6 +12,7 @@ from collections import defaultdict
 ROOT = Path(__file__).resolve().parents[1] / 'experimental'
 MARKER = '<!-- credits-index -->'
 LIMIT = 100 * 1024
+LEGACY = Path(__file__).with_name('experimental_credits_legacy_anchors.json')
 
 
 def index():
@@ -50,9 +51,14 @@ def index():
              '| 论文 | 原图数 |', '|---|---:|']
     for source_id, title, rows in groups:
         lines.append(f'| [{title}](credits-{source_id}.md) | {len(rows)} |')
-    lines += ['', '## 图号索引（兼容原有链接）', '']
+    legacy = set(json.loads(LEGACY.read_text()))
+    assert legacy <= set(routes) | {'looppointf5--f8'}, 'Legacy credits route missing'
+    lines += ['', '## 图号索引（兼容原有链接）', '', '旧书签跳转保留；新论文直接从上表进入完整署名页。', '']
     for source_id, title, rows in groups:
-        lines += [f'### [{title}](credits-{source_id}.md)', '']
+        rows = [row for row in rows if row[0] in legacy]
+        if not rows:
+            continue
+        lines += [f'### [{source_id}](credits-{source_id}.md)', '']
         for anchor, heading, figure, page in rows:
             lines += [f'<a id="{anchor}"></a>', f'- [{figure} · 物理 p{page}]({routes[anchor]})', '']
         if source_id == 'taco-2026-looppoint':
