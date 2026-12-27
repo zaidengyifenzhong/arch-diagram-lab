@@ -13066,6 +13066,54 @@
       "alt_text": "AMD MI250四GPU与NVIDIA V100四GPU、500步同步",
       "source_note": "§4.1/§5：每组内部同一种GPU，组间交换pseudo-gradient实现vendor异构；在单FSDP组混合vendor仍需要兼容的通信原语和互连，本文不支持。图简化通信组，不给实测跨站带宽或墙钟速度。F5比较跨vendor与全AMD收敛，不能单靠拓扑证明速度。",
       "paper_notice": "精确版本八张编号图完整收录，F1–F3机制与实验配置，F4–F8结果。40M/150M模型，H=500；同节点不同Docker容器模拟地理分离，图中internet并非实际跨洲实验。"
+    },
+    {
+      "id": "arxiv-2026-moe-suika-F5-a5a6bd31d9d10e3b",
+      "asset": "assets/arxiv-2026-moe-suika-F5-a5a6bd31d9d10e3b.png",
+      "paper_id": "arxiv-2026-moe-suika",
+      "paper_short": "MoESuika",
+      "paper_title": "MoE-Suika: Reusing Quantized Draft Weights for Lossless MoE Expert Offloading",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "条件专家卸载的CPU/GPU系统架构",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1458,
+      "height": 1104,
+      "source_url": "https://arxiv.org/pdf/2612.32217v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.32217v1#page=4",
+      "source_version": "arXiv 2612.32217v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Peirui Liu、Jiacheng Liu、Han Yang、Haozhe Wei、Wenfeng Wang、Xiaofeng Hou. MoE-Suika: Reusing Quantized Draft Weights for Lossless MoE Expert Offloading. arXiv 2612.32217v1. DOI: https://doi.org/10.48550/arXiv.2612.32217. Source: https://arxiv.org/pdf/2612.32217v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.32217v1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "draft model预测、prefetch/slot管理、CPU sidecar bank、GPU cache/QS/恢复scratch与target",
+      "source_note": "§3.1/3.4/§4：W4 draft预测候选；CPU离线构建两种布局，启动依据PCIe、cache slots与restore latency单选并pin一个bank。miss才H2D上传sidecar，hit仍从缓存sidecar与live Q,S恢复native scratch，每次调用都恢复。slot_free在restore完成、mlp_done在MLP读完成，因此两缓冲可不同步复用。lower bandwidth偏compact，高恢复需求偏parallel，具体需F4等数据验证。不是直接共享target MLP权重。",
+      "paper_notice": "精确版本共16张图；本轮F5/F8设计、F2–F4/F7/F9实验。F1/F6混合型整图只提供原文；余下F10–F16尚未进入图库。lossless指条件sidecar与相匹配的live W4 Q/S可恢复目标原始位模式，不代表draft近似等于target。"
+    },
+    {
+      "id": "arxiv-2026-moe-suika-F8-a3f0a13ab4ad129e",
+      "asset": "assets/arxiv-2026-moe-suika-F8-a3f0a13ab4ad129e.png",
+      "paper_id": "arxiv-2026-moe-suika",
+      "paper_short": "MoESuika",
+      "paper_title": "MoE-Suika: Reusing Quantized Draft Weights for Lossless MoE Expert Offloading",
+      "figure_number": 8,
+      "figure_title": "图 8",
+      "figure_type": "混合精度KV镜像增量同步",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 1452,
+      "height": 582,
+      "source_url": "https://arxiv.org/pdf/2612.32217v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.32217v1#page=7",
+      "source_version": "arXiv 2612.32217v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 8 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Peirui Liu、Jiacheng Liu、Han Yang、Haozhe Wei、Wenfeng Wang、Xiaofeng Hou. MoE-Suika: Reusing Quantized Draft Weights for Lossless MoE Expert Offloading. arXiv 2612.32217v1. DOI: https://doi.org/10.48550/arXiv.2612.32217. Source: https://arxiv.org/pdf/2612.32217v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.32217v1. Complete Figure 8 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "两轮token位置，target BF16 prefix、新delta与draft FP16 mirror/复用尾段",
+      "source_note": "§4：target BF16 KV、draft FP16 mirror已预分配（Qwen3 batch1 96KiB/token）；每轮verify只cast/appends m个新committed positions，丢弃拒绝tail，避免整段n_ctx重cast。O(m)指该项同步，不是模型推理复杂度；未提交的可复用tail不等同已提交prefix。横轴token position而非墙钟时间。",
+      "paper_notice": "精确版本共16张图；本轮F5/F8设计、F2–F4/F7/F9实验。F1/F6混合型整图只提供原文；余下F10–F16尚未进入图库。lossless指条件sidecar与相匹配的live W4 Q/S可恢复目标原始位模式，不代表draft近似等于target。"
     }
   ],
   "paper_objects": [
@@ -13798,6 +13846,11 @@
       "paper_id": "arxiv-2026-heterogeneous-diloco",
       "object_group": "机器学习训练与推理系统",
       "specific_object": "异构规模GPU集群的DiLoCo局部FSDP、leader同步及模型收敛"
+    },
+    {
+      "paper_id": "arxiv-2026-moe-suika",
+      "object_group": "机器学习训练与推理系统",
+      "specific_object": "MoE专家CPU/GPU卸载、量化draft条件压缩、KV增量镜像"
     }
   ],
   "reading_guides": [
@@ -19257,7 +19310,31 @@
           "url": "https://arxiv.org/pdf/2612.39911v1#page=6"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-moe-suika",
+      "primary_object": "机器学习训练与推理系统",
+      "specific_object": "MoE专家CPU/GPU卸载、量化draft条件压缩、KV增量镜像",
+      "conditional_design_advice": "系统图区分压缩对象驻留、临时原生scratch与源权重；两种layout是启动单选，不是每次同时解码。把状态推进图与真实延迟、带宽、容量数据分开。",
+      "this_paper_figure_sequence": "F1动机→F2容量压力→F3组scale统计→F4链路反转→F5系统→F6条件bit表示→F7压缩布局→F8KV mirror→F9–F16实验。",
+      "source_ambiguity_or_scope": "精确版本共16张图；本轮F5/F8设计、F2–F4/F7/F9实验。F1/F6混合型整图只提供原文；余下F10–F16尚未进入图库。lossless指条件sidecar与相匹配的live W4 Q/S可恢复目标原始位模式，不代表draft近似等于target。",
+      "source_examples": [
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2612.32217v1#page=4"
+        },
+        {
+          "figure_id": "F8",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://arxiv.org/pdf/2612.32217v1#page=7"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录146篇论文的571个非实验图示条目（568个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo 共100篇／339条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录147篇论文的573个非实验图示条目（570个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika 共101篇／341条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

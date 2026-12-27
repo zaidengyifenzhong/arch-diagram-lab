@@ -224,3 +224,8 @@
 | HeteroDiLoCo F6：组大小比例和模型规模分面收敛 | 按模型/资源比做分面，保持同指标，标基线缺失、每个配置终点与未运行方法，勿比较不同规模的视觉斜率。 | [HeteroDiLoCo F6](experimental-network-interconnect.md#heterodiloco-f6) |
 | HeteroDiLoCo F7：异步和FedProx两项负结果 | 保留失败曲线，分面明确方法与实验范围；不要把推测机制、不同目标和测量结果混为一谈。 | [HeteroDiLoCo F7](experimental-network-interconnect.md#heterodiloco-f7) |
 | HeteroDiLoCo F8：与F6配对的训练loss | 配对指标重用分面顺序、图例与配置标签，正文解释数学/统计关系；若高度冗余可正文留主要指标、附录保留辅助曲线。 | [HeteroDiLoCo F8](experimental-network-interconnect.md#heterodiloco-f8) |
+| MoE-Suika F2：32GiB设备预算中的逐上下文显存组成 | 固定显存预算用绝对堆叠并标cap，给各组件GiB和离散slot数；容量与实际访问命中分别量化。 | [MoESuika F2](experimental-inference-serving.md#moesuika-f2) |
+| MoE-Suika F3：条件分布与熵的打乱消融 | 并排统计现象和干预消融，写明样本、条件和熵估计；用后续完整payload图核对实现开销。 | [MoESuika F3](experimental-inference-serving.md#moesuika-f3) |
+| MoE-Suika F4：PCIe链路宽度的速度反转与恢复中位延迟 | 用同GPU控制链路及微基准面板解释性能反转，明确各自单位与基线，不把局部加速倍数当全请求。 | [MoESuika F4](experimental-inference-serving.md#moesuika-f4) |
+| MoE-Suika F7：全专家bank序列化位数构成 | 堆叠位数对比序列化格式，注明计量边界、所有元数据与共享先验，另图区分压缩率/传输量/速度。 | [MoESuika F7](experimental-inference-serving.md#moesuika-f7) |
+| MoE-Suika F9：三GPU×三MoE完整请求吞吐 | 九宫格按硬件与模型分面，统一配色、标真实资源预算、聚合公式和每面板最快对照；避免把最大倍数泛化。 | [MoESuika F9](experimental-inference-serving.md#moesuika-f9) |

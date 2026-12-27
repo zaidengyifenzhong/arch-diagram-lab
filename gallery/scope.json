@@ -571,7 +571,9 @@
     "arxiv-2026-snapweave-F8-d7e0c32c8b1d5c28",
     "arxiv-2026-heterogeneous-diloco-F1-34d559e009fe6a36",
     "arxiv-2026-heterogeneous-diloco-F2-a8a83b78e2e27782",
-    "arxiv-2026-heterogeneous-diloco-F3-9044472aba50e6cb"
+    "arxiv-2026-heterogeneous-diloco-F3-9044472aba50e6cb",
+    "arxiv-2026-moe-suika-F5-a5a6bd31d9d10e3b",
+    "arxiv-2026-moe-suika-F8-a3f0a13ab4ad129e"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -610,9 +612,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 146,
-    "entries": 571,
-    "original_figure_entries": 568,
+    "papers": 147,
+    "entries": 573,
+    "original_figure_entries": 570,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1553,6 +1555,14 @@
         1,
         2,
         3
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-moe-suika",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        5,
+        8
       ]
     }
   ]

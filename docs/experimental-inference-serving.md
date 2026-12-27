@@ -458,3 +458,98 @@ Appendix N.3：上下文池不同且random来自sibling campaign；纵轴范围�
 **数据 → 画法：** 把核级与端到端证据分开并标层数与单位，二维阈值图标公式与适用条件；若箭头连接多个配置，说明改变了哪些因素。
 
 </details>
+
+<a id="moesuika-f2"></a>
+## 原图卡：MoE-Suika F2：32GiB设备预算中的逐上下文显存组成
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![4K到32K堆叠GiB，固定W4+trunk、mirror、其他、compact slots](../experimental/assets/arxiv-2026-moe-suika-F2.png)](../experimental/assets/arxiv-2026-moe-suika-F2.png)
+
+**F2，物理 p2，arXiv 2612.32217v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-moe-suika.md#moesuika-f2) · [原文](https://arxiv.org/pdf/2612.32217v1#page=2)。
+
+**先看图：** 总高度都32GiB，是否说明上下文翻倍不增加内存压力？32K的4.88GiB能全缓存专家吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.1：W4+target trunk 18.4GiB固定；32K时11.06→4.88GiB专家池口径含mirror，draft KV独占3.0GiB，剩1.88GiB weight arena约423 slots（4K 2423），只占6144专家6.9%。固定budget展示的是分配/容量约束，不等同实测峰值总显存，更不等同hit rate。
+
+**数据 → 画法：** 固定显存预算用绝对堆叠并标cap，给各组件GiB和离散slot数；容量与实际访问命中分别量化。 对读 [机制图](design-systems-continued.md#case-moe-suika)。
+
+</details>
+
+<a id="moesuika-f3"></a>
+## 原图卡：MoE-Suika F3：条件分布与熵的打乱消融
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![同code Q=12不同scale bin的log2|W|密度及四条件经验熵](../experimental/assets/arxiv-2026-moe-suika-F3.png)](../experimental/assets/arxiv-2026-moe-suika-F3.png)
+
+**F3，物理 p3，arXiv 2612.32217v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-moe-suika.md#moesuika-f3) · [原文](https://arxiv.org/pdf/2612.32217v1#page=3)。
+
+**先看图：** 左密度峰位差是否直接证明压缩包7.81bpw？打乱scale仍保存分布，结果为何回退？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.2：24 sampled Qwen3 experts，固定Q=12，S_b从−8到−7时log2|W|分布转移；右经验熵None10.49、Q8.06、Shuf.S8.05、Q+S7.81 bit/weight。在每个projection内打乱scale bin保持边缘分布但破坏与单个权重的关联。7.81是样本条件熵估计，不是实际序列化率（F7全专家bank 7.82bpw）或吞吐。
+
+**数据 → 画法：** 并排统计现象和干预消融，写明样本、条件和熵估计；用后续完整payload图核对实现开销。 对读 [机制图](design-systems-continued.md#case-moe-suika)。
+
+</details>
+
+<a id="moesuika-f4"></a>
+## 原图卡：MoE-Suika F4：PCIe链路宽度的速度反转与恢复中位延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两链路吞吐，单专家DF11/compact/parallel恢复µs](../experimental/assets/arxiv-2026-moe-suika-F4.png)](../experimental/assets/arxiv-2026-moe-suika-F4.png)
+
+**F4，物理 p3，arXiv 2612.32217v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-moe-suika.md#moesuika-f4) · [原文](https://arxiv.org/pdf/2612.32217v1#page=3)。
+
+**先看图：** compact更省bit是否一定最高吞吐？4.6×具体加速何物？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.3：同RTX5090/Qwen3/32GiB，只改变PCIe Gen4×4 6.65GiB/s和Gen5×16 22.4GiB/s。compact在窄链相对DFloat11 8.8→11.2 tok/s（+27%）而宽链15.7→14.4（−8.5%）；parallel宽链16.9（+7.4%）。右单专家恢复中位47.4→10.3µs=4.6×（DF11 21.5），不是端到端4.6×。miss才付传输，hit也付恢复，二者串行模型仅近似重叠。
+
+**数据 → 画法：** 用同GPU控制链路及微基准面板解释性能反转，明确各自单位与基线，不把局部加速倍数当全请求。 对读 [机制图](design-systems-continued.md#case-moe-suika)。
+
+</details>
+
+<a id="moesuika-f7"></a>
+## 原图卡：MoE-Suika F7：全专家bank序列化位数构成
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四布局每目标权重packet bits及主字段、辅助、escape/meta](../experimental/assets/arxiv-2026-moe-suika-F7.png)](../experimental/assets/arxiv-2026-moe-suika-F7.png)
+
+**F7，物理 p6，arXiv 2612.32217v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-moe-suika.md#moesuika-f7) · [原文](https://arxiv.org/pdf/2612.32217v1#page=6)。
+
+**先看图：** 7.82bpw是否包含已经驻留的W4 predictor？parallel 9.25bpw是否总内存一定更高？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.3：全6144 Qwen3专家；DFloat11 10.81，parallel9.25（8.00主、0.72 center、0.53 escape/meta），code-only compact8.36、conditional compact7.82。单位为sidecar per target weight，不包含已常驻draft、target trunk、KV和scratch；7.82相对10.81少27.7%，尚未计实际miss次数/传输overlap。parallel速度不同，需结合F4与cache capacity。
+
+**数据 → 画法：** 堆叠位数对比序列化格式，注明计量边界、所有元数据与共享先验，另图区分压缩率/传输量/速度。 对读 [机制图](design-systems-continued.md#case-moe-suika)。
+
+</details>
+
+<a id="moesuika-f9"></a>
+## 原图卡：MoE-Suika F9：三GPU×三MoE完整请求吞吐
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![九面板，五基准数据集+aggregate AVG与多baseline](../experimental/assets/arxiv-2026-moe-suika-F9.png)](../experimental/assets/arxiv-2026-moe-suika-F9.png)
+
+**F9，物理 p8，arXiv 2612.32217v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-moe-suika.md#moesuika-f9) · [原文](https://arxiv.org/pdf/2612.32217v1#page=8)。
+
+**先看图：** AVG是否是五个柱子的算术均值？每面板1.07–1.51×是否以同一个baseline为分母？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1–5.2：3个模型×RTX5090/4090/A100，五数据集GK/WT/HE/GP/C4；AVG=所有运行总committed tokens/总request wall time，含prefill+decode，排除加载/warmup，不是5柱简单平均。每面板标签均相对该面板最快baseline，可能不同；Mixtral RTX4090所有方法同一48GiB卡限32607MiB，非所有RTX4090本来32GiB。不同面板纵轴量程不同，不能直接比较柱高。
+
+**数据 → 画法：** 九宫格按硬件与模型分面，统一配色、标真实资源预算、聚合公式和每面板最快对照；避免把最大倍数泛化。 对读 [机制图](design-systems-continued.md#case-moe-suika)。
+
+</details>

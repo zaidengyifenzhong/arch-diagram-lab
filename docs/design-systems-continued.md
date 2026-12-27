@@ -642,3 +642,40 @@ F1机制图描述leader收集完整pseudo-gradient，F2/F3把实验资源配置�
 **选图建议：** 在实验配置图标vendor和组边界而不是只标GPU数；区分跨组可互操作与组内混用。
 
 </details>
+
+<a id="case-moe-suika"></a>
+## 173. MoE-Suika：压缩残差驻留与原生权重恢复的系统边界
+
+[F1动机](https://arxiv.org/pdf/2612.32217v1#page=1)和[F6位域/解码示例](https://arxiv.org/pdf/2612.32217v1#page=5)混合了设计与量化bpw结果，暂留原文链接。F5拆分GPU/CPU边界，F8聚焦KV状态推进；[实验轨](../experimental/credits-arxiv-2026-moe-suika.md)已收录F2–F4/F7/F9，F10–F16后续整理。
+
+### F5：条件专家卸载的CPU/GPU系统架构
+
+[![draft model预测、prefetch/slot管理、CPU sidecar bank、GPU cache/QS/恢复scratch与target](../gallery/assets/arxiv-2026-moe-suika-F5-a5a6bd31d9d10e3b.png)](../gallery/papers/arxiv-2026-moe-suika.md#f5)
+
+*样本外原图 · MoESuika · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-moe-suika.md#f5) · [原文](https://arxiv.org/pdf/2612.32217v1#page=4)*
+
+**先看图：** GPU cache命中是否就能直接用native expert？图中两种CPU bank是不是同时加载到RAM？
+
+<details><summary>核对答案与画法</summary>
+
+§3.1/3.4/§4：W4 draft预测候选；CPU离线构建两种布局，启动依据PCIe、cache slots与restore latency单选并pin一个bank。miss才H2D上传sidecar，hit仍从缓存sidecar与live Q,S恢复native scratch，每次调用都恢复。slot_free在restore完成、mlp_done在MLP读完成，因此两缓冲可不同步复用。lower bandwidth偏compact，高恢复需求偏parallel，具体需F4等数据验证。不是直接共享target MLP权重。
+
+**选图建议：** 按CPU/GPU边界区分常驻draft、传输payload、缓存对象与暂态scratch；把选择策略的条件箭头与数据方向分开。
+
+</details>
+
+### F8：混合精度KV镜像增量同步
+
+[![两轮token位置，target BF16 prefix、新delta与draft FP16 mirror/复用尾段](../gallery/assets/arxiv-2026-moe-suika-F8-a3f0a13ab4ad129e.png)](../gallery/papers/arxiv-2026-moe-suika.md#f8)
+
+*样本外原图 · MoESuika · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-moe-suika.md#f8) · [原文](https://arxiv.org/pdf/2612.32217v1#page=7)*
+
+**先看图：** 每轮是否把整段BF16 KV转换为FP16？虚线tail是不是已经验证提交的token？
+
+<details><summary>核对答案与画法</summary>
+
+§4：target BF16 KV、draft FP16 mirror已预分配（Qwen3 batch1 96KiB/token）；每轮verify只cast/appends m个新committed positions，丢弃拒绝tail，避免整段n_ctx重cast。O(m)指该项同步，不是模型推理复杂度；未提交的可复用tail不等同已提交prefix。横轴token position而非墙钟时间。
+
+**选图建议：** 用前后状态条带标有效前缀、修改区域与可复用空间，箭头注明增量边界；实际显存与耗时另图。
+
+</details>

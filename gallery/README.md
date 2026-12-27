@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**146篇 / 571个非实验图示条目（568个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**147篇 / 573个非实验图示条目（570个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -782,3 +782,8 @@ CPU/GPU处理器与执行构件 · Zen4/Zen5 EPYC的CCX/CCD共享缓存及OpenFO
 机器学习训练与推理系统 · 异构规模GPU集群的DiLoCo局部FSDP、leader同步及模型收敛 · 3张
 
 [![两层local optimizer组、500 steps后外层交换，右侧同步流程框](assets/arxiv-2026-heterogeneous-diloco-F1-34d559e009fe6a36.png)](papers/arxiv-2026-heterogeneous-diloco.md#f1)
+
+## [MoESuika](papers/arxiv-2026-moe-suika.md)
+机器学习训练与推理系统 · MoE专家CPU/GPU卸载、量化draft条件压缩、KV增量镜像 · 2张
+
+[![draft model预测、prefetch/slot管理、CPU sidecar bank、GPU cache/QS/恢复scratch与target](assets/arxiv-2026-moe-suika-F5-a5a6bd31d9d10e3b.png)](papers/arxiv-2026-moe-suika.md#f5)

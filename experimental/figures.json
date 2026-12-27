@@ -16435,6 +16435,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "附录A明确对应F6的同批训练loss。常见困惑度是exp(cross entropy)（如8:1终点2.78对应约16.1；四舍五入、采样口径使不必精确等于表），是相关质量度量而非独立运行。150M多数终点2.39，分辨率不足以证明相同；同F6基线仅40M 8:1，LR+ML 150M未运行。F6/F8均按step，不说明时间/资源开销。"
+    },
+    {
+      "id": "arxiv-2026-moe-suika-f2",
+      "source_id": "arxiv-2026-moe-suika",
+      "figure": "F2",
+      "physical_page": 2,
+      "asset": "assets/arxiv-2026-moe-suika-F2.png",
+      "sha256": "19ce7a487f8a7ef0e36c7002b5c0ff53f554aac7e5f8d87e2b6627c5525b3d8d",
+      "width": 1434,
+      "height": 948,
+      "crop_box_pdf_points": [
+        320,
+        72,
+        559,
+        230
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.1：W4+target trunk 18.4GiB固定；32K时11.06→4.88GiB专家池口径含mirror，draft KV独占3.0GiB，剩1.88GiB weight arena约423 slots（4K 2423），只占6144专家6.9%。固定budget展示的是分配/容量约束，不等同实测峰值总显存，更不等同hit rate。"
+    },
+    {
+      "id": "arxiv-2026-moe-suika-f3",
+      "source_id": "arxiv-2026-moe-suika",
+      "figure": "F3",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-moe-suika-F3.png",
+      "sha256": "f4c15deb7e2f6a3a782faca97d127d6c76815e7803589b511eef99c4a3cd37cf",
+      "width": 1446,
+      "height": 504,
+      "crop_box_pdf_points": [
+        318,
+        72,
+        559,
+        156
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.2：24 sampled Qwen3 experts，固定Q=12，S_b从−8到−7时log2|W|分布转移；右经验熵None10.49、Q8.06、Shuf.S8.05、Q+S7.81 bit/weight。在每个projection内打乱scale bin保持边缘分布但破坏与单个权重的关联。7.81是样本条件熵估计，不是实际序列化率（F7全专家bank 7.82bpw）或吞吐。"
+    },
+    {
+      "id": "arxiv-2026-moe-suika-f4",
+      "source_id": "arxiv-2026-moe-suika",
+      "figure": "F4",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-moe-suika-F4.png",
+      "sha256": "8f87b6b1440ce8f1035305452cc94da82a45f570553f7185f2544b40f48ab41c",
+      "width": 1446,
+      "height": 714,
+      "crop_box_pdf_points": [
+        318,
+        211,
+        559,
+        330
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.3：同RTX5090/Qwen3/32GiB，只改变PCIe Gen4×4 6.65GiB/s和Gen5×16 22.4GiB/s。compact在窄链相对DFloat11 8.8→11.2 tok/s（+27%）而宽链15.7→14.4（−8.5%）；parallel宽链16.9（+7.4%）。右单专家恢复中位47.4→10.3µs=4.6×（DF11 21.5），不是端到端4.6×。miss才付传输，hit也付恢复，二者串行模型仅近似重叠。"
+    },
+    {
+      "id": "arxiv-2026-moe-suika-f7",
+      "source_id": "arxiv-2026-moe-suika",
+      "figure": "F7",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-moe-suika-F7.png",
+      "sha256": "cdb9ec7e53c0e8fa3d8b045eadf65aed694db711e75a2d489c51bc17c6f9fba4",
+      "width": 1446,
+      "height": 510,
+      "crop_box_pdf_points": [
+        54,
+        336,
+        295,
+        421
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.3：全6144 Qwen3专家；DFloat11 10.81，parallel9.25（8.00主、0.72 center、0.53 escape/meta），code-only compact8.36、conditional compact7.82。单位为sidecar per target weight，不包含已常驻draft、target trunk、KV和scratch；7.82相对10.81少27.7%，尚未计实际miss次数/传输overlap。parallel速度不同，需结合F4与cache capacity。"
+    },
+    {
+      "id": "arxiv-2026-moe-suika-f9",
+      "source_id": "arxiv-2026-moe-suika",
+      "figure": "F9",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-moe-suika-F9.png",
+      "sha256": "18ecf743f49920d12244b7e097b5930070790e3c214f2101ca4241cfd27af23d",
+      "width": 3036,
+      "height": 1548,
+      "crop_box_pdf_points": [
+        53,
+        71,
+        559,
+        329
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1–5.2：3个模型×RTX5090/4090/A100，五数据集GK/WT/HE/GP/C4；AVG=所有运行总committed tokens/总request wall time，含prefill+decode，排除加载/warmup，不是5柱简单平均。每面板标签均相对该面板最快baseline，可能不同；Mixtral RTX4090所有方法同一48GiB卡限32607MiB，非所有RTX4090本来32GiB。不同面板纵轴量程不同，不能直接比较柱高。"
     }
   ],
   "sources": {
@@ -19188,6 +19283,26 @@
       "bytes": 1137639,
       "sha256": "034c91b494ceabf03c2eb0732cfac557822bc66b5b74f58a5d822e8499f7b2f3",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. All eight numbered diagrams and captions inspected; no separate third-party attribution identified.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-moe-suika": {
+      "title": "MoE-Suika: Reusing Quantized Draft Weights for Lossless MoE Expert Offloading",
+      "authors": [
+        "Peirui Liu",
+        "Jiacheng Liu",
+        "Han Yang",
+        "Haozhe Wei",
+        "Wenfeng Wang",
+        "Xiaofeng Hou"
+      ],
+      "version": "arXiv 2612.32217v1",
+      "doi": "10.48550/arXiv.2612.32217",
+      "url": "https://arxiv.org/pdf/2612.32217v1",
+      "bytes": 1248224,
+      "sha256": "75298c91ae9959e1ad3f88cfbab6879d5982a83285448f5352fdd8ceed3e5a5f",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F2–F5,F7–F9 reviewed; F1/F6 mixed kept source-only and F10–F16 pending.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
