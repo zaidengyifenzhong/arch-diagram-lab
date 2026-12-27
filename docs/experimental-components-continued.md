@@ -1065,3 +1065,22 @@ F16 是链路遍历次数相对 RR 的几何均值，不是吞吐或能量；同
 **数据 → 画法：** 资源扫描与需求扫描分面，明确固定条件；画同延迟目标的资源需求时应同时提供实际资源数、服务模型规模和成功率。 对读同版[checkpoint加载F2](../gallery/papers/arxiv-2024-serverlessllm.md#f2)、[迁移F4](../gallery/papers/arxiv-2024-serverlessllm.md#f4)及[调度器F5](../gallery/papers/arxiv-2024-serverlessllm.md#f5)（已收录原图，附署名许可）。
 
 </details>
+
+<a id="shine-f3"></a>
+## 原图卡：SHINE F3：不同射频供能下的运行计划构成
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PAMAP2与KTH的Strong/Weak四条100%堆叠横条，纹理编码High、Medium、Low、Minimal](../experimental/assets/arxiv-2026-shine-F3.png)](../experimental/assets/arxiv-2026-shine-F3.png)
+
+**F3，物理 p3，arXiv 2612.35729v1，样本外预印本，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-shine.md#shine-f3) · [原文](https://arxiv.org/pdf/2612.35729v1#page=3)。
+
+**先看图：** Weak RF中81%或82%的Minimal，是否等于81%或82%采样完整率或预测准确率？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III-B：分母是对应工作负载和RF条件下的输入数量，统计SHINE选择四种计划的份额；并非采集样本比、预测准确率、能量份额。Weak下Minimal分别81%和82%；表I中PAMAP2计划同时改变采样率、长度、HDC维数，KTH固定全clip长度改变帧率和维数；表II计划输入完成率以每个所选计划的预定样本为分母，SHINE的79.07%/63.58%不等于相对High的样本保留比例。实验是10ms步进事件模拟，三小时RF轨迹测量校准但半合成，6折与独立测试集，不是实机部署。
+
+**数据 → 画法：** 组成比较用共基线100%堆叠、纹理和行内标签，注明每行分母与类别互斥；另一张表报告计划内完成率及发布后准确率，避免混淆。 对读 [机制图](design-systems-continued-2.md#case-shine)。
+
+</details>

@@ -14386,6 +14386,32 @@
       "alt_text": "四列parent、conv lane、GroupNorm lane、stitched；颜色owner、粗边changed blocks",
       "source_note": "§6.5：颜色表示代码域归属，粗框表示实际修改。只改自有pieces的lane按片段合并，灰色shared buffers及define保留parent；若lane修改共享code则特殊处理，另一lane改动应用到base，超过本lane变更两倍的冲突diff拒绝；合并后照新candidate重新benchmark和judge。两局部winner可能因交互而组合失败；图是代码所有权与编辑范围，不是不同硬件执行周期。",
       "paper_notice": "精确2026 arXiv v1；3张设计、3张实验全部归档。§8.7为12月22日中期数据，未从存储重新计算，最高观测速度选择非主协议paired verdict；002及006违反§3规则，原图标注保留。"
+    },
+    {
+      "id": "arxiv-2026-shine-F2-146d5d615dda03c9",
+      "asset": "assets/arxiv-2026-shine-F2-146d5d615dda03c9.png",
+      "paper_id": "arxiv-2026-shine",
+      "paper_short": "SHINE",
+      "paper_title": "We Can't Checkpoint the World: Stream-Aware Hyperdimensional Inference for Intermittent Computing",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "能量受限的执行状态机与恢复条件",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 1542,
+      "height": 1002,
+      "source_url": "https://arxiv.org/pdf/2612.35729v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.35729v1#page=2",
+      "source_version": "arXiv 2612.35729v1",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Ali Shafiee Sarvestani、Sepehr Tabrizchi、Hong Ding、Arman Roohi. We Can't Checkpoint the World: Stream-Aware Hyperdimensional Inference for Intermittent Computing. arXiv 2612.35729v1. DOI: https://doi.org/10.48550/arXiv.2612.35729. Source: https://arxiv.org/pdf/2612.35729v1. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/; exact version page https://arxiv.org/abs/2612.35729v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied. Noncommercial use only; adaptations shared under CC BY-NC-SA 4.0.",
+      "alt_text": "正常选择、输入采集、块级HDC搜索、发布或临时推理；低能量、检查点、待机、断电和唤醒的不同颜色路径",
+      "source_note": "§II-B–D：每输入开始按可用电容能量比例选择计划且中途固定；F2中的HDC搜索按256维原子块推进，d≥dmin可由置信度早停，低能量可发布临时结果；只有脏状态投入有用能量Eprog≥βEckpt时才提交，新预测绕过门槛。若不足下一任务能量进入Standby；掉电后电压达Vresume恢复最新检查点，但错过样本永远丢失，窗口过期不恢复采集；若新观察改变特征，搜索从d=0重启。箭头为条件状态迁移不是等时间执行路径。",
+      "paper_notice": "精确v1为CC BY-NC-SA 4.0，仅非商业；F1含小图标保留原文链接。F2及F3图示与图注未见单独第三方署名。实验为事件驱动模拟，RF轨迹为测量校准的半合成输入，非完整实机测量。",
+      "reuse_notice": "仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     }
   ],
   "paper_objects": [
@@ -15218,6 +15244,11 @@
       "paper_id": "arxiv-2026-lightspeed",
       "object_group": "程序与网络分析、测试、追踪工具",
       "specific_object": "CUDA kernel 搜索优化器、配对测量验收和代码域合并"
+    },
+    {
+      "paper_id": "arxiv-2026-shine",
+      "object_group": "运行时与调度系统",
+      "specific_object": "RF能量采集、间歇供电下传感流与HDC推理运行时"
     }
   ],
   "reading_guides": [
@@ -21262,7 +21293,24 @@
           "url": "https://arxiv.org/pdf/2612.37458v1#page=10"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-shine",
+      "primary_object": "运行时与调度系统",
+      "specific_object": "RF能量采集、间歇供电下传感流与HDC推理运行时",
+      "conditional_design_advice": "先区分物理输入时间与可恢复程序状态；把电压恢复、进展阈值、任务能量及输入窗口过期作为不同条件。",
+      "this_paper_figure_sequence": "F1电源与传感节点边界（仅原文）→F2状态机→F3按输入选择计划比例→Table II发布率、发布准确率、计划输入完成率、掉电等。",
+      "source_ambiguity_or_scope": "精确v1为CC BY-NC-SA 4.0，仅非商业；F1含小图标保留原文链接。F2及F3图示与图注未见单独第三方署名。实验为事件驱动模拟，RF轨迹为测量校准的半合成输入，非完整实机测量。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            2
+          ],
+          "url": "https://arxiv.org/pdf/2612.35729v1#page=2"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录166篇论文的626个非实验图示条目（623个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed 共120篇／394条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录167篇论文的627个非实验图示条目（624个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE 共121篇／395条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

@@ -352,3 +352,4 @@
 | Lightspeed F4：最佳seed与六小时search末期的速度对照 | 种子与最终用配对点/连线体现改进来源，直接标未满足评价协议的点并给排除口径；别用聚合优势掩盖具体失效。 | [Lightspeed F4](experimental-specialized-performance-continued.md#lightspeed-f4) |
 | Lightspeed F5：搜索进展占六小时最终速度的比例 | 时间进展图标各轨迹归一化的经验终点、统计聚合和未结束/失败情况；不要把达到最终速度比例与提升量占比混用。 | [Lightspeed F5](experimental-specialized-performance-continued.md#lightspeed-f5) |
 | Lightspeed F6：六小时和较早50分钟批次比较 | 历史批次对比展示全部正负结果，但在图旁注明环境与protocol变化、缺失项目和违规样本；若要因果预算实验应同基线、时钟、seed条件与配对测量。 | [Lightspeed F6](experimental-specialized-performance-continued.md#lightspeed-f6) |
+| SHINE F3：不同射频供能下的运行计划构成 | 组成比较用共基线100%堆叠、纹理和行内标签，注明每行分母与类别互斥；另一张表报告计划内完成率及发布后准确率，避免混淆。 | [SHINE F3](experimental-components-continued.md#shine-f3) |

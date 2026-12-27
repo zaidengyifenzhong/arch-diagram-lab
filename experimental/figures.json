@@ -18867,6 +18867,26 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "附录D及§8.7：13共同问题，早批次不含002、未固定clock且独立reference timings；六小时批次固定clock，13问题geomean约+10%，004−3%且损失156min；作者明确几个百分点差异不可靠。006+39%受最终kernel改变device-wide persistent L2 limit且未恢复影响，违反主协议。不是同环境复现或单变量预算扫描，不能用柱高推可靠优化率。"
+    },
+    {
+      "id": "arxiv-2026-shine-f3",
+      "source_id": "arxiv-2026-shine",
+      "figure": "F3",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-shine-F3.png",
+      "sha256": "2dea26cf9042453e4a2c3c781a5355346c502f58187f4d0e3dcd24ddcb0da5a1",
+      "width": 1500,
+      "height": 522,
+      "crop_box_pdf_points": [
+        312,
+        54,
+        562,
+        141
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§III-B：分母是对应工作负载和RF条件下的输入数量，统计SHINE选择四种计划的份额；并非采集样本比、预测准确率、能量份额。Weak下Minimal分别81%和82%；表I中PAMAP2计划同时改变采样率、长度、HDC维数，KTH固定全clip长度改变帧率和维数；表II计划输入完成率以每个所选计划的预定样本为分母，SHINE的79.07%/63.58%不等于相对High的样本保留比例。实验是10ms步进事件模拟，三小时RF轨迹测量校准但半合成，6折与独立测试集，不是实机部署。"
     }
   ],
   "sources": {
@@ -21970,6 +21990,26 @@
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-shine": {
+      "title": "We Can't Checkpoint the World: Stream-Aware Hyperdimensional Inference for Intermittent Computing",
+      "authors": [
+        "Ali Shafiee Sarvestani",
+        "Sepehr Tabrizchi",
+        "Hong Ding",
+        "Arman Roohi"
+      ],
+      "version": "arXiv 2612.35729v1",
+      "doi": "10.48550/arXiv.2612.35729",
+      "url": "https://arxiv.org/pdf/2612.35729v1",
+      "bytes": 721392,
+      "sha256": "c4c5bfc13bed3cea68db042d8ca59431ca15f2f7abbded0efd715f71b31e752b",
+      "license_evidence": "Exact arXiv v1 abstract declares CC BY-NC-SA 4.0, noncommercial and share alike. F3 and caption inspected without separate third-party attribution. F1 contains small icons; source link only.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_evidence_url": "https://arxiv.org/abs/2612.35729v1"
     }
   }
 }
