@@ -58,3 +58,9 @@
 | Sandglass F15：同策略通用transport开销与进程退出后的恢复 | 在同policy对照里画保护指标、背景成本与异常后的时间响应三联，归一分母和事件时刻分开，说明lease作用及未支持的恢复断言。 | [Sandglass F15](experimental-inference-serving-continued.md#sandglass-f15) |
 | Sandglass F16：强制检查粒度对各GEMM耗时的开销 | 每个kernel族与形状用同一1×基线的小倍图，独立参考实现用水平线但明确分母，显示细粒度检查的实际成本。 | [Sandglass F16](experimental-inference-serving-continued.md#sandglass-f16) |
 | Sandglass F17：约束开销下的kernel控制覆盖和每kernel代价 | 对适用性用运行时间加权的100%组成图，与每kernel额外开销和门槛并列；区分覆盖率、性能与硬件占用，不按kernel个数偷换分母。 | [Sandglass F17](experimental-inference-serving-continued.md#sandglass-f17) |
+| OPSStencil F3：在线探索与最优形状重放的执行序列 | 用相同横纵轴三行画baseline、explore和replay，让探索开销及收敛可见；标候选数、截断/最大值，区分单kernel与端到端。 | [OPSStencil F3](experimental-hpc-energy.md#opsstencil-f3) |
+| OPSStencil F4：应用×GPU最佳重放speedup矩阵 | 硬件×应用用热力矩阵，并在格内保留数值/缺值标记，明确是best/median还是分布、筛选输入规模与归一分母；另报告失败比例避免best-case bias。 | [OPSStencil F4](experimental-hpc-energy.md#opsstencil-f4) |
+| OPSStencil F5：三种MPI域划分几何与不同应用的加速 | 空间划分产生局部输入形状变化时，用同一全域画切分几何与local尺寸，在各列附实验结果并标两层分母；分类实验，不当纯架构示意。 | [OPSStencil F5](experimental-hpc-energy.md#opsstencil-f5) |
+| OPSStencil F6：规模与候选分解双分面性能矩阵 | 用两维矩阵同时标配置+指标，明确候选排名随列变化、规模协议及两层baseline；缺值透明，不能把每列最佳当一个可部署固定方案。 | [OPSStencil F6](experimental-hpc-energy.md#opsstencil-f6) |
+| OPSStencil F7：跨节点与节点内halo数据量及通信时间反例 | 将通信量按实际路径分组，两条独立系列加标签显示总量相对变化，另列时间；明确映射与估计，保留不同应用反例，别把总字节当传输时长。 | [OPSStencil F7](experimental-hpc-energy.md#opsstencil-f7) |
+| OPSStencil F8：kernel柱与halo内部构成的并列分解 | 将单一kernel柱与halo堆叠紧贴，同列写配置、时间和字节单位；与前图按配置ID对读，并报告未计时wall-time成分，避免把局部计时器相加当总运行时间。 | [OPSStencil F8](experimental-hpc-energy.md#opsstencil-f8) |

@@ -361,3 +361,40 @@ F1/F8抽象机架级资源和router/directory，F12/F14解释复用边界、权�
 **选图建议：** 保持相同SM和tile编号、相同前景到达时刻，三行对照边界及遗弃恢复箭头；说明重计算与恢复条件，不把示意宽度当精确延迟。
 
 </details>
+
+<a id="case-opsstencil"></a>
+## 198. OPSStencil：从源代码到GPU launch，再到MPI边界通信的两层选择
+
+F1将源程序、后端代码和运行时block shape选择区别；F2固定一次MPI域划分，与每次loop的halo交换/kernel计时建立边界。对读[实验F3–F8](../experimental/credits-arxiv-2026-ops-stencil.md)，理解为什么在线搜索与重放不同、改变域划分也改变本地kernel。F5含几何示意和实测速度，归实验轨而非纯机制。
+
+### F1：DSL源程序到并行后端与GPU launch选择流程
+
+[![Fortran/C/C++、共同Loop表示、三类代码生成模板、conventional compiler、二进制、MPI decomposition、OPS runtime selector三模式](../gallery/assets/arxiv-2026-ops-stencil-F1-5a646573b1a27e7f.png)](../gallery/papers/arxiv-2026-ops-stencil.md#f1)
+
+*样本外原图 · OPSStencil · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-ops-stencil.md#f1) · [原文](https://arxiv.org/pdf/2612.33690v1#page=5)*
+
+**先看图：** 图中MPI分解是否是每个kernel重新选择？Mode 1的探测是否会让用户kernel编译出新的计算语义？
+
+<details><summary>核对答案与画法</summary>
+
+§3.1–3.4/§4：源程序经parser形成loop表示，模板生成各语言/backend并编译为平台binary；本工作在既有GPU wrapper launch前插入block shape selector。MPI_Dims_create给初始域划分，决定本地range R；block B选后按ceil(R/B)逐维算grid，仍调用原kernel。Mode 0默认32×4×1；Mode 1每次调用测一个合法candidate；Mode 2按kernel、GPU/backend、维数及local range键取历史最佳，无匹配回退默认。三模式是可选执行路径，非每次顺序跑三遍；不改变数据模型、user kernel或ops_par_loop。
+
+**选图建议：** 用颜色/边界区分编译模板、产物与运行时，图的三种模式标互斥选择；明确域划分与block shape不同层级。
+
+</details>
+
+### F2：一次MPI域划分与每loop的halo-计算流程和时间口径
+
+[![MPI decomposition虚线框once、application、gather、sendrecv、scatter、kernel及halo exchange/kernel两组括号](../gallery/assets/arxiv-2026-ops-stencil-F2-1e31926436cdbeec.png)](../gallery/papers/arxiv-2026-ops-stencil.md#f2)
+
+*样本外原图 · OPSStencil · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-ops-stencil.md#f2) · [原文](https://arxiv.org/pdf/2612.33690v1#page=7)*
+
+**先看图：** MPI decomposition是否每个loop都计入halo time？sendrecv是否只表示跨节点NIC传输？
+
+<details><summary>核对答案与画法</summary>
+
+§3.3/§5.1：启动时ops_partition、MPI_Cart_create只一次，loop请求邻域时pack(gather)、MPI_Isend/Irecv与Waitall(sendrecv)、unpack(scatter)，随后GPU kernel。邻居同节点也可走内存传输，sendrecv不仅NIC；halo时间含三阶段；kernel time单列，不等于端到端wall time。图为逻辑阶段不是实测时间长度。每rank日志累加方向字节和时间；后续F7按rank/node映射拆通信量，不能按同一比例拆transfer time。
+
+**选图建议：** 流程图可直接服务评价，给每阶段真实函数、括号画清计时归属，一次性与重复操作分开；留出阶段外开销，避免把两计时器当完整wall time。
+
+</details>

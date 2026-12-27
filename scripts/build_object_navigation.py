@@ -91,6 +91,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'arxiv-2026-kan-tables': '矩阵与张量计算内核',
     'arxiv-2026-starinfer': '机器学习训练与推理系统',
     'arxiv-2026-sandglass': '运行时与调度系统',
+    'arxiv-2026-ops-stencil': '运行时与调度系统',
     'arxiv-2026-decompresso': '专用加速器与可重构/存内计算平台',
     'arxiv-2026-amisim': '模拟器与仿真平台',
     'arxiv-2026-sbox': '内存保护与资源隔离构件',

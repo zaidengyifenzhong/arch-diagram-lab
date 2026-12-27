@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 160 篇、1050 张实验原图：其中固定样本论文 40 篇／300 张，样本外 120 篇／750 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百六十份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 161 篇、1056 张实验原图：其中固定样本论文 40 篇／300 张，样本外 121 篇／756 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百六十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -172,6 +172,7 @@
 | [KAN Tables for Firmware: When to Replace Lookup Tables of Physics Models](credits-arxiv-2026-kan-tables.md) | 5 |
 | [StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains](credits-arxiv-2026-starinfer.md) | 24 |
 | [Sandglass: One Narrow Waist, Many GPU Sharing Policies](credits-arxiv-2026-sandglass.md) | 11 |
+| [Why Autotuning Matters: Exploring GPU Thread Block Sizes and MPI Domain Decomposition for Stencil Applications Using OPS](credits-arxiv-2026-ops-stencil.md) | 6 |
 
 ## 图号索引（兼容原有链接）
 

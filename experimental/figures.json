@@ -20006,6 +20006,120 @@
       "license": "CC-BY-NC-SA-4.0",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "review": "§6.6/F17：10%是per-kernel overhead预算，(a)每工作负载GPU执行时间分母，分类L2 in-tile、L1 tile、L0 kernel、Closed、Other，不是kernel数量或100%物理GPU utilization。P+G在prefill替换linear layers为cooperative GEMM，使fine control覆盖86–93% prefill GPU时间，总GPU执行时间变化最多3%；auto rewrite在vLLM prefill和long-context decode仅34–50%。(b)独立kernel类别P/D的控制开销，Norm等可能高于预算；选较粗粒度或保留原执行路径，而非承诺全kernel支持。"
+    },
+    {
+      "id": "arxiv-2026-ops-stencil-f3",
+      "source_id": "arxiv-2026-ops-stencil",
+      "figure": "F3",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-ops-stencil-F3.png",
+      "sha256": "c25e221e99f9d9964cf654c8f2f698b7cba46d3d407cdfcb4b16ba33199ac092",
+      "width": 1476,
+      "height": 942,
+      "crop_box_pdf_points": [
+        185,
+        72,
+        431,
+        229
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4/§5/F3：A100、400×300×225网格。Mode0默认32×4×1；Mode1依调用次序测试173形状直到挑16×1×8（4.63ms），Mode2直接重放；纵轴20ms截断，最慢candidate 74.9ms，尖峰并非真实最大值。横轴为kernel invocation采样顺序非秒，固定kernel时间不是整个应用wall time；重放刻意剔除在线探索成本。单GPU配置五次取wall-time中位；单次profile图无需据此判断所有阶段。"
+    },
+    {
+      "id": "arxiv-2026-ops-stencil-f4",
+      "source_id": "arxiv-2026-ops-stencil",
+      "figure": "F4",
+      "physical_page": 14,
+      "asset": "assets/arxiv-2026-ops-stencil-F4.png",
+      "sha256": "0cfbb135011fe5204182019c0c26332dcd1260ff44f25baec4fe57425fbb5391",
+      "width": 2160,
+      "height": 1170,
+      "crop_box_pdf_points": [
+        132,
+        73,
+        492,
+        268
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1/F4：每app/GPU pair从约27M cell的多个已评输入选最高观察到的Mode2/Mode0加速，SENGA2例外16.8M；加速比为Tdefault/Tprecomputed（重放wall time为分母），并非GPU间绝对性能、平均或同样input geometry。LAPL2D H100 2.20×，13/38 pair收益≤10%；全995 cases才有923改善、72退化，图不表达分布；灰--为缺少结果，不填0或推断硬件不支持。"
+    },
+    {
+      "id": "arxiv-2026-ops-stencil-f5",
+      "source_id": "arxiv-2026-ops-stencil",
+      "figure": "F5",
+      "physical_page": 17,
+      "asset": "assets/arxiv-2026-ops-stencil-F5.png",
+      "sha256": "0d75e0b9e14b33aea2b15e409f10dd916a36402688c632c445dd26d98131d3ef",
+      "width": 2250,
+      "height": 726,
+      "crop_box_pdf_points": [
+        98,
+        72,
+        473,
+        193
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.5/F5：20 nodes、160 GCD、1440³ cells，三个划分factor product均160；local block分别180×288×360、360×36×1440、288×180×360。所有case用tuned block replay；底部1.37×等是相对默认域划分+默认block的baseline，+7%等是相对默认域划分但已调block的变化；默认列speedup只来自block tuning。CL3D偏向4×40×1，SENGA2/TGV-SN偏向5×8×4。此图是几何+实测混合整图，非真实硬件物理分布或scale-up等比例图；不从立方体体积推断速度。"
+    },
+    {
+      "id": "arxiv-2026-ops-stencil-f6",
+      "source_id": "arxiv-2026-ops-stencil",
+      "figure": "F6",
+      "physical_page": 17,
+      "asset": "assets/arxiv-2026-ops-stencil-F6.png",
+      "sha256": "b776378ad4ab25058f3e5e5355b79929b5834c9eb40549e70eef516c8a8a9e94",
+      "width": 2238,
+      "height": 732,
+      "crop_box_pdf_points": [
+        101,
+        380,
+        474,
+        502
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6/§7.5/F6：每格特定node/app candidate采用precomputed block，均相对该任务默认域+默认block的wall time；Alternative #1–3按各条件最快排序，不是全局同一方案。左2–40node全局网格由1008³增至2720³，右固定1440³；非固定问题strong scaling，左右20node输入不能仅凭相同节点数硬配对。用同列Alt1/default(tuned)可区分额外decomposition收益，文中3–13%（左）及7–10%（右）；缺项--不为0或失败结论。多GPU每次只运行1次，微小差别不解释。"
+    },
+    {
+      "id": "arxiv-2026-ops-stencil-f7",
+      "source_id": "arxiv-2026-ops-stencil",
+      "figure": "F7",
+      "physical_page": 19,
+      "asset": "assets/arxiv-2026-ops-stencil-F7.png",
+      "sha256": "0dd13bdba47a9ba3e7a4abc00fa304a8d84dc798743c330d113a73b51908c4d8",
+      "width": 1806,
+      "height": 1440,
+      "crop_box_pdf_points": [
+        134,
+        73,
+        435,
+        313
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1/§7.5/F7，LUMI20nodes/160 GCD、1440³ replay。字节是每rank send量的rank均值，GB=10^9 bytes；根据Cartesian邻居及每node8 rank placement分类，mixed方向的单一字节计数在两类均分为估计，不能同法分time（同一个MPI_Waitall）。CL3D 4×40×1总455 vs150 GB，节点内54→377、节点间96→78，halo time44.7 vs47.8s；SENGA2节点间近195–209但节点内膨胀使time增加。类别按节点内量排序，非连续参数轴；每配置单次，4×40×1未展示后两应用，不宣称适用所有系统。"
+    },
+    {
+      "id": "arxiv-2026-ops-stencil-f8",
+      "source_id": "arxiv-2026-ops-stencil",
+      "figure": "F8",
+      "physical_page": 20,
+      "asset": "assets/arxiv-2026-ops-stencil-F8.png",
+      "sha256": "6388ef713d5437611ba40868d421e8587f99c7273eea7570dd22df966656deb0",
+      "width": 2334,
+      "height": 2082,
+      "crop_box_pdf_points": [
+        121,
+        73,
+        510,
+        420
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1/§7.5/F8：同20 nodes/160 GCD、1440³ replay，灰柱kernel单独、halo柱为每rank halo时间成分，标签还给每rank send GB；与F7按三因子标签配对而非位置（F7按intra量排序）。最佳划分SENGA2 5×8×4 kernel少23.0s、halo少4.9s；TGV-SN少2.9/2.3s；CL3D 4×40×1少7.0/3.1s，但wall-time总收益15.9s中5.8s在两计时器之外。MPI sendrecv不区分节点内外时间，相关性推断非直接测量；y轴范围各自不同，每decomp单次，1–2%差异勿解释。"
     }
   ],
   "sources": {
@@ -23226,6 +23340,22 @@
       "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "license_evidence_url": "https://arxiv.org/abs/2612.31910v1"
+    },
+    "arxiv-2026-ops-stencil": {
+      "title": "Why Autotuning Matters: Exploring GPU Thread Block Sizes and MPI Domain Decomposition for Stencil Applications Using OPS",
+      "authors": [
+        "Kevin Antonio Nava Garcia",
+        "Istvan Zoltan Reguly"
+      ],
+      "version": "arXiv 2612.33690v1",
+      "doi": "10.48550/arXiv.2612.33690",
+      "url": "https://arxiv.org/pdf/2612.33690v1",
+      "bytes": 1065610,
+      "sha256": "2db74bb87a8f8692ad4786bd47838d8a347943c84288d59d2b717ea154f06983",
+      "license_evidence": "Exact arXiv 2612.33690v1 abstract declares CC BY 4.0. Figures 1–8 and corresponding captions inspected; no separate third-party attribution or license exclusion identified.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
 }

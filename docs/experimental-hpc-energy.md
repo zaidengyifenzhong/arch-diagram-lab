@@ -612,3 +612,117 @@
 **数据 → 画法：** 热图数值＋固定色标适合展示相对敏感性，标归一轴、置换协议、误差目标及非因果；跨设备功率先匹配传感边界。 对读 [机制图](design-specialized-continued.md#case-epyc-power)。
 
 </details>
+
+<a id="opsstencil-f3"></a>
+## 原图卡：OPSStencil F3：在线探索与最优形状重放的执行序列
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![TGV-SN kernel ID23三模式时间ms，横轴sample order，Mode1波动后稳定、Mode2重放最佳](../experimental/assets/arxiv-2026-ops-stencil-F3.png)](../experimental/assets/arxiv-2026-ops-stencil-F3.png)
+
+**F3，物理 p10，arXiv 2612.33690v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ops-stencil.md#opsstencil-f3) · [原文](https://arxiv.org/pdf/2612.33690v1#page=10)。
+
+**先看图：** Mode1在稳定期的4.63ms是否代表整个应用加速？图中最高点真是20ms？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4/§5/F3：A100、400×300×225网格。Mode0默认32×4×1；Mode1依调用次序测试173形状直到挑16×1×8（4.63ms），Mode2直接重放；纵轴20ms截断，最慢candidate 74.9ms，尖峰并非真实最大值。横轴为kernel invocation采样顺序非秒，固定kernel时间不是整个应用wall time；重放刻意剔除在线探索成本。单GPU配置五次取wall-time中位；单次profile图无需据此判断所有阶段。
+
+**数据 → 画法：** 用相同横纵轴三行画baseline、explore和replay，让探索开销及收敛可见；标候选数、截断/最大值，区分单kernel与端到端。 对读 [机制图](design-systems-continued-2.md#case-opsstencil)。
+
+</details>
+
+<a id="opsstencil-f4"></a>
+## 原图卡：OPSStencil F4：应用×GPU最佳重放speedup矩阵
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![八应用五GPU，单元数值与渐变色，缺测--，最佳近27M cells](../experimental/assets/arxiv-2026-ops-stencil-F4.png)](../experimental/assets/arxiv-2026-ops-stencil-F4.png)
+
+**F4，物理 p14，arXiv 2612.33690v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ops-stencil.md#opsstencil-f4) · [原文](https://arxiv.org/pdf/2612.33690v1#page=14)。
+
+**先看图：** 2.20×是否是H100所有输入/程序的平均speedup？灰色--是否为0或不支持该应用？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1/F4：每app/GPU pair从约27M cell的多个已评输入选最高观察到的Mode2/Mode0加速，SENGA2例外16.8M；加速比为Tdefault/Tprecomputed（重放wall time为分母），并非GPU间绝对性能、平均或同样input geometry。LAPL2D H100 2.20×，13/38 pair收益≤10%；全995 cases才有923改善、72退化，图不表达分布；灰--为缺少结果，不填0或推断硬件不支持。
+
+**数据 → 画法：** 硬件×应用用热力矩阵，并在格内保留数值/缺值标记，明确是best/median还是分布、筛选输入规模与归一分母；另报告失败比例避免best-case bias。 对读 [机制图](design-systems-continued-2.md#case-opsstencil)。
+
+</details>
+
+<a id="opsstencil-f5"></a>
+## 原图卡：OPSStencil F5：三种MPI域划分几何与不同应用的加速
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三个同样全局网格的划分8×5×4、4×40×1、5×8×4，每Local block子域size和三应用speedup/变化](../experimental/assets/arxiv-2026-ops-stencil-F5.png)](../experimental/assets/arxiv-2026-ops-stencil-F5.png)
+
+**F5，物理 p17，arXiv 2612.33690v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ops-stencil.md#opsstencil-f5) · [原文](https://arxiv.org/pdf/2612.33690v1#page=17)。
+
+**先看图：** 4×40×1是否表示40个GPU，为什么TGV-SN和CL3D的最佳划分不一样？+7%与1.37×用同一分母吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.5/F5：20 nodes、160 GCD、1440³ cells，三个划分factor product均160；local block分别180×288×360、360×36×1440、288×180×360。所有case用tuned block replay；底部1.37×等是相对默认域划分+默认block的baseline，+7%等是相对默认域划分但已调block的变化；默认列speedup只来自block tuning。CL3D偏向4×40×1，SENGA2/TGV-SN偏向5×8×4。此图是几何+实测混合整图，非真实硬件物理分布或scale-up等比例图；不从立方体体积推断速度。
+
+**数据 → 画法：** 空间划分产生局部输入形状变化时，用同一全域画切分几何与local尺寸，在各列附实验结果并标两层分母；分类实验，不当纯架构示意。 对读 [机制图](design-systems-continued-2.md#case-opsstencil)。
+
+</details>
+
+<a id="opsstencil-f6"></a>
+## 原图卡：OPSStencil F6：规模与候选分解双分面性能矩阵
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左TGV-SN 2–40nodes，右20nodes三应用，格内Px×Py×Pz与speedup，四行默认和排序候选](../experimental/assets/arxiv-2026-ops-stencil-F6.png)](../experimental/assets/arxiv-2026-ops-stencil-F6.png)
+
+**F6，物理 p17，arXiv 2612.33690v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ops-stencil.md#opsstencil-f6) · [原文](https://arxiv.org/pdf/2612.33690v1#page=17)。
+
+**先看图：** Alternative #1是否是跨所有节点数同一划分？左20node和右TGV-SN可直接当同一测量？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6/§7.5/F6：每格特定node/app candidate采用precomputed block，均相对该任务默认域+默认block的wall time；Alternative #1–3按各条件最快排序，不是全局同一方案。左2–40node全局网格由1008³增至2720³，右固定1440³；非固定问题strong scaling，左右20node输入不能仅凭相同节点数硬配对。用同列Alt1/default(tuned)可区分额外decomposition收益，文中3–13%（左）及7–10%（右）；缺项--不为0或失败结论。多GPU每次只运行1次，微小差别不解释。
+
+**数据 → 画法：** 用两维矩阵同时标配置+指标，明确候选排名随列变化、规模协议及两层baseline；缺值透明，不能把每列最佳当一个可部署固定方案。 对读 [机制图](design-systems-continued-2.md#case-opsstencil)。
+
+</details>
+
+<a id="opsstencil-f7"></a>
+## 原图卡：OPSStencil F7：跨节点与节点内halo数据量及通信时间反例
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三个应用，按intra-node量排序的类别横轴，两色每rank GB，底部总量相对变化和halo时间](../experimental/assets/arxiv-2026-ops-stencil-F7.png)](../experimental/assets/arxiv-2026-ops-stencil-F7.png)
+
+**F7，物理 p19，arXiv 2612.33690v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ops-stencil.md#opsstencil-f7) · [原文](https://arxiv.org/pdf/2612.33690v1#page=19)。
+
+**先看图：** CL3D总halo量翻3倍是否应让通信时间同倍增长？两条线可直接当各自传输时间？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1/§7.5/F7，LUMI20nodes/160 GCD、1440³ replay。字节是每rank send量的rank均值，GB=10^9 bytes；根据Cartesian邻居及每node8 rank placement分类，mixed方向的单一字节计数在两类均分为估计，不能同法分time（同一个MPI_Waitall）。CL3D 4×40×1总455 vs150 GB，节点内54→377、节点间96→78，halo time44.7 vs47.8s；SENGA2节点间近195–209但节点内膨胀使time增加。类别按节点内量排序，非连续参数轴；每配置单次，4×40×1未展示后两应用，不宣称适用所有系统。
+
+**数据 → 画法：** 将通信量按实际路径分组，两条独立系列加标签显示总量相对变化，另列时间；明确映射与估计，保留不同应用反例，别把总字节当传输时长。 对读 [机制图](design-systems-continued-2.md#case-opsstencil)。
+
+</details>
+
+<a id="opsstencil-f8"></a>
+## 原图卡：OPSStencil F8：kernel柱与halo内部构成的并列分解
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![每划分灰kernel time和相邻堆叠halo gather/scatter/MPI sendrecv，三个应用不同y轴，标签GB与百分比](../experimental/assets/arxiv-2026-ops-stencil-F8.png)](../experimental/assets/arxiv-2026-ops-stencil-F8.png)
+
+**F8，物理 p20，arXiv 2612.33690v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ops-stencil.md#opsstencil-f8) · [原文](https://arxiv.org/pdf/2612.33690v1#page=20)。
+
+**先看图：** 两柱相加能否当作完整wall time？F7和F8同位置是否一定同MPI划分？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1/§7.5/F8：同20 nodes/160 GCD、1440³ replay，灰柱kernel单独、halo柱为每rank halo时间成分，标签还给每rank send GB；与F7按三因子标签配对而非位置（F7按intra量排序）。最佳划分SENGA2 5×8×4 kernel少23.0s、halo少4.9s；TGV-SN少2.9/2.3s；CL3D 4×40×1少7.0/3.1s，但wall-time总收益15.9s中5.8s在两计时器之外。MPI sendrecv不区分节点内外时间，相关性推断非直接测量；y轴范围各自不同，每decomp单次，1–2%差异勿解释。
+
+**数据 → 画法：** 将单一kernel柱与halo堆叠紧贴，同列写配置、时间和字节单位；与前图按配置ID对读，并报告未计时wall-time成分，避免把局部计时器相加当总运行时间。 对读 [机制图](design-systems-continued-2.md#case-opsstencil)。
+
+</details>
