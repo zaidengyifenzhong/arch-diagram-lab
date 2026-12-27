@@ -799,3 +799,60 @@
 **数据 → 画法：** 给最朴素的机制替代方案单独一条曲线，与完整机制和禁用对照；同时画用户延迟与内部尾延迟，保留反直觉次序以说明为何还要调度。 对读 [架构机制](design-systems-continued-2.md#case-starinfer)。
 
 </details>
+
+<a id="sandglass-f7"></a>
+## 原图卡：Sandglass F7：前景SLO违约与背景吞吐折中
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两个负载(a)embedding passages/s (b)training images/s，纵轴违约请求比例log，1%预算线](../experimental/assets/arxiv-2026-sandglass-F7.png)](../experimental/assets/arxiv-2026-sandglass-F7.png)
+
+**F7，物理 p9，arXiv 2612.31910v1，样本外预印本，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-sandglass.md#sandglass-f7) · [原文](https://arxiv.org/pdf/2612.31910v1#page=9)。
+
+**先看图：** 吞吐最高点是否就是最好策略？HPF在训练面板是否满足1%违约预算？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3/F7：ResNet-50 inference与BGE-large或ViT-B/16共GPU，纵轴前景请求未达SLO百分比，越低越好；背景吞吐越高越好，两面板单位不同。(a) HPF 2953 passages/s、0.13% misses，比32SM Green Context吞吐高75%；相同priority的XSched 2787但1.88%不满足约束。(b) HPF 1131 images/s但1.34%仍超预算；SloShare反馈+launch gating以957 images/s达到0.59%，比最佳可行static快42%。closed kernels约一半训练GPU时间，单靠反应式回收不足。不能将不同policy点混为同一曲线或忽略失败点。
+
+**数据 → 画法：** 两目标用吞吐–违约二维散点并画硬预算线，比较可行点而非只取最右；分别写明负载/单位，保留未达预算的方案。 对读 [机制图](design-systems-continued-2.md#case-sandglass)。
+
+</details>
+
+<a id="sandglass-f8"></a>
+## 原图卡：Sandglass F8：三种负载的SLO达成率点图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三个负载，四种部署同一%横轴，箭头标+5.6/+11.0/+14.4百分点](../experimental/assets/arxiv-2026-sandglass-F8.png)](../experimental/assets/arxiv-2026-sandglass-F8.png)
+
+**F8，物理 p9，arXiv 2612.31910v1，样本外预印本，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-sandglass.md#sandglass-f8) · [原文](https://arxiv.org/pdf/2612.31910v1#page=9)。
+
+**先看图：** +14.4是14.4%相对提升还是14.4个百分点？左端20%是否等于零？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3/F8：Qwen3-8B SGLang prefill–decode multiplexing，纵轴三工作负载，横轴请求在SLO内比例%且从20起画。Sandglass分别84.2%、92.5%、59.5%，箭头相对每负载最强baseline（PD-Multiplexing）提高5.6、11.0、14.4个百分点，不是相对百分比。根据decode剩余时间预算切换shared-SM/PD-Mux规则，不能推出每请求延迟下降相同比例，Azure holdout仍有大量违约。
+
+**数据 → 画法：** 相同百分比尺度下用对齐点图与直接标注百分点，避免截断条形产生面积错觉；明确比较对象、达成率分母和绝对水平。 对读 [机制图](design-systems-continued-2.md#case-sandglass)。
+
+</details>
+
+<a id="sandglass-f9"></a>
+## 原图卡：Sandglass F9：三个tenant共GPU时的SLO与embedding吞吐
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Qwen3-8B prefill/decode加embedding，前景违约log轴与吞吐passages/s，static扫线和离散policy点](../experimental/assets/arxiv-2026-sandglass-F9.png)](../experimental/assets/arxiv-2026-sandglass-F9.png)
+
+**F9，物理 p9，arXiv 2612.31910v1，样本外预印本，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-sandglass.md#sandglass-f9) · [原文](https://arxiv.org/pdf/2612.31910v1#page=9)。
+
+**先看图：** 4倍吞吐是否比F7的HPF高75%更公平？Sandglass的点是否零违约？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3/F9：Azure morning ramp，PD-Multiplexing仍管理prefill/decode，另一policy在prefill压力时缩embedding至8 SM。Sandglass 1260 passages/s且98.3% SLO attainment即约1.7% misses；相比4-SM Green Context 98.0% attainment时吞吐4×。static MPS与Green Context为多容量扫描连线，其他policy单点。F7对象ResNet且1%预算，本图Qwen serving无同一预算线，不能直比两倍数或称零违约。
+
+**数据 → 画法：** 多租户收益图同时显示主任务SLO和额外工作吞吐；明确动态/静态配置、基线在相似SLO水平的点，不跨场景复用百分比。 对读 [机制图](design-systems-continued-2.md#case-sandglass)。
+
+</details>

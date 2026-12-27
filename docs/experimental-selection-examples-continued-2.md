@@ -47,3 +47,6 @@
 | StarInfer F26：fetch卡住时两端内存占用引发的准入延迟 | 同轴并排两端受害请求，明确人为暂停和正常对照、检测阈值与实测恢复时延，并说明被取消工作如何补救。 | [StarInfer F26](experimental-inference-serving-continued.md#starinfer-f26) |
 | StarInfer F27：chunk粒度影响CPU/传输时间占比及有效带宽 | 参数扫同时画时间成分百分比和绝对带宽，把每柱分母与固定传输字节写进图注；不能只凭蓝色份额判断绝对等待或带宽。 | [StarInfer F27](experimental-inference-serving-continued.md#starinfer-f27) |
 | StarInfer F28：固定分块本身与deadline调度的反例 | 给最朴素的机制替代方案单独一条曲线，与完整机制和禁用对照；同时画用户延迟与内部尾延迟，保留反直觉次序以说明为何还要调度。 | [StarInfer F28](experimental-inference-serving-continued.md#starinfer-f28) |
+| Sandglass F7：前景SLO违约与背景吞吐折中 | 两目标用吞吐–违约二维散点并画硬预算线，比较可行点而非只取最右；分别写明负载/单位，保留未达预算的方案。 | [Sandglass F7](experimental-inference-serving-continued.md#sandglass-f7) |
+| Sandglass F8：三种负载的SLO达成率点图 | 相同百分比尺度下用对齐点图与直接标注百分点，避免截断条形产生面积错觉；明确比较对象、达成率分母和绝对水平。 | [Sandglass F8](experimental-inference-serving-continued.md#sandglass-f8) |
+| Sandglass F9：三个tenant共GPU时的SLO与embedding吞吐 | 多租户收益图同时显示主任务SLO和额外工作吞吐；明确动态/静态配置、基线在相似SLO水平的点，不跨场景复用百分比。 | [Sandglass F9](experimental-inference-serving-continued.md#sandglass-f9) |

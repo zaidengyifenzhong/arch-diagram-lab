@@ -641,7 +641,9 @@
     "arxiv-2026-starinfer-F1-60af30569a900c74",
     "arxiv-2026-starinfer-F8-02348fbc01e6d59d",
     "arxiv-2026-starinfer-F12-e80e715ea23031ee",
-    "arxiv-2026-starinfer-F14-59ddf9580a2dfff9"
+    "arxiv-2026-starinfer-F14-59ddf9580a2dfff9",
+    "arxiv-2026-sandglass-F3-02286a1a71da93ff",
+    "arxiv-2026-sandglass-F5-cc18e9c95d2738a3"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -680,9 +682,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 170,
-    "entries": 641,
-    "original_figure_entries": 638,
+    "papers": 171,
+    "entries": 643,
+    "original_figure_entries": 640,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1837,6 +1839,14 @@
         8,
         12,
         14
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-sandglass",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        3,
+        5
       ]
     }
   ]

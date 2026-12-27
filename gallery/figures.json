@@ -14754,6 +14754,58 @@
       "alt_text": "A/B各r=3/4，A从B取4/7/11层；长prefill计算盖过fetch，短tail红等待→r=1",
       "source_note": "§3.3：A/B以不同layer集合永久驻留3/4，其余本地暂时fetch，A仍计算所有层（缺层4/7/11从B搬入）。长prefill未缓存tokens多有计算时间隐藏传输，短tail可能是长prompt大量prefix hit后仅少量未缓存tokens；阈值τ比较未缓存tokens而非整个prompt长度，预计短tail路由到全驻留r=1 replica（例如decode）。r选取基于额外cache节省与weights stall时间的权衡，图的宽度为示意，不是性能数据或任意模型最优3/4。",
       "paper_notice": "精确 arXiv v1 CC BY 4.0。F1/F8/F12/F14四张非实验已整理；F2–7/F9–11/F13/F15–28实验/规格对照已整理。正文及附录F1–F28均已分类整理。F2(a)规格演进不是统一实机评测，F20是输入负载分布而非系统性能。"
+    },
+    {
+      "id": "arxiv-2026-sandglass-F3-02286a1a71da93ff",
+      "asset": "assets/arxiv-2026-sandglass-F3-02286a1a71da93ff.png",
+      "paper_id": "arxiv-2026-sandglass",
+      "paper_short": "Sandglass",
+      "paper_title": "Sandglass: One Narrow Waist, Many GPU Sharing Policies",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "GPU资源窗口：空闲上限、紧迫触发与响应目标",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1464,
+      "height": 384,
+      "source_url": "https://arxiv.org/pdf/2612.31910v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.31910v1#page=3",
+      "source_version": "arXiv 2612.31910v1",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Chengzhi Lu、Jiakang Cheng、Pang Wei Siong、Wenyan Chen、Dmitrii Ustiugov. Sandglass: One Narrow Waist, Many GPU Sharing Policies. arXiv 2612.31910v1. DOI: https://doi.org/10.48550/arXiv.2612.31910. Source: https://arxiv.org/pdf/2612.31910v1. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/; exact version page https://arxiv.org/abs/2612.31910v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied. Noncommercial use only; adaptations shared under CC BY-NC-SA 4.0.",
+      "alt_text": "SM数量-时间示意，132/16 SMs、触发100us、响应50us内",
+      "source_note": "§3.1/§3.2：H100 NVL空闲时背景kernel上限132 SMs，前景紧迫信号令pressed bound=16，示例目标在50µs内完成回收，信号解除恢复free bound。上限为允许驻留compute unit、每单元active program数量约束，不保证全占满；reaction bound是best-effort目标，取决于kernel可用yield点、开销预算、硬件调度。图中阶梯和数值即示例策略，不是实测回收轨迹。",
+      "paper_notice": "精确v1为 CC BY-NC-SA 4.0，仅非商业、改编须相同许可。F3/F5非实验，F7–9实验已整理；F1/F2/F4有图标，先链接原文；F6代码仅原文；F10–17待分批。F3/F5的时间和资源仅用于说明，不是实测时序。",
+      "reuse_notice": "仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    {
+      "id": "arxiv-2026-sandglass-F5-cc18e9c95d2738a3",
+      "asset": "assets/arxiv-2026-sandglass-F5-cc18e9c95d2738a3.png",
+      "paper_id": "arxiv-2026-sandglass",
+      "paper_short": "Sandglass",
+      "paper_title": "Sandglass: One Narrow Waist, Many GPU Sharing Policies",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "launch、tile与tile内span三种可回收粒度",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1458,
+      "height": 906,
+      "source_url": "https://arxiv.org/pdf/2612.31910v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.31910v1#page=5",
+      "source_version": "arXiv 2612.31910v1",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Chengzhi Lu、Jiakang Cheng、Pang Wei Siong、Wenyan Chen、Dmitrii Ustiugov. Sandglass: One Narrow Waist, Many GPU Sharing Policies. arXiv 2612.31910v1. DOI: https://doi.org/10.48550/arXiv.2612.31910. Source: https://arxiv.org/pdf/2612.31910v1. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/; exact version page https://arxiv.org/abs/2612.31910v1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied. Noncommercial use only; adaptations shared under CC BY-NC-SA 4.0.",
+      "alt_text": "两SM、tile编号、前景到达虚线、launch/yield/check标记，三个等待区间",
+      "source_note": "§4.2/§4.3：原kernel只能launch边界控制，已经下发工作不能任意抢占；rewrite持久tile循环可在tile边界让出，进一步在tile内span边界检查可缩短反应，但产生恢复开销。未产生可见store且输入immutable的tile可按相同算术顺序重算；可恢复kernel保存部分状态或进度，避免重复可见副作用。退出CTA不能直接重返旧launch，continuation launch按新window重纳工作。三图为两SM例子，等待括号对应不同执行边界而非固定硬件时间或通用严格deadline。",
+      "paper_notice": "精确v1为 CC BY-NC-SA 4.0，仅非商业、改编须相同许可。F3/F5非实验，F7–9实验已整理；F1/F2/F4有图标，先链接原文；F6代码仅原文；F10–17待分批。F3/F5的时间和资源仅用于说明，不是实测时序。",
+      "reuse_notice": "仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     }
   ],
   "paper_objects": [
@@ -15606,6 +15658,11 @@
       "paper_id": "arxiv-2026-starinfer",
       "object_group": "机器学习训练与推理系统",
       "specific_object": "机架内GPU内存池化、跨副本KV和权重共享通信"
+    },
+    {
+      "paper_id": "arxiv-2026-sandglass",
+      "object_group": "运行时与调度系统",
+      "specific_object": "GPU共享资源窗口、跨内核可复用策略和进程级执行协议"
     }
   ],
   "reading_guides": [
@@ -21795,7 +21852,31 @@
           "url": "https://arxiv.org/pdf/2612.35240v1#page=8"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-sandglass",
+      "primary_object": "运行时与调度系统",
+      "specific_object": "GPU共享资源窗口、跨内核可复用策略和进程级执行协议",
+      "conditional_design_advice": "区分资源上限和实际利用、policy决定与transport实施；运行中的kernel是否可回收由binding能力及开销约束决定。",
+      "this_paper_figure_sequence": "F1策略重配置对照(链接)→F2分层架构(链接)→F3资源窗口→F4信号与回收workflow(链接)→F5三种yield边界→F6策略模块代码(链接)→F7–9性能折中。F10–17待整理。",
+      "source_ambiguity_or_scope": "精确v1为 CC BY-NC-SA 4.0，仅非商业、改编须相同许可。F3/F5非实验，F7–9实验已整理；F1/F2/F4有图标，先链接原文；F6代码仅原文；F10–17待分批。F3/F5的时间和资源仅用于说明，不是实测时序。",
+      "source_examples": [
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2612.31910v1#page=3"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2612.31910v1#page=5"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录170篇论文的641个非实验图示条目（638个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer 共124篇／409条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录171篇论文的643个非实验图示条目（640个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass 共125篇／411条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

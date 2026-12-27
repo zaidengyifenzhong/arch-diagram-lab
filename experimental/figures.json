@@ -19786,6 +19786,66 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "补充§B/F28：F16相同设置与NarrativeQA；chunking only仅把每个transfer切256MiB并轮转ready flow，不识别deadline和all-reduce/decode需要。可让KV插在weights间，但因仍同collective重叠，p99 all-reduce达StarInfer 2.3–4.1×、且高于无分块；forward等weights时间增15–23%、mean TTFT高9–12%据正文。F28平均TTFT为ms，F16为s且范围/刻度不同；机制指标与端到端折中可不一致。"
+    },
+    {
+      "id": "arxiv-2026-sandglass-f7",
+      "source_id": "arxiv-2026-sandglass",
+      "figure": "F7",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-sandglass-F7.png",
+      "sha256": "bdd4b23ca5795795e3a5fecf9f2c868a2f412ae56294ca3780f4a02f6098149f",
+      "width": 1464,
+      "height": 654,
+      "crop_box_pdf_points": [
+        53,
+        71,
+        297,
+        180
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§6.3/F7：ResNet-50 inference与BGE-large或ViT-B/16共GPU，纵轴前景请求未达SLO百分比，越低越好；背景吞吐越高越好，两面板单位不同。(a) HPF 2953 passages/s、0.13% misses，比32SM Green Context吞吐高75%；相同priority的XSched 2787但1.88%不满足约束。(b) HPF 1131 images/s但1.34%仍超预算；SloShare反馈+launch gating以957 images/s达到0.59%，比最佳可行static快42%。closed kernels约一半训练GPU时间，单靠反应式回收不足。不能将不同policy点混为同一曲线或忽略失败点。"
+    },
+    {
+      "id": "arxiv-2026-sandglass-f8",
+      "source_id": "arxiv-2026-sandglass",
+      "figure": "F8",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-sandglass-F8.png",
+      "sha256": "daef950459db25e003bb19897010b78447f953a4c57d81dbc97bdcd6d100d6e3",
+      "width": 1464,
+      "height": 534,
+      "crop_box_pdf_points": [
+        53,
+        219,
+        297,
+        308
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§6.3/F8：Qwen3-8B SGLang prefill–decode multiplexing，纵轴三工作负载，横轴请求在SLO内比例%且从20起画。Sandglass分别84.2%、92.5%、59.5%，箭头相对每负载最强baseline（PD-Multiplexing）提高5.6、11.0、14.4个百分点，不是相对百分比。根据decode剩余时间预算切换shared-SM/PD-Mux规则，不能推出每请求延迟下降相同比例，Azure holdout仍有大量违约。"
+    },
+    {
+      "id": "arxiv-2026-sandglass-f9",
+      "source_id": "arxiv-2026-sandglass",
+      "figure": "F9",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-sandglass-F9.png",
+      "sha256": "57f6717202a3fcd68e2a4663d1d58c4c9862e528e54871cd098d50c9ebc60080",
+      "width": 1458,
+      "height": 558,
+      "crop_box_pdf_points": [
+        317,
+        71,
+        560,
+        164
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§6.3/F9：Azure morning ramp，PD-Multiplexing仍管理prefill/decode，另一policy在prefill压力时缩embedding至8 SM。Sandglass 1260 passages/s且98.3% SLO attainment即约1.7% misses；相比4-SM Green Context 98.0% attainment时吞吐4×。static MPS与Green Context为多容量扫描连线，其他policy单点。F7对象ResNet且1%预算，本图Qwen serving无同一预算线，不能直比两倍数或称零违约。"
     }
   ],
   "sources": {
@@ -22985,6 +23045,27 @@
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-sandglass": {
+      "title": "Sandglass: One Narrow Waist, Many GPU Sharing Policies",
+      "authors": [
+        "Chengzhi Lu",
+        "Jiakang Cheng",
+        "Pang Wei Siong",
+        "Wenyan Chen",
+        "Dmitrii Ustiugov"
+      ],
+      "version": "arXiv 2612.31910v1",
+      "doi": "10.48550/arXiv.2612.31910",
+      "url": "https://arxiv.org/pdf/2612.31910v1",
+      "bytes": 670194,
+      "sha256": "59e5be29fc193cf81f11e7ae48eef5ec270fad5ba517417d0db18a86df823ade",
+      "license_evidence": "Exact arXiv 2612.31910v1 abstract declares CC BY-NC-SA 4.0, noncommercial and share alike. Figures 7–9 and captions inspected without separate third-party attribution; F1/F2/F4 small icons remain source-link only, F6 code link only.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_evidence_url": "https://arxiv.org/abs/2612.31910v1"
     }
   }
 }

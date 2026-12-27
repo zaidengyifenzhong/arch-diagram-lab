@@ -324,3 +324,40 @@ F1/F8抽象机架级资源和router/directory，F12/F14解释复用边界、权�
 **选图建议：** 用一组同层编号连通资源驻留与时间排程，在长短tail对照中用同样fetch路径，仅改计算间隙并明确路由条件。
 
 </details>
+
+<a id="case-sandglass"></a>
+## 197. Sandglass：GPU资源上限、调度策略与执行边界是三个不同层次
+
+先看[原文F1 p1](https://arxiv.org/pdf/2612.31910v1#page=1)、[F2 p2](https://arxiv.org/pdf/2612.31910v1#page=2)、[F4 p4](https://arxiv.org/pdf/2612.31910v1#page=4)，含图标先保留链接；[F6 p7 为代码](https://arxiv.org/pdf/2612.31910v1#page=7)。F3/F5对读[实验原图](../experimental/credits-arxiv-2026-sandglass.md)，理解资源窗口和执行机制。F1策略重配置对照(链接)→F2分层架构(链接)→F3资源窗口→F4信号与回收workflow(链接)→F5三种yield边界→F6策略模块代码(链接)→F7–9性能折中。F10–17待整理。
+
+### F3：GPU资源窗口：空闲上限、紧迫触发与响应目标
+
+[![SM数量-时间示意，132/16 SMs、触发100us、响应50us内](../gallery/assets/arxiv-2026-sandglass-F3-02286a1a71da93ff.png)](../gallery/papers/arxiv-2026-sandglass.md#f3)
+
+*样本外原图 · Sandglass · 物理 p3 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-sandglass.md#f3) · [原文](https://arxiv.org/pdf/2612.31910v1#page=3)*
+
+**先看图：** pressed bound=16是否保证背景kernel立即抢占至16 SM？蓝色面积是实测GPU利用率吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3.1/§3.2：H100 NVL空闲时背景kernel上限132 SMs，前景紧迫信号令pressed bound=16，示例目标在50µs内完成回收，信号解除恢复free bound。上限为允许驻留compute unit、每单元active program数量约束，不保证全占满；reaction bound是best-effort目标，取决于kernel可用yield点、开销预算、硬件调度。图中阶梯和数值即示例策略，不是实测回收轨迹。
+
+**选图建议：** 画清资源上限的时间变化、触发前后、响应窗口；用不同图例标资源可用范围和实际执行，不能从示意面积推算利用率。
+
+</details>
+
+### F5：launch、tile与tile内span三种可回收粒度
+
+[![两SM、tile编号、前景到达虚线、launch/yield/check标记，三个等待区间](../gallery/assets/arxiv-2026-sandglass-F5-cc18e9c95d2738a3.png)](../gallery/papers/arxiv-2026-sandglass.md#f5)
+
+*样本外原图 · Sandglass · 物理 p5 · CC BY-NC-SA 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-sandglass.md#f5) · [原文](https://arxiv.org/pdf/2612.31910v1#page=5)*
+
+**先看图：** 同样前景在tile2附近到达，为什么三种反应上界不同？tile3被abandon是否意味着丢弃其计算结果或将两次写回？
+
+<details><summary>核对答案与画法</summary>
+
+§4.2/§4.3：原kernel只能launch边界控制，已经下发工作不能任意抢占；rewrite持久tile循环可在tile边界让出，进一步在tile内span边界检查可缩短反应，但产生恢复开销。未产生可见store且输入immutable的tile可按相同算术顺序重算；可恢复kernel保存部分状态或进度，避免重复可见副作用。退出CTA不能直接重返旧launch，continuation launch按新window重纳工作。三图为两SM例子，等待括号对应不同执行边界而非固定硬件时间或通用严格deadline。
+
+**选图建议：** 保持相同SM和tile编号、相同前景到达时刻，三行对照边界及遗弃恢复箭头；说明重计算与恢复条件，不把示意宽度当精确延迟。
+
+</details>

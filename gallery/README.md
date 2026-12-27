@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**170篇 / 641个非实验图示条目（638个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**171篇 / 643个非实验图示条目（640个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -902,3 +902,8 @@ EDA工具与电路设计表示 · 物理反馈驱动的芯片宏单元布局生�
 机器学习训练与推理系统 · 机架内GPU内存池化、跨副本KV和权重共享通信 · 4张
 
 [![a两副本各自完整weights与KV、b卸载到共享host/SSD、c跨GPU共享KV和部分weights及chunk调度](assets/arxiv-2026-starinfer-F1-60af30569a900c74.png)](papers/arxiv-2026-starinfer.md#f1)
+
+## [Sandglass](papers/arxiv-2026-sandglass.md)
+运行时与调度系统 · GPU共享资源窗口、跨内核可复用策略和进程级执行协议 · 2张
+
+[![SM数量-时间示意，132/16 SMs、触发100us、响应50us内](assets/arxiv-2026-sandglass-F3-02286a1a71da93ff.png)](papers/arxiv-2026-sandglass.md#f3)
