@@ -167,6 +167,6 @@
 | **DICE PHY F10：有条件的译码迭代次数小提琴图**<br>[<img src="../experimental/assets/isca-2026-dicephy-F10.png" alt="两种信号质量与四种冗余配置的迭代分布小提琴图" width="260">](../experimental/assets/isca-2026-dicephy-F10.png)<br>[读法](experimental-sensitivity-continued.md#dicephy-f10) · [署名](../experimental/credits-isca-2026-dicephy.md#dicephy-f10) | 小提琴图用于展示分布形状，离散迭代次数应明确取值与受限样本范围；配套失败率或未收敛计数，而不是把省略样本当0。 |
 | **DICE PHY F9：信号质量与纠错前后错误率的对数轴**<br>[<img src="../experimental/assets/isca-2026-dicephy-F9.png" alt="纠错前后 flit 错误率随基线信号质量变化的对数折线" width="260">](../experimental/assets/isca-2026-dicephy-F9.png)<br>[读法](experimental-sensitivity-continued.md#dicephy-f9) · [署名](../experimental/credits-isca-2026-dicephy.md#dicephy-f9) | 跨数量级错误率使用对数纵轴；零值、检测限、无样本值须单独标记，报告采样规模。 |
 
-[输入与资源扫描：继续浏览其余 167 张原图 →](experimental-browse-sensitivity-continued.md#browse-sensitivity-cards-continued)
+[输入与资源扫描：继续浏览其余 168 张原图 →](experimental-browse-sensitivity-continued.md#browse-sensitivity-cards-continued)
 
 [返回图册分组](experimental-browse.md#browse-experiments) · [按已有数据选图](experimental-selection.md#choose-by-data)

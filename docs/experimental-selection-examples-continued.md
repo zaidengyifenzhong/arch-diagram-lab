@@ -347,3 +347,5 @@
 | EdgeLoopSpec F10：相同page预算下的每步KV流量与准确率标记 | 同预算法并列每query选与统一选择的总实际读量，标no-selection绝对基线及质量约束；不把元素比例当总I/O比例。 | [EdgeLoopSpec F10](experimental-inference-serving-continued.md#edgeloopspec-f10) |
 | EdgeLoopSpec F11：投机集合单项收益与联合边际收益 | 特征选择消融同时显示独立收益、条件边际和最终组合实测，允许负收益并保留a等机制指标；明确每个百分比的参照。 | [EdgeLoopSpec F11](experimental-inference-serving-continued.md#edgeloopspec-f11) |
 | EdgeLoopSpec F12：四项技术递进叠加的能耗与吞吐 | 递进消融显示每个阶段准确配置、独立baseline和同单位绝对量；标倍数的参照以及训练、精度或数据路径变化，避免归因独立。 | [EdgeLoopSpec F12](experimental-inference-serving-continued.md#edgeloopspec-f12) |
+| ScorePlace F2：预算调用数与相对hypervolume收敛 | 用累积阶梯描述有限查询预算收益，标经验终点归一化、trace/seed及跨电路差异；pilot与正式评估为何预算不同应明示。 | [ScorePlace F2](experimental-specialized-performance-continued.md#scoreplace-f2) |
+| ScorePlace F3：同一unseen电路三种宏布局结果 | 实际布局渲染并排固定画布与对象语义；关联量化表、注明训练曝光、选样规则与评价阶段，不能把视觉上更均匀作为时序证据。 | [ScorePlace F3](experimental-specialized-performance-continued.md#scoreplace-f3) |

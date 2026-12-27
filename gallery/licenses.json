@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录164篇论文的622个非实验图示条目（619个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec 共118篇／390条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录165篇论文的623个非实验图示条目（620个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace 共119篇／391条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -19848,6 +19848,43 @@
         188,
         302,
         418
+      ],
+      "dpi": 432,
+      "review_note": "Exact version CC BY 4.0 verified; complete schematic and caption inspected; no separate third-party credits."
+    },
+    {
+      "id": "arxiv-2026-scoreplace-F1-db02aba2d5882db9",
+      "asset": "assets/arxiv-2026-scoreplace-F1-db02aba2d5882db9.png",
+      "paper_id": "arxiv-2026-scoreplace",
+      "paper_short": "ScorePlace",
+      "paper_title": "ScorePlace: Physical-Feedback Score-Based Diffusion for Timing-Aware Chip Placement",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "物理反馈的生成训练与冻结推理双路径",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 3150,
+      "height": 1068,
+      "source_url": "https://arxiv.org/pdf/2612.35839v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.35839v1#page=3",
+      "source_version": "arXiv 2612.35839v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Ruogu Chen、Jie Han. ScorePlace: Physical-Feedback Score-Based Diffusion for Timing-Aware Chip Placement. arXiv 2612.35839v1. DOI: https://doi.org/10.48550/arXiv.2612.35839. Source: https://arxiv.org/pdf/2612.35839v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.35839v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "上self-generated candidates、budget acquisition、post-GRT eval、Pareto archive、score learning；下held-out circuit、frozen diffusion、合法化和选择",
+      "source_note": "§III/IV-A：训练候选来自procedural+model，Pareto-maximin优先非支配且距离大；有足够feature-outcome pair时GP经LOO与常数预测器比较、名义单侧5%检验才启用EHVI，否则保留Pareto-maximin。每对同start两候选，合法化后宏固定、standard cells布局与CTS/GRT/routed parasitic estimate/STA；各重复整体宏向右移一site，4 calls计预算，未移位有效WNS/TNS/rWL/overflow进历史，具mapped critical nets进档案。档案按Pareto rank与crowding赋权，训练graph-conditioned score和paired preference；冻结checkpoint到推理，对held-out circuit直接噪声生成或外部layout添加噪声细化，外部布局仅推理；合法化再做有预算的routed评价与选择，不更新模型。post-GRT指标非签核或硅测量。",
+      "paper_notice": "精确arXiv v1预印本，不标未经核实的会议。F1为设计流程，F2为pilot预算实验，F3为实际EDA布局结果（非硬件照片）；全部3图归档。post-GRT routed-parasitic estimation与STA是工具评估，非布线签核/芯片实测。",
+      "sha256": "db02aba2d5882db900d8a735c071480e26a4a78be75895fa69bf3a8a3cbf0cc7",
+      "source_pdf_sha256": "dd276eba890e88699617069eb75a74e0ef8f4d88e064be323ed42f4082b4cfa3",
+      "license_evidence_url": "https://arxiv.org/abs/2612.35839v1",
+      "size_bytes": 466552,
+      "git_blob_sha": "d0313b81f22a7d70fee7e4bd3e60dc0571122070",
+      "crop_box_pdf_points": [
+        35,
+        55,
+        560,
+        233
       ],
       "dpi": 432,
       "review_note": "Exact version CC BY 4.0 verified; complete schematic and caption inspected; no separate third-party credits."

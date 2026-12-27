@@ -1288,3 +1288,24 @@ F3先画候选生存集，F5在同一4-lane模型上画执行与寄存器融合�
 **选图建议：** 硬件抽象用资源、数据路径和边界参数对应成本公式；列实际实例与缺失、测量来源，明确抽象lane与芯片物理核不同。
 
 </details>
+
+<a id="case-scoreplace"></a>
+## 191. ScorePlace：预算内物理反馈训练与冻结推理的双流程
+
+F1以训练/推理两栏流程揭示合法布局、反馈测量、档案和冻结检查点的关系，结合[实验轨 F2/F3](../experimental/credits-arxiv-2026-scoreplace.md)验证评估预算与布局结果，注意不能从彩色布局图直接读时序。
+
+### F1：物理反馈的生成训练与冻结推理双路径
+
+[![上self-generated candidates、budget acquisition、post-GRT eval、Pareto archive、score learning；下held-out circuit、frozen diffusion、合法化和选择](../gallery/assets/arxiv-2026-scoreplace-F1-db02aba2d5882db9.png)](../gallery/papers/arxiv-2026-scoreplace.md#f1)
+
+*样本外原图 · ScorePlace · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-scoreplace.md#f1) · [原文](https://arxiv.org/pdf/2612.35839v1#page=3)*
+
+**先看图：** 外部参考布局是否参与训练？GP-EHVI会替代实际post-GRT和STA评估吗？
+
+<details><summary>核对答案与画法</summary>
+
+§III/IV-A：训练候选来自procedural+model，Pareto-maximin优先非支配且距离大；有足够feature-outcome pair时GP经LOO与常数预测器比较、名义单侧5%检验才启用EHVI，否则保留Pareto-maximin。每对同start两候选，合法化后宏固定、standard cells布局与CTS/GRT/routed parasitic estimate/STA；各重复整体宏向右移一site，4 calls计预算，未移位有效WNS/TNS/rWL/overflow进历史，具mapped critical nets进档案。档案按Pareto rank与crowding赋权，训练graph-conditioned score和paired preference；冻结checkpoint到推理，对held-out circuit直接噪声生成或外部layout添加噪声细化，外部布局仅推理；合法化再做有预算的routed评价与选择，不更新模型。post-GRT指标非签核或硅测量。
+
+**选图建议：** 画学习系统的上下两层（训练/部署）并用冻结checkpoint跨界；将廉价代理、昂贵真反馈、失败合法化过滤与反馈记录分别标，标清外部初始化只用于推理。
+
+</details>

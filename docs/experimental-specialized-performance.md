@@ -1,6 +1,6 @@
 # 专用硬件、封装与系统性能
 
-[实验图鉴首页](experimental-figures.md) · [按数据选图](experimental-selection.md#choose-by-data)
+[实验图鉴首页](experimental-figures.md) · [继续浏览下一册](experimental-specialized-performance-continued.md) · [按数据选图](experimental-selection.md#choose-by-data)
 
 <a id="mocha-f4"></a>
 ## 原图卡：MOCHA F4：封装×工序的制造碳绝对堆叠柱

@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**164篇 / 622个非实验图示条目（619个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**165篇 / 623个非实验图示条目（620个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -872,3 +872,8 @@ RTL验证、生成与修复工具 · Verilog生成训练、仿真奖励与难度
 机器学习训练与推理系统 · 边缘 GPU 循环Transformer投机流水线与跨循环共享KV、显存流量及能耗 · 3张
 
 [![上24层堆栈复用4LI；下LoopSpec和DtV八步相同一错draft示例、访问数/accepted tokens](assets/arxiv-2026-edge-loop-spec-F2-a7d04c7aaf1fe66d.png)](papers/arxiv-2026-edge-loop-spec.md#f2)
+
+## [ScorePlace](papers/arxiv-2026-scoreplace.md)
+EDA工具与电路设计表示 · 物理反馈驱动的芯片宏单元布局生成、预算内布线评估与冻结模型跨电路细化 · 1张
+
+[![上self-generated candidates、budget acquisition、post-GRT eval、Pareto archive、score learning；下held-out circuit、frozen diffusion、合法化和选择](assets/arxiv-2026-scoreplace-F1-db02aba2d5882db9.png)](papers/arxiv-2026-scoreplace.md#f1)

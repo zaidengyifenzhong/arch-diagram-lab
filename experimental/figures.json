@@ -18772,6 +18772,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§V-F：同LongBench prompts与6.5-bit、Jetson Thor batch1，LoopCache和LoopSpec per-LI baseline同原模型、kernels/prompts；➊用shared-KV微调模型，➋起用最终优化模型，后续累积，非独立单因素。32K LoopSpec7171 mJ/accepted token、LoopCache3997，➊2819→➋2544→➌2147→➍1942，吞吐12.5/22.6→42.4；4K LoopCache1532→873，吞吐49.5→82.9。2.1×、1.8×相对LoopCache，非整板功率减少同倍；能耗=功率/吞吐。最终Ouro-1.4B mean accuracy较原BF16−.8pp（表IV），不等严格lossless。"
+    },
+    {
+      "id": "arxiv-2026-scoreplace-f2",
+      "source_id": "arxiv-2026-scoreplace",
+      "figure": "F2",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-scoreplace-F2.png",
+      "sha256": "379bb8912b698e5a35bf29d623f9be21163dcea6d8f654929e6cc865dfe3352c",
+      "width": 774,
+      "height": 540,
+      "crop_box_pdf_points": [
+        160,
+        608,
+        289,
+        698
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III：ethernet与mor1kx各2 seeds，pilot每布局评价一次；对每电路固定归一化与reference point，RelHV(b)=HV(A_b)/HV(A_48)，A_b为前b次dispatched calls有效记录。均值16次88.9%、20次90.5%、24次91.6%，20次个体79.7–98.2%；48次经验档案作为该trace分母，不是全局最优、WNS百分比或成功率。训练20候选/电路、10轮每轮同start一对，各重复向右一site用于稳定性，故40 calls。"
+    },
+    {
+      "id": "arxiv-2026-scoreplace-f3",
+      "source_id": "arxiv-2026-scoreplace",
+      "figure": "F3",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-scoreplace-F3.png",
+      "sha256": "5d168da4ae5b83e9f9826f11868862b1c5fb45102358024751edc7c0323c6649",
+      "width": 1566,
+      "height": 564,
+      "crop_box_pdf_points": [
+        35,
+        344,
+        296,
+        438
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-C/Table II：冻结ChiPBench训练模型到ICCAD2015 Superblue7/10/16/18。图(a)DREAMPlace4.0，(b)direct ScorePlace，(c)以(a)初始化细化；显示实际macro位置而非可读布线路径/标定热图。表II各有K=1、K=16和指标，原图未具体标该实例K/seed，不能用布局视觉密度反推均值WNS或拥塞。作者报告两ScorePlace modes四电路均改善相对DREAMPlace4.0 mean WNS/TNS；K16细化在10/16/18最佳三个指标；LaMPlace在7领先WNS/TNS且7在其训练split。unseen指ScorePlace的split，不是全baseline同样测试曝光。"
     }
   ],
   "sources": {
@@ -21841,6 +21879,22 @@
       "bytes": 622831,
       "sha256": "ec606329551aa7ce781b2b8d3741ce248296aaf3ca76370f68bf7c28eaccb6f0",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. PDF says submitted to IEEE and copyright may be transferred in future; no present exclusive redistribution restriction stated for the exact version. F1–F12 figures/captions inspected; no separate figure license or adapted-image indication for included figures. F3 equation source link; All 12 figure numbers accounted for: 3 design originals, 8 experimental originals, F3 equation source link.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-scoreplace": {
+      "title": "ScorePlace: Physical-Feedback Score-Based Diffusion for Timing-Aware Chip Placement",
+      "authors": [
+        "Ruogu Chen",
+        "Jie Han"
+      ],
+      "version": "arXiv 2612.35839v1",
+      "doi": "10.48550/arXiv.2612.35839",
+      "url": "https://arxiv.org/pdf/2612.35839v1",
+      "bytes": 5446999,
+      "sha256": "dd276eba890e88699617069eb75a74e0ef8f4d88e064be323ed42f4082b4cfa3",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F3 exact figures and captions inspected; no separate figure license or adapted-image attribution identified. F3 layout render outputs, not externally sourced photos.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
