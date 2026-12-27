@@ -299,3 +299,9 @@
 | LPFid F7：参考工具链距离与误报率 | 验证图把无故障误报与注入故障检出分开，按参考构建匹配条件分组，分类轴不伪装为连续尺度。 | [LPFid F7](experimental-distributed-verification.md#lpfid-f7) |
 | ROOTRTL F3：三阶段训练损失及目标切换 | 在训练曲线标目标切换边界及不同阶段的绝对/条件指标；优化损失和硬件QoR分开，勿把全局epoch连线当同一个固定目标。 | [ROOTRTL F3](experimental-specialized-performance.md#rootrtl-f3) |
 | ROOTRTL F4：学习轨迹中的规则选择频数 | 规则频数用水平条容纳长标签并明确计数对象，将操作分布与单独因果收益/综合QoR区别展示。 | [ROOTRTL F4](experimental-specialized-performance.md#rootrtl-f4) |
+| SFFS F2：量化阶梯与阈值省略分量 | 数值传递曲线与相同输入的组成比联合画，标固定scale、阈值、舍入顺序和百分比分母；分别解释已经零和人为丢弃。 | [SFFS F2](experimental-specialized-performance.md#sffs-f2) |
+| SFFS F3：不同模型与上下文的目标词召回 | 多模型分面核对支持的上下文和hold-out分母，校准与测试分开；召回百分比差用百分点，保留未画基线的表格入口。 | [SFFS F3](experimental-specialized-performance.md#sffs-f3) |
+| SFFS F4：省EXP操作与可跳PV块的分母区别 | 绝对数量跨度巨大可独立分面但必须明示尺度；元素与块的比例分别作图，注明块资格及配对基线。 | [SFFS F4](experimental-specialized-performance.md#sffs-f4) |
+| SFFS F5：元素省略、注意力质量与块空稀疏的层级关联 | 同一机制用三种分母的独立曲线与细粒度散点展示非线性转化，保留混合尺度和模型/长度覆盖差异。 | [SFFS F5](experimental-specialized-performance.md#sffs-f5) |
+| SFFS F6：固定FP8方案下的稀疏执行对召回差异 | 方法差异用配对差及零线，写明重采样单位和CI方法；零观测和区间跨零均不宣称严格等价。 | [SFFS F6](experimental-specialized-performance.md#sffs-f6) |
+| SFFS F7：校准阈值的召回与块稀疏权衡 | 画参数扫描的两个冲突目标，标选择点和固定参数、试验集与独立评估集；以log轴表示稀有可跳块。 | [SFFS F7](experimental-specialized-performance.md#sffs-f7) |

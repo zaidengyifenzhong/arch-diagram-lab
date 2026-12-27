@@ -1102,3 +1102,24 @@ F1用三步展示e-graph结构变化；F2总流程包含工具标识（未独立
 **画法建议：** 先画硬件的易失/非易失状态边界，再画数据流存活范围，最后将断电刺激、实际电源轨和状态事件严格对齐。跨图明确证明边界。
 
 </details>
+
+<a id="case-sffs"></a>
+## 183. SFFS：逐元素阈值选择到块稀疏矩阵乘法
+
+F1以一query tile为单位画逻辑操作与在线累加；F2–F7实验/数值分析原图核对FP8舍入、被省指数、成块稀疏、任务召回和校准取舍。不是实际硬件芯片设计或已实现全融合kernel速度。
+
+### F1：tile级选择性指数与块稀疏PV数据流
+
+[![FP8 QK scores、max/shift、compare before rounding、EXP bypass、P8 row sum及bitmap block sparse、rescale accumulate](../gallery/assets/arxiv-2026-sffs-F1-c6ed0389fd335800.png)](../gallery/papers/arxiv-2026-sffs.md#f1)
+
+*样本外原图 · SFFS · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-sffs.md#f1) · [原文](https://arxiv.org/pdf/2612.36450v1#page=3)*
+
+**先看图：** 为什么小项跳过必须同时影响row sum与PV，是否能据五步数据流断言具体GPU的指令或周期？
+
+<details><summary>核对答案与画法</summary>
+
+§3/Alg1/Table9：每query tile逐key-value tile比较有效x=S−m′，x<τ令P8=0，否则L(x)=q8(448exp(q8(x)))/448；行和及块稀疏PV使用同一P8，块全零才跳过；在线α校准前一tile的l/O，全部tiles后一次O/l归一化。τ先比较，再舍入；α另用unit scale及固定规则。Table9软件参考QK先到FP16、tile sum和product经历更高精度后再舍入，FP8表示值不等于每步FP8硬件指令，箭头不能推出执行周期。
+
+**选图建议：** 用一轮tile明确重用量、按元素/按块的不同运算及最终汇合；性能、误差和硬件指令证据独立汇报。
+
+</details>

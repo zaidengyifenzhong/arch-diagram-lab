@@ -9,6 +9,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **SFFS F4：省EXP操作与可跳PV块的分母区别**<br>[<img src="../experimental/assets/arxiv-2026-sffs-F4.png" alt="左8K/32K绝对十亿EXP计数且各自尺度，右eligible blocks全零比例 0–50%" width="260">](../experimental/assets/arxiv-2026-sffs-F4.png)<br>[读法](experimental-specialized-performance.md#sffs-f4) · [署名](../experimental/credits-arxiv-2026-sffs.md#sffs-f4) | 绝对数量跨度巨大可独立分面但必须明示尺度；元素与块的比例分别作图，注明块资格及配对基线。 |
 | **MIA F11：有限trace业务输出速率柱图**<br>[<img src="../experimental/assets/arxiv-2026-mia-advisor-F11.png" alt="A1009B Terminal40 JPS .030，三方法output tokens/s" width="260">](../experimental/assets/arxiv-2026-mia-advisor-F11.png)<br>[读法](experimental-inference-serving.md#mia-f11) · [署名](../experimental/credits-arxiv-2026-mia-advisor.md#mia-f11) | 吞吐柱图明确分子只业务tokens且分母包含哪些阶段；另报稳态饱和吞吐或请求延迟。 |
 | **MIA F6：长时域任务的latency柱图**<br>[<img src="../experimental/assets/arxiv-2026-mia-advisor-F6.png" alt="Common28两个A100部署，mean TTFT/JCT四面板且非零轴" width="260">](../experimental/assets/arxiv-2026-mia-advisor-F6.png)<br>[读法](experimental-inference-serving.md#mia-f6) · [署名](../experimental/credits-arxiv-2026-mia-advisor.md#mia-f6) | 绝对延迟分面要明确零点；比较长短工作负载时标不同trace、时间尺度和资源条件。 |
 | **PerfGuard F19：内核内同步计算及逐事件导出的消融**<br>[<img src="../experimental/assets/arxiv-2026-perfguard-F19.png" alt="最坏stall µs及daemon CPU百分比，各两方案" width="260">](../experimental/assets/arxiv-2026-perfguard-F19.png)<br>[读法](experimental-distributed-verification.md#perfguard-f19) · [署名](../experimental/credits-arxiv-2026-perfguard.md#perfguard-f19) | 机制消融用不同对象单位分面（绝对stall、单核CPU百分比），饱和时还必须标测量丢失。 |

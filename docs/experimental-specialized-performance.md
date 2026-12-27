@@ -676,3 +676,117 @@ F1是分析模型：989 TFLOP/s除以3.35 TB/s得到约295 FLOP/Byte分界；dec
 **数据 → 画法：** 规则频数用水平条容纳长标签并明确计数对象，将操作分布与单独因果收益/综合QoR区别展示。 对读 [机制图](design-specialized-continued.md#case-root-rtl)。
 
 </details>
+
+<a id="sffs-f2"></a>
+## 原图卡：SFFS F2：量化阶梯与阈值省略分量
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左数值扫shifted score与decoded P，右8K/32K 100%堆叠分解valid scores](../experimental/assets/arxiv-2026-sffs-F2.png)](../experimental/assets/arxiv-2026-sffs-F2.png)
+
+**F2，物理 p4，arXiv 2612.36450v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-sffs.md#sffs-f2) · [原文](https://arxiv.org/pdf/2612.36450v1#page=4)。
+
+**先看图：** 32K 92.60% bypass都表示改变原非零概率吗？单位scale和scale448为什么不同？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.2/§6.3：左Direct FP8、scale448无阈值、SFFS；本值scale448先乘再舍入再除，最小正解码2^-9/448而非2^-9。右32K在同4B scores下37.4%无阈值舍入已零，55.2%原非零却低于τ变零，7.4%保留；两左相加92.6% bypass，但仅中段改变非零code，不等于省略质量mass或实际提速。8K同理21.8+66.2≈88%。
+
+**数据 → 画法：** 数值传递曲线与相同输入的组成比联合画，标固定scale、阈值、舍入顺序和百分比分母；分别解释已经零和人为丢弃。 对读 [机制图](design-specialized-continued.md#case-sffs)。
+
+</details>
+
+<a id="sffs-f3"></a>
+## 原图卡：SFFS F3：不同模型与上下文的目标词召回
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![4B/8B/27B三面板RULER CWE recall与K tokens，27B校准线仅短长度不同](../experimental/assets/arxiv-2026-sffs-F3.png)](../experimental/assets/arxiv-2026-sffs-F3.png)
+
+**F3，物理 p6，arXiv 2612.36450v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-sffs.md#sffs-f3) · [原文](https://arxiv.org/pdf/2612.36450v1#page=6)。
+
+**先看图：** 27B的校准线提高，是否是对同一数据选择阈值后又用它测？8B到32K就是方法不再支持更长上下文吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5–6/Table2/Appendix A：8B原生32K且未扩展位置编码；4B、27B各自被测长度不同。27B所有线在阈值选择留出的IDs20–99，calibrated只在8K/16K用所选阈值，较default提高8.00、12.88个百分点（配对95%区间[0.50,15.25]、[5.50,21.13]）；F7为独立校准IDs0–19。Direct FP8 27B未画，Table7含full-set；不能用图中长短长度或模型间绝对召回推所有任务。
+
+**数据 → 画法：** 多模型分面核对支持的上下文和hold-out分母，校准与测试分开；召回百分比差用百分点，保留未画基线的表格入口。 对读 [机制图](design-specialized-continued.md#case-sffs)。
+
+</details>
+
+<a id="sffs-f4"></a>
+## 原图卡：SFFS F4：省EXP操作与可跳PV块的分母区别
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左8K/32K绝对十亿EXP计数且各自尺度，右eligible blocks全零比例 0–50%](../experimental/assets/arxiv-2026-sffs-F4.png)](../experimental/assets/arxiv-2026-sffs-F4.png)
+
+**F4，物理 p7，arXiv 2612.36450v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-sffs.md#sffs-f4) · [原文](https://arxiv.org/pdf/2612.36450v1#page=7)。
+
+**先看图：** 为何608.98和36.08 billion几乎同高？省92.6%指数能推理出PV乘法节省92.6%吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3：左每长度独立尺度且明确数字，8K36.08→4.35 billion约88.0%、32K608.98→45.09 billion约92.6%；不是按柱高跨长度比成本。右同scores、scale448，8K纯舍入0.12%→阈值27.08%；32K2.34%→40.22%，差37.87pp（取未舍入值），eligible 16×32块需≥507有效未mask entries，排除partial edge。操作数量不同于实际执行时间。
+
+**数据 → 画法：** 绝对数量跨度巨大可独立分面但必须明示尺度；元素与块的比例分别作图，注明块资格及配对基线。 对读 [机制图](design-specialized-continued.md#case-sffs)。
+
+</details>
+
+<a id="sffs-f5"></a>
+## 原图卡：SFFS F5：元素省略、注意力质量与块空稀疏的层级关联
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![前三面板长度扫描，第四27B per query-head散点，纵轴1%以上对数](../experimental/assets/arxiv-2026-sffs-F5.png)](../experimental/assets/arxiv-2026-sffs-F5.png)
+
+**F5，物理 p7，arXiv 2612.36450v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-sffs.md#sffs-f5) · [原文](https://arxiv.org/pdf/2612.36450v1#page=7)。
+
+**先看图：** 92.60% EXP skipped是否意味着省去92.60%注意力质量？95个近全省EXP的head为什么多数不能跳大量block？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3：4B/27B在32K省92.60/79.44%指数，但平均每行reference mass损失12.25/6.20%；eligible all-zero PV blocks约40.20/1.67%，128K仍53.42/5.02%。(d)每点为27B32K query head（384个）非prompt；95 heads省≥90% EXP中68个省块<5%；97.9% omitted exponentials in fully valid blocks仍需乘法。前两面板仅到32K，第三到各自长度；(d) y轴1%以上对数，不能用点高度估同一差值。
+
+**数据 → 画法：** 同一机制用三种分母的独立曲线与细粒度散点展示非线性转化，保留混合尺度和模型/长度覆盖差异。 对读 [机制图](design-specialized-continued.md#case-sffs)。
+
+</details>
+
+<a id="sffs-f6"></a>
+## 原图卡：SFFS F6：固定FP8方案下的稀疏执行对召回差异
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![4B各K长度配对sparse-dense recall差，95% bootstrap横误差棒，0参考线](../experimental/assets/arxiv-2026-sffs-F6.png)](../experimental/assets/arxiv-2026-sffs-F6.png)
+
+**F6，物理 p11，arXiv 2612.36450v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-sffs.md#sffs-f6) · [原文](https://arxiv.org/pdf/2612.36450v1#page=11)。
+
+**先看图：** 4K/8K 误差为0是否能推出任何prompt稀疏kernel逐位相同？96K区间跨零意味着绝对等价吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+Appendix B：100个4B CWE prompts/length，固定FP8 softmax仅改变是否启用块跳，点为paired mean recall difference(pp)，2,000 prompt-pair resamples的95% percentile区间。4K/8K观测召回全部相同；更长负差约0.1–0.2pp，区间宽且可能跨0，不证明数学位级等价或所有任务零误差。软件参考的有限精度累积顺序可影响最终指标，比较非独立两组。
+
+**数据 → 画法：** 方法差异用配对差及零线，写明重采样单位和CI方法；零观测和区间跨零均不宣称严格等价。 对读 [机制图](design-specialized-continued.md#case-sffs)。
+
+</details>
+
+<a id="sffs-f7"></a>
+## 原图卡：SFFS F7：校准阈值的召回与块稀疏权衡
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两长度offset扫描，左召回最优点，右可跳块log百分比](../experimental/assets/arxiv-2026-sffs-F7.png)](../experimental/assets/arxiv-2026-sffs-F7.png)
+
+**F7，物理 p15，arXiv 2612.36450v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-sffs.md#sffs-f7) · [原文](https://arxiv.org/pdf/2612.36450v1#page=15)。
+
+**先看图：** 为什么Δ更负意味着可跳块比例降低？左最高点能当测试集最终收益吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+Appendix E/Fig7：27B校准set IDs0–19，offset仅改τ，P scale448和row-rescale固定；降低cutoff保留更多低分项可能提高recall但减少全零块，右轴对数百分比。8K最佳Δ−3(53.5%)对应τ−9.238，16K最佳Δ−3.76(61.5%)对应约−10；最优点基于选择数据，不是hold-out结果，F3/Table2另给IDs20–99。不同长度最优阈值不同，不能强行共用。
+
+**数据 → 画法：** 画参数扫描的两个冲突目标，标选择点和固定参数、试验集与独立评估集；以log轴表示稀有可跳块。 对读 [机制图](design-specialized-continued.md#case-sffs)。
+
+</details>

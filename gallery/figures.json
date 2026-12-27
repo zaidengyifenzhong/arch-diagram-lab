@@ -13738,6 +13738,30 @@
       "alt_text": "三阶段e-class虚线、蓝新增term、红修改class，乘法及shift等价示例",
       "source_note": "§II-A：原表达式(a×2)≫1；适用规则在合法位宽和语义条件下引入左移等价表达式，继而合并已有等价类；蓝节点是新增term、红虚线表示修改的equivalence class，旧候选在共享结构中保留。饱和是对规则及当前空间的状态描述，不表示所有候选经过物理综合或全局最小ADP。有限位宽溢出与shift规则条件不能从图省略而推广到任何RTL。",
       "paper_notice": "精确版本4幅编号图，F1机制，F3/F4实验，F2包含工具标识只链接。综合后QoR与搜索预算受控，研究针对RTL优化框架，不把学习训练损失当硬件面积、延迟或功耗。"
+    },
+    {
+      "id": "arxiv-2026-sffs-F1-c6ed0389fd335800",
+      "asset": "assets/arxiv-2026-sffs-F1-c6ed0389fd335800.png",
+      "paper_id": "arxiv-2026-sffs",
+      "paper_short": "SFFS",
+      "paper_title": "SFFS: Sparse FlashAttention with FP8 Softmax",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "tile级选择性指数与块稀疏PV数据流",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 2748,
+      "height": 1194,
+      "source_url": "https://arxiv.org/pdf/2612.36450v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.36450v1#page=3",
+      "source_version": "arXiv 2612.36450v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Hui Dong、Haowei Wen、Yanzhao Li、Zhiyuan Zhang、Mingen Zheng、Hui Wang. SFFS: Sparse FlashAttention with FP8 Softmax. arXiv 2612.36450v1. DOI: https://doi.org/10.48550/arXiv.2612.36450. Source: https://arxiv.org/pdf/2612.36450v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.36450v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "FP8 QK scores、max/shift、compare before rounding、EXP bypass、P8 row sum及bitmap block sparse、rescale accumulate",
+      "source_note": "§3/Alg1/Table9：每query tile逐key-value tile比较有效x=S−m′，x<τ令P8=0，否则L(x)=q8(448exp(q8(x)))/448；行和及块稀疏PV使用同一P8，块全零才跳过；在线α校准前一tile的l/O，全部tiles后一次O/l归一化。τ先比较，再舍入；α另用unit scale及固定规则。Table9软件参考QK先到FP16、tile sum和product经历更高精度后再舍入，FP8表示值不等于每步FP8硬件指令，箭头不能推出执行周期。",
+      "paper_notice": "精确预印本七张编号图全部收录，F1非实验算法数据流，F2–F7数值与实验。注意FP8指表示值及软件参考，非每步硬件FP8指令；省操作数和块比例不直接等于端到端提速。"
     }
   ],
   "paper_objects": [
@@ -14520,6 +14544,11 @@
       "paper_id": "arxiv-2026-root-rtl",
       "object_group": "RTL验证、生成与修复工具",
       "specific_object": "RTL等价重写、综合指导的轨迹提取与学习"
+    },
+    {
+      "paper_id": "arxiv-2026-sffs",
+      "object_group": "矩阵与张量计算内核",
+      "specific_object": "FP8 softmax、稀疏attention算术与矩阵块跳过"
     }
   ],
   "reading_guides": [
@@ -20275,7 +20304,24 @@
           "url": "https://arxiv.org/pdf/2612.36620v1#page=2"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-sffs",
+      "primary_object": "矩阵与张量计算内核",
+      "specific_object": "FP8 softmax、稀疏attention算术与矩阵块跳过",
+      "conditional_design_advice": "算术数据流图明确每轮tile边界、共享中间量、阈值先后与精度转换；省元素与省矩阵块是不同粒度。",
+      "this_paper_figure_sequence": "F1计算数据流→F2阈值与舍入→F3任务召回→F4省EXP与块→F5多粒度机制代理→F6固定数值策略的稀疏执行验证→F7校准权衡。",
+      "source_ambiguity_or_scope": "精确预印本七张编号图全部收录，F1非实验算法数据流，F2–F7数值与实验。注意FP8指表示值及软件参考，非每步硬件FP8指令；省操作数和块比例不直接等于端到端提速。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2612.36450v1#page=3"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录156篇论文的599个非实验图示条目（596个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL 共110篇／367条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录157篇论文的600个非实验图示条目（597个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS 共111篇／368条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

@@ -17860,6 +17860,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§IV trajectory analysis：横轴是学习优化轨迹中被选择的rewrite steps数量，常用结构性规则可为后续变换打开表达式空间；低频针对代数或实现级优化。精确PDF图中首条451旁百分比在原图边缘截断，保留原样，不补画。选择频数不是单独的ADP边际收益、独立设计计数或真实执行事件；同一轨迹多个step重复计。需单独对照综合QoR表及消融Table VI，不能把排序视为使用收益排名。"
+    },
+    {
+      "id": "arxiv-2026-sffs-f2",
+      "source_id": "arxiv-2026-sffs",
+      "figure": "F2",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2026-sffs-F2.png",
+      "sha256": "140495a6047f2bf198f4a1db11fdb6b7e18fba792e5e2a0ca33e099946f9fbf9",
+      "width": 2748,
+      "height": 1050,
+      "crop_box_pdf_points": [
+        69,
+        299,
+        527,
+        474
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.2/§6.3：左Direct FP8、scale448无阈值、SFFS；本值scale448先乘再舍入再除，最小正解码2^-9/448而非2^-9。右32K在同4B scores下37.4%无阈值舍入已零，55.2%原非零却低于τ变零，7.4%保留；两左相加92.6% bypass，但仅中段改变非零code，不等于省略质量mass或实际提速。8K同理21.8+66.2≈88%。"
+    },
+    {
+      "id": "arxiv-2026-sffs-f3",
+      "source_id": "arxiv-2026-sffs",
+      "figure": "F3",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-sffs-F3.png",
+      "sha256": "0dcb2d84b6f2ba702839d7036a09fd846c47c516e36854d552d08d6f0f33d125",
+      "width": 2748,
+      "height": 936,
+      "crop_box_pdf_points": [
+        69,
+        325,
+        527,
+        481
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5–6/Table2/Appendix A：8B原生32K且未扩展位置编码；4B、27B各自被测长度不同。27B所有线在阈值选择留出的IDs20–99，calibrated只在8K/16K用所选阈值，较default提高8.00、12.88个百分点（配对95%区间[0.50,15.25]、[5.50,21.13]）；F7为独立校准IDs0–19。Direct FP8 27B未画，Table7含full-set；不能用图中长短长度或模型间绝对召回推所有任务。"
+    },
+    {
+      "id": "arxiv-2026-sffs-f4",
+      "source_id": "arxiv-2026-sffs",
+      "figure": "F4",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-sffs-F4.png",
+      "sha256": "3c8cf35387956d94045a90ce14fda24d9f2dd5d9a22029fe6a292a23581b9886",
+      "width": 2748,
+      "height": 900,
+      "crop_box_pdf_points": [
+        69,
+        69,
+        527,
+        219
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3：左每长度独立尺度且明确数字，8K36.08→4.35 billion约88.0%、32K608.98→45.09 billion约92.6%；不是按柱高跨长度比成本。右同scores、scale448，8K纯舍入0.12%→阈值27.08%；32K2.34%→40.22%，差37.87pp（取未舍入值），eligible 16×32块需≥507有效未mask entries，排除partial edge。操作数量不同于实际执行时间。"
+    },
+    {
+      "id": "arxiv-2026-sffs-f5",
+      "source_id": "arxiv-2026-sffs",
+      "figure": "F5",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-sffs-F5.png",
+      "sha256": "dc01ef3cadd62d350d67e1611adddd319d83c8e45707142d088bb52f57be8c4f",
+      "width": 2748,
+      "height": 954,
+      "crop_box_pdf_points": [
+        69,
+        269,
+        527,
+        428
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3：4B/27B在32K省92.60/79.44%指数，但平均每行reference mass损失12.25/6.20%；eligible all-zero PV blocks约40.20/1.67%，128K仍53.42/5.02%。(d)每点为27B32K query head（384个）非prompt；95 heads省≥90% EXP中68个省块<5%；97.9% omitted exponentials in fully valid blocks仍需乘法。前两面板仅到32K，第三到各自长度；(d) y轴1%以上对数，不能用点高度估同一差值。"
+    },
+    {
+      "id": "arxiv-2026-sffs-f6",
+      "source_id": "arxiv-2026-sffs",
+      "figure": "F6",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-sffs-F6.png",
+      "sha256": "f250741dc2b282df44007f2c79032b7396b243821695a30afea7bdae0df4a8a8",
+      "width": 1344,
+      "height": 936,
+      "crop_box_pdf_points": [
+        305,
+        465,
+        529,
+        621
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Appendix B：100个4B CWE prompts/length，固定FP8 softmax仅改变是否启用块跳，点为paired mean recall difference(pp)，2,000 prompt-pair resamples的95% percentile区间。4K/8K观测召回全部相同；更长负差约0.1–0.2pp，区间宽且可能跨0，不证明数学位级等价或所有任务零误差。软件参考的有限精度累积顺序可影响最终指标，比较非独立两组。"
+    },
+    {
+      "id": "arxiv-2026-sffs-f7",
+      "source_id": "arxiv-2026-sffs",
+      "figure": "F7",
+      "physical_page": 15,
+      "asset": "assets/arxiv-2026-sffs-F7.png",
+      "sha256": "f7c7208272417426677f56dcd799ac036959e7da3bf2067ace486ab44e29f95c",
+      "width": 2748,
+      "height": 996,
+      "crop_box_pdf_points": [
+        69,
+        70,
+        527,
+        236
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Appendix E/Fig7：27B校准set IDs0–19，offset仅改τ，P scale448和row-rescale固定；降低cutoff保留更多低分项可能提高recall但减少全零块，右轴对数百分比。8K最佳Δ−3(53.5%)对应τ−9.238，16K最佳Δ−3.76(61.5%)对应约−10；最优点基于选择数据，不是hold-out结果，F3/Table2另给IDs20–99。不同长度最优阈值不同，不能强行共用。"
     }
   ],
   "sources": {
@@ -20791,6 +20905,26 @@
       "bytes": 726016,
       "sha256": "9db0b145dda9e08fe5b38011a8333e2906eb14c97e3a4f0f2d002c6ca4d75cf8",
       "license_evidence": "Exact arXiv v1 explicitly CC BY 4.0. F1/F3/F4 and captions inspected; F2 with tool marks source-only.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-sffs": {
+      "title": "SFFS: Sparse FlashAttention with FP8 Softmax",
+      "authors": [
+        "Hui Dong",
+        "Haowei Wen",
+        "Yanzhao Li",
+        "Zhiyuan Zhang",
+        "Mingen Zheng",
+        "Hui Wang"
+      ],
+      "version": "arXiv 2612.36450v1",
+      "doi": "10.48550/arXiv.2612.36450",
+      "url": "https://arxiv.org/pdf/2612.36450v1",
+      "bytes": 742186,
+      "sha256": "e62bc16f9ad23393dd95c8e10315a96596aa0d87760b1af55197cb9c6f8b52c5",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F7 and captions visually inspected; no separate third-party attribution identified.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
