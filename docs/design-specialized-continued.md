@@ -1223,3 +1223,15 @@ F1抽象CPU/GPU存储和kernel选择；F2为编号的代数公式流程，[原�
 **选图建议：** 将通信与计算分泳道，标输入/输出依赖、warmup与稳态，并注明时间单位tile waves；实际加速须用匹配baseline测量。
 
 </details>
+
+### 原文对读：Spikes as Needed 的硬件分区与电源测量边界（仅链接）
+
+[ICCAD 2026 论文的精确 arXiv v1](https://arxiv.org/abs/2612.40014v1) · [F2，p3](https://arxiv.org/pdf/2612.40014v1#page=3) · [F3，p5](https://arxiv.org/pdf/2612.40014v1#page=5) · [实验图卡 F7](experimental-specialized-performance.md#spikesneeded-f7)。F2含机制与测试轨迹的混合图，F3设备图标来源未单独核验，因此保留原文链接，不计入设计原图。
+
+**先看图：** F3中所有encoder算子都位于Loihi 2吗？完成一次科学重建的系统能耗是否等于F7测得的芯片能量？
+
+<details><summary>核对答案</summary>
+
+§3.2：edge node有host CPU、neuromorphic coprocessor，连续型卷积stem、membrane-augmented readout仍在host，encoding LIF和两ChannelLIF层映射Loihi 2 neurocores，中央共享decoder重建velocity map。切换逻辑依据窗口估计SNR及剩余能量，控制示意图与真实电源测量的边界不同。F7在8 receiver测片上17.65mJ、完整edge node48.2mJ（含host与link），不含中心解码服务整个阵列成本；图示14 receiver部署不是单板14 receiver实测。F2的CPU/neuromorphic功率对照是执行模型示意，静态功耗仍存在，实际能耗与静态功耗见F7，不可把脉冲占空比直接映射为节点能耗。硬件抽象图必须保留被移出加速器的计算和通信，否则会夸大能效优势。
+
+</details>

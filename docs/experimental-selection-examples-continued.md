@@ -307,3 +307,9 @@
 | SFFS F7：校准阈值的召回与块稀疏权衡 | 画参数扫描的两个冲突目标，标选择点和固定参数、试验集与独立评估集；以log轴表示稀有可跳块。 | [SFFS F7](experimental-specialized-performance.md#sffs-f7) |
 | SubCubicLLM F6：三种kernel融合配置的运行时间下降 | 随批量变化的相对图明示工作量B×S、基线支持范围、缓存预热和单位；分开kernel百分比减少、速度倍数与端到端延迟。 | [SubCubicLLM F6](experimental-specialized-performance.md#subcubicllm-f6) |
 | SubCubicLLM F7：训练MLP与AllGather重叠的kernel性能 | 训练kernel扫batch时标明collective、分布策略基线与相对减少分母；峰值和稳定区分开，完整epoch另报。 | [SubCubicLLM F7](experimental-specialized-performance.md#subcubicllm-f7) |
+| SpikesNeeded F1：同合成burst输入下的激活稀疏率 | 多机制热图统一输入时轴及单元数，写非零判据和分母；连接到操作量与独立能耗验证，不从稀疏度直接推功率。 | [SpikesNeeded F1](experimental-specialized-performance.md#spikesneeded-f1) |
+| SpikesNeeded F4：实波场到连续激活再到稀疏脉冲 | 同样本的输入、中间状态和输出脉冲对齐时间原点，注明纵轴对象变化和阈值编码，示例与跨样本统计区分。 | [SpikesNeeded F4](experimental-specialized-performance.md#spikesneeded-f4) |
+| SpikesNeeded F5：输入事件、spike数和运算数的关联 | 机制链用独立散点连接输入稀疏、事件数与运算数量，标分子/参考量及样本，另用硬件测量闭环能效。 | [SpikesNeeded F5](experimental-specialized-performance.md#spikesneeded-f5) |
+| SpikesNeeded F6：噪声下重建质量与膜电位轨迹 | 用同样本多条件的结果图、汇总曲线和中间机制trace配对，标每层统计对象与SNR，不把说明性个案当一般保证。 | [SpikesNeeded F6](experimental-specialized-performance.md#spikesneeded-f6) |
+| SpikesNeeded F7：芯片动态能量与完整节点能量边界 | 能耗图按组件和静态/动态拆分、画明确边界线，匹配相同receiver需求；外推容量、续航和实机测量分开。 | [SpikesNeeded F7](experimental-specialized-performance.md#spikesneeded-f7) |
+| SpikesNeeded F8：异构五节点逐步替换的质量变化 | 渐进部署扫描要标离散节点数、同decoder、场景难度与百分点变化；单一质量曲线不能代替能源及通信成本。 | [SpikesNeeded F8](experimental-specialized-performance.md#spikesneeded-f8) |

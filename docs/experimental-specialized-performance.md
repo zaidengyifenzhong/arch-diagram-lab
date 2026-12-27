@@ -828,3 +828,117 @@ Appendix E/Fig7：27B校准set IDs0–19，offset仅改τ，P scale448和row-res
 **数据 → 画法：** 训练kernel扫batch时标明collective、分布策略基线与相对减少分母；峰值和稳定区分开，完整epoch另报。 对读 [机制图](design-specialized-continued.md#case-subcubic-llm)。
 
 </details>
+
+<a id="spikesneeded-f1"></a>
+## 原图卡：SpikesNeeded F1：同合成burst输入下的激活稀疏率
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![同输入、每范式256units，CNN/LSTM/Transformer/SNN连续时空输出，非零比例](../experimental/assets/arxiv-2026-spikes-needed-F1.png)](../experimental/assets/arxiv-2026-spikes-needed-F1.png)
+
+**F1，物理 p3，arXiv 2612.40014v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-spikes-needed.md#spikesneeded-f1) · [原文](https://arxiv.org/pdf/2612.40014v1#page=3)。
+
+**先看图：** 0.8% active是否意味着总能耗为CNN的0.8%？四组的颜色深浅可直接比较输出幅值吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.1/F1：相同burst示例，每256units，active是(unit,timestep)输出非零占比；CNN53%、LSTM100%、TF54%、SNN LIF0.8%，分母不是所有硬件指令。连续输出及二值spike量纲不同，不等于直接能耗比或精度，后文F7实测含静态/动态边界。合成输入是机制示例的数值实验，不代表真实数据8.5%平均firing rate。
+
+**数据 → 画法：** 多机制热图统一输入时轴及单元数，写非零判据和分母；连接到操作量与独立能耗验证，不从稀疏度直接推功率。
+
+</details>
+
+<a id="spikesneeded-f4"></a>
+## 原图卡：SpikesNeeded F4：实波场到连续激活再到稀疏脉冲
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![FlatVel-A样本输入70receiver×125steps，conv stem 256通道、encoding LIF脉冲](../experimental/assets/arxiv-2026-spikes-needed-F4.png)](../experimental/assets/arxiv-2026-spikes-needed-F4.png)
+
+**F4，物理 p6，arXiv 2612.40014v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-spikes-needed.md#spikesneeded-f4) · [原文](https://arxiv.org/pdf/2612.40014v1#page=6)。
+
+**先看图：** 不同面板纵轴是同一个物理量吗？7.2%能算出所有样本平均能耗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1/4.2：OpenFWI FlatVel-A单例，原1000时间步8×pool至125，输入70 receiver；conv stem输出为连续激活channel，非零100%，encoding LIF二值spike 7.2%。纵轴由receiver变channel，不是相同传感器；不同样本/数据集firing rate为6.4–12.4%均8.5%，单例7.2不是总体。作者输出视觉诊断非原始硬件功耗。
+
+**数据 → 画法：** 同样本的输入、中间状态和输出脉冲对齐时间原点，注明纵轴对象变化和阈值编码，示例与跨样本统计区分。
+
+</details>
+
+<a id="spikesneeded-f5"></a>
+## 原图卡：SpikesNeeded F5：输入事件、spike数和运算数的关联
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三OpenFWI数据集各500测试样本，两行散点，Spearman系数与dense MAC参考](../experimental/assets/arxiv-2026-spikes-needed-F5.png)](../experimental/assets/arxiv-2026-spikes-needed-F5.png)
+
+**F5，物理 p6，arXiv 2612.40014v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-spikes-needed.md#spikesneeded-f5) · [原文](https://arxiv.org/pdf/2612.40014v1#page=6)。
+
+**先看图：** 横轴事件数是否就是总spike？相关系数正是否足以断言能耗斜率？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2：每trace input event是幅值>30%、相距≥20 steps的peak；上排对L2 spike count，Spearman +0.71–0.87。下排total SNN spikes对每样本operation count，相关≥+0.95，每spike触发固定synops，虚线为dense CNN MAC预算。两排行为不同、每点一测试sample，synops和MAC物理能量不同，相关不提供实机耗电斜率、不是整体因果证明。
+
+**数据 → 画法：** 机制链用独立散点连接输入稀疏、事件数与运算数量，标分子/参考量及样本，另用硬件测量闭环能效。
+
+</details>
+
+<a id="spikesneeded-f6"></a>
+## 原图卡：SpikesNeeded F6：噪声下重建质量与膜电位轨迹
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左两数据集样本clean/20/10dB CNN/SNN重建SSIM，中上三数据集SSIM-SNR，右下代表L1通道轨迹](../experimental/assets/arxiv-2026-spikes-needed-F6.png)](../experimental/assets/arxiv-2026-spikes-needed-F6.png)
+
+**F6，物理 p7，arXiv 2612.40014v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-spikes-needed.md#spikesneeded-f6) · [原文](https://arxiv.org/pdf/2612.40014v1#page=7)。
+
+**先看图：** 单通道同七次阈值穿越是否保证所有噪声输入下SNN输出一样？clean与10dB是同一个评估条件吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3：左每图具体sample SSIM，不是数据集均值；右上跨3代表数据集的SNR扫描，SNN实线/CNN虚线，噪声增大后相对优势；全10数据集clean CNN均领先、SNN质量平均保留94.1%，10dB SNN领先10/10。右下代表channel β0.94 θ1.08，两输入pre-reset轨迹于同7个时步穿阈，说明一个案例的膜级解释，不证明所有channel输入完全一样或未测SNR鲁棒。
+
+**数据 → 画法：** 用同样本多条件的结果图、汇总曲线和中间机制trace配对，标每层统计对象与SNR，不把说明性个案当一般保证。
+
+</details>
+
+<a id="spikesneeded-f7"></a>
+## 原图卡：SpikesNeeded F7：芯片动态能量与完整节点能量边界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左receiver数对动态mJ (log y)，右8 receiver的Pi5与Loihi2整节点分解和chip boundary](../experimental/assets/arxiv-2026-spikes-needed-F7.png)](../experimental/assets/arxiv-2026-spikes-needed-F7.png)
+
+**F7，物理 p8，arXiv 2612.40014v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-spikes-needed.md#spikesneeded-f7) · [原文](https://arxiv.org/pdf/2612.40014v1#page=8)。
+
+**先看图：** 为什么17.7mJ与48.2mJ同时正确？31×和5.6×的能效比是同一个系统边界吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.4/Table4：8 receiver Pi5完整CNN node162.3mJ、动态约90mJ；Loihi2 spike-driven stages芯片17.65mJ（动态2.85mJ），9×总量/31×动态对比仅chip边界。加入host stem/readout、host-neurocore link，完整SNN node48.2mJ，约3.4×总量/5.6×动态；latency28.4ms芯片+8ms host，相比Pi27.3ms。右柱部件和芯片虚线不可混用。14 receiver需多板/预测，实测最多8，Table4续航投影Loihi2板不含host。
+
+**数据 → 画法：** 能耗图按组件和静态/动态拆分、画明确边界线，匹配相同receiver需求；外推容量、续航和实机测量分开。
+
+</details>
+
+<a id="spikesneeded-f8"></a>
+## 原图卡：SpikesNeeded F8：异构五节点逐步替换的质量变化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五OpenFWI数据集，横轴SNN edge encoder占比，右标all-SNN相对all-CNN的SSIM百分点变化](../experimental/assets/arxiv-2026-spikes-needed-F8.png)](../experimental/assets/arxiv-2026-spikes-needed-F8.png)
+
+**F8，物理 p8，arXiv 2612.40014v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-spikes-needed.md#spikesneeded-f8) · [原文](https://arxiv.org/pdf/2612.40014v1#page=8)。
+
+**先看图：** 20%是每个节点20%神经元被替换还是五节点中的一个？能据几乎平坦的质量曲线推实际能耗曲线也平坦？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.5：五节点每点替换一个CNN encoder为SNN，20%即1/5、100%即5/5，中心decoder相同。三易/中等场景变化小，两困难场景Style-B/CurveFault-B质量损失约11.9/11.2pp（见右标），不同输入难度有退化。该图只展示SSIM质量，不是测量整个异构阵列能耗，不能当每一种替换次序都同样表现。
+
+**数据 → 画法：** 渐进部署扫描要标离散节点数、同decoder、场景难度与百分点变化；单一质量曲线不能代替能源及通信成本。
+
+</details>

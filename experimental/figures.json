@@ -18012,6 +18012,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§7.3：LoRA训练场景的overlapped MLP sub-cubic kernels+AllGather相对PyTorchFSDP；峰值约34%缩时后趋于15%，指相对差，不说明绝对runtime随batch反而降低。作者认为专用通信warp相对PyTorch多stream重叠带来额外改善，不能从此图单独拆解通信与算术的独立因果增益。完整训练1 epoch另外Table6最高约12%快，不把kernel改善直接移植为训练整体。"
+    },
+    {
+      "id": "arxiv-2026-spikes-needed-f1",
+      "source_id": "arxiv-2026-spikes-needed",
+      "figure": "F1",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-spikes-needed-F1.png",
+      "sha256": "3294fe7399a3093f3489326baff1a7c042dad4df92d20e2437020f1069e2b189",
+      "width": 1458,
+      "height": 1242,
+      "crop_box_pdf_points": [
+        317,
+        166,
+        560,
+        373
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.1/F1：相同burst示例，每256units，active是(unit,timestep)输出非零占比；CNN53%、LSTM100%、TF54%、SNN LIF0.8%，分母不是所有硬件指令。连续输出及二值spike量纲不同，不等于直接能耗比或精度，后文F7实测含静态/动态边界。合成输入是机制示例的数值实验，不代表真实数据8.5%平均firing rate。"
+    },
+    {
+      "id": "arxiv-2026-spikes-needed-f4",
+      "source_id": "arxiv-2026-spikes-needed",
+      "figure": "F4",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-spikes-needed-F4.png",
+      "sha256": "4b5ab5758e4348e4300aae5c7f5d178a65d26287c3c88c6f92e8b0314c5635e8",
+      "width": 1368,
+      "height": 1392,
+      "crop_box_pdf_points": [
+        60,
+        83,
+        288,
+        315
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1/4.2：OpenFWI FlatVel-A单例，原1000时间步8×pool至125，输入70 receiver；conv stem输出为连续激活channel，非零100%，encoding LIF二值spike 7.2%。纵轴由receiver变channel，不是相同传感器；不同样本/数据集firing rate为6.4–12.4%均8.5%，单例7.2不是总体。作者输出视觉诊断非原始硬件功耗。"
+    },
+    {
+      "id": "arxiv-2026-spikes-needed-f5",
+      "source_id": "arxiv-2026-spikes-needed",
+      "figure": "F5",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-spikes-needed-F5.png",
+      "sha256": "f49f22939f2a8640c43d96ac71975f92f4c5002ccf01b7c0394387aefc41ee01",
+      "width": 1458,
+      "height": 1302,
+      "crop_box_pdf_points": [
+        317,
+        83,
+        560,
+        300
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2：每trace input event是幅值>30%、相距≥20 steps的peak；上排对L2 spike count，Spearman +0.71–0.87。下排total SNN spikes对每样本operation count，相关≥+0.95，每spike触发固定synops，虚线为dense CNN MAC预算。两排行为不同、每点一测试sample，synops和MAC物理能量不同，相关不提供实机耗电斜率、不是整体因果证明。"
+    },
+    {
+      "id": "arxiv-2026-spikes-needed-f6",
+      "source_id": "arxiv-2026-spikes-needed",
+      "figure": "F6",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-spikes-needed-F6.png",
+      "sha256": "9254895e7b84518cdcaaeed593b3c52c51a496c54ed81cad3b29ba788db881fe",
+      "width": 3054,
+      "height": 1278,
+      "crop_box_pdf_points": [
+        52,
+        81,
+        561,
+        294
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3：左每图具体sample SSIM，不是数据集均值；右上跨3代表数据集的SNR扫描，SNN实线/CNN虚线，噪声增大后相对优势；全10数据集clean CNN均领先、SNN质量平均保留94.1%，10dB SNN领先10/10。右下代表channel β0.94 θ1.08，两输入pre-reset轨迹于同7个时步穿阈，说明一个案例的膜级解释，不证明所有channel输入完全一样或未测SNR鲁棒。"
+    },
+    {
+      "id": "arxiv-2026-spikes-needed-f7",
+      "source_id": "arxiv-2026-spikes-needed",
+      "figure": "F7",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-spikes-needed-F7.png",
+      "sha256": "f95e99fc60075282f1c6ac69b1a7d572e4af6d8ec022f5640a120e69e1e5f49c",
+      "width": 1464,
+      "height": 750,
+      "crop_box_pdf_points": [
+        53,
+        86,
+        297,
+        211
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.4/Table4：8 receiver Pi5完整CNN node162.3mJ、动态约90mJ；Loihi2 spike-driven stages芯片17.65mJ（动态2.85mJ），9×总量/31×动态对比仅chip边界。加入host stem/readout、host-neurocore link，完整SNN node48.2mJ，约3.4×总量/5.6×动态；latency28.4ms芯片+8ms host，相比Pi27.3ms。右柱部件和芯片虚线不可混用。14 receiver需多板/预测，实测最多8，Table4续航投影Loihi2板不含host。"
+    },
+    {
+      "id": "arxiv-2026-spikes-needed-f8",
+      "source_id": "arxiv-2026-spikes-needed",
+      "figure": "F8",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-spikes-needed-F8.png",
+      "sha256": "c6c2f25092736a43bf12952f8f7b84c40940df92021d6b2dec269e87b7bbece8",
+      "width": 1464,
+      "height": 768,
+      "crop_box_pdf_points": [
+        316,
+        84,
+        560,
+        212
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.5：五节点每点替换一个CNN encoder为SNN，20%即1/5、100%即5/5，中心decoder相同。三易/中等场景变化小，两困难场景Style-B/CurveFault-B质量损失约11.9/11.2pp（见右标），不同输入难度有退化。该图只展示SSIM质量，不是测量整个异构阵列能耗，不能当每一种替换次序都同样表现。"
     }
   ],
   "sources": {
@@ -20978,6 +21092,26 @@
       "bytes": 442403,
       "sha256": "3f9189b27434d4857a37338b4f299acaff94092a66dffce2739ebe8138592773",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F7/captions inspected; F2 formula-only source link; F1/F3–F7 no separate third-party attribution identified.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-spikes-needed": {
+      "title": "Spikes as Needed: Energy-Efficient and Noise-Robust Distributed Neuromorphic Encoding",
+      "authors": [
+        "Yuchen Yuan",
+        "Alberta Dadeboe",
+        "Ramashish Gaurav",
+        "Youzuo Lin",
+        "Yang (Cindy) Yi",
+        "Lei Yang"
+      ],
+      "version": "arXiv 2612.40014v1",
+      "doi": "10.48550/arXiv.2612.40014",
+      "url": "https://arxiv.org/pdf/2612.40014v1",
+      "bytes": 2079709,
+      "sha256": "731828c302dacef667f7e9fc9b0aa0121f6c792646ad0aab68f7f72dc5a6a89d",
+      "license_evidence": "Exact arXiv v1 and PDF front matter explicitly CC BY 4.0. F1/F4–F8 and captions inspected, generated outputs and scientific diagnostic plots from OpenFWI and synthetic input, no separate third-party image attribution. F2 mixed, F3 device marks source-only.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
