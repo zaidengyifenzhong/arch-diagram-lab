@@ -292,3 +292,5 @@
 | ShortPrompts F5：仅改变turn释放规则的反事实 | 同输入seed和干预在一图直接对照，标最后计划到达及评价窗；把改变的release语义写入图注，而不是只换方法颜色。 | [ShortPrompts F5](experimental-inference-serving.md#shortprompts-f5) |
 | ShortPrompts F6：空闲复用与free-pool turnover的关联 | 分箱趋势注明无量纲分母、各箱样本数、过滤条件和断线；不同组的稀疏区不能靠插值生成不存在的证据。 | [ShortPrompts F6](experimental-inference-serving.md#shortprompts-f6) |
 | ShortPrompts F7：session cap和可容纳工作集边界 | 同一事件图显示截幅与实际峰值、容量带的计算口径；cap策略需要同时报告客户端排队、未完成或未准入，不能仅看服务器队列。 | [ShortPrompts F7](experimental-inference-serving.md#shortprompts-f7) |
+| RushHour F3：未正确结束的四类结果计数 | 堆叠计数按互斥结果分类，注明相同分母及省略的成功类别，标总数不把未显示的正确停止误称修复成功。 | [RushHour F3](experimental-distributed-verification.md#rushhour-f3) |
+| RushHour F4：条件正确终点的耗时点阵分布 | 展示条件分布需同时给纳入/排除样本、终点定义、log轴与中位，和F3失败计数及包含排队的独立延迟指标配读。 | [RushHour F4](experimental-distributed-verification.md#rushhour-f4) |

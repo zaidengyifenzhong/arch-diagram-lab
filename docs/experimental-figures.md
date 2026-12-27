@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **931 张实验原图（142 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **933 张实验原图（143 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -11,7 +11,7 @@
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-perfguard-F8.png" alt="绿色responsiveness与0.8阈值，蓝wake p99 log，阴影默认LAVD在用，断轴" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-moe-suika-F12.png" alt="x对数startup score，y compact/parallel throughput，阈值与分区" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-heterogeneity-F3.png" alt="横轴wafer-scale compute efficiency，异构80.5/19.5曲线、同构MI300X基线、假设.30标线" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-mia-advisor-F9.png" alt="提交231、返回197、有效197、decision用了170 handles" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-rushhour-F3.png" alt="3个LLM分组×5部署横向堆叠，incorrect finish/premature stop/misdiagnosed stop/no repair，总数标签" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-checkmatertl-F3.png" alt="9B与27B两训练曲线左general reward，右syntax/stimulus/checking六奖励分面及逻辑门控箭头" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
@@ -42,7 +42,7 @@
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：25 张完整原图。
 - [专用硬件、封装与系统性能](experimental-specialized-performance.md)：33 张完整原图。
 - [推理服务与质量—成本取舍](experimental-inference-serving.md)：69 张完整原图。
-- [分布式系统验证与性能](experimental-distributed-verification.md)：37 张完整原图。
+- [分布式系统验证与性能](experimental-distributed-verification.md)：39 张完整原图。
 - [HPC 实机性能、功率与能效](experimental-hpc-energy.md)：32 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 

@@ -885,3 +885,40 @@ F1将亚稳态过程表示为四个KV池快照（作者明确注明机制示意�
 不能。RampMeter F13的物理GPU/CPU tier占用含保留的idle cache，即使健康也近满；open-session未来需求估计另画为pool比值。ShortPrompts §3.4/F2 的vLLM usage指标只计运行请求占池，idle cached prefix位于free-block queue，未计入usage。后者TTFT从释放时起算还遗漏依赖导致的release前等待；RampMeter F16/F18将准入等待计入TTFT。两篇一前一后绘出相似失效故事，但包含对象、时间原点与服务器、load regime不同，不构成相同容量边界的直接复现。
 
 </details>
+
+<a id="case-rushhour"></a>
+## 180. RushHour：故障上下文、修复授权与执行正确性
+
+F1画出login node、compute nodes与外部推理服务的结构及权限边界；F2用真实P-001案例说明future如何跨故障保持未完成、修复如何进入原allocation。配合[实验轨](../experimental/credits-arxiv-2026-rushhour.md)的四类失败终点和条件延迟分布。
+
+### F1：工作流修复控制面与执行节点的结构图
+
+[![login node上的workflow、router/WMS/records/policy/context/correctness checker/repairer，compute nodes的workers与environment reader，LLM外部服务](../gallery/assets/arxiv-2026-rushhour-F1-da4eaffec7c116cf.png)](../gallery/papers/arxiv-2026-rushhour.md#f1)
+
+*样本外原图 · RushHour · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-rushhour.md#f1) · [原文](https://arxiv.org/pdf/2612.38027v1#page=3)*
+
+**先看图：** LLM在图中能直接修改正在运行的WMS及共享集群状态吗？policy checker和correctness checker是否是同一验证？
+
+<details><summary>核对答案与画法</summary>
+
+§III：router包装Dask/Parsl/Ray的提交入口，返回future，失败时截获且不resolve。repairer由失败上下文生成提案，site+user policy checker逐项准入才提交；shell变体仅在私有副本及临时目录测试。执行后correctness checker依据固定输入、科学任务、输出校验、allocation和policy记录检查。worker可替换而pilot allocation可仍在，新资源超现allocation则重提；图为逻辑/部署边界非时延数据。
+
+**选图建议：** 区分应用、调度控制与计算节点，提案箭头不同于批准动作，前置授权和事后正确性画为两个独立检查点。
+
+</details>
+
+### F2：真实P-001故障的修复序列和future依赖
+
+[![LLM、workflow script、RushHour、WMS、workers、environment reader六泳道，failure/repair/recovery三阶段](../gallery/assets/arxiv-2026-rushhour-F2-0b412e875fe4fb3e.png)](../gallery/papers/arxiv-2026-rushhour.md#f2)
+
+*样本外原图 · RushHour · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-rushhour.md#f2) · [原文](https://arxiv.org/pdf/2612.38027v1#page=4)*
+
+**先看图：** 为什么worker失败之后trsm()保持等待？红reject回路、stop和approve会不会一起发生？
+
+<details><summary>核对答案与画法</summary>
+
+§III/IV-B：potrf失败而future未resolve，依赖它的trsm持有；诊断为TMPDIR路径过长，repairer提出替代环境设置，经policy checker批准后WMS在同pilot job内拉起workers并重提potrf，收到结果才resolve downstream。拒绝仅转下一轮，停止/预算耗尽为另一路径；不是同时发生。图有真实故障出处但无时间刻度，不能据竖直位置估修复时长。
+
+**选图建议：** 用泳道分别标请求/返回、错误、分支和依赖future，明确allocation持续边界；时刻/耗时须另用测量图。
+
+</details>

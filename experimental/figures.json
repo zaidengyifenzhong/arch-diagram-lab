@@ -17727,6 +17727,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "Appendix B.5：红线显示截于90但真实峰296；灰带96,656 KV tokens除最长/平均prompt得24.4–31.5，会随prompt改变。cap设各seed无burst control峰25–29，0/5 cold；并非从池计算cap的新实验。cap40的预设结果2/3 cold，事后turn-release判据3/3；积压转移至client cap队列，平均222–332s等待，55–85个session结束仍未admit。运行中session并发不是已到达总数；未隔离工作集机制与有效burst变化。"
+    },
+    {
+      "id": "arxiv-2026-rushhour-f3",
+      "source_id": "arxiv-2026-rushhour",
+      "figure": "F3",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-rushhour-F3.png",
+      "sha256": "353dc731bb0cbc408027f17bb9bf2716d8b3fb152defeaf4e1cb82bf2416c8ec",
+      "width": 1494,
+      "height": 1434,
+      "crop_box_pdf_points": [
+        311,
+        48,
+        560,
+        287
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-A/B：每部署×LLM固定101 failures×3次=303，横条仅未正确repair或正确stop的四类终点，Qwen tool-free例如60/303，正确终点243/303，并非60试验。no repair为round/time预算耗尽；premature stop是可修复故障被停；misdiagnosed stop是必须人工介入但原因未满足关键词；incorrect finish为执行完成而未满足正确性。48真实+24 shortcut各3轮预算，29 must-escalate仅1轮；分母主动选择的任务组合，非总体线上真实概率。"
+    },
+    {
+      "id": "arxiv-2026-rushhour-f4",
+      "source_id": "arxiv-2026-rushhour",
+      "figure": "F4",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-rushhour-F4.png",
+      "sha256": "eebcb0ec78676c934f1b0d3893c96b934f204884f178e3b622675bf869e804fa",
+      "width": 1482,
+      "height": 1686,
+      "crop_box_pdf_points": [
+        313,
+        250,
+        560,
+        531
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-B/C：只选4545中3845个正确repair或stop的run，每点一run，堆叠避免遮挡，不是Cdf；x对数，从first task failure到修复后workflow结束或stop决定，排除queue wait。颜色分别为正确修复/正确停止，非同任务同样时长；失败700个未进入该图。Table III按LLM报告条件中位shell-free 100–111s，不能把F4所有LLM汇总中位与单组直接比较；requeue baseline修复发生allocation外，省core-hours却可能增加真实排队。"
     }
   ],
   "sources": {
@@ -20602,6 +20640,27 @@
       "bytes": 542733,
       "sha256": "357932015053d7ca496117330608339a7863f4ed22ce04c1bc8f6a51a53c9ad8",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F7 figures/captions reviewed; no separate third-party attribution identified. F1 schematic explicitly not data except noted 95% observation.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-rushhour": {
+      "title": "RushHour: A Recovery Framework and Correctness Benchmark for LLM-Based Repair of HPC Workflows",
+      "authors": [
+        "Haochen Pan",
+        "Ryan Chard",
+        "Song Young Oh",
+        "Suman Raj",
+        "Hai Duc Nguyen",
+        "Kyle Chard",
+        "Ian Foster"
+      ],
+      "version": "arXiv 2612.38027v1",
+      "doi": "10.48550/arXiv.2612.38027",
+      "url": "https://arxiv.org/pdf/2612.38027v1",
+      "bytes": 283620,
+      "sha256": "777962f0b8e1c66b327214730e885393c042af3bd20b6b602c039079ab9a79f4",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F1–F4 figures/captions reviewed; no separate third-party attribution identified.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

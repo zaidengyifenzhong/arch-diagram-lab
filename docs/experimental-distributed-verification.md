@@ -705,3 +705,41 @@ Appendix E：sending smoltcp→Linux和receiving反向独立bench，10轮中位�
 **数据 → 画法：** 机制消融用不同对象单位分面（绝对stall、单核CPU百分比），饱和时还必须标测量丢失。 对读 [架构机制](design-systems-continued.md#case-perfguard)。
 
 </details>
+
+<a id="rushhour-f3"></a>
+## 原图卡：RushHour F3：未正确结束的四类结果计数
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![3个LLM分组×5部署横向堆叠，incorrect finish/premature stop/misdiagnosed stop/no repair，总数标签](../experimental/assets/arxiv-2026-rushhour-F3.png)](../experimental/assets/arxiv-2026-rushhour-F3.png)
+
+**F3，物理 p7，arXiv 2612.38027v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rushhour.md#rushhour-f3) · [原文](https://arxiv.org/pdf/2612.38027v1#page=7)。
+
+**先看图：** 横轴每组总数60表示总共只运行60次吗？正确停止是否也计入失败结果？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-A/B：每部署×LLM固定101 failures×3次=303，横条仅未正确repair或正确stop的四类终点，Qwen tool-free例如60/303，正确终点243/303，并非60试验。no repair为round/time预算耗尽；premature stop是可修复故障被停；misdiagnosed stop是必须人工介入但原因未满足关键词；incorrect finish为执行完成而未满足正确性。48真实+24 shortcut各3轮预算，29 must-escalate仅1轮；分母主动选择的任务组合，非总体线上真实概率。
+
+**数据 → 画法：** 堆叠计数按互斥结果分类，注明相同分母及省略的成功类别，标总数不把未显示的正确停止误称修复成功。 对读 [机制图](design-systems-continued.md#case-rushhour)。
+
+</details>
+
+<a id="rushhour-f4"></a>
+## 原图卡：RushHour F4：条件正确终点的耗时点阵分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![5部署分组，同一对数秒轴，每个mark一run，绿正确修复紫正确停止，中位竖线及5min参考](../experimental/assets/arxiv-2026-rushhour-F4.png)](../experimental/assets/arxiv-2026-rushhour-F4.png)
+
+**F4，物理 p8，arXiv 2612.38027v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rushhour.md#rushhour-f4) · [原文](https://arxiv.org/pdf/2612.38027v1#page=8)。
+
+**先看图：** 为何图中修复时间较短不能单独证明系统整体更可靠？等待重新排队是否包括？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-B/C：只选4545中3845个正确repair或stop的run，每点一run，堆叠避免遮挡，不是Cdf；x对数，从first task failure到修复后workflow结束或stop决定，排除queue wait。颜色分别为正确修复/正确停止，非同任务同样时长；失败700个未进入该图。Table III按LLM报告条件中位shell-free 100–111s，不能把F4所有LLM汇总中位与单组直接比较；requeue baseline修复发生allocation外，省core-hours却可能增加真实排队。
+
+**数据 → 画法：** 展示条件分布需同时给纳入/排除样本、终点定义、log轴与中位，和F3失败计数及包含排队的独立延迟指标配读。 对读 [机制图](design-systems-continued.md#case-rushhour)。
+
+</details>
