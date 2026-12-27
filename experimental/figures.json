@@ -14816,6 +14816,196 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§V-E在Qwen3.5-27B 8K的仿真：TPU BF16 3.88→medium2.07 J/token（约46.6%），H100 2.51→1.13（约55%）；inset mJ/token仅codec，medium4.85/2.79，高精度8.31/4.75。低精度能耗更低但准确率条件不同，TableIII另查。纵轴单位相差1000倍；分子总量包括计算、通信、SRAM和codec，不应将小插图视为系统总量。"
+    },
+    {
+      "id": "arxiv-2026-brace-f1",
+      "source_id": "arxiv-2026-brace",
+      "figure": "F1",
+      "physical_page": 2,
+      "asset": "assets/arxiv-2026-brace-F1.png",
+      "sha256": "7c6a461adb5775ef1f64d590e06e01f2cb98e82c1d7ad6096bd678e7a3f6cc99",
+      "width": 1062,
+      "height": 870,
+      "crop_box_pdf_points": [
+        87,
+        64,
+        264,
+        209
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F1和Appendix N.3是Llama3.1-8B三Agent pilot，TEXT77.7%、zero70.9%。10% ranked77.3%；文中配对差约−0.3pp及区间[−2.7,2.0]在此pilot 3pp等价阈值内。曲线不具跨模型结论，ranked/random为不同选择对照；F4另比较输出分布KL而非准确率。"
+    },
+    {
+      "id": "arxiv-2026-brace-f2",
+      "source_id": "arxiv-2026-brace",
+      "figure": "F2",
+      "physical_page": 2,
+      "asset": "assets/arxiv-2026-brace-F2.png",
+      "sha256": "0054fc11842ce2495642f2047ab2ba34ab1052cc1e0c6483a027933d6bdc9b20",
+      "width": 1062,
+      "height": 882,
+      "crop_box_pdf_points": [
+        333,
+        62,
+        510,
+        209
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.7：两个峰值12.1/20.9 good requests/s来自不同负载；同18.7 offered req/s，BRACE18.0 vs TEXT9.1、p95 TTFT 117 vs341ms。分面c改变SLO设置；比值在TEXT接近0时敏感，不能与峰值比混为同一测点。这里TTFT不是全请求完成时间。"
+    },
+    {
+      "id": "arxiv-2026-brace-f4",
+      "source_id": "arxiv-2026-brace",
+      "figure": "F4",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-brace-F4.png",
+      "sha256": "c9b3bfb2a4fac4b92f948d744885b8d4566b154174d9806957dffb5ea1e7e290",
+      "width": 3000,
+      "height": 876,
+      "crop_box_pdf_points": [
+        52,
+        62,
+        552,
+        208
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.2：cell share κprompt与KL8是不同口径，TEXT为1且KL相对自身0。BRACE(Full)固定15%全深度并与共同executor的EPIC/CacheBlend重实现比较；预算版包含TEXT退出，退出为全重算且0 distortion。ε为绝对归一化读误差，0.2时不同模型重算cell比例从0.083到0.551；不能据点排序断言固定工作量下均优。"
+    },
+    {
+      "id": "arxiv-2026-brace-f5",
+      "source_id": "arxiv-2026-brace",
+      "figure": "F5",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-brace-F5.png",
+      "sha256": "31dce43758089dbb6b0952e1287b692d0bbd46eb9b17e6432248668de2f2e288",
+      "width": 1422,
+      "height": 768,
+      "crop_box_pdf_points": [
+        306,
+        242,
+        543,
+        370
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.3：0.35是predicted per-read cap，平均预算0.1/0.2/0.3。0.2时online mean预测约0.18–0.21、Dtab约0.18–0.22，右图cap-only replay各模型均更高；正文区分存储响应Dtab与真实执行Dexec，预算0.2仍有8.5–17.4%在线segments的Dtab超过0.35。消融右图把实际online与replay并列，不能声称真实硬上限。"
+    },
+    {
+      "id": "arxiv-2026-brace-f6",
+      "source_id": "arxiv-2026-brace",
+      "figure": "F6",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-brace-F6.png",
+      "sha256": "cf6cf5fedc6c5b52bd898215ff29b9eed9e7517ee0033dada7da1127e9bcfb05",
+      "width": 1434,
+      "height": 822,
+      "crop_box_pdf_points": [
+        53,
+        65,
+        292,
+        202
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.4：左作者sender scorer top10%占full-reuse误差质量60–68%，reader oracle75–81%；右λ=0.2、tier 8=全深度，纵轴残留Φ=D/A，非答题正确率。相同位置比例下不同深度残差差异显著；不等价效果直接相加。"
+    },
+    {
+      "id": "arxiv-2026-brace-f7",
+      "source_id": "arxiv-2026-brace",
+      "figure": "F7",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-brace-F7.png",
+      "sha256": "de722389f0076c7a702efb29e2eb8c5823cb76d879644cc5e1fb0250cf30bb54",
+      "width": 1428,
+      "height": 702,
+      "crop_box_pdf_points": [
+        306,
+        66,
+        544,
+        183
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.5：静态34种方案的下凸包可事后混合相邻计划，比较同已实现平均Dtab；300 GB/s预设。Llama预算0.1少15.6个百分点TEXT message cost。图为成本模型回放，通信和重算成本关于消息，不含不变的私有上下文与decode；不是真机任务时延。"
+    },
+    {
+      "id": "arxiv-2026-brace-f8",
+      "source_id": "arxiv-2026-brace",
+      "figure": "F8",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-brace-F8.png",
+      "sha256": "60a6e4a38cee909121d223058ba691c2a71a49fa38b7f32db0cd33d93c928395",
+      "width": 1416,
+      "height": 798,
+      "crop_box_pdf_points": [
+        54,
+        63,
+        290,
+        196
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.6 三轮400 private tokens/agent、250-token消息，prefix-cached TEXT仅重新prefill新消息。固定κ=0.2，在8agent左减少72%（层token计算数非FLOPs），右按round batch 1.50→0.54 GPU-s/task约2.8×，ZERO0.29；独立H200执行微基准，不含全服务任务时延。"
+    },
+    {
+      "id": "arxiv-2026-brace-f9",
+      "source_id": "arxiv-2026-brace",
+      "figure": "F9",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-brace-F9.png",
+      "sha256": "54b4231eb4f2eb22d6d7fd362314fda196fce0551c3643a759ddd6a036d21fc0",
+      "width": 1392,
+      "height": 1074,
+      "crop_box_pdf_points": [
+        309,
+        65,
+        541,
+        244
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.6：H200两个250-token消息，实测prefill+merge成本结合模型化通信；固定20%修复约在44.8 Gb/s与TEXT交叉，足够快链路趋近1.79×。TEXT/repair exit参考线，ZERO与其他深度不同；本图未实测所有链路、更不能把Gb/s当GB/s。"
+    },
+    {
+      "id": "arxiv-2026-brace-f10",
+      "source_id": "arxiv-2026-brace",
+      "figure": "F10",
+      "physical_page": 25,
+      "asset": "assets/arxiv-2026-brace-F10.png",
+      "sha256": "f82990ed5f2a1c3aab596aafbd83aa1b2dc53e78984bcbac9ae3f335c5197df2",
+      "width": 2982,
+      "height": 1500,
+      "crop_box_pdf_points": [
+        54,
+        329,
+        551,
+        579
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Appendix H/I及F10：跨read汇总关系与同prompt计划排序是不同统计对象，Llama等低误差段上升后饱和或下降，Qwen跨样本趋势较弱；右为held-out score correlation，约0.75–0.81，不是预测误差相同或因果证明。带状区域具体统计定义需查原文设置，不能直接称置信区间。"
+    },
+    {
+      "id": "arxiv-2026-brace-f11",
+      "source_id": "arxiv-2026-brace",
+      "figure": "F11",
+      "physical_page": 33,
+      "asset": "assets/arxiv-2026-brace-F11.png",
+      "sha256": "54644ba146565c3ae747c62a12e6ee23fb2e394ad34ec39a26325120a291a036",
+      "width": 2976,
+      "height": 1302,
+      "crop_box_pdf_points": [
+        53,
+        63,
+        549,
+        280
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Appendix N.3：上下文池不同且random来自sibling campaign；纵轴范围不同。原始池10% scorer77.3%接近TEXT77.7%，另一个池需看其单独TEXT参考；误差棒与点差不能直接当配对等价检验。正文另给配对差区间与3pp阈值；避免从跨面板像素距离推出泛化。"
     }
   ],
   "sources": {
@@ -17303,6 +17493,27 @@
       "bytes": 2872932,
       "sha256": "3a45292144dea5c7dbce4f1f1350af4f074e4cfb3d546a817fcf706ab4c19dad",
       "license_evidence": "Exact arXiv v1 abstract page explicitly CC BY 4.0; eight author figures inspected. F3 mixed flow/plots and model marks remains link-only. System-level results are simulation with RTL synthesis characteristics, not physical deployment.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-brace": {
+      "title": "BRACE: Distortion-Budgeted KV-Cache Communication and Repair for Efficient Multi-Agent LLM Serving",
+      "authors": [
+        "Xiangchen Li",
+        "Falong Fan",
+        "Saeid Ghafouri",
+        "Farhana Amin",
+        "Mona Moghadampanah",
+        "Harpreet Dhillon",
+        "Dimitrios S. Nikolopoulos"
+      ],
+      "version": "arXiv 2612.17590v1",
+      "doi": "10.48550/arXiv.2612.17590",
+      "url": "https://arxiv.org/pdf/2612.17590v1",
+      "bytes": 805574,
+      "sha256": "f27997922afe638e37ee01603878e6b978e809d565586d553978265f03959eae",
+      "license_evidence": "Exact arXiv v1 abstract page explicitly CC BY 4.0; all eleven numbered author figures inspected. F7 is cost-model replay, F9 modeled network sensitivity combined with measured GPU cost, separate from A100 serving measurement.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

@@ -293,3 +293,24 @@ F1–F3 是变换模块，图中行表示hidden directions，不同颜色表示�
 **选图建议：** 把快慢路径编号分开，信任及执行层级用边框与图例编码；数字不是时间，安全证明和开销数据另列。
 
 </details>
+
+<a id="case-brace"></a>
+## 160. BRACE：区分发送端控制路径、KV数据路径和离线训练
+
+整体F3把offline profiling与sender/receiver实际运行分开；它先解释跨上下文KV重用的控制动作，随后[10张实验原图](../experimental/credits-arxiv-2026-brace.md)说明可靠性、预算、工作量、通信和真实服务容量不是同一尺度。
+
+### F3：发送端规划与接收端KV修复的在线／离线数据流
+
+[![发送端消息/特征、token scorer、distortion predictor、plan selector、KV/TEXT路径以及接收端selective prefill；下为离线profiling](../gallery/assets/arxiv-2026-brace-F3-36584e7f22806306.png)](../gallery/papers/arxiv-2026-brace.md#f3)
+
+*样本外原图 · BRACE · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-brace.md#f3) · [原文](https://arxiv.org/pdf/2612.17590v1#page=4)*
+
+**先看图：** 矩阵中的蓝格是否代表已经通过网络传来的KV？谁决定修复集合？
+
+<details><summary>核对答案与画法</summary>
+
+§2.1–2.4：蓝格是需在reader重算的token-layer cells，灰色复用；sender按context signature、token prioritization与cost预测在传输前选计划。TEXT只发token IDs，cache方案发sender KV；无cache的外部工具结果走TEXT。receiver按选定集合执行，不再次选择。离线模型和repair profile加载并不属于每次消息的传输成本。示意小柱只是priority不是实验数据。
+
+**选图建议：** 用图例分开payload、online control、offline profiling、模型加载；动作矩阵轴标position和depth，不把重算格当成网络传输字节。
+
+</details>

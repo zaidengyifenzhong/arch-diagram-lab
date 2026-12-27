@@ -71,6 +71,21 @@ DICE F22(b) 是模拟 flit 时延直方图，柱表示区间中的样本，而�
 
 **误读：** 最大观测值不是上界，bc 缺 HG+ 结果不是零。接近均值不等于分布或 IPC 一致，也不能仅凭这组结果认定尾部是 IPC 差距的唯一原因。
 
+
+<a id="unison-bft-first-step"></a>
+
+**首步与后续步（仅原文链接）：** *Unison: Byzantine Fault Tolerant LLM Inference on Heterogeneous GPUs*，[arXiv:2612.08359v1](https://arxiv.org/abs/2612.08359v1)，31 页（SHA-256 `57928cd978c6a86be51d2b67ef2e0953717b7b5fe04315b5be804d5a530704f2`）。该版本为 arXiv 非排他分发许可；只链接原文、不复制图片，也不是另一篇 CXL 内存 Unison。
+
+**先看 [F16，物理 p29](https://arxiv.org/pdf/2612.08359v1#page=29)：** 中位数纵轴最高 5 秒，能否排除用户首次等待超过 20 秒？
+
+<details><summary>核对首步与后续步统计口径</summary>
+
+F16 的横轴是已实现 verified tokens/s，不是输入请求率；每个面板的纵轴为所有 step 的 p50。§G.5 同页：最低 offered load、8k prompt 条件下，首步必须在 executor 和 verifiers 完成完整 prompt prefill，首步中位 21.4 s，后续步中位 1.9 s，超过混合 p95 的 27 个 step 全是首步。21.4 s 不是 p95，27 个 step 不是所有会话个数；不能推广到各负载。聚合曲线隐藏不同生命周期阶段，并非把大于 5 s 的首步数据截掉。
+
+**数据 → 画法：** 保留总体吞吐—p50 曲线比较容量；若声称改善交互体验，需分 cohort 单列首步和后续步的分位数、样本量及 prompt 长度，或给相应小表。[F6，物理 p11](https://arxiv.org/pdf/2612.08359v1#page=11) 明确排除初始 step 且部署不同；[F15，物理 p28](https://arxiv.org/pdf/2612.08359v1#page=28) 使用 certified steps/s，不是 verified tokens/s。不得作为 F16 的同口径测点。
+
+</details>
+
 <a id="breakdown"></a>
 <a id="4-时间分解份额变化不一定是总时间变化"></a><!-- legacy heading -->
 ## 4. 时间分解：份额变化不一定是总时间变化

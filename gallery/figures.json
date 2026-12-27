@@ -12484,6 +12484,30 @@
       "alt_text": "左1–10模块级流程，右(i)多轮Hadamard (ii)精度截断及最近中心 (iii)可绕过的独立码本",
       "source_note": "§IV-B：1–6编码和打包；7–10解包、双码本重构、逆旋转、输出；(i)放大2/9，(ii)放大3/4/5，(iii)放大8。虚线残差可禁用，不是每个向量必须执行，两码本查找并行且合并重构。尾数位宽与旋转轮数设计期选定。编号为逻辑阶段，箭头不提供时钟周期。",
       "paper_notice": "精确版本九张编号图；F4/F5为非实验硬件路径；F1/F2/F6–F9为分析或实验数据。F3含设计流程、数据小图以及模型标识，保留[原文链接](https://arxiv.org/pdf/2612.30101v1#page=3)而不作为纯机制原图转载。GF 22nm RTL综合与NeuSim系统模拟，不是部署后的实机测量；样本外预印本。"
+    },
+    {
+      "id": "arxiv-2026-brace-F3-36584e7f22806306",
+      "asset": "assets/arxiv-2026-brace-F3-36584e7f22806306.png",
+      "paper_id": "arxiv-2026-brace",
+      "paper_short": "BRACE",
+      "paper_title": "BRACE: Distortion-Budgeted KV-Cache Communication and Repair for Efficient Multi-Agent LLM Serving",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "发送端规划与接收端KV修复的在线／离线数据流",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 2322,
+      "height": 1392,
+      "source_url": "https://arxiv.org/pdf/2612.17590v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.17590v1#page=4",
+      "source_version": "arXiv 2612.17590v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Xiangchen Li、Falong Fan、Saeid Ghafouri、Farhana Amin、Mona Moghadampanah、Harpreet Dhillon、Dimitrios S. Nikolopoulos. BRACE: Distortion-Budgeted KV-Cache Communication and Repair for Efficient Multi-Agent LLM Serving. arXiv 2612.17590v1. DOI: https://doi.org/10.48550/arXiv.2612.17590. Source: https://arxiv.org/pdf/2612.17590v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.17590v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "发送端消息/特征、token scorer、distortion predictor、plan selector、KV/TEXT路径以及接收端selective prefill；下为离线profiling",
+      "source_note": "§2.1–2.4：蓝格是需在reader重算的token-layer cells，灰色复用；sender按context signature、token prioritization与cost预测在传输前选计划。TEXT只发token IDs，cache方案发sender KV；无cache的外部工具结果走TEXT。receiver按选定集合执行，不再次选择。离线模型和repair profile加载并不属于每次消息的传输成本。示意小柱只是priority不是实验数据。",
+      "paper_notice": "精确版本11张编号图；F3为非实验设计总图，其余10张为实验或分析图。F3为示意流程，不是测量。F7策略回放、F9模型化网络敏感性与F2 A100服务测量不可混同。样本外预印本，未复现。"
     }
   ],
   "paper_objects": [
@@ -13151,6 +13175,11 @@
       "paper_id": "arxiv-2026-llm-codec",
       "object_group": "专用加速器与可重构/存内计算平台",
       "specific_object": "GPU/TPU HBM路径内的KV-cache量化IP、Hadamard与分离码本、面积与误差权衡"
+    },
+    {
+      "paper_id": "arxiv-2026-brace",
+      "object_group": "机器学习训练与推理系统",
+      "specific_object": "多Agent推理服务中发送端预测、接收端选择性KV重算与通信成本"
     }
   ],
   "reading_guides": [
@@ -18312,7 +18341,24 @@
           "url": "https://arxiv.org/pdf/2612.30101v1#page=4"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-brace",
+      "primary_object": "机器学习训练与推理系统",
+      "specific_object": "多Agent推理服务中发送端预测、接收端选择性KV重算与通信成本",
+      "conditional_design_advice": "跨节点机制图先区分数据包、控制元数据、离线模型加载，再以矩阵小图画位置×深度这一动作空间。对控制器准确率与数据传输价值分别验证，而不是用箭头长短表达时延。",
+      "this_paper_figure_sequence": "F1质量与F2服务容量 → F3离线/在线设计 → F4代价与精度 → F5预算追踪 → F6选择位置与深度 → F7匹配误差成本 → F8工作/时间 → F9链路敏感性 → F10预测验证与F11上下文对照。",
+      "source_ambiguity_or_scope": "精确版本11张编号图；F3为非实验设计总图，其余10张为实验或分析图。F3为示意流程，不是测量。F7策略回放、F9模型化网络敏感性与F2 A100服务测量不可混同。样本外预印本，未复现。",
+      "source_examples": [
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2612.17590v1#page=4"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录133篇论文的547个非实验图示条目（544个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec 共87篇／315条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录134篇论文的548个非实验图示条目（545个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE 共88篇／316条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

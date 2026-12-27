@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **159 个案例、446 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **160 个案例、447 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -13,14 +13,14 @@
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2026-tensorbridge-F3-19d187e5149da468.png" alt="GEMM tile到CTA、SM和载入、反量化、MMA三级" width="240">](design-browse.md#browse-hardware-tool) |
 | [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-decompresso-F1-2a5885934fa41807.png" alt="DRAM、核间网络、路由器、本地 L1 SRAM 与矩阵单元上的三种解压位置" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-decompresso-F2-fc5dc85e64bfb5d1.png" alt="operand tile 中 segment、record、seek point、压缩数据与原始格式对照" width="240">](design-browse.md#browse-flow) |
-| [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-archeval-F4-a6b6218cdbd8879c.png" alt="多位任务作者提供五种元素、coding agents、checks、GitHub PR、maintainer复核与基准集合" width="240">](design-browse-runtime.md#browse-software-cards) |
+| [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-brace-F3-36584e7f22806306.png" alt="发送端消息/特征、token scorer、distortion predictor、plan selector、KV/TEXT路径以及接收端selective prefill；下为离线profiling" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-coverpipe-F1-a74844a96419632d.png" alt="1F1B四stage分别有计算、发送、接收泳道，显示残差重叠转发" width="240">](design-browse-runtime.md#browse-state-cards) |
 | [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-rpc-accel-sched-F11-a64684500be9a011.png" alt="主线程、预生成线程、polling、terminate与modelled accelerator执行路径" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
 - [系统边界、协议与资源表示](design-systems.md)：65 张完整原图卡。
-- [系统边界、协议与资源表示（续）](design-systems-continued.md)：16 张完整原图卡。
+- [系统边界、协议与资源表示（续）](design-systems-continued.md)：17 张完整原图卡。
 - [硬件组织、接口与工作划分](design-organization.md)：67 张完整原图卡。
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
@@ -320,6 +320,9 @@
 
 <a id="case-sbox"></a>
 [case-sbox](design-systems-continued.md#case-sbox)
+
+<a id="case-brace"></a>
+[case-brace](design-systems-continued.md#case-brace)
 
 <a id="hardware-vs-tool"></a>
 [hardware-vs-tool](design-organization.md#hardware-vs-tool)

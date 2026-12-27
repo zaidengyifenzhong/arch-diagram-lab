@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**133篇 / 547个非实验图示条目（544个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**134篇 / 548个非实验图示条目（545个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -717,3 +717,8 @@ CPU/GPU处理器与执行构件 · Blackwell GPU tensor memory、GEMM epilogue�
 专用加速器与可重构/存内计算平台 · GPU/TPU HBM路径内的KV-cache量化IP、Hadamard与分离码本、面积与误差权衡 · 2张
 
 [![H100共享L2之后与TPU HBM-facing DMA扩展并列，编码/解码和non-KV bypass路径](assets/arxiv-2026-llm-codec-F4-5880626a410f8904.png)](papers/arxiv-2026-llm-codec.md#f4)
+
+## [BRACE](papers/arxiv-2026-brace.md)
+机器学习训练与推理系统 · 多Agent推理服务中发送端预测、接收端选择性KV重算与通信成本 · 1张
+
+[![发送端消息/特征、token scorer、distortion predictor、plan selector、KV/TEXT路径以及接收端selective prefill；下为离线profiling](assets/arxiv-2026-brace-F3-36584e7f22806306.png)](papers/arxiv-2026-brace.md#f3)

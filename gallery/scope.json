@@ -547,7 +547,8 @@
     "arxiv-2026-blackwell-study-F1-7e56994aba0d3faa",
     "arxiv-2026-blackwell-study-F6-c7e767f8e2213951",
     "arxiv-2026-llm-codec-F4-5880626a410f8904",
-    "arxiv-2026-llm-codec-F5-2dc3d15d22a21a51"
+    "arxiv-2026-llm-codec-F5-2dc3d15d22a21a51",
+    "arxiv-2026-brace-F3-36584e7f22806306"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -586,9 +587,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 133,
-    "entries": 547,
-    "original_figure_entries": 544,
+    "papers": 134,
+    "entries": 548,
+    "original_figure_entries": 545,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1427,6 +1428,13 @@
       "figure_numbers": [
         4,
         5
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-brace",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        3
       ]
     }
   ]

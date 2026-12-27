@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 122 篇、778 张实验原图：其中固定样本论文 40 篇／300 张，样本外 82 篇／478 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百二十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 123 篇、788 张实验原图：其中固定样本论文 40 篇／300 张，样本外 83 篇／488 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百二十三份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -134,6 +134,7 @@
 | [Matrix Multiplier Unit Based on LUTRAM Memory-Distributed Systolic Arrays on FPGAs](credits-arxiv-2026-lutram.md) | 1 |
 | [Dissecting NVIDIA Blackwell: Tensor Memory And The Limits Of Isolated Kernel Benchmarks](credits-arxiv-2026-blackwell-study.md) | 12 |
 | [LLM-Codec: Energy-Aware Hardware IP for High-Throughput LLM KV Cache Quantization](credits-arxiv-2026-llm-codec.md) | 6 |
+| [BRACE: Distortion-Budgeted KV-Cache Communication and Repair for Efficient Multi-Agent LLM Serving](credits-arxiv-2026-brace.md) | 10 |
 
 ## 图号索引（兼容原有链接）
 
@@ -2717,3 +2718,35 @@
 
 <a id="llmcodec-f9"></a>
 - [F9 · 物理 p6](credits-arxiv-2026-llm-codec.md#llmcodec-f9)
+
+### [BRACE: Distortion-Budgeted KV-Cache Communication and Repair for Efficient Multi-Agent LLM Serving](credits-arxiv-2026-brace.md)
+
+<a id="brace-f1"></a>
+- [F1 · 物理 p2](credits-arxiv-2026-brace.md#brace-f1)
+
+<a id="brace-f2"></a>
+- [F2 · 物理 p2](credits-arxiv-2026-brace.md#brace-f2)
+
+<a id="brace-f4"></a>
+- [F4 · 物理 p8](credits-arxiv-2026-brace.md#brace-f4)
+
+<a id="brace-f5"></a>
+- [F5 · 物理 p8](credits-arxiv-2026-brace.md#brace-f5)
+
+<a id="brace-f6"></a>
+- [F6 · 物理 p9](credits-arxiv-2026-brace.md#brace-f6)
+
+<a id="brace-f7"></a>
+- [F7 · 物理 p9](credits-arxiv-2026-brace.md#brace-f7)
+
+<a id="brace-f8"></a>
+- [F8 · 物理 p10](credits-arxiv-2026-brace.md#brace-f8)
+
+<a id="brace-f9"></a>
+- [F9 · 物理 p10](credits-arxiv-2026-brace.md#brace-f9)
+
+<a id="brace-f10"></a>
+- [F10 · 物理 p25](credits-arxiv-2026-brace.md#brace-f10)
+
+<a id="brace-f11"></a>
+- [F11 · 物理 p33](credits-arxiv-2026-brace.md#brace-f11)

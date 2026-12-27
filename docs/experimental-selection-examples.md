@@ -327,3 +327,13 @@
 | LLM-Codec F7：误差预算下的Pareto前沿 | 用预算线明确不可行区域与Pareto前沿，区分代理估计和最终综合值，避免只按最低误差选设计。 | [LLMCodec F7](experimental-specialized-performance.md#llmcodec-f7) |
 | LLM-Codec F8：同上下文长度的仿真时延分解 | 同任务同长度按绝对ms/token分面并给基线值；明确模型/硬件参数来源，标出不同纵轴尺度。 | [LLMCodec F8](experimental-specialized-performance.md#llmcodec-f8) |
 | LLM-Codec F9：系统总能量与微小codec代价放大 | 绝对堆叠柱显示总能耗与构成，小分量单独放大并显式换单位；配合准确率/时延证据选配置。 | [LLMCodec F9](experimental-specialized-performance.md#llmcodec-f9) |
+| BRACE F1：读者准确率与修复比例 | 扫描修复比例并用独立水平参考线标TEXT；点估计与配对区间要一起给，明确pilot设计和区间的等价阈值。 | [BRACE F1](experimental-inference-serving.md#brace-f1) |
+| BRACE F2：负载、联合达标吞吐及TTFT尾部 | 负载横轴明确offered不是achieved，goodput和TTFT上下分面；同时披露各自峰值、同负载比较及SLO门槛。 | [BRACE F2](experimental-inference-serving.md#brace-f2) |
+| BRACE F4：五模型修复cell比例与KL | 多模型共轴小分面，把实际重算cell份额放横轴而不是只列算法名；固定方案和自适应预算分别标记。 | [BRACE F4](experimental-inference-serving.md#brace-f4) |
+| BRACE F5：预算跟踪与队列消融 | 给平均预算参考斜线，并对尾部越界另报比例；消融写明在线／回放来源，避免以均值代表个体约束。 | [BRACE F5](experimental-inference-serving.md#brace-f5) |
+| BRACE F6：离群贡献与修复深度敏感性 | 把位置选择和深度参数拆图；分母写明为full-reuse误差，不能用captured share冒充任务准确率。 | [BRACE F6](experimental-inference-serving.md#brace-f6) |
+| BRACE F7：匹配已实现误差再比较成本 | 成本—质量平面使用匹配误差的插值或可行边界，注明TEXT分母、预设带宽、绝对百分点与相对降幅不同。 | [BRACE F7](experimental-inference-serving.md#brace-f7) |
+| BRACE F8：工作量与H200测时分开 | 同横轴并列工作量与实测计时，标GPU-s及批次；不要用token减少比例替代吞吐或时间。 | [BRACE F8](experimental-inference-serving.md#brace-f8) |
+| BRACE F9：链路传输与重算的交叉点 | 给基线1水平线和对数带宽，明确实测与模型混合来源；交叉点是条件化决策边界，不是普遍常数。 | [BRACE F9](experimental-inference-serving.md#brace-f9) |
+| BRACE F10：跨读误差关系与排序泛化 | 把跨样本校准和排序泛化分面，标清保留样本类别；不要用一个相关系数替代两种验证。 | [BRACE F10](experimental-inference-serving.md#brace-f10) |
+| BRACE F11：不同上下文池的修复质量曲线 | 多个上下文池用独立分面，注明数据是否同一campaign；显示不确定性并把正式配对检验与视觉趋势分开。 | [BRACE F11](experimental-inference-serving.md#brace-f11) |
