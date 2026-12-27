@@ -273,3 +273,9 @@
 | Decompresso F6：各编码的总保留位数 | 多类输入统一单位但标出不同原始位宽；熵参考用线，编码方案用分组柱，避免把压缩后位数当吞吐。 | [Decompresso F6](experimental-system-performance-continued.md#decompresso-f6) |
 | Decompresso F8：动态编码可释放的 L1 份额 | 固定容量方案用成对/分组柱、理想可变分配用参考线，纵轴用释放比例，注明是否可真正静态复用。 | [Decompresso F8](experimental-system-performance-continued.md#decompresso-f8) |
 | Decompresso F10：段、tile 与 block 的 slot 超界分布 | 用同一阈值线配多粒度分布；报告真正触发条件的统计单位，不能从分段箱线图反推 launch 概率。 | [Decompresso F10](experimental-system-performance-continued.md#decompresso-f10) |
+| Decompresso F11：速度和能量与资源扩容方案四组对照 | 统一工作负载顺序配上下两个坐标轴，明确速度倍率与百分比变化、综合面积分母，geomean 与单个样本分开。 | [Decompresso F11](experimental-system-performance-continued.md#decompresso-f11) |
+| Decompresso F12：FP8 下速度变化 | 压缩格式/工作负载变化须在分面标题明确，速度百分比轴以0为基准，不把不同精度样本合并平均。 | [Decompresso F12](experimental-system-performance-continued.md#decompresso-f12) |
+| Decompresso F13：片外、片内和容量共同作用 | 多机制消融用累积堆叠，另轴用不同记号注明流量分母，明确加入顺序和资源饱和条件。 | [Decompresso F13](experimental-system-performance-continued.md#decompresso-f13) |
+| Decompresso F14：静态权重、长寿命状态与激活逐步压缩 | 同一工作负载按添加顺序分组柱，EDP单列且标基线1；解释“贡献百分比”究竟除以总增益还是总性能。 | [Decompresso F14](experimental-system-performance-continued.md#decompresso-f14) |
+| Decompresso F15：内存容量/带宽敏感性按工作负载类别分面 | 两个资源轴分行、工作负载分列、速度与EDP分别画；同轴线型统一，标扫描时其他条件及归一化参考。 | [Decompresso F15](experimental-system-performance-continued.md#decompresso-f15) |
+| Decompresso F16：编码方式的速度—面积权衡 | 用共同速度基线的分组柱与清楚标注的面积成本，理想参考用线，明确面积分母和综合条件。 | [Decompresso F16](experimental-system-performance-continued.md#decompresso-f16) |

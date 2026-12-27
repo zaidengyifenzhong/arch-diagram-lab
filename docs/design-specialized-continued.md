@@ -207,7 +207,7 @@ F3 对比的是资源归属：异构两设备分别按峰值计算或带宽配�
 <a id="case-decompresso"></a>
 ## 150. Decompresso：把解压位置、压缩的数据布局和硬件微结构分开
 
-样本外预印本。目标多核和本地 SRAM 的层次示意 F1；访问与布局 F2；编译及运行时 F3；位级编码 F5；读写两侧微结构 F7/F9。实验图另见[实验轨](../experimental/credits-arxiv-2026-decompresso.md)。
+样本外预印本。目标多核和本地 SRAM 的层次示意 F1；访问与布局 F2；编译及运行时 F3；位级编码 F5；读写两侧微结构 F7/F9。全16张已整理：另有 F4/F6/F8/F10–F16 共10张[实验图](../experimental/credits-arxiv-2026-decompresso.md)。
 
 ### F1：目标硬件与解压位置
 

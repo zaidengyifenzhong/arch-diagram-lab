@@ -989,3 +989,117 @@ F6 统计完整值的位数并比较编码器与熵参考，§4 说明 BDI 面�
 **数据 → 画法：** 用同一阈值线配多粒度分布；报告真正触发条件的统计单位，不能从分段箱线图反推 launch 概率。 对读 [F1–F9 硬件和数据格式](design-specialized-continued.md#case-decompresso)。
 
 </details>
+
+<a id="decompresso-f11"></a>
+## 原图卡：Decompresso F11：速度和能量与资源扩容方案四组对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![不同工作负载上的归一化速度柱和能量变化百分比配对图](../experimental/assets/arxiv-2026-decompresso-F11.png)](../experimental/assets/arxiv-2026-decompresso-F11.png)
+
+**F11，物理 p10，arXiv:2612.18027v1，样本外预印本，论文统计与仿真，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-decompresso.md#decompresso-f11) · [原文](https://arxiv.org/pdf/2612.18027v1#page=10)。
+
+**先看图：** 上图1.25×、下图−12% 能否直接相减？各方案一样面积吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2–5.3、§6：基线为 Wormhole n150 未压缩执行，另外比较 L1 +25%、片外带宽 +25%、片内外带宽 +25%。L1 增容对应每核面积+12.5%，Decompresso +1.6%，带宽方案不提供同面积约束；上图速度以1为基线，下图能量用相对基线百分数（0为基线，负值为节省）。正文报告速度几何均值25%、最高40%，平均能量节省12%、最高28%。Wormhole 基线有微基准/软件对照，增强路径经 Loom/tt-sim 建模、RTL 校验，能量估计含 DRAM pJ/bit、实测功耗校准及综合活动，不是新芯片逐个实测。
+
+**数据 → 画法：** 统一工作负载顺序配上下两个坐标轴，明确速度倍率与百分比变化、综合面积分母，geomean 与单个样本分开。 对读 [F1–F9 硬件和数据格式](design-specialized-continued.md#case-decompresso)。
+
+</details>
+
+<a id="decompresso-f12"></a>
+## 原图卡：Decompresso F12：FP8 下速度变化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左FP8 weights与KV cache、右端到端step的FP8 weights/BF16 KV速度增益](../experimental/assets/arxiv-2026-decompresso-F12.png)](../experimental/assets/arxiv-2026-decompresso-F12.png)
+
+**F12，物理 p10，arXiv:2612.18027v1，样本外预印本，论文统计与仿真，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-decompresso.md#decompresso-f12) · [原文](https://arxiv.org/pdf/2612.18027v1#page=10)。
+
+**先看图：** 这两组柱能否直接当成相同精度的端到端实验？
+
+<details><summary>核对答案与选图建议</summary>
+
+F12(a) 标为 FP8 weights and KV cache，虚线分隔 kernels 与 steps；(b) 只画 steps，标为 fp8 weights, bf16 KV。两边保留独立工作负载、精度及阶段边界，比较各自未压缩执行的速度增益。§6 报告几何均值7%、最高19%（正文整体描述）；图中端到端部分还有更高的单项柱，不应把19%套给全部面板或视为统一上限。
+
+**数据 → 画法：** 压缩格式/工作负载变化须在分面标题明确，速度百分比轴以0为基准，不把不同精度样本合并平均。 对读 [F1–F9 硬件和数据格式](design-specialized-continued.md#case-decompresso)。
+
+</details>
+
+<a id="decompresso-f13"></a>
+## 原图卡：Decompresso F13：片外、片内和容量共同作用
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![原始基线速度增益堆叠和理想内存控制器解码对比，右轴为DRAM流量占原始比例](../experimental/assets/arxiv-2026-decompresso-F13.png)](../experimental/assets/arxiv-2026-decompresso-F13.png)
+
+**F13，物理 p10，arXiv:2612.18027v1，样本外预印本，论文统计与仿真，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-decompresso.md#decompresso-f13) · [原文](https://arxiv.org/pdf/2612.18027v1#page=10)。
+
+**先看图：** 更低 DRAM 流量的理想解码器为何不一定更快？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1：白色空心柱为内存控制器处理想、无吞吐上限的熵界解码；分段柱逐步保留片外、片内和 L1 压缩并重分块。右轴点是各方案的 DRAM traffic % raw，不是速度百分比。理想方案约65–70%原始流量、ES约70–75%，但仅压缩片外会遇到本地 NoC 带宽瓶颈；保留片内压缩和重分块额外增加速度。堆叠是顺序加入机制的增益，不是独立贡献或各阶段时间。
+
+**数据 → 画法：** 多机制消融用累积堆叠，另轴用不同记号注明流量分母，明确加入顺序和资源饱和条件。 对读 [F1–F9 硬件和数据格式](design-specialized-continued.md#case-decompresso)。
+
+</details>
+
+<a id="decompresso-f14"></a>
+## 原图卡：Decompresso F14：静态权重、长寿命状态与激活逐步压缩
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![权重、KV/state、activations 三阶段速度与归一化EDP对照](../experimental/assets/arxiv-2026-decompresso-F14.png)](../experimental/assets/arxiv-2026-decompresso-F14.png)
+
+**F14，物理 p10，arXiv:2612.18027v1，样本外预印本，论文统计与仿真，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-decompresso.md#decompresso-f14) · [原文](https://arxiv.org/pdf/2612.18027v1#page=10)。
+
+**先看图：** 相邻柱之间的差值是否能跨工作负载直接合并？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2 权重离线压缩，持久 KV/state 可按页或在线编码，activations 依赖在线 encoder。Qwen3-32B decode 从1.05×到1.30×，Evo2 decode 从1.12×到1.30×；π0.5 由1.07×到1.14×，增益受负载特点影响。正文总体从1.15×到1.24×几何均值：增益分母是超出1的0.24，不是整个1.24（0.09/0.24≈37.5%）；EDP是能量×延迟归一化，不是能量单项。
+
+**数据 → 画法：** 同一工作负载按添加顺序分组柱，EDP单列且标基线1；解释“贡献百分比”究竟除以总增益还是总性能。 对读 [F1–F9 硬件和数据格式](design-specialized-continued.md#case-decompresso)。
+
+</details>
+
+<a id="decompresso-f15"></a>
+## 原图卡：Decompresso F15：内存容量/带宽敏感性按工作负载类别分面
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![decode、prefill、encoders、non-DNN四组，L1与BW扫描的speedup和EDP](../experimental/assets/arxiv-2026-decompresso-F15.png)](../experimental/assets/arxiv-2026-decompresso-F15.png)
+
+**F15，物理 p10，arXiv:2612.18027v1，样本外预印本，论文统计与仿真，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-decompresso.md#decompresso-f15) · [原文](https://arxiv.org/pdf/2612.18027v1#page=10)。
+
+**先看图：** L1 size×与 BW× 是同一个参数同时缩放吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3：两组独立扫描，L1 从0.5×至1.25×，BW从0.75×至1.25×；各列是负载类型，速度和EDP的归一化参考为未压缩基线。内存受限 decode/non-DNN 对带宽更敏感，计算受限 prefill/encoder 对L1容量更敏感；减小 L1 也可能降低能量开销。注意 caption 的0.75×与1.25×比较不能把这两组单变量扫描当作两个旋钮同改后的实测。
+
+**数据 → 画法：** 两个资源轴分行、工作负载分列、速度与EDP分别画；同轴线型统一，标扫描时其他条件及归一化参考。 对读 [F1–F9 硬件和数据格式](design-specialized-continued.md#case-decompresso)。
+
+</details>
+
+<a id="decompresso-f16"></a>
+## 原图卡：Decompresso F16：编码方式的速度—面积权衡
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![理想per-tile熵界和BPC、FP-H、ES各编码的速度增益与图例面积开销](../experimental/assets/arxiv-2026-decompresso-F16.png)](../experimental/assets/arxiv-2026-decompresso-F16.png)
+
+**F16，物理 p11，arXiv:2612.18027v1，样本外预印本，论文统计与仿真，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-decompresso.md#decompresso-f16) · [原文](https://arxiv.org/pdf/2612.18027v1#page=11)。
+
+**先看图：** 理想熵编码柱能否解释为实际可实现的最优硬件？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.4：per-tile entropy book 为理想参考，实际在消费者速率下解码复杂且不易在线生成；BPC +2.4%每核面积、FP-H +19.2%、ES +1.6%，不同压缩率可参照F6。速度百分比以未压缩执行0%增益为基线，图例面积开销来自 RTL 综合估计，不是速度曲线上的第二轴。更高压缩率并不自动带来可接受的成本或所有负载提高。
+
+**数据 → 画法：** 用共同速度基线的分组柱与清楚标注的面积成本，理想参考用线，明确面积分母和综合条件。 对读 [F1–F9 硬件和数据格式](design-specialized-continued.md#case-decompresso)。
+
+</details>

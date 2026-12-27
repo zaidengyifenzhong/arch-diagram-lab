@@ -13790,6 +13790,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.3：单位分别 segment、tile、block；仅一个 block 总尺寸超过固定 slot 才触发消费者选择未压缩 slot 变体。图上1为实际尺寸等于分配，不是压缩比1；正文报告72段聊天中 Qwen3-32B 步进0.4%和GLM-5.3 0.6% kernel launch 回退，不是 segment 超界频率。具体箱须/离群点定义未在图注明示。"
+    },
+    {
+      "id": "arxiv-2026-decompresso-f11",
+      "source_id": "arxiv-2026-decompresso",
+      "figure": "F11",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-decompresso-F11.png",
+      "sha256": "125235631fe13aca35c53cab3230700a4a3863df1fc93558b0ffb5aa0dbb3cc1",
+      "width": 2736,
+      "height": 1164,
+      "crop_box_pdf_points": [
+        78,
+        82,
+        534,
+        276
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2–5.3、§6：基线为 Wormhole n150 未压缩执行，另外比较 L1 +25%、片外带宽 +25%、片内外带宽 +25%。L1 增容对应每核面积+12.5%，Decompresso +1.6%，带宽方案不提供同面积约束；上图速度以1为基线，下图能量用相对基线百分数（0为基线，负值为节省）。正文报告速度几何均值25%、最高40%，平均能量节省12%、最高28%。Wormhole 基线有微基准/软件对照，增强路径经 Loom/tt-sim 建模、RTL 校验，能量估计含 DRAM pJ/bit、实测功耗校准及综合活动，不是新芯片逐个实测。"
+    },
+    {
+      "id": "arxiv-2026-decompresso-f12",
+      "source_id": "arxiv-2026-decompresso",
+      "figure": "F12",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-decompresso-F12.png",
+      "sha256": "142a641ce0e48646fdc3652bb7d54c25b0d4651af0ad37618e118ac4fe8c6bd3",
+      "width": 1320,
+      "height": 414,
+      "crop_box_pdf_points": [
+        65,
+        319,
+        285,
+        388
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F12(a) 标为 FP8 weights and KV cache，虚线分隔 kernels 与 steps；(b) 只画 steps，标为 fp8 weights, bf16 KV。两边保留独立工作负载、精度及阶段边界，比较各自未压缩执行的速度增益。§6 报告几何均值7%、最高19%（正文整体描述）；图中端到端部分还有更高的单项柱，不应把19%套给全部面板或视为统一上限。"
+    },
+    {
+      "id": "arxiv-2026-decompresso-f13",
+      "source_id": "arxiv-2026-decompresso",
+      "figure": "F13",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-decompresso-F13.png",
+      "sha256": "88f9fa8117bc3eeb5a5f85e0c54190f295327476b713c91fffc48db37377a81b",
+      "width": 1338,
+      "height": 426,
+      "crop_box_pdf_points": [
+        63,
+        424,
+        286,
+        495
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1：白色空心柱为内存控制器处理想、无吞吐上限的熵界解码；分段柱逐步保留片外、片内和 L1 压缩并重分块。右轴点是各方案的 DRAM traffic % raw，不是速度百分比。理想方案约65–70%原始流量、ES约70–75%，但仅压缩片外会遇到本地 NoC 带宽瓶颈；保留片内压缩和重分块额外增加速度。堆叠是顺序加入机制的增益，不是独立贡献或各阶段时间。"
+    },
+    {
+      "id": "arxiv-2026-decompresso-f14",
+      "source_id": "arxiv-2026-decompresso",
+      "figure": "F14",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-decompresso-F14.png",
+      "sha256": "7c5316a7955a50fb95e3bebc8050001798ae4212071f473766ebde7c1c1534cb",
+      "width": 1332,
+      "height": 480,
+      "crop_box_pdf_points": [
+        63,
+        565,
+        285,
+        645
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2 权重离线压缩，持久 KV/state 可按页或在线编码，activations 依赖在线 encoder。Qwen3-32B decode 从1.05×到1.30×，Evo2 decode 从1.12×到1.30×；π0.5 由1.07×到1.14×，增益受负载特点影响。正文总体从1.15×到1.24×几何均值：增益分母是超出1的0.24，不是整个1.24（0.09/0.24≈37.5%）；EDP是能量×延迟归一化，不是能量单项。"
+    },
+    {
+      "id": "arxiv-2026-decompresso-f15",
+      "source_id": "arxiv-2026-decompresso",
+      "figure": "F15",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-decompresso-F15.png",
+      "sha256": "9076c40a3d23f24f7f10f4c7cb3bd1ce6f1721019612c45a15deaa79d300720e",
+      "width": 1362,
+      "height": 1014,
+      "crop_box_pdf_points": [
+        325,
+        322,
+        552,
+        491
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3：两组独立扫描，L1 从0.5×至1.25×，BW从0.75×至1.25×；各列是负载类型，速度和EDP的归一化参考为未压缩基线。内存受限 decode/non-DNN 对带宽更敏感，计算受限 prefill/encoder 对L1容量更敏感；减小 L1 也可能降低能量开销。注意 caption 的0.75×与1.25×比较不能把这两组单变量扫描当作两个旋钮同改后的实测。"
+    },
+    {
+      "id": "arxiv-2026-decompresso-f16",
+      "source_id": "arxiv-2026-decompresso",
+      "figure": "F16",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-decompresso-F16.png",
+      "sha256": "002485068d785288bb9f2f337a2387fe8ca3b89a3e5e712cc03caa4ede673673",
+      "width": 1326,
+      "height": 498,
+      "crop_box_pdf_points": [
+        64,
+        81,
+        285,
+        164
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.4：per-tile entropy book 为理想参考，实际在消费者速率下解码复杂且不易在线生成；BPC +2.4%每核面积、FP-H +19.2%、ES +1.6%，不同压缩率可参照F6。速度百分比以未压缩执行0%增益为基线，图例面积开销来自 RTL 综合估计，不是速度曲线上的第二轴。更高压缩率并不自动带来可接受的成本或所有负载提高。"
     }
   ],
   "sources": {
@@ -16108,8 +16222,8 @@
       "url": "https://arxiv.org/pdf/2612.18027v1",
       "bytes": 1161188,
       "sha256": "0f7ce7ade166300dd074602f31a673d5366c6194226e617570f3a2a542391324",
-      "license_evidence": "Exact arXiv v1 abstract page explicitly declares CC BY 4.0; F4, F6, F8, F10 each inspected, no separate third-party figure attribution or license exception.",
-      "modifications": "Whole F4, F6, F8 and F10 cropped and rasterized 432 dpi, labels/colors intact, exclude overall captions and adjacent text.",
+      "license_evidence": "Exact arXiv v1 abstract page explicitly declares CC BY 4.0; F4, F6, F8, F10 each inspected, no separate third-party figure attribution or license exception. Exact v1 F11–F16 each inspected in same PDF; no separate third-party figure attribution or licensing exception; CC BY 4.0 applies.",
+      "modifications": "Whole F4, F6, F8 and F10 cropped and rasterized 432 dpi, labels/colors intact, exclude overall captions and adjacent text. Whole F11–F16 cropped at 432 dpi, internal labels/colors intact, overall captions excluded.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
