@@ -1123,3 +1123,34 @@ F1以一query tile为单位画逻辑操作与在线累加；F2–F7实验/数值
 **选图建议：** 用一轮tile明确重用量、按元素/按块的不同运算及最终汇合；性能、误差和硬件指令证据独立汇报。
 
 </details>
+
+<a id="case-hiva-grpo"></a>
+## 184. HiVa-GRPO：离线难度池与在线追加训练组
+
+F1把离线构造、校准以及在线训练步并列；论文只有这一幅编号图，实验以表格报告。对读Table V/VI，辨认额外rollout数、正确性组占比及测试指标的不同分母。
+
+### F1：离线校准池与在线训练组追加的双阶段流程图
+
+[![1360问题、8rollout分类、hint/variant校准；在线B8 G8原组保留，K≤2 extra groups，GRPO丢弃无spread组](../gallery/assets/arxiv-2026-hiva-grpo-F1-aa574a02c4392d1e.png)](../gallery/papers/arxiv-2026-hiva-grpo.md#f1)
+
+*样本外原图 · HiVaGRPO · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-hiva-grpo.md#f1) · [原文](https://arxiv.org/pdf/2612.40506v1#page=3)*
+
+**先看图：** 离线1360是否就是每轮训练batch数？在线2个额外组是否意味着每步固定多16次rollout？目标0.2–0.7是正式正确概率吗？
+
+<details><summary>核对答案与画法</summary>
+
+§III/IV：离线从1360 verified corpus按base policy 8 rollouts分no-pass、mixed、all-pass（partial-only排除），候选hint/variant经仿真及策略校准；0.2–0.7/0.3–0.8为8 rollout平均奖励的启发式校准带，不是完整通过的p。在线B=8问题、G=8 rollout每组，所有plain组按原GRPO规则进入训练，至多K=2 extras同step（每类一槽可转用），总采样最多80次，平均78.4非每步必满；σ=0无更新。仿真reward为所有outputs匹配的周期比例，完整正确需reward1，非形式化等价。
+
+**选图建议：** 在训练pipeline用泳道区分离线/在线，标batch、group、样本数与校准指标；分清原组被保留但无spread可丢弃，附加不是替换。
+
+</details>
+
+### 表格反例：匹配样本预算后再看正确性收益
+
+**先看 [Table V/VI（物理 p6）](https://arxiv.org/pdf/2612.40506v1#page=6)：** 48.1% vs 39.8% 的mixed group占比是否就是pass@1的提升？比较同200步是否已经公平匹配训练采样工作量？
+
+<details><summary>核对答案</summary>
+
+不是。Table VI的分母是训练group：vanilla 1,600组与HiVa 1,960组（新增186 hint+174 variant），在200步的平均rollout数64与78.4。mixed为同时含通过和失败rollout，仅说明该组能得到正确性对比信号，不是测试集pass@1；39.8%→48.1%为+8.3个百分点，并有组数变化。Table V另比较rollout-matched vanilla和full，VerilogEval v2 pass@1 29.6→32.4、RTLLM v2 38.4→42.8，+2.8/+4.4pp；匹配的是生成次数而非墙钟、输入token或成本。replace而非add反而低于vanilla（28.5 vs29.3、36.9 vs38.1）。这几组是不同消融与预算的定量结果，表格保留精确数值比把所有数值转成一个“综合准确率”更有用。F1的模拟门槛不是形式验证，测试pass@k也不是可综合PPA保证。
+
+</details>

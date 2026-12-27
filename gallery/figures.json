@@ -13762,6 +13762,30 @@
       "alt_text": "FP8 QK scores、max/shift、compare before rounding、EXP bypass、P8 row sum及bitmap block sparse、rescale accumulate",
       "source_note": "§3/Alg1/Table9：每query tile逐key-value tile比较有效x=S−m′，x<τ令P8=0，否则L(x)=q8(448exp(q8(x)))/448；行和及块稀疏PV使用同一P8，块全零才跳过；在线α校准前一tile的l/O，全部tiles后一次O/l归一化。τ先比较，再舍入；α另用unit scale及固定规则。Table9软件参考QK先到FP16、tile sum和product经历更高精度后再舍入，FP8表示值不等于每步FP8硬件指令，箭头不能推出执行周期。",
       "paper_notice": "精确预印本七张编号图全部收录，F1非实验算法数据流，F2–F7数值与实验。注意FP8指表示值及软件参考，非每步硬件FP8指令；省操作数和块比例不直接等于端到端提速。"
+    },
+    {
+      "id": "arxiv-2026-hiva-grpo-F1-aa574a02c4392d1e",
+      "asset": "assets/arxiv-2026-hiva-grpo-F1-aa574a02c4392d1e.png",
+      "paper_id": "arxiv-2026-hiva-grpo",
+      "paper_short": "HiVaGRPO",
+      "paper_title": "HiVa-GRPO: Calibrated Hints and Harder Variants for Reinforcement Learning of Verilog Generation",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "离线校准池与在线训练组追加的双阶段流程图",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 3108,
+      "height": 918,
+      "source_url": "https://arxiv.org/pdf/2612.40506v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.40506v1#page=3",
+      "source_version": "arXiv 2612.40506v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Armin Abdollahi、Negin Ashrafi、Mehdi Kamal、Massoud Pedram. HiVa-GRPO: Calibrated Hints and Harder Variants for Reinforcement Learning of Verilog Generation. arXiv 2612.40506v1. DOI: https://doi.org/10.48550/arXiv.2612.40506. Source: https://arxiv.org/pdf/2612.40506v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.40506v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "1360问题、8rollout分类、hint/variant校准；在线B8 G8原组保留，K≤2 extra groups，GRPO丢弃无spread组",
+      "source_note": "§III/IV：离线从1360 verified corpus按base policy 8 rollouts分no-pass、mixed、all-pass（partial-only排除），候选hint/variant经仿真及策略校准；0.2–0.7/0.3–0.8为8 rollout平均奖励的启发式校准带，不是完整通过的p。在线B=8问题、G=8 rollout每组，所有plain组按原GRPO规则进入训练，至多K=2 extras同step（每类一槽可转用），总采样最多80次，平均78.4非每步必满；σ=0无更新。仿真reward为所有outputs匹配的周期比例，完整正确需reward1，非形式化等价。",
+      "paper_notice": "精确版本一张编号机制图已收录，无编号实验图。表格只链接原文，不重绘。模拟验证奖励是testbench输出周期匹配，不是全输入形式等价或PPA。"
     }
   ],
   "paper_objects": [
@@ -14549,6 +14573,11 @@
       "paper_id": "arxiv-2026-sffs",
       "object_group": "矩阵与张量计算内核",
       "specific_object": "FP8 softmax、稀疏attention算术与矩阵块跳过"
+    },
+    {
+      "paper_id": "arxiv-2026-hiva-grpo",
+      "object_group": "RTL验证、生成与修复工具",
+      "specific_object": "Verilog生成训练、仿真奖励与难度校准"
     }
   ],
   "reading_guides": [
@@ -20321,7 +20350,24 @@
           "url": "https://arxiv.org/pdf/2612.36450v1#page=3"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-hiva-grpo",
+      "primary_object": "RTL验证、生成与修复工具",
+      "specific_object": "Verilog生成训练、仿真奖励与难度校准",
+      "conditional_design_advice": "训练框架图标清离线和在线预算，原任务不替换、附加组触发及裁剪路径；流程箭头不等于实测训练收益。",
+      "this_paper_figure_sequence": "F1离线分类与候选校准→同step附加组及GRPO update→Table V匹配rollouts和消融→Table VI mixed groups。",
+      "source_ambiguity_or_scope": "精确版本一张编号机制图已收录，无编号实验图。表格只链接原文，不重绘。模拟验证奖励是testbench输出周期匹配，不是全输入形式等价或PPA。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2612.40506v1#page=3"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录157篇论文的600个非实验图示条目（597个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS 共111篇／368条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录158篇论文的601个非实验图示条目（598个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO 共112篇／369条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

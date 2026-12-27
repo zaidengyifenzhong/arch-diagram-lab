@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**157篇 / 600个非实验图示条目（597个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**158篇 / 601个非实验图示条目（598个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -837,3 +837,8 @@ RTL验证、生成与修复工具 · RTL等价重写、综合指导的轨迹提�
 矩阵与张量计算内核 · FP8 softmax、稀疏attention算术与矩阵块跳过 · 1张
 
 [![FP8 QK scores、max/shift、compare before rounding、EXP bypass、P8 row sum及bitmap block sparse、rescale accumulate](assets/arxiv-2026-sffs-F1-c6ed0389fd335800.png)](papers/arxiv-2026-sffs.md#f1)
+
+## [HiVaGRPO](papers/arxiv-2026-hiva-grpo.md)
+RTL验证、生成与修复工具 · Verilog生成训练、仿真奖励与难度校准 · 1张
+
+[![1360问题、8rollout分类、hint/variant校准；在线B8 G8原组保留，K≤2 extra groups，GRPO丢弃无spread组](assets/arxiv-2026-hiva-grpo-F1-aa574a02c4392d1e.png)](papers/arxiv-2026-hiva-grpo.md#f1)
