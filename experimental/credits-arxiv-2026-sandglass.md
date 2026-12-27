@@ -92,3 +92,55 @@
 许可：精确版本页明确 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)；F13图内、图注及相应正文未见单独第三方署名或许可例外。仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。无作者背书含义。
 
 修改：完整F13以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="sandglass-f14"></a>
+## Sandglass F14：Sandglass F14：tile级让出与tile内中止的延迟—吞吐前沿
+
+[原文物理 p11](https://arxiv.org/pdf/2612.31910v1#page=11) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#sandglass-f14)
+
+![convolution和2048 tokens GEMM，foreground p99/solo p99、background throughput/solo，1.5×垂线](assets/arxiv-2026-sandglass-F14.png)
+
+署名：Chengzhi Lu、Jiakang Cheng、Pang Wei Siong、Wenyan Chen、Dmitrii Ustiugov。*Sandglass: One Narrow Waist, Many GPU Sharing Policies*。[arXiv DOI 10.48550/arXiv.2612.31910](https://doi.org/10.48550/arXiv.2612.31910)。样本外；17页 [arXiv 2612.31910v1](https://arxiv.org/abs/2612.31910v1) PDF，不混用正式会议版图号及许可。源文件 670,194 字节，SHA-256 `59e5be29fc193cf81f11e7ae48eef5ec270fad5ba517417d0db18a86df823ade`。
+
+许可：精确版本页明确 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)；F14图内、图注及相应正文未见单独第三方署名或许可例外。仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。无作者背书含义。
+
+修改：完整F14以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="sandglass-f15"></a>
+## Sandglass F15：Sandglass F15：同策略通用transport开销与进程退出后的恢复
+
+[原文物理 p11](https://arxiv.org/pdf/2612.31910v1#page=11) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#sandglass-f15)
+
+![3面板 (a) A p99/solo p99 (b) B throughput/plain alone (c) B/alone vs time after A kill，20ms lease/no lease](assets/arxiv-2026-sandglass-F15.png)
+
+署名：Chengzhi Lu、Jiakang Cheng、Pang Wei Siong、Wenyan Chen、Dmitrii Ustiugov。*Sandglass: One Narrow Waist, Many GPU Sharing Policies*。[arXiv DOI 10.48550/arXiv.2612.31910](https://doi.org/10.48550/arXiv.2612.31910)。样本外；17页 [arXiv 2612.31910v1](https://arxiv.org/abs/2612.31910v1) PDF，不混用正式会议版图号及许可。源文件 670,194 字节，SHA-256 `59e5be29fc193cf81f11e7ae48eef5ec270fad5ba517417d0db18a86df823ade`。
+
+许可：精确版本页明确 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)；F15图内、图注及相应正文未见单独第三方署名或许可例外。仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。无作者背书含义。
+
+修改：完整F15以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="sandglass-f16"></a>
+## Sandglass F16：Sandglass F16：强制检查粒度对各GEMM耗时的开销
+
+[原文物理 p11](https://arxiv.org/pdf/2612.31910v1#page=11) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#sandglass-f16)
+
+![2048/8192 token两面板，QKV/O/Up/Down，Fast path/Default/Spans always三组与cuBLAS线](assets/arxiv-2026-sandglass-F16.png)
+
+署名：Chengzhi Lu、Jiakang Cheng、Pang Wei Siong、Wenyan Chen、Dmitrii Ustiugov。*Sandglass: One Narrow Waist, Many GPU Sharing Policies*。[arXiv DOI 10.48550/arXiv.2612.31910](https://doi.org/10.48550/arXiv.2612.31910)。样本外；17页 [arXiv 2612.31910v1](https://arxiv.org/abs/2612.31910v1) PDF，不混用正式会议版图号及许可。源文件 670,194 字节，SHA-256 `59e5be29fc193cf81f11e7ae48eef5ec270fad5ba517417d0db18a86df823ade`。
+
+许可：精确版本页明确 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)；F16图内、图注及相应正文未见单独第三方署名或许可例外。仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。无作者背书含义。
+
+修改：完整F16以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="sandglass-f17"></a>
+## Sandglass F17：Sandglass F17：约束开销下的kernel控制覆盖和每kernel代价
+
+[原文物理 p12](https://arxiv.org/pdf/2612.31910v1#page=12) · [读图与统计边界](../docs/experimental-inference-serving-continued.md#sandglass-f17)
+
+![(a) 按控制级别的100% GPU时间堆叠，vLLM/SGLang和P/P+G/D/DL；(b) kernel overhead%，10%预算线](assets/arxiv-2026-sandglass-F17.png)
+
+署名：Chengzhi Lu、Jiakang Cheng、Pang Wei Siong、Wenyan Chen、Dmitrii Ustiugov。*Sandglass: One Narrow Waist, Many GPU Sharing Policies*。[arXiv DOI 10.48550/arXiv.2612.31910](https://doi.org/10.48550/arXiv.2612.31910)。样本外；17页 [arXiv 2612.31910v1](https://arxiv.org/abs/2612.31910v1) PDF，不混用正式会议版图号及许可。源文件 670,194 字节，SHA-256 `59e5be29fc193cf81f11e7ae48eef5ec270fad5ba517417d0db18a86df823ade`。
+
+许可：精确版本页明确 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)；F17图内、图注及相应正文未见单独第三方署名或许可例外。仅限非商业使用；改编作品须以 CC BY-NC-SA 4.0 相同许可共享。无作者背书含义。
+
+修改：完整F17以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

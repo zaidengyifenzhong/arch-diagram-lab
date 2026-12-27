@@ -932,3 +932,79 @@
 **数据 → 画法：** 同政策下拆分控制延迟、SLO达成及背景效率，明确host提交与device执行的时间差；把不同粒度用纹理区分，三面板各自保留单位。 对读 [架构机制](design-systems-continued-2.md#case-sandglass)。
 
 </details>
+
+<a id="sandglass-f14"></a>
+## 原图卡：Sandglass F14：tile级让出与tile内中止的延迟—吞吐前沿
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![convolution和2048 tokens GEMM，foreground p99/solo p99、background throughput/solo，1.5×垂线](../experimental/assets/arxiv-2026-sandglass-F14.png)](../experimental/assets/arxiv-2026-sandglass-F14.png)
+
+**F14，物理 p11，arXiv 2612.31910v1，样本外预印本，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-sandglass.md#sandglass-f14) · [原文](https://arxiv.org/pdf/2612.31910v1#page=11)。
+
+**先看图：** tile内中止能否同时让所有工作负载前景更快、背景吞吐更高？两个面板是否使用相同solo延迟？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.5/F14：各点pressed alloc为2、8、16、33、66 SM，横轴前景p99归一到该工作负载solo p99，纵轴背景相对自身solo，1.5×目标线。Convolution在16SM时p99 351→221µs，in-tile在33SM以内达目标；GEMM同16SM p99 489→320µs但背景吞吐59%→49%（software pipelining被打断）。两个工作负载不能共享绝对延迟分母；两曲线间trade-off并非全点无成本支配。
+
+**数据 → 画法：** 机制粒度对比用相同资源扫描点和前景SLO线，保留不满足目标的工作负载，注明分子分母及各点具体资源；若点上未标资源数，正文或图注给出对应顺序。 对读 [架构机制](design-systems-continued-2.md#case-sandglass)。
+
+</details>
+
+<a id="sandglass-f15"></a>
+## 原图卡：Sandglass F15：同策略通用transport开销与进程退出后的恢复
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![3面板 (a) A p99/solo p99 (b) B throughput/plain alone (c) B/alone vs time after A kill，20ms lease/no lease](../experimental/assets/arxiv-2026-sandglass-F15.png)](../experimental/assets/arxiv-2026-sandglass-F15.png)
+
+**F15，物理 p11，arXiv 2612.31910v1，样本外预印本，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-sandglass.md#sandglass-f15) · [原文](https://arxiv.org/pdf/2612.31910v1#page=11)。
+
+**先看图：** A终止后B有无lease的恢复曲线说明新kernel是否被重启？(b) idle下1.0等于相同A/B基准吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.6/F15：对照同一gated policy的82-line dedicated kernel与通用transport，(a) foreground A自身solo p99归一，(b) background B plain-alone throughput归一，两者不是同一分母。通用机制前景p99低3–12%，代价背景在争用时约低6个百分点、idle低4–7%。(c) 20ms lease使foreground终止后其紧迫信号到期，B恢复接近solo吞吐；无lease约3%而非3倍慢。横轴相对kill秒，20ms lease并非可从图保证每次严格恢复时间；不表示重启所有kernel或应用。
+
+**数据 → 画法：** 在同policy对照里画保护指标、背景成本与异常后的时间响应三联，归一分母和事件时刻分开，说明lease作用及未支持的恢复断言。 对读 [架构机制](design-systems-continued-2.md#case-sandglass)。
+
+</details>
+
+<a id="sandglass-f16"></a>
+## 原图卡：Sandglass F16：强制检查粒度对各GEMM耗时的开销
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![2048/8192 token两面板，QKV/O/Up/Down，Fast path/Default/Spans always三组与cuBLAS线](../experimental/assets/arxiv-2026-sandglass-F16.png)](../experimental/assets/arxiv-2026-sandglass-F16.png)
+
+**F16，物理 p11，arXiv 2612.31910v1，样本外预印本，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-sandglass.md#sandglass-f16) · [原文](https://arxiv.org/pdf/2612.31910v1#page=11)。
+
+**先看图：** 1.1是否表示整个LLM服务平均延迟高10%？cuBLAS线是其他所有柱的分母吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.6/F16：Qwen3-8B prefill GEMMs，柱是相对uncontrolled Triton GEMM时间，cuBLAS是独立时间参考线而非归一分母。Fast path 0.3–2.2% overhead，tile-boundary 1.2–8.0%，in-tile 6.6–10.8%按正文，主要与Triton软件流水补充相关。控制检查开销按kernel/shape不同；两输入大小不同，不能据单个GEMM的ratio断言端到端；发布demand对decode step约2%是另一测量。
+
+**数据 → 画法：** 每个kernel族与形状用同一1×基线的小倍图，独立参考实现用水平线但明确分母，显示细粒度检查的实际成本。 对读 [架构机制](design-systems-continued-2.md#case-sandglass)。
+
+</details>
+
+<a id="sandglass-f17"></a>
+## 原图卡：Sandglass F17：约束开销下的kernel控制覆盖和每kernel代价
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![(a) 按控制级别的100% GPU时间堆叠，vLLM/SGLang和P/P+G/D/DL；(b) kernel overhead%，10%预算线](../experimental/assets/arxiv-2026-sandglass-F17.png)](../experimental/assets/arxiv-2026-sandglass-F17.png)
+
+**F17，物理 p12，arXiv 2612.31910v1，样本外预印本，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-arxiv-2026-sandglass.md#sandglass-f17) · [原文](https://arxiv.org/pdf/2612.31910v1#page=12)。
+
+**先看图：** 覆盖86–93%是否等于86–93% kernel数量或所有GPU利用率？右图高于10%的柱是否说明机制完全不适用？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.6/F17：10%是per-kernel overhead预算，(a)每工作负载GPU执行时间分母，分类L2 in-tile、L1 tile、L0 kernel、Closed、Other，不是kernel数量或100%物理GPU utilization。P+G在prefill替换linear layers为cooperative GEMM，使fine control覆盖86–93% prefill GPU时间，总GPU执行时间变化最多3%；auto rewrite在vLLM prefill和long-context decode仅34–50%。(b)独立kernel类别P/D的控制开销，Norm等可能高于预算；选较粗粒度或保留原执行路径，而非承诺全kernel支持。
+
+**数据 → 画法：** 对适用性用运行时间加权的100%组成图，与每kernel额外开销和门槛并列；区分覆盖率、性能与硬件占用，不按kernel个数偷换分母。 对读 [架构机制](design-systems-continued-2.md#case-sandglass)。
+
+</details>

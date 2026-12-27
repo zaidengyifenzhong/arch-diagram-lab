@@ -19926,6 +19926,86 @@
       "license": "CC-BY-NC-SA-4.0",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "review": "§6.5/F13：相同strict-priority 16-SM window应用到GEMM，stream/poll/early submit不同通知方式。poll较Sandglass晚26µs释放SM；submit可早于GPU实际执行，提前限制background。(c)前景step提前1.2ms提交，stream-order保留solo背景吞吐60–65%，submit仅35–36%。(b)是foreground steps满足≤1.5× solo p99的比例（均至少99.9%），非请求平均值或每请求同一耗时；(a)响应更快不是保证总吞吐最高。"
+    },
+    {
+      "id": "arxiv-2026-sandglass-f14",
+      "source_id": "arxiv-2026-sandglass",
+      "figure": "F14",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-sandglass-F14.png",
+      "sha256": "c04b2748a510579a261f6329b645df6139123caa8f5063d941f5ec2529e8fe6f",
+      "width": 1464,
+      "height": 546,
+      "crop_box_pdf_points": [
+        53,
+        71,
+        297,
+        162
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§6.5/F14：各点pressed alloc为2、8、16、33、66 SM，横轴前景p99归一到该工作负载solo p99，纵轴背景相对自身solo，1.5×目标线。Convolution在16SM时p99 351→221µs，in-tile在33SM以内达目标；GEMM同16SM p99 489→320µs但背景吞吐59%→49%（software pipelining被打断）。两个工作负载不能共享绝对延迟分母；两曲线间trade-off并非全点无成本支配。"
+    },
+    {
+      "id": "arxiv-2026-sandglass-f15",
+      "source_id": "arxiv-2026-sandglass",
+      "figure": "F15",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-sandglass-F15.png",
+      "sha256": "4c521df42e26714db9ae9371a55cadf60237618438f13cef25c1a0923cbebf42",
+      "width": 1458,
+      "height": 606,
+      "crop_box_pdf_points": [
+        317,
+        71,
+        560,
+        172
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§6.6/F15：对照同一gated policy的82-line dedicated kernel与通用transport，(a) foreground A自身solo p99归一，(b) background B plain-alone throughput归一，两者不是同一分母。通用机制前景p99低3–12%，代价背景在争用时约低6个百分点、idle低4–7%。(c) 20ms lease使foreground终止后其紧迫信号到期，B恢复接近solo吞吐；无lease约3%而非3倍慢。横轴相对kill秒，20ms lease并非可从图保证每次严格恢复时间；不表示重启所有kernel或应用。"
+    },
+    {
+      "id": "arxiv-2026-sandglass-f16",
+      "source_id": "arxiv-2026-sandglass",
+      "figure": "F16",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-sandglass-F16.png",
+      "sha256": "2afeff60a7c79ce1ddfe189974eb63ec642a8a93cb3c14bff07fe12c8329d9c4",
+      "width": 1458,
+      "height": 450,
+      "crop_box_pdf_points": [
+        317,
+        218,
+        560,
+        293
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§6.6/F16：Qwen3-8B prefill GEMMs，柱是相对uncontrolled Triton GEMM时间，cuBLAS是独立时间参考线而非归一分母。Fast path 0.3–2.2% overhead，tile-boundary 1.2–8.0%，in-tile 6.6–10.8%按正文，主要与Triton软件流水补充相关。控制检查开销按kernel/shape不同；两输入大小不同，不能据单个GEMM的ratio断言端到端；发布demand对decode step约2%是另一测量。"
+    },
+    {
+      "id": "arxiv-2026-sandglass-f17",
+      "source_id": "arxiv-2026-sandglass",
+      "figure": "F17",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-sandglass-F17.png",
+      "sha256": "33f4d011d0a9027b0a4a4c4bace7ebca01f55e094464b092a78b59de7a375055",
+      "width": 1464,
+      "height": 630,
+      "crop_box_pdf_points": [
+        53,
+        71,
+        297,
+        176
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§6.6/F17：10%是per-kernel overhead预算，(a)每工作负载GPU执行时间分母，分类L2 in-tile、L1 tile、L0 kernel、Closed、Other，不是kernel数量或100%物理GPU utilization。P+G在prefill替换linear layers为cooperative GEMM，使fine control覆盖86–93% prefill GPU时间，总GPU执行时间变化最多3%；auto rewrite在vLLM prefill和long-context decode仅34–50%。(b)独立kernel类别P/D的控制开销，Norm等可能高于预算；选较粗粒度或保留原执行路径，而非承诺全kernel支持。"
     }
   ],
   "sources": {

@@ -54,3 +54,7 @@
 | Sandglass F11：在线改变SLO时的服务连续性 | 在线重配置用显眼事件线、累计有用产出及累计违约配对，另报告控制动作的安装时间和服务恢复延迟；注明重启/故障假设。 | [Sandglass F11](experimental-inference-serving-continued.md#sandglass-f11) |
 | Sandglass F12：同一资源政策下不同实施机制的延迟—吞吐 | 想隔离机制效果，就固定分配规则与baseline点，按policy分面展示两指标的trade-off；用颜色/marker区分实施机制，图例空间留足。 | [Sandglass F12](experimental-inference-serving-continued.md#sandglass-f12) |
 | Sandglass F13：stream-order与submit/poll信号的机制消融 | 同政策下拆分控制延迟、SLO达成及背景效率，明确host提交与device执行的时间差；把不同粒度用纹理区分，三面板各自保留单位。 | [Sandglass F13](experimental-inference-serving-continued.md#sandglass-f13) |
+| Sandglass F14：tile级让出与tile内中止的延迟—吞吐前沿 | 机制粒度对比用相同资源扫描点和前景SLO线，保留不满足目标的工作负载，注明分子分母及各点具体资源；若点上未标资源数，正文或图注给出对应顺序。 | [Sandglass F14](experimental-inference-serving-continued.md#sandglass-f14) |
+| Sandglass F15：同策略通用transport开销与进程退出后的恢复 | 在同policy对照里画保护指标、背景成本与异常后的时间响应三联，归一分母和事件时刻分开，说明lease作用及未支持的恢复断言。 | [Sandglass F15](experimental-inference-serving-continued.md#sandglass-f15) |
+| Sandglass F16：强制检查粒度对各GEMM耗时的开销 | 每个kernel族与形状用同一1×基线的小倍图，独立参考实现用水平线但明确分母，显示细粒度检查的实际成本。 | [Sandglass F16](experimental-inference-serving-continued.md#sandglass-f16) |
+| Sandglass F17：约束开销下的kernel控制覆盖和每kernel代价 | 对适用性用运行时间加权的100%组成图，与每kernel额外开销和门槛并列；区分覆盖率、性能与硬件占用，不按kernel个数偷换分母。 | [Sandglass F17](experimental-inference-serving-continued.md#sandglass-f17) |
