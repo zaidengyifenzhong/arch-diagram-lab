@@ -2,16 +2,16 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **797 张实验原图（126 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **808 张实验原图（127 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-unison-F10.png" alt="上下时间轴对齐，rollout worker数阶梯及trainer stall的离散同步点，停止与恢复标记" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-archeval-F12.png" alt="三任务两种prompt的best-so-far阶梯曲线，与设计流程提示下各次预测相对误差散点/中位趋势" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-amx-xmx-F2.png" alt="fp16/bf16双log-log分面，三个GPU位精确模型与顺序FP32，kh及sqrt(k)h参考" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-lutram-F5.png" alt="左LUT DSP FF资源利用百分比除以输出数量，右每输出平均cycles阶段柱" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-ndguard-F10.png" alt="两芯片各五个20调用块，无guard、一canary、三canary轨迹" width="240">](experimental-browse.md#browse-time) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-ndguard-F9.png" alt="四种等待量，每格温度—变化份额点及Wilson区间、冻结曲线" width="240">](experimental-browse.md#browse-validation) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-ndguard-F16.png" alt="五模型两面板比较文本和top diagnosis变化，80 prompts分母" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-ndguard-F15.png" alt="两芯片二十个prompt变化计数堆叠，最常见/其他与跨芯片出现色深" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-checkmatertl-F3.png" alt="9B与27B两训练曲线左general reward，右syntax/stimulus/checking六奖励分面及逻辑门控箭头" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
@@ -40,7 +40,7 @@
 - [LLM推理仿真与多层验证](experimental-simulator-validation.md)：59 张完整原图。
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：20 张完整原图。
 - [专用硬件、封装与系统性能](experimental-specialized-performance.md)：24 张完整原图。
-- [推理服务与质量—成本取舍](experimental-inference-serving.md)：10 张完整原图。
+- [推理服务与质量—成本取舍](experimental-inference-serving.md)：21 张完整原图。
 - [分布式系统验证与性能](experimental-distributed-verification.md)：8 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -2783,6 +2783,39 @@
 
 <a id="brace-f11"></a>
 [brace-f11](experimental-inference-serving.md#brace-f11)
+
+<a id="ndguard-f1"></a>
+[ndguard-f1](experimental-inference-serving.md#ndguard-f1)
+
+<a id="ndguard-f4"></a>
+[ndguard-f4](experimental-inference-serving.md#ndguard-f4)
+
+<a id="ndguard-f5"></a>
+[ndguard-f5](experimental-inference-serving.md#ndguard-f5)
+
+<a id="ndguard-f6"></a>
+[ndguard-f6](experimental-inference-serving.md#ndguard-f6)
+
+<a id="ndguard-f7"></a>
+[ndguard-f7](experimental-inference-serving.md#ndguard-f7)
+
+<a id="ndguard-f8"></a>
+[ndguard-f8](experimental-inference-serving.md#ndguard-f8)
+
+<a id="ndguard-f9"></a>
+[ndguard-f9](experimental-inference-serving.md#ndguard-f9)
+
+<a id="ndguard-f10"></a>
+[ndguard-f10](experimental-inference-serving.md#ndguard-f10)
+
+<a id="ndguard-f12"></a>
+[ndguard-f12](experimental-inference-serving.md#ndguard-f12)
+
+<a id="ndguard-f15"></a>
+[ndguard-f15](experimental-inference-serving.md#ndguard-f15)
+
+<a id="ndguard-f16"></a>
+[ndguard-f16](experimental-inference-serving.md#ndguard-f16)
 
 <a id="reflex-f9"></a>
 [reflex-f9](experimental-distributed-verification.md#reflex-f9)

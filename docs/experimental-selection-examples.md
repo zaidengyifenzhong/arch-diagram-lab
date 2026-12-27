@@ -346,3 +346,14 @@
 | CheckmateRTL F2：等价检查的未排除样本随时间变化 | 用退减式曲线描绘求解进展时给出末端互斥状态拆分和未分类定义；时间轴写总墙钟/每任务限时，不能把未解决当通过。 | [CheckmateRTL F2](experimental-distributed-verification.md#checkmatertl-f2) |
 | CheckmateRTL F3：六个可验证训练奖励的分面 | 将聚合目标和各子目标放在同横轴小面板，标逻辑门控及各y轴尺度，区分训练指标与外部任务测试；不要把箭头当执行训练的阶段时间线。 | [CheckmateRTL F3](experimental-distributed-verification.md#checkmatertl-f3) |
 | AMX/XMX F2：长点积均值相对误差与舍入参考增长趋势 | 长度跨度大用log-log双精度面板，灰线注明模型参照而非测量；标参考精度、输入分布与均值绝对相对误差定义，分开报告位一致性统计。 | [AMXXMX F2](experimental-specialized-performance.md#amxxmx-f2) |
+| NDGuard F1：同题十次准确率与固定设置基准 | 重复实验按时间顺序保留每一次结果及会话边界，并画固定配置参考，不用平均值遮盖失败轮次。 | [NDGuard F1](experimental-inference-serving.md#ndguard-f1) |
+| NDGuard F4：不同运行时文本变化率与分母 | 比例横条同时写分子分母，明确每组触发条件；若叫跨平台公平比较需匹配模型、负载、温度与运行时。 | [NDGuard F4](experimental-inference-serving.md#ndguard-f4) |
+| NDGuard F5：长度扫描与逆序复测 | 控制顺序可能影响温度时同时画正/逆序，标原始输入类别与变换，避免把样本范围当成设备规格。 | [NDGuard F5](experimental-inference-serving.md#ndguard-f5) |
+| NDGuard F6：随机冷热分组和冷启动时间轨迹 | 用对照组检验条件影响，再用连续时间图揭示失效何时发生；分开纵轴符号与统计单位。 | [NDGuard F6](experimental-inference-serving.md#ndguard-f6) |
+| NDGuard F7：采样温度与固定配置对照 | 按配置并排显示复测与修复组，把prompt级统计与调用级统计分开，同时注明seed和温度定义。 | [NDGuard F7](experimental-inference-serving.md#ndguard-f7) |
+| NDGuard F8：线程数、局部交接干预与竞争解释排查 | 用线程扫描先定位触发条件，再用局部干预柱指出哪一段必要、最后列可证伪替代解释；复用相同分母时也要说明参考对象。 | [NDGuard F8](experimental-inference-serving.md#ndguard-f8) |
+| NDGuard F9：冻结风险模型与按温度分箱的留出验证 | 多条件共享小面板坐标，点和线分别标留出测量与冻结预测，显示整组计数及分箱不确定性。 | [NDGuard F9](experimental-inference-serving.md#ndguard-f9) |
+| NDGuard F10：在线切换前后按调用块变化数 | 按块画事件前后轨迹，标切换点和检测窗口；不要把变化数归零说成零检测延迟。 | [NDGuard F10](experimental-inference-serving.md#ndguard-f10) |
+| NDGuard F12：模型输出到应用决策的逐层差异计数 | 共享相同事件ID的层级比较用对齐横条，不累计；标缺测区别于零，配机制图显示隔离路径。 | [NDGuard F12](experimental-inference-serving.md#ndguard-f12) |
+| NDGuard F15：每个prompt的替代token序列复现分布 | 分类堆叠要标分类互斥关系、跨面板含义、分母；若比较风险率而非数量应补充总调用数。 | [NDGuard F15](experimental-inference-serving.md#ndguard-f15) |
+| NDGuard F16：量化格式变化与线程差异的双层对照 | 同题配对的不同变更来源用并列柱，分开文本和任务决策；量化变化、确定的配置差异及运行内随机性不要统称噪声。 | [NDGuard F16](experimental-inference-serving.md#ndguard-f16) |

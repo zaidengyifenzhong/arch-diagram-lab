@@ -192,3 +192,212 @@ Appendix N.3：上下文池不同且random来自sibling campaign；纵轴范围�
 **数据 → 画法：** 多个上下文池用独立分面，注明数据是否同一campaign；显示不确定性并把正式配对检验与视觉趋势分开。 对读 [机制图](design-systems-continued.md#case-brace)。
 
 </details>
+
+<a id="ndguard-f1"></a>
+## 原图卡：NDGuard F1：同题十次准确率与固定设置基准
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两组会话各五轮GSM8K准确率，修复后0.72水平线](../experimental/assets/arxiv-2026-ndguard-F1.png)](../experimental/assets/arxiv-2026-ndguard-F1.png)
+
+**F1，物理 p1，arXiv 2612.40881v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f1) · [原文](https://arxiv.org/pdf/2612.40881v1#page=1)。
+
+**先看图：** 十根柱表示十种模型吗？0.72是模型训练得到的准确率提升？
+
+<details><summary>核对答案与选图建议</summary>
+
+每轮同一100题，8 Elite NPU、Llama3.2 3B、4bit、greedy。默认单轮0.13–0.63，两会话均值不同，Fix B每次0.72；约半数默认回复崩成@，未崩部分也0.72。因此不是十个模型或学习提升。§7以十轮波动模拟两个配置相差10个百分点时误排名37%，不是直接测得所有配置的错误排名。
+
+**数据 → 画法：** 重复实验按时间顺序保留每一次结果及会话边界，并画固定配置参考，不用平均值遮盖失败轮次。 对读 [机制图](design-systems-continued.md#case-ndguard)。
+
+</details>
+
+<a id="ndguard-f4"></a>
+## 原图卡：NDGuard F4：不同运行时文本变化率与分母
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![横向比率条形图附变化调用数与总调用数](../experimental/assets/arxiv-2026-ndguard-F4.png)](../experimental/assets/arxiv-2026-ndguard-F4.png)
+
+**F4，物理 p4，arXiv 2612.40881v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f4) · [原文](https://arxiv.org/pdf/2612.40881v1#page=4)。
+
+**先看图：** 0/8072是否证明对应NPU任何情况下确定？各条是否在相同温度和并发条件下？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1量是相同prompt的回复文本变化率，不是内部log probability位一致率。91/298约31%，42/298约14%；Genie热机、LiteRT双进程、llama.cpp压力协议各条件不同，8 Gen2为较小1B模型且≤65°C。零观察不等于零风险或对等压力环境。
+
+**数据 → 画法：** 比例横条同时写分子分母，明确每组触发条件；若叫跨平台公平比较需匹配模型、负载、温度与运行时。 对读 [机制图](design-systems-continued.md#case-ndguard)。
+
+</details>
+
+<a id="ndguard-f5"></a>
+## 原图卡：NDGuard F5：长度扫描与逆序复测
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![对数横轴prompt长度，正序及逆序两条位一致率曲线](../experimental/assets/arxiv-2026-ndguard-F5.png)](../experimental/assets/arxiv-2026-ndguard-F5.png)
+
+**F5，物理 p5，arXiv 2612.40881v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f5) · [原文](https://arxiv.org/pdf/2612.40881v1#page=5)。
+
+**先看图：** 两条曲线是否代表两个芯片？700 token是各模型硬阈值吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2同一8 Gen3三HVX线程，六个原prompt裁成12种长度；第二遍反序，排查长度与运行先后混淆。≤110都一致、≥700都不一致是本协议观察，并非普遍硬阈值；与F4文本变化不同，这里位一致率。
+
+**数据 → 画法：** 控制顺序可能影响温度时同时画正/逆序，标原始输入类别与变换，避免把样本范围当成设备规格。 对读 [机制图](design-systems-continued.md#case-ndguard)。
+
+</details>
+
+<a id="ndguard-f6"></a>
+## 原图卡：NDGuard F6：随机冷热分组和冷启动时间轨迹
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![冷热随机分组柱与两芯片连续调用块折线，左右指标相反](../experimental/assets/arxiv-2026-ndguard-F6.png)](../experimental/assets/arxiv-2026-ndguard-F6.png)
+
+**F6，物理 p5，arXiv 2612.40881v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f6) · [原文](https://arxiv.org/pdf/2612.40881v1#page=5)。
+
+**先看图：** 两面板纵轴可直接拼接？初始20次等于全程通过？
+
+<details><summary>核对答案与选图建议</summary>
+
+(a)同一会话内随机冷热块，8 Elite 84.8% vs73.3%，8 Gen3 97.1% vs88.1%，Wilson 95%区间；(b)冷启动每20调用与固定回答相同的比例，细线是7组8 Gen3和4组8 Elite，粗线为均值。一个是变化率，另一个是等于参考的比例，协议也不同；短测试可能只见早期。
+
+**数据 → 画法：** 用对照组检验条件影响，再用连续时间图揭示失效何时发生；分开纵轴符号与统计单位。 对读 [机制图](design-systems-continued.md#case-ndguard)。
+
+</details>
+
+<a id="ndguard-f7"></a>
+## 原图卡：NDGuard F7：采样温度与固定配置对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三个温度加不截断采样，两次默认值及修复组的20 prompt计数](../experimental/assets/arxiv-2026-ndguard-F7.png)](../experimental/assets/arxiv-2026-ndguard-F7.png)
+
+**F7，物理 p6，arXiv 2612.40881v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f7) · [原文](https://arxiv.org/pdf/2612.40881v1#page=6)。
+
+**先看图：** 柱顶12是100次调用中的12次吗？提高采样温度可消除非确定性？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.6 8 Gen3，20 agent prompts×5，seed42固定，两个默认run和Fix A。纵轴为有文本变化的prompt数/20，不是单次调用比例；所有默认组的20个prompt token层均变化（灰参考线），文本变化8–15，Fix A观察为0。采样温度是算法参数，不是F6芯片热度。
+
+**数据 → 画法：** 按配置并排显示复测与修复组，把prompt级统计与调用级统计分开，同时注明seed和温度定义。 对读 [机制图](design-systems-continued.md#case-ndguard)。
+
+</details>
+
+<a id="ndguard-f8"></a>
+## 原图卡：NDGuard F8：线程数、局部交接干预与竞争解释排查
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![(a)两芯片两模型线程扫描，(b)局部单线程干预及全部固定，(c)排查表](../experimental/assets/arxiv-2026-ndguard-F8.png)](../experimental/assets/arxiv-2026-ndguard-F8.png)
+
+**F8，物理 p8，arXiv 2612.40881v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f8) · [原文](https://arxiv.org/pdf/2612.40881v1#page=8)。
+
+**先看图：** 只将weight dequantize单线程是否足够？(a)和(b)纵轴定义一致吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5–6：20 prompts×5、两遍，(a)bit-identical率按HVX线程数，v75一线程Qwen3的97%包含每会话可重复的首次调用差异；(b)相对Fix答案一致率，weight84、output53，三个步骤或只对FFN乘加均100。不是修复所有硬件同步的保证，也不能把表中仍变化的memory barrier解释为所有内存屏障均无效。
+
+**数据 → 画法：** 用线程扫描先定位触发条件，再用局部干预柱指出哪一段必要、最后列可证伪替代解释；复用相同分母时也要说明参考对象。 对读 [机制图](design-systems-continued.md#case-ndguard)。
+
+</details>
+
+<a id="ndguard-f9"></a>
+## 原图卡：NDGuard F9：冻结风险模型与按温度分箱的留出验证
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四种等待量，每格温度—变化份额点及Wilson区间、冻结曲线](../experimental/assets/arxiv-2026-ndguard-F9.png)](../experimental/assets/arxiv-2026-ndguard-F9.png)
+
+**F9，物理 p10，arXiv 2612.40881v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f9) · [原文](https://arxiv.org/pdf/2612.40881v1#page=10)。
+
+**先看图：** 蓝点用于拟合橙线吗？分箱相同是否代表每箱样本量相同？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2/F9第二遍为留出，5°C分箱，Wilson 95%，橙线为第一遍冻结参数a=.80,b=2.0,c=5.9。每等待量298次调用；0µs观察277预测286，100µs观察26预测38。右移与机制一致，但CPU温度是观测代理，并非直接测量NPU交接延迟。
+
+**数据 → 画法：** 多条件共享小面板坐标，点和线分别标留出测量与冻结预测，显示整组计数及分箱不确定性。 对读 [机制图](design-systems-continued.md#case-ndguard)。
+
+</details>
+
+<a id="ndguard-f10"></a>
+## 原图卡：NDGuard F10：在线切换前后按调用块变化数
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两芯片各五个20调用块，无guard、一canary、三canary轨迹](../experimental/assets/arxiv-2026-ndguard-F10.png)](../experimental/assets/arxiv-2026-ndguard-F10.png)
+
+**F10，物理 p10，arXiv 2612.40881v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f10) · [原文](https://arxiv.org/pdf/2612.40881v1#page=10)。
+
+**先看图：** 切换后0是否说guard从第一调用起保证所有回答正确？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3对比Fix答案，每块20调用，曲线为两遍平均；事后按注册run统计块计数。Guard在发现canary不一致后才切换，因此切换前仍可能有变化。观察到切换后0指llama.cpp本次配置，不等于所有封闭运行时或模型语义正确。
+
+**数据 → 画法：** 按块画事件前后轨迹，标切换点和检测窗口；不要把变化数归零说成零检测延迟。 对读 [机制图](design-systems-continued.md#case-ndguard)。
+
+</details>
+
+<a id="ndguard-f12"></a>
+## 原图卡：NDGuard F12：模型输出到应用决策的逐层差异计数
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两芯片四层差异tick数，gate/merge标注与固定配置零差异](../experimental/assets/arxiv-2026-ndguard-F12.png)](../experimental/assets/arxiv-2026-ndguard-F12.png)
+
+**F12，物理 p11，arXiv 2612.40881v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f12) · [原文](https://arxiv.org/pdf/2612.40881v1#page=11)。
+
+**先看图：** 四层条形能否相加成为总错误数？plant state0证明模型预测正确吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7：18 episodes两次运行；8 Gen3 3560 ticks、8 Elite3555。输出文本86/73变化，发布top cause4/0，8 Gen3建议动作4；8 Elite默认动作未记录（Table6 n/r），不能按零解释。事实状态0是独立路径，Fix时已记录各层0。重复性不等于分类准确率。
+
+**数据 → 画法：** 共享相同事件ID的层级比较用对齐横条，不累计；标缺测区别于零，配机制图显示隔离路径。 对读 [机制图](design-systems-continued.md#case-ndguard)。
+
+</details>
+
+<a id="ndguard-f15"></a>
+## 原图卡：NDGuard F15：每个prompt的替代token序列复现分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两芯片二十个prompt变化计数堆叠，最常见/其他与跨芯片出现色深](../experimental/assets/arxiv-2026-ndguard-F15.png)](../experimental/assets/arxiv-2026-ndguard-F15.png)
+
+**F15，物理 p17，arXiv 2612.40881v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f15) · [原文](https://arxiv.org/pdf/2612.40881v1#page=17)。
+
+**先看图：** 深色是否为同芯片log probability完全重复？两个面板柱高可直接比较频率？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录F事后统计默认arm中token ids不同于固定答案的调用数；蓝/橙区分最常见替代和其他，深浅标另一芯片也出现该替代。面板纵轴最大值不同，且未按每prompt总调用归一。完整record还含top20 logprob位，正文指出其不重复；不能把替代token复现等同完全record复现。
+
+**数据 → 画法：** 分类堆叠要标分类互斥关系、跨面板含义、分母；若比较风险率而非数量应补充总调用数。 对读 [机制图](design-systems-continued.md#case-ndguard)。
+
+</details>
+
+<a id="ndguard-f16"></a>
+## 原图卡：NDGuard F16：量化格式变化与线程差异的双层对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五模型两面板比较文本和top diagnosis变化，80 prompts分母](../experimental/assets/arxiv-2026-ndguard-F16.png)](../experimental/assets/arxiv-2026-ndguard-F16.png)
+
+**F16，物理 p20，arXiv 2612.40881v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f16) · [原文](https://arxiv.org/pdf/2612.40881v1#page=20)。
+
+**先看图：** 蓝柱和红柱都是运行间随机变化吗？80个变化是否意味着80个错误诊断？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录K：同80 agent prompts，蓝比较4bit和16bit（†是8bit），红比较同4bit文件默认和单线程；正文明确四模型的红色含固定差异而非随机变动。上层措辞、下层top diagnosis；小Qwen2.5 0.5B常按位置选，69/80诊断差别不等于69错误。
+
+**数据 → 画法：** 同题配对的不同变更来源用并列柱，分开文本和任务决策；量化变化、确定的配置差异及运行内随机性不要统称噪声。 对读 [机制图](design-systems-continued.md#case-ndguard)。
+
+</details>

@@ -383,3 +383,24 @@ F2展示标准精化映射，F4提出批处理反例，F5引入ghost log补齐�
 **选图建议：** 并发lane保留资源边界，把共享事件用跨lane标记、逻辑归组单放上层，颜色标对应事务而非时间。
 
 </details>
+
+<a id="case-ndguard"></a>
+## 163. NDGuard：把硬件交接风险与应用决策边界分开
+
+先从[原文F2总览](https://arxiv.org/pdf/2612.40881v1#page=2)识别DMA→VTCM→HVX解量化→HMX乘加→HVX输出读取的两处交接，再用F14看应用如何限制输出影响，最后对读[实验轨](../experimental/credits-arxiv-2026-ndguard.md)。
+
+### F14：NPU代理应用事实与模型输出的决策隔离图
+
+[![传感器事实经检索、belief、模型重排、gate、bounded merge得到发布决策，设备状态另由事实直达](../gallery/assets/arxiv-2026-ndguard-F14-fa8f1ed97aba99ff.png)](../gallery/papers/arxiv-2026-ndguard.md#f14)
+
+*样本外原图 · NDGuard · 物理 p14 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-ndguard.md#f14) · [原文](https://arxiv.org/pdf/2612.40881v1#page=14)*
+
+**先看图：** 蓝色NPU模型结果是否能直接改变plant state？gate是否等同重新推理？
+
+<details><summary>核对答案与画法</summary>
+
+附录C/F14：灰框为确定性程序，唯一蓝框是模型重排。gate检查引用事实是否由代码生成，merge限制模型调整排名的幅度；plant state与escalation只由事实决定。不是硬件流水线、不是对模型正确性的证明。与F12的逐层差异计数对读才能观察隔离效果。
+
+**选图建议：** 用色区别不确定模块与确定模块；核心是画清旁路、输出范围与合并边界，别把事实验证画成硬件流水线。
+
+</details>

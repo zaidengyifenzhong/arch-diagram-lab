@@ -12628,6 +12628,30 @@
       "alt_text": "TDPBF16PS单输出元素k32，偶数X奇数Y从0起步，x+y及加c分开，d反馈到下一指令",
       "source_note": "§IV/F1：X/Y均从0开始，偶/奇索引各16项FP32 FMA per-step RNE，先将X+Y做一次FP32 RNE加法、再加c另舍入，输出d作为下一指令c。FTZ标于最终加法；并非把c放链头。图是一个输出元素的计算/数值语义模型，省略FMA中间项并不表示真实物理并行度、周期或32个独立FMA单元。这与XMX的成对product步骤及c放首链不同，不能套用。",
       "paper_notice": "精确版本2张编号图。F1非实验数值机制图，F2实验模型对比。§VI另用硬件随机向量验证位精确模型；该验证与§VII长向量数值实验口径不同。F1和Intel文档伪代码一致，但不是实际物理网表。样本外预印本。"
+    },
+    {
+      "id": "arxiv-2026-ndguard-F14-fa8f1ed97aba99ff",
+      "asset": "assets/arxiv-2026-ndguard-F14-fa8f1ed97aba99ff.png",
+      "paper_id": "arxiv-2026-ndguard",
+      "paper_short": "NDGuard",
+      "paper_title": "NDGuard: Detecting and Fixing LLM Inference Nondeterminism on Edge NPUs",
+      "figure_number": 14,
+      "figure_title": "图 14",
+      "figure_type": "NPU代理应用事实与模型输出的决策隔离图",
+      "category": "非实验图",
+      "pdf_page": 14,
+      "width": 1434,
+      "height": 378,
+      "source_url": "https://arxiv.org/pdf/2612.40881v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.40881v1#page=14",
+      "source_version": "arXiv 2612.40881v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 14 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Shubham Gupta、Gagan Adithya Reddy、Aarav Muni、Pranav Gangwal、Aryama V Murthy、Priyesh Shukla. NDGuard: Detecting and Fixing LLM Inference Nondeterminism on Edge NPUs. arXiv 2612.40881v1. DOI: https://doi.org/10.48550/arXiv.2612.40881. Source: https://arxiv.org/pdf/2612.40881v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.40881v1. Complete Figure 14 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "传感器事实经检索、belief、模型重排、gate、bounded merge得到发布决策，设备状态另由事实直达",
+      "source_note": "附录C/F14：灰框为确定性程序，唯一蓝框是模型重排。gate检查引用事实是否由代码生成，merge限制模型调整排名的幅度；plant state与escalation只由事实决定。不是硬件流水线、不是对模型正确性的证明。与F12的逐层差异计数对读才能观察隔离效果。",
+      "paper_notice": "16张编号图：F14非实验机制图；F1/4–10/12/15/16为11张实验原图。F2含实测代价和风险模型示意，混合整图仅链接；F3为设备照片，F11为题目和生成回答文本（未转载）；F13为代码清单，均保留原文入口。F14物理14页早于F13物理16页，按原编号不重排。"
     }
   ],
   "paper_objects": [
@@ -13310,6 +13334,11 @@
       "paper_id": "arxiv-2026-amx-xmx",
       "object_group": "CPU/GPU处理器与执行构件",
       "specific_object": "Intel Xeon AMX与XMX矩阵乘加数值路径、舍入与位精确模型"
+    },
+    {
+      "paper_id": "arxiv-2026-ndguard",
+      "object_group": "机器学习训练与推理系统",
+      "specific_object": "边缘NPU推理非确定性、HVX/HMX读写交接及应用决策隔离"
     }
   ],
   "reading_guides": [
@@ -18543,7 +18572,24 @@
           "url": "https://arxiv.org/pdf/2612.37941v1#page=6"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-ndguard",
+      "primary_object": "机器学习训练与推理系统",
+      "specific_object": "边缘NPU推理非确定性、HVX/HMX读写交接及应用决策隔离",
+      "conditional_design_advice": "硬件机制图标出引擎、共享缓存、线程和每个读写交接；应用图标出模型输出能传播到的范围及不依赖模型的决策。运行级复现率、接口输出一致性、决策一致性是不同统计量。",
+      "this_paper_figure_sequence": "F2（仅原文）交接风险与工具总览 → F8分段干预 → F14确定性应用边界 → F12各层差异计数。",
+      "source_ambiguity_or_scope": "16张编号图：F14非实验机制图；F1/4–10/12/15/16为11张实验原图。F2含实测代价和风险模型示意，混合整图仅链接；F3为设备照片，F11为题目和生成回答文本（未转载）；F13为代码清单，均保留原文入口。F14物理14页早于F13物理16页，按原编号不重排。",
+      "source_examples": [
+        {
+          "figure_id": "F14",
+          "pdf_pages": [
+            14
+          ],
+          "url": "https://arxiv.org/pdf/2612.40881v1#page=14"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录136篇论文的553个非实验图示条目（550个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX 共90篇／321条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录137篇论文的554个非实验图示条目（551个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard 共91篇／322条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

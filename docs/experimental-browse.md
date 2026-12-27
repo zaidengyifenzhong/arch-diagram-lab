@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **797 张实验原图（126 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **808 张实验原图（127 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,9 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **NDGuard F10：在线切换前后按调用块变化数**<br>[<img src="../experimental/assets/arxiv-2026-ndguard-F10.png" alt="两芯片各五个20调用块，无guard、一canary、三canary轨迹" width="260">](../experimental/assets/arxiv-2026-ndguard-F10.png)<br>[读法](experimental-inference-serving.md#ndguard-f10) · [署名](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f10) | 按块画事件前后轨迹，标切换点和检测窗口；不要把变化数归零说成零检测延迟。 |
+| **NDGuard F6：随机冷热分组和冷启动时间轨迹**<br>[<img src="../experimental/assets/arxiv-2026-ndguard-F6.png" alt="冷热随机分组柱与两芯片连续调用块折线，左右指标相反" width="260">](../experimental/assets/arxiv-2026-ndguard-F6.png)<br>[读法](experimental-inference-serving.md#ndguard-f6) · [署名](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f6) | 用对照组检验条件影响，再用连续时间图揭示失效何时发生；分开纵轴符号与统计单位。 |
+| **NDGuard F1：同题十次准确率与固定设置基准**<br>[<img src="../experimental/assets/arxiv-2026-ndguard-F1.png" alt="两组会话各五轮GSM8K准确率，修复后0.72水平线" width="260">](../experimental/assets/arxiv-2026-ndguard-F1.png)<br>[读法](experimental-inference-serving.md#ndguard-f1) · [署名](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f1) | 重复实验按时间顺序保留每一次结果及会话边界，并画固定配置参考，不用平均值遮盖失败轮次。 |
 | **Unison F10：rollout重启和训练停顿事件对照**<br>[<img src="../experimental/assets/arxiv-2026-unison-F10.png" alt="上下时间轴对齐，rollout worker数阶梯及trainer stall的离散同步点，停止与恢复标记" width="260">](../experimental/assets/arxiv-2026-unison-F10.png)<br>[读法](experimental-specialized-performance.md#unison-f10) · [署名](../experimental/credits-arxiv-2026-unison.md#unison-f10) | 共享事件时间轴，上面状态下面事件指标，注明stop至join时间与join单次stall，避免将恢复总时长误作同步时间。 |
 | **ArchEval F10：真实执行时间线与阶段比例**<br>[<img src="../experimental/assets/arxiv-2026-archeval-F10.png" alt="CUDA Model Suite首run的阶段轨迹、局部15分钟放大与多run平均100%比例条" width="260">](../experimental/assets/arxiv-2026-archeval-F10.png)<br>[读法](experimental-simulator-validation.md#archeval-f10) · [署名](../experimental/credits-arxiv-2026-archeval.md#archeval-f10) | 左时间线看单run行为，右百分比看聚合构成；放大框明确分钟轴和原窗口，说明类别与分类误差。 |
 | **SBox：PKRU-Safe与拦截组合的延迟**<br>[<img src="../experimental/assets/arxiv-2026-sbox-F4.png" alt="四FaaS任务比较无拦截、SBox及ptrace组合平均时延" width="260">](../experimental/assets/arxiv-2026-sbox-F4.png)<br>[读法](experimental-system-performance-continued.md#sbox-f4) · [署名](../experimental/credits-arxiv-2026-sbox.md#sbox-f4) | 基线语义弱于新增保护时显式写出，使用绝对延迟柱和同工作负载分组，别只报最低延迟。 |
@@ -90,6 +93,8 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **NDGuard F9：冻结风险模型与按温度分箱的留出验证**<br>[<img src="../experimental/assets/arxiv-2026-ndguard-F9.png" alt="四种等待量，每格温度—变化份额点及Wilson区间、冻结曲线" width="260">](../experimental/assets/arxiv-2026-ndguard-F9.png)<br>[读法](experimental-inference-serving.md#ndguard-f9) · [署名](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f9) | 多条件共享小面板坐标，点和线分别标留出测量与冻结预测，显示整组计数及分箱不确定性。 |
+| **NDGuard F4：不同运行时文本变化率与分母**<br>[<img src="../experimental/assets/arxiv-2026-ndguard-F4.png" alt="横向比率条形图附变化调用数与总调用数" width="260">](../experimental/assets/arxiv-2026-ndguard-F4.png)<br>[读法](experimental-inference-serving.md#ndguard-f4) · [署名](../experimental/credits-arxiv-2026-ndguard.md#ndguard-f4) | 比例横条同时写分子分母，明确每组触发条件；若叫跨平台公平比较需匹配模型、负载、温度与运行时。 |
 | **ArchEval F12：设计流程提示消融与预测误差**<br>[<img src="../experimental/assets/arxiv-2026-archeval-F12.png" alt="三任务两种prompt的best-so-far阶梯曲线，与设计流程提示下各次预测相对误差散点/中位趋势" width="260">](../experimental/assets/arxiv-2026-archeval-F12.png)<br>[读法](experimental-simulator-validation.md#archeval-f12) · [署名](../experimental/credits-arxiv-2026-archeval.md#archeval-f12) | 同任务/模型/预算保留默认与修改提示两线；绝对查询数、最优成绩、预测误差与最终held-out得分分别记录。 |
 | **ArchEval F11：开发集查询数与最佳设计进度**<br>[<img src="../experimental/assets/arxiv-2026-archeval-F11.png" alt="两任务各agent中位run的log查询轴分段条，颜色为最佳设计所处基线区间" width="260">](../experimental/assets/arxiv-2026-archeval-F11.png)<br>[读法](experimental-simulator-validation.md#archeval-f11) · [署名](../experimental/credits-arxiv-2026-archeval.md#archeval-f11) | 跨数量级累积进度用log轴，颜色图例表达状态，标终点实际次数；开发与评估数据须分开。 |
 | **ArchEval F6：正确运行的两基线归一化热图**<br>[<img src="../experimental/assets/arxiv-2026-archeval-F6.png" alt="11个同时有两种基线任务的agent正确运行中位成绩，色深、红叉与粗体最佳标记" width="260">](../experimental/assets/arxiv-2026-archeval-F6.png)<br>[读法](experimental-simulator-validation.md#archeval-f6) · [署名](../experimental/credits-arxiv-2026-archeval.md#archeval-f6) | 数值与颜色同时编码，特殊状态单独标注；以同一行两基线归一化，避免误用跨任务数值尺度。 |

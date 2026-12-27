@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**136篇 / 553个非实验图示条目（550个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**137篇 / 554个非实验图示条目（551个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -732,3 +732,8 @@ CPU/GPU处理器与执行构件 · Blackwell GPU tensor memory、GEMM epilogue�
 CPU/GPU处理器与执行构件 · Intel Xeon AMX与XMX矩阵乘加数值路径、舍入与位精确模型 · 1张
 
 [![TDPBF16PS单输出元素k32，偶数X奇数Y从0起步，x+y及加c分开，d反馈到下一指令](assets/arxiv-2026-amx-xmx-F1-05796553d21f06c4.png)](papers/arxiv-2026-amx-xmx.md#f1)
+
+## [NDGuard](papers/arxiv-2026-ndguard.md)
+机器学习训练与推理系统 · 边缘NPU推理非确定性、HVX/HMX读写交接及应用决策隔离 · 1张
+
+[![传感器事实经检索、belief、模型重排、gate、bounded merge得到发布决策，设备状态另由事实直达](assets/arxiv-2026-ndguard-F14-fa8f1ed97aba99ff.png)](papers/arxiv-2026-ndguard.md#f14)

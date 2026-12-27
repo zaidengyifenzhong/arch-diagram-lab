@@ -15177,6 +15177,215 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VII：每长度k=10²…10⁶，用100组[0,1)非负输入并按fp16/bf16舍入，产品参考FP64补偿求和，比较各MATLAB模型按块FP32累加的mean absolute relative error。h=2⁻²⁴，灰线kh及sqrt(k)h为增长参照。k=10⁶ B200约6×10⁻³，PVC约6×10⁻⁴、MI300X约10⁻⁵；纵轴绝对值不提供符号，偏小结论来自正文的舍入分析。不是硬件随机mismatch验证：§VI是10⁶独立点积、零观察mismatch、uniform先验下99.9999% posterior置信的上界约1.38×10⁻⁵（限采样分布）。不是一个确定性证明，也不能推出任意符号/模型上的误差或吞吐。"
+    },
+    {
+      "id": "arxiv-2026-ndguard-f1",
+      "source_id": "arxiv-2026-ndguard",
+      "figure": "F1",
+      "physical_page": 1,
+      "asset": "assets/arxiv-2026-ndguard-F1.png",
+      "sha256": "c08f1a5de86c890d51179aee61f8f18ab0e238832bac0ef4cace2597d45cd610",
+      "width": 1416,
+      "height": 666,
+      "crop_box_pdf_points": [
+        319,
+        203,
+        555,
+        314
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "每轮同一100题，8 Elite NPU、Llama3.2 3B、4bit、greedy。默认单轮0.13–0.63，两会话均值不同，Fix B每次0.72；约半数默认回复崩成@，未崩部分也0.72。因此不是十个模型或学习提升。§7以十轮波动模拟两个配置相差10个百分点时误排名37%，不是直接测得所有配置的错误排名。"
+    },
+    {
+      "id": "arxiv-2026-ndguard-f4",
+      "source_id": "arxiv-2026-ndguard",
+      "figure": "F4",
+      "physical_page": 4,
+      "asset": "assets/arxiv-2026-ndguard-F4.png",
+      "sha256": "cef446d9aaeaf3ed37768f7f524a452d1f2aaece9e61f9b7f006f2b907477af8",
+      "width": 1434,
+      "height": 1068,
+      "crop_box_pdf_points": [
+        317,
+        81,
+        556,
+        259
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1量是相同prompt的回复文本变化率，不是内部log probability位一致率。91/298约31%，42/298约14%；Genie热机、LiteRT双进程、llama.cpp压力协议各条件不同，8 Gen2为较小1B模型且≤65°C。零观察不等于零风险或对等压力环境。"
+    },
+    {
+      "id": "arxiv-2026-ndguard-f5",
+      "source_id": "arxiv-2026-ndguard",
+      "figure": "F5",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-ndguard-F5.png",
+      "sha256": "8130854be019e800c0c34efa5109ffe72dc3a1155da912106d6e9124b2efd7c7",
+      "width": 1452,
+      "height": 684,
+      "crop_box_pdf_points": [
+        53,
+        78,
+        295,
+        192
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2同一8 Gen3三HVX线程，六个原prompt裁成12种长度；第二遍反序，排查长度与运行先后混淆。≤110都一致、≥700都不一致是本协议观察，并非普遍硬阈值；与F4文本变化不同，这里位一致率。"
+    },
+    {
+      "id": "arxiv-2026-ndguard-f6",
+      "source_id": "arxiv-2026-ndguard",
+      "figure": "F6",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-ndguard-F6.png",
+      "sha256": "1b2017939c38b6ff15b2181c0734afd0c0f0c7b2f04541c7cfed0685f62ffe20",
+      "width": 1464,
+      "height": 708,
+      "crop_box_pdf_points": [
+        317,
+        229,
+        561,
+        347
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "(a)同一会话内随机冷热块，8 Elite 84.8% vs73.3%，8 Gen3 97.1% vs88.1%，Wilson 95%区间；(b)冷启动每20调用与固定回答相同的比例，细线是7组8 Gen3和4组8 Elite，粗线为均值。一个是变化率，另一个是等于参考的比例，协议也不同；短测试可能只见早期。"
+    },
+    {
+      "id": "arxiv-2026-ndguard-f7",
+      "source_id": "arxiv-2026-ndguard",
+      "figure": "F7",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-ndguard-F7.png",
+      "sha256": "c9eb622759026ccb09782d3b96cf74e9e16ea250c25dd13226d06c3858f5a4c3",
+      "width": 1452,
+      "height": 570,
+      "crop_box_pdf_points": [
+        317,
+        82,
+        559,
+        177
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.6 8 Gen3，20 agent prompts×5，seed42固定，两个默认run和Fix A。纵轴为有文本变化的prompt数/20，不是单次调用比例；所有默认组的20个prompt token层均变化（灰参考线），文本变化8–15，Fix A观察为0。采样温度是算法参数，不是F6芯片热度。"
+    },
+    {
+      "id": "arxiv-2026-ndguard-f8",
+      "source_id": "arxiv-2026-ndguard",
+      "figure": "F8",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-ndguard-F8.png",
+      "sha256": "2365d25143a7a3c5d42e6f20e6be68c08be882500af5642968ae38d272c80f1c",
+      "width": 3048,
+      "height": 612,
+      "crop_box_pdf_points": [
+        52,
+        79,
+        560,
+        181
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5–6：20 prompts×5、两遍，(a)bit-identical率按HVX线程数，v75一线程Qwen3的97%包含每会话可重复的首次调用差异；(b)相对Fix答案一致率，weight84、output53，三个步骤或只对FFN乘加均100。不是修复所有硬件同步的保证，也不能把表中仍变化的memory barrier解释为所有内存屏障均无效。"
+    },
+    {
+      "id": "arxiv-2026-ndguard-f9",
+      "source_id": "arxiv-2026-ndguard",
+      "figure": "F9",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-ndguard-F9.png",
+      "sha256": "5d5dd0c42bf1884b84caa56eea53658263335a4a2785ed472ade6cf1c4732730",
+      "width": 3048,
+      "height": 804,
+      "crop_box_pdf_points": [
+        52,
+        80,
+        560,
+        214
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2/F9第二遍为留出，5°C分箱，Wilson 95%，橙线为第一遍冻结参数a=.80,b=2.0,c=5.9。每等待量298次调用；0µs观察277预测286，100µs观察26预测38。右移与机制一致，但CPU温度是观测代理，并非直接测量NPU交接延迟。"
+    },
+    {
+      "id": "arxiv-2026-ndguard-f10",
+      "source_id": "arxiv-2026-ndguard",
+      "figure": "F10",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-ndguard-F10.png",
+      "sha256": "1f4008c6c61833e223104d93c0e235941d572b13aa3bd52c1f3e1266dfd9db5c",
+      "width": 1452,
+      "height": 780,
+      "crop_box_pdf_points": [
+        318,
+        269,
+        560,
+        399
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3对比Fix答案，每块20调用，曲线为两遍平均；事后按注册run统计块计数。Guard在发现canary不一致后才切换，因此切换前仍可能有变化。观察到切换后0指llama.cpp本次配置，不等于所有封闭运行时或模型语义正确。"
+    },
+    {
+      "id": "arxiv-2026-ndguard-f12",
+      "source_id": "arxiv-2026-ndguard",
+      "figure": "F12",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-ndguard-F12.png",
+      "sha256": "e49dd584557398d50db1d6e07620301372e61d7fb4c1094827c7918b534a9d50",
+      "width": 1458,
+      "height": 792,
+      "crop_box_pdf_points": [
+        317,
+        83,
+        560,
+        215
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7：18 episodes两次运行；8 Gen3 3560 ticks、8 Elite3555。输出文本86/73变化，发布top cause4/0，8 Gen3建议动作4；8 Elite默认动作未记录（Table6 n/r），不能按零解释。事实状态0是独立路径，Fix时已记录各层0。重复性不等于分类准确率。"
+    },
+    {
+      "id": "arxiv-2026-ndguard-f15",
+      "source_id": "arxiv-2026-ndguard",
+      "figure": "F15",
+      "physical_page": 17,
+      "asset": "assets/arxiv-2026-ndguard-F15.png",
+      "sha256": "295db08a9b63b9676516412167049d3b28a81beeb456d02979a919bec196148b",
+      "width": 1464,
+      "height": 1008,
+      "crop_box_pdf_points": [
+        52,
+        82,
+        296,
+        250
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录F事后统计默认arm中token ids不同于固定答案的调用数；蓝/橙区分最常见替代和其他，深浅标另一芯片也出现该替代。面板纵轴最大值不同，且未按每prompt总调用归一。完整record还含top20 logprob位，正文指出其不重复；不能把替代token复现等同完全record复现。"
+    },
+    {
+      "id": "arxiv-2026-ndguard-f16",
+      "source_id": "arxiv-2026-ndguard",
+      "figure": "F16",
+      "physical_page": 20,
+      "asset": "assets/arxiv-2026-ndguard-F16.png",
+      "sha256": "bb636edd8e5c44cb62eb84d946d53822602e191b1ef9f724dcd12bd21b5d94bd",
+      "width": 1464,
+      "height": 858,
+      "crop_box_pdf_points": [
+        52,
+        396,
+        296,
+        539
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录K：同80 agent prompts，蓝比较4bit和16bit（†是8bit），红比较同4bit文件默认和单线程；正文明确四模型的红色含固定差异而非随机变动。上层措辞、下层top diagnosis；小Qwen2.5 0.5B常按位置选，69/80诊断差别不等于69错误。"
     }
   ],
   "sources": {
@@ -17742,6 +17951,26 @@
       "bytes": 349347,
       "sha256": "84c728ff64c10d330da9880e6ffab8e575da7509b6b4356fa5ae4440de3faa5e",
       "license_evidence": "Exact arXiv v1 abstract page explicitly CC BY 4.0; two author-created numbered figures and captions inspected. F1 is a numerical behavior model, not a physical circuit; F2 uses MATLAB bit-accurate models rather than direct GPU measurements.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-ndguard": {
+      "title": "NDGuard: Detecting and Fixing LLM Inference Nondeterminism on Edge NPUs",
+      "authors": [
+        "Shubham Gupta",
+        "Gagan Adithya Reddy",
+        "Aarav Muni",
+        "Pranav Gangwal",
+        "Aryama V Murthy",
+        "Priyesh Shukla"
+      ],
+      "version": "arXiv 2612.40881v1",
+      "doi": "10.48550/arXiv.2612.40881",
+      "url": "https://arxiv.org/pdf/2612.40881v1",
+      "bytes": 861570,
+      "sha256": "54ae6632b2cb1bfa3539fdea71444e1c58c5217b5e743ad3d946ffceba75b131",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. Figure 14 and eleven quantitative figures reviewed; exclude mixed F2, apparatus F3, text example F11 and code F13.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
