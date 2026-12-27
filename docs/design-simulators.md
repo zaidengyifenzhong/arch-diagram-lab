@@ -780,3 +780,136 @@ F4(a) 黑箭头数据、蓝箭头控制，红虚线迭代区域；(b) 表示逻�
 [原文物理 p5，§IV-B](https://arxiv.org/pdf/2612.22502v1#page=5)：固定逻辑运算次数、迭代次数和单片参数，仅比较模拟 HP-MVM 项。四个切片并行，模拟时间项仍为一次 MVM 时间（每个逻辑操作）；模拟能量项合计四片 MVM 能量。面积按实际共享阵列及外围模块计数，不按逻辑调用次数。LP-INV 项在公式中不乘切片数。数字控制与 shift-and-add 的时间和能量需另外加入，因此不能断言把切片数改为四后总延迟不变或总能量变成四倍。F7(a) 校验闭环建立时间，不验证 F8 的估计能量。
 
 </details>
+
+<a id="case-hyperrpcbench"></a>
+## 152. HyperRPCBench：分清目标RPC数据路径、理想模型与x86原型
+
+样本外预印本。F1说明目标RPC组件，F2说明方法，F3/F4负载合成与流量发生；F7/F8理想运行时，F11/F12加入线程成本的x86原型。实验图 F5/F6/F9/F10/F13/F14另见[实验轨](../experimental/credits-arxiv-2026-rpc-accel-sched.md)。
+
+### F1：RPC数据平面组件拓扑
+
+[![gRPC client stub、serialization、可选compression/encryption、网络和逆向恢复](../gallery/assets/arxiv-2026-rpc-accel-sched-F1-f5c66bcb2562c618.png)](../gallery/papers/arxiv-2026-rpc-accel-sched.md#f1)
+
+*样本外原图 · HyperRPCBench · 物理 p1 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-rpc-accel-sched.md#f1) · [原文](https://arxiv.org/pdf/2612.20499v1#page=1)*
+
+**先看图：** 虚线框表示每个 RPC 都必经压缩与加密吗？
+
+<details><summary>核对答案与画法</summary>
+
+Fig.1 明确 compression/encryption 是 optional extensions；发送侧序列化及接收端反向恢复构成 gRPC 数据平面。没有画加速器队列数量、调度等待或请求服务执行时间。
+
+**选图建议：** 用双向不同阶段和虚线可选模块表达基本路径，再将加速器和调度器放到后续图。
+
+</details>
+
+### F2：基准与仿真/原型验证的研究流程
+
+[![HyperRPCBench采样/合成、traffic generator、测得payload runtimes、理想runtime与x86 POC对照](../gallery/assets/arxiv-2026-rpc-accel-sched-F2-da7df4b976720a49.png)](../gallery/papers/arxiv-2026-rpc-accel-sched.md#f2)
+
+*样本外原图 · HyperRPCBench · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-rpc-accel-sched.md#f2) · [原文](https://arxiv.org/pdf/2612.20499v1#page=2)*
+
+**先看图：** 右下真实调度成本与左下理想模型是否是两套最终部署的硬件？
+
+<details><summary>核对答案与画法</summary>
+
+Fig.2 与§I说明从 fleetwide profile构造代表负载，得到运行时间输入，理想模型探索CPU及加速器调度政策，x86 POC以现实到达和线程开销校验。下方双向相关性连线说明研究方法，不是RPC网络或物理加速器连线。
+
+**选图建议：** 将数据生成、模型探索及原型校验分成三个边界，标清哪一类信息被传递。
+
+</details>
+
+### F3：代表性合成负载的交叉变化
+
+[![request/response message variations与同一消息的fill variations两个方向](../gallery/assets/arxiv-2026-rpc-accel-sched-F3-3ae6791ec67bc363.png)](../gallery/papers/arxiv-2026-rpc-accel-sched.md#f3)
+
+*样本外原图 · HyperRPCBench · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-rpc-accel-sched.md#f3) · [原文](https://arxiv.org/pdf/2612.20499v1#page=4)*
+
+**先看图：** 颜色渐深代表测量吞吐提高吗？
+
+<details><summary>核对答案与画法</summary>
+
+§III-A 使用fleet sampler的结构、字段大小元数据重建synthetic protobuf payload；不同请求/响应及填充构造多个代表版本，颜色表示类别/填充变化，不是实验结果。未直接复制生产用户的具体内容。
+
+**选图建议：** 用二维小矩阵画输入形状与内容填充变化，再用F5/F6量化输出时间，避免将样本构造当测量。
+
+</details>
+
+### F4：可配置的gRPC流量发生器
+
+[![客户端、N连接、synthetic request/response、分布延迟、日志与可同机server](../gallery/assets/arxiv-2026-rpc-accel-sched-F4-2fe13b689e969f6e.png)](../gallery/papers/arxiv-2026-rpc-accel-sched.md#f4)
+
+*样本外原图 · HyperRPCBench · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-rpc-accel-sched.md#f4) · [原文](https://arxiv.org/pdf/2612.20499v1#page=4)*
+
+**先看图：** 图中两个 clock 符号就是实测延迟数据吗？
+
+<details><summary>核对答案与画法</summary>
+
+§III-A: traffic driver可配置连接数、请求数/类型及延迟分布等，客户端、服务端支持分节点实际网络或同机loopback以隔离软件开销；圆形clock标延迟配置，不提供本次实测值。
+
+**选图建议：** 把输入配置、数据路径和测量记录放在不同框内，标清同机及跨网络两种运行方式。
+
+</details>
+
+### F7：理想调度状态流程
+
+[![CPU或加速器进入决策、可中断CPU、不可中断CPU及kill/redo分支](../gallery/assets/arxiv-2026-rpc-accel-sched-F7-23dbf74be35a31d5.png)](../gallery/papers/arxiv-2026-rpc-accel-sched.md#f7)
+
+*样本外原图 · HyperRPCBench · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-rpc-accel-sched.md#f7) · [原文](https://arxiv.org/pdf/2612.20499v1#page=6)*
+
+**先看图：** 从CPU切到加速器时会继续原来的硬件状态吗？
+
+<details><summary>核对答案与画法</summary>
+
+§IV-A 理想模型假定CPU线程足够、CPU管理加速器，CPU工作可被中断并在加速器重做（非迁移恢复），完成后释放资源，异步做新的调度决策。图是理想机制，不是操作系统线程实况。
+
+**选图建议：** 用条件菱形及kill/redo虚线区分重做和正常结束；明确资源及抢占假设。
+
+</details>
+
+### F8：三种理想payload生命周期
+
+[![加速器、CPU后取消重做、不可中断CPU三个示例](../gallery/assets/arxiv-2026-rpc-accel-sched-F8-c7fe67974f4665d4.png)](../gallery/papers/arxiv-2026-rpc-accel-sched.md#f8)
+
+*样本外原图 · HyperRPCBench · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-rpc-accel-sched.md#f8) · [原文](https://arxiv.org/pdf/2612.20499v1#page=6)*
+
+**先看图：** 为什么(b)中CPU execution后有一段cancel而不是继续执行？
+
+<details><summary>核对答案与画法</summary>
+
+F8(a) 由CPU管理加速器，(b) 先在CPU执行再kill及重做，(c) 不允许中断的CPU执行；紫蓝及红色用于区分执行位置。横向框表示生命周期顺序和管理/重做开销概念，不给实际ns刻度。
+
+**选图建议：** 同一事件语法画三条反事实路径，给取消、重做和资源释放编号/标注，而非从框宽推实际延迟。
+
+</details>
+
+### F11：x86原型调度状态与线程成本
+
+[![主线程、预生成线程、polling、terminate与modelled accelerator执行路径](../gallery/assets/arxiv-2026-rpc-accel-sched-F11-a64684500be9a011.png)](../gallery/papers/arxiv-2026-rpc-accel-sched.md#f11)
+
+*样本外原图 · HyperRPCBench · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-rpc-accel-sched.md#f11) · [原文](https://arxiv.org/pdf/2612.20499v1#page=9)*
+
+**先看图：** 这个runtime图中的accelerated execution是实物加速器吗？
+
+<details><summary>核对答案与画法</summary>
+
+§V-A：C++ POC在 Intel Xeon 8175M AWS EC2，真实线程成本，但加速器执行由忙等delay loop模型模拟。主线程管理，必要时预生成可取消CPU worker；不是实物异构设备。
+
+**选图建议：** 用与理想F7相同的节点命名，明确哪处换成了实际线程管理、哪处仍为模型。
+
+</details>
+
+### F12：x86原型四种payload生命周期
+
+[![四条主线程与预生成worker的生命周期及中断后重做](../gallery/assets/arxiv-2026-rpc-accel-sched-F12-21e503ddf2cd08fd.png)](../gallery/papers/arxiv-2026-rpc-accel-sched.md#f12)
+
+*样本外原图 · HyperRPCBench · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-rpc-accel-sched.md#f12) · [原文](https://arxiv.org/pdf/2612.20499v1#page=9)*
+
+**先看图：** 与F8相比新增的第二条lane是另一台处理器吗？
+
+<details><summary>核对答案与画法</summary>
+
+§V-A 图中pre-spawned thread负责可取消CPU工作，(c)正常信号完成，(d)中断并在主线程上模拟加速器重做；(a)(b)仅主线程。线程行不是物理核拓扑；框长不表实测时间。面板内部解释说明不同条件；F13/F14才给平均周转对照。
+
+**选图建议：** 主线程/worker用swimlane表示并标signal start/end/kill，避免把软件线程当物理资源。
+
+</details>

@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 115 篇、733 张实验原图：其中固定样本论文 40 篇／300 张，样本外 75 篇／433 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百一十五份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 116 篇、739 张实验原图：其中固定样本论文 40 篇／300 张，样本外 76 篇／439 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百一十六份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -127,6 +127,7 @@
 | [AMISim: A Circuit-to-System Modeling Framework for Precise and Scalable Analog Matrix Inversion Architectures](credits-arxiv-2026-amisim.md) | 3 |
 | [Accelerating Tiled Programs with Lazy Hardware (De)compression](credits-arxiv-2026-decompresso.md) | 10 |
 | [Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference](credits-arxiv-2026-page-parcels.md) | 3 |
+| [Remote Procedure Call Accelerator Scheduling for Hyperscale Workloads](credits-arxiv-2026-rpc-accel-sched.md) | 6 |
 
 ## 图号索引（兼容原有链接）
 
@@ -2561,3 +2562,23 @@
 
 <a id="page-parcels-f9"></a>
 - [F9 · 物理 p19](credits-arxiv-2026-page-parcels.md#page-parcels-f9)
+
+### [Remote Procedure Call Accelerator Scheduling for Hyperscale Workloads](credits-arxiv-2026-rpc-accel-sched.md)
+
+<a id="hyperrpcbench-f5"></a>
+- [F5 · 物理 p5](credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f5)
+
+<a id="hyperrpcbench-f6"></a>
+- [F6 · 物理 p5](credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f6)
+
+<a id="hyperrpcbench-f9"></a>
+- [F9 · 物理 p7](credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f9)
+
+<a id="hyperrpcbench-f10"></a>
+- [F10 · 物理 p8](credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f10)
+
+<a id="hyperrpcbench-f13"></a>
+- [F13 · 物理 p10](credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f13)
+
+<a id="hyperrpcbench-f14"></a>
+- [F14 · 物理 p10](credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f14)

@@ -13961,6 +13961,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§7.2–7.3：绿色/黄色是压缩traffic推得的近似带宽受限上界；红色DFloat11在A100-80GB对比matched BF16实测软件解码。图中软件在batch1–8有点，后续曲线只显示投影；原生1为基线。预计加速依赖内存路径decoder够快、隐藏开销；Ramulator 2.0 replay验证流量和drain cycles，不是端到端。native roofline校准要求均误差≤10%，DSv2的14.7%被排除；校准误差不是压缩硬件预测CI。"
+    },
+    {
+      "id": "arxiv-2026-rpc-accel-sched-f5",
+      "source_id": "arxiv-2026-rpc-accel-sched",
+      "figure": "F5",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-rpc-accel-sched-F5.png",
+      "sha256": "e4d499798f161a373969481c130633fcbe31690bde372a38673ef09d60bb3ff6",
+      "width": 1464,
+      "height": 846,
+      "crop_box_pdf_points": [
+        55,
+        54,
+        299,
+        195
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III-B 用Chipyard SoC的CDPU Snappy硬件目标，在FireSim中运行；纵轴ns且×10³，即微秒量级，程序P5长尾大，fleet为聚合payload。文中未明确箱须分位规则。不是实物芯片测量或十个程序均值/中位数的简单算术平均。"
+    },
+    {
+      "id": "arxiv-2026-rpc-accel-sched-f6",
+      "source_id": "arxiv-2026-rpc-accel-sched",
+      "figure": "F6",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-rpc-accel-sched-F6.png",
+      "sha256": "731d385a6e3544e22a703e68fb9c6c1b9b7738431a9acd103c14e23da8409fac",
+      "width": 1434,
+      "height": 846,
+      "crop_box_pdf_points": [
+        322,
+        54,
+        561,
+        195
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§III-B：x86 AWS EC2 VM无硬件加速器，Snappy在CPU运行；纵轴为ns×10⁵，与F5的10³倍率差100。两图P5均存在明显长尾；箱线聚合不提供一一配对的加速比或同一物理测试台。"
+    },
+    {
+      "id": "arxiv-2026-rpc-accel-sched-f9",
+      "source_id": "arxiv-2026-rpc-accel-sched",
+      "figure": "F9",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-rpc-accel-sched-F9.png",
+      "sha256": "e6ba1223557bef5c51ef01720efec338a9b406af079600a9ca4a5c757a6f4f7a",
+      "width": 3096,
+      "height": 780,
+      "crop_box_pdf_points": [
+        50,
+        50,
+        566,
+        180
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "图注与§IV-C，(a)压缩比与解压吞吐MB/s（×10⁴），(b)文件大小与解压吞吐GB/s，两者ZStd-CDPU的Chipyard目标、HyperCompressBench payload；(c)消息大小与加解密Gb/s（bit/s，不是Byte/s），Rocket核的合成payload。展示相关潜力，不展示训练/验证切分、预测误差或因果证据。"
+    },
+    {
+      "id": "arxiv-2026-rpc-accel-sched-f10",
+      "source_id": "arxiv-2026-rpc-accel-sched",
+      "figure": "F10",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-rpc-accel-sched-F10.png",
+      "sha256": "0893aa63faa5dd310b46901fd28ae368aec03bf0749c4e2d1900452345ea7ee6",
+      "width": 3078,
+      "height": 864,
+      "crop_box_pdf_points": [
+        51,
+        52,
+        564,
+        196
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-D：10000 P5 compression payloads，平均到达间隔500ns–8µs，kill/switch penalty 1µs、两个模型加速器。a/b报告mean和P99 (ns)，c针对同一策略/到达条件以CPU-only的P99与mean各自为基线报告改善率，不可把与GREED相比上达5.7×的P99结论当作(c)的分母。平均间隔越小通常竞争越强，模型假定CPU资源足够。"
+    },
+    {
+      "id": "arxiv-2026-rpc-accel-sched-f13",
+      "source_id": "arxiv-2026-rpc-accel-sched",
+      "figure": "F13",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-rpc-accel-sched-F13.png",
+      "sha256": "e020246f4ce8b514205d662de787fbfc87823c64e26767d8dce59f584a1b7931",
+      "width": 1500,
+      "height": 1140,
+      "crop_box_pdf_points": [
+        51,
+        53,
+        301,
+        243
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-B：八个compression payload窗口来自模拟10000流，用x86 AWS EC2 C++原型，单模拟加速器、真实线程管理；P5长任务有重做获益，P3多为sub-1µs且工作转移代价大，GREED更合适。面板纵轴分别×10⁵/×10⁴ ns；仅average，不是P99或实测加速器。"
+    },
+    {
+      "id": "arxiv-2026-rpc-accel-sched-f14",
+      "source_id": "arxiv-2026-rpc-accel-sched",
+      "figure": "F14",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-rpc-accel-sched-F14.png",
+      "sha256": "00e6355edc24ba41f262cdc30738044ad4201d8528a998287cbff2f0ac79f0aa",
+      "width": 1500,
+      "height": 1140,
+      "crop_box_pdf_points": [
+        315,
+        53,
+        565,
+        243
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V-C用原型测得的调度、取消、启动延迟填入更新模型，重跑同一payload stream；到达间隔覆盖1–8µs。正文报告全程序/类型/竞争情况下平均周转差<17%，并非各点误差棒、P99准确率或独立硬件验证；面板依然有不同×10⁵/×10⁴刻度，且图例颜色发生改变（F13 CPU为粉、ULTD为灰，F14 CPU为棕、ULTD为粉，RAND未绘出）；必须按策略名匹配。与F10理想双加速器10000样本不能直接逐点对齐。"
     }
   ],
   "sources": {
@@ -16297,6 +16411,28 @@
       "bytes": 968318,
       "sha256": "b3fbca8bb79e82222629ca973192199ef89d78a7be8655fdbfefdb55aedf07f1",
       "license_evidence": "Exact arXiv v1 page CC BY 4.0; F7–F9 inspected; no separate third-party figure attribution or exception.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-rpc-accel-sched": {
+      "title": "Remote Procedure Call Accelerator Scheduling for Hyperscale Workloads",
+      "authors": [
+        "Abraham Gonzalez",
+        "Junsun Choi",
+        "Sagar Karandikar",
+        "Jichuan Chang",
+        "Yakun Sophia Shao",
+        "Parthasarathy Ranganathan",
+        "Borivoje Nikolić",
+        "Krste Asanović"
+      ],
+      "version": "arXiv:2612.20499v1 (2026-12-13), 14 physical pages",
+      "doi": "10.48550/arXiv.2612.20499",
+      "url": "https://arxiv.org/pdf/2612.20499v1",
+      "bytes": 649322,
+      "sha256": "651e2777f0d30b48075a36ff8abd8ca115bc80854af3a7da04c2b6524c278a22",
+      "license_evidence": "Exact arXiv v1 page CC BY 4.0; F5/F6/F9/F10/F13/F14 inspected; references describe workload or evaluation platforms, no separately attributed figure or license exception.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **733 张实验原图（115 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **739 张实验原图（116 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -88,6 +88,10 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **HyperRPCBench F14：纳入实测线程成本的模型校验**<br>[<img src="../experimental/assets/arxiv-2026-rpc-accel-sched-F14.png" alt="P5与P3更新模型的average turnaround，与F13同样到达条件" width="260">](../experimental/assets/arxiv-2026-rpc-accel-sched-F14.png)<br>[读法](experimental-simulator-validation.md#hyperrpcbench-f14) · [署名](../experimental/credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f14) | 模型与原型采用相同策略、payload、资源、观测量和到达条件；同时报告校准数据和误差定义。 |
+| **HyperRPCBench F13：x86 proof-of-concept 的平均周转**<br>[<img src="../experimental/assets/arxiv-2026-rpc-accel-sched-F13.png" alt="P5与P3八个payload窗口在x86原型中的平均周转时间折线" width="260">](../experimental/assets/arxiv-2026-rpc-accel-sched-F13.png)<br>[读法](experimental-simulator-validation.md#hyperrpcbench-f13) · [署名](../experimental/credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f13) | 用反例负载分面展示算法边界，保持横轴策略相同并标不同纵轴倍率；写明原型模拟的资源。 |
+| **HyperRPCBench F10：mean/P99调度折线与CPU基线比较**<br>[<img src="../experimental/assets/arxiv-2026-rpc-accel-sched-F10.png" alt="P5双加速器理想模型下平均及P99周转，右侧分别相对CPU改善百分比" width="260">](../experimental/assets/arxiv-2026-rpc-accel-sched-F10.png)<br>[读法](experimental-simulator-validation.md#hyperrpcbench-f10) · [署名](../experimental/credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f10) | 分开均值与尾延迟曲线并共享到达轴；双指标tradeoff图保留相同策略/条件及各自基准。 |
+| **HyperRPCBench F9：性能预测的输入相关性**<br>[<img src="../experimental/assets/arxiv-2026-rpc-accel-sched-F9.png" alt="压缩比/文件大小与解压吞吐，消息大小与加解密吞吐散点三面板" width="260">](../experimental/assets/arxiv-2026-rpc-accel-sched-F9.png)<br>[读法](experimental-simulator-validation.md#hyperrpcbench-f9) · [署名](../experimental/credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f9) | 明确每个散点变量、单位和采样平台；若声称预测准确需要独立误差/验证图，不能只靠相关散点。 |
 | **Page Parcels F9：权重和KV覆盖与投影/实测边界**<br>[<img src="../experimental/assets/arxiv-2026-page-parcels-F9.png" alt="Llama3.1与Qwen3在32K context的batch scan，HW投影与GPU软件实测分线" width="260">](../experimental/assets/arxiv-2026-page-parcels-F9.png)<br>[读法](experimental-system-performance-continued.md#page-parcels-f9) · [署名](../experimental/credits-arxiv-2026-page-parcels.md#page-parcels-f9) | 同轴分面标清“projected”“measured”，不给缺测点插值；带宽上界、模型校准和实测分别注明。 |
 | **AMISim F8：等效吞吐与能效**<br>[<img src="../experimental/assets/arxiv-2026-amisim-F8.png" alt="Kalman 联合求解矩阵维度扫描，CPU/GPU与模拟模拟电路的等效吞吐和能效折线" width="260">](../experimental/assets/arxiv-2026-amisim-F8.png)<br>[读法](experimental-simulator-validation.md#amisim-f8) · [署名](../experimental/credits-arxiv-2026-amisim.md#amisim-f8) | 同一负载的等效吞吐和能效分面共享规模轴；用图注或线型明示实测与模型估计。 |
 | **AMISim F7：闭环收敛校验与误差分布**<br>[<img src="../experimental/assets/arxiv-2026-amisim-F7.png" alt="SPICE建立时间与预测时间散点以及AMISim蒙特卡洛相对误差直方图" width="260">](../experimental/assets/arxiv-2026-amisim-F7.png)<br>[读法](experimental-simulator-validation.md#amisim-f7) · [署名](../experimental/credits-arxiv-2026-amisim.md#amisim-f7) | 将连续时间 parity 与误差概率直方图分面，明确参考解、阈值和样本条件。 |

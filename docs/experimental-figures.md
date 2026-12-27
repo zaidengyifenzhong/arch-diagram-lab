@@ -2,16 +2,16 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **733 张实验原图（115 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **739 张实验原图（116 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-sbox-F4.png" alt="四FaaS任务比较无拦截、SBox及ptrace组合平均时延" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-page-parcels-F9.png" alt="Llama3.1与Qwen3在32K context的batch scan，HW投影与GPU软件实测分线" width="240">](experimental-browse.md#browse-validation) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-rpc-accel-sched-F14.png" alt="P5与P3更新模型的average turnaround，与F13同样到达条件" width="240">](experimental-browse.md#browse-validation) |
 | [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-page-parcels-F8.png" alt="Qwen3、Llama3.1和Gemma2的profile prompt到apply prompt矩阵与共同色条" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-decompresso-F14.png" alt="权重、KV/state、activations 三阶段速度与归一化EDP对照" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-rpc-accel-sched-F6.png" alt="Intel Xeon Skylake 8175M EC2各program与fleet压缩箱线图，ns×1e5" width="240">](experimental-browse-analysis.md#browse-components-cards) |
 | [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-page-parcels-F7.png" alt="同一模型原始容量为100%的BF16和FP8分组柱与ZipNN参考线" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
@@ -36,8 +36,8 @@
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：56 张完整原图。
 - [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
 - [系统性能、通信与硬件开销](experimental-system-performance.md)：63 张完整原图。
-- [系统性能、通信与硬件开销（续）](experimental-system-performance-continued.md)：61 张完整原图。
-- [LLM推理仿真与多层验证](experimental-simulator-validation.md)：50 张完整原图。
+- [系统性能、通信与硬件开销（续）](experimental-system-performance-continued.md)：63 张完整原图。
+- [LLM推理仿真与多层验证](experimental-simulator-validation.md)：54 张完整原图。
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：13 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
@@ -2421,6 +2421,12 @@
 <a id="page-parcels-f9"></a>
 [page-parcels-f9](experimental-system-performance-continued.md#page-parcels-f9)
 
+<a id="hyperrpcbench-f5"></a>
+[hyperrpcbench-f5](experimental-system-performance-continued.md#hyperrpcbench-f5)
+
+<a id="hyperrpcbench-f6"></a>
+[hyperrpcbench-f6](experimental-system-performance-continued.md#hyperrpcbench-f6)
+
 <a id="tokensimv3-f7"></a>
 [tokensimv3-f7](experimental-simulator-validation.md#tokensimv3-f7)
 
@@ -2570,6 +2576,18 @@
 
 <a id="amisim-f8"></a>
 [amisim-f8](experimental-simulator-validation.md#amisim-f8)
+
+<a id="hyperrpcbench-f9"></a>
+[hyperrpcbench-f9](experimental-simulator-validation.md#hyperrpcbench-f9)
+
+<a id="hyperrpcbench-f10"></a>
+[hyperrpcbench-f10](experimental-simulator-validation.md#hyperrpcbench-f10)
+
+<a id="hyperrpcbench-f13"></a>
+[hyperrpcbench-f13](experimental-simulator-validation.md#hyperrpcbench-f13)
+
+<a id="hyperrpcbench-f14"></a>
+[hyperrpcbench-f14](experimental-simulator-validation.md#hyperrpcbench-f14)
 
 <a id="mass-f6"></a>
 [mass-f6](experimental-network-interconnect.md#mass-f6)

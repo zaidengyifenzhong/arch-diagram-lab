@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **151 个案例、413 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **152 个案例、421 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -13,9 +13,9 @@
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2026-tensorbridge-F3-19d187e5149da468.png" alt="GEMM tile到CTA、SM和载入、反量化、MMA三级" width="240">](design-browse.md#browse-hardware-tool) |
 | [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-decompresso-F1-2a5885934fa41807.png" alt="DRAM、核间网络、路由器、本地 L1 SRAM 与矩阵单元上的三种解压位置" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-decompresso-F2-fc5dc85e64bfb5d1.png" alt="operand tile 中 segment、record、seek point、压缩数据与原始格式对照" width="240">](design-browse.md#browse-flow) |
-| [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-decompresso-F3-35bb3b32776be92d.png" alt="编译期 block shapes 和 descriptors、运行时 DRAM/NoC/L1 解码、编码与 mg_count" width="240">](design-browse-runtime.md#browse-software-cards) |
+| [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-rpc-accel-sched-F4-2fe13b689e969f6e.png" alt="客户端、N连接、synthetic request/response、分布延迟、日志与可同机server" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-coverpipe-F1-a74844a96419632d.png" alt="1F1B四stage分别有计算、发送、接收泳道，显示残差重叠转发" width="240">](design-browse-runtime.md#browse-state-cards) |
-| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-amisim-F1-d7c3c78d108c18d0.png" alt="正值全局反馈 INV 与 kj-shift 扩展实值求逆电路" width="240">](design-browse-runtime.md#browse-simulation-cards) |
+| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-rpc-accel-sched-F11-a64684500be9a011.png" alt="主线程、预生成线程、polling、terminate与modelled accelerator执行路径" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
@@ -26,7 +26,7 @@
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
 - [数据域、专用系统与验证（续）](design-specialized-continued.md)：23 张完整原图卡。
 - [数据表示、存储层次与处理路径](design-data-paths.md)：68 张完整原图卡。
-- [仿真框架、目标模型与执行平台](design-simulators.md)：44 张完整原图卡。
+- [仿真框架、目标模型与执行平台](design-simulators.md)：52 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [硬件资源与系统边界（续）](design-browse-structure-continued.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [协议状态（续）](design-browse-state-continued.md) · [读图练习](exercises.md)
 
@@ -1148,3 +1148,6 @@
 
 <a id="case-amisim"></a>
 [case-amisim](design-simulators.md#case-amisim)
+
+<a id="case-hyperrpcbench"></a>
+[case-hyperrpcbench](design-simulators.md#case-hyperrpcbench)

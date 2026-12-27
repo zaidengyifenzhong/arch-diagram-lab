@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**125篇 / 514个非实验图示条目（511个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**126篇 / 522个非实验图示条目（519个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -677,3 +677,8 @@ CPU/GPU处理器与执行构件 · VR-Pipe GPU固定功能图形流水线 · 6�
 缓存、地址转换与DRAM系统 · 无损LLM权重与KV压缩的物理内存组织 · 5张
 
 [![浮点数字段重编码、chunk parcel格式、53行page parcel以及64位chunk vector](assets/arxiv-2026-page-parcels-F2-4ae9c3ca84df195d.png)](papers/arxiv-2026-page-parcels.md#f2)
+
+## [HyperRPCBench](papers/arxiv-2026-rpc-accel-sched.md)
+运行时与调度系统 · RPC组件专用加速器调度、代表负载和运行时建模 · 8张
+
+[![gRPC client stub、serialization、可选compression/encryption、网络和逆向恢复](assets/arxiv-2026-rpc-accel-sched-F1-f5c66bcb2562c618.png)](papers/arxiv-2026-rpc-accel-sched.md#f1)

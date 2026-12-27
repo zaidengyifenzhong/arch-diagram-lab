@@ -972,3 +972,79 @@ Llama-3.1-8B Mooncake Conversation trace replay。F12(a/b)共用wall-time尺度�
 **数据 → 画法：** 同一负载的等效吞吐和能效分面共享规模轴；用图注或线型明示实测与模型估计。 对读 [F1–F5 电路与建模结构](design-simulators.md#case-amisim)。
 
 </details>
+
+<a id="hyperrpcbench-f9"></a>
+## 原图卡：HyperRPCBench F9：性能预测的输入相关性
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![压缩比/文件大小与解压吞吐，消息大小与加解密吞吐散点三面板](../experimental/assets/arxiv-2026-rpc-accel-sched-F9.png)](../experimental/assets/arxiv-2026-rpc-accel-sched-F9.png)
+
+**F9，物理 p7，arXiv:2612.20499v1 (2026-12-13), 14 physical pages，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f9) · [原文](https://arxiv.org/pdf/2612.20499v1#page=7)。
+
+**先看图：** 三张图的吞吐单位和硬件位置完全一致吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+图注与§IV-C，(a)压缩比与解压吞吐MB/s（×10⁴），(b)文件大小与解压吞吐GB/s，两者ZStd-CDPU的Chipyard目标、HyperCompressBench payload；(c)消息大小与加解密Gb/s（bit/s，不是Byte/s），Rocket核的合成payload。展示相关潜力，不展示训练/验证切分、预测误差或因果证据。
+
+**数据 → 画法：** 明确每个散点变量、单位和采样平台；若声称预测准确需要独立误差/验证图，不能只靠相关散点。 对读 [机制图](design-simulators.md#case-hyperrpcbench)。
+
+</details>
+
+<a id="hyperrpcbench-f10"></a>
+## 原图卡：HyperRPCBench F10：mean/P99调度折线与CPU基线比较
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![P5双加速器理想模型下平均及P99周转，右侧分别相对CPU改善百分比](../experimental/assets/arxiv-2026-rpc-accel-sched-F10.png)](../experimental/assets/arxiv-2026-rpc-accel-sched-F10.png)
+
+**F10，物理 p8，arXiv:2612.20499v1 (2026-12-13), 14 physical pages，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f10) · [原文](https://arxiv.org/pdf/2612.20499v1#page=8)。
+
+**先看图：** 右图每个点的x/y是两个独立负载吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-D：10000 P5 compression payloads，平均到达间隔500ns–8µs，kill/switch penalty 1µs、两个模型加速器。a/b报告mean和P99 (ns)，c针对同一策略/到达条件以CPU-only的P99与mean各自为基线报告改善率，不可把与GREED相比上达5.7×的P99结论当作(c)的分母。平均间隔越小通常竞争越强，模型假定CPU资源足够。
+
+**数据 → 画法：** 分开均值与尾延迟曲线并共享到达轴；双指标tradeoff图保留相同策略/条件及各自基准。 对读 [机制图](design-simulators.md#case-hyperrpcbench)。
+
+</details>
+
+<a id="hyperrpcbench-f13"></a>
+## 原图卡：HyperRPCBench F13：x86 proof-of-concept 的平均周转
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![P5与P3八个payload窗口在x86原型中的平均周转时间折线](../experimental/assets/arxiv-2026-rpc-accel-sched-F13.png)](../experimental/assets/arxiv-2026-rpc-accel-sched-F13.png)
+
+**F13，物理 p10，arXiv:2612.20499v1 (2026-12-13), 14 physical pages，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f13) · [原文](https://arxiv.org/pdf/2612.20499v1#page=10)。
+
+**先看图：** P3和P5是否排序相同且纵轴相同？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-B：八个compression payload窗口来自模拟10000流，用x86 AWS EC2 C++原型，单模拟加速器、真实线程管理；P5长任务有重做获益，P3多为sub-1µs且工作转移代价大，GREED更合适。面板纵轴分别×10⁵/×10⁴ ns；仅average，不是P99或实测加速器。
+
+**数据 → 画法：** 用反例负载分面展示算法边界，保持横轴策略相同并标不同纵轴倍率；写明原型模拟的资源。 对读 [机制图](design-simulators.md#case-hyperrpcbench)。
+
+</details>
+
+<a id="hyperrpcbench-f14"></a>
+## 原图卡：HyperRPCBench F14：纳入实测线程成本的模型校验
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![P5与P3更新模型的average turnaround，与F13同样到达条件](../experimental/assets/arxiv-2026-rpc-accel-sched-F14.png)](../experimental/assets/arxiv-2026-rpc-accel-sched-F14.png)
+
+**F14，物理 p10，arXiv:2612.20499v1 (2026-12-13), 14 physical pages，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f14) · [原文](https://arxiv.org/pdf/2612.20499v1#page=10)。
+
+**先看图：** 为什么F14更像F13却不能说原型和模型是两个独立实测？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V-C用原型测得的调度、取消、启动延迟填入更新模型，重跑同一payload stream；到达间隔覆盖1–8µs。正文报告全程序/类型/竞争情况下平均周转差<17%，并非各点误差棒、P99准确率或独立硬件验证；面板依然有不同×10⁵/×10⁴刻度，且图例颜色发生改变（F13 CPU为粉、ULTD为灰，F14 CPU为棕、ULTD为粉，RAND未绘出）；必须按策略名匹配。与F10理想双加速器10000样本不能直接逐点对齐。
+
+**数据 → 画法：** 模型与原型采用相同策略、payload、资源、观测量和到达条件；同时报告校准数据和误差定义。 对读 [机制图](design-simulators.md#case-hyperrpcbench)。
+
+</details>

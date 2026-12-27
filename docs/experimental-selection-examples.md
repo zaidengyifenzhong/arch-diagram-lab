@@ -282,3 +282,9 @@
 | Page Parcels F7：布局开销后的净容量 | 分组柱匹配模型，原始100%水平线标分母；列出计入和排除的元数据，不能换成绝对容量。 | [Page-Parcels F7](experimental-system-performance-continued.md#page-parcels-f7) |
 | Page Parcels F8：跨提示复用字典的热图 | 横纵轴明确profile与apply，公共色条标精确单位和窄范围；展示数值让读者检查色差是否有实际意义。 | [Page-Parcels F8](experimental-system-performance-continued.md#page-parcels-f8) |
 | Page Parcels F9：权重和KV覆盖与投影/实测边界 | 同轴分面标清“projected”“measured”，不给缺测点插值；带宽上界、模型校准和实测分别注明。 | [Page-Parcels F9](experimental-system-performance-continued.md#page-parcels-f9) |
+| HyperRPCBench F5：目标SoC压缩运行时间分布 | 同一平台上分组箱线显示偏态与长尾，标单位倍率、聚合样本定义及模拟对象。 | [HyperRPCBench F5](experimental-system-performance-continued.md#hyperrpcbench-f5) |
+| HyperRPCBench F6：x86压缩运行时间分布 | 跨平台并列分布图若刻度不同，将倍率显著标注；不能按视觉柱高推跨平台speedup。 | [HyperRPCBench F6](experimental-system-performance-continued.md#hyperrpcbench-f6) |
+| HyperRPCBench F9：性能预测的输入相关性 | 明确每个散点变量、单位和采样平台；若声称预测准确需要独立误差/验证图，不能只靠相关散点。 | [HyperRPCBench F9](experimental-simulator-validation.md#hyperrpcbench-f9) |
+| HyperRPCBench F10：mean/P99调度折线与CPU基线比较 | 分开均值与尾延迟曲线并共享到达轴；双指标tradeoff图保留相同策略/条件及各自基准。 | [HyperRPCBench F10](experimental-simulator-validation.md#hyperrpcbench-f10) |
+| HyperRPCBench F13：x86 proof-of-concept 的平均周转 | 用反例负载分面展示算法边界，保持横轴策略相同并标不同纵轴倍率；写明原型模拟的资源。 | [HyperRPCBench F13](experimental-simulator-validation.md#hyperrpcbench-f13) |
+| HyperRPCBench F14：纳入实测线程成本的模型校验 | 模型与原型采用相同策略、payload、资源、观测量和到达条件；同时报告校准数据和误差定义。 | [HyperRPCBench F14](experimental-simulator-validation.md#hyperrpcbench-f14) |

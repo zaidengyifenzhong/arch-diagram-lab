@@ -1160,3 +1160,41 @@ F12(a) 标为 FP8 weights and KV cache，虚线分隔 kernels 与 steps；(b) �
 **数据 → 画法：** 同轴分面标清“projected”“measured”，不给缺测点插值；带宽上界、模型校准和实测分别注明。 对读 [机制图](design-specialized-continued.md#case-page-parcels)。
 
 </details>
+
+<a id="hyperrpcbench-f5"></a>
+## 原图卡：HyperRPCBench F5：目标SoC压缩运行时间分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![各program与fleet聚合的压缩runtime箱线图，ns×1e3](../experimental/assets/arxiv-2026-rpc-accel-sched-F5.png)](../experimental/assets/arxiv-2026-rpc-accel-sched-F5.png)
+
+**F5，物理 p5，arXiv:2612.20499v1 (2026-12-13), 14 physical pages，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f5) · [原文](https://arxiv.org/pdf/2612.20499v1#page=5)。
+
+**先看图：** 纵轴的1e3代表什么？Fleet是否等于十个箱线中位数平均？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III-B 用Chipyard SoC的CDPU Snappy硬件目标，在FireSim中运行；纵轴ns且×10³，即微秒量级，程序P5长尾大，fleet为聚合payload。文中未明确箱须分位规则。不是实物芯片测量或十个程序均值/中位数的简单算术平均。
+
+**数据 → 画法：** 同一平台上分组箱线显示偏态与长尾，标单位倍率、聚合样本定义及模拟对象。 对读 [机制图](design-simulators.md#case-hyperrpcbench)。
+
+</details>
+
+<a id="hyperrpcbench-f6"></a>
+## 原图卡：HyperRPCBench F6：x86压缩运行时间分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Intel Xeon Skylake 8175M EC2各program与fleet压缩箱线图，ns×1e5](../experimental/assets/arxiv-2026-rpc-accel-sched-F6.png)](../experimental/assets/arxiv-2026-rpc-accel-sched-F6.png)
+
+**F6，物理 p5，arXiv:2612.20499v1 (2026-12-13), 14 physical pages，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-rpc-accel-sched.md#hyperrpcbench-f6) · [原文](https://arxiv.org/pdf/2612.20499v1#page=5)。
+
+**先看图：** 和 F5 纵轴刻度是不是相同？
+
+<details><summary>核对答案与选图建议</summary>
+
+§III-B：x86 AWS EC2 VM无硬件加速器，Snappy在CPU运行；纵轴为ns×10⁵，与F5的10³倍率差100。两图P5均存在明显长尾；箱线聚合不提供一一配对的加速比或同一物理测试台。
+
+**数据 → 画法：** 跨平台并列分布图若刻度不同，将倍率显著标注；不能按视觉柱高推跨平台speedup。 对读 [机制图](design-simulators.md#case-hyperrpcbench)。
+
+</details>
