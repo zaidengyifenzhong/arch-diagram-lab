@@ -589,3 +589,56 @@ F1总流程，F2明确模块级三契约和依赖，F3放大多级静态门及�
 **选图建议：** 实验分组依赖历史状态时先画谱系、再给数据分面，列精确节点组合；不以箭头长度编码未定义时长。
 
 </details>
+
+<a id="case-heterogeneous-diloco"></a>
+## 172. Heterogeneous DiLoCo：异构集群的局部与全局通信分层
+
+F1机制图描述leader收集完整pseudo-gradient，F2/F3把实验资源配置单独画出来。配合[实验轨](../experimental/credits-arxiv-2026-heterogeneous-diloco.md)区分收敛步数与实际训练时间。
+
+### F1：不等规模集群的同步DiLoCo与leader收集
+
+[![两层local optimizer组、500 steps后外层交换，右侧同步流程框](../gallery/assets/arxiv-2026-heterogeneous-diloco-F1-34d559e009fe6a36.png)](../gallery/papers/arxiv-2026-heterogeneous-diloco.md#f1)
+
+*样本外原图 · HeteroDiLoCo · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-heterogeneous-diloco.md#f1) · [原文](https://arxiv.org/pdf/2612.39911v1#page=4)*
+
+**先看图：** 组内GPU数量不同为何还能做全局all-reduce？图中一个outer optimizer是否说明由单台中央服务器执行？
+
+<details><summary>核对答案与画法</summary>
+
+§4.2–4.3：原Prime按相同shard的rank跨组同步，需要每组相同GPU数；新方案每组leader收集完整pseudo-gradient，与其他leader TCP all-reduce并向本组广播，局部FSDP与outer optimizer在组内执行。每500 inner steps一次跨组同步，组内仍有快速P2P通信。右框为逻辑流程而非单中央服务器，leader是组内单点失败。按GPU数缩放数据是吞吐近似，非任意不同GPU同速保证。
+
+**选图建议：** 绘制本地/全局两种组边界，标outer周期和完整梯度对比shard，补充单点失败限制。
+
+</details>
+
+### F2：相同GPU数三种训练拓扑配置
+
+[![FSDP八GPU、单组DiLoCo八GPU、双组DiLoCo四加四MI300](../gallery/assets/arxiv-2026-heterogeneous-diloco-F2-a8a83b78e2e27782.png)](../gallery/papers/arxiv-2026-heterogeneous-diloco.md#f2)
+
+*样本外原图 · HeteroDiLoCo · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-heterogeneous-diloco.md#f2) · [原文](https://arxiv.org/pdf/2612.39911v1#page=6)*
+
+**先看图：** 三配置GPU总数相同是否外部通信、优化器和训练条件也相同？
+
+<details><summary>核对答案与画法</summary>
+
+§5/F4：三组配置均8 GPU，FSDP每步组内同步，单组有local/outer优化，双组每500 inner steps交换pseudo-gradient（FP32/UINT8）。模型同类但算法结构不同；同节点容器模拟地理隔离，internet标注不是实测WAN。F4横轴是inner steps不是wall time。
+
+**选图建议：** 配置图保持资源总数、组粒度和分面一致，另列通信/优化器差异与网络仿真条件。
+
+</details>
+
+### F3：跨vendor的同类型GPU组拓扑
+
+[![AMD MI250四GPU与NVIDIA V100四GPU、500步同步](../gallery/assets/arxiv-2026-heterogeneous-diloco-F3-9044472aba50e6cb.png)](../gallery/papers/arxiv-2026-heterogeneous-diloco.md#f3)
+
+*样本外原图 · HeteroDiLoCo · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-heterogeneous-diloco.md#f3) · [原文](https://arxiv.org/pdf/2612.39911v1#page=6)*
+
+**先看图：** 能否从图推断单个FSDP组可以混合MI250/V100？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1/§5：每组内部同一种GPU，组间交换pseudo-gradient实现vendor异构；在单FSDP组混合vendor仍需要兼容的通信原语和互连，本文不支持。图简化通信组，不给实测跨站带宽或墙钟速度。F5比较跨vendor与全AMD收敛，不能单靠拓扑证明速度。
+
+**选图建议：** 在实验配置图标vendor和组边界而不是只标GPU数；区分跨组可互操作与组内混用。
+
+</details>

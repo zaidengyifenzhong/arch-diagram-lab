@@ -568,7 +568,10 @@
     "arxiv-2026-snapweave-F1-0bb22cc585ef3b16",
     "arxiv-2026-snapweave-F2-45bd6ae35de7507f",
     "arxiv-2026-snapweave-F3-88ccd8c622b332c2",
-    "arxiv-2026-snapweave-F8-d7e0c32c8b1d5c28"
+    "arxiv-2026-snapweave-F8-d7e0c32c8b1d5c28",
+    "arxiv-2026-heterogeneous-diloco-F1-34d559e009fe6a36",
+    "arxiv-2026-heterogeneous-diloco-F2-a8a83b78e2e27782",
+    "arxiv-2026-heterogeneous-diloco-F3-9044472aba50e6cb"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -607,9 +610,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 145,
-    "entries": 568,
-    "original_figure_entries": 565,
+    "papers": 146,
+    "entries": 571,
+    "original_figure_entries": 568,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1541,6 +1544,15 @@
         2,
         3,
         8
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-heterogeneous-diloco",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2,
+        3
       ]
     }
   ]

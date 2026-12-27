@@ -219,3 +219,8 @@
 | SnapWeave F10：受限host内存预算下的创建与步骤延迟 | 预算扫描同时展示中心和尾部、失败/不可测条件，区别创建与处理延迟，不能外推到缺失区间。 | [SnapWeave F10](experimental-distributed-verification.md#snapweave-f10) |
 | SnapWeave F11：按guest地址bin分解共享extent来源 | 地址空间分布适用条带/堆叠，明确bin和来源判定；另列实际驻留和性能，防止将空间构成误读为时序或节省率。 | [SnapWeave F11](experimental-distributed-verification.md#snapweave-f11) |
 | SnapWeave F12：并发创建VM数的设置开销 | 配同一资源配置对照并发创建开销，分面标快照大小与run数量；区分warm/cold和离线预处理。 | [SnapWeave F12](experimental-distributed-verification.md#snapweave-f12) |
+| HeteroDiLoCo F4：AMD同资源配置的收敛曲线 | 同配置做收敛曲线两面板，写明step含义和最终值；若目标是系统速度须另画time-to-quality及资源。 | [HeteroDiLoCo F4](experimental-network-interconnect.md#heterodiloco-f4) |
+| HeteroDiLoCo F5：跨vendor与全AMD收敛比较 | 图例写终点值，轴裁剪明确且对齐比较变量；收敛近似不等于性能相同。 | [HeteroDiLoCo F5](experimental-network-interconnect.md#heterodiloco-f5) |
+| HeteroDiLoCo F6：组大小比例和模型规模分面收敛 | 按模型/资源比做分面，保持同指标，标基线缺失、每个配置终点与未运行方法，勿比较不同规模的视觉斜率。 | [HeteroDiLoCo F6](experimental-network-interconnect.md#heterodiloco-f6) |
+| HeteroDiLoCo F7：异步和FedProx两项负结果 | 保留失败曲线，分面明确方法与实验范围；不要把推测机制、不同目标和测量结果混为一谈。 | [HeteroDiLoCo F7](experimental-network-interconnect.md#heterodiloco-f7) |
+| HeteroDiLoCo F8：与F6配对的训练loss | 配对指标重用分面顺序、图例与配置标签，正文解释数学/统计关系；若高度冗余可正文留主要指标、附录保留辅助曲线。 | [HeteroDiLoCo F8](experimental-network-interconnect.md#heterodiloco-f8) |

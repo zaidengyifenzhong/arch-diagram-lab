@@ -16340,6 +16340,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.4：Django checkpoint S2 2GB/14,377 source runs，FreeCAD 4GB/47,642 source runs；1–64并发创建，启动前warm snapshot restore，五次均值；SnapWeave64为380 vs362ms（+4.8%）及1117 vs1114ms（+0.3%），Multi-VMA 781/2394ms，对应2.06×/2.14×。测的是配置与创建时间，不是工具step或cold restore；离线manifest预建时间另报。"
+    },
+    {
+      "id": "arxiv-2026-heterogeneous-diloco-f4",
+      "source_id": "arxiv-2026-heterogeneous-diloco",
+      "figure": "F4",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-heterogeneous-diloco-F4.png",
+      "sha256": "75b9bd7b25af6b8c44265fd8917c84868dacbd1db19172863e283ce32d1d6f2e",
+      "width": 2820,
+      "height": 966,
+      "crop_box_pdf_points": [
+        72,
+        70,
+        542,
+        231
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5/6.1：FSDP、单/双组DiLoCo配置见F2，终点同约88k inner training steps；终点困惑度10.86、9.69、双组FP32 9.94/UINT8 9.95；loss 2.39、2.27、双组2.30。横轴不是时间或token吞吐，不能从更低困惑度推出更少wall time、通信能耗或实际WAN无影响；未报重复种子方差。"
+    },
+    {
+      "id": "arxiv-2026-heterogeneous-diloco-f5",
+      "source_id": "arxiv-2026-heterogeneous-diloco",
+      "figure": "F5",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-heterogeneous-diloco-F5.png",
+      "sha256": "5995680bd34d0a99424cb22f4ee8e978d5ca29b679ab19c22d7f40a0a4771c02",
+      "width": 2820,
+      "height": 1122,
+      "crop_box_pdf_points": [
+        72,
+        274,
+        542,
+        461
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2/§5：跨组MI250/V100 vs 全AMD，终点loss均3.49、perplexity 33.24/33.10。左图y轴30–60，早期高出范围不能从图读出；两面板同为inner steps，早期loss可见。没有wall time/网络测量，也没有显著性检验，因此只支持该运行收敛接近，不代表异构GPU性能等同、组内混用或实际跨洲。"
+    },
+    {
+      "id": "arxiv-2026-heterogeneous-diloco-f6",
+      "source_id": "arxiv-2026-heterogeneous-diloco",
+      "figure": "F6",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-heterogeneous-diloco-F6.png",
+      "sha256": "e0acdd2a6451e219eef7976d300f014500a29c62d3ea26bd0e9272bb49c24dcc",
+      "width": 2832,
+      "height": 1944,
+      "crop_box_pdf_points": [
+        70,
+        69,
+        542,
+        393
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3/Table1：equal-sized、same global batch基线只在40M 8:1（16.77），其余面板没有该基线。8:1各方法16.19–16.67；8:2 LR/GW+LR 16.14，8:4 GW+LR 15.96；150M各方法10.94–10.97且LR+ML未运行。正文称含LR的40M在15.96–16.27内，表支持但不表示所有组合差异显著。150M是不同模型与训练时长（面板横轴终点不同），不能直接把跨面板困惑度差归因于GPU规模或速度。"
+    },
+    {
+      "id": "arxiv-2026-heterogeneous-diloco-f7",
+      "source_id": "arxiv-2026-heterogeneous-diloco",
+      "figure": "F7",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-heterogeneous-diloco-F7.png",
+      "sha256": "9bd120314ccdca9fe10e1207311f1d3b9f8dc6bf5d7962449290c0b172c20021",
+      "width": 2820,
+      "height": 684,
+      "crop_box_pdf_points": [
+        72,
+        494,
+        542,
+        608
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.4–6.5：150M异步约30k steps后停滞，终点14.58 vs同步baseline9.87、ML9.76、GW9.49；作者归因stale pseudo-gradients，但§4.4异步使用HALoS和不同FSDP wrapper，未单独控制所有框架差异。右为同步8:4 FedProx近端项，loss4.43 vs LR+GW2.83，约高57%，并非左实验或仅比较墙钟时间；目标函数修改也应核实记录loss定义。负结果不证明所有异步/FedProx设计均失败。"
+    },
+    {
+      "id": "arxiv-2026-heterogeneous-diloco-f8",
+      "source_id": "arxiv-2026-heterogeneous-diloco",
+      "figure": "F8",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-heterogeneous-diloco-F8.png",
+      "sha256": "fd3978335e5fa6308fd9fca61ff90c7e23604fccd315d52160287eda8a2dc7ff",
+      "width": 2820,
+      "height": 1938,
+      "crop_box_pdf_points": [
+        72,
+        105,
+        542,
+        428
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录A明确对应F6的同批训练loss。常见困惑度是exp(cross entropy)（如8:1终点2.78对应约16.1；四舍五入、采样口径使不必精确等于表），是相关质量度量而非独立运行。150M多数终点2.39，分辨率不足以证明相同；同F6基线仅40M 8:1，LR+ML 150M未运行。F6/F8均按step，不说明时间/资源开销。"
     }
   ],
   "sources": {
@@ -19073,6 +19168,26 @@
       "bytes": 600232,
       "sha256": "ee7b776dc6f148a22332d505b4f0c53cc7f2059097d371b14f074324009b278c",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. All 12 numbered captions and diagrams reviewed; no separate third-party attribution identified.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-heterogeneous-diloco": {
+      "title": "Scalable Decentralized Training on Heterogeneous GPU Clusters",
+      "authors": [
+        "Mohammad Abdul Basit",
+        "Adeem Jassani",
+        "Steve Reinhardt",
+        "Tharun Aditya Srikrishnan",
+        "Gerald Penn",
+        "Gabriel Weisz"
+      ],
+      "version": "arXiv 2612.39911v1",
+      "doi": "10.48550/arXiv.2612.39911",
+      "url": "https://arxiv.org/pdf/2612.39911v1",
+      "bytes": 1137639,
+      "sha256": "034c91b494ceabf03c2eb0732cfac557822bc66b5b74f58a5d822e8499f7b2f3",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. All eight numbered diagrams and captions inspected; no separate third-party attribution identified.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

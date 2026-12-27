@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**145篇 / 568个非实验图示条目（565个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**146篇 / 571个非实验图示条目（568个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -777,3 +777,8 @@ CPU/GPU处理器与执行构件 · Zen4/Zen5 EPYC的CCX/CCD共享缓存及OpenFO
 文件、存储与缓存软件 · 虚拟机快照谱系、Linux页缓存共享、缺页路由及内存回收 · 4张
 
 [![同一磁盘extent上两不同inode的重复page cache与canonical source共享](assets/arxiv-2026-snapweave-F1-0bb22cc585ef3b16.png)](papers/arxiv-2026-snapweave.md#f1)
+
+## [HeteroDiLoCo](papers/arxiv-2026-heterogeneous-diloco.md)
+机器学习训练与推理系统 · 异构规模GPU集群的DiLoCo局部FSDP、leader同步及模型收敛 · 3张
+
+[![两层local optimizer组、500 steps后外层交换，右侧同步流程框](assets/arxiv-2026-heterogeneous-diloco-F1-34d559e009fe6a36.png)](papers/arxiv-2026-heterogeneous-diloco.md#f1)

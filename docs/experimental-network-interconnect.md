@@ -406,3 +406,98 @@ Appendix H.1 cudaMemcpy测量local约211/194 GB/s、remote约126/124（图读数
 **数据 → 画法：** 比较算法的成对尺度用同组参考与绝对柱值，空缺解释为未能执行而非性能零，标代码版本与强制配置。 对读 [机制图](design-specialized-continued.md#case-blackwell-study)。
 
 </details>
+
+<a id="heterodiloco-f4"></a>
+## 原图卡：HeteroDiLoCo F4：AMD同资源配置的收敛曲线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左右perplexity与loss随inner steps，三种拓扑及双组FP32/UINT8](../experimental/assets/arxiv-2026-heterogeneous-diloco-F4.png)](../experimental/assets/arxiv-2026-heterogeneous-diloco-F4.png)
+
+**F4，物理 p7，arXiv 2612.39911v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-heterogeneous-diloco.md#heterodiloco-f4) · [原文](https://arxiv.org/pdf/2612.39911v1#page=7)。
+
+**先看图：** 单组9.69比FSDP10.86低，能否认定实际训练更快？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5/6.1：FSDP、单/双组DiLoCo配置见F2，终点同约88k inner training steps；终点困惑度10.86、9.69、双组FP32 9.94/UINT8 9.95；loss 2.39、2.27、双组2.30。横轴不是时间或token吞吐，不能从更低困惑度推出更少wall time、通信能耗或实际WAN无影响；未报重复种子方差。
+
+**数据 → 画法：** 同配置做收敛曲线两面板，写明step含义和最终值；若目标是系统速度须另画time-to-quality及资源。 对读 [机制图](design-systems-continued.md#case-heterogeneous-diloco)。
+
+</details>
+
+<a id="heterodiloco-f5"></a>
+## 原图卡：HeteroDiLoCo F5：跨vendor与全AMD收敛比较
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![AMD-Nvidia与AMD的困惑度和loss双面板](../experimental/assets/arxiv-2026-heterogeneous-diloco-F5.png)](../experimental/assets/arxiv-2026-heterogeneous-diloco-F5.png)
+
+**F5，物理 p7，arXiv 2612.39911v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-heterogeneous-diloco.md#heterodiloco-f5) · [原文](https://arxiv.org/pdf/2612.39911v1#page=7)。
+
+**先看图：** 两线接近是否说明两个vendor性能和速度相同？左曲线为何不是从0步开始可见？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2/§5：跨组MI250/V100 vs 全AMD，终点loss均3.49、perplexity 33.24/33.10。左图y轴30–60，早期高出范围不能从图读出；两面板同为inner steps，早期loss可见。没有wall time/网络测量，也没有显著性检验，因此只支持该运行收敛接近，不代表异构GPU性能等同、组内混用或实际跨洲。
+
+**数据 → 画法：** 图例写终点值，轴裁剪明确且对齐比较变量；收敛近似不等于性能相同。 对读 [机制图](design-systems-continued.md#case-heterogeneous-diloco)。
+
+</details>
+
+<a id="heterodiloco-f6"></a>
+## 原图卡：HeteroDiLoCo F6：组大小比例和模型规模分面收敛
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![40M 8:1/8:2/8:4与150M 8:1，七种校正组合与仅8:1有baseline](../experimental/assets/arxiv-2026-heterogeneous-diloco-F6.png)](../experimental/assets/arxiv-2026-heterogeneous-diloco-F6.png)
+
+**F6，物理 p9，arXiv 2612.39911v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-heterogeneous-diloco.md#heterodiloco-f6) · [原文](https://arxiv.org/pdf/2612.39911v1#page=9)。
+
+**先看图：** 40M 8:4的最小值能否宣称比150M配置更强？所有面板有同global batch对照吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3/Table1：equal-sized、same global batch基线只在40M 8:1（16.77），其余面板没有该基线。8:1各方法16.19–16.67；8:2 LR/GW+LR 16.14，8:4 GW+LR 15.96；150M各方法10.94–10.97且LR+ML未运行。正文称含LR的40M在15.96–16.27内，表支持但不表示所有组合差异显著。150M是不同模型与训练时长（面板横轴终点不同），不能直接把跨面板困惑度差归因于GPU规模或速度。
+
+**数据 → 画法：** 按模型/资源比做分面，保持同指标，标基线缺失、每个配置终点与未运行方法，勿比较不同规模的视觉斜率。 对读 [机制图](design-systems-continued.md#case-heterogeneous-diloco)。
+
+</details>
+
+<a id="heterodiloco-f7"></a>
+## 原图卡：HeteroDiLoCo F7：异步和FedProx两项负结果
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左二150M异步/同步的困惑度与loss，右8:4 proximal loss对LR+GW](../experimental/assets/arxiv-2026-heterogeneous-diloco-F7.png)](../experimental/assets/arxiv-2026-heterogeneous-diloco-F7.png)
+
+**F7，物理 p9，arXiv 2612.39911v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-heterogeneous-diloco.md#heterodiloco-f7) · [原文](https://arxiv.org/pdf/2612.39911v1#page=9)。
+
+**先看图：** 左异步曲线平台能直接证明stale gradient是唯一原因？右面板是否是同一组异步实验？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.4–6.5：150M异步约30k steps后停滞，终点14.58 vs同步baseline9.87、ML9.76、GW9.49；作者归因stale pseudo-gradients，但§4.4异步使用HALoS和不同FSDP wrapper，未单独控制所有框架差异。右为同步8:4 FedProx近端项，loss4.43 vs LR+GW2.83，约高57%，并非左实验或仅比较墙钟时间；目标函数修改也应核实记录loss定义。负结果不证明所有异步/FedProx设计均失败。
+
+**数据 → 画法：** 保留失败曲线，分面明确方法与实验范围；不要把推测机制、不同目标和测量结果混为一谈。 对读 [机制图](design-systems-continued.md#case-heterogeneous-diloco)。
+
+</details>
+
+<a id="heterodiloco-f8"></a>
+## 原图卡：HeteroDiLoCo F8：与F6配对的训练loss
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![同模型和集群比例四分面，方法曲线及终点loss](../experimental/assets/arxiv-2026-heterogeneous-diloco-F8.png)](../experimental/assets/arxiv-2026-heterogeneous-diloco-F8.png)
+
+**F8，物理 p13，arXiv 2612.39911v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-heterogeneous-diloco.md#heterodiloco-f8) · [原文](https://arxiv.org/pdf/2612.39911v1#page=13)。
+
+**先看图：** F6与F8两图看起来趋势相同，能当成两次独立验证吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录A明确对应F6的同批训练loss。常见困惑度是exp(cross entropy)（如8:1终点2.78对应约16.1；四舍五入、采样口径使不必精确等于表），是相关质量度量而非独立运行。150M多数终点2.39，分辨率不足以证明相同；同F6基线仅40M 8:1，LR+ML 150M未运行。F6/F8均按step，不说明时间/资源开销。
+
+**数据 → 画法：** 配对指标重用分面顺序、图例与配置标签，正文解释数学/统计关系；若高度冗余可正文留主要指标、附录保留辅助曲线。 对读 [机制图](design-systems-continued.md#case-heterogeneous-diloco)。
+
+</details>
