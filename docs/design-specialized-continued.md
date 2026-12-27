@@ -845,3 +845,40 @@ F1是POP效率指标关系而不是目标硬件拓扑，明确哪些指标是本
 **选图建议：** 用层级树而非流程箭头表达数学恒等式；用灰色区别理论包含与本论文实测，并明确参考运行和时间定义。
 
 </details>
+
+<a id="case-pragmas-tensix"></a>
+## 168. Pragmas to Tensix：芯片结构与程序员可见的计算引擎如何对齐
+
+F1从Blackhole芯片网格缩放到单Tensix，F2再将计算引擎放大成Metalium程序员可见的局部寄存器与数据搬运路径；[F3编译器pipeline（原文p4）](https://arxiv.org/pdf/2612.39925v1#page=4)将输入程序逐级降至硬件。
+
+### F1：Blackhole芯片与Tensix核心层次抽象图
+
+[![p150网格、上下DRAM banks与PCIe入口，单Tensix放大到5个baby RISC-V、计算引擎及SRAM](../gallery/assets/arxiv-2026-tensix-pragmas-F1-3211ac67120a4acc.png)](../gallery/papers/arxiv-2026-tensix-pragmas.md#f1)
+
+*样本外原图 · PragmasTensix · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-tensix-pragmas.md#f1) · [原文](https://arxiv.org/pdf/2612.39925v1#page=2)*
+
+**先看图：** 芯片左网格的每个T是不是单个执行线程？右图五个RISC-V是否都负责算术？
+
+<details><summary>核对答案与画法</summary>
+
+§2：p150 Blackhole有120个Tensix、8×4GiB GDDR6共32GiB；双NoC为wraparound 2D torus（成本随hop数），每Tensix本地SRAM 1.5MiB。五个baby RISC-V是控制器：一读入、三发compute指令、一写出，与co-processor并行。图注明确省略application RISC-V CPUs，不是完整物理die布局、核数/时序均不能由箭头长度求出。
+
+**选图建议：** 用左网格与右放大框标层级、共享内存位置、控制器职责、外部DRAM容量，省略模块注明；不是通用流程图。
+
+</details>
+
+### F2：Metalium程序员视角的Tensix计算引擎寄存器数据通路
+
+[![Matrix/Vector unit、Unpacker/Packer、dst寄存器、1.5MiB SRAM圆形缓冲和三控制组](../gallery/assets/arxiv-2026-tensix-pragmas-F2-e5b43357ff7e78a8.png)](../gallery/papers/arxiv-2026-tensix-pragmas.md#f2)
+
+*样本外原图 · PragmasTensix · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-tensix-pragmas.md#f2) · [原文](https://arxiv.org/pdf/2612.39925v1#page=2)*
+
+**先看图：** FPU和SFPU都能从dst寄存器读数据吗？图里的矩阵、向量箭头可以当实测流水线周期吗？
+
+<details><summary>核对答案与画法</summary>
+
+§2–2.1：unpacker从SRAM搬入单元寄存器并转换；packer从dst回写SRAM，FPU和SFPU共写dst，但SFPU可读，FPU读专用双缓冲srcA/srcB。F2两处控制器都标RISC-V 3，而F1 compute.cpp连接2/3/4；图与正文未给出一致的逐编号映射，不把重复标签改写成确定物理核号。此图是Metalium可见的compute engine局部抽象，不表示物理寄存器路由或测量周期；reader/compute/writer经SRAM circular buffer FIFO进行同步，程序员还需控制kernel dispatch、跨Tensix semaphore及dst所有权。
+
+**选图建议：** 放大局部图写清读写方向与缓冲归属；另在算法/编译器图画如何保证同步，不用箭头长度暗示时延。
+
+</details>

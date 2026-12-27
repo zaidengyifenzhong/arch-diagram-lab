@@ -560,7 +560,9 @@
     "arxiv-2026-grace-mn5-F1-b40328795298a2a7",
     "arxiv-2026-dertl-F1-3b0ac44642c75b3c",
     "arxiv-2026-dertl-F2-43b6f6acd542b751",
-    "arxiv-2026-dertl-F3-89f4f304819ba3ee"
+    "arxiv-2026-dertl-F3-89f4f304819ba3ee",
+    "arxiv-2026-tensix-pragmas-F1-3211ac67120a4acc",
+    "arxiv-2026-tensix-pragmas-F2-e5b43357ff7e78a8"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -599,9 +601,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 141,
-    "entries": 560,
-    "original_figure_entries": 557,
+    "papers": 142,
+    "entries": 562,
+    "original_figure_entries": 559,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1501,6 +1503,14 @@
         1,
         2,
         3
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-tensix-pragmas",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2
       ]
     }
   ]

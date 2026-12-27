@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**141篇 / 560个非实验图示条目（557个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**142篇 / 562个非实验图示条目（559个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -757,3 +757,8 @@ CPU/GPU处理器与执行构件 · MareNostrum 5 Grace与Sapphire Rapids节点�
 RTL验证、生成与修复工具 · RTL生成流程的结构、协议、功能契约与IR反馈验证修复 · 3张
 
 [![左三契约，中RTL coder与SMT测试流，右候选RTL/IR trace对照及回放修复](assets/arxiv-2026-dertl-F1-3b0ac44642c75b3c.png)](papers/arxiv-2026-dertl.md#f1)
+
+## [PragmasTensix](papers/arxiv-2026-tensix-pragmas.md)
+编译器、语言与中间表示 · Tenstorrent Blackhole目标芯片、Tensix计算引擎和HPC编译器抽象 · 2张
+
+[![p150网格、上下DRAM banks与PCIe入口，单Tensix放大到5个baby RISC-V、计算引擎及SRAM](assets/arxiv-2026-tensix-pragmas-F1-3211ac67120a4acc.png)](papers/arxiv-2026-tensix-pragmas.md#f1)

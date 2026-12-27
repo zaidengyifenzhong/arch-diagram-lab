@@ -12802,6 +12802,54 @@
       "paper_notice": "精确版本4张编号图，F1–F3非实验流程设计图，F4实验图；均为作者论文中的完整图形。CC BY-SA 4.0，改编作品须以相同许可共享。IR与RTL可能共享语义错误，不能把内部IR相符当成规格正确证明。",
       "reuse_notice": "改编作品须以 CC BY-SA 4.0 相同许可共享。",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "arxiv-2026-tensix-pragmas-F1-3211ac67120a4acc",
+      "asset": "assets/arxiv-2026-tensix-pragmas-F1-3211ac67120a4acc.png",
+      "paper_id": "arxiv-2026-tensix-pragmas",
+      "paper_short": "PragmasTensix",
+      "paper_title": "From Pragmas to Tensix: Compiling OpenMP and OpenACC HPC codes for Tenstorrent accelerators",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "Blackhole芯片与Tensix核心层次抽象图",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 1470,
+      "height": 1020,
+      "source_url": "https://arxiv.org/pdf/2612.39925v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.39925v1#page=2",
+      "source_version": "arXiv 2612.39925v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Jake Davies、Nick Brown. From Pragmas to Tensix: Compiling OpenMP and OpenACC HPC codes for Tenstorrent accelerators. arXiv 2612.39925v1. DOI: https://doi.org/10.48550/arXiv.2612.39925. Source: https://arxiv.org/pdf/2612.39925v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.39925v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "p150网格、上下DRAM banks与PCIe入口，单Tensix放大到5个baby RISC-V、计算引擎及SRAM",
+      "source_note": "§2：p150 Blackhole有120个Tensix、8×4GiB GDDR6共32GiB；双NoC为wraparound 2D torus（成本随hop数），每Tensix本地SRAM 1.5MiB。五个baby RISC-V是控制器：一读入、三发compute指令、一写出，与co-processor并行。图注明确省略application RISC-V CPUs，不是完整物理die布局、核数/时序均不能由箭头长度求出。",
+      "paper_notice": "精确版本共3张编号图，F1/F2非实验架构图；F3含xDSL、MLIR标志与设备照片，第三方视觉素材未单独核实，因此整图仅原文链接。实验性能主要由表格报告，本次没有实验原图收录。"
+    },
+    {
+      "id": "arxiv-2026-tensix-pragmas-F2-e5b43357ff7e78a8",
+      "asset": "assets/arxiv-2026-tensix-pragmas-F2-e5b43357ff7e78a8.png",
+      "paper_id": "arxiv-2026-tensix-pragmas",
+      "paper_short": "PragmasTensix",
+      "paper_title": "From Pragmas to Tensix: Compiling OpenMP and OpenACC HPC codes for Tenstorrent accelerators",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "Metalium程序员视角的Tensix计算引擎寄存器数据通路",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 1470,
+      "height": 1032,
+      "source_url": "https://arxiv.org/pdf/2612.39925v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.39925v1#page=2",
+      "source_version": "arXiv 2612.39925v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Jake Davies、Nick Brown. From Pragmas to Tensix: Compiling OpenMP and OpenACC HPC codes for Tenstorrent accelerators. arXiv 2612.39925v1. DOI: https://doi.org/10.48550/arXiv.2612.39925. Source: https://arxiv.org/pdf/2612.39925v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.39925v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Matrix/Vector unit、Unpacker/Packer、dst寄存器、1.5MiB SRAM圆形缓冲和三控制组",
+      "source_note": "§2–2.1：unpacker从SRAM搬入单元寄存器并转换；packer从dst回写SRAM，FPU和SFPU共写dst，但SFPU可读，FPU读专用双缓冲srcA/srcB。F2两处控制器都标RISC-V 3，而F1 compute.cpp连接2/3/4；图与正文未给出一致的逐编号映射，不把重复标签改写成确定物理核号。此图是Metalium可见的compute engine局部抽象，不表示物理寄存器路由或测量周期；reader/compute/writer经SRAM circular buffer FIFO进行同步，程序员还需控制kernel dispatch、跨Tensix semaphore及dst所有权。",
+      "paper_notice": "精确版本共3张编号图，F1/F2非实验架构图；F3含xDSL、MLIR标志与设备照片，第三方视觉素材未单独核实，因此整图仅原文链接。实验性能主要由表格报告，本次没有实验原图收录。"
     }
   ],
   "paper_objects": [
@@ -13509,6 +13557,11 @@
       "paper_id": "arxiv-2026-dertl",
       "object_group": "RTL验证、生成与修复工具",
       "specific_object": "RTL生成流程的结构、协议、功能契约与IR反馈验证修复"
+    },
+    {
+      "paper_id": "arxiv-2026-tensix-pragmas",
+      "object_group": "编译器、语言与中间表示",
+      "specific_object": "Tenstorrent Blackhole目标芯片、Tensix计算引擎和HPC编译器抽象"
     }
   ],
   "reading_guides": [
@@ -18841,7 +18894,31 @@
           "url": "https://arxiv.org/pdf/2612.40697v1#page=4"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-tensix-pragmas",
+      "primary_object": "编译器、语言与中间表示",
+      "specific_object": "Tenstorrent Blackhole目标芯片、Tensix计算引擎和HPC编译器抽象",
+      "conditional_design_advice": "目标硬件图先画资源层级、容量及互连；局部图回答数据由谁搬、谁执行、谁存下。软件工具pipeline应对应硬件约束但不混为物理时序，若图明确省略单元应注明。",
+      "this_paper_figure_sequence": "F1 Blackhole网格与Tensix→F2 Metalium的寄存器与搬运抽象→F3（原文）tensor、shard、data movement、硬件降级。",
+      "source_ambiguity_or_scope": "精确版本共3张编号图，F1/F2非实验架构图；F3含xDSL、MLIR标志与设备照片，第三方视觉素材未单独核实，因此整图仅原文链接。实验性能主要由表格报告，本次没有实验原图收录。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            2
+          ],
+          "url": "https://arxiv.org/pdf/2612.39925v1#page=2"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            2
+          ],
+          "url": "https://arxiv.org/pdf/2612.39925v1#page=2"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录141篇论文的560个非实验图示条目（557个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL 共95篇／328条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录142篇论文的562个非实验图示条目（559个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix 共96篇／330条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
