@@ -132,7 +132,7 @@ F1提供目标阵列的数据流与绑定，F2对照固定位置与随机位置�
 <a id="case-coordflow"></a>
 ## 195. CoordFlow：先画清GPU–Host物理路径，再解释端口时间共享
 
-先对读F1和F2以明确不同拓扑的共享资源，再看F8如何把物理边界变为调度边界。与[实验F3–F7](../experimental/credits-arxiv-2026-coordflow.md)对读。再读F10–F13调度机制。[F9（p5）](https://arxiv.org/pdf/2612.33453v1#page=5)同时有机制与数值对照，仅链接；F14–F20实验后续分批整理。
+先对读F1和F2以明确不同拓扑的共享资源，再看F8如何把物理边界变为调度边界。与[实验F3–F7](../experimental/credits-arxiv-2026-coordflow.md)对读。再读F10–F13调度机制。[F9（p5）](https://arxiv.org/pdf/2612.33453v1#page=5)同时有机制与数值对照，仅链接；[实验 F14–F20](../experimental/credits-arxiv-2026-coordflow.md#coordflow-f14) 说明端到端、链路带宽和消融中的不同基准。
 
 ### F1：三种PCIe连接拓扑及CPU–GPU／GPU–GPU路径
 

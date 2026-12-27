@@ -596,3 +596,136 @@ Appendix H.1 cudaMemcpy测量local约211/194 GB/s、remote约126/124（图读数
 **数据 → 画法：** 画互斥时间状态比直接相加compute time和transfer time更能解释整体延迟；要比较整个系统还需端到端图与完整配置。 对读 [机制图](design-systems-continued-2.md#case-coordflow)。
 
 </details>
+
+<a id="coordflow-f14"></a>
+## 原图卡：CoordFlow F14：专家卸载随负载的TTFT/TBT加速比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![3硬件×2工作负载×2指标小多图，vLLM虚线1、FluxMoE与CoordFlow](../experimental/assets/arxiv-2026-coordflow-F14.png)](../experimental/assets/arxiv-2026-coordflow-F14.png)
+
+**F14，物理 p9，arXiv 2612.33453v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coordflow.md#coordflow-f14) · [原文](https://arxiv.org/pdf/2612.33453v1#page=9)。
+
+**先看图：** 可否用同一像素高度比较各硬件的绝对TTFT？LooGLE横轴与LongBench是否相同？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1–2：Qwen3-30B-A3B卸载12.5% experts，以vLLM layer-prefetch为每条件归一基准1；均值TTFT/TBT加速比越大越好，分面轴范围和负载点不同，不能比较绝对秒数或直接跨图求比。两NODE上高负载相对FluxMoE TTFT1.52–2.19×、TBT1.17–1.43×；PIX/PXB相对FluxMoE平均约1.02/1.01×，相对vLLM则2.16/1.33×，不是同一分母。平台CPU/拓扑亦不同，非只改一个link控制实验。
+
+**数据 → 画法：** 同一指标分面按硬件与负载，保持基准线并标分母和各图轴范围；若跨机器绝对比较，应另外报告绝对latency。 对读 [架构机制](design-systems-continued-2.md#case-coordflow)。
+
+</details>
+
+<a id="coordflow-f15"></a>
+## 原图卡：CoordFlow F15：KV卸载随返回会话到达率的加速比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![3硬件×2工作负载×TTFT/TBT，SGLang 1、Strata/CoordFlow](../experimental/assets/arxiv-2026-coordflow-F15.png)](../experimental/assets/arxiv-2026-coordflow-F15.png)
+
+**F15，物理 p9，arXiv 2612.33453v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coordflow.md#coordflow-f15) · [原文](https://arxiv.org/pdf/2612.33453v1#page=9)。
+
+**先看图：** F15的turns/s等同F14的req/s吗？相同1.2×是否表示两种卸载节约相同毫秒？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1–2：Qwen3-32B四路TP、返回会话触发KV reload；横轴turns/s，F14是专家卸载req/s；均值指标对同条件SGLang归一，不是F14的vLLM。NODE高负载相对Strata TTFT1.03–1.39×、TBT1.12–1.27×；PIX/PXB平均对SGLang TTFT1.17、TBT1.12×，LongBench TBT近Strata、LooGLE提升1.10–1.35×。论文归因于上下文/重载burst及拓扑，图不单独控制burst。
+
+**数据 → 画法：** 保持组图视觉一致但明确归一基准及输入量定义改变；不要把不同workload和服务指标的speedup直接拼接比较。 对读 [架构机制](design-systems-continued-2.md#case-coordflow)。
+
+</details>
+
+<a id="coordflow-f16"></a>
+## 原图卡：CoordFlow F16：EPLB负载变化与阶段时延加速比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三硬件、LooGLE/LongBench、TTFT/TBT，以vLLM 1为虚线](../experimental/assets/arxiv-2026-coordflow-F16.png)](../experimental/assets/arxiv-2026-coordflow-F16.png)
+
+**F16，物理 p10，arXiv 2612.33453v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coordflow.md#coordflow-f16) · [原文](https://arxiv.org/pdf/2612.33453v1#page=10)。
+
+**先看图：** 相对vLLM的增益是否都是避免CPU–GPU卸载竞争？曲线是否随负载单调上升？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1–2：EPLB对Qwen3-30B-A3B每1500 steps专家再平衡，设备间migration与常规collective竞争，无host-device传输；对vLLM归一的TTFT平均改善1.21–1.8×、TBT1.21–1.48×跨三平台。组图中负载增大并非单调提升，部分点回落；不能用F14/15的host争用解释此图，也不能把TTFT和TBT当同一度量。
+
+**数据 → 画法：** 对设备间争用使用与跨流实验相同的分面结构，独立描述触发周期和归一口径，保留非单调结果。 对读 [架构机制](design-systems-continued-2.md#case-coordflow)。
+
+</details>
+
+<a id="coordflow-f17"></a>
+## 原图卡：CoordFlow F17：上下文长度扫描的prefill速度
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三硬件四DP+EP框架、不同token长度、以vLLM=1虚线](../experimental/assets/arxiv-2026-coordflow-F17.png)](../experimental/assets/arxiv-2026-coordflow-F17.png)
+
+**F17，物理 p10，arXiv 2612.33453v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coordflow.md#coordflow-f17) · [原文](https://arxiv.org/pdf/2612.33453v1#page=10)。
+
+**先看图：** 1K/16K是上下文tokens还是请求数？prefill speedup等于整个生成阶段TBT吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1–2：Qwen3-30B-A3B 4-way DP+EP，24请求batch，不同prompt长度；图为prefill TTFT speedup对vLLM，不是decode TBT或在线请求吞吐。PIX/PXB的1K点近vLLM，其他总体1.11–1.36×范围；VarioPath轮间barrier削弱增益，ThunderEP通过host DRAM转发在共享uplink受限（F18佐证带宽）。平台并非完全相同硬件。
+
+**数据 → 画法：** 固定批量后按输入tokens扫描，对每种拓扑展示基准及不同传输方法；不把prefill指标泛化为端到端生成。 对读 [架构机制](design-systems-continued-2.md#case-coordflow)。
+
+</details>
+
+<a id="coordflow-f18"></a>
+## 原图卡：CoordFlow F18：D2D与Host链路效率独立对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![NODE与PIX/PXB、GPU-GPU和CPU-GPU分组，各方法带宽相对CoordFlow](../experimental/assets/arxiv-2026-coordflow-F18.png)](../experimental/assets/arxiv-2026-coordflow-F18.png)
+
+**F18，物理 p10，arXiv 2612.33453v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coordflow.md#coordflow-f18) · [原文](https://arxiv.org/pdf/2612.33453v1#page=10)。
+
+**先看图：** VarioPath在NODE的相对带宽约1是否说明端到端与CoordFlow相同？缺失柱是否代表零带宽？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.3：独立量化effective transfer bandwidth以同拓扑CoordFlow为1（注意F14–17以vLLM或SGLang为1）。GPU-GPU比较FluxMoE/Strata/ThunderEP/VarioPath，CPU-GPU仅前二，其他方法缺失非零值。NODE下VarioPath匹配链路率而F17仍慢，论文归因zero-idle重叠；PIX/PXB上ThunderEP走host聚合uplink效率低，offloaders相对CoordFlow在8%以内。无绝对GB/s比例跨硬件结论。
+
+**数据 → 画法：** 单独画链路效率，与应用延迟对读能识别带宽和重叠贡献；明确分母变化及不适用类别。 对读 [架构机制](design-systems-continued-2.md#case-coordflow)。
+
+</details>
+
+<a id="coordflow-f19"></a>
+## 原图卡：CoordFlow F19：时间共享、优先抢占、zero-idle累加消融
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![NODE两工作负载，1K–32K context、normalized batch time越低越好，累加策略组柱](../experimental/assets/arxiv-2026-coordflow-F19.png)](../experimental/assets/arxiv-2026-coordflow-F19.png)
+
+**F19，物理 p10，arXiv 2612.33453v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coordflow.md#coordflow-f19) · [原文](https://arxiv.org/pdf/2612.33453v1#page=10)。
+
+**先看图：** +Zero Idle是独立策略还是前两项之上的组合？专家卸载组没有蓝条是否代表零耗时？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.4：以同条件vLLM batch time为1，越小越好，逐步加Time Sharing、Priority-Aware、Zero Idle，不是三种独立效果。Expert offload无反向dispatch-combine，zero-idle inactive，故蓝柱缺失非零；前两项分别改善5–23%与额外4–16%。EPLB无host copy、迁移为best-effort；长context计算占比上升使time-sharing边际收益下降，优先策略长context收益较大，短context可能有频繁抢占重启开销，zero-idle各长度进一步改善。
+
+**数据 → 画法：** 累加消融以一致基准显示时延、注明不适用项；别将缺柱当0或累加百分比当相加独立贡献。 对读 [架构机制](design-systems-continued-2.md#case-coordflow)。
+
+</details>
+
+<a id="coordflow-f20"></a>
+## 原图卡：CoordFlow F20：卸载比例与专家再平衡周期的绝对TTFT
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![NODE两个参数扫描，TTFT(s)越小越好，6.25/12.5/25%专家和500/1500/3000 step周期](../experimental/assets/arxiv-2026-coordflow-F20.png)](../experimental/assets/arxiv-2026-coordflow-F20.png)
+
+**F20，物理 p11，arXiv 2612.33453v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-coordflow.md#coordflow-f20) · [原文](https://arxiv.org/pdf/2612.33453v1#page=11)。
+
+**先看图：** 两个横轴能否解释成同一个offloading压力变量？相同TTFT秒值是否为对应所有服务器均值？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.5：a扩大host DRAM experts比例，H2D与collective压力及vLLM阻塞增加；b缩短EPLB周期意味着更频繁设备间专家迁移，vLLM中断处理，CoordFlow近恒定；两个不同机制/workload，b仅列vLLM与CoordFlow（FluxMoE未列，不代表零），纵轴是NODE配置的平均绝对TTFT秒，不是所有平台归一化加速比。图注未给两个小图更细负载设置，不能用于跨工作负载效果比较。
+
+**数据 → 画法：** 敏感性分面按各自参数含义和单位，绝对秒用于评估操作区间；注记不适用方法与固定的拓扑。 对读 [架构机制](design-systems-continued-2.md#case-coordflow)。
+
+</details>

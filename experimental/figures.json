@@ -19102,6 +19102,139 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.1：分别比较仅隔离、仅重叠及zero-idle；横条以层wall latency分成纯计算、重叠、暴露链路三段，重叠只计一次。隔离去除竞争但无重叠，单纯重叠仅隐藏部分通信，细粒度round/pipeline提高重叠比例并填补空隙；图仍有暴露通信。图及邻近正文没有该小图独立具体负载/重复统计，不能按普适倍数或全请求TTFT解释。"
+    },
+    {
+      "id": "arxiv-2026-coordflow-f14",
+      "source_id": "arxiv-2026-coordflow",
+      "figure": "F14",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-coordflow-F14.png",
+      "sha256": "10db67c19d5dcc74a07834cec9387bee3f48567d61418e1b7dbb5bf95e41a922",
+      "width": 3024,
+      "height": 966,
+      "crop_box_pdf_points": [
+        54,
+        79,
+        558,
+        240
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1–2：Qwen3-30B-A3B卸载12.5% experts，以vLLM layer-prefetch为每条件归一基准1；均值TTFT/TBT加速比越大越好，分面轴范围和负载点不同，不能比较绝对秒数或直接跨图求比。两NODE上高负载相对FluxMoE TTFT1.52–2.19×、TBT1.17–1.43×；PIX/PXB相对FluxMoE平均约1.02/1.01×，相对vLLM则2.16/1.33×，不是同一分母。平台CPU/拓扑亦不同，非只改一个link控制实验。"
+    },
+    {
+      "id": "arxiv-2026-coordflow-f15",
+      "source_id": "arxiv-2026-coordflow",
+      "figure": "F15",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-coordflow-F15.png",
+      "sha256": "4dfa910832c73a81291c59852880bd3959b3f910f00d200499d874a116a72419",
+      "width": 3030,
+      "height": 954,
+      "crop_box_pdf_points": [
+        53,
+        268,
+        558,
+        427
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1–2：Qwen3-32B四路TP、返回会话触发KV reload；横轴turns/s，F14是专家卸载req/s；均值指标对同条件SGLang归一，不是F14的vLLM。NODE高负载相对Strata TTFT1.03–1.39×、TBT1.12–1.27×；PIX/PXB平均对SGLang TTFT1.17、TBT1.12×，LongBench TBT近Strata、LooGLE提升1.10–1.35×。论文归因于上下文/重载burst及拓扑，图不单独控制burst。"
+    },
+    {
+      "id": "arxiv-2026-coordflow-f16",
+      "source_id": "arxiv-2026-coordflow",
+      "figure": "F16",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-coordflow-F16.png",
+      "sha256": "31c9523102d3324aed71cce9624624b83e1a691b709d3676c4664e4113866c30",
+      "width": 3024,
+      "height": 828,
+      "crop_box_pdf_points": [
+        54,
+        79,
+        558,
+        217
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1–2：EPLB对Qwen3-30B-A3B每1500 steps专家再平衡，设备间migration与常规collective竞争，无host-device传输；对vLLM归一的TTFT平均改善1.21–1.8×、TBT1.21–1.48×跨三平台。组图中负载增大并非单调提升，部分点回落；不能用F14/15的host争用解释此图，也不能把TTFT和TBT当同一度量。"
+    },
+    {
+      "id": "arxiv-2026-coordflow-f17",
+      "source_id": "arxiv-2026-coordflow",
+      "figure": "F17",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-coordflow-F17.png",
+      "sha256": "4b669a7e9e48469eabf5039dae3897fe19993e2a8f6a7bc45d2cccf5f3a0618f",
+      "width": 1620,
+      "height": 798,
+      "crop_box_pdf_points": [
+        28,
+        248,
+        298,
+        381
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1–2：Qwen3-30B-A3B 4-way DP+EP，24请求batch，不同prompt长度；图为prefill TTFT speedup对vLLM，不是decode TBT或在线请求吞吐。PIX/PXB的1K点近vLLM，其他总体1.11–1.36×范围；VarioPath轮间barrier削弱增益，ThunderEP通过host DRAM转发在共享uplink受限（F18佐证带宽）。平台并非完全相同硬件。"
+    },
+    {
+      "id": "arxiv-2026-coordflow-f18",
+      "source_id": "arxiv-2026-coordflow",
+      "figure": "F18",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-coordflow-F18.png",
+      "sha256": "e8a963f1f7a22ebe776bd8c7880fcab4933f7f85dc2d0110f38a6aaf10df82d2",
+      "width": 1626,
+      "height": 618,
+      "crop_box_pdf_points": [
+        28,
+        412,
+        299,
+        515
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.3：独立量化effective transfer bandwidth以同拓扑CoordFlow为1（注意F14–17以vLLM或SGLang为1）。GPU-GPU比较FluxMoE/Strata/ThunderEP/VarioPath，CPU-GPU仅前二，其他方法缺失非零值。NODE下VarioPath匹配链路率而F17仍慢，论文归因zero-idle重叠；PIX/PXB上ThunderEP走host聚合uplink效率低，offloaders相对CoordFlow在8%以内。无绝对GB/s比例跨硬件结论。"
+    },
+    {
+      "id": "arxiv-2026-coordflow-f19",
+      "source_id": "arxiv-2026-coordflow",
+      "figure": "F19",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-coordflow-F19.png",
+      "sha256": "2e80a8cb1378f13c4bc445cefc8912484a77fdb2bb309113426b2f2d81e3cb53",
+      "width": 1470,
+      "height": 768,
+      "crop_box_pdf_points": [
+        317,
+        327,
+        562,
+        455
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.4：以同条件vLLM batch time为1，越小越好，逐步加Time Sharing、Priority-Aware、Zero Idle，不是三种独立效果。Expert offload无反向dispatch-combine，zero-idle inactive，故蓝柱缺失非零；前两项分别改善5–23%与额外4–16%。EPLB无host copy、迁移为best-effort；长context计算占比上升使time-sharing边际收益下降，优先策略长context收益较大，短context可能有频繁抢占重启开销，zero-idle各长度进一步改善。"
+    },
+    {
+      "id": "arxiv-2026-coordflow-f20",
+      "source_id": "arxiv-2026-coordflow",
+      "figure": "F20",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-coordflow-F20.png",
+      "sha256": "022a8e27ae1f04ed53d14c33880f922b951a6ae6c725e86bccc4a419200fb85e",
+      "width": 1620,
+      "height": 636,
+      "crop_box_pdf_points": [
+        28,
+        80,
+        298,
+        186
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.5：a扩大host DRAM experts比例，H2D与collective压力及vLLM阻塞增加；b缩短EPLB周期意味着更频繁设备间专家迁移，vLLM中断处理，CoordFlow近恒定；两个不同机制/workload，b仅列vLLM与CoordFlow（FluxMoE未列，不代表零），纵轴是NODE配置的平均绝对TTFT秒，不是所有平台归一化加速比。图注未给两个小图更细负载设置，不能用于跨工作负载效果比较。"
     }
   ],
   "sources": {

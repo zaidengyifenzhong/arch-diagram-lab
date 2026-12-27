@@ -11,3 +11,10 @@
 | CoordFlow F5：单GPU流对与D2D速率扫描 | 先用最小流对隔离竞争，再扫并发强度，绘制无损参考和实测偏离；把测量事实与猜测的微结构原因分开。 | [CoordFlow F5](experimental-network-interconnect.md#coordflow-f5) |
 | CoordFlow F6：传输可提前完成的余量与重载时长 | 同文用分布表达不同任务紧迫性、用对数绝对值表达时间尺度差；明确两个时间的起止，勿把余量等同拷贝持续时间。 | [CoordFlow F6](experimental-network-interconnect.md#coordflow-f6) |
 | CoordFlow F7：逐MoE层计算与通信重叠组成 | 画互斥时间状态比直接相加compute time和transfer time更能解释整体延迟；要比较整个系统还需端到端图与完整配置。 | [CoordFlow F7](experimental-network-interconnect.md#coordflow-f7) |
+| CoordFlow F14：专家卸载随负载的TTFT/TBT加速比 | 同一指标分面按硬件与负载，保持基准线并标分母和各图轴范围；若跨机器绝对比较，应另外报告绝对latency。 | [CoordFlow F14](experimental-network-interconnect.md#coordflow-f14) |
+| CoordFlow F15：KV卸载随返回会话到达率的加速比 | 保持组图视觉一致但明确归一基准及输入量定义改变；不要把不同workload和服务指标的speedup直接拼接比较。 | [CoordFlow F15](experimental-network-interconnect.md#coordflow-f15) |
+| CoordFlow F16：EPLB负载变化与阶段时延加速比 | 对设备间争用使用与跨流实验相同的分面结构，独立描述触发周期和归一口径，保留非单调结果。 | [CoordFlow F16](experimental-network-interconnect.md#coordflow-f16) |
+| CoordFlow F17：上下文长度扫描的prefill速度 | 固定批量后按输入tokens扫描，对每种拓扑展示基准及不同传输方法；不把prefill指标泛化为端到端生成。 | [CoordFlow F17](experimental-network-interconnect.md#coordflow-f17) |
+| CoordFlow F18：D2D与Host链路效率独立对照 | 单独画链路效率，与应用延迟对读能识别带宽和重叠贡献；明确分母变化及不适用类别。 | [CoordFlow F18](experimental-network-interconnect.md#coordflow-f18) |
+| CoordFlow F19：时间共享、优先抢占、zero-idle累加消融 | 累加消融以一致基准显示时延、注明不适用项；别将缺柱当0或累加百分比当相加独立贡献。 | [CoordFlow F19](experimental-network-interconnect.md#coordflow-f19) |
+| CoordFlow F20：卸载比例与专家再平衡周期的绝对TTFT | 敏感性分面按各自参数含义和单位，绝对秒用于评估操作区间；注记不适用方法与固定的拓扑。 | [CoordFlow F20](experimental-network-interconnect.md#coordflow-f20) |
