@@ -115,3 +115,98 @@
 **数据 → 画法：** 参数扫描固定其它条件、并列工作负载，单独说明绘图归一化参考与正文相对变化基准；两者不同时不能共用倍率。 对读 [机制图](design-specialized-continued.md#case-mocha)。
 
 </details>
+
+<a id="unison-f7"></a>
+## 原图卡：Unison F7：更新粒度决定同步字节数
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![按element、64B、256B、4KB、row、2MB及整tensor比较移动字节占完整权重百分比](../experimental/assets/arxiv-2026-unison-F7.png)](../experimental/assets/arxiv-2026-unison-F7.png)
+
+**F7，物理 p8，arXiv 2612.18092v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-unison.md#unison-f7) · [原文](https://arxiv.org/pdf/2612.18092v1#page=8)。
+
+**先看图：** 为什么2MB粒度的搬运字节比例可以超过100%？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3 某block含任何变化元素就搬整块；更新分散，element仅0.8%，64B约12.6%（柱标13）、4KB 83%、embedding row 81%、2MB 111%因为几乎所有块dirty且tensor padding至整块。分母为full weights字节；非更新元素比例、延迟或带宽。
+
+**数据 → 画法：** 粒度是离散类别而非连续线性轴；标100%参考线与超过基线的padding，说明变化元素与实际传输粒度不同。 对读 [机制图](design-specialized-continued.md#case-unison)。
+
+</details>
+
+<a id="unison-f8"></a>
+## 原图卡：Unison F8：同步时长与完整RL步耗时分面
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![7B/30B/72B分别dense/sparse，400Gbps与200Gbps基线柱，CXL蓝纹单柱，上同步时长下完整RL步](../experimental/assets/arxiv-2026-unison-F8.png)](../experimental/assets/arxiv-2026-unison-F8.png)
+
+**F8，物理 p10，arXiv 2612.18092v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-unison.md#unison-f8) · [原文](https://arxiv.org/pdf/2612.18092v1#page=10)。
+
+**先看图：** 同步最快的方案是否在72B的完整RL步也最快？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1–5.2 三个RL步/运行中位数、两步warm-up后；横向分模型与dense/sparse，纵向同步时间(s)与RL step(s)，不同轴范围。Unison不走NIC，只一柱（不是缺了一个RDMA速率）。72B sparse在400Gbps对AReaL-DTE和RDMA-Store+CS完整RL步分别慢1.26和1.32倍，即使同步快；pool optimizer访问较慢。不能把同步倍率当端到端倍率。
+
+**数据 → 画法：** 将局部阶段指标和端到端上下对齐，保持相同系统顺序、注明不同轴尺度及单柱原因，保留反例而非仅列最大收益。 对读 [机制图](design-specialized-continued.md#case-unison)。
+
+</details>
+
+<a id="unison-f9"></a>
+## 原图卡：Unison F9：训练优化逐步消融及局部回退
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![7B与30B trainer-only逐项加入GPU优化器、state in pool、layers from pool和multicast的横条及百分比](../experimental/assets/arxiv-2026-unison-F9.png)](../experimental/assets/arxiv-2026-unison-F9.png)
+
+**F9，物理 p12，arXiv 2612.18092v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-unison.md#unison-f9) · [原文](https://arxiv.org/pdf/2612.18092v1#page=12)。
+
+**先看图：** 最终每个百分数是相对FSDP2起点还是紧邻配置？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.4 trainer alone，training step为前向、反向及optimizer。百分比相对紧邻上一配置，GPU optimizer使时间降40–65%，state进pool增16–23%，layer/gather经pool增12–37%，最后multicast降14–17%。同模型相同NIC基线逐步变化；不能简单相加百分比或将训练耗时当weight sync。最终蓝柱无NIC依赖。
+
+**数据 → 画法：** 逐步变化的消融表用绝对秒数加相邻变化率，编号每项并保留负优化，区分累积效果和单项变化。 对读 [机制图](design-specialized-continued.md#case-unison)。
+
+</details>
+
+<a id="unison-f10"></a>
+## 原图卡：Unison F10：rollout重启和训练停顿事件对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![上下时间轴对齐，rollout worker数阶梯及trainer stall的离散同步点，停止与恢复标记](../experimental/assets/arxiv-2026-unison-F10.png)](../experimental/assets/arxiv-2026-unison-F10.png)
+
+**F10，物理 p12，arXiv 2612.18092v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-unison.md#unison-f10) · [原文](https://arxiv.org/pdf/2612.18092v1#page=12)。
+
+**先看图：** 蓝色58.0秒是weight sync耗时还是停止到恢复服务的时间？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.5 7B dense两rollout之一在50s停下并重启；恢复服务用时58.0与60.3s（非绝对时间坐标），startup单独44.7s。join时trainer stall分别0.19和3.36s，新增stall约0.096和0.594s，区别于总stall和恢复时间。上阶梯为服务worker数，下折线为各次同步点，不是连续采样的训练停顿率。
+
+**数据 → 画法：** 共享事件时间轴，上面状态下面事件指标，注明stop至join时间与join单次stall，避免将恢复总时长误作同步时间。 对读 [机制图](design-specialized-continued.md#case-unison)。
+
+</details>
+
+<a id="unison-f11"></a>
+## 原图卡：Unison F11：相同种子训练奖励及不同种子对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![7B共100 RL steps，veRL seed1/seed2和Unison seed1三条十步窗口平均reward曲线](../experimental/assets/arxiv-2026-unison-F11.png)](../experimental/assets/arxiv-2026-unison-F11.png)
+
+**F11，物理 p12，arXiv 2612.18092v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-unison.md#unison-f11) · [原文](https://arxiv.org/pdf/2612.18092v1#page=12)。
+
+**先看图：** 曲线接近是否可证明所有种子或训练任务结果统计等价？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.7 两系统相同seed给相同prompt顺序，100步平均reward 0.562和0.559；相同seed每step差的标准差0.033，veRL两seed差0.157。图为10-step window均值，不是全部原始点或置信区间；仅7B该任务和种子对照支持稀疏同步质量检查。不同seed虚线是第二次实际run，不是方差带。
+
+**数据 → 画法：** 训练质量用step而非wall-time作横轴，说明平滑窗口并区分相同seed与seed敏感性；需额外重复才能证明更广泛统计等价。 对读 [机制图](design-specialized-continued.md#case-unison)。
+
+</details>

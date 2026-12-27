@@ -1155,7 +1155,11 @@ F12(a) 标为 FP8 weights and KV cache，虚线分隔 kernels 与 steps；(b) �
 
 <details><summary>核对答案与选图建议</summary>
 
-§7.2–7.3：绿色/黄色是压缩traffic推得的近似带宽受限上界；红色DFloat11在A100-80GB对比matched BF16实测软件解码。图中软件在batch1–8有点，后续曲线只显示投影；原生1为基线。预计加速依赖内存路径decoder够快、隐藏开销；Ramulator 2.0 replay验证流量和drain cycles，不是端到端。native roofline校准要求均误差≤10%，DSv2的14.7%被排除；校准误差不是压缩硬件预测CI。
+§7.2–7.3：绿色/黄色是压缩traffic推得的近似带宽受限上界；红色DFloat11在A100-80GB对比matched BF16实测软件解码。图中软件在batch1–8有点，后续曲线只显示投影；原生1为基线。预计加速依赖内存路径decoder够快、隐藏开销；Ramulator 2.0 replay验证流量和drain cycles，不是端到端。native roofline校准要求均误差≤10%，DSv2的14.7%被排除；校准误差不是压缩硬件预测CI。红线按同一 Transformers BF16 harness 归一化；虚线为流量上界，并非单独的 native-vLLM 校准延迟投影。
+
+**加练：** [F1 的解码器](https://arxiv.org/pdf/2612.21497v1#page=2)如果每秒只输出等于 DRAM 物理带宽 B 的原始字节数，F9 的流量上界能兑现吗？
+
+核对 [Table 7 p18](https://arxiv.org/pdf/2612.21497v1#page=18) 和 [§7.4 Eq.(2) p20](https://arxiv.org/pdf/2612.21497v1#page=20)：两层序列化 Ramulator 重放中 Llama3.1-8B、32K 的 parcel/native 字节比 r=0.724。若原始字节数为 D₀，重建速率 Q（native bytes/s），则 T ≥ max(rD₀/B, D₀/Q)，要达到流量上界须 Q ≥ B/r ≈ 1.38B。Q=B 时重建本身即占原始传输时长。该值是单个表格配置的供给要求，不是所有 batch 点的值、实测解码速率或硬件验证；还须考虑计算吞吐、重叠、元数据与启动开销。
 
 **数据 → 画法：** 同轴分面标清“projected”“measured”，不给缺测点插值；带宽上界、模型校准和实测分别注明。 对读 [机制图](design-specialized-continued.md#case-page-parcels)。
 

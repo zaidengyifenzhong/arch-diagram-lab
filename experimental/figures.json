@@ -14360,6 +14360,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.3 Llama3 8B单芯片，1/2/4/8层模型带宽分别2.4/4.8/9.6/19.2 TB/s。图中单片1-Hi为1而4-Hi不都为1；正文另用4-Hi作层数变化比较（8-Hi平均恶化54.5%，长序列2-Hi平均改善12.8%），不可把柱直接与1相比得到这些变化率。该结论限所设带宽、制造碳主导与工作负载。"
+    },
+    {
+      "id": "arxiv-2026-unison-f7",
+      "source_id": "arxiv-2026-unison",
+      "figure": "F7",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-unison-F7.png",
+      "sha256": "71218365800e5bb82ee8690c464583a9e275a0becb1e5ef8eac6f907f08ff1ae",
+      "width": 1464,
+      "height": 552,
+      "crop_box_pdf_points": [
+        316,
+        72,
+        560,
+        164
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3 某block含任何变化元素就搬整块；更新分散，element仅0.8%，64B约12.6%（柱标13）、4KB 83%、embedding row 81%、2MB 111%因为几乎所有块dirty且tensor padding至整块。分母为full weights字节；非更新元素比例、延迟或带宽。"
+    },
+    {
+      "id": "arxiv-2026-unison-f8",
+      "source_id": "arxiv-2026-unison",
+      "figure": "F8",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-unison-F8.png",
+      "sha256": "18309f0ac6266ceb424f0798a73754590404c85b8fa0f360e8d52524d415ca91",
+      "width": 3048,
+      "height": 906,
+      "crop_box_pdf_points": [
+        52,
+        70,
+        560,
+        221
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1–5.2 三个RL步/运行中位数、两步warm-up后；横向分模型与dense/sparse，纵向同步时间(s)与RL step(s)，不同轴范围。Unison不走NIC，只一柱（不是缺了一个RDMA速率）。72B sparse在400Gbps对AReaL-DTE和RDMA-Store+CS完整RL步分别慢1.26和1.32倍，即使同步快；pool optimizer访问较慢。不能把同步倍率当端到端倍率。"
+    },
+    {
+      "id": "arxiv-2026-unison-f9",
+      "source_id": "arxiv-2026-unison",
+      "figure": "F9",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-unison-F9.png",
+      "sha256": "c69cb7f909283270d6c577b46a9d5707d27a01029e67a2e75ee9e496e891b678",
+      "width": 1470,
+      "height": 498,
+      "crop_box_pdf_points": [
+        52,
+        70,
+        297,
+        153
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4 trainer alone，training step为前向、反向及optimizer。百分比相对紧邻上一配置，GPU optimizer使时间降40–65%，state进pool增16–23%，layer/gather经pool增12–37%，最后multicast降14–17%。同模型相同NIC基线逐步变化；不能简单相加百分比或将训练耗时当weight sync。最终蓝柱无NIC依赖。"
+    },
+    {
+      "id": "arxiv-2026-unison-f10",
+      "source_id": "arxiv-2026-unison",
+      "figure": "F10",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-unison-F10.png",
+      "sha256": "de3fd78815bb5b4acaf40431e60cc2c642aeab0e4ab4ea6b14e4334efce93cfb",
+      "width": 1464,
+      "height": 720,
+      "crop_box_pdf_points": [
+        316,
+        69,
+        560,
+        189
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.5 7B dense两rollout之一在50s停下并重启；恢复服务用时58.0与60.3s（非绝对时间坐标），startup单独44.7s。join时trainer stall分别0.19和3.36s，新增stall约0.096和0.594s，区别于总stall和恢复时间。上阶梯为服务worker数，下折线为各次同步点，不是连续采样的训练停顿率。"
+    },
+    {
+      "id": "arxiv-2026-unison-f11",
+      "source_id": "arxiv-2026-unison",
+      "figure": "F11",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-unison-F11.png",
+      "sha256": "85d876f401d9ff5ceb14abbacab4c161b34e5b6ba5c9b1c8a5de50f4f5d84027",
+      "width": 1464,
+      "height": 570,
+      "crop_box_pdf_points": [
+        316,
+        237,
+        560,
+        332
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.7 两系统相同seed给相同prompt顺序，100步平均reward 0.562和0.559；相同seed每step差的标准差0.033，veRL两seed差0.157。图为10-step window均值，不是全部原始点或置信区间；仅7B该任务和种子对照支持稀疏同步质量检查。不同seed虚线是第二次实际run，不是方差带。"
     }
   ],
   "sources": {
@@ -16772,6 +16867,28 @@
       "bytes": 3612043,
       "sha256": "6f5a518ae6c4fc843df2bd9a6b1a24ec8f4938ea4b33247d9e9e0a5cbf198715",
       "license_evidence": "Exact arXiv v1 abstract page explicitly CC BY 4.0; all nine figures and relevant captions inspected, with no separate third-party figure attribution or license exceptions. F6 caption versus section 5 share mismatch retained.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-unison": {
+      "title": "Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool",
+      "authors": [
+        "Xi Wang",
+        "Yizhuo Liang",
+        "Taeyoon Kim",
+        "Vinicius Petrucci",
+        "Felippe Vieira Zacarias",
+        "Myeongjae Jeon",
+        "Seo Jin Park",
+        "Dong Li"
+      ],
+      "version": "arXiv 2612.18092v1",
+      "doi": "10.48550/arXiv.2612.18092",
+      "url": "https://arxiv.org/pdf/2612.18092v1",
+      "bytes": 407975,
+      "sha256": "d0705c661092ce357acc4b8a0654c8320ce962b61cabed00038517d6d0d2d0db",
+      "license_evidence": "Exact arXiv v1 abstract page CC BY 4.0; all eleven figures and captions inspected, no separate third-party figure attribution or licensing exception noted. Actual CXL evaluation distinguished from illustrative layout diagrams.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

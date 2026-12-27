@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [按研究对象找实验原图](../catalog/by-object.md#experimental-by-object) · [架构与机制图](design-figures.md) · [贡献案例](../CONTRIBUTING.md)
 
-先写一句要检验的结论，再选图。本图鉴直接展示 **754 张实验原图（118 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
+先写一句要检验的结论，再选图。本图鉴直接展示 **759 张实验原图（119 篇论文）**，另保留 **7 类原文链接练习**；其中 MuchiSim F2 为动画原图的静态首帧图组，不是完整动画；链接案例不代表已收录图片。建议是本项目的绘图解读，不是作者的作图规范。
 
 实验图片使用[独立来源与署名记录](../experimental/README.md)，不并入[非实验图库及其规范汇总](../catalog/README.md)或固定样本覆盖。点击图片可查看大图；没有重画曲线或复刻数据表。
 
@@ -25,6 +25,7 @@ LoopPoint 横轴为周期；OpenCXD 横轴为观测点序号。全程、局部�
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **Unison F10：rollout重启和训练停顿事件对照**<br>[<img src="../experimental/assets/arxiv-2026-unison-F10.png" alt="上下时间轴对齐，rollout worker数阶梯及trainer stall的离散同步点，停止与恢复标记" width="260">](../experimental/assets/arxiv-2026-unison-F10.png)<br>[读法](experimental-specialized-performance.md#unison-f10) · [署名](../experimental/credits-arxiv-2026-unison.md#unison-f10) | 共享事件时间轴，上面状态下面事件指标，注明stop至join时间与join单次stall，避免将恢复总时长误作同步时间。 |
 | **ArchEval F10：真实执行时间线与阶段比例**<br>[<img src="../experimental/assets/arxiv-2026-archeval-F10.png" alt="CUDA Model Suite首run的阶段轨迹、局部15分钟放大与多run平均100%比例条" width="260">](../experimental/assets/arxiv-2026-archeval-F10.png)<br>[读法](experimental-simulator-validation.md#archeval-f10) · [署名](../experimental/credits-arxiv-2026-archeval.md#archeval-f10) | 左时间线看单run行为，右百分比看聚合构成；放大框明确分钟轴和原窗口，说明类别与分类误差。 |
 | **SBox：PKRU-Safe与拦截组合的延迟**<br>[<img src="../experimental/assets/arxiv-2026-sbox-F4.png" alt="四FaaS任务比较无拦截、SBox及ptrace组合平均时延" width="260">](../experimental/assets/arxiv-2026-sbox-F4.png)<br>[读法](experimental-system-performance-continued.md#sbox-f4) · [署名](../experimental/credits-arxiv-2026-sbox.md#sbox-f4) | 基线语义弱于新增保护时显式写出，使用绝对延迟柱和同工作负载分组，别只报最低延迟。 |
 | **SBox：四语言运行时的FaaS端到端延迟**<br>[<img src="../experimental/assets/arxiv-2026-sbox-F3.png" alt="两组带断轴的多基线平均延迟柱状图，叉号表示不支持" width="260">](../experimental/assets/arxiv-2026-sbox-F3.png)<br>[读法](experimental-system-performance-continued.md#sbox-f3) · [署名](../experimental/credits-arxiv-2026-sbox.md#sbox-f3) | 不同范围可分面或断轴，并标记失败；给出绝对时延和共同baseline，不按截断柱长算倍率。 |

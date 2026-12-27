@@ -303,3 +303,8 @@
 | MOCHA F7：序列长度改变封装tCDP排序 | 对不同负载分面并重申同组基线；如果轴范围不同写清刻度，保持颜色、顺序一致并避免跨组绝对量推断。 | [MOCHA F7](experimental-specialized-performance.md#mocha-f7) |
 | MOCHA F8：堆叠高度与制造碳组成 | 层数×设计的分组堆叠柱可以同时比较组成与总量，在组内极值加星标并说明含义；不要把模型参数当误差范围。 | [MOCHA F8](experimental-specialized-performance.md#mocha-f8) |
 | MOCHA F9：DRAM堆叠高度与tCDP敏感性 | 参数扫描固定其它条件、并列工作负载，单独说明绘图归一化参考与正文相对变化基准；两者不同时不能共用倍率。 | [MOCHA F9](experimental-specialized-performance.md#mocha-f9) |
+| Unison F7：更新粒度决定同步字节数 | 粒度是离散类别而非连续线性轴；标100%参考线与超过基线的padding，说明变化元素与实际传输粒度不同。 | [Unison F7](experimental-specialized-performance.md#unison-f7) |
+| Unison F8：同步时长与完整RL步耗时分面 | 将局部阶段指标和端到端上下对齐，保持相同系统顺序、注明不同轴尺度及单柱原因，保留反例而非仅列最大收益。 | [Unison F8](experimental-specialized-performance.md#unison-f8) |
+| Unison F9：训练优化逐步消融及局部回退 | 逐步变化的消融表用绝对秒数加相邻变化率，编号每项并保留负优化，区分累积效果和单项变化。 | [Unison F9](experimental-specialized-performance.md#unison-f9) |
+| Unison F10：rollout重启和训练停顿事件对照 | 共享事件时间轴，上面状态下面事件指标，注明stop至join时间与join单次stall，避免将恢复总时长误作同步时间。 | [Unison F10](experimental-specialized-performance.md#unison-f10) |
+| Unison F11：相同种子训练奖励及不同种子对照 | 训练质量用step而非wall-time作横轴，说明平滑窗口并区分相同seed与seed敏感性；需额外重复才能证明更广泛统计等价。 | [Unison F11](experimental-specialized-performance.md#unison-f11) |

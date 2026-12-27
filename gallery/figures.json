@@ -12148,6 +12148,150 @@
       "alt_text": "上Panel A丢credit脉冲造成额度泄漏与断言，下Panel B同周期写/commit顺序及未读区域被覆盖",
       "source_note": "§VI：前者违反守恒，停止流量且全部在途清空时credit应复原为C；后者是写地址取old/new CWP的优先级歧义，需明确定义并验证。循环窗口另须区分空满、保护未释放区，wrap bit用于区分指针圈次。图为反例教学与检查清单，不是已经执行的断言或测得故障率。",
       "paper_notice": "精确版本9张编号图，收录F1、F4–F9共7张非实验机制图。F2明确改编自Dally & Towles；F3属同系列pipeline timing且图内引用该书，未核查底层图的独立再分发许可，二者保留[原文F2（p4）](https://arxiv.org/pdf/2612.27735v1#page=4)与[原文F3（p5）](https://arxiv.org/pdf/2612.27735v1#page=5)，不计原图。时序图、100%/50%和4-bucket数值均为参数化例示，非实机实验或RTL仿真波形；不进入实验图库。"
+    },
+    {
+      "id": "arxiv-2026-unison-F1-89b6071081562ece",
+      "asset": "assets/arxiv-2026-unison-F1-89b6071081562ece.png",
+      "paper_id": "arxiv-2026-unison",
+      "paper_short": "Unison",
+      "paper_title": "Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "传统权重传输与CXL共享方案并列图",
+      "category": "非实验图",
+      "pdf_page": 1,
+      "width": 1452,
+      "height": 1116,
+      "source_url": "https://arxiv.org/pdf/2612.18092v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.18092v1#page=1",
+      "source_version": "arXiv 2612.18092v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Xi Wang、Yizhuo Liang、Taeyoon Kim、Vinicius Petrucci、Felippe Vieira Zacarias、Myeongjae Jeon、Seo Jin Park、Dong Li. Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool. arXiv 2612.18092v1. DOI: https://doi.org/10.48550/arXiv.2612.18092. Source: https://arxiv.org/pdf/2612.18092v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.18092v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "上veRL的reload/gather/broadcast，下Unison共同池存储权重、梯度和优化器state，rollout读新权重",
+      "source_note": "§2–3 veRL从各host DRAM reload并gather/broadcast；Unison的pool同时作trainer offload及rollout sharing，trainer更新池中一份权重，rollout从池读其shard。取消额外跨网络weight transfer并非GPU侧无需DMA，仍需读池与本地计算。箭头不是测量的延迟。",
+      "paper_notice": "精确版本11张图：F1–F6机制与硬件图、F7–F11定量图。样本外预印本，实验在真实CXL池的多节点GPU集群，未复现。图2不是任意CXL 3.0 fabric；图3/5箭头和时隙为机制示例。"
+    },
+    {
+      "id": "arxiv-2026-unison-F2-89dc02831f79856b",
+      "asset": "assets/arxiv-2026-unison-F2-89dc02831f79856b.png",
+      "paper_id": "arxiv-2026-unison",
+      "paper_short": "Unison",
+      "paper_title": "Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "目标CXL池的真实硬件拓扑图",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1464,
+      "height": 750,
+      "source_url": "https://arxiv.org/pdf/2612.18092v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.18092v1#page=5",
+      "source_version": "arXiv 2612.18092v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Xi Wang、Yizhuo Liang、Taeyoon Kim、Vinicius Petrucci、Felippe Vieira Zacarias、Myeongjae Jeon、Seo Jin Park、Dong Li. Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool. arXiv 2612.18092v1. DOI: https://doi.org/10.48550/arXiv.2612.18092. Source: https://arxiv.org/pdf/2612.18092v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.18092v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "四host各CPU和两GPU经单PCIe Gen5 x16 CXL link连接switch和22个256GB device",
+      "source_note": "§2.4 每host一条CXL链路，CPU与GPU共用；GPU经DMA和host根复合体访问。22×256GB=5.5 TB按论文容量口径，concat成共享DAX地址范围。Table1显示8GPU同读一个device总26.2GB/s，读不同8个134GB/s；不是每GPU都134或每host一条独立GPU链。",
+      "paper_notice": "精确版本11张图：F1–F6机制与硬件图、F7–F11定量图。样本外预印本，实验在真实CXL池的多节点GPU集群，未复现。图2不是任意CXL 3.0 fabric；图3/5箭头和时隙为机制示例。"
+    },
+    {
+      "id": "arxiv-2026-unison-F3-ebec011334171c74",
+      "asset": "assets/arxiv-2026-unison-F3-ebec011334171c74.png",
+      "paper_id": "arxiv-2026-unison",
+      "paper_short": "Unison",
+      "paper_title": "Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "一个RL步骤中的offload和权重共享工作流",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1464,
+      "height": 858,
+      "source_url": "https://arxiv.org/pdf/2612.18092v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.18092v1#page=5",
+      "source_version": "arXiv 2612.18092v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Xi Wang、Yizhuo Liang、Taeyoon Kim、Vinicius Petrucci、Felippe Vieira Zacarias、Myeongjae Jeon、Seo Jin Park、Dong Li. Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool. arXiv 2612.18092v1. DOI: https://doi.org/10.48550/arXiv.2612.18092. Source: https://arxiv.org/pdf/2612.18092v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.18092v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "两trainer和两rollout共同访问中心权重池，预取、原地更新、读变化集及各自shard",
+      "source_note": "§3 红格是最近更新变化的权重元素，预取层→原地更新并记录变化→dense读取own shard，sparse读取changes，二者是同步模式替代选择。中心权重使用独立于两侧并行度的canonical layout；红格不是测量出的更新时间或消息计数。",
+      "paper_notice": "精确版本11张图：F1–F6机制与硬件图、F7–F11定量图。样本外预印本，实验在真实CXL池的多节点GPU集群，未复现。图2不是任意CXL 3.0 fabric；图3/5箭头和时隙为机制示例。"
+    },
+    {
+      "id": "arxiv-2026-unison-F4-b0f46d31d026423c",
+      "asset": "assets/arxiv-2026-unison-F4-b0f46d31d026423c.png",
+      "paper_id": "arxiv-2026-unison",
+      "paper_short": "Unison",
+      "paper_title": "Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "连续逻辑地址到多内存设备的条带映射对比",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 1470,
+      "height": 894,
+      "source_url": "https://arxiv.org/pdf/2612.18092v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.18092v1#page=7",
+      "source_version": "arXiv 2612.18092v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Xi Wang、Yizhuo Liang、Taeyoon Kim、Vinicius Petrucci、Felippe Vieira Zacarias、Myeongjae Jeon、Seo Jin Park、Dong Li. Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool. arXiv 2612.18092v1. DOI: https://doi.org/10.48550/arXiv.2612.18092. Source: https://arxiv.org/pdf/2612.18092v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.18092v1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "相同q/o/gate_up/down张量布局映射到四设备，整tensor与stripe-level物理放置",
+      "source_note": "§4.1 整tensor映射j mod D造成大gate_up聚集在device2；连续逻辑地址由GPU MMU页表映射到不同设备stripe，逻辑上仍连续，可一次DMA，物理分散实现负载均衡。例示4 devices与12 stripes，实际用16MB stripes，不是同一数值规模。",
+      "paper_notice": "精确版本11张图：F1–F6机制与硬件图、F7–F11定量图。样本外预印本，实验在真实CXL池的多节点GPU集群，未复现。图2不是任意CXL 3.0 fabric；图3/5箭头和时隙为机制示例。"
+    },
+    {
+      "id": "arxiv-2026-unison-F5-492205d7a0af2849",
+      "asset": "assets/arxiv-2026-unison-F5-492205d7a0af2849.png",
+      "paper_id": "arxiv-2026-unison",
+      "paper_short": "Unison",
+      "paper_title": "Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "多读者访问同址条带与轮换时序矩阵",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 1464,
+      "height": 876,
+      "source_url": "https://arxiv.org/pdf/2612.18092v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.18092v1#page=7",
+      "source_version": "arXiv 2612.18092v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Xi Wang、Yizhuo Liang、Taeyoon Kim、Vinicius Petrucci、Felippe Vieira Zacarias、Myeongjae Jeon、Seo Jin Park、Dong Li. Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool. arXiv 2612.18092v1. DOI: https://doi.org/10.48550/arXiv.2612.18092. Source: https://arxiv.org/pdf/2612.18092v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.18092v1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "四rank每步读取四设备的矩阵，对照同起点争用与轮换起点",
+      "source_note": "§4.1 图a同起点时四rank同一设备；图b staggered start并wrap，示例每步每设备一reader。地址布局与F4相同，但此图改变读出顺序非物理放置。正文测量22设备读带宽95.3→120GB/s；图中独立访问不等于四倍或固定步时。",
+      "paper_notice": "精确版本11张图：F1–F6机制与硬件图、F7–F11定量图。样本外预印本，实验在真实CXL池的多节点GPU集群，未复现。图2不是任意CXL 3.0 fabric；图3/5箭头和时隙为机制示例。"
+    },
+    {
+      "id": "arxiv-2026-unison-F6-a247add1790370b5",
+      "asset": "assets/arxiv-2026-unison-F6-a247add1790370b5.png",
+      "paper_id": "arxiv-2026-unison",
+      "paper_short": "Unison",
+      "paper_title": "Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "CPU与GPU优化器的跨PCIe/CXL数据路径对照",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 1464,
+      "height": 738,
+      "source_url": "https://arxiv.org/pdf/2612.18092v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.18092v1#page=7",
+      "source_version": "arXiv 2612.18092v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 6 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Xi Wang、Yizhuo Liang、Taeyoon Kim、Vinicius Petrucci、Felippe Vieira Zacarias、Myeongjae Jeon、Seo Jin Park、Dong Li. Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool. arXiv 2612.18092v1. DOI: https://doi.org/10.48550/arXiv.2612.18092. Source: https://arxiv.org/pdf/2612.18092v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.18092v1. Complete Figure 6 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "FWD+BWD及optimizer迁移位置，参数梯度momentum variance仍在CXL pool",
+      "source_note": "§4.2 两种均以CXL pool存驻留FP32 master weights、moments等；CPU-side读写池，GPU-side通过host PCIe与CXL把chunk流入GPU执行再写回，梯度路径也用池。优化器位置变化不等于状态全部迁至GPU。GPU-side主要依赖chunk融合与重叠，图中箭头不提供实测时长。",
+      "paper_notice": "精确版本11张图：F1–F6机制与硬件图、F7–F11定量图。样本外预印本，实验在真实CXL池的多节点GPU集群，未复现。图2不是任意CXL 3.0 fabric；图3/5箭头和时隙为机制示例。"
     }
   ],
   "paper_objects": [
@@ -12795,6 +12939,11 @@
       "paper_id": "arxiv-2026-bulkcommit",
       "object_group": "互连、网络接口与数据通路",
       "specific_object": "信贷流控与窗口提交接口、四指针循环SRAM和tile缓冲容量"
+    },
+    {
+      "paper_id": "arxiv-2026-unison",
+      "object_group": "机器学习训练与推理系统",
+      "specific_object": "CXL共享内存池上的强化学习训练offload、权重同步、条带映射与稀疏更新"
     }
   ],
   "reading_guides": [
@@ -17818,7 +17967,59 @@
           "url": "https://arxiv.org/pdf/2612.27735v1#page=11"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-unison",
+      "primary_object": "机器学习训练与推理系统",
+      "specific_object": "CXL共享内存池上的强化学习训练offload、权重同步、条带映射与稀疏更新",
+      "conditional_design_advice": "系统论文要将硬件拓扑、应用共享对象、逻辑到物理布局和时间上的调度区别。共享数据不等于没有传输，机制图需指出跨哪一条链路，消融与端到端结果也需使用各自时间分母。",
+      "this_paper_figure_sequence": "F1 转移→共享 → F2物理拓扑 → F3 RL一步工作流 → F4物理条带/逻辑地址 → F5读旋转 → F6优化器位置 → F7同步粒度 → F8同步与端到端 → F9训练消融 → F10弹性重启 → F11训练质量。",
+      "source_ambiguity_or_scope": "精确版本11张图：F1–F6机制与硬件图、F7–F11定量图。样本外预印本，实验在真实CXL池的多节点GPU集群，未复现。图2不是任意CXL 3.0 fabric；图3/5箭头和时隙为机制示例。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            1
+          ],
+          "url": "https://arxiv.org/pdf/2612.18092v1#page=1"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2612.18092v1#page=5"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2612.18092v1#page=5"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://arxiv.org/pdf/2612.18092v1#page=7"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://arxiv.org/pdf/2612.18092v1#page=7"
+        },
+        {
+          "figure_id": "F6",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://arxiv.org/pdf/2612.18092v1#page=7"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录129篇论文的533个非实验图示条目（530个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit 共83篇／301条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录130篇论文的539个非实验图示条目（536个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison 共84篇／307条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

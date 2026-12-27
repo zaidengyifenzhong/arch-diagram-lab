@@ -2,17 +2,17 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **754 张实验原图（118 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **759 张实验原图（119 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
-| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-archeval-F10.png" alt="CUDA Model Suite首run的阶段轨迹、局部15分钟放大与多run平均100%比例条" width="240">](experimental-browse.md#browse-time) |
+| [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-unison-F10.png" alt="上下时间轴对齐，rollout worker数阶梯及trainer stall的离散同步点，停止与恢复标记" width="240">](experimental-browse.md#browse-time) |
 | [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-archeval-F12.png" alt="三任务两种prompt的best-so-far阶梯曲线，与设计流程提示下各次预测相对误差散点/中位趋势" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-mocha-F9.png" alt="短/长序列分面，四种封装在1/2/4/8层下的归一化tCDP" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
-| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-mocha-F5.png" alt="总阶段、prefill、decode的三项功率堆叠柱与红色归一化延迟点线" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-mocha-F7.png" alt="短128/128与长768/7168输入输出token两个分面，8B单芯片和405B八芯片各四封装" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-unison-F11.png" alt="7B共100 RL steps，veRL seed1/seed2和Unison seed1三条十步窗口平均reward曲线" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-unison-F9.png" alt="7B与30B trainer-only逐项加入GPU优化器、state in pool、layers from pool和multicast的横条及百分比" width="240">](experimental-browse-analysis.md#browse-components-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-unison-F8.png" alt="7B/30B/72B分别dense/sparse，400Gbps与200Gbps基线柱，CXL蓝纹单柱，上同步时长下完整RL步" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -39,7 +39,7 @@
 - [系统性能、通信与硬件开销（续）](experimental-system-performance-continued.md)：67 张完整原图。
 - [LLM推理仿真与多层验证](experimental-simulator-validation.md)：59 张完整原图。
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：13 张完整原图。
-- [专用硬件、封装与系统性能](experimental-specialized-performance.md)：6 张完整原图。
+- [专用硬件、封装与系统性能](experimental-specialized-performance.md)：11 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口
@@ -2676,6 +2676,21 @@
 
 <a id="mocha-f9"></a>
 [mocha-f9](experimental-specialized-performance.md#mocha-f9)
+
+<a id="unison-f7"></a>
+[unison-f7](experimental-specialized-performance.md#unison-f7)
+
+<a id="unison-f8"></a>
+[unison-f8](experimental-specialized-performance.md#unison-f8)
+
+<a id="unison-f9"></a>
+[unison-f9](experimental-specialized-performance.md#unison-f9)
+
+<a id="unison-f10"></a>
+[unison-f10](experimental-specialized-performance.md#unison-f10)
+
+<a id="unison-f11"></a>
+[unison-f11](experimental-specialized-performance.md#unison-f11)
 
 <a id="source-only-cases"></a>
 [source-only-cases](experimental-sources.md#source-only-cases)

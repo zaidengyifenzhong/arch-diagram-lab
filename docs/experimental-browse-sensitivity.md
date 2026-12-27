@@ -9,6 +9,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **Unison F11：相同种子训练奖励及不同种子对照**<br>[<img src="../experimental/assets/arxiv-2026-unison-F11.png" alt="7B共100 RL steps，veRL seed1/seed2和Unison seed1三条十步窗口平均reward曲线" width="260">](../experimental/assets/arxiv-2026-unison-F11.png)<br>[读法](experimental-specialized-performance.md#unison-f11) · [署名](../experimental/credits-arxiv-2026-unison.md#unison-f11) | 训练质量用step而非wall-time作横轴，说明平滑窗口并区分相同seed与seed敏感性；需额外重复才能证明更广泛统计等价。 |
 | **MOCHA F9：DRAM堆叠高度与tCDP敏感性**<br>[<img src="../experimental/assets/arxiv-2026-mocha-F9.png" alt="短/长序列分面，四种封装在1/2/4/8层下的归一化tCDP" width="260">](../experimental/assets/arxiv-2026-mocha-F9.png)<br>[读法](experimental-specialized-performance.md#mocha-f9) · [署名](../experimental/credits-arxiv-2026-mocha.md#mocha-f9) | 参数扫描固定其它条件、并列工作负载，单独说明绘图归一化参考与正文相对变化基准；两者不同时不能共用倍率。 |
 | **MOCHA F8：堆叠高度与制造碳组成**<br>[<img src="../experimental/assets/arxiv-2026-mocha-F8.png" alt="1-Hi、2-Hi、4-Hi、8-Hi各四封装的绝对碳分解，红绿星标最高最低" width="260">](../experimental/assets/arxiv-2026-mocha-F8.png)<br>[读法](experimental-specialized-performance.md#mocha-f8) · [署名](../experimental/credits-arxiv-2026-mocha.md#mocha-f8) | 层数×设计的分组堆叠柱可以同时比较组成与总量，在组内极值加星标并说明含义；不要把模型参数当误差范围。 |
 | **ArchEval F8：任务规模与成绩相关性**<br>[<img src="../experimental/assets/arxiv-2026-archeval-F8.png" alt="任务说明词数和代码行数对baseline beaten的散点、最小二乘拟合与95%带" width="260">](../experimental/assets/arxiv-2026-archeval-F8.png)<br>[读法](experimental-system-performance-continued.md#archeval-f8) · [署名](../experimental/credits-arxiv-2026-archeval.md#archeval-f8) | 散点以真实任务为单位，log横轴与回归带区分秩相关统计；说明特殊打分分支。 |

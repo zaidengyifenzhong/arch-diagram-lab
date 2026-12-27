@@ -559,3 +559,104 @@ F6(a) chunk streamer 根据prev/target PPTE及CV读取编码chunk；编码指数
 **选图建议：** 反例用初态→错误→后果→检查结构，并列故障机理；把需验证的性质和表示上的地址窗口分清，避免笼统称死锁。
 
 </details>
+
+<a id="case-unison"></a>
+## 156. Unison：从权重转移与共享的对照到CXL物理路径
+
+用F1的基线/新机制对照说明为何共享池替代复制；F2画真实硬件连接，F3将RL步骤映射到池，F4/F5分离地址布局与访问调度，F6对照优化器路径；[F7–F11实验轨](../experimental/credits-arxiv-2026-unison.md)验证不同层次结果。
+
+### F1：传统权重传输与CXL共享方案并列图
+
+[![上veRL的reload/gather/broadcast，下Unison共同池存储权重、梯度和优化器state，rollout读新权重](../gallery/assets/arxiv-2026-unison-F1-89b6071081562ece.png)](../gallery/papers/arxiv-2026-unison.md#f1)
+
+*样本外原图 · Unison · 物理 p1 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-unison.md#f1) · [原文](https://arxiv.org/pdf/2612.18092v1#page=1)*
+
+**先看图：** 共享替代broadcast是否表示GPU无需搬运数据？
+
+<details><summary>核对答案与画法</summary>
+
+§2–3 veRL从各host DRAM reload并gather/broadcast；Unison的pool同时作trainer offload及rollout sharing，trainer更新池中一份权重，rollout从池读其shard。取消额外跨网络weight transfer并非GPU侧无需DMA，仍需读池与本地计算。箭头不是测量的延迟。
+
+**选图建议：** 同一trainer/rollout布局并排表现保留与删除的步骤，用共享对象盒代替复制链并标数据所处位置。
+
+</details>
+
+### F2：目标CXL池的真实硬件拓扑图
+
+[![四host各CPU和两GPU经单PCIe Gen5 x16 CXL link连接switch和22个256GB device](../gallery/assets/arxiv-2026-unison-F2-89dc02831f79856b.png)](../gallery/papers/arxiv-2026-unison.md#f2)
+
+*样本外原图 · Unison · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-unison.md#f2) · [原文](https://arxiv.org/pdf/2612.18092v1#page=5)*
+
+**先看图：** 一台host上的两GPU是否各有独立CXL链路？
+
+<details><summary>核对答案与画法</summary>
+
+§2.4 每host一条CXL链路，CPU与GPU共用；GPU经DMA和host根复合体访问。22×256GB=5.5 TB按论文容量口径，concat成共享DAX地址范围。Table1显示8GPU同读一个device总26.2GB/s，读不同8个134GB/s；不是每GPU都134或每host一条独立GPU链。
+
+**选图建议：** 把host边界、共享链路、switch及可寻址内存设备分层画；设备省略号保留总数，链路单位写明确。
+
+</details>
+
+### F3：一个RL步骤中的offload和权重共享工作流
+
+[![两trainer和两rollout共同访问中心权重池，预取、原地更新、读变化集及各自shard](../gallery/assets/arxiv-2026-unison-F3-ebec011334171c74.png)](../gallery/papers/arxiv-2026-unison.md#f3)
+
+*样本外原图 · Unison · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-unison.md#f3) · [原文](https://arxiv.org/pdf/2612.18092v1#page=5)*
+
+**先看图：** 红色a b c d是在链路上传输的包还是权重的变化元素？
+
+<details><summary>核对答案与画法</summary>
+
+§3 红格是最近更新变化的权重元素，预取层→原地更新并记录变化→dense读取own shard，sparse读取changes，二者是同步模式替代选择。中心权重使用独立于两侧并行度的canonical layout；红格不是测量出的更新时间或消息计数。
+
+**选图建议：** 流程箭头与数据块状态颜色分别用编号和图例表示，明确两种同步路径选择及共享数据的所有权。
+
+</details>
+
+### F4：连续逻辑地址到多内存设备的条带映射对比
+
+[![相同q/o/gate_up/down张量布局映射到四设备，整tensor与stripe-level物理放置](../gallery/assets/arxiv-2026-unison-F4-b0f46d31d026423c.png)](../gallery/papers/arxiv-2026-unison.md#f4)
+
+*样本外原图 · Unison · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-unison.md#f4) · [原文](https://arxiv.org/pdf/2612.18092v1#page=7)*
+
+**先看图：** 条带分布到四设备后，GPU逻辑地址是否也必须拆成四个非连续块？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1 整tensor映射j mod D造成大gate_up聚集在device2；连续逻辑地址由GPU MMU页表映射到不同设备stripe，逻辑上仍连续，可一次DMA，物理分散实现负载均衡。例示4 devices与12 stripes，实际用16MB stripes，不是同一数值规模。
+
+**选图建议：** 先固定一行逻辑地址布局，用编号/颜色从共同上层映射到并列物理布局，区分逻辑连续和物理连续。
+
+</details>
+
+### F5：多读者访问同址条带与轮换时序矩阵
+
+[![四rank每步读取四设备的矩阵，对照同起点争用与轮换起点](../gallery/assets/arxiv-2026-unison-F5-492205d7a0af2849.png)](../gallery/papers/arxiv-2026-unison.md#f5)
+
+*样本外原图 · Unison · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-unison.md#f5) · [原文](https://arxiv.org/pdf/2612.18092v1#page=7)*
+
+**先看图：** 同一行四个rank在不同device是否表示已经证明了四倍吞吐？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1 图a同起点时四rank同一设备；图b staggered start并wrap，示例每步每设备一reader。地址布局与F4相同，但此图改变读出顺序非物理放置。正文测量22设备读带宽95.3→120GB/s；图中独立访问不等于四倍或固定步时。
+
+**选图建议：** 用时步×设备的矩阵标rank编号，将同时间争用与轮换读清晰对照；展示逻辑起点和wrap。
+
+</details>
+
+### F6：CPU与GPU优化器的跨PCIe/CXL数据路径对照
+
+[![FWD+BWD及optimizer迁移位置，参数梯度momentum variance仍在CXL pool](../gallery/assets/arxiv-2026-unison-F6-a247add1790370b5.png)](../gallery/papers/arxiv-2026-unison.md#f6)
+
+*样本外原图 · Unison · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-unison.md#f6) · [原文](https://arxiv.org/pdf/2612.18092v1#page=7)*
+
+**先看图：** GPU-side optimizer是否意味着优化器全部状态也迁移至GPU？
+
+<details><summary>核对答案与画法</summary>
+
+§4.2 两种均以CXL pool存驻留FP32 master weights、moments等；CPU-side读写池，GPU-side通过host PCIe与CXL把chunk流入GPU执行再写回，梯度路径也用池。优化器位置变化不等于状态全部迁至GPU。GPU-side主要依赖chunk融合与重叠，图中箭头不提供实测时长。
+
+**选图建议：** 在两面板固定GPU/PCIe/CPU/CXL/pool纵层，突出改变的小盒及必经链路；状态驻留用同一颜色保持可比。
+
+</details>

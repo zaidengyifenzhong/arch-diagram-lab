@@ -11,6 +11,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **Unison F9：训练优化逐步消融及局部回退**<br>[<img src="../experimental/assets/arxiv-2026-unison-F9.png" alt="7B与30B trainer-only逐项加入GPU优化器、state in pool、layers from pool和multicast的横条及百分比" width="260">](../experimental/assets/arxiv-2026-unison-F9.png)<br>[读法](experimental-specialized-performance.md#unison-f9) · [署名](../experimental/credits-arxiv-2026-unison.md#unison-f9) | 逐步变化的消融表用绝对秒数加相邻变化率，编号每项并保留负优化，区分累积效果和单项变化。 |
 | **MOCHA F5：不同推理阶段功率与延迟双轴图**<br>[<img src="../experimental/assets/arxiv-2026-mocha-F5.png" alt="总阶段、prefill、decode的三项功率堆叠柱与红色归一化延迟点线" width="260">](../experimental/assets/arxiv-2026-mocha-F5.png)<br>[读法](experimental-specialized-performance.md#mocha-f5) · [署名](../experimental/credits-arxiv-2026-mocha.md#mocha-f5) | 若必须双轴，轴色与标记一致，阶段明确分隔；能量和延迟不能用两个不同轴的像素高度比较，必要时分面。 |
 | **MOCHA F4：封装×工序的制造碳绝对堆叠柱**<br>[<img src="../experimental/assets/arxiv-2026-mocha-F4.png" alt="四种封装各DoD DoW WoW子组的逻辑、DRAM、混合键合及平面RE碳排放" width="260">](../experimental/assets/arxiv-2026-mocha-F4.png)<br>[读法](experimental-specialized-performance.md#mocha-f4) · [署名](../experimental/credits-arxiv-2026-mocha.md#mocha-f4) | 多因子分类使用同一组序和固定堆叠图例，纵轴写每芯片绝对排放量，明确工艺假设；不与运行功率相加。 |
 | **ArchEval F9：检查发现问题的去向流图**<br>[<img src="../experimental/assets/arxiv-2026-archeval-F9.png" alt="152个问题划分infrastructure/architecture后关闭与保留的Sankey计数" width="260">](../experimental/assets/arxiv-2026-archeval-F9.png)<br>[读法](experimental-system-performance-continued.md#archeval-f9) · [署名](../experimental/credits-arxiv-2026-archeval.md#archeval-f9) | 对离散对象去向用Sankey并写每层计数，明确最后分流是上层子集而不是新的样本。 |
