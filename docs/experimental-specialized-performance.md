@@ -229,3 +229,98 @@
 **数据 → 画法：** 逐步消融须在图、表、正文一致地写输出元素数及最坏/最好周期。资源百分比与资源百分比每output分别标记，发现冲突直接指出而不自行修图。 对读 [机制图](design-specialized-continued.md#case-lutram)。
 
 </details>
+
+<a id="blackwellstudy-f2"></a>
+## 原图卡：Blackwell F2：TMEM单warp与SM带宽层次
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![双分面：每warp每wait在途字节对B/cycle、warp数对SM聚合B/cycle，load/store多width点](../experimental/assets/arxiv-2026-blackwell-study-F2.png)](../experimental/assets/arxiv-2026-blackwell-study-F2.png)
+
+**F2，物理 p5，arXiv 2612.19167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-blackwell-study.md#blackwellstudy-f2) · [原文](https://arxiv.org/pdf/2612.19167v1#page=5)。
+
+**先看图：** 单warp趋近256 B/cycle是否代表一个SM的总上限只有256？
+
+<details><summary>核对答案与选图建议</summary>
+
+Fig2/§3 B200一CTA/SM×148 SM，名义时钟换算，3或5次进程restart中位。单warp符合bytes/(11+bytes/256)，固定约11 cycles每wait；右每个sub-partition约250，四个合计近1 KiB/cycle/SM；每象限第二warp趋于饱和，窄.x4×8受issue限。灰圈为其它3款，1–8 warp格各在B200 0.8%以内。左单位per warp、右aggregate per SM，不能直接视同。
+
+**数据 → 画法：** 先画占用量扫描，再画并行度扫描验证层级上限；实虚线load/store、灰参考模型与实测点明确区分，写单位及warp/SM分母。 对读 [机制图](design-specialized-continued.md#case-blackwell-study)。
+
+</details>
+
+<a id="blackwellstudy-f3"></a>
+## 原图卡：Blackwell F3：热缓存偏差、flush方法与匹配工作集
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三面板：循环权重reuse set的时间热基线比；flush差分与大工作集平台；匹配site的BF16加速](../experimental/assets/arxiv-2026-blackwell-study-F3.png)](../experimental/assets/arxiv-2026-blackwell-study-F3.png)
+
+**F3，物理 p10，arXiv 2612.19167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-blackwell-study.md#blackwellstudy-f3) · [原文](https://arxiv.org/pdf/2612.19167v1#page=10)。
+
+**先看图：** 一次flush再扣除flush-only时间，能等价真实的大权重复用集合吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5和Appendix D：B200 M32，按每site/precision单权重hot=1，顶部横轴L2倍数（L2 126.5MiB），不同precision的单copy本已大小不同。b 512MiB读/写flush差分多高于≥1.2×L2的19个循环平台，例外为超L2 BF16 gate-up读flush。c matched site/working-set，白/空心点需按图例；BF16仅测量覆盖范围内插值，越界不提供ratio。重复5次中位数与min-max范围不是跨设备CI。
+
+**数据 → 画法：** 三种证据分别分面并在轴上给物理MiB和L2比例，标出原始热基线及matched denominator，不将差分冷却等同实际负载。 对读 [机制图](design-specialized-continued.md#case-blackwell-study)。
+
+</details>
+
+<a id="blackwellstudy-f4"></a>
+## 原图卡：Blackwell F4：局部GEMM比值和完整服务步骤的测量边界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左每projection的isolated归一化点图；右GEMM-only三阶段与三种serving context速度比](../experimental/assets/arxiv-2026-blackwell-study-F4.png)](../experimental/assets/arxiv-2026-blackwell-study-F4.png)
+
+**F4，物理 p12，arXiv 2612.19167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-blackwell-study.md#blackwellstudy-f4) · [原文](https://arxiv.org/pdf/2612.19167v1#page=12)。
+
+**先看图：** 2.21×可否作为真实用户TPOT的加速比？
+
+<details><summary>核对答案与选图建议</summary>
+
+B200 Llama3.1-8B fixed concurrency，B32左每site相对该site孤立单权重复用时间，实心in-engine profiling，空心leave-one-site-out replay边际，24对中位差3.9%。右B32 NVFP4/BF16 3.19×孤立、2.30×128-GEMM序列、2.21×引擎内GEMM；蓝底后另有GEMM加quant work、profiled step kernel sum、unprofiled request TPOT等不同范围。没有通过图中差值归因；不能把2.21×作为TPOT。
+
+**数据 → 画法：** 分区描绘从微基准到应用的不同计时范围，跨边界用背景/空隙隔开，不强行合成瀑布分解；对应绝对值见Appendix D。 对读 [机制图](design-specialized-continued.md#case-blackwell-study)。
+
+</details>
+
+<a id="blackwellstudy-f5"></a>
+## 原图卡：Blackwell F5：精度阶梯的原生tensor-core峰值
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![B200 GB200 B300 GB300对FP16 FP8 MXFP8 MXFP4 NVFP4原生吞吐的分组柱](../experimental/assets/arxiv-2026-blackwell-study-F5.png)](../experimental/assets/arxiv-2026-blackwell-study-F5.png)
+
+**F5，物理 p22，arXiv 2612.19167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-blackwell-study.md#blackwellstudy-f5) · [原文](https://arxiv.org/pdf/2612.19167v1#page=22)。
+
+**先看图：** 四bit峰值约两倍于八bit是否说明任意完整LLM推理也两倍？
+
+<details><summary>核对答案与选图建议</summary>
+
+Appendix B.3 M128 N256长依赖MMA microprobe，2MNK·iters·SMs/t。每prec halving约2倍，MXFP8匹配dense FP8、MXFP4/NVFP4匹配dense FP4；B200审计近公开dense峰值1%内。四BAR差异主要是SM数×clock，GB300较B200约8.7%，非每SM/每clock新MMA率变化。没有内存、epilogue和服务全部成本；不能据算力柱推完整模型加速。
+
+**数据 → 画法：** 按精度与芯片并列绝对TFLOPS/TOPS，注明dense及native probe条件、每SM归一化另作比较，不把理论倍率与端到端吞吐混用。 对读 [机制图](design-specialized-continued.md#case-blackwell-study)。
+
+</details>
+
+<a id="blackwellstudy-f7"></a>
+## 原图卡：Blackwell F7：L2与HBM共享层吞吐对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![H100对照四Blackwell型号全GPU L2/HBM绝对TB/s分组柱](../experimental/assets/arxiv-2026-blackwell-study-F7.png)](../experimental/assets/arxiv-2026-blackwell-study-F7.png)
+
+**F7，物理 p26，arXiv 2612.19167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-blackwell-study.md#blackwellstudy-f7) · [原文](https://arxiv.org/pdf/2612.19167v1#page=26)。
+
+**先看图：** L2和HBM的同单位柱能相加成为可用GPU内存带宽吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+Appendix C：全GPU aggregate L2较H100增约2.3–2.6×，HBM约2.2–2.3×，per-SM L1/shared另一尺度不在图中；HBM受各型号配置影响。匹配32-bit probe下B200 L2随SM clock缩放，其他品种为次线性0.44–0.58指数，TB/s不能未经控制归因为die/host差异；标称时钟各设备区间有交叠。L2与HBM是不同访问层而非独立可加资源。
+
+**数据 → 画法：** 并列绝对单位的层级带宽，跨代共享图例，注明时钟、访问层和跨设备误差；不可因柱高排序直接断言工艺原因。 对读 [机制图](design-specialized-continued.md#case-blackwell-study)。
+
+</details>

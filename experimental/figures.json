@@ -14474,6 +14474,234 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "不能。§V与Table I：8×8 baseline 279 cycles/64 outputs≈4.36；32×32末级2091–2943/1024≈2.04–2.87，正文称1.5–2.1×效率改善；同尺寸最终8×8为170–226 cycles。F5右图baseline却写16.48，与Table I及正文冲突，且caption说Moutputs/s折线/右轴，图内实际只有cycles柱，不能补造曲线或选16.48作基线。左图为各类FPGA资源百分比/输出元素，不是总资源占用同分母相加。均是Vitis HLS 2023.2综合/估算，AMD KV260目标300MHz，16-bit；并非本文展示的真实业务端到端测量。"
+    },
+    {
+      "id": "arxiv-2026-blackwell-study-f2",
+      "source_id": "arxiv-2026-blackwell-study",
+      "figure": "F2",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-blackwell-study-F2.png",
+      "sha256": "16bac60f4ca5a6c8cfd7690a3f0b5d83666b11e6864ffe512cbc70fbdd974ffd",
+      "width": 2928,
+      "height": 1044,
+      "crop_box_pdf_points": [
+        54,
+        70,
+        542,
+        244
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Fig2/§3 B200一CTA/SM×148 SM，名义时钟换算，3或5次进程restart中位。单warp符合bytes/(11+bytes/256)，固定约11 cycles每wait；右每个sub-partition约250，四个合计近1 KiB/cycle/SM；每象限第二warp趋于饱和，窄.x4×8受issue限。灰圈为其它3款，1–8 warp格各在B200 0.8%以内。左单位per warp、右aggregate per SM，不能直接视同。"
+    },
+    {
+      "id": "arxiv-2026-blackwell-study-f3",
+      "source_id": "arxiv-2026-blackwell-study",
+      "figure": "F3",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-blackwell-study-F3.png",
+      "sha256": "f3a5919e98318b66aa829f1c8cfce7358914b6931c3753c079c31b727c7a546a",
+      "width": 2934,
+      "height": 1008,
+      "crop_box_pdf_points": [
+        54,
+        74,
+        543,
+        242
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5和Appendix D：B200 M32，按每site/precision单权重hot=1，顶部横轴L2倍数（L2 126.5MiB），不同precision的单copy本已大小不同。b 512MiB读/写flush差分多高于≥1.2×L2的19个循环平台，例外为超L2 BF16 gate-up读flush。c matched site/working-set，白/空心点需按图例；BF16仅测量覆盖范围内插值，越界不提供ratio。重复5次中位数与min-max范围不是跨设备CI。"
+    },
+    {
+      "id": "arxiv-2026-blackwell-study-f4",
+      "source_id": "arxiv-2026-blackwell-study",
+      "figure": "F4",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-blackwell-study-F4.png",
+      "sha256": "6fd867a37ef2072930829d3719d2c2b901e3764872efb52c9f48789be19bfc51",
+      "width": 2934,
+      "height": 1068,
+      "crop_box_pdf_points": [
+        54,
+        70,
+        543,
+        248
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "B200 Llama3.1-8B fixed concurrency，B32左每site相对该site孤立单权重复用时间，实心in-engine profiling，空心leave-one-site-out replay边际，24对中位差3.9%。右B32 NVFP4/BF16 3.19×孤立、2.30×128-GEMM序列、2.21×引擎内GEMM；蓝底后另有GEMM加quant work、profiled step kernel sum、unprofiled request TPOT等不同范围。没有通过图中差值归因；不能把2.21×作为TPOT。"
+    },
+    {
+      "id": "arxiv-2026-blackwell-study-f5",
+      "source_id": "arxiv-2026-blackwell-study",
+      "figure": "F5",
+      "physical_page": 22,
+      "asset": "assets/arxiv-2026-blackwell-study-F5.png",
+      "sha256": "8c6428f36719ac3ffc05e69fb82826eae3491faaac564b1d2599af6bc1fce9b2",
+      "width": 1428,
+      "height": 738,
+      "crop_box_pdf_points": [
+        54,
+        313,
+        292,
+        436
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Appendix B.3 M128 N256长依赖MMA microprobe，2MNK·iters·SMs/t。每prec halving约2倍，MXFP8匹配dense FP8、MXFP4/NVFP4匹配dense FP4；B200审计近公开dense峰值1%内。四BAR差异主要是SM数×clock，GB300较B200约8.7%，非每SM/每clock新MMA率变化。没有内存、epilogue和服务全部成本；不能据算力柱推完整模型加速。"
+    },
+    {
+      "id": "arxiv-2026-blackwell-study-f7",
+      "source_id": "arxiv-2026-blackwell-study",
+      "figure": "F7",
+      "physical_page": 26,
+      "asset": "assets/arxiv-2026-blackwell-study-F7.png",
+      "sha256": "095acaad56ac29b975a3fec9a527ba81a0ad439fecf07dc8d65d39ed007637f3",
+      "width": 1422,
+      "height": 726,
+      "crop_box_pdf_points": [
+        306,
+        69,
+        543,
+        190
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Appendix C：全GPU aggregate L2较H100增约2.3–2.6×，HBM约2.2–2.3×，per-SM L1/shared另一尺度不在图中；HBM受各型号配置影响。匹配32-bit probe下B200 L2随SM clock缩放，其他品种为次线性0.44–0.58指数，TB/s不能未经控制归因为die/host差异；标称时钟各设备区间有交叠。L2与HBM是不同访问层而非独立可加资源。"
+    },
+    {
+      "id": "arxiv-2026-blackwell-study-f8",
+      "source_id": "arxiv-2026-blackwell-study",
+      "figure": "F8",
+      "physical_page": 47,
+      "asset": "assets/arxiv-2026-blackwell-study-F8.png",
+      "sha256": "8b1666a1dbaa6c1ccc35139246dc8e6284e688b0e1323651fd915f19a1369e09",
+      "width": 1422,
+      "height": 720,
+      "crop_box_pdf_points": [
+        306,
+        453,
+        543,
+        573
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Appendix H.1 cudaMemcpy测量local约211/194 GB/s、remote约126/124（图读数），kernel-streaming对照211/194 vs126/122。双向是同时读写合成量，不能作为单向吞吐。local/remote约1.7×；随机cold-line load latency另在Table54相对于同probe HBM为2.2/3.0倍。C2C读211 GB/s约自身HBM 7TB/s的3%。"
+    },
+    {
+      "id": "arxiv-2026-blackwell-study-f9",
+      "source_id": "arxiv-2026-blackwell-study",
+      "figure": "F9",
+      "physical_page": 50,
+      "asset": "assets/arxiv-2026-blackwell-study-F9.png",
+      "sha256": "4b6ac502e8cf5d43a80fceff8ac1af6cf5018ba8a2d3055451d7dc892ceda797",
+      "width": 1428,
+      "height": 1080,
+      "crop_box_pdf_points": [
+        54,
+        260,
+        292,
+        440
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§H.2 17 nodes×4 GPU，32GiB消息，末点68（18节点中1 host故障）。all-reduce busbw=algbw×2(n−1)/n；同runs下图算法带宽454–488 GB/s近乎稳定，busbw增长主要归一化因子。上图all-gather/RS/A2A到64，末68波谷F12展开。虚线928.2是rack-acceptance参考，不是链路物理峰值。"
+    },
+    {
+      "id": "arxiv-2026-blackwell-study-f10",
+      "source_id": "arxiv-2026-blackwell-study",
+      "figure": "F10",
+      "physical_page": 50,
+      "asset": "assets/arxiv-2026-blackwell-study-F10.png",
+      "sha256": "755db248735284f3178f12a38870ab822a620a842b94bc763a9304c52564c5f5",
+      "width": 1422,
+      "height": 702,
+      "crop_box_pdf_points": [
+        306,
+        260,
+        543,
+        377
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§H.2 同节点及binary，仅移除ComputeDomain使跨节点流量走4-rail IB；32GiB。all-reduce和A2A IB达到线速附近（algbw约193/200 GB/s、A2A约97% wire），对应2.5×与8.0×差距。AG/RS用层级调度未达wire，3.5×/3.6×混合fabric与软件影响。图用busbw，IB物理line rate是另一个口径，不能直接比较。"
+    },
+    {
+      "id": "arxiv-2026-blackwell-study-f11",
+      "source_id": "arxiv-2026-blackwell-study",
+      "figure": "F11",
+      "physical_page": 51,
+      "asset": "assets/arxiv-2026-blackwell-study-F11.png",
+      "sha256": "ce3b438fc2a27f59b962a443047cef777f7cedc3426ab51d082e2633b1291800",
+      "width": 1428,
+      "height": 750,
+      "crop_box_pdf_points": [
+        54,
+        69,
+        292,
+        194
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§H.2 同集群2026年5月64节点运维扫点导入（NCCL2.28.9、12 IB rails，Table9）；本研究仅用8/12 rails两节点复核两个点，不能称完整512GPU新实验。NVLS/NVLSTree超过2节点降至Ring约389GB/s；CollNet每点择优Direct/Chain，在≥4节点546–606（比Ring高40–56%），仍低于单节点in-switch与GB200 NVL72参考。跨部署、host、rail条件不同。"
+    },
+    {
+      "id": "arxiv-2026-blackwell-study-f12",
+      "source_id": "arxiv-2026-blackwell-study",
+      "figure": "F12",
+      "physical_page": 52,
+      "asset": "assets/arxiv-2026-blackwell-study-F12.png",
+      "sha256": "ceb31d9e9869356f1ac9f988ba98832144030016b6006d280aa707ee72083cb6",
+      "width": 1422,
+      "height": 744,
+      "crop_box_pdf_points": [
+        306,
+        69,
+        543,
+        193
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§H.2 相邻11≈12、13≈14，同一部署64等节点数非单调；channel layout诊断deep/healthy均32-channel最小跳环，作者排除单纯拓扑及prime-rank解释，但per-rank-count protocol/chunk tuning原因仍待查。all-reduce NVLS每点不受影响（12节点亦936 GB/s）。图纵轴busbw、4GPU/node，32GiB，不可单从分段颜色断定因果。"
+    },
+    {
+      "id": "arxiv-2026-blackwell-study-f13",
+      "source_id": "arxiv-2026-blackwell-study",
+      "figure": "F13",
+      "physical_page": 52,
+      "asset": "assets/arxiv-2026-blackwell-study-F13.png",
+      "sha256": "9cb39a9483461fab11fde607247f06f728336d18b4cb5ff6a03a842a63062525",
+      "width": 1422,
+      "height": 738,
+      "crop_box_pdf_points": [
+        306,
+        312,
+        543,
+        435
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§H.2 单multicast object跨整个communicator，8 ranks约727，渐近746GB/s，接近单node B200 NVLS primitive725。F9 NCCL跨多个对象channel parallelism，68 ranks约926，且F9为collective busbw；并非同单对象原语的容量反例。log2 rank轴末点实际68。"
+    },
+    {
+      "id": "arxiv-2026-blackwell-study-f14",
+      "source_id": "arxiv-2026-blackwell-study",
+      "figure": "F14",
+      "physical_page": 53,
+      "asset": "assets/arxiv-2026-blackwell-study-F14.png",
+      "sha256": "a2a74a6cd58e94885a8cf969c83cc8ee62a230cf37ae27a1f5187c33780375f6",
+      "width": 1428,
+      "height": 696,
+      "crop_box_pdf_points": [
+        54,
+        69,
+        292,
+        185
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§H.2 32GiB强制NCCL_ALGO，Ring 696≈695GB/s、Tree 540/601，NVLS 841/925。+21%与+33%均为各规模NVLS相对Ring，非68相对8的扩展倍率。NCCL2.29.2 NVLSTree这几操作无法强制（ncclInvalidUsage），未画不代表零。限同NVL72 domain，不外推x86 IB；F11反例。"
     }
   ],
   "sources": {
@@ -16927,6 +17155,23 @@
       "bytes": 223496,
       "sha256": "d59122d1653b1e9574cf72eb7de28b11b7039dc79db091706c82c84ac119880d",
       "license_evidence": "Exact arXiv v1 abstract page CC BY 4.0; five figures including captions reviewed, no separate third-party figure attribution or license exception. F5 literal chart differs from same PDF caption and Table I; source preserved with explanatory caution.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-blackwell-study": {
+      "title": "Dissecting NVIDIA Blackwell: Tensor Memory And The Limits Of Isolated Kernel Benchmarks",
+      "authors": [
+        "Yunwei Li",
+        "Zhongzhu Zhou",
+        "Zhaofu Li"
+      ],
+      "version": "arXiv 2612.19167v1",
+      "doi": "10.48550/arXiv.2612.19167",
+      "url": "https://arxiv.org/pdf/2612.19167v1",
+      "bytes": 680873,
+      "sha256": "c8b6329732fa4ff9ff0b95c24cad93417ab6b4de3b231107bf658d6b6477ac90",
+      "license_evidence": "Exact arXiv v1 abstract page explicitly CC BY 4.0; fourteen original author-drawn figures and their captions reviewed. F11 is an original analysis plot of imported historical operational sweeps plus direct two-node reproduction, not an independently rerun full 512-GPU experiment. Provenance retained.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

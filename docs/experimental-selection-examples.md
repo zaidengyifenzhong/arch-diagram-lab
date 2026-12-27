@@ -309,3 +309,15 @@
 | Unison F10：rollout重启和训练停顿事件对照 | 共享事件时间轴，上面状态下面事件指标，注明stop至join时间与join单次stall，避免将恢复总时长误作同步时间。 | [Unison F10](experimental-specialized-performance.md#unison-f10) |
 | Unison F11：相同种子训练奖励及不同种子对照 | 训练质量用step而非wall-time作横轴，说明平滑窗口并区分相同seed与seed敏感性；需额外重复才能证明更广泛统计等价。 | [Unison F11](experimental-specialized-performance.md#unison-f11) |
 | LUTRAM F5：每输出元素的资源开销和周期消融 | 逐步消融须在图、表、正文一致地写输出元素数及最坏/最好周期。资源百分比与资源百分比每output分别标记，发现冲突直接指出而不自行修图。 | [LUTRAM F5](experimental-specialized-performance.md#lutram-f5) |
+| Blackwell F2：TMEM单warp与SM带宽层次 | 先画占用量扫描，再画并行度扫描验证层级上限；实虚线load/store、灰参考模型与实测点明确区分，写单位及warp/SM分母。 | [BlackwellStudy F2](experimental-specialized-performance.md#blackwellstudy-f2) |
+| Blackwell F3：热缓存偏差、flush方法与匹配工作集 | 三种证据分别分面并在轴上给物理MiB和L2比例，标出原始热基线及matched denominator，不将差分冷却等同实际负载。 | [BlackwellStudy F3](experimental-specialized-performance.md#blackwellstudy-f3) |
+| Blackwell F4：局部GEMM比值和完整服务步骤的测量边界 | 分区描绘从微基准到应用的不同计时范围，跨边界用背景/空隙隔开，不强行合成瀑布分解；对应绝对值见Appendix D。 | [BlackwellStudy F4](experimental-specialized-performance.md#blackwellstudy-f4) |
+| Blackwell F5：精度阶梯的原生tensor-core峰值 | 按精度与芯片并列绝对TFLOPS/TOPS，注明dense及native probe条件、每SM归一化另作比较，不把理论倍率与端到端吞吐混用。 | [BlackwellStudy F5](experimental-specialized-performance.md#blackwellstudy-f5) |
+| Blackwell F7：L2与HBM共享层吞吐对照 | 并列绝对单位的层级带宽，跨代共享图例，注明时钟、访问层和跨设备误差；不可因柱高排序直接断言工艺原因。 | [BlackwellStudy F7](experimental-specialized-performance.md#blackwellstudy-f7) |
+| Blackwell F8：Grace C2C方向与NUMA距离对照 | 按方向分组local/remote且明确双向聚合定义；延迟另用不同指标呈现，不以带宽像素推单请求延迟。 | [BlackwellStudy F8](experimental-network-interconnect.md#blackwellstudy-f8) |
+| Blackwell F9：rack-scale总线与算法带宽对读 | 同一横轴上下分离换算前后的带宽，注明换算式、末端真实GPU数、不同collective数据缺失和参考线出处。 | [BlackwellStudy F9](experimental-network-interconnect.md#blackwellstudy-f9) |
+| Blackwell F10：同节点NVLink与InfiniBand控制变量对照 | 控制变量图成对固定节点、程序、消息大小，倍率标同一操作内；给相同运行的wire利用率另作解释而不是把每项差异全归硬件。 | [BlackwellStudy F10](experimental-network-interconnect.md#blackwellstudy-f10) |
+| Blackwell F11：无多节点NVLink域的扩展反例 | 扩展反例明确实测与导入来源、已复核点、固定消息32GiB和各点算法选择；将另一部署水平参照线标明非同配置。 | [BlackwellStudy F11](experimental-network-interconnect.md#blackwellstudy-f11) |
+| Blackwell F12：节点规模的离散带宽平台与未解因果 | 非单调异常逐节点采样而非只画2的幂；颜色仅表示观察分组，把反例和待验证原因写清。 | [BlackwellStudy F12](experimental-network-interconnect.md#blackwellstudy-f12) |
+| Blackwell F13：单个multicast对象的原语聚合带宽上限 | 单原语扩展曲线标明对象数和聚合边界，以渐近参考表达饱和；和多channel框架比较时单独标单位和层级。 | [BlackwellStudy F13](experimental-network-interconnect.md#blackwellstudy-f13) |
+| Blackwell F14：同机架强制NCCL算法的两规模对照 | 比较算法的成对尺度用同组参考与绝对柱值，空缺解释为未能执行而非性能零，标代码版本与强制配置。 | [BlackwellStudy F14](experimental-network-interconnect.md#blackwellstudy-f14) |

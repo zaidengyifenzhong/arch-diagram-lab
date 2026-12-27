@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**131篇 / 543个非实验图示条目（540个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**132篇 / 545个非实验图示条目（542个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -707,3 +707,8 @@ CPU/GPU处理器与执行构件 · VR-Pipe GPU固定功能图形流水线 · 6�
 专用加速器与可重构/存内计算平台 · FPGA脉动阵列的矩阵分块、LUTRAM移位寄存器供给与HLS资源配置 · 4张
 
 [![4×4 A/B矩阵与两种A行tile、B列tile的示例配对](assets/arxiv-2026-lutram-F1-3798523763f46c19.png)](papers/arxiv-2026-lutram.md#f1)
+
+## [BlackwellStudy](papers/arxiv-2026-blackwell-study.md)
+CPU/GPU处理器与执行构件 · Blackwell GPU tensor memory、GEMM epilogue、缓存复用与多GPU互连的分层微基准评估 · 2张
+
+[![TMEM accumulator经tcgen05.ld加载至registers conversion，直写或经SMEM/TMA写global](assets/arxiv-2026-blackwell-study-F1-7e56994aba0d3faa.png)](papers/arxiv-2026-blackwell-study.md#f1)

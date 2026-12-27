@@ -12388,6 +12388,54 @@
       "alt_text": "AXI连接两条输入burst read、A/B local memory、tile并行脉动阵列、C缓冲及burst write",
       "source_note": "§IV末：AXI及burst read/write连接处理系统和可编程逻辑；A/B读入局部存储，乘法块按tile执行并行，C经局部存储写回；叠层表示TILE FACTOR次并行执行的计算块，不是3D物理堆叠，顶底色格说明线性/二维表示转换而非测得带宽。图未展示精确PE数、端口数量或管理时序。",
       "paper_notice": "精确版本5张编号图：F1–F4为架构机制，F5为HLS估算及资源/延迟实验轨。F5(b)图中baseline标16.48 cycles/output，而正文和Table I的279/64≈4.36不一致；图注称有throughput折线/右轴，原图未见。忠实保留两处不一致；未擅改或复现实验。"
+    },
+    {
+      "id": "arxiv-2026-blackwell-study-F1-7e56994aba0d3faa",
+      "asset": "assets/arxiv-2026-blackwell-study-F1-7e56994aba0d3faa.png",
+      "paper_id": "arxiv-2026-blackwell-study",
+      "paper_short": "BlackwellStudy",
+      "paper_title": "Dissecting NVIDIA Blackwell: Tensor Memory And The Limits Of Isolated Kernel Benchmarks",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "TMEM到全局内存的两种epilogue路径",
+      "category": "非实验图",
+      "pdf_page": 1,
+      "width": 1422,
+      "height": 738,
+      "source_url": "https://arxiv.org/pdf/2612.19167v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.19167v1#page=1",
+      "source_version": "arXiv 2612.19167v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Yunwei Li、Zhongzhu Zhou、Zhaofu Li. Dissecting NVIDIA Blackwell: Tensor Memory And The Limits Of Isolated Kernel Benchmarks. arXiv 2612.19167v1. DOI: https://doi.org/10.48550/arXiv.2612.19167. Source: https://arxiv.org/pdf/2612.19167v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.19167v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "TMEM accumulator经tcgen05.ld加载至registers conversion，直写或经SMEM/TMA写global",
+      "source_note": "图1与§3–4：两支共享TMEM→tcgen05.ld→registers；寄存器转换后可st.global直接写，或先存SMEM再TMA store。没有TMEM直接到global的路径；staging改变store半段而非共同load段。图不是测量时序，不能从箭长判定3/4的相对速度。",
+      "paper_notice": "精确版本14张编号图：F1/F6为非实验程序与硬件路径；F2–F5、F7–F14为实验。图11包含同集群历史运维扫点的导入数据（作者的绘图与两节点复核并非从头复跑512 GPU），需区别同一篇论文的直接测量。样本外预印本；本图库未复现。"
+    },
+    {
+      "id": "arxiv-2026-blackwell-study-F6-c7e767f8e2213951",
+      "asset": "assets/arxiv-2026-blackwell-study-F6-c7e767f8e2213951.png",
+      "paper_id": "arxiv-2026-blackwell-study",
+      "paper_short": "BlackwellStudy",
+      "paper_title": "Dissecting NVIDIA Blackwell: Tensor Memory And The Limits Of Isolated Kernel Benchmarks",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "原生tensor-core计算与累加器程序模型图",
+      "category": "非实验图",
+      "pdf_page": 22,
+      "width": 1422,
+      "height": 1098,
+      "source_url": "https://arxiv.org/pdf/2612.19167v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.19167v1#page=22",
+      "source_version": "arXiv 2612.19167v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 6 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Yunwei Li、Zhongzhu Zhou、Zhaofu Li. Dissecting NVIDIA Blackwell: Tensor Memory And The Limits Of Isolated Kernel Benchmarks. arXiv 2612.19167v1. DOI: https://doi.org/10.48550/arXiv.2612.19167. Source: https://arxiv.org/pdf/2612.19167v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.19167v1. Complete Figure 6 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "shared mem A/B到tcgen05.mma、TMEM accumulator D、ld→registers、epilogue，TMEM A虚线可选",
+      "source_note": "Appendix B.3：A可备选来自TMEM，B留SMEM。tcgen05.mma将累加器归于TMEM D；处理完再tcgen05.ld至寄存器后epilogue/store，F1细化最后一段。与Hopper寄存器累加器程序模型不同；方盒仅为模型路径，未画物理线宽、bank拓扑或循环数。",
+      "paper_notice": "精确版本14张编号图：F1/F6为非实验程序与硬件路径；F2–F5、F7–F14为实验。图11包含同集群历史运维扫点的导入数据（作者的绘图与两节点复核并非从头复跑512 GPU），需区别同一篇论文的直接测量。样本外预印本；本图库未复现。"
     }
   ],
   "paper_objects": [
@@ -13045,6 +13093,11 @@
       "paper_id": "arxiv-2026-lutram",
       "object_group": "专用加速器与可重构/存内计算平台",
       "specific_object": "FPGA脉动阵列的矩阵分块、LUTRAM移位寄存器供给与HLS资源配置"
+    },
+    {
+      "paper_id": "arxiv-2026-blackwell-study",
+      "object_group": "CPU/GPU处理器与执行构件",
+      "specific_object": "Blackwell GPU tensor memory、GEMM epilogue、缓存复用与多GPU互连的分层微基准评估"
     }
   ],
   "reading_guides": [
@@ -18158,7 +18211,31 @@
           "url": "https://arxiv.org/pdf/2612.33878v1#page=3"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-blackwell-study",
+      "primary_object": "CPU/GPU处理器与执行构件",
+      "specific_object": "Blackwell GPU tensor memory、GEMM epilogue、缓存复用与多GPU互连的分层微基准评估",
+      "conditional_design_advice": "硬件表征论文需要把指令级路径、局部瓶颈与系统时序边界先分开画，再采用对应的微基准和工作负载逐层校验。带宽上限不等价单GEMM或端到端加速；同名指标的算法/总线归一化和不同host配置应明确。",
+      "this_paper_figure_sequence": "F1 epilogue两支路径 → F2 TMEM warp到SM → F3 权重复用 → F4 kernel与serving时域 → F5原生计算峰值 → F6完整程序路径 → F7 L2/HBM → F8 NUMA → F9–F14 rack互连、跨fabric和算法分解。",
+      "source_ambiguity_or_scope": "精确版本14张编号图：F1/F6为非实验程序与硬件路径；F2–F5、F7–F14为实验。图11包含同集群历史运维扫点的导入数据（作者的绘图与两节点复核并非从头复跑512 GPU），需区别同一篇论文的直接测量。样本外预印本；本图库未复现。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            1
+          ],
+          "url": "https://arxiv.org/pdf/2612.19167v1#page=1"
+        },
+        {
+          "figure_id": "F6",
+          "pdf_pages": [
+            22
+          ],
+          "url": "https://arxiv.org/pdf/2612.19167v1#page=22"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录131篇论文的543个非实验图示条目（540个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM 共85篇／311条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录132篇论文的545个非实验图示条目（542个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy 共86篇／313条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

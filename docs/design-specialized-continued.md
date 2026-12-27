@@ -729,3 +729,40 @@ F1是算法块的逻辑划分，F2/F3解释本地存储结构，F4补完整AXI�
 **选图建议：** 系统级图保留主机到逻辑接口与数据返程，分别画局部存储和计算块；用旁注表示并行实例数或省略阵列内部。
 
 </details>
+
+<a id="case-blackwell-study"></a>
+## 158. Blackwell：先画数据路径，再判断微基准能否解释真实推理
+
+F1和F6各自解释输出epilogue与完整tensor-core程序路径。论文其余[12张数据原图](../experimental/credits-arxiv-2026-blackwell-study.md)从单warp、SM、GEMM复用、真实 serving 到rack互连分层观察。读者先辨目标硬件与计量层级，再核对吞吐、绝对延迟和归一化速度。
+
+### F1：TMEM到全局内存的两种epilogue路径
+
+[![TMEM accumulator经tcgen05.ld加载至registers conversion，直写或经SMEM/TMA写global](../gallery/assets/arxiv-2026-blackwell-study-F1-7e56994aba0d3faa.png)](../gallery/papers/arxiv-2026-blackwell-study.md#f1)
+
+*样本外原图 · BlackwellStudy · 物理 p1 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-blackwell-study.md#f1) · [原文](https://arxiv.org/pdf/2612.19167v1#page=1)*
+
+**先看图：** staged store是否可以绕过registers直接从TMEM进入SMEM？
+
+<details><summary>核对答案与画法</summary>
+
+图1与§3–4：两支共享TMEM→tcgen05.ld→registers；寄存器转换后可st.global直接写，或先存SMEM再TMA store。没有TMEM直接到global的路径；staging改变store半段而非共同load段。图不是测量时序，不能从箭长判定3/4的相对速度。
+
+**选图建议：** 用共同前缀与明确分岔表示优化只修改哪段路径，以不同线色标分类并用章节号指向独立评估。
+
+</details>
+
+### F6：原生tensor-core计算与累加器程序模型图
+
+[![shared mem A/B到tcgen05.mma、TMEM accumulator D、ld→registers、epilogue，TMEM A虚线可选](../gallery/assets/arxiv-2026-blackwell-study-F6-c7e767f8e2213951.png)](../gallery/papers/arxiv-2026-blackwell-study.md#f6)
+
+*样本外原图 · BlackwellStudy · 物理 p22 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-blackwell-study.md#f6) · [原文](https://arxiv.org/pdf/2612.19167v1#page=22)*
+
+**先看图：** A与B都可从TMEM读取？F1的位置属于计算前还是后？
+
+<details><summary>核对答案与画法</summary>
+
+Appendix B.3：A可备选来自TMEM，B留SMEM。tcgen05.mma将累加器归于TMEM D；处理完再tcgen05.ld至寄存器后epilogue/store，F1细化最后一段。与Hopper寄存器累加器程序模型不同；方盒仅为模型路径，未画物理线宽、bank拓扑或循环数。
+
+**选图建议：** 为原生指令模型按operand、compute、accumulator、drain分层，实线必经、虚线可选；与输出路径图通过相同术语对读。
+
+</details>

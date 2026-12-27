@@ -273,3 +273,136 @@
 **数据 → 画法：** 分别画队列和在途请求的绝对计数，共用时间单位并标观测范围；并行度上限、实际占用和吞吐另明示。 同源对读 [F2 模型总览](../gallery/papers/arxiv-2026-naviq.md#f2)、[F3 RTL接入](../gallery/papers/arxiv-2026-naviq.md#f3)、[F4 逻辑配置](../gallery/papers/arxiv-2026-naviq.md#f4)。
 
 </details>
+
+<a id="blackwellstudy-f8"></a>
+## 原图卡：Blackwell F8：Grace C2C方向与NUMA距离对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GB300 local/remote socket H2D、D2H、bidirectional三种绝对copy带宽柱](../experimental/assets/arxiv-2026-blackwell-study-F8.png)](../experimental/assets/arxiv-2026-blackwell-study-F8.png)
+
+**F8，物理 p47，arXiv 2612.19167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-blackwell-study.md#blackwellstudy-f8) · [原文](https://arxiv.org/pdf/2612.19167v1#page=47)。
+
+**先看图：** 双向柱是否可以当成任一方向的单向链路峰值？
+
+<details><summary>核对答案与选图建议</summary>
+
+Appendix H.1 cudaMemcpy测量local约211/194 GB/s、remote约126/124（图读数），kernel-streaming对照211/194 vs126/122。双向是同时读写合成量，不能作为单向吞吐。local/remote约1.7×；随机cold-line load latency另在Table54相对于同probe HBM为2.2/3.0倍。C2C读211 GB/s约自身HBM 7TB/s的3%。
+
+**数据 → 画法：** 按方向分组local/remote且明确双向聚合定义；延迟另用不同指标呈现，不以带宽像素推单请求延迟。 对读 [机制图](design-specialized-continued.md#case-blackwell-study)。
+
+</details>
+
+<a id="blackwellstudy-f9"></a>
+## 原图卡：Blackwell F9：rack-scale总线与算法带宽对读
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GB200 NVL72 上busbw多种collective，下同一all-reduce的algbw；log2 GPU数](../experimental/assets/arxiv-2026-blackwell-study-F9.png)](../experimental/assets/arxiv-2026-blackwell-study-F9.png)
+
+**F9，物理 p50，arXiv 2612.19167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-blackwell-study.md#blackwellstudy-f9) · [原文](https://arxiv.org/pdf/2612.19167v1#page=50)。
+
+**先看图：** 上图all-reduce从681升至933 GB/s是否说明每GPU实际payload速率同步提高？
+
+<details><summary>核对答案与选图建议</summary>
+
+§H.2 17 nodes×4 GPU，32GiB消息，末点68（18节点中1 host故障）。all-reduce busbw=algbw×2(n−1)/n；同runs下图算法带宽454–488 GB/s近乎稳定，busbw增长主要归一化因子。上图all-gather/RS/A2A到64，末68波谷F12展开。虚线928.2是rack-acceptance参考，不是链路物理峰值。
+
+**数据 → 画法：** 同一横轴上下分离换算前后的带宽，注明换算式、末端真实GPU数、不同collective数据缺失和参考线出处。 对读 [机制图](design-specialized-continued.md#case-blackwell-study)。
+
+</details>
+
+<a id="blackwellstudy-f10"></a>
+## 原图卡：Blackwell F10：同节点NVLink与InfiniBand控制变量对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GB200同8GPU/2node各collective的NVLink与IB busbw成对柱和倍率](../experimental/assets/arxiv-2026-blackwell-study-F10.png)](../experimental/assets/arxiv-2026-blackwell-study-F10.png)
+
+**F10，物理 p50，arXiv 2612.19167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-blackwell-study.md#blackwellstudy-f10) · [原文](https://arxiv.org/pdf/2612.19167v1#page=50)。
+
+**先看图：** 3.5×/3.6×差距可否全部归于物理链路？
+
+<details><summary>核对答案与选图建议</summary>
+
+§H.2 同节点及binary，仅移除ComputeDomain使跨节点流量走4-rail IB；32GiB。all-reduce和A2A IB达到线速附近（algbw约193/200 GB/s、A2A约97% wire），对应2.5×与8.0×差距。AG/RS用层级调度未达wire，3.5×/3.6×混合fabric与软件影响。图用busbw，IB物理line rate是另一个口径，不能直接比较。
+
+**数据 → 画法：** 控制变量图成对固定节点、程序、消息大小，倍率标同一操作内；给相同运行的wire利用率另作解释而不是把每项差异全归硬件。 对读 [机制图](design-specialized-continued.md#case-blackwell-study)。
+
+</details>
+
+<a id="blackwellstudy-f11"></a>
+## 原图卡：Blackwell F11：无多节点NVLink域的扩展反例
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![x86 B200 NDR-400 IB 8GPU/node，NVLS/NVLSTree、CollNet SHARP及Ring的8–512 GPU busbw](../experimental/assets/arxiv-2026-blackwell-study-F11.png)](../experimental/assets/arxiv-2026-blackwell-study-F11.png)
+
+**F11，物理 p51，arXiv 2612.19167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-blackwell-study.md#blackwellstudy-f11) · [原文](https://arxiv.org/pdf/2612.19167v1#page=51)。
+
+**先看图：** 512 GPU点是否是作者这次从8到512全部复跑？
+
+<details><summary>核对答案与选图建议</summary>
+
+§H.2 同集群2026年5月64节点运维扫点导入（NCCL2.28.9、12 IB rails，Table9）；本研究仅用8/12 rails两节点复核两个点，不能称完整512GPU新实验。NVLS/NVLSTree超过2节点降至Ring约389GB/s；CollNet每点择优Direct/Chain，在≥4节点546–606（比Ring高40–56%），仍低于单节点in-switch与GB200 NVL72参考。跨部署、host、rail条件不同。
+
+**数据 → 画法：** 扩展反例明确实测与导入来源、已复核点、固定消息32GiB和各点算法选择；将另一部署水平参照线标明非同配置。 对读 [机制图](design-specialized-continued.md#case-blackwell-study)。
+
+</details>
+
+<a id="blackwellstudy-f12"></a>
+## 原图卡：Blackwell F12：节点规模的离散带宽平台与未解因果
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![11–17节点all-gather/A2A按healthy/mild/deep背景三平台折线](../experimental/assets/arxiv-2026-blackwell-study-F12.png)](../experimental/assets/arxiv-2026-blackwell-study-F12.png)
+
+**F12，物理 p52，arXiv 2612.19167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-blackwell-study.md#blackwellstudy-f12) · [原文](https://arxiv.org/pdf/2612.19167v1#page=52)。
+
+**先看图：** 阴影三平台能否证明IB拓扑或prime-rank就是性能下降根因？
+
+<details><summary>核对答案与选图建议</summary>
+
+§H.2 相邻11≈12、13≈14，同一部署64等节点数非单调；channel layout诊断deep/healthy均32-channel最小跳环，作者排除单纯拓扑及prime-rank解释，但per-rank-count protocol/chunk tuning原因仍待查。all-reduce NVLS每点不受影响（12节点亦936 GB/s）。图纵轴busbw、4GPU/node，32GiB，不可单从分段颜色断定因果。
+
+**数据 → 画法：** 非单调异常逐节点采样而非只画2的幂；颜色仅表示观察分组，把反例和待验证原因写清。 对读 [机制图](design-specialized-continued.md#case-blackwell-study)。
+
+</details>
+
+<a id="blackwellstudy-f13"></a>
+## 原图卡：Blackwell F13：单个multicast对象的原语聚合带宽上限
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GB200 NVL72跨节点4到68 ranks的multimem.ld reduce aggregate曲线、746渐近线](../experimental/assets/arxiv-2026-blackwell-study-F13.png)](../experimental/assets/arxiv-2026-blackwell-study-F13.png)
+
+**F13，物理 p52，arXiv 2612.19167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-blackwell-study.md#blackwellstudy-f13) · [原文](https://arxiv.org/pdf/2612.19167v1#page=52)。
+
+**先看图：** 为什么上限约746GB/s，而F9 NCCL NVLS能高于900GB/s？
+
+<details><summary>核对答案与选图建议</summary>
+
+§H.2 单multicast object跨整个communicator，8 ranks约727，渐近746GB/s，接近单node B200 NVLS primitive725。F9 NCCL跨多个对象channel parallelism，68 ranks约926，且F9为collective busbw；并非同单对象原语的容量反例。log2 rank轴末点实际68。
+
+**数据 → 画法：** 单原语扩展曲线标明对象数和聚合边界，以渐近参考表达饱和；和多channel框架比较时单独标单位和层级。 对读 [机制图](design-specialized-continued.md#case-blackwell-study)。
+
+</details>
+
+<a id="blackwellstudy-f14"></a>
+## 原图卡：Blackwell F14：同机架强制NCCL算法的两规模对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GB200 NVL72 8和68 GPU各Ring Tree NVLS all-reduce busbw，NVLS相对Ring增幅](../experimental/assets/arxiv-2026-blackwell-study-F14.png)](../experimental/assets/arxiv-2026-blackwell-study-F14.png)
+
+**F14，物理 p53，arXiv 2612.19167v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-blackwell-study.md#blackwellstudy-f14) · [原文](https://arxiv.org/pdf/2612.19167v1#page=53)。
+
+**先看图：** +21%和+33%是相对8GPU自身还是该规模同组Ring？
+
+<details><summary>核对答案与选图建议</summary>
+
+§H.2 32GiB强制NCCL_ALGO，Ring 696≈695GB/s、Tree 540/601，NVLS 841/925。+21%与+33%均为各规模NVLS相对Ring，非68相对8的扩展倍率。NCCL2.29.2 NVLSTree这几操作无法强制（ncclInvalidUsage），未画不代表零。限同NVL72 domain，不外推x86 IB；F11反例。
+
+**数据 → 画法：** 比较算法的成对尺度用同组参考与绝对柱值，空缺解释为未能执行而非性能零，标代码版本与强制配置。 对读 [机制图](design-specialized-continued.md#case-blackwell-study)。
+
+</details>
