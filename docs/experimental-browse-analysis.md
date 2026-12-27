@@ -11,6 +11,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **Decompresso F10：段、tile 与 block 的 slot 超界分布**<br>[<img src="../experimental/assets/arxiv-2026-decompresso-F10.png" alt="实际压缩尺寸除以分配 slot 的箱线图及 y=1 虚线" width="260">](../experimental/assets/arxiv-2026-decompresso-F10.png)<br>[读法](experimental-system-performance-continued.md#decompresso-f10) · [署名](../experimental/credits-arxiv-2026-decompresso.md#decompresso-f10) | 用同一阈值线配多粒度分布；报告真正触发条件的统计单位，不能从分段箱线图反推 launch 概率。 |
 | **SBox：Redis与Lighttpd实际服务吞吐**<br>[<img src="../experimental/assets/arxiv-2026-sbox-F7.png" alt="分面比较四Redis操作和三个HTTP响应大小的千请求每秒" width="260">](../experimental/assets/arxiv-2026-sbox-F7.png)<br>[读法](experimental-system-performance-continued.md#sbox-f7) · [署名](../experimental/credits-arxiv-2026-sbox.md#sbox-f7) | 服务吞吐按任务及大小小倍图、保持统一单位；若需尾延迟或带宽，另画相应真实数据。 |
 | **SBox：文件系统sandbox的相对开销**<br>[<img src="../experimental/assets/arxiv-2026-sbox-F6.png" alt="gzip、curl与untar三任务的百分比对数柱" width="260">](../experimental/assets/arxiv-2026-sbox-F6.png)<br>[读法](experimental-system-performance-continued.md#sbox-f6) · [署名](../experimental/credits-arxiv-2026-sbox.md#sbox-f6) | 对数百分比柱仍保留负载定义以及native分母；开销转换为总时长时加1，比较频繁/稀少拦截场景。 |
 | **SBox：简化用户态内核场景的拦截开销**<br>[<img src="../experimental/assets/arxiv-2026-sbox-F5.png" alt="四函数相对unsandboxed百分比开销的对数分组柱" width="260">](../experimental/assets/arxiv-2026-sbox-F5.png)<br>[读法](experimental-system-performance-continued.md#sbox-f5) · [署名](../experimental/credits-arxiv-2026-sbox.md#sbox-f5) | 当拦截成本跨数量级用log百分比轴，注明基线与排除setup的测量边界；不要用简化组件测试声称整体系统等价。 |

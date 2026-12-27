@@ -13714,6 +13714,82 @@
       "license": "CC-BY-NC-SA-4.0",
       "review": "§VI：CPU Xeon Gold6330 与 GPU RTX4090 oneMKL/cuSOLVER 实测，模拟 INV 由 AMISim 估计延迟/能量；共同求 N+1 个右手项，数字 FP32、模拟 24bit 定点，正文报告数量级 10⁻⁸ 相对误差。N=1024 估计相对 GPU/CPU 吞吐倍率 3.61/12.87，能效3.82/24.35。不能解释成真实模拟芯片基准，亦非墙钟仿真速度。",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    {
+      "id": "arxiv-2026-decompresso-f4",
+      "source_id": "arxiv-2026-decompresso",
+      "figure": "F4",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-decompresso-F4.png",
+      "sha256": "5b2d9f6935e7ba5e8f6e4412da776bbf506bff01bdc9650c0587ee6d67629536",
+      "width": 1212,
+      "height": 522,
+      "crop_box_pdf_points": [
+        72,
+        82,
+        274,
+        169
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4：BF16 和 FP8 的指数 top half 分别为8位和4位；top-3/top-7 编码的位数与 tile、tensor、global 范围的零阶熵参考做对照。这里仅统计上半位，F4 的理想值排除了 seek metadata、packing 和 fragmentation；不能直接当成完整元素或实际内存流量。"
+    },
+    {
+      "id": "arxiv-2026-decompresso-f6",
+      "source_id": "arxiv-2026-decompresso",
+      "figure": "F6",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-decompresso-F6.png",
+      "sha256": "681091b6405858533a2280eedd1372470ea75dbf589657f0bb158cc0cfeaf9e4",
+      "width": 1344,
+      "height": 516,
+      "crop_box_pdf_points": [
+        61,
+        345,
+        285,
+        431
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F6 统计完整值的位数并比较编码器与熵参考，§4 说明 BDI 面向指针/整数、BPC 为 bit-plane、ES 用固定长度编码；BF16 原始16位，FP8 原始8位，不能以同一个16位分母解释 FP8。同一张量类别比较方案，不能从位数直接推出速度、面积或功耗；后续 F11/F16 另证。"
+    },
+    {
+      "id": "arxiv-2026-decompresso-f8",
+      "source_id": "arxiv-2026-decompresso",
+      "figure": "F8",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-decompresso-F8.png",
+      "sha256": "5806eb6ca1bc1c1acc77d81f40efe2db3096f36a991fed1c988e1ddd3324b3ce",
+      "width": 1296,
+      "height": 462,
+      "crop_box_pdf_points": [
+        330,
+        239,
+        546,
+        316
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2–4.3：variable-size(mean) 表示随实际压缩尺寸可利用的均值参考，校准与 MG 按固定 slot 可用容量；正文解释差距对应编译时固定分配与输入变化的代价。O in 的校准近于零并不意味着所有输入完全不可压缩；不显示端到端 speedup。"
+    },
+    {
+      "id": "arxiv-2026-decompresso-f10",
+      "source_id": "arxiv-2026-decompresso",
+      "figure": "F10",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-decompresso-F10.png",
+      "sha256": "ec4ac3a48e87aa48f0abcbc2097b7e59e3a499a568a98831e3e8e51b879ce443",
+      "width": 1248,
+      "height": 540,
+      "crop_box_pdf_points": [
+        70,
+        83,
+        278,
+        173
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3：单位分别 segment、tile、block；仅一个 block 总尺寸超过固定 slot 才触发消费者选择未压缩 slot 变体。图上1为实际尺寸等于分配，不是压缩比1；正文报告72段聊天中 Qwen3-32B 步进0.4%和GLM-5.3 0.6% kernel launch 回退，不是 segment 超界频率。具体箱须/离群点定义未在图注明示。"
     }
   ],
   "sources": {
@@ -16017,6 +16093,25 @@
       "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "license_evidence_url": "https://arxiv.org/abs/2612.22502v1"
+    },
+    "arxiv-2026-decompresso": {
+      "title": "Accelerating Tiled Programs with Lazy Hardware (De)compression",
+      "authors": [
+        "Pranav Dangi",
+        "Supun Kuruppu",
+        "Aritra Bagchi",
+        "Bai Zhenyu",
+        "Tulika Mitra"
+      ],
+      "version": "arXiv:2612.18027v1 (2026-12-11), 15 physical pages",
+      "doi": "10.48550/arXiv.2612.18027",
+      "url": "https://arxiv.org/pdf/2612.18027v1",
+      "bytes": 1161188,
+      "sha256": "0f7ce7ade166300dd074602f31a673d5366c6194226e617570f3a2a542391324",
+      "license_evidence": "Exact arXiv v1 abstract page explicitly declares CC BY 4.0; F4, F6, F8, F10 each inspected, no separate third-party figure attribution or license exception.",
+      "modifications": "Whole F4, F6, F8 and F10 cropped and rasterized 432 dpi, labels/colors intact, exclude overall captions and adjacent text.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
 }

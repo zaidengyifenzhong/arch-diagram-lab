@@ -269,3 +269,7 @@
 | AMISim F6：精度与仿真耗时四面板 | 模型校验用 parity、扫参热图、仿真速度图分别回答一致性、误差覆盖与运行成本；注明每面板颜色、样本和统计量。 | [AMISim F6](experimental-simulator-validation.md#amisim-f6) |
 | AMISim F7：闭环收敛校验与误差分布 | 将连续时间 parity 与误差概率直方图分面，明确参考解、阈值和样本条件。 | [AMISim F7](experimental-simulator-validation.md#amisim-f7) |
 | AMISim F8：等效吞吐与能效 | 同一负载的等效吞吐和能效分面共享规模轴；用图注或线型明示实测与模型估计。 | [AMISim F8](experimental-simulator-validation.md#amisim-f8) |
+| Decompresso F4：压缩编码的保留位数与熵界 | 不同浮点格式按面板区分位宽，用柱表示实际方案统计、线表示熵参考，注明理想参考与元数据边界。 | [Decompresso F4](experimental-system-performance-continued.md#decompresso-f4) |
+| Decompresso F6：各编码的总保留位数 | 多类输入统一单位但标出不同原始位宽；熵参考用线，编码方案用分组柱，避免把压缩后位数当吞吐。 | [Decompresso F6](experimental-system-performance-continued.md#decompresso-f6) |
+| Decompresso F8：动态编码可释放的 L1 份额 | 固定容量方案用成对/分组柱、理想可变分配用参考线，纵轴用释放比例，注明是否可真正静态复用。 | [Decompresso F8](experimental-system-performance-continued.md#decompresso-f8) |
+| Decompresso F10：段、tile 与 block 的 slot 超界分布 | 用同一阈值线配多粒度分布；报告真正触发条件的统计单位，不能从分段箱线图反推 launch 概率。 | [Decompresso F10](experimental-system-performance-continued.md#decompresso-f10) |

@@ -203,3 +203,104 @@ F3 对比的是资源归属：异构两设备分别按峰值计算或带宽配�
 **选图建议：** 以满波、欠填和残尾三种离散结构解释何时选择并行策略，同时表达恢复占用的附加代价；性能需测量。
 
 </details>
+
+<a id="case-decompresso"></a>
+## 150. Decompresso：把解压位置、压缩的数据布局和硬件微结构分开
+
+样本外预印本。目标多核和本地 SRAM 的层次示意 F1；访问与布局 F2；编译及运行时 F3；位级编码 F5；读写两侧微结构 F7/F9。实验图另见[实验轨](../experimental/credits-arxiv-2026-decompresso.md)。
+
+### F1：目标硬件与解压位置
+
+[![DRAM、核间网络、路由器、本地 L1 SRAM 与矩阵单元上的三种解压位置](../gallery/assets/arxiv-2026-decompresso-F1-2a5885934fa41807.png)](../gallery/papers/arxiv-2026-decompresso.md#f1)
+
+*样本外原图 · Decompresso · 物理 p1 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-decompresso.md#f1) · [原文](https://arxiv.org/pdf/2612.18027v1#page=1)*
+
+**先看图：** 三个编号是同一请求依次经过的三个解压器吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3.3 对比三个候选位置：(1) 内存控制器仅压缩片外流量；(2) L1填充在 DMA 边界解压；(3) 消费者读端解压使 L1 也保留压缩数据。作者此处选择(3)，三种编号不是必经流水级。NoC 示意不是 Wormhole n150 的实物核数。
+
+**选图建议：** 在同一目标硬件抽象标候选插入位置，突出哪些链路或存储仍保留压缩数据。
+
+</details>
+
+### F2：原始与压缩布局对照
+
+[![operand tile 中 segment、record、seek point、压缩数据与原始格式对照](../gallery/assets/arxiv-2026-decompresso-F2-fc5dc85e64bfb5d1.png)](../gallery/papers/arxiv-2026-decompresso.md#f2)
+
+*样本外原图 · Decompresso · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-decompresso.md#f2) · [原文](https://arxiv.org/pdf/2612.18027v1#page=4)*
+
+**先看图：** 图中 seek point 能定位任意一个 record 吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3.1–3.2：segment 是可随机定位的最小程序访问单位，内部 records 以编译期已知的顺序消费；record 大小由消费者访问宽度决定，不单独地址索引。压缩段允许变长，并有 seek metadata；空白区域是重编 tile 的机会，不是实测容量。
+
+**选图建议：** 用同一逻辑数据排列并列前后状态，保留访问箭头、边界与图例；随机定位和顺序读取分开。
+
+</details>
+
+### F3：压缩感知编译与运行时数据流
+
+[![编译期 block shapes 和 descriptors、运行时 DRAM/NoC/L1 解码、编码与 mg_count](../gallery/assets/arxiv-2026-decompresso-F3-35bb3b32776be92d.png)](../gallery/papers/arxiv-2026-decompresso.md#f3)
+
+*样本外原图 · Decompresso · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-decompresso.md#f3) · [原文](https://arxiv.org/pdf/2612.18027v1#page=5)*
+
+**先看图：** 顶部蓝紫块是否是数据在芯片内部逐周期流经的单元？
+
+<details><summary>核对答案与画法</summary>
+
+§4：顶部编译时期调整 tile、生成描述符，下面运行时数据从 DRAM/NoC 到 L1 保持压缩，消费者端解码；mg_count 位于 L1 写入路径，编码在写回时执行，输出可留原始格式。上下两层分别是编译产物与硬件数据，并非一个硬件流水线。
+
+**选图建议：** 用分层边框区分编译期与运行时；描述符向目标解码器的关系单独表示，符号说明原始/压缩数据。
+
+</details>
+
+### F5：压缩格式与元数据
+
+[![可变长 segment、record 及 descriptors 中 dictionary 和 seek table 的位布局](../gallery/assets/arxiv-2026-decompresso-F5-8d2c7ecfdb42a504.png)](../gallery/papers/arxiv-2026-decompresso.md#f5)
+
+*样本外原图 · Decompresso · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-decompresso.md#f5) · [原文](https://arxiv.org/pdf/2612.18027v1#page=6)*
+
+**先看图：** 所有 segment 都必须用压缩记录吗？
+
+<details><summary>核对答案与画法</summary>
+
+§4：top-K 指数用 B=3 位编码，000 保留为逃逸码；记录按 code、原始 bottom half、逃逸值原始 top half 排列。每段由 seek table 保存 plain bit、偏移、长度；如果压缩可能造成解码停顿，段保持未压缩。图中的示意字段与位宽表达格式，不等于 F6 的平均压缩率。
+
+**选图建议：** 布局图应同时给可寻址单位、压缩与逃逸格式、元数据和特殊分支，不将压缩率画成固定常数。
+
+</details>
+
+### F7：消费者侧解码器微结构
+
+[![多个消费者各自 decode lanes 与 FIFO、SRAM banks、descriptor store 和可变窗口解码路径](../gallery/assets/arxiv-2026-decompresso-F7-04bf8ea16119c2e6.png)](../gallery/papers/arxiv-2026-decompresso.md#f7)
+
+*样本外原图 · Decompresso · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-decompresso.md#f7) · [原文](https://arxiv.org/pdf/2612.18027v1#page=7)*
+
+**先看图：** 左侧共享 SRAM 的多条路径和右侧放大框表示几个完整解码器？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1：每个消费者配解码器，读取跨若干 SRAM bank 的流；从 seek point 预取最小可容纳下一 record 的窗口，循环 FIFO 存入连续行；前缀计数定位逃逸 top halves，各 lane 并行出值，按当前 record 的总长度移动窗口。右框是一个 decoder 细节展开，不是额外实例。无停顿依赖编码期检查，F9 给出条件。
+
+**选图建议：** 先画多个消费者和共享 bank，再放大一个解码器，分别标寻址、缓冲和数据路径。
+
+</details>
+
+### F9：生产者侧编码与检查微结构
+
+[![raw bf16 分段、dictionary、code compare、record builder、seg_check 回退和 emitter](../gallery/assets/arxiv-2026-decompresso-F9-3fa26df0fd93e1cc.png)](../gallery/papers/arxiv-2026-decompresso.md#f9)
+
+*样本外原图 · Decompresso · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-decompresso.md#f9) · [原文](https://arxiv.org/pdf/2612.18027v1#page=7)*
+
+**先看图：** seg_check 失败会丢弃这段数据吗？
+
+<details><summary>核对答案与画法</summary>
+
+§4.2：编码器比较 top half 和字典，打包为 code/BH/逃逸 TH；seg_check 重放消费者的读取（包含下一段预取），检查最后一 bit 是否按要求到 FIFO；若检查失败，回卷并以 plain 格式重写该段，仍完整保存数据。只表示机制及条件，不是测得的平均回退率。
+
+**选图建议：** 用重写回边说明失败路径并对应 F7 的速率条件；不能只画正常编码路径。
+
+</details>

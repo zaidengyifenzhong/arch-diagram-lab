@@ -3,7 +3,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按19类研究对象找原图](../catalog/by-object.md) · [按对象看设计精选](../catalog/by-object.md#design-by-object) · [贡献案例](../CONTRIBUTING.md)
 
-先选读者要追踪的对象，再决定框和箭头。两份图册中的 149 个案例、402 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
+先选读者要追踪的对象，再决定框和箭头。两份图册中的 150 个案例、408 张原图卡使用已发布、逐图标注来源与许可的原图；点击图号直接在 GitHub 看图。建议是原创解读，每张保留精确版本与审核记录，不以单图审核代替整篇论文审核。
 
 <a id="browse-design"></a>
 <a id="按问题扫图"></a><!-- legacy heading -->
@@ -52,6 +52,9 @@
 
 | 原图 | 原图 |
 |---|---|
+| **三个编号是同一请求依次经过的三个解压器吗？**<br>[<img src="../gallery/assets/arxiv-2026-decompresso-F1-2a5885934fa41807.png" alt="DRAM、核间网络、路由器、本地 L1 SRAM 与矩阵单元上的三种解压位置" width="240">](../gallery/papers/arxiv-2026-decompresso.md#f1)<br>[F1 · p1 · 完整图与署名](../gallery/papers/arxiv-2026-decompresso.md#f1) · [读法](design-specialized-continued.md#case-decompresso) | 在同一目标硬件抽象标候选插入位置，突出哪些链路或存储仍保留压缩数据。 |
+| **左侧共享 SRAM 的多条路径和右侧放大框表示几个完整解码器？**<br>[<img src="../gallery/assets/arxiv-2026-decompresso-F7-04bf8ea16119c2e6.png" alt="多个消费者各自 decode lanes 与 FIFO、SRAM banks、descriptor store 和可变窗口解码路径" width="240">](../gallery/papers/arxiv-2026-decompresso.md#f7)<br>[F7 · p7 · 完整图与署名](../gallery/papers/arxiv-2026-decompresso.md#f7) · [读法](design-specialized-continued.md#case-decompresso) | 先画多个消费者和共享 bank，再放大一个解码器，分别标寻址、缓冲和数据路径。 |
+| **seg_check 失败会丢弃这段数据吗？**<br>[<img src="../gallery/assets/arxiv-2026-decompresso-F9-3fa26df0fd93e1cc.png" alt="raw bf16 分段、dictionary、code compare、record builder、seg_check 回退和 emitter" width="240">](../gallery/papers/arxiv-2026-decompresso.md#f9)<br>[F9 · p7 · 完整图与署名](../gallery/papers/arxiv-2026-decompresso.md#f9) · [读法](design-specialized-continued.md#case-decompresso) | 用重写回边说明失败路径并对应 F7 的速率条件；不能只画正常编码路径。 |
 | **右侧的0x1C减法为什么不是直接对实数scale减去28？**<br>[<img src="../gallery/assets/arxiv-2026-tensorbridge-F5-a38d3667ed242cf3.png" alt="原编码FPMA可能溢出与预折叠scale的位域对比" width="240">](../gallery/papers/arxiv-2026-tensorbridge.md#f5)<br>[F5 · p6 · 完整图与署名](../gallery/papers/arxiv-2026-tensorbridge.md#f5) · [读法](design-specialized-continued.md#case-tensorbridge) | 位域图明确左边实数语义、右边编码操作的区别，并用局部异常和后续误差证据核对。 |
 | **Y转置等式在图中对应哪两种操作数位置？是不是为了先执行一次物理矩阵转置？**<br>[<img src="../gallery/assets/arxiv-2026-tensorbridge-F8-9cbf3cf490cff1cb.png" alt="WGMMA warp分工、权重与激活的转置索引映射" width="240">](../gallery/papers/arxiv-2026-tensorbridge.md#f8)<br>[F8 · p8 · 完整图与署名](../gallery/papers/arxiv-2026-tensorbridge.md#f8) · [读法](design-specialized-continued.md#case-tensorbridge) | 矩阵映射同时画逻辑等式和warp分工，指示访问轴；若没有实际数据搬移，不用箭头暗示额外复制。 |
 | **64个输出tile对应60个SM时，为何末波利用率低？**<br>[<img src="../gallery/assets/arxiv-2026-tensorbridge-F10-a2e12dbc2553da75.png" alt="输出tile足够、不足以及部分末波时采用不同调度策略" width="240">](../gallery/papers/arxiv-2026-tensorbridge.md#f10)<br>[F10 · p10 · 完整图与署名](../gallery/papers/arxiv-2026-tensorbridge.md#f10) · [读法](design-specialized-continued.md#case-tensorbridge) | 以满波、欠填和残尾三种离散结构解释何时选择并行策略，同时表达恢复占用的附加代价；性能需测量。 |
@@ -114,6 +117,8 @@
 
 | 原图 | 原图 |
 |---|---|
+| **图中 seek point 能定位任意一个 record 吗？**<br>[<img src="../gallery/assets/arxiv-2026-decompresso-F2-fc5dc85e64bfb5d1.png" alt="operand tile 中 segment、record、seek point、压缩数据与原始格式对照" width="240">](../gallery/papers/arxiv-2026-decompresso.md#f2)<br>[F2 · p4 · 完整图与署名](../gallery/papers/arxiv-2026-decompresso.md#f2) · [读法](design-specialized-continued.md#case-decompresso) | 用同一逻辑数据排列并列前后状态，保留访问箭头、边界与图例；随机定位和顺序读取分开。 |
+| **所有 segment 都必须用压缩记录吗？**<br>[<img src="../gallery/assets/arxiv-2026-decompresso-F5-8d2c7ecfdb42a504.png" alt="可变长 segment、record 及 descriptors 中 dictionary 和 seek table 的位布局" width="240">](../gallery/papers/arxiv-2026-decompresso.md#f5)<br>[F5 · p6 · 完整图与署名](../gallery/papers/arxiv-2026-decompresso.md#f5) · [读法](design-specialized-continued.md#case-decompresso) | 布局图应同时给可寻址单位、压缩与逃逸格式、元数据和特殊分支，不将压缩率画成固定常数。 |
 | **三条路径共享哪些阶段，数据位宽差别发生在何处？**<br>[<img src="../gallery/assets/arxiv-2026-tensorbridge-F4-a7e99b4e74d4a87d.png" alt="Marlin、LiquidGEMM与CUTLASS反量化及MMA的三条路径" width="240">](../gallery/papers/arxiv-2026-tensorbridge.md#f4)<br>[F4 · p4 · 完整图与署名](../gallery/papers/arxiv-2026-tensorbridge.md#f4) · [读法](design-specialized-continued.md#case-tensorbridge) | 对比图采用相同阶段边界和数据位宽标签；算法差别沿数据通路可追踪，而不通过颜色暗示性能高低。 |
 | **为何右侧掩码分支从原始打包字出发，而不是等FP8字节生成后再检测？**<br>[<img src="../gallery/assets/arxiv-2026-tensorbridge-F7-3d31d306d357d785.png" alt="并行FPMA解包加scale路径及SNC零检测掩码" width="240">](../gallery/papers/arxiv-2026-tensorbridge.md#f7)<br>[F7 · p8 · 完整图与署名](../gallery/papers/arxiv-2026-tensorbridge.md#f7) · [读法](design-specialized-continued.md#case-tensorbridge) | 位操作流水分支保持lane名和位宽一致，明确何处汇合，画出掩码且不过度依赖颜色。 |
 | **steady-state阶段为何在MMA(k)期间先装载更后面的slice？**<br>[<img src="../gallery/assets/arxiv-2026-tensorbridge-F9-8e2b288d35b24179.png" alt="TMA共享内存、S2R、ALU和Tensor Core活动及barrier" width="240">](../gallery/papers/arxiv-2026-tensorbridge.md#f9)<br>[F9 · p9 · 完整图与署名](../gallery/papers/arxiv-2026-tensorbridge.md#f9) · [读法](design-specialized-continued.md#case-tensorbridge) | 多泳道时序图标出初始和稳态、读数据/算术/发射及barrier依赖；相邻编号应严格区分stage与slice。 |

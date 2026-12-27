@@ -913,3 +913,79 @@ D.2：复用Aboudib等工作浅宽2.03B、8 blocks、H=4096、ρ=100（h=40）�
 **数据 → 画法：** 服务吞吐按任务及大小小倍图、保持统一单位；若需尾延迟或带宽，另画相应真实数据。 对读[可信边界与快慢路径F1](../gallery/papers/arxiv-2026-sbox.md#f1)。
 
 </details>
+
+<a id="decompresso-f4"></a>
+## 原图卡：Decompresso F4：压缩编码的保留位数与熵界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BF16和FP8的top-3/top-7保留top-half位数与三种范围的熵参考](../experimental/assets/arxiv-2026-decompresso-F4.png)](../experimental/assets/arxiv-2026-decompresso-F4.png)
+
+**F4，物理 p6，arXiv:2612.18027v1，样本外预印本，论文统计与仿真，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-decompresso.md#decompresso-f4) · [原文](https://arxiv.org/pdf/2612.18027v1#page=6)。
+
+**先看图：** 两个面板纵轴相同吗？线就是实测完整压缩后的位宽吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4：BF16 和 FP8 的指数 top half 分别为8位和4位；top-3/top-7 编码的位数与 tile、tensor、global 范围的零阶熵参考做对照。这里仅统计上半位，F4 的理想值排除了 seek metadata、packing 和 fragmentation；不能直接当成完整元素或实际内存流量。
+
+**数据 → 画法：** 不同浮点格式按面板区分位宽，用柱表示实际方案统计、线表示熵参考，注明理想参考与元数据边界。 对读 [F1–F9 硬件和数据格式](design-specialized-continued.md#case-decompresso)。
+
+</details>
+
+<a id="decompresso-f6"></a>
+## 原图卡：Decompresso F6：各编码的总保留位数
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![跨张量类别的不同 codec 压缩位数、熵参考及非DNN输入](../experimental/assets/arxiv-2026-decompresso-F6.png)](../experimental/assets/arxiv-2026-decompresso-F6.png)
+
+**F6，物理 p6，arXiv:2612.18027v1，样本外预印本，论文统计与仿真，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-decompresso.md#decompresso-f6) · [原文](https://arxiv.org/pdf/2612.18027v1#page=6)。
+
+**先看图：** 与 F4 的位数能无条件放到一条轴上比较吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+F6 统计完整值的位数并比较编码器与熵参考，§4 说明 BDI 面向指针/整数、BPC 为 bit-plane、ES 用固定长度编码；BF16 原始16位，FP8 原始8位，不能以同一个16位分母解释 FP8。同一张量类别比较方案，不能从位数直接推出速度、面积或功耗；后续 F11/F16 另证。
+
+**数据 → 画法：** 多类输入统一单位但标出不同原始位宽；熵参考用线，编码方案用分组柱，避免把压缩后位数当吞吐。 对读 [F1–F9 硬件和数据格式](design-specialized-continued.md#case-decompresso)。
+
+</details>
+
+<a id="decompresso-f8"></a>
+## 原图卡：Decompresso F8：动态编码可释放的 L1 份额
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![可变大小均值线、离线校准与 Misra-Gries 字典方法分组柱](../experimental/assets/arxiv-2026-decompresso-F8.png)](../experimental/assets/arxiv-2026-decompresso-F8.png)
+
+**F8，物理 p7，arXiv:2612.18027v1，样本外预印本，论文统计与仿真，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-decompresso.md#decompresso-f8) · [原文](https://arxiv.org/pdf/2612.18027v1#page=7)。
+
+**先看图：** 虚线是另一种实际可用的固定分配方案吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2–4.3：variable-size(mean) 表示随实际压缩尺寸可利用的均值参考，校准与 MG 按固定 slot 可用容量；正文解释差距对应编译时固定分配与输入变化的代价。O in 的校准近于零并不意味着所有输入完全不可压缩；不显示端到端 speedup。
+
+**数据 → 画法：** 固定容量方案用成对/分组柱、理想可变分配用参考线，纵轴用释放比例，注明是否可真正静态复用。 对读 [F1–F9 硬件和数据格式](design-specialized-continued.md#case-decompresso)。
+
+</details>
+
+<a id="decompresso-f10"></a>
+## 原图卡：Decompresso F10：段、tile 与 block 的 slot 超界分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![实际压缩尺寸除以分配 slot 的箱线图及 y=1 虚线](../experimental/assets/arxiv-2026-decompresso-F10.png)](../experimental/assets/arxiv-2026-decompresso-F10.png)
+
+**F10，物理 p8，arXiv:2612.18027v1，样本外预印本，论文统计与仿真，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-decompresso.md#decompresso-f10) · [原文](https://arxiv.org/pdf/2612.18027v1#page=8)。
+
+**先看图：** 箱线部分超过1是否意味着相同比例的 kernel launch 会溢出？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3：单位分别 segment、tile、block；仅一个 block 总尺寸超过固定 slot 才触发消费者选择未压缩 slot 变体。图上1为实际尺寸等于分配，不是压缩比1；正文报告72段聊天中 Qwen3-32B 步进0.4%和GLM-5.3 0.6% kernel launch 回退，不是 segment 超界频率。具体箱须/离群点定义未在图注明示。
+
+**数据 → 画法：** 用同一阈值线配多粒度分布；报告真正触发条件的统计单位，不能从分段箱线图反推 launch 概率。 对读 [F1–F9 硬件和数据格式](design-specialized-continued.md#case-decompresso)。
+
+</details>

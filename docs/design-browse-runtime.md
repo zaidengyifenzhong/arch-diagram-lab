@@ -9,6 +9,7 @@
 
 | 原图 | 读图边界 |
 |---|---|
+| **顶部蓝紫块是否是数据在芯片内部逐周期流经的单元？**<br>[<img src="../gallery/assets/arxiv-2026-decompresso-F3-35bb3b32776be92d.png" alt="编译期 block shapes 和 descriptors、运行时 DRAM/NoC/L1 解码、编码与 mg_count" width="240">](../gallery/papers/arxiv-2026-decompresso.md#f3)<br>[F3 · p5 · 完整图与署名](../gallery/papers/arxiv-2026-decompresso.md#f3) · [读法](design-specialized-continued.md#case-decompresso) | 用分层边框区分编译期与运行时；描述符向目标解码器的关系单独表示，符号说明原始/压缩数据。 |
 | **红绿路径中的数字是否可以跨颜色合并成一条时间序列？**<br>[<img src="../gallery/assets/arxiv-2026-sbox-F1-e3d76197784aad98.png" alt="CPU、用户进程、内核和可信监控组件及快慢两条系统调用路线" width="240">](../gallery/papers/arxiv-2026-sbox.md#f1)<br>[F1 · p4 · 完整图与署名](../gallery/papers/arxiv-2026-sbox.md#f1) · [读法](design-systems-continued.md#case-sbox) | 把快慢路径编号分开，信任及执行层级用边框与图例编码；数字不是时间，安全证明和开销数据另列。 |
 | **两行虚线返回路径分别回到哪一阶段？**<br>[<img src="../gallery/assets/arxiv-2026-agentfs-F1-b04430f38ed611cf.png" alt="RL rollout与迭代编码两种有状态沙箱生命周期" width="240">](../gallery/papers/arxiv-2026-agentfs.md#f1)<br>[F1 · p3 · 完整图与署名](../gallery/papers/arxiv-2026-agentfs.md#f1) · [读法](design-systems-continued.md#case-agentfs) | 用两条同层流程并排共享阶段语法，用虚线解释回边，并明确不同任务模式的输入与终点。 |
 | **哪个组件只存在全局一份，哪个随沙箱扩展？线型区分什么？**<br>[<img src="../gallery/assets/arxiv-2026-agentfs-F4-aec8a66cb8e15dc0.png" alt="AgentFS跨OCI admission、宿主共享层及per-sandbox状态与MicroVM的边界" width="240">](../gallery/papers/arxiv-2026-agentfs.md#f4)<br>[F4 · p4 · 完整图与署名](../gallery/papers/arxiv-2026-agentfs.md#f4) · [读法](design-systems-continued.md#case-agentfs) | 用全局/每实例及宿主/Guest双边界表达共享成本，图例分别标数据和控制，不把两台VM理解为物理服务器数。 |
