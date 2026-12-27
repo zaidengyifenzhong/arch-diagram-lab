@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**152篇 / 591个非实验图示条目（588个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**153篇 / 593个非实验图示条目（590个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -812,3 +812,8 @@ CPU/GPU处理器与执行构件 · 长上下文稀疏注意力GPU Top-K选择、
 专用加速器与可重构/存内计算平台 · FPGA单精度数学函数：有限精度、定点切片与DSP数据通路 · 3张
 
 [![数轴长刻度为浮点数，短刻度为中点，FR和CR箭头，ULP及even标记](assets/arxiv-2026-fpga-tangent-F1-2d099cb4e43deb29.png)](papers/arxiv-2026-fpga-tangent.md#f1)
+
+## [ShortPrompts](papers/arxiv-2026-short-prompts.md)
+机器学习训练与推理系统 · Agentic LLM服务前缀缓存、请求释放策略及亚稳态失效 · 2张
+
+[![暖态、180s burst、原负载冷态、降载恢复；灰运行、绿idle cache、红burst、白空闲](assets/arxiv-2026-short-prompts-F1-cede98514030f3b4.png)](papers/arxiv-2026-short-prompts.md#f1)

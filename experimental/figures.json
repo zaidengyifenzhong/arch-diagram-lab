@@ -17632,6 +17632,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "附录G：基线burst前绿、期间黄、之后橙，灰色为无burst/有RampMeter。open-session KV需求超过约1.6×pool后hit率落零（不是物理存储越界）；中位call latency 2.6s→540s，open sessions中位11→159。无burst/guarded runs保持低于半池且call快。两面板同为5min bins中位，右横轴对数，展示特定trace的一副本反馈链关联，不独立证明通用因果阈值或逐请求延迟。"
+    },
+    {
+      "id": "arxiv-2026-short-prompts-f2",
+      "source_id": "arxiv-2026-short-prompts",
+      "figure": "F2",
+      "physical_page": 2,
+      "asset": "assets/arxiv-2026-short-prompts-F2.png",
+      "sha256": "704b66c976dbf648cf80f6a3ab5b28e1a487cef2bed4ad19b29ab29326700508",
+      "width": 1440,
+      "height": 1812,
+      "crop_box_pdf_points": [
+        317,
+        73,
+        557,
+        375
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2：seed61配对示例，λ=2 req/s观察75min持续冷，降至λ=1（约0.56 all-miss capacity）后43min排空、再20s复用恢复，之后恢复原负载。4个预筛seed均在降载后40–50min排空，40s内复用恢复；不是所有可能seed的概率。三曲线30s trailing mean；KV usage是运行请求占池、忽略idle prefix；queue仅已release请求，非总计划backlog。降载为干预，不是自主恢复。"
+    },
+    {
+      "id": "arxiv-2026-short-prompts-f4",
+      "source_id": "arxiv-2026-short-prompts",
+      "figure": "F4",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-short-prompts-F4.png",
+      "sha256": "dcd4b900f714e2052bc1dd67cc7696c9babca6b8fa6b836ddbdcfe3273294788",
+      "width": 1446,
+      "height": 1104,
+      "crop_box_pdf_points": [
+        55,
+        235,
+        296,
+        419
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1/Appendix A.2：单次run/每rate，闭环all-miss capacity约1.80 req/s，warm约2.4，灰带为该schedule的危险区，λ2.0≈1.11×all-miss；有cache时可处理，cache失效时λ>容量而backlog增长，因此不是第二稳态。open cache-off λ1.5虽接近等速线却失败于同时限制队列增长的keep-up rule，只在1.0满足。不同release和cache配置不能把完成率当SLO goodput；闭环warm阈值并非全部seed一样。"
+    },
+    {
+      "id": "arxiv-2026-short-prompts-f5",
+      "source_id": "arxiv-2026-short-prompts",
+      "figure": "F5",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-short-prompts-F5.png",
+      "sha256": "2aadd33f047039a358a6c9d48f24035a19a9a7eb5aeaceafd2eb4e5e74c1b288",
+      "width": 1440,
+      "height": 1824,
+      "crop_box_pdf_points": [
+        54,
+        73,
+        294,
+        377
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3：五个seed同session与burst，closed 5/5 cold、held 5/5 cold、open 5/5 recovered，配对样本不是普适保证。图绘seed15；open可在前turn未结束前释放及共享仍在用prefix，前burst重叠39–42%、burst后300s 88–96%，不能推导真实代理能这么调度。最后计划到达后队列自然变化，不意味着原负载持续时恢复；end window按Table5判定，线为30s trailing mean。"
+    },
+    {
+      "id": "arxiv-2026-short-prompts-f6",
+      "source_id": "arxiv-2026-short-prompts",
+      "figure": "F6",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-short-prompts-F6.png",
+      "sha256": "0a4c7ec5f37d7fc150f30f069967ce97c00f966a687bdb5aa0dcabf881ab8e07",
+      "width": 1440,
+      "height": 1104,
+      "crop_box_pdf_points": [
+        317,
+        74,
+        557,
+        258
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2：A是前turn结束至本turn首token之间新分配的tokens，F是前turn结束时free pool token数，x=A/F无量纲，不是秒；点旁为各箱turn数，<20箱不绘，open在1–2箱只有18个turn被省略，故1–2下降由cap40三run单独绘。open不含仍在使用prefix的12887/27177(47%全部复用)，另786负allocation因counter timing排除；闭环5run全在≥8 turnover处，非逐run均值。作者明确未独立控制think gap、queue与free share，非因果定律。"
+    },
+    {
+      "id": "arxiv-2026-short-prompts-f7",
+      "source_id": "arxiv-2026-short-prompts",
+      "figure": "F7",
+      "physical_page": 24,
+      "asset": "assets/arxiv-2026-short-prompts-F7.png",
+      "sha256": "6bb905cfcb9ebfb353dbb74ea0c5a54704c186e6bf15bb17ee3201a07826bc79",
+      "width": 1446,
+      "height": 1104,
+      "crop_box_pdf_points": [
+        317,
+        190,
+        558,
+        374
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "Appendix B.5：红线显示截于90但真实峰296；灰带96,656 KV tokens除最长/平均prompt得24.4–31.5，会随prompt改变。cap设各seed无burst control峰25–29，0/5 cold；并非从池计算cap的新实验。cap40的预设结果2/3 cold，事后turn-release判据3/3；积压转移至client cap队列，平均222–332s等待，55–85个session结束仍未admit。运行中session并发不是已到达总数；未隔离工作集机制与有效burst变化。"
     }
   ],
   "sources": {
@@ -20491,6 +20586,22 @@
       "bytes": 947081,
       "sha256": "38560724e4639212c9230826f2f7965f32944cd05795604d34f3fe84f9aae567",
       "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0; F2–F23 reviewed; F1 mixed source-only.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-short-prompts": {
+      "title": "Short Prompts, Still Trapped: A Metastable Prefix-Cache Failure in vLLM",
+      "authors": [
+        "Nurmukhammed Kalmamatov",
+        "Munara Tolubaeva"
+      ],
+      "version": "arXiv 2612.37815v1",
+      "doi": "10.48550/arXiv.2612.37815",
+      "url": "https://arxiv.org/pdf/2612.37815v1",
+      "bytes": 542733,
+      "sha256": "357932015053d7ca496117330608339a7863f4ed22ce04c1bc8f6a51a53c9ad8",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F7 figures/captions reviewed; no separate third-party attribution identified. F1 schematic explicitly not data except noted 95% observation.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

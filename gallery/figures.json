@@ -13546,6 +13546,54 @@
       "alt_text": "X输入，两个512×37 LUT，分子与分母分支、LZC/对齐、倒数和乘积、极点LUT及小输入旁路",
       "source_note": "§4：36位切片后共享tan(a)+b，左分子C+S对齐/归一化，右分母1−CS归一化→倒数（512段PPA见§4.1）再与分子乘积，指数修正和舍入。小输入biased exp<115走原值旁路，距π/2前256 ulp走额外LUT，输出符号取X。图中两个LUT标512×37，正文tan(c)存储格式称34位；这是表字段与图示宽度差异，不把图的37位当精度证明。无寄存器周期标记，不可据垂直深度推出38 cycles。",
       "paper_notice": "精确版本CC BY 4.0；F1–F3为非实验原图。F4正文明确注明改编作者早期2017论文[17]，本库仅链接精确源页，未复制；Table1仅引用分析。预印本承接2013/2017早期工作，不混用早期版本页码或许可。"
+    },
+    {
+      "id": "arxiv-2026-short-prompts-F1-cede98514030f3b4",
+      "asset": "assets/arxiv-2026-short-prompts-F1-cede98514030f3b4.png",
+      "paper_id": "arxiv-2026-short-prompts",
+      "paper_short": "ShortPrompts",
+      "paper_title": "Short Prompts, Still Trapped: A Metastable Prefix-Cache Failure in vLLM",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "KV池四状态与反馈失效示意",
+      "category": "非实验图",
+      "pdf_page": 1,
+      "width": 1410,
+      "height": 1164,
+      "source_url": "https://arxiv.org/pdf/2612.37815v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.37815v1#page=1",
+      "source_version": "arXiv 2612.37815v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Nurmukhammed Kalmamatov、Munara Tolubaeva. Short Prompts, Still Trapped: A Metastable Prefix-Cache Failure in vLLM. arXiv 2612.37815v1. DOI: https://doi.org/10.48550/arXiv.2612.37815. Source: https://arxiv.org/pdf/2612.37815v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.37815v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "暖态、180s burst、原负载冷态、降载恢复；灰运行、绿idle cache、红burst、白空闲",
+      "source_note": "图注明确 schematic, not data：条宽仅示意，step3约95%来自运行观测。§4.2 steps1/2/4总结观察，§5.2 step3/4的idle prefix寿命约0.9s是作者事后解释而非单变量控制机制模型。三分钟burst过去后原负载仍冷，降到λ=1后排空恢复；不能把初始/最终示意条宽或0.9s当普遍常数。",
+      "paper_notice": "精确版本七张编号原图齐全：F1/F3机制示意（F1的95%为作者引用观测值，其余条宽示意）；F2/F4–F7实验。单RTX3090、Qwen3-4B、vLLM0.32.0、合成2–4K prompts。预印本选择可观察失效的配置，冷态不是另一个稳态；预先六项条件中一项未成立，不能宣称所有条件均获验证。"
+    },
+    {
+      "id": "arxiv-2026-short-prompts-F3-b40c4f07df2a0ae7",
+      "asset": "assets/arxiv-2026-short-prompts-F3-b40c4f07df2a0ae7.png",
+      "paper_id": "arxiv-2026-short-prompts",
+      "paper_short": "ShortPrompts",
+      "paper_title": "Short Prompts, Still Trapped: A Metastable Prefix-Cache Failure in vLLM",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "三种session turn释放时序示例",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 1440,
+      "height": 948,
+      "source_url": "https://arxiv.org/pdf/2612.37815v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.37815v1#page=6",
+      "source_version": "arXiv 2612.37815v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Nurmukhammed Kalmamatov、Munara Tolubaeva. Short Prompts, Still Trapped: A Metastable Prefix-Cache Failure in vLLM. arXiv 2612.37815v1. DOI: https://doi.org/10.48550/arXiv.2612.37815. Source: https://arxiv.org/pdf/2612.37815v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.37815v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "第一reply灰条、计划turn2时间和reply结束虚线，对比closed loop/open loop/held",
+      "source_note": "§3.2/F3：closed等待reply结束再think gap；open按预定时刻释放，可能与前turn重叠；held取计划时刻和reply结束两者较晚，不再补think gap。横轴为说明用秒，非一次实测请求延迟。真实代理须读上一reply；open loop可使prefix仍在用从而命中，与closed不共享实际释放轨迹。TTFT从release计会漏掉尚未release的等待，须结合backlog。",
+      "paper_notice": "精确版本七张编号原图齐全：F1/F3机制示意（F1的95%为作者引用观测值，其余条宽示意）；F2/F4–F7实验。单RTX3090、Qwen3-4B、vLLM0.32.0、合成2–4K prompts。预印本选择可观察失效的配置，冷态不是另一个稳态；预先六项条件中一项未成立，不能宣称所有条件均获验证。"
     }
   ],
   "paper_objects": [
@@ -14308,6 +14356,11 @@
       "paper_id": "arxiv-2026-fpga-tangent",
       "object_group": "专用加速器与可重构/存内计算平台",
       "specific_object": "FPGA单精度数学函数：有限精度、定点切片与DSP数据通路"
+    },
+    {
+      "paper_id": "arxiv-2026-short-prompts",
+      "object_group": "机器学习训练与推理系统",
+      "specific_object": "Agentic LLM服务前缀缓存、请求释放策略及亚稳态失效"
     }
   ],
   "reading_guides": [
@@ -19967,7 +20020,31 @@
           "url": "https://arxiv.org/pdf/2612.39113v1#page=5"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-short-prompts",
+      "primary_object": "机器学习训练与推理系统",
+      "specific_object": "Agentic LLM服务前缀缓存、请求释放策略及亚稳态失效",
+      "conditional_design_advice": "失效示意需区分事后解释、观测量和未验证的因果箭头；负载生成图明确计划、释放、回复结束三个事件，不把不同release rule的同标称λ当相同实际到达轨迹。",
+      "this_paper_figure_sequence": "F1四状态示意→F2匹配控制恢复→F3 release rule→F4测暖/冷容量→F5规则对照→F6 idle turnover关联→F7 session cap与边界。",
+      "source_ambiguity_or_scope": "精确版本七张编号原图齐全：F1/F3机制示意（F1的95%为作者引用观测值，其余条宽示意）；F2/F4–F7实验。单RTX3090、Qwen3-4B、vLLM0.32.0、合成2–4K prompts。预印本选择可观察失效的配置，冷态不是另一个稳态；预先六项条件中一项未成立，不能宣称所有条件均获验证。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            1
+          ],
+          "url": "https://arxiv.org/pdf/2612.37815v1#page=1"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://arxiv.org/pdf/2612.37815v1#page=6"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录152篇论文的591个非实验图示条目（588个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent 共106篇／359条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录153篇论文的593个非实验图示条目（590个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts 共107篇／361条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

@@ -1218,3 +1218,98 @@ AppendixB.4：A100 Terminal40 JPS .030，9B五cap512/640/768/1024/1536，35B224/
 **数据 → 画法：** 将机制中连续两个中间变量分别关联下一变量，使用事件阶段同色与明确聚合口径；与反事实组/时间序列F12对读，不把相关折线当严格因果证明。 对读 [架构机制](design-systems-continued.md#case-rampmeter)。
 
 </details>
+
+<a id="shortprompts-f2"></a>
+## 原图卡：ShortPrompts F2：同seed的冷态、降载及恢复时间序列
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![hit rate、运行KV占用、服务器队列同步，红burst与蓝同seed无burst，负载阶段阴影](../experimental/assets/arxiv-2026-short-prompts-F2.png)](../experimental/assets/arxiv-2026-short-prompts-F2.png)
+
+**F2，物理 p2，arXiv 2612.37815v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-short-prompts.md#shortprompts-f2) · [原文](https://arxiv.org/pdf/2612.37815v1#page=2)。
+
+**先看图：** 为何hit率恢复不能单独证明恢复前经历了同样负载？80分钟后恢复是否是自发回暖？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2：seed61配对示例，λ=2 req/s观察75min持续冷，降至λ=1（约0.56 all-miss capacity）后43min排空、再20s复用恢复，之后恢复原负载。4个预筛seed均在降载后40–50min排空，40s内复用恢复；不是所有可能seed的概率。三曲线30s trailing mean；KV usage是运行请求占池、忽略idle prefix；queue仅已release请求，非总计划backlog。降载为干预，不是自主恢复。
+
+**数据 → 画法：** 事件序列对齐同seed控制，清楚区分干预前后、队列统计域、平滑窗口以及恢复判据，避免把降载后复用恢复解释成未干预。 对读 [机制图](design-systems-continued.md#case-short-prompts)。
+
+</details>
+
+<a id="shortprompts-f4"></a>
+## 原图卡：ShortPrompts F4：暖／冷容量与危险负载区间
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![完成req/s对计划req/s，实空标缓存关开，红闭环蓝开环，等速对角线](../experimental/assets/arxiv-2026-short-prompts-F4.png)](../experimental/assets/arxiv-2026-short-prompts-F4.png)
+
+**F4，物理 p10，arXiv 2612.37815v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-short-prompts.md#shortprompts-f4) · [原文](https://arxiv.org/pdf/2612.37815v1#page=10)。
+
+**先看图：** 计划2.0 req/s低于warm capacity，为何仍可能持续积压？开环关闭cache的1.5点靠近对角线是否通过？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1/Appendix A.2：单次run/每rate，闭环all-miss capacity约1.80 req/s，warm约2.4，灰带为该schedule的危险区，λ2.0≈1.11×all-miss；有cache时可处理，cache失效时λ>容量而backlog增长，因此不是第二稳态。open cache-off λ1.5虽接近等速线却失败于同时限制队列增长的keep-up rule，只在1.0满足。不同release和cache配置不能把完成率当SLO goodput；闭环warm阈值并非全部seed一样。
+
+**数据 → 画法：** 吞吐—负载图加理想到达=完成线、实验区间和阈值来源；可持续性需同时看队列斜率而非近似对角。 对读 [机制图](design-systems-continued.md#case-short-prompts)。
+
+</details>
+
+<a id="shortprompts-f5"></a>
+## 原图卡：ShortPrompts F5：仅改变turn释放规则的反事实
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![seed15，三指标同步，蓝open闭环红，burst暗带/end-window浅带及最后计划到达虚线](../experimental/assets/arxiv-2026-short-prompts-F5.png)](../experimental/assets/arxiv-2026-short-prompts-F5.png)
+
+**F5，物理 p11，arXiv 2612.37815v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-short-prompts.md#shortprompts-f5) · [原文](https://arxiv.org/pdf/2612.37815v1#page=11)。
+
+**先看图：** 两种规则同session与burst，是否说明两种真实代理分别必然成功、失败？闭环曲线最后下降是否已经恢复？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3：五个seed同session与burst，closed 5/5 cold、held 5/5 cold、open 5/5 recovered，配对样本不是普适保证。图绘seed15；open可在前turn未结束前释放及共享仍在用prefix，前burst重叠39–42%、burst后300s 88–96%，不能推导真实代理能这么调度。最后计划到达后队列自然变化，不意味着原负载持续时恢复；end window按Table5判定，线为30s trailing mean。
+
+**数据 → 画法：** 同输入seed和干预在一图直接对照，标最后计划到达及评价窗；把改变的release语义写入图注，而不是只换方法颜色。 对读 [机制图](design-systems-continued.md#case-short-prompts)。
+
+</details>
+
+<a id="shortprompts-f6"></a>
+## 原图卡：ShortPrompts F6：空闲复用与free-pool turnover的关联
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![按A/F分箱，closed/open/cap40三组命中率，点旁turn数](../experimental/assets/arxiv-2026-short-prompts-F6.png)](../experimental/assets/arxiv-2026-short-prompts-F6.png)
+
+**F6，物理 p12，arXiv 2612.37815v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-short-prompts.md#shortprompts-f6) · [原文](https://arxiv.org/pdf/2612.37815v1#page=12)。
+
+**先看图：** x=2是2秒吗？1–2箱的跌落能说所有三组都独立验证了吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2：A是前turn结束至本turn首token之间新分配的tokens，F是前turn结束时free pool token数，x=A/F无量纲，不是秒；点旁为各箱turn数，<20箱不绘，open在1–2箱只有18个turn被省略，故1–2下降由cap40三run单独绘。open不含仍在使用prefix的12887/27177(47%全部复用)，另786负allocation因counter timing排除；闭环5run全在≥8 turnover处，非逐run均值。作者明确未独立控制think gap、queue与free share，非因果定律。
+
+**数据 → 画法：** 分箱趋势注明无量纲分母、各箱样本数、过滤条件和断线；不同组的稀疏区不能靠插值生成不存在的证据。 对读 [机制图](design-systems-continued.md#case-short-prompts)。
+
+</details>
+
+<a id="shortprompts-f7"></a>
+## 原图卡：ShortPrompts F7：session cap和可容纳工作集边界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![seed15，uncapped红（截于90）、control peak紫29、cap40橙、open蓝、24–31灰容量带](../experimental/assets/arxiv-2026-short-prompts-F7.png)](../experimental/assets/arxiv-2026-short-prompts-F7.png)
+
+**F7，物理 p24，arXiv 2612.37815v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-short-prompts.md#shortprompts-f7) · [原文](https://arxiv.org/pdf/2612.37815v1#page=24)。
+
+**先看图：** 红色峰值90是否真实最大并发？cap29是普适容量上限，是否意味着用户请求无等待？
+
+<details><summary>核对答案与选图建议</summary>
+
+Appendix B.5：红线显示截于90但真实峰296；灰带96,656 KV tokens除最长/平均prompt得24.4–31.5，会随prompt改变。cap设各seed无burst control峰25–29，0/5 cold；并非从池计算cap的新实验。cap40的预设结果2/3 cold，事后turn-release判据3/3；积压转移至client cap队列，平均222–332s等待，55–85个session结束仍未admit。运行中session并发不是已到达总数；未隔离工作集机制与有效burst变化。
+
+**数据 → 画法：** 同一事件图显示截幅与实际峰值、容量带的计算口径；cap策略需要同时报告客户端排队、未完成或未准入，不能仅看服务器队列。 对读 [机制图](design-systems-continued.md#case-short-prompts)。
+
+</details>

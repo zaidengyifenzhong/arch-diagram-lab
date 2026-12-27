@@ -838,3 +838,50 @@ F1用同一到达轨迹说明缓存移动的早晚风险，F2对比信息路径�
 **选图建议：** 在系统架构图明确估计量与观测量、准入边界（new vs later call）、反馈路径及执行器；实测保护能力另图。
 
 </details>
+
+<a id="case-short-prompts"></a>
+## 179. ShortPrompts：缓存失效示意与三种负载生成契约
+
+F1将亚稳态过程表示为四个KV池快照（作者明确注明机制示意，不是数据）；F3以一条会话举例三种turn释放规则。配合[五张实验原图](../experimental/credits-arxiv-2026-short-prompts.md)检查真实服务器的缓存冷却、恢复、统计分母，以及不同到达契约的反例。
+
+### F1：KV池四状态与反馈失效示意
+
+[![暖态、180s burst、原负载冷态、降载恢复；灰运行、绿idle cache、红burst、白空闲](../gallery/assets/arxiv-2026-short-prompts-F1-cede98514030f3b4.png)](../gallery/papers/arxiv-2026-short-prompts.md#f1)
+
+*样本外原图 · ShortPrompts · 物理 p1 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-short-prompts.md#f1) · [原文](https://arxiv.org/pdf/2612.37815v1#page=1)*
+
+**先看图：** 彩色块宽度能计算任一时刻的真实KV百分比？该图是否直接证明反馈链所有箭头？
+
+<details><summary>核对答案与画法</summary>
+
+图注明确 schematic, not data：条宽仅示意，step3约95%来自运行观测。§4.2 steps1/2/4总结观察，§5.2 step3/4的idle prefix寿命约0.9s是作者事后解释而非单变量控制机制模型。三分钟burst过去后原负载仍冷，降到λ=1后排空恢复；不能把初始/最终示意条宽或0.9s当普遍常数。
+
+**选图建议：** 用同尺寸资源池状态快照表达占用、驱逐与恢复；标实测值来源和哪些/为何只是示意，另配时间序列F2。
+
+</details>
+
+### F3：三种session turn释放时序示例
+
+[![第一reply灰条、计划turn2时间和reply结束虚线，对比closed loop/open loop/held](../gallery/assets/arxiv-2026-short-prompts-F3-b40c4f07df2a0ae7.png)](../gallery/papers/arxiv-2026-short-prompts.md#f3)
+
+*样本外原图 · ShortPrompts · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-short-prompts.md#f3) · [原文](https://arxiv.org/pdf/2612.37815v1#page=6)*
+
+**先看图：** 如果上一条回复比计划思考间隔更长，三种规则的turn2什么时候释放？open loop可表示真实代理吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2/F3：closed等待reply结束再think gap；open按预定时刻释放，可能与前turn重叠；held取计划时刻和reply结束两者较晚，不再补think gap。横轴为说明用秒，非一次实测请求延迟。真实代理须读上一reply；open loop可使prefix仍在用从而命中，与closed不共享实际释放轨迹。TTFT从release计会漏掉尚未release的等待，须结合backlog。
+
+**选图建议：** 把计划到达、依赖完成、实际release画成可比事件，区分等待/执行和测量起点；同一标称λ不代表等价依赖工作负载。
+
+</details>
+
+### 对读 RampMeter：同一个反馈故事，测量契约可以不同
+
+**先看：** [RampMeter F13](experimental-inference-serving.md#rampmeter-f13)、[ShortPrompts F2](experimental-inference-serving.md#shortprompts-f2) 均画长时间KV与命中/失效指标。能直接对比两者「KV occupancy百分比」作为同一阈值吗？
+
+<details><summary>核对答案</summary>
+
+不能。RampMeter F13的物理GPU/CPU tier占用含保留的idle cache，即使健康也近满；open-session未来需求估计另画为pool比值。ShortPrompts §3.4/F2 的vLLM usage指标只计运行请求占池，idle cached prefix位于free-block queue，未计入usage。后者TTFT从释放时起算还遗漏依赖导致的release前等待；RampMeter F16/F18将准入等待计入TTFT。两篇一前一后绘出相似失效故事，但包含对象、时间原点与服务器、load regime不同，不构成相同容量边界的直接复现。
+
+</details>

@@ -287,3 +287,8 @@
 | RampMeter F21：多节点池化对单节点SLO负载的影响 | 规模扫描同时标每节点或全局统计口径、扩展轴及路由/共享资源条件；中位与分位带区分，不把归一化负载当绝对吞吐。 | [RampMeter F21](experimental-inference-serving.md#rampmeter-f21) |
 | RampMeter F22：复用前缀Token的剩余尾部 | 长尾CDF用剩余份额十倍刻度强调稀有尾部，清楚标加权对象和时间起止；区分token质量分布和session事件概率。 | [RampMeter F22](experimental-inference-serving.md#rampmeter-f22) |
 | RampMeter F23：亚稳态反馈链的两个实证关联 | 将机制中连续两个中间变量分别关联下一变量，使用事件阶段同色与明确聚合口径；与反事实组/时间序列F12对读，不把相关折线当严格因果证明。 | [RampMeter F23](experimental-inference-serving.md#rampmeter-f23) |
+| ShortPrompts F2：同seed的冷态、降载及恢复时间序列 | 事件序列对齐同seed控制，清楚区分干预前后、队列统计域、平滑窗口以及恢复判据，避免把降载后复用恢复解释成未干预。 | [ShortPrompts F2](experimental-inference-serving.md#shortprompts-f2) |
+| ShortPrompts F4：暖／冷容量与危险负载区间 | 吞吐—负载图加理想到达=完成线、实验区间和阈值来源；可持续性需同时看队列斜率而非近似对角。 | [ShortPrompts F4](experimental-inference-serving.md#shortprompts-f4) |
+| ShortPrompts F5：仅改变turn释放规则的反事实 | 同输入seed和干预在一图直接对照，标最后计划到达及评价窗；把改变的release语义写入图注，而不是只换方法颜色。 | [ShortPrompts F5](experimental-inference-serving.md#shortprompts-f5) |
+| ShortPrompts F6：空闲复用与free-pool turnover的关联 | 分箱趋势注明无量纲分母、各箱样本数、过滤条件和断线；不同组的稀疏区不能靠插值生成不存在的证据。 | [ShortPrompts F6](experimental-inference-serving.md#shortprompts-f6) |
+| ShortPrompts F7：session cap和可容纳工作集边界 | 同一事件图显示截幅与实际峰值、容量带的计算口径；cap策略需要同时报告客户端排队、未完成或未准入，不能仅看服务器队列。 | [ShortPrompts F7](experimental-inference-serving.md#shortprompts-f7) |
