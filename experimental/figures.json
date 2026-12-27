@@ -18544,6 +18544,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.3：8 Elite Gen5选定LongBench，Full和Sparse三类allocation相同故共享一根Ours bar，并非相加。三组总量2090.1→1558.2、2978.2→1758.9、3518.1→2986.2MiB，减531.9/1219.3/531.9MiB，相对各自LOON15.1–40.9%。共享workspace与chunk prefill使HTP workspace下降78.8–80.9%，OrbitLM1458.0→308.8MiB；优化后KV占已报告runtime buffer81.2–95.6%。不是设备总内存或完整常驻模型大小。"
+    },
+    {
+      "id": "arxiv-2026-loop-xpu-f15",
+      "source_id": "arxiv-2026-loop-xpu",
+      "figure": "F15",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-loop-xpu-F15.png",
+      "sha256": "e6c44c15e8c2195f2ec9bfddf99302062687de5a3802d7d7cd6a84326b0f8bd7",
+      "width": 1452,
+      "height": 864,
+      "crop_box_pdf_points": [
+        317,
+        231,
+        559,
+        375
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.4：8 Elite Gen5每模型五LongBench任务、context capacity3584，固定graph和KV组织；A3不分支，A4总分支，A5latency-guided。左图A4→A5无效branch计数86→37、99→54、58→13，减少45.5–77.6%；A3无分支不产生该事件，图未给A3计数。右图仅OrbitLM-1.8B-Thinking，A3 11.75、A4 11.10、A5 12.49 tok/s；相对A4 +12.5%，相对A3 +6.3%，不外推其他模型或分支接受概率。"
+    },
+    {
+      "id": "arxiv-2026-loop-xpu-f16",
+      "source_id": "arxiv-2026-loop-xpu",
+      "figure": "F16",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-loop-xpu-F16.png",
+      "sha256": "dcd1593b0435e755831fa81d9accacc3b078da03f8e853ebcde6b2a57c9ee70f",
+      "width": 3036,
+      "height": 870,
+      "crop_box_pdf_points": [
+        53,
+        70,
+        559,
+        215
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.4.2：A0 LOON，A1 per-loop banks与selective readout，A2再加bank-local prefill，A3再加12-slot graph pool。A1比A0 decode throughput +14.6–52.6%但因global view扫描masked earlier banks，TTFT +9.5–23.0%；Ouro-2.6B 11.30→13.90→5.99s，A2相对A1下降56.5–57.4%（跨模型），相对A0 47.0–53.3%。A3相比A2重分配次数/req 56.3–64.8%下降（135.2→47.6、50→19.8、88.4→38.6）且文称throughput +3.6–5.9%；共享buffer故测得ION不增。每分面选不同相邻config，不是缺省bar=0，也不能以A1、A2、A3逐图累计推精确总收益。"
+    },
+    {
+      "id": "arxiv-2026-loop-xpu-f17",
+      "source_id": "arxiv-2026-loop-xpu",
+      "figure": "F17",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-loop-xpu-F17.png",
+      "sha256": "c45303901c85fe3f531bf1cf4865968cd493c751c9fe4775d663f832a46cebb5",
+      "width": 1458,
+      "height": 636,
+      "crop_box_pdf_points": [
+        53,
+        229,
+        296,
+        335
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.5：8 Elite Gen5、Ouro-2.6B LongBench、context capacity3584。未chunked 402.9MiB/4.94s，256降至54.1MiB（−86.6%）但TTFT6.98s（+41.3%）；512 108.1MiB/4.58s、host buffer22.1MiB（原82.1）；1024 216.0MiB/4.35s，workspace近翻倍但仅快0.23s。512折中并非任一单目标最优；HTP workspace不是全部运行时内存。"
+    },
+    {
+      "id": "arxiv-2026-loop-xpu-f18",
+      "source_id": "arxiv-2026-loop-xpu",
+      "figure": "F18",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-loop-xpu-F18.png",
+      "sha256": "92ac4f1478ea40936c0eaff1f89546cfefc744d36c031203babdfca0903fe83d",
+      "width": 1452,
+      "height": 1104,
+      "crop_box_pdf_points": [
+        317,
+        230,
+        559,
+        414
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.5：Ouro-1.4B在loop1–2扫保留middle块预算K。K2/4/8剪61.2–81.0%仅middle区（另保sink/recent），bitmap mask而非删除KV；reject24–31比dense12高，生成96tokens需156–175 steps vs115。K12/16 reject10/6、steps109–117，throughput14.74–14.84 vs dense11.60 tok/s。底图固定K8改变loop位置，1–2→2–3保 drafting及final验证全context，reject24→14、steps156→97、吞吐11.86→14.76（非改变K）；dense baseline 11.60。Sparse可能改变hidden states，reject更少不等质量更高、非严格greedy等价；任务F1另见§6.4.3。"
     }
   ],
   "sources": {
@@ -21594,7 +21670,7 @@
       "url": "https://arxiv.org/pdf/2612.32117v1",
       "bytes": 2584751,
       "sha256": "45ec209fcabdd2f1b998b2199834e46ecfdc318326d43732835b74098fafac62",
-      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F14 figures and captions inspected; no separate figure license or adapted-image attribution identified for included figures. F4 mixed whole source link only; F15–F18 pending.",
+      "license_evidence": "Exact arXiv v1 abstract explicitly CC BY 4.0. F1–F18 figures and captions inspected; no separate figure license or adapted-image attribution identified for included figures. F4 mixed whole source link only; All 18 figures accounted for: 7 design originals, 10 experimental originals, F4 mixed source-only.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

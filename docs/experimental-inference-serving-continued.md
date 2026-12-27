@@ -115,3 +115,79 @@
 **数据 → 画法：** 绝对堆叠同时标总量与组成；相同绝对差可能因baseline不同而有不同百分比；注明统计范围和两配置共享同一柱的原因。 对读 [架构机制](design-systems-continued.md#case-loop-xpu)。
 
 </details>
+
+<a id="loopxpu-f15"></a>
+## 原图卡：Loop.xpu F15：三种branch接纳策略的控制消融
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三模型无效分支数量与OrbitLM单独吞吐，A3/A4/A5](../experimental/assets/arxiv-2026-loop-xpu-F15.png)](../experimental/assets/arxiv-2026-loop-xpu-F15.png)
+
+**F15，物理 p12，arXiv 2612.32117v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-loop-xpu.md#loopxpu-f15) · [原文](https://arxiv.org/pdf/2612.32117v1#page=12)。
+
+**先看图：** 分支数减少是否自动说明每个模型都得到12.5%加速？A3无分支为何没画在左侧？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.4：8 Elite Gen5每模型五LongBench任务、context capacity3584，固定graph和KV组织；A3不分支，A4总分支，A5latency-guided。左图A4→A5无效branch计数86→37、99→54、58→13，减少45.5–77.6%；A3无分支不产生该事件，图未给A3计数。右图仅OrbitLM-1.8B-Thinking，A3 11.75、A4 11.10、A5 12.49 tok/s；相对A4 +12.5%，相对A3 +6.3%，不外推其他模型或分支接受概率。
+
+**数据 → 画法：** 消融带无机制baseline与朴素机制baseline；中间事件用明确计数分母，右图只标实际测量的模型与不同参照。 对读 [架构机制](design-systems-continued.md#case-loop-xpu)。
+
+</details>
+
+<a id="loopxpu-f16"></a>
+## 原图卡：Loop.xpu F16：shape-aware graph管理的递进消融
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三分面：A0/A1 decode、A0/A1/A2 TTFT、A2/A3 reallocations/request，三模型绝对值](../experimental/assets/arxiv-2026-loop-xpu-F16.png)](../experimental/assets/arxiv-2026-loop-xpu-F16.png)
+
+**F16，物理 p13，arXiv 2612.32117v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-loop-xpu.md#loopxpu-f16) · [原文](https://arxiv.org/pdf/2612.32117v1#page=13)。
+
+**先看图：** A3是否每个指标都有一根bar？A1加KV banks一定使TTFT下降？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.4.2：A0 LOON，A1 per-loop banks与selective readout，A2再加bank-local prefill，A3再加12-slot graph pool。A1比A0 decode throughput +14.6–52.6%但因global view扫描masked earlier banks，TTFT +9.5–23.0%；Ouro-2.6B 11.30→13.90→5.99s，A2相对A1下降56.5–57.4%（跨模型），相对A0 47.0–53.3%。A3相比A2重分配次数/req 56.3–64.8%下降（135.2→47.6、50→19.8、88.4→38.6）且文称throughput +3.6–5.9%；共享buffer故测得ION不增。每分面选不同相邻config，不是缺省bar=0，也不能以A1、A2、A3逐图累计推精确总收益。
+
+**数据 → 画法：** 递进消融为每项设计选择最有关联的响应指标，同时保留不利副作用；各子图标有数据的具体阶段而非暗示每项指标全测。 对读 [架构机制](design-systems-continued.md#case-loop-xpu)。
+
+</details>
+
+<a id="loopxpu-f17"></a>
+## 原图卡：Loop.xpu F17：prefill chunk大小的工作区与TTFT折中
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Unchunked、256、512、1024，HTP workspace MiB及TTFT秒，512强调](../experimental/assets/arxiv-2026-loop-xpu-F17.png)](../experimental/assets/arxiv-2026-loop-xpu-F17.png)
+
+**F17，物理 p13，arXiv 2612.32117v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-loop-xpu.md#loopxpu-f17) · [原文](https://arxiv.org/pdf/2612.32117v1#page=13)。
+
+**先看图：** chunk越小是否又快又省？默认512是否两项都最小？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.5：8 Elite Gen5、Ouro-2.6B LongBench、context capacity3584。未chunked 402.9MiB/4.94s，256降至54.1MiB（−86.6%）但TTFT6.98s（+41.3%）；512 108.1MiB/4.58s、host buffer22.1MiB（原82.1）；1024 216.0MiB/4.35s，workspace近翻倍但仅快0.23s。512折中并非任一单目标最优；HTP workspace不是全部运行时内存。
+
+**数据 → 画法：** 共同参数横向对齐资源与时延绝对值，标推荐点和边际代价；勿将配色高亮当统计显著性或唯一最优。 对读 [架构机制](design-systems-continued.md#case-loop-xpu)。
+
+</details>
+
+<a id="loopxpu-f18"></a>
+## 原图卡：Loop.xpu F18：保留中段KV块数与稀疏loop选择扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![上排K=2/4/8/12/16、middle-pruned%、draft rejection counts；底排K=8不同loop位置吞吐](../experimental/assets/arxiv-2026-loop-xpu-F18.png)](../experimental/assets/arxiv-2026-loop-xpu-F18.png)
+
+**F18，物理 p13，arXiv 2612.32117v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-loop-xpu.md#loopxpu-f18) · [原文](https://arxiv.org/pdf/2612.32117v1#page=13)。
+
+**先看图：** (a)81%是否是全部KV删除率？(b)比dense12更少reject能否证明输出质量不损失？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.5：Ouro-1.4B在loop1–2扫保留middle块预算K。K2/4/8剪61.2–81.0%仅middle区（另保sink/recent），bitmap mask而非删除KV；reject24–31比dense12高，生成96tokens需156–175 steps vs115。K12/16 reject10/6、steps109–117，throughput14.74–14.84 vs dense11.60 tok/s。底图固定K8改变loop位置，1–2→2–3保 drafting及final验证全context，reject24→14、steps156→97、吞吐11.86→14.76（非改变K）；dense baseline 11.60。Sparse可能改变hidden states，reject更少不等质量更高、非严格greedy等价；任务F1另见§6.4.3。
+
+**数据 → 画法：** 将预算大小与机制放置拆成独立扫描，标dense参照、百分比子集分母和固定变量；拒绝数与任务质量需独立衡量。 对读 [架构机制](design-systems-continued.md#case-loop-xpu)。
+
+</details>

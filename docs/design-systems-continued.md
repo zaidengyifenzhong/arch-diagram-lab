@@ -1069,7 +1069,7 @@ F2以同一CPU执行框图叠加live与replay两种模式，突出模型网络�
 <a id="case-loop-xpu"></a>
 ## 189. Loop.xpu：从循环模型的硬件抽象到跨循环批处理与共享内存运行时
 
-F1以三组冲突提出问题，F2将模型、token时间序列与移动SoC硬件边界并排，F6逐项映射设计机会，F7汇合成生成主路径和系统支持。对读[实验轨 F3/F5/F11–F14](../experimental/credits-arxiv-2026-loop-xpu.md)；F4 混合内存示意与测量，仅保留[原文 p4](https://arxiv.org/pdf/2612.32117v1#page=4)。下方 F8–F10 展开细节；实验轨增加 F11–F14 整体性能与分解，F15–F18 后续收录。
+F1以三组冲突提出问题，F2将模型、token时间序列与移动SoC硬件边界并排，F6逐项映射设计机会，F7汇合成生成主路径和系统支持。对读[实验轨 F3/F5/F11–F18](../experimental/credits-arxiv-2026-loop-xpu.md)；F4 混合内存示意与测量，仅保留[原文 p4](https://arxiv.org/pdf/2612.32117v1#page=4)。下方 F8–F10 展开细节；实验轨 F11–F14 整体性能与分解、F15–F18 消融及参数扫描均已整理。
 
 ### F1：跨循环投机的三种瓶颈问题图
 

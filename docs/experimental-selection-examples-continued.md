@@ -335,3 +335,7 @@
 | Loop.xpu F12：TTFT与端到端延迟双指标比较 | 将prefill与全请求latency同任务同baseline分面展示；红字标speedup的参照，不把独立归一化相加减。 | [LoopXPU F12](experimental-inference-serving-continued.md#loopxpu-f12) |
 | Loop.xpu F13：NPU步时、每步提交token数和实测TPOT | 机制收益拆成单步成本、有效成果/步与最终单位成果耗时；三组各标单位、保持同任务与方法排序，勿以简化除法替代实测。 | [LoopXPU F13](experimental-inference-serving-continued.md#loopxpu-f13) |
 | Loop.xpu F14：运行时buffer容量与组成的绝对堆叠图 | 绝对堆叠同时标总量与组成；相同绝对差可能因baseline不同而有不同百分比；注明统计范围和两配置共享同一柱的原因。 | [LoopXPU F14](experimental-inference-serving-continued.md#loopxpu-f14) |
+| Loop.xpu F15：三种branch接纳策略的控制消融 | 消融带无机制baseline与朴素机制baseline；中间事件用明确计数分母，右图只标实际测量的模型与不同参照。 | [LoopXPU F15](experimental-inference-serving-continued.md#loopxpu-f15) |
+| Loop.xpu F16：shape-aware graph管理的递进消融 | 递进消融为每项设计选择最有关联的响应指标，同时保留不利副作用；各子图标有数据的具体阶段而非暗示每项指标全测。 | [LoopXPU F16](experimental-inference-serving-continued.md#loopxpu-f16) |
+| Loop.xpu F17：prefill chunk大小的工作区与TTFT折中 | 共同参数横向对齐资源与时延绝对值，标推荐点和边际代价；勿将配色高亮当统计显著性或唯一最优。 | [LoopXPU F17](experimental-inference-serving-continued.md#loopxpu-f17) |
+| Loop.xpu F18：保留中段KV块数与稀疏loop选择扫描 | 将预算大小与机制放置拆成独立扫描，标dense参照、百分比子集分母和固定变量；拒绝数与任务质量需独立衡量。 | [LoopXPU F18](experimental-inference-serving-continued.md#loopxpu-f18) |
