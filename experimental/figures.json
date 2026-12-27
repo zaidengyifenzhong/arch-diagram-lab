@@ -13904,6 +13904,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.4：per-tile entropy book 为理想参考，实际在消费者速率下解码复杂且不易在线生成；BPC +2.4%每核面积、FP-H +19.2%、ES +1.6%，不同压缩率可参照F6。速度百分比以未压缩执行0%增益为基线，图例面积开销来自 RTL 综合估计，不是速度曲线上的第二轴。更高压缩率并不自动带来可接受的成本或所有负载提高。"
+    },
+    {
+      "id": "arxiv-2026-page-parcels-f7",
+      "source_id": "arxiv-2026-page-parcels",
+      "figure": "F7",
+      "physical_page": 15,
+      "asset": "assets/arxiv-2026-page-parcels-F7.png",
+      "sha256": "1b762ac7cded82de4dae7e70169ecf2eeeef2bfa1835044abb656071d372cca0",
+      "width": 1824,
+      "height": 864,
+      "crop_box_pdf_points": [
+        90,
+        273,
+        394,
+        417
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1：四模型按各自native footprint归一化。精确编码尺寸含64B对齐和CVT，BF16占70.9–71.2%，FP8混合精度84.4–88.2%；packing/CVT加0.91–1.09个百分点，RDT及每流状态单列，未计全部allocator/翻译/cache开销。这是捕获数据的计算结果不是硬件实测，ZipNN线并非另一套Page Parcels系统运行。"
+    },
+    {
+      "id": "arxiv-2026-page-parcels-f8",
+      "source_id": "arxiv-2026-page-parcels",
+      "figure": "F8",
+      "physical_page": 16,
+      "asset": "assets/arxiv-2026-page-parcels-F8.png",
+      "sha256": "8859f3b5124d58b1c9b37bf2fcc7ce03ef738f63189d269f6df588bd286b7b46",
+      "width": 2100,
+      "height": 720,
+      "crop_box_pdf_points": [
+        69,
+        85,
+        419,
+        205
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1：逐层top-7 KV映射，一个提示profile，应用于其他提示；行列分别输入来源和应用对象，数字为value-stream MDR，即值流大小相对原始比例。41 cells跨三架构正文变化至多0.06个百分点；图中70.7/70.8为舍入值，颜色范围窄；不是模型质量/准确率或端到端物理容量，也不保证未来任意提示。"
+    },
+    {
+      "id": "arxiv-2026-page-parcels-f9",
+      "source_id": "arxiv-2026-page-parcels",
+      "figure": "F9",
+      "physical_page": 19,
+      "asset": "assets/arxiv-2026-page-parcels-F9.png",
+      "sha256": "6f76bb4d932741ca6b5d32772877ce341209a8d8f7397a4dd41faf5f40e5ca16",
+      "width": 1788,
+      "height": 1416,
+      "crop_box_pdf_points": [
+        98,
+        94,
+        396,
+        330
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.2–7.3：绿色/黄色是压缩traffic推得的近似带宽受限上界；红色DFloat11在A100-80GB对比matched BF16实测软件解码。图中软件在batch1–8有点，后续曲线只显示投影；原生1为基线。预计加速依赖内存路径decoder够快、隐藏开销；Ramulator 2.0 replay验证流量和drain cycles，不是端到端。native roofline校准要求均误差≤10%，DSv2的14.7%被排除；校准误差不是压缩硬件预测CI。"
     }
   ],
   "sources": {
@@ -16224,6 +16281,23 @@
       "sha256": "0f7ce7ade166300dd074602f31a673d5366c6194226e617570f3a2a542391324",
       "license_evidence": "Exact arXiv v1 abstract page explicitly declares CC BY 4.0; F4, F6, F8, F10 each inspected, no separate third-party figure attribution or license exception. Exact v1 F11–F16 each inspected in same PDF; no separate third-party figure attribution or licensing exception; CC BY 4.0 applies.",
       "modifications": "Whole F4, F6, F8 and F10 cropped and rasterized 432 dpi, labels/colors intact, exclude overall captions and adjacent text. Whole F11–F16 cropped at 432 dpi, internal labels/colors intact, overall captions excluded.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-page-parcels": {
+      "title": "Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference",
+      "authors": [
+        "Maxwell Michalec",
+        "Swamit Tannu",
+        "Gurindar S. Sohi"
+      ],
+      "version": "arXiv:2612.21497v1 (2026), 26 physical pages",
+      "doi": "10.48550/arXiv.2612.21497",
+      "url": "https://arxiv.org/pdf/2612.21497v1",
+      "bytes": 968318,
+      "sha256": "b3fbca8bb79e82222629ca973192199ef89d78a7be8655fdbfefdb55aedf07f1",
+      "license_evidence": "Exact arXiv v1 page CC BY 4.0; F7–F9 inspected; no separate third-party figure attribution or exception.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

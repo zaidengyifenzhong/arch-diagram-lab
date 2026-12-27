@@ -2,17 +2,17 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **730 张实验原图（114 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **733 张实验原图（115 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
 | 数据问题 | 一张原图预览 |
 |---|---|
 | [时间序列](experimental-browse.md#browse-time) | [<img src="../experimental/assets/arxiv-2026-sbox-F4.png" alt="四FaaS任务比较无拦截、SBox及ptrace组合平均时延" width="240">](experimental-browse.md#browse-time) |
-| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-amisim-F8.png" alt="Kalman 联合求解矩阵维度扫描，CPU/GPU与模拟模拟电路的等效吞吐和能效折线" width="240">](experimental-browse.md#browse-validation) |
-| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-decompresso-F15.png" alt="decode、prefill、encoders、non-DNN四组，L1与BW扫描的speedup和EDP" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
+| [预测、验证与工作量](experimental-browse.md#browse-validation) | [<img src="../experimental/assets/arxiv-2026-page-parcels-F9.png" alt="Llama3.1与Qwen3在32K context的batch scan，HW投影与GPU软件实测分线" width="240">](experimental-browse.md#browse-validation) |
+| [参数、规模与负载扫描](experimental-browse-sensitivity.md#browse-sensitivity-cards) | [<img src="../experimental/assets/arxiv-2026-page-parcels-F8.png" alt="Qwen3、Llama3.1和Gemma2的profile prompt到apply prompt矩阵与共同色条" width="240">](experimental-browse-sensitivity.md#browse-sensitivity-cards) |
 | [分解、消融与内部指标](experimental-browse-analysis.md#browse-components-cards) | [<img src="../experimental/assets/arxiv-2026-decompresso-F14.png" alt="权重、KV/state、activations 三阶段速度与归一化EDP对照" width="240">](experimental-browse-analysis.md#browse-components-cards) |
-| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-decompresso-F16.png" alt="理想per-tile熵界和BPC、FP-H、ES各编码的速度增益与图例面积开销" width="240">](experimental-browse-cost.md#browse-cost-cards) |
+| [性能、成本与多指标](experimental-browse-cost.md#browse-cost-cards) | [<img src="../experimental/assets/arxiv-2026-page-parcels-F7.png" alt="同一模型原始容量为100%的BF16和FP8分组柱与ZipNN参考线" width="240">](experimental-browse-cost.md#browse-cost-cards) |
 
 ## 完整选读
 
@@ -36,7 +36,7 @@
 - [分解、消融与内部指标（续）](experimental-components-continued.md)：56 张完整原图。
 - [参数、性能与资源取舍](experimental-tradeoffs.md)：63 张完整原图。
 - [系统性能、通信与硬件开销](experimental-system-performance.md)：63 张完整原图。
-- [系统性能、通信与硬件开销（续）](experimental-system-performance-continued.md)：58 张完整原图。
+- [系统性能、通信与硬件开销（续）](experimental-system-performance-continued.md)：61 张完整原图。
 - [LLM推理仿真与多层验证](experimental-simulator-validation.md)：50 张完整原图。
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：13 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
@@ -2411,6 +2411,15 @@
 
 <a id="decompresso-f16"></a>
 [decompresso-f16](experimental-system-performance-continued.md#decompresso-f16)
+
+<a id="page-parcels-f7"></a>
+[page-parcels-f7](experimental-system-performance-continued.md#page-parcels-f7)
+
+<a id="page-parcels-f8"></a>
+[page-parcels-f8](experimental-system-performance-continued.md#page-parcels-f8)
+
+<a id="page-parcels-f9"></a>
+[page-parcels-f9](experimental-system-performance-continued.md#page-parcels-f9)
 
 <a id="tokensimv3-f7"></a>
 [tokensimv3-f7](experimental-simulator-validation.md#tokensimv3-f7)

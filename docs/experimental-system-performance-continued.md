@@ -1103,3 +1103,60 @@ F12(a) 标为 FP8 weights and KV cache，虚线分隔 kernels 与 steps；(b) �
 **数据 → 画法：** 用共同速度基线的分组柱与清楚标注的面积成本，理想参考用线，明确面积分母和综合条件。 对读 [F1–F9 硬件和数据格式](design-specialized-continued.md#case-decompresso)。
 
 </details>
+
+<a id="page-parcels-f7"></a>
+## 原图卡：Page Parcels F7：布局开销后的净容量
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![同一模型原始容量为100%的BF16和FP8分组柱与ZipNN参考线](../experimental/assets/arxiv-2026-page-parcels-F7.png)](../experimental/assets/arxiv-2026-page-parcels-F7.png)
+
+**F7，物理 p15，arXiv:2612.21497v1 (2026), 26 physical pages，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-page-parcels.md#page-parcels-f7) · [原文](https://arxiv.org/pdf/2612.21497v1#page=15)。
+
+**先看图：** 两个精度的百分数能不能解释成绝对GB？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1：四模型按各自native footprint归一化。精确编码尺寸含64B对齐和CVT，BF16占70.9–71.2%，FP8混合精度84.4–88.2%；packing/CVT加0.91–1.09个百分点，RDT及每流状态单列，未计全部allocator/翻译/cache开销。这是捕获数据的计算结果不是硬件实测，ZipNN线并非另一套Page Parcels系统运行。
+
+**数据 → 画法：** 分组柱匹配模型，原始100%水平线标分母；列出计入和排除的元数据，不能换成绝对容量。 对读 [机制图](design-specialized-continued.md#case-page-parcels)。
+
+</details>
+
+<a id="page-parcels-f8"></a>
+## 原图卡：Page Parcels F8：跨提示复用字典的热图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Qwen3、Llama3.1和Gemma2的profile prompt到apply prompt矩阵与共同色条](../experimental/assets/arxiv-2026-page-parcels-F8.png)](../experimental/assets/arxiv-2026-page-parcels-F8.png)
+
+**F8，物理 p16，arXiv:2612.21497v1 (2026), 26 physical pages，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-page-parcels.md#page-parcels-f8) · [原文](https://arxiv.org/pdf/2612.21497v1#page=16)。
+
+**先看图：** 对角vs非对角颜色是否代表推理准确率？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1：逐层top-7 KV映射，一个提示profile，应用于其他提示；行列分别输入来源和应用对象，数字为value-stream MDR，即值流大小相对原始比例。41 cells跨三架构正文变化至多0.06个百分点；图中70.7/70.8为舍入值，颜色范围窄；不是模型质量/准确率或端到端物理容量，也不保证未来任意提示。
+
+**数据 → 画法：** 横纵轴明确profile与apply，公共色条标精确单位和窄范围；展示数值让读者检查色差是否有实际意义。 对读 [机制图](design-specialized-continued.md#case-page-parcels)。
+
+</details>
+
+<a id="page-parcels-f9"></a>
+## 原图卡：Page Parcels F9：权重和KV覆盖与投影/实测边界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Llama3.1与Qwen3在32K context的batch scan，HW投影与GPU软件实测分线](../experimental/assets/arxiv-2026-page-parcels-F9.png)](../experimental/assets/arxiv-2026-page-parcels-F9.png)
+
+**F9，物理 p19，arXiv:2612.21497v1 (2026), 26 physical pages，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-page-parcels.md#page-parcels-f9) · [原文](https://arxiv.org/pdf/2612.21497v1#page=19)。
+
+**先看图：** 绿色与红色都来自已实现的同一硬件吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.2–7.3：绿色/黄色是压缩traffic推得的近似带宽受限上界；红色DFloat11在A100-80GB对比matched BF16实测软件解码。图中软件在batch1–8有点，后续曲线只显示投影；原生1为基线。预计加速依赖内存路径decoder够快、隐藏开销；Ramulator 2.0 replay验证流量和drain cycles，不是端到端。native roofline校准要求均误差≤10%，DSv2的14.7%被排除；校准误差不是压缩硬件预测CI。
+
+**数据 → 画法：** 同轴分面标清“projected”“measured”，不给缺测点插值；带宽上界、模型校准和实测分别注明。 对读 [机制图](design-specialized-continued.md#case-page-parcels)。
+
+</details>

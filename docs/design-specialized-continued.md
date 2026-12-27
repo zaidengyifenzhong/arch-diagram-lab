@@ -304,3 +304,88 @@ F3 对比的是资源归属：异构两设备分别按峰值计算或带宽配�
 **选图建议：** 用重写回边说明失败路径并对应 F7 的速率条件；不能只画正常编码路径。
 
 </details>
+
+<a id="case-page-parcels"></a>
+## 151. Page Parcels：从数值表示到页映射、目标内存路径
+
+样本外预印本。F1 含指数分布统计与机制示意，保持[原文链接](https://arxiv.org/pdf/2612.21497v1#page=2)，不混入两个图轨。F2–F6 完整机制图；F7–F9 [实验与计算投影](../experimental/credits-arxiv-2026-page-parcels.md)。
+
+### F2：逐值到页的压缩数据布局
+
+[![浮点数字段重编码、chunk parcel格式、53行page parcel以及64位chunk vector](../gallery/assets/arxiv-2026-page-parcels-F2-4ae9c3ca84df195d.png)](../gallery/papers/arxiv-2026-page-parcels.md#f2)
+
+*样本外原图 · Page-Parcels · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-page-parcels.md#f2) · [原文](https://arxiv.org/pdf/2612.21497v1#page=7)*
+
+**先看图：** 为什么一页有64位chunk vector但只有53行物理数据？
+
+<details><summary>核对答案与画法</summary>
+
+§3.3–3.4：4 KB页由四个16行块组成，示例重编码后12、13、16（不编码）、12行，总53、节省11行；每64 B对齐，不能节省至少一行就保持原始块。CV记录起始与结束位置及未编码状态，64位取自原页64行上界，不是53个物理line的数量。不是实测平均压缩率。
+
+**选图建议：** 从一个数值、块字段和完整页逐层放大，使用跨面板相同颜色和明确单位，给可变长布局一个小的守恒计数例子。
+
+</details>
+
+### F3：页表与可变长物理页映射
+
+[![传统PT/PTE分支与PPT/PPTE、chunk vector、跨物理frame的parcel和VA索引](../gallery/assets/arxiv-2026-page-parcels-F3-8700dfe07958e721.png)](../gallery/papers/arxiv-2026-page-parcels.md#f3)
+
+*样本外原图 · Page-Parcels · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-page-parcels.md#f3) · [原文](https://arxiv.org/pdf/2612.21497v1#page=9)*
+
+**先看图：** 物理frame和page parcel必须一对一吗？
+
+<details><summary>核对答案与画法</summary>
+
+§4：传统虚拟页映射等大物理frame；压缩parcel允许cache-line对齐地从frame内开始，多parcel可共享frame，单parcel长度不超过虚拟页故最多跨两frame。PPT替代最后一级页表；CV指出chunk位置。图框不是物理内存的容量比例。
+
+**选图建议：** 画传统/改造映射并列，给VA的索引字段与元数据层次对应；明确跨frame的边界。
+
+</details>
+
+### F4：页表项字段与标志位
+
+[![PPTE 中PFN、offset、metaID及T/F/R/V位域](../gallery/assets/arxiv-2026-page-parcels-F4-c1b6b0596de9d072.png)](../gallery/papers/arxiv-2026-page-parcels.md#f4)
+
+*样本外原图 · Page-Parcels · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-page-parcels.md#f4) · [原文](https://arxiv.org/pdf/2612.21497v1#page=9)*
+
+**先看图：** F=1 时 PFN 指的是首frame还是末frame？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1：PFN表示parcel结束的frame；offset为其开始frame内的cache-line偏移。F跨两个frame，通常需要当前及前一PPTE定位；离线连续分配可由PFN−1找到起始frame。T选BF16/FP8，R标可能含编码chunk，V分配有效；metaID索引共享字典。4 KB、64 B line时B=18、PFN46位。
+
+**选图建议：** 按bit边界画字段，并给一个尺寸实例；不要把字段图画成按时间顺序的查找流程。
+
+</details>
+
+### F5：目标内存子系统扩展数据路径
+
+[![xPU、LSQ、TLB、L1、recoded分流、RDT、decoder/recoder、memory controller和DRAM](../gallery/assets/arxiv-2026-page-parcels-F5-aa83f82140f0b505.png)](../gallery/papers/arxiv-2026-page-parcels.md#f5)
+
+*样本外原图 · Page-Parcels · 物理 p10 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-page-parcels.md#f5) · [原文](https://arxiv.org/pdf/2612.21497v1#page=10)*
+
+**先看图：** 每次L1 hit都需要经过页压缩解码器吗？
+
+<details><summary>核对答案与画法</summary>
+
+F5 的 on hit 回路与normal path to L2 独立；recoded load/store 走 decoder/recoder，RDT保存映射，DRAM含PT/PPT、CVT、正常页与page parcel区域。§4.2–4.4：地址映射与编码类型/字典职责分离，不声称把所有级cache都保持压缩，也未测量图中各箭头延迟。
+
+**选图建议：** 保留未改造数据路径及命中回路，突出新增模块与共享字典、目标存储层级，明确逻辑路径选择。
+
+</details>
+
+### F6：内存路径解码器和重编码器微结构
+
+[![decoder与recoder缓冲器、控制器、prev/target PPTE、CV、字典和旁路sign+mantissa](../gallery/assets/arxiv-2026-page-parcels-F6-c9b374fa732c8447.png)](../gallery/papers/arxiv-2026-page-parcels.md#f6)
+
+*样本外原图 · Page-Parcels · 物理 p11 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-page-parcels.md#f6) · [原文](https://arxiv.org/pdf/2612.21497v1#page=11)*
+
+**先看图：** 两面板中的数据和元数据是否沿完全同一路径？
+
+<details><summary>核对答案与画法</summary>
+
+F6(a) chunk streamer 根据prev/target PPTE及CV读取编码chunk；编码指数和outlier经控制与映射逻辑恢复，符号尾数走独立路径，输出原FP值。(b) recoder按固定chunk重编码并由writeback controller送到内存；§4.4指出当前只实现指数重编码，不能因PPT/CVT通用就声称任意codec达到相同吞吐。
+
+**选图建议：** 读写结构分面，对应字段和缓冲边界；旁路无需修改的数值位，与映射查找/存储位置控制分别表示。
+
+</details>

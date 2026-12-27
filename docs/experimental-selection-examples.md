@@ -279,3 +279,6 @@
 | Decompresso F14：静态权重、长寿命状态与激活逐步压缩 | 同一工作负载按添加顺序分组柱，EDP单列且标基线1；解释“贡献百分比”究竟除以总增益还是总性能。 | [Decompresso F14](experimental-system-performance-continued.md#decompresso-f14) |
 | Decompresso F15：内存容量/带宽敏感性按工作负载类别分面 | 两个资源轴分行、工作负载分列、速度与EDP分别画；同轴线型统一，标扫描时其他条件及归一化参考。 | [Decompresso F15](experimental-system-performance-continued.md#decompresso-f15) |
 | Decompresso F16：编码方式的速度—面积权衡 | 用共同速度基线的分组柱与清楚标注的面积成本，理想参考用线，明确面积分母和综合条件。 | [Decompresso F16](experimental-system-performance-continued.md#decompresso-f16) |
+| Page Parcels F7：布局开销后的净容量 | 分组柱匹配模型，原始100%水平线标分母；列出计入和排除的元数据，不能换成绝对容量。 | [Page-Parcels F7](experimental-system-performance-continued.md#page-parcels-f7) |
+| Page Parcels F8：跨提示复用字典的热图 | 横纵轴明确profile与apply，公共色条标精确单位和窄范围；展示数值让读者检查色差是否有实际意义。 | [Page-Parcels F8](experimental-system-performance-continued.md#page-parcels-f8) |
+| Page Parcels F9：权重和KV覆盖与投影/实测边界 | 同轴分面标清“projected”“measured”，不给缺测点插值；带宽上界、模型校准和实测分别注明。 | [Page-Parcels F9](experimental-system-performance-continued.md#page-parcels-f9) |

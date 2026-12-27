@@ -11572,6 +11572,126 @@
       "alt_text": "raw bf16 分段、dictionary、code compare、record builder、seg_check 回退和 emitter",
       "source_note": "§4.2：编码器比较 top half 和字典，打包为 code/BH/逃逸 TH；seg_check 重放消费者的读取（包含下一段预取），检查最后一 bit 是否按要求到 FIFO；若检查失败，回卷并以 plain 格式重写该段，仍完整保存数据。只表示机制及条件，不是测得的平均回退率。",
       "paper_notice": "本精确版本16张正文图均已收录：非实验 F1、F2、F3、F5、F7、F9；实验 F4、F6、F8、F10–F16。如欲了解仿真及真实基线验证范围，阅读 §5；并非所有硬件设计已制造或执行。"
+    },
+    {
+      "id": "arxiv-2026-page-parcels-F2-4ae9c3ca84df195d",
+      "asset": "assets/arxiv-2026-page-parcels-F2-4ae9c3ca84df195d.png",
+      "paper_id": "arxiv-2026-page-parcels",
+      "paper_short": "Page-Parcels",
+      "paper_title": "Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "逐值到页的压缩数据布局",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 2322,
+      "height": 1182,
+      "source_url": "https://arxiv.org/pdf/2612.21497v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.21497v1#page=7",
+      "source_version": "arXiv:2612.21497v1 (2026), 26 physical pages",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Maxwell Michalec、Swamit Tannu、Gurindar S. Sohi. Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference. arXiv:2612.21497v1 (2026), 26 physical pages. DOI: https://doi.org/10.48550/arXiv.2612.21497. Source: https://arxiv.org/pdf/2612.21497v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.21497v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "浮点数字段重编码、chunk parcel格式、53行page parcel以及64位chunk vector",
+      "source_note": "§3.3–3.4：4 KB页由四个16行块组成，示例重编码后12、13、16（不编码）、12行，总53、节省11行；每64 B对齐，不能节省至少一行就保持原始块。CV记录起始与结束位置及未编码状态，64位取自原页64行上界，不是53个物理line的数量。不是实测平均压缩率。",
+      "paper_notice": "精确版本9张编号图：F1为含统计说明的混合图，仅链接原文物理p2；F2–F6五张非实验，F7–F9三张定量图。并未测得 Page Parcels 硬件原型端到端运行。"
+    },
+    {
+      "id": "arxiv-2026-page-parcels-F3-8700dfe07958e721",
+      "asset": "assets/arxiv-2026-page-parcels-F3-8700dfe07958e721.png",
+      "paper_id": "arxiv-2026-page-parcels",
+      "paper_short": "Page-Parcels",
+      "paper_title": "Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "页表与可变长物理页映射",
+      "category": "非实验图",
+      "pdf_page": 9,
+      "width": 1824,
+      "height": 1542,
+      "source_url": "https://arxiv.org/pdf/2612.21497v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.21497v1#page=9",
+      "source_version": "arXiv:2612.21497v1 (2026), 26 physical pages",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Maxwell Michalec、Swamit Tannu、Gurindar S. Sohi. Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference. arXiv:2612.21497v1 (2026), 26 physical pages. DOI: https://doi.org/10.48550/arXiv.2612.21497. Source: https://arxiv.org/pdf/2612.21497v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.21497v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "传统PT/PTE分支与PPT/PPTE、chunk vector、跨物理frame的parcel和VA索引",
+      "source_note": "§4：传统虚拟页映射等大物理frame；压缩parcel允许cache-line对齐地从frame内开始，多parcel可共享frame，单parcel长度不超过虚拟页故最多跨两frame。PPT替代最后一级页表；CV指出chunk位置。图框不是物理内存的容量比例。",
+      "paper_notice": "精确版本9张编号图：F1为含统计说明的混合图，仅链接原文物理p2；F2–F6五张非实验，F7–F9三张定量图。并未测得 Page Parcels 硬件原型端到端运行。"
+    },
+    {
+      "id": "arxiv-2026-page-parcels-F4-c1b6b0596de9d072",
+      "asset": "assets/arxiv-2026-page-parcels-F4-c1b6b0596de9d072.png",
+      "paper_id": "arxiv-2026-page-parcels",
+      "paper_short": "Page-Parcels",
+      "paper_title": "Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "页表项字段与标志位",
+      "category": "非实验图",
+      "pdf_page": 9,
+      "width": 1566,
+      "height": 222,
+      "source_url": "https://arxiv.org/pdf/2612.21497v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.21497v1#page=9",
+      "source_version": "arXiv:2612.21497v1 (2026), 26 physical pages",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Maxwell Michalec、Swamit Tannu、Gurindar S. Sohi. Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference. arXiv:2612.21497v1 (2026), 26 physical pages. DOI: https://doi.org/10.48550/arXiv.2612.21497. Source: https://arxiv.org/pdf/2612.21497v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.21497v1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "PPTE 中PFN、offset、metaID及T/F/R/V位域",
+      "source_note": "§4.1：PFN表示parcel结束的frame；offset为其开始frame内的cache-line偏移。F跨两个frame，通常需要当前及前一PPTE定位；离线连续分配可由PFN−1找到起始frame。T选BF16/FP8，R标可能含编码chunk，V分配有效；metaID索引共享字典。4 KB、64 B line时B=18、PFN46位。",
+      "paper_notice": "精确版本9张编号图：F1为含统计说明的混合图，仅链接原文物理p2；F2–F6五张非实验，F7–F9三张定量图。并未测得 Page Parcels 硬件原型端到端运行。"
+    },
+    {
+      "id": "arxiv-2026-page-parcels-F5-aa83f82140f0b505",
+      "asset": "assets/arxiv-2026-page-parcels-F5-aa83f82140f0b505.png",
+      "paper_id": "arxiv-2026-page-parcels",
+      "paper_short": "Page-Parcels",
+      "paper_title": "Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "目标内存子系统扩展数据路径",
+      "category": "非实验图",
+      "pdf_page": 10,
+      "width": 2160,
+      "height": 612,
+      "source_url": "https://arxiv.org/pdf/2612.21497v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.21497v1#page=10",
+      "source_version": "arXiv:2612.21497v1 (2026), 26 physical pages",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Maxwell Michalec、Swamit Tannu、Gurindar S. Sohi. Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference. arXiv:2612.21497v1 (2026), 26 physical pages. DOI: https://doi.org/10.48550/arXiv.2612.21497. Source: https://arxiv.org/pdf/2612.21497v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.21497v1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "xPU、LSQ、TLB、L1、recoded分流、RDT、decoder/recoder、memory controller和DRAM",
+      "source_note": "F5 的 on hit 回路与normal path to L2 独立；recoded load/store 走 decoder/recoder，RDT保存映射，DRAM含PT/PPT、CVT、正常页与page parcel区域。§4.2–4.4：地址映射与编码类型/字典职责分离，不声称把所有级cache都保持压缩，也未测量图中各箭头延迟。",
+      "paper_notice": "精确版本9张编号图：F1为含统计说明的混合图，仅链接原文物理p2；F2–F6五张非实验，F7–F9三张定量图。并未测得 Page Parcels 硬件原型端到端运行。"
+    },
+    {
+      "id": "arxiv-2026-page-parcels-F6-c9b374fa732c8447",
+      "asset": "assets/arxiv-2026-page-parcels-F6-c9b374fa732c8447.png",
+      "paper_id": "arxiv-2026-page-parcels",
+      "paper_short": "Page-Parcels",
+      "paper_title": "Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "内存路径解码器和重编码器微结构",
+      "category": "非实验图",
+      "pdf_page": 11,
+      "width": 2208,
+      "height": 2010,
+      "source_url": "https://arxiv.org/pdf/2612.21497v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.21497v1#page=11",
+      "source_version": "arXiv:2612.21497v1 (2026), 26 physical pages",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 6 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Maxwell Michalec、Swamit Tannu、Gurindar S. Sohi. Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference. arXiv:2612.21497v1 (2026), 26 physical pages. DOI: https://doi.org/10.48550/arXiv.2612.21497. Source: https://arxiv.org/pdf/2612.21497v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.21497v1. Complete Figure 6 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "decoder与recoder缓冲器、控制器、prev/target PPTE、CV、字典和旁路sign+mantissa",
+      "source_note": "F6(a) chunk streamer 根据prev/target PPTE及CV读取编码chunk；编码指数和outlier经控制与映射逻辑恢复，符号尾数走独立路径，输出原FP值。(b) recoder按固定chunk重编码并由writeback controller送到内存；§4.4指出当前只实现指数重编码，不能因PPT/CVT通用就声称任意codec达到相同吞吐。",
+      "paper_notice": "精确版本9张编号图：F1为含统计说明的混合图，仅链接原文物理p2；F2–F6五张非实验，F7–F9三张定量图。并未测得 Page Parcels 硬件原型端到端运行。"
     }
   ],
   "paper_objects": [
@@ -12194,6 +12314,11 @@
       "paper_id": "arxiv-2026-decompresso",
       "object_group": "专用加速器与可重构/存内计算平台",
       "specific_object": "面向规则分块程序的片上数据压缩、编码解码及编译协同"
+    },
+    {
+      "paper_id": "arxiv-2026-page-parcels",
+      "object_group": "缓存、地址转换与DRAM系统",
+      "specific_object": "无损LLM权重与KV压缩的物理内存组织"
     }
   ],
   "reading_guides": [
@@ -16999,7 +17124,52 @@
           "url": "https://arxiv.org/pdf/2612.18027v1#page=7"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-page-parcels",
+      "primary_object": "缓存、地址转换与DRAM系统",
+      "specific_object": "无损LLM权重与KV压缩的物理内存组织",
+      "conditional_design_advice": "涉及内存压缩而不改计算数值时，应区分逻辑页大小、压缩块、物理边界、元数据查找与还原值路径；用于 read-only 或 write-once/streamed 模型权重及KV的假设，不可直接泛化到一般可变内存。",
+      "this_paper_figure_sequence": "F1 混合动机与思想（链接）→ F2 逐值、块、页布局 → F3 页表层次 → F4 PPTE 字段 → F5 目标系统 → F6 内部还原与 recode → F7–F9 容量、跨prompt和推理性能证据。",
+      "source_ambiguity_or_scope": "精确版本9张编号图：F1为含统计说明的混合图，仅链接原文物理p2；F2–F6五张非实验，F7–F9三张定量图。并未测得 Page Parcels 硬件原型端到端运行。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://arxiv.org/pdf/2612.21497v1#page=7"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            9
+          ],
+          "url": "https://arxiv.org/pdf/2612.21497v1#page=9"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            9
+          ],
+          "url": "https://arxiv.org/pdf/2612.21497v1#page=9"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            10
+          ],
+          "url": "https://arxiv.org/pdf/2612.21497v1#page=10"
+        },
+        {
+          "figure_id": "F6",
+          "pdf_pages": [
+            11
+          ],
+          "url": "https://arxiv.org/pdf/2612.21497v1#page=11"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录124篇论文的509个非实验图示条目（506个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso 共78篇／277条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录125篇论文的514个非实验图示条目（511个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels 共79篇／282条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
