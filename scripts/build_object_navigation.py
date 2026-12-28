@@ -121,6 +121,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'frontiers-2025-procsim': '模拟器与仿真平台',
     'nines-2026-dcsim': '互连、网络接口与数据通路',
     'parma-ditam-2025-cc4cs': 'EDA工具与电路设计表示',
+    'samos-2025-openvadl-qemu': '模拟器与仿真平台',
     'arxiv-2026-decompresso': '专用加速器与可重构/存内计算平台',
     'arxiv-2026-amisim': '模拟器与仿真平台',
     'arxiv-2026-sbox': '内存保护与资源隔离构件',

@@ -225,3 +225,21 @@ LongSight [§8.2（p11–12）](https://derrickquinn.github.io/LongSight.pdf#pag
 原文核对：Pydrofoil §4.4 [p21–22](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf#page=21)；OmniSim [p11 F8/Table 3](https://arxiv.org/pdf/2508.19299v1#page=11)；Processor Timing Validation §3 [p4–5](https://drops.dagstuhl.de/storage/01oasics/oasics-vol114-wcet2023/OASIcs.WCET.2023.2/OASIcs.WCET.2023.2.pdf#page=4)。三份本地 PDF 的哈希与现有收录记录一致。复用已有原图及署名，不重新发表图片，不运行模拟器，不增加图库计数。
 
 延伸阅读：[跨论文练习：OmniSim 与 Concorde 的加速计时边界](exercises.md#omnisim-concorde-speed-boundary)。
+
+
+<a id="case-nvm-tutorial-target-vs-implementation"></a>
+
+## NVM Tutorial：目标内存结构、技术参数与模拟器实现如何相互对应？
+
+**先看图再答：** [F3（物理 p12）](https://arxiv.org/pdf/2502.10167v2#page=12) 的混合缓存框里黄蓝面积能否直接读作能耗比例？[F4（p13）](https://arxiv.org/pdf/2502.10167v2#page=13) 改变的是整个系统容量还是每个 set 中实现于 STT-RAM 的 cache line 数量？再读 [F7/F8/F9（p17）](https://arxiv.org/pdf/2502.10167v2#page=17) 和 [F10（p18）](https://arxiv.org/pdf/2502.10167v2#page=18)，找出哪些图是计算所在的目标硬件位置，哪张图是在修改 gem5 的软件类。
+
+<details><summary>核对答案与两种实验读法</summary>
+
+- §3.3/F3 选取 CPU → 混合 SRAM/STT-RAM cache → PCM 主存，颜色区分存储技术，不表示占用、性能或能耗比例；F4 固定4路 set，`nvBlockRatio` 扫描每个 set 中非易失 cache line 的比例（0/25/50/75/100%，对应0/1/2/3/4路）。两图抽象不同：F3 是系统包含什么，F4 是参数怎样具体改变结构。Table 2 用240MHz的 SRAM 2/2 cycles 和 STT-RAM 2/8 cycles 读/写延迟，以及每次读/写能耗为模型输入；不是该图直接测出的结果。F5/F6 分别对写密集排序、读密集卷积扫描该比例，纵轴为 CPU cycles 与动态 cache 能耗（nJ）；后者不是全系统总能耗。写密集情形能耗随非易失比例增加明显，而读密集图不呈同样单调上升；不证明普遍最佳比率。
+- §3.4/F7 的简化x86处理器与LRDIMM展示 CiM 控制与DMA/芯片位置；F8 局部放大到 CiM chip 的 tile/subarray、SA、column select、logic、internal data bus；F9 用若干状态图表达一次 NAND 的数据步骤，不是实测延迟波形。F10 才展示 gem5 中 MemCtrl、MemInterface、AbstractMemory 与扩展 CimHandler、CimOperationInterface 等代码类的关系，线条表达调用/监视/扩展的软件责任，不是DRAM物理连线。读者可据 F7/F8 指定目标硬件配置，再由 F10 检查模型覆盖及抽象边界，但不能由类图直接认定物理实现正确或时间精确。
+
+**怎样选图：** 一张跨层系统图定位CPU与内存技术；一张微观组织图把配置参数对应到可数的 cache way 或子阵列；一张软件依赖图说明模拟器如何实现；再用同尺度、同配置的输出曲线验证变化。避免用一个工具流程图取代被研究硬件。
+
+</details>
+
+**来源边界：** Yun-Chih Chen 等，*Modeling and Simulating Emerging Memory Technologies: A Tutorial*，arXiv:2502.10167v2（2025-03-10，28页，1,710,645字节，SHA-256 `9dd9dabefb799a1b2345b68e713c21de8774184f33e868a89b35169e2ff7f933`）。精确[摘要版本页](https://arxiv.org/abs/2502.10167v2)链接 CC BY 4.0，但精确PDF首页同时有 ACM 限制转载的声明；F1 标明由其他文献改编，F2 混有验证表。此处仅链接和解读，不复制原图、不计入原图覆盖，未运行教程实验；不将预印本模板 DOI 占位符当成正式发表记录。

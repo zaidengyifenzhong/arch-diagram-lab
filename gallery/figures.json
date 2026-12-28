@@ -16582,6 +16582,126 @@
       "alt_text": "CC4CS分式，时钟周期经目标编译/综合和HDL simulator或ISS获取，C语句执行数通过程序profiling获取",
       "source_note": "§3.3/F2：对同一C函数、同一随机输入，将执行C语句数Nst（如用Gcov）作为目标处理器无关的分母；目标处理器编译/综合后经HW HDL仿真或SW ISS取得时钟周期数作为分子。CC4CS是cycles per executed C statement，不是IPC或秒；乘目标时钟周期τ及语句数才得时间（Eq.9）。箭头从指标项指向采集方法，非严格流水顺序，正文两项并行收集。实验-O0；之后LASSO训练和F3分布不在该图内。",
       "paper_notice": "正式出版PDF物理p1明确CC BY 4.0。F1是HLS内部抽象的CDFG，F2是建立统一度量的双路径采集方法，F3为分布拟合实证图，非实验图库不收F3。该工作是粗粒度性能估计方法，不是完整硬件时序模拟器或物理实现。"
+    },
+    {
+      "id": "samos-2025-openvadl-qemu-F1-011e9770d63ac179",
+      "asset": "assets/samos-2025-openvadl-qemu-F1-011e9770d63ac179.png",
+      "paper_id": "samos-2025-openvadl-qemu",
+      "paper_short": "OpenVADL-QEMU",
+      "paper_title": "Generation of a QEMU based instruction set simulator from a processor description in OpenVADL",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "共享处理器描述与多类生成产物总览",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 2052,
+      "height": 756,
+      "source_url": "https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf",
+      "source_page_url": "https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=4",
+      "source_version": "2025 long author preprint (SAMOS XXV associated; exact 16-page TU Wien PDF, not the short version of record)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Johannes Zottele、Matthias Raschhofer、Benedikt Huber、Andreas Krall. Generation of a QEMU based instruction set simulator from a processor description in OpenVADL. 2025 long author preprint (SAMOS XXV associated; exact 16-page TU Wien PDF, not the short version of record). Source: https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; author preprint PDF first page https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "VADL Specification经Frontend到VIAM，分支生成汇编链接器、编译器、QEMU、Architecture Synthesis及硬件和近似周期模拟器",
+      "source_note": "§3/F1：前端把统一VADL规格转为VIAM。黄色是工具链生成的产物，不是硬件模块；Architecture Synthesis映射指令行为到微架构构件，生成hardware及cycle-approximate simulator、面向microarchitecture的编译器信息；QEMU Simulator直接由VIAM生成独立功能ISS路径。本文聚焦QEMU frontend，不能因为同一IR连接近似周期模拟器就宣称本工作QEMU模型具有周期准确性。",
+      "paper_notice": "作者长预印本PDF物理p1明确CC BY 4.0，并声明并非审稿后的正式稿；正式短版DOI在该PDF仍是占位符，故不填写未经核验DOI，也不将长稿图号等同正式短版。F1–F5是生成工具、指令语义表示和翻译流程；F6–F8是宿主机上的性能评估。注意F1中QEMU Simulator与Cycle-Approximate Simulator是两条不同的产物路径，本文重点是前者，并非周期级目标硬件模型。"
+    },
+    {
+      "id": "samos-2025-openvadl-qemu-F2-dcca176f420cdcc9",
+      "asset": "assets/samos-2025-openvadl-qemu-F2-dcca176f420cdcc9.png",
+      "paper_id": "samos-2025-openvadl-qemu",
+      "paper_short": "OpenVADL-QEMU",
+      "paper_title": "Generation of a QEMU based instruction set simulator from a processor description in OpenVADL",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "指令语义的控制流与数据依赖双语义图",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 2004,
+      "height": 888,
+      "source_url": "https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf",
+      "source_page_url": "https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=4",
+      "source_version": "2025 long author preprint (SAMOS XXV associated; exact 16-page TU Wien PDF, not the short version of record)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Johannes Zottele、Matthias Raschhofer、Benedikt Huber、Andreas Krall. Generation of a QEMU based instruction set simulator from a processor description in OpenVADL. 2025 long author preprint (SAMOS XXV associated; exact 16-page TU Wien PDF, not the short version of record). Source: https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; author preprint PDF first page https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "RISC-V MULH的两个字段、两次寄存器读取、128位乘法、高64位切片及目标寄存器写；红色start→instr end，黑色依赖",
+      "source_note": "§3.1/F2：VIAM把控制流CFG与依赖图合为多重图；红色是显式CFG边，黑色为表达式及副作用依赖。MULH的两个源寄存器产生128位有符号乘积并取高64位后写目标寄存器；写是结束节点的依赖而非单独控制步骤，VADL语义定义同条指令的所有读在写之前。红边最简不等于操作无需发生，也不标出CPU乘法器时钟延迟。",
+      "paper_notice": "作者长预印本PDF物理p1明确CC BY 4.0，并声明并非审稿后的正式稿；正式短版DOI在该PDF仍是占位符，故不填写未经核验DOI，也不将长稿图号等同正式短版。F1–F5是生成工具、指令语义表示和翻译流程；F6–F8是宿主机上的性能评估。注意F1中QEMU Simulator与Cycle-Approximate Simulator是两条不同的产物路径，本文重点是前者，并非周期级目标硬件模型。"
+    },
+    {
+      "id": "samos-2025-openvadl-qemu-F3-545b747d1b8b2383",
+      "asset": "assets/samos-2025-openvadl-qemu-F3-545b747d1b8b2383.png",
+      "paper_id": "samos-2025-openvadl-qemu",
+      "paper_short": "OpenVADL-QEMU",
+      "paper_title": "Generation of a QEMU based instruction set simulator from a processor description in OpenVADL",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "动态翻译的客体指令、中间表示与宿主指令",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1908,
+      "height": 246,
+      "source_url": "https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf",
+      "source_page_url": "https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=5",
+      "source_version": "2025 long author preprint (SAMOS XXV associated; exact 16-page TU Wien PDF, not the short version of record)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Johannes Zottele、Matthias Raschhofer、Benedikt Huber、Andreas Krall. Generation of a QEMU based instruction set simulator from a processor description in OpenVADL. 2025 long author preprint (SAMOS XXV associated; exact 16-page TU Wien PDF, not the short version of record). Source: https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; author preprint PDF first page https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "RISC-V ld→TCG add与q_ld→x86_64 leaq与movq三列示例",
+      "source_note": "§4/F3：客体RISC-V指令由guest frontend翻为QEMU通用TCG IR，再经host backend编译为宿主x86_64 native指令。TB翻译后可缓存和直接执行，命中时可复用；例子说明语义映射，不是实际x86物理微操作、客体周期计数或所有访存路径模型。作者举的是简化指令序列。",
+      "paper_notice": "作者长预印本PDF物理p1明确CC BY 4.0，并声明并非审稿后的正式稿；正式短版DOI在该PDF仍是占位符，故不填写未经核验DOI，也不将长稿图号等同正式短版。F1–F5是生成工具、指令语义表示和翻译流程；F6–F8是宿主机上的性能评估。注意F1中QEMU Simulator与Cycle-Approximate Simulator是两条不同的产物路径，本文重点是前者，并非周期级目标硬件模型。"
+    },
+    {
+      "id": "samos-2025-openvadl-qemu-F4-001762dd56bd2a3f",
+      "asset": "assets/samos-2025-openvadl-qemu-F4-001762dd56bd2a3f.png",
+      "paper_id": "samos-2025-openvadl-qemu",
+      "paper_short": "OpenVADL-QEMU",
+      "paper_title": "Generation of a QEMU based instruction set simulator from a processor description in OpenVADL",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "QEMU生成器的解码与lowering双路径",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 1992,
+      "height": 672,
+      "source_url": "https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf",
+      "source_page_url": "https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=6",
+      "source_version": "2025 long author preprint (SAMOS XXV associated; exact 16-page TU Wien PDF, not the short version of record)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Johannes Zottele、Matthias Raschhofer、Benedikt Huber、Andreas Krall. Generation of a QEMU based instruction set simulator from a processor description in OpenVADL. 2025 long author preprint (SAMOS XXV associated; exact 16-page TU Wien PDF, not the short version of record). Source: https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; author preprint PDF first page https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "VIAM经Decoder Generation得到VDT，经TCG Transformation得到Lowered VIAM，两路供C-Code Generation；Guest Program在QEMU System执行",
+      "source_note": "§5–5.1/F4：由处理器描述产生VIAM，生成解码树VDT和降低后行为图，两路供生成C代码，生成的guest frontend成为QEMU System一部分。下方客体程序是在已生成的QEMU上执行的另一阶段，不是生成器IR输入。正文区分generation time（OpenVADL产出前端）、translation time（QEMU产TCG）、runtime（宿主执行原生代码）。目前machine模型生成RAM并省略外围设备，不能视为完整任意平台的SoC模型。",
+      "paper_notice": "作者长预印本PDF物理p1明确CC BY 4.0，并声明并非审稿后的正式稿；正式短版DOI在该PDF仍是占位符，故不填写未经核验DOI，也不将长稿图号等同正式短版。F1–F5是生成工具、指令语义表示和翻译流程；F6–F8是宿主机上的性能评估。注意F1中QEMU Simulator与Cycle-Approximate Simulator是两条不同的产物路径，本文重点是前者，并非周期级目标硬件模型。"
+    },
+    {
+      "id": "samos-2025-openvadl-qemu-F5-17cd4afedf3b2cd2",
+      "asset": "assets/samos-2025-openvadl-qemu-F5-17cd4afedf3b2cd2.png",
+      "paper_id": "samos-2025-openvadl-qemu",
+      "paper_short": "OpenVADL-QEMU",
+      "paper_title": "Generation of a QEMU based instruction set simulator from a processor description in OpenVADL",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "LOWERED VIAM操作顺序与TCG变量依赖",
+      "category": "非实验图",
+      "pdf_page": 9,
+      "width": 2058,
+      "height": 456,
+      "source_url": "https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf",
+      "source_page_url": "https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=9",
+      "source_version": "2025 long author preprint (SAMOS XXV associated; exact 16-page TU Wien PDF, not the short version of record)",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Johannes Zottele、Matthias Raschhofer、Benedikt Huber、Andreas Krall. Generation of a QEMU based instruction set simulator from a processor description in OpenVADL. 2025 long author preprint (SAMOS XXV associated; exact 16-page TU Wien PDF, not the short version of record). Source: https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; author preprint PDF first page https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "RISC-V ADDI的字段与regfile/constant/tmp变量依赖，红色start→tcg_add→tcg_mov→instr end",
+      "source_note": "§5.1/F5：这里客体是ADDI，而F2是MULH，不能按节点数量直接比较前后优化。lowering后计划中的依赖节点转换成TCG操作的控制节点（一个前驱和一个后继），TCG变量以依赖节点表示。中间值tmp以SSA形式生成，红箭头是TCG操作顺序，不是硬件周期或真实host机器码条数。后端可能消去额外move，需用宿主实测验证速度。",
+      "paper_notice": "作者长预印本PDF物理p1明确CC BY 4.0，并声明并非审稿后的正式稿；正式短版DOI在该PDF仍是占位符，故不填写未经核验DOI，也不将长稿图号等同正式短版。F1–F5是生成工具、指令语义表示和翻译流程；F6–F8是宿主机上的性能评估。注意F1中QEMU Simulator与Cycle-Approximate Simulator是两条不同的产物路径，本文重点是前者，并非周期级目标硬件模型。"
     }
   ],
   "paper_objects": [
@@ -17564,6 +17684,11 @@
       "paper_id": "parma-ditam-2025-cc4cs",
       "object_group": "EDA工具与电路设计表示",
       "specific_object": "HW/SW协同设计的控制数据流图及跨目标性能度量方法"
+    },
+    {
+      "paper_id": "samos-2025-openvadl-qemu",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "从处理器描述生成QEMU功能性ISS及其中间表示、翻译流程"
     }
   ],
   "reading_guides": [
@@ -24545,7 +24670,52 @@
           "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.3/OASIcs.PARMA-DITAM.2025.3.pdf#page=7"
         }
       ]
+    },
+    {
+      "paper_id": "samos-2025-openvadl-qemu",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "从处理器描述生成QEMU功能性ISS及其中间表示、翻译流程",
+      "conditional_design_advice": "当论文图涉及模拟器生成、被模拟的ISA、宿主执行三种层次，先为每张图标注抽象层级与运行阶段；再画IR中数据依赖与控制边，以独立宿主速度和目标准确性验证分别支持主张。",
+      "this_paper_figure_sequence": "F1 工具生成总体结构 → F2 指令语义图 → F3 动态翻译流程 → F4 QEMU前端生成流程 → F5 TCG形式的IR例子 → F6–F8 宿主执行与解码性能。",
+      "source_ambiguity_or_scope": "作者长预印本PDF物理p1明确CC BY 4.0，并声明并非审稿后的正式稿；正式短版DOI在该PDF仍是占位符，故不填写未经核验DOI，也不将长稿图号等同正式短版。F1–F5是生成工具、指令语义表示和翻译流程；F6–F8是宿主机上的性能评估。注意F1中QEMU Simulator与Cycle-Approximate Simulator是两条不同的产物路径，本文重点是前者，并非周期级目标硬件模型。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=4"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=4"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=5"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=6"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            9
+          ],
+          "url": "https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=9"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录196篇论文的717个非实验图示条目（714个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS 共150篇／485条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录197篇论文的722个非实验图示条目（719个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU 共151篇／490条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

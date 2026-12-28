@@ -273,3 +273,88 @@ F1从交换机出口的4种队列和仲裁器开始，F2换到三层拓扑展示
 **选图建议：** 指标采集框图优先展示分式、数据生产者和工具；对比不同目标时声明相同输入、统计对象及单位。
 
 </details>
+
+<a id="case-openvadl-qemu"></a>
+## 223. OpenVADL：由ISA描述生成QEMU前端，区分生成、翻译、执行
+
+F1先区分同一处理器描述生成的不同工具；F2表示一个客体指令的语义依赖，F3展示已生成QEMU如何在运行中动态翻译客体指令，F4才是前端生成流程，F5进一步展示TCG lowering的IR形态。F2的MULH与F5的ADDI不是同一条指令的前后图。F6–F8测功能性模拟器宿主速度而非目标处理器周期。
+
+### F1：共享处理器描述与多类生成产物总览
+
+[![VADL Specification经Frontend到VIAM，分支生成汇编链接器、编译器、QEMU、Architecture Synthesis及硬件和近似周期模拟器](../gallery/assets/samos-2025-openvadl-qemu-F1-011e9770d63ac179.png)](../gallery/papers/samos-2025-openvadl-qemu.md#f1)
+
+*样本外原图 · OpenVADL-QEMU · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/samos-2025-openvadl-qemu.md#f1) · [原文](https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=4)*
+
+**先看图：** QEMU框与近似周期模拟器框为何分开？黄色是否是一组硬件执行单元？
+
+<details><summary>核对答案与画法</summary>
+
+§3/F1：前端把统一VADL规格转为VIAM。黄色是工具链生成的产物，不是硬件模块；Architecture Synthesis映射指令行为到微架构构件，生成hardware及cycle-approximate simulator、面向microarchitecture的编译器信息；QEMU Simulator直接由VIAM生成独立功能ISS路径。本文聚焦QEMU frontend，不能因为同一IR连接近似周期模拟器就宣称本工作QEMU模型具有周期准确性。
+
+**选图建议：** 总览图保留从共用输入到不同产物的分支，区分工具软件、硬件产物与时序模型，不把生成关系画成运行时依赖。
+
+</details>
+
+### F2：指令语义的控制流与数据依赖双语义图
+
+[![RISC-V MULH的两个字段、两次寄存器读取、128位乘法、高64位切片及目标寄存器写；红色start→instr end，黑色依赖](../gallery/assets/samos-2025-openvadl-qemu-F2-dcca176f420cdcc9.png)](../gallery/papers/samos-2025-openvadl-qemu.md#f2)
+
+*样本外原图 · OpenVADL-QEMU · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/samos-2025-openvadl-qemu.md#f2) · [原文](https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=4)*
+
+**先看图：** 从start直接到instr end的红箭头是否说明MULH不需要乘法？黑色箭头含义与红色相同吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3.1/F2：VIAM把控制流CFG与依赖图合为多重图；红色是显式CFG边，黑色为表达式及副作用依赖。MULH的两个源寄存器产生128位有符号乘积并取高64位后写目标寄存器；写是结束节点的依赖而非单独控制步骤，VADL语义定义同条指令的所有读在写之前。红边最简不等于操作无需发生，也不标出CPU乘法器时钟延迟。
+
+**选图建议：** 同一图内双重边语义应由颜色和图注明确区分，并保留位宽与语义边界；不把数据依赖拓扑解释为流水线时间。
+
+</details>
+
+### F3：动态翻译的客体指令、中间表示与宿主指令
+
+[![RISC-V ld→TCG add与q_ld→x86_64 leaq与movq三列示例](../gallery/assets/samos-2025-openvadl-qemu-F3-545b747d1b8b2383.png)](../gallery/papers/samos-2025-openvadl-qemu.md#f3)
+
+*样本外原图 · OpenVADL-QEMU · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/samos-2025-openvadl-qemu.md#f3) · [原文](https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=5)*
+
+**先看图：** 图中x86_64指令是客体硬件真实执行的微操作吗？哪一步在每个Translation Block的翻译阶段发生？
+
+<details><summary>核对答案与画法</summary>
+
+§4/F3：客体RISC-V指令由guest frontend翻为QEMU通用TCG IR，再经host backend编译为宿主x86_64 native指令。TB翻译后可缓存和直接执行，命中时可复用；例子说明语义映射，不是实际x86物理微操作、客体周期计数或所有访存路径模型。作者举的是简化指令序列。
+
+**选图建议：** 用三列等宽表示串起客体、IR与宿主，并写清这是翻译而非目标硬件数据流；同一例子贯穿列以减少概念跳跃。
+
+</details>
+
+### F4：QEMU生成器的解码与lowering双路径
+
+[![VIAM经Decoder Generation得到VDT，经TCG Transformation得到Lowered VIAM，两路供C-Code Generation；Guest Program在QEMU System执行](../gallery/assets/samos-2025-openvadl-qemu-F4-001762dd56bd2a3f.png)](../gallery/papers/samos-2025-openvadl-qemu.md#f4)
+
+*样本外原图 · OpenVADL-QEMU · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/samos-2025-openvadl-qemu.md#f4) · [原文](https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=6)*
+
+**先看图：** 下方Guest Program是否被OpenVADL编译器转换成Lowered VIAM？哪部分只在生成期完成？
+
+<details><summary>核对答案与画法</summary>
+
+§5–5.1/F4：由处理器描述产生VIAM，生成解码树VDT和降低后行为图，两路供生成C代码，生成的guest frontend成为QEMU System一部分。下方客体程序是在已生成的QEMU上执行的另一阶段，不是生成器IR输入。正文区分generation time（OpenVADL产出前端）、translation time（QEMU产TCG）、runtime（宿主执行原生代码）。目前machine模型生成RAM并省略外围设备，不能视为完整任意平台的SoC模型。
+
+**选图建议：** 生成流程图与运行入口用不同箭头标签与边界，显示双支路何时汇合，区分被生成代码和被模拟程序。
+
+</details>
+
+### F5：LOWERED VIAM操作顺序与TCG变量依赖
+
+[![RISC-V ADDI的字段与regfile/constant/tmp变量依赖，红色start→tcg_add→tcg_mov→instr end](../gallery/assets/samos-2025-openvadl-qemu-F5-17cd4afedf3b2cd2.png)](../gallery/papers/samos-2025-openvadl-qemu.md#f5)
+
+*样本外原图 · OpenVADL-QEMU · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/samos-2025-openvadl-qemu.md#f5) · [原文](https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=9)*
+
+**先看图：** 这幅图和F2是同一条指令lowering前后的变化吗？红色顺序表示两个真实目标周期吗？
+
+<details><summary>核对答案与画法</summary>
+
+§5.1/F5：这里客体是ADDI，而F2是MULH，不能按节点数量直接比较前后优化。lowering后计划中的依赖节点转换成TCG操作的控制节点（一个前驱和一个后继），TCG变量以依赖节点表示。中间值tmp以SSA形式生成，红箭头是TCG操作顺序，不是硬件周期或真实host机器码条数。后端可能消去额外move，需用宿主实测验证速度。
+
+**选图建议：** 前后IR图最好用同一指令；若案例不同就明确标明，显示数据依赖及操作顺序的变化，不推断硬件时间。
+
+</details>

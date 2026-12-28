@@ -717,7 +717,12 @@
     "nines-2026-dcsim-F2-5d42e9fd9997aaf0",
     "nines-2026-dcsim-F14-c8141bd2ba6cbbaf",
     "parma-ditam-2025-cc4cs-F1-22dc2d5c628ae433",
-    "parma-ditam-2025-cc4cs-F2-58ffaf44a76188d4"
+    "parma-ditam-2025-cc4cs-F2-58ffaf44a76188d4",
+    "samos-2025-openvadl-qemu-F1-011e9770d63ac179",
+    "samos-2025-openvadl-qemu-F2-dcca176f420cdcc9",
+    "samos-2025-openvadl-qemu-F3-545b747d1b8b2383",
+    "samos-2025-openvadl-qemu-F4-001762dd56bd2a3f",
+    "samos-2025-openvadl-qemu-F5-17cd4afedf3b2cd2"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -756,9 +761,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 196,
-    "entries": 717,
-    "original_figure_entries": 714,
+    "papers": 197,
+    "entries": 722,
+    "original_figure_entries": 719,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -2145,6 +2150,17 @@
       "figure_numbers": [
         1,
         2
+      ]
+    },
+    {
+      "paper_id": "samos-2025-openvadl-qemu",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5
       ]
     }
   ]
