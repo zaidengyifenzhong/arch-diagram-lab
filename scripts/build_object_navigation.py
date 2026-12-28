@@ -124,6 +124,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'samos-2025-openvadl-qemu': '模拟器与仿真平台',
     'asplos-2025-parendi': '模拟器与仿真平台',
     'ispass-2026-mess-reassessment': '模拟器与仿真平台',
+    'arxiv-2026-retention-axi': '缓存、地址转换与DRAM系统',
     'arxiv-2026-decompresso': '专用加速器与可重构/存内计算平台',
     'arxiv-2026-amisim': '模拟器与仿真平台',
     'arxiv-2026-sbox': '内存保护与资源隔离构件',

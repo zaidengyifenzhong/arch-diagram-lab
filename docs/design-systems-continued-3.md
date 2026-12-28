@@ -395,3 +395,72 @@ F3把目标RTL的计算依赖映射到宿主进程的计算与通信阶段，F12
 **选图建议：** 解释弱扩展用同一宿主资源轴并改变目标设计规模，示意图与测量图分开；结合F11实测kHz与跨系统速度比，避免把示意高度当数据。
 
 </details>
+
+<a id="case-retention-axi"></a>
+## 225. Retention-AXI：从系统接口到控制状态、缓存行与位级数据映射
+
+F3示意处理器AXI与NVM设备之间的转换边界；F5细化状态机；F7把指令携带的fast-store状态扩展到缓存行回写路径；F8展示按位重要性转换的数据布局。先看[原文F1物理p2](https://arxiv.org/pdf/2608.06725v1#page=2)系统原型范围；设备图标来源未单独核验，不重复发布。
+
+### F3：AXI到NVM控制器的模块职责与边界
+
+[![nvRAM IP包围AXI converter和memory driver，五个AXI通道及FSM/Next State](../gallery/assets/arxiv-2026-retention-axi-F3-75e110e6542aefd3.png)](../gallery/papers/arxiv-2026-retention-axi.md#f3)
+
+*样本外原图 · Retention-AXI · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-retention-axi.md#f3) · [原文](https://arxiv.org/pdf/2608.06725v1#page=5)*
+
+**先看图：** 左侧Read Address/Write Address这些是不同存储芯片吗？右侧Memory Driver与FSM有什么区别？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1/F3：AXI converter承接处理器侧地址、数据、响应等通道，FSM控制协议/设备时序，Memory Driver与原型PCB上的NVM芯片交互。灰色外框标nvRAM IP，而不是整块SoC或所有存储介质。箭头显示接口与控制关系，不表示测量延迟，也没有画出所有信号位宽。正文说明AXI数据32bit、此NVM接口16bit，两半字分步处理，F5展示状态路径。
+
+**选图建议：** 先画控制器的两侧接口与内部职责，再单独画状态机说明协议转换；模块框大小不能解释面积、箭头不能解释吞吐。
+
+</details>
+
+### F5：AXI控制状态机的上下半字与burst路径
+
+[![idle、write low/up/wait/burst、read low/up/wait/burst与有向状态连接](../gallery/assets/arxiv-2026-retention-axi-F5-527e1e4333da3477.png)](../gallery/papers/arxiv-2026-retention-axi.md#f5)
+
+*样本外原图 · Retention-AXI · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-retention-axi.md#f5) · [原文](https://arxiv.org/pdf/2608.06725v1#page=6)*
+
+**先看图：** 图中绿色/黑色箭头是否提供了精确状态转移时序？每个32bit访问必定经过所有状态吗？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1/F5：32bit AXI字拆到16bit设备接口，low/up处理低高半字，读写有独立分支，wait/burst分别反映等待与连续传输路径。正文指出可跳过不需要的半字处理，并支持burst；图仅画状态连接而非所有转移的精确守卫，颜色语义未在图注明示。100MHz时钟使一个FSM时钟周期10ns，但访问总耗时依赖路径和等待，不等于数方框。
+
+**选图建议：** 用状态机呈现互斥状态和路径；标出协议位宽转换及条件分支，实际周期数应由时序图或测量验证。
+
+</details>
+
+### F7：fast-store缓存行标志驱动地址路由
+
+[![四段Fast/Slow、地址MSB改写与AXI慢/快外围、SRAM可配置延迟示意](../gallery/assets/arxiv-2026-retention-axi-F7-99a40d97a928531b.png)](../gallery/papers/arxiv-2026-retention-axi.md#f7)
+
+*样本外原图 · Retention-AXI · 物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-retention-axi.md#f7) · [原文](https://arxiv.org/pdf/2608.06725v1#page=8)*
+
+**先看图：** 一个cache line只有三个double word允许fast，第四个要求slow，整行回写走哪条路？
+
+<details><summary>核对答案与画法</summary>
+
+§4.2.1/F7：write-back cache每行四个double words，分别附fast-store flag，四个全部为fast才把地址MSB置1并转发整行至fast peripheral；任一slow则维持地址不变走slow peripheral。图中带可配置delay的SRAM表示原型中的时序实现安排，不表示实测NVM保留时间。示例行256bit与地址窗口是本文设计的选择，不是通用RISC-V规则。
+
+**选图建议：** 用相同数据宽度的两个具体例子显示判定前状态与判定后数据路径；标注策略条件、地址空间区别，不把策略图当性能图。
+
+</details>
+
+### F8：按位重要性写入的矩阵转置视图
+
+[![Normal和Transposed view、同索引位列与slow/fast写入策略示意](../gallery/assets/arxiv-2026-retention-axi-F8-037dffd7dd8edf42.png)](../gallery/papers/arxiv-2026-retention-axi.md#f8)
+
+*样本外原图 · Retention-AXI · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-retention-axi.md#f8) · [原文](https://arxiv.org/pdf/2608.06725v1#page=9)*
+
+**先看图：** 四行四列是实际硬件容量吗？转置视图是否意味着CPU的每个数值被永久重新编码？
+
+<details><summary>核对答案与画法</summary>
+
+§4.3/F8：原型外围缓冲的实际描述为64×64矩阵，图用省略后的少量行列举例；普通视图按行，转置视图按列聚集多个字中同索引bit，同列可选统一write mode。读时可逆转置，读写模式的两个独立单bit寄存器控制；外围标为non-cacheable避免不同视图访问产生陈旧缓存。图中具体列分配是选择策略示例，不表示测得retention时长或所有数据的MSB总必须slow。
+
+**选图建议：** 用小矩阵解释逻辑转置并标实际规模、两种访问方向及可逆关系，保留数据索引帮助读者跟踪同一bit；硬件资源随容量增长另作量化。
+
+</details>

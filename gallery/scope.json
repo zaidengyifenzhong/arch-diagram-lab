@@ -724,7 +724,11 @@
     "samos-2025-openvadl-qemu-F4-001762dd56bd2a3f",
     "samos-2025-openvadl-qemu-F5-17cd4afedf3b2cd2",
     "asplos-2025-parendi-F3-8ef737bfc6ed64e9",
-    "asplos-2025-parendi-F12-eac43a209c25e8de"
+    "asplos-2025-parendi-F12-eac43a209c25e8de",
+    "arxiv-2026-retention-axi-F3-75e110e6542aefd3",
+    "arxiv-2026-retention-axi-F5-527e1e4333da3477",
+    "arxiv-2026-retention-axi-F7-99a40d97a928531b",
+    "arxiv-2026-retention-axi-F8-037dffd7dd8edf42"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -763,9 +767,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 198,
-    "entries": 724,
-    "original_figure_entries": 721,
+    "papers": 199,
+    "entries": 728,
+    "original_figure_entries": 725,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -2171,6 +2175,16 @@
       "figure_numbers": [
         3,
         12
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-retention-axi",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        3,
+        5,
+        7,
+        8
       ]
     }
   ]

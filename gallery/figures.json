@@ -16750,6 +16750,102 @@
       "alt_text": "N/2N/3N-core目标SoC对应不同彩色fiber计算负载，横轴宿主tile，纵轴t_comp",
       "source_note": "§6.3/F12：N、2N、3N表示被模拟SoC核数/设计大小；横轴Tile是IPU宿主资源，纵轴t_comp是计算阶段时间的概念示意。假定扩大设计使fiber数量增加，少部分长fiber决定每轮计算的最慢任务，其他较短fiber可以填入原来未充分利用的宿主处理资源，故弱扩展在一段区间内可保持模拟速率；当逐渐饱和时，增大设计使模拟速率下降。图形颜色与堆叠表示工作分配概念而非实测时间、并不保证任意更大规模恒定速率；F11才是实证。不要把目标核心数与宿主tile数相除当作本图给出的效率。",
       "paper_notice": "精确 arXiv:2403.04714v2 PDF物理p1及[版本摘要页](https://arxiv.org/abs/2403.04714v2)均明确CC BY 4.0；仅使用该15页版本，不混用其他排版。F1引用外部数据[44]，F2显示IPU芯片/服务器板图像，其独立来源未核验，均仅保留[原文p1](https://arxiv.org/pdf/2403.04714v2#page=1)及[原文p2](https://arxiv.org/pdf/2403.04714v2#page=2)入口；F3与F12为机制与概念解释图。F6含机制示意和实验结果，作为混合整图放在实验轨；其余F4–F11、F13–F17为实证图。IPU是运行RTL模拟器的宿主硬件，不是被模拟SoC。此篇为样本外ASPLOS论文，不改变固定100篇。"
+    },
+    {
+      "id": "arxiv-2026-retention-axi-F3-75e110e6542aefd3",
+      "asset": "assets/arxiv-2026-retention-axi-F3-75e110e6542aefd3.png",
+      "paper_id": "arxiv-2026-retention-axi",
+      "paper_short": "Retention-AXI",
+      "paper_title": "Retention-Aware RISC-V ISA Extension and Memory Controller on FPGA for MLC NVM",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "AXI到NVM控制器的模块职责与边界",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1464,
+      "height": 756,
+      "source_url": "https://arxiv.org/pdf/2608.06725v1",
+      "source_page_url": "https://arxiv.org/pdf/2608.06725v1#page=5",
+      "source_version": "arXiv:2608.06725v1 (2026-08-07), exact 16-page preprint",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Mina Ibrahim、Martel Shokry、Lokesh Siddhu、Lars Bauer、Hassan Nassar、Jörg Henkel. Retention-Aware RISC-V ISA Extension and Memory Controller on FPGA for MLC NVM. arXiv:2608.06725v1 (2026-08-07), exact 16-page preprint. DOI: https://doi.org/10.48550/arXiv.2608.06725. Source: https://arxiv.org/pdf/2608.06725v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; arXiv version-specific abstract license https://arxiv.org/abs/2608.06725v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "nvRAM IP包围AXI converter和memory driver，五个AXI通道及FSM/Next State",
+      "source_note": "§4.1/F3：AXI converter承接处理器侧地址、数据、响应等通道，FSM控制协议/设备时序，Memory Driver与原型PCB上的NVM芯片交互。灰色外框标nvRAM IP，而不是整块SoC或所有存储介质。箭头显示接口与控制关系，不表示测量延迟，也没有画出所有信号位宽。正文说明AXI数据32bit、此NVM接口16bit，两半字分步处理，F5展示状态路径。",
+      "paper_notice": "精确 [arXiv:2608.06725v1 摘要页](https://arxiv.org/abs/2608.06725v1) 明确 CC BY 4.0；PDF未见冲突条款。收录F3/F5/F7/F8自有机制图；F8嵌入原作者Mina Ibrahim的本科论文演示页文字层，保留论文中的可见图示，署名含该作者。F1含设备图标，F2含背景器件图与引文，F4/F9装置照片，F6代码片段、F10泛化编译过程图均仅原文链接，不计图库。F11–F15为实证/波形/综合输出。样本外预印本，未宣称正式发表或运行FPGA实验。"
+    },
+    {
+      "id": "arxiv-2026-retention-axi-F5-527e1e4333da3477",
+      "asset": "assets/arxiv-2026-retention-axi-F5-527e1e4333da3477.png",
+      "paper_id": "arxiv-2026-retention-axi",
+      "paper_short": "Retention-AXI",
+      "paper_title": "Retention-Aware RISC-V ISA Extension and Memory Controller on FPGA for MLC NVM",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "AXI控制状态机的上下半字与burst路径",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 1596,
+      "height": 1194,
+      "source_url": "https://arxiv.org/pdf/2608.06725v1",
+      "source_page_url": "https://arxiv.org/pdf/2608.06725v1#page=6",
+      "source_version": "arXiv:2608.06725v1 (2026-08-07), exact 16-page preprint",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Mina Ibrahim、Martel Shokry、Lokesh Siddhu、Lars Bauer、Hassan Nassar、Jörg Henkel. Retention-Aware RISC-V ISA Extension and Memory Controller on FPGA for MLC NVM. arXiv:2608.06725v1 (2026-08-07), exact 16-page preprint. DOI: https://doi.org/10.48550/arXiv.2608.06725. Source: https://arxiv.org/pdf/2608.06725v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; arXiv version-specific abstract license https://arxiv.org/abs/2608.06725v1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "idle、write low/up/wait/burst、read low/up/wait/burst与有向状态连接",
+      "source_note": "§4.1/F5：32bit AXI字拆到16bit设备接口，low/up处理低高半字，读写有独立分支，wait/burst分别反映等待与连续传输路径。正文指出可跳过不需要的半字处理，并支持burst；图仅画状态连接而非所有转移的精确守卫，颜色语义未在图注明示。100MHz时钟使一个FSM时钟周期10ns，但访问总耗时依赖路径和等待，不等于数方框。",
+      "paper_notice": "精确 [arXiv:2608.06725v1 摘要页](https://arxiv.org/abs/2608.06725v1) 明确 CC BY 4.0；PDF未见冲突条款。收录F3/F5/F7/F8自有机制图；F8嵌入原作者Mina Ibrahim的本科论文演示页文字层，保留论文中的可见图示，署名含该作者。F1含设备图标，F2含背景器件图与引文，F4/F9装置照片，F6代码片段、F10泛化编译过程图均仅原文链接，不计图库。F11–F15为实证/波形/综合输出。样本外预印本，未宣称正式发表或运行FPGA实验。"
+    },
+    {
+      "id": "arxiv-2026-retention-axi-F7-99a40d97a928531b",
+      "asset": "assets/arxiv-2026-retention-axi-F7-99a40d97a928531b.png",
+      "paper_id": "arxiv-2026-retention-axi",
+      "paper_short": "Retention-AXI",
+      "paper_title": "Retention-Aware RISC-V ISA Extension and Memory Controller on FPGA for MLC NVM",
+      "figure_number": 7,
+      "figure_title": "图 7",
+      "figure_type": "fast-store缓存行标志驱动地址路由",
+      "category": "非实验图",
+      "pdf_page": 8,
+      "width": 1398,
+      "height": 636,
+      "source_url": "https://arxiv.org/pdf/2608.06725v1",
+      "source_page_url": "https://arxiv.org/pdf/2608.06725v1#page=8",
+      "source_version": "arXiv:2608.06725v1 (2026-08-07), exact 16-page preprint",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 7 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Mina Ibrahim、Martel Shokry、Lokesh Siddhu、Lars Bauer、Hassan Nassar、Jörg Henkel. Retention-Aware RISC-V ISA Extension and Memory Controller on FPGA for MLC NVM. arXiv:2608.06725v1 (2026-08-07), exact 16-page preprint. DOI: https://doi.org/10.48550/arXiv.2608.06725. Source: https://arxiv.org/pdf/2608.06725v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; arXiv version-specific abstract license https://arxiv.org/abs/2608.06725v1. Complete Figure 7 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "四段Fast/Slow、地址MSB改写与AXI慢/快外围、SRAM可配置延迟示意",
+      "source_note": "§4.2.1/F7：write-back cache每行四个double words，分别附fast-store flag，四个全部为fast才把地址MSB置1并转发整行至fast peripheral；任一slow则维持地址不变走slow peripheral。图中带可配置delay的SRAM表示原型中的时序实现安排，不表示实测NVM保留时间。示例行256bit与地址窗口是本文设计的选择，不是通用RISC-V规则。",
+      "paper_notice": "精确 [arXiv:2608.06725v1 摘要页](https://arxiv.org/abs/2608.06725v1) 明确 CC BY 4.0；PDF未见冲突条款。收录F3/F5/F7/F8自有机制图；F8嵌入原作者Mina Ibrahim的本科论文演示页文字层，保留论文中的可见图示，署名含该作者。F1含设备图标，F2含背景器件图与引文，F4/F9装置照片，F6代码片段、F10泛化编译过程图均仅原文链接，不计图库。F11–F15为实证/波形/综合输出。样本外预印本，未宣称正式发表或运行FPGA实验。"
+    },
+    {
+      "id": "arxiv-2026-retention-axi-F8-037dffd7dd8edf42",
+      "asset": "assets/arxiv-2026-retention-axi-F8-037dffd7dd8edf42.png",
+      "paper_id": "arxiv-2026-retention-axi",
+      "paper_short": "Retention-AXI",
+      "paper_title": "Retention-Aware RISC-V ISA Extension and Memory Controller on FPGA for MLC NVM",
+      "figure_number": 8,
+      "figure_title": "图 8",
+      "figure_type": "按位重要性写入的矩阵转置视图",
+      "category": "非实验图",
+      "pdf_page": 9,
+      "width": 2022,
+      "height": 960,
+      "source_url": "https://arxiv.org/pdf/2608.06725v1",
+      "source_page_url": "https://arxiv.org/pdf/2608.06725v1#page=9",
+      "source_version": "arXiv:2608.06725v1 (2026-08-07), exact 16-page preprint",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 8 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Mina Ibrahim、Martel Shokry、Lokesh Siddhu、Lars Bauer、Hassan Nassar、Jörg Henkel. Retention-Aware RISC-V ISA Extension and Memory Controller on FPGA for MLC NVM. arXiv:2608.06725v1 (2026-08-07), exact 16-page preprint. DOI: https://doi.org/10.48550/arXiv.2608.06725. Source: https://arxiv.org/pdf/2608.06725v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; arXiv version-specific abstract license https://arxiv.org/abs/2608.06725v1. Complete Figure 8 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Normal和Transposed view、同索引位列与slow/fast写入策略示意",
+      "source_note": "§4.3/F8：原型外围缓冲的实际描述为64×64矩阵，图用省略后的少量行列举例；普通视图按行，转置视图按列聚集多个字中同索引bit，同列可选统一write mode。读时可逆转置，读写模式的两个独立单bit寄存器控制；外围标为non-cacheable避免不同视图访问产生陈旧缓存。图中具体列分配是选择策略示例，不表示测得retention时长或所有数据的MSB总必须slow。",
+      "paper_notice": "精确 [arXiv:2608.06725v1 摘要页](https://arxiv.org/abs/2608.06725v1) 明确 CC BY 4.0；PDF未见冲突条款。收录F3/F5/F7/F8自有机制图；F8嵌入原作者Mina Ibrahim的本科论文演示页文字层，保留论文中的可见图示，署名含该作者。F1含设备图标，F2含背景器件图与引文，F4/F9装置照片，F6代码片段、F10泛化编译过程图均仅原文链接，不计图库。F11–F15为实证/波形/综合输出。样本外预印本，未宣称正式发表或运行FPGA实验。"
     }
   ],
   "paper_objects": [
@@ -17742,6 +17838,11 @@
       "paper_id": "asplos-2025-parendi",
       "object_group": "模拟器与仿真平台",
       "specific_object": "Graphcore IPU宿主上的并行RTL依赖图划分、BSP周期与fiber负载不平衡"
+    },
+    {
+      "paper_id": "arxiv-2026-retention-axi",
+      "object_group": "缓存、地址转换与DRAM系统",
+      "specific_object": "可选择数据保留时间的RISC-V/AXI存储控制器、缓存行状态与位级转置"
     }
   ],
   "reading_guides": [
@@ -24792,7 +24893,45 @@
           "url": "https://arxiv.org/pdf/2403.04714v2#page=9"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-retention-axi",
+      "primary_object": "缓存、地址转换与DRAM系统",
+      "specific_object": "可选择数据保留时间的RISC-V/AXI存储控制器、缓存行状态与位级转置",
+      "conditional_design_advice": "硬件原型论文应以接口框图说明模块职责，再用状态机、地址与数据路径以及局部布局示例说明策略从ISA落到硬件，分清控制流与数据流；实证时间、资源和可靠性单列。",
+      "this_paper_figure_sequence": "F1整体映射 → F2器件动机 → F3控制器模块 → F4原型适配板 → F5 FSM → F6代码接口 → F7缓存行路由 → F8转置位布局 → F9原型测量装置 → F10编译 → F11–F15时间与资源证据。",
+      "source_ambiguity_or_scope": "精确 [arXiv:2608.06725v1 摘要页](https://arxiv.org/abs/2608.06725v1) 明确 CC BY 4.0；PDF未见冲突条款。收录F3/F5/F7/F8自有机制图；F8嵌入原作者Mina Ibrahim的本科论文演示页文字层，保留论文中的可见图示，署名含该作者。F1含设备图标，F2含背景器件图与引文，F4/F9装置照片，F6代码片段、F10泛化编译过程图均仅原文链接，不计图库。F11–F15为实证/波形/综合输出。样本外预印本，未宣称正式发表或运行FPGA实验。",
+      "source_examples": [
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://arxiv.org/pdf/2608.06725v1#page=5"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://arxiv.org/pdf/2608.06725v1#page=6"
+        },
+        {
+          "figure_id": "F7",
+          "pdf_pages": [
+            8
+          ],
+          "url": "https://arxiv.org/pdf/2608.06725v1#page=8"
+        },
+        {
+          "figure_id": "F8",
+          "pdf_pages": [
+            9
+          ],
+          "url": "https://arxiv.org/pdf/2608.06725v1#page=9"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录198篇论文的724个非实验图示条目（721个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi 共152篇／492条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录199篇论文的728个非实验图示条目（725个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI 共153篇／496条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
