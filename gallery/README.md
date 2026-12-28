@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**179篇 / 663个非实验图示条目（660个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**180篇 / 666个非实验图示条目（663个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -947,3 +947,8 @@ EDA工具与电路设计表示 · 物理反馈驱动的芯片宏单元布局生�
 专用加速器与可重构/存内计算平台 · 民用地球观测嵌入式FPGA双DPU与APU分工 · 2张
 
 [![图中不同颜色表示DPU/APU，实线与虚线标明已在模块测量或尚未联合运行](assets/arxiv-2026-cubesat-dpu-F2-5d6af3d28f38d7a5.png)](papers/arxiv-2026-cubesat-dpu.md#f2)
+
+## [OpenMP-Offload](papers/arxiv-2026-openmp-offloading.md)
+运行时与调度系统 · 节点内多GPU OpenMP Offloading通信与任务调度 · 3张
+
+[![3D域四GPU层、interior/halo/ghost plane及固定k平面展平](assets/arxiv-2026-openmp-offloading-F1-770d8bb8d36c083c.png)](papers/arxiv-2026-openmp-offloading.md#f1)

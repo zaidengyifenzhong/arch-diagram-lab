@@ -476,3 +476,41 @@
 **数据 → 画法：** 异构加速器实验并列设备时延、共运行自身基线比与完整应用耗时；分别标计时边界和工作负载，百分比不能做跨任务加速相加。 对读 [机制图](design-systems-continued-2.md#case-cubesat-dpu)。
 
 </details>
+
+<a id="openmp-offload-f3"></a>
+## 原图卡：OpenMP-Offload F3：三平台两GPU数与网格规模的求解器耗时
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![3×2分面，多GPU实现与单GPU基线的分组柱，solver seconds，标注v4 speedup](../experimental/assets/arxiv-2026-openmp-offloading-F3.png)](../experimental/assets/arxiv-2026-openmp-offloading-F3.png)
+
+**F3，物理 p17，arXiv 2608.11882v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-openmp-offloading.md#openmp-offload-f3) · [原文](https://arxiv.org/pdf/2608.11882v1#page=17)。
+
+**先看图：** 图中柱高度是加速比吗？不同厂商的speedup注释是否使用同一绝对耗时分母？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5/7与F3：三平台对每种网格N³（512³至1280³，共7）和500 steps，采用2/4 GPU与多种API/实现。柱为solver wall time秒（越低越好），标注为该平台OpenMP Offloading 1-GPU baseline/对应2或4-GPU v4的耗时比（越大越好），并非CUDA单GPU基线。MI250X面板注明1 GCD per module；Intel composite，不以相等设备数当成工作量或硬件等价。各面板纵轴范围不同，不能跨平台直接比像素高低。
+
+**数据 → 画法：** 用分面分开平台/资源数，同列尺寸和重复条件；absolute seconds柱与relative speedup注释显式标出方向、分母、轴域。 对读 [机制图](design-systems-continued-2.md#case-openmp-offload)。
+
+</details>
+
+<a id="openmp-offload-f4"></a>
+## 原图卡：OpenMP-Offload F4：跨GPU平台的单向、双线程及P2P实测带宽
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![5×3分面，三GPU列，五类传输模式行，数据大小GB与带宽GB/s，同/异步与1/2线程，理论参考线](../experimental/assets/arxiv-2026-openmp-offloading-F4.png)](../experimental/assets/arxiv-2026-openmp-offloading-F4.png)
+
+**F4，物理 p18，arXiv 2608.11882v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-openmp-offloading.md#openmp-offload-f4) · [原文](https://arxiv.org/pdf/2608.11882v1#page=18)。
+
+**先看图：** 虚线理论128GB/s是否是两个GPU的实际总带宽？P2P行内1 GPU是否真只有一块卡？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3/F4/F5：列为H100、MI250X 1 GCD、Intel 1550 composite；行分别同步HtoD/DtoH、异步HtoD/DtoH与P2P。主机传输单设备用一线程、两设备用两线程（OpenMP）；P2P用两GPU和两线程情形，单方向和并发端点不能当作单卡独立运行。虚线理论上限来自F2连接规格，实际测量点体现数据规模、API和路径；host传输数据范围与P2P不同，不能把图中每格直接归一到同一个理论数。
+
+**数据 → 画法：** 多平台带宽图采用模式×平台小多图，区分单向/双向、单线程/并发、理论与测量同单位参考线；加场景图说明端点。 对读 [机制图](design-systems-continued-2.md#case-openmp-offload)。
+
+</details>

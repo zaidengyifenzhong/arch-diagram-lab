@@ -663,7 +663,10 @@
     "arxiv-2026-lmsysdojo-F30-d044e6568c928014",
     "arxiv-2026-portbench-F1-82348ae4c091c64e",
     "arxiv-2026-cubesat-dpu-F2-5d6af3d28f38d7a5",
-    "arxiv-2026-cubesat-dpu-F3-59735d70c040414b"
+    "arxiv-2026-cubesat-dpu-F3-59735d70c040414b",
+    "arxiv-2026-openmp-offloading-F1-770d8bb8d36c083c",
+    "arxiv-2026-openmp-offloading-F2-f2b3393d2c829d21",
+    "arxiv-2026-openmp-offloading-F5-96d597fb9e47eba2"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -702,9 +705,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 179,
-    "entries": 663,
-    "original_figure_entries": 660,
+    "papers": 180,
+    "entries": 666,
+    "original_figure_entries": 663,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1935,6 +1938,15 @@
       "figure_numbers": [
         2,
         3
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-openmp-offloading",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2,
+        5
       ]
     }
   ]

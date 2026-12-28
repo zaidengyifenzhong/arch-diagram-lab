@@ -721,3 +721,56 @@ F2区分DPU和APU分工及已经执行与尚未整合的路径；F3描述地面�
 **选图建议：** 验证流程图将资源或结构约束与输出行为判据并列为独立关卡，标出失败回路、核验对象、数据范围，而不把编译成功等同实机正确。
 
 </details>
+
+<a id="case-openmp-offload"></a>
+## 206. OpenMP Offload：数据域、目标节点和通信测量场景三个层面
+
+F1解释边界数据的逻辑布局；F2对不同实机连接规格建模；F5解释测试场景的host thread与数据方向。三图不能在没有映射证据时合并为GPU片内微架构。F3/F4另给性能与带宽实证。
+
+### F1：逻辑域分解与halo内存布局图
+
+[![3D域四GPU层、interior/halo/ghost plane及固定k平面展平](../gallery/assets/arxiv-2026-openmp-offloading-F1-770d8bb8d36c083c.png)](../gallery/papers/arxiv-2026-openmp-offloading.md#f1)
+
+*样本外原图 · OpenMP-Offload · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-openmp-offloading.md#f1) · [原文](https://arxiv.org/pdf/2608.11882v1#page=6)*
+
+**先看图：** 左图叠加GPU块是否意味着物理堆叠芯片？ghost与halo如何区分？
+
+<details><summary>核对答案与画法</summary>
+
+§4/F1：沿z(k)将3D网格分段，GPU0–3基于相邻数据域的halo通信，颜色区分原有内部点、发送的边界plane和接收ghost plane。右图为单GPU局部逻辑内存地址顺序，固定k的(i,j)单元按i最快连续排列，不是DRAM物理行/Bank，也不证明任意GPU实际拓扑连接。F2才对照测量节点的硬件连接。
+
+**选图建议：** 域分解图分清逻辑相邻、发送/接收ghost与地址布局；另画目标设备互连，避免把网格空间层次误作物理芯片。
+
+</details>
+
+### F2：三类多GPU平台理论连接拓扑比较图
+
+[![H100、MI250X、Intel Max 1550三分面，host与GPU链接、包内GCD/tile、理论带宽](../gallery/assets/arxiv-2026-openmp-offloading-F2-f2b3393d2c829d21.png)](../gallery/papers/arxiv-2026-openmp-offloading.md#f2)
+
+*样本外原图 · OpenMP-Offload · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-openmp-offloading.md#f2) · [原文](https://arxiv.org/pdf/2608.11882v1#page=7)*
+
+**先看图：** GPU方框数量相同是否意味着逻辑设备粒度和每对链路带宽相同？箭头值可否当作应用吞吐？
+
+<details><summary>核对答案与画法</summary>
+
+§5/F2与表1：三个面板呈现不同测试节点（BSC H100、LUMI-G MI250X、SuperMUC-NG Intel Max 1550），NVIDIA NVLink、AMD Infinity Fabric、Intel Xe Link以及host连接；中右GPU package框内标出双GCD/tile。带宽是理论规格，注意每方向与双向、per-link/per-pair不同，不能据线条数量直接比较应用吞吐或推算实际transfer；F4实际测量另给。
+
+**选图建议：** 平台目标抽象保持相同层次，但标出package与GCD/tile的差别、每链路方向/聚合单位，以及理论/实测/推测来源。
+
+</details>
+
+### F5：主机到设备与设备互传测试场景示意图
+
+[![一host线程与两线程条件、host DRAM、两GPU VRAM、HtoD/DtoH/P2P方向](../gallery/assets/arxiv-2026-openmp-offloading-F5-96d597fb9e47eba2.png)](../gallery/papers/arxiv-2026-openmp-offloading.md#f5)
+
+*样本外原图 · OpenMP-Offload · 物理 p20 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-openmp-offloading.md#f5) · [原文](https://arxiv.org/pdf/2608.11882v1#page=20)*
+
+**先看图：** F5(a)称1 GPU，为什么仍然画GPU 1？右图是否测量同时所有三类传输？
+
+<details><summary>核对答案与画法</summary>
+
+§6.3/F5：1 GPU模式的host→device及device→host用单host线程和一个目标GPU，P2P需要另一设备作为另一端；2 GPU模式用两个host线程并行传输；P2P在两端独立方向。图是多种测量情形的示意，不意味着同一时刻把每种箭头都同时执行，也非芯片内部拓扑。F4按方向、同步/异步及P2P模式分统计。
+
+**选图建议：** 带宽微基准的设计图明确端点、拷贝方向、并发线程及独立测试情景；避免把主机参与的拷贝同直接设备互传混为一个量。
+
+</details>

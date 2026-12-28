@@ -115,3 +115,5 @@
 | PortBench F4：16类别正确率和十倍速度覆盖率的双热图 | 比较两个成功标准的矩阵时维持相同的行列与色域，列出类别n，若小类百分比跳变，补计数或注明权重。 | [PortBench F4](experimental-specialized-performance-continued.md#portbench-f4) |
 | PortBench F5：生成时间与API等价成本改变前沿成员 | 相同reward纵轴、独立资源横轴并列可见前沿成员改变；必须标明各队列大小、资源排除项与对数标度，区间单位不可混用。 | [PortBench F5](experimental-specialized-performance-continued.md#portbench-f5) |
 | CubeSat-DPU F7：单核设备时延、双任务吞吐保留和端到端分解 | 异构加速器实验并列设备时延、共运行自身基线比与完整应用耗时；分别标计时边界和工作负载，百分比不能做跨任务加速相加。 | [CubeSat-DPU F7](experimental-specialized-performance-continued.md#cubesat-dpu-f7) |
+| OpenMP-Offload F3：三平台两GPU数与网格规模的求解器耗时 | 用分面分开平台/资源数，同列尺寸和重复条件；absolute seconds柱与relative speedup注释显式标出方向、分母、轴域。 | [OpenMP-Offload F3](experimental-specialized-performance-continued.md#openmp-offload-f3) |
+| OpenMP-Offload F4：跨GPU平台的单向、双线程及P2P实测带宽 | 多平台带宽图采用模式×平台小多图，区分单向/双向、单线程/并发、理论与测量同单位参考线；加场景图说明端点。 | [OpenMP-Offload F4](experimental-specialized-performance-continued.md#openmp-offload-f4) |

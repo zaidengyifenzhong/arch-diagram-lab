@@ -21089,6 +21089,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6/F7与表6：左是一枚B1152核300 MHz仅DPU device time（对照不同已编译模型，log ms）；中是20 s两个任务并发、各任务吞吐/自身solo吞吐%（含host I/O），两个工作负载对为不同进程/线程安排，保留范围98.7–99.1%并非双核加速比。右图特定帧总575 ms，其中DPU pass120.6 ms，APU主要阶段401.3 ms，约五分之一只代表这一帧计时；不能用左图其他内核相加替代整链。尚未在模块运行的entropy coder未计入整链。"
+    },
+    {
+      "id": "arxiv-2026-openmp-offloading-f3",
+      "source_id": "arxiv-2026-openmp-offloading",
+      "figure": "F3",
+      "physical_page": 17,
+      "asset": "assets/arxiv-2026-openmp-offloading-F3.png",
+      "sha256": "a8afc770512991258dd9798de9d99ab931d16e46fa04a22d789da0dc85a26df8",
+      "width": 2922,
+      "height": 3390,
+      "crop_box_pdf_points": [
+        55,
+        104,
+        542,
+        669
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5/7与F3：三平台对每种网格N³（512³至1280³，共7）和500 steps，采用2/4 GPU与多种API/实现。柱为solver wall time秒（越低越好），标注为该平台OpenMP Offloading 1-GPU baseline/对应2或4-GPU v4的耗时比（越大越好），并非CUDA单GPU基线。MI250X面板注明1 GCD per module；Intel composite，不以相等设备数当成工作量或硬件等价。各面板纵轴范围不同，不能跨平台直接比像素高低。"
+    },
+    {
+      "id": "arxiv-2026-openmp-offloading-f4",
+      "source_id": "arxiv-2026-openmp-offloading",
+      "figure": "F4",
+      "physical_page": 18,
+      "asset": "assets/arxiv-2026-openmp-offloading-F4.png",
+      "sha256": "cfa25ffb87e60d8eae151ba4802077770c1b8554d22102500e79f582006bda07",
+      "width": 2922,
+      "height": 3876,
+      "crop_box_pdf_points": [
+        55,
+        42,
+        542,
+        688
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3/F4/F5：列为H100、MI250X 1 GCD、Intel 1550 composite；行分别同步HtoD/DtoH、异步HtoD/DtoH与P2P。主机传输单设备用一线程、两设备用两线程（OpenMP）；P2P用两GPU和两线程情形，单方向和并发端点不能当作单卡独立运行。虚线理论上限来自F2连接规格，实际测量点体现数据规模、API和路径；host传输数据范围与P2P不同，不能把图中每格直接归一到同一个理论数。"
     }
   ],
   "sources": {
@@ -24481,6 +24519,21 @@
       "bytes": 6080840,
       "sha256": "c787a3574deb25579274d985cdadcb9752f70f80aa8028de25c04425e104b8df",
       "license_evidence": "Exact arXiv 2612.40572v1 declares CC BY 4.0. F2/F3/F7 clean author diagram/data figure, no separate third-party artwork credit. F1 apparatus photo; F4–F6 imagery source-only, not included.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-openmp-offloading": {
+      "title": "Evaluating OpenMP Offloading for Intra-node Multi-GPU Programming across NVIDIA, AMD, and Intel Architectures: A 3D Heat Transfer Case Study",
+      "authors": [
+        "Ezhilmathi Krishnasamy"
+      ],
+      "version": "arXiv 2608.11882v1",
+      "doi": "10.48550/arXiv.2608.11882",
+      "url": "https://arxiv.org/pdf/2608.11882v1",
+      "bytes": 1585265,
+      "sha256": "c55b19dcee2c7b2ebf0492df37f6f61eda9b67678193109a0fac8053eacfd55c",
+      "license_evidence": "Exact arXiv 2608.11882v1 explicitly CC BY 4.0. F1–F5 author diagrams/data plots; F2 theoretical hardware connectivity comparison cites vendor specifications in Table 1, not reproduced vendor diagram. No separate third-party credit. Appendix A licenses measurement data and generated figures CC BY 4.0.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
