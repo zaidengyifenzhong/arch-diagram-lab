@@ -213,3 +213,5 @@ LongSight [§8.2（p11–12）](https://derrickquinn.github.io/LongSight.pdf#pag
 </details>
 
 原文核对：Pydrofoil §4.4 [p21–22](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf#page=21)；OmniSim [p11 F8/Table 3](https://arxiv.org/pdf/2508.19299v1#page=11)；Processor Timing Validation §3 [p4–5](https://drops.dagstuhl.de/storage/01oasics/oasics-vol114-wcet2023/OASIcs.WCET.2023.2/OASIcs.WCET.2023.2.pdf#page=4)。三份本地 PDF 的哈希与现有收录记录一致。复用已有原图及署名，不重新发表图片，不运行模拟器，不增加图库计数。
+
+延伸阅读：[跨论文练习：OmniSim 与 Concorde 的加速计时边界](exercises.md#omnisim-concorde-speed-boundary)。

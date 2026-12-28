@@ -47,3 +47,5 @@
 - [F12 读图卡](../../docs/experimental-specialized-performance-continued.md#concorde-f12) · [F13 读图卡](../../docs/experimental-specialized-performance-continued.md#concorde-f13) · [F14 读图卡](../../docs/experimental-specialized-performance-continued.md#concorde-f14) · [F15 读图卡](../../docs/experimental-specialized-performance-continued.md#concorde-f15) · [F16 读图卡](../../docs/experimental-specialized-performance-continued.md#concorde-f16) · [F17 读图卡](../../docs/experimental-specialized-performance-continued.md#concorde-f17) · [F12–F14 · p10](https://arxiv.org/pdf/2503.23076v1#page=10)、[F15 · p11](https://arxiv.org/pdf/2503.23076v1#page=11)、[F16–F17 · p12](https://arxiv.org/pdf/2503.23076v1#page=12)：组件和训练数据消融、未见程序、架构参数消融及 CPI 归因。
 
 F2/F3 解决预测器结构和执行流程问题，不能代替上述独立数据。请先区分单次在线预测与轨迹分析／模型预计算的时间，再了解论文如何使用参考模拟器定义预测误差。
+
+延伸阅读：[跨论文练习：Concorde 与 OmniSim 如何分别呈现查询速度和端到端时间](../../docs/exercises.md#omnisim-concorde-speed-boundary)。

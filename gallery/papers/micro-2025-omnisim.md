@@ -82,3 +82,5 @@ F2上部的toy timer功能输出为cycles=3，下部两种宿主OS调度可得�
 
 修改说明：Whole figure cropped from the specified source PDF and rasterized at 240 dpi; numbered caption excluded, figure content unchanged.
 
+
+延伸阅读：[跨论文练习：OmniSim 与 Concorde 的计时边界及复用反例](../../docs/exercises.md#omnisim-concorde-speed-boundary)。
