@@ -358,3 +358,40 @@ F1先区分同一处理器描述生成的不同工具；F2表示一个客体指�
 **选图建议：** 前后IR图最好用同一指令；若案例不同就明确标明，显示数据依赖及操作顺序的变化，不推断硬件时间。
 
 </details>
+
+<a id="case-parendi-bsp"></a>
+## 224. Parendi：RTL依赖划分、宿主并行的周期屏障与弱扩展解释
+
+F3把目标RTL的计算依赖映射到宿主进程的计算与通信阶段，F12解释为何宿主执行的长尾任务可能在弱扩展下隐藏新增设计工作量。两图需与实证F4–F11、F13–F17分开阅读。先读[原文F2（p2）](https://arxiv.org/pdf/2403.04714v2#page=2)定位实际IPU宿主，不能把IPU tile误认成目标 RTL core；F2图像来源未核验，不重复发布。
+
+### F3：目标RTL依赖图的划分与宿主BSP执行示意
+
+[![read与write寄存器间的灰白组合逻辑节点、三fiber与两个进程的分组；宿主两线程交替计算和通信及RTL cycle](../gallery/assets/asplos-2025-parendi-F3-8ef737bfc6ed64e9.png)](../gallery/papers/asplos-2025-parendi.md#f3)
+
+*样本外原图 · Parendi · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/asplos-2025-parendi.md#f3) · [原文](https://arxiv.org/pdf/2403.04714v2#page=3)*
+
+**先看图：** 右侧两个thread是不是目标SoC的两个核心？一个RTL cycle需要多少个宿主机器周期？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2/F3：左图将每个时钟寄存器分开为周期开始current读与结束next写，中间圆节点为无状态组合逻辑。一个fiber仅产生一个寄存器的next；三个fiber f1/f2/f3分入p1={f1}和p2={f2,f3}，跨进程共享中间运算a3复制，避免在计算时跨进程传输部分结果。右图两个宿主线程先计算、经屏障再传送next值更新current、再屏障完成一个目标RTL cycle。两次屏障是该BSP模型边界，横轴是概念时序，不等于宿主机器周期数或固定耗时。F4–F6另测开销。
+
+**选图建议：** 双视图并列逻辑依赖与宿主调度，明确寄存器边界、重复工作、线程身份及两个同步点；时间跨度仅在有刻度与实证时当作测量值。
+
+</details>
+
+### F12：长尾fiber与设计规模增长的弱扩展示意
+
+[![N/2N/3N-core目标SoC对应不同彩色fiber计算负载，横轴宿主tile，纵轴t_comp](../gallery/assets/asplos-2025-parendi-F12-eac43a209c25e8de.png)](../gallery/papers/asplos-2025-parendi.md#f12)
+
+*样本外原图 · Parendi · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/asplos-2025-parendi.md#f12) · [原文](https://arxiv.org/pdf/2403.04714v2#page=9)*
+
+**先看图：** 三张图增加的是目标core数量还是宿主tile资源？更多颜色是否等于测得三种任务的执行时间？
+
+<details><summary>核对答案与画法</summary>
+
+§6.3/F12：N、2N、3N表示被模拟SoC核数/设计大小；横轴Tile是IPU宿主资源，纵轴t_comp是计算阶段时间的概念示意。假定扩大设计使fiber数量增加，少部分长fiber决定每轮计算的最慢任务，其他较短fiber可以填入原来未充分利用的宿主处理资源，故弱扩展在一段区间内可保持模拟速率；当逐渐饱和时，增大设计使模拟速率下降。图形颜色与堆叠表示工作分配概念而非实测时间、并不保证任意更大规模恒定速率；F11才是实证。不要把目标核心数与宿主tile数相除当作本图给出的效率。
+
+**选图建议：** 解释弱扩展用同一宿主资源轴并改变目标设计规模，示意图与测量图分开；结合F11实测kHz与跨系统速度比，避免把示意高度当数据。
+
+</details>

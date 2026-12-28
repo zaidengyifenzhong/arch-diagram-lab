@@ -722,7 +722,9 @@
     "samos-2025-openvadl-qemu-F2-dcca176f420cdcc9",
     "samos-2025-openvadl-qemu-F3-545b747d1b8b2383",
     "samos-2025-openvadl-qemu-F4-001762dd56bd2a3f",
-    "samos-2025-openvadl-qemu-F5-17cd4afedf3b2cd2"
+    "samos-2025-openvadl-qemu-F5-17cd4afedf3b2cd2",
+    "asplos-2025-parendi-F3-8ef737bfc6ed64e9",
+    "asplos-2025-parendi-F12-eac43a209c25e8de"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -761,9 +763,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 197,
-    "entries": 722,
-    "original_figure_entries": 719,
+    "papers": 198,
+    "entries": 724,
+    "original_figure_entries": 721,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -2161,6 +2163,14 @@
         3,
         4,
         5
+      ]
+    },
+    {
+      "paper_id": "asplos-2025-parendi",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        3,
+        12
       ]
     }
   ]
