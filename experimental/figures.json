@@ -20462,6 +20462,82 @@
       "dpi": 432,
       "license": "CC0-1.0",
       "review": "§5.4：N48共216 turns，组合策略相对LRU+FCFS makespan−13.2%、decode throughput+21.4%，KV hit56.5%→70.1%（+13.6个百分点）；冷Complex Turn0 67.1 vs33.1s，warm 9.19 vs11.5s。N96共425 turns，KV hit28.7 vs25.8%，96/96成功但makespan +1.4%；作者解释vLLM固定3GiB CPU缓冲而live KV约15GiB，引出未来弹性共享，并非本实现已支持。未独立消融各组件，不能归因单一策略。"
+    },
+    {
+      "id": "arxiv-2026-pallasbench-f3",
+      "source_id": "arxiv-2026-pallasbench",
+      "figure": "F3",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-pallasbench-F3.png",
+      "sha256": "335b1653be1b4740cb038b5b7530b81bd33aea8625a7dc967dd8679e471f4a7b",
+      "width": 2796,
+      "height": 1620,
+      "crop_box_pdf_points": [
+        65,
+        210,
+        531,
+        480
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.4/F3：y是work per call的TFLOP，不是TFLOP/s；x为get_flops()/create_inputs()总字节，paged cache仅读活跃部分，因此强度为实际值下界。5个纯数据移动SparseCore gather配置FLOP为0未绘入双对数图；3p无get_flops使用解析计数。v6e参考918 TFLOPS、HBM1640GB/s得到约560 FLOP/B ridge point，点的颜色是任务族、形状是baseline主导资源分类；不是实测性能或单一瓶颈的严格证明，也不可用不同FLOP约定做跨任务利用率排名。"
+    },
+    {
+      "id": "arxiv-2026-pallasbench-f4",
+      "source_id": "arxiv-2026-pallasbench",
+      "figure": "F4",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-pallasbench-F4.png",
+      "sha256": "50cebe5088600823dcd4dbef955a64556d01a04a55f45cd761c0b208bd43ea12",
+      "width": 2550,
+      "height": 2568,
+      "crop_box_pdf_points": [
+        85,
+        149,
+        510,
+        577
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.4/F4：二值特征由内核源码和task manifests决定，而非实测时钟或吞吐；18/23 scalar prefetch、15/23手工DMA、9/23 emit_pipeline、7/23原地更新、7/23多launch、4/23 SparseCore、8/23压缩/低位存储。不同列允许重叠；颜色区分任务族，不是质量排序。分母23为工作负载数，非84输入配置。"
+    },
+    {
+      "id": "arxiv-2026-pallasbench-f6",
+      "source_id": "arxiv-2026-pallasbench",
+      "figure": "F6",
+      "physical_page": 18,
+      "asset": "assets/arxiv-2026-pallasbench-F6.png",
+      "sha256": "92956f4a3d5722a978d1448e5afd034c278173794ec5b82cce45d5c107d60293",
+      "width": 2814,
+      "height": 1158,
+      "crop_box_pdf_points": [
+        63,
+        287,
+        532,
+        480
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5–6/F6：设备端XProf计时，专家时间/候选时间，每个workload按所有声明配置速度比取几何平均；点揭示多配置差异，±5%为parity带，7p baseline不可评估的红叉不是0。表4按任务floored GM≥1将错误任务置1×、低于1×也置1×（1.23 vs1.67），unfloored正确任务为1.24 vs1.67；host端计时另列。65p FP8 splash参考为XLA而非Pallas专家，另解释；每任务单次run且一种agent模型，不是多随机种子稳定性结果。"
+    },
+    {
+      "id": "arxiv-2026-pallasbench-f7",
+      "source_id": "arxiv-2026-pallasbench",
+      "figure": "F7",
+      "physical_page": 20,
+      "asset": "assets/arxiv-2026-pallasbench-F7.png",
+      "sha256": "1204076a51c168007128bb71690370d5ffb2fb9ad531fc7e84b9274db8dd78cb",
+      "width": 2826,
+      "height": 696,
+      "crop_box_pdf_points": [
+        62,
+        268,
+        533,
+        384
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3/F7：任务计数baseline为1不可评估/12 parity/10 win，MaxKernel 0不可评估/4 parity/19 win；配置计数baseline 1不可评估/58 parity/25 win，MaxKernel 0不可评估/3慢于/25 parity/56 win。MaxKernel三配置低于0.95×（GDN 0.65×、conv1d 0.89/0.94×），但对应任务geomean仍在parity或以上。正确性跨全部配置、性能不同；不是23任务每个等权配置数相同。"
     }
   ],
   "sources": {
@@ -23750,6 +23826,28 @@
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "arxiv-2026-pallasbench": {
+      "title": "PallasBench: Can Agents Beat Expert TPU Kernels?",
+      "authors": [
+        "Cathy Gao",
+        "Nina Cai",
+        "Shangkun Wang",
+        "Yuxuan Chen",
+        "George Vanica",
+        "Deepak Patil",
+        "Andi Gavrilescu",
+        "Sethu Sankaran"
+      ],
+      "version": "arXiv 2612.31396v1",
+      "doi": "10.48550/arXiv.2612.31396",
+      "url": "https://arxiv.org/pdf/2612.31396v1",
+      "bytes": 706083,
+      "sha256": "38d329ead336a252fec0288f0ad1b65787fab1b45582233e6aa43fe4db962a97",
+      "license_evidence": "Exact arXiv 2612.31396v1 abstract declares CC BY 4.0. All seven figures and captions are author-created benchmark schematics, characterization plots or results; no separate third-party figure attribution or license exception identified. F1 compares earlier JAXBench but is an original comparison diagram.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
 }

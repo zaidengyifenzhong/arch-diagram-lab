@@ -82,3 +82,7 @@
 | CoPack F3：KV驱逐策略分母与NVMe重载代价 | 多策略对照统一基准并明确策略组合；另画相对速度与buffer扫描，画1×参照线，避免混淆百分比降低和倍数速度。 | [CoPack F3](experimental-inference-serving-continued-2.md#copack-f3) |
 | CoPack F4：多轮共置吞吐、完成时间和TTFT尾部的取舍 | 服务系统同时画容量/成功率、吞吐及尾延迟，以同配置对照突出冲突；大幅延迟退化保留原始单位。 | [CoPack F4](experimental-inference-serving-continued-2.md#copack-f4) |
 | CoPack F5：随机混合agent负载下容量与KV命中反例 | 按负载规模分面保留百分点、绝对单位和成功数，用更高负载反例说明有效区间；冷暖阶段与总体均值分别展示。 | [CoPack F5](experimental-inference-serving-continued-2.md#copack-f5) |
+| PallasBench F3：TPU内核工作量与操作强度双对数分布 | 工作负载表征用工作量—强度双对数图刻画跨度，标分母下界、排除项、标记编码和理论分界；不要把工作量图称为实测roofline。 | [PallasBench F3](experimental-specialized-performance-continued.md#pallasbench-f3) |
+| PallasBench F4：23个内核×10项编程特征规格矩阵 | 二值规格矩阵适合表示对象是否使用机制，在底部列出同一分母的覆盖计数；明确源码判定和不互斥，区别性能热力图。 | [PallasBench F4](experimental-specialized-performance-continued.md#pallasbench-f4) |
+| PallasBench F6：同基准逐工作负载几何均值与逐配置散点 | 成对柱与散点可保留任务汇总及内部异质性；对数比率明确1×和parity带，用独立符号表达不可评估，并区分floor、聚合及设备/端到端时间。 | [PallasBench F6](experimental-specialized-performance-continued.md#pallasbench-f6) |
+| PallasBench F7：按任务和按输入配置的失败/慢速计数 | 用并列堆叠计数展示层次聚合的隐藏失败；标题写23/84不同分母和阈值，不能仅以任务均值代替每配置性能。 | [PallasBench F7](experimental-specialized-performance-continued.md#pallasbench-f7) |

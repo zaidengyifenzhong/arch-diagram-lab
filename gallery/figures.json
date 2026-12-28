@@ -15094,6 +15094,78 @@
       "alt_text": "agent沙箱、PhaseMapSHM共享状态、vLLM KV offload/scheduler与共享NVMe门控",
       "source_note": "§2–3及§4：沙箱状态为CLOSED、IDLE、THINKING、ACTING；共享内存PhaseMapSHM传递状态，不是将所有KV复制到沙箱。冷沙箱保存dirty page delta后退出VM进程，使原有不可交换的内核元数据可释放；按需恢复。KV驱逐、虚拟完成时间请求优先级及NVMe门控相连。Firecracker KVM密度和vLLM+L4共置因L4主机缺乏嵌套KVM在不同机器评估，组件示意不能当同一实机集成性能证据。",
       "paper_notice": "精确arXiv v1 CC0 1.0，10页；全文5张原图，F1为机制图，F2–F5归实验轨；作者在不同GCP主机上分别评估Firecracker KVM密度以及L4 GPU共置，不能合并为同一实机实验。"
+    },
+    {
+      "id": "arxiv-2026-pallasbench-F1-61d82aedc2331ee9",
+      "asset": "assets/arxiv-2026-pallasbench-F1-61d82aedc2331ee9.png",
+      "paper_id": "arxiv-2026-pallasbench",
+      "paper_short": "PallasBench",
+      "paper_title": "PallasBench: Can Agents Beat Expert TPU Kernels?",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "新旧基准任务与验证管线对比图",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 2868,
+      "height": 1284,
+      "source_url": "https://arxiv.org/pdf/2612.31396v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.31396v1#page=2",
+      "source_version": "arXiv 2612.31396v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Cathy Gao、Nina Cai、Shangkun Wang、Yuxuan Chen、George Vanica、Deepak Patil、Andi Gavrilescu、Sethu Sankaran. PallasBench: Can Agents Beat Expert TPU Kernels?. arXiv 2612.31396v1. DOI: https://doi.org/10.48550/arXiv.2612.31396. Source: https://arxiv.org/pdf/2612.31396v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.31396v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "JAXBench与PallasBench各自输入、Agent、Harness、基线转换、聚合方式",
+      "source_note": "§1–3：JAXBench用XLA编译的JAX工作负载作分母，50任务各一配置，8个手调Pallas参考仅作上界；PallasBench把8个参考纳入基线，扩为23任务84配置，提交Pallas源码，compile→全声明配置正确→profile；先对配置算几何平均，再对工作负载聚合。§8另明确65p FP8 splash参考不是专家Pallas内核。上下框是评测定义变化而非同任务硬件加速的直接实测。",
+      "paper_notice": "精确arXiv v1 CC BY 4.0，31页。全文7张原图：F1/F2/F5非实验，F3/F4数据表征（非实测速度）与F6/F7实验归数据轨。65p参考并非生产Pallas内核，另行解释；单芯片TPU v6e、一种模型及每任务一次agent run的结果，未量化随机波动。"
+    },
+    {
+      "id": "arxiv-2026-pallasbench-F2-871b96ac8ac2cc8e",
+      "asset": "assets/arxiv-2026-pallasbench-F2-871b96ac8ac2cc8e.png",
+      "paper_id": "arxiv-2026-pallasbench",
+      "paper_short": "PallasBench",
+      "paper_title": "PallasBench: Can Agents Beat Expert TPU Kernels?",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "DeepSeek-V4单层目标数据流与TPU计算资源映射图",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 3210,
+      "height": 1344,
+      "source_url": "https://arxiv.org/pdf/2612.31396v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.31396v1#page=7",
+      "source_version": "arXiv 2612.31396v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Cathy Gao、Nina Cai、Shangkun Wang、Yuxuan Chen、George Vanica、Deepak Patil、Andi Gavrilescu、Sethu Sankaran. PallasBench: Can Agents Beat Expert TPU Kernels?. arXiv 2612.31396v1. DOI: https://doi.org/10.48550/arXiv.2612.31396. Source: https://arxiv.org/pdf/2612.31396v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.31396v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "KV compressor、CSA/indexer/HCA cache、StreamIndex top-k、MLA-SWA、CSA、Masked-dense MLA、HCA、mHC；TensorCore/SparseCore/HBM图例",
+      "source_note": "§3.2 B：这是DeepSeek-V4层在TPU推理时的数据流和基准覆盖，方框颜色区分TensorCore、TensorCore+SparseCore（两次launch）和HBM页式cache。58p压缩写入，55p用TC计算分数及SC精确top-k，51p/54p分别执行稀疏读取与mask路径，53p未压缩滑窗，52p高度压缩分支，56p残差混合；蓝虚线为softmax域与attention sinks合并，不等于top-k索引传输。图按算子和缓存表示，不是芯片物理布线、并发时间或单次推理固定执行全部七个独立工作负载的证明。",
+      "paper_notice": "精确arXiv v1 CC BY 4.0，31页。全文7张原图：F1/F2/F5非实验，F3/F4数据表征（非实测速度）与F6/F7实验归数据轨。65p参考并非生产Pallas内核，另行解释；单芯片TPU v6e、一种模型及每任务一次agent run的结果，未量化随机波动。"
+    },
+    {
+      "id": "arxiv-2026-pallasbench-F5-7083fc7239022da8",
+      "asset": "assets/arxiv-2026-pallasbench-F5-7083fc7239022da8.png",
+      "paper_id": "arxiv-2026-pallasbench",
+      "paper_short": "PallasBench",
+      "paper_title": "PallasBench: Can Agents Beat Expert TPU Kernels?",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "Agent优化循环与主机—TPU作业队列机制图",
+      "category": "非实验图",
+      "pdf_page": 13,
+      "width": 2850,
+      "height": 1470,
+      "source_url": "https://arxiv.org/pdf/2612.31396v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.31396v1#page=13",
+      "source_version": "arXiv 2612.31396v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Cathy Gao、Nina Cai、Shangkun Wang、Yuxuan Chen、George Vanica、Deepak Patil、Andi Gavrilescu、Sethu Sankaran. PallasBench: Can Agents Beat Expert TPU Kernels?. arXiv 2612.31396v1. DOI: https://doi.org/10.48550/arXiv.2612.31396. Source: https://arxiv.org/pdf/2612.31396v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.31396v1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Orchestrator/state.json、worker六阶段、compile修复上限、TPU job queue和知识库",
+      "source_note": "§4：orchestrator按持久状态逐迭代调度worker，不写kernel；worker每轮新上下文，plan→implement→compile→test→autotune→profile，compile最多6次修复。编译、正确性/配对计时、调优及profiling通过host tpu_client到TPU VM tpu_server作业队列。规划与实现从知识库获取信息，XProf反馈下轮计划；默认5轮并保留通过正确性的最快candidate，并非芯片数据流水，也不是每轮必定加速。",
+      "paper_notice": "精确arXiv v1 CC BY 4.0，31页。全文7张原图：F1/F2/F5非实验，F3/F4数据表征（非实测速度）与F6/F7实验归数据轨。65p参考并非生产Pallas内核，另行解释；单芯片TPU v6e、一种模型及每任务一次agent run的结果，未量化随机波动。"
     }
   ],
   "paper_objects": [
@@ -15971,6 +16043,11 @@
       "paper_id": "arxiv-2026-copack-agents",
       "object_group": "机器学习训练与推理系统",
       "specific_object": "Linux沙箱与LLM推理共置的内存回收、KV调度及NVMe共享"
+    },
+    {
+      "paper_id": "arxiv-2026-pallasbench",
+      "object_group": "矩阵与张量计算内核",
+      "specific_object": "TPU TensorCore/SparseCore生产级Pallas内核与Agent优化评测"
     }
   ],
   "reading_guides": [
@@ -22308,7 +22385,38 @@
           "url": "https://arxiv.org/pdf/2612.35695v1#page=3"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-pallasbench",
+      "primary_object": "矩阵与张量计算内核",
+      "specific_object": "TPU TensorCore/SparseCore生产级Pallas内核与Agent优化评测",
+      "conditional_design_advice": "基准论文需要独立呈现被优化的目标、对照基线、正确性门槛及评测工具；目标数据流中的TC/SC等资源编码不直接代表周期，也不以工作量散点或特征矩阵证明运行速度。",
+      "this_paper_figure_sequence": "F1评测基线转换→F2目标TPU数据流→F3工作量和输入强度→F4编程特征→F5优化工具链→F6同基准逐任务与配置结果→F7两种聚合粒度的失败/慢速反例。",
+      "source_ambiguity_or_scope": "精确arXiv v1 CC BY 4.0，31页。全文7张原图：F1/F2/F5非实验，F3/F4数据表征（非实测速度）与F6/F7实验归数据轨。65p参考并非生产Pallas内核，另行解释；单芯片TPU v6e、一种模型及每任务一次agent run的结果，未量化随机波动。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            2
+          ],
+          "url": "https://arxiv.org/pdf/2612.31396v1#page=2"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://arxiv.org/pdf/2612.31396v1#page=7"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            13
+          ],
+          "url": "https://arxiv.org/pdf/2612.31396v1#page=13"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录175篇论文的655个非实验图示条目（652个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack 共129篇／423条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录176篇论文的658个非实验图示条目（655个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench 共130篇／426条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

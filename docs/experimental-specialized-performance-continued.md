@@ -305,3 +305,79 @@
 **数据 → 画法：** 在固定目标质量后画横向dot-range及对数内存比；缺失值不画0，并说明均值范围和未达到目标的方案。
 
 </details>
+
+<a id="pallasbench-f3"></a>
+## 原图卡：PallasBench F3：TPU内核工作量与操作强度双对数分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![79个非零FLOP配置，x为按input footprint算的FLOP/B，y为每次调用TFLOP，颜色family、marker主导资源](../experimental/assets/arxiv-2026-pallasbench-F3.png)](../experimental/assets/arxiv-2026-pallasbench-F3.png)
+
+**F3，物理 p11，arXiv 2612.31396v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-pallasbench.md#pallasbench-f3) · [原文](https://arxiv.org/pdf/2612.31396v1#page=11)。
+
+**先看图：** 这是实测吞吐roofline吗？为什么84个配置只画79个点？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.4/F3：y是work per call的TFLOP，不是TFLOP/s；x为get_flops()/create_inputs()总字节，paged cache仅读活跃部分，因此强度为实际值下界。5个纯数据移动SparseCore gather配置FLOP为0未绘入双对数图；3p无get_flops使用解析计数。v6e参考918 TFLOPS、HBM1640GB/s得到约560 FLOP/B ridge point，点的颜色是任务族、形状是baseline主导资源分类；不是实测性能或单一瓶颈的严格证明，也不可用不同FLOP约定做跨任务利用率排名。
+
+**数据 → 画法：** 工作负载表征用工作量—强度双对数图刻画跨度，标分母下界、排除项、标记编码和理论分界；不要把工作量图称为实测roofline。 对读 [机制图](design-systems-continued-2.md#case-pallasbench)。
+
+</details>
+
+<a id="pallasbench-f4"></a>
+## 原图卡：PallasBench F4：23个内核×10项编程特征规格矩阵
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![每行任务、每列编程模型特征，勾选及列底计数](../experimental/assets/arxiv-2026-pallasbench-F4.png)](../experimental/assets/arxiv-2026-pallasbench-F4.png)
+
+**F4，物理 p12，arXiv 2612.31396v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-pallasbench.md#pallasbench-f4) · [原文](https://arxiv.org/pdf/2612.31396v1#page=12)。
+
+**先看图：** 单个深色格表示测得速度更快吗？18/23和15/23能否相加成采用比例？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.4/F4：二值特征由内核源码和task manifests决定，而非实测时钟或吞吐；18/23 scalar prefetch、15/23手工DMA、9/23 emit_pipeline、7/23原地更新、7/23多launch、4/23 SparseCore、8/23压缩/低位存储。不同列允许重叠；颜色区分任务族，不是质量排序。分母23为工作负载数，非84输入配置。
+
+**数据 → 画法：** 二值规格矩阵适合表示对象是否使用机制，在底部列出同一分母的覆盖计数；明确源码判定和不互斥，区别性能热力图。 对读 [机制图](design-systems-continued-2.md#case-pallasbench)。
+
+</details>
+
+<a id="pallasbench-f6"></a>
+## 原图卡：PallasBench F6：同基准逐工作负载几何均值与逐配置散点
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![设备端专家相对speedup对数轴，二组bar、配置点、±5% parity带、7p红叉](../experimental/assets/arxiv-2026-pallasbench-F6.png)](../experimental/assets/arxiv-2026-pallasbench-F6.png)
+
+**F6，物理 p18，arXiv 2612.31396v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-pallasbench.md#pallasbench-f6) · [原文](https://arxiv.org/pdf/2612.31396v1#page=18)。
+
+**先看图：** 柱子超过1.05×时，每个输入配置都至少快5%吗？红叉是0吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5–6/F6：设备端XProf计时，专家时间/候选时间，每个workload按所有声明配置速度比取几何平均；点揭示多配置差异，±5%为parity带，7p baseline不可评估的红叉不是0。表4按任务floored GM≥1将错误任务置1×、低于1×也置1×（1.23 vs1.67），unfloored正确任务为1.24 vs1.67；host端计时另列。65p FP8 splash参考为XLA而非Pallas专家，另解释；每任务单次run且一种agent模型，不是多随机种子稳定性结果。
+
+**数据 → 画法：** 成对柱与散点可保留任务汇总及内部异质性；对数比率明确1×和parity带，用独立符号表达不可评估，并区分floor、聚合及设备/端到端时间。 对读 [机制图](design-systems-continued-2.md#case-pallasbench)。
+
+</details>
+
+<a id="pallasbench-f7"></a>
+## 原图卡：PallasBench F7：按任务和按输入配置的失败/慢速计数
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两个独立横向堆叠计数，23任务与84配置两面板，缺失、慢于、持平和赢](../experimental/assets/arxiv-2026-pallasbench-F7.png)](../experimental/assets/arxiv-2026-pallasbench-F7.png)
+
+**F7，物理 p20，arXiv 2612.31396v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-pallasbench.md#pallasbench-f7) · [原文](https://arxiv.org/pdf/2612.31396v1#page=20)。
+
+**先看图：** 23任务面板19个win，能否推出84配置都不慢？左右计数的分母是否可互换？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3/F7：任务计数baseline为1不可评估/12 parity/10 win，MaxKernel 0不可评估/4 parity/19 win；配置计数baseline 1不可评估/58 parity/25 win，MaxKernel 0不可评估/3慢于/25 parity/56 win。MaxKernel三配置低于0.95×（GDN 0.65×、conv1d 0.89/0.94×），但对应任务geomean仍在parity或以上。正确性跨全部配置、性能不同；不是23任务每个等权配置数相同。
+
+**数据 → 画法：** 用并列堆叠计数展示层次聚合的隐藏失败；标题写23/84不同分母和阈值，不能仅以任务均值代替每配置性能。 对读 [机制图](design-systems-continued-2.md#case-pallasbench)。
+
+</details>

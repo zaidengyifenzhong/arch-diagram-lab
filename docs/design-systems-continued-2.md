@@ -573,3 +573,56 @@ F1画外部参考计量链路，F2说明统一接口与后端实现，F7说明�
 **选图建议：** 把操作系统回收和推理引擎策略分别画在边界内，共享状态接口、物理存储和请求路径分别标注，区分实现替代方案及验证平台。
 
 </details>
+
+<a id="case-pallasbench"></a>
+## 202. PallasBench：目标TPU内核数据流、评测基线与工具迭代三层
+
+先从F2的目标TPU数据流读真实硬件资源和数据对象，然后对读F1的评测任务定义、F5的优化工具工作流；继续[实验与数据表征F3/F4/F6/F7](../experimental/credits-arxiv-2026-pallasbench.md)，避免把工具流程或理论FLOP量当硬件执行性能。
+
+### F1：新旧基准任务与验证管线对比图
+
+[![JAXBench与PallasBench各自输入、Agent、Harness、基线转换、聚合方式](../gallery/assets/arxiv-2026-pallasbench-F1-61d82aedc2331ee9.png)](../gallery/papers/arxiv-2026-pallasbench.md#f1)
+
+*样本外原图 · PallasBench · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-pallasbench.md#f1) · [原文](https://arxiv.org/pdf/2612.31396v1#page=2)*
+
+**先看图：** 旧基准中的8个Tokamax内核担任何角色？升级后速度比分母和正确性门槛怎样变化？
+
+<details><summary>核对答案与画法</summary>
+
+§1–3：JAXBench用XLA编译的JAX工作负载作分母，50任务各一配置，8个手调Pallas参考仅作上界；PallasBench把8个参考纳入基线，扩为23任务84配置，提交Pallas源码，compile→全声明配置正确→profile；先对配置算几何平均，再对工作负载聚合。§8另明确65p FP8 splash参考不是专家Pallas内核。上下框是评测定义变化而非同任务硬件加速的直接实测。
+
+**选图建议：** 基准演进图并列固定接口与改动处，突出改变的分母、配置覆盖和验收门槛；基线例外单独标注。
+
+</details>
+
+### F2：DeepSeek-V4单层目标数据流与TPU计算资源映射图
+
+[![KV compressor、CSA/indexer/HCA cache、StreamIndex top-k、MLA-SWA、CSA、Masked-dense MLA、HCA、mHC；TensorCore/SparseCore/HBM图例](../gallery/assets/arxiv-2026-pallasbench-F2-871b96ac8ac2cc8e.png)](../gallery/papers/arxiv-2026-pallasbench.md#f2)
+
+*样本外原图 · PallasBench · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-pallasbench.md#f2) · [原文](https://arxiv.org/pdf/2612.31396v1#page=7)*
+
+**先看图：** 蓝、蓝橙双色与灰框分别是什么？虚线SWA合并分支和实线top-k索引是否一定代表相同硬件通道？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2 B：这是DeepSeek-V4层在TPU推理时的数据流和基准覆盖，方框颜色区分TensorCore、TensorCore+SparseCore（两次launch）和HBM页式cache。58p压缩写入，55p用TC计算分数及SC精确top-k，51p/54p分别执行稀疏读取与mask路径，53p未压缩滑窗，52p高度压缩分支，56p残差混合；蓝虚线为softmax域与attention sinks合并，不等于top-k索引传输。图按算子和缓存表示，不是芯片物理布线、并发时间或单次推理固定执行全部七个独立工作负载的证明。
+
+**选图建议：** 画真实计算对象时在框内保留算子职责、数据格式与缓存尺度，按执行资源标色，分别用线型标数据流及数学合并；避免把benchmark覆盖图画成软件工具执行时间。
+
+</details>
+
+### F5：Agent优化循环与主机—TPU作业队列机制图
+
+[![Orchestrator/state.json、worker六阶段、compile修复上限、TPU job queue和知识库](../gallery/assets/arxiv-2026-pallasbench-F5-7083fc7239022da8.png)](../gallery/papers/arxiv-2026-pallasbench.md#f5)
+
+*样本外原图 · PallasBench · 物理 p13 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-pallasbench.md#f5) · [原文](https://arxiv.org/pdf/2612.31396v1#page=13)*
+
+**先看图：** 这张图的六阶段是目标芯片流水级还是工具循环？是否每个方框均在TPU上运行？
+
+<details><summary>核对答案与画法</summary>
+
+§4：orchestrator按持久状态逐迭代调度worker，不写kernel；worker每轮新上下文，plan→implement→compile→test→autotune→profile，compile最多6次修复。编译、正确性/配对计时、调优及profiling通过host tpu_client到TPU VM tpu_server作业队列。规划与实现从知识库获取信息，XProf反馈下轮计划；默认5轮并保留通过正确性的最快candidate，并非芯片数据流水，也不是每轮必定加速。
+
+**选图建议：** 工具架构把控制者、可持久化状态、迭代边界及远端执行设备分开；真实GPU/TPU目标图另外画，反馈箭头标清artifact而非时钟。
+
+</details>
