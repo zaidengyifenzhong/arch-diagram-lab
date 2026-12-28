@@ -10,6 +10,8 @@
 
 源PDF SHA256：`9ec84fa467417d39daa8ebbec7ae15d359886b83b6064e0b8328b5b1926f8995`；[版本许可依据](https://saksham.web.illinois.edu/assets/pdf/cxl-nic.pdf#page=1)。PDF不随库分发。
 
+**同源实验轨：** [F3 PCIe贡献](../../docs/experimental-time.md#cxl-nic-f3) · [F4 搬运与同步](../../docs/experimental-time.md#cxl-nic-f4) · [F7 设备内存](../../docs/experimental-time.md#cxl-nic-f7)。F10–F15 待整理。
+
 ## F1
 
 CXL Type 1/2 设备架构

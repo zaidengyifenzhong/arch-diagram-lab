@@ -896,3 +896,60 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 有效性图之外另画分析器wall time随规模的变化，点标真实测量规模、时间边界与聚合统计；若几条低耗时曲线被大值挤压，可增局部放大，但保留全量尺度。
 
 </details>
+
+<a id="cxl-nic-f3"></a>
+## 原图卡：CXL-NIC F3：PCIe贡献与单往返延迟的测量边界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左右叠柱：包长扫描与固定64B包吞吐扫描，绝对微秒](../experimental/assets/micro-2025-cxlnic-F3.png)](../experimental/assets/micro-2025-cxlnic-F3.png)
+
+**F3，物理 p4，MICRO 2025, pp. 1809–1823, exact author-hosted ACM conference-formatted PDF (15 pages); not claimed byte-identical to publisher download，固定100篇样本；作者托管会议排版稿，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-micro-2025-cxlnic.md#cxl-nic-f3) · [原文](https://saksham.web.illinois.edu/assets/pdf/cxl-nic.pdf#page=4)。
+
+**先看图：** 左图绿段标Total，应该把蓝色PCIe和绿段相加后再除以绿段吗？两图横轴分别改变什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.1/F2/F3：NIC及CPU没有同步时钟，作者以DPDK ping–pong，在NIC侧记录T0/T3、host侧记录T1/T2。总测量窗口T3−T0，PCIe贡献比例为1−(T2−T1)/(T3−T0)。图蓝段为PCIe部分，绿段虽标Total，整根堆叠柱高度才是总延迟，不能把绿段自身当分母。左图64B至1500B，PCIe占比52%降至45%；右图固定64B，吞吐1至64Gbps，57%降至52%，批处理降低每包操作频率。绝对延迟和占比可反向变化；不能将图视为纯单向链路传播时间或物理层单独测量。
+
+**数据 → 画法：** 分解总时长的堆叠柱应把残余段明确命名为非PCIe部分，并在图注定义总窗口；同一参考窗口内计算占比，分别画包长与吞吐两个自变量。
+
+</details>
+
+<a id="cxl-nic-f4"></a>
+## 原图卡：CXL-NIC F4：数据搬运与同步操作的微基准
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左5种读写路径随包长变化的折线，右3种同步的PCIe/CXL成对柱](../experimental/assets/micro-2025-cxlnic-F4.png)](../experimental/assets/micro-2025-cxlnic-F4.png)
+
+**F4，物理 p5，MICRO 2025, pp. 1809–1823, exact author-hosted ACM conference-formatted PDF (15 pages); not claimed byte-identical to publisher download，固定100篇样本；作者托管会议排版稿，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-micro-2025-cxlnic.md#cxl-nic-f4) · [原文](https://saksham.web.illinois.edu/assets/pdf/cxl-nic.pdf#page=5)。
+
+**先看图：** 左图是包级ping–pong还是单操作延迟？哪一条DMA基线是同一Agilex-7平台，右图三对柱能否直接相加为完整包处理延迟？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.2/F4：每项100k以上连续迭代的中位数。DOCA-DMA读写来自BlueField-3，CXL NC-read/write来自Agilex-7，黄色DMA-rd是Agilex-7平台DMA读，用于同硬件参考。DOCA-DMA包含descriptor准备、doorbell、数据实际传送并非F3 DPDK优化后的往返；64B时作者报CXL写/读较DOCA-DMA低69%/81%，同Agilex DMA读低68%；右图descriptor读、completion、H2D信令分别低85%、82%、29%。作者强调硬件内部不可见，未精确分离根因。H2D signaling对比PCIe MMIO写 vs CXL NIC轮询共享host位置，不一定同一条真实物理请求方向。
+
+**数据 → 画法：** 单操作微基准和端到端同轨对读时注明平台、时间窗口、统计量及读写方向；并列分项柱不是保证串行可相加的时间分解。
+
+</details>
+
+<a id="cxl-nic-f7"></a>
+## 原图卡：CXL-NIC F7：设备内存访问延迟与越轴数值
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![MMIO读写与CXL.mem读写按包长分组，8µs以上显示精确标注](../experimental/assets/micro-2025-cxlnic-F7.png)](../experimental/assets/micro-2025-cxlnic-F7.png)
+
+**F7，物理 p7，MICRO 2025, pp. 1809–1823, exact author-hosted ACM conference-formatted PDF (15 pages); not claimed byte-identical to publisher download，固定100篇样本；作者托管会议排版稿，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-micro-2025-cxlnic.md#cxl-nic-f7) · [原文](https://saksham.web.illinois.edu/assets/pdf/cxl-nic.pdf#page=7)。
+
+**先看图：** 8µs柱顶的18.0、26.9是不是错误数据？对比的硬件平台与F4是否相同？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1/F7：同Agilex-7切换PCIe设备（可预取MMIO）与CXL Type-2设备（CXL.mem），测H2D设备内存ld/st。对比F4 D2H访问host内存，两者路径不同；正文平均CXL.mem ld/st延迟分别低5.6×/4.5×。图纵轴上限8µs，MMIO-Rd 512/1024/1500B标8.8/18.0/26.9，MMIO-Wr 1024/1500B标8.5/13.3，不能把截顶高度当8µs数值或用柱高估比例。作者将优势归因于CXL.mem支持CPU ld/st及避免MMIO严格排序约束；不是PCIe与CXL所有场景的通用延迟比。
+
+**数据 → 画法：** 跨量级成对柱可用清楚数值标注或对数轴/局部放大；截顶后必须保留全部越轴数字、单位与实验路径。
+
+</details>

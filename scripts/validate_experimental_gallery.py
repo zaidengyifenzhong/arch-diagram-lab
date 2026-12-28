@@ -36,7 +36,12 @@ def check():
         elif source.get('provenance_type') in ('author_pdf', 'publisher_pdf'):
             parsed = urlsplit(source['url'])
             assert parsed.scheme == 'https' and parsed.hostname and parsed.path.endswith('.pdf')
-            assert not parsed.fragment and source['license_url'] == 'https://creativecommons.org/licenses/by/4.0/'
+            assert not parsed.fragment and source['license_url'] in (
+                'https://creativecommons.org/licenses/by/4.0/',
+                'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+            )
+            if source['license_url'] == 'https://creativecommons.org/licenses/by-nc-sa/4.0/':
+                assert source['adaptation_license_url'] == source['license_url']
             assert source['license_evidence_page'] > 0 and 'git_blob' not in source
             assert re.fullmatch(r'[0-9a-f]{64}', source['sha256'])
         else:
@@ -79,7 +84,7 @@ def check():
             'https://creativecommons.org/publicdomain/zero/1.0/': 'CC0-1.0',
         }.get(data['sources'][f['source_id']].get('license_url'), 'CC-BY-4.0')
         assert f['license'] == expected_license
-        if expected_license == 'CC-BY-SA-4.0':
+        if expected_license == 'CC-BY-SA-4.0' or (expected_license == 'CC-BY-NC-SA-4.0' and data['sources'][f['source_id']].get('provenance_type') in ('author_pdf', 'publisher_pdf')):
             assert f['adaptation_license_url'] == data['sources'][f['source_id']]['license_url']
         assert f['physical_page'] > 0 and f['dpi'] > 0
         x0, y0, x1, y1 = f['crop_box_pdf_points']

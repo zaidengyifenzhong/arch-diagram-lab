@@ -22305,6 +22305,66 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.4/F10：caption给出|Γ|=20/30/40/50，图中的中间ticks只是坐标刻度，数据由raw CSV按任务集大小分组并对每个分析方法求均值，单位秒；不是目标任务实际CRPD，也不是§6.1提到的median。灰色COMBINED-UNION-MULTISET从约1s升到约15s，periodic/capped流方法几秒级，不能笼统称所有方法均不随规模增长。正文认为两种multiset都运行并排序导致高成本；图支持本样本范围的现象，非一般渐近复杂度证明。"
+    },
+    {
+      "id": "micro-2025-cxlnic-f3",
+      "source_id": "micro-2025-cxlnic",
+      "figure": "F3",
+      "physical_page": 4,
+      "asset": "assets/micro-2025-cxlnic-F3.png",
+      "sha256": "eeaea064328585ada8aa66559c582a860740e4374f568c740d382b218d96b0ba",
+      "width": 1476,
+      "height": 540,
+      "crop_box_pdf_points": [
+        316,
+        81,
+        562,
+        171
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "review": "§3.1/F2/F3：NIC及CPU没有同步时钟，作者以DPDK ping–pong，在NIC侧记录T0/T3、host侧记录T1/T2。总测量窗口T3−T0，PCIe贡献比例为1−(T2−T1)/(T3−T0)。图蓝段为PCIe部分，绿段虽标Total，整根堆叠柱高度才是总延迟，不能把绿段自身当分母。左图64B至1500B，PCIe占比52%降至45%；右图固定64B，吞吐1至64Gbps，57%降至52%，批处理降低每包操作频率。绝对延迟和占比可反向变化；不能将图视为纯单向链路传播时间或物理层单独测量。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    {
+      "id": "micro-2025-cxlnic-f4",
+      "source_id": "micro-2025-cxlnic",
+      "figure": "F4",
+      "physical_page": 5,
+      "asset": "assets/micro-2025-cxlnic-F4.png",
+      "sha256": "6c59a84df0c12008a74ad3af0a85c6cd0a55e3fbe4fb54a41eb4bf2bd125de5e",
+      "width": 1482,
+      "height": 528,
+      "crop_box_pdf_points": [
+        51,
+        81,
+        298,
+        169
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "review": "§3.2/F4：每项100k以上连续迭代的中位数。DOCA-DMA读写来自BlueField-3，CXL NC-read/write来自Agilex-7，黄色DMA-rd是Agilex-7平台DMA读，用于同硬件参考。DOCA-DMA包含descriptor准备、doorbell、数据实际传送并非F3 DPDK优化后的往返；64B时作者报CXL写/读较DOCA-DMA低69%/81%，同Agilex DMA读低68%；右图descriptor读、completion、H2D信令分别低85%、82%、29%。作者强调硬件内部不可见，未精确分离根因。H2D signaling对比PCIe MMIO写 vs CXL NIC轮询共享host位置，不一定同一条真实物理请求方向。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    {
+      "id": "micro-2025-cxlnic-f7",
+      "source_id": "micro-2025-cxlnic",
+      "figure": "F7",
+      "physical_page": 7,
+      "asset": "assets/micro-2025-cxlnic-F7.png",
+      "sha256": "e394bbfab7f45dd551aa309c78a61dab260b3114692a870a04317ed5e1f61530",
+      "width": 1440,
+      "height": 528,
+      "crop_box_pdf_points": [
+        319,
+        81,
+        559,
+        169
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "review": "§5.1/F7：同Agilex-7切换PCIe设备（可预取MMIO）与CXL Type-2设备（CXL.mem），测H2D设备内存ld/st。对比F4 D2H访问host内存，两者路径不同；正文平均CXL.mem ld/st延迟分别低5.6×/4.5×。图纵轴上限8µs，MMIO-Rd 512/1024/1500B标8.8/18.0/26.9，MMIO-Wr 1024/1500B标8.5/13.3，不能把截顶高度当8µs数值或用柱高估比例。作者将优势归因于CXL.mem支持CPU ld/st及避免MMIO严格排序约束；不是PCIe与CXL所有场景的通用延迟比。",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     }
   ],
   "sources": {
@@ -25935,6 +25995,29 @@
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "micro-2025-cxlnic": {
+      "title": "Re-architecting End-host Networking with CXL: Coherence, Memory, and Offloading",
+      "authors": [
+        "Houxiang Ji",
+        "Yifan Yuan",
+        "Yang Zhou",
+        "Ipoom Jeong",
+        "Ren Wang",
+        "Saksham Agarwal",
+        "Nam Sung Kim"
+      ],
+      "version": "MICRO 2025, pp. 1809–1823, exact author-hosted ACM conference-formatted PDF (15 pages); not claimed byte-identical to publisher download",
+      "doi": "10.1145/3725843.3756102",
+      "url": "https://saksham.web.illinois.edu/assets/pdf/cxl-nic.pdf",
+      "bytes": 946525,
+      "sha256": "9ec84fa467417d39daa8ebbec7ae15d359886b83b6064e0b8328b5b1926f8995",
+      "license_evidence": "Author-hosted ACM conference-formatted PDF p1 explicitly prints CC BY-NC-SA 4.0. The SHA-256 matches the existing six non-experimental gallery images. F3/F4/F7 complete plots, captions and relevant text reviewed; no separate third-party attribution; noncommercial use only and share alike for adaptations.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "author_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     }
   }
 }

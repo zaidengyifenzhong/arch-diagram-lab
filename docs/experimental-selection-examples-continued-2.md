@@ -179,3 +179,6 @@
 | CacheFlow F8：低重载惩罚双面板敏感性 | 展示机制收益在低成本条件下缩小的反例；小倍数图共享轴和图例，在正文说明CI、取样条件与重叠区不能推断的事项。 | [CacheFlow F8](experimental-memory-arbitration.md#cacheflow-f8) |
 | CacheFlow F9：调和周期任务集下的边界条件 | 把不同负载生成规则放成独立实验，并用配对方法比较单一功能变体；面板题注明条件，避免把不同样本总体的差异视为消融。 | [CacheFlow F9](experimental-memory-arbitration.md#cacheflow-f9) |
 | CacheFlow F10：较大任务集上的平均分析耗时 | 有效性图之外另画分析器wall time随规模的变化，点标真实测量规模、时间边界与聚合统计；若几条低耗时曲线被大值挤压，可增局部放大，但保留全量尺度。 | [CacheFlow F10](experimental-time.md#cacheflow-f10) |
+| CXL-NIC F3：PCIe贡献与单往返延迟的测量边界 | 分解总时长的堆叠柱应把残余段明确命名为非PCIe部分，并在图注定义总窗口；同一参考窗口内计算占比，分别画包长与吞吐两个自变量。 | [CXL-NIC F3](experimental-time.md#cxl-nic-f3) |
+| CXL-NIC F4：数据搬运与同步操作的微基准 | 单操作微基准和端到端同轨对读时注明平台、时间窗口、统计量及读写方向；并列分项柱不是保证串行可相加的时间分解。 | [CXL-NIC F4](experimental-time.md#cxl-nic-f4) |
+| CXL-NIC F7：设备内存访问延迟与越轴数值 | 跨量级成对柱可用清楚数值标注或对数轴/局部放大；截顶后必须保留全部越轴数字、单位与实验路径。 | [CXL-NIC F7](experimental-time.md#cxl-nic-f7) |
