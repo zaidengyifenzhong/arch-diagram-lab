@@ -647,3 +647,79 @@
 **数据 → 画法：** 阶段拆解同时给绝对堆叠总耗时和归一份额，分面使用明显标注的单位和轴域；绘图时把每个类别与底层计时状态一一对应，避免同名阶段语义不同。 对读 [机制图](design-systems-continued-2.md#case-spinnaker2-chip)。
 
 </details>
+
+<a id="minos-f1"></a>
+## 原图卡：Minos F1：GPU瞬时功耗与50ms平均功耗序列
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左右两工作负载两次迭代，横轴ms，纵轴W，瞬时/50ms均值与TDP参考](../experimental/assets/arxiv-2026-minos-F1.png)](../experimental/assets/arxiv-2026-minos-F1.png)
+
+**F1，物理 p5，arXiv 2604.03591v3，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-minos.md#minos-f1) · [原文](https://arxiv.org/pdf/2604.03591v3#page=5)。
+
+**先看图：** LSMS的两次峰间只有几秒吗？两幅图的蓝橙曲线能否当作两种芯片功耗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1/F1：同一AMD MI300X，LLaMA3.1-8B bsz8推理与LSMS FePt，两次迭代；蓝线瞬时功耗，橙线50ms时间平均，红色虚线TDP参考。左右横轴范围约6000与33000ms，不能按像素比较峰间距；LSMS GPU仅在矩阵求逆等阶段工作，其他阶段接近空闲。TDP并非瞬时上限；§5.3.1说明能量差分估计短间隔功耗及滤波方法。
+
+**数据 → 画法：** 用时间序列展示峰值、持续/间歇模式；同设备的TDP、采样/平滑窗口和各面板时间域应明确标注。
+
+</details>
+
+<a id="minos-f2"></a>
+## 原图卡：Minos F2：条件功耗CDF、分箱直方图与特征向量
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![同一LLM功耗样本，左CDF和1×TDP竖线，右分箱宽0.1的频率，底部向量v](../experimental/assets/arxiv-2026-minos-F2.png)](../experimental/assets/arxiv-2026-minos-F2.png)
+
+**F2，物理 p11，arXiv 2604.03591v3，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-minos.md#minos-f2) · [原文](https://arxiv.org/pdf/2604.03591v3#page=11)。
+
+**先看图：** TDP=1处CDF的高度是整段程序不超TDP的比例吗？为何名为spikes却有0.5至1.0的箱？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1.1/F2及§5.3：特征检测实际采用瞬时功耗≥0.5×TDP的时间样本（与§4.1称超过TDP的尖峰术语有区别），并裁掉开头结尾GPU空闲期。将P/TDP按0.1区间分箱，频率分母是保留样本的数量；左图CDF和右图分箱描述同一条件分布，不能把1处读数当整段程序的时间比例或绝对峰计数。底部v小数经过显示舍入，不应凭舍入之和反推精确原始样本。
+
+**数据 → 画法：** 分布图配一组分箱直方图及输入特征向量，明确筛选条件、共同分母和箱宽；物理阈值与数据纳入阈值不同要单列。
+
+</details>
+
+<a id="minos-f3"></a>
+## 原图卡：Minos F3：功耗分布向量的层次聚类树
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![工作负载叶节点、cosine distance标注、红色0.72水平分割线与三类颜色](../experimental/assets/arxiv-2026-minos-F3.png)](../experimental/assets/arxiv-2026-minos-F3.png)
+
+**F3，物理 p13，arXiv 2604.03591v3，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-minos.md#minos-f3) · [原文](https://arxiv.org/pdf/2604.03591v3#page=13)。
+
+**先看图：** 阈值0.72是功耗0.72×TDP吗？三组聚类标签直接用来预测应用吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3.2/§6.1：用F2得到的分箱向量进行层次聚类，正文报告Ward linkage及cosine distance；水平切割0.72为聚类展示阈值，橙/绿/红是低/高/mixed spike组，不是功耗值。树高体现群并合的链接距离/层级，不能把任意两叶的合并高度当原始单对cosine距离。阈值和K=3仅用于解释，预测算法1取最近邻而不使用类别标签。
+
+**数据 → 画法：** 层次聚类树明确输入特征、距离/链接方式、展示阈值与真正决策算法的关系；树高勿当原始性能或因果关系。
+
+</details>
+
+<a id="minos-f4"></a>
+## 原图卡：Minos F4：GPU算力与DRAM利用率K-means散点分类
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SM与DRAM throughput二维，C/H/M三类点及应用图例](../experimental/assets/arxiv-2026-minos-F4.png)](../experimental/assets/arxiv-2026-minos-F4.png)
+
+**F4，物理 p14，arXiv 2604.03591v3，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-minos.md#minos-f4) · [原文](https://arxiv.org/pdf/2604.03591v3#page=14)。
+
+**先看图：** C、H、M类是否证明某应用的真实瓶颈？同一应用不同输入一定落在同一类吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2与§6.1/F4：两个轴来自各kernel硬件计数器利用率按kernel runtime加权聚合，文中以百分比解释SM与DRAM throughput；K-means K=3在K=3–17的silhouette比较中最高0.48。类名是基于观测利用率的解释标签，不是独立受控的瓶颈证明。§6.1.2/3指出输入大小与实现变化可改变类，Gunrock/Pannotia等不能仅凭算法名视为同一资源行为。F3依据功耗分布，F4依据资源利用，两种聚类不等价。
+
+**数据 → 画法：** 资源散点聚类图给坐标定义、聚合权重、K的选择根据和可识别点标签；把经验分组和真正硬件瓶颈验证区分。
+
+</details>

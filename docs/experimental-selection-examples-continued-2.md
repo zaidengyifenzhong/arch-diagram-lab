@@ -124,3 +124,7 @@
 | SpiNNaker2 F8：六层计算的吞吐与能效二维比较 | 在吞吐—能效二维图中同时标出电压、计算路径和资源利用场景；对相同层比较，按图注区分实际分区与全152 PE同配置场景，避免把局部层的右上点当作系统端到端结果。 | [SpiNNaker2 F8](experimental-specialized-performance-continued.md#spinnaker2-f8) |
 | SpiNNaker2 F9：每核神经事件处理容量随神经元数量变化 | 容量与负载扫描宜写清单位和科学计数法，区分每核/全芯片、目标神经元数/核心数、可持续阈值/实际到达率。 | [SpiNNaker2 F9](experimental-specialized-performance-continued.md#spinnaker2-f9) |
 | SpiNNaker2 F11：三种层操作的绝对耗时及阶段占比 | 阶段拆解同时给绝对堆叠总耗时和归一份额，分面使用明显标注的单位和轴域；绘图时把每个类别与底层计时状态一一对应，避免同名阶段语义不同。 | [SpiNNaker2 F11](experimental-specialized-performance-continued.md#spinnaker2-f11) |
+| Minos F1：GPU瞬时功耗与50ms平均功耗序列 | 用时间序列展示峰值、持续/间歇模式；同设备的TDP、采样/平滑窗口和各面板时间域应明确标注。 | [Minos F1](experimental-specialized-performance-continued.md#minos-f1) |
+| Minos F2：条件功耗CDF、分箱直方图与特征向量 | 分布图配一组分箱直方图及输入特征向量，明确筛选条件、共同分母和箱宽；物理阈值与数据纳入阈值不同要单列。 | [Minos F2](experimental-specialized-performance-continued.md#minos-f2) |
+| Minos F3：功耗分布向量的层次聚类树 | 层次聚类树明确输入特征、距离/链接方式、展示阈值与真正决策算法的关系；树高勿当原始性能或因果关系。 | [Minos F3](experimental-specialized-performance-continued.md#minos-f3) |
+| Minos F4：GPU算力与DRAM利用率K-means散点分类 | 资源散点聚类图给坐标定义、聚合权重、K的选择根据和可识别点标签；把经验分组和真正硬件瓶颈验证区分。 | [Minos F4](experimental-specialized-performance-continued.md#minos-f4) |

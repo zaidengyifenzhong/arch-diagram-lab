@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 171 篇、1116 张实验原图：其中固定样本论文 40 篇／300 张，样本外 131 篇／816 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百七十一份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 172 篇、1120 张实验原图：其中固定样本论文 40 篇／300 张，样本外 132 篇／820 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百七十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -183,6 +183,7 @@
 | [An Onboard Earth-Observation Processing Chain on a Dual-DPU CubeSat Module](credits-arxiv-2026-cubesat-dpu.md) | 1 |
 | [Evaluating OpenMP Offloading for Intra-node Multi-GPU Programming across NVIDIA, AMD, and Intel Architectures: A 3D Heat Transfer Case Study](credits-arxiv-2026-openmp-offloading.md) | 5 |
 | [The SpiNNaker2 chip: a many-core platform for flexible and scalable brain-inspired computing](credits-arxiv-2026-spinnaker2-chip.md) | 4 |
+| [Minos: Systematically Classifying Performance and Power Characteristics of GPU Workloads on HPC Clusters](credits-arxiv-2026-minos.md) | 4 |
 
 ## 图号索引（兼容原有链接）
 

@@ -21260,6 +21260,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§IV-E/F11：150 MHz，卷积、向量矩阵、矩阵矩阵各两层，以FSM State Execution Time ms为单位堆叠LOAD/STORE、PREPARE、EXECUTE、Other和Scheduling Overhead。顶端百分比按每层归纳prepare、compute、memory、scheduling，分母各层自己的时间（舍入）。CONV1 memory 35.5%、MM1 98.0%不是绝对毫秒；三个面板纵轴主刻度分别到4、0.8、25 ms，轴域不同。prepare的语义也不同（卷积输入重排 vs 矩阵输入对齐）。内存瓶颈结论限图中层、数据布局与调度方式。"
+    },
+    {
+      "id": "arxiv-2026-minos-f1",
+      "source_id": "arxiv-2026-minos",
+      "figure": "F1",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-minos-F1.png",
+      "sha256": "2f2044cd57cdb53aff8a859fbc1ebcf0d701aae9488f004868bad21b699d0acd",
+      "width": 1494,
+      "height": 648,
+      "crop_box_pdf_points": [
+        119,
+        87,
+        368,
+        195
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1/F1：同一AMD MI300X，LLaMA3.1-8B bsz8推理与LSMS FePt，两次迭代；蓝线瞬时功耗，橙线50ms时间平均，红色虚线TDP参考。左右横轴范围约6000与33000ms，不能按像素比较峰间距；LSMS GPU仅在矩阵求逆等阶段工作，其他阶段接近空闲。TDP并非瞬时上限；§5.3.1说明能量差分估计短间隔功耗及滤波方法。"
+    },
+    {
+      "id": "arxiv-2026-minos-f2",
+      "source_id": "arxiv-2026-minos",
+      "figure": "F2",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-minos-F2.png",
+      "sha256": "9d03657ff6f0e16a7da994eb1583f36f57d52c8106881748adaab591cd04bb66",
+      "width": 1680,
+      "height": 648,
+      "crop_box_pdf_points": [
+        102,
+        86,
+        382,
+        194
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1.1/F2及§5.3：特征检测实际采用瞬时功耗≥0.5×TDP的时间样本（与§4.1称超过TDP的尖峰术语有区别），并裁掉开头结尾GPU空闲期。将P/TDP按0.1区间分箱，频率分母是保留样本的数量；左图CDF和右图分箱描述同一条件分布，不能把1处读数当整段程序的时间比例或绝对峰计数。底部v小数经过显示舍入，不应凭舍入之和反推精确原始样本。"
+    },
+    {
+      "id": "arxiv-2026-minos-f3",
+      "source_id": "arxiv-2026-minos",
+      "figure": "F3",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-minos-F3.png",
+      "sha256": "12e73cc1854cae12b5201b56d0abece2f463635e9941a72827d9ced529dd5881",
+      "width": 2376,
+      "height": 900,
+      "crop_box_pdf_points": [
+        45,
+        85,
+        441,
+        235
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3.2/§6.1：用F2得到的分箱向量进行层次聚类，正文报告Ward linkage及cosine distance；水平切割0.72为聚类展示阈值，橙/绿/红是低/高/mixed spike组，不是功耗值。树高体现群并合的链接距离/层级，不能把任意两叶的合并高度当原始单对cosine距离。阈值和K=3仅用于解释，预测算法1取最近邻而不使用类别标签。"
+    },
+    {
+      "id": "arxiv-2026-minos-f4",
+      "source_id": "arxiv-2026-minos",
+      "figure": "F4",
+      "physical_page": 14,
+      "asset": "assets/arxiv-2026-minos-F4.png",
+      "sha256": "fe39d3d74b533f318adaca8aca7f01f1eee6397864d338254a90a130ec4b08e6",
+      "width": 2376,
+      "height": 714,
+      "crop_box_pdf_points": [
+        45,
+        82,
+        441,
+        201
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2与§6.1/F4：两个轴来自各kernel硬件计数器利用率按kernel runtime加权聚合，文中以百分比解释SM与DRAM throughput；K-means K=3在K=3–17的silhouette比较中最高0.48。类名是基于观测利用率的解释标签，不是独立受控的瓶颈证明。§6.1.2/3指出输入大小与实现变化可改变类，Gunrock/Pannotia等不能仅凭算法名视为同一资源行为。F3依据功耗分布，F4依据资源利用，两种聚类不等价。"
     }
   ],
   "sources": {
@@ -24711,6 +24787,24 @@
       "bytes": 8870928,
       "sha256": "3f41c1cacdde753c4995d64e26280507e84ab89b271f85cf394724ea5bd9693a",
       "license_evidence": "Exact arXiv 2607.24396v1 version page and PDF first page both state CC BY 4.0. PDF identifies IEEE OJCAS DOI 10.1109/OJCAS.2026.3714974. F1–F3/F7/F8 are author-created diagrams/layout and measured data plots; no separate third-party credit; cited network/workload papers do not supply the reproduced figures.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-minos": {
+      "title": "Minos: Systematically Classifying Performance and Power Characteristics of GPU Workloads on HPC Clusters",
+      "authors": [
+        "Rutwik Jain",
+        "Yiwei Jiang",
+        "Matthew D. Sinclair",
+        "Shivaram Venkataraman"
+      ],
+      "version": "arXiv 2604.03591v3",
+      "doi": "10.48550/arXiv.2604.03591",
+      "url": "https://arxiv.org/pdf/2604.03591v3",
+      "bytes": 2560590,
+      "sha256": "9447c94b797a3591bc36f9b6c6ea2b0a76d2da29ad6b98e2c33f1c7e86927528",
+      "license_evidence": "Exact arXiv 2604.03591v3 rights link CC BY 4.0 and the PDF first page states CC BY 4.0. Source PDF displays ACM DOI 10.1145/3805644. F1–F4 author measurement or clustering figures, no separate third-party credit or artwork.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
