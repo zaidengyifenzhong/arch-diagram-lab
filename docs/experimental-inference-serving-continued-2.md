@@ -207,7 +207,7 @@
 
 §5/F9：K=10，dev30、held-out pre35、post35，各指标normalized gain相对同item专家增益。实心点单分析pool mean、±1个within-item SD带（不是均值CI）、三角预测选中pick、箭头iterative pick、空圆已测十项后验oracle。三面板轴域不同（约40–180、30–100、20–140%）；必须读值而非比较像素高度。结构+并行在held-out 9/10指标×split优于未结构化，迭代pick并非每一格都最好。
 
-**数据 → 画法：** 分面点带图区分候选池质量、内部波动、可执行选择和后验上限；明确标准差与置信区间不同，轴域一致更适合跨面板直接比较。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+**数据 → 画法：** 分面点带图区分候选池质量、内部波动、可执行选择和后验上限；明确标准差与置信区间不同，轴域一致更适合跨面板直接比较。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
 
@@ -226,7 +226,7 @@
 
 §5/F10：每个点为一个item中成功交付并实测的分析预测/实测E2E speedup几何平均，非逐候选点；log-log实线为对log speedup的稳健Theil–Sen拟合，虚线y=x是完美一致参考。held-out Spearman ρ 0.70–0.85、95% bootstrap CI（如post gap 0.85[0.68,0.94]，structured 0.82[0.62,0.92]）。秩相关衡量排序，不等于绝对误差或校准；点偏离对角线仍可能高相关。论文另外统计item内差异超过噪声的候选对排序正确65–76%，不等于此item级ρ。
 
-**数据 → 画法：** 预测验证必须同时保留真实值、预测值、理想一致线、拟合及独立误差/排序指标，标清点的聚合粒度与被排除的失败候选。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+**数据 → 画法：** 预测验证必须同时保留真实值、预测值、理想一致线、拟合及独立误差/排序指标，标清点的聚合粒度与被排除的失败候选。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
 
@@ -245,7 +245,7 @@
 
 §5/F11：held-out post-cutoff35项，每个K取随机排列的前K分析，只实现/测量预测最高的一个winner，三个shuffle平均；iterative K为并行tracks、每track最多3次重试。normalized gain=(patch speedup−1)/(expert speedup−1)，100%为专家增益，K40 iterative101.9%、K50 103.8%，不是绝对速度比；K20约94%，20–30增益开始变缓。目标部署测量数未随K增长，但analysis tokens、模型时间和审计工作增加；未经审计估计的optimizer curse风险增加。
 
-**数据 → 画法：** 预算扩展图标出单位（分析track而非GPU数）、重复聚合、固定测量预算、基线线；同时说明扩展前端计算成本，不能用检测收益替代成本证据。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+**数据 → 画法：** 预算扩展图标出单位（分析track而非GPU数）、重复聚合、固定测量预算、基线线；同时说明扩展前端计算成本，不能用检测收益替代成本证据。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
 
@@ -264,7 +264,7 @@
 
 §4–5/F12：Qwen3.5-9B analyzer用GRPO，100个单GPU corpus items，和LMSysDojo-100不重叠；每item8分析、frozen Opus5 implementer。reward是有效性/忠实实现门槛下E2E、TTFT、ITL相对baseline log speedup的clipped median，不包含预测gain；200优化器更新，reward约0.01→0.046，训练rollout normalized gain约6%→15%（专家收益分母）。这是训练轨迹，不能直接报held-out效果；论文表3另报告K1 1.5→4.1%、K8 7.4→16.3% held-out。双轴斜率及交点不能证明两指标等价。
 
-**数据 → 画法：** 双轴进度图标清轴及颜色、训练/留出集、更新单位和指标分母；另给held-out评估，最好用独立小图避免视觉相关误读。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+**数据 → 画法：** 双轴进度图标清轴及颜色、训练/留出集、更新单位和指标分母；另给held-out评估，最好用独立小图避免视觉相关误读。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
 
@@ -283,7 +283,7 @@
 
 附录A.3/F13：900个符合条件的PR setup，按fix合并季度计数，黑段标记其中100个benchmark items；时间截点2026-05-01。底部每组是语料配置或标签的占比而非实测性能，如单GPU 64%、4–10B 53%、closed loop 92%；declared metric是PR声明的首项指标，不等于复测E2E分布。与F15不同，F13分母是900个语料对象，非100项基准。
 
-**数据 → 画法：** 用堆叠计数柱讲采样时间与子集，用同基数的横向条讲类别分布；分别标明子集、分母和标签是否可重叠。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+**数据 → 画法：** 用堆叠计数柱讲采样时间与子集，用同基数的横向条讲类别分布；分别标明子集、分母和标签是否可重叠。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
 
@@ -302,7 +302,7 @@
 
 附录A.3/F14：(a) 900语料以各自声明指标计，与100 benchmark的E2E速度提升分布并排，语料中位1.09×、benchmark E2E中位1.43×，不应解释为同一批任务的前后提升。(b) 语料慢于baseline的71个setup将小于1的速度比镜像成倒数，和对数轴上的正向分布比较。(c) 分指标汇总阈值t下N(g<1/t)/N(g>t)，是镜像负对照比率，不是真值已知的逐项错误率。1.075×是基准纳入规则，不是逐项误差界或置信区间。
 
-**数据 → 画法：** 阈值选择不仅画门槛线，还给负对照分布及阈值敏感性；注明替代统计量含义及不同样本、指标分母。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+**数据 → 画法：** 阈值选择不仅画门槛线，还给负对照分布及阈值敏感性；注明替代统计量含义及不同样本、指标分母。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
 
@@ -321,7 +321,7 @@
 
 附录A.4/F15：dev30、held-out pre35、post35，每条以本split任务为分母100%，九个独立分类各有图例。engine中pre vLLM约94%而post约63%；并非同样数量或同一批任务。GPU数量、模型类型、瓶颈和负载分别描述不同维度，不能相加或由边际分布推断联合概率。topic取自item名称；时间切分减少但不能排除先前接触。
 
-**数据 → 画法：** 用100%堆叠小多图比较多维构成而不是绝对规模；同时呈现每组n，各色只在对应面板内复用，必要时补联合列联表。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+**数据 → 画法：** 用100%堆叠小多图比较多维构成而不是绝对规模；同时呈现每组n，各色只在对应面板内复用，必要时补联合列联表。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
 
@@ -340,7 +340,7 @@
 
 附录A.4/F16：左图log speedup轴，每指标、每split显示第10–90百分位范围及几何均值刻线，参考1×；右两图箱体为IQR，须线为10–90百分位，文件数和改动行数为规模统计，中位数分别约3/4/4文件及144.5/100/212行。dev30、pre35、post35；不是置信区间，也未呈现同item的收益—改动量对应点，不能推因果或关联。
 
-**数据 → 画法：** 并列分布对照时在每个面板标清中心统计、区间定义和对数轴；若想论证改动规模和收益相关，另画逐item配对散点。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+**数据 → 画法：** 并列分布对照时在每个面板标清中心统计、区间定义和对数轴；若想论证改动规模和收益相关，另画逐item配对散点。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
 
@@ -359,7 +359,7 @@
 
 附录C.3/F20：稳态10小时4242个分析，上图分母统一为4242，未到阶段计0；模型分析约19.9分钟，构建约4.8分钟。下图每阶段仅对应到达该阶段的对象，GPU探针780、实际测量2572，分析4242。已测rollout端到端中位42.4分钟，p10–p90为32.2–62.8，不能由各条件中位数相加求得。
 
-**数据 → 画法：** 同时用共同分母的阶段均值堆叠条说明总体成本、条件箱线展示分布与覆盖率；将端到端统计独立报告。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+**数据 → 画法：** 同时用共同分母的阶段均值堆叠条说明总体成本、条件箱线展示分布与覆盖率；将端到端统计独立报告。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
 
@@ -378,7 +378,7 @@
 
 附录C.2–C.3/F21：(a) 同一时刻快照含238分析运行、418排队、46构建、17等待或测量、11组缓冲、训练step75，策略服务step74；(b) 六小时组数轨迹和训练步、重试、最少8个有效组门槛；(c) 同(a)时刻110组，11完成、52处理中、47排队，每小块一个rollout（每组8），颜色阶段而非GPU。训练组增加可能表明trainer限制，等待有效组则可能是rollout限制；不像硬件拓扑，不能从单次快照证明长期瓶颈。
 
-**数据 → 画法：** 排队系统用同一时刻流程快照、跨时段队列曲线、离散任务状态矩阵对读，标清状态对象和时钟，不用算法流程图替代实测证据。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+**数据 → 画法：** 排队系统用同一时刻流程快照、跨时段队列曲线、离散任务状态矩阵对读，标清状态对象和时钟，不用算法流程图替代实测证据。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
 
@@ -397,7 +397,7 @@
 
 附录C.3/F22：最终异步弹性方案29.7组/h，比较6.2组/h为用最终配置各阶段实测持续时间计算的同步循环（相同20分钟straggler截止），不是另一次完整同步执行实测；中间12、26组/h均1 trainer/1 server，最后1+2e trainers/1+1e servers，e为借入pool节点。右侧3.5× batches/h、5.1× downtime saving、23× GPU-min saving等量纲与参考不同，不能相乘或相加推出总吞吐。
 
-**数据 → 画法：** 并列端到端吞吐和局部机制比值时，注明硬件资源、基线实测或计算、每个比值的独立分母；禁止直接乘局部加速。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+**数据 → 画法：** 并列端到端吞吐和局部机制比值时，注明硬件资源、基线实测或计算、每个比值的独立分母；禁止直接乘局部加速。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
 
@@ -416,7 +416,7 @@
 
 附录C.4/F23：每优化器步的训练会话中位数，末60步输出约55–60k（初期约33k），轮数约140–170（初期约105）；输入为读入prompt tokens，可受上下文重用和多轮影响，字符为交付analysis文本长度。不同单位及轴域，字符下降不意味着总token或时间下降；轨迹沿保留训练lineage，非完整独立重复，也非held-out泛化。
 
-**数据 → 画法：** 同阶段多指标用共享横轴小多图、独立纵轴和统计量说明，相对趋势不能替代绝对耗时、吞吐及独立留出评价。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+**数据 → 画法：** 同阶段多指标用共享横轴小多图、独立纵轴和统计量说明，相对趋势不能替代绝对耗时、吞吐及独立留出评价。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
 
@@ -435,7 +435,7 @@
 
 附录D.1/F24：同一批原始分析，K=1–10，实线对K候选抽取的组合做期望选择，浅线按既定run order依次加入选最高预测，点划线是前K次运行均值、不做选择；vanilla没有预测因此无selector。dev30用于调参，held-out pre/post各35，图面纵轴区间不同（dev60–110，pre50–75，post50–85），K10 structured expected pick为104.9/70.7/77.3%专家归一化增益；不是实际速度值。
 
-**数据 → 画法：** 同样本预算图可并列期望选择、单次序列和不筛选对照，标清抽样方案与数据划分，保持跨分面数值而非像素对照。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+**数据 → 画法：** 同样本预算图可并列期望选择、单次序列和不筛选对照，标清抽样方案与数据划分，保持跨分面数值而非像素对照。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
 
@@ -454,7 +454,7 @@
 
 附录D.1/F25：K10 E2E，dev30、pre35、post35、合并held-out70；配对单位是同item的差异，sign-flip permutation。主对角是各策略专家归一化增益百分比，上三角p未作多重检验校正，下三角为百分点差。合并held-out structured+parallel 73.7对gap+parallel 68.3，差5.3点（未四舍五入数据），p=0.248；不能以差值正负宣称显著。合并不是简单把两个p值平均。
 
-**数据 → 画法：** 成对矩阵同时展示差值、中心值、显著性，但分区标注三种量及配对单元、多重比较处理，不用色深代替实际效应。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+**数据 → 画法：** 成对矩阵同时展示差值、中心值、显著性，但分区标注三种量及配对单元、多重比较处理，不用色深代替实际效应。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
 
@@ -473,7 +473,7 @@
 
 附录D.3/F26：只在dev30拟合rho_A，迁移至pre/post35；每split的实测候选池仍提供mu_A/sigma_A。因此验证的是给定已测候选池的选择响应，而非预测未知池或无需测量。structured pre/post RMS为1.1/2.3百分点，free-form为3.8/0.8；dev自身4.5/5.6。残差是预测减观察，便于识别高K结构化曲线预测偏低；不是RMS speedup比或逐item误差。
 
-**数据 → 画法：** 条件模型验证同时画曲线和有符号残差，列出拟合参数与留出时仍需测得的输入，防止把条件拟合误当端到端预测。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+**数据 → 画法：** 条件模型验证同时画曲线和有符号残差，列出拟合参数与留出时仍需测得的输入，防止把条件拟合误当端到端预测。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
 
@@ -492,6 +492,44 @@
 
 附录D.4/F27：1000 structured submissions，848 traceable E2E claims，无声明字面量平均敏感度权重58%（上方E2E全体含does not run分组unaccounted49%），21% traceable claims profiles权重为0。敏感度说明预测对输入的依赖，不等于输入贡献的实测speedup。profile组秩相关0.52/0.52/0.67；重错误假设（最大权重≥0.5）1.20× vs 无错误1.42×，p=.013；图95% bootstrap interval，作者指出忽略item内attempt聚类，探索性，非因果干预证据。
 
-**数据 → 画法：** 诊断组合图把覆盖、权重、精度、排序、失败、结果区分开；即使误差棒为95%区间，也应标明聚类及统计单位限制。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+**数据 → 画法：** 诊断组合图把覆盖、权重、精度、排序、失败、结果区分开；即使误差棒为95%区间，也应标明聚类及统计单位限制。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+
+</details>
+
+<a id="lmsysdojo-f28"></a>
+## 原图卡：LMSysDojo F28：有反馈重试的选择增益与原候选池均值
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三split四种检查策略，实线反馈选择，点划线原池的通过集合均值](../experimental/assets/arxiv-2026-lmsysdojo-F28.png)](../experimental/assets/arxiv-2026-lmsysdojo-F28.png)
+
+**F28，物理 p41，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f28) · [原文](https://arxiv.org/pdf/2612.31405v1#page=41)。
+
+**先看图：** 实线与点划线的差就是检查本身对原分析的提升吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录B.2/D.4/F28：实线为每个track若被停止最多重试三次后，对K个最终候选取最高预测；点划线均值为原始K分析中通过检查的均匀抽取期望，无通过时退回全部K。两类曲线对应不同候选集合与选择规则，差值不能归因于单独检查。K10双检查实线dev/pre/post 113.5/73.1/82.7%专家增益，原池通过均值92.2/68.3/67.3；无检查实线104.9/70.7/77.3，横跨不同样本轴域。
+
+**数据 → 画法：** 有过滤和重试的系统实验图要拆开原池质量、选择策略和重试产生的新候选，写清空集合回退与额外预算。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+
+</details>
+
+<a id="lmsysdojo-f29"></a>
+## 原图卡：LMSysDojo F29：分割下的检查通过/停止分布及筛选均值
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![3×4组图，前三列停止/通过分布与比例，末列原池通过均值K曲线](../experimental/assets/arxiv-2026-lmsysdojo-F29.png)](../experimental/assets/arxiv-2026-lmsysdojo-F29.png)
+
+**F29，物理 p41，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f29) · [原文](https://arxiv.org/pdf/2612.31405v1#page=41)。
+
+**先看图：** 停止52%说明检查准确率52%吗？被通过的组一定更快么？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录B.2/D.4/F29：dev30、pre/post35各含10次原始候选；三种检查分别划分原分析而非重试后的最终结果。post双检查停止52%、通过48%，标注1.14×/1.29×为各组的交付E2E增益摘要；达到1.3×的份额17%/44%，仍有停止者很快也有通过者不快，停止率非准确率。右图为K候选均匀取通过集合的预期专家归一化增益，无通过则退回全部；K1和无检查相同，K10 post双检查67.3%，不等于F28含反馈重试的82.7%。
+
+**数据 → 画法：** 过滤器评估用通过/停止分布、比例、阈值达标率和不筛选对照；检查接受集合的选择收益应与重试后性能分开。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>

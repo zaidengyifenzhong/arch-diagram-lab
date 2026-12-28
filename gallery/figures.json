@@ -15166,6 +15166,54 @@
       "alt_text": "Orchestrator/state.json、worker六阶段、compile修复上限、TPU job queue和知识库",
       "source_note": "§4：orchestrator按持久状态逐迭代调度worker，不写kernel；worker每轮新上下文，plan→implement→compile→test→autotune→profile，compile最多6次修复。编译、正确性/配对计时、调优及profiling通过host tpu_client到TPU VM tpu_server作业队列。规划与实现从知识库获取信息，XProf反馈下轮计划；默认5轮并保留通过正确性的最快candidate，并非芯片数据流水，也不是每轮必定加速。",
       "paper_notice": "精确arXiv v1 CC BY 4.0，31页。全文7张原图：F1/F2/F5非实验，F3/F4数据表征（非实测速度）与F6/F7实验归数据轨。65p参考并非生产Pallas内核，另行解释；单芯片TPU v6e、一种模型及每任务一次agent run的结果，未量化随机波动。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-F19-5864994bc15c67a6",
+      "asset": "assets/arxiv-2026-lmsysdojo-F19-5864994bc15c67a6.png",
+      "paper_id": "arxiv-2026-lmsysdojo",
+      "paper_short": "LMSysDojo",
+      "paper_title": "LMSysDojo: Building Scalable Analytical Agents for Optimizing LLM Serving Systems",
+      "figure_number": 19,
+      "figure_title": "图 19",
+      "figure_type": "资源角色与弹性节点分配示意图",
+      "category": "非实验图",
+      "pdf_page": 33,
+      "width": 2862,
+      "height": 1338,
+      "source_url": "https://arxiv.org/pdf/2612.31405v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.31405v1#page=33",
+      "source_version": "arXiv 2612.31405v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 19 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Junyan Cheng、Xingqi Cui、Kaiqiang Xu、Chun-Liang Li、Tomas Pfister、Jinsung Yoon、Rui Meng. LMSysDojo: Building Scalable Analytical Agents for Optimizing LLM Serving Systems. arXiv 2612.31405v1. DOI: https://doi.org/10.48550/arXiv.2612.31405. Source: https://arxiv.org/pdf/2612.31405v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.31405v1. Complete Figure 19 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "driver与node agent/pool holder、policy服务器、trainer、measure pool、CPU worker seats，蓝虚框借入节点",
+      "source_note": "附录C.2/F19：112 GPU分布14节点，长期保留allocation。S1/S2各8个GPU replicas，T1–T3各8卡；虚蓝边框标记来自测量pool的借入节点，排空后可切换角色且不释放allocation。右侧384 seats是12 CPU worker×32席位，圆点分析/构建/空闲；不是GPU、也不是网络连接。左侧driver与文件控制协议分别对应node agent/pool holder；47.5小时是预约交接描述，图本身不统计动态吞吐。F20–F22另有阶段耗时/队列及训练吞吐。",
+      "paper_notice": "精确CC BY 4.0 arXiv v1。F19和F30为作者角色分配及机制示意；F1/F2/F4/F6/F18含品牌、截图或未单独核实图标，仅原文链接，F17为伪代码；其余实证图独立实验轨。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-F30-d044e6568c928014",
+      "asset": "assets/arxiv-2026-lmsysdojo-F30-d044e6568c928014.png",
+      "paper_id": "arxiv-2026-lmsysdojo",
+      "paper_short": "LMSysDojo",
+      "paper_title": "LMSysDojo: Building Scalable Analytical Agents for Optimizing LLM Serving Systems",
+      "figure_number": 30,
+      "figure_title": "图 30",
+      "figure_type": "算法机制前后工作量阶数对照图",
+      "category": "非实验图",
+      "pdf_page": 43,
+      "width": 2862,
+      "height": 744,
+      "source_url": "https://arxiv.org/pdf/2612.31405v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.31405v1#page=43",
+      "source_version": "arXiv 2612.31405v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 30 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Junyan Cheng、Xingqi Cui、Kaiqiang Xu、Chun-Liang Li、Tomas Pfister、Jinsung Yoon、Rui Meng. LMSysDojo: Building Scalable Analytical Agents for Optimizing LLM Serving Systems. arXiv 2612.31405v1. DOI: https://doi.org/10.48550/arXiv.2612.31405. Source: https://arxiv.org/pdf/2612.31405v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2612.31405v1. Complete Figure 30 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "逐块重复哈希灰条随前缀增长，对照链式缓存蓝色固定块及前驱hash箭头",
+      "source_note": "§E.2/F30：vLLM 4696，原每块重哈希整个前缀（每块16 token），总工作量随L平方增长；改进以hi=hash(hi-1,block_i)并memoize不可变满块，递推上一块hash，总工作随L线性增长。条长度示意每块哈希输入工作，约7M→15k token/request为论文该案例工作量估计，不是时延或吞吐。原文明确同前缀相同链键仍受hash碰撞限制；§E.2及表18另给实测E2E 1.65×、专家1.29×（均基于相同sealed baseline），不能将token-work比例当实测加速；作者也不排除对既有后续vLLM机制的记忆。",
+      "paper_notice": "精确CC BY 4.0 arXiv v1。F19和F30为作者角色分配及机制示意；F1/F2/F4/F6/F18含品牌、截图或未单独核实图标，仅原文链接，F17为伪代码；其余实证图独立实验轨。"
     }
   ],
   "paper_objects": [
@@ -16048,6 +16096,11 @@
       "paper_id": "arxiv-2026-pallasbench",
       "object_group": "矩阵与张量计算内核",
       "specific_object": "TPU TensorCore/SparseCore生产级Pallas内核与Agent优化评测"
+    },
+    {
+      "paper_id": "arxiv-2026-lmsysdojo",
+      "object_group": "机器学习训练与推理系统",
+      "specific_object": "分析型代理训练集群角色与推理引擎前缀缓存机制"
     }
   ],
   "reading_guides": [
@@ -22416,7 +22469,31 @@
           "url": "https://arxiv.org/pdf/2612.31396v1#page=13"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-lmsysdojo",
+      "primary_object": "机器学习训练与推理系统",
+      "specific_object": "分析型代理训练集群角色与推理引擎前缀缓存机制",
+      "conditional_design_advice": "异步训练工具配资源角色图时说明被借用节点与任务状态，性能证据另画；引擎局部机制用前后对照呈现工作量阶数，单个工作负载规模不等于通用加速。",
+      "this_paper_figure_sequence": "原文F18训练环路（仅链接）→F19资源分配→F20–F22实证→F30具体引擎局部优化；F19与F30对象不同，不能画成同一物理硬件流程。",
+      "source_ambiguity_or_scope": "精确CC BY 4.0 arXiv v1。F19和F30为作者角色分配及机制示意；F1/F2/F4/F6/F18含品牌、截图或未单独核实图标，仅原文链接，F17为伪代码；其余实证图独立实验轨。",
+      "source_examples": [
+        {
+          "figure_id": "F19",
+          "pdf_pages": [
+            33
+          ],
+          "url": "https://arxiv.org/pdf/2612.31405v1#page=33"
+        },
+        {
+          "figure_id": "F30",
+          "pdf_pages": [
+            43
+          ],
+          "url": "https://arxiv.org/pdf/2612.31405v1#page=43"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录176篇论文的658个非实验图示条目（655个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench 共130篇／426条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录177篇论文的660个非实验图示条目（657个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo 共131篇／428条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

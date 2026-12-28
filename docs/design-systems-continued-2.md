@@ -626,3 +626,40 @@ F1画外部参考计量链路，F2说明统一接口与后端实现，F7说明�
 **选图建议：** 工具架构把控制者、可持久化状态、迭代边界及远端执行设备分开；真实GPU/TPU目标图另外画，反馈箭头标清artifact而非时钟。
 
 </details>
+
+<a id="case-lmsysdojo-fleet-hashing"></a>
+## 203. LMSysDojo：训练集群角色与前缀哈希优化需要不同视角
+
+F19展示一个实验/训练集群的控制、GPU分工及CPU席位；F30聚焦优化对象的块级哈希工作量。一个是工具运行资源，另一个是工具优化目标。对读[实验轨](../experimental/credits-arxiv-2026-lmsysdojo.md)，尤其F20–F22与对应F19；别把机制图当端到端测量。
+
+### F19：资源角色与弹性节点分配示意图
+
+[![driver与node agent/pool holder、policy服务器、trainer、measure pool、CPU worker seats，蓝虚框借入节点](../gallery/assets/arxiv-2026-lmsysdojo-F19-5864994bc15c67a6.png)](../gallery/papers/arxiv-2026-lmsysdojo.md#f19)
+
+*样本外原图 · LMSysDojo · 物理 p33 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-lmsysdojo.md#f19) · [原文](https://arxiv.org/pdf/2612.31405v1#page=33)*
+
+**先看图：** 蓝虚框代表网络链路还是临时角色？右上CPU worker圆点是不是GPU？
+
+<details><summary>核对答案与画法</summary>
+
+附录C.2/F19：112 GPU分布14节点，长期保留allocation。S1/S2各8个GPU replicas，T1–T3各8卡；虚蓝边框标记来自测量pool的借入节点，排空后可切换角色且不释放allocation。右侧384 seats是12 CPU worker×32席位，圆点分析/构建/空闲；不是GPU、也不是网络连接。左侧driver与文件控制协议分别对应node agent/pool holder；47.5小时是预约交接描述，图本身不统计动态吞吐。F20–F22另有阶段耗时/队列及训练吞吐。
+
+**选图建议：** 绘集群架构须用不同图元区分物理GPU、CPU并发席位、控制协议及可迁移角色，用虚框表达借入而非连线；实测利用率用独立实验图。
+
+</details>
+
+### F30：算法机制前后工作量阶数对照图
+
+[![逐块重复哈希灰条随前缀增长，对照链式缓存蓝色固定块及前驱hash箭头](../gallery/assets/arxiv-2026-lmsysdojo-F30-d044e6568c928014.png)](../gallery/papers/arxiv-2026-lmsysdojo.md#f30)
+
+*样本外原图 · LMSysDojo · 物理 p43 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-lmsysdojo.md#f30) · [原文](https://arxiv.org/pdf/2612.31405v1#page=43)*
+
+**先看图：** 左条越长是实测时延吗？右侧箭头表示传输token还是递推hash？
+
+<details><summary>核对答案与画法</summary>
+
+§E.2/F30：vLLM 4696，原每块重哈希整个前缀（每块16 token），总工作量随L平方增长；改进以hi=hash(hi-1,block_i)并memoize不可变满块，递推上一块hash，总工作随L线性增长。条长度示意每块哈希输入工作，约7M→15k token/request为论文该案例工作量估计，不是时延或吞吐。原文明确同前缀相同链键仍受hash碰撞限制；§E.2及表18另给实测E2E 1.65×、专家1.29×（均基于相同sealed baseline），不能将token-work比例当实测加速；作者也不排除对既有后续vLLM机制的记忆。
+
+**选图建议：** 前后对比保持相同块粒度、显示重复计算范围与新依赖方向，复杂度/工作量与实测端到端分开，说明适用前提和冲突风险。
+
+</details>

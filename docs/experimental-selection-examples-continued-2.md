@@ -108,3 +108,5 @@
 | LMSysDojo F25：成对显著性矩阵把效果值和p值分三角显示 | 成对矩阵同时展示差值、中心值、显著性，但分区标注三种量及配对单元、多重比较处理，不用色深代替实际效应。 | [LMSysDojo F25](experimental-inference-serving-continued-2.md#lmsysdojo-f25) |
 | LMSysDojo F26：条件模型拟合迁移与有符号残差 | 条件模型验证同时画曲线和有符号残差，列出拟合参数与留出时仍需测得的输入，防止把条件拟合误当端到端预测。 | [LMSysDojo F26](experimental-inference-serving-continued-2.md#lmsysdojo-f26) |
 | LMSysDojo F27：证据来源权重、准确性、排序和失败的六联诊断 | 诊断组合图把覆盖、权重、精度、排序、失败、结果区分开；即使误差棒为95%区间，也应标明聚类及统计单位限制。 | [LMSysDojo F27](experimental-inference-serving-continued-2.md#lmsysdojo-f27) |
+| LMSysDojo F28：有反馈重试的选择增益与原候选池均值 | 有过滤和重试的系统实验图要拆开原池质量、选择策略和重试产生的新候选，写清空集合回退与额外预算。 | [LMSysDojo F28](experimental-inference-serving-continued-2.md#lmsysdojo-f28) |
+| LMSysDojo F29：分割下的检查通过/停止分布及筛选均值 | 过滤器评估用通过/停止分布、比例、阈值达标率和不筛选对照；检查接受集合的选择收益应与重试后性能分开。 | [LMSysDojo F29](experimental-inference-serving-continued-2.md#lmsysdojo-f29) |
