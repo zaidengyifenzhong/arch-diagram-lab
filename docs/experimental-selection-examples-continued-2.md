@@ -78,3 +78,7 @@
 | MobiDraft F15：验证调用构成与被跳过草稿的拒绝比例 | 机制调用量用归一堆叠说明总量来源，选择策略用同quota匹配的条件拒绝率对比；图注明确a/b样本、分母和是否计重访，不能跨图直接相除。 | [MobiDraft F15](experimental-inference-serving-continued.md#mobidraft-f15) |
 | MobiDraft F16：同配置NPU-only归一化的两级GPU并行收益 | 消融显示逐项加入策略后的同条件归一化，旁标真实数值及百分比降幅；截轴明确并避免用柱长比夸大收益。 | [MobiDraft F16](experimental-inference-serving-continued.md#mobidraft-f16) |
 | MobiDraft F17：额定适配器功率乘时长的能量估算 | 估算值用“Est.”和公式/功率假设，不将其与电表或计数器实测能量混用；若结论要求能效，补实测功率积分、同步边界和匹配输入。 | [MobiDraft F17](experimental-inference-serving-continued.md#mobidraft-f17) |
+| CoPack F2：严格5GiB限制下沙箱密度与内核RAM | 密度上限图必须同时标内存预算、成功数与首次失败点，配内核元数据占用分解；避免把累计虚拟容量当物理驻留。 | [CoPack F2](experimental-inference-serving-continued-2.md#copack-f2) |
+| CoPack F3：KV驱逐策略分母与NVMe重载代价 | 多策略对照统一基准并明确策略组合；另画相对速度与buffer扫描，画1×参照线，避免混淆百分比降低和倍数速度。 | [CoPack F3](experimental-inference-serving-continued-2.md#copack-f3) |
+| CoPack F4：多轮共置吞吐、完成时间和TTFT尾部的取舍 | 服务系统同时画容量/成功率、吞吐及尾延迟，以同配置对照突出冲突；大幅延迟退化保留原始单位。 | [CoPack F4](experimental-inference-serving-continued-2.md#copack-f4) |
+| CoPack F5：随机混合agent负载下容量与KV命中反例 | 按负载规模分面保留百分点、绝对单位和成功数，用更高负载反例说明有效区间；冷暖阶段与总体均值分别展示。 | [CoPack F5](experimental-inference-serving-continued-2.md#copack-f5) |

@@ -552,3 +552,24 @@ F1画外部参考计量链路，F2说明统一接口与后端实现，F7说明�
 **选图建议：** 跨设备handoff时序用泳道加单独共享buffer，标格式、读写方向、等待条件和可重叠工作；零CPU读回不等于无转换成本。
 
 </details>
+
+<a id="case-copack-agents"></a>
+## 201. CoPack-Agents：沙箱回收、KV层级与请求调度之间的共享元数据
+
+先看F1：两类资源管理通过共享phase表和NVMe门控相连。随后对读[实验F2–F5](../experimental/credits-arxiv-2026-copack-agents.md)，区分内存容量、调度性能和真实负载回放的不同证据。
+
+### F1：沙箱回收与KV调度系统抽象图
+
+[![agent沙箱、PhaseMapSHM共享状态、vLLM KV offload/scheduler与共享NVMe门控](../gallery/assets/arxiv-2026-copack-agents-F1-3a3b06f42407bea8.png)](../gallery/papers/arxiv-2026-copack-agents.md#f1)
+
+*样本外原图 · CoPack · 物理 p3 · CC0 1.0 · [署名与裁切](../gallery/papers/arxiv-2026-copack-agents.md#f1) · [原文](https://arxiv.org/pdf/2612.35695v1#page=3)*
+
+**先看图：** 沙箱和vLLM之间是直接传输全部KV内容，还是交换agent生命周期元数据？图中的组件是否在一台机器同时被实测？
+
+<details><summary>核对答案与画法</summary>
+
+§2–3及§4：沙箱状态为CLOSED、IDLE、THINKING、ACTING；共享内存PhaseMapSHM传递状态，不是将所有KV复制到沙箱。冷沙箱保存dirty page delta后退出VM进程，使原有不可交换的内核元数据可释放；按需恢复。KV驱逐、虚拟完成时间请求优先级及NVMe门控相连。Firecracker KVM密度和vLLM+L4共置因L4主机缺乏嵌套KVM在不同机器评估，组件示意不能当同一实机集成性能证据。
+
+**选图建议：** 把操作系统回收和推理引擎策略分别画在边界内，共享状态接口、物理存储和请求路径分别标注，区分实现替代方案及验证平台。
+
+</details>

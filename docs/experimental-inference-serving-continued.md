@@ -1,6 +1,6 @@
 # 推理服务与质量—成本取舍（续）
 
-[实验图鉴总览](experimental-figures.md) · [按数据问题扫图](experimental-browse.md#browse-experiments) · [第一册](experimental-inference-serving.md)
+[实验图鉴总览](experimental-figures.md) · [按数据问题扫图](experimental-browse.md#browse-experiments) · [第一册](experimental-inference-serving.md) · [第三册](experimental-inference-serving-continued-2.md)
 
 <a id="loopxpu-f3"></a>
 ## 原图卡：Loop.xpu F3：工作负载依赖的草稿收益与批量NPU代价

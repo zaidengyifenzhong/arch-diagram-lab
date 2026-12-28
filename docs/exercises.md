@@ -15,13 +15,20 @@
 
 先写两句话，再展开答案：
 
-1. **图内可见：** F2(a.1) 的 `ready` 反向箭头与数据箭头是什么关系？F3 的 Sim／Impl 两路各在工具图的哪一侧？
+1. **图内可见：** F2(a.1) 的 `ready` 反向箭头与数据箭头是什么关系？F3 分岔之前的一个方框叫什么？仅凭末端标签能认定它们是芯片上的数据通路吗？
 2. **需要查正文：** 两张图是否足以证明生成的仿真执行与 RTL 按周期一致？到哪里找这一主张的证据？
+
+<details>
+<summary>看不清原图？展开文字线索（不含答案）</summary>
+
+F2(a.1)：FIFO 边界可见 `push.data`、`pop.data`、`valid` 和 `pop.ready`；`pop.ready` 的箭头与相应的数据箭头方向相反。F3：沿语言前端和中间表示往后读，图中分出 Sim 与 Impl 两路；另有 `Naturally aligned` 标注。
+
+</details>
 
 <details>
 <summary>展开答案与证据位置</summary>
 
-F2(a.1) 将 FIFO 数据与反向 ready 握手分开；ready 反向不表示数据逆行。F3 的 Sim／Impl 是工具的两个输出方向，不是芯片上的两条数据路径。画图时先给箭头命名，再明确方框属于目标系统还是生成工具。
+F2(a.1) 将 FIFO 数据与反向 ready 握手分开；ready 反向不表示数据逆行。F3 分岔前的方框是 (b) Compiler Opt. & Rewrite（编译器优化与重写）；Sim／Impl 是工具的两个输出方向，不是芯片上的两条数据路径。画图时先给箭头命名，再明确方框属于目标系统还是生成工具。
 
 图上的对应关系和 Naturally aligned 标注不等于一致性证明。[§2.1（物理 p3–4）](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=3)说明抽象；生成执行的对齐还需核对 [§7 Q5 Alignment（物理 p11）](https://raw.githubusercontent.com/were/were.github.io/2b510990e04d5a7ba213af6c21049b303869dd56/pdfs/isca25-18.pdf#page=11) 的方法和验证范围，不能仅凭箭头或性能均值作结论。可继续已有的 [F2／F3 自测](../gallery/papers/isca-2025-assassyn.md#f3)。
 

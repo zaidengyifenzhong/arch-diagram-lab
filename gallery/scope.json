@@ -654,7 +654,8 @@
     "arxiv-2026-mobidraft-F7-3b6b951f2afd89a6",
     "arxiv-2026-mobidraft-F8-276403d089b935f8",
     "arxiv-2026-mobidraft-F9-c28e41bc72e4d3a1",
-    "arxiv-2026-mobidraft-F10-9f3ba4485f5b6e5d"
+    "arxiv-2026-mobidraft-F10-9f3ba4485f5b6e5d",
+    "arxiv-2026-copack-agents-F1-3a3b06f42407bea8"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -693,9 +694,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 174,
-    "entries": 654,
-    "original_figure_entries": 651,
+    "papers": 175,
+    "entries": 655,
+    "original_figure_entries": 652,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1887,6 +1888,13 @@
         8,
         9,
         10
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-copack-agents",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1
       ]
     }
   ]

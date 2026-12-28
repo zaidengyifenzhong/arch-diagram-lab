@@ -20386,6 +20386,82 @@
       "dpi": 432,
       "license": "CC0-1.0",
       "review": "§IV-G/F17：SM8650 PixArt-α256²、500步、CFG1.5，以适配器额定60 W乘mean denoising seconds得到估算；不是实时功率乘积分，不确认实际GPU/NPU功耗。baseline时间取main experiment，MobiDraft取九个matched ablation inputs，后者16s×60=960J；DiCache ONNX1578J对应26.3s。不同取样来源且共同假设固定功率，不能据此证明实测节能、能效提升或整机功率降低；跨方案实际使用应测量对应能量域（可对读[HEPscore](experimental-hpc-energy.md#hepscore-f3)，其外部整机 vs RAPL并非同域）。"
+    },
+    {
+      "id": "arxiv-2026-copack-agents-f2",
+      "source_id": "arxiv-2026-copack-agents",
+      "figure": "F2",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-copack-agents-F2.png",
+      "sha256": "43ad72c3e30b4d1171830278ca1e3607ba97a550ea3e791749e079074afd910d",
+      "width": 2904,
+      "height": 1188,
+      "crop_box_pdf_points": [
+        65,
+        89,
+        549,
+        287
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§5.1：固定5.0GiB cgroup v2，上限与实际驻留不是一回事。8GiB与32GiB NVMe swap分别在320/904个成功后321/905发生OOM；CoPack 1024/1024成功，不意味着512GiB同时活跃驻留。内核元数据传统策略达2.81GiB；CoPack期末约0.25GiB、峰值约0.31GiB。抽查恢复100/100不是每个VM所有页完整验证。"
+    },
+    {
+      "id": "arxiv-2026-copack-agents-f3",
+      "source_id": "arxiv-2026-copack-agents",
+      "figure": "F3",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-copack-agents-F3.png",
+      "sha256": "4aab752697f6a4b9fdd32e2b9a2787a25a572f321ec87bfd56ab80306618dda7",
+      "width": 2892,
+      "height": 1182,
+      "crop_box_pdf_points": [
+        65,
+        89,
+        547,
+        286
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§5.2：图中81/24/72%等相对项以LRU+FCFS为基准；413 vs439s、6.95 vs8.39s、145 vs159G以ARC+Pri作对照，分母不同。记录的T4使用了未来tool sleep时长提示（作者称后续移除），cache_salt=None表示共享prefix；无LRU+Pri对照。右侧比值以冷prefill作参照，2GiB buffer时16/24k为0.79/0.87×，6GiB时2.39–2.85×；按作者的速度比定义低于1表示重载较慢。1.25× staging guard是该配置下的设计条件，不是所有模型的普遍结论。"
+    },
+    {
+      "id": "arxiv-2026-copack-agents-f4",
+      "source_id": "arxiv-2026-copack-agents",
+      "figure": "F4",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-copack-agents-F4.png",
+      "sha256": "d585df171491e4a11bf8a7afcc82fbc86c68bebd5d06ff5cb770b535d77b5670",
+      "width": 2904,
+      "height": 1188,
+      "crop_box_pdf_points": [
+        65,
+        89,
+        549,
+        287
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§5.3：3.0GiB sandbox cap，2-turn未调度配置安全至16，并发24时3个OOM；zero-swap配置128成功，192出现4 OOM。4-turn并发128组合decode吞吐49.3→69.2 tok/s，makespan316.1→225.1s，但TTFT p95由11.9→117.1s。不同配置与指标不能互相替代，失败样本需独立标注，不填零。"
+    },
+    {
+      "id": "arxiv-2026-copack-agents-f5",
+      "source_id": "arxiv-2026-copack-agents",
+      "figure": "F5",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-copack-agents-F5.png",
+      "sha256": "efc6385dbc32e36ed80aad2dad20d994ceda89d323057cc04b1baca6092342e7",
+      "width": 2898,
+      "height": 1194,
+      "crop_box_pdf_points": [
+        65,
+        89,
+        548,
+        288
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§5.4：N48共216 turns，组合策略相对LRU+FCFS makespan−13.2%、decode throughput+21.4%，KV hit56.5%→70.1%（+13.6个百分点）；冷Complex Turn0 67.1 vs33.1s，warm 9.19 vs11.5s。N96共425 turns，KV hit28.7 vs25.8%，96/96成功但makespan +1.4%；作者解释vLLM固定3GiB CPU缓冲而live KV约15GiB，引出未来弹性共享，并非本实现已支持。未独立消融各组件，不能归因单一策略。"
     }
   ],
   "sources": {
@@ -23654,6 +23730,23 @@
       "bytes": 10005101,
       "sha256": "b09b0da6164953299aca55314649c92ab25e27902d7bebeedfd950f7785dd35a",
       "license_evidence": "Exact arXiv 2612.32061v1 abstract declares CC0 1.0 Universal. F1–F6 and captions inspected; authors’ diagrams and own measurements, no separate third-party attribution or license exclusion identified. F1 describes the authors’ deployment of FREE, not a copied figure from FREE.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "arxiv-2026-copack-agents": {
+      "title": "CoPack-Agents: Zero-Swap Memory Reclamation and Phase-Aware KV Scheduling for Co-Located AI Agents",
+      "authors": [
+        "Avinash Patnala",
+        "Sai Srinivas Somarouthu",
+        "Reetu Singh"
+      ],
+      "version": "arXiv 2612.35695v1",
+      "doi": "10.48550/arXiv.2612.35695",
+      "url": "https://arxiv.org/pdf/2612.35695v1",
+      "bytes": 997941,
+      "sha256": "134ae24e41f57b4bdea3b84360b7ef8922b5aa8953f79c83797dc5b11c404a48",
+      "license_evidence": "Exact arXiv 2612.35695v1 abstract declares CC0 1.0 Universal. All five figures, captions and corresponding source evidence inspected; no separate third-party attribution or license exclusion identified.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"

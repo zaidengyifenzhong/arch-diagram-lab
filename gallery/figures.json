@@ -15070,6 +15070,30 @@
       "alt_text": "NPU D4→T4，Q16 hidden状态shared DRAM，GPU dequantize FP16→D5，CPU verify d4",
       "source_note": "§III-C2：D4输出Q16 hidden存共享DRAM，D5还需draft d4；GPU提前准备，kernel直接读shared buffer反量化写FP16输入，减少CPU readback。T4执行期间可准备/运行D5，但d4尚待接受；CPU verify后方决定保留后续draft，失败则弃用。转换仍有时间/同步依赖，GPU→NPU时还需GPU重新量化Q16，图只画NPU→GPU方向。条宽示意而非实测时间比例。",
       "paper_notice": "精确arXiv v1 CC0 1.0，13页。F1含机制及实测耗时混合，整图归实验，F2–F4实验/表征，F5/F6非实验；F7–F10非实验（F9基于代表性graph耗时的设计时序示意），F11–F13实验；F15–F17实验/估算，其中F17不是实测能量；共16张可公开原图、1个质量样本原文链接，全部17图已分类。"
+    },
+    {
+      "id": "arxiv-2026-copack-agents-F1-3a3b06f42407bea8",
+      "asset": "assets/arxiv-2026-copack-agents-F1-3a3b06f42407bea8.png",
+      "paper_id": "arxiv-2026-copack-agents",
+      "paper_short": "CoPack",
+      "paper_title": "CoPack-Agents: Zero-Swap Memory Reclamation and Phase-Aware KV Scheduling for Co-Located AI Agents",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "沙箱回收与KV调度系统抽象图",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 2892,
+      "height": 1440,
+      "source_url": "https://arxiv.org/pdf/2612.35695v1",
+      "source_page_url": "https://arxiv.org/pdf/2612.35695v1#page=3",
+      "source_version": "arXiv 2612.35695v1",
+      "license_name": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Avinash Patnala、Sai Srinivas Somarouthu、Reetu Singh. CoPack-Agents: Zero-Swap Memory Reclamation and Phase-Aware KV Scheduling for Co-Located AI Agents. arXiv 2612.35695v1. DOI: https://doi.org/10.48550/arXiv.2612.35695. Source: https://arxiv.org/pdf/2612.35695v1. CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/; exact version page https://arxiv.org/abs/2612.35695v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "agent沙箱、PhaseMapSHM共享状态、vLLM KV offload/scheduler与共享NVMe门控",
+      "source_note": "§2–3及§4：沙箱状态为CLOSED、IDLE、THINKING、ACTING；共享内存PhaseMapSHM传递状态，不是将所有KV复制到沙箱。冷沙箱保存dirty page delta后退出VM进程，使原有不可交换的内核元数据可释放；按需恢复。KV驱逐、虚拟完成时间请求优先级及NVMe门控相连。Firecracker KVM密度和vLLM+L4共置因L4主机缺乏嵌套KVM在不同机器评估，组件示意不能当同一实机集成性能证据。",
+      "paper_notice": "精确arXiv v1 CC0 1.0，10页；全文5张原图，F1为机制图，F2–F5归实验轨；作者在不同GCP主机上分别评估Firecracker KVM密度以及L4 GPU共置，不能合并为同一实机实验。"
     }
   ],
   "paper_objects": [
@@ -15942,6 +15966,11 @@
       "paper_id": "arxiv-2026-mobidraft",
       "object_group": "机器学习训练与推理系统",
       "specific_object": "手机SoC扩散Transformer投机去噪与GPU/NPU协同执行"
+    },
+    {
+      "paper_id": "arxiv-2026-copack-agents",
+      "object_group": "机器学习训练与推理系统",
+      "specific_object": "Linux沙箱与LLM推理共置的内存回收、KV调度及NVMe共享"
     }
   ],
   "reading_guides": [
@@ -22262,7 +22291,24 @@
           "url": "https://arxiv.org/pdf/2612.32061v1#page=7"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-copack-agents",
+      "primary_object": "机器学习训练与推理系统",
+      "specific_object": "Linux沙箱与LLM推理共置的内存回收、KV调度及NVMe共享",
+      "conditional_design_advice": "系统共置架构应区分逻辑沙箱状态、内核非交换元数据、KV页驻留及NVMe竞争，标出状态共享边界；跨主机实验不能说成同一次集成实测。",
+      "this_paper_figure_sequence": "F1系统机制及共享接口→F2严格内存上限下容量与元数据→F3 KV政策及预取相对代价→F4多轮拥塞和TTFT代价→F5随机混合负载与容量反例。",
+      "source_ambiguity_or_scope": "精确arXiv v1 CC0 1.0，10页；全文5张原图，F1为机制图，F2–F5归实验轨；作者在不同GCP主机上分别评估Firecracker KVM密度以及L4 GPU共置，不能合并为同一实机实验。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2612.35695v1#page=3"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录174篇论文的654个非实验图示条目（651个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft 共128篇／422条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录175篇论文的655个非实验图示条目（652个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack 共129篇／423条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
