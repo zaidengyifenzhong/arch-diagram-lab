@@ -162,3 +162,24 @@ F2左侧把一个TPC放大为两个SM及warp scheduler/CUDA cores；右侧任务
 **选图建议：** 同图中用局部放大交代GPU资源粒度，用分色箭头显式区分控制反馈与任务提交；注明控制周期、mask何时生效及共享约束。若要证明控制稳定或截止期表现，再使用实验时间序列而非机制示意。
 
 </details>
+
+<a id="case-procsim-profile"></a>
+## 220. ProcSimProfile：从整个ROI计数到时间分箱与代码区域诊断
+
+仿真器增加的既不是一个新的CPU微架构，也不是采样点的硬件布局。F1先定义观测的时间分辨率；F2/F3把指令统计和源代码区域对齐，再改变SIMD延迟；F4/F5比较不同分块大小之下ROB提交与内存控制器请求的时间序列，F6观察另一应用的提交、squash和代码区域。
+
+### F1：ROI总体计数与时间分箱示意
+
+[![上方ROI 0至T全段事件聚合，下方同样事件点按等宽B0至B3分箱](../gallery/assets/frontiers-2025-procsim-F1-0c3a15a7deb6a481.png)](../gallery/papers/frontiers-2025-procsim.md#f1)
+
+*样本外原图 · ProcSimProfile · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/frontiers-2025-procsim.md#f1) · [原文](https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2025.1669101/pdf#page=3)*
+
+**先看图：** 两幅图的点相同，为什么下图可能发现上图遗漏的执行阶段？它是否代表CPU事件实际只发生了十次？
+
+<details><summary>核对答案与画法</summary>
+
+§3–3.3/F1：a和b共享同一个ROI和示意事件序列，原有方法跨整段执行聚合；新增方法以固定宽度TB的半开区间[iTB,(i+1)TB)累积事件，i=floor(t/TB)，并在运行中按需增加bins。点及间距是示意，不提供真实事件次数、频率或周期数；四个箱并不限制实现只能有四个窗口。本文具体实验TB=5000 cycles，median filter宽度mw依图而异；标签根据每个窗口高频指令与代码符号匹配、过滤和合并，不能把下图当实际trace或硬件性能计数器布局。其计数扩展覆盖gem5 O3CPU、Classic/Ruby cache及Simple/DRAM controller，评估限64位Arm。
+
+**选图建议：** 同一ROI、同一事件序列的两幅图，仅改变聚合边界，使新增统计保留时间分辨率一目了然；用真实时间序列验证，再明确分箱、平滑及代码标签如何得到。
+
+</details>

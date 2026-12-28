@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录193篇论文的711个非实验图示条目（708个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM 共147篇／479条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录194篇论文的712个非实验图示条目（709个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile 共148篇／480条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -23156,6 +23156,43 @@
       ],
       "dpi": 432,
       "review_note": "Exact version CC BY 4.0 verified; complete schematic and caption inspected; no separate third-party credits."
+    },
+    {
+      "id": "frontiers-2025-procsim-F1-0c3a15a7deb6a481",
+      "asset": "assets/frontiers-2025-procsim-F1-0c3a15a7deb6a481.png",
+      "paper_id": "frontiers-2025-procsim",
+      "paper_short": "ProcSimProfile",
+      "paper_title": "Processor simulation as a tool for performance engineering",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "ROI总体计数与时间分箱示意",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1422,
+      "height": 840,
+      "source_url": "https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2025.1669101/pdf",
+      "source_page_url": "https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2025.1669101/pdf#page=3",
+      "source_version": "Frontiers in High Performance Computing 3:1669101, published 2025-12-02, corrected 2026-01-08, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Carlos Falquez、Shiting Long、Nam Ho、Estela Suarez、Dirk Pleiter. Processor simulation as a tool for performance engineering. Frontiers in High Performance Computing 3:1669101, published 2025-12-02, corrected 2026-01-08, publisher PDF. DOI: https://doi.org/10.3389/fhpcp.2025.1669101. Source: https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2025.1669101/pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2025.1669101/pdf#page=1 specifies CC BY; version 4.0 confirmed by https://www.frontiersin.org/legal/copyright-statement. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "上方ROI 0至T全段事件聚合，下方同样事件点按等宽B0至B3分箱",
+      "source_note": "§3–3.3/F1：a和b共享同一个ROI和示意事件序列，原有方法跨整段执行聚合；新增方法以固定宽度TB的半开区间[iTB,(i+1)TB)累积事件，i=floor(t/TB)，并在运行中按需增加bins。点及间距是示意，不提供真实事件次数、频率或周期数；四个箱并不限制实现只能有四个窗口。本文具体实验TB=5000 cycles，median filter宽度mw依图而异；标签根据每个窗口高频指令与代码符号匹配、过滤和合并，不能把下图当实际trace或硬件性能计数器布局。其计数扩展覆盖gem5 O3CPU、Classic/Ruby cache及Simple/DRAM controller，评估限64位Arm。",
+      "paper_notice": "出版PDF物理p1明确CC BY；[Frontiers版权声明](https://www.frontiersin.org/legal/copyright-statement)确认当前版本为CC BY 4.0。此处为2026年1月8日更正后的2025年文章PDF，F1是计数窗口的抽象对比，非硬件拓扑或真实测量；F2–F6是实验结果。",
+      "sha256": "0c3a15a7deb6a48133e69447c28b1ec8ba55ad6fa28ecf939ba504a009715678",
+      "source_pdf_sha256": "36b81b47410e68087c9af040a5a3a18c7515c24cb4f3b1c55c496ebf784af0ad",
+      "license_evidence_url": "https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2025.1669101/pdf#page=1",
+      "size_bytes": 48277,
+      "git_blob_sha": "4c416991576cd6a3ad6b9ba3042b38e4b22aed62",
+      "crop_box_pdf_points": [
+        307,
+        91,
+        544,
+        231
+      ],
+      "dpi": 432,
+      "review_note": "Exact corrected PDF p1 CC BY; version 4.0 confirmed by Frontiers copyright statement https://www.frontiersin.org/legal/copyright-statement; complete schematic and caption inspected; no separate third-party credits."
     }
   ],
   "source_hash_note": "Source PDF hashes identify the exact previously verified extraction versions. The PDF files themselves are not distributed. Current image hashes are computed from the included PNG bytes. The two ZK-Flex subregions explicitly retain historical PDF identity only; current restoration verifies original PNG/page pixels, not the original PDF anew."

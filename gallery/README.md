@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**193篇 / 711个非实验图示条目（708个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**194篇 / 712个非实验图示条目（709个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -1017,3 +1017,8 @@ EDA工具与电路设计表示 · 物理反馈驱动的芯片宏单元布局生�
 运行时与调度系统 · GPU空间共享、TPC/SM动态资源控制及CUDA stream调度边界 · 1张
 
 [![左侧TPC包含两个SM、各SM warp scheduler和CUDA cores；右侧任务、stream、channels；中部monitor/controller/actuator蓝色闭环](assets/ecrts-2026-dysm-F2-835a34a1eec04659.png)](papers/ecrts-2026-dysm.md#f2)
+
+## [ProcSimProfile](papers/frontiers-2025-procsim.md)
+模拟器与仿真平台 · gem5全系统仿真的分箱计数、指令事件与代码区域性能诊断 · 1张
+
+[![上方ROI 0至T全段事件聚合，下方同样事件点按等宽B0至B3分箱](assets/frontiers-2025-procsim-F1-0c3a15a7deb6a481.png)](papers/frontiers-2025-procsim.md#f1)

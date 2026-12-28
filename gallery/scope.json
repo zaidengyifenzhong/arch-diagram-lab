@@ -711,7 +711,8 @@
     "nines-2026-accio-F2-094d7f51485f975e",
     "nines-2026-accio-F3-39de3006466458fc",
     "nines-2026-accio-F4-e99647abdd3e428c",
-    "ecrts-2026-dysm-F2-835a34a1eec04659"
+    "ecrts-2026-dysm-F2-835a34a1eec04659",
+    "frontiers-2025-procsim-F1-0c3a15a7deb6a481"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -750,9 +751,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 193,
-    "entries": 711,
-    "original_figure_entries": 708,
+    "papers": 194,
+    "entries": 712,
+    "original_figure_entries": 709,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -2115,6 +2116,13 @@
       "fixed_100_sample": false,
       "figure_numbers": [
         2
+      ]
+    },
+    {
+      "paper_id": "frontiers-2025-procsim",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1
       ]
     }
   ]
