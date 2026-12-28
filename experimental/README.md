@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 176 篇、1152 张实验原图：其中固定样本论文 40 篇／300 张，样本外 136 篇／852 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自逐篇核验的精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 177 篇、1153 张实验原图：其中固定样本论文 40 篇／300 张，样本外 137 篇／853 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自逐篇核验的精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -188,6 +188,7 @@
 | [Concorde: Fast and Accurate CPU Performance Modeling with Compositional Analytical-ML Fusion](credits-arxiv-2025-concorde.md) | 15 |
 | [Accelerating GPGPU Simulation by Strategically Parallelizing the Compute Bottleneck](credits-parma-ditam-2026-gpgpu-parallel.md) | 2 |
 | [Performance Modeling & Mapping of LLM Inference on Heterogeneous Vectorized CGRAs](credits-parma-ditam-2026-vectorized-cgra.md) | 3 |
+| [WCET Analysis of HLS-Generated Processors Using Abstract Interpretation](credits-ecrts-2026-wcet-hls.md) | 1 |
 
 ## 图号索引（兼容原有链接）
 

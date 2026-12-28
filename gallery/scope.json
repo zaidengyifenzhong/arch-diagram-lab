@@ -687,7 +687,11 @@
     "arxiv-2025-concorde-F2-782fa4a015b1b50a",
     "arxiv-2025-concorde-F3-de5658fe96495041",
     "parma-ditam-2026-gpgpu-parallel-F1-61c4575f092749e8",
-    "parma-ditam-2026-vectorized-cgra-F3-3ec431bd10e336fe"
+    "parma-ditam-2026-vectorized-cgra-F3-3ec431bd10e336fe",
+    "ecrts-2026-wcet-hls-F1-0256f1c70d04644a",
+    "ecrts-2026-wcet-hls-F2-6bfe4b964911d13a",
+    "ecrts-2026-wcet-hls-F3-369b25286bf6085d",
+    "ecrts-2026-wcet-hls-F4-0499f707b5e162cb"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -726,9 +730,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 186,
-    "entries": 687,
-    "original_figure_entries": 684,
+    "papers": 187,
+    "entries": 691,
+    "original_figure_entries": 688,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -2025,6 +2029,16 @@
       "fixed_100_sample": false,
       "figure_numbers": [
         3
+      ]
+    },
+    {
+      "paper_id": "ecrts-2026-wcet-hls",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2,
+        3,
+        4
       ]
     }
   ]

@@ -15862,6 +15862,102 @@
       "alt_text": "按N分组的权重矩阵W与激活x，跨循环逐元素乘累加到Row Buffer，输出行向量再归约",
       "source_note": "§4.2/F3：每个权重行和输入向量沿k方向按N分组；每次循环逐元素乘法并累加到长度N的行buffer，完成k/N次循环再对N个累加分量归约成一行输出。颜色区分权重矩阵行/对应结果；虚线为算法循环边界而非时钟边沿。§4.2说明同类FU可由同一ID控制，RF/LM支持并行访问；F1实际资源配置另查原文，图本身没有给出执行cycle或证明N倍提速，F4包含加宽后的归约开销和INT8组缩放条件。",
       "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0。F3 为非实验向量化映射机制。F1 是目标硬件整体图，但含两个嵌入式图标且未见其单独来源，保留[原文图链接](https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.8/OASIcs.PARMA-DITAM.2026.8.pdf#page=4)，不再分发；F2/F4/F5 属实验轨。"
+    },
+    {
+      "id": "ecrts-2026-wcet-hls-F1-0256f1c70d04644a",
+      "asset": "assets/ecrts-2026-wcet-hls-F1-0256f1c70d04644a.png",
+      "paper_id": "ecrts-2026-wcet-hls",
+      "paper_short": "WCET-HLS",
+      "paper_title": "WCET Analysis of HLS-Generated Processors Using Abstract Interpretation",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "Speculative Loop Pipelining从源码到IR变换",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 2238,
+      "height": 414,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf#page=4",
+      "source_version": "ECRTS 2026, LIPIcs 375, article 14, pp. 14:1–14:19, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Thomas Feuilletin、Dylan Leothaud、Simon Rokicki、Steven Derrien、Isabelle Puaut. WCET Analysis of HLS-Generated Processors Using Abstract Interpretation. ECRTS 2026, LIPIcs 375, article 14, pp. 14:1–14:19, publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2026.14. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf#page=1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "C代码、对应Gated-SSA、插入红色延迟和FSM控制的IR",
+      "source_note": "§2/F1：源程序依据分支决定下一PC，示例假定判断分支及目标地址需3cycle；SLP预先猜测PC+4使启动间隔II=1，右图加入FSM验证、rollback和commit、慢路径额外2cycle penalty。左中右是源代码、IR、变换后的IR，而非物理CPU的逐时钟流水线时序；假设的延迟不表示任何实机通用分支代价。",
+      "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F4 为示意处理器、IR到抽象模型及三指令分析示例，不是最终评估处理器的物理拓扑或benchmark性能数据。F5 为实验轨。"
+    },
+    {
+      "id": "ecrts-2026-wcet-hls-F2-6bfe4b964911d13a",
+      "asset": "assets/ecrts-2026-wcet-hls-F2-6bfe4b964911d13a.png",
+      "paper_id": "ecrts-2026-wcet-hls",
+      "paper_short": "WCET-HLS",
+      "paper_title": "WCET Analysis of HLS-Generated Processors Using Abstract Interpretation",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "二指令示例核的完整Gated-SSA与两处推测",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 2052,
+      "height": 1470,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf#page=6",
+      "source_version": "ECRTS 2026, LIPIcs 375, article 14, pp. 14:1–14:19, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Thomas Feuilletin、Dylan Leothaud、Simon Rokicki、Steven Derrien、Isabelle Puaut. WCET Analysis of HLS-Generated Processors Using Abstract Interpretation. ECRTS 2026, LIPIcs 375, article 14, pp. 14:1–14:19, publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2026.14. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf#page=1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "μ_pc、 μ_regs、寄存器访问和alias检测、γ_regs/γ_res、FSM两种penalty",
+      "source_note": "§3.1–3.2/F2：二指令add/mul示例的两处γ推测分别由alias检测及opcode控制，FSM输出两类penalty。μ_pc之后的[]是外部指令读取，γ_regs之后的[]是寄存器读取。δ是cycle级状态，μ是instruction级循环头状态；后文提取以γ控制反向追踪，只保留影响timing的输入和状态。该示例并非§5评估的完整RV32I 5级无forwarding核。",
+      "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F4 为示意处理器、IR到抽象模型及三指令分析示例，不是最终评估处理器的物理拓扑或benchmark性能数据。F5 为实验轨。"
+    },
+    {
+      "id": "ecrts-2026-wcet-hls-F3-369b25286bf6085d",
+      "asset": "assets/ecrts-2026-wcet-hls-F3-369b25286bf6085d.png",
+      "paper_id": "ecrts-2026-wcet-hls",
+      "paper_short": "WCET-HLS",
+      "paper_title": "WCET Analysis of HLS-Generated Processors Using Abstract Interpretation",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "从完整IR中提取的时序模型子图",
+      "category": "非实验图",
+      "pdf_page": 11,
+      "width": 2064,
+      "height": 1098,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf#page=11",
+      "source_version": "ECRTS 2026, LIPIcs 375, article 14, pp. 14:1–14:19, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Thomas Feuilletin、Dylan Leothaud、Simon Rokicki、Steven Derrien、Isabelle Puaut. WCET Analysis of HLS-Generated Processors Using Abstract Interpretation. ECRTS 2026, LIPIcs 375, article 14, pp. 14:1–14:19, publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2026.14. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf#page=1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "虚线左侧intr输入，bits extract、δ1/δ2、alias与opcode逻辑、FSM",
+      "source_note": "§3.2/§4/F3：提取示例仅保留影响γ控制的逻辑。输入5bit指令由1bit opcode、2bit rd、2bit rs组成；Q=(δ1,δ2)是此前两个cycle的目的寄存器状态，unknown表示可能值集合，invalid区分惩罚期间状态。FSM右侧{0,2}和{0,1,2}是可能惩罚集合，不是两个测量序列。F为可能penalty估计，T按(q,i,p)转换状态；只对例中推测机制成立，不意味着任意核只需两状态变量。",
+      "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F4 为示意处理器、IR到抽象模型及三指令分析示例，不是最终评估处理器的物理拓扑或benchmark性能数据。F5 为实验轨。"
+    },
+    {
+      "id": "ecrts-2026-wcet-hls-F4-0499f707b5e162cb",
+      "asset": "assets/ecrts-2026-wcet-hls-F4-0499f707b5e162cb.png",
+      "paper_id": "ecrts-2026-wcet-hls",
+      "paper_short": "WCET-HLS",
+      "paper_title": "WCET Analysis of HLS-Generated Processors Using Abstract Interpretation",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "三指令基本块的抽象状态DAG与保守最长路径",
+      "category": "非实验图",
+      "pdf_page": 13,
+      "width": 2400,
+      "height": 960,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf#page=13",
+      "source_version": "ECRTS 2026, LIPIcs 375, article 14, pp. 14:1–14:19, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Thomas Feuilletin、Dylan Leothaud、Simon Rokicki、Steven Derrien、Isabelle Puaut. WCET Analysis of HLS-Generated Processors Using Abstract Interpretation. ECRTS 2026, LIPIcs 375, article 14, pp. 14:1–14:19, publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2026.14. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf#page=1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "从src到sink的状态图，初始与最终节点及红色最长路径/蓝色不可行路径",
+      "source_note": "§4/F4/Algorithm 2：输入三指令依序传播，初始状态δ1/δ2 unknown，可产生多种penalty（边标签）和后继状态。绿节点为最终状态，红边为图中最长路径。§4.1相同状态且有相同标签入边可合并，图中灰蓝色节点可缩并；§4.2蓝边组成的状态路径在实际执行中不可发生，是unknown和常量传播可能引入的保守性。左下第三条ADD R2,R3与状态框ADD R1,R3标注不一致，原样保留，不自行改图。并非模拟器真实执行轨迹，图中权重是惩罚，不是完整实际运行周期。作者未在§5评估核观察到最长路径包含该不可行情形，但其他架构可能因此高估。",
+      "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F4 为示意处理器、IR到抽象模型及三指令分析示例，不是最终评估处理器的物理拓扑或benchmark性能数据。F5 为实验轨。"
     }
   ],
   "paper_objects": [
@@ -16794,6 +16890,11 @@
       "paper_id": "parma-ditam-2026-vectorized-cgra",
       "object_group": "专用加速器与可重构/存内计算平台",
       "specific_object": "异构向量CGRA上的LLM映射、向量计算及性能建模"
+    },
+    {
+      "paper_id": "ecrts-2026-wcet-hls",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "HLS生成处理器的推测流水线、时序抽象及静态WCET分析"
     }
   ],
   "reading_guides": [
@@ -23465,7 +23566,45 @@
           "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.8/OASIcs.PARMA-DITAM.2026.8.pdf#page=7"
         }
       ]
+    },
+    {
+      "paper_id": "ecrts-2026-wcet-hls",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "HLS生成处理器的推测流水线、时序抽象及静态WCET分析",
+      "conditional_design_advice": "静态时序分析论文不必画完整目标流水线的每个细节，但需给出输入源、控制状态、模型删减原则、状态转换与保守性边界；再以独立实验检验估计与计算成本。",
+      "this_paper_figure_sequence": "F1 源程序→推测IR转换 → F2 示例核完整Gated-SSA → F3 提取的时序子图 → F4 三指令分析有向无环图（红最长/蓝不可行）→ F5 合并策略实验。",
+      "source_ambiguity_or_scope": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F4 为示意处理器、IR到抽象模型及三指令分析示例，不是最终评估处理器的物理拓扑或benchmark性能数据。F5 为实验轨。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf#page=4"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf#page=6"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            11
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf#page=11"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            13
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf#page=13"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录186篇论文的687个非实验图示条目（684个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA 共140篇／455条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录187篇论文的691个非实验图示条目（688个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS 共141篇／459条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

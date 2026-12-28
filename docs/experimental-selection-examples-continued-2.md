@@ -160,3 +160,4 @@
 | Vector-CGRA F2：CPU上不同精度和模型规模的推理时间构成 | 使用100%堆叠柱表示时间份额，分面区分精度；注明每个百分比的分母、测量设备和实际规模，若要说明总体速度再画绝对时间。 | [Vector-CGRA F2](experimental-inference-serving-continued-2.md#vector-cgra-f2) |
 | Vector-CGRA F4：解析模型与RTL执行的目标周期对照 | 用相同配置成对比较目标周期；轴若截断须明显标注且不把柱高相对差当真实比值，分开写全量验证与子集误差口径，并标清参考是RTL。 | [Vector-CGRA F4](experimental-inference-serving-continued-2.md#vector-cgra-f4) |
 | Vector-CGRA F5：综合后功耗与面积的绝对量和组成 | 将绝对堆叠量与比例标注结合，分面分清单位与分母；综合估算明确工艺、频率、活动数据来源和被筛掉的配置，不将较小功耗直接解释为较小能量。 | [Vector-CGRA F5](experimental-inference-serving-continued-2.md#vector-cgra-f5) |
+| WCET-HLS F5：合并策略下基本块规模与平均分析状态数量 | 用输入规模分组柱展示归一化分析成本，明确分母为指令、样本筛选比例、不同输入规模权重；秒数和WCET估计另表，避免把状态数当运行时间。 | [WCET-HLS F5](experimental-specialized-performance-continued.md#wcet-hls-f5) |

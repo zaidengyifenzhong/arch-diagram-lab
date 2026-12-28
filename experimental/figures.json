@@ -21944,6 +21944,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.3/F5：仅选Vec4、Vec8、Qvec4、Qvec8进行GF22nm、200MHz综合；功耗由门级仿真切换活动用PrimeTime估算，面积由Design Compiler综合结果获得。总柱为mW或mm²，内部数值是该配置的总功耗或总面积内的分量占比。比例上升既可能与分子增加也可能与其他部分缩小有关，绝对分量需按实际总量×占比比较。该图不直接提供每token能量、实测芯片功耗或所有向量配置。"
+    },
+    {
+      "id": "ecrts-2026-wcet-hls-f5",
+      "source_id": "ecrts-2026-wcet-hls",
+      "figure": "F5",
+      "physical_page": 16,
+      "asset": "assets/ecrts-2026-wcet-hls-F5.png",
+      "sha256": "d3890ee7239558e8e751168b9b83e44198f0dc8ae5648e0cab597eb466f01740",
+      "width": 2298,
+      "height": 1500,
+      "crop_box_pdf_points": [
+        114,
+        105,
+        497,
+        355
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3/F5：只画少于30条指令的基本块，覆盖约95%所分析基本块。启用合并后初始unknown导致短块每指令状态数较高，随后状态快速合并；全体基本块的平均每指令状态数有合并1.6、无合并2.62，因小块较常见，不能简单等权平均图中柱。分析耗时在p15正文另报平均13s与28s；Table 1 是另一项WCET估计实验。图蓝色与橙色，对应图注称蓝与红（保留原文差异）；目标为5级RV32I不含forwarding/cache等，不保证复杂核同样缩减。"
     }
   ],
   "sources": {
@@ -25499,6 +25518,26 @@
       "bytes": 733669,
       "sha256": "34b1e27c3ab5524857472f699734a47f1a4221333647587fd680c3d79823e707",
       "license_evidence": "Publisher PDF physical p1 explicitly states CC BY 4.0; F2/F4/F5 captions, visual content and §§4–5 inspected; no separate third-party attribution on these plots.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ecrts-2026-wcet-hls": {
+      "title": "WCET Analysis of HLS-Generated Processors Using Abstract Interpretation",
+      "authors": [
+        "Thomas Feuilletin",
+        "Dylan Leothaud",
+        "Simon Rokicki",
+        "Steven Derrien",
+        "Isabelle Puaut"
+      ],
+      "version": "ECRTS 2026, LIPIcs 375, article 14, pp. 14:1–14:19, publisher PDF",
+      "doi": "10.4230/LIPIcs.ECRTS.2026.14",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf",
+      "bytes": 1006507,
+      "sha256": "0bae8233ada66ad8d13dd83710aef8b40ad6157f826a6dccdcea76cf280269b5",
+      "license_evidence": "Publisher PDF physical p1 explicitly states CC BY 4.0; F5 complete chart/caption and §5.3 inspected; no separate third-party attribution.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,

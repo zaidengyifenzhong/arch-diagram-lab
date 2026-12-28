@@ -934,3 +934,72 @@ Fig.4 与§5：贡献包含 specification、tools、workloads、baselines、desi
 **选图建议：** 用同一行模板显示贡献者流程，用回边表示人工复审，基准已合并集合与未完成PR分开。
 
 </details>
+
+<a id="case-wcet-hls"></a>
+## 213. WCET-HLS：从推测流水线的Gated-SSA到可保守分析的抽象状态图
+
+F1 展示从源程序和Gated-SSA到插入推测控制、回滚和延迟的IR；F2 用二指令示例展示完整Gated-SSA，F3 提取仅影响停顿的逻辑，F4 再展开三指令状态图（含不可能状态序列）。F5 以独立实验说明合并策略能否降低分析开销，Table 1比较WCET估计，不把模型的小例子当实测处理器时序。
+
+### F1：Speculative Loop Pipelining从源码到IR变换
+
+[![C代码、对应Gated-SSA、插入红色延迟和FSM控制的IR](../gallery/assets/ecrts-2026-wcet-hls-F1-0256f1c70d04644a.png)](../gallery/papers/ecrts-2026-wcet-hls.md#f1)
+
+*样本外原图 · WCET-HLS · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2026-wcet-hls.md#f1) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf#page=4)*
+
+**先看图：** 左右两图是两块独立处理器的实物图吗？红色模块为什么出现在PC的返路？
+
+<details><summary>核对答案与画法</summary>
+
+§2/F1：源程序依据分支决定下一PC，示例假定判断分支及目标地址需3cycle；SLP预先猜测PC+4使启动间隔II=1，右图加入FSM验证、rollback和commit、慢路径额外2cycle penalty。左中右是源代码、IR、变换后的IR，而非物理CPU的逐时钟流水线时序；假设的延迟不表示任何实机通用分支代价。
+
+**选图建议：** 用并列阶段显示相同逻辑的表示转化，再突出新增控制和延迟，保留例子的假设与未推测路径；不用彩色方框数量充当性能证据。
+
+</details>
+
+### F2：二指令示例核的完整Gated-SSA与两处推测
+
+[![μ_pc、 μ_regs、寄存器访问和alias检测、γ_regs/γ_res、FSM两种penalty](../gallery/assets/ecrts-2026-wcet-hls-F2-6bfe4b964911d13a.png)](../gallery/papers/ecrts-2026-wcet-hls.md#f2)
+
+*样本外原图 · WCET-HLS · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2026-wcet-hls.md#f2) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf#page=6)*
+
+**先看图：** 为何FSM收两个信号？每个读节点都是外部内存访问吗？这是后文5级评估处理器的完整流水线吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3.1–3.2/F2：二指令add/mul示例的两处γ推测分别由alias检测及opcode控制，FSM输出两类penalty。μ_pc之后的[]是外部指令读取，γ_regs之后的[]是寄存器读取。δ是cycle级状态，μ是instruction级循环头状态；后文提取以γ控制反向追踪，只保留影响timing的输入和状态。该示例并非§5评估的完整RV32I 5级无forwarding核。
+
+**选图建议：** 将输入、依赖逻辑、状态和控制/惩罚输出在同一示例示意中显式连接；下一图按同标号抽取时序模型，避免把IR连线当实际总线或IPC。
+
+</details>
+
+### F3：从完整IR中提取的时序模型子图
+
+[![虚线左侧intr输入，bits extract、δ1/δ2、alias与opcode逻辑、FSM](../gallery/assets/ecrts-2026-wcet-hls-F3-369b25286bf6085d.png)](../gallery/papers/ecrts-2026-wcet-hls.md#f3)
+
+*样本外原图 · WCET-HLS · 物理 p11 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2026-wcet-hls.md#f3) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf#page=11)*
+
+**先看图：** F2中的运算、PC和寄存器数据路径为什么不在F3？δ1、δ2足以代表任意RISC-V处理器状态吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2/§4/F3：提取示例仅保留影响γ控制的逻辑。输入5bit指令由1bit opcode、2bit rd、2bit rs组成；Q=(δ1,δ2)是此前两个cycle的目的寄存器状态，unknown表示可能值集合，invalid区分惩罚期间状态。FSM右侧{0,2}和{0,1,2}是可能惩罚集合，不是两个测量序列。F为可能penalty估计，T按(q,i,p)转换状态；只对例中推测机制成立，不意味着任意核只需两状态变量。
+
+**选图建议：** 保留输入/状态/计算输出和被删减模块的对应关系；明确何时抽象变量未知、哪些硬件行为未建模，不把抽象模型直接当物理架构。
+
+</details>
+
+### F4：三指令基本块的抽象状态DAG与保守最长路径
+
+[![从src到sink的状态图，初始与最终节点及红色最长路径/蓝色不可行路径](../gallery/assets/ecrts-2026-wcet-hls-F4-0499f707b5e162cb.png)](../gallery/papers/ecrts-2026-wcet-hls.md#f4)
+
+*样本外原图 · WCET-HLS · 物理 p13 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2026-wcet-hls.md#f4) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf#page=13)*
+
+**先看图：** 蓝色边是另一条可行实际执行路径吗？边上的整数是全部执行cycle还是penalty？为什么灰蓝色节点可以合并？
+
+<details><summary>核对答案与画法</summary>
+
+§4/F4/Algorithm 2：输入三指令依序传播，初始状态δ1/δ2 unknown，可产生多种penalty（边标签）和后继状态。绿节点为最终状态，红边为图中最长路径。§4.1相同状态且有相同标签入边可合并，图中灰蓝色节点可缩并；§4.2蓝边组成的状态路径在实际执行中不可发生，是unknown和常量传播可能引入的保守性。左下第三条ADD R2,R3与状态框ADD R1,R3标注不一致，原样保留，不自行改图。并非模拟器真实执行轨迹，图中权重是惩罚，不是完整实际运行周期。作者未在§5评估核观察到最长路径包含该不可行情形，但其他架构可能因此高估。
+
+**选图建议：** 展示小例中同一输入如何分出多个状态，显式区分图中的最长路径和不可行路径；颜色辅以文字图例，合并前后另画状态数量证据；不声称静态上界就是观测运行时。
+
+</details>

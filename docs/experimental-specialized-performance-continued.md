@@ -1236,3 +1236,22 @@
 **数据 → 画法：** 总体堆叠柱配合按敏感性排序的样本级放大图，明确横轴为排名而非时间。若研究连续阶段演化，需要另外给出按真实时序排列的证据。
 
 </details>
+
+<a id="wcet-hls-f5"></a>
+## 原图卡：WCET-HLS F5：合并策略下基本块规模与平均分析状态数量
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![基本块大小对平均每条指令状态数的双组柱，With/Without merging](../experimental/assets/ecrts-2026-wcet-hls-F5.png)](../experimental/assets/ecrts-2026-wcet-hls-F5.png)
+
+**F5，物理 p16，ECRTS 2026, LIPIcs 375, article 14, pp. 14:1–14:19, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2026-wcet-hls.md#wcet-hls-f5) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.14/LIPIcs.ECRTS.2026.14.pdf#page=16)。
+
+**先看图：** 纵轴不是总状态数，也不是分析秒数；为什么小块较高？图里各块长度是不是一样常见？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3/F5：只画少于30条指令的基本块，覆盖约95%所分析基本块。启用合并后初始unknown导致短块每指令状态数较高，随后状态快速合并；全体基本块的平均每指令状态数有合并1.6、无合并2.62，因小块较常见，不能简单等权平均图中柱。分析耗时在p15正文另报平均13s与28s；Table 1 是另一项WCET估计实验。图蓝色与橙色，对应图注称蓝与红（保留原文差异）；目标为5级RV32I不含forwarding/cache等，不保证复杂核同样缩减。
+
+**数据 → 画法：** 用输入规模分组柱展示归一化分析成本，明确分母为指令、样本筛选比例、不同输入规模权重；秒数和WCET估计另表，避免把状态数当运行时间。
+
+</details>

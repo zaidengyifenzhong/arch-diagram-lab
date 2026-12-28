@@ -108,6 +108,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'arxiv-2025-concorde': '模拟器与仿真平台',
     'parma-ditam-2026-gpgpu-parallel': '模拟器与仿真平台',
     'parma-ditam-2026-vectorized-cgra': '专用加速器与可重构/存内计算平台',
+    'ecrts-2026-wcet-hls': '模拟器与仿真平台',
     'arxiv-2026-decompresso': '专用加速器与可重构/存内计算平台',
     'arxiv-2026-amisim': '模拟器与仿真平台',
     'arxiv-2026-sbox': '内存保护与资源隔离构件',
