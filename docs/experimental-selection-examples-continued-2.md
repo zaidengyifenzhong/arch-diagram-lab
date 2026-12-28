@@ -155,3 +155,5 @@
 | Concorde F15：消融顺序改变CPI归因 | 使用同一堆叠终点并保留初始值、路径顺序及百分比分母；交互效应存在时，用不同次序或明确的归因规则呈现，而不是把一种消融顺序当硬件真实分解。 | [Concorde F15](experimental-specialized-performance-continued.md#concorde-f15) |
 | Concorde F16：ARM N1目标的跨工作负载CPI归因 | 用绝对值堆叠柱表示基线与各分量；显示组内排序口径、基线配置、目标配置、归因规则与采样规模，不能把相对增长和绝对CPI混读。 | [Concorde F16](experimental-specialized-performance-continued.md#concorde-f16) |
 | Concorde F17：单程序区域级CPI归因放大图 | 总体堆叠柱配合按敏感性排序的样本级放大图，明确横轴为排名而非时间。若研究连续阶段演化，需要另外给出按真实时序排列的证据。 | [Concorde F17](experimental-specialized-performance-continued.md#concorde-f17) |
+| GPGPU-Parallel F2：同一负载的宿主运行秒数与周期误差 | 共享工作负载轴并排呈现墙钟时间与目标输出偏差，标注不同单位、方向、基准与均值次数；不要把并行加速倍数和目标cycle误差合并成一个轴。 | [GPGPU-Parallel F2](experimental-simulator-validation.md#gpgpu-parallel-f2) |
+| GPGPU-Parallel F3：宿主线程扩展的峰值与拐点 | 多曲线表达宿主资源扩展拐点、标记硬件拓扑与实验输入规模；要画强扩展须固定同一条曲线的输入，并独立报告准确性，而不是推断更多线程一定提升速度或周期一致。 | [GPGPU-Parallel F3](experimental-simulator-validation.md#gpgpu-parallel-f3) |

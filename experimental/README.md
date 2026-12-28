@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 174 篇、1147 张实验原图：其中固定样本论文 40 篇／300 张，样本外 134 篇／847 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百七十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 175 篇、1149 张实验原图：其中固定样本论文 40 篇／300 张，样本外 135 篇／849 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自逐篇核验的精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -186,6 +186,7 @@
 | [Minos: Systematically Classifying Performance and Power Characteristics of GPU Workloads on HPC Clusters](credits-arxiv-2026-minos.md) | 12 |
 | [Advancing Cloud Computing Capabilities on gem5 by Implementing the RISC-V Hypervisor Extension](credits-carrv-2024-gem5-riscv-h.md) | 4 |
 | [Concorde: Fast and Accurate CPU Performance Modeling with Compositional Analytical-ML Fusion](credits-arxiv-2025-concorde.md) | 15 |
+| [Accelerating GPGPU Simulation by Strategically Parallelizing the Compute Bottleneck](credits-parma-ditam-2026-gpgpu-parallel.md) | 2 |
 
 ## 图号索引（兼容原有链接）
 

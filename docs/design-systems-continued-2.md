@@ -1098,3 +1098,24 @@ F2 把程序与架构参数分别映射到每个资源的解析性能特征，�
 **选图建议：** 以清晰边界区分离线工件与在线查询，给出输入/输出和数据选择条件；性能图另列一次性成本与重复查询摊销，不把ML推理快等同于整个工作流快。
 
 </details>
+
+<a id="case-gpgpu-parallel"></a>
+## 211. GPGPU-Parallel：先读目标GPU层次，再理解宿主SIMT cluster并行
+
+这篇研究为加速 GPGPU-Sim/ClusterSim 的宿主运行，选择最耗时的 CORE-clock 操作；F1 先告诉读者被模拟 GPU 的硬件层次，F2/F3 才展示并行速度、目标周期偏差与线程扩展，不把目标GPU内部SIMT并行当作宿主并行化本身。
+
+### F1：目标GPU GPC、SIMT cluster、共享互连及存储分区抽象图
+
+[![两组GPC内含SM-to-SM网络及多个SIMT core clusters，向下连接共享互连与内存分区](../gallery/assets/parma-ditam-2026-gpgpu-parallel-F1-61c4575f092749e8.png)](../gallery/papers/parma-ditam-2026-gpgpu-parallel.md#f1)
+
+*样本外原图 · GPGPU-Parallel · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2026-gpgpu-parallel.md#f1) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.6/OASIcs.PARMA-DITAM.2026.6.pdf#page=3)*
+
+**先看图：** 这张图是宿主CPU线程池的执行图吗？Cluster与SIMT core哪个层面决定并行工作单元？粗箭头代表链路时延或通信量吗？
+
+<details><summary>核对答案与画法</summary>
+
+§2.1/F1：SIMT core 对应 SM，多个 core 形成共享互连接口的 cluster（与TPC组织层次相当），多个 cluster 组成 GPC，GPC 内部具备 SM-to-SM network；全局互连连接 cluster 与 memory partition（通常包含 DRAM 与 L2 slice）。这是模拟器的目标硬件层次示意，图中省略号不确定数量，箭头不提供时延或带宽。§3 的宿主热点是 cluster 的 core_cycle()，并行的是该工作单元的模拟而非让实体目标GPU增加核心。共享 cache、网络或时钟的顺序影响是后文验证问题。
+
+**选图建议：** 目标抽象图宜用嵌套框与显式共享连接，局部网络/全局互连分层；另用宿主执行示意与时间/误差实验证明并行化，不把简图当成厂商实际物理floorplan。
+
+</details>

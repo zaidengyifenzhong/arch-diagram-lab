@@ -21849,6 +21849,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6/F17：Search3(P9)的全部2000个抽样区域按缓存敏感性从低到高排序，图不是程序执行时间线；F16平均值显示总体缓存敏感性低，而这里约10%抽样区域敏感性高，是均值掩盖的异质性。沿用F16的堆叠分量及模型归因边界，不能撤掉排序条件后声称程序末尾更敏感。"
+    },
+    {
+      "id": "parma-ditam-2026-gpgpu-parallel-f2",
+      "source_id": "parma-ditam-2026-gpgpu-parallel",
+      "figure": "F2",
+      "physical_page": 9,
+      "asset": "assets/parma-ditam-2026-gpgpu-parallel-F2.png",
+      "sha256": "be3ab74b4c10c6958ddff9241a2132dc652ba9a46d1f52590ed47363c0b7e4a0",
+      "width": 2412,
+      "height": 990,
+      "crop_box_pdf_points": [
+        88,
+        98,
+        490,
+        263
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.4–5.1：左图是宿主运行秒数，三次运行均值；S8=Tseq/T8，四个负载平均加速3.58×。右图为 |C8−Cseq|/Cseq×100%，基准是原顺序版本模拟出的周期而非真实H100；SGEMM 3.22%、SM2SM_HIST 0.59%、其余两个0%。作者推测缓存访问顺序与网络消息顺序造成偏差，未独立确认因果。周期统计是作者用于检验的代理指标，不能证明所有统计、功能结果或硬件预测均等价。"
+    },
+    {
+      "id": "parma-ditam-2026-gpgpu-parallel-f3",
+      "source_id": "parma-ditam-2026-gpgpu-parallel",
+      "figure": "F3",
+      "physical_page": 10,
+      "asset": "assets/parma-ditam-2026-gpgpu-parallel-F3.png",
+      "sha256": "15f12cf320c9704bf66c4e60f19f945a77abbf3495ccad912c614aef88ae5aa6",
+      "width": 1218,
+      "height": 894,
+      "crop_box_pdf_points": [
+        204,
+        183,
+        407,
+        332
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.5/Table 2、§5.2：横轴是宿主 worker 线程数，纵轴同负载原顺序版本与并行版墙钟时间比；四个负载峰值分布在10/14/16线程，VECTOR_ADD峰值4.38×。双路宿主每NUMA节点16 CPU cores，N≤16被限制在单节点，超过16的下降是作者推测与NUMA延迟有关，并非独立受控因果验证。规模实验输入比F2长任务小（如SGEMM 1024×1024 vs 2048×2048），不能把二图的8线程点直接等同。"
     }
   ],
   "sources": {
@@ -25366,6 +25404,24 @@
       "license_evidence": "Exact arXiv 2503.23076v1 abstract CC BY 4.0. Paper figures and captions inspected; no separate third-party credits. Reference is an internal gem5-based cycle-level trace-driven simulator, not measured actual hardware.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "parma-ditam-2026-gpgpu-parallel": {
+      "title": "Accelerating GPGPU Simulation by Strategically Parallelizing the Compute Bottleneck",
+      "authors": [
+        "Jakob Sachs",
+        "Tim Lühnen",
+        "Sohan Lal"
+      ],
+      "version": "PARMA-DITAM 2026, OASIcs 141, article 6, pp. 6:1–6:13, publisher PDF",
+      "doi": "10.4230/OASIcs.PARMA-DITAM.2026.6",
+      "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.6/OASIcs.PARMA-DITAM.2026.6.pdf",
+      "bytes": 1276117,
+      "sha256": "c9a09f0d70489482de87e93c69fbd15eb6e735e308ceda543c916d83cd10cb84",
+      "license_evidence": "Publisher PDF physical p1 explicitly states CC BY 4.0; complete F2/F3 and captions and §§4.4–5.2 inspected; no separate third-party credits found.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }

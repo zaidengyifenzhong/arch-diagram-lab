@@ -860,6 +860,8 @@
   "archeval-f10": "docs/experimental-simulator-validation.md#archeval-f10",
   "archeval-f11": "docs/experimental-simulator-validation.md#archeval-f11",
   "archeval-f12": "docs/experimental-simulator-validation.md#archeval-f12",
+  "gpgpu-parallel-f2": "docs/experimental-simulator-validation.md#gpgpu-parallel-f2",
+  "gpgpu-parallel-f3": "docs/experimental-simulator-validation.md#gpgpu-parallel-f3",
   "mass-f6": "docs/experimental-network-interconnect.md#mass-f6",
   "mass-f7": "docs/experimental-network-interconnect.md#mass-f7",
   "mass-f8": "docs/experimental-network-interconnect.md#mass-f8",

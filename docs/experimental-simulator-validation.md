@@ -1143,3 +1143,41 @@ Llama-3.1-8B Mooncake Conversation trace replay。F12(a/b)共用wall-time尺度�
 **数据 → 画法：** 同任务/模型/预算保留默认与修改提示两线；绝对查询数、最优成绩、预测误差与最终held-out得分分别记录。 对读 [机制图](design-simulators.md#case-archeval)。
 
 </details>
+
+<a id="gpgpu-parallel-f2"></a>
+## 原图卡：GPGPU-Parallel F2：同一负载的宿主运行秒数与周期误差
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四个长运行benchmark，左侧顺序与8worker墙钟时间分组柱，右侧目标GPU模拟周期绝对相对误差](../experimental/assets/parma-ditam-2026-gpgpu-parallel-F2.png)](../experimental/assets/parma-ditam-2026-gpgpu-parallel-F2.png)
+
+**F2，物理 p9，PARMA-DITAM 2026, OASIcs 141, article 6, pp. 6:1–6:13, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-parma-ditam-2026-gpgpu-parallel.md#gpgpu-parallel-f2) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.6/OASIcs.PARMA-DITAM.2026.6.pdf#page=9)。
+
+**先看图：** SGEMM左图的48887与13678是物理GPU运行耗时吗？右图3.22%相对于谁？0%是否证明真实GPU的周期绝对准确？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.4–5.1：左图是宿主运行秒数，三次运行均值；S8=Tseq/T8，四个负载平均加速3.58×。右图为 |C8−Cseq|/Cseq×100%，基准是原顺序版本模拟出的周期而非真实H100；SGEMM 3.22%、SM2SM_HIST 0.59%、其余两个0%。作者推测缓存访问顺序与网络消息顺序造成偏差，未独立确认因果。周期统计是作者用于检验的代理指标，不能证明所有统计、功能结果或硬件预测均等价。
+
+**数据 → 画法：** 共享工作负载轴并排呈现墙钟时间与目标输出偏差，标注不同单位、方向、基准与均值次数；不要把并行加速倍数和目标cycle误差合并成一个轴。
+
+</details>
+
+<a id="gpgpu-parallel-f3"></a>
+## 原图卡：GPGPU-Parallel F3：宿主线程扩展的峰值与拐点
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四条速度比折线，横轴1–32 worker，纵轴相对原顺序版本](../experimental/assets/parma-ditam-2026-gpgpu-parallel-F3.png)](../experimental/assets/parma-ditam-2026-gpgpu-parallel-F3.png)
+
+**F3，物理 p10，PARMA-DITAM 2026, OASIcs 141, article 6, pp. 6:1–6:13, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-parma-ditam-2026-gpgpu-parallel.md#gpgpu-parallel-f3) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.6/OASIcs.PARMA-DITAM.2026.6.pdf#page=10)。
+
+**先看图：** 横轴是被模拟H100的SM数吗？为何超过16个线程反而变慢？可以直接和 F2 的八线程柱比较吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.5/Table 2、§5.2：横轴是宿主 worker 线程数，纵轴同负载原顺序版本与并行版墙钟时间比；四个负载峰值分布在10/14/16线程，VECTOR_ADD峰值4.38×。双路宿主每NUMA节点16 CPU cores，N≤16被限制在单节点，超过16的下降是作者推测与NUMA延迟有关，并非独立受控因果验证。规模实验输入比F2长任务小（如SGEMM 1024×1024 vs 2048×2048），不能把二图的8线程点直接等同。
+
+**数据 → 画法：** 多曲线表达宿主资源扩展拐点、标记硬件拓扑与实验输入规模；要画强扩展须固定同一条曲线的输入，并独立报告准确性，而不是推断更多线程一定提升速度或周期一致。
+
+</details>
