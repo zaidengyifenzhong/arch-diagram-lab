@@ -8,7 +8,7 @@
 
 [F1](#f1) · [F2](#f2) · [F3](#f3)。
 
-正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F3 为定义、双仲裁硬件抽象及控制例子，F4–F11 为gem5实验结果。 [F4 关闭预取](../../docs/experimental-time.md#dama-f4) · [F5 启用预取](../../docs/experimental-time.md#dama-f5) 对读，其他实验图仍待整理。F3虽是数值折线图，正文§3.4明确为说明性例子，不归实验轨。
+正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F3 为定义、双仲裁硬件抽象及控制例子，F4–F11 为gem5实验结果。 [F4 关闭预取](../../docs/experimental-time.md#dama-f4) · [F5 启用预取](../../docs/experimental-time.md#dama-f5) 对读，其他实验图：[F6](../../docs/experimental-memory-arbitration.md#dama-f6) · [F7](../../docs/experimental-memory-arbitration.md#dama-f7) · [F8](../../docs/experimental-memory-arbitration.md#dama-f8) · [F9](../../docs/experimental-memory-arbitration.md#dama-f9) · [F10](../../docs/experimental-memory-arbitration.md#dama-f10) · [F11](../../docs/experimental-memory-arbitration.md#dama-f11)。F3虽是数值折线图，正文§3.4明确为说明性例子，不归实验轨。
 
 ## F1
 

@@ -163,3 +163,9 @@
 | WCET-HLS F5：合并策略下基本块规模与平均分析状态数量 | 用输入规模分组柱展示归一化分析成本，明确分母为指令、样本筛选比例、不同输入规模权重；秒数和WCET估计另表，避免把状态数当运行时间。 | [WCET-HLS F5](experimental-specialized-performance-continued.md#wcet-hls-f5) |
 | DAMA F4：三类仲裁器在关闭预取下的逐请求/平均延迟与上界 | 对请求序列同时画瞬时值、均值和不同语义参考线；必须区分按序号变化的平均与整个实验的累计总值，并统一面板尺度，保留log轴。 | [DAMA F4](experimental-time.md#dama-f4) |
 | DAMA F5：预取启用后逐请求界被突破但累计界仍成立的例子 | 当模型允许例外时并列同一指标的条件对比，保留超界点而非裁掉；明确哪条界仍受保证、哪条是被改变的基线条件。 | [DAMA F5](experimental-time.md#dama-f5) |
+| DAMA F6：缓存容量×预取缓冲容量的双层对比 | 当两个资源维度同时变化时用分面和并列柱，保留各组共同基线定义，必要时附每个分面原始无预取IPC；把配置选点和成本写清。 | [DAMA F6](experimental-memory-arbitration.md#dama-f6) |
+| DAMA F7：在高争用背景下扫描slack与系统平均IPC | 宽范围参数扫描用共同baseline水平线和明示缩放因子，按workload分面，标记达到目标的参数范围而非只报告最优点。 | [DAMA F7](experimental-memory-arbitration.md#dama-f7) |
+| DAMA F8：参数扫描下FCFS模式的时间比例 | 对动态模式选择机制同时测量结果指标和内部驻留比例，以一致的参数轴对读；明确驻留分母为时间，不以请求数替代。 | [DAMA F8](experimental-memory-arbitration.md#dama-f8) |
+| DAMA F9：八核异构任务混合下所需slack扫描 | 重画同一参数扫描用于不同负载组合时，保留配置与背景负载差异、分母及范围；以各自达到目标的参数作解释，不把不同S的缩放系数当相同绝对裕量。 | [DAMA F9](experimental-memory-arbitration.md#dama-f9) |
+| DAMA F10：目标平均延迟∆的增量扫描与仲裁器对比 | 把优化目标的代价和效果分别表达；明确横轴参数增长比例与性能增长比例，标出基线，另给延迟界如何随参数改变的公式。 | [DAMA F10](experimental-memory-arbitration.md#dama-f10) |
+| DAMA F11：八核混合负载下Duetto的∆扫描 | 当两套机制扫的是不同控制参数，就分开作图并说明未运行的组合，给出相同目标下的实际资源/延迟代价与系统模型限制。 | [DAMA F11](experimental-memory-arbitration.md#dama-f11) |

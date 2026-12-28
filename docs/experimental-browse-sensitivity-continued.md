@@ -187,3 +187,5 @@
 | **横轴变了，曲线还改变了什么？**<br>[<img src="../experimental/assets/socc-2025-hmfs-F14.png" alt="HMFS F14：文件名长度与公共前缀模式，两面板纵轴范围不同" width="260">](../experimental/assets/socc-2025-hmfs-F14.png)<br>[读法](experimental-sensitivity.md#hmfs-f14) · [署名](../experimental/credits-socc-2025-hmfs.md#hmfs-f14) | 长度用横轴、命名模式用曲线；create/stat 各自读刻度。 |
 
 [返回第一册](experimental-browse-sensitivity.md#browse-sensitivity-cards) · [返回图册分组](experimental-browse.md#browse-experiments) · [按已有数据选图](experimental-selection.md#choose-by-data)
+
+[继续浏览参数扫描第三册](experimental-browse-sensitivity-continued-2.md#browse-sensitivity-cards-continued-2)

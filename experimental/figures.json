@@ -22001,6 +22001,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.1/F5：PF在所有核启用；左tracking、右localization，与F4行次序相反。预取side buffer命中允许后来的demand先完成，当前最老请求尚服务时Ci增加∆，可能延长HPA。于是F4的24-cycle个体界不再适用；该实验中累计β/K的界仍满足，不是所有个体请求都受到相同上界。横轴请求序号长度也不同，不能逐点减去F4。理论依赖论文假设与证明，图只验证该实验配置。"
+    },
+    {
+      "id": "ecrts-2025-dama-f6",
+      "source_id": "ecrts-2025-dama",
+      "figure": "F6",
+      "physical_page": 17,
+      "asset": "assets/ecrts-2025-dama-F6.png",
+      "sha256": "1a7069b7a0c6c770953b5909ea9e013974ad0ddf332a0e551d1b5a70c9d2fbb7",
+      "width": 2412,
+      "height": 630,
+      "crop_box_pdf_points": [
+        88,
+        96,
+        490,
+        201
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2/F6：单核模拟，2/4/8/16KB cache分面；每面比较非predictable预取与predictable side buffer 2/4/8/16/32 entry。纵轴统一写相对于无预取IPC的比例，不提供各配置原始IPC，因此不能把跨cache面板的相对柱高差直接当绝对IPC差。小buffer可能提前淘汰尚未消费的数据；作者选择8-entry/16KB组合（相对接近该设置最优），该取舍为后续多核实验配置依据。"
+    },
+    {
+      "id": "ecrts-2025-dama-f7",
+      "source_id": "ecrts-2025-dama",
+      "figure": "F7",
+      "physical_page": 19,
+      "asset": "assets/ecrts-2025-dama-F7.png",
+      "sha256": "768bd49e071a59689147eea774c133ed9f40f2992af5b2515cdfd1e7c2a302ba",
+      "width": 1812,
+      "height": 948,
+      "crop_box_pdf_points": [
+        138,
+        96,
+        440,
+        254
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3/F7 setup1：前台运行一种PolyBench，其余核运行带宽密集型任务，纵轴是所有核平均IPC相对于FCFS无PF平均IPC。每面板属于各自workload组合，y范围也不同；横轴系数x表示S=x·K·∆i·10⁻⁶，不是cycle数或百分比，等比间隔用于覆盖宽范围。对大多数benchmark，文中PF on约1640.25系数可达FCFS水平，off需14762.25；对应相对于K∆i的增量分别约0.164%与1.476%，但不是实测IPC提升百分比。基准FCFS+PF提升最高22%指该实验，不是DAMA普遍提升。"
+    },
+    {
+      "id": "ecrts-2025-dama-f8",
+      "source_id": "ecrts-2025-dama",
+      "figure": "F8",
+      "physical_page": 20,
+      "asset": "assets/ecrts-2025-dama-F8.png",
+      "sha256": "e035c5e5b5ccd00ca7ff2d7d6d50fdc2eb90954a0a7d78ed16ccc6968468a4c4",
+      "width": 1104,
+      "height": 852,
+      "crop_box_pdf_points": [
+        105,
+        96,
+        289,
+        238
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3/F8为setup1的atax，沿用F7参数S的缩放，纵轴是模拟期间处于FCFS模式的时间百分比，不是以请求为分母的处理比例。PF on较早接近100%，与F7相同案例IPC趋近FCFS线一起解释性能变化；两图支持机制与性能的关联，不是单靠相关性证明唯一因果。纵轴从约65%开始，不是从0。"
+    },
+    {
+      "id": "ecrts-2025-dama-f9",
+      "source_id": "ecrts-2025-dama",
+      "figure": "F9",
+      "physical_page": 20,
+      "asset": "assets/ecrts-2025-dama-F9.png",
+      "sha256": "6f337e7ab029bcb4d4083c39bf22d5d70ef26e405cd2e73152253b3d8dea62a9",
+      "width": 1104,
+      "height": 852,
+      "crop_box_pdf_points": [
+        320,
+        96,
+        504,
+        238
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3/F9 setup2：8个不同PolyBench benchmark各占一核，纵轴是系统归一化IPC（FCFS无PF为1）。F7 setup1前台+带宽密集背景，工作负载与K均不同；S缩放仍由K∆i决定，但F9扫描范围远小。作者报告x≈2.3（正文给出折算约2.07∆i）时接近FCFS最优水平。不是无争用或其他系统保证。对[13]的RR+prefetch方案是作者适配后的模拟对比，其环境与原论文不一致。"
+    },
+    {
+      "id": "ecrts-2025-dama-f10",
+      "source_id": "ecrts-2025-dama",
+      "figure": "F10",
+      "physical_page": 21,
+      "asset": "assets/ecrts-2025-dama-F10.png",
+      "sha256": "0d8adc2b9c59b74181f3a6789e55ac6f71162a72b401c4855455490c1bd240cd",
+      "width": 1290,
+      "height": 870,
+      "crop_box_pdf_points": [
+        88,
+        96,
+        303,
+        241
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3/F10 setup1：∆每步增25%，225%增量意味着∆达到起点3.25倍；S以系数2.25固定在K∆i·10⁻⁶的比例（随∆i/K变化，不可理解成不变的绝对cycle）。文中DAMA约∆增加225%、Duetto约475%才到FCFS水平；增∆会成比例放宽S+K∆累计处理延迟界，而F7用较大的S系数达到FCFS仅增加约1.5%（相对K∆）。这不是说IPC加速225%。"
+    },
+    {
+      "id": "ecrts-2025-dama-f11",
+      "source_id": "ecrts-2025-dama",
+      "figure": "F11",
+      "physical_page": 21,
+      "asset": "assets/ecrts-2025-dama-F11.png",
+      "sha256": "904ca4752306c82ca1092486a1abdc56ee00254a99c844865336a513c99f91e5",
+      "width": 1122,
+      "height": 870,
+      "crop_box_pdf_points": [
+        303,
+        96,
+        490,
+        241
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3/F11 setup2仅比较Duetto PF开关和FCFS/RR；文中∆增加75%可达最优性能。DAMA在setup2对应的是F9的S扫描，并非同一张图的∆扫描，作者因小S已经足够而未重复∆实验。作者也指出其模拟器内存模型未bank化，因此不能发挥原Duetto所用bank并行的性能；不应把当前环境比较外推到所有控制器。"
     }
   ],
   "sources": {

@@ -1,0 +1,119 @@
+# 内存仲裁、预取与延迟预算
+
+[实验图鉴总览](experimental-figures.md) · [参数扫描缩略图](experimental-browse-sensitivity-continued-2.md#browse-sensitivity-cards-continued-2)
+
+这里区分单核预取配置、不同多核任务组合的性能扫描、模式驻留比例以及时序上界的代价；所有数据来自相应论文原图。
+
+<a id="dama-f6"></a>
+## 原图卡：DAMA F6：缓存容量×预取缓冲容量的双层对比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四种cache大小分面，每面三种benchmark、传统预取及五种side buffer容量](../experimental/assets/ecrts-2025-dama-F6.png)](../experimental/assets/ecrts-2025-dama-F6.png)
+
+**F6，物理 p17，ECRTS 2025, LIPIcs 335, article 9, pp. 9:1–9:24, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2025-dama.md#dama-f6) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=17)。
+
+**先看图：** 纵轴1是传统预取器还是无预取？为何不能从不同缓存容量面板的柱高直接算出绝对IPC增长？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2/F6：单核模拟，2/4/8/16KB cache分面；每面比较非predictable预取与predictable side buffer 2/4/8/16/32 entry。纵轴统一写相对于无预取IPC的比例，不提供各配置原始IPC，因此不能把跨cache面板的相对柱高差直接当绝对IPC差。小buffer可能提前淘汰尚未消费的数据；作者选择8-entry/16KB组合（相对接近该设置最优），该取舍为后续多核实验配置依据。
+
+**数据 → 画法：** 当两个资源维度同时变化时用分面和并列柱，保留各组共同基线定义，必要时附每个分面原始无预取IPC；把配置选点和成本写清。
+
+</details>
+
+<a id="dama-f7"></a>
+## 原图卡：DAMA F7：在高争用背景下扫描slack与系统平均IPC
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六种前台PolyBench分面，DAMA PF on/off曲线，FCFS/RR水平参照](../experimental/assets/ecrts-2025-dama-F7.png)](../experimental/assets/ecrts-2025-dama-F7.png)
+
+**F7，物理 p19，ECRTS 2025, LIPIcs 335, article 9, pp. 9:1–9:24, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2025-dama.md#dama-f7) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=19)。
+
+**先看图：** 横轴0.25到14762.25是cycle数或百分比吗？为何参考线各面板高度可不同？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3/F7 setup1：前台运行一种PolyBench，其余核运行带宽密集型任务，纵轴是所有核平均IPC相对于FCFS无PF平均IPC。每面板属于各自workload组合，y范围也不同；横轴系数x表示S=x·K·∆i·10⁻⁶，不是cycle数或百分比，等比间隔用于覆盖宽范围。对大多数benchmark，文中PF on约1640.25系数可达FCFS水平，off需14762.25；对应相对于K∆i的增量分别约0.164%与1.476%，但不是实测IPC提升百分比。基准FCFS+PF提升最高22%指该实验，不是DAMA普遍提升。
+
+**数据 → 画法：** 宽范围参数扫描用共同baseline水平线和明示缩放因子，按workload分面，标记达到目标的参数范围而非只报告最优点。
+
+</details>
+
+<a id="dama-f8"></a>
+## 原图卡：DAMA F8：参数扫描下FCFS模式的时间比例
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![atax案例的PF开/关两条时间比例曲线，横轴同F7的slack系数](../experimental/assets/ecrts-2025-dama-F8.png)](../experimental/assets/ecrts-2025-dama-F8.png)
+
+**F8，物理 p20，ECRTS 2025, LIPIcs 335, article 9, pp. 9:1–9:24, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2025-dama.md#dama-f8) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=20)。
+
+**先看图：** 纵轴的100%是成功完成的请求占比还是FCFS驻留时间？为什么这张图比再画一张IPC曲线更有意义？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3/F8为setup1的atax，沿用F7参数S的缩放，纵轴是模拟期间处于FCFS模式的时间百分比，不是以请求为分母的处理比例。PF on较早接近100%，与F7相同案例IPC趋近FCFS线一起解释性能变化；两图支持机制与性能的关联，不是单靠相关性证明唯一因果。纵轴从约65%开始，不是从0。
+
+**数据 → 画法：** 对动态模式选择机制同时测量结果指标和内部驻留比例，以一致的参数轴对读；明确驻留分母为时间，不以请求数替代。
+
+</details>
+
+<a id="dama-f9"></a>
+## 原图卡：DAMA F9：八核异构任务混合下所需slack扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![八个独立PolyBench任务共存，DAMA PF on/off 与RR、FCFS基线](../experimental/assets/ecrts-2025-dama-F9.png)](../experimental/assets/ecrts-2025-dama-F9.png)
+
+**F9，物理 p20，ECRTS 2025, LIPIcs 335, article 9, pp. 9:1–9:24, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2025-dama.md#dama-f9) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=20)。
+
+**先看图：** F7与F9横轴虽同名，为什么不能拿相同系数直接比较？F9的IPC是atax单核IPC吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3/F9 setup2：8个不同PolyBench benchmark各占一核，纵轴是系统归一化IPC（FCFS无PF为1）。F7 setup1前台+带宽密集背景，工作负载与K均不同；S缩放仍由K∆i决定，但F9扫描范围远小。作者报告x≈2.3（正文给出折算约2.07∆i）时接近FCFS最优水平。不是无争用或其他系统保证。对[13]的RR+prefetch方案是作者适配后的模拟对比，其环境与原论文不一致。
+
+**数据 → 画法：** 重画同一参数扫描用于不同负载组合时，保留配置与背景负载差异、分母及范围；以各自达到目标的参数作解释，不把不同S的缩放系数当相同绝对裕量。
+
+</details>
+
+<a id="dama-f10"></a>
+## 原图卡：DAMA F10：目标平均延迟∆的增量扫描与仲裁器对比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![atax + high contention下∆增长百分比、DAMA与Duetto，以及FCFS/RR参考线](../experimental/assets/ecrts-2025-dama-F10.png)](../experimental/assets/ecrts-2025-dama-F10.png)
+
+**F10，物理 p21，ECRTS 2025, LIPIcs 335, article 9, pp. 9:1–9:24, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2025-dama.md#dama-f10) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=21)。
+
+**先看图：** 横轴225%是∆等于基线的2.25倍还是增加了225%？改变∆与改变S对累计处理延迟界有什么区别？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3/F10 setup1：∆每步增25%，225%增量意味着∆达到起点3.25倍；S以系数2.25固定在K∆i·10⁻⁶的比例（随∆i/K变化，不可理解成不变的绝对cycle）。文中DAMA约∆增加225%、Duetto约475%才到FCFS水平；增∆会成比例放宽S+K∆累计处理延迟界，而F7用较大的S系数达到FCFS仅增加约1.5%（相对K∆）。这不是说IPC加速225%。
+
+**数据 → 画法：** 把优化目标的代价和效果分别表达；明确横轴参数增长比例与性能增长比例，标出基线，另给延迟界如何随参数改变的公式。
+
+</details>
+
+<a id="dama-f11"></a>
+## 原图卡：DAMA F11：八核混合负载下Duetto的∆扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![setup2下Duetto PF开/关与FCFS和RR归一化IPC](../experimental/assets/ecrts-2025-dama-F11.png)](../experimental/assets/ecrts-2025-dama-F11.png)
+
+**F11，物理 p21，ECRTS 2025, LIPIcs 335, article 9, pp. 9:1–9:24, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2025-dama.md#dama-f11) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=21)。
+
+**先看图：** 为何F11没有DAMA数据线？能不能据此断言Duetto在任何内存系统都要75%额外延迟预算？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3/F11 setup2仅比较Duetto PF开关和FCFS/RR；文中∆增加75%可达最优性能。DAMA在setup2对应的是F9的S扫描，并非同一张图的∆扫描，作者因小S已经足够而未重复∆实验。作者也指出其模拟器内存模型未bank化，因此不能发挥原Duetto所用bank并行的性能；不应把当前环境比较外推到所有控制器。
+
+**数据 → 画法：** 当两套机制扫的是不同控制参数，就分开作图并说明未运行的组合，给出相同目标下的实际资源/延迟代价与系统模型限制。
+
+</details>
