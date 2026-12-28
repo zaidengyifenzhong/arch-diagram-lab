@@ -20196,6 +20196,196 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§2.5/§3.3/§4：横轴15次连续benchmark的运行序号，纵轴是每次总能量J，不是每秒采样或功率W。未专门预热；首轮冷态/功耗管理过渡使能耗约高4.7%（作者解释），后续趋稳。红差值不是第三种测量。中位减轻离群影响但不能消除系统偏差；标准预热或分开冷/热阶段的实验仍需补充，不能无协议删除首轮。"
+    },
+    {
+      "id": "arxiv-2026-mobidraft-f1",
+      "source_id": "arxiv-2026-mobidraft",
+      "figure": "F1",
+      "physical_page": 2,
+      "asset": "assets/arxiv-2026-mobidraft-F1.png",
+      "sha256": "0f853f0ec3784f8a608c1eccef9ae63ce74590d1c5480b9915e6a6005029849a",
+      "width": 2778,
+      "height": 1314,
+      "crop_box_pdf_points": [
+        76,
+        55,
+        539,
+        274
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§I/§II-A：作者在Snapdragon8 Gen3部署FREE，PixArt-α 256²、500步、CFG1。上部是一个draft group示意，d3拒绝使r4预测作废；NPU负责草拟和target验证，GPU全程idle。下部是平均去噪时间：Target-only 22.04s，FREE39.82s，其中验证23.24s（58.4%总去噪时间）、其他T9.03s、draft5.94s、sampling1.61s；百分比不是硬件利用率。每image 489.8 draft、123.2 group、114.4 discarded为平均计数。不是所有投机算法都更慢，整图有实测组成故归实验。"
+    },
+    {
+      "id": "arxiv-2026-mobidraft-f2",
+      "source_id": "arxiv-2026-mobidraft",
+      "figure": "F2",
+      "physical_page": 2,
+      "asset": "assets/arxiv-2026-mobidraft-F2.png",
+      "sha256": "6cd4baacec17c1c9b7efb15d390623dcb89961d88b9b7061e7d50d5c1be66570",
+      "width": 1482,
+      "height": 822,
+      "crop_box_pdf_points": [
+        318,
+        320,
+        565,
+        457
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§II-A/F2：PixArt-α CFG1.5，2K校准输入，用同一FREE drafter和RMC，横轴归一进度而非秒或绝对步号。500步首10%平均91.4%、末10%45.8%；250步为87.8%/26.7%；前3/4均值88.4%/82.7%。虚线为对接受概率拟合的段边界，不直接等于S1/S2（另用风险与计时离线决定）；校准接受率非部署之后所有请求保证。"
+    },
+    {
+      "id": "arxiv-2026-mobidraft-f3",
+      "source_id": "arxiv-2026-mobidraft",
+      "figure": "F3",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-mobidraft-F3.png",
+      "sha256": "67f87ffdd2956f17eca24961baf13f76dec9c52ce8f5dbe19087e1434f7baad6",
+      "width": 1518,
+      "height": 810,
+      "crop_box_pdf_points": [
+        49,
+        57,
+        302,
+        192
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§II-A/F3：256²、CFG1.5。每个refresh interval用drafting、verification、recovery等总成本除步数；DDPM公式方案耗时为估计，prediction head为实机测量。早期公式较快，中后期prediction head在很多interval较快，末段接受率下降；阶段边界还需比较从同一committed state的剩余去噪时间及切换成本（§III-D）。不同面板模型和步数不同，不能用曲线位置直接做全局性能排名。"
+    },
+    {
+      "id": "arxiv-2026-mobidraft-f4",
+      "source_id": "arxiv-2026-mobidraft",
+      "figure": "F4",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2026-mobidraft-F4.png",
+      "sha256": "5dfea1a74d16c0b443156c436d166ee22fa80e800df1a37343b462c42ae45b56",
+      "width": 1524,
+      "height": 804,
+      "crop_box_pdf_points": [
+        311,
+        56,
+        565,
+        190
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§II-A/F4：每格表示仅一个block pair复用上次refresh残差时噪声预测的相对L2误差；cache age是距refresh的步数，三panel固定不同采样位置，共用对数颜色尺度。不同block pair误差不同，文中特别比较同年龄13–14与3–4。单pair误差不能直接相加推断多block组合，也不是实测速度或图像质量；据此选缓存区间还需校准及质量/计时证据。"
+    },
+    {
+      "id": "arxiv-2026-mobidraft-f11",
+      "source_id": "arxiv-2026-mobidraft",
+      "figure": "F11",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-mobidraft-F11.png",
+      "sha256": "43135eee758abf6e7623fee68a126c64f0f7a362c3a158e6f36af2bea20b79fe",
+      "width": 1500,
+      "height": 1212,
+      "crop_box_pdf_points": [
+        315,
+        56,
+        565,
+        258
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§IV-B/C/F11：100*是CFG1，其余CFG1.5；上两panel PixArt-α/Σ 256²、第三Σ512²；四柱两代SoC上各NPU-only/NPU+GPU。预热后mean denoising time从condition preparation至最后DDPM step、重叠只计一次，排除text encoder/VAE。SM8750 Σ256² 100* 1.88s不能当完整生成时长；同配置对比两个硬件时仍需核对verifier build（512²/500步等不同）。"
+    },
+    {
+      "id": "arxiv-2026-mobidraft-f12",
+      "source_id": "arxiv-2026-mobidraft",
+      "figure": "F12",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-mobidraft-F12.png",
+      "sha256": "867ce1b851c39b33f60f2a1d2e48815aa17b80b13a64c28e212229529f2fe18a",
+      "width": 1512,
+      "height": 1116,
+      "crop_box_pdf_points": [
+        49,
+        284,
+        301,
+        470
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§IV-B/C/F12：PixArt-Σ512² CFG1.5，250/500步面板尺度不同；同SM8650最快baseline是MNN-Diffusion的DiCache，GPU–NPU方案59.29/119.88s（1.65×/1.35×），SM8750为55.77/109.16s。这些跨SoC bars是绝对时间，不能拿另一芯片baseline直接定义算法speedup；500步设备和SM8650两模式verifier builds有变化，并非单一独立变量。未含文本编码/VAE。"
+    },
+    {
+      "id": "arxiv-2026-mobidraft-f13",
+      "source_id": "arxiv-2026-mobidraft",
+      "figure": "F13",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-mobidraft-F13.png",
+      "sha256": "a64aa76ac5c281f84deb3886c5ac72587aff63c5e24bda0fc4a2c74e4be56545",
+      "width": 1530,
+      "height": 1128,
+      "crop_box_pdf_points": [
+        310,
+        284,
+        565,
+        472
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§IV-B/D/F13：COCO5K同5000 prompts/seeds，云端模拟W8A16评估配置（而非手机端的耗时实验）；FID/KID越低越好，CLIPScore/Coverage越高，灰虚线为各配置Target-only。表述八配置FID-5K、CLIPScore平均绝对差0.29/0.06，Coverage最多1.64百分点，KID七项更低；未给等效性置信区间或阈值，接近不等于严格等效，也不能由点图推断真实设备像素逐项相同。"
+    },
+    {
+      "id": "arxiv-2026-mobidraft-f15",
+      "source_id": "arxiv-2026-mobidraft",
+      "figure": "F15",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-mobidraft-F15.png",
+      "sha256": "dcc2f05167e5ab84a3856ad14072e281bc090d7d1e6e2d435df50f11b4f95530",
+      "width": 1512,
+      "height": 1302,
+      "crop_box_pdf_points": [
+        49,
+        333,
+        301,
+        550
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§IV-E/F15a：十个device输入/配置，四类cached verifier V调用：first visit、recovery、revisits、Phase3 direct sampling；总次数按每100去噪步归一，不是拒绝率，亦不含T full refresh。500步α的59.4 V/100步含42.4 first visit、10.2 recovery及剩余重访/直接采样。b另用每配置1000 held-out prompt、CFG1.5，V核验每ordinary step，再按相同quota判断被各mask跳过草稿中遭拒比例，random对所有可行mask均匀平均。α500步risk-based 5.63% vs even14.19/random14.10；分母是被跳过草稿，非全步/图像失败率。a有100* CFG1，b没有。"
+    },
+    {
+      "id": "arxiv-2026-mobidraft-f16",
+      "source_id": "arxiv-2026-mobidraft",
+      "figure": "F16",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-mobidraft-F16.png",
+      "sha256": "b219c90a63244fe9bf966cb722f7308c588e4fdddb1aeca13f333032d51c5d2a",
+      "width": 1518,
+      "height": 810,
+      "crop_box_pdf_points": [
+        311,
+        166,
+        564,
+        301
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§IV-F/F16：SM8650 256² CFG1.5；每配置相同inputs和verifier build，柱高=去噪耗时相对该配置NPU-only的百分比，柱内标mean s/image。same-step overlap减少0.56–4.90%，再加refresh lookahead总减少2.16–6.68%。轴从92%而非0开始，差异视觉放大；同一配置相对收益可比较，跨模型/步数绝对时间应看秒数，不是整机功耗或完整图像生成耗时。"
+    },
+    {
+      "id": "arxiv-2026-mobidraft-f17",
+      "source_id": "arxiv-2026-mobidraft",
+      "figure": "F17",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-mobidraft-F17.png",
+      "sha256": "a25d761f3458e9e64e3f22c47fa7c73bf57a765f160e6a2e16b5ae7aa14f5699",
+      "width": 1524,
+      "height": 684,
+      "crop_box_pdf_points": [
+        48,
+        55,
+        302,
+        169
+      ],
+      "dpi": 432,
+      "license": "CC0-1.0",
+      "review": "§IV-G/F17：SM8650 PixArt-α256²、500步、CFG1.5，以适配器额定60 W乘mean denoising seconds得到估算；不是实时功率乘积分，不确认实际GPU/NPU功耗。baseline时间取main experiment，MobiDraft取九个matched ablation inputs，后者16s×60=960J；DiCache ONNX1578J对应26.3s。不同取样来源且共同假设固定功率，不能据此证明实测节能、能效提升或整机功率降低；跨方案实际使用应测量对应能量域（可对读[HEPscore](experimental-hpc-energy.md#hepscore-f3)，其外部整机 vs RAPL并非同域）。"
     }
   ],
   "sources": {
@@ -23448,6 +23638,25 @@
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-mobidraft": {
+      "title": "MobiDraft-DiT: Speculative Decoding for Diffusion Transformers on Mobile SoCs",
+      "authors": [
+        "Tianen Song",
+        "Xiao Zhang",
+        "Yan Li",
+        "Mengbai Xiao",
+        "Dongxiao Yu"
+      ],
+      "version": "arXiv 2612.32061v1",
+      "doi": "10.48550/arXiv.2612.32061",
+      "url": "https://arxiv.org/pdf/2612.32061v1",
+      "bytes": 10005101,
+      "sha256": "b09b0da6164953299aca55314649c92ab25e27902d7bebeedfd950f7785dd35a",
+      "license_evidence": "Exact arXiv 2612.32061v1 abstract declares CC0 1.0 Universal. F1–F6 and captions inspected; authors’ diagrams and own measurements, no separate third-party attribution or license exclusion identified. F1 describes the authors’ deployment of FREE, not a copied figure from FREE.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
   }
 }

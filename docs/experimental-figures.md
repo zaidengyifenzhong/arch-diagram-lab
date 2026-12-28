@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **1060 张实验原图（162 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **1070 张实验原图（163 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -45,7 +45,7 @@
 - [专用硬件、封装与系统性能](experimental-specialized-performance.md)：65 张完整原图。
 - [专用硬件、封装与系统性能（续）](experimental-specialized-performance-continued.md)：16 张完整原图。
 - [推理服务与质量—成本取舍](experimental-inference-serving.md)：69 张完整原图。
-- [推理服务与质量—成本取舍（续）](experimental-inference-serving-continued.md)：53 张完整原图。
+- [推理服务与质量—成本取舍（续）](experimental-inference-serving-continued.md)：63 张完整原图。
 - [分布式系统验证与性能](experimental-distributed-verification.md)：42 张完整原图。
 - [HPC 实机性能、功率与能效](experimental-hpc-energy.md)：42 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。

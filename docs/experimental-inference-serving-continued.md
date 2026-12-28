@@ -1008,3 +1008,193 @@
 **数据 → 画法：** 对适用性用运行时间加权的100%组成图，与每kernel额外开销和门槛并列；区分覆盖率、性能与硬件占用，不按kernel个数偷换分母。 对读 [架构机制](design-systems-continued-2.md#case-sandglass)。
 
 </details>
+
+<a id="mobidraft-f1"></a>
+## 原图卡：MobiDraft F1：FREE机制为何增加移动SoC去噪耗时
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![上部draft/verify/accept流程与CPU/NPU/GPU泳道，下部Target-only 22.04s VS FREE39.82s组成](../experimental/assets/arxiv-2026-mobidraft-F1.png)](../experimental/assets/arxiv-2026-mobidraft-F1.png)
+
+**F1，物理 p2，arXiv 2612.32061v1，样本外预印本，未复现。** [署名与 CC0 1.0](../experimental/credits-arxiv-2026-mobidraft.md#mobidraft-f1) · [原文](https://arxiv.org/pdf/2612.32061v1#page=2)。
+
+**先看图：** 下部58.4%是否指NPU利用率？图中Reject d3以后r4的计算去了哪里？
+
+<details><summary>核对答案与选图建议</summary>
+
+§I/§II-A：作者在Snapdragon8 Gen3部署FREE，PixArt-α 256²、500步、CFG1。上部是一个draft group示意，d3拒绝使r4预测作废；NPU负责草拟和target验证，GPU全程idle。下部是平均去噪时间：Target-only 22.04s，FREE39.82s，其中验证23.24s（58.4%总去噪时间）、其他T9.03s、draft5.94s、sampling1.61s；百分比不是硬件利用率。每image 489.8 draft、123.2 group、114.4 discarded为平均计数。不是所有投机算法都更慢，整图有实测组成故归实验。
+
+**数据 → 画法：** motivation可用一个机制反例与同配置端到端分解配对，图中用红虚线标浪费路径；计数、占比与时间单位单列，不把示意图当计时记录。 对读 [机制图](design-systems-continued-2.md#case-mobidraft)。
+
+</details>
+
+<a id="mobidraft-f2"></a>
+## 原图卡：MobiDraft F2：两种步数的首次草稿接受率曲线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![500/250步并列，进度%，逐步散点、移动均值及拟合分段虚线](../experimental/assets/arxiv-2026-mobidraft-F2.png)](../experimental/assets/arxiv-2026-mobidraft-F2.png)
+
+**F2，物理 p2，arXiv 2612.32061v1，样本外预印本，未复现。** [署名与 CC0 1.0](../experimental/credits-arxiv-2026-mobidraft.md#mobidraft-f2) · [原文](https://arxiv.org/pdf/2612.32061v1#page=2)。
+
+**先看图：** 两幅横轴80%是否是同一个绝对去噪步？分段边界是否是三阶段运行时边界？
+
+<details><summary>核对答案与选图建议</summary>
+
+§II-A/F2：PixArt-α CFG1.5，2K校准输入，用同一FREE drafter和RMC，横轴归一进度而非秒或绝对步号。500步首10%平均91.4%、末10%45.8%；250步为87.8%/26.7%；前3/4均值88.4%/82.7%。虚线为对接受概率拟合的段边界，不直接等于S1/S2（另用风险与计时离线决定）；校准接受率非部署之后所有请求保证。
+
+**数据 → 画法：** 对不同长度轨迹用归一进度便于形状对照，标实际步数、窗口和散点；分段拟合与策略边界要用不同标注，保留尾部变化。 对读 [机制图](design-systems-continued-2.md#case-mobidraft)。
+
+</details>
+
+<a id="mobidraft-f3"></a>
+## 原图卡：MobiDraft F3：估计DDPM方案与实机prediction head步耗时
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PixArt-α 250步、PixArt-Σ 500步，进度%，均值ms/step，两条曲线](../experimental/assets/arxiv-2026-mobidraft-F3.png)](../experimental/assets/arxiv-2026-mobidraft-F3.png)
+
+**F3，物理 p3，arXiv 2612.32061v1，样本外预印本，未复现。** [署名与 CC0 1.0](../experimental/credits-arxiv-2026-mobidraft.md#mobidraft-f3) · [原文](https://arxiv.org/pdf/2612.32061v1#page=3)。
+
+**先看图：** 两条线都直接测量吗？交叉点能否直接定作所有输入的阶段切换？
+
+<details><summary>核对答案与选图建议</summary>
+
+§II-A/F3：256²、CFG1.5。每个refresh interval用drafting、verification、recovery等总成本除步数；DDPM公式方案耗时为估计，prediction head为实机测量。早期公式较快，中后期prediction head在很多interval较快，末段接受率下降；阶段边界还需比较从同一committed state的剩余去噪时间及切换成本（§III-D）。不同面板模型和步数不同，不能用曲线位置直接做全局性能排名。
+
+**数据 → 画法：** 用同单位时序曲线比较两方案，但给估计和实测不同线型/图例，明确统计区间，策略切换需另有可复查规则。 对读 [机制图](design-systems-continued-2.md#case-mobidraft)。
+
+</details>
+
+<a id="mobidraft-f4"></a>
+## 原图卡：MobiDraft F4：复用残差的block pair×缓存年龄误差热力图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Step24/240/456三个panel，cache age、block pair和对数relative L2 error%](../experimental/assets/arxiv-2026-mobidraft-F4.png)](../experimental/assets/arxiv-2026-mobidraft-F4.png)
+
+**F4，物理 p3，arXiv 2612.32061v1，样本外预印本，未复现。** [署名与 CC0 1.0](../experimental/credits-arxiv-2026-mobidraft.md#mobidraft-f4) · [原文](https://arxiv.org/pdf/2612.32061v1#page=3)。
+
+**先看图：** 图中同一颜色是否意味着所有block一起跳过后误差相同？较浅的颜色是否表示更快？
+
+<details><summary>核对答案与选图建议</summary>
+
+§II-A/F4：每格表示仅一个block pair复用上次refresh残差时噪声预测的相对L2误差；cache age是距refresh的步数，三panel固定不同采样位置，共用对数颜色尺度。不同block pair误差不同，文中特别比较同年龄13–14与3–4。单pair误差不能直接相加推断多block组合，也不是实测速度或图像质量；据此选缓存区间还需校准及质量/计时证据。
+
+**数据 → 画法：** 二维敏感度用共享色标、多固定阶段面板清晰展示非均匀误差，必须标每格控制变量、对数单位及是否单项干预，别以颜色推断速度。 对读 [机制图](design-systems-continued-2.md#case-mobidraft)。
+
+</details>
+
+<a id="mobidraft-f11"></a>
+## 原图卡：MobiDraft F11：两代移动SoC×去噪步数×执行设备耗时
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三模型/分辨率面板，SM8650/SM8750 NPU-only与NPU+GPU柱，100*与100等步数](../experimental/assets/arxiv-2026-mobidraft-F11.png)](../experimental/assets/arxiv-2026-mobidraft-F11.png)
+
+**F11，物理 p8，arXiv 2612.32061v1，样本外预印本，未复现。** [署名与 CC0 1.0](../experimental/credits-arxiv-2026-mobidraft.md#mobidraft-f11) · [原文](https://arxiv.org/pdf/2612.32061v1#page=8)。
+
+**先看图：** 左边100*与100能直接当同配置的两次测量吗？1.88秒是否包含文本编码和VAE？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-B/C/F11：100*是CFG1，其余CFG1.5；上两panel PixArt-α/Σ 256²、第三Σ512²；四柱两代SoC上各NPU-only/NPU+GPU。预热后mean denoising time从condition preparation至最后DDPM step、重叠只计一次，排除text encoder/VAE。SM8750 Σ256² 100* 1.88s不能当完整生成时长；同配置对比两个硬件时仍需核对verifier build（512²/500步等不同）。
+
+**数据 → 画法：** 多因素比较用分面+重复一致图例，特殊CFG以星标并解释；时间轴明确开始结束与是否含前后处理。 对读 [架构机制](design-systems-continued-2.md#case-mobidraft)。
+
+</details>
+
+<a id="mobidraft-f12"></a>
+## 原图卡：MobiDraft F12：512²两种步数跨框架绝对耗时
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![250/500步面板，同SM8650三framework baseline、MobiDraft NPU/双设备及SM8750组](../experimental/assets/arxiv-2026-mobidraft-F12.png)](../experimental/assets/arxiv-2026-mobidraft-F12.png)
+
+**F12，物理 p9，arXiv 2612.32061v1，样本外预印本，未复现。** [署名与 CC0 1.0](../experimental/credits-arxiv-2026-mobidraft.md#mobidraft-f12) · [原文](https://arxiv.org/pdf/2612.32061v1#page=9)。
+
+**先看图：** 能否把SM8750的55.77s除以stable-diffusion.cpp当同机器算法speedup？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-B/C/F12：PixArt-Σ512² CFG1.5，250/500步面板尺度不同；同SM8650最快baseline是MNN-Diffusion的DiCache，GPU–NPU方案59.29/119.88s（1.65×/1.35×），SM8750为55.77/109.16s。这些跨SoC bars是绝对时间，不能拿另一芯片baseline直接定义算法speedup；500步设备和SM8650两模式verifier builds有变化，并非单一独立变量。未含文本编码/VAE。
+
+**数据 → 画法：** 跨框架与跨硬件并列时分组标端，优先报告同device同输入的speedup，注明配置变化和不同y轴；把绝对时间与归一化图分开。 对读 [架构机制](design-systems-continued-2.md#case-mobidraft)。
+
+</details>
+
+<a id="mobidraft-f13"></a>
+## 原图卡：MobiDraft F13：四项生成质量指标的配置匹配点图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![FID-5K下降、CLIPScore上升、KID下降、Coverage上升，八配置散点与同配置Target-only短灰线](../experimental/assets/arxiv-2026-mobidraft-F13.png)](../experimental/assets/arxiv-2026-mobidraft-F13.png)
+
+**F13，物理 p9，arXiv 2612.32061v1，样本外预印本，未复现。** [署名与 CC0 1.0](../experimental/credits-arxiv-2026-mobidraft.md#mobidraft-f13) · [原文](https://arxiv.org/pdf/2612.32061v1#page=9)。
+
+**先看图：** 红点越高就越好吗？和同配置灰线接近是否证明统计等效？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-B/D/F13：COCO5K同5000 prompts/seeds，云端模拟W8A16评估配置（而非手机端的耗时实验）；FID/KID越低越好，CLIPScore/Coverage越高，灰虚线为各配置Target-only。表述八配置FID-5K、CLIPScore平均绝对差0.29/0.06，Coverage最多1.64百分点，KID七项更低；未给等效性置信区间或阈值，接近不等于严格等效，也不能由点图推断真实设备像素逐项相同。
+
+**数据 → 画法：** 同配置点图加匹配baseline短标，箭头标指标方向，非共享纵轴；说明样本/设备/量化条件，并另列置信区间或等效检验才谈统计等效。 对读 [架构机制](design-systems-continued-2.md#case-mobidraft)。
+
+</details>
+
+<a id="mobidraft-f15"></a>
+## 原图卡：MobiDraft F15：验证调用构成与被跳过草稿的拒绝比例
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![a 四类V calls/100 steps堆叠，b 八配置even/random/risk-based被skip draft拒绝](../experimental/assets/arxiv-2026-mobidraft-F15.png)](../experimental/assets/arxiv-2026-mobidraft-F15.png)
+
+**F15，物理 p10，arXiv 2612.32061v1，样本外预印本，未复现。** [署名与 CC0 1.0](../experimental/credits-arxiv-2026-mobidraft.md#mobidraft-f15) · [原文](https://arxiv.org/pdf/2612.32061v1#page=10)。
+
+**先看图：** a中59.4是否表示59.4%的草稿都被拒绝？b的5.63%是否是端到端图像生成失败率？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-E/F15a：十个device输入/配置，四类cached verifier V调用：first visit、recovery、revisits、Phase3 direct sampling；总次数按每100去噪步归一，不是拒绝率，亦不含T full refresh。500步α的59.4 V/100步含42.4 first visit、10.2 recovery及剩余重访/直接采样。b另用每配置1000 held-out prompt、CFG1.5，V核验每ordinary step，再按相同quota判断被各mask跳过草稿中遭拒比例，random对所有可行mask均匀平均。α500步risk-based 5.63% vs even14.19/random14.10；分母是被跳过草稿，非全步/图像失败率。a有100* CFG1，b没有。
+
+**数据 → 画法：** 机制调用量用归一堆叠说明总量来源，选择策略用同quota匹配的条件拒绝率对比；图注明确a/b样本、分母和是否计重访，不能跨图直接相除。 对读 [架构机制](design-systems-continued-2.md#case-mobidraft)。
+
+</details>
+
+<a id="mobidraft-f16"></a>
+## 原图卡：MobiDraft F16：同配置NPU-only归一化的两级GPU并行收益
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两个模型×3种步数，灰NPU-only、浅红same-step overlap、红overlap+refresh lookahead；局部y轴、秒数标注](../experimental/assets/arxiv-2026-mobidraft-F16.png)](../experimental/assets/arxiv-2026-mobidraft-F16.png)
+
+**F16，物理 p10，arXiv 2612.32061v1，样本外预印本，未复现。** [署名与 CC0 1.0](../experimental/credits-arxiv-2026-mobidraft.md#mobidraft-f16) · [原文](https://arxiv.org/pdf/2612.32061v1#page=10)。
+
+**先看图：** 彩柱高度94是否意味着每张图生成94秒？能否只看柱间高度得到跨配置绝对耗时？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-F/F16：SM8650 256² CFG1.5；每配置相同inputs和verifier build，柱高=去噪耗时相对该配置NPU-only的百分比，柱内标mean s/image。same-step overlap减少0.56–4.90%，再加refresh lookahead总减少2.16–6.68%。轴从92%而非0开始，差异视觉放大；同一配置相对收益可比较，跨模型/步数绝对时间应看秒数，不是整机功耗或完整图像生成耗时。
+
+**数据 → 画法：** 消融显示逐项加入策略后的同条件归一化，旁标真实数值及百分比降幅；截轴明确并避免用柱长比夸大收益。 对读 [架构机制](design-systems-continued-2.md#case-mobidraft)。
+
+</details>
+
+<a id="mobidraft-f17"></a>
+## 原图卡：MobiDraft F17：额定适配器功率乘时长的能量估算
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四组方法小横条与Est. energy J/image数值，MobiDraft NPU only1008与NPU+GPU960](../experimental/assets/arxiv-2026-mobidraft-F17.png)](../experimental/assets/arxiv-2026-mobidraft-F17.png)
+
+**F17，物理 p11，arXiv 2612.32061v1，样本外预印本，未复现。** [署名与 CC0 1.0](../experimental/credits-arxiv-2026-mobidraft.md#mobidraft-f17) · [原文](https://arxiv.org/pdf/2612.32061v1#page=11)。
+
+**先看图：** 960 J/image是电表测出来的能量吗？960/1578能否证明GPU+NPU的实际功耗更低？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-G/F17：SM8650 PixArt-α256²、500步、CFG1.5，以适配器额定60 W乘mean denoising seconds得到估算；不是实时功率乘积分，不确认实际GPU/NPU功耗。baseline时间取main experiment，MobiDraft取九个matched ablation inputs，后者16s×60=960J；DiCache ONNX1578J对应26.3s。不同取样来源且共同假设固定功率，不能据此证明实测节能、能效提升或整机功率降低；跨方案实际使用应测量对应能量域（可对读[HEPscore](experimental-hpc-energy.md#hepscore-f3)，其外部整机 vs RAPL并非同域）。
+
+**数据 → 画法：** 估算值用“Est.”和公式/功率假设，不将其与电表或计数器实测能量混用；若结论要求能效，补实测功率积分、同步边界和匹配输入。 对读 [架构机制](design-systems-continued-2.md#case-mobidraft)。
+
+</details>

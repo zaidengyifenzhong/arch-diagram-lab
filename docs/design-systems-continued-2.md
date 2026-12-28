@@ -451,3 +451,104 @@ F1画外部参考计量链路，F2说明统一接口与后端实现，F7说明�
 **选图建议：** 条件流程宜标每个yes/no、失败终点和成功汇合，权限不可用与传感器本身缺失分开表达；把逻辑优先级与运行时间区分。
 
 </details>
+
+<a id="case-mobidraft"></a>
+## 200. MobiDraft-DiT：真实移动SoC抽象与三阶段GPU/NPU去噪机制
+
+先看F5目标硬件（CPU/GPU/NPU/NoC/共享DRAM），再看F6算法和运行时如何映射到三个处理器。对读[实验图](../experimental/credits-arxiv-2026-mobidraft.md)，区别机制图与测得的分阶段耗时。F1 baseline冗余与GPU idle→F2接受率→F3估计/实测draft选择→F4缓存年龄与block error→F5硬件抽象→F6算法和系统映射→F7选择性验证及回退→F8预算与配额→F9调度对照时序→F10共享DRAM格式转换→F11/F12实测时间→F13质量指标→F14样本链接→F15验证调用与选择→F16系统消融→F17额定功率估算。[F14原文 p10](https://arxiv.org/pdf/2612.32061v1#page=10)。
+
+### F5：移动SoC硬件与统一物理内存的抽象图
+
+[![Kryo CPU、Adreno GPU、Hexagon NPU、Scalar/HVX/HMX、VTCM、NoC、DRAM controller、共享graph buffers](../gallery/assets/arxiv-2026-mobidraft-F5-744a98b3cf42fc15.png)](../gallery/papers/arxiv-2026-mobidraft.md#f5)
+
+*样本外原图 · MobiDraft · 物理 p3 · CC0 1.0 · [署名与裁切](../gallery/papers/arxiv-2026-mobidraft.md#f5) · [原文](https://arxiv.org/pdf/2612.32061v1#page=3)*
+
+**先看图：** 下面的Shared DRAM是否表示三处理器共享同一个L2？一个B4 graph与四个B1 graph在硬件上等效吗？
+
+<details><summary>核对答案与画法</summary>
+
+§II-B：CPU提交graph；CPU/GPU/NPU通过片上互连访问共享DRAM，有各自cache，NPU还包含scalar/vector/matrix单位、VTCM与DMA。共享graph buffers承载latent和hidden states，不意味着共享L2或自动零同步。F5虚线为一个B4 target graph的提交关系，Table I报告B4与B1乘法事件及用时非线性增长；同四输入的四个独立B1顺序执行是另一个比较，不把逻辑MAC数直接当时间。图示为作者抽象，不能推断芯片布线或真实面积比例。
+
+**选图建议：** 面向异构系统画一张真实硬件抽象，按资源、局部存储、互连、共享内存和数据对象分层；调度路径与硬件连接用不同线型。
+
+</details>
+
+### F6：算法选择与GPU/NPU运行时的总览分层图
+
+[![Offline profiling、风险mask和residual cache、三阶段、GPU/NPU/CPU泳道、commit/recovery、shared buffers与Q16→FP16](../gallery/assets/arxiv-2026-mobidraft-F6-2cb9e33274bb9d34.png)](../gallery/papers/arxiv-2026-mobidraft.md#f6)
+
+*样本外原图 · MobiDraft · 物理 p4 · CC0 1.0 · [署名与裁切](../gallery/papers/arxiv-2026-mobidraft.md#f6) · [原文](https://arxiv.org/pdf/2612.32061v1#page=4)*
+
+**先看图：** 上半部分风险选择、特征缓存、三阶段是否分别是三个独立硬件模块？橙色虚线draft能否立即commit？
+
+<details><summary>核对答案与画法</summary>
+
+§III-A–D：offline profiling用校准风险和实机计时选择边界S1/S2；Phase1 DDPM公式草拟按风险预算检查，Phase2 prediction head使用每refresh固定检查数，Phase3直接cached sampling不草拟。T全模型在refresh更新residual，V普通步只做prefix/suffix，W准备缓存。下半CPU负责接受/回退，NPU运行T/V，GPU在Phase2验证或refresh时并行draft；lookahead为pending，只有当前草稿接受后才可复用，否则丢弃并恢复。Q16/FP16转换发生GPU，不能由泳道长度计算实测总时间。
+
+**选图建议：** 总览将算法决策、运行时资源映射、错误恢复、数据交换分区，并用一致D/V/T/W编号串联；offline和online明确边界，pending与committed区分。
+
+</details>
+
+### F7：待提交草稿的选择性验证与拒绝恢复
+
+[![d1/d2 first visit skip、V3验证d3，accept commits d1–d3、reject从d1开始](../gallery/assets/arxiv-2026-mobidraft-F7-3b6b951f2afd89a6.png)](../gallery/papers/arxiv-2026-mobidraft.md#f7)
+
+*样本外原图 · MobiDraft · 物理 p5 · CC0 1.0 · [署名与裁切](../gallery/papers/arxiv-2026-mobidraft.md#f7) · [原文](https://arxiv.org/pdf/2612.32061v1#page=5)*
+
+**先看图：** d3被接受是否表示d1/d2已经逐个通过V？若d2在恢复中失败，是否还能直接保留d3？
+
+<details><summary>核对答案与画法</summary>
+
+§III-B1：首次访问1/2跳过验证但保留输入状态及pending draft；V3与D3从x3预测，接受d3时算法一起commit三个draft，不等于d1/d2各自实测验证通过。若d3拒绝则自d1按顺序补验；d1通过而d2拒绝时保留d1、纠正d2并丢弃d3，因为后续输入已变化。此机制图不能证明零错误或无需恢复。
+
+**选图建议：** 用虚线表示尚未进行的验证，颜色区分pending/committed，画全accept与reject转移，还原从首个待提交状态重放而非只修末尾。
+
+</details>
+
+### F8：同四步不同阶段的验证预算/固定配额对比
+
+[![四步risk、Phase1二检查超预算三检查满足、Phase2固定两检查加adjacent skips惩罚](../gallery/assets/arxiv-2026-mobidraft-F8-276403d089b935f8.png)](../gallery/papers/arxiv-2026-mobidraft.md#f8)
+
+*样本外原图 · MobiDraft · 物理 p5 · CC0 1.0 · [署名与裁切](../gallery/papers/arxiv-2026-mobidraft.md#f8) · [原文](https://arxiv.org/pdf/2612.32061v1#page=5)*
+
+**先看图：** Phase1和Phase2都在做固定两次检查吗？为什么Phase2选2、4，而不是1、4？
+
+<details><summary>核对答案与画法</summary>
+
+§III-B1：两阶段最后ordinary step必查，最多连续skip两步。Phase1最小有效检查数，使未查步的估计拒绝风险和≤ρ×普通步数，二检查最佳仍超预算故用三。Phase2固定quota=2，在可行集合最大化所查风险总和减相邻skip风险乘积；2/4使1/3分开，避免连续跳两高风险步。风险是基于校准log acceptance和请求draw估计；恢复及重访不计first-visit budget，例图不是统计性能数据。
+
+**选图建议：** 同一输入在上下分面展示不同约束与目标，定量指标若来自实测另列，不把illustrative score当拒绝率观测；验证/跳过及强制条件统一编码。
+
+</details>
+
+### F9：三种去噪执行调度的NPU/GPU泳道对照
+
+[![A直接cached sampling，B NPU-only speculation，C GPU–NPU speculation，V3/T4/V7，橙虚线lookahead](../gallery/assets/arxiv-2026-mobidraft-F9-c28e41bc72e4d3a1.png)](../gallery/papers/arxiv-2026-mobidraft.md#f9)
+
+*样本外原图 · MobiDraft · 物理 p7 · CC0 1.0 · [署名与裁切](../gallery/papers/arxiv-2026-mobidraft.md#f9) · [原文](https://arxiv.org/pdf/2612.32061v1#page=7)*
+
+**先看图：** B和C是否通过改变验证mask获得差异？如果D4被拒绝，C中哪些draft不可复用？
+
+<details><summary>核对答案与画法</summary>
+
+§III-C1/F9：A逐步cached sampling，B/C同Phase2 first-visit mask及恢复规则，T4后下次V7（F6另例V6，不能按位置误配）。C让D3与V3读同x3并行；T4基于已提交x4运行时D5–D7用当前draft d4及hidden state预草拟，d4接受才复用，拒绝则丢弃后续，T4预测可纠正d4并保留cache。横向bar用代表性graph time的统一比例帮助理解critical path，不是一次完整trace或平均去噪时间实验。
+
+**选图建议：** 同一逻辑输入及mask用泳道对照，仅改变调度设备；注明条宽是示意/代表值或实测，标依赖数据、pending状态、资源idle与CPU决策点。
+
+</details>
+
+### F10：共享DRAM与隐藏状态跨处理器格式转换时序
+
+[![NPU D4→T4，Q16 hidden状态shared DRAM，GPU dequantize FP16→D5，CPU verify d4](../gallery/assets/arxiv-2026-mobidraft-F10-9f3ba4485f5b6e5d.png)](../gallery/papers/arxiv-2026-mobidraft.md#f10)
+
+*样本外原图 · MobiDraft · 物理 p7 · CC0 1.0 · [署名与裁切](../gallery/papers/arxiv-2026-mobidraft.md#f10) · [原文](https://arxiv.org/pdf/2612.32061v1#page=7)*
+
+**先看图：** 共享DRAM是否让后续GPU draft立即启动？转换和验证必须串行吗？
+
+<details><summary>核对答案与画法</summary>
+
+§III-C2：D4输出Q16 hidden存共享DRAM，D5还需draft d4；GPU提前准备，kernel直接读shared buffer反量化写FP16输入，减少CPU readback。T4执行期间可准备/运行D5，但d4尚待接受；CPU verify后方决定保留后续draft，失败则弃用。转换仍有时间/同步依赖，GPU→NPU时还需GPU重新量化Q16，图只画NPU→GPU方向。条宽示意而非实测时间比例。
+
+**选图建议：** 跨设备handoff时序用泳道加单独共享buffer，标格式、读写方向、等待条件和可重叠工作；零CPU读回不等于无转换成本。
+
+</details>

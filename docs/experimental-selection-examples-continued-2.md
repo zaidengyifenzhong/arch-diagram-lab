@@ -68,3 +68,13 @@
 | HEPscore F4：Bland–Altman均值—差值图 | 比较两测量方法是否一致时用均值—差值图与恒等线散点配对，明确差值符号、单位和界限计算，显示超界点而非只报相关。 | [HEPscore F4](experimental-hpc-energy.md#hepscore-f4) |
 | HEPscore F5：按负载的整机/组件能量比 | 比率柱用1标等量参考，明确以哪种方法为分母，同时解释误差棒及重复次数；显示例外而非强行统一因子。 | [HEPscore F5](experimental-hpc-energy.md#hepscore-f5) |
 | HEPscore F6：重复测量的冷态首轮与差值轨迹 | 重复实验保留序号、首轮状态、两方法差值与相同单位；必要时把冷/热阶段分区而不是把时间序列图当独立样本。 | [HEPscore F6](experimental-hpc-energy.md#hepscore-f6) |
+| MobiDraft F1：FREE机制为何增加移动SoC去噪耗时 | motivation可用一个机制反例与同配置端到端分解配对，图中用红虚线标浪费路径；计数、占比与时间单位单列，不把示意图当计时记录。 | [MobiDraft F1](experimental-inference-serving-continued.md#mobidraft-f1) |
+| MobiDraft F2：两种步数的首次草稿接受率曲线 | 对不同长度轨迹用归一进度便于形状对照，标实际步数、窗口和散点；分段拟合与策略边界要用不同标注，保留尾部变化。 | [MobiDraft F2](experimental-inference-serving-continued.md#mobidraft-f2) |
+| MobiDraft F3：估计DDPM方案与实机prediction head步耗时 | 用同单位时序曲线比较两方案，但给估计和实测不同线型/图例，明确统计区间，策略切换需另有可复查规则。 | [MobiDraft F3](experimental-inference-serving-continued.md#mobidraft-f3) |
+| MobiDraft F4：复用残差的block pair×缓存年龄误差热力图 | 二维敏感度用共享色标、多固定阶段面板清晰展示非均匀误差，必须标每格控制变量、对数单位及是否单项干预，别以颜色推断速度。 | [MobiDraft F4](experimental-inference-serving-continued.md#mobidraft-f4) |
+| MobiDraft F11：两代移动SoC×去噪步数×执行设备耗时 | 多因素比较用分面+重复一致图例，特殊CFG以星标并解释；时间轴明确开始结束与是否含前后处理。 | [MobiDraft F11](experimental-inference-serving-continued.md#mobidraft-f11) |
+| MobiDraft F12：512²两种步数跨框架绝对耗时 | 跨框架与跨硬件并列时分组标端，优先报告同device同输入的speedup，注明配置变化和不同y轴；把绝对时间与归一化图分开。 | [MobiDraft F12](experimental-inference-serving-continued.md#mobidraft-f12) |
+| MobiDraft F13：四项生成质量指标的配置匹配点图 | 同配置点图加匹配baseline短标，箭头标指标方向，非共享纵轴；说明样本/设备/量化条件，并另列置信区间或等效检验才谈统计等效。 | [MobiDraft F13](experimental-inference-serving-continued.md#mobidraft-f13) |
+| MobiDraft F15：验证调用构成与被跳过草稿的拒绝比例 | 机制调用量用归一堆叠说明总量来源，选择策略用同quota匹配的条件拒绝率对比；图注明确a/b样本、分母和是否计重访，不能跨图直接相除。 | [MobiDraft F15](experimental-inference-serving-continued.md#mobidraft-f15) |
+| MobiDraft F16：同配置NPU-only归一化的两级GPU并行收益 | 消融显示逐项加入策略后的同条件归一化，旁标真实数值及百分比降幅；截轴明确并避免用柱长比夸大收益。 | [MobiDraft F16](experimental-inference-serving-continued.md#mobidraft-f16) |
+| MobiDraft F17：额定适配器功率乘时长的能量估算 | 估算值用“Est.”和公式/功率假设，不将其与电表或计数器实测能量混用；若结论要求能效，补实测功率积分、同步边界和匹配输入。 | [MobiDraft F17](experimental-inference-serving-continued.md#mobidraft-f17) |
