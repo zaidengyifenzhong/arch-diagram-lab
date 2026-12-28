@@ -169,3 +169,5 @@
 | DAMA F9：八核异构任务混合下所需slack扫描 | 重画同一参数扫描用于不同负载组合时，保留配置与背景负载差异、分母及范围；以各自达到目标的参数作解释，不把不同S的缩放系数当相同绝对裕量。 | [DAMA F9](experimental-memory-arbitration.md#dama-f9) |
 | DAMA F10：目标平均延迟∆的增量扫描与仲裁器对比 | 把优化目标的代价和效果分别表达；明确横轴参数增长比例与性能增长比例，标出基线，另给延迟界如何随参数改变的公式。 | [DAMA F10](experimental-memory-arbitration.md#dama-f10) |
 | DAMA F11：八核混合负载下Duetto的∆扫描 | 当两套机制扫的是不同控制参数，就分开作图并说明未运行的组合，给出相同目标下的实际资源/延迟代价与系统模型限制。 | [DAMA F11](experimental-memory-arbitration.md#dama-f11) |
+| DAAT-MCS F2：读写干扰下响应分布与PMU归一化证据 | 将绝对分布与同一基线的多指标分解并列，清晰保留单位、断轴和不同负载；当多个观测指标共变或反向变化时，画图能支持排除单一解释，而不是证明唯一物理因果。 | [DAAT-MCS F2](experimental-memory-arbitration.md#daat-mcs-f2) |
+| DAAT-MCS F4：checkpoint采集率与测量开销的局部放大 | 开销曲线用对数采样率覆盖量级，用连接线说明同一数据的局部放大，保留样本点与趋势线；注明单操作与整个测量流程的边界。 | [DAAT-MCS F4](experimental-memory-arbitration.md#daat-mcs-f4) |

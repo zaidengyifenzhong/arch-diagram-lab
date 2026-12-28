@@ -117,3 +117,41 @@
 **数据 → 画法：** 当两套机制扫的是不同控制参数，就分开作图并说明未运行的组合，给出相同目标下的实际资源/延迟代价与系统模型限制。
 
 </details>
+
+<a id="daat-mcs-f2"></a>
+## 原图卡：DAAT-MCS F2：读写干扰下响应分布与PMU归一化证据
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两行写密集/读密集共运行负载，左1000次响应时间分布，右六指标归一化条形及断轴](../experimental/assets/ecrts-2026-daat-mcs-F2.png)](../experimental/assets/ecrts-2026-daat-mcs-F2.png)
+
+**F2，物理 p5，ECRTS 2026, LIPIcs 375, article 18, pp. 18:1–18:26, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2026-daat-mcs.md#daat-mcs-f2) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf#page=5)。
+
+**先看图：** 左图纵轴频数，右图所有指标以什么为1？为什么写干扰75%分配给受害VM时refill更少却更慢？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.2/F2：Bao双VM实机，受害susan-c small，另VM为LLC大小读/写stress；solo、无着色interf、受害VM分得25/50/75% LLC colors三个分配。左侧绝对ms及出现次数，右侧相对solo的PMU和响应统计（图中WCET为这1000次评估的最大/最坏观测，不是形式证明的普适上界），右轴还含断轴，两行断轴范围不同。写干扰75%分配时refill比interf少66.94%而平均延迟更高11.36%，bus_cycles增15.85%、stall_sb_full增3.69×（正文相对interf）。这些是与广义内存子系统压力相符的观测，PMU不能唯一定位cache controller/interconnect/DRAM中的确切瓶颈。
+
+**数据 → 画法：** 将绝对分布与同一基线的多指标分解并列，清晰保留单位、断轴和不同负载；当多个观测指标共变或反向变化时，画图能支持排除单一解释，而不是证明唯一物理因果。
+
+</details>
+
+<a id="daat-mcs-f4"></a>
+## 原图卡：DAAT-MCS F4：checkpoint采集率与测量开销的局部放大
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![100–100k events/s横轴对数，测量点/趋势线与低频区域放大](../experimental/assets/ecrts-2026-daat-mcs-F4.png)](../experimental/assets/ecrts-2026-daat-mcs-F4.png)
+
+**F4，物理 p14，ECRTS 2026, LIPIcs 375, article 18, pp. 18:1–18:26, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2026-daat-mcs.md#daat-mcs-f4) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf#page=14)。
+
+**先看图：** 左图与右图是两次实验吗？100k采样每秒对应多长事件间隔，为什么局部放大有价值？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2/F4：单核重复checkpoint microbenchmark，X轴事件率100–100k/s，Y轴百分比开销，红趋势和蓝实测点。右图放大低于10k/s区域，不是独立实验；文中10k/s以内开销≤1%，采样粒度约0.1ms，更高频开销明显增加。该结果用于选择论文的测量采集策略，不证明任意workload下同步、导出与测量线程的端到端总开销也≤1%。
+
+**数据 → 画法：** 开销曲线用对数采样率覆盖量级，用连接线说明同一数据的局部放大，保留样本点与趋势线；注明单操作与整个测量流程的边界。
+
+</details>

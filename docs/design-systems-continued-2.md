@@ -1140,3 +1140,40 @@ F2 把程序与架构参数分别映射到每个资源的解析性能特征，�
 **选图建议：** 映射图同时标明操作数维度、分组宽度、局部积累状态及最终归约；不要用箭头长度或循环框数表示流水线延迟；实测周期须另图。
 
 </details>
+
+<a id="case-daat-mcs"></a>
+## 216. DAAT-MCS：共享LLC抽象、地址映射、同步测量与配置选择
+
+F1 从四核共享LLC下钻到set/way与物理地址的字段关系；F2 用实机响应时间分布和PMU计数说明缓存着色无法独立消除所有内存子系统干扰；F3 展示hypervisor如何采集可比较的每核checkpoint记录。F4单独测量采集代价，F5–F7从数据分布到逐配置筛选，说明自动调参结果的边界。
+
+### F1：共享末级缓存和物理地址set/way映射
+
+[![左四核私有L1与共享LLC/主存，右两路组相联缓存与主存块，下方7位地址分段](../gallery/assets/ecrts-2026-daat-mcs-F1-9d8fc2da495156ed.png)](../gallery/papers/ecrts-2026-daat-mcs.md#f1)
+
+*样本外原图 · DAAT-MCS · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2026-daat-mcs.md#f1) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf#page=4)*
+
+**先看图：** 左边四核是硬件层级，右边是什么？能否根据图中7bit地址、4sets和2ways直接推算后续实机缓存大小？
+
+<details><summary>核对答案与画法</summary>
+
+§2.1/F1：左是核、私有L1与共享LLC/主存的物理层次；右侧放大toy cache，4 sets×2 ways，地址按tag、index、offset划分，主存不同块映射相应set。页着色利用物理页号和set-index重叠来限制可达sets。本文实际评估是§5.1 Cortex-A53四核、私有L1、共享1MiB L2作为LLC，采用8色配置以免切分L1；图中的7位地址及4组只是教学简化，不是板上真实容量。
+
+**选图建议：** 从系统边界放大共享部件时保持图例、映射箭头与字段语义；用正文补充真实平台规格及toy示例的区别，避免把示意大小当容量。
+
+</details>
+
+### F3：Hypervisor checkpoint同步、异步记录与导出时序
+
+[![master profiler与两个workload VM时间线、五处编号、控制和checkpoint记录](../gallery/assets/ecrts-2026-daat-mcs-F3-4cff63803231d4b7.png)](../gallery/papers/ecrts-2026-daat-mcs.md#f3)
+
+*样本外原图 · DAAT-MCS · 物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2026-daat-mcs.md#f3) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf#page=8)*
+
+**先看图：** 为何master先于其他CPU启动？标号4和5都写Profiling Session End，是同一个动作吗？记录数量能等同各VM吞吐率吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3/F3：1 profiler启动就绪后其他核启动，2 每个VM就绪hypercall，3 全部参与VM过同步屏障才开始；guest在开发者选择的事件发checkpoint，master异步向每核独立buffer记录；4 由指定VM发PROFILE_STOP结束，5 导出至host（原图4与5标题相同，依图注与正文区分）。评估用高关键VM固定工作量结束而非固定时间，非关键VM checkpoint数是该窗口内完成的工作，不等于独立每秒吞吐。专用profiler核仅为采集期间部署选择，不是最终系统必需。
+
+**选图建议：** 为测量工作流画角色泳道、启动屏障、记录事件、停止条件及导出边界；编号对应正文，若窗口依赖关键任务耗时，不能把采集计数默认为速率。
+
+</details>

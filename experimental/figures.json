@@ -22115,6 +22115,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.3/F11 setup2仅比较Duetto PF开关和FCFS/RR；文中∆增加75%可达最优性能。DAMA在setup2对应的是F9的S扫描，并非同一张图的∆扫描，作者因小S已经足够而未重复∆实验。作者也指出其模拟器内存模型未bank化，因此不能发挥原Duetto所用bank并行的性能；不应把当前环境比较外推到所有控制器。"
+    },
+    {
+      "id": "ecrts-2026-daat-mcs-f2",
+      "source_id": "ecrts-2026-daat-mcs",
+      "figure": "F2",
+      "physical_page": 5,
+      "asset": "assets/ecrts-2026-daat-mcs-F2.png",
+      "sha256": "6dfca95bba010e159393b027f5420b5e1f3ff5aef546681a5300a6760f5ccf19",
+      "width": 2412,
+      "height": 1056,
+      "crop_box_pdf_points": [
+        88,
+        96,
+        490,
+        272
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.2/F2：Bao双VM实机，受害susan-c small，另VM为LLC大小读/写stress；solo、无着色interf、受害VM分得25/50/75% LLC colors三个分配。左侧绝对ms及出现次数，右侧相对solo的PMU和响应统计（图中WCET为这1000次评估的最大/最坏观测，不是形式证明的普适上界），右轴还含断轴，两行断轴范围不同。写干扰75%分配时refill比interf少66.94%而平均延迟更高11.36%，bus_cycles增15.85%、stall_sb_full增3.69×（正文相对interf）。这些是与广义内存子系统压力相符的观测，PMU不能唯一定位cache controller/interconnect/DRAM中的确切瓶颈。"
+    },
+    {
+      "id": "ecrts-2026-daat-mcs-f4",
+      "source_id": "ecrts-2026-daat-mcs",
+      "figure": "F4",
+      "physical_page": 14,
+      "asset": "assets/ecrts-2026-daat-mcs-F4.png",
+      "sha256": "2cd3378ab50901c9f00e45de0525f6c5f6f06412febbde180390c8433ae5f89f",
+      "width": 2010,
+      "height": 630,
+      "crop_box_pdf_points": [
+        139,
+        197,
+        474,
+        302
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2/F4：单核重复checkpoint microbenchmark，X轴事件率100–100k/s，Y轴百分比开销，红趋势和蓝实测点。右图放大低于10k/s区域，不是独立实验；文中10k/s以内开销≤1%，采样粒度约0.1ms，更高频开销明显增加。该结果用于选择论文的测量采集策略，不证明任意workload下同步、导出与测量线程的端到端总开销也≤1%。"
     }
   ],
   "sources": {
@@ -25707,6 +25745,23 @@
       "bytes": 1356959,
       "sha256": "b37bea311d6c1565fb38dfe7603dfb758d201af973d4e26f93086bc6a9073f5c",
       "license_evidence": "Publisher PDF physical p1 explicitly states CC BY 4.0; F4/F5 complete figures and their captions, §5.1 inspected, no separate third-party attribution.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ecrts-2026-daat-mcs": {
+      "title": "DAAT-MCS: A Framework to Deploy, Analyse, and Auto-Tune Interference Mitigation Techniques in Mixed-Criticality Systems",
+      "authors": [
+        "Diogo Costa",
+        "Sandro Pinto"
+      ],
+      "version": "ECRTS 2026, LIPIcs 375, article 18, pp. 18:1–18:26, publisher PDF",
+      "doi": "10.4230/LIPIcs.ECRTS.2026.18",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf",
+      "bytes": 4134390,
+      "sha256": "5496a5d9ef9b12ab0740e22541374608ccea6af9e6e8138b9a88f1eccff25f6f",
+      "license_evidence": "Publisher PDF physical p1 explicitly states CC BY 4.0; F2/F4 complete figures, captions and relevant text reviewed; no separate third-party attribution.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,

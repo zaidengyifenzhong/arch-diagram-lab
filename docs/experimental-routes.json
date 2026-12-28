@@ -1287,6 +1287,8 @@
   "dama-f9": "docs/experimental-memory-arbitration.md#dama-f9",
   "dama-f10": "docs/experimental-memory-arbitration.md#dama-f10",
   "dama-f11": "docs/experimental-memory-arbitration.md#dama-f11",
+  "daat-mcs-f2": "docs/experimental-memory-arbitration.md#daat-mcs-f2",
+  "daat-mcs-f4": "docs/experimental-memory-arbitration.md#daat-mcs-f4",
   "source-only-cases": "docs/experimental-sources.md#source-only-cases",
   "仅链接原文的七类练习": "docs/experimental-sources.md#仅链接原文的七类练习",
   "baseline": "docs/experimental-sources.md#baseline",

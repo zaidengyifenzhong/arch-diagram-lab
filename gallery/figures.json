@@ -16174,6 +16174,54 @@
       "alt_text": "Ci随目标时延和完成事件变化，HP/RT模式分段及上限、切换虚线",
       "source_note": "§3.4/F3：作者设∆=3、S=4、B=3。Ci由S初始化，有未完成LTC请求时按cycle递减，完成请求时增加∆且封顶S；第三个请求t=6到达但直到t=11才成为最老。t=8耗尽切换RT，t=13完成后Ci>0切回HP。负值是已消耗的裕量，不是负请求延迟。该数值折线是作者演示例，而非gem5轨迹；多请求者任一Ci≤0触发RT，全部>0才回HP。",
       "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F3 为定义、双仲裁硬件抽象及控制例子，F4–F11 为gem5实验结果。F3虽是数值折线图，正文§3.4明确为说明性例子，不归实验轨。"
+    },
+    {
+      "id": "ecrts-2026-daat-mcs-F1-9d8fc2da495156ed",
+      "asset": "assets/ecrts-2026-daat-mcs-F1-9d8fc2da495156ed.png",
+      "paper_id": "ecrts-2026-daat-mcs",
+      "paper_short": "DAAT-MCS",
+      "paper_title": "DAAT-MCS: A Framework to Deploy, Analyse, and Auto-Tune Interference Mitigation Techniques in Mixed-Criticality Systems",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "共享末级缓存和物理地址set/way映射",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 2172,
+      "height": 684,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf#page=4",
+      "source_version": "ECRTS 2026, LIPIcs 375, article 18, pp. 18:1–18:26, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Diogo Costa、Sandro Pinto. DAAT-MCS: A Framework to Deploy, Analyse, and Auto-Tune Interference Mitigation Techniques in Mixed-Criticality Systems. ECRTS 2026, LIPIcs 375, article 18, pp. 18:1–18:26, publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2026.18. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf#page=1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "左四核私有L1与共享LLC/主存，右两路组相联缓存与主存块，下方7位地址分段",
+      "source_note": "§2.1/F1：左是核、私有L1与共享LLC/主存的物理层次；右侧放大toy cache，4 sets×2 ways，地址按tag、index、offset划分，主存不同块映射相应set。页着色利用物理页号和set-index重叠来限制可达sets。本文实际评估是§5.1 Cortex-A53四核、私有L1、共享1MiB L2作为LLC，采用8色配置以免切分L1；图中的7位地址及4组只是教学简化，不是板上真实容量。",
+      "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1、F3为目标硬件/地址映射抽象及测量工作流示意；F2、F4–F7为实机实验或由测量数据推导的决策可视化。F7虽是路径/决策图，来自特定测量案例，归实验轨，不作通用算法流程图。"
+    },
+    {
+      "id": "ecrts-2026-daat-mcs-F3-4cff63803231d4b7",
+      "asset": "assets/ecrts-2026-daat-mcs-F3-4cff63803231d4b7.png",
+      "paper_id": "ecrts-2026-daat-mcs",
+      "paper_short": "DAAT-MCS",
+      "paper_title": "DAAT-MCS: A Framework to Deploy, Analyse, and Auto-Tune Interference Mitigation Techniques in Mixed-Criticality Systems",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "Hypervisor checkpoint同步、异步记录与导出时序",
+      "category": "非实验图",
+      "pdf_page": 8,
+      "width": 2172,
+      "height": 690,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf#page=8",
+      "source_version": "ECRTS 2026, LIPIcs 375, article 18, pp. 18:1–18:26, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Diogo Costa、Sandro Pinto. DAAT-MCS: A Framework to Deploy, Analyse, and Auto-Tune Interference Mitigation Techniques in Mixed-Criticality Systems. ECRTS 2026, LIPIcs 375, article 18, pp. 18:1–18:26, publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2026.18. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf#page=1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "master profiler与两个workload VM时间线、五处编号、控制和checkpoint记录",
+      "source_note": "§3/F3：1 profiler启动就绪后其他核启动，2 每个VM就绪hypercall，3 全部参与VM过同步屏障才开始；guest在开发者选择的事件发checkpoint，master异步向每核独立buffer记录；4 由指定VM发PROFILE_STOP结束，5 导出至host（原图4与5标题相同，依图注与正文区分）。评估用高关键VM固定工作量结束而非固定时间，非关键VM checkpoint数是该窗口内完成的工作，不等于独立每秒吞吐。专用profiler核仅为采集期间部署选择，不是最终系统必需。",
+      "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1、F3为目标硬件/地址映射抽象及测量工作流示意；F2、F4–F7为实机实验或由测量数据推导的决策可视化。F7虽是路径/决策图，来自特定测量案例，归实验轨，不作通用算法流程图。"
     }
   ],
   "paper_objects": [
@@ -17121,6 +17169,11 @@
       "paper_id": "ecrts-2025-dama",
       "object_group": "缓存、地址转换与DRAM系统",
       "specific_object": "共享内存资源的双仲裁机制与可预测预取"
+    },
+    {
+      "paper_id": "ecrts-2026-daat-mcs",
+      "object_group": "缓存、地址转换与DRAM系统",
+      "specific_object": "共享LLC物理页着色、Hypervisor测量与干扰配置选择"
     }
   ],
   "reading_guides": [
@@ -23913,7 +23966,31 @@
           "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=9"
         }
       ]
+    },
+    {
+      "paper_id": "ecrts-2026-daat-mcs",
+      "primary_object": "缓存、地址转换与DRAM系统",
+      "specific_object": "共享LLC物理页着色、Hypervisor测量与干扰配置选择",
+      "conditional_design_advice": "分层硬件图应展示多个核、私有/共享资源及地址映射；如果论文后续研究共享资源干扰，则另画实验观测和采集流程，说明哪些争用点可以直接测量，哪些只能由事件相关性推断。",
+      "this_paper_figure_sequence": "F1 硬件层级与地址映射 → F2 分布及PMU干扰证据 → F3 checkpoint测量控制路径 → F4 采集开销 → F5/F6 按候选配置与容差读结果 → F7 具体测量场景的配置交集。",
+      "source_ambiguity_or_scope": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1、F3为目标硬件/地址映射抽象及测量工作流示意；F2、F4–F7为实机实验或由测量数据推导的决策可视化。F7虽是路径/决策图，来自特定测量案例，归实验轨，不作通用算法流程图。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf#page=4"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            8
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf#page=8"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录189篇论文的700个非实验图示条目（697个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA 共143篇／468条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录190篇论文的702个非实验图示条目（699个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS 共144篇／470条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
