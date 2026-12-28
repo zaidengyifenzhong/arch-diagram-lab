@@ -17446,6 +17446,30 @@
       "alt_text": "三核请求、状态变化、共享存储和核间方向与TDM时隙，沿用F2编号",
       "source_note": "§5.1/F4：同F2初始条件与事件编号，TDM结合MSI。C1读B时C2可同时将B传给C1及共享内存，二者保留S态；C2写A获准后C0当次时隙直接给数据，C2保留M态；后续读A/B命中。模型允许请求获服务后不被另一请求打断，从而例中只剩Larb/Lacc两种延迟；获准前仍有仲裁等待，其他内存层竞争未建模。不是普遍硬件测量或无干扰证明。",
       "paper_notice": "出版PDF物理p1明确CC BY 4.0，©两位作者。F1–F4为作者的背景仲裁示意、构造的跨方案时序、目标系统及新方案时序，F2虽比较文献中的既有机制，但§3明确为本文构造示例；未见第三方原图署名。F5–F13为实验图，另归实验轨。本文假设请求可在图示存储层次内完成，不包含I/O及片外存储等其他干扰。"
+    },
+    {
+      "id": "parma-ditam-2023-adjacent-lstm-F1-5ad3070bed0e94e5",
+      "asset": "assets/parma-ditam-2023-adjacent-lstm-F1-5ad3070bed0e94e5.png",
+      "paper_id": "parma-ditam-2023-adjacent-lstm",
+      "paper_short": "Adjacent LSTM",
+      "paper_title": "Adjacent LSTM-Based Page Scheduling for Hybrid DRAM/NVM Memory Systems",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "访问历史与分支预测的页面放置流程",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 2406,
+      "height": 840,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.7/OASIcs.PARMA-DITAM.2023.7.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.7/OASIcs.PARMA-DITAM.2023.7.pdf#page=4",
+      "source_version": "PARMA-DITAM 2023, OASIcs 107, article 7, exact 12-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Manolis Katsaragakis、Konstantinos Stavrakakis、Dimosthenis Masouros、Lazaros Papadopoulos、Dimitrios Soudris. Adjacent LSTM-Based Page Scheduling for Hybrid DRAM/NVM Memory Systems. PARMA-DITAM 2023, OASIcs 107, article 7, exact 12-page publisher PDF. DOI: https://doi.org/10.4230/OASIcs.PARMA-DITAM.2023.7. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.7/OASIcs.PARMA-DITAM.2023.7.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.7/OASIcs.PARMA-DITAM.2023.7.pdf#page=1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "历史epoch矩阵，Critical Page Selector分到LSTM/history两预测器，预测值汇聚、冷热分组与DRAM/NVM放置",
+      "source_note": "§3/F1：横向历史N个调度epoch（两次放置决策之间），纵向M页；颜色代表访问冷热，选择器用过去误放置损失（写0.75、读0.25加权）及阈值区分预测成本值得投入的critical页与non-critical。前者使用按页LSTM（k=8相似页、历史长度20），后者轻量history；两支输出均为下一epoch访问预测，合并排序后按目标比例t分为hot/cold，决定保留或迁移至DRAM/NVM。关键性和冷热是两种不同判断；“adjacent”表示行为相似的邻居，不保证物理地址相邻。矩形大小与箭头不表示容量、带宽或实测迁移耗时；§3.4假设迁移与计算重叠、开销可忽略，需警惕迁移成本变化。",
+      "paper_notice": "出版PDF物理p1明确CC BY 4.0，©五位作者。F1为作者调度机制图，没有第三方图署名。F2–F5为独立实验图。§4明确实际Xeon+DDR4用于Pintool trace采集，目标DRAM/NVM为轻量级仿真器模型；没有从F1推断真实NVM控制器部署。"
     }
   ],
   "paper_objects": [
@@ -18478,6 +18502,11 @@
       "paper_id": "ecrts-2022-pcc",
       "object_group": "缓存、地址转换与DRAM系统",
       "specific_object": "逻辑统一snooping总线与COTS缓存一致性的可预测集成"
+    },
+    {
+      "paper_id": "parma-ditam-2023-adjacent-lstm",
+      "object_group": "缓存、地址转换与DRAM系统",
+      "specific_object": "异构DRAM/NVM页面放置与冷热预测"
     }
   ],
   "reading_guides": [
@@ -25811,7 +25840,24 @@
           "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.17/LIPIcs.ECRTS.2022.17.pdf#page=11"
         }
       ]
+    },
+    {
+      "paper_id": "parma-ditam-2023-adjacent-lstm",
+      "primary_object": "缓存、地址转换与DRAM系统",
+      "specific_object": "异构DRAM/NVM页面放置与冷热预测",
+      "conditional_design_advice": "内存放置机制可用相同页标识、时间维度和热度颜色串起输入状态、条件分支、预测、排序与目标存储；若研究的是硬件实现，还需要另画目标存储、控制器/互连与数据移动路径，不把算法框图当全系统硬件图。",
+      "this_paper_figure_sequence": "F1访问历史、关键性筛选、条件预测与冷热页归并 → F2 DRAM命中率 → F3预测误差 → F4能耗模型 → F5替换策略对照。",
+      "source_ambiguity_or_scope": "出版PDF物理p1明确CC BY 4.0，©五位作者。F1为作者调度机制图，没有第三方图署名。F2–F5为独立实验图。§4明确实际Xeon+DDR4用于Pintool trace采集，目标DRAM/NVM为轻量级仿真器模型；没有从F1推断真实NVM控制器部署。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.7/OASIcs.PARMA-DITAM.2023.7.pdf#page=4"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录206篇论文的753个非实验图示条目（750个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa、LAMINA、BWMA、GRROF、DUEPCO、PCC 共160篇／521条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录207篇论文的754个非实验图示条目（751个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa、LAMINA、BWMA、GRROF、DUEPCO、PCC、Adjacent LSTM 共161篇／522条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

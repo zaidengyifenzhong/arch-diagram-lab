@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**206篇 / 753个非实验图示条目（750个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**207篇 / 754个非实验图示条目（751个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -1082,3 +1082,8 @@ EDA工具与电路设计表示 · HW/SW协同设计的控制数据流图及跨�
 缓存、地址转换与DRAM系统 · 逻辑统一snooping总线与COTS缓存一致性的可预测集成 · 4张
 
 [![TDM、RR、WRR、HRR四面板，对同一分析核C2显示总线与分配顺序](assets/ecrts-2022-pcc-F1-ae7a095dbcc3df25.png)](papers/ecrts-2022-pcc.md#f1)
+
+## [Adjacent LSTM](papers/parma-ditam-2023-adjacent-lstm.md)
+缓存、地址转换与DRAM系统 · 异构DRAM/NVM页面放置与冷热预测 · 1张
+
+[![历史epoch矩阵，Critical Page Selector分到LSTM/history两预测器，预测值汇聚、冷热分组与DRAM/NVM放置](assets/parma-ditam-2023-adjacent-lstm-F1-5ad3070bed0e94e5.png)](papers/parma-ditam-2023-adjacent-lstm.md#f1)

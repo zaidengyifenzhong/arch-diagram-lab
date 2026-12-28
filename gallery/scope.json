@@ -753,7 +753,8 @@
     "ecrts-2022-pcc-F1-ae7a095dbcc3df25",
     "ecrts-2022-pcc-F2-ac8aef3fbe31d3d0",
     "ecrts-2022-pcc-F3-2b5320789cd8715e",
-    "ecrts-2022-pcc-F4-e07685d91d666ed8"
+    "ecrts-2022-pcc-F4-e07685d91d666ed8",
+    "parma-ditam-2023-adjacent-lstm-F1-5ad3070bed0e94e5"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -792,9 +793,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 206,
-    "entries": 753,
-    "original_figure_entries": 750,
+    "papers": 207,
+    "entries": 754,
+    "original_figure_entries": 751,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -2277,6 +2278,13 @@
         2,
         3,
         4
+      ]
+    },
+    {
+      "paper_id": "parma-ditam-2023-adjacent-lstm",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1
       ]
     }
   ]

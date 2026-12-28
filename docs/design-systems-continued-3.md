@@ -899,3 +899,24 @@ F1先定义基础仲裁时间，F2用三核同样的A/B请求场景暴露既有�
 **选图建议：** 方案图复用基线场景、颜色、事件号及泳道，直接显示哪些等待项被消除；仍需独立实验展示实际界与性能条件。
 
 </details>
+
+<a id="case-adjacent-lstm"></a>
+## 233. Adjacent LSTM：历史访问到异构内存放置的分支与汇合
+
+F1将页面历史、按页选择预测器、预测值归并排序与冷热放置逐步可视化；它是调度算法图，而非目标DRAM/NVM控制器的物理拓扑。F2–F5将预测误差、DRAM命中率、能耗估算与替换策略分开验证。
+
+### F1：访问历史与分支预测的页面放置流程
+
+[![历史epoch矩阵，Critical Page Selector分到LSTM/history两预测器，预测值汇聚、冷热分组与DRAM/NVM放置](../gallery/assets/parma-ditam-2023-adjacent-lstm-F1-5ad3070bed0e94e5.png)](../gallery/papers/parma-ditam-2023-adjacent-lstm.md#f1)
+
+*样本外原图 · Adjacent LSTM · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2023-adjacent-lstm.md#f1) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.7/OASIcs.PARMA-DITAM.2023.7.pdf#page=4)*
+
+**先看图：** 为什么一个页先被分类critical/non-critical，最后仍需再分hot/cold？红色页是否一定进DRAM，图中NVM/DRAM方块大小是否代表容量？
+
+<details><summary>核对答案与画法</summary>
+
+§3/F1：横向历史N个调度epoch（两次放置决策之间），纵向M页；颜色代表访问冷热，选择器用过去误放置损失（写0.75、读0.25加权）及阈值区分预测成本值得投入的critical页与non-critical。前者使用按页LSTM（k=8相似页、历史长度20），后者轻量history；两支输出均为下一epoch访问预测，合并排序后按目标比例t分为hot/cold，决定保留或迁移至DRAM/NVM。关键性和冷热是两种不同判断；“adjacent”表示行为相似的邻居，不保证物理地址相邻。矩形大小与箭头不表示容量、带宽或实测迁移耗时；§3.4假设迁移与计算重叠、开销可忽略，需警惕迁移成本变化。
+
+**选图建议：** 统一页ID及冷热颜色连接历史矩阵和预测结果，强调筛选预测器与选择存储层的不同条件；额外标明控制路径不等于数据搬移路径，区分算法机制图和硬件抽象。
+
+</details>
