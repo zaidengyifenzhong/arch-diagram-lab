@@ -265,3 +265,7 @@
 | BWMA F7：可变面积饼图分解GEMM与非GEMM时间 | 组成图比较需标示各总量；面积不同可表达总规模但扇区角度是各自份额。若目标是精确比较绝对分项，用统一单位堆叠柱和总时间标注更直接。 | [BWMA F7](experimental-memory-arbitration.md#bwma-f7) |
 | BWMA F8：单核内存层级访问与缺失计数（对数轴） | 按层级和访问/缺失分别成组，并为数量级差距选log轴；同时保留总次数与比率分母，避免把访问减少或cache miss减少写成整体速度比。 | [BWMA F8](experimental-memory-arbitration.md#bwma-f8) |
 | BWMA F9：四核的分核访问、缺失统计与共享L2 | 并行系统的计数图明确统计对象是核心、共享缓存或系统；保留不均衡任务角色，不能仅给平均数或把共享统计重复计入各核。 | [BWMA F9](experimental-memory-arbitration.md#bwma-f9) |
+| GRROF F5：单请求观测最坏延迟与理论上界 | 把观测极值和分析上界用明确不同标记编码；断轴要显式，不可把T形上界称为统计误差、无界显示为空而非零。 | [GRROF F5](experimental-memory-arbitration.md#grrof-f5) |
+| GRROF F6：任务总内存时间与分析WCML | 任务级累加和请求级极值需要分图；对数尺度需同时说明界的构造、排除项及测量端点，不把内存延迟界当成程序完整执行时间。 | [GRROF F6](experimental-memory-arbitration.md#grrof-f6) |
+| GRROF F7：随干扰核数与未完成请求数变化的延迟界 | 灵敏度实验一次改变一个明确的结构参数，保留观测与模型界的两种编码，标出不同纵轴尺度；对疑义百分比用原文链接而非推测补值。 | [GRROF F7](experimental-memory-arbitration.md#grrof-f7) |
+| GRROF F8：平均内存带宽归一化与个别反例 | 归一化柱图必须标基准、指标端点及非零轴起点，保留低于基线的工作负载使读者检验平均效果与最坏时间之间的取舍。 | [GRROF F8](experimental-memory-arbitration.md#grrof-f8) |

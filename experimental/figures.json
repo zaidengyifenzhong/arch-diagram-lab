@@ -23948,6 +23948,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.3/F9：四核SA16×16，GEMM并行分工，而非GEMM仅第一核负责，所以Core1承担额外操作；不能由访问分布推断四个核心硬件不同。D-cache及I-cache分别按核展示，末尾L2两组没有逐核标签，§4.1配置是共享L2；不应把共享计数当某一核或将F8单核数乘四作预期；例如I-cache misses的Core1橙柱略高于蓝柱，不能概括每一统计项都降低。纵轴log绝对计数，不能直接比较柱高差或由图单独算延时。F5非GEMM访问反例可解释不同核的负担，但具体原因仍需正文。"
+    },
+    {
+      "id": "ecrts-2023-grrof-f5",
+      "source_id": "ecrts-2023-grrof",
+      "figure": "F5",
+      "physical_page": 20,
+      "asset": "assets/ecrts-2023-grrof-F5.png",
+      "sha256": "549b42c07c7cbc5a51935287a0e20dde2c58712ad29618f289cf0da271716343",
+      "width": 1686,
+      "height": 1074,
+      "crop_box_pdf_points": [
+        165,
+        329,
+        446,
+        508
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1/F5：实色柱是仿真观察到的每请求最大延迟，T形标记是分析上界，不是置信区间或标准差；纵轴在2000以上、6000以下有断轴，不能用柱/T形线的几何长度估计全跨度比值。FRFCFS无重排阈值时理论无界，所以没有有限界标记，不是零。作者报告所测负载最坏观测值相对Split-RROF、Discrete-RR分别下降8×/18.4×；分析上界比另两者紧14.8×/17.5×，两类数字分母不同，不是应用端到端速度比。上界安全性来自§5形式化推导及假设，不是有限观测本身。"
+    },
+    {
+      "id": "ecrts-2023-grrof-f6",
+      "source_id": "ecrts-2023-grrof",
+      "figure": "F6",
+      "physical_page": 21,
+      "asset": "assets/ecrts-2023-grrof-F6.png",
+      "sha256": "c7ba15940d7a96df070cd130852107557f87f1241fa192e5926bc135e49acae5",
+      "width": 1692,
+      "height": 630,
+      "crop_box_pdf_points": [
+        148,
+        172,
+        430,
+        277
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2/F6：实柱为任务观测内存延迟，T形为分析最坏内存处理时间WCML；纵轴写WCET (cycles)，图注及正文明确是内存时间，不能按纵轴标签扩成全程序WCET。分别把L1 hit、LLC hit T1、DRAM miss T4的请求数乘相应延迟界后求和，按本文系统模型省略不在核流水线关键路径的回写，不能泛化到所有微架构。实柱接近因为多数SPEC负载L1命中率高；分析界相对观测在Split-RROF为2–36×、Discrete-RR为4–48×，GRROF不超过1.5×。原文还使用16%的措辞，未明示是相对差还是比率，不转化为精确百分比。对数轴等距代表乘法，内存部分WCML不能直接当作整体任务WCET。"
+    },
+    {
+      "id": "ecrts-2023-grrof-f7",
+      "source_id": "ecrts-2023-grrof",
+      "figure": "F7",
+      "physical_page": 22,
+      "asset": "assets/ecrts-2023-grrof-F7.png",
+      "sha256": "8a1e2d631556cc1ed37c57f62fec34c2580c4af9ccd883afce9fb5016470cd20",
+      "width": 2346,
+      "height": 810,
+      "crop_box_pdf_points": [
+        107,
+        96,
+        498,
+        231
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3/F7：只展示mcf，(a)改变总核数、其余核运行干扰负载；(b)改变每核MSHR Npend上限。实柱是观察值，T标记仍为分析界，两面板纵轴尺度不同。作者证明协调仲裁下最旧请求只受其他每核一个请求的相对干扰，GRROF界随核数线性、对Npend不敏感；不能说所有年轻请求均与MSHR无关。作者关于32核上界“does not exceed 0.6× of the observed WCL”的措辞与上界应不小于观察值及图示关系不清，不套用为0.6×界；保留原文与趋势，避免人为修正。"
+    },
+    {
+      "id": "ecrts-2023-grrof-f8",
+      "source_id": "ecrts-2023-grrof",
+      "figure": "F8",
+      "physical_page": 22,
+      "asset": "assets/ecrts-2023-grrof-F8.png",
+      "sha256": "015956155512106737cf1252687eb94d748aa3e198a765f3b8fea766187f41f5",
+      "width": 1830,
+      "height": 660,
+      "crop_box_pdf_points": [
+        154,
+        272,
+        459,
+        382
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.4/F8：平均任务内存带宽以每个FRFCFS-COTS负载的性能归一化，黄色=1，是无量纲比，绝对GB/s没有给出。正文报告GRROF平均+2.9%；图中libquantum的一组GRROF明显低于1，不能以平均代表全部负载。图从0.5开始，像素柱高比例并非实际归一化倍数；该图检查平均带宽而非F5/F6最坏请求或任务的内存延迟界。"
     }
   ],
   "sources": {
@@ -27918,6 +27994,26 @@
       "bytes": 1370746,
       "sha256": "c55c85ec7d9da824a70711e84e75cb7188fe99b798de00cdf6c64abb5b7ec31a",
       "license_evidence": "Exact publisher PDF physical page 1 explicitly CC BY 4.0, all three authors named. F6–F9 author-generated experimental charts; no separate third-party credits or visible logos.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ecrts-2023-grrof": {
+      "title": "A Tight Holistic Memory Latency Bound Through Coordinated Management of Memory Resources",
+      "authors": [
+        "Shorouk Abdelhalim",
+        "Danesh Germchi",
+        "Mohamed Hossam",
+        "Rodolfo Pellizzoni",
+        "Mohamed Hassan"
+      ],
+      "version": "ECRTS 2023, LIPIcs 262, article 17, exact 25-page publisher PDF",
+      "doi": "10.4230/LIPIcs.ECRTS.2023.17",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf",
+      "bytes": 1568791,
+      "sha256": "95935a4992cb87f077d699ff95d10b8b8bf8d843ccadfcbb6b5f13076ffcc6d9",
+      "license_evidence": "Exact publisher PDF physical page 1 explicit CC BY 4.0; each F5–F8 is author analytical/simulated data chart, no separate third-party credit.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,

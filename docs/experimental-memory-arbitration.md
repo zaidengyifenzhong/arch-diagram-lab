@@ -820,3 +820,79 @@ F1、§5：上图是相对于不做资源分区时执行的减速比，颜色对
 **数据 → 画法：** 并行系统的计数图明确统计对象是核心、共享缓存或系统；保留不均衡任务角色，不能仅给平均数或把共享统计重复计入各核。
 
 </details>
+
+<a id="grrof-f5"></a>
+## 原图卡：GRROF F5：单请求观测最坏延迟与理论上界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SPEC各工作负载四种仲裁器实心柱和T形标记，纵轴断轴WCL cycles](../experimental/assets/ecrts-2023-grrof-F5.png)](../experimental/assets/ecrts-2023-grrof-F5.png)
+
+**F5，物理 p20，ECRTS 2023, LIPIcs 262, article 17, exact 25-page publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2023-grrof.md#grrof-f5) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=20)。
+
+**先看图：** 柱上T形线是不是重复实验的误差条？FRFCFS-COTS没有T形标记意味着其延迟上界为零吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1/F5：实色柱是仿真观察到的每请求最大延迟，T形标记是分析上界，不是置信区间或标准差；纵轴在2000以上、6000以下有断轴，不能用柱/T形线的几何长度估计全跨度比值。FRFCFS无重排阈值时理论无界，所以没有有限界标记，不是零。作者报告所测负载最坏观测值相对Split-RROF、Discrete-RR分别下降8×/18.4×；分析上界比另两者紧14.8×/17.5×，两类数字分母不同，不是应用端到端速度比。上界安全性来自§5形式化推导及假设，不是有限观测本身。
+
+**数据 → 画法：** 把观测极值和分析上界用明确不同标记编码；断轴要显式，不可把T形上界称为统计误差、无界显示为空而非零。
+
+</details>
+
+<a id="grrof-f6"></a>
+## 原图卡：GRROF F6：任务总内存时间与分析WCML
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三种仲裁器的SPEC任务级观测内存延迟柱与分析WCML T形标记，对数纵轴](../experimental/assets/ecrts-2023-grrof-F6.png)](../experimental/assets/ecrts-2023-grrof-F6.png)
+
+**F6，物理 p21，ECRTS 2023, LIPIcs 262, article 17, exact 25-page publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2023-grrof.md#grrof-f6) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=21)。
+
+**先看图：** 三个实色柱接近，为什么作者仍强调预测性改善？T形线表示任务WCET吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2/F6：实柱为任务观测内存延迟，T形为分析最坏内存处理时间WCML；纵轴写WCET (cycles)，图注及正文明确是内存时间，不能按纵轴标签扩成全程序WCET。分别把L1 hit、LLC hit T1、DRAM miss T4的请求数乘相应延迟界后求和，按本文系统模型省略不在核流水线关键路径的回写，不能泛化到所有微架构。实柱接近因为多数SPEC负载L1命中率高；分析界相对观测在Split-RROF为2–36×、Discrete-RR为4–48×，GRROF不超过1.5×。原文还使用16%的措辞，未明示是相对差还是比率，不转化为精确百分比。对数轴等距代表乘法，内存部分WCML不能直接当作整体任务WCET。
+
+**数据 → 画法：** 任务级累加和请求级极值需要分图；对数尺度需同时说明界的构造、排除项及测量端点，不把内存延迟界当成程序完整执行时间。
+
+</details>
+
+<a id="grrof-f7"></a>
+## 原图卡：GRROF F7：随干扰核数与未完成请求数变化的延迟界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![mcf两面板，1/4/8/16/32核及Npend 1/4/8/16扫描，实柱与T形界](../experimental/assets/ecrts-2023-grrof-F7.png)](../experimental/assets/ecrts-2023-grrof-F7.png)
+
+**F7，物理 p22，ECRTS 2023, LIPIcs 262, article 17, exact 25-page publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2023-grrof.md#grrof-f7) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=22)。
+
+**先看图：** (a)和(b)同时改变系统规模了吗？图(b)中GRROF延迟界为何相对平坦？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3/F7：只展示mcf，(a)改变总核数、其余核运行干扰负载；(b)改变每核MSHR Npend上限。实柱是观察值，T标记仍为分析界，两面板纵轴尺度不同。作者证明协调仲裁下最旧请求只受其他每核一个请求的相对干扰，GRROF界随核数线性、对Npend不敏感；不能说所有年轻请求均与MSHR无关。作者关于32核上界“does not exceed 0.6× of the observed WCL”的措辞与上界应不小于观察值及图示关系不清，不套用为0.6×界；保留原文与趋势，避免人为修正。
+
+**数据 → 画法：** 灵敏度实验一次改变一个明确的结构参数，保留观测与模型界的两种编码，标出不同纵轴尺度；对疑义百分比用原文链接而非推测补值。
+
+</details>
+
+<a id="grrof-f8"></a>
+## 原图卡：GRROF F8：平均内存带宽归一化与个别反例
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四核SPEC每负载两种仲裁器归一化任务内存带宽柱图与Average，y轴从0.5起](../experimental/assets/ecrts-2023-grrof-F8.png)](../experimental/assets/ecrts-2023-grrof-F8.png)
+
+**F8，物理 p22，ECRTS 2023, LIPIcs 262, article 17, exact 25-page publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2023-grrof.md#grrof-f8) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=22)。
+
+**先看图：** 黄色基线都是1，能不能把蓝柱1.1解释为1.1 GB/s？平均略好意味着所有工作负载都比COTS好？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.4/F8：平均任务内存带宽以每个FRFCFS-COTS负载的性能归一化，黄色=1，是无量纲比，绝对GB/s没有给出。正文报告GRROF平均+2.9%；图中libquantum的一组GRROF明显低于1，不能以平均代表全部负载。图从0.5开始，像素柱高比例并非实际归一化倍数；该图检查平均带宽而非F5/F6最坏请求或任务的内存延迟界。
+
+**数据 → 画法：** 归一化柱图必须标基准、指标端点及非零轴起点，保留低于基线的工作负载使读者检验平均效果与最坏时间之间的取舍。
+
+</details>
