@@ -591,3 +591,88 @@ F3示意处理器AXI与NVM设备之间的转换边界；F5细化状态机；F7�
 **选图建议：** 扩展式pipeline设计图应复用旧系统边界，对新增层、资源查询和代码交付分别着色，明确控制/数据/结果方向；在文字或实验图上另列已实现、待集成及真实测试范围。
 
 </details>
+
+<a id="case-bwma"></a>
+## 229. BWMA：用同一矩阵贯穿Transformer算子、硬件kernel与分块内存布局
+
+F1先定位Transformer encoder内GEMM和非GEMM操作；F2区分SA阵列与SIMD计算lane；F3把大矩阵计算切成匹配kernel的局部GEMM；F4将逻辑矩阵映射成两种线性地址布局；F5专门展示非GEMM访问的反例与取舍。图示的局部性机制需对读实证缓存访问、miss和时间结果，不能只凭彩色矩阵判定系统收益。
+
+### F1：Transformer编码器与单注意力头算子展开
+
+[![左侧encoder层、右侧单head的Q/K/V投影和GEMM、转置、Softmax；灰填充与虚线框区分计算类型](../gallery/assets/parma-ditam-2024-bwma-F1-959dc9069c7325aa.png)](../gallery/papers/parma-ditam-2024-bwma.md#f1)
+
+*样本外原图 · BWMA · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2024-bwma.md#f1) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=3)*
+
+**先看图：** 灰色GEMM方框的面积是否表示运行时间？右图是不是整个multi-head attention的物理模块？
+
+<details><summary>核对答案与画法</summary>
+
+§2.1/F1：左为单个encoder layer的逻辑操作，右放大单个attention head；三路GEMM对应Q/K/V投影，之后K转置、QK乘积、Softmax及与V相乘。灰底标GEMM，虚线框标非GEMM；大小不表示时间、面积或算力。多头结果还需拼接并经Projection，随后Add/Norm和Feed Forward。F2才抽象GEMM硬件，F6–F9报告实证。
+
+**选图建议：** 用算子着色说明研究关注点，放大热点内部运算依赖，图例应是类别而非成本比例；若要证明热点耗时占比，用实测或仿真分解图。
+
+</details>
+
+### F2：Systolic Array与SIMD的局部GEMM硬件组织
+
+[![左4×4 SA及单个PE输入/权重/累加寄存器，右SIMD并行lane与乘加归约](../gallery/assets/parma-ditam-2024-bwma-F2-27ed190a34b87d5f.png)](../gallery/papers/parma-ditam-2024-bwma.md#f2)
+
+*样本外原图 · BWMA · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2024-bwma.md#f2) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=4)*
+
+**先看图：** 两幅图的蓝色计算阵列共享相同的数据通路吗？kernel size是整个阵列PE总数吗？
+
+<details><summary>核对答案与画法</summary>
+
+§2.2.1/F2：SA在阵列中通过正交方向传播输入和部分输出；权重预载PE，计算每个时钟输入移动、结果累加。右图SIMD用lane并行点积、lane内权重/输入寄存和乘加归约；不是相同的跨PE传播模式。作者将kernel size定义为一行PE数量（SA）或lane相关计算宽度，不是整阵列PE总数。4×4仅结构示例，不能从布局推断频率、面积或吞吐。
+
+**选图建议：** 对两种加速器用同一矩阵语义和颜色，放大PE/lane示意控制与数据流；标出决定tile尺寸的实际计算宽度，性能另图。
+
+</details>
+
+### F3：4×4 tile乘法与对应部分结果
+
+[![A、B、C三矩阵虚线tile划分，红色对应块与黑色行/列元素](../gallery/assets/parma-ditam-2024-bwma-F3-08041c2cd6c4c514.png)](../gallery/papers/parma-ditam-2024-bwma.md#f3)
+
+*样本外原图 · BWMA · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2024-bwma.md#f3) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=5)*
+
+**先看图：** 红色C tile是完整结果还是仅一项部分结果？为什么A选一行、B选一列？
+
+<details><summary>核对答案与画法</summary>
+
+§2.2.2/F3：A、B分别取对应4×4 tile进行局部GEMM，红色C区域只示意该对输入tile贡献；黑色C元素由A黑行与B黑列点积得到部分结果。沿共享归约维度移动tile后，逐元素累加各部分值形成完整C tile；颜色是映射识别而非数值大小、活跃时间或硬件位置。
+
+**选图建议：** 用虚线tile网格和跨矩阵一致的高亮追踪输入/输出，标出部分和及归约方向；累加和时间重叠不能只靠位置推断。
+
+</details>
+
+### F4：RWMA与BWMA的2D矩阵到1D地址布局
+
+[![8×8同一纹理矩阵，4×4 kernel分块；行优先和块优先的连续线性存储](../gallery/assets/parma-ditam-2024-bwma-F4-ce0206994c33fcb9.png)](../gallery/papers/parma-ditam-2024-bwma.md#f4)
+
+*样本外原图 · BWMA · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2024-bwma.md#f4) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=7)*
+
+**先看图：** (c)(d)两条折行示意是两级cache还是同一线性内存序列？分块以后每个tile一定只需一次DRAM请求吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3.1/F4：(a)(b)同一8×8逻辑矩阵，(b)按硬件kernel尺寸分块；(c)(d)把二维矩阵映射至一维数组，长条折行只是展示地址顺序，不是cache层级或物理bank。RWMA的tile跨行离散，BWMA使tile元素连续存储；是否一次请求仍取决于缓存行、总线粒度、对齐、预取与内存系统，图不量化。F5接着显示其他算子并不都受益。
+
+**选图建议：** 用相同纹理/颜色保持元素身份，只改变地址排列，标出实际分块尺寸、线性序列和访问粒度，避免把逻辑连续性画成物理互连接线。
+
+</details>
+
+### F5：Softmax/归一化和转置的非GEMM访问反例
+
+[![两种布局的相同地址条，红圈数字标前8个逻辑访问元素](../gallery/assets/parma-ditam-2024-bwma-F5-63697e99890b1440.png)](../gallery/papers/parma-ditam-2024-bwma.md#f5)
+
+*样本外原图 · BWMA · 物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2024-bwma.md#f5) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=8)*
+
+**先看图：** 为什么BWMA对GEMM有利，但(a)Softmax访问反而离散？红圈1–8是测量周期还是访问顺序？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2/F5：数字为逻辑访问次序；逐行Softmax/Normalization在RWMA连续，BWMA分到两个块位置，增加索引和读写负担；转置读在两布局均非连续，但BWMA邻近元素更集中，图只画读取，正文说明两种布局转置写回均连续。Activation逐元素、不单列读写。相同8个元素的访问序列不是时间度量，非GEMM取舍需比较F7实际仿真时间构成。
+
+**选图建议：** 对优化策略给出有利与不利访问模式，复用原矩阵与线性地址语法，用编号展示顺序而非周期；性能试验验证非热点损失是否抵消热点收益。
+
+</details>

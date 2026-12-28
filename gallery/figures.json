@@ -17014,6 +17014,126 @@
       "alt_text": "QRM CI Scheduler、Pass Runner与Pass DB、FoMaC、QDMI、LAMINA QDMI Device到HPC Resource Scheduler及不同GPU厂商",
       "source_note": "§3.2–3.4/F2：QRM & CI中的Pass Runner做quake方言到IREE/OpenXLA可接受表示的转换；FoMaC查询目标GPU可用容量及调度入口/预计访问时间；LAMINA QDMI设备收取转换后的IR和目标资源信息，设计中负责后端代码生成、提交HPC scheduler并返回结果。其余QDMI Device代表既有量子设备接口。图中双向箭头是接口关系，不是实物NoC、运行周期或实测时间。§4说明当前已实现的是独立Quake2IREE跨方言映射原型，与MQSS完整整合、语义对比等仍是后续目标；没有逐平台的实证图证明所有绿线路径已部署。",
       "paper_notice": "出版社PDF物理p1明确CC BY 4.0；作者列表包含六位作者，版权标注原文为 Marco De Pascale、Mario Hernández Vera、Muhammad Nufail Farooqi、Martin Schulz、Laura Schulz，保留两者差异。F1架构图含多个外部机构/产品logo，未单独核验，仅[原文物理p5](https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.5/OASIcs.PARMA-DITAM.2026.5.pdf#page=5)入口；F2为作者集成设计，未见单独第三方署名，普通文字厂商名称不等于背书。§4明确当前Quake2IREE独立原型，尚未完整集成MQSS，未给端到端性能实证图。"
+    },
+    {
+      "id": "parma-ditam-2024-bwma-F1-959dc9069c7325aa",
+      "asset": "assets/parma-ditam-2024-bwma-F1-959dc9069c7325aa.png",
+      "paper_id": "parma-ditam-2024-bwma",
+      "paper_short": "BWMA",
+      "paper_title": "Accelerator-Driven Data Arrangement to Minimize Transformers Run-Time on Multi-Core Architectures",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "Transformer编码器与单注意力头算子展开",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1428,
+      "height": 888,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=3",
+      "source_version": "PARMA-DITAM 2024, OASIcs 116, article 2, exact 13-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Alireza Amirshahi、Giovanni Ansaloni、David Atienza. Accelerator-Driven Data Arrangement to Minimize Transformers Run-Time on Multi-Core Architectures. PARMA-DITAM 2024, OASIcs 116, article 2, exact 13-page publisher PDF. DOI: https://doi.org/10.4230/OASIcs.PARMA-DITAM.2024.2. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "左侧encoder层、右侧单head的Q/K/V投影和GEMM、转置、Softmax；灰填充与虚线框区分计算类型",
+      "source_note": "§2.1/F1：左为单个encoder layer的逻辑操作，右放大单个attention head；三路GEMM对应Q/K/V投影，之后K转置、QK乘积、Softmax及与V相乘。灰底标GEMM，虚线框标非GEMM；大小不表示时间、面积或算力。多头结果还需拼接并经Projection，随后Add/Norm和Feed Forward。F2才抽象GEMM硬件，F6–F9报告实证。",
+      "paper_notice": "出版社PDF物理p1明确 CC BY 4.0，©三位作者。F1–F5为算法、硬件与地址布局机制图，图注未见单独第三方署名；F6–F9为gem5-X/TiC-SAT仿真结果，实验图另列。未运行模拟器、未验证芯片。"
+    },
+    {
+      "id": "parma-ditam-2024-bwma-F2-27ed190a34b87d5f",
+      "asset": "assets/parma-ditam-2024-bwma-F2-27ed190a34b87d5f.png",
+      "paper_id": "parma-ditam-2024-bwma",
+      "paper_short": "BWMA",
+      "paper_title": "Accelerator-Driven Data Arrangement to Minimize Transformers Run-Time on Multi-Core Architectures",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "Systolic Array与SIMD的局部GEMM硬件组织",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 2364,
+      "height": 738,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=4",
+      "source_version": "PARMA-DITAM 2024, OASIcs 116, article 2, exact 13-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Alireza Amirshahi、Giovanni Ansaloni、David Atienza. Accelerator-Driven Data Arrangement to Minimize Transformers Run-Time on Multi-Core Architectures. PARMA-DITAM 2024, OASIcs 116, article 2, exact 13-page publisher PDF. DOI: https://doi.org/10.4230/OASIcs.PARMA-DITAM.2024.2. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "左4×4 SA及单个PE输入/权重/累加寄存器，右SIMD并行lane与乘加归约",
+      "source_note": "§2.2.1/F2：SA在阵列中通过正交方向传播输入和部分输出；权重预载PE，计算每个时钟输入移动、结果累加。右图SIMD用lane并行点积、lane内权重/输入寄存和乘加归约；不是相同的跨PE传播模式。作者将kernel size定义为一行PE数量（SA）或lane相关计算宽度，不是整阵列PE总数。4×4仅结构示例，不能从布局推断频率、面积或吞吐。",
+      "paper_notice": "出版社PDF物理p1明确 CC BY 4.0，©三位作者。F1–F5为算法、硬件与地址布局机制图，图注未见单独第三方署名；F6–F9为gem5-X/TiC-SAT仿真结果，实验图另列。未运行模拟器、未验证芯片。"
+    },
+    {
+      "id": "parma-ditam-2024-bwma-F3-08041c2cd6c4c514",
+      "asset": "assets/parma-ditam-2024-bwma-F3-08041c2cd6c4c514.png",
+      "paper_id": "parma-ditam-2024-bwma",
+      "paper_short": "BWMA",
+      "paper_title": "Accelerator-Driven Data Arrangement to Minimize Transformers Run-Time on Multi-Core Architectures",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "4×4 tile乘法与对应部分结果",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1908,
+      "height": 498,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=5",
+      "source_version": "PARMA-DITAM 2024, OASIcs 116, article 2, exact 13-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Alireza Amirshahi、Giovanni Ansaloni、David Atienza. Accelerator-Driven Data Arrangement to Minimize Transformers Run-Time on Multi-Core Architectures. PARMA-DITAM 2024, OASIcs 116, article 2, exact 13-page publisher PDF. DOI: https://doi.org/10.4230/OASIcs.PARMA-DITAM.2024.2. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "A、B、C三矩阵虚线tile划分，红色对应块与黑色行/列元素",
+      "source_note": "§2.2.2/F3：A、B分别取对应4×4 tile进行局部GEMM，红色C区域只示意该对输入tile贡献；黑色C元素由A黑行与B黑列点积得到部分结果。沿共享归约维度移动tile后，逐元素累加各部分值形成完整C tile；颜色是映射识别而非数值大小、活跃时间或硬件位置。",
+      "paper_notice": "出版社PDF物理p1明确 CC BY 4.0，©三位作者。F1–F5为算法、硬件与地址布局机制图，图注未见单独第三方署名；F6–F9为gem5-X/TiC-SAT仿真结果，实验图另列。未运行模拟器、未验证芯片。"
+    },
+    {
+      "id": "parma-ditam-2024-bwma-F4-ce0206994c33fcb9",
+      "asset": "assets/parma-ditam-2024-bwma-F4-ce0206994c33fcb9.png",
+      "paper_id": "parma-ditam-2024-bwma",
+      "paper_short": "BWMA",
+      "paper_title": "Accelerator-Driven Data Arrangement to Minimize Transformers Run-Time on Multi-Core Architectures",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "RWMA与BWMA的2D矩阵到1D地址布局",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 1740,
+      "height": 990,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=7",
+      "source_version": "PARMA-DITAM 2024, OASIcs 116, article 2, exact 13-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Alireza Amirshahi、Giovanni Ansaloni、David Atienza. Accelerator-Driven Data Arrangement to Minimize Transformers Run-Time on Multi-Core Architectures. PARMA-DITAM 2024, OASIcs 116, article 2, exact 13-page publisher PDF. DOI: https://doi.org/10.4230/OASIcs.PARMA-DITAM.2024.2. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "8×8同一纹理矩阵，4×4 kernel分块；行优先和块优先的连续线性存储",
+      "source_note": "§3.1/F4：(a)(b)同一8×8逻辑矩阵，(b)按硬件kernel尺寸分块；(c)(d)把二维矩阵映射至一维数组，长条折行只是展示地址顺序，不是cache层级或物理bank。RWMA的tile跨行离散，BWMA使tile元素连续存储；是否一次请求仍取决于缓存行、总线粒度、对齐、预取与内存系统，图不量化。F5接着显示其他算子并不都受益。",
+      "paper_notice": "出版社PDF物理p1明确 CC BY 4.0，©三位作者。F1–F5为算法、硬件与地址布局机制图，图注未见单独第三方署名；F6–F9为gem5-X/TiC-SAT仿真结果，实验图另列。未运行模拟器、未验证芯片。"
+    },
+    {
+      "id": "parma-ditam-2024-bwma-F5-63697e99890b1440",
+      "asset": "assets/parma-ditam-2024-bwma-F5-63697e99890b1440.png",
+      "paper_id": "parma-ditam-2024-bwma",
+      "paper_short": "BWMA",
+      "paper_title": "Accelerator-Driven Data Arrangement to Minimize Transformers Run-Time on Multi-Core Architectures",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "Softmax/归一化和转置的非GEMM访问反例",
+      "category": "非实验图",
+      "pdf_page": 8,
+      "width": 1956,
+      "height": 1572,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=8",
+      "source_version": "PARMA-DITAM 2024, OASIcs 116, article 2, exact 13-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Alireza Amirshahi、Giovanni Ansaloni、David Atienza. Accelerator-Driven Data Arrangement to Minimize Transformers Run-Time on Multi-Core Architectures. PARMA-DITAM 2024, OASIcs 116, article 2, exact 13-page publisher PDF. DOI: https://doi.org/10.4230/OASIcs.PARMA-DITAM.2024.2. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "两种布局的相同地址条，红圈数字标前8个逻辑访问元素",
+      "source_note": "§3.2/F5：数字为逻辑访问次序；逐行Softmax/Normalization在RWMA连续，BWMA分到两个块位置，增加索引和读写负担；转置读在两布局均非连续，但BWMA邻近元素更集中，图只画读取，正文说明两种布局转置写回均连续。Activation逐元素、不单列读写。相同8个元素的访问序列不是时间度量，非GEMM取舍需比较F7实际仿真时间构成。",
+      "paper_notice": "出版社PDF物理p1明确 CC BY 4.0，©三位作者。F1–F5为算法、硬件与地址布局机制图，图注未见单独第三方署名；F6–F9为gem5-X/TiC-SAT仿真结果，实验图另列。未运行模拟器、未验证芯片。"
     }
   ],
   "paper_objects": [
@@ -18026,6 +18146,11 @@
       "paper_id": "parma-ditam-2026-lamina",
       "object_group": "编译器、语言与中间表示",
       "specific_object": "量子/经典异构编译与资源调度接口、跨MLIR方言转换及GPU仿真后端"
+    },
+    {
+      "paper_id": "parma-ditam-2024-bwma",
+      "object_group": "专用加速器与可重构/存内计算平台",
+      "specific_object": "面向SA/SIMD加速器kernel尺寸的Transformer分块内存布局与访问局部性"
     }
   ],
   "reading_guides": [
@@ -25193,7 +25318,52 @@
           "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.5/OASIcs.PARMA-DITAM.2026.5.pdf#page=9"
         }
       ]
+    },
+    {
+      "paper_id": "parma-ditam-2024-bwma",
+      "primary_object": "专用加速器与可重构/存内计算平台",
+      "specific_object": "面向SA/SIMD加速器kernel尺寸的Transformer分块内存布局与访问局部性",
+      "conditional_design_advice": "数据布局/加速器协同设计论文宜用同一数据索引、图例和kernel尺寸从算子到局部执行再到地址序列逐层展示；加入非主要算子的反例，另用实际访问计数和端到端耗时验证。",
+      "this_paper_figure_sequence": "F1算子组成 → F2两类GEMM硬件 → F3局部tile与部分结果累加 → F4 RWMA/BWMA线性存储 → F5非GEMM访问反例 → F6–F9仿真时间和访问数。",
+      "source_ambiguity_or_scope": "出版社PDF物理p1明确 CC BY 4.0，©三位作者。F1–F5为算法、硬件与地址布局机制图，图注未见单独第三方署名；F6–F9为gem5-X/TiC-SAT仿真结果，实验图另列。未运行模拟器、未验证芯片。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=3"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=4"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=5"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=7"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            8
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=8"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录202篇论文的735个非实验图示条目（732个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa、LAMINA 共156篇／503条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录203篇论文的740个非实验图示条目（737个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa、LAMINA、BWMA 共157篇／508条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

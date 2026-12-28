@@ -735,7 +735,12 @@
     "arxiv-2026-juqcs50-F8-2b31e1325c0b229f",
     "ell-2025-punxa-F1-b223aec43465f590",
     "ell-2025-punxa-F2-b1fb9b001acd81bf",
-    "parma-ditam-2026-lamina-F2-d352e6b0f3a1de61"
+    "parma-ditam-2026-lamina-F2-d352e6b0f3a1de61",
+    "parma-ditam-2024-bwma-F1-959dc9069c7325aa",
+    "parma-ditam-2024-bwma-F2-27ed190a34b87d5f",
+    "parma-ditam-2024-bwma-F3-08041c2cd6c4c514",
+    "parma-ditam-2024-bwma-F4-ce0206994c33fcb9",
+    "parma-ditam-2024-bwma-F5-63697e99890b1440"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -774,9 +779,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 202,
-    "entries": 735,
-    "original_figure_entries": 732,
+    "papers": 203,
+    "entries": 740,
+    "original_figure_entries": 737,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -2217,6 +2222,17 @@
       "fixed_100_sample": false,
       "figure_numbers": [
         2
+      ]
+    },
+    {
+      "paper_id": "parma-ditam-2024-bwma",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5
       ]
     }
   ]

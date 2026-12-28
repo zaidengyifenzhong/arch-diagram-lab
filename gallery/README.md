@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**202篇 / 735个非实验图示条目（732个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**203篇 / 740个非实验图示条目（737个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -1062,3 +1062,8 @@ EDA工具与电路设计表示 · HW/SW协同设计的控制数据流图及跨�
 编译器、语言与中间表示 · 量子/经典异构编译与资源调度接口、跨MLIR方言转换及GPU仿真后端 · 1张
 
 [![QRM CI Scheduler、Pass Runner与Pass DB、FoMaC、QDMI、LAMINA QDMI Device到HPC Resource Scheduler及不同GPU厂商](assets/parma-ditam-2026-lamina-F2-d352e6b0f3a1de61.png)](papers/parma-ditam-2026-lamina.md#f2)
+
+## [BWMA](papers/parma-ditam-2024-bwma.md)
+专用加速器与可重构/存内计算平台 · 面向SA/SIMD加速器kernel尺寸的Transformer分块内存布局与访问局部性 · 5张
+
+[![左侧encoder层、右侧单head的Q/K/V投影和GEMM、转置、Softmax；灰填充与虚线框区分计算类型](assets/parma-ditam-2024-bwma-F1-959dc9069c7325aa.png)](papers/parma-ditam-2024-bwma.md#f1)
