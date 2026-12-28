@@ -20538,6 +20538,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.3/F7：任务计数baseline为1不可评估/12 parity/10 win，MaxKernel 0不可评估/4 parity/19 win；配置计数baseline 1不可评估/58 parity/25 win，MaxKernel 0不可评估/3慢于/25 parity/56 win。MaxKernel三配置低于0.95×（GDN 0.65×、conv1d 0.89/0.94×），但对应任务geomean仍在parity或以上。正确性跨全部配置、性能不同；不是23任务每个等权配置数相同。"
+    },
+    {
+      "id": "arxiv-2026-symbiosys-f9",
+      "source_id": "arxiv-2026-symbiosys",
+      "figure": "F9",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-symbiosys-F9.png",
+      "sha256": "56cc74eb72048a42fc66382d6bc1b5bbdd8c20a9f64f3a047197061b44c88e46",
+      "width": 1422,
+      "height": 1446,
+      "crop_box_pdf_points": [
+        54,
+        65,
+        291,
+        306
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1–4.2/F9：300/600/900请求对应三个负载且任务集不同；三次运行平均，误差条为95%置信区间。900s未完成请求按质量0处理，延迟以≥标出下界，而非实际完成时间。SymbioSys在三组为62/66/64%质量、23/34/57s mean JCT、76/128/212s p95；同组对照才有效。不能把固定不同任务集合的质量变化视作负载唯一影响，也不能以被截尾的≥数值计算精确百分比改善。附录H提供逐项数值；本文未复现。"
+    },
+    {
+      "id": "arxiv-2026-symbiosys-f10",
+      "source_id": "arxiv-2026-symbiosys",
+      "figure": "F10",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-symbiosys-F10.png",
+      "sha256": "9fc51dc3df5623afc3d0c6e36602877550269cd15840f4cbcfbfa7b4304c705d",
+      "width": 1422,
+      "height": 570,
+      "crop_box_pdf_points": [
+        306,
+        206,
+        543,
+        301
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2/F10：相同请求trace，首条到达后90–210s人为使大模型池忙碌，共120s；每15s柱统计适配决策的数量和类型，非请求完成数、token量或延迟。AFlow+HW-Router只能重定向模型调用，SymbioSys还能调整提示、努力、验证和工作流；图无精确数值纵轴刻度，不能读取每柱确切条数，亦不能单从堆叠类别证明性能改善。结合F9同负载质量/JCT、表3模型调用份额与slowdown；表3是另一统计，不能当F10同窗口数据。"
     }
   ],
   "sources": {
@@ -23845,6 +23883,30 @@
       "bytes": 706083,
       "sha256": "38d329ead336a252fec0288f0ad1b65787fab1b45582233e6aa43fe4db962a97",
       "license_evidence": "Exact arXiv 2612.31396v1 abstract declares CC BY 4.0. All seven figures and captions are author-created benchmark schematics, characterization plots or results; no separate third-party figure attribution or license exception identified. F1 compares earlier JAXBench but is an original comparison diagram.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-symbiosys": {
+      "title": "SymbioSys: Co-Adapting Agentic Workflows and LLM Serving Capacity",
+      "authors": [
+        "Yufan Du",
+        "Yuhang Du",
+        "Chengxuan Wang",
+        "Zishen Wan",
+        "Shan Yu",
+        "Xuanfei Ren",
+        "Zifan He",
+        "Zijian Ding",
+        "Blaise Tine",
+        "Jason Cong"
+      ],
+      "version": "arXiv 2612.32668v1",
+      "doi": "10.48550/arXiv.2612.32668",
+      "url": "https://arxiv.org/pdf/2612.32668v1",
+      "bytes": 737847,
+      "sha256": "dc5bf5d7435d05b4c5f3eef9576b59be422272d88fc37a1719b95b65948e7e26",
+      "license_evidence": "Exact arXiv 2612.32668v1 abstract declares CC BY 4.0. F9/F10 are author results plots and captions inspected; no separate third-party attribution or exclusion identified. F1–F8 include platform logos or unverified icon artwork; link to exact source rather than reproduce. A1 is a code/schema example and link-only.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

@@ -86,3 +86,5 @@
 | PallasBench F4：23个内核×10项编程特征规格矩阵 | 二值规格矩阵适合表示对象是否使用机制，在底部列出同一分母的覆盖计数；明确源码判定和不互斥，区别性能热力图。 | [PallasBench F4](experimental-specialized-performance-continued.md#pallasbench-f4) |
 | PallasBench F6：同基准逐工作负载几何均值与逐配置散点 | 成对柱与散点可保留任务汇总及内部异质性；对数比率明确1×和parity带，用独立符号表达不可评估，并区分floor、聚合及设备/端到端时间。 | [PallasBench F6](experimental-specialized-performance-continued.md#pallasbench-f6) |
 | PallasBench F7：按任务和按输入配置的失败/慢速计数 | 用并列堆叠计数展示层次聚合的隐藏失败；标题写23/84不同分母和阈值，不能仅以任务均值代替每配置性能。 | [PallasBench F7](experimental-specialized-performance-continued.md#pallasbench-f7) |
+| SymbioSys F9：多负载质量、平均与尾部JCT及截尾下界 | 多负载系统数据可用行对齐的质量、均值、p95组合图，明确单位、方向、样本集及超时编码，不要把下界画成完整实测点。 | [SymbioSys F9](experimental-inference-serving-continued-2.md#symbiosys-f9) |
+| SymbioSys F10：暂态模型拥塞期间适配决策类型分解 | 受控扰动时间线用共享时间轴与阴影标注干预区间；类型堆叠明确每窗口单位，另给任务性能和对照以评价适配是否有效。 | [SymbioSys F10](experimental-inference-serving-continued-2.md#symbiosys-f10) |

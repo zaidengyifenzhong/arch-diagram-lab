@@ -96,6 +96,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'arxiv-2026-mobidraft': '机器学习训练与推理系统',
     'arxiv-2026-copack-agents': '机器学习训练与推理系统',
     'arxiv-2026-pallasbench': '矩阵与张量计算内核',
+    'arxiv-2026-symbiosys': '机器学习训练与推理系统',
     'arxiv-2026-decompresso': '专用加速器与可重构/存内计算平台',
     'arxiv-2026-amisim': '模拟器与仿真平台',
     'arxiv-2026-sbox': '内存保护与资源隔离构件',
