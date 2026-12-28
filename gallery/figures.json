@@ -15622,6 +15622,78 @@
       "alt_text": "NoC/Link输入输出、寄存器、Dropped packet buffer、MC及OoOBuffer、C2C、NN和彩色复用通路",
       "source_note": "附录§VI-A/F13：六个双向NoC端口，经输入crossbar仲裁向不同路由引擎分发，配置报文可直接送register file。多个引擎在无相同输出冲突时才可同周期发送；MC四级查询（TCAM优先选择、link目标、PE目标）及out-of-order issue buffer见正文说明，后者暂留阻塞输出报文，使其他可发送报文先出，不等同Dropped packet buffer。彩线区分路径，不是周期精确时序，也不能从线数得实际吞吐。",
       "paper_notice": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1–F6/F13为体系结构/机制原图，F7/F8/F9/F11为实验原图；F2是作者带组件标注的芯片布局，非测量照片。F10/F12为混合图或照片，保留原文定位。13张图均已分类：7张非实验原图、4张实验原图、2张原文定位。"
+    },
+    {
+      "id": "arxiv-2026-unseen-delta-F1-4ff15f770a3e05d7",
+      "asset": "assets/arxiv-2026-unseen-delta-F1-4ff15f770a3e05d7.png",
+      "paper_id": "arxiv-2026-unseen-delta",
+      "paper_short": "TDiff",
+      "paper_title": "The Unseen Delta: Characterizing the Compiler Optimization Landscape via Top-Down Differential Analysis",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "简化乱序执行时序与指令依赖对比图",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 2400,
+      "height": 564,
+      "source_url": "https://arxiv.org/pdf/2608.09530v2",
+      "source_page_url": "https://arxiv.org/pdf/2608.09530v2#page=3",
+      "source_version": "arXiv 2608.09530v2",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Zhibo Liu、Huaijin Wang、Shuai Wang. The Unseen Delta: Characterizing the Compiler Optimization Landscape via Top-Down Differential Analysis. arXiv 2608.09530v2. DOI: https://doi.org/10.48550/arXiv.2608.09530. Source: https://arxiv.org/pdf/2608.09530v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2608.09530v2. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "两种编译器生成小循环及红色依赖标注，对应的绿执行灰停顿时序，循环迭代间隔",
+      "source_note": "§1/F1：两段循环（a GCC、b Clang）在(c/d)的简化超标量乱序流水示意中出现不同执行/暂停安排。作者用假设性示例说明两迭代间隔可均为1 cycle，不能将执行长度相加得到稳态吞吐，也未给特定CPU参数、测量配置或周期精确验证。与F4的实际指标定位思路区别；不将示例结论推广到所有依赖/端口压力。",
+      "paper_notice": "精确 CC BY 4.0 arXiv v2，PDF 亦明确 ACM ISSTA 2026 DOI 10.1145/3832164。F1/F4/F13为作者的抽象执行、定位示例和验证工作流，非实验时序/计数实测图；F3编译器图标来源尚未独立确认，F2/F5–F12含引用或实际 benchmark 的代码片段，保留精确原文页定位，不计入复制原图。论文实证结果主要在表中。"
+    },
+    {
+      "id": "arxiv-2026-unseen-delta-F4-bef9a4105cd43fb2",
+      "asset": "assets/arxiv-2026-unseen-delta-F4-bef9a4105cd43fb2.png",
+      "paper_id": "arxiv-2026-unseen-delta",
+      "paper_short": "TDiff",
+      "paper_title": "The Unseen Delta: Characterizing the Compiler Optimization Landscape via Top-Down Differential Analysis",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "层级微架构指标下钻与采样定位示例图",
+      "category": "非实验图",
+      "pdf_page": 9,
+      "width": 1446,
+      "height": 1014,
+      "source_url": "https://arxiv.org/pdf/2608.09530v2",
+      "source_page_url": "https://arxiv.org/pdf/2608.09530v2#page=9",
+      "source_version": "arXiv 2608.09530v2",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Zhibo Liu、Huaijin Wang、Shuai Wang. The Unseen Delta: Characterizing the Compiler Optimization Landscape via Top-Down Differential Analysis. arXiv 2608.09530v2. DOI: https://doi.org/10.48550/arXiv.2608.09530. Source: https://arxiv.org/pdf/2608.09530v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2608.09530v2. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Backend→Memory→L3 Cache层级，示例百分比，L3_CACHE_MISS采样对应代码行及关键指令",
+      "source_note": "§4.1/F4：作者以示例演示GCC与Clang二进制的top-level slot分类，选有差异的backend、memory、L3指标进一步下钻；在对应事件上做硬件采样，通过debug信息定位源码行及汇编片段。比例按层级定义，不是可以重复相加的独立时间分量；事件命中计数也非延迟，图内为illustrative example不应作为实际benchmark结果。总体方法在F3，采样后仍需人工诊断及真实验证。",
+      "paper_notice": "精确 CC BY 4.0 arXiv v2，PDF 亦明确 ACM ISSTA 2026 DOI 10.1145/3832164。F1/F4/F13为作者的抽象执行、定位示例和验证工作流，非实验时序/计数实测图；F3编译器图标来源尚未独立确认，F2/F5–F12含引用或实际 benchmark 的代码片段，保留精确原文页定位，不计入复制原图。论文实证结果主要在表中。"
+    },
+    {
+      "id": "arxiv-2026-unseen-delta-F13-766d2ab20752aad3",
+      "asset": "assets/arxiv-2026-unseen-delta-F13-766d2ab20752aad3.png",
+      "paper_id": "arxiv-2026-unseen-delta",
+      "paper_short": "TDiff",
+      "paper_title": "The Unseen Delta: Characterizing the Compiler Optimization Landscape via Top-Down Differential Analysis",
+      "figure_number": 13,
+      "figure_title": "图 13",
+      "figure_type": "性能差异二进制验证工作流",
+      "category": "非实验图",
+      "pdf_page": 18,
+      "width": 1488,
+      "height": 564,
+      "source_url": "https://arxiv.org/pdf/2608.09530v2",
+      "source_page_url": "https://arxiv.org/pdf/2608.09530v2#page=18",
+      "source_version": "arXiv 2608.09530v2",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 13 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Zhibo Liu、Huaijin Wang、Shuai Wang. The Unseen Delta: Characterizing the Compiler Optimization Landscape via Top-Down Differential Analysis. arXiv 2608.09530v2. DOI: https://doi.org/10.48550/arXiv.2608.09530. Source: https://arxiv.org/pdf/2608.09530v2. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2608.09530v2. Complete Figure 13 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "二进制A/B、差异定位、反汇编、对应函数修改替换、只读数据附加与重新汇编A′",
+      "source_note": "§5/F13：概念流程从TDiff定位目标A中有差异的函数，与B对应函数比较，通过可重汇编反汇编得到对应代码，可能要调整引用的只读数据，然后重新汇编生成A′对原A比较性能。此图展示验证方法，非通用兼容性或正确性证明；文中限制为无call的函数，复杂情况无法轻易替换，表8/9性能改善只适用于可报告的benchmark条件。图中箭头是工作流，不是运行CPU的数据流或性能量。",
+      "paper_notice": "精确 CC BY 4.0 arXiv v2，PDF 亦明确 ACM ISSTA 2026 DOI 10.1145/3832164。F1/F4/F13为作者的抽象执行、定位示例和验证工作流，非实验时序/计数实测图；F3编译器图标来源尚未独立确认，F2/F5–F12含引用或实际 benchmark 的代码片段，保留精确原文页定位，不计入复制原图。论文实证结果主要在表中。"
     }
   ],
   "paper_objects": [
@@ -16529,6 +16601,11 @@
       "paper_id": "arxiv-2026-spinnaker2-chip",
       "object_group": "专用加速器与可重构/存内计算平台",
       "specific_object": "神经形态152 PE芯片、四核Quad、事件互连及数值/矩阵加速"
+    },
+    {
+      "paper_id": "arxiv-2026-unseen-delta",
+      "object_group": "程序与网络分析、测试、追踪工具",
+      "specific_object": "跨编译器性能差异的微架构计数器层级、事件采样与二进制性能验证"
     }
   ],
   "reading_guides": [
@@ -23080,7 +23157,38 @@
           "url": "https://arxiv.org/pdf/2607.24396v1#page=16"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-unseen-delta",
+      "primary_object": "程序与网络分析、测试、追踪工具",
+      "specific_object": "跨编译器性能差异的微架构计数器层级、事件采样与二进制性能验证",
+      "conditional_design_advice": "编译器/性能分析研究应区别前端代码、CPU执行抽象、实际PMU测量、采样定位和人工解释；证据链需要实机测量或明确模型假设。",
+      "this_paper_figure_sequence": "F1问题动机→F2优化缺陷层级例子（原文）→F3总体流程（原文）→F4层级指标→事件→代码定位示例→F5–F12代码案例（原文）→F13性能验证工作流；实证性能结果主要是表。",
+      "source_ambiguity_or_scope": "精确 CC BY 4.0 arXiv v2，PDF 亦明确 ACM ISSTA 2026 DOI 10.1145/3832164。F1/F4/F13为作者的抽象执行、定位示例和验证工作流，非实验时序/计数实测图；F3编译器图标来源尚未独立确认，F2/F5–F12含引用或实际 benchmark 的代码片段，保留精确原文页定位，不计入复制原图。论文实证结果主要在表中。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2608.09530v2#page=3"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            9
+          ],
+          "url": "https://arxiv.org/pdf/2608.09530v2#page=9"
+        },
+        {
+          "figure_id": "F13",
+          "pdf_pages": [
+            18
+          ],
+          "url": "https://arxiv.org/pdf/2608.09530v2#page=18"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录181篇论文的677个非实验图示条目（674个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2 共135篇／445条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录182篇论文的680个非实验图示条目（677个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff 共136篇／448条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
