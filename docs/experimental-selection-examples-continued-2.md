@@ -171,3 +171,6 @@
 | DAMA F11：八核混合负载下Duetto的∆扫描 | 当两套机制扫的是不同控制参数，就分开作图并说明未运行的组合，给出相同目标下的实际资源/延迟代价与系统模型限制。 | [DAMA F11](experimental-memory-arbitration.md#dama-f11) |
 | DAAT-MCS F2：读写干扰下响应分布与PMU归一化证据 | 将绝对分布与同一基线的多指标分解并列，清晰保留单位、断轴和不同负载；当多个观测指标共变或反向变化时，画图能支持排除单一解释，而不是证明唯一物理因果。 | [DAAT-MCS F2](experimental-memory-arbitration.md#daat-mcs-f2) |
 | DAAT-MCS F4：checkpoint采集率与测量开销的局部放大 | 开销曲线用对数采样率覆盖量级，用连接线说明同一数据的局部放大，保留样本点与趋势线；注明单操作与整个测量流程的边界。 | [DAAT-MCS F4](experimental-memory-arbitration.md#daat-mcs-f4) |
+| DAAT-MCS F5：配置×工作负载×每核相对退化分布 | 需要同时呈现配置与大量不同输入时用小多图/分布，图旁说明一次样本究竟是哪一级实验，区分核间指标方向、分母与阈值；不能把多个边际接受率当联合可行率。 | [DAAT-MCS F5](experimental-memory-arbitration.md#daat-mcs-f5) |
+| DAAT-MCS F6：每核配置热图与系统可接受性交集 | 配置筛选图可用矩阵呈现每项约束，再另列交集结果；数值、类别与合取符号用不同编码，防止只看局部最优忽略系统可行性。 | [DAAT-MCS F6](experimental-memory-arbitration.md#daat-mcs-f6) |
+| DAAT-MCS F7：由同一实验矩阵抽取的四个候选筛选过程 | 实验评价也可画决策树或裁剪路径：从全局矩阵选典型正例/反例，映射回每个输入与判断条件，保留空集案例；不要把选取的解释性案例当全部统计。 | [DAAT-MCS F7](experimental-memory-arbitration.md#daat-mcs-f7) |

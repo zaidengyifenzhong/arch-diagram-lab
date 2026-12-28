@@ -22153,6 +22153,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.2/F4：单核重复checkpoint microbenchmark，X轴事件率100–100k/s，Y轴百分比开销，红趋势和蓝实测点。右图放大低于10k/s区域，不是独立实验；文中10k/s以内开销≤1%，采样粒度约0.1ms，更高频开销明显增加。该结果用于选择论文的测量采集策略，不证明任意workload下同步、导出与测量线程的端到端总开销也≤1%。"
+    },
+    {
+      "id": "ecrts-2026-daat-mcs-f5",
+      "source_id": "ecrts-2026-daat-mcs",
+      "figure": "F5",
+      "physical_page": 16,
+      "asset": "assets/ecrts-2026-daat-mcs-F5.png",
+      "sha256": "342addea484ade431d84aeed24d97f1ebfa9ec459adc53bb303c070fda001e76",
+      "width": 2052,
+      "height": 1302,
+      "crop_box_pdf_points": [
+        135,
+        96,
+        477,
+        313
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4/§5.3.1/F5：每个分布样本是一种MiBench×Embench共同部署，stress固定，而非单次执行；每种配置的score来自其1000次重复评估。CPU0高关键VM的指标是固定工作量的总profiled time，越低越好；CPU1/2是该窗口内checkpoint工作量，越高越好（非固定时间吞吐率）。relp(c)按该部署的各核最佳已测候选作分母并统一退化方向，非F2的solo基线，亦非相同原始指标。τ=(7%,12%,50%), class0≤τ, class1≤1.2τ且>τ，超过为class2。各分面接近0表示接近局部最佳，但多个局部最佳不必对应同一系统配置。"
+    },
+    {
+      "id": "ecrts-2026-daat-mcs-f6",
+      "source_id": "ecrts-2026-daat-mcs",
+      "figure": "F6",
+      "physical_page": 18,
+      "asset": "assets/ecrts-2026-daat-mcs-F6.png",
+      "sha256": "026665fa1f4fe8c873af32c4dd6b7f00ae7b67818c5ffc76b2aaa5031bb5205b",
+      "width": 2220,
+      "height": 1152,
+      "crop_box_pdf_points": [
+        121,
+        96,
+        491,
+        288
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3.2/F6：固定susan-c-small，22个Embench co-runner；每核7个候选（interf+c1–6），颜色编码退化%，数字编码接受类别0/1/2；右栏是同一行、同一候选跨3核交集。τ=(7,12,50)%，软界分别8.4,14.4,60%。c6向HcVM给4色，CPU0全class0，但另外两核全class2，因此联合拒绝。c4/c5是较均衡选项。c4与c5在CPU0通过19/22与17/22，未取交集时不能报告系统成功率。"
+    },
+    {
+      "id": "ecrts-2026-daat-mcs-f7",
+      "source_id": "ecrts-2026-daat-mcs",
+      "figure": "F7",
+      "physical_page": 19,
+      "asset": "assets/ecrts-2026-daat-mcs-F7.png",
+      "sha256": "a3f823f6018ba4b0eb00e3f4f028011fe06a92761c67bb36e176dd7477b7f7e4",
+      "width": 2412,
+      "height": 864,
+      "crop_box_pdf_points": [
+        88,
+        96,
+        490,
+        240
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3.2/F7：这四棵树来自F6真实测量并按指定容差做交集，不是运行时迁移或硬件数据流。cubic保留c5；minver仅c6过Hc却被MLc排除，结果为空；primecount只保留c4；tarfind保留c4和c5，后续用排序规则选择。全部22种中两者均可行14、仅c4 4、仅c5 2、均不可行2。绿色class0、黄色class1、灰色class2/已忽略；箭头顺序表示约束检查，不表示cycle。只能覆盖已测候选，无法从空集合证明没有其他未测分区可用。"
     }
   ],
   "sources": {

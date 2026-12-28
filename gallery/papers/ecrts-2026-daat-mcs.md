@@ -8,7 +8,7 @@
 
 [F1](#f1) · [F3](#f3)。
 
-正式出版 PDF 物理 p1 明确 CC BY 4.0；F1、F3为目标硬件/地址映射抽象及测量工作流示意；F2、F4–F7为实机实验或由测量数据推导的决策可视化。F7虽是路径/决策图，来自特定测量案例，归实验轨，不作通用算法流程图。已整理 [F2 干扰证据](../../docs/experimental-memory-arbitration.md#daat-mcs-f2) · [F4 采集开销](../../docs/experimental-memory-arbitration.md#daat-mcs-f4)；F5–F7待整理。
+正式出版 PDF 物理 p1 明确 CC BY 4.0；F1、F3为目标硬件/地址映射抽象及测量工作流示意；F2、F4–F7为实机实验或由测量数据推导的决策可视化。F7虽是路径/决策图，来自特定测量案例，归实验轨，不作通用算法流程图。已整理 [F2 干扰证据](../../docs/experimental-memory-arbitration.md#daat-mcs-f2) · [F4 采集开销](../../docs/experimental-memory-arbitration.md#daat-mcs-f4)；[F5 退化分布](../../docs/experimental-memory-arbitration.md#daat-mcs-f5) · [F6 可接受配置交集](../../docs/experimental-memory-arbitration.md#daat-mcs-f6) · [F7 四个实验决策案例](../../docs/experimental-memory-arbitration.md#daat-mcs-f7)。
 
 ## F1
 

@@ -155,3 +155,60 @@
 **数据 → 画法：** 开销曲线用对数采样率覆盖量级，用连接线说明同一数据的局部放大，保留样本点与趋势线；注明单操作与整个测量流程的边界。
 
 </details>
+
+<a id="daat-mcs-f5"></a>
+## 原图卡：DAAT-MCS F5：配置×工作负载×每核相对退化分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六种MiBench及大小数据集，CPU0/1/2各分面，7种LLC分配退化分布和容差区](../experimental/assets/ecrts-2026-daat-mcs-F5.png)](../experimental/assets/ecrts-2026-daat-mcs-F5.png)
+
+**F5，物理 p16，ECRTS 2026, LIPIcs 375, article 18, pp. 18:1–18:26, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2026-daat-mcs.md#daat-mcs-f5) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf#page=16)。
+
+**先看图：** 每条分布代表1000次执行吗？三核的横轴同为相对退化百分比，原始指标与分母是否相同？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4/§5.3.1/F5：每个分布样本是一种MiBench×Embench共同部署，stress固定，而非单次执行；每种配置的score来自其1000次重复评估。CPU0高关键VM的指标是固定工作量的总profiled time，越低越好；CPU1/2是该窗口内checkpoint工作量，越高越好（非固定时间吞吐率）。relp(c)按该部署的各核最佳已测候选作分母并统一退化方向，非F2的solo基线，亦非相同原始指标。τ=(7%,12%,50%), class0≤τ, class1≤1.2τ且>τ，超过为class2。各分面接近0表示接近局部最佳，但多个局部最佳不必对应同一系统配置。
+
+**数据 → 画法：** 需要同时呈现配置与大量不同输入时用小多图/分布，图旁说明一次样本究竟是哪一级实验，区分核间指标方向、分母与阈值；不能把多个边际接受率当联合可行率。
+
+</details>
+
+<a id="daat-mcs-f6"></a>
+## 原图卡：DAAT-MCS F6：每核配置热图与系统可接受性交集
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![22个co-runner行，3个CPU×7候选配置及逐行逐配置联合勾叉；颜色为相对退化，格内为class](../experimental/assets/ecrts-2026-daat-mcs-F6.png)](../experimental/assets/ecrts-2026-daat-mcs-F6.png)
+
+**F6，物理 p18，ECRTS 2026, LIPIcs 375, article 18, pp. 18:1–18:26, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2026-daat-mcs.md#daat-mcs-f6) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf#page=18)。
+
+**先看图：** 格内0/1/2是百分比吗？CPU0全部c6为0时为什么最右c6全叉？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3.2/F6：固定susan-c-small，22个Embench co-runner；每核7个候选（interf+c1–6），颜色编码退化%，数字编码接受类别0/1/2；右栏是同一行、同一候选跨3核交集。τ=(7,12,50)%，软界分别8.4,14.4,60%。c6向HcVM给4色，CPU0全class0，但另外两核全class2，因此联合拒绝。c4/c5是较均衡选项。c4与c5在CPU0通过19/22与17/22，未取交集时不能报告系统成功率。
+
+**数据 → 画法：** 配置筛选图可用矩阵呈现每项约束，再另列交集结果；数值、类别与合取符号用不同编码，防止只看局部最优忽略系统可行性。
+
+</details>
+
+<a id="daat-mcs-f7"></a>
+## 原图卡：DAAT-MCS F7：由同一实验矩阵抽取的四个候选筛选过程
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![cubic/minver/primecount/tarfind四种co-runner，7候选在Hc→MLc→BEc三列逐个保留或忽略](../experimental/assets/ecrts-2026-daat-mcs-F7.png)](../experimental/assets/ecrts-2026-daat-mcs-F7.png)
+
+**F7，物理 p19，ECRTS 2026, LIPIcs 375, article 18, pp. 18:1–18:26, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2026-daat-mcs.md#daat-mcs-f7) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf#page=19)。
+
+**先看图：** 图看起来像系统流图，为什么属于实验轨？路径箭头会把实际运行时的请求从c6迁移到c5吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3.2/F7：这四棵树来自F6真实测量并按指定容差做交集，不是运行时迁移或硬件数据流。cubic保留c5；minver仅c6过Hc却被MLc排除，结果为空；primecount只保留c4；tarfind保留c4和c5，后续用排序规则选择。全部22种中两者均可行14、仅c4 4、仅c5 2、均不可行2。绿色class0、黄色class1、灰色class2/已忽略；箭头顺序表示约束检查，不表示cycle。只能覆盖已测候选，无法从空集合证明没有其他未测分区可用。
+
+**数据 → 画法：** 实验评价也可画决策树或裁剪路径：从全局矩阵选典型正例/反例，映射回每个输入与判断条件，保留空集案例；不要把选取的解释性案例当全部统计。
+
+</details>
