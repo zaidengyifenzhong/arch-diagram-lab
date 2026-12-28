@@ -236,3 +236,40 @@ F1从交换机出口的4种队列和仲裁器开始，F2换到三层拓扑展示
 **选图建议：** 理想调度性质适合并排两条共享时间轴，标记关键间隔、初始突发及稳态；证明范围写在图旁，反例与真实实验单独展示。
 
 </details>
+
+<a id="case-cc4cs"></a>
+## 222. CC4CS：从基本块内的关键路径到跨HW/SW的统一度量
+
+先辨认F1哪一层是程序控制流、哪一层是基本块内部数据依赖，再用F2明确性能模型训练所依赖的分子和分母分别从何而来。它没有展示主机中运行仿真器的线程/进程结构，也没有给出实际处理器的硬件布局。F3拟合各目标的CC4CS分布，Table 3用测试集验证预测；离线刻画和在线估算的成本需要分开。
+
+### F1：控制数据流与基本块内部功能单元依赖图
+
+[![左侧B0–B4控制流、分支及循环，右侧B2放大为乘加减功能单元依赖及虚线层级，γ2延迟标注](../gallery/assets/parma-ditam-2025-cc4cs-F1-22dc2d5c628ae433.png)](../gallery/papers/parma-ditam-2025-cc4cs.md#f1)
+
+*样本外原图 · CC4CS · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2025-cc4cs.md#f1) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.3/OASIcs.PARMA-DITAM.2025.3.pdf#page=5)*
+
+**先看图：** 左侧B1与B3回环和右侧三个层级是否都代表时钟周期？右侧整幅图是否是芯片物理连线？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2/F1：左为C函数的基本块控制流，B1→B3→B1可表示循环，B2放大为功能单元数据流。右侧乘法、减法、加法依赖在汇合运算前形成最长依赖路径；γ2标注B2总延迟。正文模型从未调度DFG分析FU并忽略寄存器和MUX延迟；Eq.2以是否属最长路径的指示量加权FU延迟。时钟周期公式以无多周期、流水或链式为假设，图中虚线层级不直接对应实际周期，方框非核心或芯片物理布置。
+
+**选图建议：** 用左侧基本块概览和局部放大图连接不同抽象层次；对边与延迟标注说明语义和假设，勿把DAG层级当作实际调度周期。
+
+</details>
+
+### F2：统一度量的双数据采集路径图
+
+[![CC4CS分式，时钟周期经目标编译/综合和HDL simulator或ISS获取，C语句执行数通过程序profiling获取](../gallery/assets/parma-ditam-2025-cc4cs-F2-58ffaf44a76188d4.png)](../gallery/papers/parma-ditam-2025-cc4cs.md#f2)
+
+*样本外原图 · CC4CS · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2025-cc4cs.md#f2) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.3/OASIcs.PARMA-DITAM.2025.3.pdf#page=7)*
+
+**先看图：** 分子和分母由同一模拟器一次运行取得吗？箭头方向代表实际执行顺序吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3.3/F2：对同一C函数、同一随机输入，将执行C语句数Nst（如用Gcov）作为目标处理器无关的分母；目标处理器编译/综合后经HW HDL仿真或SW ISS取得时钟周期数作为分子。CC4CS是cycles per executed C statement，不是IPC或秒；乘目标时钟周期τ及语句数才得时间（Eq.9）。箭头从指标项指向采集方法，非严格流水顺序，正文两项并行收集。实验-O0；之后LASSO训练和F3分布不在该图内。
+
+**选图建议：** 指标采集框图优先展示分式、数据生产者和工具；对比不同目标时声明相同输入、统计对象及单位。
+
+</details>

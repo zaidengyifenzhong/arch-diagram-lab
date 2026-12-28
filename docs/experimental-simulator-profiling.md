@@ -98,3 +98,22 @@
 **数据 → 画法：** 让提交率、squash及代码阶段同轴；如据此提出代码优化，另给实机或独立验证和输入规模，勿把squash速率当误预测率。
 
 </details>
+
+<a id="cc4cs-f3"></a>
+## 原图卡：CC4CS F3：频数直方图与拟合分布的双轴对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![8051、ATmega、LEON3、Bambu四面板CC4CS采样直方图与红色拟合概率曲线，双纵轴及模型参数](../experimental/assets/parma-ditam-2025-cc4cs-F3.png)](../experimental/assets/parma-ditam-2025-cc4cs-F3.png)
+
+**F3，物理 p9，PARMA-DITAM 2025, OASIcs 127, article 3, pp. 3:1–3:14, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-parma-ditam-2025-cc4cs.md#cc4cs-f3) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.3/OASIcs.PARMA-DITAM.2025.3.pdf#page=9)。
+
+**先看图：** 红线和柱子能直接比高度吗？8051的µ=5.29784是平均每C语句5.3周期吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1/F3：15个基准C函数、均匀随机输入（总6×10⁴）、-O0，目标8051/ATmega328/P/LEON3的ISS和Bambu HLS Artix7。横轴CC4CS为时钟周期/执行C语句，左轴Frequency为采样频数，右轴Probability为红线（图注称拟合PDF，即概率密度；未明确bin宽转换，不能将其直接与频数或单点事件概率相等）。三个GPP以拟合优度选lognormal，Bambu选normal；前者图注µ、σ为对数域参数（如8051=5.29784），不是原尺度算术均值，后者µ=1.7326为原尺度平均值。各面板横轴差异巨大，不能直接比较视觉宽度。§4.2用GPP中位数和SPP均值计算初始语句时间，以80/20训练/测试LASSO；F3本身不是预测误差或速度收益。Table 3有ATmega int32 MAPE22.04%、Bambu int8 11.84%，并非所有目标都低于10%。完整刻画可耗时数小时，训练后才估算很快，不能把两者混用。
+
+**数据 → 画法：** 拟合数据分布用直方图与概率密度曲线，并明确频数及密度双轴、bin宽与拟合参数所在尺度。另以独立误差/运行时间结果支持模型精度与速度，而非仅展示拟合图。
+
+</details>

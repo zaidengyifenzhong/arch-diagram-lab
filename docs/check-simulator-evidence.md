@@ -93,6 +93,16 @@
 
 早期练习仅核对固定版本正文、图注与文本页定位。现已核验 G-Power 精确 v1 PDF，并把 F3/F4 的[机制原图](../gallery/papers/dac-2026-gpower.md)与 F5–F8 的实验原图及许可分别收录于[独立实验轨](../experimental/credits-dac-2026-gpower.md)，Accel-Sim 2.0 仍仅保留原文链接，固定100篇覆盖不变。
 
+**追问：Accel-Sim F8/F9：总量相关与时间序列。** 阅读同一版本的 [F8/F9（物理 p11）](https://arxiv.org/pdf/2608.22602v1#page=11)。F8 的 L2 访问散点即使贴近对角线，能否推出一次 decode 中每段时间的流量都吻合？F9 中标为 HW 的 L2 Chiplet 是直接读取互连计数器吗？
+
+<details><summary>核对答案：先判定时间尺度，再查计数来源</summary>
+
+F8 比较多 kernel 的聚合量（每点是模拟与实机的同类指标），不是每个执行阶段的时序校验；F9 针对 H100 上一个 FlashAttention-3 decode 工作负载给出目标执行周期上的动态对照，横轴不是宿主模拟器的运行时间。带宽以归一化数值展示，不能直接读出绝对链路字节率。核对 [§VI-B](https://arxiv.org/html/2608.22602v1#S6.SS2)：作者发现 Nsight Compute 的 inter-chiplet L2 计数不稳定，改用 GPUVision 采集实机总 L2 sectors，减去来自 L1 data cache 的 L2 sectors，以差量估计 chiplet accesses；这是基于实机计数的推导量，不是直接的物理互连字节计数。该对照也不能为所有 kernel 或架构的逐周期准确性背书。
+
+**选图建议：** 聚合散点用于检验跨负载总量误差；单负载时间序列用于识别阶段、相位和局部不吻合。两者并列时写清硬件采集、计算差量、归一化基准及模拟目标时间。仅链接原图，不增加原图数或固定样本覆盖。
+
+</details>
+
 <a id="simthesizer-cxl-model-boundaries"></a>
 
 ## Simthesizer 与 CXL 推理模拟器：框架、执行层还是目标硬件？

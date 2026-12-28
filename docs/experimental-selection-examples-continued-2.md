@@ -232,3 +232,4 @@
 | dcSim F11：缓存配额比值与丢包阈值 | 参数阈值用带采样点和误差条的曲线，明确比值分子分母与取样范围，不把经验零点称为理论下界。 | [dcSim F11](experimental-network-transport-validation.md#dcsim-f11) |
 | dcSim F12：异步变体的延迟—乱序权衡 | 机制变体使不同指标方向不一致时，分面并列原始单位和相同负载，明确改动的唯一策略。 | [dcSim F12](experimental-network-transport-validation.md#dcsim-f12) |
 | dcSim F13：分数等待时间扫描与不同归一化基准 | 对策略系数扫描同时画原版/另一极端作为水平基准，逐面板标明归一化或绝对单位，避免小差异被截断轴夸大。 | [dcSim F13](experimental-network-transport-validation.md#dcsim-f13) |
+| CC4CS F3：频数直方图与拟合分布的双轴对照 | 拟合数据分布用直方图与概率密度曲线，并明确频数及密度双轴、bin宽与拟合参数所在尺度。另以独立误差/运行时间结果支持模型精度与速度，而非仅展示拟合图。 | [CC4CS F3](experimental-simulator-profiling.md#cc4cs-f3) |

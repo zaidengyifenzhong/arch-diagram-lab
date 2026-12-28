@@ -16534,6 +16534,54 @@
       "alt_text": "without DATA与with DATA的两条时间轴，蓝短包、延迟RTTmax、L/C空档与黄色DATA",
       "source_note": "附录A Theorem1/F14：假定单输出队列，忽略ACK、流无限且队列在首包后持续非空，token bucket初始有多个token，允许短包初始突发；稳态探测间隔(ℓ+L)/C，无Data时留下L/C空档；Data经RTTmax后到达，非抢占服务并与探测逐渐交替，从而在该理想假设下总速率趋近C。实际多跳情况的F3必须另外阅读，成功探测不能推出Data零丢包，也不能把图中横轴距离或蓝/黄矩形长度直接测量。",
       "paper_notice": "正式出版PDF物理p1明确CC BY 4.0；F1、F2、F14为队列、网络路径和理想时序机制。F3反例含交换机图标，来源未单独核验，只提供[原文物理p8](https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=8)；F4–F13为实验/实证图。dcSim的“simulate”是实际数据平面的探测协议，不等于一个供研究人员配置并运行的离线仿真器。"
+    },
+    {
+      "id": "parma-ditam-2025-cc4cs-F1-22dc2d5c628ae433",
+      "asset": "assets/parma-ditam-2025-cc4cs-F1-22dc2d5c628ae433.png",
+      "paper_id": "parma-ditam-2025-cc4cs",
+      "paper_short": "CC4CS",
+      "paper_title": "System-Level Timing Performance Estimation Based on a Unifying HW/SW Performance Metric",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "控制数据流与基本块内部功能单元依赖图",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1800,
+      "height": 1002,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.3/OASIcs.PARMA-DITAM.2025.3.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.3/OASIcs.PARMA-DITAM.2025.3.pdf#page=5",
+      "source_version": "PARMA-DITAM 2025, OASIcs 127, article 3, pp. 3:1–3:14, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Vittoriano Muttillo、Vincenzo Stoico、Giacomo Valente、Marco Santic、Luigi Pomante、Daniele Frigioni. System-Level Timing Performance Estimation Based on a Unifying HW/SW Performance Metric. PARMA-DITAM 2025, OASIcs 127, article 3, pp. 3:1–3:14, publisher PDF. DOI: https://doi.org/10.4230/OASIcs.PARMA-DITAM.2025.3. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.3/OASIcs.PARMA-DITAM.2025.3.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.3/OASIcs.PARMA-DITAM.2025.3.pdf#page=1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "左侧B0–B4控制流、分支及循环，右侧B2放大为乘加减功能单元依赖及虚线层级，γ2延迟标注",
+      "source_note": "§3.2/F1：左为C函数的基本块控制流，B1→B3→B1可表示循环，B2放大为功能单元数据流。右侧乘法、减法、加法依赖在汇合运算前形成最长依赖路径；γ2标注B2总延迟。正文模型从未调度DFG分析FU并忽略寄存器和MUX延迟；Eq.2以是否属最长路径的指示量加权FU延迟。时钟周期公式以无多周期、流水或链式为假设，图中虚线层级不直接对应实际周期，方框非核心或芯片物理布置。",
+      "paper_notice": "正式出版PDF物理p1明确CC BY 4.0。F1是HLS内部抽象的CDFG，F2是建立统一度量的双路径采集方法，F3为分布拟合实证图，非实验图库不收F3。该工作是粗粒度性能估计方法，不是完整硬件时序模拟器或物理实现。"
+    },
+    {
+      "id": "parma-ditam-2025-cc4cs-F2-58ffaf44a76188d4",
+      "asset": "assets/parma-ditam-2025-cc4cs-F2-58ffaf44a76188d4.png",
+      "paper_id": "parma-ditam-2025-cc4cs",
+      "paper_short": "CC4CS",
+      "paper_title": "System-Level Timing Performance Estimation Based on a Unifying HW/SW Performance Metric",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "统一度量的双数据采集路径图",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 2052,
+      "height": 546,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.3/OASIcs.PARMA-DITAM.2025.3.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.3/OASIcs.PARMA-DITAM.2025.3.pdf#page=7",
+      "source_version": "PARMA-DITAM 2025, OASIcs 127, article 3, pp. 3:1–3:14, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Vittoriano Muttillo、Vincenzo Stoico、Giacomo Valente、Marco Santic、Luigi Pomante、Daniele Frigioni. System-Level Timing Performance Estimation Based on a Unifying HW/SW Performance Metric. PARMA-DITAM 2025, OASIcs 127, article 3, pp. 3:1–3:14, publisher PDF. DOI: https://doi.org/10.4230/OASIcs.PARMA-DITAM.2025.3. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.3/OASIcs.PARMA-DITAM.2025.3.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.3/OASIcs.PARMA-DITAM.2025.3.pdf#page=1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "CC4CS分式，时钟周期经目标编译/综合和HDL simulator或ISS获取，C语句执行数通过程序profiling获取",
+      "source_note": "§3.3/F2：对同一C函数、同一随机输入，将执行C语句数Nst（如用Gcov）作为目标处理器无关的分母；目标处理器编译/综合后经HW HDL仿真或SW ISS取得时钟周期数作为分子。CC4CS是cycles per executed C statement，不是IPC或秒；乘目标时钟周期τ及语句数才得时间（Eq.9）。箭头从指标项指向采集方法，非严格流水顺序，正文两项并行收集。实验-O0；之后LASSO训练和F3分布不在该图内。",
+      "paper_notice": "正式出版PDF物理p1明确CC BY 4.0。F1是HLS内部抽象的CDFG，F2是建立统一度量的双路径采集方法，F3为分布拟合实证图，非实验图库不收F3。该工作是粗粒度性能估计方法，不是完整硬件时序模拟器或物理实现。"
     }
   ],
   "paper_objects": [
@@ -17511,6 +17559,11 @@
       "paper_id": "nines-2026-dcsim",
       "object_group": "互连、网络接口与数据通路",
       "specific_object": "数据中心探测式传输的本地队列、ECMP路径与时序抽象"
+    },
+    {
+      "paper_id": "parma-ditam-2025-cc4cs",
+      "object_group": "EDA工具与电路设计表示",
+      "specific_object": "HW/SW协同设计的控制数据流图及跨目标性能度量方法"
     }
   ],
   "reading_guides": [
@@ -24468,7 +24521,31 @@
           "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=21"
         }
       ]
+    },
+    {
+      "paper_id": "parma-ditam-2025-cc4cs",
+      "primary_object": "EDA工具与电路设计表示",
+      "specific_object": "HW/SW协同设计的控制数据流图及跨目标性能度量方法",
+      "conditional_design_advice": "用嵌套图分离逻辑流程与局部依赖；当论文使用跨平台指标时，用方法图画清分子、分母、运行条件与测量工具，随后用分布和独立预测误差数据验证。",
+      "this_paper_figure_sequence": "F1 CDFG基本块与局部FU依赖 → F2 统一度量的采集方法 → F3 四类目标的统计拟合 → Table 3 预测误差和可靠性。",
+      "source_ambiguity_or_scope": "正式出版PDF物理p1明确CC BY 4.0。F1是HLS内部抽象的CDFG，F2是建立统一度量的双路径采集方法，F3为分布拟合实证图，非实验图库不收F3。该工作是粗粒度性能估计方法，不是完整硬件时序模拟器或物理实现。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.3/OASIcs.PARMA-DITAM.2025.3.pdf#page=5"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.3/OASIcs.PARMA-DITAM.2025.3.pdf#page=7"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录195篇论文的715个非实验图示条目（712个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim 共149篇／483条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录196篇论文的717个非实验图示条目（714个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS 共150篇／485条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
