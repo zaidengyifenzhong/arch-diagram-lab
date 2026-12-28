@@ -23340,6 +23340,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.1/F3：15个基准C函数、均匀随机输入（总6×10⁴）、-O0，目标8051/ATmega328/P/LEON3的ISS和Bambu HLS Artix7。横轴CC4CS为时钟周期/执行C语句，左轴Frequency为采样频数，右轴Probability为红线（图注称拟合PDF，即概率密度；未明确bin宽转换，不能将其直接与频数或单点事件概率相等）。三个GPP以拟合优度选lognormal，Bambu选normal；前者图注µ、σ为对数域参数（如8051=5.29784），不是原尺度算术均值，后者µ=1.7326为原尺度平均值。各面板横轴差异巨大，不能直接比较视觉宽度。§4.2用GPP中位数和SPP均值计算初始语句时间，以80/20训练/测试LASSO；F3本身不是预测误差或速度收益。Table 3有ATmega int32 MAPE22.04%、Bambu int8 11.84%，并非所有目标都低于10%。完整刻画可耗时数小时，训练后才估算很快，不能把两者混用。"
+    },
+    {
+      "id": "samos-2025-openvadl-qemu-f6",
+      "source_id": "samos-2025-openvadl-qemu",
+      "figure": "F6",
+      "physical_page": 13,
+      "asset": "assets/samos-2025-openvadl-qemu-F6.png",
+      "sha256": "0afa010dec6c77d077d2712e3f24b020e8989f385f763a5b069066fb5d5f9977",
+      "width": 2064,
+      "height": 1038,
+      "crop_box_pdf_points": [
+        137,
+        117,
+        481,
+        290
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6/F6：生成的RV64IM QEMU与upstream riscv64 frontend运行Embench裸机基准，在x86-64宿主上相对上游速度比，以1为水平基线。三组是全优化、取消无需归一化的内建参数优化、取消jump-slot/TB chaining；比值都相对于上游而非全优化，不能把不同柱直接当相对消融百分数。某些基准达1.77×，正文归因于生成版较简单的CPU TB state计算（上游支持更多扩展）而非目标硬件变快；crc32在upstream中47%时间耗于该函数。右端mean聚合方式未在图注交代，无错误条/重复次数明确说明，不能由此构造置信区间。"
+    },
+    {
+      "id": "samos-2025-openvadl-qemu-f7",
+      "source_id": "samos-2025-openvadl-qemu",
+      "figure": "F7",
+      "physical_page": 13,
+      "asset": "assets/samos-2025-openvadl-qemu-F7.png",
+      "sha256": "a02f3c7dc010e024c75a8fc542d45870d541d8826d296dd28923ee1754ed74da",
+      "width": 2064,
+      "height": 1050,
+      "crop_box_pdf_points": [
+        137,
+        325,
+        481,
+        500
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6/F7：AArch64 Apple Silicon宿主，客体仍是RV64IM，横轴与F6相同。两图各自以该宿主upstream riscv64速度为1，纵轴范围不同，所以不是两个宿主的绝对执行时间比较。取消TB chaining导致多基准速度跌至1以下，这反映宿主的块翻译/分派开销变化，不是客体指令数或目标周期误差证据；all opts约≥1，部分skip args出现降低。也不能只由mean判断不同宿主的绝对性能。"
+    },
+    {
+      "id": "samos-2025-openvadl-qemu-f8",
+      "source_id": "samos-2025-openvadl-qemu",
+      "figure": "F8",
+      "physical_page": 14,
+      "asset": "assets/samos-2025-openvadl-qemu-F8.png",
+      "sha256": "704ddca5018512995c9b73ce4e1840a73074ee8df4fcdf61b84a160d2a105078",
+      "width": 1200,
+      "height": 516,
+      "crop_box_pdf_points": [
+        209,
+        249,
+        409,
+        335
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6/F8：AArch64 Apple Silicon上的均匀RV64IM指令分布微基准。完整upstream decoder支持更多扩展，另设只包含64位IM的QEMU Reduced（一条有色柱，不等于完整upstream参考线）。base为未修改两种生成解码器；simplified移除QEMU昂贵验证检查与VDT常量字段提取；no-extraction去掉字段提取，专门测试分类判定。base时OpenVADL≈1.5×，简化/无提取后两者几乎相同；正文归因于字段提取实现差异而非树结构天然更优。解码微基准不等同于F6/F7应用运行速度，更非目标硬件时序。"
     }
   ],
   "sources": {
@@ -27171,6 +27228,26 @@
       "license_evidence": "Exact publisher PDF physical p1 explicitly states CC BY 4.0. Whole F3 and caption inspected; no separate third-party attribution.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "samos-2025-openvadl-qemu": {
+      "title": "Generation of a QEMU based instruction set simulator from a processor description in OpenVADL",
+      "authors": [
+        "Johannes Zottele",
+        "Matthias Raschhofer",
+        "Benedikt Huber",
+        "Andreas Krall"
+      ],
+      "version": "2025 long author preprint (SAMOS XXV associated; exact 16-page TU Wien PDF, not the short version of record)",
+      "doi": null,
+      "doi_note": "该作者长稿首页正式短版 DOI 仍为占位符，未核验具体 DOI；采用精确长稿 URL 和哈希，不指认为正式版本",
+      "url": "https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf",
+      "bytes": 574340,
+      "sha256": "0c21046504d5d5b756b7d438c33dd34a2353baac4eb129a395df0cea7ad8a2ec",
+      "license_evidence": "Exact TU Wien author long preprint physical p1 explicitly states CC BY 4.0. F6–F8 and captions reviewed; no separate third-party attribution.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "author_pdf",
       "license_evidence_page": 1,
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

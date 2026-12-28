@@ -233,3 +233,6 @@
 | dcSim F12：异步变体的延迟—乱序权衡 | 机制变体使不同指标方向不一致时，分面并列原始单位和相同负载，明确改动的唯一策略。 | [dcSim F12](experimental-network-transport-validation.md#dcsim-f12) |
 | dcSim F13：分数等待时间扫描与不同归一化基准 | 对策略系数扫描同时画原版/另一极端作为水平基准，逐面板标明归一化或绝对单位，避免小差异被截断轴夸大。 | [dcSim F13](experimental-network-transport-validation.md#dcsim-f13) |
 | CC4CS F3：频数直方图与拟合分布的双轴对照 | 拟合数据分布用直方图与概率密度曲线，并明确频数及密度双轴、bin宽与拟合参数所在尺度。另以独立误差/运行时间结果支持模型精度与速度，而非仅展示拟合图。 | [CC4CS F3](experimental-simulator-profiling.md#cc4cs-f3) |
+| OpenVADL F6：x86-64宿主的模拟器速度及优化消融 | 相同宿主与客体基准下用带1×参考线的分组柱图显示软件优化，并明确共同基线、功能支持范围及度量为宿主运行时间。 | [OpenVADL-QEMU F6](experimental-simulator-profiling.md#openvadl-qemu-f6) |
+| OpenVADL F7：AArch64宿主的同一组优化对照 | 跨宿主归一化比较保持相同基准顺序与图例，但清晰注明每个宿主各自的分母；报告绝对时间才能证明跨机器速度。 | [OpenVADL-QEMU F7](experimental-simulator-profiling.md#openvadl-qemu-f7) |
+| OpenVADL F8：解码器微基准拆分字段抽取与判定过程 | 局部性能主张用分阶段消融和功能范围匹配的对照，保留完整基线与缩减基线区别；与全程序速度实验共同解释但不互相替代。 | [OpenVADL-QEMU F8](experimental-simulator-profiling.md#openvadl-qemu-f8) |

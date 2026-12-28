@@ -117,3 +117,60 @@
 **数据 → 画法：** 拟合数据分布用直方图与概率密度曲线，并明确频数及密度双轴、bin宽与拟合参数所在尺度。另以独立误差/运行时间结果支持模型精度与速度，而非仅展示拟合图。
 
 </details>
+
+<a id="openvadl-qemu-f6"></a>
+## 原图卡：OpenVADL F6：x86-64宿主的模拟器速度及优化消融
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![各Embench程序与mean的三类柱图，相对上游QEMU的速度倍率，跳转槽与参数优化消融](../experimental/assets/samos-2025-openvadl-qemu-F6.png)](../experimental/assets/samos-2025-openvadl-qemu-F6.png)
+
+**F6，物理 p13，2025 long author preprint (SAMOS XXV associated; exact 16-page TU Wien PDF, not the short version of record)，样本外作者长预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-samos-2025-openvadl-qemu.md#openvadl-qemu-f6) · [原文](https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=13)。
+
+**先看图：** 1.77×是客体RISC-V执行周期数减少还是模拟器宿主耗时减少？三组柱使用的基线一样吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6/F6：生成的RV64IM QEMU与upstream riscv64 frontend运行Embench裸机基准，在x86-64宿主上相对上游速度比，以1为水平基线。三组是全优化、取消无需归一化的内建参数优化、取消jump-slot/TB chaining；比值都相对于上游而非全优化，不能把不同柱直接当相对消融百分数。某些基准达1.77×，正文归因于生成版较简单的CPU TB state计算（上游支持更多扩展）而非目标硬件变快；crc32在upstream中47%时间耗于该函数。右端mean聚合方式未在图注交代，无错误条/重复次数明确说明，不能由此构造置信区间。
+
+**数据 → 画法：** 相同宿主与客体基准下用带1×参考线的分组柱图显示软件优化，并明确共同基线、功能支持范围及度量为宿主运行时间。
+
+</details>
+
+<a id="openvadl-qemu-f7"></a>
+## 原图卡：OpenVADL F7：AArch64宿主的同一组优化对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![同一Embench顺序与全优化、skip args、skip jump-slot柱图，AArch64宿主相对上游速度比](../experimental/assets/samos-2025-openvadl-qemu-F7.png)](../experimental/assets/samos-2025-openvadl-qemu-F7.png)
+
+**F7，物理 p13，2025 long author preprint (SAMOS XXV associated; exact 16-page TU Wien PDF, not the short version of record)，样本外作者长预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-samos-2025-openvadl-qemu.md#openvadl-qemu-f7) · [原文](https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=13)。
+
+**先看图：** 能不能用F6和F7的柱高判断x86-64宿主比AArch64快多少？跳转槽消融的绝对差是否等于客体指令数差？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6/F7：AArch64 Apple Silicon宿主，客体仍是RV64IM，横轴与F6相同。两图各自以该宿主upstream riscv64速度为1，纵轴范围不同，所以不是两个宿主的绝对执行时间比较。取消TB chaining导致多基准速度跌至1以下，这反映宿主的块翻译/分派开销变化，不是客体指令数或目标周期误差证据；all opts约≥1，部分skip args出现降低。也不能只由mean判断不同宿主的绝对性能。
+
+**数据 → 画法：** 跨宿主归一化比较保持相同基准顺序与图例，但清晰注明每个宿主各自的分母；报告绝对时间才能证明跨机器速度。
+
+</details>
+
+<a id="openvadl-qemu-f8"></a>
+## 原图卡：OpenVADL F8：解码器微基准拆分字段抽取与判定过程
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![base/simplified/no-extraction三模式中OpenVADL与QEMU Reduced相对upstream的速度](../experimental/assets/samos-2025-openvadl-qemu-F8.png)](../experimental/assets/samos-2025-openvadl-qemu-F8.png)
+
+**F8，物理 p14，2025 long author preprint (SAMOS XXV associated; exact 16-page TU Wien PDF, not the short version of record)，样本外作者长预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-samos-2025-openvadl-qemu.md#openvadl-qemu-f8) · [原文](https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf#page=14)。
+
+**先看图：** QEMU Reduced是1×基线本身吗？no-extraction中两柱接近是否说明端到端模拟器完全一样快？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6/F8：AArch64 Apple Silicon上的均匀RV64IM指令分布微基准。完整upstream decoder支持更多扩展，另设只包含64位IM的QEMU Reduced（一条有色柱，不等于完整upstream参考线）。base为未修改两种生成解码器；simplified移除QEMU昂贵验证检查与VDT常量字段提取；no-extraction去掉字段提取，专门测试分类判定。base时OpenVADL≈1.5×，简化/无提取后两者几乎相同；正文归因于字段提取实现差异而非树结构天然更优。解码微基准不等同于F6/F7应用运行速度，更非目标硬件时序。
+
+**数据 → 画法：** 局部性能主张用分阶段消融和功能范围匹配的对照，保留完整基线与缩减基线区别；与全程序速度实验共同解释但不互相替代。
+
+</details>

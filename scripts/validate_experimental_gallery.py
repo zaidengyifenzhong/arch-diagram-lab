@@ -16,7 +16,7 @@ def check():
         for key in ('authors', 'version', 'url', 'bytes', 'sha256', 'license_evidence', 'modifications'):
             assert source[key], key
         # A workshop PDF may have no printed DOI; preserve the exact source and explicit note.
-        assert source.get('doi') or (source.get('provenance_type') == 'publisher_pdf' and source.get('doi_note')), 'doi or documented absence'
+        assert source.get('doi') or (source.get('provenance_type') in ('author_pdf', 'publisher_pdf') and source.get('doi_note')), 'doi or documented absence'
         assert len(source['sha256']) == 64
         if source.get('provenance_type') == 'arxiv_pdf':
             assert re.fullmatch(r'https://arxiv\.org/pdf/\d{4}\.\d{4,5}v[1-9]\d*', source['url'])

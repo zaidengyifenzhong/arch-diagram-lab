@@ -2,7 +2,7 @@
 
 [返回实验原图来源与署名](README.md) · [实验图鉴](../docs/experimental-figures.md)
 
-当前 190 篇论文。按论文标题进入完整原图及署名页。
+当前 191 篇论文。按论文标题进入完整原图及署名页。
 
 | 论文 | 原图数 |
 |---|---:|
@@ -196,3 +196,4 @@
 | [Linking High-Level Synthesis with FPGA Runtime Orchestration](credits-parma-ditam-2026-fpga-runtime.md) | 2 |
 | [Simulate Before Sending: Rethinking Transport in Datacenter Networks](credits-nines-2026-dcsim.md) | 10 |
 | [System-Level Timing Performance Estimation Based on a Unifying HW/SW Performance Metric](credits-parma-ditam-2025-cc4cs.md) | 1 |
+| [Generation of a QEMU based instruction set simulator from a processor description in OpenVADL](credits-samos-2025-openvadl-qemu.md) | 3 |

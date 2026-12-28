@@ -243,3 +243,22 @@ LongSight [§8.2（p11–12）](https://derrickquinn.github.io/LongSight.pdf#pag
 </details>
 
 **来源边界：** Yun-Chih Chen 等，*Modeling and Simulating Emerging Memory Technologies: A Tutorial*，arXiv:2502.10167v2（2025-03-10，28页，1,710,645字节，SHA-256 `9dd9dabefb799a1b2345b68e713c21de8774184f33e868a89b35169e2ff7f933`）。精确[摘要版本页](https://arxiv.org/abs/2502.10167v2)链接 CC BY 4.0，但精确PDF首页同时有 ACM 限制转载的声明；F1 标明由其他文献改编，F2 混有验证表。此处仅链接和解读，不复制原图、不计入原图覆盖，未运行教程实验；不将预印本模板 DOI 占位符当成正式发表记录。
+
+
+<a id="case-iss-generation-host-baselines"></a>
+
+## OpenVADL 与 Pydrofoil：指令模拟器生成阶段与实验基线如何配对？
+
+**先看图：** [OpenVADL F3/F4](../gallery/papers/samos-2025-openvadl-qemu.md#f3) 与 [Pydrofoil F1/F4](../gallery/papers/ecoop-2025-pydrofoil.md#f1) 都涉及代码生成为何不能把两篇的箭头当同一条运行时流水线？[OpenVADL F6/F7/F8](../experimental/credits-samos-2025-openvadl-qemu.md#openvadl-qemu-f6) 和 [Pydrofoil F9/F10/F11](../experimental/credits-ecoop-2025-pydrofoil.md#pydrofoil-f9) 谁在比较不同宿主、谁主要在比较替代的编译策略，又有哪些柱子共享分母？
+
+<details><summary>核对答案：区分生成时、翻译时、执行时，以及消融分母</summary>
+
+- OpenVADL 的 F4 是静态生成 QEMU guest frontend；客体程序是已经生成的 QEMU 的运行输入。F3 中只在运行翻译阶段把 guest 指令经 TCG IR 转为 host native 指令，之后执行并可能复用 Translation Block。Pydrofoil 的 F1/F4 是 Sail 生成 C ISS 与基于 RPython 的可选 tracing JIT ISS 对比，运行中的追踪和生成代码有反馈关系；不能拿其中一个箭头解释另一种翻译过程，也不是目标处理器流水线。参见两篇正文 §3–5 / §2–3。
+- OpenVADL F6/F7 是 Embench 在不同宿主（x86-64/AArch64）运行的相对速度，各自以同宿主 upstream riscv64 frontend 为 1；该上游支持比生成版 RV64IM 更广的指令范围。F8 的 decoder 微基准另用缩减QEMU作一组对照；仍非相同范围的两种整机吞吐或目标周期验证。跳转槽优化与内建参数优化分别关闭的柱子属于相对共同上游基准的版本速度。
+- Pydrofoil F9 左图绝对KIPS，右图相对Sail；F10 累积关闭优化用 full/variant 的减速比，F11 的混合组合关闭则补足AOT/JIT依赖。比如 F10 的 no-jit 已关闭内存 immutable tracking，F11 的 no-opt-with-jit 保留JIT却关闭静态优化。切勿把 OpenVADL 的1.77×与 Pydrofoil 的相对Sail的数百倍直接当作两个ISS之间的速度差：基线、客体负载、宿主与优化语义均不匹配。KIPS衡量宿主墙钟每秒执行千条客体指令，不是目标周期。
+
+**选图建议：** 先画生成边界与真正运行入口，再画单独的运行时翻译和缓存过程。实验中绝对吞吐和相对基线要能互相核算；逐项关闭与累积关闭要分清，表中说明外推。若要比较两种模拟器自身，需匹配客体ISA及功能、工作负载和宿主设置，并单列对应目标硬件正确性/时序证据。
+
+</details>
+
+来源：两篇各自[精确OpenVADL 16页作者长稿](https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf)与[精确Pydrofoil 31页正式稿](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf)，不混用版本；复用两篇已收录的原图与署名，不重绘、不重测或增加统计覆盖。
