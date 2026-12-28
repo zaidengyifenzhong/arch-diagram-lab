@@ -269,3 +269,8 @@
 | GRROF F6：任务总内存时间与分析WCML | 任务级累加和请求级极值需要分图；对数尺度需同时说明界的构造、排除项及测量端点，不把内存延迟界当成程序完整执行时间。 | [GRROF F6](experimental-memory-arbitration.md#grrof-f6) |
 | GRROF F7：随干扰核数与未完成请求数变化的延迟界 | 灵敏度实验一次改变一个明确的结构参数，保留观测与模型界的两种编码，标出不同纵轴尺度；对疑义百分比用原文链接而非推测补值。 | [GRROF F7](experimental-memory-arbitration.md#grrof-f7) |
 | GRROF F8：平均内存带宽归一化与个别反例 | 归一化柱图必须标基准、指标端点及非零轴起点，保留低于基线的工作负载使读者检验平均效果与最坏时间之间的取舍。 | [GRROF F8](experimental-memory-arbitration.md#grrof-f8) |
+| DUEPCO F7：核数扩展与静态最坏延迟界 | 对解析界使用折线和实际数值表，若超出轴范围保留值且明确标记；不能把理论上界的变化描述为硬件实测。 | [DUEPCO F7](experimental-memory-arbitration.md#duepco-f7) |
+| DUEPCO F8：固定服务时间和下分离资源的敏感性 | 画固定总和的配对参数时把图例写成双参数，明确资源并行性和扫描约束；前台执行时间与全系统吞吐用不同读法。 | [DUEPCO F8](experimental-memory-arbitration.md#duepco-f8) |
+| DUEPCO F9：累计请求处理时间的对数轴 | 多负载跨度大时用对数轴但标清累计量、平均方式和范围；不要把累计请求周期换成端到端程序加速倍数。 | [DUEPCO F9](experimental-memory-arbitration.md#duepco-f9) |
+| DUEPCO F10：不同仲裁机制的单请求观察值与静态界 | 阈值叠加的逐请求图应标清过滤条件、横轴与各面板纵轴范围；将形式化界和实际观察尖峰分别编码。 | [DUEPCO F10](experimental-memory-arbitration.md#duepco-f10) |
+| DUEPCO F11：归一化吞吐与共享依赖阈值的折衷 | 用面板分开规模/工作负载条件与算法参数，对于截断纵轴注明起点及对应基线；将性能收益与分析界代价成对解读。 | [DUEPCO F11](experimental-memory-arbitration.md#duepco-f11) |

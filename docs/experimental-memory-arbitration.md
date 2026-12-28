@@ -896,3 +896,98 @@ F1、§5：上图是相对于不做资源分区时执行的减速比，颜色对
 **数据 → 画法：** 归一化柱图必须标基准、指标端点及非零轴起点，保留低于基线的工作负载使读者检验平均效果与最坏时间之间的取舍。
 
 </details>
+
+<a id="duepco-f7"></a>
+## 原图卡：DUEPCO F7：核数扩展与静态最坏延迟界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![不同仲裁器、4至32核的解析WCL折线及数值表](../experimental/assets/ecrts-2022-duepco-F7.png)](../experimental/assets/ecrts-2022-duepco-F7.png)
+
+**F7，物理 p21，ECRTS 2022, LIPIcs 231, article 16, exact 27-page publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2022-duepco.md#duepco-f7) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=21)。
+
+**先看图：** 红色PMSI曲线在高核数消失，是尚未测量还是超过坐标轴显示范围？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1：各曲线是REQ:RESP:BANK类型的静态WCL上界（此类型界最大），非观测均值或分位数。PMSI的32核上界表中为105650周期，超过纵轴7000；不能将曲线超界解读成缺失或截断后的7000。RTA-kceil=0与1的32核分别2538和3418周期；允许更多非最旧请求处理可增大界，但提升平均性能。F7用解析界比较扩展规律，需与F9/F11的仿真平均性能及吞吐一起权衡。
+
+**数据 → 画法：** 对解析界使用折线和实际数值表，若超出轴范围保留值且明确标记；不能把理论上界的变化描述为硬件实测。
+
+</details>
+
+<a id="duepco-f8"></a>
+## 原图卡：DUEPCO F8：固定服务时间和下分离资源的敏感性
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三种合成负载，PISCOT-C2C与五种RESP:BANK时延组合执行时间柱图](../experimental/assets/ecrts-2022-duepco-F8.png)](../experimental/assets/ecrts-2022-duepco-F8.png)
+
+**F8，物理 p21，ECRTS 2022, LIPIcs 231, article 16, exact 27-page publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2022-duepco.md#duepco-f8) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=21)。
+
+**先看图：** 把BANK周期从40减为0，为什么仿真执行时间反而可能变长？两个参数是独立扫描吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.2：四核固定tREQ=4，使tRESP+tBANK=50周期；τ1=10:40至τ5=50:0是联动重分配，不是独立提高/降低总服务时间。多bank允许并行，因此将负担从单RESP资源移至bank可减少前台核执行时间。纵轴是百万周期的前台核执行时间；正文还报告τ1 Synth1整体系统吞吐相对PISCOT-C2C的4.58×，两者非同一指标，不从柱高直接读出吞吐比。
+
+**数据 → 画法：** 画固定总和的配对参数时把图例写成双参数，明确资源并行性和扫描约束；前台执行时间与全系统吞吐用不同读法。
+
+</details>
+
+<a id="duepco-f9"></a>
+## 原图卡：DUEPCO F9：累计请求处理时间的对数轴
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SPLASH-3多负载三种仲裁配置的累计处理延迟柱图](../experimental/assets/ecrts-2022-duepco-F9.png)](../experimental/assets/ecrts-2022-duepco-F9.png)
+
+**F9，物理 p23，ECRTS 2022, LIPIcs 231, article 16, exact 27-page publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2022-duepco.md#duepco-f9) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=23)。
+
+**先看图：** 纵轴Million Cycles是否等于整段SPLASH-3程序从头到尾的执行时间？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.3：四核所有请求的累计处理延迟，纵轴是百万周期的对数轴（1、10、100、1000）。采用§3.3处理延迟定义以避免同一核并发请求重复计入部分时间；累计量仍非四核应用的墙钟时间。作者报告RTA kceil=0、1相对PISCOT-C2C平均分别降低1.74×、2.1×，与F7分析界增长构成折衷。没有单请求CDF或真实机器测量。
+
+**数据 → 画法：** 多负载跨度大时用对数轴但标清累计量、平均方式和范围；不要把累计请求周期换成端到端程序加速倍数。
+
+</details>
+
+<a id="duepco-f10"></a>
+## 原图卡：DUEPCO F10：不同仲裁机制的单请求观察值与静态界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三面板请求序号与延迟，红色水平虚线为分析界](../experimental/assets/ecrts-2022-duepco-F10.png)](../experimental/assets/ecrts-2022-duepco-F10.png)
+
+**F10，物理 p23，ECRTS 2022, LIPIcs 231, article 16, exact 27-page publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2022-duepco.md#duepco-f10) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=23)。
+
+**先看图：** 三个面板能否直接以峰的像素高度比较？红虚线是阈值、实测均值还是理论界？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.4：四核Synth 3、REQ:BANK:RESP最旧miss请求的观察处理延迟；只展示大于80周期者，横轴为请求索引，不给墙钟时间。红线是特定配置RTA静态界476周期，也是DUEPCO相对截止期。HPA轴至3000、RTA和DUEPCO轴至600，正文HPA最大3420超出图显示刻度；三图不能按像素高直接比较。DUEPCO接近红线但未超过，证明依据仍是§6分析，有限仿真观测只能检验该样例。
+
+**数据 → 画法：** 阈值叠加的逐请求图应标清过滤条件、横轴与各面板纵轴范围；将形式化界和实际观察尖峰分别编码。
+
+</details>
+
+<a id="duepco-f11"></a>
+## 原图卡：DUEPCO F11：归一化吞吐与共享依赖阈值的折衷
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![4/8核Synth 1/3五种仲裁器及kceil扫描的两面板](../experimental/assets/ecrts-2022-duepco-F11.png)](../experimental/assets/ecrts-2022-duepco-F11.png)
+
+**F11，物理 p24，ECRTS 2022, LIPIcs 231, article 16, exact 27-page publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2022-duepco.md#duepco-f11) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=24)。
+
+**先看图：** 图(b)从4起的纵轴上柱高差很大，能否认为吞吐相差数倍？kceil提高是否无代价？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.5：(a) 四核/八核分别运行Synth 1或3，各配置以对应PISCOT-C2C整体吞吐归一化并取跨核几何均值，基线为1；相对HPA，DUEPCO在八核Synth 3慢11%。(b)改变kceil=1、2、3，纵轴起点4，不能比柱的像素高度；kceil=3时DUEPCO相对HPA仅慢1%，但放宽参数导致F7上界增大。图表归一化吞吐不是同一绝对吞吐量，更不是端到端时延界。
+
+**数据 → 画法：** 用面板分开规模/工作负载条件与算法参数，对于截断纵轴注明起点及对应基线；将性能收益与分析界代价成对解读。
+
+</details>

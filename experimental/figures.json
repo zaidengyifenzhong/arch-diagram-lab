@@ -24024,6 +24024,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.4/F8：平均任务内存带宽以每个FRFCFS-COTS负载的性能归一化，黄色=1，是无量纲比，绝对GB/s没有给出。正文报告GRROF平均+2.9%；图中libquantum的一组GRROF明显低于1，不能以平均代表全部负载。图从0.5开始，像素柱高比例并非实际归一化倍数；该图检查平均带宽而非F5/F6最坏请求或任务的内存延迟界。"
+    },
+    {
+      "id": "ecrts-2022-duepco-f7",
+      "source_id": "ecrts-2022-duepco",
+      "figure": "F7",
+      "physical_page": 21,
+      "asset": "assets/ecrts-2022-duepco-F7.png",
+      "sha256": "bf6d5c14df8107b3cf4c6ca49c1f3011867b9c79ad7e33a0defb54138bbf6c18",
+      "width": 948,
+      "height": 1068,
+      "crop_box_pdf_points": [
+        120,
+        97,
+        278,
+        275
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1：各曲线是REQ:RESP:BANK类型的静态WCL上界（此类型界最大），非观测均值或分位数。PMSI的32核上界表中为105650周期，超过纵轴7000；不能将曲线超界解读成缺失或截断后的7000。RTA-kceil=0与1的32核分别2538和3418周期；允许更多非最旧请求处理可增大界，但提升平均性能。F7用解析界比较扩展规律，需与F9/F11的仿真平均性能及吞吐一起权衡。"
+    },
+    {
+      "id": "ecrts-2022-duepco-f8",
+      "source_id": "ecrts-2022-duepco",
+      "figure": "F8",
+      "physical_page": 21,
+      "asset": "assets/ecrts-2022-duepco-F8.png",
+      "sha256": "bdfb79f89444d76f87f73f1f292cd1554e7e2bb3ac9f171f0501836814cedc36",
+      "width": 1092,
+      "height": 600,
+      "crop_box_pdf_points": [
+        305,
+        121,
+        487,
+        221
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.2：四核固定tREQ=4，使tRESP+tBANK=50周期；τ1=10:40至τ5=50:0是联动重分配，不是独立提高/降低总服务时间。多bank允许并行，因此将负担从单RESP资源移至bank可减少前台核执行时间。纵轴是百万周期的前台核执行时间；正文还报告τ1 Synth1整体系统吞吐相对PISCOT-C2C的4.58×，两者非同一指标，不从柱高直接读出吞吐比。"
+    },
+    {
+      "id": "ecrts-2022-duepco-f9",
+      "source_id": "ecrts-2022-duepco",
+      "figure": "F9",
+      "physical_page": 23,
+      "asset": "assets/ecrts-2022-duepco-F9.png",
+      "sha256": "a4649dc109ecdbf45b635a9662a1403338c62e3021bd2239c56b81c084859fe4",
+      "width": 2310,
+      "height": 798,
+      "crop_box_pdf_points": [
+        90,
+        107,
+        475,
+        240
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.3：四核所有请求的累计处理延迟，纵轴是百万周期的对数轴（1、10、100、1000）。采用§3.3处理延迟定义以避免同一核并发请求重复计入部分时间；累计量仍非四核应用的墙钟时间。作者报告RTA kceil=0、1相对PISCOT-C2C平均分别降低1.74×、2.1×，与F7分析界增长构成折衷。没有单请求CDF或真实机器测量。"
+    },
+    {
+      "id": "ecrts-2022-duepco-f10",
+      "source_id": "ecrts-2022-duepco",
+      "figure": "F10",
+      "physical_page": 23,
+      "asset": "assets/ecrts-2022-duepco-F10.png",
+      "sha256": "0d94c6ba207d4b5ff121ffd6d7e6d23ecde0caa5fb304bd15a68021cd2e4aa8c",
+      "width": 2382,
+      "height": 732,
+      "crop_box_pdf_points": [
+        90,
+        271,
+        487,
+        393
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.4：四核Synth 3、REQ:BANK:RESP最旧miss请求的观察处理延迟；只展示大于80周期者，横轴为请求索引，不给墙钟时间。红线是特定配置RTA静态界476周期，也是DUEPCO相对截止期。HPA轴至3000、RTA和DUEPCO轴至600，正文HPA最大3420超出图显示刻度；三图不能按像素高直接比较。DUEPCO接近红线但未超过，证明依据仍是§6分析，有限仿真观测只能检验该样例。"
+    },
+    {
+      "id": "ecrts-2022-duepco-f11",
+      "source_id": "ecrts-2022-duepco",
+      "figure": "F11",
+      "physical_page": 24,
+      "asset": "assets/ecrts-2022-duepco-F11.png",
+      "sha256": "a2276ec8e3c93082f8162bf3ef835dcc8a39c85efaaa711d57877075d9a6bea3",
+      "width": 1650,
+      "height": 762,
+      "crop_box_pdf_points": [
+        170,
+        96,
+        445,
+        223
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.5：(a) 四核/八核分别运行Synth 1或3，各配置以对应PISCOT-C2C整体吞吐归一化并取跨核几何均值，基线为1；相对HPA，DUEPCO在八核Synth 3慢11%。(b)改变kceil=1、2、3，纵轴起点4，不能比柱的像素高度；kceil=3时DUEPCO相对HPA仅慢1%，但放宽参数导致F7上界增大。图表归一化吞吐不是同一绝对吞吐量，更不是端到端时延界。"
     }
   ],
   "sources": {
@@ -28014,6 +28109,24 @@
       "bytes": 1568791,
       "sha256": "95935a4992cb87f077d699ff95d10b8b8bf8d843ccadfcbb6b5f13076ffcc6d9",
       "license_evidence": "Exact publisher PDF physical page 1 explicit CC BY 4.0; each F5–F8 is author analytical/simulated data chart, no separate third-party credit.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ecrts-2022-duepco": {
+      "title": "Parallelism-Aware High-Performance Cache Coherence with Tight Latency Bounds",
+      "authors": [
+        "Reza Mirosanlou",
+        "Mohamed Hassan",
+        "Rodolfo Pellizzoni"
+      ],
+      "version": "ECRTS 2022, LIPIcs 231, article 16, exact 27-page publisher PDF",
+      "doi": "10.4230/LIPIcs.ECRTS.2022.16",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf",
+      "bytes": 2495315,
+      "sha256": "3cc43b014d034152a8c9a638a04d5e1a1c5aa55f11b89279f017308e2c246134",
+      "license_evidence": "Exact publisher PDF physical page 1 explicit CC BY 4.0; F7–F11 are author charts with no separately credited content.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,
