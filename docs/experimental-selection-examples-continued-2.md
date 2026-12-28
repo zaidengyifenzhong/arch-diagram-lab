@@ -132,3 +132,7 @@
 | Minos F6：频率上限与固定频率的功耗CDF比较 | 小多图按控制方式和工作负载成对，统一颜色频率及阈值线；若CDF形状变化，要区分比例、幅度、持续时长与绝对次数。 | [Minos F6](experimental-specialized-performance-continued.md#minos-f6) |
 | Minos F7：不同资源类别随频率的执行时间损失 | 频率敏感性图在相同输入与基线下报告相对执行时间，标出0参考并清楚显示面板纵轴区间；必要时分阶段画。 | [Minos F7](experimental-specialized-performance-continued.md#minos-f7) |
 | Minos F8：两个新工作负载的power/performance约束选择与实测 | 把近邻选参依据和目标工作负载独立实测分面，明确误差是目标约束违反量还是预测–测量差；在目标内截到0要直接说明。 | [Minos F8](experimental-specialized-performance-continued.md#minos-f8) |
+| Minos F9：留一法的功耗近邻、目标误差与距离分箱 | 用近邻选择矩阵、逐样本误差和按距离汇总三种表示连接方法与证据；色标、单位、分箱样本数、误差定义和留出策略齐全。 | [Minos F9](experimental-specialized-performance-continued.md#minos-f9) |
+| Minos F10：同一阈值下p90/p95/p99目标误差 | 多分位目标的对比图把被预测量的分位和评估误差的聚合层次写清；用分组柱呈现方法对比，避免将平均误差误读作尾部误差统计。 | [Minos F10](experimental-specialized-performance-continued.md#minos-f10) |
+| Minos F11：性能近邻欧氏距离与性能目标误差分组 | 距离—误差诊断图按度量建色标、保留n与异常值；功耗和性能分别验证，即使同一预测框架也不混用邻居。 | [Minos F11](experimental-specialized-performance-continued.md#minos-f11) |
+| Minos F12：功耗向量分箱粒度的归一误差扫描 | 粒度超参数扫描用统一基准归一化，写出原始误差定义与基准；误差比与目标违反率分开，展示相对趋势但不夸大最佳参数的泛化。 | [Minos F12](experimental-specialized-performance-continued.md#minos-f12) |

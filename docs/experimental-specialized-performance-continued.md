@@ -799,3 +799,79 @@
 **数据 → 画法：** 把近邻选参依据和目标工作负载独立实测分面，明确误差是目标约束违反量还是预测–测量差；在目标内截到0要直接说明。 对读 [同源前置分布与分类](experimental-specialized-performance-continued.md#minos-f2)。
 
 </details>
+
+<a id="minos-f9"></a>
+## 原图卡：Minos F9：留一法的功耗近邻、目标误差与距离分箱
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三面板：三角余弦相似矩阵，按工作负载的p90目标误差，距离分箱平均误差和n](../experimental/assets/arxiv-2026-minos-F9.png)](../experimental/assets/arxiv-2026-minos-F9.png)
+
+**F9，物理 p19，arXiv 2604.03591v3，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-minos.md#minos-f9) · [原文](https://arxiv.org/pdf/2604.03591v3#page=19)。
+
+**先看图：** 矩阵青色表示误差0吗？F9(c)柱高8%是横轴余弦相似度8%还是分箱里的平均目标误差？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.2–7.3/F9：每次留出一个独特应用，最大输入/批大小仅一个，使用最近的功耗邻居推频率，再在留出应用上核验。青色选中最近邻而非误差值；(b)比较Guerreiro平均功耗分类与Minos分布方法，纵轴p90超1.3×TDP目标的百分比，平均14% vs 4%。(c)各距离箱中的误差均值附样本数，少量样本不支撑普适定律；横轴印“%Cosine Similarity”，正文/图注称cosine distance bins，原样保留并注明度量命名不一致，不把低相似度当近邻更近的证明。
+
+**数据 → 画法：** 用近邻选择矩阵、逐样本误差和按距离汇总三种表示连接方法与证据；色标、单位、分箱样本数、误差定义和留出策略齐全。 对读 [同源前置分布与分类](experimental-specialized-performance-continued.md#minos-f2)。
+
+</details>
+
+<a id="minos-f10"></a>
+## 原图卡：Minos F10：同一阈值下p90/p95/p99目标误差
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三分位点分组柱，对比Guerreiro分类和Minos，平均功耗目标误差](../experimental/assets/arxiv-2026-minos-F10.png)](../experimental/assets/arxiv-2026-minos-F10.png)
+
+**F10，物理 p20，arXiv 2604.03591v3，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-minos.md#minos-f10) · [原文](https://arxiv.org/pdf/2604.03591v3#page=20)。
+
+**先看图：** p99柱9%是否就是预测误差的99分位数？三个柱的分母相同吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.2.1/§7.3/F10：针对要限制的功耗分位目标p90/p95/p99分别选频率并比较超1.3×TDP目标的误差；柱是跨工作负载的平均预测误差，Minos 4%、6%、9%，不是预测误差自身的p90/p95/p99。改变分位改变被约束的量而非简单改变置信水平，且目标仍为1.3×TDP。对照F9逐应用结果可看少量难预测工作负载。
+
+**数据 → 画法：** 多分位目标的对比图把被预测量的分位和评估误差的聚合层次写清；用分组柱呈现方法对比，避免将平均误差误读作尾部误差统计。 对读 [同源前置分布与分类](experimental-specialized-performance-continued.md#minos-f2)。
+
+</details>
+
+<a id="minos-f11"></a>
+## 原图卡：Minos F11：性能近邻欧氏距离与性能目标误差分组
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三角欧氏距离矩阵，逐工作负载%性能损失超阈误差，按距离分箱平均误差与n](../experimental/assets/arxiv-2026-minos-F11.png)](../experimental/assets/arxiv-2026-minos-F11.png)
+
+**F11，物理 p20，arXiv 2604.03591v3，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-minos.md#minos-f11) · [原文](https://arxiv.org/pdf/2604.03591v3#page=20)。
+
+**先看图：** F11青色近邻能否直接沿用F9？>15距离箱误差更小是否证明距离越大越好？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.2.2/F11：性能近邻使用F4两维利用率的欧氏距离，不是F9功耗分布的余弦度量；按留出工作负载测超5%性能损失的百分点差，0表示达到目标，不是执行时间零变化。正文报11种独特工作负载8种满足目标、平均误差3%。(c)距离分箱均值及n分别可读，>15 bin样本数2、均值2%，不呈严格单调，正文也说趋势不如F9明确。不可把不同近邻、距离域或目标误差当同量。
+
+**数据 → 画法：** 距离—误差诊断图按度量建色标、保留n与异常值；功耗和性能分别验证，即使同一预测框架也不混用邻居。 对读 [同源前置分布与分类](experimental-specialized-performance-continued.md#minos-f2)。
+
+</details>
+
+<a id="minos-f12"></a>
+## 原图卡：Minos F12：功耗向量分箱粒度的归一误差扫描
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六种bin width（0.05–0.3）柱，误差相对0.1基准，100%参考线](../experimental/assets/arxiv-2026-minos-F12.png)](../experimental/assets/arxiv-2026-minos-F12.png)
+
+**F12，物理 p21，arXiv 2604.03591v3，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-minos.md#minos-f12) · [原文](https://arxiv.org/pdf/2604.03591v3#page=21)。
+
+**先看图：** 127%意味着新工作负载功耗超TDP 127%吗？0.05的90%能证明普适最优箱宽吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.4/F12：对每个工作负载T，定义Err_c(T)=|p90(T)−p90(NN_c(T))|，NN随特征分箱宽c变化。各c的平均误差相对c=0.1平均误差归一化，100%为参考；0.25约127%表示该平均误差相对基准高27%，不是绝对功耗/超TDP比例，也不是F8–F11的约束违反量。作者说明0.1/0.15/0.2平均归一误差差异<10%，最细或最粗的结果受样本集及方法限制，算法1可选宽度。
+
+**数据 → 画法：** 粒度超参数扫描用统一基准归一化，写出原始误差定义与基准；误差比与目标违反率分开，展示相对趋势但不夸大最佳参数的泛化。 对读 [同源前置分布与分类](experimental-specialized-performance-continued.md#minos-f2)。
+
+</details>
