@@ -131,6 +131,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'parma-ditam-2024-bwma': '专用加速器与可重构/存内计算平台',
     'ecrts-2023-grrof': '缓存、地址转换与DRAM系统',
     'ecrts-2022-duepco': '缓存、地址转换与DRAM系统',
+    'ecrts-2022-pcc': '缓存、地址转换与DRAM系统',
     'arxiv-2026-decompresso': '专用加速器与可重构/存内计算平台',
     'arxiv-2026-amisim': '模拟器与仿真平台',
     'arxiv-2026-sbox': '内存保护与资源隔离构件',

@@ -830,3 +830,72 @@ F1先界定目标硬件，F2按一致性状态和拥有者细化总线及bank服
 **选图建议：** 当证明依赖图中的结构性极值时，可颜色区分候选路径同时保留完整DAG，声明这些是组合结构而非实测。
 
 </details>
+
+<a id="case-pcc"></a>
+## 232. PCC：如何用同一缓存行场景比较不同一致性机制
+
+F1先定义基础仲裁时间，F2用三核同样的A/B请求场景暴露既有方案的不同延迟与命中行为；F3界定目标逻辑统一总线，F4沿用F2的初始条件和编号说明新方案。与[DUEPCO](#case-duepco)对读：两者追求可预测的一致性，但PCC在逻辑统一仲裁下非抢占式完成请求，而DUEPCO用分离REQ/RESP与多个bank并行；不能将不同架构假设下的界直接排名。
+
+### F1：四种总线仲裁策略的理论等待示意
+
+[![TDM、RR、WRR、HRR四面板，对同一分析核C2显示总线与分配顺序](../gallery/assets/ecrts-2022-pcc-F1-ae7a095dbcc3df25.png)](../gallery/papers/ecrts-2022-pcc.md#f1)
+
+*样本外原图 · PCC · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2022-pcc.md#f1) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.17/LIPIcs.ECRTS.2022.17.pdf#page=4)*
+
+**先看图：** 同样是RR，为什么(c)与(d)中前面的访问序列不同？图上横向长度是实测周期数吗？
+
+<details><summary>核对答案与画法</summary>
+
+§2.2/F1：TDM为每核固定时隙，RR在有ready请求的核间轮转，WRR/HRR允许不同权重；图示WRR连续分配同核权重，HRR将权重按周期分散，故序列不同。(a/b)写A，(c/d)例示A/B/C，不能把四个面板视为同一实验。Larb与Lacc区分分析核等待至获服务的阶段以及访问服务；时隙宽度需覆盖足够的服务时间。横轴无量化刻度，是界推导的示意。
+
+**选图建议：** 绘制仲裁场景时保持颜色表示核、并排显示总线请求和获得服务者，注明权重、就绪条件、等待端点和理论示意性质。
+
+</details>
+
+### F2：三种既有缓存一致性方案的同场景时序
+
+[![PMSI/PMESI、DISCO、PMSI*三面板，三核状态、数据方向、TDM slot及分解延迟](../gallery/assets/ecrts-2022-pcc-F2-ac8aef3fbe31d3d0.png)](../gallery/papers/ecrts-2022-pcc.md#f2)
+
+*样本外原图 · PCC · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2022-pcc.md#f2) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.17/LIPIcs.ECRTS.2022.17.pdf#page=6)*
+
+**先看图：** 三个面板为何有完全不同的A/B后续命中？时隙宽度能否直接用像素衡量？
+
+<details><summary>核对答案与画法</summary>
+
+§3：本文构造初始A在共享内存、B为C2修改的缓存行的同一请求序列；关注C2写A。PMSI/PMESI(a)缺少C2C，等待C0回写A及C2自身B回写，形成Linter-coh与Lintra-coh；DISCO(b)限制私有缓存保留修改行、直接共享内存服务写请求，缩短写等待但后续访问可能miss；PMSI* (c)直接C2C却限制共享保留，部分后续B读变miss。图注明确TDM时隙在模型中固定宽度，图为排版显示不同宽度，不能按像素估计周期或用命中数推导总程序性能。
+
+**选图建议：** 跨方案用相同事件编号、缓存行身份、初始状态和观察目标；另设数据方向行和仲裁行，标注被比较时延的起止及非比例时隙。
+
+</details>
+
+### F3：逻辑统一snooping总线的目标系统
+
+[![N核各私有L1、共享snooping bus、LLC/off-chip memory逻辑拓扑](../gallery/assets/ecrts-2022-pcc-F3-2b5320789cd8715e.png)](../gallery/papers/ecrts-2022-pcc.md#f3)
+
+*样本外原图 · PCC · 物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2022-pcc.md#f3) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.17/LIPIcs.ECRTS.2022.17.pdf#page=8)*
+
+**先看图：** 图只画一条粗总线，PCC是否强制所有物理连接都必须由同一根总线实现？
+
+<details><summary>核对答案与画法</summary>
+
+§4/F3：逻辑统一要求一致性消息与数据传输不重叠，已获得总线的请求非抢占服务；物理上可为不同总线或点到点网络，只要仲裁符合约束。允许L1之间直传，同一次核心发出的数据可同时送其他核和共享内存。私有L1为write-allocate write-back，层次inclusive；支持in-order/OoO混合，假设请求在图示层次完成，不含其他片外竞争。该图不说明物理线数、带宽、缓存容量或具体商品处理器。
+
+**选图建议：** 系统模型图注明逻辑拓扑而非物理互连，并附服务、并发与缓存包含性假设；将数据传输能否重叠表述为条件而非线条数量。
+
+</details>
+
+### F4：PCC新方案与旧方案的相同请求对照
+
+[![三核请求、状态变化、共享存储和核间方向与TDM时隙，沿用F2编号](../gallery/assets/ecrts-2022-pcc-F4-e07685d91d666ed8.png)](../gallery/papers/ecrts-2022-pcc.md#f4)
+
+*样本外原图 · PCC · 物理 p11 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2022-pcc.md#f4) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.17/LIPIcs.ECRTS.2022.17.pdf#page=11)*
+
+**先看图：** F4为何没有单独的核间／核内一致性延迟线？原图是否证明所有内存请求均零竞争？
+
+<details><summary>核对答案与画法</summary>
+
+§5.1/F4：同F2初始条件与事件编号，TDM结合MSI。C1读B时C2可同时将B传给C1及共享内存，二者保留S态；C2写A获准后C0当次时隙直接给数据，C2保留M态；后续读A/B命中。模型允许请求获服务后不被另一请求打断，从而例中只剩Larb/Lacc两种延迟；获准前仍有仲裁等待，其他内存层竞争未建模。不是普遍硬件测量或无干扰证明。
+
+**选图建议：** 方案图复用基线场景、颜色、事件号及泳道，直接显示哪些等待项被消除；仍需独立实验展示实际界与性能条件。
+
+</details>
