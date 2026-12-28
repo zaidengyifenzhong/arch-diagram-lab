@@ -183,3 +183,56 @@ F2左侧把一个TPC放大为两个SM及warp scheduler/CUDA cores；右侧任务
 **选图建议：** 同一ROI、同一事件序列的两幅图，仅改变聚合边界，使新增统计保留时间分辨率一目了然；用真实时间序列验证，再明确分箱、平滑及代码标签如何得到。
 
 </details>
+
+<a id="case-dcsim"></a>
+## 221. dcSim：交换机队列、全网路径、理想时序与多跳反例
+
+F1从交换机出口的4种队列和仲裁器开始，F2换到三层拓扑展示路径探测及延迟发送；附录F14用同一时间轴说明单输出端的理想周期。[F3原文物理p8](https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=8)构造多跳反例：失败的Sim不再产生Data，时间顺序可再次冲突，所以成功探测不构成全网无丢包保证。
+
+### F1：交换机出口与主机的独立队列及优先仲裁
+
+[![四队列SIM、SIM-ACK、DATA-ACK、DATA，SIM经过token bucket后与其余队列合入一个优先仲裁器及速率C出口](../gallery/assets/nines-2026-dcsim-F1-d1c77bc097197fc9.png)](../gallery/papers/nines-2026-dcsim.md#f1)
+
+*样本外原图 · dcSim · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/nines-2026-dcsim.md#f1) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=4)*
+
+**先看图：** 四条队列都经过token bucket吗？图中蓝格和黄格是否表示相同数量的字节？
+
+<details><summary>核对答案与画法</summary>
+
+§2.3/F1：每交换机输出端和主机侧设四个严格优先、非抢占队列（0最高），仅SIM队列经token bucket限速。蓝色探测/ACK短包长度ℓ（例64 B），DATA长度L（例9 KB），每短包队列容量B个包，如12；DATA获余下缓冲区。颜色大小是类型/尺寸示意，不是比例尺，不推出实际占用。C是网络统一假设线速，Eq.1理想忽略ACK下rSim=C/(L/ℓ+1)，Eq.2对近对称通信加ACK开销；速率限制意在避免高优先探测挤占数据。
+
+**选图建议：** 局部硬件图明确队列类别、深度单位、仲裁优先级和共享出口；限定哪些路径经过限速，不能把理想仲裁变成实测带宽。
+
+</details>
+
+### F2：同一三层拓扑上的探测、确认及数据路径
+
+[![S、D和三层网络，红SIM1因队列满丢弃，绿SIM2成功，蓝SIM-ACK2沿任意返回路，随后首个Data沿绿路径](../gallery/assets/nines-2026-dcsim-F2-5d42e9fd9997aaf0.png)](../gallery/papers/nines-2026-dcsim.md#f2)
+
+*样本外原图 · dcSim · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/nines-2026-dcsim.md#f2) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=6)*
+
+**先看图：** SIM-ACK2是否表示第二个Data必须先发？返回蓝路径和后续Data路径相同吗？
+
+<details><summary>核对答案与画法</summary>
+
+§2.4/F2：源端有两个ready Data时发送两个探测，源端随机端口改变ECMP路径；红Sim1遇满队列丢弃，绿Sim2成功，D的返回ACK可能经蓝色任意路径。源按成功ACK把Sim2与队首第一个Data绑定，复用其源端口/路径，由tSim+RTTmax定时调度发送，不按探测编号绑定同编号Data。示例编号表达逻辑顺序，箭头不是同时传输或实际测量时间，拓扑只是示意；F3的反例说明成功探测并不保证同路径Data一定成功。
+
+**选图建议：** 在同一拓扑上分色标记尝试、成功路径、反馈路径，编号表示依赖而不是周期；明确路径复用与队首绑定的独立关系。
+
+</details>
+
+### F14：附录单端口token bucket的理想服务时序
+
+[![without DATA与with DATA的两条时间轴，蓝短包、延迟RTTmax、L/C空档与黄色DATA](../gallery/assets/nines-2026-dcsim-F14-c8141bd2ba6cbbaf.png)](../gallery/papers/nines-2026-dcsim.md#f14)
+
+*样本外原图 · dcSim · 物理 p21 · CC BY 4.0 · [署名与裁切](../gallery/papers/nines-2026-dcsim.md#f14) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=21)*
+
+**先看图：** 黄色块是无DATA时间轴的原始空闲区填充吗？这张图能证明多跳网络从不丢包吗？
+
+<details><summary>核对答案与画法</summary>
+
+附录A Theorem1/F14：假定单输出队列，忽略ACK、流无限且队列在首包后持续非空，token bucket初始有多个token，允许短包初始突发；稳态探测间隔(ℓ+L)/C，无Data时留下L/C空档；Data经RTTmax后到达，非抢占服务并与探测逐渐交替，从而在该理想假设下总速率趋近C。实际多跳情况的F3必须另外阅读，成功探测不能推出Data零丢包，也不能把图中横轴距离或蓝/黄矩形长度直接测量。
+
+**选图建议：** 理想调度性质适合并排两条共享时间轴，标记关键间隔、初始突发及稳态；证明范围写在图旁，反例与真实实验单独展示。
+
+</details>

@@ -16462,6 +16462,78 @@
       "alt_text": "上方ROI 0至T全段事件聚合，下方同样事件点按等宽B0至B3分箱",
       "source_note": "§3–3.3/F1：a和b共享同一个ROI和示意事件序列，原有方法跨整段执行聚合；新增方法以固定宽度TB的半开区间[iTB,(i+1)TB)累积事件，i=floor(t/TB)，并在运行中按需增加bins。点及间距是示意，不提供真实事件次数、频率或周期数；四个箱并不限制实现只能有四个窗口。本文具体实验TB=5000 cycles，median filter宽度mw依图而异；标签根据每个窗口高频指令与代码符号匹配、过滤和合并，不能把下图当实际trace或硬件性能计数器布局。其计数扩展覆盖gem5 O3CPU、Classic/Ruby cache及Simple/DRAM controller，评估限64位Arm。",
       "paper_notice": "出版PDF物理p1明确CC BY；[Frontiers版权声明](https://www.frontiersin.org/legal/copyright-statement)确认当前版本为CC BY 4.0。此处为2026年1月8日更正后的2025年文章PDF，F1是计数窗口的抽象对比，非硬件拓扑或真实测量；F2–F6是实验结果。"
+    },
+    {
+      "id": "nines-2026-dcsim-F1-d1c77bc097197fc9",
+      "asset": "assets/nines-2026-dcsim-F1-d1c77bc097197fc9.png",
+      "paper_id": "nines-2026-dcsim",
+      "paper_short": "dcSim",
+      "paper_title": "Simulate Before Sending: Rethinking Transport in Datacenter Networks",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "交换机出口与主机的独立队列及优先仲裁",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1440,
+      "height": 726,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=4",
+      "source_version": "NINeS 2026, OASIcs 139, article 19, pp. 19:1–19:22, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Dan Straussman、Isaac Keslassy、Alexander Shpiner、Liran Liss. Simulate Before Sending: Rethinking Transport in Datacenter Networks. NINeS 2026, OASIcs 139, article 19, pp. 19:1–19:22, publisher PDF. DOI: https://doi.org/10.4230/OASIcs.NINeS.2026.19. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "四队列SIM、SIM-ACK、DATA-ACK、DATA，SIM经过token bucket后与其余队列合入一个优先仲裁器及速率C出口",
+      "source_note": "§2.3/F1：每交换机输出端和主机侧设四个严格优先、非抢占队列（0最高），仅SIM队列经token bucket限速。蓝色探测/ACK短包长度ℓ（例64 B），DATA长度L（例9 KB），每短包队列容量B个包，如12；DATA获余下缓冲区。颜色大小是类型/尺寸示意，不是比例尺，不推出实际占用。C是网络统一假设线速，Eq.1理想忽略ACK下rSim=C/(L/ℓ+1)，Eq.2对近对称通信加ACK开销；速率限制意在避免高优先探测挤占数据。",
+      "paper_notice": "正式出版PDF物理p1明确CC BY 4.0；F1、F2、F14为队列、网络路径和理想时序机制。F3反例含交换机图标，来源未单独核验，只提供[原文物理p8](https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=8)；F4–F13为实验/实证图。dcSim的“simulate”是实际数据平面的探测协议，不等于一个供研究人员配置并运行的离线仿真器。"
+    },
+    {
+      "id": "nines-2026-dcsim-F2-5d42e9fd9997aaf0",
+      "asset": "assets/nines-2026-dcsim-F2-5d42e9fd9997aaf0.png",
+      "paper_id": "nines-2026-dcsim",
+      "paper_short": "dcSim",
+      "paper_title": "Simulate Before Sending: Rethinking Transport in Datacenter Networks",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "同一三层拓扑上的探测、确认及数据路径",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 2382,
+      "height": 1008,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=6",
+      "source_version": "NINeS 2026, OASIcs 139, article 19, pp. 19:1–19:22, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Dan Straussman、Isaac Keslassy、Alexander Shpiner、Liran Liss. Simulate Before Sending: Rethinking Transport in Datacenter Networks. NINeS 2026, OASIcs 139, article 19, pp. 19:1–19:22, publisher PDF. DOI: https://doi.org/10.4230/OASIcs.NINeS.2026.19. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "S、D和三层网络，红SIM1因队列满丢弃，绿SIM2成功，蓝SIM-ACK2沿任意返回路，随后首个Data沿绿路径",
+      "source_note": "§2.4/F2：源端有两个ready Data时发送两个探测，源端随机端口改变ECMP路径；红Sim1遇满队列丢弃，绿Sim2成功，D的返回ACK可能经蓝色任意路径。源按成功ACK把Sim2与队首第一个Data绑定，复用其源端口/路径，由tSim+RTTmax定时调度发送，不按探测编号绑定同编号Data。示例编号表达逻辑顺序，箭头不是同时传输或实际测量时间，拓扑只是示意；F3的反例说明成功探测并不保证同路径Data一定成功。",
+      "paper_notice": "正式出版PDF物理p1明确CC BY 4.0；F1、F2、F14为队列、网络路径和理想时序机制。F3反例含交换机图标，来源未单独核验，只提供[原文物理p8](https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=8)；F4–F13为实验/实证图。dcSim的“simulate”是实际数据平面的探测协议，不等于一个供研究人员配置并运行的离线仿真器。"
+    },
+    {
+      "id": "nines-2026-dcsim-F14-c8141bd2ba6cbbaf",
+      "asset": "assets/nines-2026-dcsim-F14-c8141bd2ba6cbbaf.png",
+      "paper_id": "nines-2026-dcsim",
+      "paper_short": "dcSim",
+      "paper_title": "Simulate Before Sending: Rethinking Transport in Datacenter Networks",
+      "figure_number": 14,
+      "figure_title": "图 14",
+      "figure_type": "附录单端口token bucket的理想服务时序",
+      "category": "非实验图",
+      "pdf_page": 21,
+      "width": 2370,
+      "height": 528,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=21",
+      "source_version": "NINeS 2026, OASIcs 139, article 19, pp. 19:1–19:22, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 14 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Dan Straussman、Isaac Keslassy、Alexander Shpiner、Liran Liss. Simulate Before Sending: Rethinking Transport in Datacenter Networks. NINeS 2026, OASIcs 139, article 19, pp. 19:1–19:22, publisher PDF. DOI: https://doi.org/10.4230/OASIcs.NINeS.2026.19. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=1. Complete Figure 14 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "without DATA与with DATA的两条时间轴，蓝短包、延迟RTTmax、L/C空档与黄色DATA",
+      "source_note": "附录A Theorem1/F14：假定单输出队列，忽略ACK、流无限且队列在首包后持续非空，token bucket初始有多个token，允许短包初始突发；稳态探测间隔(ℓ+L)/C，无Data时留下L/C空档；Data经RTTmax后到达，非抢占服务并与探测逐渐交替，从而在该理想假设下总速率趋近C。实际多跳情况的F3必须另外阅读，成功探测不能推出Data零丢包，也不能把图中横轴距离或蓝/黄矩形长度直接测量。",
+      "paper_notice": "正式出版PDF物理p1明确CC BY 4.0；F1、F2、F14为队列、网络路径和理想时序机制。F3反例含交换机图标，来源未单独核验，只提供[原文物理p8](https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=8)；F4–F13为实验/实证图。dcSim的“simulate”是实际数据平面的探测协议，不等于一个供研究人员配置并运行的离线仿真器。"
     }
   ],
   "paper_objects": [
@@ -17434,6 +17506,11 @@
       "paper_id": "frontiers-2025-procsim",
       "object_group": "模拟器与仿真平台",
       "specific_object": "gem5全系统仿真的分箱计数、指令事件与代码区域性能诊断"
+    },
+    {
+      "paper_id": "nines-2026-dcsim",
+      "object_group": "互连、网络接口与数据通路",
+      "specific_object": "数据中心探测式传输的本地队列、ECMP路径与时序抽象"
     }
   ],
   "reading_guides": [
@@ -24360,7 +24437,38 @@
           "url": "https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2025.1669101/pdf#page=3"
         }
       ]
+    },
+    {
+      "paper_id": "nines-2026-dcsim",
+      "primary_object": "互连、网络接口与数据通路",
+      "specific_object": "数据中心探测式传输的本地队列、ECMP路径与时序抽象",
+      "conditional_design_advice": "用机制图分开单端口资源、端到端路径和时序；另用反例限定局部证明的可推广范围，再通过不同拓扑、负载和缓冲条件的结果验证近似而非绝对性质。",
+      "this_paper_figure_sequence": "F1 分队列仲裁 → F2 同一数据包与探测路径示例 → F3 多级反例 → F4–F13 实验支持与敏感性 → F14 附录单端口理想交替证明示例。",
+      "source_ambiguity_or_scope": "正式出版PDF物理p1明确CC BY 4.0；F1、F2、F14为队列、网络路径和理想时序机制。F3反例含交换机图标，来源未单独核验，只提供[原文物理p8](https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=8)；F4–F13为实验/实证图。dcSim的“simulate”是实际数据平面的探测协议，不等于一个供研究人员配置并运行的离线仿真器。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=4"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=6"
+        },
+        {
+          "figure_id": "F14",
+          "pdf_pages": [
+            21
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.19/OASIcs.NINeS.2026.19.pdf#page=21"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录194篇论文的712个非实验图示条目（709个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile 共148篇／480条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录195篇论文的715个非实验图示条目（712个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim 共149篇／483条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
