@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **1252 张实验原图（195 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **1253 张实验原图（196 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -52,7 +52,7 @@
 - [HPC 实机性能、功率与能效](experimental-hpc-energy.md)：46 张完整原图。
 - [内存仲裁、预取与延迟预算](experimental-memory-arbitration.md)：39 张完整原图。
 - [GPU调度、资源分配与闭环控制](experimental-gpu-scheduling.md)：5 张完整原图。
-- [仿真器事件计数、时间分箱与性能诊断](experimental-simulator-profiling.md)：9 张完整原图。
+- [仿真器事件计数、时间分箱与性能诊断](experimental-simulator-profiling.md)：10 张完整原图。
 - [FPGA部分重配置与运行时调度](experimental-fpga-orchestration.md)：2 张完整原图。
 - [数据中心传输协议：负载、拓扑、机制与敏感性验证](experimental-network-transport-validation.md)：10 张完整原图。
 - [并行 RTL 仿真：宿主开销、强弱扩展与成本](experimental-rtl-scaling.md)：13 张完整原图。

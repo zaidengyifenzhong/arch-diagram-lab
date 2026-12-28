@@ -1353,6 +1353,7 @@
   "openvadl-qemu-f6": "docs/experimental-simulator-profiling.md#openvadl-qemu-f6",
   "openvadl-qemu-f7": "docs/experimental-simulator-profiling.md#openvadl-qemu-f7",
   "openvadl-qemu-f8": "docs/experimental-simulator-profiling.md#openvadl-qemu-f8",
+  "punxa-f4": "docs/experimental-simulator-profiling.md#punxa-f4",
   "fpgart-f2": "docs/experimental-fpga-orchestration.md#fpgart-f2",
   "fpgart-f3": "docs/experimental-fpga-orchestration.md#fpgart-f3",
   "dcsim-f4": "docs/experimental-network-transport-validation.md#dcsim-f4",

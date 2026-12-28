@@ -174,3 +174,22 @@
 **数据 → 画法：** 局部性能主张用分阶段消融和功能范围匹配的对照，保留完整基线与缩减基线区别；与全程序速度实验共同解释但不互相替代。
 
 </details>
+
+<a id="punxa-f4"></a>
+## 原图卡：Punxa F4：自定义指令优化前后的嵌套函数执行轨迹
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![上下两组Perfetto时间轨迹，JpegEncoder构造、Compress、WriteCompressedData与getYCCArray嵌套](../experimental/assets/ell-2025-punxa-F4.png)](../experimental/assets/ell-2025-punxa-F4.png)
+
+**F4，物理 p6，Electronics Letters 61:e70300 (2025), exact 8-page publisher PDF mirrored by Universitat Autònoma de Barcelona repository，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ell-2025-punxa.md#punxa-f4) · [原文](https://ddd.uab.cat/pub/artpub/2025/313505/Electronics_Letters_-_2025_-_Castells_Rufas_-_Punxa_A_Python_Based_RISC_V_System_Simulator_for_Education.pdf#page=6)。
+
+**先看图：** 上下两次轨迹中哪一段发生明显变化？能不能直接用像素宽度报告具体周期数或已验证的真实芯片加速比？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3/F4：作者让同一JPEG encoder二进制通过命令行flag分别启用/禁用RGB到YCbCr转换自定义指令（CI），组合两次模拟轨迹到Perfetto。较短的下方轨迹主要缩短构造与getYCCArray前段；后续Compress/WriteCompressedData重复调用仍明显存在，故局部优化和整个程序执行时间需要分开。图无明确数值时间轴、配置标签或周期单位，不能从像素宽度给出精确速度比，较短轨迹对应CI是依据上下文所作推断（正文未逐行标明）。该验证来自教学模型，并非实际硬件计时；模型边界见[F1/F2](../gallery/papers/ell-2025-punxa.md)。另读原文F3（同页）：用TRACEMEM/ECALL捕获变量地址与长度，画的是模拟程序的地址区域，而不是物理内存互连；不要把其空间长度直接与F4时间宽度比较。
+
+**数据 → 画法：** 对同一个二进制有无优化的轨迹使用同一时间尺度，保留函数嵌套和明确配置行名；加上刻度及工作量，另外报告端到端时间与局部事件，防止将示意截图当精确实验曲线。
+
+</details>

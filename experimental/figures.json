@@ -23853,6 +23853,25 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.4、表A.9：固定N=40和同一45门操作电路，以4节点16 MPI为基准；128节点为32倍资源。图中相对效率可由表A.9核验：总166.90/(32×11.90)≈43.8%，计算115.75/(32×4.57)≈79.2%。总运行时间实际11.90/166.90≈7.1%，总体加速约14倍。图注称relative time，但图轴和数字对应资源归一化并行效率；该结果是宿主模拟器扩展，不是量子芯片并行效率。"
+    },
+    {
+      "id": "ell-2025-punxa-f4",
+      "source_id": "ell-2025-punxa",
+      "figure": "F4",
+      "physical_page": 6,
+      "asset": "assets/ell-2025-punxa-F4.png",
+      "sha256": "6f6110b598456a62ebd8ab3729afda506c244c14bf1bba4706b1a77ac4f0d24d",
+      "width": 1464,
+      "height": 348,
+      "crop_box_pdf_points": [
+        306,
+        320,
+        550,
+        378
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3/F4：作者让同一JPEG encoder二进制通过命令行flag分别启用/禁用RGB到YCbCr转换自定义指令（CI），组合两次模拟轨迹到Perfetto。较短的下方轨迹主要缩短构造与getYCCArray前段；后续Compress/WriteCompressedData重复调用仍明显存在，故局部优化和整个程序执行时间需要分开。图无明确数值时间轴、配置标签或周期单位，不能从像素宽度给出精确速度比，较短轨迹对应CI是依据上下文所作推断（正文未逐行标明）。该验证来自教学模型，并非实际硬件计时；模型边界见[F1/F2](../gallery/papers/ell-2025-punxa.md)。另读原文F3（同页）：用TRACEMEM/ECALL捕获变量地址与长度，画的是模拟程序的地址区域，而不是物理内存互连；不要把其空间长度直接与F4时间宽度比较。"
     }
   ],
   "sources": {
@@ -27790,6 +27809,24 @@
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_evidence_url": "https://arxiv.org/abs/2511.03359v3",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ell-2025-punxa": {
+      "title": "Punxa: A Python-Based RISC-V System Simulator for Education",
+      "authors": [
+        "David Castells-Rufas",
+        "David Novo",
+        "Xavier Martorell"
+      ],
+      "version": "Electronics Letters 61:e70300 (2025), exact 8-page publisher PDF mirrored by Universitat Autònoma de Barcelona repository",
+      "doi": "10.1049/ell2.70300",
+      "url": "https://ddd.uab.cat/pub/artpub/2025/313505/Electronics_Letters_-_2025_-_Castells_Rufas_-_Punxa_A_Python_Based_RISC_V_System_Simulator_for_Education.pdf",
+      "bytes": 615565,
+      "sha256": "f308b6a8475d1ef88688ecbf3059408942371da933e4c9e6c9ce12e190d0a802",
+      "license_evidence": "Exact 8-page publisher PDF archived by UAB, physical p1 states Creative Commons Attribution License, clickable CC BY 4.0 license URL, ©2025 The Authors. F4 is author-generated Perfetto timeline, no separate third-party figure attribution or visible logo; no claim about Perfetto software license.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }

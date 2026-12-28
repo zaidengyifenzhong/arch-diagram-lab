@@ -260,3 +260,4 @@
 | JUQCS-50 F4：不使用LPDDR5的FP32存储弱扩展 | 并列不同配置的曲线时尽量统一坐标；若问题规模相同而资源、精度或内存配置不同，标出控制变量与设备总数，不能按曲线高度单因素排序。 | [JUQCS-50 F4](experimental-hpc-energy.md#juqcs-50-f4) |
 | JUQCS-50 F5：MPI有效带宽与节点间互连限制 | 把实际有效吞吐与接口规格参考线同时画出时注明测量端点、汇总范围、数据大小及二进制/十进制单位；画出拓扑转变但不要将曲线相交当作独立因果证明。 | [JUQCS-50 F5](experimental-hpc-energy.md#juqcs-50-f5) |
 | JUQCS-50 F6：固定40 qubit的强扩展并行效率 | 强扩展固定工作负载，画速度或并行效率必须给基准资源和公式；分计算部分与端到端，可揭示网络竞争导致的扩展收益递减。 | [JUQCS-50 F6](experimental-hpc-energy.md#juqcs-50-f6) |
+| Punxa F4：自定义指令优化前后的嵌套函数执行轨迹 | 对同一个二进制有无优化的轨迹使用同一时间尺度，保留函数嵌套和明确配置行名；加上刻度及工作量，另外报告端到端时间与局部事件，防止将示意截图当精确实验曲线。 | [Punxa F4](experimental-simulator-profiling.md#punxa-f4) |
