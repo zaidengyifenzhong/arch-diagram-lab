@@ -343,3 +343,79 @@
 **数据 → 画法：** 并列分布对照时在每个面板标清中心统计、区间定义和对数轴；若想论证改动规模和收益相关，另画逐item配对散点。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
+
+<a id="lmsysdojo-f20"></a>
+## 原图卡：LMSysDojo F20：阶段平均耗时与条件分布并列
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![上方各资源平均耗时堆叠条；下方各阶段中位数、IQR、p10–p90及样本数](../experimental/assets/arxiv-2026-lmsysdojo-F20.png)](../experimental/assets/arxiv-2026-lmsysdojo-F20.png)
+
+**F20，物理 p33，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f20) · [原文](https://arxiv.org/pdf/2612.31405v1#page=33)。
+
+**先看图：** 上方42分钟是否等于下方11个中位数之和？为何探针阶段n=780而分析n=4242？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录C.3/F20：稳态10小时4242个分析，上图分母统一为4242，未到阶段计0；模型分析约19.9分钟，构建约4.8分钟。下图每阶段仅对应到达该阶段的对象，GPU探针780、实际测量2572，分析4242。已测rollout端到端中位42.4分钟，p10–p90为32.2–62.8，不能由各条件中位数相加求得。
+
+**数据 → 画法：** 同时用共同分母的阶段均值堆叠条说明总体成本、条件箱线展示分布与覆盖率；将端到端统计独立报告。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+
+</details>
+
+<a id="lmsysdojo-f21"></a>
+## 原图卡：LMSysDojo F21：流水线实时快照与六小时队列变化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![顶部各阶段当前计数、左下缓冲组数及训练步骤、右下按组排列的rollout状态](../experimental/assets/arxiv-2026-lmsysdojo-F21.png)](../experimental/assets/arxiv-2026-lmsysdojo-F21.png)
+
+**F21，物理 p34，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f21) · [原文](https://arxiv.org/pdf/2612.31405v1#page=34)。
+
+**先看图：** 同一时刻stage计数与六小时轨迹能拼成一条单rollout的时序吗？每格表示GPU还是rollout？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录C.2–C.3/F21：(a) 同一时刻快照含238分析运行、418排队、46构建、17等待或测量、11组缓冲、训练step75，策略服务step74；(b) 六小时组数轨迹和训练步、重试、最少8个有效组门槛；(c) 同(a)时刻110组，11完成、52处理中、47排队，每小块一个rollout（每组8），颜色阶段而非GPU。训练组增加可能表明trainer限制，等待有效组则可能是rollout限制；不像硬件拓扑，不能从单次快照证明长期瓶颈。
+
+**数据 → 画法：** 排队系统用同一时刻流程快照、跨时段队列曲线、离散任务状态矩阵对读，标清状态对象和时钟，不用算法流程图替代实测证据。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+
+</details>
+
+<a id="lmsysdojo-f22"></a>
+## 原图卡：LMSysDojo F22：异步训练吞吐及局部机制异量纲收益
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左每小时有reward spread的训练组数，右各机制针对各自指标的对数倍数条](../experimental/assets/arxiv-2026-lmsysdojo-F22.png)](../experimental/assets/arxiv-2026-lmsysdojo-F22.png)
+
+**F22，物理 p34，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f22) · [原文](https://arxiv.org/pdf/2612.31405v1#page=34)。
+
+**先看图：** 4.7×是硬件同负载的实测加速吗？右侧所有倍数能相乘得到左侧4.7×吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录C.3/F22：最终异步弹性方案29.7组/h，比较6.2组/h为用最终配置各阶段实测持续时间计算的同步循环（相同20分钟straggler截止），不是另一次完整同步执行实测；中间12、26组/h均1 trainer/1 server，最后1+2e trainers/1+1e servers，e为借入pool节点。右侧3.5× batches/h、5.1× downtime saving、23× GPU-min saving等量纲与参考不同，不能相乘或相加推出总吞吐。
+
+**数据 → 画法：** 并列端到端吞吐和局部机制比值时，注明硬件资源、基线实测或计算、每个比值的独立分母；禁止直接乘局部加速。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+
+</details>
+
+<a id="lmsysdojo-f23"></a>
+## 原图卡：LMSysDojo F23：训练会话负载的四面板轨迹
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![200 gradient steps，输出token、输入token、轮数、交付分析字符中位数，各自轴域](../experimental/assets/arxiv-2026-lmsysdojo-F23.png)](../experimental/assets/arxiv-2026-lmsysdojo-F23.png)
+
+**F23，物理 p35，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f23) · [原文](https://arxiv.org/pdf/2612.31405v1#page=35)。
+
+**先看图：** 训练后期字符数下降是否证明模型推理成本变低？四个子图能用视觉斜率直接对照吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录C.4/F23：每优化器步的训练会话中位数，末60步输出约55–60k（初期约33k），轮数约140–170（初期约105）；输入为读入prompt tokens，可受上下文重用和多轮影响，字符为交付analysis文本长度。不同单位及轴域，字符下降不意味着总token或时间下降；轨迹沿保留训练lineage，非完整独立重复，也非held-out泛化。
+
+**数据 → 画法：** 同阶段多指标用共享横轴小多图、独立纵轴和统计量说明，相对趋势不能替代绝对耗时、吞吐及独立留出评价。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+
+</details>

@@ -20804,6 +20804,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "附录A.4/F16：左图log speedup轴，每指标、每split显示第10–90百分位范围及几何均值刻线，参考1×；右两图箱体为IQR，须线为10–90百分位，文件数和改动行数为规模统计，中位数分别约3/4/4文件及144.5/100/212行。dev30、pre35、post35；不是置信区间，也未呈现同item的收益—改动量对应点，不能推因果或关联。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f20",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F20",
+      "physical_page": 33,
+      "asset": "assets/arxiv-2026-lmsysdojo-F20.png",
+      "sha256": "d1906f832e91225263f8d570d1589b43db281521788da5a6fe357e91bbd72851",
+      "width": 2862,
+      "height": 1416,
+      "crop_box_pdf_points": [
+        59,
+        347,
+        536,
+        583
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录C.3/F20：稳态10小时4242个分析，上图分母统一为4242，未到阶段计0；模型分析约19.9分钟，构建约4.8分钟。下图每阶段仅对应到达该阶段的对象，GPU探针780、实际测量2572，分析4242。已测rollout端到端中位42.4分钟，p10–p90为32.2–62.8，不能由各条件中位数相加求得。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f21",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F21",
+      "physical_page": 34,
+      "asset": "assets/arxiv-2026-lmsysdojo-F21.png",
+      "sha256": "879f70ee016759a8561c9454534410ac346f8ace55accf8efed0b6b540f9ff09",
+      "width": 2862,
+      "height": 1488,
+      "crop_box_pdf_points": [
+        59,
+        82,
+        536,
+        330
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录C.2–C.3/F21：(a) 同一时刻快照含238分析运行、418排队、46构建、17等待或测量、11组缓冲、训练step75，策略服务step74；(b) 六小时组数轨迹和训练步、重试、最少8个有效组门槛；(c) 同(a)时刻110组，11完成、52处理中、47排队，每小块一个rollout（每组8），颜色阶段而非GPU。训练组增加可能表明trainer限制，等待有效组则可能是rollout限制；不像硬件拓扑，不能从单次快照证明长期瓶颈。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f22",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F22",
+      "physical_page": 34,
+      "asset": "assets/arxiv-2026-lmsysdojo-F22.png",
+      "sha256": "f4899e035dc8ae8fb3001882b710837fa71bcd8aa9e0ada998f02128a8d8be12",
+      "width": 2862,
+      "height": 1194,
+      "crop_box_pdf_points": [
+        59,
+        375,
+        536,
+        574
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录C.3/F22：最终异步弹性方案29.7组/h，比较6.2组/h为用最终配置各阶段实测持续时间计算的同步循环（相同20分钟straggler截止），不是另一次完整同步执行实测；中间12、26组/h均1 trainer/1 server，最后1+2e trainers/1+1e servers，e为借入pool节点。右侧3.5× batches/h、5.1× downtime saving、23× GPU-min saving等量纲与参考不同，不能相乘或相加推出总吞吐。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f23",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F23",
+      "physical_page": 35,
+      "asset": "assets/arxiv-2026-lmsysdojo-F23.png",
+      "sha256": "3bb2bf90b21bf1233930506e5a0bff0ab0a28d0a45b90607bc59f503fc9389d2",
+      "width": 2862,
+      "height": 1716,
+      "crop_box_pdf_points": [
+        59,
+        82,
+        536,
+        368
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录C.4/F23：每优化器步的训练会话中位数，末60步输出约55–60k（初期约33k），轮数约140–170（初期约105）；输入为读入prompt tokens，可受上下文重用和多轮影响，字符为交付analysis文本长度。不同单位及轴域，字符下降不意味着总token或时间下降；轨迹沿保留训练lineage，非完整独立重复，也非held-out泛化。"
     }
   ],
   "sources": {
@@ -24155,7 +24231,7 @@
       "url": "https://arxiv.org/pdf/2612.31405v1",
       "bytes": 10995080,
       "sha256": "9243bacf162a71456645f070c1a7ebd0255ddc3d0fe89dd3582b19f478bc4762",
-      "license_evidence": "Exact arXiv 2612.31405v1 abstract declares CC BY 4.0. F3/F5/F7–F16 author plots and captions inspected; no separate third-party attribution or license exception identified. F1/F2/F4/F6 contain brand logos, screenshots or unverified icon artwork; link-only. F17 is pseudocode, link-only. F18–F30 pending.",
+      "license_evidence": "Exact arXiv 2612.31405v1 abstract declares CC BY 4.0. F3/F5/F7–F16/F20–F23 author plots and captions inspected; no separate third-party attribution or license exception identified. F1/F2/F4/F6 contain brand logos, screenshots or unverified icon artwork; link-only. F17 is pseudocode, link-only. F18 contains unverified icon artwork, link-only. F19 and F24–F30 pending.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

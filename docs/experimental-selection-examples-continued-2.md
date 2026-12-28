@@ -100,3 +100,7 @@
 | LMSysDojo F14：候选筛选增益分布与镜像负对照 | 阈值选择不仅画门槛线，还给负对照分布及阈值敏感性；注明替代统计量含义及不同样本、指标分母。 | [LMSysDojo F14](experimental-inference-serving-continued-2.md#lmsysdojo-f14) |
 | LMSysDojo F15：三组数据划分的九种构成百分比 | 用100%堆叠小多图比较多维构成而不是绝对规模；同时呈现每组n，各色只在对应面板内复用，必要时补联合列联表。 | [LMSysDojo F15](experimental-inference-serving-continued-2.md#lmsysdojo-f15) |
 | LMSysDojo F16：专家收益分位跨度与代码改动规模 | 并列分布对照时在每个面板标清中心统计、区间定义和对数轴；若想论证改动规模和收益相关，另画逐item配对散点。 | [LMSysDojo F16](experimental-inference-serving-continued-2.md#lmsysdojo-f16) |
+| LMSysDojo F20：阶段平均耗时与条件分布并列 | 同时用共同分母的阶段均值堆叠条说明总体成本、条件箱线展示分布与覆盖率；将端到端统计独立报告。 | [LMSysDojo F20](experimental-inference-serving-continued-2.md#lmsysdojo-f20) |
+| LMSysDojo F21：流水线实时快照与六小时队列变化 | 排队系统用同一时刻流程快照、跨时段队列曲线、离散任务状态矩阵对读，标清状态对象和时钟，不用算法流程图替代实测证据。 | [LMSysDojo F21](experimental-inference-serving-continued-2.md#lmsysdojo-f21) |
+| LMSysDojo F22：异步训练吞吐及局部机制异量纲收益 | 并列端到端吞吐和局部机制比值时，注明硬件资源、基线实测或计算、每个比值的独立分母；禁止直接乘局部加速。 | [LMSysDojo F22](experimental-inference-serving-continued-2.md#lmsysdojo-f22) |
+| LMSysDojo F23：训练会话负载的四面板轨迹 | 同阶段多指标用共享横轴小多图、独立纵轴和统计量说明，相对趋势不能替代绝对耗时、吞吐及独立留出评价。 | [LMSysDojo F23](experimental-inference-serving-continued-2.md#lmsysdojo-f23) |
