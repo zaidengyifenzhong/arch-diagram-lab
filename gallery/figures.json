@@ -16342,6 +16342,78 @@
       "alt_text": "双面板：S至aggregate culprit及多个jobs；多个victim jobs至aggregate victim与T",
       "source_note": "§4.3/F5、Eq.10–13：左侧聚合顶点ACj使任务τj所有culprit jobs共同受ECB-Union-Multiset推出的γecb_j(t)源侧容量限制；右侧AVx使同一受害任务的多个jobs共同受UCB-Union-Multiset的γucb_x(t)汇侧容量限制。∞表示各分支不另设独立任务级上界，两种聚合可同时加在基础网络上。Theorem 15讨论在该分析模型内的支配关系，不是实际延迟降低量。",
       "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F5 是分析网络和理论时序示例，非缓存硬件拓扑，也不是执行trace。F6–F10 来自合成任务集的可调度性与分析耗时评估，另归实验轨。"
+    },
+    {
+      "id": "nines-2026-accio-F2-094d7f51485f975e",
+      "asset": "assets/nines-2026-accio-F2-094d7f51485f975e.png",
+      "paper_id": "nines-2026-accio",
+      "paper_short": "Accio",
+      "paper_title": "Accio: Rethinking OS-Architecture Co-Design for Next-Gen I/O",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "跨用户态、内核、CPU和NIC的快路径与阻塞接收",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 2382,
+      "height": 1152,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf#page=7",
+      "source_version": "NINeS 2026, OASIcs 139, article 21, pp. 21:1–21:24, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Amirmohammad Nazari、Rajit Manohar、Robert Soulé. Accio: Rethinking OS-Architecture Co-Design for Next-Gen I/O. NINeS 2026, OASIcs 139, article 21, pp. 21:1–21:24, publisher PDF. DOI: https://doi.org/10.4230/OASIcs.NINeS.2026.21. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf#page=1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "左侧两个主机四层泳道及通信链路，右侧阻塞接收方与中断、调度器",
+      "source_note": "§3/F2：左侧是连接已建立、OS已初始化缓冲区及硬件状态后的发送与接收快路径：应用检查I/O Connection Table中的就绪状态，NIC协议卸载和DMA推动数据流。右侧接收线程阻塞时，硬件ready queue提示OS，经中断唤醒，OS恢复上下文，线程再读取数据。不是始终绕过内核；控制面建立连接仍需OS参与。编号表达操作顺序而非时钟周期，虚线分隔角色而非导线；本图不呈现具体延迟。",
+      "paper_notice": "正式出版PDF物理p1明确CC BY 4.0；F2、F3为机制图；F4为实验平台连接示意（不是测量结果）；F1/F5–F8为实验结果，另入实验轨。"
+    },
+    {
+      "id": "nines-2026-accio-F3-39de3006466458fc",
+      "asset": "assets/nines-2026-accio-F3-39de3006466458fc.png",
+      "paper_id": "nines-2026-accio",
+      "paper_short": "Accio",
+      "paper_title": "Accio: Rethinking OS-Architecture Co-Design for Next-Gen I/O",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "TX缓冲区满时的I/O慢路径",
+      "category": "非实验图",
+      "pdf_page": 8,
+      "width": 972,
+      "height": 1068,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf#page=8",
+      "source_version": "NINeS 2026, OASIcs 139, article 21, pp. 21:1–21:24, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Amirmohammad Nazari、Rajit Manohar、Robert Soulé. Accio: Rethinking OS-Architecture Co-Design for Next-Gen I/O. NINeS 2026, OASIcs 139, article 21, pp. 21:1–21:24, publisher PDF. DOI: https://doi.org/10.4230/OASIcs.NINeS.2026.21. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf#page=1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "同样的四层泳道，旧包发送完成、硬件中断、唤醒、新包DMA与发送",
+      "source_note": "§3/F3：应用欲发新数据而TX缓冲区满时先阻塞，NIC完成旧包发送后，专用中断与调度恢复线程，接着发送新包。它与F2(b)同样保留硬件状态表与ready queue，但触发条件由接收数据可用换成发送缓冲区可用；TX Old和TX New是不同操作的包，不是同一包必经的串行传输阶段。",
+      "paper_notice": "正式出版PDF物理p1明确CC BY 4.0；F2、F3为机制图；F4为实验平台连接示意（不是测量结果）；F1/F5–F8为实验结果，另入实验轨。"
+    },
+    {
+      "id": "nines-2026-accio-F4-e99647abdd3e428c",
+      "asset": "assets/nines-2026-accio-F4-e99647abdd3e428c.png",
+      "paper_id": "nines-2026-accio",
+      "paper_short": "Accio",
+      "paper_title": "Accio: Rethinking OS-Architecture Co-Design for Next-Gen I/O",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "FPGA原型与对照服务器实验连接",
+      "category": "非实验图",
+      "pdf_page": 14,
+      "width": 1398,
+      "height": 270,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf#page=14",
+      "source_version": "NINeS 2026, OASIcs 139, article 21, pp. 21:1–21:24, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Amirmohammad Nazari、Rajit Manohar、Robert Soulé. Accio: Rethinking OS-Architecture Co-Design for Next-Gen I/O. NINeS 2026, OASIcs 139, article 21, pp. 21:1–21:24, publisher PDF. DOI: https://doi.org/10.4230/OASIcs.NINeS.2026.21. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf#page=1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "50MHz FPGA、2.6GHz Server 1、Server 2及QSFP连接",
+      "source_note": "§8.1/F4：FPGA原型经QSFP连接Server1，Server2也经QSFP连接Server1，后者运行UDP echo；客户端在FPGA或Server2上测量包处理时间，echo端处理归入网络而排除。原型50MHz，服务器2.6GHz是不同设备的频率，§8.1–8.2以软件RTT减去NIC硬件RTT，使用服务器实际平均约2GHz而非图中标称2.6GHz，将FPGA内部处理时间除以40作为估计；另以CoreMark比值200作比较，不是全网络RTT缩放或实测服务器Accio。该图是实验配置，不代表F2机制中硬件模块的物理内部构造。",
+      "paper_notice": "正式出版PDF物理p1明确CC BY 4.0；F2、F3为机制图；F4为实验平台连接示意（不是测量结果）；F1/F5–F8为实验结果，另入实验轨。"
     }
   ],
   "paper_objects": [
@@ -17299,6 +17371,11 @@
       "paper_id": "ecrts-2026-cacheflow",
       "object_group": "缓存、地址转换与DRAM系统",
       "specific_object": "缓存抢占延迟（CRPD）上界、释放时序与最大流约束建模"
+    },
+    {
+      "paper_id": "nines-2026-accio",
+      "object_group": "互连、网络接口与数据通路",
+      "specific_object": "处理器与操作系统协同的POSIX I/O快速路径、阻塞恢复及FPGA原型"
     }
   ],
   "reading_guides": [
@@ -24160,7 +24237,38 @@
           "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=11"
         }
       ]
+    },
+    {
+      "paper_id": "nines-2026-accio",
+      "primary_object": "互连、网络接口与数据通路",
+      "specific_object": "处理器与操作系统协同的POSIX I/O快速路径、阻塞恢复及FPGA原型",
+      "conditional_design_advice": "若论文优化I/O控制与数据路径，先把软件角色、CPU硬件表、主存与NIC明确分层；再用相同底图比较快慢路径及何时需要OS介入。实验配置图单独标记原型与测量端。",
+      "this_paper_figure_sequence": "F1 传统网络栈与DPDK延迟动机 → F2 快路径和阻塞RX → F3 阻塞TX → F4 实验原型边界 → F5–F8 延迟、CPU占用及进程扩展。",
+      "source_ambiguity_or_scope": "正式出版PDF物理p1明确CC BY 4.0；F2、F3为机制图；F4为实验平台连接示意（不是测量结果）；F1/F5–F8为实验结果，另入实验轨。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf#page=7"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            8
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf#page=8"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            14
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf#page=14"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录191篇论文的707个非实验图示条目（704个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow 共145篇／475条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录192篇论文的710个非实验图示条目（707个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio 共146篇／478条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
