@@ -7,6 +7,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **CXL-NIC F12：批大小扫描与各数据路径实测上限**<br>[<img src="../experimental/assets/micro-2025-cxlnic-F12.png" alt="1500B包，batch 1/2/4/8/16/32，Rx/Tx相对最大吞吐" width="260">](../experimental/assets/micro-2025-cxlnic-F12.png)<br>[读法](experimental-network-interconnect.md#cxl-nic-f12) · [署名](../experimental/credits-micro-2025-cxlnic.md#cxl-nic-f12) | 为批大小扫描画并列柱或线，注明两方向独立分母与负载；另测延迟才可评价批处理吞吐—时延权衡。 |
 | **CacheFlow F9：调和周期任务集下的边界条件**<br>[<img src="../experimental/assets/ecrts-2026-cacheflow-F9.png" alt="调和周期为8ms的2次幂倍数，BRT=8与16双面板" width="260">](../experimental/assets/ecrts-2026-cacheflow-F9.png)<br>[读法](experimental-memory-arbitration.md#cacheflow-f9) · [署名](../experimental/credits-ecrts-2026-cacheflow.md#cacheflow-f9) | 把不同负载生成规则放成独立实验，并用配对方法比较单一功能变体；面板题注明条件，避免把不同样本总体的差异视为消融。 |
 | **CacheFlow F8：低重载惩罚双面板敏感性**<br>[<img src="../experimental/assets/ecrts-2026-cacheflow-F8.png" alt="BRT=1与4，横纵坐标共享，底部共用13方法图例" width="260">](../experimental/assets/ecrts-2026-cacheflow-F8.png)<br>[读法](experimental-memory-arbitration.md#cacheflow-f8) · [署名](../experimental/credits-ecrts-2026-cacheflow.md#cacheflow-f8) | 展示机制收益在低成本条件下缩小的反例；小倍数图共享轴和图例，在正文说明CI、取样条件与重叠区不能推断的事项。 |
 | **CacheFlow F7：重载代价增大后的可调度性曲线**<br>[<img src="../experimental/assets/ecrts-2026-cacheflow-F7.png" alt="BRT=16复用F6方法、利用率与可调度比例刻度" width="260">](../experimental/assets/ecrts-2026-cacheflow-F7.png)<br>[读法](experimental-memory-arbitration.md#cacheflow-f7) · [署名](../experimental/credits-ecrts-2026-cacheflow.md#cacheflow-f7) | 保持同一纵轴、图例与负载范围，将关键模型参数作为面板标题；把预测/分析结果的变化和物理测量区分。 |

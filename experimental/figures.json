@@ -22365,6 +22365,126 @@
       "license": "CC-BY-NC-SA-4.0",
       "review": "§5.1/F7：同Agilex-7切换PCIe设备（可预取MMIO）与CXL Type-2设备（CXL.mem），测H2D设备内存ld/st。对比F4 D2H访问host内存，两者路径不同；正文平均CXL.mem ld/st延迟分别低5.6×/4.5×。图纵轴上限8µs，MMIO-Rd 512/1024/1500B标8.8/18.0/26.9，MMIO-Wr 1024/1500B标8.5/13.3，不能把截顶高度当8µs数值或用柱高估比例。作者将优势归因于CXL.mem支持CPU ld/st及避免MMIO严格排序约束；不是PCIe与CXL所有场景的通用延迟比。",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    {
+      "id": "micro-2025-cxlnic-f10",
+      "source_id": "micro-2025-cxlnic",
+      "figure": "F10",
+      "physical_page": 10,
+      "asset": "assets/micro-2025-cxlnic-F10.png",
+      "sha256": "827911022fc22d52d326325771f287eeecb95c267fbfb1dd7e1d5956d3b278d3",
+      "width": 1482,
+      "height": 888,
+      "crop_box_pdf_points": [
+        315,
+        81,
+        562,
+        229
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§7.1/F10：Type-1 CXL-NIC，网络结构在host memory，比较8种CXL.cache请求组合下unloaded loopback。64B/1500B及median/p99各自对应BF-3基准，不共享绝对时间分母。组合0全部NC请求，64B/1500B的median降46%/32%、p99降49%/38%；组合4只改Rx为CO-write，相比组合0 median增15%/19%。原文关于Comb.2与Comb.1有歧义：表中两者同时区别TxD及Tx请求，不宜将其差分当成单一CO-read消融；若只比较TxD，可用0/2或1/3配对。同源F6展示轮询状态机制，F10展示延迟权衡，后续F11/F12吞吐另有分母。"
+    },
+    {
+      "id": "micro-2025-cxlnic-f11",
+      "source_id": "micro-2025-cxlnic",
+      "figure": "F11",
+      "physical_page": 11,
+      "asset": "assets/micro-2025-cxlnic-F11.png",
+      "sha256": "cbd227e7c59445ad0c5a74e68594d2f07f4d1a6a2d12ba860a131beb0a927456",
+      "width": 1248,
+      "height": 468,
+      "crop_box_pdf_points": [
+        69,
+        602,
+        277,
+        680
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§7.1/F11：400MHz FPGA单周期最多发一个64B CXL.cache request，理论吞吐约204Gbps（400M×64B×8=204.8Gbps，原文204）。连续1500B包、有持续可用descriptor、无host CPU瓶颈；Rx NC-write/NC-P达90%，CO-write73%；Tx NC-read62%，CO/CS48%。这是分别对相同理论请求速率上限归一化的Rx/Tx测试，不能相加成双向同时吞吐。F12则以各路径对应实测最大吞吐为100%，分母不同。文中归因涉及读写往返差别和TxD读取开销，结果没有独立测出两项的各自贡献。"
+    },
+    {
+      "id": "micro-2025-cxlnic-f12",
+      "source_id": "micro-2025-cxlnic",
+      "figure": "F12",
+      "physical_page": 11,
+      "asset": "assets/micro-2025-cxlnic-F12.png",
+      "sha256": "30e91e0df95554d20fecf27a005f5a1025a9d8720de2e67e3bc0c9b1c3b39f76",
+      "width": 1314,
+      "height": 558,
+      "crop_box_pdf_points": [
+        327,
+        81,
+        546,
+        174
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§7.1/F12：NC请求、1500B包，分别除以各自可达到的最大吞吐，不是理论204Gbps；Rx batch8达95%，Tx batch32达88%，较batch1约31%提升。批处理摊薄同步操作开销但图不报告单包排队/尾延迟，不能推出batch32在低负载也最优。F11给出饱和路径与理论限制，F12测逐批变化，两个图的百分比不可直接比较或相减。"
+    },
+    {
+      "id": "micro-2025-cxlnic-f13",
+      "source_id": "micro-2025-cxlnic",
+      "figure": "F13",
+      "physical_page": 11,
+      "asset": "assets/micro-2025-cxlnic-F13.png",
+      "sha256": "4cbb68e896e74613252ae701e3f34fb1a3438bcc6bd80892755092ec38f5a685",
+      "width": 1326,
+      "height": 522,
+      "crop_box_pdf_points": [
+        326,
+        592,
+        547,
+        679
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§7.2/F13：Type-2 CXL-NIC，descriptor rings固定在host；L1 Rx/Tx buffer都host，L2 Rx NIC/Tx host，L3 Rx host/Tx NIC，L4都NIC。NC-write Rx completion、CO-read轮询，NIC-resident buffer使用host-bias D2D NC读写。各包长/分位数相对同条件L1；64B（1500B）Median L2高23%（38%）、L3高54%（35%）、L4高71%（74%）。柱轴0.8起，比较数字而非从截断基线量出的长度。F8是数据放置及请求机制图，F13在固定策略下检验位置；不能据此否定NIC memory所有优化，F14再看联合优化。"
+    },
+    {
+      "id": "micro-2025-cxlnic-f14",
+      "source_id": "micro-2025-cxlnic",
+      "figure": "F14",
+      "physical_page": 12,
+      "asset": "assets/micro-2025-cxlnic-F14.png",
+      "sha256": "df3924cf7cf5ad9da7063d1008c12435d90c24293199453f552c5629b76daeaa",
+      "width": 1302,
+      "height": 576,
+      "crop_box_pdf_points": [
+        64,
+        81,
+        281,
+        177
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§7.2/F14：优化方案联合选择位置与请求：Rx descriptor/Rx buffer/Tx buffer放NIC，Tx descriptor放host；Rx使用NC-P，Tx使用device-bias NC-read等。对照CC-NIC由作者在本评价中按其writer-homed descriptor、host packet buffers及CS-read/CO-write等策略实现，不是直接拿别篇论文数据或把UPI硬件实测与FPGA直接相比。作者报64–1500B平均median低37%；是综合优化对比，不仅一个缓冲布局的独立收益，不能把F13 L4与F14差分写成某条请求单因素效果。"
+    },
+    {
+      "id": "micro-2025-cxlnic-f15",
+      "source_id": "micro-2025-cxlnic",
+      "figure": "F15",
+      "physical_page": 12,
+      "asset": "assets/micro-2025-cxlnic-F15.png",
+      "sha256": "786e50ff9c0a9749b4d417ef6a59c30196fc0b4203ca64a76fcc2b838a5d3382",
+      "width": 1458,
+      "height": 450,
+      "crop_box_pdf_points": [
+        52,
+        208,
+        295,
+        283
+      ],
+      "dpi": 432,
+      "license": "CC-BY-NC-SA-4.0",
+      "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "review": "§7.2/F15：100% GET（read-only）、50% GET/50% PUT（write-intensive），分别使用Zipfian和uniform访问分布。图内没给两大组分布名称，正文说Zipfian read-only相对SNIC median低18%、p99低39%，转换uniform使CXL-NIC两种工作负载median平均增20%；据此与柱值对照，右半更符合Zipfian、左半更符合uniform，这是结合正文的推断，不是图内显式标签。该图以KVS请求为单位，F14是网络包往返。不应把两者延迟差当成纯网络开销；本文也未给本图每组绝对采样次数。"
     }
   ],
   "sources": {
@@ -26012,7 +26132,7 @@
       "url": "https://saksham.web.illinois.edu/assets/pdf/cxl-nic.pdf",
       "bytes": 946525,
       "sha256": "9ec84fa467417d39daa8ebbec7ae15d359886b83b6064e0b8328b5b1926f8995",
-      "license_evidence": "Author-hosted ACM conference-formatted PDF p1 explicitly prints CC BY-NC-SA 4.0. The SHA-256 matches the existing six non-experimental gallery images. F3/F4/F7 complete plots, captions and relevant text reviewed; no separate third-party attribution; noncommercial use only and share alike for adaptations.",
+      "license_evidence": "Author-hosted ACM conference-formatted PDF p1 explicitly prints CC BY-NC-SA 4.0. The SHA-256 matches the existing six non-experimental gallery images. F3/F4/F7 complete plots, captions and relevant text reviewed; no separate third-party attribution; noncommercial use only and share alike for adaptations. F10–F15 complete plots, embedded tables, captions, and relevant text also reviewed; no separate third-party attribution.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "author_pdf",
       "license_evidence_page": 1,

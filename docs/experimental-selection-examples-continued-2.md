@@ -182,3 +182,9 @@
 | CXL-NIC F3：PCIe贡献与单往返延迟的测量边界 | 分解总时长的堆叠柱应把残余段明确命名为非PCIe部分，并在图注定义总窗口；同一参考窗口内计算占比，分别画包长与吞吐两个自变量。 | [CXL-NIC F3](experimental-time.md#cxl-nic-f3) |
 | CXL-NIC F4：数据搬运与同步操作的微基准 | 单操作微基准和端到端同轨对读时注明平台、时间窗口、统计量及读写方向；并列分项柱不是保证串行可相加的时间分解。 | [CXL-NIC F4](experimental-time.md#cxl-nic-f4) |
 | CXL-NIC F7：设备内存访问延迟与越轴数值 | 跨量级成对柱可用清楚数值标注或对数轴/局部放大；截顶后必须保留全部越轴数字、单位与实验路径。 | [CXL-NIC F7](experimental-time.md#cxl-nic-f7) |
+| CXL-NIC F10：请求组合与相对BF-3的median/p99 | 组合多时用编号与嵌入表减少横轴拥挤，保留映射及各面板基准；选择只变一个因素的配对比较，不用组合编号近邻替代消融。 | [CXL-NIC F10](experimental-network-interconnect.md#cxl-nic-f10) |
+| CXL-NIC F11：吞吐与理论上限归一化 | 吞吐归一化明确注明理论上限公式、实际可达参考与方向；将不同分母的图并列时保留分母名称，避免误读100%。 | [CXL-NIC F11](experimental-network-interconnect.md#cxl-nic-f11) |
+| CXL-NIC F12：批大小扫描与各数据路径实测上限 | 为批大小扫描画并列柱或线，注明两方向独立分母与负载；另测延迟才可评价批处理吞吐—时延权衡。 | [CXL-NIC F12](experimental-network-interconnect.md#cxl-nic-f12) |
+| CXL-NIC F13：四种packet buffer布局与分位数 | 布局对照采用图示编号与实验相同，注明固定descriptor位置和协议策略；归一化比例画1参考线，非零起点需明示，不用柱长作比率。 | [CXL-NIC F13](experimental-network-interconnect.md#cxl-nic-f13) |
+| CXL-NIC F14：联合优化布局与CC-NIC对照 | 机制图、受控布局实验与完整优化对照分开；正文写明复现基线的实现条件、统计量及联合改动，避免把综合结果误作消融。 | [CXL-NIC F14](experimental-network-interconnect.md#cxl-nic-f14) |
+| CXL-NIC F15：KVS读写混合与median/p99对照 | 多级分类必须在图中标完整工作负载及分布（月牙式括号或分面标题），为每组分别展示median和p99；如果图中省了变量名，读者应回正文核对，不靠颜色猜。 | [CXL-NIC F15](experimental-network-interconnect.md#cxl-nic-f15) |

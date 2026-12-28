@@ -729,3 +729,117 @@ Appendix H.1 cudaMemcpy测量local约211/194 GB/s、remote约126/124（图读数
 **数据 → 画法：** 敏感性分面按各自参数含义和单位，绝对秒用于评估操作区间；注记不适用方法与固定的拓扑。 对读 [架构机制](design-systems-continued-2.md#case-coordflow)。
 
 </details>
+
+<a id="cxl-nic-f10"></a>
+## 原图卡：CXL-NIC F10：请求组合与相对BF-3的median/p99
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两组8组合×64B/1500B柱，图底嵌入组合编号与请求映射表](../experimental/assets/micro-2025-cxlnic-F10.png)](../experimental/assets/micro-2025-cxlnic-F10.png)
+
+**F10，物理 p10，MICRO 2025, pp. 1809–1823, exact author-hosted ACM conference-formatted PDF (15 pages); not claimed byte-identical to publisher download，固定100篇样本；作者托管会议排版稿，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-micro-2025-cxlnic.md#cxl-nic-f10) · [原文](https://saksham.web.illinois.edu/assets/pdf/cxl-nic.pdf#page=10)。
+
+**先看图：** Median和p99两组柱的100%是同一个绝对时间吗？为什么下面的表是图的一部分而不能裁掉？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1/F10：Type-1 CXL-NIC，网络结构在host memory，比较8种CXL.cache请求组合下unloaded loopback。64B/1500B及median/p99各自对应BF-3基准，不共享绝对时间分母。组合0全部NC请求，64B/1500B的median降46%/32%、p99降49%/38%；组合4只改Rx为CO-write，相比组合0 median增15%/19%。原文关于Comb.2与Comb.1有歧义：表中两者同时区别TxD及Tx请求，不宜将其差分当成单一CO-read消融；若只比较TxD，可用0/2或1/3配对。同源F6展示轮询状态机制，F10展示延迟权衡，后续F11/F12吞吐另有分母。
+
+**数据 → 画法：** 组合多时用编号与嵌入表减少横轴拥挤，保留映射及各面板基准；选择只变一个因素的配对比较，不用组合编号近邻替代消融。
+
+</details>
+
+<a id="cxl-nic-f11"></a>
+## 原图卡：CXL-NIC F11：吞吐与理论上限归一化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Rx三种、Tx三种请求类型独立分组，纵轴理论吞吐比例](../experimental/assets/micro-2025-cxlnic-F11.png)](../experimental/assets/micro-2025-cxlnic-F11.png)
+
+**F11，物理 p11，MICRO 2025, pp. 1809–1823, exact author-hosted ACM conference-formatted PDF (15 pages); not claimed byte-identical to publisher download，固定100篇样本；作者托管会议排版稿，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-micro-2025-cxlnic.md#cxl-nic-f11) · [原文](https://saksham.web.illinois.edu/assets/pdf/cxl-nic.pdf#page=11)。
+
+**先看图：** F11中的100%是不是F12中100%的同一吞吐率？Rx 90%和Tx 62%能否相加为152%的带宽利用率？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1/F11：400MHz FPGA单周期最多发一个64B CXL.cache request，理论吞吐约204Gbps（400M×64B×8=204.8Gbps，原文204）。连续1500B包、有持续可用descriptor、无host CPU瓶颈；Rx NC-write/NC-P达90%，CO-write73%；Tx NC-read62%，CO/CS48%。这是分别对相同理论请求速率上限归一化的Rx/Tx测试，不能相加成双向同时吞吐。F12则以各路径对应实测最大吞吐为100%，分母不同。文中归因涉及读写往返差别和TxD读取开销，结果没有独立测出两项的各自贡献。
+
+**数据 → 画法：** 吞吐归一化明确注明理论上限公式、实际可达参考与方向；将不同分母的图并列时保留分母名称，避免误读100%。
+
+</details>
+
+<a id="cxl-nic-f12"></a>
+## 原图卡：CXL-NIC F12：批大小扫描与各数据路径实测上限
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![1500B包，batch 1/2/4/8/16/32，Rx/Tx相对最大吞吐](../experimental/assets/micro-2025-cxlnic-F12.png)](../experimental/assets/micro-2025-cxlnic-F12.png)
+
+**F12，物理 p11，MICRO 2025, pp. 1809–1823, exact author-hosted ACM conference-formatted PDF (15 pages); not claimed byte-identical to publisher download，固定100篇样本；作者托管会议排版稿，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-micro-2025-cxlnic.md#cxl-nic-f12) · [原文](https://saksham.web.illinois.edu/assets/pdf/cxl-nic.pdf#page=11)。
+
+**先看图：** 相同批大小下Rx和Tx的90%是否等于同样的Gbps？为什么不用F11的204Gbps做分母？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1/F12：NC请求、1500B包，分别除以各自可达到的最大吞吐，不是理论204Gbps；Rx batch8达95%，Tx batch32达88%，较batch1约31%提升。批处理摊薄同步操作开销但图不报告单包排队/尾延迟，不能推出batch32在低负载也最优。F11给出饱和路径与理论限制，F12测逐批变化，两个图的百分比不可直接比较或相减。
+
+**数据 → 画法：** 为批大小扫描画并列柱或线，注明两方向独立分母与负载；另测延迟才可评价批处理吞吐—时延权衡。
+
+</details>
+
+<a id="cxl-nic-f13"></a>
+## 原图卡：CXL-NIC F13：四种packet buffer布局与分位数
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![L1–L4在Median/p99中分别按64B/1500B归一化，纵轴从0.8开始](../experimental/assets/micro-2025-cxlnic-F13.png)](../experimental/assets/micro-2025-cxlnic-F13.png)
+
+**F13，物理 p11，MICRO 2025, pp. 1809–1823, exact author-hosted ACM conference-formatted PDF (15 pages); not claimed byte-identical to publisher download，固定100篇样本；作者托管会议排版稿，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-micro-2025-cxlnic.md#cxl-nic-f13) · [原文](https://saksham.web.illinois.edu/assets/pdf/cxl-nic.pdf#page=11)。
+
+**先看图：** 纵轴从0.8起，L1等于1；如何解释L4柱高？L2/L3交换的是packet buffer还是descriptor ring？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.2/F13：Type-2 CXL-NIC，descriptor rings固定在host；L1 Rx/Tx buffer都host，L2 Rx NIC/Tx host，L3 Rx host/Tx NIC，L4都NIC。NC-write Rx completion、CO-read轮询，NIC-resident buffer使用host-bias D2D NC读写。各包长/分位数相对同条件L1；64B（1500B）Median L2高23%（38%）、L3高54%（35%）、L4高71%（74%）。柱轴0.8起，比较数字而非从截断基线量出的长度。F8是数据放置及请求机制图，F13在固定策略下检验位置；不能据此否定NIC memory所有优化，F14再看联合优化。
+
+**数据 → 画法：** 布局对照采用图示编号与实验相同，注明固定descriptor位置和协议策略；归一化比例画1参考线，非零起点需明示，不用柱长作比率。
+
+</details>
+
+<a id="cxl-nic-f14"></a>
+## 原图卡：CXL-NIC F14：联合优化布局与CC-NIC对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![64B至1500B包长两方案绝对延迟微秒柱](../experimental/assets/micro-2025-cxlnic-F14.png)](../experimental/assets/micro-2025-cxlnic-F14.png)
+
+**F14，物理 p12，MICRO 2025, pp. 1809–1823, exact author-hosted ACM conference-formatted PDF (15 pages); not claimed byte-identical to publisher download，固定100篇样本；作者托管会议排版稿，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-micro-2025-cxlnic.md#cxl-nic-f14) · [原文](https://saksham.web.illinois.edu/assets/pdf/cxl-nic.pdf#page=12)。
+
+**先看图：** F13表明把buffer放NIC会变慢，F14为何仍能取得优势？这里的CC-NIC是原论文独立实机结果吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.2/F14：优化方案联合选择位置与请求：Rx descriptor/Rx buffer/Tx buffer放NIC，Tx descriptor放host；Rx使用NC-P，Tx使用device-bias NC-read等。对照CC-NIC由作者在本评价中按其writer-homed descriptor、host packet buffers及CS-read/CO-write等策略实现，不是直接拿别篇论文数据或把UPI硬件实测与FPGA直接相比。作者报64–1500B平均median低37%；是综合优化对比，不仅一个缓冲布局的独立收益，不能把F13 L4与F14差分写成某条请求单因素效果。
+
+**数据 → 画法：** 机制图、受控布局实验与完整优化对照分开；正文写明复现基线的实现条件、统计量及联合改动，避免把综合结果误作消融。
+
+</details>
+
+<a id="cxl-nic-f15"></a>
+## 原图卡：CXL-NIC F15：KVS读写混合与median/p99对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两对重复Read-only/Write-intensive分组，CXL-NIC与SNIC绝对微秒柱](../experimental/assets/micro-2025-cxlnic-F15.png)](../experimental/assets/micro-2025-cxlnic-F15.png)
+
+**F15，物理 p12，MICRO 2025, pp. 1809–1823, exact author-hosted ACM conference-formatted PDF (15 pages); not claimed byte-identical to publisher download，固定100篇样本；作者托管会议排版稿，未复现。** [署名与 CC BY-NC-SA 4.0](../experimental/credits-micro-2025-cxlnic.md#cxl-nic-f15) · [原文](https://saksham.web.illinois.edu/assets/pdf/cxl-nic.pdf#page=12)。
+
+**先看图：** 原图两组重复工作负载但未直接标Zipfian/Uniform，能不能只看图确定顺序？为何不能以F14包loopback代替KVS结果？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.2/F15：100% GET（read-only）、50% GET/50% PUT（write-intensive），分别使用Zipfian和uniform访问分布。图内没给两大组分布名称，正文说Zipfian read-only相对SNIC median低18%、p99低39%，转换uniform使CXL-NIC两种工作负载median平均增20%；据此与柱值对照，右半更符合Zipfian、左半更符合uniform，这是结合正文的推断，不是图内显式标签。该图以KVS请求为单位，F14是网络包往返。不应把两者延迟差当成纯网络开销；本文也未给本图每组绝对采样次数。
+
+**数据 → 画法：** 多级分类必须在图中标完整工作负载及分布（月牙式括号或分面标题），为每组分别展示median和p99；如果图中省了变量名，读者应回正文核对，不靠颜色猜。
+
+</details>

@@ -10,7 +10,7 @@
 
 源PDF SHA256：`9ec84fa467417d39daa8ebbec7ae15d359886b83b6064e0b8328b5b1926f8995`；[版本许可依据](https://saksham.web.illinois.edu/assets/pdf/cxl-nic.pdf#page=1)。PDF不随库分发。
 
-**同源实验轨：** [F3 PCIe贡献](../../docs/experimental-time.md#cxl-nic-f3) · [F4 搬运与同步](../../docs/experimental-time.md#cxl-nic-f4) · [F7 设备内存](../../docs/experimental-time.md#cxl-nic-f7)。F10–F15 待整理。
+**同源实验轨：** [F3 PCIe贡献](../../docs/experimental-time.md#cxl-nic-f3) · [F4 搬运与同步](../../docs/experimental-time.md#cxl-nic-f4) · [F7 设备内存](../../docs/experimental-time.md#cxl-nic-f7)。[F10](../../docs/experimental-network-interconnect.md#cxl-nic-f10) · [F11](../../docs/experimental-network-interconnect.md#cxl-nic-f11) · [F12](../../docs/experimental-network-interconnect.md#cxl-nic-f12) · [F13](../../docs/experimental-network-interconnect.md#cxl-nic-f13) · [F14](../../docs/experimental-network-interconnect.md#cxl-nic-f14) · [F15](../../docs/experimental-network-interconnect.md#cxl-nic-f15)。全部 15 张论文图已按两轨整理。
 
 ## F1
 

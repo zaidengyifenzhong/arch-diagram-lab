@@ -671,7 +671,7 @@ F4 保留 Host Memory Space／Host XPU 边界，并列三个设备实例，以 T
 <a id="36-网络接口部件连接与轮询事件分开画"></a><!-- legacy heading -->
 ## 36. 网络接口：部件连接与轮询事件分开画
 
-[同源实验 F3/F4/F7](../experimental/credits-micro-2025-cxlnic.md)：区分往返、单操作和设备内存访问。
+[同源实验 F3/F4/F7/F10–F15](../experimental/credits-micro-2025-cxlnic.md)：区分往返、单操作和设备内存访问。
 
 [![CXL-NIC F5：主机、CXL 控制器、用户设计及网络 Tx/Rx](../gallery/assets/micro-2025-cxlnic-F5-a255a4638b7a3451.png)](../gallery/papers/micro-2025-cxlnic.md#f5)
 
