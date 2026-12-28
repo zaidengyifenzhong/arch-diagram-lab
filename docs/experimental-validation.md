@@ -262,11 +262,11 @@ active/passive 是等待策略，两面板分别是 Gainestown 与 Inorder 核�
 
 **F11，物理 p16，arXiv:2610.13130v1，样本外。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-pcm.md#pcm-f11) · [原文](https://arxiv.org/pdf/2610.13130v1#page=16)。
 
-**先看图：** 曲线接近是否就证明每个控制更新完全一样？CWND 不变的样本是否在曲线内？
+**先看图：** 曲线接近是否就证明每个控制更新完全一样？横轴标了 0，曲线在 0 处的高度是窗口没变的比例吗？
 
 <details><summary>读法与证据边界</summary>
 
-Appendix A 在 UCCL 中每第25次 CC update 注入合成500 µs RTT，比较原生 Swift、同步 shell、relaxed/locked snapshot（异步 worker 在独立 core）；不是对自然拥塞事件的采样。图注说明每条曲线使用单次运行的400,000 datapath observations；横轴是非零 CWND 调整量 MiB，含正负号与零参照，曲线不能回答原序列何时发生事件、不能把点当绝对 CWND 或 RTT 分布。正文另报 relaxed/locked 未变化样本10.9%/10.7%，非零调整中位数相差1.2%，P1/P99相差小于1%；这些零值占比不能从非零 ECDF 读取。曲线接近是本干预场景下分布接近，不是每事件等价、顺序等价或其他部署的保证。单次运行的400k观测也不等于400k独立重复实验。
+Appendix A 在 UCCL 中每第25次 CC update 注入合成500 µs RTT，比较原生 Swift、同步 shell、relaxed/locked snapshot（异步 worker 在独立 core）；不是对自然拥塞事件的采样。图注说明每条曲线使用单次运行的400,000 datapath observations；横轴是非零 CWND 调整量 MiB，含正负号与零参照，曲线不能回答原序列何时发生事件、不能把点当绝对 CWND 或 RTT 分布。正文另报 relaxed/locked 未变化样本10.9%/10.7%，非零调整中位数相差1.2%，P1/P99相差小于1%；F11 仅纳入非零变化，横轴的 0 是参照；曲线在 0 处的高度表示这些保留样本中窗口缩小（负变化）的比例，并非窗口保持不变的比例。10.9% 与 10.7% 必须来自[附录 A 文字](https://arxiv.org/pdf/2610.13130v1#page=16)，若要从图直接回答零值比例，应保留零变化并显示 0 处的跳跃，或单列零值占比。曲线接近是本干预场景下分布接近，不是每事件等价、顺序等价或其他部署的保证。单次运行的400k观测也不等于400k独立重复实验。
 
 **数据 → 画法：** 筛除零值或无效记录时在标题、轴或图注明示条件，另报排除比例；保留有符号数值和零参照，分布匹配与事件逐一匹配分开。 对读 [F3/F4 策略与工具边界](design-specialized.md#pcm-handler-shell)、[F6 模型数值验证](experimental-validation.md#pcm-f6)。
 

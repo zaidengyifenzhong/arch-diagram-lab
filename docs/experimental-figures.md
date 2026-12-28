@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **1114 张实验原图（171 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **1116 张实验原图（171 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -43,7 +43,7 @@
 - [LLM推理仿真与多层验证](experimental-simulator-validation.md)：59 张完整原图。
 - [互连、通信与能耗取舍](experimental-network-interconnect.md)：37 张完整原图。
 - [专用硬件、封装与系统性能](experimental-specialized-performance.md)：65 张完整原图。
-- [专用硬件、封装与系统性能（续）](experimental-specialized-performance-continued.md)：32 张完整原图。
+- [专用硬件、封装与系统性能（续）](experimental-specialized-performance-continued.md)：34 张完整原图。
 - [推理服务与质量—成本取舍](experimental-inference-serving.md)：69 张完整原图。
 - [推理服务与质量—成本取舍（续）](experimental-inference-serving-continued.md)：63 张完整原图。
 - [推理服务与质量—成本取舍（第三册）](experimental-inference-serving-continued-2.md)：28 张完整原图。

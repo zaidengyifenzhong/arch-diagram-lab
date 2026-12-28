@@ -15477,7 +15477,7 @@
       "attribution": "Stefan Scholze、Johannes Partzsch、Sebastian Höppner、Florian Kelber、Andreas Dixius、Marco Stolba、Sirine Arfa、Marc Berthel、Georg Ellguth、Jim Garside、Hector A. Gonzalez、Stephan Hartmann、Thomas Kiel-Hocker、Dongwei Hu、Matthias Jobst、Khaleelulla Khan Nazeer、Tim Langer、Chen Liu、Gengting Liu、Matthias Lohrmann、Mantas Mikaitis、Felix Neumärker、Amirhossein Rostami、Stefan Schiefer、Tilo Schubert、Delong Shang、Bernhard Vogginger、Yexin Yan、Steve Furber、Christian Mayr. The SpiNNaker2 chip: a many-core platform for flexible and scalable brain-inspired computing. arXiv 2607.24396v1. DOI: https://doi.org/10.48550/arXiv.2607.24396. Source: https://arxiv.org/pdf/2607.24396v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2607.24396v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
       "alt_text": "多个SpiNNaker2芯片、片间event link、中心event router、绿色示例路线",
       "source_note": "§II/F1：每个紫色块代表一个芯片，中心event router、六个event link支持六邻居的路由网；绿色仅举例某源地址的路径，包含多目标分支，不是全流量、实测拥塞图或任意消息都泛洪的证据。F2另画单芯片布局，F4画片内NoC。",
-      "paper_notice": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1–F6/F13为体系结构/机制原图，F7/F8为实验原图；F2是作者带组件标注的芯片布局，非测量照片。F9/F11实验待补；F10/F12为混合图或照片，保留原文定位。"
+      "paper_notice": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1–F6/F13为体系结构/机制原图，F7/F8/F9/F11为实验原图；F2是作者带组件标注的芯片布局，非测量照片。F10/F12为混合图或照片，保留原文定位。13张图均已分类：7张非实验原图、4张实验原图、2张原文定位。"
     },
     {
       "id": "arxiv-2026-spinnaker2-chip-F2-fa5b8a3a4dc6eaf1",
@@ -15501,7 +15501,7 @@
       "attribution": "Stefan Scholze、Johannes Partzsch、Sebastian Höppner、Florian Kelber、Andreas Dixius、Marco Stolba、Sirine Arfa、Marc Berthel、Georg Ellguth、Jim Garside、Hector A. Gonzalez、Stephan Hartmann、Thomas Kiel-Hocker、Dongwei Hu、Matthias Jobst、Khaleelulla Khan Nazeer、Tim Langer、Chen Liu、Gengting Liu、Matthias Lohrmann、Mantas Mikaitis、Felix Neumärker、Amirhossein Rostami、Stefan Schiefer、Tilo Schubert、Delong Shang、Bernhard Vogginger、Yexin Yan、Steve Furber、Christian Mayr. The SpiNNaker2 chip: a many-core platform for flexible and scalable brain-inspired computing. arXiv 2607.24396v1. DOI: https://doi.org/10.48550/arXiv.2607.24396. Source: https://arxiv.org/pdf/2607.24396v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2607.24396v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
       "alt_text": "152 PE区域、Quad/四个PE、中心event router、DRAM/Event/Ethernet等外缘接口",
       "source_note": "§III-A/B/F2：作者给出实际芯片layout并标注中心事件路由器、152 PE区域、左侧两个DRAM接口、外围事件/以太网/Periphery等。一个Quad物理逻辑包含4 PE（见F3与§III-B），不是每个方块均独立芯片或路由器。位置有助理解接口/中心路由的布置动机；彩图不是逐模块面积数据、性能热图或显微照片。",
-      "paper_notice": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1–F6/F13为体系结构/机制原图，F7/F8为实验原图；F2是作者带组件标注的芯片布局，非测量照片。F9/F11实验待补；F10/F12为混合图或照片，保留原文定位。"
+      "paper_notice": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1–F6/F13为体系结构/机制原图，F7/F8/F9/F11为实验原图；F2是作者带组件标注的芯片布局，非测量照片。F10/F12为混合图或照片，保留原文定位。13张图均已分类：7张非实验原图、4张实验原图、2张原文定位。"
     },
     {
       "id": "arxiv-2026-spinnaker2-chip-F3-0b80faa7cae2e78e",
@@ -15525,7 +15525,7 @@
       "attribution": "Stefan Scholze、Johannes Partzsch、Sebastian Höppner、Florian Kelber、Andreas Dixius、Marco Stolba、Sirine Arfa、Marc Berthel、Georg Ellguth、Jim Garside、Hector A. Gonzalez、Stephan Hartmann、Thomas Kiel-Hocker、Dongwei Hu、Matthias Jobst、Khaleelulla Khan Nazeer、Tim Langer、Chen Liu、Gengting Liu、Matthias Lohrmann、Mantas Mikaitis、Felix Neumärker、Amirhossein Rostami、Stefan Schiefer、Tilo Schubert、Delong Shang、Bernhard Vogginger、Yexin Yan、Steve Furber、Christian Mayr. The SpiNNaker2 chip: a many-core platform for flexible and scalable brain-inspired computing. arXiv 2607.24396v1. DOI: https://doi.org/10.48550/arXiv.2607.24396. Source: https://arxiv.org/pdf/2607.24396v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2607.24396v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
       "alt_text": "ARM M4F、数值/舍入/随机数模块、ML MAC、128KB SRAM、AHB/APB及NoC接口",
       "source_note": "§III-B/F3：PE含ARM M4F、定时/中断、随机数与数值加速、ML MAC、DMA/event handler和本地AHB/APB，总共128 KB本地SRAM；加速器映射进共同地址空间，NoC接口与加速器可独立运行。右侧SRAM叠层表示存储功能块，底部箭头注明Quad内直接邻居同步访问，不能据此推断物理堆叠或任意PE同延迟共享。F2定位PE，F4另画芯片内网。",
-      "paper_notice": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1–F6/F13为体系结构/机制原图，F7/F8为实验原图；F2是作者带组件标注的芯片布局，非测量照片。F9/F11实验待补；F10/F12为混合图或照片，保留原文定位。"
+      "paper_notice": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1–F6/F13为体系结构/机制原图，F7/F8/F9/F11为实验原图；F2是作者带组件标注的芯片布局，非测量照片。F10/F12为混合图或照片，保留原文定位。13张图均已分类：7张非实验原图、4张实验原图、2张原文定位。"
     },
     {
       "id": "arxiv-2026-spinnaker2-chip-F4-5f1c3cdf6dea7285",
@@ -15549,7 +15549,7 @@
       "attribution": "Stefan Scholze、Johannes Partzsch、Sebastian Höppner、Florian Kelber、Andreas Dixius、Marco Stolba、Sirine Arfa、Marc Berthel、Georg Ellguth、Jim Garside、Hector A. Gonzalez、Stephan Hartmann、Thomas Kiel-Hocker、Dongwei Hu、Matthias Jobst、Khaleelulla Khan Nazeer、Tim Langer、Chen Liu、Gengting Liu、Matthias Lohrmann、Mantas Mikaitis、Felix Neumärker、Amirhossein Rostami、Stefan Schiefer、Tilo Schubert、Delong Shang、Bernhard Vogginger、Yexin Yan、Steve Furber、Christian Mayr. The SpiNNaker2 chip: a many-core platform for flexible and scalable brain-inspired computing. arXiv 2607.24396v1. DOI: https://doi.org/10.48550/arXiv.2607.24396. Source: https://arxiv.org/pdf/2607.24396v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2607.24396v1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
       "alt_text": "Quad/PE、双NoC (128bit与32bit)、NoC Router、事件/DRAM/Ethernet接口及中心event router",
       "source_note": "§III-B3/F4：橙色为128bit数据路径的DNoC，蓝色为32bit配置CNoC，均与不同组件/Quad接口连接，Quad单元内通过bridge使配置可达另一网。DNoC flit 192位、载荷128位的一次传输与图中128bit标识要区分；灰圆散布为NoC Router，中央另有Event Router。片内2D mesh不同于F1片间六邻居。图未显示固定逐跳消息时间或应用通信负载。",
-      "paper_notice": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1–F6/F13为体系结构/机制原图，F7/F8为实验原图；F2是作者带组件标注的芯片布局，非测量照片。F9/F11实验待补；F10/F12为混合图或照片，保留原文定位。"
+      "paper_notice": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1–F6/F13为体系结构/机制原图，F7/F8/F9/F11为实验原图；F2是作者带组件标注的芯片布局，非测量照片。F10/F12为混合图或照片，保留原文定位。13张图均已分类：7张非实验原图、4张实验原图、2张原文定位。"
     },
     {
       "id": "arxiv-2026-spinnaker2-chip-F5-2ad3f2668d996269",
@@ -15573,7 +15573,7 @@
       "attribution": "Stefan Scholze、Johannes Partzsch、Sebastian Höppner、Florian Kelber、Andreas Dixius、Marco Stolba、Sirine Arfa、Marc Berthel、Georg Ellguth、Jim Garside、Hector A. Gonzalez、Stephan Hartmann、Thomas Kiel-Hocker、Dongwei Hu、Matthias Jobst、Khaleelulla Khan Nazeer、Tim Langer、Chen Liu、Gengting Liu、Matthias Lohrmann、Mantas Mikaitis、Felix Neumärker、Amirhossein Rostami、Stefan Schiefer、Tilo Schubert、Delong Shang、Bernhard Vogginger、Yexin Yan、Steve Furber、Christian Mayr. The SpiNNaker2 chip: a many-core platform for flexible and scalable brain-inspired computing. arXiv 2607.24396v1. DOI: https://doi.org/10.48550/arXiv.2607.24396. Source: https://arxiv.org/pdf/2607.24396v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2607.24396v1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
       "alt_text": "NoC ports、前后crossbar、Multicast/Core-to-core/Nearest Neighbour引擎",
       "source_note": "§III-B4/F5：前端交叉开关解码/仲裁不同报文并分发给三个可并行的路由引擎，后端连接输出端口。MC按源地址匹配和目标集合转发，C2C、NN分别针对指定核和邻居等访问情形。不是MC→C2C→NN顺序执行；并行不同类型不是保证输出无冲突，F13才展开各引擎/端口和缓冲细节。",
-      "paper_notice": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1–F6/F13为体系结构/机制原图，F7/F8为实验原图；F2是作者带组件标注的芯片布局，非测量照片。F9/F11实验待补；F10/F12为混合图或照片，保留原文定位。"
+      "paper_notice": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1–F6/F13为体系结构/机制原图，F7/F8/F9/F11为实验原图；F2是作者带组件标注的芯片布局，非测量照片。F10/F12为混合图或照片，保留原文定位。13张图均已分类：7张非实验原图、4张实验原图、2张原文定位。"
     },
     {
       "id": "arxiv-2026-spinnaker2-chip-F6-6e9eb21977456920",
@@ -15597,7 +15597,7 @@
       "attribution": "Stefan Scholze、Johannes Partzsch、Sebastian Höppner、Florian Kelber、Andreas Dixius、Marco Stolba、Sirine Arfa、Marc Berthel、Georg Ellguth、Jim Garside、Hector A. Gonzalez、Stephan Hartmann、Thomas Kiel-Hocker、Dongwei Hu、Matthias Jobst、Khaleelulla Khan Nazeer、Tim Langer、Chen Liu、Gengting Liu、Matthias Lohrmann、Mantas Mikaitis、Felix Neumärker、Amirhossein Rostami、Stefan Schiefer、Tilo Schubert、Delong Shang、Bernhard Vogginger、Yexin Yan、Steve Furber、Christian Mayr. The SpiNNaker2 chip: a many-core platform for flexible and scalable brain-inspired computing. arXiv 2607.24396v1. DOI: https://doi.org/10.48550/arXiv.2607.24396. Source: https://arxiv.org/pdf/2607.24396v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2607.24396v1. Complete Figure 6 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
       "alt_text": "SpiNNaker2 chip轮廓、NoC、重复PE、Event Router、六事件链路、DRAM、以太网和外设",
       "source_note": "§III-B5/F6：芯片外部可连邻居SpiNNaker2、2× external DRAM、通用外设接口及PC。F6中粉色NoC背景组织PE、Event Router和各接口；短/长距event link是两种可互斥启用的物理选择，不是12条同时工作的独立链路；以太网为主机连接，与F1事件网络不同。上下左右是在画通信边界，不是等位宽或统一坐标的物理floorplan。",
-      "paper_notice": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1–F6/F13为体系结构/机制原图，F7/F8为实验原图；F2是作者带组件标注的芯片布局，非测量照片。F9/F11实验待补；F10/F12为混合图或照片，保留原文定位。"
+      "paper_notice": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1–F6/F13为体系结构/机制原图，F7/F8/F9/F11为实验原图；F2是作者带组件标注的芯片布局，非测量照片。F10/F12为混合图或照片，保留原文定位。13张图均已分类：7张非实验原图、4张实验原图、2张原文定位。"
     },
     {
       "id": "arxiv-2026-spinnaker2-chip-F13-bfb4f3be21f98418",
@@ -15621,7 +15621,7 @@
       "attribution": "Stefan Scholze、Johannes Partzsch、Sebastian Höppner、Florian Kelber、Andreas Dixius、Marco Stolba、Sirine Arfa、Marc Berthel、Georg Ellguth、Jim Garside、Hector A. Gonzalez、Stephan Hartmann、Thomas Kiel-Hocker、Dongwei Hu、Matthias Jobst、Khaleelulla Khan Nazeer、Tim Langer、Chen Liu、Gengting Liu、Matthias Lohrmann、Mantas Mikaitis、Felix Neumärker、Amirhossein Rostami、Stefan Schiefer、Tilo Schubert、Delong Shang、Bernhard Vogginger、Yexin Yan、Steve Furber、Christian Mayr. The SpiNNaker2 chip: a many-core platform for flexible and scalable brain-inspired computing. arXiv 2607.24396v1. DOI: https://doi.org/10.48550/arXiv.2607.24396. Source: https://arxiv.org/pdf/2607.24396v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2607.24396v1. Complete Figure 13 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
       "alt_text": "NoC/Link输入输出、寄存器、Dropped packet buffer、MC及OoOBuffer、C2C、NN和彩色复用通路",
       "source_note": "附录§VI-A/F13：六个双向NoC端口，经输入crossbar仲裁向不同路由引擎分发，配置报文可直接送register file。多个引擎在无相同输出冲突时才可同周期发送；MC四级查询（TCAM优先选择、link目标、PE目标）及out-of-order issue buffer见正文说明，后者暂留阻塞输出报文，使其他可发送报文先出，不等同Dropped packet buffer。彩线区分路径，不是周期精确时序，也不能从线数得实际吞吐。",
-      "paper_notice": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1–F6/F13为体系结构/机制原图，F7/F8为实验原图；F2是作者带组件标注的芯片布局，非测量照片。F9/F11实验待补；F10/F12为混合图或照片，保留原文定位。"
+      "paper_notice": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1–F6/F13为体系结构/机制原图，F7/F8/F9/F11为实验原图；F2是作者带组件标注的芯片布局，非测量照片。F10/F12为混合图或照片，保留原文定位。13张图均已分类：7张非实验原图、4张实验原图、2张原文定位。"
     }
   ],
   "paper_objects": [
@@ -23027,8 +23027,8 @@
       "primary_object": "专用加速器与可重构/存内计算平台",
       "specific_object": "神经形态152 PE芯片、四核Quad、事件互连及数值/矩阵加速",
       "conditional_design_advice": "硬件结构论文用层级图回答不同问题：多芯片通信拓扑、单芯片布局、Quad/PE功能单元与数据路径。不要将物理面积、逻辑资源、吞吐或共享时序混作一种编码。",
-      "this_paper_figure_sequence": "F1片间事件网→F2芯片布局→F3单PE功能→F4片内双NoC→F5并行事件路由引擎→F6芯片外部接口→F7/F8数值及DNN实证→F13内部路由器详细实现；F9/F11后续实验；F10/F12混合原文定位。",
-      "source_ambiguity_or_scope": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1–F6/F13为体系结构/机制原图，F7/F8为实验原图；F2是作者带组件标注的芯片布局，非测量照片。F9/F11实验待补；F10/F12为混合图或照片，保留原文定位。",
+      "this_paper_figure_sequence": "F1片间事件网→F2芯片布局→F3单PE功能→F4片内双NoC→F5并行事件路由引擎→F6芯片外部接口→F7/F8数值及DNN实证→F9单核容量→F11阶段时间→F13内部路由器详细实现；F10/F12混合原文定位。",
+      "source_ambiguity_or_scope": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1–F6/F13为体系结构/机制原图，F7/F8/F9/F11为实验原图；F2是作者带组件标注的芯片布局，非测量照片。F10/F12为混合图或照片，保留原文定位。13张图均已分类：7张非实验原图、4张实验原图、2张原文定位。",
       "source_examples": [
         {
           "figure_id": "F1",

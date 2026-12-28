@@ -21222,6 +21222,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§IV-C/F8：六层取自ResNet、OPT；权重在PE本地SRAM，partitioned为层按tiling实际分配，full utilization为假设152 PEs均使用同配置的情形，不能混写为相同资源的实测整模型。点区分ARM CMSIS、MLA、供电电压以及利用情景；横轴吞吐TOPS，纵轴吞吐/功率TOPS/W。作者平均多次测量，但full utilization的定义要另标，不能据图外推其他数据/片外访问条件。"
+    },
+    {
+      "id": "arxiv-2026-spinnaker2-chip-f9",
+      "source_id": "arxiv-2026-spinnaker2-chip",
+      "figure": "F9",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-spinnaker2-chip-F9.png",
+      "sha256": "98799f5d681b826013b660ea9476ffd10746d388cc9844cc6bd9dec7874b7603",
+      "width": 1482,
+      "height": 828,
+      "crop_box_pdf_points": [
+        63,
+        274,
+        310,
+        412
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-D/F9：300 MHz时钟、1 ms simulation tick，比较单核sparse lif_neuron与conv lif_conv2d的可维持最大突触事件/秒/核。轴上1e7倍率，1024目标神经元的稀疏情景约12×10^6 events/s/core；横轴不是PE数量或系统吞吐。容量受连接密度、权重精度、日志、tick、输入事件率与实现限制；不能将局部曲线简单乘152当作已实测整芯片吞吐，也不能解释为单事件延迟。"
+    },
+    {
+      "id": "arxiv-2026-spinnaker2-chip-f11",
+      "source_id": "arxiv-2026-spinnaker2-chip",
+      "figure": "F11",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-spinnaker2-chip-F11.png",
+      "sha256": "4cbc9cc9e88c94220c689770e827473b7d077ecd34f15cf56bdb3fc878ac4b8e",
+      "width": 1482,
+      "height": 1272,
+      "crop_box_pdf_points": [
+        63,
+        61,
+        310,
+        273
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§IV-E/F11：150 MHz，卷积、向量矩阵、矩阵矩阵各两层，以FSM State Execution Time ms为单位堆叠LOAD/STORE、PREPARE、EXECUTE、Other和Scheduling Overhead。顶端百分比按每层归纳prepare、compute、memory、scheduling，分母各层自己的时间（舍入）。CONV1 memory 35.5%、MM1 98.0%不是绝对毫秒；三个面板纵轴主刻度分别到4、0.8、25 ms，轴域不同。prepare的语义也不同（卷积输入重排 vs 矩阵输入对齐）。内存瓶颈结论限图中层、数据布局与调度方式。"
     }
   ],
   "sources": {

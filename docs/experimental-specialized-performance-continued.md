@@ -609,3 +609,41 @@
 **数据 → 画法：** 在吞吐—能效二维图中同时标出电压、计算路径和资源利用场景；对相同层比较，按图注区分实际分区与全152 PE同配置场景，避免把局部层的右上点当作系统端到端结果。 对读 [机制图](design-systems-continued-2.md#case-spinnaker2-chip)。
 
 </details>
+
+<a id="spinnaker2-f9"></a>
+## 原图卡：SpiNNaker2 F9：每核神经事件处理容量随神经元数量变化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两种连接类型曲线，横轴目标神经元数，纵轴每核每秒最大突触事件，1e7倍率](../experimental/assets/arxiv-2026-spinnaker2-chip-F9.png)](../experimental/assets/arxiv-2026-spinnaker2-chip-F9.png)
+
+**F9，物理 p9，arXiv 2607.24396v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-spinnaker2-chip.md#spinnaker2-f9) · [原文](https://arxiv.org/pdf/2607.24396v1#page=9)。
+
+**先看图：** 曲线的1.2能否读为1.2个事件/秒？神经元数量增加是否等于芯片PE数量增加？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-D/F9：300 MHz时钟、1 ms simulation tick，比较单核sparse lif_neuron与conv lif_conv2d的可维持最大突触事件/秒/核。轴上1e7倍率，1024目标神经元的稀疏情景约12×10^6 events/s/core；横轴不是PE数量或系统吞吐。容量受连接密度、权重精度、日志、tick、输入事件率与实现限制；不能将局部曲线简单乘152当作已实测整芯片吞吐，也不能解释为单事件延迟。
+
+**数据 → 画法：** 容量与负载扫描宜写清单位和科学计数法，区分每核/全芯片、目标神经元数/核心数、可持续阈值/实际到达率。 对读 [机制图](design-systems-continued-2.md#case-spinnaker2-chip)。
+
+</details>
+
+<a id="spinnaker2-f11"></a>
+## 原图卡：SpiNNaker2 F11：三种层操作的绝对耗时及阶段占比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三分面堆叠柱，ms，顶端prepare/compute/memory/scheduling百分比，load/store等颜色](../experimental/assets/arxiv-2026-spinnaker2-chip-F11.png)](../experimental/assets/arxiv-2026-spinnaker2-chip-F11.png)
+
+**F11，物理 p12，arXiv 2607.24396v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-spinnaker2-chip.md#spinnaker2-f11) · [原文](https://arxiv.org/pdf/2607.24396v1#page=12)。
+
+**先看图：** MM1顶部98% memory与CONV1的35.5%能直接换算绝对内存时间吗？三幅柱高能直接比较吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-E/F11：150 MHz，卷积、向量矩阵、矩阵矩阵各两层，以FSM State Execution Time ms为单位堆叠LOAD/STORE、PREPARE、EXECUTE、Other和Scheduling Overhead。顶端百分比按每层归纳prepare、compute、memory、scheduling，分母各层自己的时间（舍入）。CONV1 memory 35.5%、MM1 98.0%不是绝对毫秒；三个面板纵轴主刻度分别到4、0.8、25 ms，轴域不同。prepare的语义也不同（卷积输入重排 vs 矩阵输入对齐）。内存瓶颈结论限图中层、数据布局与调度方式。
+
+**数据 → 画法：** 阶段拆解同时给绝对堆叠总耗时和归一份额，分面使用明显标注的单位和轴域；绘图时把每个类别与底层计时状态一一对应，避免同名阶段语义不同。 对读 [机制图](design-systems-continued-2.md#case-spinnaker2-chip)。
+
+</details>

@@ -122,3 +122,5 @@
 | OpenMP-Offload F8：预测与实测秒数、逐输入误差及均值偏差 | 模型验证同时画实测/预测绝对量与配套残差，标注分母、正负号、平均方法和局部尺度变化；不得只给总体MAPE掩盖偏差。 | [OpenMP-Offload F8](experimental-specialized-performance-continued.md#openmp-offload-f8) |
 | SpiNNaker2 F7：数值加速器时延及软件基线 | 微基准用同函数分组的绝对时间柱并标注明确基线的收益；精度与并发循环必须单列，避免用加速倍数隐藏代价。 | [SpiNNaker2 F7](experimental-specialized-performance-continued.md#spinnaker2-f7) |
 | SpiNNaker2 F8：六层计算的吞吐与能效二维比较 | 在吞吐—能效二维图中同时标出电压、计算路径和资源利用场景；对相同层比较，按图注区分实际分区与全152 PE同配置场景，避免把局部层的右上点当作系统端到端结果。 | [SpiNNaker2 F8](experimental-specialized-performance-continued.md#spinnaker2-f8) |
+| SpiNNaker2 F9：每核神经事件处理容量随神经元数量变化 | 容量与负载扫描宜写清单位和科学计数法，区分每核/全芯片、目标神经元数/核心数、可持续阈值/实际到达率。 | [SpiNNaker2 F9](experimental-specialized-performance-continued.md#spinnaker2-f9) |
+| SpiNNaker2 F11：三种层操作的绝对耗时及阶段占比 | 阶段拆解同时给绝对堆叠总耗时和归一份额，分面使用明显标注的单位和轴域；绘图时把每个类别与底层计时状态一一对应，避免同名阶段语义不同。 | [SpiNNaker2 F11](experimental-specialized-performance-continued.md#spinnaker2-f11) |
