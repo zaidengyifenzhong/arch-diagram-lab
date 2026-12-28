@@ -141,3 +141,24 @@ F2用用户态、内核态、CPU、NIC四层泳道表达快路径和接收阻塞
 **选图建议：** 原型评估应画清被测端和对照端、共有对端、连接类型、关键频率；报告测量范围与换算假设，避免把实验拓扑当成目标系统抽象。
 
 </details>
+
+<a id="case-dysm"></a>
+## 219. DySM：GPU硬件抽象、CUDA streams与联合闭环资源控制
+
+F2左侧把一个TPC放大为两个SM及warp scheduler/CUDA cores；右侧任务、streams、channels为软件与硬件接口；蓝箭头是控制信息反馈，而不是GPU数据流。F1先提供资源分配—执行时间关系的测量，F3–F6再比较控制动态、重叠争用、设定点、执行更新代价。
+
+### F2：TPC/SM硬件层级与多任务MIMO反馈控制
+
+[![左侧TPC包含两个SM、各SM warp scheduler和CUDA cores；右侧任务、stream、channels；中部monitor/controller/actuator蓝色闭环](../gallery/assets/ecrts-2026-dysm-F2-835a34a1eec04659.png)](../gallery/papers/ecrts-2026-dysm.md#f2)
+
+*样本外原图 · DySM · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2026-dysm.md#f2) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.16/LIPIcs.ECRTS.2026.16.pdf#page=7)*
+
+**先看图：** 左侧放大的是TPC还是整个GPU？蓝色箭头运送计算数据吗？TPC mask更新是否能抢占当前运行中的kernel？
+
+<details><summary>核对答案与画法</summary>
+
+§2.2、§3.1–3.2/F2：作者图中称TPC为Thread Processing Cluster，左侧用TPC0放大两个SM，每个SM有warp scheduler、CUDA cores；下面彩色点表达抽象分配，不是实际CUDA core数量或固定物理位置。每任务映射独立CUDA stream，经过有限compute channels及硬件scheduler。蓝色箭头把每个控制周期内完成的jobs平均响应时间除以任务周期，得到相对响应时间RRT，再输入联合MIMO控制器；actuator输出下一周期TPC配置，以mask量化分配。当前kernel在固定mask上非抢占运行至完成，重配置只影响后续释放/launch，不迁移运行中kernel状态。此控制图不直接提供硬件精确拓扑、实测延迟或每个job硬实时保证；本文假设周期任务、相对deadline等于period、无持续过载、任务无数据依赖。
+
+**选图建议：** 同图中用局部放大交代GPU资源粒度，用分色箭头显式区分控制反馈与任务提交；注明控制周期、mask何时生效及共享约束。若要证明控制稳定或截止期表现，再使用实验时间序列而非机制示意。
+
+</details>

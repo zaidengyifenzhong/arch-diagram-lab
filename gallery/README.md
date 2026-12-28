@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**192篇 / 710个非实验图示条目（707个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**193篇 / 711个非实验图示条目（708个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -1012,3 +1012,8 @@ EDA工具与电路设计表示 · 物理反馈驱动的芯片宏单元布局生�
 互连、网络接口与数据通路 · 处理器与操作系统协同的POSIX I/O快速路径、阻塞恢复及FPGA原型 · 3张
 
 [![左侧两个主机四层泳道及通信链路，右侧阻塞接收方与中断、调度器](assets/nines-2026-accio-F2-094d7f51485f975e.png)](papers/nines-2026-accio.md#f2)
+
+## [DySM](papers/ecrts-2026-dysm.md)
+运行时与调度系统 · GPU空间共享、TPC/SM动态资源控制及CUDA stream调度边界 · 1张
+
+[![左侧TPC包含两个SM、各SM warp scheduler和CUDA cores；右侧任务、stream、channels；中部monitor/controller/actuator蓝色闭环](assets/ecrts-2026-dysm-F2-835a34a1eec04659.png)](papers/ecrts-2026-dysm.md#f2)
