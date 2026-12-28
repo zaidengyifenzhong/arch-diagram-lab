@@ -120,3 +120,81 @@
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F11以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="concorde-f12"></a>
+## Concorde F12：Concorde F12：组件消融与误差分布
+
+[原文物理 p10](https://arxiv.org/pdf/2503.23076v1#page=10) · [读图与统计边界](../docs/experimental-specialized-performance-continued.md#concorde-f12)
+
+![四种解析/ML组合的相对CPI误差CDF](assets/arxiv-2025-concorde-F12.png)
+
+署名：Arash Nasr-Esfahany、Mohammad Alizadeh、Victor Lee、Hanna Alam、Brett W. Coon、David Culler、Vidushi Dadu、Martin Dixon、Henry M. Levy、Santosh Pandey、Parthasarathy Ranganathan、Amir Yazdanbakhsh。*Concorde: Fast and Accurate CPU Performance Modeling with Compositional Analytical-ML Fusion*。[arXiv DOI 10.48550/arXiv.2503.23076](https://doi.org/10.48550/arXiv.2503.23076)。样本外；15页 [arXiv 2503.23076v1](https://arxiv.org/abs/2503.23076v1) PDF，不混用正式会议版图号及许可。源文件 2,829,870 字节，SHA-256 `4a94d9e2a209d036c9278352524c901c712afbec372349e45e72f450e9bd4f0a`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F12图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F12以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="concorde-f13"></a>
+## Concorde F13：Concorde F13：训练样本规模和预测误差
+
+[原文物理 p10](https://arxiv.org/pdf/2503.23076v1#page=10) · [读图与统计边界](../docs/experimental-specialized-performance-continued.md#concorde-f13)
+
+![相对CPI误差对训练数据规模的折线，区分全数据与子集](assets/arxiv-2025-concorde-F13.png)
+
+署名：Arash Nasr-Esfahany、Mohammad Alizadeh、Victor Lee、Hanna Alam、Brett W. Coon、David Culler、Vidushi Dadu、Martin Dixon、Henry M. Levy、Santosh Pandey、Parthasarathy Ranganathan、Amir Yazdanbakhsh。*Concorde: Fast and Accurate CPU Performance Modeling with Compositional Analytical-ML Fusion*。[arXiv DOI 10.48550/arXiv.2503.23076](https://doi.org/10.48550/arXiv.2503.23076)。样本外；15页 [arXiv 2503.23076v1](https://arxiv.org/abs/2503.23076v1) PDF，不混用正式会议版图号及许可。源文件 2,829,870 字节，SHA-256 `4a94d9e2a209d036c9278352524c901c712afbec372349e45e72f450e9bd4f0a`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F13图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F13以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="concorde-f14"></a>
+## Concorde F14：Concorde F14：未见程序的泛化误差与新增样本适应
+
+[原文物理 p10](https://arxiv.org/pdf/2503.23076v1#page=10) · [读图与统计边界](../docs/experimental-specialized-performance-continued.md#concorde-f14)
+
+![上图按程序分组的OOD误差柱状图，底部新增样本数对误差折线](assets/arxiv-2025-concorde-F14.png)
+
+署名：Arash Nasr-Esfahany、Mohammad Alizadeh、Victor Lee、Hanna Alam、Brett W. Coon、David Culler、Vidushi Dadu、Martin Dixon、Henry M. Levy、Santosh Pandey、Parthasarathy Ranganathan、Amir Yazdanbakhsh。*Concorde: Fast and Accurate CPU Performance Modeling with Compositional Analytical-ML Fusion*。[arXiv DOI 10.48550/arXiv.2503.23076](https://doi.org/10.48550/arXiv.2503.23076)。样本外；15页 [arXiv 2503.23076v1](https://arxiv.org/abs/2503.23076v1) PDF，不混用正式会议版图号及许可。源文件 2,829,870 字节，SHA-256 `4a94d9e2a209d036c9278352524c901c712afbec372349e45e72f450e9bd4f0a`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F14图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F14以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="concorde-f15"></a>
+## Concorde F15：Concorde F15：消融顺序改变CPI归因
+
+[原文物理 p11](https://arxiv.org/pdf/2503.23076v1#page=11) · [读图与统计边界](../docs/experimental-specialized-performance-continued.md#concorde-f15)
+
+![两种Cache与Load Queue缩减顺序及Shapley归因的堆叠柱](assets/arxiv-2025-concorde-F15.png)
+
+署名：Arash Nasr-Esfahany、Mohammad Alizadeh、Victor Lee、Hanna Alam、Brett W. Coon、David Culler、Vidushi Dadu、Martin Dixon、Henry M. Levy、Santosh Pandey、Parthasarathy Ranganathan、Amir Yazdanbakhsh。*Concorde: Fast and Accurate CPU Performance Modeling with Compositional Analytical-ML Fusion*。[arXiv DOI 10.48550/arXiv.2503.23076](https://doi.org/10.48550/arXiv.2503.23076)。样本外；15页 [arXiv 2503.23076v1](https://arxiv.org/abs/2503.23076v1) PDF，不混用正式会议版图号及许可。源文件 2,829,870 字节，SHA-256 `4a94d9e2a209d036c9278352524c901c712afbec372349e45e72f450e9bd4f0a`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F15图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F15以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="concorde-f16"></a>
+## Concorde F16：Concorde F16：ARM N1目标的跨工作负载CPI归因
+
+[原文物理 p12](https://arxiv.org/pdf/2503.23076v1#page=12) · [读图与统计边界](../docs/experimental-specialized-performance-continued.md#concorde-f16)
+
+![每程序灰色大核CPI基线、彩色参数Shapley归因的堆叠柱](assets/arxiv-2025-concorde-F16.png)
+
+署名：Arash Nasr-Esfahany、Mohammad Alizadeh、Victor Lee、Hanna Alam、Brett W. Coon、David Culler、Vidushi Dadu、Martin Dixon、Henry M. Levy、Santosh Pandey、Parthasarathy Ranganathan、Amir Yazdanbakhsh。*Concorde: Fast and Accurate CPU Performance Modeling with Compositional Analytical-ML Fusion*。[arXiv DOI 10.48550/arXiv.2503.23076](https://doi.org/10.48550/arXiv.2503.23076)。样本外；15页 [arXiv 2503.23076v1](https://arxiv.org/abs/2503.23076v1) PDF，不混用正式会议版图号及许可。源文件 2,829,870 字节，SHA-256 `4a94d9e2a209d036c9278352524c901c712afbec372349e45e72f450e9bd4f0a`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F16图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F16以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="concorde-f17"></a>
+## Concorde F17：Concorde F17：单程序区域级CPI归因放大图
+
+[原文物理 p12](https://arxiv.org/pdf/2503.23076v1#page=12) · [读图与统计边界](../docs/experimental-specialized-performance-continued.md#concorde-f17)
+
+![Search3 2000个抽样区域按缓存敏感性排序的密集CPI归因图](assets/arxiv-2025-concorde-F17.png)
+
+署名：Arash Nasr-Esfahany、Mohammad Alizadeh、Victor Lee、Hanna Alam、Brett W. Coon、David Culler、Vidushi Dadu、Martin Dixon、Henry M. Levy、Santosh Pandey、Parthasarathy Ranganathan、Amir Yazdanbakhsh。*Concorde: Fast and Accurate CPU Performance Modeling with Compositional Analytical-ML Fusion*。[arXiv DOI 10.48550/arXiv.2503.23076](https://doi.org/10.48550/arXiv.2503.23076)。样本外；15页 [arXiv 2503.23076v1](https://arxiv.org/abs/2503.23076v1) PDF，不混用正式会议版图号及许可。源文件 2,829,870 字节，SHA-256 `4a94d9e2a209d036c9278352524c901c712afbec372349e45e72f450e9bd4f0a`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F17图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F17以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

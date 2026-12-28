@@ -149,3 +149,9 @@
 | Concorde F9：长程序的区域抽样数量与 CPI 误差 | 分组柱用于样本数量与误差的关系；明确区域长度、整个程序长度及聚合方法，另外记录抽样成本和方差，不把增加样本数本身当实现更准确的普遍保证。 | [Concorde F9](experimental-specialized-performance-continued.md#concorde-f9) |
 | Concorde F10：在线预测与逐周期参考模拟器运行时长 CDF | 用对数CDF而非长条展示跨数量级时间；分别说明目标模拟粒度、查询数、宿主机资源、预处理边界及测得/估计时间；遇到数量级不一致保留原始证据并注明。 | [Concorde F10](experimental-specialized-performance-continued.md#concorde-f10) |
 | Concorde F11：原始执行时间偏差与条件误差CDF | 用输入偏差分布加条件误差CDF诊断失败案例；写清比值方向、各桶分母与尾部条件；不要把相对风险、整体占比及最终误差混成同一数值。 | [Concorde F11](experimental-specialized-performance-continued.md#concorde-f11) |
+| Concorde F12：组件消融与误差分布 | CDF用于比较整个误差分布；说明每一阶段的确切特征集合，并补充均值与截断之外的尾部占比。 | [Concorde F12](experimental-specialized-performance-continued.md#concorde-f12) |
+| Concorde F13：训练样本规模和预测误差 | 画学习曲线时以样本数为横轴、统一测试误差为纵轴，并单独区分完整数据点、随机子集、训练成本和未展示的不确定度。 | [Concorde F13](experimental-specialized-performance-continued.md#concorde-f13) |
+| Concorde F14：未见程序的泛化误差与新增样本适应 | 将OOD横向比较与同一目标程序的适应曲线放在一起；标注明显超出轴范围的值、训练集排除方式、抽样数量和重新训练条件。 | [Concorde F14](experimental-specialized-performance-continued.md#concorde-f14) |
+| Concorde F15：消融顺序改变CPI归因 | 使用同一堆叠终点并保留初始值、路径顺序及百分比分母；交互效应存在时，用不同次序或明确的归因规则呈现，而不是把一种消融顺序当硬件真实分解。 | [Concorde F15](experimental-specialized-performance-continued.md#concorde-f15) |
+| Concorde F16：ARM N1目标的跨工作负载CPI归因 | 用绝对值堆叠柱表示基线与各分量；显示组内排序口径、基线配置、目标配置、归因规则与采样规模，不能把相对增长和绝对CPI混读。 | [Concorde F16](experimental-specialized-performance-continued.md#concorde-f16) |
+| Concorde F17：单程序区域级CPI归因放大图 | 总体堆叠柱配合按敏感性排序的样本级放大图，明确横轴为排名而非时间。若研究连续阶段演化，需要另外给出按真实时序排列的证据。 | [Concorde F17](experimental-specialized-performance-continued.md#concorde-f17) |

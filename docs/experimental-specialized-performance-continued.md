@@ -1122,3 +1122,117 @@
 **数据 → 画法：** 用输入偏差分布加条件误差CDF诊断失败案例；写清比值方向、各桶分母与尾部条件；不要把相对风险、整体占比及最终误差混成同一数值。
 
 </details>
+
+<a id="concorde-f12"></a>
+## 原图卡：Concorde F12：组件消融与误差分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四种解析/ML组合的相对CPI误差CDF](../experimental/assets/arxiv-2025-concorde-F12.png)](../experimental/assets/arxiv-2025-concorde-F12.png)
+
+**F12，物理 p10，arXiv 2503.23076v1，样本外作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-concorde.md#concorde-f12) · [原文](https://arxiv.org/pdf/2503.23076v1#page=10)。
+
+**先看图：** 粉色解析线的10%横轴终点意味着平均误差约25%吗？每次增添组件的贡献是否可直接相加？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2.2：粉色仅取各资源吞吐上界的最小值，无ML，平均误差65%；红色为基础ML，含每资源吞吐分布及分支预测错误率，平均3.32%；加入流水线stall及指令延迟分布后绿色2.4%、蓝色2.03%。横轴只到10%，均值还受图外长尾影响；递增特征组合并非相互独立的因果消融。
+
+**数据 → 画法：** CDF用于比较整个误差分布；说明每一阶段的确切特征集合，并补充均值与截断之外的尾部占比。
+
+</details>
+
+<a id="concorde-f13"></a>
+## 原图卡：Concorde F13：训练样本规模和预测误差
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![相对CPI误差对训练数据规模的折线，区分全数据与子集](../experimental/assets/arxiv-2025-concorde-F13.png)](../experimental/assets/arxiv-2025-concorde-F13.png)
+
+**F13，物理 p10，arXiv 2503.23076v1，样本外作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-concorde.md#concorde-f13) · [原文](https://arxiv.org/pdf/2503.23076v1#page=10)。
+
+**先看图：** 从200k增加到全数据是否说明每新增一个样本的收益不变？图是否包含训练耗时？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2.4：随着训练规模减少，误差由完整数据的2.01%上升至200k的3.07%与100k的4.67%。图中为测试误差，不是训练耗时或训练损失；完整训练约3小时TPU-v3-8，另有数据生成成本，不能由误差曲线推断耗时随规模线性变化。
+
+**数据 → 画法：** 画学习曲线时以样本数为横轴、统一测试误差为纵轴，并单独区分完整数据点、随机子集、训练成本和未展示的不确定度。
+
+</details>
+
+<a id="concorde-f14"></a>
+## 原图卡：Concorde F14：未见程序的泛化误差与新增样本适应
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![上图按程序分组的OOD误差柱状图，底部新增样本数对误差折线](../experimental/assets/arxiv-2025-concorde-F14.png)](../experimental/assets/arxiv-2025-concorde-F14.png)
+
+**F14，物理 p10，arXiv 2503.23076v1，样本外作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-concorde.md#concorde-f14) · [原文](https://arxiv.org/pdf/2503.23076v1#page=10)。
+
+**先看图：** 上方被截断并标注4203的红柱如何读？下方四条曲线是零样本评估还是带新数据重新训练？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2.5：逐个排除目标程序全部轨迹训练，然后在该程序测试，23个程序误差低于10%，最高三项为合成微基准，其中图内O3标注4203（%）。下图选O3、O4及S1、C2，训练集含所有其他程序与不同数量的目标程序样本；新增2k/8k后接近每程序约30k样本的完整数据模型误差水平（正文为5%/2%以内）。不能把适应后结果当作零样本泛化。
+
+**数据 → 画法：** 将OOD横向比较与同一目标程序的适应曲线放在一起；标注明显超出轴范围的值、训练集排除方式、抽样数量和重新训练条件。
+
+</details>
+
+<a id="concorde-f15"></a>
+## 原图卡：Concorde F15：消融顺序改变CPI归因
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两种Cache与Load Queue缩减顺序及Shapley归因的堆叠柱](../experimental/assets/arxiv-2025-concorde-F15.png)](../experimental/assets/arxiv-2025-concorde-F15.png)
+
+**F15，物理 p11，arXiv 2503.23076v1，样本外作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-concorde.md#concorde-f15) · [原文](https://arxiv.org/pdf/2503.23076v1#page=11)。
+
+**先看图：** 两条路径总CPI相同，为何不同顺序的色块占比相差很大？色块的百分比相对于总栈还是baseline？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6/F15：以Search3样本和大核为baseline（L1i/L1d 256kB、L2 4MB、LQ 256），目标缩减至L1i/L1d 64kB、L2 1MB、LQ 12。Cache→LQ先增长53%再458%；LQ→Cache图标501%主要来自缓存；百分比均以baseline CPI为分母而非总栈。两路径终点一致但增量分配不同。Shapley对消融顺序平均，缓存277%、LQ234%；两因素相互作用，不可将一种次序当作唯一归因。
+
+**数据 → 画法：** 使用同一堆叠终点并保留初始值、路径顺序及百分比分母；交互效应存在时，用不同次序或明确的归因规则呈现，而不是把一种消融顺序当硬件真实分解。
+
+</details>
+
+<a id="concorde-f16"></a>
+## 原图卡：Concorde F16：ARM N1目标的跨工作负载CPI归因
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![每程序灰色大核CPI基线、彩色参数Shapley归因的堆叠柱](../experimental/assets/arxiv-2025-concorde-F16.png)](../experimental/assets/arxiv-2025-concorde-F16.png)
+
+**F16，物理 p12，arXiv 2503.23076v1，样本外作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-concorde.md#concorde-f16) · [原文](https://arxiv.org/pdf/2503.23076v1#page=12)。
+
+**先看图：** 灰块是不是模拟器预测误差？最长柱是否一定是相对基线增长最多的程序？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6/F16：灰块为大核baseline CPI、总高为目标ARM N1 CPI；彩色为相对基线CPI变化在参数之间的Shapley归因。各工作负载组内按相对CPI增长排序，而非绝对高度；估计用200个随机顺序、每程序2k区域，约1.43亿次CPI评估。不是实机硬件计数器测得的流水线停顿，归因依赖baseline、target和模型。
+
+**数据 → 画法：** 用绝对值堆叠柱表示基线与各分量；显示组内排序口径、基线配置、目标配置、归因规则与采样规模，不能把相对增长和绝对CPI混读。
+
+</details>
+
+<a id="concorde-f17"></a>
+## 原图卡：Concorde F17：单程序区域级CPI归因放大图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Search3 2000个抽样区域按缓存敏感性排序的密集CPI归因图](../experimental/assets/arxiv-2025-concorde-F17.png)](../experimental/assets/arxiv-2025-concorde-F17.png)
+
+**F17，物理 p12，arXiv 2503.23076v1，样本外作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-concorde.md#concorde-f17) · [原文](https://arxiv.org/pdf/2503.23076v1#page=12)。
+
+**先看图：** 横轴Sample index是否为原程序时间顺序？为何F16的缓存贡献较小却在F17右部较明显？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6/F17：Search3(P9)的全部2000个抽样区域按缓存敏感性从低到高排序，图不是程序执行时间线；F16平均值显示总体缓存敏感性低，而这里约10%抽样区域敏感性高，是均值掩盖的异质性。沿用F16的堆叠分量及模型归因边界，不能撤掉排序条件后声称程序末尾更敏感。
+
+**数据 → 画法：** 总体堆叠柱配合按敏感性排序的样本级放大图，明确横轴为排名而非时间。若研究连续阶段演化，需要另外给出按真实时序排列的证据。
+
+</details>

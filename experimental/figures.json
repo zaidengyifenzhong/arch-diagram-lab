@@ -21735,6 +21735,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.2.1/F11：左图比值为时序模拟观察到的指令执行时间除以轨迹分析估计，针对100k指令测试区域，超过1.5约占10%以上；不是最终CPI误差本身。右图对[0.9,1.1)、[1.1,1.5)、[1.5,∞)三个区间分别归一CDF，最后一组均值误差4.53%。在最终CPI误差>10%的区域中，41.5%属于原始时间比>1.5；分母为尾部子集，不是全部测试区域。作者解释可能原因含存储拥塞等，但条件关联不是每一项原因的独立因果归因。"
+    },
+    {
+      "id": "arxiv-2025-concorde-f12",
+      "source_id": "arxiv-2025-concorde",
+      "figure": "F12",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2025-concorde-F12.png",
+      "sha256": "81662bc3f5944c84c509eff92d2fc6360ae2bdc2f09848abef415a5a013ddd2e",
+      "width": 1446,
+      "height": 582,
+      "crop_box_pdf_points": [
+        53,
+        149,
+        294,
+        246
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2.2：粉色仅取各资源吞吐上界的最小值，无ML，平均误差65%；红色为基础ML，含每资源吞吐分布及分支预测错误率，平均3.32%；加入流水线stall及指令延迟分布后绿色2.4%、蓝色2.03%。横轴只到10%，均值还受图外长尾影响；递增特征组合并非相互独立的因果消融。"
+    },
+    {
+      "id": "arxiv-2025-concorde-f13",
+      "source_id": "arxiv-2025-concorde",
+      "figure": "F13",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2025-concorde-F13.png",
+      "sha256": "cdfdb81ba7b2aec0f39b98d2dd634788cfe4a516596b3a273cbbfbc367c60122",
+      "width": 1434,
+      "height": 432,
+      "crop_box_pdf_points": [
+        318,
+        85,
+        557,
+        157
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2.4：随着训练规模减少，误差由完整数据的2.01%上升至200k的3.07%与100k的4.67%。图中为测试误差，不是训练耗时或训练损失；完整训练约3小时TPU-v3-8，另有数据生成成本，不能由误差曲线推断耗时随规模线性变化。"
+    },
+    {
+      "id": "arxiv-2025-concorde-f14",
+      "source_id": "arxiv-2025-concorde",
+      "figure": "F14",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2025-concorde-F14.png",
+      "sha256": "c4a0e6a4a0c3b58496ed9b74ced20c2e721a95ef2ca8522bfe5b45f3f7224ded",
+      "width": 1434,
+      "height": 882,
+      "crop_box_pdf_points": [
+        318,
+        185,
+        557,
+        332
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2.5：逐个排除目标程序全部轨迹训练，然后在该程序测试，23个程序误差低于10%，最高三项为合成微基准，其中图内O3标注4203（%）。下图选O3、O4及S1、C2，训练集含所有其他程序与不同数量的目标程序样本；新增2k/8k后接近每程序约30k样本的完整数据模型误差水平（正文为5%/2%以内）。不能把适应后结果当作零样本泛化。"
+    },
+    {
+      "id": "arxiv-2025-concorde-f15",
+      "source_id": "arxiv-2025-concorde",
+      "figure": "F15",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2025-concorde-F15.png",
+      "sha256": "285482d7285fc8c6a31ad7733054bc2500dfc91d78b7fdc2ce251cfab4c265e3",
+      "width": 1434,
+      "height": 396,
+      "crop_box_pdf_points": [
+        318,
+        85,
+        557,
+        151
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6/F15：以Search3样本和大核为baseline（L1i/L1d 256kB、L2 4MB、LQ 256），目标缩减至L1i/L1d 64kB、L2 1MB、LQ 12。Cache→LQ先增长53%再458%；LQ→Cache图标501%主要来自缓存；百分比均以baseline CPI为分母而非总栈。两路径终点一致但增量分配不同。Shapley对消融顺序平均，缓存277%、LQ234%；两因素相互作用，不可将一种次序当作唯一归因。"
+    },
+    {
+      "id": "arxiv-2025-concorde-f16",
+      "source_id": "arxiv-2025-concorde",
+      "figure": "F16",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2025-concorde-F16.png",
+      "sha256": "01da2976e7e897345b958aaf0b5a55693bbe2f1e5dfd1b14101494e77d14e470",
+      "width": 1434,
+      "height": 510,
+      "crop_box_pdf_points": [
+        318,
+        85,
+        557,
+        170
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6/F16：灰块为大核baseline CPI、总高为目标ARM N1 CPI；彩色为相对基线CPI变化在参数之间的Shapley归因。各工作负载组内按相对CPI增长排序，而非绝对高度；估计用200个随机顺序、每程序2k区域，约1.43亿次CPI评估。不是实机硬件计数器测得的流水线停顿，归因依赖baseline、target和模型。"
+    },
+    {
+      "id": "arxiv-2025-concorde-f17",
+      "source_id": "arxiv-2025-concorde",
+      "figure": "F17",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2025-concorde-F17.png",
+      "sha256": "c893a07b578ad59e0a4d0c9d2443f7a47629e2081cea7219673160d42f2e4b79",
+      "width": 1434,
+      "height": 348,
+      "crop_box_pdf_points": [
+        318,
+        203,
+        557,
+        261
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6/F17：Search3(P9)的全部2000个抽样区域按缓存敏感性从低到高排序，图不是程序执行时间线；F16平均值显示总体缓存敏感性低，而这里约10%抽样区域敏感性高，是均值掩盖的异质性。沿用F16的堆叠分量及模型归因边界，不能撤掉排序条件后声称程序末尾更敏感。"
     }
   ],
   "sources": {
