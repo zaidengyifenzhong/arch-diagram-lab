@@ -114,3 +114,4 @@
 | PortBench F3：生成API等价成本和reward的Pareto前沿 | 多目标选择图用实心/空心区分非支配点与被支配点，写清共同任务队列、价格构成和可达点，别连接成可插值性能曲线。 | [PortBench F3](experimental-specialized-performance-continued.md#portbench-f3) |
 | PortBench F4：16类别正确率和十倍速度覆盖率的双热图 | 比较两个成功标准的矩阵时维持相同的行列与色域，列出类别n，若小类百分比跳变，补计数或注明权重。 | [PortBench F4](experimental-specialized-performance-continued.md#portbench-f4) |
 | PortBench F5：生成时间与API等价成本改变前沿成员 | 相同reward纵轴、独立资源横轴并列可见前沿成员改变；必须标明各队列大小、资源排除项与对数标度，区间单位不可混用。 | [PortBench F5](experimental-specialized-performance-continued.md#portbench-f5) |
+| CubeSat-DPU F7：单核设备时延、双任务吞吐保留和端到端分解 | 异构加速器实验并列设备时延、共运行自身基线比与完整应用耗时；分别标计时边界和工作负载，百分比不能做跨任务加速相加。 | [CubeSat-DPU F7](experimental-specialized-performance-continued.md#cubesat-dpu-f7) |

@@ -374,3 +374,24 @@ Before 中没有独立策略盒子，**不等于 Before 没有调度策略**；�
 </details>
 
 来源定位：两份 USENIX PDF 均为 19 页，已核对上述物理页、图注、正文及图的视觉内容。Orca PDF SHA-256 `b8038438ad8ff99bb131c1a6e16f7df10cf2f962aeb1bf4f1c00cc37e70658ca`；Sarathi-Serve PDF SHA-256 `2416e51f584230107739783e5995d3dea3efad93f189e2c3119434d62a31412c`。仅链接，不分发 PDF 或图片。
+
+<a id="spectrasim-model-vs-tool"></a>
+## 5分钟原文对读：SpectraSim 的工具、目标硬件抽象与验证
+
+来源：Wenbin Liao、Zengshi Wang、Zhuoyuan Yang、Chao Fu、Jun Han，*SpectraSim: Characterizing and Modeling Modern GPU Ray-Tracing Architectures*，[arXiv 2612.40742v1](https://arxiv.org/abs/2612.40742v1)，18页。精确版本的 PDF SHA-256 `12deac0d72d833d53bbe812a867386a2a027c960c72ed4fbe9e55ada18320737`。已核对图面和对应正文；本版本页面为 arXiv 非独占分发许可，因此仅保留原文链接，不发布图片、PDF，也不计原图或固定样本覆盖。
+
+先打开 [F11 · p9](https://arxiv.org/pdf/2612.40742v1#page=9)、[F12 · p10](https://arxiv.org/pdf/2612.40742v1#page=10)、[F14 · p12](https://arxiv.org/pdf/2612.40742v1#page=12) 和 [F18 · p14](https://arxiv.org/pdf/2612.40742v1#page=14)，再用自己的话回答：
+
+1. F11 的最上排和中间的方框分别属于什么层面？两组往返箭头说明为什么不能把所有工作都固定为一次性的指令轨迹吗？
+2. F12 和 F14 哪张解释核心内部任务，哪张解释目标存储层次？F14 中 base 与 +RT-Hier 是否是两种独立的实体芯片？
+3. F18(a) 和 F18(b) 的纵轴分别对谁计时？一张结果图中的准确度和模拟运行速度能否相互推出？
+
+<details><summary>核对答案与原文证据</summary>
+
+- **工具边界（§5.1 / F11）：** 顶排为被捕获的原生 shader 路径、ray records 和 GPU 构建后的场景快照，而非芯片上的三个存储器。模拟器将 trace-driven SM 与 execution-driven traversal 连接起来；遍历提出 shader 测试，返回决定和距离，可能改变后续待处理工作，2/3 可以发生多次，最后完成查询。C++ 和 RTL 是同一次模拟二选一的后端，不是目标 GPU 内两套硬件同时计算。
+- **目标抽象（§5.2/F12，§5.4/F14）：** F12 展开 C++ RT core 模型，两个 SM 共用 admission 管理，图画出一个局部 endpoint；橙色标示命中反馈对剪枝边界的更新。F14 则展开配对 SM 的 traversal memory hierarchy：base 的 issuer-private L0/issuer L1 与 +RT-Hier 的共享 L0、按地址选择 home L1 是模拟器里的两套模型条件，不是对两块不同芯片拍摄的物理拓扑。可对照 [F10 · p8](https://arxiv.org/pdf/2612.40742v1#page=8) 看作者如何从受控探针排查竞争假设，而非从 F14 的图形外观推断真实厂商微架构。
+- **验证边界（§6.1–6.2 / F18）：** (a) 是目标 L40 warm dispatch timing 的相对误差，七场景×三分辨率21点，±15%是参考带；论文在不含WKND的六场景18点报告6.72% MAPE，含WKND后为9.54%，WKND最高分辨率偏差+63.71%。(b) 是256²分辨率模拟两个dispatch的宿主机 wall time（对数轴）；斜纹柱为超过2小时截止的基线，不是精确完成时间。输出hit/miss一致、遍历工作序列一致、目标计时精度及宿主仿真速度是不同验证问题；不能由其中一个推断其他三个。
+
+**可以迁移的画法：** 同一模拟器论文可以先画工具边界和捕获输入，再画被建模的目标资源和相互影响，最后让独立实验回答准确度及运行成本。区分图示、竞争假设、探针结果和模型验证；不把模拟器内的字段或流程自动当成厂商公布的物理拓扑。本次未运行模拟器或复现实验。
+
+</details>

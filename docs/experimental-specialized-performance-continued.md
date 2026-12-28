@@ -457,3 +457,22 @@
 **数据 → 画法：** 相同reward纵轴、独立资源横轴并列可见前沿成员改变；必须标明各队列大小、资源排除项与对数标度，区间单位不可混用。 对读 [机制图](design-systems-continued-2.md#case-portbench-evaluation)。
 
 </details>
+
+<a id="cubesat-dpu-f7"></a>
+## 原图卡：CubeSat-DPU F7：单核设备时延、双任务吞吐保留和端到端分解
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三面板，log ms设备时间、98.7–99.1%双租户保留率、每帧wall time堆叠](../experimental/assets/arxiv-2026-cubesat-dpu-F7.png)](../experimental/assets/arxiv-2026-cubesat-dpu-F7.png)
+
+**F7，物理 p11，arXiv 2612.40572v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-cubesat-dpu.md#cubesat-dpu-f7) · [原文](https://arxiv.org/pdf/2612.40572v1#page=11)。
+
+**先看图：** 左右两张时延图是否同一计时范围？中间保留率能不能推出双核总性能？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6/F7与表6：左是一枚B1152核300 MHz仅DPU device time（对照不同已编译模型，log ms）；中是20 s两个任务并发、各任务吞吐/自身solo吞吐%（含host I/O），两个工作负载对为不同进程/线程安排，保留范围98.7–99.1%并非双核加速比。右图特定帧总575 ms，其中DPU pass120.6 ms，APU主要阶段401.3 ms，约五分之一只代表这一帧计时；不能用左图其他内核相加替代整链。尚未在模块运行的entropy coder未计入整链。
+
+**数据 → 画法：** 异构加速器实验并列设备时延、共运行自身基线比与完整应用耗时；分别标计时边界和工作负载，百分比不能做跨任务加速相加。 对读 [机制图](design-systems-continued-2.md#case-cubesat-dpu)。
+
+</details>
