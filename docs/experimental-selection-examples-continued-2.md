@@ -249,3 +249,6 @@
 | Parendi F15：跨论文Manticore性能数据对照 | 跨论文柱图标注引用基线、平台与功能/容量边界，缺失留空说明而非填零。 | [Parendi F15](experimental-rtl-scaling.md#parendi-f15) |
 | Parendi F16：单IPU两种划分策略的周期分解 | 同资源下策略消融采用成对堆叠耗时，注明方向、分母和每阶段含义，不把归一化周期称作构成百分比。 | [Parendi F16](experimental-rtl-scaling.md#parendi-f16) |
 | Parendi F17：四IPU阶段前后划分与无感知基线 | 控制硬件规模比较算法顺序时用分组归一化柱；注明基准与策略顺序，并配合机制图解释跨片切分限制。 | [Parendi F17](experimental-rtl-scaling.md#parendi-f17) |
+| Mess 再评估 F3：DDR5 带宽-延迟曲线与两种上界 | 用参数曲线族展示带宽与延迟联合变化，标注读写比例、负载生成规则、理想与刷新修正上界；跨论文比较须对齐纵轴、硬件与测量边界。 | [MessReassess F3](experimental-memory-arbitration.md#messreassess-f3) |
+| Mess 再评估 F5：DAMOV 内存模型侧带宽-延迟 | 集成仿真需分别画内存服务端统计和应用观察延迟，标明统计位置、起止事件、通道数和请求路径。 | [MessReassess F5](experimental-memory-arbitration.md#messreassess-f5) |
+| Mess 再评估 F6：同DDR4配置独立 Ramulator 的带宽-延迟 | 同配置模型对照可保持带宽单位、读比例及理论上界一致；注明前端、测量点不同，不能将差值直接归因于单一组件。 | [MessReassess F6](experimental-memory-arbitration.md#messreassess-f6) |

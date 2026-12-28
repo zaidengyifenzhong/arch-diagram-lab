@@ -611,3 +611,60 @@ F1、§5：上图是相对于不做资源分区时执行的减速比，颜色对
 **数据 → 画法：** 联合目标散点给出可选解集合；用解数分布补跨样本覆盖，注明成功样本分母、基线求解时限及全局最优是否已证。
 
 </details>
+
+<a id="messreassess-f3"></a>
+## 原图卡：Mess 再评估 F3：DDR5 带宽-延迟曲线与两种上界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六种stream read比例的带宽延迟曲线、绿线281.2和橙线307.2 GB/s](../experimental/assets/ispass-2026-mess-reassessment-F3.png)](../experimental/assets/ispass-2026-mess-reassessment-F3.png)
+
+**F3，物理 p5，arXiv:2510.15744v4 (2026-05-08), 11-page extended preprint of ISPASS 2026 paper，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-ispass-2026-mess-reassessment.md#messreassess-f3) · [原文](https://arxiv.org/pdf/2510.15744v4#page=5)。
+
+**先看图：** 两条竖线是两组测量值吗？281.1 GB/s接近281.2是否等于实机端到端延迟也准确？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3/4，表1：16个32-bit DDR5-4800AN通道（307.2 GB/s理论），绿线281.2考虑all-bank refresh时间开销而得到的理论可达上界；曲线来自仿真，100% stream读、NOP频率1时测得281.1 GB/s。颜色代表stream读请求比例，负载通过NOP改变，横轴为达成的带宽（不是注入速率）；纵轴为随机读在内存控制器/DRAM路径的延迟，脚注8明确请求直接注入控制器，不含完整CPU路径。原Mess报告126 GB/s与实机292 GB/s；两团队均认可应将实机8×64-bit映射为模拟16×32-bit，但原作者回应指出轴范围和延迟边界仍不匹配。本图支持带宽合理性与排队趋势，不能单凭形似证明绝对端到端延迟吻合，也不是只修改channel数量的完全控制实验。
+
+**数据 → 画法：** 用参数曲线族展示带宽与延迟联合变化，标注读写比例、负载生成规则、理想与刷新修正上界；跨论文比较须对齐纵轴、硬件与测量边界。
+
+</details>
+
+<a id="messreassess-f5"></a>
+## 原图卡：Mess 再评估 F5：DAMOV 内存模型侧带宽-延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DDR4-2666T DAMOV六种读写比例，橙170.6与绿164.2 GB/s上界](../experimental/assets/ispass-2026-mess-reassessment-F5.png)](../experimental/assets/ispass-2026-mess-reassessment-F5.png)
+
+**F5，物理 p7，arXiv:2510.15744v4 (2026-05-08), 11-page extended preprint of ISPASS 2026 paper，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-ispass-2026-mess-reassessment.md#messreassess-f5) · [原文](https://arxiv.org/pdf/2510.15744v4#page=7)。
+
+**先看图：** 曲线表明DRAM访问延迟随负载变化，是否证明ZSim中的应用可见延迟也同步变化？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.4/5.5，表2：8个64-bit DDR4-2666T通道，理论170.6 GB/s、all-bank refresh修正164.2 GB/s；DAMOV内存模拟器自身统计显示负载增大时延迟上升，曲线不再恒定。该图不能验证ZSim CPU的load-to-use延迟：原Mess作者回应强调应用端与内存模拟器端是不同视图，原文表述争议集中于连接接口及选用统计量，不应把两个量混写。原Mess实机Skylake为6通道，故不能直接对比绝对带宽。
+
+**数据 → 画法：** 集成仿真需分别画内存服务端统计和应用观察延迟，标明统计位置、起止事件、通道数和请求路径。
+
+</details>
+
+<a id="messreassess-f6"></a>
+## 原图卡：Mess 再评估 F6：同DDR4配置独立 Ramulator 的带宽-延迟
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![独立Ramulator与F5同DDR4上界，横轴带宽、纵轴延迟、颜色为% reads](../experimental/assets/ispass-2026-mess-reassessment-F6.png)](../experimental/assets/ispass-2026-mess-reassessment-F6.png)
+
+**F6，物理 p11，arXiv:2510.15744v4 (2026-05-08), 11-page extended preprint of ISPASS 2026 paper，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-ispass-2026-mess-reassessment.md#messreassess-f6) · [原文](https://arxiv.org/pdf/2510.15744v4#page=11)。
+
+**先看图：** F6的158.9 GB/s可否与F5直接相减认定为ZSim通信开销？F6的绿线是实测峰值吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录C/表3：独立Ramulator（不是Ramulator 2.0），MessProcessor frontend，同为DDR4-2666T、8×64-bit通道与FR-FCFS/all-bank refresh；100%读且NOP频率1报告最大使用带宽158.9 GB/s，低于刷新修正164.2。和DAMOV F5存在带宽差，作者据此排除内存模型是全部差距的原因；不同frontend与输入排队行为同时变化，不能单独求接口的绝对延迟代价，亦未测CPU应用端。F5/F6纵轴范围不同，外形不可直接比。
+
+**数据 → 画法：** 同配置模型对照可保持带宽单位、读比例及理论上界一致；注明前端、测量点不同，不能将差值直接归因于单一组件。
+
+</details>

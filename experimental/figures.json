@@ -23644,6 +23644,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.6：三方案均用4 IPU。pre先跨IPU划分fiber再合并process，post先合并再划分process，none不考虑多IPU拓扑。pre柱均约1（图仅标normalized rate，未详细声明分母）；post通常更低，none明显低；不同设计差异不一。先合并可能吃掉本来良好的切分边，减少自由度。不是增加设备数量或改变目标SoC。"
+    },
+    {
+      "id": "ispass-2026-mess-reassessment-f3",
+      "source_id": "ispass-2026-mess-reassessment",
+      "figure": "F3",
+      "physical_page": 5,
+      "asset": "assets/ispass-2026-mess-reassessment-F3.png",
+      "sha256": "4554702b3f52b9e67eafb0a9684b7f3b51884d7f7fedce0a75e0f6b3f91af2b2",
+      "width": 1494,
+      "height": 846,
+      "crop_box_pdf_points": [
+        47,
+        145,
+        296,
+        286
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3/4，表1：16个32-bit DDR5-4800AN通道（307.2 GB/s理论），绿线281.2考虑all-bank refresh时间开销而得到的理论可达上界；曲线来自仿真，100% stream读、NOP频率1时测得281.1 GB/s。颜色代表stream读请求比例，负载通过NOP改变，横轴为达成的带宽（不是注入速率）；纵轴为随机读在内存控制器/DRAM路径的延迟，脚注8明确请求直接注入控制器，不含完整CPU路径。原Mess报告126 GB/s与实机292 GB/s；两团队均认可应将实机8×64-bit映射为模拟16×32-bit，但原作者回应指出轴范围和延迟边界仍不匹配。本图支持带宽合理性与排队趋势，不能单凭形似证明绝对端到端延迟吻合，也不是只修改channel数量的完全控制实验。"
+    },
+    {
+      "id": "ispass-2026-mess-reassessment-f5",
+      "source_id": "ispass-2026-mess-reassessment",
+      "figure": "F5",
+      "physical_page": 7,
+      "asset": "assets/ispass-2026-mess-reassessment-F5.png",
+      "sha256": "ae6b7a6154e1813336c65a490bf28d9456e0c8065c49cbcaff39c528652b7214",
+      "width": 1464,
+      "height": 822,
+      "crop_box_pdf_points": [
+        47,
+        104,
+        291,
+        241
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4/5.5，表2：8个64-bit DDR4-2666T通道，理论170.6 GB/s、all-bank refresh修正164.2 GB/s；DAMOV内存模拟器自身统计显示负载增大时延迟上升，曲线不再恒定。该图不能验证ZSim CPU的load-to-use延迟：原Mess作者回应强调应用端与内存模拟器端是不同视图，原文表述争议集中于连接接口及选用统计量，不应把两个量混写。原Mess实机Skylake为6通道，故不能直接对比绝对带宽。"
+    },
+    {
+      "id": "ispass-2026-mess-reassessment-f6",
+      "source_id": "ispass-2026-mess-reassessment",
+      "figure": "F6",
+      "physical_page": 11,
+      "asset": "assets/ispass-2026-mess-reassessment-F6.png",
+      "sha256": "8389d74b40c9e3640a74e8b7868f63e49b48ca3aacce83d331f61e2ccc9dc687",
+      "width": 1506,
+      "height": 846,
+      "crop_box_pdf_points": [
+        47,
+        239,
+        298,
+        380
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录C/表3：独立Ramulator（不是Ramulator 2.0），MessProcessor frontend，同为DDR4-2666T、8×64-bit通道与FR-FCFS/all-bank refresh；100%读且NOP频率1报告最大使用带宽158.9 GB/s，低于刷新修正164.2。和DAMOV F5存在带宽差，作者据此排除内存模型是全部差距的原因；不同frontend与输入排队行为同时变化，不能单独求接口的绝对延迟代价，亦未测CPU应用端。F5/F6纵轴范围不同，外形不可直接比。"
     }
   ],
   "sources": {
@@ -27515,6 +27572,28 @@
       "provenance_type": "arxiv_pdf",
       "license_evidence_url": "https://arxiv.org/abs/2403.04714v2",
       "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ispass-2026-mess-reassessment": {
+      "title": "Cleaning up the Mess: Re-Evaluating the Real-System Modeling Accuracy of Ramulator 2.0",
+      "authors": [
+        "F. Nisa Bostancı",
+        "Haocong Luo",
+        "Ataberk Olgun",
+        "Maria Makeenkova",
+        "Geraldo F. de Oliveira",
+        "A. Giray Yağlıkçı",
+        "Onur Mutlu"
+      ],
+      "version": "arXiv:2510.15744v4 (2026-05-08), 11-page extended preprint of ISPASS 2026 paper",
+      "doi": "10.48550/arXiv.2510.15744",
+      "url": "https://arxiv.org/pdf/2510.15744v4",
+      "bytes": 2455744,
+      "sha256": "ee26a4022729c9e50d92d3ae3f33789b434f7a57ba0de4ef3bb5f1970926156f",
+      "license_evidence": "Exact arXiv version 2510.15744v4 abstract page explicitly declares CC BY 4.0; F3/F5/F6 report the paper authors’ own simulation results and have no separate credit. F1/F2/F4 include copied figures from the MICRO 2024 paper, so link only.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_evidence_url": "https://arxiv.org/abs/2510.15744v4",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }

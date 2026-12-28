@@ -262,3 +262,27 @@ LongSight [§8.2（p11–12）](https://derrickquinn.github.io/LongSight.pdf#pag
 </details>
 
 来源：两篇各自[精确OpenVADL 16页作者长稿](https://www.complang.tuwien.ac.at/vadl/papers/samos25Acknowledge.pdf)与[精确Pydrofoil 31页正式稿](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.3/LIPIcs.ECOOP.2025.3.pdf)，不混用版本；复用两篇已收录的原图与署名，不重绘、不重测或增加统计覆盖。
+
+<a id="mess-bandwidth-latency-boundary"></a>
+## 两篇论文对同一模拟器有不同结论，先对齐带宽与延迟的测量边界
+
+**原文对读（不重复上传其他论文原图）：** Esmaili-Dokht 等，MICRO 2024 [Mess F4，物理 p6](https://arxiv.org/pdf/2405.10170v4#page=6)、[F5，p7](https://arxiv.org/pdf/2405.10170v4#page=7)、[F6，p8](https://arxiv.org/pdf/2405.10170v4#page=8)（精确 arXiv:2405.10170v4，20页，SHA-256 `e6dc567e1f8066a83e466a9a6f8bca03508e6d0bc5ad6d017fd1cb8821597826`）。Bostancı 等，ISPASS 2026 扩展稿 [Cleaning up the Mess F1，p2](https://arxiv.org/pdf/2510.15744v4#page=2)、[F3，p5](https://arxiv.org/pdf/2510.15744v4#page=5)、[F5，p7](https://arxiv.org/pdf/2510.15744v4#page=7)、[F6，p11](https://arxiv.org/pdf/2510.15744v4#page=11)（精确 arXiv:2510.15744v4）。另读 Mess 团队 [公开技术回应](https://memory.bsc.es/ramulator-gate) 的带宽、纵轴、应用视图三个小节。
+
+**先自己看图：**
+1. F1 三个面板的纵轴最大刻度相同吗？哪些曲线报告实机，哪些报告仿真？
+2. 292、126、281.1、281.2、307.2 GB/s各是何种值？是否都可以拿来算误差？
+3. DAMOV中的内存控制器延迟随负载上升，是否等价于模拟CPU load-to-use延迟也随之上升？
+
+<details><summary>核对答案：先分清双方共识，再区分证据边界</summary>
+
+- **读图可见：** 2026扩展稿 F1(a)/(b)/(c) 的纵轴最大标刻度约500/600/200 ns；曲线高度和斜率外观不能直接比较；(a)/(b)分别转引2024原稿F6(a)仿真、F4(a)实机，(c)为再评估作者的独立仿真。先核对数值与统一坐标，再读结论。
+- **带宽：** 2024原稿§IV-D报告126 GB/s trace-driven仿真与292 GB/s实机；2026扩展稿§3/4报16×32-bit DDR5-4800的理论307.2 GB/s、all-bank refresh推导281.2 GB/s、实测模拟点281.1 GB/s。后两者相近不是相对实机的端到端误差统计；2024作者在公开回应中同意8×64-bit实机系统需映射成16×32-bit模拟通道。两团队对映射约定是否清晰存在分歧。通道计数、位宽、数据速率应在图注和配置表同时写明。
+- **延迟：** 2024原稿§IV-D明确 trace-driven曲线测控制器访问往返，作者预期低于实际load-to-use；2026扩展稿§4脚注8解释直接注入控制器，亦非完整CPU路径。F3验证了自身配置中的带宽与排队趋势；它不自动验证包含CPU、缓存或互连的端到端绝对延迟。
+- **接口：** 2026扩展稿§5.3/5.5指出原DAMOV所用L1-D统计不代表DRAM自身完成延迟，F5提供内存端可变延迟；BSC公开回应认为仍须检查模拟CPU应用可见延迟。两类指标都值得报告。F6替换frontend后的独立DDR4模拟进一步显示带宽差，但不是固定所有其余变量的接口单因素消融。
+- **画法建议：** 同一研究对象的性能比较尽量共享轴尺度；若必须使用不同尺度，显式注明。把物理/模拟配置、测量端点、流量构成、理论上限、刷新上限和实际观测分列；不能以曲线外形、一个峰值或学术奖项代替验证。要证明全系统准确性，应当在相同工作负载和配置下同时报告内存服务与CPU可见延迟。此处仅读原文和回应，未重新运行实验，不裁决两团队的争议。
+
+[2026作者自产实验图卡](experimental-memory-arbitration.md#messreassess-f3) · [研究对象入口](../catalog/by-object.md#experimental-by-object)
+
+**后续读法：** 已收录的 IISWC 2026 [Memory Integration F1 三层观察位置](../gallery/papers/iiswc-2026-memory-integration.md#f1)、[F2 同负载三种视图](experimental-system-performance.md#memory-integration-f2)、[F8 修正后的接口与应用耦合](experimental-system-performance.md#memory-integration-f8) 和 [F13 原 DAMOV 三视图](experimental-system-performance.md#memory-integration-f13) 从另一作者团队的实验具体说明为什么要区分这些统计。其硬件和配置（Skylake DDR4等）不同于上述Graviton DDR5，不作为相同配置的直接复现。F11的实机对照仍保留应用侧误差；三个来源共同提示，应明确验证目标与观察端点。
+
+</details>
