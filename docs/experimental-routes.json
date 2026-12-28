@@ -1310,6 +1310,8 @@
   "loadeddice-f2": "docs/experimental-memory-arbitration.md#loadeddice-f2",
   "loadeddice-f7": "docs/experimental-memory-arbitration.md#loadeddice-f7",
   "loadeddice-f8": "docs/experimental-memory-arbitration.md#loadeddice-f8",
+  "loadeddice-f9": "docs/experimental-memory-arbitration.md#loadeddice-f9",
+  "loadeddice-f10": "docs/experimental-memory-arbitration.md#loadeddice-f10",
   "source-only-cases": "docs/experimental-sources.md#source-only-cases",
   "仅链接原文的七类练习": "docs/experimental-sources.md#仅链接原文的七类练习",
   "baseline": "docs/experimental-sources.md#baseline",

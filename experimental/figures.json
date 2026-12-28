@@ -22561,6 +22561,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VI-A/F8：纵轴是每通道每tREFI内的RFM次数，不是速度、百分比或每个请求的延迟。F8按计数频率计算AMEAN，F7是归一化性能GMEAN；两图沿同工作负载顺序对读。作者报PrISM在目标500时约0.03、250时约0.45次/tREFI，MINT在1000约0.2而250时4；PRAC计数很低却有计数器更新引入的时序开销。RFM频次可以解释部分性能趋势，不能唯一归因或当成防护强度、安全概率。"
+    },
+    {
+      "id": "isca-2026-loadeddice-f9",
+      "source_id": "isca-2026-loadeddice",
+      "figure": "F9",
+      "physical_page": 10,
+      "asset": "assets/isca-2026-loadeddice-F9.png",
+      "sha256": "8a7f531395ec52c2f33948210a671a89c35f8ffa5bc33a42c20e70f7eaa62ee1",
+      "width": 1374,
+      "height": 492,
+      "crop_box_pdf_points": [
+        57,
+        344,
+        286,
+        426
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-B/F9：固定防护目标500，扫描TRR机会间隔；1→8代表默认TRR更少，No为没有TRR的离散实验条件，不能把No当横轴的0或“没有防护”。归一化性能相对非安全DDR5基准。文中无TRR时PrISM慢3.2%、MINT慢7.2%，PRAC在各设置约14%损失，原因与计数更新增加时序开销而非仅防护事件数量相符。F8展示RFM活动频率，此处改变另一参数TRR机会，不能直接沿F8的默认频率外推。纵轴0.8起，不能按可见柱长度计算损失。"
+    },
+    {
+      "id": "isca-2026-loadeddice-f10",
+      "source_id": "isca-2026-loadeddice",
+      "figure": "F10",
+      "physical_page": 12,
+      "asset": "assets/isca-2026-loadeddice-F10.png",
+      "sha256": "5689b30b6272ab3ed912207eaeaf2d138ae40cace51313c53bb7ad25cf36066e",
+      "width": 1380,
+      "height": 588,
+      "crop_box_pdf_points": [
+        57,
+        113,
+        287,
+        211
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VIII-B/F10：不同机制按各原论文为相应防护目标配置，默认TRR机会每两个tREFI一次。MOAT平均慢14%，MoPAC在250/500分别慢6.5%/1.8%，PrISM在250约1.5%，≥500约≤0.2%；Chronus性能接近1，但需要DRAM core修改，先前PRAC-based方案需per-row counters，功耗面积和部署约束不在本图的纵轴。图示的是模拟性能比较，不是实机测试或可靠性等级的普适证明。0.8截轴、1参考线固定，不能按柱露出高度判断比例。"
     }
   ],
   "sources": {
@@ -26228,7 +26266,7 @@
       "url": "https://arxiv.org/pdf/2605.17358v1",
       "bytes": 685912,
       "sha256": "b745ae38266961dad2a34a3bc191a9a4ae46480d9928817d7f1feb055ee6e712",
-      "license_evidence": "Exact arXiv:2605.17358v1 abstract page href http://creativecommons.org/licenses/by/4.0/ (CC BY 4.0), exact PDF hash matches the existing two non-experimental gallery figures; F1/F2/F7/F8 complete plots/captions and corresponding text reviewed; no separate third-party attribution.",
+      "license_evidence": "Exact arXiv:2605.17358v1 abstract page href http://creativecommons.org/licenses/by/4.0/ (CC BY 4.0), exact PDF hash matches the existing two non-experimental gallery figures; F1/F2/F7/F8 complete plots/captions and corresponding text reviewed; no separate third-party attribution. F9/F10 complete plots, captions and relevant text also reviewed; no separate third-party attribution.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",

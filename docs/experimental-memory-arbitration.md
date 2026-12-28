@@ -364,3 +364,41 @@
 **数据 → 画法：** 与总性能图配套画机制活动量时保持样本顺序、方法颜色与目标条件，分别标数量单位及平均类型；活动较少不等于性能更优或防护更充分。
 
 </details>
+
+<a id="loadeddice-f9"></a>
+## 原图卡：Loaded Dice F9：TRR间隔扫描与三种防护成本
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![TRR每X个tREFI一次，X=1、2、4、8、No五组，三方法归一化性能](../experimental/assets/isca-2026-loadeddice-F9.png)](../experimental/assets/isca-2026-loadeddice-F9.png)
+
+**F9，物理 p10，ISCA 2026, exact arXiv:2605.17358v1 (17 May 2026), 17-page preprint; not asserted identical to publisher edition，固定100篇样本；arXiv精确作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-loadeddice.md#loadeddice-f9) · [原文](https://arxiv.org/pdf/2605.17358v1#page=10)。
+
+**先看图：** 横轴向右代表TRR更频繁还是更少？No是数值0还是单独条件？为什么PRAC几乎不变？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-B/F9：固定防护目标500，扫描TRR机会间隔；1→8代表默认TRR更少，No为没有TRR的离散实验条件，不能把No当横轴的0或“没有防护”。归一化性能相对非安全DDR5基准。文中无TRR时PrISM慢3.2%、MINT慢7.2%，PRAC在各设置约14%损失，原因与计数更新增加时序开销而非仅防护事件数量相符。F8展示RFM活动频率，此处改变另一参数TRR机会，不能直接沿F8的默认频率外推。纵轴0.8起，不能按可见柱长度计算损失。
+
+**数据 → 画法：** 频率用倒数间隔表示时在轴名明确方向；无事件是分类而不是连续轴零点，设计点用分组柱；写清不变条件及归一化基准。
+
+</details>
+
+<a id="loadeddice-f10"></a>
+## 原图卡：Loaded Dice F10：跨防护机制的性能条件比较
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![MOAT、MoPAC、Chronus与PrISM，三个目标阈值下归一化性能](../experimental/assets/isca-2026-loadeddice-F10.png)](../experimental/assets/isca-2026-loadeddice-F10.png)
+
+**F10，物理 p12，ISCA 2026, exact arXiv:2605.17358v1 (17 May 2026), 17-page preprint; not asserted identical to publisher edition，固定100篇样本；arXiv精确作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-loadeddice.md#loadeddice-f10) · [原文](https://arxiv.org/pdf/2605.17358v1#page=12)。
+
+**先看图：** 哪几种方法表现接近1？仅凭图能否断言其中一种在面积和能耗上全面占优？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VIII-B/F10：不同机制按各原论文为相应防护目标配置，默认TRR机会每两个tREFI一次。MOAT平均慢14%，MoPAC在250/500分别慢6.5%/1.8%，PrISM在250约1.5%，≥500约≤0.2%；Chronus性能接近1，但需要DRAM core修改，先前PRAC-based方案需per-row counters，功耗面积和部署约束不在本图的纵轴。图示的是模拟性能比较，不是实机测试或可靠性等级的普适证明。0.8截轴、1参考线固定，不能按柱露出高度判断比例。
+
+**数据 → 画法：** 比较多机制时按共同目标分组并清楚列出配置和归一化口径；不适合同轴的硬件改动、面积及功耗另用表或单独图，不凭性能柱作全指标排名。
+
+</details>

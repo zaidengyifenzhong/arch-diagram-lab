@@ -55,3 +55,29 @@
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="loadeddice-f9"></a>
+## Loaded Dice F9：TRR间隔扫描与三种防护成本
+
+[原文物理 p10](https://arxiv.org/pdf/2605.17358v1#page=10) · [读图与统计边界](../docs/experimental-memory-arbitration.md#loadeddice-f9)
+
+![TRR每X个tREFI一次，X=1、2、4、8、No五组，三方法归一化性能](assets/isca-2026-loadeddice-F9.png)
+
+署名：Jeonghyun Woo、Junsu Kim、Aamer Jaleel、Prashant J. Nair。*Loaded Dice: Solving the Non-Selection Problem for Scalable Probabilistic RowHammer Defense*。[arXiv DOI 10.48550/arXiv.2605.17358](https://doi.org/10.48550/arXiv.2605.17358)。固定100篇样本；17页 [ISCA 2026, exact arXiv:2605.17358v1 (17 May 2026), 17-page preprint; not asserted identical to publisher edition](https://arxiv.org/abs/2605.17358v1) PDF，不混用其他版本图号及许可。源文件 685,912 字节，SHA-256 `b745ae38266961dad2a34a3bc191a9a4ae46480d9928817d7f1feb055ee6e712`。
+
+许可：精确 arXiv 版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F9以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="loadeddice-f10"></a>
+## Loaded Dice F10：跨防护机制的性能条件比较
+
+[原文物理 p12](https://arxiv.org/pdf/2605.17358v1#page=12) · [读图与统计边界](../docs/experimental-memory-arbitration.md#loadeddice-f10)
+
+![MOAT、MoPAC、Chronus与PrISM，三个目标阈值下归一化性能](assets/isca-2026-loadeddice-F10.png)
+
+署名：Jeonghyun Woo、Junsu Kim、Aamer Jaleel、Prashant J. Nair。*Loaded Dice: Solving the Non-Selection Problem for Scalable Probabilistic RowHammer Defense*。[arXiv DOI 10.48550/arXiv.2605.17358](https://doi.org/10.48550/arXiv.2605.17358)。固定100篇样本；17页 [ISCA 2026, exact arXiv:2605.17358v1 (17 May 2026), 17-page preprint; not asserted identical to publisher edition](https://arxiv.org/abs/2605.17358v1) PDF，不混用其他版本图号及许可。源文件 685,912 字节，SHA-256 `b745ae38266961dad2a34a3bc191a9a4ae46480d9928817d7f1feb055ee6e712`。
+
+许可：精确 arXiv 版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F10以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

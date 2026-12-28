@@ -192,3 +192,5 @@
 | Loaded Dice F2：内存接口速率与PRAC相对性能 | 参数改变基准本身时明示“各自基准”；同图不能直接排出绝对速率优劣。另给绝对值或校准证据，注明仿真器之间的对照性质。 | [LoadedDice F2](experimental-memory-arbitration.md#loadeddice-f2) |
 | Loaded Dice F7：逐工作负载性能与全样本几何均值 | 逐项柱与汇总值同图时用分隔线、聚合名称和样本数；基准、轴截断及不同配置选择要明确，不把平均值替代最坏样本。 | [LoadedDice F7](experimental-memory-arbitration.md#loadeddice-f7) |
 | Loaded Dice F8：按刷新区间计数的防护操作频率 | 与总性能图配套画机制活动量时保持样本顺序、方法颜色与目标条件，分别标数量单位及平均类型；活动较少不等于性能更优或防护更充分。 | [LoadedDice F8](experimental-memory-arbitration.md#loadeddice-f8) |
+| Loaded Dice F9：TRR间隔扫描与三种防护成本 | 频率用倒数间隔表示时在轴名明确方向；无事件是分类而不是连续轴零点，设计点用分组柱；写清不变条件及归一化基准。 | [LoadedDice F9](experimental-memory-arbitration.md#loadeddice-f9) |
+| Loaded Dice F10：跨防护机制的性能条件比较 | 比较多机制时按共同目标分组并清楚列出配置和归一化口径；不适合同轴的硬件改动、面积及功耗另用表或单独图，不凭性能柱作全指标排名。 | [LoadedDice F10](experimental-memory-arbitration.md#loadeddice-f10) |
