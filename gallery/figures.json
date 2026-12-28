@@ -16102,6 +16102,78 @@
       "alt_text": "Prologue、SYNC、异步LDG/GMEM访问与Tile multiplication重叠，迭代末STS与SYNC",
       "source_note": "§4.2/F7：首次加载与同步组成prologue；迭代i启动下一迭代tile的异步搬运时计算当前tile。迭代末一次同步，shared memory需要同时容纳4个输入tile（当前2个、下一轮2个）。Table 4反而显示双缓冲估计的GUB相对于模拟器执行时长的高估通常较naive高；32 Warp, memory latency 200cycle时分别8.51%和6.57%。图中时长为原理示例，并非真实加速比。",
       "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F4、F6–F7 为流程、抽象调度与SGEMM机制示意。F5的图注明示转载自[14] Accel-Sim，不计入原图图库；只能回看[原文物理 p16](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.11/LIPIcs.ECRTS.2025.11.pdf#page=16)。实验数据位于表格，尤其[Table 4 物理 p23](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.11/LIPIcs.ECRTS.2025.11.pdf#page=23)，不作为实验原图计数。"
+    },
+    {
+      "id": "ecrts-2025-dama-F1-9d4d159618718a08",
+      "asset": "assets/ecrts-2025-dama-F1-9d4d159618718a08.png",
+      "paper_id": "ecrts-2025-dama",
+      "paper_short": "DAMA",
+      "paper_title": "DAMA: A Dual Arbitration Mechanism for Mixed-Criticality Applications",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "相互重叠的请求延迟定义时间线",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1656,
+      "height": 690,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=5",
+      "source_version": "ECRTS 2025, LIPIcs 335, article 9, pp. 9:1–9:24, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Wafic Lawand、Rodolfo Pellizzoni. DAMA: A Dual Arbitration Mechanism for Mixed-Criticality Applications. ECRTS 2025, LIPIcs 335, article 9, pp. 9:1–9:24, publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2025.9. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "四条LTC请求的到达、成为最老请求和完成，分离δ排队与β处理延迟",
+      "source_note": "§3.1/F1：tᵃ为到达，tᵒ为本请求成为本请求者最早到达且仍未完成的LTC请求的时刻，tᶠ为完成。成为最老之前的区间记δ，之后记β；若先于更早请求完成（第三行），则无tᵒ，β=0而δ=tᶠ−tᵃ。β是本文特定的处理延迟定义，不等同于内存芯片实际服务时间。分析关注累计β，避免重叠时间重复计入。",
+      "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F3 为定义、双仲裁硬件抽象及控制例子，F4–F11 为gem5实验结果。F3虽是数值折线图，正文§3.4明确为说明性例子，不归实验轨。"
+    },
+    {
+      "id": "ecrts-2025-dama-F2-01be0bb15af187e7",
+      "asset": "assets/ecrts-2025-dama-F2-01be0bb15af187e7.png",
+      "paper_id": "ecrts-2025-dama",
+      "paper_short": "DAMA",
+      "paper_title": "DAMA: A Dual Arbitration Mechanism for Mixed-Criticality Applications",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "每个请求者独立队列与双仲裁器硬件抽象",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 1164,
+      "height": 1008,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=6",
+      "source_version": "ECRTS 2025, LIPIcs 335, article 9, pp. 9:1–9:24, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Wafic Lawand、Rodolfo Pellizzoni. DAMA: A Dual Arbitration Mechanism for Mixed-Criticality Applications. ECRTS 2025, LIPIcs 335, article 9, pp. 9:1–9:24, publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2025.9. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "C1至CM计数器、L/N两类队列、HP与RT Arbiter、Mode Switcher、Selector与Resource",
+      "source_note": "§3.2/F2：每个请求者分离LTC与NLTC队列；HPA接受两类，RTA仅L队列。每请求者计数器Ci记录相对目标∆i的剩余裕量，Mode Switcher监视计数器并控制Selector，只选相应模式的仲裁输出。图是逻辑层抽象，不提供资源端的实际物理布局、并行端口或请求服务cycle。",
+      "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F3 为定义、双仲裁硬件抽象及控制例子，F4–F11 为gem5实验结果。F3虽是数值折线图，正文§3.4明确为说明性例子，不归实验轨。"
+    },
+    {
+      "id": "ecrts-2025-dama-F3-65200296eadfdeee",
+      "asset": "assets/ecrts-2025-dama-F3-65200296eadfdeee.png",
+      "paper_id": "ecrts-2025-dama",
+      "paper_short": "DAMA",
+      "paper_title": "DAMA: A Dual Arbitration Mechanism for Mixed-Criticality Applications",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "计数器阈值和仲裁模式切换示例",
+      "category": "非实验图",
+      "pdf_page": 9,
+      "width": 2184,
+      "height": 1290,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=9",
+      "source_version": "ECRTS 2025, LIPIcs 335, article 9, pp. 9:1–9:24, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Wafic Lawand、Rodolfo Pellizzoni. DAMA: A Dual Arbitration Mechanism for Mixed-Criticality Applications. ECRTS 2025, LIPIcs 335, article 9, pp. 9:1–9:24, publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2025.9. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Ci随目标时延和完成事件变化，HP/RT模式分段及上限、切换虚线",
+      "source_note": "§3.4/F3：作者设∆=3、S=4、B=3。Ci由S初始化，有未完成LTC请求时按cycle递减，完成请求时增加∆且封顶S；第三个请求t=6到达但直到t=11才成为最老。t=8耗尽切换RT，t=13完成后Ci>0切回HP。负值是已消耗的裕量，不是负请求延迟。该数值折线是作者演示例，而非gem5轨迹；多请求者任一Ci≤0触发RT，全部>0才回HP。",
+      "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F3 为定义、双仲裁硬件抽象及控制例子，F4–F11 为gem5实验结果。F3虽是数值折线图，正文§3.4明确为说明性例子，不归实验轨。"
     }
   ],
   "paper_objects": [
@@ -17044,6 +17116,11 @@
       "paper_id": "ecrts-2025-gpu-wcet",
       "object_group": "模拟器与仿真平台",
       "specific_object": "GPU Warp调度、时序抽象和保守WCET分析"
+    },
+    {
+      "paper_id": "ecrts-2025-dama",
+      "object_group": "缓存、地址转换与DRAM系统",
+      "specific_object": "共享内存资源的双仲裁机制与可预测预取"
     }
   ],
   "reading_guides": [
@@ -23805,7 +23882,38 @@
           "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.11/LIPIcs.ECRTS.2025.11.pdf#page=23"
         }
       ]
+    },
+    {
+      "paper_id": "ecrts-2025-dama",
+      "primary_object": "缓存、地址转换与DRAM系统",
+      "specific_object": "共享内存资源的双仲裁机制与可预测预取",
+      "conditional_design_advice": "在内存QoS、调度与硬件控制策略论文中，先定义可测指标及时间事件，用模块图展示独立队列和控制路径，再以具体但明确标注的示意时序串联动作。不应仅凭方块连线推断等待时间或由一个示例证明普遍上界。",
+      "this_paper_figure_sequence": "F1 延迟事件定义 → F2 双仲裁器、队列与控制路径 → F3 计数器切换实例 → F4/F5 关闭与启用预取的延迟证据 → F6–F11 参数扫描与性能比较。",
+      "source_ambiguity_or_scope": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F3 为定义、双仲裁硬件抽象及控制例子，F4–F11 为gem5实验结果。F3虽是数值折线图，正文§3.4明确为说明性例子，不归实验轨。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=5"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=6"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            9
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=9"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录188篇论文的697个非实验图示条目（694个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET 共142篇／465条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录189篇论文的700个非实验图示条目（697个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA 共143篇／468条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

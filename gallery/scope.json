@@ -697,7 +697,10 @@
     "ecrts-2025-gpu-wcet-F3-2a43d2a67c47abe6",
     "ecrts-2025-gpu-wcet-F4-d8db09978bc95444",
     "ecrts-2025-gpu-wcet-F6-2750472f9429c80f",
-    "ecrts-2025-gpu-wcet-F7-82b4c18763cb910d"
+    "ecrts-2025-gpu-wcet-F7-82b4c18763cb910d",
+    "ecrts-2025-dama-F1-9d4d159618718a08",
+    "ecrts-2025-dama-F2-01be0bb15af187e7",
+    "ecrts-2025-dama-F3-65200296eadfdeee"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -736,9 +739,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 188,
-    "entries": 697,
-    "original_figure_entries": 694,
+    "papers": 189,
+    "entries": 700,
+    "original_figure_entries": 697,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -2057,6 +2060,15 @@
         4,
         6,
         7
+      ]
+    },
+    {
+      "paper_id": "ecrts-2025-dama",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2,
+        3
       ]
     }
   ]

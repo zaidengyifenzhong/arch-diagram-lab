@@ -77,6 +77,8 @@
   "mqns-f11": "docs/experimental-time.md#mqns-f11",
   "mqns-f12": "docs/experimental-time.md#mqns-f12",
   "mqns-f13": "docs/experimental-time.md#mqns-f13",
+  "dama-f4": "docs/experimental-time.md#dama-f4",
+  "dama-f5": "docs/experimental-time.md#dama-f5",
   "looppoint-f5": "docs/experimental-validation.md#looppoint-f5",
   "原图卡同一工作负载如何配对误差": "docs/experimental-validation.md#原图卡同一工作负载如何配对误差",
   "looppoint-f9": "docs/experimental-validation.md#looppoint-f9",

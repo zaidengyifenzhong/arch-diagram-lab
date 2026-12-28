@@ -1211,3 +1211,56 @@ F1先界定scale-up与scale-out，F2/F4/F5/F6依次从互连原语、PE、Tile�
 **选图建议：** 把物理局部性主张画成三维层级及单个路径的放大；虚线或同色追踪同一对象，明确局部/远端边界，不能用示意拷贝数代替仿真配置。
 
 </details>
+
+<a id="case-dama"></a>
+## 215. DAMA：先定义延迟，再画仲裁结构与切换时序
+
+F1 将请求到达、变成最老请求与完成三个事件对齐，避免重叠延迟重复求和；F2 展示每请求者独立的两类队列、控制计数器和两个仲裁器；F3 用一条具体的计数器曲线解释何时选择两种仲裁模式。F4–F5再以gem5数据检验单请求/累计处理延迟的边界，说明为什么原理例子要与定量结果分开。
+
+### F1：相互重叠的请求延迟定义时间线
+
+[![四条LTC请求的到达、成为最老请求和完成，分离δ排队与β处理延迟](../gallery/assets/ecrts-2025-dama-F1-9d4d159618718a08.png)](../gallery/papers/ecrts-2025-dama.md#f1)
+
+*样本外原图 · DAMA · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2025-dama.md#f1) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=5)*
+
+**先看图：** 第三个请求有到达和完成，为什么没有β？把四条完整服务时间直接相加能得到任务处理延迟吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3.1/F1：tᵃ为到达，tᵒ为本请求成为本请求者最早到达且仍未完成的LTC请求的时刻，tᶠ为完成。成为最老之前的区间记δ，之后记β；若先于更早请求完成（第三行），则无tᵒ，β=0而δ=tᶠ−tᵃ。β是本文特定的处理延迟定义，不等同于内存芯片实际服务时间。分析关注累计β，避免重叠时间重复计入。
+
+**选图建议：** 以对齐的多行时间轴画清相同事件、重叠和例外，先给分母及精确定义再进入性能曲线；不要把每行长度当可直接相加的独立等待时间。
+
+</details>
+
+### F2：每个请求者独立队列与双仲裁器硬件抽象
+
+[![C1至CM计数器、L/N两类队列、HP与RT Arbiter、Mode Switcher、Selector与Resource](../gallery/assets/ecrts-2025-dama-F2-01be0bb15af187e7.png)](../gallery/papers/ecrts-2025-dama.md#f2)
+
+*样本外原图 · DAMA · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2025-dama.md#f2) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=6)*
+
+**先看图：** 紫色NLTC队列能进入哪个仲裁器？C计数器的连线是数据路径还是选择控制？两个仲裁器是不是同时服务资源？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2/F2：每个请求者分离LTC与NLTC队列；HPA接受两类，RTA仅L队列。每请求者计数器Ci记录相对目标∆i的剩余裕量，Mode Switcher监视计数器并控制Selector，只选相应模式的仲裁输出。图是逻辑层抽象，不提供资源端的实际物理布局、并行端口或请求服务cycle。
+
+**选图建议：** 在硬件结构图中保留数据路径与决策路径，两种请求使用相同颜色语义贯穿队列和仲裁器；在后一张时序图展示控制状态的改变，而非从拓扑推断切换时间。
+
+</details>
+
+### F3：计数器阈值和仲裁模式切换示例
+
+[![Ci随目标时延和完成事件变化，HP/RT模式分段及上限、切换虚线](../gallery/assets/ecrts-2025-dama-F3-65200296eadfdeee.png)](../gallery/papers/ecrts-2025-dama.md#f3)
+
+*样本外原图 · DAMA · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2025-dama.md#f3) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=9)*
+
+**先看图：** 曲线纵轴为负是否表示请求出现负延迟？为何c=0触发RT，而第三个请求的到达没有马上使计数器下降？
+
+<details><summary>核对答案与画法</summary>
+
+§3.4/F3：作者设∆=3、S=4、B=3。Ci由S初始化，有未完成LTC请求时按cycle递减，完成请求时增加∆且封顶S；第三个请求t=6到达但直到t=11才成为最老。t=8耗尽切换RT，t=13完成后Ci>0切回HP。负值是已消耗的裕量，不是负请求延迟。该数值折线是作者演示例，而非gem5轨迹；多请求者任一Ci≤0触发RT，全部>0才回HP。
+
+**选图建议：** 用带有事件、阈值及背景状态区间的折线解读控制方程；明确曲线是否计算示例、日志还是实验，不以有坐标轴判定实验图。
+
+</details>

@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [实验数据图](experimental-figures.md) · [按研究对象找图](../catalog/by-object.md#design-by-object)
 
-精选 **214 个案例、596 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
+精选 **215 个案例、599 张原图卡**，复用非实验图库已发布资产，不增加原图或固定样本覆盖。各页保留完整图片、读法、精确版本与署名许可。
 
 ## 先按问题看图
 
@@ -26,7 +26,7 @@
 - [执行、表示与工具流程](design-execution.md)：73 张完整原图卡。
 - [数据域、专用系统与验证](design-specialized.md)：57 张完整原图卡。
 - [数据域、专用系统与验证（续）](design-specialized-continued.md)：72 张完整原图卡。
-- [数据表示、存储层次与处理路径](design-data-paths.md)：68 张完整原图卡。
+- [数据表示、存储层次与处理路径](design-data-paths.md)：71 张完整原图卡。
 - [仿真框架、目标模型与执行平台](design-simulators.md)：63 张完整原图卡。
 
 [硬件、资源与数据流缩略图](design-browse.md) · [硬件资源与系统边界（续）](design-browse-structure-continued.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [软件与仿真（续）](design-browse-runtime-continued.md) · [协议状态（续）](design-browse-state-continued.md) · [读图练习](exercises.md)
@@ -1293,6 +1293,9 @@
 
 <a id="case-verti-channel-hbm"></a>
 [case-verti-channel-hbm](design-data-paths.md#case-verti-channel-hbm)
+
+<a id="case-dama"></a>
+[case-dama](design-data-paths.md#case-dama)
 
 <a id="acalsim-framework-vs-target"></a>
 [acalsim-framework-vs-target](design-simulators.md#acalsim-framework-vs-target)

@@ -21963,6 +21963,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.3/F5：只画少于30条指令的基本块，覆盖约95%所分析基本块。启用合并后初始unknown导致短块每指令状态数较高，随后状态快速合并；全体基本块的平均每指令状态数有合并1.6、无合并2.62，因小块较常见，不能简单等权平均图中柱。分析耗时在p15正文另报平均13s与28s；Table 1 是另一项WCET估计实验。图蓝色与橙色，对应图注称蓝与红（保留原文差异）；目标为5级RV32I不含forwarding/cache等，不保证复杂核同样缩减。"
+    },
+    {
+      "id": "ecrts-2025-dama-f4",
+      "source_id": "ecrts-2025-dama",
+      "figure": "F4",
+      "physical_page": 16,
+      "asset": "assets/ecrts-2025-dama-F4.png",
+      "sha256": "76129f0221dc75db3527c86ad7bb277387d2af55fd17dc3e45faa93d8cb5601a",
+      "width": 1704,
+      "height": 1146,
+      "crop_box_pdf_points": [
+        164,
+        96,
+        448,
+        287
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1/F4：gem5模拟，PF关闭，foreground localization/ tracking分别在上、下两行；各行请求数量不同（横轴是请求序号×10³，不是 elapsed cycles）；纵轴log cycles且指F1定义的处理延迟β，不是端到端请求完成时间。绿色是累计处理延迟界除以K，蓝虚线是平均处理延迟；默认∆=B=8,S=16,P=1，RR逐请求界8、DAMA在该in-order条件的逐请求界24；DAMA可有高于RR界的瞬时值但平均仍低于绿色界。随着K增大，S/K趋0。"
+    },
+    {
+      "id": "ecrts-2025-dama-f5",
+      "source_id": "ecrts-2025-dama",
+      "figure": "F5",
+      "physical_page": 16,
+      "asset": "assets/ecrts-2025-dama-F5.png",
+      "sha256": "c662cc1e8ec53d006f07088facb4f339323840b47e8d9b5566c2956f922a0118",
+      "width": 1362,
+      "height": 690,
+      "crop_box_pdf_points": [
+        192,
+        314,
+        419,
+        429
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1/F5：PF在所有核启用；左tracking、右localization，与F4行次序相反。预取side buffer命中允许后来的demand先完成，当前最老请求尚服务时Ci增加∆，可能延长HPA。于是F4的24-cycle个体界不再适用；该实验中累计β/K的界仍满足，不是所有个体请求都受到相同上界。横轴请求序号长度也不同，不能逐点减去F4。理论依赖论文假设与证明，图只验证该实验配置。"
     }
   ],
   "sources": {
@@ -25538,6 +25576,23 @@
       "bytes": 1006507,
       "sha256": "0bae8233ada66ad8d13dd83710aef8b40ad6157f826a6dccdcea76cf280269b5",
       "license_evidence": "Publisher PDF physical p1 explicitly states CC BY 4.0; F5 complete chart/caption and §5.3 inspected; no separate third-party attribution.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ecrts-2025-dama": {
+      "title": "DAMA: A Dual Arbitration Mechanism for Mixed-Criticality Applications",
+      "authors": [
+        "Wafic Lawand",
+        "Rodolfo Pellizzoni"
+      ],
+      "version": "ECRTS 2025, LIPIcs 335, article 9, pp. 9:1–9:24, publisher PDF",
+      "doi": "10.4230/LIPIcs.ECRTS.2025.9",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf",
+      "bytes": 1356959,
+      "sha256": "b37bea311d6c1565fb38dfe7603dfb758d201af973d4e26f93086bc6a9073f5c",
+      "license_evidence": "Publisher PDF physical p1 explicitly states CC BY 4.0; F4/F5 complete figures and their captions, §5.1 inspected, no separate third-party attribution.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,

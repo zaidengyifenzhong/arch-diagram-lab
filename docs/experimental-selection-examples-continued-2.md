@@ -161,3 +161,5 @@
 | Vector-CGRA F4：解析模型与RTL执行的目标周期对照 | 用相同配置成对比较目标周期；轴若截断须明显标注且不把柱高相对差当真实比值，分开写全量验证与子集误差口径，并标清参考是RTL。 | [Vector-CGRA F4](experimental-inference-serving-continued-2.md#vector-cgra-f4) |
 | Vector-CGRA F5：综合后功耗与面积的绝对量和组成 | 将绝对堆叠量与比例标注结合，分面分清单位与分母；综合估算明确工艺、频率、活动数据来源和被筛掉的配置，不将较小功耗直接解释为较小能量。 | [Vector-CGRA F5](experimental-inference-serving-continued-2.md#vector-cgra-f5) |
 | WCET-HLS F5：合并策略下基本块规模与平均分析状态数量 | 用输入规模分组柱展示归一化分析成本，明确分母为指令、样本筛选比例、不同输入规模权重；秒数和WCET估计另表，避免把状态数当运行时间。 | [WCET-HLS F5](experimental-specialized-performance-continued.md#wcet-hls-f5) |
+| DAMA F4：三类仲裁器在关闭预取下的逐请求/平均延迟与上界 | 对请求序列同时画瞬时值、均值和不同语义参考线；必须区分按序号变化的平均与整个实验的累计总值，并统一面板尺度，保留log轴。 | [DAMA F4](experimental-time.md#dama-f4) |
+| DAMA F5：预取启用后逐请求界被突破但累计界仍成立的例子 | 当模型允许例外时并列同一指标的条件对比，保留超界点而非裁掉；明确哪条界仍受保证、哪条是被改变的基线条件。 | [DAMA F5](experimental-time.md#dama-f5) |

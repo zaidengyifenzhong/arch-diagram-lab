@@ -839,3 +839,41 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 跨容量小多图统一纵轴或显著标出不同尺度；用独立标识区分实际完成与外推，保留目标与宿主时间的区分。 对读同源 [F1 目标协议时序](../gallery/papers/arxiv-2025-mqns.md#f1) 与 [F3 仿真软件模块](../gallery/papers/arxiv-2025-mqns.md#f3)。
 
 </details>
+
+<a id="dama-f4"></a>
+## 原图卡：DAMA F4：三类仲裁器在关闭预取下的逐请求/平均延迟与上界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六面板：两workload、三仲裁器、逐请求和平均延迟、三个参考线，纵轴log](../experimental/assets/ecrts-2025-dama-F4.png)](../experimental/assets/ecrts-2025-dama-F4.png)
+
+**F4，物理 p16，ECRTS 2025, LIPIcs 335, article 9, pp. 9:1–9:24, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2025-dama.md#dama-f4) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=16)。
+
+**先看图：** 浅蓝轨迹、蓝色平均、绿色累计界/K分别在说什么？为什么DAMA允许经过红色RR界但仍满足论文目标？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1/F4：gem5模拟，PF关闭，foreground localization/ tracking分别在上、下两行；各行请求数量不同（横轴是请求序号×10³，不是 elapsed cycles）；纵轴log cycles且指F1定义的处理延迟β，不是端到端请求完成时间。绿色是累计处理延迟界除以K，蓝虚线是平均处理延迟；默认∆=B=8,S=16,P=1，RR逐请求界8、DAMA在该in-order条件的逐请求界24；DAMA可有高于RR界的瞬时值但平均仍低于绿色界。随着K增大，S/K趋0。
+
+**数据 → 画法：** 对请求序列同时画瞬时值、均值和不同语义参考线；必须区分按序号变化的平均与整个实验的累计总值，并统一面板尺度，保留log轴。
+
+</details>
+
+<a id="dama-f5"></a>
+## 原图卡：DAMA F5：预取启用后逐请求界被突破但累计界仍成立的例子
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两面板：tracking/localization在DAMA PF On的逐请求延迟与平均/累计界](../experimental/assets/ecrts-2025-dama-F5.png)](../experimental/assets/ecrts-2025-dama-F5.png)
+
+**F5，物理 p16，ECRTS 2025, LIPIcs 335, article 9, pp. 9:1–9:24, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2025-dama.md#dama-f5) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.9/LIPIcs.ECRTS.2025.9.pdf#page=16)。
+
+**先看图：** 为何tracking出现超过F4紫色逐请求界的峰值但蓝色均值仍不越绿色累计界？能否因此说所有请求都有24cycle guarantee？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1/F5：PF在所有核启用；左tracking、右localization，与F4行次序相反。预取side buffer命中允许后来的demand先完成，当前最老请求尚服务时Ci增加∆，可能延长HPA。于是F4的24-cycle个体界不再适用；该实验中累计β/K的界仍满足，不是所有个体请求都受到相同上界。横轴请求序号长度也不同，不能逐点减去F4。理论依赖论文假设与证明，图只验证该实验配置。
+
+**数据 → 画法：** 当模型允许例外时并列同一指标的条件对比，保留超界点而非裁掉；明确哪条界仍受保证、哪条是被改变的基线条件。
+
+</details>
