@@ -26,6 +26,7 @@ SUPPLEMENTAL_LINKS = {
 # Supplemental IDs have no canonical fixed-sample row. These are browsing
 # associations only, not additions to catalog/papers.json or coverage totals.
 EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
+    'ecrts-2025-mmo': '缓存、地址转换与DRAM系统',
     'ecrts-2026-mpora': '操作系统、内存分配与硬件管理层',
     'arxiv-2025-mqns': '模拟器与仿真平台',
     'arxiv-2026-tokensim-v3': '模拟器与仿真平台',

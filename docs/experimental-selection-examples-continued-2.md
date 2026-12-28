@@ -209,3 +209,9 @@
 | MPORA F3：均值误差之外的双目标误差分布 | 对均值误差补充直方图/CDF，明确计数单位、预测目标、分箱和归一化；若低估与高估影响不同，应另画有符号误差。 | [MPORA F3](experimental-memory-arbitration.md#mpora-f3) |
 | MPORA F4：输入场景变化的累计指令数分布 | 分布漂移应画原始状态分布且单列覆盖率/误差验证；不同场景数量可能不同，比较概率形状时补归一化定义，明确长尾与预测失败不是同一个量。 | [MPORA F4](experimental-memory-arbitration.md#mpora-f4) |
 | MPORA F5：实机原型可调度性、控制间隔和预测视野 | 采用相同负载扫描三面板，标注每面板固定参数和统计分母；把粒度、视野与求解开销拆开，避免用单一更高精度或更长视野直接推断系统性能。 | [MPORA F5](experimental-memory-arbitration.md#mpora-f5) |
+| MMO F1：双资源交互的减速热图与条件切片 | 两个参数交互用共享色标热图；各自定参切片说明边际趋势，明确基线与单位，不把减速当吞吐。 | [MMO F1](experimental-memory-arbitration.md#mmo-f1) |
+| MMO F2：统一颜色尺度比较输入和工作负载 | 共享颜色尺度的小多图用于跨任务和输入比较；缺失或超时配置须单独标注，避免不同色标造成伪差异。 | [MMO F2](experimental-memory-arbitration.md#mmo-f2) |
+| MMO F3：基于剖面生成的任务集合可调度比例 | 对于可调度性或成功率扫描，给出采样分母、分层及超时规则；实验来自实机剖面不等于所有任务集实际运行。 | [MMO F3](experimental-memory-arbitration.md#mmo-f3) |
+| MMO F4：带宽分区平均用量与不可调度惩罚 | 资源平均曲线明确是否对失败加惩罚、只对成功样本还是全部样本；和成功比例图并列。 | [MMO F4](experimental-memory-arbitration.md#mmo-f4) |
+| MMO F5：缓存预算与另一资源最优解不可直接组合 | 跨图各自最优数值不等于联合最优；若给多目标结果，补同一个任务集合的Pareto图，说明每条线选择规则。 | [MMO F5](experimental-memory-arbitration.md#mmo-f5) |
+| MMO F6：解集大小直方图与同一任务集合Pareto前沿 | 联合目标散点给出可选解集合；用解数分布补跨样本覆盖，注明成功样本分母、基线求解时限及全局最优是否已证。 | [MMO F6](experimental-memory-arbitration.md#mmo-f6) |

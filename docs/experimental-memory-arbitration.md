@@ -497,3 +497,117 @@
 **数据 → 画法：** 采用相同负载扫描三面板，标注每面板固定参数和统计分母；把粒度、视野与求解开销拆开，避免用单一更高精度或更长视野直接推断系统性能。
 
 </details>
+
+<a id="mmo-f1"></a>
+## 原图卡：MMO F1：双资源交互的减速热图与条件切片
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![mser-qcif带宽分区b及缓存分区k，减速热图和两组固定另一变量的曲线](../experimental/assets/ecrts-2025-mmo-F1.png)](../experimental/assets/ecrts-2025-mmo-F1.png)
+
+**F1，物理 p6，ECRTS 2025, LIPIcs 335, article 2, pp. 2:1–2:23, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2025-mmo.md#mmo-f1) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.2/LIPIcs.ECRTS.2025.2.pdf#page=6)。
+
+**先看图：** 左下角25.3倍，右下角1.8倍，左上角2.0倍；能把两种资源短缺的单独减速相加吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+F1、§5：上图是相对于不做资源分区时执行的减速比，颜色对数刻度，浅色较慢。b=k=1的25.3不等于只限制带宽的1.8与只限制缓存的2.0之和；下面两组曲线分别固定k或b，展示同一二维响应面的有条件切片。实验平台15个带宽分区、16个缓存分区（每个64KiB L2，正文写64KB），不能把横纵轴整数当GB/s或缓存百分比。角点与线图可交叉检查，但单个benchmark不能概括所有输入。
+
+**数据 → 画法：** 两个参数交互用共享色标热图；各自定参切片说明边际趋势，明确基线与单位，不把减速当吞吐。
+
+</details>
+
+<a id="mmo-f2"></a>
+## 原图卡：MMO F2：统一颜色尺度比较输入和工作负载
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SD-VBS 4×4、PARSEC 2×4减速热图小多图，角点数值和颜色条](../experimental/assets/ecrts-2025-mmo-F2.png)](../experimental/assets/ecrts-2025-mmo-F2.png)
+
+**F2，物理 p14，ECRTS 2025, LIPIcs 335, article 2, pp. 2:1–2:23, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2025-mmo.md#mmo-f2) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.2/LIPIcs.ECRTS.2025.2.pdf#page=14)。
+
+**先看图：** 为什么PARSEC横轴从2开始？深色格是否代表未运行或结果为零？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2/F2：列为同一个benchmark，行是输入，浅色代表更严重减速，对数色标；目标平台实际剖面而非算法优化结果。PARSEC k=1无法在给定时间完成，图从k=2开始，不能当成1.0或缺失即零；SD-VBS也有sift特定输入的k=1超时。角点能比较在两个资源维度端点的敏感性，但只挑选代表性基准，§6评价使用完整基准集。
+
+**数据 → 画法：** 共享颜色尺度的小多图用于跨任务和输入比较；缺失或超时配置须单独标注，避免不同色标造成伪差异。
+
+</details>
+
+<a id="mmo-f3"></a>
+## 原图卡：MMO F3：基于剖面生成的任务集合可调度比例
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![PARSEC、SD-VBS的6算法可调度率随参考任务集利用率变化](../experimental/assets/ecrts-2025-mmo-F3.png)](../experimental/assets/ecrts-2025-mmo-F3.png)
+
+**F3，物理 p16，ECRTS 2025, LIPIcs 335, article 2, pp. 2:1–2:23, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2025-mmo.md#mmo-f3) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.2/LIPIcs.ECRTS.2025.2.pdf#page=16)。
+
+**先看图：** 横轴4代表400%单核负载吗？每一点的分母和两组算法的时限是什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1–6.2/F3：4核，15带宽分区、16缓存分区，参考利用率是无限制资源时任务参考利用率之和，1–4步长0.1；每个N∈{20,40,60}及利用率、每套基准生成100个合成任务集，总18,600组。图在每一基准套件和利用率汇总不同N的任务集，可调度率=#可调度集合/#总集合×100%，不是运行中任务成功率。ILP/MIP每集合一小时时限，未证最优用最好可用解；不是算法本质上不能调度的证明。
+
+**数据 → 画法：** 对于可调度性或成功率扫描，给出采样分母、分层及超时规则；实验来自实机剖面不等于所有任务集实际运行。
+
+</details>
+
+<a id="mmo-f4"></a>
+## 原图卡：MMO F4：带宽分区平均用量与不可调度惩罚
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两套基准六算法平均带宽分区数随任务集合参考利用率曲线](../experimental/assets/ecrts-2025-mmo-F4.png)](../experimental/assets/ecrts-2025-mmo-F4.png)
+
+**F4，物理 p16，ECRTS 2025, LIPIcs 335, article 2, pp. 2:1–2:23, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2025-mmo.md#mmo-f4) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.2/LIPIcs.ECRTS.2025.2.pdf#page=16)。
+
+**先看图：** 高负载下各曲线接近15个分区，是不是每个任务集合都成功且真的用满带宽？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2.2/F4：不可调度集合按系统总可用分区记资源用量，随后对该利用率全部集合求平均；分区数不是实测流量。高负载接近15可能是实际选用更多分区，也可能是不可调度惩罚。该图从MMO Pareto集合选择带宽最小解；一小时未证最优的基线按最好解。结合F3同时读成功比例，不把高分区曲线单独当实际带宽压力。
+
+**数据 → 画法：** 资源平均曲线明确是否对失败加惩罚、只对成功样本还是全部样本；和成功比例图并列。
+
+</details>
+
+<a id="mmo-f5"></a>
+## 原图卡：MMO F5：缓存预算与另一资源最优解不可直接组合
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两套基准六算法平均缓存分区随参考利用率变化](../experimental/assets/ecrts-2025-mmo-F5.png)](../experimental/assets/ecrts-2025-mmo-F5.png)
+
+**F5，物理 p17，ECRTS 2025, LIPIcs 335, article 2, pp. 2:1–2:23, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2025-mmo.md#mmo-f5) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.2/LIPIcs.ECRTS.2025.2.pdf#page=17)。
+
+**先看图：** F4中某点的最低带宽和F5中某点的最低缓存，可以拼成同一个分配方案吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2.2/F5：不可调度集合按全部16个缓存分区记用量，平均包含全部集合。F4取每集合带宽最小的Pareto解，F5取缓存最小解，二者可能对应不同分配，不能拼接或解释为同一个方案。ILP-B与ILP-K各优化不同资源，对另一个资源无须最优。F6才展示同一任务集合两维联动的解点。
+
+**数据 → 画法：** 跨图各自最优数值不等于联合最优；若给多目标结果，补同一个任务集合的Pareto图，说明每条线选择规则。
+
+</details>
+
+<a id="mmo-f6"></a>
+## 原图卡：MMO F6：解集大小直方图与同一任务集合Pareto前沿
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左图可调度集合的非支配解数量归一化频数，右图缓存带宽两维散点示例](../experimental/assets/ecrts-2025-mmo-F6.png)](../experimental/assets/ecrts-2025-mmo-F6.png)
+
+**F6，物理 p17，ECRTS 2025, LIPIcs 335, article 2, pp. 2:1–2:23, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2025-mmo.md#mmo-f6) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.2/LIPIcs.ECRTS.2025.2.pdf#page=17)。
+
+**先看图：** 左图90%以上有至少3个解，是否涵盖所有18,600个集合？右图各单目标算法点是不是相同任务集合？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2.3/F6：左面板只统计MMO判定可调度的集合，纵轴归一化频数；90%以上至少3个非支配解不代表所有生成集合可调度。右为同一示例N=40、参考利用率2.4，7个MMO非支配解，带宽6–15、缓存6–14分区；两目标均越低越好。ILP-B和MIP-B相同带宽值，但缓存高于MMO；ILP-K一小时尚未证全局最优。图中是算法已找到的非支配解，不保证全局全部Pareto最优，也不是单目标算法性能全面排名。
+
+**数据 → 画法：** 联合目标散点给出可选解集合；用解数分布补跨样本覆盖，注明成功样本分母、基线求解时限及全局最优是否已证。
+
+</details>

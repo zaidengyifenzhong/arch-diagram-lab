@@ -7,6 +7,7 @@
 
 | 原图与读法 | 数据 → 画法 |
 |---|---|
+| **MMO F6：解集大小直方图与同一任务集合Pareto前沿**<br>[<img src="../experimental/assets/ecrts-2025-mmo-F6.png" alt="左图可调度集合的非支配解数量归一化频数，右图缓存带宽两维散点示例" width="260">](../experimental/assets/ecrts-2025-mmo-F6.png)<br>[读法](experimental-memory-arbitration.md#mmo-f6) · [署名](../experimental/credits-ecrts-2025-mmo.md#mmo-f6) | 联合目标散点给出可选解集合；用解数分布补跨样本覆盖，注明成功样本分母、基线求解时限及全局最优是否已证。 |
 | **MPORA F4：输入场景变化的累计指令数分布**<br>[<img src="../experimental/assets/ecrts-2026-mpora-F4.png" alt="x264四种scenario的重叠计数直方分布，横轴累计指令数1e10、纵轴Count×10^4" width="260">](../experimental/assets/ecrts-2026-mpora-F4.png)<br>[读法](experimental-memory-arbitration.md#mpora-f4) · [署名](../experimental/credits-ecrts-2026-mpora.md#mpora-f4) | 分布漂移应画原始状态分布且单列覆盖率/误差验证；不同场景数量可能不同，比较概率形状时补归一化定义，明确长尾与预测失败不是同一个量。 |
 | **MPORA F1：不同输入的指令进度剖面与资源敏感范围**<br>[<img src="../experimental/assets/ecrts-2026-mpora-F1.png" alt="omnetpp输入large/medium两图，静态最大/最小分配指令率与中间阴影" width="260">](../experimental/assets/ecrts-2026-mpora-F1.png)<br>[读法](experimental-memory-arbitration.md#mpora-f1) · [署名](../experimental/credits-ecrts-2026-mpora.md#mpora-f1) | 输入与执行路径变化可用相同尺度的小多图，明确进度和速率分母；资源可行范围阴影不能不加图例就冒充误差带。 |
 | **DySM F6：mask调用开销、后续dispatch延迟和实际SM数量**<br>[<img src="../experimental/assets/ecrts-2026-dysm-F6.png" alt="三幅同步flip index的CPU set_mask ns柱、kernel µs曲线与实际SM数20/60交替" width="260">](../experimental/assets/ecrts-2026-dysm-F6.png)<br>[读法](experimental-gpu-scheduling.md#dysm-f6) · [署名](../experimental/credits-ecrts-2026-dysm.md#dysm-f6) | 验证可配置机制分别展示调用成本、下次生效时延和实际资源配置；保留单位及原图，文字与图矛盾明确记录而不擅改数值。 |

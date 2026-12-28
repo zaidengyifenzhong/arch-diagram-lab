@@ -22884,6 +22884,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§8.1–8.2/F5：Linux6.12 PREEMPT_RT，4核，每利用率步进0.5最多8.0随机生成20个tasksets；横轴为任务集合利用率之和，不是单核占用百分数；可调度率分母为该档20个任务集合，实验观察而非形式证明。左图两方案Δ10ms，MPORA N=1，跨全部利用率的可调度集合数量约3倍于DNA，不是吞吐或3倍最大负载。中图N=1改变Δ，右图Δ30ms改变预测视野N，N=2较难求解且可调度率降低；不能横向把三组不同Δ混为同一实验。任务参考执行时间文中写中位剖面值又称reference WCET，不把它当证明的最坏时间。"
+    },
+    {
+      "id": "ecrts-2025-mmo-f1",
+      "source_id": "ecrts-2025-mmo",
+      "figure": "F1",
+      "physical_page": 6,
+      "asset": "assets/ecrts-2025-mmo-F1.png",
+      "sha256": "dc38e3550f594ce3bc974dd5e3b77593f095cb9bbfb18411116eae643be2952a",
+      "width": 2310,
+      "height": 1758,
+      "crop_box_pdf_points": [
+        108,
+        97,
+        493,
+        390
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "F1、§5：上图是相对于不做资源分区时执行的减速比，颜色对数刻度，浅色较慢。b=k=1的25.3不等于只限制带宽的1.8与只限制缓存的2.0之和；下面两组曲线分别固定k或b，展示同一二维响应面的有条件切片。实验平台15个带宽分区、16个缓存分区（每个64KiB L2，正文写64KB），不能把横纵轴整数当GB/s或缓存百分比。角点与线图可交叉检查，但单个benchmark不能概括所有输入。"
+    },
+    {
+      "id": "ecrts-2025-mmo-f2",
+      "source_id": "ecrts-2025-mmo",
+      "figure": "F2",
+      "physical_page": 14,
+      "asset": "assets/ecrts-2025-mmo-F2.png",
+      "sha256": "4d9bcc310033ede8939b35649966eb232cffbae0b4fe9990f14f406864340ce5",
+      "width": 2340,
+      "height": 3558,
+      "crop_box_pdf_points": [
+        106,
+        97,
+        496,
+        690
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2/F2：列为同一个benchmark，行是输入，浅色代表更严重减速，对数色标；目标平台实际剖面而非算法优化结果。PARSEC k=1无法在给定时间完成，图从k=2开始，不能当成1.0或缺失即零；SD-VBS也有sift特定输入的k=1超时。角点能比较在两个资源维度端点的敏感性，但只挑选代表性基准，§6评价使用完整基准集。"
+    },
+    {
+      "id": "ecrts-2025-mmo-f3",
+      "source_id": "ecrts-2025-mmo",
+      "figure": "F3",
+      "physical_page": 16,
+      "asset": "assets/ecrts-2025-mmo-F3.png",
+      "sha256": "0132970139c9b8a3d29000aa4cec576df6d6ce9b9b1f143af6d80ea784eb90c1",
+      "width": 2316,
+      "height": 966,
+      "crop_box_pdf_points": [
+        111,
+        97,
+        497,
+        258
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1–6.2/F3：4核，15带宽分区、16缓存分区，参考利用率是无限制资源时任务参考利用率之和，1–4步长0.1；每个N∈{20,40,60}及利用率、每套基准生成100个合成任务集，总18,600组。图在每一基准套件和利用率汇总不同N的任务集，可调度率=#可调度集合/#总集合×100%，不是运行中任务成功率。ILP/MIP每集合一小时时限，未证最优用最好可用解；不是算法本质上不能调度的证明。"
+    },
+    {
+      "id": "ecrts-2025-mmo-f4",
+      "source_id": "ecrts-2025-mmo",
+      "figure": "F4",
+      "physical_page": 16,
+      "asset": "assets/ecrts-2025-mmo-F4.png",
+      "sha256": "d8c843ec0879ede1e36ac6684e769b645afa54d3c87a054a5b98910b14d5118b",
+      "width": 2316,
+      "height": 1008,
+      "crop_box_pdf_points": [
+        111,
+        288,
+        497,
+        456
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2.2/F4：不可调度集合按系统总可用分区记资源用量，随后对该利用率全部集合求平均；分区数不是实测流量。高负载接近15可能是实际选用更多分区，也可能是不可调度惩罚。该图从MMO Pareto集合选择带宽最小解；一小时未证最优的基线按最好解。结合F3同时读成功比例，不把高分区曲线单独当实际带宽压力。"
+    },
+    {
+      "id": "ecrts-2025-mmo-f5",
+      "source_id": "ecrts-2025-mmo",
+      "figure": "F5",
+      "physical_page": 17,
+      "asset": "assets/ecrts-2025-mmo-F5.png",
+      "sha256": "866a430525d82a9633fb551e9015330b70c39182cbfc785fc7b2adcf9842b614",
+      "width": 2334,
+      "height": 990,
+      "crop_box_pdf_points": [
+        92,
+        97,
+        481,
+        262
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2.2/F5：不可调度集合按全部16个缓存分区记用量，平均包含全部集合。F4取每集合带宽最小的Pareto解，F5取缓存最小解，二者可能对应不同分配，不能拼接或解释为同一个方案。ILP-B与ILP-K各优化不同资源，对另一个资源无须最优。F6才展示同一任务集合两维联动的解点。"
+    },
+    {
+      "id": "ecrts-2025-mmo-f6",
+      "source_id": "ecrts-2025-mmo",
+      "figure": "F6",
+      "physical_page": 17,
+      "asset": "assets/ecrts-2025-mmo-F6.png",
+      "sha256": "526f3956911c3a087c57b6b8f410109a61baddeac654d3606682cc8352fbc797",
+      "width": 2334,
+      "height": 990,
+      "crop_box_pdf_points": [
+        92,
+        293,
+        481,
+        458
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2.3/F6：左面板只统计MMO判定可调度的集合，纵轴归一化频数；90%以上至少3个非支配解不代表所有生成集合可调度。右为同一示例N=40、参考利用率2.4，7个MMO非支配解，带宽6–15、缓存6–14分区；两目标均越低越好。ILP-B和MIP-B相同带宽值，但缓存高于MMO；ILP-K一小时尚未证全局最优。图中是算法已找到的非支配解，不保证全局全部Pareto最优，也不是单目标算法性能全面排名。"
     }
   ],
   "sources": {
@@ -26609,6 +26723,29 @@
       "bytes": 1216921,
       "sha256": "e15ad35e80ac2f6c3c54ef1b82d61fc85977c03714a2204be39508284e10bedc",
       "license_evidence": "Publisher PDF physical p1 explicitly states CC BY 4.0; F1–F5 exact complete figures, captions and relevant text inspected; no separate third-party figure attribution.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ecrts-2025-mmo": {
+      "title": "Multi-Objective Memory Bandwidth Regulation and Cache Partitioning for Multicore Real-Time Systems",
+      "authors": [
+        "Binqi Sun",
+        "Zhihang Wei",
+        "Andrea Bastoni",
+        "Debayan Roy",
+        "Mirco Theile",
+        "Tomasz Kloda",
+        "Rodolfo Pellizzoni",
+        "Marco Caccamo"
+      ],
+      "version": "ECRTS 2025, LIPIcs 335, article 2, pp. 2:1–2:23, publisher PDF",
+      "doi": "10.4230/LIPIcs.ECRTS.2025.2",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.2/LIPIcs.ECRTS.2025.2.pdf",
+      "bytes": 1546830,
+      "sha256": "ea28dcc8107122649bd9d23acf483e8f3c6944b1f9234a2ddf078ea58787e052",
+      "license_evidence": "Exact publisher PDF physical p1 explicitly states CC BY 4.0; six whole experimental figures and their captions and related text inspected, no separate credits or licensing exceptions.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,

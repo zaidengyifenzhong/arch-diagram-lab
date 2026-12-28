@@ -2,7 +2,7 @@
 
 [返回实验原图来源与署名](README.md) · [实验图鉴](../docs/experimental-figures.md)
 
-当前 185 篇论文。按论文标题进入完整原图及署名页。
+当前 186 篇论文。按论文标题进入完整原图及署名页。
 
 | 论文 | 原图数 |
 |---|---:|
@@ -191,3 +191,4 @@
 | [Accio: Rethinking OS-Architecture Co-Design for Next-Gen I/O](credits-nines-2026-accio.md) | 5 |
 | [DySM: Dynamic Scaling of GPU Streaming Multiprocessor in Spatially Shared Real-Time Embedded GPU Systems](credits-ecrts-2026-dysm.md) | 5 |
 | [Uncertainty-Aware Resource Allocation for Multi-Path Programs with In-Kernel Predictions](credits-ecrts-2026-mpora.md) | 5 |
+| [Multi-Objective Memory Bandwidth Regulation and Cache Partitioning for Multicore Real-Time Systems](credits-ecrts-2025-mmo.md) | 6 |
