@@ -283,3 +283,7 @@
 | PCC F11：合成共享负载的平均slowdown | 归一化图明示准确基线、平均方式及轴起点；若基线本身也是方案之一，不能将另一组COTS误作分母。 | [PCC F11](experimental-cache-coherence.md#pcc-f11) |
 | PCC F12：按SPLASH-3负载展示相对慢化 | 小多图比较时尽量统一纵轴或醒目标出各轴；标明每负载基线，保留差异工作负载而非只展示平均柱。 | [PCC F12](experimental-cache-coherence.md#pcc-f12) |
 | PCC F13：OoO下MOESI仲裁选择的相对性能 | 跨图比较归一化指标先核对分母、核心执行模式和协议；如果基线改变，必须恢复共同分母或明确不可直接相除。 | [PCC F13](experimental-cache-coherence.md#pcc-f13) |
+| Adjacent LSTM F2：DRAM命中率与Oracle基线措辞的冲突 | 命中率应明确命中请求/总请求；若改为相对于Oracle归一化，保证基准列恒1并声明分母，不能同时用原始命中率标签。 | [Adjacent-LSTM F2](experimental-memory-placement.md#adjacent-lstm-f2) |
+| Adjacent LSTM F3：预测RMSE的log箱线图 | 预测误差应另画分布，明确样本单位、轴变换和箱须定义；系统指标单列，不能将模型误差下降等同应用性能提升。 | [Adjacent-LSTM F3](experimental-memory-placement.md#adjacent-lstm-f3) |
+| Adjacent LSTM F4：能耗模型与归一化分母核对 | 归一化能耗报告必须写明分母是按工作负载还是统一参考，明确单位和计算模型；使用读写计数支持机制解释时应核对比值方向。 | [Adjacent-LSTM F4](experimental-memory-placement.md#adjacent-lstm-f4) |
+| Adjacent LSTM F5：固定调度框架下替换策略的边际收益 | 消融机制应固定主框架，只换待比较策略并标明指标与参数；说明收益是相对值还是百分点，并避免跨图拼接未匹配条件。 | [Adjacent-LSTM F5](experimental-memory-placement.md#adjacent-lstm-f5) |

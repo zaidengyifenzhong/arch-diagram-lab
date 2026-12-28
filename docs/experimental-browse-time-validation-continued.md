@@ -95,6 +95,7 @@
 
 | 原图与读法 | 比较边界 |
 |---|---|
+| **Adjacent LSTM F3：预测RMSE的log箱线图**<br>[<img src="../experimental/assets/parma-ditam-2023-adjacent-lstm-F3.png" alt="八负载每负载三预测器RMSE箱线图和离散点，对数纵轴" width="260">](../experimental/assets/parma-ditam-2023-adjacent-lstm-F3.png)<br>[读法](experimental-memory-placement.md#adjacent-lstm-f3) · [署名](../experimental/credits-parma-ditam-2023-adjacent-lstm.md#adjacent-lstm-f3) | 预测误差应另画分布，明确样本单位、轴变换和箱须定义；系统指标单列，不能将模型误差下降等同应用性能提升。 |
 | **PCC F6：SPLASH-3同一编码下的界与观测对照**<br>[<img src="../experimental/assets/ecrts-2022-pcc-F6.png" alt="SPLASH-3各负载、同七种配置的观测WCL及解析T形界" width="260">](../experimental/assets/ecrts-2022-pcc-F6.png)<br>[读法](experimental-cache-coherence.md#pcc-f6) · [署名](../experimental/credits-ecrts-2022-pcc.md#pcc-f6) | 不同负载族保留同一编码/单位便于比较，但在图注声明不同任务构造与共享条件；不要从跨负载族差异归因单一变量。 |
 | **PCC F5：极端共享压力下单请求观测WCL与分析界**<br>[<img src="../experimental/assets/ecrts-2022-pcc-F5.png" alt="EEMBC多负载七配置的观测最大延迟柱与T形上界" width="260">](../experimental/assets/ecrts-2022-pcc-F5.png)<br>[读法](experimental-cache-coherence.md#pcc-f5) · [署名](../experimental/credits-ecrts-2022-pcc.md#pcc-f5) | 给观测极值与分析界独立标记，同时写出共同仲裁条件和用于构造压力的输入；不把T形界称为误差条。 |
 | **DUEPCO F10：不同仲裁机制的单请求观察值与静态界**<br>[<img src="../experimental/assets/ecrts-2022-duepco-F10.png" alt="三面板请求序号与延迟，红色水平虚线为分析界" width="260">](../experimental/assets/ecrts-2022-duepco-F10.png)<br>[读法](experimental-memory-arbitration.md#duepco-f10) · [署名](../experimental/credits-ecrts-2022-duepco.md#duepco-f10) | 阈值叠加的逐请求图应标清过滤条件、横轴与各面板纵轴范围；将形式化界和实际观察尖峰分别编码。 |

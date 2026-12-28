@@ -24290,6 +24290,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§7.3/F13固定MOESI、OoO核心，归一化基准改为COTS-Unified；F12使用COTS-Split且多协议。因此两个图的柱不能直接相除计算OoO加速，需相同分母/协议/工作负载的实际值。作者正文报告RR+MOESI OoO相对in-order平均性能收益5%，是独立观察，不是直接从两图归一化值相除得到。F13中TDM对Radiosity明显慢于其他仲裁方案，但并非每个负载都相同。"
+    },
+    {
+      "id": "parma-ditam-2023-adjacent-lstm-f2",
+      "source_id": "parma-ditam-2023-adjacent-lstm",
+      "figure": "F2",
+      "physical_page": 8,
+      "asset": "assets/parma-ditam-2023-adjacent-lstm-F2.png",
+      "sha256": "2cb4c794e7ea39235925cf8d9e3ed8cd6ce58466e3c8e5307cc9fcc4b51e7723",
+      "width": 1932,
+      "height": 792,
+      "crop_box_pdf_points": [
+        145,
+        97,
+        467,
+        229
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2定义DRAM hit-rate为请求由DRAM服务的比例，纵轴也是DRAM hit-rate；图注却称归一化到Oracle，图中Oracle柱随负载变动并非恒1（RD3约0.53，RD4约0.56）。因此不擅自将任一负载柱解释为相对Oracle比，保留原图并提示图注/图轴冲突，具体归一化分母仍不明确。正文报告较History和Kleio最高命中率收益65.5%/32.7%，不是端到端加速；Oracle使用先验全信息穷举，不是实机可部署基线。"
+    },
+    {
+      "id": "parma-ditam-2023-adjacent-lstm-f3",
+      "source_id": "parma-ditam-2023-adjacent-lstm",
+      "figure": "F3",
+      "physical_page": 8,
+      "asset": "assets/parma-ditam-2023-adjacent-lstm-F3.png",
+      "sha256": "5443d4620a699b9079c5a47600ec4847925886d676e6116194e924a42c2d9dc3",
+      "width": 1710,
+      "height": 822,
+      "crop_box_pdf_points": [
+        162,
+        273,
+        447,
+        410
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2：预测误差RMSE箱线图纵轴对数；作者报告相对History/Kleio平均RMSE降低74.8%/54.9%。箱体、须、离群点的具体统计定义或样本分组未在该图及正文明确，不能假定均值、标准误或精确四分位规则。预测准确度不等于放置结果，F2中PS1–PS3和RD2仍远离Oracle，容量与排序/迁移策略也影响最终命中。"
+    },
+    {
+      "id": "parma-ditam-2023-adjacent-lstm-f4",
+      "source_id": "parma-ditam-2023-adjacent-lstm",
+      "figure": "F4",
+      "physical_page": 9,
+      "asset": "assets/parma-ditam-2023-adjacent-lstm-F4.png",
+      "sha256": "ac28a2b01922f41890306a53c4ade0aeabfcaf852d91a0ebb121cc0a9e5faa25",
+      "width": 1716,
+      "height": 888,
+      "crop_box_pdf_points": [
+        144,
+        97,
+        430,
+        245
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2/F4采用文献[21]的DRAM+NVM能耗模型，非实机功率/能耗。图注称以History归一化，但History柱从PS1约0.15到RD2约1变化，未说明共同分母还是另一种归一方式；不认为每工作负载已各自除以History。作者报告最多较History/Kleio少38.7%/24.3%。正文称PS3为read-heavy且write/read=0.19，而Table 1列中PS3写165495、读31915，write/read≈5.19，0.19是其倒数；保留图文表冲突，不能用其证明低能耗因读多。"
+    },
+    {
+      "id": "parma-ditam-2023-adjacent-lstm-f5",
+      "source_id": "parma-ditam-2023-adjacent-lstm",
+      "figure": "F5",
+      "physical_page": 9,
+      "asset": "assets/parma-ditam-2023-adjacent-lstm-F5.png",
+      "sha256": "4582743fe2819bf2f36038f5c6bd9da384094d8d25c16bac738cbc1243d7e9c3",
+      "width": 1716,
+      "height": 918,
+      "crop_box_pdf_points": [
+        144,
+        286,
+        430,
+        439
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2/F5是在同一LSTM页面调度框架下比较替换策略（按页LRU vs 按访问行为聚类的Clustered-LRU），并非重新比较预测器。作者称最高命中率改善8.1%；图未提供数值表，注意区分相对百分比和命中率百分点，不由像素硬读精确值。指标仍是DRAM命中率，非端到端速度；图中的两组与F2四方案的基准、实验配置未明确全等，不能直接拼接数值。"
     }
   ],
   "sources": {
@@ -28315,6 +28391,26 @@
       "bytes": 1707275,
       "sha256": "6824c4a2e4eebc5b02cf2db918d72f26e02b812dbf8aca6a8e529b60c6e47db3",
       "license_evidence": "Exact publisher PDF physical page 1 explicit CC BY 4.0; F5–F13 author-generated analytical and simulation charts, no separately credited content.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "parma-ditam-2023-adjacent-lstm": {
+      "title": "Adjacent LSTM-Based Page Scheduling for Hybrid DRAM/NVM Memory Systems",
+      "authors": [
+        "Manolis Katsaragakis",
+        "Konstantinos Stavrakakis",
+        "Dimosthenis Masouros",
+        "Lazaros Papadopoulos",
+        "Dimitrios Soudris"
+      ],
+      "version": "PARMA-DITAM 2023, OASIcs 107, article 7, exact 12-page publisher PDF",
+      "doi": "10.4230/OASIcs.PARMA-DITAM.2023.7",
+      "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.7/OASIcs.PARMA-DITAM.2023.7.pdf",
+      "bytes": 651468,
+      "sha256": "90c75143f0879d55808e6b3a87bc7477216c65030c5cbc5ac11a5efe65718ea1",
+      "license_evidence": "Exact publisher PDF physical page 1 explicit CC BY 4.0; F2–F5 own author charts, no separate third-party credits.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,
