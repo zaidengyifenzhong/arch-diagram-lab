@@ -16222,6 +16222,126 @@
       "alt_text": "master profiler与两个workload VM时间线、五处编号、控制和checkpoint记录",
       "source_note": "§3/F3：1 profiler启动就绪后其他核启动，2 每个VM就绪hypercall，3 全部参与VM过同步屏障才开始；guest在开发者选择的事件发checkpoint，master异步向每核独立buffer记录；4 由指定VM发PROFILE_STOP结束，5 导出至host（原图4与5标题相同，依图注与正文区分）。评估用高关键VM固定工作量结束而非固定时间，非关键VM checkpoint数是该窗口内完成的工作，不等于独立每秒吞吐。专用profiler核仅为采集期间部署选择，不是最终系统必需。",
       "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1、F3为目标硬件/地址映射抽象及测量工作流示意；F2、F4–F7为实机实验或由测量数据推导的决策可视化。F7虽是路径/决策图，来自特定测量案例，归实验轨，不作通用算法流程图。"
+    },
+    {
+      "id": "ecrts-2026-cacheflow-F1-c16727af18aa4192",
+      "asset": "assets/ecrts-2026-cacheflow-F1-c16727af18aa4192.png",
+      "paper_id": "ecrts-2026-cacheflow",
+      "paper_short": "CacheFlow",
+      "paper_title": "CacheFlow: Using Maximum Flow to Bound Cache-Based Preemption Delays",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "最大流约束网络而非物理缓存互连",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1716,
+      "height": 1176,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=4",
+      "source_version": "ECRTS 2026, LIPIcs 375, article 13, pp. 13:1–13:22, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Tiancheng He、Bryan C. Ward. CacheFlow: Using Maximum Flow to Bound Cache-Based Preemption Delays. ECRTS 2026, LIPIcs 375, article 13, pp. 13:1–13:22, publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2026.13. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Source、Culprits、ECBs、UCBs、Victims、Sink 六层节点与有向边",
+      "source_note": "§3/F1：流量代表CRPD（时间），边表示可造成额外缓存重载的机会与上界。C/V分别代表抢占者与受害job；E/U代表各job的evicting/useful cache blocks。E2每次驱逐至多造成一次重载，容量BRT；E3仅包含满足任务优先级和缓存块匹配的关系，E4由块的utility×BRT限制可重载总量。首尾∞只是不另加源/汇端容量限制，并非物理无限带宽。最大流是分析区间上的安全CRPD上界，而不是测得的执行时延。",
+      "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F5 是分析网络和理论时序示例，非缓存硬件拓扑，也不是执行trace。F6–F10 来自合成任务集的可调度性与分析耗时评估，另归实验轨。"
+    },
+    {
+      "id": "ecrts-2026-cacheflow-F2-6292a8d5156aac92",
+      "asset": "assets/ecrts-2026-cacheflow-F2-6292a8d5156aac92.png",
+      "paper_id": "ecrts-2026-cacheflow",
+      "paper_short": "CacheFlow",
+      "paper_title": "CacheFlow: Using Maximum Flow to Bound Cache-Based Preemption Delays",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "确定周期释放下可排除的抢占机会",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 2412,
+      "height": 840,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=7",
+      "source_version": "ECRTS 2026, LIPIcs 375, article 13, pp. 13:1–13:22, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Tiancheng He、Bryan C. Ward. CacheFlow: Using Maximum Flow to Bound Cache-Based Preemption Delays. ECRTS 2026, LIPIcs 375, article 13, pp. 13:1–13:22, publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2026.13. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "三条任务时间轴，workload、CRPD penalty、实际、潜在及红色剪枝抢占",
+      "source_note": "§4.1/F2、Lemma 12：在Assumption 11（每个job于周期整数倍释放）下，高优先级job的释放必须严格位于受害job释放与绝对截止之间，才能成为抢占候选。同刻释放时高优先级先执行，低优先级尚未开始，红叉排除的是不可能的抢占机会，不是测得的失败或丢包。必要条件不等于一定抢占。原图最后两行均标τ2，按三条时间轴读，不擅自修正原标注；F2是构造示意，不是实际任务trace。",
+      "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F5 是分析网络和理论时序示例，非缓存硬件拓扑，也不是执行trace。F6–F10 来自合成任务集的可调度性与分析耗时评估，另归实验轨。"
+    },
+    {
+      "id": "ecrts-2026-cacheflow-F3-032126d675a89aab",
+      "asset": "assets/ecrts-2026-cacheflow-F3-032126d675a89aab.png",
+      "paper_id": "ecrts-2026-cacheflow",
+      "paper_short": "CacheFlow",
+      "paper_title": "CacheFlow: Using Maximum Flow to Bound Cache-Based Preemption Delays",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "Sporadic任务的保守抢占关系",
+      "category": "非实验图",
+      "pdf_page": 9,
+      "width": 2412,
+      "height": 840,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=9",
+      "source_version": "ECRTS 2026, LIPIcs 375, article 13, pp. 13:1–13:22, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Tiancheng He、Bryan C. Ward. CacheFlow: Using Maximum Flow to Bound Cache-Based Preemption Delays. ECRTS 2026, LIPIcs 375, article 13, pp. 13:1–13:22, publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2026.13. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "三任务时间轴和实际、潜在及蓝色虚线保守抢占",
+      "source_note": "§4.2/F3：sporadic模型只知道最小释放间隔，不知道完整释放时刻。基础E3须保守涵盖可能发生的高优先级job对低优先级job的抢占；不能直接沿用F2严格周期释放时的剪枝。F3用蓝虚线示意保守关系，而非观测到的额外CRPD。两图任务示例的C值不同，最后两行也仍均标τ2；不能从示例几何长度比较实验效果。",
+      "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F5 是分析网络和理论时序示例，非缓存硬件拓扑，也不是执行trace。F6–F10 来自合成任务集的可调度性与分析耗时评估，另归实验轨。"
+    },
+    {
+      "id": "ecrts-2026-cacheflow-F4-537f73fa287be4e6",
+      "asset": "assets/ecrts-2026-cacheflow-F4-537f73fa287be4e6.png",
+      "paper_id": "ecrts-2026-cacheflow",
+      "paper_short": "CacheFlow",
+      "paper_title": "CacheFlow: Using Maximum Flow to Bound Cache-Based Preemption Delays",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "按任务频率限制同一受害job的块重载",
+      "category": "非实验图",
+      "pdf_page": 9,
+      "width": 1398,
+      "height": 624,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=9",
+      "source_version": "ECRTS 2026, LIPIcs 375, article 13, pp. 13:1–13:22, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Tiancheng He、Bryan C. Ward. CacheFlow: Using Maximum Flow to Bound Cache-Based Preemption Delays. ECRTS 2026, LIPIcs 375, article 13, pp. 13:1–13:22, publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2026.13. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "三个culprit job及ECB汇入F频率节点，再连受害UCB及victim job",
+      "source_note": "§4.2/F4、Eq.8–9：为抢占任务τj、受害job Jx,y、共同块b建立频率顶点Fj,x,y,b。不同culprit jobs的ECB流先进入F，然后合流边以ceil(Rx/pj)×BRT限额；Rx是受害任务响应时间上界，pj是抢占任务周期/最小释放间隔，BRT是单块重载时间。限制共享流量不是每一入边分别拥有同一预算。F是分析顶点，无物理buffer、吞吐或传输时钟含义。",
+      "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F5 是分析网络和理论时序示例，非缓存硬件拓扑，也不是执行trace。F6–F10 来自合成任务集的可调度性与分析耗时评估，另归实验轨。"
+    },
+    {
+      "id": "ecrts-2026-cacheflow-F5-b5172355462b7f68",
+      "asset": "assets/ecrts-2026-cacheflow-F5-b5172355462b7f68.png",
+      "paper_id": "ecrts-2026-cacheflow",
+      "paper_short": "CacheFlow",
+      "paper_title": "CacheFlow: Using Maximum Flow to Bound Cache-Based Preemption Delays",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "任务级聚合抢占与受害上界",
+      "category": "非实验图",
+      "pdf_page": 11,
+      "width": 2442,
+      "height": 708,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=11",
+      "source_version": "ECRTS 2026, LIPIcs 375, article 13, pp. 13:1–13:22, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Tiancheng He、Bryan C. Ward. CacheFlow: Using Maximum Flow to Bound Cache-Based Preemption Delays. ECRTS 2026, LIPIcs 375, article 13, pp. 13:1–13:22, publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2026.13. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "双面板：S至aggregate culprit及多个jobs；多个victim jobs至aggregate victim与T",
+      "source_note": "§4.3/F5、Eq.10–13：左侧聚合顶点ACj使任务τj所有culprit jobs共同受ECB-Union-Multiset推出的γecb_j(t)源侧容量限制；右侧AVx使同一受害任务的多个jobs共同受UCB-Union-Multiset的γucb_x(t)汇侧容量限制。∞表示各分支不另设独立任务级上界，两种聚合可同时加在基础网络上。Theorem 15讨论在该分析模型内的支配关系，不是实际延迟降低量。",
+      "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F5 是分析网络和理论时序示例，非缓存硬件拓扑，也不是执行trace。F6–F10 来自合成任务集的可调度性与分析耗时评估，另归实验轨。"
     }
   ],
   "paper_objects": [
@@ -17174,6 +17294,11 @@
       "paper_id": "ecrts-2026-daat-mcs",
       "object_group": "缓存、地址转换与DRAM系统",
       "specific_object": "共享LLC物理页着色、Hypervisor测量与干扰配置选择"
+    },
+    {
+      "paper_id": "ecrts-2026-cacheflow",
+      "object_group": "缓存、地址转换与DRAM系统",
+      "specific_object": "缓存抢占延迟（CRPD）上界、释放时序与最大流约束建模"
     }
   ],
   "reading_guides": [
@@ -23990,7 +24115,52 @@
           "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.18/LIPIcs.ECRTS.2026.18.pdf#page=8"
         }
       ]
+    },
+    {
+      "paper_id": "ecrts-2026-cacheflow",
+      "primary_object": "缓存、地址转换与DRAM系统",
+      "specific_object": "缓存抢占延迟（CRPD）上界、释放时序与最大流约束建模",
+      "conditional_design_advice": "如果贡献是约束建模，而非新硬件数据通路，图应明确抽象对象和边容量的量纲。将可行路径、被排除路径与代数约束分视图表达；不要把最大流分析图伪装成缓存传输网络。",
+      "this_paper_figure_sequence": "F1 基础最大流 → F2/F3 两种释放模型与抢占机会 → F4 单任务对单job/block的频率约束 → F5 跨jobs聚合的任务级约束 → F6–F10 合成任务调度与分析成本。",
+      "source_ambiguity_or_scope": "正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F5 是分析网络和理论时序示例，非缓存硬件拓扑，也不是执行trace。F6–F10 来自合成任务集的可调度性与分析耗时评估，另归实验轨。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=4"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=7"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            9
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=9"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            9
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=9"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            11
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=11"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录190篇论文的702个非实验图示条目（699个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS 共144篇／470条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录191篇论文的707个非实验图示条目（704个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow 共145篇／475条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

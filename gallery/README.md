@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**190篇 / 702个非实验图示条目（699个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**191篇 / 707个非实验图示条目（704个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -1002,3 +1002,8 @@ EDA工具与电路设计表示 · 物理反馈驱动的芯片宏单元布局生�
 缓存、地址转换与DRAM系统 · 共享LLC物理页着色、Hypervisor测量与干扰配置选择 · 2张
 
 [![左四核私有L1与共享LLC/主存，右两路组相联缓存与主存块，下方7位地址分段](assets/ecrts-2026-daat-mcs-F1-9d8fc2da495156ed.png)](papers/ecrts-2026-daat-mcs.md#f1)
+
+## [CacheFlow](papers/ecrts-2026-cacheflow.md)
+缓存、地址转换与DRAM系统 · 缓存抢占延迟（CRPD）上界、释放时序与最大流约束建模 · 5张
+
+[![Source、Culprits、ECBs、UCBs、Victims、Sink 六层节点与有向边](assets/ecrts-2026-cacheflow-F1-c16727af18aa4192.png)](papers/ecrts-2026-cacheflow.md#f1)
