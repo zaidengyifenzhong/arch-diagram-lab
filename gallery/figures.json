@@ -15766,6 +15766,54 @@
       "alt_text": "39-bit Virtual Address 分段、satp、三级页表项与最终物理地址 PA",
       "source_note": "§3.3/F3：图以 satp 为起点画 Sv39 的三级页表走查，字段每级9位及4KB页内偏移。正文另述虚拟化的 vsatp 控制 VS-stage，hgatp 控制 G-stage，客户页表中间地址也需要转换；这不是把两个 F3 简单串接的硬件实现图。图内第三个 VPN 显示为 VPN1，与正文 VPN2、VPN1、VPN0 的三个字段不一致；保留原图，仅注明此处标签差异。",
       "paper_notice": "CARRV 2024 官方 PDF p1 明示 CC BY 4.0；F1–F3 为非实验分类示意、仿真器中断处理调用与 Sv39 页表走查。论文采用 gem5 FS/atomic CPU；F4–F7 是独立实验数据，不能从结构图推断其数值。"
+    },
+    {
+      "id": "arxiv-2025-concorde-F2-782fa4a015b1b50a",
+      "asset": "assets/arxiv-2025-concorde-F2-782fa4a015b1b50a.png",
+      "paper_id": "arxiv-2025-concorde",
+      "paper_short": "Concorde",
+      "paper_title": "Concorde: Fast and Accurate CPU Performance Modeling with Compositional Analytical-ML Fusion",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "解析资源模型与机器学习组合预测结构",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1266,
+      "height": 432,
+      "source_url": "https://arxiv.org/pdf/2503.23076v1",
+      "source_page_url": "https://arxiv.org/pdf/2503.23076v1#page=3",
+      "source_version": "arXiv 2503.23076v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Arash Nasr-Esfahany、Mohammad Alizadeh、Victor Lee、Hanna Alam、Brett W. Coon、David Culler、Vidushi Dadu、Martin Dixon、Henry M. Levy、Santosh Pandey、Parthasarathy Ranganathan、Amir Yazdanbakhsh. Concorde: Fast and Accurate CPU Performance Modeling with Compositional Analytical-ML Fusion. arXiv 2503.23076v1. DOI: https://doi.org/10.48550/arXiv.2503.23076. Source: https://arxiv.org/pdf/2503.23076v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2503.23076v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "程序x、架构参数p、各资源分析模型A、性能分布特征z′ 与轻量ML输出CPI",
+      "source_note": "§2/F2：每个解析模型 A_i 针对一个资源生成吞吐上界并转换为分布特征，架构参数 p 与这些性能特征共同输入 ML 模型，输出 CPI。§2明确分布特征丢失跨时间序列联合行为；独立上界也忽略资源相互作用。图内曲线是特征的概念表示，无定量轴，不是实机时间线或精度证据。F1 才展示有数据的两个示例，参考值来自作者模拟器而非硬件测量。",
+      "paper_notice": "精确 arXiv v1 页面声明 CC BY 4.0。正式会议 ISCA 2025 DOI 10.1145/3695053.3731037 独立定位，不混用会议 PDF 或其他版本。F2–F3 是性能预测器数学结构与离线/在线流程，不是 CPU 流水线硬件结构；F1 和 F4–F17 为含模型结果或实证证据的图，应作为独立实验轨道分析，不混入本页非实验图原图。"
+    },
+    {
+      "id": "arxiv-2025-concorde-F3-de5658fe96495041",
+      "asset": "assets/arxiv-2025-concorde-F3-de5658fe96495041.png",
+      "paper_id": "arxiv-2025-concorde",
+      "paper_short": "Concorde",
+      "paper_title": "Concorde: Fast and Accurate CPU Performance Modeling with Compositional Analytical-ML Fusion",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "模拟器近似预测流程的离线预计算与在线选择",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1434,
+      "height": 624,
+      "source_url": "https://arxiv.org/pdf/2503.23076v1",
+      "source_page_url": "https://arxiv.org/pdf/2503.23076v1#page=4",
+      "source_version": "arXiv 2503.23076v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Arash Nasr-Esfahany、Mohammad Alizadeh、Victor Lee、Hanna Alam、Brett W. Coon、David Culler、Vidushi Dadu、Martin Dixon、Henry M. Levy、Santosh Pandey、Parthasarathy Ranganathan、Amir Yazdanbakhsh. Concorde: Fast and Accurate CPU Performance Modeling with Compositional Analytical-ML Fusion. arXiv 2503.23076v1. DOI: https://doi.org/10.48550/arXiv.2503.23076. Source: https://arxiv.org/pdf/2503.23076v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2503.23076v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "DynamoRIO轨迹、Concorde trace、离线解析模型和性能分布、在线选择与ML CPI",
+      "source_note": "§3/F3：虚线框标记一次性离线处理，DynamoRIO trace先补齐分析信息，逐资源模型预计算分布；在线根据目标架构参数选择对应分布，再与参数一起输入ML模型预测CPI。向左箭头是从已计算特征库取出相应条目而非 CPU 的物理回馈网络。文中具体参考为 proprietary gem5-based cycle-level trace-driven simulator，Table 1 的20项设计参数界定适用空间；查询成本并不包括捕获轨迹和预计算成本，后续 F10 必须分开解读不同阶段。",
+      "paper_notice": "精确 arXiv v1 页面声明 CC BY 4.0。正式会议 ISCA 2025 DOI 10.1145/3695053.3731037 独立定位，不混用会议 PDF 或其他版本。F2–F3 是性能预测器数学结构与离线/在线流程，不是 CPU 流水线硬件结构；F1 和 F4–F17 为含模型结果或实证证据的图，应作为独立实验轨道分析，不混入本页非实验图原图。"
     }
   ],
   "paper_objects": [
@@ -16683,6 +16731,11 @@
       "paper_id": "carrv-2024-gem5-riscv-h",
       "object_group": "模拟器与仿真平台",
       "specific_object": "RISC-V H 扩展的 ISA 地址转换抽象、gem5 中断处理及虚拟化评估"
+    },
+    {
+      "paper_id": "arxiv-2025-concorde",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "CPU微架构性能预测的资源级解析特征、离线预计算和轻量ML"
     }
   ],
   "reading_guides": [
@@ -23296,7 +23349,31 @@
           "url": "https://carrv.github.io/2024/papers/CARRV_2024_paper_3.pdf#page=4"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2025-concorde",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "CPU微架构性能预测的资源级解析特征、离线预计算和轻量ML",
+      "conditional_design_advice": "预测器论文应把被建模的目标资源、数学特征、工具实现的离线成本和单次在线查询成本区分清楚；评估还须明确 ground truth 是哪一个参考模拟器、是否真实硬件以及测试数据分布。",
+      "this_paper_figure_sequence": "F1 两程序的解析特征与参考IPC（实验／示例数据）→F2 数学预测结构→F3 工具实现流程→F4–F17 数据覆盖、精度、速度、消融及应用实验。",
+      "source_ambiguity_or_scope": "精确 arXiv v1 页面声明 CC BY 4.0。正式会议 ISCA 2025 DOI 10.1145/3695053.3731037 独立定位，不混用会议 PDF 或其他版本。F2–F3 是性能预测器数学结构与离线/在线流程，不是 CPU 流水线硬件结构；F1 和 F4–F17 为含模型结果或实证证据的图，应作为独立实验轨道分析，不混入本页非实验图原图。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2503.23076v1#page=3"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2503.23076v1#page=4"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录183篇论文的683个非实验图示条目（680个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H 共137篇／451条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录184篇论文的685个非实验图示条目（682个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde 共138篇／453条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

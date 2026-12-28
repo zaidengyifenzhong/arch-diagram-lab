@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**183篇 / 683个非实验图示条目（680个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**184篇 / 685个非实验图示条目（682个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -967,3 +967,8 @@ EDA工具与电路设计表示 · 物理反馈驱动的芯片宏单元布局生�
 模拟器与仿真平台 · RISC-V H 扩展的 ISA 地址转换抽象、gem5 中断处理及虚拟化评估 · 3张
 
 [![Hypervisor (H) 与 Registers、VM Load/Store Instructions、Memory Management Fence Instructions 的三个分支](assets/carrv-2024-gem5-riscv-h-F1-e502ba9d3de398f2.png)](papers/carrv-2024-gem5-riscv-h.md#f1)
+
+## [Concorde](papers/arxiv-2025-concorde.md)
+模拟器与仿真平台 · CPU微架构性能预测的资源级解析特征、离线预计算和轻量ML · 2张
+
+[![程序x、架构参数p、各资源分析模型A、性能分布特征z′ 与轻量ML输出CPI](assets/arxiv-2025-concorde-F2-782fa4a015b1b50a.png)](papers/arxiv-2025-concorde.md#f2)
