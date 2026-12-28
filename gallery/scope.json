@@ -680,7 +680,10 @@
     "arxiv-2026-spinnaker2-chip-F13-bfb4f3be21f98418",
     "arxiv-2026-unseen-delta-F1-4ff15f770a3e05d7",
     "arxiv-2026-unseen-delta-F4-bef9a4105cd43fb2",
-    "arxiv-2026-unseen-delta-F13-766d2ab20752aad3"
+    "arxiv-2026-unseen-delta-F13-766d2ab20752aad3",
+    "carrv-2024-gem5-riscv-h-F1-e502ba9d3de398f2",
+    "carrv-2024-gem5-riscv-h-F2-2e9f9824102295c9",
+    "carrv-2024-gem5-riscv-h-F3-03bef184f1bd064a"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -719,9 +722,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 182,
-    "entries": 680,
-    "original_figure_entries": 677,
+    "papers": 183,
+    "entries": 683,
+    "original_figure_entries": 680,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1987,6 +1990,15 @@
         1,
         4,
         13
+      ]
+    },
+    {
+      "paper_id": "carrv-2024-gem5-riscv-h",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2,
+        3
       ]
     }
   ]

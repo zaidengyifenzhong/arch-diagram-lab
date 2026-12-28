@@ -1008,3 +1008,56 @@ F1用假设性执行图说明指令数不等同于迭代吞吐；F4以示例中�
 **选图建议：** 验证工作流图标注输入工件、各变更及生成输出；失败边界/正确性检查须来自正文或独立实证，不能用流程图代替表中量化验证。
 
 </details>
+
+<a id="case-gem5-riscv-h"></a>
+## 209. gem5-RISC-V-H：把 ISA 地址翻译、模拟器实现和实证边界分开
+
+F1 指出新增功能范畴，F2 画软件调用和运行特权模式变化，F3 则解释目标 ISA 的单次 Sv39 页表走查。两阶段客户地址翻译需要核对正文，不能把 F3 自动认作完整 G-stage+VS-stage 硬件结构。
+
+### F1：ISA功能类别抽象图
+
+[![Hypervisor (H) 与 Registers、VM Load/Store Instructions、Memory Management Fence Instructions 的三个分支](../gallery/assets/carrv-2024-gem5-riscv-h-F1-e502ba9d3de398f2.png)](../gallery/papers/carrv-2024-gem5-riscv-h.md#f1)
+
+*样本外原图 · gem5-RISC-V-H · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/carrv-2024-gem5-riscv-h.md#f1) · [原文](https://carrv.github.io/2024/papers/CARRV_2024_paper_3.pdf#page=2)*
+
+**先看图：** 三个分支是模拟器执行时依次经过的流水线阶段吗？
+
+<details><summary>核对答案与画法</summary>
+
+§2.1/F1：图按 RISC-V H 扩展所需功能类型分组，三个下游框是寄存器、新增访存指令与内存管理 fence 指令，不是时序、物理模块放置或三个执行阶段。具体实现另见 §3 的寄存器、中断／异常、两阶段地址翻译。
+
+**选图建议：** 分类树用来建立功能范围；若要画实际硬件模块和相互连接，应再标出资源、接口与地址／控制关系。
+
+</details>
+
+### F2：中断处理调用与特权模式切换示意图
+
+[![HS/VU 两条模式域、Interrupt 触发及 CPU Tick、CheckInterrupts、Fault Invoke、Trap Handler、返回 Tick](../gallery/assets/carrv-2024-gem5-riscv-h-F2-2e9f9824102295c9.png)](../gallery/papers/carrv-2024-gem5-riscv-h.md#f2)
+
+*样本外原图 · gem5-RISC-V-H · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/carrv-2024-gem5-riscv-h.md#f2) · [原文](https://carrv.github.io/2024/papers/CARRV_2024_paper_3.pdf#page=4)*
+
+**先看图：** F2 的 CPU::Tick 和 Fault::Invoke 是硬件电路流水级吗？箭头长度表示中断延迟吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2/F2：图以 VU/HS 模式边界描述 gem5 的中断处理行为，先检测中断并调用 fault handler，进入 HS 中的 trap handler，随后回到 VU。方框是模拟器软件逻辑而非真实流水级，图无时间量纲；不能从箭头或水平间距得到陷入开销。具体路由条件见正文及寄存器说明。
+
+**选图建议：** 将运行模式域、事件触发和函数调用分别编码，注明模拟器代码路径；若测量开销，独立给出定义、单位及实验配置。
+
+</details>
+
+### F3：Sv39 单次页表走查抽象图
+
+[![39-bit Virtual Address 分段、satp、三级页表项与最终物理地址 PA](../gallery/assets/carrv-2024-gem5-riscv-h-F3-03bef184f1bd064a.png)](../gallery/papers/carrv-2024-gem5-riscv-h.md#f3)
+
+*样本外原图 · gem5-RISC-V-H · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/carrv-2024-gem5-riscv-h.md#f3) · [原文](https://carrv.github.io/2024/papers/CARRV_2024_paper_3.pdf#page=4)*
+
+**先看图：** F3 是否已经展示 guest virtual → guest physical → host physical 的完整两阶段地址翻译？图中第三个 VPN 下标要怎样核对？
+
+<details><summary>核对答案与画法</summary>
+
+§3.3/F3：图以 satp 为起点画 Sv39 的三级页表走查，字段每级9位及4KB页内偏移。正文另述虚拟化的 vsatp 控制 VS-stage，hgatp 控制 G-stage，客户页表中间地址也需要转换；这不是把两个 F3 简单串接的硬件实现图。图内第三个 VPN 显示为 VPN1，与正文 VPN2、VPN1、VPN0 的三个字段不一致；保留原图，仅注明此处标签差异。
+
+**选图建议：** 先画清地址域与字段，再画查表依赖；如果讨论嵌套翻译，必须区分 GVA、GPA、HPA 和中间页表访问，不能把单阶段背景图当成完整目标模型。
+
+</details>
