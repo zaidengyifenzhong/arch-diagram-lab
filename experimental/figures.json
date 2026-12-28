@@ -20728,6 +20728,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4–5/F12：Qwen3.5-9B analyzer用GRPO，100个单GPU corpus items，和LMSysDojo-100不重叠；每item8分析、frozen Opus5 implementer。reward是有效性/忠实实现门槛下E2E、TTFT、ITL相对baseline log speedup的clipped median，不包含预测gain；200优化器更新，reward约0.01→0.046，训练rollout normalized gain约6%→15%（专家收益分母）。这是训练轨迹，不能直接报held-out效果；论文表3另报告K1 1.5→4.1%、K8 7.4→16.3% held-out。双轴斜率及交点不能证明两指标等价。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f13",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F13",
+      "physical_page": 21,
+      "asset": "assets/arxiv-2026-lmsysdojo-F13.png",
+      "sha256": "f40fa15f63bf603756ec59f8ddb42e7c7a3ac2e80ce66d253eb855bcad70fd6a",
+      "width": 2862,
+      "height": 1788,
+      "crop_box_pdf_points": [
+        59,
+        257,
+        536,
+        555
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录A.3/F13：900个符合条件的PR setup，按fix合并季度计数，黑段标记其中100个benchmark items；时间截点2026-05-01。底部每组是语料配置或标签的占比而非实测性能，如单GPU 64%、4–10B 53%、closed loop 92%；declared metric是PR声明的首项指标，不等于复测E2E分布。与F15不同，F13分母是900个语料对象，非100项基准。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f14",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F14",
+      "physical_page": 22,
+      "asset": "assets/arxiv-2026-lmsysdojo-F14.png",
+      "sha256": "1927b27f3f9460ac99243858f2ac06d1ca5996814af6b80e7b186a9bfb6a24a2",
+      "width": 2844,
+      "height": 960,
+      "crop_box_pdf_points": [
+        61,
+        83,
+        535,
+        243
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录A.3/F14：(a) 900语料以各自声明指标计，与100 benchmark的E2E速度提升分布并排，语料中位1.09×、benchmark E2E中位1.43×，不应解释为同一批任务的前后提升。(b) 语料慢于baseline的71个setup将小于1的速度比镜像成倒数，和对数轴上的正向分布比较。(c) 分指标汇总阈值t下N(g<1/t)/N(g>t)，是镜像负对照比率，不是真值已知的逐项错误率。1.075×是基准纳入规则，不是逐项误差界或置信区间。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f15",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F15",
+      "physical_page": 24,
+      "asset": "assets/arxiv-2026-lmsysdojo-F15.png",
+      "sha256": "9d973bd9e9e6266f9b8fadd8d41fddd732fb36a301e4b973aaa2f42e9981da3a",
+      "width": 2844,
+      "height": 1800,
+      "crop_box_pdf_points": [
+        61,
+        82,
+        535,
+        382
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录A.4/F15：dev30、held-out pre35、post35，每条以本split任务为分母100%，九个独立分类各有图例。engine中pre vLLM约94%而post约63%；并非同样数量或同一批任务。GPU数量、模型类型、瓶颈和负载分别描述不同维度，不能相加或由边际分布推断联合概率。topic取自item名称；时间切分减少但不能排除先前接触。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f16",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F16",
+      "physical_page": 24,
+      "asset": "assets/arxiv-2026-lmsysdojo-F16.png",
+      "sha256": "09e73801e7e679166dc50e4e38b032258b159f167b74ebd446c820311a5702eb",
+      "width": 2838,
+      "height": 924,
+      "crop_box_pdf_points": [
+        62,
+        427,
+        535,
+        581
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录A.4/F16：左图log speedup轴，每指标、每split显示第10–90百分位范围及几何均值刻线，参考1×；右两图箱体为IQR，须线为10–90百分位，文件数和改动行数为规模统计，中位数分别约3/4/4文件及144.5/100/212行。dev30、pre35、post35；不是置信区间，也未呈现同item的收益—改动量对应点，不能推因果或关联。"
     }
   ],
   "sources": {
@@ -24079,7 +24155,7 @@
       "url": "https://arxiv.org/pdf/2612.31405v1",
       "bytes": 10995080,
       "sha256": "9243bacf162a71456645f070c1a7ebd0255ddc3d0fe89dd3582b19f478bc4762",
-      "license_evidence": "Exact arXiv 2612.31405v1 abstract declares CC BY 4.0. F3/F5/F7–F12 author plots and captions inspected; no separate third-party attribution or license exception identified. F1/F2/F4/F6 contain brand logos, screenshots or unverified icon artwork; link-only. Later figures pending.",
+      "license_evidence": "Exact arXiv 2612.31405v1 abstract declares CC BY 4.0. F3/F5/F7–F16 author plots and captions inspected; no separate third-party attribution or license exception identified. F1/F2/F4/F6 contain brand logos, screenshots or unverified icon artwork; link-only. F17 is pseudocode, link-only. F18–F30 pending.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

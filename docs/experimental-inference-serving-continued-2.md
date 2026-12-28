@@ -267,3 +267,79 @@
 **数据 → 画法：** 双轴进度图标清轴及颜色、训练/留出集、更新单位和指标分母；另给held-out评估，最好用独立小图避免视觉相关误读。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
+
+<a id="lmsysdojo-f13"></a>
+## 原图卡：LMSysDojo F13：语料季度规模与配置分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![季度堆叠柱及GPU数、模型规模、模型类型、首声明指标、输入、负载、主题的横向条图](../experimental/assets/arxiv-2026-lmsysdojo-F13.png)](../experimental/assets/arxiv-2026-lmsysdojo-F13.png)
+
+**F13，物理 p21，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f13) · [原文](https://arxiv.org/pdf/2612.31405v1#page=21)。
+
+**先看图：** 黑色benchmark段是不是另一组额外新增的setup？声明指标占比是实际速度吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录A.3/F13：900个符合条件的PR setup，按fix合并季度计数，黑段标记其中100个benchmark items；时间截点2026-05-01。底部每组是语料配置或标签的占比而非实测性能，如单GPU 64%、4–10B 53%、closed loop 92%；declared metric是PR声明的首项指标，不等于复测E2E分布。与F15不同，F13分母是900个语料对象，非100项基准。
+
+**数据 → 画法：** 用堆叠计数柱讲采样时间与子集，用同基数的横向条讲类别分布；分别标明子集、分母和标签是否可重叠。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+
+</details>
+
+<a id="lmsysdojo-f14"></a>
+## 原图卡：LMSysDojo F14：候选筛选增益分布与镜像负对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![语料及基准的分布、对数尺度镜像负对照、阈值扫描](../experimental/assets/arxiv-2026-lmsysdojo-F14.png)](../experimental/assets/arxiv-2026-lmsysdojo-F14.png)
+
+**F14，物理 p22，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f14) · [原文](https://arxiv.org/pdf/2612.31405v1#page=22)。
+
+**先看图：** 1.075×是否意味着每个实验的误差都不超过7.5%？左图两组测量口径完全相同吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录A.3/F14：(a) 900语料以各自声明指标计，与100 benchmark的E2E速度提升分布并排，语料中位1.09×、benchmark E2E中位1.43×，不应解释为同一批任务的前后提升。(b) 语料慢于baseline的71个setup将小于1的速度比镜像成倒数，和对数轴上的正向分布比较。(c) 分指标汇总阈值t下N(g<1/t)/N(g>t)，是镜像负对照比率，不是真值已知的逐项错误率。1.075×是基准纳入规则，不是逐项误差界或置信区间。
+
+**数据 → 画法：** 阈值选择不仅画门槛线，还给负对照分布及阈值敏感性；注明替代统计量含义及不同样本、指标分母。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+
+</details>
+
+<a id="lmsysdojo-f15"></a>
+## 原图卡：LMSysDojo F15：三组数据划分的九种构成百分比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![3×3多面板100%堆叠条，dev/pre/post，engine、GPU、规模、类型、workload、瓶颈、data、load、topic](../experimental/assets/arxiv-2026-lmsysdojo-F15.png)](../experimental/assets/arxiv-2026-lmsysdojo-F15.png)
+
+**F15，物理 p24，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f15) · [原文](https://arxiv.org/pdf/2612.31405v1#page=24)。
+
+**先看图：** 每条总长相同，所以三组任务数量相等吗？某一颜色跨面板是否表示相同含义？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录A.4/F15：dev30、held-out pre35、post35，每条以本split任务为分母100%，九个独立分类各有图例。engine中pre vLLM约94%而post约63%；并非同样数量或同一批任务。GPU数量、模型类型、瓶颈和负载分别描述不同维度，不能相加或由边际分布推断联合概率。topic取自item名称；时间切分减少但不能排除先前接触。
+
+**数据 → 画法：** 用100%堆叠小多图比较多维构成而不是绝对规模；同时呈现每组n，各色只在对应面板内复用，必要时补联合列联表。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+
+</details>
+
+<a id="lmsysdojo-f16"></a>
+## 原图卡：LMSysDojo F16：专家收益分位跨度与代码改动规模
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左五指标分割第10–90百分位及几何均值，右文件数和行数箱体](../experimental/assets/arxiv-2026-lmsysdojo-F16.png)](../experimental/assets/arxiv-2026-lmsysdojo-F16.png)
+
+**F16，物理 p24，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f16) · [原文](https://arxiv.org/pdf/2612.31405v1#page=24)。
+
+**先看图：** 三个面板的区间含义是否一致？右图中位数能直接解释左图速度提升吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录A.4/F16：左图log speedup轴，每指标、每split显示第10–90百分位范围及几何均值刻线，参考1×；右两图箱体为IQR，须线为10–90百分位，文件数和改动行数为规模统计，中位数分别约3/4/4文件及144.5/100/212行。dev30、pre35、post35；不是置信区间，也未呈现同item的收益—改动量对应点，不能推因果或关联。
+
+**数据 → 画法：** 并列分布对照时在每个面板标清中心统计、区间定义和对数轴；若想论证改动规模和收益相关，另画逐item配对散点。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+
+</details>

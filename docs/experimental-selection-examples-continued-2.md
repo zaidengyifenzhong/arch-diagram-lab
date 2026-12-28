@@ -96,3 +96,7 @@
 | LMSysDojo F10：预测与交付实测E2E速度的对数散点验证 | 预测验证必须同时保留真实值、预测值、理想一致线、拟合及独立误差/排序指标，标清点的聚合粒度与被排除的失败候选。 | [LMSysDojo F10](experimental-inference-serving-continued-2.md#lmsysdojo-f10) |
 | LMSysDojo F11：分析候选预算扩展到50并对照专家水平 | 预算扩展图标出单位（分析track而非GPU数）、重复聚合、固定测量预算、基线线；同时说明扩展前端计算成本，不能用检测收益替代成本证据。 | [LMSysDojo F11](experimental-inference-serving-continued-2.md#lmsysdojo-f11) |
 | LMSysDojo F12：分析RL训练奖励与训练rollout收益双轴曲线 | 双轴进度图标清轴及颜色、训练/留出集、更新单位和指标分母；另给held-out评估，最好用独立小图避免视觉相关误读。 | [LMSysDojo F12](experimental-inference-serving-continued-2.md#lmsysdojo-f12) |
+| LMSysDojo F13：语料季度规模与配置分布 | 用堆叠计数柱讲采样时间与子集，用同基数的横向条讲类别分布；分别标明子集、分母和标签是否可重叠。 | [LMSysDojo F13](experimental-inference-serving-continued-2.md#lmsysdojo-f13) |
+| LMSysDojo F14：候选筛选增益分布与镜像负对照 | 阈值选择不仅画门槛线，还给负对照分布及阈值敏感性；注明替代统计量含义及不同样本、指标分母。 | [LMSysDojo F14](experimental-inference-serving-continued-2.md#lmsysdojo-f14) |
+| LMSysDojo F15：三组数据划分的九种构成百分比 | 用100%堆叠小多图比较多维构成而不是绝对规模；同时呈现每组n，各色只在对应面板内复用，必要时补联合列联表。 | [LMSysDojo F15](experimental-inference-serving-continued-2.md#lmsysdojo-f15) |
+| LMSysDojo F16：专家收益分位跨度与代码改动规模 | 并列分布对照时在每个面板标清中心统计、区间定义和对数轴；若想论证改动规模和收益相关，另画逐item配对散点。 | [LMSysDojo F16](experimental-inference-serving-continued-2.md#lmsysdojo-f16) |
