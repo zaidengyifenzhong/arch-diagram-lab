@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **1191 张实验原图（183 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **1196 张实验原图（184 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -51,6 +51,7 @@
 - [分布式系统验证与性能](experimental-distributed-verification.md)：42 张完整原图。
 - [HPC 实机性能、功率与能效](experimental-hpc-energy.md)：42 张完整原图。
 - [内存仲裁、预取与延迟预算](experimental-memory-arbitration.md)：21 张完整原图。
+- [GPU调度、资源分配与闭环控制](experimental-gpu-scheduling.md)：5 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口

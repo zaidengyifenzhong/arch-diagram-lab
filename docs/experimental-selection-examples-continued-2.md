@@ -199,3 +199,8 @@
 | Accio F6：处理时间断轴与四方案延迟尺度 | 量级差异明显时断轴或局部放大要保证图注与实际布局一致；若对照方案时间戳测量范围不同，图例或正文明确边界，不能把均值当成尾延迟。 | [Accio F6](experimental-network-interconnect.md#accio-f6) |
 | Accio F7：人为减速与单核CPU占用 | CPU占用与等待条件联动时画参数扫描曲线；注明单核/全机口径、是否原始测量及对端条件。区分近似值与图中观测值，避免把占用降低直接等同节能。 | [Accio F7](experimental-network-interconnect.md#accio-f7) |
 | Accio F8：多连接CDF与核数边界 | 把系统方案设为颜色、并发级别设为标记，保持相同CDF横纵轴；注明硬件资源阈值、每组请求数和是否达到支持上限，重叠不代表任意扩展都不变。 | [Accio F8](experimental-network-interconnect.md#accio-f8) |
+| DySM F1：TPC资源分配与六个工作负载的饱和曲线 | 同指标多负载可用小多图展示饱和形状；标清各纵轴范围及资源单位，并定义可行的最小分配与边际收益计算。 | [DySM F1](experimental-gpu-scheduling.md#dysm-f1) |
+| DySM F3：同一负载突变下闭环响应、违约率与分配 | 闭环控制以同一横轴并列状态、违约和执行器输出，按方案分行；区分目标线、硬约束、瞬态峰值与整体统计，图例与正文需一致。 | [DySM F3](experimental-gpu-scheduling.md#dysm-f3) |
+| DySM F4：TPC重叠配置、绝对延迟与相对退化 | 配置矩阵与绝对/相对结果并列，说明资源预算不变，只改变重叠；相对退化按各自基线算，配置示意不单独算实验结果。 | [DySM F4](experimental-gpu-scheduling.md#dysm-f4) |
+| DySM F5：目标设定点与波动、违约率的小多图 | 目标量和违约率不同单位时按相同组别分面；明确误差条定义，相对改善注明任务、目标和分母。 | [DySM F5](experimental-gpu-scheduling.md#dysm-f5) |
+| DySM F6：mask调用开销、后续dispatch延迟和实际SM数量 | 验证可配置机制分别展示调用成本、下次生效时延和实际资源配置；保留单位及原图，文字与图矛盾明确记录而不擅改数值。 | [DySM F6](experimental-gpu-scheduling.md#dysm-f6) |

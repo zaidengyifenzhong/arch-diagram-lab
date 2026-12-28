@@ -22694,6 +22694,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§8.6/F8：每个UDP客户端发送100k个64B包，T是并发进程数，使用不同进程/连接对；Accio 40×为缩放客户端处理时间结果。实际FPGA只有4核，1/4并发较接近，64并发有上下文切换开销；DPDK复用通过共享内存FIFO，若干曲线几乎重叠；RDMA利用多queue pairs，本实验未触及其硬件QP上限。CDF给出延迟分布而非系统吞吐率或任意并发上限。不同协议路径、计时边界和设备的结果应结合F4与§8.1解释。"
+    },
+    {
+      "id": "ecrts-2026-dysm-f1",
+      "source_id": "ecrts-2026-dysm",
+      "figure": "F1",
+      "physical_page": 5,
+      "asset": "assets/ecrts-2026-dysm-F1.png",
+      "sha256": "5ba6af6faf176070152090dd5b54dcb28bedc9e994347270556ff1f4be03f584",
+      "width": 2412,
+      "height": 978,
+      "crop_box_pdf_points": [
+        88,
+        98,
+        490,
+        261
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.2/F1：RTX3090上改变分配的TPC数量，比较工作负载执行时间（ms）。六幅图纵轴范围不同，资源增量收益逐步变小，正文以边际加速超过小阈值（例5–10%）界定有效扩展区间，不提供各任务统一阈值。部分曲线左端在0附近，正文没有定义0 TPC实际运行条件，不应据此断言零SM可执行。TPC不是单个SM。该图是自适应分配的测量背景，不等于控制策略或deadline违约数据。"
+    },
+    {
+      "id": "ecrts-2026-dysm-f3",
+      "source_id": "ecrts-2026-dysm",
+      "figure": "F3",
+      "physical_page": 15,
+      "asset": "assets/ecrts-2026-dysm-F3.png",
+      "sha256": "090c67d5cab47776df7679a691fb559b79602fe8f554da5f2892b4758c6ea5fd",
+      "width": 2424,
+      "height": 1524,
+      "crop_box_pdf_points": [
+        87,
+        145,
+        491,
+        399
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5、§6.1/F3：两个周期任务mm和stereodisparity；正文控制周期80增加mm输入，横轴是控制周期编号而非ms。RRT为该周期完成jobs平均响应时间/周期，目标0.80、deadline在1，违约率按响应超过period的jobs计。SMshare均分、STGM静态、Adhoc独立控制振荡，DySM联合调配，短暂尖峰后收敛。原图SMshare橙色stereodisparity曲线跃升，而正文讲mm输入增加，不能擅自对调颜色或确认被扰动任务。图(k)有接近100%的单周期尖峰，正文称违约率低于1%，不能认作每个周期低于1%；未明确该汇总口径。分配列每行纵轴不同，不比较像素长度。"
+    },
+    {
+      "id": "ecrts-2026-dysm-f4",
+      "source_id": "ecrts-2026-dysm",
+      "figure": "F4",
+      "physical_page": 17,
+      "asset": "assets/ecrts-2026-dysm-F4.png",
+      "sha256": "0762cacdb4ecb3c13fda0f93d2e2a504411197f76952aaa0185646a8dcfbbbfe",
+      "width": 2430,
+      "height": 582,
+      "crop_box_pdf_points": [
+        86,
+        95,
+        491,
+        192
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2/F4：两个密集张量任务每30ms释放，Task1固定8个TPC，Task2同样8个TPC，逐步移动分配使共享数0到8。每个配置10次释放取平均；(a)可控重叠模式而非测量；(b)绝对ms；(c)每任务相对于自身无重叠基线RTi(0)的增量百分比。无重叠约39.8ms，全重叠65.9和69.2ms，相对65%和74%退化。该特例平均响应时间甚至大于30ms周期，目标是隔离共享计算资源影响，不是deadline可调度证明或吞吐。"
+    },
+    {
+      "id": "ecrts-2026-dysm-f5",
+      "source_id": "ecrts-2026-dysm",
+      "figure": "F5",
+      "physical_page": 18,
+      "asset": "assets/ecrts-2026-dysm-F5.png",
+      "sha256": "c53862ee6ccfb79e7b77685728bfc5989bcf510c01bf11880cfd47a681f179cf",
+      "width": 2418,
+      "height": 654,
+      "crop_box_pdf_points": [
+        104,
+        95,
+        507,
+        204
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3/F5：projection、histogram、stencil；0.50–0.80目标是各自平均响应时间/周期。稳定后测量平均RRT与标准差，非置信区间；右图同任务、目标给违约率。histogram设定0.70/0.80时Adhoc为19.73%/37.6%，DySM为0.12%/3.41%；90.93%是0.80下该任务相对于37.6%的违约率降幅（约(37.6−3.41)/37.6），不是全任务总体或百分点。误差条不能证明所有job均按期完成。"
+    },
+    {
+      "id": "ecrts-2026-dysm-f6",
+      "source_id": "ecrts-2026-dysm",
+      "figure": "F6",
+      "physical_page": 20,
+      "asset": "assets/ecrts-2026-dysm-F6.png",
+      "sha256": "8be39951552456f9d1e6d0da1b1e7ba2b1f8a868491339713115b12866b38838",
+      "width": 2418,
+      "height": 648,
+      "crop_box_pdf_points": [
+        104,
+        95,
+        507,
+        203
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.4/F6：每次新kernel launch前交替激活60/20个SM（偶数/奇数flip index），轻量验证kernel至少4096 blocks，通过每SM计数器非零项确认实际SM数。左图CPU侧mask调用原图轴为ns，柱约20–40ns；正文却写sub-nanosecond，与刻度矛盾，不可重述为亚纳秒事实。中间为后续kernel执行时间（µs，受分配变化影响），非单独CPU调用延迟；右实际SM数验证生效。mask不抢占当前kernel；控制器、monitor与调用开销不是同一指标。"
     }
   ],
   "sources": {
@@ -26380,6 +26475,23 @@
       "bytes": 1114539,
       "sha256": "2859e57d249fe3991e8e66209b73aca2052eadf70d99be39a809f3141c3f9f9b",
       "license_evidence": "Publisher PDF physical p1 explicitly states CC BY 4.0; F1/F5/F6/F7/F8 exact complete figures, captions and relevant text inspected; no separate third-party attribution.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ecrts-2026-dysm": {
+      "title": "DySM: Dynamic Scaling of GPU Streaming Multiprocessor in Spatially Shared Real-Time Embedded GPU Systems",
+      "authors": [
+        "Srinivasan Subramaniyan",
+        "Xiaorui Wang"
+      ],
+      "version": "ECRTS 2026, LIPIcs 375, article 16, pp. 16:1–16:24, publisher PDF",
+      "doi": "10.4230/LIPIcs.ECRTS.2026.16",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.16/LIPIcs.ECRTS.2026.16.pdf",
+      "bytes": 1222681,
+      "sha256": "3907e1919fb67209d2164ea3c9f7c9d79fc83bef084df08a103cb96defd19293",
+      "license_evidence": "Publisher PDF physical p1 explicitly states CC BY 4.0; F1/F3/F4/F5/F6 exact complete figures, captions and relevant text inspected; no separate third-party attribution.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,

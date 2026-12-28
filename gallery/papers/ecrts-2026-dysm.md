@@ -10,6 +10,8 @@
 
 正式出版PDF物理p1明确CC BY 4.0；F2为系统架构机制图。F1、F3–F6为实验图，F4(a)为该实验的重叠参数示意，F4整图仅属实验轨。
 
+**同源实验轨：** [F1 TPC资源扫描](../../docs/experimental-gpu-scheduling.md#dysm-f1) · [F3 闭环响应](../../docs/experimental-gpu-scheduling.md#dysm-f3) · [F4 重叠配置](../../docs/experimental-gpu-scheduling.md#dysm-f4) · [F5 目标设定点](../../docs/experimental-gpu-scheduling.md#dysm-f5) · [F6 mask生效及开销](../../docs/experimental-gpu-scheduling.md#dysm-f6)。
+
 ## F2
 
 **非实验图 · TPC/SM硬件层级与多任务MIMO反馈控制**
