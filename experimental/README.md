@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 172 篇、1128 张实验原图：其中固定样本论文 40 篇／300 张，样本外 132 篇／828 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百七十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 173 篇、1132 张实验原图：其中固定样本论文 40 篇／300 张，样本外 133 篇／832 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百七十二份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -184,6 +184,7 @@
 | [Evaluating OpenMP Offloading for Intra-node Multi-GPU Programming across NVIDIA, AMD, and Intel Architectures: A 3D Heat Transfer Case Study](credits-arxiv-2026-openmp-offloading.md) | 5 |
 | [The SpiNNaker2 chip: a many-core platform for flexible and scalable brain-inspired computing](credits-arxiv-2026-spinnaker2-chip.md) | 4 |
 | [Minos: Systematically Classifying Performance and Power Characteristics of GPU Workloads on HPC Clusters](credits-arxiv-2026-minos.md) | 12 |
+| [Advancing Cloud Computing Capabilities on gem5 by Implementing the RISC-V Hypervisor Extension](credits-carrv-2024-gem5-riscv-h.md) | 4 |
 
 ## 图号索引（兼容原有链接）
 

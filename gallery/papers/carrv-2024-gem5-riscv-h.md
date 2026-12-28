@@ -52,9 +52,9 @@ CARRV 2024 官方 PDF p1 明示 CC BY 4.0；F1–F3 为非实验分类示意、�
 
 修改说明：Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.
 
-## 同版实验图原文定位
+## 同版实验图：4 张原图及解读
 
-- [F4 · p5](https://carrv.github.io/2024/papers/CARRV_2024_paper_3.pdf#page=5)：native 与 guest 的仿真运行耗时以及相对 slowdown。
-- [F5、F6、F7 · p6](https://carrv.github.io/2024/papers/CARRV_2024_paper_3.pdf#page=6)：执行指令数与差异百分比；native／guest 在不同特权模式处理的异常数量。注意 F6 的计数轴与 F7 的千计数轴不同。
+- [F4 读图卡](../../docs/experimental-specialized-performance-continued.md#gem5-risc-v-h-f4) · [F4 · p5](https://carrv.github.io/2024/papers/CARRV_2024_paper_3.pdf#page=5)：native 与 guest 的仿真运行耗时以及相对 slowdown。
+- [F5 读图卡](../../docs/experimental-specialized-performance-continued.md#gem5-risc-v-h-f5) · [F6 读图卡](../../docs/experimental-specialized-performance-continued.md#gem5-risc-v-h-f6) · [F7 读图卡](../../docs/experimental-specialized-performance-continued.md#gem5-risc-v-h-f7) · [F5、F6、F7 · p6](https://carrv.github.io/2024/papers/CARRV_2024_paper_3.pdf#page=6)：执行指令数与差异百分比；native／guest 在不同特权模式处理的异常数量。注意 F6 的计数轴与 F7 的千计数轴不同。
 
-这里的设计图解释功能、实现与地址转换，不以图形结构代替性能验证；实验原图待归入独立实验轨道。精确实验环境见 §4；不要把 FS/atomic CPU 的模拟运行耗时当作周期精确目标执行时间。另可对照 [ORBIT 原文练习](../../docs/exercises.md#orbit-symmetry-time) 区分模拟器内部缩减条件、目标时间与宿主开销。
+这里的设计图解释功能、实现与地址转换，不以图形结构代替性能验证；F4–F7 已归入独立实验轨道；同版共 7 张原图（3 张非实验、4 张实验）。精确实验环境见 §4；不要把 FS/atomic CPU 的模拟运行耗时当作周期精确目标执行时间。另可对照 [ORBIT 原文练习](../../docs/exercises.md#orbit-symmetry-time) 区分模拟器内部缩减条件、目标时间与宿主开销。

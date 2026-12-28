@@ -136,3 +136,7 @@
 | Minos F10：同一阈值下p90/p95/p99目标误差 | 多分位目标的对比图把被预测量的分位和评估误差的聚合层次写清；用分组柱呈现方法对比，避免将平均误差误读作尾部误差统计。 | [Minos F10](experimental-specialized-performance-continued.md#minos-f10) |
 | Minos F11：性能近邻欧氏距离与性能目标误差分组 | 距离—误差诊断图按度量建色标、保留n与异常值；功耗和性能分别验证，即使同一预测框架也不混用邻居。 | [Minos F11](experimental-specialized-performance-continued.md#minos-f11) |
 | Minos F12：功耗向量分箱粒度的归一误差扫描 | 粒度超参数扫描用统一基准归一化，写出原始误差定义与基准；误差比与目标违反率分开，展示相对趋势但不夸大最佳参数的泛化。 | [Minos F12](experimental-specialized-performance-continued.md#minos-f12) |
+| gem5-RISC-V-H F4：仿真时间绝对值与相对开销 | 绝对柱与相对折线同图时严格区分双轴和基准，给出 workload、计时边界、模拟配置；强调小柱的可见性和真正零值的区别。 | [gem5-RISC-V-H F4](experimental-specialized-performance-continued.md#gem5-risc-v-h-f4) |
+| gem5-RISC-V-H F5：虚拟化执行指令数双柱与差异 | 用与时间图相同 workload 顺序连接两类实验；指令数与耗时有不同分母，独立标出单位与差异定义，不把总体相关性当作因果分解。 | [gem5-RISC-V-H F5](experimental-specialized-performance-continued.md#gem5-risc-v-h-f5) |
+| gem5-RISC-V-H F6：native 异常按特权等级分组计数 | 不同环境的类别分组柱最好固定排序与含义；跨图类别、色语义、计数单位显式一致或明确说明差异。 | [gem5-RISC-V-H F6](experimental-specialized-performance-continued.md#gem5-risc-v-h-f6) |
+| gem5-RISC-V-H F7：guest 异常等级分布与千计数 | 跨环境计数图用共同单位或清楚标 K；保留类别映射、舍入规则及样本标签，避免一张图同色就自动建立等价。 | [gem5-RISC-V-H F7](experimental-specialized-performance-continued.md#gem5-risc-v-h-f7) |

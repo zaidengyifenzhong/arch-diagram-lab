@@ -21488,6 +21488,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§7.4/F12：对每个工作负载T，定义Err_c(T)=|p90(T)−p90(NN_c(T))|，NN随特征分箱宽c变化。各c的平均误差相对c=0.1平均误差归一化，100%为参考；0.25约127%表示该平均误差相对基准高27%，不是绝对功耗/超TDP比例，也不是F8–F11的约束违反量。作者说明0.1/0.15/0.2平均归一误差差异<10%，最细或最粗的结果受样本集及方法限制，算法1可选宽度。"
+    },
+    {
+      "id": "carrv-2024-gem5-riscv-h-f4",
+      "source_id": "carrv-2024-gem5-riscv-h",
+      "figure": "F4",
+      "physical_page": 5,
+      "asset": "assets/carrv-2024-gem5-riscv-h-F4.png",
+      "sha256": "bcf708926deb194c7d8e2d1e7ffe160eafd4092dbcfd5abe8c0219ad785f8269",
+      "width": 1392,
+      "height": 608,
+      "crop_box_pdf_points": [
+        318,
+        579,
+        550,
+        680.3
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1/F4：红、绿柱分别为相同 gem5 full-system 环境 guest VM 与 native 的模拟时间（s），青色三角为相对 slowdown（右轴），约增加30%–100%，正文给平均50%。按图可见 iFFT 约90 s 对约45 s，增加约100%，不是减半。作者用 checkpoint 排除 Linux 启动（另称虚拟机启动约为十倍）；小柱受量程限制，并非零。§2.1明确选 atomic CPU，不能把这些秒数自动解释成目标 cycle-accurate 实机开销，论文未单列更细的计时实现。"
+    },
+    {
+      "id": "carrv-2024-gem5-riscv-h-f5",
+      "source_id": "carrv-2024-gem5-riscv-h",
+      "figure": "F5",
+      "physical_page": 6,
+      "asset": "assets/carrv-2024-gem5-riscv-h-F5.png",
+      "sha256": "9e41f40085d4220b9de7869eba0b6d8e09f9f16127e056123dfbebc90a019379",
+      "width": 1368,
+      "height": 607,
+      "crop_box_pdf_points": [
+        54,
+        82,
+        282,
+        183.15
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2/F5：两柱为 w/ VM、w/o VM 的执行指令数，右轴 Diff 为相对百分比，可从柱子按无 VM 基准近似核对，正文未提供逐项精确公式或表。F5 的 FFT 差异约9%而 iFFT 约7%；F4 的 iFFT slowdown 约100%，二者排序与单位不同。论文解释额外指令来自 hypervisor、访存管理和特权操作等，但不能仅凭两个总体图量化每一来源的时间贡献。"
+    },
+    {
+      "id": "carrv-2024-gem5-riscv-h-f6",
+      "source_id": "carrv-2024-gem5-riscv-h",
+      "figure": "F6",
+      "physical_page": 6,
+      "asset": "assets/carrv-2024-gem5-riscv-h-F6.png",
+      "sha256": "0ee0d07ec592a4269b68b339352ac1167c79e21731a4a0e12cac7263e361f050",
+      "width": 1350,
+      "height": 601,
+      "crop_box_pdf_points": [
+        54,
+        580,
+        279,
+        680.05
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3/F6：native 只统计 S 与 M 两种异常处理特权等级，纵轴是实际计数，如 basicmath S=107、M=220。F6/F7 的横轴顺序是 FFT 再 iFFT，corners 再 edges，与 F4/F5 相反。匹配时按工作负载标签而不是位置；F7 的红色是 HS 不是 S，论文讨论对应的 S/VS 而非颜色。没有异常持续时间或具体异常类型的分解，不能把计数等同于时间。"
+    },
+    {
+      "id": "carrv-2024-gem5-riscv-h-f7",
+      "source_id": "carrv-2024-gem5-riscv-h",
+      "figure": "F7",
+      "physical_page": 6,
+      "asset": "assets/carrv-2024-gem5-riscv-h-F7.png",
+      "sha256": "2d4a8775aafe10fb131cec3a9f9074cbe2111fcb2272aea54e27fdd64ead621c",
+      "width": 1398,
+      "height": 609,
+      "crop_box_pdf_points": [
+        319,
+        82,
+        552,
+        183.35
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3/F7：guest 异常分为 HS/M/VS，轴为千次（K），basicmath HS 2.95K、M 1.61K、VS 0.11K（约110）；F6 S=107，可近似对应论文所述 S/VS 数量接近。0.00K 是两位小数刻度下的显示值，不能认定严格零。正文将高异常频率与两阶段翻译额外访存及页故障联系起来，但图没有异常类型分解或每次额外延迟，不能单独证明因果占比。"
     }
   ],
   "sources": {
@@ -24960,6 +25036,26 @@
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "carrv-2024-gem5-riscv-h": {
+      "title": "Advancing Cloud Computing Capabilities on gem5 by Implementing the RISC-V Hypervisor Extension",
+      "authors": [
+        "George-Marios Fragkoulis",
+        "Nikos Karystinos",
+        "George Papadimitriou",
+        "Dimitris Gizopoulos"
+      ],
+      "version": "CARRV 2024 会议论文集 PDF",
+      "doi": "",
+      "url": "https://carrv.github.io/2024/papers/CARRV_2024_paper_3.pdf",
+      "bytes": 592276,
+      "sha256": "9b1ad012be61e6cda2353d7aeab6c3793e0ff54b0a71d12ee979784d291ea905",
+      "license_evidence": "CARRV 2024 official workshop PDF physical p1 expressly states CC BY 4.0; author copyright. All four experimental plots and their captions checked; no separate third-party credit identified.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence_page": 1,
+      "doi_note": "The official CARRV workshop PDF does not print a DOI; citation and exact source URL identify this edition."
     }
   }
 }

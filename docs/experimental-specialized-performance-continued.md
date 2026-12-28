@@ -875,3 +875,79 @@
 **数据 → 画法：** 粒度超参数扫描用统一基准归一化，写出原始误差定义与基准；误差比与目标违反率分开，展示相对趋势但不夸大最佳参数的泛化。 对读 [同源前置分布与分类](experimental-specialized-performance-continued.md#minos-f2)。
 
 </details>
+
+<a id="gem5-risc-v-h-f4"></a>
+## 原图卡：gem5-RISC-V-H F4：仿真时间绝对值与相对开销
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![九个 MiBench 的 guest/native 双柱（秒），右轴 slowdown 百分比折线](../experimental/assets/carrv-2024-gem5-riscv-h-F4.png)](../experimental/assets/carrv-2024-gem5-riscv-h-F4.png)
+
+**F4，物理 p5，CARRV 2024 会议论文集 PDF，样本外会议论文，未复现。** [署名与 CC BY 4.0](../experimental/credits-carrv-2024-gem5-riscv-h.md#gem5-risc-v-h-f4) · [原文](https://carrv.github.io/2024/papers/CARRV_2024_paper_3.pdf#page=5)。
+
+**先看图：** iFFT 的 slowdown 约100%是不是 guest 运行只需 native 一半时间？看不见柱的 search 是否耗时为零？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1/F4：红、绿柱分别为相同 gem5 full-system 环境 guest VM 与 native 的模拟时间（s），青色三角为相对 slowdown（右轴），约增加30%–100%，正文给平均50%。按图可见 iFFT 约90 s 对约45 s，增加约100%，不是减半。作者用 checkpoint 排除 Linux 启动（另称虚拟机启动约为十倍）；小柱受量程限制，并非零。§2.1明确选 atomic CPU，不能把这些秒数自动解释成目标 cycle-accurate 实机开销，论文未单列更细的计时实现。
+
+**数据 → 画法：** 绝对柱与相对折线同图时严格区分双轴和基准，给出 workload、计时边界、模拟配置；强调小柱的可见性和真正零值的区别。
+
+</details>
+
+<a id="gem5-risc-v-h-f5"></a>
+## 原图卡：gem5-RISC-V-H F5：虚拟化执行指令数双柱与差异
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![九个工作负载有／无VM指令数（百万）及右轴差异百分比](../experimental/assets/carrv-2024-gem5-riscv-h-F5.png)](../experimental/assets/carrv-2024-gem5-riscv-h-F5.png)
+
+**F5，物理 p6，CARRV 2024 会议论文集 PDF，样本外会议论文，未复现。** [署名与 CC BY 4.0](../experimental/credits-carrv-2024-gem5-riscv-h.md#gem5-risc-v-h-f5) · [原文](https://carrv.github.io/2024/papers/CARRV_2024_paper_3.pdf#page=6)。
+
+**先看图：** F5 的最高相对差异与 F4 的最高 slowdown 是不是同一项？指令增幅是否直接等于运行时间增幅？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2/F5：两柱为 w/ VM、w/o VM 的执行指令数，右轴 Diff 为相对百分比，可从柱子按无 VM 基准近似核对，正文未提供逐项精确公式或表。F5 的 FFT 差异约9%而 iFFT 约7%；F4 的 iFFT slowdown 约100%，二者排序与单位不同。论文解释额外指令来自 hypervisor、访存管理和特权操作等，但不能仅凭两个总体图量化每一来源的时间贡献。
+
+**数据 → 画法：** 用与时间图相同 workload 顺序连接两类实验；指令数与耗时有不同分母，独立标出单位与差异定义，不把总体相关性当作因果分解。
+
+</details>
+
+<a id="gem5-risc-v-h-f6"></a>
+## 原图卡：gem5-RISC-V-H F6：native 异常按特权等级分组计数
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![每个工作负载 S/M 两色分组柱，标注整数异常数量](../experimental/assets/carrv-2024-gem5-riscv-h-F6.png)](../experimental/assets/carrv-2024-gem5-riscv-h-F6.png)
+
+**F6，物理 p6，CARRV 2024 会议论文集 PDF，样本外会议论文，未复现。** [署名与 CC BY 4.0](../experimental/credits-carrv-2024-gem5-riscv-h.md#gem5-risc-v-h-f6) · [原文](https://carrv.github.io/2024/papers/CARRV_2024_paper_3.pdf#page=6)。
+
+**先看图：** F6 红色 S 与下一张 F7 红色 HS 是同义吗？能否按柱的相对位置直接配对 FFT 与 iFFT？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3/F6：native 只统计 S 与 M 两种异常处理特权等级，纵轴是实际计数，如 basicmath S=107、M=220。F6/F7 的横轴顺序是 FFT 再 iFFT，corners 再 edges，与 F4/F5 相反。匹配时按工作负载标签而不是位置；F7 的红色是 HS 不是 S，论文讨论对应的 S/VS 而非颜色。没有异常持续时间或具体异常类型的分解，不能把计数等同于时间。
+
+**数据 → 画法：** 不同环境的类别分组柱最好固定排序与含义；跨图类别、色语义、计数单位显式一致或明确说明差异。
+
+</details>
+
+<a id="gem5-risc-v-h-f7"></a>
+## 原图卡：gem5-RISC-V-H F7：guest 异常等级分布与千计数
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![HS、M、VS 三色分组柱，纵轴以K计数、数字保留两位小数](../experimental/assets/carrv-2024-gem5-riscv-h-F7.png)](../experimental/assets/carrv-2024-gem5-riscv-h-F7.png)
+
+**F7，物理 p6，CARRV 2024 会议论文集 PDF，样本外会议论文，未复现。** [署名与 CC BY 4.0](../experimental/credits-carrv-2024-gem5-riscv-h.md#gem5-risc-v-h-f7) · [原文](https://carrv.github.io/2024/papers/CARRV_2024_paper_3.pdf#page=6)。
+
+**先看图：** basicmath 的 2.95 表示 2.95 次还是约2950次？0.00 可以断言无异常？应当与 F6 的哪个级别比较？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3/F7：guest 异常分为 HS/M/VS，轴为千次（K），basicmath HS 2.95K、M 1.61K、VS 0.11K（约110）；F6 S=107，可近似对应论文所述 S/VS 数量接近。0.00K 是两位小数刻度下的显示值，不能认定严格零。正文将高异常频率与两阶段翻译额外访存及页故障联系起来，但图没有异常类型分解或每次额外延迟，不能单独证明因果占比。
+
+**数据 → 画法：** 跨环境计数图用共同单位或清楚标 K；保留类别映射、舍入规则及样本标签，避免一张图同色就自动建立等价。
+
+</details>
