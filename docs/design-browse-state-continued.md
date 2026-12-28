@@ -9,6 +9,7 @@
 
 | 原图 | 原图 |
 |---|---|
+| **b中同一顶点多次出现意味着新增顶点吗？为什么P=2却有四个块？**<br>[<img src="../gallery/assets/parma-ditam-2024-fpga-graph-F1-3a9e2b76ab62a2c7.png" alt="六顶点有向样例图及P=2时四组有向边块" width="240">](../gallery/papers/parma-ditam-2024-fpga-graph.md#f1)<br>[F1 · p4 · 完整图与署名](../gallery/papers/parma-ditam-2024-fpga-graph.md#f1) · [读法](design-systems-continued-3.md#case-fpga-graph) | 用同一顶点ID和边方向串起输入与分块结果，再在后图验证实际边数；不要把逻辑分区数量当执行硬件数量。 |
 | **左右箭头为什么不是同一个T阈值？e3是否是固定的实际温度或电压？**<br>[<img src="../gallery/assets/parma-ditam-2023-montm-F2-db2edfa3641c6df6.png" alt="e0到e3四个热预警状态，升温与降温各自阈值" width="240">](../gallery/papers/parma-ditam-2023-montm.md#f2)<br>[F2 · p5 · 完整图与署名](../gallery/papers/parma-ditam-2023-montm.md#f2) · [读法](design-systems-continued-3.md#case-montm) | 状态图在每条转换箭头标注条件，不把节点平铺成固定流水级；实际执行动作和采样周期另说明。 |
 | **为什么蓝线比参考线高不是更慢？只要平均延迟低就符合判据吗？**<br>[<img src="../gallery/assets/ecrts-2023-mlddr-F3-f3b62391a38832fa.png" alt="黑色参考CDF、红色离线阈值点、蓝合规与橙不合规阶梯曲线" width="240">](../gallery/papers/ecrts-2023-mlddr.md#f3)<br>[F3 · p9 · 完整图与署名](../gallery/papers/ecrts-2023-mlddr.md#f3) · [读法](design-systems-continued-3.md#case-mlddr) | 将合规和不合规曲线画在同一参考CDF上，标出真正检查的离散点，好过只画平滑趋势或平均值箭头。 |
 | **一根柱表示一次访存耗时还是落入延迟区间的请求比例？**<br>[<img src="../gallery/assets/ecrts-2023-mlddr-F2-0ba1b0e7c3db051f.png" alt="读请求延迟b宽度分箱及各箱概率，示意横轴时钟周期" width="240">](../gallery/papers/ecrts-2023-mlddr.md#f2)<br>[F2 · p9 · 完整图与署名](../gallery/papers/ecrts-2023-mlddr.md#f2) · [读法](design-systems-continued-3.md#case-mlddr) | 直方条标示概率质量与区间边界，若末箱宽度不同则注明，不能把每单位周期概率密度与每箱概率混用。 |

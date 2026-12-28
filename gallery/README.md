@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**209篇 / 760个非实验图示条目（757个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**210篇 / 763个非实验图示条目（760个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -1097,3 +1097,8 @@ EDA工具与电路设计表示 · HW/SW协同设计的控制数据流图及跨�
 CPU/GPU处理器与执行构件 · 多核处理器热管理、DTM互连与硬件Slack监测 · 2张
 
 [![e0到e3四个热预警状态，升温与降温各自阈值](assets/parma-ditam-2023-montm-F2-db2edfa3641c6df6.png)](papers/parma-ditam-2023-montm.md#f2)
+
+## [FPGA-Graph](papers/parma-ditam-2024-fpga-graph.md)
+专用加速器与可重构/存内计算平台 · GridGraph划分、单FPGA图处理与Hadoop集群抽象 · 3张
+
+[![六顶点有向样例图及P=2时四组有向边块](assets/parma-ditam-2024-fpga-graph-F1-3a9e2b76ab62a2c7.png)](papers/parma-ditam-2024-fpga-graph.md#f1)

@@ -1026,3 +1026,56 @@ F2描述热预警状态，F3a把预警的传播与普通NoC分开，F3b把程序
 **选图建议：** 系统图可以用放大框展示局部路由控制，再用另一面板画监测数据通路；图例区分普通互连、控制互连和配置总线。
 
 </details>
+
+<a id="case-fpga-graph"></a>
+## 236. FPGA-Graph：图分块如何落到单卡内存和分布式工作流
+
+F1说明按顶点范围划分边块，F2展示单FPGA片上/片外和Host路径，F3提升到Hadoop Map/Reduce逻辑工作流。分布式模型不代表实机Hadoop部署。
+
+### F1：有向图的二维分块示例
+
+[![六顶点有向样例图及P=2时四组有向边块](../gallery/assets/parma-ditam-2024-fpga-graph-F1-3a9e2b76ab62a2c7.png)](../gallery/papers/parma-ditam-2024-fpga-graph.md#f1)
+
+*样本外原图 · FPGA-Graph · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2024-fpga-graph.md#f1) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.6/OASIcs.PARMA-DITAM.2024.6.pdf#page=4)*
+
+**先看图：** b中同一顶点多次出现意味着新增顶点吗？为什么P=2却有四个块？
+
+<details><summary>核对答案与画法</summary>
+
+§2.1/F1：顶点分成两个范围，边同时按源和目的顶点范围分组，因此P²=4个边块；同一顶点ID可以在不同边块/边中重复出现，表示边的端点，不意味着四份独立物理顶点。右侧末块边更多，是分区失衡的样例；F6在真实LiveJournal的P=4展示16块边数差异。边图不包含物理存储地址或执行顺序的时间标度。
+
+**选图建议：** 用同一顶点ID和边方向串起输入与分块结果，再在后图验证实际边数；不要把逻辑分区数量当执行硬件数量。
+
+</details>
+
+### F2：单卡FPGA的Host、存储层与计算单元
+
+[![Host CPU/DDR、XRT/PCIe、FPGA全局存储、B/URAM与HLS kernels，左上双端口存储构造放大](../gallery/assets/parma-ditam-2024-fpga-graph-F2-1f2624536c2ff4c0.png)](../gallery/papers/parma-ditam-2024-fpga-graph.md#f2)
+
+*样本外原图 · FPGA-Graph · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2024-fpga-graph.md#f2) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.6/OASIcs.PARMA-DITAM.2024.6.pdf#page=4)*
+
+**先看图：** 上方存储块放大图与右侧On-chip Memory是什么关系？Host DDR是否等于FPGA off-chip memory？
+
+<details><summary>核对答案与画法</summary>
+
+§2.1/F2：主机文件系统的预处理边块进入Host DDR，再由XRT及PCIe交换到设备全局/片上存储，HLS kernels读取Src/Dst/Edge缓冲送Compute/Update Output，聚合写回。左上虚线放大片上存储的双端口组织（图示51块/1024宽，18 Kb单元18 bits×1024），未解释51与总宽度的完整算术，不能擅自推导具体bank数与带宽。Host DDR和FPGA off-chip device memory是不同边界。§3可链接多CU，但图中堆叠框不表示已测量具体单元数量或流水级时间。
+
+**选图建议：** 在系统图并列Host/FPGA及片内/片外内存，使用局部放大而非再加虚构层；标明硬件数据接口与运行时控制角色。
+
+</details>
+
+### F3：Hadoop逻辑工作流与迭代图
+
+[![Graph输入、Split Input、Map workers、Reduce workers及迭代反馈](../gallery/assets/parma-ditam-2024-fpga-graph-F3-c19dcf469b77d4cb.png)](../gallery/papers/parma-ditam-2024-fpga-graph.md#f3)
+
+*样本外原图 · FPGA-Graph · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2024-fpga-graph.md#f3) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.6/OASIcs.PARMA-DITAM.2024.6.pdf#page=6)*
+
+**先看图：** 每个CPU/FPGA worker是否对应一块实机FPGA？Map和Reduce是否每次都在FPGA执行？
+
+<details><summary>核对答案与画法</summary>
+
+§2.1/F3：预处理边块分组→Map执行图算法局部结果→Reduce聚合，可选，PageRank重复Map与Reduce直到收敛。设想每张FPGA映射为一个Hadoop实例（同一物理节点可有多个）；但§3明确在分布式模型中accelerator仅服务mapper，Reduce聚合，并且未访问实际Hadoop集群，性能用Eq.1预测。图上CPU/FPGA文字和交叉箭头不证明Reducer已在FPGA运行，也不表示具体物理网络拓扑或每条边有固定延迟。
+
+**选图建议：** 从单卡硬件图切换到集群逻辑工作流时标出每个worker的资源映射规则、迭代和可选步骤；预测性设计与已部署实机分图。
+
+</details>
