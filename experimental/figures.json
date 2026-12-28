@@ -21564,6 +21564,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.3/F7：guest 异常分为 HS/M/VS，轴为千次（K），basicmath HS 2.95K、M 1.61K、VS 0.11K（约110）；F6 S=107，可近似对应论文所述 S/VS 数量接近。0.00K 是两位小数刻度下的显示值，不能认定严格零。正文将高异常频率与两阶段翻译额外访存及页故障联系起来，但图没有异常类型分解或每次额外延迟，不能单独证明因果占比。"
+    },
+    {
+      "id": "arxiv-2025-concorde-f1",
+      "source_id": "arxiv-2025-concorde",
+      "figure": "F1",
+      "physical_page": 3,
+      "asset": "assets/arxiv-2025-concorde-F1.png",
+      "sha256": "2072a010041c4d77fb51f239fc4b2ff40a4c2a18f79db8ea08c01dca4c1a41c8",
+      "width": 1440,
+      "height": 1074,
+      "crop_box_pdf_points": [
+        53,
+        85,
+        293,
+        264
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2/F1：每次独立分析 ROB、load queue、最大 I-cache fills、decode width 的吞吐限制，上排以400条指令为窗口，与参考模拟器 IPC 对照。程序 A 先受 I-cache fills 限制，后接近较小的多个上界；程序 B 主要接近 ROB/load queue，上界并非严格给出最终 IPC。下排把上界序列转换为分布，绿色虚线标 IPC，CDF可表达分位特征，但丢失联合时间行为。不是实机轨迹或跨资源精确因果分解。"
+    },
+    {
+      "id": "arxiv-2025-concorde-f4",
+      "source_id": "arxiv-2025-concorde",
+      "figure": "F4",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2025-concorde-F4.png",
+      "sha256": "01bdb75cd440c910c6160f18ae39958ee96e9b809f81d7d2250451095aa0d010",
+      "width": 1422,
+      "height": 420,
+      "crop_box_pdf_points": [
+        319,
+        85,
+        556,
+        155
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4/F4：样本是独立抽取的微架构参数组合与100k指令区域，789024训练、48472测试。逐个测试区域找与之指令重叠最多的训练区域，然后按程序汇总重叠百分比；正文平均16.86%，多数程序低于10%。同程序区域可重叠，不等于样本泄漏16.86%或完全未见程序。微架构组合未见与程序区域未见是独立概念；F14另检验未见程序。"
+    },
+    {
+      "id": "arxiv-2025-concorde-f5",
+      "source_id": "arxiv-2025-concorde",
+      "figure": "F5",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2025-concorde-F5.png",
+      "sha256": "91725ced2f79e248506b3033cc7f68096ff97286a7be621556a743a70413559b",
+      "width": 1440,
+      "height": 996,
+      "crop_box_pdf_points": [
+        53,
+        85,
+        293,
+        251
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1/F5：每点是未见测试样本（微架构参数与100k指令区域的配对），横轴参考 gem5-based 模拟器 CPI，纵轴 Eq.(7)相对绝对误差百分比，均为对数轴。上侧累计参考CPI分布，左侧横轴由高到低的CDF以匹配共同纵轴误差，不能把轴反向误读成负概率。正文报告平均相对误差2.03%、2.51%样本误差超过10%，这些是测试集合统计，不是最坏值或真实硬件误差。"
+    },
+    {
+      "id": "arxiv-2025-concorde-f6",
+      "source_id": "arxiv-2025-concorde",
+      "figure": "F6",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2025-concorde-F6.png",
+      "sha256": "0b233487a2fb13bdb1dc436084b4a3e139cbf1763aaaa52186a9a85ac59f68ae",
+      "width": 1446,
+      "height": 420,
+      "crop_box_pdf_points": [
+        53,
+        320,
+        294,
+        390
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1/F6：深色柱表示平均误差、浅色柱表示同一误差分布的90分位点，都是自零计数，并非可加指标。正文逐程序平均误差至多4.2%、P90至多8.9%；F4和F6的程序顺序不同，需按程序ID对应。作者指出 S4/S6 的平均误差低于1%而训练/测试区域重叠低于3.5%，支持在分布内区域泛化，但并未证明所有未见程序、硬件的泛化。"
     }
   ],
   "sources": {
@@ -25056,6 +25132,32 @@
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_evidence_page": 1,
       "doi_note": "The official CARRV workshop PDF does not print a DOI; citation and exact source URL identify this edition."
+    },
+    "arxiv-2025-concorde": {
+      "title": "Concorde: Fast and Accurate CPU Performance Modeling with Compositional Analytical-ML Fusion",
+      "authors": [
+        "Arash Nasr-Esfahany",
+        "Mohammad Alizadeh",
+        "Victor Lee",
+        "Hanna Alam",
+        "Brett W. Coon",
+        "David Culler",
+        "Vidushi Dadu",
+        "Martin Dixon",
+        "Henry M. Levy",
+        "Santosh Pandey",
+        "Parthasarathy Ranganathan",
+        "Amir Yazdanbakhsh"
+      ],
+      "version": "arXiv 2503.23076v1",
+      "doi": "10.48550/arXiv.2503.23076",
+      "url": "https://arxiv.org/pdf/2503.23076v1",
+      "bytes": 2829870,
+      "sha256": "4a94d9e2a209d036c9278352524c901c712afbec372349e45e72f450e9bd4f0a",
+      "license_evidence": "Exact arXiv 2503.23076v1 abstract CC BY 4.0. Paper figures and captions inspected; no separate third-party credits. Reference is an internal gem5-based cycle-level trace-driven simulator, not measured actual hardware.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
 }

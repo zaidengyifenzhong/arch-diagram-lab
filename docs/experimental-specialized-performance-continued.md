@@ -951,3 +951,79 @@
 **数据 → 画法：** 跨环境计数图用共同单位或清楚标 K；保留类别映射、舍入规则及样本标签，避免一张图同色就自动建立等价。
 
 </details>
+
+<a id="concorde-f1"></a>
+## 原图卡：Concorde F1：资源吞吐上界时序与特征分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两个程序 A/B 的各资源 IPC 上界及参考 IPC 随指令 ID、下排 CDF 与绿色 IPC 参考线](../experimental/assets/arxiv-2025-concorde-F1.png)](../experimental/assets/arxiv-2025-concorde-F1.png)
+
+**F1，物理 p3，arXiv 2503.23076v1，样本外作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-concorde.md#concorde-f1) · [原文](https://arxiv.org/pdf/2503.23076v1#page=3)。
+
+**先看图：** 上排的最低上界能否在每个窗口精确给出实际 IPC？下排CDF能否找回资源同时出现瓶颈的窗口？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2/F1：每次独立分析 ROB、load queue、最大 I-cache fills、decode width 的吞吐限制，上排以400条指令为窗口，与参考模拟器 IPC 对照。程序 A 先受 I-cache fills 限制，后接近较小的多个上界；程序 B 主要接近 ROB/load queue，上界并非严格给出最终 IPC。下排把上界序列转换为分布，绿色虚线标 IPC，CDF可表达分位特征，但丢失联合时间行为。不是实机轨迹或跨资源精确因果分解。
+
+**数据 → 画法：** 先画同窗口对齐时序说明约束，再用 CDF 展示模型输入如何压缩；明确时序变分布丢失的内容，参考值来源与模型上界区别。
+
+</details>
+
+<a id="concorde-f4"></a>
+## 原图卡：Concorde F4：测试区域与最近训练区域的指令重叠
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![29个程序按P、C、O、S组的平均训练/测试指令交叠百分比](../experimental/assets/arxiv-2025-concorde-F4.png)](../experimental/assets/arxiv-2025-concorde-F4.png)
+
+**F4，物理 p7，arXiv 2503.23076v1，样本外作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-concorde.md#concorde-f4) · [原文](https://arxiv.org/pdf/2503.23076v1#page=7)。
+
+**先看图：** 纵轴16.86%的平均 overlap 是否意味着测试数据有16.86%来自训练集合？几乎看不到柱子的程序是完全未见程序吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4/F4：样本是独立抽取的微架构参数组合与100k指令区域，789024训练、48472测试。逐个测试区域找与之指令重叠最多的训练区域，然后按程序汇总重叠百分比；正文平均16.86%，多数程序低于10%。同程序区域可重叠，不等于样本泄漏16.86%或完全未见程序。微架构组合未见与程序区域未见是独立概念；F14另检验未见程序。
+
+**数据 → 画法：** 用分组条或柱呈现数据分割诊断，注明最近邻定义、覆盖单位及聚合层次；避免用单一总体重叠掩盖程序间差异。
+
+</details>
+
+<a id="concorde-f5"></a>
+## 原图卡：Concorde F5：参考CPI与预测误差的散点及边缘CDF
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![参考CPI对相对误差双对数散点，上方参考CPI CDF、左侧误差CDF](../experimental/assets/arxiv-2025-concorde-F5.png)](../experimental/assets/arxiv-2025-concorde-F5.png)
+
+**F5，物理 p8，arXiv 2503.23076v1，样本外作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-concorde.md#concorde-f5) · [原文](https://arxiv.org/pdf/2503.23076v1#page=8)。
+
+**先看图：** 点云中的高CPI区域点少是否意味着预测对慢程序一定更可靠？左侧CDF为什么刻度相反？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1/F5：每点是未见测试样本（微架构参数与100k指令区域的配对），横轴参考 gem5-based 模拟器 CPI，纵轴 Eq.(7)相对绝对误差百分比，均为对数轴。上侧累计参考CPI分布，左侧横轴由高到低的CDF以匹配共同纵轴误差，不能把轴反向误读成负概率。正文报告平均相对误差2.03%、2.51%样本误差超过10%，这些是测试集合统计，不是最坏值或真实硬件误差。
+
+**数据 → 画法：** 散点配边缘CDF能同时表达条件分布、样本密度和误差尾；明确对数轴、反向轴、参考值、样本单位和真正的统计量。
+
+</details>
+
+<a id="concorde-f6"></a>
+## 原图卡：Concorde F6：逐工作负载平均误差与90分位数
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![29个程序分组，深蓝平均值、浅蓝90th percentile 重叠柱](../experimental/assets/arxiv-2025-concorde-F6.png)](../experimental/assets/arxiv-2025-concorde-F6.png)
+
+**F6，物理 p8，arXiv 2503.23076v1，样本外作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-concorde.md#concorde-f6) · [原文](https://arxiv.org/pdf/2503.23076v1#page=8)。
+
+**先看图：** 浅蓝段是不是平均误差之上额外叠加的90分位误差？可以把 F4 与 F6 按柱的位置直接对应吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1/F6：深色柱表示平均误差、浅色柱表示同一误差分布的90分位点，都是自零计数，并非可加指标。正文逐程序平均误差至多4.2%、P90至多8.9%；F4和F6的程序顺序不同，需按程序ID对应。作者指出 S4/S6 的平均误差低于1%而训练/测试区域重叠低于3.5%，支持在分布内区域泛化，但并未证明所有未见程序、硬件的泛化。
+
+**数据 → 画法：** 均值与尾分位对照应使用共同基线、清楚图例，避免视觉上看成堆叠总量；跨图排序保持一致或用共同ID对齐。
+
+</details>

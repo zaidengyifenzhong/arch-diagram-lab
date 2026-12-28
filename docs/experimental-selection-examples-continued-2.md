@@ -140,3 +140,7 @@
 | gem5-RISC-V-H F5：虚拟化执行指令数双柱与差异 | 用与时间图相同 workload 顺序连接两类实验；指令数与耗时有不同分母，独立标出单位与差异定义，不把总体相关性当作因果分解。 | [gem5-RISC-V-H F5](experimental-specialized-performance-continued.md#gem5-risc-v-h-f5) |
 | gem5-RISC-V-H F6：native 异常按特权等级分组计数 | 不同环境的类别分组柱最好固定排序与含义；跨图类别、色语义、计数单位显式一致或明确说明差异。 | [gem5-RISC-V-H F6](experimental-specialized-performance-continued.md#gem5-risc-v-h-f6) |
 | gem5-RISC-V-H F7：guest 异常等级分布与千计数 | 跨环境计数图用共同单位或清楚标 K；保留类别映射、舍入规则及样本标签，避免一张图同色就自动建立等价。 | [gem5-RISC-V-H F7](experimental-specialized-performance-continued.md#gem5-risc-v-h-f7) |
+| Concorde F1：资源吞吐上界时序与特征分布 | 先画同窗口对齐时序说明约束，再用 CDF 展示模型输入如何压缩；明确时序变分布丢失的内容，参考值来源与模型上界区别。 | [Concorde F1](experimental-specialized-performance-continued.md#concorde-f1) |
+| Concorde F4：测试区域与最近训练区域的指令重叠 | 用分组条或柱呈现数据分割诊断，注明最近邻定义、覆盖单位及聚合层次；避免用单一总体重叠掩盖程序间差异。 | [Concorde F4](experimental-specialized-performance-continued.md#concorde-f4) |
+| Concorde F5：参考CPI与预测误差的散点及边缘CDF | 散点配边缘CDF能同时表达条件分布、样本密度和误差尾；明确对数轴、反向轴、参考值、样本单位和真正的统计量。 | [Concorde F5](experimental-specialized-performance-continued.md#concorde-f5) |
+| Concorde F6：逐工作负载平均误差与90分位数 | 均值与尾分位对照应使用共同基线、清楚图例，避免视觉上看成堆叠总量；跨图排序保持一致或用共同ID对齐。 | [Concorde F6](experimental-specialized-performance-continued.md#concorde-f6) |
