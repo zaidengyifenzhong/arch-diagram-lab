@@ -188,3 +188,7 @@
 | CXL-NIC F13：四种packet buffer布局与分位数 | 布局对照采用图示编号与实验相同，注明固定descriptor位置和协议策略；归一化比例画1参考线，非零起点需明示，不用柱长作比率。 | [CXL-NIC F13](experimental-network-interconnect.md#cxl-nic-f13) |
 | CXL-NIC F14：联合优化布局与CC-NIC对照 | 机制图、受控布局实验与完整优化对照分开；正文写明复现基线的实现条件、统计量及联合改动，避免把综合结果误作消融。 | [CXL-NIC F14](experimental-network-interconnect.md#cxl-nic-f14) |
 | CXL-NIC F15：KVS读写混合与median/p99对照 | 多级分类必须在图中标完整工作负载及分布（月牙式括号或分面标题），为每组分别展示median和p99；如果图中省了变量名，读者应回正文核对，不靠颜色猜。 | [CXL-NIC F15](experimental-network-interconnect.md#cxl-nic-f15) |
+| Loaded Dice F1：防护性能随工作负载内存强度变化 | 分组柱同时标载荷样本数和统一参考值；截断轴显式标出，不按可见柱高度计算百分比。 | [LoadedDice F1](experimental-memory-arbitration.md#loadeddice-f1) |
+| Loaded Dice F2：内存接口速率与PRAC相对性能 | 参数改变基准本身时明示“各自基准”；同图不能直接排出绝对速率优劣。另给绝对值或校准证据，注明仿真器之间的对照性质。 | [LoadedDice F2](experimental-memory-arbitration.md#loadeddice-f2) |
+| Loaded Dice F7：逐工作负载性能与全样本几何均值 | 逐项柱与汇总值同图时用分隔线、聚合名称和样本数；基准、轴截断及不同配置选择要明确，不把平均值替代最坏样本。 | [LoadedDice F7](experimental-memory-arbitration.md#loadeddice-f7) |
+| Loaded Dice F8：按刷新区间计数的防护操作频率 | 与总性能图配套画机制活动量时保持样本顺序、方法颜色与目标条件，分别标数量单位及平均类型；活动较少不等于性能更优或防护更充分。 | [LoadedDice F8](experimental-memory-arbitration.md#loadeddice-f8) |

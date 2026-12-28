@@ -288,3 +288,79 @@
 **数据 → 画法：** 把不同负载生成规则放成独立实验，并用配对方法比较单一功能变体；面板题注明条件，避免把不同样本总体的差异视为消融。
 
 </details>
+
+<a id="loadeddice-f1"></a>
+## 原图卡：Loaded Dice F1：防护性能随工作负载内存强度变化
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![High17、Medium21、Low19、All57组，MINT和PRAC三种目标阈值性能柱](../experimental/assets/isca-2026-loadeddice-F1.png)](../experimental/assets/isca-2026-loadeddice-F1.png)
+
+**F1，物理 p1，ISCA 2026, exact arXiv:2605.17358v1 (17 May 2026), 17-page preprint; not asserted identical to publisher edition，固定100篇样本；arXiv精确作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-loadeddice.md#loadeddice-f1) · [原文](https://arxiv.org/pdf/2605.17358v1#page=1)。
+
+**先看图：** All(57)应对三组柱取简单平均吗？为什么0.7处有红圈并非性能变成0.7以下？
+
+<details><summary>核对答案与选图建议</summary>
+
+§II-E、§V及F1：按每千指令行缓冲未命中数RBMPKI分High≥10、Medium[1,10)、Low[0,1)，共57个工作负载。评价是Ramulator2周期级DRAM模拟与内部OoO核，对非安全DDR5基准归一化weighted speedup；图纵轴从0.7开始且红圈提醒截断，1为参考线。高内存强度PRAC平均慢21.8%，MINT在较高阈值时慢1.4%，较低阈值时慢17.5%（作者图注）。All是全样本统计，不能把三组等权平均，还需核对聚合方式（本图未显式标均值类型）。防护性能成本不是单独安全有效性或真实芯片测量。
+
+**数据 → 画法：** 分组柱同时标载荷样本数和统一参考值；截断轴显式标出，不按可见柱高度计算百分比。
+
+</details>
+
+<a id="loadeddice-f2"></a>
+## 原图卡：Loaded Dice F2：内存接口速率与PRAC相对性能
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四种DDR5速率3200/4800/6400/8000 MT/s的分组柱](../experimental/assets/isca-2026-loadeddice-F2.png)](../experimental/assets/isca-2026-loadeddice-F2.png)
+
+**F2，物理 p3，ISCA 2026, exact arXiv:2605.17358v1 (17 May 2026), 17-page preprint; not asserted identical to publisher edition，固定100篇样本；arXiv精确作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-loadeddice.md#loadeddice-f2) · [原文](https://arxiv.org/pdf/2605.17358v1#page=3)。
+
+**先看图：** 8000 MT/s时归一化值较低，是否说明8000 MT/s内存绝对性能低于3200 MT/s？
+
+<details><summary>核对答案与选图建议</summary>
+
+§II-E/F2：随DDR5接口速率升高，作者报告PRAC相对于对应基准的平均性能损失由2.2%增至14%，与计数更新引入的DRAM时序开销在更高数据率下更突出相符。相对值不表示绝对吞吐较低，因各接口速率的非安全基准性能不同。§V脚注4用ChampSim–Ramulator2联合模拟对照内部OoO核心模型的F2实验，3200–8000 MT/s性能相差1.2%之内，趋势一致；这不是实机校准。保留0.7截断标记。
+
+**数据 → 画法：** 参数改变基准本身时明示“各自基准”；同图不能直接排出绝对速率优劣。另给绝对值或校准证据，注明仿真器之间的对照性质。
+
+</details>
+
+<a id="loadeddice-f7"></a>
+## 原图卡：Loaded Dice F7：逐工作负载性能与全样本几何均值
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左高内存强度17个工作负载，右六类及All57的GMEAN，防护方法分组](../experimental/assets/isca-2026-loadeddice-F7.png)](../experimental/assets/isca-2026-loadeddice-F7.png)
+
+**F7，物理 p9，ISCA 2026, exact arXiv:2605.17358v1 (17 May 2026), 17-page preprint; not asserted identical to publisher edition，固定100篇样本；arXiv精确作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-loadeddice.md#loadeddice-f7) · [原文](https://arxiv.org/pdf/2605.17358v1#page=9)。
+
+**先看图：** 红虚线左右柱属于同一个样本集合吗？PRAC图例合并三种阈值是三根柱的简单均值吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§V、VI-A/F7：Ramulator2模拟8核同质mix，每核250M指令（总2B）；weighted speedup相对非安全DDR5基准。左17个RBMPKI≥10的单独工作负载，右57个工作负载按来源（SPEC2006/17、TPC、Hadoop、MediaBench、YCSB）与全体计算GMEAN，不能从左侧17个重算右侧All57。PRAC以单柱展示三种阈值的性能近似一致，非三次独立误差样本。作者报PrISM在≥500阈值下慢不足1%，250时平均1.5%；这既不是安全指标也不是对所有工作负载的保证。0.6为截断轴起点。
+
+**数据 → 画法：** 逐项柱与汇总值同图时用分隔线、聚合名称和样本数；基准、轴截断及不同配置选择要明确，不把平均值替代最坏样本。
+
+</details>
+
+<a id="loadeddice-f8"></a>
+## 原图卡：Loaded Dice F8：按刷新区间计数的防护操作频率
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![与F7同工作负载排列、RFMs per tREFI per Channel，右侧AMEAN](../experimental/assets/isca-2026-loadeddice-F8.png)](../experimental/assets/isca-2026-loadeddice-F8.png)
+
+**F8，物理 p9，ISCA 2026, exact arXiv:2605.17358v1 (17 May 2026), 17-page preprint; not asserted identical to publisher edition，固定100篇样本；arXiv精确作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-isca-2026-loadeddice.md#loadeddice-f8) · [原文](https://arxiv.org/pdf/2605.17358v1#page=9)。
+
+**先看图：** 为什么F7右边GMEAN而F8右边AMEAN？低RFM数能否直接推出低防护性能损失？
+
+<details><summary>核对答案与选图建议</summary>
+
+§VI-A/F8：纵轴是每通道每tREFI内的RFM次数，不是速度、百分比或每个请求的延迟。F8按计数频率计算AMEAN，F7是归一化性能GMEAN；两图沿同工作负载顺序对读。作者报PrISM在目标500时约0.03、250时约0.45次/tREFI，MINT在1000约0.2而250时4；PRAC计数很低却有计数器更新引入的时序开销。RFM频次可以解释部分性能趋势，不能唯一归因或当成防护强度、安全概率。
+
+**数据 → 画法：** 与总性能图配套画机制活动量时保持样本顺序、方法颜色与目标条件，分别标数量单位及平均类型；活动较少不等于性能更优或防护更充分。
+
+</details>

@@ -10,6 +10,8 @@
 
 版本许可依据：[来源](https://arxiv.org/abs/2605.17358v1)。源PDF SHA256：`b745ae38266961dad2a34a3bc191a9a4ae46480d9928817d7f1feb055ee6e712`。PDF不随库分发。
 
+**同源实验轨：** [F1 防护性能与工作负载](../../docs/experimental-memory-arbitration.md#loadeddice-f1) · [F2 DDR5 接口速率](../../docs/experimental-memory-arbitration.md#loadeddice-f2) · [F7 完整性能比较](../../docs/experimental-memory-arbitration.md#loadeddice-f7) · [F8 RFM频率](../../docs/experimental-memory-arbitration.md#loadeddice-f8)。F9/F10 待整理；F5/F6 是分析安全边界，本批不归入性能实验。
+
 ## 图号导航
 
 [F3](#f3) · [F4](#f4)

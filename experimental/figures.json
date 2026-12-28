@@ -22485,6 +22485,82 @@
       "license": "CC-BY-NC-SA-4.0",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "review": "§7.2/F15：100% GET（read-only）、50% GET/50% PUT（write-intensive），分别使用Zipfian和uniform访问分布。图内没给两大组分布名称，正文说Zipfian read-only相对SNIC median低18%、p99低39%，转换uniform使CXL-NIC两种工作负载median平均增20%；据此与柱值对照，右半更符合Zipfian、左半更符合uniform，这是结合正文的推断，不是图内显式标签。该图以KVS请求为单位，F14是网络包往返。不应把两者延迟差当成纯网络开销；本文也未给本图每组绝对采样次数。"
+    },
+    {
+      "id": "isca-2026-loadeddice-f1",
+      "source_id": "isca-2026-loadeddice",
+      "figure": "F1",
+      "physical_page": 1,
+      "asset": "assets/isca-2026-loadeddice-F1.png",
+      "sha256": "c613acdf0bb517d184b3435ca6328216b66777906824f44263075985f3fa8777",
+      "width": 1380,
+      "height": 684,
+      "crop_box_pdf_points": [
+        320,
+        545,
+        550,
+        659
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§II-E、§V及F1：按每千指令行缓冲未命中数RBMPKI分High≥10、Medium[1,10)、Low[0,1)，共57个工作负载。评价是Ramulator2周期级DRAM模拟与内部OoO核，对非安全DDR5基准归一化weighted speedup；图纵轴从0.7开始且红圈提醒截断，1为参考线。高内存强度PRAC平均慢21.8%，MINT在较高阈值时慢1.4%，较低阈值时慢17.5%（作者图注）。All是全样本统计，不能把三组等权平均，还需核对聚合方式（本图未显式标均值类型）。防护性能成本不是单独安全有效性或真实芯片测量。"
+    },
+    {
+      "id": "isca-2026-loadeddice-f2",
+      "source_id": "isca-2026-loadeddice",
+      "figure": "F2",
+      "physical_page": 3,
+      "asset": "assets/isca-2026-loadeddice-F2.png",
+      "sha256": "52a39bb189a9c65b1c6a339f0fbfe8de580820fc7ff6897e13f4cb525ba91da5",
+      "width": 1380,
+      "height": 648,
+      "crop_box_pdf_points": [
+        320,
+        405,
+        550,
+        513
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§II-E/F2：随DDR5接口速率升高，作者报告PRAC相对于对应基准的平均性能损失由2.2%增至14%，与计数更新引入的DRAM时序开销在更高数据率下更突出相符。相对值不表示绝对吞吐较低，因各接口速率的非安全基准性能不同。§V脚注4用ChampSim–Ramulator2联合模拟对照内部OoO核心模型的F2实验，3200–8000 MT/s性能相差1.2%之内，趋势一致；这不是实机校准。保留0.7截断标记。"
+    },
+    {
+      "id": "isca-2026-loadeddice-f7",
+      "source_id": "isca-2026-loadeddice",
+      "figure": "F7",
+      "physical_page": 9,
+      "asset": "assets/isca-2026-loadeddice-F7.png",
+      "sha256": "c22fce62cea56c23fd6ad3a788cf6ba39a97a3fc91cccedead185c10fcc9b9c3",
+      "width": 3126,
+      "height": 1110,
+      "crop_box_pdf_points": [
+        45,
+        38,
+        566,
+        223
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§V、VI-A/F7：Ramulator2模拟8核同质mix，每核250M指令（总2B）；weighted speedup相对非安全DDR5基准。左17个RBMPKI≥10的单独工作负载，右57个工作负载按来源（SPEC2006/17、TPC、Hadoop、MediaBench、YCSB）与全体计算GMEAN，不能从左侧17个重算右侧All57。PRAC以单柱展示三种阈值的性能近似一致，非三次独立误差样本。作者报PrISM在≥500阈值下慢不足1%，250时平均1.5%；这既不是安全指标也不是对所有工作负载的保证。0.6为截断轴起点。"
+    },
+    {
+      "id": "isca-2026-loadeddice-f8",
+      "source_id": "isca-2026-loadeddice",
+      "figure": "F8",
+      "physical_page": 9,
+      "asset": "assets/isca-2026-loadeddice-F8.png",
+      "sha256": "b2ad0c2d5c8f49511831f8c4908a8f6e980ab60aa99fb743f165a5fa5383ecb9",
+      "width": 3126,
+      "height": 1026,
+      "crop_box_pdf_points": [
+        45,
+        272,
+        566,
+        443
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§VI-A/F8：纵轴是每通道每tREFI内的RFM次数，不是速度、百分比或每个请求的延迟。F8按计数频率计算AMEAN，F7是归一化性能GMEAN；两图沿同工作负载顺序对读。作者报PrISM在目标500时约0.03、250时约0.45次/tREFI，MINT在1000约0.2而250时4；PRAC计数很低却有计数器更新引入的时序开销。RFM频次可以解释部分性能趋势，不能唯一归因或当成防护强度、安全概率。"
     }
   ],
   "sources": {
@@ -26138,6 +26214,25 @@
       "license_evidence_page": 1,
       "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "adaptation_license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    "isca-2026-loadeddice": {
+      "title": "Loaded Dice: Solving the Non-Selection Problem for Scalable Probabilistic RowHammer Defense",
+      "authors": [
+        "Jeonghyun Woo",
+        "Junsu Kim",
+        "Aamer Jaleel",
+        "Prashant J. Nair"
+      ],
+      "version": "ISCA 2026, exact arXiv:2605.17358v1 (17 May 2026), 17-page preprint; not asserted identical to publisher edition",
+      "doi": "10.48550/arXiv.2605.17358",
+      "url": "https://arxiv.org/pdf/2605.17358v1",
+      "bytes": 685912,
+      "sha256": "b745ae38266961dad2a34a3bc191a9a4ae46480d9928817d7f1feb055ee6e712",
+      "license_evidence": "Exact arXiv:2605.17358v1 abstract page href http://creativecommons.org/licenses/by/4.0/ (CC BY 4.0), exact PDF hash matches the existing two non-experimental gallery figures; F1/F2/F7/F8 complete plots/captions and corresponding text reviewed; no separate third-party attribution.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence_url": "https://arxiv.org/abs/2605.17358v1"
     }
   }
 }
