@@ -920,3 +920,72 @@ F1将页面历史、按页选择预测器、预测值归并排序与冷热放置
 **选图建议：** 统一页ID及冷热颜色连接历史矩阵和预测结果，强调筛选预测器与选择存储层的不同条件；额外标明控制路径不等于数据搬移路径，区分算法机制图和硬件抽象。
 
 </details>
+
+<a id="case-mlddr"></a>
+## 234. MLDD-Regulator：概率目标、读请求分布与系统反馈路径
+
+F1定义允许的退化，F2、F3依次将延迟直方图变成CDF及调控判据，F4才显示测量和控制路径。与PCC请求最坏延迟上界不同，本论文采用概率运行时间目标和可观测分布。
+
+### F1：程序运行时间的允许分布偏移示意
+
+[![蓝色隔离运行、红色争用、绿色允许退化目标的定性概率图](../gallery/assets/ecrts-2023-mlddr-F1-fc093575a839aa7d.png)](../gallery/papers/ecrts-2023-mlddr.md#f1)
+
+*样本外原图 · MLDD-Regulator · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2023-mlddr.md#f1) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=2)*
+
+**先看图：** 绿色分布为何不一定与蓝色重合？横轴是访存延迟还是整程序运行时间？
+
+<details><summary>核对答案与画法</summary>
+
+§1明确称F1是定性情境：蓝隔离、红争用、绿允许退化目标；横轴Runtime(ms)为整应用，不是逐请求延迟或实际测量证据。允许在隔离与争用之间设置目标执行时间Ē及越过目标的可接受概率α，从而给非实时任务保留资源。不能把示意柱高当实测概率或将目标分布当已实现的结果。
+
+**选图建议：** 动机图可以展示目标与两端条件，但必须标记示意；把理论目标与后文实测直方图分开。
+
+</details>
+
+### F2：离散读延迟PMF的分箱示意
+
+[![读请求延迟b宽度分箱及各箱概率，示意横轴时钟周期](../gallery/assets/ecrts-2023-mlddr-F2-0ba1b0e7c3db051f.png)](../gallery/papers/ecrts-2023-mlddr.md#f2)
+
+*样本外原图 · MLDD-Regulator · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2023-mlddr.md#f2) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=9)*
+
+**先看图：** 一根柱表示一次访存耗时还是落入延迟区间的请求比例？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1、F2：PMU累计各延迟bin内的读事务数，除以快照全部读事务数得到PMF，各柱是区间内概率，不表示时钟周期长短或请求速率。Eq.9将前k箱概率相加得到CDF；图中边界符号与正文不等号端点写法不一致，实际§6.1设置的是0–40、41–80等离散整周期箱，末箱281–2000更宽。F2不是实际观测直方图。
+
+**选图建议：** 直方条标示概率质量与区间边界，若末箱宽度不同则注明，不能把每单位周期概率密度与每箱概率混用。
+
+</details>
+
+### F3：参考CDF和合规条件阈值示意
+
+[![黑色参考CDF、红色离线阈值点、蓝合规与橙不合规阶梯曲线](../gallery/assets/ecrts-2023-mlddr-F3-f3b62391a38832fa.png)](../gallery/papers/ecrts-2023-mlddr.md#f3)
+
+*样本外原图 · MLDD-Regulator · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2023-mlddr.md#f3) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=9)*
+
+**先看图：** 为什么蓝线比参考线高不是更慢？只要平均延迟低就符合判据吗？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1/Eq.10：对每个bin k，观测CDF F(k)必须至少达到参考CDF在该箱上界的值；蓝线达标意味着更高比例读请求在阈值前完成，橙线任一k不足则暂停NRT核。红点可离线计算存成查表。不是平均延迟比较，逐请求随机变量到总运行时间的推导依赖§3独立同分布等假设；并非逐请求绝对最大延迟保证。
+
+**选图建议：** 将合规和不合规曲线画在同一参考CDF上，标出真正检查的离散点，好过只画平滑趋势或平均值箭头。
+
+</details>
+
+### F4：监测总线和软件控制的MPSoC架构
+
+[![OS/Hypervisor中的Regulator、1 RT与3 NRT核心、Interconnect、PMU、Memory Controller与DRAM之间的测量和控制](../gallery/assets/ecrts-2023-mlddr-F4-1d6c9edf60e26a9d.png)](../gallery/papers/ecrts-2023-mlddr.md#f4)
+
+*样本外原图 · MLDD-Regulator · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2023-mlddr.md#f4) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=9)*
+
+**先看图：** 哪条路径测RT核心请求，哪条路径暂停NRT核？PMU方框是否说明所有请求串行经过PMU？
+
+<details><summary>核对答案与画法</summary>
+
+§5/F4：黑色连接表示核心、互连、控制器和DRAM的访存关系；蓝色PMU读RT核发出的事务延迟分布，软件Regulator周期读取计数，红色控制路径暂停/恢复三个NRT核。§6 APM配置为监测核心与控制器间AXI通信并以AXI ID筛选，并不意味着PMU是每请求必经的数据处理级。实际Jailhouse-RT实现在ZCU102；缓存层在图中略去，§3假定私有或分区共享，不能由总览推出无缓存。
+
+**选图建议：** 在硬件抽象总览中用不同颜色与图例区分访存、测量和控制；将略去的缓存、采样时钟及真实实现条件写入图注。
+
+</details>

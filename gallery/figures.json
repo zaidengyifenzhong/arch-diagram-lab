@@ -17470,6 +17470,102 @@
       "alt_text": "历史epoch矩阵，Critical Page Selector分到LSTM/history两预测器，预测值汇聚、冷热分组与DRAM/NVM放置",
       "source_note": "§3/F1：横向历史N个调度epoch（两次放置决策之间），纵向M页；颜色代表访问冷热，选择器用过去误放置损失（写0.75、读0.25加权）及阈值区分预测成本值得投入的critical页与non-critical。前者使用按页LSTM（k=8相似页、历史长度20），后者轻量history；两支输出均为下一epoch访问预测，合并排序后按目标比例t分为hot/cold，决定保留或迁移至DRAM/NVM。关键性和冷热是两种不同判断；“adjacent”表示行为相似的邻居，不保证物理地址相邻。矩形大小与箭头不表示容量、带宽或实测迁移耗时；§3.4假设迁移与计算重叠、开销可忽略，需警惕迁移成本变化。",
       "paper_notice": "出版PDF物理p1明确CC BY 4.0，©五位作者。F1为作者调度机制图，没有第三方图署名。F2–F5为独立实验图。§4明确实际Xeon+DDR4用于Pintool trace采集，目标DRAM/NVM为轻量级仿真器模型；没有从F1推断真实NVM控制器部署。"
+    },
+    {
+      "id": "ecrts-2023-mlddr-F1-fc093575a839aa7d",
+      "asset": "assets/ecrts-2023-mlddr-F1-fc093575a839aa7d.png",
+      "paper_id": "ecrts-2023-mlddr",
+      "paper_short": "MLDD-Regulator",
+      "paper_title": "Memory Latency Distribution-Driven Regulation for Temporal Isolation in MPSoCs",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "程序运行时间的允许分布偏移示意",
+      "category": "非实验图",
+      "pdf_page": 2,
+      "width": 1188,
+      "height": 888,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=2",
+      "source_version": "ECRTS 2023, LIPIcs 262, article 4, exact 23-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Ahsan Saeed、Denis Hoornaert、Dakshina Dasari、Dirk Ziegenbein、Daniel Mueller-Gritschneder、Ulf Schlichtmann、Andreas Gerstlauer、Renato Mancuso. Memory Latency Distribution-Driven Regulation for Temporal Isolation in MPSoCs. ECRTS 2023, LIPIcs 262, article 4, exact 23-page publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2023.4. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "蓝色隔离运行、红色争用、绿色允许退化目标的定性概率图",
+      "source_note": "§1明确称F1是定性情境：蓝隔离、红争用、绿允许退化目标；横轴Runtime(ms)为整应用，不是逐请求延迟或实际测量证据。允许在隔离与争用之间设置目标执行时间Ē及越过目标的可接受概率α，从而给非实时任务保留资源。不能把示意柱高当实测概率或将目标分布当已实现的结果。",
+      "paper_notice": "出版PDF物理p1明确CC BY 4.0，©八位作者。F1为§1定性目标示意，F2–F3为数学抽象，F4是系统架构；不是实验结果。§6实际平台Xilinx ZCU102：四核Cortex-A53、1.2 GHz，私有L1、共享L2，Jailhouse-RT，APM 533.5 MHz；FPGA仅用于§7.2独立性假设验证。F5–F11为实验图，F8精确PDF渲染报告损坏颜色空间对象，暂仅[原文入口](https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=17)，不裁入图库、不修复或改绘。"
+    },
+    {
+      "id": "ecrts-2023-mlddr-F2-0ba1b0e7c3db051f",
+      "asset": "assets/ecrts-2023-mlddr-F2-0ba1b0e7c3db051f.png",
+      "paper_id": "ecrts-2023-mlddr",
+      "paper_short": "MLDD-Regulator",
+      "paper_title": "Memory Latency Distribution-Driven Regulation for Temporal Isolation in MPSoCs",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "离散读延迟PMF的分箱示意",
+      "category": "非实验图",
+      "pdf_page": 9,
+      "width": 1176,
+      "height": 780,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=9",
+      "source_version": "ECRTS 2023, LIPIcs 262, article 4, exact 23-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Ahsan Saeed、Denis Hoornaert、Dakshina Dasari、Dirk Ziegenbein、Daniel Mueller-Gritschneder、Ulf Schlichtmann、Andreas Gerstlauer、Renato Mancuso. Memory Latency Distribution-Driven Regulation for Temporal Isolation in MPSoCs. ECRTS 2023, LIPIcs 262, article 4, exact 23-page publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2023.4. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "读请求延迟b宽度分箱及各箱概率，示意横轴时钟周期",
+      "source_note": "§4.1、F2：PMU累计各延迟bin内的读事务数，除以快照全部读事务数得到PMF，各柱是区间内概率，不表示时钟周期长短或请求速率。Eq.9将前k箱概率相加得到CDF；图中边界符号与正文不等号端点写法不一致，实际§6.1设置的是0–40、41–80等离散整周期箱，末箱281–2000更宽。F2不是实际观测直方图。",
+      "paper_notice": "出版PDF物理p1明确CC BY 4.0，©八位作者。F1为§1定性目标示意，F2–F3为数学抽象，F4是系统架构；不是实验结果。§6实际平台Xilinx ZCU102：四核Cortex-A53、1.2 GHz，私有L1、共享L2，Jailhouse-RT，APM 533.5 MHz；FPGA仅用于§7.2独立性假设验证。F5–F11为实验图，F8精确PDF渲染报告损坏颜色空间对象，暂仅[原文入口](https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=17)，不裁入图库、不修复或改绘。"
+    },
+    {
+      "id": "ecrts-2023-mlddr-F3-f3b62391a38832fa",
+      "asset": "assets/ecrts-2023-mlddr-F3-f3b62391a38832fa.png",
+      "paper_id": "ecrts-2023-mlddr",
+      "paper_short": "MLDD-Regulator",
+      "paper_title": "Memory Latency Distribution-Driven Regulation for Temporal Isolation in MPSoCs",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "参考CDF和合规条件阈值示意",
+      "category": "非实验图",
+      "pdf_page": 9,
+      "width": 1116,
+      "height": 924,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=9",
+      "source_version": "ECRTS 2023, LIPIcs 262, article 4, exact 23-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Ahsan Saeed、Denis Hoornaert、Dakshina Dasari、Dirk Ziegenbein、Daniel Mueller-Gritschneder、Ulf Schlichtmann、Andreas Gerstlauer、Renato Mancuso. Memory Latency Distribution-Driven Regulation for Temporal Isolation in MPSoCs. ECRTS 2023, LIPIcs 262, article 4, exact 23-page publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2023.4. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "黑色参考CDF、红色离线阈值点、蓝合规与橙不合规阶梯曲线",
+      "source_note": "§4.1/Eq.10：对每个bin k，观测CDF F(k)必须至少达到参考CDF在该箱上界的值；蓝线达标意味着更高比例读请求在阈值前完成，橙线任一k不足则暂停NRT核。红点可离线计算存成查表。不是平均延迟比较，逐请求随机变量到总运行时间的推导依赖§3独立同分布等假设；并非逐请求绝对最大延迟保证。",
+      "paper_notice": "出版PDF物理p1明确CC BY 4.0，©八位作者。F1为§1定性目标示意，F2–F3为数学抽象，F4是系统架构；不是实验结果。§6实际平台Xilinx ZCU102：四核Cortex-A53、1.2 GHz，私有L1、共享L2，Jailhouse-RT，APM 533.5 MHz；FPGA仅用于§7.2独立性假设验证。F5–F11为实验图，F8精确PDF渲染报告损坏颜色空间对象，暂仅[原文入口](https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=17)，不裁入图库、不修复或改绘。"
+    },
+    {
+      "id": "ecrts-2023-mlddr-F4-1d6c9edf60e26a9d",
+      "asset": "assets/ecrts-2023-mlddr-F4-1d6c9edf60e26a9d.png",
+      "paper_id": "ecrts-2023-mlddr",
+      "paper_short": "MLDD-Regulator",
+      "paper_title": "Memory Latency Distribution-Driven Regulation for Temporal Isolation in MPSoCs",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "监测总线和软件控制的MPSoC架构",
+      "category": "非实验图",
+      "pdf_page": 9,
+      "width": 1092,
+      "height": 924,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=9",
+      "source_version": "ECRTS 2023, LIPIcs 262, article 4, exact 23-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Ahsan Saeed、Denis Hoornaert、Dakshina Dasari、Dirk Ziegenbein、Daniel Mueller-Gritschneder、Ulf Schlichtmann、Andreas Gerstlauer、Renato Mancuso. Memory Latency Distribution-Driven Regulation for Temporal Isolation in MPSoCs. ECRTS 2023, LIPIcs 262, article 4, exact 23-page publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2023.4. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "OS/Hypervisor中的Regulator、1 RT与3 NRT核心、Interconnect、PMU、Memory Controller与DRAM之间的测量和控制",
+      "source_note": "§5/F4：黑色连接表示核心、互连、控制器和DRAM的访存关系；蓝色PMU读RT核发出的事务延迟分布，软件Regulator周期读取计数，红色控制路径暂停/恢复三个NRT核。§6 APM配置为监测核心与控制器间AXI通信并以AXI ID筛选，并不意味着PMU是每请求必经的数据处理级。实际Jailhouse-RT实现在ZCU102；缓存层在图中略去，§3假定私有或分区共享，不能由总览推出无缓存。",
+      "paper_notice": "出版PDF物理p1明确CC BY 4.0，©八位作者。F1为§1定性目标示意，F2–F3为数学抽象，F4是系统架构；不是实验结果。§6实际平台Xilinx ZCU102：四核Cortex-A53、1.2 GHz，私有L1、共享L2，Jailhouse-RT，APM 533.5 MHz；FPGA仅用于§7.2独立性假设验证。F5–F11为实验图，F8精确PDF渲染报告损坏颜色空间对象，暂仅[原文入口](https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=17)，不裁入图库、不修复或改绘。"
     }
   ],
   "paper_objects": [
@@ -18507,6 +18603,11 @@
       "paper_id": "parma-ditam-2023-adjacent-lstm",
       "object_group": "缓存、地址转换与DRAM系统",
       "specific_object": "异构DRAM/NVM页面放置与冷热预测"
+    },
+    {
+      "paper_id": "ecrts-2023-mlddr",
+      "object_group": "缓存、地址转换与DRAM系统",
+      "specific_object": "MPSoC访存延迟分布与实时任务隔离"
     }
   ],
   "reading_guides": [
@@ -25857,7 +25958,45 @@
           "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.7/OASIcs.PARMA-DITAM.2023.7.pdf#page=4"
         }
       ]
+    },
+    {
+      "paper_id": "ecrts-2023-mlddr",
+      "primary_object": "缓存、地址转换与DRAM系统",
+      "specific_object": "MPSoC访存延迟分布与实时任务隔离",
+      "conditional_design_advice": "概率式调控架构图必须分清单次事务、整段程序、测量与控制；从CDF比较到整任务概率约束需明确独立同分布等假设和采样粒度。若只是画静态目标硬件，不应把数学示意画成实际测量曲线。",
+      "this_paper_figure_sequence": "F1程序运行时间目标 → F2读请求延迟PMF → F3按bin累积CDF与触发门限 → F4 PMU采样、NRT核启停 → F5验证假设，F6/F7延迟分箱，F8/F9目标运行时间分布，F10参考CDF，F11读延迟与调控占比。",
+      "source_ambiguity_or_scope": "出版PDF物理p1明确CC BY 4.0，©八位作者。F1为§1定性目标示意，F2–F3为数学抽象，F4是系统架构；不是实验结果。§6实际平台Xilinx ZCU102：四核Cortex-A53、1.2 GHz，私有L1、共享L2，Jailhouse-RT，APM 533.5 MHz；FPGA仅用于§7.2独立性假设验证。F5–F11为实验图，F8精确PDF渲染报告损坏颜色空间对象，暂仅[原文入口](https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=17)，不裁入图库、不修复或改绘。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            2
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=2"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            9
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=9"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            9
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=9"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            9
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=9"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录207篇论文的754个非实验图示条目（751个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa、LAMINA、BWMA、GRROF、DUEPCO、PCC、Adjacent LSTM 共161篇／522条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录208篇论文的758个非实验图示条目（755个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa、LAMINA、BWMA、GRROF、DUEPCO、PCC、Adjacent LSTM、MLDD-Regulator 共162篇／526条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
