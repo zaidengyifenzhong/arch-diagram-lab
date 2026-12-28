@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**177篇 / 660个非实验图示条目（657个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**178篇 / 661个非实验图示条目（658个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -937,3 +937,8 @@ EDA工具与电路设计表示 · 物理反馈驱动的芯片宏单元布局生�
 机器学习训练与推理系统 · 分析型代理训练集群角色与推理引擎前缀缓存机制 · 2张
 
 [![driver与node agent/pool holder、policy服务器、trainer、measure pool、CPU worker seats，蓝虚框借入节点](assets/arxiv-2026-lmsysdojo-F19-5864994bc15c67a6.png)](papers/arxiv-2026-lmsysdojo.md#f19)
+
+## [PortBench](papers/arxiv-2026-portbench.md)
+程序与网络分析、测试、追踪工具 · CPU至GPU代码迁移正确性与效率评测工具 · 1张
+
+[![CPU sandbox公开任务与agent，main.cu边界，H100 verifier隐藏任务、compile、hidden checks、paired timing及三类结果](assets/arxiv-2026-portbench-F1-82348ae4c091c64e.png)](papers/arxiv-2026-portbench.md#f1)

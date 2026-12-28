@@ -110,3 +110,7 @@
 | LMSysDojo F27：证据来源权重、准确性、排序和失败的六联诊断 | 诊断组合图把覆盖、权重、精度、排序、失败、结果区分开；即使误差棒为95%区间，也应标明聚类及统计单位限制。 | [LMSysDojo F27](experimental-inference-serving-continued-2.md#lmsysdojo-f27) |
 | LMSysDojo F28：有反馈重试的选择增益与原候选池均值 | 有过滤和重试的系统实验图要拆开原池质量、选择策略和重试产生的新候选，写清空集合回退与额外预算。 | [LMSysDojo F28](experimental-inference-serving-continued-2.md#lmsysdojo-f28) |
 | LMSysDojo F29：分割下的检查通过/停止分布及筛选均值 | 过滤器评估用通过/停止分布、比例、阈值达标率和不筛选对照；检查接受集合的选择收益应与重试后性能分开。 | [LMSysDojo F29](experimental-inference-serving-continued-2.md#lmsysdojo-f29) |
+| PortBench F2：正确率与速度带的全任务100%堆叠 | 用全任务100%堆叠同时展示失败、正确但慢和多级加速；列出分母、阈值开闭与基线，不只在成功子集中排名。 | [PortBench F2](experimental-specialized-performance-continued.md#portbench-f2) |
+| PortBench F3：生成API等价成本和reward的Pareto前沿 | 多目标选择图用实心/空心区分非支配点与被支配点，写清共同任务队列、价格构成和可达点，别连接成可插值性能曲线。 | [PortBench F3](experimental-specialized-performance-continued.md#portbench-f3) |
+| PortBench F4：16类别正确率和十倍速度覆盖率的双热图 | 比较两个成功标准的矩阵时维持相同的行列与色域，列出类别n，若小类百分比跳变，补计数或注明权重。 | [PortBench F4](experimental-specialized-performance-continued.md#portbench-f4) |
+| PortBench F5：生成时间与API等价成本改变前沿成员 | 相同reward纵轴、独立资源横轴并列可见前沿成员改变；必须标明各队列大小、资源排除项与对数标度，区间单位不可混用。 | [PortBench F5](experimental-specialized-performance-continued.md#portbench-f5) |

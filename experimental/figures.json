@@ -20994,6 +20994,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "附录B.2/D.4/F29：dev30、pre/post35各含10次原始候选；三种检查分别划分原分析而非重试后的最终结果。post双检查停止52%、通过48%，标注1.14×/1.29×为各组的交付E2E增益摘要；达到1.3×的份额17%/44%，仍有停止者很快也有通过者不快，停止率非准确率。右图为K候选均匀取通过集合的预期专家归一化增益，无通过则退回全部；K1和无检查相同，K10 post双检查67.3%，不等于F28含反馈重试的82.7%。"
+    },
+    {
+      "id": "arxiv-2026-portbench-f2",
+      "source_id": "arxiv-2026-portbench",
+      "figure": "F2",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-portbench-F2.png",
+      "sha256": "5b544838ef13b498fa2ec9c99c8c71522bbba88d24a1e64da4c19bc5483caf34",
+      "width": 1446,
+      "height": 1038,
+      "crop_box_pdf_points": [
+        304,
+        65,
+        545,
+        238
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2/5.1/5.2/F2与表1：每配置258计划任务，灰为失败/未解决；有效port R为8轮direct GPU reference / agent time几何均值。Astra P96.5%、F10=38.4%；Opus P95.3%、F10=51.9%（134/258），有效246，其中112未超10×、22超100×。阈值严格R>p，非CPU加速；失败保留全任务分母，R≤1也可能正确。Reward是逐轮截断log10比再平均，不同于R及速度带。"
+    },
+    {
+      "id": "arxiv-2026-portbench-f3",
+      "source_id": "arxiv-2026-portbench",
+      "figure": "F3",
+      "physical_page": 6,
+      "asset": "assets/arxiv-2026-portbench-F3.png",
+      "sha256": "7af1cfb45c9921101a4b2a8a3b2bc8ede073ef1f112325cb0f1d61f7cb064281",
+      "width": 1446,
+      "height": 1026,
+      "crop_box_pdf_points": [
+        304,
+        238,
+        545,
+        409
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2/4.3/5.4与F3：254个全配置都有成本记录的共同任务子集，横轴保留attempt的API-equivalent成本（货币对数），非实际账单；Astra/Kimi为公开费率估算，其余记录等价用量。纵轴整队列平均score，正确逐轮clip(log10R,0,4)，失败0，因此10^mean score不是几何平均speedup。Opus均约$6.27、1.091，Astra约$2.97、0.898；Kimi被Luna支配，虚线连接实际非支配点而非可插值配置。95%共享任务bootstrap区间反映固定轨迹任务构成，非新运行波动。"
+    },
+    {
+      "id": "arxiv-2026-portbench-f4",
+      "source_id": "arxiv-2026-portbench",
+      "figure": "F4",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-portbench-F4.png",
+      "sha256": "1660075133634c2f21f77cfeba9a2b9cb2cae902e2459693e830587e1acfecec",
+      "width": 2952,
+      "height": 1416,
+      "crop_box_pdf_points": [
+        53,
+        64,
+        545,
+        300
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.3/5.5/F4：同一16类别映射每任务一次，类别大小5–32，左正确百分比，右有效且R>10相对直接GPU参考，全类任务分母包含失败。Opus在Simulation & finance 13项正确100%、F10约23%（3/13），Chemistry 7项100%、86%（6/7）。颜色共用0–100%，百分数舍入；按类别等权与按258任务等权不同，也不能借类别名称宣称独立算法族。"
+    },
+    {
+      "id": "arxiv-2026-portbench-f5",
+      "source_id": "arxiv-2026-portbench",
+      "figure": "F5",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-portbench-F5.png",
+      "sha256": "230d0320b39460fbf545f153f6b2e1de339147003a7a365a4f900de2c08af771",
+      "width": 2952,
+      "height": 978,
+      "crop_box_pdf_points": [
+        53,
+        240,
+        545,
+        403
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录C/F5与§5.4：左保留attempt生成wall time，258任务；右共同成本任务254，API-equivalent费用对数轴。Haiku约21.2分钟且低于Sonnet reward，而Sonnet约12.1分钟，因此时间被支配；费用$0.347相对Sonnet $0.89较低，在成本前沿。不同caps与scaffold，关联非增加计算的因果收益。95%区间用10,000共享任务bootstrap；时间和成本分别抽样，不是重复独立agent runs或校正的显著性。"
     }
   ],
   "sources": {
@@ -24346,6 +24422,24 @@
       "bytes": 10995080,
       "sha256": "9243bacf162a71456645f070c1a7ebd0255ddc3d0fe89dd3582b19f478bc4762",
       "license_evidence": "Exact arXiv 2612.31405v1 abstract declares CC BY 4.0. F3/F5/F7–F16/F20–F29 author plots and captions inspected; no separate third-party attribution or license exception identified. F1/F2/F4/F6 contain brand logos, screenshots or unverified icon artwork; link-only. F17 is pseudocode, link-only. F18 contains unverified icon artwork, link-only. F19/F30 are design-track originals. All 30 figures classified: 22 experimental originals, 2 design originals, 6 source-only.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-portbench": {
+      "title": "PortBench: Measuring the Gap Between Correctness and Speed in CPU-to-GPU Code Generation",
+      "authors": [
+        "Mingzhe Du",
+        "Anh Tuan Luu",
+        "Dong Huang",
+        "See-Kiong Ng"
+      ],
+      "version": "arXiv 2612.31395v1",
+      "doi": "10.48550/arXiv.2612.31395",
+      "url": "https://arxiv.org/pdf/2612.31395v1",
+      "bytes": 357896,
+      "sha256": "6b88b98158329fd5a81ec6c5a08c5a8f4c7a4d0108ac2f9cc3a4a8885e3a8b4c",
+      "license_evidence": "Exact arXiv 2612.31395v1 abstract page declares CC BY 4.0; all five figures and captions visually checked, no separate third-party artwork/attribution identified; model/scaffold names are textual labels.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

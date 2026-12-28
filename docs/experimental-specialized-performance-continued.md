@@ -381,3 +381,79 @@
 **数据 → 画法：** 用并列堆叠计数展示层次聚合的隐藏失败；标题写23/84不同分母和阈值，不能仅以任务均值代替每配置性能。 对读 [机制图](design-systems-continued-2.md#case-pallasbench)。
 
 </details>
+
+<a id="portbench-f2"></a>
+## 原图卡：PortBench F2：正确率与速度带的全任务100%堆叠
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![七配置每条258任务，灰无有效port，四段有效port的direct GPU-reference速度比范围](../experimental/assets/arxiv-2026-portbench-F2.png)](../experimental/assets/arxiv-2026-portbench-F2.png)
+
+**F2，物理 p5，arXiv 2612.31395v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-portbench.md#portbench-f2) · [原文](https://arxiv.org/pdf/2612.31395v1#page=5)。
+
+**先看图：** 有效代码占96.5%是否代表96.5%的任务比GPU参考快10倍？灰段是否从分母排除？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2/5.1/5.2/F2与表1：每配置258计划任务，灰为失败/未解决；有效port R为8轮direct GPU reference / agent time几何均值。Astra P96.5%、F10=38.4%；Opus P95.3%、F10=51.9%（134/258），有效246，其中112未超10×、22超100×。阈值严格R>p，非CPU加速；失败保留全任务分母，R≤1也可能正确。Reward是逐轮截断log10比再平均，不同于R及速度带。
+
+**数据 → 画法：** 用全任务100%堆叠同时展示失败、正确但慢和多级加速；列出分母、阈值开闭与基线，不只在成功子集中排名。 对读 [机制图](design-systems-continued-2.md#case-portbench-evaluation)。
+
+</details>
+
+<a id="portbench-f3"></a>
+## 原图卡：PortBench F3：生成API等价成本和reward的Pareto前沿
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![每任务API等价USD对数轴和mean reward，色/形是scaffold，空点被支配，误差棒及虚线前沿](../experimental/assets/arxiv-2026-portbench-F3.png)](../experimental/assets/arxiv-2026-portbench-F3.png)
+
+**F3，物理 p6，arXiv 2612.31395v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-portbench.md#portbench-f3) · [原文](https://arxiv.org/pdf/2612.31395v1#page=6)。
+
+**先看图：** 虚线每个位置都是可达配置吗？1.091 reward等于10^1.091倍总体速度吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2/4.3/5.4与F3：254个全配置都有成本记录的共同任务子集，横轴保留attempt的API-equivalent成本（货币对数），非实际账单；Astra/Kimi为公开费率估算，其余记录等价用量。纵轴整队列平均score，正确逐轮clip(log10R,0,4)，失败0，因此10^mean score不是几何平均speedup。Opus均约$6.27、1.091，Astra约$2.97、0.898；Kimi被Luna支配，虚线连接实际非支配点而非可插值配置。95%共享任务bootstrap区间反映固定轨迹任务构成，非新运行波动。
+
+**数据 → 画法：** 多目标选择图用实心/空心区分非支配点与被支配点，写清共同任务队列、价格构成和可达点，别连接成可插值性能曲线。 对读 [机制图](design-systems-continued-2.md#case-portbench-evaluation)。
+
+</details>
+
+<a id="portbench-f4"></a>
+## 原图卡：PortBench F4：16类别正确率和十倍速度覆盖率的双热图
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![按类别n(5–32)×七配置两个矩阵，同0–100色域，单元格四舍五入](../experimental/assets/arxiv-2026-portbench-F4.png)](../experimental/assets/arxiv-2026-portbench-F4.png)
+
+**F4，物理 p8，arXiv 2612.31395v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-portbench.md#portbench-f4) · [原文](https://arxiv.org/pdf/2612.31395v1#page=8)。
+
+**先看图：** 为何Opus在Simulation & finance正确100%却F10仅23%？类别均值可直接等于所有258任务均值吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.3/5.5/F4：同一16类别映射每任务一次，类别大小5–32，左正确百分比，右有效且R>10相对直接GPU参考，全类任务分母包含失败。Opus在Simulation & finance 13项正确100%、F10约23%（3/13），Chemistry 7项100%、86%（6/7）。颜色共用0–100%，百分数舍入；按类别等权与按258任务等权不同，也不能借类别名称宣称独立算法族。
+
+**数据 → 画法：** 比较两个成功标准的矩阵时维持相同的行列与色域，列出类别n，若小类百分比跳变，补计数或注明权重。 对读 [机制图](design-systems-continued-2.md#case-portbench-evaluation)。
+
+</details>
+
+<a id="portbench-f5"></a>
+## 原图卡：PortBench F5：生成时间与API等价成本改变前沿成员
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![同纵向reward刻度双散点，时间258，成本254，实心/空心、95%任务bootstrap、连线前沿](../experimental/assets/arxiv-2026-portbench-F5.png)](../experimental/assets/arxiv-2026-portbench-F5.png)
+
+**F5，物理 p13，arXiv 2612.31395v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-portbench.md#portbench-f5) · [原文](https://arxiv.org/pdf/2612.31395v1#page=13)。
+
+**先看图：** Haiku为何成本图非支配、时间图却被支配？两个面板是不是一一对应的完全相同任务分母？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录C/F5与§5.4：左保留attempt生成wall time，258任务；右共同成本任务254，API-equivalent费用对数轴。Haiku约21.2分钟且低于Sonnet reward，而Sonnet约12.1分钟，因此时间被支配；费用$0.347相对Sonnet $0.89较低，在成本前沿。不同caps与scaffold，关联非增加计算的因果收益。95%区间用10,000共享任务bootstrap；时间和成本分别抽样，不是重复独立agent runs或校正的显著性。
+
+**数据 → 画法：** 相同reward纵轴、独立资源横轴并列可见前沿成员改变；必须标明各队列大小、资源排除项与对数标度，区间单位不可混用。 对读 [机制图](design-systems-continued-2.md#case-portbench-evaluation)。
+
+</details>

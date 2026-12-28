@@ -663,3 +663,24 @@ F19展示一个实验/训练集群的控制、GPU分工及CPU席位；F30聚焦�
 **选图建议：** 前后对比保持相同块粒度、显示重复计算范围与新依赖方向，复杂度/工作量与实测端到端分开，说明适用前提和冲突风险。
 
 </details>
+
+<a id="case-portbench-evaluation"></a>
+## 204. PortBench：隔离生成与正确性、计时验证的评测边界
+
+F1把CPU生成端和H100评测端分开；实验图F2再把通过功能检查与超过直接GPU参考的性能分开。该图不是目标H100内部结构，不能据此推断一个CUDA程序的实际GPU计算路径。
+
+### F1：评测架构与生成验证隔离图
+
+[![CPU sandbox公开任务与agent，main.cu边界，H100 verifier隐藏任务、compile、hidden checks、paired timing及三类结果](../gallery/assets/arxiv-2026-portbench-F1-82348ae4c091c64e.png)](../gallery/papers/arxiv-2026-portbench.md#f1)
+
+*样本外原图 · PortBench · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-portbench.md#f1) · [原文](https://arxiv.org/pdf/2612.31395v1#page=3)*
+
+**先看图：** 虚线两侧为何一边没有CUDA编译器而另一边有H100？main.cu箭头是否表示CPU-GPU硬件互连？
+
+<details><summary>核对答案与画法</summary>
+
+§3.1/3.4/4.1/F1：生成端8 CPU core/16GB、无GPU/CUDA编译器，仅可见CPU程序、任务描述和公开示例；收集最终main.cu。独立H100 80GB verifier拥有隐藏种子、direct GPU reference、比较器，先编译、通过有限输入检查，再做8轮交替顺序配对计时；CPU定义语义，部署后可用经验证的GPU reference作为oracle。每次计时包含main()内host work、生成数据、传输及GPU work，不含之前的context创建。正确率、效率比、生成时间与API等价成本不是同一指标；虚线隔离环境，不是硬件总线。
+
+**选图建议：** 基准工具图明确可见/隐藏输入、生成产物、验证流程、目标设备及输出指标。若研究物理H100拓扑或微架构，应另画真实目标抽象。
+
+</details>
