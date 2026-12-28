@@ -252,3 +252,7 @@
 | Mess 再评估 F3：DDR5 带宽-延迟曲线与两种上界 | 用参数曲线族展示带宽与延迟联合变化，标注读写比例、负载生成规则、理想与刷新修正上界；跨论文比较须对齐纵轴、硬件与测量边界。 | [MessReassess F3](experimental-memory-arbitration.md#messreassess-f3) |
 | Mess 再评估 F5：DAMOV 内存模型侧带宽-延迟 | 集成仿真需分别画内存服务端统计和应用观察延迟，标明统计位置、起止事件、通道数和请求路径。 | [MessReassess F5](experimental-memory-arbitration.md#messreassess-f5) |
 | Mess 再评估 F6：同DDR4配置独立 Ramulator 的带宽-延迟 | 同配置模型对照可保持带宽单位、读比例及理论上界一致；注明前端、测量点不同，不能将差值直接归因于单一组件。 | [MessReassess F6](experimental-memory-arbitration.md#messreassess-f6) |
+| Retention-AXI F11：SPI包大小对每字节传输时间的影响 | 用每单位时间曲线显示批处理摊销，明确横轴是类别还是连续变量、单位和FIFO边界；图表不一致时保留原文并标注，不补造测量。 | [Retention-AXI F11](experimental-memory-arbitration.md#retention-axi-f11) |
+| Retention-AXI F12：无额外延迟的SRAM握手波形 | 用相同信号顺序的baseline波形展示事务握手，标明模型配置、时钟和事件；实际芯片测量用独立表或图。 | [Retention-AXI F12](experimental-memory-arbitration.md#retention-axi-f12) |
+| Retention-AXI F13：五周期额外延迟的握手波形 | 用配置变化前后配对信号波形定位握手等待；程序级性能与模型周期、商业NVM实测分别报告，避免跨证据边界加总。 | [Retention-AXI F13](experimental-memory-arbitration.md#retention-axi-f13) |
+| Retention-AXI F14：位转置矩阵容量与FPGA LUT资源 | 离散结构尺寸的资源增长用有单位的绝对柱图，每柱标数量；报告设备总资源及百分比作为补充，避免仅画百分比掩盖结构代价。 | [Retention-AXI F14](experimental-memory-arbitration.md#retention-axi-f14) |

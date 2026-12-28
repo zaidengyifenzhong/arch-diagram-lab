@@ -23701,6 +23701,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "附录C/表3：独立Ramulator（不是Ramulator 2.0），MessProcessor frontend，同为DDR4-2666T、8×64-bit通道与FR-FCFS/all-bank refresh；100%读且NOP频率1报告最大使用带宽158.9 GB/s，低于刷新修正164.2。和DAMOV F5存在带宽差，作者据此排除内存模型是全部差距的原因；不同frontend与输入排队行为同时变化，不能单独求接口的绝对延迟代价，亦未测CPU应用端。F5/F6纵轴范围不同，外形不可直接比。"
+    },
+    {
+      "id": "arxiv-2026-retention-axi-f11",
+      "source_id": "arxiv-2026-retention-axi",
+      "figure": "F11",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-retention-axi-F11.png",
+      "sha256": "91b557997f57d7536ce69d6cb8c40c4810a79630edb8564851b2fc51f1900d92",
+      "width": 1974,
+      "height": 1122,
+      "crop_box_pdf_points": [
+        136,
+        169,
+        465,
+        356
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2/F11：纵轴为每字节传输时间（µs），不是整包时间；处理器通过原型外围SPI ReRAM，激活及轮询命令固定开销随包大小被摊薄。横轴1、2、4、8、16、64、128、252、256、512等距显示类别，不是线性字节轴，不能按几何斜率计算每增加一字节的变化。正文指出252字节FIFO有效载荷上限，超过需拆包，边际收益消失。图中64字节读写点约数微秒/byte，与同页表5标为64字节ReRAM 1.6/15 µs不明显一致；原文未说明差异来源，不将两者合并或套用作为同一绝对延迟。"
+    },
+    {
+      "id": "arxiv-2026-retention-axi-f12",
+      "source_id": "arxiv-2026-retention-axi",
+      "figure": "F12",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-retention-axi-F12.png",
+      "sha256": "309d94ef968e67b8e387522de8bd1579ef7a786261b378efecc313fad17bf7b2",
+      "width": 1752,
+      "height": 636,
+      "crop_box_pdf_points": [
+        155,
+        479,
+        447,
+        585
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.4/5.2：使用SRAM的可配置延迟模型模拟MLC快/慢写特性；F12是零额外延迟设置下的信号显示。写响应有效与请求ready保持可继续握手，clk ticks不经历F13那样的等待计数。横轴没有标出每格的绝对纳秒刻度；这是实现信号验证，不是示波器测得的商业ReRAM设备保留时间或读写时延。"
+    },
+    {
+      "id": "arxiv-2026-retention-axi-f13",
+      "source_id": "arxiv-2026-retention-axi",
+      "figure": "F13",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-retention-axi-F13.png",
+      "sha256": "ce0acfcaf8c4ad4f17274001744757b826e218b02b6a5f5862ccb8b335be774e",
+      "width": 2130,
+      "height": 654,
+      "crop_box_pdf_points": [
+        134,
+        169,
+        489,
+        278
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2：模型设置额外5个时钟周期模拟慢写；图中write response valid与request ready延后，计数器走0–5并返回0，地址/数据的下一次写入受握手约束。5是模型参数，不是所有指令的执行延迟；缓存命中与main memory访问区分，正文报告流式快写相对慢写7.7%提升，不能从单个局部波形算出且不是对真实MLC可靠性的证明。F11的SPI原型测量与此SRAM延迟模拟的路径和单位不同。"
+    },
+    {
+      "id": "arxiv-2026-retention-axi-f14",
+      "source_id": "arxiv-2026-retention-axi",
+      "figure": "F14",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-retention-axi-F14.png",
+      "sha256": "191b09991f483f8f8850637941da2e993f50fd94faecdaf70eb473826467d03f",
+      "width": 1500,
+      "height": 1374,
+      "crop_box_pdf_points": [
+        184,
+        334,
+        434,
+        563
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3/F14：矩阵8×8到64×64的LUT综合计数，图列依次8、16、24、32、40、48、52、64（图中52×52），横轴为类别；64×64是逻辑矩阵容量而非LUT数。最大10506 LUT对应F15报告可用303600 LUT的3.46%，32×32计1071约0.35%；这是FPGA综合资源，不是实测芯片面积/功耗/吞吐。增长不仅反映缓冲大小，还包含控制与路由复杂度；不能从这些点断言任意规模的渐进复杂度。"
     }
   ],
   "sources": {
@@ -27594,6 +27670,27 @@
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_evidence_url": "https://arxiv.org/abs/2510.15744v4",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-retention-axi": {
+      "title": "Retention-Aware RISC-V ISA Extension and Memory Controller on FPGA for MLC NVM",
+      "authors": [
+        "Mina Ibrahim",
+        "Martel Shokry",
+        "Lokesh Siddhu",
+        "Lars Bauer",
+        "Hassan Nassar",
+        "Jörg Henkel"
+      ],
+      "version": "arXiv:2608.06725v1 (2026-08-07), exact 16-page preprint",
+      "doi": "10.48550/arXiv.2608.06725",
+      "url": "https://arxiv.org/pdf/2608.06725v1",
+      "bytes": 5508817,
+      "sha256": "aefaa6746a41bb2e6634be412568c6b855276174ce99442c32df302baf3892de",
+      "license_evidence": "Exact arXiv:2608.06725v1 abstract page explicitly CC BY 4.0. F11/F14 original measured/synthesis charts; F12/F13 paper authors’ own signal waveform displays, no separate figure credit or visible vendor logo. F15 report table is linked only.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_evidence_url": "https://arxiv.org/abs/2608.06725v1",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }

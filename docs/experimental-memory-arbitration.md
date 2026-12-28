@@ -668,3 +668,79 @@ F1、§5：上图是相对于不做资源分区时执行的减速比，颜色对
 **数据 → 画法：** 同配置模型对照可保持带宽单位、读比例及理论上界一致；注明前端、测量点不同，不能将差值直接归因于单一组件。
 
 </details>
+
+<a id="retention-axi-f11"></a>
+## 原图卡：Retention-AXI F11：SPI包大小对每字节传输时间的影响
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![ReRAM读写每字节微秒折线，横轴离散包大小1至512字节](../experimental/assets/arxiv-2026-retention-axi-F11.png)](../experimental/assets/arxiv-2026-retention-axi-F11.png)
+
+**F11，物理 p12，arXiv:2608.06725v1 (2026-08-07), exact 16-page preprint，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-retention-axi.md#retention-axi-f11) · [原文](https://arxiv.org/pdf/2608.06725v1#page=12)。
+
+**先看图：** 曲线下降是否证明整个大包的传输时间更短？横轴是等间隔实际字节数吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2/F11：纵轴为每字节传输时间（µs），不是整包时间；处理器通过原型外围SPI ReRAM，激活及轮询命令固定开销随包大小被摊薄。横轴1、2、4、8、16、64、128、252、256、512等距显示类别，不是线性字节轴，不能按几何斜率计算每增加一字节的变化。正文指出252字节FIFO有效载荷上限，超过需拆包，边际收益消失。图中64字节读写点约数微秒/byte，与同页表5标为64字节ReRAM 1.6/15 µs不明显一致；原文未说明差异来源，不将两者合并或套用作为同一绝对延迟。
+
+**数据 → 画法：** 用每单位时间曲线显示批处理摊销，明确横轴是类别还是连续变量、单位和FIFO边界；图表不一致时保留原文并标注，不补造测量。
+
+</details>
+
+<a id="retention-axi-f12"></a>
+## 原图卡：Retention-AXI F12：无额外延迟的SRAM握手波形
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SRAM delay=0，clk、请求地址和数据、写请求、response valid、request ready、clk ticks信号](../experimental/assets/arxiv-2026-retention-axi-F12.png)](../experimental/assets/arxiv-2026-retention-axi-F12.png)
+
+**F12，物理 p12，arXiv:2608.06725v1 (2026-08-07), exact 16-page preprint，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-retention-axi.md#retention-axi-f12) · [原文](https://arxiv.org/pdf/2608.06725v1#page=12)。
+
+**先看图：** 这是不是对商业MLC NVM真实写延迟的示波器量测？看到ready=1表示什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.4/5.2：使用SRAM的可配置延迟模型模拟MLC快/慢写特性；F12是零额外延迟设置下的信号显示。写响应有效与请求ready保持可继续握手，clk ticks不经历F13那样的等待计数。横轴没有标出每格的绝对纳秒刻度；这是实现信号验证，不是示波器测得的商业ReRAM设备保留时间或读写时延。
+
+**数据 → 画法：** 用相同信号顺序的baseline波形展示事务握手，标明模型配置、时钟和事件；实际芯片测量用独立表或图。
+
+</details>
+
+<a id="retention-axi-f13"></a>
+## 原图卡：Retention-AXI F13：五周期额外延迟的握手波形
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SRAM delay=5，clk ticks 0–5后回0，ready/response valid的延后](../experimental/assets/arxiv-2026-retention-axi-F13.png)](../experimental/assets/arxiv-2026-retention-axi-F13.png)
+
+**F13，物理 p13，arXiv:2608.06725v1 (2026-08-07), exact 16-page preprint，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-retention-axi.md#retention-axi-f13) · [原文](https://arxiv.org/pdf/2608.06725v1#page=13)。
+
+**先看图：** clk_ticks计到5，是否表示每条程序指令慢5周期？能不能与F11的微秒直接相加？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2：模型设置额外5个时钟周期模拟慢写；图中write response valid与request ready延后，计数器走0–5并返回0，地址/数据的下一次写入受握手约束。5是模型参数，不是所有指令的执行延迟；缓存命中与main memory访问区分，正文报告流式快写相对慢写7.7%提升，不能从单个局部波形算出且不是对真实MLC可靠性的证明。F11的SPI原型测量与此SRAM延迟模拟的路径和单位不同。
+
+**数据 → 画法：** 用配置变化前后配对信号波形定位握手等待；程序级性能与模型周期、商业NVM实测分别报告，避免跨证据边界加总。
+
+</details>
+
+<a id="retention-axi-f14"></a>
+## 原图卡：Retention-AXI F14：位转置矩阵容量与FPGA LUT资源
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![八组矩阵大小的绝对LUT计数柱图，38至10506](../experimental/assets/arxiv-2026-retention-axi-F14.png)](../experimental/assets/arxiv-2026-retention-axi-F14.png)
+
+**F14，物理 p13，arXiv:2608.06725v1 (2026-08-07), exact 16-page preprint，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-retention-axi.md#retention-axi-f14) · [原文](https://arxiv.org/pdf/2608.06725v1#page=13)。
+
+**先看图：** 64×64柱高10506表示10506个存储单元吗？横轴是否按面积增长排列？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3/F14：矩阵8×8到64×64的LUT综合计数，图列依次8、16、24、32、40、48、52、64（图中52×52），横轴为类别；64×64是逻辑矩阵容量而非LUT数。最大10506 LUT对应F15报告可用303600 LUT的3.46%，32×32计1071约0.35%；这是FPGA综合资源，不是实测芯片面积/功耗/吞吐。增长不仅反映缓冲大小，还包含控制与路由复杂度；不能从这些点断言任意规模的渐进复杂度。
+
+**数据 → 画法：** 离散结构尺寸的资源增长用有单位的绝对柱图，每柱标数量；报告设备总资源及百分比作为补充，避免仅画百分比掩盖结构代价。
+
+</details>

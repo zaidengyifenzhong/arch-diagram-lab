@@ -9,6 +9,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **Retention-AXI F14：位转置矩阵容量与FPGA LUT资源**<br>[<img src="../experimental/assets/arxiv-2026-retention-axi-F14.png" alt="八组矩阵大小的绝对LUT计数柱图，38至10506" width="260">](../experimental/assets/arxiv-2026-retention-axi-F14.png)<br>[读法](experimental-memory-arbitration.md#retention-axi-f14) · [署名](../experimental/credits-arxiv-2026-retention-axi.md#retention-axi-f14) | 离散结构尺寸的资源增长用有单位的绝对柱图，每柱标数量；报告设备总资源及百分比作为补充，避免仅画百分比掩盖结构代价。 |
 | **Parendi F17：四IPU阶段前后划分与无感知基线**<br>[<img src="../experimental/assets/asplos-2025-parendi-F17.png" alt="四个设计、pre/post/none三方案归一化模拟速率柱图" width="260">](../experimental/assets/asplos-2025-parendi-F17.png)<br>[读法](experimental-rtl-scaling.md#parendi-f17) · [署名](../experimental/credits-asplos-2025-parendi.md#parendi-f17) | 控制硬件规模比较算法顺序时用分组归一化柱；注明基准与策略顺序，并配合机制图解释跨片切分限制。 |
 | **Parendi F15：跨论文Manticore性能数据对照**<br>[<img src="../experimental/assets/asplos-2025-parendi-F15.png" alt="8类设计分组柱，Manticore为1×基线，IPU相对倍率" width="260">](../experimental/assets/asplos-2025-parendi-F15.png)<br>[读法](experimental-rtl-scaling.md#parendi-f15) · [署名](../experimental/credits-asplos-2025-parendi.md#parendi-f15) | 跨论文柱图标注引用基线、平台与功能/容量边界，缺失留空说明而非填零。 |
 | **Parendi F13：夜间回归测试的完成时间与租用成本**<br>[<img src="../experimental/assets/asplos-2025-parendi-F13.png" alt="6个测试数量分面，ad-hoc/fine分组柱，柱高为小时，柱内美元成本" width="260">](../experimental/assets/asplos-2025-parendi-F13.png)<br>[读法](experimental-rtl-scaling.md#parendi-f13) · [署名](../experimental/credits-asplos-2025-parendi.md#parendi-f13) | 多任务吞吐与经济性同时展示时，以完成时间为柱高、金额作标注，并注明价格情景、测试长度和并行策略。 |
