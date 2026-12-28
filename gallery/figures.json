@@ -17230,6 +17230,126 @@
       "alt_text": "目标请求到达A、PRE(P)、ACT(A)、CAS(C)、DATA传输及D_PRE/D_ACT/D_CAS与t约束",
       "source_note": "§5.1/F4：最坏情况假定目标请求与干扰请求均需PRE/ACT/CAS；同一bank及命令/数据之间的intra-bank固定约束用t项标记，其他bank同类型命令产生的仲裁等待用D_PRE、D_ACT、D_CAS表示。私有bank假设下，同bank约束来自本核命令，其他核造成跨bank约束。图只表达分析分解，箭头长度未量化，推导全局界须用§5的delay composition条件、干扰请求数量与资源竞争，不可简单把各阶段最坏值相加后当紧界。",
       "paper_notice": "出版社PDF物理p1明确CC BY 4.0，©五位作者。F1–F4为系统模型、请求类型、协调控制和理论时序举例，未见独立第三方图署名；F5–F8为仿真及分析界对照，另归实验轨。本文论证特定仲裁/存储系统假设下的延迟界，非对所有真实多核平台的实测保证。"
+    },
+    {
+      "id": "ecrts-2022-duepco-F1-e3e83ffa0f58958d",
+      "asset": "assets/ecrts-2022-duepco-F1-e3e83ffa0f58958d.png",
+      "paper_id": "ecrts-2022-duepco",
+      "paper_short": "DUEPCO",
+      "paper_title": "Parallelism-Aware High-Performance Cache Coherence with Tight Latency Bounds",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "分离总线与banked LLC硬件拓扑",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1194,
+      "height": 612,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=4",
+      "source_version": "ECRTS 2022, LIPIcs 231, article 16, exact 27-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Reza Mirosanlou、Mohamed Hassan、Rodolfo Pellizzoni. Parallelism-Aware High-Performance Cache Coherence with Tight Latency Bounds. ECRTS 2022, LIPIcs 231, article 16, exact 27-page publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2022.16. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "私有L1、多核、分离REQ/RESP总线、独立LLC bank及Global Request Queue",
+      "source_note": "§3.1/§4：请求总线广播一致性消息、响应总线传数据；共享LLC各bank均有独立仲裁器，与两条总线并行。全局请求队列记录未完成请求及下一资源，各局部仲裁器遵从全局RR及每核最旧优先；同一缓存行依赖还影响动态优先级。图不含片外DRAM，本文明确不建模LLC miss引起的片外干扰。采用MSI为示例，不代表此图已实现所有协议。",
+      "paper_notice": "出版PDF物理p1明确CC BY 4.0，©三位作者。F1–F3、F5–F6为作者目标架构、理论请求时序和依赖图，未见独立第三方图署名。F4正文明确示例借自文献[25]，仅[链接原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=8)而不转载；F7–F11为实验图，另归实验轨。本文只建模L1–LLC范围的干扰，不含LLC miss引起的片外竞争。"
+    },
+    {
+      "id": "ecrts-2022-duepco-F2-fe7b1b1a56aaeb9e",
+      "asset": "assets/ecrts-2022-duepco-F2-fe7b1b1a56aaeb9e.png",
+      "paper_id": "ecrts-2022-duepco",
+      "paper_short": "DUEPCO",
+      "paper_title": "Parallelism-Aware High-Performance Cache Coherence with Tight Latency Bounds",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "四种一致性场景与资源服务顺序",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 2418,
+      "height": 726,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=6",
+      "source_version": "ECRTS 2022, LIPIcs 231, article 16, exact 27-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Reza Mirosanlou、Mohamed Hassan、Rodolfo Pellizzoni. Parallelism-Aware High-Performance Cache Coherence with Tight Latency Bounds. ECRTS 2022, LIPIcs 231, article 16, exact 27-page publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2022.16. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "四面板展示缓存行A分别由P0或LLC持有，load/store/replace的REQ、BANK、RESP时序",
+      "source_note": "§3.2：四面板是备选场景而非连续阶段。(a) P1读P0持有的M态A，P0向P1和LLC发送数据，LLC随后处理，REQ:RESP:BANK；(b) LLC持有A，先bank再响应，REQ:BANK:RESP；(c) P1替换A，先回写数据再bank处理，REQ:RESP:BANK；(d) P1写P0持有A，cache-to-cache传给P1，按MSI无需LLC确认，REQ:RESP。横轴是示意时间，没有数值刻度；服务顺序由模型及状态决定。",
+      "paper_notice": "出版PDF物理p1明确CC BY 4.0，©三位作者。F1–F3、F5–F6为作者目标架构、理论请求时序和依赖图，未见独立第三方图署名。F4正文明确示例借自文献[25]，仅[链接原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=8)而不转载；F7–F11为实验图，另归实验轨。本文只建模L1–LLC范围的干扰，不含LLC miss引起的片外竞争。"
+    },
+    {
+      "id": "ecrts-2022-duepco-F3-16a032d81ea6b94b",
+      "asset": "assets/ecrts-2022-duepco-F3-16a032d81ea6b94b.png",
+      "paper_id": "ecrts-2022-duepco",
+      "paper_short": "DUEPCO",
+      "paper_title": "Parallelism-Aware High-Performance Cache Coherence with Tight Latency Bounds",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "同缓存行请求的时序依赖",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 1704,
+      "height": 486,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=7",
+      "source_version": "ECRTS 2022, LIPIcs 231, article 16, exact 27-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Reza Mirosanlou、Mohamed Hassan、Rodolfo Pellizzoni. Parallelism-Aware High-Performance Cache Coherence with Tight Latency Bounds. ECRTS 2022, LIPIcs 231, article 16, exact 27-page publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2022.16. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "P0 store A与P1 load A的两行时间线，P1在响应前有网纹等待",
+      "source_note": "§3.2/F3：P0请求为REQ:BANK:RESP，P1为REQ:RESP:BANK，二者针对同一A且P0先在请求总线上发出。P1完成REQ仍须等P0响应完成，才能使后续RESP ready，以保持缓存一致性顺序。网纹表达依赖等待，不是测量值、也没有固定周期标尺；同资源/同缓存行依赖与单请求内的资源顺序是两类条件。",
+      "paper_notice": "出版PDF物理p1明确CC BY 4.0，©三位作者。F1–F3、F5–F6为作者目标架构、理论请求时序和依赖图，未见独立第三方图署名。F4正文明确示例借自文献[25]，仅[链接原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=8)而不转载；F7–F11为实验图，另归实验轨。本文只建模L1–LLC范围的干扰，不含LLC miss引起的片外竞争。"
+    },
+    {
+      "id": "ecrts-2022-duepco-F5-9c75a2a71d48663c",
+      "asset": "assets/ecrts-2022-duepco-F5-9c75a2a71d48663c.png",
+      "paper_id": "ecrts-2022-duepco",
+      "paper_short": "DUEPCO",
+      "paper_title": "Parallelism-Aware High-Performance Cache Coherence with Tight Latency Bounds",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "从缓存行依赖到请求-资源DAG",
+      "category": "非实验图",
+      "pdf_page": 12,
+      "width": 1440,
+      "height": 792,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=12",
+      "source_version": "ECRTS 2022, LIPIcs 231, article 16, exact 27-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Reza Mirosanlou、Mohamed Hassan、Rodolfo Pellizzoni. Parallelism-Aware High-Performance Cache Coherence with Tight Latency Bounds. ECRTS 2022, LIPIcs 231, article 16, exact 27-page publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2022.16. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "三请求的剩余资源节点及有向边，REQ、BANK和RESP标签",
+      "source_note": "§5.1/F5：节点是请求与资源的组合，代表尚未完成的服务阶段。示例rp,q已经完成BANK而尚余RESP；ri,j完成REQ还需BANK和RESP；rua尚未pending，类型REQ:RESP:BANK。边既表示同一请求内先后，也表示依赖链上相邻请求的同类资源顺序；全部前驱完成才ready。三条入口可形成不同临界路径，实际等待依赖资源仲裁，不能把节点数当周期。正文后续例的第三路径末节点下标与图及定义不一致，以图示结构和定义为准。",
+      "paper_notice": "出版PDF物理p1明确CC BY 4.0，©三位作者。F1–F3、F5–F6为作者目标架构、理论请求时序和依赖图，未见独立第三方图署名。F4正文明确示例借自文献[25]，仅[链接原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=8)而不转载；F7–F11为实验图，另归实验轨。本文只建模L1–LLC范围的干扰，不含LLC miss引起的片外竞争。"
+    },
+    {
+      "id": "ecrts-2022-duepco-F6-d1960cde08e08131",
+      "asset": "assets/ecrts-2022-duepco-F6-d1960cde08e08131.png",
+      "paper_id": "ecrts-2022-duepco",
+      "paper_short": "DUEPCO",
+      "paper_title": "Parallelism-Aware High-Performance Cache Coherence with Tight Latency Bounds",
+      "figure_number": 6,
+      "figure_title": "图 6",
+      "figure_type": "跨RESP与BANK边的极值路径示意",
+      "category": "非实验图",
+      "pdf_page": 14,
+      "width": 2418,
+      "height": 792,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=14",
+      "source_version": "ECRTS 2022, LIPIcs 231, article 16, exact 27-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 6 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Reza Mirosanlou、Mohamed Hassan、Rodolfo Pellizzoni. Parallelism-Aware High-Performance Cache Coherence with Tight Latency Bounds. ECRTS 2022, LIPIcs 231, article 16, exact 27-page publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2022.16. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=1. Complete Figure 6 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "r4、r3、r2、rua路径，红绿箭头区分候选路径",
+      "source_note": "§5.1/F6：这是构造依赖DAG路径的例子，红绿标注两种候选路径，用于界定从RESP切换到BANK以及反向切换的最多次数。图中的阶段数量和依赖链受请求类型、已完成资源及同一缓存行条件限制。路径的跨资源边数进入保守界的推导，不等于缓存系统持续时间、测量轨迹或额外硬件。",
+      "paper_notice": "出版PDF物理p1明确CC BY 4.0，©三位作者。F1–F3、F5–F6为作者目标架构、理论请求时序和依赖图，未见独立第三方图署名。F4正文明确示例借自文献[25]，仅[链接原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=8)而不转载；F7–F11为实验图，另归实验轨。本文只建模L1–LLC范围的干扰，不含LLC miss引起的片外竞争。"
     }
   ],
   "paper_objects": [
@@ -18252,6 +18372,11 @@
       "paper_id": "ecrts-2023-grrof",
       "object_group": "缓存、地址转换与DRAM系统",
       "specific_object": "实时多核的多层存储访问延迟界、全局Round-Robin Oldest First协调仲裁"
+    },
+    {
+      "paper_id": "ecrts-2022-duepco",
+      "object_group": "缓存、地址转换与DRAM系统",
+      "specific_object": "实时多核缓存一致性与分离请求/响应总线的协调仲裁"
     }
   ],
   "reading_guides": [
@@ -25502,7 +25627,52 @@
           "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=14"
         }
       ]
+    },
+    {
+      "paper_id": "ecrts-2022-duepco",
+      "primary_object": "缓存、地址转换与DRAM系统",
+      "specific_object": "实时多核缓存一致性与分离请求/响应总线的协调仲裁",
+      "conditional_design_advice": "在缓存一致性论文中，先给出共享资源与控制状态，再按操作类型画相同资源的请求时序，最后以明确节点语义的依赖DAG表达分析条件；区别硬件连线、事件先后关系和实际测量。",
+      "this_paper_figure_sequence": "F1目标系统 → F2依一致性/拥有者路径 → F3同缓存行阻塞 → F4处理延迟定义例（原文链接）→ F5–F6依赖分析图 → F7–F11评估。",
+      "source_ambiguity_or_scope": "出版PDF物理p1明确CC BY 4.0，©三位作者。F1–F3、F5–F6为作者目标架构、理论请求时序和依赖图，未见独立第三方图署名。F4正文明确示例借自文献[25]，仅[链接原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=8)而不转载；F7–F11为实验图，另归实验轨。本文只建模L1–LLC范围的干扰，不含LLC miss引起的片外竞争。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=4"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=6"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=7"
+        },
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            12
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=12"
+        },
+        {
+          "figure_id": "F6",
+          "pdf_pages": [
+            14
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=14"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录204篇论文的744个非实验图示条目（741个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa、LAMINA、BWMA、GRROF 共158篇／512条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录205篇论文的749个非实验图示条目（746个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa、LAMINA、BWMA、GRROF、DUEPCO 共159篇／517条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

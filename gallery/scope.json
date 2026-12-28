@@ -744,7 +744,12 @@
     "ecrts-2023-grrof-F1-da1f2dfb1a9115e6",
     "ecrts-2023-grrof-F2-dec798f30e681a08",
     "ecrts-2023-grrof-F3-a89a83873af391d5",
-    "ecrts-2023-grrof-F4-4c86b8e0adcfc19c"
+    "ecrts-2023-grrof-F4-4c86b8e0adcfc19c",
+    "ecrts-2022-duepco-F1-e3e83ffa0f58958d",
+    "ecrts-2022-duepco-F2-fe7b1b1a56aaeb9e",
+    "ecrts-2022-duepco-F3-16a032d81ea6b94b",
+    "ecrts-2022-duepco-F5-9c75a2a71d48663c",
+    "ecrts-2022-duepco-F6-d1960cde08e08131"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -783,9 +788,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 204,
-    "entries": 744,
-    "original_figure_entries": 741,
+    "papers": 205,
+    "entries": 749,
+    "original_figure_entries": 746,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -2247,6 +2252,17 @@
         2,
         3,
         4
+      ]
+    },
+    {
+      "paper_id": "ecrts-2022-duepco",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2,
+        3,
+        5,
+        6
       ]
     }
   ]

@@ -745,3 +745,88 @@ F1复用同一目标硬件拓扑表达七类请求，F2指出全局共享状态�
 **选图建议：** 用命令标签、就绪事件、固定时序限制和可变竞争等待符号区分时延来源；明确是假设下的推导图，实际观测/界对照独立成图。
 
 </details>
+
+<a id="case-duepco"></a>
+## 231. DUEPCO：由共享缓存硬件拓扑、请求类型到缓存行依赖与分析临界路径
+
+F1先界定目标硬件，F2按一致性状态和拥有者细化总线及bank服务顺序；F3引入同缓存行依赖造成的等待，F5–F6把它抽象为分析用DAG。与[GRROF](#case-grrof)同为全局顺序协调局部资源，但DUEPCO范围止于L1–LLC且需要处理一致性依赖；不能把两篇的分析界当作相同端点的测量值。
+
+### F1：分离总线与banked LLC硬件拓扑
+
+[![私有L1、多核、分离REQ/RESP总线、独立LLC bank及Global Request Queue](../gallery/assets/ecrts-2022-duepco-F1-e3e83ffa0f58958d.png)](../gallery/papers/ecrts-2022-duepco.md#f1)
+
+*样本外原图 · DUEPCO · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2022-duepco.md#f1) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=4)*
+
+**先看图：** 全局请求队列是否意味着所有bank和两条总线都要串行？图中是否包含DRAM？
+
+<details><summary>核对答案与画法</summary>
+
+§3.1/§4：请求总线广播一致性消息、响应总线传数据；共享LLC各bank均有独立仲裁器，与两条总线并行。全局请求队列记录未完成请求及下一资源，各局部仲裁器遵从全局RR及每核最旧优先；同一缓存行依赖还影响动态优先级。图不含片外DRAM，本文明确不建模LLC miss引起的片外干扰。采用MSI为示例，不代表此图已实现所有协议。
+
+**选图建议：** 画清控制状态（红色连线）与数据/请求通路，局部仲裁不可省略，以显示共享顺序不等同于串行资源；标出研究不覆盖的硬件。
+
+</details>
+
+### F2：四种一致性场景与资源服务顺序
+
+[![四面板展示缓存行A分别由P0或LLC持有，load/store/replace的REQ、BANK、RESP时序](../gallery/assets/ecrts-2022-duepco-F2-fe7b1b1a56aaeb9e.png)](../gallery/papers/ecrts-2022-duepco.md#f2)
+
+*样本外原图 · DUEPCO · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2022-duepco.md#f2) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=6)*
+
+**先看图：** 四个面板是否代表一条请求依次经历四阶段？同样是store，为什么(b)和(d)经过的资源不同？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2：四面板是备选场景而非连续阶段。(a) P1读P0持有的M态A，P0向P1和LLC发送数据，LLC随后处理，REQ:RESP:BANK；(b) LLC持有A，先bank再响应，REQ:BANK:RESP；(c) P1替换A，先回写数据再bank处理，REQ:RESP:BANK；(d) P1写P0持有A，cache-to-cache传给P1，按MSI无需LLC确认，REQ:RESP。横轴是示意时间，没有数值刻度；服务顺序由模型及状态决定。
+
+**选图建议：** 复用资源颜色和缓存行名，用并列小面板显示条件变化；不要把缓存一致性所有请求画成固定、同长的三段流水线。
+
+</details>
+
+### F3：同缓存行请求的时序依赖
+
+[![P0 store A与P1 load A的两行时间线，P1在响应前有网纹等待](../gallery/assets/ecrts-2022-duepco-F3-16a032d81ea6b94b.png)](../gallery/papers/ecrts-2022-duepco.md#f3)
+
+*样本外原图 · DUEPCO · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2022-duepco.md#f3) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=7)*
+
+**先看图：** P1的REQ完成以后，能否立即竞争响应总线？网纹是否代表某个固定延迟周期数？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2/F3：P0请求为REQ:BANK:RESP，P1为REQ:RESP:BANK，二者针对同一A且P0先在请求总线上发出。P1完成REQ仍须等P0响应完成，才能使后续RESP ready，以保持缓存一致性顺序。网纹表达依赖等待，不是测量值、也没有固定周期标尺；同资源/同缓存行依赖与单请求内的资源顺序是两类条件。
+
+**选图建议：** 用上下泳道和单独网纹显示被依赖阻塞而非资源执行；把缓存行身份写在两行，避免将已发出的请求误判为立即ready。
+
+</details>
+
+### F5：从缓存行依赖到请求-资源DAG
+
+[![三请求的剩余资源节点及有向边，REQ、BANK和RESP标签](../gallery/assets/ecrts-2022-duepco-F5-9c75a2a71d48663c.png)](../gallery/papers/ecrts-2022-duepco.md#f5)
+
+*样本外原图 · DUEPCO · 物理 p12 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2022-duepco.md#f5) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=12)*
+
+**先看图：** 圆点是缓存bank、请求还是某个请求在某资源上的阶段？箭头是物理总线吗？
+
+<details><summary>核对答案与画法</summary>
+
+§5.1/F5：节点是请求与资源的组合，代表尚未完成的服务阶段。示例rp,q已经完成BANK而尚余RESP；ri,j完成REQ还需BANK和RESP；rua尚未pending，类型REQ:RESP:BANK。边既表示同一请求内先后，也表示依赖链上相邻请求的同类资源顺序；全部前驱完成才ready。三条入口可形成不同临界路径，实际等待依赖资源仲裁，不能把节点数当周期。正文后续例的第三路径末节点下标与图及定义不一致，以图示结构和定义为准。
+
+**选图建议：** 分析DAG应定义节点与边语义，省略已完成阶段并保留所有必要前驱；引用硬件图时说明这不是物理连线或执行轨迹。
+
+</details>
+
+### F6：跨RESP与BANK边的极值路径示意
+
+[![r4、r3、r2、rua路径，红绿箭头区分候选路径](../gallery/assets/ecrts-2022-duepco-F6-d1960cde08e08131.png)](../gallery/papers/ecrts-2022-duepco.md#f6)
+
+*样本外原图 · DUEPCO · 物理 p14 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2022-duepco.md#f6) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.16/LIPIcs.ECRTS.2022.16.pdf#page=14)*
+
+**先看图：** 红绿路径是否表示不同真实硬件信号或两次实测轨迹？
+
+<details><summary>核对答案与画法</summary>
+
+§5.1/F6：这是构造依赖DAG路径的例子，红绿标注两种候选路径，用于界定从RESP切换到BANK以及反向切换的最多次数。图中的阶段数量和依赖链受请求类型、已完成资源及同一缓存行条件限制。路径的跨资源边数进入保守界的推导，不等于缓存系统持续时间、测量轨迹或额外硬件。
+
+**选图建议：** 当证明依赖图中的结构性极值时，可颜色区分候选路径同时保留完整DAG，声明这些是组合结构而非实测。
+
+</details>
