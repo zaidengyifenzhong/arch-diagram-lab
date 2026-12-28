@@ -274,3 +274,12 @@
 | DUEPCO F9：累计请求处理时间的对数轴 | 多负载跨度大时用对数轴但标清累计量、平均方式和范围；不要把累计请求周期换成端到端程序加速倍数。 | [DUEPCO F9](experimental-memory-arbitration.md#duepco-f9) |
 | DUEPCO F10：不同仲裁机制的单请求观察值与静态界 | 阈值叠加的逐请求图应标清过滤条件、横轴与各面板纵轴范围；将形式化界和实际观察尖峰分别编码。 | [DUEPCO F10](experimental-memory-arbitration.md#duepco-f10) |
 | DUEPCO F11：归一化吞吐与共享依赖阈值的折衷 | 用面板分开规模/工作负载条件与算法参数，对于截断纵轴注明起点及对应基线；将性能收益与分析界代价成对解读。 | [DUEPCO F11](experimental-memory-arbitration.md#duepco-f11) |
+| PCC F5：极端共享压力下单请求观测WCL与分析界 | 给观测极值与分析界独立标记，同时写出共同仲裁条件和用于构造压力的输入；不把T形界称为误差条。 | [PCC F5](experimental-cache-coherence.md#pcc-f5) |
+| PCC F6：SPLASH-3同一编码下的界与观测对照 | 不同负载族保留同一编码/单位便于比较，但在图注声明不同任务构造与共享条件；不要从跨负载族差异归因单一变量。 | [PCC F6](experimental-cache-coherence.md#pcc-f6) |
+| PCC F7：按核权重展开Cacheb01的仲裁对照 | 为加权仲裁结果显式标核号、权重和汇总方式；同表中出现max和单核值时，要说明不对等的统计单位。 | [PCC F7](experimental-cache-coherence.md#pcc-f7) |
+| PCC F8：Ocean的逐核加权仲裁与观测界 | 复用逐核分组图比较负载族时，注明展示的是最大延迟；将平均性能和总内存时间留在独立图中。 | [PCC F8](experimental-cache-coherence.md#pcc-f8) |
+| PCC F9：OoO最大8个未完成请求时的逐核WCL | 比较in-order/OoO须匹配协议、负载、指标汇总和仲裁条件，明确未完成请求上限；不能混合跨协议柱。 | [PCC F9](experimental-cache-coherence.md#pcc-f9) |
+| PCC F10：分核任务总内存时间与解析WCML | 叠加总量与界时必须注明组成单位和log尺度；若要表达各项比例，宜另提供线性堆叠或明确比例数值。 | [PCC F10](experimental-cache-coherence.md#pcc-f10) |
+| PCC F11：合成共享负载的平均slowdown | 归一化图明示准确基线、平均方式及轴起点；若基线本身也是方案之一，不能将另一组COTS误作分母。 | [PCC F11](experimental-cache-coherence.md#pcc-f11) |
+| PCC F12：按SPLASH-3负载展示相对慢化 | 小多图比较时尽量统一纵轴或醒目标出各轴；标明每负载基线，保留差异工作负载而非只展示平均柱。 | [PCC F12](experimental-cache-coherence.md#pcc-f12) |
+| PCC F13：OoO下MOESI仲裁选择的相对性能 | 跨图比较归一化指标先核对分母、核心执行模式和协议；如果基线改变，必须恢复共同分母或明确不可直接相除。 | [PCC F13](experimental-cache-coherence.md#pcc-f13) |

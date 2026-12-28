@@ -24119,6 +24119,177 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§7.5：(a) 四核/八核分别运行Synth 1或3，各配置以对应PISCOT-C2C整体吞吐归一化并取跨核几何均值，基线为1；相对HPA，DUEPCO在八核Synth 3慢11%。(b)改变kceil=1、2、3，纵轴起点4，不能比柱的像素高度；kceil=3时DUEPCO相对HPA仅慢1%，但放宽参数导致F7上界增大。图表归一化吞吐不是同一绝对吞吐量，更不是端到端时延界。"
+    },
+    {
+      "id": "ecrts-2022-pcc-f5",
+      "source_id": "ecrts-2022-pcc",
+      "figure": "F5",
+      "physical_page": 15,
+      "asset": "assets/ecrts-2022-pcc-F5.png",
+      "sha256": "a91a5713ea25006a682b5e6dbe178f8c52c04db0f630b9cbc67c8625e39d6198",
+      "width": 2400,
+      "height": 936,
+      "crop_box_pdf_points": [
+        89,
+        97,
+        489,
+        253
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1/F5：柱为观察到的所有请求最大延迟，T形线为理论WCL上界，不是标准差/置信区间。各配置均采用TDM，使既有协议与PCC三种COTS协议处于同仲裁方式。EEMBC使用四核重复同一访存trace构造100%数据共享压力，不能说这是原基准的普通运行模式，也非实测硬件。理论安全性须由§6的假设和分析保证。"
+    },
+    {
+      "id": "ecrts-2022-pcc-f6",
+      "source_id": "ecrts-2022-pcc",
+      "figure": "F6",
+      "physical_page": 16,
+      "asset": "assets/ecrts-2022-pcc-F6.png",
+      "sha256": "ca0c461e6346a850f7154d8e3137c36ee716a1f70f5323c60d746a6f087831a3",
+      "width": 2406,
+      "height": 936,
+      "crop_box_pdf_points": [
+        106,
+        97,
+        507,
+        253
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1/F6仍使用TDM与同一套协议配置；SPLASH-3为四线程各一核的访存trace，和F5的EEMBC重复四实例不是控制单一共享比例的配对实验。PMSI/PMESI分析界仍显著高于仿真观察值，作者指出几乎只达到界的一半；PCC等方案两者更接近。单请求最大值不能代表端到端执行时间，也不等于全部请求的延迟分布。"
+    },
+    {
+      "id": "ecrts-2022-pcc-f7",
+      "source_id": "ecrts-2022-pcc",
+      "figure": "F7",
+      "physical_page": 16,
+      "asset": "assets/ecrts-2022-pcc-F7.png",
+      "sha256": "d34b94ec85192510160b61b690f2abb14441ec9ed34f6685e00efe1f405b4549",
+      "width": 2406,
+      "height": 936,
+      "crop_box_pdf_points": [
+        106,
+        301,
+        507,
+        457
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1：RR对所有核对称，所以作者仅报四核间最大WCL；WRR/HRR因权重不同逐核报告，核0/1/2/3权重分别4/2/1/1。横轴混有仲裁名和核号，不是时间序列；WRR中部分核的分析界与观测差距较大，HRR高权重与低权重核的差异更明显。图只展示EEMBC Cacheb01代表例；不能拿RR最大值与WRR某个高权重核直接宣称整体更快。"
+    },
+    {
+      "id": "ecrts-2022-pcc-f8",
+      "source_id": "ecrts-2022-pcc",
+      "figure": "F8",
+      "physical_page": 17,
+      "asset": "assets/ecrts-2022-pcc-F8.png",
+      "sha256": "2b646c2bc262485f626ecb1cc8dd6c38a643578b1e1542d7cb45bb9c3a7d3e3a",
+      "width": 2400,
+      "height": 936,
+      "crop_box_pdf_points": [
+        89,
+        97,
+        489,
+        253
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1/F8使用SPLASH-3 Ocean，同F7权重4/2/1/1与RR最大值汇总。作者报告这两个代表例WCL模式近似，但两者数据共享构造不同，且这一图不是平均性能；F11–F12说明平均性能对工作负载共享模式仍可敏感。有限样例中的近似不能推出所有性能指标与共享无关。"
+    },
+    {
+      "id": "ecrts-2022-pcc-f9",
+      "source_id": "ecrts-2022-pcc",
+      "figure": "F9",
+      "physical_page": 17,
+      "asset": "assets/ecrts-2022-pcc-F9.png",
+      "sha256": "fcad0c16d01d745b95a3860a3f669c1e5566438341f07fcfdafab5f237b7e002",
+      "width": 2400,
+      "height": 936,
+      "crop_box_pdf_points": [
+        89,
+        295,
+        489,
+        451
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.1/F9改为OoO流水线每核最多8个outstanding请求，固定MOESI；包含TDM与RR跨核最大值，WRR/HRR逐核。F8为in-order且包含三协议，因此比较OoO效应时应限定相同Ocean、相同MOESI和相同仲裁/权重。WRR低权重核观察值更接近界，作者归因于高权重核能发出多请求占用其配额。F9观察值贴近上界不代表不受仲裁干扰，更不代表覆盖所有实际硬件。"
+    },
+    {
+      "id": "ecrts-2022-pcc-f10",
+      "source_id": "ecrts-2022-pcc",
+      "figure": "F10",
+      "physical_page": 18,
+      "asset": "assets/ecrts-2022-pcc-F10.png",
+      "sha256": "062cf7bfa03c2597ba7c0ca0aae3079dfd2299124ded05181fc8f1a0c6456cc6",
+      "width": 2382,
+      "height": 1200,
+      "crop_box_pdf_points": [
+        108,
+        97,
+        505,
+        297
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.2：Ocean四线程各映射一核，彩色堆叠是观察总内存延迟中的hit、miss、replacement三项，T形线为无private/shared信息时用保守Eq.3求得WCML；纵轴百万周期的对数尺度，颜色区段在log尺度的几何高度不与真实份额成正比。作者指出MESI/MOESI相对MSI额外E/O状态的PutM替换开销；仍不能将内存项等同完整程序WCET。"
+    },
+    {
+      "id": "ecrts-2022-pcc-f11",
+      "source_id": "ecrts-2022-pcc",
+      "figure": "F11",
+      "physical_page": 19,
+      "asset": "assets/ecrts-2022-pcc-F11.png",
+      "sha256": "ef69cf8fdc17b7c2fe9303c448fd99b9acfd0f75157f5481504ce6718029e19a",
+      "width": 2400,
+      "height": 936,
+      "crop_box_pdf_points": [
+        89,
+        97,
+        489,
+        253
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.3/F11全部以COTS-Split（MSI+分离总线FCFS）性能归一化；COTS-Unified是统一总线FCFS的一组对照，并非分母。纵轴从0.8起，不能用柱长比例估计相对slowdown。图为EEMBC极端共享压力下的平均相对性能，正文未说明平均算法，不推定几何/算术均值；与F5理论界是不同指标。"
+    },
+    {
+      "id": "ecrts-2022-pcc-f12",
+      "source_id": "ecrts-2022-pcc",
+      "figure": "F12",
+      "physical_page": 20,
+      "asset": "assets/ecrts-2022-pcc-F12.png",
+      "sha256": "5ba6aa761424196261f9287058063ff395f0d96b90e8fefb868fb26c6ee94d24",
+      "width": 2364,
+      "height": 1566,
+      "crop_box_pdf_points": [
+        109,
+        97,
+        503,
+        358
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.3：每面板展示一个SPLASH-3负载，归一化到该负载的COTS-Split基线。纵轴范围不同（如FFT较窄、Radiosity较宽），大多从非零起点开始。PMSI/PMESI相对普通MSI/MESI的差距小于F11，作者指出与较低共享压力有关；两类基准并非只改变共享比例的受控实验。此图显示工作负载差异，不可换算为核时或单请求延迟。"
+    },
+    {
+      "id": "ecrts-2022-pcc-f13",
+      "source_id": "ecrts-2022-pcc",
+      "figure": "F13",
+      "physical_page": 21,
+      "asset": "assets/ecrts-2022-pcc-F13.png",
+      "sha256": "fe9ef85c5775df3e1ef6b7fc20af9b01345e913c68cf67ff7df6e681390b3077",
+      "width": 2400,
+      "height": 936,
+      "crop_box_pdf_points": [
+        89,
+        97,
+        489,
+        253
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.3/F13固定MOESI、OoO核心，归一化基准改为COTS-Unified；F12使用COTS-Split且多协议。因此两个图的柱不能直接相除计算OoO加速，需相同分母/协议/工作负载的实际值。作者正文报告RR+MOESI OoO相对in-order平均性能收益5%，是独立观察，不是直接从两图归一化值相除得到。F13中TDM对Radiosity明显慢于其他仲裁方案，但并非每个负载都相同。"
     }
   ],
   "sources": {
@@ -28127,6 +28298,23 @@
       "bytes": 2495315,
       "sha256": "3cc43b014d034152a8c9a638a04d5e1a1c5aa55f11b89279f017308e2c246134",
       "license_evidence": "Exact publisher PDF physical page 1 explicit CC BY 4.0; F7–F11 are author charts with no separately credited content.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ecrts-2022-pcc": {
+      "title": "Predictably and Efficiently Integrating COTS Cache Coherence in Real-Time Systems",
+      "authors": [
+        "Mohamed Hossam",
+        "Mohamed Hassan"
+      ],
+      "version": "ECRTS 2022, LIPIcs 231, article 17, exact 23-page publisher PDF",
+      "doi": "10.4230/LIPIcs.ECRTS.2022.17",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol231-ecrts2022/LIPIcs.ECRTS.2022.17/LIPIcs.ECRTS.2022.17.pdf",
+      "bytes": 1707275,
+      "sha256": "6824c4a2e4eebc5b02cf2db918d72f26e02b812dbf8aca6a8e529b60c6e47db3",
+      "license_evidence": "Exact publisher PDF physical page 1 explicit CC BY 4.0; F5–F13 author-generated analytical and simulation charts, no separately credited content.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,
