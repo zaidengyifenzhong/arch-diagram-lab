@@ -22210,6 +22210,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.3.2/F7：这四棵树来自F6真实测量并按指定容差做交集，不是运行时迁移或硬件数据流。cubic保留c5；minver仅c6过Hc却被MLc排除，结果为空；primecount只保留c4；tarfind保留c4和c5，后续用排序规则选择。全部22种中两者均可行14、仅c4 4、仅c5 2、均不可行2。绿色class0、黄色class1、灰色class2/已忽略；箭头顺序表示约束检查，不表示cycle。只能覆盖已测候选，无法从空集合证明没有其他未测分区可用。"
+    },
+    {
+      "id": "ecrts-2026-cacheflow-f6",
+      "source_id": "ecrts-2026-cacheflow",
+      "figure": "F6",
+      "physical_page": 16,
+      "asset": "assets/ecrts-2026-cacheflow-F6.png",
+      "sha256": "2055c5c7c90191bb66bd69e4500a707417c6195870ec967da909b7cb3b4c326b",
+      "width": 1950,
+      "height": 1110,
+      "crop_box_pdf_points": [
+        140,
+        94,
+        465,
+        279
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1–6.2/Table 1/F6：合成单处理器固定优先级任务系统，直接映射128 sets，U=0.10–1.00（0.05步长），3–10 tasks，log-uniform周期；per design point 30–1000个独立任务系统，固定seed 12345；95% CI宽度≤0.05可提前停止。图纵轴是被分析判为可调度的任务系统占比，不是每任务成功率或实际CPU吞吐。NONE忽略CRPD，并非同等安全分析；U约0.5–0.9时方法差距更明显。周期剪枝只适用于§4.1确定周期假设，不能从一般sporadic实验曲线主张该方法对任意释放模式都安全。"
+    },
+    {
+      "id": "ecrts-2026-cacheflow-f7",
+      "source_id": "ecrts-2026-cacheflow",
+      "figure": "F7",
+      "physical_page": 17,
+      "asset": "assets/ecrts-2026-cacheflow-F7.png",
+      "sha256": "a97a4c6d3412d343c41952d84fa97648029cbfc289a3232006e6e1e3988d3c54",
+      "width": 1956,
+      "height": 1110,
+      "crop_box_pdf_points": [
+        124,
+        94,
+        450,
+        279
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2–6.3/F6–F7：BRT表示一个块从主存重载的最坏时间参数，8→16不是cache sets、访问计数或实际硬件变慢的测量。更高BRT下CRPD惩罚变大，分析判定的可调度比例更早下降；方法在相同生成样本上比较，较紧上界可减少分析悲观性。论文未给图中BRT单位，沿用参数值不强行换算ns。注意F6/F7都使用相同0–1纵轴、相同扫点，NONE不计CRPD；不可据此宣称CacheFlow本身减少真实缓存延迟。"
+    },
+    {
+      "id": "ecrts-2026-cacheflow-f8",
+      "source_id": "ecrts-2026-cacheflow",
+      "figure": "F8",
+      "physical_page": 17,
+      "asset": "assets/ecrts-2026-cacheflow-F8.png",
+      "sha256": "8968ecf5f6a8b4ad16bbbe680b59abcd9142f3db024d62a95ba2a344712163eb",
+      "width": 2430,
+      "height": 1020,
+      "crop_box_pdf_points": [
+        86,
+        322,
+        491,
+        492
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3/F8：BRT=1、4时，每次缓存重载损失较小，低中利用率各CRPD-aware分析结果接近1，在高利用率区域才分离；高BRT的F6/F7差距更大。图是比例随利用率的敏感性，不是相同任务CRPD误差；接近或重叠不证明方法等同。图只画均值，虽然采样停止使用置信区间，不应把视觉微小差异解释成统计显著。"
+    },
+    {
+      "id": "ecrts-2026-cacheflow-f9",
+      "source_id": "ecrts-2026-cacheflow",
+      "figure": "F9",
+      "physical_page": 18,
+      "asset": "assets/ecrts-2026-cacheflow-F9.png",
+      "sha256": "da291f07d5fe25c7ef873ed5897429a194cf819f9f5972b3759feffd557f4f01",
+      "width": 2430,
+      "height": 1020,
+      "crop_box_pdf_points": [
+        102,
+        94,
+        507,
+        264
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3/F9：本图改变周期分布为harmonic periods（8ms的2次幂倍数），同刻释放更多，周期剪枝规则适用时可去掉不可行边；左BRT8右16。F6/F7是log-uniform任务周期，样本总体不同。不能跨图直接相减归因于剪枝；应在F9每个面板内比较FLOW与FLOW-PERIODIC、FLOW-CAPPED与FLOW-PERIODIC-CAPPED，并检查假设。中高利用率的剩余差距说明单靠去除不可能边仍不消除各方法的全部悲观性，非硬件缓存速度。"
+    },
+    {
+      "id": "ecrts-2026-cacheflow-f10",
+      "source_id": "ecrts-2026-cacheflow",
+      "figure": "F10",
+      "physical_page": 19,
+      "asset": "assets/ecrts-2026-cacheflow-F10.png",
+      "sha256": "fb346188a30572f15d805be4f102e54d7ad940267eb2d5a734c8046573de1d8e",
+      "width": 2430,
+      "height": 1230,
+      "crop_box_pdf_points": [
+        88,
+        96,
+        493,
+        301
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.4/F10：caption给出|Γ|=20/30/40/50，图中的中间ticks只是坐标刻度，数据由raw CSV按任务集大小分组并对每个分析方法求均值，单位秒；不是目标任务实际CRPD，也不是§6.1提到的median。灰色COMBINED-UNION-MULTISET从约1s升到约15s，periodic/capped流方法几秒级，不能笼统称所有方法均不随规模增长。正文认为两种multiset都运行并排序导致高成本；图支持本样本范围的现象，非一般渐近复杂度证明。"
     }
   ],
   "sources": {
@@ -25819,6 +25914,23 @@
       "bytes": 4134390,
       "sha256": "5496a5d9ef9b12ab0740e22541374608ccea6af9e6e8138b9a88f1eccff25f6f",
       "license_evidence": "Publisher PDF physical p1 explicitly states CC BY 4.0; F2/F4 complete figures, captions and relevant text reviewed; no separate third-party attribution.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ecrts-2026-cacheflow": {
+      "title": "CacheFlow: Using Maximum Flow to Bound Cache-Based Preemption Delays",
+      "authors": [
+        "Tiancheng He",
+        "Bryan C. Ward"
+      ],
+      "version": "ECRTS 2026, LIPIcs 375, article 13, pp. 13:1–13:22, publisher PDF",
+      "doi": "10.4230/LIPIcs.ECRTS.2026.13",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf",
+      "bytes": 1440618,
+      "sha256": "3c30e20346060723cbf8b6ac737bd49beb1c90eededbe37275290d42408eda89",
+      "license_evidence": "Publisher PDF physical p1 explicitly states CC BY 4.0; F6–F10 complete plots, captions and relevant text reviewed; no separate third-party attribution.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,

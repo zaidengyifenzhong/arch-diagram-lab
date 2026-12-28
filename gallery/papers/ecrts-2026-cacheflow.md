@@ -8,7 +8,7 @@
 
 [F1](#f1) · [F2](#f2) · [F3](#f3) · [F4](#f4) · [F5](#f5)。
 
-正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F5 是分析网络和理论时序示例，非缓存硬件拓扑，也不是执行trace。F6–F10 来自合成任务集的可调度性与分析耗时评估，另归实验轨。
+正式出版 PDF 物理 p1 明确 CC BY 4.0；F1–F5 是分析网络和理论时序示例，非缓存硬件拓扑，也不是执行trace。F6–F10 来自合成任务集的可调度性与分析耗时评估，已整理至实验轨：[F6](../../docs/experimental-memory-arbitration.md#cacheflow-f6) · [F7](../../docs/experimental-memory-arbitration.md#cacheflow-f7) · [F8](../../docs/experimental-memory-arbitration.md#cacheflow-f8) · [F9](../../docs/experimental-memory-arbitration.md#cacheflow-f9) · [F10](../../docs/experimental-time.md#cacheflow-f10)。
 
 ## F1
 

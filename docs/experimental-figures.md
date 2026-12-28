@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **1166 张实验原图（179 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **1171 张实验原图（180 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -29,7 +29,7 @@
 - [选图矩阵：更多原图范例](experimental-selection-examples.md)。
 - [选图矩阵：更多原图范例（续）](experimental-selection-examples-continued.md)。
 - [选图矩阵：更多原图范例（第三册）](experimental-selection-examples-continued-2.md)。
-- [时间序列](experimental-time.md)：45 张完整原图。
+- [时间序列](experimental-time.md)：46 张完整原图。
 - [预测、验证与工作量](experimental-validation.md)：56 张完整原图。
 - [参数、规模与负载扫描](experimental-sensitivity.md)：46 张完整原图。
 - [分解、消融与内部指标](experimental-components.md)：50 张完整原图。
@@ -50,7 +50,7 @@
 - [推理服务与质量—成本取舍（第三册）](experimental-inference-serving-continued-2.md)：31 张完整原图。
 - [分布式系统验证与性能](experimental-distributed-verification.md)：42 张完整原图。
 - [HPC 实机性能、功率与能效](experimental-hpc-energy.md)：42 张完整原图。
-- [内存仲裁、预取与延迟预算](experimental-memory-arbitration.md)：11 张完整原图。
+- [内存仲裁、预取与延迟预算](experimental-memory-arbitration.md)：15 张完整原图。
 - [仅原文链接的实验读法](experimental-sources.md)。
 
 ## 旧链接兼容入口

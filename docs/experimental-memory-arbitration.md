@@ -212,3 +212,79 @@
 **数据 → 画法：** 实验评价也可画决策树或裁剪路径：从全局矩阵选典型正例/反例，映射回每个输入与判断条件，保留空集案例；不要把选取的解释性案例当全部统计。
 
 </details>
+
+<a id="cacheflow-f6"></a>
+## 原图卡：CacheFlow F6：可调度任务集比例与总利用率
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BRT=8，13种分析方法的总利用率扫描、每点平均可调度性](../experimental/assets/ecrts-2026-cacheflow-F6.png)](../experimental/assets/ecrts-2026-cacheflow-F6.png)
+
+**F6，物理 p16，ECRTS 2026, LIPIcs 375, article 13, pp. 13:1–13:22, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2026-cacheflow.md#cacheflow-f6) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=16)。
+
+**先看图：** 纵轴是CPU利用率还是可调度任务集比例？为什么NONE虚线最高，能把它当作最好方法吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1–6.2/Table 1/F6：合成单处理器固定优先级任务系统，直接映射128 sets，U=0.10–1.00（0.05步长），3–10 tasks，log-uniform周期；per design point 30–1000个独立任务系统，固定seed 12345；95% CI宽度≤0.05可提前停止。图纵轴是被分析判为可调度的任务系统占比，不是每任务成功率或实际CPU吞吐。NONE忽略CRPD，并非同等安全分析；U约0.5–0.9时方法差距更明显。周期剪枝只适用于§4.1确定周期假设，不能从一般sporadic实验曲线主张该方法对任意释放模式都安全。
+
+**数据 → 画法：** 多个方法在连续利用率上的比例曲线适合判定区间与饱和点；说明每点样本、概率分母、方法假设及理想参考不具备的约束。
+
+</details>
+
+<a id="cacheflow-f7"></a>
+## 原图卡：CacheFlow F7：重载代价增大后的可调度性曲线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BRT=16复用F6方法、利用率与可调度比例刻度](../experimental/assets/ecrts-2026-cacheflow-F7.png)](../experimental/assets/ecrts-2026-cacheflow-F7.png)
+
+**F7，物理 p17，ECRTS 2026, LIPIcs 375, article 13, pp. 13:1–13:22, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2026-cacheflow.md#cacheflow-f7) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=17)。
+
+**先看图：** F7沿用F6纵轴，BRT从8到16是否代表缓存行数翻倍？可以称为硬件性能下降吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2–6.3/F6–F7：BRT表示一个块从主存重载的最坏时间参数，8→16不是cache sets、访问计数或实际硬件变慢的测量。更高BRT下CRPD惩罚变大，分析判定的可调度比例更早下降；方法在相同生成样本上比较，较紧上界可减少分析悲观性。论文未给图中BRT单位，沿用参数值不强行换算ns。注意F6/F7都使用相同0–1纵轴、相同扫点，NONE不计CRPD；不可据此宣称CacheFlow本身减少真实缓存延迟。
+
+**数据 → 画法：** 保持同一纵轴、图例与负载范围，将关键模型参数作为面板标题；把预测/分析结果的变化和物理测量区分。
+
+</details>
+
+<a id="cacheflow-f8"></a>
+## 原图卡：CacheFlow F8：低重载惩罚双面板敏感性
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![BRT=1与4，横纵坐标共享，底部共用13方法图例](../experimental/assets/ecrts-2026-cacheflow-F8.png)](../experimental/assets/ecrts-2026-cacheflow-F8.png)
+
+**F8，物理 p17，ECRTS 2026, LIPIcs 375, article 13, pp. 13:1–13:22, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2026-cacheflow.md#cacheflow-f8) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=17)。
+
+**先看图：** 双面板曲线几乎重叠，这是不是没有研究意义，或说明方法完全一样？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3/F8：BRT=1、4时，每次缓存重载损失较小，低中利用率各CRPD-aware分析结果接近1，在高利用率区域才分离；高BRT的F6/F7差距更大。图是比例随利用率的敏感性，不是相同任务CRPD误差；接近或重叠不证明方法等同。图只画均值，虽然采样停止使用置信区间，不应把视觉微小差异解释成统计显著。
+
+**数据 → 画法：** 展示机制收益在低成本条件下缩小的反例；小倍数图共享轴和图例，在正文说明CI、取样条件与重叠区不能推断的事项。
+
+</details>
+
+<a id="cacheflow-f9"></a>
+## 原图卡：CacheFlow F9：调和周期任务集下的边界条件
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![调和周期为8ms的2次幂倍数，BRT=8与16双面板](../experimental/assets/ecrts-2026-cacheflow-F9.png)](../experimental/assets/ecrts-2026-cacheflow-F9.png)
+
+**F9，物理 p18，ECRTS 2026, LIPIcs 375, article 13, pp. 13:1–13:22, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2026-cacheflow.md#cacheflow-f9) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=18)。
+
+**先看图：** F9和F6/F7一样的BRT值，为何还要单画？能否将F9的曲线减去F6得到剪枝收益？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3/F9：本图改变周期分布为harmonic periods（8ms的2次幂倍数），同刻释放更多，周期剪枝规则适用时可去掉不可行边；左BRT8右16。F6/F7是log-uniform任务周期，样本总体不同。不能跨图直接相减归因于剪枝；应在F9每个面板内比较FLOW与FLOW-PERIODIC、FLOW-CAPPED与FLOW-PERIODIC-CAPPED，并检查假设。中高利用率的剩余差距说明单靠去除不可能边仍不消除各方法的全部悲观性，非硬件缓存速度。
+
+**数据 → 画法：** 把不同负载生成规则放成独立实验，并用配对方法比较单一功能变体；面板题注明条件，避免把不同样本总体的差异视为消融。
+
+</details>

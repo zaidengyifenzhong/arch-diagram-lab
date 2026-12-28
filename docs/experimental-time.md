@@ -877,3 +877,22 @@ F4 四面板为同一 30002 trace 的 1,500 个 decode step 区段，八色对�
 **数据 → 画法：** 当模型允许例外时并列同一指标的条件对比，保留超界点而非裁掉；明确哪条界仍受保证、哪条是被改变的基线条件。
 
 </details>
+
+<a id="cacheflow-f10"></a>
+## 原图卡：CacheFlow F10：较大任务集上的平均分析耗时
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![20/30/40/50 tasks，与13种方法的平均宿主wall-clock秒数](../experimental/assets/ecrts-2026-cacheflow-F10.png)](../experimental/assets/ecrts-2026-cacheflow-F10.png)
+
+**F10，物理 p19，ECRTS 2026, LIPIcs 375, article 13, pp. 13:1–13:22, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2026-cacheflow.md#cacheflow-f10) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.13/LIPIcs.ECRTS.2026.13.pdf#page=19)。
+
+**先看图：** 纵轴的秒数是目标任务运行时还是分析器计算时长？横轴25、35、45是否也测试过？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.4/F10：caption给出|Γ|=20/30/40/50，图中的中间ticks只是坐标刻度，数据由raw CSV按任务集大小分组并对每个分析方法求均值，单位秒；不是目标任务实际CRPD，也不是§6.1提到的median。灰色COMBINED-UNION-MULTISET从约1s升到约15s，periodic/capped流方法几秒级，不能笼统称所有方法均不随规模增长。正文认为两种multiset都运行并排序导致高成本；图支持本样本范围的现象，非一般渐近复杂度证明。
+
+**数据 → 画法：** 有效性图之外另画分析器wall time随规模的变化，点标真实测量规模、时间边界与聚合统计；若几条低耗时曲线被大值挤压，可增局部放大，但保留全量尺度。
+
+</details>

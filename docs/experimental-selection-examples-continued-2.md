@@ -174,3 +174,8 @@
 | DAAT-MCS F5：配置×工作负载×每核相对退化分布 | 需要同时呈现配置与大量不同输入时用小多图/分布，图旁说明一次样本究竟是哪一级实验，区分核间指标方向、分母与阈值；不能把多个边际接受率当联合可行率。 | [DAAT-MCS F5](experimental-memory-arbitration.md#daat-mcs-f5) |
 | DAAT-MCS F6：每核配置热图与系统可接受性交集 | 配置筛选图可用矩阵呈现每项约束，再另列交集结果；数值、类别与合取符号用不同编码，防止只看局部最优忽略系统可行性。 | [DAAT-MCS F6](experimental-memory-arbitration.md#daat-mcs-f6) |
 | DAAT-MCS F7：由同一实验矩阵抽取的四个候选筛选过程 | 实验评价也可画决策树或裁剪路径：从全局矩阵选典型正例/反例，映射回每个输入与判断条件，保留空集案例；不要把选取的解释性案例当全部统计。 | [DAAT-MCS F7](experimental-memory-arbitration.md#daat-mcs-f7) |
+| CacheFlow F6：可调度任务集比例与总利用率 | 多个方法在连续利用率上的比例曲线适合判定区间与饱和点；说明每点样本、概率分母、方法假设及理想参考不具备的约束。 | [CacheFlow F6](experimental-memory-arbitration.md#cacheflow-f6) |
+| CacheFlow F7：重载代价增大后的可调度性曲线 | 保持同一纵轴、图例与负载范围，将关键模型参数作为面板标题；把预测/分析结果的变化和物理测量区分。 | [CacheFlow F7](experimental-memory-arbitration.md#cacheflow-f7) |
+| CacheFlow F8：低重载惩罚双面板敏感性 | 展示机制收益在低成本条件下缩小的反例；小倍数图共享轴和图例，在正文说明CI、取样条件与重叠区不能推断的事项。 | [CacheFlow F8](experimental-memory-arbitration.md#cacheflow-f8) |
+| CacheFlow F9：调和周期任务集下的边界条件 | 把不同负载生成规则放成独立实验，并用配对方法比较单一功能变体；面板题注明条件，避免把不同样本总体的差异视为消融。 | [CacheFlow F9](experimental-memory-arbitration.md#cacheflow-f9) |
+| CacheFlow F10：较大任务集上的平均分析耗时 | 有效性图之外另画分析器wall time随规模的变化，点标真实测量规模、时间边界与聚合统计；若几条低耗时曲线被大值挤压，可增局部放大，但保留全量尺度。 | [CacheFlow F10](experimental-time.md#cacheflow-f10) |
