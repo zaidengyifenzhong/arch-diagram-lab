@@ -115,3 +115,79 @@
 **数据 → 画法：** 受控扰动时间线用共享时间轴与阴影标注干预区间；类型堆叠明确每窗口单位，另给任务性能和对照以评价适配是否有效。
 
 </details>
+
+<a id="lmsysdojo-f3"></a>
+## 原图卡：LMSysDojo F3：benchmark筛选漏斗、组成与专家headroom
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![子系统、工作负载横条，model type/bound phase环图，五项速度比及筛选表](../experimental/assets/arxiv-2026-lmsysdojo-F3.png)](../experimental/assets/arxiv-2026-lmsysdojo-F3.png)
+
+**F3，物理 p5，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f3) · [原文](https://arxiv.org/pdf/2612.31405v1#page=5)。
+
+**先看图：** 39411→900→100是否是通过测试的百分比？MoE与VLM表中能够直接相加吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2/F3：39411合并PR扫描，900可重建测量设置，100项由clean measurement及专家E2E>1.075×噪声地板筛选（开发30、pre/post截止各35）。这些是benchmark构造筛选不是agent成功率。圆环模型类别互斥（MoE VLM算VLM），表中MoE/VLM份额可重叠。专家E2E geomean1.77×（同baseline，median1.43×），其余TTFT/ITL/TPS/RPS是不同指标，不是相加份额。语料2.3%入选测量，不外推全量PR。
+
+**数据 → 画法：** 数据集刻画可用计数横条、互斥组成环形、筛选漏斗/表及同基线headroom分面；明示统计对象和过滤条件，性能倍数不要塞入组成图。
+
+</details>
+
+<a id="lmsysdojo-f5"></a>
+## 原图卡：LMSysDojo F5：固定分析与整管线重跑的组内波动分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两种gap analysis的实心整管线/空心固定analysis，横轴log E2E speedup spread，ticks为中位数](../experimental/assets/arxiv-2026-lmsysdojo-F5.png)](../experimental/assets/arxiv-2026-lmsysdojo-F5.png)
+
+**F5，物理 p7，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f5) · [原文](https://arxiv.org/pdf/2612.31405v1#page=7)。
+
+**先看图：** 0.067与0.010是速度比吗？平方后中位数波动减少97–98%能否当成方差估计？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3–4/F5：点是item内重跑log E2E speedup的spread，横轴是spread尺度（非加速倍数），固定分析vs整管线两对；gap 0.067→0.010、structured 0.072→0.012，中位数平方比下降约97–98%。这是平方中位spread的比较，不是直接对全体样本方差、吞吐或平均性能的估计。固定analysis另重复implementer；提示分析对结果波动影响大，并非冻结任意分析就保证更快。
+
+**数据 → 画法：** 两因素重跑用同尺度点分布及中值标线；说明log指标、重跑粒度和统计定义，避免把平方中位数当普通方差或性能收益。
+
+</details>
+
+<a id="lmsysdojo-f7"></a>
+## 原图卡：LMSysDojo F7：交付patch、可学习组与同实现者归一化收益
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![上部两种未训练rollout诊断，下部相同Opus实现者的held-out normalized gain](../experimental/assets/arxiv-2026-lmsysdojo-F7.png)](../experimental/assets/arxiv-2026-lmsysdojo-F7.png)
+
+**F7，物理 p8，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f7) · [原文](https://arxiv.org/pdf/2612.31405v1#page=8)。
+
+**先看图：** 5.6%→64%是否同模型同任务预算的受控消融？0/67%代表正确patch比例吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4/F7：top为不同untrained setup：Qwen3.8-27B whole solver与Qwen3.5-9B analyzer+Opus5 implementer，模型、任务、预算、覆盖不同；patch交付5.6/64%，具有组内reward spread的rollout 0/67%，后者不是正确patch率。下部同Opus5 implementer与同benchmark protocol，K=1，Qwen3.5-9B analyzer收益1.5% vs Opus5 analyzer 55–62%；normalized gain=(patch speedup−1)/(expert speedup−1)，不是直接加速百分比。
+
+**数据 → 画法：** 比较训练瓶颈要按成功交付、有效学习信号与独立同设置性能三面板分开；若设置不同明确非受控，不把不同百分比相减。
+
+</details>
+
+<a id="lmsysdojo-f8"></a>
+## 原图卡：LMSysDojo F8：候选数量、oracle选择余量与检查筛选结果
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![70 held-out items E2E，K扫描，mean/pick/oracle点及stopped/pass小提琴](../experimental/assets/arxiv-2026-lmsysdojo-F8.png)](../experimental/assets/arxiv-2026-lmsysdojo-F8.png)
+
+**F8，物理 p11，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f8) · [原文](https://arxiv.org/pdf/2612.31405v1#page=11)。
+
+**先看图：** 76.9%是否代表端到端平均快76.9%？oracle能否作为无需测量的可部署策略？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5/F8覆盖两个held-out split共70项。normalized gain相对专家增益=(patch speedup−1)/(expert speedup−1)，100%匹配专家，正文按item截顶300%；K=10 iterative pick为76.9%，structured 73.7%，gap 68.3%，vanilla+ranker61.6%，无选择信号59.1%。post-hoc best-of-ten oracle使用已测结果，不能在只测一条的部署中直接选择。(c) checks拒绝48%/通过52%，已交付测量分析的group geometric mean 1.22×/1.78× E2E speedup，另一分母；筛选相关性不证明检查本身使任意候选加速。
+
+**数据 → 画法：** 候选选择研究把采样预算、随机池均值、可部署预测pick与后验oracle画清，另以组内分布验证筛选；归一化gain与绝对倍速不同面板。
+
+</details>

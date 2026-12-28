@@ -20576,6 +20576,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.2/F10：相同请求trace，首条到达后90–210s人为使大模型池忙碌，共120s；每15s柱统计适配决策的数量和类型，非请求完成数、token量或延迟。AFlow+HW-Router只能重定向模型调用，SymbioSys还能调整提示、努力、验证和工作流；图无精确数值纵轴刻度，不能读取每柱确切条数，亦不能单从堆叠类别证明性能改善。结合F9同负载质量/JCT、表3模型调用份额与slowdown；表3是另一统计，不能当F10同窗口数据。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f3",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F3",
+      "physical_page": 5,
+      "asset": "assets/arxiv-2026-lmsysdojo-F3.png",
+      "sha256": "648fbdd13594773cacce5f360e6ef918a8a8075d00bbd40176463371eeea8801",
+      "width": 2874,
+      "height": 1074,
+      "crop_box_pdf_points": [
+        58,
+        79,
+        537,
+        258
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2/F3：39411合并PR扫描，900可重建测量设置，100项由clean measurement及专家E2E>1.075×噪声地板筛选（开发30、pre/post截止各35）。这些是benchmark构造筛选不是agent成功率。圆环模型类别互斥（MoE VLM算VLM），表中MoE/VLM份额可重叠。专家E2E geomean1.77×（同baseline，median1.43×），其余TTFT/ITL/TPS/RPS是不同指标，不是相加份额。语料2.3%入选测量，不外推全量PR。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f5",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F5",
+      "physical_page": 7,
+      "asset": "assets/arxiv-2026-lmsysdojo-F5.png",
+      "sha256": "eac4888ec80201ce58f348d0e84925b2824bb6991dcbe68caeaabf28d68c7fb3",
+      "width": 1440,
+      "height": 882,
+      "crop_box_pdf_points": [
+        295,
+        545,
+        535,
+        692
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3–4/F5：点是item内重跑log E2E speedup的spread，横轴是spread尺度（非加速倍数），固定分析vs整管线两对；gap 0.067→0.010、structured 0.072→0.012，中位数平方比下降约97–98%。这是平方中位spread的比较，不是直接对全体样本方差、吞吐或平均性能的估计。固定analysis另重复implementer；提示分析对结果波动影响大，并非冻结任意分析就保证更快。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f7",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F7",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2026-lmsysdojo-F7.png",
+      "sha256": "a8524c832f18d5c66894e077bf6ba1be7ea5eb8030fb3600b4b7cc908eb0aea8",
+      "width": 1428,
+      "height": 1098,
+      "crop_box_pdf_points": [
+        297,
+        520,
+        535,
+        703
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4/F7：top为不同untrained setup：Qwen3.8-27B whole solver与Qwen3.5-9B analyzer+Opus5 implementer，模型、任务、预算、覆盖不同；patch交付5.6/64%，具有组内reward spread的rollout 0/67%，后者不是正确patch率。下部同Opus5 implementer与同benchmark protocol，K=1，Qwen3.5-9B analyzer收益1.5% vs Opus5 analyzer 55–62%；normalized gain=(patch speedup−1)/(expert speedup−1)，不是直接加速百分比。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f8",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F8",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-lmsysdojo-F8.png",
+      "sha256": "8dbabdb9e0b6b037ea4e37787bf7202b92393de9a8cfdb5dbbf1207a2dd2457b",
+      "width": 2874,
+      "height": 972,
+      "crop_box_pdf_points": [
+        58,
+        79,
+        537,
+        241
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5/F8覆盖两个held-out split共70项。normalized gain相对专家增益=(patch speedup−1)/(expert speedup−1)，100%匹配专家，正文按item截顶300%；K=10 iterative pick为76.9%，structured 73.7%，gap 68.3%，vanilla+ranker61.6%，无选择信号59.1%。post-hoc best-of-ten oracle使用已测结果，不能在只测一条的部署中直接选择。(c) checks拒绝48%/通过52%，已交付测量分析的group geometric mean 1.22×/1.78× E2E speedup，另一分母；筛选相关性不证明检查本身使任意候选加速。"
     }
   ],
   "sources": {
@@ -23907,6 +23983,27 @@
       "bytes": 737847,
       "sha256": "dc5bf5d7435d05b4c5f3eef9576b59be422272d88fc37a1719b95b65948e7e26",
       "license_evidence": "Exact arXiv 2612.32668v1 abstract declares CC BY 4.0. F9/F10 are author results plots and captions inspected; no separate third-party attribution or exclusion identified. F1–F8 include platform logos or unverified icon artwork; link to exact source rather than reproduce. A1 is a code/schema example and link-only.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-lmsysdojo": {
+      "title": "LMSysDojo: Building Scalable Analytical Agents for Optimizing LLM Serving Systems",
+      "authors": [
+        "Junyan Cheng",
+        "Xingqi Cui",
+        "Kaiqiang Xu",
+        "Chun-Liang Li",
+        "Tomas Pfister",
+        "Jinsung Yoon",
+        "Rui Meng"
+      ],
+      "version": "arXiv 2612.31405v1",
+      "doi": "10.48550/arXiv.2612.31405",
+      "url": "https://arxiv.org/pdf/2612.31405v1",
+      "bytes": 10995080,
+      "sha256": "9243bacf162a71456645f070c1a7ebd0255ddc3d0fe89dd3582b19f478bc4762",
+      "license_evidence": "Exact arXiv 2612.31405v1 abstract declares CC BY 4.0. F3/F5/F7/F8 author plots and captions inspected; no separate third-party attribution or license exception identified. F1/F2/F4/F6 contain brand logos, screenshots or unverified icon artwork; link-only. Later figures pending.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

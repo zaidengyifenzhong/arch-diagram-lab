@@ -16,6 +16,8 @@
   "仿真工具与执行工作流": "docs/design-browse.md#仿真工具与执行工作流",
   "browse-structure-continued": "docs/design-browse-structure-continued.md#browse-structure-continued",
   "browse-state-cards-continued": "docs/design-browse-state-continued.md#browse-state-cards-continued",
+  "browse-software-cards-continued": "docs/design-browse-runtime-continued.md#browse-software-cards-continued",
+  "browse-simulation-cards-continued": "docs/design-browse-runtime-continued.md#browse-simulation-cards-continued",
   "browse-software-cards": "docs/design-browse-runtime.md#browse-software-cards",
   "browse-state-cards": "docs/design-browse-runtime.md#browse-state-cards",
   "browse-simulation-cards": "docs/design-browse-runtime.md#browse-simulation-cards",

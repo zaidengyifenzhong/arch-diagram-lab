@@ -88,3 +88,7 @@
 | PallasBench F7：按任务和按输入配置的失败/慢速计数 | 用并列堆叠计数展示层次聚合的隐藏失败；标题写23/84不同分母和阈值，不能仅以任务均值代替每配置性能。 | [PallasBench F7](experimental-specialized-performance-continued.md#pallasbench-f7) |
 | SymbioSys F9：多负载质量、平均与尾部JCT及截尾下界 | 多负载系统数据可用行对齐的质量、均值、p95组合图，明确单位、方向、样本集及超时编码，不要把下界画成完整实测点。 | [SymbioSys F9](experimental-inference-serving-continued-2.md#symbiosys-f9) |
 | SymbioSys F10：暂态模型拥塞期间适配决策类型分解 | 受控扰动时间线用共享时间轴与阴影标注干预区间；类型堆叠明确每窗口单位，另给任务性能和对照以评价适配是否有效。 | [SymbioSys F10](experimental-inference-serving-continued-2.md#symbiosys-f10) |
+| LMSysDojo F3：benchmark筛选漏斗、组成与专家headroom | 数据集刻画可用计数横条、互斥组成环形、筛选漏斗/表及同基线headroom分面；明示统计对象和过滤条件，性能倍数不要塞入组成图。 | [LMSysDojo F3](experimental-inference-serving-continued-2.md#lmsysdojo-f3) |
+| LMSysDojo F5：固定分析与整管线重跑的组内波动分布 | 两因素重跑用同尺度点分布及中值标线；说明log指标、重跑粒度和统计定义，避免把平方中位数当普通方差或性能收益。 | [LMSysDojo F5](experimental-inference-serving-continued-2.md#lmsysdojo-f5) |
+| LMSysDojo F7：交付patch、可学习组与同实现者归一化收益 | 比较训练瓶颈要按成功交付、有效学习信号与独立同设置性能三面板分开；若设置不同明确非受控，不把不同百分比相减。 | [LMSysDojo F7](experimental-inference-serving-continued-2.md#lmsysdojo-f7) |
+| LMSysDojo F8：候选数量、oracle选择余量与检查筛选结果 | 候选选择研究把采样预算、随机池均值、可部署预测pick与后验oracle画清，另以组内分布验证筛选；归一化gain与绝对倍速不同面板。 | [LMSysDojo F8](experimental-inference-serving-continued-2.md#lmsysdojo-f8) |

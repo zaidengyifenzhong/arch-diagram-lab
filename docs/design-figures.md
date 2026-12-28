@@ -13,9 +13,9 @@
 | [硬件还是工具](design-browse.md#browse-hardware-tool) | [<img src="../gallery/assets/arxiv-2026-tensorbridge-F3-19d187e5149da468.png" alt="GEMM tile到CTA、SM和载入、反量化、MMA三级" width="240">](design-browse.md#browse-hardware-tool) |
 | [资源与系统边界](design-browse.md#browse-structure) | [<img src="../gallery/assets/arxiv-2026-decompresso-F1-2a5885934fa41807.png" alt="DRAM、核间网络、路由器、本地 L1 SRAM 与矩阵单元上的三种解压位置" width="240">](design-browse.md#browse-structure) |
 | [数据流与任务映射](design-browse.md#browse-flow) | [<img src="../gallery/assets/arxiv-2026-decompresso-F2-fc5dc85e64bfb5d1.png" alt="operand tile 中 segment、record、seek point、压缩数据与原始格式对照" width="240">](design-browse.md#browse-flow) |
-| [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-pallasbench-F5-7083fc7239022da8.png" alt="Orchestrator/state.json、worker六阶段、compile修复上限、TPU job queue和知识库" width="240">](design-browse-runtime.md#browse-software-cards) |
+| [软件接口与运行时](design-browse-runtime.md#browse-software-cards) | [<img src="../gallery/assets/arxiv-2026-rpc-accel-sched-F4-2fe13b689e969f6e.png" alt="客户端、N连接、synthetic request/response、分布延迟、日志与可同机server" width="240">](design-browse-runtime.md#browse-software-cards) |
 | [协议与状态表示](design-browse-runtime.md#browse-state-cards) | [<img src="../gallery/assets/arxiv-2026-coverpipe-F1-a74844a96419632d.png" alt="1F1B四stage分别有计算、发送、接收泳道，显示残差重叠转发" width="240">](design-browse-runtime.md#browse-state-cards) |
-| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-heterogeneity-F1-b8c04f31064eb8ff.png" alt="左搜索基线或LLM团队，中validator及解析器，右得分与方法学，拒绝和合法反馈路径" width="240">](design-browse-runtime.md#browse-simulation-cards) |
+| [仿真与执行工作流](design-browse-runtime.md#browse-simulation-cards) | [<img src="../gallery/assets/arxiv-2026-foldsim-F7-278c920fc6f3217e.png" alt="HBM2/HBM3/GDDR6目标参数表、可写configuration registers及目标请求队列/日历与宿主HBM" width="240">](design-browse-runtime.md#browse-simulation-cards) |
 
 ## 完整案例分册
 
@@ -29,7 +29,7 @@
 - [数据表示、存储层次与处理路径](design-data-paths.md)：68 张完整原图卡。
 - [仿真框架、目标模型与执行平台](design-simulators.md)：53 张完整原图卡。
 
-[硬件、资源与数据流缩略图](design-browse.md) · [硬件资源与系统边界（续）](design-browse-structure-continued.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [协议状态（续）](design-browse-state-continued.md) · [读图练习](exercises.md)
+[硬件、资源与数据流缩略图](design-browse.md) · [硬件资源与系统边界（续）](design-browse-structure-continued.md) · [软件、协议与仿真缩略图及按名称导航](design-browse-runtime.md) · [软件与仿真（续）](design-browse-runtime-continued.md) · [协议状态（续）](design-browse-state-continued.md) · [读图练习](exercises.md)
 
 [单列技术资料：CloudSim Plus 工具模块／模拟对象对读](../technical/README.md#cloudsimplus-f1)（作者白皮书原图；不计论文图库或设计精选）
 
@@ -87,6 +87,12 @@
 
 <a id="browse-state-cards-continued"></a>
 [browse-state-cards-continued](design-browse-state-continued.md#browse-state-cards-continued)
+
+<a id="browse-software-cards-continued"></a>
+[browse-software-cards-continued](design-browse-runtime-continued.md#browse-software-cards-continued)
+
+<a id="browse-simulation-cards-continued"></a>
+[browse-simulation-cards-continued](design-browse-runtime-continued.md#browse-simulation-cards-continued)
 
 <a id="browse-software-cards"></a>
 [browse-software-cards](design-browse-runtime.md#browse-software-cards)
