@@ -676,3 +676,72 @@ F1先定位Transformer encoder内GEMM和非GEMM操作；F2区分SA阵列与SIMD�
 **选图建议：** 对优化策略给出有利与不利访问模式，复用原矩阵与线性地址语法，用编号展示顺序而非周期；性能试验验证非热点损失是否抵消热点收益。
 
 </details>
+
+<a id="case-grrof"></a>
+## 230. GRROF：从多核目标存储拓扑、请求路径到协调仲裁与延迟组成
+
+F1复用同一目标硬件拓扑表达七类请求，F2指出全局共享状态如何连接每个局部仲裁器，F3以固定请求序列比较独立与协同仲裁，F4将DRAM请求时间组成进一步细化。F3是计算例，F4是符号推导；二者都不能替代F5–F8的分析界与仿真实证。
+
+### F1：多级共享内存拓扑与七种请求路径
+
+[![(a)多核私有L1、分立请求/响应总线、banked LLC、MC、DRAM，(b)–(h)七种读与回写路径](../gallery/assets/ecrts-2023-grrof-F1-da1f2dfb1a9115e6.png)](../gallery/papers/ecrts-2023-grrof.md#f1)
+
+*样本外原图 · GRROF · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2023-grrof.md#f1) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=6)*
+
+**先看图：** 七个场景是否是每个缓存未命中都必经的七阶段？BANK与RESP总是串行吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3：F1(a)为目标系统，私有L1、共享且按集合分区的LLC、不同仲裁资源；(b–e)是L1 miss需求请求，分别LLC hit、LLC写回buffer hit、MC buffer hit及DRAM访问；(f–h)是脏行回写，区分L1驱逐、LLC驱逐且L1 clean、LLC驱逐且L1 dirty。T2–T4利用miss forwarding，在BANK与RESP可并行；(g)失效通知专用总线不参与仲裁，无独立阶段。图中A编号标仲裁位置，并非所有请求统一相同阶段或精确延迟。DRAM延迟界按关闭行等最坏条件分析。
+
+**选图建议：** 用一幅全局拓扑作基准，再在小面板中保留相同模块和颜色只突出对应请求走过的资源；区分串行、并行和免仲裁动作。
+
+</details>
+
+### F2：共享全局状态协调局部仲裁器
+
+[![多核系统中GRROF Engine队列、各仲裁位置及LLC/DRAM总线](../gallery/assets/ecrts-2023-grrof-F2-dec798f30e681a08.png)](../gallery/papers/ecrts-2023-grrof.md#f2)
+
+*样本外原图 · GRROF · 物理 p10 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2023-grrof.md#f2) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=10)*
+
+**先看图：** 引入全局GRROF Engine就等于整套内存只剩一个串行仲裁器吗？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1/F2：每个共享资源保留独立仲裁器（REQ、RESP、LLC各bank、SBUS及MC/DRAM相关仲裁），以保留不同资源之间并行性；GRROF Engine共享跨核RR顺序及每核请求FIFO相对顺序，所有仲裁器依照它们协调选择。调度规则优先各核最旧ready请求；若无可服务的最旧请求，则可选年轻ready请求。核心保留RR首位直至其最旧请求退休。图未量化共享状态传递费用及频率；目的是维持相对顺序，不等于全局串行化。
+
+**选图建议：** 画出中央控制状态和局部资源的关系，用重复仲裁标志保留并行性，明确发布共享状态与真正数据服务的区别。
+
+</details>
+
+### F3：独立RR与全局协调的同请求序列时序举例
+
+[![两幅REQ、七个BANK、RESP的例示时间线，按核颜色及每核FIFO和跨核RR状态](../gallery/assets/ecrts-2023-grrof-F3-a89a83873af391d5.png)](../gallery/papers/ecrts-2023-grrof.md#f3)
+
+*样本外原图 · GRROF · 物理 p12 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2023-grrof.md#f3) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=12)*
+
+**先看图：** 下图为何即使年轻请求提前完成，核的RR首位仍可能没有变化？58到39是不是整体真实应用加速比？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1/F3：固定3核、每核3个请求，REQ/BANK/RESP服务2/10/5周期是假定例子。上图每资源独立RR，r1,1经过BANK后再被其他请求甚至更晚的r1,3阻塞，到58退休；下图维持全局跨核/每核年龄优先，r1,1到39退休。P3虽年轻r3,2在24退休，但其最旧r3,1仍未完成，故保留优先位置。此为说明可能阻塞路径的构造时序，不是实际SPEC负载统计或保证每请求都从58缩至39。
+
+**选图建议：** 在前后对照中保持同一请求顺序、服务时间、资源行及颜色编码，额外绘出调度状态的变化帮助定位反例；不要把理论时间例当实测分布。
+
+</details>
+
+### F4：DRAM请求的命令就绪与延迟组成符号图
+
+[![目标请求到达A、PRE(P)、ACT(A)、CAS(C)、DATA传输及D_PRE/D_ACT/D_CAS与t约束](../gallery/assets/ecrts-2023-grrof-F4-4c86b8e0adcfc19c.png)](../gallery/papers/ecrts-2023-grrof.md#f4)
+
+*样本外原图 · GRROF · 物理 p14 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2023-grrof.md#f4) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=14)*
+
+**先看图：** 图中三个D与固定t项分别由什么造成？能否按箭头长度计算实际纳秒？
+
+<details><summary>核对答案与画法</summary>
+
+§5.1/F4：最坏情况假定目标请求与干扰请求均需PRE/ACT/CAS；同一bank及命令/数据之间的intra-bank固定约束用t项标记，其他bank同类型命令产生的仲裁等待用D_PRE、D_ACT、D_CAS表示。私有bank假设下，同bank约束来自本核命令，其他核造成跨bank约束。图只表达分析分解，箭头长度未量化，推导全局界须用§5的delay composition条件、干扰请求数量与资源竞争，不可简单把各阶段最坏值相加后当紧界。
+
+**选图建议：** 用命令标签、就绪事件、固定时序限制和可变竞争等待符号区分时延来源；明确是假设下的推导图，实际观测/界对照独立成图。
+
+</details>

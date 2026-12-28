@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**203篇 / 740个非实验图示条目（737个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**204篇 / 744个非实验图示条目（741个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -1067,3 +1067,8 @@ EDA工具与电路设计表示 · HW/SW协同设计的控制数据流图及跨�
 专用加速器与可重构/存内计算平台 · 面向SA/SIMD加速器kernel尺寸的Transformer分块内存布局与访问局部性 · 5张
 
 [![左侧encoder层、右侧单head的Q/K/V投影和GEMM、转置、Softmax；灰填充与虚线框区分计算类型](assets/parma-ditam-2024-bwma-F1-959dc9069c7325aa.png)](papers/parma-ditam-2024-bwma.md#f1)
+
+## [GRROF](papers/ecrts-2023-grrof.md)
+缓存、地址转换与DRAM系统 · 实时多核的多层存储访问延迟界、全局Round-Robin Oldest First协调仲裁 · 4张
+
+[![(a)多核私有L1、分立请求/响应总线、banked LLC、MC、DRAM，(b)–(h)七种读与回写路径](assets/ecrts-2023-grrof-F1-da1f2dfb1a9115e6.png)](papers/ecrts-2023-grrof.md#f1)

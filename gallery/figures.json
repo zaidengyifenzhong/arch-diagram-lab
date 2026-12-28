@@ -17134,6 +17134,102 @@
       "alt_text": "两种布局的相同地址条，红圈数字标前8个逻辑访问元素",
       "source_note": "§3.2/F5：数字为逻辑访问次序；逐行Softmax/Normalization在RWMA连续，BWMA分到两个块位置，增加索引和读写负担；转置读在两布局均非连续，但BWMA邻近元素更集中，图只画读取，正文说明两种布局转置写回均连续。Activation逐元素、不单列读写。相同8个元素的访问序列不是时间度量，非GEMM取舍需比较F7实际仿真时间构成。",
       "paper_notice": "出版社PDF物理p1明确 CC BY 4.0，©三位作者。F1–F5为算法、硬件与地址布局机制图，图注未见单独第三方署名；F6–F9为gem5-X/TiC-SAT仿真结果，实验图另列。未运行模拟器、未验证芯片。"
+    },
+    {
+      "id": "ecrts-2023-grrof-F1-da1f2dfb1a9115e6",
+      "asset": "assets/ecrts-2023-grrof-F1-da1f2dfb1a9115e6.png",
+      "paper_id": "ecrts-2023-grrof",
+      "paper_short": "GRROF",
+      "paper_title": "A Tight Holistic Memory Latency Bound Through Coordinated Management of Memory Resources",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "多级共享内存拓扑与七种请求路径",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 2136,
+      "height": 1818,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=6",
+      "source_version": "ECRTS 2023, LIPIcs 262, article 17, exact 25-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Shorouk Abdelhalim、Danesh Germchi、Mohamed Hossam、Rodolfo Pellizzoni、Mohamed Hassan. A Tight Holistic Memory Latency Bound Through Coordinated Management of Memory Resources. ECRTS 2023, LIPIcs 262, article 17, exact 25-page publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2023.17. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "(a)多核私有L1、分立请求/响应总线、banked LLC、MC、DRAM，(b)–(h)七种读与回写路径",
+      "source_note": "§3：F1(a)为目标系统，私有L1、共享且按集合分区的LLC、不同仲裁资源；(b–e)是L1 miss需求请求，分别LLC hit、LLC写回buffer hit、MC buffer hit及DRAM访问；(f–h)是脏行回写，区分L1驱逐、LLC驱逐且L1 clean、LLC驱逐且L1 dirty。T2–T4利用miss forwarding，在BANK与RESP可并行；(g)失效通知专用总线不参与仲裁，无独立阶段。图中A编号标仲裁位置，并非所有请求统一相同阶段或精确延迟。DRAM延迟界按关闭行等最坏条件分析。",
+      "paper_notice": "出版社PDF物理p1明确CC BY 4.0，©五位作者。F1–F4为系统模型、请求类型、协调控制和理论时序举例，未见独立第三方图署名；F5–F8为仿真及分析界对照，另归实验轨。本文论证特定仲裁/存储系统假设下的延迟界，非对所有真实多核平台的实测保证。"
+    },
+    {
+      "id": "ecrts-2023-grrof-F2-dec798f30e681a08",
+      "asset": "assets/ecrts-2023-grrof-F2-dec798f30e681a08.png",
+      "paper_id": "ecrts-2023-grrof",
+      "paper_short": "GRROF",
+      "paper_title": "A Tight Holistic Memory Latency Bound Through Coordinated Management of Memory Resources",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "共享全局状态协调局部仲裁器",
+      "category": "非实验图",
+      "pdf_page": 10,
+      "width": 744,
+      "height": 882,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=10",
+      "source_version": "ECRTS 2023, LIPIcs 262, article 17, exact 25-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Shorouk Abdelhalim、Danesh Germchi、Mohamed Hossam、Rodolfo Pellizzoni、Mohamed Hassan. A Tight Holistic Memory Latency Bound Through Coordinated Management of Memory Resources. ECRTS 2023, LIPIcs 262, article 17, exact 25-page publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2023.17. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "多核系统中GRROF Engine队列、各仲裁位置及LLC/DRAM总线",
+      "source_note": "§4.1/F2：每个共享资源保留独立仲裁器（REQ、RESP、LLC各bank、SBUS及MC/DRAM相关仲裁），以保留不同资源之间并行性；GRROF Engine共享跨核RR顺序及每核请求FIFO相对顺序，所有仲裁器依照它们协调选择。调度规则优先各核最旧ready请求；若无可服务的最旧请求，则可选年轻ready请求。核心保留RR首位直至其最旧请求退休。图未量化共享状态传递费用及频率；目的是维持相对顺序，不等于全局串行化。",
+      "paper_notice": "出版社PDF物理p1明确CC BY 4.0，©五位作者。F1–F4为系统模型、请求类型、协调控制和理论时序举例，未见独立第三方图署名；F5–F8为仿真及分析界对照，另归实验轨。本文论证特定仲裁/存储系统假设下的延迟界，非对所有真实多核平台的实测保证。"
+    },
+    {
+      "id": "ecrts-2023-grrof-F3-a89a83873af391d5",
+      "asset": "assets/ecrts-2023-grrof-F3-a89a83873af391d5.png",
+      "paper_id": "ecrts-2023-grrof",
+      "paper_short": "GRROF",
+      "paper_title": "A Tight Holistic Memory Latency Bound Through Coordinated Management of Memory Resources",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "独立RR与全局协调的同请求序列时序举例",
+      "category": "非实验图",
+      "pdf_page": 12,
+      "width": 1854,
+      "height": 1530,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=12",
+      "source_version": "ECRTS 2023, LIPIcs 262, article 17, exact 25-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Shorouk Abdelhalim、Danesh Germchi、Mohamed Hossam、Rodolfo Pellizzoni、Mohamed Hassan. A Tight Holistic Memory Latency Bound Through Coordinated Management of Memory Resources. ECRTS 2023, LIPIcs 262, article 17, exact 25-page publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2023.17. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "两幅REQ、七个BANK、RESP的例示时间线，按核颜色及每核FIFO和跨核RR状态",
+      "source_note": "§4.1/F3：固定3核、每核3个请求，REQ/BANK/RESP服务2/10/5周期是假定例子。上图每资源独立RR，r1,1经过BANK后再被其他请求甚至更晚的r1,3阻塞，到58退休；下图维持全局跨核/每核年龄优先，r1,1到39退休。P3虽年轻r3,2在24退休，但其最旧r3,1仍未完成，故保留优先位置。此为说明可能阻塞路径的构造时序，不是实际SPEC负载统计或保证每请求都从58缩至39。",
+      "paper_notice": "出版社PDF物理p1明确CC BY 4.0，©五位作者。F1–F4为系统模型、请求类型、协调控制和理论时序举例，未见独立第三方图署名；F5–F8为仿真及分析界对照，另归实验轨。本文论证特定仲裁/存储系统假设下的延迟界，非对所有真实多核平台的实测保证。"
+    },
+    {
+      "id": "ecrts-2023-grrof-F4-4c86b8e0adcfc19c",
+      "asset": "assets/ecrts-2023-grrof-F4-4c86b8e0adcfc19c.png",
+      "paper_id": "ecrts-2023-grrof",
+      "paper_short": "GRROF",
+      "paper_title": "A Tight Holistic Memory Latency Bound Through Coordinated Management of Memory Resources",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "DRAM请求的命令就绪与延迟组成符号图",
+      "category": "非实验图",
+      "pdf_page": 14,
+      "width": 1656,
+      "height": 402,
+      "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=14",
+      "source_version": "ECRTS 2023, LIPIcs 262, article 17, exact 25-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Shorouk Abdelhalim、Danesh Germchi、Mohamed Hossam、Rodolfo Pellizzoni、Mohamed Hassan. A Tight Holistic Memory Latency Bound Through Coordinated Management of Memory Resources. ECRTS 2023, LIPIcs 262, article 17, exact 25-page publisher PDF. DOI: https://doi.org/10.4230/LIPIcs.ECRTS.2023.17. Source: https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "目标请求到达A、PRE(P)、ACT(A)、CAS(C)、DATA传输及D_PRE/D_ACT/D_CAS与t约束",
+      "source_note": "§5.1/F4：最坏情况假定目标请求与干扰请求均需PRE/ACT/CAS；同一bank及命令/数据之间的intra-bank固定约束用t项标记，其他bank同类型命令产生的仲裁等待用D_PRE、D_ACT、D_CAS表示。私有bank假设下，同bank约束来自本核命令，其他核造成跨bank约束。图只表达分析分解，箭头长度未量化，推导全局界须用§5的delay composition条件、干扰请求数量与资源竞争，不可简单把各阶段最坏值相加后当紧界。",
+      "paper_notice": "出版社PDF物理p1明确CC BY 4.0，©五位作者。F1–F4为系统模型、请求类型、协调控制和理论时序举例，未见独立第三方图署名；F5–F8为仿真及分析界对照，另归实验轨。本文论证特定仲裁/存储系统假设下的延迟界，非对所有真实多核平台的实测保证。"
     }
   ],
   "paper_objects": [
@@ -18151,6 +18247,11 @@
       "paper_id": "parma-ditam-2024-bwma",
       "object_group": "专用加速器与可重构/存内计算平台",
       "specific_object": "面向SA/SIMD加速器kernel尺寸的Transformer分块内存布局与访问局部性"
+    },
+    {
+      "paper_id": "ecrts-2023-grrof",
+      "object_group": "缓存、地址转换与DRAM系统",
+      "specific_object": "实时多核的多层存储访问延迟界、全局Round-Robin Oldest First协调仲裁"
     }
   ],
   "reading_guides": [
@@ -25363,7 +25464,45 @@
           "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=8"
         }
       ]
+    },
+    {
+      "paper_id": "ecrts-2023-grrof",
+      "primary_object": "缓存、地址转换与DRAM系统",
+      "specific_object": "实时多核的多层存储访问延迟界、全局Round-Robin Oldest First协调仲裁",
+      "conditional_design_advice": "多级存储系统论文要把硬件拓扑和不同请求经过的资源路径分开，局部仲裁与全局共享状态标清；用同一请求例展示时间差与条件，另给形式化延迟界和仿真观测对照。",
+      "this_paper_figure_sequence": "F1目标结构与七类读/回写路径 → F2协调仲裁管理架构 → F3独立/协调请求时序示意 → F4请求分解与DRAM时序约束 → F5–F8分析与仿真评估。",
+      "source_ambiguity_or_scope": "出版社PDF物理p1明确CC BY 4.0，©五位作者。F1–F4为系统模型、请求类型、协调控制和理论时序举例，未见独立第三方图署名；F5–F8为仿真及分析界对照，另归实验轨。本文论证特定仲裁/存储系统假设下的延迟界，非对所有真实多核平台的实测保证。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=6"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            10
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=10"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            12
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=12"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            14
+          ],
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.17/LIPIcs.ECRTS.2023.17.pdf#page=14"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录203篇论文的740个非实验图示条目（737个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa、LAMINA、BWMA 共157篇／508条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录204篇论文的744个非实验图示条目（741个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa、LAMINA、BWMA、GRROF 共158篇／512条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
