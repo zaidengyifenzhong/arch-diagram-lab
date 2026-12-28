@@ -2,7 +2,7 @@
 
 [按论文找来源](README.md) · [实验图卡](../docs/experimental-figures.md) · [逐图机器可读记录](figures.json)
 
-精确 arXiv v3（Proc. ACM Meas. Anal. Comput. Syst., June 2026, DOI [10.1145/3805644](https://doi.org/10.1145/3805644)），版本页及 PDF 首页明确 CC BY 4.0。F1–F4 为实验／实证原图：功耗时间序列、截断条件下的分布/向量、层次聚类和资源利用聚类。F5–F12 后续整理。该论文的编号图均作为实证分析来源，非硬件框图，不增加非实验图库。
+精确 arXiv v3（Proc. ACM Meas. Anal. Comput. Syst., June 2026, DOI [10.1145/3805644](https://doi.org/10.1145/3805644)），版本页及 PDF 首页明确 CC BY 4.0。F1–F8 为实验／实证原图：功耗时间序列、截断条件下的分布/向量、层次聚类和资源利用聚类。F5–F8 跨应用功耗CDF、频率控制性能扫描与目标验证；F9–F12 后续整理。该论文的编号图均作为实证分析来源，非硬件框图，不增加非实验图库。
 
 <a id="minos-f1"></a>
 ## Minos F1：GPU瞬时功耗与50ms平均功耗序列
@@ -55,3 +55,55 @@
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F4图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F4以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="minos-f5"></a>
+## Minos F5：按功耗类分面的条件累积分布
+
+[原文物理 p15](https://arxiv.org/pdf/2604.03591v3#page=15) · [读图与统计边界](../docs/experimental-specialized-performance-continued.md#minos-f5)
+
+![三类功耗分面，同单位xTDP与1×虚线，多应用CDF](assets/arxiv-2026-minos-F5.png)
+
+署名：Rutwik Jain、Yiwei Jiang、Matthew D. Sinclair、Shivaram Venkataraman。*Minos: Systematically Classifying Performance and Power Characteristics of GPU Workloads on HPC Clusters*。[arXiv DOI 10.48550/arXiv.2604.03591](https://doi.org/10.48550/arXiv.2604.03591)。样本外；27页 [arXiv 2604.03591v3](https://arxiv.org/abs/2604.03591v3) PDF，不混用正式会议版图号及许可。源文件 2,560,590 字节，SHA-256 `9447c94b797a3591bc36f9b6c6ea2b0a76d2da29ad6b98e2c33f1c7e86927528`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F5图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F5以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="minos-f6"></a>
+## Minos F6：频率上限与固定频率的功耗CDF比较
+
+[原文物理 p15](https://arxiv.org/pdf/2604.03591v3#page=15) · [读图与统计边界](../docs/experimental-specialized-performance-continued.md#minos-f6)
+
+![两行六列按功耗类×cap/pin，小多图多频率色线，1×TDP参考](assets/arxiv-2026-minos-F6.png)
+
+署名：Rutwik Jain、Yiwei Jiang、Matthew D. Sinclair、Shivaram Venkataraman。*Minos: Systematically Classifying Performance and Power Characteristics of GPU Workloads on HPC Clusters*。[arXiv DOI 10.48550/arXiv.2604.03591](https://doi.org/10.48550/arXiv.2604.03591)。样本外；27页 [arXiv 2604.03591v3](https://arxiv.org/abs/2604.03591v3) PDF，不混用正式会议版图号及许可。源文件 2,560,590 字节，SHA-256 `9447c94b797a3591bc36f9b6c6ea2b0a76d2da29ad6b98e2c33f1c7e86927528`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F6图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F6以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="minos-f7"></a>
+## Minos F7：不同资源类别随频率的执行时间损失
+
+[原文物理 p16](https://arxiv.org/pdf/2604.03591v3#page=16) · [读图与统计边界](../docs/experimental-specialized-performance-continued.md#minos-f7)
+
+![三组9个小面板，频率MHz、相对运行时间增加百分比，LLM prefill/decode](assets/arxiv-2026-minos-F7.png)
+
+署名：Rutwik Jain、Yiwei Jiang、Matthew D. Sinclair、Shivaram Venkataraman。*Minos: Systematically Classifying Performance and Power Characteristics of GPU Workloads on HPC Clusters*。[arXiv DOI 10.48550/arXiv.2604.03591](https://doi.org/10.48550/arXiv.2604.03591)。样本外；27页 [arXiv 2604.03591v3](https://arxiv.org/abs/2604.03591v3) PDF，不混用正式会议版图号及许可。源文件 2,560,590 字节，SHA-256 `9447c94b797a3591bc36f9b6c6ea2b0a76d2da29ad6b98e2c33f1c7e86927528`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F7图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F7以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="minos-f8"></a>
+## Minos F8：两个新工作负载的power/performance约束选择与实测
+
+[原文物理 p18](https://arxiv.org/pdf/2604.03591v3#page=18) · [读图与统计边界](../docs/experimental-specialized-performance-continued.md#minos-f8)
+
+![四面板：近邻p90功率/性能loss频率扫描，预测与实测，1.3×TDP和5%目标](assets/arxiv-2026-minos-F8.png)
+
+署名：Rutwik Jain、Yiwei Jiang、Matthew D. Sinclair、Shivaram Venkataraman。*Minos: Systematically Classifying Performance and Power Characteristics of GPU Workloads on HPC Clusters*。[arXiv DOI 10.48550/arXiv.2604.03591](https://doi.org/10.48550/arXiv.2604.03591)。样本外；27页 [arXiv 2604.03591v3](https://arxiv.org/abs/2604.03591v3) PDF，不混用正式会议版图号及许可。源文件 2,560,590 字节，SHA-256 `9447c94b797a3591bc36f9b6c6ea2b0a76d2da29ad6b98e2c33f1c7e86927528`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

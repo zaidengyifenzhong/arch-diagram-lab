@@ -128,3 +128,7 @@
 | Minos F2：条件功耗CDF、分箱直方图与特征向量 | 分布图配一组分箱直方图及输入特征向量，明确筛选条件、共同分母和箱宽；物理阈值与数据纳入阈值不同要单列。 | [Minos F2](experimental-specialized-performance-continued.md#minos-f2) |
 | Minos F3：功耗分布向量的层次聚类树 | 层次聚类树明确输入特征、距离/链接方式、展示阈值与真正决策算法的关系；树高勿当原始性能或因果关系。 | [Minos F3](experimental-specialized-performance-continued.md#minos-f3) |
 | Minos F4：GPU算力与DRAM利用率K-means散点分类 | 资源散点聚类图给坐标定义、聚合权重、K的选择根据和可识别点标签；把经验分组和真正硬件瓶颈验证区分。 | [Minos F4](experimental-specialized-performance-continued.md#minos-f4) |
+| Minos F5：按功耗类分面的条件累积分布 | 采用同轴小多图比较组内离散性，阈值与图例保持一致；若分类名称跨图有歧义，标题、图注和实际输入特征必须核对。 | [Minos F5](experimental-specialized-performance-continued.md#minos-f5) |
+| Minos F6：频率上限与固定频率的功耗CDF比较 | 小多图按控制方式和工作负载成对，统一颜色频率及阈值线；若CDF形状变化，要区分比例、幅度、持续时长与绝对次数。 | [Minos F6](experimental-specialized-performance-continued.md#minos-f6) |
+| Minos F7：不同资源类别随频率的执行时间损失 | 频率敏感性图在相同输入与基线下报告相对执行时间，标出0参考并清楚显示面板纵轴区间；必要时分阶段画。 | [Minos F7](experimental-specialized-performance-continued.md#minos-f7) |
+| Minos F8：两个新工作负载的power/performance约束选择与实测 | 把近邻选参依据和目标工作负载独立实测分面，明确误差是目标约束违反量还是预测–测量差；在目标内截到0要直接说明。 | [Minos F8](experimental-specialized-performance-continued.md#minos-f8) |

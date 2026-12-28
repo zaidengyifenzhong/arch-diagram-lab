@@ -7,6 +7,7 @@
 
 | 原图与读法 | 数据 → 画法 |
 |---|---|
+| **Minos F5：按功耗类分面的条件累积分布**<br>[<img src="../experimental/assets/arxiv-2026-minos-F5.png" alt="三类功耗分面，同单位xTDP与1×虚线，多应用CDF" width="260">](../experimental/assets/arxiv-2026-minos-F5.png)<br>[读法](experimental-specialized-performance-continued.md#minos-f5) · [署名](../experimental/credits-arxiv-2026-minos.md#minos-f5) | 采用同轴小多图比较组内离散性，阈值与图例保持一致；若分类名称跨图有歧义，标题、图注和实际输入特征必须核对。 |
 | **Minos F4：GPU算力与DRAM利用率K-means散点分类**<br>[<img src="../experimental/assets/arxiv-2026-minos-F4.png" alt="SM与DRAM throughput二维，C/H/M三类点及应用图例" width="260">](../experimental/assets/arxiv-2026-minos-F4.png)<br>[读法](experimental-specialized-performance-continued.md#minos-f4) · [署名](../experimental/credits-arxiv-2026-minos.md#minos-f4) | 资源散点聚类图给坐标定义、聚合权重、K的选择根据和可识别点标签；把经验分组和真正硬件瓶颈验证区分。 |
 | **Minos F3：功耗分布向量的层次聚类树**<br>[<img src="../experimental/assets/arxiv-2026-minos-F3.png" alt="工作负载叶节点、cosine distance标注、红色0.72水平分割线与三类颜色" width="260">](../experimental/assets/arxiv-2026-minos-F3.png)<br>[读法](experimental-specialized-performance-continued.md#minos-f3) · [署名](../experimental/credits-arxiv-2026-minos.md#minos-f3) | 层次聚类树明确输入特征、距离/链接方式、展示阈值与真正决策算法的关系；树高勿当原始性能或因果关系。 |
 | **Minos F2：条件功耗CDF、分箱直方图与特征向量**<br>[<img src="../experimental/assets/arxiv-2026-minos-F2.png" alt="同一LLM功耗样本，左CDF和1×TDP竖线，右分箱宽0.1的频率，底部向量v" width="260">](../experimental/assets/arxiv-2026-minos-F2.png)<br>[读法](experimental-specialized-performance-continued.md#minos-f2) · [署名](../experimental/credits-arxiv-2026-minos.md#minos-f2) | 分布图配一组分箱直方图及输入特征向量，明确筛选条件、共同分母和箱宽；物理阈值与数据纳入阈值不同要单列。 |

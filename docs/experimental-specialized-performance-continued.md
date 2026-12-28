@@ -723,3 +723,79 @@
 **数据 → 画法：** 资源散点聚类图给坐标定义、聚合权重、K的选择根据和可识别点标签；把经验分组和真正硬件瓶颈验证区分。
 
 </details>
+
+<a id="minos-f5"></a>
+## 原图卡：Minos F5：按功耗类分面的条件累积分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三类功耗分面，同单位xTDP与1×虚线，多应用CDF](../experimental/assets/arxiv-2026-minos-F5.png)](../experimental/assets/arxiv-2026-minos-F5.png)
+
+**F5，物理 p15，arXiv 2604.03591v3，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-minos.md#minos-f5) · [原文](https://arxiv.org/pdf/2604.03591v3#page=15)。
+
+**先看图：** 第三个面板上方写Hybrid，底部写Mixed，这是否意味着与F4资源利用的H类一一对应？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1/F3/F5：图注和下方(c)为Mixed功耗类，(c)内部标题写Hybrid Workloads（保留原图文字差异），不要混同F4计算/内存/混合利用率标签。曲线据F2的功耗分布样本与筛选边界，1×TDP交点表明各保留样本相对该阈值的份额；LSMS可有高幅峰但长间歇，CDF不显示峰出现时刻。低、高和混合类是展示分组，曲线形状不等于同一调频响应。
+
+**数据 → 画法：** 采用同轴小多图比较组内离散性，阈值与图例保持一致；若分类名称跨图有歧义，标题、图注和实际输入特征必须核对。 对读 [同源前置分布与分类](experimental-specialized-performance-continued.md#minos-f2)。
+
+</details>
+
+<a id="minos-f6"></a>
+## 原图卡：Minos F6：频率上限与固定频率的功耗CDF比较
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两行六列按功耗类×cap/pin，小多图多频率色线，1×TDP参考](../experimental/assets/arxiv-2026-minos-F6.png)](../experimental/assets/arxiv-2026-minos-F6.png)
+
+**F6，物理 p15，arXiv 2604.03591v3，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-minos.md#minos-f6) · [原文](https://arxiv.org/pdf/2604.03591v3#page=15)。
+
+**先看图：** 同为Low-spike的两应用是否随频率相同变化？CDF下移意味着绝对高功耗样本更多吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3.3/§6.2/F6：2100至1300 MHz，相同功耗类中分别比较cap与pin；capping限上限，pinning固定设定频率。Low-spike PageRank表现有左移，MILC-6弱变化，说明不能只按功耗类选性能近邻。Mixed ResNet-CIFAR pinning时正文报超过TDP的份额从40%到68%，不等于绝对超阈次数或功耗峰幅增加，需注意筛选条件、样本分母及运行时长。High-spike面板ResNet-ImageNet标bsz64，§6.2正文写bsz256，保留不一致，不能把图直接绑定某批大小。
+
+**数据 → 画法：** 小多图按控制方式和工作负载成对，统一颜色频率及阈值线；若CDF形状变化，要区分比例、幅度、持续时长与绝对次数。 对读 [同源前置分布与分类](experimental-specialized-performance-continued.md#minos-f2)。
+
+</details>
+
+<a id="minos-f7"></a>
+## 原图卡：Minos F7：不同资源类别随频率的执行时间损失
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三组9个小面板，频率MHz、相对运行时间增加百分比，LLM prefill/decode](../experimental/assets/arxiv-2026-minos-F7.png)](../experimental/assets/arxiv-2026-minos-F7.png)
+
+**F7，物理 p16，arXiv 2604.03591v3，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-minos.md#minos-f7) · [原文](https://arxiv.org/pdf/2604.03591v3#page=16)。
+
+**先看图：** 图(a)和(c)相同高度代表相同时间增加吗？曲线低于0意味着功耗也负增长吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2/F7：每个应用在各频率上限的执行时间相对自身2100 MHz uncapped运行；点值是相对执行时间增加，不是瓦数、加速倍数或跨应用共同分母。三组/子面板轴范围不同，低于0只表示该测量条件的执行时间低于基线。Compute、Memory、Hybrid分类来自F4，Hybrid LLaMA3拆prefill/decode，不可用单一平均曲线替代各阶段。
+
+**数据 → 画法：** 频率敏感性图在相同输入与基线下报告相对执行时间，标出0参考并清楚显示面板纵轴区间；必要时分阶段画。 对读 [同源前置分布与分类](experimental-specialized-performance-continued.md#minos-f2)。
+
+</details>
+
+<a id="minos-f8"></a>
+## 原图卡：Minos F8：两个新工作负载的power/performance约束选择与实测
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四面板：近邻p90功率/性能loss频率扫描，预测与实测，1.3×TDP和5%目标](../experimental/assets/arxiv-2026-minos-F8.png)](../experimental/assets/arxiv-2026-minos-F8.png)
+
+**F8，物理 p18，arXiv 2604.03591v3，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-minos.md#minos-f8) · [原文](https://arxiv.org/pdf/2604.03591v3#page=18)。
+
+**先看图：** 柱上0%是否等于预测值与实测完全一致？Qwen1.5-MoE的功耗和性能使用同一个近邻吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.1/F8及表2：FAISS两类近邻均SD-XL，Qwen1.5-MoE功耗近邻MILC-24、性能近邻DeePMD Water。图(a)功耗目标1.3×TDP，(c)性能损失目标5%，依近邻曲线选帽，再运行新工作负载测(b)/(d)。图注定义功耗超目标的相对量、性能损失超5%的百分点差；0%代表在目标内，不是预测与测量零差。Qwen功耗超过目标约5.4%，不能据另一个目标的0%声称功耗也合格。频率归一到fmax，1.3×TDP不是全部运行的功耗最大值保证。
+
+**数据 → 画法：** 把近邻选参依据和目标工作负载独立实测分面，明确误差是目标约束违反量还是预测–测量差；在目标内截到0要直接说明。 对读 [同源前置分布与分类](experimental-specialized-performance-continued.md#minos-f2)。
+
+</details>
