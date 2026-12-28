@@ -222,3 +222,13 @@
 | ProcSimProfile F6：ROB commit/squash与BFS源代码区域 | 让提交率、squash及代码阶段同轴；如据此提出代码优化，另给实机或独立验证和输入规模，勿把squash速率当误预测率。 | [ProcSimProfile F6](experimental-simulator-profiling.md#procsimprofile-f6) |
 | FPGART F2：同质工作负载的QoS失败数与延迟分布 | 同一负载同时给失败次数、端到端和排队分布、超时严重度；不同单位/对数坐标分面，消融明确每一步基线，避免只报告成功次数掩盖失败严重度。 | [FPGART F2](experimental-fpga-orchestration.md#fpgart-f2) |
 | FPGART F3：异质工作负载下复用同一多指标布局 | 同质与异质场景使用一致的面板语法及尽量一致的尺度，明确变化因素；使用原始数值或同单位比值而非对数图柱高跨图比较。 | [FPGART F3](experimental-fpga-orchestration.md#fpgart-f3) |
+| dcSim F4：无限流量下共享时间轴的利用率、丢包和乱序 | 连续时间上的吞吐/异常对比用共享时间轴分面；清楚标注各百分比的分母和统计窗口，不以一个时间序列替代任务完成时间。 | [dcSim F4](experimental-network-transport-validation.md#dcsim-f4) |
+| dcSim F5：不同通信模式的相同流大小扫描 | 同一横轴和算法编码，按不同通信模式分面；明确总流量和纵轴范围差异，保留使主张失效的低负载点。 | [dcSim F5](experimental-network-transport-validation.md#dcsim-f5) |
+| dcSim F6：单个不均匀collective的四指标联合比较 | 把任务级完成、数据包级时间、异常比例及计数分面展示，不能只报告CCT或把计数与比例混用。 | [dcSim F6](experimental-network-transport-validation.md#dcsim-f6) |
+| dcSim F7：并行collective的完成与排队取舍 | 多租户/并发场景复用四面板语法但明确参与规模与平均方式，展示局部指标改善未必意味着整体任务更快。 | [dcSim F7](experimental-network-transport-validation.md#dcsim-f7) |
+| dcSim F8：核心层降容量后的鲁棒性对照 | 保持流量及指标不变、单独改变可用拓扑容量，拥塞场景分面复用同一图形语法并写清瓶颈约束。 | [dcSim F8](experimental-network-transport-validation.md#dcsim-f8) |
+| dcSim F9：五种单因素扫描的量纲和基线 | 对五种因素使用分面而非混合异量纲横轴；每个分面注明保持不变的设置与同时联动的参数。 | [dcSim F9](experimental-network-transport-validation.md#dcsim-f9) |
+| dcSim F10：滞后相关曲线与时移序列的机制验证 | 验证时移机制用相关系数扫描定位滞后，并同时展示对齐序列及速率单位；披露对齐处理与选取位置。 | [dcSim F10](experimental-network-transport-validation.md#dcsim-f10) |
+| dcSim F11：缓存配额比值与丢包阈值 | 参数阈值用带采样点和误差条的曲线，明确比值分子分母与取样范围，不把经验零点称为理论下界。 | [dcSim F11](experimental-network-transport-validation.md#dcsim-f11) |
+| dcSim F12：异步变体的延迟—乱序权衡 | 机制变体使不同指标方向不一致时，分面并列原始单位和相同负载，明确改动的唯一策略。 | [dcSim F12](experimental-network-transport-validation.md#dcsim-f12) |
+| dcSim F13：分数等待时间扫描与不同归一化基准 | 对策略系数扫描同时画原版/另一极端作为水平基准，逐面板标明归一化或绝对单位，避免小差异被截断轴夸大。 | [dcSim F13](experimental-network-transport-validation.md#dcsim-f13) |
