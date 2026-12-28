@@ -1,6 +1,6 @@
 {
   "schema_version": "public-figure-provenance-1",
-  "scope": "当前图库收录185篇论文的686个非实验图示条目（683个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel 共139篇／454条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
+  "scope": "当前图库收录186篇论文的687个非实验图示条目（684个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA 共140篇／455条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。",
   "items": [
     {
       "id": "micro-2025-lvm-F1-9dbb3edb5652a530",
@@ -22228,6 +22228,43 @@
         386,
         392,
         524
+      ],
+      "dpi": 432,
+      "review_note": "Exact version CC BY 4.0 verified; complete schematic and caption inspected; no separate third-party credits."
+    },
+    {
+      "id": "parma-ditam-2026-vectorized-cgra-F3-3ec431bd10e336fe",
+      "asset": "assets/parma-ditam-2026-vectorized-cgra-F3-3ec431bd10e336fe.png",
+      "paper_id": "parma-ditam-2026-vectorized-cgra",
+      "paper_short": "Vector-CGRA",
+      "paper_title": "Performance Modeling & Mapping of LLM Inference on Heterogeneous Vectorized CGRAs",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "矩阵向量乘的每行向量分组与结果归约",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 1644,
+      "height": 1140,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.8/OASIcs.PARMA-DITAM.2026.8.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.8/OASIcs.PARMA-DITAM.2026.8.pdf#page=7",
+      "source_version": "PARMA-DITAM 2026, OASIcs 141, article 8, pp. 8:1–8:14, publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Dionysios Kefallinos、Georgios Alexandris、Alexis Maras、Panagiotis Chaidos、Manil Dev Gomony、Henk Corporaal、Dimitrios Soudris、Sotirios Xydis. Performance Modeling & Mapping of LLM Inference on Heterogeneous Vectorized CGRAs. PARMA-DITAM 2026, OASIcs 141, article 8, pp. 8:1–8:14, publisher PDF. DOI: https://doi.org/10.4230/OASIcs.PARMA-DITAM.2026.8. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.8/OASIcs.PARMA-DITAM.2026.8.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.8/OASIcs.PARMA-DITAM.2026.8.pdf#page=1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "按N分组的权重矩阵W与激活x，跨循环逐元素乘累加到Row Buffer，输出行向量再归约",
+      "source_note": "§4.2/F3：每个权重行和输入向量沿k方向按N分组；每次循环逐元素乘法并累加到长度N的行buffer，完成k/N次循环再对N个累加分量归约成一行输出。颜色区分权重矩阵行/对应结果；虚线为算法循环边界而非时钟边沿。§4.2说明同类FU可由同一ID控制，RF/LM支持并行访问；F1实际资源配置另查原文，图本身没有给出执行cycle或证明N倍提速，F4包含加宽后的归约开销和INT8组缩放条件。",
+      "paper_notice": "正式出版 PDF 物理 p1 明确 CC BY 4.0。F3 为非实验向量化映射机制。F1 是目标硬件整体图，但含两个嵌入式图标且未见其单独来源，保留[原文图链接](https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.8/OASIcs.PARMA-DITAM.2026.8.pdf#page=4)，不再分发；F2/F4/F5 属实验轨。",
+      "sha256": "3ec431bd10e336fea5bd474a6d774e558a58610db8eb4f918300b26a4af24cad",
+      "source_pdf_sha256": "34b1e27c3ab5524857472f699734a47f1a4221333647587fd680c3d79823e707",
+      "license_evidence_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.8/OASIcs.PARMA-DITAM.2026.8.pdf#page=1",
+      "size_bytes": 144897,
+      "git_blob_sha": "e6ba278578f7c43ddbc1a789656f968313ba3ba9",
+      "crop_box_pdf_points": [
+        151,
+        97,
+        425,
+        287
       ],
       "dpi": 432,
       "review_note": "Exact version CC BY 4.0 verified; complete schematic and caption inspected; no separate third-party credits."

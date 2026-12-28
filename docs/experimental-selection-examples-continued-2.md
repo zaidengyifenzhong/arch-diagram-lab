@@ -157,3 +157,6 @@
 | Concorde F17：单程序区域级CPI归因放大图 | 总体堆叠柱配合按敏感性排序的样本级放大图，明确横轴为排名而非时间。若研究连续阶段演化，需要另外给出按真实时序排列的证据。 | [Concorde F17](experimental-specialized-performance-continued.md#concorde-f17) |
 | GPGPU-Parallel F2：同一负载的宿主运行秒数与周期误差 | 共享工作负载轴并排呈现墙钟时间与目标输出偏差，标注不同单位、方向、基准与均值次数；不要把并行加速倍数和目标cycle误差合并成一个轴。 | [GPGPU-Parallel F2](experimental-simulator-validation.md#gpgpu-parallel-f2) |
 | GPGPU-Parallel F3：宿主线程扩展的峰值与拐点 | 多曲线表达宿主资源扩展拐点、标记硬件拓扑与实验输入规模；要画强扩展须固定同一条曲线的输入，并独立报告准确性，而不是推断更多线程一定提升速度或周期一致。 | [GPGPU-Parallel F3](experimental-simulator-validation.md#gpgpu-parallel-f3) |
+| Vector-CGRA F2：CPU上不同精度和模型规模的推理时间构成 | 使用100%堆叠柱表示时间份额，分面区分精度；注明每个百分比的分母、测量设备和实际规模，若要说明总体速度再画绝对时间。 | [Vector-CGRA F2](experimental-inference-serving-continued-2.md#vector-cgra-f2) |
+| Vector-CGRA F4：解析模型与RTL执行的目标周期对照 | 用相同配置成对比较目标周期；轴若截断须明显标注且不把柱高相对差当真实比值，分开写全量验证与子集误差口径，并标清参考是RTL。 | [Vector-CGRA F4](experimental-inference-serving-continued-2.md#vector-cgra-f4) |
+| Vector-CGRA F5：综合后功耗与面积的绝对量和组成 | 将绝对堆叠量与比例标注结合，分面分清单位与分母；综合估算明确工艺、频率、活动数据来源和被筛掉的配置，不将较小功耗直接解释为较小能量。 | [Vector-CGRA F5](experimental-inference-serving-continued-2.md#vector-cgra-f5) |

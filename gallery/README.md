@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**185篇 / 686个非实验图示条目（683个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**186篇 / 687个非实验图示条目（684个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -977,3 +977,8 @@ EDA工具与电路设计表示 · 物理反馈驱动的芯片宏单元布局生�
 模拟器与仿真平台 · GPGPU目标抽象硬件层次与按SIMT cluster并行的宿主仿真 · 1张
 
 [![两组GPC内含SM-to-SM网络及多个SIMT core clusters，向下连接共享互连与内存分区](assets/parma-ditam-2026-gpgpu-parallel-F1-61c4575f092749e8.png)](papers/parma-ditam-2026-gpgpu-parallel.md#f1)
+
+## [Vector-CGRA](papers/parma-ditam-2026-vectorized-cgra.md)
+专用加速器与可重构/存内计算平台 · 异构向量CGRA上的LLM映射、向量计算及性能建模 · 1张
+
+[![按N分组的权重矩阵W与激活x，跨循环逐元素乘累加到Row Buffer，输出行向量再归约](assets/parma-ditam-2026-vectorized-cgra-F3-3ec431bd10e336fe.png)](papers/parma-ditam-2026-vectorized-cgra.md#f3)

@@ -533,3 +533,60 @@
 **数据 → 画法：** 过滤器评估用通过/停止分布、比例、阈值达标率和不筛选对照；检查接受集合的选择收益应与重试后性能分开。 对读 [机制图 F19/F30](design-systems-continued-2.md#case-lmsysdojo-fleet-hashing) · [其余原文图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
+
+<a id="vector-cgra-f2"></a>
+## 原图卡：Vector-CGRA F2：CPU上不同精度和模型规模的推理时间构成
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![FP32与INT8各3根100%堆叠柱，注意力、分类器、FFN矩阵乘及非线性时间比例](../experimental/assets/parma-ditam-2026-vectorized-cgra-F2.png)](../experimental/assets/parma-ditam-2026-vectorized-cgra-F2.png)
+
+**F2，物理 p6，PARMA-DITAM 2026, OASIcs 141, article 8, pp. 8:1–8:14, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-parma-ditam-2026-vectorized-cgra.md#vector-cgra-f2) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.8/OASIcs.PARMA-DITAM.2026.8.pdf#page=6)。
+
+**先看图：** 柱高都100%是否说明不同模型用时相等？这个分解是否测得CGRA上的硬件开销？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1/F2：作者在AMD Ryzen 3 5300U单线程CPU上对15M、42M、110M Llama2及对应INT8量化版本作时间profiling。每根柱以该设置的推理总时间归一化，不是固定秒数，也不是算术操作数或CGRA实测。随着模型增大FFN所占比例增大、非线性占比降低是图在此CPU条件下的观察；不能推导CGRA上的绝对时间变化。
+
+**数据 → 画法：** 使用100%堆叠柱表示时间份额，分面区分精度；注明每个百分比的分母、测量设备和实际规模，若要说明总体速度再画绝对时间。
+
+</details>
+
+<a id="vector-cgra-f4"></a>
+## 原图卡：Vector-CGRA F4：解析模型与RTL执行的目标周期对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![FP32和INT8两个面板，向量4/8/16，建模与RTL周期成对柱](../experimental/assets/parma-ditam-2026-vectorized-cgra-F4.png)](../experimental/assets/parma-ditam-2026-vectorized-cgra-F4.png)
+
+**F4，物理 p10，PARMA-DITAM 2026, OASIcs 141, article 8, pp. 8:1–8:14, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-parma-ditam-2026-vectorized-cgra.md#vector-cgra-f4) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.8/OASIcs.PARMA-DITAM.2026.8.pdf#page=10)。
+
+**先看图：** 纵轴下界约2×10^8而不是0，视觉柱差能直接换算加速比吗？Qvec与Vec是否只改变数据精度？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1–5.2/Table 2：42M Llama2完整生成一个token的步骤；比较同一配置的解析模型与RTL执行周期，正文最大误差FP32 1.3%、INT8 1.5%，§4.3另报包括小基准及完整模型的平均0.9%、最大2.5%，不是同一统计范围。FP32 Vec 配VFPU，Qvec配VMUL，网格大小随向量宽度变化。轴非零起点，应读数计算比值；RTL周期是模拟，不是实机耗时，图中未显示Baseline。
+
+**数据 → 画法：** 用相同配置成对比较目标周期；轴若截断须明显标注且不把柱高相对差当真实比值，分开写全量验证与子集误差口径，并标清参考是RTL。
+
+</details>
+
+<a id="vector-cgra-f5"></a>
+## 原图卡：Vector-CGRA F5：综合后功耗与面积的绝对量和组成
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Vec4/Vec8/Qvec4/Qvec8，功耗mW及面积mm²双面板，堆叠段内百分比](../experimental/assets/parma-ditam-2026-vectorized-cgra-F5.png)](../experimental/assets/parma-ditam-2026-vectorized-cgra-F5.png)
+
+**F5，物理 p11，PARMA-DITAM 2026, OASIcs 141, article 8, pp. 8:1–8:14, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-parma-ditam-2026-vectorized-cgra.md#vector-cgra-f5) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.8/OASIcs.PARMA-DITAM.2026.8.pdf#page=11)。
+
+**先看图：** Qvec8 NoC面积占比72.6%能否说明其NoC绝对面积超过Vec8？柱高和内部百分比是什么量？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.3/F5：仅选Vec4、Vec8、Qvec4、Qvec8进行GF22nm、200MHz综合；功耗由门级仿真切换活动用PrimeTime估算，面积由Design Compiler综合结果获得。总柱为mW或mm²，内部数值是该配置的总功耗或总面积内的分量占比。比例上升既可能与分子增加也可能与其他部分缩小有关，绝对分量需按实际总量×占比比较。该图不直接提供每token能量、实测芯片功耗或所有向量配置。
+
+**数据 → 画法：** 将绝对堆叠量与比例标注结合，分面分清单位与分母；综合估算明确工艺、频率、活动数据来源和被筛掉的配置，不将较小功耗直接解释为较小能量。
+
+</details>

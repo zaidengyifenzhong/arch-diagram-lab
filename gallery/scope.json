@@ -686,7 +686,8 @@
     "carrv-2024-gem5-riscv-h-F3-03bef184f1bd064a",
     "arxiv-2025-concorde-F2-782fa4a015b1b50a",
     "arxiv-2025-concorde-F3-de5658fe96495041",
-    "parma-ditam-2026-gpgpu-parallel-F1-61c4575f092749e8"
+    "parma-ditam-2026-gpgpu-parallel-F1-61c4575f092749e8",
+    "parma-ditam-2026-vectorized-cgra-F3-3ec431bd10e336fe"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -725,9 +726,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 185,
-    "entries": 686,
-    "original_figure_entries": 683,
+    "papers": 186,
+    "entries": 687,
+    "original_figure_entries": 684,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -2017,6 +2018,13 @@
       "fixed_100_sample": false,
       "figure_numbers": [
         1
+      ]
+    },
+    {
+      "paper_id": "parma-ditam-2026-vectorized-cgra",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        3
       ]
     }
   ]

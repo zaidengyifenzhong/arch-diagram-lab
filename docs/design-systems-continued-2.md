@@ -1119,3 +1119,24 @@ F2 把程序与架构参数分别映射到每个资源的解析性能特征，�
 **选图建议：** 目标抽象图宜用嵌套框与显式共享连接，局部网络/全局互连分层；另用宿主执行示意与时间/误差实验证明并行化，不把简图当成厂商实际物理floorplan。
 
 </details>
+
+<a id="case-vector-cgra"></a>
+## 212. Vector-CGRA：用目标硬件层次解释矩阵向量化的映射方式
+
+先看[F1 目标CGRA架构](https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.8/OASIcs.PARMA-DITAM.2026.8.pdf#page=4)：各异构FU由指令解码器控制，局部存储及外部AXI访问不同；向量单元的ID可控制多个同类FU；蓝/红为两个二维mesh NoC，原文说明分别承担指令和数据转移。F3 解释W和x怎样分组在向量单元上执行同一操作与累加；不是完整CGRA流水线时序。F2/F4/F5 分别验证工作负载热点、建模周期偏差及综合后代价。
+
+### F3：矩阵向量乘的每行向量分组与结果归约
+
+[![按N分组的权重矩阵W与激活x，跨循环逐元素乘累加到Row Buffer，输出行向量再归约](../gallery/assets/parma-ditam-2026-vectorized-cgra-F3-3ec431bd10e336fe.png)](../gallery/papers/parma-ditam-2026-vectorized-cgra.md#f3)
+
+*样本外原图 · Vector-CGRA · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2026-vectorized-cgra.md#f3) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.8/OASIcs.PARMA-DITAM.2026.8.pdf#page=7)*
+
+**先看图：** 虚线的Loop Iteration代表必须每个单元一个硬件时钟吗？彩色W行、Row Buffer及Output块各自代表什么？
+
+<details><summary>核对答案与画法</summary>
+
+§4.2/F3：每个权重行和输入向量沿k方向按N分组；每次循环逐元素乘法并累加到长度N的行buffer，完成k/N次循环再对N个累加分量归约成一行输出。颜色区分权重矩阵行/对应结果；虚线为算法循环边界而非时钟边沿。§4.2说明同类FU可由同一ID控制，RF/LM支持并行访问；F1实际资源配置另查原文，图本身没有给出执行cycle或证明N倍提速，F4包含加宽后的归约开销和INT8组缩放条件。
+
+**选图建议：** 映射图同时标明操作数维度、分组宽度、局部积累状态及最终归约；不要用箭头长度或循环框数表示流水线延迟；实测周期须另图。
+
+</details>

@@ -21887,6 +21887,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.5/Table 2、§5.2：横轴是宿主 worker 线程数，纵轴同负载原顺序版本与并行版墙钟时间比；四个负载峰值分布在10/14/16线程，VECTOR_ADD峰值4.38×。双路宿主每NUMA节点16 CPU cores，N≤16被限制在单节点，超过16的下降是作者推测与NUMA延迟有关，并非独立受控因果验证。规模实验输入比F2长任务小（如SGEMM 1024×1024 vs 2048×2048），不能把二图的8线程点直接等同。"
+    },
+    {
+      "id": "parma-ditam-2026-vectorized-cgra-f2",
+      "source_id": "parma-ditam-2026-vectorized-cgra",
+      "figure": "F2",
+      "physical_page": 6,
+      "asset": "assets/parma-ditam-2026-vectorized-cgra-F2.png",
+      "sha256": "771acdd5719a8fb3dbfa877af823aa80a349bf40177e19d1c61dff4324541cd7",
+      "width": 1650,
+      "height": 960,
+      "crop_box_pdf_points": [
+        169,
+        100,
+        444,
+        260
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1/F2：作者在AMD Ryzen 3 5300U单线程CPU上对15M、42M、110M Llama2及对应INT8量化版本作时间profiling。每根柱以该设置的推理总时间归一化，不是固定秒数，也不是算术操作数或CGRA实测。随着模型增大FFN所占比例增大、非线性占比降低是图在此CPU条件下的观察；不能推导CGRA上的绝对时间变化。"
+    },
+    {
+      "id": "parma-ditam-2026-vectorized-cgra-f4",
+      "source_id": "parma-ditam-2026-vectorized-cgra",
+      "figure": "F4",
+      "physical_page": 10,
+      "asset": "assets/parma-ditam-2026-vectorized-cgra-F4.png",
+      "sha256": "ad4dbd947e83d257751ac089434038cd377eddc4a7f4ae7dd4b0fafce5d5553b",
+      "width": 1590,
+      "height": 816,
+      "crop_box_pdf_points": [
+        174,
+        101,
+        439,
+        237
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1–5.2/Table 2：42M Llama2完整生成一个token的步骤；比较同一配置的解析模型与RTL执行周期，正文最大误差FP32 1.3%、INT8 1.5%，§4.3另报包括小基准及完整模型的平均0.9%、最大2.5%，不是同一统计范围。FP32 Vec 配VFPU，Qvec配VMUL，网格大小随向量宽度变化。轴非零起点，应读数计算比值；RTL周期是模拟，不是实机耗时，图中未显示Baseline。"
+    },
+    {
+      "id": "parma-ditam-2026-vectorized-cgra-f5",
+      "source_id": "parma-ditam-2026-vectorized-cgra",
+      "figure": "F5",
+      "physical_page": 11,
+      "asset": "assets/parma-ditam-2026-vectorized-cgra-F5.png",
+      "sha256": "7e6c96c1218c10188f31c90da1ecec483cf0d31ca029237292e8bad3681cf737",
+      "width": 1644,
+      "height": 732,
+      "crop_box_pdf_points": [
+        151,
+        101,
+        425,
+        223
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3/F5：仅选Vec4、Vec8、Qvec4、Qvec8进行GF22nm、200MHz综合；功耗由门级仿真切换活动用PrimeTime估算，面积由Design Compiler综合结果获得。总柱为mW或mm²，内部数值是该配置的总功耗或总面积内的分量占比。比例上升既可能与分子增加也可能与其他部分缩小有关，绝对分量需按实际总量×占比比较。该图不直接提供每token能量、实测芯片功耗或所有向量配置。"
     }
   ],
   "sources": {
@@ -25419,6 +25476,29 @@
       "bytes": 1276117,
       "sha256": "c9a09f0d70489482de87e93c69fbd15eb6e735e308ceda543c916d83cd10cb84",
       "license_evidence": "Publisher PDF physical p1 explicitly states CC BY 4.0; complete F2/F3 and captions and §§4.4–5.2 inspected; no separate third-party credits found.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "parma-ditam-2026-vectorized-cgra": {
+      "title": "Performance Modeling & Mapping of LLM Inference on Heterogeneous Vectorized CGRAs",
+      "authors": [
+        "Dionysios Kefallinos",
+        "Georgios Alexandris",
+        "Alexis Maras",
+        "Panagiotis Chaidos",
+        "Manil Dev Gomony",
+        "Henk Corporaal",
+        "Dimitrios Soudris",
+        "Sotirios Xydis"
+      ],
+      "version": "PARMA-DITAM 2026, OASIcs 141, article 8, pp. 8:1–8:14, publisher PDF",
+      "doi": "10.4230/OASIcs.PARMA-DITAM.2026.8",
+      "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.8/OASIcs.PARMA-DITAM.2026.8.pdf",
+      "bytes": 733669,
+      "sha256": "34b1e27c3ab5524857472f699734a47f1a4221333647587fd680c3d79823e707",
+      "license_evidence": "Publisher PDF physical p1 explicitly states CC BY 4.0; F2/F4/F5 captions, visual content and §§4–5 inspected; no separate third-party attribution on these plots.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,
