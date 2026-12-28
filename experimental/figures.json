@@ -24480,6 +24480,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§7.6/F11：左轴读总延迟/读事务总数，按1ms间隔测量；右轴NRT被暂停的调控间隔比例。作者选100次运行中最大观测E的运行（而非跨运行平均），两个目标的观测最大E为3714/4037ms，平均读延迟约70/90周期，调控比例从75%降至50%。右轴不是吞吐损失或整个应用平均CPU利用率，且各设置运行时长不同，不宜在未匹配末端时刻比较终点。Table 3单独在RT slowdown=1.03时比较NRT slowdown。"
+    },
+    {
+      "id": "parma-ditam-2023-montm-f1",
+      "source_id": "parma-ditam-2023-montm",
+      "figure": "F1",
+      "physical_page": 2,
+      "asset": "assets/parma-ditam-2023-montm-F1.png",
+      "sha256": "ae337f72d3cf3a6fab922c48067e48873188ac2f2b5d0fa9000d9c0ebeb46d46",
+      "width": 1932,
+      "height": 1080,
+      "crop_box_pdf_points": [
+        145,
+        96,
+        467,
+        276
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§1.1/F1：两周期任务在相邻tile的核上运行，条带为测得执行区间，红线是安全关键任务c截止时间；黑线图例明确仅示意V/f等级，没有实测GHz纵轴。a在第一轮关键路径时c错过截止；b预警触发更多best-effort限频保护c；c第二轮非关键路径时通过进度监测降低c的V/f，释放热余量给b，c本身执行时间可能变长但仍满足截止。不是三种策略在全部任务集上的普遍保证。"
+    },
+    {
+      "id": "parma-ditam-2023-montm-f4",
+      "source_id": "parma-ditam-2023-montm",
+      "figure": "F4",
+      "physical_page": 8,
+      "asset": "assets/parma-ditam-2023-montm-F4.png",
+      "sha256": "dc1e86fd8bc76088bfd43e814ca0333e6f44cdb7f114c64e7d645eba0db6deea",
+      "width": 2232,
+      "height": 1638,
+      "crop_box_pdf_points": [
+        105,
+        100,
+        477,
+        373
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1/4.2/F4：a为多个独立actor的图及各自ASIC功耗模型轮廓，黑/红/蓝为功耗/峰值/平均，未给同一全局时间轴；不能直接累加各段时间或能耗。b随机CFG串接不同访问/浮点特征代码块，使分块功耗较均匀、整任务有变化，作者承认不精确复刻a。图注称FPGA原型emulator测得，不是实测ASIC功耗。峰值与均值差用于说明单纯按峰值预算可能偏保守，不等同可直接降低总能耗。"
+    },
+    {
+      "id": "parma-ditam-2023-montm-f5",
+      "source_id": "parma-ditam-2023-montm",
+      "figure": "F5",
+      "physical_page": 10,
+      "asset": "assets/parma-ditam-2023-montm-F5.png",
+      "sha256": "bd781928bbb679468ec88af1ec990d53882f007f1855b9552f97ada6321c3b8f",
+      "width": 1734,
+      "height": 1830,
+      "crop_box_pdf_points": [
+        161,
+        96,
+        450,
+        401
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3：a各配置上NRT best-effort任务执行时间分布；箱为上下分位（文中未写具体分位点），中线是中位数，须是观测最大/最小值。配置名<功耗方差>_<安全关键任务Nc>_<best-effort Nb>；low_30_15含30 critical/15 best-effort，b逐b0–b14对照。作者声明所有方案满足热及关键截止要求，随机映射相同；无Slack的MonTM平均耗时相对GDP/PdRM少7–44%，加Slack再少1–6%，部分任务可再少12%；由于参考不同，不直接相加百分比或由箱线中位数反推平均收益。"
     }
   ],
   "sources": {
@@ -28548,6 +28605,27 @@
       "bytes": 1268185,
       "sha256": "412fa7103fab636e7ad46e072f2551b29b8c68c182bbff0ed63e7e9e21276e55",
       "license_evidence": "Exact publisher PDF physical page 1 explicit CC BY 4.0; F5–F7 and F9–F11 author charts, no separate third-party credits. F8 not reproduced due to malformed PDF color-space resource.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "parma-ditam-2023-montm": {
+      "title": "MonTM: Monitoring-Based Thermal Management for Mixed-Criticality Systems",
+      "authors": [
+        "Marcel Mettler",
+        "Martin Rapp",
+        "Heba Khdr",
+        "Daniel Mueller-Gritschneder",
+        "Jörg Henkel",
+        "Ulf Schlichtmann"
+      ],
+      "version": "PARMA-DITAM 2023, OASIcs 107, article 5, exact 12-page publisher PDF",
+      "doi": "10.4230/OASIcs.PARMA-DITAM.2023.5",
+      "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.5/OASIcs.PARMA-DITAM.2023.5.pdf",
+      "bytes": 1215050,
+      "sha256": "eaf6ae6af6e39a22326f4f5a9de1ab6cccbc01a6df0526703b1e6b865ffa4f23",
+      "license_evidence": "Exact publisher PDF physical page 1 explicit CC BY 4.0; F1, F4, F5 author experimental charts, no separate third-party credits.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,

@@ -7,6 +7,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **MonTM F5：箱线分布和逐任务对照，分离Slack监测作用**<br>[<img src="../experimental/assets/parma-ditam-2023-montm-F5.png" alt="a 12组任务配置箱线和b low_30_15中15个best-effort任务逐任务柱，四个DTM方案" width="260">](../experimental/assets/parma-ditam-2023-montm-F5.png)<br>[读法](experimental-thermal-management.md#montm-f5) · [署名](../experimental/credits-parma-ditam-2023-montm.md#montm-f5) | 消融保留同一负载映射及约束，先给跨任务分布、再给具体任务对照；箱须的统计符号必须读正文。 |
 | **MLDD-Regulator F10：从逐请求PMF转CDF的参考门限**<br>[<img src="../experimental/assets/ecrts-2023-mlddr-F10.png" alt="隔离蓝、争用橙与目标绿的读请求延迟CDF" width="260">](../experimental/assets/ecrts-2023-mlddr-F10.png)<br>[读法](experimental-memory-distributions.md#mldd-regulator-f10) · [署名](../experimental/credits-ecrts-2023-mlddr.md#mldd-regulator-f10) | CDF图标记实测与参考，保持逐事务的定义与分箱一致；从PMF到CDF需明确累计方向及端点。 |
 | **MLDD-Regulator F7：改变分箱宽度，不等于硬件更快**<br>[<img src="../experimental/assets/ecrts-2023-mlddr-F7.png" alt="争用条件下75周期分箱的读请求延迟概率柱" width="260">](../experimental/assets/ecrts-2023-mlddr-F7.png)<br>[读法](experimental-memory-distributions.md#mldd-regulator-f7) · [署名](../experimental/credits-ecrts-2023-mlddr.md#mldd-regulator-f7) | 直方图参数敏感性应另画，明确所改变的是bin size；跨图比较前统一区间与观测分母。 |
 | **MLDD-Regulator F6：同一应用访存延迟PMF的分布偏移**<br>[<img src="../experimental/assets/ecrts-2023-mlddr-F6.png" alt="disparity独占与争用时8个读请求延迟箱的概率柱" width="260">](../experimental/assets/ecrts-2023-mlddr-F6.png)<br>[读法](experimental-memory-distributions.md#mldd-regulator-f6) · [署名](../experimental/credits-ecrts-2023-mlddr.md#mldd-regulator-f6) | 固定区间、概率归一化分母与时钟域后比较两分布；不等宽的末箱必须标注，不能从等宽柱面积推导密度。 |

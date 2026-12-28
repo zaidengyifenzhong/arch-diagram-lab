@@ -293,3 +293,6 @@
 | MLDD-Regulator F9：概率门限与程序实际执行时间的对照 | 将目标概率门限、模型曲线与经验分布并置，标出分母和样本数；不要把少量观测中的零违约解释为极低尾概率已充分测量。 | [MLDD-Regulator F9](experimental-memory-distributions.md#mldd-regulator-f9) |
 | MLDD-Regulator F10：从逐请求PMF转CDF的参考门限 | CDF图标记实测与参考，保持逐事务的定义与分箱一致；从PMF到CDF需明确累计方向及端点。 | [MLDD-Regulator F10](experimental-memory-distributions.md#mldd-regulator-f10) |
 | MLDD-Regulator F11：平均读访存延迟与NRT调控比例双轴 | 双轴线图明确每条线的指标、时间窗与观测场景，至少区分平均读延迟、墙钟运行时长和被暂停的间隔比例。 | [MLDD-Regulator F11](experimental-memory-distributions.md#mldd-regulator-f11) |
+| MonTM F1：截止时间与实测运行区间，示意频率叠加 | 运行区间、deadline与频率变化若叠加，标明哪些轨迹只作示意；若需定量比较频率，另画带GHz单位的测量轨迹。 | [MonTM F1](experimental-thermal-management.md#montm-f1) |
+| MonTM F4：真实工作负载的演员图与合成负载功耗轮廓 | 用并列真实负载与合成负载的功耗轮廓说明代表性，注明模型来源以及各面板是否共享时间坐标；不把功率W与能量J混用。 | [MonTM F4](experimental-thermal-management.md#montm-f4) |
+| MonTM F5：箱线分布和逐任务对照，分离Slack监测作用 | 消融保留同一负载映射及约束，先给跨任务分布、再给具体任务对照；箱须的统计符号必须读正文。 | [MonTM F5](experimental-thermal-management.md#montm-f5) |
