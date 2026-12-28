@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 182 篇、1186 张实验原图：其中固定样本论文 42 篇／315 张，样本外 140 篇／871 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自逐篇核验的精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 183 篇、1191 张实验原图：其中固定样本论文 42 篇／315 张，样本外 141 篇／876 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自逐篇核验的精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -194,6 +194,7 @@
 | [CacheFlow: Using Maximum Flow to Bound Cache-Based Preemption Delays](credits-ecrts-2026-cacheflow.md) | 5 |
 | [Re-architecting End-host Networking with CXL: Coherence, Memory, and Offloading](credits-micro-2025-cxlnic.md) | 9 |
 | [Loaded Dice: Solving the Non-Selection Problem for Scalable Probabilistic RowHammer Defense](credits-isca-2026-loadeddice.md) | 6 |
+| [Accio: Rethinking OS-Architecture Co-Design for Next-Gen I/O](credits-nines-2026-accio.md) | 5 |
 
 ## 图号索引（兼容原有链接）
 

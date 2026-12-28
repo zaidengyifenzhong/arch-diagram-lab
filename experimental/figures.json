@@ -22599,6 +22599,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§VIII-B/F10：不同机制按各原论文为相应防护目标配置，默认TRR机会每两个tREFI一次。MOAT平均慢14%，MoPAC在250/500分别慢6.5%/1.8%，PrISM在250约1.5%，≥500约≤0.2%；Chronus性能接近1，但需要DRAM core修改，先前PRAC-based方案需per-row counters，功耗面积和部署约束不在本图的纵轴。图示的是模拟性能比较，不是实机测试或可靠性等级的普适证明。0.8截轴、1参考线固定，不能按柱露出高度判断比例。"
+    },
+    {
+      "id": "nines-2026-accio-f1",
+      "source_id": "nines-2026-accio",
+      "figure": "F1",
+      "physical_page": 6,
+      "asset": "assets/nines-2026-accio-F1.png",
+      "sha256": "44bab3ab1ea2074ebebb4a583be0cb8d88720614b24df229bb1c59cfd9a49bab",
+      "width": 2418,
+      "height": 1596,
+      "crop_box_pdf_points": [
+        103,
+        96,
+        506,
+        362
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.3/F1：两台FreeBSD服务器和Intel X710 NIC上的ping-pong，横轴RTT（µs），纵轴累计概率。DPDK单进程和加共享内存队列用于复用的1x、8x、32x是不同实现/进程组，不能把1x当作不复用；增加功能与复用会增加时延。TCP/UDP sockets曲线约50µs附近且接近；中间的14–48µs范围被省略，不能拿画面横向距离直接做比例。这里是传统路径的实机动机证据，不是后续Accio FPGA客户端处理时间，也不证明独立控制了复用与协议逻辑的所有变量。"
+    },
+    {
+      "id": "nines-2026-accio-f5",
+      "source_id": "nines-2026-accio",
+      "figure": "F5",
+      "physical_page": 16,
+      "asset": "assets/nines-2026-accio-F5.png",
+      "sha256": "4c1bcd6bd5aa749316365fbf6fbfbb07bae3bf65c910f372ceec5085e7f7134b",
+      "width": 2394,
+      "height": 1248,
+      "crop_box_pdf_points": [
+        105,
+        96,
+        504,
+        304
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.1–8.2/F5：基准Linux socket ping-pong，10k UDP包，各平台启用内核调试条件一致，取客户端处理时间。FPGA网络接口硬件时间戳用于从软件RTT扣除网络等时间；50MHz对实际平均约2GHz服务器频率为40×，另取CoreMark性能差约200×，两条不是独立服务器测量，而是同一FPGA测量两种换算。40×调整结果比实机服务器略慢，200×更乐观，论文认为可给出估计范围；不能把这个估计当作所有CPU/NIC工作负载的形式上下界。图4架构频率2.6GHz是名义值。"
+    },
+    {
+      "id": "nines-2026-accio-f6",
+      "source_id": "nines-2026-accio",
+      "figure": "F6",
+      "physical_page": 17,
+      "asset": "assets/nines-2026-accio-F6.png",
+      "sha256": "c59c3484575b928f37d3e477415886635e14676fd9fc0a3b51efb982bcfaef92",
+      "width": 1254,
+      "height": 1326,
+      "crop_box_pdf_points": [
+        183,
+        96,
+        392,
+        317
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.3/F6：相同UDP echo对端，客户端为FPGA Accio或服务器上的三方案；横轴64–1024字节，纵轴客户端平均处理时间，不含对端处理。图内可见共享横轴和纵轴断点（上段25–35µs为Linux sockets，下段0–3.5µs主要为其他方案），与原图注top/bottom方案描述有出入；这里保留原图，按可见刻度和正文解释，不把两段当两个独立实验。Accio 40×和200×为缩放估计，非实测服务器产品；DPDK缺UDP TX NIC硬件时间戳，使用CPU库时间戳，对DPDK略有利。正文64B时Accio相对DPDK的改善是论文报告值，不能据图断轴识别整条RTT或独立PCIe开销。"
+    },
+    {
+      "id": "nines-2026-accio-f7",
+      "source_id": "nines-2026-accio",
+      "figure": "F7",
+      "physical_page": 18,
+      "asset": "assets/nines-2026-accio-F7.png",
+      "sha256": "235d6b513f7e8fa4d278f5b0a7537eb76e0ec8cd9371137d7667874d7c5004df",
+      "width": 1224,
+      "height": 984,
+      "crop_box_pdf_points": [
+        203,
+        96,
+        407,
+        260
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.5/F7：在FPGA端发送10000个64B UDP包，实测CPU占用而非将CPU利用率按频率除以40。测试服务器人为延缓响应近似FPGA与服务器相同速度；横轴为对端减速率。40×时正文报告Accio 33%、Linux sockets 54%；DPDK/RDMA busy polling近满占用（图中点约94%与98%，正文将其概述为100%）。该纵轴为单核占用率而非功耗或所有核CPU时间，减速是本实验控制变量，不是网络带宽扩展。"
+    },
+    {
+      "id": "nines-2026-accio-f8",
+      "source_id": "nines-2026-accio",
+      "figure": "F8",
+      "physical_page": 19,
+      "asset": "assets/nines-2026-accio-F8.png",
+      "sha256": "e2fb0e8d2047ae6221aa2fbd5b886d11346c9b23be4cdce66c375fd91d21d4c1",
+      "width": 2334,
+      "height": 1662,
+      "crop_box_pdf_points": [
+        88,
+        121,
+        477,
+        398
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.6/F8：每个UDP客户端发送100k个64B包，T是并发进程数，使用不同进程/连接对；Accio 40×为缩放客户端处理时间结果。实际FPGA只有4核，1/4并发较接近，64并发有上下文切换开销；DPDK复用通过共享内存FIFO，若干曲线几乎重叠；RDMA利用多queue pairs，本实验未触及其硬件QP上限。CDF给出延迟分布而非系统吞吐率或任意并发上限。不同协议路径、计时边界和设备的结果应结合F4与§8.1解释。"
     }
   ],
   "sources": {
@@ -26271,6 +26366,24 @@
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_evidence_url": "https://arxiv.org/abs/2605.17358v1"
+    },
+    "nines-2026-accio": {
+      "title": "Accio: Rethinking OS-Architecture Co-Design for Next-Gen I/O",
+      "authors": [
+        "Amirmohammad Nazari",
+        "Rajit Manohar",
+        "Robert Soulé"
+      ],
+      "version": "NINeS 2026, OASIcs 139, article 21, pp. 21:1–21:24, publisher PDF",
+      "doi": "10.4230/OASIcs.NINeS.2026.21",
+      "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf",
+      "bytes": 1114539,
+      "sha256": "2859e57d249fe3991e8e66209b73aca2052eadf70d99be39a809f3141c3f9f9b",
+      "license_evidence": "Publisher PDF physical p1 explicitly states CC BY 4.0; F1/F5/F6/F7/F8 exact complete figures, captions and relevant text inspected; no separate third-party attribution.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
 }

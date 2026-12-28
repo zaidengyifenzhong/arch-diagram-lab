@@ -194,3 +194,8 @@
 | Loaded Dice F8：按刷新区间计数的防护操作频率 | 与总性能图配套画机制活动量时保持样本顺序、方法颜色与目标条件，分别标数量单位及平均类型；活动较少不等于性能更优或防护更充分。 | [LoadedDice F8](experimental-memory-arbitration.md#loadeddice-f8) |
 | Loaded Dice F9：TRR间隔扫描与三种防护成本 | 频率用倒数间隔表示时在轴名明确方向；无事件是分类而不是连续轴零点，设计点用分组柱；写清不变条件及归一化基准。 | [LoadedDice F9](experimental-memory-arbitration.md#loadeddice-f9) |
 | Loaded Dice F10：跨防护机制的性能条件比较 | 比较多机制时按共同目标分组并清楚列出配置和归一化口径；不适合同轴的硬件改动、面积及功耗另用表或单独图，不凭性能柱作全指标排名。 | [LoadedDice F10](experimental-memory-arbitration.md#loadeddice-f10) |
+| Accio F1：RTT分布断轴与多进程复用代价 | 对明显分离的延迟分布可用断轴但必须画断点、保留单位和CDF完整纵轴；数值比值按真实刻度读，普通CDF和多进程扩展CDF的测量边界先核对。 | [Accio F1](experimental-network-interconnect.md#accio-f1) |
+| Accio F5：FPGA频率缩放估计与真实服务器对照 | 对原型到目标平台外推，用实测基线、两种换算口径和明确线型区分，注明尺度因子来源和同一输入测量，不能用两条估计曲线冒充重复实验。 | [Accio F5](experimental-network-interconnect.md#accio-f5) |
+| Accio F6：处理时间断轴与四方案延迟尺度 | 量级差异明显时断轴或局部放大要保证图注与实际布局一致；若对照方案时间戳测量范围不同，图例或正文明确边界，不能把均值当成尾延迟。 | [Accio F6](experimental-network-interconnect.md#accio-f6) |
+| Accio F7：人为减速与单核CPU占用 | CPU占用与等待条件联动时画参数扫描曲线；注明单核/全机口径、是否原始测量及对端条件。区分近似值与图中观测值，避免把占用降低直接等同节能。 | [Accio F7](experimental-network-interconnect.md#accio-f7) |
+| Accio F8：多连接CDF与核数边界 | 把系统方案设为颜色、并发级别设为标记，保持相同CDF横纵轴；注明硬件资源阈值、每组请求数和是否达到支持上限，重叠不代表任意扩展都不变。 | [Accio F8](experimental-network-interconnect.md#accio-f8) |

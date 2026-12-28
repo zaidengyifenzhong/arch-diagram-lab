@@ -8,7 +8,9 @@
 
 [F2](#f2) · [F3](#f3) · [F4](#f4)。
 
-正式出版PDF物理p1明确CC BY 4.0；F2、F3为机制图；F4为实验平台连接示意（不是测量结果）；F1/F5–F8为实验结果，另入实验轨。
+正式出版PDF物理p1明确CC BY 4.0；F2、F3为机制图；F4为实验平台连接示意（不是测量结果）；F1/F5–F8为实验结果，已收录于独立实验轨。
+
+**同源实验轨：** [F1 RTT分布](../../docs/experimental-network-interconnect.md#accio-f1) · [F5 频率缩放](../../docs/experimental-network-interconnect.md#accio-f5) · [F6 处理时间断轴](../../docs/experimental-network-interconnect.md#accio-f6) · [F7 CPU使用率](../../docs/experimental-network-interconnect.md#accio-f7) · [F8 多连接CDF](../../docs/experimental-network-interconnect.md#accio-f8)。
 
 ## F2
 

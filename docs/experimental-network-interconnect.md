@@ -843,3 +843,98 @@ Appendix H.1 cudaMemcpy测量local约211/194 GB/s、remote约126/124（图读数
 **数据 → 画法：** 多级分类必须在图中标完整工作负载及分布（月牙式括号或分面标题），为每组分别展示median和p99；如果图中省了变量名，读者应回正文核对，不靠颜色猜。
 
 </details>
+
+<a id="accio-f1"></a>
+## 原图卡：Accio F1：RTT分布断轴与多进程复用代价
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六条RTT CDF曲线，横轴8–14与48–54微秒断开，DPDK单进程、1/8/32倍复用与TCP/UDP sockets](../experimental/assets/nines-2026-accio-F1.png)](../experimental/assets/nines-2026-accio-F1.png)
+
+**F1，物理 p6，NINeS 2026, OASIcs 139, article 21, pp. 21:1–21:24, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-nines-2026-accio.md#accio-f1) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf#page=6)。
+
+**先看图：** 图中两组曲线为何用断轴？DPDK 1x Multiplexing与Single Process是同一个实验吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§2.3/F1：两台FreeBSD服务器和Intel X710 NIC上的ping-pong，横轴RTT（µs），纵轴累计概率。DPDK单进程和加共享内存队列用于复用的1x、8x、32x是不同实现/进程组，不能把1x当作不复用；增加功能与复用会增加时延。TCP/UDP sockets曲线约50µs附近且接近；中间的14–48µs范围被省略，不能拿画面横向距离直接做比例。这里是传统路径的实机动机证据，不是后续Accio FPGA客户端处理时间，也不证明独立控制了复用与协议逻辑的所有变量。
+
+**数据 → 画法：** 对明显分离的延迟分布可用断轴但必须画断点、保留单位和CDF完整纵轴；数值比值按真实刻度读，普通CDF和多进程扩展CDF的测量边界先核对。
+
+</details>
+
+<a id="accio-f5"></a>
+## 原图卡：Accio F5：FPGA频率缩放估计与真实服务器对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三条平均包处理时间曲线，64至1024字节，真实服务器与FPGA 40x和200x缩放](../experimental/assets/nines-2026-accio-F5.png)](../experimental/assets/nines-2026-accio-F5.png)
+
+**F5，物理 p16，NINeS 2026, OASIcs 139, article 21, pp. 21:1–21:24, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-nines-2026-accio.md#accio-f5) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf#page=16)。
+
+**先看图：** 三条曲线中哪条是服务器测量，哪两条来自同一FPGA观测？40×是从图4的标称2.6GHz推导的吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.1–8.2/F5：基准Linux socket ping-pong，10k UDP包，各平台启用内核调试条件一致，取客户端处理时间。FPGA网络接口硬件时间戳用于从软件RTT扣除网络等时间；50MHz对实际平均约2GHz服务器频率为40×，另取CoreMark性能差约200×，两条不是独立服务器测量，而是同一FPGA测量两种换算。40×调整结果比实机服务器略慢，200×更乐观，论文认为可给出估计范围；不能把这个估计当作所有CPU/NIC工作负载的形式上下界。图4架构频率2.6GHz是名义值。
+
+**数据 → 画法：** 对原型到目标平台外推，用实测基线、两种换算口径和明确线型区分，注明尺度因子来源和同一输入测量，不能用两条估计曲线冒充重复实验。
+
+</details>
+
+<a id="accio-f6"></a>
+## 原图卡：Accio F6：处理时间断轴与四方案延迟尺度
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五条包大小对平均处理时间线，纵轴0–3.5与25–35µs断开，Accio 40x/200x与DPDK、Linux sockets、RDMA](../experimental/assets/nines-2026-accio-F6.png)](../experimental/assets/nines-2026-accio-F6.png)
+
+**F6，物理 p17，NINeS 2026, OASIcs 139, article 21, pp. 21:1–21:24, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-nines-2026-accio.md#accio-f6) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf#page=17)。
+
+**先看图：** 图上部为什么只有Linux sockets？图注描述顶部与底部两幅子图，原图是否真表示两套独立测量？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.3/F6：相同UDP echo对端，客户端为FPGA Accio或服务器上的三方案；横轴64–1024字节，纵轴客户端平均处理时间，不含对端处理。图内可见共享横轴和纵轴断点（上段25–35µs为Linux sockets，下段0–3.5µs主要为其他方案），与原图注top/bottom方案描述有出入；这里保留原图，按可见刻度和正文解释，不把两段当两个独立实验。Accio 40×和200×为缩放估计，非实测服务器产品；DPDK缺UDP TX NIC硬件时间戳，使用CPU库时间戳，对DPDK略有利。正文64B时Accio相对DPDK的改善是论文报告值，不能据图断轴识别整条RTT或独立PCIe开销。
+
+**数据 → 画法：** 量级差异明显时断轴或局部放大要保证图注与实际布局一致；若对照方案时间戳测量范围不同，图例或正文明确边界，不能把均值当成尾延迟。
+
+</details>
+
+<a id="accio-f7"></a>
+## 原图卡：Accio F7：人为减速与单核CPU占用
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四方案单核CPU使用率，横轴测试服务器减速率0至40](../experimental/assets/nines-2026-accio-F7.png)](../experimental/assets/nines-2026-accio-F7.png)
+
+**F7，物理 p18，NINeS 2026, OASIcs 139, article 21, pp. 21:1–21:24, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-nines-2026-accio.md#accio-f7) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf#page=18)。
+
+**先看图：** Accio 40x标签意味着CPU使用率也除以40吗？横轴40代表64个线程还是对端响应减速？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.5/F7：在FPGA端发送10000个64B UDP包，实测CPU占用而非将CPU利用率按频率除以40。测试服务器人为延缓响应近似FPGA与服务器相同速度；横轴为对端减速率。40×时正文报告Accio 33%、Linux sockets 54%；DPDK/RDMA busy polling近满占用（图中点约94%与98%，正文将其概述为100%）。该纵轴为单核占用率而非功耗或所有核CPU时间，减速是本实验控制变量，不是网络带宽扩展。
+
+**数据 → 画法：** CPU占用与等待条件联动时画参数扫描曲线；注明单核/全机口径、是否原始测量及对端条件。区分近似值与图中观测值，避免把占用降低直接等同节能。
+
+</details>
+
+<a id="accio-f8"></a>
+## 原图卡：Accio F8：多连接CDF与核数边界
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三种方案、T=1/4/64并发进程的九条客户端处理时延CDF](../experimental/assets/nines-2026-accio-F8.png)](../experimental/assets/nines-2026-accio-F8.png)
+
+**F8，物理 p19，NINeS 2026, OASIcs 139, article 21, pp. 21:1–21:24, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-nines-2026-accio.md#accio-f8) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.21/OASIcs.NINeS.2026.21.pdf#page=19)。
+
+**先看图：** T=1、4、64是不同包数、线程数还是并发连接处理进程？曲线重叠能否证明超过64个连接也无额外开销？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.6/F8：每个UDP客户端发送100k个64B包，T是并发进程数，使用不同进程/连接对；Accio 40×为缩放客户端处理时间结果。实际FPGA只有4核，1/4并发较接近，64并发有上下文切换开销；DPDK复用通过共享内存FIFO，若干曲线几乎重叠；RDMA利用多queue pairs，本实验未触及其硬件QP上限。CDF给出延迟分布而非系统吞吐率或任意并发上限。不同协议路径、计时边界和设备的结果应结合F4与§8.1解释。
+
+**数据 → 画法：** 把系统方案设为颜色、并发级别设为标记，保持相同CDF横纵轴；注明硬件资源阈值、每组请求数和是否达到支持上限，重叠不代表任意扩展都不变。
+
+</details>
