@@ -21640,6 +21640,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.1/F6：深色柱表示平均误差、浅色柱表示同一误差分布的90分位点，都是自零计数，并非可加指标。正文逐程序平均误差至多4.2%、P90至多8.9%；F4和F6的程序顺序不同，需按程序ID对应。作者指出 S4/S6 的平均误差低于1%而训练/测试区域重叠低于3.5%，支持在分布内区域泛化，但并未证明所有未见程序、硬件的泛化。"
+    },
+    {
+      "id": "arxiv-2025-concorde-f7",
+      "source_id": "arxiv-2025-concorde",
+      "figure": "F7",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2025-concorde-F7.png",
+      "sha256": "605dcc2e13db2fc1af48a11d9bd9485d05dc50b4bacb81c1728cfc9e7115fc4e",
+      "width": 1428,
+      "height": 426,
+      "crop_box_pdf_points": [
+        318,
+        85,
+        556,
+        156
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1/F7：作者为1M指令区域重新生成类似数据集并重新训练，而不是沿用100k训练权重。1M 随机微架构测试平均相对误差1.75%、1.82%样本超10%；100k是2.03%和2.51%（F5）。长窗口平均掉阶段变化是作者检验 CPI 方差后提出的解释，不是所有程序的普适规律；图仅显示至10%横轴，尾部另见统计。"
+    },
+    {
+      "id": "arxiv-2025-concorde-f8",
+      "source_id": "arxiv-2025-concorde",
+      "figure": "F8",
+      "physical_page": 8,
+      "asset": "assets/arxiv-2025-concorde-F8.png",
+      "sha256": "463610b943a2a0cf0b7dec535130fb7cb1a5c6f04aaea3e267c1002f2f962ff3",
+      "width": 1434,
+      "height": 414,
+      "crop_box_pdf_points": [
+        318,
+        179,
+        557,
+        248
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1/F8：两者对 ARM N1 参数配置的 SPEC2017 100k 指令区域测试；TAO 在 ARM N1 上使用1亿随机抽样指令训练，Concorde 使用随机微架构训练。每个画出的程序 Concorde 误差较低；这是该目标模型、该条件下的准确性比较，不是任意硬件或仿真器的全局排名。ARM N1 参数在 Table1，参考仍为作者 gem5-based 模拟器。"
+    },
+    {
+      "id": "arxiv-2025-concorde-f9",
+      "source_id": "arxiv-2025-concorde",
+      "figure": "F9",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2025-concorde-F9.png",
+      "sha256": "df9207503c03e85aea81e89aeea4408c57e9802f70c0b2c9f8e8cb03a73c63d0",
+      "width": 1440,
+      "height": 396,
+      "crop_box_pdf_points": [
+        53,
+        85,
+        293,
+        151
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1/F9：对十个1B指令程序、ARM N1目标，使用1M区域模型随机抽样并平均各区域预测 CPI，比较10、30、100、300样本。正文报告100样本每程序误差低于5%、平均3.5%，300样本平均3.16%；小图中部分柱几乎重叠，但没有提供逐样本方差或置信区间。抽样预测不是完整逐周期运行，且未验证任意新程序。"
+    },
+    {
+      "id": "arxiv-2025-concorde-f10",
+      "source_id": "arxiv-2025-concorde",
+      "figure": "F10",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2025-concorde-F10.png",
+      "sha256": "db28dd036a95fe4bd713e9ca7e1ef4d4c6250301c49c46cf9f87496d8a47ad9b",
+      "width": 1440,
+      "height": 534,
+      "crop_box_pdf_points": [
+        53,
+        181,
+        293,
+        270
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.1/F10：作者同一CPU核测运行时间，参考模拟从轨迹第一条指令开始以免额外warmup。单次Concorde平均168µs；1M 对参考逐周期平均加速>2×10^5。对1B程序用100个随机1M区域估计，和运行完整1B的参考模拟器比较约10^7倍，不是相同粒度逐周期重放。该版正文称100顺序样本平均1.7ms，而168µs×100=16.8ms，图中虚线约毫秒量级。两数不一致的计时或聚合原因正文没有进一步说明，保留原图与原文、不自行纠正。图为查询运行耗时，F3 的轨迹分析与离线预计算不由此得到端到端耗时。"
+    },
+    {
+      "id": "arxiv-2025-concorde-f11",
+      "source_id": "arxiv-2025-concorde",
+      "figure": "F11",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2025-concorde-F11.png",
+      "sha256": "03b5a05e186946d3dbaecd8f2a690cb31f2a9aa66d390343915cadc06d57d295",
+      "width": 1428,
+      "height": 474,
+      "crop_box_pdf_points": [
+        319,
+        85,
+        557,
+        164
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2.1/F11：左图比值为时序模拟观察到的指令执行时间除以轨迹分析估计，针对100k指令测试区域，超过1.5约占10%以上；不是最终CPI误差本身。右图对[0.9,1.1)、[1.1,1.5)、[1.5,∞)三个区间分别归一CDF，最后一组均值误差4.53%。在最终CPI误差>10%的区域中，41.5%属于原始时间比>1.5；分母为尾部子集，不是全部测试区域。作者解释可能原因含存储拥塞等，但条件关联不是每一项原因的独立因果归因。"
     }
   ],
   "sources": {

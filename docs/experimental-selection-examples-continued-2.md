@@ -144,3 +144,8 @@
 | Concorde F4：测试区域与最近训练区域的指令重叠 | 用分组条或柱呈现数据分割诊断，注明最近邻定义、覆盖单位及聚合层次；避免用单一总体重叠掩盖程序间差异。 | [Concorde F4](experimental-specialized-performance-continued.md#concorde-f4) |
 | Concorde F5：参考CPI与预测误差的散点及边缘CDF | 散点配边缘CDF能同时表达条件分布、样本密度和误差尾；明确对数轴、反向轴、参考值、样本单位和真正的统计量。 | [Concorde F5](experimental-specialized-performance-continued.md#concorde-f5) |
 | Concorde F6：逐工作负载平均误差与90分位数 | 均值与尾分位对照应使用共同基线、清楚图例，避免视觉上看成堆叠总量；跨图排序保持一致或用共同ID对齐。 | [Concorde F6](experimental-specialized-performance-continued.md#concorde-f6) |
+| Concorde F7：不同指令区域长度的预测误差累计分布 | 采用同轴CDF表达整体误差和尾部，注明不同数据集、重新训练条件、区间截断与平均值；不要将分布改进读成每个样本的误差都下降。 | [Concorde F7](experimental-specialized-performance-continued.md#concorde-f7) |
+| Concorde F8：在同一 ARM N1 目标配置的模型误差对照 | 方法对照用共同测试目标、逐工作负载分组柱，并在正文保留训练方案差异和参考值；避免把一个配置的结论推广到所有硬件。 | [Concorde F8](experimental-specialized-performance-continued.md#concorde-f8) |
+| Concorde F9：长程序的区域抽样数量与 CPI 误差 | 分组柱用于样本数量与误差的关系；明确区域长度、整个程序长度及聚合方法，另外记录抽样成本和方差，不把增加样本数本身当实现更准确的普遍保证。 | [Concorde F9](experimental-specialized-performance-continued.md#concorde-f9) |
+| Concorde F10：在线预测与逐周期参考模拟器运行时长 CDF | 用对数CDF而非长条展示跨数量级时间；分别说明目标模拟粒度、查询数、宿主机资源、预处理边界及测得/估计时间；遇到数量级不一致保留原始证据并注明。 | [Concorde F10](experimental-specialized-performance-continued.md#concorde-f10) |
+| Concorde F11：原始执行时间偏差与条件误差CDF | 用输入偏差分布加条件误差CDF诊断失败案例；写清比值方向、各桶分母与尾部条件；不要把相对风险、整体占比及最终误差混成同一数值。 | [Concorde F11](experimental-specialized-performance-continued.md#concorde-f11) |

@@ -38,12 +38,12 @@
 
 修改说明：Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.
 
-## 同版证据图定位（F1、F4–F6 已收录）
+## 同版证据图定位（F1、F4–F11 已收录）
 
 - [F1 读图卡](../../docs/experimental-specialized-performance-continued.md#concorde-f1) · [F1 · p3](https://arxiv.org/pdf/2503.23076v1#page=3)：两程序的 400 指令窗口 IPC 上界与参考模拟器 IPC、各资源上界分布。
 - [F4 读图卡](../../docs/experimental-specialized-performance-continued.md#concorde-f4) · [F4 · p7](https://arxiv.org/pdf/2503.23076v1#page=7)：训练与测试样本重叠。
-- [F5 读图卡](../../docs/experimental-specialized-performance-continued.md#concorde-f5) · [F6 读图卡](../../docs/experimental-specialized-performance-continued.md#concorde-f6) · [F5–F8 · p8](https://arxiv.org/pdf/2503.23076v1#page=8)：误差散点及分布、分工作负载、程序区域长度和模型对照。
-- [F9–F11 · p9](https://arxiv.org/pdf/2503.23076v1#page=9)：长程序采样、预测速度及学习校正。
+- [F5 读图卡](../../docs/experimental-specialized-performance-continued.md#concorde-f5) · [F6 读图卡](../../docs/experimental-specialized-performance-continued.md#concorde-f6) · [F7 读图卡](../../docs/experimental-specialized-performance-continued.md#concorde-f7) · [F8 读图卡](../../docs/experimental-specialized-performance-continued.md#concorde-f8) · [F5–F8 · p8](https://arxiv.org/pdf/2503.23076v1#page=8)：误差散点及分布、分工作负载、程序区域长度和模型对照。
+- [F9 读图卡](../../docs/experimental-specialized-performance-continued.md#concorde-f9) · [F10 读图卡](../../docs/experimental-specialized-performance-continued.md#concorde-f10) · [F11 读图卡](../../docs/experimental-specialized-performance-continued.md#concorde-f11) · [F9–F11 · p9](https://arxiv.org/pdf/2503.23076v1#page=9)：长程序采样、预测速度及学习校正。
 - [F12–F14 · p10](https://arxiv.org/pdf/2503.23076v1#page=10)、[F15 · p11](https://arxiv.org/pdf/2503.23076v1#page=11)、[F16–F17 · p12](https://arxiv.org/pdf/2503.23076v1#page=12)：组件和训练数据消融、未见程序、架构参数消融及 CPI 归因。
 
 F2/F3 解决预测器结构和执行流程问题，不能代替上述独立数据。请先区分单次在线预测与轨迹分析／模型预计算的时间，再了解论文如何使用参考模拟器定义预测误差。

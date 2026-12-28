@@ -1027,3 +1027,98 @@
 **数据 → 画法：** 均值与尾分位对照应使用共同基线、清楚图例，避免视觉上看成堆叠总量；跨图排序保持一致或用共同ID对齐。
 
 </details>
+
+<a id="concorde-f7"></a>
+## 原图卡：Concorde F7：不同指令区域长度的预测误差累计分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![100k、1M 指令区域相对 CPI 误差的 CDF，两条接近曲线](../experimental/assets/arxiv-2025-concorde-F7.png)](../experimental/assets/arxiv-2025-concorde-F7.png)
+
+**F7，物理 p8，arXiv 2503.23076v1，样本外作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-concorde.md#concorde-f7) · [原文](https://arxiv.org/pdf/2503.23076v1#page=8)。
+
+**先看图：** 绿色曲线较高是否表示同一训练好的模型对更长输入天然更准？CDF 在横轴10%截断，能证明无超10%的误差吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1/F7：作者为1M指令区域重新生成类似数据集并重新训练，而不是沿用100k训练权重。1M 随机微架构测试平均相对误差1.75%、1.82%样本超10%；100k是2.03%和2.51%（F5）。长窗口平均掉阶段变化是作者检验 CPI 方差后提出的解释，不是所有程序的普适规律；图仅显示至10%横轴，尾部另见统计。
+
+**数据 → 画法：** 采用同轴CDF表达整体误差和尾部，注明不同数据集、重新训练条件、区间截断与平均值；不要将分布改进读成每个样本的误差都下降。
+
+</details>
+
+<a id="concorde-f8"></a>
+## 原图卡：Concorde F8：在同一 ARM N1 目标配置的模型误差对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![SPEC2017十工作负载，Concorde蓝色与TAO红色分组柱](../experimental/assets/arxiv-2025-concorde-F8.png)](../experimental/assets/arxiv-2025-concorde-F8.png)
+
+**F8，物理 p8，arXiv 2503.23076v1，样本外作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-concorde.md#concorde-f8) · [原文](https://arxiv.org/pdf/2503.23076v1#page=8)。
+
+**先看图：** 所有蓝柱较低是否证明 TAO 在所有微架构都更差？两种方法是否接受同一训练方案？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1/F8：两者对 ARM N1 参数配置的 SPEC2017 100k 指令区域测试；TAO 在 ARM N1 上使用1亿随机抽样指令训练，Concorde 使用随机微架构训练。每个画出的程序 Concorde 误差较低；这是该目标模型、该条件下的准确性比较，不是任意硬件或仿真器的全局排名。ARM N1 参数在 Table1，参考仍为作者 gem5-based 模拟器。
+
+**数据 → 画法：** 方法对照用共同测试目标、逐工作负载分组柱，并在正文保留训练方案差异和参考值；避免把一个配置的结论推广到所有硬件。
+
+</details>
+
+<a id="concorde-f9"></a>
+## 原图卡：Concorde F9：长程序的区域抽样数量与 CPI 误差
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![十个10亿指令程序，抽样10/30/100/300个区域的分组柱](../experimental/assets/arxiv-2025-concorde-F9.png)](../experimental/assets/arxiv-2025-concorde-F9.png)
+
+**F9，物理 p9，arXiv 2503.23076v1，样本外作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-concorde.md#concorde-f9) · [原文](https://arxiv.org/pdf/2503.23076v1#page=9)。
+
+**先看图：** 增加抽样数是否等同于把整个十亿指令程序都跑过一遍？100个样本的结论能否推广到未研究的程序？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1/F9：对十个1B指令程序、ARM N1目标，使用1M区域模型随机抽样并平均各区域预测 CPI，比较10、30、100、300样本。正文报告100样本每程序误差低于5%、平均3.5%，300样本平均3.16%；小图中部分柱几乎重叠，但没有提供逐样本方差或置信区间。抽样预测不是完整逐周期运行，且未验证任意新程序。
+
+**数据 → 画法：** 分组柱用于样本数量与误差的关系；明确区域长度、整个程序长度及聚合方法，另外记录抽样成本和方差，不把增加样本数本身当实现更准确的普遍保证。
+
+</details>
+
+<a id="concorde-f10"></a>
+## 原图卡：Concorde F10：在线预测与逐周期参考模拟器运行时长 CDF
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![对数秒轴四条运行时间CDF：单次Concorde、100 samples、逐周期1M/1B](../experimental/assets/arxiv-2025-concorde-F10.png)](../experimental/assets/arxiv-2025-concorde-F10.png)
+
+**F10，物理 p9，arXiv 2503.23076v1，样本外作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-concorde.md#concorde-f10) · [原文](https://arxiv.org/pdf/2503.23076v1#page=9)。
+
+**先看图：** 图里的五至七个数量级是完整端到端工具速度还是已准备好特征后的预测？100次顺序调用的报告值与单次耗时简单乘法吻合吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.1/F10：作者同一CPU核测运行时间，参考模拟从轨迹第一条指令开始以免额外warmup。单次Concorde平均168µs；1M 对参考逐周期平均加速>2×10^5。对1B程序用100个随机1M区域估计，和运行完整1B的参考模拟器比较约10^7倍，不是相同粒度逐周期重放。该版正文称100顺序样本平均1.7ms，而168µs×100=16.8ms，图中虚线约毫秒量级。两数不一致的计时或聚合原因正文没有进一步说明，保留原图与原文、不自行纠正。图为查询运行耗时，F3 的轨迹分析与离线预计算不由此得到端到端耗时。
+
+**数据 → 画法：** 用对数CDF而非长条展示跨数量级时间；分别说明目标模拟粒度、查询数、宿主机资源、预处理边界及测得/估计时间；遇到数量级不一致保留原始证据并注明。
+
+</details>
+
+<a id="concorde-f11"></a>
+## 原图卡：Concorde F11：原始执行时间偏差与条件误差CDF
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![左图参考执行时间/轨迹估计比的CDF，右图按比值区间分桶的相对CPI误差CDF](../experimental/assets/arxiv-2025-concorde-F11.png)](../experimental/assets/arxiv-2025-concorde-F11.png)
+
+**F11，物理 p9，arXiv 2503.23076v1，样本外作者稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2025-concorde.md#concorde-f11) · [原文](https://arxiv.org/pdf/2503.23076v1#page=9)。
+
+**先看图：** 左图 ratio 1.5 是最终 CPI 预测误差50%吗？尾部中41.5%是否是全体样本中错误预测的占比？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2.1/F11：左图比值为时序模拟观察到的指令执行时间除以轨迹分析估计，针对100k指令测试区域，超过1.5约占10%以上；不是最终CPI误差本身。右图对[0.9,1.1)、[1.1,1.5)、[1.5,∞)三个区间分别归一CDF，最后一组均值误差4.53%。在最终CPI误差>10%的区域中，41.5%属于原始时间比>1.5；分母为尾部子集，不是全部测试区域。作者解释可能原因含存储拥塞等，但条件关联不是每一项原因的独立因果归因。
+
+**数据 → 画法：** 用输入偏差分布加条件误差CDF诊断失败案例；写清比值方向、各桶分母与尾部条件；不要把相对风险、整体占比及最终误差混成同一数值。
+
+</details>
