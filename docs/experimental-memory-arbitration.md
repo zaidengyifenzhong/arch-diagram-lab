@@ -402,3 +402,98 @@
 **数据 → 画法：** 比较多机制时按共同目标分组并清楚列出配置和归一化口径；不适合同轴的硬件改动、面积及功耗另用表或单独图，不凭性能柱作全指标排名。
 
 </details>
+
+<a id="mpora-f1"></a>
+## 原图卡：MPORA F1：不同输入的指令进度剖面与资源敏感范围
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![omnetpp输入large/medium两图，静态最大/最小分配指令率与中间阴影](../experimental/assets/ecrts-2026-mpora-F1.png)](../experimental/assets/ecrts-2026-mpora-F1.png)
+
+**F1，物理 p2，ECRTS 2026, LIPIcs 375, article 17, pp. 17:1–17:26, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2026-mpora.md#mpora-f1) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.17/LIPIcs.ECRTS.2026.17.pdf#page=2)。
+
+**先看图：** 两幅图横轴都0–1，为什么右图在约0.52结束？灰色区域是置信区间吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§1/F1：SPEC omnetpp不同输入的剖面；图注明两轴归一化至[0,1]，右图约0.52后指令率归零，表明不能假定每个输入都独立缩放至自己的完成点1。图注没有给出具体归一化分母，不从图反算绝对指令数或IPC。灰色表示动态资源分配可能达到的指令率范围，由最大/最小静态分配曲线界定，而非多次重复的误差条或统计置信区间。展示输入和进度不同导致的资源敏感性，不说明某一实时控制器的收益。
+
+**数据 → 画法：** 输入与执行路径变化可用相同尺度的小多图，明确进度和速率分母；资源可行范围阴影不能不加图例就冒充误差带。
+
+</details>
+
+<a id="mpora-f2"></a>
+## 原图卡：MPORA F2：预测间隔与跨工作负载NMAE
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![6种SPEC基准的指令率NMAE，预测/分配间隔Δ10至50ms](../experimental/assets/ecrts-2026-mpora-F2.png)](../experimental/assets/ecrts-2026-mpora-F2.png)
+
+**F2，物理 p19，ECRTS 2026, LIPIcs 375, article 17, pp. 17:1–17:26, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2026-mpora.md#mpora-f2) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.17/LIPIcs.ECRTS.2026.17.pdf#page=19)。
+
+**先看图：** 6条线是不是同一个训练模型用不同测试间隔？NMAE 0.1是10ms，还是归一化误差？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.4/F2：输入级训练/验证/测试分割10%/10%/80%，每基准对5个Δ分别训练模型。横轴Δ毫秒，纵轴是预测指令率µi的归一化平均绝对误差NMAE（无量纲）。随着预测间隔增加总体误差上升；另一个预测目标剩余执行时间ei的误差近似不变（正文脚注），不在图中；0.1不是10ms。表2选Δ10ms同时报告R²、大小及中位预测延迟，CPU密集弱阶段结构workload预测难度较高。原文此处未明确NMAE的具体归一化公式，不把它当逐样本相对百分误差。
+
+**数据 → 画法：** 预测器参数扫描应注明每点是否重新训练、以何种留出集验证，误差指标和推理延迟分开报告；若多个目标不同，不共享一条未经定义的误差线。
+
+</details>
+
+<a id="mpora-f3"></a>
+## 原图卡：MPORA F3：均值误差之外的双目标误差分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![omnetpp归一化绝对误差分箱与µ、e双目标次数，纵轴科学计数1e6](../experimental/assets/ecrts-2026-mpora-F3.png)](../experimental/assets/ecrts-2026-mpora-F3.png)
+
+**F3，物理 p19，ECRTS 2026, LIPIcs 375, article 17, pp. 17:1–17:26, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2026-mpora.md#mpora-f3) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.17/LIPIcs.ECRTS.2026.17.pdf#page=19)。
+
+**先看图：** 纵轴2.0是不是两次预测？两个直方图可直接比较µs误差吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.4/F3：与表2的Δ10ms模型分析相邻，指令率µ与剩余执行时间e是不同预测目标，以归一化绝对误差分箱，纵轴Count按1e6标注；2.0代表约200万记录，不等于200万个独立程序输入。绝对误差不区分低估与高估；两者的归一化物理量不同，不能恢复微秒或IPC。低误差集中不消除长尾，尾部分布及样本相关性需额外核对；单个benchmark不能证明所有工作负载的误差相同。
+
+**数据 → 画法：** 对均值误差补充直方图/CDF，明确计数单位、预测目标、分箱和归一化；若低估与高估影响不同，应另画有符号误差。
+
+</details>
+
+<a id="mpora-f4"></a>
+## 原图卡：MPORA F4：输入场景变化的累计指令数分布
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![x264四种scenario的重叠计数直方分布，横轴累计指令数1e10、纵轴Count×10^4](../experimental/assets/ecrts-2026-mpora-F4.png)](../experimental/assets/ecrts-2026-mpora-F4.png)
+
+**F4，物理 p20，ECRTS 2026, LIPIcs 375, article 17, pp. 17:1–17:26, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2026-mpora.md#mpora-f4) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.17/LIPIcs.ECRTS.2026.17.pdf#page=20)。
+
+**先看图：** Scenario3长尾是不是预测误差，是否意味着其置信覆盖一定达90%？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.5/F4：按每种输入的总retired instructions聚为四种场景，x264对应不同帧处理率；图展示状态x(1)的累计指令数分布，不是预测误差分布。每场景分为权重训练、校准和测试，名义miscoverage 0.1；经验覆盖值见同页表3，某些ei场景低于0.9（omnetpp S3 0.68），这张状态分布图不能证明实际覆盖保证。共享坐标原始频数的柱高度还依赖各组记录数，不能据此说Scenario3概率大于其他三个总和。
+
+**数据 → 画法：** 分布漂移应画原始状态分布且单列覆盖率/误差验证；不同场景数量可能不同，比较概率形状时补归一化定义，明确长尾与预测失败不是同一个量。
+
+</details>
+
+<a id="mpora-f5"></a>
+## 原图卡：MPORA F5：实机原型可调度性、控制间隔和预测视野
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三面板MPORA与DNA可调度率、Δ10/30/50ms的平均响应时间、N1/N2的可调度率](../experimental/assets/ecrts-2026-mpora-F5.png)](../experimental/assets/ecrts-2026-mpora-F5.png)
+
+**F5，物理 p21，ECRTS 2026, LIPIcs 375, article 17, pp. 17:1–17:26, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-ecrts-2026-mpora.md#mpora-f5) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.17/LIPIcs.ECRTS.2026.17.pdf#page=21)。
+
+**先看图：** 横轴Taskset Utilization超过1为何仍可调度？图(a)(c)是否固定同一个Δ？3×指的是响应时间倍数还是任务集合数量？
+
+<details><summary>核对答案与选图建议</summary>
+
+§8.1–8.2/F5：Linux6.12 PREEMPT_RT，4核，每利用率步进0.5最多8.0随机生成20个tasksets；横轴为任务集合利用率之和，不是单核占用百分数；可调度率分母为该档20个任务集合，实验观察而非形式证明。左图两方案Δ10ms，MPORA N=1，跨全部利用率的可调度集合数量约3倍于DNA，不是吞吐或3倍最大负载。中图N=1改变Δ，右图Δ30ms改变预测视野N，N=2较难求解且可调度率降低；不能横向把三组不同Δ混为同一实验。任务参考执行时间文中写中位剖面值又称reference WCET，不把它当证明的最坏时间。
+
+**数据 → 画法：** 采用相同负载扫描三面板，标注每面板固定参数和统计分母；把粒度、视野与求解开销拆开，避免用单一更高精度或更长视野直接推断系统性能。
+
+</details>

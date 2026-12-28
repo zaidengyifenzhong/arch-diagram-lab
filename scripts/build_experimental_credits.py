@@ -15,7 +15,7 @@ LIMIT = 100 * 1024
 LEGACY = Path(__file__).with_name('experimental_credits_legacy_anchors.json')
 
 
-def index():
+def index(check=True):
     data = json.loads((ROOT / 'figures.json').read_text())
     figures = defaultdict(list)
     for figure in data['figures']:
@@ -48,9 +48,20 @@ def index():
     lines = [head.rstrip(), '', MARKER, '',
              '## 按论文查阅原图、来源与署名', '',
              '每篇论文的完整原图、逐图许可及精确来源集中在独立短页。旧图号链接保留为跳转入口；新增阅读链接应直接指向相应论文的署名页。', '',
-             '| 论文 | 原图数 |', '|---|---:|']
+             '[打开论文与原图来源完整目录](papers.md)', '']
+    papers = ['# 实验原图 · 按论文查来源', '',
+              '[返回实验原图来源与署名](README.md) · [实验图鉴](../docs/experimental-figures.md)', '',
+              f'当前 {len(groups)} 篇论文。按论文标题进入完整原图及署名页。', '',
+              '| 论文 | 原图数 |', '|---|---:|']
     for source_id, title, rows in groups:
-        lines.append(f'| [{title}](credits-{source_id}.md) | {len(rows)} |')
+        papers.append(f'| [{title}](credits-{source_id}.md) | {len(rows)} |')
+    paper_index = '\n'.join(papers) + '\n'
+    assert len(paper_index.encode()) < LIMIT, 'Split paper directory into short volumes'
+    paper_path = ROOT / 'papers.md'
+    if check:
+        assert paper_path.read_text() == paper_index, 'Paper directory is stale'
+    else:
+        paper_path.write_text(paper_index)
     legacy = set(json.loads(LEGACY.read_text()))
     assert legacy <= set(routes) | {'looppointf5--f8'}, 'Legacy credits route missing'
     lines += ['', '## 图号索引（兼容原有链接）', '', '旧书签跳转保留；新论文直接从上表进入完整署名页。', '']
@@ -72,7 +83,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    result = index()
+    result = index(check=args.check)
     path = ROOT / 'README.md'
     if args.check:
         assert path.read_text() == result, 'Experimental credits index is stale'

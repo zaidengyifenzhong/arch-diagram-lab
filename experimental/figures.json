@@ -22789,6 +22789,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.4/F6：每次新kernel launch前交替激活60/20个SM（偶数/奇数flip index），轻量验证kernel至少4096 blocks，通过每SM计数器非零项确认实际SM数。左图CPU侧mask调用原图轴为ns，柱约20–40ns；正文却写sub-nanosecond，与刻度矛盾，不可重述为亚纳秒事实。中间为后续kernel执行时间（µs，受分配变化影响），非单独CPU调用延迟；右实际SM数验证生效。mask不抢占当前kernel；控制器、monitor与调用开销不是同一指标。"
+    },
+    {
+      "id": "ecrts-2026-mpora-f1",
+      "source_id": "ecrts-2026-mpora",
+      "figure": "F1",
+      "physical_page": 2,
+      "asset": "assets/ecrts-2026-mpora-F1.png",
+      "sha256": "7ee74a4e77f1f258cd4177ef3d3d336c99b94e32f5a438db6c49cc155fbdf501",
+      "width": 2142,
+      "height": 594,
+      "crop_box_pdf_points": [
+        125,
+        97,
+        482,
+        196
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§1/F1：SPEC omnetpp不同输入的剖面；图注明两轴归一化至[0,1]，右图约0.52后指令率归零，表明不能假定每个输入都独立缩放至自己的完成点1。图注没有给出具体归一化分母，不从图反算绝对指令数或IPC。灰色表示动态资源分配可能达到的指令率范围，由最大/最小静态分配曲线界定，而非多次重复的误差条或统计置信区间。展示输入和进度不同导致的资源敏感性，不说明某一实时控制器的收益。"
+    },
+    {
+      "id": "ecrts-2026-mpora-f2",
+      "source_id": "ecrts-2026-mpora",
+      "figure": "F2",
+      "physical_page": 19,
+      "asset": "assets/ecrts-2026-mpora-F2.png",
+      "sha256": "085b86feaa02c8a86e7aba493708c57ea709ac4bd04b620eac5c02edc6752af2",
+      "width": 1158,
+      "height": 822,
+      "crop_box_pdf_points": [
+        90,
+        97,
+        283,
+        234
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.4/F2：输入级训练/验证/测试分割10%/10%/80%，每基准对5个Δ分别训练模型。横轴Δ毫秒，纵轴是预测指令率µi的归一化平均绝对误差NMAE（无量纲）。随着预测间隔增加总体误差上升；另一个预测目标剩余执行时间ei的误差近似不变（正文脚注），不在图中；0.1不是10ms。表2选Δ10ms同时报告R²、大小及中位预测延迟，CPU密集弱阶段结构workload预测难度较高。原文此处未明确NMAE的具体归一化公式，不把它当逐样本相对百分误差。"
+    },
+    {
+      "id": "ecrts-2026-mpora-f3",
+      "source_id": "ecrts-2026-mpora",
+      "figure": "F3",
+      "physical_page": 19,
+      "asset": "assets/ecrts-2026-mpora-F3.png",
+      "sha256": "9e4889dd6b39d96cb33a8f85d9adeb2fe5e9113c1a132c6a6563bb42db5ad3d7",
+      "width": 1170,
+      "height": 822,
+      "crop_box_pdf_points": [
+        296,
+        97,
+        491,
+        234
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.4/F3：与表2的Δ10ms模型分析相邻，指令率µ与剩余执行时间e是不同预测目标，以归一化绝对误差分箱，纵轴Count按1e6标注；2.0代表约200万记录，不等于200万个独立程序输入。绝对误差不区分低估与高估；两者的归一化物理量不同，不能恢复微秒或IPC。低误差集中不消除长尾，尾部分布及样本相关性需额外核对；单个benchmark不能证明所有工作负载的误差相同。"
+    },
+    {
+      "id": "ecrts-2026-mpora-f4",
+      "source_id": "ecrts-2026-mpora",
+      "figure": "F4",
+      "physical_page": 20,
+      "asset": "assets/ecrts-2026-mpora-F4.png",
+      "sha256": "aec74c0f1cf651093a2e5f7db0eca92e5b3f33c0a98d8324988335d09ff7651c",
+      "width": 822,
+      "height": 600,
+      "crop_box_pdf_points": [
+        103,
+        97,
+        240,
+        197
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.5/F4：按每种输入的总retired instructions聚为四种场景，x264对应不同帧处理率；图展示状态x(1)的累计指令数分布，不是预测误差分布。每场景分为权重训练、校准和测试，名义miscoverage 0.1；经验覆盖值见同页表3，某些ei场景低于0.9（omnetpp S3 0.68），这张状态分布图不能证明实际覆盖保证。共享坐标原始频数的柱高度还依赖各组记录数，不能据此说Scenario3概率大于其他三个总和。"
+    },
+    {
+      "id": "ecrts-2026-mpora-f5",
+      "source_id": "ecrts-2026-mpora",
+      "figure": "F5",
+      "physical_page": 21,
+      "asset": "assets/ecrts-2026-mpora-F5.png",
+      "sha256": "29baef3283c38fa556267be39ae832a8427495f5858bcae769e1b9c2f934ceb2",
+      "width": 2412,
+      "height": 624,
+      "crop_box_pdf_points": [
+        88,
+        96,
+        490,
+        200
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§8.1–8.2/F5：Linux6.12 PREEMPT_RT，4核，每利用率步进0.5最多8.0随机生成20个tasksets；横轴为任务集合利用率之和，不是单核占用百分数；可调度率分母为该档20个任务集合，实验观察而非形式证明。左图两方案Δ10ms，MPORA N=1，跨全部利用率的可调度集合数量约3倍于DNA，不是吞吐或3倍最大负载。中图N=1改变Δ，右图Δ30ms改变预测视野N，N=2较难求解且可调度率降低；不能横向把三组不同Δ混为同一实验。任务参考执行时间文中写中位剖面值又称reference WCET，不把它当证明的最坏时间。"
     }
   ],
   "sources": {
@@ -26492,6 +26587,28 @@
       "bytes": 1222681,
       "sha256": "3907e1919fb67209d2164ea3c9f7c9d79fc83bef084df08a103cb96defd19293",
       "license_evidence": "Publisher PDF physical p1 explicitly states CC BY 4.0; F1/F3/F4/F5/F6 exact complete figures, captions and relevant text inspected; no separate third-party attribution.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ecrts-2026-mpora": {
+      "title": "Uncertainty-Aware Resource Allocation for Multi-Path Programs with In-Kernel Predictions",
+      "authors": [
+        "Abigail Eisenklam",
+        "Carlos A. Montenegro G.",
+        "Xian Wang",
+        "Yifan Cai",
+        "Robert Gifford",
+        "Linh Thi Xuan Phan",
+        "Ricardo G. Sanfelice"
+      ],
+      "version": "ECRTS 2026, LIPIcs 375, article 17, pp. 17:1–17:26, publisher PDF",
+      "doi": "10.4230/LIPIcs.ECRTS.2026.17",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.17/LIPIcs.ECRTS.2026.17.pdf",
+      "bytes": 1216921,
+      "sha256": "e15ad35e80ac2f6c3c54ef1b82d61fc85977c03714a2204be39508284e10bedc",
+      "license_evidence": "Publisher PDF physical p1 explicitly states CC BY 4.0; F1–F5 exact complete figures, captions and relevant text inspected; no separate third-party figure attribution.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,

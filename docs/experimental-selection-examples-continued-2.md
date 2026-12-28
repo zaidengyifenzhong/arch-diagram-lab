@@ -204,3 +204,8 @@
 | DySM F4：TPC重叠配置、绝对延迟与相对退化 | 配置矩阵与绝对/相对结果并列，说明资源预算不变，只改变重叠；相对退化按各自基线算，配置示意不单独算实验结果。 | [DySM F4](experimental-gpu-scheduling.md#dysm-f4) |
 | DySM F5：目标设定点与波动、违约率的小多图 | 目标量和违约率不同单位时按相同组别分面；明确误差条定义，相对改善注明任务、目标和分母。 | [DySM F5](experimental-gpu-scheduling.md#dysm-f5) |
 | DySM F6：mask调用开销、后续dispatch延迟和实际SM数量 | 验证可配置机制分别展示调用成本、下次生效时延和实际资源配置；保留单位及原图，文字与图矛盾明确记录而不擅改数值。 | [DySM F6](experimental-gpu-scheduling.md#dysm-f6) |
+| MPORA F1：不同输入的指令进度剖面与资源敏感范围 | 输入与执行路径变化可用相同尺度的小多图，明确进度和速率分母；资源可行范围阴影不能不加图例就冒充误差带。 | [MPORA F1](experimental-memory-arbitration.md#mpora-f1) |
+| MPORA F2：预测间隔与跨工作负载NMAE | 预测器参数扫描应注明每点是否重新训练、以何种留出集验证，误差指标和推理延迟分开报告；若多个目标不同，不共享一条未经定义的误差线。 | [MPORA F2](experimental-memory-arbitration.md#mpora-f2) |
+| MPORA F3：均值误差之外的双目标误差分布 | 对均值误差补充直方图/CDF，明确计数单位、预测目标、分箱和归一化；若低估与高估影响不同，应另画有符号误差。 | [MPORA F3](experimental-memory-arbitration.md#mpora-f3) |
+| MPORA F4：输入场景变化的累计指令数分布 | 分布漂移应画原始状态分布且单列覆盖率/误差验证；不同场景数量可能不同，比较概率形状时补归一化定义，明确长尾与预测失败不是同一个量。 | [MPORA F4](experimental-memory-arbitration.md#mpora-f4) |
+| MPORA F5：实机原型可调度性、控制间隔和预测视野 | 采用相同负载扫描三面板，标注每面板固定参数和统计分母；把粒度、视野与求解开销拆开，避免用单一更高精度或更长视野直接推断系统性能。 | [MPORA F5](experimental-memory-arbitration.md#mpora-f5) |

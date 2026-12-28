@@ -7,6 +7,7 @@
 
 | 原图与读法 | 原图与读法 |
 |---|---|
+| **MPORA F5：实机原型可调度性、控制间隔和预测视野**<br>[<img src="../experimental/assets/ecrts-2026-mpora-F5.png" alt="三面板MPORA与DNA可调度率、Δ10/30/50ms的平均响应时间、N1/N2的可调度率" width="260">](../experimental/assets/ecrts-2026-mpora-F5.png)<br>[读法](experimental-memory-arbitration.md#mpora-f5) · [署名](../experimental/credits-ecrts-2026-mpora.md#mpora-f5) | 采用相同负载扫描三面板，标注每面板固定参数和统计分母；把粒度、视野与求解开销拆开，避免用单一更高精度或更长视野直接推断系统性能。 |
 | **DySM F5：目标设定点与波动、违约率的小多图**<br>[<img src="../experimental/assets/ecrts-2026-dysm-F5.png" alt="4个set point下三工作负载DySM/Adhoc分组柱与标准差误差条、违约率" width="260">](../experimental/assets/ecrts-2026-dysm-F5.png)<br>[读法](experimental-gpu-scheduling.md#dysm-f5) · [署名](../experimental/credits-ecrts-2026-dysm.md#dysm-f5) | 目标量和违约率不同单位时按相同组别分面；明确误差条定义，相对改善注明任务、目标和分母。 |
 | **DySM F4：TPC重叠配置、绝对延迟与相对退化**<br>[<img src="../experimental/assets/ecrts-2026-dysm-F4.png" alt="重叠范围示意、两个任务平均响应时间分组柱和各自归一化退化曲线" width="260">](../experimental/assets/ecrts-2026-dysm-F4.png)<br>[读法](experimental-gpu-scheduling.md#dysm-f4) · [署名](../experimental/credits-ecrts-2026-dysm.md#dysm-f4) | 配置矩阵与绝对/相对结果并列，说明资源预算不变，只改变重叠；相对退化按各自基线算，配置示意不单独算实验结果。 |
 | **DySM F1：TPC资源分配与六个工作负载的饱和曲线**<br>[<img src="../experimental/assets/ecrts-2026-dysm-F1.png" alt="六幅执行时间对TPC数的小多图" width="260">](../experimental/assets/ecrts-2026-dysm-F1.png)<br>[读法](experimental-gpu-scheduling.md#dysm-f1) · [署名](../experimental/credits-ecrts-2026-dysm.md#dysm-f1) | 同指标多负载可用小多图展示饱和形状；标清各纵轴范围及资源单位，并定义可行的最小分配与边际收益计算。 |
