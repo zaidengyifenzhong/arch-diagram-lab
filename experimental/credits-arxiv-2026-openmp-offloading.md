@@ -2,7 +2,7 @@
 
 [按论文找来源](README.md) · [实验图卡](../docs/experimental-figures.md) · [逐图机器可读记录](figures.json)
 
-精确 arXiv v1：F1（逻辑域）、F2（目标节点）、F5（传输测试场景）见[非实验图库](../gallery/papers/arxiv-2026-openmp-offloading.md)；本页收录 F3/F4/F6/F7/F8 实验原图，F9–F12 工作流待进一步整理。
+精确 arXiv v1：F1（逻辑域）、F2（目标节点）、F5（传输测试场景）见[非实验图库](../gallery/papers/arxiv-2026-openmp-offloading.md)；本页收录 F3/F4/F6/F7/F8 实验原图；附录工作流 [F9](../gallery/papers/arxiv-2026-openmp-offloading.md#f9)、[F10](../gallery/papers/arxiv-2026-openmp-offloading.md#f10)、[F11](../gallery/papers/arxiv-2026-openmp-offloading.md#f11)、[F12](../gallery/papers/arxiv-2026-openmp-offloading.md#f12) 归入非实验轨。全 12 图已分轨。
 
 <a id="openmp-offload-f3"></a>
 ## OpenMP-Offload F3：三平台两GPU数与网格规模的求解器耗时

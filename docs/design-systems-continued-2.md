@@ -725,7 +725,7 @@ F2区分DPU和APU分工及已经执行与尚未整合的路径；F3描述地面�
 <a id="case-openmp-offload"></a>
 ## 206. OpenMP Offload：数据域、目标节点和通信测量场景三个层面
 
-F1解释边界数据的逻辑布局；F2对不同实机连接规格建模；F5解释测试场景的host thread与数据方向。三图不能在没有映射证据时合并为GPU片内微架构。F3/F4另给性能与带宽实证，F6/F7/F8说明基线加速、辅助线程增益与模型误差。详见[实验轨](../experimental/credits-arxiv-2026-openmp-offloading.md)。
+F1解释边界数据的逻辑布局；F2对不同实机连接规格建模；F5解释测试场景的host thread与数据方向。三图不能在没有映射证据时合并为GPU片内微架构。F3/F4另给性能与带宽实证，F6/F7/F8说明基线加速、辅助线程增益与模型误差。详见[实验轨](../experimental/credits-arxiv-2026-openmp-offloading.md)。 附录F9–F12沿用初始化、时间步循环、时间推进和收尾阶段，可对读同步、中转、异步依赖、主机线程与直接P2P路径的变化。全12图均已分轨。
 
 ### F1：逻辑域分解与halo内存布局图
 
@@ -772,5 +772,69 @@ F1解释边界数据的逻辑布局；F2对不同实机连接规格建模；F5�
 §6.3/F5：1 GPU模式的host→device及device→host用单host线程和一个目标GPU，P2P需要另一设备作为另一端；2 GPU模式用两个host线程并行传输；P2P在两端独立方向。图是多种测量情形的示意，不意味着同一时刻把每种箭头都同时执行，也非芯片内部拓扑。F4按方向、同步/异步及P2P模式分统计。
 
 **选图建议：** 带宽微基准的设计图明确端点、拷贝方向、并发线程及独立测试情景；避免把主机参与的拷贝同直接设备互传混为一个量。
+
+</details>
+
+### F9：同步host-staged halo交换工作流
+
+[![双GPU、主机halo缓冲、初始化、循环、同步等待、两方向边界拷贝与时间推进](../gallery/assets/arxiv-2026-openmp-offloading-F9-2c6f38e66a7a9e3c.png)](../gallery/papers/arxiv-2026-openmp-offloading.md#f9)
+
+*样本外原图 · OpenMP-Offload · 物理 p33 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-openmp-offloading.md#f9) · [原文](https://arxiv.org/pdf/2608.11882v1#page=33)*
+
+**先看图：** F9 GPU0→GPU1的halo箭头是否表示直接P2P？两个GPU何时推进time level？
+
+<details><summary>核对答案与画法</summary>
+
+附录F9：单host线程控制同步host-staged Version 1。初始划分域D0/D1并分配H0/H1；每步GPU interior/boundary计算后taskwait，再GPU0→host→GPU1、GPU1→host→GPU0两方向经主机缓冲交换；SWAP推进时间层，最后收回局部解。顺序/依赖而非实测经过时间；箭头未给可量化带宽。对照F10看同步等待的位置变化。
+
+**选图建议：** 先用共享的初始化/循环/更新/收尾骨架画基线，清楚标注中转缓冲、等待边界和双向复制。
+
+</details>
+
+### F10：单主机线程异步依赖链工作流
+
+[![两GPU、host缓冲、异步halo链及依赖标记、taskwait后advance time level](../gallery/assets/arxiv-2026-openmp-offloading-F10-8998077675080499.png)](../gallery/papers/arxiv-2026-openmp-offloading.md#f10)
+
+*样本外原图 · OpenMP-Offload · 物理 p34 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-openmp-offloading.md#f10) · [原文](https://arxiv.org/pdf/2608.11882v1#page=34)*
+
+**先看图：** 虚线箭头意味着两块GPU直接交换数据吗？taskwait被删除了吗？
+
+<details><summary>核对答案与画法</summary>
+
+附录F10：Version 2仍由一个host thread控制，主机H0/H1缓冲和D2H/H2D两段仍在；虚线表示异步入队或依赖控制。两条halo链由各自boundary和依赖标记约束，最后taskwait完成两条链和interior kernel才换时间层。与F9相比改变提交/等待方式而不是互连。允许重叠不代表任意时刻都重叠，更无耗时刻度。
+
+**选图建议：** 异步流程要把依赖的来源、数据实际拷贝路径、最终同步分开标识；固定两GPU及阶段骨架便于与同步基线对读。
+
+</details>
+
+### F11：双主机线程异步主机中转工作流
+
+[![双host线程并行区域，两条GPU计算与host staging链，barrier及omp single](../gallery/assets/arxiv-2026-openmp-offloading-F11-3c003509dfc4df35.png)](../gallery/papers/arxiv-2026-openmp-offloading.md#f11)
+
+*样本外原图 · OpenMP-Offload · 物理 p35 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-openmp-offloading.md#f11) · [原文](https://arxiv.org/pdf/2608.11882v1#page=35)*
+
+**先看图：** 两个host线程分别控制GPU，是否已经不需要主机中转？为何还有barrier与single？
+
+<details><summary>核对答案与画法</summary>
+
+附录F11：Version 3用omp parallel num_threads(2)，host thread 0/1分别提交对应GPU计算和出向halo链；H0/H1仍host staging，图中并行窗口允许边界计算/拷贝与interior计算重叠。omp barrier等待两lane完成工作，然后omp single推进两个GPU时间层。与F10相比新增真正分开的提交线程，但floorplan、消息带宽与实测重叠长度均不由图给出。
+
+**选图建议：** 双泳道画不同执行者、局部依赖、跨lane屏障和单次更新；保留和前版相同阶段标题以凸显真正变化。原图重叠窗口文字与边线拥挤，实际排版时应另留标签空位、在双栏原尺寸检查。
+
+</details>
+
+### F12：双主机线程直接P2P交换工作流
+
+[![双host线程、GPU间直接设备传输、边界/ghost区域、同步屏障和时间推进](../gallery/assets/arxiv-2026-openmp-offloading-F12-c683196682b639e7.png)](../gallery/papers/arxiv-2026-openmp-offloading.md#f12)
+
+*样本外原图 · OpenMP-Offload · 物理 p36 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-openmp-offloading.md#f12) · [原文](https://arxiv.org/pdf/2608.11882v1#page=36)*
+
+**先看图：** Version 4删除的是哪一段传输？是否把CPU完全移出了算法？
+
+<details><summary>核对答案与画法</summary>
+
+附录F12：两个host线程仍分别控制各GPU；边界B0/B1经direct P2P拷入peer ghost G1/G0，去掉host halo buffer及两段host staging，仍保留初始化、提交、barrier、single推进、最终拷回。可能把边界计算与P2P藏在interior计算后，但图非定量时序。F2才给目标平台连接，F4带宽、F3/F6耗时及加速、F8模型与实测验证。
+
+**选图建议：** 同一绘图骨架对比两版物理数据拷贝路径，删除的中间环节和仍保留的同步要同时可见；机制图与量化验证分轨。原图中间cross-lane箭头与文字略挤；可把重复初始化/收尾放共享子图，在对比图中集中呈现变化窗口。
 
 </details>
