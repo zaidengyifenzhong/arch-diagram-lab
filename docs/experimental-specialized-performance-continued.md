@@ -571,3 +571,41 @@
 **数据 → 画法：** 模型验证同时画实测/预测绝对量与配套残差，标注分母、正负号、平均方法和局部尺度变化；不得只给总体MAPE掩盖偏差。 对读 [机制图](design-systems-continued-2.md#case-openmp-offload)。
 
 </details>
+
+<a id="spinnaker2-f7"></a>
+## 原图卡：SpiNNaker2 F7：数值加速器时延及软件基线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![五种函数分组柱，CPU浮点、加速器定点/浮点和优化实现，ns与箭头加速比](../experimental/assets/arxiv-2026-spinnaker2-chip-F7.png)](../experimental/assets/arxiv-2026-spinnaker2-chip-F7.png)
+
+**F7，物理 p8，arXiv 2607.24396v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-spinnaker2-chip.md#spinnaker2-f7) · [原文](https://arxiv.org/pdf/2607.24396v1#page=8)。
+
+**先看图：** 红色优化实现时延是否等价于单次无依赖函数延迟？箭头的倍数以哪根柱为基线？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-B/F7：150 MHz，exp/log与sigmoid/tanh/softmax五类函数，柱为时间ns。CPU ARM C Math单精度浮点作为软件基线；定点和浮点加速及带星号优化分别标注。优化循环利用前项后处理与加速器处理重叠；不能把优化结果无条件当独立单调用时延，也不要把定点与浮点精度等价。箭头标注相对CPU浮点的优化收益，具体函数条件不同。
+
+**数据 → 画法：** 微基准用同函数分组的绝对时间柱并标注明确基线的收益；精度与并发循环必须单列，避免用加速倍数隐藏代价。 对读 [机制图](design-systems-continued-2.md#case-spinnaker2-chip)。
+
+</details>
+
+<a id="spinnaker2-f8"></a>
+## 原图卡：SpiNNaker2 F8：六层计算的吞吐与能效二维比较
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![6 DNN层小多图，横轴TOPS、纵轴TOPS/W，0.5V/0.8V及ARM/MLA、partitioned/full利用标记](../experimental/assets/arxiv-2026-spinnaker2-chip-F8.png)](../experimental/assets/arxiv-2026-spinnaker2-chip-F8.png)
+
+**F8，物理 p8，arXiv 2607.24396v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-spinnaker2-chip.md#spinnaker2-f8) · [原文](https://arxiv.org/pdf/2607.24396v1#page=8)。
+
+**先看图：** 右上点是否表示整模型延迟、真实152 PE并行实测和最佳能效同时成立？
+
+<details><summary>核对答案与选图建议</summary>
+
+§IV-C/F8：六层取自ResNet、OPT；权重在PE本地SRAM，partitioned为层按tiling实际分配，full utilization为假设152 PEs均使用同配置的情形，不能混写为相同资源的实测整模型。点区分ARM CMSIS、MLA、供电电压以及利用情景；横轴吞吐TOPS，纵轴吞吐/功率TOPS/W。作者平均多次测量，但full utilization的定义要另标，不能据图外推其他数据/片外访问条件。
+
+**数据 → 画法：** 在吞吐—能效二维图中同时标出电压、计算路径和资源利用场景；对相同层比较，按图注区分实际分区与全152 PE同配置场景，避免把局部层的右上点当作系统端到端结果。 对读 [机制图](design-systems-continued-2.md#case-spinnaker2-chip)。
+
+</details>

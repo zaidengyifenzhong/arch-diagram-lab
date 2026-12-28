@@ -131,6 +131,7 @@
   "case-portbench-evaluation": "docs/design-systems-continued-2.md#case-portbench-evaluation",
   "case-cubesat-dpu": "docs/design-systems-continued-2.md#case-cubesat-dpu",
   "case-openmp-offload": "docs/design-systems-continued-2.md#case-openmp-offload",
+  "case-spinnaker2-chip": "docs/design-systems-continued-2.md#case-spinnaker2-chip",
   "hardware-vs-tool": "docs/design-organization.md#hardware-vs-tool",
   "11-硬件拓扑先画资源与连接不借工具流程当芯片图": "docs/design-organization.md#11-硬件拓扑先画资源与连接不借工具流程当芯片图",
   "从-f3-的-tile-放大到-f7-的部件连接": "docs/design-organization.md#从-f3-的-tile-放大到-f7-的部件连接",

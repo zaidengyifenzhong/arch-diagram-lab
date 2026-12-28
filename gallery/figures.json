@@ -15454,6 +15454,78 @@
       "alt_text": "双host线程、GPU间直接设备传输、边界/ghost区域、同步屏障和时间推进",
       "source_note": "附录F12：两个host线程仍分别控制各GPU；边界B0/B1经direct P2P拷入peer ghost G1/G0，去掉host halo buffer及两段host staging，仍保留初始化、提交、barrier、single推进、最终拷回。可能把边界计算与P2P藏在interior计算后，但图非定量时序。F2才给目标平台连接，F4带宽、F3/F6耗时及加速、F8模型与实测验证。",
       "paper_notice": "精确CC BY 4.0 arXiv v1；F1/F2/F5/F9–F12为非实验原图，F3/F4/F6–F8为实验原图；全12图已分轨。F2是作者整理平台网络及理论规格，不是带宽实测。附录F9–F12是逻辑工作流、依赖及数据路径，不是实测时序。"
+    },
+    {
+      "id": "arxiv-2026-spinnaker2-chip-F1-a689b3712c5c8468",
+      "asset": "assets/arxiv-2026-spinnaker2-chip-F1-a689b3712c5c8468.png",
+      "paper_id": "arxiv-2026-spinnaker2-chip",
+      "paper_short": "SpiNNaker2",
+      "paper_title": "The SpiNNaker2 chip: a many-core platform for flexible and scalable brain-inspired computing",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "多芯片六邻居事件通信拓扑图",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1470,
+      "height": 1020,
+      "source_url": "https://arxiv.org/pdf/2607.24396v1",
+      "source_page_url": "https://arxiv.org/pdf/2607.24396v1#page=3",
+      "source_version": "arXiv 2607.24396v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Stefan Scholze、Johannes Partzsch、Sebastian Höppner、Florian Kelber、Andreas Dixius、Marco Stolba、Sirine Arfa、Marc Berthel、Georg Ellguth、Jim Garside、Hector A. Gonzalez、Stephan Hartmann、Thomas Kiel-Hocker、Dongwei Hu、Matthias Jobst、Khaleelulla Khan Nazeer、Tim Langer、Chen Liu、Gengting Liu、Matthias Lohrmann、Mantas Mikaitis、Felix Neumärker、Amirhossein Rostami、Stefan Schiefer、Tilo Schubert、Delong Shang、Bernhard Vogginger、Yexin Yan、Steve Furber、Christian Mayr. The SpiNNaker2 chip: a many-core platform for flexible and scalable brain-inspired computing. arXiv 2607.24396v1. DOI: https://doi.org/10.48550/arXiv.2607.24396. Source: https://arxiv.org/pdf/2607.24396v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2607.24396v1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "多个SpiNNaker2芯片、片间event link、中心event router、绿色示例路线",
+      "source_note": "§II/F1：每个紫色块代表一个芯片，中心event router、六个event link支持六邻居的路由网；绿色仅举例某源地址的路径，包含多目标分支，不是全流量、实测拥塞图或任意消息都泛洪的证据。F2另画单芯片布局，F4画片内NoC。",
+      "paper_notice": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1/F2/F3为芯片互连、版图与PE结构，F7/F8为实验原图；F2是带组件标注的作者芯片布局图，不是抽象NoC或测量照片。其他图后续区分机制、实证与混合图。"
+    },
+    {
+      "id": "arxiv-2026-spinnaker2-chip-F2-fa5b8a3a4dc6eaf1",
+      "asset": "assets/arxiv-2026-spinnaker2-chip-F2-fa5b8a3a4dc6eaf1.png",
+      "paper_id": "arxiv-2026-spinnaker2-chip",
+      "paper_short": "SpiNNaker2",
+      "paper_title": "The SpiNNaker2 chip: a many-core platform for flexible and scalable brain-inspired computing",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "芯片物理布局及组件标注图",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1362,
+      "height": 1476,
+      "source_url": "https://arxiv.org/pdf/2607.24396v1",
+      "source_page_url": "https://arxiv.org/pdf/2607.24396v1#page=3",
+      "source_version": "arXiv 2607.24396v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Stefan Scholze、Johannes Partzsch、Sebastian Höppner、Florian Kelber、Andreas Dixius、Marco Stolba、Sirine Arfa、Marc Berthel、Georg Ellguth、Jim Garside、Hector A. Gonzalez、Stephan Hartmann、Thomas Kiel-Hocker、Dongwei Hu、Matthias Jobst、Khaleelulla Khan Nazeer、Tim Langer、Chen Liu、Gengting Liu、Matthias Lohrmann、Mantas Mikaitis、Felix Neumärker、Amirhossein Rostami、Stefan Schiefer、Tilo Schubert、Delong Shang、Bernhard Vogginger、Yexin Yan、Steve Furber、Christian Mayr. The SpiNNaker2 chip: a many-core platform for flexible and scalable brain-inspired computing. arXiv 2607.24396v1. DOI: https://doi.org/10.48550/arXiv.2607.24396. Source: https://arxiv.org/pdf/2607.24396v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2607.24396v1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "152 PE区域、Quad/四个PE、中心event router、DRAM/Event/Ethernet等外缘接口",
+      "source_note": "§III-A/B/F2：作者给出实际芯片layout并标注中心事件路由器、152 PE区域、左侧两个DRAM接口、外围事件/以太网/Periphery等。一个Quad物理逻辑包含4 PE（见F3与§III-B），不是每个方块均独立芯片或路由器。位置有助理解接口/中心路由的布置动机；彩图不是逐模块面积数据、性能热图或显微照片。",
+      "paper_notice": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1/F2/F3为芯片互连、版图与PE结构，F7/F8为实验原图；F2是带组件标注的作者芯片布局图，不是抽象NoC或测量照片。其他图后续区分机制、实证与混合图。"
+    },
+    {
+      "id": "arxiv-2026-spinnaker2-chip-F3-0b80faa7cae2e78e",
+      "asset": "assets/arxiv-2026-spinnaker2-chip-F3-0b80faa7cae2e78e.png",
+      "paper_id": "arxiv-2026-spinnaker2-chip",
+      "paper_short": "SpiNNaker2",
+      "paper_title": "The SpiNNaker2 chip: a many-core platform for flexible and scalable brain-inspired computing",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "单处理单元PE功能与接口框图",
+      "category": "非实验图",
+      "pdf_page": 4,
+      "width": 1272,
+      "height": 882,
+      "source_url": "https://arxiv.org/pdf/2607.24396v1",
+      "source_page_url": "https://arxiv.org/pdf/2607.24396v1#page=4",
+      "source_version": "arXiv 2607.24396v1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Stefan Scholze、Johannes Partzsch、Sebastian Höppner、Florian Kelber、Andreas Dixius、Marco Stolba、Sirine Arfa、Marc Berthel、Georg Ellguth、Jim Garside、Hector A. Gonzalez、Stephan Hartmann、Thomas Kiel-Hocker、Dongwei Hu、Matthias Jobst、Khaleelulla Khan Nazeer、Tim Langer、Chen Liu、Gengting Liu、Matthias Lohrmann、Mantas Mikaitis、Felix Neumärker、Amirhossein Rostami、Stefan Schiefer、Tilo Schubert、Delong Shang、Bernhard Vogginger、Yexin Yan、Steve Furber、Christian Mayr. The SpiNNaker2 chip: a many-core platform for flexible and scalable brain-inspired computing. arXiv 2607.24396v1. DOI: https://doi.org/10.48550/arXiv.2607.24396. Source: https://arxiv.org/pdf/2607.24396v1. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; exact version page https://arxiv.org/abs/2607.24396v1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "ARM M4F、数值/舍入/随机数模块、ML MAC、128KB SRAM、AHB/APB及NoC接口",
+      "source_note": "§III-B/F3：PE含ARM M4F、定时/中断、随机数与数值加速、ML MAC、DMA/event handler和本地AHB/APB，总共128 KB本地SRAM；加速器映射进共同地址空间，NoC接口与加速器可独立运行。右侧SRAM叠层表示存储功能块，底部箭头注明Quad内直接邻居同步访问，不能据此推断物理堆叠或任意PE同延迟共享。F2定位PE，F4另画芯片内网。",
+      "paper_notice": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1/F2/F3为芯片互连、版图与PE结构，F7/F8为实验原图；F2是带组件标注的作者芯片布局图，不是抽象NoC或测量照片。其他图后续区分机制、实证与混合图。"
     }
   ],
   "paper_objects": [
@@ -16356,6 +16428,11 @@
       "paper_id": "arxiv-2026-openmp-offloading",
       "object_group": "运行时与调度系统",
       "specific_object": "节点内多GPU OpenMP Offloading通信与任务调度"
+    },
+    {
+      "paper_id": "arxiv-2026-spinnaker2-chip",
+      "object_group": "专用加速器与可重构/存内计算平台",
+      "specific_object": "神经形态152 PE芯片、四核Quad、事件互连及数值/矩阵加速"
     }
   ],
   "reading_guides": [
@@ -22848,7 +22925,38 @@
           "url": "https://arxiv.org/pdf/2608.11882v1#page=36"
         }
       ]
+    },
+    {
+      "paper_id": "arxiv-2026-spinnaker2-chip",
+      "primary_object": "专用加速器与可重构/存内计算平台",
+      "specific_object": "神经形态152 PE芯片、四核Quad、事件互连及数值/矩阵加速",
+      "conditional_design_advice": "硬件结构论文用层级图回答不同问题：多芯片通信拓扑、单芯片布局、Quad/PE功能单元与数据路径。不要将物理面积、逻辑资源、吞吐或共享时序混作一种编码。",
+      "this_paper_figure_sequence": "F1系统事件互连→F2芯片布局→F3单PE功能→F4–F6片内通信/边界接口→F7–F9局部加速与工作负载→F10–F13综合应用、时间分解和路由器细节；本次收录F1/F2/F3/F7/F8，其余后续整理。",
+      "source_ambiguity_or_scope": "精确 CC BY 4.0 arXiv v1；原文亦标示 IEEE OJCAS 2026 DOI 10.1109/OJCAS.2026.3714974。F1/F2/F3为芯片互连、版图与PE结构，F7/F8为实验原图；F2是带组件标注的作者芯片布局图，不是抽象NoC或测量照片。其他图后续区分机制、实证与混合图。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2607.24396v1#page=3"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://arxiv.org/pdf/2607.24396v1#page=3"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            4
+          ],
+          "url": "https://arxiv.org/pdf/2607.24396v1#page=4"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录180篇论文的670个非实验图示条目（667个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload 共134篇／438条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录181篇论文的673个非实验图示条目（670个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2 共135篇／441条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

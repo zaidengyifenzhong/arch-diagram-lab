@@ -120,3 +120,5 @@
 | OpenMP-Offload F6：资源数与实现版本的单GPU基线加速比 | 强扩展图按输入规模分面，写出各自基线的绝对耗时并分组标注GPU数量；参考线表示理想扩展而非硬件性能上限。 | [OpenMP-Offload F6](experimental-specialized-performance-continued.md#openmp-offload-f6) |
 | OpenMP-Offload F7：隐藏辅助线程配置相对几何均值的收益 | 多个配置间没有自然基线时，可用透明的几何中心和1参考线；明确每级聚合对象、权重与未测参数。 | [OpenMP-Offload F7](experimental-specialized-performance-continued.md#openmp-offload-f7) |
 | OpenMP-Offload F8：预测与实测秒数、逐输入误差及均值偏差 | 模型验证同时画实测/预测绝对量与配套残差，标注分母、正负号、平均方法和局部尺度变化；不得只给总体MAPE掩盖偏差。 | [OpenMP-Offload F8](experimental-specialized-performance-continued.md#openmp-offload-f8) |
+| SpiNNaker2 F7：数值加速器时延及软件基线 | 微基准用同函数分组的绝对时间柱并标注明确基线的收益；精度与并发循环必须单列，避免用加速倍数隐藏代价。 | [SpiNNaker2 F7](experimental-specialized-performance-continued.md#spinnaker2-f7) |
+| SpiNNaker2 F8：六层计算的吞吐与能效二维比较 | 在吞吐—能效二维图中同时标出电压、计算路径和资源利用场景；对相同层比较，按图注区分实际分区与全152 PE同配置场景，避免把局部层的右上点当作系统端到端结果。 | [SpiNNaker2 F8](experimental-specialized-performance-continued.md#spinnaker2-f8) |

@@ -838,3 +838,56 @@ F1解释边界数据的逻辑布局；F2对不同实机连接规格建模；F5�
 **选图建议：** 同一绘图骨架对比两版物理数据拷贝路径，删除的中间环节和仍保留的同步要同时可见；机制图与量化验证分轨。原图中间cross-lane箭头与文字略挤；可把重复初始化/收尾放共享子图，在对比图中集中呈现变化窗口。
 
 </details>
+
+<a id="case-spinnaker2-chip"></a>
+## 207. SpiNNaker2：互连拓扑、芯片布局与单PE低层抽象
+
+F1画芯片间事件路由拓扑，F2画物理布局及组件位置，F3画处理单元内功能/地址空间关系。跨层抽象并非同一平面或同一套连线。F7/F8区分单核心数值加速与多PE矩阵运算实证。
+
+### F1：多芯片六邻居事件通信拓扑图
+
+[![多个SpiNNaker2芯片、片间event link、中心event router、绿色示例路线](../gallery/assets/arxiv-2026-spinnaker2-chip-F1-a689b3712c5c8468.png)](../gallery/papers/arxiv-2026-spinnaker2-chip.md#f1)
+
+*样本外原图 · SpiNNaker2 · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-spinnaker2-chip.md#f1) · [原文](https://arxiv.org/pdf/2607.24396v1#page=3)*
+
+**先看图：** 紫色框是芯片还是PE？绿色多分支是否表示所有数据包都按此路径广播？
+
+<details><summary>核对答案与画法</summary>
+
+§II/F1：每个紫色块代表一个芯片，中心event router、六个event link支持六邻居的路由网；绿色仅举例某源地址的路径，包含多目标分支，不是全流量、实测拥塞图或任意消息都泛洪的证据。F2另画单芯片布局，F4画片内NoC。
+
+**选图建议：** 系统拓扑图先建立节点粒度、接口与示例路径；区分片间网格、片内网格和数据包的条件映射。
+
+</details>
+
+### F2：芯片物理布局及组件标注图
+
+[![152 PE区域、Quad/四个PE、中心event router、DRAM/Event/Ethernet等外缘接口](../gallery/assets/arxiv-2026-spinnaker2-chip-F2-fa5b8a3a4dc6eaf1.png)](../gallery/papers/arxiv-2026-spinnaker2-chip.md#f2)
+
+*样本外原图 · SpiNNaker2 · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-spinnaker2-chip.md#f2) · [原文](https://arxiv.org/pdf/2607.24396v1#page=3)*
+
+**先看图：** 彩图各区面积能否直接换算性能或功耗？152个PE如何与Quad对应？
+
+<details><summary>核对答案与画法</summary>
+
+§III-A/B/F2：作者给出实际芯片layout并标注中心事件路由器、152 PE区域、左侧两个DRAM接口、外围事件/以太网/Periphery等。一个Quad物理逻辑包含4 PE（见F3与§III-B），不是每个方块均独立芯片或路由器。位置有助理解接口/中心路由的布置动机；彩图不是逐模块面积数据、性能热图或显微照片。
+
+**选图建议：** 如果物理位置是研究重点，用带组件名的真实layout补充逻辑框图；无比例尺和面积表时不由彩色像素估算成本。
+
+</details>
+
+### F3：单处理单元PE功能与接口框图
+
+[![ARM M4F、数值/舍入/随机数模块、ML MAC、128KB SRAM、AHB/APB及NoC接口](../gallery/assets/arxiv-2026-spinnaker2-chip-F3-0b80faa7cae2e78e.png)](../gallery/papers/arxiv-2026-spinnaker2-chip.md#f3)
+
+*样本外原图 · SpiNNaker2 · 物理 p4 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-spinnaker2-chip.md#f3) · [原文](https://arxiv.org/pdf/2607.24396v1#page=4)*
+
+**先看图：** NoC可以独立访问本地SRAM吗？右侧叠层SRAM图标是否表示3D堆叠存储器？
+
+<details><summary>核对答案与画法</summary>
+
+§III-B/F3：PE含ARM M4F、定时/中断、随机数与数值加速、ML MAC、DMA/event handler和本地AHB/APB，总共128 KB本地SRAM；加速器映射进共同地址空间，NoC接口与加速器可独立运行。右侧SRAM叠层表示存储功能块，底部箭头注明Quad内直接邻居同步访问，不能据此推断物理堆叠或任意PE同延迟共享。F2定位PE，F4另画芯片内网。
+
+**选图建议：** 用单PE展开图把执行、存储、控制/数据接口区分开；为外部箭头明确是全局NoC还是Quad内同步访问。
+
+</details>
