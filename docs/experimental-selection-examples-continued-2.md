@@ -215,3 +215,8 @@
 | MMO F4：带宽分区平均用量与不可调度惩罚 | 资源平均曲线明确是否对失败加惩罚、只对成功样本还是全部样本；和成功比例图并列。 | [MMO F4](experimental-memory-arbitration.md#mmo-f4) |
 | MMO F5：缓存预算与另一资源最优解不可直接组合 | 跨图各自最优数值不等于联合最优；若给多目标结果，补同一个任务集合的Pareto图，说明每条线选择规则。 | [MMO F5](experimental-memory-arbitration.md#mmo-f5) |
 | MMO F6：解集大小直方图与同一任务集合Pareto前沿 | 联合目标散点给出可选解集合；用解数分布补跨样本覆盖，注明成功样本分母、基线求解时限及全局最优是否已证。 | [MMO F6](experimental-memory-arbitration.md#mmo-f6) |
+| ProcSimProfile F2：指令提交率时间序列与代码区间对齐 | 同X轴并列指令类别和代码阶段；显示全局均值与局部波形，明示分箱、平滑和代码标签生成方式，勿把颜色条当调用栈。 | [ProcSimProfile F2](experimental-simulator-profiling.md#procsimprofile-f2) |
+| ProcSimProfile F3：改变SIMD延迟后区分执行单元忙与依赖等待 | 三层时间序列分别展示吞吐、资源阻塞和依赖占用；区分平均数量与流速，参数改变会推移事件时间，需核对对应执行阶段。 | [ProcSimProfile F3](experimental-simulator-profiling.md#procsimprofile-f3) |
+| ProcSimProfile F4：不同分块大小的ROB load提交率 | 跨硬件层的指标分开画，给同名指标不同单位和位置；比较分块大小时注明实际工作量，不把指令计数直接换算带宽。 | [ProcSimProfile F4](experimental-simulator-profiling.md#procsimprofile-f4) |
+| ProcSimProfile F5：内存控制器读请求率与ROB提交证据的差别 | 用不同观察层相互印证，但需明确请求单位、总字节量、观测范围和X轴数量级；先证局部现象再给推断。 | [ProcSimProfile F5](experimental-simulator-profiling.md#procsimprofile-f5) |
+| ProcSimProfile F6：ROB commit/squash与BFS源代码区域 | 让提交率、squash及代码阶段同轴；如据此提出代码优化，另给实机或独立验证和输入规模，勿把squash速率当误预测率。 | [ProcSimProfile F6](experimental-simulator-profiling.md#procsimprofile-f6) |

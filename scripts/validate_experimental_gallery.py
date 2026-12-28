@@ -35,7 +35,12 @@ def check():
             assert re.fullmatch(r'[0-9a-f]{64}', source['sha256']) and 'git_blob' not in source
         elif source.get('provenance_type') in ('author_pdf', 'publisher_pdf'):
             parsed = urlsplit(source['url'])
-            assert parsed.scheme == 'https' and parsed.hostname and parsed.path.endswith('.pdf')
+            frontiers_pdf = (source.get('provenance_type') == 'publisher_pdf'
+                             and parsed.hostname == 'www.frontiersin.org'
+                             and re.fullmatch(r'/journals/[a-z0-9-]+/articles/10\.3389/[a-z0-9.]+/pdf', parsed.path))
+            assert parsed.scheme == 'https' and parsed.hostname and (parsed.path.endswith('.pdf') or frontiers_pdf)
+            if frontiers_pdf:
+                assert source['license_evidence_url'] == 'https://www.frontiersin.org/legal/copyright-statement'
             assert not parsed.fragment and source['license_url'] in (
                 'https://creativecommons.org/licenses/by/4.0/',
                 'https://creativecommons.org/licenses/by-nc-sa/4.0/',

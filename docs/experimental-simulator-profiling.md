@@ -1,0 +1,100 @@
+# 仿真器事件计数、时间分箱与性能诊断
+
+[实验图鉴入口](experimental-figures.md) · [选图矩阵](experimental-selection.md#choose-by-data) · [按问题浏览](experimental-browse.md#browse-experiments)
+
+把每周期事件率、队列占用与执行阶段对齐，可帮助定位机制；注意模型的周期不等于主机仿真时间，且每张图的观测窗口和统计单位可能不同。先读 [F1 时间分箱抽象](../gallery/papers/frontiers-2025-procsim.md#f1)，再读下面的 F2–F6 实验。
+
+<a id="procsimprofile-f2"></a>
+## 原图卡：ProcSimProfile F2：指令提交率时间序列与代码区间对齐
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![GROMACS三面板，load/store和浮点等提交率随模拟cycles变化，下方代码块色带](../experimental/assets/frontiers-2025-procsim-F2.png)](../experimental/assets/frontiers-2025-procsim-F2.png)
+
+**F2，物理 p4，Frontiers in High Performance Computing 3:1669101, published 2025-12-02, corrected 2026-01-08, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-frontiers-2025-procsim.md#procsimprofile-f2) · [原文](https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2025.1669101/pdf#page=4)。
+
+**先看图：** 为什么SimdFP图例0.86，而正文说主核约1.7？底部色带宽度等于源代码行数吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§3.1–3.3及§5.1/F2：纵轴为模拟器的每周期按指令类别提交率，水平虚线/图例为相应全程平均；主核色带gmx::nbnxmKernelSimd（红）三块局部SimdFP约1.7，与全ROI平均0.86不冲突。底部代码区间来自分箱内高频指令与objdump符号匹配、过滤合并，宽度是模型周期跨度，不是源码长度；不等于完整函数调用trace。TB=5000 cycles、median窗口mw=20箱，宽约10万模拟周期；不同曲线的颜色独立于底部代码标签。Table2模型Arm64、两条SVE pipeline，局部提交率接近2提供利用率线索，不证明实机吞吐。
+
+**数据 → 画法：** 同X轴并列指令类别和代码阶段；显示全局均值与局部波形，明示分箱、平滑和代码标签生成方式，勿把颜色条当调用栈。
+
+</details>
+
+<a id="procsimprofile-f3"></a>
+## 原图卡：ProcSimProfile F3：改变SIMD延迟后区分执行单元忙与依赖等待
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三幅相同模拟周期轴的ROB提交、就绪但执行单元忙、IQ依赖等待，对比lat2/4/6/8](../experimental/assets/frontiers-2025-procsim-F3.png)](../experimental/assets/frontiers-2025-procsim-F3.png)
+
+**F3，物理 p6，Frontiers in High Performance Computing 3:1669101, published 2025-12-02, corrected 2026-01-08, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-frontiers-2025-procsim.md#procsimprofile-f3) · [原文](https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2025.1669101/pdf#page=6)。
+
+**先看图：** 第三面板数值30以上，是否表示30条指令每周期提交？为什么延迟增加时第二面板忙等待反而降低？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1、§5.1/F3：第一幅是FP SIMD ROB提交率，第二幅是已就绪却因执行单元busy未issue的平均指令数，第三幅是IQ中等待数据依赖解决的平均指令数（占用类，非提交吞吐）。lat=2/4/6/8为模型执行延迟周期，三主核区间中lat2/4忙等待约>1、lat6/8<1，而依赖等待仍高；支持依赖阻塞令有效供给下降的诊断，不是所有应用均有同一延迟阈值。正文说延迟≥4开始敏感，忙等待跌破1在图中主要见6/8；不将等号解释为硬阈值。mw=200箱，按TB=5000为100万周期统计平滑窗；不同曲线核区间出现位移，不能同一横坐标直接认作相同处理进度。
+
+**数据 → 画法：** 三层时间序列分别展示吞吐、资源阻塞和依赖占用；区分平均数量与流速，参数改变会推移事件时间，需核对对应执行阶段。
+
+</details>
+
+<a id="procsimprofile-f4"></a>
+## 原图卡：ProcSimProfile F4：不同分块大小的ROB load提交率
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DD-αAMG的b4/8/16/32负载指令提交率，模拟周期轴1e8](../experimental/assets/frontiers-2025-procsim-F4.png)](../experimental/assets/frontiers-2025-procsim-F4.png)
+
+**F4，物理 p8，Frontiers in High Performance Computing 3:1669101, published 2025-12-02, corrected 2026-01-08, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-frontiers-2025-procsim.md#procsimprofile-f4) · [原文](https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2025.1669101/pdf#page=8)。
+
+**先看图：** b8平均0.109低于b4的0.118，能以0.009绝对差直接推出内存带宽损失吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5.2/F4：模拟DD-αAMG多个内积核，b为RHS数量/编译期blocking size。ROB提交的是load instructions/cycle，b=8未向量化而生成scalar load；b4、8、16、32所移动的工作量也不同，因此提交率和曲线长度都不能直接代表等工作量运行时间或字节带宽。mw=25箱；图例均值b4=0.118、b8=0.109、b16和32约0.125。F5另测内存控制器的read requests/cycle，且横轴指数不同；必须查看表4的计算量与有效内存带宽，不能从F4差值独立确定带宽下降。
+
+**数据 → 画法：** 跨硬件层的指标分开画，给同名指标不同单位和位置；比较分块大小时注明实际工作量，不把指令计数直接换算带宽。
+
+</details>
+
+<a id="procsimprofile-f5"></a>
+## 原图卡：ProcSimProfile F5：内存控制器读请求率与ROB提交证据的差别
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![DD-αAMG在b4/8/16/32下内存控制器request rate，x轴1e7](../experimental/assets/frontiers-2025-procsim-F5.png)](../experimental/assets/frontiers-2025-procsim-F5.png)
+
+**F5，物理 p8，Frontiers in High Performance Computing 3:1669101, published 2025-12-02, corrected 2026-01-08, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-frontiers-2025-procsim.md#procsimprofile-f5) · [原文](https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2025.1669101/pdf#page=8)。
+
+**先看图：** F4和F5都写Cycles，为何不能将它们同一像素位置对齐？0.0156是否等于0.0156字节/周期？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2、§5.2/F5：纵轴是内存控制器read requests/cycle，b8约0.0156，相较其他b约0.0354–0.0359显著下降（约0.44倍）；不是字节率，也不是内存端吞吐的完整测量。F4横轴1e8，F5为1e7，两图时间跨度不同，不在未核对ROI、工作量及记录窗口条件下逐点连因果；原文明确指出b8编译器未向量化，表4给有效带宽与flop/cycle。TB=5000 cycles、mw=25，真实硬件A64FX观察仅为诊断动机，图是gem5配置结果。
+
+**数据 → 画法：** 用不同观察层相互印证，但需明确请求单位、总字节量、观测范围和X轴数量级；先证局部现象再给推断。
+
+</details>
+
+<a id="procsimprofile-f6"></a>
+## 原图卡：ProcSimProfile F6：ROB commit/squash与BFS源代码区域
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![Ligra三面板提交率、squash率和代码块时间带](../experimental/assets/frontiers-2025-procsim-F6.png)](../experimental/assets/frontiers-2025-procsim-F6.png)
+
+**F6，物理 p10，Frontiers in High Performance Computing 3:1669101, published 2025-12-02, corrected 2026-01-08, publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-frontiers-2025-procsim.md#procsimprofile-f6) · [原文](https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2025.1669101/pdf#page=10)。
+
+**先看图：** 绿色Int squash平均0.40是不是40%分支误预测率？图中红色EdgeMapDense是否直接证明重排load会加速真实硬件？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3、§5.3/F6：gem5模拟单线程scale16 Kronecker图；ROB squash指误推测需丢弃的已执行或待执行指令，单位为每周期平均计数，0.40非百分比，也不是分支misprediction率。底部代码区间经时间分箱映射，显示edgeMapDense阶段的高squash并提出进一步定位问题；源码行归因来自作者的补充计数分析。正文另把load移出条件分支、讨论潜在多余访问，并在AWS Graviton4 bare metal scale21–24进行N=10次实机测试，结果见表6（约1.04–1.07×）。图本身不是实机验证，也不能直接推断所有图规模收益。mw=40箱。
+
+**数据 → 画法：** 让提交率、squash及代码阶段同轴；如据此提出代码优化，另给实机或独立验证和输入规模，勿把squash速率当误预测率。
+
+</details>

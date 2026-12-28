@@ -22998,6 +22998,101 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.2.3/F6：左面板只统计MMO判定可调度的集合，纵轴归一化频数；90%以上至少3个非支配解不代表所有生成集合可调度。右为同一示例N=40、参考利用率2.4，7个MMO非支配解，带宽6–15、缓存6–14分区；两目标均越低越好。ILP-B和MIP-B相同带宽值，但缓存高于MMO；ILP-K一小时尚未证全局最优。图中是算法已找到的非支配解，不保证全局全部Pareto最优，也不是单目标算法性能全面排名。"
+    },
+    {
+      "id": "frontiers-2025-procsim-f2",
+      "source_id": "frontiers-2025-procsim",
+      "figure": "F2",
+      "physical_page": 4,
+      "asset": "assets/frontiers-2025-procsim-F2.png",
+      "sha256": "1ef21f1aaa54a081a44a6391cdebc7c973ce31cdf8b4bb753144b540199d82a9",
+      "width": 2640,
+      "height": 2130,
+      "crop_box_pdf_points": [
+        78,
+        93,
+        518,
+        448
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3.1–3.3及§5.1/F2：纵轴为模拟器的每周期按指令类别提交率，水平虚线/图例为相应全程平均；主核色带gmx::nbnxmKernelSimd（红）三块局部SimdFP约1.7，与全ROI平均0.86不冲突。底部代码区间来自分箱内高频指令与objdump符号匹配、过滤合并，宽度是模型周期跨度，不是源码长度；不等于完整函数调用trace。TB=5000 cycles、median窗口mw=20箱，宽约10万模拟周期；不同曲线的颜色独立于底部代码标签。Table2模型Arm64、两条SVE pipeline，局部提交率接近2提供利用率线索，不证明实机吞吐。"
+    },
+    {
+      "id": "frontiers-2025-procsim-f3",
+      "source_id": "frontiers-2025-procsim",
+      "figure": "F3",
+      "physical_page": 6,
+      "asset": "assets/frontiers-2025-procsim-F3.png",
+      "sha256": "d2225e3b024b2e435571f448ab7d2c37c012518e685ce4682baedc93762dd23e",
+      "width": 2640,
+      "height": 2106,
+      "crop_box_pdf_points": [
+        78,
+        93,
+        518,
+        444
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1、§5.1/F3：第一幅是FP SIMD ROB提交率，第二幅是已就绪却因执行单元busy未issue的平均指令数，第三幅是IQ中等待数据依赖解决的平均指令数（占用类，非提交吞吐）。lat=2/4/6/8为模型执行延迟周期，三主核区间中lat2/4忙等待约>1、lat6/8<1，而依赖等待仍高；支持依赖阻塞令有效供给下降的诊断，不是所有应用均有同一延迟阈值。正文说延迟≥4开始敏感，忙等待跌破1在图中主要见6/8；不将等号解释为硬阈值。mw=200箱，按TB=5000为100万周期统计平滑窗；不同曲线核区间出现位移，不能同一横坐标直接认作相同处理进度。"
+    },
+    {
+      "id": "frontiers-2025-procsim-f4",
+      "source_id": "frontiers-2025-procsim",
+      "figure": "F4",
+      "physical_page": 8,
+      "asset": "assets/frontiers-2025-procsim-F4.png",
+      "sha256": "6e5f699245fa50f4f99a603617537ed96646921ed52f051bb58056b977c49c24",
+      "width": 2640,
+      "height": 1320,
+      "crop_box_pdf_points": [
+        78,
+        93,
+        518,
+        313
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.2/F4：模拟DD-αAMG多个内积核，b为RHS数量/编译期blocking size。ROB提交的是load instructions/cycle，b=8未向量化而生成scalar load；b4、8、16、32所移动的工作量也不同，因此提交率和曲线长度都不能直接代表等工作量运行时间或字节带宽。mw=25箱；图例均值b4=0.118、b8=0.109、b16和32约0.125。F5另测内存控制器的read requests/cycle，且横轴指数不同；必须查看表4的计算量与有效内存带宽，不能从F4差值独立确定带宽下降。"
+    },
+    {
+      "id": "frontiers-2025-procsim-f5",
+      "source_id": "frontiers-2025-procsim",
+      "figure": "F5",
+      "physical_page": 8,
+      "asset": "assets/frontiers-2025-procsim-F5.png",
+      "sha256": "7c29f9341ad47f5c906f3b4ab17733ce8ef72cd42b804e5a686f0c05e558581f",
+      "width": 2640,
+      "height": 1092,
+      "crop_box_pdf_points": [
+        78,
+        364,
+        518,
+        546
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2、§5.2/F5：纵轴是内存控制器read requests/cycle，b8约0.0156，相较其他b约0.0354–0.0359显著下降（约0.44倍）；不是字节率，也不是内存端吞吐的完整测量。F4横轴1e8，F5为1e7，两图时间跨度不同，不在未核对ROI、工作量及记录窗口条件下逐点连因果；原文明确指出b8编译器未向量化，表4给有效带宽与flop/cycle。TB=5000 cycles、mw=25，真实硬件A64FX观察仅为诊断动机，图是gem5配置结果。"
+    },
+    {
+      "id": "frontiers-2025-procsim-f6",
+      "source_id": "frontiers-2025-procsim",
+      "figure": "F6",
+      "physical_page": 10,
+      "asset": "assets/frontiers-2025-procsim-F6.png",
+      "sha256": "5a0db3eae4120c3da5066c02a6c782d104916b45f3a20e5e3de365b16cde4eaf",
+      "width": 2640,
+      "height": 2112,
+      "crop_box_pdf_points": [
+        78,
+        93,
+        518,
+        445
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3、§5.3/F6：gem5模拟单线程scale16 Kronecker图；ROB squash指误推测需丢弃的已执行或待执行指令，单位为每周期平均计数，0.40非百分比，也不是分支misprediction率。底部代码区间经时间分箱映射，显示edgeMapDense阶段的高squash并提出进一步定位问题；源码行归因来自作者的补充计数分析。正文另把load移出条件分支、讨论潜在多余访问，并在AWS Graviton4 bare metal scale21–24进行N=10次实机测试，结果见表6（约1.04–1.07×）。图本身不是实机验证，也不能直接推断所有图规模收益。mw=40箱。"
     }
   ],
   "sources": {
@@ -26749,6 +26844,27 @@
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "frontiers-2025-procsim": {
+      "title": "Processor simulation as a tool for performance engineering",
+      "authors": [
+        "Carlos Falquez",
+        "Shiting Long",
+        "Nam Ho",
+        "Estela Suarez",
+        "Dirk Pleiter"
+      ],
+      "version": "Frontiers in High Performance Computing 3:1669101, published 2025-12-02, corrected 2026-01-08, publisher PDF",
+      "doi": "10.3389/fhpcp.2025.1669101",
+      "url": "https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2025.1669101/pdf",
+      "bytes": 12200698,
+      "sha256": "36b81b47410e68087c9af040a5a3a18c7515c24cb4f3b1c55c496ebf784af0ad",
+      "license_evidence": "Exact corrected publisher PDF physical p1 explicitly states CC BY; publisher copyright statement https://www.frontiersin.org/legal/copyright-statement identifies version 4.0. F2–F6 complete figures and captions inspected; no separate third-party figure credits.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_evidence_url": "https://www.frontiersin.org/legal/copyright-statement",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
