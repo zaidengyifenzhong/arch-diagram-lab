@@ -433,5 +433,6 @@
   "case-amisim": "docs/design-simulators.md#case-amisim",
   "case-hyperrpcbench": "docs/design-simulators.md#case-hyperrpcbench",
   "case-archeval": "docs/design-simulators.md#case-archeval",
-  "case-wcet-hls": "docs/design-simulators.md#case-wcet-hls"
+  "case-wcet-hls": "docs/design-simulators.md#case-wcet-hls",
+  "case-gpu-wcet": "docs/design-simulators.md#case-gpu-wcet"
 }

@@ -1003,3 +1003,104 @@ F1 展示从源程序和Gated-SSA到插入推测控制、回滚和延迟的IR；
 **选图建议：** 展示小例中同一输入如何分出多个状态，显式区分图中的最长路径和不可行路径；颜色辅以文字图例，合并前后另画状态数量证据；不声称静态上界就是观测运行时。
 
 </details>
+
+<a id="case-gpu-wcet"></a>
+## 214. GPU-WCET：从单Warp时序到Block保守模型的三层抽象
+
+F1 先标清已做、前序工作与待研究部分；F2 把详细指令时序压缩为单Warp的执行、空闲阶段，F3 再说明多Warp抽象的保守开销；F4 反例否定逐阶段取最大耗时再调度就一定得到最坏情况的直觉。[F5](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.11/LIPIcs.ECRTS.2025.11.pdf#page=16) 是转载的目标硬件图，仅链接原文。F6–F7 并列两种SGEMM时序示例，[Table 4（物理 p23）](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.11/LIPIcs.ECRTS.2025.11.pdf#page=23) 才是定量估计结果。
+
+### F1：GPU WCET分析流程与贡献边界
+
+[![CFG、路径分析、单Warp分析、Block分析和Kernel分析，颜色区分工作状态](../gallery/assets/ecrts-2025-gpu-wcet-F1-086b9c5aa20c8872.png)](../gallery/papers/ecrts-2025-gpu-wcet.md#f1)
+
+*样本外原图 · GPU-WCET · 物理 p2 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2025-gpu-wcet.md#f1) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.11/LIPIcs.ECRTS.2025.11.pdf#page=2)*
+
+**先看图：** 绿色、蓝色、粉红色分别是什么？图中是否已经完成整Kernel的静态最坏情况分析？
+
+<details><summary>核对答案与画法</summary>
+
+§1/F1：绿色为本篇单Warp与Block分析，蓝色已有CFG构造、Kernel级分析工作，红色路径分析及Warp/Block内存干扰留作未来研究。文中实际路径由模拟轨迹提供，而非枚举/证明完整可行路径；假设无干扰内存，不是端到端安全保证。
+
+**选图建议：** 流程图除步骤依赖，还可用颜色+文字标明本篇、已有及未解决模块，帮助读者区分论文目标与成立的证据。
+
+</details>
+
+### F2：单Warp指令时序与执行阶段抽象
+
+[![4条指令和ret的启动、等待结果、依赖与下方四个执行/空闲阶段](../gallery/assets/ecrts-2025-gpu-wcet-F2-e88b8d12eb67ceca.png)](../gallery/papers/ecrts-2025-gpu-wcet.md#f2)
+
+*样本外原图 · GPU-WCET · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2025-gpu-wcet.md#f2) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.11/LIPIcs.ECRTS.2025.11.pdf#page=7)*
+
+**先看图：** 同一Warp是不是只能串行计算？下方空闲是GPU完全没工作，还是所定义的Warp在等结果？
+
+<details><summary>核对答案与画法</summary>
+
+§2.1/F2：i0在cycle 0启动2cycle并等待6cycle；i1在cycle 1可在不同FU启动，i2同FU必须等i1启动完再启动；i3依赖i0结果。phase 0合并前7个cycle的启动，phase 1为等待，phase 2为i3启动，phase 3为尾部等待。ret不代表先前指令已完成；空闲仅指该Warp没有任何启动在进行，并非整个GPU空闲。
+
+**选图建议：** 上下对齐详细执行时序与抽象，清楚区分发射、FU启动与结果延迟，用箭头标出阻止后续指令的依赖。
+
+</details>
+
+### F3：双Warp调度与保守的阶段序列
+
+[![w0/w1实际FU调度示例与下方串行执行阶段，标出overhead](../gallery/assets/ecrts-2025-gpu-wcet-F3-2a43d2a67c47abe6.png)](../gallery/papers/ecrts-2025-gpu-wcet.md#f3)
+
+*样本外原图 · GPU-WCET · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2025-gpu-wcet.md#f3) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.11/LIPIcs.ECRTS.2025.11.pdf#page=9)*
+
+**先看图：** 为何上图两个Warp的多个FU可并行，下图却只有一个Warp处于执行阶段？overhead是实测多出来的时间吗？
+
+<details><summary>核对答案与画法</summary>
+
+§2.2/F3：上图按功能单元和可发射规则交错执行，最终Block完成在约17cycle；下图MR1在phase层每cycle至多一个Warp executing，idle仍可重叠。丢掉跨Warp不同FU并行细节是保守性来源，图示约5cycle额外跨度不是真实设备或完整Accel-Sim的实测成本。
+
+**选图建议：** 用同一示例的详细与抽象时序展示被简化的并行行为，保留相同时间轴及对象标签；注明上界与真实仿真的差异来自模型规则而非硬件新增延迟。
+
+</details>
+
+### F4：LRR调度异常的反例时间线
+
+[![上方三个Warp各阶段的最坏持续时间，下方两个阶段缩短但整体完成更晚](../gallery/assets/ecrts-2025-gpu-wcet-F4-d8db09978bc95444.png)](../gallery/papers/ecrts-2025-gpu-wcet.md#f4)
+
+*样本外原图 · GPU-WCET · 物理 p14 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2025-gpu-wcet.md#f4) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.11/LIPIcs.ECRTS.2025.11.pdf#page=14)*
+
+**先看图：** 把每个phase都取最慢，是否总能得到整个Block最长执行时间？图中缩短阶段为何反而推迟第三Warp？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2.1/F4：两组都用LRR。下方两个斜纹阶段缩短，cycle 13只有第一Warp可就绪而得到调度，改变后续顺序并推迟第三Warp，整体比上方晚结束。局部最坏时长在非时间可预测的调度下不能直接保证全局最坏makespan。正文将其用于说明需要保守WCRT-like估计，不是实验测量，也未证明所有调度策略都有相同异常。
+
+**选图建议：** 构造反例时同时保留原始方案和变动方案、时间轴、局部变动与全局输出；一张反例图可说明“为什么需要新模型”，但不替代形式证明。
+
+</details>
+
+### F6：Naive SGEMM单Warp读写及同步时间线
+
+[![LDG到GMEM等待、STS、两次SYNC和Tile multiplication重复序列](../gallery/assets/ecrts-2025-gpu-wcet-F6-2750472f9429c80f.png)](../gallery/papers/ecrts-2025-gpu-wcet.md#f6)
+
+*样本外原图 · GPU-WCET · 物理 p22 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2025-gpu-wcet.md#f6) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.11/LIPIcs.ECRTS.2025.11.pdf#page=22)*
+
+**先看图：** 每次循环为何需要两次barrier？能从图中读取真实GPU的GMEM延迟或矩阵乘吞吐吗？
+
+<details><summary>核对答案与画法</summary>
+
+§4.2/F6：先从global memory加载再存入shared memory；第一barrier保证所有Warp的数据就绪，第二barrier防止读取尚未结束时覆盖tile。作者为绘图把global memory latency和处理时间各缩成6cycle，非实验的实际配置。重复步骤中搬运没与计算重叠。
+
+**选图建议：** 画数据搬运和计算时间线时，同时标出读写顺序、同步点、重复区间和简化比例；用真实实验另证具体性能。
+
+</details>
+
+### F7：双缓冲SGEMM的启动阶段与跨迭代重叠
+
+[![Prologue、SYNC、异步LDG/GMEM访问与Tile multiplication重叠，迭代末STS与SYNC](../gallery/assets/ecrts-2025-gpu-wcet-F7-82b4c18763cb910d.png)](../gallery/papers/ecrts-2025-gpu-wcet.md#f7)
+
+*样本外原图 · GPU-WCET · 物理 p23 · CC BY 4.0 · [署名与裁切](../gallery/papers/ecrts-2025-gpu-wcet.md#f7) · [原文](https://drops.dagstuhl.de/storage/00lipics/lipics-vol335-ecrts2025/LIPIcs.ECRTS.2025.11/LIPIcs.ECRTS.2025.11.pdf#page=23)*
+
+**先看图：** 相比F6哪些步骤只是移到下一轮提前执行？新增了多少驻留tile？用这张图能否声称上界误差更小？
+
+<details><summary>核对答案与画法</summary>
+
+§4.2/F7：首次加载与同步组成prologue；迭代i启动下一迭代tile的异步搬运时计算当前tile。迭代末一次同步，shared memory需要同时容纳4个输入tile（当前2个、下一轮2个）。Table 4反而显示双缓冲估计的GUB相对于模拟器执行时长的高估通常较naive高；32 Warp, memory latency 200cycle时分别8.51%和6.57%。图中时长为原理示例，并非真实加速比。
+
+**选图建议：** 沿用基线的相同操作/颜色和时间轴，区分首轮与稳态，将重叠与资源代价并列解释；独立报告平均时长、高估比例和实验配置。
+
+</details>
