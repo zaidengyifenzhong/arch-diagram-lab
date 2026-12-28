@@ -2,7 +2,7 @@
 
 [直接浏览实验图卡](../docs/experimental-figures.md) · [首页](../README.md) · [逐图机器可读记录](figures.json)
 
-当前 167 篇、1084 张实验原图：其中固定样本论文 40 篇／300 张，样本外 127 篇／784 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百六十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
+当前 167 篇、1088 张实验原图：其中固定样本论文 40 篇／300 张，样本外 127 篇／788 张；实验轨独立，不改变非实验原图覆盖。包含 1 个论文动画的静态首帧图组（MuchiSim F2），不计为完整动画。逐图许可见各论文署名页；标为 CC BY-NC-SA 4.0 的原图仅限非商业使用，改编须以相同许可共享，标为 CC BY-SA 4.0 的原图改编也须按相同许可共享；不代表仓库统一许可证。PDF 不随仓库发布。图片来自此前已取得的一百六十七份精确论文文件，各次收录分别核对首页、图页、正文与最终裁图；未下载替代版本，也未运行论文实验。
 
 <!-- credits-index -->
 
@@ -178,7 +178,7 @@
 | [CoPack-Agents: Zero-Swap Memory Reclamation and Phase-Aware KV Scheduling for Co-Located AI Agents](credits-arxiv-2026-copack-agents.md) | 4 |
 | [PallasBench: Can Agents Beat Expert TPU Kernels?](credits-arxiv-2026-pallasbench.md) | 4 |
 | [SymbioSys: Co-Adapting Agentic Workflows and LLM Serving Capacity](credits-arxiv-2026-symbiosys.md) | 2 |
-| [LMSysDojo: Building Scalable Analytical Agents for Optimizing LLM Serving Systems](credits-arxiv-2026-lmsysdojo.md) | 4 |
+| [LMSysDojo: Building Scalable Analytical Agents for Optimizing LLM Serving Systems](credits-arxiv-2026-lmsysdojo.md) | 8 |
 
 ## 图号索引（兼容原有链接）
 

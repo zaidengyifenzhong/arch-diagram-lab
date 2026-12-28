@@ -191,3 +191,79 @@
 **数据 → 画法：** 候选选择研究把采样预算、随机池均值、可部署预测pick与后验oracle画清，另以组内分布验证筛选；归一化gain与绝对倍速不同面板。
 
 </details>
+
+<a id="lmsysdojo-f9"></a>
+## 原图卡：LMSysDojo F9：按数据分割及指标分面的候选质量—选择余量
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![dev/pre/post三个面板，E2E、TTFT、ITL、TPS、RPS；颜色方法、点/带/三角/箭头/空圆各异](../experimental/assets/arxiv-2026-lmsysdojo-F9.png)](../experimental/assets/arxiv-2026-lmsysdojo-F9.png)
+
+**F9，物理 p12，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f9) · [原文](https://arxiv.org/pdf/2612.31405v1#page=12)。
+
+**先看图：** 阴影带是95%置信区间吗？三个面板的纵轴相同吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5/F9：K=10，dev30、held-out pre35、post35，各指标normalized gain相对同item专家增益。实心点单分析pool mean、±1个within-item SD带（不是均值CI）、三角预测选中pick、箭头iterative pick、空圆已测十项后验oracle。三面板轴域不同（约40–180、30–100、20–140%）；必须读值而非比较像素高度。结构+并行在held-out 9/10指标×split优于未结构化，迭代pick并非每一格都最好。
+
+**数据 → 画法：** 分面点带图区分候选池质量、内部波动、可执行选择和后验上限；明确标准差与置信区间不同，轴域一致更适合跨面板直接比较。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+
+</details>
+
+<a id="lmsysdojo-f10"></a>
+## 原图卡：LMSysDojo F10：预测与交付实测E2E速度的对数散点验证
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三分割双对数散点、两类分析、Theil–Sen拟合、y=x理想对角线，Spearman ρ及bootstrap CI](../experimental/assets/arxiv-2026-lmsysdojo-F10.png)](../experimental/assets/arxiv-2026-lmsysdojo-F10.png)
+
+**F10，物理 p12，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f10) · [原文](https://arxiv.org/pdf/2612.31405v1#page=12)。
+
+**先看图：** ρ=0.85是否表示85%预测值准确？一个点对应一条候选还是一个item？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5/F10：每个点为一个item中成功交付并实测的分析预测/实测E2E speedup几何平均，非逐候选点；log-log实线为对log speedup的稳健Theil–Sen拟合，虚线y=x是完美一致参考。held-out Spearman ρ 0.70–0.85、95% bootstrap CI（如post gap 0.85[0.68,0.94]，structured 0.82[0.62,0.92]）。秩相关衡量排序，不等于绝对误差或校准；点偏离对角线仍可能高相关。论文另外统计item内差异超过噪声的候选对排序正确65–76%，不等于此item级ρ。
+
+**数据 → 画法：** 预测验证必须同时保留真实值、预测值、理想一致线、拟合及独立误差/排序指标，标清点的聚合粒度与被排除的失败候选。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+
+</details>
+
+<a id="lmsysdojo-f11"></a>
+## 原图卡：LMSysDojo F11：分析候选预算扩展到50并对照专家水平
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![post-cutoff n35，K=1/10/20/30/40/50，三策略normalized gain，100%专家线](../experimental/assets/arxiv-2026-lmsysdojo-F11.png)](../experimental/assets/arxiv-2026-lmsysdojo-F11.png)
+
+**F11，物理 p13，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f11) · [原文](https://arxiv.org/pdf/2612.31405v1#page=13)。
+
+**先看图：** K=50达到103.8%是否代表实测速度为专家的1.038×？为何不能理解为没有增加计算成本？
+
+<details><summary>核对答案与选图建议</summary>
+
+§5/F11：held-out post-cutoff35项，每个K取随机排列的前K分析，只实现/测量预测最高的一个winner，三个shuffle平均；iterative K为并行tracks、每track最多3次重试。normalized gain=(patch speedup−1)/(expert speedup−1)，100%为专家增益，K40 iterative101.9%、K50 103.8%，不是绝对速度比；K20约94%，20–30增益开始变缓。目标部署测量数未随K增长，但analysis tokens、模型时间和审计工作增加；未经审计估计的optimizer curse风险增加。
+
+**数据 → 画法：** 预算扩展图标出单位（分析track而非GPU数）、重复聚合、固定测量预算、基线线；同时说明扩展前端计算成本，不能用检测收益替代成本证据。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+
+</details>
+
+<a id="lmsysdojo-f12"></a>
+## 原图卡：LMSysDojo F12：分析RL训练奖励与训练rollout收益双轴曲线
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![200 gradient steps，左轴clipped median log speedup reward，右轴normalized gain](../experimental/assets/arxiv-2026-lmsysdojo-F12.png)](../experimental/assets/arxiv-2026-lmsysdojo-F12.png)
+
+**F12，物理 p13，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f12) · [原文](https://arxiv.org/pdf/2612.31405v1#page=13)。
+
+**先看图：** 两条曲线是否使用同一单位/同一数据集？训练reward是预测值、留出泛化还是实测信号？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4–5/F12：Qwen3.5-9B analyzer用GRPO，100个单GPU corpus items，和LMSysDojo-100不重叠；每item8分析、frozen Opus5 implementer。reward是有效性/忠实实现门槛下E2E、TTFT、ITL相对baseline log speedup的clipped median，不包含预测gain；200优化器更新，reward约0.01→0.046，训练rollout normalized gain约6%→15%（专家收益分母）。这是训练轨迹，不能直接报held-out效果；论文表3另报告K1 1.5→4.1%、K8 7.4→16.3% held-out。双轴斜率及交点不能证明两指标等价。
+
+**数据 → 画法：** 双轴进度图标清轴及颜色、训练/留出集、更新单位和指标分母；另给held-out评估，最好用独立小图避免视觉相关误读。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+
+</details>

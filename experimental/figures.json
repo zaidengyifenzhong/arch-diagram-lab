@@ -20652,6 +20652,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5/F8覆盖两个held-out split共70项。normalized gain相对专家增益=(patch speedup−1)/(expert speedup−1)，100%匹配专家，正文按item截顶300%；K=10 iterative pick为76.9%，structured 73.7%，gap 68.3%，vanilla+ranker61.6%，无选择信号59.1%。post-hoc best-of-ten oracle使用已测结果，不能在只测一条的部署中直接选择。(c) checks拒绝48%/通过52%，已交付测量分析的group geometric mean 1.22×/1.78× E2E speedup，另一分母；筛选相关性不证明检查本身使任意候选加速。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f9",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F9",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-lmsysdojo-F9.png",
+      "sha256": "5a37bcdbffaada6e93be3fd2544642a49e8f4965c272f2997e47ceeb17a38bd0",
+      "width": 2874,
+      "height": 1140,
+      "crop_box_pdf_points": [
+        58,
+        79,
+        537,
+        269
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5/F9：K=10，dev30、held-out pre35、post35，各指标normalized gain相对同item专家增益。实心点单分析pool mean、±1个within-item SD带（不是均值CI）、三角预测选中pick、箭头iterative pick、空圆已测十项后验oracle。三面板轴域不同（约40–180、30–100、20–140%）；必须读值而非比较像素高度。结构+并行在held-out 9/10指标×split优于未结构化，迭代pick并非每一格都最好。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f10",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F10",
+      "physical_page": 12,
+      "asset": "assets/arxiv-2026-lmsysdojo-F10.png",
+      "sha256": "2f24f4fcd606dea8c3d1466e8eb95631ae54cb383b99b9b94c07f2a18707471a",
+      "width": 2874,
+      "height": 1098,
+      "crop_box_pdf_points": [
+        58,
+        318,
+        537,
+        501
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5/F10：每个点为一个item中成功交付并实测的分析预测/实测E2E speedup几何平均，非逐候选点；log-log实线为对log speedup的稳健Theil–Sen拟合，虚线y=x是完美一致参考。held-out Spearman ρ 0.70–0.85、95% bootstrap CI（如post gap 0.85[0.68,0.94]，structured 0.82[0.62,0.92]）。秩相关衡量排序，不等于绝对误差或校准；点偏离对角线仍可能高相关。论文另外统计item内差异超过噪声的候选对排序正确65–76%，不等于此item级ρ。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f11",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F11",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-lmsysdojo-F11.png",
+      "sha256": "d28816fbc27e87f9ef1a44497e9509191d323a9be6854695c9569edb8e7196d2",
+      "width": 1440,
+      "height": 1098,
+      "crop_box_pdf_points": [
+        296,
+        120,
+        536,
+        303
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5/F11：held-out post-cutoff35项，每个K取随机排列的前K分析，只实现/测量预测最高的一个winner，三个shuffle平均；iterative K为并行tracks、每track最多3次重试。normalized gain=(patch speedup−1)/(expert speedup−1)，100%为专家增益，K40 iterative101.9%、K50 103.8%，不是绝对速度比；K20约94%，20–30增益开始变缓。目标部署测量数未随K增长，但analysis tokens、模型时间和审计工作增加；未经审计估计的optimizer curse风险增加。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f12",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F12",
+      "physical_page": 13,
+      "asset": "assets/arxiv-2026-lmsysdojo-F12.png",
+      "sha256": "d56c95a2c5fed109888e2b4b07a3dde70b40877cb5216285bc3730054b1e69c2",
+      "width": 1440,
+      "height": 942,
+      "crop_box_pdf_points": [
+        296,
+        449,
+        536,
+        606
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4–5/F12：Qwen3.5-9B analyzer用GRPO，100个单GPU corpus items，和LMSysDojo-100不重叠；每item8分析、frozen Opus5 implementer。reward是有效性/忠实实现门槛下E2E、TTFT、ITL相对baseline log speedup的clipped median，不包含预测gain；200优化器更新，reward约0.01→0.046，训练rollout normalized gain约6%→15%（专家收益分母）。这是训练轨迹，不能直接报held-out效果；论文表3另报告K1 1.5→4.1%、K8 7.4→16.3% held-out。双轴斜率及交点不能证明两指标等价。"
     }
   ],
   "sources": {
@@ -24003,7 +24079,7 @@
       "url": "https://arxiv.org/pdf/2612.31405v1",
       "bytes": 10995080,
       "sha256": "9243bacf162a71456645f070c1a7ebd0255ddc3d0fe89dd3582b19f478bc4762",
-      "license_evidence": "Exact arXiv 2612.31405v1 abstract declares CC BY 4.0. F3/F5/F7/F8 author plots and captions inspected; no separate third-party attribution or license exception identified. F1/F2/F4/F6 contain brand logos, screenshots or unverified icon artwork; link-only. Later figures pending.",
+      "license_evidence": "Exact arXiv 2612.31405v1 abstract declares CC BY 4.0. F3/F5/F7–F12 author plots and captions inspected; no separate third-party attribution or license exception identified. F1/F2/F4/F6 contain brand logos, screenshots or unverified icon artwork; link-only. Later figures pending.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

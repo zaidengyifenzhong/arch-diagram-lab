@@ -2,7 +2,7 @@
 
 [按论文找来源](README.md) · [实验图卡](../docs/experimental-figures.md) · [逐图机器可读记录](figures.json)
 
-精确arXiv v1 CC BY 4.0，53页；本批F3/F5/F7/F8为原图，F1/F2/F4/F6含品牌、截图或未单独核实图标，暂保留原文链接。F9–F17及后续附录图待续。
+精确arXiv v1 CC BY 4.0，53页；当前F3/F5/F7–F12为原图，F1/F2/F4/F6含品牌、截图或未单独核实图标，暂保留原文链接。F13–F17及后续附录图待续。
 
 **原文对读（不计原图）：** [F1 p2](https://arxiv.org/pdf/2612.31405v1#page=2) 目标部署与分析选择评估的示意；[F2 p4](https://arxiv.org/pdf/2612.31405v1#page=4) PR筛选、基线/专家commit封存、目标GPU测量与sandbox评测，注意这是工具管线并非物理GPU拓扑；[F4 p7](https://arxiv.org/pdf/2612.31405v1#page=7) profile/evidence/assumptions产生可执行预测及反馈检验；[F6 p9](https://arxiv.org/pdf/2612.31405v1#page=9) 策略训练、测量和GPU弹性角色调度（时序/分配示意；4.7× valid groups/hour是作者测量，不是GPU计算速度）。F1/F6混合图不归非实验原图库。
 
@@ -57,3 +57,55 @@
 许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F8图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
 
 修改：完整F8以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="lmsysdojo-f9"></a>
+## LMSysDojo F9：LMSysDojo F9：按数据分割及指标分面的候选质量—选择余量
+
+[原文物理 p12](https://arxiv.org/pdf/2612.31405v1#page=12) · [读图与统计边界](../docs/experimental-inference-serving-continued-2.md#lmsysdojo-f9)
+
+![dev/pre/post三个面板，E2E、TTFT、ITL、TPS、RPS；颜色方法、点/带/三角/箭头/空圆各异](assets/arxiv-2026-lmsysdojo-F9.png)
+
+署名：Junyan Cheng、Xingqi Cui、Kaiqiang Xu、Chun-Liang Li、Tomas Pfister、Jinsung Yoon、Rui Meng。*LMSysDojo: Building Scalable Analytical Agents for Optimizing LLM Serving Systems*。[arXiv DOI 10.48550/arXiv.2612.31405](https://doi.org/10.48550/arXiv.2612.31405)。样本外；53页 [arXiv 2612.31405v1](https://arxiv.org/abs/2612.31405v1) PDF，不混用正式会议版图号及许可。源文件 10,995,080 字节，SHA-256 `9243bacf162a71456645f070c1a7ebd0255ddc3d0fe89dd3582b19f478bc4762`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F9图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F9以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="lmsysdojo-f10"></a>
+## LMSysDojo F10：LMSysDojo F10：预测与交付实测E2E速度的对数散点验证
+
+[原文物理 p12](https://arxiv.org/pdf/2612.31405v1#page=12) · [读图与统计边界](../docs/experimental-inference-serving-continued-2.md#lmsysdojo-f10)
+
+![三分割双对数散点、两类分析、Theil–Sen拟合、y=x理想对角线，Spearman ρ及bootstrap CI](assets/arxiv-2026-lmsysdojo-F10.png)
+
+署名：Junyan Cheng、Xingqi Cui、Kaiqiang Xu、Chun-Liang Li、Tomas Pfister、Jinsung Yoon、Rui Meng。*LMSysDojo: Building Scalable Analytical Agents for Optimizing LLM Serving Systems*。[arXiv DOI 10.48550/arXiv.2612.31405](https://doi.org/10.48550/arXiv.2612.31405)。样本外；53页 [arXiv 2612.31405v1](https://arxiv.org/abs/2612.31405v1) PDF，不混用正式会议版图号及许可。源文件 10,995,080 字节，SHA-256 `9243bacf162a71456645f070c1a7ebd0255ddc3d0fe89dd3582b19f478bc4762`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F10图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F10以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="lmsysdojo-f11"></a>
+## LMSysDojo F11：LMSysDojo F11：分析候选预算扩展到50并对照专家水平
+
+[原文物理 p13](https://arxiv.org/pdf/2612.31405v1#page=13) · [读图与统计边界](../docs/experimental-inference-serving-continued-2.md#lmsysdojo-f11)
+
+![post-cutoff n35，K=1/10/20/30/40/50，三策略normalized gain，100%专家线](assets/arxiv-2026-lmsysdojo-F11.png)
+
+署名：Junyan Cheng、Xingqi Cui、Kaiqiang Xu、Chun-Liang Li、Tomas Pfister、Jinsung Yoon、Rui Meng。*LMSysDojo: Building Scalable Analytical Agents for Optimizing LLM Serving Systems*。[arXiv DOI 10.48550/arXiv.2612.31405](https://doi.org/10.48550/arXiv.2612.31405)。样本外；53页 [arXiv 2612.31405v1](https://arxiv.org/abs/2612.31405v1) PDF，不混用正式会议版图号及许可。源文件 10,995,080 字节，SHA-256 `9243bacf162a71456645f070c1a7ebd0255ddc3d0fe89dd3582b19f478bc4762`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F11图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F11以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。
+
+<a id="lmsysdojo-f12"></a>
+## LMSysDojo F12：LMSysDojo F12：分析RL训练奖励与训练rollout收益双轴曲线
+
+[原文物理 p13](https://arxiv.org/pdf/2612.31405v1#page=13) · [读图与统计边界](../docs/experimental-inference-serving-continued-2.md#lmsysdojo-f12)
+
+![200 gradient steps，左轴clipped median log speedup reward，右轴normalized gain](assets/arxiv-2026-lmsysdojo-F12.png)
+
+署名：Junyan Cheng、Xingqi Cui、Kaiqiang Xu、Chun-Liang Li、Tomas Pfister、Jinsung Yoon、Rui Meng。*LMSysDojo: Building Scalable Analytical Agents for Optimizing LLM Serving Systems*。[arXiv DOI 10.48550/arXiv.2612.31405](https://doi.org/10.48550/arXiv.2612.31405)。样本外；53页 [arXiv 2612.31405v1](https://arxiv.org/abs/2612.31405v1) PDF，不混用正式会议版图号及许可。源文件 10,995,080 字节，SHA-256 `9243bacf162a71456645f070c1a7ebd0255ddc3d0fe89dd3582b19f478bc4762`。
+
+许可：精确版本页明确 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；F12图内、图注及相应正文未见单独第三方署名或许可例外。无作者背书含义。
+
+修改：完整F12以432 dpi裁切栅格化，保留面板、坐标、图例（如有）、数字及标注，排除总图注和正文，不重绘、不改色。裁框、尺寸及PNG哈希见[清单](figures.json)。未运行论文实验，PDF不分发。

@@ -92,3 +92,7 @@
 | LMSysDojo F5：固定分析与整管线重跑的组内波动分布 | 两因素重跑用同尺度点分布及中值标线；说明log指标、重跑粒度和统计定义，避免把平方中位数当普通方差或性能收益。 | [LMSysDojo F5](experimental-inference-serving-continued-2.md#lmsysdojo-f5) |
 | LMSysDojo F7：交付patch、可学习组与同实现者归一化收益 | 比较训练瓶颈要按成功交付、有效学习信号与独立同设置性能三面板分开；若设置不同明确非受控，不把不同百分比相减。 | [LMSysDojo F7](experimental-inference-serving-continued-2.md#lmsysdojo-f7) |
 | LMSysDojo F8：候选数量、oracle选择余量与检查筛选结果 | 候选选择研究把采样预算、随机池均值、可部署预测pick与后验oracle画清，另以组内分布验证筛选；归一化gain与绝对倍速不同面板。 | [LMSysDojo F8](experimental-inference-serving-continued-2.md#lmsysdojo-f8) |
+| LMSysDojo F9：按数据分割及指标分面的候选质量—选择余量 | 分面点带图区分候选池质量、内部波动、可执行选择和后验上限；明确标准差与置信区间不同，轴域一致更适合跨面板直接比较。 | [LMSysDojo F9](experimental-inference-serving-continued-2.md#lmsysdojo-f9) |
+| LMSysDojo F10：预测与交付实测E2E速度的对数散点验证 | 预测验证必须同时保留真实值、预测值、理想一致线、拟合及独立误差/排序指标，标清点的聚合粒度与被排除的失败候选。 | [LMSysDojo F10](experimental-inference-serving-continued-2.md#lmsysdojo-f10) |
+| LMSysDojo F11：分析候选预算扩展到50并对照专家水平 | 预算扩展图标出单位（分析track而非GPU数）、重复聚合、固定测量预算、基线线；同时说明扩展前端计算成本，不能用检测收益替代成本证据。 | [LMSysDojo F11](experimental-inference-serving-continued-2.md#lmsysdojo-f11) |
+| LMSysDojo F12：分析RL训练奖励与训练rollout收益双轴曲线 | 双轴进度图标清轴及颜色、训练/留出集、更新单位和指标分母；另给held-out评估，最好用独立小图避免视觉相关误读。 | [LMSysDojo F12](experimental-inference-serving-continued-2.md#lmsysdojo-f12) |
