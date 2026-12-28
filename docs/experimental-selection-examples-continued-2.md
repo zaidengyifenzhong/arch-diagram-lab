@@ -261,3 +261,7 @@
 | JUQCS-50 F5：MPI有效带宽与节点间互连限制 | 把实际有效吞吐与接口规格参考线同时画出时注明测量端点、汇总范围、数据大小及二进制/十进制单位；画出拓扑转变但不要将曲线相交当作独立因果证明。 | [JUQCS-50 F5](experimental-hpc-energy.md#juqcs-50-f5) |
 | JUQCS-50 F6：固定40 qubit的强扩展并行效率 | 强扩展固定工作负载，画速度或并行效率必须给基准资源和公式；分计算部分与端到端，可揭示网络竞争导致的扩展收益递减。 | [JUQCS-50 F6](experimental-hpc-energy.md#juqcs-50-f6) |
 | Punxa F4：自定义指令优化前后的嵌套函数执行轨迹 | 对同一个二进制有无优化的轨迹使用同一时间尺度，保留函数嵌套和明确配置行名；加上刻度及工作量，另外报告端到端时间与局部事件，防止将示意截图当精确实验曲线。 | [Punxa F4](experimental-simulator-profiling.md#punxa-f4) |
+| BWMA F6：不同加速器与核心数的布局执行时间对照 | 分配置柱图标明绝对时间和每组自身的速度比分母；切换核心数或加速器时另设面板，避免混用纵轴尺度。 | [BWMA F6](experimental-memory-arbitration.md#bwma-f6) |
+| BWMA F7：可变面积饼图分解GEMM与非GEMM时间 | 组成图比较需标示各总量；面积不同可表达总规模但扇区角度是各自份额。若目标是精确比较绝对分项，用统一单位堆叠柱和总时间标注更直接。 | [BWMA F7](experimental-memory-arbitration.md#bwma-f7) |
+| BWMA F8：单核内存层级访问与缺失计数（对数轴） | 按层级和访问/缺失分别成组，并为数量级差距选log轴；同时保留总次数与比率分母，避免把访问减少或cache miss减少写成整体速度比。 | [BWMA F8](experimental-memory-arbitration.md#bwma-f8) |
+| BWMA F9：四核的分核访问、缺失统计与共享L2 | 并行系统的计数图明确统计对象是核心、共享缓存或系统；保留不均衡任务角色，不能仅给平均数或把共享统计重复计入各核。 | [BWMA F9](experimental-memory-arbitration.md#bwma-f9) |

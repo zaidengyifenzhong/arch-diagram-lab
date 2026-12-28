@@ -744,3 +744,79 @@ F1、§5：上图是相对于不做资源分区时执行的减速比，颜色对
 **数据 → 画法：** 离散结构尺寸的资源增长用有单位的绝对柱图，每柱标数量；报告设备总资源及百分比作为补充，避免仅画百分比掩盖结构代价。
 
 </details>
+
+<a id="bwma-f6"></a>
+## 原图卡：BWMA F6：不同加速器与核心数的布局执行时间对照
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两幅绝对秒数分组柱状图，RWMA/BWMA在SA8×8、SA16×16、SIMD及1/2/4核SA16×16比较](../experimental/assets/parma-ditam-2024-bwma-F6.png)](../experimental/assets/parma-ditam-2024-bwma-F6.png)
+
+**F6，物理 p9，PARMA-DITAM 2024, OASIcs 116, article 2, exact 13-page publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-parma-ditam-2024-bwma.md#bwma-f6) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=9)。
+
+**先看图：** 2.7×和2.1×是相同基准的加速比吗？能不能从图(b)认定四核BWMA相较单核RWMA恰为2.1×？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.1–4.2/F6：BERT-base输入512×768、12头，每头Q/K/V矩阵768×64；采用gem5-X中的SA行为模型及ARM NEON SIMD，在单/双/四核系统仿真。每一组的箭头为同一硬件配置下 RWMA/BWMA 的时间比，(a)最大2.7×在SA8×8，SA16×16为2.3×，SIMD为1.7×；(b)每核SA16×16，1/2/4核分别2.3×、2.2×、2.1×，不是统一单核分母的强扩展效率。纵轴(a)到约4秒，(b)约2秒，不能直接跨面板比柱高。此结果是目标仿真时间，不是宿主运行秒数或真实芯片测量。
+
+**数据 → 画法：** 分配置柱图标明绝对时间和每组自身的速度比分母；切换核心数或加速器时另设面板，避免混用纵轴尺度。
+
+</details>
+
+<a id="bwma-f7"></a>
+## 原图卡：BWMA F7：可变面积饼图分解GEMM与非GEMM时间
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![两块面积不同饼图，RWMA 95.8% GEMM、BWMA 86.6%，其余Transpose/Softmax/Add/Norm分项](../experimental/assets/parma-ditam-2024-bwma-F7.png)](../experimental/assets/parma-ditam-2024-bwma-F7.png)
+
+**F7，物理 p10，PARMA-DITAM 2024, OASIcs 116, article 2, exact 13-page publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-parma-ditam-2024-bwma.md#bwma-f7) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=10)。
+
+**先看图：** 两个饼图中Softmax占比从2.9%升至9.2%，是否说明绝对耗时正好增加3.17倍？面积变化表示什么？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.2/F7：SA16×16单核，按各自总时间做100%分配，图注明确饼图面积与总时间成比例，BWMA总时间为RWMA的约1/2.3。不能用份额比例9.2/2.9作为时间加速/减速比；近似绝对Softmax时间比(0.092/2.3)/0.029≈1.38，受百分比和速度比四舍五入影响。非GEMM总份额从4.2%到正文13.5%，但绝对GEMM时间显著下降并使全层更快。图是一种面积+角度双重编码，读者需确认面积代表的总量；不是硅面积，也不是实机功耗。
+
+**数据 → 画法：** 组成图比较需标示各总量；面积不同可表达总规模但扇区角度是各自份额。若目标是精确比较绝对分项，用统一单位堆叠柱和总时间标注更直接。
+
+</details>
+
+<a id="bwma-f8"></a>
+## 原图卡：BWMA F8：单核内存层级访问与缺失计数（对数轴）
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![六组RWMA/BWMA的D-cache、I-cache、L2访问数与miss数，对数纵轴](../experimental/assets/parma-ditam-2024-bwma-F8.png)](../experimental/assets/parma-ditam-2024-bwma-F8.png)
+
+**F8，物理 p11，PARMA-DITAM 2024, OASIcs 116, article 2, exact 13-page publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-parma-ditam-2024-bwma.md#bwma-f8) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=11)。
+
+**先看图：** L1 D-cache访问数几乎相同，为什么L2访问数会相差很大？能否直接用柱高差算命中率变化？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3/F8：单核SA16×16，统计计数而非每秒吞吐或比例。D-cache访问近似不变；步进地址索引较复杂使RWMA I-cache访问较多，正文称L1 D-cache misses减少12.3倍，且L1/L2目标访问延迟分别2/20周期，BWMA降低L2访问。对数轴上等距离代表倍数，hit/miss rate需要同级misses/accesses的数值比；各级访问可能关联但不能简单相加为独立数据量，也非控制其他变化的精确因果消融。
+
+**数据 → 画法：** 按层级和访问/缺失分别成组，并为数量级差距选log轴；同时保留总次数与比率分母，避免把访问减少或cache miss减少写成整体速度比。
+
+</details>
+
+<a id="bwma-f9"></a>
+## 原图卡：BWMA F9：四核的分核访问、缺失统计与共享L2
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![D-cache/I-cache访问和缺失按Core1–4分组，末尾共享L2访问/miss两组计数，对数坐标](../experimental/assets/parma-ditam-2024-bwma-F9.png)](../experimental/assets/parma-ditam-2024-bwma-F9.png)
+
+**F9，物理 p11，PARMA-DITAM 2024, OASIcs 116, article 2, exact 13-page publisher PDF，样本外正式出版稿，未复现。** [署名与 CC BY 4.0](../experimental/credits-parma-ditam-2024-bwma.md#bwma-f9) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf#page=11)。
+
+**先看图：** Core1与其他三个核心差异是不是Core1的硬件缓存设计不同？最后两组L2能否当作单核列？
+
+<details><summary>核对答案与选图建议</summary>
+
+§4.3/F9：四核SA16×16，GEMM并行分工，而非GEMM仅第一核负责，所以Core1承担额外操作；不能由访问分布推断四个核心硬件不同。D-cache及I-cache分别按核展示，末尾L2两组没有逐核标签，§4.1配置是共享L2；不应把共享计数当某一核或将F8单核数乘四作预期；例如I-cache misses的Core1橙柱略高于蓝柱，不能概括每一统计项都降低。纵轴log绝对计数，不能直接比较柱高差或由图单独算延时。F5非GEMM访问反例可解释不同核的负担，但具体原因仍需正文。
+
+**数据 → 画法：** 并行系统的计数图明确统计对象是核心、共享缓存或系统；保留不均衡任务角色，不能仅给平均数或把共享统计重复计入各核。
+
+</details>

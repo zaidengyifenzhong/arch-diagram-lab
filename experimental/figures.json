@@ -23872,6 +23872,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.3/F4：作者让同一JPEG encoder二进制通过命令行flag分别启用/禁用RGB到YCbCr转换自定义指令（CI），组合两次模拟轨迹到Perfetto。较短的下方轨迹主要缩短构造与getYCCArray前段；后续Compress/WriteCompressedData重复调用仍明显存在，故局部优化和整个程序执行时间需要分开。图无明确数值时间轴、配置标签或周期单位，不能从像素宽度给出精确速度比，较短轨迹对应CI是依据上下文所作推断（正文未逐行标明）。该验证来自教学模型，并非实际硬件计时；模型边界见[F1/F2](../gallery/papers/ell-2025-punxa.md)。另读原文F3（同页）：用TRACEMEM/ECALL捕获变量地址与长度，画的是模拟程序的地址区域，而不是物理内存互连；不要把其空间长度直接与F4时间宽度比较。"
+    },
+    {
+      "id": "parma-ditam-2024-bwma-f6",
+      "source_id": "parma-ditam-2024-bwma",
+      "figure": "F6",
+      "physical_page": 9,
+      "asset": "assets/parma-ditam-2024-bwma-F6.png",
+      "sha256": "050ecee0cc7de1317031c48fcc3fd24ae3d0de40657165d590917ca397210a64",
+      "width": 2322,
+      "height": 846,
+      "crop_box_pdf_points": [
+        95,
+        99,
+        482,
+        240
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1–4.2/F6：BERT-base输入512×768、12头，每头Q/K/V矩阵768×64；采用gem5-X中的SA行为模型及ARM NEON SIMD，在单/双/四核系统仿真。每一组的箭头为同一硬件配置下 RWMA/BWMA 的时间比，(a)最大2.7×在SA8×8，SA16×16为2.3×，SIMD为1.7×；(b)每核SA16×16，1/2/4核分别2.3×、2.2×、2.1×，不是统一单核分母的强扩展效率。纵轴(a)到约4秒，(b)约2秒，不能直接跨面板比柱高。此结果是目标仿真时间，不是宿主运行秒数或真实芯片测量。"
+    },
+    {
+      "id": "parma-ditam-2024-bwma-f7",
+      "source_id": "parma-ditam-2024-bwma",
+      "figure": "F7",
+      "physical_page": 10,
+      "asset": "assets/parma-ditam-2024-bwma-F7.png",
+      "sha256": "81a0f5c50b50a861b3e1ce2d52e0c18c54c0e3ec55fd3b45fad0f0cd02db813f",
+      "width": 2412,
+      "height": 840,
+      "crop_box_pdf_points": [
+        105,
+        111,
+        507,
+        251
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2/F7：SA16×16单核，按各自总时间做100%分配，图注明确饼图面积与总时间成比例，BWMA总时间为RWMA的约1/2.3。不能用份额比例9.2/2.9作为时间加速/减速比；近似绝对Softmax时间比(0.092/2.3)/0.029≈1.38，受百分比和速度比四舍五入影响。非GEMM总份额从4.2%到正文13.5%，但绝对GEMM时间显著下降并使全层更快。图是一种面积+角度双重编码，读者需确认面积代表的总量；不是硅面积，也不是实机功耗。"
+    },
+    {
+      "id": "parma-ditam-2024-bwma-f8",
+      "source_id": "parma-ditam-2024-bwma",
+      "figure": "F8",
+      "physical_page": 11,
+      "asset": "assets/parma-ditam-2024-bwma-F8.png",
+      "sha256": "018368818561b7e41aba7efa390c96e1f5906c6535dd780b1c3919a3cea74c80",
+      "width": 1908,
+      "height": 480,
+      "crop_box_pdf_points": [
+        129,
+        97,
+        447,
+        177
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3/F8：单核SA16×16，统计计数而非每秒吞吐或比例。D-cache访问近似不变；步进地址索引较复杂使RWMA I-cache访问较多，正文称L1 D-cache misses减少12.3倍，且L1/L2目标访问延迟分别2/20周期，BWMA降低L2访问。对数轴上等距离代表倍数，hit/miss rate需要同级misses/accesses的数值比；各级访问可能关联但不能简单相加为独立数据量，也非控制其他变化的精确因果消融。"
+    },
+    {
+      "id": "parma-ditam-2024-bwma-f9",
+      "source_id": "parma-ditam-2024-bwma",
+      "figure": "F9",
+      "physical_page": 11,
+      "asset": "assets/parma-ditam-2024-bwma-F9.png",
+      "sha256": "6a933c7bc423019c74e725f002a13326b64b19ab8c3c1a33d7ff8ba0f9d054c1",
+      "width": 2388,
+      "height": 450,
+      "crop_box_pdf_points": [
+        90,
+        233,
+        488,
+        308
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3/F9：四核SA16×16，GEMM并行分工，而非GEMM仅第一核负责，所以Core1承担额外操作；不能由访问分布推断四个核心硬件不同。D-cache及I-cache分别按核展示，末尾L2两组没有逐核标签，§4.1配置是共享L2；不应把共享计数当某一核或将F8单核数乘四作预期；例如I-cache misses的Core1橙柱略高于蓝柱，不能概括每一统计项都降低。纵轴log绝对计数，不能直接比较柱高差或由图单独算延时。F5非GEMM访问反例可解释不同核的负担，但具体原因仍需正文。"
     }
   ],
   "sources": {
@@ -27824,6 +27900,24 @@
       "bytes": 615565,
       "sha256": "f308b6a8475d1ef88688ecbf3059408942371da933e4c9e6c9ce12e190d0a802",
       "license_evidence": "Exact 8-page publisher PDF archived by UAB, physical p1 states Creative Commons Attribution License, clickable CC BY 4.0 license URL, ©2025 The Authors. F4 is author-generated Perfetto timeline, no separate third-party figure attribution or visible logo; no claim about Perfetto software license.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "parma-ditam-2024-bwma": {
+      "title": "Accelerator-Driven Data Arrangement to Minimize Transformers Run-Time on Multi-Core Architectures",
+      "authors": [
+        "Alireza Amirshahi",
+        "Giovanni Ansaloni",
+        "David Atienza"
+      ],
+      "version": "PARMA-DITAM 2024, OASIcs 116, article 2, exact 13-page publisher PDF",
+      "doi": "10.4230/OASIcs.PARMA-DITAM.2024.2",
+      "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.2/OASIcs.PARMA-DITAM.2024.2.pdf",
+      "bytes": 1370746,
+      "sha256": "c55c85ec7d9da824a70711e84e75cb7188fe99b798de00cdf6c64abb5b7ec31a",
+      "license_evidence": "Exact publisher PDF physical page 1 explicitly CC BY 4.0, all three authors named. F6–F9 author-generated experimental charts; no separate third-party credits or visible logos.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,

@@ -2,7 +2,7 @@
 
 [返回实验原图来源与署名](README.md) · [实验图鉴](../docs/experimental-figures.md)
 
-当前 196 篇论文。按论文标题进入完整原图及署名页。
+当前 197 篇论文。按论文标题进入完整原图及署名页。
 
 | 论文 | 原图数 |
 |---|---:|
@@ -202,3 +202,4 @@
 | [Retention-Aware RISC-V ISA Extension and Memory Controller on FPGA for MLC NVM](credits-arxiv-2026-retention-axi.md) | 4 |
 | [Universal Quantum Computer Simulation of 50 Qubits on Europe’s First Exascale Supercomputer Harnessing Its Heterogeneous CPU-GPU Architecture](credits-arxiv-2026-juqcs50.md) | 4 |
 | [Punxa: A Python-Based RISC-V System Simulator for Education](credits-ell-2025-punxa.md) | 1 |
+| [Accelerator-Driven Data Arrangement to Minimize Transformers Run-Time on Multi-Core Architectures](credits-parma-ditam-2024-bwma.md) | 4 |
