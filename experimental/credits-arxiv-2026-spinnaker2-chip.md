@@ -2,7 +2,7 @@
 
 [按论文找来源](README.md) · [实验图卡](../docs/experimental-figures.md) · [逐图机器可读记录](figures.json)
 
-精确 arXiv 2607.24396v1（IEEE OJCAS 2026 DOI [10.1109/OJCAS.2026.3714974](https://doi.org/10.1109/OJCAS.2026.3714974)）；本页收录 F7/F8 实验原图，F1/F2/F3 见[非实验图库](../gallery/papers/arxiv-2026-spinnaker2-chip.md)。其余原文图待逐图整理。
+精确 arXiv 2607.24396v1（IEEE OJCAS 2026 DOI [10.1109/OJCAS.2026.3714974](https://doi.org/10.1109/OJCAS.2026.3714974)）；本页收录 F7/F8 实验原图，F1–F6/F13 见[非实验图库](../gallery/papers/arxiv-2026-spinnaker2-chip.md)。F9/F11 实验原图待补；F10/F12 混合图与照片仅保留[原文定位](../gallery/papers/arxiv-2026-spinnaker2-chip.md#source-only)。
 
 <a id="spinnaker2-f7"></a>
 ## SpiNNaker2 F7：数值加速器时延及软件基线

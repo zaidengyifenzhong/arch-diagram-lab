@@ -673,7 +673,11 @@
     "arxiv-2026-openmp-offloading-F12-c683196682b639e7",
     "arxiv-2026-spinnaker2-chip-F1-a689b3712c5c8468",
     "arxiv-2026-spinnaker2-chip-F2-fa5b8a3a4dc6eaf1",
-    "arxiv-2026-spinnaker2-chip-F3-0b80faa7cae2e78e"
+    "arxiv-2026-spinnaker2-chip-F3-0b80faa7cae2e78e",
+    "arxiv-2026-spinnaker2-chip-F4-5f1c3cdf6dea7285",
+    "arxiv-2026-spinnaker2-chip-F5-2ad3f2668d996269",
+    "arxiv-2026-spinnaker2-chip-F6-6e9eb21977456920",
+    "arxiv-2026-spinnaker2-chip-F13-bfb4f3be21f98418"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -713,8 +717,8 @@
   ],
   "coverage": {
     "papers": 181,
-    "entries": 673,
-    "original_figure_entries": 670,
+    "entries": 677,
+    "original_figure_entries": 674,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -1966,7 +1970,11 @@
       "figure_numbers": [
         1,
         2,
-        3
+        3,
+        4,
+        5,
+        6,
+        13
       ]
     }
   ]

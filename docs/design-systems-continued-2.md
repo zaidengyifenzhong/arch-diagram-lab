@@ -842,7 +842,7 @@ F1解释边界数据的逻辑布局；F2对不同实机连接规格建模；F5�
 <a id="case-spinnaker2-chip"></a>
 ## 207. SpiNNaker2：互连拓扑、芯片布局与单PE低层抽象
 
-F1画芯片间事件路由拓扑，F2画物理布局及组件位置，F3画处理单元内功能/地址空间关系。跨层抽象并非同一平面或同一套连线。F7/F8区分单核心数值加速与多PE矩阵运算实证。
+F1画芯片间事件路由拓扑，F2画物理布局及组件位置，F3画处理单元内功能/地址空间关系。跨层抽象并非同一平面或同一套连线。F4–F6进一步区分芯片内两个NoC、事件路由器功能与芯片外部接口；F13展开F5内部选择、缓冲与输出冲突条件。F7/F8区分单核心数值加速与多PE矩阵运算实证。F10/F12为[原文定位](../gallery/papers/arxiv-2026-spinnaker2-chip.md#source-only)，不将混合整图与照片计入两轨。
 
 ### F1：多芯片六邻居事件通信拓扑图
 
@@ -889,5 +889,69 @@ F1画芯片间事件路由拓扑，F2画物理布局及组件位置，F3画处�
 §III-B/F3：PE含ARM M4F、定时/中断、随机数与数值加速、ML MAC、DMA/event handler和本地AHB/APB，总共128 KB本地SRAM；加速器映射进共同地址空间，NoC接口与加速器可独立运行。右侧SRAM叠层表示存储功能块，底部箭头注明Quad内直接邻居同步访问，不能据此推断物理堆叠或任意PE同延迟共享。F2定位PE，F4另画芯片内网。
 
 **选图建议：** 用单PE展开图把执行、存储、控制/数据接口区分开；为外部箭头明确是全局NoC还是Quad内同步访问。
+
+</details>
+
+### F4：芯片内双NoC网格与组件连接图
+
+[![Quad/PE、双NoC (128bit与32bit)、NoC Router、事件/DRAM/Ethernet接口及中心event router](../gallery/assets/arxiv-2026-spinnaker2-chip-F4-5f1c3cdf6dea7285.png)](../gallery/papers/arxiv-2026-spinnaker2-chip.md#f4)
+
+*样本外原图 · SpiNNaker2 · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-spinnaker2-chip.md#f4) · [原文](https://arxiv.org/pdf/2607.24396v1#page=5)*
+
+**先看图：** 橙线蓝线是同一网络的数据方向吗？每个灰色圆都是同一个中心Event Router吗？
+
+<details><summary>核对答案与画法</summary>
+
+§III-B3/F4：橙色为128bit数据路径的DNoC，蓝色为32bit配置CNoC，均与不同组件/Quad接口连接，Quad单元内通过bridge使配置可达另一网。DNoC flit 192位、载荷128位的一次传输与图中128bit标识要区分；灰圆散布为NoC Router，中央另有Event Router。片内2D mesh不同于F1片间六邻居。图未显示固定逐跳消息时间或应用通信负载。
+
+**选图建议：** 在同一物理/逻辑拓扑叠画两张具有不同用途和宽度的网络，明确边/节点图例，勿将颜色误用为流向或性能高低。
+
+</details>
+
+### F5：事件路由器的并行引擎与crossbar抽象
+
+[![NoC ports、前后crossbar、Multicast/Core-to-core/Nearest Neighbour引擎](../gallery/assets/arxiv-2026-spinnaker2-chip-F5-2ad3f2668d996269.png)](../gallery/papers/arxiv-2026-spinnaker2-chip.md#f5)
+
+*样本外原图 · SpiNNaker2 · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-spinnaker2-chip.md#f5) · [原文](https://arxiv.org/pdf/2607.24396v1#page=5)*
+
+**先看图：** 报文是否必经三个引擎？左到右三条颜色是否表示三级流水？
+
+<details><summary>核对答案与画法</summary>
+
+§III-B4/F5：前端交叉开关解码/仲裁不同报文并分发给三个可并行的路由引擎，后端连接输出端口。MC按源地址匹配和目标集合转发，C2C、NN分别针对指定核和邻居等访问情形。不是MC→C2C→NN顺序执行；并行不同类型不是保证输出无冲突，F13才展开各引擎/端口和缓冲细节。
+
+**选图建议：** 概览图用平行路径和共同输入/输出区分功能选择与串行流水，另给内部细节图解释仲裁和阻塞。
+
+</details>
+
+### F6：单芯片外部接口及内部通信边界图
+
+[![SpiNNaker2 chip轮廓、NoC、重复PE、Event Router、六事件链路、DRAM、以太网和外设](../gallery/assets/arxiv-2026-spinnaker2-chip-F6-6e9eb21977456920.png)](../gallery/papers/arxiv-2026-spinnaker2-chip.md#f6)
+
+*样本外原图 · SpiNNaker2 · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-spinnaker2-chip.md#f6) · [原文](https://arxiv.org/pdf/2607.24396v1#page=5)*
+
+**先看图：** 六个event link与LPDDR4和Ethernet是否都是同一种协议？PE与外部PC直接连接吗？
+
+<details><summary>核对答案与画法</summary>
+
+§III-B5/F6：芯片外部可连邻居SpiNNaker2、2× external DRAM、通用外设接口及PC。F6中粉色NoC背景组织PE、Event Router和各接口；短/长距event link是两种可互斥启用的物理选择，不是12条同时工作的独立链路；以太网为主机连接，与F1事件网络不同。上下左右是在画通信边界，不是等位宽或统一坐标的物理floorplan。
+
+**选图建议：** 接口图把系统边界、芯片内NoC、外部设备及协议类型并列，保留数量与互斥条件；位置布局另由F2支撑。
+
+</details>
+
+### F13：事件路由器详细内部数据路径及并发引擎图
+
+[![NoC/Link输入输出、寄存器、Dropped packet buffer、MC及OoOBuffer、C2C、NN和彩色复用通路](../gallery/assets/arxiv-2026-spinnaker2-chip-F13-bfb4f3be21f98418.png)](../gallery/papers/arxiv-2026-spinnaker2-chip.md#f13)
+
+*样本外原图 · SpiNNaker2 · 物理 p16 · CC BY 4.0 · [署名与裁切](../gallery/papers/arxiv-2026-spinnaker2-chip.md#f13) · [原文](https://arxiv.org/pdf/2607.24396v1#page=16)*
+
+**先看图：** F13每条并行引擎能否保证一个周期发送任意两条报文？Dropped packet buffer是否与MC OoOBuffer同一种缓冲？
+
+<details><summary>核对答案与画法</summary>
+
+附录§VI-A/F13：六个双向NoC端口，经输入crossbar仲裁向不同路由引擎分发，配置报文可直接送register file。多个引擎在无相同输出冲突时才可同周期发送；MC四级查询（TCAM优先选择、link目标、PE目标）及out-of-order issue buffer见正文说明，后者暂留阻塞输出报文，使其他可发送报文先出，不等同Dropped packet buffer。彩线区分路径，不是周期精确时序，也不能从线数得实际吞吐。
+
+**选图建议：** 同一机制用概览F5与详细F13两层展开；通过功能块/颜色区分引擎与例外路径，画清缓冲放置、输入选择和输出冲突，避免在总览里塞进所有微观连线。
 
 </details>
