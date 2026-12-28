@@ -1338,6 +1338,8 @@
   "procsimprofile-f4": "docs/experimental-simulator-profiling.md#procsimprofile-f4",
   "procsimprofile-f5": "docs/experimental-simulator-profiling.md#procsimprofile-f5",
   "procsimprofile-f6": "docs/experimental-simulator-profiling.md#procsimprofile-f6",
+  "fpgart-f2": "docs/experimental-fpga-orchestration.md#fpgart-f2",
+  "fpgart-f3": "docs/experimental-fpga-orchestration.md#fpgart-f3",
   "source-only-cases": "docs/experimental-sources.md#source-only-cases",
   "仅链接原文的七类练习": "docs/experimental-sources.md#仅链接原文的七类练习",
   "baseline": "docs/experimental-sources.md#baseline",

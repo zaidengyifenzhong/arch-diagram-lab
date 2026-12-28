@@ -23093,6 +23093,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.3、§5.3/F6：gem5模拟单线程scale16 Kronecker图；ROB squash指误推测需丢弃的已执行或待执行指令，单位为每周期平均计数，0.40非百分比，也不是分支misprediction率。底部代码区间经时间分箱映射，显示edgeMapDense阶段的高squash并提出进一步定位问题；源码行归因来自作者的补充计数分析。正文另把load移出条件分支、讨论潜在多余访问，并在AWS Graviton4 bare metal scale21–24进行N=10次实机测试，结果见表6（约1.04–1.07×）。图本身不是实机验证，也不能直接推断所有图规模收益。mw=40箱。"
+    },
+    {
+      "id": "parma-ditam-2026-fpga-runtime-f2",
+      "source_id": "parma-ditam-2026-fpga-runtime",
+      "figure": "F2",
+      "physical_page": 10,
+      "asset": "assets/parma-ditam-2026-fpga-runtime-F2.png",
+      "sha256": "08598c709ecb834b41818a4f0b41d2a469f2bc2c767b0645b4802fc03765fe3d",
+      "width": 2352,
+      "height": 780,
+      "crop_box_pdf_points": [
+        112,
+        97,
+        504,
+        227
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1–4.2/F2：30个应用请求，同质KNN，使用Vitis/Alveo U200变体数据，PR本身为模拟而非物理部署；到达分布来自集群trace，非原始线上部署。M1固定非Pareto变体单区域，M2 Pareto单区域，M3 Pareto双区域，M4 Pareto四区域；每种又对比FIFO和Proposed调度。左图违约次数，右三面板为ms对数轴，中间两幅箱图展示分布（须核对统计定义），最右均值超时将按时作业记0。Proposed M1=22/M2=18/M3=13/M4=3，FIFO M1=27，故跨组合27→3减少约88.9%，不是正文综合消融所述77%；13→3约76.9%，但不假定作者77%定义。M4减少失败数却可能增加少数失败者的超时严重度，作者归因于将预期违约作业延后。不能用该图直接证明PR物理开销、实际服务吞吐或四区域普遍最优。"
+    },
+    {
+      "id": "parma-ditam-2026-fpga-runtime-f3",
+      "source_id": "parma-ditam-2026-fpga-runtime",
+      "figure": "F3",
+      "physical_page": 11,
+      "asset": "assets/parma-ditam-2026-fpga-runtime-F3.png",
+      "sha256": "0e9abec62026ecaa0815783e0b92a9cd0c621c4836250d303ae74763360c16e7",
+      "width": 2352,
+      "height": 798,
+      "crop_box_pdf_points": [
+        95,
+        97,
+        487,
+        230
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2.2/F3：异质混合应用与不同完成时间约束，PR模拟方法相同；Proposed M4=2次违约，FIFO M1=27次，因此原文13.5×是违约数量之比27/2，不是延迟加速。文中该配置平均端到端约1.5分钟、等待57.3秒、平均超时9.8秒；对比基线端到端分别10.6×/3.6×/1.8×是另一指标。F2/F3相同图形语法但右侧时间图的坐标范围和指数不全相同，直接比像素高度无效；子图用ms，正文部分用秒/分钟。箱图中位数不能作为文中平均值，whisker规则未明确，不反推置信区间。PR划分限制为最多4区域，未证明更多区域必有收益。"
     }
   ],
   "sources": {
@@ -26865,6 +26903,26 @@
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,
       "license_evidence_url": "https://www.frontiersin.org/legal/copyright-statement",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "parma-ditam-2026-fpga-runtime": {
+      "title": "Linking High-Level Synthesis with FPGA Runtime Orchestration",
+      "authors": [
+        "Despoina Tomkou",
+        "Aggelos Ferikoglou",
+        "Dimosthenis Masouros",
+        "Sotirios Xydis",
+        "Dimitrios Soudris"
+      ],
+      "version": "PARMA-DITAM 2026, OASIcs 141, article 7, pp. 7:1–7:14, publisher PDF",
+      "doi": "10.4230/OASIcs.PARMA-DITAM.2026.7",
+      "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.7/OASIcs.PARMA-DITAM.2026.7.pdf",
+      "bytes": 1661650,
+      "sha256": "c4a8bcc58ff1c957041c8da75eb53af96235e4c1fdbcc18838176aeacb27cb77",
+      "license_evidence": "Exact publisher PDF physical p1 explicitly states CC BY 4.0. Whole experimental F2/F3 and captions inspected; no separate third-party attribution.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }

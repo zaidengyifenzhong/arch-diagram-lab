@@ -220,3 +220,5 @@
 | ProcSimProfile F4：不同分块大小的ROB load提交率 | 跨硬件层的指标分开画，给同名指标不同单位和位置；比较分块大小时注明实际工作量，不把指令计数直接换算带宽。 | [ProcSimProfile F4](experimental-simulator-profiling.md#procsimprofile-f4) |
 | ProcSimProfile F5：内存控制器读请求率与ROB提交证据的差别 | 用不同观察层相互印证，但需明确请求单位、总字节量、观测范围和X轴数量级；先证局部现象再给推断。 | [ProcSimProfile F5](experimental-simulator-profiling.md#procsimprofile-f5) |
 | ProcSimProfile F6：ROB commit/squash与BFS源代码区域 | 让提交率、squash及代码阶段同轴；如据此提出代码优化，另给实机或独立验证和输入规模，勿把squash速率当误预测率。 | [ProcSimProfile F6](experimental-simulator-profiling.md#procsimprofile-f6) |
+| FPGART F2：同质工作负载的QoS失败数与延迟分布 | 同一负载同时给失败次数、端到端和排队分布、超时严重度；不同单位/对数坐标分面，消融明确每一步基线，避免只报告成功次数掩盖失败严重度。 | [FPGART F2](experimental-fpga-orchestration.md#fpgart-f2) |
+| FPGART F3：异质工作负载下复用同一多指标布局 | 同质与异质场景使用一致的面板语法及尽量一致的尺度，明确变化因素；使用原始数值或同单位比值而非对数图柱高跨图比较。 | [FPGART F3](experimental-fpga-orchestration.md#fpgart-f3) |

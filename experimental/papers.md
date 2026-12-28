@@ -2,7 +2,7 @@
 
 [返回实验原图来源与署名](README.md) · [实验图鉴](../docs/experimental-figures.md)
 
-当前 187 篇论文。按论文标题进入完整原图及署名页。
+当前 188 篇论文。按论文标题进入完整原图及署名页。
 
 | 论文 | 原图数 |
 |---|---:|
@@ -193,3 +193,4 @@
 | [Uncertainty-Aware Resource Allocation for Multi-Path Programs with In-Kernel Predictions](credits-ecrts-2026-mpora.md) | 5 |
 | [Multi-Objective Memory Bandwidth Regulation and Cache Partitioning for Multicore Real-Time Systems](credits-ecrts-2025-mmo.md) | 6 |
 | [Processor simulation as a tool for performance engineering](credits-frontiers-2025-procsim.md) | 5 |
+| [Linking High-Level Synthesis with FPGA Runtime Orchestration](credits-parma-ditam-2026-fpga-runtime.md) | 2 |
