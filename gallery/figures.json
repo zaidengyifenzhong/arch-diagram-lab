@@ -16942,6 +16942,54 @@
       "alt_text": "四根逻辑量子比特线、输入X门、FT/CR/逆FT虚线区域",
       "source_note": "§7/F8：四根线表示两个2比特整数的实例；虚线框把FT、CR和逆FT具体展开为H及受控相移等门，前面的两个X用于编码输入1和2，非加法电路自身。正文后以25比特整数、50量子比特实例量测宿主运行时间；此门级图不是该规模完整电路，也不能直接由横向门数推断MPI开销。",
       "paper_notice": "精确 [arXiv:2511.03359v3 摘要页](https://arxiv.org/abs/2511.03359v3) 明确 CC BY 4.0，PDF未见冲突声明。F1是实际宿主JUPITER Booster节点结构，F2/F7/F8是量子门序列及工作负载电路示意，不是目标量子处理器微架构；F3–F6为运行时间、带宽及强弱扩展实验。§4明确软件内部实现未公开；论文和图的许可不等于模拟器软件开源。未运行仿真。样本外精确预印本。"
+    },
+    {
+      "id": "ell-2025-punxa-F1-b223aec43465f590",
+      "asset": "assets/ell-2025-punxa-F1-b223aec43465f590.png",
+      "paper_id": "ell-2025-punxa",
+      "paper_short": "Punxa",
+      "paper_title": "Punxa: A Python-Based RISC-V System Simulator for Education",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "单周期RISC-V算法级功能模型与系统总线",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1260,
+      "height": 750,
+      "source_url": "https://ddd.uab.cat/pub/artpub/2025/313505/Electronics_Letters_-_2025_-_Castells_Rufas_-_Punxa_A_Python_Based_RISC_V_System_Simulator_for_Education.pdf",
+      "source_page_url": "https://ddd.uab.cat/pub/artpub/2025/313505/Electronics_Letters_-_2025_-_Castells_Rufas_-_Punxa_A_Python_Based_RISC_V_System_Simulator_for_Education.pdf#page=3",
+      "source_version": "Electronics Letters 61:e70300 (2025), exact 8-page publisher PDF mirrored by Universitat Autònoma de Barcelona repository",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "David Castells-Rufas、David Novo、Xavier Martorell. Punxa: A Python-Based RISC-V System Simulator for Education. Electronics Letters 61:e70300 (2025), exact 8-page publisher PDF mirrored by Universitat Autònoma de Barcelona repository. DOI: https://doi.org/10.1049/ell2.70300. Source: https://ddd.uab.cat/pub/artpub/2025/313505/Electronics_Letters_-_2025_-_Castells_Rufas_-_Punxa_A_Python_Based_RISC_V_System_Simulator_for_Education.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://ddd.uab.cat/pub/artpub/2025/313505/Electronics_Letters_-_2025_-_Castells_Rufas_-_Punxa_A_Python_Based_RISC_V_System_Simulator_for_Education.pdf#page=1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "RISC-V Algorithmic Model、整数及浮点寄存器、CSR/TLB、符号追踪与栈、行为总线、PLIC/UART/CLINT/SparseMemory",
+      "source_note": "§2–3/F1：处理器用Python算法式协程描述，相邻yield之间定义为同一模拟周期；寄存器和CSR属于模型状态，symbols/traces/stack等用于符号、跟踪和调试的辅助数据不能等同物理存储。总线及PLIC、UART、CLINT采用行为建模，SparseMemory在宿主仅按需分配区域以覆盖大目标地址空间。系统调用可由代理内核截获，以免完整启动Linux；页表遍历在软件实现为零目标时间，不能借此宣称真实TLB miss没有代价。",
+      "paper_notice": "出版社PDF物理p1明确 Creative Commons Attribution License，许可超链接为 https://creativecommons.org/licenses/by/4.0/ ，©2025 The Authors。大学机构库提供同一8页出版版，F1/F2图注无单独第三方署名；页边下载记录和总图注不纳入裁框。F3是源代码与执行得到的地址布局混合图，仅[原文物理p6](https://ddd.uab.cat/pub/artpub/2025/313505/Electronics_Letters_-_2025_-_Castells_Rufas_-_Punxa_A_Python_Based_RISC_V_System_Simulator_for_Education.pdf#page=6)入口；F4为模拟器采集的Perfetto trace，实验轨另分析。本文定位为教育与可观察性，不声称与任意真实RISC-V微架构时延一致。"
+    },
+    {
+      "id": "ell-2025-punxa-F2-b1fb9b001acd81bf",
+      "asset": "assets/ell-2025-punxa-F2-b1fb9b001acd81bf.png",
+      "paper_id": "ell-2025-punxa",
+      "paper_short": "Punxa",
+      "paper_title": "Punxa: A Python-Based RISC-V System Simulator for Education",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "多周期Von Neumann结构化数据通路与硬连线控制",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1272,
+      "height": 996,
+      "source_url": "https://ddd.uab.cat/pub/artpub/2025/313505/Electronics_Letters_-_2025_-_Castells_Rufas_-_Punxa_A_Python_Based_RISC_V_System_Simulator_for_Education.pdf",
+      "source_page_url": "https://ddd.uab.cat/pub/artpub/2025/313505/Electronics_Letters_-_2025_-_Castells_Rufas_-_Punxa_A_Python_Based_RISC_V_System_Simulator_for_Education.pdf#page=3",
+      "source_version": "Electronics Letters 61:e70300 (2025), exact 8-page publisher PDF mirrored by Universitat Autònoma de Barcelona repository",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "David Castells-Rufas、David Novo、Xavier Martorell. Punxa: A Python-Based RISC-V System Simulator for Education. Electronics Letters 61:e70300 (2025), exact 8-page publisher PDF mirrored by Universitat Autònoma de Barcelona repository. DOI: https://doi.org/10.1049/ell2.70300. Source: https://ddd.uab.cat/pub/artpub/2025/313505/Electronics_Letters_-_2025_-_Castells_Rufas_-_Punxa_A_Python_Based_RISC_V_System_Simulator_for_Education.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://ddd.uab.cat/pub/artpub/2025/313505/Electronics_Letters_-_2025_-_Castells_Rufas_-_Punxa_A_Python_Based_RISC_V_System_Simulator_for_Education.pdf#page=1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "RISC-V Structural Model、控制单元算法模型、数据通路结构模型及A/B/R/PC/IR/MAR、行为总线和外部存储",
+      "source_note": "§3/F2：保留PLIC、UART、CLINT、行为总线和存储器，处理器细化为结构数据通路DP与算法描述的控制单元CU；A/B/R、PC、IR、MAR和ALU等明确标出。图注特意注明寄存器文件及CSR在外部存储内，这是该教学多周期Von Neumann模型选择，非所有RISC-V核心通用设计。指令跨多个周期完成，但图未给每条指令的周期路径和守卫条件，需进一步查看时序信号或轨迹；不能数模块框推导IPC。",
+      "paper_notice": "出版社PDF物理p1明确 Creative Commons Attribution License，许可超链接为 https://creativecommons.org/licenses/by/4.0/ ，©2025 The Authors。大学机构库提供同一8页出版版，F1/F2图注无单独第三方署名；页边下载记录和总图注不纳入裁框。F3是源代码与执行得到的地址布局混合图，仅[原文物理p6](https://ddd.uab.cat/pub/artpub/2025/313505/Electronics_Letters_-_2025_-_Castells_Rufas_-_Punxa_A_Python_Based_RISC_V_System_Simulator_for_Education.pdf#page=6)入口；F4为模拟器采集的Perfetto trace，实验轨另分析。本文定位为教育与可观察性，不声称与任意真实RISC-V微架构时延一致。"
     }
   ],
   "paper_objects": [
@@ -17944,6 +17992,11 @@
       "paper_id": "arxiv-2026-juqcs50",
       "object_group": "模拟器与仿真平台",
       "specific_object": "基于CPU/GPU异构超算的全状态向量量子电路仿真"
+    },
+    {
+      "paper_id": "ell-2025-punxa",
+      "object_group": "模拟器与仿真平台",
+      "specific_object": "教学用RISC-V单周期和多周期处理器系统模型、可观察系统状态与软硬件接口"
     }
   ],
   "reading_guides": [
@@ -25070,7 +25123,31 @@
           "url": "https://arxiv.org/pdf/2511.03359v3#page=14"
         }
       ]
+    },
+    {
+      "paper_id": "ell-2025-punxa",
+      "primary_object": "模拟器与仿真平台",
+      "specific_object": "教学用RISC-V单周期和多周期处理器系统模型、可观察系统状态与软硬件接口",
+      "conditional_design_advice": "先确定被模拟硬件系统的模块接口，再区分算法模型、结构模型与行为模型；在图上标出模拟器附带的调试元数据，以及为了教育/性能而省略的目标时序。",
+      "this_paper_figure_sequence": "F1基本单周期系统 → F2多周期Von Neumann系统对照 → F3程序执行地址布局（代码混合，链接） → F4有无自定义指令的JPEG编码模拟轨迹。",
+      "source_ambiguity_or_scope": "出版社PDF物理p1明确 Creative Commons Attribution License，许可超链接为 https://creativecommons.org/licenses/by/4.0/ ，©2025 The Authors。大学机构库提供同一8页出版版，F1/F2图注无单独第三方署名；页边下载记录和总图注不纳入裁框。F3是源代码与执行得到的地址布局混合图，仅[原文物理p6](https://ddd.uab.cat/pub/artpub/2025/313505/Electronics_Letters_-_2025_-_Castells_Rufas_-_Punxa_A_Python_Based_RISC_V_System_Simulator_for_Education.pdf#page=6)入口；F4为模拟器采集的Perfetto trace，实验轨另分析。本文定位为教育与可观察性，不声称与任意真实RISC-V微架构时延一致。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://ddd.uab.cat/pub/artpub/2025/313505/Electronics_Letters_-_2025_-_Castells_Rufas_-_Punxa_A_Python_Based_RISC_V_System_Simulator_for_Education.pdf#page=3"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://ddd.uab.cat/pub/artpub/2025/313505/Electronics_Letters_-_2025_-_Castells_Rufas_-_Punxa_A_Python_Based_RISC_V_System_Simulator_for_Education.pdf#page=3"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录200篇论文的732个非实验图示条目（729个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50 共154篇／500条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录201篇论文的734个非实验图示条目（731个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa 共155篇／502条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

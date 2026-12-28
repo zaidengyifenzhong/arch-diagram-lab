@@ -533,3 +533,40 @@ F3示意处理器AXI与NVM设备之间的转换边界；F5细化状态机；F7�
 **选图建议：** 小例子应保留同一抽象模块的边界、输入准备与输出测量；用虚线框建立抽象对应，避免将算法依赖误画成物理路径或性能证据。
 
 </details>
+
+<a id="case-punxa"></a>
+## 227. Punxa：同一RISC-V教学系统的单周期算法模型与多周期结构模型
+
+用两张并排逻辑图学习如何画出仿真器对应的硬件抽象：保留总线和PLIC、UART、CLINT、存储器等系统模块，对处理器内部采用不同的抽象层级，并高亮影响系统状态的数据。F1/F2两张结构图不等价于Verilog门级实现或绝对性能。
+
+### F1：单周期RISC-V算法级功能模型与系统总线
+
+[![RISC-V Algorithmic Model、整数及浮点寄存器、CSR/TLB、符号追踪与栈、行为总线、PLIC/UART/CLINT/SparseMemory](../gallery/assets/ell-2025-punxa-F1-b223aec43465f590.png)](../gallery/papers/ell-2025-punxa.md#f1)
+
+*样本外原图 · Punxa · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/ell-2025-punxa.md#f1) · [原文](https://ddd.uab.cat/pub/artpub/2025/313505/Electronics_Letters_-_2025_-_Castells_Rufas_-_Punxa_A_Python_Based_RISC_V_System_Simulator_for_Education.pdf#page=3)*
+
+**先看图：** 黄色框全是物理寄存器吗？虚线sys-call箭头表示真实Linux进入内核、并执行所有操作系统指令吗？
+
+<details><summary>核对答案与画法</summary>
+
+§2–3/F1：处理器用Python算法式协程描述，相邻yield之间定义为同一模拟周期；寄存器和CSR属于模型状态，symbols/traces/stack等用于符号、跟踪和调试的辅助数据不能等同物理存储。总线及PLIC、UART、CLINT采用行为建模，SparseMemory在宿主仅按需分配区域以覆盖大目标地址空间。系统调用可由代理内核截获，以免完整启动Linux；页表遍历在软件实现为零目标时间，不能借此宣称真实TLB miss没有代价。
+
+**选图建议：** 在一张系统图里保持目标接口与模型类型可见，颜色只说明状态，不绑定面积或延迟；对仅仿真时存在的符号表、trace、代理系统调用加注。
+
+</details>
+
+### F2：多周期Von Neumann结构化数据通路与硬连线控制
+
+[![RISC-V Structural Model、控制单元算法模型、数据通路结构模型及A/B/R/PC/IR/MAR、行为总线和外部存储](../gallery/assets/ell-2025-punxa-F2-b1fb9b001acd81bf.png)](../gallery/papers/ell-2025-punxa.md#f2)
+
+*样本外原图 · Punxa · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/ell-2025-punxa.md#f2) · [原文](https://ddd.uab.cat/pub/artpub/2025/313505/Electronics_Letters_-_2025_-_Castells_Rufas_-_Punxa_A_Python_Based_RISC_V_System_Simulator_for_Education.pdf#page=3)*
+
+**先看图：** 和F1相比哪些模块还在，哪些内部状态移出了处理器边框？是不是每条指令都只有一个模拟周期？
+
+<details><summary>核对答案与画法</summary>
+
+§3/F2：保留PLIC、UART、CLINT、行为总线和存储器，处理器细化为结构数据通路DP与算法描述的控制单元CU；A/B/R、PC、IR、MAR和ALU等明确标出。图注特意注明寄存器文件及CSR在外部存储内，这是该教学多周期Von Neumann模型选择，非所有RISC-V核心通用设计。指令跨多个周期完成，但图未给每条指令的周期路径和守卫条件，需进一步查看时序信号或轨迹；不能数模块框推导IPC。
+
+**选图建议：** 并排对比不同保真度时保持外部接口一致、内部抽象改变处显式画出；解释同一功能可用不同模型完成，另配时序或实验来证实性能。
+
+</details>

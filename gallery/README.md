@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**200篇 / 732个非实验图示条目（729个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**201篇 / 734个非实验图示条目（731个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -1052,3 +1052,8 @@ EDA工具与电路设计表示 · HW/SW协同设计的控制数据流图及跨�
 模拟器与仿真平台 · 基于CPU/GPU异构超算的全状态向量量子电路仿真 · 4张
 
 [![四个GH200超级芯片的CPU核、LPDDR5、GPU、HBM3、节点内互连与网络接口](assets/arxiv-2026-juqcs50-F1-f53a08b5befcd9f2.png)](papers/arxiv-2026-juqcs50.md#f1)
+
+## [Punxa](papers/ell-2025-punxa.md)
+模拟器与仿真平台 · 教学用RISC-V单周期和多周期处理器系统模型、可观察系统状态与软硬件接口 · 2张
+
+[![RISC-V Algorithmic Model、整数及浮点寄存器、CSR/TLB、符号追踪与栈、行为总线、PLIC/UART/CLINT/SparseMemory](assets/ell-2025-punxa-F1-b223aec43465f590.png)](papers/ell-2025-punxa.md#f1)
