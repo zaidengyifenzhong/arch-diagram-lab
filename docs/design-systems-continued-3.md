@@ -570,3 +570,24 @@ F3示意处理器AXI与NVM设备之间的转换边界；F5细化状态机；F7�
 **选图建议：** 并排对比不同保真度时保持外部接口一致、内部抽象改变处显式画出；解释同一功能可用不同模型完成，另配时序或实验来证实性能。
 
 </details>
+
+<a id="case-lamina"></a>
+## 228. LAMINA：在现有编译与调度系统中标出新后端的接入边界
+
+基线MQSS的前端、中端、后端分层见[原文F1](https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.5/OASIcs.PARMA-DITAM.2026.5.pdf#page=5)。F2直接复用其中的QRM & CI和QDMI接口，用绿框及绿色线条突出LAMINA相关模块和经典计算节点调度路径。与[JUQCS-50 F1/F2](../gallery/papers/arxiv-2026-juqcs50.md#f1)对读：前者是编译/编排架构设计，后者展示实际宿主节点及逻辑工作负载。
+
+### F2：多后端编译与资源选择接口的增量架构图
+
+[![QRM CI Scheduler、Pass Runner与Pass DB、FoMaC、QDMI、LAMINA QDMI Device到HPC Resource Scheduler及不同GPU厂商](../gallery/assets/parma-ditam-2026-lamina-F2-d352e6b0f3a1de61.png)](../gallery/papers/parma-ditam-2026-lamina.md#f2)
+
+*样本外原图 · LAMINA · 物理 p9 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2026-lamina.md#f2) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol141-parma-ditam2026/OASIcs.PARMA-DITAM.2026.5/OASIcs.PARMA-DITAM.2026.5.pdf#page=9)*
+
+**先看图：** 绿色LAMINA路径表示新物理加速器，还是新增软件组件和宿主执行路径？图已证明IREE/OpenXLA端到端在所有GPU上运行吗？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2–3.4/F2：QRM & CI中的Pass Runner做quake方言到IREE/OpenXLA可接受表示的转换；FoMaC查询目标GPU可用容量及调度入口/预计访问时间；LAMINA QDMI设备收取转换后的IR和目标资源信息，设计中负责后端代码生成、提交HPC scheduler并返回结果。其余QDMI Device代表既有量子设备接口。图中双向箭头是接口关系，不是实物NoC、运行周期或实测时间。§4说明当前已实现的是独立Quake2IREE跨方言映射原型，与MQSS完整整合、语义对比等仍是后续目标；没有逐平台的实证图证明所有绿线路径已部署。
+
+**选图建议：** 扩展式pipeline设计图应复用旧系统边界，对新增层、资源查询和代码交付分别着色，明确控制/数据/结果方向；在文字或实验图上另列已实现、待集成及真实测试范围。
+
+</details>

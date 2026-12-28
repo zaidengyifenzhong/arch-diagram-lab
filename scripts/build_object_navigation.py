@@ -127,6 +127,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'arxiv-2026-retention-axi': '缓存、地址转换与DRAM系统',
     'arxiv-2026-juqcs50': '模拟器与仿真平台',
     'ell-2025-punxa': '模拟器与仿真平台',
+    'parma-ditam-2026-lamina': '编译器、语言与中间表示',
     'arxiv-2026-decompresso': '专用加速器与可重构/存内计算平台',
     'arxiv-2026-amisim': '模拟器与仿真平台',
     'arxiv-2026-sbox': '内存保护与资源隔离构件',
