@@ -23397,6 +23397,253 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6/F8：AArch64 Apple Silicon上的均匀RV64IM指令分布微基准。完整upstream decoder支持更多扩展，另设只包含64位IM的QEMU Reduced（一条有色柱，不等于完整upstream参考线）。base为未修改两种生成解码器；simplified移除QEMU昂贵验证检查与VDT常量字段提取；no-extraction去掉字段提取，专门测试分类判定。base时OpenVADL≈1.5×，简化/无提取后两者几乎相同；正文归因于字段提取实现差异而非树结构天然更优。解码微基准不等同于F6/F7应用运行速度，更非目标硬件时序。"
+    },
+    {
+      "id": "asplos-2025-parendi-f4",
+      "source_id": "asplos-2025-parendi",
+      "figure": "F4",
+      "physical_page": 4,
+      "asset": "assets/asplos-2025-parendi-F4.png",
+      "sha256": "1b1896d39b1781716bb002af9320bfc903f513a498686705cb0f59fe07614c01",
+      "width": 1470,
+      "height": 492,
+      "crop_box_pdf_points": [
+        51,
+        69,
+        296,
+        151
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1：独立PRNG fiber模拟计算，每tile/thread固定工作量，IPU各曲线归一化至64 tile、x64各自至1 thread。IPU每tile 7/56/448 fibers，x64每thread 736/5888/47104；最大并行度时工作总量匹配，但图不比较绝对吞吐。少量fiber每轮的屏障成本更难摊薄，x64曲线下降更多；不等于真实SoC时钟变低。"
+    },
+    {
+      "id": "asplos-2025-parendi-f5",
+      "source_id": "asplos-2025-parendi",
+      "figure": "F5",
+      "physical_page": 4,
+      "asset": "assets/asplos-2025-parendi-F5.png",
+      "sha256": "67b4844b6501295900f923a8be3544091fd33e0de4e9d319eda675007ab041bc",
+      "width": 1320,
+      "height": 744,
+      "crop_box_pdf_points": [
+        330,
+        68,
+        550,
+        192
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.2：2m tiles随机拆成两组，每组m，双向交换固定每tile字节数b。片内十次随机二分平均，周期包含交换所需屏障；片间交换两组位于两块IPU，延迟随m和b变化。两色标量纲均宿主周期但范围不同（片内约414–502，片间约2k–12k），深色不能直比。最深处分别达实测峰值带宽13%和82%；并非任何流量拓扑的通用峰值。箭头只是主要增长方向。"
+    },
+    {
+      "id": "asplos-2025-parendi-f6",
+      "source_id": "asplos-2025-parendi",
+      "figure": "F6",
+      "physical_page": 5,
+      "asset": "assets/asplos-2025-parendi-F6.png",
+      "sha256": "a185b3cf70746f99befa950ee11084f3770895d00723bbd2d8fe5df9980285ef",
+      "width": 1458,
+      "height": 1410,
+      "crop_box_pdf_points": [
+        53,
+        80,
+        296,
+        315
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3：a为示意，最慢fiber决定理论计算下界，b为pico、bitcoin、rocket的实际IPU机器周期分布，纤维数111/270/1211，纵轴尺度不同。c为随tile数增加的归一化宿主周期分解（log2尺度），pico、bitcoin以1 tile、rocket因代码和状态放不下以2 tiles为最小并行度基线，虚线表示理想计算阶段缩减。较不均衡pico迅速受长尾限制，bitcoin更均衡。通信/同步增加但在这些测量点计算下降更大。不能把概念a当实测曲线或把c的堆叠高度当百分比。"
+    },
+    {
+      "id": "asplos-2025-parendi-f7",
+      "source_id": "asplos-2025-parendi",
+      "figure": "F7",
+      "physical_page": 8,
+      "asset": "assets/asplos-2025-parendi-F7.png",
+      "sha256": "ff43eee25517bbe2177a6e1554c105e1805eaad8dd23b3ac45242d3931573723",
+      "width": 3042,
+      "height": 384,
+      "crop_box_pdf_points": [
+        52,
+        70,
+        559,
+        134
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1与表2/3：Parendi的最佳IPU配置相对于各自x64 ix3/ae4最佳多线程Verilator，而不是单线程。geomean分别2.81×、2.75×；sr2/lr2等有低于1的柱，不能只报平均。各设计使用的最佳线程/tile数量可不同，横轴srN/lrN是目标mesh规格，并非宿主线程数。"
+    },
+    {
+      "id": "asplos-2025-parendi-f8",
+      "source_id": "asplos-2025-parendi",
+      "figure": "F8",
+      "physical_page": 8,
+      "asset": "assets/asplos-2025-parendi-F8.png",
+      "sha256": "952450acb880c26d6fc9af9581e3623d503101d0394e2277b959f6d857de7541",
+      "width": 1470,
+      "height": 1644,
+      "crop_box_pdf_points": [
+        316,
+        181,
+        561,
+        455
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2：所有曲线是Verilator在ix3/ae4对各自单线程的速度倍率，虚线为理想扩展。a小设计同步占优，b大设计跨8线程chiplet（ae4）或28线程socket（ix3）出现收益减弱或下降，c部分工作负载近超线性，正文讨论缓存压力减小。各面板范围不同，不能用视觉斜率直接跨图比较。并非Parendi或目标核数的扫描。"
+    },
+    {
+      "id": "asplos-2025-parendi-f9",
+      "source_id": "asplos-2025-parendi",
+      "figure": "F9",
+      "physical_page": 8,
+      "asset": "assets/asplos-2025-parendi-F9.png",
+      "sha256": "5c15b6035e927c5bb90c1865af7c46b57c8ea19408844e7f1f61552c4b802d68",
+      "width": 1470,
+      "height": 1116,
+      "crop_box_pdf_points": [
+        316,
+        497,
+        561,
+        683
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3：最小比较配置是184 tiles（1/8 IPU），不是一个tile，因中等设计单tile内存不足。上部各设计相对184 tiles加速，下部各阶段总计均相对各自1/8 IPU模拟时间；低于1说明总时间下降，并非100%构成。计算受sr3 fiber不平衡限制，通信和同步大致恒定；vta在4/8至6/8段阶梯体现规则任务划分。"
+    },
+    {
+      "id": "asplos-2025-parendi-f10",
+      "source_id": "asplos-2025-parendi",
+      "figure": "F10",
+      "physical_page": 9,
+      "asset": "assets/asplos-2025-parendi-F10.png",
+      "sha256": "ff4e3e5c670964ab9771918f0f73c8f554f56c457e926580b7d5828b28dc6d73",
+      "width": 1464,
+      "height": 330,
+      "crop_box_pdf_points": [
+        52,
+        71,
+        296,
+        126
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3：各设计相对单个IPU（1472 tiles）归一化；4 IPU共5888 tiles。片间通信延迟和同步成本增加，lr9最大约1.6×，并非4×。sr15和lr8中间有速度回落；F9起点为184 tiles另一个基线，所以不能未经换算拼接。"
+    },
+    {
+      "id": "asplos-2025-parendi-f11",
+      "source_id": "asplos-2025-parendi",
+      "figure": "F11",
+      "physical_page": 9,
+      "asset": "assets/asplos-2025-parendi-F11.png",
+      "sha256": "3d69109a58f3df71a62756ad3308c0a6e8542c3217c85c9e90cc42c7308a580b",
+      "width": 1470,
+      "height": 504,
+      "crop_box_pdf_points": [
+        316,
+        70,
+        561,
+        154
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3，表3：N为目标mesh规模，三个系统选各自最佳并行配置，左轴为绝对RTL cycles/s(kHz)，右轴虚线为Parendi相对两个Verilator宿主的几何均值速度倍率。绝对速率可下降同时相对优势上升，因基线下降更快；右面lrN范围内出现一定平台。不是固定资源的完整弱扩展实验，因为最佳配置随设计而变；F12提供长尾填空概念解释。"
+    },
+    {
+      "id": "asplos-2025-parendi-f13",
+      "source_id": "asplos-2025-parendi",
+      "figure": "F13",
+      "physical_page": 10,
+      "asset": "assets/asplos-2025-parendi-F13.png",
+      "sha256": "2372fb791e92a9a8c39f817d8dff26b8688b0f3f74a7522b83d34309e2455c8c",
+      "width": 1470,
+      "height": 654,
+      "crop_box_pdf_points": [
+        315,
+        461,
+        560,
+        570
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.4：sr15每个测试100万目标周期，N=16–512。ad-hoc模式x64每核一测试共16并行，IPU每片一测试共4并行；fine-grained用16线程或5888 tiles串行各测试。高度为总完成小时，标注美元基于当时租价和实际模拟速率的估算，不包含编译费；分面纵轴不同。IPU ad-hoc更省、x64 fine模式更省，与各自模拟强扩展性质有关；不外推到当前价格。"
+    },
+    {
+      "id": "asplos-2025-parendi-f14",
+      "source_id": "asplos-2025-parendi",
+      "figure": "F14",
+      "physical_page": 11,
+      "asset": "assets/asplos-2025-parendi-F14.png",
+      "sha256": "f583421e41c078ac053fd2fb58044a9ebe06473a0cddaa888660842e58f85300",
+      "width": 1470,
+      "height": 606,
+      "crop_box_pdf_points": [
+        315,
+        70,
+        560,
+        171
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.5：使用较旧Rocket SoC版本git 4276f17f9以兼容RepCut/firrtl，剥离打印及DPI调用限制的轻量测试驱动；此基准不同于原RepCut论文原驱动。Verilator和RepCut在ae4扫最多32宿主线程，Parendi单IPU固定速率呈水平参考；32目标核RepCut生成代码导致clang崩溃，不能当0 kHz补齐。小目标设计Verilator优势，较大Parendi优势，具体受驱动、版本、平台影响。"
+    },
+    {
+      "id": "asplos-2025-parendi-f15",
+      "source_id": "asplos-2025-parendi",
+      "figure": "F15",
+      "physical_page": 11,
+      "asset": "assets/asplos-2025-parendi-F15.png",
+      "sha256": "2e7648e2ed0b0062353289608804a92bb37a5bbad858fca00c105886cd5d1deb",
+      "width": 1470,
+      "height": 300,
+      "crop_box_pdf_points": [
+        315,
+        215,
+        560,
+        265
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.5：Parendi使用一个IPU(1472 tiles)，Manticore为225核FPGA RTL专用架构，从其论文[21]引用原始性能数值，Manticore基线1×。不能归为同一环境的控制实验；其不支持常用Verilog packed arrays且FPGA内存受限，无法纳入大型srN/lrN，缺失不等于0。小bc较慢，大vta/mc更受并行度帮助。"
+    },
+    {
+      "id": "asplos-2025-parendi-f16",
+      "source_id": "asplos-2025-parendi",
+      "figure": "F16",
+      "physical_page": 12,
+      "asset": "assets/asplos-2025-parendi-F16.png",
+      "sha256": "3915e671aaf68848eef2a472fdc61713f71a53b49e054f6ad77dd58dd9010463",
+      "width": 1464,
+      "height": 372,
+      "crop_box_pdf_points": [
+        52,
+        69,
+        296,
+        131
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.6：单IPU 1472-way，B为默认bottom-up，H为RepCut启发hypergraph划分实现。每RTL周期的归一化IPU机器周期越低越好；图中每组B约1，H高低不一。原文图注仅称normalized，分母细项未明确说明，不额外推断百分比。两种策略影响重复计算、通信和同步，底向上对srN较好，但lrN有时H更好。"
+    },
+    {
+      "id": "asplos-2025-parendi-f17",
+      "source_id": "asplos-2025-parendi",
+      "figure": "F17",
+      "physical_page": 12,
+      "asset": "assets/asplos-2025-parendi-F17.png",
+      "sha256": "f42ba035bf7da2bc7b47717c40b414ad853d03bc689373207fad32f95cd4b873",
+      "width": 1464,
+      "height": 294,
+      "crop_box_pdf_points": [
+        52,
+        199,
+        296,
+        248
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.6：三方案均用4 IPU。pre先跨IPU划分fiber再合并process，post先合并再划分process，none不考虑多IPU拓扑。pre柱均约1（图仅标normalized rate，未详细声明分母）；post通常更低，none明显低；不同设计差异不一。先合并可能吃掉本来良好的切分边，减少自由度。不是增加设备数量或改变目标SoC。"
     }
   ],
   "sources": {
@@ -27248,6 +27495,25 @@
       "license_evidence": "Exact TU Wien author long preprint physical p1 explicitly states CC BY 4.0. F6–F8 and captions reviewed; no separate third-party attribution.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "author_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "asplos-2025-parendi": {
+      "title": "Parendi: Thousand-Way Parallel RTL Simulation",
+      "authors": [
+        "Mahyar Emami",
+        "Thomas Bourgeat",
+        "James R. Larus"
+      ],
+      "version": "arXiv:2403.04714v2 (2025-03-16), ASPLOS 2025 article metadata printed in preprint, exact 15-page PDF",
+      "doi": "10.1145/3676641.3716010",
+      "url": "https://arxiv.org/pdf/2403.04714v2",
+      "bytes": 1207950,
+      "sha256": "fdd6558961d3c23b9a5247e9d3dda906797e9692a9e50945e4c4d2e8b9abff5e",
+      "license_evidence": "Exact arXiv:2403.04714v2 abstract license and PDF p1 declare CC BY 4.0; F4–F11 and F13–F17 figures and captions inspected for separate attribution. F1 and F2 excluded due to independent source uncertainty.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_evidence_url": "https://arxiv.org/abs/2403.04714v2",
       "license_evidence_page": 1,
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }

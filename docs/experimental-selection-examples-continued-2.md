@@ -236,3 +236,16 @@
 | OpenVADL F6：x86-64宿主的模拟器速度及优化消融 | 相同宿主与客体基准下用带1×参考线的分组柱图显示软件优化，并明确共同基线、功能支持范围及度量为宿主运行时间。 | [OpenVADL-QEMU F6](experimental-simulator-profiling.md#openvadl-qemu-f6) |
 | OpenVADL F7：AArch64宿主的同一组优化对照 | 跨宿主归一化比较保持相同基准顺序与图例，但清晰注明每个宿主各自的分母；报告绝对时间才能证明跨机器速度。 | [OpenVADL-QEMU F7](experimental-simulator-profiling.md#openvadl-qemu-f7) |
 | OpenVADL F8：解码器微基准拆分字段抽取与判定过程 | 局部性能主张用分阶段消融和功能范围匹配的对照，保留完整基线与缩减基线区别；与全程序速度实验共同解释但不互相替代。 | [OpenVADL-QEMU F8](experimental-simulator-profiling.md#openvadl-qemu-f8) |
+| Parendi F4：每宿主处理单元固定工作量的PRNG速率 | 两种宿主的相对扩展曲线应分面并写出各自分母；固定每单元负载不是固定总任务的强扩展。 | [Parendi F4](experimental-rtl-scaling.md#parendi-f4) |
+| Parendi F5：片内与片间通信周期双参数热图 | 二维资源×消息量扫描用独立标尺热图，图例注明单位、边界与聚合方式；需要跨面比较绝对值时使用共享色标或直接标注。 | [Parendi F5](experimental-rtl-scaling.md#parendi-f5) |
+| Parendi F6：straggler概念、三个RTL负载分布与实测阶段周期 | 机制图与分布及阶段测量合并时明确面板证据级别，用共同变量连接而不混用单位；保留各设计最小可执行配置。 | [Parendi F6](experimental-rtl-scaling.md#parendi-f6) |
+| Parendi F7：各RTL设计相对最佳多线程Verilator加速 | 逐工作负载两套基线使用分组归一化柱并列，把几何均值独立展示；另在表中提供实际速率及资源配置。 | [Parendi F7](experimental-rtl-scaling.md#parendi-f7) |
+| Parendi F8：Verilator线程扩展的三个问题分面 | 按因果问题划分small multiples，保持共享资源轴语义与基线，标明不同纵轴范围并保留理想趋势参考线。 | [Parendi F8](experimental-rtl-scaling.md#parendi-f8) |
+| Parendi F9：单IPU强扩展与三阶段耗时分解 | 强扩展速率与归一化时间分解应成对显示，明确速度与耗时的倒数关系及分母，避免将普通堆叠误读为百分比。 | [Parendi F9](experimental-rtl-scaling.md#parendi-f9) |
+| Parendi F10：跨片IPU强扩展与非单调速度 | 拓扑跨越边界的扩展测量用资源扫描折线，保留回落、平台和非理想趋势；区分单片与多片基线。 | [Parendi F10](experimental-rtl-scaling.md#parendi-f10) |
+| Parendi F11：目标设计规模增长时的绝对模拟速率与相对优势 | 双轴仅在确实同时需要绝对指标与派生相对指标时使用，明确派生分母及资源选择；不要把曲线交叉当明确数值关系。 | [Parendi F11](experimental-rtl-scaling.md#parendi-f11) |
+| Parendi F13：夜间回归测试的完成时间与租用成本 | 多任务吞吐与经济性同时展示时，以完成时间为柱高、金额作标注，并注明价格情景、测试长度和并行策略。 | [Parendi F13](experimental-rtl-scaling.md#parendi-f13) |
+| Parendi F14：三种模拟器的设计规模与宿主线程二维比较 | 二维扫描用目标规模分面、宿主线程横轴；固定配置的参考线与缺失失败点明确区分。 | [Parendi F14](experimental-rtl-scaling.md#parendi-f14) |
+| Parendi F15：跨论文Manticore性能数据对照 | 跨论文柱图标注引用基线、平台与功能/容量边界，缺失留空说明而非填零。 | [Parendi F15](experimental-rtl-scaling.md#parendi-f15) |
+| Parendi F16：单IPU两种划分策略的周期分解 | 同资源下策略消融采用成对堆叠耗时，注明方向、分母和每阶段含义，不把归一化周期称作构成百分比。 | [Parendi F16](experimental-rtl-scaling.md#parendi-f16) |
+| Parendi F17：四IPU阶段前后划分与无感知基线 | 控制硬件规模比较算法顺序时用分组归一化柱；注明基准与策略顺序，并配合机制图解释跨片切分限制。 | [Parendi F17](experimental-rtl-scaling.md#parendi-f17) |
