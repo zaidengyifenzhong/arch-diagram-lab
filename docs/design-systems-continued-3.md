@@ -989,3 +989,40 @@ F1定义允许的退化，F2、F3依次将延迟直方图变成CDF及调控判�
 **选图建议：** 在硬件抽象总览中用不同颜色与图例区分访存、测量和控制；将略去的缓存、采样时钟及真实实现条件写入图注。
 
 </details>
+
+<a id="case-montm"></a>
+## 235. MonTM：从热预警状态到双层互连与Slack硬件
+
+F2描述热预警状态，F3a把预警的传播与普通NoC分开，F3b把程序进度和剩余时间变成最小V/f等级。与MLDD-Regulator的概率延迟调控相比，MonTM监测的是另一种共享资源边界：芯片热耦合。
+
+### F2：温度阈值驱动的预警FSM
+
+[![e0到e3四个热预警状态，升温与降温各自阈值](../gallery/assets/parma-ditam-2023-montm-F2-db2edfa3641c6df6.png)](../gallery/papers/parma-ditam-2023-montm.md#f2)
+
+*样本外原图 · MonTM · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2023-montm.md#f2) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.5/OASIcs.PARMA-DITAM.2023.5.pdf#page=5)*
+
+**先看图：** 左右箭头为什么不是同一个T阈值？e3是否是固定的实际温度或电压？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2/F2：状态e0–e3表示热预警紧迫性，温度超过各上阈值上调，低于各下阈值再降级，是有方向的阈值规则，不是温度值或V/f级本身。e0为不必限制邻居，e1一跳、e2扩大范围、e3紧急暂停best-effort，见§3.2–3.3。实际阈值数值/间距、每次采样耗时并未由状态图给出；FSM不等于时间序列。
+
+**选图建议：** 状态图在每条转换箭头标注条件，不把节点平铺成固定流水级；实际执行动作和采样周期另说明。
+
+</details>
+
+### F3：NoC管理通路与Slack监测硬件双面板
+
+[![a面板PE/普通Router和DTM Router网格及R&M放大，b面板PC detector、剩余WCET/时间与V/f LUT](../gallery/assets/parma-ditam-2023-montm-F3-899f464f3d1e23e1.png)](../gallery/papers/parma-ditam-2023-montm.md#f3)
+
+*样本外原图 · MonTM · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2023-montm.md#f3) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.5/OASIcs.PARMA-DITAM.2023.5.pdf#page=6)*
+
+**先看图：** a中D节点是普通数据NoC路由器吗？b的divider算的是实测频率还是策略所需的最低等级？
+
+<details><summary>核对答案与画法</summary>
+
+§3.2/F3a：灰色实线连接普通NoC，点划线表示DTM预警通路，D节点为附加控制路由器。R&M输出对非本地且非e0/e3的预警减一级再选最大；XY传播避免循环；不把颜色线视为业务数据包或实际传输周期。§3.4/F3b：PC trace匹配预设关注点ID，读取测量WCET+安全裕量LUT，timer给剩余截止时间，divider计算频率要求，V/f LUT选最小等级；不是动态功耗传感器。文中还描述另一物理层传播best-effort活跃状态（两跳），图a只抽象一个层。无邻居需求时可race-to-idle。
+
+**选图建议：** 系统图可以用放大框展示局部路由控制，再用另一面板画监测数据通路；图例区分普通互连、控制互连和配置总线。
+
+</details>

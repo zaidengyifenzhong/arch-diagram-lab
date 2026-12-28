@@ -17566,6 +17566,54 @@
       "alt_text": "OS/Hypervisor中的Regulator、1 RT与3 NRT核心、Interconnect、PMU、Memory Controller与DRAM之间的测量和控制",
       "source_note": "§5/F4：黑色连接表示核心、互连、控制器和DRAM的访存关系；蓝色PMU读RT核发出的事务延迟分布，软件Regulator周期读取计数，红色控制路径暂停/恢复三个NRT核。§6 APM配置为监测核心与控制器间AXI通信并以AXI ID筛选，并不意味着PMU是每请求必经的数据处理级。实际Jailhouse-RT实现在ZCU102；缓存层在图中略去，§3假定私有或分区共享，不能由总览推出无缓存。",
       "paper_notice": "出版PDF物理p1明确CC BY 4.0，©八位作者。F1为§1定性目标示意，F2–F3为数学抽象，F4是系统架构；不是实验结果。§6实际平台Xilinx ZCU102：四核Cortex-A53、1.2 GHz，私有L1、共享L2，Jailhouse-RT，APM 533.5 MHz；FPGA仅用于§7.2独立性假设验证。F5–F11为实验图，F8精确PDF渲染报告损坏颜色空间对象，暂仅[原文入口](https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=17)，不裁入图库、不修复或改绘。"
+    },
+    {
+      "id": "parma-ditam-2023-montm-F2-db2edfa3641c6df6",
+      "asset": "assets/parma-ditam-2023-montm-F2-db2edfa3641c6df6.png",
+      "paper_id": "parma-ditam-2023-montm",
+      "paper_short": "MonTM",
+      "paper_title": "MonTM: Monitoring-Based Thermal Management for Mixed-Criticality Systems",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "温度阈值驱动的预警FSM",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1392,
+      "height": 234,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.5/OASIcs.PARMA-DITAM.2023.5.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.5/OASIcs.PARMA-DITAM.2023.5.pdf#page=5",
+      "source_version": "PARMA-DITAM 2023, OASIcs 107, article 5, exact 12-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Marcel Mettler、Martin Rapp、Heba Khdr、Daniel Mueller-Gritschneder、Jörg Henkel、Ulf Schlichtmann. MonTM: Monitoring-Based Thermal Management for Mixed-Criticality Systems. PARMA-DITAM 2023, OASIcs 107, article 5, exact 12-page publisher PDF. DOI: https://doi.org/10.4230/OASIcs.PARMA-DITAM.2023.5. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.5/OASIcs.PARMA-DITAM.2023.5.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.5/OASIcs.PARMA-DITAM.2023.5.pdf#page=1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "e0到e3四个热预警状态，升温与降温各自阈值",
+      "source_note": "§3.2/F2：状态e0–e3表示热预警紧迫性，温度超过各上阈值上调，低于各下阈值再降级，是有方向的阈值规则，不是温度值或V/f级本身。e0为不必限制邻居，e1一跳、e2扩大范围、e3紧急暂停best-effort，见§3.2–3.3。实际阈值数值/间距、每次采样耗时并未由状态图给出；FSM不等于时间序列。",
+      "paper_notice": "出版PDF物理p1明确CC BY 4.0，©六位作者。F2–F3是作者状态和硬件结构图，无第三方图署名；F1为实测任务运行条带（黑色V/f仅示意），F4/F5为实验图。§4.1 FPGA原型四Virtex-7、16 tile每tile五LEON3（含一OS核）、512KB共享L2、8MB本地存储；ASIC目标14nm/4GHz，功耗/温度/DVFS由模型仿真，不是14nm成品芯片实测。"
+    },
+    {
+      "id": "parma-ditam-2023-montm-F3-899f464f3d1e23e1",
+      "asset": "assets/parma-ditam-2023-montm-F3-899f464f3d1e23e1.png",
+      "paper_id": "parma-ditam-2023-montm",
+      "paper_short": "MonTM",
+      "paper_title": "MonTM: Monitoring-Based Thermal Management for Mixed-Criticality Systems",
+      "figure_number": 3,
+      "figure_title": "图 3",
+      "figure_type": "NoC管理通路与Slack监测硬件双面板",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 2400,
+      "height": 1212,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.5/OASIcs.PARMA-DITAM.2023.5.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.5/OASIcs.PARMA-DITAM.2023.5.pdf#page=6",
+      "source_version": "PARMA-DITAM 2023, OASIcs 107, article 5, exact 12-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Marcel Mettler、Martin Rapp、Heba Khdr、Daniel Mueller-Gritschneder、Jörg Henkel、Ulf Schlichtmann. MonTM: Monitoring-Based Thermal Management for Mixed-Criticality Systems. PARMA-DITAM 2023, OASIcs 107, article 5, exact 12-page publisher PDF. DOI: https://doi.org/10.4230/OASIcs.PARMA-DITAM.2023.5. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.5/OASIcs.PARMA-DITAM.2023.5.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.5/OASIcs.PARMA-DITAM.2023.5.pdf#page=1. Complete Figure 3 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "a面板PE/普通Router和DTM Router网格及R&M放大，b面板PC detector、剩余WCET/时间与V/f LUT",
+      "source_note": "§3.2/F3a：灰色实线连接普通NoC，点划线表示DTM预警通路，D节点为附加控制路由器。R&M输出对非本地且非e0/e3的预警减一级再选最大；XY传播避免循环；不把颜色线视为业务数据包或实际传输周期。§3.4/F3b：PC trace匹配预设关注点ID，读取测量WCET+安全裕量LUT，timer给剩余截止时间，divider计算频率要求，V/f LUT选最小等级；不是动态功耗传感器。文中还描述另一物理层传播best-effort活跃状态（两跳），图a只抽象一个层。无邻居需求时可race-to-idle。",
+      "paper_notice": "出版PDF物理p1明确CC BY 4.0，©六位作者。F2–F3是作者状态和硬件结构图，无第三方图署名；F1为实测任务运行条带（黑色V/f仅示意），F4/F5为实验图。§4.1 FPGA原型四Virtex-7、16 tile每tile五LEON3（含一OS核）、512KB共享L2、8MB本地存储；ASIC目标14nm/4GHz，功耗/温度/DVFS由模型仿真，不是14nm成品芯片实测。"
     }
   ],
   "paper_objects": [
@@ -18608,6 +18656,11 @@
       "paper_id": "ecrts-2023-mlddr",
       "object_group": "缓存、地址转换与DRAM系统",
       "specific_object": "MPSoC访存延迟分布与实时任务隔离"
+    },
+    {
+      "paper_id": "parma-ditam-2023-montm",
+      "object_group": "CPU/GPU处理器与执行构件",
+      "specific_object": "多核处理器热管理、DTM互连与硬件Slack监测"
     }
   ],
   "reading_guides": [
@@ -25996,7 +26049,31 @@
           "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf#page=9"
         }
       ]
+    },
+    {
+      "paper_id": "parma-ditam-2023-montm",
+      "primary_object": "CPU/GPU处理器与执行构件",
+      "specific_object": "多核处理器热管理、DTM互连与硬件Slack监测",
+      "conditional_design_advice": "硬件闭环管理图应分开事件检测、状态更新、跨核控制传播、调控执行与普通数据路径。热模型或时间模型必须另外声明，不能从FSM与NoC箭头直接推导热安全或任务运行时间。",
+      "this_paper_figure_sequence": "F1动机实验：按期完成与调频示意 → F2热预警状态 → F3a NoC/DTM双层链接、F3b Slack监测 → F4功耗模型与负载构造 → F5比较任务耗时。",
+      "source_ambiguity_or_scope": "出版PDF物理p1明确CC BY 4.0，©六位作者。F2–F3是作者状态和硬件结构图，无第三方图署名；F1为实测任务运行条带（黑色V/f仅示意），F4/F5为实验图。§4.1 FPGA原型四Virtex-7、16 tile每tile五LEON3（含一OS核）、512KB共享L2、8MB本地存储；ASIC目标14nm/4GHz，功耗/温度/DVFS由模型仿真，不是14nm成品芯片实测。",
+      "source_examples": [
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.5/OASIcs.PARMA-DITAM.2023.5.pdf#page=5"
+        },
+        {
+          "figure_id": "F3",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol107-parma-ditam2023/OASIcs.PARMA-DITAM.2023.5/OASIcs.PARMA-DITAM.2023.5.pdf#page=6"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录208篇论文的758个非实验图示条目（755个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa、LAMINA、BWMA、GRROF、DUEPCO、PCC、Adjacent LSTM、MLDD-Regulator 共162篇／526条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录209篇论文的760个非实验图示条目（757个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa、LAMINA、BWMA、GRROF、DUEPCO、PCC、Adjacent LSTM、MLDD-Regulator、MonTM 共163篇／528条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
