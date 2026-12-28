@@ -20880,6 +20880,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "附录C.4/F23：每优化器步的训练会话中位数，末60步输出约55–60k（初期约33k），轮数约140–170（初期约105）；输入为读入prompt tokens，可受上下文重用和多轮影响，字符为交付analysis文本长度。不同单位及轴域，字符下降不意味着总token或时间下降；轨迹沿保留训练lineage，非完整独立重复，也非held-out泛化。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f24",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F24",
+      "physical_page": 36,
+      "asset": "assets/arxiv-2026-lmsysdojo-F24.png",
+      "sha256": "6518125f1219b06325144a208af647653446464f50b972b0fb50e465670d8899",
+      "width": 2862,
+      "height": 996,
+      "crop_box_pdf_points": [
+        59,
+        273,
+        536,
+        439
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录D.1/F24：同一批原始分析，K=1–10，实线对K候选抽取的组合做期望选择，浅线按既定run order依次加入选最高预测，点划线是前K次运行均值、不做选择；vanilla没有预测因此无selector。dev30用于调参，held-out pre/post各35，图面纵轴区间不同（dev60–110，pre50–75，post50–85），K10 structured expected pick为104.9/70.7/77.3%专家归一化增益；不是实际速度值。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f25",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F25",
+      "physical_page": 36,
+      "asset": "assets/arxiv-2026-lmsysdojo-F25.png",
+      "sha256": "2d9d1dd3b4a6b0d07bee46c00af12b17ac010a76e6e204527dc896b853d20af8",
+      "width": 2862,
+      "height": 1002,
+      "crop_box_pdf_points": [
+        59,
+        496,
+        536,
+        663
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录D.1/F25：K10 E2E，dev30、pre35、post35、合并held-out70；配对单位是同item的差异，sign-flip permutation。主对角是各策略专家归一化增益百分比，上三角p未作多重检验校正，下三角为百分点差。合并held-out structured+parallel 73.7对gap+parallel 68.3，差5.3点（未四舍五入数据），p=0.248；不能以差值正负宣称显著。合并不是简单把两个p值平均。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f26",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F26",
+      "physical_page": 39,
+      "asset": "assets/arxiv-2026-lmsysdojo-F26.png",
+      "sha256": "488c2709a2c89ce394fd70f9f38e1b84aee1f15cc0948eaa7076a58899287611",
+      "width": 2862,
+      "height": 1584,
+      "crop_box_pdf_points": [
+        59,
+        82,
+        536,
+        346
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录D.3/F26：只在dev30拟合rho_A，迁移至pre/post35；每split的实测候选池仍提供mu_A/sigma_A。因此验证的是给定已测候选池的选择响应，而非预测未知池或无需测量。structured pre/post RMS为1.1/2.3百分点，free-form为3.8/0.8；dev自身4.5/5.6。残差是预测减观察，便于识别高K结构化曲线预测偏低；不是RMS speedup比或逐item误差。"
+    },
+    {
+      "id": "arxiv-2026-lmsysdojo-f27",
+      "source_id": "arxiv-2026-lmsysdojo",
+      "figure": "F27",
+      "physical_page": 40,
+      "asset": "assets/arxiv-2026-lmsysdojo-F27.png",
+      "sha256": "1a39485cf142eaeb897306fe0ce5b202354277611db41c505966c88e4946e3c7",
+      "width": 2862,
+      "height": 1686,
+      "crop_box_pdf_points": [
+        59,
+        82,
+        536,
+        363
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "附录D.4/F27：1000 structured submissions，848 traceable E2E claims，无声明字面量平均敏感度权重58%（上方E2E全体含does not run分组unaccounted49%），21% traceable claims profiles权重为0。敏感度说明预测对输入的依赖，不等于输入贡献的实测speedup。profile组秩相关0.52/0.52/0.67；重错误假设（最大权重≥0.5）1.20× vs 无错误1.42×，p=.013；图95% bootstrap interval，作者指出忽略item内attempt聚类，探索性，非因果干预证据。"
     }
   ],
   "sources": {
@@ -24231,7 +24307,7 @@
       "url": "https://arxiv.org/pdf/2612.31405v1",
       "bytes": 10995080,
       "sha256": "9243bacf162a71456645f070c1a7ebd0255ddc3d0fe89dd3582b19f478bc4762",
-      "license_evidence": "Exact arXiv 2612.31405v1 abstract declares CC BY 4.0. F3/F5/F7–F16/F20–F23 author plots and captions inspected; no separate third-party attribution or license exception identified. F1/F2/F4/F6 contain brand logos, screenshots or unverified icon artwork; link-only. F17 is pseudocode, link-only. F18 contains unverified icon artwork, link-only. F19 and F24–F30 pending.",
+      "license_evidence": "Exact arXiv 2612.31405v1 abstract declares CC BY 4.0. F3/F5/F7–F16/F20–F27 author plots and captions inspected; no separate third-party attribution or license exception identified. F1/F2/F4/F6 contain brand logos, screenshots or unverified icon artwork; link-only. F17 is pseudocode, link-only. F18 contains unverified icon artwork, link-only. F19 and F28–F30 pending.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"

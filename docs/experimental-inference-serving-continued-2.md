@@ -419,3 +419,79 @@
 **数据 → 画法：** 同阶段多指标用共享横轴小多图、独立纵轴和统计量说明，相对趋势不能替代绝对耗时、吞吐及独立留出评价。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
 
 </details>
+
+<a id="lmsysdojo-f24"></a>
+## 原图卡：LMSysDojo F24：各split候选预算与选择曲线的三种口径
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![dev/pre/post三分面，色区分分析方法，实线期望选择、浅线run order选择、点划线不选择](../experimental/assets/arxiv-2026-lmsysdojo-F24.png)](../experimental/assets/arxiv-2026-lmsysdojo-F24.png)
+
+**F24，物理 p36，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f24) · [原文](https://arxiv.org/pdf/2612.31405v1#page=36)。
+
+**先看图：** 实线与浅线是否是两次不同的训练？为什么vanilla没有selector？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录D.1/F24：同一批原始分析，K=1–10，实线对K候选抽取的组合做期望选择，浅线按既定run order依次加入选最高预测，点划线是前K次运行均值、不做选择；vanilla没有预测因此无selector。dev30用于调参，held-out pre/post各35，图面纵轴区间不同（dev60–110，pre50–75，post50–85），K10 structured expected pick为104.9/70.7/77.3%专家归一化增益；不是实际速度值。
+
+**数据 → 画法：** 同样本预算图可并列期望选择、单次序列和不筛选对照，标清抽样方案与数据划分，保持跨分面数值而非像素对照。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+
+</details>
+
+<a id="lmsysdojo-f25"></a>
+## 原图卡：LMSysDojo F25：成对显著性矩阵把效果值和p值分三角显示
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![四个5×5矩阵，主对角方法值、上三角未校正p值、下三角差值百分点](../experimental/assets/arxiv-2026-lmsysdojo-F25.png)](../experimental/assets/arxiv-2026-lmsysdojo-F25.png)
+
+**F25，物理 p36，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f25) · [原文](https://arxiv.org/pdf/2612.31405v1#page=36)。
+
+**先看图：** p=0.003是否等于0.3%的性能差？右下两种并行方法差5.3点是否已证明显著？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录D.1/F25：K10 E2E，dev30、pre35、post35、合并held-out70；配对单位是同item的差异，sign-flip permutation。主对角是各策略专家归一化增益百分比，上三角p未作多重检验校正，下三角为百分点差。合并held-out structured+parallel 73.7对gap+parallel 68.3，差5.3点（未四舍五入数据），p=0.248；不能以差值正负宣称显著。合并不是简单把两个p值平均。
+
+**数据 → 画法：** 成对矩阵同时展示差值、中心值、显著性，但分区标注三种量及配对单元、多重比较处理，不用色深代替实际效应。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+
+</details>
+
+<a id="lmsysdojo-f26"></a>
+## 原图卡：LMSysDojo F26：条件模型拟合迁移与有符号残差
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三split双层小图，实线实测候选选择曲线，点线Eq5预测，下层预测减观察值和RMS](../experimental/assets/arxiv-2026-lmsysdojo-F26.png)](../experimental/assets/arxiv-2026-lmsysdojo-F26.png)
+
+**F26，物理 p39，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f26) · [原文](https://arxiv.org/pdf/2612.31405v1#page=39)。
+
+**先看图：** held-out模型RMS 1.1点是否证明能预测未运行新任务的结果？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录D.3/F26：只在dev30拟合rho_A，迁移至pre/post35；每split的实测候选池仍提供mu_A/sigma_A。因此验证的是给定已测候选池的选择响应，而非预测未知池或无需测量。structured pre/post RMS为1.1/2.3百分点，free-form为3.8/0.8；dev自身4.5/5.6。残差是预测减观察，便于识别高K结构化曲线预测偏低；不是RMS speedup比或逐item误差。
+
+**数据 → 画法：** 条件模型验证同时画曲线和有符号残差，列出拟合参数与留出时仍需测得的输入，防止把条件拟合误当端到端预测。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+
+</details>
+
+<a id="lmsysdojo-f27"></a>
+## 原图卡：LMSysDojo F27：证据来源权重、准确性、排序和失败的六联诊断
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三指标权重堆叠、逐claim排序、准确率/失败率趋势及相关性和假设错误分组](../experimental/assets/arxiv-2026-lmsysdojo-F27.png)](../experimental/assets/arxiv-2026-lmsysdojo-F27.png)
+
+**F27，物理 p40，arXiv 2612.31405v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-lmsysdojo.md#lmsysdojo-f27) · [原文](https://arxiv.org/pdf/2612.31405v1#page=40)。
+
+**先看图：** 未声明字面量权重58%是否意味着它贡献58%的加速？误差棒能直接用于确认独立任务因果吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+附录D.4/F27：1000 structured submissions，848 traceable E2E claims，无声明字面量平均敏感度权重58%（上方E2E全体含does not run分组unaccounted49%），21% traceable claims profiles权重为0。敏感度说明预测对输入的依赖，不等于输入贡献的实测speedup。profile组秩相关0.52/0.52/0.67；重错误假设（最大权重≥0.5）1.20× vs 无错误1.42×，p=.013；图95% bootstrap interval，作者指出忽略item内attempt聚类，探索性，非因果干预证据。
+
+**数据 → 画法：** 诊断组合图把覆盖、权重、精度、排序、失败、结果区分开；即使误差棒为95%区间，也应标明聚类及统计单位限制。 对读 [原文机制图入口](../experimental/credits-arxiv-2026-lmsysdojo.md)。
+
+</details>

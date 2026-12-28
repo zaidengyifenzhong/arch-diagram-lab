@@ -104,3 +104,7 @@
 | LMSysDojo F21：流水线实时快照与六小时队列变化 | 排队系统用同一时刻流程快照、跨时段队列曲线、离散任务状态矩阵对读，标清状态对象和时钟，不用算法流程图替代实测证据。 | [LMSysDojo F21](experimental-inference-serving-continued-2.md#lmsysdojo-f21) |
 | LMSysDojo F22：异步训练吞吐及局部机制异量纲收益 | 并列端到端吞吐和局部机制比值时，注明硬件资源、基线实测或计算、每个比值的独立分母；禁止直接乘局部加速。 | [LMSysDojo F22](experimental-inference-serving-continued-2.md#lmsysdojo-f22) |
 | LMSysDojo F23：训练会话负载的四面板轨迹 | 同阶段多指标用共享横轴小多图、独立纵轴和统计量说明，相对趋势不能替代绝对耗时、吞吐及独立留出评价。 | [LMSysDojo F23](experimental-inference-serving-continued-2.md#lmsysdojo-f23) |
+| LMSysDojo F24：各split候选预算与选择曲线的三种口径 | 同样本预算图可并列期望选择、单次序列和不筛选对照，标清抽样方案与数据划分，保持跨分面数值而非像素对照。 | [LMSysDojo F24](experimental-inference-serving-continued-2.md#lmsysdojo-f24) |
+| LMSysDojo F25：成对显著性矩阵把效果值和p值分三角显示 | 成对矩阵同时展示差值、中心值、显著性，但分区标注三种量及配对单元、多重比较处理，不用色深代替实际效应。 | [LMSysDojo F25](experimental-inference-serving-continued-2.md#lmsysdojo-f25) |
+| LMSysDojo F26：条件模型拟合迁移与有符号残差 | 条件模型验证同时画曲线和有符号残差，列出拟合参数与留出时仍需测得的输入，防止把条件拟合误当端到端预测。 | [LMSysDojo F26](experimental-inference-serving-continued-2.md#lmsysdojo-f26) |
+| LMSysDojo F27：证据来源权重、准确性、排序和失败的六联诊断 | 诊断组合图把覆盖、权重、精度、排序、失败、结果区分开；即使误差棒为95%区间，也应标明聚类及统计单位限制。 | [LMSysDojo F27](experimental-inference-serving-continued-2.md#lmsysdojo-f27) |
