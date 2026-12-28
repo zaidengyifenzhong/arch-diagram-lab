@@ -514,3 +514,60 @@
 **数据 → 画法：** 多平台带宽图采用模式×平台小多图，区分单向/双向、单线程/并发、理论与测量同单位参考线；加场景图说明端点。 对读 [机制图](design-systems-continued-2.md#case-openmp-offload)。
 
 </details>
+
+<a id="openmp-offload-f6"></a>
+## 原图卡：OpenMP-Offload F6：资源数与实现版本的单GPU基线加速比
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![七个网格规模分面，三平台三种HHT设置，2与4 GPU四种实现版本](../experimental/assets/arxiv-2026-openmp-offloading-F6.png)](../experimental/assets/arxiv-2026-openmp-offloading-F6.png)
+
+**F6，物理 p25，arXiv 2608.11882v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-openmp-offloading.md#openmp-offload-f6) · [原文](https://arxiv.org/pdf/2608.11882v1#page=25)。
+
+**先看图：** F6的2×和4×是同一平台的理论带宽上限吗？蓝柱比橙柱高是否等于蓝色设备耗时更低？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.2/F6：每个网格规模以各自机器OpenMP 1-GPU运行时间除以对应多GPU耗时。1×表示相对单GPU无收益，2×/4×是按对应GPU数量理想强扩展参考，非带宽。不同颜色平台的分母不同，绝对耗时可回看F3；HHT-0/GPU/8依表5为关闭、每GPU一条、固定8条hidden helper threads，并不是host线程总数或物理GPU数。不能将局部超线性直接解释为链路速度。
+
+**数据 → 画法：** 强扩展图按输入规模分面，写出各自基线的绝对耗时并分组标注GPU数量；参考线表示理想扩展而非硬件性能上限。 对读 [机制图](design-systems-continued-2.md#case-openmp-offload)。
+
+</details>
+
+<a id="openmp-offload-f7"></a>
+## 原图卡：OpenMP-Offload F7：隐藏辅助线程配置相对几何均值的收益
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三平台三条线，网格规模与相对几何均值收益，1为中性参考](../experimental/assets/arxiv-2026-openmp-offloading-F7.png)](../experimental/assets/arxiv-2026-openmp-offloading-F7.png)
+
+**F7，物理 p26，arXiv 2608.11882v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-openmp-offloading.md#openmp-offload-f7) · [原文](https://arxiv.org/pdf/2608.11882v1#page=26)。
+
+**先看图：** 收益1.2表示对1-GPU基线快20%吗？HHT-8一直在1以上能证明9个版本都更快吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.2/F7：每个架构、版本、网格规模的耗时按步数归一（约500），以三种HHT设置归一耗时的几何均值为参考，参考耗时除以各设置耗时得到gain；随后对所选实现版本取几何均值，轴注写9 variants。1.2是相对这个参考的比，而非F6单GPU分母或相对HHT-0的增益；曲线汇总也不证明每个版本都优于1。作者未测试HHT>8，不能据此确定最优线程总数。
+
+**数据 → 画法：** 多个配置间没有自然基线时，可用透明的几何中心和1参考线；明确每级聚合对象、权重与未测参数。 对读 [机制图](design-systems-continued-2.md#case-openmp-offload)。
+
+</details>
+
+<a id="openmp-offload-f8"></a>
+## 原图卡：OpenMP-Offload F8：预测与实测秒数、逐输入误差及均值偏差
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![三平台2/4 GPU分面，上层log秒数，下层带符号相对误差，MAPE与bias](../experimental/assets/arxiv-2026-openmp-offloading-F8.png)](../experimental/assets/arxiv-2026-openmp-offloading-F8.png)
+
+**F8，物理 p27，arXiv 2608.11882v1，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-openmp-offloading.md#openmp-offload-f8) · [原文](https://arxiv.org/pdf/2608.11882v1#page=27)。
+
+**先看图：** 所有面板的预测曲线都贴近实测吗？Intel 4-GPU下方相同像素高度与AMD代表相同误差吗？
+
+<details><summary>核对答案与选图建议</summary>
+
+§7.3/F8：同一P2P overlap Version 4按Eq.10估计总耗时，实测用连续线、预测用虚线；横轴同一网格大小，纵轴上为log秒数，下为(E−M)/M百分比，MAPE为误差幅度均值、bias为带符号均值。Intel 4 GPU MAPE 23.6%、bias −23.6%，下层纵轴较宽，不能对其他面板直接比像素；H100 4 GPU MAPE 21.2%且bias +21.2%，AMD 2 GPU 2.8%、+2.0%。这些只验证当前应用、平台、输入规模与模型，不是通用模拟器误差或训练/测试外泛化。
+
+**数据 → 画法：** 模型验证同时画实测/预测绝对量与配套残差，标注分母、正负号、平均方法和局部尺度变化；不得只给总体MAPE掩盖偏差。 对读 [机制图](design-systems-continued-2.md#case-openmp-offload)。
+
+</details>

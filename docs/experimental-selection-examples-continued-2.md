@@ -117,3 +117,6 @@
 | CubeSat-DPU F7：单核设备时延、双任务吞吐保留和端到端分解 | 异构加速器实验并列设备时延、共运行自身基线比与完整应用耗时；分别标计时边界和工作负载，百分比不能做跨任务加速相加。 | [CubeSat-DPU F7](experimental-specialized-performance-continued.md#cubesat-dpu-f7) |
 | OpenMP-Offload F3：三平台两GPU数与网格规模的求解器耗时 | 用分面分开平台/资源数，同列尺寸和重复条件；absolute seconds柱与relative speedup注释显式标出方向、分母、轴域。 | [OpenMP-Offload F3](experimental-specialized-performance-continued.md#openmp-offload-f3) |
 | OpenMP-Offload F4：跨GPU平台的单向、双线程及P2P实测带宽 | 多平台带宽图采用模式×平台小多图，区分单向/双向、单线程/并发、理论与测量同单位参考线；加场景图说明端点。 | [OpenMP-Offload F4](experimental-specialized-performance-continued.md#openmp-offload-f4) |
+| OpenMP-Offload F6：资源数与实现版本的单GPU基线加速比 | 强扩展图按输入规模分面，写出各自基线的绝对耗时并分组标注GPU数量；参考线表示理想扩展而非硬件性能上限。 | [OpenMP-Offload F6](experimental-specialized-performance-continued.md#openmp-offload-f6) |
+| OpenMP-Offload F7：隐藏辅助线程配置相对几何均值的收益 | 多个配置间没有自然基线时，可用透明的几何中心和1参考线；明确每级聚合对象、权重与未测参数。 | [OpenMP-Offload F7](experimental-specialized-performance-continued.md#openmp-offload-f7) |
+| OpenMP-Offload F8：预测与实测秒数、逐输入误差及均值偏差 | 模型验证同时画实测/预测绝对量与配套残差，标注分母、正负号、平均方法和局部尺度变化；不得只给总体MAPE掩盖偏差。 | [OpenMP-Offload F8](experimental-specialized-performance-continued.md#openmp-offload-f8) |

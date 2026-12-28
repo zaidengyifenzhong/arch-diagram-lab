@@ -21127,6 +21127,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.3/F4/F5：列为H100、MI250X 1 GCD、Intel 1550 composite；行分别同步HtoD/DtoH、异步HtoD/DtoH与P2P。主机传输单设备用一线程、两设备用两线程（OpenMP）；P2P用两GPU和两线程情形，单方向和并发端点不能当作单卡独立运行。虚线理论上限来自F2连接规格，实际测量点体现数据规模、API和路径；host传输数据范围与P2P不同，不能把图中每格直接归一到同一个理论数。"
+    },
+    {
+      "id": "arxiv-2026-openmp-offloading-f6",
+      "source_id": "arxiv-2026-openmp-offloading",
+      "figure": "F6",
+      "physical_page": 25,
+      "asset": "assets/arxiv-2026-openmp-offloading-F6.png",
+      "sha256": "647de3fd1050df09df58057a456d75f984729af25e5fe5556b9a109792986df3",
+      "width": 2922,
+      "height": 3858,
+      "crop_box_pdf_points": [
+        55,
+        65,
+        542,
+        708
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.2/F6：每个网格规模以各自机器OpenMP 1-GPU运行时间除以对应多GPU耗时。1×表示相对单GPU无收益，2×/4×是按对应GPU数量理想强扩展参考，非带宽。不同颜色平台的分母不同，绝对耗时可回看F3；HHT-0/GPU/8依表5为关闭、每GPU一条、固定8条hidden helper threads，并不是host线程总数或物理GPU数。不能将局部超线性直接解释为链路速度。"
+    },
+    {
+      "id": "arxiv-2026-openmp-offloading-f7",
+      "source_id": "arxiv-2026-openmp-offloading",
+      "figure": "F7",
+      "physical_page": 26,
+      "asset": "assets/arxiv-2026-openmp-offloading-F7.png",
+      "sha256": "a3297d406cef1064f3d8f29484592a513809271882668ba14c9dbb5f84c9146f",
+      "width": 2922,
+      "height": 1122,
+      "crop_box_pdf_points": [
+        55,
+        35,
+        542,
+        222
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.2/F7：每个架构、版本、网格规模的耗时按步数归一（约500），以三种HHT设置归一耗时的几何均值为参考，参考耗时除以各设置耗时得到gain；随后对所选实现版本取几何均值，轴注写9 variants。1.2是相对这个参考的比，而非F6单GPU分母或相对HHT-0的增益；曲线汇总也不证明每个版本都优于1。作者未测试HHT>8，不能据此确定最优线程总数。"
+    },
+    {
+      "id": "arxiv-2026-openmp-offloading-f8",
+      "source_id": "arxiv-2026-openmp-offloading",
+      "figure": "F8",
+      "physical_page": 27,
+      "asset": "assets/arxiv-2026-openmp-offloading-F8.png",
+      "sha256": "22552e8782f84a3e8f5bf940927e79412e0796c0be620e8aebeb28a9ac5aae4b",
+      "width": 2922,
+      "height": 3906,
+      "crop_box_pdf_points": [
+        55,
+        55,
+        542,
+        706
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.3/F8：同一P2P overlap Version 4按Eq.10估计总耗时，实测用连续线、预测用虚线；横轴同一网格大小，纵轴上为log秒数，下为(E−M)/M百分比，MAPE为误差幅度均值、bias为带符号均值。Intel 4 GPU MAPE 23.6%、bias −23.6%，下层纵轴较宽，不能对其他面板直接比像素；H100 4 GPU MAPE 21.2%且bias +21.2%，AMD 2 GPU 2.8%、+2.0%。这些只验证当前应用、平台、输入规模与模型，不是通用模拟器误差或训练/测试外泛化。"
     }
   ],
   "sources": {

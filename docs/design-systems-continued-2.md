@@ -725,7 +725,7 @@ F2区分DPU和APU分工及已经执行与尚未整合的路径；F3描述地面�
 <a id="case-openmp-offload"></a>
 ## 206. OpenMP Offload：数据域、目标节点和通信测量场景三个层面
 
-F1解释边界数据的逻辑布局；F2对不同实机连接规格建模；F5解释测试场景的host thread与数据方向。三图不能在没有映射证据时合并为GPU片内微架构。F3/F4另给性能与带宽实证。
+F1解释边界数据的逻辑布局；F2对不同实机连接规格建模；F5解释测试场景的host thread与数据方向。三图不能在没有映射证据时合并为GPU片内微架构。F3/F4另给性能与带宽实证，F6/F7/F8说明基线加速、辅助线程增益与模型误差。详见[实验轨](../experimental/credits-arxiv-2026-openmp-offloading.md)。
 
 ### F1：逻辑域分解与halo内存布局图
 
