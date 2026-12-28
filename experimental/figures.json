@@ -24537,6 +24537,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.3：a各配置上NRT best-effort任务执行时间分布；箱为上下分位（文中未写具体分位点），中线是中位数，须是观测最大/最小值。配置名<功耗方差>_<安全关键任务Nc>_<best-effort Nb>；low_30_15含30 critical/15 best-effort，b逐b0–b14对照。作者声明所有方案满足热及关键截止要求，随机映射相同；无Slack的MonTM平均耗时相对GDP/PdRM少7–44%，加Slack再少1–6%，部分任务可再少12%；由于参考不同，不直接相加百分比或由箱线中位数反推平均收益。"
+    },
+    {
+      "id": "parma-ditam-2024-fpga-graph-f4",
+      "source_id": "parma-ditam-2024-fpga-graph",
+      "figure": "F4",
+      "physical_page": 10,
+      "asset": "assets/parma-ditam-2024-fpga-graph-F4.png",
+      "sha256": "077ec8a19b4ef27d0dabd7f202320774de309b1c0b020e000713b83c19114e54",
+      "width": 2406,
+      "height": 1410,
+      "crop_box_pdf_points": [
+        106,
+        132,
+        507,
+        367
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4/F4与Table 3：按各数据集序列CPU耗时作参照，最右单FPGA柱基本可复算（Twitter 1443/55.6≈25.95）。图中缺cuGraph柱因GPU显存失败，Vitis缺项是未报告，不是零。不同面板各自纵轴上限12/16/30/25；例如LiveJournal图OpenMP=1.8而Table3 27.01/5.49≈4.92，Web-UK GridGraph图8.53而275.44/34.9≈7.89，Twitter GridGraph图11.78而1443/88.5≈16.31；不擅自修图或混用两个版本，必须核对具体分母/实验口径。§3提及提取FPGA kernel执行时间，端到端完整文件预处理/传输是否都计入图的跨平台比较并不明确。"
+    },
+    {
+      "id": "parma-ditam-2024-fpga-graph-f5",
+      "source_id": "parma-ditam-2024-fpga-graph",
+      "figure": "F5",
+      "physical_page": 10,
+      "asset": "assets/parma-ditam-2024-fpga-graph-F5.png",
+      "sha256": "6b83b8f5d3b13005369ca9b26f5929b720bce0407bf62e8dedb7c6bcc9b96a37",
+      "width": 1686,
+      "height": 1050,
+      "crop_box_pdf_points": [
+        166,
+        486,
+        447,
+        661
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3明确无Hadoop集群，F5来自Eq.1计算模型而非多FPGA部署。正文设Map占总时间51%、80%、90%情形，称51%时加速20×可减少54%，80%时84%，90%时超过90%。若仅Map加速20倍且其余耗时不变，简单Amdahl时间减幅分别是0.51×0.95=48.45%，0.80×0.95=76%、0.90×0.95=85.5%，不等于论文预测；Eq.1还含分块/开销/scatter/shuffle/reduce/最慢mapper，图中没有完整参数表，不能确认差值来源或把曲线斜率当连续灵敏度，51/80/90显示为等距类别。"
+    },
+    {
+      "id": "parma-ditam-2024-fpga-graph-f6",
+      "source_id": "parma-ditam-2024-fpga-graph",
+      "figure": "F6",
+      "physical_page": 11,
+      "asset": "assets/parma-ditam-2024-fpga-graph-F6.png",
+      "sha256": "801e492392cfb46bbcc699afd81bd79d4378b7893a480ffdcc34d279c8d0ca59",
+      "width": 1794,
+      "height": 1176,
+      "crop_box_pdf_points": [
+        149,
+        99,
+        448,
+        295
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§2.1/F6：LiveJournal P=4得到P²=16个逻辑边块，Block0边数远大于其它块，作者据此指出负载失衡。边数是工作量代理，不能直接推导各mapper时延或通信量；真实运行还取决于顶点度、访存、传输及调度。纵轴采用科学计数，显示精度使若干tick重复（4E+7、3E+7等），勿从像素读精确值。F1样例失衡→F6真实规模边数验证→Eq.1最慢mapper决定一轮Map阶段；无集群实测。"
     }
   ],
   "sources": {
@@ -28626,6 +28683,27 @@
       "bytes": 1215050,
       "sha256": "eaf6ae6af6e39a22326f4f5a9de1ab6cccbc01a6df0526703b1e6b865ffa4f23",
       "license_evidence": "Exact publisher PDF physical page 1 explicit CC BY 4.0; F1, F4, F5 author experimental charts, no separate third-party credits.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "parma-ditam-2024-fpga-graph": {
+      "title": "Accelerating Large-Scale Graph Processing with FPGAs: Lesson Learned and Future Directions",
+      "authors": [
+        "Marco Procaccini",
+        "Amin Sahebi",
+        "Marco Barbone",
+        "Wayne Luk",
+        "Georgi Gaydadjiev",
+        "Roberto Giorgi"
+      ],
+      "version": "PARMA-DITAM 2024, OASIcs 116, article 6, exact 12-page publisher PDF",
+      "doi": "10.4230/OASIcs.PARMA-DITAM.2024.6",
+      "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.6/OASIcs.PARMA-DITAM.2024.6.pdf",
+      "bytes": 938939,
+      "sha256": "d4496310acdbe86f1f41d9e2e7e1c2bee609eb7b1a1412488e3e090cc785cf15",
+      "license_evidence": "Exact publisher PDF physical page 1 explicit CC BY 4.0. F4/F5 cite authors’ earlier CC BY 4.0 paper [19]: Amin Sahebi, Marco Barbone, Marco Procaccini, Wayne Luk, Georgi Gaydadjiev, Roberto Giorgi. Distributed large-scale graph processing on FPGAs. Journal of Big Data 10, 95 (2023). DOI: https://doi.org/10.1186/s40537-023-00756-x. CC BY 4.0 rights and permissions: https://link.springer.com/article/10.1186/s40537-023-00756-x. F6 is author partition chart.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,

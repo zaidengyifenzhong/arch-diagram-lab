@@ -296,3 +296,6 @@
 | MonTM F1：截止时间与实测运行区间，示意频率叠加 | 运行区间、deadline与频率变化若叠加，标明哪些轨迹只作示意；若需定量比较频率，另画带GHz单位的测量轨迹。 | [MonTM F1](experimental-thermal-management.md#montm-f1) |
 | MonTM F4：真实工作负载的演员图与合成负载功耗轮廓 | 用并列真实负载与合成负载的功耗轮廓说明代表性，注明模型来源以及各面板是否共享时间坐标；不把功率W与能量J混用。 | [MonTM F4](experimental-thermal-management.md#montm-f4) |
 | MonTM F5：箱线分布和逐任务对照，分离Slack监测作用 | 消融保留同一负载映射及约束，先给跨任务分布、再给具体任务对照；箱须的统计符号必须读正文。 | [MonTM F5](experimental-thermal-management.md#montm-f5) |
+| FPGA-Graph F4：分数据集加速比、空柱与原始表格的分母核对 | 加速比柱图注明每组自己的串行基线、时间范围、硬件及失败/未测，附原始秒数表；图表不一致须追溯。 | [FPGA-Graph F4](experimental-fpga-graph.md#fpga-graph-f4) |
+| FPGA-Graph F5：Hadoop Map占比与预测时长降低 | 把预测与实测分轨标注，注明各项时间模型及假设，数值扫描用真实数值坐标，不能把模型曲线误作实机加速比。 | [FPGA-Graph F5](experimental-fpga-graph.md#fpga-graph-f5) |
+| FPGA-Graph F6：16个逻辑分块的边数失衡 | 负载均衡诊断优先画逐分区边数，配实际分区耗时及数据转移，明确逻辑分区不代表硬件实例。 | [FPGA-Graph F6](experimental-fpga-graph.md#fpga-graph-f6) |
