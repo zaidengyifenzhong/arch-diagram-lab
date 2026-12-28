@@ -24366,6 +24366,120 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.2/F5是在同一LSTM页面调度框架下比较替换策略（按页LRU vs 按访问行为聚类的Clustered-LRU），并非重新比较预测器。作者称最高命中率改善8.1%；图未提供数值表，注意区分相对百分比和命中率百分点，不由像素硬读精确值。指标仍是DRAM命中率，非端到端速度；图中的两组与F2四方案的基准、实验配置未明确全等，不能直接拼接数值。"
+    },
+    {
+      "id": "ecrts-2023-mlddr-f5",
+      "source_id": "ecrts-2023-mlddr",
+      "figure": "F5",
+      "physical_page": 14,
+      "asset": "assets/ecrts-2023-mlddr-F5.png",
+      "sha256": "dfc8cb7bfae64e0afb7a9ab0e5c4ba679fba5edace459e3401bf47cc1a62944d",
+      "width": 2442,
+      "height": 978,
+      "crop_box_pdf_points": [
+        103,
+        297,
+        510,
+        460
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.3/F5：a为100次运行平均LLC miss总数，作者称隔离/争用平均差<1%；b为测得的最坏执行时间E减读事务总延迟L后的C=E−L，平均差<1.8%，不是直接观测到的独立计算阶段。对该平台及四负载，这支持缓存分区和计算/读延迟相加的近似，但不能说明总E相同；§7.2的独立同分布检验另见Table 2，有失败情形，不能由F5证明所有假设。"
+    },
+    {
+      "id": "ecrts-2023-mlddr-f6",
+      "source_id": "ecrts-2023-mlddr",
+      "figure": "F6",
+      "physical_page": 16,
+      "asset": "assets/ecrts-2023-mlddr-F6.png",
+      "sha256": "14558c4eee0fa7af34e83c00520057b840b00e6ba352a551e259f4ed0ba9a28c",
+      "width": 1602,
+      "height": 696,
+      "crop_box_pdf_points": [
+        105,
+        99,
+        372,
+        215
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1/7.3：ZCU102 APM以RT core AXI ID过滤读事务；8箱0–40、41–80、…、241–280、281–2000，柱高为箱内事务数/全部观测读事务数。isolated多数≤80周期，contended三NRT MemBomb并行时多数41–160周期。横轴是类别式区间边界、末箱更宽，面积不是连续概率密度；周期取APM全局533.5MHz计数基准，并非1.2GHz CPU周期。单事务PMF不是100次程序运行时间分布。"
+    },
+    {
+      "id": "ecrts-2023-mlddr-f7",
+      "source_id": "ecrts-2023-mlddr",
+      "figure": "F7",
+      "physical_page": 16,
+      "asset": "assets/ecrts-2023-mlddr-F7.png",
+      "sha256": "f5b9662678196f827498f065c24056e8a2310f79460d818221b94ec5dd51e3a1",
+      "width": 780,
+      "height": 582,
+      "crop_box_pdf_points": [
+        375,
+        99,
+        505,
+        196
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.4.3：同一争用配置改用75周期箱，原40周期配置见F6b。更宽箱将不同延迟合并，峰值和形状随量化改变；作者指出375周期以上几乎空箱，因而选择40周期与末箱2000上界。没有更改硬件或调控算法的对照，不能据峰值判断平均或尾部变好；需在共同区间或原始逐请求样本上比较。"
+    },
+    {
+      "id": "ecrts-2023-mlddr-f9",
+      "source_id": "ecrts-2023-mlddr",
+      "figure": "F9",
+      "physical_page": 18,
+      "asset": "assets/ecrts-2023-mlddr-F9.png",
+      "sha256": "f2ee409fc84e5c5f65802980b47e746854f9788e07e47d7601282056314a0a05",
+      "width": 1164,
+      "height": 936,
+      "crop_box_pdf_points": [
+        107,
+        99,
+        301,
+        255
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.5/F9：与F8a同组disparity+三NRT MemBomb，横轴是整任务Execution time(ms)，预期离散分布由模型计算、柱为实际运行样本。作者用α=0.01、0.3、0.7、0.99，即概率比例；分别对应预期/实际分布的阈值，以虚线/实线表示，作者报告各点Ereg<Ē。固定分布的分位点对读不能替代独立重复控制实验或保证全部未来样本；100次运行难以单独证明0.1%尾概率，理论目标还依赖§3假设。"
+    },
+    {
+      "id": "ecrts-2023-mlddr-f10",
+      "source_id": "ecrts-2023-mlddr",
+      "figure": "F10",
+      "physical_page": 18,
+      "asset": "assets/ecrts-2023-mlddr-F10.png",
+      "sha256": "014f664173d5cd61bdb16b8ee214a0be40ac0d3a20a29c8a28cb108408b1b495",
+      "width": 1140,
+      "height": 876,
+      "crop_box_pdf_points": [
+        315,
+        109,
+        505,
+        255
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.5/F10：蓝、橙CDF由F6隔离/争用PMF累计得到；绿为F8a第一个目标执行时间3755ms对应的参考CDF（规则使用每个bin上的阈值），不是开启调控后的实际逐请求CDF。参考介于两观测包络，横轴是读事务延迟周期，与F9运行时间ms不同；末箱边界2000远于280，不将横距当连续时间轴。"
+    },
+    {
+      "id": "ecrts-2023-mlddr-f11",
+      "source_id": "ecrts-2023-mlddr",
+      "figure": "F11",
+      "physical_page": 19,
+      "asset": "assets/ecrts-2023-mlddr-F11.png",
+      "sha256": "56321949d8686c440120007ce420ac039d2e2f5b19776af49010d2fe5369bb12",
+      "width": 1074,
+      "height": 816,
+      "crop_box_pdf_points": [
+        198,
+        99,
+        377,
+        235
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§7.6/F11：左轴读总延迟/读事务总数，按1ms间隔测量；右轴NRT被暂停的调控间隔比例。作者选100次运行中最大观测E的运行（而非跨运行平均），两个目标的观测最大E为3714/4037ms，平均读延迟约70/90周期，调控比例从75%降至50%。右轴不是吞吐损失或整个应用平均CPU利用率，且各设置运行时长不同，不宜在未匹配末端时刻比较终点。Table 3单独在RT slowdown=1.03时比较NRT slowdown。"
     }
   ],
   "sources": {
@@ -28411,6 +28525,29 @@
       "bytes": 651468,
       "sha256": "90c75143f0879d55808e6b3a87bc7477216c65030c5cbc5ac11a5efe65718ea1",
       "license_evidence": "Exact publisher PDF physical page 1 explicit CC BY 4.0; F2–F5 own author charts, no separate third-party credits.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ecrts-2023-mlddr": {
+      "title": "Memory Latency Distribution-Driven Regulation for Temporal Isolation in MPSoCs",
+      "authors": [
+        "Ahsan Saeed",
+        "Denis Hoornaert",
+        "Dakshina Dasari",
+        "Dirk Ziegenbein",
+        "Daniel Mueller-Gritschneder",
+        "Ulf Schlichtmann",
+        "Andreas Gerstlauer",
+        "Renato Mancuso"
+      ],
+      "version": "ECRTS 2023, LIPIcs 262, article 4, exact 23-page publisher PDF",
+      "doi": "10.4230/LIPIcs.ECRTS.2023.4",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol262-ecrts2023/LIPIcs.ECRTS.2023.4/LIPIcs.ECRTS.2023.4.pdf",
+      "bytes": 1268185,
+      "sha256": "412fa7103fab636e7ad46e072f2551b29b8c68c182bbff0ed63e7e9e21276e55",
+      "license_evidence": "Exact publisher PDF physical page 1 explicit CC BY 4.0; F5–F7 and F9–F11 author charts, no separate third-party credits. F8 not reproduced due to malformed PDF color-space resource.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,

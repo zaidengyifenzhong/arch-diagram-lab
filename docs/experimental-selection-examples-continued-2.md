@@ -287,3 +287,9 @@
 | Adjacent LSTM F3：预测RMSE的log箱线图 | 预测误差应另画分布，明确样本单位、轴变换和箱须定义；系统指标单列，不能将模型误差下降等同应用性能提升。 | [Adjacent-LSTM F3](experimental-memory-placement.md#adjacent-lstm-f3) |
 | Adjacent LSTM F4：能耗模型与归一化分母核对 | 归一化能耗报告必须写明分母是按工作负载还是统一参考，明确单位和计算模型；使用读写计数支持机制解释时应核对比值方向。 | [Adjacent-LSTM F4](experimental-memory-placement.md#adjacent-lstm-f4) |
 | Adjacent LSTM F5：固定调度框架下替换策略的边际收益 | 消融机制应固定主框架，只换待比较策略并标明指标与参数；说明收益是相对值还是百分点，并避免跨图拼接未匹配条件。 | [Adjacent-LSTM F5](experimental-memory-placement.md#adjacent-lstm-f5) |
+| MLDD-Regulator F5：先验证建模假设，再检验调控收益 | 建模验证把计数与残差时间分两个面板，明确平均或最坏值、采样范围和计算公式。 | [MLDD-Regulator F5](experimental-memory-distributions.md#mldd-regulator-f5) |
+| MLDD-Regulator F6：同一应用访存延迟PMF的分布偏移 | 固定区间、概率归一化分母与时钟域后比较两分布；不等宽的末箱必须标注，不能从等宽柱面积推导密度。 | [MLDD-Regulator F6](experimental-memory-distributions.md#mldd-regulator-f6) |
+| MLDD-Regulator F7：改变分箱宽度，不等于硬件更快 | 直方图参数敏感性应另画，明确所改变的是bin size；跨图比较前统一区间与观测分母。 | [MLDD-Regulator F7](experimental-memory-distributions.md#mldd-regulator-f7) |
+| MLDD-Regulator F9：概率门限与程序实际执行时间的对照 | 将目标概率门限、模型曲线与经验分布并置，标出分母和样本数；不要把少量观测中的零违约解释为极低尾概率已充分测量。 | [MLDD-Regulator F9](experimental-memory-distributions.md#mldd-regulator-f9) |
+| MLDD-Regulator F10：从逐请求PMF转CDF的参考门限 | CDF图标记实测与参考，保持逐事务的定义与分箱一致；从PMF到CDF需明确累计方向及端点。 | [MLDD-Regulator F10](experimental-memory-distributions.md#mldd-regulator-f10) |
+| MLDD-Regulator F11：平均读访存延迟与NRT调控比例双轴 | 双轴线图明确每条线的指标、时间窗与观测场景，至少区分平均读延迟、墙钟运行时长和被暂停的间隔比例。 | [MLDD-Regulator F11](experimental-memory-distributions.md#mldd-regulator-f11) |

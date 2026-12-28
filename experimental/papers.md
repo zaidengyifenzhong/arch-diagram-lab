@@ -2,7 +2,7 @@
 
 [返回实验原图来源与署名](README.md) · [实验图鉴](../docs/experimental-figures.md)
 
-当前 201 篇论文。按论文标题进入完整原图及署名页。
+当前 202 篇论文。按论文标题进入完整原图及署名页。
 
 | 论文 | 原图数 |
 |---|---:|
@@ -207,3 +207,4 @@
 | [Parallelism-Aware High-Performance Cache Coherence with Tight Latency Bounds](credits-ecrts-2022-duepco.md) | 5 |
 | [Predictably and Efficiently Integrating COTS Cache Coherence in Real-Time Systems](credits-ecrts-2022-pcc.md) | 9 |
 | [Adjacent LSTM-Based Page Scheduling for Hybrid DRAM/NVM Memory Systems](credits-parma-ditam-2023-adjacent-lstm.md) | 4 |
+| [Memory Latency Distribution-Driven Regulation for Temporal Isolation in MPSoCs](credits-ecrts-2023-mlddr.md) | 6 |
