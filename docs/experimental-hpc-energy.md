@@ -804,3 +804,79 @@
 **数据 → 画法：** 重复实验保留序号、首轮状态、两方法差值与相同单位；必要时把冷/热阶段分区而不是把时间序列图当独立样本。 对读 [机制图](design-systems-continued-2.md#case-hepscore-energy)。
 
 </details>
+
+<a id="juqcs-50-f3"></a>
+## 原图卡：JUQCS-50 F3：自适应字节编码的每门耗时弱扩展
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![随36至50量子比特变化的计算时间与总时间双曲线，两次执行，顶部MPI进程与节点数、门操作数](../experimental/assets/arxiv-2026-juqcs50-F3.png)](../experimental/assets/arxiv-2026-juqcs50-F3.png)
+
+**F3，物理 p9，arXiv:2511.03359v3 (2026-05-20), exact 18-page preprint，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-juqcs50.md#juqcs-50-f3) · [原文](https://arxiv.org/pdf/2511.03359v3#page=9)。
+
+**先看图：** 量子比特增加时总时间近线性，是否意味着固定机器上的量子仿真复杂度已从指数变为线性？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.1–6.2、表A.6：量子比特每增加一位，状态向量元素翻倍，MPI规模相应翻倍（36 qubit 1 GPU至50 qubit 16384 GPU）。F3用自适应byte encoding，HBM3与LPDDR5存放向量，计算在GPU；纵轴不是全电路耗时而是每门。50 qubit一组339.96s/55≈6.18s/门，183.69s/55≈3.34s/门。两次数据分别独占机器与其他作业同运行；47 qubit起超过单个240节点Dragonfly组。计算时间包含作者指出的少量MPI相关开销；走势不能证明固定硬件上指数存储/计算复杂度消失。Hadamard基准的精度条件也不是任意量子电路的保证。
+
+**数据 → 画法：** 展示弱扩展时同时标注问题规模、资源规模与归一化工作量；分总耗时和计算时间并标共享负载条件，避免只给一条速度曲线。
+
+</details>
+
+<a id="juqcs-50-f4"></a>
+## 原图卡：JUQCS-50 F4：不使用LPDDR5的FP32存储弱扩展
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![36至47量子比特每门总耗时与计算耗时，顶部8至8192 MPI刻度及节点/门数](../experimental/assets/arxiv-2026-juqcs50-F4.png)](../experimental/assets/arxiv-2026-juqcs50-F4.png)
+
+**F4，物理 p10，arXiv:2511.03359v3 (2026-05-20), exact 18-page preprint，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-juqcs50.md#juqcs-50-f4) · [原文](https://arxiv.org/pdf/2511.03359v3#page=10)。
+
+**先看图：** F4的曲线比F3低很多，是否证明FP32本身在同样硬件资源下更快？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.2、表A.7：F4系数存FP32、算术用FP64、不用LPDDR5扩展；同一qubit数使用的GPU数是F3的8倍，且纵轴范围不同（F4约0.25–2s，F3约2.5–6s每门）。47 qubit表A.7为103.19s/52≈1.98s/门，最大16384 GPU；图顶部只标出部分MPI刻度。多变量同时变化，不能归因到单独精度/内存或发布成固定资源加速比。
+
+**数据 → 画法：** 并列不同配置的曲线时尽量统一坐标；若问题规模相同而资源、精度或内存配置不同，标出控制变量与设备总数，不能按曲线高度单因素排序。
+
+</details>
+
+<a id="juqcs-50-f5"></a>
+## 原图卡：JUQCS-50 F5：MPI有效带宽与节点间互连限制
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![每GPU MPI带宽随量子比特及MPI节点数变化，NVLink 300 GB/s和InfiniBand 50 GB/s水平参考](../experimental/assets/arxiv-2026-juqcs50-F5.png)](../experimental/assets/arxiv-2026-juqcs50-F5.png)
+
+**F5，物理 p11，arXiv:2511.03359v3 (2026-05-20), exact 18-page preprint，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-juqcs50.md#juqcs-50-f5) · [原文](https://arxiv.org/pdf/2511.03359v3#page=11)。
+
+**先看图：** 纵轴是整台超算的汇总吞吐吗？两个水平线是否与实测数据完全同单位、同端点？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.3及表A.6：MPI Data为每GPU收发数据量，除MPI时间得到有效带宽，包含缓冲编码/解码时间，不是总系统吞吐。50 qubit行2431 GiB/99.81 s≈24.36 GiB/s；图纵轴及两条互连参考线写GB/s，图注写GiB/s，保留其单位差异，不把理论额定与实测精确比值作为结论。38–40 qubit间陡降对应从节点内NVLink主导转向跨节点网络主导；F1宿主连接拓扑是解释参照，水平参考不是实测通信带宽。
+
+**数据 → 画法：** 把实际有效吞吐与接口规格参考线同时画出时注明测量端点、汇总范围、数据大小及二进制/十进制单位；画出拓扑转变但不要将曲线相交当作独立因果证明。
+
+</details>
+
+<a id="juqcs-50-f6"></a>
+## 原图卡：JUQCS-50 F6：固定40 qubit的强扩展并行效率
+
+**可直接看原图** · [返回选图索引](experimental-selection.md#choose-by-data)
+
+[![4至128节点，两条相对并行效率线，100%与50%水平参考](../experimental/assets/arxiv-2026-juqcs50-F6.png)](../experimental/assets/arxiv-2026-juqcs50-F6.png)
+
+**F6，物理 p11，arXiv:2511.03359v3 (2026-05-20), exact 18-page preprint，样本外预印本，未复现。** [署名与 CC BY 4.0](../experimental/credits-arxiv-2026-juqcs50.md#juqcs-50-f6) · [原文](https://arxiv.org/pdf/2511.03359v3#page=11)。
+
+**先看图：** 128节点的总效率约44%，是不是运行时间仍为4节点的44%？
+
+<details><summary>核对答案与选图建议</summary>
+
+§6.4、表A.9：固定N=40和同一45门操作电路，以4节点16 MPI为基准；128节点为32倍资源。图中相对效率可由表A.9核验：总166.90/(32×11.90)≈43.8%，计算115.75/(32×4.57)≈79.2%。总运行时间实际11.90/166.90≈7.1%，总体加速约14倍。图注称relative time，但图轴和数字对应资源归一化并行效率；该结果是宿主模拟器扩展，不是量子芯片并行效率。
+
+**数据 → 画法：** 强扩展固定工作负载，画速度或并行效率必须给基准资源和公式；分计算部分与端到端，可揭示网络竞争导致的扩展收益递减。
+
+</details>

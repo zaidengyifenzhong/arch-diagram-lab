@@ -2,7 +2,7 @@
 
 [返回实验原图来源与署名](README.md) · [实验图鉴](../docs/experimental-figures.md)
 
-当前 194 篇论文。按论文标题进入完整原图及署名页。
+当前 195 篇论文。按论文标题进入完整原图及署名页。
 
 | 论文 | 原图数 |
 |---|---:|
@@ -200,3 +200,4 @@
 | [Parendi: Thousand-Way Parallel RTL Simulation](credits-asplos-2025-parendi.md) | 13 |
 | [Cleaning up the Mess: Re-Evaluating the Real-System Modeling Accuracy of Ramulator 2.0](credits-ispass-2026-mess-reassessment.md) | 3 |
 | [Retention-Aware RISC-V ISA Extension and Memory Controller on FPGA for MLC NVM](credits-arxiv-2026-retention-axi.md) | 4 |
+| [Universal Quantum Computer Simulation of 50 Qubits on Europe’s First Exascale Supercomputer Harnessing Its Heterogeneous CPU-GPU Architecture](credits-arxiv-2026-juqcs50.md) | 4 |

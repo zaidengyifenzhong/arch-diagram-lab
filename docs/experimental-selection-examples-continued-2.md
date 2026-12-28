@@ -256,3 +256,7 @@
 | Retention-AXI F12：无额外延迟的SRAM握手波形 | 用相同信号顺序的baseline波形展示事务握手，标明模型配置、时钟和事件；实际芯片测量用独立表或图。 | [Retention-AXI F12](experimental-memory-arbitration.md#retention-axi-f12) |
 | Retention-AXI F13：五周期额外延迟的握手波形 | 用配置变化前后配对信号波形定位握手等待；程序级性能与模型周期、商业NVM实测分别报告，避免跨证据边界加总。 | [Retention-AXI F13](experimental-memory-arbitration.md#retention-axi-f13) |
 | Retention-AXI F14：位转置矩阵容量与FPGA LUT资源 | 离散结构尺寸的资源增长用有单位的绝对柱图，每柱标数量；报告设备总资源及百分比作为补充，避免仅画百分比掩盖结构代价。 | [Retention-AXI F14](experimental-memory-arbitration.md#retention-axi-f14) |
+| JUQCS-50 F3：自适应字节编码的每门耗时弱扩展 | 展示弱扩展时同时标注问题规模、资源规模与归一化工作量；分总耗时和计算时间并标共享负载条件，避免只给一条速度曲线。 | [JUQCS-50 F3](experimental-hpc-energy.md#juqcs-50-f3) |
+| JUQCS-50 F4：不使用LPDDR5的FP32存储弱扩展 | 并列不同配置的曲线时尽量统一坐标；若问题规模相同而资源、精度或内存配置不同，标出控制变量与设备总数，不能按曲线高度单因素排序。 | [JUQCS-50 F4](experimental-hpc-energy.md#juqcs-50-f4) |
+| JUQCS-50 F5：MPI有效带宽与节点间互连限制 | 把实际有效吞吐与接口规格参考线同时画出时注明测量端点、汇总范围、数据大小及二进制/十进制单位；画出拓扑转变但不要将曲线相交当作独立因果证明。 | [JUQCS-50 F5](experimental-hpc-energy.md#juqcs-50-f5) |
+| JUQCS-50 F6：固定40 qubit的强扩展并行效率 | 强扩展固定工作负载，画速度或并行效率必须给基准资源和公式；分计算部分与端到端，可揭示网络竞争导致的扩展收益递减。 | [JUQCS-50 F6](experimental-hpc-energy.md#juqcs-50-f6) |

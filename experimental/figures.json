@@ -23777,6 +23777,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§5.3/F14：矩阵8×8到64×64的LUT综合计数，图列依次8、16、24、32、40、48、52、64（图中52×52），横轴为类别；64×64是逻辑矩阵容量而非LUT数。最大10506 LUT对应F15报告可用303600 LUT的3.46%，32×32计1071约0.35%；这是FPGA综合资源，不是实测芯片面积/功耗/吞吐。增长不仅反映缓冲大小，还包含控制与路由复杂度；不能从这些点断言任意规模的渐进复杂度。"
+    },
+    {
+      "id": "arxiv-2026-juqcs50-f3",
+      "source_id": "arxiv-2026-juqcs50",
+      "figure": "F3",
+      "physical_page": 9,
+      "asset": "assets/arxiv-2026-juqcs50-F3.png",
+      "sha256": "667bc53a52008fcaf7609107cdd11b7e4d974e8e6cef4949d96a6b5472afe974",
+      "width": 1314,
+      "height": 870,
+      "crop_box_pdf_points": [
+        311,
+        149,
+        530,
+        294
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.1–6.2、表A.6：量子比特每增加一位，状态向量元素翻倍，MPI规模相应翻倍（36 qubit 1 GPU至50 qubit 16384 GPU）。F3用自适应byte encoding，HBM3与LPDDR5存放向量，计算在GPU；纵轴不是全电路耗时而是每门。50 qubit一组339.96s/55≈6.18s/门，183.69s/55≈3.34s/门。两次数据分别独占机器与其他作业同运行；47 qubit起超过单个240节点Dragonfly组。计算时间包含作者指出的少量MPI相关开销；走势不能证明固定硬件上指数存储/计算复杂度消失。Hadamard基准的精度条件也不是任意量子电路的保证。"
+    },
+    {
+      "id": "arxiv-2026-juqcs50-f4",
+      "source_id": "arxiv-2026-juqcs50",
+      "figure": "F4",
+      "physical_page": 10,
+      "asset": "assets/arxiv-2026-juqcs50-F4.png",
+      "sha256": "9f0869a53bc85dd19b9adf1b06e7f259d6443eab67b7701ac18a5a429b1d6d28",
+      "width": 1320,
+      "height": 888,
+      "crop_box_pdf_points": [
+        65,
+        204,
+        285,
+        352
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2、表A.7：F4系数存FP32、算术用FP64、不用LPDDR5扩展；同一qubit数使用的GPU数是F3的8倍，且纵轴范围不同（F4约0.25–2s，F3约2.5–6s每门）。47 qubit表A.7为103.19s/52≈1.98s/门，最大16384 GPU；图顶部只标出部分MPI刻度。多变量同时变化，不能归因到单独精度/内存或发布成固定资源加速比。"
+    },
+    {
+      "id": "arxiv-2026-juqcs50-f5",
+      "source_id": "arxiv-2026-juqcs50",
+      "figure": "F5",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-juqcs50-F5.png",
+      "sha256": "b31a585ff02581a0850d472a957f5da96066623953c7ddf53dad626cb3bc5250",
+      "width": 1320,
+      "height": 876,
+      "crop_box_pdf_points": [
+        65,
+        111,
+        285,
+        257
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.3及表A.6：MPI Data为每GPU收发数据量，除MPI时间得到有效带宽，包含缓冲编码/解码时间，不是总系统吞吐。50 qubit行2431 GiB/99.81 s≈24.36 GiB/s；图纵轴及两条互连参考线写GB/s，图注写GiB/s，保留其单位差异，不把理论额定与实测精确比值作为结论。38–40 qubit间陡降对应从节点内NVLink主导转向跨节点网络主导；F1宿主连接拓扑是解释参照，水平参考不是实测通信带宽。"
+    },
+    {
+      "id": "arxiv-2026-juqcs50-f6",
+      "source_id": "arxiv-2026-juqcs50",
+      "figure": "F6",
+      "physical_page": 11,
+      "asset": "assets/arxiv-2026-juqcs50-F6.png",
+      "sha256": "6925a756342058fef51824de830bfa785fda5250465b0ee0406adc2cd1bfd955",
+      "width": 1320,
+      "height": 888,
+      "crop_box_pdf_points": [
+        310,
+        358,
+        530,
+        506
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.4、表A.9：固定N=40和同一45门操作电路，以4节点16 MPI为基准；128节点为32倍资源。图中相对效率可由表A.9核验：总166.90/(32×11.90)≈43.8%，计算115.75/(32×4.57)≈79.2%。总运行时间实际11.90/166.90≈7.1%，总体加速约14倍。图注称relative time，但图轴和数字对应资源归一化并行效率；该结果是宿主模拟器扩展，不是量子芯片并行效率。"
     }
   ],
   "sources": {
@@ -27691,6 +27767,29 @@
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "arxiv_pdf",
       "license_evidence_url": "https://arxiv.org/abs/2608.06725v1",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "arxiv-2026-juqcs50": {
+      "title": "Universal Quantum Computer Simulation of 50 Qubits on Europe’s First Exascale Supercomputer Harnessing Its Heterogeneous CPU-GPU Architecture",
+      "authors": [
+        "Hans De Raedt",
+        "Jiri Kraus",
+        "Andreas Herten",
+        "Vrinda Mehta",
+        "Mathis Bode",
+        "Markus Hrywniak",
+        "Kristel Michielsen",
+        "Thomas Lippert"
+      ],
+      "version": "arXiv:2511.03359v3 (2026-05-20), exact 18-page preprint",
+      "doi": "10.48550/arXiv.2511.03359",
+      "url": "https://arxiv.org/pdf/2511.03359v3",
+      "bytes": 815449,
+      "sha256": "1f722d712cf93820a52af6eff781607867a1eba65a690f6fc1bb63d0387677a2",
+      "license_evidence": "Exact arXiv:2511.03359v3 abstract page explicitly CC BY 4.0; F3–F6 are author benchmark charts, no separate third-party figure credit or visible external logos. PDF contains no conflicting figure license. §4 distinguishes proprietary software implementation from paper license.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "arxiv_pdf",
+      "license_evidence_url": "https://arxiv.org/abs/2511.03359v3",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
