@@ -728,7 +728,11 @@
     "arxiv-2026-retention-axi-F3-75e110e6542aefd3",
     "arxiv-2026-retention-axi-F5-527e1e4333da3477",
     "arxiv-2026-retention-axi-F7-99a40d97a928531b",
-    "arxiv-2026-retention-axi-F8-037dffd7dd8edf42"
+    "arxiv-2026-retention-axi-F8-037dffd7dd8edf42",
+    "arxiv-2026-juqcs50-F1-f53a08b5befcd9f2",
+    "arxiv-2026-juqcs50-F2-8b786589f09ab093",
+    "arxiv-2026-juqcs50-F7-c215e72d588d9058",
+    "arxiv-2026-juqcs50-F8-2b31e1325c0b229f"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -767,9 +771,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 199,
-    "entries": 728,
-    "original_figure_entries": 725,
+    "papers": 200,
+    "entries": 732,
+    "original_figure_entries": 729,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -2183,6 +2187,16 @@
       "figure_numbers": [
         3,
         5,
+        7,
+        8
+      ]
+    },
+    {
+      "paper_id": "arxiv-2026-juqcs50",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        1,
+        2,
         7,
         8
       ]

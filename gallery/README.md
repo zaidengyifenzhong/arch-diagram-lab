@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**199篇 / 728个非实验图示条目（725个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**200篇 / 732个非实验图示条目（729个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -1047,3 +1047,8 @@ EDA工具与电路设计表示 · HW/SW协同设计的控制数据流图及跨�
 缓存、地址转换与DRAM系统 · 可选择数据保留时间的RISC-V/AXI存储控制器、缓存行状态与位级转置 · 4张
 
 [![nvRAM IP包围AXI converter和memory driver，五个AXI通道及FSM/Next State](assets/arxiv-2026-retention-axi-F3-75e110e6542aefd3.png)](papers/arxiv-2026-retention-axi.md#f3)
+
+## [JUQCS-50](papers/arxiv-2026-juqcs50.md)
+模拟器与仿真平台 · 基于CPU/GPU异构超算的全状态向量量子电路仿真 · 4张
+
+[![四个GH200超级芯片的CPU核、LPDDR5、GPU、HBM3、节点内互连与网络接口](assets/arxiv-2026-juqcs50-F1-f53a08b5befcd9f2.png)](papers/arxiv-2026-juqcs50.md#f1)
