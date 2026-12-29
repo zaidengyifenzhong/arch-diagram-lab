@@ -136,6 +136,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'ecrts-2023-mlddr': '缓存、地址转换与DRAM系统',
     'parma-ditam-2023-montm': 'CPU/GPU处理器与执行构件',
     'parma-ditam-2024-fpga-graph': '专用加速器与可重构/存内计算平台',
+    'parma-ditam-2024-zero-copy-vm': '操作系统、内存分配与硬件管理层',
     'arxiv-2026-decompresso': '专用加速器与可重构/存内计算平台',
     'arxiv-2026-amisim': '模拟器与仿真平台',
     'arxiv-2026-sbox': '内存保护与资源隔离构件',

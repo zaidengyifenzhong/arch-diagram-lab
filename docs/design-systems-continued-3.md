@@ -1079,3 +1079,56 @@ F1说明按顶点范围划分边块，F2展示单FPGA片上/片外和Host路径�
 **选图建议：** 从单卡硬件图切换到集群逻辑工作流时标出每个worker的资源映射规则、迭代和可选步骤；预测性设计与已部署实机分图。
 
 </details>
+
+<a id="case-zero-copy-vm"></a>
+## 237. ZeroCopy-VM：从迁移阶段到共享远端内存与逐页切换
+
+F1建立传统混合迁移的服务状态，F2落到物理借用/出借节点及软件接口，F4展开后台迁移中的页表状态与读写路径。F3因源PDF渲染错误仅链接。
+
+### F1：传统混合迁移的跨主机阶段与服务状态
+
+[![源与目标VMM的pre-copy、VM状态转移、post-copy及VM和服务状态](../gallery/assets/parma-ditam-2024-zero-copy-vm-F1-00f266bbc1d2bd15.png)](../gallery/papers/parma-ditam-2024-zero-copy-vm.md#f1)
+
+*样本外原图 · ZeroCopy-VM · 物理 p3 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2024-zero-copy-vm.md#f1) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf#page=3)*
+
+**先看图：** VM处于Running是否意味着服务无降级？图中的段宽能读秒数吗？
+
+<details><summary>核对答案与画法</summary>
+
+§2.1/F1：pre-copy源端继续跑但复制争用，服务brownout；VM state transfer先暂停再恢复，构成blackout；post-copy客户机在目标运行，但未迁移页缺失可能再造成brownout。不同阶段画为相对顺序，宽度没有实际时标。总迁移时长、源端释放延迟与客户机暂停不是同一指标。
+
+**选图建议：** 把服务状态和VM状态分为独立两行，并用跨主机箭头区分主动发送和按需请求；性能时长留给带单位的实测图。
+
+</details>
+
+### F2：ThymesisFlow物理节点与软件/硬件接口
+
+[![Borrower及Lender IBM IC922、OpenCAPI和AlphaData 9V3互连、NUMA与用户态映射接口](../gallery/assets/parma-ditam-2024-zero-copy-vm-F2-70973b1cf93a0a81.png)](../gallery/papers/parma-ditam-2024-zero-copy-vm.md#f2)
+
+*样本外原图 · ZeroCopy-VM · 物理 p5 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2024-zero-copy-vm.md#f2) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf#page=5)*
+
+**先看图：** 100Gb/sec是否是测得的VM迁移速率？NUMA16是不是目标CPU本地内存？
+
+<details><summary>核对答案与画法</summary>
+
+§3/F2：两台POWER9服务器分别连接OpenCAPI FPGA，图示100Gb/s铜缆为互连标称，非实际迁移吞吐。借用方可将远端内存暴露为额外无CPU NUMA节点或mmap字符设备；论文共享模式实际用memory-mapped file，不代表图上所有接口同时使用。紫红内存表示可共享资源，逻辑peer-to-peer不同于独立内存池。未部署CXL。
+
+**选图建议：** 并列两个节点画硬件边界和软件可见接口，明确借用方向、介质与标称带宽；实机可选接口和当前启用项用文字区分。
+
+</details>
+
+### F4：迁移中的页表状态与三步后台复制
+
+[![远端与本地内存、host page table中三类页面、guest应用访问及复制/映射箭头](../gallery/assets/parma-ditam-2024-zero-copy-vm-F4-afcf0ef6e814d9ee.png)](../gallery/papers/parma-ditam-2024-zero-copy-vm.md#f4)
+
+*样本外原图 · ZeroCopy-VM · 物理 p7 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2024-zero-copy-vm.md#f4) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf#page=7)*
+
+**先看图：** 未迁移页都必须由网络页错误取回吗？zero-copy完成后还可能有远端页吗？
+
+<details><summary>核对答案与画法</summary>
+
+§4.1–4.3/F4：待迁移页可经ThymesisFlow直接字节寻址，迁移中的页先write-protect，写访问出现EAGAIN等待重试；后台线程复制到本地后重映射并恢复写权限。绿色为已迁移本地访问、橙为远端、黄色为迁移中失败/重试、紫为页复制、虚线页表操作。CPU寄存器与设备状态仍由QEMU网络传输；启用后台post-copy最终全本地，cpu-only模式则全部留远端。零拷贝是免pre-copy、立即可访问的迁移范式，不等于所有数据从不移动。
+
+**选图建议：** 机制图把页面状态、应用访问与后台数据移动用不同颜色和箭头区分，并保留实际写保护重试这一异常路径。
+
+</details>

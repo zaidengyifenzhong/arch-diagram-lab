@@ -17686,6 +17686,78 @@
       "alt_text": "Graph输入、Split Input、Map workers、Reduce workers及迭代反馈",
       "source_note": "§2.1/F3：预处理边块分组→Map执行图算法局部结果→Reduce聚合，可选，PageRank重复Map与Reduce直到收敛。设想每张FPGA映射为一个Hadoop实例（同一物理节点可有多个）；但§3明确在分布式模型中accelerator仅服务mapper，Reduce聚合，并且未访问实际Hadoop集群，性能用Eq.1预测。图上CPU/FPGA文字和交叉箭头不证明Reducer已在FPGA运行，也不表示具体物理网络拓扑或每条边有固定延迟。",
       "paper_notice": "出版PDF物理p1明确CC BY 4.0，©六位作者。F1为样例，F2/F3图注明确引用同作者[19]（Amin Sahebi, Marco Barbone, Marco Procaccini, Wayne Luk, Georgi Gaydadjiev, Roberto Giorgi. Distributed large-scale graph processing on FPGAs. Journal of Big Data 10, 95 (2023). DOI: https://doi.org/10.1186/s40537-023-00756-x. CC BY 4.0 rights and permissions: https://link.springer.com/article/10.1186/s40537-023-00756-x.）；此前出版文章也明确CC BY 4.0。本图库只裁切当前版本图号与物理页，不猜测原文章图号，不把两个版本当不同系统。§3–4单FPGA Alveo U250/Vitis 2022.2实机，分布式无Hadoop集群可用、为数学模型估计。"
+    },
+    {
+      "id": "parma-ditam-2024-zero-copy-vm-F1-00f266bbc1d2bd15",
+      "asset": "assets/parma-ditam-2024-zero-copy-vm-F1-00f266bbc1d2bd15.png",
+      "paper_id": "parma-ditam-2024-zero-copy-vm",
+      "paper_short": "ZeroCopy-VM",
+      "paper_title": "Zero-Copy, Minimal-Blackout Virtual Machine Migrations Using Disaggregated Shared Memory",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "传统混合迁移的跨主机阶段与服务状态",
+      "category": "非实验图",
+      "pdf_page": 3,
+      "width": 1890,
+      "height": 1032,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf#page=3",
+      "source_version": "PARMA-DITAM 2024, OASIcs 116, article 3, exact 13-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Andreas Grapentin、Felix Eberhardt、Tobias Zagorni、Andreas Polze、Michele Gazzetti、Christian Pinto. Zero-Copy, Minimal-Blackout Virtual Machine Migrations Using Disaggregated Shared Memory. PARMA-DITAM 2024, OASIcs 116, article 3, exact 13-page publisher PDF. DOI: https://doi.org/10.4230/OASIcs.PARMA-DITAM.2024.3. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf#page=1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "源与目标VMM的pre-copy、VM状态转移、post-copy及VM和服务状态",
+      "source_note": "§2.1/F1：pre-copy源端继续跑但复制争用，服务brownout；VM state transfer先暂停再恢复，构成blackout；post-copy客户机在目标运行，但未迁移页缺失可能再造成brownout。不同阶段画为相对顺序，宽度没有实际时标。总迁移时长、源端释放延迟与客户机暂停不是同一指标。",
+      "paper_notice": "出版PDF物理p1明确CC BY 4.0，©六位作者。F1/F2/F4图内和图注未见单独第三方署名。F3精确版本物理p6解析时报缺损色彩空间资源，保留[原文链接](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf#page=6)，不补画、不收录。实机为IBM IC922 POWER9与OpenCAPI连接AlphaData 9V3 FPGA，非CXL硬件；§3仅讨论迁移机制未来也可适配CXL。"
+    },
+    {
+      "id": "parma-ditam-2024-zero-copy-vm-F2-70973b1cf93a0a81",
+      "asset": "assets/parma-ditam-2024-zero-copy-vm-F2-70973b1cf93a0a81.png",
+      "paper_id": "parma-ditam-2024-zero-copy-vm",
+      "paper_short": "ZeroCopy-VM",
+      "paper_title": "Zero-Copy, Minimal-Blackout Virtual Machine Migrations Using Disaggregated Shared Memory",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "ThymesisFlow物理节点与软件/硬件接口",
+      "category": "非实验图",
+      "pdf_page": 5,
+      "width": 1974,
+      "height": 732,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf#page=5",
+      "source_version": "PARMA-DITAM 2024, OASIcs 116, article 3, exact 13-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Andreas Grapentin、Felix Eberhardt、Tobias Zagorni、Andreas Polze、Michele Gazzetti、Christian Pinto. Zero-Copy, Minimal-Blackout Virtual Machine Migrations Using Disaggregated Shared Memory. PARMA-DITAM 2024, OASIcs 116, article 3, exact 13-page publisher PDF. DOI: https://doi.org/10.4230/OASIcs.PARMA-DITAM.2024.3. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf#page=1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Borrower及Lender IBM IC922、OpenCAPI和AlphaData 9V3互连、NUMA与用户态映射接口",
+      "source_note": "§3/F2：两台POWER9服务器分别连接OpenCAPI FPGA，图示100Gb/s铜缆为互连标称，非实际迁移吞吐。借用方可将远端内存暴露为额外无CPU NUMA节点或mmap字符设备；论文共享模式实际用memory-mapped file，不代表图上所有接口同时使用。紫红内存表示可共享资源，逻辑peer-to-peer不同于独立内存池。未部署CXL。",
+      "paper_notice": "出版PDF物理p1明确CC BY 4.0，©六位作者。F1/F2/F4图内和图注未见单独第三方署名。F3精确版本物理p6解析时报缺损色彩空间资源，保留[原文链接](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf#page=6)，不补画、不收录。实机为IBM IC922 POWER9与OpenCAPI连接AlphaData 9V3 FPGA，非CXL硬件；§3仅讨论迁移机制未来也可适配CXL。"
+    },
+    {
+      "id": "parma-ditam-2024-zero-copy-vm-F4-afcf0ef6e814d9ee",
+      "asset": "assets/parma-ditam-2024-zero-copy-vm-F4-afcf0ef6e814d9ee.png",
+      "paper_id": "parma-ditam-2024-zero-copy-vm",
+      "paper_short": "ZeroCopy-VM",
+      "paper_title": "Zero-Copy, Minimal-Blackout Virtual Machine Migrations Using Disaggregated Shared Memory",
+      "figure_number": 4,
+      "figure_title": "图 4",
+      "figure_type": "迁移中的页表状态与三步后台复制",
+      "category": "非实验图",
+      "pdf_page": 7,
+      "width": 1974,
+      "height": 1086,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf#page=7",
+      "source_version": "PARMA-DITAM 2024, OASIcs 116, article 3, exact 13-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Andreas Grapentin、Felix Eberhardt、Tobias Zagorni、Andreas Polze、Michele Gazzetti、Christian Pinto. Zero-Copy, Minimal-Blackout Virtual Machine Migrations Using Disaggregated Shared Memory. PARMA-DITAM 2024, OASIcs 116, article 3, exact 13-page publisher PDF. DOI: https://doi.org/10.4230/OASIcs.PARMA-DITAM.2024.3. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf#page=1. Complete Figure 4 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "远端与本地内存、host page table中三类页面、guest应用访问及复制/映射箭头",
+      "source_note": "§4.1–4.3/F4：待迁移页可经ThymesisFlow直接字节寻址，迁移中的页先write-protect，写访问出现EAGAIN等待重试；后台线程复制到本地后重映射并恢复写权限。绿色为已迁移本地访问、橙为远端、黄色为迁移中失败/重试、紫为页复制、虚线页表操作。CPU寄存器与设备状态仍由QEMU网络传输；启用后台post-copy最终全本地，cpu-only模式则全部留远端。零拷贝是免pre-copy、立即可访问的迁移范式，不等于所有数据从不移动。",
+      "paper_notice": "出版PDF物理p1明确CC BY 4.0，©六位作者。F1/F2/F4图内和图注未见单独第三方署名。F3精确版本物理p6解析时报缺损色彩空间资源，保留[原文链接](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf#page=6)，不补画、不收录。实机为IBM IC922 POWER9与OpenCAPI连接AlphaData 9V3 FPGA，非CXL硬件；§3仅讨论迁移机制未来也可适配CXL。"
     }
   ],
   "paper_objects": [
@@ -18738,6 +18810,11 @@
       "paper_id": "parma-ditam-2024-fpga-graph",
       "object_group": "专用加速器与可重构/存内计算平台",
       "specific_object": "GridGraph划分、单FPGA图处理与Hadoop集群抽象"
+    },
+    {
+      "paper_id": "parma-ditam-2024-zero-copy-vm",
+      "object_group": "操作系统、内存分配与硬件管理层",
+      "specific_object": "虚拟机迁移、远端字节寻址共享内存与页表切换"
     }
   ],
   "reading_guides": [
@@ -26181,7 +26258,38 @@
           "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.6/OASIcs.PARMA-DITAM.2024.6.pdf#page=6"
         }
       ]
+    },
+    {
+      "paper_id": "parma-ditam-2024-zero-copy-vm",
+      "primary_object": "操作系统、内存分配与硬件管理层",
+      "specific_object": "虚拟机迁移、远端字节寻址共享内存与页表切换",
+      "conditional_design_advice": "画虚拟机迁移应先区分服务降级、暂停和源端资源释放，再声明远端内存是字节寻址还是按页缺失请求。硬件借用拓扑、虚拟地址视图、页表状态分别画，勿把零拷贝解释为不再传输内存。",
+      "this_paper_figure_sequence": "F1传统混合迁移 → F2物理共享内存 → F3页表地址映射（仅链接） → F4后台逐页迁移 → F5/F6客户机性能 → F7宿主机迁移开销。",
+      "source_ambiguity_or_scope": "出版PDF物理p1明确CC BY 4.0，©六位作者。F1/F2/F4图内和图注未见单独第三方署名。F3精确版本物理p6解析时报缺损色彩空间资源，保留[原文链接](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf#page=6)，不补画、不收录。实机为IBM IC922 POWER9与OpenCAPI连接AlphaData 9V3 FPGA，非CXL硬件；§3仅讨论迁移机制未来也可适配CXL。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            3
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf#page=3"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            5
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf#page=5"
+        },
+        {
+          "figure_id": "F4",
+          "pdf_pages": [
+            7
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf#page=7"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录210篇论文的763个非实验图示条目（760个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa、LAMINA、BWMA、GRROF、DUEPCO、PCC、Adjacent LSTM、MLDD-Regulator、MonTM、FPGA-Graph 共164篇／531条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录211篇论文的766个非实验图示条目（763个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa、LAMINA、BWMA、GRROF、DUEPCO、PCC、Adjacent LSTM、MLDD-Regulator、MonTM、FPGA-Graph、ZeroCopy-VM 共165篇／534条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }
