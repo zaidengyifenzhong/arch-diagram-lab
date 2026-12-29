@@ -2,7 +2,7 @@
 
 [返回实验原图来源与署名](README.md) · [实验图鉴](../docs/experimental-figures.md)
 
-当前 207 篇论文。按论文标题进入完整原图及署名页。
+当前 208 篇论文。按论文标题进入完整原图及署名页。
 
 | 论文 | 原图数 |
 |---|---:|
@@ -213,3 +213,4 @@
 | [Zero-Copy, Minimal-Blackout Virtual Machine Migrations Using Disaggregated Shared Memory](credits-parma-ditam-2024-zero-copy-vm.md) | 3 |
 | [Analysis of GPU Memory Allocation Characteristics](credits-parma-ditam-2025-gpu-memalloc.md) | 2 |
 | [Custom Floating-Point Computations for the Optimization of ODE Solvers on FPGA](credits-parma-ditam-2025-truefloat-ode.md) | 2 |
+| [Towards Studying the Effect of Compiler Optimizations and Software Randomization on GPU Reliability](credits-parma-ditam-2025-gpu-reliability.md) | 4 |

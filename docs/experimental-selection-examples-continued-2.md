@@ -306,3 +306,7 @@
 | GPU-MemAlloc F4：Memcpy不可比项与kernel执行时间 | 用NA或空白配图注明非适用/未纳入，避免假零。按指标二维分组或分面，配基准时间和实际数据移动机制；不把API时延当kernel时延。 | [GPU-MemAlloc F4](experimental-gpu-memalloc.md#gpu-memalloc-f4) |
 | TrueFloat-ODE F2：正确输出与低精度失真轨迹 | 定性轨迹图用同坐标比例和单位，配时间对齐误差指标及失败判据；不把视觉相似当全域精度证明。 | [TrueFloat-ODE F2](experimental-hls-precision.md#truefloat-ode-f2) |
 | TrueFloat-ODE F4：六面板对比定制精度的周期、计算延迟及资源 | 同一配置轴多面板分别展示周期、频率折算延迟和资源；列实际格式与精度筛选条件，不把离散配置按连续参数解释。 | [TrueFloat-ODE F4](experimental-hls-precision.md#truefloat-ode-f4) |
+| TASA-GPU F1：BFS故障注入结果构成 | 互斥且穷尽的结果用100%堆叠，同组并列基线与处理，标分母、样本数及跨种子区间；绝对故障数另列。 | [TASA-GPU F1](experimental-gpu-reliability.md#tasa-gpu-f1) |
+| TASA-GPU F2：GEMM故障结果构成 | 跨任务画相同100%尺度与一致类别颜色，若要讨论可靠性还需独立的时间/工作量指标。 | [TASA-GPU F2](experimental-gpu-reliability.md#tasa-gpu-f2) |
+| TASA-GPU F3：BFS离散编译配置MWBF点图 | 分类点图避免柱从非零轴造成的长度错觉；同图加区间和明确量纲、定义，保持离散选项不连成连续趋势线。 | [TASA-GPU F3](experimental-gpu-reliability.md#tasa-gpu-f3) |
+| TASA-GPU F4：GEMM离散MWBF点图 | 成对点可显示小差异，若跨工作负载拼图则统一刻度；报告种子数、区间和反例，避免只展示最好配置。 | [TASA-GPU F4](experimental-gpu-reliability.md#tasa-gpu-f4) |

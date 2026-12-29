@@ -44,7 +44,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 
 | 研究对象 | 固定样本：篇／图 | 样本外：篇／图 | 第一张真实图卡 |
 |---|---|---|---|
-| [编译器、语言与中间表示](#experimental-object-编译器、语言与中间表示) | 7／41 | 2／9 | Assassyn: A Unified Abstraction for Architectural Simulation and Implementation · [F17](../docs/experimental-cost.md#assassyn-f17) |
+| [编译器、语言与中间表示](#experimental-object-编译器、语言与中间表示) | 7／41 | 3／13 | Assassyn: A Unified Abstraction for Architectural Simulation and Implementation · [F17](../docs/experimental-cost.md#assassyn-f17) |
 | [运行时与调度系统](#experimental-object-运行时与调度系统) | 3／22 | 10／45 | Fix: externalizing network I/O in serverless computing · [F7](../docs/experimental-cost.md#fix-f7) |
 | [模拟器与仿真平台](#experimental-object-模拟器与仿真平台) | 5／55 | 37／196 | Accelerating the Simulation of Parallel Workloads using Loop-Bounded Checkpoints · [F5](../docs/experimental-validation.md#looppoint-f5) |
 | [RTL验证、生成与修复工具](#experimental-object-rtl验证、生成与修复工具) | 2／5 | 5／11 | vCXLGen: Automated Synthesis and Verification of CXL Bridges for Heterogeneous Architectures · [F13](../docs/experimental-components.md#vcxlgen-f13) |
@@ -126,6 +126,7 @@ GitHub 原生 Markdown 导航，无需运行 HTML。由 `python -m scripts.build
 |---|---|---|
 | **Assassyn: A Unified Abstraction for Architectural Simulation and Implementation**<br>唯一 ID：`isca-2025-assassyn`<br>16-page ISCA 2025 author Git proceedings manuscript | [F17](../docs/experimental-cost.md#assassyn-f17) · [F16](../docs/experimental-cost.md#assassyn-f16) · [F11](../docs/experimental-cost.md#assassyn-f11) · [F15](../docs/experimental-validation.md#assassyn-f15) · [F13](../docs/experimental-cost.md#assassyn-f13) · [F12](../docs/experimental-cost.md#assassyn-f12) | [F1](../gallery/papers/isca-2025-assassyn.md#f1) · [F2](../gallery/papers/isca-2025-assassyn.md#f2) · [F3](../gallery/papers/isca-2025-assassyn.md#f3) · [F4](../gallery/papers/isca-2025-assassyn.md#f4) · [F5](../gallery/papers/isca-2025-assassyn.md#f5) · [F7](../gallery/papers/isca-2025-assassyn.md#f7) · [F8](../gallery/papers/isca-2025-assassyn.md#f8) · [F9](../gallery/papers/isca-2025-assassyn.md#f9) · [F10](../gallery/papers/isca-2025-assassyn.md#f10) |
 | **Finding Reusable Instructions via E-Graph Anti-Unification**<br>唯一 ID：`asplos-2026-isamore`<br>15-page ASPLOS 2026 author-repository proceedings PDF, fixed commit 5f51b1d432a61d8be01eac0e29445881d80395e2 | [F10](../docs/experimental-cost.md#isamore-f10) · [F11](../docs/experimental-components.md#isamore-f11) · [F12](../docs/experimental-cost.md#isamore-f12) | [F1](../gallery/papers/asplos-2026-isamore.md#f1) · [F3](../gallery/papers/asplos-2026-isamore.md#f3) · [F4](../gallery/papers/asplos-2026-isamore.md#f4) · [F6](../gallery/papers/asplos-2026-isamore.md#f6) · [F8](../gallery/papers/asplos-2026-isamore.md#f8) · [F9](../gallery/papers/asplos-2026-isamore.md#f9) · [F13](../gallery/papers/asplos-2026-isamore.md#f13) |
+| **Towards Studying the Effect of Compiler Optimizations and Software Randomization on GPU Reliability**<br>唯一 ID：`parma-ditam-2025-gpu-reliability`<br>PARMA-DITAM 2025 | [F1](../docs/experimental-gpu-reliability.md#tasa-gpu-f1) · [F2](../docs/experimental-gpu-reliability.md#tasa-gpu-f2) · [F3](../docs/experimental-gpu-reliability.md#tasa-gpu-f3) · [F4](../docs/experimental-gpu-reliability.md#tasa-gpu-f4) | 未收录同版机制原图 |
 
 <a id="object-运行时与调度系统"></a>
 

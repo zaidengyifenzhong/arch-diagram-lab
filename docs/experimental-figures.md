@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [设计图鉴](design-figures.md) · [按论文与研究对象找图](../catalog/by-object.md#experimental-by-object) · [来源与署名](../experimental/README.md)
 
-当前展示 **1298 张实验原图（207 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
+当前展示 **1302 张实验原图（208 篇论文）**，另保留 **7 类原文链接练习**。实验、非实验与固定样本覆盖分别统计；仅链接不计原图。各分册保留完整图、设置、读法和署名入口。
 
 ## 先看图，再选数据问题
 
@@ -59,6 +59,7 @@
 - [虚拟机迁移：客户机性能与宿主机开销](experimental-vm-migration.md)：3 张完整原图。
 - [GPU内存分配：API、kernel与数据移动](experimental-gpu-memalloc.md)：2 张完整原图。
 - [HLS定制精度：数值正确性与综合QoR](experimental-hls-precision.md)：2 张完整原图。
+- [GPU编译与可靠性：结果比例及离散点](experimental-gpu-reliability.md)：4 张完整原图。
 - [GPU调度、资源分配与闭环控制](experimental-gpu-scheduling.md)：5 张完整原图。
 - [仿真器事件计数、时间分箱与性能诊断](experimental-simulator-profiling.md)：10 张完整原图。
 - [FPGA部分重配置与运行时调度](experimental-fpga-orchestration.md)：2 张完整原图。

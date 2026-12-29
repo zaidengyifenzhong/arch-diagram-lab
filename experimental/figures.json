@@ -24727,6 +24727,82 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.1–4.2/Table1/F4：0绿色双精度64位，1–6紫色不同格式（2指数7/尾数22位，3/4对子函数另设格式，5/6改变舍入与subnormal）。横轴是离散配置编号，不是单一位宽扫描。a RTL仿真周期，b post-P&R达到频率推导延迟；所有配置达到5ns请求，4约400万周期高于0约375万，b非常接近（正文称4慢于基线，图无精确标注，不量化差）。DSP由约126降至约18–19，约85%减少仅指DSP数量，其他资源各自单位，不能加总或推出芯片功耗。配置5/6相对2/3同时改变舍入和subnormal，不能隔离单因素。作者称生成硬件约7倍慢于软件执行、未利用并行性，并未展示板上端到端速度。"
+    },
+    {
+      "id": "parma-ditam-2025-gpu-reliability-f1",
+      "source_id": "parma-ditam-2025-gpu-reliability",
+      "figure": "F1",
+      "physical_page": 7,
+      "asset": "assets/parma-ditam-2025-gpu-reliability-F1.png",
+      "sha256": "272c8136fabfde4b396cf63be0e071b7b999152d04902cd34718c36a13db2788",
+      "width": 1530,
+      "height": 918,
+      "crop_box_pdf_points": [
+        161,
+        99,
+        416,
+        252
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§3/F1：每组左实色普通代码、右斜线TASA；红SDC、蓝DUE、绿masked，纵轴errors(%)且每柱总和100%。图是给定注入结果的构成而非每秒真实故障率或故障数。§3.6普通代码1000次迭代，TASA为100个随机化版本、各100次迭代；聚合层级不同，未定量给出每柱误差条和随机种子间差异。BFS的DUE占比较GEMM F2大，内存密集解释是作者推测而非控制其他因素的因果证明。"
+    },
+    {
+      "id": "parma-ditam-2025-gpu-reliability-f2",
+      "source_id": "parma-ditam-2025-gpu-reliability",
+      "figure": "F2",
+      "physical_page": 7,
+      "asset": "assets/parma-ditam-2025-gpu-reliability-F2.png",
+      "sha256": "381a7a756c6f98cfd4d80981c25dc73d3b8ba9c2e92bba843cc55a831015a2a8",
+      "width": 1530,
+      "height": 924,
+      "crop_box_pdf_points": [
+        161,
+        299,
+        416,
+        453
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4/F2：GEMM的SDC为主、DUE占比少，与F1 BFS构成不同；比较的是注入结果比例，不含运行时间/有效工作量分母。F1/F2均0–100%且图例一致，便于跨工作负载比较；但不能从SDC比例直接推出MWBF或实际GPU运行故障概率。§5称部分随机化结果可能将masked转成DUE，属于可能解释，未测量单故障转换路径。"
+    },
+    {
+      "id": "parma-ditam-2025-gpu-reliability-f3",
+      "source_id": "parma-ditam-2025-gpu-reliability",
+      "figure": "F3",
+      "physical_page": 8,
+      "asset": "assets/parma-ditam-2025-gpu-reliability-F3.png",
+      "sha256": "f8a13705a0cb5cfd24b97979d4916bf755a785418189cb7136f6b8aed6c61360",
+      "width": 1530,
+      "height": 996,
+      "crop_box_pdf_points": [
+        178,
+        99,
+        433,
+        265
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4/F3：横轴-O0/-O1/-O3/-use_fast_math是离散标签，不是等距数值；纵轴MWBF(s)，局部范围约4.1–4.9，紫色base、蓝色tasa。BFS普通-O0最高，TASA-O3最高，两系列排序不同；-O0随机化值反而较低。摘要称Mean Waiting Before Failure，§1/结论称Mean Work Between Failures，图轴标秒，正文未展开计算公式，因此按原图报告而非推定独立工作量或实测故障间隔；无区间，不能声称统计显著。"
+    },
+    {
+      "id": "parma-ditam-2025-gpu-reliability-f4",
+      "source_id": "parma-ditam-2025-gpu-reliability",
+      "figure": "F4",
+      "physical_page": 8,
+      "asset": "assets/parma-ditam-2025-gpu-reliability-F4.png",
+      "sha256": "2e10410803235aa022c1547d9eec1e9f4886f30b87cfc84e526b88965c3f0b96",
+      "width": 1530,
+      "height": 990,
+      "crop_box_pdf_points": [
+        178,
+        322,
+        433,
+        487
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4–7/F4：GEMM两组-O3均最高；-O1和-use_fast_math中TASA点略低于base，不能概括为所有配置都改善。F4纵轴约3.55–4.5秒，与F3截断范围不同；只在同一任务下读点差或核对原值，不能比较跨面板像素距离。与F2同源但指标不同，无从单凭比例图定量推到MWBF。作者明确只有100个随机种子、较少工作负载和编译选项，结果初步。"
     }
   ],
   "sources": {
@@ -28894,6 +28970,24 @@
       "bytes": 1037410,
       "sha256": "0ea6c3fabf2c4f3b7e701b6fcac5addf1b8e98153e67c84f61de0eddf3c5a9b7",
       "license_evidence": "Exact publisher PDF physical page 1 CC BY 4.0, F2/F4 original paper result plots with no separate third-party credits.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "parma-ditam-2025-gpu-reliability": {
+      "title": "Towards Studying the Effect of Compiler Optimizations and Software Randomization on GPU Reliability",
+      "authors": [
+        "Pau López Castillón",
+        "Xavier Caricchio Hernández",
+        "Leonidas Kosmidis"
+      ],
+      "version": "PARMA-DITAM 2025",
+      "doi": "10.4230/OASIcs.PARMA-DITAM.2025.4",
+      "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.4/OASIcs.PARMA-DITAM.2025.4.pdf",
+      "bytes": 525315,
+      "sha256": "7c012aba8626f5320be4840e0bcbe38bbd962f70e46c7c59401dc64c5834fbbf",
+      "license_evidence": "Exact publisher PDF physical page 1 CC BY 4.0; F1–F4 newly collected results in this study, not figures copied from ref. 10; no separate third-party figure credits.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,
