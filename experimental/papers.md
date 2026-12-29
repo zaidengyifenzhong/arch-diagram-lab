@@ -2,7 +2,7 @@
 
 [返回实验原图来源与署名](README.md) · [实验图鉴](../docs/experimental-figures.md)
 
-当前 205 篇论文。按论文标题进入完整原图及署名页。
+当前 206 篇论文。按论文标题进入完整原图及署名页。
 
 | 论文 | 原图数 |
 |---|---:|
@@ -211,3 +211,4 @@
 | [MonTM: Monitoring-Based Thermal Management for Mixed-Criticality Systems](credits-parma-ditam-2023-montm.md) | 3 |
 | [Accelerating Large-Scale Graph Processing with FPGAs: Lesson Learned and Future Directions](credits-parma-ditam-2024-fpga-graph.md) | 3 |
 | [Zero-Copy, Minimal-Blackout Virtual Machine Migrations Using Disaggregated Shared Memory](credits-parma-ditam-2024-zero-copy-vm.md) | 3 |
+| [Analysis of GPU Memory Allocation Characteristics](credits-parma-ditam-2025-gpu-memalloc.md) | 2 |

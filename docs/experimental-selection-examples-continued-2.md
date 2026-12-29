@@ -302,3 +302,5 @@
 | ZeroCopy-VM F5：不同纵轴的客户机访存延迟与已转移内存 | 对跨数量级的时间序列使用相同轴或显眼注明各自刻度，第二变量必须有独立单位；不要把超100%的累计传输误作容量。 | [ZeroCopy-VM F5](experimental-vm-migration.md#zerocopy-vm-f5) |
 | ZeroCopy-VM F6：写密集负载的相对性能随阶段变化 | 性能随阶段变化用时间序列，对照图保留暂停和完成标志，写明归一化基准和负载；不要把不同负载的时间轴合并。 | [ZeroCopy-VM F6](experimental-vm-migration.md#zerocopy-vm-f6) |
 | ZeroCopy-VM F7：多种迁移策略的总时长和累计数据量 | 按策略和负载速率画成组两面板，明确不同完成条件及截断/失败，时间与字节分开。 | [ZeroCopy-VM F7](experimental-vm-migration.md#zerocopy-vm-f7) |
+| GPU-MemAlloc F3：三维柱图中不同API自己的时间分母 | 三维柱图是可改进实例：把指标分面、共享分配方法类别轴，标每个基准实际秒数和误差；避免深度透视遮挡标签，别用堆叠表达异分母。 | [GPU-MemAlloc F3](experimental-gpu-memalloc.md#gpu-memalloc-f3) |
+| GPU-MemAlloc F4：Memcpy不可比项与kernel执行时间 | 用NA或空白配图注明非适用/未纳入，避免假零。按指标二维分组或分面，配基准时间和实际数据移动机制；不把API时延当kernel时延。 | [GPU-MemAlloc F4](experimental-gpu-memalloc.md#gpu-memalloc-f4) |

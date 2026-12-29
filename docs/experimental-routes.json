@@ -1380,6 +1380,8 @@
   "zerocopy-vm-f5": "docs/experimental-vm-migration.md#zerocopy-vm-f5",
   "zerocopy-vm-f6": "docs/experimental-vm-migration.md#zerocopy-vm-f6",
   "zerocopy-vm-f7": "docs/experimental-vm-migration.md#zerocopy-vm-f7",
+  "gpu-memalloc-f3": "docs/experimental-gpu-memalloc.md#gpu-memalloc-f3",
+  "gpu-memalloc-f4": "docs/experimental-gpu-memalloc.md#gpu-memalloc-f4",
   "dysm-f1": "docs/experimental-gpu-scheduling.md#dysm-f1",
   "dysm-f3": "docs/experimental-gpu-scheduling.md#dysm-f3",
   "dysm-f4": "docs/experimental-gpu-scheduling.md#dysm-f4",

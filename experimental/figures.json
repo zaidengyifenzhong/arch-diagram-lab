@@ -24651,6 +24651,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§4.3/5.5/F7：五类策略，颜色为不同dirtying rate（128 MiB/s至16 GiB/s）。cpu-only停止在全部内存仍远端可读的条件，低迁移时长不是全量内存本地化；disaggregated继续后台复制，累计数据随应用远端访问略增。高脏页率pure pre-copy可能无法满足终止条件，作者明确截去部分极端值，50秒/50000MiB贴顶不等于真实值。总迁移时长与F5/F6的客户机降级不同，底层网络与原型互连吞吐也不同，不能将整组机制差归因于共享内存单一因素。"
+    },
+    {
+      "id": "parma-ditam-2025-gpu-memalloc-f3",
+      "source_id": "parma-ditam-2025-gpu-memalloc",
+      "figure": "F3",
+      "physical_page": 11,
+      "asset": "assets/parma-ditam-2025-gpu-memalloc-F3.png",
+      "sha256": "d1910f68973bede900879ce41851e047891941fbf3d0c49bab05a8a3c4f40fa0",
+      "width": 1098,
+      "height": 888,
+      "crop_box_pdf_points": [
+        88,
+        574,
+        271,
+        722
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2/F3：Hotspot 64×64，以每种指标的传统分配时间为1.00（越低越短）；ZC/UM kernel launch API分别12.59/11.73，TOTAL EXEC为1.02/0.97，并不矛盾，各行的实际基准耗时不同，且API活动时间可能与执行时间重叠。不能将各归一化比值相加为总时长，0.00仅图示两位小数，不证明耗时绝对零。F3没有误差条，500次样本的均值/标准差与histogram应回原数据，不能从柱宣布时延上界。"
+    },
+    {
+      "id": "parma-ditam-2025-gpu-memalloc-f4",
+      "source_id": "parma-ditam-2025-gpu-memalloc",
+      "figure": "F4",
+      "physical_page": 11,
+      "asset": "assets/parma-ditam-2025-gpu-memalloc-F4.png",
+      "sha256": "5e9e66f1cf264077801133353ce1dffbbf66a55ada9ac79cef0d68da6dc65438",
+      "width": 1092,
+      "height": 888,
+      "crop_box_pdf_points": [
+        307,
+        574,
+        489,
+        722
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§6.2/F4：UM/ZC的显式copy时间不纳入，因为其数据移动语义不同；图以0.00呈现不可比项，非硬件传输或访问零时延。kernel实际执行calculate_temp与F3 host侧launch API耗时不同；F4 kernel因子1.00/1.04/1.09/1.02/0.97恰与F3总运行图示数字相同，也不建立定义相同或普遍由kernel完全决定的结论。时间归一化每项传统=1；只限该输入与平台。图的类别标签省略且有透视，F3/F4共同说明解释图层与测量语义不可混淆。"
     }
   ],
   "sources": {
@@ -28782,6 +28820,25 @@
       "bytes": 902832,
       "sha256": "89d5046661873cd9ffa91e578bda2627949b00033c63ea25388d1d51ef06b03d",
       "license_evidence": "Exact publisher PDF physical page 1 explicit CC BY 4.0; F5–7 figure captions and associated text have no separate third-party credits.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "parma-ditam-2025-gpu-memalloc": {
+      "title": "Analysis of GPU Memory Allocation Characteristics",
+      "authors": [
+        "Marcos Rodriguez",
+        "Irune Yarza",
+        "Leonidas Kosmidis",
+        "Alejandro J. Calderón"
+      ],
+      "version": "PARMA-DITAM 2025, OASIcs 127, article 1, exact 15-page publisher PDF",
+      "doi": "10.4230/OASIcs.PARMA-DITAM.2025.1",
+      "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.1/OASIcs.PARMA-DITAM.2025.1.pdf",
+      "bytes": 967248,
+      "sha256": "a4e029ba927a0de6b092ca339547133d3df8ceecf906f1c2a5f55ef60c13dc13",
+      "license_evidence": "Exact publisher PDF physical page 1 explicitly CC BY 4.0, visually verified; F3/F4 author charts, no separate third-party credits.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,
