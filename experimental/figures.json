@@ -24594,6 +24594,63 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§2.1/F6：LiveJournal P=4得到P²=16个逻辑边块，Block0边数远大于其它块，作者据此指出负载失衡。边数是工作量代理，不能直接推导各mapper时延或通信量；真实运行还取决于顶点度、访存、传输及调度。纵轴采用科学计数，显示精度使若干tick重复（4E+7、3E+7等），勿从像素读精确值。F1样例失衡→F6真实规模边数验证→Eq.1最慢mapper决定一轮Map阶段；无集群实测。"
+    },
+    {
+      "id": "parma-ditam-2024-zero-copy-vm-f5",
+      "source_id": "parma-ditam-2024-zero-copy-vm",
+      "figure": "F5",
+      "physical_page": 9,
+      "asset": "assets/parma-ditam-2024-zero-copy-vm-F5.png",
+      "sha256": "830e0cd0b869052e61b400a49080b2aaab993e594beee23e22026bc48e1d914f",
+      "width": 2406,
+      "height": 1056,
+      "crop_box_pdf_points": [
+        89,
+        97,
+        490,
+        273
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.3/F5：SMOG随机pointer chase遍历16 GiB；前后当地平均约80ns，但b轴乘1e7，a上限8000ns，不能比较像素高度。a启动时冷缓存/页表导致高峰，后续远端页比例降低使平均延迟下降；右轴RAM transferred约超过100%，文中约10%重复传输，原因是应用按128B cache line读取及后台4KiB页迁移并存。b传统按页缺失处理造成高延迟。最多三数量级是特定guest负载的平均延迟对照，不是所有请求或总迁移时间。"
+    },
+    {
+      "id": "parma-ditam-2024-zero-copy-vm-f6",
+      "source_id": "parma-ditam-2024-zero-copy-vm",
+      "figure": "F6",
+      "physical_page": 10,
+      "asset": "assets/parma-ditam-2024-zero-copy-vm-F6.png",
+      "sha256": "edb07a10b957aebe98a7c7156dc0f131d7971555262912f270420c2c14e7acd0",
+      "width": 2400,
+      "height": 1056,
+      "crop_box_pdf_points": [
+        106,
+        97,
+        506,
+        273
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§5.4/F6：顺序读写负载按内存页大小stride，SMOG配置名义16 GiB/s，图画relative performance；正文未明确给出归一化公式，不能直接将1.0当16 GiB/s实测。F5是随机指针追逐、F6是写密集组合读写，不是同一次实验。b传统pre-copy已出现波动，post-copy明显降级；暂停区间非带宽为零的普通观测。a随后台迁移回升仍有尖峰/低谷，不宜把终点代表全程。"
+    },
+    {
+      "id": "parma-ditam-2024-zero-copy-vm-f7",
+      "source_id": "parma-ditam-2024-zero-copy-vm",
+      "figure": "F7",
+      "physical_page": 11,
+      "asset": "assets/parma-ditam-2024-zero-copy-vm-F7.png",
+      "sha256": "86152fd804d762c147e463110a8b80ef470971ace0de01cc16723167bc3362af",
+      "width": 2406,
+      "height": 1002,
+      "crop_box_pdf_points": [
+        89,
+        97,
+        490,
+        264
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.3/5.5/F7：五类策略，颜色为不同dirtying rate（128 MiB/s至16 GiB/s）。cpu-only停止在全部内存仍远端可读的条件，低迁移时长不是全量内存本地化；disaggregated继续后台复制，累计数据随应用远端访问略增。高脏页率pure pre-copy可能无法满足终止条件，作者明确截去部分极端值，50秒/50000MiB贴顶不等于真实值。总迁移时长与F5/F6的客户机降级不同，底层网络与原型互连吞吐也不同，不能将整组机制差归因于共享内存单一因素。"
     }
   ],
   "sources": {
@@ -28704,6 +28761,27 @@
       "bytes": 938939,
       "sha256": "d4496310acdbe86f1f41d9e2e7e1c2bee609eb7b1a1412488e3e090cc785cf15",
       "license_evidence": "Exact publisher PDF physical page 1 explicit CC BY 4.0. F4/F5 cite authors’ earlier CC BY 4.0 paper [19]: Amin Sahebi, Marco Barbone, Marco Procaccini, Wayne Luk, Georgi Gaydadjiev, Roberto Giorgi. Distributed large-scale graph processing on FPGAs. Journal of Big Data 10, 95 (2023). DOI: https://doi.org/10.1186/s40537-023-00756-x. CC BY 4.0 rights and permissions: https://link.springer.com/article/10.1186/s40537-023-00756-x. F6 is author partition chart.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "parma-ditam-2024-zero-copy-vm": {
+      "title": "Zero-Copy, Minimal-Blackout Virtual Machine Migrations Using Disaggregated Shared Memory",
+      "authors": [
+        "Andreas Grapentin",
+        "Felix Eberhardt",
+        "Tobias Zagorni",
+        "Andreas Polze",
+        "Michele Gazzetti",
+        "Christian Pinto"
+      ],
+      "version": "PARMA-DITAM 2024, OASIcs 116, article 3, exact 13-page publisher PDF",
+      "doi": "10.4230/OASIcs.PARMA-DITAM.2024.3",
+      "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf",
+      "bytes": 902832,
+      "sha256": "89d5046661873cd9ffa91e578bda2627949b00033c63ea25388d1d51ef06b03d",
+      "license_evidence": "Exact publisher PDF physical page 1 explicit CC BY 4.0; F5–7 figure captions and associated text have no separate third-party credits.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,

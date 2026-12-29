@@ -299,3 +299,6 @@
 | FPGA-Graph F4：分数据集加速比、空柱与原始表格的分母核对 | 加速比柱图注明每组自己的串行基线、时间范围、硬件及失败/未测，附原始秒数表；图表不一致须追溯。 | [FPGA-Graph F4](experimental-fpga-graph.md#fpga-graph-f4) |
 | FPGA-Graph F5：Hadoop Map占比与预测时长降低 | 把预测与实测分轨标注，注明各项时间模型及假设，数值扫描用真实数值坐标，不能把模型曲线误作实机加速比。 | [FPGA-Graph F5](experimental-fpga-graph.md#fpga-graph-f5) |
 | FPGA-Graph F6：16个逻辑分块的边数失衡 | 负载均衡诊断优先画逐分区边数，配实际分区耗时及数据转移，明确逻辑分区不代表硬件实例。 | [FPGA-Graph F6](experimental-fpga-graph.md#fpga-graph-f6) |
+| ZeroCopy-VM F5：不同纵轴的客户机访存延迟与已转移内存 | 对跨数量级的时间序列使用相同轴或显眼注明各自刻度，第二变量必须有独立单位；不要把超100%的累计传输误作容量。 | [ZeroCopy-VM F5](experimental-vm-migration.md#zerocopy-vm-f5) |
+| ZeroCopy-VM F6：写密集负载的相对性能随阶段变化 | 性能随阶段变化用时间序列，对照图保留暂停和完成标志，写明归一化基准和负载；不要把不同负载的时间轴合并。 | [ZeroCopy-VM F6](experimental-vm-migration.md#zerocopy-vm-f6) |
+| ZeroCopy-VM F7：多种迁移策略的总时长和累计数据量 | 按策略和负载速率画成组两面板，明确不同完成条件及截断/失败，时间与字节分开。 | [ZeroCopy-VM F7](experimental-vm-migration.md#zerocopy-vm-f7) |
