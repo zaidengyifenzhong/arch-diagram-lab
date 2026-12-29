@@ -140,6 +140,7 @@ EXPERIMENTAL_SUPPLEMENTAL_GROUPS = {
     'parma-ditam-2025-gpu-memalloc': '操作系统、内存分配与硬件管理层',
     'parma-ditam-2025-truefloat-ode': 'EDA工具与电路设计表示',
     'parma-ditam-2025-gpu-reliability': '编译器、语言与中间表示',
+    'parma-ditam-2025-hipart': '运行时与调度系统',
     'arxiv-2026-decompresso': '专用加速器与可重构/存内计算平台',
     'arxiv-2026-amisim': '模拟器与仿真平台',
     'arxiv-2026-sbox': '内存保护与资源隔离构件',

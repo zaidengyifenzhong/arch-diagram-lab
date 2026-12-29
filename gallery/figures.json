@@ -17830,6 +17830,54 @@
       "alt_text": "solve→RKF45Step、interpolateResult、内部memcpy及子步骤、computeF和数学函数",
       "source_note": "§3.3/4.1/F3：solve反复调用interpolateResult及RKF45Step，后者循环调用RKF45subStep再多次computeF；内置数学函数形成依赖边。边表示调用关系，不含次数/周期/硬件实例。Bambu可从根函数传播格式并为子函数单独设定，Table1配置3降低interpolateResult精度、4再改RKF45subStep；跨格式调用会插入转换，F4显示资源降低不保证延迟降低。实际运算次数也随自适应步长及精度改变。图为n-body代理，不是完整目标MFA/MA加速器物理拓扑。",
       "paper_notice": "出版PDF物理p1明确CC BY 4.0。F1图注明确源自Fiorito/Curzel/Ferrandi 2023 TrueFloat（DOI 10.1007/978-3-031-46077-7_35），既有图再分发许可未确认，仅[链接原文物理p6](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.2/OASIcs.PARMA-DITAM.2025.2.pdf#page=6)，不收录。F3为本文目标应用调用图，无单独第三方署名。§4使用n-body RKF45代理应用，而非完整MFA/MA实际目标，Alveo U55C为HLS综合目标，并未报告实板运行测速。"
+    },
+    {
+      "id": "parma-ditam-2025-hipart-F5-6f41575a0c92294a",
+      "asset": "assets/parma-ditam-2025-hipart-F5-6f41575a0c92294a.png",
+      "paper_id": "parma-ditam-2025-hipart",
+      "paper_short": "HiPART",
+      "paper_title": "HiPART: High-Performance Technology for Advanced Real-Time Systems",
+      "figure_number": 5,
+      "figure_title": "图 5",
+      "figure_type": "任务依赖、分配与派发双阶段图",
+      "category": "非实验图",
+      "pdf_page": 8,
+      "width": 1374,
+      "height": 1110,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=8",
+      "source_version": "PARMA-DITAM 2025, OASIcs 127, article 6, exact 15-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Sara Royuela、Adrian Munera、Chenle Yu、Josep Pinot. HiPART: High-Performance Technology for Advanced Real-Time Systems. PARMA-DITAM 2025, OASIcs 127, article 6, exact 15-page publisher PDF. DOI: https://doi.org/10.4230/OASIcs.PARMA-DITAM.2025.6. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=1. Complete Figure 5 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "任务依赖图由Allocation映射至AQ队列；Dispatching连接Th_i与Multicore platform",
+      "source_note": "§4.3/F5：左侧为任务依赖示意，Allocation将任务分配到线程就绪队列AQ0、AQ1…AQn；Dispatching选择队列中的任务交给相应线程Th0、Th1…Thn，底层为多核平台。图没有给出节点/圆点一一身份，也没有队列容量、线程与物理核绑定、任务耗时和上界。正文提出按就绪任务数和执行时间等信息选择启发式，评估是此前工作；调度可行性分析及多GPU扩展是后续计划。",
+      "paper_notice": "出版PDF物理p1 CC BY 4.0。本文是项目早期阶段概述，已有机制和规划须区分。F1项目概览与F4 LLVM流程含照片、图标或标识，非项目主目标或图标许可未单独确认，仅[原文p3](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=3)／[p7](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=7)。F2/F3/F6/F8代码与机制复合图仅原文链接（[p4](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=4)／[p6](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=6)／[p9](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=9)／[p10](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=10)）；不以子区域冒充整图。F11项目甘特图不列入架构机制；F5、F9完整机制示例，F7、F10为实验。"
+    },
+    {
+      "id": "parma-ditam-2025-hipart-F9-65808a9b3e0ea051",
+      "asset": "assets/parma-ditam-2025-hipart-F9-65808a9b3e0ea051.png",
+      "paper_id": "parma-ditam-2025-hipart",
+      "paper_short": "HiPART",
+      "paper_title": "HiPART: High-Performance Technology for Advanced Real-Time Systems",
+      "figure_number": 9,
+      "figure_title": "图 9",
+      "figure_type": "AO跨迭代事件、等待与计算示意时序图",
+      "category": "非实验图",
+      "pdf_page": 11,
+      "width": 2316,
+      "height": 780,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=11",
+      "source_version": "PARMA-DITAM 2025, OASIcs 127, article 6, exact 15-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 9 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Sara Royuela、Adrian Munera、Chenle Yu、Josep Pinot. HiPART: High-Performance Technology for Advanced Real-Time Systems. PARMA-DITAM 2025, OASIcs 127, article 6, exact 15-page publisher PDF. DOI: https://doi.org/10.4230/OASIcs.PARMA-DITAM.2025.6. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=1. Complete Figure 9 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "Camera、Pipeline1、Pipeline2、Timer泳道中的Wait、Signal、Compute、Timer及通知虚线",
+      "source_note": "§4.5/F9：天文自适应光学（AO）控制示例，两阶段分别处理传感器像素和矩阵向量运算。泳道Camera、Pipeline1、Pipeline2、Timer，颜色编码等待、通知、计算、计时；虚线表示通知，竖向初次迭代信号与两个流水阶段和计时器的关系，非物理线宽、数据大小或周期。正文F8（原文）将事件启动约束与数据依赖分开。该图横轴仅Time，不含数值刻度或频率；F10直方图才提供运行观测。",
+      "paper_notice": "出版PDF物理p1 CC BY 4.0。本文是项目早期阶段概述，已有机制和规划须区分。F1项目概览与F4 LLVM流程含照片、图标或标识，非项目主目标或图标许可未单独确认，仅[原文p3](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=3)／[p7](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=7)。F2/F3/F6/F8代码与机制复合图仅原文链接（[p4](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=4)／[p6](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=6)／[p9](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=9)／[p10](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=10)）；不以子区域冒充整图。F11项目甘特图不列入架构机制；F5、F9完整机制示例，F7、F10为实验。"
     }
   ],
   "paper_objects": [
@@ -18897,6 +18945,11 @@
       "paper_id": "parma-ditam-2025-truefloat-ode",
       "object_group": "EDA工具与电路设计表示",
       "specific_object": "HLS定制浮点函数级精度、类型转换与综合QoR"
+    },
+    {
+      "paper_id": "parma-ditam-2025-hipart",
+      "object_group": "运行时与调度系统",
+      "specific_object": "任务映射、GPU事件同步与实时执行"
     }
   ],
   "reading_guides": [
@@ -26412,7 +26465,31 @@
           "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.2/OASIcs.PARMA-DITAM.2025.2.pdf#page=8"
         }
       ]
+    },
+    {
+      "paper_id": "parma-ditam-2025-hipart",
+      "primary_object": "运行时与调度系统",
+      "specific_object": "任务映射、GPU事件同步与实时执行",
+      "conditional_design_advice": "运行时论文先交代任务关系、资源绑定与调度阶段，再画一个端到端同步实例；图中队列占用和横向时间宽度若只是示意，就不要作为实测延迟。",
+      "this_paper_figure_sequence": "F2任务依赖／F3任务图（原文） → F4 LLVM两阶段（原文） → F5分配／派发 → F6复制（原文） → F7初步比例评估 → F8事件依赖（原文） → F9 AO时序 → F10直方图；F11项目计划不是技术结果。",
+      "source_ambiguity_or_scope": "出版PDF物理p1 CC BY 4.0。本文是项目早期阶段概述，已有机制和规划须区分。F1项目概览与F4 LLVM流程含照片、图标或标识，非项目主目标或图标许可未单独确认，仅[原文p3](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=3)／[p7](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=7)。F2/F3/F6/F8代码与机制复合图仅原文链接（[p4](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=4)／[p6](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=6)／[p9](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=9)／[p10](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=10)）；不以子区域冒充整图。F11项目甘特图不列入架构机制；F5、F9完整机制示例，F7、F10为实验。",
+      "source_examples": [
+        {
+          "figure_id": "F5",
+          "pdf_pages": [
+            8
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=8"
+        },
+        {
+          "figure_id": "F9",
+          "pdf_pages": [
+            11
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=11"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录213篇论文的769个非实验图示条目（766个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa、LAMINA、BWMA、GRROF、DUEPCO、PCC、Adjacent LSTM、MLDD-Regulator、MonTM、FPGA-Graph、ZeroCopy-VM、GPU-MemAlloc、TrueFloat-ODE 共167篇／537条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录214篇论文的771个非实验图示条目（768个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa、LAMINA、BWMA、GRROF、DUEPCO、PCC、Adjacent LSTM、MLDD-Regulator、MonTM、FPGA-Graph、ZeroCopy-VM、GPU-MemAlloc、TrueFloat-ODE、HiPART 共168篇／539条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

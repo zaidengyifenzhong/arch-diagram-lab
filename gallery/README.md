@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**213篇 / 769个非实验图示条目（766个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**214篇 / 771个非实验图示条目（768个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -1117,3 +1117,8 @@ CPU/GPU处理器与执行构件 · 多核处理器热管理、DTM互连与硬件
 EDA工具与电路设计表示 · HLS定制浮点函数级精度、类型转换与综合QoR · 1张
 
 [![solve→RKF45Step、interpolateResult、内部memcpy及子步骤、computeF和数学函数](assets/parma-ditam-2025-truefloat-ode-F3-15ce88aff4e4cec0.png)](papers/parma-ditam-2025-truefloat-ode.md#f3)
+
+## [HiPART](papers/parma-ditam-2025-hipart.md)
+运行时与调度系统 · 任务映射、GPU事件同步与实时执行 · 2张
+
+[![任务依赖图由Allocation映射至AQ队列；Dispatching连接Th_i与Multicore platform](assets/parma-ditam-2025-hipart-F5-6f41575a0c92294a.png)](papers/parma-ditam-2025-hipart.md#f5)

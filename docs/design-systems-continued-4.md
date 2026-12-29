@@ -24,3 +24,40 @@ F3的调用关系为函数级位宽设置提供依据；F1合成流程仅链接�
 **选图建议：** 用调用图和配置表共同表达定制范围，另标动态次数及跨格式接口；若需要论证硬件面积或时间，再配真实综合图及单位。
 
 </details>
+
+<a id="case-hipart"></a>
+## 240. HiPART：任务映射与跨迭代事件同步
+
+F5任务依赖到线程队列，F9应用时序把CPU/GPU事件关系具体化。F7观察故障结果；F10给出同步实现的分布。
+
+### F5：任务依赖、分配与派发双阶段图
+
+[![任务依赖图由Allocation映射至AQ队列；Dispatching连接Th_i与Multicore platform](../gallery/assets/parma-ditam-2025-hipart-F5-6f41575a0c92294a.png)](../gallery/papers/parma-ditam-2025-hipart.md#f5)
+
+*样本外原图 · HiPART · 物理 p8 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2025-hipart.md#f5) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=8)*
+
+**先看图：** 左侧多个任务节点与右侧队列中的圆点能逐个对应吗？Allocation和Dispatching是否都是选择线程？
+
+<details><summary>核对答案与画法</summary>
+
+§4.3/F5：左侧为任务依赖示意，Allocation将任务分配到线程就绪队列AQ0、AQ1…AQn；Dispatching选择队列中的任务交给相应线程Th0、Th1…Thn，底层为多核平台。图没有给出节点/圆点一一身份，也没有队列容量、线程与物理核绑定、任务耗时和上界。正文提出按就绪任务数和执行时间等信息选择启发式，评估是此前工作；调度可行性分析及多GPU扩展是后续计划。
+
+**选图建议：** 调度器示意先画任务图、每线程队列和执行资源边界，再用不同箭头标分配与派发；真正的时序成本用另一张实验或实例时间图。
+
+</details>
+
+### F9：AO跨迭代事件、等待与计算示意时序图
+
+[![Camera、Pipeline1、Pipeline2、Timer泳道中的Wait、Signal、Compute、Timer及通知虚线](../gallery/assets/parma-ditam-2025-hipart-F9-65808a9b3e0ea051.png)](../gallery/papers/parma-ditam-2025-hipart.md#f9)
+
+*样本外原图 · HiPART · 物理 p11 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2025-hipart.md#f9) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.6/OASIcs.PARMA-DITAM.2025.6.pdf#page=11)*
+
+**先看图：** 虚线箭头是不是每条都表示数据传输？第二次迭代是否表示所有组件都同时开始？
+
+<details><summary>核对答案与画法</summary>
+
+§4.5/F9：天文自适应光学（AO）控制示例，两阶段分别处理传感器像素和矩阵向量运算。泳道Camera、Pipeline1、Pipeline2、Timer，颜色编码等待、通知、计算、计时；虚线表示通知，竖向初次迭代信号与两个流水阶段和计时器的关系，非物理线宽、数据大小或周期。正文F8（原文）将事件启动约束与数据依赖分开。该图横轴仅Time，不含数值刻度或频率；F10直方图才提供运行观测。
+
+**选图建议：** 时间示意明确每泳道对象、事件虚线与计算颜色、迭代边界；不要以横向长度作延迟或由通知箭头推出数据通路带宽。
+
+</details>
