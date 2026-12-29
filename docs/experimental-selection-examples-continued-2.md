@@ -304,3 +304,5 @@
 | ZeroCopy-VM F7：多种迁移策略的总时长和累计数据量 | 按策略和负载速率画成组两面板，明确不同完成条件及截断/失败，时间与字节分开。 | [ZeroCopy-VM F7](experimental-vm-migration.md#zerocopy-vm-f7) |
 | GPU-MemAlloc F3：三维柱图中不同API自己的时间分母 | 三维柱图是可改进实例：把指标分面、共享分配方法类别轴，标每个基准实际秒数和误差；避免深度透视遮挡标签，别用堆叠表达异分母。 | [GPU-MemAlloc F3](experimental-gpu-memalloc.md#gpu-memalloc-f3) |
 | GPU-MemAlloc F4：Memcpy不可比项与kernel执行时间 | 用NA或空白配图注明非适用/未纳入，避免假零。按指标二维分组或分面，配基准时间和实际数据移动机制；不把API时延当kernel时延。 | [GPU-MemAlloc F4](experimental-gpu-memalloc.md#gpu-memalloc-f4) |
+| TrueFloat-ODE F2：正确输出与低精度失真轨迹 | 定性轨迹图用同坐标比例和单位，配时间对齐误差指标及失败判据；不把视觉相似当全域精度证明。 | [TrueFloat-ODE F2](experimental-hls-precision.md#truefloat-ode-f2) |
+| TrueFloat-ODE F4：六面板对比定制精度的周期、计算延迟及资源 | 同一配置轴多面板分别展示周期、频率折算延迟和资源；列实际格式与精度筛选条件，不把离散配置按连续参数解释。 | [TrueFloat-ODE F4](experimental-hls-precision.md#truefloat-ode-f4) |

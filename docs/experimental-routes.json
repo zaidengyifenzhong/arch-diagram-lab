@@ -1382,6 +1382,8 @@
   "zerocopy-vm-f7": "docs/experimental-vm-migration.md#zerocopy-vm-f7",
   "gpu-memalloc-f3": "docs/experimental-gpu-memalloc.md#gpu-memalloc-f3",
   "gpu-memalloc-f4": "docs/experimental-gpu-memalloc.md#gpu-memalloc-f4",
+  "truefloat-ode-f2": "docs/experimental-hls-precision.md#truefloat-ode-f2",
+  "truefloat-ode-f4": "docs/experimental-hls-precision.md#truefloat-ode-f4",
   "dysm-f1": "docs/experimental-gpu-scheduling.md#dysm-f1",
   "dysm-f3": "docs/experimental-gpu-scheduling.md#dysm-f3",
   "dysm-f4": "docs/experimental-gpu-scheduling.md#dysm-f4",

@@ -24689,6 +24689,44 @@
       "dpi": 432,
       "license": "CC-BY-4.0",
       "review": "§6.2/F4：UM/ZC的显式copy时间不纳入，因为其数据移动语义不同；图以0.00呈现不可比项，非硬件传输或访问零时延。kernel实际执行calculate_temp与F3 host侧launch API耗时不同；F4 kernel因子1.00/1.04/1.09/1.02/0.97恰与F3总运行图示数字相同，也不建立定义相同或普遍由kernel完全决定的结论。时间归一化每项传统=1；只限该输入与平台。图的类别标签省略且有透视，F3/F4共同说明解释图层与测量语义不可混淆。"
+    },
+    {
+      "id": "parma-ditam-2025-truefloat-ode-f2",
+      "source_id": "parma-ditam-2025-truefloat-ode",
+      "figure": "F2",
+      "physical_page": 8,
+      "asset": "assets/parma-ditam-2025-truefloat-ode-F2.png",
+      "sha256": "344cb10aa8f4838206862d5bb02cc1bfa23f03793ed5aa5669093c576da803cb",
+      "width": 2082,
+      "height": 840,
+      "crop_box_pdf_points": [
+        131,
+        97,
+        478,
+        237
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1/F2：可视比较两个行星的n-body数值轨迹，紫色为初始有非零速度的轻行星，绿色为较大行星；a双精度输出被用作参考，b极低精度设置未给具体位宽，不能读出允许误差阈值。两面板x/y范围不同且轴无单位或时间标注，不可直接比较像素位移或计算逐时刻相对误差。作者用不收敛/超时或与a对照筛选配置，六种保留配置均称正确，但无统一量化精度容限；代理应用验证不能推广到完整目标。"
+    },
+    {
+      "id": "parma-ditam-2025-truefloat-ode-f4",
+      "source_id": "parma-ditam-2025-truefloat-ode",
+      "figure": "F4",
+      "physical_page": 10,
+      "asset": "assets/parma-ditam-2025-truefloat-ode-F4.png",
+      "sha256": "a337584ed42fd663cb5a4587bcfbd00de8d124191d8a265f7bd62129246d17d5",
+      "width": 2076,
+      "height": 2202,
+      "crop_box_pdf_points": [
+        132,
+        94,
+        478,
+        461
+      ],
+      "dpi": 432,
+      "license": "CC-BY-4.0",
+      "review": "§4.1–4.2/Table1/F4：0绿色双精度64位，1–6紫色不同格式（2指数7/尾数22位，3/4对子函数另设格式，5/6改变舍入与subnormal）。横轴是离散配置编号，不是单一位宽扫描。a RTL仿真周期，b post-P&R达到频率推导延迟；所有配置达到5ns请求，4约400万周期高于0约375万，b非常接近（正文称4慢于基线，图无精确标注，不量化差）。DSP由约126降至约18–19，约85%减少仅指DSP数量，其他资源各自单位，不能加总或推出芯片功耗。配置5/6相对2/3同时改变舍入和subnormal，不能隔离单因素。作者称生成硬件约7倍慢于软件执行、未利用并行性，并未展示板上端到端速度。"
     }
   ],
   "sources": {
@@ -28839,6 +28877,23 @@
       "bytes": 967248,
       "sha256": "a4e029ba927a0de6b092ca339547133d3df8ceecf906f1c2a5f55ef60c13dc13",
       "license_evidence": "Exact publisher PDF physical page 1 explicitly CC BY 4.0, visually verified; F3/F4 author charts, no separate third-party credits.",
+      "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
+      "provenance_type": "publisher_pdf",
+      "license_evidence_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "parma-ditam-2025-truefloat-ode": {
+      "title": "Custom Floating-Point Computations for the Optimization of ODE Solvers on FPGA",
+      "authors": [
+        "Serena Curzel",
+        "Marco Gribaudo"
+      ],
+      "version": "PARMA-DITAM 2025, OASIcs 127, article 2, exact 13-page publisher PDF",
+      "doi": "10.4230/OASIcs.PARMA-DITAM.2025.2",
+      "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.2/OASIcs.PARMA-DITAM.2025.2.pdf",
+      "bytes": 1037410,
+      "sha256": "0ea6c3fabf2c4f3b7e701b6fcac5addf1b8e98153e67c84f61de0eddf3c5a9b7",
+      "license_evidence": "Exact publisher PDF physical page 1 CC BY 4.0, F2/F4 original paper result plots with no separate third-party credits.",
       "modifications": "Whole experimental figures at 432 dpi; captions excluded; internal content unchanged.",
       "provenance_type": "publisher_pdf",
       "license_evidence_page": 1,
