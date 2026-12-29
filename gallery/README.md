@@ -1,6 +1,6 @@
 # 体系结构与系统非实验原图图库
 
-**211篇 / 766个非实验图示条目（763个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
+**212篇 / 768个非实验图示条目（765个原图条目＋3个机制子区域／非整图）**。仅收录系统抽象、架构、机制、数据/控制流、示意时序、形式定义与对应正文图号的复现资料组织示意；排除实验结果、测量照片和未分离的混合图。
 
 完整下载仓库，保持 JS、CSS、assets 的相对目录，再在浏览器打开 [gallery/index.html](index.html)；不能仅下载 HTML。GitHub文件预览不执行HTML。[100篇来源目录](../catalog/README.md)不代表全部原图已获许可或研究全部完成。[逐图署名与许可](licenses.json)。
 
@@ -1107,3 +1107,8 @@ CPU/GPU处理器与执行构件 · 多核处理器热管理、DTM互连与硬件
 操作系统、内存分配与硬件管理层 · 虚拟机迁移、远端字节寻址共享内存与页表切换 · 3张
 
 [![源与目标VMM的pre-copy、VM状态转移、post-copy及VM和服务状态](assets/parma-ditam-2024-zero-copy-vm-F1-00f266bbc1d2bd15.png)](papers/parma-ditam-2024-zero-copy-vm.md#f1)
+
+## [GPU-MemAlloc](papers/parma-ditam-2025-gpu-memalloc.md)
+操作系统、内存分配与硬件管理层 · CUDA分配工具、Host/Device预分配池与GPU性能表征 · 2张
+
+[![分析报告、UM/ZC单池、传统分配双池、API拦截与条件分支](assets/parma-ditam-2025-gpu-memalloc-F1-0c8b53bba709df0f.png)](papers/parma-ditam-2025-gpu-memalloc.md#f1)

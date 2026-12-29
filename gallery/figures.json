@@ -17758,6 +17758,54 @@
       "alt_text": "远端与本地内存、host page table中三类页面、guest应用访问及复制/映射箭头",
       "source_note": "§4.1–4.3/F4：待迁移页可经ThymesisFlow直接字节寻址，迁移中的页先write-protect，写访问出现EAGAIN等待重试；后台线程复制到本地后重映射并恢复写权限。绿色为已迁移本地访问、橙为远端、黄色为迁移中失败/重试、紫为页复制、虚线页表操作。CPU寄存器与设备状态仍由QEMU网络传输；启用后台post-copy最终全本地，cpu-only模式则全部留远端。零拷贝是免pre-copy、立即可访问的迁移范式，不等于所有数据从不移动。",
       "paper_notice": "出版PDF物理p1明确CC BY 4.0，©六位作者。F1/F2/F4图内和图注未见单独第三方署名。F3精确版本物理p6解析时报缺损色彩空间资源，保留[原文链接](https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf#page=6)，不补画、不收录。实机为IBM IC922 POWER9与OpenCAPI连接AlphaData 9V3 FPGA，非CXL硬件；§3仅讨论迁移机制未来也可适配CXL。"
+    },
+    {
+      "id": "parma-ditam-2025-gpu-memalloc-F1-0c8b53bba709df0f",
+      "asset": "assets/parma-ditam-2025-gpu-memalloc-F1-0c8b53bba709df0f.png",
+      "paper_id": "parma-ditam-2025-gpu-memalloc",
+      "paper_short": "GPU-MemAlloc",
+      "paper_title": "Analysis of GPU Memory Allocation Characteristics",
+      "figure_number": 1,
+      "figure_title": "图 1",
+      "figure_type": "XeroZerox分析与内存池优化流程",
+      "category": "非实验图",
+      "pdf_page": 6,
+      "width": 2424,
+      "height": 1848,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.1/OASIcs.PARMA-DITAM.2025.1.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.1/OASIcs.PARMA-DITAM.2025.1.pdf#page=6",
+      "source_version": "PARMA-DITAM 2025, OASIcs 127, article 1, exact 15-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Marcos Rodriguez、Irune Yarza、Leonidas Kosmidis、Alejandro J. Calderón. Analysis of GPU Memory Allocation Characteristics. PARMA-DITAM 2025, OASIcs 127, article 1, exact 15-page publisher PDF. DOI: https://doi.org/10.4230/OASIcs.PARMA-DITAM.2025.1. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.1/OASIcs.PARMA-DITAM.2025.1.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.1/OASIcs.PARMA-DITAM.2025.1.pdf#page=1. Complete Figure 1 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "分析报告、UM/ZC单池、传统分配双池、API拦截与条件分支",
+      "source_note": "§4/F1：初次执行分析库通过函数interposition关联Host/Device变量、计算最大内存等，报告供后续优化运行在初始化期预分配。UM/ZC一池，首个配对变量分配并记录匹配，后续返回池指针，原显式copy调用被忽略；传统路径新增Host/Device分别预分配，保留copy语义。深蓝为原工具，黄色为公平比较新增支持，不是地址空间的物理颜色。没有显式copy不等于硬件零流量，也不证明任意输入都满足此前分析出的空间上界。",
+      "paper_notice": "出版PDF物理p1明确CC BY 4.0，©四位作者。PDF文本层编码异常，但实际页面与图可正常渲染，逐页对照图及正文并核对出版社HTML（https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/html/OASIcs.PARMA-DITAM.2025.1/OASIcs.PARMA-DITAM.2025.1.html）。F1/F2图注无单独第三方署名；F1蓝色原XeroZerox组成与黄色本文新增路径在§4明确说明。Jetson Orin AGX实机，Rodinia 23个中13个出现错误或崩溃被排除，不能视为完整覆盖。"
+    },
+    {
+      "id": "parma-ditam-2025-gpu-memalloc-F2-b480d7dc11a1a4d9",
+      "asset": "assets/parma-ditam-2025-gpu-memalloc-F2-b480d7dc11a1a4d9.png",
+      "paper_id": "parma-ditam-2025-gpu-memalloc",
+      "paper_short": "GPU-MemAlloc",
+      "paper_title": "Analysis of GPU Memory Allocation Characteristics",
+      "figure_number": 2,
+      "figure_title": "图 2",
+      "figure_type": "分配方法与三类实验评估指标",
+      "category": "非实验图",
+      "pdf_page": 10,
+      "width": 2082,
+      "height": 1044,
+      "source_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.1/OASIcs.PARMA-DITAM.2025.1.pdf",
+      "source_page_url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.1/OASIcs.PARMA-DITAM.2025.1.pdf#page=10",
+      "source_version": "PARMA-DITAM 2025, OASIcs 127, article 1, exact 15-page publisher PDF",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring.",
+      "attribution": "Marcos Rodriguez、Irune Yarza、Leonidas Kosmidis、Alejandro J. Calderón. Analysis of GPU Memory Allocation Characteristics. PARMA-DITAM 2025, OASIcs 127, article 1, exact 15-page publisher PDF. DOI: https://doi.org/10.4230/OASIcs.PARMA-DITAM.2025.1. Source: https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.1/OASIcs.PARMA-DITAM.2025.1.pdf. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; publisher PDF first page https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.1/OASIcs.PARMA-DITAM.2025.1.pdf#page=1. Complete Figure 2 cropped from exact version PDF at 432 dpi; overall caption excluded; labels, subfigure captions and colors retained; no redraw or recoloring. No endorsement implied.",
+      "alt_text": "traditional、XeroZerox三种路径、ScatterAlloc进入kernel/code/temporal指标，时间重复500次",
+      "source_note": "§5/6.1–6.2/F2：传统未优化为基线，与XeroZerox传统/UM/ZC和ScatterAlloc对照；kernel静态特征（cache hit/shared memory/coalescence）、代码特征（分配/复制/数据量）和动态时间（overall、kernel、memory、API）是并列统计类别，非硬件流水。每种benchmark同输入重复500次计算均值和标准差，不能当500种输入或WCET覆盖。Rodinia中13/23运行错误或崩溃；NSight Compute对部分benchmark无kernel数据且leukocyte存在异常L2 hit rate，选择结论须限于可测样本。",
+      "paper_notice": "出版PDF物理p1明确CC BY 4.0，©四位作者。PDF文本层编码异常，但实际页面与图可正常渲染，逐页对照图及正文并核对出版社HTML（https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/html/OASIcs.PARMA-DITAM.2025.1/OASIcs.PARMA-DITAM.2025.1.html）。F1/F2图注无单独第三方署名；F1蓝色原XeroZerox组成与黄色本文新增路径在§4明确说明。Jetson Orin AGX实机，Rodinia 23个中13个出现错误或崩溃被排除，不能视为完整覆盖。"
     }
   ],
   "paper_objects": [
@@ -18815,6 +18863,11 @@
       "paper_id": "parma-ditam-2024-zero-copy-vm",
       "object_group": "操作系统、内存分配与硬件管理层",
       "specific_object": "虚拟机迁移、远端字节寻址共享内存与页表切换"
+    },
+    {
+      "paper_id": "parma-ditam-2025-gpu-memalloc",
+      "object_group": "操作系统、内存分配与硬件管理层",
+      "specific_object": "CUDA分配工具、Host/Device预分配池与GPU性能表征"
     }
   ],
   "reading_guides": [
@@ -26289,7 +26342,31 @@
           "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol116-parma-ditam2024/OASIcs.PARMA-DITAM.2024.3/OASIcs.PARMA-DITAM.2024.3.pdf#page=7"
         }
       ]
+    },
+    {
+      "paper_id": "parma-ditam-2025-gpu-memalloc",
+      "primary_object": "操作系统、内存分配与硬件管理层",
+      "specific_object": "CUDA分配工具、Host/Device预分配池与GPU性能表征",
+      "conditional_design_advice": "对运行时工具先画一次性分析与部署执行阶段，明确旧机制和新增分支，再独立列出实验测量维度、重复次数和缺失案例。不要把性能指标框画成硬件结构。",
+      "this_paper_figure_sequence": "F1工具流程与分配分支 → F2实验方案及指标分组 → F3 API时间因子 → F4 kernel与显式传输时间因子。",
+      "source_ambiguity_or_scope": "出版PDF物理p1明确CC BY 4.0，©四位作者。PDF文本层编码异常，但实际页面与图可正常渲染，逐页对照图及正文并核对出版社HTML（https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/html/OASIcs.PARMA-DITAM.2025.1/OASIcs.PARMA-DITAM.2025.1.html）。F1/F2图注无单独第三方署名；F1蓝色原XeroZerox组成与黄色本文新增路径在§4明确说明。Jetson Orin AGX实机，Rodinia 23个中13个出现错误或崩溃被排除，不能视为完整覆盖。",
+      "source_examples": [
+        {
+          "figure_id": "F1",
+          "pdf_pages": [
+            6
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.1/OASIcs.PARMA-DITAM.2025.1.pdf#page=6"
+        },
+        {
+          "figure_id": "F2",
+          "pdf_pages": [
+            10
+          ],
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.1/OASIcs.PARMA-DITAM.2025.1.pdf#page=10"
+        }
+      ]
     }
   ],
-  "coverage_note": "当前图库收录211篇论文的766个非实验图示条目（763个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa、LAMINA、BWMA、GRROF、DUEPCO、PCC、Adjacent LSTM、MLDD-Regulator、MonTM、FPGA-Graph、ZeroCopy-VM 共165篇／534条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
+  "coverage_note": "当前图库收录212篇论文的768个非实验图示条目（765个原图条目及3个机制子区域／非整图）。其中固定100篇样本为46篇／232条；样本外补充 Assassyn、HMFS、Fix、Fused3S、HyPAS、LDC、vCXLGen、LoopPoint、XTRA、CREST、ReDON、PIPM、ISAMORE、gem5 Resources、CXL-ClusterSim、OpenCXD、DeepServe、MuchiSim、GNN Stream、BlockLLM、2D-ThermAl、CaraServe、Evolving Workloads、CoaXiaL、Keyformer、Beyond Binary Priorities、SDR-RDMA、STRAW、Optical image sensing、PhotoFourier、OpenRDMA、PCM、Laser ONN training、HBF-EventLab、IterSim、UNIFERENCE、KIS-S、RaS、HI carbon、Chiplet-Gym、DCRA、ObNoCs、Ramulator 2.0、gem5 20.0+、SCALE-Sim v3、SCALE-Sim TPU、Processor Timing Validation、Pydrofoil、Ossim、G-Power、Parallel GPU、HyDRA、ServerlessLLM、Occamy Offload、TeraPool、ACALSim、CHIPSIM、Memory Integration、MQNS、TokenSimV3、MASS、gem5-CIMD、Naviq、FoldSim、GPU-Locality、DRAM-Cache、VC-HBM、Duet、Rill、NexKV、FedSim、QTSS、TensorBridge、AgentFS、CoverPipe、SBox、AMISim、Decompresso、Page Parcels、HyperRPCBench、ArchEval、MOCHA、BulkCommit、Unison、LUTRAM、BlackwellStudy、LLMCodec、BRACE、ReFlex、AMXXMX、NDGuard、StimForge、HeterogeneityDSE、GraceMN5、DeRTL、PragmasTensix、EPYCPower、Gyres、SnapWeave、HeteroDiLoCo、MoESuika、PerfGuard、SelfSamplingGVR、MIA、RampMeter、FPGATangent、ShortPrompts、RushHour、LPFid、ROOTRTL、SFFS、HiVaGRPO、SubCubicLLM、MACS、Sisyphus、TopKVector、LoopXPU、EdgeLoopSpec、ScorePlace、Lightspeed、SHINE、ENDURE、CoordFlow、StarInfer、Sandglass、OPSStencil、HEPscore、MobiDraft、CoPack、PallasBench、LMSysDojo、PortBench、CubeSat-DPU、OpenMP-Offload、SpiNNaker2、TDiff、gem5-RISC-V-H、Concorde、GPGPU-Parallel、Vector-CGRA、WCET-HLS、GPU-WCET、DAMA、DAAT-MCS、CacheFlow、Accio、DySM、ProcSimProfile、dcSim、CC4CS、OpenVADL-QEMU、Parendi、Retention-AXI、JUQCS-50、Punxa、LAMINA、BWMA、GRROF、DUEPCO、PCC、Adjacent LSTM、MLDD-Regulator、MonTM、FPGA-Graph、ZeroCopy-VM、GPU-MemAlloc 共166篇／536条，不增加固定样本或其分类覆盖完成量。实验结果、测量照片及未分离的混合整图不纳入。"
 }

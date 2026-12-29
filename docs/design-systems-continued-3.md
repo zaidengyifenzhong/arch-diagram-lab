@@ -1132,3 +1132,40 @@ F1建立传统混合迁移的服务状态，F2落到物理借用/出借节点及
 **选图建议：** 机制图把页面状态、应用访问与后台数据移动用不同颜色和箭头区分，并保留实际写保护重试这一异常路径。
 
 </details>
+
+<a id="case-gpu-memalloc"></a>
+## 238. GPU-MemAlloc：同一分析报告如何支撑不同分配路径与实验设计
+
+F1画工具一次性分析→后续运行内存池优化，F2画对照实验输入和三类指标，不是GPU微架构。
+
+### F1：XeroZerox分析与内存池优化流程
+
+[![分析报告、UM/ZC单池、传统分配双池、API拦截与条件分支](../gallery/assets/parma-ditam-2025-gpu-memalloc-F1-0c8b53bba709df0f.png)](../gallery/papers/parma-ditam-2025-gpu-memalloc.md#f1)
+
+*样本外原图 · GPU-MemAlloc · 物理 p6 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2025-gpu-memalloc.md#f1) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.1/OASIcs.PARMA-DITAM.2025.1.pdf#page=6)*
+
+**先看图：** 黄色框是不同物理硬件吗？为什么UM/ZC的CUDA复制请求直接返回成功？
+
+<details><summary>核对答案与画法</summary>
+
+§4/F1：初次执行分析库通过函数interposition关联Host/Device变量、计算最大内存等，报告供后续优化运行在初始化期预分配。UM/ZC一池，首个配对变量分配并记录匹配，后续返回池指针，原显式copy调用被忽略；传统路径新增Host/Device分别预分配，保留copy语义。深蓝为原工具，黄色为公平比较新增支持，不是地址空间的物理颜色。没有显式copy不等于硬件零流量，也不证明任意输入都满足此前分析出的空间上界。
+
+**选图建议：** 软件流程图用阶段、报告和分支标明离线预处理与部署时行为；区分逻辑池和实际物理存储。
+
+</details>
+
+### F2：分配方法与三类实验评估指标
+
+[![traditional、XeroZerox三种路径、ScatterAlloc进入kernel/code/temporal指标，时间重复500次](../gallery/assets/parma-ditam-2025-gpu-memalloc-F2-b480d7dc11a1a4d9.png)](../gallery/papers/parma-ditam-2025-gpu-memalloc.md#f2)
+
+*样本外原图 · GPU-MemAlloc · 物理 p10 · CC BY 4.0 · [署名与裁切](../gallery/papers/parma-ditam-2025-gpu-memalloc.md#f2) · [原文](https://drops.dagstuhl.de/storage/01oasics/oasics-vol127-parma-ditam2025/OASIcs.PARMA-DITAM.2025.1/OASIcs.PARMA-DITAM.2025.1.pdf#page=10)*
+
+**先看图：** 500 times对应500个不同benchmark还是同一输入重复？三个指标框是否表示GPU执行顺序？
+
+<details><summary>核对答案与画法</summary>
+
+§5/6.1–6.2/F2：传统未优化为基线，与XeroZerox传统/UM/ZC和ScatterAlloc对照；kernel静态特征（cache hit/shared memory/coalescence）、代码特征（分配/复制/数据量）和动态时间（overall、kernel、memory、API）是并列统计类别，非硬件流水。每种benchmark同输入重复500次计算均值和标准差，不能当500种输入或WCET覆盖。Rodinia中13/23运行错误或崩溃；NSight Compute对部分benchmark无kernel数据且leukocyte存在异常L2 hit rate，选择结论须限于可测样本。
+
+**选图建议：** 实验方法图把控制变量、指标类别、重复次数与缺失情况写清楚，再用数据图呈现比较，不把评估指标误画为硬件组件。
+
+</details>
