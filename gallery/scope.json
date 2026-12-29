@@ -768,7 +768,8 @@
     "parma-ditam-2024-zero-copy-vm-F2-70973b1cf93a0a81",
     "parma-ditam-2024-zero-copy-vm-F4-afcf0ef6e814d9ee",
     "parma-ditam-2025-gpu-memalloc-F1-0c8b53bba709df0f",
-    "parma-ditam-2025-gpu-memalloc-F2-b480d7dc11a1a4d9"
+    "parma-ditam-2025-gpu-memalloc-F2-b480d7dc11a1a4d9",
+    "parma-ditam-2025-truefloat-ode-F3-15ce88aff4e4cec0"
   ],
   "excluded_content": "Experimental results, measurement photographs and unresolved mixed figures are outside this release. Future additions need independent scope and rights clearance.",
   "approved_subregions": [
@@ -807,9 +808,9 @@
     "ipdps2026-uctrace-F3-1bcd9130beee896a"
   ],
   "coverage": {
-    "papers": 212,
-    "entries": 768,
-    "original_figure_entries": 765,
+    "papers": 213,
+    "entries": 769,
+    "original_figure_entries": 766,
     "mechanism_subregions": 3
   },
   "supplemental_papers": [
@@ -2343,6 +2344,13 @@
       "figure_numbers": [
         1,
         2
+      ]
+    },
+    {
+      "paper_id": "parma-ditam-2025-truefloat-ode",
+      "fixed_100_sample": false,
+      "figure_numbers": [
+        3
       ]
     }
   ]
